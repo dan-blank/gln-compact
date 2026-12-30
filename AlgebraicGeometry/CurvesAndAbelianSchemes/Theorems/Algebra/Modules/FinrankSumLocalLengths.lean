@@ -37,7 +37,7 @@ theorem localLength_eq_one_of_equiv_quotient (N : Type u) [AddCommGroup N] [Modu
   rw [localLength_of_equiv_quotient N 𝔪₀ e ⟨𝔪₀, h𝔪₀⟩]
   change Module.length (Localization.AtPrime 𝔪₀) (Localization.AtPrime 𝔪₀ ⧸ 𝔪₀.map (algebraMap S _)) = 1
   rw [Localization.AtPrime.map_eq_maximalIdeal]
-  haveI : IsSimpleModule (Localization.AtPrime 𝔪₀)
+  have : IsSimpleModule (Localization.AtPrime 𝔪₀)
       (Localization.AtPrime 𝔪₀ ⧸ IsLocalRing.maximalIdeal (Localization.AtPrime 𝔪₀)) :=
     isSimpleModule_iff_quot_maximal.mpr ⟨_, IsLocalRing.maximalIdeal.isMaximal _, ⟨LinearEquiv.refl _ _⟩⟩
   exact Module.length_eq_one _ _
@@ -58,17 +58,17 @@ theorem localLength_eq_zero_of_equiv_quotient (N : Type u) [AddCommGroup N] [Mod
     have htop : 𝔪₀.map (algebraMap S (Localization.AtPrime 𝔪.asIdeal)) = ⊤ :=
       Ideal.eq_top_of_isUnit_mem _ (Ideal.mem_map_of_mem _ hr0) hu
     rw [htop]
-    haveI : Subsingleton (Localization.AtPrime 𝔪.asIdeal ⧸ (⊤ : Ideal (Localization.AtPrime 𝔪.asIdeal))) :=
+    have : Subsingleton (Localization.AtPrime 𝔪.asIdeal ⧸ (⊤ : Ideal (Localization.AtPrime 𝔪.asIdeal))) :=
       Ideal.Quotient.subsingleton_iff.mpr rfl
     exact Module.length_eq_zero
 
 theorem finrank_eq_one_of_equiv_quotient [Algebra.FiniteType k S] (N : Type u) [AddCommGroup N] [Module S N]
     [Module k N] [IsScalarTower k S N]
     (𝔪₀ : Ideal S) (h𝔪₀ : 𝔪₀.IsMaximal) (e : N ≃ₗ[S] S ⧸ 𝔪₀) : Module.finrank k N = 1 := by
-  letI : Field (S ⧸ 𝔪₀) := Ideal.Quotient.field 𝔪₀
-  haveI : IsJacobsonRing k := inferInstance
-  haveI : Module.Finite k (S ⧸ 𝔪₀) := finite_of_finite_type_of_isJacobsonRing k (S ⧸ 𝔪₀)
-  haveI : Algebra.IsIntegral k (S ⧸ 𝔪₀) := Algebra.IsIntegral.of_finite k (S ⧸ 𝔪₀)
+  let : Field (S ⧸ 𝔪₀) := Ideal.Quotient.field 𝔪₀
+  have : IsJacobsonRing k := inferInstance
+  have : Module.Finite k (S ⧸ 𝔪₀) := finite_of_finite_type_of_isJacobsonRing k (S ⧸ 𝔪₀)
+  have : Algebra.IsIntegral k (S ⧸ 𝔪₀) := Algebra.IsIntegral.of_finite k (S ⧸ 𝔪₀)
   have hb := IsAlgClosed.algebraMap_bijective_of_isIntegral (k := k) (K := S ⧸ 𝔪₀)
   have h1 : Module.finrank k (S ⧸ 𝔪₀) = 1 := by
     rw [← (AlgEquiv.ofBijective (Algebra.ofId k (S ⧸ 𝔪₀)) hb).toLinearEquiv.finrank_eq, Module.finrank_self]
@@ -114,19 +114,19 @@ theorem finrank_eq_sum_aux [Algebra.FiniteType k S] (T : Finset (MaximalSpectrum
   · rw [Module.finrank_zero_of_subsingleton, Nat.cast_zero]
     symm
     refine Finset.sum_eq_zero fun 𝔪 _ => ?_
-    haveI : Subsingleton (LocalizedModule 𝔪.asIdeal.primeCompl H) := by
+    have : Subsingleton (LocalizedModule 𝔪.asIdeal.primeCompl H) := by
       have hinj := IsLocalizedModule.map_injective 𝔪.asIdeal.primeCompl
         (LocalizedModule.mkLinearMap 𝔪.asIdeal.primeCompl H) (LocalizedModule.mkLinearMap 𝔪.asIdeal.primeCompl H)
         (0 : H →ₗ[S] H) (fun a b _ => Subsingleton.elim a b)
       refine ⟨fun a b => hinj ?_⟩
       simp
     exact Module.length_eq_zero
-  · haveI : Nontrivial H := not_subsingleton_iff_nontrivial.mp hH
-    haveI : IsArtinian S H := isArtinian_of_tower k (inferInstance : IsArtinian k H)
-    haveI : IsAtomic (Submodule S H) :=
+  · have : Nontrivial H := not_subsingleton_iff_nontrivial.mp hH
+    have : IsArtinian S H := isArtinian_of_tower k (inferInstance : IsArtinian k H)
+    have : IsAtomic (Submodule S H) :=
       isAtomic_of_orderBot_wellFounded_lt (wellFounded_lt : WellFounded ((· < ·) : Submodule S H → Submodule S H → Prop))
     obtain ⟨N, hNat⟩ := IsAtomic.exists_atom (Submodule S H)
-    haveI hN : IsSimpleModule S N := isSimpleModule_iff_isAtom.mpr hNat
+    have hN : IsSimpleModule S N := isSimpleModule_iff_isAtom.mpr hNat
     obtain ⟨𝔪₀, h𝔪₀, ⟨e⟩⟩ := isSimpleModule_iff_quot_maximal.mp hN
     have hN1 : Module.finrank k N = 1 := finrank_eq_one_of_equiv_quotient (k := k) N 𝔪₀ h𝔪₀ e
 
@@ -137,7 +137,7 @@ theorem finrank_eq_sum_aux [Algebra.FiniteType k S] (T : Finset (MaximalSpectrum
       rw [localLength_eq_one_of_equiv_quotient N 𝔪₀ h𝔪₀ e] at h0
       exact one_ne_zero h0
 
-    haveI : Module.Finite k (H ⧸ N) :=
+    have : Module.Finite k (H ⧸ N) :=
       Module.Finite.of_surjective (N.mkQ.restrictScalars k) (Submodule.mkQ_surjective N)
     have hq : Module.finrank k (H ⧸ N) = Module.finrank k H - Module.finrank k N := Submodule.finrank_quotient N
     have hpos : 0 < Module.finrank k H := Module.finrank_pos
@@ -164,7 +164,7 @@ theorem isMaximal_of_isPrime_of_annihilator_le [Algebra.FiniteType k S]
     (hT : ∀ 𝔪 : MaximalSpectrum S, 𝔪 ∉ T → Subsingleton (LocalizedModule 𝔪.asIdeal.primeCompl H))
     (P : Ideal S) (hP : P.IsPrime) (hle : Module.annihilator S H ≤ P) : P.IsMaximal := by
   classical
-  haveI : IsJacobsonRing S := isJacobsonRing_of_finiteType (A := k) (B := S)
+  have : IsJacobsonRing S := isJacobsonRing_of_finiteType (A := k) (B := S)
   have hjac : P.jacobson = P := (isJacobsonRing_iff_prime_eq.mp inferInstance) P hP
 
   have key : ∀ (J : Ideal S) (hJ : J.IsMaximal), P ≤ J → (⟨J, hJ⟩ : MaximalSpectrum S) ∈ T := by
@@ -202,17 +202,17 @@ theorem finite_of_forall_subsingleton [Algebra.FiniteType k S]
       exact I.zero_mem
     have hker : RingHom.ker (Ideal.Quotient.mk J) ≤ I.comap (Ideal.Quotient.mk J) := by
       rw [Ideal.mk_ker]; exact hle
-    haveI hPmax : (I.comap (Ideal.Quotient.mk J)).IsMaximal :=
+    have hPmax : (I.comap (Ideal.Quotient.mk J)).IsMaximal :=
       isMaximal_of_isPrime_of_annihilator_le (k := k) H T hT _ (Ideal.comap_isPrime _ I) hle
     have := Ideal.IsMaximal.map_of_surjective_of_ker_le (f := Ideal.Quotient.mk J) Ideal.Quotient.mk_surjective
       (m := I.comap (Ideal.Quotient.mk J)) hker
     rwa [Ideal.map_comap_of_surjective _ Ideal.Quotient.mk_surjective] at this
-  haveI : Module.Finite k (S ⧸ J) := (Module.finite_iff_krullDimLE_zero k (S ⧸ J)).mpr hdim
+  have : Module.Finite k (S ⧸ J) := (Module.finite_iff_krullDimLE_zero k (S ⧸ J)).mpr hdim
 
-  letI : Module (S ⧸ J) H := Module.quotientAnnihilator
-  haveI : IsScalarTower S (S ⧸ J) H := Module.IsTorsionBySet.isScalarTower (Module.isTorsionBySet_annihilator S H)
-  haveI : IsScalarTower k (S ⧸ J) H := Module.IsTorsionBySet.isScalarTower (Module.isTorsionBySet_annihilator S H)
-  haveI : Module.Finite (S ⧸ J) H := Module.Finite.of_restrictScalars_finite S (S ⧸ J) H
+  let : Module (S ⧸ J) H := Module.quotientAnnihilator
+  have : IsScalarTower S (S ⧸ J) H := Module.IsTorsionBySet.isScalarTower (Module.isTorsionBySet_annihilator S H)
+  have : IsScalarTower k (S ⧸ J) H := Module.IsTorsionBySet.isScalarTower (Module.isTorsionBySet_annihilator S H)
+  have : Module.Finite (S ⧸ J) H := Module.Finite.of_restrictScalars_finite S (S ⧸ J) H
   exact Module.Finite.trans (S ⧸ J) H
 
 end FinSuppLen
@@ -227,10 +227,10 @@ theorem solution
     Module.Finite k H ∧ IsFiniteLength S H ∧
       (Module.finrank k H : ℕ∞) =
         ∑ 𝔪 ∈ T, Module.length (Localization.AtPrime 𝔪.asIdeal) (LocalizedModule 𝔪.asIdeal.primeCompl H) := by
-  haveI hfin : Module.Finite k H := finite_of_forall_subsingleton (k := k) H T hT
-  haveI : IsNoetherianRing S := Algebra.FiniteType.isNoetherianRing k S
-  haveI : IsNoetherian S H := inferInstance
-  haveI : IsArtinian S H := isArtinian_of_tower k (inferInstance : IsArtinian k H)
+  have hfin : Module.Finite k H := finite_of_forall_subsingleton (k := k) H T hT
+  have : IsNoetherianRing S := Algebra.FiniteType.isNoetherianRing k S
+  have : IsNoetherian S H := inferInstance
+  have : IsArtinian S H := isArtinian_of_tower k (inferInstance : IsArtinian k H)
   refine ⟨hfin, isFiniteLength_iff_isNoetherian_isArtinian.mpr ⟨inferInstance, inferInstance⟩, ?_⟩
   exact finrank_eq_sum_aux (k := k) T (Module.finrank k H) H hT rfl
 end S_Module_finite_and_finrank_eq_sum_length_localizedModule_of_forall_subsingleton

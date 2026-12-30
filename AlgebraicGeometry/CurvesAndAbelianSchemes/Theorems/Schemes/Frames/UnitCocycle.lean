@@ -1,7 +1,4 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionsTensor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.GluingOfCocycle
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_exists_unitCocycle_map_eq_smul_of_isFrameOn
 

@@ -1,23 +1,8 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.ProjPresentation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisedAbelianScheme
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.MonoidalLocalization
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.ModuliSpaces.HilbertScheme.HomSchemeRepresentable
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ClosedImmersions.EqualizerOfSeparated
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ClosedImmersions.FinitelyGeneratedIdeal
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Basic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.GradedRings.HomogeneousLocalizationFlat
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ThetaGroups.AdaptedFrame
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ThetaGroups.ChangeOfFrame
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.LinearMap
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjPresentation.LinearChangeOfSections
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.LinearMapBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.BaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.LineBundleOfMorphism
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.FramedPolarised.ReframeExists
 section
 namespace FermatProofs.S_AlgebraicGeometry_exists_scheme_represents_schemeHomOver_of_isProper_of_flat
@@ -138,8 +123,8 @@ theorem solution
   classical
   obtain ⟨H, πH, pt, hnat, hsurj, hinj, hsep, hlfp⟩ :=
     AlgebraicGeometry.exists_scheme_represents_schemeHomOver_of_isProper_of_flat S f g 𝓛X hX₁ hX₂ 𝓛Y hY₁ hY₂
-  haveI := hsep
-  haveI := hlfp
+  have := hsep
+  have := hlfp
 
   have hφ : ∀ w : X ⟶ Y, w ≫ g = f →
       (pullback.fst f (𝟙 (Spec (CommRingCat.of S))) ≫ w) ≫ g =
@@ -150,8 +135,8 @@ theorem solution
   obtain ⟨Z, j, hjc, hjfp, hZ⟩ :=
     AlgebraicGeometry.exists_isClosedImmersion_locallyOfFinitePresentation_iff_comp_eq_of_isSeparated
       πH (𝟙 (Spec (CommRingCat.of S))) pu.1 pv.1 pu.2 pv.2
-  haveI := hjc
-  haveI : LocallyOfFinitePresentation j := hjfp inferInstance
+  have := hjc
+  have : LocallyOfFinitePresentation j := hjfp inferInstance
   obtain ⟨J, hJfg, hJ⟩ := AlgebraicGeometry.IsClosedImmersion.exists_ideal_fg_forall_exists_comp_eq_specMap_iff_map_eq_bot j
   refine ⟨J, hJfg, fun T _ φ => ?_⟩
   rw [← hJ T φ, ← hZ (Spec.map (CommRingCat.ofHom φ))]
@@ -359,7 +344,7 @@ theorem finitePresentation_away (i : Fin (n + 1)) :
     have hb := RingHom.congr_fun hβα b
     simp only [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom, RingHom.id_apply] at ha hb
     rw [← ha, ← hb, hab]
-  haveI : Finite ι := inferInstance
+  have : Finite ι := inferInstance
   exact Algebra.FinitePresentation.equiv (AlgEquiv.ofBijective α ⟨hinj, hsurj⟩)
 
 end ProjPiLfpAux
@@ -569,8 +554,8 @@ theorem solution
               pullback.fst Y.f (𝟙 (Spec (CommRingCat.of T))) ≫ P'.toProj ↔
             J.map φ = ⊥) := by
   classical
-  haveI hsm : Smooth X.f := X.bundle.smooth
-  haveI hpr : IsProper X.f := X.bundle.proper
+  have hsm : Smooth X.f := X.bundle.smooth
+  have hpr : IsProper X.f := X.bundle.proper
 
   obtain ⟨XU, PX, hc1, hb1, hXUeq, hPXσ⟩ := AlgebraicGeometry.FramedPolarisedAbelianScheme.exists_isChangeOfFrame X U hU
   have hPXproj : PX.toProj = X.frame.toProj ≫ ProjSpace.linMap S N U hU :=
@@ -582,14 +567,14 @@ theorem solution
   have hP₂ : Scheme.Modules.ClosedImmersionBySections LP
       (𝟙 (Proj (MvPolynomial.homogeneousSubmodule (Fin (N + 1)) S)) ≫ ProjSpace.π S N) :=
     ⟨N, 𝔓P, by rw [h𝔓P]; infer_instance⟩
-  haveI : IsSeparated (𝟙 (Proj (MvPolynomial.homogeneousSubmodule (Fin (N + 1)) S)) ≫ ProjSpace.π S N) := by
+  have : IsSeparated (𝟙 (Proj (MvPolynomial.homogeneousSubmodule (Fin (N + 1)) S)) ≫ ProjSpace.π S N) := by
     rw [Category.id_comp]; infer_instance
-  haveI : Flat (𝟙 (Proj (MvPolynomial.homogeneousSubmodule (Fin (N + 1)) S)) ≫ ProjSpace.π S N) := by
+  have : Flat (𝟙 (Proj (MvPolynomial.homogeneousSubmodule (Fin (N + 1)) S)) ≫ ProjSpace.π S N) := by
     rw [Category.id_comp]; exact AlgebraicGeometry.ProjSpace.flat_pi S N
-  haveI : LocallyOfFinitePresentation (𝟙 (Proj (MvPolynomial.homogeneousSubmodule (Fin (N + 1)) S)) ≫ ProjSpace.π S N) := by
+  have : LocallyOfFinitePresentation (𝟙 (Proj (MvPolynomial.homogeneousSubmodule (Fin (N + 1)) S)) ≫ ProjSpace.π S N) := by
     rw [Category.id_comp]; exact AlgebraicGeometry.ProjSpace.locallyOfFinitePresentation_pi S N
 
-  haveI : IsIso (pullback.fst X.f (𝟙 (Spec (CommRingCat.of S)))) := inferInstance
+  have : IsIso (pullback.fst X.f (𝟙 (Spec (CommRingCat.of S)))) := inferInstance
   let u : X.A ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (N + 1)) S) :=
     inv (pullback.fst X.f (𝟙 (Spec (CommRingCat.of S)))) ≫ Polarisation.translate X.f X.L (𝟙 _) x₀ ≫
       pullback.fst X.f (𝟙 (Spec (CommRingCat.of S))) ≫ X.frame.toProj
@@ -605,7 +590,7 @@ theorem solution
   refine ⟨J, hJfg, fun T _ φ Y hY P' hP'σ x hpin => ?_⟩
   rw [← hJ T φ]
   obtain ⟨gA, hg, hmul, hP, ⟨ιpol⟩, hproj⟩ := id hY
-  letI : Algebra S T := φ.toAlgebra
+  let : Algebra S T := φ.toAlgebra
 
   have hUφ : IsUnit (U.map (algebraMap S T)) := hU.map (algebraMap S T).mapMatrix
   have hP'proj : P'.toProj = Y.frame.toProj ≫ ProjSpace.linMap T N (U.map (algebraMap S T)) hUφ :=
@@ -615,7 +600,7 @@ theorem solution
     rw [hP'proj, hPXproj, Category.assoc, AlgebraicGeometry.ProjSpace.linMap_map_comp_map (R := S) (A := T) N U hU hUφ,
       ← Category.assoc, hproj, Category.assoc]
 
-  haveI := X.frame_isClosedImmersion
+  have := X.frame_isClosedImmersion
   have hx : x.1 ≫ gA = Spec.map (CommRingCat.ofHom φ) ≫ x₀.1 := by
     rw [← cancel_mono X.frame.toProj, Category.assoc, Category.assoc, ← hproj]
     simpa only [Category.assoc] using hpin
@@ -630,8 +615,8 @@ theorem solution
     pullback.fst Y.f (𝟙 _) ≫ hg.isoPullback.hom
   have hκ' : κ' ≫ pullback.fst X.f (Spec.map (CommRingCat.ofHom φ)) = pullback.fst Y.f (𝟙 _) ≫ gA := by
     simp only [κ', Category.assoc, IsPullback.isoPullback_hom_fst]
-  haveI : IsIso (pullback.fst Y.f (𝟙 (Spec (CommRingCat.of T)))) := inferInstance
-  haveI : Epi κ' := by simp only [κ']; infer_instance
+  have : IsIso (pullback.fst Y.f (𝟙 (Spec (CommRingCat.of T)))) := inferInstance
+  have : Epi κ' := by simp only [κ']; infer_instance
 
   have e1 : κ' ≫ pullback.fst X.f (Spec.map (CommRingCat.ofHom φ)) ≫ u =
       Polarisation.translate Y.f Y.L (𝟙 _) x ≫ pullback.fst Y.f (𝟙 _) ≫ Y.frame.toProj ≫ ProjSpace.map S T N := by

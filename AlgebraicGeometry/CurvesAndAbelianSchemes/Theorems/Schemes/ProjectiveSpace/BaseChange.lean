@@ -126,7 +126,7 @@ theorem exponent_inj (N : ℕ) :
 
   refine DFunLike.ext _ _ fun k => ?_
   have := DFunLike.congr_fun h k.1
-  simp only [Finsupp.add_apply, Finsupp.single_apply, if_neg (Ne.symm k.2), add_zero,
+  simp only [Finsupp.add_apply, Finsupp.single_apply, ite_eq_right (Ne.symm k.2), add_zero,
     Finsupp.mapDomain_apply_of_injective Subtype.val_injective] at this
   exact this
 
@@ -205,7 +205,7 @@ theorem aeval_ratio_injective :
       CompatibilityTheory.MvPolynomial.coeff_zero] at hcoef
     rw [Finset.sum_congr rfl (fun d _ => if_congr
       ⟨fun h => exponent_inj n j N h, fun h => h ▸ rfl⟩ rfl rfl),
-      Finset.sum_ite_eq' p.support d₀ (fun d => coeff d p), if_pos hd₀] at hcoef
+      Finset.sum_ite_eq' p.support d₀ (fun d => coeff d p), ite_eq_left hd₀] at hcoef
     exact hcoef.trans (CompatibilityTheory.MvPolynomial.coeff_zero _).symm
   · exact (MvPolynomial.notMem_support_iff.mp hd₀).trans (CompatibilityTheory.MvPolynomial.coeff_zero _).symm
 
@@ -273,7 +273,7 @@ theorem awayMapX_comp_awayChartEquiv :
             : MvPolynomial {k // k ≠ j} A →ₐ[R] Away 𝒜A (X j))
           (MvPolynomial.mapAlgHom (Algebra.ofId R A)) := by
   refine MvPolynomial.algHom_ext fun k => ?_
-  simp only [AlgHom.comp_apply, AlgHom.coe_coe, MvPolynomial.mapAlgHom_apply,
+  simp only [AlgHom.comp_apply, AlgHom.coe_ofClass, MvPolynomial.mapAlgHom_apply,
     MvPolynomial.map_X, awayMapXₐ, AlgHom.coe_mk]
   erw [awayChartEquiv_X (S := R) n j k]
   rw [awayMapX_ratio]
@@ -330,7 +330,7 @@ def awayMvPolyBaseChangeEquiv :
           rw [Algebra.TensorProduct.tmul_mul_tmul, mul_one, one_mul]
         rw [hsplit, map_mul, scalarRTensor_tmul_one,
           scalarRTensor_one_tmul]
-      simp only [AlgHom.toRingHom_eq_coe, AlgHom.coe_comp, AlgHom.coe_coe,
+      simp only [AlgHom.toRingHom_eq_coe, AlgHom.coe_comp, AlgHom.coe_ofClass,
         RingHom.coe_coe, Function.comp_apply]
       erw [hcongr_tmul]
       rw [Algebra.TensorProduct.productMap_apply_tmul]
@@ -486,7 +486,7 @@ theorem isPullback_map' :
       exact congrArg (Spec.map <| CommRingCat.ofHom ·)
         (RingHom.ext fun a =>
           (awayMvPolyBaseChangeEquiv_one_tmul R A n j a).symm)
-  haveI : IsIso c := by
+  have : IsIso c := by
     set 𝒰 := Scheme.Pullback.openCoverOfLeft (affineOpenCover R n).openCover
       (π R n) gmap
     refine IsZariskiLocalAtTarget.of_openCover (P := MorphismProperty.isomorphisms Scheme)

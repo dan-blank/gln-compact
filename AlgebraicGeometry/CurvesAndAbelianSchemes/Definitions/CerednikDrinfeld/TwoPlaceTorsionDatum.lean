@@ -1,5 +1,4 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CerednikDrinfeld.JacobianTorsionDatum
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Algebra.PermutationRepresentationInertia
 
 set_option autoImplicit false
 

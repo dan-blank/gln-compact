@@ -1,4 +1,3 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Algebra.TateCohomology
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
@@ -11,7 +10,7 @@ namespace HomCountAux
 
 theorem mem_zmultiples_of_smul_eq_zero {q m : ℕ} (hq : 0 < q) (hqm : q ∣ m) (hm : m ≠ 0)
     (y : ZMod m) (hy : q • y = 0) : y ∈ AddSubgroup.zmultiples (((m / q : ℕ) : ZMod m)) := by
-  haveI : NeZero m := ⟨hm⟩
+  have : NeZero m := ⟨hm⟩
   obtain ⟨d, hd⟩ := hqm
   have hd0 : d ≠ 0 := by rintro rfl; exact hm (by simpa using hd)
   have hdq : m / q = d := by rw [hd, Nat.mul_div_cancel_left _ hq]
@@ -25,7 +24,7 @@ theorem mem_zmultiples_of_smul_eq_zero {q m : ℕ} (hq : 0 < q) (hqm : q ∣ m) 
 
 theorem natCard_torsion_eq {q m : ℕ} (hq : 0 < q) (hqm : q ∣ m) (hm : m ≠ 0) :
     Nat.card {y : ZMod m // q • y = 0} = q := by
-  haveI : NeZero m := ⟨hm⟩
+  have : NeZero m := ⟨hm⟩
   have hc : q • (((m / q : ℕ) : ZMod m)) = 0 := by
     rw [nsmul_eq_mul, ← Nat.cast_mul, Nat.mul_div_cancel' hqm, ZMod.natCast_self]
   have hset : ∀ y : ZMod m, q • y = 0 ↔ y ∈ AddSubgroup.zmultiples (((m / q : ℕ) : ZMod m)) := by
@@ -45,7 +44,7 @@ theorem natCard_torsion_eq {q m : ℕ} (hq : 0 < q) (hqm : q ∣ m) (hm : m ≠ 
 
 theorem natCard_hom_zmod_zmod {q m : ℕ} (hq : 0 < q) (hqm : q ∣ m) (hm : m ≠ 0) :
     Nat.card (ZMod q →+ ZMod m) = q := by
-  haveI : NeZero m := ⟨hm⟩
+  have : NeZero m := ⟨hm⟩
 
   have e1 : (ZMod q →+ ZMod m) ≃ {f : ℤ →+ ZMod m // f q = 0} := (ZMod.lift q).symm
   have e2 : {f : ℤ →+ ZMod m // f q = 0} ≃ {y : ZMod m // q • y = 0} :=
@@ -95,7 +94,7 @@ theorem solution {X Y : Type} [AddCommGroup X] [Finite X] [AddCommGroup Y] [Fini
 
   have hdiv : ∀ i, p i ^ e i ∣ Nat.card Y := by
     intro i
-    haveI : NeZero (p i ^ e i) := ⟨(pow_pos (hp i).pos _).ne'⟩
+    have : NeZero (p i ^ e i) := ⟨(pow_pos (hp i).pos _).ne'⟩
     have h := congrArg eX (hX (eX.symm (DirectSum.of (fun i => ZMod (p i ^ e i)) i 1)))
     rw [map_nsmul, AddEquiv.apply_symm_apply, map_zero] at h
     have h2 := addOrderOf_dvd_of_nsmul_eq_zero h
@@ -154,7 +153,7 @@ theorem ψ_apply (i : Fin g) (x : ZMod (δ i)) : ψ δ hδd i x = ((x.val * (d /
 
 include hδd in
 theorem val_ψ (i : Fin g) (x : ZMod (δ i)) : (ψ δ hδd i x).val = x.val * (d / δ i) := by
-  haveI : NeZero d := ⟨(d_pos δ hδd).ne'⟩
+  have : NeZero d := ⟨(d_pos δ hδd).ne'⟩
   rw [ψ_apply, ZMod.val_natCast, Nat.mod_eq_of_lt]
   calc x.val * (d / δ i) < δ i * (d / δ i) :=
         Nat.mul_lt_mul_of_lt_of_le (ZMod.val_lt x) le_rfl
@@ -184,7 +183,7 @@ theorem solution
     (∀ h : (i : Fin g) → ZMod (δ i), h ≠ 0 → ∃ c : ((i : Fin g) → ZMod (δ i)) →+ ZMod d, IsUnit ((ζ ^ (c h).val : R) - 1)) ∧
     (∀ c : ((i : Fin g) → ZMod (δ i)) →+ ZMod d, c ≠ 0 → ∃ h : (i : Fin g) → ZMod (δ i), IsUnit ((ζ ^ (c h).val : R) - 1)) := by
   classical
-  haveI : NeZero d := ⟨(FiniteBicharacter.d_pos δ hδd).ne'⟩
+  have : NeZero d := ⟨(FiniteBicharacter.d_pos δ hδd).ne'⟩
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
   ·
     apply AddCommGroup.natCard_addMonoidHom_eq_of_isAddCyclic

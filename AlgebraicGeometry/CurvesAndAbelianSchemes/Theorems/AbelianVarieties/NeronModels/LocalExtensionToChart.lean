@@ -1,9 +1,5 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModel.WeakNeronModel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.NeronModels.StalkIndexOneExtension
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IntegralReduced.IrreducibleComponentOpen
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.StalkNormalDiscreteValuation
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_exists_opens_extension_of_fromSpecStalk
 
@@ -53,7 +49,7 @@ theorem solution
     (f g : U ⟶ H) (hf : f ≫ sH = sU) (hg : g ≫ sH = sU)
     (h : U.fromSpecStalk (genericPoint U) ≫ f = U.fromSpecStalk (genericPoint U) ≫ g) :
     f = g := by
-  haveI : IsDominant (U.fromSpecStalk (genericPoint U)) := by
+  have : IsDominant (U.fromSpecStalk (genericPoint U)) := by
     constructor
     have hmem : genericPoint U ∈ Set.range (U.fromSpecStalk (genericPoint U)).base :=
       ⟨IsLocalRing.closedPoint _, Scheme.fromSpecStalk_closedPoint⟩
@@ -95,7 +91,7 @@ theorem isOpenImmersion_specMap_fractionRing (R K : Type u) [CommRing R] [IsDoma
     [IsDiscreteValuationRing R] [Field K] [Algebra R K] [IsFractionRing R K] :
     IsOpenImmersion (Spec.map (CommRingCat.ofHom (algebraMap R K))) := by
   obtain ⟨ϖ, hϖ⟩ := IsDiscreteValuationRing.exists_irreducible R
-  haveI : IsLocalization.Away ϖ K := by
+  have : IsLocalization.Away ϖ K := by
     refine (IsLocalization.iff_of_le_of_exists_dvd (M := Submonoid.powers ϖ) (nonZeroDivisors R) ?_ ?_).mpr
       (inferInstance : IsFractionRing R K)
     · exact Submonoid.powers_le.mpr (mem_nonZeroDivisors_of_ne_zero hϖ.ne_zero)
@@ -137,16 +133,16 @@ theorem solution
   let g : CommRingCat.of R ⟶ (Spec (CommRingCat.of R)).presheaf.stalk (z.base ζ) :=
     (Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫ (Spec (CommRingCat.of R)).presheaf.germ ⊤ (z.base ζ) trivial
   let φc : CommRingCat.of R ⟶ Z.presheaf.stalk ζ := g ≫ z.stalkMap ζ
-  letI algRO : Algebra R (Z.presheaf.stalk ζ) := φc.hom.toAlgebra
+  let algRO : Algebra R (Z.presheaf.stalk ζ) := φc.hom.toAlgebra
   have hfac : Z.fromSpecStalk ζ ≫ z = Spec.map φc := by
     rw [Spec.map_comp, ← Scheme.SpecMap_stalkMap_fromSpecStalk z, Spec.fromSpecStalk_eq]
   have halg : Z.fromSpecStalk ζ ≫ z = Spec.map (CommRingCat.ofHom (algebraMap R (Z.presheaf.stalk ζ))) := by
     rw [hfac]; rfl
   obtain ⟨hdom, hdvr, hloc, hidx⟩ :=
     NeronModelInfra.isIndexOneExtension_stalk_of_smooth_of_forall_specializes z ζ hζ hmax halg
-  haveI := hdom
-  haveI := hdvr
-  haveI := hloc
+  have := hdom
+  have := hdvr
+  have := hloc
 
   obtain ⟨ϖ, hϖ⟩ := IsDiscreteValuationRing.exists_irreducible R
   have hϖm : ϖ ∈ IsLocalRing.maximalIdeal R := (IsLocalRing.mem_maximalIdeal ϖ).mpr hϖ.not_isUnit
@@ -158,7 +154,7 @@ theorem solution
   have hinj : Function.Injective (algebraMap R (Z.presheaf.stalk ζ)) := by
     rw [RingHom.injective_iff_ker_eq_bot]
     by_contra hker
-    haveI : (RingHom.ker (algebraMap R (Z.presheaf.stalk ζ))).IsPrime := RingHom.ker_isPrime _
+    have : (RingHom.ker (algebraMap R (Z.presheaf.stalk ζ))).IsPrime := RingHom.ker_isPrime _
     have hmax' := Ring.DimensionLEOne.maximalOfPrime hker this
     have : ϖ ∈ RingHom.ker (algebraMap R (Z.presheaf.stalk ζ)) := by
       rw [IsLocalRing.eq_maximalIdeal hmax']; exact hϖm
@@ -166,34 +162,34 @@ theorem solution
   have hinjK : Function.Injective (algebraMap R (FractionRing (Z.presheaf.stalk ζ))) := by
     rw [IsScalarTower.algebraMap_eq R (Z.presheaf.stalk ζ) (FractionRing (Z.presheaf.stalk ζ))]
     exact (IsFractionRing.injective (Z.presheaf.stalk ζ) (FractionRing (Z.presheaf.stalk ζ))).comp hinj
-  letI algKK : Algebra K (FractionRing (Z.presheaf.stalk ζ)) := (IsFractionRing.lift hinjK).toAlgebra
-  haveI : IsScalarTower R K (FractionRing (Z.presheaf.stalk ζ)) :=
+  let algKK : Algebra K (FractionRing (Z.presheaf.stalk ζ)) := (IsFractionRing.lift hinjK).toAlgebra
+  have : IsScalarTower R K (FractionRing (Z.presheaf.stalk ζ)) :=
     IsScalarTower.of_algebraMap_eq fun r => (IsFractionRing.lift_algebraMap hinjK r).symm
 
   let xZ : SchemeHomOver (Spec.map (CommRingCat.ofHom (algebraMap R (Z.presheaf.stalk ζ)))) z := ⟨Z.fromSpecStalk ζ, halg⟩
   obtain ⟨i, x, hx⟩ := hpts (Z.presheaf.stalk ζ) (FractionRing (Z.presheaf.stalk ζ)) hidx
     (schemeHomOverComp (pointGenericFibre (K := K) (K' := FractionRing (Z.presheaf.stalk ζ)) xZ) uK)
 
-  haveI := hM i
-  haveI : IsLocallyNoetherian Z := LocallyOfFiniteType.isLocallyNoetherian z
+  have := hM i
+  have : IsLocallyNoetherian Z := LocallyOfFiniteType.isLocallyNoetherian z
   obtain ⟨U, hζU, v, hv, hvx⟩ :=
     AlgebraicGeometry.Scheme.exists_opens_extension_of_fromSpecStalk z (M.str i) ζ x.1 (x.2.trans halg.symm)
 
   have hstalk : ∀ y : Z, IsDomain (Z.presheaf.stalk y) := fun y =>
     (AlgebraicGeometry.Smooth.isDomain_and_isIntegrallyClosed_stalk_of_isDiscreteValuationRing R z y).1
-  haveI : IsReduced Z := by
-    haveI : ∀ y : Z, _root_.IsReduced (Z.presheaf.stalk y) := fun y => by haveI := hstalk y; infer_instance
+  have : IsReduced Z := by
+    have : ∀ y : Z, _root_.IsReduced (Z.presheaf.stalk y) := fun y => by have := hstalk y; infer_instance
     exact isReduced_of_isReduced_stalk Z
   obtain ⟨hCopen, -⟩ := AlgebraicGeometry.isOpen_irreducibleComponent_of_isDomain_stalk hstalk ζ
   let C : Z.Opens := ⟨irreducibleComponent ζ, hCopen⟩
   let U' : Z.Opens := U ⊓ C
   have hζU' : ζ ∈ U' := ⟨hζU, mem_irreducibleComponent⟩
-  haveI hqs : QuasiSober (U' : Set Z) := U'.isOpen.isOpenEmbedding_subtypeVal.quasiSober
-  haveI hirr : IrreducibleSpace (U' : Set Z) := by
+  have hqs : QuasiSober (U' : Set Z) := U'.isOpen.isOpenEmbedding_subtypeVal.quasiSober
+  have hirr : IrreducibleSpace (U' : Set Z) := by
     refine Subtype.irreducibleSpace ⟨⟨ζ, hζU'⟩, ?_⟩
     exact isIrreducible_irreducibleComponent.isPreirreducible.open_subset U'.isOpen (fun y hy => hy.2)
-  haveI hqs' : QuasiSober (U' : Scheme.{u}) := hqs
-  haveI hirr' : IrreducibleSpace (U' : Scheme.{u}) := hirr
+  have hqs' : QuasiSober (U' : Scheme.{u}) := hqs
+  have hirr' : IrreducibleSpace (U' : Scheme.{u}) := hirr
 
   let v' : (U' : Scheme.{u}) ⟶ M.X i := Z.homOfLE inf_le_left ≫ v
   have hv' : v' ≫ M.str i = U'.ι ≫ z := by
@@ -205,17 +201,17 @@ theorem solution
       Scheme.Opens.fromSpecStalkOfMem_ι]
   refine ⟨i, U', hζU', ⟨v', hv'⟩, ?_⟩
 
-  haveI : IsOpenImmersion (specGenericFibreInclusion R K) := by
+  have : IsOpenImmersion (specGenericFibreInclusion R K) := by
     rw [specGenericFibreInclusion_eq]; exact WeakNeronMappingProperty.isOpenImmersion_specMap_fractionRing R K
-  haveI : IsReduced (U' : Scheme.{u}) := isReduced_of_isOpenImmersion U'.ι
-  haveI : IsReduced (pullback (U'.ι ≫ z) (specGenericFibreInclusion R K)) :=
+  have : IsReduced (U' : Scheme.{u}) := isReduced_of_isOpenImmersion U'.ι
+  have : IsReduced (pullback (U'.ι ≫ z) (specGenericFibreInclusion R K)) :=
     isReduced_of_isOpenImmersion (pullback.fst (U'.ι ≫ z) (specGenericFibreInclusion R K))
 
   let xU : SchemeHomOver (Spec.map (CommRingCat.ofHom (algebraMap R (Z.presheaf.stalk ζ)))) (U'.ι ≫ z) :=
     ⟨U'.fromSpecStalkOfMem ζ hζU', by rw [← Category.assoc, Scheme.Opens.fromSpecStalkOfMem_ι]; exact halg⟩
   let ιK := (pointGenericFibre (K := K) (K' := FractionRing (Z.presheaf.stalk ζ)) xU).1
 
-  haveI hdomO : IsDominant (U'.fromSpecStalkOfMem ζ hζU') := by
+  have hdomO : IsDominant (U'.fromSpecStalkOfMem ζ hζU') := by
     apply WeakNeronMappingProperty.isDominant_of_genericPoint_mem
     have hsp : (U'.ι).base (genericPoint (U' : Scheme.{u})) ⤳ ζ :=
       (genericPoint_specializes (⟨ζ, hζU'⟩ : (U' : Scheme.{u}))).map U'.ι.base.hom.continuous
@@ -225,7 +221,7 @@ theorem solution
     refine ⟨q, ?_⟩
     apply U'.ι.isOpenEmbedding.injective
     rw [← hq, ← Scheme.Hom.comp_apply, Scheme.Opens.fromSpecStalkOfMem_ι]
-  haveI hdomK : IsDominant (Spec.map (CommRingCat.ofHom
+  have hdomK : IsDominant (Spec.map (CommRingCat.ofHom
       (algebraMap (Z.presheaf.stalk ζ) (FractionRing (Z.presheaf.stalk ζ))))) := by
     apply WeakNeronMappingProperty.isDominant_of_genericPoint_mem
     refine ⟨IsLocalRing.closedPoint _, ?_⟩
@@ -237,12 +233,12 @@ theorem solution
       (Ideal.eq_bot_or_top _).resolve_right (IsLocalRing.maximalIdeal.isMaximal _).ne_top
     rw [hm, ← RingHom.ker_eq_comap_bot,
       (RingHom.injective_iff_ker_eq_bot _).mp (IsFractionRing.injective (Z.presheaf.stalk ζ) _)]
-  haveI : IsDominant ιK := by
+  have : IsDominant ιK := by
     have hcomp : ιK ≫ pullback.fst (U'.ι ≫ z) (specGenericFibreInclusion R K) =
         Spec.map (CommRingCat.ofHom (algebraMap (Z.presheaf.stalk ζ) (FractionRing (Z.presheaf.stalk ζ)))) ≫
           U'.fromSpecStalkOfMem ζ hζU' :=
       pointGenericFibre_coe_comp_fst xU
-    haveI : IsDominant (ιK ≫ pullback.fst (U'.ι ≫ z) (specGenericFibreInclusion R K)) := by
+    have : IsDominant (ιK ≫ pullback.fst (U'.ι ≫ z) (specGenericFibreInclusion R K)) := by
       rw [hcomp]; infer_instance
     exact IsDominant.of_comp_of_isOpenImmersion ιK (pullback.fst (U'.ι ≫ z) (specGenericFibreInclusion R K))
 

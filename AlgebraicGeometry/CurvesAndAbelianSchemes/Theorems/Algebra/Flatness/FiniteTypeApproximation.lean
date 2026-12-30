@@ -1,7 +1,5 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Flatness.FlatLocusOpen
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Flatness.LocalFiniteTypeApproximation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_Module_Flat_exists_fg_subalgebra_flat_tensorProduct
 
@@ -41,15 +39,15 @@ theorem flat_atPrime_baseChange (Q' : Ideal (E' ⊗[R₀] B₀)) [Q'.IsPrime]
 
   set π : E ⊗[R₀] B₀ →ₐ[R₀] E' ⊗[R₀] B₀ := trans R₀ E E' B₀ with hπ
   set Q : Ideal (E ⊗[R₀] B₀) := Q'.comap π.toRingHom with hQdef
-  haveI hQ : Q.IsPrime := Ideal.comap_isPrime _ _
+  have hQ : Q.IsPrime := Ideal.comap_isPrime _ _
 
-  letI algCC' : Algebra (E ⊗[R₀] B₀) (E' ⊗[R₀] B₀) := π.toRingHom.toAlgebra
+  let algCC' : Algebra (E ⊗[R₀] B₀) (E' ⊗[R₀] B₀) := π.toRingHom.toAlgebra
   have halgCC' : algebraMap (E ⊗[R₀] B₀) (E' ⊗[R₀] B₀) = π.toRingHom := rfl
-  haveI : IsScalarTower E (E ⊗[R₀] B₀) (E' ⊗[R₀] B₀) :=
+  have : IsScalarTower E (E ⊗[R₀] B₀) (E' ⊗[R₀] B₀) :=
     IsScalarTower.of_algebraMap_eq (R := E) (S := E ⊗[R₀] B₀) (A := E' ⊗[R₀] B₀) fun e => by
       rw [halgCC', AlgHom.toRingHom_eq_coe, RingHom.coe_coe, hπ, trans_algebraMap,
         ← IsScalarTower.algebraMap_apply]
-  haveI : IsScalarTower R₀ (E ⊗[R₀] B₀) (E' ⊗[R₀] B₀) :=
+  have : IsScalarTower R₀ (E ⊗[R₀] B₀) (E' ⊗[R₀] B₀) :=
     IsScalarTower.of_algebraMap_eq (R := R₀) (S := E ⊗[R₀] B₀) (A := E' ⊗[R₀] B₀) fun r => by
       rw [halgCC', AlgHom.toRingHom_eq_coe, RingHom.coe_coe, AlgHom.commutes]
 
@@ -57,18 +55,18 @@ theorem flat_atPrime_baseChange (Q' : Ideal (E' ⊗[R₀] B₀)) [Q'.IsPrime]
     Algebra.IsPushout.tensorProduct_tensorProduct R₀ B₀ E E' (by
       ext b
       simp [halgCC', hπ, trans])
-  haveI : Algebra.IsPushout E (E ⊗[R₀] B₀) E' (E' ⊗[R₀] B₀) := H1.symm
+  have : Algebra.IsPushout E (E ⊗[R₀] B₀) E' (E' ⊗[R₀] B₀) := H1.symm
 
   set S : Submonoid (E ⊗[R₀] B₀) := Q.primeCompl with hS
   set T : Submonoid (E' ⊗[R₀] B₀) := Algebra.algebraMapSubmonoid (E' ⊗[R₀] B₀) S with hT
 
-  letI algCqD : Algebra (Localization.AtPrime Q) (Localization T) :=
+  let algCqD : Algebra (Localization.AtPrime Q) (Localization T) :=
     (IsLocalization.map (M := S) (T := T) (Localization T)
       (algebraMap (E ⊗[R₀] B₀) (E' ⊗[R₀] B₀)) (Submonoid.le_comap_map S)).toAlgebra
   have halgCqD : algebraMap (Localization.AtPrime Q) (Localization T) =
       IsLocalization.map (M := S) (T := T) (Localization T)
         (algebraMap (E ⊗[R₀] B₀) (E' ⊗[R₀] B₀)) (Submonoid.le_comap_map S) := rfl
-  haveI : IsScalarTower (E ⊗[R₀] B₀) (Localization.AtPrime Q) (Localization T) :=
+  have : IsScalarTower (E ⊗[R₀] B₀) (Localization.AtPrime Q) (Localization T) :=
     IsScalarTower.of_algebraMap_eq (R := E ⊗[R₀] B₀) (S := Localization.AtPrime Q)
       (A := Localization T) fun c => by
       rw [halgCqD, IsLocalization.map_eq,
@@ -77,27 +75,27 @@ theorem flat_atPrime_baseChange (Q' : Ideal (E' ⊗[R₀] B₀)) [Q'.IsPrime]
       (Localization T) :=
     Algebra.isPushout_of_isLocalization S (Localization.AtPrime Q) (E' ⊗[R₀] B₀) (Localization T)
 
-  haveI : IsScalarTower E E' (Localization T) :=
+  have : IsScalarTower E E' (Localization T) :=
     IsScalarTower.of_algebraMap_eq (R := E) (S := E') (A := Localization T) fun e => by
       rw [IsScalarTower.algebraMap_apply E (E' ⊗[R₀] B₀) (Localization T),
         IsScalarTower.algebraMap_apply E' (E' ⊗[R₀] B₀) (Localization T),
         ← IsScalarTower.algebraMap_apply E E']
-  haveI : IsScalarTower E (Localization.AtPrime Q) (Localization T) :=
+  have : IsScalarTower E (Localization.AtPrime Q) (Localization T) :=
     IsScalarTower.of_algebraMap_eq (R := E) (S := Localization.AtPrime Q) (A := Localization T)
       fun e => by
       rw [IsScalarTower.algebraMap_apply E (E ⊗[R₀] B₀) (Localization.AtPrime Q),
         ← IsScalarTower.algebraMap_apply (E ⊗[R₀] B₀) (Localization.AtPrime Q) (Localization T),
         IsScalarTower.algebraMap_apply E (E ⊗[R₀] B₀) (Localization T)]
-  haveI : IsScalarTower E (E' ⊗[R₀] B₀) (Localization T) :=
+  have : IsScalarTower E (E' ⊗[R₀] B₀) (Localization T) :=
     IsScalarTower.of_algebraMap_eq (R := E) (S := E' ⊗[R₀] B₀) (A := Localization T) fun e => rfl
 
-  haveI H3 : Algebra.IsPushout E (Localization.AtPrime Q) E' (Localization T) :=
+  have H3 : Algebra.IsPushout E (Localization.AtPrime Q) E' (Localization T) :=
     (Algebra.IsPushout.comp_iff (R := E) (S := E ⊗[R₀] B₀) (R' := E') (S' := E' ⊗[R₀] B₀)
       (T := Localization.AtPrime Q) (T' := Localization T)).mpr H2.symm
 
   have hD : Module.Flat E' (Localization T) := by
-    haveI : Algebra.IsPushout E E' (Localization.AtPrime Q) (Localization T) := H3.symm
-    haveI : Module.Flat E' (E' ⊗[E] Localization.AtPrime Q) := inferInstance
+    have : Algebra.IsPushout E E' (Localization.AtPrime Q) (Localization T) := H3.symm
+    have : Module.Flat E' (E' ⊗[E] Localization.AtPrime Q) := inferInstance
     exact Module.Flat.of_linearEquiv
       (Algebra.IsPushout.equiv E E' (Localization.AtPrime Q) (Localization T)).symm.toLinearEquiv
 
@@ -105,24 +103,24 @@ theorem flat_atPrime_baseChange (Q' : Ideal (E' ⊗[R₀] B₀)) [Q'.IsPrime]
     rintro x ⟨s, hs, rfl⟩
     intro hx
     exact hs (show s ∈ Q from hx)
-  letI algDL : Algebra (Localization T) (Localization.AtPrime Q') :=
+  let algDL : Algebra (Localization T) (Localization.AtPrime Q') :=
     IsLocalization.localizationAlgebraOfSubmonoidLe (Localization T) (Localization.AtPrime Q') T
       Q'.primeCompl hle
-  haveI : IsScalarTower (E' ⊗[R₀] B₀) (Localization T) (Localization.AtPrime Q') :=
+  have : IsScalarTower (E' ⊗[R₀] B₀) (Localization T) (Localization.AtPrime Q') :=
     IsLocalization.localization_isScalarTower_of_submonoid_le (Localization T)
       (Localization.AtPrime Q') T Q'.primeCompl hle
-  haveI hloc := IsLocalization.isLocalization_of_submonoid_le (Localization T)
+  have hloc := IsLocalization.isLocalization_of_submonoid_le (Localization T)
     (Localization.AtPrime Q') T Q'.primeCompl hle
   have hDL : Module.Flat (Localization T) (Localization.AtPrime Q') :=
     @IsLocalization.flat (Localization T) (Localization.AtPrime Q') _ _ _ _ hloc
-  haveI : IsScalarTower E' (Localization T) (Localization.AtPrime Q') :=
+  have : IsScalarTower E' (Localization T) (Localization.AtPrime Q') :=
     IsScalarTower.of_algebraMap_eq (R := E') (S := Localization T) (A := Localization.AtPrime Q')
       fun e => by
       rw [IsScalarTower.algebraMap_apply E' (E' ⊗[R₀] B₀) (Localization.AtPrime Q'),
         IsScalarTower.algebraMap_apply (E' ⊗[R₀] B₀) (Localization T) (Localization.AtPrime Q'),
         ← IsScalarTower.algebraMap_apply E' (E' ⊗[R₀] B₀) (Localization T)]
-  haveI := hD
-  haveI := hDL
+  have := hD
+  have := hDL
   exact Module.Flat.trans E' (Localization T) (Localization.AtPrime Q')
 
 end BCL
@@ -169,13 +167,13 @@ def V (E : Subalgebra R₀ R) : Set (PrimeSpectrum (R ⊗[R₀] B₀)) :=
 
 theorem U_mono {E E' : Subalgebra R₀ R} (h : E ≤ E') (Q' : PrimeSpectrum (↥E' ⊗[R₀] B₀))
     (hQ : PrimeSpectrum.comap (tr h).toRingHom Q' ∈ U (B₀ := B₀) E) : Q' ∈ U E' := by
-  letI : Algebra E E' := (Subalgebra.inclusion h).toRingHom.toAlgebra
-  haveI : IsScalarTower R₀ E E' := IsScalarTower.of_algebraMap_eq (R := R₀) (S := E) (A := E')
+  let : Algebra E E' := (Subalgebra.inclusion h).toRingHom.toAlgebra
+  have : IsScalarTower R₀ E E' := IsScalarTower.of_algebraMap_eq (R := R₀) (S := E) (A := E')
     fun r => Subtype.ext rfl
   have htr : trans R₀ E E' B₀ = tr h := by
     have : IsScalarTower.toAlgHom R₀ (↥E) (↥E') = Subalgebra.inclusion h := AlgHom.ext fun _ => rfl
     rw [trans, this]
-  simp only [U, Set.mem_setOf_eq, PrimeSpectrum.comap_asIdeal] at hQ ⊢
+  simp only [U, Set.mem_ofPred_eq, PrimeSpectrum.comap_asIdeal] at hQ ⊢
   have hQ' : Module.Flat E
       (Localization.AtPrime (Q'.asIdeal.comap (trans R₀ E E' B₀).toRingHom)) := by
     rw [htr]; exact hQ
@@ -279,23 +277,23 @@ variable {R₀ R B₀ : Type*} [CommRing R₀] [CommRing R] [CommRing B₀] [Alg
 
 theorem isOpen_V [IsNoetherianRing R₀] [Algebra.FiniteType R₀ B₀] {E : Subalgebra R₀ R}
     (hE : E.FG) : IsOpen (V (B₀ := B₀) E) := by
-  haveI : IsNoetherianRing E := isNoetherianRing_of_fg hE
-  haveI : Algebra.FiniteType (↥E) (↥E ⊗[R₀] B₀) := inferInstance
+  have : IsNoetherianRing E := isNoetherianRing_of_fg hE
+  have : Algebra.FiniteType (↥E) (↥E ⊗[R₀] B₀) := inferInstance
   have hU : IsOpen (U (B₀ := B₀) E) := Module.Flat.isOpen_setOf_flat_localization_atPrime
   exact hU.preimage (PrimeSpectrum.continuous_comap _)
 
 theorem exists_fg_mem_V [IsNoetherianRing R₀] [Algebra.FiniteType R₀ B₀]
     [Module.Flat R (R ⊗[R₀] B₀)] (P : PrimeSpectrum (R ⊗[R₀] B₀)) :
     ∃ E : Subalgebra R₀ R, E.FG ∧ P ∈ V (B₀ := B₀) E := by
-  haveI : Module.Flat (R ⊗[R₀] B₀) (Localization.AtPrime P.asIdeal) :=
+  have : Module.Flat (R ⊗[R₀] B₀) (Localization.AtPrime P.asIdeal) :=
     IsLocalization.flat _ P.asIdeal.primeCompl
-  haveI : Module.Flat R (Localization.AtPrime P.asIdeal) :=
+  have : Module.Flat R (Localization.AtPrime P.asIdeal) :=
     Module.Flat.trans R (R ⊗[R₀] B₀) (Localization.AtPrime P.asIdeal)
   obtain ⟨R₁, hR₁, hflat⟩ :=
     Module.Flat.exists_fg_subalgebra_flat_localization_tensorProduct (R₀ := R₀) (R := R)
       (B₀ := B₀) P.asIdeal
   refine ⟨R₁, hR₁, ?_⟩
-  simp only [V, U, Set.mem_preimage, Set.mem_setOf_eq, PrimeSpectrum.comap_asIdeal]
+  simp only [V, U, Set.mem_preimage, Set.mem_ofPred_eq, PrimeSpectrum.comap_asIdeal]
   exact hflat
 
 theorem exists_fg_V_eq_univ [IsNoetherianRing R₀] [Algebra.FiniteType R₀ B₀]
@@ -326,7 +324,7 @@ theorem noetherian_case [IsNoetherianRing R₀] [Algebra.FiniteType R₀ B₀]
   obtain ⟨E₁, hE₁, hs, hV⟩ := exists_fg_V_eq_univ (R₀ := R₀) (B₀ := B₀) (R := R) s
 
   have hclosed : IsClosed (U (B₀ := B₀) E₁)ᶜ := by
-    haveI : IsNoetherianRing E₁ := isNoetherianRing_of_fg hE₁
+    have : IsNoetherianRing E₁ := isNoetherianRing_of_fg hE₁
     exact (Module.Flat.isOpen_setOf_flat_localization_atPrime).isClosed_compl
   obtain ⟨𝔞, h𝔞⟩ := (PrimeSpectrum.isClosed_iff_zeroLocus_ideal _).mp hclosed
 
@@ -418,17 +416,17 @@ theorem general_case [Algebra.FinitePresentation R₀ B₀] [Module.Flat R (R �
   classical
   let P := Algebra.Presentation.ofFinitePresentation R₀ B₀
   let A₀ := P.Core
-  haveI : Algebra.FiniteType ℤ A₀ := inferInstance
-  haveI : IsNoetherianRing A₀ := Algebra.FiniteType.isNoetherianRing ℤ A₀
+  have : Algebra.FiniteType ℤ A₀ := inferInstance
+  have : IsNoetherianRing A₀ := Algebra.FiniteType.isNoetherianRing ℤ A₀
   let B₀₀ := P.ModelOfHasCoeffs A₀
-  haveI : Algebra.FinitePresentation A₀ B₀₀ := inferInstance
-  haveI : Algebra.FiniteType A₀ B₀₀ := inferInstance
+  have : Algebra.FinitePresentation A₀ B₀₀ := inferInstance
+  have : Algebra.FiniteType A₀ B₀₀ := inferInstance
   let e₀ : R₀ ⊗[A₀] B₀₀ ≃ₐ[R₀] B₀ := P.tensorModelOfHasCoeffsEquiv A₀
 
-  letI : Algebra A₀ R := ((algebraMap R₀ R).comp (algebraMap A₀ R₀)).toAlgebra
-  haveI : IsScalarTower A₀ R₀ R :=
+  let : Algebra A₀ R := ((algebraMap R₀ R).comp (algebraMap A₀ R₀)).toAlgebra
+  have : IsScalarTower A₀ R₀ R :=
     IsScalarTower.of_algebraMap_eq (R := A₀) (S := R₀) (A := R) fun _ => rfl
-  haveI : Module.Flat R (R ⊗[A₀] B₀₀) := (flat_iff_of_model e₀ R).mp inferInstance
+  have : Module.Flat R (R ⊗[A₀] B₀₀) := (flat_iff_of_model e₀ R).mp inferInstance
 
   obtain ⟨R₁', hfg', hs', hflat'⟩ := noetherian_case (R₀ := A₀) (R := R) (B₀ := B₀₀) s
   obtain ⟨t, ht⟩ := hfg'
@@ -445,8 +443,8 @@ theorem general_case [Algebra.FinitePresentation R₀ B₀] [Module.Flat R (R �
         exact Algebra.adjoin_le Algebra.subset_adjoin
       exact fun x hx => this hx
 
-    letI : Algebra A₀ R₁ := ((algebraMap R₀ R₁).comp (algebraMap A₀ R₀)).toAlgebra
-    haveI : IsScalarTower A₀ R₀ R₁ :=
+    let : Algebra A₀ R₁ := ((algebraMap R₀ R₁).comp (algebraMap A₀ R₀)).toAlgebra
+    have : IsScalarTower A₀ R₀ R₁ :=
       IsScalarTower.of_algebraMap_eq (R := A₀) (S := R₀) (A := R₁) fun _ => rfl
     let j : R₁' →ₐ[A₀] R₁ :=
       { toFun := fun x => ⟨x.1, hle x.1 x.2⟩
@@ -455,12 +453,12 @@ theorem general_case [Algebra.FinitePresentation R₀ B₀] [Module.Flat R (R �
         map_mul' := fun _ _ => rfl
         map_add' := fun _ _ => rfl
         commutes' := fun _ => rfl }
-    letI : Algebra R₁' R₁ := j.toRingHom.toAlgebra
-    haveI : IsScalarTower A₀ R₁' R₁ :=
+    let : Algebra R₁' R₁ := j.toRingHom.toAlgebra
+    have : IsScalarTower A₀ R₁' R₁ :=
       IsScalarTower.of_algebraMap_eq (R := A₀) (S := R₁') (A := R₁) fun a => (j.commutes a).symm
 
-    haveI : Module.Flat R₁ (R₁ ⊗[R₁'] (R₁' ⊗[A₀] B₀₀)) := inferInstance
-    haveI : Module.Flat R₁ (R₁ ⊗[A₀] B₀₀) :=
+    have : Module.Flat R₁ (R₁ ⊗[R₁'] (R₁' ⊗[A₀] B₀₀)) := inferInstance
+    have : Module.Flat R₁ (R₁ ⊗[A₀] B₀₀) :=
       Module.Flat.of_linearEquiv
         (TensorProduct.AlgebraTensorModule.cancelBaseChange A₀ R₁' R₁ R₁ B₀₀).symm
     exact (flat_iff_of_model e₀ R₁).mpr inferInstance

@@ -1,13 +1,4 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawKernel
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.EndomorphismExtension
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.EndomorphismDegree
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.MultiplicationMap.JacobianUnramifiedOfUnit
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.EndomorphismDegree.JacobianEtaleKernelCardinality
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.EndomorphismDegree.JacobianMultiplicationDegreeInvertible
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_natCard_isTorsionPoint_eq_pow_of_natCast_ne_zero
 attribute [-instance] AlgebraicGeometry.Scheme.PresheafOfModules.symmetricCategory SheafOfModules.instFaithfulRingSheafPModToPMod SheafOfModules.symmetricCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalClosed SheafOfModules.instFullRingSheafPModToPMod SheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.Modules.symmetricCategory SheafOfModules.monoidalClosed SheafOfModules.instIsLocalizationPModRingSheafSheafifyFunctorPresheafW SheafOfModules.sheafifyFunctor_monoidal AlgebraicGeometry.Scheme.Modules.monoidalClosed AlgebraicGeometry.instMonoidalPresheafOfModulesModulesSheafify AlgebraicGeometry.Scheme.Modules.monoidalCategory PresheafOfModules.instMonoidalClosed PresheafOfModules.InternalHom.instModuleCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies PresheafOfModules.InternalHom.instModuleCarrierObjOppositeRingCatCompCommRingCatForget₂RingHomCarrierCarrierAbPresheaf PresheafOfModules.InternalHom.instSMulCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies AlgebraicGeometry.Scheme.Hom.opensMapFinal AlgebraicGeometry.RelPicard.RigidifiedLineBundle.setoid AlgebraicGeometry.RelPicard.RigidifiedLineBundle.instInhabited AlgebraicGeometry.OModulePresheaf.isScalarTower AlgebraicGeometry.Scheme.OrderedAffineCover.instLinearOrder AlgebraicGeometry.OModulePresheaf.module AlgebraicGeometry.Scheme.OrderedAffineCover.instFintype AlgebraicGeometry.Scheme.OrderedAffineCover.instFintypeIdx AlgebraicGeometry.OModulePresheaf.addCommGroup AlgebraicGeometry.Scheme.OrderedAffineCover.instDecidableEqIdx AlgebraicGeometry.OModulePresheaf.moduleSections TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing
@@ -40,7 +31,7 @@ namespace TorsionPointCount
 theorem locallyOfFinitePresentation_of_field (K : Type u) [Field K] {X : Scheme.{u}}
     (q : X ⟶ Spec (CommRingCat.of K)) [LocallyOfFiniteType q] :
     LocallyOfFinitePresentation q := by
-  haveI : IsNoetherianRing (Γ(Spec (CommRingCat.of K), ⊤) : CommRingCat.{u}) :=
+  have : IsNoetherianRing (Γ(Spec (CommRingCat.of K), ⊤) : CommRingCat.{u}) :=
     isNoetherianRing_of_ringEquiv K
       (Scheme.ΓSpecIso (CommRingCat.of K)).symm.commRingCatIsoToRingEquiv
   have h := (HasRingHomProperty.iff_of_source_openCover (P := @LocallyOfFiniteType)
@@ -56,21 +47,21 @@ theorem etale_endKerStr_nsmul (L : RelativeGroupLaw K f) (hc : L.IsCommutative)
     [LocallyOfFiniteType f] (n : ℕ) (hn : (n : K) ≠ 0) :
     Etale (L.endKerStr (L.nsmul f n RelativeGroupLaw.idPoint)) := by
   have hunit : IsUnit (n : K) := isUnit_iff_ne_zero.mpr hn
-  haveI hfu : FormallyUnramified (L.schemeNsmul n) :=
+  have hfu : FormallyUnramified (L.schemeNsmul n) :=
     GoodReductionJacobian.RelativeGroupLaw.formallyUnramified_schemeNsmul_of_isUnit_of_isLocalRing
       L (fun t x y => hc t x y) n hunit
-  haveI : FormallyUnramified (L.nsmul f n RelativeGroupLaw.idPoint).1 := hfu
-  haveI : LocallyOfFiniteType ((L.nsmul f n RelativeGroupLaw.idPoint).1 ≫ f) := by
+  have : FormallyUnramified (L.nsmul f n RelativeGroupLaw.idPoint).1 := hfu
+  have : LocallyOfFiniteType ((L.nsmul f n RelativeGroupLaw.idPoint).1 ≫ f) := by
     rw [(L.nsmul f n RelativeGroupLaw.idPoint).2]; infer_instance
-  haveI : LocallyOfFiniteType (L.nsmul f n RelativeGroupLaw.idPoint).1 :=
+  have : LocallyOfFiniteType (L.nsmul f n RelativeGroupLaw.idPoint).1 :=
     locallyOfFiniteType_of_comp _ f
-  haveI : FormallyUnramified (L.endKerStr (L.nsmul f n RelativeGroupLaw.idPoint)) :=
+  have : FormallyUnramified (L.endKerStr (L.nsmul f n RelativeGroupLaw.idPoint)) :=
     MorphismProperty.pullback_snd _ _ inferInstance
-  haveI : LocallyOfFiniteType (L.endKerStr (L.nsmul f n RelativeGroupLaw.idPoint)) :=
+  have : LocallyOfFiniteType (L.endKerStr (L.nsmul f n RelativeGroupLaw.idPoint)) :=
     MorphismProperty.pullback_snd _ _ inferInstance
-  haveI : LocallyOfFinitePresentation (L.endKerStr (L.nsmul f n RelativeGroupLaw.idPoint)) :=
+  have : LocallyOfFinitePresentation (L.endKerStr (L.nsmul f n RelativeGroupLaw.idPoint)) :=
     locallyOfFinitePresentation_of_field K _
-  haveI : Flat (L.endKerStr (L.nsmul f n RelativeGroupLaw.idPoint)) := inferInstance
+  have : Flat (L.endKerStr (L.nsmul f n RelativeGroupLaw.idPoint)) := inferInstance
   exact Etale.of_formallyUnramified_of_flat _
 
 end Etale
@@ -110,8 +101,8 @@ theorem natCard_isTorsionPoint_eq_pow
     (g : ℕ) [SmoothOfRelativeDimension g f] (n : ℕ) (hn : (n : K) ≠ 0) :
     Nat.card {x : SchemeHomOver (𝟙 (Spec (CommRingCat.of K))) f //
         L.IsTorsionPoint (𝟙 (Spec (CommRingCat.of K))) n x} = n ^ (2 * g) := by
-  haveI : IsProper f := hA.proper
-  haveI : Etale (L.endKerStr (L.nsmul f n RelativeGroupLaw.idPoint)) :=
+  have : IsProper f := hA.proper
+  have : Etale (L.endKerStr (L.nsmul f n RelativeGroupLaw.idPoint)) :=
     etale_endKerStr_nsmul L hc n hn
   obtain ⟨-, -, hcard⟩ :=
     GoodReductionJacobian.RelativeGroupLaw.isFinite_endKerStr_and_natCard_eq_endDegree_of_etale

@@ -1,4 +1,3 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModularCurve.KroneckerReduction
 
 noncomputable section

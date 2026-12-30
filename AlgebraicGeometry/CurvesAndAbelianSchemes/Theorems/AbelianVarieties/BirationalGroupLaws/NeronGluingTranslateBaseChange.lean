@@ -1,7 +1,3 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.Reduced
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.BirationalGroupLaws.NeronGraphClosure
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.BirationalGroupLaws.NeronGluingTranslateDenseOpen
 section
@@ -47,7 +43,7 @@ theorem dense_preimage_of_isPullback {P Y W T : Scheme.{u}} (f : P ⟶ Y) (x : Y
     refine IsPullback.of_right (h₁₂ := f.fiberι x) (v₁₃ := f) (h₂₂ := Y.fromSpecResidueField x) ?_ he₂ hF
     rw [he₁]
     exact sq.flip
-  haveI : UniversallyOpen e :=
+  have : UniversallyOpen e :=
     MorphismProperty.of_isPullback (P := @UniversallyOpen) sq'.flip inferInstance
   have h1 : Dense ((f.fiberι x) ⁻¹' S) := (dense_fibre_iff f x S).mp hS
   have h2 : lam ⁻¹' S = e ⁻¹' ((f.fiberι x) ⁻¹' S) := by
@@ -369,11 +365,11 @@ section General
 
 theorem exists_lift_of_isClosedImmersion {D G Z : Scheme.{u}} [IsReduced D] (f : D ⟶ Z) (γ : G ⟶ Z)
     [IsClosedImmersion γ] (h : Set.range f.base ⊆ Set.range γ.base) : ∃ g : D ⟶ G, g ≫ γ = f := by
-  haveI : Surjective (pullback.fst f γ) := ⟨by
+  have : Surjective (pullback.fst f γ) := ⟨by
     rw [← Set.range_eq_univ, Scheme.Pullback.range_fst, Set.eq_univ_iff_forall]
     intro d
     exact h ⟨d, rfl⟩⟩
-  haveI : IsIso (pullback.fst f γ) := isIso_of_isClosedImmersion_of_surjective _
+  have : IsIso (pullback.fst f γ) := isIso_of_isClosedImmersion_of_surjective _
   exact ⟨inv (pullback.fst f γ) ≫ pullback.snd f γ, by
     rw [Category.assoc, ← pullback.condition, IsIso.inv_hom_id_assoc]⟩
 
@@ -435,8 +431,8 @@ theorem inl_or_inr (p : ↑(pushout f g)) :
     | right => exact Or.inr ⟨xi, h⟩
 
 theorem isPullback_inl_inr : IsPullback f g (pushout.inl f g) (pushout.inr f g) := by
-  haveI := isOpenImmersion_inl f g
-  haveI := isOpenImmersion_inr f g
+  have := isOpenImmersion_inl f g
+  have := isOpenImmersion_inr f g
   have hrange : Set.range (pullback.snd (pushout.inl f g) (pushout.inr f g)).base = Set.range g.base := by
     rw [Scheme.Pullback.range_snd]
     ext c
@@ -653,7 +649,7 @@ theorem smooth_gluedStructureMap [Smooth y] : Smooth (yg y γ a ha) :=
   of_openCover_gluedStructureMap y γ a ha @Smooth inferInstance inferInstance
 
 theorem quasiCompact_gluedStructureMap [QuasiCompact y] : QuasiCompact (yg y γ a ha) := by
-  haveI : CompactSpace Y := (HasAffineProperty.iff_of_isAffine (P := @QuasiCompact)).mp ‹QuasiCompact y›
+  have : CompactSpace Y := (HasAffineProperty.iff_of_isAffine (P := @QuasiCompact)).mp ‹QuasiCompact y›
   refine (HasAffineProperty.iff_of_isAffine (P := @QuasiCompact)).mpr ⟨?_⟩
   have h : (Set.univ : Set ↑(Yg y γ a ha)) =
       Set.range (ιg y γ a ha).base ∪ Set.range (τg y γ a ha).base := by
@@ -850,8 +846,8 @@ theorem exists_pτ_eq_and_exists_pι_eq [IsSeparated y] (u : ↑(U : Scheme.{u})
     (∃ g : ↑(Ga y γ a ha), (pτ y γ a ha).base g = (U.ι ≫ pullback.snd y y).base u) ∧
       (∃ g : ↑(Ga y γ a ha), (pι y γ a ha).base g = m.1.base u) := by
 
-  haveI : IsClosedImmersion (a ≫ y) := by rw [ha]; infer_instance
-  haveI : IsClosedImmersion a := IsClosedImmersion.of_comp a y
+  have : IsClosedImmersion (a ≫ y) := by rw [ha]; infer_instance
+  have : IsClosedImmersion a := IsClosedImmersion.of_comp a y
 
   set w : Spec ((U : Scheme.{u}).residueField u) ⟶ (U : Scheme.{u}) := (U : Scheme.{u}).fromSpecResidueField u
   have hrange : Set.range (w ≫ U.ι ≫ pullback.fst y y).base ⊆ Set.range a.base := by
@@ -917,7 +913,7 @@ theorem mem_of_dense_fibre [TopologicalSpace.NoetherianSpace Y] (W : Set Y) (hW 
   have hemb : Topology.IsEmbedding e.base := e.isEmbedding
   have hrange : Set.range e.base = y.base ⁻¹' {s} := y.range_fiberι s
   obtain ⟨ξ, hξ⟩ : x ∈ Set.range e.base := by rw [hrange]; exact hxs
-  haveI : TopologicalSpace.NoetherianSpace ↑(y.fiber s) := hemb.isInducing.noetherianSpace
+  have : TopologicalSpace.NoetherianSpace ↑(y.fiber s) := hemb.isInducing.noetherianSpace
 
   have hd' : Dense (e.base ⁻¹' W) := by
     rw [hemb.isInducing.dense_iff]
@@ -947,8 +943,8 @@ theorem dense_fibre_leftSlice [IsSeparated y] (S : Set ↑(pullback y y)) (s : S
       ↑(pullback y y)) ⁻¹' S)) :
     Dense ((Subtype.val : {b : ↑Y // y.base b = s} → ↑Y) ⁻¹' ((jA y a ha).base ⁻¹' S)) := by
 
-  haveI : IsClosedImmersion (jA y a ha ≫ pullback.snd y y) := by rw [pullback.lift_snd]; infer_instance
-  haveI : IsClosedImmersion (jA y a ha) := IsClosedImmersion.of_comp (jA y a ha) (pullback.snd y y)
+  have : IsClosedImmersion (jA y a ha ≫ pullback.snd y y) := by rw [pullback.lift_snd]; infer_instance
+  have : IsClosedImmersion (jA y a ha) := IsClosedImmersion.of_comp (jA y a ha) (pullback.snd y y)
   have hainj : Function.Injective a.base := by
     intro s₁ s₂ h
     have := congrArg y.base h
@@ -1039,13 +1035,13 @@ theorem solution
         w.1 ≫ U.ι ≫ pullback.fst y y = t ≫ a → w.1 ≫ U.ι ≫ pullback.snd y y = x.1 →
         x.1 ≫ τ.1 = w.1 ≫ m.1 ≫ ι.1) := by
 
-  haveI := isOpenImmersion_pτ y γ a ha
-  haveI := isOpenImmersion_pι y γ a ha
+  have := isOpenImmersion_pτ y γ a ha
+  have := isOpenImmersion_pι y γ a ha
 
-  haveI : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian y
-  haveI : CompactSpace ↑Y := (HasAffineProperty.iff_of_isAffine (P := @QuasiCompact)).mp ‹QuasiCompact y›
-  haveI : IsNoetherian Y := {}
-  haveI : IsReduced (U : Scheme.{u}) :=
+  have : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian y
+  have : CompactSpace ↑Y := (HasAffineProperty.iff_of_isAffine (P := @QuasiCompact)).mp ‹QuasiCompact y›
+  have : IsNoetherian Y := {}
+  have : IsReduced (U : Scheme.{u}) :=
     AlgebraicGeometry.Smooth.isReduced_of_isReduced_of_isLocallyNoetherian (U.ι ≫ pullback.fst y y ≫ y)
   obtain ⟨g₀, hg₀⟩ := exists_lift_of_isClosedImmersion (auxiliaryConstruction₅ y U m) γ hγ
 
@@ -1167,11 +1163,11 @@ section General
 
 theorem exists_lift_of_isClosedImmersion {D G Z : Scheme.{u}} [IsReduced D] (f : D ⟶ Z) (γ : G ⟶ Z)
     [IsClosedImmersion γ] (h : Set.range f.base ⊆ Set.range γ.base) : ∃ g : D ⟶ G, g ≫ γ = f := by
-  haveI : Surjective (pullback.fst f γ) := ⟨by
+  have : Surjective (pullback.fst f γ) := ⟨by
     rw [← Set.range_eq_univ, Scheme.Pullback.range_fst, Set.eq_univ_iff_forall]
     intro d
     exact h ⟨d, rfl⟩⟩
-  haveI : IsIso (pullback.fst f γ) := isIso_of_isClosedImmersion_of_surjective _
+  have : IsIso (pullback.fst f γ) := isIso_of_isClosedImmersion_of_surjective _
   exact ⟨inv (pullback.fst f γ) ≫ pullback.snd f γ, by
     rw [Category.assoc, ← pullback.condition, IsIso.inv_hom_id_assoc]⟩
 
@@ -1213,11 +1209,11 @@ theorem maximal_fst_of_maximal {X S Z : Scheme.{u}} (f : X ⟶ S) (g : Z ⟶ S) 
   let e₁ := f.fiberι (g.base z)
   obtain ⟨ζ, hζ⟩ : p ∈ Set.range e₂.base := by
     rw [Scheme.Hom.range_fiberι]; exact hz
-  haveI : Flat (Spec.map (g.residueFieldMap z)) := by
+  have : Flat (Spec.map (g.residueFieldMap z)) := by
     rw [HasRingHomProperty.Spec_iff (P := @Flat)]
-    letI := (g.residueFieldMap z).hom.toAlgebra
+    let := (g.residueFieldMap z).hom.toAlgebra
     exact Module.Flat.of_free
-  haveI : Flat φ := by rw [← sq.isoPullback_hom_fst]; infer_instance
+  have : Flat φ := by rw [← sq.isoPullback_hom_fst]; infer_instance
   have hφp : e₁.base (φ.base ζ) = (pullback.fst f g).base p := by
     rw [← Scheme.Hom.comp_apply]
     change (φ ≫ f.fiberι (g.base z)).base ζ = _
@@ -1700,22 +1696,22 @@ theorem nonempty_glued : Nonempty (Glued C) := by
   obtain ⟨G, γ, hγ, -, hΓ, hq12, hq13, hq23, -⟩ :=
     NeronModelInfra.exists_isClosedImmersion_range_eq_closure_isOpenImmersion_of_forall_dense_preimage_fibre
       C.yp C.Up mp h1 h2 h3 h4 h5 h6 h7 h8 h9
-  haveI := hγ
-  haveI := hq12
-  haveI := hq13
-  haveI := hq23
+  have := hγ
+  have := hq12
+  have := hq13
+  have := hq23
   have hsub : Set.range (pullback.lift (f := pullback.fst C.yp C.yp ≫ C.yp) (g := C.yp) C.Up.ι mp.1 mp.2.symm).base ⊆
       Set.range γ.base := hΓ ▸ subset_closure
 
   obtain ⟨Y'', y'', jj, τ, hsm, hsep, hloft, hqc, hjj, hτ, hcov, fibre_maximal_mem_range, -, hpb, htr⟩ :=
     NeronModelInfra.exists_isSeparated_isOpenImmersion_isPullback_glue_translate_of_isClosedImmersion_of_section
       C.yp C.Up mp h1 h4 γ hsub C.ap C.section_comp_structureMap_eq_id
-  haveI := hsm
-  haveI := hsep
-  haveI := hloft
-  haveI := hqc
-  haveI := hjj
-  haveI := hτ
+  have := hsm
+  have := hsep
+  have := hloft
+  have := hqc
+  have := hjj
+  have := hτ
 
   obtain ⟨U'', m'', g₁, g₂, g₃, g₄, g₅, g₆, g₇, g₈, g₉, gext⟩ :=
     NeronModelInfra.exists_opens_forall_dense_preimage_fibre_of_isPullback_glue_translate_of_section
@@ -1861,9 +1857,9 @@ theorem progress (G : Glued C) :
     NeronModelInfra.exists_isClosedImmersion_range_eq_closure_isOpenImmersion_of_forall_dense_preimage_fibre
       G.y'' G.U'' G.m'' G.hS''.hU₁ G.hS''.hU₂ G.hS''.hΦ G.hS''.hΦ₁ G.hS''.hΦ₂ G.hS''.hΨ G.hS''.hΨ₁ G.hS''.hΨ₂
       G.hS''.hassoc
-  haveI := hγ₂
+  have := hγ₂
   let q12 : G₂ ⟶ pullback G.y'' G.y'' := γ₂ ≫ pullback.fst (pullback.fst G.y'' G.y'' ≫ G.y'') G.y''
-  haveI : IsOpenImmersion q12 := hq₁₂
+  have : IsOpenImmersion q12 := hq₁₂
   let auxiliaryConstruction₅ : (G.U'' : Scheme.{u}) ⟶ pullback (pullback.fst G.y'' G.y'' ≫ G.y'') G.y'' :=
     pullback.lift (f := pullback.fst G.y'' G.y'' ≫ G.y'') (g := G.y'') G.U''.ι G.m''.1 G.m''.2.symm
   have hsub : Set.range auxiliaryConstruction₅.base ⊆ Set.range γ₂.base := hΓ₂ ▸ subset_closure
@@ -1884,7 +1880,7 @@ theorem progress (G : Glued C) :
     change (γ₂ ≫ pullback.fst _ _).base g = u
     rw [Scheme.Hom.comp_apply, hg, ← Scheme.Hom.comp_apply, pullback.lift_fst]
     rfl
-  haveI : IsReduced (G.U'' : Scheme.{u}) :=
+  have : IsReduced (G.U'' : Scheme.{u}) :=
     AlgebraicGeometry.Smooth.isReduced_of_isReduced_of_isLocallyNoetherian
       (G.U''.ι ≫ pullback.fst G.y'' G.y'' ≫ G.y'')
   obtain ⟨g₀, hg₀⟩ := exists_lift_of_isClosedImmersion auxiliaryConstruction₅ γ₂ hsub

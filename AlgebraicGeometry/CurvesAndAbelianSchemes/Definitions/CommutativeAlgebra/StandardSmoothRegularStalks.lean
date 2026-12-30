@@ -1,4 +1,3 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CommutativeAlgebra.SmoothAlgebraRegularStalks
 
 set_option autoImplicit false
@@ -20,25 +19,25 @@ theorem smooth_regular_stalks_of_standardSmooth_case
           IsRegularLocalRing (Localization.AtPrime q)) :
     SmoothFieldFiberRegularStalksInput.{u} := by
   intro k A _ _ _ hsm p hp
-  haveI : Algebra.Smooth k A := hsm
+  have : Algebra.Smooth k A := hsm
 
   obtain ⟨f, hf, hstd⟩ := Algebra.IsSmoothAt.exists_notMem_isStandardSmooth k p
 
   have hdisj : Disjoint (Submonoid.powers f : Set A) (p : Set A) :=
     (Ideal.disjoint_powers_iff_notMem_of_isPrime f).mpr hf
-  haveI hq : (p.map (algebraMap A (Localization.Away f))).IsPrime :=
+  have hq : (p.map (algebraMap A (Localization.Away f))).IsPrime :=
     IsLocalization.isPrime_of_isPrime_disjoint (Submonoid.powers f)
       (Localization.Away f) p hp hdisj
   have hcomap : (p.map (algebraMap A (Localization.Away f))).comap
       (algebraMap A (Localization.Away f)) = p :=
-    IsLocalization.comap_map_of_isPrime_disjoint (Submonoid.powers f)
+    IsLocalization.under_map_of_isPrime_disjoint (Submonoid.powers f)
       (Localization.Away f) hp hdisj
 
-  haveI : IsRegularLocalRing
+  have : IsRegularLocalRing
       (Localization.AtPrime (p.map (algebraMap A (Localization.Away f)))) :=
     hss k (Localization.Away f) hstd (p.map (algebraMap A (Localization.Away f)))
 
-  haveI : IsLocalization p.primeCompl
+  have : IsLocalization p.primeCompl
       (Localization.AtPrime (p.map (algebraMap A (Localization.Away f)))) :=
     isLocalization_primeCompl_congr hcomap _
   exact IsRegularLocalRing.of_ringEquiv
@@ -51,7 +50,7 @@ theorem standardSmooth_case_of_smooth_regular_stalks
     (k B : Type u) [Field k] [CommRing B] [Algebra k B]
     (hstd : Algebra.IsStandardSmooth k B) (q : Ideal B) [q.IsPrime] :
     IsRegularLocalRing (Localization.AtPrime q) := by
-  haveI := hstd
+  have := hstd
   exact hinput k B inferInstance q
 
 theorem smooth_regular_stalks_iff_standardSmooth_case :
@@ -66,13 +65,13 @@ theorem isRegularLocalRing_atPrime_of_isPrincipalIdealRing
     (A : Type*) [CommRing A] [IsDomain A] [IsPrincipalIdealRing A]
     (p : Ideal A) [p.IsPrime] :
     IsRegularLocalRing (Localization.AtPrime p) := by
-  haveI : IsDedekindDomain A := inferInstance
-  haveI : IsRegularRing A := inferInstance
+  have : IsDedekindDomain A := inferInstance
+  have : IsRegularRing A := inferInstance
   exact IsRegularRing.isRegularLocalRing_localization p
 
 theorem isRegularRing_polynomial_field (k : Type*) [Field k] :
     IsRegularRing (Polynomial k) := by
-  haveI : IsDedekindDomain (Polynomial k) := inferInstance
+  have : IsDedekindDomain (Polynomial k) := inferInstance
   infer_instance
 
 theorem isRegularLocalRing_atPrime_polynomial_field
@@ -97,12 +96,12 @@ theorem isRegularLocalRing_atPrime_of_isReduced_of_minimalPrimes
     (A : Type*) [CommRing A] [IsNoetherianRing A] [IsReduced A]
     (p : Ideal A) [p.IsPrime] (hp : p ∈ minimalPrimes A) :
     IsRegularLocalRing (Localization.AtPrime p) := by
-  haveI : IsNoetherianRing (Localization.AtPrime p) := inferInstance
-  haveI : Ring.KrullDimLE 0 (Localization.AtPrime p) :=
+  have : IsNoetherianRing (Localization.AtPrime p) := inferInstance
+  have : Ring.KrullDimLE 0 (Localization.AtPrime p) :=
     Ring.KrullDimLE.of_isLocalization p hp (Localization.AtPrime p)
-  haveI : IsArtinianRing (Localization.AtPrime p) :=
+  have : IsArtinianRing (Localization.AtPrime p) :=
     IsNoetherianRing.isArtinianRing_of_krullDimLE_zero
-  haveI : IsReduced (Localization.AtPrime p) := inferInstance
+  have : IsReduced (Localization.AtPrime p) := inferInstance
   exact SmoothFieldFiberRegularStalks.isRegularLocalRing_of_isField _
     (IsArtinianRing.isField_of_isReduced_of_isLocalRing (Localization.AtPrime p))
 

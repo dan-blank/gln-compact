@@ -1,4 +1,3 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.QuaternionAlgebra.SubmoduleFiniteAdeleBox
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.QuaternionAlgebra.Order
 

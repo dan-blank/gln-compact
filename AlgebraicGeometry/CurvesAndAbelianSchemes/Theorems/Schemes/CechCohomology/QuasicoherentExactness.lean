@@ -1,7 +1,6 @@
 import Mathlib.AlgebraicGeometry.Morphisms.Separated
 import Mathlib.RingTheory.LocalProperties.Submodule
 import Mathlib.RingTheory.Localization.Away.Basic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.OrderedAffineCover
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.CoverOfOpen
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
@@ -335,13 +334,13 @@ theorem htpy_rel (i : ℕ) :
   refine LinearMap.ext fun z => funext fun σ => ?_
   simp only [LinearMap.add_apply, LinearMap.comp_apply, LinearMap.id_apply, Pi.add_apply]
   by_cases hσ : i₀ ∈ altImg K σ
-  · rw [htpy_apply F K i₀ hi₀, dif_pos hσ, add_zero, dOf_apply]
+  · rw [htpy_apply F K i₀ hi₀, dite_eq_left hσ, add_zero, dOf_apply]
     set p₀ := altPos K σ i₀ hσ with hp₀
     have hjp₀ : i₀ ∉ altImg K (K.face σ p₀) := by
       rw [altImg_altFace, hp₀, altIdx_val_altPos]
       exact Finset.notMem_erase _ _
     rw [Finset.sum_eq_single p₀]
-    · rw [htpy_apply F K i₀ hi₀, dif_neg hjp₀,
+    · rw [htpy_apply F K i₀ hi₀, dite_eq_right hjp₀,
         altFace_altPos K σ i₀ hσ hjp₀, map_zsmul, smul_smul,
         ← pow_add, Even.neg_one_pow ⟨_, rfl⟩, one_smul,
         F.res_res,
@@ -355,9 +354,9 @@ theorem htpy_rel (i : ℕ) :
         have h1 : σ.1 j = σ.1 p₀ :=
           heq.symm.trans (altIdx_val_altPos K σ i₀ hσ).symm
         exact σ.2.injective h1
-      rw [htpy_apply F K i₀ hi₀, dif_pos hjmem, map_zero, smul_zero]
+      rw [htpy_apply F K i₀ hi₀, dite_eq_left hjmem, map_zero, smul_zero]
     · intro h; exact absurd (Finset.mem_univ _) h
-  · rw [htpy_apply F K i₀ hi₀, dif_neg hσ,
+  · rw [htpy_apply F K i₀ hi₀, dite_eq_right hσ,
       dOf_apply F K (i + 1) z,
       Fin.sum_univ_succAbove _ (insPos K σ i₀ hσ), map_add, smul_add,
       map_zsmul, smul_smul, ← pow_add, Even.neg_one_pow ⟨_, rfl⟩, one_smul,
@@ -369,7 +368,7 @@ theorem htpy_rel (i : ℕ) :
     refine Finset.sum_eq_zero fun p _ => ?_
     have hjp := notMem_altImg_altFace K i₀ σ hσ p
     obtain ⟨heq, hparity⟩ := sign_rel K i₀ σ hσ p
-    rw [htpy_apply F K i₀ hi₀, dif_neg hjp,
+    rw [htpy_apply F K i₀ hi₀, dite_eq_right hjp,
       map_zsmul, smul_smul, ← pow_add, F.res_res,
       map_zsmul, smul_smul, ← pow_add, F.res_res,
       altC_at_eq F K z heq _
@@ -562,8 +561,8 @@ theorem smul_pow_mem_range (hF : F.IsQuasicoherent) (hW : IsAffineOpen W)
     (hz : dOf F K (p + 1) z = 0) :
     letI := moduleW_altC π F K (p + 1)
     ∃ N : ℕ, f ^ N • z ∈ rangeW π F K p := by
-  letI := moduleW_altC π F K (p + 1)
-  letI := moduleW_altC π F K p
+  let := moduleW_altC π F K (p + 1)
+  let := moduleW_altC π F K p
   set Kf := restrictBasic π K hW f with hKf
   have hi₀f : Kf.U i₀ = V.basicOpen f := inf_eq_right.mpr hfi
   have hzf : dOf F Kf (p + 1) (resBasic π F K hW f (p + 1) z) = 0 := by
@@ -619,7 +618,7 @@ theorem smul_pow_mem_range (hF : F.IsQuasicoherent) (hW : IsAffineOpen W)
 
 theorem affine_acyclic (hF : F.IsQuasicoherent) (hW : IsAffineOpen W) (p : ℕ) :
     LinearMap.ker (dOf F K (p + 1)) ≤ LinearMap.range (dOf F K p) := by
-  letI := moduleW_altC π F K (p + 1)
+  let := moduleW_altC π F K (p + 1)
   intro z hz
   obtain ⟨s, ιs, hspan, hle⟩ := exists_refinement K hW
   have : z ∈ rangeW π F K p :=

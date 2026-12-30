@@ -1,5 +1,4 @@
 import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoAffineOpenCover
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicGeometry.TwoChartCechSections
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
@@ -143,7 +142,7 @@ noncomputable def pushEquivSections (U : X'.Opens) :
     invFun := fun m => (show Γ(M, φ.hom ⁻¹ᵁ U) from m)
     map_add' := fun a b => rfl
     map_smul' := fun r m => by
-      letI := algebraOfHom x (φ.hom ⁻¹ᵁ U); letI := algebraOfHom x' U
+      let := algebraOfHom x (φ.hom ⁻¹ᵁ U); let := algebraOfHom x' U
       show (algebraMap R Γ(X, φ.hom ⁻¹ᵁ U) r) • m
         = (φ.hom.app U (algebraMap R Γ(X', U) r)) • (show Γ(M, φ.hom ⁻¹ᵁ U) from m)
       congr 1

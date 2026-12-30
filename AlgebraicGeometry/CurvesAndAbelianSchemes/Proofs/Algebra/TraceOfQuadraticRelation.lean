@@ -4,7 +4,6 @@ import Mathlib.LinearAlgebra.Trace
 import Mathlib.LinearAlgebra.Determinant
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.LinearCombination
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 namespace FermatProofs.S_LinearMap_trace_eq_of_sq_sub_smul_add_eq_zero_of_det_eq
 
 open Polynomial

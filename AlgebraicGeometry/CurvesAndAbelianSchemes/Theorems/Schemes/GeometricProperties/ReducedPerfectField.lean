@@ -70,7 +70,7 @@ theorem isReduced_tensor_of_forall_minimalPrimes {k : Type v} [Field k] {A : Typ
       Module.Flat.lTensor_preserves_injective_linearMap _ (toProd_injective k)
     intro x y hxy
     exact h1 hxy
-  haveI : ∀ p : MinP A, IsReduced (K ⊗[k] B p) := fun p => h p.1 p.2
+  have : ∀ p : MinP A, IsReduced (K ⊗[k] B p) := fun p => h p.1 p.2
   exact isReduced_of_injective (e.toAlgHom.comp m) (e.injective.comp hm)
 
 end F1
@@ -213,10 +213,10 @@ section FieldCase
 
 theorem isReduced_tensor_of_isSeparable (F E L : Type*) [Field F] [Field E] [Field L] [Algebra F E] [Algebra F L]
     [Algebra.IsSeparable F L] [Algebra.EssFiniteType F L] : IsReduced (L ⊗[F] E) := by
-  haveI : Algebra.FormallyEtale F L := Algebra.FormallyEtale.of_isSeparable F L
-  haveI : Algebra.FormallyUnramified E (E ⊗[F] L) := inferInstance
-  haveI : Algebra.EssFiniteType E (E ⊗[F] L) := inferInstance
-  haveI : IsReduced (E ⊗[F] L) := Algebra.FormallyUnramified.isReduced_of_field E (E ⊗[F] L)
+  have : Algebra.FormallyEtale F L := Algebra.FormallyEtale.of_isSeparable F L
+  have : Algebra.FormallyUnramified E (E ⊗[F] L) := inferInstance
+  have : Algebra.EssFiniteType E (E ⊗[F] L) := inferInstance
+  have : IsReduced (E ⊗[F] L) := Algebra.FormallyUnramified.isReduced_of_field E (E ⊗[F] L)
   exact isReduced_of_injective (Algebra.TensorProduct.comm F L E) (Algebra.TensorProduct.comm F L E).injective
 
 theorem isReduced_tensor_of_injective {k F K E L : Type*} [Field k] [Field F] [Field K] [Field E] [Field L]
@@ -224,7 +224,7 @@ theorem isReduced_tensor_of_injective {k F K E L : Type*} [Field k] [Field F] [F
     [Algebra k L] [Algebra F L] [IsScalarTower k F L] [Algebra.IsSeparable F L] [Algebra.EssFiniteType F L]
     (hψ : Function.Injective (Algebra.TensorProduct.lift (Algebra.ofId F E) (IsScalarTower.toAlgHom k K E)
       (fun _ _ => Commute.all _ _) : F ⊗[k] K →ₐ[F] E)) : IsReduced (K ⊗[k] L) := by
-  haveI : IsReduced (L ⊗[F] E) := isReduced_tensor_of_isSeparable F E L
+  have : IsReduced (L ⊗[F] E) := isReduced_tensor_of_isSeparable F E L
   set ψ : F ⊗[k] K →ₐ[F] E := Algebra.TensorProduct.lift (Algebra.ofId F E) (IsScalarTower.toAlgHom k K E)
       (fun _ _ => Commute.all _ _) with hψdef
 
@@ -243,9 +243,9 @@ theorem isReduced_tensor_of_adjoin_of_isSeparable {k : Type*} [Field k] (K : Typ
     {L : Type*} [Field L] [Algebra k L] {ι : Type*} (x : ι → L) (hx : AlgebraicIndependent k x)
     [Algebra.IsSeparable (IntermediateField.adjoin k (Set.range x)) L]
     [Algebra.EssFiniteType (IntermediateField.adjoin k (Set.range x)) L] : IsReduced (K ⊗[k] L) := by
-  letI : Algebra (IntermediateField.adjoin k (Set.range x)) (FractionRing (MvPolynomial ι K)) :=
+  let : Algebra (IntermediateField.adjoin k (Set.range x)) (FractionRing (MvPolynomial ι K)) :=
     (toEAlgHom K x hx).toRingHom.toAlgebra
-  haveI : IsScalarTower k (IntermediateField.adjoin k (Set.range x)) (FractionRing (MvPolynomial ι K)) :=
+  have : IsScalarTower k (IntermediateField.adjoin k (Set.range x)) (FractionRing (MvPolynomial ι K)) :=
     IsScalarTower.of_algebraMap_eq (fun c => ((toEAlgHom K x hx).commutes c).symm)
   refine isReduced_tensor_of_injective (F := IntermediateField.adjoin k (Set.range x))
     (E := FractionRing (MvPolynomial ι K)) ?_
@@ -272,9 +272,9 @@ theorem isReduced_tensor_field_of_perfectField {k : Type*} [Field k] [PerfectFie
     [Algebra.EssFiniteType k L] (K : Type*) [Field K] [Algebra k K] : IsReduced (K ⊗[k] L) := by
   obtain ⟨s, hs, hsep⟩ := exists_isTranscendenceBasis_and_isSeparable_of_perfectField k L
   have hrange : Set.range ((↑) : s → L) = (s : Set L) := Subtype.range_coe
-  haveI : Algebra.IsSeparable (IntermediateField.adjoin k (Set.range ((↑) : s → L))) L := by
+  have : Algebra.IsSeparable (IntermediateField.adjoin k (Set.range ((↑) : s → L))) L := by
     rw [hrange]; exact hsep
-  haveI : Algebra.EssFiniteType (IntermediateField.adjoin k (Set.range ((↑) : s → L))) L :=
+  have : Algebra.EssFiniteType (IntermediateField.adjoin k (Set.range ((↑) : s → L))) L :=
     Algebra.EssFiniteType.of_comp k _ L
   exact isReduced_tensor_of_adjoin_of_isSeparable K ((↑) : s → L) hs.1
 
@@ -283,12 +283,12 @@ p2m_reactivate "FermatProofs.S_Algebra_TensorProduct_isReduced_of_perfectField_o
 
 theorem main (k : Type*) [Field k] [PerfectField k] (A : Type*) [CommRing A] [Algebra k A] [Algebra.FiniteType k A]
     [IsReduced A] (K : Type*) [Field K] [Algebra k K] : IsReduced (K ⊗[k] A) := by
-  haveI : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing k A
+  have : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing k A
   refine isReduced_tensor_of_forall_minimalPrimes K (fun p hp => ?_)
-  haveI : p.IsPrime := hp.1.1
-  haveI : IsDomain (A ⧸ p) := Ideal.Quotient.isDomain p
-  haveI : Algebra.FiniteType k (A ⧸ p) := Algebra.FiniteType.trans (S := A) inferInstance inferInstance
-  haveI : Algebra.EssFiniteType k (FractionRing (A ⧸ p)) :=
+  have : p.IsPrime := hp.1.1
+  have : IsDomain (A ⧸ p) := Ideal.Quotient.isDomain p
+  have : Algebra.FiniteType k (A ⧸ p) := Algebra.FiniteType.trans (S := A) inferInstance inferInstance
+  have : Algebra.EssFiniteType k (FractionRing (A ⧸ p)) :=
     Algebra.EssFiniteType.comp k (A ⧸ p) (FractionRing (A ⧸ p))
   exact isReduced_tensor_field_of_perfectField (FractionRing (A ⧸ p)) K
 

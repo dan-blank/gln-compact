@@ -1,12 +1,7 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoAffineOpenCover
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GlobalSections.ProperFlatFinitePresentationLocal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Morphisms.GlobalSectionsFlatBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GlobalSections.UniversallyClosedReducedConnected
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.AbelianSchemes.JacobianGeometricallyIntegralOverField
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.AbelianSchemes.JacobianPullback
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_GoodReductionJacobian_AbelianSchemePropertyBundle_bijective_algebraMap_sections_pullback
 attribute [-instance] AlgebraicGeometry.SubalgebraStages.compactSpace_pullback AlgebraicGeometry.SubalgebraStages.quasiSeparatedSpace_pullback AlgebraicGeometry.SubalgebraStages.compactSpace_obj AlgebraicGeometry.SubalgebraStages.quasiSeparatedSpace_obj AlgebraicGeometry.SubalgebraStages.quasiCompact_snd AlgebraicGeometry.SubalgebraStages.isAffineHom_leg AlgebraicGeometry.SubalgebraStages.isAffineHom_trans AlgebraicGeometry.SubalgebraStages.isAffineHom_diagram_map AlgebraicGeometry.SubalgebraStages.quasiSeparated_snd AlgebraicGeometry.SubalgebraStages.isCofiltered_op IsDirectLimit.Module.instDirectLimitCoeLinearMapIdOfOfNonempty AlgebraicGeometry.ChowDatum.hι_closed AlgebraicGeometry.ChowDatumProj.hιN_closed AlgebraicGeometry.ChowDatumProj.hp_proper AlgebraicGeometry.ChowDatum.hp_isoU AlgebraicGeometry.ChowDatum.hp_proper AlgebraicGeometry.ProjSpace.algebraAway AlgebraicGeometry.ProjSpace.instIsProperProdOverπ AlgebraicGeometry.ChowDatumProj.hp_isoU AlgebraicGeometry.ProjSpace.isProper_π AlgebraicGeometry.ProjSpace.finiteType_mvPolynomial AdicCompletion.instIsLocalRingMaximalIdeal
@@ -31,14 +26,14 @@ theorem bijective_of_forall_isPushout {T B : Type u} [CommRing T] [CommRing B] (
         (CommRingCat.ofHom (ψ P)) (CommRingCat.ofHom (χ P)))
     (hψ : ∀ (P : Ideal T) [P.IsMaximal], Function.Bijective (ψ P)) :
     Function.Bijective φ := by
-  letI : Algebra T B := φ.toAlgebra
-  letI iBB : ∀ (P : Ideal T) [P.IsMaximal], Algebra B (Bp P) := fun P _ => (χ P).toAlgebra
-  letI iLB : ∀ (P : Ideal T) [P.IsMaximal], Algebra (Localization.AtPrime P) (Bp P) :=
+  let : Algebra T B := φ.toAlgebra
+  let iBB : ∀ (P : Ideal T) [P.IsMaximal], Algebra B (Bp P) := fun P _ => (χ P).toAlgebra
+  let iLB : ∀ (P : Ideal T) [P.IsMaximal], Algebra (Localization.AtPrime P) (Bp P) :=
     fun P _ => (ψ P).toAlgebra
-  letI iTB : ∀ (P : Ideal T) [P.IsMaximal], Algebra T (Bp P) := fun P _ => ((χ P).comp φ).toAlgebra
-  haveI ist1 : ∀ (P : Ideal T) [P.IsMaximal], IsScalarTower T B (Bp P) :=
+  let iTB : ∀ (P : Ideal T) [P.IsMaximal], Algebra T (Bp P) := fun P _ => ((χ P).comp φ).toAlgebra
+  have ist1 : ∀ (P : Ideal T) [P.IsMaximal], IsScalarTower T B (Bp P) :=
     fun P _ => IsScalarTower.of_algebraMap_eq' rfl
-  haveI ist2 : ∀ (P : Ideal T) [P.IsMaximal], IsScalarTower T (Localization.AtPrime P) (Bp P) :=
+  have ist2 : ∀ (P : Ideal T) [P.IsMaximal], IsScalarTower T (Localization.AtPrime P) (Bp P) :=
     fun P _ => IsScalarTower.of_algebraMap_eq' (by
       have h := congrArg CommRingCat.Hom.hom (hpush P).w
       simp only [CommRingCat.hom_comp, CommRingCat.hom_ofHom] at h
@@ -49,7 +44,7 @@ theorem bijective_of_forall_isPushout {T B : Type u} [CommRing T] [CommRing B] (
     CommRingCat.isPushout_iff_isPushout.mp (hpush P)
   let g : ∀ (P : Ideal T) [P.IsMaximal], B →ₗ[T] Bp P :=
     fun P _ => (IsScalarTower.toAlgHom T B (Bp P)).toLinearMap
-  haveI hg : ∀ (P : Ideal T) [P.IsMaximal], IsLocalizedModule.AtPrime P (g P) := fun P _ =>
+  have hg : ∀ (P : Ideal T) [P.IsMaximal], IsLocalizedModule.AtPrime P (g P) := fun P _ =>
     (isLocalizedModule_iff_isBaseChange P.primeCompl (Localization.AtPrime P) (g P)).mpr (hAP P).out
   refine bijective_of_isLocalized_maximal (R := T) (M := T) (N := B)
     (fun P _ => Localization.AtPrime P) (fun P _ => Algebra.linearMap T (Localization.AtPrime P))
@@ -72,22 +67,22 @@ theorem bijective_of_forall_isPushout {T B : Type u} [CommRing T] [CommRing B] (
 theorem geometricallyConnected_of_geometricallyIrreducible {X Y : Scheme.{u}} (f : X ⟶ Y)
     [GeometricallyIrreducible f] : GeometricallyConnected f :=
   ⟨fun K _ y Z fst snd h => by
-    haveI : IrreducibleSpace ↥Z :=
+    have : IrreducibleSpace ↥Z :=
       GeometricallyIrreducible.geometrically_irreducibleSpace (f := f) y fst snd h
     infer_instance⟩
 
 theorem bijective_appTop_of_isLocalRing {T : Type u} [CommRing T] [IsLocalRing T] {X : Scheme.{u}}
     {p : X ⟶ Spec (.of T)} (hp : AbelianSchemePropertyBundle T p) :
     Function.Bijective p.appTop := by
-  haveI := hp.proper
-  haveI := hp.smooth
-  letI : Field (T ⧸ IsLocalRing.maximalIdeal T) := Ideal.Quotient.field _
+  have := hp.proper
+  have := hp.smooth
+  let : Field (T ⧸ IsLocalRing.maximalIdeal T) := Ideal.Quotient.field _
   let ι : Spec (.of (T ⧸ IsLocalRing.maximalIdeal T)) ⟶ Spec (.of T) :=
     Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (IsLocalRing.maximalIdeal T)))
   have hk : AbelianSchemePropertyBundle (T ⧸ IsLocalRing.maximalIdeal T) (pullback.snd p ι) :=
     hp.of_isPullback (IsPullback.of_hasPullback p ι)
-  haveI : GeometricallyIntegral (pullback.snd p ι) := hk.geometricallyIntegral
-  haveI : GeometricallyConnected (pullback.snd p ι) :=
+  have : GeometricallyIntegral (pullback.snd p ι) := hk.geometricallyIntegral
+  have : GeometricallyConnected (pullback.snd p ι) :=
     geometricallyConnected_of_geometricallyIrreducible _
   have exists_place_above₆ :=
     bijective_appTop_of_universallyClosed_of_geometricallyReduced_of_geometricallyConnected
@@ -98,10 +93,10 @@ theorem bijective_appTop_of_isLocalRing {T : Type u} [CommRing T] [IsLocalRing T
 theorem bijective_appTop_of_abelianSchemePropertyBundle {T : Type u} [CommRing T] {X : Scheme.{u}}
     {p : X ⟶ Spec (.of T)} (hp : AbelianSchemePropertyBundle T p) :
     Function.Bijective p.appTop := by
-  haveI := hp.proper
-  haveI := hp.smooth
-  haveI : CompactSpace ↥X := QuasiCompact.compactSpace_of_compactSpace p
-  haveI : QuasiSeparatedSpace ↥X := quasiSeparatedSpace_of_quasiSeparated p
+  have := hp.proper
+  have := hp.smooth
+  have : CompactSpace ↥X := QuasiCompact.compactSpace_of_compactSpace p
+  have : QuasiSeparatedSpace ↥X := quasiSeparatedSpace_of_quasiSeparated p
   let φ : T →+* Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of T)).inv ≫ p.appTop).hom
   suffices hφ : Function.Bijective φ by
     have hiso : Function.Bijective (Scheme.ΓSpecIso (.of T)).hom.hom :=

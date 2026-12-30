@@ -17,7 +17,7 @@ theorem solution
     {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFiniteType f] [IsLocallyNoetherian Y]
     (x : X) [IsIso (f.stalkMap x)] :
     ∃ U : X.Opens, x ∈ U ∧ IsOpenImmersion (U.ι ≫ f) := by
-  haveI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
 
   obtain ⟨V, hV, g, hg1, hg2⟩ := spread_out_of_isGermInjective (sX := 𝟙 Y) (sY := f) (x := f x) (y := x)
     rfl (inv (f.stalkMap x)) (by simp [TopCat.Presheaf.stalkSpecializes_refl])
@@ -76,7 +76,7 @@ theorem solution
     rw [← cancel_mono (V'.ι ≫ V.ι), Category.assoc, ← Category.assoc α, hα, Category.assoc, hfV,
       Category.id_comp]
     rw [← Category.assoc W.ι, ← Category.assoc β, hβ, Category.assoc, hg2]
-  haveI : IsIso α := ⟨⟨β, hαβ, hβα⟩⟩
+  have : IsIso α := ⟨⟨β, hαβ, hβα⟩⟩
 
   have hUι : U.ι = (IsOpenImmersion.isoOfRangeEq U.ι jW (by rw [Scheme.Opens.range_ι]; rfl)).hom ≫ jW :=
     (IsOpenImmersion.isoOfRangeEq_hom_fac _ _ _).symm

@@ -1,14 +1,3 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ThetaGroups.GroupLaw
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationType
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.FramedPolarisedAbelianScheme
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackLocalSection
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.LineBundles.JacobianSectionBasisPullback
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.AbelianSchemes.JacobianPullback
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveEmbeddings.ClosedImmersionBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.FibreSections.BaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.ThetaGroup.BaseChangeHom
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.ThetaGroup.ActionByAdditiveCharacter
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.GroupTheory.FiniteAbelianGroups.BicharacterNondegenerate
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.ThetaGroup.ActionLinear
@@ -129,13 +118,13 @@ theorem solution
 
   by_cases hR : Subsingleton R
   ·
-    haveI := hR
+    have := hR
     have hsub : Subsingleton Γ((Scheme.Modules.pullback gR).obj u.pol, ⊤) := hσ''.2.subsingleton
     refine ⟨fun _ => 0, ?_⟩
     exact ⟨Function.injective_of_subsingleton _, fun y => ⟨fun _ => 0, Subsingleton.elim _ _⟩⟩
-  · haveI : Nontrivial R := not_subsingleton_iff_nontrivial.mp hR
+  · have : Nontrivial R := not_subsingleton_iff_nontrivial.mp hR
     obtain ⟨𝔪, h𝔪⟩ := Ideal.exists_maximal R
-    letI : Field (R ⧸ 𝔪) := Ideal.Quotient.field 𝔪
+    let : Field (R ⧸ 𝔪) := Ideal.Quotient.field 𝔪
     let k : Type := AlgebraicClosure (R ⧸ 𝔪)
     let sk : R →+* k := (algebraMap (R ⧸ 𝔪) k).comp (Ideal.Quotient.mk 𝔪)
     have hAR : AbelianSchemePropertyBundle R fR := u.bundle.of_isPullback hgR
@@ -343,7 +332,7 @@ theorem sum_proj_apply (m : M) : ∑ h : H, proj hd e V h m = m := by
     · subst hχ
       simp only [e_zero_right e he₂, inv_one, Units.val_one, Finset.sum_const, Finset.card_univ, nsmul_eq_mul, mul_one]
     · rw [sum_e_inv_eq_zero e he₁ χ (hsep' χ hχ), zero_smul]
-  simp only [this, Finset.sum_ite_eq', Finset.mem_univ, if_true, hV0, LinearMap.id_apply]
+  simp only [this, Finset.sum_ite_eq', Finset.mem_univ, ite_true, hV0, LinearMap.id_apply]
   rw [smul_smul, IsUnit.val_inv_mul, one_smul]
 
 include he₁ hHeis in
@@ -441,7 +430,7 @@ theorem exists_locGen_of_free (r : R)
     obtain ⟨k, hk⟩ := (Submonoid.mem_powers_iff _ _).mp hm
     refine ⟨0, locGen_of_pow_eq_zero (k := k) ?_⟩
     rw [hk]; simpa using hm0
-  · haveI : Module.Finite L A := Module.finite_of_finrank_pos (by rw [h1]; exact one_pos)
+  · have : Module.Finite L A := Module.finite_of_finrank_pos (by rw [h1]; exact one_pos)
     let bL := Module.Free.chooseBasis L A
     have hcard : Fintype.card (Module.Free.ChooseBasisIndex L A) = 1 := by
       rw [← Module.finrank_eq_card_chooseBasisIndex, h1]
@@ -471,7 +460,7 @@ theorem exists_locGen_of_free (r : R)
       refine ⟨r ^ l * a, l + (i + j), ?_⟩
       have hu' : (r ^ l * (r ^ i * r ^ j)) • m = (r ^ l * a) • w₀ := by
         have h2 := hu
-        simp only [Submonoid.smul_def, Submonoid.coe_mul, OneMemClass.coe_one, one_smul, smul_smul] at h2
+        simp only [Submonoid.smul_def, Submonoid.coe_mul, one_smul, smul_smul] at h2
         rw [hl, hi, hj]
         exact h2
       rw [pow_add, pow_add]
@@ -486,15 +475,15 @@ theorem exists_locGen_of_free (r : R)
 theorem exists_locGen_of_rankAtStalk_eq_one [Module.Finite R P] [Module.Projective R P]
     (p : PrimeSpectrum R) (hp : Module.rankAtStalk P p = 1) :
     ∃ r : R, r ∉ p.asIdeal ∧ ∃ w : P, LocGen r w := by
-  haveI : Module.FinitePresentation R P := Module.finitePresentation_of_projective R P
+  have : Module.FinitePresentation R P := Module.finitePresentation_of_projective R P
   set S := p.asIdeal.primeCompl
-  haveI : Module.Finite (Localization.AtPrime p.asIdeal) (LocalizedModule S P) :=
+  have : Module.Finite (Localization.AtPrime p.asIdeal) (LocalizedModule S P) :=
     Module.Finite.of_isLocalizedModule S (LocalizedModule.mkLinearMap S P)
-  haveI : Module.Free (Localization.AtPrime p.asIdeal) (LocalizedModule S P) := Module.free_of_flat_of_isLocalRing
+  have : Module.Free (Localization.AtPrime p.asIdeal) (LocalizedModule S P) := Module.free_of_flat_of_isLocalRing
   obtain ⟨r, hrS, hfree, hrank⟩ := Module.FinitePresentation.exists_free_localizedModule_powers S
       (LocalizedModule.mkLinearMap S P) (Localization.AtPrime p.asIdeal)
   refine ⟨r, hrS, ?_⟩
-  haveI := hfree
+  have := hfree
   apply exists_locGen_of_free r
   rw [hrank]
   exact hp
@@ -612,16 +601,16 @@ theorem solution
           (∀ k h : H, U' k (σ h) = σ (k + h)) ∧
           (∀ (χ : H') (h : H), V' χ (σ h) = algebraMap R Rj (e h χ : R) • σ h) := by
   classical
-  haveI : Module.Finite R M := Module.Finite.of_basis b
-  haveI : Module.Free R M := Module.Free.of_basis b
+  have : Module.Finite R M := Module.Finite.of_basis b
+  have : Module.Free R M := Module.Free.of_basis b
 
   let M₀ := StoneVonNeumannLocal.weightZero e V
   let p₀ : M →ₗ[R] M₀ := LinearMap.codRestrict M₀ (StoneVonNeumannLocal.proj hd e V 0) fun m => StoneVonNeumannLocal.isWeight_proj hd e he₂ V hV 0 m
   have hsplit : p₀ ∘ₗ M₀.subtype = LinearMap.id := by
     apply LinearMap.ext; intro x; apply Subtype.ext
     exact StoneVonNeumannLocal.proj_apply_of_isWeight hcard hd e V 0 (x : M) x.2
-  haveI : Module.Projective R M₀ := Module.Projective.of_split M₀.subtype p₀ hsplit
-  haveI : Module.Finite R M₀ :=
+  have : Module.Projective R M₀ := Module.Projective.of_split M₀.subtype p₀ hsplit
+  have : Module.Finite R M₀ :=
     Module.Finite.of_surjective p₀ (Function.RightInverse.surjective (g := M₀.subtype) fun x => LinearMap.congr_fun hsplit x)
 
   let Φ : (H → M₀) ≃ₗ[R] M :=
@@ -629,7 +618,7 @@ theorem solution
   have hH : Fintype.card H ≠ 0 := Fintype.card_ne_zero
   have hrk : ∀ p : PrimeSpectrum R, Module.rankAtStalk (↥M₀) p = 1 := by
     intro p
-    haveI : Nontrivial R := ⟨⟨1, 0, fun h10 => p.2.ne_top (Ideal.eq_top_of_isUnit_mem _ (h10 ▸ Submodule.zero_mem _ : (1 : R) ∈ p.asIdeal) isUnit_one)⟩⟩
+    have : Nontrivial R := ⟨⟨1, 0, fun h10 => p.2.ne_top (Ideal.eq_top_of_isUnit_mem _ (h10 ▸ Submodule.zero_mem _ : (1 : R) ∈ p.asIdeal) isUnit_one)⟩⟩
     have h1 : Module.rankAtStalk M p = Fintype.card H := by
       rw [Module.rankAtStalk_eq_finrank_of_free, Module.finrank_eq_card_basis b, hrank]; rfl
     have h2 : Module.rankAtStalk (H → ↥M₀) p = Fintype.card H * Module.rankAtStalk (↥M₀) p := by
@@ -942,7 +931,7 @@ theorem solution
   let eH : Fin (N + 1) ≃ ((i : Fin g) → ZMod (δ i)) := (Fintype.equivFinOfCardEq hcardH).symm
 
   obtain ⟨hcardN, he₁, he₂, hsep, hsep'⟩ := ZMod.card_addMonoidHom_pi_and_bicharacter_nondegenerate δ hδd ζ hζ hζu
-  haveI : Fintype (((i : Fin g) → ZMod (δ i)) →+ ZMod (N + 1)) :=
+  have : Fintype (((i : Fin g) → ZMod (δ i)) →+ ZMod (N + 1)) :=
     Fintype.ofInjective (fun c : ((i : Fin g) → ZMod (δ i)) →+ ZMod (N + 1) => (c : ((i : Fin g) → ZMod (δ i)) → ZMod (N + 1)))
       DFunLike.coe_injective
   have hcard : Fintype.card (((i : Fin g) → ZMod (δ i)) →+ ZMod (N + 1)) = Fintype.card ((i : Fin g) → ZMod (δ i)) := by
@@ -1031,7 +1020,7 @@ theorem solution
       funext cc; simp only [appLE_top_top]; rfl
     rw [key]; exact hF2
   let b1 := basisOfBij (fun i => ℓ (σ₀ i)) hbij1
-  haveI : IsLocalizedModule (Submonoid.powers (r j)) ℓ :=
+  have : IsLocalizedModule (Submonoid.powers (r j)) ℓ :=
     (isLocalizedModule_iff_isBaseChange (Submonoid.powers (r j)) Rj ℓ).mpr
       (isBaseChange_of_bases ℓ b0 b1 fun i => by rw [basisOfBij_apply, basisOfBij_apply])
 
@@ -1521,7 +1510,7 @@ theorem solution
     have h𝔮 : (Ideal.map (algebraMap S₁ (Localization.Away (r₀ j))) 𝔪).IsPrime :=
       IsLocalization.isPrime_of_isPrime_disjoint (Submonoid.powers (r₀ j)) _ 𝔪 h𝔪.isPrime hdisj
     have hcomap : Ideal.comap (algebraMap S₁ (Localization.Away (r₀ j))) (Ideal.map (algebraMap S₁ (Localization.Away (r₀ j))) 𝔪) = 𝔪 :=
-      IsLocalization.comap_map_of_isPrime_disjoint (Submonoid.powers (r₀ j)) _ h𝔪.isPrime hdisj
+      IsLocalization.under_map_of_isPrime_disjoint (Submonoid.powers (r₀ j)) _ h𝔪.isPrime hdisj
 
     have hi : ∃ i, r' j i ∉ Ideal.map (algebraMap S₁ (Localization.Away (r₀ j))) 𝔪 := by
       by_contra hall

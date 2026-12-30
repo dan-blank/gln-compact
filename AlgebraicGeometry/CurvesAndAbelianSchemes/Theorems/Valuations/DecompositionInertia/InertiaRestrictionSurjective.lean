@@ -1,6 +1,3 @@
-import Mathlib
-import ForMathlib.Compatibility.Declarations
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.FreyCurve.Ramification
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Valuations.DecompositionInertia.DecompositionRestrictionSurjective
 section
@@ -66,7 +63,7 @@ theorem mem_inertiaSubgroup_map_subtype_iff (A : ValuationSubring F) (σ : F ≃
     have hker : MulSemiringAction.toRingAut (A.decompositionSubgroup E) (IsLocalRing.ResidueField A) δ = 1 :=
       (MonoidHom.mem_ker).mp hδ
     have h1 := RingEquiv.congr_fun hker (IsLocalRing.residue A ⟨a, ha⟩)
-    simp only [MulSemiringAction.toRingAut_apply, MulSemiringAction.toRingEquiv_apply,
+    simp only [MulSemiringAction.toRingAut_apply, MulSemiringAction.toRingEquiv_apply_apply,
       RingAut.one_apply] at h1
     rw [← IsLocalRing.ResidueField.residue_smul] at h1
     have h2 : (δ • (⟨a, ha⟩ : A)) - ⟨a, ha⟩ ∈ IsLocalRing.maximalIdeal A := Ideal.Quotient.eq.mp h1
@@ -80,7 +77,7 @@ theorem mem_inertiaSubgroup_map_subtype_iff (A : ValuationSubring F) (σ : F ≃
     rw [ValuationSubring.inertiaSubgroup, MonoidHom.mem_ker]
     ext r
     obtain ⟨a, rfl⟩ := IsLocalRing.residue_surjective r
-    rw [MulSemiringAction.toRingAut_apply, MulSemiringAction.toRingEquiv_apply,
+    rw [MulSemiringAction.toRingAut_apply, MulSemiringAction.toRingEquiv_apply_apply,
       ← IsLocalRing.ResidueField.residue_smul]
     change IsLocalRing.residue A _ = IsLocalRing.residue A a
     apply Ideal.Quotient.eq.mpr
@@ -368,7 +365,7 @@ theorem LiesOverVal.intCl_le {V : ValuationSubring L} (h : LiesOverVal V A₀) {
   have hr0 : r ≠ 0 := by rintro rfl; exact hrV V.zero_mem
   have hy : V.valuation r⁻¹ < 1 := by
     have hx : ¬ V.valuation r ≤ 1 := by rwa [V.valuation_le_one_iff]
-    rw [map_inv₀]; push_neg at hx
+    rw [map_inv₀]; push Not at hx
     exact inv_lt_one_of_one_lt₀ hx
 
   set n := p.natDegree
@@ -398,7 +395,7 @@ theorem LiesOverVal.intCl_le {V : ValuationSubring L} (h : LiesOverVal V A₀) {
     calc V.valuation (algebraMap _ L (p.coeff i)) * V.valuation r⁻¹ ^ (n - i)
         ≤ 1 * V.valuation r⁻¹ ^ (n - i) := by
           gcongr; exact h.valuation_le_one_of_mem_baseRing (p.coeff i).2
-      _ < 1 := by rw [one_mul]; exact pow_lt_one₀ zero_le' hy (by omega)
+      _ < 1 := by rw [one_mul]; exact pow_lt_one₀ zero_le hy (by omega)
   have : V.valuation (1 : L) < 1 := by rw [key, Valuation.map_neg]; exact hlt
   simp at this
 
@@ -430,7 +427,7 @@ theorem exists_poly_unit_coeff [Algebra.IsAlgebraic M L] (A₀ : ValuationSubrin
           ≤ (A₀.valuation (f.coeff j))⁻¹ * A₀.valuation (f.coeff j) := by gcongr
         _ = 1 := inv_mul_cancel₀ hvj
     · rw [Polynomial.coeff_eq_zero_of_natDegree_lt (p := f) (n := i) (by omega), map_zero, mul_zero]
-      exact zero_le'
+      exact zero_le
   have hgj : g.coeff j = 1 := by rw [hg, coeff_C_mul, inv_mul_cancel₀ hcj0]
   have hgx : aeval x g = 0 := by rw [hg, map_mul, hfx, mul_zero]
 
@@ -462,7 +459,7 @@ theorem eq_of_center_eq [Algebra.IsAlgebraic M L] {V V' : ValuationSubring L}
 
   have hy : V'.valuation x⁻¹ < 1 := by
     have hx : ¬ V'.valuation x ≤ 1 := by rwa [V'.valuation_le_one_iff]
-    rw [map_inv₀]; push_neg at hx
+    rw [map_inv₀]; push Not at hx
     exact inv_lt_one_of_one_lt₀ hx
   obtain ⟨p, hp, j, hj⟩ := exists_poly_unit_coeff (L := L) A₀ x
 
@@ -490,7 +487,7 @@ theorem eq_of_center_eq [Algebra.IsAlgebraic M L] {V V' : ValuationSubring L}
     calc V'.valuation (algebraMap _ L (p.coeff i)) * V'.valuation x⁻¹ ^ (k - i)
         ≤ 1 * V'.valuation x⁻¹ ^ (k - i) := by
           gcongr; exact hV'.valuation_le_one_of_mem_baseRing (p.coeff i).2
-      _ < 1 := by rw [one_mul]; exact pow_lt_one₀ zero_le' hy (by omega)
+      _ < 1 := by rw [one_mul]; exact pow_lt_one₀ zero_le hy (by omega)
 
   have hA' : ∀ k, 1 ≤ k → V.valuation (aeval x (truncQ p k)) < 1 := by
     intro k hk
@@ -593,8 +590,8 @@ scoped instance fixedIsInvariant :
 
 theorem continuousSMul_gal [Algebra.IsAlgebraic M L] :
     @ContinuousSMul (L ≃ₐ[M] L) (intCl (L := L) A₀) _ _ ⊥ := by
-  letI : TopologicalSpace (intCl (L := L) A₀) := ⊥
-  haveI : DiscreteTopology (intCl (L := L) A₀) := ⟨rfl⟩
+  let : TopologicalSpace (intCl (L := L) A₀) := ⊥
+  have : DiscreteTopology (intCl (L := L) A₀) := ⟨rfl⟩
   refine ⟨?_⟩
   rw [continuous_prod_of_discrete_right]
   intro r
@@ -603,12 +600,12 @@ theorem continuousSMul_gal [Algebra.IsAlgebraic M L] :
   rw [isOpen_iff_mem_nhds]
   intro g₀ hg₀
 
-  haveI : FiniteDimensional M M⟮(r : L)⟯ :=
+  have : FiniteDimensional M M⟮(r : L)⟯ :=
     IntermediateField.adjoin.finiteDimensional (Algebra.IsIntegral.isIntegral (r : L))
   have hH : IsOpen ((M⟮(r : L)⟯.fixingSubgroup : Subgroup (L ≃ₐ[M] L)) : Set (L ≃ₐ[M] L)) :=
     IntermediateField.fixingSubgroup_isOpen _
   set U : Set (L ≃ₐ[M] L) := (fun g => g₀⁻¹ * g) ⁻¹' (M⟮(r : L)⟯.fixingSubgroup : Set (L ≃ₐ[M] L)) with hU
-  have hUo : IsOpen U := hH.preimage (continuous_mul_left g₀⁻¹)
+  have hUo : IsOpen U := hH.preimage (continuous_const_mul g₀⁻¹)
   have hg₀U : g₀ ∈ U := by
     change g₀⁻¹ * g₀ ∈ (M⟮(r : L)⟯.fixingSubgroup : Set (L ≃ₐ[M] L))
     rw [inv_mul_cancel]; exact Subgroup.one_mem _
@@ -654,7 +651,7 @@ scoped instance center_isPrime {V : ValuationSubring L} (h : LiesOverVal V A₀)
     change V.valuation ((r : L) * s) < 1 at hrs
     rw [map_mul] at hrs
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     obtain ⟨hr, hs⟩ := hcon
     change ¬ V.valuation (r : L) < 1 at hr
     change ¬ V.valuation (s : L) < 1 at hs
@@ -703,9 +700,9 @@ theorem under_center_eq [IsGalois M L] {B B' : ValuationSubring L}
 theorem exists_smul_eq_of_liesOverVal [IsGalois M L] {B B' : ValuationSubring L}
     (hB : LiesOverVal B A₀) (hB' : LiesOverVal B' A₀) :
     ∃ ρ : L ≃ₐ[M] L, ρ • B = B' := by
-  letI : TopologicalSpace (intCl (L := L) A₀) := ⊥
-  haveI : DiscreteTopology (intCl (L := L) A₀) := ⟨rfl⟩
-  haveI : ContinuousSMul (L ≃ₐ[M] L) (intCl (L := L) A₀) := continuousSMul_gal A₀
+  let : TopologicalSpace (intCl (L := L) A₀) := ⊥
+  have : DiscreteTopology (intCl (L := L) A₀) := ⟨rfl⟩
+  have : ContinuousSMul (L ≃ₐ[M] L) (intCl (L := L) A₀) := continuousSMul_gal A₀
   obtain ⟨g, hg⟩ := Algebra.IsInvariant.exists_smul_of_under_eq_of_profinite
     (A := fixedSubring (L := L) A₀) (G := L ≃ₐ[M] L) (center hB) (center hB') (under_center_eq hB hB')
   refine ⟨g, eq_of_center_eq (hB.smul g) hB' fun r hr => ?_⟩
@@ -808,8 +805,8 @@ theorem center_isMaximal {V : ValuationSubring L} (h : LiesOverVal V A₀) : (ce
       have hunit : IsUnit c := by
         refine isUnit_iff_exists_inv.mpr ⟨⟨(c : L)⁻¹, hcinv⟩, Subtype.ext (mul_inv_cancel₀ hc0)⟩
       exact J.eq_top_of_isUnit_mem hcJ hunit ▸ Submodule.mem_top
-  haveI : Algebra.IsIntegral (baseRing (L := L) A₀) (intCl (L := L) A₀) := inferInstance
-  haveI := center_isPrime h
+  have : Algebra.IsIntegral (baseRing (L := L) A₀) (intCl (L := L) A₀) := inferInstance
+  have := center_isPrime h
   exact CompatibilityTheory.Ideal.isMaximal_of_isIntegral_of_isMaximal_comap (R := baseRing (L := L) A₀) (center h) hmax
 
 theorem resMap_surjective [Algebra.IsAlgebraic M L] {V : ValuationSubring L} (h : LiesOverVal V A₀) :
@@ -824,10 +821,10 @@ theorem resMap_surjective [Algebra.IsAlgebraic M L] {V : ValuationSubring L} (h 
     change ¬ V.valuation s < 1
     rw [hs1]; exact lt_irrefl 1
 
-  haveI := center_isMaximal h
+  have := center_isMaximal h
   let θbar : (intCl (L := L) A₀ ⧸ center h) →+* IsLocalRing.ResidueField V :=
     Ideal.Quotient.lift (center h) (resMap h) (fun r hr => (resMap_eq_zero_iff h r).mpr hr)
-  letI : Field (intCl (L := L) A₀ ⧸ center h) := Ideal.Quotient.field (center h)
+  let : Field (intCl (L := L) A₀ ⧸ center h) := Ideal.Quotient.field (center h)
   have hinv : (resMap h ⟨s, hs⟩)⁻¹ ∈ θbar.fieldRange := by
     apply Subfield.inv_mem
     exact ⟨Ideal.Quotient.mk _ ⟨s, hs⟩, by simp [θbar]⟩
@@ -859,11 +856,11 @@ theorem exists_stabilizer_residue_eq [IsGalois M L] {V : ValuationSubring L} (h 
     ∃ g : L ≃ₐ[M] L, g • V = V ∧
       ∀ (a : L) (ha : a ∈ V) (hga : g a ∈ V), IsLocalRing.residue V ⟨g a, hga⟩ = φ (IsLocalRing.residue V ⟨a, ha⟩) := by
   classical
-  letI : TopologicalSpace (intCl (L := L) A₀) := ⊥
-  haveI : DiscreteTopology (intCl (L := L) A₀) := ⟨rfl⟩
-  haveI : ContinuousSMul (L ≃ₐ[M] L) (intCl (L := L) A₀) := continuousSMul_gal A₀
-  haveI := center_isPrime h
-  haveI := center_isMaximal h
+  let : TopologicalSpace (intCl (L := L) A₀) := ⊥
+  have : DiscreteTopology (intCl (L := L) A₀) := ⟨rfl⟩
+  have : ContinuousSMul (L ≃ₐ[M] L) (intCl (L := L) A₀) := continuousSMul_gal A₀
+  have := center_isPrime h
+  have := center_isMaximal h
 
   have hsurjθ := resMap_surjective h
   let e : (intCl (L := L) A₀ ⧸ center h) ≃+* IsLocalRing.ResidueField V :=
@@ -966,7 +963,7 @@ theorem solution
     rw [hgA] at this
     exact this
   have := hres (a : L) a.2 hga
-  convert this using 2 <;> rfl
+  convert this using 2
 end S_ValuationSubring_exists_mem_decompositionSubgroup_forall_residue_smul_eq
 end FermatProofs
 end
@@ -1055,7 +1052,7 @@ theorem solution
     rw [IsLocalRing.ResidueField.residue_smul]
   have hd₀a : ∀ a : A, ((d₀ • a : A) : L) = σ₀ (a : L) := fun a => rfl
 
-  haveI : IsGalois M L := IsGalois.tower_top_of_isGalois K M L
+  have : IsGalois M L := IsGalois.tower_top_of_isGalois K M L
   have hφM : ∀ (m : M) (hm : algebraMap M L m ∈ A),
       φ (IsLocalRing.residue A ⟨algebraMap M L m, hm⟩) = IsLocalRing.residue A ⟨algebraMap M L m, hm⟩ := by
     intro m hm

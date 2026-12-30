@@ -1,7 +1,5 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionsTensor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_exists_isFrameOn_of_pullback_iso_unit
 

@@ -1,6 +1,4 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.DivisorClassGroup
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.IsCurveOver
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.PlaceEvaluation
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.CurveModel
@@ -79,14 +77,14 @@ theorem solution
 
   set u : Set M := {x | ∀ᶠ y in 𝓝 x, g y = 0} with hu
   set B : Set M := {x | ∀ᶠ y in 𝓝[≠] x, g y ≠ 0} with hB
-  have huo : IsOpen u := isOpen_setOf_eventually_nhds
+  have huo : IsOpen u := isOpen_setOfPred_eventually_nhds
   have hBo : IsOpen B := PuncturedNeighbourhoodNonvanishing.isOpen_setOf_eventually_nhdsNE g
   have hcover : W ⊆ u ∪ B := fun x hx => key x hx
   by_cases hWu : (W ∩ u).Nonempty
   · by_cases hWB : (W ∩ B).Nonempty
     ·
       obtain ⟨z, hzW, hzu, hzB⟩ := hWc.isPreconnected u B huo hBo hcover hWu hWB
-      haveI := PuncturedNeighbourhoodNonvanishing.nhdsNE_neBot z
+      have := PuncturedNeighbourhoodNonvanishing.nhdsNE_neBot z
       have hzu0 : ∀ᶠ y in 𝓝 z, g y = 0 := hzu
       have hzB0 : ∀ᶠ y in 𝓝[≠] z, g y ≠ 0 := hzB
       have hzu' : ∀ᶠ y in 𝓝[≠] z, g y = 0 := mem_nhdsWithin_of_mem_nhds hzu0

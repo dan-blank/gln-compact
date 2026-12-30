@@ -1,6 +1,4 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GlobalSections.BijectiveBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_bijective_appTop_pullback_snd_of_bijective_appTop_fiberToSpecResidueField
 
@@ -12,30 +10,30 @@ namespace FibreGlobalSectionsBijective
 
 theorem bijective_of_bijective_comp_iso {R S T : CommRingCat.{u}} (f : R ⟶ S) (g : S ⟶ T) [IsIso g]
     (h : Function.Bijective (f ≫ g)) : Function.Bijective f := by
-  haveI : IsIso (f ≫ g) := (ConcreteCategory.isIso_iff_bijective _).mpr h
-  haveI : IsIso f := IsIso.of_isIso_comp_right f g
+  have : IsIso (f ≫ g) := (ConcreteCategory.isIso_iff_bijective _).mpr h
+  have : IsIso f := IsIso.of_isIso_comp_right f g
   exact ConcreteCategory.bijective_of_isIso f
 
 theorem bijective_of_iso_comp_bijective {R S T : CommRingCat.{u}} (f : R ⟶ S) (g : S ⟶ T) [IsIso f]
     (h : Function.Bijective (f ≫ g)) : Function.Bijective g := by
-  haveI : IsIso (f ≫ g) := (ConcreteCategory.isIso_iff_bijective _).mpr h
-  haveI : IsIso g := IsIso.of_isIso_comp_left f g
+  have : IsIso (f ≫ g) := (ConcreteCategory.isIso_iff_bijective _).mpr h
+  have : IsIso g := IsIso.of_isIso_comp_left f g
   exact ConcreteCategory.bijective_of_isIso g
 
 theorem bijective_comp_of_bijective {R S T : CommRingCat.{u}} (f : R ⟶ S) (g : S ⟶ T) [IsIso g]
     (h : Function.Bijective f) : Function.Bijective (f ≫ g) := by
-  haveI : IsIso f := (ConcreteCategory.isIso_iff_bijective _).mpr h
+  have : IsIso f := (ConcreteCategory.isIso_iff_bijective _).mpr h
   exact ConcreteCategory.bijective_of_isIso (f ≫ g)
 
 theorem bijective_iso_comp_of_bijective {R S T : CommRingCat.{u}} (f : R ⟶ S) (g : S ⟶ T) [IsIso f]
     (h : Function.Bijective g) : Function.Bijective (f ≫ g) := by
-  haveI : IsIso g := (ConcreteCategory.isIso_iff_bijective _).mpr h
+  have : IsIso g := (ConcreteCategory.isIso_iff_bijective _).mpr h
   exact ConcreteCategory.bijective_of_isIso (f ≫ g)
 
 theorem bijective_appTop_of_iso_over {P P' S : Scheme.{u}} (e : P ≅ P') (s : P ⟶ S) (s' : P' ⟶ S)
     (he : e.hom ≫ s' = s) (h : Function.Bijective s'.appTop) : Function.Bijective s.appTop := by
   rw [← he, Scheme.Hom.comp_appTop]
-  haveI : IsIso e.hom.appTop := (inferInstance : IsIso (e.hom.app ⊤))
+  have : IsIso e.hom.appTop := (inferInstance : IsIso (e.hom.app ⊤))
   exact bijective_comp_of_bijective _ _ h
 
 end FibreGlobalSectionsBijective
@@ -51,14 +49,14 @@ theorem solution
   have hk : Spec.map φ ≫ Y.fromSpecResidueField y = k :=
     Scheme.descResidueField_stalkClosedPointTo_fromSpecResidueField K Y k
 
-  haveI : QuasiSeparatedSpace ↥(q.fiber y) :=
+  have : QuasiSeparatedSpace ↥(q.fiber y) :=
     haveI : QuasiSeparated (q.fiberToSpecResidueField y) := MorphismProperty.pullback_snd _ _ inferInstance
     HasAffineProperty.iff_of_isAffine (P := @QuasiSeparated) (f := q.fiberToSpecResidueField y) |>.mp inferInstance
 
   have h0 : Function.Bijective ((Scheme.ΓSpecIso (Y.residueField y)).inv ≫ (q.fiberToSpecResidueField y).appTop) :=
     FibreGlobalSectionsBijective.bijective_iso_comp_of_bijective _ _ h
 
-  letI : Algebra (Y.residueField y) K := φ.hom.toAlgebra
+  let : Algebra (Y.residueField y) K := φ.hom.toAlgebra
   have h1 := AlgebraicGeometry.bijective_appTop_pullback_snd_of_bijective_appTop
     (k := Y.residueField y) (q.fiberToSpecResidueField y) h0 K
 

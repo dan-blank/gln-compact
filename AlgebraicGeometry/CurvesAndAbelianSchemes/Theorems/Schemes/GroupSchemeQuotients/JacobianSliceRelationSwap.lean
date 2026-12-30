@@ -1,4 +1,3 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawKernel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.EndomorphismExtension
@@ -166,7 +165,7 @@ theorem solution
             rw [← Category.assoc, hσ₁, hσP₁])
         rw [e3] at this
         have e4 : LN.inv ((pullback.snd a j) ≫ j ≫ f) (LN.inv ((pullback.snd a j) ≫ j ≫ f) ⟨(pullback.fst a j) ≫ (pullback.fst (i ≫ f) (j ≫ f)), ht2⟩) = ⟨(pullback.fst a j) ≫ (pullback.fst (i ≫ f) (j ≫ f)), ht2⟩ := by
-          letI := LN.pointGroup ((pullback.snd a j) ≫ j ≫ f); exact inv_inv _
+          let := LN.pointGroup ((pullback.snd a j) ≫ j ≫ f); exact inv_inv _
         rw [e4] at this
         exact congrArg Subtype.val this
       · rw [Category.assoc, hσP₂, hσ₂]

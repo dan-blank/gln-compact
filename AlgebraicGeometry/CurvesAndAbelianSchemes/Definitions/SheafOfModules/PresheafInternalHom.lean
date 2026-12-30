@@ -1,4 +1,3 @@
-import Mathlib
 import ForMathlib.Compatibility.Declarations
 
 set_option autoImplicit false

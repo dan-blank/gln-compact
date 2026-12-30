@@ -1,5 +1,3 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Hom
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Constructions
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
@@ -72,7 +70,7 @@ noncomputable def piData (k : ℕ) : OModulePresheaf π where
   module U := inferInstance
   moduleSections U := Pi.module _ _ _
   isScalarTower U := by
-    letI := Scheme.TwoAffineOpenCover.algebraOfHom π U
+    let := Scheme.TwoAffineOpenCover.algebraOfHom π U
     exact ⟨fun r a x => funext fun i => smul_assoc r a (x i)⟩
   res h := LinearMap.pi fun i => ((F i).res h).comp (LinearMap.proj i)
   res_smul h a x := funext fun i => (F i).res_smul h a (x i)
@@ -109,7 +107,7 @@ theorem sum_eq_sum_range_gFun (k : ℕ) (U : V.Opens) (s : (i : Fin k) → (F i)
     ∑ i : Fin k, (ι i).app U (s i) = ∑ m ∈ Finset.range k, gFun E F ι k U s m := by
   rw [← Fin.sum_univ_eq_sum_range]
   refine Finset.sum_congr rfl fun i _ => ?_
-  simp only [gFun, dif_pos i.2]
+  simp only [gFun, dite_eq_left i.2]
 
 noncomputable def extendZero {k d : ℕ} (U : V.Opens) (s : (i : Fin k) → (F i).obj U) : (j : Fin d) → (F j).obj U :=
   fun j => if h : (j : ℕ) < k then s ⟨j, h⟩ else 0
@@ -121,14 +119,14 @@ theorem sum_extendZero {k d : ℕ} (hk : k ≤ d) (U : V.Opens) (s : (i : Fin k)
     rw [← Fin.sum_univ_eq_sum_range]
     refine Finset.sum_congr rfl fun j _ => ?_
     by_cases h : (j : ℕ) < k
-    · simp only [extendZero, gFun, dif_pos h]
-    · simp only [extendZero, gFun, dif_neg h, map_zero]
+    · simp only [extendZero, gFun, dite_eq_left h]
+    · simp only [extendZero, gFun, dite_eq_right h, map_zero]
   rw [h1]
   symm
   apply Finset.sum_subset (Finset.range_mono hk)
   intro m _ hm
   simp only [Finset.mem_range, not_lt] at hm
-  simp only [gFun, dif_neg (not_lt.2 hm)]
+  simp only [gFun, dite_eq_right (not_lt.2 hm)]
 
 theorem range_le_range_of_le {k k' : ℕ} (hk : k ≤ k') (U : V.Opens) :
     LinearMap.range ((sumHom E F ι k).app U) ≤ LinearMap.range ((sumHom E F ι k').app U) := by
@@ -189,7 +187,7 @@ theorem mem_range_iff_coords (U : V.affineOpens) {k : ℕ} (hk : k ≤ d) (x : E
   constructor
   · rintro ⟨s, rfl⟩ j hj
     rw [sumHom_app, ← sum_extendZero E F ι hk, coords_sum]
-    simp only [extendZero, dif_neg (not_lt.2 hj)]
+    simp only [extendZero, dite_eq_right (not_lt.2 hj)]
   · intro hz
     refine ⟨fun i => coords E F ι d h U x ⟨i, lt_of_lt_of_le i.2 hk⟩, ?_⟩
     rw [sumHom_app]
@@ -197,8 +195,8 @@ theorem mem_range_iff_coords (U : V.affineOpens) {k : ℕ} (hk : k ≤ d) (x : E
     rw [← sum_extendZero E F ι hk]
     refine Finset.sum_congr rfl fun j _ => ?_
     by_cases hj : (j : ℕ) < k
-    · simp only [extendZero, dif_pos hj]
-    · simp only [extendZero, dif_neg hj]; rw [hz j (not_lt.1 hj)]
+    · simp only [extendZero, dite_eq_left hj]
+    · simp only [extendZero, dite_eq_right hj]; rw [hz j (not_lt.1 hj)]
 
 noncomputable def core {k : ℕ} (hk : k < d) : AffSES (Q E F ι k) (Q E F ι (k + 1)) (F k) where
   inc :=

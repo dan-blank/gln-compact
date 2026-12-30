@@ -1,7 +1,5 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModuleDescent.OpenCoverFullyFaithful
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModuleDescent.OpenCoverEssentiallySurjective
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_isStackFor_openCover
 
@@ -17,11 +15,11 @@ theorem solution (Y : Scheme.{u}) (𝒰 : Y.OpenCover) :
   rw [Pseudofunctor.isStackFor_ofArrows_iff]
   set F := ((Scheme.Modules.pseudofunctor.{u}).comp Bicategory.Adj.forget₁).toDescentData 𝒰.f with hF
   have hcov : ∀ y : Y, ∃ i, y ∈ Set.range (𝒰.f i).base := fun y => ⟨𝒰.idx y, 𝒰.covers y⟩
-  haveI : F.Faithful :=
+  have : F.Faithful :=
     ⟨fun {L₁ L₂} => (Scheme.Modules.toDescentData_map_bijective_of_openCover 𝒰.f hcov L₁ L₂).1⟩
-  haveI : F.Full :=
+  have : F.Full :=
     ⟨fun {L₁ L₂} φ => ⟨_, ((Scheme.Modules.toDescentData_map_bijective_of_openCover 𝒰.f hcov L₁ L₂).2 φ).choose_spec⟩⟩
-  haveI : F.EssSurj := Scheme.Modules.toDescentData_essSurj_of_openCover 𝒰.f hcov
+  have : F.EssSurj := Scheme.Modules.toDescentData_essSurj_of_openCover 𝒰.f hcov
   exact { faithful := inferInstance, full := inferInstance, essSurj := inferInstance }
 end S_AlgebraicGeometry_Scheme_Modules_isStackFor_openCover
 end FermatProofs

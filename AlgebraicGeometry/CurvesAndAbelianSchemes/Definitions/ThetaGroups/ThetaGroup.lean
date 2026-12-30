@@ -1,4 +1,3 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RiemannForm
 
 set_option autoImplicit false
@@ -40,7 +39,7 @@ theorem mono_homMk {X Y : ∫ᶜ F} (b : X.base ⟶ Y.base) [Mono b]
   have hb2 : (F.mapComp b.op.toLoc ub.op.toLoc).hom.toNatTrans.app Y.fiber ≫
       (F.mapComp b.op.toLoc ub.op.toLoc).inv.toNatTrans.app Y.fiber = 𝟙 _ := by
     rw [← Cat.Hom₂.comp_app, Iso.hom_inv_id, Cat.Hom₂.id_app]
-  haveI : IsIso ((F.mapComp b.op.toLoc ub.op.toLoc).inv.toNatTrans.app Y.fiber) := ⟨⟨_, hb1, hb2⟩⟩
+  have : IsIso ((F.mapComp b.op.toLoc ub.op.toLoc).inv.toNatTrans.app Y.fiber) := ⟨⟨_, hb1, hb2⟩⟩
   have hf2 : (uf ≫ (F.map ub.op.toLoc).toFunctor.map φ) ≫ (F.mapComp b.op.toLoc ub.op.toLoc).inv.toNatTrans.app Y.fiber =
       (vf ≫ (F.map ub.op.toLoc).toFunctor.map φ) ≫ (F.mapComp b.op.toLoc ub.op.toLoc).inv.toNatTrans.app Y.fiber := by
     simp only [Category.assoc]
@@ -74,8 +73,8 @@ theorem sectionMk_comp {X Y : ∫ᶜ F} (e : X.base ≅ Y.base)
 
 instance isIso_homMk {X Y : ∫ᶜ F} (e : X.base ≅ Y.base)
     (φ : X.fiber ≅ (F.map e.hom.op.toLoc).toFunctor.obj Y.fiber) : IsIso (homMk e.hom φ.hom) := by
-  haveI : Mono (homMk e.hom φ.hom) := mono_homMk e.hom φ.hom
-  haveI : IsSplitEpi (homMk e.hom φ.hom) := IsSplitEpi.mk' ⟨sectionMk e φ, sectionMk_comp e φ⟩
+  have : Mono (homMk e.hom φ.hom) := mono_homMk e.hom φ.hom
+  have : IsSplitEpi (homMk e.hom φ.hom) := IsSplitEpi.mk' ⟨sectionMk e φ, sectionMk_comp e φ⟩
   exact isIso_of_mono_of_isSplitEpi _
 
 def isoMk {X Y : ∫ᶜ F} (e : X.base ≅ Y.base) (φ : X.fiber ≅ (F.map e.hom.op.toLoc).toFunctor.obj Y.fiber) :
@@ -179,7 +178,7 @@ def thetaGroup (M : A.Modules) : Subgroup (Aut (modulePair (A := A) M) × Multip
       rfl
     rw [ha] at h1
     rw [Iso.symm_hom, toAdd_inv]
-    haveI : Epi (translation f L (RelativeGroupLaw.AlgPoints.toPoint (Multiplicative.toAdd P))) :=
+    have : Epi (translation f L (RelativeGroupLaw.AlgPoints.toPoint (Multiplicative.toAdd P))) :=
       (inferInstance : Epi (translationIso f L hc (Multiplicative.toAdd P)).hom)
     exact (cancel_epi (translation f L (RelativeGroupLaw.AlgPoints.toPoint (Multiplicative.toAdd P)))).1
       (h1.trans (translationIso f L hc (Multiplicative.toAdd P)).hom_inv_id.symm)

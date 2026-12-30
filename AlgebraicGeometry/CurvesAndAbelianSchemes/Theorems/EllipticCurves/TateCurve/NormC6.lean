@@ -1,6 +1,3 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.TateCurve.TateParameter
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.TateCurve.NormCSix
 
 open scoped NNReal

@@ -1,6 +1,4 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.EllipticCurve.FrobeniusEndomorphism
 import Mathlib.FieldTheory.Finite.Basic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.FrobeniusEndomorphism.KernelDegreePointCount
 
 open WeierstrassCurve WeierstrassCurve.Affine WeierstrassCurve.Affine.Point FrobeniusEndo

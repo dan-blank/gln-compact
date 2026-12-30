@@ -1,5 +1,4 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.DivisorClassGroup
-import ForMathlib.Compatibility.Declarations
 import Mathlib.Algebra.Ring.Action.End
 import Mathlib.LinearAlgebra.Dimension.Finrank
 

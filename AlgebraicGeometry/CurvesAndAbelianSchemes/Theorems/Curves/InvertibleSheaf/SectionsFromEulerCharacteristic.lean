@@ -1,15 +1,3 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoAffineOpenCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicGeometry.TwoChartCechSections
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.DivisorClassGroup
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.Repartitions
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.IsCurveOver
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.AdelicIndex
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.CurveModel
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoChartCech
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.CechSectionsOfDivisor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.PlacesOfOpen
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.CechCohomology.InvertibleSheafComparison
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.TwoAffineOpenCover.UnitSectionsStructureSheaf
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.CechCohomology.StructureSheafComparison
@@ -19,11 +7,9 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothCurves.Fu
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothCurves.FunctionFieldFinitelyGenerated
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.FunctionFields.ConstantsOfRationalPlace
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RiemannRoch.StichtenothGenusExists
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RiemannRoch.IndexOfSpecialtyFormula
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.CechCohomology.RiemannRoch
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RiemannRochSpace.NegativeDegreeVanishing
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RiemannRoch.CanonicalDivisorGenus
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_nontrivial_H0_sectionsOf_of_le_eulerChar_sub
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring AlgebraicCurve.Place.isScalarTower_integers_integers ModularCurve.TateResidue.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.continuousSMul_adicCompletionComap AlgebraicCurve.Place.isScalarTower_integers_completion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_algebraicGeometry AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField
@@ -48,7 +34,7 @@ theorem ne_top_of_not_isAffine_of_isAffineOpen {C : Scheme.{u}} (hC : ¬ IsAffin
   intro h
   apply hC
   have hT : IsAffineOpen (⊤ : C.Opens) := h ▸ hU
-  haveI : IsAffine (⊤ : C.Opens) := hT
+  have : IsAffine (⊤ : C.Opens) := hT
   exact IsAffine.of_isIso C.topIso.inv
 
 theorem nontrivial_H0_sectionsOf_of_le_eulerChar_sub'
@@ -60,10 +46,10 @@ theorem nontrivial_H0_sectionsOf_of_le_eulerChar_sub'
           - ((Module.finrank K (𝒱.sectionsOf x (SheafOfModules.unit X.ringCatSheaf : X.Modules)).H0 : ℤ)
               - Module.finrank K (𝒱.sectionsOf x (SheafOfModules.unit X.ringCatSheaf : X.Modules)).H1)) :
     Nontrivial (𝒱.sectionsOf x M).H0 := by
-  letI := (AlgebraicCurve.baseToFunctionField x).toAlgebra
-  haveI hcurve : IsCurveOver K X.functionField :=
+  let := (AlgebraicCurve.baseToFunctionField x).toAlgebra
+  have hcurve : IsCurveOver K X.functionField :=
     isCurveOver_of_isIntegral_of_smoothOfRelativeDimension_one x (RingEquiv.refl _) (fun _ => rfl)
-  haveI : Algebra.EssFiniteType K X.functionField := essFiniteType_functionField x
+  have : Algebra.EssFiniteType K X.functionField := essFiniteType_functionField x
   have hNA := not_isAffine_of_isProper_of_smoothOfRelativeDimension_one x
   have hne0 : 𝒱.U0 ≠ ⊤ := ne_top_of_not_isAffine_of_isAffineOpen hNA 𝒱.isAffineOpen_U0
   have hne1 : 𝒱.U1 ≠ ⊤ := ne_top_of_not_isAffine_of_isAffineOpen hNA 𝒱.isAffineOpen_U1
@@ -88,12 +74,12 @@ theorem nontrivial_H0_sectionsOf_of_le_eulerChar_sub'
   obtain ⟨hcov, hS0, hS1⟩ :=
     placesOf_union_eq_univ_of_sup_eq_top x 𝒱.U0 𝒱.U1 𝒱.sup_eq_top hne0 hne1
   obtain ⟨v₀, hv₀⟩ := hS0
-  haveI : Nonempty (Place K X.functionField) := ⟨v₀⟩
+  have : Nonempty (Place K X.functionField) := ⟨v₀⟩
   have hC : ConstantsAreBase K X.functionField :=
     constantsAreBase_of_deg_eq_one v₀ (IsCurveOver.deg_eq_one_of_isAlgClosed v₀)
   have hℓ0 : ell (0 : Divisor K X.functionField) = 1 := ell_zero_eq_one_of_constantsAreBase hC
   obtain ⟨-, hL0, γ, E₀, hγ⟩ := stichtenothGenusExists_of_isCurveOver hC
-  haveI := hL0
+  have := hL0
 
   obtain ⟨D, ⟨eM0⟩, ⟨eM1⟩⟩ := nonempty_linearEquiv_cechH0_and_cechH1_sectionsOf 𝒱 x h0 h1 M hM
   obtain ⟨hfin0, hfin1, hrk0, hrk1, hchi, -⟩ := cechRiemannRoch_of_genusReached hγ hcov ⟨v₀, hv₀⟩ hS1 D
@@ -117,7 +103,7 @@ theorem nontrivial_H0_sectionsOf_of_le_eulerChar_sub'
   have hpos : 0 < Module.finrank K ↥(cechH0 (placesOf x 𝒱.U0) (placesOf x 𝒱.U1) D) := by
     push_cast at h hchi hchi'
     omega
-  haveI : Nontrivial ↥(cechH0 (placesOf x 𝒱.U0) (placesOf x 𝒱.U1) D) := Module.nontrivial_of_finrank_pos hpos
+  have : Nontrivial ↥(cechH0 (placesOf x 𝒱.U0) (placesOf x 𝒱.U1) D) := Module.nontrivial_of_finrank_pos hpos
   exact eM0.toEquiv.nontrivial
 
 end AlgebraicCurve

@@ -1,7 +1,5 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.FreyCurve.Ramification
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Valuations.Henselian.AlgebraicallyClosedField
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_ValuationSubring_henselianLocalRing_inf_fixedField_of_le_inertiaSubgroupIn
 
@@ -129,7 +127,7 @@ variable [IsAlgClosed L]
 theorem henselian (hI : I ≤ A.inertiaSubgroupIn K) : HenselianLocalRing ↥(OI (K := K) A I) where
   toIsLocalRing := inferInstance
   is_henselian f hf a₀ h₀ hu := by
-    haveI : HenselianLocalRing ↥A := ValuationSubring.henselianLocalRing_of_isAlgClosed A
+    have : HenselianLocalRing ↥A := ValuationSubring.henselianLocalRing_of_isAlgClosed A
     set ι := incl (K := K) A I with hι
     set fA := f.map ι with hfA
     have hfAm : fA.Monic := hf.map ι

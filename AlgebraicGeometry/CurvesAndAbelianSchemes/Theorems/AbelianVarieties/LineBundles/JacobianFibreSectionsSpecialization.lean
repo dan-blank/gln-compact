@@ -1,11 +1,5 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisedAbelianScheme
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicGeometry.TwoChartCechSections
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.FibreSections.ResidueUpperSemicontinuity
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.FibreSections.FieldExtension
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_GoodReductionJacobian_AbelianSchemePropertyBundle_geomFibreH0Finrank_pos_of_pos_of_injective_of_isDomain
 attribute [-instance] AlgebraicGeometry.OModulePresheaf.isScalarTower AlgebraicGeometry.Scheme.OrderedAffineCover.instLinearOrder AlgebraicGeometry.OModulePresheaf.module AlgebraicGeometry.Scheme.OrderedAffineCover.instFintype AlgebraicGeometry.Scheme.OrderedAffineCover.instFintypeIdx AlgebraicGeometry.OModulePresheaf.addCommGroup AlgebraicGeometry.Scheme.OrderedAffineCover.instDecidableEqIdx AlgebraicGeometry.OModulePresheaf.moduleSections AlgebraicGeometry.OModulePresheaf.instSubsingletonObjZero AlgebraicGeometry.OModulePresheaf.Leray.relAltC_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltCechDifferential_modΓ AlgebraicGeometry.OModulePresheaf.Leray.relAltC_modΓ AlgebraicGeometry.OModulePresheaf.Leray.biC_abGrp AlgebraicGeometry.OModulePresheaf.Leray.relAltH_modΓ AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltCechDifferential_smul AlgebraicGeometry.OModulePresheaf.Leray.relAltH_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.relAltH_smul AlgebraicGeometry.OModulePresheaf.Leray.biC_module AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instDecidableEqIdx AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintype AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instLinearOrder AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintypeIdx DoubleComplex.instModuleE₂I DoubleComplex.Bounded.modR DoubleComplex.instModuleE₂II DoubleComplex.instAddCommGroupE₂II DoubleComplex.Bounded.abGrp DoubleComplex.instAddCommGroupE₂I ProjSpaceCech.GradedModule.H.module ProjSpaceCech.GradedModule.H.addCommGroup ProjSpaceCech.GradedModule.sec.instAdd ProjSpaceCech.GradedModule.sec.instNeg ProjSpaceCech.GradedModule.addCommGroup₂ ProjSpaceCech.GradedModule.Frac.setoid ProjSpaceCech.GradedModule.modR ProjSpaceCech.GradedModule.sec.instModule ProjSpaceCech.GradedModule.sec.instAddCommGroup ProjSpaceCech.GradedModule.sec.instZero ProjSpaceCech.GradedModule.Presentation.fJ ProjSpaceCech.GradedModule.sec.instSMul
@@ -25,8 +19,8 @@ theorem solution
     (hpos : 0 < Scheme.Modules.geomFibreH0Finrank f 𝓜 Ω ι)
     (k : Type) [Field k] [IsAlgClosed k] (s : R →+* k) :
     0 < Scheme.Modules.geomFibreH0Finrank f 𝓜 k s := by
-  haveI : IsProper f := hA.proper
-  haveI : Smooth f := hA.smooth
+  have : IsProper f := hA.proper
+  have : Smooth f := hA.smooth
 
   let Z : Set (PrimeSpectrum R) := {𝔭 : PrimeSpectrum R |
       letI := Scheme.TwoAffineOpenCover.moduleSectionsOfHom
@@ -65,7 +59,7 @@ theorem solution
     rw [← hj, Scheme.Modules.geomFibreH0Finrank_comp_eq f 𝓜 h𝓜 κ Ω (algebraMap R κ) j] at h1
     exact h1
 
-  haveI hmprime : (RingHom.ker s).IsPrime := RingHom.ker_isPrime s
+  have hmprime : (RingHom.ker s).IsPrime := RingHom.ker_isPrime s
   let m : PrimeSpectrum R := ⟨RingHom.ker s, hmprime⟩
   have hm : m ∈ Z := by
     have hsp : η ⤳ m := (PrimeSpectrum.le_iff_specializes η m).mp (fun x hx => by

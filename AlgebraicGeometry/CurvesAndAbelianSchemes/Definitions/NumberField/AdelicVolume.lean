@@ -116,9 +116,9 @@ theorem archDetNorm_centralScalar_mul (v₀ : InfinitePlace F) (a : (v₀.Comple
     simp only [s, archComponent_apply, glArch_apply]
     by_cases h : i = j
     · subst h
-      rw [centralScalar_apply_eq, if_pos rfl]
+      rw [centralScalar_apply_eq, ite_eq_left rfl]
       exact archCentralUnit_fst_self v₀ a
-    · rw [centralScalar_apply_ne _ h, if_neg h]
+    · rw [centralScalar_apply_ne _ h, ite_eq_right h]
       rfl
   rw [Matrix.det_fin_two, hs, hs, hs, hs]
   simp [norm_mul]

@@ -1,7 +1,4 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Schemes.SubalgebraStages
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Morphisms.SubalgebraStagesLimit
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_exists_fg_subalgebra_hom_pullback_of_hom_pullback_of_locallyOfFinitePresentation
 
@@ -35,8 +32,8 @@ theorem solution
   classical
 
   let ι : Type u := {T : Subalgebra A₀ A // T.FG ∧ (↑s : Set A) ⊆ T}
-  haveI : Nonempty ι := ⟨⟨Algebra.adjoin A₀ ↑s, Subalgebra.fg_adjoin_finset s, Algebra.subset_adjoin⟩⟩
-  haveI : IsDirected ι (· ≤ ·) := ⟨fun T₁ T₂ =>
+  have : Nonempty ι := ⟨⟨Algebra.adjoin A₀ ↑s, Subalgebra.fg_adjoin_finset s, Algebra.subset_adjoin⟩⟩
+  have : IsDirected ι (· ≤ ·) := ⟨fun T₁ T₂ =>
     ⟨⟨T₁.1 ⊔ T₂.1, T₁.2.1.sup T₂.2.1, T₁.2.2.trans (SetLike.coe_subset_coe.mpr le_sup_left)⟩,
       (le_sup_left : T₁.1 ≤ T₁.1 ⊔ T₂.1), (le_sup_right : T₂.1 ≤ T₁.1 ⊔ T₂.1)⟩⟩
   let S : ι →o Subalgebra A₀ A := ⟨fun T => T.1, fun _ _ h => h⟩

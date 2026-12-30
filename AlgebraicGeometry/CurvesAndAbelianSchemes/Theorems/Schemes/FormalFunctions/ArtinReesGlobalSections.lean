@@ -1,10 +1,5 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.OrderedAffineCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Constructions
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechFiniteness.Proper
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.CoverComap
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Hom
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Gluing.ZariskiRelativeGluingFinite
 section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_H0_inf_pow_smul_le_pow_smul_H0_unit_of_isProper
@@ -322,7 +317,7 @@ lemma F'_ext {W' : (P' I q).Opens} {y y' : (F' I q).obj W'} (h : F'val I q y = F
     y = y' := Subtype.ext h
 
 lemma isCoherent_F' : (F' I q).IsCoherent := fun U => by
-  haveI : Module.Finite Γ(P' I q, U.1) ((OModulePresheaf.unit (π' I q)).obj U.1) :=
+  have : Module.Finite Γ(P' I q, U.1) ((OModulePresheaf.unit (π' I q)).obj U.1) :=
     inferInstanceAs (Module.Finite Γ(P' I q, U.1) Γ(P' I q, U.1))
   exact Module.Finite.of_surjective ((OModulePresheaf.kerImSES (φg I q)).proj.appSections U.1)
     ((OModulePresheaf.kerImSES (φg I q)).surjective U.1)
@@ -338,7 +333,7 @@ lemma isQuasicoherent_F' : (F' I q).IsQuasicoherent := by
   constructor
   · intro x
     obtain ⟨a', ha'⟩ := F'_exists I q x
-    haveI := U.2.isLocalization_basicOpen f
+    have := U.2.isLocalization_basicOpen f
     obtain ⟨⟨a₀, ⟨_, n, rfl⟩⟩, h⟩ := IsLocalization.surj (Submonoid.powers f) a'
     refine ⟨n, ⟨(φg I q).app U.1 a₀, ⟨a₀, rfl⟩⟩, F'_ext I q ?_⟩
     rw [F'_res_val, F'_smul_val, ← ha']
@@ -357,7 +352,7 @@ lemma isQuasicoherent_F' : (F' I q).IsQuasicoherent := by
     have hopen : g I q ⁻¹ᵁ (P' I q).basicOpen f = (P₁ I q).basicOpen f₁ := by
       rw [Scheme.preimage_basicOpen, hf₁, Scheme.Hom.appLE_eq_app]
     rw [res_eq_zero_iff_of_eq hopen _ ((P₁ I q).basicOpen_le f₁)] at h0
-    haveI := (U.2.preimage (g I q)).isLocalization_basicOpen f₁
+    have := (U.2.preimage (g I q)).isLocalization_basicOpen f₁
     have h0' : algebraMap Γ(P₁ I q, g I q ⁻¹ᵁ U.1) Γ(P₁ I q, (P₁ I q).basicOpen f₁)
         (F'val I q y) = 0 := by
       rw [RingHom.algebraMap_toAlgebra]; exact h0
@@ -690,7 +685,7 @@ theorem main (n : ℕ) :
 
   have key := good_of_mem I q K c₀ hmem (n + c₀)
   change coeffC I q K 0 (n + c₀) (zC I q K 0 (n + c₀) z hz₂) ∈ _ at key
-  rwa [coeff_monomialCochain, if_pos rfl, Nat.add_sub_cancel] at key
+  rwa [coeff_monomialCochain, ite_eq_left rfl, Nat.add_sub_cancel] at key
 
 end Main
 
@@ -844,7 +839,7 @@ set_option backward.isDefEq.respectTransparency false in
 lemma coequifibered (hq : F.IsQuasicoherent) : (α F).Coequifibered := by
   refine coequifibered_iff_forall_isLocalizationAway.mpr fun U f ↦ ?_
   simp only [α_app, CommRingCat.hom_ofHom]
-  letI inst : Algebra (T F U.1) (T F (P.basicOpen f)) := (ρ F (P.basicOpen_le f)).toAlgebra
+  let inst : Algebra (T F U.1) (T F (P.basicOpen f)) := (ρ F (P.basicOpen_le f)).toAlgebra
   change IsLocalization.Away (algebraMap Γ(P, U.1) (T F U.1) f) (T F (P.basicOpen f))
   have hΓ : IsLocalization.Away f Γ(P, P.basicOpen f) := U.2.isLocalization_basicOpen f
   have halg : ∀ x : T F U.1, algebraMap (T F U.1) (T F (P.basicOpen f)) x = ρ F (P.basicOpen_le f) x :=
@@ -931,8 +926,6 @@ lemma toBase_preimage (U : P.AffineZariskiSite) : p hq ⁻¹ᵁ U.1 = (ιU hq U)
   first
     | simpa using (D hq).toBase_preimage_eq_opensRange_ι U
     | (have h' := (D hq).toBase_preimage_eq_opensRange_ι U; simp at h' ⊢; exact h')
-    | (have h' := (D hq).toBase_preimage_eq_opensRange_ι U; simp at h'; exact h')
-    | exact (D hq).toBase_preimage_eq_opensRange_ι U
 
 lemma opensRange_functor_map_basicOpen (V : P.AffineZariskiSite) (r : Γ(P, V.1)) :
     ((D hq).functor.map (homOfLE (V.basicOpen_le r))).opensRange = PrimeSpectrum.basicOpen (inl r : T F V.1) :=
@@ -1072,7 +1065,7 @@ theorem isFinite_p (hc : F.IsCoherent) : IsFinite (p hq) := by
   refine AlgebraicGeometry.Scheme.AffineZariskiSite.isFinite_toBase_relativeGluingData (coequifibered hq) fun U => ?_
   change (algebraMap Γ(P, U.1) (T F U.1)).Finite
   rw [RingHom.finite_algebraMap]
-  haveI : Module.Finite Γ(P, U.1) (F.obj U.1) := hc ⟨U.1, U.2⟩
+  have : Module.Finite Γ(P, U.1) (F.obj U.1) := hc ⟨U.1, U.2⟩
   exact inferInstanceAs (Module.Finite Γ(P, U.1) (Γ(P, U.1) × F.obj U.1))
 
 end Sections
@@ -1099,7 +1092,7 @@ lemma σT_apply (a : A) : σT F U a = inl ((Scheme.TwoAffineOpenCover.algebraOfH
 
 lemma algebraMap_smul_eq (a : A) (m : F.obj U) :
     (Scheme.TwoAffineOpenCover.algebraOfHom q U).algebraMap a • m = a • m := by
-  letI := Scheme.TwoAffineOpenCover.algebraOfHom q U
+  let := Scheme.TwoAffineOpenCover.algebraOfHom q U
   exact algebraMap_smul Γ(P, U) a m
 
 end Ideals
@@ -1296,7 +1289,7 @@ end Transport
 theorem main [IsNoetherianRing A] (I : Ideal A) [IsProper q] (hc : F.IsCoherent) (hq : F.IsQuasicoherent)
     (K : P.OrderedAffineCover) (n : ℕ) :
     ∃ c : ℕ, F.H0 K ⊓ I ^ (n + c) • (⊤ : Submodule A (F.cochain K 0)) ≤ I ^ n • F.H0 K := by
-  haveI : IsFinite (p hq) := isFinite_p hq hc
+  have : IsFinite (p hq) := isFinite_p hq hc
   obtain ⟨c, hc'⟩ :=
     AlgebraicGeometry.OModulePresheaf.exists_H0_inf_pow_smul_le_pow_smul_H0_unit_of_isProper I (p hq ≫ q)
       (KY hq K) n

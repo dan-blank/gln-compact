@@ -1,5 +1,4 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawKernel
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_surjective_schemeNsmul_of_flat_of_field
@@ -26,7 +25,7 @@ theorem schemeHomOverComp_mk {T T' : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of
 private theorem _root_.GoodReductionJacobian.RelativeGroupLaw.inv_natural {T T' : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R))
     (t' : T' ⟶ Spec (CommRingCat.of R)) (ψ : T' ⟶ T) (hψ : ψ ≫ t = t') (x : SchemeHomOver t f) :
     schemeHomOverComp ψ hψ (G.inv t x) = G.inv t' (schemeHomOverComp ψ hψ x) := by
-  letI := G.pointGroup t'
+  let := G.pointGroup t'
   have h1 : schemeHomOverComp ψ hψ (G.inv t x) * schemeHomOverComp ψ hψ x = 1 := by
     show G.mul t' _ _ = G.one t'
     rw [← G.mul_natural, G.inv_mul_cancel, G.one_natural]
@@ -55,7 +54,7 @@ private theorem _root_.GoodReductionJacobian.RelativeGroupLaw.nsmul_mul (hc : G.
   | succ n ih =>
       simp only [nsmul_succ, ih]
 
-      letI := G.pointGroup t
+      let := G.pointGroup t
       show (G.nsmul t n x * G.nsmul t n y) * (x * y) = (G.nsmul t n x * x) * (G.nsmul t n y * y)
       have hcomm : ∀ a b : SchemeHomOver t f, a * b = b * a := fun a b => hc t a b
       rw [_root_.mul_assoc, _root_.mul_assoc, ← _root_.mul_assoc (G.nsmul t n y), hcomm (G.nsmul t n y) x, _root_.mul_assoc]
@@ -63,7 +62,7 @@ private theorem _root_.GoodReductionJacobian.RelativeGroupLaw.nsmul_mul (hc : G.
 p2m_export "GoodReductionJacobian.RelativeGroupLaw" "nsmul_mul"
 private theorem _root_.GoodReductionJacobian.RelativeGroupLaw.nsmul_inv (hc : G.IsCommutative) {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (n : ℕ)
     (x : SchemeHomOver t f) : G.nsmul t n (G.inv t x) = G.inv t (G.nsmul t n x) := by
-  letI := G.pointGroup t
+  let := G.pointGroup t
   have h : G.mul t (G.nsmul t n (G.inv t x)) (G.nsmul t n x) = G.one t := by
     rw [← G.nsmul_mul hc, G.inv_mul_cancel, G.nsmul_unit]
   have h2 : G.mul t (G.inv t (G.nsmul t n x)) (G.nsmul t n x) = G.one t := G.inv_mul_cancel t _
@@ -192,7 +191,7 @@ private theorem _root_.GoodReductionJacobian.RelativeGroupLaw.translate_translat
         G.inv (qBase s) (qA s a) := by
       rw [G.inv_natural _ _ _ (G.translate_base s a), comp_translate_constantPoint]
     rw [hinv, comp_translate_universalPoint]
-    letI := G.pointGroup (qBase s (f := f))
+    let := G.pointGroup (qBase s (f := f))
     show ((qA s a)⁻¹ * (qA s a * qY s) : SchemeHomOver (qBase s (f := f)) f).1 = _
     rw [inv_mul_cancel_left]
 
@@ -202,7 +201,7 @@ private theorem _root_.GoodReductionJacobian.RelativeGroupLaw.translateInv_trans
   · simp
   · rw [Category.assoc, translate_snd, G.comp_mul_val' s _ _ (G.translateInv_base s a), Category.id_comp,
       comp_translateInv_constantPoint, comp_translateInv_universalPoint]
-    letI := G.pointGroup (qBase s (f := f))
+    let := G.pointGroup (qBase s (f := f))
     show ((qA s a) * ((qA s a)⁻¹ * qY s) : SchemeHomOver (qBase s (f := f)) f).1 = _
     rw [mul_inv_cancel_left]
 
@@ -311,10 +310,10 @@ private theorem _root_.GoodReductionJacobian.RelativeGroupLaw.surjective_schemeN
   classical
   set N := L.schemeNsmul n with hNdef
 
-  haveI : IsLocallyNoetherian B := LocallyOfFiniteType.isLocallyNoetherian g
-  haveI : LocallyOfFiniteType (N ≫ g) := by rw [hNdef, L.schemeNsmul_over]; infer_instance
-  haveI : LocallyOfFiniteType N := locallyOfFiniteType_of_comp N g
-  haveI : UniversallyOpen N := inferInstance
+  have : IsLocallyNoetherian B := LocallyOfFiniteType.isLocallyNoetherian g
+  have : LocallyOfFiniteType (N ≫ g) := by rw [hNdef, L.schemeNsmul_over]; infer_instance
+  have : LocallyOfFiniteType N := locallyOfFiniteType_of_comp N g
+  have : UniversallyOpen N := inferInstance
   let U : Set B := Set.range N
   have hUopen : IsOpen U := N.isOpenMap.isOpen_range
   have hUne : U.Nonempty := Set.range_nonempty _
@@ -365,7 +364,7 @@ private theorem _root_.GoodReductionJacobian.RelativeGroupLaw.surjective_schemeN
       congr 1
       all_goals (apply Subtype.ext; simp [schemeHomOverComp, hm1, hm2])
 
-    haveI : UniversallyOpen (ι ≫ g) := inferInstance
+    have : UniversallyOpen (ι ≫ g) := inferInstance
     have hsnd : IsOpenMap (pullback.snd (ι ≫ g) g) := (pullback.snd (ι ≫ g) g).isOpenMap
     let τh := Scheme.homeoOfIso (L.translateIso (ι ≫ g) ⟨ι, rfl⟩)
     refine ⟨(m ≫ L.mulHom) '' ((pullback.snd (ι ≫ g) g) ⁻¹' U), ?_, ?_, ?_⟩

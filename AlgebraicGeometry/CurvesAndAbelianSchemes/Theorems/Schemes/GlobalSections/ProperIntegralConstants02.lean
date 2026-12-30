@@ -17,10 +17,10 @@ theorem solution
     (fX : X ⟶ Spec (CommRingCat.of k)) [IsProper fX] [IsIntegral X] :
     Function.Bijective ((Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ fX.appTop).hom := by
   set φ : k →+* Γ(X, ⊤) := ((Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ fX.appTop).hom with hφ
-  haveI : Nonempty (⊤ : X.Opens) := by
+  have : Nonempty (⊤ : X.Opens) := by
     obtain ⟨x⟩ := (inferInstance : Nonempty X)
     exact ⟨⟨x, trivial⟩⟩
-  haveI : IsDomain Γ(X, ⊤) := IsIntegral.component_integral ⊤
+  have : IsDomain Γ(X, ⊤) := IsIntegral.component_integral ⊤
   refine ⟨φ.injective, fun a => ?_⟩
 
   let ψ : k[X] →+* Γ(X, ⊤) := Polynomial.eval₂RingHom φ a
@@ -44,17 +44,17 @@ theorem solution
     rw [hfX]
     change (X.toSpecΓ ≫ Spec.map (CommRingCat.ofHom ψ)) ≫ Spec.map (CommRingCat.ofHom (algebraMap k k[X])) = _
     rw [Category.assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp, hψC]
-  haveI : IsProper (g ≫ π) := by rw [hgπ]; infer_instance
-  haveI : IsProper g := IsProper.of_comp g π
+  have : IsProper (g ≫ π) := by rw [hgπ]; infer_instance
+  have : IsProper g := IsProper.of_comp g π
   by_cases hsurj : Function.Surjective g.base
   ·
     exfalso
-    haveI : Surjective g := ⟨hsurj⟩
+    have : Surjective g := ⟨hsurj⟩
     have hπ : UniversallyClosed π := UniversallyClosed.of_comp_surjective g π
     have hint : IsIntegralHom π :=
       IsIntegralHom.iff_universallyClosed_and_isAffineHom.mpr ⟨hπ, inferInstance⟩
     have hI : (algebraMap k k[X]).IsIntegral := IsIntegralHom.SpecMap_iff.mp hint
-    haveI : Algebra.IsIntegral k k[X] := ⟨hI⟩
+    have : Algebra.IsIntegral k k[X] := ⟨hI⟩
     exact Polynomial.not_finite (Algebra.IsIntegral.finite (R := k) (A := k[X]))
   ·
     obtain ⟨P, hP⟩ := not_forall.mp hsurj

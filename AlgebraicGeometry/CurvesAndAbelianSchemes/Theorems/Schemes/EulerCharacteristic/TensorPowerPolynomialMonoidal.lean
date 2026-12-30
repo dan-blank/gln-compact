@@ -1,10 +1,3 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.EulerCharacteristic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Tensor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Constructions
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.TensorPower
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionsTensorBasic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.EulerCharacteristic.Additivity
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.QuasicoherentPresheaves.ExactSequenceTensorFlat
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CoherentSheaves.PushforwardStructureSheafCoherent
@@ -15,18 +8,11 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleShea
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.AffineSectionsTensorMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechFiniteness.Proper
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CoherentSheaves.TensorCoherent
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CoherentSheaves.LocallyTrivialCoherent
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CoherentSheaves.LocallyTrivialQuasicoherent
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.LocallyFree.ProjectiveSections
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.TensorMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CoherentSheaves.KernelQuasicoherent
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CoherentSheaves.KernelCoherent
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Polynomials.ForwardDifferencePolynomialCriterion
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Topology.KrullDimension.ProperClosedSubset
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CoherentSheaves.DevissageInduction
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.OfModules
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Hom
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SheavesOfModules.QuasicoherentTensorSectionsMonoidal
 section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_eulerChar_twist_pushforwardUnit_succ_sub_eq_monoidalV2
@@ -74,7 +60,7 @@ theorem cechFinite_twist [IsProper π] (G : OModulePresheaf π) (hc : G.IsCohere
 
 include hL in
 theorem flat_sections (n : ℕ) (U : V.affineOpens) : Module.Flat Γ(V, U.1) ((ofModules π (L.tensorPow n)).obj U.1) := by
-  haveI := Scheme.Modules.projective_sections_of_locallyTrivial (L.tensorPow n) (locTriv_tensorPow L hL n) U
+  have := Scheme.Modules.projective_sections_of_locallyTrivial (L.tensorPow n) (locTriv_tensorPow L hL n) U
   show Module.Flat Γ(V, U.1) Γ(L.tensorPow n, U.1)
   exact Module.Flat.of_projective
 
@@ -224,7 +210,7 @@ theorem idealSubschemeStructureModule_supportedIn_properties : (IdealSubschemeSt
   isCoherent_isQuasicoherent_supportedIn_pushforwardUnit π (ιI Z₀ I)
 
 theorem idealKernelModule_isCoherent_and_isQuasicoherent [IsProper π] : (KI π Z₀ I).IsCoherent ∧ (KI π Z₀ I).IsQuasicoherent := by
-  haveI : IsLocallyNoetherian V := LocallyOfFiniteType.isLocallyNoetherian π
+  have : IsLocallyNoetherian V := LocallyOfFiniteType.isLocallyNoetherian π
   exact ⟨isCoherent_ker (rho π Z₀ I) (subschemeStructureModule_supportedIn_properties π Z₀).1,
     isQuasicoherent_ker (rho π Z₀ I) (subschemeStructureModule_supportedIn_properties π Z₀).2.1 (idealSubschemeStructureModule_supportedIn_properties π Z₀ I).2.1⟩
 
@@ -243,7 +229,7 @@ theorem idealSupport_le : YI Z₀ I ≤ Z₀ := by
   exact this
 
 theorem idealSupport_lt_of_isIntegral (hZint : IsIntegral (ZZ Z₀)) (hI : I ≠ ⊥) : YI Z₀ I < Z₀ := by
-  haveI := hZint
+  have := hZint
   refine lt_of_le_of_ne (idealSupport_le Z₀ I) fun h => hI ?_
   rw [← Scheme.IdealSheafData.support_eq_top_iff]
   rw [eq_top_iff]
@@ -454,7 +440,7 @@ theorem main :
       ∀ n : ℕ,
         ((OZ π Z₀).twist (L.tensorPow (n + 1))).eulerChar K - ((OZ π Z₀).twist (L.tensorPow n)).eulerChar K =
         (G₁.twist (L.tensorPow (n + 1))).eulerChar K - (G₂.twist (L.tensorPow n)).eulerChar K := by
-  haveI : IsIntegral (ZZ Z₀) := hint
+  have : IsIntegral (ZZ Z₀) := hint
   have hLi : Scheme.Modules.IsInvertible L := ⟨hL⟩
   have hM : Scheme.Modules.IsInvertible (M Z₀ L) := hLi.pullback (ι Z₀)
 
@@ -562,7 +548,7 @@ theorem ext_natCast (f : ℕ → ℚ) (Q : ℤ → ℚ) (n : ℕ) : ext f Q n = 
 theorem ext_neg_succ (f : ℕ → ℚ) (Q : ℤ → ℚ) (j : ℕ) :
     ext f Q (-(j + 1 : ℕ)) = f 0 - ∑ i ∈ Finset.range (j + 1), Q (-(i + 1 : ℕ)) := by
   have h : ¬ (0 : ℤ) ≤ -(j + 1 : ℕ) := by omega
-  simp only [ext, if_neg h, neg_neg, Int.toNat_natCast]
+  simp only [ext, ite_eq_right h, neg_neg, Int.toNat_natCast]
 
 theorem fwdDiff_ext (f : ℕ → ℚ) (Q : ℤ → ℚ) (hf : ∀ n : ℕ, f (n + 1) - f n = Q n) (m : ℤ) :
     fwdDiff (1 : ℤ) (ext f Q) m = Q m := by
@@ -694,7 +680,7 @@ theorem skeleton
       refine (degree_le_natDegree).trans_lt ?_
       have hc : (p₁.comp (X + 1)).natDegree ≤ p₁.natDegree := by
         refine natDegree_comp_le.trans ?_
-        have : (X + 1 : ℚ[X]).natDegree = 1 := by simpa using natDegree_X_add_C (1 : ℚ)
+        have : (X + 1 : ℚ[X]).natDegree = 1 := by simp
         rw [this, mul_one]
       exact_mod_cast lt_of_le_of_lt hc hn
   refine poly_of_delta (fun n => (chi π K L (OZ π Z₀) n : ℚ)) _ e hq fun n => ?_
@@ -740,7 +726,7 @@ theorem cechFinite_twist [IsProper π] (G : OModulePresheaf π) (hc : G.IsCohere
 include hL in
 theorem flat_sections (n : ℕ) (U : V.affineOpens) :
     Module.Flat Γ(V, U.1) ((OModulePresheaf.ofModules π (L.tensorPow n)).obj U.1) := by
-  haveI := Scheme.Modules.projective_sections_of_locallyTrivial (L.tensorPow n) (locTriv_tensorPow L hL n) U
+  have := Scheme.Modules.projective_sections_of_locallyTrivial (L.tensorPow n) (locTriv_tensorPow L hL n) U
   show Module.Flat Γ(V, U.1) Γ(L.tensorPow n, U.1)
   exact Module.Flat.of_projective
 
@@ -758,18 +744,18 @@ theorem chi_add [IsProper π] {G₁ G₂ G₃ : OModulePresheaf π} (S : OModule
 theorem eulerChar_eq_zero_of_subsingleton [IsSeparated π] (G : OModulePresheaf π)
     (hG : ∀ U : V.affineOpens, Subsingleton (G.obj U.1)) : G.eulerChar K = 0 := by
   have hco : ∀ i, Subsingleton (G.cochain K i) := fun i => by
-    haveI : ∀ s : K.Idx i, Subsingleton (G.obj (K.inter s)) := fun s => hG (K.affineInter π s)
+    have : ∀ s : K.Idx i, Subsingleton (G.obj (K.inter s)) := fun s => hG (K.affineInter π s)
     infer_instance
   have hcf : ∀ i, G.cechFinrank K i = 0 := by
     intro i
     cases i with
     | zero =>
-      haveI := hco 0
-      haveI : Subsingleton (G.H0 K) := inferInstance
+      have := hco 0
+      have : Subsingleton (G.H0 K) := inferInstance
       exact Module.finrank_zero_of_subsingleton
     | succ j =>
-      haveI := hco (j + 1)
-      haveI : Subsingleton (G.HSucc K j) := inferInstance
+      have := hco (j + 1)
+      have : Subsingleton (G.HSucc K j) := inferInstance
       exact Module.finrank_zero_of_subsingleton
   rw [OModulePresheaf.eulerChar_def]
   exact Finset.sum_eq_zero fun i _ => by rw [hcf i]; simp
@@ -777,7 +763,7 @@ theorem eulerChar_eq_zero_of_subsingleton [IsSeparated π] (G : OModulePresheaf 
 theorem chi_eq_zero_of_subsingleton [IsSeparated π] (G : OModulePresheaf π)
     (hG : ∀ U : V.affineOpens, Subsingleton (G.obj U.1)) (n : ℕ) : chi π K L G n = 0 := by
   refine eulerChar_eq_zero_of_subsingleton π K _ fun U => ?_
-  haveI := hG U
+  have := hG U
   show Subsingleton (G.obj U.1 ⊗[Γ(V, U.1)] Γ(L.tensorPow n, U.1))
   infer_instance
 

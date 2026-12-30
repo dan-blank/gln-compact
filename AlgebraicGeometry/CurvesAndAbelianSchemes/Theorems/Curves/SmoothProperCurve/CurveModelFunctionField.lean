@@ -1,16 +1,6 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.MappingProperty
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Schemes.SmoothProperCurve
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.CurveModel
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.IsCurveOver
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothCurves.FunctionFieldIsCurve
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothCurves.FunctionFieldFinitelyGenerated
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothCurves.PlaceOfClosedPoint
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothCurves.PointDeterminedByStalk
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothCurves.ClosedPointOfPlace
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothCurves.AffineOpenContainingFiniteSet
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.RatFuncPlaces
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GeometricProperties.IntegralOverAlgebraicallyClosed
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothCurves.IsomorphicFunctionFieldIsCurve
 section
@@ -41,14 +31,14 @@ theorem solution
 
   let Cs : Scheme.{u} := pullback c s
   let cs : Cs ⟶ Spec (CommRingCat.of k) := pullback.snd c s
-  haveI : IsIntegral Cs := SmoothProperCurve.isIntegral_pullback_Spec_field R c s
-  haveI : IsProper cs := inferInstance
-  haveI : SmoothOfRelativeDimension 1 cs := inferInstance
+  have : IsIntegral Cs := SmoothProperCurve.isIntegral_pullback_Spec_field R c s
+  have : IsProper cs := inferInstance
+  have : SmoothOfRelativeDimension 1 cs := inferInstance
 
-  letI alg : Algebra k Cs.functionField := (baseToFunctionField cs).toAlgebra
-  haveI hco : IsCurveOver k Cs.functionField :=
+  let alg : Algebra k Cs.functionField := (baseToFunctionField cs).toAlgebra
+  have hco : IsCurveOver k Cs.functionField :=
     isCurveOver_of_isIntegral_of_smoothOfRelativeDimension_one cs (RingEquiv.refl _) (fun _ => rfl)
-  haveI hft : Algebra.EssFiniteType k Cs.functionField := essFiniteType_functionField cs
+  have hft : Algebra.EssFiniteType k Cs.functionField := essFiniteType_functionField cs
 
   have hplace : ∀ x : closedPoints Cs, ∃ v : Place k Cs.functionField,
       (algebraMap (Cs.presheaf.stalk x.1) Cs.functionField).range = v.toValuationSubring.toSubring :=
@@ -285,7 +275,7 @@ theorem map_equivOfIso_range_stalk (e : X ≅ Y) (x : X) :
     (algebraMap (Y.presheaf.stalk (e.hom.base x)) Y.functionField).range.map
         (equivOfIso e).toRingHom =
       (algebraMap (X.presheaf.stalk x) X.functionField).range := by
-  haveI : IsIso (e.hom.stalkMap x) := inferInstance
+  have : IsIso (e.hom.stalkMap x) := inferInstance
   ext b
   simp only [Subring.mem_map, RingHom.mem_range, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe]
   constructor
@@ -361,14 +351,14 @@ theorem solution
       ∀ (U : Y.Opens) [Nonempty (Scheme.Opens.toScheme U)] [Nonempty (Scheme.Opens.toScheme (e.hom ⁻¹ᵁ U))]
         (t : Γ(Y, U)),
         M.functionFieldEquiv.symm (M.C.germToFunctionField (e.hom ⁻¹ᵁ U) ((e.hom.app U).hom t)) = Y.germToFunctionField U t := by
-  letI alg : Algebra k Y.functionField := (baseToFunctionField πY).toAlgebra
+  let alg : Algebra k Y.functionField := (baseToFunctionField πY).toAlgebra
 
   have hCO : IsCurveOver k Y.functionField :=
     AlgebraicCurve.isCurveOver_of_ringEquiv_functionField_of_isIntegral_of_smoothOfRelativeDimension_one πY
       (RingEquiv.refl _) (fun a => rfl)
   have hEFT : Algebra.EssFiniteType k Y.functionField := AlgebraicCurve.essFiniteType_functionField πY
 
-  haveI : GeometricallyIntegral πY := AlgebraicGeometry.geometricallyIntegral_of_isAlgClosed πY
+  have : GeometricallyIntegral πY := AlgebraicGeometry.geometricallyIntegral_of_isAlgClosed πY
 
   obtain ⟨-, -, M₀, e₀, he₀, hgerm₀⟩ :=
     AlgebraicGeometry.SmoothProperCurve.exists_curveModel_iso_pullback_germToFunctionField_eq_of_isAlgClosed k πY k
@@ -382,7 +372,7 @@ theorem solution
   let φ : Y.functionField ≃+* (pullback πY (𝟙 (Spec (CommRingCat.of k)))).functionField := equivOfIso ι
   have hφ : ∀ a : k, φ (baseToFunctionField πY a) = baseToFunctionField (pullback.snd πY (𝟙 (Spec (CommRingCat.of k)))) a :=
     fun a => equivOfIso_baseToFunctionField ι _ _ hι a
-  letI algP : Algebra k (pullback πY (𝟙 (Spec (CommRingCat.of k)))).functionField :=
+  let algP : Algebra k (pullback πY (𝟙 (Spec (CommRingCat.of k)))).functionField :=
     (baseToFunctionField (pullback.snd πY (𝟙 (Spec (CommRingCat.of k))))).toAlgebra
   let eAlg : (pullback πY (𝟙 (Spec (CommRingCat.of k)))).functionField ≃ₐ[k] Y.functionField :=
     AlgEquiv.ofRingEquiv (f := φ.symm) (fun a => by
@@ -394,9 +384,9 @@ theorem solution
   refine ⟨hCO, hEFT, M, f ≪≫ e₀ ≪≫ ι, ?_, ?_⟩
   · rw [Iso.trans_hom, Iso.trans_hom, Category.assoc, Category.assoc, hι, he₀, hf]
   · intro U hU hU' t
-    haveI : Nonempty (Scheme.Opens.toScheme (ι.hom ⁻¹ᵁ U)) := nonempty_preimage_of_iso ι U
-    haveI : Nonempty (Scheme.Opens.toScheme (e₀.hom ⁻¹ᵁ (ι.hom ⁻¹ᵁ U))) := nonempty_preimage_of_iso e₀ _
-    haveI : Nonempty (Scheme.Opens.toScheme (f.hom ⁻¹ᵁ (e₀.hom ⁻¹ᵁ (ι.hom ⁻¹ᵁ U)))) := nonempty_preimage_of_iso f _
+    have : Nonempty (Scheme.Opens.toScheme (ι.hom ⁻¹ᵁ U)) := nonempty_preimage_of_iso ι U
+    have : Nonempty (Scheme.Opens.toScheme (e₀.hom ⁻¹ᵁ (ι.hom ⁻¹ᵁ U))) := nonempty_preimage_of_iso e₀ _
+    have : Nonempty (Scheme.Opens.toScheme (f.hom ⁻¹ᵁ (e₀.hom ⁻¹ᵁ (ι.hom ⁻¹ᵁ U)))) := nonempty_preimage_of_iso f _
     have h1 := hgermf (e₀.hom ⁻¹ᵁ (ι.hom ⁻¹ᵁ U)) ((e₀.hom.app (ι.hom ⁻¹ᵁ U)).hom ((ι.hom.app U).hom t))
     have h2 := hgerm₀ (ι.hom ⁻¹ᵁ U) ((ι.hom.app U).hom t)
     have h3 : eAlg ((pullback πY (𝟙 (Spec (CommRingCat.of k)))).germToFunctionField (ι.hom ⁻¹ᵁ U) ((ι.hom.app U).hom t)) =
@@ -406,7 +396,7 @@ theorem solution
       exact (equivOfIso_germToFunctionField ι U t).symm
     rw [h2, h3] at h1
     convert h1 using 2
-    all_goals first | rfl | simp [Scheme.Hom.comp_app]
+    all_goals first | rfl
 end
 end S_AlgebraicGeometry_SmoothProperCurve_exists_curveModel_iso_germToFunctionField_eq_of_isAlgClosed
 end FermatProofs

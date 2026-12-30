@@ -155,7 +155,7 @@ theorem base_case : ∃ a : A, a ≠ 0 ∧ KT a M := by
   set F : Submodule A M := Submodule.span A (Set.range fun x : T => v x) with hFdef
   have hFeq : Submodule.span A (v '' T) = F := by rw [hFdef, Set.image_eq_range]
   have hli : LinearIndependent A (fun x : T => v x) := hTind
-  haveI : Module.Free A F := Module.Free.of_basis (Module.Basis.span hli)
+  have : Module.Free A F := Module.Free.of_basis (Module.Basis.span hli)
   choose! c hc0 hc using hTmax
   let a : A := ∏ g ∈ Finset.univ.filter (fun g : ↥G => g ∉ T), c g
   have ha : a ≠ 0 := Finset.prod_ne_zero_iff.mpr fun g hg => hc0 g (Finset.mem_filter.mp hg).2
@@ -317,8 +317,8 @@ theorem poly_step
   classical
   obtain ⟨G, hG⟩ := Module.Finite.fg_top (R := B'[X]) (M := M)
   let M' : Submodule B' M := Submodule.span B' (G : Set M)
-  haveI : Module.Finite B' M' := Module.Finite.iff_fg.mpr (Submodule.fg_span G.finite_toSet)
-  haveI : IsNoetherian B' M' := isNoetherian_of_isNoetherianRing_of_finite B' M'
+  have : Module.Finite B' M' := Module.Finite.iff_fg.mpr (Submodule.fg_span G.finite_toSet)
+  have : IsNoetherian B' M' := isNoetherian_of_isNoetherianRing_of_finite B' M'
 
   let f : M →ₗ[B'] M :=
     { toFun := fun m => (X : B'[X]) • m
@@ -427,27 +427,27 @@ theorem mvPolynomial_case (n : ℕ) :
   induction n with
   | zero =>
     intro M _ _ _ _ _
-    haveI : Module.Finite A (MvPolynomial (Fin 0) A) :=
+    have : Module.Finite A (MvPolynomial (Fin 0) A) :=
       Module.Finite.equiv (MvPolynomial.isEmptyAlgEquiv A (Fin 0)).toLinearEquiv.symm
-    haveI : Module.Finite A M := Module.Finite.trans (MvPolynomial (Fin 0) A) M
+    have : Module.Finite A M := Module.Finite.trans (MvPolynomial (Fin 0) A) M
     exact base_case
   | succ n ih =>
     intro M _ _ _ _ _
     let P := MvPolynomial (Fin n) A
     let e : MvPolynomial (Fin (n + 1)) A ≃ₐ[A] Polynomial P := MvPolynomial.finSuccEquiv A n
 
-    letI mPX : Module (Polynomial P) M := Module.compHom M e.symm.toRingEquiv.toRingHom
-    letI mP : Module P M := Module.compHom M (e.symm.toRingEquiv.toRingHom.comp Polynomial.C)
+    let mPX : Module (Polynomial P) M := Module.compHom M e.symm.toRingEquiv.toRingHom
+    let mP : Module P M := Module.compHom M (e.symm.toRingEquiv.toRingHom.comp Polynomial.C)
     have hPX : ∀ (q : Polynomial P) (m : M), q • m = e.symm q • m := fun _ _ => rfl
     have hP : ∀ (p : P) (m : M), p • m = e.symm (Polynomial.C p) • m := fun _ _ => rfl
-    haveI : IsScalarTower A P M := IsScalarTower.of_algebraMap_smul fun r m => by
+    have : IsScalarTower A P M := IsScalarTower.of_algebraMap_smul fun r m => by
       rw [hP, ← Polynomial.algebraMap_apply, AlgEquiv.commutes, algebraMap_smul]
-    haveI : IsScalarTower P (Polynomial P) M := IsScalarTower.of_algebraMap_smul fun p m => by
+    have : IsScalarTower P (Polynomial P) M := IsScalarTower.of_algebraMap_smul fun p m => by
       rw [hPX, hP, Polynomial.algebraMap_eq]
-    haveI : Module.Finite (Polynomial P) M :=
+    have : Module.Finite (Polynomial P) M :=
       finite_of_surjective_ringHom e.symm.toRingEquiv.toRingHom e.symm.surjective M
         (fun q m => hPX q m)
-    haveI : IsNoetherianRing P := MvPolynomial.isNoetherianRing
+    have : IsNoetherianRing P := MvPolynomial.isNoetherianRing
     exact poly_step (B' := P) (fun N _ _ _ _ _ => ih N) M
 
 theorem finiteType_case {B : Type*} [CommRing B] [Algebra A B] [Algebra.FiniteType A B]
@@ -456,11 +456,11 @@ theorem finiteType_case {B : Type*} [CommRing B] [Algebra A B] [Algebra.FiniteTy
   obtain ⟨n, φ, hφ⟩ := Algebra.FiniteType.iff_quotient_mvPolynomial''.mp
     (inferInstance : Algebra.FiniteType A B)
   let P := MvPolynomial (Fin n) A
-  letI mP : Module P M := Module.compHom M φ.toRingHom
+  let mP : Module P M := Module.compHom M φ.toRingHom
   have hP : ∀ (p : P) (m : M), p • m = φ p • m := fun _ _ => rfl
-  haveI : IsScalarTower A P M := IsScalarTower.of_algebraMap_smul fun r m => by
+  have : IsScalarTower A P M := IsScalarTower.of_algebraMap_smul fun r m => by
     rw [hP, AlgHom.commutes, algebraMap_smul]
-  haveI : Module.Finite P M := finite_of_surjective_ringHom φ.toRingHom hφ M hP
+  have : Module.Finite P M := finite_of_surjective_ringHom φ.toRingHom hφ M hP
   exact mvPolynomial_case n M
 
 end Induction
@@ -476,8 +476,8 @@ theorem flat_of_isLocalizedModule (S : Submonoid A) (g : M →ₗ[A] M') [IsLoca
   intro I
   let GX := TensorProduct.AlgebraTensorModule.rTensor A (↥I) g
   let GY := TensorProduct.AlgebraTensorModule.rTensor A A g
-  haveI hX : IsLocalizedModule S GX := inferInstance
-  haveI hY : IsLocalizedModule S GY := inferInstance
+  have hX : IsLocalizedModule S GX := inferInstance
+  have hY : IsLocalizedModule S GY := inferInstance
   have hmap : IsLocalizedModule.map S GX GY (TensorProduct.AlgebraTensorModule.lTensor A M I.subtype) =
       TensorProduct.AlgebraTensorModule.lTensor A M' I.subtype :=
     IsLocalizedModule.map_lTensor A S I.subtype g
@@ -542,7 +542,7 @@ theorem genericFlatness {A B M : Type*} [CommRing A] [IsDomain A] [IsNoetherianR
       Module.Flat A (Localization (Submonoid.powers (algebraMap A B a)) ⊗[B] M) := by
   obtain ⟨a, ha, hKT⟩ := finiteType_case (A := A) (B := B) M
   refine ⟨a, ha, ?_⟩
-  haveI := isLocalizedModule_powers (M := M) (B := B) a
+  have := isLocalizedModule_powers (M := M) (B := B) a
   refine flat_of_isLocalizedModule (Submonoid.powers a)
     ((TensorProduct.mk B (Localization (Submonoid.powers (algebraMap A B a))) M 1).restrictScalars A)
     fun I k hk => ?_

@@ -1,13 +1,4 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.OrderedAffineCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.CoverComap
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.CochainPullback
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Deformations.CechPicardObstruction
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackLocalSection
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModulePullback.CompUnit
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModulePullback.UnitIsoConjugateGlobalOne
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmallExtension.FibreReadingOperations
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechTrivialisation.TransitionCocycle
 section
@@ -133,7 +124,7 @@ lemma assoc_app'' {W : Scheme.{u}} (f : T' ⟶ T) (g : T ⟶ W) (h : W ⟶ A') (
 lemma comp_congr_right (f : T' ⟶ T) {g g' : T ⟶ A'} (H : g = g') (N : A'.Modules) :
     (pullbackComp f g).inv.app N ≫ eqToHom (by rw [H]) ≫ (pullbackComp f g').hom.app N =
       eqToHom (by rw [H]) := by
-  subst H; simpa using (pullbackComp f g).inv_hom_id_app N
+  subst H; simp
 
 lemma comp_congr_left {f f' : T' ⟶ T} (H : f = f') (g : T ⟶ A') (N : A'.Modules) :
     (pullbackComp f g).inv.app N ≫
@@ -377,13 +368,13 @@ theorem genRestrict_precomp {V V' B : Scheme.{u}} (ι : V ⟶ Y) (ι' : V' ⟶ Y
     erw [← cancel_epi ((Scheme.Modules.pullback k₂).map ((pullbackComp ι' h).inv.app 𝓜)), ← Functor.map_comp,
       Iso.inv_hom_id_app, CategoryTheory.Functor.map_id]
     erw [reassoc_of% A]
-    simp [eqToHom_trans]
+    simp
   apply Iso.ext
   simp only [genRestrict, Iso.trans_hom, Iso.symm_hom, Iso.trans_inv, Iso.app_hom, Iso.app_inv,
     Functor.mapIso_hom, Functor.map_comp, pullbackCongr_inv_app_eq,
     eqToHom_refl, Category.id_comp, Category.assoc]
   erw [reassoc_of% h4]
-  simp only [Category.assoc, eqToHom_refl, Category.id_comp]
+  simp only [eqToHom_refl, Category.id_comp]
 
 end generic
 
@@ -773,7 +764,7 @@ lemma assoc_app'' {W : Scheme.{u}} (f : T' ⟶ T) (g : T ⟶ W) (h : W ⟶ A') (
 lemma comp_congr_right (f : T' ⟶ T) {g g' : T ⟶ A'} (H : g = g') (N : A'.Modules) :
     (pullbackComp f g).inv.app N ≫ eqToHom (by rw [H]) ≫ (pullbackComp f g').hom.app N =
       eqToHom (by rw [H]) := by
-  subst H; simpa using (pullbackComp f g).inv_hom_id_app N
+  subst H; simp
 
 lemma comp_congr_left {f f' : T' ⟶ T} (H : f = f') (g : T ⟶ A') (N : A'.Modules) :
     (pullbackComp f g).inv.app N ≫
@@ -1017,13 +1008,13 @@ theorem genRestrict_precomp {V V' B : Scheme.{u}} (ι : V ⟶ Y) (ι' : V' ⟶ Y
     erw [← cancel_epi ((Scheme.Modules.pullback k₂).map ((pullbackComp ι' h).inv.app 𝓜)), ← Functor.map_comp,
       Iso.inv_hom_id_app, CategoryTheory.Functor.map_id]
     erw [reassoc_of% A]
-    simp [eqToHom_trans]
+    simp
   apply Iso.ext
   simp only [genRestrict, Iso.trans_hom, Iso.symm_hom, Iso.trans_inv, Iso.app_hom, Iso.app_inv,
     Functor.mapIso_hom, Functor.map_comp, pullbackCongr_inv_app_eq,
     eqToHom_refl, Category.id_comp, Category.assoc]
   erw [reassoc_of% h4]
-  simp only [Category.assoc, eqToHom_refl, Category.id_comp]
+  simp only [eqToHom_refl, Category.id_comp]
 
 end generic
 
@@ -1267,10 +1258,10 @@ theorem solution
     (hw : IsFibreReading V ι f fk i U W hW δ w) :
     IsFibreReading V ι f' fk' i' U' W' hW' ((h.appLE U U' hU').hom δ) w' := by
   classical
-  letI algU : Algebra B₁ Γ(X, U) := algebraOfHom f U
-  letI algU' : Algebra B₁ Γ(X', U') := algebraOfHom f' U'
-  letI algW : Algebra k Γ(Xk, W) := algebraOfHom fk W
-  letI algW' : Algebra k Γ(Xk', W') := algebraOfHom fk' W'
+  let algU : Algebra B₁ Γ(X, U) := algebraOfHom f U
+  let algU' : Algebra B₁ Γ(X', U') := algebraOfHom f' U'
+  let algW : Algebra k Γ(Xk, W) := algebraOfHom fk W
+  let algW' : Algebra k Γ(Xk', W') := algebraOfHom fk' W'
 
   have hcompat : ∀ b : B₁, (h.appLE U U' hU').hom (algebraMap B₁ Γ(X, U) b) = algebraMap B₁ Γ(X', U') b := by
     intro b
@@ -1391,8 +1382,8 @@ theorem unitPullback_smul (hk : Xk' ⟶ Xk) (hfk : hk ≫ fk = fk') (𝒲 : Xk'.
   funext s
   by_cases hinj : Function.Injective (lam ∘ s.1)
   · simp only [OModulePresheaf.unitPullback_apply_of_injective _ _ _ _ _ _ _ _ hinj, Pi.smul_apply]
-    letI := algebraOfHom fk (𝒦.inter (𝒲.sortIdx 𝒦 lam s hinj))
-    letI := algebraOfHom fk' (𝒲.inter s)
+    let := algebraOfHom fk (𝒦.inter (𝒲.sortIdx 𝒦 lam s hinj))
+    let := algebraOfHom fk' (𝒲.inter s)
     have hcomp : (hk.appLE (𝒦.inter (𝒲.sortIdx 𝒦 lam s hinj)) (𝒲.inter s) (𝒲.inter_le_preimage_inter_sortIdx hk 𝒦 lam hlam s hinj)).hom
         (algebraMap k _ c) = algebraMap k _ c := by
       show (hk.appLE (𝒦.inter (𝒲.sortIdx 𝒦 lam s hinj)) (𝒲.inter s) (𝒲.inter_le_preimage_inter_sortIdx hk 𝒦 lam hlam s hinj)).hom
@@ -1424,13 +1415,13 @@ theorem sort_pair_eq_swap {ι : Type u} [LinearOrder ι] (f : Fin 2 → ι) (h :
   · intro x y hxy
     fin_cases x <;> fin_cases y
     · exact le_rfl
-    · simp only [Function.comp_apply, Equiv.swap_apply_left, Equiv.swap_apply_right]; exact h.le
+    · simp only [Function.comp_apply]; exact h.le
     · exact absurd hxy (by decide)
     · exact le_rfl
   · intro x y hxy hfe
     fin_cases x <;> fin_cases y
     · exact absurd hxy (lt_irrefl _)
-    · simp only [Equiv.swap_apply_left, Equiv.swap_apply_right] at hfe; exact absurd hfe h.ne
+    · simp only [] at hfe; exact absurd hfe h.ne
     · exact absurd hxy (by decide)
     · exact absurd hxy (lt_irrefl _)
 
@@ -1478,7 +1469,7 @@ theorem mul_self_eq_zero_of_isFibreReading {B₁ : Type u} [CommRing B₁] {k : 
     (U : X.Opens) (W : Xk.Opens) (hW : W ≤ i ⁻¹ᵁ U) (δ : Γ(X, U))
     (w : Module.Dual k V →ₗ[k] (OModulePresheaf.unit fk).obj W) (hw : IsFibreReading V ι f fk i U W hW δ w) :
     δ * δ = 0 := by
-  letI := algebraOfHom f U
+  let := algebraOfHom f U
   obtain ⟨n, v, s, hδ, -⟩ := hw
   rw [← hδ, Finset.sum_mul_sum]
   refine Finset.sum_eq_zero fun j _ => Finset.sum_eq_zero fun l _ => ?_

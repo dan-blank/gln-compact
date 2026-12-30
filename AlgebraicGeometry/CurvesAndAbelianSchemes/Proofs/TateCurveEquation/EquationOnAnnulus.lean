@@ -1,7 +1,5 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.TateCurve.WeierstrassDefect
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCurve.DefectCoefficientZero
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCurve.DefectQExpansion
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 namespace FermatProofs.S_TateCurve_equation_of_defectCoeff_eq_zero
 open TateCurve
 open scoped NNReal

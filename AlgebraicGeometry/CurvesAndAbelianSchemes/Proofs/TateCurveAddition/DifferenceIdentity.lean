@@ -1,13 +1,4 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.TateCurve.SymmetricAdditionDistinctPoints
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.TateCurve.AdditionIdentityDefsKey
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCurveAddition.SeriesIdentitiesPart01
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCurveAddition.SeriesIdentitiesPart02
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCurveAddition.SeriesIdentitiesPart03
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCurveAddition.SeriesIdentitiesPart05
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCurveAddition.SeriesIdentitiesPart06
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCurveAddition.SymmetricSumOnRegion
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 namespace FermatProofs.S_TateCurve_diffHyp_unconditional
 
 set_option linter.unusedSectionVars false
@@ -396,8 +387,8 @@ theorem mul_Gz_eq_oddLaurentSign_mul_Gz_natAbs (w : K) (a : ℤ) :
     w * Gz u a = oddLaurentSign a w * Gz u ((a.natAbs : ℤ)) := by
   unfold oddLaurentSign
   by_cases ha : 0 ≤ a
-  · rw [if_pos ha, Int.natAbs_of_nonneg ha]
-  · rw [if_neg ha]
+  · rw [ite_eq_left ha, Int.natAbs_of_nonneg ha]
+  · rw [ite_eq_right ha]
     have hneg : ((a.natAbs : ℤ)) = -a := by omega
     rw [hneg, zpowSubInv_neg]
     ring
@@ -623,8 +614,8 @@ theorem diffHyp_of_canonical_square (hq0 : q ≠ 0) (hq : ‖q‖ < 1) (hτ : τ
   ·
     intro M k j
     by_cases hj : 0 ≤ j
-    · simpa only [if_pos hj] using hw M k j.toNat
-    · simp only [if_neg hj, norm_zero]
+    · simpa only [ite_eq_left hj] using hw M k j.toNat
+    · simp only [ite_eq_right hj, norm_zero]
       exact mul_nonneg hB (pow_nonneg (by positivity) d)
   ·
     intro q' u' v' hreg M
@@ -633,8 +624,7 @@ theorem diffHyp_of_canonical_square (hq0 : q ≠ 0) (hq : ‖q‖ < 1) (hτ : τ
     rw [show (u' ^ k - u'⁻¹ ^ k) = Gz u' (k : ℤ) from (zpowSubInv_natCast u' k).symm,
       Finset.sum_mul, Finset.sum_image (fun x _ y _ h => Nat.cast_injective h)]
     refine Finset.sum_congr rfl fun j hj => ?_
-    beta_reduce
-    rw [if_pos (Int.natCast_nonneg j), Int.toNat_natCast]
+    rw [ite_eq_left (Int.natCast_nonneg j), Int.toNat_natCast]
     ring
 
 theorem differenceHypothesis_of_row_coeff_bound_of_isAlgClosed [IsAlgClosed K]
@@ -841,7 +831,6 @@ theorem hasCanonicalTable_of_rows {α β γ : Type*} (S : ℕ → Finset α) (c 
     have h2 := Finset.mem_sigma.mp h1.1
     exact hc M y.1.1 h2.1 y.1.2 h2.2 y.2 h1.2
   · intro u v hu hv hu1 hv1 hm hd M hM
-    beta_reduce
     rw [hf u v hu hv hu1 hv1 hm hd M hM]
     calc ∑ x ∈ S M, c M x * (∑ i ∈ Tu M x, au M x i * Gz u (gu M x i))
           * (∑ j ∈ Tv M x, av M x j * Gz v (gv M x j))
@@ -950,10 +939,8 @@ theorem hasCanonicalTable_crossBlock :
       (fun M y hy => norm_mul_le_one (norm_natCast_le_one K _) (norm_natCast_le_one K _))
       (fun _ _ _ _ _ _ _ _ _ _ => rfl)
     · have h := bounds_of_mem_crossBlockIdx hy
-      beta_reduce
       omega
     · have h := bounds_of_mem_crossBlockIdx hy
-      beta_reduce
       omega
   have hneg : HasCanonicalTable K fun u v M => ∑ y ∈ crossBlockIdx M,
       ((y.1.1.2 : K) * (y.1.2 : K)) * Gz u ((y.2.1 : ℤ) + y.2.2 + 1 - y.1.2)
@@ -966,14 +953,11 @@ theorem hasCanonicalTable_crossBlock :
       (fun M y hy => norm_mul_le_one (norm_natCast_le_one K _) (norm_natCast_le_one K _))
       (fun _ _ _ _ _ _ _ _ _ _ => rfl)
     · have h := bounds_of_mem_crossBlockIdx hy
-      beta_reduce
       omega
     · have h := bounds_of_mem_crossBlockIdx hy
-      beta_reduce
       omega
   refine (hpos.sub hneg).congr ?_
   intro u v hu hv hu1 hv1 hm hd M hM
-  beta_reduce
   rw [← Finset.sum_sub_distrib]
   calc ∑ y ∈ crossBlockIdx M,
         (((y.1.1.2 : K) * (y.1.2 : K)) * Gz u ((y.2.1 : ℤ) + y.2.2 + 1)
@@ -1091,7 +1075,6 @@ theorem hasCanonicalTable_addDefectDiffCoeff
   refine (((hasCanonicalTable_crossBlock.add hci).add hasCanonicalTable_psiBlock).add
     hsv).congr ?_
   intro u v hu hv hu1 hv1 hm hd M hM
-  beta_reduce
   exact (addDefectDiffCoeff_eq_absorbed hu hv hm hd hM).symm
 
 theorem expansionRegion_side_conditions {q u v : K} (hreg : ExpansionRegion q u v) :
@@ -1381,11 +1364,9 @@ theorem hasCanonicalTable_crossInteriorBlock :
       (fun _ _ _ _ _ _ _ _ _ _ => rfl)
   refine (((h1.sub h2).sub h3).add h4).congr ?_
   intro u v hu hv hu1 hv1 hm hd M hM
-  beta_reduce
   rw [crossInterior_block_eq_rows hu hv M, sum_crossInteriorNest_eq_sigma,
     ← Finset.sum_sub_distrib, ← Finset.sum_sub_distrib, ← Finset.sum_add_distrib]
   refine Finset.sum_congr rfl fun y _ => ?_
-  beta_reduce
   rw [sum_tripleProductCoeff_mul_Gz hu (y.2.1.2 : ℤ) (y.2.2 : ℤ) (y.1.2 : ℤ),
     sum_tripleProductCoeff_mul_Gz hv (y.2.1.2 : ℤ) (y.2.2 : ℤ) (y.1.2 : ℤ),
     fgRow_eval hu (y.2.1.2 : ℤ) (y.1.2 : ℤ), fgRow_eval hu (y.2.2 : ℤ) (y.1.2 : ℤ),
@@ -1461,7 +1442,6 @@ theorem hasCanonicalTable_tent_convolution :
       (fun _ _ _ _ _ _ _ _ _ _ => rfl)
   refine (h1a.sub h1b).congr ?_
   intro u v hu hv hu1 hv1 hm hd M hM
-  beta_reduce
   rw [← Finset.sum_sub_distrib]
   refine Eq.symm ?_
   calc ∑ e ∈ M.divisors, 2 * (e : K)
@@ -1518,7 +1498,6 @@ theorem hasCanonicalTable_tent_mul_tent :
       (norm_sub_le_one (norm_natCast_le_one K _) (norm_natCast_le_one K _)))
       (norm_sub_le_one (norm_natCast_le_one K _) (norm_natCast_le_one K _)))
     (fun u v hu hv _ _ _ _ M _ => by
-      beta_reduce
       refine Finset.sum_congr rfl fun d _ => ?_
       rw [oddLaurent_one_mul_telescope_eq_sum u hu d, oddLaurent_one_mul_telescope_eq_sum v hv d]
       ring)
@@ -1573,7 +1552,6 @@ theorem hasCanonicalTable_Gz_mul_weighted_tent :
       (fun _ _ _ _ _ _ _ _ _ _ => rfl)
   refine (h3a.add h3b).congr ?_
   intro u v hu hv hu1 hv1 hm hd M hM
-  beta_reduce
   rw [← Finset.sum_add_distrib]
   refine Finset.sum_congr rfl fun d _ => ?_
   rw [aColumn_eq_row u hu d, aColumn_eq_row v hv d]
@@ -1642,7 +1620,6 @@ theorem hasCanonicalTable_Gz_mul_Gz_mul_tent_add [CharZero K] :
       (fun _ _ _ _ _ _ _ _ _ _ => rfl)
   refine ((h4a.add h4b).add h4c).congr ?_
   intro u v hu hv hu1 hv1 hm hd M hM
-  beta_reduce
   rw [← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
   refine Eq.symm ?_
   calc ∑ a ∈ Finset.Ico 1 M, (∑ d ∈ a.divisors, (d : K) * (Gz u (d : ℤ) * Gz v (d : ℤ)))
@@ -1737,7 +1714,6 @@ theorem hasCanonicalTable_tent_mul_Gz_mul_xCoeff :
       (fun _ _ _ _ _ _ _ _ _ _ => rfl)
   refine (h5a.add h5b).congr ?_
   intro u v hu hv hu1 hv1 hm hd M hM
-  beta_reduce
   rw [← Finset.sum_add_distrib]
   refine Eq.symm ?_
   calc ∑ a ∈ Finset.Ico 1 M, ∑ d ∈ a.divisors, 2 * (d : K)
@@ -1775,7 +1751,6 @@ theorem hasCanonicalTable_svComplex [CharZero K] :
       hasCanonicalTable_Gz_mul_weighted_tent).add hasCanonicalTable_Gz_mul_Gz_mul_tent_add).sub
       hasCanonicalTable_tent_mul_Gz_mul_xCoeff).congr ?_
   intro u v hu hv hu1 hv1 hm hd M hM
-  beta_reduce
   exact (svComplex_eq_rowBlocks hu hu1 hv hv1 hm hd hM).symm
 
 end CanonicalTableBlocks

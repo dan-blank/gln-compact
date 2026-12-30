@@ -1,6 +1,4 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.DimensionTheory.KrullAkizuki
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_IsLocalRing_exists_valuationSubring_isDiscreteValuationRing_dominates
 
@@ -19,7 +17,7 @@ theorem dimensionLEOne_of_ringKrullDim_le_one (C : Type u) [CommRing C] [IsDomai
   by_contra hnot
   have hlt : p < m := lt_of_le_of_ne hpm (fun h => hnot (h ▸ hm))
   have hbot : (⊥ : Ideal C) < p := bot_lt_iff_ne_bot.mpr hp0
-  haveI := hm.isPrime
+  have := hm.isPrime
   have h1 : (⊥ : Ideal C).height + 1 ≤ p.height := Ideal.height_add_one_le_of_lt_of_isPrime hbot
   have h2 : p.height + 1 ≤ m.height := Ideal.height_add_one_le_of_lt_of_isPrime hlt
   have h3 : (m.height : WithBot ℕ∞) ≤ ringKrullDim C := Ideal.height_le_ringKrullDim_of_ne_top hm.ne_top
@@ -42,10 +40,10 @@ theorem exists_discreteValuationRing_of_height_le_one (S : Subring K) [IsNoether
       ∀ s : S, s ∈ P ↔ (s : K) ∈ V.nonunits := by
   classical
   set R₁ : Subring K := (LocalSubring.ofPrime S P).toSubring with hR₁
-  haveI : IsLocalization.AtPrime (↥R₁) P := LocalSubring.instAtPrimeSubtypeMemSubringToSubringOfPrime S P
-  haveI : IsLocalRing ↥R₁ := (LocalSubring.ofPrime S P).isLocalRing
-  haveI : IsNoetherianRing ↥R₁ := IsLocalization.isNoetherianRing P.primeCompl (↥R₁) inferInstance
-  haveI : IsFractionRing (↥R₁) K :=
+  have : IsLocalization.AtPrime (↥R₁) P := LocalSubring.instAtPrimeSubtypeMemSubringToSubringOfPrime S P
+  have : IsLocalRing ↥R₁ := (LocalSubring.ofPrime S P).isLocalRing
+  have : IsNoetherianRing ↥R₁ := IsLocalization.isNoetherianRing P.primeCompl (↥R₁) inferInstance
+  have : IsFractionRing (↥R₁) K :=
     IsFractionRing.isFractionRing_of_isDomain_of_isLocalization P.primeCompl (↥R₁) K
   have hdim : ringKrullDim ↥R₁ ≤ 1 := by
     rw [IsLocalization.AtPrime.ringKrullDim_eq_height P (↥R₁)]
@@ -65,13 +63,13 @@ theorem exists_discreteValuationRing_of_height_le_one (S : Subring K) [IsNoether
 
   set C : Subalgebra (↥R₁) K := integralClosure (↥R₁) K with hC
   obtain ⟨hCnoeth, hCdim⟩ := IsNoetherianRing.of_ringKrullDim_le_one_of_finiteDimensional_subalgebra hdim K K C
-  haveI : IsNoetherianRing ↥C := hCnoeth
-  haveI : IsFractionRing (↥C) K := integralClosure.isFractionRing_of_finite_extension K K
-  haveI : Ring.DimensionLEOne ↥C := dimensionLEOne_of_ringKrullDim_le_one (↥C) hCdim
-  haveI : IsIntegrallyClosedIn (↥C) K := IsIntegrallyClosedIn.of_isIntegralClosure (↥R₁)
-  haveI : IsIntegrallyClosed ↥C := (isIntegrallyClosed_iff_isIntegrallyClosedIn K).mpr inferInstance
-  haveI : IsDedekindRing ↥C := IsDedekindRing.mk
-  haveI : IsDedekindDomain ↥C := IsDedekindDomain.mk
+  have : IsNoetherianRing ↥C := hCnoeth
+  have : IsFractionRing (↥C) K := integralClosure.isFractionRing_of_finite_extension K K
+  have : Ring.DimensionLEOne ↥C := dimensionLEOne_of_ringKrullDim_le_one (↥C) hCdim
+  have : IsIntegrallyClosedIn (↥C) K := IsIntegrallyClosedIn.of_isIntegralClosure (↥R₁)
+  have : IsIntegrallyClosed ↥C := (isIntegrallyClosed_iff_isIntegrallyClosedIn K).mpr inferInstance
+  have : IsDedekindRing ↥C := IsDedekindRing.mk
+  have : IsDedekindDomain ↥C := IsDedekindDomain.mk
   have hker : RingHom.ker (algebraMap (↥R₁) (↥C)) ≤ maximalIdeal ↥R₁ := by
     intro x hx
     rw [RingHom.mem_ker] at hx
@@ -86,9 +84,9 @@ theorem exists_discreteValuationRing_of_height_le_one (S : Subring K) [IsNoether
     simp only [Ideal.mem_comap, Ideal.mem_bot]
     exact ⟨fun hx => FaithfulSMul.algebraMap_injective (↥R₁) (↥C) (hx.trans (map_zero _).symm),
       fun hx => by rw [hx, map_zero]⟩
-  haveI : Q.IsPrime := hQmax.isPrime
+  have : Q.IsPrime := hQmax.isPrime
   let w : IsDedekindDomain.HeightOneSpectrum ↥C := ⟨Q, hQmax.isPrime, hQ0⟩
-  haveI hlocV : IsLocalization.AtPrime (↥(w.valuationSubringAtPrime K)) w.asIdeal :=
+  have hlocV : IsLocalization.AtPrime (↥(w.valuationSubringAtPrime K)) w.asIdeal :=
     IsDedekindDomain.HeightOneSpectrum.instIsLocalizationPrimeComplAsIdealSubtypeMemValuationSubringValuationSubringAtPrime w
   refine ⟨w.valuationSubringAtPrime K, ?_, ?_, ?_⟩
   · exact IsLocalization.AtPrime.isDiscreteValuationRing_of_dedekind_domain (↥C) (P := w.asIdeal) hQ0 _
@@ -100,7 +98,7 @@ theorem exists_discreteValuationRing_of_height_le_one (S : Subring K) [IsNoether
     exact Subtype.mem _
   · intro s
     set V := w.valuationSubringAtPrime K with hV
-    haveI : IsLocalization.AtPrime (↥V) w.asIdeal :=
+    have : IsLocalization.AtPrime (↥V) w.asIdeal :=
       IsDedekindDomain.HeightOneSpectrum.instIsLocalizationPrimeComplAsIdealSubtypeMemValuationSubringValuationSubringAtPrime w
     have e1 : s ∈ P ↔ (algebraMap (↥S) (↥R₁) s) ∈ maximalIdeal ↥R₁ :=
       (IsLocalization.AtPrime.to_map_mem_maximal_iff (↥R₁) P s).symm
@@ -192,8 +190,8 @@ theorem exists_subalgebra_prime_height_le_one (hR : ¬ IsField R) :
 
   set T : Finset K := s.image (fun y => algebraMap R K y / algebraMap R K x) with hT
   set S : Subalgebra R K := Algebra.adjoin R (T : Set K) with hS
-  haveI hSnoeth : IsNoetherianRing ↥S := by
-    haveI : Algebra.FiniteType R ↥S := (Subalgebra.fg_iff_finiteType _).mp (Subalgebra.fg_adjoin_finset T)
+  have hSnoeth : IsNoetherianRing ↥S := by
+    have : Algebra.FiniteType R ↥S := (Subalgebra.fg_iff_finiteType _).mp (Subalgebra.fg_adjoin_finset T)
     exact Algebra.FiniteType.isNoetherianRing R ↥S
 
   let V₀' : Subalgebra R K :=
@@ -216,7 +214,7 @@ theorem exists_subalgebra_prime_height_le_one (hR : ¬ IsField R) :
     { toFun := fun z => ⟨z, hSV' z⟩, map_one' := rfl, map_mul' := fun _ _ => rfl,
       map_zero' := rfl, map_add' := fun _ _ => rfl }
   let 𝔮 : Ideal ↥S := (maximalIdeal ↥V₀).comap toV
-  haveI h𝔮 : 𝔮.IsPrime := Ideal.comap_isPrime toV _
+  have h𝔮 : 𝔮.IsPrime := Ideal.comap_isPrime toV _
   have hx'𝔮 : x' ∈ 𝔮 := by
     show toV x' ∈ maximalIdeal ↥V₀
     rw [ValuationSubring.valuation_lt_one_iff]
@@ -264,13 +262,13 @@ theorem main
       (∀ r : R, r ∈ maximalIdeal R ↔ algebraMap R K r ∈ V.nonunits) := by
   classical
   obtain ⟨S, P, hP, hSn, hP0, hP1, hdom⟩ := exists_subalgebra_prime_height_le_one (K := K) hR
-  haveI : IsNoetherianRing ↥S.toSubring := hSn
-  haveI : FaithfulSMul (↥S.toSubring) K := (faithfulSMul_iff_algebraMap_injective _ _).mpr Subtype.val_injective
-  haveI : IsFractionRing (↥S.toSubring) K := by
+  have : IsNoetherianRing ↥S.toSubring := hSn
+  have : FaithfulSMul (↥S.toSubring) K := (faithfulSMul_iff_algebraMap_injective _ _).mpr Subtype.val_injective
+  have : IsFractionRing (↥S.toSubring) K := by
     refine IsFractionRing.of_field (↥S.toSubring) K (fun z => ?_)
     obtain ⟨a, b, hb, rfl⟩ := IsFractionRing.div_surjective (A := R) z
     exact ⟨⟨algebraMap R K a, S.algebraMap_mem a⟩, ⟨algebraMap R K b, S.algebraMap_mem b⟩, rfl⟩
-  haveI : (show Ideal ↥S.toSubring from P).IsPrime := hP
+  have : (show Ideal ↥S.toSubring from P).IsPrime := hP
   obtain ⟨V, hV, hSV, hPV⟩ := exists_discreteValuationRing_of_height_le_one S.toSubring (show Ideal ↥S.toSubring from P) hP0 hP1
   refine ⟨V, hV, fun r => hSV (S.algebraMap_mem r), fun r => ?_⟩
   rw [hdom r]

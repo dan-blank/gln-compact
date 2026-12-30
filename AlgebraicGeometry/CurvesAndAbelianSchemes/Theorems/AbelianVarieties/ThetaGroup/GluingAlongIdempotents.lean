@@ -1,7 +1,4 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SheavesOfModules.IsomorphismGluing
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ThetaGroups.Action
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ThetaGroups.GroupLaw
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Gluing.OrthogonalIdempotents
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModulePullback.CompLocalSection
@@ -150,9 +147,6 @@ theorem mapIso_eq_eT_iff {X Y : Scheme.{u}} (b : Y ⟶ X) [IsOpenImmersion b] {P
     erw [nat]
     first
     | rw [Iso.inv_hom_id_app_assoc]
-    | (erw [Iso.inv_hom_id_app_assoc])
-    | simp
-    | (rw [← Category.assoc]; erw [Iso.inv_hom_id_app]; erw [Category.id_comp])
   rw [h1]
   constructor
   · intro h
@@ -160,7 +154,7 @@ theorem mapIso_eq_eT_iff {X Y : Scheme.{u}} (b : Y ⟶ X) [IsOpenImmersion b] {P
         (Scheme.Modules.pullback (Scheme.Hom.isoOpensRange b).inv).mapIso e := by
       have := congrArg (fun ψ => (cmp b).app P ≪≫ ψ ≪≫ ((cmp b).app Q).symm) h
       simpa [eT] using this
-    haveI := pullback_faithful_of_iso (Scheme.Hom.isoOpensRange b)
+    have := pullback_faithful_of_iso (Scheme.Hom.isoOpensRange b)
     exact Iso.ext ((Scheme.Modules.pullback (Scheme.Hom.isoOpensRange b).inv).map_injective (congrArg Iso.hom h2))
   · intro h
     rw [eT, h]
@@ -525,7 +519,7 @@ theorem solution
       translate f L (Spec.map (CommRingCat.ofHom (algebraMap R (Localization.Away (ε j)))) ≫ t) (θ' j).pt ≫ b j :=
     fun j => comp_translate_eq_translate_comp f L t _ (b j) (hb₁ j) (hb₂ j) x (θ' j).pt (hy j).symm
 
-  haveI : ∀ j, IsOpenImmersion (b j) := fun j => isOpenImmersion_piece f t ε b hb₁ hb₂ j
+  have : ∀ j, IsOpenImmersion (b j) := fun j => isOpenImmersion_piece f t ε b hb₁ hb₂ j
   have hcov := iSup_opensRange_piece_eq_top f t ε b hb₁ hb₂ hsum
   have hdisj := opensRange_piece_inf_eq_bot f t ε b hb₁ hb₂ horth
 

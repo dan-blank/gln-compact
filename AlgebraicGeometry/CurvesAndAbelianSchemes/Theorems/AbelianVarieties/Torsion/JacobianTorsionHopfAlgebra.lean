@@ -1,11 +1,6 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.TorsionSubschemes.JacobianKernelRank
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GroupSchemeHopfAlgebras.JacobianTorsionHopfAlgebra
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawKernel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GroupScheme.PDivisibleGroup
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_GoodReductionJacobian_AbelianSchemePropertyBundle_exists_hopfAlgebra_torsion_finrank_eq_pow_and_nsmulAlgHom_eq
 attribute [-instance] GoodReductionJacobian.RelativeGroupLaw.isIso_endKerStr_schemeHomOverId AlgebraicGeometry.Scheme.PresheafOfModules.symmetricCategory SheafOfModules.instFaithfulRingSheafPModToPMod SheafOfModules.symmetricCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalClosed SheafOfModules.instFullRingSheafPModToPMod SheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.Modules.symmetricCategory SheafOfModules.monoidalClosed SheafOfModules.instIsLocalizationPModRingSheafSheafifyFunctorPresheafW SheafOfModules.sheafifyFunctor_monoidal AlgebraicGeometry.Scheme.Modules.monoidalClosed AlgebraicGeometry.instMonoidalPresheafOfModulesModulesSheafify AlgebraicGeometry.Scheme.Modules.monoidalCategory PresheafOfModules.instMonoidalClosed PresheafOfModules.InternalHom.instModuleCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies PresheafOfModules.InternalHom.instModuleCarrierObjOppositeRingCatCompCommRingCatForget₂RingHomCarrierCarrierAbPresheaf PresheafOfModules.InternalHom.instSMulCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies AlgebraicGeometry.Scheme.Hom.opensMapFinal AlgebraicGeometry.RelPicard.RigidifiedLineBundle.setoid AlgebraicGeometry.RelPicard.RigidifiedLineBundle.instInhabited AlgebraicGeometry.OModulePresheaf.isScalarTower AlgebraicGeometry.Scheme.OrderedAffineCover.instLinearOrder AlgebraicGeometry.OModulePresheaf.module AlgebraicGeometry.Scheme.OrderedAffineCover.instFintype AlgebraicGeometry.Scheme.OrderedAffineCover.instFintypeIdx AlgebraicGeometry.OModulePresheaf.addCommGroup AlgebraicGeometry.Scheme.OrderedAffineCover.instDecidableEqIdx AlgebraicGeometry.OModulePresheaf.moduleSections TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup
@@ -55,8 +50,8 @@ theorem solution
   obtain ⟨H, iH, iHH, hFin, hFlatFrameAtMovingPoint, hCocomm, e, he_mul, he_nat⟩ :=
     GoodReductionJacobian.RelativeGroupLaw.exists_hopfAlgebra_torsion_of_isFinite_of_flat_schemeNsmul L
       (fun t x y => hc t x y) n hfinN hflatN
-  haveI := hFin
-  haveI := hFlatFrameAtMovingPoint
+  have := hFin
+  have := hFlatFrameAtMovingPoint
   refine ⟨H, iH, iHH, hFin, hCocomm, ?_, ?_, e, he_mul, he_nat⟩
 
   ·
@@ -81,12 +76,12 @@ theorem solution
       intro T' t'
       rw [← L.one_natural (𝟙 _) t' t' (Category.comp_id _)]
       rfl
-    haveI : IsFinite kstr := hfinK
-    haveI : Flat N := hflatN
-    haveI : Flat kstr := inferInstance
-    haveI : IsAffine Ker := isAffine_of_isAffineHom kstr
+    have : IsFinite kstr := hfinK
+    have : Flat N := hflatN
+    have : Flat kstr := inferInstance
+    have : IsAffine Ker := isAffine_of_isAffineHom kstr
     let σ : Ker ≅ Spec Γ(Ker, ⊤) := Ker.isoSpec
-    letI algB : Algebra K Γ(Ker, ⊤) := ((Scheme.ΓSpecIso (CommRingCat.of K)).inv ≫ kstr.appTop).hom.toAlgebra
+    let algB : Algebra K Γ(Ker, ⊤) := ((Scheme.ΓSpecIso (CommRingCat.of K)).inv ≫ kstr.appTop).hom.toAlgebra
     have hσ : σ.inv ≫ kstr = Spec.map (CommRingCat.ofHom (algebraMap K Γ(Ker, ⊤))) := by
       rw [← Scheme.isoSpec_inv_naturality kstr, Scheme.isoSpec_Spec_inv, ← Spec.map_comp]
       rfl
@@ -145,7 +140,7 @@ theorem solution
         ext x
         exact congrArg (fun φ : H →ₐ[K] H => φ x) hγ
       rw [this, Spec.map_id]
-    haveI : IsIso gu := ⟨⟨σ.hom ≫ Spec.map (CommRingCat.ofHom β.toRingHom), hinv₂, hinv₁⟩⟩
+    have : IsIso gu := ⟨⟨σ.hom ≫ Spec.map (CommRingCat.ofHom β.toRingHom), hinv₂, hinv₁⟩⟩
 
     have hr : (Spec.map (CommRingCat.ofHom (algebraMap K H))).finrank (IsLocalRing.closedPoint K) = n ^ (2 * g) := by
       rw [← hgu₂, Scheme.Hom.finrank_comp_left_of_isIso]
@@ -156,7 +151,7 @@ theorem solution
     have hone : ∀ (T : Type u) [CommRing T] [Algebra K T],
         ((e T 1).val : SchemeHomOver _ f) = L.one _ := by
       intro T _ _
-      letI := L.pointGroup (Spec.map (CommRingCat.ofHom (algebraMap K T)))
+      let := L.pointGroup (Spec.map (CommRingCat.ofHom (algebraMap K T)))
       set g1 : SchemeHomOver (Spec.map (CommRingCat.ofHom (algebraMap K T))) f := (e T 1).val with hg1
       have hm := he_mul T 1 1
       rw [mul_one, ← hg1] at hm

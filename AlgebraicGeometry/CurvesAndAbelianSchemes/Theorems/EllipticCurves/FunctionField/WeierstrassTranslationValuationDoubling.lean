@@ -1,6 +1,3 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.EllipticCurve.FunctionFieldPullback
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.WeierstrassFunctionField.TranslationValuationDoubling
 
 open WeierstrassCurve WeierstrassCurve.Affine IsDedekindDomain WithZero

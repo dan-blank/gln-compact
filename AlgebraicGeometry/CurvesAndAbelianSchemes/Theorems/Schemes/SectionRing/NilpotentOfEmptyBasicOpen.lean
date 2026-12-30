@@ -2,7 +2,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Can
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.ProjPresentation
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Proj.BasicOpenMul
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_GradedOAlgebra_IsCanonicalToProj_exists_pow_eq_zero_of_preimage_basicOpen_eq_bot
 
@@ -161,8 +160,8 @@ theorem solution
   open NilpSol in
 
   obtain ⟨N, 𝔓, hci⟩ := hva
-  haveI : CompactSpace X := by
-    haveI : QuasiCompact (𝔓.toProj ≫ ProjSpace.π S N) := inferInstance
+  have : CompactSpace X := by
+    have : QuasiCompact (𝔓.toProj ≫ ProjSpace.π S N) := inferInstance
     exact QuasiCompact.compactSpace_of_compactSpace (𝔓.toProj ≫ ProjSpace.π S N)
 
   have isAffineOpen_coverInter : ∀ x : X, ∃ W : X.Opens, IsAffineOpen W ∧ x ∈ W ∧

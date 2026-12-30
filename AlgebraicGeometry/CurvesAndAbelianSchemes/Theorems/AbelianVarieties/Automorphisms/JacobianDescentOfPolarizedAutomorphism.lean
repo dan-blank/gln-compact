@@ -1,10 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisedAbelianScheme
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.EndomorphismExtension
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.EndomorphismDegree
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.AbelianSchemes.JacobianPullback
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjPresentation.BaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_GoodReductionJacobian_AbelianSchemePropertyBundle_exists_isPullback_closedImmersionBySections_comp_eq_comp_of_isIso_of_pullback_iso
 attribute [-simp] AlgebraicGeometry.schemeFibreEndo_snd AlgebraicGeometry.schemeFibreEndo_fst RegularLocalRingQuotientAscent.dualNumberFst_apply
@@ -41,7 +38,7 @@ theorem descend
         Nonempty ((Scheme.Modules.pullback (f' ⁻¹ᵁ U).ι).obj ((Scheme.Modules.pullback σ'.1).obj M') ≅
           (Scheme.Modules.pullback (f' ⁻¹ᵁ U).ι).obj M')) ∧
       σ'.1 ≫ gA = gA ≫ σ.1 := by
-  haveI := hσiso
+  have := hσiso
   have w : (gA ≫ σ.1) ≫ f = f' ≫ Spec.map (CommRingCat.ofHom φ) := by rw [Category.assoc, σ.2, hg.w]
   set ε : A' ⟶ A' := hg.lift (gA ≫ σ.1) f' w with hεdef
   have hε₁ : ε ≫ gA = gA ≫ σ.1 := hg.lift_fst _ _ _
@@ -143,7 +140,7 @@ theorem main
   have hM' : Scheme.Modules.IsInvertible M' := hM.pullback p
   have hci' : Scheme.Modules.ClosedImmersionBySections M' (baseChangeStr ι f) := by
     obtain ⟨N, 𝔓, h𝔓⟩ := hci
-    letI : Algebra R R' := φ.toAlgebra
+    let : Algebra R R' := φ.toAlgebra
     have sq : CategoryTheory.IsPullback p (baseChangeStr ι f) f (Spec.map (CommRingCat.ofHom (algebraMap R R'))) := hp
     obtain ⟨𝔓', -, -, hsq⟩ := Scheme.Modules.ProjPresentation.exists_baseChange_of_isPullback sq 𝔓
     exact ⟨N, 𝔓', MorphismProperty.of_isPullback (P := @IsClosedImmersion) hsq h𝔓⟩

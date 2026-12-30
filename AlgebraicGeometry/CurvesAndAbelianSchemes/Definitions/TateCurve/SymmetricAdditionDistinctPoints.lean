@@ -1,8 +1,5 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.TateCurve.SymmetricAdditionLaw
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Parts.TateCurvePoint
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCurve.YCoordinatePeriodicPowers
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCurve.XCoordinateQExpansion
 
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
@@ -510,7 +507,7 @@ theorem exists_zpow_of_pointX_eq_of_pow_lattice (hq0 : q ≠ 0) (hq : ‖q‖₊
       exact h0
   ·
     exfalso
-    push_neg at hP1 hP2 hP3 hP4
+    push Not at hP1 hP2 hP3 hP4
     set A : ℝ := ‖u₀‖ with hA
     set B : ℝ := ‖v₀‖ with hB
     set Q : ℝ := ‖q‖ with hQ
@@ -758,7 +755,7 @@ lemma symProdNum_self (z : K) : symProdNum q z z = ((curve q).Φ 2).eval z := by
 
 private lemma not_both_eval_eq_zero (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1) {z : K}
     (h1 : ((curve q).Ψ₂Sq).eval z = 0) (h2 : ((curve q).Φ 2).eval z = 0) : False := by
-  haveI := isElliptic hq0 hq
+  have := isElliptic hq0 hq
   exact (curve q).not_eval_Φ_two_eq_zero h1 h2
 
 private lemma quad_transfer (x y s t : K)
@@ -1013,7 +1010,7 @@ private lemma exists_diamond_aux (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1) {u : K} (
           ((Finset.Icc 1 4).filter fun n => ¬ OffLattice q (u * (1 + q ^ n))) ∪
           ((Finset.Icc 1 4).filter fun n => ¬ OffLattice q (u * (1 + q ^ n)⁻¹))) := by
       by_contra hall
-      push_neg at hall
+      push Not at hall
       have hsub : Finset.Icc 1 4 ⊆
           (((Finset.Icc 1 4).filter fun n => (1 : K) + q ^ n = -1) ∪
             ((Finset.Icc 1 4).filter fun n => ¬ OffLattice q (u * (1 + q ^ n))) ∪
@@ -1061,7 +1058,7 @@ private lemma exists_diamond_aux (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1) {u : K} (
           ((Finset.Icc (n₁ + 1) (n₁ + 5)).filter fun m =>
             (1 : K) + q ^ n₁ = -(1 + q ^ m) ∨ ((1 : K) + q ^ n₁) * (1 + q ^ m) = -1)) := by
       by_contra hall
-      push_neg at hall
+      push Not at hall
       have hsub : Finset.Icc (n₁ + 1) (n₁ + 5) ⊆
           ((((Finset.Icc (n₁ + 1) (n₁ + 5)).filter fun m => (1 : K) + q ^ m = -1) ∪
             ((Finset.Icc (n₁ + 1) (n₁ + 5)).filter fun m =>
@@ -1121,7 +1118,7 @@ private lemma exists_diamond_aux (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1) {u : K} (
     · exact (hnot.2 hmmem).1 hbad
     · exact (hnot.2 hmmem).2 hbad
   obtain ⟨n₂, hn₂, hg₂neg, hg₂mul, hg₂div, hpairgood⟩ := pick₂
-  push_neg at hpairgood
+  push Not at hpairgood
 
   have hn₂1 : 1 ≤ n₂ := by omega
   have hne : n₁ ≠ n₂ := by omega

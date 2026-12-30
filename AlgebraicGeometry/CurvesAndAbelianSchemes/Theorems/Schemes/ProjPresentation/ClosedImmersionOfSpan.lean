@@ -1,7 +1,4 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.ProjPresentation
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.ChartAlgHom
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Proj.BasicOpenMul
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.FramedPolarisedAbelianScheme
 section
@@ -137,7 +134,7 @@ theorem chartRing_comp_algebraMap (hV : IsAffineOpen V) (ht : t ≫ ProjSpace.π
     rw [Scheme.Opens.toSpecΓ_SpecMap_presheaf_map_top_assoc, ← Scheme.toSpecΓ_naturality_assoc,
       toSpecΓ_SpecMap_ΓSpecIso_inv (.of R), Category.comp_id]
   rw [h1] at h2
-  haveI : IsIso V.toSpecΓ := by rw [← hV.isoSpec_hom]; infer_instance
+  have : IsIso V.toSpecΓ := by rw [← hV.isoSpec_hom]; infer_instance
   rw [cancel_epi] at h2
   have h3 := Spec.map_inj.mp h2
   exact congrArg CommRingCat.Hom.hom h3
@@ -218,7 +215,7 @@ theorem surjectiveOnStalks_chartRing_of_span (i : Fin (N + 1)) (j : Fin (N' + 1)
   obtain ⟨γ, hγ⟩ := ProjSpace.exists_algHom_away_apply_ratio_eq R N i (B := Localization.Away (a i))
     (fun l => algebraMap Ay (Localization.Away (a i)) (a l) * IsLocalization.Away.invSelf (a i))
     (by exact IsLocalization.Away.mul_invSelf (a i))
-  letI algRV : Algebra R Γ(X, V) := (β.comp (algebraMap R Ay)).toAlgebra
+  let algRV : Algebra R Γ(X, V) := (β.comp (algebraMap R Ay)).toAlgebra
   have algRV_apply : ∀ r, algebraMap R Γ(X, V) r = β (algebraMap R Ay r) := fun r => rfl
   have hαβR : ∀ r, α (algebraMap R _ r) = β (algebraMap R Ay r) := fun r =>
     (chartRing_algebraMap f 𝔓.toProj i V hVi hV 𝔓.toProj_π r).trans
@@ -503,7 +500,7 @@ theorem chartRing_comp_algebraMap (hV : IsAffineOpen V) (ht : t ≫ ProjSpace.π
     rw [Scheme.Opens.toSpecΓ_SpecMap_presheaf_map_top_assoc, ← Scheme.toSpecΓ_naturality_assoc,
       toSpecΓ_SpecMap_ΓSpecIso_inv (.of R), Category.comp_id]
   rw [h1] at h2
-  haveI : IsIso V.toSpecΓ := by rw [← hV.isoSpec_hom]; infer_instance
+  have : IsIso V.toSpecΓ := by rw [← hV.isoSpec_hom]; infer_instance
   rw [cancel_epi] at h2
   have h3 := Spec.map_inj.mp h2
   exact congrArg CommRingCat.Hom.hom h3
@@ -640,7 +637,7 @@ theorem chartRing_eq_comp (i : Fin (N + 1)) (j : Fin (N' + 1)) (c : Fin (N + 1) 
   have baseAlgebraSecondSections_apply : ∀ r, algebraMap R (Localization.Away (a i)) r
       = algebraMap Ay (Localization.Away (a i)) (algebraMap R Ay r) := fun r =>
     IsScalarTower.algebraMap_apply R Ay (Localization.Away (a i)) r
-  letI algRV : Algebra R Γ(X, V) := (β.comp (algebraMap R Ay)).toAlgebra
+  let algRV : Algebra R Γ(X, V) := (β.comp (algebraMap R Ay)).toAlgebra
   have algRV_apply : ∀ r, algebraMap R Γ(X, V) r = β (algebraMap R Ay r) := fun r => rfl
   have hαβR : ∀ r, α (algebraMap R _ r) = β (algebraMap R Ay r) := fun r =>
     (chartRing_algebraMap f 𝔓.toProj i V hVi hV 𝔓.toProj_π r).trans
@@ -860,14 +857,14 @@ theorem solution
     have hk := congrArg
       (fun φ : Γ(Spec (CommRingCat.of S), ⊤) ⟶ Γ(X, ⊤) => φ.hom ((Scheme.ΓSpecIso (.of S)).inv (a k))) hb
     exact congrArg (· • 𝔓.σ k) hk
-  haveI hsos : SurjectiveOnStalks 𝔓.toProj :=
+  have hsos : SurjectiveOnStalks 𝔓.toProj :=
     AlgebraicGeometry.Scheme.Modules.ProjPresentation.surjectiveOnStalks_of_forall_exists_eq_sum_smul 𝔔 𝔓 h'
   have hinj : Function.Injective 𝔓.toProj.base :=
     AlgebraicGeometry.Scheme.Modules.ProjPresentation.injective_toProj_of_forall_exists_eq_sum_smul 𝔔 𝔓
       𝔔.toProj.isClosedEmbedding.injective h'
   have hf : IsProper f := by rw [← 𝔔.toProj_π]; infer_instance
-  haveI : IsProper (𝔓.toProj ≫ ProjSpace.π S N) := by rw [𝔓.toProj_π]; exact hf
-  haveI : IsProper 𝔓.toProj := IsProper.of_comp 𝔓.toProj (ProjSpace.π S N)
+  have : IsProper (𝔓.toProj ≫ ProjSpace.π S N) := by rw [𝔓.toProj_π]; exact hf
+  have : IsProper 𝔓.toProj := IsProper.of_comp 𝔓.toProj (ProjSpace.π S N)
   exact { isClosedEmbedding :=
     Topology.IsClosedEmbedding.of_continuous_injective_isClosedMap 𝔓.toProj.continuous hinj 𝔓.toProj.isClosedMap }
 

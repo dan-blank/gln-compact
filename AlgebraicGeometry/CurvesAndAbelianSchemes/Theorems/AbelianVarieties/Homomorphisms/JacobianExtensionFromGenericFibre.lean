@@ -1,10 +1,4 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.NeronModels.GenericFibreRestrictionInjective
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.EndomorphismExtension
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.NeronModels.AbelianSchemeIsNeronModel
 section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_comp_mul_eq_mul_comp_of_genericFibre
@@ -47,7 +41,7 @@ theorem solution
 
   let μ₁ : SchemeHomOver tt f := post (H.mul tt u₁ u₂)
   let μ₂ : SchemeHomOver tt f := G.mul tt (post u₁) (post u₂)
-  haveI : Flat tt := inferInstance
+  have : Flat tt := inferInstance
   have hμ : μ₁ = μ₂ := by
     apply NeronModelInfra.genericFibreRestrict_injective_of_flat_of_isSeparated R K f tt
     apply Subtype.ext
@@ -139,7 +133,7 @@ theorem solution
   have hN := NeronModelPropertyBundle.of_abelianSchemePropertyBundle R K hA
   have hbij := hN.neronMapping T t inferInstance
   obtain ⟨φ, rfl⟩ := hbij.2 φK
-  haveI := hA.proper
+  have := hA.proper
 
   have hgen : ∀ {S : Scheme.{u}} (s : S ⟶ Spec (CommRingCat.of K))
       (x y : SchemeHomOver (s ≫ specGenericFibreInclusion R K) t),

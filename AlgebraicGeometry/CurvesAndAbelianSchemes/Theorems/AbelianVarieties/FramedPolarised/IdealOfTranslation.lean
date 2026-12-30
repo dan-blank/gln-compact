@@ -1,15 +1,6 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ThetaGroups.AdaptedFrame
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Basic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.BaseChangeComposition
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.BaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModulePullback.CompLocalSection
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.FramedPolarised.IdealOfIdentityPoint
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.FramedPolarised.IdealOfTranslationBySection
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.FramedPolarised.PullbackExists
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.FramedPolarised.ReframeExists
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjPresentation.LinearChangeOfSections
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.LinearMapBaseChange
 section
 namespace FermatProofs.S_AlgebraicGeometry_Polarisation_lift_one_comp_translate_comp_fst
 
@@ -81,10 +72,10 @@ theorem solution
     (h : FramedPolarisedAbelianScheme.IsPullback (ψ.comp φ) X X'') (h₁ : FramedPolarisedAbelianScheme.IsPullback φ X X') :
     FramedPolarisedAbelianScheme.IsPullback ψ X' X'' := by
   classical
-  letI a1 : Algebra S S' := φ.toAlgebra
-  letI a2 : Algebra S' S'' := ψ.toAlgebra
-  letI a3 : Algebra S S'' := (ψ.comp φ).toAlgebra
-  haveI : IsScalarTower S S' S'' := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  let a1 : Algebra S S' := φ.toAlgebra
+  let a2 : Algebra S' S'' := ψ.toAlgebra
+  let a3 : Algebra S S'' := (ψ.comp φ).toAlgebra
+  have : IsScalarTower S S' S'' := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   obtain ⟨gA'', hg'', hhom'', hP'', ⟨pol''⟩, hι''⟩ := h
   obtain ⟨gA', hg', hhom', hP', ⟨pol'⟩, hι'⟩ := h₁
   have hSpec : Spec.map (CommRingCat.ofHom (ψ.comp φ)) =
@@ -110,7 +101,7 @@ theorem solution
         congrArg Subtype.val (X.L.mul_natural _ _ (𝟙 T₀) hψ1 a b)
       simp only [GoodReductionJacobian.schemeHomOverComp_coe, Category.id_comp] at key
       rw [key]
-      congr 2 <;> exact Subtype.ext (by simp [GoodReductionJacobian.schemeHomOverComp_coe])
+      congr 2
     · rw [Category.assoc, hgf, ← Category.assoc, (X''.L.mul t x y).2]
       exact ((X'.L.mul _ _ _).2).symm
   ·
@@ -248,7 +239,7 @@ theorem solution
             ⟨y.1 ≫ γ, by rw [Category.assoc, hγ.w, ← Category.assoc, y.2]⟩).1),
       (Z.L.one (𝟙 (Spec (CommRingCat.of T)))).1 ≫ γ = Spec.map (CommRingCat.ofHom ψ) ≫ (X₁.L.one (𝟙 (Spec (CommRingCat.of (S ⧸ Jpt))))).1 := by
     intro T _ ψ Z γ hγ hγhom
-    letI : Group (SchemeHomOver (𝟙 (Spec (CommRingCat.of T)) ≫ Spec.map (CommRingCat.ofHom ψ)) X₁.f) := X₁.L.pointGroup _
+    let : Group (SchemeHomOver (𝟙 (Spec (CommRingCat.of T)) ≫ Spec.map (CommRingCat.ofHom ψ)) X₁.f) := X₁.L.pointGroup _
     have h11 := hγhom (𝟙 _) (Z.L.one _) (Z.L.one _)
     rw [Z.L.one_mul] at h11
     let a : SchemeHomOver (𝟙 (Spec (CommRingCat.of T)) ≫ Spec.map (CommRingCat.ofHom ψ)) X₁.f :=
@@ -270,7 +261,7 @@ theorem solution
       (letI : Algebra (S ⧸ Jpt) T := ψ.toAlgebra;
         x.1 ≫ Y.frame.toProj ≫ ProjSpace.map (S ⧸ Jpt) T N = Spec.map (CommRingCat.ofHom ψ) ≫ x₀.1 ≫ X₁.frame.toProj) := by
     intro T _ ψ Y hY₁ P' hP'σ x hx
-    letI : Algebra (S ⧸ Jpt) T := ψ.toAlgebra
+    let : Algebra (S ⧸ Jpt) T := ψ.toAlgebra
     obtain ⟨gA, hg, hhom, -, -, hι⟩ := hY₁
     have hUT : IsUnit ((U.map φ₁).map (algebraMap (S ⧸ Jpt) T)) := hU₁.map (algebraMap (S ⧸ Jpt) T).mapMatrix
 

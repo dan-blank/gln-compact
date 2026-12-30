@@ -63,7 +63,7 @@ include π
 theorem aug_injective {W : V.Opens} (K : Scheme.OrderedAffineCoverOf W) :
     letI := Scheme.OrderedAffineCoverOf.moduleSections π
     Function.Injective (K.aug π) := by
-  letI := Scheme.OrderedAffineCoverOf.moduleSections π
+  let := Scheme.OrderedAffineCoverOf.moduleSections π
   intro w₁ w₂ hw
   have hcov : W ≤ ⨆ σ : K.Idx 0, K.inter σ :=
     K.iSup_eq.ge.trans (iSup_le fun i => le_iSup_of_le (idx0 K i)

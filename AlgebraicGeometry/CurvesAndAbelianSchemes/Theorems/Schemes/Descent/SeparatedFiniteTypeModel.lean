@@ -1,6 +1,4 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Descent.ClosedImmersionFiniteTypeModel
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_IsSeparated_exists_fg_subalgebra_of_isSeparated_pullback_snd
 attribute [-instance] AlgebraicGeometry.SubalgebraStages.compactSpace_pullback AlgebraicGeometry.SubalgebraStages.quasiSeparatedSpace_pullback AlgebraicGeometry.SubalgebraStages.compactSpace_obj AlgebraicGeometry.SubalgebraStages.quasiSeparatedSpace_obj AlgebraicGeometry.SubalgebraStages.quasiCompact_snd AlgebraicGeometry.SubalgebraStages.isAffineHom_leg AlgebraicGeometry.SubalgebraStages.isAffineHom_trans AlgebraicGeometry.SubalgebraStages.isAffineHom_diagram_map AlgebraicGeometry.SubalgebraStages.quasiSeparated_snd AlgebraicGeometry.SubalgebraStages.isCofiltered_op
@@ -159,12 +157,12 @@ variable {X S : Scheme.{u}} (f : X ⟶ S) (𝒰 : X.OpenCover) [∀ i, IsAffine 
 include 𝒰 in
 theorem isSeparated_snd_iff :
     IsSeparated (pullback.snd f g) ↔ ∀ i j : 𝒰.I₀, IsClosedImmersion (chartBC (𝒰.f i) (𝒰.f j) f g) := by
-  haveI hQ := HasAffineProperty.isLocal_affineProperty @IsClosedImmersion
+  have hQ := HasAffineProperty.isLocal_affineProperty @IsClosedImmersion
 
   let 𝒱 := 𝒰.pullback₂ (pullback.fst f g)
-  haveI hUA : ∀ i : 𝒰.I₀, IsAffine (pullback (𝒰.f i) (pullback.fst f g)) := fun i =>
+  have hUA : ∀ i : 𝒰.I₀, IsAffine (pullback (𝒰.f i) (pullback.fst f g)) := fun i =>
     IsAffine.of_isIso (pullbackRightPullbackFstIso f g (𝒰.f i)).hom
-  haveI : ∀ i, IsAffine (𝒱.X i) := hUA
+  have : ∀ i, IsAffine (𝒱.X i) := hUA
   constructor
   · intro hsep i j
     have hd : (MorphismProperty.diagonal @IsClosedImmersion) (pullback.snd f g) := hsep.isClosedImmersion_diagonal
@@ -194,11 +192,11 @@ theorem solution
   classical
   let ι : ∀ (B : Type u) [CommRing B] [Algebra A₀ B], Spec (CommRingCat.of B) ⟶ Spec (CommRingCat.of A₀) :=
     fun B _ _ => Spec.map (CommRingCat.ofHom (algebraMap A₀ B))
-  haveI : CompactSpace ↥X :=
+  have : CompactSpace ↥X :=
     @QuasiCompact.compactSpace_of_compactSpace _ _ f inferInstance (inferInstance : CompactSpace (PrimeSpectrum A₀))
-  haveI : QuasiSeparatedSpace ↥X := quasiSeparatedSpace_of_quasiSeparated f
+  have : QuasiSeparatedSpace ↥X := quasiSeparatedSpace_of_quasiSeparated f
   let 𝒰 := X.affineCover.finiteSubcover
-  haveI : Fintype 𝒰.I₀ := Fintype.ofFinite _
+  have : Fintype 𝒰.I₀ := Fintype.ofFinite _
 
   have inst : ∀ i j : 𝒰.I₀,
       QuasiCompact (chart (𝒰.f i) (𝒰.f j) f) ∧ QuasiSeparated (chart (𝒰.f i) (𝒰.f j) f) ∧
@@ -206,10 +204,10 @@ theorem solution
     intro i j
     have e : chart (𝒰.f i) (𝒰.f j) f ≫ pullback.fst _ _ = pullback.fst (𝒰.f i) (𝒰.f j) ≫ 𝟙 _ :=
       pullback.lift_fst _ _ _
-    haveI : QuasiCompact (chart (𝒰.f i) (𝒰.f j) f ≫ pullback.fst _ _) := by rw [e]; infer_instance
-    haveI : QuasiSeparated (chart (𝒰.f i) (𝒰.f j) f ≫ pullback.fst _ _) := by rw [e]; infer_instance
-    haveI : LocallyOfFiniteType (chart (𝒰.f i) (𝒰.f j) f ≫ pullback.fst _ _) := by rw [e]; infer_instance
-    haveI : IsAffineHom (pullback.fst (𝒰.f i ≫ f) (𝒰.f j ≫ f)) :=
+    have : QuasiCompact (chart (𝒰.f i) (𝒰.f j) f ≫ pullback.fst _ _) := by rw [e]; infer_instance
+    have : QuasiSeparated (chart (𝒰.f i) (𝒰.f j) f ≫ pullback.fst _ _) := by rw [e]; infer_instance
+    have : LocallyOfFiniteType (chart (𝒰.f i) (𝒰.f j) f ≫ pullback.fst _ _) := by rw [e]; infer_instance
+    have : IsAffineHom (pullback.fst (𝒰.f i ≫ f) (𝒰.f j ≫ f)) :=
       MorphismProperty.pullback_fst (P := @IsAffineHom) _ _ inferInstance
     exact ⟨QuasiCompact.of_comp _ (pullback.fst _ _), QuasiSeparated.of_comp _ (pullback.fst _ _),
       locallyOfFiniteType_of_comp _ (pullback.fst _ _)⟩

@@ -1,6 +1,3 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.EllipticCurve.PointReduction
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.WeierstrassReduction.ReduceSumNonIntegralPoint
 
 theorem WeierstrassCurve.reducePoint_some_add_some_of_not_le_one

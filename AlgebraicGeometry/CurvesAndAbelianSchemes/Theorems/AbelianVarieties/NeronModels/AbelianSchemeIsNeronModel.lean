@@ -1,12 +1,6 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.MappingProperty
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.DiscreteSpecialFibreGenericStalk
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.StalkNormalDiscreteValuation
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.RationalMaps.DomainValuationRingStalk
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.NeronModels.GenericFibreRestrictionInjective
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.NeronModels.JacobianDiagonalDifferenceOpen
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.NeronModels.JacobianExtensionOfDiagonalDifference
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.NeronModels.MappingPropertyQuasiCompact
@@ -61,15 +55,15 @@ theorem solution
   classical
 
   obtain ⟨ϖ, hϖ⟩ := IsDiscreteValuationRing.exists_irreducible R
-  haveI : IsLocalization.Away ϖ K := codim1Local_isLocalizationAway R K hϖ
-  haveI hoi : IsOpenImmersion (specGenericFibreInclusion R K) := by
+  have : IsLocalization.Away ϖ K := codim1Local_isLocalizationAway R K hϖ
+  have hoi : IsOpenImmersion (specGenericFibreInclusion R K) := by
     rw [specGenericFibreInclusion_eq]; exact IsOpenImmersion.of_isLocalization ϖ
 
-  haveI : IsLocallyNoetherian T := LocallyOfFiniteType.isLocallyNoetherian t
-  haveI : CompactSpace T := QuasiCompact.compactSpace_of_compactSpace t
-  haveI : IsNoetherian T := {}
-  haveI : IsReduced T := by
-    haveI : ∀ x : T, _root_.IsReduced (T.presheaf.stalk x) := fun x =>
+  have : IsLocallyNoetherian T := LocallyOfFiniteType.isLocallyNoetherian t
+  have : CompactSpace T := QuasiCompact.compactSpace_of_compactSpace t
+  have : IsNoetherian T := {}
+  have : IsReduced T := by
+    have : ∀ x : T, _root_.IsReduced (T.presheaf.stalk x) := fun x =>
       haveI := (AlgebraicGeometry.Smooth.isDomain_and_isIntegrallyClosed_stalk_of_isDiscreteValuationRing
         R t x).1
       inferInstance
@@ -126,11 +120,11 @@ theorem solution
     exact subset_closure
   have hU₀irr : IsIrreducible (U₀ : Set T) :=
     ⟨⟨η, hηU₀⟩, hZ₀.1.2.open_subset U₀.2 hU₀Z₀⟩
-  haveI : IrreducibleSpace U₀.toScheme := Subtype.irreducibleSpace hU₀irr
-  haveI : IsIntegral U₀.toScheme :=
+  have : IrreducibleSpace U₀.toScheme := Subtype.irreducibleSpace hU₀irr
+  have : IsIntegral U₀.toScheme :=
     (isIntegral_iff_irreducibleSpace_and_isReduced _).mpr ⟨‹_›, inferInstance⟩
 
-  haveI : X.IsSeparated := ⟨by rw [← terminal.comp_from f]; infer_instance⟩
+  have : X.IsSeparated := ⟨by rw [← terminal.comp_from f]; infer_instance⟩
   have hY : ValuativeCriterion.Existence f := by
     have h : UniversallyClosed f := inferInstance
     rw [UniversallyClosed.eq_valuativeCriterion] at h
@@ -203,7 +197,7 @@ theorem solution
     have h := f₀.toPartialMap_toRationalMap_restrict
     rw [Scheme.PartialMap.restrict_hom] at h
     exact h
-  haveI : IsDominant (U₀.toScheme.homOfLE hle) := AlgebraicGeometry.Opens.isDominant_homOfLE hDdense hle
+  have : IsDominant (U₀.toScheme.homOfLE hle) := AlgebraicGeometry.Opens.isDominant_homOfLE hDdense hle
   have hg₀ : g₀.hom ≫ f = g₀.domain.ι ≫ U₀.ι ≫ t := by
     apply ext_of_isDominant (U₀.toScheme.homOfLE hle)
     rw [reassoc_of% hres, hf₀, Scheme.homOfLE_ι_assoc]
@@ -324,15 +318,15 @@ theorem solution
   classical
 
   obtain ⟨ϖ, hϖ⟩ := IsDiscreteValuationRing.exists_irreducible R
-  haveI : IsLocalization.Away ϖ K := isLocalizationAway_of_isFractionRing_of_irreducible R K hϖ
-  haveI hoi : IsOpenImmersion (specGenericFibreInclusion R K) := by
+  have : IsLocalization.Away ϖ K := isLocalizationAway_of_isFractionRing_of_irreducible R K hϖ
+  have hoi : IsOpenImmersion (specGenericFibreInclusion R K) := by
     rw [specGenericFibreInclusion_eq]; exact IsOpenImmersion.of_isLocalization ϖ
 
   let Ts := {x : T // t.base x = IsLocalRing.closedPoint R}
   have hS : IsClosed {y : T | t.base y = IsLocalRing.closedPoint R} :=
     ((PrimeSpectrum.isClosed_singleton_iff_isMaximal _).mpr
       (IsLocalRing.maximalIdeal.isMaximal R)).preimage t.base.hom.continuous
-  haveI : QuasiSober Ts := hS.isClosedEmbedding_subtypeVal.quasiSober
+  have : QuasiSober Ts := hS.isClosedEmbedding_subtypeVal.quasiSober
 
   let ι := Option (irreducibleComponents Ts)
 
@@ -409,8 +403,8 @@ theorem solution
     have hsm1 : Smooth (pullback.fst (𝒰.f i) (𝒰.f j)) := inferInstance
     have hsm0 : Smooth (U i).ι := inferInstance
     have hsm2 : Smooth ((U i).ι ≫ t) := MorphismProperty.comp_mem @Smooth _ _ hsm0 inferInstance
-    haveI : Smooth p := MorphismProperty.comp_mem @Smooth _ _ hsm1 hsm2
-    haveI : Flat p := inferInstance
+    have : Smooth p := MorphismProperty.comp_mem @Smooth _ _ hsm1 hsm2
+    have : Flat p := inferInstance
     let a : SchemeHomOver p f := ⟨pullback.fst _ _ ≫ (g i).1, by
       rw [Category.assoc]; exact congrArg (fun h => pullback.fst (𝒰.f i) (𝒰.f j) ≫ h) (g i).2⟩
     let b : SchemeHomOver p f := ⟨pullback.snd _ _ ≫ (g j).1, by
@@ -419,7 +413,7 @@ theorem solution
     apply NeronModelInfra.genericFibreRestrict_injective_of_flat_of_isSeparated R K f p
     apply Subtype.ext
     apply pullback.hom_ext
-    · simp only [Category.assoc, genericFibreRestrict_coe_comp_fst]
+    · simp only [genericFibreRestrict_coe_comp_fst]
       have key : ∀ (k : ι) (q : pullback (𝒰.f i) (𝒰.f j) ⟶ (U k).toScheme) (hq : q ≫ (U k).ι ≫ t = p),
           pullback.fst p (specGenericFibreInclusion R K) ≫ q ≫ (g k).1 =
             pullback.lift (pullback.fst p (specGenericFibreInclusion R K) ≫ q ≫ (U k).ι) (pullback.snd p (specGenericFibreInclusion R K))
@@ -434,7 +428,7 @@ theorem solution
         congr 2
         apply pullback.hom_ext
         · simp only [Category.assoc, pullback.map, pullback.lift_fst, pullback.lift_fst_assoc]
-        · simp only [Category.assoc, pullback.map, pullback.lift_snd, pullback.lift_snd_assoc,
+        · simp only [Category.assoc, pullback.map, pullback.lift_snd,
             Category.comp_id]
       change pullback.fst p (specGenericFibreInclusion R K) ≫ pullback.fst (𝒰.f i) (𝒰.f j) ≫ (g i).1 =
         pullback.fst p (specGenericFibreInclusion R K) ≫ pullback.snd (𝒰.f i) (𝒰.f j) ≫ (g j).1
@@ -552,8 +546,8 @@ theorem solution
     (v : SchemeHomOver (V.ι ≫ t) f) :
     ∃ φ : SchemeHomOver t f, V.ι ≫ φ.1 = v.1 := by
   obtain ⟨G⟩ := hA.hasGroupLaw
-  haveI : Smooth f := hA.smooth
-  haveI : IsSeparated f := hA.proper.toIsSeparated
+  have : Smooth f := hA.smooth
+  have : IsSeparated f := hA.proper.toIsSeparated
   obtain ⟨W, d, hd⟩ :=
     GoodReductionJacobian.RelativeGroupLaw.exists_opens_diagonal_difference_extension R G t V hVη hVs v
   exact GoodReductionJacobian.RelativeGroupLaw.exists_extension_of_diagonal_difference_extension R G t V hVη hVs v W d hd
@@ -601,7 +595,7 @@ theorem specGenericFibreInclusion_base_ne_closedPoint
     change (PrimeSpectrum.comap (algebraMap R K) p).asIdeal = ⊥
     rw [PrimeSpectrum.comap_asIdeal]
     have hp : p.asIdeal = ⊥ := by
-      haveI := p.isPrime
+      have := p.isPrime
       exact Ideal.eq_bot_of_prime p.asIdeal
     rw [hp, ← RingHom.ker_eq_comap_bot]
     exact (RingHom.injective_iff_ker_eq_bot _).mp (IsFractionRing.injective R K)
@@ -618,7 +612,7 @@ theorem solution
     (t : T ⟶ Spec (CommRingCat.of R)) [Smooth t] [QuasiCompact t] :
     Function.Surjective (genericFibreRestrict R K f t) := by
   intro uK
-  haveI : IsProper f := hA.proper
+  have : IsProper f := hA.proper
 
   obtain ⟨V, v, hVη, hVs, hcompat⟩ :=
     NeronModelInfra.exists_opens_extension_of_isProper_of_smooth R K f t uK
@@ -700,13 +694,13 @@ theorem solution
     {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)}
     (hA : GoodReductionJacobian.AbelianSchemePropertyBundle R f) :
     NeronModelInfra.NeronModelPropertyBundle R K f := by
-  haveI : IsProper f := hA.proper
+  have : IsProper f := hA.proper
   have hsep : IsSeparated f := inferInstance
   refine ⟨hA.smooth, hsep, inferInstance, inferInstance, ?_⟩
   refine neronUniqueExtension_of_forall_quasiCompact R K f fun T t ht hqc => ?_
-  haveI := ht
-  haveI := hqc
-  haveI : Flat t := inferInstance
+  have := ht
+  have := hqc
+  have : Flat t := inferInstance
   exact ⟨genericFibreRestrict_injective_of_flat_of_isSeparated R K f t,
     hA.genericFibreRestrict_surjective_of_quasiCompact R K t⟩
 end AbelianSchemeNeronProperty

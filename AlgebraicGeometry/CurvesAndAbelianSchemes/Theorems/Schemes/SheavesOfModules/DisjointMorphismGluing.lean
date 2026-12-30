@@ -1,6 +1,4 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModuleDescent.OpenCoverFullyFaithful
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_existsUnique_map_pullback_eq_of_iSup_eq_top_of_disjoint
 
@@ -69,7 +67,7 @@ theorem solution
             ((((Scheme.Modules.pseudofunctor.{u}).comp Bicategory.Adj.forget₁).toDescentData
               (fun i => (U i).ι)).obj L₁).hom_self q a ha,
             Category.comp_id, Category.id_comp]
-        · haveI := GlueDisj.isEmpty_of_disjoint (hdisj i j hij) a b (ha.trans hb.symm)
+        · have := GlueDisj.isEmpty_of_disjoint (hdisj i j hij) a b (ha.trans hb.symm)
           exact (GlueDisj.subsingleton_hom_of_isEmpty _ _).elim _ _ }
   obtain ⟨Φ, hΦ⟩ := bij.2 ψ
   refine ⟨Φ, fun i => ?_, fun Φ' hΦ' => ?_⟩

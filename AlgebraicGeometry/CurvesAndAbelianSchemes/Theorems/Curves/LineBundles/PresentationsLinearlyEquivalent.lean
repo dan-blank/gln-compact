@@ -1,20 +1,11 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.DivisorClassGroup
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.Repartitions
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.PlaceOrder.WeakApproximationFinset
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.PlaceOrder.StrictUltrametricEquality
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.PlaceOrder.UltrametricInequality
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.PlaceOrder.Negation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.IsCurveOver
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.AdelicIndex
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.CechSectionsOfDivisor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.Repartitions.RiemannStrongApproximation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.CurveModel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.PlacesOfOpen
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.LineBundles.RationalPresentationsProportional
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothCurves.ClosedPointOfPlace
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothCurves.NongenericPointClosed
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothCurves.PlaceOfClosedPoint
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothCurves.PointDeterminedByStalk
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothProper.NotAffine
@@ -279,17 +270,17 @@ theorem exists_mem_lSpaceOn_adicValuation_eq' {K F : Type*} [Field K] [Field F] 
     rintro w ⟨-, hw⟩
     by_contra hwv
     apply hw
-    have hαw : α w = 0 := if_neg hwv
+    have hαw : α w = 0 := ite_eq_right hwv
     rw [hαw, Valuation.map_zero]
-    exact zero_le'
+    exact zero_le
   obtain ⟨f, hf⟩ := exists_forall_adicValuation_sub_le_of_riemannGenusReachedAt h S hv₀ E α hα
   have hEv : E v = D v - 1 := by simp [E]
   have hEw : ∀ w, w ≠ v → E w = D w := fun w hw => by
-    rw [show E w = D w - Finsupp.single v (1 : ℤ) w from rfl, Finsupp.single_apply, if_neg (fun h => hw h.symm),
+    rw [show E w = D w - Finsupp.single v (1 : ℤ) w from rfl, Finsupp.single_apply, ite_eq_right (fun h => hw h.symm),
       sub_zero]
   have hfv : v.adicValuation (a - f) < v.adicValuation a := by
     have := hf v hv
-    simp only [α, if_pos rfl, hEv] at this
+    simp only [α, ite_eq_left rfl, hEv] at this
     rw [hav]
     exact lt_of_le_of_lt this (exp_lt_exp.mpr (by omega))
   have hfval : v.adicValuation f = exp (D v) := by
@@ -301,7 +292,7 @@ theorem exists_mem_lSpaceOn_adicValuation_eq' {K F : Type*} [Field K] [Field F] 
   · subst hwv
     exact hfval.le
   · have := hf w hwS
-    simp only [α, if_neg hwv, hEw w hwv, zero_sub, Valuation.map_neg] at this
+    simp only [α, ite_eq_right hwv, hEw w hwv, zero_sub, Valuation.map_neg] at this
     exact this
 
 end AlgebraicCurve
@@ -361,13 +352,13 @@ theorem exists_not_mem_placesOf {K : Type u} [Field K] {X : Scheme.{u}} (x : X �
     [IsIntegral X] [IsProper x] [SmoothOfRelativeDimension 1 x] (U : X.Opens) (hU : IsAffineOpen U) [hUne : Nonempty U] :
     letI := (baseToFunctionField x).toAlgebra
     ∃ v₀ : Place K X.functionField, v₀ ∉ placesOf x U := by
-  letI := (baseToFunctionField x).toAlgebra
+  let := (baseToFunctionField x).toAlgebra
   have hNA := not_isAffine_of_isProper_of_smoothOfRelativeDimension_one x
   have hne : U ≠ ⊤ := by
     intro h
     apply hNA
     have hT : IsAffineOpen (⊤ : X.Opens) := h ▸ hU
-    haveI : IsAffine (⊤ : X.Opens) := hT
+    have : IsAffine (⊤ : X.Opens) := hT
     exact IsAffine.of_isIso X.topIso.inv
   obtain ⟨y, hy⟩ : ∃ y : X, y ∉ U := by
     by_contra hall
@@ -433,11 +424,11 @@ theorem AlgebraicGeometry.Scheme.Modules.exists_eq_mul_and_eq_add_ord_of_present
       (∀ (U : X.Opens) [Nonempty U] (m : Γ(M, U)), φ' U m = g * φ U m) ∧
       (∀ v : AlgebraicCurve.Place K X.functionField, D v = D' v + v.ord g) ∧
       AlgebraicCurve.Divisor.IsPrincipal (D - D') := by
-  letI := (AlgebraicCurve.baseToFunctionField x).toAlgebra
+  let := (AlgebraicCurve.baseToFunctionField x).toAlgebra
 
-  haveI hcurve : IsCurveOver K X.functionField :=
+  have hcurve : IsCurveOver K X.functionField :=
     isCurveOver_of_isIntegral_of_smoothOfRelativeDimension_one x (RingEquiv.refl _) (fun _ => rfl)
-  haveI : Algebra.EssFiniteType K X.functionField := essFiniteType_functionField x
+  have : Algebra.EssFiniteType K X.functionField := essFiniteType_functionField x
 
   obtain ⟨g, hg, hmul⟩ :=
     Scheme.Modules.exists_forall_eq_mul_of_presentations M φ φ' hnat hnat' hsmul hsmul' hinj hinj' hsec
@@ -446,15 +437,15 @@ theorem AlgebraicGeometry.Scheme.Modules.exists_eq_mul_and_eq_add_ord_of_present
 
     obtain ⟨y, hy, hvy⟩ := exists_closedPoint_range_stalk_eq x v
     obtain ⟨U, hUaff, hyU, -⟩ := (Opens.isBasis_iff_nbhd.mp X.isBasis_affineOpens) (Opens.mem_top y)
-    haveI : Nonempty U := ⟨⟨y, hyU⟩⟩
+    have : Nonempty U := ⟨⟨y, hyU⟩⟩
     have hvS : v ∈ placesOf x U := ⟨y, hyU, hy, hvy⟩
     obtain ⟨v₀, hv₀⟩ := exists_not_mem_placesOf x U hUaff
 
-    haveI : Nonempty (Place K X.functionField) := ⟨v⟩
+    have : Nonempty (Place K X.functionField) := ⟨v⟩
     have hC : ConstantsAreBase K X.functionField :=
       constantsAreBase_of_deg_eq_one v (IsCurveOver.deg_eq_one_of_isAlgClosed v)
     obtain ⟨-, hL0, γ, D₀, hγ⟩ := stichtenothGenusExists_of_isCurveOver hC
-    haveI := hL0
+    have := hL0
 
     have hiff : ∀ f : X.functionField,
         f ∈ lSpaceOn (placesOf x U) D' ↔ ∃ f₀ ∈ lSpaceOn (placesOf x U) D, f = g * f₀ := by

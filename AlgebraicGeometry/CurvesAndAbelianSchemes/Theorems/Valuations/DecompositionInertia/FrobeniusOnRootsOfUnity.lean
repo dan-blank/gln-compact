@@ -1,6 +1,3 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.FreyCurve.Ramification
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.EllipticCurve.FrobeniusTrace
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.Valuations.FrobeniusOnRootsOfUnity
 
 theorem ValuationSubring.IsFrobeniusAt.apply_eq_pow_of_pow_prime_pow_eq_one

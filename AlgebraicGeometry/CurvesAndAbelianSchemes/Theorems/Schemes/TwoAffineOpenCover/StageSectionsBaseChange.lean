@@ -1,10 +1,5 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoAffineOpenCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicGeometry.TwoChartCechSections
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.StageHom
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CoherentCohomology.AffineSectionsBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_stage_sectionsOf_baseChange_equiv_of_locallyTrivial
 attribute [-simp] AlgebraicGeometry.tilde.functorCompPullbackSpecIso_app
@@ -155,8 +150,8 @@ theorem exists_linearEquiv_transport
       ∀ m : Γ(M, U), T ((((Scheme.Modules.pullbackPushforwardAdjunction fZ).unit.app M).app U).hom m) =
         ((Scheme.Modules.pullback σ).obj M).presheaf.map (homOfLE hU'.le).op
           ((((Scheme.Modules.pullbackPushforwardAdjunction σ).unit.app M).app U).hom m) := by
-  letI := moduleSectionsOfHom sZ ((Scheme.Modules.pullback fZ).obj M) (fZ ⁻¹ᵁ U)
-  letI := moduleSectionsOfHom snd' ((Scheme.Modules.pullback σ).obj M) U'
+  let := moduleSectionsOfHom sZ ((Scheme.Modules.pullback fZ).obj M) (fZ ⁻¹ᵁ U)
+  let := moduleSectionsOfHom snd' ((Scheme.Modules.pullback σ).obj M) U'
 
   let τ : (Scheme.Modules.pullback fZ).obj M ⟶
       (Scheme.Modules.pushforward κ).obj ((Scheme.Modules.pullback σ).obj M) :=
@@ -178,7 +173,7 @@ theorem exists_linearEquiv_transport
       rw [show homOfLE hW'.le = eqToHom hW' from Subsingleton.elim _ _]
       exact ((CategoryTheory.forget AddCommGrpCat).mapIso
         (asIso (((Scheme.Modules.pullback σ).obj M).presheaf.map (eqToHom hW').op))).toEquiv.bijective
-    · haveI := hτ
+    · have := hτ
       exact ((CategoryTheory.forget AddCommGrpCat).mapIso (asIso (τ.app (fZ ⁻¹ᵁ U)))).toEquiv.bijective
 
   have hT₀_smul : ∀ (a : A') (n : Γ((Scheme.Modules.pullback fZ).obj M, fZ ⁻¹ᵁ U)), T₀ (a • n) = a • T₀ n := by
@@ -248,9 +243,9 @@ theorem exists_linearEquiv_sections_stage
       ∀ m : Γ(M, U), e ((1 : A') ⊗ₜ[A₀] m) =
         ((Scheme.Modules.pullback σ).obj M).presheaf.map (homOfLE hU'.le).op
           ((((Scheme.Modules.pullbackPushforwardAdjunction σ).unit.app M).app U).hom m) := by
-  letI := moduleSectionsOfHom (Limits.pullback.snd c (specMap R A₀)) M U
-  letI := moduleSectionsOfHom (Limits.pullback.snd c (specMap R A')) ((Scheme.Modules.pullback σ).obj M) U'
-  haveI := isIso_lift_stage c σ hfst hsnd
+  let := moduleSectionsOfHom (Limits.pullback.snd c (specMap R A₀)) M U
+  let := moduleSectionsOfHom (Limits.pullback.snd c (specMap R A')) ((Scheme.Modules.pullback σ).obj M) U'
+  have := isIso_lift_stage c σ hfst hsnd
   obtain ⟨eZ, heZ⟩ := Scheme.Modules.exists_linearEquiv_sections_baseChange_of_locallyTrivial
     (Limits.pullback.snd c (specMap R A₀)) M htriv U hU A'
   obtain ⟨T, hT⟩ := exists_linearEquiv_transport (Limits.pullback.lift σ (Limits.pullback.snd c (specMap R A')) hsnd)

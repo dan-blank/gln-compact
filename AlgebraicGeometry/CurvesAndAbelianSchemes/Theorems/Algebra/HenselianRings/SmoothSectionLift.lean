@@ -1,6 +1,4 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.HenselianRings.EtaleSectionLift
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_HenselianLocalRing_exists_algHom_lift_of_isSmoothAt
 
@@ -33,10 +31,10 @@ theorem exists_lift_of_isStandardEtale_mvPolynomial
       simp [θ', hc]
     simpa using congrArg (fun g => g r) h
 
-  letI iR : Algebra (MvPolynomial (Fin n) R) R := θ'.toRingHom.toAlgebra
-  letI iK : Algebra (MvPolynomial (Fin n) R) (ResidueField R) :=
+  let iR : Algebra (MvPolynomial (Fin n) R) R := θ'.toRingHom.toAlgebra
+  let iK : Algebra (MvPolynomial (Fin n) R) (ResidueField R) :=
     ((algebraMap R (ResidueField R)).comp θ'.toRingHom).toAlgebra
-  haveI : IsScalarTower (MvPolynomial (Fin n) R) R (ResidueField R) :=
+  have : IsScalarTower (MvPolynomial (Fin n) R) R (ResidueField R) :=
     IsScalarTower.of_algebraMap_eq (fun _ => rfl)
 
   let φ' : A →ₐ[MvPolynomial (Fin n) R] ResidueField R :=
@@ -49,7 +47,7 @@ theorem exists_lift_of_isStandardEtale_mvPolynomial
   let T := R ⊗[MvPolynomial (Fin n) R] A
   let φT : T →ₐ[R] ResidueField R :=
     Algebra.TensorProduct.lift (Algebra.ofId R (ResidueField R)) φ' (fun _ _ => Commute.all _ _)
-  haveI : Algebra.Etale R T := inferInstance
+  have : Algebra.Etale R T := inferInstance
   obtain ⟨ψT, hψT⟩ := HenselianLocalRing.exists_algHom_lift_of_etale T φT
 
   let χ : A →+* R :=
@@ -103,7 +101,7 @@ theorem exists_lift_of_smooth
     (S : Type u) [CommRing S] [Algebra R S] [Algebra.Smooth R S]
     (φ : S →ₐ[R] ResidueField R) :
     ∃ ψ : S →ₐ[R] R, ∀ s, algebraMap R (ResidueField R) (ψ s) = φ s := by
-  haveI := RingHom.ker_isPrime φ
+  have := RingHom.ker_isPrime φ
   exact exists_lift_of_isSmoothAt S φ
 
 end HenselSmoothLift

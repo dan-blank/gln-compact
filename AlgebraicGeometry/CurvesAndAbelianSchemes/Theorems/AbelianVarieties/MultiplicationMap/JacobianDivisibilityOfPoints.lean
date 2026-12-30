@@ -1,10 +1,7 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CerednikDrinfeld.FakeEllipticModuli
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawKernel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.TorsionSubschemes.JacobianKernelRank
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.RelativeGroupLaw.JacobianRelativeDimensionOverLocalRing
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.MultiplicationMap.JacobianMultipleAsComposition
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 
 namespace FermatProofs.S_GoodReductionJacobian_AbelianSchemePropertyBundle_exists_nsmulPt_eq_of_isAlgClosed_of_isCommutative
@@ -36,16 +33,16 @@ theorem solution
     ∃ P : SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) f,
       nsmulPt L (𝟙 (Spec (CommRingCat.of k))) n P = Q := by
 
-  haveI : Smooth f := hA.smooth
+  have : Smooth f := hA.smooth
   obtain ⟨g, hg⟩ := GoodReductionJacobian.RelativeGroupLaw.exists_smoothOfRelativeDimension_of_smooth_of_isLocalRing L
-  haveI := hg
+  have := hg
 
   obtain ⟨-, -, -, -, hsurj, -⟩ :=
     GoodReductionJacobian.RelativeGroupLaw.isFinite_schemeKerStr_and_finrank_eq_pow_and_finrank_schemeNsmul_eq_pow
       k f L hc hA g n hn
 
-  haveI : LocallyOfFiniteType f := inferInstance
-  haveI : JacobsonSpace ↥A := LocallyOfFiniteType.jacobsonSpace f
+  have : LocallyOfFiniteType f := inferInstance
+  have : JacobsonSpace ↥A := LocallyOfFiniteType.jacobsonSpace f
 
   set xQ : ↥A := Q.1 (IsLocalRing.closedPoint k) with hxQdef
   have hxQ : IsClosed ({xQ} : Set ↥A) := ((pointEquivClosedPoint f) ⟨Q.1, Q.2⟩).2

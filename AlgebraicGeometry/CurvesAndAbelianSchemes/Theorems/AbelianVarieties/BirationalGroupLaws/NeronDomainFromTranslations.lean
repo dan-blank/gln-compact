@@ -1,10 +1,5 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.Reduced
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.BirationalGroupLaws.NeronOpenImmersionOfExtension
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.FiniteEtalePointHenselian
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.HenselianRings.OfFiniteExtension
 section
 namespace FermatProofs.NeronEtaleTranslationDomain
 
@@ -59,7 +54,7 @@ theorem dense_preimage_of_isPullback {P Y W T : Scheme.{u}} (f : P ⟶ Y) (x : Y
     refine IsPullback.of_right (h₁₂ := f.fiberι x) (v₁₃ := f) (h₂₂ := Y.fromSpecResidueField x) ?_ he₂ hF
     rw [he₁]
     exact sq.flip
-  haveI : UniversallyOpen e :=
+  have : UniversallyOpen e :=
     MorphismProperty.of_isPullback (P := @UniversallyOpen) sq'.flip inferInstance
   have h1 : Dense ((f.fiberι x) ⁻¹' S) := (dense_fibre_iff f x S).mp hS
   have h2 : lam ⁻¹' S = e ⁻¹' ((f.fiberι x) ⁻¹' S) := by
@@ -84,7 +79,7 @@ theorem dense_fibre_of_isPullback {P Y P₂ Y₂ : Scheme.{u}} (f : P ⟶ Y) (f�
 theorem eq_of_comp_ι_eq {X Z S : Scheme.{u}} [IsReduced X] (s : Z ⟶ S) [IsSeparated s]
     {f g : X ⟶ Z} (hs : f ≫ s = g ≫ s) (W : X.Opens) (hW : Dense (W : Set X)) (h : W.ι ≫ f = W.ι ≫ g) :
     f = g := by
-  haveI : IsDominant W.ι := ⟨by rw [DenseRange, Scheme.Opens.range_ι]; exact hW⟩
+  have : IsDominant W.ι := ⟨by rw [DenseRange, Scheme.Opens.range_ι]; exact hW⟩
   exact ext_of_isDominant_of_isSeparated s hs W.ι h
 
 end General
@@ -262,7 +257,7 @@ theorem dense_translationDomain
 theorem dense_theta_preimage [Smooth y] [IsOpenImmersion (Phi y U m)]
     (hUa : Dense ((Ua y U a : Y.Opens) : Set Y)) :
     Dense ((theta y U m a ⁻¹ᵁ U : (Fa y U a : Scheme.{u}).Opens) : Set (Fa y U a)) := by
-  haveI := universallyOpen_m y U m
+  have := universallyOpen_m y U m
   have h : ((theta y U m a ⁻¹ᵁ U : (Fa y U a : Scheme.{u}).Opens) : Set (Fa y U a)) =
       (toU y U a ≫ m.1) ⁻¹' ((Ua y U a : Y.Opens) : Set Y) := rfl
   rw [h]
@@ -827,7 +822,7 @@ theorem desc_cond {Z : Scheme.{u}} (g₁ g₂ : Z ⟶ (C.FV : Scheme.{u})) (h : 
   suffices H : pullback.fst C.c C.c ≫ C.g' = pullback.snd C.c C.c ≫ C.g' by
     have := congrArg (k ≫ ·) H
     simpa only [k, pullback.lift_fst_assoc, pullback.lift_snd_assoc] using this
-  haveI : IsReduced (pullback C.c C.c) :=
+  have : IsReduced (pullback C.c C.c) :=
     AlgebraicGeometry.Smooth.isReduced_of_isReduced_of_isLocallyNoetherian
       (pullback.fst C.c C.c ≫ C.FV.ι ≫ C.F.ι ≫ pullback.fst (y2 C.y C.R' C.R'') (y2 C.y C.R' C.R'') ≫ y2 C.y C.R' C.R'')
 
@@ -859,7 +854,7 @@ def G : (C.V : Scheme.{u}) ⟶ C.Y' :=
 theorem c_G : C.c ≫ C.G = C.g' := EffectiveEpi.fac _ _ _
 
 theorem G_y' : C.G ≫ C.y' = C.V.ι ≫ pullback.fst _ _ ≫ y1 C.y C.R' := by
-  haveI : Epi C.c := Flat.epi_of_flat_of_surjective _
+  have : Epi C.c := Flat.epi_of_flat_of_surjective _
   rw [← cancel_epi C.c, reassoc_of% C.c_G, g', Category.assoc, g_y', FVι_f0_assoc]
 
 theorem G_agree {T : Scheme.{u}} (s : T ⟶ (C.V : Scheme.{u})) (w : T ⟶ (C.U : Scheme.{u})) (v : T ⟶ Y1 C.y C.R')
@@ -868,7 +863,7 @@ theorem G_agree {T : Scheme.{u}} (s : T ⟶ (C.V : Scheme.{u})) (w : T ⟶ (C.U 
     (h₃ : v ≫ p1 C.y C.R' = w ≫ C.m.1)
     (h₄ : v ≫ y1 C.y C.R' = s ≫ C.V.ι ≫ pullback.fst _ _ ≫ y1 C.y C.R') :
     s ≫ C.G = v ≫ C.ι.1 := by
-  haveI : Epi (pullback.fst s C.c) := Flat.epi_of_flat_of_surjective _
+  have : Epi (pullback.fst s C.c) := Flat.epi_of_flat_of_surjective _
   rw [← cancel_epi (pullback.fst s C.c), ← Category.assoc, pullback.condition, Category.assoc, C.c_G]
   have hsw : s ≫ C.V.ι ≫ pi1 C.y C.R' = w ≫ C.U.ι := by
     apply pullback.hom_ext
@@ -1180,7 +1175,7 @@ theorem dense_preimage_of_isPullback {P Y W T : Scheme.{u}} (f : P ⟶ Y) (x : Y
     refine IsPullback.of_right (h₁₂ := f.fiberι x) (v₁₃ := f) (h₂₂ := Y.fromSpecResidueField x) ?_ he₂ hF
     rw [he₁]
     exact sq.flip
-  haveI : UniversallyOpen e :=
+  have : UniversallyOpen e :=
     MorphismProperty.of_isPullback (P := @UniversallyOpen) sq'.flip inferInstance
   have h1 : Dense ((f.fiberι x) ⁻¹' S) := (dense_fibre_iff f x S).mp hS
   have h2 : lam ⁻¹' S = e ⁻¹' ((f.fiberι x) ⁻¹' S) := by
@@ -1216,7 +1211,7 @@ theorem subset_closure_inter {X : Type*} [TopologicalSpace X] {O A A' : Set X} (
 theorem eq_of_comp_ι_eq {X Z S : Scheme.{u}} [IsReduced X] (s : Z ⟶ S) [IsSeparated s]
     {f g : X ⟶ Z} (hs : f ≫ s = g ≫ s) (W : X.Opens) (hW : Dense (W : Set X)) (h : W.ι ≫ f = W.ι ≫ g) :
     f = g := by
-  haveI : IsDominant W.ι := ⟨by rw [DenseRange, Scheme.Opens.range_ι]; exact hW⟩
+  have : IsDominant W.ι := ⟨by rw [DenseRange, Scheme.Opens.range_ι]; exact hW⟩
   exact ext_of_isDominant_of_isSeparated s hs W.ι h
 
 theorem exists_glue_of_isOpenImmersion {X Z S : Scheme.{u}} [IsReduced X] (p : X ⟶ S) (s : Z ⟶ S)
@@ -1233,7 +1228,7 @@ theorem exists_glue_of_isOpenImmersion {X Z S : Scheme.{u}} [IsReduced X] (p : X
     intro i i'
     change pullback.fst (j i) (j i') ≫ g i = pullback.snd (j i) (j i') ≫ g i'
     obtain ⟨W, hWo, hcl, hW⟩ := hagree i i'
-    haveI : IsReduced (pullback (j i) (j i')) :=
+    have : IsReduced (pullback (j i) (j i')) :=
       isReduced_of_isOpenImmersion (pullback.fst (j i) (j i') ≫ j i)
     let e : pullback (j i) (j i') ⟶ X := pullback.fst (j i) (j i') ≫ j i
     let W' : (pullback (j i) (j i')).Opens := ⟨e ⁻¹' W, hWo.preimage e.continuous⟩
@@ -1577,7 +1572,7 @@ theorem exists_datum (t : C.P)
       · rw [Category.assoc, Category.assoc, pullback.lift_snd]
         change ν ≫ lamFst C.y cK xK hxK ≫ pullback.snd C.y C.y = β ≫ C.U.ι ≫ pullback.snd C.y C.y
         rw [lamFst_snd, hν₁]
-  haveI : IsOpenImmersion ν := MorphismProperty.of_isPullback (P := @IsOpenImmersion) hνsq.flip C.hΨ
+  have : IsOpenImmersion ν := MorphismProperty.of_isPullback (P := @IsOpenImmersion) hνsq.flip C.hΨ
   have hd₂ : Dense ((ν ≫ lamv) ⁻¹' (C.U : Set ↑(pullback C.y C.y))) := by
     have h := dense_preimage_of_isPullback (pullback.snd C.y C.y) _
       (Spec.map ((snd' ≫ p1 C.y C.R').residueFieldMap t)) vK hvK' (isPullback_lamSnd C.y cK vK hvK) _ (C.hU₂ _)
@@ -1609,13 +1604,13 @@ theorem exists_datum (t : C.P)
       (IsPullback.of_hasPullback _ _)
     rw [heι, ← hc₁]
     exact hκ₁
-  haveI : UniversallyOpen e := MorphismProperty.of_isPullback (P := @UniversallyOpen) he.flip inferInstance
+  have : UniversallyOpen e := MorphismProperty.of_isPullback (P := @UniversallyOpen) he.flip inferInstance
   have hV₀ : IsOpen (e.base '' (Zt : Set ↑(pullback C.y cK))) := e.isOpenMap _ Zt.2
   obtain ⟨O, hOo, hOpre⟩ :=
     ((y1 C.y C.R').fiberι s₀).isEmbedding.isInducing.isOpen_iff.mp hV₀
   let OO : (Y1 C.y C.R').Opens := ⟨O, hOo⟩
 
-  haveI : Nonempty ↑(pullback C.y cK) := ⟨(pullback.lift xK (𝟙 _) (by rw [hxK, Category.id_comp]) :
+  have : Nonempty ↑(pullback C.y cK) := ⟨(pullback.lift xK (𝟙 _) (by rw [hxK, Category.id_comp]) :
     Spec (CommRingCat.of K) ⟶ pullback C.y cK) (IsLocalRing.closedPoint K)⟩
   obtain ⟨z₀, hz₀⟩ := hZt.nonempty
   let x : Y1 C.y C.R' := (y1 C.y C.R').fiberι s₀ (e z₀)
@@ -1628,7 +1623,7 @@ theorem exists_datum (t : C.P)
     rw [← Set.mem_preimage, hOpre]
     exact ⟨z₀, hz₀, rfl⟩
 
-  haveI : HenselianLocalRing C.R' := C.henselian_R'
+  have : HenselianLocalRing C.R' := C.henselian_R'
   obtain ⟨R'', _, _, _, _, _, _, _, hloc, _, a₁, -, ha₁, hmem⟩ :=
     AlgebraicGeometry.Smooth.exists_etale_discreteValuationRing_point_mem_of_henselian
       (y1 C.y C.R') OO x hx hxV
@@ -1819,11 +1814,11 @@ theorem exists_extension :
     pullback.map _ _ _ _ C.ι.1 C.ι.1 (𝟙 _) (by rw [Category.comp_id, C.ι.2]) (by rw [Category.comp_id, C.ι.2])
   have hιι₁ : ιι ≫ pullback.fst C.y' C.y' = pullback.fst _ _ ≫ C.ι.1 := pullback.lift_fst _ _ _
   have hιι₂ : ιι ≫ pullback.snd C.y' C.y' = pullback.snd _ _ ≫ C.ι.1 := pullback.lift_snd _ _ _
-  haveI : IsReduced (pullback C.y' C.y') :=
+  have : IsReduced (pullback C.y' C.y') :=
     AlgebraicGeometry.Smooth.isReduced_of_isReduced_of_isLocallyNoetherian (pullback.fst C.y' C.y' ≫ C.y')
   let D : (pullback C.y' C.y').Opens := C.U' ⊔ ιι.opensRange
   have hU'D : C.U' ≤ D := le_sup_left
-  haveI : IsReduced (D : Scheme.{u}) := isReduced_of_isOpenImmersion D.ι
+  have : IsReduced (D : Scheme.{u}) := isReduced_of_isOpenImmersion D.ι
 
   let F : Bool → Scheme.{u} := fun b => bif b then (C.U' : Scheme.{u}) else C.P
   have hr₂ : Set.range ιι.base ⊆ Set.range D.ι.base := by
@@ -1831,14 +1826,14 @@ theorem exists_extension :
     exact fun q hq => Or.inr hq
   let j₂ : C.P ⟶ D := IsOpenImmersion.lift D.ι ιι hr₂
   have hj₂ : j₂ ≫ D.ι = ιι := IsOpenImmersion.lift_fac _ _ _
-  haveI : IsOpenImmersion j₂ := by
-    haveI : IsOpenImmersion (j₂ ≫ D.ι) := by rw [hj₂]; infer_instance
+  have : IsOpenImmersion j₂ := by
+    have : IsOpenImmersion (j₂ ≫ D.ι) := by rw [hj₂]; infer_instance
     exact IsOpenImmersion.of_comp j₂ D.ι
   let j : ∀ b, F b ⟶ D := fun b =>
     match b with
     | true => (pullback C.y' C.y').homOfLE hU'D
     | false => j₂
-  haveI : ∀ b, IsOpenImmersion (j b) := by
+  have : ∀ b, IsOpenImmersion (j b) := by
     rintro (_ | _)
     · exact inferInstanceAs (IsOpenImmersion j₂)
     · exact inferInstanceAs (IsOpenImmersion ((pullback C.y' C.y').homOfLE hU'D))

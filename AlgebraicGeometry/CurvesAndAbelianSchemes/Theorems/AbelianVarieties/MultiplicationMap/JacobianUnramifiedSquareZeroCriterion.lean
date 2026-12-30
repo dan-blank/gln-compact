@@ -1,4 +1,3 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawKernel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
@@ -36,7 +35,7 @@ theorem solution
   have pow_eq_nsmul : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (m : ℕ) (x : SchemeHomOver t f),
       (letI := G.pointGroup t; x ^ m) = G.nsmul t m x := by
     intro T t m x
-    letI := G.pointGroup t
+    let := G.pointGroup t
     induction m with
     | zero => rfl
     | succ m ih => rw [pow_succ, ih, G.nsmul_succ]; rfl
@@ -49,7 +48,7 @@ theorem solution
     rw [h₂, ← Category.assoc, ← hcomp, Category.assoc, ← h₁]
   let x₁ : SchemeHomOver t f := ⟨g₁, rfl⟩
   let x₂ : SchemeHomOver t f := ⟨g₂, ht₂⟩
-  letI : CommGroup (SchemeHomOver t f) :=
+  let : CommGroup (SchemeHomOver t f) :=
     { G.pointGroup t with mul_comm := hcomm t }
   have hnpow : x₁ ^ n = x₂ ^ n := by
     rw [pow_eq_nsmul, pow_eq_nsmul]
@@ -61,7 +60,7 @@ theorem solution
     rw [← div_eq_mul_inv, div_pow, hnpow, div_self']
 
   let t' : Spec S' ⟶ Spec (CommRingCat.of R) := Spec.map φ ≫ t
-  letI grp' : Group (SchemeHomOver t' f) := G.pointGroup t'
+  let grp' : Group (SchemeHomOver t' f) := G.pointGroup t'
   let red : SchemeHomOver t f →* SchemeHomOver t' f :=
     { toFun := schemeHomOverComp (Spec.map φ) rfl
       map_one' := G.one_natural t t' (Spec.map φ) rfl

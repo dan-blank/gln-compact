@@ -38,7 +38,7 @@ noncomputable def cancelEquiv :
 
 theorem isLocalization_tensor (M : Submonoid R) [IsLocalization M S] :
     IsLocalization (Algebra.algebraMapSubmonoid (R ⊗[A] k) M) (S ⊗[A] k) := by
-  haveI : IsLocalization (Algebra.algebraMapSubmonoid (R ⊗[A] k) M) ((R ⊗[A] k) ⊗[R] S) :=
+  have : IsLocalization (Algebra.algebraMapSubmonoid (R ⊗[A] k) M) ((R ⊗[A] k) ⊗[R] S) :=
     IsLocalization.tensor (R := R) (S := R ⊗[A] k) (A := S) M
   exact IsLocalization.isLocalization_of_algEquiv (R := R ⊗[A] k) (S := (R ⊗[A] k) ⊗[R] S) (P := S ⊗[A] k)
     (Algebra.algebraMapSubmonoid (R ⊗[A] k) M) (cancelEquiv (A := A) (R := R) (S := S) (k := k))
@@ -68,11 +68,11 @@ theorem core (𝔭 : Ideal R) [𝔭.IsPrime] [IsLocalization.AtPrime S 𝔭]
         IsLocalRing.maximalIdeal S ∧
       (∀ s : S, e (φ s) = algebraMap (S ⊗[A] k) (Localization.AtPrime 𝔮) (s ⊗ₜ[A] 1)) ∧
       (∀ c : k, e (algebraMap (R ⊗[A] k) Tq ((1 : R) ⊗ₜ[A] c)) = algebraMap (S ⊗[A] k) (Localization.AtPrime 𝔮) ((1 : S) ⊗ₜ[A] c)) := by
-  haveI := IsLocalization.AtPrime.isLocalRing S 𝔭
-  haveI := isScalarTower_tensor (A := A) (R := R) (S := S) (k := k)
+  have := IsLocalization.AtPrime.isLocalRing S 𝔭
+  have := isScalarTower_tensor (A := A) (R := R) (S := S) (k := k)
   set T := R ⊗[A] k
   set M : Submonoid T := Algebra.algebraMapSubmonoid T 𝔭.primeCompl with hM
-  haveI hloc : IsLocalization M (S ⊗[A] k) := isLocalization_tensor 𝔭.primeCompl
+  have hloc : IsLocalization M (S ⊗[A] k) := isLocalization_tensor 𝔭.primeCompl
 
   have hdisj : Disjoint (M : Set T) (𝔔 : Set T) := by
     rw [Set.disjoint_left]
@@ -82,16 +82,16 @@ theorem core (𝔭 : Ideal R) [𝔭.IsPrime] [IsLocalization.AtPrime S 𝔭]
     exact hrQ
 
   let 𝔮 : Ideal (S ⊗[A] k) := 𝔔.map (algebraMap T (S ⊗[A] k))
-  haveI h𝔮 : 𝔮.IsPrime := IsLocalization.isPrime_of_isPrime_disjoint M (S ⊗[A] k) 𝔔 h𝔔 hdisj
+  have h𝔮 : 𝔮.IsPrime := IsLocalization.isPrime_of_isPrime_disjoint M (S ⊗[A] k) 𝔔 h𝔔 hdisj
   have hunder : 𝔮.comap (algebraMap T (S ⊗[A] k)) = 𝔔 := IsLocalization.under_map_of_isPrime_disjoint M (S ⊗[A] k) h𝔔 hdisj
 
-  haveI : IsLocalization.AtPrime (Localization.AtPrime 𝔮) (𝔮.comap (algebraMap T (S ⊗[A] k))) :=
+  have : IsLocalization.AtPrime (Localization.AtPrime 𝔮) (𝔮.comap (algebraMap T (S ⊗[A] k))) :=
     IsLocalization.isLocalization_isLocalization_atPrime_isLocalization M (Localization.AtPrime 𝔮) 𝔮
   have hN : 𝔔.primeCompl = (Ideal.comap (algebraMap T (S ⊗[A] k)) 𝔮).primeCompl := by
     ext x
     change x ∉ 𝔔 ↔ x ∉ Ideal.comap (algebraMap T (S ⊗[A] k)) 𝔮
     rw [hunder]
-  haveI : IsLocalization.AtPrime (Localization.AtPrime 𝔮) 𝔔 := by
+  have : IsLocalization.AtPrime (Localization.AtPrime 𝔮) 𝔔 := by
     change IsLocalization 𝔔.primeCompl (Localization.AtPrime 𝔮)
     rw [hN]
     exact this
@@ -165,7 +165,7 @@ theorem solution
 
   let φ : CommRingCat.of A ⟶ Rj := (Spec.fullyFaithful.preimage (fj ≫ f)).unop
   have hφ : Spec.map φ = fj ≫ f := Spec.fullyFaithful.map_preimage (fj ≫ f)
-  letI : Algebra A Rj := φ.hom.toAlgebra
+  let : Algebra A Rj := φ.hom.toAlgebra
   have hφ' : CommRingCat.ofHom (algebraMap A Rj) = φ := rfl
 
   let ec : pullback (Spec.map (CommRingCat.ofHom (algebraMap A Rj))) (Spec.map (CommRingCat.ofHom (algebraMap A k))) ≅ 𝒱.X j :=
@@ -181,7 +181,7 @@ theorem solution
       Scheme.Pullback.openCoverOfLeft_f, Category.assoc]
     erw [pullback.lift_fst]
     erw [pullback.lift_fst_assoc]
-    simp only [Category.comp_id, Category.assoc]
+    simp only [Category.comp_id]
     erw [pullbackSpecIso_inv_fst_assoc]
     rfl
   have hιsnd : ι ≫ (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap A k)))) =
@@ -190,7 +190,7 @@ theorem solution
       Scheme.Pullback.openCoverOfLeft_f, Category.assoc]
     erw [pullback.lift_snd]
     erw [pullback.lift_snd]
-    simp only [Category.comp_id, Category.assoc]
+    simp only [Category.comp_id]
     erw [pullbackSpecIso_inv_snd]
     rfl
   set T : Type u := (Rj : Type u) ⊗[A] k with hT
@@ -202,9 +202,9 @@ theorem solution
   have hz₁ : (Spec.map incl ≫ fj).base w = fj.base w₁ := rfl
 
   have hfjIO : IsOpenImmersion fj := 𝒰.map_prop j
-  haveI : IsIso (fj.stalkMap w₁) := (IsOpenImmersion.iff_isIso_stalkMap.mp hfjIO).2 w₁
-  haveI hιIO : IsOpenImmersion ι := by rw [hι]; infer_instance
-  haveI : IsIso (ι.stalkMap w) := (IsOpenImmersion.iff_isIso_stalkMap.mp hιIO).2 w
+  have : IsIso (fj.stalkMap w₁) := (IsOpenImmersion.iff_isIso_stalkMap.mp hfjIO).2 w₁
+  have hιIO : IsOpenImmersion ι := by rw [hι]; infer_instance
+  have : IsIso (ι.stalkMap w) := (IsOpenImmersion.iff_isIso_stalkMap.mp hιIO).2 w
   let eZ : X.presheaf.stalk ((pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap A k)))).base (ι.base w)) ≅ X.presheaf.stalk (fj.base w₁) :=
     X.presheaf.stalkCongr (.of_eq hzpt)
   let eJ : X.presheaf.stalk (fj.base w₁) ≅ (Spec Rj).presheaf.stalk w₁ := asIso (fj.stalkMap w₁)
@@ -213,13 +213,13 @@ theorem solution
   let rS : (X.presheaf.stalk ((pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap A k)))).base (ι.base w)) : Type u) ≃+* Localization.AtPrime w₁.asIdeal :=
     eS.commRingCatIsoToRingEquiv
 
-  letI algRjS : Algebra Rj (X.presheaf.stalk ((pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap A k)))).base (ι.base w))) :=
+  let algRjS : Algebra Rj (X.presheaf.stalk ((pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap A k)))).base (ι.base w))) :=
     (rS.symm.toRingHom.comp (algebraMap Rj (Localization.AtPrime w₁.asIdeal))).toAlgebra
-  haveI : IsLocalization.AtPrime (X.presheaf.stalk ((pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap A k)))).base (ι.base w)) : Type u) w₁.asIdeal :=
+  have : IsLocalization.AtPrime (X.presheaf.stalk ((pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap A k)))).base (ι.base w)) : Type u) w₁.asIdeal :=
     IsLocalization.isLocalization_of_algEquiv (R := Rj) (S := Localization.AtPrime w₁.asIdeal) w₁.asIdeal.primeCompl
       (AlgEquiv.ofRingEquiv (f := rS.symm) (fun r => rfl))
 
-  letI instA : Algebra A (X.presheaf.stalk ((pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap A k)))).base (ι.base w))) :=
+  let instA : Algebra A (X.presheaf.stalk ((pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap A k)))).base (ι.base w))) :=
     ((X.presheaf.germ ⊤ ((pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap A k)))).base (ι.base w)) trivial).hom.comp
       (f.appTop.hom.comp (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom)).toAlgebra
 
@@ -253,10 +253,10 @@ theorem solution
 
     have s6 := congrArg (fun g : Γ(Spec Rj, ⊤) ⟶ CommRingCat.of (Localization.AtPrime w₁.asIdeal) =>
       g.hom ((Scheme.ΓSpecIso Rj).inv (φ a))) (Spec.germ_stalkMapIso_hom w₁)
-    simp only [CommRingCat.comp_apply] at s6
+    simp only [] at s6
     erw [s6]
     simp
-  haveI : IsScalarTower A Rj (X.presheaf.stalk ((pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap A k)))).base (ι.base w))) :=
+  have : IsScalarTower A Rj (X.presheaf.stalk ((pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap A k)))).base (ι.base w))) :=
     IsScalarTower.of_algebraMap_eq fun a => by
       apply rS.injective
       change rS (X.presheaf.germ ⊤ ((pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap A k)))).base (ι.base w)) trivial (f.appTop ((Scheme.ΓSpecIso (CommRingCat.of A)).inv a))) =
@@ -288,7 +288,7 @@ theorem solution
     have t6 := congrArg (fun g : (Spec Rj).presheaf.stalk w₁ ⟶ (Spec (CommRingCat.of T)).presheaf.stalk w =>
       (Spec.stalkIso (CommRingCat.of T) w).hom (g ((Spec.stalkIso Rj w₁).inv (algebraMap Rj (Localization.AtPrime w₁.asIdeal) r))))
       (Scheme.localRingHom_comp_stalkIso incl w).symm
-    simp only [CommRingCat.comp_apply, Iso.inv_hom_id_apply, Iso.hom_inv_id_apply] at t6
+    simp only [CommRingCat.comp_apply] at t6
     erw [t6]
     change (Spec.stalkIso (CommRingCat.of T) w).hom ((Spec.stalkIso (CommRingCat.of T) w).inv
       (Localization.localRingHom w₁.asIdeal w.asIdeal incl.hom rfl ((Spec.stalkIso Rj w₁).hom ((Spec.stalkIso Rj w₁).inv
@@ -322,7 +322,7 @@ theorem solution
     erw [s1]
     have s6 := congrArg (fun g : Γ(Spec (CommRingCat.of ((Rj : Type u) ⊗[A] k)), ⊤) ⟶ CommRingCat.of (Localization.AtPrime w.asIdeal) =>
       g.hom ((Scheme.ΓSpecIso (CommRingCat.of ((Rj : Type u) ⊗[A] k))).inv ((1 : (Rj : Type u)) ⊗ₜ[A] c))) (Spec.germ_stalkMapIso_hom w)
-    simp only [CommRingCat.comp_apply] at s6
+    simp only [] at s6
     erw [s6]
     simp
   refine ⟨𝔮, h𝔮, ((asIso (ι.stalkMap w)) ≪≫ Spec.stalkIso (CommRingCat.of T) w).commRingCatIsoToRingEquiv.trans e, hcomap,
@@ -389,7 +389,7 @@ theorem isScalarTower_tensor : IsScalarTower S (S ⊗[A] R) (S ⊗[A] L) :=
 
 theorem isLocalization_tensor (M : Submonoid R) [IsLocalization M L] :
     IsLocalization (M.map (Algebra.TensorProduct.includeRight (R := A) (A := S) (B := R))) (S ⊗[A] L) := by
-  haveI := isScalarTower_tensor (A := A) (S := S) (R := R) (L := L)
+  have := isScalarTower_tensor (A := A) (S := S) (R := R) (L := L)
   refine IsLocalization.tensorProduct_tensorProduct_right A S M L ?_
   ext r
   rfl
@@ -403,10 +403,10 @@ theorem core (𝔭 : Ideal R) [𝔭.IsPrime] [IsLocalization.AtPrime L 𝔭]
       (∀ s : S, e (algebraMap (S ⊗[A] R) Tq (s ⊗ₜ[A] (1 : R))) =
         algebraMap (S ⊗[A] L) (Localization.AtPrime 𝔮) (s ⊗ₜ[A] 1)) ∧
       (∀ l : L, e (φ l) = algebraMap (S ⊗[A] L) (Localization.AtPrime 𝔮) ((1 : S) ⊗ₜ[A] l)) := by
-  haveI := isScalarTower_tensor (A := A) (S := S) (R := R) (L := L)
+  have := isScalarTower_tensor (A := A) (S := S) (R := R) (L := L)
   set T := S ⊗[A] R
   set M : Submonoid T := 𝔭.primeCompl.map (Algebra.TensorProduct.includeRight (R := A) (A := S) (B := R)) with hM
-  haveI hloc : IsLocalization M (S ⊗[A] L) := isLocalization_tensor 𝔭.primeCompl
+  have hloc : IsLocalization M (S ⊗[A] L) := isLocalization_tensor 𝔭.primeCompl
 
   have hdisj : Disjoint (M : Set T) (𝔔 : Set T) := by
     rw [Set.disjoint_left]
@@ -416,17 +416,17 @@ theorem core (𝔭 : Ideal R) [𝔭.IsPrime] [IsLocalization.AtPrime L 𝔭]
     exact hrQ
 
   let 𝔮 : Ideal (S ⊗[A] L) := 𝔔.map (algebraMap T (S ⊗[A] L))
-  haveI h𝔮 : 𝔮.IsPrime := IsLocalization.isPrime_of_isPrime_disjoint M (S ⊗[A] L) 𝔔 h𝔔 hdisj
+  have h𝔮 : 𝔮.IsPrime := IsLocalization.isPrime_of_isPrime_disjoint M (S ⊗[A] L) 𝔔 h𝔔 hdisj
   have hunder : 𝔮.comap (algebraMap T (S ⊗[A] L)) = 𝔔 :=
     IsLocalization.under_map_of_isPrime_disjoint M (S ⊗[A] L) h𝔔 hdisj
 
-  haveI : IsLocalization.AtPrime (Localization.AtPrime 𝔮) (𝔮.comap (algebraMap T (S ⊗[A] L))) :=
+  have : IsLocalization.AtPrime (Localization.AtPrime 𝔮) (𝔮.comap (algebraMap T (S ⊗[A] L))) :=
     IsLocalization.isLocalization_isLocalization_atPrime_isLocalization M (Localization.AtPrime 𝔮) 𝔮
   have hN : 𝔔.primeCompl = (Ideal.comap (algebraMap T (S ⊗[A] L)) 𝔮).primeCompl := by
     ext x
     change x ∉ 𝔔 ↔ x ∉ Ideal.comap (algebraMap T (S ⊗[A] L)) 𝔮
     rw [hunder]
-  haveI : IsLocalization.AtPrime (Localization.AtPrime 𝔮) 𝔔 := by
+  have : IsLocalization.AtPrime (Localization.AtPrime 𝔮) 𝔔 := by
     change IsLocalization 𝔔.primeCompl (Localization.AtPrime 𝔮)
     rw [hN]
     exact this
@@ -582,7 +582,7 @@ theorem main
     change ((j z f U hU hφU) ≫ pullback.snd z f).base q = _
     rw [j_snd z f U hU hφU]
 
-  letI aB' : Algebra R (X.presheaf.stalk ((pullback.fst f (φ (R := R) U)).base q)) :=
+  let aB' : Algebra R (X.presheaf.stalk ((pullback.fst f (φ (R := R) U)).base q)) :=
     ((X.presheaf.germ ⊤ ((pullback.fst f (φ (R := R) U)).base q) trivial).hom.comp (f.appTop.hom.comp (Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom)).toAlgebra
   let c : X.presheaf.stalk ((pullback.snd z f).base ((j z f U hU hφU).base q)) ≅ X.presheaf.stalk ((pullback.fst f (φ (R := R) U)).base q) := X.presheaf.stalkCongr (.of_eq hxx')
   have hc_germ : ∀ (W : X.Opens) (hW : (pullback.snd z f).base ((j z f U hU hφU).base q) ∈ W) (s : Γ(X, W)),
@@ -637,14 +637,14 @@ theorem main
 
   have few := exists_stalk_pullback_equiv_localization (R := R) f Γ(Z, U) (φ (R := R) U) rfl q (inst := aB') rfl
   obtain ⟨𝔮₀, h𝔮₀, e₀, he₀X, he₀A⟩ := few
-  haveI : 𝔮₀.IsPrime := h𝔮₀
+  have : 𝔮₀.IsPrime := h𝔮₀
 
   let ζU : ↥U := ⟨(pullback.fst z f).base ((j z f U hU hφU).base q), hpU⟩
-  letI aZ : Algebra Γ(Z, U) (Z.presheaf.stalk ((pullback.fst z f).base ((j z f U hU hφU).base q))) :=
+  let aZ : Algebra Γ(Z, U) (Z.presheaf.stalk ((pullback.fst z f).base ((j z f U hU hφU).base q))) :=
     (Z.presheaf.germ U _ hpU).hom.toAlgebra
-  haveI hlocZ : IsLocalization.AtPrime (Z.presheaf.stalk ((pullback.fst z f).base ((j z f U hU hφU).base q)))
+  have hlocZ : IsLocalization.AtPrime (Z.presheaf.stalk ((pullback.fst z f).base ((j z f U hU hφU).base q)))
       (hU.primeIdealOf ζU).asIdeal := hU.isLocalization_stalk ζU
-  haveI : IsScalarTower R Γ(Z, U) (Z.presheaf.stalk ((pullback.fst z f).base ((j z f U hU hφU).base q))) := by
+  have : IsScalarTower R Γ(Z, U) (Z.presheaf.stalk ((pullback.fst z f).base ((j z f U hU hφU).base q))) := by
     refine IsScalarTower.of_algebraMap_eq fun r => ?_
     rw [algebraMap_stalk_eq z _ halgZ r, halgU r]
     change _ = Z.presheaf.germ U _ hpU ((z.app ⊤ ≫ Z.presheaf.map (homOfLE le_top).op)
@@ -688,7 +688,7 @@ theorem main
     (L := Z.presheaf.stalk ((pullback.fst z f).base ((j z f U hU hφU).base q)))
     (hU.primeIdealOf ζU).asIdeal 𝔮₀ hQp (Localization.AtPrime 𝔮₀) φL hφL
   obtain ⟨𝔮₁, h𝔮₁, e₁, he₁S, he₁L⟩ := cr
-  haveI : 𝔮₁.IsPrime := h𝔮₁
+  have : 𝔮₁.IsPrime := h𝔮₁
 
   have hψx : ∃ ψ : (Z.presheaf.stalk ((pullback.fst z f).base ((j z f U hU hφU).base q)) ⊗[R]
       X.presheaf.stalk ((pullback.snd z f).base ((j z f U hU hφU).base q))) ≃ₐ[R]
@@ -701,7 +701,7 @@ theorem main
   obtain ⟨ψ, hψ⟩ := hψx
   let 𝔔 : Ideal ((Z.presheaf.stalk ((pullback.fst z f).base ((j z f U hU hφU).base q)) ⊗[R]
       X.presheaf.stalk ((pullback.snd z f).base ((j z f U hU hφU).base q)))) := 𝔮₁.comap ψ.toRingEquiv.toRingHom
-  haveI h𝔔 : 𝔔.IsPrime := Ideal.comap_isPrime _ _
+  have h𝔔 : 𝔔.IsPrime := Ideal.comap_isPrime _ _
   have H : 𝔔.primeCompl.map ψ.toRingEquiv.toMonoidHom = 𝔮₁.primeCompl := by
     ext y
     constructor
@@ -721,7 +721,7 @@ theorem main
   have hφL_def : ∀ s, φL s = e₀ (((j z f U hU hφU).stalkMap q).hom
       (((pullback.fst z f).stalkMap ((j z f U hU hφU).base q)).hom s)) := fun s => rfl
   clear_value φL
-  haveI : IsIso ((j z f U hU hφU).stalkMap q) := (IsOpenImmersion.iff_isIso_stalkMap.mp inferInstance).2 q
+  have : IsIso ((j z f U hU hφU).stalkMap q) := (IsOpenImmersion.iff_isIso_stalkMap.mp inferInstance).2 q
   refine ⟨𝔔, h𝔔, ((((asIso ((j z f U hU hφU).stalkMap q)).commRingCatIsoToRingEquiv).trans e₀).trans e₁).trans ℓ.symm,
     fun s => ?_, fun t => ?_⟩
   · show ℓ.symm (e₁ (e₀ (((j z f U hU hφU).stalkMap q).hom
@@ -760,7 +760,7 @@ theorem solution
             (Localization.AtPrime 𝔔) ((1 : Z.presheaf.stalk ((pullback.fst z f).base p)) ⊗ₜ[R] t)) := by
   obtain ⟨_, ⟨U, hU, rfl⟩, hpU, -⟩ :=
     Z.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ ((pullback.fst z f).base p)) isOpen_univ
-  letI : Algebra R Γ(Z, U) := StalkPullbackTensorProduct.algU z U
+  let : Algebra R Γ(Z, U) := StalkPullbackTensorProduct.algU z U
   exact StalkPullbackTensorProduct.main z f U hU (StalkPullbackTensorProduct.isoSpec_hom_algU z U hU) p halgZ halgX hpU (fun r => rfl)
 end S_AlgebraicGeometry_exists_ringEquiv_stalk_pullback_localization_tensorProduct_stalk_stalk
 end FermatProofs

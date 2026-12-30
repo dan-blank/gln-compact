@@ -1,15 +1,6 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.ProjPresentation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisedAbelianScheme
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.MonoidalLocalization
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackMonoidalBasic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.FibreSections.BaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Gluing.MorphismToCoproduct
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Morphisms.CoproductClopenDecomposition
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.ModuliSpaces.HilbertScheme.HilbertPolynomialLocallyConstant
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_exists_pt_sigma_nat_and_eq_comp_sigmaInj_of_forall_represents_hilbertPolynomial_eq
 attribute [-instance] AlgebraicGeometry.OModulePresheaf.isScalarTower AlgebraicGeometry.Scheme.OrderedAffineCover.instLinearOrder AlgebraicGeometry.OModulePresheaf.module AlgebraicGeometry.Scheme.OrderedAffineCover.instFintype AlgebraicGeometry.Scheme.OrderedAffineCover.instFintypeIdx AlgebraicGeometry.OModulePresheaf.addCommGroup AlgebraicGeometry.Scheme.OrderedAffineCover.instDecidableEqIdx AlgebraicGeometry.OModulePresheaf.moduleSections TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free AlgebraicGeometry.ProjSpace.twistObj.addCommGroup AlgebraicGeometry.ProjSpace.twistFam.module AlgebraicGeometry.ProjSpace.twistObj.module AlgebraicGeometry.ProjSpace.twistObj.moduleSections AlgebraicGeometry.ProjSpace.twistFam.addCommGroup ProjSpaceCech.GradedModule.H.module
@@ -380,7 +371,7 @@ theorem ptHom_over (A : Sub f S' s) : ptHom f 𝓛X hX₁ hX₂ C πC ptC s A �
     (datum f 𝓛X hX₁ hX₂ s A).isAffineOpen_U f 𝓛X s A.ι (datum_computes f 𝓛X hX₁ hX₂ s A) P
   have h2 := (ptC P _ _ (A.res f s ((datum f 𝓛X hX₁ hX₂ s A).U P)).Z (A.res f s _).ι (A.res f s _).hι
     (A.res f s _).hfl (A.res f s _).hfp (res_hasHilbertPolynomial f 𝓛X hX₁ hX₂ s A P)).2
-  rw [← Category.assoc, ptHom_spec, Category.assoc, Sigma.ι_desc]
+  rw [← Category.assoc, ptHom_spec, Category.assoc, Sigma.ι_comp_desc]
   dsimp only [v]
   rw [Category.assoc, h2, specMap_resHom _ hU, ← IsAffineOpen.isoSpec_inv_ι, Category.assoc,
     Iso.hom_inv_id_assoc]
@@ -472,7 +463,7 @@ theorem pt_const (s : Spec (CommRingCat.of S') ⟶ Spec (CommRingCat.of S)) (P :
     exact (datum f 𝓛X hX₁ hX₂ s A).mem_U_of_eventually_eq f 𝓛X s A.ι hDc k sk hk (hHP k sk)
   have hiso : IsIso ((⊤ : (Spec (CommRingCat.of S')).Opens).ι) :=
     ⟨⟨(Spec (CommRingCat.of S')).topIso.inv, Scheme.ι_toIso_inv _, Scheme.toIso_inv_ι _⟩⟩
-  haveI : IsIso ((datum f 𝓛X hX₁ hX₂ s A).U P).ι := by
+  have : IsIso ((datum f 𝓛X hX₁ hX₂ s A).U P).ι := by
     rw [← Scheme.isoOfEq_hom_ι _ hU]; infer_instance
   rw [← cancel_epi ((datum f 𝓛X hX₁ hX₂ s A).U P).ι]
   change ((datum f 𝓛X hX₁ hX₂ s A).U P).ι ≫ ptHom f 𝓛X hX₁ hX₂ C πC ptC s A = _

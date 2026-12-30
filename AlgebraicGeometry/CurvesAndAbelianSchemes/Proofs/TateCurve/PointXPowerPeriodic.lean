@@ -1,6 +1,4 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.TateCurve.PointSeries
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCurve.XCoordinatePeriodic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 namespace FermatProofs.S_TateCurve_pointX_zpow_mul
 open TateCurve
 open scoped NNReal

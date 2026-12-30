@@ -1,12 +1,6 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ThetaGroups.AdaptedFrame
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.FramedPolarised.FrameBasis
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.RootsOfUnity.OrderIsUnit
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.ThetaGroup.ActionByAdditiveCharacter
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Basic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ThetaGroups.ChangeOfFrame
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.FramedPolarised.ThetaActionTranslation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.FramedPolarised.ReframeExists
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.FramedPolarised.IdealOfTranslation
 section
 namespace FermatProofs.S_AlgebraicGeometry_FramedPolarisedAbelianScheme_isThetaAdapted_iff_forall_exists_thetaPt_act_eq
@@ -161,7 +155,7 @@ theorem solution
 
   choose Jp hJp using fun h => AlgebraicGeometry.FramedPolarisedAbelianScheme.exists_ideal_fg_forall_isPullback_exists_translate_comp_eq_iff_map_eq_bot X (P h) (hPU h)
   choose Jd hJd using fun c => AlgebraicGeometry.FramedPolarisedAbelianScheme.exists_ideal_fg_forall_isPullback_exists_translate_comp_eq_iff_map_eq_bot X (D c) (hDU c)
-  haveI : Finite (((i : Fin g) → ZMod (δ i)) →+ ZMod (N + 1)) :=
+  have : Finite (((i : Fin g) → ZMod (δ i)) →+ ZMod (N + 1)) :=
     Finite.of_injective (fun c : ((i : Fin g) → ZMod (δ i)) →+ ZMod (N + 1) => (c : ((i : Fin g) → ZMod (δ i)) → ZMod (N + 1)))
       (fun a b hab => DFunLike.coe_injective hab)
   refine ⟨(⨆ h, Jp h) ⊔ ⨆ c, Jd c, ?_, ?_⟩
@@ -204,9 +198,9 @@ theorem solution
     have hP'i : ∀ i, P'.σ i = Y.frame.σ (e.symm (h + e i)) := by
       intro i
       rw [hP'σ i, Finset.sum_eq_single (e.symm (h + e i))]
-      · rw [Matrix.map_apply, hP, if_pos rfl, map_one, map_one, map_one, one_smul]
+      · rw [Matrix.map_apply, hP, ite_eq_left rfl, map_one, map_one, map_one, one_smul]
       · intro j _ hj
-        rw [Matrix.map_apply, hP, if_neg hj, map_zero, map_zero, map_zero, zero_smul]
+        rw [Matrix.map_apply, hP, ite_eq_right hj, map_zero, map_zero, map_zero, zero_smul]
       · intro hh; exact absurd (Finset.mem_univ _) hh
     refine exists_congr fun θ => ⟨fun H i => ?_, fun H h' => ?_⟩
     · have := H (e i)

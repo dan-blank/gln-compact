@@ -1,10 +1,6 @@
-import Mathlib
 import ForMathlib.Compatibility.Statements
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionsTensor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.FrameOfTrivialisation
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CoherentSheaves.LocallyTrivialQuasicoherent
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_baseChange_sections_linearEquiv_pullback
 
@@ -248,11 +244,11 @@ theorem OO_map_bijective_of_preimage_eq {W₁ W₂ : Z.Opens} (i : W₁ ⟶ W₂
     ((Opens.map O.ι.base).map i)
 
 theorem ιapp_injective {W : Z.Opens} (hW : W ≤ O) : Function.Injective (O.ι.app W) := by
-  haveI := Scheme.Hom.isIso_app O.ι W (by rwa [Scheme.Opens.opensRange_ι])
+  have := Scheme.Hom.isIso_app O.ι W (by rwa [Scheme.Opens.opensRange_ι])
   exact (ConcreteCategory.bijective_of_isIso (O.ι.app W)).1
 
 theorem ιapp_bijective : Function.Bijective (O.ι.app O) := by
-  haveI := Scheme.Hom.isIso_app O.ι O (by rw [Scheme.Opens.opensRange_ι])
+  have := Scheme.Hom.isIso_app O.ι O (by rw [Scheme.Opens.opensRange_ι])
   exact ConcreteCategory.bijective_of_isIso (O.ι.app O)
 
 theorem ιapp_map {W₁ W₂ : Z.Opens} (i : W₁ ⟶ W₂) (g : Γ(Z, W₂)) :
@@ -452,9 +448,9 @@ theorem isLocalizedModule_res_ring_of_eq (hpU : IsAffineOpen (p ⁻¹ᵁ U)) (r 
     letI := sectionsModuleOfLE p U W h
     IsLocalizedModule (Submonoid.powers r) (resB p U W h) := by
   subst hW
-  letI := sectionsModuleOfLE p U (Z.basicOpen (p.app U r)) h
-  haveI : IsLocalization.Away (p.app U r) Γ(Z, Z.basicOpen (p.app U r)) := hpU.isLocalization_basicOpen _
-  haveI : IsLocalizedModule (Submonoid.powers (p.app U r))
+  let := sectionsModuleOfLE p U (Z.basicOpen (p.app U r)) h
+  have : IsLocalization.Away (p.app U r) Γ(Z, Z.basicOpen (p.app U r)) := hpU.isLocalization_basicOpen _
+  have : IsLocalizedModule (Submonoid.powers (p.app U r))
       (Algebra.linearMap (Z.presheaf.obj (op (p ⁻¹ᵁ U))) (Z.presheaf.obj (op (Z.basicOpen (p.app U r))))) :=
     (isLocalizedModule_iff_isLocalization' _ _).mpr inferInstance
   refine isLocalizedModule_powers_of_comap (p.app U).hom (fun a m => rfl) (fun a n => rfl) r
@@ -476,8 +472,8 @@ theorem isLocalizedModule_restrictToBasicOpen (N : Z.Modules) (O : Z.Opens) (f :
     (hO : IsAffineOpen O) :
     letI := moduleOnBasicOpen N O f
     IsLocalizedModule (Submonoid.powers f) (restrictToBasicOpen N O f) := by
-  letI := moduleOnBasicOpen N O f
-  haveI : IsLocalization.Away f Γ(Z, Z.basicOpen f) := hO.isLocalization_basicOpen f
+  let := moduleOnBasicOpen N O f
+  have : IsLocalization.Away f Γ(Z, Z.basicOpen f) := hO.isLocalization_basicOpen f
   obtain ⟨h1, h2⟩ :=
     (OModulePresheaf.isQuasicoherent_ofModules_of_locallyTrivial Z.toSpecΓ N hN.1) ⟨O, hO⟩ f
   refine ⟨?_, ?_, ?_⟩
@@ -503,9 +499,9 @@ theorem isLocalizedModule_res_pullback_of_eq (hpU : IsAffineOpen (p ⁻¹ᵁ U))
     letI := pullbackSectionsModuleOfLE p L U W h
     IsLocalizedModule (Submonoid.powers r) (resN p L U W h) := by
   subst hW
-  letI := pullbackSectionsModuleOfLE p L U (Z.basicOpen (p.app U r)) h
-  letI := moduleOnBasicOpen (pb p L) (p ⁻¹ᵁ U) (p.app U r)
-  haveI := isLocalizedModule_restrictToBasicOpen (pb p L) (p ⁻¹ᵁ U) (p.app U r) hN hpU
+  let := pullbackSectionsModuleOfLE p L U (Z.basicOpen (p.app U r)) h
+  let := moduleOnBasicOpen (pb p L) (p ⁻¹ᵁ U) (p.app U r)
+  have := isLocalizedModule_restrictToBasicOpen (pb p L) (p ⁻¹ᵁ U) (p.app U r) hN hpU
   refine isLocalizedModule_powers_of_comap (p.app U).hom (fun a m => rfl) (fun a n => rfl) r
     (restrictToBasicOpen (pb p L) (p ⁻¹ᵁ U) (p.app U r)) (resN p L U _ h) fun x => rfl
 
@@ -574,7 +570,7 @@ theorem thetaLoc_comp_resT (r : Γ(X, U)) :
 theorem thetaLoc_bijective_of_frame (hU : IsAffineOpen U) (hpU : IsAffineOpen (p ⁻¹ᵁ U))
     (hN : Scheme.Modules.IsInvertible (pb p L)) (r : Γ(X, U)) {s₀ : Γ(L, X.basicOpen r)}
     (hs₀ : Scheme.Modules.IsFrameOn s₀ (X.basicOpen r)) : Function.Bijective (thetaLoc p L U r) := by
-  haveI : IsLocalization.Away r Γ(X, X.basicOpen r) := hU.isLocalization_basicOpen r
+  have : IsLocalization.Away r Γ(X, X.basicOpen r) := hU.isLocalization_basicOpen r
   have hlocB := isLocalizedModule_res_ring_of_eq p U hpU r (p ⁻¹ᵁ X.basicOpen r) (pre_le p U r)
     (Scheme.preimage_basicOpen p r)
   let ψ : Γ(Z, p ⁻¹ᵁ X.basicOpen r) → Γ(Z, p ⁻¹ᵁ X.basicOpen r) ⊗[Γ(X, U)] Γ(L, X.basicOpen r) :=
@@ -631,13 +627,13 @@ theorem theta_bijective (hL : Scheme.Modules.IsInvertible L) (hU : IsAffineOpen 
     intro x hx
     obtain ⟨f, hxf, hf⟩ := exists_basicOpen_isFrameOn L U hL hU hx
     exact Opens.mem_iSup.mpr ⟨⟨f, hf⟩, hxf⟩
-  haveI : ∀ r : S, IsLocalizedModule.Away r.1 (resB p U (p ⁻¹ᵁ X.basicOpen r.1) (pre_le p U r.1)) := fun r =>
+  have : ∀ r : S, IsLocalizedModule.Away r.1 (resB p U (p ⁻¹ᵁ X.basicOpen r.1) (pre_le p U r.1)) := fun r =>
     isLocalizedModule_res_ring_of_eq p U hpU r.1 _ _ (Scheme.preimage_basicOpen p r.1)
-  haveI : ∀ r : S, IsLocalizedModule.Away r.1 (restrictToBasicOpen L U r.1) := fun r =>
+  have : ∀ r : S, IsLocalizedModule.Away r.1 (restrictToBasicOpen L U r.1) := fun r =>
     isLocalizedModule_restrictToBasicOpen L U r.1 hL hU
-  haveI : ∀ r : S, IsLocalizedModule.Away r.1 (resN p L U (p ⁻¹ᵁ X.basicOpen r.1) (pre_le p U r.1)) :=
+  have : ∀ r : S, IsLocalizedModule.Away r.1 (resN p L U (p ⁻¹ᵁ X.basicOpen r.1) (pre_le p U r.1)) :=
     fun r => isLocalizedModule_res_pullback_of_eq p L U hpU hN r.1 _ _ (Scheme.preimage_basicOpen p r.1)
-  haveI : ∀ r : S, IsLocalizedModule.Away r.1 (resT p L U r.1) := fun r => by
+  have : ∀ r : S, IsLocalizedModule.Away r.1 (resT p L U r.1) := fun r => by
     unfold resT; infer_instance
   change Function.Bijective (thetaA p L U)
   refine bijective_of_isLocalized_span S hspan

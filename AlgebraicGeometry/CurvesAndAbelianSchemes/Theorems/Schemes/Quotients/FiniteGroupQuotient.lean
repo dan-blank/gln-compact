@@ -1,4 +1,3 @@
-import Mathlib
 import ForMathlib.Compatibility.Declarations
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
@@ -97,10 +96,10 @@ noncomputable def actMap : cop ρ ⟶ X := Sigma.desc fun g => (ρ g).hom
 noncomputable def prMap : cop ρ ⟶ X := Sigma.desc fun _ => 𝟙 X
 
 @[reassoc (attr := simp)]
-lemma ι_actMap (g : G) : copι ρ g ≫ actMap ρ = (ρ g).hom := Sigma.ι_desc _ _
+lemma ι_actMap (g : G) : copι ρ g ≫ actMap ρ = (ρ g).hom := Sigma.ι_comp_desc _ _
 
 @[reassoc (attr := simp)]
-lemma ι_prMap (g : G) : copι ρ g ≫ prMap ρ = 𝟙 X := Sigma.ι_desc _ _
+lemma ι_prMap (g : G) : copι ρ g ≫ prMap ρ = 𝟙 X := Sigma.ι_comp_desc _ _
 
 noncomputable abbrev fL : (cop ρ).toLocallyRingedSpace ⟶ X.toLocallyRingedSpace :=
   (actMap ρ).toLRSHom
@@ -391,7 +390,7 @@ lemma cond_iff (W : Opens (CP ρ).carrier) (s : Γ(X, preP ρ W)) :
   · intro h
     apply Scheme.OpenCover.ext_elem _ _ (sigmaOpenCover (fun _ : G => X))
     intro k
-    simp only [sigmaOpenCover_f]
+    simp only []
     change (copι ρ k).app (preP₀ ρ W) _ = (copι ρ k).app (preP₀ ρ W) _
     rw [coprodInclusion_app_map_left, coprodInclusion_app_map_right,
       appLE_eq_map_iff_of_eq (copι_preimage_preP₀ ρ W k) _ _ (presheafedPreimage_le_preimage_action ρ W k) le_rfl,
@@ -530,7 +529,7 @@ theorem isLocalization_away_of_range_eq_fixed
       obtain ⟨⟨_, m, rfl⟩, hm⟩ := IsLocalization.exists_of_eq (M := Submonoid.powers (ιR r)) this
       exact ⟨m, hm⟩
     choose m hm using hg
-    haveI := Fintype.ofFinite G
+    have := Fintype.ofFinite G
     let M : ℕ := Finset.univ.sup m
     have hM : ∀ g, ιR r ^ M * σ g a = ιR r ^ M * a := fun g => by
       have hle : m g ≤ M := Finset.le_sup (Finset.mem_univ g)
@@ -588,7 +587,7 @@ include act_one act_mul in
 lemma invSubring_eq_fixedPoints :
     letI := toAction act act_one act_mul
     invSubring act = FixedPoints.subring A G := by
-  letI := toAction act act_one act_mul
+  let := toAction act act_one act_mul
   ext a
   rw [mem_invSubring]
   change _ ↔ a ∈ MulAction.fixedPoints G A
@@ -605,19 +604,19 @@ include act_one act_mul in
 theorem exists_comap_act_eq [Finite G] (P Q : Ideal A) [P.IsPrime] [Q.IsPrime]
     (h : P.comap (invSubring act).subtype = Q.comap (invSubring act).subtype) :
     ∃ g : G, Q = P.comap (act g) := by
-  letI := toAction act act_one act_mul
+  let := toAction act act_one act_mul
   have hB : invSubring act = FixedPoints.subring A G := invSubring_eq_fixedPoints act act_one act_mul
   let B := FixedPoints.subring A G
-  haveI : SMulCommClass G B A :=
+  have : SMulCommClass G B A :=
     ⟨fun g b a => by
       show g • ((b : A) * a) = (b : A) * (g • a)
       rw [smul_mul', show g • (b : A) = b from b.2 g]⟩
-  haveI : Algebra.IsInvariant B A G := ⟨fun a ha => ⟨⟨a, ha⟩, rfl⟩⟩
+  have : Algebra.IsInvariant B A G := ⟨fun a ha => ⟨⟨a, ha⟩, rfl⟩⟩
   have h' : P.under B = Q.under B := by
     ext ⟨b, hb⟩
     have hb' : b ∈ invSubring act := hB ▸ hb
     have := congrArg (fun I : Ideal (invSubring act) => (⟨b, hb'⟩ : invSubring act) ∈ I) h
-    simp [Ideal.under, Ideal.mem_comap] at this
+    simp [Ideal.mem_comap] at this
     exact this
   obtain ⟨g, hg⟩ := Algebra.IsInvariant.exists_smul_of_under_eq B A G P Q h'
   refine ⟨g, ?_⟩
@@ -632,9 +631,9 @@ theorem exists_comap_act_eq [Finite G] (P Q : Ideal A) [P.IsPrime] [Q.IsPrime]
 include act_one act_mul in
 
 theorem algebra_isIntegral_invSubring [Finite G] : Algebra.IsIntegral (invSubring act) A := by
-  letI := toAction act act_one act_mul
+  let := toAction act act_one act_mul
   have hB : invSubring act = FixedPoints.subring A G := invSubring_eq_fixedPoints act act_one act_mul
-  haveI : Algebra.IsInvariant (FixedPoints.subring A G) A G := ⟨fun a ha => ⟨⟨a, ha⟩, rfl⟩⟩
+  have : Algebra.IsInvariant (FixedPoints.subring A G) A G := ⟨fun a ha => ⟨⟨a, ha⟩, rfl⟩⟩
   have := Algebra.IsInvariant.isIntegral (FixedPoints.subring A G) A G
   rw [hB]
   exact this
@@ -649,7 +648,7 @@ include act_one act_mul in
 
 theorem exists_prime_comap_eq [Finite G] (q : Ideal (invSubring act)) [q.IsPrime] :
     ∃ P : Ideal A, P.IsPrime ∧ P.comap (invSubring act).subtype = q := by
-  haveI := algebra_isIntegral_invSubring act act_one act_mul
+  have := algebra_isIntegral_invSubring act act_one act_mul
   obtain ⟨P, -, hP, hPq⟩ := CompatibilityTheory.Ideal.exists_ideal_over_prime_of_isIntegral q (⊥ : Ideal A)
     (by rw [Ideal.comap_bot_of_injective _ Subtype.val_injective]; exact bot_le)
   exact ⟨P, hP, hPq⟩
@@ -990,11 +989,11 @@ theorem IsRingedQuot.isLocalization_basicOpen (r : Y.presheaf.obj (op (V₀ V)))
       (Y.presheaf.map (homOfLE (Y.toRingedSpace.basicOpen_le r)).op).hom.toAlgebra := by
   set Wb : Opens Y := Y.toRingedSpace.basicOpen r
   have hWb : Wb ≤ V₀ V := Y.toRingedSpace.basicOpen_le r
-  letI : Algebra (Y.presheaf.obj (op (V₀ V))) (Y.presheaf.obj (op Wb)) :=
+  let : Algebra (Y.presheaf.obj (op (V₀ V))) (Y.presheaf.obj (op Wb)) :=
     (Y.presheaf.map (homOfLE hWb).op).hom.toAlgebra
   have hpre : pre π Wb ≤ pre π (V₀ V) := fun x hx => hWb hx
-  letI : Algebra Γ(X, pre π (V₀ V)) Γ(X, pre π Wb) := (X.presheaf.map (homOfLE hpre).op).hom.toAlgebra
-  haveI : IsLocalization.Away (θ₀ π V r) Γ(X, pre π Wb) :=
+  let : Algebra Γ(X, pre π (V₀ V)) Γ(X, pre π Wb) := (X.presheaf.map (homOfLE hpre).op).hom.toAlgebra
+  have : IsLocalization.Away (θ₀ π V r) Γ(X, pre π Wb) :=
     (H.hV₀ V hV).isLocalization_of_eq_basicOpen _ (homOfLE hpre)
       (LocallyRingedSpace.preimage_basicOpen π r)
   refine isLocalization_away_of_range_eq_fixed (A := Γ(X, pre π (V₀ V))) (L := Γ(X, pre π Wb))
@@ -1028,7 +1027,7 @@ theorem IsRingedQuot.isLocalization_toΓSpecMapBasicOpen (r : LocallyRingedSpace
 
 theorem IsRingedQuot.isIso_toΓSpecCApp (r : LocallyRingedSpace.Γ.obj (op (Zr V))) :
     IsIso ((Zr V).toΓSpecCApp r) := by
-  letI : Algebra (LocallyRingedSpace.Γ.obj (op (Zr V)))
+  let : Algebra (LocallyRingedSpace.Γ.obj (op (Zr V)))
       ((Zr V).presheaf.obj (op ((Zr V).toΓSpecMapBasicOpen r))) :=
     ((Zr V).toToΓSpecMapBasicOpen r).hom.toAlgebra
   have inst := H.isLocalization_toΓSpecMapBasicOpen V hV r
@@ -1048,7 +1047,7 @@ theorem IsRingedQuot.isIso_toΓSpecCApp (r : LocallyRingedSpace.Γ.obj (op (Zr V
 
 theorem IsRingedQuot.isIso_toΓSpec_c : IsIso (Zr V).toΓSpec.c := by
   change IsIso (Zr V).toΓSpecSheafedSpace.hom.c
-  haveI : ∀ r, IsIso ((Zr V).toΓSpecCBasicOpens.app r) := fun r => by
+  have : ∀ r, IsIso ((Zr V).toΓSpecCBasicOpens.app r) := fun r => by
     rw [LocallyRingedSpace.toΓSpecCBasicOpens_app]; exact H.isIso_toΓSpecCApp V hV r.unop
   have hiso : IsIso (Zr V).toΓSpecCBasicOpens := NatIso.isIso_of_isIso_app _
   let F := Spec.structureSheaf (LocallyRingedSpace.Γ.obj (op (Zr V)))
@@ -1070,11 +1069,11 @@ theorem IsRingedQuot.isIso_toΓSpec_c : IsIso (Zr V).toΓSpec.c := by
     exact this
 
 theorem IsRingedQuot.isIso_toΓSpec : IsIso (Zr V).toΓSpec := by
-  haveI h1 : IsIso (Zr V).toΓSpecSheafedSpace.hom := by
-    haveI : IsIso (Zr V).toΓSpecSheafedSpace.hom.base := H.isIso_toΓSpec_base V hV
-    haveI : IsIso (Zr V).toΓSpecSheafedSpace.hom.c := H.isIso_toΓSpec_c V hV
+  have h1 : IsIso (Zr V).toΓSpecSheafedSpace.hom := by
+    have : IsIso (Zr V).toΓSpecSheafedSpace.hom.base := H.isIso_toΓSpec_base V hV
+    have : IsIso (Zr V).toΓSpecSheafedSpace.hom.c := H.isIso_toΓSpec_c V hV
     exact PresheafedSpace.isIso_of_components _
-  haveI h2 : IsIso (Zr V).toΓSpecSheafedSpace :=
+  have h2 : IsIso (Zr V).toΓSpecSheafedSpace :=
     @isIso_of_reflects_iso _ _ _ _ _ _ _ SheafedSpace.forgetToPresheafedSpace h1 _
   exact @isIso_of_reflects_iso _ _ _ _ _ _ _ LocallyRingedSpace.forgetToSheafedSpace h2 _
 
@@ -1138,11 +1137,11 @@ lemma isAffineOpen_imOpen (U : X.Opens) (hU : IsAffineOpen U) (hGU : ∀ g : G, 
   have hiso := (isRingedQuot_πL ρ).isIso_toΓSpec V hV
   let e := @asIso _ _ _ _ (Zr (Y := QL ρ) V).toΓSpec hiso
   let R := LocallyRingedSpace.Γ.obj (op (Zr (Y := QL ρ) V))
-  haveI i1 : LocallyRingedSpace.IsOpenImmersion e.inv := inferInstance
-  haveI i2 : LocallyRingedSpace.IsOpenImmersion ((QL ρ).ofRestrict V.isOpenEmbedding) :=
+  have i1 : LocallyRingedSpace.IsOpenImmersion e.inv := inferInstance
+  have i2 : LocallyRingedSpace.IsOpenImmersion ((QL ρ).ofRestrict V.isOpenEmbedding) :=
     inferInstance
   let sf : Spec R ⟶ Q ρ hadm := ⟨e.inv ≫ (QL ρ).ofRestrict V.isOpenEmbedding⟩
-  haveI : IsOpenImmersion sf := @LocallyRingedSpace.IsOpenImmersion.comp _ _ _ e.inv i1 _ i2
+  have : IsOpenImmersion sf := @LocallyRingedSpace.IsOpenImmersion.comp _ _ _ e.inv i1 _ i2
   have hrange : sf.opensRange = V := by
     ext y
     constructor
@@ -1209,7 +1208,7 @@ theorem solution
         ∃ V : Y.Opens, IsAffineOpen V ∧ π ⁻¹ᵁ V = U) ∧
       (∀ (T : Scheme.{u}) (f : X ⟶ T), (∀ g : G, (ρ g).hom ≫ f = f) →
         ∃! f' : Y ⟶ T, π ≫ f' = f) := by
-  haveI := isIntegralHom_πQ ρ hadm
+  have := isIntegralHom_πQ ρ hadm
   refine ⟨Q ρ hadm, πQ ρ hadm, act_comp_πQ ρ hadm, this, inferInstance, πL_surjective ρ,
     πL_eq_iff ρ, πL_app_injective ρ, range_πL_app ρ, fun U hU hGU => ?_,
     fun T f hf => existsUnique_desc ρ hadm f hf⟩

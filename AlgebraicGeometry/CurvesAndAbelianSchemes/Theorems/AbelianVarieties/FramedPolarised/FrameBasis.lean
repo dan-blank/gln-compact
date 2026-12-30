@@ -1,5 +1,4 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ThetaGroups.AdaptedFrame
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_FramedPolarisedAbelianScheme_bijective_sum_baseScalar_smul_of_eq_pullbackLocalSection_frame
 
@@ -16,7 +15,7 @@ theorem bijective_pullbackLocalSection_of_isIso {X P : Scheme.{0}} (p : P ⟶ X)
   have e' : M ≅ (Scheme.Modules.pushforward e.hom).obj ((Scheme.Modules.pushforward e.inv).obj M) :=
     ((Scheme.Modules.pushforwardId X).app _).symm ≪≫ ((Scheme.Modules.pushforwardCongr e.inv_hom_id).app _).symm ≪≫
       ((Scheme.Modules.pushforwardComp e.inv e.hom).app _).symm
-  haveI hu : IsIso ((Scheme.Modules.pullbackPushforwardAdjunction p).unit.app M) :=
+  have hu : IsIso ((Scheme.Modules.pullbackPushforwardAdjunction p).unit.app M) :=
     (Scheme.Modules.pullbackPushforwardAdjunction e.hom).isIso_unit_app_of_iso e'
   set u := (Scheme.Modules.pullbackPushforwardAdjunction p).unit.app M with hu_def
   have h1 : ∀ s : Γ(M, ⊤), (inv u).app ⊤ (u.app ⊤ s) = s := by
@@ -46,7 +45,7 @@ theorem solution
     Function.Bijective fun c : ((i : Fin g) → ZMod (δ i)) → S =>
       ∑ h, Polarisation.baseScalar X.f (𝟙 (Spec (CommRingCat.of S))) (c h) • σ' h := by
   classical
-  haveI : IsIso (pullback.fst X.f (𝟙 (Spec (CommRingCat.of S)))) := inferInstance
+  have : IsIso (pullback.fst X.f (𝟙 (Spec (CommRingCat.of S)))) := inferInstance
   have hΦ := FrameBCSol.bijective_pullbackLocalSection_of_isIso (pullback.fst X.f (𝟙 (Spec (CommRingCat.of S)))) X.pol
   have hB : Function.Bijective fun c : Fin (N + 1) → S =>
       ∑ i, ((X.f.appLE ⊤ ⊤ le_top).hom ((Scheme.ΓSpecIso (CommRingCat.of S)).inv.hom (c i))) • X.frame.σ i :=

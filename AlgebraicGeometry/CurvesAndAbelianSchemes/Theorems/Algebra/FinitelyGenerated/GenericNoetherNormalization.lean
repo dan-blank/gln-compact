@@ -92,14 +92,14 @@ theorem main :
 
   let K := FractionRing R
   let L := FractionRing C
-  letI : Algebra K L := FractionRing.liftAlgebra R L
-  haveI : IsScalarTower R K L := FractionRing.isScalarTower_liftAlgebra R L
+  let : Algebra K L := FractionRing.liftAlgebra R L
+  have : IsScalarTower R K L := FractionRing.isScalarTower_liftAlgebra R L
   have hCL : Function.Injective (algebraMap C L) := IsFractionRing.injective C L
   have hRK : Function.Injective (algebraMap R K) := IsFractionRing.injective R K
 
   obtain ⟨s, hs⟩ := Algebra.FiniteType.out (R := R) (A := C)
   let CK : Subalgebra K L := Algebra.adjoin K ((algebraMap C L) '' (s : Set C))
-  haveI : Algebra.FiniteType K CK := by
+  have : Algebra.FiniteType K CK := by
     rw [← Subalgebra.fg_iff_finiteType]
     exact ⟨(s.image (algebraMap C L)), by simp [CK]⟩
 

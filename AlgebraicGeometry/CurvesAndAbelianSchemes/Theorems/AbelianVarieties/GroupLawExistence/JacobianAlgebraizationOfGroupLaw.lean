@@ -1,12 +1,4 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.EndomorphismExtension
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Basic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Schemes.AdicThickening
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Projective.SegreEmbedding
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.FormalGeometry.AdicThickening.MorphismAlgebraization
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.GroupLawExistence.JacobianMultiplicationOnAdicThickenings
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.RelativeGroupLaw.JacobianOfStructureMorphisms
 section
@@ -105,7 +97,7 @@ theorem solution
         pullback.lift (x.1 ≫ adicThickeningι f I n) (y.1 ≫ adicThickeningι f I n)
             (by rw [Category.assoc, Category.assoc, adicThickeningι_comp, ← Category.assoc, ← Category.assoc, x.2, y.2]) ≫ m =
           ((L n).mul t x y).1 ≫ adicThickeningι f I n := by
-  haveI := hι
+  have := hι
 
   obtain ⟨K, ιP, -, hιP, hιPp⟩ :=
     AlgebraicGeometry.exists_isClosedImmersion_projSpace_pullback_of_isClosedImmersion f f N ι hι hιf N ι hι hιf
@@ -229,8 +221,8 @@ theorem map_inv_of_map_mul {R₁ R₂ : Type u} [CommRing R₁] [CommRing R₂] 
     (φ : SchemeHomOver t₁ f₁ → SchemeHomOver t₂ f₂)
     (hφ : ∀ x y, φ (G₁.mul t₁ x y) = G₂.mul t₂ (φ x) (φ y)) (x : SchemeHomOver t₁ f₁) :
     φ (G₁.inv t₁ x) = G₂.inv t₂ (φ x) := by
-  letI := G₁.pointGroup t₁
-  letI := G₂.pointGroup t₂
+  let := G₁.pointGroup t₁
+  let := G₂.pointGroup t₂
   exact map_inv (MonoidHom.mk' φ hφ) x
 
 theorem inv_natural {R : Type u} [CommRing R] {A T T' : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)}

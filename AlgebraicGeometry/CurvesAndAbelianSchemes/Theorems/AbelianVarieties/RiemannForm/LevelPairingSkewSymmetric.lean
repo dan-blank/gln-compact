@@ -1,14 +1,9 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RiemannForm
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.ThetaGroup.RiemannCentralKernel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.ThetaGroup.RiemannScalarElements
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.ThetaGroup.RiemannCommutatorLevelPairingLift
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.RiemannForm.TorsionTranslationMultiplication
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.RelativeGroupLaw.JacobianMultiplicationSurjectiveOnPoints
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.GroupTheory.Commutators.CentralCommutatorBilinear
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_RiemannForm_mul_eq_one_of_isLevelPairingValue_of_isLevelPairingValue_swap
 attribute [-instance] AlgebraicGeometry.OModulePresheaf.isScalarTower AlgebraicGeometry.Scheme.OrderedAffineCover.instLinearOrder AlgebraicGeometry.OModulePresheaf.module AlgebraicGeometry.Scheme.OrderedAffineCover.instFintype AlgebraicGeometry.Scheme.OrderedAffineCover.instFintypeIdx AlgebraicGeometry.OModulePresheaf.addCommGroup AlgebraicGeometry.Scheme.OrderedAffineCover.instDecidableEqIdx AlgebraicGeometry.OModulePresheaf.moduleSections TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free
@@ -49,7 +44,7 @@ theorem nsmul_fst_eq_nsmul_fst {k : Type} [Field k] {A : Scheme.{0}} {f : A ⟶ 
 theorem connectedSpace_of_abelianSchemePropertyBundle {k : Type} [Field k] {A : Scheme.{0}}
     {f : A ⟶ Spec (CommRingCat.of k)} (hA : AbelianSchemePropertyBundle k f) : ConnectedSpace A := by
   rw [connectedSpace_iff_univ]
-  let s : Spec (CommRingCat.of k) := ⟨⊥, Ideal.bot_prime⟩
+  let s : Spec (CommRingCat.of k) := ⟨⊥, Ideal.isPrime_bot⟩
   have hs : f.base ⁻¹' {s} = Set.univ := by
     refine Set.eq_univ_of_forall (fun a => ?_)
     show f.base a = s
@@ -61,8 +56,8 @@ theorem connectedSpace_of_abelianSchemePropertyBundle {k : Type} [Field k] {A : 
 theorem exists_nsmul_eq (k : Type) [Field k] [IsAlgClosed k] {A : Scheme.{0}} {f : A ⟶ Spec (CommRingCat.of k)}
     (L : RelativeGroupLaw k f) (hc : L.IsCommutative) (hA : AbelianSchemePropertyBundle k f)
     (n : ℕ) (hn : (n : k) ≠ 0) (y : L.AlgPoints hc k) : ∃ y₁ : L.AlgPoints hc k, n • y₁ = y := by
-  haveI : Smooth f := hA.smooth
-  haveI : ConnectedSpace A := connectedSpace_of_abelianSchemePropertyBundle hA
+  have : Smooth f := hA.smooth
+  have : ConnectedSpace A := connectedSpace_of_abelianSchemePropertyBundle hA
   obtain ⟨P₁, hP₁⟩ := GoodReductionJacobian.RelativeGroupLaw.nsmul_surjective_of_isAlgClosed_of_connectedSpace L
     (fun t x y => hc.mul_comm t x y) n (isUnit_iff_ne_zero.2 hn) (toUnitPt f (RelativeGroupLaw.AlgPoints.toPoint y))
   refine ⟨RelativeGroupLaw.AlgPoints.ofPoint (ofUnitPt f P₁), ?_⟩

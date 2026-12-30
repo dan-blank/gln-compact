@@ -1,6 +1,4 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Smooth.DiscreteValuationLocalization
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 namespace FermatProofs.S_AlgebraicCurve_isClosed_singleton_of_ne_genericPoint
 
 universe u v
@@ -21,7 +19,7 @@ theorem Algebra.IsStandardSmoothOfRelativeDimension.isMaximal_of_isPrime_of_ne_b
 
   have hdisj : Disjoint (m.primeCompl : Set A) q := by
     rw [Set.disjoint_left]; intro a ha haq; exact ha (hqm haq)
-  haveI hq' : (q.map (algebraMap A (Localization.AtPrime m))).IsPrime :=
+  have hq' : (q.map (algebraMap A (Localization.AtPrime m))).IsPrime :=
     IsLocalization.isPrime_of_isPrime_disjoint m.primeCompl _ q hq hdisj
   have hinj := IsLocalization.injective (Localization.AtPrime m) m.primeCompl_le_nonZeroDivisors
   have hq'0 : q.map (algebraMap A (Localization.AtPrime m)) ≠ ⊥ := by
@@ -39,7 +37,7 @@ theorem Algebra.IsStandardSmoothOfRelativeDimension.isMaximal_of_isPrime_of_ne_b
 
   have : q = m := by
     refine le_antisymm hqm fun a ha => ?_
-    have h1 := IsLocalization.comap_map_of_isPrime_disjoint m.primeCompl (Localization.AtPrime m)
+    have h1 := IsLocalization.under_map_of_isPrime_disjoint m.primeCompl (Localization.AtPrime m)
       hq hdisj
     have hmem : a ∈ Ideal.comap (algebraMap A (Localization.AtPrime m))
         (q.map (algebraMap A (Localization.AtPrime m))) := by
@@ -71,10 +69,10 @@ theorem solution
   let ψ : K →+* Γ(C, V) := (c.appLE ⊤ V hle).hom.comp e.toRingHom
   have hψ : ψ.IsStandardSmoothOfRelativeDimension 1 :=
     RingHom.isStandardSmoothOfRelativeDimension_respectsIso.2 _ e hstd
-  letI : Algebra K Γ(C, V) := ψ.toAlgebra
-  haveI : Algebra.IsStandardSmoothOfRelativeDimension 1 K Γ(C, V) :=
+  let : Algebra K Γ(C, V) := ψ.toAlgebra
+  have : Algebra.IsStandardSmoothOfRelativeDimension 1 K Γ(C, V) :=
     (RingHom.isStandardSmoothOfRelativeDimension_algebraMap 1).mp hψ
-  haveI : Nonempty V := ⟨⟨x, hxV⟩⟩
+  have : Nonempty V := ⟨⟨x, hxV⟩⟩
 
   set qx := hV.primeIdealOf ⟨x, hxV⟩ with hqx
   set qy := hV.primeIdealOf ⟨y, hyV⟩ with hqy

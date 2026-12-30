@@ -1,8 +1,4 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Basic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.ProjPresentation
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjPresentation.PreimageBasicOpen
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_ProjPresentation_toProj_eq_of_forall_sections_eq_univ
 
@@ -136,7 +132,7 @@ theorem chartRing_comp_algebraMap (hV : IsAffineOpen V) (ht : t ≫ ProjSpace.π
     rw [Scheme.Opens.toSpecΓ_SpecMap_presheaf_map_top_assoc, ← Scheme.toSpecΓ_naturality_assoc,
       toSpecΓ_SpecMap_ΓSpecIso_inv (.of R), Category.comp_id]
   rw [h1] at h2
-  haveI : IsIso V.toSpecΓ := by rw [← hV.isoSpec_hom]; infer_instance
+  have : IsIso V.toSpecΓ := by rw [← hV.isoSpec_hom]; infer_instance
   rw [cancel_epi] at h2
   have h3 := Spec.map_inj.mp h2
   exact congrArg CommRingCat.Hom.hom h3
@@ -203,7 +199,7 @@ theorem chartRing_eq (𝔓 𝔔 : M.ProjPresentation f N) (h : ∀ i : Fin (N + 
     (hP : V ≤ 𝔓.toProj ⁻¹ᵁ Proj.basicOpen 𝒜 (MvPolynomial.X i))
     (hQ : V ≤ 𝔔.toProj ⁻¹ᵁ Proj.basicOpen 𝒜 (MvPolynomial.X i)) :
     chartRing 𝔓.toProj i V hP = chartRing 𝔔.toProj i V hQ := by
-  letI : Algebra R Γ(X, V) := (algR f V).toAlgebra
+  let : Algebra R Γ(X, V) := (algR f V).toAlgebra
   let φP : Away 𝒜 (MvPolynomial.X i : MvPolynomial (Fin (N + 1)) R) →ₐ[R] Γ(X, V) :=
     { toRingHom := chartRing 𝔓.toProj i V hP
       commutes' := fun r => chartRing_algebraMap f 𝔓.toProj i V hP hV 𝔓.toProj_π r }

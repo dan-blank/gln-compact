@@ -1,7 +1,5 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmoothRelativeDimension.KrullDimensionLowerBound
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmoothRelativeDimension.KrullDimensionUpperBound
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_SmoothOfRelativeDimension_topologicalKrullDim_preimage_singleton_eq
 
@@ -15,8 +13,8 @@ theorem solution
     {X Y : Scheme.{u}} (f : X ⟶ Y) (n : ℕ) [SmoothOfRelativeDimension n f]
     (y : ↥Y) (hy : (f.base ⁻¹' {y}).Nonempty) :
     topologicalKrullDim ↥(f.base ⁻¹' {y}) = n := by
-  haveI := smoothOfRelativeDimension_isStableUnderBaseChange (n := n)
-  haveI : SmoothOfRelativeDimension n (f.fiberToSpecResidueField y) :=
+  have := smoothOfRelativeDimension_isStableUnderBaseChange (n := n)
+  have : SmoothOfRelativeDimension n (f.fiberToSpecResidueField y) :=
     MorphismProperty.pullback_snd (P := @SmoothOfRelativeDimension n) f (Y.fromSpecResidueField y) inferInstance
   have hne : Nonempty ↥(f.fiber y) := by
     obtain ⟨x, hx⟩ := hy

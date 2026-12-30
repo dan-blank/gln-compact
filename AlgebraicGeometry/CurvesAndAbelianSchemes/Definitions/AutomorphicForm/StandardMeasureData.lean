@@ -55,8 +55,8 @@ theorem isProbabilityMeasure_productionPins_ν :
 
 theorem measurableSet_productionPins_D :
     @MeasurableSet _ (productionPins F).mS (productionPins F).D := by
-  letI := glBorel (Fin 2) (𝓞 F) F
-  haveI := borelSpace_glBorel (Fin 2) (𝓞 F) F
+  let := glBorel (Fin 2) (𝓞 F) F
+  have := borelSpace_glBorel (Fin 2) (𝓞 F) F
   exact measurableSet_centreCutSiegelSet (F := F) (1/2) 1 (1/2) 2
 
 theorem productionPins_μ_D_pos_lt_top :

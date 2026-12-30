@@ -1,6 +1,4 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Analysis.SeveralComplexVariables.HolomorphicIsSmooth
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_LocalGroupLaw_exists_localExp_of_differentiableOn_of_comm_of_assoc
 
@@ -292,7 +290,7 @@ theorem DΦ_zero_symm (hρ : 0 < ρ) (hF2 : ContDiffOn ℂ 2 (uc F) (S ρ))
       (Ψr.comp ((D2 F (0, 0)).comp (ContinuousLinearMap.inl ℂ E E))) b a := by
   have heq := (hasFDerivAt_Φ_zero hρ hF2).unique (hasFDerivAt_Φ_zero' hρ hF2 hcomm)
   conv_lhs => rw [heq]
-  simp only [ContinuousLinearMap.coe_comp', Function.comp_apply, Ψr_apply, Ψl_apply,
+  simp only [ContinuousLinearMap.coe_comp, Function.comp_apply, Ψr_apply, Ψl_apply,
     ContinuousLinearMap.inl_apply, ContinuousLinearMap.inr_apply]
   exact D2_symm hF2 (mem_S (zero_mem_ball hρ) (zero_mem_ball hρ)) _ _
 
@@ -316,7 +314,7 @@ theorem ω'_zero_symm (hρ : 0 < ρ) (hF2 : ContDiffOn ℂ 2 (uc F) (S ρ))
     (hasFDerivAt_ω_zero hρ hF2 hzero_left)
   rw [heq]
   have hs := DΦ_zero_symm hρ hF2 hcomm a b
-  simp only [ContinuousLinearMap.coe_comp', Function.comp_apply, ContinuousLinearMap.neg_apply,
+  simp only [ContinuousLinearMap.coe_comp, Function.comp_apply, neg_apply,
     ContinuousLinearMap.mulLeftRight_apply, one_mul, mul_one] at hs ⊢
   rw [hs]
 
@@ -361,7 +359,7 @@ theorem key_identity (hρ : 0 < ρ) (hF2 : ContDiffOn ℂ 2 (uc F) (S ρ))
     (hasFDerivAt_ω hF2 hr₀ hunit (zero_mem_ball hr₀p)).congr_of_eventuallyEq hev
   have heq := hG.unique hG'
   have key := congrArg (fun T : E →L[ℂ] (E →L[ℂ] E) => T a b) heq
-  simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.coe_comp', Function.comp_apply,
+  simp only [add_apply, ContinuousLinearMap.coe_comp, Function.comp_apply,
     ContinuousLinearMap.compL_apply, ContinuousLinearMap.flip_apply, Ψr_apply,
     ContinuousLinearMap.inr_apply, hzero_right x hxρ] at key
 
@@ -563,9 +561,9 @@ theorem lineInt'_eq_of_symm {w : E → (E →L[ℂ] E)} {w' : E → (E →L[ℂ]
     lineInt' w w' x t = (t : ℂ) • (w' ((t : ℂ) • x) x) + (1 : ℂ) • w ((t : ℂ) • x) := by
   ext a
   have hs := hsymm _ (seg_mem hx ht) a x
-  simp only [lineInt', ContinuousLinearMap.add_apply, ContinuousLinearMap.coe_comp', Function.comp_apply,
-    ContinuousLinearMap.id_apply, ContinuousLinearMap.flip_apply, ContinuousLinearMap.smul_apply,
-    ContinuousLinearMap.coe_smul', Pi.smul_apply, one_smul, map_smul]
+  simp only [lineInt', add_apply, ContinuousLinearMap.coe_comp, Function.comp_apply,
+    ContinuousLinearMap.id_apply, ContinuousLinearMap.flip_apply, smul_apply,
+    FunLike.coe_smul, Pi.smul_apply, one_smul, map_smul]
   rw [hs, add_comm]
 
 theorem hasFDerivAt_lineInt {w : E → (E →L[ℂ] E)} {w' : E → (E →L[ℂ] (E →L[ℂ] E))}

@@ -1,17 +1,5 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoAffineOpenCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Deformations.SquareZeroDeformation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Deformations.SquareZeroRelativeTangent
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Deformations.SmallExtensionPairRing
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Deformations.TangentCoordinatesOfPair
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Deformations.SmallExtensionTangentCoordinates
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Deformations.TangentCoordinatesInChart
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Algebra.PointDerivations
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmallExtension.TangentCoordinatesPointDerivations
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmallExtension.LiftWithGivenTangent
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.OrderedAffineCover
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Hom
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.NilpotentThickenings.PullbackSpecQuotient
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
@@ -54,7 +42,7 @@ theorem solution
       IsTangentCoordsOfPairAt I V ι C u v xk Lk ak Ue
         (fun a => (δ : Γ(Ak, Ue) →ₗ[ResidueField T'] (Module.Dual (ResidueField T') V →ₗ[ResidueField T'] (ResidueField T' ⊗[T'] C))) a) := by
   classical
-  letI := algebraOfHom xk Ue
+  let := algebraOfHom xk Ue
 
   obtain ⟨-, -, hsurj⟩ :=
     AlgebraicGeometry.SmallExtension.mem_pointDerivations_tangentCoords_and_injective_and_surjective V C xk
@@ -468,7 +456,7 @@ theorem isoSpec_hom_algebraMap {T' : Type u} [CommRing T'] {P : Scheme.{u}} (p :
     {D : P.Opens} (hD : IsAffineOpen D) :
     letI := algebraOfHom p D
     hD.isoSpec.hom ≫ Spec.map (CommRingCat.ofHom (algebraMap T' Γ(P, D))) = D.ι ≫ p := by
-  letI := algebraOfHom p D
+  let := algebraOfHom p D
   have hφ : CommRingCat.ofHom (algebraMap T' Γ(P, D)) =
       (Scheme.ΓSpecIso (.of T')).inv ≫ p.appLE ⊤ D le_top := rfl
   rw [hφ, Spec.map_comp, ← Scheme.isoSpec_Spec_inv, ← IsAffineOpen.fromSpec_top,
@@ -615,7 +603,7 @@ theorem solution
       rw [← hy]; exact y.2
     · have hι : (𝒲.inter t).ι ≫ 𝒱.glueMorphisms m' hcompat = m' t := Scheme.Cover.ι_glueMorphisms 𝒱 m' hcompat t
       rw [← morphismRestrict_ι_assoc, hι]
-      letI := algebraOfHom p (𝒲.inter t)
+      let := algebraOfHom p (𝒲.inter t)
       obtain ⟨-, ε, hε⟩ := AlgebraicGeometry.IsPullback.exists_iso_Spec_quotient_comp_morphismRestrict_eq
         π hπ hker p p₀ G hG (𝒲.inter t) (hW t)
       rw [← cancel_epi ε.hom]
@@ -673,7 +661,7 @@ theorem fromSpec_comp_eq {T' : Type u} [CommRing T'] {P : Scheme.{u}} (p : P ⟶
     {U : P.Opens} (hU : IsAffineOpen U) :
     letI := algebraOfHom p U
     hU.isoSpec.inv ≫ U.ι ≫ p = Spec.map (CommRingCat.ofHom (algebraMap T' Γ(P, U))) := by
-  letI := algebraOfHom p U
+  let := algebraOfHom p U
   show hU.isoSpec.inv ≫ U.ι ≫ p = Spec.map ((Scheme.ΓSpecIso (.of T')).inv ≫ p.appLE ⊤ U le_top)
   rw [Spec.map_comp, IsAffineOpen.isoSpec_inv_ι_assoc,
     ← IsAffineOpen.SpecMap_appLE_fromSpec p (isAffineOpen_top _) hU (le_top : U ≤ p ⁻¹ᵁ ⊤),
@@ -772,8 +760,8 @@ theorem sigma_restrict {T' : Type u} [CommRing T'] [IsLocalRing T'] {P Pk : Sche
     σ s (Algebra.TensorProduct.map (AlgHom.id (ResidueField T') (ResidueField T'))
         (restrictAlgHom p (𝒲.inter_le_inter_face s j)) x) =
       (Pk.presheaf.map (homOfLE ((𝒲.comap bk).inter_le_inter_face s j)).op).hom (σ (𝒲.face s j) x) := by
-  letI := algebraOfHom p (𝒲.inter (𝒲.face s j)); letI := algebraOfHom p (𝒲.inter s)
-  letI := algebraOfHom q ((𝒲.comap bk).inter s); letI := algebraOfHom q ((𝒲.comap bk).inter ((𝒲.comap bk).face s j))
+  let := algebraOfHom p (𝒲.inter (𝒲.face s j)); let := algebraOfHom p (𝒲.inter s)
+  let := algebraOfHom q ((𝒲.comap bk).inter s); let := algebraOfHom q ((𝒲.comap bk).inter ((𝒲.comap bk).face s j))
   let r : Γ(Pk, (𝒲.comap bk).inter (𝒲.face s j)) →+* Γ(Pk, (𝒲.comap bk).inter s) :=
     (Pk.presheaf.map (homOfLE ((𝒲.comap bk).inter_le_inter_face s j)).op).hom
   show σ s (Algebra.TensorProduct.map (AlgHom.id (ResidueField T') (ResidueField T'))
@@ -1007,7 +995,7 @@ theorem solution
         (L₀.mul (pullback.fst f₀ f₀ ≫ f₀) ⟨pullback.fst f₀ f₀, rfl⟩ ⟨pullback.snd f₀ f₀, pullback.condition.symm⟩).1 ≫ g := by
   classical
   subst hp₁k
-  haveI := hs
+  have := hs
   have instFlat : Flat (pullback.fst f f ≫ f) := inferInstance
   have hW : ∀ {n : ℕ} (s : 𝒲.Idx n), IsAffineOpen (𝒲.inter s) := fun s =>
     Scheme.OrderedAffineCover.isAffineOpen_inter (pullback.fst f f ≫ f) 𝒲 s
@@ -1036,7 +1024,7 @@ theorem solution
       letI := algebraOfHom (p₁ ≫ fk) ((𝒲.comap bk).inter s)
       σ s (algebraMap (ResidueField T') ((ResidueField T') ⊗[T'] Γ((pullback f f), 𝒲.inter s)) a) = algebraMap (ResidueField T') Γ(Pk, (𝒲.comap bk).inter s) a := by
     intro n s a
-    letI := algebraOfHom (pullback.fst f f ≫ f) (𝒲.inter s)
+    let := algebraOfHom (pullback.fst f f ≫ f) (𝒲.inter s)
     rw [Algebra.TensorProduct.algebraMap_apply, Algebra.algebraMap_self, RingHom.id_apply]
     exact hσ₂ s a
   let ψ : ∀ t : 𝒲.Idx 0, letI := algebraOfHom (pullback.fst f f ≫ f) (𝒲.inter t)
@@ -1075,8 +1063,8 @@ theorem solution
         IsTangentCoordsOfPairAt (RingHom.ker π) V ι Γ((pullback f f), 𝒲.inter t) ((hW t).isoSpec.inv ≫ (pullback f f).homOfLE (𝒲.inter_le t 0) ≫ m (t.1 0)) v fk Lk (i₀ ≫ g) Ue
           (fun a => (D t : Γ(Ak, Ue) →ₗ[(ResidueField T')] (Module.Dual (ResidueField T') V →ₗ[(ResidueField T')] ((ResidueField T') ⊗[T'] Γ((pullback f f), 𝒲.inter t)))) a) := by
     intro t
-    letI := algebraOfHom fk Ue; letI := algebraOfHom (pullback.fst f f ≫ f) (𝒲.inter t)
-    haveI : Module.Flat T' Γ((pullback f f), 𝒲.inter t) := K2Beta.flat_sections (pullback.fst f f ≫ f) (hW t)
+    let := algebraOfHom fk Ue; let := algebraOfHom (pullback.fst f f ≫ f) (𝒲.inter t)
+    have : Module.Flat T' Γ((pullback f f), 𝒲.inter t) := K2Beta.flat_sections (pullback.fst f f ≫ f) (hW t)
     exact AlgebraicGeometry.SmallExtension.exists_isTangentCoordsOfPairAt_of_pointDerivations (RingHom.ker π) hI hsmall V ι hι hιI
       Γ((pullback f f), 𝒲.inter t) f _ (hu t (t.1 0) (𝒲.inter_le t 0)) fk Lk (i₀ ≫ g) hak Ue hUe e₁ he₁ (D t)
   choose v hvf hvm hvc using EXP
@@ -1086,13 +1074,13 @@ theorem solution
       Spec.map (CommRingCat.ofHom (restrictAlgHom (pullback.fst f f ≫ f) (𝒲.inter_le_inter_face s 1)).toRingHom) ≫ v (𝒲.face s 1) =
         Spec.map (CommRingCat.ofHom (restrictAlgHom (pullback.fst f f ≫ f) (𝒲.inter_le_inter_face s 0)).toRingHom) ≫ v (𝒲.face s 0) := by
     intro s
-    letI iS := algebraOfHom (pullback.fst f f ≫ f) (𝒲.inter s)
-    letI i0 := algebraOfHom (pullback.fst f f ≫ f) (𝒲.inter (𝒲.face s 0)); letI i1 := algebraOfHom (pullback.fst f f ≫ f) (𝒲.inter (𝒲.face s 1))
-    letI := algebraOfHom fk Ue
-    letI := algebraOfHom (p₁ ≫ fk) ((𝒲.comap bk).inter s)
-    letI := algebraOfHom (p₁ ≫ fk) ((𝒲.comap bk).inter (𝒲.face s 0))
-    letI := algebraOfHom (p₁ ≫ fk) ((𝒲.comap bk).inter (𝒲.face s 1))
-    haveI : Module.Flat T' Γ((pullback f f), 𝒲.inter s) := K2Beta.flat_sections (pullback.fst f f ≫ f) (hW s)
+    let iS := algebraOfHom (pullback.fst f f ≫ f) (𝒲.inter s)
+    let i0 := algebraOfHom (pullback.fst f f ≫ f) (𝒲.inter (𝒲.face s 0)); let i1 := algebraOfHom (pullback.fst f f ≫ f) (𝒲.inter (𝒲.face s 1))
+    let := algebraOfHom fk Ue
+    let := algebraOfHom (p₁ ≫ fk) ((𝒲.comap bk).inter s)
+    let := algebraOfHom (p₁ ≫ fk) ((𝒲.comap bk).inter (𝒲.face s 0))
+    let := algebraOfHom (p₁ ≫ fk) ((𝒲.comap bk).inter (𝒲.face s 1))
+    have : Module.Flat T' Γ((pullback f f), 𝒲.inter s) := K2Beta.flat_sections (pullback.fst f f ≫ f) (hW s)
     obtain ⟨cs, hcs, hcsσ⟩ := hc s
     exact K2Beta.edge_agree (RingHom.ker π) hI hsmall V ι hι hιI Γ((pullback f f), 𝒲.inter (𝒲.face s 0)) Γ((pullback f f), 𝒲.inter (𝒲.face s 1)) Γ((pullback f f), 𝒲.inter s)
       (restrictAlgHom (pullback.fst f f ≫ f) (𝒲.inter_le_inter_face s 0)) (restrictAlgHom (pullback.fst f f ≫ f) (𝒲.inter_le_inter_face s 1))

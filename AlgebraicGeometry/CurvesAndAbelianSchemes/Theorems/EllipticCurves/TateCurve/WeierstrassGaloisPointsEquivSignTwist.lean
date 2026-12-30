@@ -1,8 +1,3 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.TateCurve.TateParameter
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.FreyCurve.TorsionGaloisIrreducibility
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.WeierstrassCurve.VariableChangePointEquiv
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.TateUniformization.WeierstrassPointsSignTwist
 
 open scoped NNReal

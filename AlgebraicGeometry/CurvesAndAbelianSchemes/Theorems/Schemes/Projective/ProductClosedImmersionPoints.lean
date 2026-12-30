@@ -1,8 +1,5 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Basic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.BaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Projective.SegreEmbedding
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_exists_isClosedImmersion_proj_forall_bijective_pullback_points
 
@@ -42,7 +39,7 @@ theorem solution
     have big : IsPullback (pullback.fst p sB) (jW ≫ ProjSpace.π B N') (ιH ≫ ProjSpace.π ℤ N') sB := by
       rw [hj₂, hιHp]; exact IsPullback.of_hasPullback p sB
     have top : IsPullback (pullback.fst p sB) jW ιH (ProjSpace.map ℤ B N') := IsPullback.of_bot big hj₁.symm hsq
-    haveI : IsClosedImmersion ιH := hιH
+    have : IsClosedImmersion ιH := hιH
     have hcl : IsClosedImmersion jW := MorphismProperty.of_isPullback (P := @IsClosedImmersion) top hιH
     refine ⟨pullback p sB, pullback.snd p sB, N', jW, hcl, hj₂, pullback.fst p sB, fun i => i.elim0, fun i => i.elim0, ?_⟩
     intro R _ _

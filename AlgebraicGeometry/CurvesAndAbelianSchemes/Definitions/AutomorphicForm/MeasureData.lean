@@ -68,7 +68,7 @@ theorem isProbabilityMeasure_productionPinsOf_ν (F : Type) [Field F] [NumberFie
     (hB0 : adelicAddHaar (𝓞 F) F B ≠ 0) (hBtop : adelicAddHaar (𝓞 F) F B ≠ ⊤) :
     @IsProbabilityMeasure _ (productionPinsOf F D U gen B).nS
       (productionPinsOf F D U gen B).ν := by
-  letI := adeleBorel (𝓞 F) F
+  let := adeleBorel (𝓞 F) F
   exact ProbabilityTheory.cond_isProbabilityMeasure_of_finite hB0 hBtop
 
 end AutomorphicForm

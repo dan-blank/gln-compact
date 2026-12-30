@@ -1,6 +1,4 @@
-import Mathlib
 import ForMathlib.Compatibility.Declarations
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.HenselianRings.OfFiniteExtension
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.HenselianSectionLift
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.RationalPoints.SeparablePointOfSmooth
@@ -45,11 +43,11 @@ theorem solution
     ((Polynomial.mem_lifts g).2 (Polynomial.map_surjective _ IsLocalRing.residue_surjective g)) hgm
 
   have hFdeg0 : F.degree ≠ 0 := by rw [hTwoTorsionFieldDegreeLe]; exact ne_of_gt hgdeg
-  haveI : Nontrivial (AdjoinRoot F) := AdjoinRoot.nontrivial F hFdeg0
-  haveI : Module.Finite R (AdjoinRoot F) := Module.Finite.of_basis (AdjoinRoot.powerBasis' hFm).basis
-  haveI : Module.Free R (AdjoinRoot F) := Module.Free.of_basis (AdjoinRoot.powerBasis' hFm).basis
-  haveI : Module.FaithfullyFlat R (AdjoinRoot F) := inferInstance
-  haveI hfact : Fact (Irreducible (F.map (IsLocalRing.residue R))) := ⟨by rw [hFg]; exact hgi⟩
+  have : Nontrivial (AdjoinRoot F) := AdjoinRoot.nontrivial F hFdeg0
+  have : Module.Finite R (AdjoinRoot F) := Module.Finite.of_basis (AdjoinRoot.powerBasis' hFm).basis
+  have : Module.Free R (AdjoinRoot F) := Module.Free.of_basis (AdjoinRoot.powerBasis' hFm).basis
+  have : Module.FaithfullyFlat R (AdjoinRoot F) := inferInstance
+  have hfact : Fact (Irreducible (F.map (IsLocalRing.residue R))) := ⟨by rw [hFg]; exact hgi⟩
 
   set 𝔪' : Ideal (AdjoinRoot F) := Ideal.map (algebraMap R (AdjoinRoot F)) (IsLocalRing.maximalIdeal R) with h𝔪'
   have h𝔪'of : 𝔪' = Ideal.map (AdjoinRoot.of F) (IsLocalRing.maximalIdeal R) := by
@@ -68,17 +66,17 @@ theorem solution
     MulEquiv.isField (Field.toIsField (AdjoinRoot (F.map (IsLocalRing.residue R)))) θ₀.toMulEquiv
   have hmax : 𝔪'.IsMaximal := Ideal.Quotient.maximal_of_isField _ hfield
 
-  haveI : Algebra.IsIntegral R (AdjoinRoot F) := Algebra.IsIntegral.of_finite R _
-  haveI hloc : IsLocalRing (AdjoinRoot F) := by
+  have : Algebra.IsIntegral R (AdjoinRoot F) := Algebra.IsIntegral.of_finite R _
+  have hloc : IsLocalRing (AdjoinRoot F) := by
     refine IsLocalRing.of_unique_max_ideal ⟨𝔪', hmax, fun M hM => ?_⟩
-    haveI := hM
+    have := hM
     have hc : (M.comap (algebraMap R (AdjoinRoot F))) = IsLocalRing.maximalIdeal R :=
       IsLocalRing.eq_maximalIdeal (CompatibilityTheory.Ideal.isMaximal_comap_of_isIntegral_of_isMaximal M)
     have hle : 𝔪' ≤ M := by
       rw [h𝔪', ← hc]; exact Ideal.map_comap_le
     exact (hmax.eq_of_le hM.ne_top hle).symm
   have hmR' : IsLocalRing.maximalIdeal (AdjoinRoot F) = 𝔪' := (IsLocalRing.eq_maximalIdeal hmax).symm
-  haveI hlh : IsLocalHom (algebraMap R (AdjoinRoot F)) :=
+  have hlh : IsLocalHom (algebraMap R (AdjoinRoot F)) :=
     ((IsLocalRing.local_hom_TFAE (algebraMap R (AdjoinRoot F))).out 1 3).mpr (by rw [← h𝔪', hmR'])
 
   have hunit : ∀ p : R[X], AdjoinRoot.mk (F.map (IsLocalRing.residue R)) (p.map (IsLocalRing.residue R)) ≠ 0 →
@@ -105,9 +103,9 @@ theorem solution
     exact zero_ne_one h1
 
   have hFi : Irreducible F := hFm.irreducible_of_irreducible_map (IsLocalRing.residue R) F (by rw [hFg]; exact hgi)
-  haveI hdom : IsDomain (AdjoinRoot F) := AdjoinRoot.isDomain_of_prime hFi.prime
+  have hdom : IsDomain (AdjoinRoot F) := AdjoinRoot.isDomain_of_prime hFi.prime
 
-  haveI : IsNoetherianRing (AdjoinRoot F) := Algebra.FiniteType.isNoetherianRing R (AdjoinRoot F)
+  have : IsNoetherianRing (AdjoinRoot F) := Algebra.FiniteType.isNoetherianRing R (AdjoinRoot F)
   obtain ⟨ϖ, hϖ⟩ := (inferInstance : (IsLocalRing.maximalIdeal R).IsPrincipal)
   have hϖ0 : ϖ ≠ 0 := by
     rintro rfl
@@ -123,7 +121,7 @@ theorem solution
     intro h
     exact hϖ0 (AdjoinRoot.of.injective_of_degree_ne_zero hFdeg0 (by rw [h, map_zero]))
   have hpr : (IsLocalRing.maximalIdeal (AdjoinRoot F)).IsPrincipal := ⟨⟨algebraMap R (AdjoinRoot F) ϖ, hgen⟩⟩
-  haveI hdvr : IsDiscreteValuationRing (AdjoinRoot F) :=
+  have hdvr : IsDiscreteValuationRing (AdjoinRoot F) :=
     ((IsDiscreteValuationRing.TFAE (AdjoinRoot F) hnf).out 1 5).mpr hpr
 
   obtain ⟨u, hu⟩ := hderiv.exists_right_inv
@@ -141,8 +139,8 @@ theorem solution
   let e₂ : AdjoinRoot F ≃ₐ[AdjoinRoot F] Localization.Away (AdjoinRoot.mk P.f P.g) :=
     IsLocalization.atUnits (AdjoinRoot F) (Submonoid.powers (AdjoinRoot.mk P.f P.g)) hP1
   let e : P.Ring ≃ₐ[R] AdjoinRoot F := e₁.trans (e₂.restrictScalars R).symm
-  haveI : Algebra.IsStandardEtale R (AdjoinRoot F) := Algebra.IsStandardEtale.of_equiv e
-  haveI het : Algebra.Etale R (AdjoinRoot F) := inferInstance
+  have : Algebra.IsStandardEtale R (AdjoinRoot F) := Algebra.IsStandardEtale.of_equiv e
+  have het : Algebra.Etale R (AdjoinRoot F) := inferInstance
 
   have hθ : ∀ x : IsLocalRing.ResidueField R,
       ((Ideal.quotEquivOfEq hmR').trans θ₀) (algebraMap (IsLocalRing.ResidueField R) (IsLocalRing.ResidueField (AdjoinRoot F)) x) =
@@ -209,7 +207,7 @@ theorem solution
         Spec.map (CommRingCat.ofHom φ.toRingEquiv.toRingHom) ≫ x₀ := by
   obtain ⟨R', i1, i2, i3, i4, i5, i6, i7, i8, hmap, ⟨φ⟩⟩ :=
     IsDiscreteValuationRing.exists_finite_etale_discreteValuationRing_residueField_equiv R k'
-  haveI i9 : HenselianLocalRing R' := HenselianLocalRing.of_moduleFinite_of_isLocalRing (R := R) (S := R')
+  have i9 : HenselianLocalRing R' := HenselianLocalRing.of_moduleFinite_of_isLocalRing (R := R) (S := R')
 
   have hring : (algebraMap R' (IsLocalRing.ResidueField R')).comp (algebraMap R R') =
       φ.toRingEquiv.toRingHom.comp ((algebraMap (IsLocalRing.ResidueField R) k').comp (IsLocalRing.residue R)) := by
@@ -293,7 +291,7 @@ theorem solution
   let ρ : Spec (CommRingCat.of k) ⟶ Spec (CommRingCat.of R) := Spec.map (CommRingCat.ofHom (IsLocalRing.residue R))
   let j : pullback f ρ ⟶ X := pullback.fst f ρ
   let fk : pullback f ρ ⟶ Spec (CommRingCat.of k) := pullback.snd f ρ
-  haveI : Smooth fk := inferInstance
+  have : Smooth fk := inferInstance
 
   have hρ : ρ.base (IsLocalRing.closedPoint k) = IsLocalRing.closedPoint R := by
     show PrimeSpectrum.comap (IsLocalRing.residue R) _ = _
@@ -303,8 +301,8 @@ theorem solution
 
   let O : (pullback f ρ).Opens := j ⁻¹ᵁ V
   have hzO : z ∈ O := show j.base z ∈ V by rw [hz]; exact hxV
-  haveI : Nonempty (O : Scheme.{u}) := ⟨⟨z, hzO⟩⟩
-  haveI : Smooth (O.ι ≫ fk) := inferInstance
+  have : Nonempty (O : Scheme.{u}) := ⟨⟨z, hzO⟩⟩
+  have : Smooth (O.ι ≫ fk) := inferInstance
 
   obtain ⟨k', instF, instA, instFin, instSep, P, hP⟩ :=
     AlgebraicGeometry.exists_isSeparable_specMap_comp_eq_of_smooth_of_nonempty k (O.ι ≫ fk)

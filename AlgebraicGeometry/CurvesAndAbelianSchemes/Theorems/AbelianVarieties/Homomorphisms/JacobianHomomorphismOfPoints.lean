@@ -1,8 +1,6 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CerednikDrinfeld.FakeEllipticModuli
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.RationalPoints.MorphismExtAlgebraicallyClosed
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IntegralReduced.ReducedOfSmoothOverField
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_GoodReductionJacobian_AbelianSchemePropertyBundle_mapPt_mul_eq_mul_mapPt_of_forall_point
 
@@ -22,16 +20,16 @@ theorem solution
     {S : Scheme.{0}} (s : S ⟶ Spec (CommRingCat.of k)) (P Q : SchemeHomOver s f) :
     mapPt u hu (L.mul s P Q) = L'.mul s (mapPt u hu P) (mapPt u hu Q) := by
   classical
-  haveI : Smooth f := hA.smooth
-  haveI : IsProper f' := hA'.proper
+  have : Smooth f := hA.smooth
+  have : IsProper f' := hA'.proper
 
   let t : Limits.pullback f f ⟶ Spec (CommRingCat.of k) := Limits.pullback.fst f f ≫ f
   let P₀ : SchemeHomOver t f := ⟨Limits.pullback.fst f f, rfl⟩
   let Q₀ : SchemeHomOver t f := ⟨Limits.pullback.snd f f, Limits.pullback.condition.symm⟩
   let μ : Limits.pullback f f ⟶ A := (L.mul t P₀ Q₀).1
   let μ' : Limits.pullback f f ⟶ A' := (L'.mul t (mapPt u hu P₀) (mapPt u hu Q₀)).1
-  haveI : Smooth t := inferInstance
-  haveI : IsReduced (Limits.pullback f f) := AlgebraicGeometry.isReduced_of_smooth_over_field (g := t) inferInstance
+  have : Smooth t := inferInstance
+  have : IsReduced (Limits.pullback f f) := AlgebraicGeometry.isReduced_of_smooth_over_field (g := t) inferInstance
 
   have hcomp : ∀ {T T' : Scheme.{0}} (τ : T ⟶ Spec (CommRingCat.of k)) (τ' : T' ⟶ Spec (CommRingCat.of k))
       (ψ : T' ⟶ T) (hψ : ψ ≫ τ = τ') (X : SchemeHomOver τ f),

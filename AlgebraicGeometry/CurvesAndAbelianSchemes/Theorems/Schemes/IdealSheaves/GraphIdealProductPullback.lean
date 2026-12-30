@@ -2,7 +2,6 @@ import Mathlib.AlgebraicGeometry.Morphisms.Separated
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CartierDivisors.SumOfPoints
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RelativeCartierDivisors.PointDivisorPullback
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IdealSheaves.ComapProduct
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_prodKerGraph_comap_mapOnProdOver
 

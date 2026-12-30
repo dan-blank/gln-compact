@@ -87,7 +87,7 @@ variable [Module.Free ℤ R] [Module.Finite ℤ R]
 
 instance finite_residueField_adicCompletionIntegers :
     Finite (IsLocalRing.ResidueField (v.adicCompletionIntegers K)) := by
-  haveI : Finite (R ⧸ v.asIdeal) := Ideal.finiteQuotientOfFreeOfNeBot v.asIdeal v.ne_bot
+  have : Finite (R ⧸ v.asIdeal) := Ideal.finiteQuotientOfFreeOfNeBot v.asIdeal v.ne_bot
   let f : R ⧸ v.asIdeal → IsLocalRing.ResidueField (v.adicCompletionIntegers K) :=
     Ideal.Quotient.lift v.asIdeal
       ((IsLocalRing.residue (v.adicCompletionIntegers K)).comp
@@ -100,9 +100,9 @@ instance finite_residueField_adicCompletionIntegers :
 open scoped Valued in
 
 instance properSpace_adicCompletion : ProperSpace (v.adicCompletion K) := by
-  haveI : IsDiscreteValuationRing 𝒪[v.adicCompletion K] :=
+  have : IsDiscreteValuationRing 𝒪[v.adicCompletion K] :=
     inferInstanceAs (IsDiscreteValuationRing (v.adicCompletionIntegers K))
-  haveI : Finite 𝓀[v.adicCompletion K] :=
+  have : Finite 𝓀[v.adicCompletion K] :=
     inferInstanceAs (Finite (IsLocalRing.ResidueField (v.adicCompletionIntegers K)))
   exact Valued.integer.properSpace_iff_completeSpace_and_isDiscreteValuationRing_integer_and_finite_residueField.mpr
     ⟨inferInstance, inferInstance, inferInstance⟩
@@ -151,8 +151,8 @@ def adelicAddHaar [NumberField K] : @Measure (AdeleRing R K) (adeleBorel R K) :=
 
 theorem isAddHaarMeasure_adelicAddHaar [NumberField K] :
     @Measure.IsAddHaarMeasure (AdeleRing R K) _ _ (adeleBorel R K) (adelicAddHaar R K) := by
-  letI := adeleBorel R K
-  haveI := borelSpace_adeleBorel R K
+  let := adeleBorel R K
+  have := borelSpace_adeleBorel R K
   exact Measure.isAddHaarMeasure_addHaarMeasure _
 
 end Adele
@@ -195,8 +195,8 @@ def adelicGLHaar : @Measure (Matrix.GeneralLinearGroup n (AdeleRing R K)) (glBor
 theorem isHaarMeasure_adelicGLHaar :
     @Measure.IsHaarMeasure (Matrix.GeneralLinearGroup n (AdeleRing R K)) _ _ (glBorel n R K)
       (adelicGLHaar n R K) := by
-  letI := glBorel n R K
-  haveI := borelSpace_glBorel n R K
+  let := glBorel n R K
+  have := borelSpace_glBorel n R K
   exact Measure.isHaarMeasure_haarMeasure _
 
 end GeneralLinear

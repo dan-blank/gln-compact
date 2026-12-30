@@ -1,7 +1,5 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.RegularRings.EtaleExtension
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CommutativeAlgebra.PolynomialRegularAscent
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_Smooth_isRegularLocalRing_stalk_of_isDiscreteValuationRing
 
@@ -23,8 +21,8 @@ theorem isRegularRing_mvPolynomial_fin (R : Type u) [CommRing R] [IsRegularRing 
   | zero =>
     exact IsRegularRing.of_ringEquiv (MvPolynomial.isEmptyAlgEquiv R (Fin 0)).symm.toRingEquiv
   | succ n ih =>
-    haveI := ih
-    haveI : IsRegularRing (Polynomial (MvPolynomial (Fin n) R)) :=
+    have := ih
+    have : IsRegularRing (Polynomial (MvPolynomial (Fin n) R)) :=
       isRegularRing_polynomial_of_isRegularRing (MvPolynomial (Fin n) R)
     exact IsRegularRing.of_ringEquiv (MvPolynomial.finSuccEquiv R n).symm.toRingEquiv
 
@@ -38,32 +36,32 @@ theorem isRegularLocalRing_of_isLocalization_atPrime
 
   obtain ⟨f, hf, hstd⟩ := Algebra.IsSmoothAt.exists_notMem_isStandardSmooth R p
   set Sf := Localization.Away f with hSf
-  haveI : Algebra.IsStandardSmooth R Sf := hstd
+  have : Algebra.IsStandardSmooth R Sf := hstd
 
   obtain ⟨ι, σ, hσ, hι, ⟨Pr⟩⟩ := (inferInstance : Algebra.IsStandardSmooth R Sf).out
-  haveI : Algebra.IsStandardSmoothOfRelativeDimension Pr.dimension R Sf := ⟨ι, σ, hσ, hι, Pr, rfl⟩
+  have : Algebra.IsStandardSmoothOfRelativeDimension Pr.dimension R Sf := ⟨ι, σ, hσ, hι, Pr, rfl⟩
   obtain ⟨g, hg⟩ :=
     Algebra.IsStandardSmoothOfRelativeDimension.exists_etale_mvPolynomial Pr.dimension R Sf
-  letI : Algebra (MvPolynomial (Fin Pr.dimension) R) Sf := g.toRingHom.toAlgebra
-  haveI : Algebra.Etale (MvPolynomial (Fin Pr.dimension) R) Sf := hg
+  let : Algebra (MvPolynomial (Fin Pr.dimension) R) Sf := g.toRingHom.toAlgebra
+  have : Algebra.Etale (MvPolynomial (Fin Pr.dimension) R) Sf := hg
 
   have hdisj : Disjoint (Submonoid.powers f : Set S) (p : Set S) :=
     (Ideal.disjoint_powers_iff_notMem_of_isPrime f).mpr hf
   set q : Ideal Sf := p.map (algebraMap S Sf) with hq
-  haveI hqp : q.IsPrime := IsLocalization.isPrime_of_isPrime_disjoint (Submonoid.powers f) Sf p hp hdisj
+  have hqp : q.IsPrime := IsLocalization.isPrime_of_isPrime_disjoint (Submonoid.powers f) Sf p hp hdisj
   have hcomap : q.comap (algebraMap S Sf) = p :=
-    IsLocalization.comap_map_of_isPrime_disjoint (Submonoid.powers f) Sf hp hdisj
+    IsLocalization.under_map_of_isPrime_disjoint (Submonoid.powers f) Sf hp hdisj
 
   have hunit : IsUnit (algebraMap S Sₚ f) := IsLocalization.map_units Sₚ (⟨f, hf⟩ : p.primeCompl)
-  letI : Algebra Sf Sₚ := (IsLocalization.Away.lift f hunit).toAlgebra
-  haveI : IsScalarTower S Sf Sₚ := IsScalarTower.of_algebraMap_eq fun s => by
+  let : Algebra Sf Sₚ := (IsLocalization.Away.lift f hunit).toAlgebra
+  have : IsScalarTower S Sf Sₚ := IsScalarTower.of_algebraMap_eq fun s => by
     simp [RingHom.algebraMap_toAlgebra, IsLocalization.Away.lift_eq]
   have hle : Submonoid.powers f ≤ p.primeCompl := by
     rintro _ ⟨k, rfl⟩
     exact fun h => hf (hp.mem_of_pow_mem k h)
-  haveI hloc : IsLocalization (p.primeCompl.map (algebraMap S Sf)) Sₚ :=
+  have hloc : IsLocalization (p.primeCompl.map (algebraMap S Sf)) Sₚ :=
     IsLocalization.isLocalization_of_submonoid_le Sf Sₚ (Submonoid.powers f) p.primeCompl hle
-  haveI : IsLocalization.AtPrime Sₚ q := by
+  have : IsLocalization.AtPrime Sₚ q := by
     refine IsLocalization.of_le_of_exists_dvd (p.primeCompl.map (algebraMap S Sf)) q.primeCompl ?_ ?_
     · rintro _ ⟨s, hs, rfl⟩
       change algebraMap S Sf s ∉ q
@@ -84,13 +82,13 @@ theorem isRegularLocalRing_of_isLocalization_atPrime
         · exact absurd (show (m : S) ∈ p by rw [← hcomap]; exact h) hm
       exact ⟨algebraMap S Sf s, ⟨s, hs, rfl⟩, algebraMap S Sf m, (IsLocalization.mk'_spec Sf s m).symm⟩
 
-  haveI : IsRegularRing (MvPolynomial (Fin Pr.dimension) R) :=
+  have : IsRegularRing (MvPolynomial (Fin Pr.dimension) R) :=
     isRegularRing_mvPolynomial_fin R Pr.dimension
   have hreg : IsRegularLocalRing (Localization.AtPrime q) :=
     isRegularLocalRing_localization_atPrime_of_etale_of_comap
       (MvPolynomial (Fin Pr.dimension) R) Sf q
       (IsRegularRing.isRegularLocalRing_localization _)
-  haveI := hreg
+  have := hreg
   exact IsRegularLocalRing.of_ringEquiv
     (IsLocalization.algEquiv q.primeCompl (Localization.AtPrime q) Sₚ).toRingEquiv
 
@@ -111,10 +109,10 @@ theorem solution
     (Scheme.ΓSpecIso (CommRingCat.of R)).symm.commRingCatIsoToRingEquiv
   let ψ : R →+* Γ(T, V) := (t.appLE ⊤ V hle').hom.comp e.toRingHom
   have hψ : ψ.Smooth := RingHom.Smooth.respectsIso.2 _ e hQ
-  letI : Algebra R Γ(T, V) := ψ.toAlgebra
-  haveI : Algebra.Smooth R Γ(T, V) := RingHom.smooth_algebraMap.mp hψ
-  letI : Algebra Γ(T, V) (T.presheaf.stalk x) := (T.presheaf.germ V x hxV).hom.toAlgebra
-  haveI := hV.isLocalization_stalk ⟨x, hxV⟩
+  let : Algebra R Γ(T, V) := ψ.toAlgebra
+  have : Algebra.Smooth R Γ(T, V) := RingHom.smooth_algebraMap.mp hψ
+  let : Algebra Γ(T, V) (T.presheaf.stalk x) := (T.presheaf.germ V x hxV).hom.toAlgebra
+  have := hV.isLocalization_stalk ⟨x, hxV⟩
   exact isRegularLocalRing_of_isLocalization_atPrime R Γ(T, V)
     (hV.primeIdealOf ⟨x, hxV⟩).asIdeal (T.presheaf.stalk x)
 end S_AlgebraicGeometry_Smooth_isRegularLocalRing_stalk_of_isDiscreteValuationRing

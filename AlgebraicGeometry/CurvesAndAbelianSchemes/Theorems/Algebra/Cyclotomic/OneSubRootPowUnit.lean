@@ -50,8 +50,8 @@ theorem one_sub_dvd_of_isPrimitiveRoot {R : Type} [CommRing R] [IsDomain R] {ω 
 
 theorem one_sub_pow_dvd_S0 (m : ℕ) (hm : 0 < m) (j : ℕ) (hj : ¬ m ∣ j) :
     (1 - AdjoinRoot.root (cyclotomic m ℤ) ^ j) ∣ ((m : ℕ) : S0 m) := by
-  haveI := isDomain_S0 m hm
-  haveI : NeZero ((m : ℕ) : S0 m) := ⟨natCast_ne_zero_S0 m hm m hm.ne'⟩
+  have := isDomain_S0 m hm
+  have : NeZero ((m : ℕ) : S0 m) := ⟨natCast_ne_zero_S0 m hm m hm.ne'⟩
   have hζ : IsPrimitiveRoot (AdjoinRoot.root (cyclotomic m ℤ)) m := by
     refine (isRoot_cyclotomic_iff (R := S0 m)).mp ?_
     have := AdjoinRoot.isRoot_root (cyclotomic m ℤ)
@@ -71,7 +71,7 @@ theorem solution
     (𝒪 : Type u) [CommRing 𝒪] (m : ℕ) (hm : IsUnit ((m : ℕ) : 𝒪)) (j : ℕ) (hj : ¬ m ∣ j) :
     IsUnit (1 - AdjoinRoot.root (cyclotomic m 𝒪) ^ j) := by
   rcases subsingleton_or_nontrivial 𝒪 with h𝒪 | h𝒪
-  · haveI : Subsingleton (AdjoinRoot (cyclotomic m 𝒪)) := (algebraMap 𝒪 (AdjoinRoot (cyclotomic m 𝒪))).codomain_trivial
+  · have : Subsingleton (AdjoinRoot (cyclotomic m 𝒪)) := (algebraMap 𝒪 (AdjoinRoot (cyclotomic m 𝒪))).codomain_trivial
     exact isUnit_of_subsingleton _
   have hm0 : 0 < m := by
     rcases Nat.eq_zero_or_pos m with h | h

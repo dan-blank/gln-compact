@@ -1,10 +1,6 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.TwistingSheaf
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.LinearRestriction
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.TwistQuasicoherent
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.TwistTrivialOnChart
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CoherentSheaves.RestrictionIsLocalization
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_ProjSpace_isCoherent_twist_and_flat
 attribute [-simp] AlgebraicGeometry.OModulePresheaf.Hom.mk.injEq AlgebraicGeometry.OModulePresheaf.Hom.id_app AlgebraicGeometry.OModulePresheaf.AffHom.appSections_apply AlgebraicGeometry.OModulePresheaf.AffHom.comp_app AlgebraicGeometry.OModulePresheaf.AffSES.mk.sizeOf_spec AlgebraicGeometry.OModulePresheaf.AffHom.kerMap_coe AlgebraicGeometry.OModulePresheaf.AffHom.id_app AlgebraicGeometry.OModulePresheaf.Hom.mk.sizeOf_spec AlgebraicGeometry.OModulePresheaf.Hom.toAffHom_app AlgebraicGeometry.OModulePresheaf.SES.mk.sizeOf_spec AlgebraicGeometry.OModulePresheaf.AffHom.mk.sizeOf_spec AlgebraicGeometry.OModulePresheaf.Hom.comp_app AlgebraicGeometry.OModulePresheaf.SES.mk.injEq AlgebraicGeometry.OModulePresheaf.AffHom.mk.injEq AlgebraicGeometry.OModulePresheaf.Hom.appSections_apply AlgebraicGeometry.OModulePresheaf.AffSES.mk.injEq
@@ -67,15 +63,15 @@ theorem finite_local {j : Fin (N + 1)} (hf : X.basicOpen f ≤ pullbackChart φ 
 theorem flat_local {j : Fin (N + 1)} (hf : X.basicOpen f ≤ pullbackChart φ j) :
     Module.Flat Γ(X, U.1) ((twist π φ m).obj (X.basicOpen f)) := by
   obtain ⟨e, -, -⟩ := ProjSpace.exists_linearEquiv_twistObj_of_le_pullbackChart π φ m hf
-  haveI : Module.Flat Γ(X, U.1) Γ(X, X.basicOpen f) := IsLocalization.flat _ (Submonoid.powers f)
-  haveI : Module.Flat Γ(X, X.basicOpen f) ((twist π φ m).obj (X.basicOpen f)) :=
+  have : Module.Flat Γ(X, U.1) Γ(X, X.basicOpen f) := IsLocalization.flat _ (Submonoid.powers f)
+  have : Module.Flat Γ(X, X.basicOpen f) ((twist π φ m).obj (X.basicOpen f)) :=
     Module.Flat.of_linearEquiv (e : twistObj π φ m (X.basicOpen f) ≃ₗ[Γ(X, X.basicOpen f)] Γ(X, X.basicOpen f))
   exact Module.Flat.trans Γ(X, U.1) Γ(X, X.basicOpen f) _
 
 end Local
 
 theorem finite [IsSeparated π] [IsAffineHom φ] : Module.Finite Γ(X, U.1) ((twist π φ m).obj U.1) := by
-  haveI := fun g : smallFuns φ U => isLocalizedModule_res π φ m U g.1
+  have := fun g : smallFuns φ U => isLocalizedModule_res π φ m U g.1
   refine Module.Finite.of_localizationSpan' (smallFuns φ U) (span_smallFuns φ U)
     (Mₚ := fun g : smallFuns φ U => (twist π φ m).obj (X.basicOpen g.1))
     (Rₚ := fun g : smallFuns φ U => Γ(X, X.basicOpen g.1))
@@ -84,7 +80,7 @@ theorem finite [IsSeparated π] [IsAffineHom φ] : Module.Finite Γ(X, U.1) ((tw
   exact finite_local π φ m U hj
 
 private theorem _root_.TwistCoherentFlat.flat [IsSeparated π] [IsAffineHom φ] : Module.Flat Γ(X, U.1) ((twist π φ m).obj U.1) := by
-  haveI := fun g : smallFuns φ U => isLocalizedModule_res π φ m U g.1
+  have := fun g : smallFuns φ U => isLocalizedModule_res π φ m U g.1
   refine Module.flat_of_isLocalized_span Γ(X, U.1) ((twist π φ m).obj U.1) (smallFuns φ U) (span_smallFuns φ U)
     (fun g : smallFuns φ U => (twist π φ m).obj (X.basicOpen g.1))
     (fun g => (twist π φ m).resₗ (X.basicOpen_le g.1)) fun g => ?_

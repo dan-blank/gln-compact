@@ -1,19 +1,8 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.Polarisation.KernelOfSymmetrisedPower
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.MumfordBundle.SliceAtIdentityTrivialCommRing
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PolarisationKernel.MemBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.Torsion.JacobianDualNumberTorsionPoint
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.KrullDimension.FibreSmoothBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.AbelianSchemes.JacobianCommutativity
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.AbelianSchemes.JacobianPullback
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.MumfordBundle.LocallyIsomorphicOnBase
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.LocallyIsomorphicOnBase.Equivalence
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.LocallyIsomorphicOnBase.PullbackOfCommSquare
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.TensorMonoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ThetaGroups.GroupLaw
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationType
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_PolarisedAbelianScheme_natCast_add_ne_zero_of_principalRoot_of_rootedSymmetricOfType_of_isAlgClosed
 attribute [-instance] PresheafOfModules.PullbackMonoidal.pullback_monoidal PresheafOfModules.PullbackMonoidal.isIso_δ PresheafOfModules.pushforward_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_η PresheafOfModules.free_monoidal PresheafOfModules.restrictScalars_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_pullback_oplax_tensorator PresheafOfModules.pullback_oplaxMonoidal PresheafOfModules.PullbackMonoidal.instPreservesColimitsOfSizeCompOppositeCommRingCatRingCatForget₂RingHomCarrierCarrierPb PresheafOfModules.pullback_monoidal' AlgebraicGeometry.Scheme.Modules.preservesBinaryProducts_opensMap AlgebraicGeometry.Scheme.Modules.pullback_monoidal AlgebraicGeometry.Scheme.Modules.sheafify_isLocalization' AlgebraicGeometry.Scheme.Modules.preservesTerminal_opensMap AlgebraicGeometry.Scheme.Modules.pullback₀_monoidal AlgebraicGeometry.Scheme.Modules.preservesFiniteProducts_opensMap AlgebraicGeometry.Scheme.Modules.instLiftingPresheafOfModulesSheafifyPresheafWOpensCarrierCarrierCommRingCatGrothendieckTopologyObjFunctorOppositeIsSheafSheafCompPullback₀Pullback TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free
@@ -42,11 +31,11 @@ theorem exists_ringHom_comp_eq {S S' K : Type} [CommRing S] [CommRing S'] [Algeb
     [Algebra.FiniteType S S'] [Field K] [IsAlgClosed K] (φ : S →+* K) :
     ∃ σ : S' →+* K, σ.comp (algebraMap S S') = φ := by
   classical
-  letI : Algebra S K := φ.toAlgebra
-  haveI : Nontrivial (K ⊗[S] S') := inferInstance
+  let : Algebra S K := φ.toAlgebra
+  have : Nontrivial (K ⊗[S] S') := inferInstance
   obtain ⟨𝔪, h𝔪⟩ := Ideal.exists_maximal (K ⊗[S] S')
-  letI : Field ((K ⊗[S] S') ⧸ 𝔪) := Ideal.Quotient.field 𝔪
-  haveI : Module.Finite K ((K ⊗[S] S') ⧸ 𝔪) := finite_of_finite_type_of_isJacobsonRing K _
+  let : Field ((K ⊗[S] S') ⧸ 𝔪) := Ideal.Quotient.field 𝔪
+  have : Module.Finite K ((K ⊗[S] S') ⧸ 𝔪) := finite_of_finite_type_of_isJacobsonRing K _
   have hbij := IsAlgClosed.algebraMap_bijective_of_isIntegral (k := K) (K := (K ⊗[S] S') ⧸ 𝔪)
   let e : K ≃+* ((K ⊗[S] S') ⧸ 𝔪) := RingEquiv.ofBijective (algebraMap K ((K ⊗[S] S') ⧸ 𝔪)) hbij
   refine ⟨(e.symm : ((K ⊗[S] S') ⧸ 𝔪) →+* K).comp ((Ideal.Quotient.mk 𝔪).comp
@@ -92,7 +81,7 @@ theorem epi_spec_away {R : Type} [CommRing R] (s : R) (hs : IsUnit s) :
     have : (algebraMap R (Localization.Away s) : R → _) = e := by
       ext z; exact (e.commutes z).symm
     rw [this]; exact e.bijective
-  haveI : IsIso (CommRingCat.ofHom (algebraMap R (Localization.Away s))) :=
+  have : IsIso (CommRingCat.ofHom (algebraMap R (Localization.Away s))) :=
     (RingEquiv.ofBijective _ hbij).toCommRingCatIso.isIso_hom
   infer_instance
 
@@ -133,7 +122,7 @@ theorem main
   have hX := IsPullback.of_hasPullback u.f (Spec.map (CommRingCat.ofHom φ₀))
   have hA' : AbelianSchemePropertyBundle K (pullback.snd u.f (Spec.map (CommRingCat.ofHom φ₀))) := u.bundle.of_isPullback hX
   have hc' : L'.IsCommutative := hA'.isCommutative L'
-  haveI := u.bundle.smooth
+  have := u.bundle.smooth
   have hdim' := AlgebraicGeometry.topologicalKrullDim_preimage_pullback_snd_eq_of_smooth_of_isConnected φ₀ u.f u.bundle.connectedFibres g u.dim_fibre
 
   obtain ⟨y, hyn, hyred, hyne⟩ := GoodReductionJacobian.AbelianSchemePropertyBundle.exists_nsmul_eq_one_dualNumber_ne_one_of_natCast_eq_zero L' hc' hA' g hdim' hg (a + b) (by exact_mod_cast hzero)
@@ -153,9 +142,9 @@ theorem main
       (Spec.map (CommRingCat.ofHom (algebraMap K (DualNumber K)))) y).1 hmemP
 
   obtain ⟨S', _, _, _, _, x', -, -, hmem⟩ := hu.2.1
-  haveI : Algebra.FiniteType S S' := inferInstance
+  have : Algebra.FiniteType S S' := inferInstance
   obtain ⟨σ, hσ⟩ := exists_ringHom_comp_eq (S := S) (S' := S') (K := K) φ₀
-  letI instKε : Algebra S' (DualNumber K) := ((algebraMap K (DualNumber K)).comp σ).toAlgebra
+  let instKε : Algebra S' (DualNumber K) := ((algebraMap K (DualNumber K)).comp σ).toAlgebra
   have hbase : Spec.map (CommRingCat.ofHom ((algebraMap S' (DualNumber K)).comp (algebraMap S S'))) =
       Spec.map (CommRingCat.ofHom (algebraMap K (DualNumber K))) ≫ Spec.map (CommRingCat.ofHom φ₀) := by
     rw [← Spec.map_comp, ← CommRingCat.ofHom_comp]

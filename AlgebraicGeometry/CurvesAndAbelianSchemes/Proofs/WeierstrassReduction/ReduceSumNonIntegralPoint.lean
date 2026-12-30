@@ -1,11 +1,9 @@
 import Mathlib.AlgebraicGeometry.EllipticCurve.Reduction
 import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
 import Mathlib.RingTheory.DedekindDomain.AdicValuation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.EllipticCurve.PointReduction
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.Reduction.WeierstrassNonintegralPointValuation
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.Reduction.WeierstrassIntegralOrdinate
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.Reduction.WeierstrassIntegralPointReduction
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 namespace FermatProofs.S_WeierstrassCurve_reducePoint_some_add_some_of_not_le_one
 
 set_option autoImplicit false
@@ -49,7 +47,7 @@ theorem valuation_y_le_one {x y : K} (hE : W.toAffine.Equation x y)
 theorem reduceCoord_algebraMap (r : R) :
     reduceCoord R (algebraMap R K r) = residue R r := by
   have hex : ∃ r' : R, algebraMap R K r' = algebraMap R K r := ⟨r, rfl⟩
-  rw [reduceCoord, dif_pos hex]
+  rw [reduceCoord, dite_eq_left hex]
   exact congrArg _ (IsFractionRing.injective R K hex.choose_spec)
 
 theorem reduceCoord_eq_zero_iff_lt {x : K}
@@ -86,7 +84,7 @@ theorem equation_lift {x y : K} (h : W.toAffine.Equation x y) {rx ry : R}
 
 theorem reduced_nonsingular {rx ry : R} (h : (integralModel R W).toAffine.Equation rx ry) :
     (reduction R W).toAffine.Nonsingular (residue R rx) (residue R ry) := by
-  haveI hell : (reduction R W).IsElliptic :=
+  have hell : (reduction R W).IsElliptic :=
     (hasGoodReduction_iff_isElliptic_reduction R).mp ‹W.HasGoodReduction R›
   have heqk : (reduction R W).toAffine.Equation (residue R rx) (residue R ry) :=
     h.map (residue R)

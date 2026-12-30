@@ -1,7 +1,6 @@
 import Mathlib.LinearAlgebra.Charpoly.Basic
 import Mathlib.LinearAlgebra.Trace
 import Mathlib.LinearAlgebra.Determinant
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.Algebra.TraceOfQuadraticRelation
 
 theorem LinearMap.trace_eq_of_sq_sub_smul_add_eq_zero_of_det_eq

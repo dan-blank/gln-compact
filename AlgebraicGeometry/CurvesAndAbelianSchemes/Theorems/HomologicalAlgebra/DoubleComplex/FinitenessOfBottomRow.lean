@@ -1,4 +1,3 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.DoubleComplex
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
@@ -21,8 +20,8 @@ variable {R : Type u} [CommRing R]
 theorem subquot_finite [IsNoetherianRing R]
     {M : Type u} [AddCommGroup M] [Module R M] [Module.Finite R M]
     (s : SubQuot R M) : Module.Finite R s.carrier := by
-  haveI : IsNoetherian R M := isNoetherian_of_isNoetherianRing_of_finite R M
-  haveI : Module.Finite R ↥s.Z := Module.Finite.iff_fg.mpr (IsNoetherian.noetherian _)
+  have : IsNoetherian R M := isNoetherian_of_isNoetherianRing_of_finite R M
+  have : Module.Finite R ↥s.Z := Module.Finite.iff_fg.mpr (IsNoetherian.noetherian _)
   exact Module.Finite.of_surjective (Submodule.mkQ _) (Submodule.Quotient.mk_surjective _)
 
 theorem filt_finite [IsNoetherianRing R]
@@ -35,11 +34,11 @@ theorem filt_finite [IsNoetherianRing R]
   induction i using Fin.induction with
   | zero => rw [hF₀]; exact Module.Finite.iff_fg.mpr Submodule.fg_bot
   | succ j ih =>
-    haveI := ih
-    haveI hS : Module.Finite R ↥((F j.castSucc).comap (F j.succ).subtype) :=
+    have := ih
+    have hS : Module.Finite R ↥((F j.castSucc).comap (F j.succ).subtype) :=
       Module.Finite.equiv
         (Submodule.comapSubtypeEquivOfLe (hFmono (Fin.castSucc_le_succ j))).symm
-    haveI hQ : Module.Finite R (↥(F j.succ) ⧸ (F j.castSucc).comap (F j.succ).subtype) := hFgr j
+    have hQ : Module.Finite R (↥(F j.succ) ⧸ (F j.castSucc).comap (F j.succ).subtype) := hFgr j
     exact Module.Finite.of_submodule_quotient ((F j.castSucc).comap (F j.succ).subtype)
 
 namespace Convergence p2m_export "DoubleComplex.Convergence" "BoundaryFiltration_mono EInfinityPage Hfilt hZ0 Bfilt_gr BoundaryFiltration_top BoundaryFiltration_bot Hfilt_gr Bfilt" end Convergence
@@ -56,29 +55,29 @@ theorem Convergence.finite_E2_q0 [IsNoetherianRing R]
     refine filt_finite (conv.Bfilt p) (conv.BoundaryFiltration_bot p)
       (conv.BoundaryFiltration_mono p) (fun i => ?_)
     obtain ⟨p', q', hq', s, ⟨e⟩⟩ := conv.Bfilt_gr p i
-    haveI := hE₂ p' q' hq'
-    haveI := subquot_finite s
+    have := hE₂ p' q' hq'
+    have := subquot_finite s
     exact Module.Finite.equiv e.symm
 
-  haveI hEInfinityPage : Module.Finite R (conv.EInfinityPage p 0).carrier := by
+  have hEInfinityPage : Module.Finite R (conv.EInfinityPage p 0).carrier := by
     let pF : Fin (N + 1) := ⟨p, Nat.lt_succ_of_le hp⟩
     obtain ⟨e⟩ := conv.Hfilt_gr pF
-    haveI := hH p
-    haveI : IsNoetherian R (H p) := isNoetherian_of_isNoetherianRing_of_finite R (H p)
-    haveI : Module.Finite R ↥(conv.Hfilt p pF.succ) :=
+    have := hH p
+    have : IsNoetherian R (H p) := isNoetherian_of_isNoetherianRing_of_finite R (H p)
+    have : Module.Finite R ↥(conv.Hfilt p pF.succ) :=
       Module.Finite.iff_fg.mpr (IsNoetherian.noetherian _)
-    haveI hgrH : Module.Finite R
+    have hgrH : Module.Finite R
         (↥(conv.Hfilt p pF.succ) ⧸
           (conv.Hfilt p pF.castSucc).comap (conv.Hfilt p pF.succ).subtype) :=
       Module.Finite.of_surjective (Submodule.mkQ _) (Submodule.Quotient.mk_surjective _)
     exact Module.Finite.equiv e
 
-  haveI hB : Module.Finite R ↥(conv.EInfinityPage p 0).B := conv.BoundaryFiltration_top p ▸ hBfilt (Fin.last N)
-  haveI hBc : Module.Finite R ↥((conv.EInfinityPage p 0).B.comap (conv.EInfinityPage p 0).Z.subtype) :=
+  have hB : Module.Finite R ↥(conv.EInfinityPage p 0).B := conv.BoundaryFiltration_top p ▸ hBfilt (Fin.last N)
+  have hBc : Module.Finite R ↥((conv.EInfinityPage p 0).B.comap (conv.EInfinityPage p 0).Z.subtype) :=
     Module.Finite.equiv (Submodule.comapSubtypeEquivOfLe (conv.EInfinityPage p 0).hBZ).symm
-  haveI hZ : Module.Finite R ↥(conv.EInfinityPage p 0).Z :=
+  have hZ : Module.Finite R ↥(conv.EInfinityPage p 0).Z :=
     Module.Finite.of_submodule_quotient ((conv.EInfinityPage p 0).B.comap (conv.EInfinityPage p 0).Z.subtype)
-  haveI : Module.Finite R ↥(⊤ : Submodule R (E₂ p 0)) := conv.hZ0 p ▸ hZ
+  have : Module.Finite R ↥(⊤ : Submodule R (E₂ p 0)) := conv.hZ0 p ▸ hZ
   exact Module.Finite.equiv Submodule.topEquiv
 
 end Extract

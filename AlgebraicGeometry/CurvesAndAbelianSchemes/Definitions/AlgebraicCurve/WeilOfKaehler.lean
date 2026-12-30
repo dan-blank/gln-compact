@@ -1,4 +1,3 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.LocalResidue
 
 set_option autoImplicit false

@@ -1,19 +1,6 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawTranslation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationRosati
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.OrderedAffineCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.OfModules
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.EulerCharacteristic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.AbelianSchemes.JacobianBaseChangeToField
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.AbelianSchemes.JacobianGeometricallyIntegralOverField
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.Rigidity.JacobianProperIntegralCommutative
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.RelativeGroupLaw.JacobianRelativeDimensionOverField
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.OrderedAffineCover.ExistsOfCompactSmall
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.RiemannRoch.JacobianEulerCharacteristicSquareStabilizerRank
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.EulerCharacteristic.FieldBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.LineBundles.JacobianStabilizerFiniteOfEulerCharacteristic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PolarisationKernel.TrivialOfStabilizerIso
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PolarisationKernel.TrivialDescendsFieldExtension
@@ -91,15 +78,15 @@ theorem solution
   let g := pullback.fst f ι
   let L' : RelativeGroupLaw kb f' := L.baseChange ι
   have hA' : AbelianSchemePropertyBundle kb f' := hA.baseChange_of_field ι
-  haveI : IsProper f := hA.proper
-  haveI : Smooth f' := hA'.smooth
-  haveI : IsProper f' := hA'.proper
-  haveI : GeometricallyIntegral f' := hA'.geometricallyIntegral
+  have : IsProper f := hA.proper
+  have : Smooth f' := hA'.smooth
+  have : IsProper f' := hA'.proper
+  have : GeometricallyIntegral f' := hA'.geometricallyIntegral
   have hc' : L'.IsCommutative := RelativeGroupLaw.isCommutative_of_isProper_of_geometricallyIntegral L'
   obtain ⟨d, hd⟩ := RelativeGroupLaw.exists_smoothOfRelativeDimension_of_smooth L'
-  haveI := hd
+  have := hd
   have h𝓛' : Scheme.Modules.IsInvertible ((Scheme.Modules.pullback g).obj 𝓛) := Scheme.Modules.IsInvertible.pullback g h𝓛
-  haveI : CompactSpace ↑(pullback f ι) := QuasiCompact.compactSpace_of_compactSpace f'
+  have : CompactSpace ↑(pullback f ι) := QuasiCompact.compactSpace_of_compactSpace f'
   obtain ⟨𝒦'⟩ := Scheme.nonempty_orderedAffineCover_of_compactSpace (pullback f ι)
 
   have hχK := OModulePresheaf.eulerChar_pullback_eq_eulerChar_of_isPullback_of_field k kb f f' g
@@ -115,9 +102,9 @@ theorem solution
   have hrank : (κ ≫ f').finrank (IsLocalRing.closedPoint kb) = 1 := by
     have : ((κ ≫ f').finrank (IsLocalRing.closedPoint kb) : ℤ) = 1 := by rw [← hcount, hsq]
     exact_mod_cast this
-  haveI : IsFinite (κ ≫ f') := hfin
-  haveI : IsClosedImmersion κ := hci
-  haveI : IsIso (κ ≫ f') := isIso_of_isFinite_of_finrank_closedPoint_eq_one kb (κ ≫ f') hrank
+  have : IsFinite (κ ≫ f') := hfin
+  have : IsClosedImmersion κ := hci
+  have : IsIso (κ ≫ f') := isIso_of_isFinite_of_finrank_closedPoint_eq_one kb (κ ≫ f') hrank
   have hKT' : KernelTrivial f' L' ((Scheme.Modules.pullback g).obj 𝓛) :=
     kernelTrivial_of_isIso_of_forall_iff_isInStabilizer kb f' L' _ h𝓛' κ (fun t x => hrep t x)
 

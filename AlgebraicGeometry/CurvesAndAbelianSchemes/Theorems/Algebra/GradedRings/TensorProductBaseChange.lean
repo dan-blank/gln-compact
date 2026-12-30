@@ -1,4 +1,3 @@
-import Mathlib
 import ForMathlib.Compatibility.Statements
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section

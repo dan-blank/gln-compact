@@ -1,4 +1,3 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.DoubleComplex
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
@@ -669,7 +668,7 @@ theorem Bfilt_gr (p' : ℕ) (i : Fin D.N) :
   match p' with
   | 0 =>
 
-    haveI : Subsingleton ↥(Bfilt D 0 i.succ) :=
+    have : Subsingleton ↥(Bfilt D 0 i.succ) :=
       show Subsingleton ↥(⊥ : Submodule R _) from inferInstance
     exact ⟨0, 1, le_refl 1, ⟨⊥, ⊥, le_refl ⊥⟩,
       ⟨leOfSubsingleton R _ _⟩⟩
@@ -686,7 +685,7 @@ theorem Bfilt_gr (p' : ℕ) (i : Fin D.N) :
           ≤ FilTot D (p + 1 - (i.1 + 1)) p ⊓ _
         rw [show p + 1 - (i.1 + 2) = 0 from by omega,
           show p + 1 - (i.1 + 1) = 0 from by omega]
-      haveI : Subsingleton (↥(Bfilt D (p + 1) i.succ)
+      have : Subsingleton (↥(Bfilt D (p + 1) i.succ)
           ⧸ (Bfilt D (p + 1) i.castSucc).comap
               (Bfilt D (p + 1) i.succ).subtype) := by
         refine Subsingleton.intro fun x y => ?_
@@ -802,7 +801,7 @@ def FiltrationEdgeEquivLimitPage (p : ℕ) :
       exact (Submodule.mem_bot R).mpr (by rw [show x = 0 from Subtype.ext hx0, map_zero])
     | p' + 1, x, hxB =>
       rcases le_or_gt D.N (p' + 1) with hNp | hNp
-      · haveI : Subsingleton (D.C (p' + 1) 0) := D.hBound (p' + 1) 0 (Or.inl hNp)
+      · have : Subsingleton (D.C (p' + 1) 0) := D.hBound (p' + 1) 0 (Or.inl hNp)
         rw [show x = 0 from Subsingleton.elim _ _, map_zero]; exact Submodule.zero_mem _
       · obtain ⟨w, hw⟩ := hxB
         have hw' : dTot D p' w = edgeSingle D (p' + 1) x.1 := hw
@@ -838,24 +837,24 @@ theorem Hfilt_gr (p : Fin (D.N + 1)) :
   ·
     have h1 : Hfilt D (↑p) p.succ = TotalCohomologyFiltration D (↑p) (↑p) := by
       unfold Hfilt
-      rw [hps, if_neg (Nat.not_le.mpr hpN), if_neg (by omega : ¬ (↑p : ℕ) + 1 ≤ ↑p), if_pos rfl]
+      rw [hps, ite_eq_right (Nat.not_le.mpr hpN), ite_eq_right (by omega : ¬ (↑p : ℕ) + 1 ≤ ↑p), ite_eq_left rfl]
     have h0 : Hfilt D (↑p) p.castSucc = ⊥ := by
       unfold Hfilt
-      rw [hpc, if_neg (Nat.not_le.mpr hpN), if_pos (le_refl (↑p : ℕ))]
+      rw [hpc, ite_eq_right (Nat.not_le.mpr hpN), ite_eq_left (le_refl (↑p : ℕ))]
     refine ⟨?_ ≪≫ₗ FiltrationEdgeEquivLimitPage D (↑p)⟩
     exact (Submodule.quotEquivOfEqBot _ (by rw [h0, Submodule.comap_bot, Submodule.ker_subtype]))
       ≪≫ₗ LinearEquiv.ofEq _ _ h1
   ·
 
-    haveI : Subsingleton (E₂I D (↑p) 0) :=
+    have : Subsingleton (E₂I D (↑p) 0) :=
       have : Subsingleton (D.C (↑p) 0) := D.hBound (↑p) 0 (Or.inl hpN)
       inferInstance
-    haveI : Subsingleton (↥(Hfilt D (↑p) p.succ)
+    have : Subsingleton (↥(Hfilt D (↑p) p.succ)
         ⧸ (Hfilt D (↑p) p.castSucc).comap
             (Hfilt D (↑p) p.succ).subtype) := by
       rcases Nat.eq_zero_or_pos D.N with hN0 | hN0
-      · haveI : Subsingleton (TotalComplexCohomology D (↑p)) := by
-          haveI : Subsingleton (Tot D (↑p)) :=
+      · have : Subsingleton (TotalComplexCohomology D (↑p)) := by
+          have : Subsingleton (Tot D (↑p)) :=
             ⟨fun f g => funext fun i =>
               @Subsingleton.elim _ (D.hBound i.1.1 i.1.2 (Or.inl (hN0.le.trans (Nat.zero_le _)))) _ _⟩
           infer_instance
@@ -863,7 +862,7 @@ theorem Hfilt_gr (p : Fin (D.N + 1)) :
       · have hpN' : (↑p : ℕ) = D.N := le_antisymm (Nat.lt_succ_iff.mp p.2) hpN
         have h0 : Hfilt D (↑p) p.castSucc = ⊤ := by
           unfold Hfilt
-          rw [hpc, if_pos hpN, if_neg (by omega : ¬ (↑p : ℕ) = 0)]
+          rw [hpc, ite_eq_left hpN, ite_eq_right (by omega : ¬ (↑p : ℕ) = 0)]
         rw [h0, Submodule.comap_top]; exact inferInstance
     exact ⟨leOfSubsingleton R _ _⟩
 
@@ -897,8 +896,8 @@ theorem boundedSpectralSequence : BoundedSpectralSequence.{u} := by
       show (if D.N ≤ n then _ else _) = ⊤
       rw [hl]
       by_cases h : D.N ≤ n
-      · rw [if_pos h, if_neg (Nat.succ_ne_zero D.N)]
-      · rw [if_neg h, if_neg (by omega : ¬ D.N + 1 ≤ n), if_neg (by omega : ¬ D.N + 1 = n + 1)]
+      · rw [ite_eq_left h, ite_eq_right (Nat.succ_ne_zero D.N)]
+      · rw [ite_eq_right h, ite_eq_right (by omega : ¬ D.N + 1 ≤ n), ite_eq_right (by omega : ¬ D.N + 1 = n + 1)]
     Hfilt_gr := Hfilt_gr D }⟩
 
 end DoubleComplex

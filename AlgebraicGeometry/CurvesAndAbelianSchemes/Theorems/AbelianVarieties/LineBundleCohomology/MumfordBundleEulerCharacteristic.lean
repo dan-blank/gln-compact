@@ -1,37 +1,10 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.DoubleComplex
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.HomologicalAlgebra.DoubleComplex.TotalCohomologyOfTranspose
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.HomologicalAlgebra.DoubleComplex.VanishingOfExactColumns
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.CechBicomplex
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.OfModules
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.EndomorphismExtension
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.EndomorphismDegree
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.MonoidalLocalization
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.TensorPower
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.EulerCharacteristic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawTranslation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationRosati
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationPicZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.CoverComap
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.BoundedCochainTensor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.FinrankIsoPullback
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.DoubleComplexProductCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CoherentSheaves.LocallyTrivialQuasicoherent
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Morphisms.FibreProductAffineSections
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.TensorMonoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.DualMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.LineBundleCohomology.CechStripRankEqualsStalkLengths
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmoothRelativeDimension.KrullDimensionUpperBound
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CommutativeAlgebra.RegularLocalRingDomain
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.CechCohomology.JacobianAffineCoverCardinality
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.HomologicalAlgebra.ModuleComplexes.EulerCharacteristicLength
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.LineBundleCohomology.CechFreeComplexSeesaw
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.LineBundleCohomology.CechStalkCohomologyAnnihilated
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.StalkRegular
 section
 namespace FermatProofs.S_LinearMap_finite_and_sum_finrank_eq_of_exact_of_exact_of_exact
 
@@ -56,8 +29,8 @@ theorem solution
 
   have hB : ∀ n, Module.Finite k (B n) := by
     intro n
-    haveI := hA n
-    haveI := hQ n
+    have := hA n
+    have := hQ n
     rw [Module.finite_def]
     apply Submodule.fg_of_fg_map_of_fg_inf_ker (g n)
     · rw [Submodule.map_top]
@@ -69,10 +42,10 @@ theorem solution
   have key : ∀ n, (Module.finrank k (A n) : ℤ) - Module.finrank k (B n) + Module.finrank k (Q n)
       = Module.finrank k (LinearMap.ker (f n)) + Module.finrank k (LinearMap.ker (f (n + 1))) := by
     intro n
-    haveI := hA n
-    haveI := hQ n
-    haveI := hB n
-    haveI := hA (n + 1)
+    have := hA n
+    have := hQ n
+    have := hB n
+    have := hA (n + 1)
     have h1 := LinearMap.finrank_range_add_finrank_ker (f n)
     have h2 := LinearMap.finrank_range_add_finrank_ker (g n)
     have h3 := LinearMap.finrank_range_add_finrank_ker (δ n)
@@ -379,7 +352,7 @@ theorem SES_shortExact : (SES D).ShortExact := by
       rw [LinearMap.range_zero, eq_comm, LinearMap.ker_eq_bot]
       exact bottomRowProj_zero_injective D
     · change Mono (0 : (Acx D).X 0 ⟶ (Bcx D).X 0)
-      haveI : Subsingleton ((Acx D).X 0) := by
+      have : Subsingleton ((Acx D).X 0) := by
         change Subsingleton PUnit
         infer_instance
       exact (ModuleCat.mono_iff_injective _).mpr (fun a b _ => Subsingleton.elim a b)
@@ -441,15 +414,15 @@ theorem EA (n : ℕ) : Nonempty ((Acx D).homology (n + 1) ≃ₗ[k] TotalComplex
 
 theorem A0_subsingleton : Subsingleton ((Acx D).homology 0) := by
   obtain ⟨e⟩ := homology_equiv (Acx D) 0 0 (0 + 1) (by simp) (by simp)
-  haveI : Subsingleton ((Acx D).X 0) := by
+  have : Subsingleton ((Acx D).X 0) := by
     change Subsingleton PUnit
     infer_instance
   exact e.toEquiv.subsingleton
 
 theorem subsingleton_HTot_of_forall (X : Bounded k) (m : ℕ)
     (h : ∀ p q : ℕ, p + q = m → Subsingleton (X.C p q)) : Subsingleton (TotalComplexCohomology X m) := by
-  haveI : ∀ i : Diag m, Subsingleton (X.C i.1.1 i.1.2) := fun i => h _ _ i.2
-  haveI : Subsingleton (Tot X m) := inferInstance
+  have : ∀ i : Diag m, Subsingleton (X.C i.1.1 i.1.2) := fun i => h _ _ i.2
+  have : Subsingleton (Tot X m) := inferInstance
   infer_instance
 
 theorem subsingleton_HTot_up_top : Subsingleton (TotalComplexCohomology (up D) (2 * D.N - 1)) := by
@@ -460,7 +433,7 @@ theorem subsingleton_HTot_up_top : Subsingleton (TotalComplexCohomology (up D) (
 
 theorem subsingleton_colH_transpose_of_subsingleton (X : Bounded k) (q p : ℕ) (h : Subsingleton (X.C p q)) :
     Subsingleton (colH (transpose X) q p) := by
-  haveI : Subsingleton ((transpose X).C q p) := h
+  have : Subsingleton ((transpose X).C q p) := h
   infer_instance
 
 theorem rowPeel
@@ -490,17 +463,17 @@ theorem rowPeel
   have hA : ∀ n, Module.Finite k (A n) := by
     intro n
     cases n with
-    | zero => haveI := hA0; infer_instance
+    | zero => have := hA0; infer_instance
     | succ n =>
       obtain ⟨e⟩ := EA D n
-      haveI := hup n
+      have := hup n
       exact Module.Finite.equiv e.symm
   have hQ : ∀ n, Module.Finite k (Q n) := by
     intro n
     obtain ⟨e⟩ := EQ D n
-    haveI := hrow n
+    have := hrow n
     exact Module.Finite.equiv e.symm
-  have hf0 : Function.Injective (f 0) := fun a b _ => by haveI := hA0; exact Subsingleton.elim a b
+  have hf0 : Function.Injective (f 0) := fun a b _ => by have := hA0; exact Subsingleton.elim a b
 
   have hAtop : Subsingleton (A (2 * D.N)) := by
     rcases Nat.eq_zero_or_pos D.N with hN | hN
@@ -509,25 +482,25 @@ theorem rowPeel
     · obtain ⟨m, hm⟩ : ∃ m, 2 * D.N = m + 1 := ⟨2 * D.N - 1, by omega⟩
       rw [hm]
       obtain ⟨e⟩ := EA D m
-      haveI : Subsingleton (TotalComplexCohomology (up D) m) := by
+      have : Subsingleton (TotalComplexCohomology (up D) m) := by
         have := subsingleton_HTot_up_top D
         rwa [show 2 * D.N - 1 = m by omega] at this
       exact e.toEquiv.subsingleton
   have hfM : Function.Injective (f (2 * D.N)) := fun a b _ => by
-    haveI := hAtop; exact Subsingleton.elim a b
+    have := hAtop; exact Subsingleton.elim a b
   obtain ⟨hB, hsum⟩ := LinearMap.finite_and_sum_finrank_eq_of_exact_of_exact_of_exact A B Q f g δ
     hfg hgδ hδf hA hQ (2 * D.N) hf0 hfM
 
   have finB : ∀ n, Module.Finite k (TotalComplexCohomology D n) := fun n => by
     obtain ⟨e⟩ := EB D n
-    haveI := hB n
+    have := hB n
     exact Module.Finite.equiv e
   have dB : ∀ n, (Module.finrank k (B n) : ℤ) = Module.finrank k (TotalComplexCohomology D n) := fun n => by
     obtain ⟨e⟩ := EB D n; rw [e.finrank_eq]
   have dQ : ∀ n, (Module.finrank k (Q n) : ℤ) = Module.finrank k (colH (transpose D) 0 n) := fun n => by
     obtain ⟨e⟩ := EQ D n; rw [e.finrank_eq]
   have dA0 : (Module.finrank k (A 0) : ℤ) = 0 := by
-    haveI := hA0; rw [Module.finrank_zero_of_subsingleton]; rfl
+    have := hA0; rw [Module.finrank_zero_of_subsingleton]; rfl
   have dA : ∀ n, (Module.finrank k (A (n + 1)) : ℤ) = Module.finrank k (TotalComplexCohomology (up D) n) := fun n => by
     obtain ⟨e⟩ := EA D n; rw [e.finrank_eq]
   refine ⟨finB, ?_⟩
@@ -542,7 +515,7 @@ theorem rowPeel
   · simp [hN]
   · obtain ⟨m, hm⟩ : ∃ m, 2 * D.N = m + 1 := ⟨2 * D.N - 1, by omega⟩
     have htop : (Module.finrank k (TotalComplexCohomology (up D) m) : ℤ) = 0 := by
-      haveI : Subsingleton (TotalComplexCohomology (up D) m) := by
+      have : Subsingleton (TotalComplexCohomology (up D) m) := by
         have := subsingleton_HTot_up_top D
         rwa [show 2 * D.N - 1 = m by omega] at this
       rw [Module.finrank_zero_of_subsingleton]; rfl
@@ -624,12 +597,12 @@ def up (D : Bounded k) : Bounded k :=
 
 theorem colH_subsingleton (X : Bounded k) (p q : ℕ) (h : Subsingleton (X.C p q)) :
     Subsingleton (colH X p q) := by
-  haveI : Subsingleton (LinearMap.ker (X.dV p q)) := inferInstance
+  have : Subsingleton (LinearMap.ker (X.dV p q)) := inferInstance
   exact (Submodule.mkQ_surjective (colB X p q)).subsingleton
 
 theorem finrank_colH_eq_zero (X : Bounded k) (p q : ℕ) (h : Subsingleton (X.C p q)) :
     (Module.finrank k (colH X p q) : ℤ) = 0 := by
-  haveI := colH_subsingleton X p q h
+  have := colH_subsingleton X p q h
   rw [Module.finrank_zero_of_subsingleton, Nat.cast_zero]
 
 theorem row_form (m : ℕ) : ∀ (D : Bounded k), (∀ p q, m ≤ q → Subsingleton (D.C p q)) →
@@ -644,9 +617,9 @@ theorem row_form (m : ℕ) : ∀ (D : Bounded k), (∀ p q, m ≤ q → Subsingl
     have hC : ∀ p q, Subsingleton (D.C p q) := fun p q => hz p q (Nat.zero_le q)
     have hcolH : ∀ p q, Subsingleton (colH D p q) := fun p q => colH_subsingleton D p q (hC p q)
     have hHT : ∀ n, Subsingleton (TotalComplexCohomology D n) := DoubleComplex.subsingleton_totalCohomology_of_exact_columns D hcolH
-    refine ⟨fun n => by haveI := hHT n; infer_instance, ?_⟩
+    refine ⟨fun n => by have := hHT n; infer_instance, ?_⟩
     rw [Finset.sum_eq_zero (fun n _ => by
-      haveI := hHT n; rw [Module.finrank_zero_of_subsingleton, Nat.cast_zero, mul_zero])]
+      have := hHT n; rw [Module.finrank_zero_of_subsingleton, Nat.cast_zero, mul_zero])]
     symm
     refine Finset.sum_eq_zero fun q _ => Finset.sum_eq_zero fun p _ => ?_
     rw [finrank_colH_eq_zero (transpose D) q p (hC p q), mul_zero]
@@ -690,7 +663,6 @@ theorem row_form (m : ℕ) : ∀ (D : Bounded k), (∀ p q, m ≤ q → Subsingl
           (-1 : ℤ) ^ (q + p) * (Module.finrank k (colH (transpose D) (q + 1) p) : ℤ)) N']
       rw [Finset.sum_eq_zero (s := Finset.range (N' + 1)) (f := fun p =>
           (-1 : ℤ) ^ (N' + p) * (Module.finrank k (colH (transpose D) (N' + 1) p) : ℤ)) (fun p _ => by
-        beta_reduce
         rw [hvan_row (N' + 1) p (by omega), mul_zero]), add_zero]
       rw [Finset.sum_range_succ' (fun q => ∑ p ∈ Finset.range (N' + 1),
           (-1 : ℤ) ^ (q + p) * (Module.finrank k (colH (transpose D) q p) : ℤ)) N']
@@ -715,7 +687,7 @@ theorem solution
   have e : ∀ n, TotalComplexCohomology (transpose D) n ≃ₗ[k] TotalComplexCohomology D n :=
     fun n => (DoubleComplex.nonempty_totalCohomology_transpose_equiv D n).some
   have hfin : ∀ n, Module.Finite k (TotalComplexCohomology D n) := fun n => by
-    haveI := hfinT n; exact Module.Finite.equiv (e n)
+    have := hfinT n; exact Module.Finite.equiv (e n)
   refine ⟨hfin, ?_⟩
   rw [hTT] at hsumT
   have hsumT' : ∑ n ∈ Finset.range (2 * D.N), (-1 : ℤ) ^ n * (Module.finrank k (TotalComplexCohomology (transpose D) n) : ℤ) =
@@ -723,7 +695,7 @@ theorem solution
         (-1 : ℤ) ^ (q + p) * (Module.finrank k (colH D q p) : ℤ) := hsumT
   rw [← hsumT']
   refine Finset.sum_congr rfl fun n _ => ?_
-  haveI := hfinT n
+  have := hfinT n
   rw [(e n).finrank_eq]
 end S_DoubleComplex_finite_HTot_and_sum_finrank_HTot_eq_sum_finrank_colH
 end FermatProofs
@@ -1157,8 +1129,8 @@ theorem solution
 
   have hUaff : ∀ (s : 𝔄.Idx p) (j : 𝔅.ι), IsAffineOpen (𝔅.U j ⊓ 𝔄.inter s) := by
     intro s j
-    have h : (⨅ i : Fin (p + 1), 𝔄.U (s.1 i) ⊓ 𝔅.U j) ∈ setOf IsAffineOpen :=
-      InfClosed.iInf_mem_of_nonempty (s := setOf IsAffineOpen)
+    have h : (⨅ i : Fin (p + 1), 𝔄.U (s.1 i) ⊓ 𝔅.U j) ∈ Set.ofPred IsAffineOpen :=
+      InfClosed.iInf_mem_of_nonempty (s := Set.ofPred IsAffineOpen)
         (fun _ h _ h' => hsep _ _ h h') (f := fun i : Fin (p + 1) => 𝔄.U (s.1 i) ⊓ 𝔅.U j)
         (fun i => isAffineOpen_coverInter _ _)
     have e : (⨅ i : Fin (p + 1), 𝔄.U (s.1 i) ⊓ 𝔅.U j) = 𝔅.U j ⊓ 𝔄.inter s :=
@@ -1342,12 +1314,12 @@ namespace MumfordBundleEulerLength
 
 theorem finrank_HTot_eq_zero {k : Type _} [Field k] (D : DoubleComplex.Bounded k) (n : ℕ)
     (hn : 2 * D.N ≤ n + 1) : Module.finrank k (DoubleComplex.TotalComplexCohomology D n) = 0 := by
-  haveI hC : ∀ i : DoubleComplex.Diag n, Subsingleton (D.C i.1.1 i.1.2) := fun i =>
+  have hC : ∀ i : DoubleComplex.Diag n, Subsingleton (D.C i.1.1 i.1.2) := fun i =>
     D.hBound _ _ (by have := i.2; omega)
-  haveI : Subsingleton (DoubleComplex.Tot D n) := inferInstance
-  haveI : Subsingleton (LinearMap.ker (DoubleComplex.dTot D n)) :=
+  have : Subsingleton (DoubleComplex.Tot D n) := inferInstance
+  have : Subsingleton (LinearMap.ker (DoubleComplex.dTot D n)) :=
     ⟨fun a b => Subtype.ext (Subsingleton.elim _ _)⟩
-  haveI : Subsingleton (DoubleComplex.TotalComplexCohomology D n) := ⟨fun a b => by
+  have : Subsingleton (DoubleComplex.TotalComplexCohomology D n) := ⟨fun a b => by
     induction a using Submodule.Quotient.induction_on
     induction b using Submodule.Quotient.induction_on
     exact congrArg _ (Subsingleton.elim _ _)⟩
@@ -1356,20 +1328,20 @@ theorem finrank_HTot_eq_zero {k : Type _} [Field k] (D : DoubleComplex.Bounded k
 theorem cechFinrank_eq_zero_of_card_le {R : Type _} [Field R] {V : Scheme} {π : V ⟶ Spec (.of R)}
     (F : OModulePresheaf π) (𝔚 : V.OrderedAffineCover) (i : ℕ) (h : Fintype.card 𝔚.ι ≤ i) :
     F.cechFinrank 𝔚 i = 0 := by
-  haveI hE : IsEmpty (𝔚.Idx i) := ⟨fun s => by
+  have hE : IsEmpty (𝔚.Idx i) := ⟨fun s => by
     have := Fintype.card_le_of_injective _ s.2.injective
     simp only [Fintype.card_fin] at this
     omega⟩
-  haveI : Subsingleton (F.cochain 𝔚 i) := inferInstance
+  have : Subsingleton (F.cochain 𝔚 i) := inferInstance
   cases i with
   | zero =>
     rw [OModulePresheaf.cechFinrank_zero]
-    haveI : Subsingleton ↥(F.H0 𝔚) := ⟨fun a b => Subtype.ext (Subsingleton.elim _ _)⟩
+    have : Subsingleton ↥(F.H0 𝔚) := ⟨fun a b => Subtype.ext (Subsingleton.elim _ _)⟩
     exact Module.finrank_zero_of_subsingleton
   | succ m =>
     rw [OModulePresheaf.cechFinrank_succ]
-    haveI : Subsingleton (LinearMap.ker (F.d 𝔚 (m + 1))) := ⟨fun a b => Subtype.ext (Subsingleton.elim _ _)⟩
-    haveI : Subsingleton (F.HSucc 𝔚 m) := ⟨fun a b => by
+    have : Subsingleton (LinearMap.ker (F.d 𝔚 (m + 1))) := ⟨fun a b => Subtype.ext (Subsingleton.elim _ _)⟩
+    have : Subsingleton (F.HSucc 𝔚 m) := ⟨fun a b => by
       induction a using Submodule.Quotient.induction_on
       induction b using Submodule.Quotient.induction_on
       exact congrArg _ (Subsingleton.elim _ _)⟩
@@ -1407,8 +1379,8 @@ theorem finrank_eq_sum_of_equiv_pi {k : Type _} [Field k] {ι : Type _} [Fintype
     [AddCommMonoid V] [Module k V] {W : ι → Type _} [∀ i, AddCommMonoid (W i)] [∀ i, Module k (W i)]
     [hW : ∀ i, Module.Finite k (W i)] (e : V ≃ₗ[k] ∀ i, W i) :
     Module.finrank k V = ∑ i, Module.finrank k (W i) := by
-  letI gW : ∀ i, AddCommGroup (W i) := fun i => Module.addCommMonoidToAddCommGroup k
-  haveI : ∀ i, Module.Free k (W i) := fun i => Module.Free.of_divisionRing k (W i)
+  let gW : ∀ i, AddCommGroup (W i) := fun i => Module.addCommMonoidToAddCommGroup k
+  have : ∀ i, Module.Free k (W i) := fun i => Module.Free.of_divisionRing k (W i)
   rw [e.finrank_eq, Module.finrank_pi_fintype]
 
 theorem len_zero (K : Type) [Field K] {A : Scheme.{0}} (f : A ⟶ Spec (CommRingCat.of K))
@@ -1479,12 +1451,12 @@ theorem main
           ∑ i ∈ Finset.range g, (-1) ^ (i + 1) * ((Module.length R (G.HSucc 𝒦R i)).toNat : ℤ)) := by
   classical
 
-  haveI : IsProper f := hA.proper
+  have : IsProper f := hA.proper
   let p1 := pullback.fst f f
   let p2 := pullback.snd f f
   let π := p1 ≫ f
-  haveI : IsProper π := inferInstance
-  haveI : IsSeparated π := inferInstance
+  have : IsProper π := inferInstance
+  have : IsSeparated π := inferInstance
   let F : (pullback f f).Modules := mumfordBundle f L M ⊗ (Scheme.Modules.pullback p2).obj N
   have hΛ : Scheme.Modules.IsInvertible (mumfordBundle f L M) := by
     unfold mumfordBundle
@@ -1558,8 +1530,8 @@ theorem main
   have SCE := fun p => Scheme.OrderedOpenFamily.exists_orderedAffineCover_inter_image_eq_inf π 𝔄 𝔅 isAffineOpen_coverInter hcov𝔅 p
   choose 𝔚c ec h𝔚c using SCE
   have CM := fun p => OModulePresheaf.nonempty_colH_biCech_equiv_pi_cech_restrict π F 𝔄 𝔅 p (𝔚c p) (ec p) (h𝔚c p)
-  haveI : IsAffineHom (pullback.diagonal (terminal.from A)) := by
-    haveI : IsSeparated (terminal.from A) := by
+  have : IsAffineHom (pullback.diagonal (terminal.from A)) := by
+    have : IsSeparated (terminal.from A) := by
       rw [show terminal.from A = f ≫ terminal.from _ from (terminal.hom_ext _ _)]
       infer_instance
     infer_instance
@@ -1586,11 +1558,11 @@ theorem main
     cases q with
     | zero =>
       obtain ⟨e⟩ := (CM p).1
-      haveI := hfin0 p
+      have := hfin0 p
       exact Module.Finite.equiv e.symm
     | succ i =>
       obtain ⟨e⟩ := (CM p).2 i
-      haveI := fun s => hfinS p s i
+      have := fun s => hfinS p s i
       exact Module.Finite.equiv e.symm
 
   have hcolrk : ∀ p q, (Module.finrank K (DoubleComplex.colH D p q) : ℤ) =
@@ -1600,7 +1572,7 @@ theorem main
     cases q with
     | zero =>
       obtain ⟨e⟩ := (CM p).1
-      haveI := hfin0 p
+      have := hfin0 p
       refine (congrArg (Nat.cast (R := ℤ)) (finrank_eq_sum_of_equiv_pi e)).trans ?_
       push_cast
       refine Finset.sum_congr rfl fun s _ => ?_
@@ -1611,7 +1583,7 @@ theorem main
       split_ifs <;> rfl
     | succ i =>
       obtain ⟨e⟩ := (CM p).2 i
-      haveI := fun s => hfinS p s i
+      have := fun s => hfinS p s i
       refine (congrArg (Nat.cast (R := ℤ)) (finrank_eq_sum_of_equiv_pi e)).trans ?_
       push_cast
       refine Finset.sum_congr rfl fun s _ => ?_
@@ -1771,20 +1743,20 @@ theorem finrank_eq_length_aux {k : Type u} [Field k] [IsAlgClosed k] (L : Type v
   intro M _ _ _ _ _ hn
   by_cases hM : Subsingleton M
   · rw [Module.length_eq_zero, Module.finrank_zero_of_subsingleton, Nat.cast_zero]
-  · haveI : Nontrivial M := not_subsingleton_iff_nontrivial.mp hM
-    haveI : IsArtinian L M := isArtinian_of_tower k (inferInstance : IsArtinian k M)
-    haveI : IsAtomic (Submodule L M) :=
+  · have : Nontrivial M := not_subsingleton_iff_nontrivial.mp hM
+    have : IsArtinian L M := isArtinian_of_tower k (inferInstance : IsArtinian k M)
+    have : IsAtomic (Submodule L M) :=
       isAtomic_of_orderBot_wellFounded_lt (wellFounded_lt : WellFounded ((· < ·) : Submodule L M → Submodule L M → Prop))
     obtain ⟨N, hNat⟩ := IsAtomic.exists_atom (Submodule L M)
-    haveI hN : IsSimpleModule L N := isSimpleModule_iff_isAtom.mpr hNat
+    have hN : IsSimpleModule L N := isSimpleModule_iff_isAtom.mpr hNat
 
     obtain ⟨I, hI, ⟨e⟩⟩ := isSimpleModule_iff_quot_maximal.mp hN
     have hIm : I = IsLocalRing.maximalIdeal L := IsLocalRing.eq_maximalIdeal hI
     have hN1 : Module.finrank k N = 1 := by
-      letI : Field (L ⧸ I) := Ideal.Quotient.field I
-      haveI : Module.Finite k (L ⧸ I) :=
+      let : Field (L ⧸ I) := Ideal.Quotient.field I
+      have : Module.Finite k (L ⧸ I) :=
         Module.Finite.of_surjective (Ideal.Quotient.mkₐ k I).toLinearMap (Ideal.Quotient.mkₐ_surjective k I)
-      haveI : Algebra.IsIntegral k (L ⧸ I) := Algebra.IsIntegral.of_finite k (L ⧸ I)
+      have : Algebra.IsIntegral k (L ⧸ I) := Algebra.IsIntegral.of_finite k (L ⧸ I)
       have hb := IsAlgClosed.algebraMap_bijective_of_isIntegral (k := k) (K := L ⧸ I)
       have h1 : Module.finrank k (L ⧸ I) = 1 := by
         rw [← (AlgEquiv.ofBijective (Algebra.ofId k (L ⧸ I)) hb).toLinearEquiv.finrank_eq, Module.finrank_self]
@@ -1811,17 +1783,17 @@ theorem finrank_eq_sum_length_localization {k : Type u} [Field k] [IsAlgClosed k
     [Module.Finite k S] [Fintype (PrimeSpectrum S)] :
     (Module.finrank k S : ℕ∞) =
       ∑ p : PrimeSpectrum S, Module.length (Localization.AtPrime p.asIdeal) (Localization.AtPrime p.asIdeal) := by
-  haveI : IsArtinianRing S := isArtinian_of_tower k inferInstance
+  have : IsArtinianRing S := isArtinian_of_tower k inferInstance
   rw [IsArtinianRing.finrank_eq_sum_primeSpectrum S k, Nat.cast_sum]
   refine Finset.sum_congr rfl fun p _ => ?_
-  haveI : Module.Finite k (Localization.AtPrime p.asIdeal) :=
+  have : Module.Finite k (Localization.AtPrime p.asIdeal) :=
     Module.Finite.of_surjective (Algebra.algHom k S (Localization.AtPrime p.asIdeal)).toLinearMap
       (IsArtinianRing.localization_surjective p.asIdeal.primeCompl (Localization.AtPrime p.asIdeal))
   exact finrank_eq_length (Localization.AtPrime p.asIdeal)
 
 theorem length_self_eq_of_ringEquiv {A : Type v} {B : Type w} [CommRing A] [CommRing B] (e : A ≃+* B) :
     Module.length A A = Module.length B B := by
-  letI : Algebra A B := e.toRingHom.toAlgebra
+  let : Algebra A B := e.toRingHom.toAlgebra
   have h1 : Module.length A B = Module.length B B :=
     Module.length_eq_of_surjective (S := A) (R := B) (M := B) e.surjective
   rw [← h1]
@@ -1845,7 +1817,7 @@ theorem finrank_sections_eq {C : Scheme.{u}} (z : C ⟶ Spec (CommRingCat.of k))
     letI : Algebra k Γ(C, ⊤) := ((Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ z.appTop).hom.toAlgebra
     Module.Finite k Γ(C, ⊤) ∧ Module.finrank k Γ(C, ⊤) = n := by
   set φ : CommRingCat.of k ⟶ Γ(C, ⊤) := (Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ z.appTop with hφ
-  letI alg : Algebra k Γ(C, ⊤) := φ.hom.toAlgebra
+  let alg : Algebra k Γ(C, ⊤) := φ.hom.toAlgebra
   have hbij : Function.Bijective (Scheme.ΓSpecIso (CommRingCat.of k)).inv.hom :=
     ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso (CommRingCat.of k)).inv
   have hFin : φ.hom.Finite := by
@@ -1859,8 +1831,8 @@ theorem finrank_sections_eq {C : Scheme.{u}} (z : C ⟶ Spec (CommRingCat.of k))
   have hz : z = C.isoSpec.hom ≫ Spec.map φ := by
     rw [hφ, Spec.map_comp, ← Category.assoc, Scheme.isoSpec_hom_naturality, Category.assoc,
       Scheme.isoSpec_Spec_hom, ← Spec.map_comp, Iso.inv_hom_id, Spec.map_id, Category.comp_id]
-  haveI : IsFinite (Spec.map φ) := (IsFinite.SpecMap_iff φ).2 hFin
-  haveI : Flat (Spec.map φ) := Flat.SpecMap_iff.2 hFlatFrameAtMovingPoint
+  have : IsFinite (Spec.map φ) := (IsFinite.SpecMap_iff φ).2 hFin
+  have : Flat (Spec.map φ) := Flat.SpecMap_iff.2 hFlatFrameAtMovingPoint
   obtain ⟨s⟩ := (inferInstance : Nonempty ↥(Spec (CommRingCat.of k)))
   have h1 := hrank s
   rw [hz, Scheme.Hom.finrank_comp_left_of_isIso, Scheme.Hom.finrank_SpecMap_eq_finrank hFin hFlatFrameAtMovingPoint] at h1
@@ -1871,16 +1843,16 @@ theorem finrank_sections_eq {C : Scheme.{u}} (z : C ⟶ Spec (CommRingCat.of k))
   rw [← h2, h1]
 
 theorem flat_of_field {C : Scheme.{u}} (z : C ⟶ Spec (CommRingCat.of k)) [IsFinite z] : Flat z := by
-  haveI : IsAffine C := isAffine_of_isAffineHom z
+  have : IsAffine C := isAffine_of_isAffineHom z
   set φ : CommRingCat.of k ⟶ Γ(C, ⊤) := (Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ z.appTop with hφ
   have hFlatFrameAtMovingPoint : φ.hom.Flat := by
-    letI : Algebra k Γ(C, ⊤) := φ.hom.toAlgebra
+    let : Algebra k Γ(C, ⊤) := φ.hom.toAlgebra
     have : Module.Flat k Γ(C, ⊤) := inferInstance
     exact this
   have hz : z = C.isoSpec.hom ≫ Spec.map φ := by
     rw [hφ, Spec.map_comp, ← Category.assoc, Scheme.isoSpec_hom_naturality, Category.assoc,
       Scheme.isoSpec_Spec_hom, ← Spec.map_comp, Iso.inv_hom_id, Spec.map_id, Category.comp_id]
-  haveI : Flat (Spec.map φ) := Flat.SpecMap_iff.2 hFlatFrameAtMovingPoint
+  have : Flat (Spec.map φ) := Flat.SpecMap_iff.2 hFlatFrameAtMovingPoint
   rw [hz]; infer_instance
 
 end RankSumBridge
@@ -1894,19 +1866,19 @@ theorem solution
         Module.length (X.presheaf.stalk (x.1.base (IsLocalRing.closedPoint k)))
           (X.presheaf.stalk (x.1.base (IsLocalRing.closedPoint k))) := by
   classical
-  haveI : IsAffine X := isAffine_of_isAffineHom f
-  haveI : Flat f := flat_of_field f
+  have : IsAffine X := isAffine_of_isAffineHom f
+  have : Flat f := flat_of_field f
 
-  haveI : Subsingleton ↥(Spec (CommRingCat.of k)) := inferInstanceAs (Subsingleton (PrimeSpectrum k))
+  have : Subsingleton ↥(Spec (CommRingCat.of k)) := inferInstanceAs (Subsingleton (PrimeSpectrum k))
   obtain ⟨hfinS, hrank⟩ := finrank_sections_eq f (f.finrank s) (fun s' => by rw [Subsingleton.elim s' s])
-  letI alg : Algebra k Γ(X, ⊤) := ((Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ f.appTop).hom.toAlgebra
-  haveI : Module.Finite k Γ(X, ⊤) := hfinS
-  haveI : IsArtinianRing Γ(X, ⊤) := isArtinian_of_tower k inferInstance
-  haveI : Fintype (PrimeSpectrum Γ(X, ⊤)) := Fintype.ofFinite _
+  let alg : Algebra k Γ(X, ⊤) := ((Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ f.appTop).hom.toAlgebra
+  have : Module.Finite k Γ(X, ⊤) := hfinS
+  have : IsArtinianRing Γ(X, ⊤) := isArtinian_of_tower k inferInstance
+  have : Fintype (PrimeSpectrum Γ(X, ⊤)) := Fintype.ofFinite _
 
   rw [← hrank, finrank_eq_sum_length_localization (k := k) Γ(X, ⊤)]
 
-  haveI : IsLocallyArtinian X := IsLocallyArtinian.of_locallyQuasiFinite f
+  have : IsLocallyArtinian X := IsLocallyArtinian.of_locallyQuasiFinite f
   have hcl : closedPoints X = Set.univ := closedPoints_eq_univ
 
   have hU : IsAffineOpen (⊤ : X.Opens) := isAffineOpen_top X
@@ -1915,13 +1887,13 @@ theorem solution
       ⟨fun x => ⟨x.1, trivial⟩, fun x => ⟨x.1, hcl.symm ▸ Set.mem_univ _⟩, fun x => rfl, fun x => rfl⟩
   let E₂ : ↥(⊤ : X.Opens) ≃ PrimeSpectrum Γ(X, ⊤) := (Scheme.homeoOfIso hU.isoSpec).toEquiv
   let E := E₁.trans E₂
-  haveI : Fintype {x : Spec (CommRingCat.of k) ⟶ X // x ≫ f = 𝟙 (Spec (CommRingCat.of k))} := Fintype.ofEquiv _ E.symm
+  have : Fintype {x : Spec (CommRingCat.of k) ⟶ X // x ≫ f = 𝟙 (Spec (CommRingCat.of k))} := Fintype.ofEquiv _ E.symm
   rw [finsum_eq_sum_of_fintype, ← Equiv.sum_comp E]
   refine Finset.sum_congr rfl fun y _ => ?_
 
   have hEy : y.1.base (IsLocalRing.closedPoint k) = (E₁ y).1 := rfl
   have hpy : E y = hU.primeIdealOf (E₁ y) := rfl
-  haveI := hU.isLocalization_stalk (E₁ y)
+  have := hU.isLocalization_stalk (E₁ y)
   rw [hEy, hpy]
   exact length_self_eq_of_ringEquiv (IsLocalization.algEquiv (hU.primeIdealOf (E₁ y)).asIdeal.primeCompl
       (Localization.AtPrime (hU.primeIdealOf (E₁ y)).asIdeal) (X.presheaf.stalk (E₁ y).1)).toRingEquiv
@@ -1957,7 +1929,7 @@ namespace F6Bridge
 
 theorem length_self_eq_of_ringEquiv {A : Type v} {B : Type w} [CommRing A] [CommRing B] (e : A ≃+* B) :
     Module.length A A = Module.length B B := by
-  letI : Algebra A B := e.toRingHom.toAlgebra
+  let : Algebra A B := e.toRingHom.toAlgebra
   have h1 : Module.length A B = Module.length B B :=
     Module.length_eq_of_surjective (S := A) (R := B) (M := B) e.surjective
   rw [← h1]
@@ -1988,11 +1960,11 @@ theorem solution
           ((A.presheaf.stalk (κ.base y')) ⧸ RingHom.ker (κ.stalkMap y').hom)).toNat : ℤ) := by
   classical
 
-  haveI : IsLocallyArtinian K := IsLocallyArtinian.of_locallyQuasiFinite (κ ≫ f)
-  haveI : IsAffine K := isAffine_of_isAffineHom (κ ≫ f)
-  haveI : DiscreteTopology K := inferInstance
-  haveI : Finite K := finite_of_compact_of_discrete
-  letI : Fintype K := Fintype.ofFinite K
+  have : IsLocallyArtinian K := IsLocallyArtinian.of_locallyQuasiFinite (κ ≫ f)
+  have : IsAffine K := isAffine_of_isAffineHom (κ ≫ f)
+  have : DiscreteTopology K := inferInstance
+  have : Finite K := finite_of_compact_of_discrete
+  let : Fintype K := Fintype.ofFinite K
   refine ⟨Finset.univ, fun y' => Finset.mem_univ y', fun y' => ?_, ?_⟩
   · rw [← Set.image_singleton]
     exact κ.isClosedEmbedding.isClosedMap _ (isClosed_discrete _)
@@ -2002,7 +1974,7 @@ theorem solution
   have hcl : ∀ y : K, y ∈ closedPoints K := fun y => (mem_closedPoints_iff).mpr (isClosed_discrete _)
   let E : {x : Spec (CommRingCat.of k) ⟶ K // x ≫ (κ ≫ f) = 𝟙 (Spec (CommRingCat.of k))} ≃ K :=
     (pointEquivClosedPoint (κ ≫ f)).trans (Equiv.subtypeUnivEquiv hcl)
-  letI : Fintype {x : Spec (CommRingCat.of k) ⟶ K // x ≫ (κ ≫ f) = 𝟙 (Spec (CommRingCat.of k))} :=
+  let : Fintype {x : Spec (CommRingCat.of k) ⟶ K // x ≫ (κ ≫ f) = 𝟙 (Spec (CommRingCat.of k))} :=
     Fintype.ofEquiv K E.symm
   rw [finsum_eq_sum_of_fintype] at h6
   replace h6 := h6.trans (Fintype.sum_equiv E _
@@ -2018,14 +1990,14 @@ theorem solution
   have hne : ∀ y' ∈ (Finset.univ : Finset K), Module.length (A.presheaf.stalk (κ.base y'))
       ((A.presheaf.stalk (κ.base y')) ⧸ RingHom.ker (κ.stalkMap y').hom) ≠ ⊤ := by
     intro y' hy'
-    refine ne_top_of_le_ne_top (ENat.coe_ne_top ((κ ≫ f).finrank (IsLocalRing.closedPoint k))) ?_
+    refine ne_top_of_le_ne_top (ENat.natCast_ne_top ((κ ≫ f).finrank (IsLocalRing.closedPoint k))) ?_
     rw [h6]
     exact Finset.single_le_sum (f := fun y' : K => Module.length (A.presheaf.stalk (κ.base y'))
       ((A.presheaf.stalk (κ.base y')) ⧸ RingHom.ker (κ.stalkMap y').hom)) (fun _ _ => zero_le) hy'
   have hnat : (κ ≫ f).finrank (IsLocalRing.closedPoint k) =
       ∑ y' ∈ (Finset.univ : Finset K), (Module.length (A.presheaf.stalk (κ.base y'))
         ((A.presheaf.stalk (κ.base y')) ⧸ RingHom.ker (κ.stalkMap y').hom)).toNat := by
-    rw [← ENat.toNat_sum hne, ← h6, ENat.toNat_coe]
+    rw [← ENat.toNat_sum hne, ← h6, ENat.toNat_natCast]
   rw [hnat, Nat.cast_sum]
 end S_AlgebraicGeometry_IsClosedImmersion_exists_finset_finrank_comp_eq_sum_toNat_length_stalk_quotient_ker_stalkMap
 end FermatProofs
@@ -2066,7 +2038,7 @@ theorem height_eq_card_of_isMaximal (K : Type u) [Field K] :
   | of_equiv e ih =>
     intro 𝔪 _
     let f := (MvPolynomial.renameEquiv K e).toRingEquiv
-    haveI : (𝔪.comap f.toRingHom).IsMaximal := Ideal.comap_isMaximal_of_surjective _ f.surjective
+    have : (𝔪.comap f.toRingHom).IsMaximal := Ideal.comap_isMaximal_of_surjective _ f.surjective
     have h1 := ih (𝔪.comap f.toRingHom)
     rw [show 𝔪.comap f.toRingHom = 𝔪.comap f from rfl, RingEquiv.height_comap] at h1
     rw [h1, Nat.card_congr e]
@@ -2074,7 +2046,7 @@ theorem height_eq_card_of_isMaximal (K : Type u) [Field K] :
     intro 𝔪 _
     let f := (MvPolynomial.isEmptyAlgEquiv K PEmpty).toRingEquiv
     have hbot : 𝔪.map f = ⊥ := by
-      haveI : (𝔪.map (f : MvPolynomial PEmpty K →+* K)).IsMaximal := Ideal.map_isMaximal_of_equiv f
+      have : (𝔪.map (f : MvPolynomial PEmpty K →+* K)).IsMaximal := Ideal.map_isMaximal_of_equiv f
       exact (Ideal.map (f : MvPolynomial PEmpty K →+* K) 𝔪).eq_bot_of_prime
     have := RingEquiv.height_map f 𝔪
     rw [hbot, Ideal.height_bot] at this
@@ -2085,8 +2057,8 @@ theorem height_eq_card_of_isMaximal (K : Type u) [Field K] :
     intro 𝔪 _
     let f := (MvPolynomial.optionEquivLeft K α).toRingEquiv
     set P : Ideal (Polynomial (MvPolynomial α K)) := 𝔪.map f with hP
-    haveI : P.IsMaximal := Ideal.map_isMaximal_of_equiv f
-    haveI : (P.under (MvPolynomial α K)).IsMaximal := Polynomial.isMaximal_comap_C_of_isJacobsonRing P
+    have : P.IsMaximal := Ideal.map_isMaximal_of_equiv f
+    have : (P.under (MvPolynomial α K)).IsMaximal := Polynomial.isMaximal_comap_C_of_isJacobsonRing P
     have h1 := Polynomial.height_eq_height_add_one (P.under (MvPolynomial α K)) P
     rw [ih (P.under (MvPolynomial α K))] at h1
     rw [← RingEquiv.height_map f 𝔪, ← hP, h1, Nat.card_eq_fintype_card (α := Option α), Fintype.card_option,
@@ -2101,7 +2073,7 @@ theorem card_le_height_add_card {K : Type u} [Field K] {S : Type u} [CommRing S]
   let A := P.Ring
   have hsurj : Function.Surjective (algebraMap P.Ring S) := P.algebraMap_surjective
   let 𝔪 : Ideal P.Ring := 𝔭.comap (algebraMap P.Ring S)
-  haveI : 𝔪.IsMaximal := Ideal.comap_isMaximal_of_surjective _ hsurj
+  have : 𝔪.IsMaximal := Ideal.comap_isMaximal_of_surjective _ hsurj
   have hI : P.ker ≤ 𝔪 := fun a ha => by
     show algebraMap P.Ring S a ∈ 𝔭
     rw [show algebraMap P.Ring S a = 0 from ha]; exact 𝔭.zero_mem
@@ -2152,18 +2124,18 @@ theorem solution
   subst hUtop
 
   set x' : (V : X.Opens) := ⟨x, hxV⟩ with hx'
-  haveI h𝔭max : (hV.primeIdealOf x').asIdeal.IsMaximal := hV.primeIdealOf_isMaximal_of_isClosed x' hx
-  letI algSt : Algebra Γ(X, V) (X.presheaf.stalk x'.1) := TopCat.Presheaf.algebra_section_stalk X.presheaf x'
-  haveI := hV.isLocalization_stalk x'
+  have h𝔭max : (hV.primeIdealOf x').asIdeal.IsMaximal := hV.primeIdealOf_isMaximal_of_isClosed x' hx
+  let algSt : Algebra Γ(X, V) (X.presheaf.stalk x'.1) := TopCat.Presheaf.algebra_section_stalk X.presheaf x'
+  have := hV.isLocalization_stalk x'
   have hdim : ringKrullDim (X.presheaf.stalk x'.1) = (hV.primeIdealOf x').asIdeal.height :=
     IsLocalization.AtPrime.ringKrullDim_eq_height (hV.primeIdealOf x').asIdeal (X.presheaf.stalk x'.1)
 
-  letI alg : Algebra Γ(Spec (CommRingCat.of k), ⊤) Γ(X, V) := (f.appLE ⊤ V hle).hom.toAlgebra
+  let alg : Algebra Γ(Spec (CommRingCat.of k), ⊤) Γ(X, V) := (f.appLE ⊤ V hle).hom.toAlgebra
   have hSS : Algebra.IsStandardSmoothOfRelativeDimension g Γ(Spec (CommRingCat.of k), ⊤) Γ(X, V) := hstd
   obtain ⟨ι, σ, _, _, P, hP⟩ := hSS.out
   have hF : IsField Γ(Spec (CommRingCat.of k), ⊤) :=
     MulEquiv.isField (Field.toIsField k) (Scheme.ΓSpecIso (CommRingCat.of k)).commRingCatIsoToRingEquiv.toMulEquiv
-  letI : Field Γ(Spec (CommRingCat.of k), ⊤) := hF.toField
+  let : Field Γ(Spec (CommRingCat.of k), ⊤) := hF.toField
 
   have hlow : (Nat.card ι : ℕ∞) ≤ (hV.primeIdealOf x').asIdeal.height + Nat.card σ :=
     card_le_height_add_card P (hV.primeIdealOf x').asIdeal
@@ -2240,8 +2212,8 @@ theorem exists_isRegular_ofList_eq_maximalIdeal_stalk_of_isClosed
     ∃ rs : List (X.presheaf.stalk x),
       Ideal.ofList rs = maximalIdeal (X.presheaf.stalk x) ∧ rs.length = g ∧
         RingTheory.Sequence.IsRegular (X.presheaf.stalk x) rs := by
-  haveI : Smooth f := SmoothOfRelativeDimension.smooth (n := g) (f := f)
-  haveI : IsRegularLocalRing (X.presheaf.stalk x) := Smooth.isRegularLocalRing_stalk (f := f) x
+  have : Smooth f := SmoothOfRelativeDimension.smooth (n := g) (f := f)
+  have : IsRegularLocalRing (X.presheaf.stalk x) := Smooth.isRegularLocalRing_stalk (f := f) x
   obtain ⟨rs, hof, hlen, hreg⟩ := RegularFlatLocalAscent.exists_isRegular_ofList_eq_maximalIdeal (X.presheaf.stalk x)
   refine ⟨rs, hof, ?_, hreg⟩
   have h1 : (((maximalIdeal (X.presheaf.stalk x)).spanFinrank : ℕ∞) : WithBot ℕ∞) = ringKrullDim (X.presheaf.stalk x) :=
@@ -2338,9 +2310,9 @@ theorem perPointGeo
   have e0 := Classical.choice he0
   have hT3 := exists_pow_maximalIdeal_smul_cech_sliceAt_stalk_eq_bot K f L hc hA g M hM κ hκ hfin hK N hN 𝒦 h𝒦 (κ.base y')
   obtain ⟨n, hn0, hnS⟩ := hT3
-  haveI : Smooth f := SmoothOfRelativeDimension.smooth (n := g) (f := f)
-  haveI hRL : IsRegularLocalRing (↥(A.presheaf.stalk (κ.base y'))) := Smooth.isRegularLocalRing_stalk (f := f) (κ.base y')
-  haveI : IsNoetherianRing (↥(A.presheaf.stalk (κ.base y'))) := IsRegularLocalRing.toIsNoetherian
+  have : Smooth f := SmoothOfRelativeDimension.smooth (n := g) (f := f)
+  have hRL : IsRegularLocalRing (↥(A.presheaf.stalk (κ.base y'))) := Smooth.isRegularLocalRing_stalk (f := f) (κ.base y')
+  have : IsNoetherianRing (↥(A.presheaf.stalk (κ.base y'))) := IsRegularLocalRing.toIsNoetherian
   exact perPointAlg _ g Kc hbdd δ hdd _ _ e0 heS n
     (fun a ha z => smul_eq_zero_of_equiv' e0 _ hn0 a ha z)
     (fun i a ha q => smul_eq_zero_of_equiv' (Classical.choice (heS i)) _ (hnS i) a ha q)
@@ -2362,8 +2334,8 @@ theorem solution
         (mumfordBundle f L M ⊗ (Scheme.Modules.pullback (pullback.snd f f)).obj N)).eulerChar 𝔚 =
       (-1) ^ g * ((κ ≫ f).finrank (IsLocalRing.closedPoint K) : ℤ) := by
   classical
-  haveI := hκ
-  haveI := hfin
+  have := hκ
+  have := hfin
 
   have hcov := AbelianSchemePropertyBundle.exists_orderedAffineCover_card_eq K f hA g
   obtain ⟨𝒦, h𝒦⟩ := hcov

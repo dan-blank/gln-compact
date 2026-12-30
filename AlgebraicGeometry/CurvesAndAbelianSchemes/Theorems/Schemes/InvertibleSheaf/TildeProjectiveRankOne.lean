@@ -1,9 +1,5 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.LocallyFreeOfRank
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.LocallyFree.RankOneIffInvertible
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.LocallyFree.Tilde
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_isInvertible_tilde_of_projective_rankOne
 attribute [-simp] AlgebraicGeometry.tilde.functorCompPullbackSpecIso_app

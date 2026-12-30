@@ -1,4 +1,3 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisedAbelianScheme
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section

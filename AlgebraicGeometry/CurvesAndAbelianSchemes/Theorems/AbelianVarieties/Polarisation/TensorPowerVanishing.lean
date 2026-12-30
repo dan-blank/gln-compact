@@ -1,27 +1,7 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationPicZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationRosati
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackMonoidalBasic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.TensorMonoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.DualMonoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisedAbelianScheme
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.MonoidalLocalization
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.TensorPower
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.OfModules
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PolarisationKernel.MemIffTranslateIso
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.CategoryTheory.Monoidal.TensorInverseUnique
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.RelativeGroupLaw.JacobianTranslationMul
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.EulerCharacteristic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.FinrankIsoPullback
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechFiniteness.LocallyTrivial
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.Polarisation.SymmetricTensorPowerVanishing
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PicZero.SymmetricTwist
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PicZero.TranslateSurjective
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.RelativeGroupLaw.JacobianRelativeDimensionOverField
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmoothRelativeDimension.KrullFibreDimension
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.TensorPowerMonoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModulePullback.TensorPowerMonoidal
 section
 namespace FermatProofs.S_AlgebraicGeometry_Polarisation_nonempty_phi_tensor_iso_phi_of_inPicZero
 
@@ -153,9 +133,9 @@ theorem solution
     letI : Module k Γ(𝓝, ⊤) := Module.compHom _ (algebraMap k Γ(A, ⊤))
     Module.finrank k Γ(𝓝, ⊤) = Module.finrank k Γ(𝓜, ⊤) := by
   classical
-  letI alg : Algebra k Γ(A, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ le_top).hom.toAlgebra
-  letI modM : Module k Γ(𝓜, ⊤) := Module.compHom _ (algebraMap k Γ(A, ⊤))
-  letI modN : Module k Γ(𝓝, ⊤) := Module.compHom _ (algebraMap k Γ(A, ⊤))
+  let alg : Algebra k Γ(A, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ le_top).hom.toAlgebra
+  let modM : Module k Γ(𝓜, ⊤) := Module.compHom _ (algebraMap k Γ(A, ⊤))
+  let modN : Module k Γ(𝓝, ⊤) := Module.compHom _ (algebraMap k Γ(A, ⊤))
   show Module.finrank k Γ(𝓝, ⊤) = Module.finrank k Γ(𝓜, ⊤)
   have halg : ∀ c : k, algebraMap k Γ(A, ⊤) c = f.appLE ⊤ ⊤ le_top ((Scheme.ΓSpecIso (.of k)).inv c) := fun _ => rfl
 
@@ -165,7 +145,7 @@ theorem solution
     rw [hΦ, ← RelativeGroupLaw.translate_mul, L.mul_inv_cancel, RelativeGroupLaw.translate_one]
   have h2 : L.translate (L.inv _ x) ≫ Φ = 𝟙 A := by
     rw [hΦ, ← RelativeGroupLaw.translate_mul, L.inv_mul_cancel, RelativeGroupLaw.translate_one]
-  haveI : IsIso Φ := ⟨⟨L.translate (L.inv _ x), h1, h2⟩⟩
+  have : IsIso Φ := ⟨⟨L.translate (L.inv _ x), h1, h2⟩⟩
 
   have hge : (⊤ : A.Opens) ≤ Φ ''ᵁ ⊤ := by
     intro y _
@@ -274,10 +254,10 @@ theorem solution
     (𝒰 : A.OrderedAffineCover) (i : ℕ) :
     Subsingleton ((OModulePresheaf.ofModules f 𝓜).HSucc 𝒰 i) := by
   classical
-  haveI : IsProper f := hA.proper
+  have : IsProper f := hA.proper
 
   have hT : L.translate x ≫ f = f := L.translate_over x
-  haveI : IsIso (L.translate x) := by
+  have : IsIso (L.translate x) := by
     refine ⟨⟨L.translate (L.inv (𝟙 _) x), ?_, ?_⟩⟩
     · rw [← L.translate_mul, L.mul_inv_cancel, L.translate_one]
     · rw [← L.translate_mul, L.inv_mul_cancel, L.translate_one]
@@ -286,8 +266,8 @@ theorem solution
     AlgebraicGeometry.OModulePresheaf.cechFinite_ofModules_of_locallyTrivial f 𝓜 h𝓜.exists_trivialization 𝒰
   have hfin' : (OModulePresheaf.ofModules f ((Scheme.Modules.pullback (L.translate x)).obj 𝓜)).CechFinite 𝒰 :=
     AlgebraicGeometry.OModulePresheaf.cechFinite_ofModules_of_locallyTrivial f _ (h𝓜.pullback _).exists_trivialization 𝒰
-  haveI : Module.Finite k ((OModulePresheaf.ofModules f 𝓜).HSucc 𝒰 i) := hfin.2 i
-  haveI : Module.Finite k ((OModulePresheaf.ofModules f ((Scheme.Modules.pullback (L.translate x)).obj 𝓜)).HSucc 𝒰 i) :=
+  have : Module.Finite k ((OModulePresheaf.ofModules f 𝓜).HSucc 𝒰 i) := hfin.2 i
+  have : Module.Finite k ((OModulePresheaf.ofModules f ((Scheme.Modules.pullback (L.translate x)).obj 𝓜)).HSucc 𝒰 i) :=
     hfin'.2 i
 
   have hrk := AlgebraicGeometry.OModulePresheaf.cechFinrank_ofModules_pullback_eq_of_isIso f (L.translate x) 𝓜 h𝓜 𝒰 𝒰 (i + 1)
@@ -373,9 +353,9 @@ theorem solution
     Subsingleton ((OModulePresheaf.ofModules f 𝓝).HSucc 𝒰 i) := by
   classical
 
-  haveI : Smooth f := hA.smooth
+  have : Smooth f := hA.smooth
   obtain ⟨g, hg⟩ := GoodReductionJacobian.RelativeGroupLaw.exists_smoothOfRelativeDimension_of_smooth L
-  haveI := hg
+  have := hg
   have hdim : ∀ s : ↥(Spec (CommRingCat.of k)), topologicalKrullDim ↥(f.base ⁻¹' {s}) = g := by
     intro s
     refine AlgebraicGeometry.SmoothOfRelativeDimension.topologicalKrullDim_preimage_singleton_eq f g s ?_

@@ -1,15 +1,9 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisedAbelianScheme
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.EndomorphismExtension
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.EndomorphismDegree
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Basic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationRosati
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationPicZero
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjPresentation.DeterminedBySections
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjPresentation.BaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjPresentation.TransportIso
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafSections.FiniteOfProper
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.LocallyIsomorphicOnBase.IffIsoOverField
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_GoodReductionJacobian_AbelianSchemePropertyBundle_exists_schemeHomOverNpow_eq_schemeHomOverId_of_isIso_of_pullback_iso_of_finite
 attribute [-instance] AlgebraicGeometry.OModulePresheaf.isScalarTower AlgebraicGeometry.Scheme.OrderedAffineCover.instLinearOrder AlgebraicGeometry.OModulePresheaf.module AlgebraicGeometry.Scheme.OrderedAffineCover.instFintype AlgebraicGeometry.Scheme.OrderedAffineCover.instFintypeIdx AlgebraicGeometry.OModulePresheaf.addCommGroup AlgebraicGeometry.Scheme.OrderedAffineCover.instDecidableEqIdx AlgebraicGeometry.OModulePresheaf.moduleSections TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free AlgebraicGeometry.OModulePresheaf.instSubsingletonObjZero AlgebraicGeometry.OModulePresheaf.Leray.relAltC_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltCechDifferential_modΓ AlgebraicGeometry.OModulePresheaf.Leray.relAltC_modΓ AlgebraicGeometry.OModulePresheaf.Leray.biC_abGrp AlgebraicGeometry.OModulePresheaf.Leray.relAltH_modΓ
@@ -51,7 +45,7 @@ theorem main
         (Scheme.Modules.pullback (f ⁻¹ᵁ U).ι).obj M)) :
     ∃ m : ℕ, m ≠ 0 ∧ NeronModelInfra.schemeHomOverNpow σ m = NeronModelInfra.schemeHomOverId f := by
   classical
-  haveI := hσiso
+  have := hσiso
   obtain ⟨N, 𝔓, h𝔓⟩ := hci
 
   obtain ⟨φ⟩ := (AlgebraicGeometry.Polarisation.locIsoOnBase_iff_nonempty_iso_of_field f
@@ -74,7 +68,7 @@ theorem main
   have step : ∀ i : ℕ, ∃ 𝔔 : M.ProjPresentation f N,
       𝔔.toProj ≫ ProjSpace.map k₀ k₀ N = (schemeHomOverNpow σ i).1 ≫ 𝔓.toProj := by
     intro i
-    haveI : IsIso (schemeHomOverNpow σ i).1 := npow_isIso σ i
+    have : IsIso (schemeHomOverNpow σ i).1 := npow_isIso σ i
     obtain ⟨φi⟩ := hiso i
     have sq : IsPullback (schemeHomOverNpow σ i).1 f f (Spec.map (CommRingCat.ofHom (algebraMap k₀ k₀))) := by
       rw [hsq1]
@@ -84,11 +78,11 @@ theorem main
     exact ⟨𝔔, by rw [hQto, htoProj]⟩
   choose Q hQ using step
 
-  haveI : IsProper f := hA.proper
+  have : IsProper f := hA.proper
   have hfin : Finite (Γ(M, ⊤)) := by
-    letI : Algebra k₀ Γ(A, ⊤) := ((Scheme.ΓSpecIso (.of k₀)).inv ≫ f.appLE ⊤ ⊤ le_top).hom.toAlgebra
-    letI : Module k₀ Γ(M, ⊤) := Module.compHom _ (algebraMap k₀ Γ(A, ⊤))
-    haveI := Scheme.Modules.IsInvertible.finite_sections_of_isProper k₀ f M hM
+    let : Algebra k₀ Γ(A, ⊤) := ((Scheme.ΓSpecIso (.of k₀)).inv ≫ f.appLE ⊤ ⊤ le_top).hom.toAlgebra
+    let : Module k₀ Γ(M, ⊤) := Module.compHom _ (algebraMap k₀ Γ(A, ⊤))
+    have := Scheme.Modules.IsInvertible.finite_sections_of_isProper k₀ f M hM
     exact Module.finite_of_finite k₀
 
   obtain ⟨i, j, hne, hij⟩ := Finite.exists_ne_map_eq_of_infinite (fun i : ℕ => (Q i).σ)
@@ -96,7 +90,7 @@ theorem main
     Scheme.Modules.ProjPresentation.toProj_eq_of_forall_sections_eq (Q i) (Q j) (fun l => congrFun hij l)
   have hcomp : (schemeHomOverNpow σ i).1 ≫ 𝔓.toProj = (schemeHomOverNpow σ j).1 ≫ 𝔓.toProj := by
     rw [← hQ i, ← hQ j, htp]
-  haveI : Mono 𝔓.toProj := inferInstance
+  have : Mono 𝔓.toProj := inferInstance
   have heq : (schemeHomOverNpow σ i).1 = (schemeHomOverNpow σ j).1 := (cancel_mono _).mp hcomp
 
   have finish : ∀ a b : ℕ, a < b → (schemeHomOverNpow σ a).1 = (schemeHomOverNpow σ b).1 →
@@ -104,7 +98,7 @@ theorem main
     intro a b hab hval
     obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_lt hab
     refine ⟨m + 1, Nat.succ_ne_zero m, ?_⟩
-    haveI : IsIso (schemeHomOverNpow σ a).1 := npow_isIso σ a
+    have : IsIso (schemeHomOverNpow σ a).1 := npow_isIso σ a
     apply Subtype.ext
     rw [schemeHomOverId_coe]
     have h2 := hval

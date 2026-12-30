@@ -306,7 +306,7 @@ theorem rTensor_injective_of_torOne_isZero
     (ModuleCat.ofHom (LinearMap.range e).mkQ)
     (by
       have hz : (LinearMap.range e).mkQ ∘ₗ e = 0 := LinearMap.ext fun a => by
-        simpa [Submodule.Quotient.mk_eq_zero] using LinearMap.mem_range_self e a
+        simp [Submodule.Quotient.mk_eq_zero]
       rw [← ModuleCat.ofHom_comp, hz]
       rfl) with hS₀def
   have hS : S₀.ShortExact := by
@@ -317,11 +317,11 @@ theorem rTensor_injective_of_torOne_isZero
   obtain ⟨P⟩ : Nonempty (ProjectiveResolution (ModuleCat.of R M)) :=
     HasProjectiveResolution.out
   have hδ : torLES_torDelta P S₀ hS 0 = 0 := h1.eq_of_src _ _
-  haveI hmono : Mono (((Tor (ModuleCat.{0} R) 0).map S₀.f).app (ModuleCat.of R M)) :=
+  have hmono : Mono (((Tor (ModuleCat.{0} R) 0).map S₀.f).app (ModuleCat.of R M)) :=
     (torLES_tor_exact₁ P S₀ hS 0).mono_g hδ
-  haveI : PreservesFiniteColimits ((curriedTensor (ModuleCat.{0} R)).obj S₀.X₁) :=
+  have : PreservesFiniteColimits ((curriedTensor (ModuleCat.{0} R)).obj S₀.X₁) :=
     PreservesColimitsOfSize.preservesFiniteColimits _
-  haveI : PreservesFiniteColimits ((curriedTensor (ModuleCat.{0} R)).obj S₀.X₂) :=
+  have : PreservesFiniteColimits ((curriedTensor (ModuleCat.{0} R)).obj S₀.X₂) :=
     PreservesColimitsOfSize.preservesFiniteColimits _
   have hsq := torZero_map_fromLeftDerivedZero_naturality P S₀.f
   have hfac : ((curriedTensor (ModuleCat.{0} R)).map S₀.f).app (ModuleCat.of R M) =
@@ -332,9 +332,9 @@ theorem rTensor_injective_of_torOne_isZero
         (ModuleCat.of R M)) :=
     (IsIso.eq_inv_comp (((curriedTensor (ModuleCat.{0} R)).obj
       S₀.X₁).fromLeftDerivedZero.app (ModuleCat.of R M))).mpr hsq.symm
-  haveI hmono₂ : Mono (((curriedTensor (ModuleCat.{0} R)).obj S₀.X₂).fromLeftDerivedZero.app
+  have hmono₂ : Mono (((curriedTensor (ModuleCat.{0} R)).obj S₀.X₂).fromLeftDerivedZero.app
       (ModuleCat.of R M)) := IsIso.mono_of_iso _
-  haveI hmono₁ : Mono (inv (((curriedTensor (ModuleCat.{0} R)).obj
+  have hmono₁ : Mono (inv (((curriedTensor (ModuleCat.{0} R)).obj
       S₀.X₁).fromLeftDerivedZero.app (ModuleCat.of R M))) := IsIso.mono_of_iso _
   have hm2 : Mono (((curriedTensor (ModuleCat.{0} R)).map S₀.f).app (ModuleCat.of R M)) := by
     rw [hfac]
@@ -351,8 +351,8 @@ theorem isSemisimpleModule_of_isTorsionBySet_isMaximal
     (I : Ideal R) [I.IsMaximal] (M : Type) [AddCommGroup M] [Module R M]
     (htor : Module.IsTorsionBySet R M (I : Set R)) :
     IsSemisimpleModule R M := by
-  letI := htor.module
-  letI : Field (R ⧸ I) := Ideal.Quotient.field I
+  let := htor.module
+  let : Field (R ⧸ I) := Ideal.Quotient.field I
   exact htor.isSemisimpleModule_iff.mp inferInstance
 
 theorem isFiniteLength_of_finite_of_torsionBySet_pow
@@ -364,7 +364,7 @@ theorem isFiniteLength_of_finite_of_torsionBySet_pow
   induction n with
   | zero =>
     intro M _ _ _ htor
-    haveI : Subsingleton M := by
+    have : Subsingleton M := by
       refine ⟨fun a b => ?_⟩
       have h1 : (1 : R) ∈ ((IsLocalRing.maximalIdeal R ^ 0 : Ideal R) : Set R) := by
         rw [pow_zero, Ideal.one_eq_top]; exact Submodule.mem_top
@@ -389,14 +389,14 @@ theorem isFiniteLength_of_finite_of_torsionBySet_pow
           exact Ideal.mul_mem_mul hr ha
         exact htor (a := ⟨a * r, hmem⟩)
       exact Subtype.ext hav
-    haveI hssN : IsSemisimpleModule R
+    have hssN : IsSemisimpleModule R
         ↥((IsLocalRing.maximalIdeal R ^ n : Ideal R) • ⊤ : Submodule R M) :=
       isSemisimpleModule_of_isTorsionBySet_isMaximal
         (IsLocalRing.maximalIdeal R) _ htorN
-    haveI : Module.Finite R
+    have : Module.Finite R
         ↥((IsLocalRing.maximalIdeal R ^ n : Ideal R) • ⊤ : Submodule R M) :=
       Module.Finite.iff_fg.mpr (IsNoetherian.noetherian _)
-    haveI hartN : IsArtinian R
+    have hartN : IsArtinian R
         ↥((IsLocalRing.maximalIdeal R ^ n : Ideal R) • ⊤ : Submodule R M) := inferInstance
 
     have hquot : IsFiniteLength R
@@ -500,7 +500,7 @@ theorem finite_tensorProduct_left (S : Type) [CommRing S] [Algebra R S]
       obtain ⟨w₁, rfl⟩ := h₁
       obtain ⟨w₂, rfl⟩ := h₂
       exact ⟨w₁ + w₂, map_add _ _ _⟩
-  haveI : Module.Finite S (M ⊗[R] (Fin n → R)) :=
+  have : Module.Finite S (M ⊗[R] (Fin n → R)) :=
     Module.Finite.equiv (TensorProduct.piScalarRight R S M (Fin n)).symm
   exact Module.Finite.of_surjective _ hsurj
 
@@ -551,15 +551,15 @@ theorem flat_of_finiteLength_torOne_isZero (R' S M : Type) [CommRing R']
       IsZero (((Tor (ModuleCat.{0} R') 1).obj (ModuleCat.of R' N)).obj
         (ModuleCat.of R' M))) :
     Module.Flat R' M := by
-  haveI := hR
-  haveI := hS
-  haveI := hloc
-  haveI := hfin
+  have := hR
+  have := hS
+  have := hloc
+  have := hfin
   rw [Module.Flat.iff_rTensor_injective']
   intro I
   refine (injective_iff_map_eq_zero _).mpr fun x hx => ?_
-  haveI : Module.Finite R' (↥I) := Module.Finite.iff_fg.mpr (IsNoetherian.noetherian I)
-  haveI : Module.Finite S (M ⊗[R'] ↥I) :=
+  have : Module.Finite R' (↥I) := Module.Finite.iff_fg.mpr (IsNoetherian.noetherian I)
+  have : Module.Finite S (M ⊗[R'] ↥I) :=
     finite_tensorProduct_left S M ↥I
   obtain ⟨c, hc⟩ :=
     Ideal.exists_pow_inf_eq_pow_smul (IsLocalRing.maximalIdeal R') (I : Submodule R' R')
@@ -992,9 +992,9 @@ theorem tor0_map_mono_of_rTensor_injective {X X' : ModuleCat.{0} R}
     (hinj : Function.Injective (LinearMap.rTensor Y f.hom)) :
     Mono (((Tor (ModuleCat.{0} R) 0).map f).app Y) := by
   obtain ⟨P⟩ : Nonempty (ProjectiveResolution Y) := HasProjectiveResolution.out
-  haveI : PreservesFiniteColimits ((curriedTensor (ModuleCat.{0} R)).obj X) :=
+  have : PreservesFiniteColimits ((curriedTensor (ModuleCat.{0} R)).obj X) :=
     PreservesColimitsOfSize.preservesFiniteColimits _
-  haveI : PreservesFiniteColimits ((curriedTensor (ModuleCat.{0} R)).obj X') :=
+  have : PreservesFiniteColimits ((curriedTensor (ModuleCat.{0} R)).obj X') :=
     PreservesColimitsOfSize.preservesFiniteColimits _
   have hsq := tor0_tor0_map_fromLeftDerivedZero_naturality P f
   rw [ModuleCat.mono_iff_injective]
@@ -1018,7 +1018,7 @@ theorem tor1_isZero_of_flat_of_rTensor_inj
     (hinj : Function.Injective (LinearMap.rTensor Y S.f.hom)) :
     IsZero (((Tor (ModuleCat.{0} R) 1).obj S.X₃).obj Y) := by
   obtain ⟨P⟩ : Nonempty (ProjectiveResolution Y) := HasProjectiveResolution.out
-  haveI : Mono (((Tor (ModuleCat.{0} R) 0).map S.f).app Y) :=
+  have : Mono (((Tor (ModuleCat.{0} R) 0).map S.f).app Y) :=
     tor0_map_mono_of_rTensor_injective S.f Y hinj
   have hδ : torLES_torDelta P S hS 0 = 0 := by
     rw [← cancel_mono (((Tor (ModuleCat.{0} R) 0).map S.f).app Y),
@@ -1042,7 +1042,7 @@ theorem tor1_isZero_of_tor1_of_rTensor_inj
     (hinj : Function.Injective (LinearMap.rTensor Y S.f.hom)) :
     IsZero (((Tor (ModuleCat.{0} R) 1).obj S.X₃).obj Y) := by
   obtain ⟨P⟩ : Nonempty (ProjectiveResolution Y) := HasProjectiveResolution.out
-  haveI : Mono (((Tor (ModuleCat.{0} R) 0).map S.f).app Y) :=
+  have : Mono (((Tor (ModuleCat.{0} R) 0).map S.f).app Y) :=
     tor0_map_mono_of_rTensor_injective S.f Y hinj
   have hδ : torLES_torDelta P S hS 0 = 0 := by
     rw [← cancel_mono (((Tor (ModuleCat.{0} R) 0).map S.f).app Y),
@@ -1076,7 +1076,7 @@ abbrev IdealRTensorInjective : Prop :=
 theorem torVanish_of_idealRTensorInj (hInj : IdealRTensorInjective) :
     FibrewiseFlatTorOneVanishing := by
   intro R S S' _ _ _ _ _ _ _ _ _ _ _ _ hflat
-  haveI : Module.Flat S (ModuleCat.of S S) := inferInstanceAs (Module.Flat S S)
+  have : Module.Flat S (ModuleCat.of S S) := inferInstanceAs (Module.Flat S S)
   exact tor1_isZero_of_flat_of_rTensor_inj _
     (idealSES_shortExact ((IsLocalRing.maximalIdeal R).map (algebraMap R S)))
     (ModuleCat.of S S') (hInj R S S' hflat)
@@ -1272,14 +1272,14 @@ theorem residueQuotKerTensorInjPinned_proved :
     ResidueQuotKerTensorInjective := by
   intro R S S' _ _ _ _ _ _ _ _ _ _ _ _ I K hflat
 
-  letI : Algebra (S ⧸ I) (S' ⧸ (IsLocalRing.maximalIdeal R).map (algebraMap R S')) :=
+  let : Algebra (S ⧸ I) (S' ⧸ (IsLocalRing.maximalIdeal R).map (algebraMap R S')) :=
     Ideal.Quotient.algebraQuotientOfLEComap (Ideal.map_le_iff_le_comap.mp (le_of_eq
       (by rw [Ideal.map_map, ← IsScalarTower.algebraMap_eq R S S'])))
 
   have heq : I.map (algebraMap S S') = (IsLocalRing.maximalIdeal R).map (algebraMap R S') := by
     rw [Ideal.map_map, ← IsScalarTower.algebraMap_eq R S S']
 
-  haveI : Module.Flat (S ⧸ I) ((S ⧸ I) ⊗[S] S') := by
+  have : Module.Flat (S ⧸ I) ((S ⧸ I) ⊗[S] S') := by
     refine (Module.Flat.equiv_iff ?_).mpr hflat
     exact (Algebra.TensorProduct.quotIdealMapEquivQuotTensor S' I).symm.toLinearEquiv.trans
       { __ := Submodule.quotEquivOfEq _ _ heq
@@ -1312,7 +1312,7 @@ private theorem localFlatnessCriterion_trunkStump {R S M : Type} [CommRing R] [C
     (hR : IsNoetherianRing R) (hS : IsNoetherianRing S)
     (hloc : IsLocalHom (algebraMap R S)) (hfin : Module.Finite S M)
     (hκ : TorOneResidueFieldVanishing R M) : Module.Flat R M := by
-  haveI := hR; haveI := hS; haveI := hloc; haveI := hfin
+  have := hR; have := hS; have := hloc; have := hfin
   exact Module.flat_of_isLocalHom_of_isNoetherianRing_of_finite_of_tor_one_residueField_isZero
     (S := S) hκ
 

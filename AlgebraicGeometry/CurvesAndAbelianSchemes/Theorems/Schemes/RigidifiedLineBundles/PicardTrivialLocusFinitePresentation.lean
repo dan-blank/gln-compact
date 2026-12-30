@@ -1,20 +1,8 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.SubfunctorRepresentability
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.AlgebraicallyTrivial
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationRosati
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.RigidifiedLineBundles.PicardTrivialLocusFromCharts
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Algebra.DirectLimit
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GroupLawDescent.JacobianIntermediateBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Morphisms.PullbackMapIsPullback
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Descent.RigidifiedLineBundleDirectLimit
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GroupLawDescent.JacobianAbelianSchemeFinitelyGeneratedModel
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.NoetherianApproximation.FinitePresentationModel
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.RigidifiedLineBundles.PicardIsomorphismFromOpenCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.GlobalFunctions.JacobianGlobalFunctionsOfBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawTranslation
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheaf.IsomorphismLocusClosed
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.GlobalFunctions.JacobianGlobalFunctionsOfPullback
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.AbelianSchemes.JacobianGeometricallyIntegral
@@ -53,14 +41,14 @@ theorem solution
         obtain ⟨ZU, ιU, hcl, -, hZU⟩ := hloc U
         exact ⟨ZU, ιU, hcl, hZU⟩)
   refine ⟨Z, ι, hι, ?_, hZ⟩
-  haveI := hι
+  have := hι
 
   apply IsZariskiLocalAtTarget.of_iSup_eq_top (P := @LocallyOfFinitePresentation)
     (fun U : X.affineOpens => (U : X.Opens)) (iSup_affineOpens_eq_top X)
   intro U
   obtain ⟨ZU, ιU, hcl, hlfp, hZU⟩ := hloc U
-  haveI := hcl
-  haveI := hlfp
+  have := hcl
+  have := hlfp
 
   have htrivZ : Nonempty ((M.pullbackAlong (⟨(ι ∣_ U) ≫ (U : X.Opens).ι, rfl⟩ :
       SchemeHomOver (((ι ∣_ U) ≫ (U : X.Opens).ι) ≫ g) g)).L ≅
@@ -82,7 +70,7 @@ theorem solution
     rw [← cancel_mono ιU, Category.assoc, hk, hm, Category.id_comp]
   have hkm : k ≫ m = 𝟙 _ := by
     rw [← cancel_mono (ι ∣_ U), Category.assoc, hm, hk, Category.id_comp]
-  haveI : IsIso k := ⟨⟨m, hkm, hmk⟩⟩
+  have : IsIso k := ⟨⟨m, hkm, hmk⟩⟩
   rw [← hk]
   infer_instance
 end S_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_exists_isClosedImmersion_lfp_iff_of_forall_affineOpens_chart
@@ -169,7 +157,7 @@ theorem isDirectLimit (hB : B.FG) : IsDirectLimit (fun i j h => ⇑(φ B i j h))
 theorem g_comp_φ (i j : Idx B) (h : i ≤ j) : (g B j).comp (φ B i j h) = g B i := RingHom.ext fun _ => rfl
 
 private theorem _root_.RigidifiedDescentAux.FGStages.isNoetherianRing [IsNoetherianRing A₀] (i : Idx B) : IsNoetherianRing (G B i) := by
-  haveI := (Subalgebra.fg_iff_finiteType i.1).mp i.2.1
+  have := (Subalgebra.fg_iff_finiteType i.1).mp i.2.1
   exact Algebra.FiniteType.isNoetherianRing A₀ ↥i.1
 
 p2m_export "RigidifiedDescentAux.FGStages" "isNoetherianRing"
@@ -319,10 +307,10 @@ theorem solution
             (pullback.map f ((U : X.Opens).ι ≫ g) f₀ g₀ a u (Spec.map (CommRingCat.ofHom φ)) ha.w.symm hu.w.symm)).obj M₀.L) := by
   classical
 
-  haveI := hA₁.proper
-  haveI : Nonempty (FGStages.Idx S₁) := FGStages.nonempty S₁ hS₁
-  haveI hqc : QuasiCompact (pullback.fst f₁ g₁ ≫ f₁) := inferInstance
-  haveI hqs : QuasiSeparated (pullback.fst f₁ g₁ ≫ f₁) := inferInstance
+  have := hA₁.proper
+  have : Nonempty (FGStages.Idx S₁) := FGStages.nonempty S₁ hS₁
+  have hqc : QuasiCompact (pullback.fst f₁ g₁ ≫ f₁) := inferInstance
+  have hqs : QuasiSeparated (pullback.fst f₁ g₁ ≫ f₁) := inferInstance
 
   have hs₁ : (rigSection f₁ g₁ (L₁.one (𝟙 (Spec (CommRingCat.of ↥S₁))))) ≫ (pullback.fst f₁ g₁ ≫ f₁) = g₁ := rigSection_fst_comp _ _ _
 
@@ -345,7 +333,7 @@ theorem solution
       (FGStages.φ S₁) (FGStages.g S₁) (FGStages.isDirectLimit S₁ hS₁) (⟨S₁, hS₁, le_rfl⟩ : FGStages.Idx S₁)
       (pullback.fst f₁ g₁ ≫ f₁) g₁ (rigSection f₁ g₁ (L₁.one (𝟙 (Spec (CommRingCat.of ↥S₁))))) hs₁ _ h𝓛 htriv
 
-  haveI : IsNoetherianRing (FGStages.G S₁ k) := FGStages.isNoetherianRing S₁ k
+  have : IsNoetherianRing (FGStages.G S₁ k) := FGStages.isNoetherianRing S₁ k
   obtain ⟨A₂, f₂, L₂, hA₂, a₂, ha₂, b, hb, hab, hLa₂, hLb⟩ :=
     GoodReductionJacobian.RelativeGroupLaw.exists_isPullback_comp_eq_mul_eq_of_isPullback_of_comp_eq L
       (algebraMap ↥S₁ R) (FGStages.g S₁ k) (FGStages.φ S₁ (⟨S₁, hS₁, le_rfl⟩ : FGStages.Idx S₁) k hik) (FGStages.g_comp_φ S₁ (⟨S₁, hS₁, le_rfl⟩ : FGStages.Idx S₁) k hik)
@@ -489,13 +477,13 @@ theorem solution
       (A₀ := ℤ) L hA ∅
   obtain ⟨sT, hsT⟩ := hTfg
 
-  haveI : IsAffine ((U : X.Opens) : Scheme.{0}) := U.2
+  have : IsAffine ((U : X.Opens) : Scheme.{0}) := U.2
   obtain ⟨T₂, hyp300, hsT₂, X₁, g₁, u, hlfp, hqc, hqs, hu⟩ :=
     AlgebraicGeometry.exists_fg_subalgebra_isPullback_of_locallyOfFinitePresentation (A₀ := ℤ) ((U : X.Opens).ι ≫ g) sT
   have hT12 : T ≤ T₂ := by rw [← hsT]; exact Algebra.adjoin_le hsT₂
-  haveI := hlfp
-  haveI := hqc
-  haveI := hqs
+  have := hlfp
+  have := hqc
+  have := hqs
 
   have hψ : (algebraMap ↥T₂ R).comp (Subalgebra.inclusion hT12).toRingHom = algebraMap ↥T R := RingHom.ext fun _ => rfl
   obtain ⟨A₂, f₂, L₂, hA₂, a₂, ha₂, b, hb, hab, hLa₂, -⟩ :=
@@ -581,9 +569,9 @@ theorem solution
               (RigidifiedLineBundle.unit (c := f) (ε := L.one (𝟙 (Spec (CommRingCat.of R)))) t).L) ↔
             ∃ ψ₀ : T ⟶ ZU, ψ₀ ≫ ιU = ψU) := by
   classical
-  haveI := hι₀
-  haveI : IsLocallyNoetherian X₀ := LocallyOfFiniteType.isLocallyNoetherian g₀
-  haveI : LocallyOfFinitePresentation ι₀ := inferInstance
+  have := hι₀
+  have : IsLocallyNoetherian X₀ := LocallyOfFiniteType.isLocallyNoetherian g₀
+  have : LocallyOfFinitePresentation ι₀ := inferInstance
 
   refine ⟨pullback ι₀ u, pullback.snd ι₀ u, inferInstance, inferInstance, ?_⟩
   intro T t ψU hψ
@@ -744,7 +732,7 @@ theorem solution
     intro hloc
 
     let φx : ∀ x : T, SchemeHomOver (𝒰.f (𝒰.idx x) ≫ t) t := fun x => ⟨𝒰.f (𝒰.idx x), rfl⟩
-    haveI : ∀ x : T, IsOpenImmersion (φx x).1 := fun x => inferInstance
+    have : ∀ x : T, IsOpenImmersion (φx x).1 := fun x => inferInstance
     refine AlgebraicGeometry.RelPicard.RigidifiedLineBundle.nonempty_iso_of_pullbackAlong_openCover_of_bijective_sections
       R f (L.one (𝟙 (Spec (CommRingCat.of R))))
       (fun A' _ _ => hA.bijective_algebraMap_sections_pullback A') t
@@ -929,11 +917,11 @@ theorem solution
               (RigidifiedLineBundle.unit (c := f) (ε := L.one (𝟙 (Spec (CommRingCat.of R)))) t).L) ↔
             ∃ ψ₀ : T ⟶ ZU, ψ₀ ≫ ιU = ψU) := by
 
-  haveI : IsProper f := hA.proper
-  haveI : Smooth f := hA.smooth
-  haveI : GeometricallyIntegral f :=
+  have : IsProper f := hA.proper
+  have : Smooth f := hA.smooth
+  have : GeometricallyIntegral f :=
     GoodReductionJacobian.AbelianSchemePropertyBundle.geometricallyIntegral_of_commRing hA
-  haveI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian g
+  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian g
 
   obtain ⟨Z, ι, hι, hZ⟩ :=
     AlgebraicGeometry.Scheme.Modules.IsInvertible.exists_isClosedImmersion_forall_iff_locallyIsoOver_of_flat_of_isProper
@@ -1070,7 +1058,7 @@ theorem solution
             ∃ ψ₀ : T ⟶ ZU, ψ₀ ≫ ιU = ψU)  := by
   obtain ⟨R₀, iR₀, nR₀, φ, A₀, f₀, L₀, hA₀, X₀, g₀, lft₀, M₀, a, ha, u, hu, hLa, hM⟩ :=
     AlgebraicGeometry.RelPicard.RigidifiedLineBundle.exists_noetherian_descent_affineOpens L hA g M U
-  letI := iR₀; letI := nR₀; letI := lft₀
+  let := iR₀; let := nR₀; let := lft₀
   obtain ⟨Z₀, ι₀, hι₀, hZ₀⟩ :=
     AlgebraicGeometry.RelPicard.RigidifiedLineBundle.exists_isClosedImmersion_forall_nonempty_pullbackAlong_iso_unit_iff_of_isNoetherianRing
       L₀ hA₀ g₀ M₀

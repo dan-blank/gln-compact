@@ -1,6 +1,4 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Morphisms.GlobalSectionsFlatBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_bijective_appTop_of_forall_isMaximal
 
@@ -42,11 +40,11 @@ theorem solution
   classical
 
   suffices hφ : Function.Bijective (P2LocAux.φ q) by
-    haveI : IsIso ((Scheme.ΓSpecIso R).inv ≫ q.appTop) := (ConcreteCategory.isIso_iff_bijective _).mpr hφ
-    haveI : IsIso q.appTop := IsIso.of_isIso_comp_left (Scheme.ΓSpecIso R).inv q.appTop
+    have : IsIso ((Scheme.ΓSpecIso R).inv ≫ q.appTop) := (ConcreteCategory.isIso_iff_bijective _).mpr hφ
+    have : IsIso q.appTop := IsIso.of_isIso_comp_left (Scheme.ΓSpecIso R).inv q.appTop
     exact (ConcreteCategory.isIso_iff_bijective _).mp inferInstance
 
-  letI algRΓ : Algebra R Γ(X, ⊤) := (P2LocAux.φ q).toAlgebra
+  let algRΓ : Algebra R Γ(X, ⊤) := (P2LocAux.φ q).toAlgebra
 
   let algA : ∀ (P : Ideal R) [P.IsMaximal], Algebra (P2LocAux.A P) (P2LocAux.ΓP q P) :=
     fun P _ => (P2LocAux.ψ q P).toAlgebra
@@ -57,19 +55,19 @@ theorem solution
   have towRA : ∀ (P : Ideal R) [P.IsMaximal],
       @IsScalarTower R (P2LocAux.A P) (P2LocAux.ΓP q P) _ (algA P).toSMul (algR P).toSMul := by
     intro P _
-    letI := algA P; letI := algR P
+    let := algA P; let := algR P
     exact IsScalarTower.of_algebraMap_eq (fun r => (P2LocAux.hw q P r).symm)
   have towRΓ : ∀ (P : Ideal R) [P.IsMaximal],
       @IsScalarTower R Γ(X, ⊤) (P2LocAux.ΓP q P) _ (algΓ P).toSMul (algR P).toSMul := by
     intro P _
-    letI := algΓ P; letI := algR P
+    let := algΓ P; let := algR P
     exact IsScalarTower.of_algebraMap_eq (fun r => rfl)
 
   have hpush : ∀ (P : Ideal R) [P.IsMaximal],
       @Algebra.IsPushout R (P2LocAux.A P) _ _ _ Γ(X, ⊤) (P2LocAux.ΓP q P) _ _ _ (algA P) (algΓ P) (algR P)
         (towRΓ P) (towRA P) := by
     intro P _
-    letI := algA P; letI := algΓ P; letI := algR P; haveI := towRA P; haveI := towRΓ P
+    let := algA P; let := algΓ P; let := algR P; have := towRA P; have := towRΓ P
     apply CommRingCat.isPushout_iff_isPushout.mp
     have e1 : CommRingCat.ofHom (algebraMap (↑R) ↑Γ(X, ⊤)) = (Scheme.ΓSpecIso R).inv ≫ q.appTop := CommRingCat.ofHom_hom _
     have e2 : CommRingCat.ofHom (algebraMap (P2LocAux.A P) (P2LocAux.ΓP q P)) =
@@ -88,7 +86,7 @@ theorem solution
   have hloc : ∀ (P : Ideal R) [P.IsMaximal],
       @IsLocalizedModule.AtPrime (↑R) (↑Γ(X, ⊤)) (P2LocAux.ΓP q P) _ P _ _ _ _ (algR P).toModule (g P) := by
     intro P _
-    letI := algA P; letI := algΓ P; letI := algR P; haveI := towRA P; haveI := towRΓ P; haveI := hpush P
+    let := algA P; let := algΓ P; let := algR P; have := towRA P; have := towRΓ P; have := hpush P
     exact (isLocalizedModule_iff_isBaseChange P.primeCompl (P2LocAux.A P) (g P)).mpr Algebra.IsPushout.out
   refine @bijective_of_isLocalized_maximal R R Γ(X, ⊤) _ _ _ _ _
     (fun P _ => P2LocAux.A P) (fun P _ => inferInstance) (fun P _ => inferInstance)
@@ -96,7 +94,7 @@ theorem solution
     (fun P _ => P2LocAux.ΓP q P) (fun P _ => inferInstance) (fun P _ => (algR P).toModule)
     g hloc F ?_
   intro P _
-  letI := algA P; letI := algΓ P; letI := algR P; haveI := towRA P; haveI := towRΓ P; haveI := hloc P
+  let := algA P; let := algΓ P; let := algR P; have := towRA P; have := towRΓ P; have := hloc P
 
   let ψlin : P2LocAux.A P →ₗ[R] P2LocAux.ΓP q P := (IsScalarTower.toAlgHom R (P2LocAux.A P) (P2LocAux.ΓP q P)).toLinearMap
   have hmap : IsLocalizedModule.map P.primeCompl (Algebra.linearMap R (P2LocAux.A P)) (g P) F = ψlin := by
@@ -108,7 +106,7 @@ theorem solution
   rw [hmap]
 
   show Function.Bijective (P2LocAux.ψ q P)
-  haveI : IsIso (pullback.snd q (P2LocAux.ι P)).appTop := (ConcreteCategory.isIso_iff_bijective _).mpr (h P)
+  have : IsIso (pullback.snd q (P2LocAux.ι P)).appTop := (ConcreteCategory.isIso_iff_bijective _).mpr (h P)
   exact (ConcreteCategory.isIso_iff_bijective
     ((Scheme.ΓSpecIso (CommRingCat.of (P2LocAux.A P))).inv ≫ (pullback.snd q (P2LocAux.ι P)).appTop)).mp inferInstance
 end S_AlgebraicGeometry_bijective_appTop_of_forall_isMaximal

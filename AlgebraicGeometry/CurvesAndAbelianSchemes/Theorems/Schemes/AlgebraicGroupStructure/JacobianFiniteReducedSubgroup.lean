@@ -1,4 +1,3 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.EndomorphismExtension
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
@@ -17,22 +16,22 @@ open scoped TensorProduct
 
 theorem formallyUnramified_of_isReduced_of_finite (K : Type u) [Field K] [PerfectField K]
     (R : Type u) [CommRing R] [Algebra K R] [Module.Finite K R] [IsReduced R] : Algebra.FormallyUnramified K R := by
-  haveI : IsArtinianRing R := IsArtinianRing.of_finite K R
-  haveI : ∀ I : MaximalSpectrum R, Algebra.FormallyUnramified K (R ⧸ I.asIdeal) := by
+  have : IsArtinianRing R := IsArtinianRing.of_finite K R
+  have : ∀ I : MaximalSpectrum R, Algebra.FormallyUnramified K (R ⧸ I.asIdeal) := by
     intro I
-    haveI := I.isMaximal
-    letI : Field (R ⧸ I.asIdeal) := Ideal.Quotient.field I.asIdeal
+    have := I.isMaximal
+    let : Field (R ⧸ I.asIdeal) := Ideal.Quotient.field I.asIdeal
     exact Algebra.FormallyUnramified.of_isSeparable K _
-  haveI : Algebra.FormallyUnramified K (∀ I : MaximalSpectrum R, R ⧸ I.asIdeal) :=
+  have : Algebra.FormallyUnramified K (∀ I : MaximalSpectrum R, R ⧸ I.asIdeal) :=
     (Algebra.FormallyUnramified.pi_iff _).mpr this
   exact Algebra.FormallyUnramified.of_equiv ((IsArtinianRing.equivPi R).restrictScalars K).symm
 
 theorem isReduced_tensorProduct (K : Type u) [Field K] [PerfectField K]
     (R R' : Type u) [CommRing R] [CommRing R'] [Algebra K R] [Algebra K R'] [Module.Finite K R] [Module.Finite K R']
     [IsReduced R] [IsReduced R'] : IsReduced (R ⊗[K] R') := by
-  haveI := formallyUnramified_of_isReduced_of_finite K R
-  haveI := formallyUnramified_of_isReduced_of_finite K R'
-  haveI : Algebra.FormallyUnramified K (R ⊗[K] R') := Algebra.FormallyUnramified.comp K R (R ⊗[K] R')
+  have := formallyUnramified_of_isReduced_of_finite K R
+  have := formallyUnramified_of_isReduced_of_finite K R'
+  have : Algebra.FormallyUnramified K (R ⊗[K] R') := Algebra.FormallyUnramified.comp K R (R ⊗[K] R')
   exact Algebra.FormallyUnramified.isReduced_of_field K (R ⊗[K] R')
 
 end RedProdK1
@@ -42,24 +41,24 @@ theorem isReduced_pullback_of_isFinite_of_isReduced_of_perfectField
     {B B' : Scheme.{u}} (g : B ⟶ Spec (CommRingCat.of K)) (g' : B' ⟶ Spec (CommRingCat.of K))
     [IsFinite g] [IsFinite g'] [IsReduced B] [IsReduced B'] :
     IsReduced ↑(pullback g g') := by
-  haveI : IsAffine B := isAffine_of_isAffineHom g
-  haveI : IsAffine B' := isAffine_of_isAffineHom g'
+  have : IsAffine B := isAffine_of_isAffineHom g
+  have : IsAffine B' := isAffine_of_isAffineHom g'
 
   let φ : CommRingCat.of K ⟶ Γ(B, ⊤) := Spec.preimage (B.isoSpec.inv ≫ g)
   let φ' : CommRingCat.of K ⟶ Γ(B', ⊤) := Spec.preimage (B'.isoSpec.inv ≫ g')
   have hφ : Spec.map φ = B.isoSpec.inv ≫ g := Spec.map_preimage _
   have hφ' : Spec.map φ' = B'.isoSpec.inv ≫ g' := Spec.map_preimage _
-  letI : Algebra K Γ(B, ⊤) := φ.hom.toAlgebra
-  letI : Algebra K Γ(B', ⊤) := φ'.hom.toAlgebra
-  haveI : Module.Finite K Γ(B, ⊤) := by
+  let : Algebra K Γ(B, ⊤) := φ.hom.toAlgebra
+  let : Algebra K Γ(B', ⊤) := φ'.hom.toAlgebra
+  have : Module.Finite K Γ(B, ⊤) := by
     have h1 : IsFinite (Spec.map φ) := by rw [hφ]; infer_instance
     rw [IsFinite.SpecMap_iff] at h1
     exact h1
-  haveI : Module.Finite K Γ(B', ⊤) := by
+  have : Module.Finite K Γ(B', ⊤) := by
     have h1 : IsFinite (Spec.map φ') := by rw [hφ']; infer_instance
     rw [IsFinite.SpecMap_iff] at h1
     exact h1
-  haveI : _root_.IsReduced (TensorProduct K Γ(B, ⊤) Γ(B', ⊤)) := RedProdK1.isReduced_tensorProduct K _ _
+  have : _root_.IsReduced (TensorProduct K Γ(B, ⊤) Γ(B', ⊤)) := RedProdK1.isReduced_tensorProduct K _ _
 
   have hg : g ≫ 𝟙 _ = B.isoSpec.hom ≫ Spec.map (CommRingCat.ofHom (algebraMap K Γ(B, ⊤))) := by
     rw [Category.comp_id, RingHom.algebraMap_toAlgebra, CommRingCat.ofHom_hom, hφ, Iso.hom_inv_id_assoc]
@@ -68,7 +67,7 @@ theorem isReduced_pullback_of_isFinite_of_isReduced_of_perfectField
   let e := pullback.map g g' (Spec.map (CommRingCat.ofHom (algebraMap K Γ(B, ⊤))))
     (Spec.map (CommRingCat.ofHom (algebraMap K Γ(B', ⊤)))) B.isoSpec.hom B'.isoSpec.hom (𝟙 _) hg hg' ≫
     (pullbackSpecIso K Γ(B, ⊤) Γ(B', ⊤)).hom
-  haveI : IsIso e := inferInstance
+  have : IsIso e := inferInstance
   exact isReduced_of_isOpenImmersion e
 
 namespace EtDescK1
@@ -104,10 +103,10 @@ theorem exists_reduced_finite_closedImmersion_range_eq_and_lift
     rw [Scheme.IdealSheafData.range_subschemeι, Scheme.IdealSheafData.coe_support_vanishingIdeal]
     rfl
 
-  haveI hred : IsReduced I.subscheme := by
-    haveI : ∀ U : I.subschemeCover.openCover.I₀, IsReduced (I.subschemeCover.openCover.X U) := by
+  have hred : IsReduced I.subscheme := by
+    have : ∀ U : I.subschemeCover.openCover.I₀, IsReduced (I.subschemeCover.openCover.X U) := by
       intro U
-      haveI : _root_.IsReduced (_ ⧸ I.ideal U) := by
+      have : _root_.IsReduced (_ ⧸ I.ideal U) := by
         rw [← Ideal.isRadical_iff_quotient_reduced]
         show ((Scheme.IdealSheafData.vanishingIdeal Z).ideal U).IsRadical
         rw [Scheme.IdealSheafData.vanishingIdeal_ideal]
@@ -116,16 +115,16 @@ theorem exists_reduced_finite_closedImmersion_range_eq_and_lift
       infer_instance
     exact IsReduced.of_openCover _ I.subschemeCover.openCover
 
-  haveI : Finite I.subscheme := by
+  have : Finite I.subscheme := by
     have hinj : Function.Injective I.subschemeι.base := I.subschemeι.isEmbedding.injective
-    haveI : Finite S := hS.to_subtype
+    have : Finite S := hS.to_subtype
     refine Finite.of_injective (fun b => (⟨I.subschemeι.base b, hrange ▸ ⟨b, rfl⟩⟩ : S)) ?_
     intro b₁ b₂ hb
     exact hinj (congrArg Subtype.val hb)
-  haveI : QuasiCompact (I.subschemeι ≫ h) := (quasiCompact_iff_compactSpace _).mpr inferInstance
-  haveI : LocallyQuasiFinite (I.subschemeι ≫ h) :=
+  have : QuasiCompact (I.subschemeι ≫ h) := (quasiCompact_iff_compactSpace _).mpr inferInstance
+  have : LocallyQuasiFinite (I.subschemeι ≫ h) :=
     LocallyQuasiFinite.of_finite_preimage_singleton _ fun _ => Set.toFinite _
-  haveI : IsFinite (I.subschemeι ≫ h) := IsFinite.of_locallyQuasiFinite _
+  have : IsFinite (I.subschemeι ≫ h) := IsFinite.of_locallyQuasiFinite _
   refine ⟨I.subscheme, I.subschemeι, inferInstance, hred, inferInstance, hrange, ?_⟩
   intro T _ f hf
   refine ⟨IsClosedImmersion.lift I.subschemeι f ?_, IsClosedImmersion.lift_fac _ _ _⟩
@@ -141,7 +140,7 @@ theorem isClosed_singleton_base_of_comp_eq
     {Y : Scheme.{u}} (h : Y ⟶ Spec (CommRingCat.of K)) [LocallyOfFiniteType h]
     (z : Spec (CommRingCat.of Ω) ⟶ Y) (hz : z ≫ h = Spec.map (CommRingCat.ofHom (algebraMap K Ω)))
     (x : Spec (CommRingCat.of Ω)) : IsClosed ({z.base x} : Set Y) := by
-  haveI : IsIntegralHom (Spec.map (CommRingCat.ofHom (algebraMap K Ω))) := by
+  have : IsIntegralHom (Spec.map (CommRingCat.ofHom (algebraMap K Ω))) := by
     rw [IsIntegralHom.SpecMap_iff, CommRingCat.hom_ofHom]
     exact fun a => Algebra.IsIntegral.isIntegral a
   let z' : Spec (CommRingCat.of Ω) ⟶ pullback h (Spec.map (CommRingCat.ofHom (algebraMap K Ω))) :=
@@ -167,7 +166,7 @@ theorem exists_algEquiv_eq_comp_of_residueField
     ∃ σ : Ω ≃ₐ[K] Ω, φ = φ₀ ≫ CommRingCat.ofHom (σ : Ω →+* Ω) := by
   let ψ : CommRingCat.of K ⟶ Y.residueField s := Spec.preimage (Y.fromSpecResidueField s ≫ h)
   have hψ : Spec.map ψ = Y.fromSpecResidueField s ≫ h := Spec.map_preimage _
-  letI : Algebra K (Y.residueField s) := ψ.hom.toAlgebra
+  let : Algebra K (Y.residueField s) := ψ.hom.toAlgebra
   have hc : ∀ χ : Y.residueField s ⟶ CommRingCat.of Ω,
       (Spec.map χ ≫ Y.fromSpecResidueField s) ≫ h = Spec.map (CommRingCat.ofHom (algebraMap K Ω)) →
       ∀ r : K, χ.hom (algebraMap K (Y.residueField s) r) = algebraMap K Ω r := by
@@ -179,10 +178,10 @@ theorem exists_algEquiv_eq_comp_of_residueField
     exact h2
   let a : Y.residueField s →ₐ[K] Ω := ⟨φ.hom, hc φ hφ⟩
   let a₀ : Y.residueField s →ₐ[K] Ω := ⟨φ₀.hom, hc φ₀ hφ₀⟩
-  haveI : IsAlgClosure K Ω := ⟨inferInstance, inferInstance⟩
-  haveI : Normal K Ω := IsAlgClosure.normal K Ω
-  letI : Algebra (Y.residueField s) Ω := a₀.toRingHom.toAlgebra
-  haveI : IsScalarTower K (Y.residueField s) Ω := IsScalarTower.of_algebraMap_eq fun r => (a₀.commutes r).symm
+  have : IsAlgClosure K Ω := ⟨inferInstance, inferInstance⟩
+  have : Normal K Ω := IsAlgClosure.normal K Ω
+  let : Algebra (Y.residueField s) Ω := a₀.toRingHom.toAlgebra
+  have : IsScalarTower K (Y.residueField s) Ω := IsScalarTower.of_algebraMap_eq fun r => (a₀.commutes r).symm
   let τ : Ω →ₐ[K] Ω := a.liftNormal Ω
   have hτ : ∀ y : Y.residueField s, τ (a₀ y) = a y := fun y => a.liftNormal_commutes Ω y
   let σ : Ω ≃ₐ[K] Ω := AlgEquiv.ofBijective τ (Algebra.IsAlgebraic.algHom_bijective τ)
@@ -225,8 +224,8 @@ theorem inv_natural {R : Type u} [CommRing R] {A : Scheme.{u}} {f : A ⟶ Spec (
     {T T' : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (t' : T' ⟶ Spec (CommRingCat.of R)) (ψ : T' ⟶ T) (hψ : ψ ≫ t = t')
     (x : SchemeHomOver t f) :
     GoodReductionJacobian.schemeHomOverComp ψ hψ (G.inv t x) = G.inv t' (GoodReductionJacobian.schemeHomOverComp ψ hψ x) := by
-  letI := G.pointGroup t
-  letI := G.pointGroup t'
+  let := G.pointGroup t
+  let := G.pointGroup t'
   let F : SchemeHomOver t f →* SchemeHomOver t' f :=
     { toFun := GoodReductionJacobian.schemeHomOverComp ψ hψ
       map_one' := G.one_natural t t' ψ hψ
@@ -238,17 +237,17 @@ theorem exists_specMap_eq_of_isFinite
     {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of K)) [IsFinite f] (q : X) :
     ∃ ω : Spec (CommRingCat.of Ω) ⟶ X, ω ≫ f = Spec.map (CommRingCat.ofHom (algebraMap K Ω)) ∧
       ω.base (IsLocalRing.closedPoint Ω) = q := by
-  haveI : IsLocallyArtinian X := IsLocallyArtinian.of_locallyQuasiFinite f
-  haveI : DiscreteTopology X := IsLocallyArtinian.discreteTopology
-  haveI : IsClosedImmersion (X.fromSpecResidueField q) :=
+  have : IsLocallyArtinian X := IsLocallyArtinian.of_locallyQuasiFinite f
+  have : DiscreteTopology X := IsLocallyArtinian.discreteTopology
+  have : IsClosedImmersion (X.fromSpecResidueField q) :=
     isClosed_singleton_iff_isClosedImmersion.mp (isClosed_discrete _)
   let ψ := Spec.preimage (X.fromSpecResidueField q ≫ f)
   have hψ : Spec.map ψ = X.fromSpecResidueField q ≫ f := Spec.map_preimage _
   have hfin : IsFinite (Spec.map ψ) := by rw [hψ]; infer_instance
   rw [IsFinite.SpecMap_iff] at hfin
-  letI : Algebra K (X.residueField q) := ψ.hom.toAlgebra
-  haveI : Module.Finite K (X.residueField q) := hfin
-  haveI : Algebra.IsAlgebraic K (X.residueField q) := Algebra.IsAlgebraic.of_finite K _
+  let : Algebra K (X.residueField q) := ψ.hom.toAlgebra
+  have : Module.Finite K (X.residueField q) := hfin
+  have : Algebra.IsAlgebraic K (X.residueField q) := Algebra.IsAlgebraic.of_finite K _
   let e : X.residueField q →ₐ[K] Ω := IsAlgClosed.lift
   refine ⟨Spec.map (CommRingCat.ofHom e.toRingHom) ≫ X.fromSpecResidueField q, ?_, ?_⟩
   · rw [Category.assoc, ← hψ, ← Spec.map_comp, ← CommRingCat.ofHom_hom ψ, ← CommRingCat.ofHom_comp]
@@ -441,10 +440,10 @@ theorem etDesc_of_perfectField
     exact EtDescK1.isClosed_singleton_base_of_comp_eq Ω h z.1 z.2 _
   obtain ⟨B, i, hci, hred, hfin, hrange, hlift⟩ :=
     EtDescK1.exists_reduced_finite_closedImmersion_range_eq_and_lift h S hS hSc
-  haveI := hci
-  haveI := hred
-  haveI := hfin
-  haveI : IsReduced (pullback (i ≫ h) (i ≫ h)) :=
+  have := hci
+  have := hred
+  have := hfin
+  have : IsReduced (pullback (i ≫ h) (i ≫ h)) :=
     isReduced_pullback_of_isFinite_of_isReduced_of_perfectField (i ≫ h) (i ≫ h)
 
   have hP : ∀ (ω : Spec (CommRingCat.of Ω) ⟶ B) (hω : ω ≫ (i ≫ h) = (Spec.map (CommRingCat.ofHom (algebraMap K Ω)))),
@@ -557,7 +556,7 @@ theorem solution
   obtain ⟨B, g, LB, i, hred, hfin, hci, hhom, hpts⟩ :=
     EtDescK1.etDesc_of_perfectField k h L Z' hZ' hone' hmul' hinv' hgal'
   refine ⟨B, g, LB, i, hred, hfin, hci, hhom, ?_⟩
-  haveI := hci
+  have := hci
 
   let F : SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) g → ↥Z := fun y =>
     ⟨NeronModelInfra.schemeHomOverComp y i, by

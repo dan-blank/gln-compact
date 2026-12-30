@@ -1,5 +1,3 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.GroupObject
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
@@ -27,16 +25,16 @@ theorem isReduced_of_forall_isClosed {X : Scheme.{0}} [JacobsonSpace X]
       have : y ∈ hU.fromSpec.base ⁻¹' closedPoints X := by rw [h2]; exact h1
       exact this
     have hred := h _ hyc
-    letI := TopCat.Presheaf.algebra_section_stalk X.presheaf ⟨hU.fromSpec y, hy⟩
-    haveI hloc : IsLocalization.AtPrime (X.presheaf.stalk (hU.fromSpec y)) J := hU.isLocalization_stalk' y hy
+    let := TopCat.Presheaf.algebra_section_stalk X.presheaf ⟨hU.fromSpec y, hy⟩
+    have hloc : IsLocalization.AtPrime (X.presheaf.stalk (hU.fromSpec y)) J := hU.isLocalization_stalk' y hy
     let e := (IsLocalization.algEquiv J.primeCompl (Localization.AtPrime J) (X.presheaf.stalk (hU.fromSpec y)))
     exact isReduced_of_injective e.toRingHom e.injective
 
-  haveI : ∀ x : X, _root_.IsReduced (X.presheaf.stalk x) := by
+  have : ∀ x : X, _root_.IsReduced (X.presheaf.stalk x) := by
     intro x
     obtain ⟨_, ⟨U, hU, rfl⟩, hxU, -⟩ := X.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ x) isOpen_univ
-    haveI := isAffineOpen_coverInter U hU
-    letI := TopCat.Presheaf.algebra_section_stalk X.presheaf ⟨x, hxU⟩
+    have := isAffineOpen_coverInter U hU
+    let := TopCat.Presheaf.algebra_section_stalk X.presheaf ⟨x, hxU⟩
     have hloc := hU.isLocalization_stalk ⟨x, hxU⟩
     exact @isReduced_localizationPreserves _ _ (hU.primeIdealOf ⟨x, hxU⟩).asIdeal.primeCompl (X.presheaf.stalk x) _ _
       hloc (isAffineOpen_coverInter U hU)
@@ -51,7 +49,7 @@ theorem solution
     (he : _root_.IsReduced (G.presheaf.stalk ((L.one (𝟙 (Spec (CommRingCat.of k)))).1 (IsLocalRing.closedPoint k)))) :
     IsReduced G := by
   classical
-  haveI : GrpObj (Over.mk g) := L.grpObjOverMk
+  have : GrpObj (Over.mk g) := L.grpObjOverMk
   have := LocallyOfFiniteType.jacobsonSpace g
   apply HomogRed.isReduced_of_forall_isClosed
   intro x hx

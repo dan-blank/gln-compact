@@ -1,6 +1,4 @@
-import Mathlib
 import ForMathlib.Compatibility.Statements
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.FormalGroup.Basic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.FormalGroup.Points
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
@@ -23,11 +21,11 @@ variable {R : Type u} [CommRing R] {C : Type v} [CommRing C] [Algebra R C] {σ :
 
 theorem isAdicComplete_of_isNilpotent (J : Ideal C) (hJ : IsNilpotent J) : IsAdicComplete J C := by
   obtain ⟨n, hn⟩ := hJ
-  haveI : IsHausdorff J C := ⟨fun x hx => by
+  have : IsHausdorff J C := ⟨fun x hx => by
     have := hx n
     rw [hn] at this
     simpa [SModEq.zero] using this⟩
-  haveI : IsPrecomplete J C := ⟨fun {f} hf => ⟨f n, fun m => by
+  have : IsPrecomplete J C := ⟨fun {f} hf => ⟨f n, fun m => by
     by_cases hm : m ≤ n
     · exact hf hm
     · push Not at hm
@@ -53,11 +51,11 @@ theorem adicEval_eq_sum [Finite σ] (J : Ideal C) {N : ℕ} (hN : J ^ N = ⊥) {
     (hx : ∀ s, x s ∈ J) (f : MvPowerSeries σ R) (D : Finset (σ →₀ ℕ))
     (hD : ∀ d, d ∉ D → N ≤ d.degree) :
     adicEval J x f = ∑ d ∈ D, algebraMap R C (coeff d f) * d.prod fun s e => x s ^ e := by
-  letI : UniformSpace R := ⊥
-  letI : WithIdeal C := ⟨J⟩
-  haveI hc : IsAdicComplete J C := isAdicComplete_of_isNilpotent J ⟨N, hN⟩
-  haveI : CompleteSpace C := ((IsAdic.isAdicComplete_iff (show IsAdic J from rfl)).mp hc).1
-  haveI : T2Space C := ((IsAdic.isAdicComplete_iff (show IsAdic J from rfl)).mp hc).2
+  let : UniformSpace R := ⊥
+  let : WithIdeal C := ⟨J⟩
+  have hc : IsAdicComplete J C := isAdicComplete_of_isNilpotent J ⟨N, hN⟩
+  have : CompleteSpace C := ((IsAdic.isAdicComplete_iff (show IsAdic J from rfl)).mp hc).1
+  have : T2Space C := ((IsAdic.isAdicComplete_iff (show IsAdic J from rfl)).mp hc).2
   have hφ : Continuous (algebraMap R C) := continuous_of_discreteTopology
   have ha : MvPowerSeries.HasEval x := by
     refine ⟨fun s => ?_, ?_⟩
@@ -99,7 +97,7 @@ theorem adicEval_eq_adicEval [Finite σ] (J J' : Ideal C) (hJ : IsNilpotent J) (
     {x : σ → C} (hx : ∀ s, x s ∈ J) (hx' : ∀ s, x s ∈ J') (f : MvPowerSeries σ R) :
     adicEval J x f = adicEval J' x f := by
   classical
-  haveI := Fintype.ofFinite σ
+  have := Fintype.ofFinite σ
   obtain ⟨N, hN⟩ := hJ
   obtain ⟨N', hN'⟩ := hJ'
   have hM : J ^ max N N' = ⊥ := by
@@ -112,7 +110,7 @@ theorem adicEval_eq_adicEval [Finite σ] (J J' : Ideal C) (hJ : IsNilpotent J) (
 theorem adicEval_mem [Finite σ] (J : Ideal C) (hJ : IsNilpotent J) {x : σ → C} (hx : ∀ s, x s ∈ J)
     {f : MvPowerSeries σ R} (hf : f.constantCoeff = 0) : adicEval J x f ∈ J := by
   classical
-  haveI := Fintype.ofFinite σ
+  have := Fintype.ofFinite σ
   obtain ⟨N, hN⟩ := hJ
   replace hN : J ^ N = ⊥ := hN
   rw [adicEval_eq_sum J hN hx f _ (le_degree_of_not_mem_Iic N)]
@@ -137,7 +135,7 @@ theorem adicEval_eq_zero_of_forall_coeff [Finite σ] (J : Ideal C) {N : ℕ} (hN
     (hx : ∀ s, x s ∈ J) {f : MvPowerSeries σ R} (hf : ∀ d : σ →₀ ℕ, d.degree < N → coeff d f = 0) :
     adicEval J x f = 0 := by
   classical
-  haveI := Fintype.ofFinite σ
+  have := Fintype.ofFinite σ
   rw [adicEval_eq_sum J hN hx f _ (le_degree_of_not_mem_Iic N)]
   refine Finset.sum_eq_zero fun d _ => ?_
   by_cases hd : d.degree < N
@@ -149,7 +147,7 @@ theorem map_adicEval [Finite σ] {C' : Type z} [CommRing C'] [Algebra R C'] (J :
     (hx' : ∀ s, φ (x s) ∈ J') (f : MvPowerSeries σ R) :
     φ (adicEval J x f) = adicEval J' (fun s => φ (x s)) f := by
   classical
-  haveI := Fintype.ofFinite σ
+  have := Fintype.ofFinite σ
   obtain ⟨N, hN⟩ := hJ
   obtain ⟨N', hN'⟩ := hJ'
   have hM : J ^ max N N' = ⊥ := by
@@ -168,7 +166,7 @@ theorem adicEval_eq_aeval_of_forall_coeff [Finite σ] (J : Ideal C) {N : ℕ} (h
     apply adicEval_eq_zero_of_forall_coeff J hN hx
     intro d hd
     rw [map_sub, hfp d hd, MvPolynomial.coeff_coe, sub_self]
-  haveI := isAdicComplete_of_isNilpotent J ⟨N, hN⟩
+  have := isAdicComplete_of_isNilpotent J ⟨N, hN⟩
   have hxr : ∀ s, x s ∈ J.radical := fun s => Ideal.le_radical (hx s)
   have hlin : adicEval J x (f - (p : MvPowerSeries σ R)) =
       adicEval J x f - adicEval J x (p : MvPowerSeries σ R) := by
@@ -285,10 +283,10 @@ def lowVanish (R : Type u) [CommRing R] (σ : Type) [DecidableEq σ] (N : ℕ) :
   carrier := {p | ∀ d : σ →₀ ℕ, d.degree < N → MvPolynomial.coeff d p = 0}
   zero_mem' := fun d _ => CompatibilityTheory.MvPolynomial.coeff_zero d
   add_mem' := fun {p q} hp hq d hd => by
-    simp only [Set.mem_setOf_eq] at hp hq
+    simp only [Set.mem_ofPred_eq] at hp hq
     rw [CompatibilityTheory.MvPolynomial.coeff_add, hp d hd, hq d hd, add_zero]
   smul_mem' := fun q p hp d hd => by
-    simp only [Set.mem_setOf_eq] at hp
+    simp only [Set.mem_ofPred_eq] at hp
     rw [smul_eq_mul, CompatibilityTheory.MvPolynomial.coeff_mul]
     refine Finset.sum_eq_zero fun ab hab => ?_
     have hab' : ab.1 + ab.2 = d := Finset.HasAntidiagonal.mem_antidiagonal.mp hab
@@ -351,7 +349,7 @@ theorem coeff_truncPoly (M : ℕ) (f : MvPowerSeries σ R) (d : σ →₀ ℕ) (
   rw [CompatibilityTheory.MvPolynomial.coeff_sum]
   simp only [CompatibilityTheory.MvPolynomial.coeff_monomial]
   rw [Finset.sum_ite_eq' (Finset.Iic _) d (fun e => coeff e f)]
-  rw [if_pos]
+  rw [ite_eq_left]
   by_contra h
   exact absurd (MvFormalGroup.NilAdicEval.le_degree_of_not_mem_Iic M d h) (not_le.mpr hd)
 
@@ -395,7 +393,7 @@ theorem evalAt_eq_aeval_of_forall_coeffQ {C : Type u} [CommRing C] [Algebra R C]
   have hval : MvPolynomial.aeval x (rep q - p) = 0 := by
     have h := MvFormalGroup.NilAdicEval.adicEval_eq_aeval_of_forall_coeff J hM hx
       (0 : MvPowerSeries σ R) (rep q - p) (fun d hd => by rw [map_zero, hdiff d hd])
-    haveI := MvFormalGroup.NilAdicEval.isAdicComplete_of_isNilpotent J ⟨M, hM⟩
+    have := MvFormalGroup.NilAdicEval.isAdicComplete_of_isNilpotent J ⟨M, hM⟩
     have h0 : MvFormalGroup.adicEval J x (0 : MvPowerSeries σ R) = 0 := by
       rw [← MvFormalGroup.coe_adicEvalAlgHom J (fun s => Ideal.le_radical (hx s)), map_zero]
     rw [h0] at h
@@ -556,7 +554,7 @@ theorem subst_eq_homSeries (i : Fin h) :
   set J := testIdeal R (Fin d ⊕ Fin d) N
   set z := xbar R (Fin d ⊕ Fin d) N
   have hJ : IsNilpotent J := isNilpotent_testIdeal N
-  haveI : IsAdicComplete J C := MvFormalGroup.NilAdicEval.isAdicComplete_of_isNilpotent J hJ
+  have : IsAdicComplete J C := MvFormalGroup.NilAdicEval.isAdicComplete_of_isNilpotent J hJ
   have hz : ∀ s, z s ∈ J := variableClass_mem_testIdeal N
   have hzr : ∀ s, z s ∈ J.radical := fun s => Ideal.le_radical (hz s)
   let x : Fin d → C := fun j => z (Sum.inl j)

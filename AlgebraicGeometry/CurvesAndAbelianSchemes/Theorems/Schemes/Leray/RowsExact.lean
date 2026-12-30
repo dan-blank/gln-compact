@@ -3,7 +3,6 @@ import Mathlib.AlgebraicGeometry.Morphisms.Separated
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.OrderedAffineCover.CechExactOnAffine
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.OrderedAffineCover.CechExactDegreeZero
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.OrderedAffineCover.AugmentationInjective
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_Leray_rows_exact
 
@@ -49,7 +48,7 @@ theorem pullOpen_d_apply' (W : V'.Opens) (a : ℕ) (f : (pullOpen p πZ W).cocha
       = ∑ j : Fin (a + 2), ((-1 : ℤ) ^ (j : ℕ)) •
           (V'.presheaf.map (homOfLE (inf_le_inf_left W
             ((Opens.map p.base).monotone (K.inter_le_inter_face σ j)))).op).hom (f (K.face σ j)) := by
-  letI := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
+  let := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
   simp only [OModulePresheaf.d, LinearMap.pi_apply, LinearMap.sum_apply]
   exact Finset.sum_congr rfl fun _ _ => rfl
 
@@ -82,7 +81,7 @@ theorem rowCochainEquiv_comm {b : ℕ} (τ : K'.Idx b) (a : ℕ) :
     letI := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
     ∀ f, rowCochainEquiv p πZ K K' τ (a + 1) ((pullOpen p πZ (K'.inter τ)).d K a f)
       = (rowCoverOf p πZ K K' τ).d (p ≫ πZ) a (rowCochainEquiv p πZ K K' τ a f) := by
-  letI := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
+  let := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
   intro f; funext σ
   rw [rowCochainEquiv_apply, pullOpen_d_apply', Scheme.OrderedAffineCoverOf.d_apply]
   refine (map_sum ((V'.presheaf.map _).hom) _ _).trans (Finset.sum_congr rfl fun j _ => ?_)
@@ -93,7 +92,7 @@ theorem rowCochainEquiv_comm {b : ℕ} (τ : K'.Idx b) (a : ℕ) :
 
 theorem leray_ker_horizontalDiff_succ_le_range (a b : ℕ) :
     LinearMap.ker ((LerayDoubleComplex p πZ K K').dH (a + 1) b) ≤ LinearMap.range ((LerayDoubleComplex p πZ K K').dH a b) := by
-  letI := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
+  let := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
   intro c hc
   have hcτ : ∀ τ, rowCochainEquiv p πZ K K' τ (a + 1) (bicomplexTermUncurryVariant p πZ K K' (a + 1) b c τ)
       ∈ LinearMap.range ((rowCoverOf p πZ K K' τ).d (p ≫ πZ) a) := fun τ =>
@@ -117,7 +116,7 @@ theorem leray_ker_horizontalDiff_succ_le_range (a b : ℕ) :
 
 theorem leray_ker_horizontalDiff_zero_eq_range_augmentation (b : ℕ) :
     LinearMap.ker ((LerayDoubleComplex p πZ K K').dH 0 b) = LinearMap.range (biAug p πZ K K' b) := by
-  letI := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
+  let := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
   have hbridge : ∀ (τ : K'.Idx b) (y : Γ(V', K'.inter τ)),
       rowCochainEquiv p πZ K K' τ 0 (fun σ =>
           (V'.presheaf.map (homOfLE (inf_le_left : biOpen p K K' 0 b σ τ ≤ K'.inter τ)).op).hom y)
@@ -148,7 +147,7 @@ theorem leray_ker_horizontalDiff_zero_eq_range_augmentation (b : ℕ) :
         (map_zero (rowCochainEquiv p πZ K K' τ 1)).symm))
 
 theorem biAug_injective (b : ℕ) : Function.Injective (biAug p πZ K K' b) := by
-  letI := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
+  let := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
   intro y₁ y₂ hy
   refine funext fun τ => Scheme.OrderedAffineCoverOf.aug_injective (p ≫ πZ) (rowCoverOf p πZ K K' τ) (funext fun σ => ?_)
   have key := congrArg (V'.presheaf.map (homOfLE (inter_rowCoverOf p πZ K K' τ σ).le).op).hom (congrFun hy (σ, τ))

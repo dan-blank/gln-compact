@@ -1,12 +1,6 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.PlacesOverDVR
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.PlaceOrder.NonnegativeOfMem
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.PlaceOrder.MemOfNonnegative
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RationalFunctionField.FiniteZerosAndPoles
 import Mathlib.FieldTheory.Minpoly.Field
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import Mathlib.FieldTheory.RatFunc.Basic
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.IsCurveOver
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RationalFunctionField.PrincipalDivisors
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.PlaceExtensions.FundamentalEqualityFiberOver
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.Divisors.DegreeSum
@@ -124,7 +118,7 @@ theorem solution {K F' : Type*} [Field K] [Field F'] [Algebra K F']
   ·
     intro w hw
     obtain ⟨i, hi, hci, hord⟩ := w.exists_coeff_ord_ne_zero (F := RatFunc K) hf hw
-    simp only [Set.mem_iUnion, Set.mem_setOf_eq, exists_prop]
+    simp only [Set.mem_iUnion, Set.mem_ofPred_eq, exists_prop]
     refine ⟨i, hi, w.restrict (RatFunc K), ?_, rfl⟩
     intro h0
     apply hord
@@ -304,22 +298,22 @@ theorem solution {K : Type*} [Field K] (E : Type*) [Field E] [Algebra K E]
     refine IntermediateField.nonempty_algHom_of_adjoin_splits (fun s hs => ?_) hα
     obtain rfl : s = α := by simpa using hs
     exact ⟨hint, Polynomial.SplittingField.splits _⟩
-  letI : Algebra E (minpoly (RatFunc K) α).SplittingField := g.toRingHom.toAlgebra
-  haveI : IsScalarTower (RatFunc K) E (minpoly (RatFunc K) α).SplittingField :=
+  let : Algebra E (minpoly (RatFunc K) α).SplittingField := g.toRingHom.toAlgebra
+  have : IsScalarTower (RatFunc K) E (minpoly (RatFunc K) α).SplittingField :=
     IsScalarTower.of_algebraMap_eq fun x => (g.commutes x).symm
-  haveI : IsScalarTower K E (minpoly (RatFunc K) α).SplittingField :=
+  have : IsScalarTower K E (minpoly (RatFunc K) α).SplittingField :=
     IsScalarTower.of_algebraMap_eq fun x => by
       show algebraMap K (minpoly (RatFunc K) α).SplittingField x = g (algebraMap K E x)
       rw [IsScalarTower.algebraMap_apply K (RatFunc K) E x, g.commutes,
         ← IsScalarTower.algebraMap_apply K (RatFunc K)
           (minpoly (RatFunc K) α).SplittingField x]
-  haveI : IsGalois (RatFunc K) (minpoly (RatFunc K) α).SplittingField :=
+  have : IsGalois (RatFunc K) (minpoly (RatFunc K) α).SplittingField :=
     IsGalois.of_separable_splitting_field hsep
-  haveI : FiniteDimensional E (minpoly (RatFunc K) α).SplittingField :=
+  have : FiniteDimensional E (minpoly (RatFunc K) α).SplittingField :=
     FiniteDimensional.right (RatFunc K) E _
-  haveI : Algebra.IsSeparable E (minpoly (RatFunc K) α).SplittingField :=
+  have : Algebra.IsSeparable E (minpoly (RatFunc K) α).SplittingField :=
     Algebra.isSeparable_tower_top_of_isSeparable (RatFunc K) E _
-  haveI : HasPrincipalDivisors K (RatFunc K) := RationalFunctionField.hasPrincipalDivisors K
+  have : HasPrincipalDivisors K (RatFunc K) := RationalFunctionField.hasPrincipalDivisors K
   refine ⟨fun f hf => ⟨principalDivisorOf hf, fun _ => rfl, ?_⟩⟩
 
   refine degree_eq_zero_of_tower (K := K) (F := E)

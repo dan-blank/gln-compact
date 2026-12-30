@@ -1,22 +1,5 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.TateCurve.SymmetricAdditionIdentities
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.TateCurve.WeierstrassDefectCoefficients
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.TateCurve.DivisorConvolution
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.TateCurve.AdditionIdentityDefsKey
 
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCurveAddition.SeriesIdentitiesPart01
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCurve.XCoordinateInverse
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCurve.XCoordinatePeriodic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCurve.XCoordinatePeriodicPowers
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCurve.DefectCoefficientOne
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCurve.XCoordinateQExpansion
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCurve.YCoordinateQExpansion
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCurve.YCoordinatePeriodic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Parts.TateCurvePoint
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCurve.YCoordinatePeriodicPowers
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCurve.TranslateIntoAnnulus
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCurve.EquationOfDefectVanishing
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 namespace FermatProofs.TateDifferenceNormalForm
 
 open scoped NNReal
@@ -2286,7 +2269,7 @@ theorem oddLaurent_one_mul_tent_eq_sum (w : K) (hw0 : w ≠ 0) (e : ℕ) :
       _ = (∑ i ∈ Finset.range e, w ^ i) - ∑ i ∈ Finset.range e, w⁻¹ ^ i := by
           rw [Finset.sum_sub_distrib]
   have hG1 : Gz w 1 = w - w⁻¹ := by
-    simp [Gz, zpow_one]
+    simp [Gz]
   rw [hG1, hIcoP, hrev, zpowSubInv_natCast, inv_pow]
   simp only [tent]
   field_simp

@@ -1,8 +1,6 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawKernel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.EndomorphismExtension
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Descent.AffineHom
 section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_pullback_iso_pullback_of_comp_eq_one_iff
@@ -24,7 +22,7 @@ theorem map_one {G Q : Scheme.{u}} {f : G ⟶ Spec (CommRingCat.of k)} {fQ : Q �
         LQ.mul t (NeronModelInfra.schemeHomOverComp x q) (NeronModelInfra.schemeHomOverComp y q))
     {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k)) :
     NeronModelInfra.schemeHomOverComp (L.one t) q = LQ.one t := by
-  letI := LQ.pointGroup t
+  let := LQ.pointGroup t
   have h : NeronModelInfra.schemeHomOverComp (L.one t) q * NeronModelInfra.schemeHomOverComp (L.one t) q =
       NeronModelInfra.schemeHomOverComp (L.one t) q := by
     show LQ.mul t _ _ = _
@@ -38,7 +36,7 @@ theorem map_inv {G Q : Scheme.{u}} {f : G ⟶ Spec (CommRingCat.of k)} {fQ : Q �
         LQ.mul t (NeronModelInfra.schemeHomOverComp x q) (NeronModelInfra.schemeHomOverComp y q))
     {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k)) (x : SchemeHomOver t f) :
     NeronModelInfra.schemeHomOverComp (L.inv t x) q = LQ.inv t (NeronModelInfra.schemeHomOverComp x q) := by
-  letI := LQ.pointGroup t
+  let := LQ.pointGroup t
   have h : NeronModelInfra.schemeHomOverComp (L.inv t x) q * NeronModelInfra.schemeHomOverComp x q = 1 := by
     show LQ.mul t _ _ = LQ.one t
     rw [← hq, L.inv_mul_cancel, map_one L LQ q hq]
@@ -49,7 +47,7 @@ theorem inv_natural {G : Scheme.{u}} {f : G ⟶ Spec (CommRingCat.of k)} (L : Re
     (ψ : T' ⟶ T) (hψ : ψ ≫ t = t') (x : SchemeHomOver t f) :
     GoodReductionJacobian.schemeHomOverComp ψ hψ (L.inv t x) =
       L.inv t' (GoodReductionJacobian.schemeHomOverComp ψ hψ x) := by
-  letI := L.pointGroup t'
+  let := L.pointGroup t'
   have h : GoodReductionJacobian.schemeHomOverComp ψ hψ (L.inv t x) * GoodReductionJacobian.schemeHomOverComp ψ hψ x = 1 := by
     show L.mul t' _ _ = L.one t'
     rw [← L.mul_natural, L.inv_mul_cancel, L.one_natural]
@@ -87,7 +85,7 @@ theorem solution
 
   let z : SchemeHomOver t f := L.mul t x (L.inv t y)
   have hz : NeronModelInfra.schemeHomOverComp z q = LQ.one t := by
-    letI := LQ.pointGroup t
+    let := LQ.pointGroup t
     show NeronModelInfra.schemeHomOverComp (L.mul t x (L.inv t y)) q = 1
     rw [hq, KernelTorsorIso.map_inv L LQ q hq, hxy]
     exact mul_inv_cancel _
@@ -425,7 +423,7 @@ theorem map_one {G Q : Scheme.{u}} {f : G ⟶ Spec (CommRingCat.of k)} {fQ : Q �
         LQ.mul t (NeronModelInfra.schemeHomOverComp x q) (NeronModelInfra.schemeHomOverComp y q))
     {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k)) :
     NeronModelInfra.schemeHomOverComp (L.one t) q = LQ.one t := by
-  letI := LQ.pointGroup t
+  let := LQ.pointGroup t
   have h : NeronModelInfra.schemeHomOverComp (L.one t) q * NeronModelInfra.schemeHomOverComp (L.one t) q =
       NeronModelInfra.schemeHomOverComp (L.one t) q := by
     show LQ.mul t _ _ = _
@@ -439,7 +437,7 @@ theorem map_inv {G Q : Scheme.{u}} {f : G ⟶ Spec (CommRingCat.of k)} {fQ : Q �
         LQ.mul t (NeronModelInfra.schemeHomOverComp x q) (NeronModelInfra.schemeHomOverComp y q))
     {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k)) (x : SchemeHomOver t f) :
     NeronModelInfra.schemeHomOverComp (L.inv t x) q = LQ.inv t (NeronModelInfra.schemeHomOverComp x q) := by
-  letI := LQ.pointGroup t
+  let := LQ.pointGroup t
   have h : NeronModelInfra.schemeHomOverComp (L.inv t x) q * NeronModelInfra.schemeHomOverComp x q = 1 := by
     show LQ.mul t _ _ = LQ.one t
     rw [← hq, L.inv_mul_cancel, map_one L LQ q hq]
@@ -491,20 +489,20 @@ theorem solution
       _ = (pullback.snd q.1 j ≫ j) ≫ fQ := by rw [pullback.condition]
       _ = pullback.snd q.1 j ≫ j ≫ fQ := by rw [Category.assoc]
 
-  haveI : Flat q.1 := by haveI := SmoothOfRelativeDimension.smooth h q.1; infer_instance
+  have : Flat q.1 := by have := SmoothOfRelativeDimension.smooth h q.1; infer_instance
   have hqaff : IsAffineHom q.1 := by
-    haveI : MorphismProperty.DescendsAlong (@IsAffineHom : MorphismProperty Scheme.{u})
+    have : MorphismProperty.DescendsAlong (@IsAffineHom : MorphismProperty Scheme.{u})
         (@Surjective ⊓ @Flat ⊓ @QuasiCompact) :=
       AlgebraicGeometry.IsAffineHom.descendsAlong_surjective_inf_flat_inf_quasiCompact
     obtain ⟨e, he⟩ :=
       GoodReductionJacobian.RelativeGroupLaw.exists_pullback_iso_pullback_of_comp_eq_one_iff k f L i fQ LQ q hq hker
-    haveI : IsAffineHom (pullback.snd (i ≫ f) f) := MorphismProperty.pullback_snd _ _ inferInstance
+    have : IsAffineHom (pullback.snd (i ≫ f) f) := MorphismProperty.pullback_snd _ _ inferInstance
     have hsnd : IsAffineHom (pullback.snd q.1 q.1) := by
       rw [← he]; infer_instance
     exact MorphismProperty.of_pullback_snd_of_descendsAlong (P := @IsAffineHom)
       (Q := @Surjective ⊓ @Flat ⊓ @QuasiCompact) (f := q.1) (g := q.1)
       ⟨⟨inferInstance, inferInstance⟩, inferInstance⟩ hsnd
-  haveI : IsAffineHom π := MorphismProperty.pullback_snd _ _ hqaff
+  have : IsAffineHom π := MorphismProperty.pullback_snd _ _ hqaff
   have hPaff : IsAffine P := isAffine_of_isAffineHom π
 
   let toG : ∀ {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of k)}, SchemeHomOver t (ι ≫ f) → SchemeHomOver t f :=
@@ -555,8 +553,8 @@ theorem solution
   refine ⟨P, ι, LP, MorphismProperty.pullback_fst _ _ ‹IsClosedImmersion j›, hPaff, ?_, ?_, ?_, ?_⟩
   ·
     exact GoodReductionJacobian.RelativeGroupLaw.connectedSpace_pullback_of_comp_eq_one_iff k f L i fQ LQ q hq hker h j
-  · haveI := smoothOfRelativeDimension_isStableUnderBaseChange h
-    haveI : SmoothOfRelativeDimension h π := MorphismProperty.pullback_snd (P := @SmoothOfRelativeDimension h) _ _ inferInstance
+  · have := smoothOfRelativeDimension_isStableUnderBaseChange h
+    have : SmoothOfRelativeDimension h π := MorphismProperty.pullback_snd (P := @SmoothOfRelativeDimension h) _ _ inferInstance
     rw [hιf]; infer_instance
   · intro T t a b
     exact toG_mkP (L.mul t (toG a) (toG b)) (LM.mul t (toM a) (toM b)) (by rw [hq, hj, hGM, hGM])

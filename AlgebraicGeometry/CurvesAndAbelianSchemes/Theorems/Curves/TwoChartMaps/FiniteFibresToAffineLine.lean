@@ -1,9 +1,4 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.DivisorClassGroup
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.CurveModel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothCurves.OpenComplementFinite
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothCurves.NongenericPointClosed
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Opens_finite_preimage_singleton_toSpecPolynomial
 
@@ -78,8 +73,8 @@ theorem germToFunctionField_eval₂ (U : C.Opens) [Nonempty U] (s : Γ(C, U)) (q
     (C.germToFunctionField (U.ι ''ᵁ ⊤)).hom
         (Polynomial.eval₂ (Scheme.Opens.baseRingHom c U) (U.topIso.inv s) q) =
       Polynomial.aeval (C.germToFunctionField U s) q := by
-  letI := (AlgebraicCurve.baseToFunctionField c).toAlgebra
-  haveI : Nonempty (U.ι ''ᵁ (⊤ : (U : Scheme.{u}).Opens)) := by
+  let := (AlgebraicCurve.baseToFunctionField c).toAlgebra
+  have : Nonempty (U.ι ''ᵁ (⊤ : (U : Scheme.{u}).Opens)) := by
     rw [Scheme.Hom.image_top_eq_opensRange, Scheme.Opens.opensRange_ι]; infer_instance
   rw [Polynomial.hom_eval₂, Polynomial.aeval_def]
   congr 1
@@ -111,8 +106,8 @@ theorem solution
         (U.topIso.inv s)))).base ⁻¹' {p}).Finite := by
   show ((Scheme.Opens.toSpecPolynomial c U s).base ⁻¹' {p}).Finite
   classical
-  letI := (AlgebraicCurve.baseToFunctionField c).toAlgebra
-  haveI hne' : Nonempty (U.ι ''ᵁ (⊤ : (U : Scheme.{u}).Opens)) := by
+  let := (AlgebraicCurve.baseToFunctionField c).toAlgebra
+  have hne' : Nonempty (U.ι ''ᵁ (⊤ : (U : Scheme.{u}).Opens)) := by
     rw [Scheme.Hom.image_top_eq_opensRange, Scheme.Opens.opensRange_ι]; infer_instance
 
   have hsec : ∀ q : k[X], q ≠ 0 →
@@ -125,11 +120,11 @@ theorem solution
       (C.germToFunctionField_injective _)).mpr h0
   by_cases hp : p.asIdeal = ⊥
   ·
-    haveI : Smooth c := SmoothOfRelativeDimension.smooth (n := 1) (f := c)
-    haveI : LocallyOfFiniteType (Scheme.Opens.toSpecPolynomial c U s ≫
+    have : Smooth c := SmoothOfRelativeDimension.smooth (n := 1) (f := c)
+    have : LocallyOfFiniteType (Scheme.Opens.toSpecPolynomial c U s ≫
         Spec.map (CommRingCat.ofHom (Polynomial.C : k →+* k[X]))) := by
       rw [Scheme.Opens.toSpecPolynomial_comp_C]; infer_instance
-    haveI : LocallyOfFiniteType (Scheme.Opens.toSpecPolynomial c U s) :=
+    have : LocallyOfFiniteType (Scheme.Opens.toSpecPolynomial c U s) :=
       locallyOfFiniteType_of_comp _ (Spec.map (CommRingCat.ofHom (Polynomial.C : k →+* k[X])))
     apply Set.Subsingleton.finite
     intro x hx y hy

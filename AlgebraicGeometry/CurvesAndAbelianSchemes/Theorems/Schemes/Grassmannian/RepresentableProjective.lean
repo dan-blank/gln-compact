@@ -1,9 +1,4 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Grassmannian.AffineChart
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.OverTotalPresheaf
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Grassmannian.ChartsCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Basic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Grassmannian.PluckerEmbedding
 section
 namespace FermatProofs.S_Module_Grassmannian_exists_chart_equiv_algHom_symmetricAlgebra_quotient
@@ -297,10 +292,10 @@ lemma exists_pow_smul_mem (hN : Cocycle R M A f B N) (i j : Fin n) (m : A ⊗[R]
   have hcoc := hN i j C ρ₁ ρ₂
   have h1 : l R M A C m ∈
       (Module.Grassmannian.map (ρ₁.restrictScalars R) (N i)).toSubmodule := by
-    letI : Algebra (B i) C := (ρ₁.restrictScalars R).toAlgebra
-    haveI : IsScalarTower R (B i) C :=
+    let : Algebra (B i) C := (ρ₁.restrictScalars R).toAlgebra
+    have : IsScalarTower R (B i) C :=
       IsScalarTower.of_algebraMap_eq' (ρ₁.restrictScalars R).comp_algebraMap.symm
-    haveI : IsScalarTower A (B i) C :=
+    have : IsScalarTower A (B i) C :=
       IsScalarTower.of_algebraMap_eq fun a => (ρ₁.commutes a).symm
     rw [map_toSubmodule' R M (ρ₁.restrictScalars R) (fun _ => rfl), LinearMap.mem_ker,
       ← l_l R M A (B i) C, baseChangeMkQ_l]
@@ -387,16 +382,16 @@ lemma isLocalizedModule_l_idx (r : Set.range f) :
 
 lemma finite_gluedQuotient (hf : Ideal.span (Set.range f) = ⊤) (hN : Cocycle R M A f B N) :
     Module.Finite A (Q0 R M A B N) := by
-  haveI := fun r => away_idx (f := f) (B := B) r
-  haveI := isLocalizedModule_idx R M hN
+  have := fun r => away_idx (f := f) (B := B) r
+  have := isLocalizedModule_idx R M hN
   exact Module.Finite.of_localizationSpan' (Set.range f) hf
     (Rₚ := fun r => B (idx f r)) (Mₚ := fun r => (B (idx f r) ⊗[R] M) ⧸ (N (idx f r)).toSubmodule)
     (fun r => gq R M hN (idx f r)) fun r => inferInstance
 
 lemma finitePresentation_gluedQuotient (hf : Ideal.span (Set.range f) = ⊤) (hN : Cocycle R M A f B N) :
     Module.FinitePresentation A (Q0 R M A B N) := by
-  haveI := fun r => away_idx (f := f) (B := B) r
-  haveI := isLocalizedModule_idx R M hN
+  have := fun r => away_idx (f := f) (B := B) r
+  have := isLocalizedModule_idx R M hN
   exact Module.FinitePresentation.of_localizationSpan' (Set.range f) hf
     (Rₚ := fun r => B (idx f r)) (Mₚ := fun r => (B (idx f r) ⊗[R] M) ⧸ (N (idx f r)).toSubmodule)
     (fun r => gq R M hN (idx f r)) fun r => Module.finitePresentation_of_projective _ _
@@ -423,12 +418,11 @@ lemma projective_localizedModule (hN : Cocycle R M A f B N) (i : Fin n) :
   apply ((Module.End.isUnit_iff _).mp (IsLocalizedModule.map_units
     (LocalizedModule.mkLinearMap (Submonoid.powers (f i)) (Q0 R M A B N)) s)).1
   dsimp [e]
-  simp only [← map_smul, ← smul_assoc, IsLocalization.smul_mk'_self, algebraMap_smul,
-    IsLocalization.map_id_mk', AlgEquiv.commutes]
+  simp only [← map_smul, ← smul_assoc, IsLocalization.smul_mk'_self, algebraMap_smul, AlgEquiv.commutes]
 
 lemma projective_gluedQuotient (hf : Ideal.span (Set.range f) = ⊤) (hN : Cocycle R M A f B N) :
     Module.Projective A (Q0 R M A B N) := by
-  haveI := finitePresentation_gluedQuotient R M hf hN
+  have := finitePresentation_gluedQuotient R M hf hN
   rw [← Module.freeLocus_eq_univ_iff, Set.eq_univ_iff_forall]
   intro p
   obtain ⟨i, hi⟩ := exists_not_mem hf p
@@ -442,8 +436,8 @@ noncomputable def baseChangeEquiv (hN : Cocycle R M A f B N) (i : Fin n) :
 
 lemma rankAtStalk_gluedQuotient (hf : Ideal.span (Set.range f) = ⊤) (hN : Cocycle R M A f B N)
     (p : PrimeSpectrum A) : Module.rankAtStalk (Q0 R M A B N) p = k := by
-  haveI := projective_gluedQuotient R M hf hN
-  haveI := finite_gluedQuotient R M hf hN
+  have := projective_gluedQuotient R M hf hN
+  have := finite_gluedQuotient R M hf hN
   obtain ⟨i, hi⟩ := exists_not_mem hf p
   obtain ⟨q, rfl⟩ : p ∈ Set.range (PrimeSpectrum.comap (algebraMap A (B i))) := by
     rw [PrimeSpectrum.localization_away_comap_range (B i) (f i)]
@@ -491,8 +485,8 @@ theorem solution
     exact localized'_glued R M hN' i
   refine ⟨gluedGr R M hf hN', hglued, fun N₀ h => ?_⟩
   ext1
-  haveI := fun r => away_idx (f := f) (B := B) r
-  haveI := fun r => isLocalizedModule_l_idx R M (f := f) (B := B) r
+  have := fun r => away_idx (f := f) (B := B) r
+  have := fun r => isLocalizedModule_l_idx R M (f := f) (B := B) r
   refine Submodule.eq_of_isLocalized'_span (Set.range f) hf (fun r => B (idx f r))
     (fun r => B (idx f r) ⊗[R] M) (fun r => l R M A (B (idx f r))) fun r => ?_
   rw [← key N₀ (idx f r) (Submonoid.powers r.1), ← key (gluedGr R M hf hN') (idx f r)
@@ -542,14 +536,14 @@ lemma bijective_of_surjective_of_rankAtStalk (B P : Type) [CommRing B] [AddCommG
     rw [he₁]
     ext x
     simp [π]
-  haveI : Module.Projective B (LinearMap.ker g) := Module.Projective.of_split _ _ hπ
-  haveI : Module.Finite B (LinearMap.ker g) :=
+  have : Module.Projective B (LinearMap.ker g) := Module.Projective.of_split _ _ hπ
+  have : Module.Finite B (LinearMap.ker g) :=
     Module.Finite.of_surjective π (fun x => ⟨x, LinearMap.congr_fun hπ x⟩)
   have hr : Module.rankAtStalk (R := B) (LinearMap.ker g) = 0 := by
     funext p
-    haveI : Nontrivial B := by
+    have : Nontrivial B := by
       by_contra h
-      haveI := not_nontrivial_iff_subsingleton.mp h
+      have := not_nontrivial_iff_subsingleton.mp h
       exact IsEmpty.false p
     have h1 := congrFun (Module.rankAtStalk_eq_of_equiv e) p
     rw [Module.rankAtStalk_prod, Pi.add_apply, hk, Module.rankAtStalk_eq_finrank_of_free,
@@ -657,16 +651,16 @@ lemma subsingleton_iff_forall_mem_U :
       rw [isUnit_iff_ne_zero, Ne, Ideal.algebraMap_residueField_eq_zero]
       exact ha
     let τ : p.asIdeal.ResidueField →ₐ[A] L := Ideal.ResidueField.liftₐ p.asIdeal (Algebra.ofId A L) h1 h2
-    letI : Algebra p.asIdeal.ResidueField L := τ.toRingHom.toAlgebra
-    haveI : IsScalarTower A p.asIdeal.ResidueField L :=
+    let : Algebra p.asIdeal.ResidueField L := τ.toRingHom.toAlgebra
+    have : IsScalarTower A p.asIdeal.ResidueField L :=
       IsScalarTower.of_algebraMap_eq fun a => (τ.commutes a).symm
-    haveI : Nontrivial (L ⊗[p.asIdeal.ResidueField] (p.asIdeal.ResidueField ⊗[A] K R x N)) :=
+    have : Nontrivial (L ⊗[p.asIdeal.ResidueField] (p.asIdeal.ResidueField ⊗[A] K R x N)) :=
       inferInstance
     have e1 := AlgebraTensorModule.cancelBaseChange A p.asIdeal.ResidueField L L (K R x N)
     have e2 := AlgebraTensorModule.cancelBaseChange A B L L (K R x N)
-    haveI : Subsingleton (L ⊗[B] (B ⊗[A] K R x N)) := subsingleton_tensor _ _ _
-    haveI : Subsingleton (L ⊗[A] K R x N) := e2.symm.toEquiv.subsingleton
-    haveI : Subsingleton (L ⊗[p.asIdeal.ResidueField] (p.asIdeal.ResidueField ⊗[A] K R x N)) :=
+    have : Subsingleton (L ⊗[B] (B ⊗[A] K R x N)) := subsingleton_tensor _ _ _
+    have : Subsingleton (L ⊗[A] K R x N) := e2.symm.toEquiv.subsingleton
+    have : Subsingleton (L ⊗[p.asIdeal.ResidueField] (p.asIdeal.ResidueField ⊗[A] K R x N)) :=
       e1.toEquiv.subsingleton
     exact false_of_nontrivial_of_subsingleton
       (L ⊗[p.asIdeal.ResidueField] (p.asIdeal.ResidueField ⊗[A] K R x N))
@@ -751,8 +745,8 @@ theorem solution
             ∑ i, v i • (Module.Grassmannian.map φ N).toSubmodule.mkQ ((1 : B) ⊗ₜ[R] x i)) ↔
           Set.range (PrimeSpectrum.comap φ.toRingHom) ⊆ U := by
   refine ⟨U R x N, isOpen_U R x N, fun B _ _ φ => ?_⟩
-  letI : Algebra A B := φ.toAlgebra
-  haveI : IsScalarTower R A B := IsScalarTower.of_algebraMap_eq' φ.comp_algebraMap.symm
+  let : Algebra A B := φ.toAlgebra
+  have : IsScalarTower R A B := IsScalarTower.of_algebraMap_eq' φ.comp_algebraMap.symm
   rw [Set.range_subset_iff, show φ.toRingHom = algebraMap A B from rfl,
     ← subsingleton_iff_forall_mem_U R x N B, ← span_tmul_eq_top_iff R x N B,
     bijective_iff R x N B φ (fun _ => rfl)]
@@ -1038,7 +1032,7 @@ theorem isSheafFor_std (hD : D.IsSheaf) (A : CommRingCat.{0}) {n : ℕ} (f : Fin
   have hφr : ∀ i (r : R), algebraMap A (Localization.Away (f i)) (φ.hom r) = (x i).φ.hom r :=
     fun i r => congrArg (fun k : CommRingCat.of R ⟶ _ => k.hom r) (hφ i)
 
-  letI iA : Algebra R A := φ.hom.toAlgebra
+  let iA : Algebra R A := φ.hom.toAlgebra
   have hRi : ∀ i (r : R), (x i).φ.hom r = algebraMap R (Localization.Away (f i)) r := fun i r => by
     rw [IsScalarTower.algebraMap_apply R A (Localization.Away (f i)) r]
     exact (hφr i r).symm
@@ -1453,7 +1447,7 @@ lemma spec_comp_strMap {A B : Type} [CommRing A] [CommRing B] [Algebra R A] [Alg
 
 lemma strMap_algOf {A : Type} [CommRing A] (t : Spec (CommRingCat.of A) ⟶ Spec (CommRingCat.of R)) :
     @strMap R _ A _ (algOf t) = t := by
-  letI := algOf t
+  let := algOf t
   show Spec.map (CommRingCat.ofHom (Spec.preimage t).hom) = t
   rw [CommRingCat.ofHom_hom, Spec.map_preimage]
 
@@ -1558,7 +1552,7 @@ lemma secOf_injective {A : Type} [CommRing A] [Algebra R A] : Function.Injective
 
 lemma exists_eq_secOf {A : Type} [CommRing A] (b : X.Sec A) :
     ∃ inst : Algebra R A, letI := inst; ∃ s : X.F A, X.secOf s = b := by
-  letI := algOf b.1
+  let := algOf b.1
   exact ⟨algOf b.1, X.rd b (strMap_algOf b.1).symm, X.secOf_leftInverse_apply b _⟩
 
 lemma map_secOf {A B : Type} [CommRing A] [CommRing B] [Algebra R A] [Algebra R B]
@@ -1621,7 +1615,7 @@ lemma Q_map (i : ι) {A B : Type} [CommRing A] [CommRing B]
     (a : Spec (CommRingCat.of B) ⟶ Spec (CommRingCat.of A)) {b : X.Sec A} (hb : X.Q i b) :
     X.Q i (X.G.overTotal.map a.op b) := by
   obtain ⟨inst, s, hP, rfl⟩ := hb
-  letI : Algebra R B := algOf (a ≫ strMap R A)
+  let : Algebra R B := algOf (a ≫ strMap R A)
   have ha : a ≫ strMap R A = strMap R B := (strMap_algOf _).symm
   rw [X.map_secOf' a ha]
   exact (X.Q_secOf i _).mpr (X.P_map i _ hP)
@@ -1631,7 +1625,7 @@ lemma Q_iff_of_field (i : ι) {K L : Type} [Field K] [Field L]
     X.Q i (X.G.overTotal.map c.op b) ↔ X.Q i b := by
   refine ⟨fun h => ?_, X.Q_map i c⟩
   obtain ⟨instK, s, rfl⟩ := X.exists_eq_secOf b
-  letI : Algebra R L := algOf (c ≫ strMap R K)
+  let : Algebra R L := algOf (c ≫ strMap R K)
   have hc : c ≫ strMap R K = strMap R L := (strMap_algOf _).symm
   rw [X.map_secOf' c hc, X.Q_secOf] at h
   exact (X.Q_secOf i s).mpr (X.P_of_field i _ h)
@@ -1663,7 +1657,7 @@ lemma U_spec (i : ι) {A : Type} [CommRing A] [Algebra R A] (s : X.F A) (B : Typ
 lemma Q_map_secOf_iff (i : ι) {A K : Type} [CommRing A] [Algebra R A] [Field K]
     (c : Spec (CommRingCat.of K) ⟶ Spec (CommRingCat.of A)) (s : X.F A) :
     X.Q i (X.G.overTotal.map c.op (X.secOf s)) ↔ Set.range c ⊆ X.U i s := by
-  letI : Algebra R K := algOf (c ≫ strMap R A)
+  let : Algebra R K := algOf (c ≫ strMap R A)
   have hc : c ≫ strMap R A = strMap R K := (strMap_algOf _).symm
   rw [X.map_secOf' c hc, X.Q_secOf, X.U_spec, range_comap_eq, spec_algHomOfSpec]
   exact Iff.rfl
@@ -1732,7 +1726,7 @@ lemma mem_univSec (i : ι) (p : Spec (CommRingCat.of (S i))) : X.mem i (X.univSe
 lemma eq_of_map_univSec_eq_affine (i : ι) {A : CommRingCat.{0}}
     (b b' : Spec A ⟶ Spec (CommRingCat.of (S i)))
     (h : X.G.overTotal.map b.op (X.univSec i) = X.G.overTotal.map b'.op (X.univSec i)) : b = b' := by
-  letI : Algebra R A := algOf (A := A) (b ≫ strMap R (S i))
+  let : Algebra R A := algOf (A := A) (b ≫ strMap R (S i))
   have hb : b ≫ strMap R (S i) = strMap R A := (strMap_algOf (A := A) _).symm
   have hb' : b' ≫ strMap R (S i) = strMap R A := by
     have h1 := congrArg Sigma.fst h
@@ -1844,7 +1838,7 @@ theorem isLocallySurjective :
   refine ⟨(Sigma.ι (fun i => yoneda.obj (Spec (CommRingCat.of (S i)))) i).app (op Y) (a' ≫ φ), ?_⟩
   show (Sigma.ι (fun i => yoneda.obj (Spec (CommRingCat.of (S i)))) i ≫ Sigma.desc X.f).app (op Y)
     (a' ≫ φ) = X.G.overTotal.map (a' ≫ (X.W i ξ).ι).op ξ
-  rw [Sigma.ι_desc, f_app, X.map_comp_apply', hφ, ← X.map_comp_apply']
+  rw [Sigma.ι_comp_desc, f_app, X.map_comp_apply', hφ, ← X.map_comp_apply']
 
 lemma f_app_id (i : ι) :
     (X.f i).app (op (Spec (CommRingCat.of (S i)))) (𝟙 (Spec (CommRingCat.of (S i)))) =
@@ -2112,7 +2106,7 @@ theorem solution
   let Gs : Sheaf Scheme.zariskiTopology (Type) := ⟨G.overTotal, hG⟩
   have hf' : ∀ i, IsOpenImmersion.presheaf
       (show yoneda.obj (Spec (CommRingCat.of (S i))) ⟶ Gs.1 from f i) := hf
-  haveI : Presheaf.IsLocallySurjective Scheme.zariskiTopology
+  have : Presheaf.IsLocallySurjective Scheme.zariskiTopology
       (Sigma.desc (fun i => (show yoneda.obj (Spec (CommRingCat.of (S i))) ⟶ Gs.1 from f i))) := hs
   let e : G.overTotal.RepresentableBy _ := Scheme.LocalRepresentability.representableBy (F := Gs) hf'
   let X := (Scheme.LocalRepresentability.glueData (F := Gs) hf').glued

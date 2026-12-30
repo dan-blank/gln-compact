@@ -1,11 +1,8 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.LocallyFreeOfRank
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoAffineOpenCover
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PushforwardRestrict
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.LocallyFree.LocalCriterion
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.LocallyFree.OfIso
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.LocallyFree.Pullback
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_exists_iso_pullback_of_isPullback
 
@@ -71,7 +68,7 @@ theorem isLocallyFreeOfRank_pushforward_of_forall_exists_isPullback_aux
     refine (pushforward θ.hom).mapIso ((pullbackComp θ.hom (π ⁻¹ᵁ W).ι).symm.app F) ≪≫ ?_
 
     haveI : (pullback θ.hom).IsEquivalence := by
-      haveI : (pushforward θ.inv).IsEquivalence := (pushforwardIsoEquivalence θ.symm).isEquivalence_functor
+      have : (pushforward θ.inv).IsEquivalence := (pushforwardIsoEquivalence θ.symm).isEquivalence_functor
       exact Functor.isEquivalence_of_iso (pullbackIsoPushforwardInv θ).symm
     exact (asIso ((pullbackPushforwardAdjunction θ.hom).unit.app ((pullback (π ⁻¹ᵁ W).ι).obj F))).symm
 
@@ -117,7 +114,7 @@ theorem exists_isPullback_snd_specMap_algebraOfHom_aux
     ∃ g' : Limits.pullback c (specMap R Γ(T, W)) ⟶ Limits.pullback c t,
       IsPullback g' (Limits.pullback.snd c (specMap R Γ(T, W))) (Limits.pullback.snd c t) hW.fromSpec ∧
         g' ≫ Limits.pullback.fst c t = Limits.pullback.fst c (specMap R Γ(T, W)) := by
-  letI := algebraOfHom t W
+  let := algebraOfHom t W
 
   have key : hW.fromSpec ≫ t = specMap R Γ(T, W) := by
     have h := IsAffineOpen.SpecMap_appLE_fromSpec t (isAffineOpen_top _) hW (le_top (a := W))
@@ -146,7 +143,7 @@ theorem finiteType_algebraOfHom_aux {R : Type u} [CommRing R] {T : Scheme.{u}} (
     [LocallyOfFiniteType t] (W : T.Opens) (hW : IsAffineOpen W) :
     letI := algebraOfHom t W
     Algebra.FiniteType R Γ(T, W) := by
-  letI := algebraOfHom t W
+  let := algebraOfHom t W
   have h : (t.appLE ⊤ W le_top).hom.FiniteType :=
     t.finiteType_appLE (isAffineOpen_top _) hW le_top
   have h' : (Scheme.ΓSpecIso (.of R)).inv.hom.FiniteType :=

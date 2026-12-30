@@ -1,13 +1,8 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.FramedPolarisedAbelianScheme
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackLocalSection
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.OfModules
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.AbelianSchemes.JacobianDescentToFinitelyGeneratedSubalgebra
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CoherentCohomology.ProjectiveSectionsOfVanishing
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.CechCohomology.JacobianVanishingForVeryAmple
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CoherentCohomology.GlobalSectionsBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_GoodReductionJacobian_AbelianSchemePropertyBundle_finite_and_projective_sections_of_closedImmersionBySections_type0
 attribute [-instance] IsDirectLimit.Module.instDirectLimitCoeLinearMapIdOfOfNonempty PresheafOfModules.instMonoidalClosed PresheafOfModules.InternalHom.instModuleCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies PresheafOfModules.InternalHom.instModuleCarrierObjOppositeRingCatCompCommRingCatForget₂RingHomCarrierCarrierAbPresheaf PresheafOfModules.InternalHom.instSMulCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies AlgebraicGeometry.Scheme.PresheafOfModules.symmetricCategory SheafOfModules.instFaithfulRingSheafPModToPMod SheafOfModules.symmetricCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalClosed SheafOfModules.instFullRingSheafPModToPMod SheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.Modules.symmetricCategory SheafOfModules.monoidalClosed SheafOfModules.instIsLocalizationPModRingSheafSheafifyFunctorPresheafW SheafOfModules.sheafifyFunctor_monoidal AlgebraicGeometry.Scheme.Modules.monoidalClosed AlgebraicGeometry.instMonoidalPresheafOfModulesModulesSheafify AlgebraicGeometry.Scheme.Modules.monoidalCategory AlgebraicGeometry.SubalgebraStages.compactSpace_pullback AlgebraicGeometry.SubalgebraStages.quasiSeparatedSpace_pullback AlgebraicGeometry.SubalgebraStages.compactSpace_obj AlgebraicGeometry.SubalgebraStages.quasiSeparatedSpace_obj AlgebraicGeometry.SubalgebraStages.quasiCompact_snd AlgebraicGeometry.SubalgebraStages.isAffineHom_leg AlgebraicGeometry.SubalgebraStages.isAffineHom_trans AlgebraicGeometry.SubalgebraStages.isAffineHom_diagram_map AlgebraicGeometry.SubalgebraStages.quasiSeparated_snd AlgebraicGeometry.SubalgebraStages.isCofiltered_op AlgebraicGeometry.OModulePresheaf.instSubsingletonObjZero AlgebraicGeometry.OModulePresheaf.Leray.relAltC_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltCechDifferential_modΓ AlgebraicGeometry.OModulePresheaf.Leray.relAltC_modΓ AlgebraicGeometry.OModulePresheaf.Leray.biC_abGrp AlgebraicGeometry.OModulePresheaf.Leray.relAltH_modΓ AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltCechDifferential_smul AlgebraicGeometry.OModulePresheaf.Leray.relAltH_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.relAltH_smul AlgebraicGeometry.OModulePresheaf.Leray.biC_module AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instDecidableEqIdx
@@ -47,8 +42,8 @@ theorem finite_and_projective_sections_of_isPullback_of_iso
     (𝓛 : A.Modules) (e₀ : (Scheme.Modules.pullback gA₀).obj 𝓛₀ ≅ 𝓛) :
     letI : Module S Γ(𝓛, ⊤) := Module.compHom _ ((Scheme.ΓSpecIso (CommRingCat.of S)).inv ≫ f.appTop).hom
     Module.Finite S Γ(𝓛, ⊤) ∧ Module.Projective S Γ(𝓛, ⊤) := by
-  haveI : IsProper f₀ := hA₀.proper
-  haveI : Smooth f₀ := hA₀.smooth
+  have : IsProper f₀ := hA₀.proper
+  have : Smooth f₀ := hA₀.smooth
 
   have hN3 :=
     AlgebraicGeometry.Scheme.Modules.finite_projective_sections_and_baseChange_of_vanishing
@@ -61,11 +56,11 @@ theorem finite_and_projective_sections_of_isPullback_of_iso
     AlgebraicGeometry.Scheme.Modules.exists_linearEquiv_tensorProduct_sections_pullback_of_isPullback
       f₀ 𝓛₀ hN3.2 S φ A f gA₀ hg₀
 
-  letI algS : Algebra R₀ S := φ.toAlgebra
-  letI mΓ₀ : Module R₀ Γ(𝓛₀, ⊤) :=
+  let algS : Algebra R₀ S := φ.toAlgebra
+  let mΓ₀ : Module R₀ Γ(𝓛₀, ⊤) :=
     Module.compHom _ ((Scheme.ΓSpecIso (CommRingCat.of R₀)).inv ≫ f₀.appTop).hom
-  letI mΓ : Module S Γ(𝓛, ⊤) := Module.compHom _ ((Scheme.ΓSpecIso (CommRingCat.of S)).inv ≫ f.appTop).hom
-  letI m1 : Module S Γ((Scheme.Modules.pullback gA₀).obj 𝓛₀, gA₀ ⁻¹ᵁ ⊤) :=
+  let mΓ : Module S Γ(𝓛, ⊤) := Module.compHom _ ((Scheme.ΓSpecIso (CommRingCat.of S)).inv ≫ f.appTop).hom
+  let m1 : Module S Γ((Scheme.Modules.pullback gA₀).obj 𝓛₀, gA₀ ⁻¹ᵁ ⊤) :=
     Module.compHom _ ((Scheme.ΓSpecIso (CommRingCat.of S)).inv ≫ f.appLE ⊤ (gA₀ ⁻¹ᵁ ⊤) le_top).hom
 
   have hfp₀ : Module.Finite R₀ Γ(𝓛₀, ⊤) ∧ Module.Projective R₀ Γ(𝓛₀, ⊤) := by
@@ -96,10 +91,10 @@ theorem finite_and_projective_sections_of_isPullback_of_iso
   have hα₀ : Function.Bijective α₀ := ConcreteCategory.bijective_of_isIso (e₀.hom.app ⊤)
   let α : S ⊗[R₀] Γ(𝓛₀, ⊤) ≃ₗ[S] Γ(𝓛, ⊤) := eS.trans (LinearEquiv.ofBijective α₀ hα₀)
 
-  haveI hF₀ : Module.Finite R₀ Γ(𝓛₀, ⊤) := hfp₀.1
-  haveI hP₀ : Module.Projective R₀ Γ(𝓛₀, ⊤) := hfp₀.2
-  haveI hF : Module.Finite S (S ⊗[R₀] Γ(𝓛₀, ⊤)) := inferInstance
-  haveI hP : Module.Projective S (S ⊗[R₀] Γ(𝓛₀, ⊤)) := inferInstance
+  have hF₀ : Module.Finite R₀ Γ(𝓛₀, ⊤) := hfp₀.1
+  have hP₀ : Module.Projective R₀ Γ(𝓛₀, ⊤) := hfp₀.2
+  have hF : Module.Finite S (S ⊗[R₀] Γ(𝓛₀, ⊤)) := inferInstance
+  have hP : Module.Projective S (S ⊗[R₀] Γ(𝓛₀, ⊤)) := inferInstance
   exact ⟨Module.Finite.equiv α, Module.Projective.of_equiv α⟩
 
 end SectionsFiniteProjective
@@ -114,8 +109,8 @@ theorem solution
   obtain ⟨S₀, hfg, A₀, f₀, L₀, hA₀, hgc, 𝓛₀, hinv₀, hva₀, gA₀, hg₀, hcomm, hmul, ⟨e₀⟩⟩ :=
     GoodReductionJacobian.AbelianSchemePropertyBundle.exists_fg_subalgebra_abelianScheme_closedImmersionBySections_pullback_iso
       L hA 𝓛 hinv hva
-  haveI : Algebra.FiniteType ℤ ↥S₀ := (Subalgebra.fg_iff_finiteType S₀).mp hfg
-  haveI : IsNoetherianRing ↥S₀ := Algebra.FiniteType.isNoetherianRing ℤ ↥S₀
+  have : Algebra.FiniteType ℤ ↥S₀ := (Subalgebra.fg_iff_finiteType S₀).mp hfg
+  have : IsNoetherianRing ↥S₀ := Algebra.FiniteType.isNoetherianRing ℤ ↥S₀
   exact SectionsFiniteProjective.finite_and_projective_sections_of_isPullback_of_iso
     L₀ hA₀ 𝓛₀ hinv₀ hva₀ (algebraMap ↥S₀ S) f gA₀ hg₀ 𝓛 e₀
 end S_GoodReductionJacobian_AbelianSchemePropertyBundle_finite_and_projective_sections_of_closedImmersionBySections_type0

@@ -1,14 +1,8 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.DivisorClassGroup
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.Repartitions
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.IsCurveOver
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.AdelicIndex
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RiemannRochSpace.FiniteDimensional
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RiemannRoch.RiemannGenusStable
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.Repartitions.AdeleSpaceDecomposition
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.Places.DegreePositive
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RiemannRochSpace.DimensionAddPrincipal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicCurve_exists_forall_adicValuation_sub_le_of_riemannGenusReachedAt
 
@@ -25,7 +19,7 @@ theorem strongApprox_aux {K F : Type*} [Field K] [Field F] [Algebra K F] [IsCurv
     (α : Place K F → F) (hα : {v | ¬ v.adicValuation (α v) ≤ WithZero.exp (D v)}.Finite) :
     ∃ f : F, ∀ v ∈ S, v.adicValuation (α v - f) ≤ WithZero.exp (D v) := by
   classical
-  haveI : Nonempty (Place K F) := ⟨v₀⟩
+  have : Nonempty (Place K F) := ⟨v₀⟩
 
   have hαA : α ∈ adeleSpace K F := by
     set T : Finset (Place K F) := hα.toFinset with hT
@@ -43,8 +37,7 @@ theorem strongApprox_aux {K F : Type*} [Field K] [Field F] [Algebra K F] [IsCurv
       intro v
       first
         | simp only [E, Finsupp.add_apply, Finsupp.finsetSum_apply, Finsupp.smul_apply,
-            Finsupp.single_apply, smul_eq_mul, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq',
-            Finset.sum_ite_eq]
+            Finsupp.single_apply, smul_eq_mul, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq']
         | simp only [E, Finsupp.add_apply, Finsupp.finset_sum_apply, Finsupp.smul_apply,
             Finsupp.single_apply, smul_eq_mul, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq',
             Finset.sum_ite_eq]
@@ -52,14 +45,14 @@ theorem strongApprox_aux {K F : Type*} [Field K] [Field F] [Algebra K F] [IsCurv
     by_cases hv : v ∈ T
     · have hbad := (hmemT v).mp hv
       have hα0 : α v ≠ 0 := fun h0 => hbad (by rw [h0]; simp)
-      rw [v.adicValuation_eq_exp_neg_ord hα0, WithZero.exp_le_exp, hE, if_pos hv]
+      rw [v.adicValuation_eq_exp_neg_ord hα0, WithZero.exp_le_exp, hE, ite_eq_left hv]
       have := hcv v hv
       omega
     · have hok : v.adicValuation (α v) ≤ WithZero.exp (D v) := by
         by_contra h'
         exact hv ((hmemT v).mpr h')
       refine hok.trans ?_
-      rw [WithZero.exp_le_exp, hE, if_neg hv, add_zero]
+      rw [WithZero.exp_le_exp, hE, ite_eq_right hv, add_zero]
 
   have hdeg₀ : (1 : ℤ) ≤ v₀.deg := by exact_mod_cast one_le_deg (K := K) v₀
   set N : Divisor K F := D ⊓ 0 with hN
@@ -72,7 +65,7 @@ theorem strongApprox_aux {K F : Type*} [Field K] [Field F] [Algebra K F] [IsCurv
   have hWv : ∀ v ∈ S, W v ≤ D v := by
     intro v hv
     have hne : v ≠ v₀ := fun h => hv₀ (h ▸ hv)
-    have hs : (Finsupp.single v₀ (1 : ℤ)) v = 0 := by simp [Finsupp.single_apply, hne, hne.symm]
+    have hs : (Finsupp.single v₀ (1 : ℤ)) v = 0 := by simp [hne]
     rw [hW, Finsupp.add_apply, Finsupp.smul_apply, hs, smul_zero, zero_add, hN, Finsupp.inf_apply]
     exact inf_le_left
 
@@ -84,7 +77,7 @@ theorem strongApprox_aux {K F : Type*} [Field K] [Field F] [Algebra K F] [IsCurv
   have hellA : 0 < ell A := by
     have := h.isMax A
     omega
-  haveI : Nontrivial ↥(LSpace A) := Module.nontrivial_of_finrank_pos hellA
+  have : Nontrivial ↥(LSpace A) := Module.nontrivial_of_finrank_pos hellA
   obtain ⟨⟨z, hzA⟩, hz0'⟩ := exists_ne (0 : ↥(LSpace A))
   have hz0 : z ≠ 0 := fun h0 => hz0' (Subtype.ext h0)
   obtain ⟨P, hP, hPdeg⟩ := HasPrincipalDivisors.exists_divisor (K := K) z hz0
@@ -131,16 +124,16 @@ theorem solution {K F : Type*} [Field K] [Field F] [Algebra K F] [IsCurveOver K 
   have hα'fin : {v : Place K F | ¬ v.adicValuation (α' v) ≤ WithZero.exp (D v)}.Finite := by
     refine hα.subset ?_
     intro v hv
-    simp only [Set.mem_setOf_eq] at hv ⊢
+    simp only [Set.mem_ofPred_eq] at hv ⊢
     by_cases hvS : v ∈ S
-    · simp only [hα', if_pos hvS] at hv
+    · simp only [hα', ite_eq_left hvS] at hv
       exact ⟨hvS, hv⟩
-    · simp only [hα', if_neg hvS] at hv
+    · simp only [hα', ite_eq_right hvS] at hv
       exact absurd (by simp) hv
   obtain ⟨f, hf⟩ := strongApprox_aux h S hv₀ D α' hα'fin
   refine ⟨f, fun v hv => ?_⟩
   have := hf v hv
-  simp only [hα', if_pos hv] at this
+  simp only [hα', ite_eq_left hv] at this
   exact this
 end S_AlgebraicCurve_exists_forall_adicValuation_sub_le_of_riemannGenusReachedAt
 end FermatProofs

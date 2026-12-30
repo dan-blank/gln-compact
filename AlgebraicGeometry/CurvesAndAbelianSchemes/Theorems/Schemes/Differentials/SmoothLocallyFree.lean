@@ -1,11 +1,4 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.Determinant
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.RestrictOpen
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.LocallyFreeOfRank
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.PresheafExteriorPower
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.KaehlerModule
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.LocallyFree.RankOneIffInvertible
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SheavesOfModules.BasisFromAffineOpens
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.LocallyFree.FreeOfSectionBasis
@@ -374,10 +367,10 @@ noncomputable def piPowBicone :
       (LinearMap.ext fun (a : X.presheaf.obj V) => ?_))
     by_cases h : j = j'
     · subst h
-      rw [dif_pos rfl]
+      rw [dite_eq_left rfl]
       change (Pi.single j.down a : Fin n → X.presheaf.obj V) j.down = a
       simp
-    · rw [dif_neg h]
+    · rw [dite_eq_right h]
       have h' : j'.down ≠ j.down := fun e => h (ULift.ext _ _ e.symm)
       change (Pi.single j.down a : Fin n → X.presheaf.obj V) j'.down = (0 : X.presheaf.obj V)
       simp [h']

@@ -51,7 +51,7 @@ theorem snd_dualNumberHom (x : B →ₐ[κ] κ) (d : letI := x.toRingHom.toAlgeb
 
 theorem derivation_eq_zero (h : ∀ (φ : B →ₐ[κ] DualNumber κ) (b : B), TrivSqZeroExt.snd (φ b) = 0)
     (x : B →ₐ[κ] κ) (d : letI := x.toRingHom.toAlgebra; Derivation κ B κ) : d = 0 := by
-  letI := x.toRingHom.toAlgebra
+  let := x.toRingHom.toAlgebra
   ext b
   have := h (dualNumberHom x d) b
   rwa [snd_dualNumberHom] at this
@@ -60,8 +60,8 @@ theorem linearMap_eq_zero (h : ∀ (φ : B →ₐ[κ] DualNumber κ) (b : B), Tr
     (x : B →ₐ[κ] κ) :
     letI := x.toRingHom.toAlgebra
     ∀ L : Ω[B⁄κ] →ₗ[B] κ, L = 0 := by
-  letI := x.toRingHom.toAlgebra
-  haveI : IsScalarTower κ B κ := IsScalarTower.of_algebraMap_eq fun c => (x.commutes c).symm
+  let := x.toRingHom.toAlgebra
+  have : IsScalarTower κ B κ := IsScalarTower.of_algebraMap_eq fun c => (x.commutes c).symm
   intro L
   have hd : KaehlerDifferential.linearMapEquivDerivation κ B L = 0 := derivation_eq_zero h x _
   exact (LinearEquiv.map_eq_zero_iff _).mp hd
@@ -69,7 +69,7 @@ theorem linearMap_eq_zero (h : ∀ (φ : B →ₐ[κ] DualNumber κ) (b : B), Tr
 theorem ker_smul_top_eq_top (h : ∀ (φ : B →ₐ[κ] DualNumber κ) (b : B), TrivSqZeroExt.snd (φ b) = 0)
     (x : B →ₐ[κ] κ) :
     ((RingHom.ker x.toRingHom) • ⊤ : Submodule B Ω[B⁄κ]) = ⊤ := by
-  letI := x.toRingHom.toAlgebra
+  let := x.toRingHom.toAlgebra
   set N : Submodule B Ω[B⁄κ] := (RingHom.ker x.toRingHom) • ⊤ with hN
   suffices hv : ∀ v : Ω[B⁄κ] ⧸ N, v = 0 from
     eq_top_iff.mpr fun ω _ => (Submodule.Quotient.mk_eq_zero N).mp (hv _)
@@ -96,10 +96,10 @@ theorem ker_smul_top_eq_top (h : ∀ (φ : B →ₐ[κ] DualNumber κ) (b : B), 
 
 theorem exists_algHom_ker_eq [IsAlgClosed κ] [Algebra.FiniteType κ B] (𝔪 : Ideal B) [𝔪.IsMaximal] :
     ∃ x : B →ₐ[κ] κ, RingHom.ker x.toRingHom = 𝔪 := by
-  letI : Field (B ⧸ 𝔪) := Ideal.Quotient.field 𝔪
-  haveI : Algebra.FiniteType κ (B ⧸ 𝔪) := inferInstance
-  haveI : Module.Finite κ (B ⧸ 𝔪) := finite_of_finite_type_of_isJacobsonRing κ (B ⧸ 𝔪)
-  haveI : Algebra.IsIntegral κ (B ⧸ 𝔪) := inferInstance
+  let : Field (B ⧸ 𝔪) := Ideal.Quotient.field 𝔪
+  have : Algebra.FiniteType κ (B ⧸ 𝔪) := inferInstance
+  have : Module.Finite κ (B ⧸ 𝔪) := finite_of_finite_type_of_isJacobsonRing κ (B ⧸ 𝔪)
+  have : Algebra.IsIntegral κ (B ⧸ 𝔪) := inferInstance
   have hbij : Function.Bijective (algebraMap κ (B ⧸ 𝔪)) := IsAlgClosed.algebraMap_bijective_of_isIntegral
   let e : κ ≃ₐ[κ] B ⧸ 𝔪 := AlgEquiv.ofBijective (Algebra.ofId κ (B ⧸ 𝔪)) hbij
   refine ⟨e.symm.toAlgHom.comp (Ideal.Quotient.mkₐ κ 𝔪), ?_⟩
@@ -144,12 +144,12 @@ theorem main {κ : Type u} [Field κ] [IsAlgClosed κ] {K : Scheme.{u}} (fK : K 
       v = Spec.map (CommRingCat.ofHom (algebraMap κ (DualNumber κ))) ≫
             Spec.map (CommRingCat.ofHom (TrivSqZeroExt.fstHom κ κ κ).toRingHom) ≫ v) :
     Etale fK := by
-  haveI : Flat fK := inferInstance
-  haveI : LocallyOfFinitePresentation fK := inferInstance
-  haveI : FormallyUnramified fK := by
+  have : Flat fK := inferInstance
+  have : LocallyOfFinitePresentation fK := inferInstance
+  have : FormallyUnramified fK := by
     refine (IsZariskiLocalAtSource.iff_of_openCover (P := @FormallyUnramified) K.affineCover).mpr fun i => ?_
     obtain ⟨φ, hφ⟩ := Spec.map_surjective (K.affineCover.f i ≫ fK)
-    haveI : IsOpenImmersion (K.affineCover.f i) := K.affineCover.map_prop i
+    have : IsOpenImmersion (K.affineCover.f i) := K.affineCover.map_prop i
     have hloft : LocallyOfFiniteType (K.affineCover.f i ≫ fK) :=
       MorphismProperty.comp_mem _ _ _ (inferInstance : LocallyOfFiniteType (K.affineCover.f i)) inferInstance
     have hφ' : K.affineCover.f i ≫ fK = Spec.map φ := hφ.symm
@@ -168,7 +168,7 @@ theorem main {κ : Type u} [Field κ] [IsAlgClosed κ] {K : Scheme.{u}} (fK : K 
     have hmono : Spec.map (CommRingCat.ofHom ψ.toRingHom) =
         Spec.map (CommRingCat.ofHom (algebraMap κ (DualNumber κ))) ≫
           Spec.map (CommRingCat.ofHom (TrivSqZeroExt.fstHom κ κ κ).toRingHom) ≫ Spec.map (CommRingCat.ofHom ψ.toRingHom) := by
-      exact (cancel_mono (K.affineCover.f i)).mp (by simp only [v, Category.assoc] at hh; exact hh)
+      exact (cancel_mono (K.affineCover.f i)).mp (by simp only [v] at hh; exact hh)
     rw [← Spec.map_comp, ← Spec.map_comp, Spec.map_inj] at hmono
     have hb := congrArg (fun g : CommRingCat.of _ ⟶ CommRingCat.of (DualNumber κ) => g.hom b) hmono
 
@@ -227,10 +227,10 @@ theorem solution
     (y : Spec (CommRingCat.of k) ⟶ Y) (hy : y ≫ g = 𝟙 _) :
     Etale (pullback.snd φ y) := by
 
-  haveI : LocallyOfFiniteType φ := by
+  have : LocallyOfFiniteType φ := by
     have : LocallyOfFiniteType (φ ≫ g) := by rw [hφ]; infer_instance
     exact locallyOfFiniteType_of_comp φ g
-  haveI : LocallyOfFiniteType (pullback.snd φ y) := inferInstance
+  have : LocallyOfFiniteType (pullback.snd φ y) := inferInstance
   apply AlgebraicGeometry.etale_of_forall_dualNumber_eq_comp
   intro v hv
 
@@ -327,9 +327,9 @@ theorem exists_mul_eq_zero_of_formallyUnramified_field {K P : Type u} [Field K] 
     [Algebra K P] [FormallyUnramified K P] [EssFiniteType K P] (m : Ideal P) [hm : m.IsMaximal]
     (x : P) (hx : x ∈ m) : ∃ t ∉ m, t * x = 0 := by
   let Pm := Localization.AtPrime m
-  haveI : FormallyUnramified K Pm := FormallyUnramified.comp K P Pm
-  haveI : EssFiniteType K Pm := EssFiniteType.comp K P Pm
-  haveI : IsLocalHom (algebraMap K Pm) := by
+  have : FormallyUnramified K Pm := FormallyUnramified.comp K P Pm
+  have : EssFiniteType K Pm := EssFiniteType.comp K P Pm
+  have : IsLocalHom (algebraMap K Pm) := by
     refine ⟨fun a ha => ?_⟩
     by_contra h
     have : a = 0 := by simpa using h
@@ -379,9 +379,9 @@ theorem isSeparable_residueField_of_isAlgClosed {k R A : Type u} [Field k] [IsAl
     [Algebra (Localization.AtPrime p) (Localization.AtPrime n)] [Localization.AtPrime.IsLiesOverAlgebra p n] :
     Algebra.IsSeparable p.ResidueField n.ResidueField := by
 
-  letI : Field (A ⧸ n) := Ideal.Quotient.field n
-  haveI : Module.Finite k (A ⧸ n) := finite_of_finite_type_of_isJacobsonRing k (A ⧸ n)
-  haveI : Algebra.IsIntegral k (A ⧸ n) := Algebra.IsIntegral.of_finite k (A ⧸ n)
+  let : Field (A ⧸ n) := Ideal.Quotient.field n
+  have : Module.Finite k (A ⧸ n) := finite_of_finite_type_of_isJacobsonRing k (A ⧸ n)
+  have : Algebra.IsIntegral k (A ⧸ n) := Algebra.IsIntegral.of_finite k (A ⧸ n)
   have hk : Function.Surjective (algebraMap k (A ⧸ n)) :=
     (IsAlgClosed.algebraMap_bijective_of_isIntegral (k := k) (K := A ⧸ n)).2
   have hsurj : Function.Surjective (algebraMap p.ResidueField n.ResidueField) := by
@@ -417,7 +417,7 @@ theorem isUnramifiedAt_of_fibre {k R A P K : Type u} [Field k] [IsAlgClosed k] [
 
   have exists_place_above₆ : ∀ x ∈ n, ∃ t ∉ n, t * x ∈ p.map (algebraMap R A) := by
     intro x hx
-    haveI := hmn
+    have := hmn
     obtain ⟨t', ht'm, ht'x⟩ :=
       exists_mul_eq_zero_of_formallyUnramified_field (K := K) (n.map a) (a x) (Ideal.mem_map_of_mem a hx)
     obtain ⟨t, rfl⟩ := ha t'
@@ -425,7 +425,7 @@ theorem isUnramifiedAt_of_fibre {k R A P K : Type u} [Field k] [IsAlgClosed k] [
     rw [RingHom.mem_ker, map_mul, ht'x]
   have hmap := map_eq_maximalIdeal_of_forall_exists p n
     (Ideal.LiesOver.over (P := n) (p := p)).le exists_place_above₆
-  letI : Algebra (Localization.AtPrime p) (Localization.AtPrime n) := Localization.AtPrime.algebraOfLiesOver p n
+  let : Algebra (Localization.AtPrime p) (Localization.AtPrime n) := Localization.AtPrime.algebraOfLiesOver p n
   exact isUnramifiedAt_of_map_eq_maximalIdeal p n (isSeparable_residueField_of_isAlgClosed (k := k) n p) hmap
 
 end UnramifiedOfEtaleFibres
@@ -524,9 +524,9 @@ theorem SpecMap_comp_fromSpec_comp {Y : Scheme.{u}} {U : Y.Opens} (hU : IsAffine
 theorem exists_algHom_ker_eq {k A : Type u} [Field k] [IsAlgClosed k] [CommRing A] [Algebra k A]
     [Algebra.FiniteType k A] (n : Ideal A) [hn : n.IsMaximal] :
     ∃ χ : A →ₐ[k] k, RingHom.ker χ.toRingHom = n := by
-  letI : Field (A ⧸ n) := Ideal.Quotient.field n
-  haveI : Module.Finite k (A ⧸ n) := finite_of_finite_type_of_isJacobsonRing k (A ⧸ n)
-  haveI : Algebra.IsIntegral k (A ⧸ n) := Algebra.IsIntegral.of_finite k (A ⧸ n)
+  let : Field (A ⧸ n) := Ideal.Quotient.field n
+  have : Module.Finite k (A ⧸ n) := finite_of_finite_type_of_isJacobsonRing k (A ⧸ n)
+  have : Algebra.IsIntegral k (A ⧸ n) := Algebra.IsIntegral.of_finite k (A ⧸ n)
   have hb := IsAlgClosed.algebraMap_bijective_of_isIntegral (k := k) (K := A ⧸ n)
   let e : k ≃ₐ[k] (A ⧸ n) := AlgEquiv.ofBijective (Algebra.ofId k (A ⧸ n)) hb
   refine ⟨(e.symm : (A ⧸ n) →ₐ[k] k).comp (Ideal.Quotient.mkₐ k n), ?_⟩
@@ -548,7 +548,7 @@ theorem formallyUnramified_main
     (φ : X ⟶ Y) (hφ : φ ≫ g = f)
     (het : ∀ (y : Spec (CommRingCat.of k) ⟶ Y), y ≫ g = 𝟙 _ → Etale (pullback.snd φ y)) :
     FormallyUnramified φ := by
-  haveI : LocallyOfFiniteType φ := by
+  have : LocallyOfFiniteType φ := by
     have : LocallyOfFiniteType (φ ≫ g) := by rw [hφ]; infer_instance
     exact locallyOfFiniteType_of_comp φ g
   rw [HasRingHomProperty.iff_appLE (P := @FormallyUnramified)]
@@ -561,21 +561,21 @@ theorem formallyUnramified_main
   let ρX : CommRingCat.of k ⟶ Γ(X, V.1) := (Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ f.appLE ⊤ V.1 le_top
   have hρ : ρY ≫ φUV = ρX := by
     simp only [ρY, ρX, hφUV, Category.assoc, Scheme.Hom.appLE_comp_appLE, hφ]
-  letI iRA : Algebra Γ(Y, U.1) Γ(X, V.1) := φUV.hom.toAlgebra
-  letI ikR : Algebra k Γ(Y, U.1) := ρY.hom.toAlgebra
-  letI ikA : Algebra k Γ(X, V.1) := ρX.hom.toAlgebra
+  let iRA : Algebra Γ(Y, U.1) Γ(X, V.1) := φUV.hom.toAlgebra
+  let ikR : Algebra k Γ(Y, U.1) := ρY.hom.toAlgebra
+  let ikA : Algebra k Γ(X, V.1) := ρX.hom.toAlgebra
   have hρc : ∀ c : k, φUV.hom (ρY.hom c) = ρX.hom c := fun c => by
     rw [← hρ]; rfl
-  haveI : IsScalarTower k Γ(Y, U.1) Γ(X, V.1) := IsScalarTower.of_algebraMap_eq (fun c => (hρc c).symm)
-  haveI : Algebra.FiniteType k Γ(X, V.1) := by
+  have : IsScalarTower k Γ(Y, U.1) Γ(X, V.1) := IsScalarTower.of_algebraMap_eq (fun c => (hρc c).symm)
+  have : Algebra.FiniteType k Γ(X, V.1) := by
     have h1 : (f.appLE ⊤ V.1 le_top).hom.FiniteType :=
       HasRingHomProperty.appLE @LocallyOfFiniteType f inferInstance ⟨⊤, isAffineOpen_top _⟩ V le_top
     have h2 : ρX.hom.FiniteType :=
       (RingHom.finiteType_respectsIso.cancel_left_isIso (Scheme.ΓSpecIso (CommRingCat.of k)).inv
         (f.appLE ⊤ V.1 le_top)).mpr h1
     exact h2
-  haveI : Algebra.EssFiniteType Γ(Y, U.1) Γ(X, V.1) := by
-    haveI : Algebra.FiniteType Γ(Y, U.1) Γ(X, V.1) :=
+  have : Algebra.EssFiniteType Γ(Y, U.1) Γ(X, V.1) := by
+    have : Algebra.FiniteType Γ(Y, U.1) Γ(X, V.1) :=
       HasRingHomProperty.appLE @LocallyOfFiniteType φ inferInstance U V e
     infer_instance
   change Algebra.FormallyUnramified Γ(Y, U.1) Γ(X, V.1)
@@ -641,20 +641,20 @@ theorem formallyUnramified_main
   have hEtW : sW.hom.Etale :=
     HasRingHomProperty.appLE @Etale (pullback.snd φ y) hEt ⟨⊤, isAffineOpen_top _⟩ ⟨W, hWaff⟩ hWT
   let κP : CommRingCat.of k ⟶ Γ(pullback φ y, W) := (Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ sW
-  letI ikP : Algebra k Γ(pullback φ y, W) := κP.hom.toAlgebra
-  haveI : Algebra.FormallyUnramified k Γ(pullback φ y, W) := by
+  let ikP : Algebra k Γ(pullback φ y, W) := κP.hom.toAlgebra
+  have : Algebra.FormallyUnramified k Γ(pullback φ y, W) := by
     have h1 : sW.hom.FormallyUnramified := by
-      letI := sW.hom.toAlgebra
-      haveI : Algebra.Etale Γ(Spec (CommRingCat.of k), ⊤) Γ(pullback φ y, W) := hEtW
+      let := sW.hom.toAlgebra
+      have : Algebra.Etale Γ(Spec (CommRingCat.of k), ⊤) Γ(pullback φ y, W) := hEtW
       exact (inferInstance : Algebra.FormallyUnramified Γ(Spec (CommRingCat.of k), ⊤) Γ(pullback φ y, W))
     exact (RingHom.FormallyUnramified.respectsIso.cancel_left_isIso
       (Scheme.ΓSpecIso (CommRingCat.of k)).inv sW).mpr h1
-  haveI : Algebra.EssFiniteType k Γ(pullback φ y, W) := by
+  have : Algebra.EssFiniteType k Γ(pullback φ y, W) := by
     have h1 : sW.hom.FiniteType := by
-      letI := sW.hom.toAlgebra
-      haveI : Algebra.Etale Γ(Spec (CommRingCat.of k), ⊤) Γ(pullback φ y, W) := hEtW
+      let := sW.hom.toAlgebra
+      have : Algebra.Etale Γ(Spec (CommRingCat.of k), ⊤) Γ(pullback φ y, W) := hEtW
       exact (inferInstance : Algebra.FiniteType Γ(Spec (CommRingCat.of k), ⊤) Γ(pullback φ y, W))
-    haveI : Algebra.FiniteType k Γ(pullback φ y, W) :=
+    have : Algebra.FiniteType k Γ(pullback φ y, W) :=
       (RingHom.finiteType_respectsIso.cancel_left_isIso (Scheme.ΓSpecIso (CommRingCat.of k)).inv sW).mpr h1
     infer_instance
   refine isUnramifiedAt_of_fibre (k := k) (K := k) n (n.under Γ(Y, U.1))

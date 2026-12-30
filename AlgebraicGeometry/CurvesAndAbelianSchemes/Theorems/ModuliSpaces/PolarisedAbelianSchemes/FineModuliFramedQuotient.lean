@@ -1,16 +1,6 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Hom
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Quotients.FreeActionGaloisSections
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationType
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.FramedPolarisedAbelianScheme
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Descent.FaithfullyFlatMorphismDescent
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PolarisedAbelianScheme.PullbackUnique
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PolarisedAbelianScheme.PullbackComposition
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PolarisedAbelianScheme.PullbackIdentity
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PolarisedAbelianScheme.PullbackRespectsIso
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PolarisedAbelianScheme.IsoEquivalence
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Ideals.FiniteBasicOpenCover
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Quotients.FiniteGroupQuotient
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.ModuliSpaces.PolarisedAbelianSchemes.QuotientPointSurjective
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Morphisms.FiniteGroupQuotientSeparated
@@ -29,7 +19,7 @@ theorem solution
     (hAF : ∀ F : Finset X, ∃ U : X.Opens, IsAffineOpen U ∧ ∀ x ∈ F, x ∈ U)
     (x : X) : ∃ U : X.Opens, IsAffineOpen U ∧ x ∈ U ∧ ∀ g : G, (ρ g).hom ⁻¹ᵁ U = U := by
   classical
-  haveI : Fintype G := Fintype.ofFinite G
+  have : Fintype G := Fintype.ofFinite G
 
   have mem_finset_inf : ∀ {ι : Type v} (V : ι → X.Opens) (s : Finset ι) (y : X),
       y ∈ s.inf V ↔ ∀ i ∈ s, y ∈ V i := by
@@ -169,10 +159,10 @@ theorem exists_sep (hσ : ∀ (g : G) (r : A₀), σ g (algebraMap A₀ A r) = a
     intro g
     by_cases hg : g = 1
     · simp [s, hg]
-    · simp only [s, dif_neg hg]; exact (key g hg).choose_spec.1
+    · simp only [s, dite_eq_right hg]; exact (key g hg).choose_spec.1
   have hsg : ∀ g, g ≠ 1 → m σ hσ g (s g) = 0 := by
     intro g hg
-    simp only [s, dif_neg hg]; exact (key g hg).choose_spec.2
+    simp only [s, dite_eq_right hg]; exact (key g hg).choose_spec.2
   refine ⟨∏ g ∈ Finset.univ.erase 1, s g, fun h => ?_⟩
   rw [map_prod]
   split_ifs with hh
@@ -218,7 +208,7 @@ theorem recon (S : Finset (A × A)) (hS : ∀ h : G, ∑ p ∈ S, p.1 * σ h p.2
     intro h
     rw [← key2 σ S hS h, Finset.mul_sum]
     exact Finset.sum_congr rfl fun p _ => by ring
-  simp only [this, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, if_true, σ_one_apply]
+  simp only [this, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, ite_true, σ_one_apply]
 
 noncomputable def coord (hσ : ∀ (g : G) (r : A₀), σ g (algebraMap A₀ A r) = algebraMap A₀ A r) (S : Finset (A × A)) (hinj : Function.Injective (algebraMap A₀ A)) (hfix : ∀ a : A, (∀ g : G, σ g a = a) → a ∈ Set.range (algebraMap A₀ A)) : A →ₗ[A₀] (S → A₀) :=
   LinearMap.pi fun p => (trₗ σ hσ hinj hfix).comp (LinearMap.mulRight A₀ p.1.1)
@@ -263,7 +253,7 @@ theorem φ_ψ (hσ : ∀ (g : G) (r : A₀), σ g (algebraMap A₀ A r) = algebr
     rw [← h1, Finset.mul_sum]
     exact Finset.sum_congr rfl fun p _ => by ring
   simp only [this, mul_ite, mul_one, mul_zero]
-  simp [Finset.sum_ite_eq, Finset.sum_ite_eq']
+  simp [Finset.sum_ite_eq']
 
 theorem ψ_φ (hσ : ∀ (g : G) (r : A₀), σ g (algebraMap A₀ A r) = algebraMap A₀ A r) (S : Finset (A × A)) (hS : ∀ h : G, ∑ p ∈ S, p.1 * σ h p.2 = if h = 1 then 1 else 0) (hfix : ∀ a : A, (∀ g : G, σ g a = a) → a ∈ Set.range (algebraMap A₀ A)) (t : A ⊗[A₀] A) : ψ σ S (φ σ hσ t) = t := by
   induction t using TensorProduct.induction_on with
@@ -313,7 +303,7 @@ theorem FreeActionGaloisExtension.main
     Module.Finite A₀ A ∧ Module.Projective A₀ A ∧ Module.FaithfullyFlat A₀ A ∧ Algebra.Etale A₀ A ∧
       ∃ e : A ⊗[A₀] A ≃ₗ[A₀] (G → A), ∀ a b : A, e (a ⊗ₜ[A₀] b) = fun g => a * σ g b := by
   classical
-  haveI : Fintype G := Fintype.ofFinite G
+  have : Fintype G := Fintype.ofFinite G
 
   obtain ⟨e, he⟩ := exists_sep σ hσ hfree
   obtain ⟨S, hSe⟩ := TensorProduct.exists_finset e
@@ -322,14 +312,14 @@ theorem FreeActionGaloisExtension.main
     rw [← he h, hSe, map_sum]
     exact Finset.sum_congr rfl fun p _ => (m_tmul σ hσ h p.1 p.2).symm
 
-  haveI hfin : Module.Finite A₀ A := finite σ hσ S hS hinj hfix
-  haveI hproj : Module.Projective A₀ A := projective σ hσ S hS hinj hfix
+  have hfin : Module.Finite A₀ A := finite σ hσ S hS hinj hfix
+  have hproj : Module.Projective A₀ A := projective σ hσ S hS hinj hfix
 
   have hff : Module.FaithfullyFlat A₀ A := by
     rw [Module.FaithfullyFlat.iff_flat_and_proper_ideal]
     refine ⟨inferInstance, fun I hI hI' => ?_⟩
     obtain ⟨m, hm, hIm⟩ := Ideal.exists_le_maximal I hI
-    haveI : Algebra.IsIntegral A₀ A := Algebra.IsIntegral.of_finite A₀ A
+    have : Algebra.IsIntegral A₀ A := Algebra.IsIntegral.of_finite A₀ A
     obtain ⟨Q, hQ, hQm⟩ := Ideal.exists_ideal_over_maximal_of_isIntegral m
       (by rw [(RingHom.injective_iff_ker_eq_bot _).mp hinj]; exact bot_le)
     have h1 : m • (⊤ : Submodule A₀ A) = ⊤ := by
@@ -342,9 +332,9 @@ theorem FreeActionGaloisExtension.main
     exact hQ.ne_top h2
 
   have het : Algebra.Etale A₀ A := by
-    haveI : Module.FinitePresentation A₀ A := Module.finitePresentation_of_projective A₀ A
-    haveI : Algebra.FiniteType A₀ A := Module.Finite.finiteType (R := A₀) A
-    haveI : Algebra.FormallyUnramified A₀ A := by
+    have : Module.FinitePresentation A₀ A := Module.finitePresentation_of_projective A₀ A
+    have : Algebra.FiniteType A₀ A := Module.Finite.finiteType (R := A₀) A
+    have : Algebra.FormallyUnramified A₀ A := by
       rw [Algebra.FormallyUnramified.iff_exists_tensorProduct]
       refine ⟨e, fun s => ?_, ?_⟩
       · apply φ_injective σ hσ S hS hfix
@@ -353,7 +343,7 @@ theorem FreeActionGaloisExtension.main
         simp only [Pi.mul_apply, Pi.zero_apply, map_sub, Pi.sub_apply, φ_apply, m_tmul, he k, one_mul, map_one,
           mul_one]
         split_ifs with hk
-        · subst hk; simp [σ_one_apply]
+        · subst hk; simp
         · rw [mul_zero]
       · rw [hSe, map_sum]
         simp only [Algebra.TensorProduct.lmul'_apply_tmul]
@@ -376,17 +366,17 @@ theorem solution
     (hfree : ∀ (K : Type u) [Field K] (x : Spec (CommRingCat.of K) ⟶ X) (g : G), x ≫ (ρ g).hom = x → g = 1) :
     IsFinite π ∧ Flat π ∧ Etale π ∧ LocallyOfFinitePresentation π := by
   classical
-  haveI := isAffineOpen_coverInter
+  have := isAffineOpen_coverInter
 
   have key : ∀ (U : Y.Opens), IsAffineOpen U →
       (π.app U).hom.Finite ∧ (π.app U).hom.Flat ∧ (π.app U).hom.Etale ∧ (π.app U).hom.FinitePresentation := by
     intro U hU
     obtain ⟨-, σ, -, hσ, hinj', hfix', hfree'⟩ :=
       AlgebraicGeometry.Scheme.exists_ringAut_galois_sections_of_free_of_quotient ρ hadm π hπ isAffineOpen_coverInter hsurj exists_place_above₆ hinj hrange hfree U hU
-    letI : Algebra Γ(Y, U) Γ(X, π ⁻¹ᵁ U) := (π.app U).hom.toAlgebra
+    let : Algebra Γ(Y, U) Γ(X, π ⁻¹ᵁ U) := (π.app U).hom.toAlgebra
     obtain ⟨hfin, hproj, -, het, -⟩ := FreeActionGaloisExtension.main Γ(Y, U) Γ(X, π ⁻¹ᵁ U) G σ hσ hinj' hfix' hfree'
-    haveI := hfin; haveI := hproj; haveI := het
-    haveI : Module.FinitePresentation Γ(Y, U) Γ(X, π ⁻¹ᵁ U) := Module.finitePresentation_of_projective _ _
+    have := hfin; have := hproj; have := het
+    have : Module.FinitePresentation Γ(Y, U) Γ(X, π ⁻¹ᵁ U) := Module.finitePresentation_of_projective _ _
     exact ⟨hfin, (inferInstance : Module.Flat Γ(Y, U) Γ(X, π ⁻¹ᵁ U)), het,
       (inferInstance : Algebra.FinitePresentation Γ(Y, U) Γ(X, π ⁻¹ᵁ U))⟩
 
@@ -493,10 +483,10 @@ theorem exists_sep (hσ : ∀ (g : G) (r : A₀), σ g (algebraMap A₀ A r) = a
     intro g
     by_cases hg : g = 1
     · simp [s, hg]
-    · simp only [s, dif_neg hg]; exact (key g hg).choose_spec.1
+    · simp only [s, dite_eq_right hg]; exact (key g hg).choose_spec.1
   have hsg : ∀ g, g ≠ 1 → m σ hσ g (s g) = 0 := by
     intro g hg
-    simp only [s, dif_neg hg]; exact (key g hg).choose_spec.2
+    simp only [s, dite_eq_right hg]; exact (key g hg).choose_spec.2
   refine ⟨∏ g ∈ Finset.univ.erase 1, s g, fun h => ?_⟩
   rw [map_prod]
   split_ifs with hh
@@ -542,7 +532,7 @@ theorem recon (S : Finset (A × A)) (hS : ∀ h : G, ∑ p ∈ S, p.1 * σ h p.2
     intro h
     rw [← key2 σ S hS h, Finset.mul_sum]
     exact Finset.sum_congr rfl fun p _ => by ring
-  simp only [this, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, if_true, σ_one_apply]
+  simp only [this, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, ite_true, σ_one_apply]
 
 noncomputable def coord (hσ : ∀ (g : G) (r : A₀), σ g (algebraMap A₀ A r) = algebraMap A₀ A r) (S : Finset (A × A)) (hinj : Function.Injective (algebraMap A₀ A)) (hfix : ∀ a : A, (∀ g : G, σ g a = a) → a ∈ Set.range (algebraMap A₀ A)) : A →ₗ[A₀] (S → A₀) :=
   LinearMap.pi fun p => (trₗ σ hσ hinj hfix).comp (LinearMap.mulRight A₀ p.1.1)
@@ -587,7 +577,7 @@ theorem φ_ψ (hσ : ∀ (g : G) (r : A₀), σ g (algebraMap A₀ A r) = algebr
     rw [← h1, Finset.mul_sum]
     exact Finset.sum_congr rfl fun p _ => by ring
   simp only [this, mul_ite, mul_one, mul_zero]
-  simp [Finset.sum_ite_eq, Finset.sum_ite_eq']
+  simp [Finset.sum_ite_eq']
 
 theorem ψ_φ (hσ : ∀ (g : G) (r : A₀), σ g (algebraMap A₀ A r) = algebraMap A₀ A r) (S : Finset (A × A)) (hS : ∀ h : G, ∑ p ∈ S, p.1 * σ h p.2 = if h = 1 then 1 else 0) (hfix : ∀ a : A, (∀ g : G, σ g a = a) → a ∈ Set.range (algebraMap A₀ A)) (t : A ⊗[A₀] A) : ψ σ S (φ σ hσ t) = t := by
   induction t using TensorProduct.induction_on with
@@ -685,7 +675,7 @@ theorem split (hσ : ∀ (g : G) (r : A₀), σ g (algebraMap A₀ A r) = algebr
                 exact Finset.sum_congr rfl fun h _ => Finset.sum_congr rfl fun p _ => by ring
             _ = σ g (b * q.1) := by
                 simp only [sum_action_mul_action_eq_ite σ S hS, mul_ite, mul_one, mul_zero]
-                simp [Finset.sum_ite_eq, Finset.sum_ite_eq']
+                simp [Finset.sum_ite_eq]
       _ = f₁ (σ g b) * ∑ p ∈ S, f₁ (σ g p.1) * f₂ p.2 := by
           rw [Finset.mul_sum]
           exact Finset.sum_congr rfl fun p _ => by rw [RingEquiv.map_mul, map_mul]; ring
@@ -713,7 +703,7 @@ theorem solution
       ∀ p : T, ∃ (g : G) (U : T.Opens), p ∈ U ∧ U.ι ≫ t₂ = U.ι ≫ t₁ ≫ (ρ g).hom) ∧
     (∀ {T : Scheme.{u}} (t : T ⟶ X) (g : G), Nonempty T → t ≫ (ρ g).hom = t → g = 1) := by
   classical
-  haveI : Fintype G := Fintype.ofFinite G
+  have : Fintype G := Fintype.ofFinite G
   refine ⟨fun {T} t₁ t₂ ht p => ?_, fun {T} t g hT htg => ?_⟩
   swap
   · obtain ⟨p⟩ := hT
@@ -722,7 +712,7 @@ theorem solution
   obtain ⟨V, hV, hpV, -⟩ := Opens.isBasis_iff_nbhd.mp Y.isBasis_affineOpens (Opens.mem_top (π.base (t₁.base p)))
   obtain ⟨hU₀, σ, hσρ, hσ, hinj', hfix', hfree'⟩ :=
     AlgebraicGeometry.Scheme.exists_ringAut_galois_sections_of_free_of_quotient ρ hadm π hπ isAffineOpen_coverInter hsurj exists_place_above₆ hinj hrange hfree V hV
-  letI alg : Algebra Γ(Y, V) Γ(X, π ⁻¹ᵁ V) := (π.app V).hom.toAlgebra
+  let alg : Algebra Γ(Y, V) Γ(X, π ⁻¹ᵁ V) := (π.app V).hom.toAlgebra
   obtain ⟨e, he⟩ := FreeActionGaloisExtension.exists_sep σ hσ hfree'
   obtain ⟨S, hSe⟩ := TensorProduct.exists_finset e
   have hS : ∀ h : G, ∑ q ∈ S, q.1 * σ h q.2 = if h = 1 then 1 else 0 := by
@@ -765,7 +755,7 @@ theorem solution
     rw [← Scheme.Hom.comp_preimage, Category.assoc, hπ, Scheme.Hom.comp_preimage]
   have eU₁ : T.basicOpen (ε g) ≤ (t₁ ≫ (ρ g⁻¹).hom) ⁻¹ᵁ (π ⁻¹ᵁ V) := by rw [hpre]; exact hUW.trans e₁
   have eU₂ : T.basicOpen (ε g) ≤ t₂ ⁻¹ᵁ (π ⁻¹ᵁ V) := hUW.trans e₂
-  haveI : IsAffine (π ⁻¹ᵁ V) := hU₀
+  have : IsAffine (π ⁻¹ᵁ V) := hU₀
   have key : (t₁ ≫ (ρ g⁻¹).hom).appLE (π ⁻¹ᵁ V) (T.basicOpen (ε g)) eU₁ = t₂.appLE (π ⁻¹ᵁ V) (T.basicOpen (ε g)) eU₂ := by
     have hcomp₁ : (ρ g⁻¹).hom.appLE (π ⁻¹ᵁ V) (π ⁻¹ᵁ V) hρU ≫ t₁.appLE (π ⁻¹ᵁ V) W e₁ ≫ T.presheaf.map (homOfLE hUW).op =
         (t₁ ≫ (ρ g⁻¹).hom).appLE (π ⁻¹ᵁ V) (T.basicOpen (ε g)) eU₁ := by
@@ -778,7 +768,7 @@ theorem solution
     intro b
     simp only [CommRingCat.hom_comp, RingHom.comp_apply]
     rw [← hσρ g b]
-    haveI := hW.isLocalization_basicOpen (ε g)
+    have := hW.isLocalization_basicOpen (ε g)
     have hu : IsUnit (algebraMap Γ(T, W) Γ(T, T.basicOpen (ε g)) (ε g)) := IsLocalization.Away.algebraMap_isUnit (ε g)
     have htw := congrArg (algebraMap Γ(T, W) Γ(T, T.basicOpen (ε g))) (hεtw g b)
     rw [map_mul, map_mul, hu.mul_left_inj] at htw
@@ -1356,7 +1346,7 @@ theorem solution
     refine ⟨⟨φ, hφπ⟩, ?_⟩
 
     intro S'' _ ψ s'' hss X'' hX'' hpb''
-    letI : Algebra S S'' := ψ.toAlgebra
+    let : Algebra S S'' := ψ.toAlgebra
     let jL : S'' →+* S'' ⊗[S] S' := algebraMap S'' (S'' ⊗[S] S')
     let jR : S' →+* S'' ⊗[S] S' := (Algebra.TensorProduct.includeRight : S' →ₐ[S] S'' ⊗[S] S').toRingHom
     have hcomm : jL.comp ψ = jR.comp (algebraMap S S') := by
@@ -1387,7 +1377,6 @@ theorem solution
     apply FreeQuotientPointExistence.epi_of_faithfullyFlat (A := S'') (B := S'' ⊗[S] S')
     change Spec.map (CommRingCat.ofHom jL) ≫ (ptΘ S'' s'' X'' hX'').1 ≫ q = Spec.map (CommRingCat.ofHom jL) ≫ Spec.map (CommRingCat.ofHom ψ) ≫ φ
     rw [← Category.assoc, ← f₁, horbY, f₂, Category.assoc]
-    change Spec.map (CommRingCat.ofHom jR) ≫ (ptΘ S' (p ≫ s) X' hX').1 ≫ q = _
     rw [← hφ, ← Category.assoc, ← Category.assoc]
     change (Spec.map (CommRingCat.ofHom jR) ≫ Spec.map (CommRingCat.ofHom (algebraMap S S'))) ≫ φ =
       (Spec.map (CommRingCat.ofHom jL) ≫ Spec.map (CommRingCat.ofHom ψ)) ≫ φ
@@ -1425,7 +1414,7 @@ theorem solution
     have g₂ := hpt S s U' (S₁ ⊗[S] S₂) (algebraMap S (S₁ ⊗[S] S₂))
       (Spec.map (CommRingCat.ofHom (algebraMap S (S₁ ⊗[S] S₂))) ≫ s) rfl Y₂ hΘY₂ hv₂
     have horbY := horbit (S₁ ⊗[S] S₂) (Spec.map (CommRingCat.ofHom (algebraMap S (S₁ ⊗[S] S₂))) ≫ s) Y₁ Y₂ hΘY₁ hΘY₂ hisoY
-    haveI : Module.FaithfullyFlat S (S₁ ⊗[S] S₂) := by
+    have : Module.FaithfullyFlat S (S₁ ⊗[S] S₂) := by
       first
         | infer_instance
         | exact Module.FaithfullyFlat.trans S S₁ (S₁ ⊗[S] S₂)
@@ -1756,12 +1745,12 @@ theorem solution
   have hQ₂ : Q S₁ u₂ := property_baseChange _ _ _ _ _ hu₂ U'.prop
   obtain ⟨S₂, _, _, hff₂, X₂, hΘ₂, hpb₂⟩ :=
     hsurj S₁ (Spec.map (CommRingCat.ofHom (algebraMap S S₁)) ≫ s) u₂ hQ₂
-  haveI := hff₁
-  haveI := hff₂
+  have := hff₁
+  have := hff₂
 
-  letI algS₂ : Algebra S S₂ := ((algebraMap S₁ S₂).comp (algebraMap S S₁)).toAlgebra
-  haveI : IsScalarTower S S₁ S₂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  haveI : Module.FaithfullyFlat S S₂ := Module.FaithfullyFlat.trans S S₁ S₂
+  let algS₂ : Algebra S S₂ := ((algebraMap S₁ S₂).comp (algebraMap S S₁)).toAlgebra
+  have : IsScalarTower S S₁ S₂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  have : Module.FaithfullyFlat S S₂ := Module.FaithfullyFlat.trans S S₁ S₂
   have halg : (algebraMap S S₂ : S →+* S₂) = (algebraMap S₁ S₂).comp (algebraMap S S₁) := rfl
   let s₂ : Spec (CommRingCat.of S₂) ⟶ Spec (CommRingCat.of 𝒪) := Spec.map (CommRingCat.ofHom (algebraMap S S₂)) ≫ s
 
@@ -2102,7 +2091,7 @@ theorem solution
           {t | ∀ γ : Γ, (ρ γ).hom.appLE (q ⁻¹ᵁ V) (q ⁻¹ᵁ V) (by rw [← Scheme.Hom.comp_preimage, hq γ]) t = t}) ∧
         (∀ U : HΘ.Opens, IsAffineOpen U → (∀ γ : Γ, (ρ γ).hom ⁻¹ᵁ U = U) → ∃ V : M.Opens, IsAffineOpen V ∧ q ⁻¹ᵁ V = U))  := by
   classical
-  haveI : Fintype Γ := Fintype.ofFinite Γ
+  have : Fintype Γ := Fintype.ofFinite Γ
 
   have hfree_pt : ∀ (K : Type) [Field K] (x : Spec (CommRingCat.of K) ⟶ HΘ) (γ : Γ), x ≫ (ρ γ).hom = x → γ = 1 := by
     intro K _ x γ hx

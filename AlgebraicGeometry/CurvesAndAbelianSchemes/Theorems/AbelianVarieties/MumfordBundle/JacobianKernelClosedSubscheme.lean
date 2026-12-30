@@ -1,16 +1,8 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationRosati
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackMonoidalBasic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawTranslation
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.LineBundles.JacobianStabilizerClosedSubscheme
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GlobalSections.ProperFlatPushforwardStructureSheaf
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.AbelianSchemes.JacobianGeometricallyIntegralOverField
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.AbelianSchemes.JacobianPullback
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.PullbackDualMonoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.DualMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.LocallyIsomorphicOnBase.Equivalence
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.LocallyIsomorphicOnBase.Tensor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_GoodReductionJacobian_AbelianSchemePropertyBundle_exists_isClosedImmersion_forall_iff_locIsoOnBase_sliceAt_mumfordBundle_of_isNoetherianRing
 attribute [-instance] TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free AlgebraicGeometry.OModulePresheaf.isScalarTower AlgebraicGeometry.Scheme.OrderedAffineCover.instLinearOrder AlgebraicGeometry.OModulePresheaf.module AlgebraicGeometry.Scheme.OrderedAffineCover.instFintype AlgebraicGeometry.Scheme.OrderedAffineCover.instFintypeIdx AlgebraicGeometry.OModulePresheaf.addCommGroup AlgebraicGeometry.Scheme.OrderedAffineCover.instDecidableEqIdx AlgebraicGeometry.OModulePresheaf.moduleSections AlgebraicGeometry.OModulePresheaf.instSubsingletonObjZero AlgebraicGeometry.OModulePresheaf.Leray.relAltC_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltCechDifferential_modΓ AlgebraicGeometry.OModulePresheaf.Leray.relAltC_modΓ AlgebraicGeometry.OModulePresheaf.Leray.biC_abGrp AlgebraicGeometry.OModulePresheaf.Leray.relAltH_modΓ
@@ -116,32 +108,32 @@ include hA
 theorem isProper : IsProper f := hA.proper
 
 theorem flat : Flat f := by
-  haveI := hA.smooth
+  have := hA.smooth
   infer_instance
 
 private theorem _root_.GoodReductionJacobian.KRepNoethAux.geometricallyIntegral : GeometricallyIntegral f := by
   refine ⟨fun K _ y Z fst snd h => ?_⟩
   have hZ : AbelianSchemePropertyBundle K snd := hA.of_isPullback h
-  haveI : GeometricallyIntegral snd := hZ.geometricallyIntegral
+  have : GeometricallyIntegral snd := hZ.geometricallyIntegral
   exact GeometricallyIntegral.isIntegral_of_subsingleton snd
 
 p2m_export "GoodReductionJacobian.KRepNoethAux" "geometricallyIntegral"
 theorem geometricallyConnected : GeometricallyConnected f := by
   refine ⟨fun K _ y Z fst snd h => ?_⟩
-  haveI : IsIntegral Z := (geometricallyIntegral hA).1 y fst snd h
+  have : IsIntegral Z := (geometricallyIntegral hA).1 y fst snd h
   infer_instance
 
 theorem geometricallyReduced : GeometricallyReduced f := by
-  haveI := geometricallyIntegral hA
+  have := geometricallyIntegral hA
   infer_instance
 
 theorem bijective_appTop_baseChange (B : Type u) [CommRing B] [Algebra S B] :
     Function.Bijective (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap S B)))).appTop := by
-  haveI := isProper hA
-  haveI := flat hA
-  haveI := hA.smooth
-  haveI := geometricallyConnected hA
-  haveI := geometricallyReduced hA
+  have := isProper hA
+  have := flat hA
+  have := hA.smooth
+  have := geometricallyConnected hA
+  have := geometricallyReduced hA
   exact AlgebraicGeometry.bijective_app_of_isProper_of_flat_of_geometricallyReduced_of_geometricallyConnected
     (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap S B)))) ⊤
 
@@ -259,9 +251,9 @@ theorem solution
         (∃ k : Spec (CommRingCat.of R) ⟶ K, k ≫ ι = x.1) ↔
           LocIsoOnBase (pullback.snd f t)
             ((Scheme.Modules.pullback (sliceAt f x)).obj (mumfordBundle f L 𝓛)) (𝟙_ ((pullback f t).Modules)) := by
-  haveI : IsProper f := isProper hA
-  haveI : Flat f := flat hA
-  haveI : GeometricallyIntegral f := geometricallyIntegral hA
+  have : IsProper f := isProper hA
+  have : Flat f := flat hA
+  have : GeometricallyIntegral f := geometricallyIntegral hA
   have hH0 : ∀ (B : Type u) [CommRing B] [Algebra S B],
       Function.Bijective (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap S B)))).appTop :=
     fun B _ _ => bijective_appTop_baseChange hA B

@@ -1,4 +1,3 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawKernel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.EndomorphismExtension
@@ -22,7 +21,7 @@ variable {R : Type u} [CommRing R] {G : Scheme.{u}} {f : G ⟶ Spec (CommRingCat
 theorem inv_natural (L : RelativeGroupLaw R f) {T T' : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R))
     (t' : T' ⟶ Spec (CommRingCat.of R)) (ψ : T' ⟶ T) (hψ : ψ ≫ t = t') (x : SchemeHomOver t f) :
     GoodReductionJacobian.schemeHomOverComp ψ hψ (L.inv t x) = L.inv t' (GoodReductionJacobian.schemeHomOverComp ψ hψ x) := by
-  letI := L.pointGroup t'
+  let := L.pointGroup t'
   have h : L.mul t' (GoodReductionJacobian.schemeHomOverComp ψ hψ (L.inv t x))
       (GoodReductionJacobian.schemeHomOverComp ψ hψ x) = L.one t' := by
     rw [← L.mul_natural, L.inv_mul_cancel, L.one_natural]
@@ -139,9 +138,9 @@ theorem solution
     let π := pullback.map (q ≫ fQ) (q ≫ fQ) fQ fQ q q (𝟙 _) (Category.comp_id _) (Category.comp_id _)
     let ρ := pullback.map q q (q ≫ fQ) (q ≫ fQ) (𝟙 G) (𝟙 G) fQ (Category.id_comp _).symm (Category.id_comp _).symm
     have hΔ := pullback_map_diagonal_isPullback q q fQ
-    haveI : Flat π := MorphismProperty.pullbackMap (P := @Flat) inferInstance inferInstance rfl rfl
-    haveI : QuasiCompact π := MorphismProperty.pullbackMap (P := @QuasiCompact) inferInstance inferInstance rfl rfl
-    haveI : Surjective π := MorphismProperty.pullbackMap (P := @Surjective) inferInstance inferInstance rfl rfl
+    have : Flat π := MorphismProperty.pullbackMap (P := @Flat) inferInstance inferInstance rfl rfl
+    have : QuasiCompact π := MorphismProperty.pullbackMap (P := @QuasiCompact) inferInstance inferInstance rfl rfl
+    have : Surjective π := MorphismProperty.pullbackMap (P := @Surjective) inferInstance inferInstance rfl rfl
     have hquot := Flat.isQuotientMap_of_surjective π
 
     have h1 : Set.range ρ.base = π.base ⁻¹' Set.range (pullback.diagonal fQ).base := by
@@ -151,7 +150,7 @@ theorem solution
       apply pullback.hom_ext
       · rw [pullback.lift_fst, Category.assoc, pullback.lift_fst, Category.comp_id, IsPullback.isoPullback_hom_fst]
       · rw [pullback.lift_snd, Category.assoc, pullback.lift_snd, Category.comp_id, IsPullback.isoPullback_hom_snd]
-    haveI : IsClosedImmersion (pullback.lift (pullback.snd (i ≫ q ≫ fQ) (q ≫ fQ)) (L.action i) hst) := by
+    have : IsClosedImmersion (pullback.lift (pullback.snd (i ≫ q ≫ fQ) (q ≫ fQ)) (L.action i) hst) := by
       rw [lift_snd_action_eq L i hst]
       have : IsClosedImmersion (pullback.map (i ≫ q ≫ fQ) (q ≫ fQ) (q ≫ fQ) (q ≫ fQ) i (𝟙 G) (𝟙 _)
           ((Category.comp_id _).trans rfl) ((Category.comp_id _).trans (Category.id_comp _).symm)) :=
@@ -167,8 +166,8 @@ theorem solution
       rw [← hquot.isClosed_preimage, ← h1]; exact h3
     exact ⟨IsClosedImmersion.of_isPreimmersion _ h4⟩
   ·
-    haveI : CompactSpace G := QuasiCompact.compactSpace_of_compactSpace f
-    haveI : CompactSpace Q := ⟨by rw [← Set.range_eq_univ.mpr q.surjective]; exact isCompact_range q.continuous⟩
+    have : CompactSpace G := QuasiCompact.compactSpace_of_compactSpace f
+    have : CompactSpace Q := ⟨by rw [← Set.range_eq_univ.mpr q.surjective]; exact isCompact_range q.continuous⟩
     exact (HasAffineProperty.iff_of_isAffine (P := @QuasiCompact)).mpr ‹_›
 
 end S_GoodReductionJacobian_RelativeGroupLaw_isSeparated_and_quasiCompact_of_isPullback_action_of_surjective

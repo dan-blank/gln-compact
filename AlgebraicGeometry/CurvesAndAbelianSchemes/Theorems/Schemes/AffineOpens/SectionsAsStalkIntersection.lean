@@ -16,12 +16,12 @@ theorem solution
       ⨅ (x : X) (_ : x ∈ U), (algebraMap (X.presheaf.stalk x) X.functionField).range := by
   set A := Γ(X, U) with hA
   set F := X.functionField with hF
-  haveI : IsFractionRing A F := functionField_isFractionRing_of_isAffineOpen X U hU
+  have : IsFractionRing A F := functionField_isFractionRing_of_isAffineOpen X U hU
   apply le_antisymm
   ·
     refine le_iInf₂ fun x hx => ?_
-    letI := TopCat.Presheaf.algebra_section_stalk X.presheaf (⟨x, hx⟩ : U)
-    haveI : IsScalarTower A (X.presheaf.stalk x) F := functionField_isScalarTower X U ⟨x, hx⟩
+    let := TopCat.Presheaf.algebra_section_stalk X.presheaf (⟨x, hx⟩ : U)
+    have : IsScalarTower A (X.presheaf.stalk x) F := functionField_isScalarTower X U ⟨x, hx⟩
     rintro _ ⟨a, rfl⟩
     exact ⟨algebraMap A (X.presheaf.stalk x) a, (IsScalarTower.algebraMap_apply A _ F a).symm⟩
   ·
@@ -34,10 +34,10 @@ theorem solution
         show (hU.fromSpec v : X) ∈ (U : Set X)
         rw [← hU.range_fromSpec]
         exact ⟨v, rfl⟩
-      letI := TopCat.Presheaf.algebra_section_stalk X.presheaf (⟨hU.fromSpec v, hxU⟩ : U)
-      haveI : IsScalarTower A (X.presheaf.stalk (hU.fromSpec v : X)) F :=
+      let := TopCat.Presheaf.algebra_section_stalk X.presheaf (⟨hU.fromSpec v, hxU⟩ : U)
+      have : IsScalarTower A (X.presheaf.stalk (hU.fromSpec v : X)) F :=
         functionField_isScalarTower X U ⟨_, hxU⟩
-      haveI hloc : IsLocalization.AtPrime (X.presheaf.stalk (hU.fromSpec v : X)) v.asIdeal :=
+      have hloc : IsLocalization.AtPrime (X.presheaf.stalk (hU.fromSpec v : X)) v.asIdeal :=
         hU.isLocalization_stalk' v hxU
       have hfx : f ∈ (algebraMap (X.presheaf.stalk (hU.fromSpec v : X)) F).range :=
         (Subring.mem_iInf.mp ((Subring.mem_iInf.mp hf) (hU.fromSpec v : X))) hxU

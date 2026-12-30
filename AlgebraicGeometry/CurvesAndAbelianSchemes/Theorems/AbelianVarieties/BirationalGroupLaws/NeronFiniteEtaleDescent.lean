@@ -1,15 +1,8 @@
-import Mathlib
-import ForMathlib.Compatibility.Declarations
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Schemes.DescentAction
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.NeronModels.ExtensionFromLocalExtensions
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.NeronModels.JacobianDiagonalDifferenceOpen
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.NeronModels.JacobianExtensionOfDiagonalDifference
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.NeronModels.GenericFibreRestrictionInjective
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Quotients.FiniteFlatEquivalenceRelation
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.NeronModels.JacobianAffineNeighbourhoodHenselian
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.HenselianRings.OfFiniteExtension
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.BirationalGroupLaws.NeronEffectiveDescent
 section
 namespace FermatProofs.NeronFiniteEtaleDescentAction
@@ -165,7 +158,7 @@ theorem sMap_base_eq_closedPoint_iff [IsLocalRing R] [IsLocalRing R'] [Module.Fi
     subst h
     apply PrimeSpectrum.ext
     rw [hcomap]
-    haveI : (IsLocalRing.closedPoint R').asIdeal.IsMaximal := IsLocalRing.maximalIdeal.isMaximal R'
+    have : (IsLocalRing.closedPoint R').asIdeal.IsMaximal := IsLocalRing.maximalIdeal.isMaximal R'
     exact IsLocalRing.eq_maximalIdeal (CompatibilityTheory.Ideal.isMaximal_comap_of_isIntegral_of_isMaximal _)
 
 variable {R R'}
@@ -715,7 +708,7 @@ theorem mul_actOnPoints
   let y₀ : SchemeHomOver t₀ g' :=
     ⟨pullback.snd (pullback.fst (g' ≫ sMap R R') (sMap R R') ≫ g') g', pullback.condition.symm⟩
 
-  haveI : Flat τ₀ := inferInstanceAs
+  have : Flat τ₀ := inferInstanceAs
     (Flat (pullback.fst (pullback.fst (g' ≫ sMap R R') (sMap R R') ≫ g') g' ≫
       pullback.snd (g' ≫ sMap R R') (sMap R R')))
   have huniv : actP act hact τ₀ t₀ hτ₀ (LB'.mul t₀ x₀ y₀) =
@@ -991,7 +984,7 @@ theorem solution
     MorphismProperty.of_isPullback_of_descendsAlong (P := MorphismProperty.isomorphisms Scheme.{u})
       (Q := @Surjective ⊓ @Flat ⊓ @QuasiCompact) sq₂ hQc
       ((MorphismProperty.isomorphisms.iff _).mpr inferInstance)
-  haveI : IsIso u := (MorphismProperty.isomorphisms.iff _).mp hiso
+  have : IsIso u := (MorphismProperty.isomorphisms.iff _).mp hiso
   have hinv₁ : inv u ≫ p = pullback.fst f s := by rw [IsIso.inv_comp_eq, hu₁]
   have hinv₂ : inv u ≫ x' = pullback.snd f s := by rw [IsIso.inv_comp_eq, hu₂]
 
@@ -1056,17 +1049,17 @@ theorem solution
     (HasRingHomProperty.Spec_iff (P := @LocallyOfFinitePresentation)).2 (by
       change (algebraMap R R').FinitePresentation
       exact RingHom.finitePresentation_algebraMap.mpr inferInstance)
-  haveI := hflat; haveI := hfin; haveI := hlofp
+  have := hflat; have := hfin; have := hlofp
 
-  haveI : IsFinite (pullback.fst (x' ≫ Spec.map (CommRingCat.ofHom (algebraMap R R')))
+  have : IsFinite (pullback.fst (x' ≫ Spec.map (CommRingCat.ofHom (algebraMap R R')))
     (Spec.map (CommRingCat.ofHom (algebraMap R R')))) := MorphismProperty.pullback_fst _ _ hfin
-  haveI : Flat (pullback.fst (x' ≫ Spec.map (CommRingCat.ofHom (algebraMap R R')))
+  have : Flat (pullback.fst (x' ≫ Spec.map (CommRingCat.ofHom (algebraMap R R')))
     (Spec.map (CommRingCat.ofHom (algebraMap R R')))) := MorphismProperty.pullback_fst _ _ hflat
-  haveI : LocallyOfFinitePresentation (pullback.fst (x' ≫ Spec.map (CommRingCat.ofHom (algebraMap R R')))
+  have : LocallyOfFinitePresentation (pullback.fst (x' ≫ Spec.map (CommRingCat.ofHom (algebraMap R R')))
     (Spec.map (CommRingCat.ofHom (algebraMap R R')))) := MorphismProperty.pullback_fst _ _ hlofp
-  haveI : IsFinite A.act := by rw [A.act_eq_invol_fst]; infer_instance
-  haveI : Flat A.act := by rw [A.act_eq_invol_fst]; infer_instance
-  haveI : LocallyOfFinitePresentation A.act := by rw [A.act_eq_invol_fst]; infer_instance
+  have : IsFinite A.act := by rw [A.act_eq_invol_fst]; infer_instance
+  have : Flat A.act := by rw [A.act_eq_invol_fst]; infer_instance
+  have : LocallyOfFinitePresentation A.act := by rw [A.act_eq_invol_fst]; infer_instance
 
   have haff' : ∀ x : X', ∃ U : X'.Opens, IsAffineOpen U ∧
       ∀ r : ↑(pullback (x' ≫ Spec.map (CommRingCat.ofHom (algebraMap R R')))
@@ -1085,8 +1078,8 @@ theorem solution
       (pullback.fst (x' ≫ Spec.map (CommRingCat.ofHom (algebraMap R R')))
         (Spec.map (CommRingCat.ofHom (algebraMap R R')))) A.act
       (fun a b h₁ h₂ => A.hom_ext h₁ h₂) (fun T => A.equivalence T) haff'
-  haveI := hpflat; haveI := hpsurj
-  haveI : QuasiCompact p := inferInstance
+  have := hpflat; have := hpsurj
+  have : QuasiCompact p := inferInstance
 
   have hco : pullback.fst (x' ≫ Spec.map (CommRingCat.ofHom (algebraMap R R')))
       (Spec.map (CommRingCat.ofHom (algebraMap R R'))) ≫ x' ≫ Spec.map (CommRingCat.ofHom (algebraMap R R')) =
@@ -1228,7 +1221,7 @@ theorem solution
     NeronModelInfra.exists_descentAction_of_finite_etale_relativeGroupLaw_isOpenImmersion_of_henselianLocalRing
       f W m X' U hUW hU₁ hU₂ R' g' LB' jY' hjY'₁ hjY'₂ hres'
 
-  haveI : HenselianLocalRing R' := HenselianLocalRing.of_moduleFinite_of_isLocalRing (R := R)
+  have : HenselianLocalRing R' := HenselianLocalRing.of_moduleFinite_of_isLocalRing (R := R)
   have isAffineOpen_coverInter : ∀ S : Finset ↥B', ∃ V : B'.Opens, IsAffineOpen V ∧ ∀ x ∈ S, x ∈ V := fun S =>
     GoodReductionJacobian.RelativeGroupLaw.exists_isAffineOpen_forall_mem_of_smooth_of_henselianLocalRing LB' S
 

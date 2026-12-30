@@ -1,8 +1,5 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.LerayDoubleComplex
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.StandardCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.LerayBicomplex
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.OrderedAffineCover.CechExactOnAffine
 section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_Leray_nonempty_relHPresheaf_obj_equiv_of_isAffineOpen
@@ -74,7 +71,7 @@ theorem cochainEquiv_relAltCechDifferential (b : ℕ) (f : relAltC p πZ K' U b)
     letI := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
     cochainEquiv p πZ K' hU (b + 1) (relAltCechDifferential p πZ K' U b f)
       = (restrictToPreimage p πZ K' hU).d (p ≫ πZ) b (cochainEquiv p πZ K' hU b f) := by
-  letI := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
+  let := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
   funext τ
   rw [cochainEquiv_apply, relAltCechDifferential_apply', Scheme.OrderedAffineCoverOf.d_apply, map_sum]
   refine Finset.sum_congr rfl fun j _ => ?_
@@ -86,7 +83,7 @@ def kerEquiv (b : ℕ) :
     LinearMap.ker (relAltCechDifferential p πZ K' U b)
       ≃ₗ[R] LinearMap.ker ((restrictToPreimage p πZ K' hU).d (p ≫ πZ) b) :=
   letI := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
-  LinearEquiv.ofLinear
+  LinearEquiv.ofLinearMap
     ((cochainEquiv p πZ K' hU b).toLinearMap.restrict fun x hx =>
       LinearMap.mem_ker.mpr
         (((cochainEquiv_relAltCechDifferential p πZ K' hU b x).symm.trans
@@ -129,7 +126,7 @@ theorem relAltCechCoboundaries_map_kerEquiv (b : ℕ) :
     (relAltCechCoboundaries p πZ K' U (b + 1)).map (kerEquiv p πZ K' hU (b + 1)).toLinearMap
       = (LinearMap.range ((restrictToPreimage p πZ K' hU).d (p ≫ πZ) b)).comap
           (LinearMap.ker ((restrictToPreimage p πZ K' hU).d (p ≫ πZ) (b + 1))).subtype := by
-  letI := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
+  let := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
   refine le_antisymm (Submodule.map_le_iff_le_comap.mpr ?_) ?_
   · rintro x ⟨y, hy⟩
     exact ⟨cochainEquiv p πZ K' hU b y,
@@ -233,7 +230,7 @@ theorem specMap_algebraMap_eq_fromSpec_comp {X : Scheme.{u}} (f : X ⟶ Spec (Co
     {U : X.Opens} (hU : IsAffineOpen U) :
     letI := Scheme.TwoAffineOpenCover.algebraOfHom f U
     Spec.map (CommRingCat.ofHom (algebraMap R Γ(X, U))) = hU.fromSpec ≫ f := by
-  letI := Scheme.TwoAffineOpenCover.algebraOfHom f U
+  let := Scheme.TwoAffineOpenCover.algebraOfHom f U
   have halg : CommRingCat.ofHom (algebraMap R Γ(X, U))
       = (Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫ f.appLE ⊤ U (le_top : U ≤ f ⁻¹ᵁ ⊤) := rfl
   rw [halg, Spec.map_comp, ← Scheme.isoSpec_Spec_inv, ← IsAffineOpen.fromSpec_top,
@@ -242,10 +239,10 @@ theorem specMap_algebraMap_eq_fromSpec_comp {X : Scheme.{u}} (f : X ⟶ Spec (Co
 
 theorem isNoeth_of_proper [IsNoetherianRing R] {V : Scheme.{u}}
     (π : V ⟶ Spec (CommRingCat.of R)) [IsProper π] : IsNoetherian V := by
-  haveI : LocallyOfFiniteType π := inferInstance
-  haveI : IsLocallyNoetherian (Spec (CommRingCat.of R)) := inferInstance
-  haveI : IsLocallyNoetherian V := LocallyOfFiniteType.isLocallyNoetherian π
-  haveI : CompactSpace V := QuasiCompact.compactSpace_of_compactSpace π
+  have : LocallyOfFiniteType π := inferInstance
+  have : IsLocallyNoetherian (Spec (CommRingCat.of R)) := inferInstance
+  have : IsLocallyNoetherian V := LocallyOfFiniteType.isLocallyNoetherian π
+  have : CompactSpace V := QuasiCompact.compactSpace_of_compactSpace π
   exact {}
 
 end Local
@@ -257,8 +254,8 @@ variable (πZ : Z ⟶ Spec (CommRingCat.of R)) (D : ChowDatumProj πZ)
 
 theorem preimage_isAffineOpen {W : Z.Opens} (hW : IsAffineOpen W)
     (hWU : W ≤ D.U) : IsAffineOpen ((Opens.map D.p.base).obj W) := by
-  haveI : IsAffine (W : Scheme.{u}) := hW
-  haveI : IsAffine (Limits.pullback D.p W.ι) :=
+  have : IsAffine (W : Scheme.{u}) := hW
+  have : IsAffine (Limits.pullback D.p W.ι) :=
     IsAffine.of_isIso ((Limits.pullback.congrHom rfl (Z.homOfLE_ι hWU).symm).hom ≫
       (Limits.pullbackLeftPullbackSndIso D.p D.U.ι (Z.homOfLE hWU)).inv ≫
       Limits.pullback.snd _ _)
@@ -267,8 +264,8 @@ theorem preimage_isAffineOpen {W : Z.Opens} (hW : IsAffineOpen W)
 theorem supportedIn_relHPresheaf_chow' [IsSeparated πZ] (b : ℕ) (hb : 1 ≤ b) :
     (relHPresheaf D.p πZ (ProjSpace.stdCoverPullback D.ιN) b).SupportedIn
       ⟨(D.U : Set Z)ᶜ, D.U.isOpen.isClosed_compl⟩ := by
-  haveI : IsSeparated (D.p ≫ πZ) := inferInstance
-  letI : ∀ O : D.V'.Opens, Module R Γ(D.V', O) := Scheme.OrderedAffineCoverOf.moduleSections (D.p ≫ πZ)
+  have : IsSeparated (D.p ≫ πZ) := inferInstance
+  let : ∀ O : D.V'.Opens, Module R Γ(D.V', O) := Scheme.OrderedAffineCoverOf.moduleSections (D.p ≫ πZ)
   set K' := ProjSpace.stdCoverPullback D.ιN
   intro W hW
 

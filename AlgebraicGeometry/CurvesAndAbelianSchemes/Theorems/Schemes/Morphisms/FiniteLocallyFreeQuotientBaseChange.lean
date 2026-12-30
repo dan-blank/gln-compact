@@ -19,11 +19,11 @@ theorem solution
     IsFinite p' ∧ Flat p' ∧ LocallyOfFinitePresentation p' ∧ Surjective p' ∧
       IsPullback s' t' p' p' ∧ Nonempty (IsColimit (Cofork.ofπ p' w')) := by
 
-  haveI : IsFinite p' := MorphismProperty.of_isPullback (P := @IsFinite) hX inferInstance
-  haveI : Flat p' := MorphismProperty.of_isPullback (P := @Flat) hX inferInstance
-  haveI : LocallyOfFinitePresentation p' :=
+  have : IsFinite p' := MorphismProperty.of_isPullback (P := @IsFinite) hX inferInstance
+  have : Flat p' := MorphismProperty.of_isPullback (P := @Flat) hX inferInstance
+  have : LocallyOfFinitePresentation p' :=
     MorphismProperty.of_isPullback (P := @LocallyOfFinitePresentation) hX inferInstance
-  haveI : Surjective p' := MorphismProperty.of_isPullback (P := @Surjective) hX inferInstance
+  have : Surjective p' := MorphismProperty.of_isPullback (P := @Surjective) hX inferInstance
 
   have hker : IsPullback s' t' p' p' := by
     refine IsPullback.of_isLimit' ⟨w'⟩ (PullbackCone.IsLimit.mk _ (fun c => ?_) (fun c => ?_)

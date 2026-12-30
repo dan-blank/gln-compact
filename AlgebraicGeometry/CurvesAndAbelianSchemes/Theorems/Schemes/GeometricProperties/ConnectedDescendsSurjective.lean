@@ -23,7 +23,7 @@ theorem geometricallyConnected_of_pullback_snd {X S S' : Scheme.{u}} (f : X ⟶ 
   let kL : Spec ((pullback k σ).residueField z) ⟶ Spec (.of K) := ι ≫ pullback.fst k σ
   let l' : Spec ((pullback k σ).residueField z) ⟶ S' := ι ≫ pullback.snd k σ
   have hkl : kL ≫ k = l' ≫ σ := by simp only [kL, l', Category.assoc, pullback.condition]
-  haveI : Surjective kL := ⟨fun y => ⟨default, Subsingleton.elim _ _⟩⟩
+  have : Surjective kL := ⟨fun y => ⟨default, Subsingleton.elim _ _⟩⟩
 
   have s : IsPullback (pullback.fst b kL ≫ a) (pullback.snd b kL) f (l' ≫ σ) := by
     rw [← hkl]
@@ -44,9 +44,9 @@ end AlgebraicGeometry.GeometricallyConnectedDescentAux
 theorem solution :
     DescendsAlong (@GeometricallyConnected : MorphismProperty Scheme.{u}) @Surjective := by
   refine DescendsAlong.mk' fun {X Y Z} {f} {g} _ hf hfst => ?_
-  haveI : Surjective f := hf
-  haveI : GeometricallyConnected (pullback.fst f g) := hfst
-  haveI : GeometricallyConnected (pullback.snd g f) := by
+  have : Surjective f := hf
+  have : GeometricallyConnected (pullback.fst f g) := hfst
+  have : GeometricallyConnected (pullback.snd g f) := by
     rw [← pullbackSymmetry_hom_comp_fst]
     exact (MorphismProperty.cancel_left_of_respectsIso @GeometricallyConnected _ _).mpr hfst
   exact AlgebraicGeometry.GeometricallyConnectedDescentAux.geometricallyConnected_of_pullback_snd g f

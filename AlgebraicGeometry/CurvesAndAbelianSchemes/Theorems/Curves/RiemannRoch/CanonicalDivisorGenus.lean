@@ -1,14 +1,4 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.Repartitions
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.AdelicIndex
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.IsCurveOver
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.DivisorClassGroup
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModularCurve.CanonicalDivisor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.CanonicalDivisor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.RiemannRoch
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RiemannRoch.AlgebraicallyClosed
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.FunctionFields.SeparatingTranscendental
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.Differentials.CanonicalDivisor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.Differentials.UniformizerGenerates
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RationalFunctionField.CurveInstance
@@ -62,14 +52,14 @@ theorem finite_and_isSeparable_of_ratFuncAlgHom (t : F)
     (φ : RatFunc K →ₐ[K] F) (hφ : φ RatFunc.X = t) :
     letI := φ.toRingHom.toAlgebra
     Module.Finite (RatFunc K) F ∧ Algebra.IsSeparable (RatFunc K) F := by
-  letI : Algebra (RatFunc K) F := φ.toRingHom.toAlgebra
+  let : Algebra (RatFunc K) F := φ.toRingHom.toAlgebra
   let E : IntermediateField K F := φ.fieldRange
   have htE : t ∈ E := ⟨RatFunc.X, hφ⟩
   have hle : K⟮t⟯ ≤ E := adjoin_simple_le_iff.mpr htE
-  letI : Algebra K⟮t⟯ E := (IntermediateField.inclusion hle).toAlgebra
-  haveI : IsScalarTower K⟮t⟯ E F := IsScalarTower.of_algebraMap_eq (fun x => rfl)
-  haveI : Module.Finite E F := Module.Finite.of_restrictScalars_finite K⟮t⟯ E F
-  haveI : Algebra.IsSeparable E F := Algebra.isSeparable_tower_top_of_isSeparable K⟮t⟯ E F
+  let : Algebra K⟮t⟯ E := (IntermediateField.inclusion hle).toAlgebra
+  have : IsScalarTower K⟮t⟯ E F := IsScalarTower.of_algebraMap_eq (fun x => rfl)
+  have : Module.Finite E F := Module.Finite.of_restrictScalars_finite K⟮t⟯ E F
+  have : Algebra.IsSeparable E F := Algebra.isSeparable_tower_top_of_isSeparable K⟮t⟯ E F
   let e : RatFunc K ≃ₐ[K] E := AlgEquiv.ofInjectiveField φ
   have key : ∀ x : E, φ (e.symm x) = (x : F) := fun x => by
     have h2 : ((e (e.symm x) : E) : F) = φ (e.symm x) := AlgEquiv.ofInjective_apply _ _ _
@@ -85,7 +75,7 @@ theorem finite_and_isSeparable_of_ratFuncAlgHom (t : F)
   · exact Algebra.IsSeparable.of_equiv_equiv (e.symm.toRingEquiv : E ≃+* RatFunc K) (RingEquiv.refl F) he
 
 theorem essFiniteType_ratFunc (K : Type*) [Field K] : Algebra.EssFiniteType K (RatFunc K) := by
-  haveI : Algebra.EssFiniteType K[X] (RatFunc K) :=
+  have : Algebra.EssFiniteType K[X] (RatFunc K) :=
     Algebra.EssFiniteType.of_isLocalization (RatFunc K) (nonZeroDivisors K[X])
   exact Algebra.EssFiniteType.comp K K[X] (RatFunc K)
 
@@ -104,20 +94,20 @@ theorem solution (K : Type u) [Field K] [IsAlgClosed K] (F : Type v) [Field F] [
     rintro ⟨k, rfl⟩
     exact htr (isAlgebraic_algebraMap k)
   obtain ⟨φ, hφ⟩ := AlgebraicCurve.FunctionField.exists_ratFuncAlgHom_apply_X_eq (K := K) (F := F) ht
-  letI : Algebra (RatFunc K) F := φ.toRingHom.toAlgebra
-  haveI : IsScalarTower K (RatFunc K) F :=
+  let : Algebra (RatFunc K) F := φ.toRingHom.toAlgebra
+  have : IsScalarTower K (RatFunc K) F :=
     IsScalarTower.of_algebraMap_eq (fun k => (φ.commutes k).symm)
   obtain ⟨hfin, hsepR⟩ := RatFuncSeparableFinite.finite_and_isSeparable_of_ratFuncAlgHom t hfd hsep φ hφ
-  haveI : Module.Finite (RatFunc K) F := hfin
-  haveI : Algebra.IsSeparable (RatFunc K) F := hsepR
-  haveI : Algebra.IsIntegral (RatFunc K) F := Algebra.IsIntegral.of_finite _ _
-  haveI : AlgebraicCurve.IsCurveOver K (RatFunc K) := AlgebraicCurve.instIsCurveOverRatFunc K
-  haveI : Algebra.EssFiniteType K (RatFunc K) := RatFuncSeparableFinite.essFiniteType_ratFunc K
-  haveI : AlgebraicCurve.HasCanonicalDivisor (K := K) (F := F) :=
+  have : Module.Finite (RatFunc K) F := hfin
+  have : Algebra.IsSeparable (RatFunc K) F := hsepR
+  have : Algebra.IsIntegral (RatFunc K) F := Algebra.IsIntegral.of_finite _ _
+  have : AlgebraicCurve.IsCurveOver K (RatFunc K) := AlgebraicCurve.instIsCurveOverRatFunc K
+  have : Algebra.EssFiniteType K (RatFunc K) := RatFuncSeparableFinite.essFiniteType_ratFunc K
+  have : AlgebraicCurve.HasCanonicalDivisor (K := K) (F := F) :=
     AlgebraicCurve.hasCanonicalDivisor_of_isCurveOver
-  haveI : ∀ w : AlgebraicCurve.Place K F, w.DCoordGenerates :=
+  have : ∀ w : AlgebraicCurve.Place K F, w.DCoordGenerates :=
     AlgebraicCurve.dCoordGenerates_of_isCurveOver
-  haveI : ∀ v : AlgebraicCurve.Place K (RatFunc K), v.DCoordGenerates :=
+  have : ∀ v : AlgebraicCurve.Place K (RatFunc K), v.DCoordGenerates :=
     AlgebraicCurve.dCoordGenerates_of_isCurveOver
   have hRR : AlgebraicCurve.FunctionFieldRiemannRoch K F :=
     AlgebraicCurve.functionFieldRiemannRoch_of_isAlgClosed_of_isCurveOver

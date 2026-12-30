@@ -1,9 +1,3 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.CoherentBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicGeometry.TwoChartCechSections
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionsTensor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CoherentCohomology.TwoTermComplex
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.SpreadingFromFibre
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.LocalGenerator
@@ -202,7 +196,7 @@ def baseChangeCokerEquiv {P Q : Type u} [AddCommGroup P] [Module R P] [AddCommGr
 
 theorem finrank_fibre_eq (𝔭 : PrimeSpectrum R) :
     Module.finrank 𝔭.asIdeal.ResidueField (𝔭.asIdeal.ResidueField ⊗[R] ((ι0 G → R) ⧸ W G)) = G.fibreH0 𝔭 := by
-  haveI : Nontrivial R := ⟨⟨0, 1, fun h => 𝔭.isPrime.ne_top
+  have : Nontrivial R := ⟨⟨0, 1, fun h => 𝔭.isPrime.ne_top
     ((Ideal.eq_top_iff_one _).mpr (h ▸ 𝔭.asIdeal.zero_mem))⟩⟩
   set K := 𝔭.asIdeal.ResidueField
   set DK : Matrix (ι1 G) (ι0 G) K := (Dm G).map (algebraMap R K) with hDK
@@ -585,7 +579,7 @@ theorem main (g₀ : G.C0)
       rw [TensorProduct.smul_tmul', smul_eq_mul, mul_one]
     rw [this, h0, smul_zero]
   obtain ⟨ψ⟩ := hH0 (TrivSqZeroExt R C)
-  haveI := subsingleton_of_forall_tmul_eq_zero G C g₀ hker ψ hall
+  have := subsingleton_of_forall_tmul_eq_zero G C g₀ hker ψ hall
   exact false_of_nontrivial_of_subsingleton C
 
 end Main
@@ -713,7 +707,7 @@ theorem main
       Nonempty ((Scheme.Modules.pullback (f ⁻¹ᵁ (PrimeSpectrum.basicOpen g)).ι).obj P ≅
         SheafOfModules.unit (↑(f ⁻¹ᵁ (PrimeSpectrum.basicOpen g)) : Scheme.{u}).ringCatSheaf) := by
   set K := 𝔭.asIdeal.ResidueField
-  letI instP := moduleSectionsOfHom f P ⊤
+  let instP := moduleSectionsOfHom f P ⊤
 
   obtain ⟨G, ε₀, ε, hcompat⟩ :=
     Scheme.Modules.exists_twoTermComplex_sectionsEquiv_forall_baseChange f P hP.1
@@ -947,7 +941,7 @@ theorem isIso_unit_of_isIso {Y' : Scheme.{u}} (e : Y' ≅ Y) :
         (Scheme.Modules.pullbackComp e.inv e.hom).symm)
     (Scheme.Modules.pullbackComp e.hom e.inv ≪≫ Scheme.Modules.pullbackCongr e.hom_inv_id ≪≫
         Scheme.Modules.pullbackId Y')
-  haveI : (Scheme.Modules.pullback e.hom).IsEquivalence := E.isEquivalence_functor
+  have : (Scheme.Modules.pullback e.hom).IsEquivalence := E.isEquivalence_functor
   exact (Scheme.Modules.pullbackPushforwardAdjunction e.hom).unit_isIso_of_L_fully_faithful
 
 def isoUnitOfPullbackIsoUnit {Y' : Scheme.{u}} (θ : Y' ≅ Y) (M : Y.Modules)
@@ -1019,8 +1013,8 @@ theorem unitTop_smul (M : (XB c C).Modules) (a : Γ(XB c C, (⊤ : Scheme.Opens 
   Scheme.Modules.Hom.app_smul _ a m
 
 theorem bijective_unitTop (M : (XB c C).Modules) : Function.Bijective (unitTop c B C M) := by
-  haveI := isIso_unit_of_isIso (θ c B C)
-  haveI : IsIso ((Scheme.Modules.pullbackPushforwardAdjunction (θ c B C).hom).unit.app M) := inferInstance
+  have := isIso_unit_of_isIso (θ c B C)
+  have : IsIso ((Scheme.Modules.pullbackPushforwardAdjunction (θ c B C).hom).unit.app M) := inferInstance
   exact ConcreteCategory.bijective_of_isIso
     (((Scheme.Modules.pullbackPushforwardAdjunction (θ c B C).hom).unit.app M).app ⊤)
 
@@ -1037,8 +1031,8 @@ theorem transfer_smul (N : X.Modules) (r : C) (m : Γ(NB c N C, (⊤ : Scheme.Op
     letI := moduleSectionsOfHom (Limits.pullback.snd (sB c B) (specMap B C))
       ((Scheme.Modules.pullback (Limits.pullback.fst (sB c B) (specMap B C))).obj (NB c N B)) ⊤
     transfer c B C N (r • m) = r • transfer c B C N m := by
-  letI := algebraOfHom (Limits.pullback.snd (sB c B) (specMap B C)) ⊤
-  letI := algebraOfHom (sB c C) ⊤
+  let := algebraOfHom (Limits.pullback.snd (sB c B) (specMap B C)) ⊤
+  let := algebraOfHom (sB c C) ⊤
   change transfer c B C N ((algebraMap C Γ(XB c C, (⊤ : Scheme.Opens _)) r) • m) =
     (algebraMap C Γ(XBC c B C, (⊤ : Scheme.Opens _)) r) • transfer c B C N m
   rw [transfer, unitTop_smul, Scheme.Modules.Hom.app_smul, algebraMap_XBC_eq]
@@ -1076,7 +1070,7 @@ def isoUnitOfIsoUnit' (N : X.Modules) (e : NB c N C ≅ SheafOfModules.unit (XB 
 theorem forall_isUnit_globalSection_iterated_baseChange (h : ∀ t : Γ(XB c C, ⊤), t ≠ 0 → IsUnit t) :
     ∀ t : Γ(XBC c B C, ⊤), t ≠ 0 → IsUnit t := by
   intro t ht
-  haveI : IsIso ((θ c B C).hom.app ⊤) := inferInstance
+  have : IsIso ((θ c B C).hom.app ⊤) := inferInstance
   have hbij : Function.Bijective ((θ c B C).hom.app ⊤) := ConcreteCategory.bijective_of_isIso _
   obtain ⟨t', rfl⟩ := hbij.2 t
   have ht' : t' ≠ 0 := by rintro rfl; exact ht (map_zero _)
@@ -1197,7 +1191,7 @@ include hA1
 theorem map_eq_bot_of_iso_unit (C : Type u) [CommRing C] [Algebra A C] (hu : IsUnit (algebraMap A C h₁))
     (e : NB c N C ≅ SheafOfModules.unit (XB c C).ringCatSheaf) : J.map (algebraMap A C) = ⊥ := by
   obtain ⟨e1⟩ := hA1 C hu
-  letI := moduleSectionsOfHom (sB c C) (NB c N C) ⊤
+  let := moduleSectionsOfHom (sB c C) (NB c N C) ⊤
 
   exact ideal_eq_bot_of_annihilator_equiv _ (e1.symm ≪≫ₗ (ε C).symm ≪≫ₗ secEquivOfIsoUnit c N hH0 C e)
 
@@ -1235,7 +1229,7 @@ theorem exists_forall_subsingleton_of_fibreH0_eq_zero (𝔭 : PrimeSpectrum A) (
     rw [isUnit_iff_ne_zero, ne_eq, ← RingHom.mem_ker, Ideal.ker_algebraMap_residueField]
     exact h'𝔭
   obtain ⟨e1⟩ := hA1' κ hu'
-  haveI : Subsingleton (G.H0 κ) := by
+  have : Subsingleton (G.H0 κ) := by
     have h1 : Module.finrank κ (G.H0 κ) = 0 := h0
     exact Module.finrank_zero_iff.mp h1 |> fun h => h
   have hJ' : ¬ (J'.map (algebraMap A κ) = ⊥) := by
@@ -1259,7 +1253,7 @@ theorem exists_forall_subsingleton_of_fibreH0_eq_zero (𝔭 : PrimeSpectrum A) (
     obtain ⟨eC⟩ := hA1' C huh
     have htop : J'.map (algebraMap A C) = ⊤ :=
       Ideal.eq_top_of_isUnit_mem _ (Ideal.mem_map_of_mem _ hjJ') huj
-    haveI : Subsingleton (J'.map (algebraMap A C)).annihilator := by
+    have : Subsingleton (J'.map (algebraMap A C)).annihilator := by
       rw [htop]
       refine ⟨fun x y => Subtype.ext ?_⟩
       have hx := (Submodule.mem_annihilator.mp x.2) 1 Submodule.mem_top
@@ -1273,11 +1267,11 @@ theorem exists_forall_subsingleton_of_fibreH0_eq_zero (𝔭 : PrimeSpectrum A) (
   obtain ⟨𝔮⟩ := (inferInstance : Nonempty (PrimeSpectrum B))
   obtain ⟨g, hg𝔮, ⟨eC⟩⟩ := exists_away_iso_unit c N B hloc 𝔮
   set C := Localization.Away g
-  letI := moduleSectionsOfHom (sB c C) (NB c N C) ⊤
-  haveI : Subsingleton (G.H0 C) := hzero C
+  let := moduleSectionsOfHom (sB c C) (NB c N C) ⊤
+  have : Subsingleton (G.H0 C) := hzero C
     (by rw [IsScalarTower.algebraMap_apply A B C]; exact RingHom.isUnit_map _ hu.1)
     (by rw [IsScalarTower.algebraMap_apply A B C]; exact RingHom.isUnit_map _ hu.2)
-  haveI : Subsingleton C := ((ε C).symm ≪≫ₗ secEquivOfIsoUnit c N hH0 C eC).symm.toEquiv.subsingleton
+  have : Subsingleton C := ((ε C).symm ≪≫ₗ secEquivOfIsoUnit c N hH0 C eC).symm.toEquiv.subsingleton
   have h1 : (algebraMap B C 1) = 0 := Subsingleton.elim _ _
   rw [IsLocalization.map_eq_zero_iff (Submonoid.powers g)] at h1
   obtain ⟨⟨_, n, rfl⟩, hn⟩ := h1
@@ -1328,7 +1322,7 @@ include hN hH0 ε
 omit [IsNoetherianRing A] [IsProper c] [Flat c] hN ε in
 
 theorem forall_isUnit (K : Type u) [Field K] [Algebra A K] : ∀ t : Γ(XB c K, ⊤), t ≠ 0 → IsUnit t := by
-  letI := algebraOfHom (sB c K) ⊤
+  let := algebraOfHom (sB c K) ⊤
   intro t ht
   obtain ⟨x, rfl⟩ := (functionsEquivOfBijective (sB c K) (hH0 K)).symm.surjective t
   have hx : x ≠ 0 := by rintro rfl; exact ht (map_zero _)
@@ -1351,7 +1345,7 @@ theorem nonempty_iso_unit_of_isUnit_algebraMap (h₁ : A) (J : Ideal A)
   let f := sB c B₀
   let P : Y.Modules := NB c N B₀
   have hP : Scheme.Modules.IsInvertible P := hN.pullback _
-  letI instP := moduleSectionsOfHom f P ⊤
+  let instP := moduleSectionsOfHom f P ⊤
 
   have annTop : ∀ (C : Type u) [CommRing C] [Algebra A C], J.map (algebraMap A C) = ⊥ →
       ((J.map (algebraMap A C)).annihilator ≃ₗ[C] C) := by
@@ -1366,9 +1360,9 @@ theorem nonempty_iso_unit_of_isUnit_algebraMap (h₁ : A) (J : Ideal A)
         ((Scheme.Modules.pullback (Limits.pullback.fst f (specMap B₀ C))).obj P) ⊤
       Nonempty (Γ((Scheme.Modules.pullback (Limits.pullback.fst f (specMap B₀ C))).obj P, ⊤) ≃ₗ[C] C) := by
     intro C _ _
-    letI : Algebra A C := ((algebraMap B₀ C).comp (algebraMap A B₀)).toAlgebra
-    haveI : IsScalarTower A B₀ C := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    letI := moduleSectionsOfHom (sB c C) (NB c N C) ⊤
+    let : Algebra A C := ((algebraMap B₀ C).comp (algebraMap A B₀)).toAlgebra
+    have : IsScalarTower A B₀ C := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    let := moduleSectionsOfHom (sB c C) (NB c N C) ⊤
     have huC : IsUnit (algebraMap A C h₁) := by
       rw [IsScalarTower.algebraMap_apply A B₀ C]; exact RingHom.isUnit_map _ hu₁B₀
     have hJC : J.map (algebraMap A C) = ⊥ := by
@@ -1416,7 +1410,7 @@ theorem caseT (𝔭 : PrimeSpectrum A)
           J.map (algebraMap A B) = ⊥) := by
   set κ := 𝔭.asIdeal.ResidueField with hκ
   obtain ⟨eκ⟩ := htriv
-  letI instκ := moduleSectionsOfHom (sB c κ) (NB c N κ) ⊤
+  let instκ := moduleSectionsOfHom (sB c κ) (NB c N κ) ⊤
 
   have hH0κ : G.H0 κ ≃ₗ[κ] κ := (ε κ).symm ≪≫ₗ secEquivOfIsoUnit c N hH0 κ eκ
   have h1 : G.fibreH0 𝔭 ≤ 1 := by
@@ -1457,7 +1451,7 @@ theorem caseT (𝔭 : PrimeSpectrum A)
     rw [RingHom.comap_ker]
     have : ψ.comp (algebraMap A B₀) = algebraMap A κ := RingHom.ext hψ
     rw [this, Ideal.ker_algebraMap_residueField]
-  haveI : 𝔭₀.asIdeal.IsPrime := 𝔭₀.isPrime
+  have : 𝔭₀.asIdeal.IsPrime := 𝔭₀.isPrime
   let φ : κ →ₐ[A] 𝔭₀.asIdeal.ResidueField :=
     Ideal.ResidueField.mapₐ 𝔭.asIdeal 𝔭₀.asIdeal (Algebra.ofId A B₀) hcomap
 
@@ -1493,8 +1487,8 @@ theorem caseT (𝔭 : PrimeSpectrum A)
     rw [IsScalarTower.algebraMap_apply A (A ⧸ J) B₀, Ideal.Quotient.algebraMap_eq]
     change IsLocalization.Away.lift _ hunitB _ = _
     rw [IsLocalization.Away.lift_eq, Ideal.Quotient.lift_mk]
-  letI : Algebra B₀ B := χ.toAlgebra
-  haveI : IsScalarTower A B₀ B := IsScalarTower.of_algebraMap_eq (fun a => (hχ a).symm)
+  let : Algebra B₀ B := χ.toAlgebra
+  have : IsScalarTower A B₀ B := IsScalarTower.of_algebraMap_eq (fun a => (hχ a).symm)
   have hχg : IsUnit (algebraMap B₀ B g) := by
     have h2 := congrArg (algebraMap B₀ B) hgs'
     rw [map_mul, map_pow, ← IsScalarTower.algebraMap_apply, ← IsScalarTower.algebraMap_apply] at h2
@@ -1567,14 +1561,14 @@ theorem main [IsNoetherianRing A] [IsProper c] [Flat c]
         Scheme.Modules.LocallyIsoOver (sB c B) (NB c N B) (SheafOfModules.unit (XB c B).ringCatSheaf) →
           Subsingleton B := by
       rcases hcases with hs | ht
-      · letI := moduleSectionsOfHom (sB c κ) (NB c N κ) ⊤
-        haveI : Subsingleton Γ(NB c N κ, ⊤) := subsingleton_of_forall_eq 0 hs
-        haveI : Subsingleton (G.H0 κ) := (ε κ).symm.toEquiv.subsingleton
+      · let := moduleSectionsOfHom (sB c κ) (NB c N κ) ⊤
+        have : Subsingleton Γ(NB c N κ, ⊤) := subsingleton_of_forall_eq 0 hs
+        have : Subsingleton (G.H0 κ) := (ε κ).symm.toEquiv.subsingleton
         have h0 : G.fibreH0 𝔭 = 0 := Module.finrank_zero_of_subsingleton
         exact exists_forall_subsingleton_of_fibreH0_eq_zero c N hH0 G (fun B _ _ => ε B) 𝔭 h0
-      · letI := moduleSectionsOfHom (sB c κ) (NB c InvariantUnderN κ) ⊤
-        haveI : Subsingleton Γ(NB c InvariantUnderN κ, ⊤) := subsingleton_of_forall_eq 0 ht
-        haveI : Subsingleton (G'.H0 κ) := (ε' κ).symm.toEquiv.subsingleton
+      · let := moduleSectionsOfHom (sB c κ) (NB c InvariantUnderN κ) ⊤
+        have : Subsingleton Γ(NB c InvariantUnderN κ, ⊤) := subsingleton_of_forall_eq 0 ht
+        have : Subsingleton (G'.H0 κ) := (ε' κ).symm.toEquiv.subsingleton
         have h0 : G'.fibreH0 𝔭 = 0 := Module.finrank_zero_of_subsingleton
         obtain ⟨h, h𝔭, hh⟩ :=
           exists_forall_subsingleton_of_fibreH0_eq_zero c InvariantUnderN hH0 G' (fun B _ _ => ε' B) 𝔭 h0
@@ -1584,14 +1578,14 @@ theorem main [IsNoetherianRing A] [IsProper c] [Flat c]
     rw [Ideal.map_top]
     constructor
     · intro hloc
-      haveI := hh B hu hloc
+      have := hh B hu hloc
       exact Subsingleton.elim _ _
     · intro htop
-      haveI : Subsingleton B := by
+      have : Subsingleton B := by
         have h1 : (1 : B) ∈ (⊥ : Ideal B) := htop ▸ Submodule.mem_top
         rw [Ideal.mem_bot] at h1
         exact subsingleton_of_zero_eq_one h1.symm
-      haveI : IsEmpty (PrimeSpectrum B) := inferInstance
+      have : IsEmpty (PrimeSpectrum B) := inferInstance
       intro τ
       exact (IsEmpty.false (show PrimeSpectrum B from τ)).elim
 
@@ -1897,7 +1891,7 @@ theorem isLocallyTrivialOverAlgebra_of_localizationAway_cover (B : Type u) [Comm
   obtain ⟨i, hi⟩ := hcov τ
   set g := algebraMap A B (h i)
   set C := Localization.Away g
-  haveI : IsOpenImmersion (specMap B C) := IsOpenImmersion.of_isLocalization g
+  have : IsOpenImmersion (specMap B C) := IsOpenImmersion.of_isLocalization g
   let fst' := Limits.pullback.fst (sB c B) (specMap B C)
   let j : XB c C ⟶ XB c B := (θ c B C).inv ≫ fst'
   have hsq : j ≫ sB c B = sB c C ≫ specMap B C := by
@@ -2123,7 +2117,7 @@ theorem fromSpec_comp {T' : Scheme.{u}} (ψ : T' ⟶ Spec (.of A)) (W : T'.Opens
 theorem isLocallyTrivialOverAlgebra_of_isAffineOpen {T' : Scheme.{u}} (ψ : T' ⟶ Spec (.of A)) (h : F c N ψ) (W : T'.Opens) (hW : IsAffineOpen W) :
     letI := algebraOfHom ψ W
     IsLocallyTrivialOverAlgebra c N Γ(T', W) := by
-  letI := algebraOfHom ψ W
+  let := algebraOfHom ψ W
   have h1 := F_comp c N ψ hW.fromSpec h
   rw [fromSpec_comp] at h1
   exact h1
@@ -2148,7 +2142,7 @@ theorem F_iff_of_repr (I : Ideal A)
       change T'.presheaf.map (homOfLE (le_top : (W : T'.Opens) ≤ ⊤)).op (φ a) =
         T'.presheaf.map (homOfLE (le_top : (W : T'.Opens) ≤ ⊤)).op 0
       rw [map_zero]
-      letI := algebraOfHom ψ W
+      let := algebraOfHom ψ W
       have h1 : IsLocallyTrivialOverAlgebra c N Γ(T', W) := isLocallyTrivialOverAlgebra_of_isAffineOpen c N ψ hF W W.2
       rw [hI, map_eq_bot_iff'] at h1
       have h2 := h1 a ha

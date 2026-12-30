@@ -35,8 +35,8 @@ theorem subsingleton_kaehler_of_surjective
 theorem formallyEtale_of_formallySmooth_of_bijective [Algebra.FormallySmooth R T]
     (h : Function.Bijective (KaehlerDifferential.mapBaseChange R S T)) :
     Algebra.FormallyEtale S T := by
-  haveI hΩ : Subsingleton Ω[T⁄S] := subsingleton_kaehler_of_surjective h.2
-  haveI : Algebra.FormallyUnramified S T := ⟨hΩ⟩
+  have hΩ : Subsingleton Ω[T⁄S] := subsingleton_kaehler_of_surjective h.2
+  have : Algebra.FormallyUnramified S T := ⟨hΩ⟩
 
   have hδ : ∀ x, Algebra.H1Cotangent.δ R S T x = 0 := by
     intro x
@@ -47,7 +47,7 @@ theorem formallyEtale_of_formallySmooth_of_bijective [Algebra.FormallySmooth R T
       exact hex.apply_apply_eq_zero x
     rwa [LinearMap.ker_eq_bot.mpr h.1, Submodule.mem_bot] at hmem
 
-  haveI hH1 : Subsingleton (Algebra.H1Cotangent S T) := by
+  have hH1 : Subsingleton (Algebra.H1Cotangent S T) := by
     refine ⟨fun a b => ?_⟩
     have hex := Algebra.H1Cotangent.exact_map_δ R S T
     have ha : a ∈ Set.range (Algebra.H1Cotangent.map R S T T) := (hex a).mp (hδ a)
@@ -55,8 +55,8 @@ theorem formallyEtale_of_formallySmooth_of_bijective [Algebra.FormallySmooth R T
     obtain ⟨a', rfl⟩ := ha
     obtain ⟨b', rfl⟩ := hb
     rw [Subsingleton.elim a' b']
-  haveI : Module.Projective T Ω[T⁄S] := Module.Projective.of_free
-  haveI : Algebra.FormallySmooth S T := ⟨inferInstance, hH1⟩
+  have : Module.Projective T Ω[T⁄S] := Module.Projective.of_free
+  have : Algebra.FormallySmooth S T := ⟨inferInstance, hH1⟩
   exact Algebra.FormallyEtale.of_formallyUnramified_and_formallySmooth
 
 end algebra

@@ -1,6 +1,3 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.OrderedAffineCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.DoubleComplex
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.CechBicomplex
 
 set_option autoImplicit false
@@ -327,14 +324,14 @@ end IterCech
   N := Fintype.card 𝔄.ι + Fintype.card 𝔅.ι + Fintype.card ℭ.ι
   hBound r m h := by
     rcases h with h | h
-    · haveI := ℭ.isEmpty_idx_of_card_le (show Fintype.card ℭ.ι ≤ r by omega)
+    · have := ℭ.isEmpty_idx_of_card_le (show Fintype.card ℭ.ι ≤ r by omega)
       infer_instance
     · refine ⟨fun a b => funext fun K => funext fun pq => ?_⟩
       have : Subsingleton (BiCech.C F 𝔄 (𝔅.restr (ℭ.inter K)) pq.1.1 pq.1.2) := by
         rcases le_or_gt (Fintype.card 𝔄.ι) pq.1.1 with h1 | h1
-        · haveI := 𝔄.isEmpty_idx_of_card_le h1; infer_instance
+        · have := 𝔄.isEmpty_idx_of_card_le h1; infer_instance
         · have h2 : Fintype.card 𝔅.ι ≤ pq.1.2 := by have := pq.2; omega
-          haveI := (𝔅.restr (ℭ.inter K)).isEmpty_idx_of_card_le (p := pq.1.2) h2; infer_instance
+          have := (𝔅.restr (ℭ.inter K)).isEmpty_idx_of_card_le (p := pq.1.2) h2; infer_instance
       exact Subsingleton.elim _ _
 
 theorem iterCech_C (r m : ℕ) : (F.iterCech 𝔄 𝔅 ℭ).C r m = IterCech.C F 𝔄 𝔅 ℭ r m := rfl

@@ -1,33 +1,8 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.EndomorphismExtension
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.EndomorphismDegree
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.MonoidalLocalization
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.TensorPower
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.EulerCharacteristic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.OfModules
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawTranslation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationRosati
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationPicZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.CoverComap
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CohomologyBaseChange.CechProjectiveComplex
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.TensorMonoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.DualMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.HomologicalAlgebra.ModuleComplexes.CohomologyOfIsomorphicComplexes
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.EquivOfPullbackIso
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackMonoidalBasic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoAffineOpenCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.GlobalFunctions.JacobianGlobalFunctionsOfPullback
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ClosedImmersions.FactorThroughStalkQuotient
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.MumfordBundle.StabilizerIffSliceTrivial
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.EquivOfIso
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.TensorUnitEquiv
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.StructureSheafRankOne
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionZeroSchemeBasic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackLocalSection
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModulePullback.UnitIsoLocalSectionMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModulePullback.CompLocalSection
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.LineBundleCohomology.SectionLiftingCriterion
@@ -49,19 +24,19 @@ universe u
 
 theorem isNoetherianRing_stalk {K : Type u} [Field K] {A : Scheme.{u}} (f : A ⟶ Spec (CommRingCat.of K))
     (hA : AbelianSchemePropertyBundle K f) (y : A) : IsNoetherianRing (A.presheaf.stalk y) := by
-  haveI := hA.proper
-  haveI : IsLocallyNoetherian A := LocallyOfFiniteType.isLocallyNoetherian f
+  have := hA.proper
+  have : IsLocallyNoetherian A := LocallyOfFiniteType.isLocallyNoetherian f
   infer_instance
 
 theorem isProper_pullback_snd {K : Type u} [Field K] {A : Scheme.{u}} (f : A ⟶ Spec (CommRingCat.of K))
     (hA : AbelianSchemePropertyBundle K f) {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of K)) :
     IsProper (pullback.snd f t) := by
-  haveI := hA.proper; infer_instance
+  have := hA.proper; infer_instance
 
 theorem flat_pullback_snd {K : Type u} [Field K] {A : Scheme.{u}} (f : A ⟶ Spec (CommRingCat.of K))
     (hA : AbelianSchemePropertyBundle K f) {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of K)) :
     Flat (pullback.snd f t) := by
-  haveI := hA.smooth; infer_instance
+  have := hA.smooth; infer_instance
 
 theorem isInvertible_mumfordBundle {K : Type u} [Field K] {A : Scheme.{u}} (f : A ⟶ Spec (CommRingCat.of K))
     (L : RelativeGroupLaw K f) (M : A.Modules) (hM : Scheme.Modules.IsInvertible M) :
@@ -300,9 +275,9 @@ theorem StalkModel.isos_of_forall_baseChange
   let π : pullback f tR ⟶ Spec (CommRingCat.of R) := pullback.snd f tR
   let FR : (pullback f tR).Modules :=
     (Scheme.Modules.pullback (sliceAt f xR)).obj (mumfordBundle f L M ⊗ (Scheme.Modules.pullback (pullback.snd f f)).obj N)
-  haveI hAff : IsAffineHom (pullback.fst f tR) := MorphismProperty.pullback_fst _ _ inferInstance
+  have hAff : IsAffineHom (pullback.fst f tR) := MorphismProperty.pullback_fst _ _ inferInstance
   let 𝒦R : (pullback f tR).OrderedAffineCover := 𝒦.comap (pullback.fst f tR)
-  haveI : IsProper π := StalkSliceFreeComplex.isProper_pullback_snd f hA tR
+  have : IsProper π := StalkSliceFreeComplex.isProper_pullback_snd f hA tR
   have hFR : Scheme.Modules.IsInvertible FR := StalkSliceFreeComplex.isInvertible_slice f L M hM N hN xR
 
   obtain ⟨ha, -, hc1, hc2, hc3, hc4⟩ := hΘ R
@@ -317,8 +292,8 @@ theorem StalkModel.isos_of_forall_baseChange
     (fun i t => lid_baseChange (δ i) t)
 
   have hsM : Scheme.TwoAffineOpenCover.specMap R R = 𝟙 _ := specMap_self R
-  haveI : IsIso (Scheme.TwoAffineOpenCover.specMap R R) := by rw [hsM]; infer_instance
-  haveI : IsIso (pullback.fst π (Scheme.TwoAffineOpenCover.specMap R R)) := inferInstance
+  have : IsIso (Scheme.TwoAffineOpenCover.specMap R R) := by rw [hsM]; infer_instance
+  have : IsIso (pullback.fst π (Scheme.TwoAffineOpenCover.specMap R R)) := inferInstance
   have hsnd : pullback.snd π (Scheme.TwoAffineOpenCover.specMap R R) =
       pullback.fst π (Scheme.TwoAffineOpenCover.specMap R R) ≫ π := by
     rw [pullback.condition, hsM, Category.comp_id]
@@ -410,19 +385,19 @@ theorem solution
   let π : pullback f tR ⟶ Spec (CommRingCat.of R) := pullback.snd f tR
   let FR : (pullback f tR).Modules :=
     (Scheme.Modules.pullback (sliceAt f xR)).obj (mumfordBundle f L M ⊗ (Scheme.Modules.pullback (pullback.snd f f)).obj N)
-  haveI hAff : IsAffineHom (pullback.fst f tR) := MorphismProperty.pullback_fst _ _ inferInstance
+  have hAff : IsAffineHom (pullback.fst f tR) := MorphismProperty.pullback_fst _ _ inferInstance
   let 𝒦R : (pullback f tR).OrderedAffineCover := 𝒦.comap (pullback.fst f tR)
 
-  haveI : IsNoetherianRing R := StalkSliceFreeComplex.isNoetherianRing_stalk f hA y
-  haveI : IsProper π := StalkSliceFreeComplex.isProper_pullback_snd f hA tR
-  haveI : Flat π := StalkSliceFreeComplex.flat_pullback_snd f hA tR
+  have : IsNoetherianRing R := StalkSliceFreeComplex.isNoetherianRing_stalk f hA y
+  have : IsProper π := StalkSliceFreeComplex.isProper_pullback_snd f hA tR
+  have : Flat π := StalkSliceFreeComplex.flat_pullback_snd f hA tR
   have hFR : Scheme.Modules.IsInvertible FR := StalkSliceFreeComplex.isInvertible_slice f L M hM N hN xR
 
   obtain ⟨Kc, iA, iM, iF, iP, δ, hδδ, hvan, φ, hφ, Θ, hΘ⟩ :=
     AlgebraicGeometry.OModulePresheaf.exists_projective_complex_forall_baseChange_quasiIso_cech_of_locallyTrivial
       π FR hFR.1 𝒦R g (by change Fintype.card 𝒦.ι ≤ g + 1; exact h𝒦.le)
 
-  haveI iFr : ∀ i, Module.Free R (Kc i) := fun i => Module.free_of_flat_of_isLocalRing
+  have iFr : ∀ i, Module.Free R (Kc i) := fun i => Module.free_of_flat_of_isLocalRing
   have key := StalkModel.isos_of_forall_baseChange K f L hA g M hM N hN 𝒦 h𝒦 y Kc δ hδδ hvan φ hφ Θ hΘ
   exact ⟨Kc, iA, iM, iF, iFr, δ, hδδ, hvan, φ, hφ, Θ, key, hΘ⟩
 end S_AlgebraicGeometry_Polarisation_exists_free_complex_quasiIso_cech_sliceAt_stalk
@@ -540,7 +515,7 @@ theorem nonempty_iso_unit_of_isLocalRing (R : Type) [CommRing R] [IsLocalRing R]
   obtain ⟨U, hU, ⟨eU⟩⟩ := hL.exists_trivialization (IsLocalRing.closedPoint R)
   have hU' : U = ⊤ := (IsLocalRing.closed_point_mem_iff (R := R)).mp hU
   subst hU'
-  haveI : IsIso (⊤ : (Spec (CommRingCat.of R)).Opens).ι := (Scheme.topIso _).isIso_hom
+  have : IsIso (⊤ : (Spec (CommRingCat.of R)).Opens).ι := (Scheme.topIso _).isIso_hom
   exact ⟨isoOfIsoPullback (⊤ : (Spec (CommRingCat.of R)).Opens).ι
     (eU ≪≫ (Scheme.Modules.pullbackUnitIso (⊤ : (Spec (CommRingCat.of R)).Opens).ι).symm)⟩
 
@@ -553,7 +528,7 @@ theorem locIsoOnBase_iff_of_isLocalRing {B : Type} [CommRing B] [IsLocalRing B] 
     have hU' : U = ⊤ := (IsLocalRing.closed_point_mem_iff (R := B)).mp hU
     subst hU'
     rw [Scheme.Hom.preimage_top] at e
-    haveI : IsIso (⊤ : X.Opens).ι := (Scheme.topIso _).isIso_hom
+    have : IsIso (⊤ : X.Opens).ι := (Scheme.topIso _).isIso_hom
     exact ⟨isoOfIsoPullback (⊤ : X.Opens).ι e⟩
   · rintro ⟨e⟩ s
     exact ⟨⊤, trivial, ⟨(Scheme.Modules.pullback _).mapIso e⟩⟩
@@ -561,7 +536,7 @@ theorem locIsoOnBase_iff_of_isLocalRing {B : Type} [CommRing B] [IsLocalRing B] 
 theorem isLocalRing_quotient {R : Type} [CommRing R] [IsLocalRing R] (J : Ideal R)
     (hJ : J ≤ IsLocalRing.maximalIdeal R) : IsLocalRing (R ⧸ J) := by
   have hJt : J ≠ ⊤ := fun h => IsLocalRing.maximalIdeal.isMaximal R |>.ne_top (top_le_iff.mp (h ▸ hJ))
-  haveI : Nontrivial (R ⧸ J) := Ideal.Quotient.nontrivial_iff.mpr hJt
+  have : Nontrivial (R ⧸ J) := Ideal.Quotient.nontrivial_iff.mpr hJt
   exact IsLocalRing.of_surjective' (Ideal.Quotient.mk J) Ideal.Quotient.mk_surjective
 
 theorem subsingleton_primeSpectrum_quotient {R : Type} [CommRing R] [IsLocalRing R] (J : Ideal R)
@@ -621,7 +596,7 @@ theorem trivLink (K : Type) [Field K] [IsAlgClosed K] {A : Scheme.{0}} (f : A �
       Nonempty ((Scheme.Modules.pullback (pullback.fst (pullback.snd f (bR ≫ f)) (Scheme.TwoAffineOpenCover.specMap R (R ⧸ J)))).obj
         ((Scheme.Modules.pullback (sliceAt f (⟨bR, rfl⟩ : SchemeHomOver (bR ≫ f) f))).obj
           (mumfordBundle f L M ⊗ (Scheme.Modules.pullback (pullback.snd f f)).obj N)) ≅ 𝟙_ _) := by
-  haveI := hloc
+  have := hloc
 
   let tR : Spec (CommRingCat.of R) ⟶ Spec (CommRingCat.of K) := bR ≫ f
   let xR : SchemeHomOver tR f := ⟨bR, rfl⟩
@@ -728,7 +703,7 @@ theorem finrank_H0_eq_one_of_iso_unit {R : Type} [CommRing R] (I : Ideal R) {X :
     (hbij : Function.Bijective ((Scheme.ΓSpecIso (CommRingCat.of (R ⧸ I))).inv ≫ πk.appTop).hom)
     (Kc : X.OrderedAffineCover) :
     Module.finrank (R ⧸ I) ((OModulePresheaf.ofModules πk F).H0 Kc) = 1 := by
-  haveI := hsep
+  have := hsep
   obtain ⟨⟨e1⟩, -, -⟩ := OModulePresheaf.nonempty_cechEquiv_ofModules_of_iso πk e Kc
   rw [e1.finrank_eq]
   obtain ⟨⟨e2⟩, -⟩ := OModulePresheaf.nonempty_cechEquiv_ofModules_tensorUnit_unit πk Kc
@@ -770,7 +745,7 @@ theorem solution
         ((Scheme.Modules.pullback
           (Limits.pullback.fst π (Scheme.TwoAffineOpenCover.specMap R kk))).obj FR)).H0 (𝒦R.baseChange π kk)) = 1 := by
   obtain ⟨y', rfl⟩ := hy
-  haveI : IsClosedImmersion κ := hκ
+  have : IsClosedImmersion κ := hκ
   have ik : IsLocalRing ((A.presheaf.stalk (κ.base y')) ⧸ IsLocalRing.maximalIdeal (A.presheaf.stalk (κ.base y'))) :=
     SeesawGeo.isLocalRing_quotient _ le_rfl
 
@@ -782,7 +757,7 @@ theorem solution
   rw [← specMap_quot] at hfk
   obtain ⟨ek⟩ := hk.mp hfk
 
-  haveI : IsProper f := hA.proper
+  have : IsProper f := hA.proper
   have hbij := bijective_sections_quotient K f hA (↥(A.presheaf.stalk (κ.base y'))) (A.fromSpecStalk (κ.base y'))
     (IsLocalRing.maximalIdeal (A.presheaf.stalk (κ.base y')))
   have hsep1 : IsSeparated (pullback.snd f (A.fromSpecStalk (κ.base y') ≫ f)) :=
@@ -1935,23 +1910,23 @@ theorem isArtinianRing_stalk_of_isFinite (K : Type) [Field K] {KM : Scheme.{0}}
     IsArtinianRing (KM.presheaf.stalk y') := by
   obtain ⟨hAff, hfin⟩ := (HasAffineProperty.iff_of_isAffine (P := @IsFinite)).1 (inferInstance : IsFinite p)
 
-  letI : Algebra Γ(Spec (CommRingCat.of K), ⊤) Γ(KM, ⊤) := p.appTop.hom.toAlgebra
-  haveI : Module.Finite Γ(Spec (CommRingCat.of K), ⊤) Γ(KM, ⊤) := hfin
+  let : Algebra Γ(Spec (CommRingCat.of K), ⊤) Γ(KM, ⊤) := p.appTop.hom.toAlgebra
+  have : Module.Finite Γ(Spec (CommRingCat.of K), ⊤) Γ(KM, ⊤) := hfin
   have hF : IsField Γ(Spec (CommRingCat.of K), ⊤) :=
     (Scheme.ΓSpecIso (CommRingCat.of K)).commRingCatIsoToRingEquiv.toMulEquiv.isField (Field.toIsField K)
-  letI : Field Γ(Spec (CommRingCat.of K), ⊤) := hF.toField
-  haveI : IsArtinianRing Γ(KM, ⊤) := IsArtinianRing.of_finite Γ(Spec (CommRingCat.of K), ⊤) _
+  let : Field Γ(Spec (CommRingCat.of K), ⊤) := hF.toField
+  have : IsArtinianRing Γ(KM, ⊤) := IsArtinianRing.of_finite Γ(Spec (CommRingCat.of K), ⊤) _
 
   have hU : IsAffineOpen (⊤ : KM.Opens) := isAffineOpen_top KM
-  letI := TopCat.Presheaf.algebra_section_stalk KM.presheaf (⟨y', trivial⟩ : (⊤ : KM.Opens))
+  let := TopCat.Presheaf.algebra_section_stalk KM.presheaf (⟨y', trivial⟩ : (⊤ : KM.Opens))
   have hloc := hU.isLocalization_stalk ⟨y', trivial⟩
   exact IsArtinianRing.localization_artinian (hU.primeIdealOf ⟨y', trivial⟩).asIdeal.primeCompl _
 
 theorem exists_maximalIdeal_pow_le_ker_stalkMap (K : Type) [Field K] {KM A : Scheme.{0}}
     (f : A ⟶ Spec (CommRingCat.of K)) (κ : KM ⟶ A) (hfin : IsFinite (κ ≫ f)) (y' : KM) :
     ∃ n : ℕ, IsLocalRing.maximalIdeal (A.presheaf.stalk (κ.base y')) ^ n ≤ RingHom.ker (κ.stalkMap y').hom := by
-  haveI := hfin
-  haveI : IsArtinianRing (KM.presheaf.stalk y') := isArtinianRing_stalk_of_isFinite K (κ ≫ f) y'
+  have := hfin
+  have : IsArtinianRing (KM.presheaf.stalk y') := isArtinianRing_stalk_of_isFinite K (κ ≫ f) y'
   obtain ⟨n, hn⟩ := IsArtinianRing.isNilpotent_jacobson_bot (R := KM.presheaf.stalk y')
   rw [IsLocalRing.jacobson_eq_maximalIdeal ⊥ bot_ne_top] at hn
   refine ⟨n, ?_⟩

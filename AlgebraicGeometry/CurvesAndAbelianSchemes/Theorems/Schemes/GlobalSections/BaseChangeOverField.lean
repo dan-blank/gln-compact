@@ -1,11 +1,6 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoAffineOpenCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.CoverComap
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.OfModules
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CohomologyBaseChange.CechBaseChangeEquiv
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.ZeroCocyclesGlobalSections
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_bijective_algebraMap_sections_baseChange_of_bijective_of_field
 attribute [-simp] AlgebraicGeometry.tilde.functorCompPullbackSpecIso_app
@@ -167,7 +162,7 @@ theorem main (k : Type u) [Field k] {X : Scheme.{u}} (π : X ⟶ Spec (.of k))
     letI := Scheme.TwoAffineOpenCover.algebraOfHom
       (Limits.pullback.snd π (Scheme.TwoAffineOpenCover.specMap k A)) ⊤
     Function.Bijective (algebraMap A Γ(Limits.pullback π (Scheme.TwoAffineOpenCover.specMap k A), ⊤)) := by
-  haveI : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace π
+  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace π
   let 𝒰 := coverOfCompact X
   let 𝒪 : X.Modules := SheafOfModules.unit X.ringCatSheaf
   let p₁ := Limits.pullback.fst π (specMap k A)
@@ -177,11 +172,11 @@ theorem main (k : Type u) [Field k] {X : Scheme.{u}} (π : X ⟶ Spec (.of k))
     fun x => ⟨⊤, trivial, ⟨Scheme.Modules.pullbackUnitIso _⟩⟩
   obtain ⟨-, hflat⟩ := OModulePresheaf.nonempty_cech_baseChange_equiv_of_locallyTrivial π 𝒰 𝒪 htriv A
   obtain ⟨⟨e1⟩, -⟩ := hflat inferInstance
-  letI := Scheme.TwoAffineOpenCover.algebraOfHom π ⊤
-  letI := Scheme.TwoAffineOpenCover.moduleSectionsOfHom π 𝒪 ⊤
-  letI := Scheme.TwoAffineOpenCover.algebraOfHom p₂ ⊤
-  letI := Scheme.TwoAffineOpenCover.moduleSectionsOfHom p₂ ((Scheme.Modules.pullback p₁).obj 𝒪) ⊤
-  letI := Scheme.TwoAffineOpenCover.moduleSectionsOfHom p₂
+  let := Scheme.TwoAffineOpenCover.algebraOfHom π ⊤
+  let := Scheme.TwoAffineOpenCover.moduleSectionsOfHom π 𝒪 ⊤
+  let := Scheme.TwoAffineOpenCover.algebraOfHom p₂ ⊤
+  let := Scheme.TwoAffineOpenCover.moduleSectionsOfHom p₂ ((Scheme.Modules.pullback p₁).obj 𝒪) ⊤
+  let := Scheme.TwoAffineOpenCover.moduleSectionsOfHom p₂
     (SheafOfModules.unit (Limits.pullback π (specMap k A)).ringCatSheaf) ⊤
   let e2 : (OModulePresheaf.ofModules π 𝒪).H0 𝒰 ≃ₗ[k] k :=
     (H0Equiv π 𝒪 𝒰).trans ((unitSectionsEquiv π).trans

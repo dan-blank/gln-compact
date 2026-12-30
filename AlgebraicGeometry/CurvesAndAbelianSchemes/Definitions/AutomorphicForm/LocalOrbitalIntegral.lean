@@ -53,7 +53,7 @@ theorem integralUnitsSet_eq_preimage (U : Set A) :
     integralUnitsSet U = (Units.embedProduct (Matrix (Fin 2) (Fin 2) A)) ⁻¹'
       (integralMatrixSet U ×ˢ (MulOpposite.op '' integralMatrixSet U)) := by
   ext g
-  simp only [integralUnitsSet, Set.mem_setOf_eq, Set.mem_preimage, Units.embedProduct_apply,
+  simp only [integralUnitsSet, Set.mem_ofPred_eq, Set.mem_preimage, Units.embedProduct_apply,
     Set.mem_prod, Set.mem_image]
   constructor
   · rintro ⟨h1, h2⟩
@@ -166,7 +166,7 @@ theorem locallyCompactSpace_matrix_adicCompletion :
   inferInstanceAs (LocallyCompactSpace (Fin 2 → Fin 2 → v.adicCompletion K))
 
 theorem locallyCompactSpace_localGL : LocallyCompactSpace (GL (Fin 2) (v.adicCompletion K)) := by
-  haveI := locallyCompactSpace_matrix_adicCompletion K v
+  have := locallyCompactSpace_matrix_adicCompletion K v
   infer_instance
 
 def localHaar : @Measure (GL (Fin 2) (v.adicCompletion K)) (localGLBorel K v) := by
@@ -177,15 +177,15 @@ def localHaar : @Measure (GL (Fin 2) (v.adicCompletion K)) (localGLBorel K v) :=
 
 theorem isHaarMeasure_localHaar :
     @Measure.IsHaarMeasure (GL (Fin 2) (v.adicCompletion K)) _ _ (localGLBorel K v) (localHaar K v) := by
-  letI := localGLBorel K v
-  haveI := borelSpace_localGLBorel K v
-  haveI := locallyCompactSpace_localGL K v
+  let := localGLBorel K v
+  have := borelSpace_localGLBorel K v
+  have := locallyCompactSpace_localGL K v
   exact Measure.isHaarMeasure_haarMeasure _
 
 theorem localHaar_localIntegralSet : localHaar K v (localIntegralSet K v) = 1 := by
-  letI := localGLBorel K v
-  haveI := borelSpace_localGLBorel K v
-  haveI := locallyCompactSpace_localGL K v
+  let := localGLBorel K v
+  have := borelSpace_localGLBorel K v
+  have := locallyCompactSpace_localGL K v
   exact Measure.haarMeasure_self
 
 end Local
@@ -244,7 +244,7 @@ def unitFinSet : Set (GL (Fin 2) (FiniteAdeleRing (𝓞 K) K)) :=
 theorem unitFinSet_eq :
     unitFinSet K = integralUnitsSet (AdelicLevel.integralFiniteAdeles (𝓞 K) K) := by
   ext h
-  simp only [unitFinSet, Set.mem_setOf_eq, mem_localIntegralSet, mem_integralUnitsSet,
+  simp only [unitFinSet, Set.mem_ofPred_eq, mem_localIntegralSet, mem_integralUnitsSet,
     AdelicLevel.integralFiniteAdeles, ← map_inv, AdelicLevel.finComponent_apply]
   exact ⟨fun H => ⟨fun i j v => (H v).1 i j, fun i j v => (H v).2 i j⟩,
     fun H v => ⟨fun i j => H.1 i j v, fun i j => H.2 i j v⟩⟩

@@ -121,13 +121,13 @@ def RelativeGroupLaw.yonedaGrpObjPresheaf {R : Type u} [CommRing R] {A : Scheme.
         map_one' := G.one_natural _ _ _ _
         map_mul' := fun x y => G.mul_natural _ _ _ _ x y }
   map_id S := by
-    letI := G.pointGroup S.unop.hom
+    let := G.pointGroup S.unop.hom
     refine GrpCat.hom_ext (MonoidHom.ext fun x => Subtype.ext ?_)
     simp
   map_comp {S T U} χ χ' := by
-    letI := G.pointGroup S.unop.hom
-    letI := G.pointGroup T.unop.hom
-    letI := G.pointGroup U.unop.hom
+    let := G.pointGroup S.unop.hom
+    let := G.pointGroup T.unop.hom
+    let := G.pointGroup U.unop.hom
     refine GrpCat.hom_ext (MonoidHom.ext fun x => Subtype.ext ?_)
     simp
 
@@ -148,7 +148,7 @@ theorem RelativeGroupLaw.overHomToSchemeHomOver_mul {R : Type u} [CommRing R] {A
     letI := G.grpObjOverMk
     overHomToSchemeHomOver (a * b) =
       G.mul t (overHomToSchemeHomOver a) (overHomToSchemeHomOver b) := by
-  letI := G.grpObjOverMk
+  let := G.grpObjOverMk
   exact ((yonedaGrpObjIsoOfRepresentableBy (Over.mk f) G.yonedaGrpObjPresheaf
     G.overMkRepresentableBy).hom.app (Opposite.op (Over.mk t))).hom.map_mul a b
 
@@ -157,7 +157,7 @@ theorem RelativeGroupLaw.overHomToSchemeHomOver_one {R : Type u} [CommRing R] {A
     (t : T ⟶ Spec (CommRingCat.of R)) :
     letI := G.grpObjOverMk
     overHomToSchemeHomOver (1 : Over.mk t ⟶ Over.mk f) = G.one t := by
-  letI := G.grpObjOverMk
+  let := G.grpObjOverMk
   exact ((yonedaGrpObjIsoOfRepresentableBy (Over.mk f) G.yonedaGrpObjPresheaf
     G.overMkRepresentableBy).hom.app (Opposite.op (Over.mk t))).hom.map_one
 
@@ -166,8 +166,8 @@ theorem RelativeGroupLaw.overHomToSchemeHomOver_inv {R : Type u} [CommRing R] {A
     (t : T ⟶ Spec (CommRingCat.of R)) (a : Over.mk t ⟶ Over.mk f) :
     letI := G.grpObjOverMk
     overHomToSchemeHomOver a⁻¹ = G.inv t (overHomToSchemeHomOver a) := by
-  letI := G.grpObjOverMk
-  letI := G.pointGroup t
+  let := G.grpObjOverMk
+  let := G.pointGroup t
   exact map_inv ((yonedaGrpObjIsoOfRepresentableBy (Over.mk f) G.yonedaGrpObjPresheaf
     G.overMkRepresentableBy).hom.app (Opposite.op (Over.mk t))).hom a
 
@@ -177,7 +177,7 @@ theorem RelativeGroupLaw.overHomEquivSchemeHomOver_mul {R : Type u} [CommRing R]
     letI := G.grpObjOverMk
     overHomEquivSchemeHomOver T f (a * b) =
       G.mul T.hom (overHomEquivSchemeHomOver T f a) (overHomEquivSchemeHomOver T f b) := by
-  letI := G.grpObjOverMk
+  let := G.grpObjOverMk
   exact ((yonedaGrpObjIsoOfRepresentableBy (Over.mk f) G.yonedaGrpObjPresheaf
     G.overMkRepresentableBy).hom.app (Opposite.op T)).hom.map_mul a b
 
@@ -186,7 +186,7 @@ theorem RelativeGroupLaw.overHomEquivSchemeHomOver_one {R : Type u} [CommRing R]
     (T : Over (Spec (CommRingCat.of R))) :
     letI := G.grpObjOverMk
     overHomEquivSchemeHomOver T f (1 : T ⟶ Over.mk f) = G.one T.hom := by
-  letI := G.grpObjOverMk
+  let := G.grpObjOverMk
   exact ((yonedaGrpObjIsoOfRepresentableBy (Over.mk f) G.yonedaGrpObjPresheaf
     G.overMkRepresentableBy).hom.app (Opposite.op T)).hom.map_one
 
@@ -195,8 +195,8 @@ theorem RelativeGroupLaw.overHomEquivSchemeHomOver_inv {R : Type u} [CommRing R]
     (T : Over (Spec (CommRingCat.of R))) (a : T ⟶ Over.mk f) :
     letI := G.grpObjOverMk
     overHomEquivSchemeHomOver T f a⁻¹ = G.inv T.hom (overHomEquivSchemeHomOver T f a) := by
-  letI := G.grpObjOverMk
-  letI := G.pointGroup T.hom
+  let := G.grpObjOverMk
+  let := G.pointGroup T.hom
   exact map_inv ((yonedaGrpObjIsoOfRepresentableBy (Over.mk f) G.yonedaGrpObjPresheaf
     G.overMkRepresentableBy).hom.app (Opposite.op T)).hom a
 
@@ -207,7 +207,7 @@ theorem RelativeGroupLaw.grpObjOverMk_mul_eq {R : Type u} [CommRing R] {A : Sche
       G.mul (Over.mk f ⊗ Over.mk f).hom
         (overHomEquivSchemeHomOver (Over.mk f ⊗ Over.mk f) f (fst (Over.mk f) (Over.mk f)))
         (overHomEquivSchemeHomOver (Over.mk f ⊗ Over.mk f) f (snd (Over.mk f) (Over.mk f))) := by
-  letI := G.grpObjOverMk
+  let := G.grpObjOverMk
   rw [MonObj.mul_eq_mul]
   exact G.overHomEquivSchemeHomOver_mul (Over.mk f ⊗ Over.mk f)
     (fst (Over.mk f) (Over.mk f)) (snd (Over.mk f) (Over.mk f))
@@ -217,7 +217,7 @@ theorem RelativeGroupLaw.grpObjOverMk_one_eq {R : Type u} [CommRing R] {A : Sche
     letI := G.grpObjOverMk
     overHomEquivSchemeHomOver (𝟙_ (Over (Spec (CommRingCat.of R)))) f η[Over.mk f] =
       G.one (𝟙_ (Over (Spec (CommRingCat.of R)))).hom := by
-  letI := G.grpObjOverMk
+  let := G.grpObjOverMk
   rw [MonObj.one_eq_one]
   exact G.overHomEquivSchemeHomOver_one (𝟙_ (Over (Spec (CommRingCat.of R))))
 
@@ -226,7 +226,7 @@ theorem RelativeGroupLaw.grpObjOverMk_inv_eq {R : Type u} [CommRing R] {A : Sche
     letI := G.grpObjOverMk
     overHomEquivSchemeHomOver (Over.mk f) f ι[Over.mk f] =
       G.inv (Over.mk f).hom (overHomEquivSchemeHomOver (Over.mk f) f (𝟙 (Over.mk f))) := by
-  letI := G.grpObjOverMk
+  let := G.grpObjOverMk
   rw [GrpObj.inv_eq_inv]
   exact G.overHomEquivSchemeHomOver_inv (Over.mk f) (𝟙 (Over.mk f))
 
@@ -235,7 +235,7 @@ theorem relativeGroupLawOfGrpObj_grpObjOverMk_mul {R : Type u} [CommRing R] {A :
     (t : T ⟶ Spec (CommRingCat.of R)) (x y : SchemeHomOver t f) :
     letI := G.grpObjOverMk
     (relativeGroupLawOfGrpObj R f).mul t x y = G.mul t x y := by
-  letI := G.grpObjOverMk
+  let := G.grpObjOverMk
   have h := G.overHomToSchemeHomOver_mul t (schemeHomOverToOverHom x)
     (schemeHomOverToOverHom y)
   simpa using h
@@ -245,7 +245,7 @@ theorem relativeGroupLawOfGrpObj_grpObjOverMk_one {R : Type u} [CommRing R] {A :
     (t : T ⟶ Spec (CommRingCat.of R)) :
     letI := G.grpObjOverMk
     (relativeGroupLawOfGrpObj R f).one t = G.one t := by
-  letI := G.grpObjOverMk
+  let := G.grpObjOverMk
   exact G.overHomToSchemeHomOver_one t
 
 theorem relativeGroupLawOfGrpObj_grpObjOverMk_inv {R : Type u} [CommRing R] {A : Scheme.{u}}
@@ -253,7 +253,7 @@ theorem relativeGroupLawOfGrpObj_grpObjOverMk_inv {R : Type u} [CommRing R] {A :
     (t : T ⟶ Spec (CommRingCat.of R)) (x : SchemeHomOver t f) :
     letI := G.grpObjOverMk
     (relativeGroupLawOfGrpObj R f).inv t x = G.inv t x := by
-  letI := G.grpObjOverMk
+  let := G.grpObjOverMk
   have h := G.overHomToSchemeHomOver_inv t (schemeHomOverToOverHom x)
   simpa using h
 
@@ -262,7 +262,7 @@ theorem relativeGroupLawOfGrpObj_mul_comm_of_isCommMonObj {R : Type u} [CommRing
     (h : IsCommMonObj (Over.mk f)) {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R))
     (x y : SchemeHomOver t f) :
     (relativeGroupLawOfGrpObj R f).mul t x y = (relativeGroupLawOfGrpObj R f).mul t y x := by
-  haveI := (isCommMonObj_iff_isMulCommutative (Over.mk f)).mp h (Over.mk t)
+  have := (isCommMonObj_iff_isMulCommutative (Over.mk f)).mp h (Over.mk t)
   show overHomToSchemeHomOver (schemeHomOverToOverHom x * schemeHomOverToOverHom y) =
     overHomToSchemeHomOver (schemeHomOverToOverHom y * schemeHomOverToOverHom x)
   rw [mul_comm]
@@ -295,7 +295,7 @@ theorem RelativeGroupLaw.isCommMonObj_grpObjOverMk_iff_mul_comm {R : Type u} [Co
     (letI := G.grpObjOverMk; IsCommMonObj (Over.mk f)) ↔
       ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (x y : SchemeHomOver t f),
         G.mul t x y = G.mul t y x := by
-  letI := G.grpObjOverMk
+  let := G.grpObjOverMk
   constructor
   · intro h T t x y
     rw [← relativeGroupLawOfGrpObj_grpObjOverMk_mul G t x y,
@@ -316,10 +316,10 @@ theorem RelativeGroupLaw.mul_comm_of_isProper_of_geometricallyIntegral {K : Type
     (G : RelativeGroupLaw K f) {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of K))
     (x y : SchemeHomOver t f) :
     G.mul t x y = G.mul t y x := by
-  haveI : IsProper (Over.mk f).hom := ‹IsProper f›
-  haveI : GeometricallyIntegral (Over.mk f).hom := ‹GeometricallyIntegral f›
-  letI := G.grpObjOverMk
-  haveI hcomm : IsCommMonObj (Over.mk f) :=
+  have : IsProper (Over.mk f).hom := ‹IsProper f›
+  have : GeometricallyIntegral (Over.mk f).hom := ‹GeometricallyIntegral f›
+  let := G.grpObjOverMk
+  have hcomm : IsCommMonObj (Over.mk f) :=
     isCommMonObj_of_isProper_of_geometricallyIntegral (Over.mk f)
   exact G.isCommMonObj_grpObjOverMk_iff_mul_comm.mp hcomm t x y
 

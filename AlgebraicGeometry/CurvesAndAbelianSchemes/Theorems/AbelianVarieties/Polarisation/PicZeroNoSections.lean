@@ -1,16 +1,8 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackMonoidalBasic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.Polarisation.PicZeroNegationDual
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.DualMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheaf.EndomorphismIsScalar
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GeometricProperties.IrreducibleIffGlobalSections
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.AbelianSchemes.JacobianGeometricallyIntegralOverField
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SheavesOfModules.MonoInjective
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationPicZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationRosati
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.OfModules
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_hom_eq_zero_of_pullback_map_eq_zero_of_isIntegral
 
@@ -112,7 +104,7 @@ theorem hom_eq_zero_of_pullback_ι_map_eq_zero {X : Scheme} [IsIntegral X] {𝓛
     have h0 : (T.hom.val.app (op W₂)) (0 : Γ(𝓜, ιW ''ᵁ W₂)) = 0 := map_zero _
     exact hn.symm.trans h0
 
-  haveI : Nonempty (W₀ : Scheme) := ⟨⟨y, hW y⟩⟩
+  have : Nonempty (W₀ : Scheme) := ⟨⟨y, hW y⟩⟩
   have hW₂ : ((W₂ : Set (W₀ : Scheme))).Nonempty := by
     obtain ⟨z, ⟨hzW, hzV⟩, hzU⟩ := nonempty_preirreducible_inter (W₀ ⊓ V).isOpen U.isOpen ⟨y, hW y, hyV⟩ hU
     exact ⟨⟨z, hzW⟩, ⟨hzV, hzU⟩⟩
@@ -202,7 +194,7 @@ theorem app_top_one_ne_zero {X : Scheme.{0}} {M : X.Modules} (φ : 𝟙_ X.Modul
 
 theorem negMor_comp_negMor {k : Type} [Field k] {A : Scheme.{0}} (f : A ⟶ Spec (CommRingCat.of k)) (L : RelativeGroupLaw k f) :
     negMor f L ≫ negMor f L = 𝟙 A := by
-  letI := L.pointGroup f
+  let := L.pointGroup f
   have hN : negMor f L ≫ f = f := negMor_over f L
 
   have hnat : GoodReductionJacobian.schemeHomOverComp (negMor f L) hN (L.inv f (idPt f)) =
@@ -362,11 +354,11 @@ theorem solution
     (M : A.Modules) (hM : InPicZero f L M) (hM1 : ¬ Nonempty (M ≅ 𝟙_ (A.Modules))) :
     Subsingleton (Γ(M, ⊤) : Type) := by
 
-  haveI : IsProper f := hA.proper
-  haveI : Smooth f := hA.smooth
-  haveI hGI : GeometricallyIntegral f := hA.geometricallyIntegral
-  haveI : IsIntegral A := GeometricallyIntegral.isIntegral_of_subsingleton f
-  haveI : IsIso (negMor f L) := ⟨⟨negMor f L, PicZeroSectionVanishing.negMor_comp_negMor f L, PicZeroSectionVanishing.negMor_comp_negMor f L⟩⟩
+  have : IsProper f := hA.proper
+  have : Smooth f := hA.smooth
+  have hGI : GeometricallyIntegral f := hA.geometricallyIntegral
+  have : IsIntegral A := GeometricallyIntegral.isIntegral_of_subsingleton f
+  have : IsIso (negMor f L) := ⟨⟨negMor f L, PicZeroSectionVanishing.negMor_comp_negMor f L, PicZeroSectionVanishing.negMor_comp_negMor f L⟩⟩
   have hMi : Scheme.Modules.IsInvertible M := hM.1
 
   by_contra hns
@@ -374,7 +366,7 @@ theorem solution
   rw [not_subsingleton_iff_nontrivial] at hns
   obtain ⟨m, hm⟩ := exists_ne (0 : Γ(M, ⊤))
   obtain ⟨s, hs⟩ := PicZeroSectionVanishing.exists_unit_hom_ne_zero_of_section M m hm
-  haveI : Mono s := InvertibleHomMono.mono_of_ne_zero hMi s hs
+  have : Mono s := InvertibleHomMono.mono_of_ne_zero hMi s hs
 
   obtain ⟨eN⟩ := nonempty_pullback_negMor_iso_dual_of_inPicZero k f L hc hA M hM
   obtain ⟨s', hs'⟩ := GammaCoh.exists_ne_zero_pullback_of_isIso (negMor f L) M s hs
@@ -387,7 +379,7 @@ theorem solution
   let E : A.Modules ≌ A.Modules := CategoryTheory.Equivalence.mk (tensorLeft M) (tensorLeft (Scheme.Modules.dual M))
     ((leftUnitorNatIso A.Modules).symm ≪≫ tl e'.symm ≪≫ tensorLeftTensor _ _)
     ((tensorLeftTensor _ _).symm ≪≫ tl eM ≪≫ leftUnitorNatIso A.Modules)
-  haveI : (tensorLeft M).Faithful := (inferInstance : E.functor.Faithful)
+  have : (tensorLeft M).Faithful := (inferInstance : E.functor.Faithful)
   let t : M ⟶ 𝟙_ A.Modules := (ρ_ M).inv ≫ (M ◁ (s' ≫ eN.hom)) ≫ eM.hom
   have ht : t ≠ 0 := by
     intro h0
@@ -412,7 +404,7 @@ theorem solution
     rw [← hc']
     exact (IsUnit.mk0 c hc0).map _
   obtain ⟨w, hw⟩ := huU
-  haveI : IsIso (t ≫ s) := by
+  have : IsIso (t ≫ s) := by
     rw [Scheme.Modules.Hom.isIso_iff_isIso_app]
     intro U
     rw [ConcreteCategory.isIso_iff_bijective]
@@ -424,8 +416,8 @@ theorem solution
     · intro b
       refine ⟨A.presheaf.map (homOfLE (le_top : U ≤ ⊤)).op (↑w⁻¹ : Γ(A, ⊤)) • b, ?_⟩
       rw [hu U, ← hw, ← mul_smul, ← map_mul, Units.mul_inv, map_one, one_smul]
-  haveI : IsSplitEpi s := IsSplitEpi.mk' ⟨inv (t ≫ s) ≫ t, by rw [Category.assoc, IsIso.inv_hom_id]⟩
-  haveI : IsIso s := isIso_of_mono_of_isSplitEpi s
+  have : IsSplitEpi s := IsSplitEpi.mk' ⟨inv (t ≫ s) ≫ t, by rw [Category.assoc, IsIso.inv_hom_id]⟩
+  have : IsIso s := isIso_of_mono_of_isSplitEpi s
   exact ⟨(asIso s).symm⟩
 end S_AlgebraicGeometry_Polarisation_subsingleton_sections_of_inPicZero_of_not_iso_unit
 end FermatProofs

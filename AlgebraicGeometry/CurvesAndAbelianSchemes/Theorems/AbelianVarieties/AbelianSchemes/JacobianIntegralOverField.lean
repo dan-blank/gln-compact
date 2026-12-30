@@ -1,9 +1,6 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.StalkRegular
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IntegralReduced.IntegralOfDomainStalks
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.RegularRings.IsDomain
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_GoodReductionJacobian_AbelianSchemePropertyBundle_isIntegral_of_field
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
@@ -14,11 +11,11 @@ universe u
 
 theorem solution {k : Type u} [Field k] {J : Scheme.{u}} {f : J ⟶ Spec (CommRingCat.of k)}
     (hJ : AbelianSchemePropertyBundle k f) : IsIntegral J := by
-  haveI := hJ.smooth
-  haveI : LocallyOfFiniteType f := inferInstance
-  haveI : IsLocallyNoetherian (Spec (CommRingCat.of k)) := inferInstance
-  haveI : IsLocallyNoetherian J := LocallyOfFiniteType.isLocallyNoetherian f
-  haveI : ConnectedSpace J := by
+  have := hJ.smooth
+  have : LocallyOfFiniteType f := inferInstance
+  have : IsLocallyNoetherian (Spec (CommRingCat.of k)) := inferInstance
+  have : IsLocallyNoetherian J := LocallyOfFiniteType.isLocallyNoetherian f
+  have : ConnectedSpace J := by
     rw [connectedSpace_iff_univ]
     have hc := hJ.connectedFibres default
     have heq : f.base ⁻¹' {(default : Spec (CommRingCat.of k))} = Set.univ := by
@@ -27,7 +24,7 @@ theorem solution {k : Type u} [Field k] {J : Scheme.{u}} {f : J ⟶ Spec (CommRi
     rwa [heq] at hc
   exact AlgebraicGeometry.isIntegral_of_isLocallyNoetherian_of_connectedSpace_of_forall_isDomain_stalk J
     fun x => by
-      haveI := AlgebraicGeometry.Smooth.isRegularLocalRing_stalk (f := f) x
+      have := AlgebraicGeometry.Smooth.isRegularLocalRing_stalk (f := f) x
       exact IsRegularLocalRing.isDomain _
 end S_GoodReductionJacobian_AbelianSchemePropertyBundle_isIntegral_of_field
 end FermatProofs

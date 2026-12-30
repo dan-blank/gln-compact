@@ -1,4 +1,3 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModel.AffineDilatation
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section

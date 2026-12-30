@@ -1,5 +1,3 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.MappingProperty
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
@@ -27,9 +25,9 @@ theorem appLE_basicOpen_basicOpen
     (e' : X.basicOpen s ≤ f ⁻¹ᵁ Y.basicOpen r) :
     P (f.appLE (Y.basicOpen r) (X.basicOpen s) e').hom := by
   have ha : IsAffineOpen (X.basicOpen (f.appLE U V e r)) := V.2.basicOpen _
-  haveI := V.2.isLocalization_basicOpen (f.appLE U V e r)
-  haveI := U.2.isLocalization_basicOpen r
-  haveI := ha.isLocalization_basicOpen s
+  have := V.2.isLocalization_basicOpen (f.appLE U V e r)
+  have := U.2.isLocalization_basicOpen r
+  have := ha.isLocalization_basicOpen s
   have heq : f.appLE (Y.basicOpen r) (X.basicOpen s) e' =
       f.appLE (Y.basicOpen r) (X.basicOpen (f.appLE U V e r)) (by simp [Scheme.Hom.appLE]) ≫
         CommRingCat.ofHom (algebraMap _ _) := by
@@ -78,8 +76,8 @@ theorem eq_of_isStandardSmoothOfRelativeDimension_appLE {X Y : Scheme.{u}} (f : 
   have hC' : (f.appLE (Y.basicOpen r₂) (X.basicOpen s₂)
       ers₂).hom.IsStandardSmoothOfRelativeDimension n :=
     (f.appLE_congr ers₂' rfl hBs₂ (fun g => g.hom.IsStandardSmoothOfRelativeDimension n)).mp hC
-  haveI : Nonempty (X.basicOpen s₂) := ⟨⟨x, hxs₂⟩⟩
-  haveI : Nontrivial Γ(X, X.basicOpen s₂) := inferInstance
+  have : Nonempty (X.basicOpen s₂) := ⟨⟨x, hxs₂⟩⟩
+  have : Nontrivial Γ(X, X.basicOpen s₂) := inferInstance
   algebraize [(f.appLE (Y.basicOpen r₂) (X.basicOpen s₂) ers₂).hom]
   have h1 : Module.rank Γ(X, X.basicOpen s₂) Ω[Γ(X, X.basicOpen s₂)⁄Γ(Y, Y.basicOpen r₂)] = n :=
     Algebra.IsStandardSmoothOfRelativeDimension.rank_kaehlerDifferential n
@@ -141,22 +139,22 @@ theorem HasChart.snd {X : Scheme.{u}} {S : Scheme.{u}} {n : ℕ} (f : X ⟶ S)
     {w : ↑(pullback f f)} (h : HasChart n f ((pullback.fst f f).base w)) :
     HasChart n (pullback.snd f f) w := by
   obtain ⟨U, V, hw, e, h⟩ := h
-  haveI : IsAffine U.1 := U.2
-  haveI : IsAffine V.1 := V.2
+  have : IsAffine U.1 := U.2
+  have : IsAffine V.1 := V.2
 
   have hloc : (Locally (IsStandardSmoothOfRelativeDimension n)) (f.resLE U.1 V.1 e).appTop.hom := by
     rw [Scheme.Hom.appTop, Scheme.Hom.resLE_app_top]
     refine ((locally_respectsIso isStandardSmoothOfRelativeDimension_respectsIso).cancel_left_isIso _ _).mpr ?_
     refine ((locally_respectsIso isStandardSmoothOfRelativeDimension_respectsIso).cancel_right_isIso _ _).mpr ?_
     exact locally_of isStandardSmoothOfRelativeDimension_respectsIso _ h
-  haveI hres : SmoothOfRelativeDimension n (f.resLE U.1 V.1 e) :=
+  have hres : SmoothOfRelativeDimension n (f.resLE U.1 V.1 e) :=
     (HasRingHomProperty.iff_of_isAffine (P := @SmoothOfRelativeDimension n)).mpr hloc
   have hcomp : SmoothOfRelativeDimension (n + 0) (f.resLE U.1 V.1 e ≫ U.1.ι) := inferInstance
   have hVf : SmoothOfRelativeDimension n (V.1.ι ≫ f) := by
     rw [← Scheme.Hom.resLE_comp_ι]
     exact hcomp
 
-  haveI : MorphismProperty.IsStableUnderBaseChange (@SmoothOfRelativeDimension n) :=
+  have : MorphismProperty.IsStableUnderBaseChange (@SmoothOfRelativeDimension n) :=
     smoothOfRelativeDimension_isStableUnderBaseChange n
   have hg₂ : SmoothOfRelativeDimension n (pullback.snd (V.1.ι ≫ f) f) :=
     MorphismProperty.pullback_snd (P := @SmoothOfRelativeDimension n) _ _ hVf
@@ -179,7 +177,7 @@ theorem HasChart.snd {X : Scheme.{u}} {S : Scheme.{u}} {n : ℕ} (f : X ⟶ S)
     exact hw₁
   have h2 : HasChart n (j ≫ pullback.snd f f) w₂ := by
     rw [hj]
-    haveI := hg₂
+    have := hg₂
     exact HasChart.of_smoothOfRelativeDimension n _ w₂
   rw [← hjw]
   exact h2.of_comp_isOpenImmersion j (pullback.snd f f)
@@ -197,7 +195,7 @@ def pb (f : X ⟶ Spec (CommRingCat.of R)) : SchemeHomOver (tt f) f := ⟨pullba
 theorem inv_natural {T T' : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (t' : T' ⟶ Spec (CommRingCat.of R))
     (ψ : T' ⟶ T) (hψ : ψ ≫ t = t') (x : SchemeHomOver t f) :
     schemeHomOverComp ψ hψ (G.inv t x) = G.inv t' (schemeHomOverComp ψ hψ x) := by
-  letI := G.pointGroup t'
+  let := G.pointGroup t'
   have h1 : G.mul t' (schemeHomOverComp ψ hψ (G.inv t x)) (schemeHomOverComp ψ hψ x) = G.one t' := by
     rw [← G.mul_natural t t' ψ hψ, G.inv_mul_cancel, G.one_natural]
   have h2 : (schemeHomOverComp ψ hψ (G.inv t x) : SchemeHomOver t' f) * schemeHomOverComp ψ hψ x = 1 := h1

@@ -16,7 +16,7 @@ variable {F K : Type*} [Field F] [Field K] [Algebra F K] (W : WeierstrassCurve F
 theorem galRing_polynomial_map (σ : K ≃ₐ[F] K) :
     (W⁄K).polynomial.map (mapRingHom (σ : K →+* K)) = (W⁄K).polynomial := by
   have h := (baseChange_polynomial (W := W) (f := (σ : K →ₐ[F] K))).symm
-  convert h using 2 <;> rfl
+  convert h using 2; rfl
 
 private noncomputable def galRingHom (σ : K ≃ₐ[F] K) :
     (W⁄K).CoordinateRing →+* (W⁄K).CoordinateRing :=

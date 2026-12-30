@@ -1,16 +1,6 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.MappingProperty
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Schemes.SmoothProperCurve
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.CurveModel
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.IsCurveOver
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothCurves.FunctionFieldIsCurve
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothCurves.FunctionFieldFinitelyGenerated
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothCurves.PlaceOfClosedPoint
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothCurves.PointDeterminedByStalk
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothCurves.ClosedPointOfPlace
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothCurves.AffineOpenContainingFiniteSet
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.AdelicIndex
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RiemannRoch.CanonicalDivisorGenus
 section
 namespace FermatProofs.S_AlgebraicGeometry_SmoothProperCurve_exists_curveModel_iso_pullback_of_isAlgClosed
@@ -33,14 +23,14 @@ theorem solution
 
   let Cs : Scheme.{u} := pullback c s
   let cs : Cs ⟶ Spec (CommRingCat.of k) := pullback.snd c s
-  haveI : IsIntegral Cs := SmoothProperCurve.isIntegral_pullback_Spec_field R c s
-  haveI : IsProper cs := inferInstance
-  haveI : SmoothOfRelativeDimension 1 cs := inferInstance
+  have : IsIntegral Cs := SmoothProperCurve.isIntegral_pullback_Spec_field R c s
+  have : IsProper cs := inferInstance
+  have : SmoothOfRelativeDimension 1 cs := inferInstance
 
-  letI alg : Algebra k Cs.functionField := (baseToFunctionField cs).toAlgebra
-  haveI hco : IsCurveOver k Cs.functionField :=
+  let alg : Algebra k Cs.functionField := (baseToFunctionField cs).toAlgebra
+  have hco : IsCurveOver k Cs.functionField :=
     isCurveOver_of_isIntegral_of_smoothOfRelativeDimension_one cs (RingEquiv.refl _) (fun _ => rfl)
-  haveI hft : Algebra.EssFiniteType k Cs.functionField := essFiniteType_functionField cs
+  have hft : Algebra.EssFiniteType k Cs.functionField := essFiniteType_functionField cs
 
   have hplace : ∀ x : closedPoints Cs, ∃ v : Place k Cs.functionField,
       (algebraMap (Cs.presheaf.stalk x.1) Cs.functionField).range = v.toValuationSubring.toSubring :=

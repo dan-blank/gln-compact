@@ -1,10 +1,5 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawKernel
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.EndomorphismExtension
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.TorsionSubschemes.JacobianTorsionPointCardinality
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.AlgebraicGroupStructure.JacobianProperFiniteIndexAbelianSubvariety
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_finite_setOf_schemeHomOverComp_eq_one_of_isProper_of_forall_isTorsionPoint
 attribute [-instance] GoodReductionJacobian.RelativeGroupLaw.isIso_endKerStr_schemeHomOverId AlgebraicGeometry.Scheme.PresheafOfModules.symmetricCategory SheafOfModules.instFaithfulRingSheafPModToPMod SheafOfModules.symmetricCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalClosed SheafOfModules.instFullRingSheafPModToPMod SheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.Modules.symmetricCategory SheafOfModules.monoidalClosed SheafOfModules.instIsLocalizationPModRingSheafSheafifyFunctorPresheafW SheafOfModules.sheafifyFunctor_monoidal AlgebraicGeometry.Scheme.Modules.monoidalClosed AlgebraicGeometry.instMonoidalPresheafOfModulesModulesSheafify AlgebraicGeometry.Scheme.Modules.monoidalCategory PresheafOfModules.instMonoidalClosed PresheafOfModules.InternalHom.instModuleCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies PresheafOfModules.InternalHom.instModuleCarrierObjOppositeRingCatCompCommRingCatForget₂RingHomCarrierCarrierAbPresheaf PresheafOfModules.InternalHom.instSMulCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies AlgebraicGeometry.Scheme.Hom.opensMapFinal AlgebraicGeometry.RelPicard.RigidifiedLineBundle.setoid AlgebraicGeometry.RelPicard.RigidifiedLineBundle.instInhabited AlgebraicGeometry.OModulePresheaf.isScalarTower AlgebraicGeometry.Scheme.OrderedAffineCover.instLinearOrder AlgebraicGeometry.OModulePresheaf.module AlgebraicGeometry.Scheme.OrderedAffineCover.instFintype AlgebraicGeometry.Scheme.OrderedAffineCover.instFintypeIdx AlgebraicGeometry.OModulePresheaf.addCommGroup AlgebraicGeometry.Scheme.OrderedAffineCover.instDecidableEqIdx AlgebraicGeometry.OModulePresheaf.moduleSections TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup
@@ -63,8 +58,8 @@ theorem hom_one (LG : RelativeGroupLaw R gG) (LH : RelativeGroupLaw R gH)
           (NeronModelInfra.schemeHomOverComp y u))
     {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) :
     NeronModelInfra.schemeHomOverComp (LG.one t) u = LH.one t := by
-  letI := LG.pointGroup t
-  letI := LH.pointGroup t
+  let := LG.pointGroup t
+  let := LH.pointGroup t
   exact (pointHom LG LH u hu t).map_one
 
 theorem hom_inv (LG : RelativeGroupLaw R gG) (LH : RelativeGroupLaw R gH)
@@ -76,8 +71,8 @@ theorem hom_inv (LG : RelativeGroupLaw R gG) (LH : RelativeGroupLaw R gH)
     {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (x : SchemeHomOver t gG) :
     NeronModelInfra.schemeHomOverComp (LG.inv t x) u =
       LH.inv t (NeronModelInfra.schemeHomOverComp x u) := by
-  letI := LG.pointGroup t
-  letI := LH.pointGroup t
+  let := LG.pointGroup t
+  let := LH.pointGroup t
   exact (pointHom LG LH u hu t).map_inv x
 
 theorem hom_nsmul (LG : RelativeGroupLaw R gG) (LH : RelativeGroupLaw R gH)
@@ -204,7 +199,7 @@ include hu in
 theorem inv_mem_ker {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R))
     (y : SchemeHomOver t (kerStr LH u)) :
     NeronModelInfra.schemeHomOverComp (LG.inv t (toG LH u y)) u = LH.one t := by
-  letI := LH.pointGroup t
+  let := LH.pointGroup t
   rw [hom_inv LG LH u hu, kernelInclusion_comp_eq_one]
   exact inv_one
 
@@ -318,7 +313,7 @@ theorem solution
   let gN : N ⟶ Spec (CommRingCat.of k) := kerStr LH u
   let LN : RelativeGroupLaw k gN := kerLaw LG LH u hu
 
-  haveI : IsProper gN := by
+  have : IsProper gN := by
     have h : kerι LH u ≫ gG = gN := kerι_comp LH u
     rw [← h]
     infer_instance
@@ -326,9 +321,9 @@ theorem solution
   obtain ⟨A, fA, LA, d, ι, hAc, hAb, hsm, hι, hhom, S, hS, hcos⟩ :=
     GoodReductionJacobian.RelativeGroupLaw.exists_abelianSchemePropertyBundle_isClosedImmersion_finiteIndex_of_isProper
       k LN
-  haveI := hsm
-  haveI := hι
-  haveI : IsProper fA := hAb.proper
+  have := hsm
+  have := hι
+  have : IsProper fA := hAb.proper
 
   let j : SchemeHomOver pt fA → SchemeHomOver pt gG :=
     fun a => toG LH u (NeronModelInfra.schemeHomOverComp a ι)
@@ -339,7 +334,7 @@ theorem solution
     simp only [j, hhom]
     exact toG_mul LG LH u hu pt _ _
   have hj_one : j (LA.one pt) = LG.one pt := by
-    letI := LG.pointGroup pt
+    let := LG.pointGroup pt
     have h : j (LA.one pt) * j (LA.one pt) = j (LA.one pt) := by
       rw [show j (LA.one pt) * j (LA.one pt) = LG.mul pt (j (LA.one pt)) (j (LA.one pt)) from rfl,
         ← hj_mul, LA.one_mul]
@@ -359,7 +354,7 @@ theorem solution
   rcases Nat.eq_zero_or_pos d with hd | hd
   ·
     subst hd
-    haveI : Finite A := finite_carrier_of_smoothOfRelativeDimension_zero fA
+    have : Finite A := finite_carrier_of_smoothOfRelativeDimension_zero fA
     have hAfin : (Set.univ : Set (SchemeHomOver pt fA)).Finite := by
       have : Finite (SchemeHomOver pt fA) :=
         Finite.of_injective _ (pointEquivClosedPoint fA).injective
@@ -384,9 +379,9 @@ theorem solution
     have hlt : 1 < Nat.card {x : SchemeHomOver pt fA // LA.IsTorsionPoint pt n x} := by
       rw [hcard]
       exact Nat.one_lt_pow (by omega) (by omega)
-    haveI : Finite {x : SchemeHomOver pt fA // LA.IsTorsionPoint pt n x} :=
+    have : Finite {x : SchemeHomOver pt fA // LA.IsTorsionPoint pt n x} :=
       Nat.finite_of_card_ne_zero (by omega)
-    haveI : Nontrivial {x : SchemeHomOver pt fA // LA.IsTorsionPoint pt n x} :=
+    have : Nontrivial {x : SchemeHomOver pt fA // LA.IsTorsionPoint pt n x} :=
       (Finite.one_lt_card_iff_nontrivial).mp hlt
     obtain ⟨⟨a, ha⟩, hne⟩ :=
       exists_ne (⟨LA.one pt, LA.isTorsionPoint_unit pt n⟩ :

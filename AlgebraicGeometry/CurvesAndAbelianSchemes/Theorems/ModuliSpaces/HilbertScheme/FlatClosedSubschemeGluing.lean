@@ -1,7 +1,5 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_IdealSheafData_exists_forall_comap_iota_eq_of_iSup_eq_top
 
@@ -121,8 +119,8 @@ theorem T_basicOpen (W : Y.affineOpens) (h : W.1 ≤ V) (f : Γ(Y, W.1)) :
   have hle : pre (Y.affineBasicOpen f) ((Y.basicOpen_le f).trans h) ≤ pre W h :=
     Scheme.Hom.preimage_mono V.ι (Y.basicOpen_le f)
   set r' := (V : Scheme.{u}).presheaf.map (homOfLE hle).op with hr'
-  haveI : IsIso φ := isIso_app W h
-  haveI : IsIso ψ := isIso_app (Y.affineBasicOpen f) ((Y.basicOpen_le f).trans h)
+  have : IsIso φ := isIso_app W h
+  have : IsIso ψ := isIso_app (Y.affineBasicOpen f) ((Y.basicOpen_le f).trans h)
 
   have sq : ∀ x, ψ (r x) = r' (φ x) := fun x => app_pmap _ x
 
@@ -652,7 +650,7 @@ theorem restrict_model (V W : H.affineOpens) (hWV : W.1 ≤ V.1)
       (hfp' : LocallyOfFinitePresentation (ι' ≫ pullback.snd f (W.2.fromSpec ≫ πH))),
       pt Γ(H, W.1) (W.2.fromSpec ≫ πH) Z' ι' hcl' hfl' hfp' = ⟨W.2.fromSpec, rfl⟩ ∧
       (ι ≫ (eV f πH V).hom).ker.comap ((pullback f πH).homOfLE (preimage_mono f πH hWV)) = (ι' ≫ (eV f πH W).hom).ker := by
-  haveI := hcl
+  have := hcl
   let n := nVW f πH V W hWV
   let Z' := pullback n ι
   let ι' : Z' ⟶ pullback f (W.2.fromSpec ≫ πH) := pullback.fst n ι
@@ -840,12 +838,12 @@ theorem solution
     hsurj Γ(H, V.1) (V.2.fromSpec ≫ πH) ⟨V.2.fromSpec, rfl⟩
   refine ⟨Z, ι, hcl, hfl, hfp, fun V => ι V ≫ (eV f πH V).hom, hpt, fun V => ?_, fun V => ?_, fun V => ?_, fun V => ?_,
     fun V V' => ker_comap_inf_eq S f πH pt hnat hinj Z ι hcl hfl hfp hpt V V'⟩
-  · haveI := hcl V; infer_instance
+  · have := hcl V; infer_instance
   · rw [Category.assoc, eV_hom_ι]
   · rw [Category.assoc, eV_hom_morphismRestrict, ← Category.assoc]
-    haveI := hfl V; infer_instance
+    have := hfl V; infer_instance
   · rw [Category.assoc, eV_hom_morphismRestrict, ← Category.assoc]
-    haveI := hfp V; infer_instance
+    have := hfp V; infer_instance
 end S_AlgebraicGeometry_exists_forall_affineOpens_closedSubscheme_ker_comap_eq_of_forall_spec_point
 end FermatProofs
 end
@@ -930,7 +928,7 @@ theorem of_forall_affineOpens {P : MorphismProperty Scheme.{u}} [IsZariskiLocalA
 
   have hker : ∀ J : (↑(p ⁻¹ᵁ V.1) : Scheme.{u}).IdealSheafData, J = (jV V).ker → P (J.subschemeι ≫ p ∣_ V.1) := by
     rintro J rfl
-    haveI := hjcl V
+    have := hjcl V
     have e : (jV V).toImage ≫ (jV V).ker.subschemeι = jV V := (jV V).toImage_imageι
     have : P ((jV V).toImage ≫ (jV V).ker.subschemeι ≫ p ∣_ V.1) := by
       rw [← Category.assoc, e]; exact hj V
@@ -1242,7 +1240,7 @@ theorem transport_model {S' S'' : Type u} [CommRing S'] [CommRing S''] (ψ : S' 
       (pt S'' s'' Z'' ι'' hcl'' hfl'' hfp'').1 = Spec.map (CommRingCat.ofHom ψ) ≫ (pt S' s Z ι hcl hfl hfp).1 ∧
       ι.ker.comap (pullback.map f s'' f s (𝟙 X) (Spec.map (CommRingCat.ofHom ψ)) (𝟙 _)
         (by rw [Category.comp_id, Category.id_comp]) (by rw [Category.comp_id, hs])) = ι''.ker := by
-  haveI := hcl
+  have := hcl
   let n := pullback.map f s'' f s (𝟙 X) (Spec.map (CommRingCat.ofHom ψ)) (𝟙 _)
     (by rw [Category.comp_id, Category.id_comp]) (by rw [Category.comp_id, hs])
   let Z'' := pullback n ι
@@ -1327,26 +1325,26 @@ theorem solution
           (by rw [Category.comp_id, Category.id_comp]) (by rw [Category.comp_id, (pt S' s Z ιZ hι hfl hfp).2])) = ιZ.ker := by
   classical
   intro S' _ s Z ιZ hι hfl hfp
-  haveI := hι
+  have := hι
 
   set x := pt S' s Z ιZ hι hfl hfp with hx
 
   have hIV : ∀ V : H.affineOpens, I₀.comap (mV f πH V) = (ιV V).ker := by
     intro V
-    haveI := hclV V
+    have := hclV V
     have hj : jV V = ιV V ≫ (eV f πH V).hom := by
       rw [← cancel_mono ((pullback.snd f πH ⁻¹ᵁ V.1).ι), Category.assoc, eV_hom_ι]; exact hjV V
     rw [← eV_hom_ι, Scheme.IdealSheafData.comap_comp, hI₀, hj, ker_comp_iso_comap]
 
   let κ := Σ V : H.affineOpens, {g : S' // (PrimeSpectrum.basicOpen g : Set (PrimeSpectrum S')) ⊆ x.1.base ⁻¹' (V.1 : Set H)}
   let Sg : κ → Type u := fun k => Localization.Away k.2.1
-  letI : ∀ k, CommRing (Sg k) := fun k => inferInstance
+  let : ∀ k, CommRing (Sg k) := fun k => inferInstance
   let ψ : ∀ k : κ, S' →+* Sg k := fun k => algebraMap S' (Localization.Away k.2.1)
   let sg : ∀ k : κ, Spec (CommRingCat.of (Sg k)) ⟶ Spec (CommRingCat.of S) := fun k => Spec.map (CommRingCat.ofHom (ψ k)) ≫ s
   let nk : ∀ k : κ, pullback f (sg k) ⟶ pullback f s := fun k =>
     pullback.map f (sg k) f s (𝟙 X) (Spec.map (CommRingCat.ofHom (ψ k))) (𝟙 _)
       (by rw [Category.comp_id, Category.id_comp]) (by rw [Category.comp_id])
-  haveI : ∀ k, IsOpenImmersion (nk k) := fun k => isOpenImmersion_bcMap _ _ _ _ _ _
+  have : ∀ k, IsOpenImmersion (nk k) := fun k => isOpenImmersion_bcMap _ _ _ _ _ _
   have hrange : ∀ k : κ, Set.range (Spec.map (CommRingCat.ofHom (ψ k))) = (PrimeSpectrum.basicOpen k.2.1 : Set (PrimeSpectrum S')) :=
     fun k => PrimeSpectrum.localization_away_comap_range (Localization.Away k.2.1) k.2.1
   refine idealSheafData_ext_of_openImmersions (fun k => pullback f (sg k)) nk (fun y => ?_) _ _ fun k => ?_
@@ -1565,11 +1563,11 @@ theorem solution
   obtain ⟨hflat, hlfp⟩ := AlgebraicGeometry.IdealSheafData.flat_and_locallyOfFinitePresentation_subschemeInclusion_comp_of_forall_affineOpens_comap_eq_ker S f πH pt hnat hsurj hinj ZV ιV hclV hflV hfpV jV htaut hjcl hjV hjfl hjfp hcompat I₀ hI₀
   refine ⟨I₀.subscheme, I₀.subschemeι, inferInstance, hflat, hlfp, ?_⟩
   intro S' _ s Z ιZ hι hfl hfp
-  haveI := hι
+  have := hι
   have hK : I₀.comap (pullback.map f s f πH (𝟙 X) (pt S' s Z ιZ hι hfl hfp).1 (𝟙 _) (by rw [Category.comp_id, Category.id_comp]) (by rw [Category.comp_id, (pt S' s Z ιZ hι hfl hfp).2])) = ιZ.ker := AlgebraicGeometry.IdealSheafData.comap_pullbackMap_eq_ker_of_forall_affineOpens_comap_eq_ker_of_forall_spec_point S f πH pt hnat hsurj hinj ZV ιV hclV hflV hfpV jV htaut hjcl hjV hjfl hjfp hcompat I₀ hI₀ S' s Z ιZ hι hfl hfp
   have hker : (I₀.comap (pullback.map f s f πH (𝟙 X) (pt S' s Z ιZ hι hfl hfp).1 (𝟙 _) (by rw [Category.comp_id, Category.id_comp]) (by rw [Category.comp_id, (pt S' s Z ιZ hι hfl hfp).2]))).subschemeι.ker = ιZ.ker := by
     rw [Scheme.IdealSheafData.ker_subschemeι, hK]
-  haveI : IsIso (IsClosedImmersion.lift _ ιZ hker.le) := IsClosedImmersion.isIso_lift _ _ hker
+  have : IsIso (IsClosedImmersion.lift _ ιZ hker.le) := IsClosedImmersion.isIso_lift _ _ hker
   let i : Z ≅ pullback (pullback.map f s f πH (𝟙 X) (pt S' s Z ιZ hι hfl hfp).1 (𝟙 _) (by rw [Category.comp_id, Category.id_comp]) (by rw [Category.comp_id, (pt S' s Z ιZ hι hfl hfp).2])) I₀.subschemeι :=
     asIso (IsClosedImmersion.lift _ ιZ hker.le) ≪≫ I₀.comapIso _
   have hi₁ : i.hom ≫ pullback.fst _ _ = ιZ := by

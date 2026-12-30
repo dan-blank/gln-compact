@@ -1,4 +1,3 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisedAbelianScheme
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
@@ -106,7 +105,7 @@ theorem solution
     apply Limits.pullback.hom_ext
     · rw [Category.assoc, Limits.pullback.lift_fst, ← Category.assoc, Limits.pullback.lift_fst, hc.lift_fst, Category.id_comp]
     · rw [Category.assoc, Limits.pullback.lift_snd, Limits.pullback.lift_snd, Category.id_comp]
-  haveI : IsIso θ := ⟨θ', hθθ', hθ'θ⟩
+  have : IsIso θ := ⟨θ', hθθ', hθ'θ⟩
   have hθfst : fst₂ ≫ c = θ ≫ fst₁ := (Limits.pullback.lift_fst _ _ _).symm
   have hθsnd : θ ≫ snd₁ = snd₂ := Limits.pullback.lift_snd _ _ _
 
@@ -137,10 +136,10 @@ theorem solution
     rw [Scheme.Modules.Hom.app_smul, restrictTopEquiv_smul]
 
   unfold Scheme.Modules.geomFibreH0Finrank
-  letI alg₁ : Algebra K Γ(Limits.pullback f t₁, ⊤) := ((Scheme.ΓSpecIso (.of K)).inv ≫ snd₁.appLE ⊤ ⊤ le_top).hom.toAlgebra
-  letI alg₂ : Algebra K Γ(Limits.pullback f' t₂, ⊤) := ((Scheme.ΓSpecIso (.of K)).inv ≫ snd₂.appLE ⊤ ⊤ le_top).hom.toAlgebra
-  letI mod₁ : Module K Γ(N₁, ⊤) := Module.compHom _ (algebraMap K Γ(Limits.pullback f t₁, ⊤))
-  letI mod₂ : Module K Γ(N₂, ⊤) := Module.compHom _ (algebraMap K Γ(Limits.pullback f' t₂, ⊤))
+  let alg₁ : Algebra K Γ(Limits.pullback f t₁, ⊤) := ((Scheme.ΓSpecIso (.of K)).inv ≫ snd₁.appLE ⊤ ⊤ le_top).hom.toAlgebra
+  let alg₂ : Algebra K Γ(Limits.pullback f' t₂, ⊤) := ((Scheme.ΓSpecIso (.of K)).inv ≫ snd₂.appLE ⊤ ⊤ le_top).hom.toAlgebra
+  let mod₁ : Module K Γ(N₁, ⊤) := Module.compHom _ (algebraMap K Γ(Limits.pullback f t₁, ⊤))
+  let mod₂ : Module K Γ(N₂, ⊤) := Module.compHom _ (algebraMap K Γ(Limits.pullback f' t₂, ⊤))
   have halg : ∀ a : K, (θ.appLE ⊤ ⊤ (by simp)) (algebraMap K Γ(Limits.pullback f t₁, ⊤) a) = algebraMap K Γ(Limits.pullback f' t₂, ⊤) a := by
     intro a
     change ((Scheme.ΓSpecIso (.of K)).inv ≫ snd₁.appLE ⊤ ⊤ le_top ≫ θ.appLE ⊤ ⊤ (by simp)) a =

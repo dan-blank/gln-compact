@@ -1,7 +1,4 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionsTensor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.InternalHomSections
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.IsoOfFrames
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsFrameOn_existsUnique_ihomEval_eq
@@ -256,7 +253,7 @@ theorem main (S : ∀ W : X.Opens, Set (Γ(P, W) × Γ(Q, W)))
     intro V rs h
     rw [ihomGlobalSectionsEquiv_app_apply, hΘW V rs h]
     exact ihomEval_theta _ _ _
-  haveI : IsIso μ := isIso_of_isFrameOn_of_iSup_eq_top μ W (top_le_iff.mp hcovW)
+  have : IsIso μ := isIso_of_isFrameOn_of_iSup_eq_top μ W (top_le_iff.mp hcovW)
     (fun x => (pq x).1) (fun x => (pq x).2)
     (fun x => (hframe _ _ (hpq x)).1) (fun x => (hframe _ _ (hpq x)).2) (fun x => hμ _ _ (hpq x))
   exact ⟨asIso μ, hμ⟩

@@ -1,8 +1,5 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Basic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Projective.SegreEmbedding
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.BaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_exists_isImmersion_proj_comp_of_isImmersion_proj_of_finite_free
 
 set_option autoImplicit false
@@ -63,12 +60,12 @@ theorem exists_isClosedImmersion_proj_of_finite (S : Type u) [CommRing S] (S' : 
     congr 2
     ext r
     exact hφC r
-  haveI : IsClosedImmersion (Spec.map (CommRingCat.ofHom φ)) := IsClosedImmersion.spec_of_surjective _ hφsurj
-  haveI : Mono j := mono_comp _ _
-  haveI : IsFinite (j ≫ ProjSpace.π S d) := by
+  have : IsClosedImmersion (Spec.map (CommRingCat.ofHom φ)) := IsClosedImmersion.spec_of_surjective _ hφsurj
+  have : Mono j := mono_comp _ _
+  have : IsFinite (j ≫ ProjSpace.π S d) := by
     rw [hjπ, IsFinite.SpecMap_iff, CommRingCat.hom_ofHom]
     exact RingHom.finite_algebraMap.mpr inferInstance
-  haveI : IsFinite j := IsFinite.of_comp j (ProjSpace.π S d)
+  have : IsFinite j := IsFinite.of_comp j (ProjSpace.π S d)
   refine ⟨d, j, ?_, hjπ⟩
   exact (IsClosedImmersion.iff_isProper_and_mono j).mpr ⟨inferInstance, inferInstance⟩
 
@@ -83,14 +80,14 @@ theorem solution
     ∃ (qpn : ℕ) (qpι : X ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (qpn + 1)) S)),
       IsImmersion qpι ∧ qpι ≫ ProjSpace.π S qpn = πX ≫ Spec.map (CommRingCat.ofHom (algebraMap S S')) := by
   obtain ⟨n, ι, hι, hιπ⟩ := hQP
-  haveI := hι
+  have := hι
   obtain ⟨d, j, hj, hjπ⟩ := exists_isClosedImmersion_proj_of_finite S S'
 
   obtain ⟨K, ιK, -, hιK, hιKπ⟩ :=
     AlgebraicGeometry.exists_isClosedImmersion_projSpace_pullback_of_isClosedImmersion
       (ProjSpace.π S n) (Spec.map (CommRingCat.ofHom (algebraMap S S'))) n (𝟙 _) inferInstance (Category.id_comp _)
       d j hj hjπ
-  haveI := hιK
+  have := hιK
 
   have hpb := AlgebraicGeometry.ProjSpace.isPullback_map S S' n
   let e := hpb.isoPullback

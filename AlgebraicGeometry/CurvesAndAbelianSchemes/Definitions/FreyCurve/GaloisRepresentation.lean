@@ -1,5 +1,3 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.FreyCurve.FreyData
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.FreyCurve.TorsionGaloisIrreducibility
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.EllipticCurve.FrobeniusTrace
 import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 

@@ -1,5 +1,3 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GlobalSections.FiniteOfProper
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Morphisms.GlobalSectionsFlatBaseChange
 section
@@ -28,7 +26,7 @@ theorem eq_zero_or_eq_one_of_isIdempotentElem_of_isLocalRing {S : Type*} [CommRi
 theorem isLocalRing_of_surjective_of_isNilpotent {S T : Type*} [CommRing S] [CommRing T]
     [IsLocalRing T] (θ : S →+* T) (hθ : Function.Surjective θ)
     (hker : ∀ x, θ x = 0 → IsNilpotent x) : IsLocalRing S := by
-  haveI : Nontrivial S := θ.domain_nontrivial
+  have : Nontrivial S := θ.domain_nontrivial
   have key : ∀ a : S, IsUnit (θ a) → IsUnit a := by
     intro a ha
     obtain ⟨c, hc⟩ := ha.exists_left_inv
@@ -47,7 +45,7 @@ theorem isLocalRing_of_isArtinianRing_of_forall_isIdempotentElem {R : Type*} [Co
     [IsArtinianRing R] [Nontrivial R] (hR : ∀ e : R, IsIdempotentElem e → e = 0 ∨ e = 1) :
     IsLocalRing R := by
   obtain ⟨p, hpmax⟩ := Ideal.exists_maximal R
-  haveI : p.IsPrime := hpmax.isPrime
+  have : p.IsPrime := hpmax.isPrime
   obtain ⟨r, hrp, hridem, hrq⟩ := IsArtinianRing.exists_not_mem_forall_mem_of_ne p
   have hr1 : r = 1 := by
     rcases hR r hridem with h | h
@@ -62,15 +60,15 @@ theorem isLocalRing_tensorProduct_of_isAlgClosed
     (k : Type u) [Field k] [IsAlgClosed k] (R : Type u) [CommRing R] [Algebra k R]
     [Module.Finite k R] [Nontrivial R] (hR : ∀ e : R, IsIdempotentElem e → e = 0 ∨ e = 1)
     (K : Type u) [Field K] [Algebra k K] : IsLocalRing (K ⊗[k] R) := by
-  haveI : IsArtinianRing R := IsArtinianRing.of_finite k R
-  haveI : IsLocalRing R := isLocalRing_of_isArtinianRing_of_forall_isIdempotentElem hR
+  have : IsArtinianRing R := IsArtinianRing.of_finite k R
+  have : IsLocalRing R := isLocalRing_of_isArtinianRing_of_forall_isIdempotentElem hR
   set m : Ideal R := IsLocalRing.maximalIdeal R with hm
   have hmnil : IsNilpotent m := by
     have h := IsArtinianRing.isNilpotent_jacobson_bot (R := R)
     rwa [IsLocalRing.jacobson_eq_maximalIdeal ⊥ bot_ne_top] at h
 
-  haveI : m.IsMaximal := IsLocalRing.maximalIdeal.isMaximal R
-  haveI : Module.Finite k (R ⧸ m) :=
+  have : m.IsMaximal := IsLocalRing.maximalIdeal.isMaximal R
+  have : Module.Finite k (R ⧸ m) :=
     Module.Finite.of_surjective (Ideal.Quotient.mkₐ k m).toLinearMap
       (Ideal.Quotient.mkₐ_surjective k m)
   have hbij : Function.Bijective (algebraMap k (R ⧸ m)) :=
@@ -82,8 +80,8 @@ theorem isLocalRing_tensorProduct_of_isAlgClosed
   let eT : K ⊗[k] (R ⧸ m) ≃ₐ[K] K :=
     (Algebra.TensorProduct.congr (AlgEquiv.refl : K ≃ₐ[K] K) eκ).trans
       (Algebra.TensorProduct.rid k K K)
-  haveI : Nontrivial (K ⊗[k] (R ⧸ m)) := eT.symm.injective.nontrivial
-  haveI : IsLocalRing (K ⊗[k] (R ⧸ m)) :=
+  have : Nontrivial (K ⊗[k] (R ⧸ m)) := eT.symm.injective.nontrivial
+  have : IsLocalRing (K ⊗[k] (R ⧸ m)) :=
     IsLocalRing.of_surjective' (eT.symm : K →+* K ⊗[k] (R ⧸ m)) eT.symm.surjective
 
   let g : R →ₗ[k] (R ⧸ m) := (Ideal.Quotient.mkₐ k m).toLinearMap
@@ -307,7 +305,7 @@ theorem solution
       have := he0 x hx
       rw [h1, map_one] at this
       exact one_ne_zero this
-  haveI := hpre
+  have := hpre
   exact ⟨inferInstance⟩
 end S_AlgebraicGeometry_Scheme_connectedSpace_of_forall_isIdempotentElem
 end FermatProofs
@@ -351,7 +349,7 @@ theorem eq_zero_or_eq_one_of_isIdempotentElem_of_isLocalRing {S : Type*} [CommRi
 theorem isLocalRing_of_surjective_of_isNilpotent {S T : Type*} [CommRing S] [CommRing T]
     [IsLocalRing T] (θ : S →+* T) (hθ : Function.Surjective θ)
     (hker : ∀ x, θ x = 0 → IsNilpotent x) : IsLocalRing S := by
-  haveI : Nontrivial S := θ.domain_nontrivial
+  have : Nontrivial S := θ.domain_nontrivial
   have key : ∀ a : S, IsUnit (θ a) → IsUnit a := by
     intro a ha
     obtain ⟨c, hc⟩ := ha.exists_left_inv
@@ -370,7 +368,7 @@ theorem isLocalRing_of_isArtinianRing_of_forall_isIdempotentElem {R : Type*} [Co
     [IsArtinianRing R] [Nontrivial R] (hR : ∀ e : R, IsIdempotentElem e → e = 0 ∨ e = 1) :
     IsLocalRing R := by
   obtain ⟨p, hpmax⟩ := Ideal.exists_maximal R
-  haveI : p.IsPrime := hpmax.isPrime
+  have : p.IsPrime := hpmax.isPrime
   obtain ⟨r, hrp, hridem, hrq⟩ := IsArtinianRing.exists_not_mem_forall_mem_of_ne p
   have hr1 : r = 1 := by
     rcases hR r hridem with h | h
@@ -385,15 +383,15 @@ theorem isLocalRing_tensorProduct_of_isAlgClosed
     (k : Type u) [Field k] [IsAlgClosed k] (R : Type u) [CommRing R] [Algebra k R]
     [Module.Finite k R] [Nontrivial R] (hR : ∀ e : R, IsIdempotentElem e → e = 0 ∨ e = 1)
     (K : Type u) [Field K] [Algebra k K] : IsLocalRing (K ⊗[k] R) := by
-  haveI : IsArtinianRing R := IsArtinianRing.of_finite k R
-  haveI : IsLocalRing R := isLocalRing_of_isArtinianRing_of_forall_isIdempotentElem hR
+  have : IsArtinianRing R := IsArtinianRing.of_finite k R
+  have : IsLocalRing R := isLocalRing_of_isArtinianRing_of_forall_isIdempotentElem hR
   set m : Ideal R := IsLocalRing.maximalIdeal R with hm
   have hmnil : IsNilpotent m := by
     have h := IsArtinianRing.isNilpotent_jacobson_bot (R := R)
     rwa [IsLocalRing.jacobson_eq_maximalIdeal ⊥ bot_ne_top] at h
 
-  haveI : m.IsMaximal := IsLocalRing.maximalIdeal.isMaximal R
-  haveI : Module.Finite k (R ⧸ m) :=
+  have : m.IsMaximal := IsLocalRing.maximalIdeal.isMaximal R
+  have : Module.Finite k (R ⧸ m) :=
     Module.Finite.of_surjective (Ideal.Quotient.mkₐ k m).toLinearMap
       (Ideal.Quotient.mkₐ_surjective k m)
   have hbij : Function.Bijective (algebraMap k (R ⧸ m)) :=
@@ -405,8 +403,8 @@ theorem isLocalRing_tensorProduct_of_isAlgClosed
   let eT : K ⊗[k] (R ⧸ m) ≃ₐ[K] K :=
     (Algebra.TensorProduct.congr (AlgEquiv.refl : K ≃ₐ[K] K) eκ).trans
       (Algebra.TensorProduct.rid k K K)
-  haveI : Nontrivial (K ⊗[k] (R ⧸ m)) := eT.symm.injective.nontrivial
-  haveI : IsLocalRing (K ⊗[k] (R ⧸ m)) :=
+  have : Nontrivial (K ⊗[k] (R ⧸ m)) := eT.symm.injective.nontrivial
+  have : IsLocalRing (K ⊗[k] (R ⧸ m)) :=
     IsLocalRing.of_surjective' (eT.symm : K →+* K ⊗[k] (R ⧸ m)) eT.symm.surjective
 
   let g : R →ₗ[k] (R ⧸ m) := (Ideal.Quotient.mkₐ k m).toLinearMap
@@ -463,7 +461,7 @@ theorem solution
     [Module.Finite k R] [Nontrivial R] (hR : ∀ e : R, IsIdempotentElem e → e = 0 ∨ e = 1)
     (K : Type u) [Field K] [Algebra k K] :
     Nontrivial (K ⊗[k] R) ∧ ∀ e : K ⊗[k] R, IsIdempotentElem e → e = 0 ∨ e = 1 := by
-  haveI := ConnectedTrivialIdempotents.isLocalRing_tensorProduct_of_isAlgClosed k R hR K
+  have := ConnectedTrivialIdempotents.isLocalRing_tensorProduct_of_isAlgClosed k R hR K
   exact ⟨inferInstance, fun e he =>
     ConnectedTrivialIdempotents.eq_zero_or_eq_one_of_isIdempotentElem_of_isLocalRing e he⟩
 end S_Algebra_TensorProduct_nontrivial_and_forall_isIdempotentElem_of_isAlgClosed
@@ -533,11 +531,11 @@ theorem solution
     (k : Type u) [Field k] [IsAlgClosed k] {Y : Scheme.{u}} (g : Y ⟶ Spec (CommRingCat.of k))
     [IsProper g] [ConnectedSpace Y] :
     GeometricallyConnected g := by
-  haveI : CompactSpace Y := QuasiCompact.compactSpace_of_compactSpace g
-  haveI : QuasiSeparatedSpace Y := quasiSeparatedSpace_of_quasiSeparated g
+  have : CompactSpace Y := QuasiCompact.compactSpace_of_compactSpace g
+  have : QuasiSeparatedSpace Y := quasiSeparatedSpace_of_quasiSeparated g
 
   let φ : CommRingCat.of k ⟶ Γ(Y, ⊤) := (Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ g.appTop
-  letI alg : Algebra k Γ(Y, ⊤) := φ.hom.toAlgebra
+  let alg : Algebra k Γ(Y, ⊤) := φ.hom.toAlgebra
   have hsurj : Function.Surjective (Scheme.ΓSpecIso (CommRingCat.of k)).inv.hom := by
     intro y
     refine ⟨(Scheme.ΓSpecIso (CommRingCat.of k)).hom y, ?_⟩
@@ -548,8 +546,8 @@ theorem solution
       AlgebraicGeometry.finite_appTop_of_isProper_of_isNoetherianRing g
     have h2 : (Scheme.ΓSpecIso (CommRingCat.of k)).inv.hom.Finite := RingHom.Finite.of_surjective _ hsurj
     exact h1.comp h2
-  haveI : Module.Finite k Γ(Y, ⊤) := hfin
-  haveI : Nontrivial Γ(Y, ⊤) := ProperGeometricallyConnected.nontrivial_Γ_of_nonempty Y
+  have : Module.Finite k Γ(Y, ⊤) := hfin
+  have : Nontrivial Γ(Y, ⊤) := ProperGeometricallyConnected.nontrivial_Γ_of_nonempty Y
   have hidemY : ∀ e : Γ(Y, ⊤), IsIdempotentElem e → e = 0 ∨ e = 1 :=
     fun e he => AlgebraicGeometry.Scheme.eq_zero_or_eq_one_of_isIdempotentElem_of_preconnectedSpace Y e he
   refine ⟨geometrically_iff_of_commRing_of_isClosedUnderIsomorphisms.mpr fun K _ _ => ?_⟩
@@ -563,9 +561,9 @@ theorem solution
     eIso.commRingCatIsoToRingEquiv
   obtain ⟨hnt, hidem⟩ :=
     Algebra.TensorProduct.nontrivial_and_forall_isIdempotentElem_of_isAlgClosed k Γ(Y, ⊤) hidemY K
-  haveI : Nontrivial Γ(pullback g (Spec.map (CommRingCat.ofHom (algebraMap k K))), ⊤) :=
+  have : Nontrivial Γ(pullback g (Spec.map (CommRingCat.ofHom (algebraMap k K))), ⊤) :=
     eR.injective.nontrivial
-  haveI : Nonempty ↥(pullback g (Spec.map (CommRingCat.ofHom (algebraMap k K)))) :=
+  have : Nonempty ↥(pullback g (Spec.map (CommRingCat.ofHom (algebraMap k K)))) :=
     ProperGeometricallyConnected.nonempty_of_nontrivial_Γ _
   exact AlgebraicGeometry.Scheme.connectedSpace_of_forall_isIdempotentElem _
     (ProperGeometricallyConnected.isIdempotentElem_of_ringEquiv eR hidem)

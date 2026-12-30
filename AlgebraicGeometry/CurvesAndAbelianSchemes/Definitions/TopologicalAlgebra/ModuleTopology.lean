@@ -69,9 +69,9 @@ section algebra
 def AlgEquiv.extendScalars {A C D : Type*} (B : Type*) [CommSemiring A] [CommSemiring C]
     [CommSemiring D] [Algebra A C] [Algebra A D] [CommSemiring B] [Algebra A B] [Algebra B C]
     [IsScalarTower A B C] (f : C ≃ₐ[A] D) :
-    letI := (f.toAlgHom.restrictDomain B).toRingHom.toAlgebra
+    letI := (f.toAlgHom.domRestrict B).toRingHom.toAlgebra
     C ≃ₐ[B] D where
-  __ := (f.toAlgHom.restrictDomain B).toRingHom.toAlgebra
+  __ := (f.toAlgHom.domRestrict B).toRingHom.toAlgebra
   __ := f
   invFun := f.symm
   commutes' := fun _ => rfl
@@ -200,8 +200,8 @@ open scoped TensorProduct
 include R in
 @[continuity, fun_prop]
 theorem continuous_mul : Continuous (fun ab ↦ ab.1 * ab.2 : D × D → D) := by
-  letI : TopologicalSpace (D ⊗[R] D) := moduleTopology R _
-  haveI : IsModuleTopology R (D ⊗[R] D) := { eq_moduleTopology' := rfl }
+  let : TopologicalSpace (D ⊗[R] D) := moduleTopology R _
+  have : IsModuleTopology R (D ⊗[R] D) := { eq_moduleTopology' := rfl }
   convert continuous_bilinear_of_finite_left <| (LinearMap.mul R D : D →ₗ[R] D →ₗ[R] D)
   exact (LinearMap.mul_apply' _ _).symm
 
@@ -245,8 +245,8 @@ variable (M : Type*) [AddCommGroup M] [Module R M] [Module S M] [IsScalarTower R
 
 lemma _root_.Algebra.moduleTopology_le [IsTopologicalModule R S] :
     moduleTopology R M ≤ moduleTopology S M := by
-  letI : TopologicalSpace M := moduleTopology S M
-  haveI : ContinuousAdd M := continuousAdd S M
+  let : TopologicalSpace M := moduleTopology S M
+  have : ContinuousAdd M := continuousAdd S M
   have ⟨isCts_smul⟩ : ContinuousSMul S M := continuousSMul S M
   suffices ContinuousSMul R M from _root_.moduleTopology_le R M
   constructor
@@ -258,9 +258,9 @@ lemma _root_.moduleTopology.trans [IsTopologicalRing R] [Module.Finite R S] [IsM
     moduleTopology R M = moduleTopology S M := by
   have := IsModuleTopology.isTopologicalModule
   refine le_antisymm (Algebra.moduleTopology_le _ _ _) ?_
-  letI : TopologicalSpace M := moduleTopology R M
-  haveI : IsModuleTopology R M := isModuleTopology R M
-  haveI : ContinuousAdd M := continuousAdd R M
+  let : TopologicalSpace M := moduleTopology R M
+  have : IsModuleTopology R M := isModuleTopology R M
+  have : ContinuousAdd M := continuousAdd R M
   have ⟨isCts_smul⟩ : ContinuousSMul R M := continuousSMul R M
   suffices ContinuousSMul S M from _root_.moduleTopology_le S M
   constructor
@@ -318,9 +318,9 @@ theorem of_continuous_isOpenMap_algebraMap (hcont : Continuous (algebraMap R S))
       Set.image_preimage_eq_of_subset hUS ▸ hopen _ <|
         @Continuous.isOpen_preimage R S _ (moduleTopology R S) _ hcont_alg U h
 
-    rw [IsTopologicalRing.to_topologicalAddGroup.ext_iff <|
+    rw [IsTopologicalRing.isTopologicalAddGroup.ext_iff <|
 
-      @IsModuleTopology.topologicalAddGroup R _ _ S _ _ (moduleTopology R S) (isModuleTopology R S)]
+      @IsModuleTopology.isTopologicalAddGroup R _ _ S _ _ (moduleTopology R S) (isModuleTopology R S)]
 
     apply (nhds_basis_opens 0).ext (@nhds_basis_opens S (moduleTopology R S) 0)
     ·
@@ -383,11 +383,11 @@ def continuousLinearEquivOfIsBiscalar {A B : Type*} (S' : Type*) {S : Type*}
   toLinearEquiv := e
   continuous_toFun := by
     change Continuous (e.changeScalars S')
-    letI := IsModuleTopology.toContinuousAdd
+    let := IsModuleTopology.toContinuousAdd
     exact IsModuleTopology.continuous_of_linearMap _
   continuous_invFun := by
     change Continuous (e.changeScalars S').symm
-    letI := IsModuleTopology.toContinuousAdd
+    let := IsModuleTopology.toContinuousAdd
     exact IsModuleTopology.continuous_of_linearMap _
 
 def continuousAlgEquivOfIsBiscalar {A B : Type*} (S' : Type*) {S : Type*}
@@ -401,11 +401,11 @@ def continuousAlgEquivOfIsBiscalar {A B : Type*} (S' : Type*) {S : Type*}
 
     change Continuous (e.changeScalars S').toLinearEquiv
 
-    letI := IsModuleTopology.toContinuousAdd
+    let := IsModuleTopology.toContinuousAdd
     exact IsModuleTopology.continuous_of_linearMap _
   continuous_invFun := by
     change Continuous (e.changeScalars S').toLinearEquiv.symm
-    letI := IsModuleTopology.toContinuousAdd
+    let := IsModuleTopology.toContinuousAdd
     exact IsModuleTopology.continuous_of_linearMap _
 
 @[simp]
@@ -434,7 +434,7 @@ theorem t2Space (R : Type*) {M : Type*} [Semiring R] [AddCommGroup M] [Module R 
     [TopologicalSpace R] [TopologicalSpace M] [T2Space R]
     [ContinuousAdd R] [ContinuousMul R] [IsModuleTopology R M]
     : T2Space M := by
-  have := IsModuleTopology.topologicalAddGroup R M
+  have := IsModuleTopology.isTopologicalAddGroup R M
   rw [IsTopologicalAddGroup.t2Space_iff_zero_closed]
   let f := (Module.Free.chooseBasis R M).repr |>.toLinearMap
   let g : (Module.Free.ChooseBasisIndex R M →₀ R) →ₗ[R] (Module.Free.ChooseBasisIndex R M → R) := {

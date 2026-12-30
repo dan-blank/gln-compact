@@ -1,6 +1,4 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Analysis.SeveralComplexVariables.HolomorphicIsContinuouslyDifferentiable
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_Complex_contDiffOn_infty_of_differentiableOn_pi
 
@@ -81,7 +79,7 @@ theorem differentiableOn_fderiv_apply {n : ℕ} {E : Type*} [NormedAddCommGroup 
     intro z
     rw [circleIntegral, intervalIntegral.integral_of_le (by positivity)]
     refine setIntegral_congr_fun measurableSet_Ioc fun θ _ => ?_
-    simp only [hF, hK, smul_smul, mul_assoc]
+    simp only [hF, hK, smul_smul]
   have hFc : ∀ z ∈ ball z₀ r, Continuous (F z) := by
     intro z hz
     rw [hF]

@@ -36,11 +36,11 @@ theorem jWidth_map {L : Type*} [Field L] [DecidableEq L] (f : K →+* L) (j : K)
   by_cases hj0 : j = 0
   · subst hj0; simp
   · have hne : f j ≠ 0 := (map_ne_zero_iff f f.injective).mpr hj0
-    rw [if_neg hj0, if_neg hne]
+    rw [ite_eq_right hj0, ite_eq_right hne]
     by_cases hj : j = 1728
     · have hfj : f j = 1728 := by rw [hj, h1728]
-      rw [if_pos hj, if_pos hfj]
+      rw [ite_eq_left hj, ite_eq_left hfj]
     · have hfj : f j ≠ 1728 := fun h => hj (f.injective (h.trans h1728.symm))
-      rw [if_neg hj, if_neg hfj]
+      rw [ite_eq_right hj, ite_eq_right hfj]
 
 end ModularCurve

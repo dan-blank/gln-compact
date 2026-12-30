@@ -1,9 +1,5 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.FramedPolarisedAbelianScheme
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionZeroSchemeBasic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjPresentation.SectionVanishingLinearForm
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.ChartPointsAgree
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_ProjPresentation_comp_toProj_eq_of_forall_pullbackSection_eq_zero_imp
 attribute [-instance] PresheafOfModules.PullbackMonoidal.pullback_monoidal PresheafOfModules.PullbackMonoidal.isIso_δ PresheafOfModules.pushforward_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_η PresheafOfModules.free_monoidal PresheafOfModules.restrictScalars_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_pullback_oplax_tensorator PresheafOfModules.pullback_oplaxMonoidal PresheafOfModules.PullbackMonoidal.instPreservesColimitsOfSizeCompOppositeCommRingCatRingCatForget₂RingHomCarrierCarrierPb PresheafOfModules.pullback_monoidal' AlgebraicGeometry.Scheme.Modules.preservesBinaryProducts_opensMap AlgebraicGeometry.Scheme.Modules.pullback_monoidal AlgebraicGeometry.Scheme.Modules.sheafify_isLocalization' AlgebraicGeometry.Scheme.Modules.preservesTerminal_opensMap AlgebraicGeometry.Scheme.Modules.pullback₀_monoidal AlgebraicGeometry.Scheme.Modules.preservesFiniteProducts_opensMap AlgebraicGeometry.Scheme.Modules.instLiftingPresheafOfModulesSheafifyPresheafWOpensCarrierCarrierCommRingCatGrothendieckTopologyObjFunctorOppositeIsSheafSheafCompPullback₀Pullback
@@ -71,7 +67,7 @@ theorem appLE_awayToSection_of_fac {X : Scheme.{u}} {A τ : Type u} [CommRing A]
     rw [Spec.map_comp, reassoc_of% h2]
     try simp only [Category.assoc]
     rw [e, Iso.inv_hom_id, Category.comp_id]
-  haveI : IsIso V.toSpecΓ := by rw [← hV.isoSpec_hom]; infer_instance
+  have : IsIso V.toSpecΓ := by rw [← hV.isoSpec_hom]; infer_instance
   rw [cancel_epi] at h3
   have h4 := Spec.map_inj.mp h3
   have := congr_arg (fun t => t.hom z) h4
@@ -223,7 +219,7 @@ theorem pullbackSection_eq_zero_iff_sum_eq_zero {B : Type u} [CommRing B] [Algeb
 theorem sum_test_mul {B : Type u} [CommRing B] (l i : Fin (N + 1)) (r : B) (x : Fin (N + 1) → B) :
     ∑ j, ((if j = l then (1 : B) else 0) - r * (if j = i then 1 else 0)) * x j = x l - r * x i := by
   simp only [sub_mul, Finset.sum_sub_distrib, ite_mul, one_mul, zero_mul, mul_assoc, Finset.sum_ite_eq',
-    Finset.mem_univ, if_true, ← Finset.mul_sum]
+    Finset.mem_univ, ite_true, ← Finset.mul_sum]
 
 end Pres
 

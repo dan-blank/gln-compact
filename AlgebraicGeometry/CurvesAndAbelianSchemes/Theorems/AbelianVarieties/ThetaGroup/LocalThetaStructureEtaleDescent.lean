@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ThetaGroups.AdaptedFrame
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Basic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PolarisedAbelianScheme.PullbackIdentity
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PolarisedAbelianScheme.PullbackCancel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PolarisedAbelianScheme.PullbackComposition
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_PolarisedAbelianScheme_thetaTypeLocally_of_isPullback_of_faithfullyFlat_etale
 
@@ -21,17 +19,17 @@ theorem solution
     (h : PolarisedAbelianScheme.IsPullback (algebraMap S S') u u') (hu' : PolarisedAbelianScheme.ThetaTypeLocally δ S' u') :
     PolarisedAbelianScheme.ThetaTypeLocally δ S u := by
   intro R _ _ ζ hζ hζ'
-  letI algS' : Algebra S' (R ⊗[S] S') := Algebra.TensorProduct.rightAlgebra
+  let algS' : Algebra S' (R ⊗[S] S') := Algebra.TensorProduct.rightAlgebra
   have hζ₁ : (algebraMap R (R ⊗[S] S') ζ) ^ (N + 1) = 1 := by rw [← map_pow, hζ, map_one]
   have hζ₁' : ∀ j : ℕ, 0 < j → j < N + 1 → IsUnit (1 - (algebraMap R (R ⊗[S] S') ζ) ^ j) := by
     intro j hj hj'
     have h1 := (hζ' j hj hj').map (algebraMap R (R ⊗[S] S'))
     rwa [map_sub, map_one, map_pow] at h1
   obtain ⟨R', _, _, hff, het, X', e, hX', had⟩ := hu' (R ⊗[S] S') (algebraMap R (R ⊗[S] S') ζ) hζ₁ hζ₁'
-  haveI := hff
-  haveI := het
-  letI algRR' : Algebra R R' := ((algebraMap (R ⊗[S] S') R').comp (algebraMap R (R ⊗[S] S'))).toAlgebra
-  haveI : IsScalarTower R (R ⊗[S] S') R' :=
+  have := hff
+  have := het
+  let algRR' : Algebra R R' := ((algebraMap (R ⊗[S] S') R').comp (algebraMap R (R ⊗[S] S'))).toAlgebra
+  have : IsScalarTower R (R ⊗[S] S') R' :=
     IsScalarTower.of_algebraMap_eq (R := R) (S := R ⊗[S] S') (A := R') (fun _ => rfl)
   refine ⟨R', inferInstance, inferInstance, Module.FaithfullyFlat.trans R (R ⊗[S] S') R',
     Algebra.Etale.comp R (R ⊗[S] S') R', X', e, ?_, had⟩

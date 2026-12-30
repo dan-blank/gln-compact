@@ -1,11 +1,6 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.EndomorphismExtension
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.RelativeGroupLaw.JacobianTranslationIsomorphism
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Flatness.GenericFlatness
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.RelativeGroupLaw.JacobianImageOfHomomorphism
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.SpecialFibreRestriction
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.Reduced
 section
@@ -93,7 +88,7 @@ theorem image_eq_of_image_subset [NoetherianSpace X] (r : X ≃ₜ X) {Z : Set X
     (hZ : IsClosed Z) (h : r '' Z ⊆ Z) : r '' Z = Z := by
   by_contra hne
   let 𝒞 : Set (Closeds X) := {C | r '' (C : Set X) ⊂ C}
-  have hZ𝒞 : (⟨Z, hZ⟩ : Closeds X) ∈ 𝒞 := HasSubset.Subset.ssubset_of_ne h hne
+  have hZ𝒞 : (⟨Z, hZ⟩ : Closeds X) ∈ 𝒞 := LE.le.ssubset_of_ne h hne
   obtain ⟨C₀, hC₀, hmin⟩ := (wellFounded_lt (α := Closeds X)).has_min 𝒞 ⟨_, hZ𝒞⟩
   have hC₁ : (⟨r '' (C₀ : Set X), r.isClosedMap _ C₀.2⟩ : Closeds X) ∈ 𝒞 := by
     change r '' (r '' (C₀ : Set X)) ⊂ r '' (C₀ : Set X)
@@ -132,14 +127,14 @@ theorem exists_pt_eq_of_isClosed {c : X} (hc : IsClosed {c}) :
 theorem exists_pt_mem_of_isLocallyClosed {C : Set X} (hC : IsLocallyClosed C)
     (hne : C.Nonempty) :
     ∃ x : SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) p, pt p x ∈ C := by
-  haveI := jacobsonSpace p
+  have := jacobsonSpace p
   obtain ⟨c, hcC, hc⟩ := nonempty_inter_closedPoints hne hC
   obtain ⟨x, rfl⟩ := exists_pt_eq_of_isClosed p hc
   exact ⟨x, hcC⟩
 
 theorem dense_range_pt :
     Dense (Set.range (pt p : SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) p → X)) := by
-  haveI := jacobsonSpace p
+  have := jacobsonSpace p
   have h : closedPoints X ⊆ Set.range (pt p) := by
     intro c hc
     obtain ⟨x, rfl⟩ := exists_pt_eq_of_isClosed p hc
@@ -263,7 +258,7 @@ theorem iUnion_image_transIso_hom_eq_univ {V : Set G} (hV : IsOpen V) (hne : V.N
   obtain ⟨c₀, hc₀⟩ := exists_pt_mem_of_isLocallyClosed f hW.isClosed_compl.isLocallyClosed hC
   obtain ⟨v₀, hv₀⟩ := exists_pt_mem_of_isLocallyClosed f hV.isLocallyClosed hne
   apply hc₀
-  letI := L.pointGroup (𝟙 (Spec (CommRingCat.of k)))
+  let := L.pointGroup (𝟙 (Spec (CommRingCat.of k)))
   refine Set.mem_iUnion.mpr ⟨v₀⁻¹ * c₀, pt f v₀, hv₀, ?_⟩
   rw [transIso_hom_pt]
   change pt f (v₀ * (v₀⁻¹ * c₀)) = pt f c₀
@@ -286,13 +281,13 @@ theorem isClosed_range (L : RelativeGroupLaw k f) (M : RelativeGroupLaw k g)
     IsClosed (Set.range φ.1) := by
   classical
 
-  haveI : IsLocallyNoetherian G := LocallyOfFiniteType.isLocallyNoetherian f
-  haveI : CompactSpace G := QuasiCompact.compactSpace_of_compactSpace f
-  haveI : IsNoetherian G := ⟨⟩
-  haveI : IsLocallyNoetherian H := LocallyOfFiniteType.isLocallyNoetherian g
-  haveI : CompactSpace H := QuasiCompact.compactSpace_of_compactSpace g
-  haveI : IsNoetherian H := ⟨⟩
-  haveI : LocallyOfFiniteType φ.1 := by
+  have : IsLocallyNoetherian G := LocallyOfFiniteType.isLocallyNoetherian f
+  have : CompactSpace G := QuasiCompact.compactSpace_of_compactSpace f
+  have : IsNoetherian G := ⟨⟩
+  have : IsLocallyNoetherian H := LocallyOfFiniteType.isLocallyNoetherian g
+  have : CompactSpace H := QuasiCompact.compactSpace_of_compactSpace g
+  have : IsNoetherian H := ⟨⟩
+  have : LocallyOfFiniteType φ.1 := by
     have : LocallyOfFiniteType (φ.1 ≫ g) := by rw [φ.2]; infer_instance
     exact locallyOfFiniteType_of_comp φ.1 g
 
@@ -308,7 +303,7 @@ theorem isClosed_range (L : RelativeGroupLaw k f) (M : RelativeGroupLaw k g)
 
   obtain ⟨U, hUo, hUS, hZU⟩ :
       ∃ U : Set H, IsOpen U ∧ U ∩ Z ⊆ S ∧ Z ⊆ closure (U ∩ Z) := by
-    haveI : Nonempty H.affineOpens := ⟨⟨⊥, isAffineOpen_bot H⟩⟩
+    have : Nonempty H.affineOpens := ⟨⟨⊥, isAffineOpen_bot H⟩⟩
     refine exists_isOpen_inter_closure_subset_of_isConstructible
       (fun V : H.affineOpens => ((V : H.Opens) : Set H)) ?_ (fun V => V.2.isCompact) hSc
     have hb := H.isBasis_affineOpens
@@ -360,7 +355,7 @@ theorem isClosed_range (L : RelativeGroupLaw k f) (M : RelativeGroupLaw k g)
   obtain ⟨p₁, hp₁Z, hp₁S⟩ := Set.not_subset.mp hT
   have hTne : (Z \ S).Nonempty := ⟨p₁, hp₁Z, hp₁S⟩
   have hTc : IsClosed (Z \ S) := by
-    have : Z \ S = Z \ O := by rw [hSO, Set.diff_inter_self_eq_diff]
+    have : Z \ S = Z \ O := by rw [hSO, Set.sdiff_inter_self_eq_sdiff]
     rw [this]
     exact isClosed_closure.sdiff hO
   obtain ⟨t₀, ht₀⟩ := exists_pt_mem_of_isLocallyClosed g hTc.isLocallyClosed hTne
@@ -373,7 +368,7 @@ theorem isClosed_range (L : RelativeGroupLaw k f) (M : RelativeGroupLaw k g)
     exact congrArg closure (hlS a)
   have hlT : ∀ a, (transIso (opLaw M) (cφ a)).hom '' (Z \ S) = Z \ S := fun a => by
     change (Scheme.homeoOfIso (transIso (opLaw M) (cφ a))) '' (Z \ S) = Z \ S
-    rw [Set.image_diff (Scheme.homeoOfIso _).injective]
+    rw [Set.image_sdiff (Scheme.homeoOfIso _).injective]
     exact congrArg₂ (· \ ·) (hlZ a) (hlS a)
 
   set r : H ≅ H := transIso M t₀ with hr
@@ -399,7 +394,7 @@ theorem isClosed_range (L : RelativeGroupLaw k f) (M : RelativeGroupLaw k g)
   have hrZ' : r.hom '' Z ⊆ Z := by
     change r.hom '' closure S ⊆ closure S
     refine (image_closure_subset_closure_image r.hom.continuous).trans ?_
-    exact closure_minimal (hrS'.trans Set.diff_subset) isClosed_closure
+    exact closure_minimal (hrS'.trans Set.sdiff_subset) isClosed_closure
 
   have hrZeq : r.hom '' Z = Z :=
     image_eq_of_image_subset (Scheme.homeoOfIso r) isClosed_closure hrZ'
@@ -490,7 +485,7 @@ theorem exists_ne_zero_flat_away {A B : Type u} [CommRing A] [IsDomain A] [IsNoe
   obtain ⟨a, ha, hflat⟩ :=
     Module.Flat.exists_ne_zero_flat_localization_tensorProduct (A := A) (B := B) (M := B)
   refine ⟨a, ha, ?_⟩
-  haveI := hflat
+  have := hflat
   exact Module.Flat.of_linearEquiv
     ((TensorProduct.rid B (Localization (Submonoid.powers (algebraMap A B a)))).restrictScalars A).symm
 
@@ -526,12 +521,12 @@ variable {X S : Scheme.{u}} (f : X ⟶ S)
 theorem exists_ne_zero_flat_of_isAffine [IsAffine X] [IsAffine S] [IsIntegral S]
     [IsLocallyNoetherian S] [LocallyOfFiniteType f] :
     ∃ b : Γ(S, ⊤), b ≠ 0 ∧ Flat ((f ⁻¹ᵁ S.basicOpen b).ι ≫ f) := by
-  haveI : IsNoetherianRing Γ(S, ⊤) :=
+  have : IsNoetherianRing Γ(S, ⊤) :=
     IsLocallyNoetherian.component_noetherian ⟨⊤, isAffineOpen_top S⟩
   let φ : Γ(S, ⊤) →+* Γ(X, ⊤) := f.appTop.hom
   have hφ : φ.FiniteType := HasRingHomProperty.appTop (P := @LocallyOfFiniteType) f inferInstance
-  letI : Algebra Γ(S, ⊤) Γ(X, ⊤) := φ.toAlgebra
-  haveI : Algebra.FiniteType Γ(S, ⊤) Γ(X, ⊤) := hφ
+  let : Algebra Γ(S, ⊤) Γ(X, ⊤) := φ.toAlgebra
+  have : Algebra.FiniteType Γ(S, ⊤) Γ(X, ⊤) := hφ
   obtain ⟨b, hb, hflat⟩ := exists_ne_zero_flat_away (A := Γ(S, ⊤)) (B := Γ(X, ⊤))
   refine ⟨b, hb, ?_⟩
   have hφb : algebraMap Γ(S, ⊤) Γ(X, ⊤) b = φ b := rfl
@@ -599,11 +594,11 @@ theorem exists_nonempty_forall_flat [IsAffine S] [IsIntegral S] [IsLocallyNoethe
       simp only [V', Scheme.Hom.appLE, CommRingCat.comp_apply]
       rw [Scheme.basicOpen_res, ← Scheme.preimage_basicOpen]
     have hV' : IsAffineOpen V' := hV'eq ▸ hV.basicOpen _
-    haveI : IsAffine (V' : Scheme.{u}) := hV'
+    have : IsAffine (V' : Scheme.{u}) := hV'
     have hD : IsAffineOpen (S.basicOpen b₀) := (isAffineOpen_top S).basicOpen b₀
-    haveI : IsAffine (S.basicOpen b₀ : Scheme.{u}) := hD
-    haveI : Nonempty (S.basicOpen b₀ : Scheme.{u}) := ⟨⟨s, hsb⟩⟩
-    haveI : IsIntegral (S.basicOpen b₀ : Scheme.{u}) :=
+    have : IsAffine (S.basicOpen b₀ : Scheme.{u}) := hD
+    have : Nonempty (S.basicOpen b₀ : Scheme.{u}) := ⟨⟨s, hsb⟩⟩
+    have : IsIntegral (S.basicOpen b₀ : Scheme.{u}) :=
       isIntegral_of_isOpenImmersion (S.basicOpen b₀).ι
     let g := f.resLE (S.basicOpen b₀) V' inf_le_right
     obtain ⟨b₁, hb₁, hflat₁⟩ := exists_ne_zero_flat_of_isAffine g
@@ -644,7 +639,7 @@ theorem exists_nonempty_flat_of_isAffine_of_isIntegral [IsAffine S] [IsIntegral 
     [IsLocallyNoetherian S] [LocallyOfFiniteType f] [QuasiCompact f] :
     ∃ U : S.Opens, (U : Set S).Nonempty ∧ Flat ((f ⁻¹ᵁ U).ι ≫ f) := by
   classical
-  haveI : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
+  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
 
   obtain ⟨t, ht⟩ : ∃ t : Finset X.Opens, (∀ V ∈ t, IsAffineOpen V) ∧ ⨆ V ∈ t, V = ⊤ := by
     obtain ⟨t, -, htfin, hcov⟩ := (isCompact_univ (X := X)).elim_finite_subcover_image
@@ -699,8 +694,8 @@ theorem exists_isAffineOpen_isIntegral [IsReduced S] [IsLocallyNoetherian S] [No
 
   obtain ⟨_, ⟨W₁, hW₁, rfl⟩, hsW₁, -⟩ :=
     S.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ s) isOpen_univ
-  haveI : IsAffine (W₁ : Scheme.{u}) := hW₁
-  haveI : IsNoetherian (W₁ : Scheme.{u}) := ⟨⟩
+  have : IsAffine (W₁ : Scheme.{u}) := hW₁
+  have : IsNoetherian (W₁ : Scheme.{u}) := ⟨⟩
 
   let s₁ : (W₁ : Scheme.{u}) := ⟨s, hsW₁⟩
   obtain ⟨o, ho, hone, hoZ⟩ :=
@@ -716,10 +711,10 @@ theorem exists_isAffineOpen_isIntegral [IsReduced S] [IsLocallyNoetherian S] [No
   obtain ⟨_, ⟨W, hW, rfl⟩, hyW, hWo⟩ :=
     S.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_image_of_mem _ hy) ho'
   refine ⟨W, hW, ⟨⟨_, hyW⟩⟩, ?_⟩
-  haveI : Nonempty (W : Scheme.{u}) := ⟨⟨_, hyW⟩⟩
+  have : Nonempty (W : Scheme.{u}) := ⟨⟨_, hyW⟩⟩
   have hWirr : IsIrreducible ((W : S.Opens) : Set S) :=
     ⟨⟨_, hyW⟩, hoirr'.open_subset W.isOpen hWo⟩
-  haveI : IrreducibleSpace (W : Scheme.{u}) := Subtype.irreducibleSpace hWirr
+  have : IrreducibleSpace (W : Scheme.{u}) := Subtype.irreducibleSpace hWirr
   exact isIntegral_of_irreducibleSpace_of_isReduced _
 
 end Reduced
@@ -728,9 +723,9 @@ theorem exists_nonempty_flat {X S : Scheme.{u}} (f : X ⟶ S) [IsReduced S] [IsL
     [Nonempty S] [LocallyOfFiniteType f] [QuasiCompact f] :
     ∃ U : S.Opens, (U : Set S).Nonempty ∧ Flat ((f ⁻¹ᵁ U).ι ≫ f) := by
   obtain ⟨W, hW, hne, hint⟩ := exists_isAffineOpen_isIntegral (S := S)
-  haveI : IsAffine (W : Scheme.{u}) := hW
-  haveI := hne
-  haveI := hint
+  have : IsAffine (W : Scheme.{u}) := hW
+  have := hne
+  have := hint
   obtain ⟨U, hUne, hU⟩ := exists_nonempty_flat_of_isAffine_of_isIntegral (f ∣_ W)
   refine ⟨W.ι ''ᵁ U, ?_, flat_preimage_image_ι_comp f W U hU⟩
   obtain ⟨y, hy⟩ := hUne
@@ -797,7 +792,7 @@ theorem exists_pt_eq_of_isClosed {c : X} (hc : IsClosed {c}) :
 theorem exists_pt_mem_of_isLocallyClosed {C : Set X} (hC : IsLocallyClosed C)
     (hne : C.Nonempty) :
     ∃ x : SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) p, pt p x ∈ C := by
-  haveI : JacobsonSpace X := LocallyOfFiniteType.jacobsonSpace p
+  have : JacobsonSpace X := LocallyOfFiniteType.jacobsonSpace p
   obtain ⟨c, hcC, hc⟩ := nonempty_inter_closedPoints hne hC
   obtain ⟨x, rfl⟩ := exists_pt_eq_of_isClosed p hc
   exact ⟨x, hcC⟩
@@ -875,7 +870,7 @@ theorem iUnion_image_transIso_hom_eq_univ {V : Set G} (hV : IsOpen V) (hne : V.N
   obtain ⟨c₀, hc₀⟩ := exists_pt_mem_of_isLocallyClosed f hW.isClosed_compl.isLocallyClosed hC
   obtain ⟨v₀, hv₀⟩ := exists_pt_mem_of_isLocallyClosed f hV.isLocallyClosed hne
   apply hc₀
-  letI := L.pointGroup (𝟙 (Spec (CommRingCat.of k)))
+  let := L.pointGroup (𝟙 (Spec (CommRingCat.of k)))
   refine Set.mem_iUnion.mpr ⟨v₀⁻¹ * c₀, pt f v₀, hv₀, ?_⟩
   rw [transIso_hom_pt]
   change pt f (v₀ * (v₀⁻¹ * c₀)) = pt f c₀
@@ -952,14 +947,14 @@ theorem isReduced_image [IsReduced G] [QuasiCompact φ.1] : IsReduced φ.1.image
     obtain ⟨_, ⟨V, hV, rfl⟩, hcV, -⟩ :=
       H.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ (φ.1.imageι c)) isOpen_univ
     exact Opens.mem_iSup.mpr ⟨⟨V, hV⟩, hcV⟩
-  haveI : ∀ V, IsReduced (((φ.1.image).openCoverOfIsOpenCover U hU).X V) := by
+  have : ∀ V, IsReduced (((φ.1.image).openCoverOfIsOpenCover U hU).X V) := by
     intro V
     change IsReduced (U V : Scheme.{u})
     have hUV : IsAffineOpen (U V) := V.2.preimage φ.1.imageι
-    haveI : IsAffine (U V : Scheme.{u}) := hUV
-    haveI : _root_.IsReduced Γ(φ.1.image, U V) :=
+    have : IsAffine (U V : Scheme.{u}) := hUV
+    have : _root_.IsReduced Γ(φ.1.image, U V) :=
       isReduced_of_injective _ (φ.1.toImage_app_injective V)
-    haveI : _root_.IsReduced Γ((U V : Scheme.{u}), ⊤) :=
+    have : _root_.IsReduced Γ((U V : Scheme.{u}), ⊤) :=
       isReduced_of_injective _ (U V).topIso.commRingCatIsoToRingEquiv.injective
     exact isReduced_of_isAffine_isReduced _
   exact IsReduced.of_openCover _ ((φ.1.image).openCoverOfIsOpenCover U hU)
@@ -981,27 +976,27 @@ theorem isClosedImmersion [IsReduced G] (L : RelativeGroupLaw k f) (M : Relative
     IsClosedImmersion φ.1 := by
   classical
 
-  haveI : IsLocallyNoetherian G := LocallyOfFiniteType.isLocallyNoetherian f
-  haveI : CompactSpace G := QuasiCompact.compactSpace_of_compactSpace f
-  haveI : IsNoetherian G := ⟨⟩
-  haveI : LocallyOfFiniteType φ.1 := by
+  have : IsLocallyNoetherian G := LocallyOfFiniteType.isLocallyNoetherian f
+  have : CompactSpace G := QuasiCompact.compactSpace_of_compactSpace f
+  have : IsNoetherian G := ⟨⟩
+  have : LocallyOfFiniteType φ.1 := by
     have : LocallyOfFiniteType (φ.1 ≫ g) := by rw [φ.2]; infer_instance
     exact locallyOfFiniteType_of_comp φ.1 g
 
   set ψ : G ⟶ φ.1.image := φ.1.toImage with hψdef
   have hψι : ψ ≫ φ.1.imageι = φ.1 := Scheme.Hom.toImage_imageι _
-  haveI : Mono ψ := mono_of_mono_fac hψι
-  haveI : LocallyOfFiniteType (imageStructureMorphism φ) := inferInstance
-  haveI : QuasiCompact (imageStructureMorphism φ) := inferInstance
-  haveI : IsLocallyNoetherian φ.1.image := LocallyOfFiniteType.isLocallyNoetherian (imageStructureMorphism φ)
-  haveI : IsReduced φ.1.image := isReduced_image φ
-  haveI : LocallyOfFiniteType ψ := by
+  have : Mono ψ := mono_of_mono_fac hψι
+  have : LocallyOfFiniteType (imageStructureMorphism φ) := inferInstance
+  have : QuasiCompact (imageStructureMorphism φ) := inferInstance
+  have : IsLocallyNoetherian φ.1.image := LocallyOfFiniteType.isLocallyNoetherian (imageStructureMorphism φ)
+  have : IsReduced φ.1.image := isReduced_image φ
+  have : LocallyOfFiniteType ψ := by
     have : LocallyOfFiniteType (ψ ≫ φ.1.imageι) := by rw [hψι]; infer_instance
     exact locallyOfFiniteType_of_comp ψ φ.1.imageι
 
   have hcl : IsClosed (Set.range φ.1) :=
     RelativeGroupLaw.isClosed_range_of_forall_schemeHomOverComp_mul_eq_of_isAlgClosed L M φ hφ
-  haveI hsurj : Surjective ψ := by
+  have hsurj : Surjective ψ := by
     refine ⟨fun c => ?_⟩
     have hc : φ.1.imageι c ∈ Set.range φ.1 := by
       rw [← hcl.closure_eq, ← Scheme.Hom.support_ker, ← Scheme.IdealSheafData.range_subschemeι]
@@ -1009,14 +1004,14 @@ theorem isClosedImmersion [IsReduced G] (L : RelativeGroupLaw k f) (M : Relative
     obtain ⟨x, hx⟩ := hc
     refine ⟨x, φ.1.imageι.injective ?_⟩
     rw [← Scheme.Hom.comp_apply, hψι, hx]
-  haveI : Nonempty φ.1.image := ⟨ψ (pt f (L.one _))⟩
+  have : Nonempty φ.1.image := ⟨ψ (pt f (L.one _))⟩
 
   obtain ⟨LC, -, hψhom⟩ := exists_law_image L M φ hφ
 
   obtain ⟨U₀, hU₀ne, hflat₀⟩ :=
     AlgebraicGeometry.exists_nonempty_flat_preimage_iota_comp_of_isReduced_of_locallyOfFiniteType ψ
 
-  haveI : Flat ψ := by
+  have : Flat ψ := by
     let V : G.Opens := ψ ⁻¹ᵁ U₀
     have hVne : (V : Set G).Nonempty := by
       obtain ⟨c, hc⟩ := hU₀ne
@@ -1043,7 +1038,7 @@ theorem isClosedImmersion [IsReduced G] (L : RelativeGroupLaw k f) (M : Relative
       rw [e]
       infer_instance
 
-  haveI : IsIso ψ := Flat.isIso_of_surjective_of_mono ψ
+  have : IsIso ψ := Flat.isIso_of_surjective_of_mono ψ
   rw [← hψι]
   infer_instance
 
@@ -1348,7 +1343,7 @@ include hmul hker in
 
 theorem eq_of_rho_eq {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k)) {x y : SchemeHomOver t f}
     (h : ρ t x = ρ t y) : x = y := by
-  letI := L.pointGroup t
+  let := L.pointGroup t
   have hone : ρ t (L.one t) = 1 := by
     have h1 : ρ t (L.one t) * ρ t (L.one t) = ρ t (L.one t) := by
       rw [← hmul, L.one_mul]
@@ -1436,31 +1431,31 @@ theorem isAffine (L : RelativeGroupLaw k f) (d : ℕ)
   let μ : SchemeHomOver f (glStr d k) := repPt d ρ
   have hμ := fun {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k)) (x y : SchemeHomOver t f) =>
     repPt_hom L d ρ hnat hmul t x y
-  haveI : Mono μ.1 := mono_repPt L d ρ hnat hmul hker
-  haveI : LocallyOfFiniteType μ.1 := by
+  have : Mono μ.1 := mono_repPt L d ρ hnat hmul hker
+  have : LocallyOfFiniteType μ.1 := by
     have : LocallyOfFiniteType (μ.1 ≫ glStr d k) := by rw [μ.2]; infer_instance
     exact locallyOfFiniteType_of_comp μ.1 (glStr d k)
 
   let K : Type u := AlgebraicClosure k
   let ι₀ : Spec (CommRingCat.of K) ⟶ Spec (CommRingCat.of k) :=
     Spec.map (CommRingCat.ofHom (algebraMap k K))
-  haveI : Surjective ι₀ := ⟨fun s => ⟨(default : Spec (CommRingCat.of K)), Subsingleton.elim _ _⟩⟩
+  have : Surjective ι₀ := ⟨fun s => ⟨(default : Spec (CommRingCat.of K)), Subsingleton.elim _ _⟩⟩
   let μ' := fibreRestrictAlong ι₀ (glStr d k) f μ
-  haveI : Mono μ'.1 := mono_fibreRestrictAlong ι₀ μ
-  haveI : IsReduced (pullback f ι₀) :=
+  have : Mono μ'.1 := mono_fibreRestrictAlong ι₀ μ
+  have : IsReduced (pullback f ι₀) :=
     Smooth.isReduced_of_isReduced_of_isLocallyNoetherian (pullback.snd f ι₀)
-  haveI : IsClosedImmersion μ'.1 :=
+  have : IsClosedImmersion μ'.1 :=
     RelativeGroupLaw.isClosedImmersion_of_mono_of_forall_schemeHomOverComp_mul_eq_of_isAlgClosed
       (L.baseChange ι₀) ((glLaw d k).baseChange ι₀) μ' (hom_fibreRestrictAlong ι₀ L (glLaw d k) μ hμ)
 
   have hQ : (@Surjective ⊓ @Flat ⊓ @QuasiCompact : MorphismProperty Scheme.{u})
       (pullback.fst (glStr d k) ι₀) := ⟨⟨inferInstance, inferInstance⟩, inferInstance⟩
-  haveI : UniversallyClosed μ.1 :=
+  have : UniversallyClosed μ.1 :=
     MorphismProperty.of_isPullback_of_descendsAlong (P := @UniversallyClosed)
       (Q := @Surjective ⊓ @Flat ⊓ @QuasiCompact)
       (isPullback_fibreRestrictAlong ι₀ μ) hQ inferInstance
-  haveI : IsProper μ.1 := {}
-  haveI : IsClosedImmersion μ.1 := (IsClosedImmersion.iff_isProper_and_mono μ.1).mpr ⟨inferInstance, inferInstance⟩
+  have : IsProper μ.1 := {}
+  have : IsClosedImmersion μ.1 := (IsClosedImmersion.iff_isProper_and_mono μ.1).mpr ⟨inferInstance, inferInstance⟩
   exact isAffine_of_isAffineHom μ.1
 
 end Main

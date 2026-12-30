@@ -1,21 +1,7 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.TateCurve.SymmetricAdditionIdentities
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.TateCurve.WeierstrassDefectCoefficients
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.TateCurve.DivisorConvolution
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.TateCurve.AdditionIdentityDefsKey
 
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCurve.XCoordinateInverse
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCurve.XCoordinatePeriodic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCurve.XCoordinatePeriodicPowers
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCurve.DefectCoefficientOne
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCurve.XCoordinateQExpansion
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCurve.YCoordinateQExpansion
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCurve.YCoordinatePeriodic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Parts.TateCurvePoint
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCurve.YCoordinatePeriodicPowers
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCurve.TranslateIntoAnnulus
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCurve.EquationOfDefectVanishing
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 namespace FermatProofs.TateCoefficientUniqueness
 
 universe u_1
@@ -451,9 +437,9 @@ private lemma shiftedPositivePowerTerm_triangleShiftPair (p : ℕ × ℕ) :
   show shiftedPositivePowerTerm c q w (N + k, k) = positivePowerTerm c q w (N, k)
   rw [shiftedPositivePowerTerm, positivePowerTerm]
   by_cases hk : 1 ≤ k ∧ k ≤ N
-  · rw [if_pos (show 1 ≤ k ∧ k + k ≤ N + k from ⟨hk.1, by omega⟩), if_pos hk,
+  · rw [ite_eq_left (show 1 ≤ k ∧ k + k ≤ N + k from ⟨hk.1, by omega⟩), ite_eq_left hk,
       Nat.add_sub_cancel]
-  · rw [if_neg (fun hcon : 1 ≤ k ∧ k + k ≤ N + k => hk ⟨hcon.1, by omega⟩), if_neg hk]
+  · rw [ite_eq_right (fun hcon : 1 ≤ k ∧ k + k ≤ N + k => hk ⟨hcon.1, by omega⟩), ite_eq_right hk]
 
 private lemma inv_pow_mul_pow_of_le (hq0 : q ≠ 0) {k M : ℕ} (hkM : k ≤ M) :
     q⁻¹ ^ k * q ^ M = q ^ (M - k) := by
@@ -476,14 +462,14 @@ private lemma summable_positivePowerTerm (hB : 0 ≤ B) (hc : ∀ N k, ‖c N k�
       (fun k => pow_nonneg hqw0 k)).mul_left B
   refine Summable.of_norm (Summable.of_nonneg_of_le (fun p => norm_nonneg _) (fun p => ?_) hmaj)
   by_cases hp : 1 ≤ p.2 ∧ p.2 ≤ p.1
-  · rw [positivePowerTerm, if_pos hp]
+  · rw [positivePowerTerm, ite_eq_left hp]
     calc ‖c p.1 p.2 * w ^ p.2 * q ^ (p.1 + p.2)‖
         = ‖c p.1 p.2‖ * (‖q‖ ^ p.1 * (‖q‖ * ‖w‖) ^ p.2) := by
           rw [norm_mul, norm_mul, norm_pow, norm_pow, pow_add, mul_pow]
           ring
       _ ≤ B * (‖q‖ ^ p.1 * (‖q‖ * ‖w‖) ^ p.2) :=
           mul_le_mul_of_nonneg_right (hc _ _) (by positivity)
-  · rw [positivePowerTerm, if_neg hp, norm_zero]
+  · rw [positivePowerTerm, ite_eq_right hp, norm_zero]
     positivity
 
 private lemma summable_negativePowerTerm_comp_triangleShiftPair (hB : 0 ≤ B) (hc : ∀ N k, ‖c N k‖ ≤ B)
@@ -500,7 +486,7 @@ private lemma summable_negativePowerTerm_comp_triangleShiftPair (hB : 0 ≤ B) (
   refine Summable.of_norm (Summable.of_nonneg_of_le (fun p => norm_nonneg _) (fun p => ?_) hmaj)
   by_cases hp : 1 ≤ p.2
   · rw [show triangleShiftPair p = (p.1 + p.2, p.2) from rfl, negativePowerTerm,
-      if_pos ⟨hp, Nat.le_add_left _ _⟩, Nat.add_sub_cancel]
+      ite_eq_left ⟨hp, Nat.le_add_left _ _⟩, Nat.add_sub_cancel]
     calc ‖c (p.1 + p.2) p.2 * w⁻¹ ^ p.2 * q ^ p.1‖
         = ‖c (p.1 + p.2) p.2‖ * (‖q‖ ^ p.1 * ‖w⁻¹‖ ^ p.2) := by
           rw [norm_mul, norm_mul, norm_pow, norm_pow]
@@ -508,7 +494,7 @@ private lemma summable_negativePowerTerm_comp_triangleShiftPair (hB : 0 ≤ B) (
       _ ≤ B * (‖q‖ ^ p.1 * ‖w⁻¹‖ ^ p.2) :=
           mul_le_mul_of_nonneg_right (hc _ _) (by positivity)
   · rw [show triangleShiftPair p = (p.1 + p.2, p.2) from rfl, negativePowerTerm,
-      if_neg (fun hcon => hp hcon.1), norm_zero]
+      ite_eq_right (fun hcon => hp hcon.1), norm_zero]
     positivity
 
 private lemma hasSum_positivePowerTerm_row (M : ℕ) :
@@ -516,7 +502,7 @@ private lemma hasSum_positivePowerTerm_row (M : ℕ) :
       ((∑ k ∈ Finset.Icc 1 M, c M k * (q * w) ^ k) * q ^ M) := by
   have h0 : ∀ k ∉ Finset.Icc 1 M, positivePowerTerm c q w (M, k) = 0 := by
     intro k hk
-    rw [positivePowerTerm, if_neg]
+    rw [positivePowerTerm, ite_eq_right]
     intro hcon
     exact hk (Finset.mem_Icc.mpr ⟨hcon.1, hcon.2⟩)
   have h1 : HasSum (fun k => positivePowerTerm c q w (M, k))
@@ -526,7 +512,7 @@ private lemma hasSum_positivePowerTerm_row (M : ℕ) :
   rw [Finset.sum_mul]
   refine Finset.sum_congr rfl fun k hk => ?_
   have hk' := Finset.mem_Icc.mp hk
-  rw [positivePowerTerm, if_pos ⟨hk'.1, hk'.2⟩, mul_pow, pow_add]
+  rw [positivePowerTerm, ite_eq_left ⟨hk'.1, hk'.2⟩, mul_pow, pow_add]
   ring
 
 private lemma hasSum_negativePowerTerm_row (hq0 : q ≠ 0) (M : ℕ) :
@@ -534,7 +520,7 @@ private lemma hasSum_negativePowerTerm_row (hq0 : q ≠ 0) (M : ℕ) :
       ((∑ k ∈ Finset.Icc 1 M, c M k * (q * w)⁻¹ ^ k) * q ^ M) := by
   have h0 : ∀ k ∉ Finset.Icc 1 M, negativePowerTerm c q w (M, k) = 0 := by
     intro k hk
-    rw [negativePowerTerm, if_neg]
+    rw [negativePowerTerm, ite_eq_right]
     intro hcon
     exact hk (Finset.mem_Icc.mpr ⟨hcon.1, hcon.2⟩)
   have h1 : HasSum (fun k => negativePowerTerm c q w (M, k))
@@ -544,7 +530,7 @@ private lemma hasSum_negativePowerTerm_row (hq0 : q ≠ 0) (M : ℕ) :
   rw [Finset.sum_mul]
   refine Finset.sum_congr rfl fun k hk => ?_
   have hk' := Finset.mem_Icc.mp hk
-  rw [negativePowerTerm, if_pos ⟨hk'.1, hk'.2⟩, mul_inv_rev, mul_pow,
+  rw [negativePowerTerm, ite_eq_left ⟨hk'.1, hk'.2⟩, mul_inv_rev, mul_pow,
     show c M k * (w⁻¹ ^ k * q⁻¹ ^ k) * q ^ M = c M k * w⁻¹ ^ k * (q⁻¹ ^ k * q ^ M) by ring,
     inv_pow_mul_pow_of_le hq0 hk'.2]
 
@@ -575,7 +561,7 @@ private lemma hasSum_shiftedPositivePowerTerm_fiber (T : ℕ) :
     HasSum (fun k => shiftedPositivePowerTerm c q w (T, k)) (specAlpha c w T * q ^ T) := by
   have h0 : ∀ k ∉ Finset.Icc 1 T, shiftedPositivePowerTerm c q w (T, k) = 0 := by
     intro k hk
-    rw [shiftedPositivePowerTerm, if_neg]
+    rw [shiftedPositivePowerTerm, ite_eq_right]
     intro hcon
     exact hk (Finset.mem_Icc.mpr ⟨hcon.1, by omega⟩)
   have h1 : HasSum (fun k => shiftedPositivePowerTerm c q w (T, k))
@@ -585,9 +571,9 @@ private lemma hasSum_shiftedPositivePowerTerm_fiber (T : ℕ) :
   rw [specAlpha_eq_sum_Icc, Finset.sum_mul]
   refine Finset.sum_congr rfl fun k hk => ?_
   by_cases hcond : k + k ≤ T
-  · rw [if_pos hcond, shiftedPositivePowerTerm,
-      if_pos ⟨(Finset.mem_Icc.mp hk).1, by simpa using hcond⟩]
-  · rw [if_neg hcond, shiftedPositivePowerTerm, if_neg, zero_mul]
+  · rw [ite_eq_left hcond, shiftedPositivePowerTerm,
+      ite_eq_left ⟨(Finset.mem_Icc.mp hk).1, by simpa using hcond⟩]
+  · rw [ite_eq_right hcond, shiftedPositivePowerTerm, ite_eq_right, zero_mul]
     intro hcon
     exact hcond (by simpa using hcon.2)
 
@@ -599,9 +585,9 @@ private lemma hasSum_negativePowerTerm_specTail (hB : 0 ≤ B) (hc : ∀ N k, �
     funext k
     by_cases hk : 1 ≤ k
     · rw [show triangleShiftPair (T, k) = (T + k, k) from rfl, negativePowerTerm,
-        if_pos ⟨hk, Nat.le_add_left k T⟩, if_pos hk, Nat.add_sub_cancel]
+        ite_eq_left ⟨hk, Nat.le_add_left k T⟩, ite_eq_left hk, Nat.add_sub_cancel]
     · rw [show triangleShiftPair (T, k) = (T + k, k) from rfl, negativePowerTerm,
-        if_neg (fun hcon => hk hcon.1), if_neg hk, zero_mul]
+        ite_eq_right (fun hcon => hk hcon.1), ite_eq_right hk, zero_mul]
   rw [h1]
   have h2 : HasSum (fun k : ℕ => if 1 ≤ k then c (T + k) k * w⁻¹ ^ k else 0)
       (specTail c w T) := by
@@ -629,7 +615,7 @@ theorem hasSum_masterShape_of_hasSum_shifted (hB : 0 ≤ B) (hc : ∀ N k, ‖c 
     rwa [hfun]
   have hAvan : ∀ p ∉ Set.range triangleShiftPair, shiftedPositivePowerTerm c q w p = 0 := by
     intro p hp
-    rw [shiftedPositivePowerTerm, if_neg]
+    rw [shiftedPositivePowerTerm, ite_eq_right]
     intro hcon
     exact hp (mem_range_triangleShiftPair (by omega))
   have hAT : HasSum (shiftedPositivePowerTerm c q w) Sα :=
@@ -643,7 +629,7 @@ theorem hasSum_masterShape_of_hasSum_shifted (hB : 0 ≤ B) (hc : ∀ N k, ‖c 
   have hBe : HasSum (fun p : ℕ × ℕ => negativePowerTerm c q w (triangleShiftPair p)) Sβ := hsummBc.hasSum
   have hBvan : ∀ p ∉ Set.range triangleShiftPair, negativePowerTerm c q w p = 0 := by
     intro p hp
-    rw [negativePowerTerm, if_neg]
+    rw [negativePowerTerm, ite_eq_right]
     intro hcon
     exact hp (mem_range_triangleShiftPair hcon.2)
   have hB' : HasSum (negativePowerTerm c q w) Sβ := (triangleShiftPair_injective.hasSum_iff hBvan).mp hBe
@@ -1012,7 +998,7 @@ private lemma totalSeriesTerm_eq_alpha_add_beta_add_gamma (hq0 : q ≠ 0) (_hw0 
     totalSeriesTerm c w q p = specAlphaTerm c w q p + specTailTerm c w q p + specGammaTerm c q p := by
   simp only [totalSeriesTerm, specAlphaTerm, specTailTerm, specGammaTerm]
   by_cases hg : 1 ≤ p.2 ∧ p.2 ≤ p.1
-  · rw [if_pos hg, if_pos hg, if_pos hg, if_pos hg]
+  · rw [ite_eq_left hg, ite_eq_left hg, ite_eq_left hg, ite_eq_left hg]
     obtain ⟨j, hj⟩ : ∃ j, p.1 = j + p.2 := ⟨p.1 - p.2, by omega⟩
     rw [hj]
     have hsub : j + p.2 - p.2 = j := by omega
@@ -1024,7 +1010,7 @@ private lemma totalSeriesTerm_eq_alpha_add_beta_add_gamma (hq0 : q ≠ 0) (_hw0 
       rw [mul_inv, mul_pow]
     rw [hsplit]
     linear_combination (c (j + p.2) p.2 * w⁻¹ ^ p.2 * q ^ j) * hcancel
-  · rw [if_neg hg, if_neg hg, if_neg hg, if_neg hg]
+  · rw [ite_eq_right hg, ite_eq_right hg, ite_eq_right hg, ite_eq_right hg]
     ring
 
 private lemma summable_of_lowerTriangleShift_bound {f : ℕ × ℕ → K} {C s ρ : ℝ}
@@ -1054,11 +1040,11 @@ private lemma summable_specAlphaTerm (hB : 0 ≤ B) (hc : ∀ N k, ‖c N k‖ �
     (mul_nonneg (norm_nonneg q) (norm_nonneg w)) hqw ?_ ?_
   · intro p hp
     simp only [specAlphaTerm]
-    exact if_neg fun hg => hp hg.2
+    exact ite_eq_right fun hg => hp hg.2
   · intro p
     simp only [specAlphaTerm, lowerTriangleShift]
     by_cases hg : 1 ≤ p.2
-    · rw [if_pos ⟨hg, by omega⟩]
+    · rw [ite_eq_left ⟨hg, by omega⟩]
       rw [norm_mul, norm_mul, norm_pow, norm_pow]
       have h1 : ‖c (p.1 + p.2) p.2‖ ≤ B := hc _ _
       have h2 : ‖q‖ ^ (p.1 + p.2 + p.2) = ‖q‖ ^ p.1 * ‖q‖ ^ p.2 * ‖q‖ ^ p.2 := by
@@ -1072,7 +1058,7 @@ private lemma summable_specAlphaTerm (hB : 0 ≤ B) (hc : ∀ N k, ‖c N k‖ �
             refine mul_le_mul h1 ?_ (by positivity) hB
             exact mul_le_mul_of_nonneg_left h3 (by positivity)
         _ = B * (‖q‖ ^ p.1 * (‖q‖ * ‖w‖) ^ p.2) := by ring
-    · rw [if_neg fun hcon => hg hcon.1, norm_zero]
+    · rw [ite_eq_right fun hcon => hg hcon.1, norm_zero]
       positivity
 
 set_option maxHeartbeats 4000000 in
@@ -1083,11 +1069,11 @@ private lemma summable_specTailTerm (hB : 0 ≤ B) (hc : ∀ N k, ‖c N k‖ �
   refine summable_of_lowerTriangleShift_bound (C := B) (norm_nonneg q) hq1 (norm_nonneg w⁻¹) hρ ?_ ?_
   · intro p hp
     simp only [specTailTerm]
-    exact if_neg fun hg => hp hg.2
+    exact ite_eq_right fun hg => hp hg.2
   · intro p
     simp only [specTailTerm, lowerTriangleShift]
     by_cases hg : 1 ≤ p.2
-    · rw [if_pos ⟨hg, by omega⟩]
+    · rw [ite_eq_left ⟨hg, by omega⟩]
       have h0 : p.1 + p.2 - p.2 = p.1 := by omega
       rw [h0, norm_mul, norm_mul, norm_pow, norm_pow]
       have h1 : ‖c (p.1 + p.2) p.2‖ ≤ B := hc _ _
@@ -1096,7 +1082,7 @@ private lemma summable_specTailTerm (hB : 0 ≤ B) (hc : ∀ N k, ‖c N k‖ �
             refine mul_le_mul_of_nonneg_right ?_ (by positivity)
             exact mul_le_mul_of_nonneg_right h1 (by positivity)
         _ = B * (‖q‖ ^ p.1 * ‖w⁻¹‖ ^ p.2) := by ring
-    · rw [if_neg fun hcon => hg hcon.1, norm_zero]
+    · rw [ite_eq_right fun hcon => hg hcon.1, norm_zero]
       positivity
 
 private lemma norm_neg_two_le_one : ‖(-2 : K)‖ ≤ 1 := by
@@ -1112,11 +1098,11 @@ private lemma summable_specGammaTerm (hB : 0 ≤ B) (hc : ∀ N k, ‖c N k‖ �
   refine summable_of_lowerTriangleShift_bound (C := B) (norm_nonneg q) hq1 (norm_nonneg q) hq1 ?_ ?_
   · intro p hp
     simp only [specGammaTerm]
-    exact if_neg fun hg => hp hg.2
+    exact ite_eq_right fun hg => hp hg.2
   · intro p
     simp only [specGammaTerm, lowerTriangleShift]
     by_cases hg : 1 ≤ p.2
-    · rw [if_pos ⟨hg, by omega⟩]
+    · rw [ite_eq_left ⟨hg, by omega⟩]
       rw [norm_mul, norm_mul, norm_pow]
       have h1 : ‖c (p.1 + p.2) p.2‖ ≤ B := hc _ _
       calc ‖(-2 : K)‖ * ‖c (p.1 + p.2) p.2‖ * ‖q‖ ^ (p.1 + p.2)
@@ -1124,7 +1110,7 @@ private lemma summable_specGammaTerm (hB : 0 ≤ B) (hc : ∀ N k, ‖c N k‖ �
             refine mul_le_mul_of_nonneg_right ?_ (by positivity)
             exact mul_le_mul norm_neg_two_le_one h1 (norm_nonneg _) zero_le_one
         _ = B * (‖q‖ ^ p.1 * ‖q‖ ^ p.2) := by rw [one_mul, ← pow_add]
-    · rw [if_neg fun hcon => hg hcon.1, norm_zero]
+    · rw [ite_eq_right fun hcon => hg hcon.1, norm_zero]
       positivity
 
 private lemma summable_totalSeriesTerm (hB : 0 ≤ B) (hc : ∀ N k, ‖c N k‖ ≤ B)
@@ -1151,8 +1137,8 @@ private lemma tsum_specAlphaTerm (hB : 0 ≤ B) (hc : ∀ N k, ‖c N k‖ ≤ B
   have hpM : p.1 + p.2 = M := Finset.HasAntidiagonal.mem_antidiagonal.mp hp
   simp only [specAlphaTerm]
   by_cases hg : 1 ≤ p.2 ∧ p.2 ≤ p.1
-  · rw [if_pos hg, if_pos hg, hpM]
-  · rw [if_neg hg, if_neg hg, zero_mul]
+  · rw [ite_eq_left hg, ite_eq_left hg, hpM]
+  · rw [ite_eq_right hg, ite_eq_right hg, zero_mul]
 
 set_option maxHeartbeats 4000000 in
 private lemma tsum_specTailTerm (hB : 0 ≤ B) (hc : ∀ N k, ‖c N k‖ ≤ B)
@@ -1163,7 +1149,7 @@ private lemma tsum_specTailTerm (hB : 0 ≤ B) (hc : ∀ N k, ‖c N k‖ ≤ B)
     by_contra hcon
     refine hp ?_
     simp only [specTailTerm]
-    refine if_neg fun hg => hcon (mem_range_lowerTriangleShift hg.2)
+    refine ite_eq_right fun hg => hcon (mem_range_lowerTriangleShift hg.2)
   rw [← lowerTriangleShift_injective.tsum_eq hsupport]
   have hcomp : Summable fun p : ℕ × ℕ => specTailTerm c w q (lowerTriangleShift p) :=
     (summable_specTailTerm hB hc hw hqw).comp_injective lowerTriangleShift_injective
@@ -1174,10 +1160,10 @@ private lemma tsum_specTailTerm (hB : 0 ≤ B) (hc : ∀ N k, ‖c N k‖ ≤ B)
   refine tsum_congr fun k => ?_
   simp only [specTailTerm, lowerTriangleShift]
   by_cases hk : 1 ≤ k
-  · rw [if_pos ⟨hk, by omega⟩, if_pos hk]
+  · rw [ite_eq_left ⟨hk, by omega⟩, ite_eq_left hk]
     have h0 : M + k - k = M := by omega
     rw [h0]
-  · rw [if_neg fun hcon => hk hcon.1, if_neg hk, zero_mul]
+  · rw [ite_eq_right fun hcon => hk hcon.1, ite_eq_right hk, zero_mul]
 
 set_option maxHeartbeats 4000000 in
 private lemma tsum_specGammaTerm (hB : 0 ≤ B) (hc : ∀ N k, ‖c N k‖ ≤ B)
@@ -1188,14 +1174,14 @@ private lemma tsum_specGammaTerm (hB : 0 ≤ B) (hc : ∀ N k, ‖c N k‖ ≤ B
   have hvanish : ∀ k ∉ Finset.Icc 1 N, specGammaTerm c q (N, k) = 0 := by
     intro k hk
     simp only [specGammaTerm]
-    refine if_neg fun hg => hk (Finset.mem_Icc.mpr ⟨hg.1, hg.2⟩)
+    refine ite_eq_right fun hg => hk (Finset.mem_Icc.mpr ⟨hg.1, hg.2⟩)
   rw [tsum_eq_sum hvanish]
   simp only [specGamma]
   rw [Finset.sum_mul]
   refine Finset.sum_congr rfl fun k hk => ?_
   have hk' := Finset.mem_Icc.mp hk
   simp only [specGammaTerm]
-  rw [if_pos ⟨hk'.1, hk'.2⟩]
+  rw [ite_eq_left ⟨hk'.1, hk'.2⟩]
 
 set_option maxHeartbeats 4000000 in
 
@@ -1209,12 +1195,12 @@ private lemma tsum_totalSeriesTerm (hB : 0 ≤ B) (hc : ∀ N k, ‖c N k‖ ≤
   have hvanish : ∀ k ∉ Finset.Icc 1 N, totalSeriesTerm c w q (N, k) = 0 := by
     intro k hk
     simp only [totalSeriesTerm]
-    refine if_neg fun hg => hk (Finset.mem_Icc.mpr ⟨hg.1, hg.2⟩)
+    refine ite_eq_right fun hg => hk (Finset.mem_Icc.mpr ⟨hg.1, hg.2⟩)
   rw [tsum_eq_sum hvanish, Finset.sum_mul]
   refine Finset.sum_congr rfl fun k hk => ?_
   have hk' := Finset.mem_Icc.mp hk
   simp only [totalSeriesTerm]
-  rw [if_pos ⟨hk'.1, hk'.2⟩]
+  rw [ite_eq_left ⟨hk'.1, hk'.2⟩]
 
 end Regroup
 

@@ -1,6 +1,3 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.EulerCharacteristic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Hom
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.DifferentialSquareZero
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.EulerCharacteristic.VanishingAboveCoverSize
@@ -77,7 +74,7 @@ theorem main
     rw [htS]
     have : r m = 0 := by
       simp only [hr]
-      haveI : Subsingleton (LinearMap.range (δ m)) := inferInstance
+      have : Subsingleton (LinearMap.range (δ m)) := inferInstance
       exact Module.finrank_zero_of_subsingleton
     rw [this, Nat.cast_zero, mul_zero]
 
@@ -250,21 +247,21 @@ theorem finrank_homology_eq (i : ℕ) : Module.finrank k ((cx F K).homology i) =
 
 theorem finite_homology (h : F.CechFinite K) (i : ℕ) : Module.Finite k ((cx F K).homology i) := by
   cases i with
-  | zero => obtain ⟨e⟩ := nonempty_equiv_H0 K F; haveI := h.1; exact Module.Finite.equiv e.symm
-  | succ i => obtain ⟨e⟩ := nonempty_homology_equiv_HSucc K F i; haveI := h.2 i; exact Module.Finite.equiv e.symm
+  | zero => obtain ⟨e⟩ := nonempty_equiv_H0 K F; have := h.1; exact Module.Finite.equiv e.symm
+  | succ i => obtain ⟨e⟩ := nonempty_homology_equiv_HSucc K F i; have := h.2 i; exact Module.Finite.equiv e.symm
 
 theorem subsingleton_homology_card_succ :
     Subsingleton ((cx F K).homology (Fintype.card K.ι + 1)) := by
   obtain ⟨e⟩ := nonempty_homology_equiv_HSucc K F (Fintype.card K.ι)
-  haveI := (F.subsingleton_HSucc_and_eulerChar_eq_sum_range_of_card_le K).2.2.1 (Fintype.card K.ι)
+  have := (F.subsingleton_HSucc_and_eulerChar_eq_sum_range_of_card_le K).2.2.1 (Fintype.card K.ι)
     (Nat.le_succ _)
   exact e.toEquiv.subsingleton
 
 end Ident
 
 theorem injective_homologyMap_zero : Function.Injective (HomologicalComplex.homologyMap (T S K).f 0) := by
-  haveI : Mono ((T S K).f.f 0) := (ModuleCat.mono_iff_injective _).mpr (cochainMap_injective S K 0)
-  haveI := HomologicalComplex.mono_homologyMap_of_mono_of_not_rel (T S K).f 0
+  have : Mono ((T S K).f.f 0) := (ModuleCat.mono_iff_injective _).mpr (cochainMap_injective S K 0)
+  have := HomologicalComplex.mono_homologyMap_of_mono_of_not_rel (T S K).f 0
     (fun i (h : i + 1 = 0) => by omega)
   exact (ModuleCat.mono_iff_injective _).mp inferInstance
 
@@ -277,9 +274,9 @@ theorem main (h₁ : F₁.CechFinite K) (h₂ : F₂.CechFinite K) (h₃ : F₃.
   let A : ℕ → Type u := fun i => (cx F₁ K).homology i
   let B : ℕ → Type u := fun i => (cx F₂ K).homology i
   let C : ℕ → Type u := fun i => (cx F₃ K).homology i
-  haveI hA : ∀ i, Module.Finite k (A i) := finite_homology K F₁ h₁
-  haveI hB : ∀ i, Module.Finite k (B i) := finite_homology K F₂ h₂
-  haveI hC : ∀ i, Module.Finite k (C i) := finite_homology K F₃ h₃
+  have hA : ∀ i, Module.Finite k (A i) := finite_homology K F₁ h₁
+  have hB : ∀ i, Module.Finite k (B i) := finite_homology K F₂ h₂
+  have hC : ∀ i, Module.Finite k (C i) := finite_homology K F₃ h₃
   let f : ∀ i, A i →ₗ[k] B i := fun i => (HomologicalComplex.homologyMap (T S K).f i).hom
   let g : ∀ i, B i →ₗ[k] C i := fun i => (HomologicalComplex.homologyMap (T S K).g i).hom
   let δ : ∀ i, C i →ₗ[k] A (i + 1) := fun i => (hT.δ i (i + 1) rfl).hom
@@ -290,7 +287,7 @@ theorem main (h₁ : F₁.CechFinite K) (h₂ : F₂.CechFinite K) (h₃ : F₃.
   have hδf : ∀ i, Function.Exact (δ i) (f (i + 1)) := fun i =>
     (ShortComplex.ShortExact.moduleCat_exact_iff_function_exact _).mp (hT.homology_exact₁ i (i + 1) rfl)
   have hf0 : Function.Injective (f 0) := injective_homologyMap_zero S K
-  haveI hAN : Subsingleton (A N) := subsingleton_homology_card_succ K F₁
+  have hAN : Subsingleton (A N) := subsingleton_homology_card_succ K F₁
   have key := LinearMap.sum_neg_one_pow_mul_finrank_eq_zero_of_exact A B C f g δ hf0 hfg hgδ hδf N hAN
 
   have key' : ∑ i ∈ Finset.range N, (-1 : ℤ) ^ i *

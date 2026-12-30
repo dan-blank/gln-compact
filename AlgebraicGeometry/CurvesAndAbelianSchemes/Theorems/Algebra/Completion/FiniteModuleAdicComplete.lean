@@ -46,7 +46,7 @@ theorem isAdicComplete_of_finite {R : Type*} [CommRing R] [IsNoetherianRing R] (
     [IsAdicComplete I R]
     (M : Type*) [AddCommGroup M] [Module R M] [Module.Finite R M] : IsAdicComplete I M := by
   obtain ⟨n, p, hp⟩ := Module.Finite.exists_fin' R M
-  haveI : IsAdicComplete I ((Fin n → R) ⧸ LinearMap.ker p) := isAdicComplete_of_finite_aux I _
+  have : IsAdicComplete I ((Fin n → R) ⧸ LinearMap.ker p) := isAdicComplete_of_finite_aux I _
   exact isAdicComplete_of_linearEquiv I (p.quotKerEquivOfSurjective hp)
 
 end SolFinComplete

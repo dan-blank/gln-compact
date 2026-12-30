@@ -1,12 +1,7 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.CurveModel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.IsCurveOver
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.CechSectionsOfDivisor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoAffineOpenCover
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothCurves.NongenericPointClosed
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.DivisorClassGroup
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.PlaceEvaluation
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.KaehlerModule
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.CurveModel.SectionValueAtPlace
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.PlaceEvaluation.Multiplicative
@@ -41,7 +36,7 @@ theorem algebraMap_germ_eq (W : X.Opens) (t : Γ(X, W)) (x y : X) (hx : x ∈ W)
 theorem section_eq_of_algebraMap_germ_eq (W : X.Opens) (t t' : Γ(X, W)) (x : X) (hx : x ∈ W)
     (h : algebraMap (X.presheaf.stalk x) X.functionField (X.presheaf.germ W x hx t) =
       algebraMap (X.presheaf.stalk x) X.functionField (X.presheaf.germ W x hx t')) : t = t' := by
-  haveI : Nonempty W := ⟨⟨x, hx⟩⟩
+  have : Nonempty W := ⟨⟨x, hx⟩⟩
   apply X.germToFunctionField_injective W
   rw [algebraMap_germ, algebraMap_germ] at h
   exact h
@@ -146,9 +141,9 @@ namespace PointsL8
 theorem eq_genericPoint_of_isField {C : Scheme.{u}} [IsIntegral C] (x : C)
     (hfield : IsField (C.presheaf.stalk x)) : x = genericPoint C := by
   obtain ⟨U, hU, hxU, -⟩ := exists_isAffineOpen_mem_and_subset (X := C) (x := x) (U := ⊤) trivial
-  haveI : Nonempty U := ⟨⟨_, hxU⟩⟩
-  letI := C.presheaf.algebra_section_stalk (⟨_, hxU⟩ : U)
-  haveI := hU.isLocalization_stalk ⟨_, hxU⟩
+  have : Nonempty U := ⟨⟨_, hxU⟩⟩
+  let := C.presheaf.algebra_section_stalk (⟨_, hxU⟩ : U)
+  have := hU.isLocalization_stalk ⟨_, hxU⟩
   have hbot : (hU.primeIdealOf ⟨_, hxU⟩).asIdeal = ⊥ := by
     rw [← Ideal.map_eq_bot_iff_of_injective (IsLocalization.injective (C.presheaf.stalk x)
       (hU.primeIdealOf ⟨_, hxU⟩).asIdeal.primeCompl_le_nonZeroDivisors),
@@ -173,7 +168,7 @@ theorem solution
     Function.Surjective ν.base ∧ ∀ z : C, z = genericPoint C ∨ IsClosed ({z} : Set C) := by
   classical
 
-  haveI : IsProper ν := by
+  have : IsProper ν := by
     have : IsProper (ν ≫ c) := hν ▸ inferInstance
     exact IsProper.of_comp ν c
   have hclosed : IsClosedMap ν.base := ν.isClosedMap
@@ -231,8 +226,8 @@ section Eval
 variable {F : Type} [Field F] [Algebra ℂ F]
 
 theorem isRational [IsCurveOver ℂ F] (v : Place ℂ F) : v.IsRational := by
-  haveI : Module.Finite ℂ v.ResidueField := IsCurveOver.finite_residueField v
-  haveI : Algebra.IsIntegral ℂ v.ResidueField := Algebra.IsIntegral.of_finite ℂ _
+  have : Module.Finite ℂ v.ResidueField := IsCurveOver.finite_residueField v
+  have : Algebra.IsIntegral ℂ v.ResidueField := Algebra.IsIntegral.of_finite ℂ _
   exact (IsAlgClosed.algebraMap_bijective_of_isIntegral (k := ℂ) (K := v.ResidueField)).2
 
 theorem evalAt_add (v : Place ℂ F) (hv : v.IsRational) {f g : F}
@@ -311,7 +306,7 @@ theorem exists_ringHom_forall_mem_and_evalAt_eq
           Place.evalAt v (θ φ) = (Scheme.ΓSpecIso (CommRingCat.of ℂ)).hom (((w v).1.appLE U ⊤ h) φ)) ∧
       ∀ c : ℂ, θ (algebraMap ℂ Γ(Y, U) c) = algebraMap ℂ F c := by
   classical
-  letI := pY.sectionsAlgebra U
+  let := pY.sectionsAlgebra U
   choose ξ hξ hξu using hB
   have hv : ∀ v : Place ℂ F, v.IsRational := isRational
   have hmul : ∀ φ ψ : Γ(Y, U), ξ (φ * ψ) = ξ φ * ξ ψ := fun φ ψ =>
@@ -375,7 +370,7 @@ theorem exists_ringHom_sections {R : Type} [CommRing R] (θ : R →+* F)
     intro r x hx
     rcases eq_genericPoint_or_isClosed M x with hgen | hcl
     · subst hgen
-      obtain ⟨W, hm, f, hf⟩ := TopCat.Presheaf.germ_exist (x := genericPoint M.C) M.C.presheaf (M.functionFieldEquiv (θ r))
+      obtain ⟨W, hm, f, hf⟩ := TopCat.Presheaf.exists_germ_eq (x := genericPoint M.C) M.C.presheaf (M.functionFieldEquiv (θ r))
       refine ⟨M.C.presheaf.germ W (genericPoint M.C) hm f, ?_⟩
       rw [← hf]
       change (M.C.presheaf.stalkSpecializes (genericPoint_specializes (genericPoint M.C)))
@@ -476,7 +471,7 @@ theorem exists_hom_piece (U : Y.Opens) (hU : IsAffineOpen U)
         (q : Spec (CommRingCat.of ℂ) ⟶ (goodOpen M S hS : Scheme.{0})), q ≫ (goodOpen M S hS).ι = p.1 →
         q ≫ W = (w (M.pointEquivPlace p)).1 := by
   classical
-  letI algU : Algebra ℂ Γ(Y, U) := pY.sectionsAlgebra U
+  let algU : Algebra ℂ Γ(Y, U) := pY.sectionsAlgebra U
 
   have hVne : ∀ (x : M.C), x ∈ goodOpen M S hS → (genericPoint M.C) ∈ goodOpen M S hS := fun x hx =>
     ((genericPoint_spec M.C).mem_open_set_iff (goodOpen M S hS).2).2 ⟨x, Set.mem_univ _, hx⟩
@@ -526,7 +521,7 @@ theorem exists_hom_piece (U : Y.Opens) (hU : IsAffineOpen U)
   have hpV : ⊤ ≤ p.1 ⁻¹ᵁ goodOpen M S hS := by
     rw [← hq, Scheme.Hom.comp_preimage, Scheme.Opens.ι_preimage_self]; simp
   have hxV : x ∈ goodOpen M S hS := (top_le_preimage_iff _ _).1 hpV
-  haveI : Nonempty ((goodOpen M S hS : Scheme.{0})) := ⟨⟨x, hxV⟩⟩
+  have : Nonempty ((goodOpen M S hS : Scheme.{0})) := ⟨⟨x, hxV⟩⟩
 
   set v : Place ℂ F := M.pointEquivPlace p with hvdef
   have hv : v = M.placeEquiv ⟨x, hxc⟩ := by
@@ -598,7 +593,7 @@ namespace MorphismOnAffinePieces
 
 theorem exists_mem_closedPoints {X : Scheme.{0}} (f : X ⟶ Spec (CommRingCat.of ℂ)) [LocallyOfFiniteType f] [Nonempty X] :
     ∃ x : X, x ∈ closedPoints X := by
-  haveI : JacobsonSpace X := LocallyOfFiniteType.jacobsonSpace f
+  have : JacobsonSpace X := LocallyOfFiniteType.jacobsonSpace f
   have h := JacobsonSpace.closure_inter_closedPoints_eq_closure (isOpen_univ.isLocallyClosed (X := X))
   rw [Set.univ_inter, closure_univ] at h
   by_contra hne
@@ -629,9 +624,9 @@ theorem solution
           (q : Spec (CommRingCat.of ℂ) ⟶ (V : Scheme.{0})), q ≫ V.ι = p.1 →
           q ≫ W = (w (M.pointEquivPlace p)).1 := by
   classical
-  letI := pY.sectionsAlgebra U
+  let := pY.sectionsAlgebra U
   have hS : ({v : Place ℂ F | ⊤ ≤ (w v).1 ⁻¹ᵁ U})ᶜ.Finite := by
-    simpa [Set.compl_setOf] using hA
+    simpa [Set.compl_ofPred] using hA
   obtain ⟨θ, hθ, hθc⟩ := exists_ringHom_forall_mem_and_evalAt_eq pY w U hB
   obtain ⟨Θ, hΘ, hΘu⟩ := exists_ringHom_sections M θ {v : Place ℂ F | ⊤ ≤ (w v).1 ⁻¹ᵁ U} hS
     (fun φ v hv => (hθ φ v hv).1)

@@ -1,4 +1,3 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.FreyCurve.TorsionGaloisIrreducibility
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.EllipticCurve.FrobeniusTrace
 
 open WeierstrassCurve WeierstrassCurve.Affine WeierstrassCurve.Affine.Point

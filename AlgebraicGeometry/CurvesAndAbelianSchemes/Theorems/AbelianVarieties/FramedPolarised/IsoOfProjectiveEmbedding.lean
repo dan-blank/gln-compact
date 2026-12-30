@@ -1,19 +1,12 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawProduct
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Rigidity.FactorThroughSection
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GlobalSections.ProperFlatPushforwardStructureSheaf
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.AbelianSchemes.JacobianFibre
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.AbelianSchemes.JacobianGeometricallyIntegralOverField
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.AbelianSchemes.JacobianBaseChangeToField
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.AbelianSchemes.JacobianIntegralOverField
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Rigidity.RigidityLemma
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.FramedPolarisedAbelianScheme
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Basic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.HilbertFunctor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackLocalSection
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.EndomorphismExtension
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjPresentation.Pullback
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjPresentation.IsoOfSameMorphism
 section
@@ -37,7 +30,7 @@ theorem inv_natural (M : RelativeGroupLaw R g) {T T' : Scheme.{u}}
     (t : T ⟶ Spec (CommRingCat.of R)) (t' : T' ⟶ Spec (CommRingCat.of R)) (ψ : T' ⟶ T) (hψ : ψ ≫ t = t')
     (x : SchemeHomOver t g) :
     schemeHomOverComp ψ hψ (M.inv t x) = M.inv t' (schemeHomOverComp ψ hψ x) := by
-  letI := M.pointGroup t'
+  let := M.pointGroup t'
   have h : M.mul t' (schemeHomOverComp ψ hψ (M.inv t x)) (schemeHomOverComp ψ hψ x) = M.one t' := by
     rw [← M.mul_natural t t' ψ hψ, M.inv_mul_cancel, M.one_natural]
   exact eq_inv_of_mul_eq_one_left h
@@ -95,7 +88,7 @@ theorem mul_of_defect_eq_one (L : RelativeGroupLaw R f) (M : RelativeGroupLaw R 
     {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (P Q : SchemeHomOver t f)
     (h : defect L M u hu t P Q = M.one t) :
     uPt u hu (L.mul t P Q) = M.mul t (uPt u hu P) (uPt u hu Q) := by
-  letI := M.pointGroup t
+  let := M.pointGroup t
   exact mul_inv_eq_one.mp h
 
 noncomputable def P₀ (f : A ⟶ Spec (CommRingCat.of R)) : SchemeHomOver (prodStr f f) f := ⟨pullback.fst f f, rfl⟩
@@ -121,50 +114,50 @@ theorem pair_comp_defect (L : RelativeGroupLaw R f) (M : RelativeGroupLaw R g) (
 
 theorem geometricallyReduced (hA : AbelianSchemePropertyBundle R f) : GeometricallyReduced f := by
   refine ⟨geometrically_iff_forall_fiberToSpecResidueField.mpr fun y => ?_⟩
-  haveI := (abelianSchemePropertyBundle_fibreStr hA y).geometricallyIntegral
+  have := (abelianSchemePropertyBundle_fibreStr hA y).geometricallyIntegral
   exact GeometricallyReduced.geometrically_isReduced (f := RelativeGroupLaw.fibreStr f y)
 
 theorem geometricallyConnected (hA : AbelianSchemePropertyBundle R f) : GeometricallyConnected f := by
   refine ⟨geometrically_iff_forall_fiberToSpecResidueField.mpr fun y => ?_⟩
-  haveI := (abelianSchemePropertyBundle_fibreStr hA y).geometricallyIntegral
+  have := (abelianSchemePropertyBundle_fibreStr hA y).geometricallyIntegral
   intro K _ z Z fst snd h
-  haveI : IrreducibleSpace Z :=
+  have : IrreducibleSpace Z :=
     GeometricallyIrreducible.geometrically_irreducibleSpace (f := RelativeGroupLaw.fibreStr f y) z fst snd h
   infer_instance
 
 theorem geometricallyReduced_prodStr (hA : AbelianSchemePropertyBundle R f) :
     GeometricallyReduced (prodStr f f) := by
-  haveI := hA.smooth
-  haveI := geometricallyReduced hA
+  have := hA.smooth
+  have := geometricallyReduced hA
   refine ⟨geometrically_iff_of_commRing.mpr fun K _ _ Y fst' snd' hY => ?_⟩
   set ι : Spec (CommRingCat.of K) ⟶ Spec (CommRingCat.of R) := Spec.map (CommRingCat.ofHom (algebraMap R K))
-  haveI : AlgebraicGeometry.IsReduced (pullback f ι) :=
+  have : AlgebraicGeometry.IsReduced (pullback f ι) :=
     GeometricallyReduced.geometrically_isReduced (f := f) ι (pullback.fst f ι) (pullback.snd f ι)
       (IsPullback.of_hasPullback f ι)
-  haveI : IsLocallyNoetherian (pullback f ι) := LocallyOfFiniteType.isLocallyNoetherian (pullback.snd f ι)
-  haveI : AlgebraicGeometry.IsReduced (pullback (pullback.fst f f) (pullback.fst f ι)) :=
+  have : IsLocallyNoetherian (pullback f ι) := LocallyOfFiniteType.isLocallyNoetherian (pullback.snd f ι)
+  have : AlgebraicGeometry.IsReduced (pullback (pullback.fst f f) (pullback.fst f ι)) :=
     GeometricallyReduced.isReduced_of_flat_of_isLocallyNoetherian
       (pullback.snd (pullback.fst f f) (pullback.fst f ι))
-  haveI : AlgebraicGeometry.IsReduced (pullback (pullback.fst f f ≫ f) ι) :=
+  have : AlgebraicGeometry.IsReduced (pullback (pullback.fst f f ≫ f) ι) :=
     isReduced_of_isOpenImmersion (pullbackRightPullbackFstIso f ι (pullback.fst f f)).inv
   exact isReduced_of_isOpenImmersion (hY.isoPullback).hom
 
 theorem geometricallyConnected_prodStr (hA : AbelianSchemePropertyBundle R f) :
     GeometricallyConnected (prodStr f f) := by
-  haveI := hA.smooth
-  haveI := geometricallyConnected hA
+  have := hA.smooth
+  have := geometricallyConnected hA
   exact GeometricallyConnected.comp _ _
 
 theorem surjective_app_prodStr (hA : AbelianSchemePropertyBundle R f) (U : (Spec (CommRingCat.of R)).Opens) :
     Function.Surjective ((prodStr f f).app U) := by
-  haveI := hA.proper
-  haveI := hA.smooth
-  haveI := geometricallyReduced_prodStr hA
-  haveI := geometricallyConnected_prodStr hA
+  have := hA.proper
+  have := hA.smooth
+  have := geometricallyReduced_prodStr hA
+  have := geometricallyConnected_prodStr hA
   exact (bijective_app_of_isProper_of_flat_of_geometricallyReduced_of_geometricallyConnected (prodStr f f) U).2
 
 theorem isClosedMap_prodStr (hA : AbelianSchemePropertyBundle R f) : IsClosedMap (prodStr f f) := by
-  haveI := hA.proper
+  have := hA.proper
   exact (prodStr f f).isClosedMap
 
 theorem comp_defect_eq (L : RelativeGroupLaw R f) (M : RelativeGroupLaw R g) (u : A ⟶ B) (hu : u ≫ g = f)
@@ -197,15 +190,15 @@ theorem geomPoint_comp_defect (hA : AbelianSchemePropertyBundle R f) (L : Relati
     {k : Type u} [Field k] [IsAlgClosed k] (σ : Spec (CommRingCat.of k) ⟶ Spec (CommRingCat.of R))
     (zbar : Spec (CommRingCat.of k) ⟶ pullback f f) (hz : zbar ≫ prodStr f f = σ) :
     zbar ≫ (defect L M u hu (prodStr f f) (P₀ f) (Q₀ f)).1 = σ ≫ (M.one (𝟙 (Spec (CommRingCat.of R)))).1 := by
-  haveI := hA.proper
-  haveI := hA.smooth
+  have := hA.proper
+  have := hA.smooth
   set D : SchemeHomOver (prodStr f f) g := defect L M u hu (prodStr f f) (P₀ f) (Q₀ f) with hD_def
   have hε : (L.one (𝟙 (Spec (CommRingCat.of R)))).1 ≫ f = 𝟙 _ := (L.one (𝟙 (Spec (CommRingCat.of R)))).2
   have heB : (M.one (𝟙 (Spec (CommRingCat.of R)))).1 ≫ g = 𝟙 _ := (M.one (𝟙 (Spec (CommRingCat.of R)))).2
 
   have hcondA : pullback.fst f σ ≫ f = pullback.snd f σ ≫ σ := pullback.condition
   have hAk : AbelianSchemePropertyBundle k (pullback.snd f σ) := hA.baseChange_of_field σ
-  haveI : IsIntegral (pullback f σ) := hAk.isIntegral_of_field
+  have : IsIntegral (pullback f σ) := hAk.isIntegral_of_field
   have hLone : (L.one (pullback.fst f σ ≫ f)).1 =
       pullback.snd f σ ≫ σ ≫ (L.one (𝟙 (Spec (CommRingCat.of R)))).1 := by
     rw [one_coe L, hcondA, Category.assoc]
@@ -464,8 +457,8 @@ theorem solution
       (X'.L.one (𝟙 (Spec (CommRingCat.of S)))).1 ≫ X'.frame.toProj)
     (hP : ∀ i, (X.P i).1 ≫ X.frame.toProj = (X'.P i).1 ≫ X'.frame.toProj) :
     FramedPolarisedAbelianScheme.Iso X X' := by
-  haveI : IsClosedImmersion X'.frame.toProj := X'.frame_isClosedImmersion
-  haveI : IsProper X'.f := X'.bundle.proper
+  have : IsClosedImmersion X'.frame.toProj := X'.frame_isClosedImmersion
+  have : IsProper X'.f := X'.bundle.proper
 
   have hone' : (X.L.one (𝟙 (Spec (CommRingCat.of S)))).1 ≫ e₀.hom = (X'.L.one (𝟙 (Spec (CommRingCat.of S)))).1 := by
     rw [← cancel_mono X'.frame.toProj, Category.assoc, he₀ι, hone]

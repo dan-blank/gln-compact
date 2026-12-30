@@ -1,24 +1,8 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationPicZero
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisedAbelianScheme
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.MonoidalLocalization
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.TensorPower
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionsTensorBasic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionZeroSchemeBasic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.GroupObject
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.LineBundles.TheoremOfTheSquare
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.AbelianSchemes.JacobianIntegralOverField
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.AbelianSchemes.JacobianGeometricallyIntegralOverField
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ZeroScheme.IdealPullbackMonoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModuleTensor.ZeroSchemeIdealIsoMonoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.TensorMonoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ZeroScheme.IdealTensorProduct
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.RationalPoints.SectionThroughClosedPoint
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Morphisms.JacobsonOfFiniteType
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ZeroScheme.FrameOffSupportMonoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ZeroScheme.GenericPointNotInSupportMonoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.LineBundles.CubeBasePointFree
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.TensorSectionsMonoidal
 section
@@ -222,7 +206,7 @@ theorem pairFrames [IsAlgClosed k] [IsProper t] [IsIntegral X] [IsCommMonObj (Ov
     ∃ (N : ℕ) (σ : Fin (N + 1) → Γ(L ⊗ L, ⊤)) (U : Fin (N + 1) → X.Opens),
       iSup U = ⊤ ∧ ∀ i, Scheme.Modules.IsFrameOn (σ i) (U i) := by
   classical
-  haveI : JacobsonSpace X := jacobsonSpace_of_locallyOfFiniteType t
+  have : JacobsonSpace X := jacobsonSpace_of_locallyOfFiniteType t
   let D : Set X := ((Scheme.Modules.zeroSchemeIdeal θ).support : Set X)
   have hDc : IsClosed D := (Scheme.Modules.zeroSchemeIdeal θ).support.isClosed
   have hD : D ≠ Set.univ := fun h =>
@@ -286,7 +270,7 @@ theorem pairFrames [IsAlgClosed k] [IsProper t] [IsIntegral X] [IsCommMonObj (Ov
       exact hne'.ne_empty this.symm
     exact hx (Set.mem_iUnion.2 ⟨⟨x, hxc⟩, hsOf x hxc⟩)
 
-  haveI : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace t
+  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace t
   obtain ⟨F, hF⟩ := isCompact_univ.elim_finite_subcover (fun u : CP => (W u : Set X)) (fun u => (W u).isOpen)
     hcov.symm.le
   have hFne : F.Nonempty := by
@@ -315,7 +299,7 @@ theorem geometricallyConnected_of_geometricallyIntegral {X Y : Scheme.{u}} (f : 
   have h : geometrically (IrreducibleSpace ·) f := by
     rw [← GeometricallyIrreducible.eq_geometrically]; infer_instance
   refine ⟨fun K _ y Z fst snd hp => ?_⟩
-  haveI : IrreducibleSpace Z := h y fst snd hp
+  have : IrreducibleSpace Z := h y fst snd hp
   infer_instance
 
 theorem bijective_app {X : Scheme.{u}} {M N : X.Modules} (e : M ≅ N) (W : X.Opens) :
@@ -382,20 +366,20 @@ theorem solution
     (𝓝 : A.Modules) (e : 𝓝 ≅ 𝓜 ⊗ 𝓜) :
     ∃ (N : ℕ) (σ : Fin (N + 1) → Γ(𝓝, ⊤)) (U : Fin (N + 1) → A.Opens),
       iSup U = ⊤ ∧ ∀ i, Scheme.Modules.IsFrameOn (σ i) (U i) := by
-  haveI : IsProper f := hA.proper
-  haveI : IsIntegral A := hA.isIntegral_of_field
-  haveI : GeometricallyIntegral f := hA.geometricallyIntegral
-  letI : GrpObj (Over.mk f) := L.grpObjOverMk
-  haveI : IsProper (Over.mk f : Over (Spec (CommRingCat.of k))).hom := ‹IsProper f›
-  haveI : GeometricallyIntegral (Over.mk f : Over (Spec (CommRingCat.of k))).hom := ‹GeometricallyIntegral f›
-  haveI : IsCommMonObj (Over.mk f) := isCommMonObj_of_isProper_of_geometricallyIntegral (Over.mk f)
+  have : IsProper f := hA.proper
+  have : IsIntegral A := hA.isIntegral_of_field
+  have : GeometricallyIntegral f := hA.geometricallyIntegral
+  let : GrpObj (Over.mk f) := L.grpObjOverMk
+  have : IsProper (Over.mk f : Over (Spec (CommRingCat.of k))).hom := ‹IsProper f›
+  have : GeometricallyIntegral (Over.mk f : Over (Spec (CommRingCat.of k))).hom := ‹GeometricallyIntegral f›
+  have : IsCommMonObj (Over.mk f) := isCommMonObj_of_isProper_of_geometricallyIntegral (Over.mk f)
   have hgc : GeometricallyConnected f := geometricallyConnected_of_geometricallyIntegral f
   have hsq := fun x y =>
     AlgebraicGeometry.Scheme.Modules.forall_nonempty_pullback_translate_tensor_iso_monoidalV2 k f hA.smooth hA.proper hgc 𝓜 h𝓜 x y
   obtain ⟨m, hm⟩ : ∃ m : Γ(𝓜, ⊤), m ≠ 0 := by
-    letI : Algebra k Γ(A, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ le_top).hom.toAlgebra
-    letI : Module k Γ(𝓜, ⊤) := Module.compHom _ (algebraMap k Γ(A, ⊤))
-    haveI : Nontrivial Γ(𝓜, ⊤) := Module.nontrivial_of_finrank_pos hpos
+    let : Algebra k Γ(A, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ le_top).hom.toAlgebra
+    let : Module k Γ(𝓜, ⊤) := Module.compHom _ (algebraMap k Γ(A, ⊤))
+    have : Nontrivial Γ(𝓜, ⊤) := Module.nontrivial_of_finrank_pos hpos
     exact exists_ne 0
   obtain ⟨θ, hθ⟩ := exists_unitHom_ne_zero 𝓜 m hm
   obtain ⟨N, σ, U, hU, hfr⟩ := pairFrames f 𝓜 h𝓜 hsq θ hθ
@@ -472,7 +456,7 @@ theorem geometricallyConnected_of_geometricallyIntegral {X Y : Scheme.{u}} (f : 
   have h : geometrically (IrreducibleSpace ·) f := by
     rw [← GeometricallyIrreducible.eq_geometrically]; infer_instance
   refine ⟨fun K _ y Z fst snd hp => ?_⟩
-  haveI : IrreducibleSpace Z := h y fst snd hp
+  have : IrreducibleSpace Z := h y fst snd hp
   infer_instance
 
 theorem bijective_app {X : Scheme.{u}} {M N : X.Modules} (e : M ≅ N) (W : X.Opens) :
@@ -540,22 +524,22 @@ theorem solution
     ∃ (N : ℕ) (σ : Fin (N + 1) → Γ(𝓝, ⊤)) (U : Fin (N + 1) → A.Opens),
       iSup U = ⊤ ∧ ∀ i, Scheme.Modules.IsFrameOn (σ i) (U i) := by
 
-  haveI : IsProper f := hA.proper
-  haveI : IsIntegral A := hA.isIntegral_of_field
-  haveI : GeometricallyIntegral f := hA.geometricallyIntegral
-  letI : GrpObj (Over.mk f) := L.grpObjOverMk
-  haveI : IsProper (Over.mk f : Over (Spec (CommRingCat.of k))).hom := ‹IsProper f›
-  haveI : GeometricallyIntegral (Over.mk f : Over (Spec (CommRingCat.of k))).hom := ‹GeometricallyIntegral f›
-  haveI : IsCommMonObj (Over.mk f) := isCommMonObj_of_isProper_of_geometricallyIntegral (Over.mk f)
+  have : IsProper f := hA.proper
+  have : IsIntegral A := hA.isIntegral_of_field
+  have : GeometricallyIntegral f := hA.geometricallyIntegral
+  let : GrpObj (Over.mk f) := L.grpObjOverMk
+  have : IsProper (Over.mk f : Over (Spec (CommRingCat.of k))).hom := ‹IsProper f›
+  have : GeometricallyIntegral (Over.mk f : Over (Spec (CommRingCat.of k))).hom := ‹GeometricallyIntegral f›
+  have : IsCommMonObj (Over.mk f) := isCommMonObj_of_isProper_of_geometricallyIntegral (Over.mk f)
   have hgc : GeometricallyConnected f := geometricallyConnected_of_geometricallyIntegral f
 
   have hsq := fun x y =>
     AlgebraicGeometry.Scheme.Modules.forall_nonempty_pullback_translate_tensor_iso_monoidalV2 k f hA.smooth hA.proper hgc 𝓜 h𝓜 x y
 
   obtain ⟨m, hm⟩ : ∃ m : Γ(𝓜, ⊤), m ≠ 0 := by
-    letI : Algebra k Γ(A, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ le_top).hom.toAlgebra
-    letI : Module k Γ(𝓜, ⊤) := Module.compHom _ (algebraMap k Γ(A, ⊤))
-    haveI : Nontrivial Γ(𝓜, ⊤) := Module.nontrivial_of_finrank_pos hpos
+    let : Algebra k Γ(A, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ le_top).hom.toAlgebra
+    let : Module k Γ(𝓜, ⊤) := Module.compHom _ (algebraMap k Γ(A, ⊤))
+    have : Nontrivial Γ(𝓜, ⊤) := Module.nontrivial_of_finrank_pos hpos
     exact exists_ne 0
   obtain ⟨θ, hθ⟩ := exists_unitHom_ne_zero 𝓜 m hm
 

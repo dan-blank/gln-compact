@@ -1,8 +1,4 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.BirationalGroupLaws.NeronGeneralizationInProduct
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.BirationalGroupLaws.NeronFibrewiseDenseOpen
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.BirationalGroupLaws.NeronGroupLawOfDenseFibres
 section
 namespace FermatProofs.NeronDenseFibreOpenOfMulImmersion
@@ -109,7 +105,7 @@ theorem six_denseIn {X W : Type*} [TopologicalSpace X] [TopologicalSpace W]
   have hBo : IsOpen B := (hX'.preimage hp₂).preimage hι.continuous
   have hMo : IsOpen M := hX'.preimage hm
   have hUW' : UW = A ∩ B ∩ M := by
-    ext w; simp only [hUW, hA, hB, hM, Set.mem_setOf_eq, Set.mem_inter_iff, Set.mem_preimage, and_assoc]
+    ext w; simp only [hUW, hA, hB, hM, Set.mem_ofPred_eq, Set.mem_inter_iff, Set.mem_preimage, and_assoc]
 
   have hιF : DenseIn (Set.range ι) F := h₁.mono fun _ h => h.1.1
   have hΦF : DenseIn (Set.range Φ) F := h₁.mono fun _ h => h.1.2
@@ -263,7 +259,7 @@ theorem isLocalization_away {ϖ : R} (hϖ : Irreducible ϖ) : IsLocalization.Awa
 
 scoped instance isOpenImmersion_specGenericFibreInclusion : IsOpenImmersion (specGenericFibreInclusion R K) := by
   obtain ⟨ϖ, hϖ⟩ := IsDiscreteValuationRing.exists_irreducible R
-  haveI := isLocalization_away R K hϖ
+  have := isLocalization_away R K hϖ
   exact IsOpenImmersion.of_isLocalization ϖ
 
 theorem range_specGenericFibreInclusion :
@@ -351,7 +347,7 @@ theorem MulRel.genericFibreRestrict_snd_eq [IsIso e.1] {T : Scheme.{u}} {t : T �
     genericFibreRestrict R K f t b = genericFibreRestrict R K f t b' := by
   unfold MulRel at h h'
   rw [hτ, ha, h'] at h
-  letI := LXK.pointGroup (pullback.snd t (specGenericFibreInclusion R K))
+  let := LXK.pointGroup (pullback.snd t (specGenericFibreInclusion R K))
   exact comp_e_injective (mul_left_cancel h).symm
 
 theorem MulRel.genericFibreRestrict_fst_eq [IsIso e.1] {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)}
@@ -361,7 +357,7 @@ theorem MulRel.genericFibreRestrict_fst_eq [IsIso e.1] {T : Scheme.{u}} {t : T �
     genericFibreRestrict R K f t a = genericFibreRestrict R K f t a' := by
   unfold MulRel at h h'
   rw [hτ, hb, h'] at h
-  letI := LXK.pointGroup (pullback.snd t (specGenericFibreInclusion R K))
+  let := LXK.pointGroup (pullback.snd t (specGenericFibreInclusion R K))
   exact comp_e_injective (mul_right_cancel h).symm
 
 theorem mulRel_iff_display (U : (pullback f f).Opens) (τ : SchemeHomOver (U.ι ≫ pullback.fst f f ≫ f) f)
@@ -490,7 +486,7 @@ theorem inv_natural {S : Type u} [CommRing S] {A : Scheme.{u}} {g : A ⟶ Spec (
     (G : RelativeGroupLaw S g) {T T' : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of S))
     (t' : T' ⟶ Spec (CommRingCat.of S)) (ψ : T' ⟶ T) (hψ : ψ ≫ t = t') (x : SchemeHomOver t g) :
     GoodReductionJacobian.schemeHomOverComp ψ hψ (G.inv t x) = G.inv t' (GoodReductionJacobian.schemeHomOverComp ψ hψ x) := by
-  letI := G.pointGroup t'
+  let := G.pointGroup t'
   have h : G.mul t' (GoodReductionJacobian.schemeHomOverComp ψ hψ (G.inv t x))
       (GoodReductionJacobian.schemeHomOverComp ψ hψ x) = G.one t' := by
     rw [← G.mul_natural, G.inv_mul_cancel, G.one_natural]
@@ -782,10 +778,10 @@ theorem main
         Dense ((Subtype.val : {q : ↑(pullback f f) // (pullback.snd f f).base q = x} → ↑(pullback f f)) ⁻¹'
             ((pullback.lift (f := f) (g := f) m.1 (W.ι ≫ pullback.snd f f)
             (m.2.trans (by rw [Category.assoc, pullback.condition]))).base '' {w | W.ι.base w ∈ U}))) := by
-  haveI : IsLocallyNoetherian (pullback f f) := LocallyOfFiniteType.isLocallyNoetherian (pullback.fst f f ≫ f)
-  haveI : CompactSpace ↑(pullback f f) := QuasiCompact.compactSpace_of_compactSpace (pullback.fst f f ≫ f)
-  haveI := hΦ
-  haveI := hΨ
+  have : IsLocallyNoetherian (pullback f f) := LocallyOfFiniteType.isLocallyNoetherian (pullback.fst f f ≫ f)
+  have : CompactSpace ↑(pullback f f) := QuasiCompact.compactSpace_of_compactSpace (pullback.fst f f ≫ f)
+  have := hΦ
+  have := hΨ
   set Φ := pullback.lift (f := f) (g := f) (W.ι ≫ pullback.fst f f) m.1
     ((Category.assoc _ _ _).trans m.2.symm) with hΦdef
   set Ψ := pullback.lift (f := f) (g := f) m.1 (W.ι ≫ pullback.snd f f)
@@ -933,7 +929,7 @@ theorem main
   have hopen_gen : IsOpen {a : X | f.base a ≠ IsLocalRing.closedPoint R} := by
     have : IsClosed {a : X | f.base a = IsLocalRing.closedPoint R} :=
       (IsLocalRing.isClosed_singleton_closedPoint R).preimage f.continuous
-    simpa [Set.compl_setOf] using this.isOpen_compl
+    simpa [Set.compl_ofPred] using this.isOpen_compl
   have hX'₁ : ∀ x : X, f.base x ≠ IsLocalRing.closedPoint R → x ∈ X' := by
     intro x hx
     exact interior_maximal (fun a (ha : a ∈ {a : X | f.base a ≠ IsLocalRing.closedPoint R}) => hGgen a ha)

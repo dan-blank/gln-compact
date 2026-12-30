@@ -1,7 +1,4 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.DimensionTheory.KrullHeightDimensionFormula
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.KrullDimension.AffineOpenIntegral
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_ringKrullDim_stalk_add_topologicalKrullDim_closure_of_isIntegral
 
@@ -49,8 +46,8 @@ theorem topologicalKrullDim_le_of_forall_exists_isOpenEmbedding {X : Type u} [To
     Order.krullDim_eq_iSup_coheight]
   refine iSup_le fun x => ?_
   obtain ⟨U, _, g, hg, ⟨y, rfl⟩, hU⟩ := h x
-  haveI : QuasiSober U := hg.quasiSober
-  haveI : T0Space U := hg.isEmbedding.t0Space
+  have : QuasiSober U := hg.quasiSober
+  have : T0Space U := hg.isEmbedding.t0Space
   rw [hg.coheight_eq (x := y)]
   calc (↑(Order.coheight y) : WithBot ℕ∞) ≤ Order.krullDim U := Order.coheight_le_krullDim _
     _ = topologicalKrullDim U :=
@@ -103,10 +100,10 @@ theorem chart_numbers {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of k)) [IsIn
       ringKrullDim (X.presheaf.stalk x) = h ∧
       topologicalKrullDim (PrimeSpectrum.zeroLocus
         (((hU.primeIdealOf ⟨x, hx⟩).asIdeal : Ideal Γ(X, U)) : Set Γ(X, U))) = ((n - h : ℕ) : WithBot ℕ∞) := by
-  haveI : Nonempty U := ⟨⟨x, hx⟩⟩
-  letI := chartAlgebra f U
-  haveI := chart_finiteType f hU
-  haveI : IsNoetherianRing Γ(X, U) := Algebra.FiniteType.isNoetherianRing k Γ(X, U)
+  have : Nonempty U := ⟨⟨x, hx⟩⟩
+  let := chartAlgebra f U
+  have := chart_finiteType f hU
+  have : IsNoetherianRing Γ(X, U) := Algebra.FiniteType.isNoetherianRing k Γ(X, U)
   set p : PrimeSpectrum Γ(X, U) := hU.primeIdealOf ⟨x, hx⟩ with hp
 
   have hX : topologicalKrullDim X = ringKrullDim Γ(X, U) :=
@@ -115,20 +112,20 @@ theorem chart_numbers {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of k)) [IsIn
   have hdf := Ideal.height_add_ringKrullDim_quotient_eq_ringKrullDim_of_finiteType k p.asIdeal
 
   have hfin : p.asIdeal.height ≠ ⊤ := by
-    haveI : p.asIdeal.FiniteHeight := inferInstance
+    have : p.asIdeal.FiniteHeight := inferInstance
     exact Ideal.height_ne_top (Ideal.IsPrime.ne_top inferInstance)
   obtain ⟨h, hh⟩ := ENat.ne_top_iff_exists.mp hfin
 
   obtain ⟨n, hn⟩ : ∃ n : ℕ, ringKrullDim Γ(X, U) = n := by
     obtain ⟨m, hm, -⟩ := Ideal.exists_le_maximal p.asIdeal (Ideal.IsPrime.ne_top inferInstance)
-    haveI := hm
+    have := hm
     have hdm := Ideal.height_add_ringKrullDim_quotient_eq_ringKrullDim_of_finiteType k m
     have h0 : ringKrullDim (Γ(X, U) ⧸ m) = 0 := by
-      letI : Field (Γ(X, U) ⧸ m) := Ideal.Quotient.field m
+      let : Field (Γ(X, U) ⧸ m) := Ideal.Quotient.field m
       exact ringKrullDim_eq_zero_of_field _
     rw [h0, add_zero] at hdm
     have hmfin : m.height ≠ ⊤ := by
-      haveI : m.FiniteHeight := inferInstance
+      have : m.FiniteHeight := inferInstance
       exact Ideal.height_ne_top hm.ne_top
     obtain ⟨n, hn⟩ := ENat.ne_top_iff_exists.mp hmfin
     exact ⟨n, by rw [← hdm, ← hn]; rfl⟩
@@ -136,8 +133,8 @@ theorem chart_numbers {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of k)) [IsIn
   obtain ⟨hquot, hle⟩ := eq_sub_of_natCast_add_eq h n _ hdf
   refine ⟨n, h, hle, hX.trans hn, ?_, ?_⟩
   ·
-    letI := X.presheaf.algebra_section_stalk (⟨x, hx⟩ : U)
-    haveI := hU.isLocalization_stalk ⟨x, hx⟩
+    let := X.presheaf.algebra_section_stalk (⟨x, hx⟩ : U)
+    have := hU.isLocalization_stalk ⟨x, hx⟩
     rw [IsLocalization.AtPrime.ringKrullDim_eq_height p.asIdeal (X.presheaf.stalk x), ← hh]
     rfl
   · rw [topologicalKrullDim_zeroLocus, hquot]
@@ -173,7 +170,7 @@ theorem closure_le {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of k)) [IsInteg
     (x : X) (n h : ℕ) (hXn : topologicalKrullDim X = n)
     (hxh : ringKrullDim (X.presheaf.stalk x) = h) :
     topologicalKrullDim (closure ({x} : Set X)) ≤ ((n - h : ℕ) : WithBot ℕ∞) := by
-  haveI : QuasiSober (closure ({x} : Set X)) :=
+  have : QuasiSober (closure ({x} : Set X)) :=
     (IsClosedEmbedding.subtypeVal isClosed_closure).quasiSober
   refine topologicalKrullDim_le_of_forall_exists_isOpenEmbedding _ fun c => ?_
 

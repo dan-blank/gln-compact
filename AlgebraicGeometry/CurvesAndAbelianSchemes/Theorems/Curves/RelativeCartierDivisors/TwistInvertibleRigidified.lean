@@ -1,16 +1,8 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.Rigidification
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.Tensor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.Dual
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CartierDivisors.TwistModule
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.RelativeCartierDivisor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RelativeCartierDivisors.IdealInvertible
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleIdealSheaves.SectionKernelInvertible
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleIdealSheaves.Power
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleIdealSheaves.ModuleInvertible
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleIdealSheaves.InverseModuleInvertible
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_rigidify
@@ -78,8 +70,8 @@ theorem solution
 
   have hσq : RelPicard.rigSection c t ε ≫ pullback.snd c t = 𝟙 T := by
     simp only [RelPicard.rigSection, pullback.lift_snd]
-  haveI := smoothOfRelativeDimension_isStableUnderBaseChange (n := 1)
-  haveI : SmoothOfRelativeDimension 1 (pullback.snd c t) :=
+  have := smoothOfRelativeDimension_isStableUnderBaseChange (n := 1)
+  have : SmoothOfRelativeDimension 1 (pullback.snd c t) :=
     MorphismProperty.pullback_snd (P := @SmoothOfRelativeDimension 1) _ _ inferInstance
   have hJ : (RelPicard.sectionIdeal c ε t).IsInvertible :=
     Scheme.Hom.isInvertible_ker_of_comp_eq_id (RelPicard.rigSection c t ε) hσq

@@ -1,6 +1,4 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Flatness.FiniteTypeApproximation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.NoetherianApproximation.FinitePresentationModel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Descent.SeparatedFiniteTypeModel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Descent.ProperFiniteTypeModel
@@ -26,9 +24,9 @@ theorem flat_pullback_snd_Spec_iff {A₀ B R : Type u} [CommRing A₀] [CommRing
 
 theorem flat_tensor_of_le {A₀ A B : Type u} [CommRing A₀] [CommRing A] [CommRing B] [Algebra A₀ A] [Algebra A₀ B]
     (T' T : Subalgebra A₀ A) (h : T' ≤ T) [Module.Flat T' (T' ⊗[A₀] B)] : Module.Flat T (T ⊗[A₀] B) := by
-  letI : Algebra T' T := (Subalgebra.inclusion h).toAlgebra
-  haveI : IsScalarTower A₀ T' T := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  haveI : Module.Flat T (T ⊗[T'] (T' ⊗[A₀] B)) := inferInstance
+  let : Algebra T' T := (Subalgebra.inclusion h).toAlgebra
+  have : IsScalarTower A₀ T' T := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  have : Module.Flat T (T ⊗[T'] (T' ⊗[A₀] B)) := inferInstance
   exact Module.Flat.of_linearEquiv (TensorProduct.AlgebraTensorModule.cancelBaseChange A₀ T' T T B).symm
 
 end FlatDesc21
@@ -43,28 +41,28 @@ theorem solution
   classical
   set gA := Spec.map (CommRingCat.ofHom (algebraMap A₀ A)) with hgA
 
-  haveI : CompactSpace ↥X := by
+  have : CompactSpace ↥X := by
     constructor
     rw [← Set.preimage_univ (f := f.base)]
     exact QuasiCompact.isCompact_preimage (f := f) _ isOpen_univ isCompact_univ
   let 𝒰₀ := X.affineCover.finiteSubcover
   let 𝒰 : X.OpenCover := 𝒰₀.copy 𝒰₀.I₀ (fun i => Spec Γ(𝒰₀.X i, ⊤)) (fun i => (𝒰₀.X i).isoSpec.inv ≫ 𝒰₀.f i)
     (Equiv.refl _) (fun i => (𝒰₀.X i).isoSpec.symm) (fun i => rfl)
-  haveI : Fintype 𝒰.I₀ := show Fintype 𝒰₀.I₀ from inferInstance
+  have : Fintype 𝒰.I₀ := show Fintype 𝒰₀.I₀ from inferInstance
 
   let B : 𝒰.I₀ → Type u := fun i => Γ(𝒰₀.X i, ⊤)
   let φ : ∀ i, CommRingCat.of A₀ ⟶ Γ(𝒰₀.X i, ⊤) := fun i => Spec.preimage (𝒰.f i ≫ f)
-  letI alg : ∀ i, Algebra A₀ (B i) := fun i => (φ i).hom.toAlgebra
+  let alg : ∀ i, Algebra A₀ (B i) := fun i => (φ i).hom.toAlgebra
   have comp_eq_chart : ∀ i, 𝒰.f i ≫ f = Spec.map (CommRingCat.ofHom (algebraMap A₀ (B i))) := by
     intro i
     exact (Spec.map_preimage (𝒰.f i ≫ f)).symm
-  haveI hfp : ∀ i, Algebra.FinitePresentation A₀ (B i) := by
+  have hfp : ∀ i, Algebra.FinitePresentation A₀ (B i) := by
     intro i
     have h1 : LocallyOfFinitePresentation (𝒰.f i ≫ f) := inferInstance
     rw [comp_eq_chart] at h1
     exact RingHom.finitePresentation_algebraMap.mp ((HasRingHomProperty.Spec_iff (P := @LocallyOfFinitePresentation)).mp h1)
 
-  haveI hflA : ∀ i, Module.Flat A (A ⊗[A₀] B i) := by
+  have hflA : ∀ i, Module.Flat A (A ⊗[A₀] B i) := by
     intro i
     rw [← flat_pullback_snd_Spec_iff, ← hgA]
     have key : Flat (pullback.snd (𝒰.f i ≫ f) gA) := by
@@ -87,7 +85,7 @@ theorem solution
     apply Algebra.adjoin_mono
     intro x hx
     exact Finset.mem_union_right _ (Finset.mem_biUnion.2 ⟨i, Finset.mem_univ i, hx⟩)
-  haveI hflT : ∀ i, Module.Flat T (T ⊗[A₀] B i) := fun i =>
+  have hflT : ∀ i, Module.Flat T (T ⊗[A₀] B i) := fun i =>
     haveI := (hTi i).2.2
     flat_tensor_of_le (Ti i) T (hle i)
   refine ⟨T, hTfg, hsT, ?_⟩
@@ -99,7 +97,6 @@ theorem solution
     rw [Scheme.Pullback.openCoverOfLeft_f]
     first
       | exact (pullback.lift_snd _ _ _).trans (Category.comp_id _)
-      | (erw [pullback.lift_snd]; exact Category.comp_id _)
   have key : Flat (pullback.snd (Spec.map (CommRingCat.ofHom (algebraMap A₀ (B i)))) gT) := by
     rw [hgT, flat_pullback_snd_Spec_iff]; exact hflT i
   rw [h1]
@@ -168,7 +165,7 @@ lemma package {A₀ B A : Type u} [CommRing A₀] [CommRing B] [CommRing A] [Alg
     ∃ (T : Subalgebra A₀ A), T.FG ∧ (↑s : Set A) ⊆ T ∧
       ∃ (X₀ : Scheme.{u}) (f₀ : X₀ ⟶ Spec (CommRingCat.of ↥T)) (π : X ⟶ X₀),
         IsProper f₀ ∧ Flat f₀ ∧ IsPullback π g f₀ (Spec.map (CommRingCat.ofHom (algebraMap ↥T A))) := by
-  haveI : Algebra.FiniteType B ↥T₄ := (Subalgebra.fg_iff_finiteType _).mp hT₄
+  have : Algebra.FiniteType B ↥T₄ := (Subalgebra.fg_iff_finiteType _).mp hT₄
   have hFT : Algebra.FiniteType A₀ ↥T₄ := Algebra.FiniteType.trans (S := B) inferInstance inferInstance
   exact ⟨T₄.restrictScalars A₀, (Subalgebra.fg_iff_finiteType _).mpr hFT, hs, X₀, f₀, π, h1, h2, h3⟩
 
@@ -186,31 +183,31 @@ theorem solution
 
   obtain ⟨T₁, hT₁, hsT₁, X₁, f₁, π₁, hlfp₁, hqc₁, hqs₁, sq₁⟩ :=
     AlgebraicGeometry.exists_fg_subalgebra_isPullback_of_locallyOfFinitePresentation (A₀ := A₀) g s
-  haveI := hlfp₁; haveI := hqc₁; haveI := hqs₁
-  haveI : Algebra.FiniteType A₀ ↥T₁ := (Subalgebra.fg_iff_finiteType _).mp hT₁
+  have := hlfp₁; have := hqc₁; have := hqs₁
+  have : Algebra.FiniteType A₀ ↥T₁ := (Subalgebra.fg_iff_finiteType _).mp hT₁
 
-  haveI : IsSeparated (pullback.snd f₁ (Spec.map (CommRingCat.ofHom (algebraMap ↥T₁ A)))) :=
+  have : IsSeparated (pullback.snd f₁ (Spec.map (CommRingCat.ofHom (algebraMap ↥T₁ A)))) :=
     (iff_of_isPullback (P := @IsSeparated) sq₁).mpr inferInstance
   obtain ⟨T₂, hT₂, -, hsep₂⟩ :=
     AlgebraicGeometry.IsSeparated.exists_fg_subalgebra_of_isSeparated_pullback_snd (A := A) f₁ ∅
-  haveI := hsep₂
-  haveI : Algebra.FiniteType ↥T₁ ↥T₂ := (Subalgebra.fg_iff_finiteType _).mp hT₂
-  haveI : Algebra.FiniteType A₀ ↥T₂ := Algebra.FiniteType.trans (S := ↥T₁) inferInstance inferInstance
-  haveI : IsNoetherianRing ↥T₂ := Algebra.FiniteType.isNoetherianRing A₀ ↥T₂
+  have := hsep₂
+  have : Algebra.FiniteType ↥T₁ ↥T₂ := (Subalgebra.fg_iff_finiteType _).mp hT₂
+  have : Algebra.FiniteType A₀ ↥T₂ := Algebra.FiniteType.trans (S := ↥T₁) inferInstance inferInstance
+  have : IsNoetherianRing ↥T₂ := Algebra.FiniteType.isNoetherianRing A₀ ↥T₂
   let κ₂ := Spec.map (CommRingCat.ofHom (algebraMap ↥T₁ ↥T₂))
   let f₂ := pullback.snd f₁ κ₂
   obtain ⟨π₂, sq₂⟩ := exists_isPullback_of_fac sq₁ κ₂ (Spec.map (CommRingCat.ofHom (algebraMap ↥T₂ A)))
     (specMap_algebraMap_comp T₂)
-  haveI : LocallyOfFinitePresentation f₂ := MorphismProperty.pullback_snd (P := @LocallyOfFinitePresentation) _ _ hlfp₁
-  haveI : QuasiCompact f₂ := MorphismProperty.pullback_snd (P := @QuasiCompact) _ _ hqc₁
+  have : LocallyOfFinitePresentation f₂ := MorphismProperty.pullback_snd (P := @LocallyOfFinitePresentation) _ _ hlfp₁
+  have : QuasiCompact f₂ := MorphismProperty.pullback_snd (P := @QuasiCompact) _ _ hqc₁
 
-  haveI : Flat (pullback.snd f₂ (Spec.map (CommRingCat.ofHom (algebraMap ↥T₂ A)))) :=
+  have : Flat (pullback.snd f₂ (Spec.map (CommRingCat.ofHom (algebraMap ↥T₂ A)))) :=
     (iff_of_isPullback (P := @Flat) sq₂).mpr inferInstance
   obtain ⟨T₃, hT₃, -, hflat₃⟩ :=
     AlgebraicGeometry.Flat.exists_fg_subalgebra_of_flat_pullback_snd (A := A) f₂ ∅
 
   obtain ⟨t₃, ht₃⟩ := hT₃
-  haveI : IsProper (pullback.snd f₂ (Spec.map (CommRingCat.ofHom (algebraMap ↥T₂ A)))) :=
+  have : IsProper (pullback.snd f₂ (Spec.map (CommRingCat.ofHom (algebraMap ↥T₂ A)))) :=
     (iff_of_isPullback (P := @IsProper) sq₂).mpr inferInstance
   obtain ⟨T₄, hT₄, hs₄, hprop₄⟩ :=
     AlgebraicGeometry.IsProper.exists_fg_subalgebra_of_isProper_pullback_snd (A := A) f₂ t₃
@@ -218,10 +215,10 @@ theorem solution
   let κ₄ : Spec (CommRingCat.of ↥T₄) ⟶ Spec (CommRingCat.of ↥T₂) :=
     Spec.map (CommRingCat.ofHom (algebraMap ↥T₂ ↥T₄ : ↥T₂ →+* ↥T₄))
   let f₄ := pullback.snd f₂ κ₄
-  haveI := hprop₄
+  have := hprop₄
 
-  haveI : Flat f₄ := by
-    haveI := hflat₃
+  have : Flat f₄ := by
+    have := hflat₃
     let κ₃ : Spec (CommRingCat.of ↥T₃) ⟶ Spec (CommRingCat.of ↥T₂) :=
       Spec.map (CommRingCat.ofHom (algebraMap ↥T₂ ↥T₃ : ↥T₂ →+* ↥T₃))
     let κ₃₄ : Spec (CommRingCat.of ↥T₄) ⟶ Spec (CommRingCat.of ↥T₃) :=

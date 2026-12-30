@@ -1,6 +1,4 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.StalkNormalDiscreteValuation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_Smooth_isDiscreteValuationRing_stalk_of_forall_specializes
 set_option autoImplicit false
@@ -18,7 +16,7 @@ theorem solution
     AlgebraicGeometry.Smooth.isDomain_and_isIntegrallyClosed_stalk_of_isDiscreteValuationRing R t η
   refine ⟨hdom, ?_⟩
 
-  haveI : IsLocallyNoetherian T := LocallyOfFiniteType.isLocallyNoetherian t
+  have : IsLocallyNoetherian T := LocallyOfFiniteType.isLocallyNoetherian t
   obtain ⟨ϖ, hϖ⟩ := IsDiscreteValuationRing.exists_irreducible R
 
   let g : CommRingCat.of R ⟶ (Spec (CommRingCat.of R)).presheaf.stalk (t.base η) :=
@@ -64,15 +62,15 @@ theorem solution
     exact h2
 
   have hgreg : IsSMulRegular ((Spec (CommRingCat.of R)).presheaf.stalk (t.base η)) (g.hom ϖ) := by
-    letI : Algebra Γ(Spec (CommRingCat.of R), ⊤) ((Spec (CommRingCat.of R)).presheaf.stalk (t.base η)) :=
+    let : Algebra Γ(Spec (CommRingCat.of R), ⊤) ((Spec (CommRingCat.of R)).presheaf.stalk (t.base η)) :=
       ((Spec (CommRingCat.of R)).presheaf.germ ⊤ (t.base η) trivial).hom.toAlgebra
-    haveI := (isAffineOpen_top (Spec (CommRingCat.of R))).isLocalization_stalk ⟨t.base η, trivial⟩
-    haveI : IsDomain Γ(Spec (CommRingCat.of R), ⊤) :=
+    have := (isAffineOpen_top (Spec (CommRingCat.of R))).isLocalization_stalk ⟨t.base η, trivial⟩
+    have : IsDomain Γ(Spec (CommRingCat.of R), ⊤) :=
       Function.Injective.isDomain (Scheme.ΓSpecIso (CommRingCat.of R)).hom.hom
         (Scheme.ΓSpecIso (CommRingCat.of R)).commRingCatIsoToRingEquiv.injective
     have hle := ((isAffineOpen_top (Spec (CommRingCat.of R))).primeIdealOf
       ⟨t.base η, trivial⟩).asIdeal.primeCompl_le_nonZeroDivisors
-    haveI : IsDomain ((Spec (CommRingCat.of R)).presheaf.stalk (t.base η)) :=
+    have : IsDomain ((Spec (CommRingCat.of R)).presheaf.stalk (t.base η)) :=
       IsLocalization.isDomain_of_le_nonZeroDivisors _ hle
     have hne : g.hom ϖ ≠ 0 := by
       intro h0
@@ -85,10 +83,10 @@ theorem solution
       exact hϖ.ne_zero ((Scheme.ΓSpecIso (CommRingCat.of R)).symm.commRingCatIsoToRingEquiv.injective
         (by rw [map_zero]; exact this))
     exact (IsRegular.of_ne_zero hne).left.isSMulRegular
-  haveI hflat : (t.stalkMap η).hom.Flat := Flat.stalkMap t η
+  have hflat : (t.stalkMap η).hom.Flat := Flat.stalkMap t η
   have hreg : IsSMulRegular (T.presheaf.stalk η) (φ.hom ϖ) := by
-    letI := (t.stalkMap η).hom.toAlgebra
-    haveI : Module.Flat ((Spec (CommRingCat.of R)).presheaf.stalk (t.base η)) (T.presheaf.stalk η) := hflat
+    let := (t.stalkMap η).hom.toAlgebra
+    have : Module.Flat ((Spec (CommRingCat.of R)).presheaf.stalk (t.base η)) (T.presheaf.stalk η) := hflat
     exact hgreg.of_flat
   have hne0 : φ.hom ϖ ≠ 0 := by
     intro h0
@@ -103,7 +101,7 @@ theorem solution
   have hdim : ringKrullDim (T.presheaf.stalk η) ≤ 1 := by
     rw [← IsLocalRing.maximalIdeal_height_eq_ringKrullDim]
     exact_mod_cast hht
-  haveI : Ring.KrullDimLE 1 (T.presheaf.stalk η) := Ring.krullDimLE_iff.mpr hdim
+  have : Ring.KrullDimLE 1 (T.presheaf.stalk η) := Ring.krullDimLE_iff.mpr hdim
 
   have hm0 : IsLocalRing.maximalIdeal (T.presheaf.stalk η) ≠ ⊥ := by
     intro h

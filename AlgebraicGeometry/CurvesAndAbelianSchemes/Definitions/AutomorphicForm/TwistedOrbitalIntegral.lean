@@ -27,24 +27,24 @@ theorem locallyCompactSpace_tensor [LocallyCompactSpace A] : LocallyCompactSpace
   IsModuleTopology.locallyCompactSpaceOfFinite A (M := L ⊗[K] A)
 
 theorem isTopologicalGroup_tensorGL : IsTopologicalGroup (GL (Fin 2) (L ⊗[K] A)) := by
-  haveI := isTopologicalRing_tensor K L A
+  have := isTopologicalRing_tensor K L A
   infer_instance
 
 theorem t2Space_tensorGL [T2Space A] : T2Space (GL (Fin 2) (L ⊗[K] A)) := by
-  haveI := isTopologicalRing_tensor K L A
-  haveI := t2Space_tensor K L A
-  haveI : T2Space (Matrix (Fin 2) (Fin 2) (L ⊗[K] A)) :=
+  have := isTopologicalRing_tensor K L A
+  have := t2Space_tensor K L A
+  have : T2Space (Matrix (Fin 2) (Fin 2) (L ⊗[K] A)) :=
     inferInstanceAs (T2Space (Fin 2 → Fin 2 → L ⊗[K] A))
   exact Units.isEmbedding_embedProduct.t2Space
 
 theorem locallyCompactSpace_tensorGL [T2Space A] [LocallyCompactSpace A] :
     LocallyCompactSpace (GL (Fin 2) (L ⊗[K] A)) := by
-  haveI := isTopologicalRing_tensor K L A
-  haveI := t2Space_tensor K L A
-  haveI := locallyCompactSpace_tensor K L A
-  haveI : T2Space (Matrix (Fin 2) (Fin 2) (L ⊗[K] A)) :=
+  have := isTopologicalRing_tensor K L A
+  have := t2Space_tensor K L A
+  have := locallyCompactSpace_tensor K L A
+  have : T2Space (Matrix (Fin 2) (Fin 2) (L ⊗[K] A)) :=
     inferInstanceAs (T2Space (Fin 2 → Fin 2 → L ⊗[K] A))
-  haveI : LocallyCompactSpace (Matrix (Fin 2) (Fin 2) (L ⊗[K] A)) :=
+  have : LocallyCompactSpace (Matrix (Fin 2) (Fin 2) (L ⊗[K] A)) :=
     inferInstanceAs (LocallyCompactSpace (Fin 2 → Fin 2 → L ⊗[K] A))
   exact Units.isClosedEmbedding_embedProduct.locallyCompactSpace
 
@@ -91,7 +91,7 @@ theorem isCompact_piIntegers : IsCompact (piIntegers K L v) :=
     isCompact_iff_compactSpace.2 (AdelicHaar.compactSpace_adicCompletionIntegers (𝓞 L) L w.1)
 
 theorem isOpen_piIntegers : IsOpen (piIntegers K L v) := by
-  haveI := HeightOneSpectrum.Extension.finite (𝓞 K) K L (𝓞 L) v
+  have := HeightOneSpectrum.Extension.finite (𝓞 K) K L (𝓞 L) v
   exact isOpen_set_pi Set.finite_univ fun w _ =>
     (AdelicHaar.fact_isOpen_adicCompletionIntegers (𝓞 L) L).out w.1
 
@@ -142,13 +142,13 @@ theorem one_mem_semiLocalIntegralSet :
   one_mem_integralUnitsSet (zero_mem_semiLocalIntegers K L v) (one_mem_semiLocalIntegers K L v)
 
 theorem isCompact_semiLocalIntegralSet : IsCompact (semiLocalIntegralSet K L v) := by
-  haveI := isTopologicalRing_tensor K L (v.adicCompletion K)
-  haveI := t2Space_tensor K L (v.adicCompletion K)
+  have := isTopologicalRing_tensor K L (v.adicCompletion K)
+  have := t2Space_tensor K L (v.adicCompletion K)
   exact isCompact_integralUnitsSet (isCompact_semiLocalIntegers K L v)
 
 theorem isOpen_semiLocalIntegralSet : IsOpen (semiLocalIntegralSet K L v) := by
-  haveI := isTopologicalRing_tensor K L (v.adicCompletion K)
-  haveI := t2Space_tensor K L (v.adicCompletion K)
+  have := isTopologicalRing_tensor K L (v.adicCompletion K)
+  have := t2Space_tensor K L (v.adicCompletion K)
   exact isOpen_integralUnitsSet (isOpen_semiLocalIntegers K L v)
 
 def semiLocalIntegralCompacts : PositiveCompacts (GL (Fin 2) (L ⊗[K] v.adicCompletion K)) where
@@ -160,8 +160,8 @@ def semiLocalIntegralCompacts : PositiveCompacts (GL (Fin 2) (L ⊗[K] v.adicCom
 
 theorem isSemiLocalTestFn_indicator_semiLocalIntegralSet :
     IsSemiLocalTestFn K L v ((semiLocalIntegralSet K L v).indicator fun _ => (1 : ℂ)) := by
-  haveI := t2Space_tensorGL K L (v.adicCompletion K)
-  haveI : R1Space (GL (Fin 2) (L ⊗[K] v.adicCompletion K)) := T2Space.r1Space
+  have := t2Space_tensorGL K L (v.adicCompletion K)
+  have : R1Space (GL (Fin 2) (L ⊗[K] v.adicCompletion K)) := T2Space.r1Space
   exact ⟨isLocallyConstant_indicator_one (isOpen_semiLocalIntegralSet K L v)
       (isCompact_semiLocalIntegralSet K L v).isClosed,
     HasCompactSupport.intro (isCompact_semiLocalIntegralSet K L v) fun _ hg => by simp [hg]⟩
@@ -176,17 +176,17 @@ def semiLocalHaar :
 theorem isHaarMeasure_semiLocalHaar :
     @Measure.IsHaarMeasure (GL (Fin 2) (L ⊗[K] v.adicCompletion K)) _ _
       (glBorelOf (L ⊗[K] v.adicCompletion K)) (semiLocalHaar K L v) := by
-  letI := glBorelOf (L ⊗[K] v.adicCompletion K)
-  haveI := borelSpace_glBorelOf (L ⊗[K] v.adicCompletion K)
-  haveI := isTopologicalGroup_tensorGL K L (v.adicCompletion K)
-  haveI := locallyCompactSpace_tensorGL K L (v.adicCompletion K)
+  let := glBorelOf (L ⊗[K] v.adicCompletion K)
+  have := borelSpace_glBorelOf (L ⊗[K] v.adicCompletion K)
+  have := isTopologicalGroup_tensorGL K L (v.adicCompletion K)
+  have := locallyCompactSpace_tensorGL K L (v.adicCompletion K)
   exact Measure.isHaarMeasure_haarMeasure _
 
 theorem semiLocalHaar_semiLocalIntegralSet :
     semiLocalHaar K L v (semiLocalIntegralSet K L v) = 1 := by
-  letI := glBorelOf (L ⊗[K] v.adicCompletion K)
-  haveI := borelSpace_glBorelOf (L ⊗[K] v.adicCompletion K)
-  haveI := isTopologicalGroup_tensorGL K L (v.adicCompletion K)
+  let := glBorelOf (L ⊗[K] v.adicCompletion K)
+  have := borelSpace_glBorelOf (L ⊗[K] v.adicCompletion K)
+  have := isTopologicalGroup_tensorGL K L (v.adicCompletion K)
   exact Measure.haarMeasure_self
 
 end SemiLocal

@@ -1,19 +1,9 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawKernel
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.EndomorphismExtension
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.AlgebraicGroupStructure.JacobianProperFiniteIndexAbelianSubvariety
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.TorsionSubschemes.JacobianTorsionPointCardinality
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.RelativeDimensionPreconnected
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.AlgebraicGroupStructure.JacobianIdentityComponentFiniteIndex
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmoothRelativeDimension.KrullDimensionLowerBound
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmoothRelativeDimension.KrullDimensionUpperBound
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Topology.KrullDimension.ProperClosedSubset
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IdealSheaves.ReducedInducedSubscheme
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GeometricProperties.ReducedPerfectField
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IntegralReduced.ReducedOfSmooth
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_eq_of_forall_isTorsionPoint_pow_schemeHomOverComp_eq
 attribute [-instance] GoodReductionJacobian.RelativeGroupLaw.isIso_endKerStr_schemeHomOverId AlgebraicGeometry.Scheme.PresheafOfModules.symmetricCategory SheafOfModules.instFaithfulRingSheafPModToPMod SheafOfModules.symmetricCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalClosed SheafOfModules.instFullRingSheafPModToPMod SheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.Modules.symmetricCategory SheafOfModules.monoidalClosed SheafOfModules.instIsLocalizationPModRingSheafSheafifyFunctorPresheafW SheafOfModules.sheafifyFunctor_monoidal AlgebraicGeometry.Scheme.Modules.monoidalClosed AlgebraicGeometry.instMonoidalPresheafOfModulesModulesSheafify AlgebraicGeometry.Scheme.Modules.monoidalCategory PresheafOfModules.instMonoidalClosed PresheafOfModules.InternalHom.instModuleCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies PresheafOfModules.InternalHom.instModuleCarrierObjOppositeRingCatCompCommRingCatForget₂RingHomCarrierCarrierAbPresheaf PresheafOfModules.InternalHom.instSMulCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies AlgebraicGeometry.Scheme.Hom.opensMapFinal AlgebraicGeometry.RelPicard.RigidifiedLineBundle.setoid AlgebraicGeometry.RelPicard.RigidifiedLineBundle.instInhabited AlgebraicGeometry.OModulePresheaf.isScalarTower AlgebraicGeometry.Scheme.OrderedAffineCover.instLinearOrder AlgebraicGeometry.OModulePresheaf.module AlgebraicGeometry.Scheme.OrderedAffineCover.instFintype AlgebraicGeometry.Scheme.OrderedAffineCover.instFintypeIdx AlgebraicGeometry.OModulePresheaf.addCommGroup AlgebraicGeometry.Scheme.OrderedAffineCover.instDecidableEqIdx AlgebraicGeometry.OModulePresheaf.moduleSections TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup
@@ -61,7 +51,7 @@ abbrev cg (hc : LN.IsCommutative) {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.
 theorem nsmul_eq_pow {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k)) (n : ℕ)
     (x : SchemeHomOver t gN) :
     LN.nsmul t n x = (letI := LN.pointGroup t; x ^ n) := by
-  letI := LN.pointGroup t
+  let := LN.pointGroup t
   induction n with
   | zero => rfl
   | succ n ih => rw [LN.nsmul_succ, ih, pow_succ]; rfl
@@ -102,7 +92,7 @@ theorem inv_natural {T T' : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k))
     (x : SchemeHomOver t gN) :
     GoodReductionJacobian.schemeHomOverComp ψ hψ (LN.inv t x) =
       LN.inv t' (GoodReductionJacobian.schemeHomOverComp ψ hψ x) := by
-  letI := LN.pointGroup t'
+  let := LN.pointGroup t'
   have h : GoodReductionJacobian.schemeHomOverComp ψ hψ (LN.inv t x) *
       GoodReductionJacobian.schemeHomOverComp ψ hψ x = 1 := by
     show LN.mul t' _ _ = LN.one t'
@@ -138,7 +128,7 @@ theorem transl_comp (s s' : SchemeHomOver pt gN) :
   exact h
 
 scoped instance isIso_transl (s : SchemeHomOver pt gN) : IsIso (transl LN s) := by
-  letI := LN.pointGroup pt
+  let := LN.pointGroup pt
   refine ⟨⟨transl LN (LN.inv pt s), ?_, ?_⟩⟩
   · rw [transl_comp, show LN.mul pt (LN.inv pt s) s = LN.one pt from LN.inv_mul_cancel pt s,
       transl_one]
@@ -168,7 +158,7 @@ theorem comp_invN {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of k)} (x : Sche
   exact congrArg Subtype.val h
 
 theorem invN_invN : invN LN ≫ invN LN = 𝟙 N := by
-  letI := LN.pointGroup gN
+  let := LN.pointGroup gN
   have h := comp_invN LN (LN.inv gN RelativeGroupLaw.idPoint)
   rw [show LN.inv gN (LN.inv gN RelativeGroupLaw.idPoint) = RelativeGroupLaw.idPoint from
     inv_inv (RelativeGroupLaw.idPoint : SchemeHomOver gN gN)] at h
@@ -212,7 +202,7 @@ include mul_mem inv_mem in
 
 theorem transl_image_subgroupLocus {h : SchemeHomOver pt gN} (hh : h ∈ H) :
     (transl LN h) '' clS H = clS H := by
-  letI := LN.pointGroup pt
+  let := LN.pointGroup pt
   apply Set.Subset.antisymm
   · rintro _ ⟨_, ⟨x, hx, rfl⟩, rfl⟩
     rw [translation_underlyingPoint]
@@ -236,7 +226,7 @@ theorem transl_image_Zcl {h : SchemeHomOver pt gN} (hh : h ∈ H) :
 include inv_mem in
 
 theorem inv_image_subgroupLocus : (invN LN) '' clS H = clS H := by
-  letI := LN.pointGroup pt
+  let := LN.pointGroup pt
   apply Set.Subset.antisymm
   · rintro _ ⟨_, ⟨x, hx, rfl⟩, rfl⟩
     rw [inversion_underlyingPoint]
@@ -396,7 +386,7 @@ theorem range_mulMap_subset :
   set Z := Zcl H with hZ
   let P : Scheme.{u} := pullback (redι Z ≫ gN) (redι Z ≫ gN)
   let gP : P ⟶ Spec (CommRingCat.of k) := pullback.fst (redι Z ≫ gN) (redι Z ≫ gN) ≫ redι Z ≫ gN
-  haveI : JacobsonSpace P := LocallyOfFiniteType.jacobsonSpace gP
+  have : JacobsonSpace P := LocallyOfFiniteType.jacobsonSpace gP
   let M : P ⟶ N := mulMap LN Z
 
   have hcl : closedPoints P ⊆ M ⁻¹' (Z : Set N) := by
@@ -436,9 +426,9 @@ theorem range_mulMap_subset :
   exact this
 
 scoped instance isReduced_pullback (Z : Closeds N) : IsReduced (pullback (redι Z ≫ gN) (redι Z ≫ gN) : Scheme.{u}) := by
-  haveI : GeometricallyReduced (redι Z ≫ gN) :=
+  have : GeometricallyReduced (redι Z ≫ gN) :=
     AlgebraicGeometry.GeometricallyReduced.of_isReduced_of_perfectField _
-  haveI : IsLocallyNoetherian (redSub Z) := LocallyOfFiniteType.isLocallyNoetherian (redι Z ≫ gN)
+  have : IsLocallyNoetherian (redSub Z) := LocallyOfFiniteType.isLocallyNoetherian (redι Z ≫ gN)
   infer_instance
 
 abbrev Zs : Scheme.{u} := redSub (Zcl H)
@@ -588,7 +578,7 @@ theorem natCard_torsion_le {G M : Type*} [CommGroup G] [Group M] (κ : M →* G)
     (hcov : ∀ x : G, x ^ n = 1 → ∃ s ∈ S₁, ∃ b : M, x = s * κ b) :
     Nat.card {x : G // x ^ n = 1} ≤ Nat.card S₁ * Nat.card {b : M // b ^ n = 1} := by
   classical
-  haveI : Finite S₁ := hS₁.to_subtype
+  have : Finite S₁ := hS₁.to_subtype
 
   have hch : ∀ x : {x : G // x ^ n = 1}, ∃ s : S₁, ∃ b : M, (x : G) = s * κ b := by
     intro x
@@ -601,13 +591,13 @@ theorem natCard_torsion_le {G M : Type*} [CommGroup G] [Group M] (κ : M →* G)
   have hbase : ∀ x : {x : G // x ^ n = 1}, sc (base (sc x) x) = sc x := by
     intro x
     have h : ∃ y : {x : G // x ^ n = 1}, sc y = sc x := ⟨x, rfl⟩
-    simp only [base, dif_pos h]
+    simp only [base, dite_eq_left h]
     exact Classical.choose_spec h
   have hbase' : ∀ x x' : {x : G // x ^ n = 1}, sc x = sc x' → base (sc x) x = base (sc x') x' := by
     intro x x' hxx
     have h : ∃ y : {x : G // x ^ n = 1}, sc y = sc x := ⟨x, rfl⟩
     have h' : ∃ y : {x : G // x ^ n = 1}, sc y = sc x' := ⟨x', rfl⟩
-    simp only [base, dif_pos h, dif_pos h']
+    simp only [base, dite_eq_left h, dite_eq_left h']
     congr 1
     rw [hxx]
 
@@ -673,7 +663,7 @@ def primePowerTorsionPoints : Set (SchemeHomOver (𝟙 (Spec (CommRingCat.of K))
 
 theorem mem_primePowerTorsionPoints_iff (x : SchemeHomOver pt f) :
     x ∈ primePowerTorsionPoints L p ↔ ∃ j : ℕ, (letI := L.pointGroup pt; x ^ (p ^ j) = 1) := by
-  simp only [primePowerTorsionPoints, Set.mem_setOf_eq, isTorsionPoint_iff_pow]
+  simp only [primePowerTorsionPoints, Set.mem_ofPred_eq, isTorsionPoint_iff_pow]
 
 theorem one_mem_primePowerTorsionPoints : L.one pt ∈ primePowerTorsionPoints L p :=
   ⟨0, L.isTorsionPoint_unit pt _⟩
@@ -681,7 +671,7 @@ theorem one_mem_primePowerTorsionPoints : L.one pt ∈ primePowerTorsionPoints L
 include hc in
 theorem mul_mem_primePowerTorsionPoints (x y : SchemeHomOver pt f) (hx : x ∈ primePowerTorsionPoints L p) (hy : y ∈ primePowerTorsionPoints L p) :
     L.mul pt x y ∈ primePowerTorsionPoints L p := by
-  letI := cg L hc pt
+  let := cg L hc pt
   rw [mem_primePowerTorsionPoints_iff] at hx hy ⊢
   obtain ⟨j, hj⟩ := hx
   obtain ⟨i, hi⟩ := hy
@@ -693,7 +683,7 @@ theorem mul_mem_primePowerTorsionPoints (x y : SchemeHomOver pt f) (hx : x ∈ p
     one_mul]
 
 theorem inv_mem_primePowerTorsionPoints (x : SchemeHomOver pt f) (hx : x ∈ primePowerTorsionPoints L p) : L.inv pt x ∈ primePowerTorsionPoints L p := by
-  letI := L.pointGroup pt
+  let := L.pointGroup pt
   rw [mem_primePowerTorsionPoints_iff] at hx ⊢
   obtain ⟨j, hj⟩ := hx
   refine ⟨j, ?_⟩
@@ -719,8 +709,8 @@ theorem nonempty_A : Nonempty A := by
 include L hA in
 
 theorem isIrreducible_univ_A : IsIrreducible (Set.univ : Set A) := by
-  haveI := hA.proper
-  haveI := preconnectedSpace_A hA
+  have := hA.proper
+  have := preconnectedSpace_A hA
   obtain ⟨G₀, i, L₀, hopen, hclosed, hirr, hrange, -, -, -⟩ :=
     GoodReductionJacobian.RelativeGroupLaw.exists_isOpenImmersion_irreducibleSpace_range_eq_connectedComponent_finiteIndex
       K L
@@ -732,28 +722,28 @@ include hc hA hp hpK in
 
 theorem closure_torsion_eq_univ : (Zcl (primePowerTorsionPoints L p) : Set A) = Set.univ := by
   classical
-  haveI := hA.proper
-  haveI := hA.smooth
-  haveI := preconnectedSpace_A hA
+  have := hA.proper
+  have := hA.smooth
+  have := preconnectedSpace_A hA
   set H := primePowerTorsionPoints L p with hH
   have one_mem : L.one pt ∈ H := one_mem_primePowerTorsionPoints L p
   have mul_mem : ∀ x y, x ∈ H → y ∈ H → L.mul pt x y ∈ H := mul_mem_primePowerTorsionPoints L hc p
   have inv_mem : ∀ x, x ∈ H → L.inv pt x ∈ H := inv_mem_primePowerTorsionPoints L p
 
   let LZ := zariskiClosureGroupLaw L hc H one_mem mul_mem inv_mem
-  haveI : IsProper (gZ H) := inferInstance
+  have : IsProper (gZ H) := inferInstance
   obtain ⟨B, fB, LB, d, ιB, hcB, hbB, hsmB, hciB, hhomB, S₀, hS₀, hcov⟩ :=
     GoodReductionJacobian.RelativeGroupLaw.exists_abelianSchemePropertyBundle_isClosedImmersion_finiteIndex_of_isProper
       K LZ
-  haveI := hsmB
-  haveI := hciB
+  have := hsmB
+  have := hciB
 
   obtain ⟨g, hg⟩ := AlgebraicGeometry.Smooth.exists_smoothOfRelativeDimension_of_preconnectedSpace f
-  haveI := hg
+  have := hg
 
   let κ : SchemeHomOver fB f := NeronModelInfra.schemeHomOverComp ιB (ιZ' H)
   have hκ1 : κ.1 = ιB.1 ≫ ιZ H := rfl
-  haveI : IsClosedImmersion κ.1 := by rw [hκ1]; infer_instance
+  have : IsClosedImmersion κ.1 := by rw [hκ1]; infer_instance
   let κpt : SchemeHomOver pt fB → SchemeHomOver pt f := fun b => NeronModelInfra.schemeHomOverComp b κ
   have hκpt : ∀ b, κpt b = toN H (NeronModelInfra.schemeHomOverComp b ιB) := fun b =>
     (NeronModelInfra.schemeHomOverComp_assoc b ιB (ιZ' H)).symm
@@ -765,8 +755,8 @@ theorem closure_torsion_eq_univ : (Zcl (primePowerTorsionPoints L p) : Set A) = 
     intro b b' hbb
     have := congrArg Subtype.val hbb
     exact Subtype.ext ((cancel_mono κ.1).mp this)
-  letI iG : CommGroup (SchemeHomOver pt f) := cg L hc pt
-  letI iM : CommGroup (SchemeHomOver pt fB) := cg LB hcB pt
+  let iG : CommGroup (SchemeHomOver pt f) := cg L hc pt
+  let iM : CommGroup (SchemeHomOver pt fB) := cg LB hcB pt
   let κh : SchemeHomOver pt fB →* SchemeHomOver pt f := MonoidHom.mk' κpt hκmul
 
   let S₁ : Set (SchemeHomOver pt f) := (fun s => toN H s) '' S₀
@@ -793,7 +783,7 @@ theorem closure_torsion_eq_univ : (Zcl (primePowerTorsionPoints L p) : Set A) = 
     have eB : Nat.card {x : SchemeHomOver pt fB // LB.IsTorsionPoint pt (p ^ j) x} =
         Nat.card {x : SchemeHomOver pt fB // x ^ (p ^ j) = 1} :=
       Nat.card_congr (Equiv.subtypeEquivRight (fun x => isTorsionPoint_iff_pow LB pt (p ^ j) x))
-    haveI : Finite {x : SchemeHomOver pt fB // x ^ (p ^ j) = 1} := by
+    have : Finite {x : SchemeHomOver pt fB // x ^ (p ^ j) = 1} := by
       apply Nat.finite_of_card_ne_zero
       rw [← eB, hB']
       exact pow_ne_zero _ (pow_ne_zero _ hp.ne_zero)
@@ -805,7 +795,7 @@ theorem closure_torsion_eq_univ : (Zcl (primePowerTorsionPoints L p) : Set A) = 
 
   have hZuniv : Set.range κ.1 = Set.univ := by
     by_contra hne
-    haveI : Nonempty B := nonempty_A hbB
+    have : Nonempty B := nonempty_A hbB
     have hclosed : IsClosed (Set.range κ.1) := κ.1.isClosedEmbedding.isClosed_range
     have h1 := IsIrreducible.topologicalKrullDim_add_one_le_of_isClosed_of_ne (isIrreducible_univ_A L hA)
       hclosed (Set.subset_univ _) hne
@@ -852,16 +842,16 @@ theorem solution
       L.IsTorsionPoint (𝟙 (Spec (CommRingCat.of K))) (p ^ j) x →
         NeronModelInfra.schemeHomOverComp x φ = NeronModelInfra.schemeHomOverComp x ψ) :
     φ = ψ := by
-  haveI := hA.proper
-  haveI := hA.smooth
-  haveI : IsReduced A := AlgebraicGeometry.isReduced_of_smooth_of_field f
+  have := hA.proper
+  have := hA.smooth
+  have : IsReduced A := AlgebraicGeometry.isReduced_of_smooth_of_field f
   apply Subtype.ext
   refine ext_of_fromSpecResidueField_eq φ.1 ψ.1 f (clS (primePowerTorsionPoints L p)) (dense_torsion L hc hA p hp hpK)
     ?_ (by rw [φ.2, ψ.2])
   rintro _ ⟨x, ⟨j, hj⟩, rfl⟩
 
   have hcl : IsClosed ({underlyingPoint₂ x} : Set A) := by
-    haveI := isClosedImmersion_of_comp_eq_id _ _ x.2
+    have := isClosedImmersion_of_comp_eq_id _ _ x.2
     have h1 := x.1.isClosedEmbedding.isClosed_range
     rwa [show Set.range x.1 = {underlyingPoint₂ x} from Set.range_eq_singleton_iff.mpr
       (fun q => congrArg x.1 (Subsingleton.elim _ _))] at h1

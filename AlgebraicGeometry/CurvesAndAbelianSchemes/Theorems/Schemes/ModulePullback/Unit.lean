@@ -17,7 +17,7 @@ theorem final_opensMap {X Y : Scheme.{u}} (f : X ⟶ Y) : (TopologicalSpace.Open
 
 theorem main {X Y : Scheme.{u}} (g : X ⟶ Y) :
     Nonempty ((Scheme.Modules.pullback g).obj (SheafOfModules.unit Y.ringCatSheaf) ≅ SheafOfModules.unit X.ringCatSheaf) := by
-  haveI := final_opensMap g
+  have := final_opensMap g
   have hiso : IsIso (SheafOfModules.pullbackObjUnitToUnit g.toRingCatSheafHom) := inferInstance
   exact ⟨@asIso _ _ _ _ (SheafOfModules.pullbackObjUnitToUnit g.toRingCatSheafHom) hiso⟩
 

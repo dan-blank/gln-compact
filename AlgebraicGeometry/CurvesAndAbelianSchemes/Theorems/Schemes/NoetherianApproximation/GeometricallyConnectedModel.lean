@@ -1,9 +1,7 @@
-import Mathlib
 import ForMathlib.Compatibility.ShortNames
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Morphisms.ZariskiConnectedness
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Morphisms.GlobalSectionsFlatBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GlobalSections.FiniteOfProper
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GlobalSections.UniversallyClosedReducedConnected
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GeometricProperties.ConnectedDescendsSurjective
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Valuations.DiscreteValuationRings.DominatingLocalRing
@@ -109,7 +107,7 @@ theorem isLocalRing_of_isArtinianRing [IsArtinianRing R] [Nontrivial R] (h : Tri
 theorem isNilpotent_of_mem_maximalIdeal [IsArtinianRing R] [Nontrivial R] (h : TrivialIdem R)
     {x : R} (hx : x ∈ @IsLocalRing.maximalIdeal R _ (isLocalRing_of_isArtinianRing h)) :
     IsNilpotent x := by
-  letI := isLocalRing_of_isArtinianRing h
+  let := isLocalRing_of_isArtinianRing h
   rcases isNilpotent_or_isUnit_of_isArtinianRing h x with h' | h'
   · exact h'
   · exact absurd h' ((IsLocalRing.mem_maximalIdeal _).mp hx)
@@ -148,12 +146,12 @@ variable (κ : Type u) [Field κ] (ℓ : Type u) [Field ℓ] [Algebra κ ℓ]
 theorem trivialIdem_tensor_of_isPurelyInseparable [IsPurelyInseparable κ ℓ] :
     TrivialIdem (k ⊗[κ] ℓ) := by
   classical
-  haveI : Nontrivial (k ⊗[κ] ℓ) :=
+  have : Nontrivial (k ⊗[κ] ℓ) :=
     Algebra.TensorProduct.nontrivial_of_algebraMap_injective_of_isDomain κ k ℓ
       (algebraMap κ k).injective (algebraMap κ ℓ).injective
   let q := ringExpChar κ
-  haveI hq : ExpChar κ q := ringExpChar.expChar κ
-  haveI : ExpChar (k ⊗[κ] ℓ) q :=
+  have hq : ExpChar κ q := ringExpChar.expChar κ
+  have : ExpChar (k ⊗[κ] ℓ) q :=
     expChar_of_injective_algebraMap (algebraMap κ (k ⊗[κ] ℓ)).injective q
 
   have key : ∀ z : k ⊗[κ] ℓ, ∃ (n : ℕ) (c : k), z ^ q ^ n = c ⊗ₜ[κ] 1 := by
@@ -206,7 +204,7 @@ theorem mem_range_of_isSeparable_of_trivialIdem (a : ℓ) (hsep : IsSeparable κ
   by_contra hna
   have hint : IsIntegral κ a := hsep.isIntegral
   set P := minpoly κ a with hPdef
-  haveI hirr : Fact (Irreducible P) := ⟨minpoly.irreducible hint⟩
+  have hirr : Fact (Irreducible P) := ⟨minpoly.irreducible hint⟩
   have hdeg : 2 ≤ P.natDegree := (minpoly.two_le_natDegree_iff hint).mpr hna
 
   let ℓb := AlgebraicClosure ℓ
@@ -223,7 +221,7 @@ theorem mem_range_of_isSeparable_of_trivialIdem (a : ℓ) (hsep : IsSeparable κ
   have hbroot : P.aeval b = 0 := (Polynomial.mem_rootSet_of_ne (minpoly.ne_zero hint)).mp hb
 
   let E := AdjoinRoot P
-  haveI : Module.Finite κ E := (AdjoinRoot.powerBasis (minpoly.ne_zero hint)).finite
+  have : Module.Finite κ E := (AdjoinRoot.powerBasis (minpoly.ne_zero hint)).finite
   let m₁ : E ⊗[κ] ℓ →ₐ[κ] ℓ :=
     Algebra.TensorProduct.lift
       (AdjoinRoot.liftAlgHom P (Algebra.ofId κ ℓ) a (by
@@ -246,7 +244,7 @@ theorem mem_range_of_isSeparable_of_trivialIdem (a : ℓ) (hsep : IsSeparable κ
       IsScalarTower.coe_toAlgHom']
     rw [AdjoinRoot.coe_liftAlgHom, AdjoinRoot.lift_root]
 
-  haveI : IsArtinianRing (E ⊗[κ] ℓ) := IsArtinianRing.of_finite κ _
+  have : IsArtinianRing (E ⊗[κ] ℓ) := IsArtinianRing.of_finite κ _
   rcases isNilpotent_or_isUnit_of_isArtinianRing h z with hz | hz
   · have : IsNilpotent (m₂ z) := hz.map m₂
     rw [hz₂] at this
@@ -266,12 +264,12 @@ theorem trivialIdem_baseChange (h1 : TrivialIdem L)
     (k : Type u) [Field k] [Algebra κ k] : TrivialIdem (k ⊗[κ] L) := by
   classical
   rcases subsingleton_or_nontrivial L with hL | hL
-  · haveI : Subsingleton (k ⊗[κ] L) := by
-      haveI : Subsingleton L := hL
+  · have : Subsingleton (k ⊗[κ] L) := by
+      have : Subsingleton L := hL
       infer_instance
     exact trivialIdem_of_subsingleton
-  haveI : IsArtinianRing L := IsArtinianRing.of_finite κ L
-  haveI : IsLocalRing L := isLocalRing_of_isArtinianRing h1
+  have : IsArtinianRing L := IsArtinianRing.of_finite κ L
+  have : IsLocalRing L := isLocalRing_of_isArtinianRing h1
 
   let ℓ := IsLocalRing.ResidueField L
   let res : L →ₐ[κ] ℓ := Ideal.Quotient.mkₐ κ (IsLocalRing.maximalIdeal L)
@@ -285,9 +283,9 @@ theorem trivialIdem_baseChange (h1 : TrivialIdem L)
     refine ⟨n, le_bot_iff.mp ?_⟩
     calc IsLocalRing.maximalIdeal L ^ n ≤ nilradical L ^ n := Ideal.pow_right_mono hle n
       _ = ⊥ := by rw [hn, Ideal.zero_eq_bot]
-  haveI : Module.Finite κ ℓ := Module.Finite.of_surjective res.toLinearMap hres
+  have : Module.Finite κ ℓ := Module.Finite.of_surjective res.toLinearMap hres
 
-  haveI : IsPurelyInseparable κ ℓ := by
+  have : IsPurelyInseparable κ ℓ := by
     refine ⟨Algebra.IsIntegral.of_finite κ ℓ, fun x hx => ?_⟩
     apply mem_range_of_isSeparable_of_trivialIdem κ ℓ x hx
     have hP := h2 (minpoly κ x) (minpoly.monic hx.isIntegral) (minpoly.irreducible hx.isIntegral)
@@ -369,7 +367,7 @@ theorem preconnectedSpace_of_trivialIdem (h : TrivialIdem Γ(Y, ⊤)) : Preconne
   rw [preconnectedSpace_iff_clopen]
   intro s hs
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   obtain ⟨hne, hnu⟩ := hcon
 
   let U : ULift.{u} Bool → Y.Opens := fun b =>
@@ -465,7 +463,7 @@ theorem preconnectedSpace_baseChange_of_surjective (B : Type u) [CommRing B] [Is
     q hStein
 
   set sθ := Spec.map (CommRingCat.ofHom θ) with hsθ
-  haveI : IsClosedImmersion sθ := IsClosedImmersion.spec_of_surjective _ hθ
+  have : IsClosedImmersion sθ := IsClosedImmersion.spec_of_surjective _ hθ
   have hker : RingHom.ker θ = IsLocalRing.maximalIdeal B :=
     IsLocalRing.eq_maximalIdeal (RingHom.ker_isMaximal_of_surjective θ hθ)
   have hpt : ∀ y : PrimeSpectrum E, sθ y = IsLocalRing.closedPoint B := by
@@ -484,7 +482,7 @@ theorem preconnectedSpace_baseChange_of_surjective (B : Type u) [CommRing B] [Is
     rw [Scheme.Pullback.range_fst, hrange]
   have hemb : Topology.IsEmbedding (pullback.fst q sθ) :=
     (pullback.fst q sθ).isClosedEmbedding.isEmbedding
-  haveI : PreconnectedSpace ↥(pullback q sθ) := by
+  have : PreconnectedSpace ↥(pullback q sθ) := by
     refine ⟨?_⟩
     rw [← hemb.isInducing.isPreconnected_image, Set.image_univ, hrangeY]
     exact hZ
@@ -499,8 +497,8 @@ theorem nonempty_ringEquiv_baseChange_tensor (κ : Type u) [Field κ] (ψ : A �
     Nonempty (Γ(bc πX F γ, ⊤) ≃+* F ⊗[κ] Γ(bc πX κ ψ, ⊤)) := by
   subst hγ
   set fκ := pullback.snd πX (Spec.map (CommRingCat.ofHom ψ)) with hfκ
-  haveI : CompactSpace ↥(bc πX κ ψ) := QuasiCompact.compactSpace_of_compactSpace fκ
-  haveI : QuasiSeparatedSpace ↥(bc πX κ ψ) := quasiSeparatedSpace_of_quasiSeparated fκ
+  have : CompactSpace ↥(bc πX κ ψ) := QuasiCompact.compactSpace_of_compactSpace fκ
+  have : QuasiSeparatedSpace ↥(bc πX κ ψ) := quasiSeparatedSpace_of_quasiSeparated fκ
   have hP := AlgebraicGeometry.isPushout_appTop_pullback_fst_appTop_pullback_snd_of_flat fκ F
   set S' : CommRingCat.{u} := Γ(pullback fκ (Spec.map (CommRingCat.ofHom (algebraMap κ F))), ⊤)
     with hS'def
@@ -510,16 +508,16 @@ theorem nonempty_ringEquiv_baseChange_tensor (κ : Type u) [Field κ] (ψ : A �
     (pullback.fst fκ (Spec.map (CommRingCat.ofHom (algebraMap κ F)))).appTop with hinr
   set g : CommRingCat.of κ ⟶ Γ(bc πX κ ψ, ⊤) :=
     (Scheme.ΓSpecIso (CommRingCat.of κ)).inv ≫ fκ.appTop with hg
-  letI algFS : Algebra F S' := inl.hom.toAlgebra
-  letI algLS : Algebra Γ(bc πX κ ψ, ⊤) S' := inr.hom.toAlgebra
-  letI algκS : Algebra κ S' := (inr.hom.comp (algebraMap κ Γ(bc πX κ ψ, ⊤))).toAlgebra
-  haveI : IsScalarTower κ Γ(bc πX κ ψ, ⊤) S' := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  let algFS : Algebra F S' := inl.hom.toAlgebra
+  let algLS : Algebra Γ(bc πX κ ψ, ⊤) S' := inr.hom.toAlgebra
+  let algκS : Algebra κ S' := (inr.hom.comp (algebraMap κ Γ(bc πX κ ψ, ⊤))).toAlgebra
+  have : IsScalarTower κ Γ(bc πX κ ψ, ⊤) S' := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   have hgalg : g.hom = algebraMap κ Γ(bc πX κ ψ, ⊤) := halg.symm
   have hsq : ∀ x : κ, inl.hom (algebraMap κ F x) = inr.hom (algebraMap κ Γ(bc πX κ ψ, ⊤) x) :=
     fun x => by
     have := congrArg (fun φ : CommRingCat.of κ ⟶ S' => φ.hom x) hP.w
     simpa [CommRingCat.hom_comp, hgalg] using this
-  haveI : IsScalarTower κ F S' := IsScalarTower.of_algebraMap_eq (fun x => (hsq x).symm)
+  have : IsScalarTower κ F S' := IsScalarTower.of_algebraMap_eq (fun x => (hsq x).symm)
   have hP' : IsPushout (CommRingCat.ofHom (algebraMap κ F))
       (CommRingCat.ofHom (algebraMap κ Γ(bc πX κ ψ, ⊤)))
       (CommRingCat.ofHom (algebraMap F S')) (CommRingCat.ofHom (algebraMap Γ(bc πX κ ψ, ⊤) S')) := by
@@ -542,10 +540,10 @@ theorem bijective_appTop_snd_of_flat [CompactSpace X] [QuasiSeparatedSpace X]
     (R : Type u) [CommRing R] [Algebra A R] [Module.Flat A R] :
     Function.Bijective (pullback.snd πX (Spec.map (CommRingCat.ofHom (algebraMap A R)))).appTop := by
   have hP := AlgebraicGeometry.isPushout_appTop_pullback_fst_appTop_pullback_snd_of_flat πX R
-  haveI : IsIso πX.appTop := (ConcreteCategory.isIso_iff_bijective _).mpr hΓ
-  haveI : IsIso ((Scheme.ΓSpecIso (CommRingCat.of A)).inv ≫ πX.appTop) := IsIso.comp_isIso
-  haveI := hP.isIso_inl_of_isIso
-  haveI : IsIso (pullback.snd πX (Spec.map (CommRingCat.ofHom (algebraMap A R)))).appTop :=
+  have : IsIso πX.appTop := (ConcreteCategory.isIso_iff_bijective _).mpr hΓ
+  have : IsIso ((Scheme.ΓSpecIso (CommRingCat.of A)).inv ≫ πX.appTop) := IsIso.comp_isIso
+  have := hP.isIso_inl_of_isIso
+  have : IsIso (pullback.snd πX (Spec.map (CommRingCat.ofHom (algebraMap A R)))).appTop :=
     IsIso.of_isIso_comp_left (Scheme.ΓSpecIso (CommRingCat.of R)).inv _
   exact ConcreteCategory.bijective_of_isIso _
 
@@ -556,7 +554,7 @@ section thickening
 theorem isLocalRing_adjoinRoot (R : Type u) [CommRing R] [IsLocalRing R] (P : R[X]) (hP : P.Monic)
     (hirr : Irreducible (P.map (IsLocalRing.residue R))) : IsLocalRing (AdjoinRoot P) := by
   classical
-  haveI : Fact (Irreducible (P.map (IsLocalRing.residue R))) := ⟨hirr⟩
+  have : Fact (Irreducible (P.map (IsLocalRing.residue R))) := ⟨hirr⟩
   let B := AdjoinRoot P
 
   let 𝔪 : Ideal B := (IsLocalRing.maximalIdeal R).map (AdjoinRoot.of P)
@@ -565,8 +563,8 @@ theorem isLocalRing_adjoinRoot (R : Type u) [CommRing R] [IsLocalRing R] (P : R[
     have e := AdjoinRoot.quotEquivQuotMap P (IsLocalRing.maximalIdeal R)
     exact MulEquiv.isField (Field.toIsField (AdjoinRoot (P.map (IsLocalRing.residue R))))
       e.toMulEquiv
-  haveI : Module.Finite R B := (AdjoinRoot.powerBasis' hP).finite
-  haveI : Algebra.IsIntegral R B := Algebra.IsIntegral.of_finite R B
+  have : Module.Finite R B := (AdjoinRoot.powerBasis' hP).finite
+  have : Algebra.IsIntegral R B := Algebra.IsIntegral.of_finite R B
   refine IsLocalRing.of_unique_max_ideal ⟨𝔪, h𝔪, fun 𝔫 h𝔫 => ?_⟩
   have h1 : (𝔫.comap (algebraMap R B)).IsMaximal := CompatibilityTheory.Ideal.isMaximal_comap_of_isIntegral_of_isMaximal 𝔫
   have h2 : 𝔫.comap (algebraMap R B) = IsLocalRing.maximalIdeal R := IsLocalRing.eq_maximalIdeal h1
@@ -588,7 +586,7 @@ theorem preconnectedSpace_baseChange_of_isAlgClosed [IsNoetherianRing A] [IsProp
   classical
 
   set 𝔭 : Ideal A := RingHom.ker φ with h𝔭
-  haveI h𝔭p : 𝔭.IsPrime := RingHom.ker_isPrime φ
+  have h𝔭p : 𝔭.IsPrime := RingHom.ker_isPrime φ
   let R := Localization.AtPrime 𝔭
   let κ := IsLocalRing.ResidueField R
   let ψ : A →+* κ := (IsLocalRing.residue R).comp (algebraMap A R)
@@ -607,18 +605,18 @@ theorem preconnectedSpace_baseChange_of_isAlgClosed [IsNoetherianRing A] [IsProp
     change φ a = Ideal.Quotient.lift (IsLocalRing.maximalIdeal R) φR (fun x hx => hle hx)
       (Ideal.Quotient.mk (IsLocalRing.maximalIdeal R) (algebraMap A R a))
     rw [Ideal.Quotient.lift_mk, hφR]
-  letI algκk : Algebra κ k := ι.toAlgebra
+  let algκk : Algebra κ k := ι.toAlgebra
 
-  haveI : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace πX
-  haveI : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated πX
-  haveI : Module.Flat A R := IsLocalization.flat R 𝔭.primeCompl
+  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace πX
+  have : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated πX
+  have : Module.Flat A R := IsLocalization.flat R 𝔭.primeCompl
 
   set fκ := pullback.snd πX (Spec.map (CommRingCat.ofHom ψ)) with hfκ
   set inlκ : CommRingCat.of κ ⟶ Γ(bc πX κ ψ, ⊤) :=
     (Scheme.ΓSpecIso (CommRingCat.of κ)).inv ≫ fκ.appTop with hinlκ
-  letI algκL : Algebra κ Γ(bc πX κ ψ, ⊤) := inlκ.hom.toAlgebra
+  let algκL : Algebra κ Γ(bc πX κ ψ, ⊤) := inlκ.hom.toAlgebra
   have halg : algebraMap κ Γ(bc πX κ ψ, ⊤) = inlκ.hom := rfl
-  haveI : Module.Finite κ Γ(bc πX κ ψ, ⊤) := by
+  have : Module.Finite κ Γ(bc πX κ ψ, ⊤) := by
     have h1 : fκ.appTop.hom.Finite :=
       AlgebraicGeometry.finite_appTop_of_isProper_of_isNoetherianRing fκ
     have h2 : (Scheme.ΓSpecIso (CommRingCat.of κ)).inv.hom.Finite :=
@@ -631,7 +629,7 @@ theorem preconnectedSpace_baseChange_of_isAlgClosed [IsNoetherianRing A] [IsProp
 
   have hSteinR := bijective_appTop_snd_of_flat πX hΓ R
   have h1 : TrivialIdem Γ(bc πX κ ψ, ⊤) := by
-    haveI := preconnectedSpace_baseChange_of_surjective πX R (algebraMap A R) hSteinR κ
+    have := preconnectedSpace_baseChange_of_surjective πX R (algebraMap A R) hSteinR κ
       (IsLocalRing.residue R) (Ideal.Quotient.mk_surjective (I := IsLocalRing.maximalIdeal R)) ψ rfl
     exact trivialIdem_of_preconnectedSpace _
 
@@ -645,12 +643,12 @@ theorem preconnectedSpace_baseChange_of_isAlgClosed [IsNoetherianRing A] [IsProp
       exact (Polynomial.mem_lifts _).mpr ⟨Q, hQ⟩
     obtain ⟨P, hPmap, -, hPmon⟩ := Polynomial.lifts_and_degree_eq_and_monic hlifts hmon₀
     subst hPmap
-    haveI hfact : Fact (Irreducible (P.map (IsLocalRing.residue R))) := ⟨hirr₀⟩
+    have hfact : Fact (Irreducible (P.map (IsLocalRing.residue R))) := ⟨hirr₀⟩
 
     let B := AdjoinRoot P
-    haveI : IsLocalRing B := isLocalRing_adjoinRoot R P hPmon hirr₀
-    haveI : Module.Free R B := Module.Free.of_basis (AdjoinRoot.powerBasis' hPmon).basis
-    haveI : Module.Flat A B := Module.Flat.trans A R B
+    have : IsLocalRing B := isLocalRing_adjoinRoot R P hPmon hirr₀
+    have : Module.Free R B := Module.Free.of_basis (AdjoinRoot.powerBasis' hPmon).basis
+    have : Module.Flat A B := Module.Flat.trans A R B
     have hSteinB := bijective_appTop_snd_of_flat πX hΓ B
 
     let E := AdjoinRoot (P.map (IsLocalRing.residue R))
@@ -673,7 +671,7 @@ theorem preconnectedSpace_baseChange_of_isAlgClosed [IsNoetherianRing A] [IsProp
       change AdjoinRoot.lift _ _ hroot (algebraMap A B a) = AdjoinRoot.of _ (IsLocalRing.residue R _)
       rw [IsScalarTower.algebraMap_apply A R B, AdjoinRoot.algebraMap_eq, AdjoinRoot.lift_of]
       rfl
-    haveI := preconnectedSpace_baseChange_of_surjective πX B (algebraMap A B) hSteinB E θ hθ
+    have := preconnectedSpace_baseChange_of_surjective πX B (algebraMap A B) hSteinB E θ hθ
       ((algebraMap κ E).comp ψ) hγ.symm
     have hE : TrivialIdem Γ(bc πX E ((algebraMap κ E).comp ψ), ⊤) :=
       trivialIdem_of_preconnectedSpace _
@@ -683,7 +681,7 @@ theorem preconnectedSpace_baseChange_of_isAlgClosed [IsNoetherianRing A] [IsProp
   have hk : TrivialIdem (k ⊗[κ] Γ(bc πX κ ψ, ⊤)) := trivialIdem_baseChange κ _ h1 h2 k
   obtain ⟨r⟩ := nonempty_ringEquiv_baseChange_tensor πX κ ψ halg k ((algebraMap κ k).comp ψ) rfl
   have hk' : TrivialIdem Γ(bc πX k ((algebraMap κ k).comp ψ), ⊤) := trivialIdem_of_ringEquiv r.symm hk
-  haveI := preconnectedSpace_of_trivialIdem _ hk'
+  have := preconnectedSpace_of_trivialIdem _ hk'
   have hmap : Spec.map (CommRingCat.ofHom ((algebraMap κ k).comp ψ)) = Spec.map (CommRingCat.ofHom φ) := by
     rw [hφ]
   exact preconnectedSpace_of_iso (pullback.congrHom (rfl : πX = πX) hmap)
@@ -729,8 +727,8 @@ theorem preconnectedSpace_baseChange [IsNoetherianRing A] [IsProper πX]
     (hΓ : Function.Bijective πX.appTop) (K : Type u) [Field K] (φ : A →+* K) :
     PreconnectedSpace ↥(bc πX K φ) := by
   let Kb := AlgebraicClosure K
-  haveI := preconnectedSpace_baseChange_of_isAlgClosed πX hΓ Kb ((algebraMap K Kb).comp φ)
-  haveI : PreconnectedSpace ↥(pullback (pullback.snd πX (Spec.map (CommRingCat.ofHom φ)))
+  have := preconnectedSpace_baseChange_of_isAlgClosed πX hΓ Kb ((algebraMap K Kb).comp φ)
+  have : PreconnectedSpace ↥(pullback (pullback.snd πX (Spec.map (CommRingCat.ofHom φ)))
       (Spec.map (CommRingCat.ofHom (algebraMap K Kb)))) :=
     preconnectedSpace_of_iso (baseChangeCompIso πX K Kb φ (algebraMap K Kb)).symm
   have hsurj := surjective_fst_baseChange_field πX K Kb φ (algebraMap K Kb)
@@ -745,14 +743,14 @@ theorem nonempty_baseChange₂ [IsNoetherianRing A] [IsProper πX]
     (hΓ : Function.Bijective πX.appTop) (K : Type u) [Field K] (φ : A →+* K) :
     Nonempty ↥(bc πX K φ) := by
   classical
-  haveI : (RingHom.ker φ).IsPrime := RingHom.ker_isPrime φ
+  have : (RingHom.ker φ).IsPrime := RingHom.ker_isPrime φ
   obtain ⟨ι, hφ⟩ := exists_factor_residueField φ
   let R := Localization.AtPrime (RingHom.ker φ)
   let κ := IsLocalRing.ResidueField R
   let ψ : A →+* κ := (IsLocalRing.residue R).comp (algebraMap A R)
-  haveI : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace πX
-  haveI : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated πX
-  haveI : Module.Flat A R := IsLocalization.flat R (RingHom.ker φ).primeCompl
+  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace πX
+  have : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated πX
+  have : Module.Flat A R := IsLocalization.flat R (RingHom.ker φ).primeCompl
 
   set q := pullback.snd πX (Spec.map (CommRingCat.ofHom (algebraMap A R))) with hq
   have hStein := bijective_appTop_snd_of_flat πX hΓ R
@@ -809,9 +807,9 @@ theorem geometricallyConnected [IsNoetherianRing A] [IsProper πX]
     (hΓ : Function.Bijective πX.appTop) : GeometricallyConnected πX := by
   refine ⟨fun K _ y Z fst snd h => ?_⟩
   obtain ⟨φ, rfl⟩ := Spec.map_surjective y
-  haveI := connectedSpace_baseChange₂ πX hΓ K φ.hom
+  have := connectedSpace_baseChange₂ πX hΓ K φ.hom
   have e : Z ≅ bc πX K φ.hom := h.isoPullback ≪≫ pullback.congrHom rfl (by simp)
-  haveI := preconnectedSpace_of_iso e.symm
+  have := preconnectedSpace_of_iso e.symm
   exact ⟨⟨e.inv (Classical.arbitrary _)⟩⟩
 
 end corollaries
@@ -922,7 +920,7 @@ theorem bijective_appTop
     Function.Bijective f.appTop := by
   set g := pullback.fst f (ι K) with hg
   set fK := pullback.snd f (ι K) with hfK
-  haveI : IsSchemeTheoreticallyDominant g := IsSchemeTheoreticallyDominant.pullbackFst f (ι K)
+  have : IsSchemeTheoreticallyDominant g := IsSchemeTheoreticallyDominant.pullbackFst f (ι K)
   have hginj : Function.Injective g.appTop := g.app_injective ⊤
   let eR : R →+* Γ(Spec (CommRingCat.of R), ⊤) := (Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom
   let eK : K →+* Γ(Spec (CommRingCat.of K), ⊤) := (Scheme.ΓSpecIso (CommRingCat.of K)).inv.hom
@@ -1107,22 +1105,22 @@ theorem of_ring {A₀ T : Type u} [CommRing A₀] [CommRing T] (τ : A₀ →+* 
   have hfacL : (ψK.comp ((algebraMap R K).comp (φ.comp τ))) = (ψ.comp φ).comp τ := by
     rw [← RingHom.comp_assoc, hψK, RingHom.comp_assoc]
   obtain ⟨πL, sqL⟩ := exists_isPullback_comp ((algebraMap R K).comp (φ.comp τ)) ψK hfacL f
-  haveI : GeometricallyConnected fK :=
+  have : GeometricallyConnected fK :=
     MorphismProperty.of_isPullback_of_descendsAlong (P := @GeometricallyConnected) (Q := @Surjective)
       sqL.flip (surjective_specMap_of_field ψK) hL
 
-  haveI : Smooth fK := MorphismProperty.pullback_snd (P := @Smooth) _ _ inferInstance
-  haveI : GeometricallyIntegral fK := AlgebraicGeometry.geometricallyIntegral_of_smooth_of_geometricallyConnected fK
+  have : Smooth fK := MorphismProperty.pullback_snd (P := @Smooth) _ _ inferInstance
+  have : GeometricallyIntegral fK := AlgebraicGeometry.geometricallyIntegral_of_smooth_of_geometricallyConnected fK
 
   obtain ⟨πK, sqK⟩ := exists_isPullback_comp (φ.comp τ) (algebraMap R K) rfl f
-  haveI : GeometricallyReduced (pullback.snd fR (Spec.map (CommRingCat.ofHom (algebraMap R K)))) :=
+  have : GeometricallyReduced (pullback.snd fR (Spec.map (CommRingCat.ofHom (algebraMap R K)))) :=
     (iff_of_isPullback (P := @GeometricallyReduced) sqK).mpr inferInstance
-  haveI : GeometricallyConnected (pullback.snd fR (Spec.map (CommRingCat.ofHom (algebraMap R K)))) :=
+  have : GeometricallyConnected (pullback.snd fR (Spec.map (CommRingCat.ofHom (algebraMap R K)))) :=
     (iff_of_isPullback (P := @GeometricallyConnected) sqK).mpr inferInstance
-  haveI : IsProper fR := MorphismProperty.pullback_snd (P := @IsProper) _ _ inferInstance
-  haveI : Flat fR := MorphismProperty.pullback_snd (P := @Flat) _ _ inferInstance
+  have : IsProper fR := MorphismProperty.pullback_snd (P := @IsProper) _ _ inferInstance
+  have : Flat fR := MorphismProperty.pullback_snd (P := @Flat) _ _ inferInstance
 
-  haveI hR : GeometricallyConnected fR :=
+  have hR : GeometricallyConnected fR :=
     AlgebraicGeometry.geometricallyConnected_of_isProper_of_flat_of_geometricallyReduced_of_geometricallyConnected_pullback_snd
       K fR
   have hRc : GeometricallyConnected (fR.fiberToSpecResidueField c) := inferInstance
@@ -1144,8 +1142,8 @@ theorem exists_ring {T A : Type u} [CommRing T] [CommRing A] [IsNoetherianRing T
 
   obtain ⟨η, hη, hηt⟩ := Ideal.exists_minimalPrimes_le (I := (⊥ : Ideal T)) (J := t.asIdeal) bot_le
   obtain ⟨𝔮, h𝔮, h𝔮η⟩ := Ideal.exists_comap_eq_of_mem_minimalPrimes_of_injective hι η hη
-  haveI := h𝔮
-  haveI : η.IsPrime := hη.1.1
+  have := h𝔮
+  have : η.IsPrime := hη.1.1
 
   let L := FractionRing (A ⧸ 𝔮)
   let α : A →+* L := (algebraMap (A ⧸ 𝔮) L).comp (Ideal.Quotient.mk 𝔮)
@@ -1162,7 +1160,7 @@ theorem exists_ring {T A : Type u} [CommRing T] [CommRing A] [IsNoetherianRing T
   ·
     let D := T ⧸ η
     let P : Ideal D := t.asIdeal.map (Ideal.Quotient.mk η)
-    haveI hP : P.IsPrime :=
+    have hP : P.IsPrime :=
       Ideal.map_isPrime_of_surjective Ideal.Quotient.mk_surjective (by rw [Ideal.mk_ker]; exact hηt)
     have hPcomap : P.comap (Ideal.Quotient.mk η) = t.asIdeal := by
       rw [Ideal.comap_map_of_surjective _ Ideal.Quotient.mk_surjective, ← RingHom.ker_eq_comap_bot, Ideal.mk_ker,
@@ -1181,7 +1179,7 @@ theorem exists_ring {T A : Type u} [CommRing T] [CommRing A] [IsNoetherianRing T
         Ideal.comap_bot_of_injective _ (IsLocalization.injective B P.primeCompl_le_nonZeroDivisors)]
     obtain ⟨V, hV, hBV, hdom⟩ :=
       IsLocalRing.exists_valuationSubring_isDiscreteValuationRing_dominates (R := B) hBfield K₀
-    haveI := hV
+    have := hV
 
     let φ₀ : T →+* K₀ := (algebraMap B K₀).comp ((algebraMap D B).comp (Ideal.Quotient.mk η))
     let φ : T →+* ↥V := φ₀.codRestrict V.toSubring (fun x => hBV _)
@@ -1221,8 +1219,8 @@ theorem solution
   classical
   let T : Subalgebra A₀ A := Algebra.adjoin A₀ ↑s
   refine ⟨T, Subalgebra.fg_adjoin_finset s, Algebra.subset_adjoin, ?_⟩
-  haveI : Algebra.FiniteType A₀ ↥T := (Subalgebra.fg_iff_finiteType _).mp (Subalgebra.fg_adjoin_finset s)
-  haveI : IsNoetherianRing ↥T := Algebra.FiniteType.isNoetherianRing A₀ ↥T
+  have : Algebra.FiniteType A₀ ↥T := (Subalgebra.fg_iff_finiteType _).mp (Subalgebra.fg_adjoin_finset s)
+  have : IsNoetherianRing ↥T := Algebra.FiniteType.isNoetherianRing A₀ ↥T
   rw [GeometricallyConnected.iff_geometricallyConnected_fiber]
   intro t
   obtain ⟨R, L, _, _, _, _, _, φ, ψ, α, hψ, hcomp, c, hct⟩ :=
@@ -1231,7 +1229,7 @@ theorem solution
   have hfac : (ψ.comp φ).comp (algebraMap A₀ ↥T) = α.comp (algebraMap A₀ A) := by
     rw [hcomp, RingHom.comp_assoc]; rfl
   obtain ⟨πA, sqA⟩ := exists_isPullback_comp (algebraMap A₀ A) α hfac.symm f
-  haveI hL : GeometricallyConnected (pullback.snd f (Spec.map (CommRingCat.ofHom ((ψ.comp φ).comp (algebraMap A₀ ↥T))))) :=
+  have hL : GeometricallyConnected (pullback.snd f (Spec.map (CommRingCat.ofHom ((ψ.comp φ).comp (algebraMap A₀ ↥T))))) :=
     MorphismProperty.of_isPullback (P := @GeometricallyConnected) sqA inferInstance
   exact of_ring (algebraMap A₀ ↥T) f R L φ ψ hψ hL c t hct
 end S_AlgebraicGeometry_GeometricallyConnected_exists_fg_subalgebra_of_geometricallyConnected_pullback_snd

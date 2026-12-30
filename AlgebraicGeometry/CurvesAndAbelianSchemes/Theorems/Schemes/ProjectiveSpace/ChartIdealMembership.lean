@@ -1,4 +1,3 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Basic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.HilbertFunctor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
@@ -90,17 +89,17 @@ theorem homogeneousComponentFracHom_mul_of_mem (i : Fin (n + 1)) (d e : ℕ) (a 
     {g : MvPolynomial (Fin (n + 1)) A} (hg : g ∈ homogeneousSubmodule (Fin (n + 1)) A e) :
     homogeneousComponentFracHom (A := A) i d (a * g) = if e ≤ d then homogeneousComponentFracHom (A := A) i (d - e) a * frac i e ⟨g, hg⟩ else 0 := by
   rcases Nat.lt_or_ge d e with hde | hed
-  · rw [if_neg (not_le.mpr hde), homogeneousComponentFracHom_apply]
+  · rw [ite_eq_right (not_le.mpr hde), homogeneousComponentFracHom_apply]
     have h0 : comp d (a * g) = 0 := Subtype.ext (by
-      simp only [comp, homogeneousComponent_mul_of_mem_right a hg d, if_neg (not_le.mpr hde),
+      simp only [comp, homogeneousComponent_mul_of_mem_right a hg d, ite_eq_right (not_le.mpr hde),
         Submodule.coe_zero])
     rw [h0, frac_zero]
   · obtain ⟨d', rfl⟩ := Nat.exists_eq_add_of_le' hed
-    rw [if_pos hed, homogeneousComponentFracHom_apply, homogeneousComponentFracHom_apply, Nat.add_sub_cancel]
+    rw [ite_eq_left hed, homogeneousComponentFracHom_apply, homogeneousComponentFracHom_apply, Nat.add_sub_cancel]
     have h1 : comp (d' + e) (a * g) =
         ⟨(comp d' a : MvPolynomial (Fin (n + 1)) A) * ((⟨g, hg⟩ : ↥(𝒜 e)) : MvPolynomial (Fin (n + 1)) A),
           SetLike.mul_mem_graded (comp d' a).2 hg⟩ := Subtype.ext (by
-      simp only [comp, homogeneousComponent_mul_of_mem_right a hg (d' + e), if_pos hed,
+      simp only [comp, homogeneousComponent_mul_of_mem_right a hg (d' + e), ite_eq_left hed,
         Nat.add_sub_cancel])
     rw [h1, frac_mul]
 
@@ -160,7 +159,7 @@ theorem fg_span_chart (I : Ideal (MvPolynomial (Fin (n + 1)) A))
       rintro _ ⟨d, F, hF, hFI, rfl⟩
       have hmem := key d F hFI
       have hcF : comp d F = ⟨F, (MvPolynomial.mem_homogeneousSubmodule d F).mpr hF⟩ := by
-        rw [comp_of_mem ((MvPolynomial.mem_homogeneousSubmodule d F).mpr hF), dif_pos rfl]
+        rw [comp_of_mem ((MvPolynomial.mem_homogeneousSubmodule d F).mpr hF), dite_eq_left rfl]
       rw [homogeneousComponentFracHom_apply, hcF] at hmem
       have := Ideal.mem_map_of_mem aTS hmem
       rw [Ideal.map_span, ← Set.range_comp] at this
@@ -305,7 +304,7 @@ theorem solution
                   den_mem := ⟨d, rfl⟩ }) } =
       (Proj.awayToSection (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) A) (X i)) '' {x | InSat I i x} := by
     ext y
-    simp only [Set.mem_image, Set.mem_setOf_eq, InSat]
+    simp only [Set.mem_image, Set.mem_ofPred_eq, InSat]
     constructor
     · rintro ⟨d, F, hF, hFI, rfl⟩
       exact ⟨_, ⟨d, F, hF, hFI, rfl⟩, rfl⟩

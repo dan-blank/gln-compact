@@ -1,6 +1,4 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.TateCurve.PointSeries
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCurve.DivisorSumSeries
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 namespace FermatProofs.S_TateCurve_pointY_normalForm
 p2m_open "TateCurve FermatProofs.S_TateCurve_pointY_normalForm.TateCurve IsUltrametricDist Filter"
 open scoped NNReal
@@ -117,7 +115,7 @@ private theorem tsum_xTerm_eq (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1) (hu0 : u ≠
   have hzero : ∑' n : ℕ, xTerm q u n = tateXTerm u + ∑' n : ℕ, tateXTerm (q ^ (n + 1) * u) := by
     rw [hnat.tsum_eq_zero_add]
     congr 1
-    · simpa using xTerm_zero q u
+    · simp
     · exact tsum_congr fun n => by
         rw [show ((n + 1 : ℕ) : ℤ) = (n : ℤ) + 1 by push_cast; ring, xTerm_natCast_add_one]
 
@@ -141,7 +139,7 @@ private theorem tsum_yTerm_eq (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1) (hu0 : u ≠
   have hzero : ∑' n : ℕ, yTerm q u n = yfun u + ∑' n : ℕ, yfun (q ^ (n + 1) * u) := by
     rw [hnat.tsum_eq_zero_add]
     congr 1
-    · simpa using yTerm_zero q u
+    · simp
     · exact tsum_congr fun n => by
         rw [show ((n + 1 : ℕ) : ℤ) = (n : ℤ) + 1 by push_cast; ring, yTerm_natCast_add_one]
 

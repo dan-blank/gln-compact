@@ -1,7 +1,4 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Schemes.SubalgebraStages
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Morphisms.SubalgebraStagesLimit
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_exists_fg_subalgebra_isAffine_pullback_of_isAffine_pullback
 
@@ -21,8 +18,8 @@ theorem solution
   classical
 
   let ι : Type u := {T : Subalgebra A₀ A // T.FG ∧ (↑s : Set A) ⊆ T}
-  haveI : Nonempty ι := ⟨⟨Algebra.adjoin A₀ ↑s, Subalgebra.fg_adjoin_finset s, Algebra.subset_adjoin⟩⟩
-  haveI : IsDirected ι (· ≤ ·) := ⟨fun T₁ T₂ =>
+  have : Nonempty ι := ⟨⟨Algebra.adjoin A₀ ↑s, Subalgebra.fg_adjoin_finset s, Algebra.subset_adjoin⟩⟩
+  have : IsDirected ι (· ≤ ·) := ⟨fun T₁ T₂ =>
     ⟨⟨T₁.1 ⊔ T₂.1, T₁.2.1.sup T₂.2.1, T₁.2.2.trans (SetLike.coe_subset_coe.mpr le_sup_left)⟩,
       (le_sup_left : T₁.1 ≤ T₁.1 ⊔ T₂.1), (le_sup_right : T₂.1 ≤ T₁.1 ⊔ T₂.1)⟩⟩
   let S : ι →o Subalgebra A₀ A := ⟨fun T => T.1, fun _ _ h => h⟩
@@ -31,7 +28,7 @@ theorem solution
         fun x hx => Algebra.subset_adjoin (by simp [hx])⟩,
       Algebra.subset_adjoin (by simp)⟩
   obtain ⟨hc⟩ := SubalgebraStages.nonempty_isLimit_cone S hS f
-  haveI : IsAffine (cone S f).pt :=
+  have : IsAffine (cone S f).pt :=
     ‹IsAffine (pullback f (Spec.map (CommRingCat.ofHom (algebraMap A₀ A))))›
   obtain ⟨i, hi⟩ := Scheme.exists_isAffine_of_isLimit (diagram S f) (cone S f) hc
   exact ⟨(Opposite.unop i).1, (Opposite.unop i).2.1, (Opposite.unop i).2.2, hi⟩
@@ -119,7 +116,7 @@ theorem solution
     ∃ (T : Subalgebra R A), T.FG ∧ (↑s : Set A) ⊆ T ∧
       Function.Surjective (Algebra.TensorProduct.map (AlgHom.id ↥T ↥T) φ) := by
   classical
-  letI algDC : Algebra D C := φ.toRingHom.toAlgebra
+  let algDC : Algebra D C := φ.toRingHom.toAlgebra
   have hft : Algebra.FiniteType D C := hφ
   obtain ⟨gens, hgens⟩ := hft.out
 
@@ -160,7 +157,7 @@ theorem solution
     obtain ⟨a, ha⟩ := h1c c
     refine ⟨(t ⊗ₜ[R] (1 : D)) * a, ?_⟩
     rw [map_mul, ha]
-    simp [ψ, Algebra.TensorProduct.tmul_mul_tmul]
+    simp [Algebra.TensorProduct.tmul_mul_tmul]
   | add x y hx hy =>
     obtain ⟨a, ha⟩ := hx; obtain ⟨b, hb⟩ := hy
     exact ⟨a + b, by rw [map_add, ha, hb]⟩
@@ -211,12 +208,12 @@ theorem exists_ringEquiv_tmul :
     ∃ e : S ⊗[R] Γ(X₀, ⊤) ≃+* Γ(X₁, ⊤), ∀ (s : S) (c : Γ(X₀, ⊤)),
       e (s ⊗ₜ c) = b.appTop.hom ((Scheme.ΓSpecIso (CommRingCat.of S)).inv.hom s) * a.appTop.hom c := by
   have hpo := isPushout_appTop_of_isPullback H
-  letI iS : Algebra S Γ(X₁, ⊤) :=
+  let iS : Algebra S Γ(X₁, ⊤) :=
     (b.appTop.hom.comp (Scheme.ΓSpecIso (CommRingCat.of S)).inv.hom).toAlgebra
-  letI i01 : Algebra Γ(X₀, ⊤) Γ(X₁, ⊤) := a.appTop.hom.toAlgebra
-  letI iR : Algebra R Γ(X₁, ⊤) :=
+  let i01 : Algebra Γ(X₀, ⊤) Γ(X₁, ⊤) := a.appTop.hom.toAlgebra
+  let iR : Algebra R Γ(X₁, ⊤) :=
     ((algebraMap Γ(X₀, ⊤) Γ(X₁, ⊤)).comp (algebraMap R Γ(X₀, ⊤))).toAlgebra
-  haveI : IsScalarTower R Γ(X₀, ⊤) Γ(X₁, ⊤) := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  have : IsScalarTower R Γ(X₀, ⊤) Γ(X₁, ⊤) := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   have hnat : ∀ r : R, (Scheme.ΓSpecIso (CommRingCat.of S)).inv.hom (algebraMap R S r) =
       (Spec.map (CommRingCat.ofHom (algebraMap R S))).appTop.hom
         ((Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom r) := fun r => by
@@ -234,7 +231,7 @@ theorem exists_ringEquiv_tmul :
       (((Spec.map (CommRingCat.ofHom (algebraMap R S))).appTop ≫ b.appTop).hom)
         ((Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom r)
     rw [hpo.w]
-  haveI : IsScalarTower R S Γ(X₁, ⊤) := IsScalarTower.of_algebraMap_eq hsq
+  have : IsScalarTower R S Γ(X₁, ⊤) := IsScalarTower.of_algebraMap_eq hsq
   have commf : x₀.appTop ≫ (Iso.refl _).hom =
       (Scheme.ΓSpecIso (CommRingCat.of R)).hom ≫ CommRingCat.ofHom (algebraMap R Γ(X₀, ⊤)) := by
     rw [halg, CommRingCat.ofHom_comp, CommRingCat.ofHom_hom, CommRingCat.ofHom_hom,
@@ -258,7 +255,7 @@ theorem exists_ringEquiv_tmul :
     hpo.of_iso (Scheme.ΓSpecIso (CommRingCat.of R)) (Iso.refl _) (Scheme.ΓSpecIso (CommRingCat.of S))
       (Iso.refl _) commf commg comminl comminr
   have hA : Algebra.IsPushout R Γ(X₀, ⊤) S Γ(X₁, ⊤) := CommRingCat.isPushout_iff_isPushout.mp hpo'
-  haveI : Algebra.IsPushout R S Γ(X₀, ⊤) Γ(X₁, ⊤) := hA.symm
+  have : Algebra.IsPushout R S Γ(X₀, ⊤) Γ(X₁, ⊤) := hA.symm
   refine ⟨(Algebra.IsPushout.equiv R S Γ(X₀, ⊤) Γ(X₁, ⊤)).toRingEquiv, fun s c => ?_⟩
   exact Algebra.IsPushout.equiv_tmul (R := R) (S := S) (R' := Γ(X₀, ⊤)) (S' := Γ(X₁, ⊤)) s c
 
@@ -397,12 +394,12 @@ theorem solution
     pullback.lift (pullback.fst _ _ ≫ m) (pullback.snd _ _) (by rw [Category.assoc]; exact pullback.condition)
   have hmA1 : mA ≫ pullback.fst _ _ = pullback.fst _ _ ≫ m := pullback.lift_fst _ _ _
   have hmA2 : mA ≫ pullback.snd _ _ = pullback.snd _ _ := pullback.lift_snd _ _ _
-  haveI : IsClosedImmersion mA := hA mA hmA1 hmA2
-  haveI : IsAffine (pullback (m ≫ v) (ι A₀ A)) := isAffine_of_isAffineHom mA
+  have : IsClosedImmersion mA := hA mA hmA1 hmA2
+  have : IsAffine (pullback (m ≫ v) (ι A₀ A)) := isAffine_of_isAffineHom mA
 
   obtain ⟨T₀, hT₀fg, hsT₀, hT₀aff⟩ :=
     AlgebraicGeometry.exists_fg_subalgebra_isAffine_pullback_of_isAffine_pullback (m ≫ v) s
-  haveI := hT₀aff
+  have := hT₀aff
 
   have hsurjA : Function.Surjective (Algebra.TensorProduct.map (AlgHom.id A A) (phi (R := ↥T₀) m v)) := by
     obtain ⟨-, -, hiff⟩ := stage (R := ↥T₀) m v A mA hmA1 hmA2
@@ -417,8 +414,8 @@ theorem solution
       IsClosedImmersion mT := by
     intro mT h1 h2
     obtain ⟨hW, hV, hiff⟩ := stage (R := ↥T₀) m v (↥T') mT h1 h2
-    haveI := hW
-    haveI := hV
+    have := hW
+    have := hV
     exact IsClosedImmersion.of_surjective_of_isAffine mT (hiff.mpr hsurjT')
   obtain ⟨s₀, rfl⟩ := hT₀fg
   obtain ⟨t, rfl⟩ := hT'fg

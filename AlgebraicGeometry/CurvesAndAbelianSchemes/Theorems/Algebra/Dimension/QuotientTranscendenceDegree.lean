@@ -65,10 +65,10 @@ theorem solution {K : Type u} {R : Type v} [Field K] [CommRing R] [IsDomain R] [
     have hind := algebraicIndependent_option_elim I ht haI ha
     simpa [Cardinal.mk_option, hn] using hind.cardinalMk_le_trdeg
 
-  haveI : Nontrivial (R ⧸ I) := Ideal.Quotient.nontrivial_iff.mpr hI'
+  have : Nontrivial (R ⧸ I) := Ideal.Quotient.nontrivial_iff.mpr hI'
   have hempty : AlgebraicIndepOn K _root_.id (∅ : Set (R ⧸ I)) :=
     (algebraicIndependent_empty_iff K (R ⧸ I)).mpr (algebraMap K (R ⧸ I)).injective
-  haveI : Nonempty {s : Set (R ⧸ I) // AlgebraicIndepOn K _root_.id s} := ⟨⟨∅, hempty⟩⟩
+  have : Nonempty {s : Set (R ⧸ I) // AlgebraicIndepOn K _root_.id s} := ⟨⟨∅, hempty⟩⟩
   have hn1 : 1 ≤ n := by
     have := key ⟨∅, hempty⟩
     rw [Cardinal.mk_eq_zero, zero_add, ← Nat.cast_one, Nat.cast_le] at this

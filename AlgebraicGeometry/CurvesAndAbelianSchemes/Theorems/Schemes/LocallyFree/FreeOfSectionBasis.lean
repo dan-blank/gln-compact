@@ -163,10 +163,10 @@ noncomputable def piPowBicone :
       (LinearMap.ext fun (a : X.presheaf.obj V) => ?_))
     by_cases h : j = j'
     · subst h
-      rw [dif_pos rfl]
+      rw [dite_eq_left rfl]
       change (Pi.single j.down a : Fin n → X.presheaf.obj V) j.down = a
       simp
-    · rw [dif_neg h]
+    · rw [dite_eq_right h]
       have h' : j'.down ≠ j.down := fun e => h (ULift.ext _ _ e.symm)
       change (Pi.single j.down a : Fin n → X.presheaf.obj V) j'.down = (0 : X.presheaf.obj V)
       simp [h']
@@ -313,7 +313,7 @@ theorem nonempty_pullback_iso_free_of_forall_exists_basis'
     (he : ∀ (W : X.Opens) (hW : W ≤ U),
       ∃ b : Module.Basis (Fin n) Γ(X, W) Γ(M, W), ∀ i, b i = M.presheaf.map (homOfLE hW).op (e i)) :
     Nonempty ((Scheme.Modules.pullback U.ι).obj M ≅ SheafOfModules.free.{u} (ULift.{u} (Fin n))) := by
-  haveI : IsIso (sumSmulHom M U e) := by
+  have : IsIso (sumSmulHom M U e) := by
     apply isIso_of_bijective_app
     intro W'
     obtain ⟨b, hb⟩ := he (U.ι ''ᵁ W'.unop) (FrameBridge.image_le U W'.unop)

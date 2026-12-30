@@ -1,4 +1,3 @@
-import Mathlib
 import ForMathlib.Compatibility.Declarations
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.MappingProperty
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
@@ -22,14 +21,14 @@ local notation "bL" => Spec.map (CommRingCat.ofHom (algebraMap R L))
 theorem range_specMap_eq (hinj : Function.Injective (algebraMap R L)) :
     Set.range (bL).base = {(⟨⊥, Ideal.isPrime_bot⟩ : PrimeSpectrum R)} := by
   ext p
-  simp only [Set.mem_range, Set.mem_singleton_iff]
+  simp only [Set.mem_range]
   constructor
   · rintro ⟨q, rfl⟩
     rw [Spec.map_base]
     apply PrimeSpectrum.ext
     change Ideal.comap (algebraMap R L) q.asIdeal = ⊥
     have hq : q.asIdeal = ⊥ := by
-      haveI := q.isPrime
+      have := q.isPrime
       exact Ideal.eq_bot_of_prime q.asIdeal
     rw [hq, Ideal.comap_bot_of_injective _ hinj]
   · rintro rfl
@@ -57,8 +56,8 @@ theorem dense_range_of_points (hinj : Function.Injective (algebraMap R L))
     Dense (⋃ x : {x : Spec (CommRingCat.of L) ⟶ D // x ≫ t = bL},
       Set.range x.1.base) := by
   let P := pullback t bL
-  haveI : LocallyOfFiniteType (pullback.snd t bL) := inferInstance
-  haveI : JacobsonSpace P := LocallyOfFiniteType.jacobsonSpace (pullback.snd t bL)
+  have : LocallyOfFiniteType (pullback.snd t bL) := inferInstance
+  have : JacobsonSpace P := LocallyOfFiniteType.jacobsonSpace (pullback.snd t bL)
   have hsub : (pullback.fst t bL).base '' closedPoints P ⊆
       ⋃ x : {x : Spec (CommRingCat.of L) ⟶ D // x ≫ t = bL}, Set.range x.1.base := by
     rintro _ ⟨p, hp, rfl⟩
@@ -101,7 +100,7 @@ theorem ext_of_forall_geometric_point (hinj : Function.Injective (algebraMap R L
   let I := {x : Spec (CommRingCat.of L) ⟶ Y // x ≫ t = bL}
   let W : Scheme.{u} := ∐ fun _ : I => Spec (CommRingCat.of L)
   let ι : W ⟶ Y := Sigma.desc fun x : I => x.1
-  haveI : IsDominant ι := by
+  have : IsDominant ι := by
     rw [isDominant_iff]
     have hd := dense_range_of_points (L := L) hinj t
     refine Dense.mono ?_ hd
@@ -109,11 +108,11 @@ theorem ext_of_forall_geometric_point (hinj : Function.Injective (algebraMap R L
     obtain ⟨x, ⟨p, rfl⟩⟩ := Set.mem_iUnion.mp hd'
     refine ⟨(Sigma.ι (fun _ : I => Spec (CommRingCat.of L)) x).base p, ?_⟩
     change (Sigma.ι (fun _ : I => Spec (CommRingCat.of L)) x ≫ ι).base p = _
-    rw [Sigma.ι_desc]
+    rw [Sigma.ι_comp_desc]
   refine ext_of_isDominant_of_isSeparated s (hφ.trans hψ.symm) ι ?_
   apply Sigma.hom_ext
   intro x
-  rw [← Category.assoc, ← Category.assoc, Sigma.ι_desc]
+  rw [← Category.assoc, ← Category.assoc, Sigma.ι_comp_desc]
   exact h x.1 x.2
 
 end RigKerGeomPoints
@@ -126,7 +125,7 @@ theorem solution
     (φ ψ : SchemeHomOver gY gX)
     (h : ∀ x : SchemeHomOver (Spec.map (CommRingCat.ofHom (algebraMap R Kbar))) gY, x.1 ≫ φ.1 = x.1 ≫ ψ.1) :
     φ = ψ := by
-  haveI : IsAlgClosed Kbar := IsAlgClosure.isAlgClosed K
+  have : IsAlgClosed Kbar := IsAlgClosure.isAlgClosed K
   have hinj : Function.Injective (algebraMap R Kbar) := by
     rw [IsScalarTower.algebraMap_eq R K Kbar]
     exact (algebraMap K Kbar).injective.comp (IsFractionRing.injective R K)

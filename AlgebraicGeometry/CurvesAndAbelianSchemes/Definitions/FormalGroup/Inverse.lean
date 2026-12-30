@@ -295,12 +295,12 @@ theorem coeff_subst_elim_sub_homogeneous {a y E : Fin g → MvPowerSeries τ R}
           (h := fun s l => (Sum.elim a fun j' => y j' - E j') s ^ l) (pow_zero _),
         Finsupp.prod_single_index (h := fun s l => (Sum.elim a y) s ^ l) (pow_zero _),
         pow_one, pow_one, Finset.sum_eq_single j
-          (fun j' _ hj' => if_neg fun hcon =>
+          (fun j' _ hj' => ite_eq_right fun hcon =>
             hj' (Sum.inr_injective (Finsupp.single_left_injective one_ne_zero hcon.symm)))
-          (fun hcon => absurd (Finset.mem_univ j) hcon), if_pos rfl]
+          (fun hcon => absurd (Finset.mem_univ j) hcon), ite_eq_left rfl]
       show coeff d (y j - E j) = coeff d (y j) - coeff d (E j)
       rw [map_sub]
-    · rw [Finset.sum_eq_zero (fun j _ => if_neg fun hcon => hm ⟨j, hcon⟩), sub_zero]
+    · rw [Finset.sum_eq_zero (fun j _ => ite_eq_right fun hcon => hm ⟨j, hcon⟩), sub_zero]
       rcases Nat.lt_or_ge m.degree 2 with hm2 | hm2
       · rcases Nat.lt_or_ge m.degree 1 with hm1 | hm1
         · have hm0 : m = 0 := (Finsupp.degree_eq_zero_iff m).mp (by omega)
@@ -364,7 +364,7 @@ theorem coeff_subst_elim_sub_homogeneous {a y E : Fin g → MvPowerSeries τ R}
       • (∑ j : Fin g, if m = Finsupp.single (Sum.inr j) 1 then coeff d (E j) else 0) = 0
     have hz : (∑ j : Fin g, if m = Finsupp.single (Sum.inr j) 1
         then coeff d (E j) else 0) = 0 :=
-      Finset.sum_eq_zero fun j _ => if_neg fun hcon => hmem ⟨j, hcon.symm⟩
+      Finset.sum_eq_zero fun j _ => ite_eq_right fun hcon => hmem ⟨j, hcon.symm⟩
     rw [hz, smul_zero]
   have hδ : (∑ᶠ m : (Fin g ⊕ Fin g) →₀ ℕ, coeff m (F.toPowerSeries i)
       • (∑ j : Fin g, if m = Finsupp.single (Sum.inr j) 1 then coeff d (E j) else 0))
@@ -381,21 +381,21 @@ theorem coeff_subst_elim_sub_homogeneous {a y E : Fin g → MvPowerSeries τ R}
           = (if i = j then 1 else 0) * coeff d (E j) := by
         intro j
         rw [F.coeff_single_inr i j, Finset.sum_eq_single j
-          (fun j' _ hj' => if_neg fun hcon =>
+          (fun j' _ hj' => ite_eq_right fun hcon =>
             hj' (Sum.inr_injective
               (Finsupp.single_left_injective one_ne_zero hcon)).symm)
-          (fun hcon => absurd (Finset.mem_univ j) hcon), if_pos rfl, smul_eq_mul]
+          (fun hcon => absurd (Finset.mem_univ j) hcon), ite_eq_left rfl, smul_eq_mul]
       rw [Finset.sum_congr rfl fun j _ => hterm j,
         Finset.sum_eq_single i
-          (fun j _ hj => by rw [if_neg fun hcon => hj hcon.symm, zero_mul])
-          (fun hcon => absurd (Finset.mem_univ i) hcon), if_pos rfl, one_mul]
+          (fun j _ hj => by rw [ite_eq_right fun hcon => hj hcon.symm, zero_mul])
+          (fun hcon => absurd (Finset.mem_univ i) hcon), ite_eq_left rfl, one_mul]
     · by_contra hmem
       apply hm
       show coeff m (F.toPowerSeries i)
         • (∑ j : Fin g, if m = Finsupp.single (Sum.inr j) 1 then coeff d (E j) else 0) = 0
       have hz : (∑ j : Fin g, if m = Finsupp.single (Sum.inr j) 1
           then coeff d (E j) else 0) = 0 :=
-        Finset.sum_eq_zero fun j _ => if_neg fun hcon => hmem (by
+        Finset.sum_eq_zero fun j _ => ite_eq_right fun hcon => hmem (by
           rw [hcon]
           exact Finset.mem_coe.mpr (Finset.mem_image_of_mem _ (Finset.mem_univ j)))
       rw [hz, smul_zero]
@@ -439,7 +439,7 @@ theorem constantCoeff_negApprox (a : Fin g → MvPowerSeries τ R) (n : ℕ) (i 
       (Finsupp.degree_eq_zero_iff (0 : τ →₀ ℕ)).mpr rfl
     have hne : ((0 : τ →₀ ℕ)).degree ≠ n + 1 := by omega
     rw [map_sub, IH, ← coeff_zero_eq_constantCoeff_apply, coeff_homogeneousComponent,
-      if_neg hne, sub_zero]
+      ite_eq_right hne, sub_zero]
 
 theorem coeff_subst_elim_negApprox {a : Fin g → MvPowerSeries τ R}
     (ha : ∀ j, (a j).constantCoeff = 0) {n : ℕ} {d : τ →₀ ℕ}
@@ -457,7 +457,7 @@ theorem coeff_subst_elim_negApprox {a : Fin g → MvPowerSeries τ R}
         e.degree = n + 1 := by
       intro j e hne
       by_contra hcon
-      rw [coeff_homogeneousComponent, if_neg hcon] at hne
+      rw [coeff_homogeneousComponent, ite_eq_right hcon] at hne
       exact hne rfl
     rw [negApprox_succ,
       coeff_subst_elim_sub_homogeneous F ha hy (Nat.succ_le_succ (Nat.zero_le n)) hE hdn i]
@@ -466,13 +466,13 @@ theorem coeff_subst_elim_negApprox {a : Fin g → MvPowerSeries τ R}
         IH (by omega) hd0
       have h2 : coeff d (homogeneousComponent (n + 1)
           (subst (Sum.elim a (negApprox F a n)) (F.toPowerSeries i))) = 0 := by
-        rw [coeff_homogeneousComponent, if_neg (by omega)]
+        rw [coeff_homogeneousComponent, ite_eq_right (by omega)]
       rw [h1, h2, sub_zero]
     · have hdeq : d.degree = n + 1 := by omega
       have h2 : coeff d (homogeneousComponent (n + 1)
           (subst (Sum.elim a (negApprox F a n)) (F.toPowerSeries i)))
           = coeff d (subst (Sum.elim a (negApprox F a n)) (F.toPowerSeries i)) := by
-        rw [coeff_homogeneousComponent, if_pos hdeq]
+        rw [coeff_homogeneousComponent, ite_eq_left hdeq]
       rw [h2, sub_self]
 
 theorem coeff_negApprox_stable (a : Fin g → MvPowerSeries τ R) {n m : ℕ}
@@ -493,7 +493,7 @@ theorem coeff_negApprox_stable (a : Fin g → MvPowerSeries τ R) {n m : ℕ}
         show coeff d (negApprox F a m i - homogeneousComponent (m + 1)
             (subst (Sum.elim a (negApprox F a m)) (F.toPowerSeries i)))
           = coeff d (negApprox F a m i)
-        rw [map_sub, coeff_homogeneousComponent, if_neg (by omega), sub_zero]
+        rw [map_sub, coeff_homogeneousComponent, ite_eq_right (by omega), sub_zero]
       rw [hstep]
       exact IH (by omega)
     · have hn : n = m + 1 := by omega
@@ -564,7 +564,7 @@ theorem coeff_single_negSeries {a : Fin g → MvPowerSeries τ R}
       (subst (Sum.elim a (negApprox F a 0)) (F.toPowerSeries i)))
     = - coeff (Finsupp.single t 1) (a i)
   simp only [negApprox_zero]
-  rw [map_sub, map_zero, zero_sub, coeff_homogeneousComponent, if_pos (by omega),
+  rw [map_sub, map_zero, zero_sub, coeff_homogeneousComponent, ite_eq_left (by omega),
     subst_elim_zero_right F ha i]
 
 end NegSeries
@@ -897,7 +897,7 @@ theorem linearPart_invSeries : linearPart (invSeries F) = -1 := by
   by_cases hij : j = i
   · subst hij
     rfl
-  · rw [if_neg hij, if_neg fun hcon => hij hcon.symm, neg_zero]
+  · rw [ite_eq_right hij, ite_eq_right fun hcon => hij hcon.symm, neg_zero]
 
 @[simp]
 theorem linearPartHom_neg [IsComm F] (φ : End F) :

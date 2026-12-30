@@ -1,4 +1,3 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.KaehlerModule
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
@@ -38,7 +37,7 @@ theorem solution
       ∀ [Algebra A Γ(X, φ ⁻¹ᵁ U)] [IsScalarTower A B Γ(X, φ ⁻¹ᵁ U)]
         [IsScalarTower A Γ(Y, U) Γ(X, φ ⁻¹ᵁ U)],
         Algebra.IsPushout A B Γ(Y, U) Γ(X, φ ⁻¹ᵁ U) := by
-  haveI hφaff : IsAffineHom φ :=
+  have hφaff : IsAffineHom φ :=
     MorphismProperty.of_isPullback (P := @IsAffineHom) hφ.flip inferInstance
   have hV : IsAffineOpen (φ ⁻¹ᵁ U) := hU.preimage φ
   refine ⟨hV, ?_⟩
@@ -47,11 +46,11 @@ theorem solution
   have sq : IsPullback (φ ∣_ U) ((φ ⁻¹ᵁ U).ι ≫ gX) (U.ι ≫ gY)
       (Spec.map (CommRingCat.ofHom (algebraMap A B))) :=
     (isPullback_morphismRestrict φ U).paste_vert hφ
-  haveI : IsAffine U := hU
-  haveI : IsAffine (φ ⁻¹ᵁ U) := hV
+  have : IsAffine U := hU
+  have : IsAffine (φ ⁻¹ᵁ U) := hV
   have H := isPushout_appTop_of_isPullback sq.flip
-  letI := gY.sectionsAlgebra U; letI := gX.sectionsAlgebra (φ ⁻¹ᵁ U)
-  letI : Algebra Γ(Y, U) Γ(X, φ ⁻¹ᵁ U) := (φ.appLE U (φ ⁻¹ᵁ U) le_rfl).hom.toAlgebra
+  let := gY.sectionsAlgebra U; let := gX.sectionsAlgebra (φ ⁻¹ᵁ U)
+  let : Algebra Γ(Y, U) Γ(X, φ ⁻¹ᵁ U) := (φ.appLE U (φ ⁻¹ᵁ U) le_rfl).hom.toAlgebra
   refine (CommRingCat.isPushout_iff_isPushout (R := A) (R' := B) (S := Γ(Y, U))
     (S' := Γ(X, φ ⁻¹ᵁ U))).mp ?_
   have e₁ : CommRingCat.ofHom (algebraMap A Γ(Y, U)) =

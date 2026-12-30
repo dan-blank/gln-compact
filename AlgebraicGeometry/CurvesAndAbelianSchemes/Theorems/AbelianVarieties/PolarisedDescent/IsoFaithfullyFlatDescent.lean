@@ -1,17 +1,6 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafDescent.FullyFaithful
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheaf.RigidifiedIsoUnique
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModulePullback.ConjugateTrivialization
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisedAbelianScheme
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PolarisedAbelianScheme.ExistsPullback
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheaf.IsoOfLocallyIsoRigidified
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.GlobalFunctions.JacobianGlobalFunctionsSurjective
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.LineBundles.AutomorphismLiftAlongSection
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PolarisedAbelianScheme.PullbackMapUnique
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Descent.FaithfullyFlatMorphismDescent
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Descent.FaithfullyFlatAffinePoints
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheaf.FiniteTrivializingCover
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PolarisedAbelianScheme.PullbackRigidified
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PolarisedAbelianScheme.PullbackUnique
@@ -212,12 +201,12 @@ theorem main
   let ι := Spec.map (CommRingCat.ofHom (algebraMap S S'))
   let ιL := Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeLeftRingHom : S' →+* S' ⊗[S] S'))
   let ιR := Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeRight : S' →ₐ[S] S' ⊗[S] S').toRingHom)
-  haveI : Flat ι := flat_specMap
-  haveI : Surjective ι := ⟨PrimeSpectrum.comap_surjective_of_faithfullyFlat⟩
-  haveI : IsAffineHom ι := inferInstance
-  haveI : Flat p := MorphismProperty.of_isPullback hp.flip inferInstance
-  haveI : Surjective p := MorphismProperty.of_isPullback hp.flip inferInstance
-  haveI : IsAffineHom p := MorphismProperty.of_isPullback hp.flip inferInstance
+  have : Flat ι := flat_specMap
+  have : Surjective ι := ⟨PrimeSpectrum.comap_surjective_of_faithfullyFlat⟩
+  have : IsAffineHom ι := inferInstance
+  have : Flat p := MorphismProperty.of_isPullback hp.flip inferInstance
+  have : Surjective p := MorphismProperty.of_isPullback hp.flip inferInstance
+  have : IsAffineHom p := MorphismProperty.of_isPullback hp.flip inferInstance
   have hSpec : IsPullback ιL ιR ι ι :=
     isPullback_SpecMap_of_isPushout _ _ _ _ (CommRingCat.isPushout_tensorProduct S S' S')
   have norms_le_uniformBound : IsPullback (t'' ≫ ιR) q₁ ι (t' ≫ ι) := hq₁.flip.paste_horiz hSpec.flip
@@ -440,9 +429,9 @@ theorem main
       ((pullbackComp q₁ p).app L ≪≫ (pullbackCongr hq).app L ≪≫ ((pullbackComp q₂ p).app L).symm) ≪≫
         (Scheme.Modules.pullback q₂).mapIso α := by
     rw [hq₁α]
-    simp only [Functor.comp_obj, γ₂, cL, eqToIso_refl, Iso.trans_refl, Iso.refl_trans, Iso.trans_symm, Iso.symm_symm_eq,
-      Iso.trans_assoc, Iso.symm_self_id_assoc, Iso.self_symm_id_assoc, Iso.symm_self_id, Iso.self_symm_id,
-      es, et, er]
+    simp only [Functor.comp_obj, γ₂, cL, eqToIso_refl, Iso.trans_refl, Iso.refl_trans, Iso.trans_symm,
+      Iso.trans_assoc, Iso.symm_self_id_assoc, Iso.self_symm_id,
+      es, et]
   have := congrArg Iso.hom key
   simp only [Iso.trans_hom, Iso.symm_hom, Functor.mapIso_hom, Category.assoc] at this
   exact this
@@ -945,7 +934,7 @@ def pushAlong {T : Scheme.{0}} (t' : T ⟶ Spec (CommRingCat.of R')) (P : Scheme
 include hmul in
 theorem one_g {T : Scheme.{0}} (t' : T ⟶ Spec (CommRingCat.of R')) :
     (L'.one t').1 ≫ g = (L.one (t' ≫ ι)).1 := by
-  letI := L.pointGroup (t' ≫ ι)
+  let := L.pointGroup (t' ≫ ι)
   let x : SchemeHomOver (t' ≫ ι) f := pushAlong ι g hg t' (L'.one t')
   have h := hmul t' (L'.one t') (L'.one t')
   rw [L'.one_mul] at h
@@ -1033,7 +1022,6 @@ theorem includeLeftRingHom_comp_algebraMap :
   have h2 := (Algebra.TensorProduct.includeRight : S' →ₐ[S] S' ⊗[S] S').commutes r
   first
     | exact h1.trans h2.symm
-    | (simp only [RingHom.coe_comp, Function.comp_apply]; exact h1.trans h2.symm)
     | simp [Algebra.TensorProduct.includeLeftRingHom_apply, Algebra.TensorProduct.includeRight_apply,
         Algebra.TensorProduct.algebraMap_apply, Algebra.algebraMap_eq_smul_one, TensorProduct.smul_tmul,
         Algebra.TensorProduct.one_def]
@@ -1338,7 +1326,7 @@ theorem step {g d n : ℕ} (hn : 3 ≤ n) {S : Type} [CommRing S] (hn' : IsUnit 
   classical
   obtain ⟨k, r, hr, -, hff, ⟨triv⟩⟩ := AlgebraicGeometry.Scheme.Modules.IsInvertible.exists_finite_away_cover_trivial
     ((Scheme.Modules.pullback (u.L.one (𝟙 _)).1).obj u.pol) (u.pol_isInvertible.pullback _)
-  haveI := hff
+  have := hff
   obtain ⟨a, ha⟩ := PolarisedAbelianScheme.exists_isPullback (algebraMap S (∀ i : Fin k, Localization.Away (r i))) u
   obtain ⟨a', ha'⟩ := PolarisedAbelianScheme.exists_isPullback (algebraMap S (∀ i : Fin k, Localization.Away (r i))) u'
   have hrig := PolarisedAbelianScheme.IsPullback.nonempty_pullback_one_pol_iso_unit_of_pullback _ u a ha ⟨triv⟩
@@ -1370,9 +1358,9 @@ theorem solution
   have hrig₁' : Nonempty ((Scheme.Modules.pullback (b₁.L.one (𝟙 _)).1).obj b₁.pol ≅
       SheafOfModules.unit (Spec (CommRingCat.of Q)).ringCatSheaf) :=
     PolarisedAbelianScheme.IsPullback.nonempty_pullback_one_pol_iso_unit_of_pullback _ a₁ b₁ hb₁ ⟨PolarisedIsoFlatDescent.trivPullback _ r₁⟩
-  letI : Algebra S Q := ((algebraMap P Q).comp (algebraMap S P)).toAlgebra
-  haveI : IsScalarTower S P Q := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  haveI : Module.FaithfullyFlat S Q := Module.FaithfullyFlat.trans S P Q
+  let : Algebra S Q := ((algebraMap P Q).comp (algebraMap S P)).toAlgebra
+  have : IsScalarTower S P Q := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  have : Module.FaithfullyFlat S Q := Module.FaithfullyFlat.trans S P Q
 
   obtain ⟨c₁, hc₁⟩ := PolarisedAbelianScheme.exists_isPullback (algebraMap Q (Q ⊗[S] S')) b₁
   obtain ⟨c₂, hc₂⟩ := PolarisedAbelianScheme.exists_isPullback (algebraMap Q (Q ⊗[S] S')) b₂

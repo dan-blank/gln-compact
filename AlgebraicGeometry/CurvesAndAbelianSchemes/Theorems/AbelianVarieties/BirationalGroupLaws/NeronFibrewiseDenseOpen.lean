@@ -1,6 +1,4 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.FinitelyGenerated.GenericNoetherNormalization
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.BirationalGroupLaws.NeronGeneralizationInProduct
 section
 namespace FermatProofs.S_Algebra_FiniteType_exists_notMem_under_forall_trdeg_quotient_le
@@ -36,7 +34,7 @@ theorem main
   classical
   set 𝔭 := 𝔮.under A with h𝔭
 
-  haveI : Algebra.FiniteType (A ⧸ 𝔭) (B ⧸ 𝔮) := inferInstance
+  have : Algebra.FiniteType (A ⧸ 𝔭) (B ⧸ 𝔮) := inferInstance
   obtain ⟨r, hr, d, z, hz, hint⟩ :=
     Algebra.exists_ne_zero_algebraicIndependent_forall_isIntegral_pow_smul_of_finiteType
       (R := A ⧸ 𝔭) (C := B ⧸ 𝔮)
@@ -72,7 +70,7 @@ theorem main
     · intro x y _ _ hx hy; rw [map_add]; exact D'.add_mem hx hy
     · intro x y _ _ hx hy; rw [map_mul]; exact D'.mul_mem hx hy
 
-  haveI : Algebra.IsAlgebraic D' (B ⧸ 𝔔) := by
+  have : Algebra.IsAlgebraic D' (B ⧸ 𝔔) := by
     refine ⟨fun c' => ?_⟩
     obtain ⟨c, rfl⟩ := Ideal.Quotient.factor_surjective h𝔮𝔔 c'
     change IsAlgebraic D' (πC c)
@@ -233,7 +231,7 @@ theorem trdeg_quotient_lt_of_lt [Algebra.FiniteType A B] (𝔭 : Ideal A) [𝔭.
     Algebra.trdeg (A ⧸ 𝔭) (B ⧸ 𝔓) < Algebra.trdeg (A ⧸ 𝔭) (B ⧸ Q) := by
   classical
 
-  haveI : Algebra.FiniteType (A ⧸ 𝔭) (B ⧸ Q) := by
+  have : Algebra.FiniteType (A ⧸ 𝔭) (B ⧸ Q) := by
     have h : 𝔭 = Q.under A := Q.over_def 𝔭
     subst h
     infer_instance
@@ -356,7 +354,7 @@ theorem trdeg_le_of_generated {k₀ E₀ L₀ T : Type u} [CommRing k₀] [IsDom
   let D₁ : Subalgebra E₀ T := Algebra.adjoin E₀ (ι '' s)
   have hK : Algebra.IsAlgebraic K₁ L₀ := by
     have h := hs.isAlgebraic
-    rwa [Subtype.range_coe_subtype, Set.setOf_mem_eq] at h
+    rwa [Subtype.range_coe_subtype, Set.ofPred_mem_eq] at h
 
   have hA1 : ∀ ℓ : L₀, IsAlgebraic K₂ (ι ℓ) := by
     intro ℓ
@@ -383,7 +381,7 @@ theorem trdeg_le_of_generated {k₀ E₀ L₀ T : Type u} [CommRing k₀] [IsDom
       rw [this]; exact Subalgebra.algebraMap_mem _ _
     · intro _ _ _ _ hx hy; exact Subalgebra.add_mem _ hx hy
     · intro _ _ _ _ hx hy; exact Subalgebra.mul_mem _ hx hy
-  haveI : Algebra.IsAlgebraic D₁ T := ⟨fun t => hadj t (hle t (hgen t))⟩
+  have : Algebra.IsAlgebraic D₁ T := ⟨fun t => hadj t (hle t (hgen t))⟩
   calc Algebra.trdeg E₀ T ≤ Cardinal.mk (ι '' s) := Algebra.IsAlgebraic.trdeg_le_cardinalMk E₀ (ι '' s)
     _ ≤ Cardinal.mk s := Cardinal.mk_image_le
     _ = Algebra.trdeg k₀ L₀ := hs.cardinalMk_eq_trdeg
@@ -403,10 +401,10 @@ theorem trdeg_le (𝔓 : Ideal (A ⊗[R] A')) [𝔓.IsPrime] (𝔭 : Ideal A) [�
   classical
   let inR : A' →+* A ⊗[R] A' := (Algebra.TensorProduct.includeRight (R := R) (A := A) (B := A')).toRingHom
 
-  haveI hPn : (𝔓 : Ideal (A ⊗[R] A')).LiesOver 𝔫 := by
+  have hPn : (𝔓 : Ideal (A ⊗[R] A')).LiesOver 𝔫 := by
     constructor
     rw [Ideal.LiesOver.over (P := 𝔭) (p := 𝔫), Ideal.LiesOver.over (P := 𝔓) (p := 𝔭), Ideal.under_under]
-  haveI : IsScalarTower (R ⧸ 𝔫) (A ⧸ 𝔭) ((A ⊗[R] A') ⧸ 𝔓) := by
+  have : IsScalarTower (R ⧸ 𝔫) (A ⧸ 𝔭) ((A ⊗[R] A') ⧸ 𝔓) := by
     refine IsScalarTower.of_algebraMap_eq fun κ => ?_
     obtain ⟨r, rfl⟩ := Ideal.Quotient.mk_surjective κ
     rfl
@@ -441,12 +439,12 @@ section GoingDown
 
 theorem flat_of_faithfulSMul_field (K' L : Type u) [CommRing K'] [IsDomain K'] [Field L] [Algebra K' L]
     [FaithfulSMul K' L] : Module.Flat K' L := by
-  letI : Algebra (FractionRing K') L :=
+  let : Algebra (FractionRing K') L :=
     (IsFractionRing.lift (FaithfulSMul.algebraMap_injective K' L)).toAlgebra
-  haveI : IsScalarTower K' (FractionRing K') L :=
+  have : IsScalarTower K' (FractionRing K') L :=
     IsScalarTower.of_algebraMap_eq fun x =>
       (IsFractionRing.lift_algebraMap (FaithfulSMul.algebraMap_injective K' L) x).symm
-  haveI : Module.Flat K' (FractionRing K') := IsLocalization.flat (FractionRing K') (nonZeroDivisors K')
+  have : Module.Flat K' (FractionRing K') := IsLocalization.flat (FractionRing K') (nonZeroDivisors K')
   exact Module.Flat.trans K' (FractionRing K') L
 
 theorem under_eq_bot_of_forall {S' D : Type u} [CommRing S'] [IsDomain S'] [CommRing D] [Algebra S' D]
@@ -478,7 +476,7 @@ theorem le_trdeg_of_mem_minimalPrimes [Algebra.FiniteType R A']
   let inR : A' →+* A ⊗[R] A' := (Algebra.TensorProduct.includeRight (R := R) (A := A) (B := A')).toRingHom
   have hinR : ∀ a', inR a' = (1 : A) ⊗ₜ[R] a' := fun _ => rfl
 
-  haveI : Algebra.FiniteType (R ⧸ 𝔫) (A' ⧸ 𝔭') := by
+  have : Algebra.FiniteType (R ⧸ 𝔫) (A' ⧸ 𝔭') := by
     have h : 𝔫 = 𝔭'.under R := Ideal.LiesOver.over
     subst h
     infer_instance
@@ -502,12 +500,12 @@ theorem le_trdeg_of_mem_minimalPrimes [Algebra.FiniteType R A']
   let jL : K' →+* L := (algebraMap (A' ⧸ 𝔭') L).comp (MvPolynomial.aeval w).toRingHom
   have hjL_inj : Function.Injective jL :=
     (IsFractionRing.injective (A' ⧸ 𝔭') L).comp (algebraicIndependent_iff_injective_aeval.mp hw)
-  letI algKS : Algebra K' S' := jS.toAlgebra
-  letI algKL : Algebra K' L := jL.toAlgebra
-  haveI : FaithfulSMul K' L := (faithfulSMul_iff_algebraMap_injective K' L).mpr hjL_inj
-  haveI : Module.Flat K' L := flat_of_faithfulSMul_field K' L
-  haveI : Module.Flat S' (S' ⊗[K'] L) := inferInstance
-  haveI : Algebra.HasGoingDown S' (S' ⊗[K'] L) := inferInstance
+  let algKS : Algebra K' S' := jS.toAlgebra
+  let algKL : Algebra K' L := jL.toAlgebra
+  have : FaithfulSMul K' L := (faithfulSMul_iff_algebraMap_injective K' L).mpr hjL_inj
+  have : Module.Flat K' L := flat_of_faithfulSMul_field K' L
+  have : Module.Flat S' (S' ⊗[K'] L) := inferInstance
+  have : Algebra.HasGoingDown S' (S' ⊗[K'] L) := inferInstance
 
   let φBΩ : (A ⊗[R] A') →+* 𝔓.ResidueField := algebraMap (A ⊗[R] A') 𝔓.ResidueField
   let φTΩ := Ideal.Quotient.lift 𝔓 φBΩ (fun b hb => Ideal.algebraMap_residueField_eq_zero.mpr hb)
@@ -547,16 +545,16 @@ theorem le_trdeg_of_mem_minimalPrimes [Algebra.FiniteType R A']
       change φS (MvPolynomial.map _ (MvPolynomial.X i)) = φL (algebraMap (A' ⧸ 𝔭') L (MvPolynomial.aeval w (MvPolynomial.X i)))
       rw [MvPolynomial.map_X, MvPolynomial.aeval_X, ← hwt i, hφL]
       exact MvPolynomial.eval₂Hom_X' φE ω i
-  letI algKΩ : Algebra K' 𝔓.ResidueField := (φS.comp jS).toAlgebra
+  let algKΩ : Algebra K' 𝔓.ResidueField := (φS.comp jS).toAlgebra
   let φSₐ : S' →ₐ[K'] 𝔓.ResidueField := { φS with commutes' := fun _ => rfl }
   let φLₐ : L →ₐ[K'] 𝔓.ResidueField :=
     { φL with commutes' := fun κ => (RingHom.congr_fun hSK κ).symm }
   let Φ : S' ⊗[K'] L →ₐ[K'] 𝔓.ResidueField := Algebra.TensorProduct.lift φSₐ φLₐ (fun _ _ => Commute.all _ _)
   have hΦ : ∀ (x : S') (y : L), Φ (x ⊗ₜ[K'] y) = φS x * φL y := fun x y => Algebra.TensorProduct.lift_tmul _ _ _ x y
   let P₂ : Ideal (S' ⊗[K'] L) := RingHom.ker Φ.toRingHom
-  haveI : P₂.IsPrime := RingHom.ker_isPrime _
+  have : P₂.IsPrime := RingHom.ker_isPrime _
 
-  haveI : SMulCommClass K' R S' := ⟨fun κ r x => by simp only [Algebra.smul_def]; ring⟩
+  have : SMulCommClass K' R S' := ⟨fun κ r x => by simp only [Algebra.smul_def]; ring⟩
   let iS : S' →+* S' ⊗[K'] L := algebraMap S' (S' ⊗[K'] L)
   have hiS : ∀ x, iS x = x ⊗ₜ[K'] (1 : L) := fun _ => rfl
   let iL : L →+* S' ⊗[K'] L := (Algebra.TensorProduct.includeRight (R := K') (A := S') (B := L)).toRingHom
@@ -678,7 +676,7 @@ theorem le_trdeg_of_mem_minimalPrimes [Algebra.FiniteType R A']
 
   have hmin' : ∀ P' : Ideal (S' ⊗[K'] L), P'.IsPrime → P' ≤ P₂ → P'.under S' = ⊥ → P' = P₂ := by
     intro P' hP' hle _
-    haveI := hP'
+    have := hP'
 
     have hQ : P'.comap ψ = 𝔓 := by
       apply le_antisymm
@@ -771,23 +769,23 @@ theorem main [Algebra.FiniteType R A']
   set 𝔭 : Ideal A := 𝔓.under A with h𝔭
   set 𝔭' : Ideal A' := 𝔓.comap inR with h𝔭'def
   set 𝔫 : Ideal R := 𝔭'.under R with h𝔫
-  haveI : Algebra.FiniteType A (A ⊗[R] A') := Algebra.FiniteType.baseChange (R := R) (A := A') A
+  have : Algebra.FiniteType A (A ⊗[R] A') := Algebra.FiniteType.baseChange (R := R) (A := A') A
   have h𝔫R : 𝔫 = 𝔓.under R := comap_includeRight_under 𝔓
-  haveI : 𝔭.LiesOver 𝔫 := ⟨by rw [h𝔫R, h𝔭, Ideal.under_under]⟩
+  have : 𝔭.LiesOver 𝔫 := ⟨by rw [h𝔫R, h𝔭, Ideal.under_under]⟩
   have hle : Algebra.trdeg (A ⧸ 𝔭) ((A ⊗[R] A') ⧸ 𝔓) ≤ Algebra.trdeg (R ⧸ 𝔫) (A' ⧸ 𝔭') :=
     trdeg_le 𝔓 𝔭 𝔭' rfl 𝔫
   refine ⟨hle, ⟨fun hmin => le_antisymm hle (le_trdeg_of_mem_minimalPrimes 𝔓 𝔭 𝔭' rfl 𝔫 hmin), fun heq => ?_⟩⟩
   by_contra hnot
   obtain ⟨Q, hQmin, hQle⟩ := Ideal.exists_minimalPrimes_le (I := 𝔭.map (algebraMap A (A ⊗[R] A'))) (J := 𝔓)
     (Ideal.map_le_iff_le_comap.mpr le_rfl)
-  haveI hQprime : Q.IsPrime := hQmin.1.1
+  have hQprime : Q.IsPrime := hQmin.1.1
   have hQne : Q ≠ 𝔓 := by
     rintro rfl
     exact hnot hQmin
   have hlt : Q < 𝔓 := lt_of_le_of_ne hQle hQne
   have hQA : Q.under A = 𝔭 :=
     le_antisymm (h𝔭 ▸ Ideal.comap_mono hQle) (Ideal.map_le_iff_le_comap.mp hQmin.1.2)
-  haveI : Q.LiesOver 𝔭 := ⟨hQA.symm⟩
+  have : Q.LiesOver 𝔭 := ⟨hQA.symm⟩
 
   have hQ𝔭' : 𝔭' = Q.comap inR := by
     have hle' : Q.comap inR ≤ 𝔭' := Ideal.comap_mono hQle
@@ -950,7 +948,7 @@ theorem range_chart : Set.range (chart f A A' u u' hu hu').base =
   rw [this, (show Function.Surjective (pullbackSpecIso R A A').inv.base from
       (Scheme.homeoOfIso (pullbackSpecIso R A A').symm).surjective).range_eq, Set.image_univ, h]
   ext q
-  simp only [Set.mem_inter_iff, Set.mem_preimage, Set.mem_setOf_eq]
+  simp only [Set.mem_inter_iff, Set.mem_preimage, Set.mem_ofPred_eq]
 
 include hu in
 theorem f_u_apply (p : ↑(Spec (CommRingCat.of A))) :
@@ -966,25 +964,25 @@ theorem f_u'_apply (p : ↑(Spec (CommRingCat.of A'))) :
 
 theorem chart_specializes_iff (𝔓 𝔔 : ↑(Spec (CommRingCat.of (A ⊗[R] A')))) :
     (chart f A A' u u' hu hu').base 𝔓 ⤳ (chart f A A' u u' hu hu').base 𝔔 ↔ 𝔓.asIdeal ≤ 𝔔.asIdeal := by
-  haveI := isOpenImmersion_chart f A A' u u' hu hu'
+  have := isOpenImmersion_chart f A A' u u' hu hu'
   rw [(chart f A A' u u' hu hu').isOpenEmbedding.isInducing.specializes_iff]
   exact (PrimeSpectrum.le_iff_specializes 𝔓 𝔔).symm
 
 theorem mem_range_chart_of_specializes {y : ↑(pullback f f)} {𝔓 : ↑(Spec (CommRingCat.of (A ⊗[R] A')))}
     (h : y ⤳ (chart f A A' u u' hu hu').base 𝔓) : y ∈ Set.range (chart f A A' u u' hu hu').base := by
-  haveI := isOpenImmersion_chart f A A' u u' hu hu'
+  have := isOpenImmersion_chart f A A' u u' hu hu'
   exact h.mem_open (chart f A A' u u' hu hu').isOpenEmbedding.isOpen_range ⟨𝔓, rfl⟩
 
 theorem fibreMax_iff (𝔓 : ↑(Spec (CommRingCat.of (A ⊗[R] A')))) :
     (∀ y : ↑(pullback f f), (pullback.fst f f).base y = (pullback.fst f f).base ((chart f A A' u u' hu hu').base 𝔓) →
       y ⤳ (chart f A A' u u' hu hu').base 𝔓 → y = (chart f A A' u u' hu hu').base 𝔓) ↔
     𝔓.asIdeal ∈ ((𝔓.asIdeal.under A).map (algebraMap A (A ⊗[R] A'))).minimalPrimes := by
-  haveI := isOpenImmersion_chart f A A' u u' hu hu'
+  have := isOpenImmersion_chart f A A' u u' hu hu'
   constructor
   · intro hmax
     refine ⟨⟨𝔓.2, Ideal.map_le_iff_le_comap.mpr le_rfl⟩, ?_⟩
     rintro Q ⟨hQ, hIQ⟩ hQ𝔓
-    haveI := hQ
+    have := hQ
     let 𝔔 : ↑(Spec (CommRingCat.of (A ⊗[R] A'))) := ⟨Q, hQ⟩
     have hspec : (chart f A A' u u' hu hu').base 𝔔 ⤳ (chart f A A' u u' hu hu').base 𝔓 :=
       (chart_specializes_iff f A A' u u' hu hu' 𝔔 𝔓).mpr hQ𝔓
@@ -1020,7 +1018,7 @@ theorem mem_minimalPrimes_of_isSpecialFibreMaximal (p : ↑(Spec (CommRingCat.of
     exact congrArg PrimeSpectrum.asIdeal hp
   refine ⟨⟨p.2, Ideal.map_le_iff_le_comap.mpr (le_of_eq hpR.symm)⟩, ?_⟩
   rintro Q ⟨hQ, hIQ⟩ hQp
-  haveI := hQ
+  have := hQ
   let 𝔔 : ↑(Spec (CommRingCat.of A')) := ⟨Q, hQ⟩
   have hspec : u'.base 𝔔 ⤳ u'.base p :=
     (((PrimeSpectrum.le_iff_specializes 𝔔 p).mp hQp).map u'.continuous)
@@ -1052,7 +1050,7 @@ theorem chart_lemma [Algebra.FiniteType R A] [Algebra.FiniteType R A']
           y = (pullback.snd f f).base θ) →
         ∀ y : ↑(pullback f f), (pullback.fst f f).base y = (pullback.fst f f).base c → y ⤳ c → y = c := by
   classical
-  haveI := isOpenImmersion_chart f A A' u u' hu hu'
+  have := isOpenImmersion_chart f A A' u u' hu hu'
   obtain ⟨𝔓c, rfl⟩ := hc
   set χ := chart f A A' u u' hu hu' with hχ
   set B := A ⊗[R] A' with hB
@@ -1156,10 +1154,10 @@ theorem main {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of R)) [LocallyOfFini
         (Z : Set ↑(pullback f f))) := by
   classical
   have _hξs := hξ
-  haveI : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  haveI : IsLocallyNoetherian (pullback f f) := LocallyOfFiniteType.isLocallyNoetherian (pullback.fst f f ≫ f)
-  haveI : CompactSpace ↑(pullback f f) := QuasiCompact.compactSpace_of_compactSpace (pullback.fst f f ≫ f)
-  haveI : IsNoetherian (pullback f f) := {}
+  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
+  have : IsLocallyNoetherian (pullback f f) := LocallyOfFiniteType.isLocallyNoetherian (pullback.fst f f ≫ f)
+  have : CompactSpace ↑(pullback f f) := QuasiCompact.compactSpace_of_compactSpace (pullback.fst f f ≫ f)
+  have : IsNoetherian (pullback f f) := {}
   set g := pullback.fst f f with hg
   set g' := pullback.snd f f with hg'
   have hpf : ∀ q : ↑(pullback f f), (g ≫ f).base q = f.base (g.base q) := fun q => Scheme.Hom.comp_apply _ _ q
@@ -1188,18 +1186,18 @@ theorem main {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of R)) [LocallyOfFini
         (∀ y : X, y ⤳ g'.base θ → f.base y = IsLocalRing.closedPoint R → y = g'.base θ) →
         ∀ y : ↑(pullback f f), g.base y = g.base c → y ⤳ c → y = c := by
     intro V W c hcV hcW hcs
-    letI algV : Algebra R Γ(X, V) := (φ V).hom.toAlgebra
-    letI algW : Algebra R Γ(X, W) := (φ W).hom.toAlgebra
+    let algV : Algebra R Γ(X, V) := (φ V).hom.toAlgebra
+    let algW : Algebra R Γ(X, W) := (φ W).hom.toAlgebra
     have huV : V.2.fromSpec ≫ f = Spec.map (CommRingCat.ofHom (algebraMap R Γ(X, V))) := by
       rw [show CommRingCat.ofHom (algebraMap R Γ(X, V)) = φ V from rfl, Spec.map_preimage]
     have huW : W.2.fromSpec ≫ f = Spec.map (CommRingCat.ofHom (algebraMap R Γ(X, W))) := by
       rw [show CommRingCat.ofHom (algebraMap R Γ(X, W)) = φ W from rfl, Spec.map_preimage]
-    haveI : Algebra.FiniteType R Γ(X, V) := by
+    have : Algebra.FiniteType R Γ(X, V) := by
       have h : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap R Γ(X, V)))) := by
         rw [← huV]; infer_instance
       rw [HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)] at h
       exact RingHom.finiteType_algebraMap.mp h
-    haveI : Algebra.FiniteType R Γ(X, W) := by
+    have : Algebra.FiniteType R Γ(X, W) := by
       have h : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap R Γ(X, W)))) := by
         rw [← huW]; infer_instance
       rw [HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)] at h
@@ -1216,7 +1214,7 @@ theorem main {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of R)) [LocallyOfFini
   let C : Set ↑(pullback f f) := {q | (g ≫ f).base q = IsLocalRing.closedPoint R} \ (Z : Set ↑(pullback f f))
   have hCclosed : IsClosed C :=
     ((IsLocalRing.isClosed_singleton_closedPoint R).preimage (g ≫ f).continuous).sdiff Z.2
-  haveI : TopologicalSpace.NoetherianSpace ↥C := TopologicalSpace.NoetherianSpace.set C
+  have : TopologicalSpace.NoetherianSpace ↥C := TopologicalSpace.NoetherianSpace.set C
   let comps : Set (Set ↥C) := irreducibleComponents ↥C
   have hcomps : comps.Finite := TopologicalSpace.NoetherianSpace.finite_irreducibleComponents
 
@@ -1266,16 +1264,16 @@ theorem main {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of R)) [LocallyOfFini
   let Nset : Set X := (⋃ K ∈ comps, if hK : K ∈ comps then Bad K hK else ∅)ᶜ
   have hNopen : IsOpen Nset := by
     refine (Set.Finite.isClosed_biUnion hcomps fun K hK => ?_).isOpen_compl
-    rw [dif_pos hK]; exact hBadclosed K hK
+    rw [dite_eq_left hK]; exact hBadclosed K hK
   have hξN : ξ ∈ Nset := by
     simp only [Nset, Set.mem_compl_iff, Set.mem_iUnion, not_exists]
     intro K hK
-    rw [dif_pos hK]; exact hξBad K hK
+    rw [dite_eq_left hK]; exact hξBad K hK
   have hNBad : ∀ a ∈ Nset, ∀ K hK, a ∉ Bad K hK := by
     intro a ha K hK haK
     apply ha
     simp only [Set.mem_iUnion]
-    exact ⟨K, hK, by rw [dif_pos hK]; exact haK⟩
+    exact ⟨K, hK, by rw [dite_eq_left hK]; exact haK⟩
   refine ⟨⟨Nset, hNopen⟩, hξN, ?_⟩
 
   intro a ha has
@@ -1322,9 +1320,9 @@ theorem main {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of R)) [LocallyOfFini
     have haT : g.base θ ∈ Tof V W c hcV hcW hcs := by
       by_contra hnot
       apply haBad
-      simp only [Bad, ← hc, if_pos hcξ, Set.mem_iUnion]
+      simp only [Bad, ← hc, ite_eq_left hcξ, Set.mem_iUnion]
       refine ⟨V, hV, W, hW, ?_⟩
-      rw [dif_pos ⟨hcV, hcW⟩]
+      rw [dite_eq_left ⟨hcV, hcW⟩]
       rw [← hθa]; exact hnot
     have hcmax := hTof₂ V W c hcV hcW hcs θ hθV hθW hcθ haT
       (by rw [hθa]; exact hθmax) hζs hζmax
@@ -1337,7 +1335,7 @@ theorem main {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of R)) [LocallyOfFini
     exact (hcgenC K hK).2 hcZ
   ·
     apply haBad
-    simp only [Bad, ← hc, if_neg hcξ]
+    simp only [Bad, ← hc, ite_eq_right hcξ]
     rw [← hθa]
     exact (hcθ.map g.continuous).mem_closure
 

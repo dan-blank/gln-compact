@@ -55,7 +55,7 @@ theorem solution
     apply le_antisymm (IntermediateField.adjoin_le_iff.mpr hsub)
     exact IntermediateField.adjoin.mono _ _ _ (by rintro _ ⟨s, -, rfl⟩; exact ⟨s, rfl⟩)
   rw [heq]
-  haveI : Finite (χ' '' (t : Set S)) := Set.toFinite _
+  have : Finite (χ' '' (t : Set S)) := Set.toFinite _
   exact IntermediateField.finiteDimensional_adjoin hint
 end S_RingHom_finiteDimensional_adjoin_range_of_finite_of_forall_mem_range
 end FermatProofs

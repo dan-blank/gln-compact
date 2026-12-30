@@ -1,7 +1,4 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Basic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.ChartAlgHom
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_exists_isProper_surjective_isOpenImmersion_comp_eq_of_isIntegral
 
@@ -48,7 +45,7 @@ theorem exists_chart [LocallyOfFiniteType f] (U : X.Opens) (hU : IsAffineOpen U)
 
   let φ₀ : A →+* Γ(X, U) :=
     ((Scheme.ΓSpecIso (CommRingCat.of A)).inv ≫ f.appLE ⊤ U le_top).hom
-  letI : Algebra A Γ(X, U) := φ₀.toAlgebra
+  let : Algebra A Γ(X, U) := φ₀.toAlgebra
   have hft : Algebra.FiniteType A Γ(X, U) := by
     have h1 : (f.appLE ⊤ U le_top).hom.FiniteType :=
       f.finiteType_appLE (isAffineOpen_top _) hU le_top
@@ -73,7 +70,7 @@ theorem exists_chart [LocallyOfFiniteType f] (U : X.Opens) (hU : IsAffineOpen U)
     obtain ⟨p, rfl⟩ := hφ c
     exact hrange ⟨p, rfl⟩
   refine ⟨n, hU.isoSpec.hom ≫ Spec.map (CommRingCat.ofHom θ.toRingHom), ?_, ?_⟩
-  · haveI : IsClosedImmersion (Spec.map (CommRingCat.ofHom θ.toRingHom)) :=
+  · have : IsClosedImmersion (Spec.map (CommRingCat.ofHom θ.toRingHom)) :=
       IsClosedImmersion.spec_of_surjective _ hθsurj
     infer_instance
   · rw [ι_comp_eq_isoSpec_hom f U hU, Category.assoc, ProjSpace.awayι_comp_π,
@@ -215,12 +212,12 @@ lemma isNoetherian_X (D : ChartData f) : IsNoetherian X :=
   {}
 
 scoped instance noetherianSpace_commonOpen : NoetherianSpace (D.Uo : Scheme.{u}) := by
-  haveI := D.isNoetherian_X
+  have := D.isNoetherian_X
   show NoetherianSpace D.Uo
   exact (inferInstance : NoetherianSpace X).set _
 
 scoped instance compactSpace_ambientProduct : CompactSpace D.XP := by
-  haveI := D.isNoetherian_X
+  have := D.isNoetherian_X
   infer_instance
 
 lemma commonOpen_set_nonempty : ((D.Uo : X.Opens) : Set X).Nonempty := by
@@ -251,13 +248,13 @@ scoped instance : IsDominant D.ψ' := inferInstance
 
 scoped instance isReduced_X' : IsReduced D.X' := by
 
-  haveI : ∀ U' : D.XP.affineOpens,
+  have : ∀ U' : D.XP.affineOpens,
       _root_.IsReduced ((Γ(D.XP, (U' : D.XP.Opens)) : Type u) ⧸ D.ψ.ker.ideal U') := fun U' => by
     rw [← Ideal.isRadical_iff_quotient_reduced, Scheme.Hom.ker_apply]
     intro x ⟨n, hn⟩
     rw [RingHom.mem_ker, map_pow] at hn
     exact RingHom.mem_ker.mpr (IsReduced.eq_zero _ ⟨n, hn⟩)
-  haveI : ∀ U' : D.XP.affineOpens, IsReduced (D.ψ.ker.subschemeCover.openCover.X U') :=
+  have : ∀ U' : D.XP.affineOpens, IsReduced (D.ψ.ker.subschemeCover.openCover.X U') :=
     fun U' => by
     show IsReduced (Spec (.of ((Γ(D.XP, (U' : D.XP.Opens)) : Type u) ⧸ D.ψ.ker.ideal U')))
     infer_instance
@@ -384,8 +381,8 @@ lemma chartLift_comp_chartPullbackMap (k : Fin D.m) : D.tk k ≫ D.mT k = (D.V k
   · rw [Category.assoc, chartPullbackMap_snd, ← Category.assoc, tk, pullback.lift_snd, ιΩ_ι, Category.assoc]; rfl
 
 scoped instance (k : Fin D.m) : IsClosedImmersion (D.tk k) := by
-  haveI : IsImmersion (D.tk k ≫ D.mT k) := by rw [chartLift_comp_chartPullbackMap]; infer_instance
-  haveI : IsImmersion (D.tk k) := IsImmersion.of_comp _ (D.mT k)
+  have : IsImmersion (D.tk k ≫ D.mT k) := by rw [chartLift_comp_chartPullbackMap]; infer_instance
+  have : IsImmersion (D.tk k) := IsImmersion.of_comp _ (D.mT k)
   refine IsClosedImmersion.of_isPreimmersion _ ?_
 
   have hrange : Set.range (D.tk k) = D.mT k ⁻¹' Set.range D.α := by
@@ -443,7 +440,7 @@ lemma tk'_comp (k : Fin D.m) :
       pullback.lift_snd, Category.comp_id]
 
 scoped instance (k : Fin D.m) : IsClosedImmersion (D.tk' k) := by
-  haveI : IsClosedImmersion (D.tk' k ≫ (pullback.mapDesc (D.c k) (D.rk k) (D.ik k) ≫
+  have : IsClosedImmersion (D.tk' k ≫ (pullback.mapDesc (D.c k) (D.rk k) (D.ik k) ≫
       (pullback.congrHom (D.chartMap_comp_baseInclusion k) (D.productChartMap_comp_baseInclusion k)).hom)) := by
     rw [tk'_comp]; infer_instance
   exact IsClosedImmersion.of_comp_isClosedImmersion _
@@ -483,8 +480,8 @@ scoped instance nonempty_O (k : Fin D.m) : Nonempty (D.O k : Scheme.{u}) := by
   exact ⟨⟨x, D.V_le_preimage_Ω k hx⟩⟩
 
 scoped instance isProper_chartComparison (k : Fin D.m) : IsProper (D.ek k) := by
-  haveI : IsClosedImmersion (D.ιΩ k) := D.isClosedImmersion_ιΩ k
-  haveI : IsProper (D.ek k ≫ (D.ιι ∣_ D.Ω k)) := by rw [chartComparison_comp]; infer_instance
+  have : IsClosedImmersion (D.ιΩ k) := D.isClosedImmersion_ιΩ k
+  have : IsProper (D.ek k ≫ (D.ιι ∣_ D.Ω k)) := by rw [chartComparison_comp]; infer_instance
   exact IsProper.of_comp _ (D.ιι ∣_ D.Ω k)
 
 theorem V_eq_O (k : Fin D.m) : D.V k = D.O k := by
@@ -519,14 +516,14 @@ variable {A : Type u} [CommRing A] [IsNoetherianRing A] {X : Scheme.{u}} [IsInte
 namespace ChartData
 
 scoped instance isClosedImmersion_restrict (k : Fin D.m) : IsClosedImmersion (D.ιι ∣_ D.Ω k) := by
-  haveI : IsClosedImmersion (D.ιΩ k) := D.isClosedImmersion_ιΩ k
+  have : IsClosedImmersion (D.ιΩ k) := D.isClosedImmersion_ιΩ k
 
-  haveI : Epi (D.ek k).base := by
+  have : Epi (D.ek k).base := by
     rw [TopCat.epi_iff_surjective]
     rintro ⟨x, hx⟩
     have hx' : x ∈ D.V k := by rw [D.V_eq_O k]; exact hx
     exact ⟨⟨x, hx'⟩, Subtype.ext (Scheme.homOfLE_apply _ _)⟩
-  haveI : IsIso (D.ek k) := (isIso_iff_isOpenImmersion_and_epi_base _).mpr ⟨inferInstance, ‹_›⟩
+  have : IsIso (D.ek k) := (isIso_iff_isOpenImmersion_and_epi_base _).mpr ⟨inferInstance, ‹_›⟩
   rw [← MorphismProperty.cancel_left_of_respectsIso @IsClosedImmersion (D.ek k), chartComparison_comp]
   infer_instance
 
@@ -554,8 +551,8 @@ scoped instance isClosedImmersion_ιall : IsClosedImmersion D.ιall := by
     exact ⟨k, hk⟩
   · have h1 : IsClosedImmersion ((D.ιall ≫ D.Ωall.ι) ∣_ D.Ω k) := by rw [ιall_ι]; infer_instance
     rw [morphismRestrict_comp] at h1
-    haveI : IsIso (D.Ωall.ι ∣_ D.Ω k) := by
-      haveI : Epi (D.Ωall.ι ∣_ D.Ω k).base := by
+    have : IsIso (D.Ωall.ι ∣_ D.Ω k) := by
+      have : Epi (D.Ωall.ι ∣_ D.Ω k).base := by
         rw [TopCat.epi_iff_surjective]
         rintro ⟨w, hw⟩
         have hw' : w ∈ D.Ωall := by rw [Ωall, Opens.mem_iSup]; exact ⟨k, hw⟩
@@ -566,16 +563,16 @@ scoped instance isClosedImmersion_ιall : IsClosedImmersion D.ιall := by
 scoped instance isImmersion_ιι : IsImmersion D.ιι := by rw [← ιall_ι]; infer_instance
 
 scoped instance isNoetherian_X' : IsNoetherian D.X' := by
-  haveI := D.isNoetherian_X
-  haveI : IsLocallyNoetherian D.PiS := LocallyOfFiniteType.isLocallyNoetherian D.prπ
-  haveI : IsLocallyNoetherian D.XP := inferInstance
-  haveI : IsLocallyNoetherian D.X' := LocallyOfFiniteType.isLocallyNoetherian D.α
+  have := D.isNoetherian_X
+  have : IsLocallyNoetherian D.PiS := LocallyOfFiniteType.isLocallyNoetherian D.prπ
+  have : IsLocallyNoetherian D.XP := inferInstance
+  have : IsLocallyNoetherian D.X' := LocallyOfFiniteType.isLocallyNoetherian D.α
   exact {}
 
 scoped instance quasiCompact_ιι : QuasiCompact D.ιι := inferInstance
 
 scoped instance surjective_π : Surjective D.π := by
-  haveI := D.isNoetherian_X
+  have := D.isNoetherian_X
   constructor
   rw [← Set.range_eq_univ]
   have hdense : Dense ((D.Uo : X.Opens) : Set X) := (D.Uo).isOpen.dense D.commonOpen_set_nonempty
@@ -603,7 +600,7 @@ theorem main {A : Type u} [CommRing A] [IsNoetherianRing A]
     [IsSeparated f] [LocallyOfFiniteType f] [QuasiCompact f] :
     ∃ (X' P : Scheme.{u}) (π : X' ⟶ X) (j : X' ⟶ P) (q : P ⟶ Spec (CommRingCat.of A)),
       IsProper π ∧ Surjective π ∧ IsOpenImmersion j ∧ IsProper q ∧ j ≫ q = π ≫ f := by
-  haveI : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
+  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
   obtain ⟨D⟩ := nonempty_chartData f
   exact D.chow
 
@@ -714,11 +711,11 @@ def HasEnvelope (S : Set X) : Prop :=
 
 lemma HasEnvelope.empty : HasEnvelope f ∅ := by
   refine ⟨∅, ∅, Scheme.emptyTo X, 𝟙 _, Scheme.emptyTo _, ?_, ?_, inferInstance, ?_, Subsingleton.elim _ _⟩
-  · haveI : IsClosedImmersion (Scheme.emptyTo X) :=
+  · have : IsClosedImmersion (Scheme.emptyTo X) :=
       IsClosedImmersion.of_isPreimmersion _ (by rw [Set.range_eq_empty]; exact isClosed_empty)
     infer_instance
   · exact Set.range_eq_empty _
-  · haveI : IsClosedImmersion (Scheme.emptyTo (Spec (CommRingCat.of A))) :=
+  · have : IsClosedImmersion (Scheme.emptyTo (Spec (CommRingCat.of A))) :=
       IsClosedImmersion.of_isPreimmersion _ (by rw [Set.range_eq_empty]; exact isClosed_empty)
     infer_instance
 
@@ -754,21 +751,21 @@ variable {X : Scheme.{u}}
 lemma isReduced_subscheme_vanishingIdeal (Z : Closeds X) :
     IsReduced (Scheme.IdealSheafData.vanishingIdeal Z).subscheme := by
   let I := Scheme.IdealSheafData.vanishingIdeal Z
-  haveI : ∀ U : X.affineOpens, _root_.IsReduced ((Γ(X, (U : X.Opens)) : Type u) ⧸ I.ideal U) :=
+  have : ∀ U : X.affineOpens, _root_.IsReduced ((Γ(X, (U : X.Opens)) : Type u) ⧸ I.ideal U) :=
       fun U => by
     rw [← Ideal.isRadical_iff_quotient_reduced]
     show (I.ideal U).IsRadical
     rw [Scheme.IdealSheafData.vanishingIdeal_ideal]
     exact PrimeSpectrum.isRadical_vanishingIdeal _
-  haveI : ∀ U : X.affineOpens, IsReduced (I.subschemeCover.openCover.X U) := fun U => by
+  have : ∀ U : X.affineOpens, IsReduced (I.subschemeCover.openCover.X U) := fun U => by
     show IsReduced (Spec (.of ((Γ(X, (U : X.Opens)) : Type u) ⧸ I.ideal U)))
     infer_instance
   exact IsReduced.of_openCover _ I.subschemeCover.openCover
 
 lemma isIntegral_subscheme_vanishingIdeal (Z : Closeds X) (hZ : IsIrreducible (Z : Set X)) :
     IsIntegral (Scheme.IdealSheafData.vanishingIdeal Z).subscheme := by
-  haveI := isReduced_subscheme_vanishingIdeal Z
-  haveI : IrreducibleSpace (Scheme.IdealSheafData.vanishingIdeal Z).subscheme := by
+  have := isReduced_subscheme_vanishingIdeal Z
+  have : IrreducibleSpace (Scheme.IdealSheafData.vanishingIdeal Z).subscheme := by
     have h : IsIrreducible ((Scheme.IdealSheafData.vanishingIdeal Z).support : Set X) := by
       rwa [Scheme.IdealSheafData.coe_support_vanishingIdeal]
     exact Subtype.irreducibleSpace h
@@ -785,7 +782,7 @@ variable {A : Type u} [CommRing A] [IsNoetherianRing A]
 lemma hasEnvelope_of_mem_irreducibleComponents (Z : Set X) (hZ : Z ∈ irreducibleComponents X) :
     HasEnvelope f Z := by
   let Zc : Closeds X := ⟨Z, isClosed_of_mem_irreducibleComponents Z hZ⟩
-  haveI := isIntegral_subscheme_vanishingIdeal Zc hZ.1
+  have := isIntegral_subscheme_vanishingIdeal Zc hZ.1
   have := HasEnvelope.of_isIntegral f (Scheme.IdealSheafData.vanishingIdeal Zc).subschemeι
   rwa [Scheme.IdealSheafData.range_subschemeι, Scheme.IdealSheafData.coe_support_vanishingIdeal]
     at this
@@ -804,9 +801,9 @@ lemma hasEnvelope_biUnion (s : Finset (Set X)) (hs : ↑s ⊆ irreducibleCompone
 theorem main :
     ∃ (X' P : Scheme.{u}) (π : X' ⟶ X) (j : X' ⟶ P) (q : P ⟶ Spec (CommRingCat.of A)),
       IsProper π ∧ Surjective π ∧ IsOpenImmersion j ∧ IsProper q ∧ j ≫ q = π ≫ f := by
-  haveI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  haveI : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  haveI : IsNoetherian X := {}
+  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
+  have : IsNoetherian X := {}
   have hfin : (irreducibleComponents X).Finite := NoetherianSpace.finite_irreducibleComponents
   obtain ⟨X', P, π, j, q, hπ, hr, hj, hq, hc⟩ :=
     hasEnvelope_biUnion f hfin.toFinset (by simp)

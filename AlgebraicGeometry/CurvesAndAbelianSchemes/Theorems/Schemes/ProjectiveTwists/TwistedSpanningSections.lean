@@ -1,5 +1,3 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.OrderedAffineCover
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.TwistingSheaf
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
@@ -41,7 +39,7 @@ theorem proj_basicOpen_awayToSection_ratio (j i : Fin (N + 1)) :
       (ProjectiveSpectrum.Proj.awayToSection_germ 𝒜 (MvPolynomial.X j) x hxj)
     simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] at hgerm
     erw [hgerm]
-    haveI : IsLocalHom (Proj.stalkIso' 𝒜 x).toCommRingCatIso.inv.hom := isLocalHom_of_isIso _
+    have : IsLocalHom (Proj.stalkIso' 𝒜 x).toCommRingCatIso.inv.hom := isLocalHom_of_isIso _
     refine (isUnit_map_iff (Proj.stalkIso' 𝒜 x).toCommRingCatIso.inv.hom _).trans ?_
     rw [← HomogeneousLocalization.isUnit_iff_isUnit_val]
     have hval : (HomogeneousLocalization.mapId 𝒜 (Submonoid.powers_le.mpr hxj') z).val
@@ -287,7 +285,7 @@ theorem main (hc : F.IsCoherent) (hq : F.IsQuasicoherent) :
   have hfg : ∀ i : Fin (N + 1), ∃ S : Finset (F.obj (pullbackChart φ i)),
       Submodule.span Γ(X, pullbackChart φ i) (S : Set (F.obj (pullbackChart φ i))) = ⊤ := by
     intro i
-    haveI : Module.Finite Γ(X, pullbackChart φ i) (F.obj (pullbackChart φ i)) := hc (AffineChartOpen φ i)
+    have : Module.Finite Γ(X, pullbackChart φ i) (F.obj (pullbackChart φ i)) := hc (AffineChartOpen φ i)
     exact Module.Finite.fg_top
   choose S hS using hfg
 
@@ -295,7 +293,7 @@ theorem main (hc : F.IsCoherent) (hq : F.IsQuasicoherent) :
     fun g => exists_extData hq g.1 g.2.1
   have D : ∀ g : Σ i : Fin (N + 1), ↥(S i), ExtData φ F g.1 g.2.1 := fun g => Classical.choice (hD g)
   let ι := Σ i : Fin (N + 1), ↥(S i)
-  haveI : Fintype ι := by
+  have : Fintype ι := by
     dsimp only [ι]; infer_instance
   let bound : ι → ℕ := fun g => (D g).n + (D g).e
   refine ⟨Finset.univ.sup bound, fun d hd => ?_⟩

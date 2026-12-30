@@ -1,7 +1,3 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.MappingProperty
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafDescent.EffectiveOverAffine
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafDescent.ModulesStackOpenCover
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafDescent.FullyFaithful
@@ -158,7 +154,7 @@ lemma theta_hom_hom {Y₀ : C} (q₀ : Y₀ ⟶ S) {i : ι} (fj : Y₀ ⟶ U i) 
     pullFunctorCompIso_hom_app_hom, pullFunctor_map_hom, NatIso.ofComponents_inv_app, isoMk_inv_hom,
     Iso.symm_inv, Cat.Hom.toNatIso_hom]
   rw [F.isoMapOfCommSq_eq _ ((pullback.snd f q₀ ≫ fj).op.toLoc) rfl]
-  simp only [Iso.trans_hom, Iso.symm_hom, Cat.Hom₂.comp_app, Cat.Hom.toNatIso_hom, Category.assoc]
+  simp only [Iso.trans_hom, Iso.symm_hom, Cat.Hom₂.comp_app]
   first
     | exact Category.assoc _ _ _
     | (dsimp only [restr, toDescentData_obj, ofObj_obj, pullFunctor_obj, pullFunctorObj_obj]
@@ -227,7 +223,6 @@ lemma theta_hom_hom_comp {Y₀' Y₀ : C} (g : Y₀' ⟶ Y₀) (q₀ : Y₀ ⟶ 
     Functor.comp_obj] at h5
   first
     | rw [reassoc_of% h5]
-    | rw [← Category.assoc, h5, Category.assoc]
   try simp only [Category.assoc]
   try rfl
 
@@ -286,7 +281,7 @@ theorem pullHom_gluedHom ⦃Y₀' Y₀ : C⦄ (g : Y₀' ⟶ Y₀) (q₀ : Y₀ 
   dsimp only [LocallyDiscreteOpToCat.pullHom]
   try dsimp only [restr, toDescentData_obj, ofObj_obj, pullFunctor_obj, pullFunctorObj_obj, Cat.Hom.comp_toFunctor,
     Functor.comp_obj]
-  simp only [Functor.map_comp, Category.assoc]
+  simp only [Functor.map_comp]
   have e1 := map_map_eq F g.op.toLoc (pullback.snd f q₀').op.toLoc (pullback.snd f q₀' ≫ g).op.toLoc rfl
     (gluedHom F P hP hf u D L hL ψ q₀ f₁ f₂ hf₁ hf₂)
   have e2 := map_eq F (pullback.snd f q₀).op.toLoc (restrMap f q₀ q₀' g hq).op.toLoc (pullback.snd f q₀' ≫ g).op.toLoc
@@ -504,7 +499,6 @@ lemma gluedHom_eq_of_fac ⦃W : C⦄ (w : W ⟶ X) ⦃i₁ i₂ : ι⦄ (k₁ : 
   try dsimp only [restr, toDescentData_obj, ofObj_obj, pullFunctor_obj, pullFunctorObj_obj, Cat.Hom.comp_toFunctor,
     Functor.comp_obj] at cD cE
   rw [reassoc_of% cD, reassoc_of% cE]
-  done
 
 end glue
 
@@ -535,7 +529,7 @@ noncomputable def compareIso : (F.map f.op.toLoc).toFunctor.obj L₀ ≅ D.obj (
 lemma map_compareIso_hom (i : ι) :
     (F.map (pullback.fst f (u i)).op.toLoc).toFunctor.map (compareIso F u D L₀ Ψloc hX hΨ).hom = (Ψloc i).hom.hom () := by
   have := congrArg (fun χ => DescentData.Hom.hom χ i) (hX.map_preimage (compareDescentDataIso F u D L₀ Ψloc hΨ).hom)
-  simp only [compareIso, Functor.FullyFaithful.preimageIso_hom, toDescentData_map_hom, compareDescentDataIso,
+  simp only [toDescentData_map_hom, compareDescentDataIso,
     isoMk_hom_hom, objIso_hom] at this
   exact this
 
@@ -566,7 +560,7 @@ theorem compareIso_comm
   have hm₁ : pullback.fst w (u i) ≫ k₁ = liftTest u w k₁ hk₁ i ≫ pullback.fst f (u i) := (liftTest_fst u w k₁ hk₁ i).symm
   have hm₂ : pullback.fst w (u i) ≫ k₂ = liftTest u w k₂ hk₂ i ≫ pullback.fst f (u i) := (liftTest_fst u w k₂ hk₂ i).symm
   have hw' : pullback.fst w (u i) ≫ w = pullback.snd w (u i) ≫ u i := pullback.condition
-  simp only [comp_hom, toDescentData_map_hom, toDescentData_obj]
+  simp only [toDescentData_map_hom, toDescentData_obj]
   try dsimp only [restr, toDescentData_obj, ofObj_obj, pullFunctor_obj, pullFunctorObj_obj, Cat.Hom.comp_toFunctor,
     Functor.comp_obj]
   simp only [Functor.map_comp]
@@ -631,8 +625,6 @@ theorem compareIso_comm
       (liftTest u w k₂ hk₂ i ≫ pullback.fst f (u i)) rfl hq₂ hq' rfl rfl
   first
     | rw [r1, r2] at hc
-    | erw [r1, r2] at hc
-    | (simp only [r1, r2] at hc)
   try dsimp only [restr, toDescentData_obj, ofObj_obj, pullFunctor_obj, pullFunctorObj_obj, Cat.Hom.comp_toFunctor,
     Functor.comp_obj] at hc
   simp only [Category.assoc] at hc
@@ -654,7 +646,6 @@ theorem compareIso_comm
   simp only [Category.assoc] at hc2
   rw [eP₂, Category.comp_id] at hc2
   rw [reassoc_of% hc2, reassoc_of% eP₁]
-  done
 
 noncomputable def comparison
     (hW : ∀ ⦃W : C⦄ (w : W ⟶ S), (F.toDescentData (fun i => pullback.fst w (u i))).FullyFaithful) :
@@ -717,10 +708,10 @@ theorem psiLoc_comm ⦃W : C⦄ (w : W ⟶ X) ⦃i₁ i₂ : ι⦄ (k₁ : W ⟶
 
   simp only [psiLoc, Iso.trans_hom, comp_hom, Iso.app_hom, Functor.mapIso_hom, toDescentData_map_hom, objIso_hom,
     toDescentData_obj, ofObj_hom, toDescentDataRestrIso, toDescentDataCompPullFunctorIso, NatIso.ofComponents_hom_app,
-    isoMk_hom_hom, Iso.symm_hom, Iso.app_inv, Cat.Hom.toNatIso_hom]
+    isoMk_hom_hom, Iso.symm_hom]
   rw [F.isoMapOfCommSq_eq _ ((pullback.snd f (u i₁) ≫ u i₁).op.toLoc) rfl,
     F.isoMapOfCommSq_eq _ ((pullback.snd f (u i₂) ≫ u i₂).op.toLoc) rfl]
-  simp only [Iso.trans_inv, Iso.trans_hom, Iso.symm_inv, Iso.symm_hom, Cat.Hom₂.comp_app, Cat.Hom.toNatIso_hom,
+  simp only [Iso.trans_inv, Iso.symm_inv, Cat.Hom₂.comp_app,
     Cat.Hom.toNatIso_inv]
   try dsimp only [restr, toDescentData_obj, ofObj_obj, pullFunctor_obj, pullFunctorObj_obj, Cat.Hom.comp_toFunctor,
     Functor.comp_obj]
@@ -786,7 +777,6 @@ theorem psiLoc_comm ⦃W : C⦄ (w : W ⟶ X) ⦃i₁ i₂ : ι⦄ (k₁ : W ⟶
   rw [hZ]
   try simp only [Category.assoc]
   rw [reassoc_of% cC₂]
-  done
 
 end psi
 
@@ -809,7 +799,7 @@ theorem exists_iso_toDescentData_obj
   replace ψ := fun i => (ψ i).some
 
   let E : F.DescentData u := gluedData F P hP hf u D L hL ψ
-  haveI := (F.isStackFor_ofArrows_iff u).1 hS
+  have := (F.isStackFor_ofArrows_iff u).1 hS
   let L₀ : F.obj (.mk (op S)) := (F.toDescentData u).objPreimage E
   let e : (F.toDescentData u).obj L₀ ≅ E := (F.toDescentData u).objObjPreimageIso E
   have hL₀ : ∀ i, P ((F.map (u i).op.toLoc).toFunctor.obj L₀) := fun i =>
@@ -952,14 +942,14 @@ theorem solution
       (fun Z z => (AlgebraicGeometry.Scheme.Modules.isStackFor_openCover Z
         ((affineOpensCover Y).pullback₁ z)).isPrestackFor)
       (fun Z z M N hM hN => by
-        haveI : IsAffineHom (pullback.snd q z) :=
+        have : IsAffineHom (pullback.snd q z) :=
           MorphismProperty.pullback_snd (P := @IsAffineHom) q z inferInstance
         exact AlgebraicGeometry.Scheme.Modules.IsInvertible.toDescentData_map_bijective_of_isAffineHom_of_flat_of_surjective
           (pullback.snd q z) M N hM hN)
       D
       (fun U => by
-        haveI : IsAffine ((U : Y.Opens) : Scheme.{u}) := U.2
-        haveI : IsAffineHom (pullback.snd q (U : Y.Opens).ι) :=
+        have : IsAffine ((U : Y.Opens) : Scheme.{u}) := U.2
+        have : IsAffineHom (pullback.snd q (U : Y.Opens).ι) :=
           MorphismProperty.pullback_snd (P := @IsAffineHom) q _ inferInstance
         exact AlgebraicGeometry.Scheme.Modules.IsInvertible.exists_iso_toDescentData_of_isAffine_of_isAffineHom_of_flat_of_surjective
           (pullback.snd q (U : Y.Opens).ι) _ (fun i => (hD i).pullback _))

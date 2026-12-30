@@ -1,4 +1,3 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CommutativeAlgebra.RegularLocalRingQuotient
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.RegularRings.IsDomain
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Algebra.RegularLocalRingRegularSequence
@@ -55,7 +54,7 @@ theorem exists_isWeaklyRegular_ofList_eq_maximalIdeal_aux :
     obtain ⟨x, hx, hx2⟩ := SetLike.exists_of_lt
       (lt_of_le_of_ne (Ideal.pow_le_self two_ne_zero) hne)
 
-    haveI hQ : IsRegularLocalRing (R ⧸ Ideal.span {x}) :=
+    have hQ : IsRegularLocalRing (R ⧸ Ideal.span {x}) :=
       RegularQuotientEngine.isRegularLocalRing_quotient_span_singleton R hx hx2
     have hdrop : (maximalIdeal (R ⧸ Ideal.span {x})).spanFinrank + 1
         = (maximalIdeal R).spanFinrank :=
@@ -73,7 +72,7 @@ theorem exists_isWeaklyRegular_ofList_eq_maximalIdeal_aux :
         show (⇑(Ideal.Quotient.mk (Ideal.span {x})) ∘ Function.surjInv hsurj) = id from
           funext fun b => Function.surjInv_eq hsurj b,
         List.map_id]
-    haveI : IsLocalHom (Ideal.Quotient.mk (Ideal.span {x})) :=
+    have : IsLocalHom (Ideal.Quotient.mk (Ideal.span {x})) :=
       IsLocalHom.of_surjective _ hsurj
 
     have hofeq : Ideal.ofList (x :: lifts) = maximalIdeal R := by
@@ -107,7 +106,7 @@ theorem exists_isWeaklyRegular_ofList_eq_maximalIdeal_aux :
         rw [Ideal.ofList_cons]
         exact hcomap
 
-    haveI : IsDomain R := IsRegularLocalRing.isDomain R
+    have : IsDomain R := IsRegularLocalRing.isDomain R
     have hx0 : x ≠ 0 := fun h => hx2 (h ▸ Submodule.zero_mem _)
     have hxreg : IsSMulRegular R x :=
       Module.Flat.isSMulRegular_of_nonZeroDivisors (mem_nonZeroDivisors_of_ne_zero hx0)
@@ -173,10 +172,10 @@ theorem flatLocalAscent_forall :
 
 theorem flat_ascent_runs_at_identity (p : ℕ) [Fact p.Prime] :
     IsRegularLocalRing ℤ_[p] := by
-  haveI : IsRegularLocalRing ℤ_[p] :=
+  have : IsRegularLocalRing ℤ_[p] :=
     RegularLocalRingQuotientAscent.isRegularLocalRing_padicInt_via_sequence p
-  haveI : IsNoetherianRing ℤ_[p] := PrincipalIdealRing.isNoetherianRing
-  haveI : IsLocalHom (algebraMap ℤ_[p] ℤ_[p]) := by
+  have : IsNoetherianRing ℤ_[p] := PrincipalIdealRing.isNoetherianRing
+  have : IsLocalHom (algebraMap ℤ_[p] ℤ_[p]) := by
     rw [Algebra.algebraMap_self]
     exact ⟨fun a h => h⟩
   have exists_place_above₆ : IsRegularLocalRing
@@ -192,10 +191,10 @@ theorem not_forall_ascent_dropping_flat :
         IsRegularLocalRing (S ⧸ Ideal.map (algebraMap R S) (maximalIdeal R)) →
         IsRegularLocalRing S := by
   intro hforall
-  haveI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
-  haveI : IsRegularLocalRing ℤ_[2] :=
+  have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+  have : IsRegularLocalRing ℤ_[2] :=
     RegularLocalRingQuotientAscent.isRegularLocalRing_padicInt_via_sequence 2
-  haveI : IsNoetherianRing ℤ_[2] := PrincipalIdealRing.isNoetherianRing
+  have : IsNoetherianRing ℤ_[2] := PrincipalIdealRing.isNoetherianRing
 
   have hspan : maximalIdeal ℤ_[2] = Ideal.span {((2 : ℕ) : ℤ_[2])} :=
     PadicInt.maximalIdeal_eq_span_p
@@ -205,9 +204,9 @@ theorem not_forall_ascent_dropping_flat :
   have h4m : ((2 : ℕ) : ℤ_[2]) ^ 2 ∈ maximalIdeal ℤ_[2] :=
     Ideal.pow_mem_of_mem _ h2m 2 two_pos
 
-  haveI : IsLocalRing (ℤ_[2] ⧸ Ideal.span {((2 : ℕ) : ℤ_[2]) ^ 2}) :=
+  have : IsLocalRing (ℤ_[2] ⧸ Ideal.span {((2 : ℕ) : ℤ_[2]) ^ 2}) :=
     RegularQuotientEngine.isLocalRing_quotient_span_singleton ℤ_[2] h4m
-  haveI : IsLocalHom (algebraMap ℤ_[2] (ℤ_[2] ⧸ Ideal.span {((2 : ℕ) : ℤ_[2]) ^ 2})) := by
+  have : IsLocalHom (algebraMap ℤ_[2] (ℤ_[2] ⧸ Ideal.span {((2 : ℕ) : ℤ_[2]) ^ 2})) := by
     rw [Ideal.Quotient.algebraMap_eq]
     exact IsLocalHom.of_surjective _ Ideal.Quotient.mk_surjective
 
@@ -217,7 +216,7 @@ theorem not_forall_ascent_dropping_flat :
     refine sup_eq_right.mpr ?_
     rw [Ideal.span_le, Set.singleton_subset_iff]
     exact Ideal.mem_span_singleton.mpr (dvd_pow_self _ two_ne_zero)
-  haveI : IsRegularLocalRing (ℤ_[2] ⧸ Ideal.ofList [((2 : ℕ) : ℤ_[2])]) :=
+  have : IsRegularLocalRing (ℤ_[2] ⧸ Ideal.ofList [((2 : ℕ) : ℤ_[2])]) :=
     RegularLocalRingQuotientAscent.padicInt_quotient_ofList_isRegularLocalRing 2
   have hofeq2 : Ideal.ofList [((2 : ℕ) : ℤ_[2])]
       = Ideal.span {((2 : ℕ) : ℤ_[2]) ^ 2} ⊔ maximalIdeal ℤ_[2] := by
@@ -235,8 +234,8 @@ theorem not_forall_ascent_dropping_flat :
   have hSreg : IsRegularLocalRing (ℤ_[2] ⧸ Ideal.span {((2 : ℕ) : ℤ_[2]) ^ 2}) :=
     hforall ℤ_[2] (ℤ_[2] ⧸ Ideal.span {((2 : ℕ) : ℤ_[2]) ^ 2}) exists_place_above₆
 
-  haveI := hSreg
-  haveI : IsDomain (ℤ_[2] ⧸ Ideal.span {((2 : ℕ) : ℤ_[2]) ^ 2}) :=
+  have := hSreg
+  have : IsDomain (ℤ_[2] ⧸ Ideal.span {((2 : ℕ) : ℤ_[2]) ^ 2}) :=
     IsRegularLocalRing.isDomain _
   have hmk0 : (Ideal.Quotient.mk (Ideal.span {((2 : ℕ) : ℤ_[2]) ^ 2}) ((2 : ℕ) : ℤ_[2])) ^ 2
       = 0 := by

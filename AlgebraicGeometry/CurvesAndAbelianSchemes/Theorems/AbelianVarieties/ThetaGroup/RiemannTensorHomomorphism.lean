@@ -1,13 +1,8 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RiemannForm
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.MonoidalLocalization
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ThetaGroups.ThetaGroup
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackMonoidalBasic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModulePullback.CompTensor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.RiemannForm.ConstantScalarTensor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_RiemannForm_thetaGroup_exists_monoidHom_tensor_pt_eq_and_isScalarElt_mul
 attribute [-simp] AlgebraicGeometry.Scheme.Modules.tensorPow_zero AlgebraicGeometry.Scheme.Modules.tensorPow_succ AlgebraicGeometry.Scheme.Modules.tensorSections_zero_right AlgebraicGeometry.Scheme.Modules.map_unitSection AlgebraicGeometry.Scheme.Modules.tensorSectionsBilin_apply AlgebraicGeometry.Scheme.Modules.tensorPowSection_zero AlgebraicGeometry.Scheme.Modules.tensorSections_zero_left AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_neg AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_zero AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_sub AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_add
@@ -106,7 +101,6 @@ theorem tens_comp (b b' : A ⟶ A) (u u' : modulePair (A := A) M ⟶ modulePair 
     Pseudofunctor.CoGrothendieck.categoryStruct_comp_base, Pseudofunctor.CoGrothendieck.homMk_base,
     Pseudofunctor.CoGrothendieck.homMk_fiber, modulePair_fiber, Scheme.Modules.fibration_map_toFunctor, fib_mapComp_inv_app,
     Scheme.Modules.pullbackCongr, eqToIso_refl, Iso.refl_hom, NatTrans.id_app]
-  repeat (erw [Category.comp_id])
   exact tensFiber_comp M N _ _ φ φ' ψ ψ'
 
 theorem id_base_eq (K : A.Modules) :
@@ -130,7 +124,7 @@ theorem tens_id : tens M N (𝟙 A) (𝟙 (modulePair (A := A) M)) (𝟙 (module
       (Scheme.Modules.pullbackCongr (id_base_eq N)).hom.app N) := by
     rw [id_fiber_eq]
     infer_instance
-  haveI : Mono (tens M N (𝟙 A) (𝟙 (modulePair (A := A) M)) (𝟙 (modulePair (A := A) N)) rfl rfl) := by
+  have : Mono (tens M N (𝟙 A) (𝟙 (modulePair (A := A) M)) (𝟙 (modulePair (A := A) N)) rfl rfl) := by
     unfold tens
     refine @Pseudofunctor.CoGrothendieck.mono_homMk _ _ _ (modulePair (A := A) (M ⊗ N)) (modulePair (A := A) (M ⊗ N)) (𝟙 A)
       (by change Mono (𝟙 A); infer_instance) _ ?_

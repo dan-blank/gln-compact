@@ -1,10 +1,7 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.IdealSheafModule
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.LocallyFreeOfRank
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.Monoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SheavesOfModules.MonoInjective
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_IdealSheafData_mono_whiskerLeft_moduleIota
 
@@ -54,15 +51,15 @@ scoped instance preservesColimit_tensorRight (P : C) {J : Type*} [Category J] (K
 lemma mono_sigmaMap {ι : Type*} [Finite ι] {f g : ι → C} (p : ∀ i, f i ⟶ g i) (hp : ∀ i, Mono (p i))
     [HasCoproduct f] [HasCoproduct g] :
     Mono (Limits.Sigma.map p) := by
-  letI : Fintype ι := Fintype.ofFinite ι
-  haveI : HasFiniteBiproducts C := Abelian.hasFiniteBiproducts
-  haveI : ∀ i, Mono (p i) := hp
+  let : Fintype ι := Fintype.ofFinite ι
+  have : HasFiniteBiproducts C := Abelian.hasFiniteBiproducts
+  have : ∀ i, Mono (p i) := hp
   have H : Limits.Sigma.map p ≫ (biproduct.isoCoproduct g).inv =
       (biproduct.isoCoproduct f).inv ≫ biproduct.map p := by
     rw [biproduct.isoCoproduct_inv, biproduct.isoCoproduct_inv]
     apply Limits.Sigma.hom_ext
     intro i
-    rw [Limits.Sigma.ι_map_assoc, Limits.Sigma.ι_desc, Limits.Sigma.ι_desc_assoc, biproduct.ι_map]
+    rw [Limits.Sigma.ι_map_assoc, Limits.Sigma.ι_comp_desc, Limits.Sigma.ι_comp_desc_assoc, biproduct.ι_map]
   have : Limits.Sigma.map p =
       ((biproduct.isoCoproduct f).inv ≫ biproduct.map p) ≫ (biproduct.isoCoproduct g).hom := by
     rw [← H, Category.assoc, Iso.inv_hom_id, Category.comp_id]
@@ -113,7 +110,7 @@ lemma mono_sigmaUnit_whiskerLeft {ι : Type*} [Finite ι] {P Q : C} (h : P ⟶ Q
     have R : Sigma.ι (fun b => (tensorRight P).obj (f b)) i ≫ (σP ≫ wh) = (tensorRight P).map (Sigma.ι f i) ≫ wh :=
       (Category.assoc _ _ _).symm.trans (congrArg (· ≫ wh) e3)
     exact L.trans (e4.trans R.symm)
-  haveI hσP : IsIso σP := inferInstance
+  have hσP : IsIso σP := inferInstance
   let σPinv : (tensorRight P).obj (∐ f) ⟶ (∐ fun b => (tensorRight P).obj (f b)) := inv σP
   have heq : wh = σPinv ≫ Sm ≫ σQ :=
     ((IsIso.inv_hom_id_assoc σP wh).symm).trans (congrArg (σPinv ≫ ·) hnat.symm)
@@ -134,7 +131,7 @@ variable {X : Scheme.{u}}
 
 lemma mono_pullback_map_of_mono (V : X.Opens) {M N : X.Modules} (φ : M ⟶ N) [Mono φ] :
     Mono ((Scheme.Modules.pullback V.ι).map φ) := by
-  haveI : Mono ((Scheme.Modules.restrictFunctor V.ι).map φ) := by
+  have : Mono ((Scheme.Modules.restrictFunctor V.ι).map φ) := by
     rw [Scheme.Modules.Hom.mono_iff_injective]
     intro W
     exact (Scheme.Modules.Hom.mono_iff_injective φ).mp inferInstance (V.ι ''ᵁ W)
@@ -163,8 +160,8 @@ lemma mono_of_forall_exists_mono_pullback {M N : X.Modules} (φ : M ⟶ N)
     (fun y hy => Opens.mem_iSup.mpr ⟨⟨y, hy⟩, hxV y, hy⟩) s 0 fun y => ?_
   rw [map_zero]
 
-  haveI := hV y.1
-  haveI : Mono ((Scheme.Modules.restrictFunctor (V y.1).ι).map φ) :=
+  have := hV y.1
+  have : Mono ((Scheme.Modules.restrictFunctor (V y.1).ι).map φ) :=
     mono_map_of_natIso (Scheme.Modules.restrictFunctorIsoPullback _) φ
   have hinj : Function.Injective (φ.app ((V y.1).ι ''ᵁ ((V y.1).ι ⁻¹ᵁ U))) :=
     (Scheme.Modules.Hom.mono_iff_injective _).mp this ((V y.1).ι ⁻¹ᵁ U)
@@ -175,7 +172,7 @@ lemma mono_of_forall_exists_mono_pullback {M N : X.Modules} (φ : M ⟶ N)
 
 theorem mono_whiskerLeft_moduleι' (I : X.IdealSheafData) {n : ℕ} (F : X.Modules)
     (hF : Scheme.Modules.IsLocallyFreeOfRank n F) : Mono (F ◁ I.moduleι) := by
-  haveI : Mono I.moduleι :=
+  have : Mono I.moduleι :=
     ⟨fun g g' w => (cancel_mono (kernel.ι I.subschemeι.unitToPushforwardUnit)).mp w⟩
   apply mono_of_forall_exists_mono_pullback
   intro x
@@ -184,9 +181,9 @@ theorem mono_whiskerLeft_moduleι' (I : X.IdealSheafData) {n : ℕ} (F : X.Modul
 
   let Fr : V.toScheme.Modules := SheafOfModules.free.{u} (ULift.{u} (Fin n))
   let e' : @Iso V.toScheme.Modules _ ((Scheme.Modules.pullback V.ι).obj F) Fr := e
-  haveI : Mono ((Scheme.Modules.pullback V.ι).map I.moduleι) := mono_pullback_map_of_mono V I.moduleι
+  have : Mono ((Scheme.Modules.pullback V.ι).map I.moduleι) := mono_pullback_map_of_mono V I.moduleι
   rw [Functor.Monoidal.map_whiskerLeft]
-  haveI : Mono ((Scheme.Modules.pullback V.ι).obj F ◁ (Scheme.Modules.pullback V.ι).map I.moduleι) := by
+  have : Mono ((Scheme.Modules.pullback V.ι).obj F ◁ (Scheme.Modules.pullback V.ι).map I.moduleι) := by
     have heq : (Scheme.Modules.pullback V.ι).obj F ◁ (Scheme.Modules.pullback V.ι).map I.moduleι =
         (e'.hom ▷ _ ≫ Fr ◁ (Scheme.Modules.pullback V.ι).map I.moduleι) ≫ e'.inv ▷ _ := by
       rw [← whisker_exchange, Category.assoc, ← comp_whiskerRight, Iso.hom_inv_id, id_whiskerRight,

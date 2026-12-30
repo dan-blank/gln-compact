@@ -1,7 +1,5 @@
 import Mathlib.RingTheory.Unramified.Field
 import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.IsCurveOver
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.CurveModel
 import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 import Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
@@ -54,16 +52,16 @@ theorem solution
     rw [map_smul, KaehlerDifferential.map_D, Algebra.algebraMap_self, RingHom.id_apply, hDt,
       smul_zero]
 
-  haveI : Algebra.FormallyUnramified K⟮t⟯ F := ⟨hsub⟩
-  haveI : Algebra.EssFiniteType K⟮t⟯ F := Algebra.EssFiniteType.of_comp K K⟮t⟯ F
+  have : Algebra.FormallyUnramified K⟮t⟯ F := ⟨hsub⟩
+  have : Algebra.EssFiniteType K⟮t⟯ F := Algebra.EssFiniteType.of_comp K K⟮t⟯ F
   have hsep : Algebra.IsSeparable K⟮t⟯ F := Algebra.FormallyUnramified.isSeparable K⟮t⟯ F
   have hfin : Module.Finite K⟮t⟯ F := Algebra.FormallyUnramified.finite_of_free K⟮t⟯ F
 
   refine ⟨t, ?_, hfin, hsep⟩
   show ¬IsAlgebraic K t
   intro halg
-  haveI : Algebra.IsAlgebraic K K⟮t⟯ := isAlgebraic_adjoin_simple halg.isIntegral
-  haveI : Algebra.IsAlgebraic K⟮t⟯ F := Algebra.IsAlgebraic.of_finite K⟮t⟯ F
+  have : Algebra.IsAlgebraic K K⟮t⟯ := isAlgebraic_adjoin_simple halg.isIntegral
+  have : Algebra.IsAlgebraic K⟮t⟯ F := Algebra.IsAlgebraic.of_finite K⟮t⟯ F
   have hKF : Algebra.IsAlgebraic K F := Algebra.IsAlgebraic.trans (R := K) (S := K⟮t⟯) (A := F)
   exact Algebra.transcendental_iff_not_isAlgebraic.mp ‹Algebra.Transcendental K F› hKF
 
@@ -103,11 +101,11 @@ private theorem stageA3 {K : Type u} [Field K] {C : Scheme.{u}} (c : C ⟶ Spec 
     Algebra.EssFiniteType K C.functionField ∧
       Module.rank C.functionField Ω[C.functionField⁄K] = 1 ∧
       Algebra.Transcendental K C.functionField := by
-  letI algKF : Algebra K C.functionField := (baseToFunctionField c).toAlgebra
+  let algKF : Algebra K C.functionField := (baseToFunctionField c).toAlgebra
   obtain ⟨x⟩ := (inferInstance : Nonempty C)
   obtain ⟨U, hU, V, hV, hxV, e, hstd⟩ :=
     SmoothOfRelativeDimension.exists_isStandardSmoothOfRelativeDimension (n := 1) (f := c) x
-  haveI : Nonempty V := ⟨⟨x, hxV⟩⟩
+  have : Nonempty V := ⟨⟨x, hxV⟩⟩
 
   obtain rfl : U = ⊤ := by
     ext y
@@ -116,23 +114,23 @@ private theorem stageA3 {K : Type u} [Field K] {C : Scheme.{u}} (c : C ⟶ Spec 
     rw [this]; exact e hxV
 
   let eK : Γ(Spec (CommRingCat.of K), ⊤) ≃+* K := (Scheme.ΓSpecIso (.of K)).commRingCatIsoToRingEquiv
-  letI baseAlgebraFirstSections : Algebra Γ(Spec (CommRingCat.of K), ⊤) Γ(C, V) := (c.appLE ⊤ V e).hom.toAlgebra
+  let baseAlgebraFirstSections : Algebra Γ(Spec (CommRingCat.of K), ⊤) Γ(C, V) := (c.appLE ⊤ V e).hom.toAlgebra
   have hstdA : Algebra.IsStandardSmoothOfRelativeDimension 1 Γ(Spec (CommRingCat.of K), ⊤) Γ(C, V) :=
     hstd
-  letI algKR : Algebra K Γ(Spec (CommRingCat.of K), ⊤) := eK.symm.toRingHom.toAlgebra
-  haveI : Algebra.IsStandardSmoothOfRelativeDimension 0 K Γ(Spec (CommRingCat.of K), ⊤) :=
+  let algKR : Algebra K Γ(Spec (CommRingCat.of K), ⊤) := eK.symm.toRingHom.toAlgebra
+  have : Algebra.IsStandardSmoothOfRelativeDimension 0 K Γ(Spec (CommRingCat.of K), ⊤) :=
     .of_algebraMap_bijective eK.symm.bijective
-  letI algKA : Algebra K Γ(C, V) :=
+  let algKA : Algebra K Γ(C, V) :=
     ((algebraMap Γ(Spec (CommRingCat.of K), ⊤) Γ(C, V)).comp
       (algebraMap K Γ(Spec (CommRingCat.of K), ⊤))).toAlgebra
-  haveI : IsScalarTower K Γ(Spec (CommRingCat.of K), ⊤) Γ(C, V) :=
+  have : IsScalarTower K Γ(Spec (CommRingCat.of K), ⊤) Γ(C, V) :=
     IsScalarTower.of_algebraMap_eq fun _ => rfl
-  haveI hKA : Algebra.IsStandardSmoothOfRelativeDimension (1 + 0) K Γ(C, V) :=
+  have hKA : Algebra.IsStandardSmoothOfRelativeDimension (1 + 0) K Γ(C, V) :=
     Algebra.IsStandardSmoothOfRelativeDimension.trans 0 1 K Γ(Spec (CommRingCat.of K), ⊤) Γ(C, V)
 
-  haveI : IsFractionRing Γ(C, V) C.functionField :=
+  have : IsFractionRing Γ(C, V) C.functionField :=
     functionField_isFractionRing_of_isAffineOpen C V hV
-  haveI : IsScalarTower K Γ(C, V) C.functionField := by
+  have : IsScalarTower K Γ(C, V) C.functionField := by
     refine IsScalarTower.of_algebraMap_eq fun k => ?_
     change baseToFunctionField c k =
       (C.germToFunctionField V).hom ((c.appLE ⊤ V e).hom (eK.symm k))
@@ -141,17 +139,17 @@ private theorem stageA3 {K : Type u} [Field K] {C : Scheme.{u}} (c : C ⟶ Spec 
     rw [TopCat.Presheaf.germ_res_apply]
     rfl
 
-  haveI := Algebra.IsStandardSmoothOfRelativeDimension.isStandardSmooth (n := 1 + 0) (R := K)
+  have := Algebra.IsStandardSmoothOfRelativeDimension.isStandardSmooth (n := 1 + 0) (R := K)
     (S := Γ(C, V))
-  haveI : Algebra.EssFiniteType Γ(C, V) C.functionField :=
+  have : Algebra.EssFiniteType Γ(C, V) C.functionField :=
     Algebra.EssFiniteType.of_isLocalization C.functionField (nonZeroDivisors Γ(C, V))
 
   have hT : Algebra.Transcendental K C.functionField := by
     obtain ⟨g, hg⟩ := Algebra.IsStandardSmoothOfRelativeDimension.exists_etale_mvPolynomial
       (1 + 0) K Γ(C, V)
-    letI algPA : Algebra (MvPolynomial (Fin (1 + 0)) K) Γ(C, V) := g.toRingHom.toAlgebra
-    haveI : Algebra.Etale (MvPolynomial (Fin (1 + 0)) K) Γ(C, V) := hg.toAlgebra
-    haveI : IsScalarTower K (MvPolynomial (Fin (1 + 0)) K) Γ(C, V) :=
+    let algPA : Algebra (MvPolynomial (Fin (1 + 0)) K) Γ(C, V) := g.toRingHom.toAlgebra
+    have : Algebra.Etale (MvPolynomial (Fin (1 + 0)) K) Γ(C, V) := hg.toAlgebra
+    have : IsScalarTower K (MvPolynomial (Fin (1 + 0)) K) Γ(C, V) :=
       IsScalarTower.of_algebraMap_eq fun k => (g.commutes k).symm
     have hinj : Function.Injective (algebraMap (MvPolynomial (Fin (1 + 0)) K) Γ(C, V)) := by
       rw [injective_iff_map_eq_zero]
@@ -169,7 +167,7 @@ private theorem stageA3 {K : Type u} [Field K] {C : Scheme.{u}} (c : C ⟶ Spec 
       (transcendental_algebraMap_iff (IsFractionRing.injective Γ(C, V) C.functionField)).mpr hX⟩⟩
   refine ⟨Algebra.EssFiniteType.comp K Γ(C, V) C.functionField, ?_, hT⟩
 
-  haveI : Algebra.FormallyEtale Γ(C, V) C.functionField :=
+  have : Algebra.FormallyEtale Γ(C, V) C.functionField :=
     Algebra.FormallyEtale.of_isLocalization (nonZeroDivisors Γ(C, V))
   have h := (KaehlerDifferential.tensorKaehlerEquivOfFormallyEtale K Γ(C, V)
     C.functionField).lift_rank_eq
@@ -180,12 +178,12 @@ private theorem stageA3 {K : Type u} [Field K] {C : Scheme.{u}} (c : C ⟶ Spec 
 private theorem rank_kaehler_eq_one_of_algEquiv {K : Type u} [Field K] {F : Type v} [Field F]
     [Algebra K F] {L : Type u} [Field L] [Algebra K L] (e : F ≃ₐ[K] L)
     (h : Module.rank L Ω[L⁄K] = 1) : Module.rank F Ω[F⁄K] = 1 := by
-  letI : Algebra L F := (e.symm : L →ₐ[K] F).toRingHom.toAlgebra
-  haveI : IsScalarTower K L F :=
+  let : Algebra L F := (e.symm : L →ₐ[K] F).toRingHom.toAlgebra
+  have : IsScalarTower K L F :=
     IsScalarTower.of_algebraMap_eq fun k => by simp [RingHom.algebraMap_toAlgebra]
   have e' : L ≃ₐ[L] F := { e.symm.toRingEquiv with commutes' := fun l => rfl }
-  haveI : Algebra.FormallyEtale L L := Algebra.FormallyEtale.of_formallyUnramified_and_formallySmooth
-  haveI : Algebra.FormallyEtale L F := Algebra.FormallyEtale.of_equiv e'
+  have : Algebra.FormallyEtale L L := Algebra.FormallyEtale.of_formallyUnramified_and_formallySmooth
+  have : Algebra.FormallyEtale L F := Algebra.FormallyEtale.of_equiv e'
   have h1 := (KaehlerDifferential.tensorKaehlerEquivOfFormallyEtale K L F).lift_rank_eq
   rw [Module.rank_baseChange, h] at h1
   simpa using h1.symm
@@ -207,10 +205,10 @@ private theorem assembly {K : Type u} [Field K] {F : Type v} [Field F] [Algebra 
       Module.rank C.functionField Ω[C.functionField⁄K] = 1)
     (hA3 : letI := (baseToFunctionField c).toAlgebra; Algebra.Transcendental K C.functionField) :
     IsCurveOver K F := by
-  letI := (baseToFunctionField c).toAlgebra
+  let := (baseToFunctionField c).toAlgebra
   let e : F ≃ₐ[K] C.functionField := AlgEquiv.ofRingEquiv (f := φ) hφ
-  haveI : Algebra.EssFiniteType K F := (Algebra.EssFiniteType.iff_of_algEquiv e).mpr hA1
-  haveI : Algebra.Transcendental K F := by
+  have : Algebra.EssFiniteType K F := (Algebra.EssFiniteType.iff_of_algEquiv e).mpr hA1
+  have : Algebra.Transcendental K F := by
     rw [Algebra.transcendental_iff_not_isAlgebraic] at hA3 ⊢
     exact fun h => hA3 (e.isAlgebraic_iff.mp h)
   exact isCurveOver_of_rank_eq_one (rank_kaehler_eq_one_of_algEquiv e hA2)

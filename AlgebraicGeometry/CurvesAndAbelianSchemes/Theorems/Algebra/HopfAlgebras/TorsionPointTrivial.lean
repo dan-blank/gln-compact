@@ -29,8 +29,8 @@ theorem exists_common_eigenvector [IsAlgClosed k]
     exact ⟨v, hv, hv0, fun f hf => (hscalar f hf).imp fun c hc => hc v hv⟩
   · push Not at hscalar
     obtain ⟨f, hfS, hf⟩ := hscalar
-    haveI := hfd
-    haveI : Nontrivial p := Submodule.nontrivial_iff_ne_bot.mpr hp
+    have := hfd
+    have : Nontrivial p := Submodule.nontrivial_iff_ne_bot.mpr hp
     let fp : Module.End k p := f.restrict (fun v hv => hstab f hfS v hv)
     obtain ⟨μ, hμ⟩ := Module.End.exists_eigenvalue fp
     obtain ⟨w, hw⟩ := hμ.exists_hasEigenvector
@@ -52,7 +52,7 @@ theorem exists_common_eigenvector [IsAlgClosed k]
       refine lt_of_le_of_ne hp'le ?_
       intro heq
       exact hvne ((hmem v).mp (heq ▸ hv)).2
-    haveI : FiniteDimensional k p' := Submodule.finiteDimensional_of_le hp'le
+    have : FiniteDimensional k p' := Submodule.finiteDimensional_of_le hp'le
     have hlt : Module.finrank k p' < n := hn ▸ Submodule.finrank_lt_finrank_of_lt hp'lt
     have hstab' : ∀ g ∈ S, ∀ v ∈ p', g v ∈ p' := by
       intro g hg v hv
@@ -194,7 +194,7 @@ theorem orbit_le_span (a : H) {ι𝓡 : Type*} (𝓡 : Coalgebra.Repr k a ι𝓡
 scoped instance orbit_finiteDimensional (a : H) : FiniteDimensional k (orbit (k := k) a) := by
   let 𝓡 := ℛ k a
   have hfin : (𝓡.left '' (𝓡.index : Set 𝓡.ι)).Finite := (Finset.finite_toSet _).image _
-  haveI : FiniteDimensional k (Submodule.span k (𝓡.left '' (𝓡.index : Set 𝓡.ι))) :=
+  have : FiniteDimensional k (Submodule.span k (𝓡.left '' (𝓡.index : Set 𝓡.ι))) :=
     FiniteDimensional.span_of_finite k hfin
   exact Submodule.finiteDimensional_of_le (orbit_le_span a 𝓡)
 

@@ -27,8 +27,6 @@ import Mathlib.Logic.Embedding.Set
 import Mathlib.SetTheory.Cardinal.Finite
 import Mathlib.Data.Set.Card
 import Mathlib.Algebra.Module.Torsion.Basic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.WeierstrassCurve.EllipticDivisibilitySequence
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 namespace FermatProofs.S_WeierstrassCurve_Affine_Point_zsmul_y_mul_psi_cube
 
 section MultipleCoordinates

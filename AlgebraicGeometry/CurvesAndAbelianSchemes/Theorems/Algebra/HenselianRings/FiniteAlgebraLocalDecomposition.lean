@@ -1,6 +1,4 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.HenselianRings.IdempotentLifting
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_HenselianLocalRing_exists_completeOrthogonalIdempotents_forall_isLocalRing_quotient_of_moduleFinite
 
@@ -30,7 +28,7 @@ theorem hensSplit_map_maximalIdeal_le {R : Type u} [CommRing R] [IsLocalRing R]
     {S : Type v} [CommRing S] [Algebra R S] [Module.Finite R S] (m : Ideal S) (hm : m.IsMaximal) :
     (maximalIdeal R).map (algebraMap R S) ≤ m := by
   rw [Ideal.map_le_iff_le_comap]
-  haveI := hm
+  have := hm
   have hmax : (m.comap (algebraMap R S)).IsMaximal :=
     Ideal.isMaximal_under_of_isIntegral_of_isMaximal m
   rw [IsLocalRing.eq_maximalIdeal hmax]
@@ -40,21 +38,21 @@ theorem hensSplit_isArtinianRing_fibre {R : Type u} [CommRing R] [IsLocalRing R]
     IsArtinianRing (S ⧸ (maximalIdeal R).map (algebraMap R S)) := by
   set J : Ideal S := (maximalIdeal R).map (algebraMap R S) with hJ
   let k := R ⧸ maximalIdeal R
-  letI : Field k := Ideal.Quotient.field _
+  let : Field k := Ideal.Quotient.field _
   have hJR : ∀ r ∈ maximalIdeal R, algebraMap R (S ⧸ J) r = 0 := by
     intro r hr
     rw [IsScalarTower.algebraMap_apply R S (S ⧸ J), Ideal.Quotient.algebraMap_eq,
       Ideal.Quotient.eq_zero_iff_mem]
     exact Ideal.mem_map_of_mem _ hr
-  letI : Algebra k (S ⧸ J) := (Ideal.Quotient.lift _ (algebraMap R (S ⧸ J)) hJR).toAlgebra
-  haveI : IsScalarTower R k (S ⧸ J) := IsScalarTower.of_algebraMap_eq (fun r => rfl)
-  haveI : Module.Finite k (S ⧸ J) := Module.Finite.of_restrictScalars_finite R k (S ⧸ J)
+  let : Algebra k (S ⧸ J) := (Ideal.Quotient.lift _ (algebraMap R (S ⧸ J)) hJR).toAlgebra
+  have : IsScalarTower R k (S ⧸ J) := IsScalarTower.of_algebraMap_eq (fun r => rfl)
+  have : Module.Finite k (S ⧸ J) := Module.Finite.of_restrictScalars_finite R k (S ⧸ J)
   exact IsArtinianRing.of_finite k (S ⧸ J)
 
 theorem hensSplit_finite_maximalSpectrum {R : Type u} [CommRing R] [IsLocalRing R]
     {S : Type v} [CommRing S] [Algebra R S] [Module.Finite R S] : Finite (MaximalSpectrum S) := by
   set J : Ideal S := (maximalIdeal R).map (algebraMap R S) with hJ
-  haveI : IsArtinianRing (S ⧸ J) := hensSplit_isArtinianRing_fibre
+  have : IsArtinianRing (S ⧸ J) := hensSplit_isArtinianRing_fibre
   let F : MaximalSpectrum S → MaximalSpectrum (S ⧸ J) := fun m =>
     ⟨m.asIdeal.map (Ideal.Quotient.mk J),
       hensSplit_isMaximal_map_mk m.isMaximal (hensSplit_map_maximalIdeal_le (R := R) _ m.isMaximal)⟩
@@ -122,10 +120,10 @@ theorem solution
       (∀ m m' : MaximalSpectrum S, m ≠ m' → e m ∈ m'.asIdeal) ∧
       (∀ m : MaximalSpectrum S, IsLocalRing (S ⧸ Ideal.span {1 - e m})) := by
   classical
-  haveI : Finite (MaximalSpectrum S) := hensSplit_finite_maximalSpectrum (R := R)
-  letI : Fintype (MaximalSpectrum S) := Fintype.ofFinite _
+  have : Finite (MaximalSpectrum S) := hensSplit_finite_maximalSpectrum (R := R)
+  let : Fintype (MaximalSpectrum S) := Fintype.ofFinite _
   set J : Ideal S := (IsLocalRing.maximalIdeal R).map (algebraMap R S) with hJ
-  haveI : IsArtinianRing (S ⧸ J) := hensSplit_isArtinianRing_fibre
+  have : IsArtinianRing (S ⧸ J) := hensSplit_isArtinianRing_fibre
   have hJle : ∀ m : MaximalSpectrum S, J ≤ m.asIdeal := fun m =>
     hensSplit_map_maximalIdeal_le (R := R) m.asIdeal m.isMaximal
 
@@ -161,7 +159,7 @@ theorem solution
     have hmem : Ideal.Quotient.mk J s ∈ Ideal.jacobson (⊥ : Ideal (S ⧸ J)) := by
       rw [Ideal.jacobson, Ideal.mem_sInf]
       rintro N ⟨-, hN⟩
-      haveI := hN
+      have := hN
       have hNc : (N.comap (Ideal.Quotient.mk J)).IsMaximal :=
         Ideal.comap_isMaximal_of_surjective (Ideal.Quotient.mk J) Ideal.Quotient.mk_surjective
       exact hs ⟨_, hNc⟩

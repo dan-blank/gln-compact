@@ -1,7 +1,6 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.BaseChangeHom
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SheavesOfModules.OpenImmersionUnit
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_isIso_baseChangeHom_of_isOpenImmersion
 
@@ -16,7 +15,7 @@ theorem solution
     (hu : IsPullback u ρ π j) (F : X.Modules) :
     IsIso (Scheme.Modules.baseChangeHom hu.w F) := by
 
-  haveI : IsOpenImmersion u := by
+  have : IsOpenImmersion u := by
     rw [show u = hu.isoPullback.hom ≫ pullback.fst π j from hu.isoPullback_hom_fst.symm]
     infer_instance
   have hrange : ∀ U : T.Opens, U ≤ j.opensRange → π ⁻¹ᵁ U ≤ u.opensRange := by
@@ -35,11 +34,11 @@ theorem solution
   intro W hW
   subst hW
   have hUle : j ''ᵁ V ≤ j.opensRange := j.image_le_opensRange V
-  haveI i1 : IsIso (((Scheme.Modules.pullbackPushforwardAdjunction j).unit.app
+  have i1 : IsIso (((Scheme.Modules.pullbackPushforwardAdjunction j).unit.app
       ((Scheme.Modules.pushforward π).obj F)).app (j ''ᵁ V)) :=
     (ConcreteCategory.isIso_iff_bijective _).mpr
       (Scheme.Modules.bijective_unit_app_of_le_opensRange j _ _ hUle)
-  haveI i2 : IsIso (((Scheme.Modules.pullbackPushforwardAdjunction u).unit.app F).app (π ⁻¹ᵁ (j ''ᵁ V))) :=
+  have i2 : IsIso (((Scheme.Modules.pullbackPushforwardAdjunction u).unit.app F).app (π ⁻¹ᵁ (j ''ᵁ V))) :=
     (ConcreteCategory.isIso_iff_bijective _).mpr
       (Scheme.Modules.bijective_unit_app_of_le_opensRange u F _ (hrange _ hUle))
   have key := Scheme.Modules.unit_app_app_comp_baseChangeHom_app π j ρ u hu.w F (j ''ᵁ V)

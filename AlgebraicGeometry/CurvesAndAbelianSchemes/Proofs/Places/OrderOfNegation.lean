@@ -1,6 +1,4 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.DivisorClassGroup
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.PlaceOrder.Constants
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 namespace FermatProofs.S_AlgebraicCurve_Place_ord_neg
 
 namespace AlgebraicCurve

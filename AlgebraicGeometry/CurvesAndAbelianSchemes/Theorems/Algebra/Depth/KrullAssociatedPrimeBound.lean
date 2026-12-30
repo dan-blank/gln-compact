@@ -29,7 +29,7 @@ lemma Module.depth_of_subsingleton [Subsingleton M] :
   rw [Module.depth, sSup_eq_top]
   rintro b hb
   obtain ⟨b, rfl⟩ := ENat.ne_top_iff_exists.mp hb.ne
-  simp only [Set.mem_setOf_eq, exists_prop, ↓existsAndEq, and_true, Nat.cast_lt]
+  simp only [Set.mem_ofPred_eq, exists_prop, ↓existsAndEq, and_true, Nat.cast_lt]
   refine ⟨List.replicate b.succ 0, ⟨?_, ?_⟩, ?_⟩
   · refine  (Sequence.isWeaklyRegular_iff_Fin ..).mpr fun i ↦ ?_
     exact fun _ _ _ ↦ Subsingleton.elim _ _
@@ -113,7 +113,7 @@ lemma Module.depth_le_krullDim_support [Nontrivial M] [Module.Finite R M] :
     cases m with
     | top =>
       have : (⊤ : ℕ∞) ≤ (n : ℕ) := by apply WithBot.coe_le_coe.mp; (simp only [h] at this; exact this)
-      cases (ENat.coe_lt_top n).not_ge this
+      cases (ENat.natCast_lt_top n).not_ge this
     | coe m =>
     rw [h] at this
     replace this : m + 1 ≤ n := WithTop.coe_le_coe.mp (WithBot.coe_le_coe.mp this)
@@ -596,13 +596,13 @@ theorem IsLocalRing.exists_isSMulRegular_and_isSMulRegular_of_notMem_associatedP
       hxout (Set.biUnion_subset_biUnion_left (fun p hp =>
         Set.mem_insert_of_mem _ (Set.mem_union_left _ hp)) hx)
     rw [biUnion_associatedPrimes_eq_compl_regular R R] at hxnot
-    simpa only [Set.mem_compl_iff, Set.mem_setOf_eq, not_not] using hxnot
+    simpa only [Set.mem_compl_iff, Set.mem_ofPred_eq, not_not] using hxnot
   ·
     have hxnot : x ∉ ⋃ p ∈ associatedPrimes R M, (p : Set R) := fun hx =>
       hxout (Set.biUnion_subset_biUnion_left (fun p hp =>
         Set.mem_insert_of_mem _ (Set.mem_union_right _ hp)) hx)
     rw [biUnion_associatedPrimes_eq_compl_regular R M] at hxnot
-    simpa only [Set.mem_compl_iff, Set.mem_setOf_eq, not_not] using hxnot
+    simpa only [Set.mem_compl_iff, Set.mem_ofPred_eq, not_not] using hxnot
 
 end PrimeAvoidance
 p2m_reactivate "FermatProofs.S_Module_depth_le_ringKrullDim_quotient_of_mem_associatedPrimes.DepthRegularRingsAndInertia.PowerSeries"
@@ -1161,7 +1161,7 @@ theorem ringKrullDim_quotient_span_singleton_of_ringKrullDim_eq {x : R}
   have h := ringKrullDim_quotient_span_singleton_succ R hxreg hx
   rw [hd] at h
 
-  haveI : IsLocalRing (R ⧸ Ideal.span {x}) := isLocalRing_quotient_span_singleton hx
+  have : IsLocalRing (R ⧸ Ideal.span {x}) := isLocalRing_quotient_span_singleton hx
   have hbot : ringKrullDim (R ⧸ Ideal.span {x}) ≠ ⊥ := ringKrullDim_ne_bot
   have htop : ringKrullDim (R ⧸ Ideal.span {x}) ≠ ⊤ := ringKrullDim_ne_top
   obtain ⟨m, hm⟩ : ∃ m : ℕ, ringKrullDim (R ⧸ Ideal.span {x}) = ((m : ℕ) : WithBot ℕ∞) := by

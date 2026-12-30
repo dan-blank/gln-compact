@@ -1,4 +1,3 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.MumfordTruncation
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.HomologicalAlgebra.TwoChartCech.MumfordComplexFinite
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.HomologicalAlgebra.TwoChartCech.MumfordComplexFlat
 import Mathlib.RingTheory.Flat.Basic
@@ -6,8 +5,6 @@ import Mathlib.RingTheory.Flat.EquationalCriterion
 import Mathlib.RingTheory.Noetherian.Basic
 import Mathlib.Algebra.Module.Projective
 import Mathlib.Algebra.Module.FinitePresentation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoChartCech
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.HomologicalAlgebra.TwoChartCech.MumfordKernelBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.HomologicalAlgebra.TwoChartCech.MumfordCokernelBaseChange
 import Mathlib
@@ -30,9 +27,9 @@ theorem solution
     [Module.Flat R C0] [Module.Flat R C1]
     (d : C0 →ₗ[R] C1) [Module.Finite R (LinearMap.ker d)] [Module.Finite R (C1 ⧸ LinearMap.range d)] :
     Module.Projective R (TwoChartCech.Mumford.K0 d) := by
-  haveI := TwoChartCech.Mumford.finite_K0 d
-  haveI := TwoChartCech.Mumford.flat_K0 d
-  haveI : Module.FinitePresentation R (K0 d) := Module.finitePresentation_of_finite R _
+  have := TwoChartCech.Mumford.finite_K0 d
+  have := TwoChartCech.Mumford.flat_K0 d
+  have : Module.FinitePresentation R (K0 d) := Module.finitePresentation_of_finite R _
   exact Module.Flat.projective_of_finitePresentation
 
 end
@@ -81,7 +78,7 @@ variable {A : Type u} [CommRing A]
 theorem subsingleton_of_forall_maximal_smul_top {M : Type v} [AddCommGroup M] [Module A M] [Module.Finite A M]
     (h : ∀ 𝔪 : Ideal A, 𝔪.IsMaximal → 𝔪 • (⊤ : Submodule A M) = ⊤) : Subsingleton M := by
   by_contra hM
-  haveI : Nontrivial M := not_subsingleton_iff_nontrivial.mp hM
+  have : Nontrivial M := not_subsingleton_iff_nontrivial.mp hM
   have hann : Module.annihilator A M ≠ ⊤ := by
     intro htop
     obtain ⟨x, hx⟩ := exists_ne (0 : M)
@@ -107,13 +104,13 @@ theorem dK_surjective_of_baseChange_surjective
   suffices hQ : Subsingleton Q by
     rw [← LinearMap.range_eq_top]
     exact Submodule.Quotient.subsingleton_iff.mp hQ
-  haveI : Module.Finite A Q := inferInstance
+  have : Module.Finite A Q := inferInstance
   refine subsingleton_of_forall_maximal_smul_top (A := A) fun 𝔪 h𝔪 => ?_
-  haveI := h𝔪
-  letI : Field (A ⧸ 𝔪) := Ideal.Quotient.field 𝔪
+  have := h𝔪
+  let : Field (A ⧸ 𝔪) := Ideal.Quotient.field 𝔪
 
   have hsurjK : Function.Surjective ((dK d).baseChange (A ⧸ 𝔪)) := by
-    haveI : Subsingleton (((A ⧸ 𝔪) ⊗[A] C1) ⧸ LinearMap.range (d.baseChange (A ⧸ 𝔪))) :=
+    have : Subsingleton (((A ⧸ 𝔪) ⊗[A] C1) ⧸ LinearMap.range (d.baseChange (A ⧸ 𝔪))) :=
       Submodule.Quotient.subsingleton_iff.mpr (LinearMap.range_eq_top.mpr (hH1 _))
     have hsub : Subsingleton (((A ⧸ 𝔪) ⊗[A] (Fin (rank d) → A)) ⧸ LinearMap.range ((dK d).baseChange (A ⧸ 𝔪))) :=
       (bijective_cokerMapBaseChange d (A ⧸ 𝔪)).1.subsingleton
@@ -128,8 +125,8 @@ theorem dK_surjective_of_baseChange_surjective
     refine (hex y).mpr ?_
     obtain ⟨x, hx⟩ := hsurjK y
     exact ⟨x, by rw [← hx, LinearMap.baseChange_eq_ltensor]⟩
-  haveI : Subsingleton ((A ⧸ 𝔪) ⊗[A] Q) := ⟨fun a b => by rw [hQ0 a, hQ0 b]⟩
-  haveI : Subsingleton (Q ⧸ 𝔪 • (⊤ : Submodule A Q)) :=
+  have : Subsingleton ((A ⧸ 𝔪) ⊗[A] Q) := ⟨fun a b => by rw [hQ0 a, hQ0 b]⟩
+  have : Subsingleton (Q ⧸ 𝔪 • (⊤ : Submodule A Q)) :=
     (TensorProduct.quotTensorEquivQuotSMul Q 𝔪).symm.toEquiv.subsingleton
   exact Submodule.Quotient.subsingleton_iff.mp ‹_›
 
@@ -174,7 +171,7 @@ theorem solution
       ∀ (K : Type u) [Field K] [Algebra A K],
         Module.finrank K (K ⊗[A] LinearMap.ker d) = Module.finrank K (LinearMap.ker (d.baseChange K)) := by
   have hsurj : Function.Surjective (dK d) := FibreSurj.dK_surjective_of_baseChange_surjective d hH1
-  haveI : Module.Projective A (K0 d) := projective_K0 d
+  have : Module.Projective A (K0 d) := projective_K0 d
 
   obtain ⟨s, hs⟩ := Module.projective_lifting_property (dK d) (LinearMap.id) hsurj
   let rK : K0 d →ₗ[A] LinearMap.ker (dK d) :=
@@ -234,7 +231,7 @@ theorem solution
         show e.toLinearMap ∘ₗ e.symm.toLinearMap = LinearMap.id from LinearMap.ext e.apply_symm_apply,
         LinearMap.baseChange_id]
     have he : Function.Bijective ⇑(e.toLinearMap.baseChange A') :=
-      (LinearEquiv.ofLinear (e.toLinearMap.baseChange A') (e.symm.toLinearMap.baseChange A') h2 h1 :
+      (LinearEquiv.ofLinearMap (e.toLinearMap.baseChange A') (e.symm.toLinearMap.baseChange A') h2 h1 :
         A' ⊗[A] LinearMap.ker (dK d) ≃ₗ[A'] A' ⊗[A] LinearMap.ker d).bijective
     have hcomp : Function.Bijective (⇑(TwoChartCech.kerBaseChangeHom d A') ∘ ⇑(e.toLinearMap.baseChange A')) := by
       rw [hsq]

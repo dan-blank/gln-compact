@@ -1,9 +1,4 @@
-import Mathlib
-import ForMathlib.Compatibility.Statements
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.FormalGroup.Points
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.FormalGroupAlongSection
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawKernel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.NeronModels.JacobianFormalGroupKernelOfReduction
 section
@@ -20,11 +15,11 @@ p2m_open "MvFormalGroup"
 
 theorem isAdicComplete_of_pow_eq_bot {C : Type*} [CommRing C] (J : Ideal C) {N : ℕ} (hN : J ^ N = ⊥) :
     IsAdicComplete J C := by
-  haveI : IsHausdorff J C := ⟨fun x hx => by
+  have : IsHausdorff J C := ⟨fun x hx => by
     have := hx N
     rw [hN] at this
     simpa [SModEq.zero] using this⟩
-  haveI : IsPrecomplete J C := ⟨fun {f} hf => ⟨f N, fun m => by
+  have : IsPrecomplete J C := ⟨fun {f} hf => ⟨f N, fun m => by
     by_cases hm : m ≤ N
     · exact hf hm
     · push Not at hm
@@ -64,12 +59,12 @@ theorem solution
     (φ : MvPowerSeries σ B) (s : σ → B') (hs : ∀ i, s i ∈ J) :
     MvFormalGroup.nilEval n φ s = MvFormalGroup.adicEval J s φ := by
   classical
-  letI : UniformSpace B := ⊥
-  letI : WithIdeal B' := ⟨J⟩
+  let : UniformSpace B := ⊥
+  let : WithIdeal B' := ⟨J⟩
   have hIsAdic : IsAdic J := rfl
-  haveI : IsAdicComplete J B' := isAdicComplete_of_pow_eq_bot J hJ
-  haveI : CompleteSpace B' := ((IsAdic.isAdicComplete_iff hIsAdic).mp ‹IsAdicComplete J B'›).1
-  haveI : T2Space B' := ((IsAdic.isAdicComplete_iff hIsAdic).mp ‹IsAdicComplete J B'›).2
+  have : IsAdicComplete J B' := isAdicComplete_of_pow_eq_bot J hJ
+  have : CompleteSpace B' := ((IsAdic.isAdicComplete_iff hIsAdic).mp ‹IsAdicComplete J B'›).1
+  have : T2Space B' := ((IsAdic.isAdicComplete_iff hIsAdic).mp ‹IsAdicComplete J B'›).2
   have hcont : Continuous (algebraMap B B') := continuous_of_discreteTopology
 
   have hev : MvPowerSeries.HasEval s := by
@@ -105,7 +100,7 @@ theorem solution
   rw [Finset.sum_subset hsupp]
   · refine Finset.sum_congr rfl fun d hd => ?_
     rw [Finset.mem_Iic] at hd
-    rw [MvPowerSeries.coeff_trunc', if_pos hd]
+    rw [MvPowerSeries.coeff_trunc', ite_eq_left hd]
     rfl
   · intro d _ hd
     rw [MvPolynomial.notMem_support_iff] at hd
@@ -149,7 +144,7 @@ theorem finsupp_trichotomy {σ : Type} [Fintype σ] [DecidableEq σ] (d : σ →
   · exact Or.inl h0
   right
   obtain ⟨j, hj⟩ : ∃ j, d j ≠ 0 := by
-    by_contra h; push_neg at h; exact h0 (Finsupp.ext fun i => by simpa using h i)
+    by_contra h; push Not at h; exact h0 (Finsupp.ext fun i => by simpa using h i)
   by_cases h1 : d = Finsupp.single j 1
   · exact Or.inl ⟨j, h1⟩
   right
@@ -159,12 +154,12 @@ theorem finsupp_trichotomy {σ : Type} [Fintype σ] [DecidableEq σ] (d : σ →
   rcases Nat.lt_or_ge (d j) 2 with hlt | hge
   · have hdj : d j = 1 := by omega
     obtain ⟨j', hj'ne, hj'⟩ : ∃ j', j' ≠ j ∧ d j' ≠ 0 := by
-      by_contra h; push_neg at h
+      by_contra h; push Not at h
       apply h1
       ext i
       by_cases hij : i = j
       · subst hij; simp [hdj]
-      · rw [Finsupp.single_apply, if_neg (Ne.symm hij)]
+      · rw [Finsupp.single_apply, ite_eq_right (Ne.symm hij)]
         exact h i hij
     have : d j' ≤ ∑ i ∈ Finset.univ.erase j, d i :=
       Finset.single_le_sum (f := fun i => d i) (fun _ _ => Nat.zero_le _) (Finset.mem_erase.mpr ⟨hj'ne, Finset.mem_univ _⟩)
@@ -182,25 +177,25 @@ theorem aeval_sub_linear_mem {σ : Type} [Fintype σ] [DecidableEq σ] (J : Idea
       rcases finsupp_trichotomy d with rfl | ⟨j, rfl⟩ | hd
       ·
         have h1 : ∀ j : σ, (MvPolynomial.monomial (0 : σ →₀ ℕ) c).coeff (Finsupp.single j 1) = 0 := fun j => by
-          rw [CompatibilityTheory.MvPolynomial.coeff_monomial, if_neg (Finsupp.single_ne_zero.mpr one_ne_zero).symm]
-        rw [MvPolynomial.aeval_monomial, Finsupp.prod_zero_index, mul_one, CompatibilityTheory.MvPolynomial.coeff_monomial, if_pos rfl,
+          rw [CompatibilityTheory.MvPolynomial.coeff_monomial, ite_eq_right (Finsupp.single_ne_zero.mpr one_ne_zero).symm]
+        rw [MvPolynomial.aeval_monomial, Finsupp.prod_zero_index, mul_one, CompatibilityTheory.MvPolynomial.coeff_monomial, ite_eq_left rfl,
           Finset.sum_eq_zero (fun j _ => by rw [h1 j, map_zero, zero_mul]), add_zero, sub_self]
         exact Submodule.zero_mem _
       ·
         have h0 : (MvPolynomial.monomial (Finsupp.single j 1) c).coeff 0 = 0 := by
-          rw [CompatibilityTheory.MvPolynomial.coeff_monomial, if_neg (Finsupp.single_ne_zero.mpr one_ne_zero)]
+          rw [CompatibilityTheory.MvPolynomial.coeff_monomial, ite_eq_right (Finsupp.single_ne_zero.mpr one_ne_zero)]
         have h1 : ∀ j' : σ, (MvPolynomial.monomial (Finsupp.single j 1) c).coeff (Finsupp.single j' 1) =
             if j' = j then c else 0 := fun j' => by
           rw [CompatibilityTheory.MvPolynomial.coeff_monomial]
           by_cases h : j' = j
           · subst h; simp
-          · rw [if_neg, if_neg h]
+          · rw [ite_eq_right, ite_eq_right h]
             intro hh; exact h ((Finsupp.single_left_injective one_ne_zero) hh).symm
         have hsum : ∑ j', algebraMap B B' ((MvPolynomial.monomial (Finsupp.single j 1) c).coeff (Finsupp.single j' 1)) * a j' =
             algebraMap B B' c * a j := by
           rw [Finset.sum_eq_single j]
-          · rw [h1, if_pos rfl]
-          · intro j' _ hne; rw [h1, if_neg hne, map_zero, zero_mul]
+          · rw [h1, ite_eq_left rfl]
+          · intro j' _ hne; rw [h1, ite_eq_right hne, map_zero, zero_mul]
           · intro h; exact absurd (Finset.mem_univ j) h
         have hprod : (Finsupp.single j 1).prod (fun i k => a i ^ k) = a j := by
           rw [Finsupp.prod_single_index] <;> simp
@@ -208,10 +203,10 @@ theorem aeval_sub_linear_mem {σ : Type} [Fintype σ] [DecidableEq σ] (J : Idea
         exact Submodule.zero_mem _
       ·
         have h0 : (MvPolynomial.monomial d c).coeff 0 = 0 := by
-          rw [CompatibilityTheory.MvPolynomial.coeff_monomial, if_neg]
+          rw [CompatibilityTheory.MvPolynomial.coeff_monomial, ite_eq_right]
           rintro rfl; simp at hd
         have h1 : ∀ j : σ, (MvPolynomial.monomial d c).coeff (Finsupp.single j 1) = 0 := fun j => by
-          rw [CompatibilityTheory.MvPolynomial.coeff_monomial, if_neg]
+          rw [CompatibilityTheory.MvPolynomial.coeff_monomial, ite_eq_right]
           rintro rfl; simp at hd
         simp only [h0, h1, map_zero, zero_mul, Finset.sum_const_zero, add_zero, sub_zero]
         rw [MvPolynomial.aeval_monomial, Finsupp.prod_pow]
@@ -233,7 +228,7 @@ theorem nilEval_sub_linear_mem {σ : Type} [Fintype σ] [DecidableEq σ] (J : Id
   have main := aeval_sub_linear_mem J k hk a ha
     (MvPowerSeries.trunc' B (Finsupp.equivFunOnFinite.symm fun _ : σ => ν) φ)
   have h0 : (MvPowerSeries.trunc' B (Finsupp.equivFunOnFinite.symm fun _ : σ => ν) φ).coeff 0 = 0 := by
-    rw [CompatibilityTheory.MvPowerSeries.coeff_trunc', if_pos (show (0 : σ →₀ ℕ) ≤ _ from fun i => Nat.zero_le _)]; exact hφ
+    rw [CompatibilityTheory.MvPowerSeries.coeff_trunc', ite_eq_left (show (0 : σ →₀ ℕ) ≤ _ from fun i => Nat.zero_le _)]; exact hφ
   rw [h0, map_zero, zero_add] at main
   unfold nilEval
   rcases Nat.eq_zero_or_pos ν with hν | hν
@@ -246,7 +241,7 @@ theorem nilEval_sub_linear_mem {σ : Type} [Fintype σ] [DecidableEq σ] (J : Id
     exact main
   · have h1 : ∀ j, (MvPowerSeries.trunc' B (Finsupp.equivFunOnFinite.symm fun _ : σ => ν) φ).coeff (Finsupp.single j 1) =
         MvPowerSeries.coeff (Finsupp.single j 1) φ := fun j => by
-      rw [CompatibilityTheory.MvPowerSeries.coeff_trunc', if_pos]
+      rw [CompatibilityTheory.MvPowerSeries.coeff_trunc', ite_eq_left]
       intro i
       rw [Finsupp.single_apply]
       show (if j = i then 1 else 0) ≤ (Finsupp.equivFunOnFinite.symm fun _ : σ => ν) i
@@ -388,13 +383,13 @@ theorem nilEval_eq_eval₂ {σ : Type} [Fintype σ] [DecidableEq σ] {B B' : Typ
     intro d hd
     rw [Finset.mem_Iic]
     by_contra h
-    rw [MvPolynomial.mem_support_iff, MvPowerSeries.coeff_trunc', if_neg h] at hd
+    rw [MvPolynomial.mem_support_iff, MvPowerSeries.coeff_trunc', ite_eq_right h] at hd
     exact hd rfl
   rw [Finset.sum_subset hsupp (fun d _ hd => by
     rw [MvPolynomial.notMem_support_iff.mp hd, map_zero, zero_mul])]
   refine Finset.sum_congr rfl fun d hd => ?_
   rw [Finset.mem_Iic] at hd
-  rw [MvPowerSeries.coeff_trunc', if_pos hd]
+  rw [MvPowerSeries.coeff_trunc', ite_eq_left hd]
   rfl
 
 end N2Aux
@@ -408,8 +403,8 @@ theorem solution
     MvFormalGroup.nilEval n (MvPowerSeries.subst φ ψ) s =
       MvFormalGroup.nilEval n ψ (fun j => MvFormalGroup.nilEval n (φ j) s) := by
   classical
-  letI : UniformSpace B' := ⊥
-  letI : UniformSpace B := ⊥
+  let : UniformSpace B' := ⊥
+  let : UniformSpace B := ⊥
   have hsub : MvPowerSeries.HasSubst φ := MvPowerSeries.hasSubst_of_constantCoeff_zero hφ
   have ha := N2Aux.hasEval J n hJ s hs
 
@@ -422,7 +417,7 @@ theorem solution
     · subst hd0
       exfalso
       rw [MvPolynomial.mem_support_iff, MvPowerSeries.coeff_trunc'] at hd
-      simp only [zero_le, if_true] at hd
+      simp only [zero_le, ite_true] at hd
       exact hd (by simpa [MvPowerSeries.coeff_zero_eq_constantCoeff_apply] using hφ j)
     · obtain ⟨i, hi⟩ : ∃ i, d i ≠ 0 := by
         by_contra h; push Not at h; exact hd0 (Finsupp.ext h)
@@ -667,11 +662,11 @@ theorem isNilpotent_span_range {n : ℕ} (s : Fin n → C) (hs : ∀ i, IsNilpot
 
 theorem isAdicComplete_of_isNilpotent (J : Ideal C) (hJ : IsNilpotent J) : IsAdicComplete J C := by
   obtain ⟨n, hn⟩ := hJ
-  haveI : IsHausdorff J C := ⟨fun x hx => by
+  have : IsHausdorff J C := ⟨fun x hx => by
     have := hx n
     rw [hn] at this
     simpa [SModEq.zero] using this⟩
-  haveI : IsPrecomplete J C := ⟨fun {f} hf => ⟨f n, fun m => by
+  have : IsPrecomplete J C := ⟨fun {f} hf => ⟨f n, fun m => by
     by_cases hm : m ≤ n
     · exact hf hm
     · push Not at hm
@@ -709,7 +704,7 @@ theorem nilEval_mem {S : Type} [CommRing S] [Algebra S C] {σ : Type} [Fintype �
     MvFormalGroup.nilEval n φ a ∈ J := by
   unfold MvFormalGroup.nilEval
   refine aeval_mem_of_coeff_zero J _ ?_ a ha
-  rw [CompatibilityTheory.MvPowerSeries.coeff_trunc', if_pos (Finsupp.le_def.2 fun _ => Nat.zero_le _),
+  rw [CompatibilityTheory.MvPowerSeries.coeff_trunc', ite_eq_left (Finsupp.le_def.2 fun _ => Nat.zero_le _),
     MvPowerSeries.coeff_zero_eq_constantCoeff_apply, hφ]
 
 end Nil
@@ -834,7 +829,7 @@ theorem eta_of_isNilpotent {C : Type} [CommRing C] [Algebra R' C] (s : Fin n →
       up φ g hg (@θ C _ _ (Ideal.span (Set.range s))
         (isAdicComplete_of_isNilpotent _ (isNilpotent_span_range s h)) (tuplePoint s)) := by
   unfold eta
-  rw [dif_pos h]
+  rw [dite_eq_left h]
 
 theorem eta_val_comp (H : IsKernelOfReductionData φ L F θ) {C : Type} [CommRing C] [Algebra R' C]
     (J : Ideal C) [IsAdicComplete J C] (hJ : IsNilpotent J) (s : Fin n → C) (hs : ∀ i, s i ∈ J) :
@@ -850,8 +845,8 @@ theorem isFormalCoordinates_eta (H : IsKernelOfReductionData φ L F θ) (hmul : 
   ·
     intro C _ _ C' _ _ ψ s hs
     have hs' : ∀ i, IsNilpotent ((ψ ∘ s) i) := fun i => (hs i).map ψ
-    haveI i1 := isAdicComplete_of_isNilpotent _ (isNilpotent_span_range s hs)
-    haveI i2 := isAdicComplete_of_isNilpotent _ (isNilpotent_span_range _ hs')
+    have i1 := isAdicComplete_of_isNilpotent _ (isNilpotent_span_range s hs)
+    have i2 := isAdicComplete_of_isNilpotent _ (isNilpotent_span_range _ hs')
     apply ext_of_comp_eq φ g hg
     rw [GoodReductionJacobian.schemeHomOverComp_coe, Category.assoc,
       eta_val_comp φ H _ (isNilpotent_span_range s hs) s (fun i => Ideal.subset_span ⟨i, rfl⟩),
@@ -860,7 +855,7 @@ theorem isFormalCoordinates_eta (H : IsKernelOfReductionData φ L F θ) (hmul : 
     exact hnat C' _ (isNilpotent_span_range _ hs') ψ _ _ (fun j => rfl)
   · intro C _ _ J k hJ
     have hJn : IsNilpotent J := ⟨k + 1, hJ⟩
-    haveI := isAdicComplete_of_isNilpotent J hJn
+    have := isAdicComplete_of_isNilpotent J hJn
     obtain ⟨hinj, ha, honto, hadd, -⟩ := H C J hJn
     refine ⟨?_, ?_, ?_, ?_⟩
     ·
@@ -1072,7 +1067,7 @@ theorem solution
   have hu : IsUnit (((algebraMap B' B'ᵢ).comp (algebraMap B B')) (a i)) :=
     IsLocalization.Away.algebraMap_isUnit (algebraMap B B' (a i))
   let ψ : Bᵢ →+* B'ᵢ := IsLocalization.Away.lift (a i) hu
-  letI : Algebra Bᵢ B'ᵢ := ψ.toAlgebra
+  let : Algebra Bᵢ B'ᵢ := ψ.toAlgebra
   have hcomp : (algebraMap Bᵢ B'ᵢ).comp (algebraMap B Bᵢ) = (algebraMap B' B'ᵢ).comp (algebraMap B B') :=
     IsLocalization.Away.lift_comp (a i) hu
   exact piece L hc Bᵢ F θ H N hN J μ hJ P hP B'ᵢ (algebraMap B' B'ᵢ) hcomp

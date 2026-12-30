@@ -22,24 +22,24 @@ theorem isEmpty_idx {i : ℕ} (h : Fintype.card K.ι ≤ i) : IsEmpty (K.Idx i) 
   omega
 
 theorem subsingleton_cochain {i : ℕ} (h : Fintype.card K.ι ≤ i) : Subsingleton (F.cochain K i) := by
-  haveI := isEmpty_idx K h
+  have := isEmpty_idx K h
   infer_instance
 
 theorem subsingleton_H0 (h : Fintype.card K.ι = 0) : Subsingleton (F.H0 K) := by
-  haveI := subsingleton_cochain F K h.le
+  have := subsingleton_cochain F K h.le
   infer_instance
 
 theorem subsingleton_HSucc {i : ℕ} (h : Fintype.card K.ι ≤ i + 1) : Subsingleton (F.HSucc K i) := by
-  haveI := subsingleton_cochain F K h
+  have := subsingleton_cochain F K h
   infer_instance
 
 theorem cechFinrank_eq_zero [Nontrivial R] {i : ℕ} (h : Fintype.card K.ι ≤ i) : F.cechFinrank K i = 0 := by
   cases i with
   | zero =>
-    haveI := subsingleton_H0 F K (Nat.le_zero.mp h)
+    have := subsingleton_H0 F K (Nat.le_zero.mp h)
     exact Module.finrank_zero_of_subsingleton
   | succ j =>
-    haveI := subsingleton_HSucc F K h
+    have := subsingleton_HSucc F K h
     exact Module.finrank_zero_of_subsingleton
 
 theorem eulerChar_eq_sum_range [Nontrivial R] {N : ℕ} (h : Fintype.card K.ι ≤ N) :

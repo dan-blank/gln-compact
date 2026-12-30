@@ -1,4 +1,3 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.EndomorphismExtension
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
@@ -27,7 +26,7 @@ variable {k : Type u} [CommRing k] {J : Scheme.{u}} {f : J ⟶ Spec (CommRingCat
 theorem one_natural' {T T' : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k)) (t' : T' ⟶ Spec (CommRingCat.of k))
     (ψ : T' ⟶ T) (hψ : ψ ≫ t = t') :
     GoodReductionJacobian.schemeHomOverComp ψ hψ (L.one t) = L.one t' := by
-  letI := L.pointGroup t; letI := L.pointGroup t'
+  let := L.pointGroup t; let := L.pointGroup t'
   have h := L.mul_natural t t' ψ hψ (L.one t) (L.one t)
   rw [L.one_mul] at h
 
@@ -38,7 +37,7 @@ theorem one_natural' {T T' : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k)) (t'
 theorem inv_natural' {T T' : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k)) (t' : T' ⟶ Spec (CommRingCat.of k))
     (ψ : T' ⟶ T) (hψ : ψ ≫ t = t') (x : SchemeHomOver t f) :
     GoodReductionJacobian.schemeHomOverComp ψ hψ (L.inv t x) = L.inv t' (GoodReductionJacobian.schemeHomOverComp ψ hψ x) := by
-  letI := L.pointGroup t; letI := L.pointGroup t'
+  let := L.pointGroup t; let := L.pointGroup t'
   have h := L.mul_natural t t' ψ hψ (L.inv t x) x
   rw [L.inv_mul_cancel, one_natural'] at h
 
@@ -163,7 +162,7 @@ include hσ in
 
 theorem comp_one {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k)) :
     NeronModelInfra.schemeHomOverComp (LX.one t) σ = L.one t := by
-  letI := L.pointGroup t
+  let := L.pointGroup t
   have h := hσ t (LX.one t) (LX.one t)
   rw [LX.one_mul] at h
   have : (NeronModelInfra.schemeHomOverComp (LX.one t) σ : SchemeHomOver t f) =
@@ -174,7 +173,7 @@ include hσ in
 
 theorem comp_inv {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k)) (x : SchemeHomOver t g) :
     NeronModelInfra.schemeHomOverComp (LX.inv t x) σ = L.inv t (NeronModelInfra.schemeHomOverComp x σ) := by
-  letI := L.pointGroup t
+  let := L.pointGroup t
   have h := hσ t (LX.inv t x) x
   rw [LX.inv_mul_cancel, comp_one L LX σ hσ] at h
   exact (eq_inv_of_mul_eq_one_left h.symm : _)
@@ -231,7 +230,7 @@ theorem isSchemeTheoreticallyDominant_prodToImage : IsSchemeTheoreticallyDominan
   have s₁ : IsPullback (pullback.fst g g) (pullback.snd g g) (σ.1.toImage ≫ σ.1.imageι ≫ f) g := by
     rw [hπ]; exact IsPullback.of_hasPullback g g
   have H₁ := IsPullback.of_bot' s₁ t₁
-  haveI : IsSchemeTheoreticallyDominant (t₁.lift (pullback.fst g g ≫ σ.1.toImage) (pullback.snd g g)
+  have : IsSchemeTheoreticallyDominant (t₁.lift (pullback.fst g g ≫ σ.1.toImage) (pullback.snd g g)
       (by rw [Category.assoc, s₁.w])) := IsSchemeTheoreticallyDominant.of_isPullback H₁
 
   have t₂ := (IsPullback.of_hasPullback (σ.1.imageι ≫ f) (σ.1.imageι ≫ f)).flip
@@ -239,7 +238,7 @@ theorem isSchemeTheoreticallyDominant_prodToImage : IsSchemeTheoreticallyDominan
       (σ.1.toImage ≫ σ.1.imageι ≫ f) (σ.1.imageι ≫ f) := by
     rw [hπ]; exact (IsPullback.of_hasPullback (σ.1.imageι ≫ f) g).flip
   have H₂ := IsPullback.of_bot' s₂ t₂
-  haveI : IsSchemeTheoreticallyDominant (t₂.lift (pullback.snd (σ.1.imageι ≫ f) g ≫ σ.1.toImage)
+  have : IsSchemeTheoreticallyDominant (t₂.lift (pullback.snd (σ.1.imageι ≫ f) g ≫ σ.1.toImage)
       (pullback.fst (σ.1.imageι ≫ f) g) (by rw [Category.assoc, s₂.w])) := IsSchemeTheoreticallyDominant.of_isPullback H₂
 
   have heq : prodToImage σ = t₁.lift (pullback.fst g g ≫ σ.1.toImage) (pullback.snd g g) (by rw [Category.assoc, s₁.w]) ≫

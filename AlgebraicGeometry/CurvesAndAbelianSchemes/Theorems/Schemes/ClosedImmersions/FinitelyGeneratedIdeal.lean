@@ -25,7 +25,7 @@ theorem solution
     have := (HasRingHomProperty.Spec_iff (P := @LocallyOfFinitePresentation)
       (φ := CommRingCat.ofHom (Ideal.Quotient.mk I))).mp hlfp
     simpa using this
-  haveI : Algebra.FinitePresentation S (S ⧸ I) := by
+  have : Algebra.FinitePresentation S (S ⧸ I) := by
     rw [← RingHom.finitePresentation_algebraMap, Ideal.Quotient.algebraMap_eq]; exact hfp
   have hFG : I.FG := by
     have h := Algebra.FinitePresentation.ker_fG_of_surjective (Ideal.Quotient.mkₐ S I) (Ideal.Quotient.mkₐ_surjective S I)

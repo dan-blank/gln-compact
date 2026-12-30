@@ -1,7 +1,5 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SheavesOfModules.IsomorphismGluing
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_nonempty_iso_unit_of_forall_pullback_piEvalRingHom
 attribute [-simp] AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_neg AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_zero AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_sub AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_add
@@ -85,14 +83,14 @@ theorem main {k : ℕ} (R : Fin k → Type u) [∀ i, CommRing (R i)]
   classical
   let X : Scheme.{u} := Spec (CommRingCat.of (∀ i, R i))
   let j : ∀ i, Spec (CommRingCat.of (R i)) ⟶ X := fun i => Spec.map (CommRingCat.ofHom (Pi.evalRingHom R i))
-  haveI : ∀ i, IsOpenImmersion (j i) := fun i => inferInstance
+  have : ∀ i, IsOpenImmersion (j i) := fun i => inferInstance
 
   let ε : ∀ i : Fin k, (∀ i', R i') := fun i => Pi.single i 1
   let U : Fin k → X.Opens := fun i => PrimeSpectrum.basicOpen (ε i)
 
   have hrange : ∀ i, Set.range (j i).base = (U i : Set X) := by
     intro i
-    letI := (Pi.evalRingHom R i).toAlgebra
+    let := (Pi.evalRingHom R i).toAlgebra
     have : IsLocalization.Away (ε i) (R i) := by
       apply IsLocalization.away_of_isIdempotentElem_of_mul
       · ext i'; by_cases hi : i' = i
@@ -156,7 +154,7 @@ theorem main {k : ℕ} (R : Fin k → Type u) [∀ i, CommRing (R i)]
         rw [← inf_eq_right.mpr hle]
         exact hdisj i i' (Ne.symm hii)
       have hno : ∀ y : X, y ∈ U i' → False := fun y hy => by rw [hbot] at hy; exact hy
-      haveI : IsEmpty (U i' : Scheme.{u}) := ⟨fun x => hno x.1 x.2⟩
+      have : IsEmpty (U i' : Scheme.{u}) := ⟨fun x => hno x.1 x.2⟩
       exact iso_eq_of_isEmpty _ _
   obtain ⟨f, -⟩ := AlgebraicGeometry.Scheme.Modules.existsUnique_iso_forall_pullback_mapIso_eq_of_iSup_eq_top
     N O U hU hB e he

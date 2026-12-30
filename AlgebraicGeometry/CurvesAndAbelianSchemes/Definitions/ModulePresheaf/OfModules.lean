@@ -23,14 +23,14 @@ def ofModules : OModulePresheaf π where
   res h := Scheme.TwoAffineOpenCover.restrictSections π M h
   res_smul h a x := Scheme.Modules.map_smul M (homOfLE h) a x
   res_refl U := by
-    letI := Scheme.TwoAffineOpenCover.moduleSectionsOfHom π M U
+    let := Scheme.TwoAffineOpenCover.moduleSectionsOfHom π M U
     refine LinearMap.ext fun x => ?_
     show M.presheaf.map (homOfLE (le_refl U)).op x = x
     rw [Subsingleton.elim (homOfLE (le_refl U)).op (𝟙 (op U)), M.presheaf.map_id]
     rfl
   res_comp {U U' U''} h h' := by
-    letI := Scheme.TwoAffineOpenCover.moduleSectionsOfHom π M U
-    letI := Scheme.TwoAffineOpenCover.moduleSectionsOfHom π M U''
+    let := Scheme.TwoAffineOpenCover.moduleSectionsOfHom π M U
+    let := Scheme.TwoAffineOpenCover.moduleSectionsOfHom π M U''
     refine LinearMap.ext fun x => ?_
     show M.presheaf.map (homOfLE (h.trans h')).op x
       = M.presheaf.map (homOfLE h).op (M.presheaf.map (homOfLE h').op x)

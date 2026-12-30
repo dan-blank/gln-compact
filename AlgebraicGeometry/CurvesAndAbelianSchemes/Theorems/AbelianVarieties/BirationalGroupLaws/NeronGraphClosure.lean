@@ -1,8 +1,6 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.Reduced
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IdealSheaves.ReducedInducedSubscheme
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.StalkNormalDiscreteValuation
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.QuasiFinite.OpenImmersionOverNormal
 section
@@ -339,7 +337,7 @@ theorem hh_comp_FF_eq_hh_comp_GG : hh y U m g₀ hg₀ ≫ FF y U m = hh y U m g
 variable [IsDomain R] [IsNoetherianRing R] [Smooth y] [IsSeparated y] [LocallyOfFiniteType y]
 
 scoped instance isReduced_auxScheme : IsReduced (GY y U m) := by
-  haveI : IsLocallyNoetherian (Gc y U m) := LocallyOfFiniteType.isLocallyNoetherian (γc y U m ≫ t3 y)
+  have : IsLocallyNoetherian (Gc y U m) := LocallyOfFiniteType.isLocallyNoetherian (γc y U m ≫ t3 y)
   exact AlgebraicGeometry.Smooth.isReduced_of_isReduced_of_isLocallyNoetherian
     (pullback.fst (γc y U m ≫ t3 y) y)
 
@@ -386,7 +384,7 @@ omit [IsDomain R] in
 include hg₀ hassoc in
 
 theorem firstAuxMap_eq_secondAuxMap [UniversallyOpen m.1] (hU : Dense (U : Set ↑(pullback y y))) : FF y U m = GG y U m := by
-  haveI : IsDominant (hh y U m g₀ hg₀) := ⟨denseRange_auxMap_of_dense y U m g₀ hg₀ hU⟩
+  have : IsDominant (hh y U m g₀ hg₀) := ⟨denseRange_auxMap_of_dense y U m g₀ hg₀ hU⟩
   exact ext_of_isDominant_of_isSeparated y (firstAuxMap_comp_structureMap y U m) (hh y U m g₀ hg₀) (hh_comp_FF_eq_hh_comp_GG y U m g₀ hg₀ hassoc)
 
 end Family
@@ -773,11 +771,11 @@ theorem clause12 (a b c c' : Spec (CommRingCat.of K) ⟶ Y) (ha : a ≫ y = k₀
   let W : (YK y k₀).Opens := OmK y U m k₀ a b c ha hb hc gΓ hgΓ ⊓ OmK y U m k₀ a b c' ha hb hc' gΓ' hgΓ'
   have hW1 : W ≤ OmK y U m k₀ a b c ha hb hc gΓ hgΓ := inf_le_left
   have hW2 : W ≤ OmK y U m k₀ a b c' ha hb hc' gΓ' hgΓ' := inf_le_right
-  haveI : Nonempty ↑(YK y k₀) := nonempty_baseChangeFibre y k₀ a ha
+  have : Nonempty ↑(YK y k₀) := nonempty_baseChangeFibre y k₀ a ha
   have hWd : Dense ((W : (YK y k₀).Opens) : Set ↑(YK y k₀)) :=
     (dense_fibreOpen y U m k₀ a b c ha hb hc gΓ hgΓ hU₁).inter_of_isOpen_right
       (dense_fibreOpen y U m k₀ a b c' ha hb hc' gΓ' hgΓ' hU₁) (OmK y U m k₀ a b c' ha hb hc' gΓ' hgΓ').isOpen
-  haveI : Nonempty (W : Scheme.{u}) := by obtain ⟨w, hw⟩ := hWd.nonempty; exact ⟨⟨w, hw⟩⟩
+  have : Nonempty (W : Scheme.{u}) := by obtain ⟨w, hw⟩ := hWd.nonempty; exact ⟨⟨w, hw⟩⟩
   have hbw : domainLiftBW y U m k₀ a b c ha hb hc gΓ hgΓ W hW1 = domainLiftBW y U m k₀ a b c' ha hb hc' gΓ' hgΓ' W hW2 := by
     rw [← cancel_mono U.ι, domainLiftBW_comp_inclusion, domainLiftBW_comp_inclusion]
   have habw : graphClosureToOpen y U m k₀ a b c ha hb hc gΓ hgΓ W hW1 = graphClosureToOpen y U m k₀ a b c' ha hb hc' gΓ' hgΓ' W hW2 := by
@@ -806,11 +804,11 @@ theorem clause13 (a b b' c : Spec (CommRingCat.of K) ⟶ Y) (ha : a ≫ y = k₀
   let W : (YK y k₀).Opens := OmK y U m k₀ a b c ha hb hc gΓ hgΓ ⊓ OmK y U m k₀ a b' c ha hb' hc gΓ' hgΓ'
   have hW1 : W ≤ OmK y U m k₀ a b c ha hb hc gΓ hgΓ := inf_le_left
   have hW2 : W ≤ OmK y U m k₀ a b' c ha hb' hc gΓ' hgΓ' := inf_le_right
-  haveI : Nonempty ↑(YK y k₀) := nonempty_baseChangeFibre y k₀ a ha
+  have : Nonempty ↑(YK y k₀) := nonempty_baseChangeFibre y k₀ a ha
   have hWd : Dense ((W : (YK y k₀).Opens) : Set ↑(YK y k₀)) :=
     (dense_fibreOpen y U m k₀ a b c ha hb hc gΓ hgΓ hU₁).inter_of_isOpen_right
       (dense_fibreOpen y U m k₀ a b' c ha hb' hc gΓ' hgΓ' hU₁) (OmK y U m k₀ a b' c ha hb' hc gΓ' hgΓ').isOpen
-  haveI : Nonempty (W : Scheme.{u}) := by obtain ⟨w, hw⟩ := hWd.nonempty; exact ⟨⟨w, hw⟩⟩
+  have : Nonempty (W : Scheme.{u}) := by obtain ⟨w, hw⟩ := hWd.nonempty; exact ⟨⟨w, hw⟩⟩
   have hcw : cwU y U m k₀ a b c ha hb hc gΓ hgΓ W hW1 = cwU y U m k₀ a b' c ha hb' hc gΓ' hgΓ' W hW2 := by
     rw [← cancel_mono U.ι, domainLiftCW_comp_inclusion, domainLiftCW_comp_inclusion]
   have hm : graphClosureToOpen y U m k₀ a b c ha hb hc gΓ hgΓ W hW1 ≫ m.1 = graphClosureToOpen y U m k₀ a b' c ha hb' hc gΓ' hgΓ' W hW2 ≫ m.1 := by
@@ -841,11 +839,11 @@ theorem clause23 (a a' b c : Spec (CommRingCat.of K) ⟶ Y) (ha : a ≫ y = k₀
   let W : (YK y k₀).Opens := OmK y U m k₀ a b c ha hb hc gΓ hgΓ ⊓ OmK y U m k₀ a' b c ha' hb hc gΓ' hgΓ'
   have hW1 : W ≤ OmK y U m k₀ a b c ha hb hc gΓ hgΓ := inf_le_left
   have hW2 : W ≤ OmK y U m k₀ a' b c ha' hb hc gΓ' hgΓ' := inf_le_right
-  haveI : Nonempty ↑(YK y k₀) := nonempty_baseChangeFibre y k₀ a ha
+  have : Nonempty ↑(YK y k₀) := nonempty_baseChangeFibre y k₀ a ha
   have hWd : Dense ((W : (YK y k₀).Opens) : Set ↑(YK y k₀)) :=
     (dense_fibreOpen y U m k₀ a b c ha hb hc gΓ hgΓ hU₁).inter_of_isOpen_right
       (dense_fibreOpen y U m k₀ a' b c ha' hb hc gΓ' hgΓ' hU₁) (OmK y U m k₀ a' b c ha' hb hc gΓ' hgΓ').isOpen
-  haveI : Nonempty (W : Scheme.{u}) := by obtain ⟨w, hw⟩ := hWd.nonempty; exact ⟨⟨w, hw⟩⟩
+  have : Nonempty (W : Scheme.{u}) := by obtain ⟨w, hw⟩ := hWd.nonempty; exact ⟨⟨w, hw⟩⟩
   have hcw : cwU y U m k₀ a b c ha hb hc gΓ hgΓ W hW1 = cwU y U m k₀ a' b c ha' hb hc gΓ' hgΓ' W hW2 := by
     rw [← cancel_mono U.ι, domainLiftCW_comp_inclusion, domainLiftCW_comp_inclusion]
   have hbw : domainLiftBW y U m k₀ a b c ha hb hc gΓ hgΓ W hW1 = domainLiftBW y U m k₀ a' b c ha' hb hc gΓ' hgΓ' W hW2 := by
@@ -896,11 +894,11 @@ theorem injK
       g' ≫ pullback.lift (f := y) (g := y)
         (pullback.fst (pullback.fst y y ≫ y) y ≫ pullback.snd y y) (pullback.snd (pullback.fst y y ≫ y) y)
         (by rw [Category.assoc, ← pullback.condition (f := y) (g := y)]; exact pullback.condition) → g = g') := by
-  haveI := hΦ
-  haveI := hΨ
-  haveI : UniversallyOpen m.1 := universallyOpen_m y U m hΦ
+  have := hΦ
+  have := hΨ
+  have : UniversallyOpen m.1 := universallyOpen_m y U m hΦ
   have hU : Dense (U : Set ↑(pullback y y)) := dense_of_forall_dense_fibre _ _ hU₁
-  haveI : IsReduced (U : Scheme.{u}) :=
+  have : IsReduced (U : Scheme.{u}) :=
     AlgebraicGeometry.Smooth.isReduced_of_isReduced_of_isLocallyNoetherian (U.ι ≫ pullback.fst y y ≫ y)
   obtain ⟨g₀, hg₀⟩ := exists_comp_γc_eq y U m (gr y U m) subset_closure
   have hFG : FF y U m = GG y U m := firstAuxMap_eq_secondAuxMap y U m g₀ hg₀ hassoc hU
@@ -1280,8 +1278,8 @@ theorem isOpenImmersion_γc_comp [IsDomain R] [IsDiscreteValuationRing R]
     (V : (pullback y y).Opens) (hV : Dense (V : Set ↑(pullback y y)))
     (s : (V : Scheme.{u}) ⟶ Gc y U m) (hs : s ≫ (γc y U m ≫ q) = V.ι) (hsd : DenseRange s.base) :
     IsOpenImmersion (γc y U m ≫ q) := by
-  haveI : LocallyQuasiFinite (γc y U m ≫ q) := LocallyQuasiFinite.of_injective hinj
-  haveI : IsLocallyNoetherian (pullback y y) :=
+  have : LocallyQuasiFinite (γc y U m ≫ q) := LocallyQuasiFinite.of_injective hinj
+  have : IsLocallyNoetherian (pullback y y) :=
     LocallyOfFiniteType.isLocallyNoetherian (pullback.fst y y ≫ y)
   have hY : ∀ z : ↑(pullback y y), IsDomain ((pullback y y).presheaf.stalk z) ∧
       IsIntegrallyClosed ((pullback y y).presheaf.stalk z) := fun z =>
@@ -1366,10 +1364,10 @@ theorem solution
           Set.range (γ ≫ pullback.lift (f := y) (g := y)
             (pullback.fst (pullback.fst y y ≫ y) y ≫ pullback.snd y y) (pullback.snd (pullback.fst y y ≫ y) y)
             (by rw [Category.assoc, ← pullback.condition (f := y) (g := y)]; exact pullback.condition)).base)) := by
-  haveI := hΦ
-  haveI := hΨ
+  have := hΦ
+  have := hΨ
 
-  haveI : IsReduced (U : Scheme.{u}) :=
+  have : IsReduced (U : Scheme.{u}) :=
     AlgebraicGeometry.Smooth.isReduced_of_isReduced_of_isLocallyNoetherian (U.ι ≫ pullback.fst y y ≫ y)
   obtain ⟨g₀, hg₀⟩ := exists_comp_γc_eq_gr y U m
   have hg₀d : DenseRange g₀.base := denseRange_g0 g₀ hg₀

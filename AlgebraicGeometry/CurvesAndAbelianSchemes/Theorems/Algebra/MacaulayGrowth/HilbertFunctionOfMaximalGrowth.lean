@@ -1,11 +1,5 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.HilbertFunctor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CommutativeAlgebra.MacaulayPower
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.ModuliSpaces.HilbertFunctor.GradedPieceBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.MacaulayGrowth.MacaulayBound
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.GradedRings.MacaulayHyperplaneRestriction
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.MacaulayGrowth.GenericLinearFormRegular
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.MacaulayGrowth.MonomialIdealMaximalGrowth
 section
 namespace FermatProofs.S_MvPolynomial_finrank_piece_add_two_eq_macaulayPow_of_finrank_piece_succ_eq_macaulayPow
@@ -336,7 +330,7 @@ theorem piece_eq (I : Ideal (MvPolynomial (Fin (n + 1)) L)) (d : ℕ) :
 scoped instance finite_homogeneousSubmodule (d : ℕ) :
     Module.Finite L ↥(homogeneousSubmodule (Fin (n + 1)) L d) := by
   rw [MvPolynomial.homogeneousSubmodule_eq_finsupp_supported]
-  haveI : Finite {x : Fin (n + 1) →₀ ℕ | x.degree = d} :=
+  have : Finite {x : Fin (n + 1) →₀ ℕ | x.degree = d} :=
     ((Finsupp.finite_of_degree_le d).subset fun x (hx : x.degree = d) => le_of_eq hx).to_subtype
   exact Module.Finite.of_basis (MvPolynomial.basisRestrictSupport L {x : Fin (n + 1) →₀ ℕ | x.degree = d})
 
@@ -430,7 +424,7 @@ theorem finrank_piece_succ_eq_add (I : Ideal (MvPolynomial (Fin (n + 1)) L))
       obtain ⟨y, hy, z, hz, hyz⟩ := Submodule.mem_sup.mp hx
       obtain ⟨g, rfl⟩ := Ideal.mem_span_singleton'.mp hz
       have hx1 : (x : MvPolynomial (Fin (n + 1)) L) = homogeneousComponent (k + 1) x := by
-        rw [homogeneousComponent_of_mem x.2, if_pos rfl]
+        rw [homogeneousComponent_of_mem x.2, ite_eq_left rfl]
       have hgl : homogeneousComponent (k + 1) (g * ℓ) = homogeneousComponent k g * ℓ := by
         rw [Nat.add_comm k 1]; exact homogeneousComponent_mul_add hℓ g k
       have hyk : homogeneousComponent (k + 1) y ∈ homogeneousSubmodule (Fin (n + 1)) L (k + 1) :=
@@ -506,7 +500,7 @@ theorem exists_eq_sum_X_mul (k : ℕ) (g : MvPolynomial (Fin (n + 1)) L) (hg : g
       · rw [Finset.sum_eq_single i (fun j _ hj => by rw [Pi.single_eq_of_ne hj, mul_zero])
           (fun h => (h (Finset.mem_univ i)).elim), Pi.single_eq_same]
         show (monomial μ (1 : L)) = monomial (Finsupp.single i 1) 1 * monomial (μ - Finsupp.single i 1) 1
-        rw [monomial_mul, one_mul, add_tsub_cancel_of_le hle]
+        rw [monomial_mul_monomial, one_mul, add_tsub_cancel_of_le hle]
   | zero => exact ⟨0, fun _ => isHomogeneous_zero _ _ _, by simp⟩
   | add x y _ _ hx hy =>
       obtain ⟨q₁, hq₁, rfl⟩ := hx
@@ -570,7 +564,7 @@ theorem mem_spanDegreePiece_of_mem (hm : 1 ≤ m) : ∀ (j : ℕ) (x : MvPolynom
       obtain ⟨g, rfl⟩ := Ideal.mem_span_singleton'.mp hz
       have hx1 : x = homogeneousComponent (m + j + 1) x := by
         rw [homogeneousComponent_of_mem (show x ∈ homogeneousSubmodule (Fin (n + 1)) L (m + j + 1) from hx),
-          if_pos rfl]
+          ite_eq_left rfl]
       have hgl : homogeneousComponent (m + j + 1) (g * ℓ) = homogeneousComponent (m + j) g * ℓ := by
         rw [Nat.add_comm (m + j) 1]; exact homogeneousComponent_mul_add hℓ g (m + j)
       rw [hx1, ← hyz, map_add, hgl]
@@ -777,7 +771,7 @@ theorem piece_eq (I : Ideal (MvPolynomial (Fin (n + 1)) L)) (d : ℕ) :
 scoped instance finite_homogeneousSubmodule (d : ℕ) :
     Module.Finite L ↥(homogeneousSubmodule (Fin (n + 1)) L d) := by
   rw [MvPolynomial.homogeneousSubmodule_eq_finsupp_supported]
-  haveI : Finite {x : Fin (n + 1) →₀ ℕ | x.degree = d} :=
+  have : Finite {x : Fin (n + 1) →₀ ℕ | x.degree = d} :=
     ((Finsupp.finite_of_degree_le d).subset fun x (hx : x.degree = d) => le_of_eq hx).to_subtype
   exact Module.Finite.of_basis (MvPolynomial.basisRestrictSupport L {x : Fin (n + 1) →₀ ℕ | x.degree = d})
 
@@ -865,7 +859,7 @@ theorem exists_eq_sum_X_mul (k : ℕ) (g : MvPolynomial (Fin (n + 1)) L) (hg : g
       · rw [Finset.sum_eq_single i (fun j _ hj => by rw [Pi.single_eq_of_ne hj, mul_zero])
           (fun h => (h (Finset.mem_univ i)).elim), Pi.single_eq_same]
         show (monomial μ (1 : L)) = monomial (Finsupp.single i 1) 1 * monomial (μ - Finsupp.single i 1) 1
-        rw [monomial_mul, one_mul, add_tsub_cancel_of_le hle]
+        rw [monomial_mul_monomial, one_mul, add_tsub_cancel_of_le hle]
   | zero => exact ⟨0, fun _ => isHomogeneous_zero _ _ _, by simp⟩
   | add x y _ _ hx hy =>
       obtain ⟨q₁, hq₁, rfl⟩ := hx
@@ -906,7 +900,7 @@ theorem finrank_homogeneousSubmodule (d : ℕ) :
     (MvPolynomial.basisRestrictSupport L {x : Fin (n + 1) →₀ ℕ | x.degree = d})
 
 theorem natCard_degree_zero : Nat.card {x : Fin (n + 1) →₀ ℕ // x.degree = 0} = 1 := by
-  haveI : Unique {x : Fin (n + 1) →₀ ℕ // x.degree = 0} :=
+  have : Unique {x : Fin (n + 1) →₀ ℕ // x.degree = 0} :=
     { default := ⟨0, by simp⟩
       uniq := fun x => Subtype.ext ((Finsupp.degree_eq_zero_iff _).mp x.2) }
   exact Nat.card_unique
@@ -928,7 +922,7 @@ theorem finrank_homogeneousSubmodule_le (d : ℕ) :
     have h2 := congrArg Multiset.toFinsupp h1
     rw [Finsupp.toMultiset_toFinsupp, Finsupp.toMultiset_toFinsupp] at h2
     exact Subtype.ext h2
-  haveI : Finite {s : Fin (n + 1) →₀ ℕ // s.degree = d} := Finite.of_injective e he
+  have : Finite {s : Fin (n + 1) →₀ ℕ // s.degree = d} := Finite.of_injective e he
   have := Nat.card_le_card_of_injective e he
   rw [Nat.card_eq_fintype_card (α := Sym (Fin (n + 1)) d), Sym.card_sym_eq_choose, Fintype.card_fin,
     show n + 1 + d - 1 = n + d by omega] at this
@@ -998,7 +992,7 @@ theorem mem_formsIdeal_of_mem {e : ℕ} (he : m ≤ e) : ∀ (i : ℕ) (x : MvPo
       choose q hq₁ hq₂ using hq
       have hx1 : x = homogeneousComponent (e + i + 1) x := by
         rw [homogeneousComponent_of_mem (show x ∈ homogeneousSubmodule (Fin (n + 1)) L (e + i + 1) from hx),
-          if_pos rfl]
+          ite_eq_left rfl]
       have hx2 : x = ∑ k, X k * ∑ t, q t k * (g t : MvPolynomial (Fin (n + 1)) L) := by
         rw [hx1, ← hfg, hsplit, map_sum]
         have : ∀ t : Fin N, homogeneousComponent (m + d) (HSMul.hSMul (f t) (g t : MvPolynomial (Fin (n + 1)) L)) =

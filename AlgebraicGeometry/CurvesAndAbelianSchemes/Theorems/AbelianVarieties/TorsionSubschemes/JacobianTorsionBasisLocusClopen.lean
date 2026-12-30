@@ -1,11 +1,7 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.FramedPolarisedAbelianScheme
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackLocalSection
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CerednikDrinfeld.FakeEllipticModuli
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawKernel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Morphisms.UnramifiedEqualizerClopen
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.Torsion.DrinfeldKernelFiniteEtaleOpenImmersion
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_isClopen_setOf_forall_finComb_injective_of_isUnit
 attribute [-simp] GoodReductionJacobian.RelativeGroupLaw.baseChangePointToBase_ofBase GoodReductionJacobian.RelativeGroupLaw.baseChangePointToBase_coe GoodReductionJacobian.RelativeGroupLaw.baseChangePointOfBase_coe GoodReductionJacobian.RelativeGroupLaw.baseChange_inv GoodReductionJacobian.RelativeGroupLaw.baseChangePointOfBase_toBase GoodReductionJacobian.RelativeGroupLaw.baseChange_mul GoodReductionJacobian.RelativeGroupLaw.baseChange_one NeronModelInfra.NeronModelPropertyBundle.endExtensionEquiv_symm_restrict NeronModelInfra.schemeHomOverComp_id_left NeronModelInfra.schemeHomOverComp_id_right NeronModelInfra.schemeHomOverId_coe NeronModelInfra.NeronModelPropertyBundle.endExtensionEquiv_apply NeronModelInfra.NeronModelPropertyBundle.restrict_endExtensionEquiv_symm NeronModelInfra.schemeHomOverComp_coe NeronSpecialFibreInfra.specialFibreRestrict_coe_comp_fst NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_snd NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_fst NeronSpecialFibreInfra.neronEndRestrictEquiv_apply NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_fst_assoc NeronSpecialFibreInfra.specialFibreRestrict_coe_comp_snd NeronSpecialFibreInfra.neronEndExtension_genericFibreRestrict NeronSpecialFibreInfra.specClosedFibreInclusion_eq NeronSpecialFibreInfra.specialFibreRestrict_coe_comp_fst_assoc NeronSpecialFibreInfra.specialFibreRestrict_coe_comp_snd_assoc NeronSpecialFibreInfra.genericFibreRestrict_neronEndExtension NeronSpecialFibreInfra.homOverId_coe NeronSpecialFibreInfra.homOverComp_coe NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_snd_assoc GoodReductionJacobian.RelativeGroupLaw.fibre_inv GoodReductionJacobian.RelativeGroupLaw.fibrePointToBase_coe GoodReductionJacobian.RelativeGroupLaw.fibrePointOfBase_toBase GoodReductionJacobian.RelativeGroupLaw.fibre_mul GoodReductionJacobian.RelativeGroupLaw.fibrePointToBase_ofBase GoodReductionJacobian.RelativeGroupLaw.fibre_one GoodReductionJacobian.RelativeGroupLaw.fibrePointOfBase_coe
@@ -39,7 +35,7 @@ def compHom {T T' : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S)) (t' : T' ⟶
 theorem finComb_natural {T T' : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S)) (t' : T' ⟶ Spec (CommRingCat.of S))
     (ψ : T' ⟶ T) (hψ : ψ ≫ t = t') {m : ℕ} (x : Fin m → SchemeHomOver t f) (c : Fin m → ℕ) :
     schemeHomOverComp ψ hψ (L.finComb t x c) = L.finComb t' (fun i => schemeHomOverComp ψ hψ (x i)) c := by
-  letI := L.pointGroup t; letI := L.pointGroup t'
+  let := L.pointGroup t; let := L.pointGroup t'
   show compHom L t t' ψ hψ (List.ofFn fun i => x i ^ c i).prod =
     (List.ofFn fun i => schemeHomOverComp ψ hψ (x i) ^ c i).prod
   rw [map_list_prod, List.map_ofFn]
@@ -51,7 +47,7 @@ theorem finComb_natural {T T' : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S)) 
 
 theorem nsmul_eq_pow {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S)) (n : ℕ) (x : SchemeHomOver t f) :
     L.nsmul t n x = (letI := L.pointGroup t; x ^ n) := by
-  letI := L.pointGroup t
+  let := L.pointGroup t
   induction n with
   | zero => rfl
   | succ n ih => rw [RelativeGroupLaw.nsmul_succ, ih, pow_succ]; rfl
@@ -59,7 +55,7 @@ theorem nsmul_eq_pow {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S)) (n : �
 theorem nsmul_finComb_eq_one (hc : L.IsCommutative) {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S)) (n : ℕ)
     {m : ℕ} (x : Fin m → SchemeHomOver t f) (hx : ∀ i, L.nsmul t n (x i) = L.one t) (c : Fin m → ℕ) :
     L.nsmul t n (L.finComb t x c) = L.one t := by
-  letI : CommGroup (SchemeHomOver t f) := { L.pointGroup t with mul_comm := fun a b => hc t a b }
+  let : CommGroup (SchemeHomOver t f) := { L.pointGroup t with mul_comm := fun a b => hc t a b }
   rw [nsmul_eq_pow]
   show (List.ofFn fun i => x i ^ c i).prod ^ n = 1
   have hmem : (List.ofFn fun i => x i ^ c i).prod ∈ MonoidHom.mker (powMonoidHom n : SchemeHomOver t f →* _) := by
@@ -115,9 +111,9 @@ theorem nsmulPt_one {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S)) :
 
 theorem isFinite_etale_schemeKerStr (hc : L.IsCommutative) (hA : AbelianSchemePropertyBundle S f)
     (n : ℕ) (hn : IsUnit ((n : ℕ) : S)) : IsFinite (L.schemeKerStr n) ∧ Etale (L.schemeKerStr n) := by
-  haveI : IsProper f := hA.proper
-  haveI hEci : IsClosedImmersion (L.one (𝟙 (Spec (CommRingCat.of S)))).1 := by
-    haveI : IsIso ((L.one (𝟙 (Spec (CommRingCat.of S)))).1 ≫ f) := by
+  have : IsProper f := hA.proper
+  have hEci : IsClosedImmersion (L.one (𝟙 (Spec (CommRingCat.of S)))).1 := by
+    have : IsIso ((L.one (𝟙 (Spec (CommRingCat.of S)))).1 ≫ f) := by
       rw [(L.one (𝟙 (Spec (CommRingCat.of S)))).2]; infer_instance
     have hfac : (L.one (𝟙 (Spec (CommRingCat.of S)))).1 =
         pullback.lift (𝟙 _) (L.one (𝟙 (Spec (CommRingCat.of S)))).1
@@ -154,7 +150,7 @@ theorem range_specMap_eq_singleton {k : Type} [Field k] (sk : S →+* k) (s : Sp
     intro x
     apply PrimeSpectrum.ext
     have hx : x.asIdeal = ⊥ := by
-      haveI : Subsingleton (PrimeSpectrum k) := inferInstance
+      have : Subsingleton (PrimeSpectrum k) := inferInstance
       have : x = (⊥ : PrimeSpectrum k) := Subsingleton.elim _ _
       rw [this]; rfl
     show Ideal.comap sk x.asIdeal = s.asIdeal
@@ -191,9 +187,9 @@ theorem main (hc : L.IsCommutative) (hA : AbelianSchemePropertyBundle S f)
   classical
 
   obtain ⟨hfin, het⟩ := isFinite_etale_schemeKerStr L hc hA n hn
-  haveI := hfin
-  haveI := het
-  haveI : IsSeparated (L.schemeKerStr n) := IsSeparated.of_isAffineHom _
+  have := hfin
+  have := het
+  have : IsSeparated (L.schemeKerStr n) := IsSeparated.of_isAffineHom _
 
   let σ : (Fin (2 * g) → Fin n) → SchemeHomOver (𝟙 (Spec (CommRingCat.of S))) f :=
     fun c => L.finComb (𝟙 _) P (fun i => (c i : ℕ))
@@ -237,7 +233,7 @@ theorem main (hc : L.IsCommutative) (hA : AbelianSchemePropertyBundle S f)
             (fun i => schemeHomOverComp (Spec.map (CommRingCat.ofHom sk)) (Category.comp_id _) (P i)) (fun i => (c' i : ℕ)) →
         c = c'} = ⋂ c, ⋂ c', {s | c ≠ c' → s ∉ U c c'} := by
     ext s
-    simp only [Set.mem_setOf_eq, Set.mem_iInter]
+    simp only [Set.mem_ofPred_eq, Set.mem_iInter]
     constructor
     · intro h c c' hcc' hsU
       obtain ⟨k, _, _, sk, hk⟩ := exists_geomPoint s
@@ -252,7 +248,7 @@ theorem main (hc : L.IsCommutative) (hA : AbelianSchemePropertyBundle S f)
       Set.eq_univ_of_forall fun s h => (h hcc').elim
     rw [this]; exact isClopen_univ
   · have : {s : ↥(Spec (CommRingCat.of S)) | c ≠ c' → s ∉ U c c'} = (U c c')ᶜ := by
-      ext s; simp only [Set.mem_setOf_eq, Set.mem_compl_iff]; exact ⟨fun h => h hcc', fun h _ => h⟩
+      ext s; simp only [Set.mem_ofPred_eq, Set.mem_compl_iff]; exact ⟨fun h => h hcc', fun h _ => h⟩
     rw [this]; exact (hU c c').compl
 
 end GoodReductionJacobian.LevelL2
@@ -342,7 +338,7 @@ def compHom {T T' : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S)) (t' : T' ⟶
 theorem finComb_natural {T T' : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S)) (t' : T' ⟶ Spec (CommRingCat.of S))
     (ψ : T' ⟶ T) (hψ : ψ ≫ t = t') {m : ℕ} (x : Fin m → SchemeHomOver t f) (c : Fin m → ℕ) :
     schemeHomOverComp ψ hψ (L.finComb t x c) = L.finComb t' (fun i => schemeHomOverComp ψ hψ (x i)) c := by
-  letI := L.pointGroup t; letI := L.pointGroup t'
+  let := L.pointGroup t; let := L.pointGroup t'
   show compHom L t t' ψ hψ (List.ofFn fun i => x i ^ c i).prod =
     (List.ofFn fun i => schemeHomOverComp ψ hψ (x i) ^ c i).prod
   rw [map_list_prod, List.map_ofFn]
@@ -354,7 +350,7 @@ theorem finComb_natural {T T' : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S)) 
 
 theorem nsmul_eq_pow {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S)) (n : ℕ) (x : SchemeHomOver t f) :
     L.nsmul t n x = (letI := L.pointGroup t; x ^ n) := by
-  letI := L.pointGroup t
+  let := L.pointGroup t
   induction n with
   | zero => rfl
   | succ n ih => rw [RelativeGroupLaw.nsmul_succ, ih, pow_succ]; rfl
@@ -362,7 +358,7 @@ theorem nsmul_eq_pow {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S)) (n : �
 theorem nsmul_finComb_eq_one (hc : L.IsCommutative) {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S)) (n : ℕ)
     {m : ℕ} (x : Fin m → SchemeHomOver t f) (hx : ∀ i, L.nsmul t n (x i) = L.one t) (c : Fin m → ℕ) :
     L.nsmul t n (L.finComb t x c) = L.one t := by
-  letI : CommGroup (SchemeHomOver t f) := { L.pointGroup t with mul_comm := fun a b => hc t a b }
+  let : CommGroup (SchemeHomOver t f) := { L.pointGroup t with mul_comm := fun a b => hc t a b }
   rw [nsmul_eq_pow]
   show (List.ofFn fun i => x i ^ c i).prod ^ n = 1
   have hmem : (List.ofFn fun i => x i ^ c i).prod ∈ MonoidHom.mker (powMonoidHom n : SchemeHomOver t f →* _) := by
@@ -418,9 +414,9 @@ theorem nsmulPt_one {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S)) :
 
 theorem isFinite_etale_schemeKerStr (hc : L.IsCommutative) (hA : AbelianSchemePropertyBundle S f)
     (n : ℕ) (hn : IsUnit ((n : ℕ) : S)) : IsFinite (L.schemeKerStr n) ∧ Etale (L.schemeKerStr n) := by
-  haveI : IsProper f := hA.proper
-  haveI hEci : IsClosedImmersion (L.one (𝟙 (Spec (CommRingCat.of S)))).1 := by
-    haveI : IsIso ((L.one (𝟙 (Spec (CommRingCat.of S)))).1 ≫ f) := by
+  have : IsProper f := hA.proper
+  have hEci : IsClosedImmersion (L.one (𝟙 (Spec (CommRingCat.of S)))).1 := by
+    have : IsIso ((L.one (𝟙 (Spec (CommRingCat.of S)))).1 ≫ f) := by
       rw [(L.one (𝟙 (Spec (CommRingCat.of S)))).2]; infer_instance
     have hfac : (L.one (𝟙 (Spec (CommRingCat.of S)))).1 =
         pullback.lift (𝟙 _) (L.one (𝟙 (Spec (CommRingCat.of S)))).1
@@ -457,7 +453,7 @@ theorem range_specMap_eq_singleton {k : Type} [Field k] (sk : S →+* k) (s : Sp
     intro x
     apply PrimeSpectrum.ext
     have hx : x.asIdeal = ⊥ := by
-      haveI : Subsingleton (PrimeSpectrum k) := inferInstance
+      have : Subsingleton (PrimeSpectrum k) := inferInstance
       have : x = (⊥ : PrimeSpectrum k) := Subsingleton.elim _ _
       rw [this]; rfl
     show Ideal.comap sk x.asIdeal = s.asIdeal
@@ -535,12 +531,12 @@ theorem main (hc : L.IsCommutative) (hA : AbelianSchemePropertyBundle S f)
   classical
 
   obtain ⟨hfin, het⟩ := isFinite_etale_schemeKerStr L hc hA n hn
-  haveI := hfin
-  haveI := het
-  haveI : IsSeparated (L.schemeKerStr n) := IsSeparated.of_isAffineHom _
+  have := hfin
+  have := het
+  have : IsSeparated (L.schemeKerStr n) := IsSeparated.of_isAffineHom _
   obtain ⟨hflat, -, hlfp⟩ := Etale.iff_flat_and_formallyUnramified.mp het
-  haveI := hflat
-  haveI := hlfp
+  have := hflat
+  have := hlfp
 
   let σ : (Fin (2 * g) → Fin n) → SchemeHomOver (𝟙 (Spec (CommRingCat.of S))) f :=
     fun c => L.finComb (𝟙 _) P (fun i => (c i : ℕ))
@@ -553,9 +549,9 @@ theorem main (hc : L.IsCommutative) (hA : AbelianSchemePropertyBundle S f)
     fun c => torsLift_fst L n (σ c) (hσ c)
 
   let p' := pullback.fst (L.schemeKerStr n) (L.schemeKerStr n)
-  haveI : FormallyUnramified p' := MorphismProperty.pullback_fst _ _ inferInstance
-  haveI : LocallyOfFiniteType p' := MorphismProperty.pullback_fst _ _ inferInstance
-  haveI : IsSeparated p' := MorphismProperty.pullback_fst _ _ inferInstance
+  have : FormallyUnramified p' := MorphismProperty.pullback_fst _ _ inferInstance
+  have : LocallyOfFiniteType p' := MorphismProperty.pullback_fst _ _ inferInstance
+  have : IsSeparated p' := MorphismProperty.pullback_fst _ _ inferInstance
   let δ : L.schemeKer n ⟶ pullback (L.schemeKerStr n) (L.schemeKerStr n) :=
     pullback.lift (𝟙 _) (𝟙 _) rfl
   have hδ : δ ≫ p' = 𝟙 _ := pullback.lift_fst _ _ _
@@ -599,7 +595,7 @@ theorem main (hc : L.IsCommutative) (hA : AbelianSchemePropertyBundle S f)
             (fun i => schemeHomOverComp (Spec.map (CommRingCat.ofHom sk)) (Category.comp_id _) (P i)) (fun i => (c i : ℕ)) = Q}
       = ((L.schemeKerStr n).base '' Zᶜ)ᶜ := by
     ext s
-    simp only [Set.mem_setOf_eq, Set.mem_compl_iff, Set.mem_image, not_exists, not_and]
+    simp only [Set.mem_ofPred_eq, Set.mem_compl_iff, Set.mem_image, not_exists, not_and]
     constructor
     ·
       intro h z hzZ hzs
@@ -753,7 +749,7 @@ theorem solution
   have h3 := GoodReductionJacobian.RelativeGroupLaw.isClopen_setOf_forall_torsion_exists_finComb_eq_of_isUnit L hc hA g n hn P hP
   convert h2.inter h3 using 1
   ext s
-  simp only [Set.mem_setOf_eq, Set.mem_inter_iff]
+  simp only [Set.mem_ofPred_eq, Set.mem_inter_iff]
   constructor
   · intro h
     exact ⟨fun k _ _ sk hk => (h k sk hk).1, fun k _ _ sk hk => (h k sk hk).2⟩

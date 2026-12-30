@@ -1,7 +1,5 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.TateCurve.QShift
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCurve.XCoordinateInverse
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCurve.XCoordinatePeriodic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCurve.XCoordinatePeriodicPowers
 
 set_option autoImplicit false
@@ -451,11 +449,11 @@ lemma summable_specTail_term (hB : 0 ≤ B) (hc : ∀ N k, ‖c N k‖ ≤ B) (h
       (norm_inv_lt_one_of_one_lt_norm hw)).mul_left B
   refine Summable.of_nonneg_of_le (fun k => norm_nonneg _) (fun k => ?_) hgeom
   by_cases hk : 1 ≤ k
-  · rw [if_pos hk, norm_mul, norm_pow]
+  · rw [ite_eq_left hk, norm_mul, norm_pow]
     have h1 : ‖c (M + k) k‖ ≤ B := hc _ _
     have h2 : (0 : ℝ) ≤ ‖w⁻¹‖ ^ k := pow_nonneg (norm_nonneg _) k
     nlinarith
-  · rw [if_neg hk]
+  · rw [ite_eq_right hk]
     simp only [norm_zero]
     have h2 : (0 : ℝ) ≤ ‖w⁻¹‖ ^ k := pow_nonneg (norm_nonneg _) k
     nlinarith
@@ -464,12 +462,12 @@ lemma norm_specTail_le (hB : 0 ≤ B) (hc : ∀ N k, ‖c N k‖ ≤ B) (hw : 1 
     ‖specTail c w M‖ ≤ B := by
   refine norm_tsum_le_of_forall_le_of_nonneg hB fun k => ?_
   by_cases hk : 1 ≤ k
-  · rw [if_pos hk, norm_mul, norm_pow]
+  · rw [ite_eq_left hk, norm_mul, norm_pow]
     have h1 : ‖c (M + k) k‖ ≤ B := hc _ _
     have h2 : ‖w⁻¹‖ ^ k ≤ 1 :=
       pow_le_one₀ (norm_nonneg _) (norm_inv_le_one_of_one_lt_norm hw)
     nlinarith [norm_nonneg (c (M + k) k), pow_nonneg (norm_nonneg w⁻¹) k]
-  · rw [if_neg hk, norm_zero]
+  · rw [ite_eq_right hk, norm_zero]
     exact hB
 
 lemma spec_eq_zero_of_diamond (hB : 0 ≤ B) (hc : ∀ N k, ‖c N k‖ ≤ B) {M k₀ : ℕ}
@@ -547,7 +545,7 @@ lemma spec_eq_zero_of_diamond (hB : 0 ≤ B) (hc : ∀ N k, ‖c N k‖ ≤ B) {
         ring
       rcases lt_trichotomy k k₀ with hlt | heq | hgt
       ·
-        rw [if_neg (Nat.ne_of_lt hlt)]
+        rw [ite_eq_right (Nat.ne_of_lt hlt)]
         have hw1 : ‖x ^ k * (x ^ k₀)⁻¹‖ < 1 := by
           rw [norm_mul, norm_inv, norm_pow, norm_pow, ← div_eq_mul_inv]
           rw [div_lt_one (pow_pos (lt_trans one_pos hx) k₀)]
@@ -569,7 +567,7 @@ lemma spec_eq_zero_of_diamond (hB : 0 ≤ B) (hc : ∀ N k, ‖c N k‖ ≤ B) {
         refine Tendsto.congr (fun t => (hpt t).symm) hlim
       ·
         subst heq
-        rw [if_pos rfl]
+        rw [ite_eq_left rfl]
         have hw1 : x ^ k * (x ^ k)⁻¹ = 1 := mul_inv_cancel₀ (pow_ne_zero _ hx0)
         have hz : ‖(x ^ (k + k))⁻¹‖ < 1 := by
           rw [norm_inv, inv_lt_one_iff₀]
@@ -588,7 +586,7 @@ lemma spec_eq_zero_of_diamond (hB : 0 ≤ B) (hc : ∀ N k, ‖c N k‖ ≤ B) {
         rw [add_zero, mul_one] at hlim
         refine Tendsto.congr (fun t => (hpt t).symm) hlim
       ·
-        rw [if_neg (by omega)]
+        rw [ite_eq_right (by omega)]
         have hzero : c M k = 0 := norms_le_uniformBound k hgt hkM
         have hconst : ∀ t, c M k * ((v t) ^ k + (v t)⁻¹ ^ k) * (v t)⁻¹ ^ k₀ = 0 := by
           intro t
@@ -602,7 +600,7 @@ lemma spec_eq_zero_of_diamond (hB : 0 ≤ B) (hc : ∀ N k, ‖c N k‖ ≤ B) {
       tendsto_finsetSum _ hterm
     have hcollapse : (∑ k ∈ Finset.Icc 1 M, if k = k₀ then c M k₀ else 0) = c M k₀ := by
       rw [Finset.sum_ite_eq' (Finset.Icc 1 M) k₀ (fun _ => c M k₀)]
-      rw [if_pos (Finset.mem_Icc.mpr ⟨hk₀1, hk₀M⟩)]
+      rw [ite_eq_left (Finset.mem_Icc.mpr ⟨hk₀1, hk₀M⟩)]
     rw [hcollapse] at hsum
     exact Tendsto.congr (fun t => (hfeq t).symm) hsum
 

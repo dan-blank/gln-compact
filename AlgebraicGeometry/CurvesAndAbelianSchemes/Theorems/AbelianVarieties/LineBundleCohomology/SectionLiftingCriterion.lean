@@ -1,29 +1,12 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionZeroSchemeBasic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionsTensorBasic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ZeroScheme.VanishingIffSupportMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ZeroScheme.FrameOffSupportMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.IsoOfFramesMonoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.EndomorphismExtension
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.EndomorphismDegree
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.MonoidalLocalization
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.TensorPower
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.EulerCharacteristic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.OfModules
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawTranslation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationRosati
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationPicZero
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.CoverComap
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoAffineOpenCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackMonoidalBasic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.GlobalFunctions.JacobianGlobalFunctionsOfPullback
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ClosedImmersions.FactorThroughStalkQuotient
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.TensorMonoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.DualMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.MumfordBundle.StabilizerIffSliceTrivial
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_isIso_of_isIso_pullbackSection_of_surjective
@@ -51,23 +34,23 @@ theorem ne_zero_of_isIso {k : Type} [Field k] {N : (Spec (CommRingCat.of k)).Mod
 theorem isIso_pullbackSection_comp {X Y Z : Scheme.{0}} (a : Z ⟶ Y) (g : Y ⟶ X) {P : X.Modules}
     (s : 𝟙_ X.Modules ⟶ P) (hs : IsIso (Scheme.Modules.pullbackSection g s)) :
     IsIso (Scheme.Modules.pullbackSection (a ≫ g) s) := by
-  haveI i0 : IsIso (Scheme.Modules.pullbackSection g s) := hs
+  have i0 : IsIso (Scheme.Modules.pullbackSection g s) := hs
   have h1 : (Scheme.Modules.pullback g).map s =
       (Scheme.Modules.pullbackUnitIso g).hom ≫ Scheme.Modules.pullbackSection g s := by
     simp [Scheme.Modules.pullbackSection_def]
-  haveI i1 : IsIso ((Scheme.Modules.pullback g).map s) := by
+  have i1 : IsIso ((Scheme.Modules.pullback g).map s) := by
     rw [h1]; exact @IsIso.comp_isIso _ _ _ _ _ _ _ inferInstance i0
-  haveI i2 : IsIso ((Scheme.Modules.pullback a).map ((Scheme.Modules.pullback g).map s)) := Functor.map_isIso _ _
-  haveI i2' : IsIso ((Scheme.Modules.pullbackComp a g).hom.app P) := Iso.isIso_hom ((Scheme.Modules.pullbackComp a g).app P)
-  haveI i3 : IsIso ((Scheme.Modules.pullback a).map ((Scheme.Modules.pullback g).map s) ≫
+  have i2 : IsIso ((Scheme.Modules.pullback a).map ((Scheme.Modules.pullback g).map s)) := Functor.map_isIso _ _
+  have i2' : IsIso ((Scheme.Modules.pullbackComp a g).hom.app P) := Iso.isIso_hom ((Scheme.Modules.pullbackComp a g).app P)
+  have i3 : IsIso ((Scheme.Modules.pullback a).map ((Scheme.Modules.pullback g).map s) ≫
       (Scheme.Modules.pullbackComp a g).hom.app P) := @IsIso.comp_isIso _ _ _ _ _ _ _ i2 i2'
   have h2 : (Scheme.Modules.pullbackComp a g).hom.app _ ≫ (Scheme.Modules.pullback (a ≫ g)).map s =
       (Scheme.Modules.pullback a).map ((Scheme.Modules.pullback g).map s) ≫ (Scheme.Modules.pullbackComp a g).hom.app P :=
     ((Scheme.Modules.pullbackComp a g).hom.naturality s).symm
   rw [← h2] at i3
-  haveI i2'' : IsIso ((Scheme.Modules.pullbackComp a g).hom.app (𝟙_ X.Modules)) :=
+  have i2'' : IsIso ((Scheme.Modules.pullbackComp a g).hom.app (𝟙_ X.Modules)) :=
     Iso.isIso_hom ((Scheme.Modules.pullbackComp a g).app _)
-  haveI i4 : IsIso ((Scheme.Modules.pullback (a ≫ g)).map s) :=
+  have i4 : IsIso ((Scheme.Modules.pullback (a ≫ g)).map s) :=
     @IsIso.of_isIso_comp_left _ _ _ _ _ ((Scheme.Modules.pullbackComp a g).hom.app _) _ i2'' i3
   rw [Scheme.Modules.pullbackSection_def]
   exact @IsIso.comp_isIso _ _ _ _ _ _ _ inferInstance i4
@@ -247,7 +230,7 @@ theorem nonempty_iso_unit_of_isLocalRing (R : Type) [CommRing R] [IsLocalRing R]
   obtain ⟨U, hU, ⟨eU⟩⟩ := hL.exists_trivialization (IsLocalRing.closedPoint R)
   have hU' : U = ⊤ := (IsLocalRing.closed_point_mem_iff (R := R)).mp hU
   subst hU'
-  haveI : IsIso (⊤ : (Spec (CommRingCat.of R)).Opens).ι := (Scheme.topIso _).isIso_hom
+  have : IsIso (⊤ : (Spec (CommRingCat.of R)).Opens).ι := (Scheme.topIso _).isIso_hom
   exact ⟨isoOfIsoPullback (⊤ : (Spec (CommRingCat.of R)).Opens).ι
     (eU ≪≫ (Scheme.Modules.pullbackUnitIso (⊤ : (Spec (CommRingCat.of R)).Opens).ι).symm)⟩
 
@@ -260,7 +243,7 @@ theorem locIsoOnBase_iff_of_isLocalRing {B : Type} [CommRing B] [IsLocalRing B] 
     have hU' : U = ⊤ := (IsLocalRing.closed_point_mem_iff (R := B)).mp hU
     subst hU'
     rw [Scheme.Hom.preimage_top] at e
-    haveI : IsIso (⊤ : X.Opens).ι := (Scheme.topIso _).isIso_hom
+    have : IsIso (⊤ : X.Opens).ι := (Scheme.topIso _).isIso_hom
     exact ⟨isoOfIsoPullback (⊤ : X.Opens).ι e⟩
   · rintro ⟨e⟩ s
     exact ⟨⊤, trivial, ⟨(Scheme.Modules.pullback _).mapIso e⟩⟩
@@ -268,7 +251,7 @@ theorem locIsoOnBase_iff_of_isLocalRing {B : Type} [CommRing B] [IsLocalRing B] 
 theorem isLocalRing_quotient {R : Type} [CommRing R] [IsLocalRing R] (J : Ideal R)
     (hJ : J ≤ IsLocalRing.maximalIdeal R) : IsLocalRing (R ⧸ J) := by
   have hJt : J ≠ ⊤ := fun h => IsLocalRing.maximalIdeal.isMaximal R |>.ne_top (top_le_iff.mp (h ▸ hJ))
-  haveI : Nontrivial (R ⧸ J) := Ideal.Quotient.nontrivial_iff.mpr hJt
+  have : Nontrivial (R ⧸ J) := Ideal.Quotient.nontrivial_iff.mpr hJt
   exact IsLocalRing.of_surjective' (Ideal.Quotient.mk J) Ideal.Quotient.mk_surjective
 
 theorem subsingleton_primeSpectrum_quotient {R : Type} [CommRing R] [IsLocalRing R] (J : Ideal R)
@@ -328,7 +311,7 @@ theorem trivLink (K : Type) [Field K] [IsAlgClosed K] {A : Scheme.{0}} (f : A �
       Nonempty ((Scheme.Modules.pullback (pullback.fst (pullback.snd f (bR ≫ f)) (Scheme.TwoAffineOpenCover.specMap R (R ⧸ J)))).obj
         ((Scheme.Modules.pullback (sliceAt f (⟨bR, rfl⟩ : SchemeHomOver (bR ≫ f) f))).obj
           (mumfordBundle f L M ⊗ (Scheme.Modules.pullback (pullback.snd f f)).obj N)) ≅ 𝟙_ _) := by
-  haveI := hloc
+  have := hloc
 
   let tR : Spec (CommRingCat.of R) ⟶ Spec (CommRingCat.of K) := bR ≫ f
   let xR : SchemeHomOver tR f := ⟨bR, rfl⟩
@@ -428,9 +411,9 @@ theorem surjective_transition {R : Type} [CommRing R] {X : Scheme.{0}} (π : X �
   have hsq : IsPullback g (pullback.snd π (Scheme.TwoAffineOpenCover.specMap R (R ⧸ I)))
       (pullback.snd π (Scheme.TwoAffineOpenCover.specMap R (R ⧸ J))) (Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor hJI))) :=
     IsPullback.of_right s hg2 (IsPullback.of_hasPullback _ _)
-  haveI := hsub
-  haveI := hne
-  haveI : Surjective (Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor hJI))) := inferInstance
+  have := hsub
+  have := hne
+  have : Surjective (Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor hJI))) := inferInstance
   have : Surjective g := MorphismProperty.of_isPullback (P := @Surjective) hsq.flip inferInstance
   exact g.surjective
 
@@ -538,7 +521,7 @@ theorem solution
     (∀ sk : 𝟙_ Xk.Modules ⟶ Fk, ∃ s : 𝟙_ XB.Modules ⟶ FB, Scheme.Modules.pullbackSection g s ≫ e.hom = sk) ↔
       ∃ t : Spec (CommRingCat.of B) ⟶ KM, t ≫ κ = Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J')) ≫ A.fromSpecStalk y := by
   obtain ⟨y', rfl⟩ := hy
-  haveI : IsClosedImmersion κ := hκ
+  have : IsClosedImmersion κ := hκ
 
   have iB : IsLocalRing ((A.presheaf.stalk (κ.base y')) ⧸ J') := SeesawGeo.isLocalRing_quotient J' hJ'
   have ik : IsLocalRing ((A.presheaf.stalk (κ.base y')) ⧸ IsLocalRing.maximalIdeal (A.presheaf.stalk (κ.base y'))) :=

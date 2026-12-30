@@ -1,6 +1,3 @@
-import Mathlib
-import ForMathlib.Compatibility.Declarations
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.DimensionTheory.KrullHeightDimensionFormula
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Dimension.KrullDimensionTranscendenceDegree
 section
@@ -18,9 +15,9 @@ p2m_open "IsIntegralClosure"
 theorem finite_of_comp_finite_of_injective {R B T : Type*} [CommRing R] [CommRing B]
     [CommRing T] [IsNoetherianRing R] (φ : R →+* B) (g : B →+* T)
     (hg : Function.Injective g) (h : (g.comp φ).Finite) : φ.Finite := by
-  letI : Algebra R B := φ.toAlgebra
-  letI : Algebra R T := (g.comp φ).toAlgebra
-  haveI : Module.Finite R T := h
+  let : Algebra R B := φ.toAlgebra
+  let : Algebra R T := (g.comp φ).toAlgebra
+  have : Module.Finite R T := h
   let g' : B →ₗ[R] T :=
     { toFun := g
       map_add' := map_add g
@@ -39,8 +36,8 @@ theorem finite_integralClosure_of_factor
     (hι : ∀ x, ι x ∈ L') (hcomm : (algebraMap R' Ω).comp σ = ι.comp (algebraMap R L)) :
     Module.Finite A (integralClosure A L) := by
   classical
-  letI : Algebra R' (integralClosure R' L') := (integralClosure R' L').algebra
-  haveI : IsScalarTower R' (integralClosure R' L') L' :=
+  let : Algebra R' (integralClosure R' L') := (integralClosure R' L').algebra
+  have : IsScalarTower R' (integralClosure R' L') L' :=
     IsScalarTower.subalgebra' R' L' L' (integralClosure R' L')
   have hC' : Module.Finite R' (integralClosure R' L') :=
     IsIntegralClosure.finite R' F' L' (integralClosure R' L')
@@ -102,7 +99,7 @@ theorem exists_twist {k Ω : Type*} [Field k] [Field Ω] [Algebra k Ω] (p n : �
         (iterateFrobeniusEquiv Ω p n).symm (η f) ∈ θ.range := by
   classical
   set R := MvPolynomial (Fin d) k with hRdef
-  haveI : ExpChar R p := inferInstance
+  have : ExpChar R p := inferInstance
   have hηC' : ∀ a : k, η (MvPolynomial.C a) = algebraMap k Ω a := fun a =>
     congrArg (fun f : k →+* Ω => f a) hηC
   let Φ : Ω ≃+* Ω := iterateFrobeniusEquiv Ω p n
@@ -111,13 +108,13 @@ theorem exists_twist {k Ω : Type*} [Field k] [Field Ω] [Algebra k Ω] (p n : �
     rw [← hΦ, RingEquiv.apply_symm_apply]
 
   set T : Set Ω := (fun a : k => Φ.symm (algebraMap k Ω a)) '' (CO : Set k) with hTdef
-  haveI : Finite T := (CO.finite_toSet.image _).to_subtype
+  have : Finite T := (CO.finite_toSet.image _).to_subtype
   set k' : IntermediateField k Ω := IntermediateField.adjoin k T with hk'def
   have hTint : ∀ x ∈ T, IsIntegral k x := by
     rintro _ ⟨a, -, rfl⟩
     exact IsIntegral.of_pow (pow_pos (expChar_pos Ω p) n)
       (by rw [hΦsymm]; exact isIntegral_algebraMap)
-  haveI hk'fd : FiniteDimensional k k' := IntermediateField.finiteDimensional_adjoin hTint
+  have hk'fd : FiniteDimensional k k' := IntermediateField.finiteDimensional_adjoin hTint
 
   have hΦadj : ∀ x : Ω, x ∈ Algebra.adjoin k T → Φ x ∈ (algebraMap k Ω).range := by
     intro x hx
@@ -154,7 +151,7 @@ theorem exists_twist {k Ω : Type*} [Field k] [Field Ω] [Algebra k Ω] (p n : �
   have hρ : ∀ x : k', algebraMap k Ω (ρ x) = (x : Ω) ^ p ^ n := fun x => by
     change algebraMap k Ω (ρf x) = _
     rw [hρf, hΦ]
-  haveI : ExpChar k' p := expChar_of_injective_ringHom (algebraMap k k').injective p
+  have : ExpChar k' p := expChar_of_injective_ringHom (algebraMap k k').injective p
   have hρ' : ∀ x : k', algebraMap k k' (ρ x) = x ^ p ^ n := by
     intro x
     apply (algebraMap k' Ω).injective
@@ -162,7 +159,7 @@ theorem exists_twist {k Ω : Type*} [Field k] [Field Ω] [Algebra k Ω] (p n : �
     rfl
 
   set R' := MvPolynomial (Fin d) k' with hR'def
-  haveI : ExpChar R' p := inferInstance
+  have : ExpChar R' p := inferInstance
   let θ : R' →ₐ[k'] Ω := MvPolynomial.aeval fun i => Φ.symm (η (MvPolynomial.X i))
   have hθC : ∀ x : k', θ (MvPolynomial.C x) = (x : Ω) := fun x => by
     change θ (algebraMap k' R' x) = _
@@ -220,8 +217,8 @@ theorem exists_twist {k Ω : Type*} [Field k] [Field Ω] [Algebra k Ω] (p n : �
         refine RingHom.ext fun a => ?_
         change σ (MvPolynomial.C a) = MvPolynomial.C (algebraMap k k' a)
         exact hσC a
-      haveI : Algebra.FiniteType k k' := inferInstance
-      haveI : Algebra.FiniteType k R' :=
+      have : Algebra.FiniteType k k' := inferInstance
+      have : Algebra.FiniteType k R' :=
         Algebra.FiniteType.trans (S := k') inferInstance inferInstance
       have h1 : (algebraMap k R').FiniteType := RingHom.finiteType_algebraMap.mpr ‹_›
       rw [← hcomp] at h1
@@ -271,58 +268,58 @@ theorem finite_integralClosure (k A K L : Type*) [Field k] [CommRing A] [IsDomai
   classical
 
   obtain ⟨p, hp⟩ := ExpChar.exists k
-  haveI := hp
+  have := hp
   have hkA : Function.Injective (algebraMap k A) := (algebraMap k A).injective
-  haveI : ExpChar A p := expChar_of_injective_ringHom hkA p
+  have : ExpChar A p := expChar_of_injective_ringHom hkA p
   have hAL : Function.Injective (algebraMap A L) := by
     rw [IsScalarTower.algebraMap_eq A K L]
     exact (algebraMap K L).injective.comp (IsFractionRing.injective A K)
-  haveI : ExpChar L p := expChar_of_injective_ringHom hAL p
-  letI : Algebra k L := ((algebraMap A L).comp (algebraMap k A)).toAlgebra
-  haveI : IsScalarTower k A L := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  have : ExpChar L p := expChar_of_injective_ringHom hAL p
+  let : Algebra k L := ((algebraMap A L).comp (algebraMap k A)).toAlgebra
+  have : IsScalarTower k A L := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
 
   obtain ⟨d, g, hg, hgfin⟩ := exists_finite_inj_algHom_of_fg k A
-  letI : Algebra (MvPolynomial (Fin d) k) A := g.toRingHom.toAlgebra
-  haveI : Module.Finite (MvPolynomial (Fin d) k) A := hgfin
+  let : Algebra (MvPolynomial (Fin d) k) A := g.toRingHom.toAlgebra
+  have : Module.Finite (MvPolynomial (Fin d) k) A := hgfin
   set R := MvPolynomial (Fin d) k with hRdef
   have hRA : Function.Injective (algebraMap R A) := hg
-  haveI : IsScalarTower k R A := IsScalarTower.of_algebraMap_eq (fun c => (g.commutes c).symm)
-  letI : Algebra R K := ((algebraMap A K).comp (algebraMap R A)).toAlgebra
-  haveI : IsScalarTower R A K := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  letI : Algebra R L := ((algebraMap A L).comp (algebraMap R A)).toAlgebra
-  haveI : IsScalarTower R A L := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  haveI : IsScalarTower R K L := IsScalarTower.of_algebraMap_eq (fun r => by
+  have : IsScalarTower k R A := IsScalarTower.of_algebraMap_eq (fun c => (g.commutes c).symm)
+  let : Algebra R K := ((algebraMap A K).comp (algebraMap R A)).toAlgebra
+  have : IsScalarTower R A K := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  let : Algebra R L := ((algebraMap A L).comp (algebraMap R A)).toAlgebra
+  have : IsScalarTower R A L := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  have : IsScalarTower R K L := IsScalarTower.of_algebraMap_eq (fun r => by
     change algebraMap A L (algebraMap R A r) = algebraMap K L (algebraMap A K (algebraMap R A r))
     exact IsScalarTower.algebraMap_apply A K L _)
-  haveI : IsScalarTower k R L := IsScalarTower.of_algebraMap_eq (fun c => by
+  have : IsScalarTower k R L := IsScalarTower.of_algebraMap_eq (fun c => by
     change algebraMap A L (algebraMap k A c) = algebraMap A L (algebraMap R A (algebraMap k R c))
     rw [← IsScalarTower.algebraMap_apply k R A])
   have hRK : Function.Injective (algebraMap R K) := (IsFractionRing.injective A K).comp hRA
   have hRL : Function.Injective (algebraMap R L) := hAL.comp hRA
-  haveI : FaithfulSMul R A := (faithfulSMul_iff_algebraMap_injective R A).mpr hRA
-  haveI : FaithfulSMul R K := (faithfulSMul_iff_algebraMap_injective R K).mpr hRK
-  haveI : FaithfulSMul R L := (faithfulSMul_iff_algebraMap_injective R L).mpr hRL
-  haveI : ExpChar R p := inferInstance
-  haveI : IsNoetherianRing R := inferInstance
+  have : FaithfulSMul R A := (faithfulSMul_iff_algebraMap_injective R A).mpr hRA
+  have : FaithfulSMul R K := (faithfulSMul_iff_algebraMap_injective R K).mpr hRK
+  have : FaithfulSMul R L := (faithfulSMul_iff_algebraMap_injective R L).mpr hRL
+  have : ExpChar R p := inferInstance
+  have : IsNoetherianRing R := inferInstance
 
-  letI : Algebra (FractionRing R) K := FractionRing.liftAlgebra R K
-  haveI : IsScalarTower R (FractionRing R) K := FractionRing.isScalarTower_liftAlgebra R K
-  letI : Algebra (FractionRing R) L :=
+  let : Algebra (FractionRing R) K := FractionRing.liftAlgebra R K
+  have : IsScalarTower R (FractionRing R) K := FractionRing.isScalarTower_liftAlgebra R K
+  let : Algebra (FractionRing R) L :=
     ((algebraMap K L).comp (algebraMap (FractionRing R) K)).toAlgebra
-  haveI : IsScalarTower (FractionRing R) K L := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  haveI : IsScalarTower R (FractionRing R) L := IsScalarTower.of_algebraMap_eq (fun r => by
+  have : IsScalarTower (FractionRing R) K L := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  have : IsScalarTower R (FractionRing R) L := IsScalarTower.of_algebraMap_eq (fun r => by
     change algebraMap R L r = algebraMap K L (algebraMap (FractionRing R) K (algebraMap R _ r))
     rw [← IsScalarTower.algebraMap_apply R (FractionRing R) K,
       ← IsScalarTower.algebraMap_apply R K L])
   set F := FractionRing R with hFdef
-  haveI : ExpChar F p := expChar_of_injective_ringHom (IsFractionRing.injective R F) p
-  haveI : Algebra.IsAlgebraic R A := Algebra.IsIntegral.isAlgebraic
-  haveI : Module.Finite F K := Module.Finite.of_isLocalization R A (nonZeroDivisors R)
-  haveI : Module.Finite F L := Module.Finite.trans K L
+  have : ExpChar F p := expChar_of_injective_ringHom (IsFractionRing.injective R F) p
+  have : Algebra.IsAlgebraic R A := Algebra.IsIntegral.isAlgebraic
+  have : Module.Finite F K := Module.Finite.of_isLocalization R A (nonZeroDivisors R)
+  have : Module.Finite F L := Module.Finite.trans K L
 
   set Ls : IntermediateField F L := separableClosure F L with hLsdef
-  haveI : ExpChar Ls p := expChar_of_injective_ringHom (algebraMap F Ls).injective p
-  haveI : IsPurelyInseparable Ls L := separableClosure.isPurelyInseparable F L
+  have : ExpChar Ls p := expChar_of_injective_ringHom (algebraMap F Ls).injective p
+  have : IsPurelyInseparable Ls L := separableClosure.isPurelyInseparable F L
   set n := IsPurelyInseparable.exponent Ls L with hndef
   have hpow : ∀ x : L, x ^ p ^ n ∈ Ls := fun x => by
     obtain ⟨y, hy⟩ := IsPurelyInseparable.exponent_def' Ls (L := L) p x
@@ -356,14 +353,14 @@ theorem finite_integralClosure (k A K L : Type*) [Field k] [CommRing A] [IsDomai
     exact Finset.mem_union_right _ (MvPolynomial.mem_coeffs_iff.mpr ⟨mo, hmo, rfl⟩)
 
   let Ω := AlgebraicClosure L
-  haveI : ExpChar Ω p := expChar_of_injective_ringHom (algebraMap L Ω).injective p
+  have : ExpChar Ω p := expChar_of_injective_ringHom (algebraMap L Ω).injective p
   let Φ : Ω ≃+* Ω := iterateFrobeniusEquiv Ω p n
   have hΦ : ∀ x : Ω, Φ x = x ^ p ^ n := fun x => iterateFrobeniusEquiv_def Ω p n x
   have hRΩ : algebraMap R Ω = (algebraMap L Ω).comp (algebraMap R L) :=
     IsScalarTower.algebraMap_eq R L Ω
   have hηinj : Function.Injective (algebraMap R Ω) := by
     rw [hRΩ]; exact (algebraMap L Ω).injective.comp hRL
-  haveI : FaithfulSMul R Ω := (faithfulSMul_iff_algebraMap_injective R Ω).mpr hηinj
+  have : FaithfulSMul R Ω := (faithfulSMul_iff_algebraMap_injective R Ω).mpr hηinj
   have hηC : (algebraMap R Ω).comp MvPolynomial.C = algebraMap k Ω := by
     refine RingHom.ext fun a => ?_
     change algebraMap R Ω (algebraMap k R a) = algebraMap k Ω a
@@ -374,13 +371,13 @@ theorem finite_integralClosure (k A K L : Type*) [Field k] [CommRing A] [IsDomai
     congrArg (fun f : R →+* Ω => f r) hθσ
 
   set R' := MvPolynomial (Fin d) k' with hR'def
-  haveI : IsNoetherianRing R' := isNoetherianRing_mvPolynomial k' d
-  haveI : IsIntegrallyClosed R' := isIntegrallyClosed_mvPolynomial k' d
-  letI : Algebra R' Ω := θ.toRingHom.toAlgebra
+  have : IsNoetherianRing R' := isNoetherianRing_mvPolynomial k' d
+  have : IsIntegrallyClosed R' := isIntegrallyClosed_mvPolynomial k' d
+  let : Algebra R' Ω := θ.toRingHom.toAlgebra
   have hR'Ω : ∀ P : R', algebraMap R' Ω P = θ P := fun _ => rfl
-  haveI : FaithfulSMul R' Ω := (faithfulSMul_iff_algebraMap_injective R' Ω).mpr hθinj
-  letI : Algebra (FractionRing R') Ω := FractionRing.liftAlgebra R' Ω
-  haveI : IsScalarTower R' (FractionRing R') Ω := FractionRing.isScalarTower_liftAlgebra R' Ω
+  have : FaithfulSMul R' Ω := (faithfulSMul_iff_algebraMap_injective R' Ω).mpr hθinj
+  let : Algebra (FractionRing R') Ω := FractionRing.liftAlgebra R' Ω
+  have : IsScalarTower R' (FractionRing R') Ω := FractionRing.isScalarTower_liftAlgebra R' Ω
   set F' := FractionRing R' with hF'def
   have hθrange : ∀ x : Ω, x ∈ θ.range → x ∈ (algebraMap F' Ω).fieldRange := by
     rintro _ ⟨P, rfl⟩
@@ -432,11 +429,11 @@ theorem finite_integralClosure (k A K L : Type*) [Field k] [CommRing A] [IsDomai
   have hbsep : ∀ j, IsSeparable F' (algebraMap L Ω (b j)) := fun j =>
     (hQsep j).of_dvd (minpoly.dvd F' _ (hbroot j))
   set BΩ : Set Ω := Set.range fun j : Fin m => algebraMap L Ω (b j) with hBΩdef
-  haveI : Finite BΩ := Set.finite_range _ |>.to_subtype
+  have : Finite BΩ := Set.finite_range _ |>.to_subtype
   set L' : IntermediateField F' Ω := IntermediateField.adjoin F' BΩ with hL'def
-  haveI : FiniteDimensional F' L' := IntermediateField.finiteDimensional_adjoin (by
+  have : FiniteDimensional F' L' := IntermediateField.finiteDimensional_adjoin (by
     rintro _ ⟨j, rfl⟩; exact hbint j)
-  haveI : Algebra.IsSeparable F' L' :=
+  have : Algebra.IsSeparable F' L' :=
     (IntermediateField.isSeparable_adjoin_iff_isSeparable F' Ω).mpr
       (by rintro _ ⟨j, rfl⟩; exact hbsep j)
 
@@ -468,7 +465,7 @@ theorem solution
     [Field L] [Algebra K L] [Algebra A L] [IsScalarTower A K L] [FiniteDimensional K L]
     [CommRing C] [Algebra C L] [Algebra A C] [IsScalarTower A C L] [IsIntegralClosure C A L] :
     Module.Finite A C := by
-  haveI := IsIntegralClosure.FiniteOfFiniteType.finite_integralClosure k A K L
+  have := IsIntegralClosure.FiniteOfFiniteType.finite_integralClosure k A K L
   exact Module.Finite.equiv
     (IsIntegralClosure.equiv A (integralClosure A L) L C).toLinearEquiv
 end S_IsIntegralClosure_finite_of_finiteType
@@ -497,7 +494,7 @@ theorem solution
   classical
   rcases subsingleton_or_nontrivial R with hR | hR
   · rw [ringKrullDim_eq_bot_of_subsingleton]; exact bot_le
-  haveI : Nontrivial S := hinj.nontrivial
+  have : Nontrivial S := hinj.nontrivial
 
   have hbot : ∀ P : Ideal R, (⊥ : Ideal S).comap (algebraMap R S) ≤ P := by
     intro P x hx
@@ -557,7 +554,7 @@ universe u v
 theorem solution
     {R : Type u} {S : Type v} [CommRing R] [CommRing S] (φ : R →+* S) (hφ : φ.IsIntegral) :
     ringKrullDim S ≤ ringKrullDim R := by
-  letI : Algebra R S := φ.toAlgebra
+  let : Algebra R S := φ.toAlgebra
   refine Order.krullDim_le_of_strictMono (fun P : PrimeSpectrum S => PrimeSpectrum.comap φ P) ?_
   intro P Q hPQ
   have hle : P.asIdeal ≤ Q.asIdeal := le_of_lt hPQ
@@ -566,7 +563,7 @@ theorem solution
     by_contra h
     exact hne (le_antisymm hle fun y hy => by_contra fun hy' => h ⟨y, hy, hy'⟩)
   change P.asIdeal.comap φ < Q.asIdeal.comap φ
-  exact Ideal.comap_lt_comap_of_integral_mem_sdiff hle ⟨hxQ, hxP⟩ (hφ x)
+  exact Ideal.under_lt_under_of_integral_mem_sdiff hle ⟨hxQ, hxP⟩ (hφ x)
 end S_ringKrullDim_le_of_ringHom_isIntegral
 end FermatProofs
 end
@@ -606,19 +603,19 @@ theorem exists_ringKrullDim_eq_natCast (k : Type u) [Field k] (A : Type u) [Comm
 theorem enat_eq_of_add_natCast_eq {a b : ℕ∞} {m : ℕ}
     (h : (a : WithBot ℕ∞) + (m : WithBot ℕ∞) = (b : WithBot ℕ∞) + (m : WithBot ℕ∞)) : a = b := by
   rw [← WithBot.coe_natCast, ← WithBot.coe_add, ← WithBot.coe_add, WithBot.coe_inj] at h
-  exact (ENat.add_left_injective_of_ne_top (ENat.coe_ne_top m)) h
+  exact (ENat.add_left_injective_of_ne_top (ENat.natCast_ne_top m)) h
 
 theorem height_eq_height_comap (k : Type u) [Field k] {A B : Type u} [CommRing A] [IsDomain A]
     [Algebra k A] [Algebra.FiniteType k A] [CommRing B] [IsDomain B] [Algebra A B] [Algebra k B]
     [IsScalarTower k A B] [Module.Finite A B] [FaithfulSMul A B] (Q : Ideal B) [Q.IsPrime] :
     Q.height = (Q.comap (algebraMap A B)).height := by
-  haveI : Algebra.FiniteType A B := inferInstance
-  haveI : Algebra.FiniteType k B := Algebra.FiniteType.trans (S := A) inferInstance inferInstance
-  haveI : Algebra.IsIntegral A B := inferInstance
-  haveI : FaithfulSMul k A :=
+  have : Algebra.FiniteType A B := inferInstance
+  have : Algebra.FiniteType k B := Algebra.FiniteType.trans (S := A) inferInstance inferInstance
+  have : Algebra.IsIntegral A B := inferInstance
+  have : FaithfulSMul k A :=
     (faithfulSMul_iff_algebraMap_injective k A).mpr (algebraMap k A).injective
   set P : Ideal A := Q.comap (algebraMap A B) with hP
-  haveI : P.IsPrime := Ideal.comap_isPrime _ _
+  have : P.IsPrime := Ideal.comap_isPrime _ _
 
   have hdim : ringKrullDim B = ringKrullDim A := by
     have h1 := trdeg_add_eq k A (A := B)
@@ -627,7 +624,7 @@ theorem height_eq_height_comap (k : Type u) [Field k] {A B : Type u} [CommRing A
       Algebra.ringKrullDim_eq_toENat_trdeg_of_finiteType k A, h1]
 
   have hquot : ringKrullDim (B ⧸ Q) = ringKrullDim (A ⧸ P) := by
-    haveI : Algebra.IsIntegral (A ⧸ P) (B ⧸ Q) := Algebra.IsIntegral.quotient
+    have : Algebra.IsIntegral (A ⧸ P) (B ⧸ Q) := Algebra.IsIntegral.quotient
     have hinj : Function.Injective (algebraMap (A ⧸ P) (B ⧸ Q)) :=
       Ideal.quotientMap_injective
     have h1 : ringKrullDim (A ⧸ P) ≤ ringKrullDim (B ⧸ Q) :=
@@ -639,7 +636,7 @@ theorem height_eq_height_comap (k : Type u) [Field k] {A B : Type u} [CommRing A
 
   have hB := Ideal.height_add_ringKrullDim_quotient_eq_ringKrullDim_of_finiteType k Q
   have hA := Ideal.height_add_ringKrullDim_quotient_eq_ringKrullDim_of_finiteType k P
-  haveI : IsDomain (A ⧸ P) := Ideal.Quotient.isDomain P
+  have : IsDomain (A ⧸ P) := Ideal.Quotient.isDomain P
   obtain ⟨m, hm⟩ := exists_ringKrullDim_eq_natCast k (A ⧸ P)
   rw [hquot, hm, hdim, ← hA, hm] at hB
   exact enat_eq_of_add_natCast_eq hB
@@ -649,11 +646,11 @@ theorem integralClosure_transport {A K L : Type u} [CommRing A] [IsDomain A] [Fi
     (hfin : Module.Finite A (integralClosure A K)) :
     IsFractionRing A L ∧ Module.Finite A (integralClosure A L) ∧
       IsDomain (integralClosure A L) ∧ IsIntegrallyClosed (integralClosure A L) := by
-  haveI : IsFractionRing A L := IsLocalization.isLocalization_of_algEquiv _ e
+  have : IsFractionRing A L := IsLocalization.isLocalization_of_algEquiv _ e
   let Φ : integralClosure A K ≃ₐ[A] integralClosure A L :=
     (e.subalgebraMap _).trans (Subalgebra.equivOfEq _ _ (integralClosure_map_algEquiv e))
   have h1 : Module.Finite A (integralClosure A L) := Module.Finite.equiv Φ.toLinearEquiv
-  haveI : IsDomain (integralClosure A K) := inferInstance
+  have : IsDomain (integralClosure A K) := inferInstance
   have h2 : IsDomain (integralClosure A L) :=
     Function.Injective.isDomain Φ.symm.toAlgHom.toRingHom Φ.symm.injective
   have h3 : IsIntegrallyClosed (integralClosure A K) :=
@@ -688,8 +685,8 @@ theorem primeIdealOf_fromSpec {X : Scheme.{u}} {U : X.Opens} (hU : IsAffineOpen 
 theorem ringKrullDim_stalk_eq_height {X : Scheme.{u}} {U : X.Opens} (hU : IsAffineOpen U)
     (x : X) (hx : x ∈ U) :
     ringKrullDim (X.presheaf.stalk x) = (hU.primeIdealOf ⟨x, hx⟩).asIdeal.height := by
-  letI : Algebra Γ(X, U) (X.presheaf.stalk x) := (X.presheaf.germ U x hx).hom.toAlgebra
-  haveI := hU.isLocalization_stalk ⟨x, hx⟩
+  let : Algebra Γ(X, U) (X.presheaf.stalk x) := (X.presheaf.germ U x hx).hom.toAlgebra
+  have := hU.isLocalization_stalk ⟨x, hx⟩
   exact IsLocalization.AtPrime.ringKrullDim_eq_height (hU.primeIdealOf ⟨x, hx⟩).asIdeal
     (X.presheaf.stalk x)
 
@@ -697,9 +694,9 @@ theorem isIntegrallyClosed_localization_of_stalk {X : Scheme.{u}} {U : X.Opens} 
     (p : Spec Γ(X, U)) (h : hU.fromSpec.base p ∈ U)
     (hn : IsIntegrallyClosed (X.presheaf.stalk (hU.fromSpec.base p))) :
     IsIntegrallyClosed (Localization.AtPrime p.asIdeal) := by
-  letI : Algebra Γ(X, U) (X.presheaf.stalk (hU.fromSpec.base p)) :=
+  let : Algebra Γ(X, U) (X.presheaf.stalk (hU.fromSpec.base p)) :=
     (X.presheaf.germ U _ h).hom.toAlgebra
-  haveI := hU.isLocalization_stalk ⟨_, h⟩
+  have := hU.isLocalization_stalk ⟨_, h⟩
   rw [primeIdealOf_fromSpec hU p h] at this
   let e : Localization.AtPrime p.asIdeal ≃ₐ[Γ(X, U)] X.presheaf.stalk (hU.fromSpec.base p) :=
     IsLocalization.algEquiv p.asIdeal.primeCompl _ _
@@ -712,14 +709,14 @@ theorem isLocalization_stalk_Spec (R : CommRingCat.{u}) (t : Spec R) :
 
 theorem ringKrullDim_stalk_Spec (R : CommRingCat.{u}) (t : Spec R) :
     ringKrullDim ((Spec R).presheaf.stalk t) = t.asIdeal.height := by
-  letI : Algebra R ((Spec R).presheaf.stalk t) := (StructureSheaf.toStalk R t).hom.toAlgebra
-  haveI := isLocalization_stalk_Spec R t
+  let : Algebra R ((Spec R).presheaf.stalk t) := (StructureSheaf.toStalk R t).hom.toAlgebra
+  have := isLocalization_stalk_Spec R t
   exact IsLocalization.AtPrime.ringKrullDim_eq_height t.asIdeal _
 
 theorem isIntegrallyClosed_stalk_Spec (R : CommRingCat.{u}) [IsDomain R] [IsIntegrallyClosed R]
     (t : Spec R) : IsIntegrallyClosed ((Spec R).presheaf.stalk t) := by
-  letI : Algebra R ((Spec R).presheaf.stalk t) := (StructureSheaf.toStalk R t).hom.toAlgebra
-  haveI := isLocalization_stalk_Spec R t
+  let : Algebra R ((Spec R).presheaf.stalk t) := (StructureSheaf.toStalk R t).hom.toAlgebra
+  have := isLocalization_stalk_Spec R t
   exact isIntegrallyClosed_of_isLocalization ((Spec R).presheaf.stalk t) t.asIdeal.primeCompl
     t.asIdeal.primeCompl_le_nonZeroDivisors
 
@@ -785,8 +782,8 @@ theorem chart_facts [IsIntegral Y] [LocallyOfFiniteType q] (U : Y.Opens) (hU : I
         Γ(Spec (Y.presheaf.stalk (genericPoint Y)), (Y.fromSpecStalk (genericPoint Y)) ⁻¹ᵁ U)) ∧
       IsIntegrallyClosed (integralClosure Γ(Y, U)
         Γ(Spec (Y.presheaf.stalk (genericPoint Y)), (Y.fromSpecStalk (genericPoint Y)) ⁻¹ᵁ U)) := by
-  letI algL := ((Y.fromSpecStalk (genericPoint Y)).app U).hom.toAlgebra
-  haveI : Nonempty U := by obtain ⟨y, hy⟩ := hUne; exact ⟨⟨y, hy⟩⟩
+  let algL := ((Y.fromSpecStalk (genericPoint Y)).app U).hom.toAlgebra
+  have : Nonempty U := by obtain ⟨y, hy⟩ := hUne; exact ⟨⟨y, hy⟩⟩
   have hη : genericPoint Y ∈ U := ((genericPoint_spec Y).mem_open_set_iff U.2).mpr
     (by obtain ⟨y, hy⟩ := hUne; exact ⟨y, Set.mem_univ _, hy⟩)
 
@@ -802,7 +799,7 @@ theorem chart_facts [IsIntegral Y] [LocallyOfFiniteType q] (U : Y.Opens) (hU : I
     simp only [eKL, Iso.trans_hom, Iso.symm_hom, Functor.mapIso_hom, Iso.op_hom, eqToIso.hom]
     rw [show (homOfLE le_top : (Y.fromSpecStalk (genericPoint Y)) ⁻¹ᵁ U ⟶ ⊤) = eqToHom htop from
       Subsingleton.elim _ _]
-  haveI : IsFractionRing Γ(Y, U) Y.functionField :=
+  have : IsFractionRing Γ(Y, U) Y.functionField :=
     functionField_isFractionRing_of_isAffineOpen Y U hU
   let eA : Y.functionField ≃ₐ[Γ(Y, U)]
       Γ(Spec (Y.presheaf.stalk (genericPoint Y)), (Y.fromSpecStalk (genericPoint Y)) ⁻¹ᵁ U) :=
@@ -811,8 +808,8 @@ theorem chart_facts [IsIntegral Y] [LocallyOfFiniteType q] (U : Y.Opens) (hU : I
       rw [happ]
       rfl)
 
-  letI := chartAlgebra q U
-  haveI := chart_finiteType q hU
+  let := chartAlgebra q U
+  have := chart_finiteType q hU
   have hfin : Module.Finite Γ(Y, U) (integralClosure Γ(Y, U) Y.functionField) :=
     IsIntegralClosure.finite_of_finiteType k Γ(Y, U) Y.functionField Y.functionField
       (integralClosure Γ(Y, U) Y.functionField)
@@ -837,7 +834,7 @@ theorem chart (U : Y.Opens) (hU : IsAffineOpen U) :
         Spec.map (CommRingCat.ofHom (algebraMap Γ(Y, U) (integralClosure Γ(Y, U)
           Γ(Spec (Y.presheaf.stalk (genericPoint Y)), (Y.fromSpecStalk (genericPoint Y)) ⁻¹ᵁ U)))) ≫
           hU.fromSpec := by
-  letI := ((Y.fromSpecStalk (genericPoint Y)).app U).hom.toAlgebra
+  let := ((Y.fromSpecStalk (genericPoint Y)).app U).hom.toAlgebra
   refine ⟨(Y.fromSpecStalk (genericPoint Y)).normalizationOpenCover.f ⟨U, hU⟩,
     by exact (Y.fromSpecStalk (genericPoint Y)).normalizationOpenCover.map_prop ⟨U, hU⟩, ?_, ?_⟩
   · have h := (Y.fromSpecStalk (genericPoint Y)).fromNormalization_preimage ⟨U, hU⟩
@@ -863,12 +860,12 @@ theorem isIntegrallyClosed_stalk (z : (Y.fromSpecStalk (genericPoint Y)).normali
   obtain ⟨cU, hcUopen, hrange, -⟩ := chart (Y := Y) U hU
   have hfacts := chart_facts q U hU hUne
   obtain ⟨-, -, hdom, hic⟩ := hfacts
-  letI := ((Y.fromSpecStalk (genericPoint Y)).app U).hom.toAlgebra
+  let := ((Y.fromSpecStalk (genericPoint Y)).app U).hom.toAlgebra
   have hz : z ∈ Set.range cU.base := by rw [← hrange]; exact hzU
   obtain ⟨t, rfl⟩ := hz
-  haveI := hcUopen
-  haveI := hdom
-  haveI := hic
+  have := hcUopen
+  have := hdom
+  have := hic
   obtain ⟨e⟩ := stalk_iso_of_isOpenImmersion cU t
   have h1 := isIntegrallyClosed_stalk_Spec _ t
   exact IsIntegrallyClosed.of_equiv e.symm.commRingCatIsoToRingEquiv
@@ -880,7 +877,7 @@ theorem finite_algebraMap_chart (U : Y.Opens) (hU : IsAffineOpen U) :
     (algebraMap Γ(Y, U) (integralClosure Γ(Y, U)
         Γ(Spec (Y.presheaf.stalk (genericPoint Y)),
           (Y.fromSpecStalk (genericPoint Y)) ⁻¹ᵁ U))).Finite := by
-  letI := ((Y.fromSpecStalk (genericPoint Y)).app U).hom.toAlgebra
+  let := ((Y.fromSpecStalk (genericPoint Y)).app U).hom.toAlgebra
   by_cases hUne : (U : Set Y).Nonempty
   · have hfacts := chart_facts q U hU hUne
     obtain ⟨-, hfin, -, -⟩ := hfacts
@@ -889,12 +886,12 @@ theorem finite_algebraMap_chart (U : Y.Opens) (hU : IsAffineOpen U) :
   · have hbot : U = ⊥ := by
       ext1
       exact Set.not_nonempty_iff_eq_empty.mp hUne
-    haveI : Subsingleton Γ(Y, U) := subsingleton_sections_of_eq_bot Y hbot
+    have : Subsingleton Γ(Y, U) := subsingleton_sections_of_eq_bot Y hbot
     rw [RingHom.Finite]
-    letI := (algebraMap Γ(Y, U) (integralClosure Γ(Y, U)
+    let := (algebraMap Γ(Y, U) (integralClosure Γ(Y, U)
       Γ(Spec (Y.presheaf.stalk (genericPoint Y)),
         (Y.fromSpecStalk (genericPoint Y)) ⁻¹ᵁ U))).toAlgebra
-    haveI : Subsingleton (integralClosure Γ(Y, U)
+    have : Subsingleton (integralClosure Γ(Y, U)
         Γ(Spec (Y.presheaf.stalk (genericPoint Y)),
           (Y.fromSpecStalk (genericPoint Y)) ⁻¹ᵁ U)) := Module.subsingleton Γ(Y, U) _
     exact Module.Finite.of_finite
@@ -904,7 +901,7 @@ include q in
 theorem isFinite_fromNormalization :
     IsFinite (Y.fromSpecStalk (genericPoint Y)).fromNormalization := by
   refine ⟨fun U hU => ?_⟩
-  letI := ((Y.fromSpecStalk (genericPoint Y)).app U).hom.toAlgebra
+  let := ((Y.fromSpecStalk (genericPoint Y)).app U).hom.toAlgebra
   rw [(Y.fromSpecStalk (genericPoint Y)).fromNormalization_app hU]
   have hfin := finite_algebraMap_chart q U hU
   have hiso : ((Y.fromSpecStalk (genericPoint Y)).normalizationObjIso hU).inv.hom.Finite :=
@@ -943,23 +940,23 @@ theorem height_comap_chart (U : Y.Opens) (hU : IsAffineOpen U) (hUne : (U : Set 
     t.asIdeal.height = (t.asIdeal.comap (algebraMap Γ(Y, U) (integralClosure Γ(Y, U)
         Γ(Spec (Y.presheaf.stalk (genericPoint Y)),
           (Y.fromSpecStalk (genericPoint Y)) ⁻¹ᵁ U)))).height := by
-  letI algL := ((Y.fromSpecStalk (genericPoint Y)).app U).hom.toAlgebra
+  let algL := ((Y.fromSpecStalk (genericPoint Y)).app U).hom.toAlgebra
   have hfacts := chart_facts q U hU hUne
   obtain ⟨hfr, hfin, hdom, -⟩ := hfacts
-  haveI := hdom
-  haveI := hfin
-  haveI : Nonempty U := by obtain ⟨y, hy⟩ := hUne; exact ⟨⟨y, hy⟩⟩
-  letI := chartAlgebra q U
-  haveI := chart_finiteType q hU
-  letI algAbar : Algebra k (integralClosure Γ(Y, U)
+  have := hdom
+  have := hfin
+  have : Nonempty U := by obtain ⟨y, hy⟩ := hUne; exact ⟨⟨y, hy⟩⟩
+  let := chartAlgebra q U
+  have := chart_finiteType q hU
+  let algAbar : Algebra k (integralClosure Γ(Y, U)
       Γ(Spec (Y.presheaf.stalk (genericPoint Y)), (Y.fromSpecStalk (genericPoint Y)) ⁻¹ᵁ U)) :=
     ((algebraMap Γ(Y, U) (integralClosure Γ(Y, U)
       Γ(Spec (Y.presheaf.stalk (genericPoint Y)), (Y.fromSpecStalk (genericPoint Y)) ⁻¹ᵁ U))).comp
         (algebraMap k Γ(Y, U))).toAlgebra
-  haveI : IsScalarTower k Γ(Y, U) (integralClosure Γ(Y, U)
+  have : IsScalarTower k Γ(Y, U) (integralClosure Γ(Y, U)
       Γ(Spec (Y.presheaf.stalk (genericPoint Y)), (Y.fromSpecStalk (genericPoint Y)) ⁻¹ᵁ U)) :=
     IsScalarTower.of_algebraMap_eq' rfl
-  haveI : FaithfulSMul Γ(Y, U) (integralClosure Γ(Y, U)
+  have : FaithfulSMul Γ(Y, U) (integralClosure Γ(Y, U)
       Γ(Spec (Y.presheaf.stalk (genericPoint Y)), (Y.fromSpecStalk (genericPoint Y)) ⁻¹ᵁ U)) := by
     refine (faithfulSMul_iff_algebraMap_injective _ _).mpr fun a b hab => ?_
     have := congrArg (fun x : integralClosure Γ(Y, U)
@@ -967,7 +964,7 @@ theorem height_comap_chart (U : Y.Opens) (hU : IsAffineOpen U) (hUne : (U : Set 
         (x : Γ(Spec (Y.presheaf.stalk (genericPoint Y)), (Y.fromSpecStalk (genericPoint Y)) ⁻¹ᵁ U)))
       hab
     exact @IsFractionRing.injective _ _ _ _ _ hfr a b this
-  haveI : t.asIdeal.IsPrime := t.2
+  have : t.asIdeal.IsPrime := t.2
   exact height_eq_height_comap k _
 
 include q in
@@ -977,10 +974,10 @@ theorem ringKrullDim_stalk_eq (z : (Y.fromSpecStalk (genericPoint Y)).normalizat
       ringKrullDim (Y.presheaf.stalk ((Y.fromSpecStalk (genericPoint Y)).fromNormalization.base z)) := by
   obtain ⟨U, hU, hUne, hzU⟩ := exists_affine_mem (Y := Y) z
   obtain ⟨cU, hcUopen, hrange, hcomp⟩ := chart (Y := Y) U hU
-  letI := ((Y.fromSpecStalk (genericPoint Y)).app U).hom.toAlgebra
+  let := ((Y.fromSpecStalk (genericPoint Y)).app U).hom.toAlgebra
   have hz : z ∈ Set.range cU.base := by rw [← hrange]; exact hzU
   obtain ⟨t, rfl⟩ := hz
-  haveI := hcUopen
+  have := hcUopen
 
   obtain ⟨e⟩ := stalk_iso_of_isOpenImmersion cU t
   rw [ringKrullDim_eq_of_ringEquiv e.commRingCatIsoToRingEquiv, ringKrullDim_stalk_Spec]
@@ -1029,27 +1026,27 @@ theorem isIso_morphismRestrict_fromNormalization (W : Y.Opens)
     obtain ⟨cU, hcUopen, hrange, hcomp⟩ := chart (Y := Y) U' hU'
     have hfacts := chart_facts q U' hU' hU'ne
     obtain ⟨hfr, -, -, -⟩ := hfacts
-    letI := ((Y.fromSpecStalk (genericPoint Y)).app U').hom.toAlgebra
-    haveI := hcUopen
-    haveI : Nonempty U' := by obtain ⟨y, hy⟩ := hU'ne; exact ⟨⟨y, hy⟩⟩
-    haveI : IsIntegrallyClosed Γ(Y, U') := by
+    let := ((Y.fromSpecStalk (genericPoint Y)).app U').hom.toAlgebra
+    have := hcUopen
+    have : Nonempty U' := by obtain ⟨y, hy⟩ := hU'ne; exact ⟨⟨y, hy⟩⟩
+    have : IsIntegrallyClosed Γ(Y, U') := by
       refine IsIntegrallyClosed.of_localization_maximal fun p _ hp => ?_
       let P : Spec Γ(Y, U') := ⟨p, hp.isPrime⟩
       have hmem : hU'.fromSpec.base P ∈ U' := by
         have : hU'.fromSpec.base P ∈ Set.range hU'.fromSpec.base := ⟨P, rfl⟩
         rwa [IsAffineOpen.range_fromSpec] at this
       exact isIntegrallyClosed_localization_of_stalk hU' P hmem (hW _ (hU'W hmem))
-    haveI := hfr
+    have := hfr
     have hbij : Function.Bijective (algebraMap Γ(Y, U') (integralClosure Γ(Y, U')
         Γ(Spec (Y.presheaf.stalk (genericPoint Y)), (Y.fromSpecStalk (genericPoint Y)) ⁻¹ᵁ U'))) :=
       bijective_algebraMap_integralClosure
-    haveI : IsIso (CommRingCat.ofHom (algebraMap Γ(Y, U') (integralClosure Γ(Y, U')
+    have : IsIso (CommRingCat.ofHom (algebraMap Γ(Y, U') (integralClosure Γ(Y, U')
         Γ(Spec (Y.presheaf.stalk (genericPoint Y)), (Y.fromSpecStalk (genericPoint Y)) ⁻¹ᵁ U')))) :=
       (RingEquiv.ofBijective _ hbij).toCommRingCatIso.isIso_hom
     exact isIso_morphismRestrict_of_chart _ hU' cU hrange (CommRingCat.ofHom _) hcomp
   ·
     have hempty : (U' : Set Y) = ∅ := Set.not_nonempty_iff_eq_empty.mp hU'ne
-    haveI : IsEmpty (U' : Scheme.{u}) := ⟨fun x => by
+    have : IsEmpty (U' : Scheme.{u}) := ⟨fun x => by
       have hx : (x.1 : Y) ∈ (U' : Set Y) := x.2
       rw [hempty] at hx
       exact hx⟩

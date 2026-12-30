@@ -1,4 +1,3 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModel.TopFormOrder
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
@@ -14,9 +13,9 @@ namespace TopFormLine
 
 theorem subsingleton_kaehler_of_isFractionRing (R K : Type u) [CommRing R] [IsDomain R] [Field K] [Algebra R K]
     [IsFractionRing R K] : Subsingleton (Ω[K⁄R]) := by
-  haveI : IsLocalizedModule (nonZeroDivisors R) (KaehlerDifferential.map R R R K) :=
+  have : IsLocalizedModule (nonZeroDivisors R) (KaehlerDifferential.map R R R K) :=
     KaehlerDifferential.isLocalizedModule_map R R K (nonZeroDivisors R)
-  haveI : Subsingleton (Ω[R⁄R]) := KaehlerDifferential.subsingleton_of_surjective R R Function.surjective_id
+  have : Subsingleton (Ω[R⁄R]) := KaehlerDifferential.subsingleton_of_surjective R R Function.surjective_id
   refine ⟨fun x y => ?_⟩
   obtain ⟨⟨mx, sx⟩, hx⟩ := IsLocalizedModule.surj (nonZeroDivisors R) (KaehlerDifferential.map R R R K) x
   obtain ⟨⟨my, sy⟩, hy⟩ := IsLocalizedModule.surj (nonZeroDivisors R) (KaehlerDifferential.map R R R K) y
@@ -37,7 +36,7 @@ theorem orderEmbedding_fin_eq_id {d : ℕ} (f : Fin d ↪o Fin d) : (f : Fin d �
   have hs : Function.Surjective f := Finite.surjective_of_injective f.injective
   have h1 : Set.range (f : Fin d → Fin d) = Set.range (id : Fin d → Fin d) := by
     rw [Set.range_id, Set.range_eq_univ.mpr hs]
-  exact (f.strictMono.range_inj strictMono_id).mp h1
+  exact (f.strictMono.range_inj_of_wellFoundedLT strictMono_id).mp h1
 
 end TopFormLine
 theorem solution
@@ -48,7 +47,7 @@ theorem solution
     letI := moduleAlong O F (⋀[F]^d (Ω[F⁄K]))
     topFormMap R K O F d (exteriorPower.ιMulti O d b) ≠ 0 ∧
       ∀ ω : ⋀[F]^d (Ω[F⁄K]), ∃ a : F, ω = a • topFormMap R K O F d (exteriorPower.ιMulti O d b) := by
-  letI instO := moduleAlong O F (⋀[F]^d (Ω[F⁄K]))
+  let instO := moduleAlong O F (⋀[F]^d (Ω[F⁄K]))
 
   set v : Fin d → Ω[F⁄K] := fun i => KaehlerDifferential.map R K O F (b i) with hv
   have hρ : topFormMap R K O F d (exteriorPower.ιMulti O d b) = exteriorPower.ιMulti F d v := by
@@ -56,12 +55,12 @@ theorem solution
     rw [exteriorPower.alternatingMapLinearEquiv_apply_ιMulti]
     rfl
 
-  haveI : IsLocalizedModule (nonZeroDivisors O) (KaehlerDifferential.map R R O F) :=
+  have : IsLocalizedModule (nonZeroDivisors O) (KaehlerDifferential.map R R O F) :=
     KaehlerDifferential.isLocalizedModule_map R O F (nonZeroDivisors O)
   let b₁ : Module.Basis (Fin d) F (Ω[F⁄R]) :=
     b.ofIsLocalizedModule F (nonZeroDivisors O) (KaehlerDifferential.map R R O F)
   have hinj : Function.Injective (KaehlerDifferential.map R K F F) := by
-    haveI := TopFormLine.subsingleton_kaehler_of_isFractionRing R K
+    have := TopFormLine.subsingleton_kaehler_of_isFractionRing R K
     rw [← LinearMap.ker_eq_bot, LinearMap.exact_iff.mp (KaehlerDifferential.exact_mapBaseChange_map R K F),
       LinearMap.range_eq_bot]
     refine LinearMap.ext fun x => ?_

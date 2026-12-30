@@ -1,47 +1,9 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoAffineOpenCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicGeometry.TwoChartCechSections
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.DivisorClassGroup
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.Repartitions
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.IsCurveOver
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.AdelicIndex
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.CurveModel
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoChartCech
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.CechSectionsOfDivisor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.PlacesOfOpen
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.CechCohomology.InvertibleSheafComparison
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.TwoAffineOpenCover.UnitSectionsStructureSheaf
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.CechCohomology.StructureSheafComparison
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothCurves.PlacesOfOpenCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothProper.NotAffine
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothCurves.FunctionFieldIsCurve
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothCurves.FunctionFieldFinitelyGenerated
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.FunctionFields.ConstantsOfRationalPlace
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RiemannRoch.StichtenothGenusExists
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RiemannRoch.IndexOfSpecialtyFormula
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.CechCohomology.RiemannRoch
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RiemannRochSpace.NegativeDegreeVanishing
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RiemannRoch.CanonicalDivisorGenus
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.MappingProperty
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.SubfunctorRepresentability
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.AlgebraicallyTrivial
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.Monoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.RelativeCartierDivisor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.IdealSheafModule
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RelativePicard.AlgebraicEquivalenceEulerCharacteristic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleIdealSheaves.EulerCharacteristicTwist
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleIdealSheaves.SectionThickeningRank
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.TwoAffineOpenCover.StructureSheafCohomologyRank
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.TwoAffineOpenCover.CohomologyOfIso
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleIdealSheaves.SectionKernelInvertible
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleIdealSheaves.InverseModuleInvertible
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.Tensor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Schemes.SmoothProperCurve
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackMonoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.ThetaBundle
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RelativePicard.SectionTwistBaseChange
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_subsingleton_H1_sectionsOf_of_le_eulerChar_sub
@@ -67,7 +29,7 @@ theorem isAffineOpen_ne_top_of_not_isAffine {C : Scheme.{u}} (hC : ¬ IsAffine C
   intro h
   apply hC
   have hT : IsAffineOpen (⊤ : C.Opens) := h ▸ hU
-  haveI : IsAffine (⊤ : C.Opens) := hT
+  have : IsAffine (⊤ : C.Opens) := hT
   exact IsAffine.of_isIso C.topIso.inv
 
 theorem subsingleton_H1_sectionsOf_of_le_eulerChar_sub'
@@ -79,10 +41,10 @@ theorem subsingleton_H1_sectionsOf_of_le_eulerChar_sub'
           - ((Module.finrank K (𝒱.sectionsOf x (SheafOfModules.unit X.ringCatSheaf : X.Modules)).H0 : ℤ)
               - Module.finrank K (𝒱.sectionsOf x (SheafOfModules.unit X.ringCatSheaf : X.Modules)).H1)) :
     Subsingleton (𝒱.sectionsOf x M).H1 := by
-  letI := (AlgebraicCurve.baseToFunctionField x).toAlgebra
-  haveI hcurve : IsCurveOver K X.functionField :=
+  let := (AlgebraicCurve.baseToFunctionField x).toAlgebra
+  have hcurve : IsCurveOver K X.functionField :=
     isCurveOver_of_isIntegral_of_smoothOfRelativeDimension_one x (RingEquiv.refl _) (fun _ => rfl)
-  haveI : Algebra.EssFiniteType K X.functionField := essFiniteType_functionField x
+  have : Algebra.EssFiniteType K X.functionField := essFiniteType_functionField x
   have hNA := not_isAffine_of_isProper_of_smoothOfRelativeDimension_one x
   have hne0 : 𝒱.U0 ≠ ⊤ := isAffineOpen_ne_top_of_not_isAffine hNA 𝒱.isAffineOpen_U0
   have hne1 : 𝒱.U1 ≠ ⊤ := isAffineOpen_ne_top_of_not_isAffine hNA 𝒱.isAffineOpen_U1
@@ -108,12 +70,12 @@ theorem subsingleton_H1_sectionsOf_of_le_eulerChar_sub'
   obtain ⟨hcov, hS0, hS1⟩ :=
     placesOf_union_eq_univ_of_sup_eq_top x 𝒱.U0 𝒱.U1 𝒱.sup_eq_top hne0 hne1
   obtain ⟨v₀, hv₀⟩ := hS0
-  haveI : Nonempty (Place K X.functionField) := ⟨v₀⟩
+  have : Nonempty (Place K X.functionField) := ⟨v₀⟩
   have hC : ConstantsAreBase K X.functionField :=
     constantsAreBase_of_deg_eq_one v₀ (IsCurveOver.deg_eq_one_of_isAlgClosed v₀)
   have hℓ0 : ell (0 : Divisor K X.functionField) = 1 := ell_zero_eq_one_of_constantsAreBase hC
   obtain ⟨-, hL0, γ, E₀, hγ⟩ := stichtenothGenusExists_of_isCurveOver hC
-  haveI := hL0
+  have := hL0
 
   obtain ⟨Kc, g, hRR⟩ := exists_canonicalDivisor_genus_riemannRoch K X.functionField
   have hdeg1 : (1 : ℤ) ≤ v₀.deg := by exact_mod_cast (IsCurveOver.deg_eq_one_of_isAlgClosed v₀).ge
@@ -172,8 +134,8 @@ theorem subsingleton_H1_sectionsOf_of_le_eulerChar_sub'
     have h1 := (indexOfSpecialty_eq_of_genusReached hγ D).2
     have : (indexOfSpecialty D : ℤ) = 0 := by rw [h1]; omega
     exact_mod_cast this
-  haveI : Module.Finite K (cechH1 (placesOf x 𝒱.U0) (placesOf x 𝒱.U1) D) := hfin1
-  haveI hsub : Subsingleton (cechH1 (placesOf x 𝒱.U0) (placesOf x 𝒱.U1) D) :=
+  have : Module.Finite K (cechH1 (placesOf x 𝒱.U0) (placesOf x 𝒱.U1) D) := hfin1
+  have hsub : Subsingleton (cechH1 (placesOf x 𝒱.U0) (placesOf x 𝒱.U1) D) :=
     Module.finrank_zero_iff.mp (hrk1.trans hiD)
   exact eM1.toEquiv.subsingleton
 
@@ -297,15 +259,13 @@ theorem solution
 
   have hvan : Subsingleton (𝒱.sectionsOf x (L ⊗ ((p.ker) ^ r).invModule)).H1 := by
     apply Scheme.Modules.IsInvertible.subsingleton_H1_sectionsOf_of_le_eulerChar_sub K x _ hLN 𝒱
-    push_cast at hC hA ⊢
     omega
   refine ⟨hvan, ?_⟩
-  haveI := hvan
+  have := hvan
   have h1z : Module.finrank K (𝒱.sectionsOf x (L ⊗ ((p.ker) ^ r).invModule)).H1 = 0 :=
     Module.finrank_zero_of_subsingleton
   have hgle : g ≤ r + 1 := by omega
   have key : (Module.finrank K (𝒱.sectionsOf x (L ⊗ ((p.ker) ^ r).invModule)).H0 : ℤ) = r + 1 - g := by
-    push_cast at hC hA ⊢
     omega
   omega
 end S_AlgebraicGeometry_subsingleton_H1_and_finrank_H0_sectionsOf_tensor_invModule_pow_ker_of_isAlgEquivZero
@@ -413,7 +373,7 @@ theorem solution
       (rigSection c σ ε) (pullback.lift_snd _ _ _) (M.pullbackAlong ψ).L
       (M.pullbackAlong ψ).isInvertible h0 r hr 𝒱
   refine ⟨?_, ?_⟩
-  · haveI := h1
+  · have := h1
     exact eH1.symm.toEquiv.subsingleton
   · rw [← eH0.finrank_eq]
     exact h0'

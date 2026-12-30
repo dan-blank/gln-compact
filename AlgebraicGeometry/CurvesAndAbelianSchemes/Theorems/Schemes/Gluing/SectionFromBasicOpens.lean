@@ -19,7 +19,7 @@ include hr in
 
 theorem exists_not_mem (x : PrimeSpectrum S) : ∃ i, r i ∉ x.asIdeal := by
   by_contra h
-  push_neg at h
+  push Not at h
   have hle : Ideal.span (Set.range r) ≤ x.asIdeal := Ideal.span_le.mpr (by rintro _ ⟨i, rfl⟩; exact h i)
   rw [hr, top_le_iff] at hle
   exact x.isPrime.ne_top hle
@@ -56,7 +56,7 @@ theorem solution
   let 𝒰 := cov r hr B
   have hcompat : ∀ i j : Fin k, pullback.fst (𝒰.f i) (𝒰.f j) ≫ σ i = pullback.snd (𝒰.f i) (𝒰.f j) ≫ σ j := by
     intro i j
-    haveI : IsLocalization.Away (r i * r j) (B i ⊗[S] B j) :=
+    have : IsLocalization.Away (r i * r j) (B i ⊗[S] B j) :=
       IsLocalization.Away.mul' (B i) (B i ⊗[S] B j) (r i) (r j)
     have h := hagree i j (B i ⊗[S] B j) Algebra.TensorProduct.includeLeft Algebra.TensorProduct.includeRight
     change pullback.fst (Spec.map (CommRingCat.ofHom (algebraMap S (B i)))) (Spec.map (CommRingCat.ofHom (algebraMap S (B j)))) ≫ σ i =

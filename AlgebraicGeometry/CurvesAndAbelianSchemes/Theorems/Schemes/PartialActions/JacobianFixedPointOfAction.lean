@@ -1,10 +1,6 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.EndomorphismExtension
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.PartialAction
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.AlgebraicGroupStructure.JacobianIdentityComponentFiniteIndex
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.StalkNormal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_GoodReductionJacobian_PartialAction_exists_defined_act_eq_of_forall_act_eq
 attribute [-simp] GoodReductionJacobian.RelativeGroupLaw.nsmul_zero GoodReductionJacobian.RelativeGroupLaw.mem_torsionSubset GoodReductionJacobian.RelativeGroupLaw.nsmul_succ
@@ -69,13 +65,13 @@ scoped instance isDomain_sections (k : Type u) [Field k] :
 
 scoped instance isIntegrallyClosed_sections (k : Type u) [Field k] :
     IsIntegrallyClosed (Γ(Spec (CommRingCat.of k), ⊤) : Type u) := by
-  letI : Field (Γ(Spec (CommRingCat.of k), ⊤) : Type u) := (isField_sections k).toField
+  let : Field (Γ(Spec (CommRingCat.of k), ⊤) : Type u) := (isField_sections k).toField
   infer_instance
 
 theorem isReduced_of_smooth {G : Scheme.{u}} (f : G ⟶ Spec (CommRingCat.of k)) [Smooth f] :
     IsReduced G := by
-  haveI : ∀ x : G, _root_.IsReduced (G.presheaf.stalk x) := fun x => by
-    haveI := (AlgebraicGeometry.Smooth.isDomain_and_isIntegrallyClosed_stalk f x).1
+  have : ∀ x : G, _root_.IsReduced (G.presheaf.stalk x) := fun x => by
+    have := (AlgebraicGeometry.Smooth.isDomain_and_isIntegrallyClosed_stalk f x).1
     infer_instance
   exact isReduced_of_isReduced_stalk G
 
@@ -99,9 +95,9 @@ theorem main [IsAlgClosed k] {G : Scheme.{u}} (f : G ⟶ Spec (CommRingCat.of k)
       a.act γ (GoodReductionJacobian.schemeHomOverComp t (Category.comp_id t) P₀) hd =
         GoodReductionJacobian.schemeHomOverComp t (Category.comp_id t) P₀ := by
 
-  haveI : IrreducibleSpace G := irreducibleSpace_of_connectedSpace f L
-  haveI : IsReduced G := isReduced_of_smooth f
-  haveI : JacobsonSpace G := LocallyOfFiniteType.jacobsonSpace f
+  have : IrreducibleSpace G := irreducibleSpace_of_connectedSpace f L
+  have : IsReduced G := isReduced_of_smooth f
+  have : JacobsonSpace G := LocallyOfFiniteType.jacobsonSpace f
 
   obtain ⟨s, hs_fst, hs_snd⟩ : ∃ s : G ⟶ pullback f p,
       s ≫ pullback.fst f p = 𝟙 G ∧ s ≫ pullback.snd f p = f ≫ P₀.1 :=
@@ -222,7 +218,7 @@ theorem main [IsAlgClosed k] {G : Scheme.{u}} (f : G ⟶ Spec (CommRingCat.of k)
       rw [← cancel_mono a.dom.ι, liftDom_ι, Category.assoc, hs', hpair]
     rw [act_coe, hl, Category.assoc]
   have hoc : o = f ≫ P₀.1 := by
-    haveI : LocallyOfFiniteType (o ≫ p) := by rw [ho_p]; infer_instance
+    have : LocallyOfFiniteType (o ≫ p) := by rw [ho_p]; infer_instance
     refine ext_of_apply_eq p Set.univ isOpen_univ.isLocallyClosed dense_univ ?_ (by rw [ho_p, hc_p])
     intro g _ hgc
     let gk : SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) f :=

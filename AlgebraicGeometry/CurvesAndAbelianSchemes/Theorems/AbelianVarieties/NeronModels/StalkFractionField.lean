@@ -1,13 +1,5 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModel.WeakNeronModel
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.PresheafExteriorPower
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.Determinant
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionsTensor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.KaehlerModule
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModel.TopFormOrder
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModel.MinimalComponentReadings
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.GenericFibreOpenImmersion
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.StalkNormalDiscreteValuation
@@ -56,22 +48,22 @@ theorem solution
   ·
     apply pullback.hom_ext
     · apply pullback.hom_ext
-      · simp only [Category.assoc, Category.id_comp, reassoc_of% hI1, reassoc_of% hA1, hA1,
+      · simp only [Category.assoc, Category.id_comp, reassoc_of% hI1, hA1,
           pullback.lift_fst_assoc, pullback.lift_fst]
-      · simp only [Category.assoc, Category.id_comp, reassoc_of% hI1, reassoc_of% hA2, hA2,
-          pullback.lift_snd_assoc, pullback.lift_fst_assoc, pullback.lift_fst]
-    · simp only [Category.assoc, Category.id_comp, reassoc_of% hI2, hI2,
+      · simp only [Category.assoc, Category.id_comp, reassoc_of% hI1, hA2,
+          pullback.lift_snd_assoc, pullback.lift_fst]
+    · simp only [Category.assoc, Category.id_comp, hI2,
         pullback.lift_fst_assoc, pullback.lift_snd]
   ·
     apply pullback.hom_ext
     · apply pullback.hom_ext
-      · simp only [Category.assoc, Category.id_comp, pullback.lift_fst_assoc, pullback.lift_fst,
+      · simp only [Category.assoc, Category.id_comp, pullback.lift_fst,
           reassoc_of% hI1, hA1]
       · simp only [Category.assoc, Category.id_comp, pullback.lift_fst_assoc, pullback.lift_snd, hI2]
     · apply pullback.hom_ext
       · simp only [Category.assoc, Category.id_comp, pullback.lift_snd_assoc, pullback.lift_fst,
           reassoc_of% hI1, hA2]
-      · simp only [Category.assoc, Category.id_comp, pullback.lift_snd_assoc, pullback.lift_snd, hI2]
+      · simp only [Category.assoc, Category.id_comp, pullback.lift_snd, hI2]
         exact pullback.condition
 end S_AlgebraicGeometry_isIso_lift_baseChange_fst_baseChange_snd
 end FermatProofs
@@ -276,7 +268,7 @@ theorem isOpenImmersion_opensRange_ι_comp_translate
       (pullback.lift (pullback.fst (pullback.fst z f ≫ z) (specGenericFibreInclusion R K) ≫ pullback.snd z f) (pullback.snd (pullback.fst z f ≫ z) (specGenericFibreInclusion R K))
         (by rw [Category.assoc, ← pullback.condition (f := z) (g := f)]; exact pullback.condition))
       (by rw [pullback.lift_snd, pullback.lift_snd])
-  haveI hβ : IsIso β := AlgebraicGeometry.isIso_lift_baseChange_fst_baseChange_snd z f (specGenericFibreInclusion R K)
+  have hβ : IsIso β := AlgebraicGeometry.isIso_lift_baseChange_fst_baseChange_snd z f (specGenericFibreInclusion R K)
   let βY : pullback (pullback.fst z fY ≫ z) (specGenericFibreInclusion R K) ⟶ pullback (pullback.snd z (specGenericFibreInclusion R K)) (pullback.snd fY (specGenericFibreInclusion R K)) :=
     pullback.lift
       (pullback.lift (pullback.fst (pullback.fst z fY ≫ z) (specGenericFibreInclusion R K) ≫ pullback.fst z fY) (pullback.snd (pullback.fst z fY ≫ z) (specGenericFibreInclusion R K))
@@ -284,7 +276,7 @@ theorem isOpenImmersion_opensRange_ι_comp_translate
       (pullback.lift (pullback.fst (pullback.fst z fY ≫ z) (specGenericFibreInclusion R K) ≫ pullback.snd z fY) (pullback.snd (pullback.fst z fY ≫ z) (specGenericFibreInclusion R K))
         (by rw [Category.assoc, ← pullback.condition (f := z) (g := fY)]; exact pullback.condition))
       (by rw [pullback.lift_snd, pullback.lift_snd])
-  haveI hβY : IsIso βY := AlgebraicGeometry.isIso_lift_baseChange_fst_baseChange_snd z fY (specGenericFibreInclusion R K)
+  have hβY : IsIso βY := AlgebraicGeometry.isIso_lift_baseChange_fst_baseChange_snd z fY (specGenericFibreInclusion R K)
 
   let mapE : pullback (pullback.snd z (specGenericFibreInclusion R K)) (pullback.snd f (specGenericFibreInclusion R K)) ⟶ pullback (pullback.snd z (specGenericFibreInclusion R K)) gK :=
     pullback.map (pullback.snd z (specGenericFibreInclusion R K)) (pullback.snd f (specGenericFibreInclusion R K)) (pullback.snd z (specGenericFibreInclusion R K)) gK (𝟙 _) e.1 (𝟙 _)
@@ -323,7 +315,6 @@ theorem isOpenImmersion_opensRange_ι_comp_translate
         apply Subtype.ext
         simp only [GoodReductionJacobian.schemeHomOverComp_coe, NeronModelInfra.schemeHomOverComp_coe,
           genericFibreRestrict, Category.assoc, mapE, β, pullback.lift_fst_assoc, Category.id_comp]
-        all_goals rfl
       have hB : GoodReductionJacobian.schemeHomOverComp (β ≫ mapE) hψ
             ⟨pullback.snd (pullback.snd z (specGenericFibreInclusion R K)) gK, pullback.condition.symm⟩ =
           NeronModelInfra.schemeHomOverComp
@@ -331,36 +322,29 @@ theorem isOpenImmersion_opensRange_ι_comp_translate
         apply Subtype.ext
         simp only [GoodReductionJacobian.schemeHomOverComp_coe, NeronModelInfra.schemeHomOverComp_coe,
           genericFibreRestrict, Category.assoc, mapE, β, pullback.lift_snd_assoc, pullback.lift_snd]
-        all_goals rfl
       rw [hA, hB] at nat
 
       have eL : (w ≫ βY ≫ mapEY) ≫ pullback.snd (pullback.snd z (specGenericFibreInclusion R K)) gK =
           (NeronModelInfra.schemeHomOverComp (genericFibreRestrict R K fY (U₀.ι ≫ pullback.fst z f ≫ z) τ₀) eY).1 := by
-        simp only [NeronModelInfra.schemeHomOverComp_coe, genericFibreRestrict, Category.assoc, mapEY,
-          pullback.lift_snd_assoc, pullback.lift_snd]
+        simp only [NeronModelInfra.schemeHomOverComp_coe, genericFibreRestrict, Category.assoc, mapEY, pullback.lift_snd]
         simp only [← Category.assoc]
         congr 1
         apply pullback.hom_ext
-        · simp only [Category.assoc, pullback.map, pullback.lift_fst, pullback.lift_snd, pullback.lift_fst_assoc,
-            pullback.lift_snd_assoc, βY, w, hv₂]
-          all_goals rfl
-        · simp only [Category.assoc, pullback.map, pullback.lift_fst, pullback.lift_snd, pullback.lift_fst_assoc,
-            pullback.lift_snd_assoc, βY, w, Category.comp_id]
-          all_goals rfl
+        · simp only [Category.assoc, pullback.map, pullback.lift_fst, pullback.lift_snd, pullback.lift_fst_assoc, βY, w, hv₂]
+        · simp only [Category.assoc, pullback.map, pullback.lift_snd, βY, w, Category.comp_id]
       rw [eL, hτ₀]
       simp only [Category.assoc, hσ₂]
       rw [← nat]
       simp only [Category.assoc, mapU]
-      all_goals rfl
 
-  haveI : IsOpenImmersion (mapU ≫ β ≫ mapE ≫ σ.hom) := inferInstance
+  have : IsOpenImmersion (mapU ≫ β ≫ mapE ≫ σ.hom) := inferInstance
   have hwc : IsOpenImmersion (w ≫ βY ≫ mapEY) := by rw [key]; infer_instance
-  haveI : IsOpenImmersion (βY ≫ mapEY) := inferInstance
+  have : IsOpenImmersion (βY ≫ mapEY) := inferInstance
   have hw : IsOpenImmersion w := IsOpenImmersion.of_comp w (βY ≫ mapEY)
 
   have h4 : pullback.fst (U₀.ι ≫ pullback.fst z f ≫ z) (specGenericFibreInclusion R K) ≫ v = w ≫ pullback.fst (pullback.fst z fY ≫ z) (specGenericFibreInclusion R K) := by
     simp only [w, pullback.lift_fst]
-  haveI h5 : IsOpenImmersion (pullback.fst (U₀.ι ≫ pullback.fst z f ≫ z) (specGenericFibreInclusion R K) ≫ v) := by rw [h4]; infer_instance
+  have h5 : IsOpenImmersion (pullback.fst (U₀.ι ≫ pullback.fst z f ≫ z) (specGenericFibreInclusion R K) ≫ v) := by rw [h4]; infer_instance
   have h6 : (pullback.fst (U₀.ι ≫ pullback.fst z f ≫ z) (specGenericFibreInclusion R K)).opensRange.ι ≫ v =
       (pullback.fst (U₀.ι ≫ pullback.fst z f ≫ z) (specGenericFibreInclusion R K)).isoOpensRange.inv ≫ pullback.fst (U₀.ι ≫ pullback.fst z f ≫ z) (specGenericFibreInclusion R K) ≫ v := by
     rw [Scheme.Hom.isoOpensRange_inv_comp_assoc]
@@ -380,7 +364,7 @@ theorem exists_mem_opensRange_fst_specializes
     {S : Scheme.{u}} (s : S ⟶ Spec (CommRingCat.of R)) [Flat s] (x : S) :
     ∃ x' : S, x' ∈ (pullback.fst s (specGenericFibreInclusion R K)).opensRange ∧ x' ⤳ x := by
   obtain ⟨ϖ, hϖ⟩ := IsDiscreteValuationRing.exists_irreducible R
-  let ξ : PrimeSpectrum R := ⟨⊥, Ideal.bot_prime⟩
+  let ξ : PrimeSpectrum R := ⟨⊥, Ideal.isPrime_bot⟩
   have hξ : (ξ : Spec (CommRingCat.of R)) ⤳ s.base x :=
     (PrimeSpectrum.le_iff_specializes ξ (s.base x)).mp bot_le
   obtain ⟨x', hx', hx'ξ⟩ := Flat.generalizingMap s hξ
@@ -431,8 +415,8 @@ theorem solution
       letI : Algebra ((pullback z T.f).presheaf.stalk (v.base ⟨η, hηU⟩)) (FractionRing ((U₀ : Scheme.{u}).presheaf.stalk ⟨η, hηU⟩)) :=
         ((algebraMap ((U₀ : Scheme.{u}).presheaf.stalk ⟨η, hηU⟩) (FractionRing ((U₀ : Scheme.{u}).presheaf.stalk ⟨η, hηU⟩))).comp (v.stalkMap ⟨η, hηU⟩).hom).toAlgebra
       IsFractionRing ((pullback z T.f).presheaf.stalk (v.base ⟨η, hηU⟩)) (FractionRing ((U₀ : Scheme.{u}).presheaf.stalk ⟨η, hηU⟩)) := by
-  haveI hTs : Smooth T.f := T.smooth
-  haveI hTe : IsOpenImmersion T.e.1 := T.isOpenImmersion
+  have hTs : Smooth T.f := T.smooth
+  have hTe : IsOpenImmersion T.e.1 := T.isOpenImmersion
 
   have hD1 : IsDomain ((U₀ : Scheme.{u}).presheaf.stalk ⟨η, hηU⟩) :=
     (AlgebraicGeometry.Smooth.isDomain_and_isIntegrallyClosed_stalk_of_isDiscreteValuationRing R
@@ -445,7 +429,7 @@ theorem solution
   obtain ⟨x', hx'U, hx'η⟩ :=
     exists_mem_opensRange_fst_specializes K (U₀.ι ≫ pullback.fst z f ≫ z) ⟨η, hηU⟩
 
-  haveI := isOpenImmersion_opensRange_ι_comp_translate K LXK X f e Z z uK T.Y T.f T.e U₀ τ₀ hτ₀ v hv₁ hv₂
+  have := isOpenImmersion_opensRange_ι_comp_translate K LXK X f e Z z uK T.Y T.f T.e U₀ τ₀ hτ₀ v hv₁ hv₂
   exact AlgebraicGeometry.isFractionRing_stalk_fractionRing_stalk_of_isOpenImmersion_restrict v ⟨η, hηU⟩
     (pullback.fst (U₀.ι ≫ pullback.fst z f ≫ z) (specGenericFibreInclusion R K)).opensRange ⟨x', hx'U, hx'η⟩
 end StalkFractionFieldTranslation

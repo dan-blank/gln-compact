@@ -24,7 +24,7 @@ theorem false_of_ringHom_field {k : Type} [Field k] (sk : S →+* k) : False := 
 
 scoped instance subsingleton_pts {A T : Scheme.{0}} (f : A ⟶ Spec (CommRingCat.of S)) (t : T ⟶ Spec (CommRingCat.of S)) :
     Subsingleton (SchemeHomOver t f) := by
-  haveI := isEmpty_of_over S t
+  have := isEmpty_of_over S t
   exact ⟨fun x y => Subtype.ext ((isInitialOfIsEmpty (X := T)).hom_ext _ _)⟩
 
 noncomputable def pt {A T : Scheme.{0}} (f : A ⟶ Spec (CommRingCat.of S)) (t : T ⟶ Spec (CommRingCat.of S)) :
@@ -50,10 +50,10 @@ theorem solution
     (g N n : ℕ) (S : Type) [CommRing S] [Subsingleton S] :
     Nonempty (FramedPolarisedAbelianScheme g N n S) := by
   classical
-  haveI hS : IsEmpty ↥(Spec (CommRingCat.of S)) := EmptyFramedAux.isEmpty_spec S
+  have hS : IsEmpty ↥(Spec (CommRingCat.of S)) := EmptyFramedAux.isEmpty_spec S
   let A : Scheme.{0} := ∅
   let f : A ⟶ Spec (CommRingCat.of S) := Scheme.emptyTo _
-  haveI : IsIso f := isIso_of_isEmpty f
+  have : IsIso f := isIso_of_isEmpty f
   let L : RelativeGroupLaw S f := EmptyFramedAux.law S f
   have hbundle : AbelianSchemePropertyBundle S f :=
     { smooth := inferInstance
@@ -70,7 +70,7 @@ theorem solution
       toProj_π := Scheme.empty_ext _ _
       frame := by
         intro i V hV
-        haveI := hΓ V
+        have := hΓ V
         exact ⟨fun a b _ => Subsingleton.elim _ _, fun m => ⟨0, Subsingleton.elim _ _⟩⟩
       app_ratio_smul := by
         intro i j
@@ -81,14 +81,14 @@ theorem solution
       toProj_π := Scheme.empty_ext _ _
       frame := by
         intro i V hV
-        haveI := hΓ V
+        have := hΓ V
         exact ⟨fun a b _ => Subsingleton.elim _ _, fun m => ⟨0, Subsingleton.elim _ _⟩⟩
       app_ratio_smul := by
         intro i j
         exact (hΓ _).elim _ _ }
   have hpres : Scheme.Modules.ClosedImmersionBySections pol f := ⟨0, 𝔓₀, inferInstance⟩
   have hbasis : Scheme.Modules.IsSectionBasis f pol 𝔓.σ := by
-    haveI := hΓ ⊤
+    have := hΓ ⊤
     refine ⟨fun a b _ => Subsingleton.elim _ _, fun m => ⟨fun _ => 0, Subsingleton.elim _ _⟩⟩
   let u : FramedPolarisedAbelianScheme g N n S :=
     { A := A

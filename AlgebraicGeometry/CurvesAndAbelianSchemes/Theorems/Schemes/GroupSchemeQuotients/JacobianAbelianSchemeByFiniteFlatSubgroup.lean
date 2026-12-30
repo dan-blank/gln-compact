@@ -1,13 +1,9 @@
-import Mathlib
 import ForMathlib.Compatibility.Declarations
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawAction
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Morphisms.FiniteLocallyFreeQuotientBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawFibre
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.RelativeGroupLaw.JacobianSmoothOfGeometricallyReduced
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IntegralReduced.ReducedOfSmooth
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawKernel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Quotients.FiniteFlatEquivalenceRelation
 section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_finiteLocallyFree_equivalenceRelation_action
@@ -31,7 +27,7 @@ variable {R : Type u} [CommRing R] {J : Scheme.{u}} {f : J ⟶ Spec (CommRingCat
 
 theorem one_natural {T T' : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (t' : T' ⟶ Spec (CommRingCat.of R))
     (ψ : T' ⟶ T) (hψ : ψ ≫ t = t') : GoodReductionJacobian.schemeHomOverComp ψ hψ (L.one t) = L.one t' := by
-  letI := L.pointGroup t'
+  let := L.pointGroup t'
   have h := L.mul_natural t t' ψ hψ (L.one t) (L.one t)
   rw [L.one_mul] at h
   have h' : (GoodReductionJacobian.schemeHomOverComp ψ hψ (L.one t) : SchemeHomOver t' f) =
@@ -41,20 +37,20 @@ theorem one_natural {T T' : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (t' 
 theorem inv_natural {T T' : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (t' : T' ⟶ Spec (CommRingCat.of R))
     (ψ : T' ⟶ T) (hψ : ψ ≫ t = t') (x : SchemeHomOver t f) :
     GoodReductionJacobian.schemeHomOverComp ψ hψ (L.inv t x) = L.inv t' (GoodReductionJacobian.schemeHomOverComp ψ hψ x) := by
-  letI := L.pointGroup t'
+  let := L.pointGroup t'
   have h := L.mul_natural t t' ψ hψ (L.inv t x) x
   rw [L.inv_mul_cancel, one_natural] at h
   exact (eq_inv_of_mul_eq_one_left h.symm : _)
 
 theorem mul_inv_mul_cancel_left {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (a b : SchemeHomOver t f) :
     (L.mul t (L.inv t a) (L.mul t a b)).1 = (𝟙 T ≫ b.1) := by
-  letI := L.pointGroup t
+  let := L.pointGroup t
   rw [Category.id_comp]
   exact congrArg Subtype.val (inv_mul_cancel_left a b)
 
 theorem mul_mul_inv_cancel_left {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (a b : SchemeHomOver t f) :
     (L.mul t a (L.mul t (L.inv t a) b)).1 = (𝟙 T ≫ b.1) := by
-  letI := L.pointGroup t
+  let := L.pointGroup t
   rw [Category.id_comp]
   exact congrArg Subtype.val (mul_inv_cancel_left a b)
 
@@ -111,7 +107,7 @@ theorem shear_unshear : shear L ι ≫ unshear L ι = 𝟙 _ := by
   apply pullback.hom_ext
   · rw [Category.assoc, unshear_fst, shear_fst, Category.id_comp]
   · rw [Category.assoc, unshear_snd, Category.id_comp, comp_actInv]
-    letI := L.pointGroup (shear L ι ≫ RelativeGroupLaw.actionSource f ι)
+    let := L.pointGroup (shear L ι ≫ RelativeGroupLaw.actionSource f ι)
     have he : GoodReductionJacobian.schemeHomOverComp (shear L ι) rfl (ePt L ι) =
         (⟨pullback.fst _ _ ≫ ι, by rw [shear_src, Category.assoc, pullback.condition]⟩ : SchemeHomOver _ f) :=
       Subtype.ext (by
@@ -137,7 +133,7 @@ theorem unshear_shear : unshear L ι ≫ shear L ι = 𝟙 _ := by
   apply pullback.hom_ext
   · rw [Category.assoc, shear_fst, unshear_fst, Category.id_comp]
   · rw [Category.assoc, shear_snd, Category.id_comp, comp_action]
-    letI := L.pointGroup (unshear L ι ≫ RelativeGroupLaw.actionSource f ι)
+    let := L.pointGroup (unshear L ι ≫ RelativeGroupLaw.actionSource f ι)
     have he : GoodReductionJacobian.schemeHomOverComp (unshear L ι) rfl (ePt L ι) =
         (⟨pullback.fst _ _ ≫ ι, by rw [unshear_src, Category.assoc, pullback.condition]⟩ : SchemeHomOver _ f) :=
       Subtype.ext (by
@@ -218,7 +214,7 @@ theorem comp_action_pt {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (e :
 
 theorem cancel_aux {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (A₁ A₂ X : SchemeHomOver t f)
     (h : L.mul t A₁ X = L.mul t A₂ X) : A₁ = A₂ := by
-  letI := L.pointGroup t
+  let := L.pointGroup t
   change A₁ * X = A₂ * X at h
   exact mul_right_cancel h
 
@@ -246,7 +242,7 @@ theorem rel_iff {T : Scheme.{u}} (x y : T ⟶ J) :
   · rintro ⟨φ, rfl, rfl⟩
     refine ⟨φ ≫ pullback.fst _ _, by rw [Category.assoc, pullback.condition, Category.assoc], ?_⟩
     rw [comp_action' L ι ((φ ≫ pullback.snd _ _) ≫ f) φ (Category.assoc _ _ _).symm]
-    congr 2 <;> exact Subtype.ext (by simp only [Category.assoc])
+    congr 2
   · rintro ⟨e, he, rfl⟩
     exact ⟨pt ι e x he, pt_snd ι e x he, comp_action_pt L ι (x ≫ f) e ⟨x, rfl⟩ he he⟩
 
@@ -264,14 +260,14 @@ theorem equivalence (T : Scheme.{u}) :
   refine ⟨fun x => ?_, fun {x y} h => ?_, fun {x y z} h₁ h₂ => ?_⟩
   ·
     obtain ⟨e, he⟩ := hE_one (x ≫ f)
-    letI := L.pointGroup (x ≫ f)
+    let := L.pointGroup (x ≫ f)
     have he' : e ≫ ι ≫ f = x ≫ f := by rw [← Category.assoc, he]; exact (L.one (x ≫ f)).2
     refine ⟨e, he', ?_⟩
     have : (⟨e ≫ ι, he'⟩ : SchemeHomOver (x ≫ f) f) = L.one (x ≫ f) := Subtype.ext he
     rw [this, L.one_mul]
   ·
     obtain ⟨e, he, rfl⟩ := h
-    letI := L.pointGroup (x ≫ f)
+    let := L.pointGroup (x ≫ f)
     obtain ⟨e', he'⟩ := hE_inv (x ≫ f) ⟨e ≫ ι, he⟩ ⟨e, rfl⟩
     have hbase : (L.mul (x ≫ f) ⟨e ≫ ι, he⟩ ⟨x, rfl⟩).1 ≫ f = x ≫ f := (L.mul _ _ _).2
     have he'f : e' ≫ ι ≫ f = (L.mul (x ≫ f) ⟨e ≫ ι, he⟩ ⟨x, rfl⟩).1 ≫ f := by
@@ -292,7 +288,7 @@ theorem equivalence (T : Scheme.{u}) :
   ·
     obtain ⟨e₁, he₁, rfl⟩ := h₁
     obtain ⟨e₂, he₂, rfl⟩ := h₂
-    letI := L.pointGroup (x ≫ f)
+    let := L.pointGroup (x ≫ f)
     have hbase : (L.mul (x ≫ f) ⟨e₁ ≫ ι, he₁⟩ ⟨x, rfl⟩).1 ≫ f = x ≫ f := (L.mul _ _ _).2
     have he₂' : e₂ ≫ ι ≫ f = x ≫ f := by rw [he₂, hbase]
     obtain ⟨e, he⟩ := hE_mul (x ≫ f) ⟨e₂ ≫ ι, he₂'⟩ ⟨e₁ ≫ ι, he₁⟩ ⟨e₂, rfl⟩ ⟨e₁, rfl⟩
@@ -321,7 +317,7 @@ variable {R : Type u} [CommRing R] {J : Scheme.{u}} {f : J ⟶ Spec (CommRingCat
 theorem orbit_subset (hAF : ∀ S : Finset J, ∃ U : J.Opens, IsAffineOpen U ∧ ∀ x ∈ S, x ∈ U) (x : J) :
     ∃ U : J.Opens, IsAffineOpen U ∧ ∀ r : ↑(pullback (ι ≫ f) f), (pullback.snd (ι ≫ f) f) r = x → (L.action ι) r ∈ U := by
   classical
-  have hfin : ((pullback.snd (ι ≫ f) f) ⁻¹' {x}).Finite := IsFinite.finite_preimage_singleton _ x
+  have hfin : ((pullback.snd (ι ≫ f) f) ⁻¹' {x}).Finite := Scheme.Hom.finite_preimage_singleton _ x
   obtain ⟨U, hU, hmem⟩ := hAF (hfin.image (L.action ι)).toFinset
   refine ⟨U, hU, fun r hr => hmem _ ?_⟩
   rw [Set.Finite.mem_toFinset]
@@ -419,7 +415,7 @@ variable {R : Type u} [CommRing R] {J : Scheme.{u}} {f : J ⟶ Spec (CommRingCat
 
 theorem one_natural {T T' : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (t' : T' ⟶ Spec (CommRingCat.of R))
     (ψ : T' ⟶ T) (hψ : ψ ≫ t = t') : GoodReductionJacobian.schemeHomOverComp ψ hψ (L.one t) = L.one t' := by
-  letI := L.pointGroup t'
+  let := L.pointGroup t'
   have h := L.mul_natural t t' ψ hψ (L.one t) (L.one t)
   rw [L.one_mul] at h
   have h' : (GoodReductionJacobian.schemeHomOverComp ψ hψ (L.one t) : SchemeHomOver t' f) =
@@ -429,20 +425,20 @@ theorem one_natural {T T' : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (t' 
 theorem inv_natural {T T' : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (t' : T' ⟶ Spec (CommRingCat.of R))
     (ψ : T' ⟶ T) (hψ : ψ ≫ t = t') (x : SchemeHomOver t f) :
     GoodReductionJacobian.schemeHomOverComp ψ hψ (L.inv t x) = L.inv t' (GoodReductionJacobian.schemeHomOverComp ψ hψ x) := by
-  letI := L.pointGroup t'
+  let := L.pointGroup t'
   have h := L.mul_natural t t' ψ hψ (L.inv t x) x
   rw [L.inv_mul_cancel, one_natural] at h
   exact (eq_inv_of_mul_eq_one_left h.symm : _)
 
 theorem mul_inv_mul_cancel_left {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (a b : SchemeHomOver t f) :
     (L.mul t (L.inv t a) (L.mul t a b)).1 = (𝟙 T ≫ b.1) := by
-  letI := L.pointGroup t
+  let := L.pointGroup t
   rw [Category.id_comp]
   exact congrArg Subtype.val (inv_mul_cancel_left a b)
 
 theorem mul_mul_inv_cancel_left {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (a b : SchemeHomOver t f) :
     (L.mul t a (L.mul t (L.inv t a) b)).1 = (𝟙 T ≫ b.1) := by
-  letI := L.pointGroup t
+  let := L.pointGroup t
   rw [Category.id_comp]
   exact congrArg Subtype.val (mul_inv_cancel_left a b)
 
@@ -501,7 +497,7 @@ theorem shear_unshear : shear L ι ≫ unshear L ι = 𝟙 _ := by
   apply pullback.hom_ext
   · rw [Category.assoc, unshear_fst, shear_fst, Category.id_comp]
   · rw [Category.assoc, unshear_snd, Category.id_comp, comp_actInv]
-    letI := L.pointGroup (shear L ι ≫ RelativeGroupLaw.actionSource f ι)
+    let := L.pointGroup (shear L ι ≫ RelativeGroupLaw.actionSource f ι)
     have he : GoodReductionJacobian.schemeHomOverComp (shear L ι) rfl (ePt L ι) =
         (⟨pullback.fst _ _ ≫ ι, by rw [shear_src, Category.assoc, pullback.condition]⟩ : SchemeHomOver _ f) :=
       Subtype.ext (by
@@ -527,7 +523,7 @@ theorem unshear_shear : unshear L ι ≫ shear L ι = 𝟙 _ := by
   apply pullback.hom_ext
   · rw [Category.assoc, shear_fst, unshear_fst, Category.id_comp]
   · rw [Category.assoc, shear_snd, Category.id_comp, comp_action]
-    letI := L.pointGroup (unshear L ι ≫ RelativeGroupLaw.actionSource f ι)
+    let := L.pointGroup (unshear L ι ≫ RelativeGroupLaw.actionSource f ι)
     have he : GoodReductionJacobian.schemeHomOverComp (unshear L ι) rfl (ePt L ι) =
         (⟨pullback.fst _ _ ≫ ι, by rw [unshear_src, Category.assoc, pullback.condition]⟩ : SchemeHomOver _ f) :=
       Subtype.ext (by
@@ -608,7 +604,7 @@ theorem comp_action_pt {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (e :
 
 theorem cancel_aux {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (A₁ A₂ X : SchemeHomOver t f)
     (h : L.mul t A₁ X = L.mul t A₂ X) : A₁ = A₂ := by
-  letI := L.pointGroup t
+  let := L.pointGroup t
   change A₁ * X = A₂ * X at h
   exact mul_right_cancel h
 
@@ -636,7 +632,7 @@ theorem rel_iff {T : Scheme.{u}} (x y : T ⟶ J) :
   · rintro ⟨φ, rfl, rfl⟩
     refine ⟨φ ≫ pullback.fst _ _, by rw [Category.assoc, pullback.condition, Category.assoc], ?_⟩
     rw [comp_action' L ι ((φ ≫ pullback.snd _ _) ≫ f) φ (Category.assoc _ _ _).symm]
-    congr 2 <;> exact Subtype.ext (by simp only [Category.assoc])
+    congr 2
   · rintro ⟨e, he, rfl⟩
     exact ⟨pt ι e x he, pt_snd ι e x he, comp_action_pt L ι (x ≫ f) e ⟨x, rfl⟩ he he⟩
 
@@ -654,14 +650,14 @@ theorem equivalence (T : Scheme.{u}) :
   refine ⟨fun x => ?_, fun {x y} h => ?_, fun {x y z} h₁ h₂ => ?_⟩
   ·
     obtain ⟨e, he⟩ := hE_one (x ≫ f)
-    letI := L.pointGroup (x ≫ f)
+    let := L.pointGroup (x ≫ f)
     have he' : e ≫ ι ≫ f = x ≫ f := by rw [← Category.assoc, he]; exact (L.one (x ≫ f)).2
     refine ⟨e, he', ?_⟩
     have : (⟨e ≫ ι, he'⟩ : SchemeHomOver (x ≫ f) f) = L.one (x ≫ f) := Subtype.ext he
     rw [this, L.one_mul]
   ·
     obtain ⟨e, he, rfl⟩ := h
-    letI := L.pointGroup (x ≫ f)
+    let := L.pointGroup (x ≫ f)
     obtain ⟨e', he'⟩ := hE_inv (x ≫ f) ⟨e ≫ ι, he⟩ ⟨e, rfl⟩
     have hbase : (L.mul (x ≫ f) ⟨e ≫ ι, he⟩ ⟨x, rfl⟩).1 ≫ f = x ≫ f := (L.mul _ _ _).2
     have he'f : e' ≫ ι ≫ f = (L.mul (x ≫ f) ⟨e ≫ ι, he⟩ ⟨x, rfl⟩).1 ≫ f := by
@@ -682,7 +678,7 @@ theorem equivalence (T : Scheme.{u}) :
   ·
     obtain ⟨e₁, he₁, rfl⟩ := h₁
     obtain ⟨e₂, he₂, rfl⟩ := h₂
-    letI := L.pointGroup (x ≫ f)
+    let := L.pointGroup (x ≫ f)
     have hbase : (L.mul (x ≫ f) ⟨e₁ ≫ ι, he₁⟩ ⟨x, rfl⟩).1 ≫ f = x ≫ f := (L.mul _ _ _).2
     have he₂' : e₂ ≫ ι ≫ f = x ≫ f := by rw [he₂, hbase]
     obtain ⟨e, he⟩ := hE_mul (x ≫ f) ⟨e₂ ≫ ι, he₂'⟩ ⟨e₁ ≫ ι, he₁⟩ ⟨e₂, rfl⟩ ⟨e₁, rfl⟩
@@ -711,7 +707,7 @@ variable {R : Type u} [CommRing R] {J : Scheme.{u}} {f : J ⟶ Spec (CommRingCat
 theorem orbit_subset (hAF : ∀ S : Finset J, ∃ U : J.Opens, IsAffineOpen U ∧ ∀ x ∈ S, x ∈ U) (x : J) :
     ∃ U : J.Opens, IsAffineOpen U ∧ ∀ r : ↑(pullback (ι ≫ f) f), (pullback.snd (ι ≫ f) f) r = x → (L.action ι) r ∈ U := by
   classical
-  have hfin : ((pullback.snd (ι ≫ f) f) ⁻¹' {x}).Finite := IsFinite.finite_preimage_singleton _ x
+  have hfin : ((pullback.snd (ι ≫ f) f) ⁻¹' {x}).Finite := Scheme.Hom.finite_preimage_singleton _ x
   obtain ⟨U, hU, hmem⟩ := hAF (hfin.image (L.action ι)).toFinset
   refine ⟨U, hU, fun r hr => hmem _ ?_⟩
   rw [Set.Finite.mem_toFinset]
@@ -940,13 +936,11 @@ theorem cond_one : pullback.fst (pullback.snd f f) (pullback.snd (ι ≫ f) f) �
     change tOne L ι ≫ pullback.snd f f = _
     rw [tOne_snd, ActionGroupoid.comp_action' L ι t _ (by
       change pullback.snd _ _ ≫ pullback.snd (ι ≫ f) f ≫ f = t
-      rw [← pullback.condition_assoc]; change pullback.fst _ _ ≫ pullback.snd f f ≫ f = t; rw [← pullback.condition])]
+      rw [← pullback.condition_assoc]; rw [← pullback.condition])]
     congr 2
     all_goals first
       | rfl
       | exact Subtype.ext hcond.symm
-      | exact Subtype.ext (Category.assoc _ _ _).symm
-      | exact Subtype.ext (Category.assoc _ _ _)
   rw [hX, hY, mul_act_comm L hcomm, p_act L ι p w t _ _ he]
 
 noncomputable def mOne : pullback f (g L ι p w hcoeq) ⟶ P :=
@@ -988,7 +982,7 @@ include hcomm in
 theorem cond_two :
     pullback.fst (pullback.fst f (g L ι p w hcoeq)) (pullback.snd (ι ≫ f) f) ≫ mOne L ι p w hR hcoeq hcomm =
       tTwo L ι p w hcoeq ≫ mOne L ι p w hR hcoeq hcomm := by
-  haveI := epi_c L ι p w hR hcoeq
+  have := epi_c L ι p w hR hcoeq
   rw [← cancel_epi (pullback.fst (pullback.fst (pullback.fst f (g L ι p w hcoeq)) (pullback.snd (ι ≫ f) f)) (oneP L ι p w hcoeq))]
   rw [pullback.condition_assoc, oneP_mOne, ← ψt_oneP_assoc, oneP_mOne]
 
@@ -1010,7 +1004,6 @@ theorem cond_two :
     all_goals first
       | (show (pullback.fst _ _ ≫ pullback.snd _ _) ≫ pullback.snd (ι ≫ f) f = pullback.snd _ _ ≫ pullback.fst f f
          rw [Category.assoc, x_eq])
-      | simp only [Category.assoc]
   have hY : (⟨ψt L ι p w hcoeq ≫ pullback.snd f f, by rw [← hψ, Category.assoc, pullback.condition]⟩ : SchemeHomOver t f) =
       ⟨pullback.snd _ _ ≫ pullback.snd f f, by rw [Category.assoc, ← pullback.condition]⟩ :=
     Subtype.ext (by change ψt L ι p w hcoeq ≫ pullback.snd f f = _; rw [ψt, pullback.lift_snd])
@@ -1084,7 +1077,7 @@ theorem cond_inv : pullback.snd (ι ≫ f) f ≫ (iJ L ≫ p) = L.action ι ≫ 
   rw [← Category.assoc, ← Category.assoc]
   show ((L.actionSndPoint ι).1 ≫ iJ L) ≫ p = ((L.mul t (L.actionFstPoint ι) (L.actionSndPoint ι)).1 ≫ iJ L) ≫ p
   rw [comp_invMorphism L t (L.actionSndPoint ι), comp_invMorphism L t (L.mul t (L.actionFstPoint ι) (L.actionSndPoint ι))]
-  letI := L.pointGroup t
+  let := L.pointGroup t
   obtain ⟨e', he'⟩ := hE_inv t (L.actionFstPoint ι) ⟨pullback.fst _ _, rfl⟩
   have he'f : e' ≫ ι ≫ f = t := by rw [← Category.assoc, he']; exact (L.inv t _).2
   have hpt : (⟨e' ≫ ι, he'f⟩ : SchemeHomOver t f) = L.inv t (L.actionFstPoint ι) := Subtype.ext he'
@@ -1106,15 +1099,15 @@ theorem quotientOne_over : eP L p ≫ g L ι p w hcoeq = 𝟙 _ := by rw [eP, Ca
 theorem epi_p : Epi p := Flat.epi_of_flat_of_surjective p
 
 theorem quotientInv_over : iP L ι p w hcoeq hcomm hE_inv ≫ g L ι p w hcoeq = g L ι p w hcoeq := by
-  haveI := epi_p p
+  have := epi_p p
   rw [← cancel_epi p, ← Category.assoc, projection_quotientInv, Category.assoc, p_base, invMorphism_over]
 
 include hR in
 theorem epi_productProjection : Epi (oneP L ι p w hcoeq ≫ twoP L ι p w hcoeq) := by
   obtain ⟨_, _, h1, _, h2, _, _⟩ := isPullback_and_isColimit_firstQuotientMap L ι p w hR hcoeq
   obtain ⟨_, _, h3, _, h4, _, _⟩ := isPullback_and_isColimit_secondQuotientMap L ι p w hR hcoeq
-  haveI := Flat.epi_of_flat_of_surjective (oneP L ι p w hcoeq)
-  haveI := Flat.epi_of_flat_of_surjective (twoP L ι p w hcoeq)
+  have := Flat.epi_of_flat_of_surjective (oneP L ι p w hcoeq)
+  have := Flat.epi_of_flat_of_surjective (twoP L ι p w hcoeq)
   exact epi_comp _ _
 
 theorem productProjection_fst : (oneP L ι p w hcoeq ≫ twoP L ι p w hcoeq) ≫ pullback.fst _ _ = pullback.fst f f ≫ p := by
@@ -1124,7 +1117,7 @@ theorem productProjection_snd : (oneP L ι p w hcoeq ≫ twoP L ι p w hcoeq) �
   rw [Category.assoc, twoP_snd, oneP_snd]
 
 theorem mP_over : mP L ι p w hR hcoeq hcomm ≫ g L ι p w hcoeq = pullback.fst _ _ ≫ g L ι p w hcoeq := by
-  haveI := epi_productProjection L ι p w hR hcoeq
+  have := epi_productProjection L ι p w hR hcoeq
   rw [← cancel_epi (oneP L ι p w hcoeq ≫ twoP L ι p w hcoeq), ← Category.assoc, productProjection_quotientMul, Category.assoc, p_base, mulMorphism_over,
     ← Category.assoc, productProjection_fst, Category.assoc, p_base]
 
@@ -1190,7 +1183,7 @@ theorem point_projection_quotientInv {T : Scheme.{u}} (t : T ⟶ Spec (CommRingC
 
 theorem mP_swap : pullback.lift (pullback.snd _ _) (pullback.fst _ _) pullback.condition.symm ≫ mP L ι p w hR hcoeq hcomm =
     mP L ι p w hR hcoeq hcomm := by
-  haveI := epi_productProjection L ι p w hR hcoeq
+  have := epi_productProjection L ι p w hR hcoeq
   rw [← cancel_epi (oneP L ι p w hcoeq ≫ twoP L ι p w hcoeq)]
   have hsw : (oneP L ι p w hcoeq ≫ twoP L ι p w hcoeq) ≫ pullback.lift (pullback.snd _ _) (pullback.fst _ _) pullback.condition.symm =
       pullback.lift (pullback.snd f f ≫ p) (pullback.fst f f ≫ p)
@@ -1206,7 +1199,7 @@ theorem mP_swap : pullback.lift (pullback.snd _ _) (pullback.fst _ _) pullback.c
   rfl
 
 theorem one_mul_id : pullback.lift (g L ι p w hcoeq ≫ eP L p) (𝟙 P) (structureMap_quotientOne_over L ι p w hcoeq) ≫ mP L ι p w hR hcoeq hcomm = 𝟙 P := by
-  haveI := epi_p p
+  have := epi_p p
   rw [← cancel_epi p, Category.comp_id p, ← Category.assoc]
   have h1 : p ≫ pullback.lift (g L ι p w hcoeq ≫ eP L p) (𝟙 P) (structureMap_quotientOne_over L ι p w hcoeq) =
       pullback.lift ((L.one f).1 ≫ p) ((⟨𝟙 J, Category.id_comp f⟩ : SchemeHomOver f f).1 ≫ p)
@@ -1219,7 +1212,7 @@ theorem one_mul_id : pullback.lift (g L ι p w hcoeq ≫ eP L p) (𝟙 P) (struc
   exact Category.id_comp _
 
 theorem mul_one_id : pullback.lift (𝟙 P) (g L ι p w hcoeq ≫ eP L p) (structureMap_quotientOne_over L ι p w hcoeq).symm ≫ mP L ι p w hR hcoeq hcomm = 𝟙 P := by
-  haveI := epi_p p
+  have := epi_p p
   rw [← cancel_epi p, Category.comp_id p, ← Category.assoc]
   have h1 : p ≫ pullback.lift (𝟙 P) (g L ι p w hcoeq ≫ eP L p) (structureMap_quotientOne_over L ι p w hcoeq).symm =
       pullback.lift ((⟨𝟙 J, Category.id_comp f⟩ : SchemeHomOver f f).1 ≫ p) ((L.one f).1 ≫ p)
@@ -1233,7 +1226,7 @@ theorem mul_one_id : pullback.lift (𝟙 P) (g L ι p w hcoeq ≫ eP L p) (struc
 
 theorem inv_mul_id : pullback.lift (iP L ι p w hcoeq hcomm hE_inv) (𝟙 P) (quotientInv_over_id L ι p w hcoeq hcomm hE_inv) ≫ mP L ι p w hR hcoeq hcomm =
     g L ι p w hcoeq ≫ eP L p := by
-  haveI := epi_p p
+  have := epi_p p
   rw [← cancel_epi p, ← Category.assoc, ← Category.assoc, p_base]
   have h1 : p ≫ pullback.lift (iP L ι p w hcoeq hcomm hE_inv) (𝟙 P) (quotientInv_over_id L ι p w hcoeq hcomm hE_inv) =
       pullback.lift ((L.inv f ⟨𝟙 J, Category.id_comp f⟩).1 ≫ p) ((⟨𝟙 J, Category.id_comp f⟩ : SchemeHomOver f f).1 ≫ p)
@@ -1295,8 +1288,8 @@ theorem epi_q3 : Epi (q3 L ι p w hcoeq) := by
   have e₁ : pullback.fst f f ≫ f = pp L ι p w hcoeq ≫ pullback.fst (g L ι p w hcoeq) (g L ι p w hcoeq) ≫ g L ι p w hcoeq := by
     rw [← Category.assoc, productProjection_fst, Category.assoc, p_base]
   have e₂ : f = p ≫ g L ι p w hcoeq := (p_base L ι p w hcoeq).symm
-  haveI : Flat (q3 L ι p w hcoeq) := MorphismProperty.pullbackMap (P := @Flat) hflat (inferInstance : Flat p) e₁ e₂
-  haveI : Surjective (q3 L ι p w hcoeq) := MorphismProperty.pullbackMap (P := @Surjective) hsurj (inferInstance : Surjective p) e₁ e₂
+  have : Flat (q3 L ι p w hcoeq) := MorphismProperty.pullbackMap (P := @Flat) hflat (inferInstance : Flat p) e₁ e₂
+  have : Surjective (q3 L ι p w hcoeq) := MorphismProperty.pullbackMap (P := @Surjective) hsurj (inferInstance : Surjective p) e₁ e₂
   exact Flat.epi_of_flat_of_surjective _
 
 @[reassoc] theorem q3_fst : q3 L ι p w hcoeq ≫ pullback.fst _ _ = pullback.fst _ _ ≫ pp L ι p w hcoeq := pullback.lift_fst _ _ _
@@ -1349,7 +1342,7 @@ theorem q3_β3 : q3 L ι p w hcoeq ≫ β3 L ι p w hR hcoeq hcomm = (L.mul t3 X
 
 include hcomm in
 theorem α3_eq_β3 : α3 L ι p w hR hcoeq hcomm = β3 L ι p w hR hcoeq hcomm := by
-  haveI := epi_q3 L ι p w hR hcoeq
+  have := epi_q3 L ι p w hR hcoeq
   rw [← cancel_epi (q3 L ι p w hcoeq), q3_α3, q3_β3, L.mul_assoc]
 
 end Assoc
@@ -1670,9 +1663,9 @@ p2m_open_scoped "AlgebraicGeometry.IsReduced" in
 
 theorem IsReduced.of_flat_of_surjective {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat f] [Surjective f]
     [IsReduced X] : IsReduced Y := by
-  haveI : ∀ y : Y, _root_.IsReduced (Y.presheaf.stalk y) := fun y => by
+  have : ∀ y : Y, _root_.IsReduced (Y.presheaf.stalk y) := fun y => by
     obtain ⟨x, rfl⟩ := f.surjective y
-    haveI : _root_.IsReduced (X.presheaf.stalk x) := isReduced_stalk_of_isReduced X x
+    have : _root_.IsReduced (X.presheaf.stalk x) := isReduced_stalk_of_isReduced X x
     exact isReduced_of_injective (f.stalkMap x).hom (Flat.stalkMap_faithfullyFlat f x).injective
   exact isReduced_of_isReduced_stalk Y
 
@@ -1688,7 +1681,7 @@ private theorem _root_.AlgebraicGeometry.GeometricallyReduced.of_comp_of_flat_of
 
   have norms_le_uniformBound : IsPullback (pullback.fst p fst) (pullback.snd p fst ≫ snd) (p ≫ g) y :=
     (h1.flip.paste_horiz hsq.flip).flip
-  haveI : IsReduced (pullback p fst) := GeometricallyReduced.geometrically_isReduced (f := p ≫ g) y _ _ norms_le_uniformBound
+  have : IsReduced (pullback p fst) := GeometricallyReduced.geometrically_isReduced (f := p ≫ g) y _ _ norms_le_uniformBound
   exact IsReduced.of_flat_of_surjective (pullback.snd p fst)
 
 end GeometricallyReduced
@@ -1711,7 +1704,7 @@ p2m_open_scoped "AlgebraicGeometry.GeometricallyReduced" in
 
 theorem GeometricallyReduced.of_smooth {X S : Scheme.{u}} (f : X ⟶ S) [Smooth f] : GeometricallyReduced f := by
   refine ⟨fun K _ y Z fst snd hsq => ?_⟩
-  haveI : Smooth snd := MorphismProperty.of_isPullback (P := @Smooth) hsq ‹Smooth f›
+  have : Smooth snd := MorphismProperty.of_isPullback (P := @Smooth) hsq ‹Smooth f›
   exact isReduced_of_smooth_of_field snd
 
 p2m_open_scoped "AlgebraicGeometry.GeometricallyReduced" in
@@ -1768,7 +1761,7 @@ theorem IsSeparated.of_isClosed_range_mapDesc [Surjective p] [UniversallyClosed 
   have hclosed : IsClosed (Set.range (pullback.diagonal g).base) := by
     rw [range_diagonal_eq_image_range_mapDesc p g]
     exact (pullbackMapBoth p g).isClosedMap _ h
-  haveI : IsClosedImmersion (pullback.diagonal g) := IsClosedImmersion.of_isPreimmersion _ hclosed
+  have : IsClosedImmersion (pullback.diagonal g) := IsClosedImmersion.of_isPreimmersion _ hclosed
   exact ⟨inferInstance⟩
 
 end Separated
@@ -1812,14 +1805,14 @@ theorem locallyOfFiniteType_of_comp_of_isFinite_of_flat_of_surjective
     {J P : Scheme.{v}} (p : J ⟶ P) (g : P ⟶ Spec (CommRingCat.of R₀))
     [IsFinite p] [Flat p] [Surjective p] [LocallyOfFiniteType (p ≫ g)] :
     LocallyOfFiniteType g := by
-  haveI : IsNoetherianRing Γ(Spec (CommRingCat.of R₀), ⊤) :=
+  have : IsNoetherianRing Γ(Spec (CommRingCat.of R₀), ⊤) :=
     isNoetherianRing_of_ringEquiv R₀ (Scheme.ΓSpecIso (CommRingCat.of R₀)).symm.commRingCatIsoToRingEquiv
   rw [HasRingHomProperty.iff_of_source_openCover (P := @LocallyOfFiniteType) P.affineCover]
   intro i
 
   let u := P.affineCover.f i
   let q := pullback.snd p u
-  haveI : IsAffine (pullback p u) := isAffine_of_isAffineHom q
+  have : IsAffine (pullback p u) := isAffine_of_isAffineHom q
 
   have hcomp : LocallyOfFiniteType (q ≫ (u ≫ g)) := by
     have : q ≫ (u ≫ g) = pullback.fst p u ≫ (p ≫ g) := by
@@ -1878,38 +1871,38 @@ theorem solution
           LP.mul t ⟨x.1 ≫ p, by rw [Category.assoc, hg, x.2]⟩ ⟨y.1 ≫ p, by rw [Category.assoc, hg, y.2]⟩) :
     AbelianSchemePropertyBundle R g := by
 
-  haveI : Smooth f := hJ.smooth
-  haveI : IsProper f := hJ.proper
+  have : Smooth f := hJ.smooth
+  have : IsProper f := hJ.proper
 
-  haveI : UniversallyClosed (p ≫ g) := by rw [hg]; infer_instance
-  haveI : UniversallyClosed g := UniversallyClosed.of_comp_surjective p g
+  have : UniversallyClosed (p ≫ g) := by rw [hg]; infer_instance
+  have : UniversallyClosed g := UniversallyClosed.of_comp_surjective p g
 
-  haveI : Flat (p ≫ g) := by rw [hg]; infer_instance
-  haveI : Flat g := Flat.of_comp_of_flat_of_surjective p g
+  have : Flat (p ≫ g) := by rw [hg]; infer_instance
+  have : Flat g := Flat.of_comp_of_flat_of_surjective p g
 
-  haveI : LocallyOfFiniteType (p ≫ g) := by rw [hg]; infer_instance
-  haveI : LocallyOfFiniteType g :=
+  have : LocallyOfFiniteType (p ≫ g) := by rw [hg]; infer_instance
+  have : LocallyOfFiniteType g :=
     QuotFin.locallyOfFiniteType_of_comp_of_isFinite_of_flat_of_surjective p g
-  haveI : LocallyOfFinitePresentation g := inferInstance
+  have : LocallyOfFinitePresentation g := inferInstance
 
-  haveI : IsSeparated (p ≫ g) := by rw [hg]; infer_instance
-  haveI : IsSeparated g := by
+  have : IsSeparated (p ≫ g) := by rw [hg]; infer_instance
+  have : IsSeparated g := by
     refine IsSeparated.of_isClosed_range_mapDesc p g ?_
 
     have e1 : pullback.mapDesc p p g ≫ pullback.fst (p ≫ g) (p ≫ g) = pullback.fst p p := by
       simp only [pullback.mapDesc]
       erw [pullback.lift_fst]
       simp
-    haveI : UniversallyClosed (pullback.mapDesc p p g ≫ (pullback.fst (p ≫ g) (p ≫ g) ≫ (p ≫ g))) := by
+    have : UniversallyClosed (pullback.mapDesc p p g ≫ (pullback.fst (p ≫ g) (p ≫ g) ≫ (p ≫ g))) := by
       rw [← Category.assoc, e1]
       infer_instance
-    haveI : UniversallyClosed (pullback.mapDesc p p g) :=
+    have : UniversallyClosed (pullback.mapDesc p p g) :=
       UniversallyClosed.of_comp_of_isSeparated _ (pullback.fst (p ≫ g) (p ≫ g) ≫ (p ≫ g))
     exact (pullback.mapDesc p p g).isClosedMap.isClosed_range
 
-  haveI : Smooth (p ≫ g) := by rw [hg]; infer_instance
-  haveI : GeometricallyReduced g := GeometricallyReduced.of_comp_smooth_of_flat_of_surjective p g
-  haveI : Smooth g := by
+  have : Smooth (p ≫ g) := by rw [hg]; infer_instance
+  have : GeometricallyReduced g := GeometricallyReduced.of_comp_smooth_of_flat_of_surjective p g
+  have : Smooth g := by
     refine Smooth.of_smooth_fiberToSpecResidueField g fun y => ?_
     change Smooth (RelativeGroupLaw.fibreStr g y)
     exact RelativeGroupLaw.smooth_of_geometricallyReduced_of_locallyOfFiniteType (LP.fibre y)
@@ -1998,12 +1991,12 @@ theorem solution
 
   obtain ⟨h1, h2, h3, h4, h5, h6, hmono, hequiv, isAffineOpen_coverInter⟩ :=
     RelativeGroupLaw.finiteLocallyFree_equivalenceRelation_action L ι hE_one hE_mul hE_inv hAF
-  haveI := h1; haveI := h2; haveI := h3; haveI := h4; haveI := h5; haveI := h6
+  have := h1; have := h2; have := h3; have := h4; have := h5; have := h6
 
   obtain ⟨P, p, w, hfin, hflat, hlfp, hsurj, hR, ⟨hcoeq⟩⟩ :=
     Scheme.exists_quotient_of_finiteLocallyFree_equivalenceRelation
       (pullback.snd (ι ≫ f) f) (L.action ι) hmono hequiv isAffineOpen_coverInter
-  haveI := hfin; haveI := hflat; haveI := hlfp; haveI := hsurj
+  have := hfin; have := hflat; have := hlfp; have := hsurj
 
   obtain ⟨g, hg, LP, hp, hPcomm, hker⟩ :=
     RelativeGroupLaw.exists_relativeGroupLaw_quotient_of_isColimit L ι hE_one hE_mul hE_inv hcomm p w hR hcoeq

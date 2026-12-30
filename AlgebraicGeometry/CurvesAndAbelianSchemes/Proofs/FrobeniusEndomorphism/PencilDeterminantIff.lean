@@ -1,8 +1,6 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.EllipticCurve.FrobeniusEndomorphism
 import Mathlib.LinearAlgebra.Determinant
 import Mathlib.GroupTheory.Perm.Cycle.Type
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.FrobeniusEndomorphism.KernelDegreeDivisibility
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 namespace FermatProofs.S_FrobeniusEndo_det_frobPencilEnd_eq_zero_iff_dvd_kerDeg
 
 p2m_open "WeierstrassCurve WeierstrassCurve.Affine WeierstrassCurve.Affine.Point FrobeniusEndo FermatProofs.S_FrobeniusEndo_det_frobPencilEnd_eq_zero_iff_dvd_kerDeg.FrobeniusEndo"
@@ -50,8 +48,8 @@ theorem det_eq_zero_of_dvd_kerDeg [Finite (Submodule.torsionBy ℤ (W⁄K).Point
     (hpos : kerDeg (frobEnd W σ) m n ≠ 0) (hdvd : p ∣ kerDeg (frobEnd W σ) m n) :
     LinearMap.det (frobPencilEnd W σ p m n) = 0 := by
 
-  haveI hfin : Finite ((linePencil (frobEnd W σ) m n).ker) := Nat.finite_of_card_ne_zero hpos
-  haveI : Fintype ((linePencil (frobEnd W σ) m n).ker) := Fintype.ofFinite _
+  have hfin : Finite ((linePencil (frobEnd W σ) m n).ker) := Nat.finite_of_card_ne_zero hpos
+  have : Fintype ((linePencil (frobEnd W σ) m n).ker) := Fintype.ofFinite _
   have hdvd' : p ∣ Fintype.card ((linePencil (frobEnd W σ) m n).ker) := by
     rwa [kerDeg_def, Nat.card_eq_fintype_card] at hdvd
   obtain ⟨y, hyord⟩ := exists_prime_addOrderOf_dvd_card p hdvd'

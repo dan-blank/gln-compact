@@ -55,7 +55,7 @@ theorem imageIrreducibleCloseds_strictMono [QuasiSober X] [T0Space Y] (f : X →
   let F : Set X := f ⁻¹' {f T'.isIrreducible.genericPoint}
   have hηF : T.isIrreducible.genericPoint ∈ F := by show f _ ∈ ({_} : Set Y); rw [hff]; rfl
   have hη'F : T'.isIrreducible.genericPoint ∈ F := rfl
-  haveI : DiscreteTopology F := isDiscrete_iff_discreteTopology.mp (exists_place_above₆ _)
+  have : DiscreteTopology F := isDiscrete_iff_discreteTopology.mp (exists_place_above₆ _)
   have hspecF : (⟨_, hη'F⟩ : F) ⤳ (⟨_, hηF⟩ : F) := (subtype_specializes_iff _ _).mpr hspec
   have heqpt : T'.isIrreducible.genericPoint = T.isIrreducible.genericPoint :=
     congrArg Subtype.val (specializes_iff_eq.mp hspecF)
@@ -134,7 +134,7 @@ theorem solution
   have e2 : f.base ⁻¹' {s} = Set.univ := Set.eq_univ_of_forall fun x => Subsingleton.elim _ _
   rw [e1, e2, IsHomeomorph.topologicalKrullDim_eq _ (Homeomorph.Set.univ Y).isHomeomorph,
     IsHomeomorph.topologicalKrullDim_eq _ (Homeomorph.Set.univ X).isHomeomorph]
-  haveI : LocallyQuasiFinite p := ((IsFinite.iff_isProper_and_locallyQuasiFinite (f := p)).mp ‹_›).2
+  have : LocallyQuasiFinite p := ((IsFinite.iff_isProper_and_locallyQuasiFinite (f := p)).mp ‹_›).2
   refine le_antisymm ?_ ?_
   · exact topologicalKrullDim_le_of_surjective p p.continuous p.isClosedMap p.surjective
   · exact topologicalKrullDim_le_of_isDiscrete_fibre p p.continuous p.isClosedMap

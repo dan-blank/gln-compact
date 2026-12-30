@@ -30,7 +30,7 @@ theorem spanFinrank_maximalIdeal_le_finrank_kaehler
       (ResidueField P) P (ResidueField P)) :=
     (Algebra.FormallySmooth.iff_injective_cotangentComplexBaseChange (R := L)
       (S := ResidueField P) P (ResidueField P) residue_surjective hfg hbot).mp ‹_›
-  haveI : Module.Free (ResidueField P)
+  have : Module.Free (ResidueField P)
       (ResidueField P ⊗[P] (RingHom.ker (algebraMap P (ResidueField P)))) :=
     Module.Free.of_divisionRing _ _
   have h1 : Module.finrank (ResidueField P)
@@ -67,24 +67,24 @@ theorem ringKrullDim_localization_le [PerfectField L] (n : ℕ)
     ringKrullDim (Localization.AtPrime m) ≤ n := by
   classical
 
-  haveI : Algebra.IsStandardSmooth L B :=
+  have : Algebra.IsStandardSmooth L B :=
     Algebra.IsStandardSmoothOfRelativeDimension.isStandardSmooth n
-  haveI : Algebra.FiniteType L B := inferInstance
-  haveI : IsNoetherianRing B := Algebra.FiniteType.isNoetherianRing L B
-  haveI : Nontrivial B := ⟨⟨0, 1, fun h => Ideal.IsPrime.ne_top' (I := m)
+  have : Algebra.FiniteType L B := inferInstance
+  have : IsNoetherianRing B := Algebra.FiniteType.isNoetherianRing L B
+  have : Nontrivial B := ⟨⟨0, 1, fun h => Ideal.IsPrime.ne_top' (I := m)
     (Ideal.eq_top_of_isUnit_mem _ m.zero_mem (by rw [h]; exact isUnit_one))⟩⟩
-  haveI : IsNoetherianRing (Localization.AtPrime m) :=
+  have : IsNoetherianRing (Localization.AtPrime m) :=
     IsLocalization.isNoetherianRing m.primeCompl _ ‹_›
 
-  haveI : Algebra.FormallySmooth B (Localization.AtPrime m) := .of_isLocalization m.primeCompl
-  haveI : Algebra.FormallySmooth L (Localization.AtPrime m) := .comp L B _
+  have : Algebra.FormallySmooth B (Localization.AtPrime m) := .of_isLocalization m.primeCompl
+  have : Algebra.FormallySmooth L (Localization.AtPrime m) := .comp L B _
 
   let b := Module.Free.chooseBasis B Ω[B⁄L]
   let bm : Module.Basis _ (Localization.AtPrime m) Ω[Localization.AtPrime m⁄L] :=
     b.ofIsLocalizedModule (Localization.AtPrime m) m.primeCompl
       (KaehlerDifferential.map L L B (Localization.AtPrime m))
-  haveI : Module.Free (Localization.AtPrime m) Ω[Localization.AtPrime m⁄L] := .of_basis bm
-  haveI : Module.Finite (Localization.AtPrime m) Ω[Localization.AtPrime m⁄L] := .of_basis bm
+  have : Module.Free (Localization.AtPrime m) Ω[Localization.AtPrime m⁄L] := .of_basis bm
+  have : Module.Finite (Localization.AtPrime m) Ω[Localization.AtPrime m⁄L] := .of_basis bm
   have hrank : Module.finrank (Localization.AtPrime m) Ω[Localization.AtPrime m⁄L] = n := by
     have h := Algebra.IsStandardSmoothOfRelativeDimension.rank_kaehlerDifferential (R := L)
       (S := B) n
@@ -92,9 +92,9 @@ theorem ringKrullDim_localization_le [PerfectField L] (n : ℕ)
     rw [Module.finrank_eq_card_basis bm]
     exact_mod_cast h
 
-  haveI : Algebra.EssFiniteType L (ResidueField (Localization.AtPrime m)) :=
+  have : Algebra.EssFiniteType L (ResidueField (Localization.AtPrime m)) :=
     .comp L (Localization.AtPrime m) _
-  haveI : Algebra.FormallySmooth L (ResidueField (Localization.AtPrime m)) :=
+  have : Algebra.FormallySmooth L (ResidueField (Localization.AtPrime m)) :=
     Algebra.FormallySmooth.of_perfectField
   rw [← hrank]
   exact ringKrullDim_le_finrank_kaehler L _
@@ -131,9 +131,9 @@ theorem ringKrullDim_le_of_isStandardSmoothOfRelativeDimension
 theorem ringKrullDim_le_of_ringHom {R S : Type*} [CommRing R] [CommRing S] (hR : IsField R)
     (φ : R →+* S) (n : ℕ) (hφ : φ.IsStandardSmoothOfRelativeDimension n) :
     ringKrullDim S ≤ n := by
-  letI := hR.toField
-  letI := φ.toAlgebra
-  haveI : Algebra.IsStandardSmoothOfRelativeDimension n R S := hφ
+  let := hR.toField
+  let := φ.toAlgebra
+  have : Algebra.IsStandardSmoothOfRelativeDimension n R S := hφ
   exact ringKrullDim_le_of_isStandardSmoothOfRelativeDimension (K := R) n
 
 section Sober
@@ -149,8 +149,8 @@ theorem topologicalKrullDim_le_of_forall_exists_isOpenEmbedding {X : Type u} [To
     Order.krullDim_eq_iSup_coheight]
   refine iSup_le fun x => ?_
   obtain ⟨U, _, g, hg, ⟨y, rfl⟩, hU⟩ := h x
-  haveI : QuasiSober U := hg.quasiSober
-  haveI : T0Space U := hg.isEmbedding.t0Space
+  have : QuasiSober U := hg.quasiSober
+  have : T0Space U := hg.isEmbedding.t0Space
   rw [hg.coheight_eq (x := y)]
   calc (↑(Order.coheight y) : WithBot ℕ∞) ≤ Order.krullDim U := Order.coheight_le_krullDim _
     _ = topologicalKrullDim U :=
@@ -168,7 +168,7 @@ theorem topologicalKrullDim_le {K : Type u} [Field K] {X : Scheme.{u}}
   refine ⟨↥V, inferInstance, Subtype.val, V.2.isOpenEmbedding_subtypeVal, ⟨⟨x, hxV⟩, rfl⟩, ?_⟩
 
   have hU' : U = ⊤ := by
-    haveI : Subsingleton (Spec (CommRingCat.of K)) :=
+    have : Subsingleton (Spec (CommRingCat.of K)) :=
       inferInstanceAs (Subsingleton (PrimeSpectrum K))
     ext y
     simp only [Opens.coe_top, Set.mem_univ, iff_true]

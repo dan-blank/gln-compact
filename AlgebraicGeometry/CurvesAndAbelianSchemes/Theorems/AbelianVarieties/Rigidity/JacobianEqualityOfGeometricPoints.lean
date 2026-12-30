@@ -1,7 +1,4 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.Rigidity.JacobianIdentityOfGeometricPoints
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_GoodReductionJacobian_AbelianSchemePropertyBundle_eq_of_one_comp_eq_one_comp_of_forall_comp_eq_comp_of_isAlgClosed
 attribute [-instance] AlgebraicGeometry.SubalgebraStages.compactSpace_pullback AlgebraicGeometry.SubalgebraStages.quasiSeparatedSpace_pullback AlgebraicGeometry.SubalgebraStages.compactSpace_obj AlgebraicGeometry.SubalgebraStages.quasiSeparatedSpace_obj AlgebraicGeometry.SubalgebraStages.quasiCompact_snd AlgebraicGeometry.SubalgebraStages.isAffineHom_leg AlgebraicGeometry.SubalgebraStages.isAffineHom_trans AlgebraicGeometry.SubalgebraStages.isAffineHom_diagram_map AlgebraicGeometry.SubalgebraStages.quasiSeparated_snd AlgebraicGeometry.SubalgebraStages.isCofiltered_op IsDirectLimit.Module.instDirectLimitCoeLinearMapIdOfOfNonempty AlgebraicGeometry.ChowDatum.hι_closed AlgebraicGeometry.ChowDatumProj.hιN_closed AlgebraicGeometry.ChowDatumProj.hp_proper AlgebraicGeometry.ChowDatum.hp_isoU AlgebraicGeometry.ChowDatum.hp_proper AlgebraicGeometry.ProjSpace.algebraAway AlgebraicGeometry.ProjSpace.instIsProperProdOverπ AlgebraicGeometry.ChowDatumProj.hp_isoU AlgebraicGeometry.ProjSpace.isProper_π AlgebraicGeometry.ProjSpace.finiteType_mvPolynomial AdicCompletion.instIsLocalRingMaximalIdeal
@@ -22,7 +19,7 @@ theorem inv_natural (L : RelativeGroupLaw R f) {T T' : Scheme.{u}}
     (x : SchemeHomOver t f) :
     GoodReductionJacobian.schemeHomOverComp ψ hψ (L.inv t x) =
       L.inv t' (GoodReductionJacobian.schemeHomOverComp ψ hψ x) := by
-  letI := L.pointGroup t'
+  let := L.pointGroup t'
   have h : L.mul t' (GoodReductionJacobian.schemeHomOverComp ψ hψ (L.inv t x))
       (GoodReductionJacobian.schemeHomOverComp ψ hψ x) = L.one t' := by
     rw [← L.mul_natural t t' ψ hψ, L.inv_mul_cancel, L.one_natural]
@@ -72,7 +69,7 @@ theorem solution
       hA L F.1 F.2 (comp_diffPt_of_eq L φ ψ hφ hψ _ hone) (fun k _ _ x => comp_diffPt_of_eq L φ ψ hφ hψ x (hfix k x))
 
   have hF1 : F = ⟨𝟙 A, Category.id_comp f⟩ := Subtype.ext he
-  letI := L.pointGroup f
+  let := L.pointGroup f
   have hgrp : ((⟨φ, hφ⟩ : SchemeHomOver f f) * (⟨ψ, hψ⟩ : SchemeHomOver f f)⁻¹) *
       (⟨𝟙 A, Category.id_comp f⟩ : SchemeHomOver f f) = ⟨𝟙 A, Category.id_comp f⟩ := hF1
   have h2 : (⟨φ, hφ⟩ : SchemeHomOver f f) * (⟨ψ, hψ⟩ : SchemeHomOver f f)⁻¹ = 1 :=

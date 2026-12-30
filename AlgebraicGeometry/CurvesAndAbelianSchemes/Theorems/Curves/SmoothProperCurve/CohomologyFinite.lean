@@ -1,12 +1,9 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Schemes.SmoothProperCurveFiniteMap
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicGeometry.TwoChartCechSections
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.HomologicalAlgebra.TwoChartCech.FiniteH1
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.HomologicalAlgebra.TwoChartCech.FiniteH0
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.QuasiCoherent.BasicOpenLocalization
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.LineBundles.FiniteAffineSections
 import Mathlib.RingTheory.Noetherian.Basic
 import Mathlib.RingTheory.Adjoin.Polynomial.Basic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_SmoothProperCurve_FiniteMapData_finite_H0_H1_sectionsOf
 
@@ -54,8 +51,8 @@ theorem loc_transport {W₁ W₂ : C.Opens} (hW₁ : IsAffineOpen W₁) (h : Γ(
 theorem finite_adjoin_of_aeval_finite {A : Type u} [CommRing A] [Algebra R A] (f : A)
     (hf : (Polynomial.aeval f : Polynomial R →ₐ[R] A).toRingHom.Finite) :
     Module.Finite (Algebra.adjoin R ({f} : Set A)) A := by
-  letI : Algebra (Polynomial R) A := (Polynomial.aeval f : Polynomial R →ₐ[R] A).toRingHom.toAlgebra
-  haveI : Module.Finite (Polynomial R) A := hf
+  let : Algebra (Polynomial R) A := (Polynomial.aeval f : Polynomial R →ₐ[R] A).toRingHom.toAlgebra
+  have : Module.Finite (Polynomial R) A := hf
   obtain ⟨s, hs⟩ := Module.finite_def.mp (inferInstance : Module.Finite (Polynomial R) A)
   refine Module.finite_def.mpr ⟨s, ?_⟩
   rw [eq_top_iff]
@@ -104,15 +101,15 @@ theorem finite_H0_H1_sectionsOf'
     AlgebraicGeometry.Scheme.Modules.finite_sections_of_locallyTrivial M htriv ⟨𝔉.V, 𝔉.isAffineOpen_V⟩
   have hfinU : Module.Finite Γ(C, 𝔉.U) Γ(M, 𝔉.U) :=
     AlgebraicGeometry.Scheme.Modules.finite_sections_of_locallyTrivial M htriv ⟨𝔉.U, 𝔉.isAffineOpen_U⟩
-  letI : Algebra R 𝒰.A0 := 𝒰.A0_algebra
-  letI : Algebra R 𝒰.A1 := 𝒰.A1_algebra
+  let : Algebra R 𝒰.A0 := 𝒰.A0_algebra
+  let : Algebra R 𝒰.A1 := 𝒰.A1_algebra
   have hfin0 : Module.Finite (Algebra.adjoin R ({gA0} : Set 𝒰.A0)) S.M0 := by
-    haveI : Module.Finite (Algebra.adjoin R ({gA0} : Set 𝒰.A0)) 𝒰.A0 := finite_adjoin_of_aeval_finite gA0 𝔉.finite_g
-    haveI : Module.Finite 𝒰.A0 S.M0 := hfinV
+    have : Module.Finite (Algebra.adjoin R ({gA0} : Set 𝒰.A0)) 𝒰.A0 := finite_adjoin_of_aeval_finite gA0 𝔉.finite_g
+    have : Module.Finite 𝒰.A0 S.M0 := hfinV
     exact Module.Finite.trans 𝒰.A0 S.M0
   have hfin1 : Module.Finite (Algebra.adjoin R ({fA1} : Set 𝒰.A1)) S.M1 := by
-    haveI : Module.Finite (Algebra.adjoin R ({fA1} : Set 𝒰.A1)) 𝒰.A1 := finite_adjoin_of_aeval_finite fA1 𝔉.finite_f
-    haveI : Module.Finite 𝒰.A1 S.M1 := hfinU
+    have : Module.Finite (Algebra.adjoin R ({fA1} : Set 𝒰.A1)) 𝒰.A1 := finite_adjoin_of_aeval_finite fA1 𝔉.finite_f
+    have : Module.Finite 𝒰.A1 S.M1 := hfinU
     exact Module.Finite.trans 𝒰.A1 S.M1
 
   obtain ⟨loc0, tors0⟩ := loc_transport M htriv 𝔉.isAffineOpen_V 𝔉.g (SectionsOfFinite.eq_basicOpen_g 𝔉) inf_le_left

@@ -1,6 +1,4 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.EllipticCurve.FrobeniusTrace
 import Mathlib.NumberTheory.NumberField.Basic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.Valuations.FrobeniusCriterion
 
 open scoped NumberField Pointwise

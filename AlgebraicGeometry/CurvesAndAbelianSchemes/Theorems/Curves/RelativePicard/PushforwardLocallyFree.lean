@@ -1,25 +1,14 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicGeometry.TwoChartCechSections
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.LocallyFreeOfRank
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.QuasiCoherent.TildePushforwardLocallyTrivial
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.LocallyFree.Tilde
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.HomologicalAlgebra.TwoChartCech.MumfordProjectiveKernel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.LocallyFree.ProjectiveSections
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.TwoAffineOpenCover.SectionsFlat
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.TwoAffineOpenCover.GlobalSectionsH0
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.LocallyFree.OfIso
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CoherentCohomology.AffineSectionsBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.AlgebraicallyTrivial
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Schemes.SmoothProperCurveFiniteMap
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.ThetaBundle
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothProperCurve.FiniteMapBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothProperCurve.CohomologyFinite
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoAffineOpenCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PushforwardRestrict
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.LocallyFree.LocalCriterion
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.LocallyFree.Pullback
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SheavesOfModules.PullbackBaseChangeIsomorphism
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.TwoAffineOpenCover.AffineOpenPullbackSquare
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.TwoAffineOpenCover.SectionsFiniteGeneration
@@ -149,18 +138,18 @@ theorem isLocallyFreeOfRank_pushforward_of_twoAffineOpenCover_aux
   have flat_sections : ∀ (U : X.Opens), IsAffineOpen U →
       letI := moduleSectionsOfHom π F U; Module.Flat A Γ(F, U) := by
     intro U hU
-    letI := algebraOfHom π U
-    letI := moduleSectionsOfHom π F U
-    haveI : IsScalarTower A Γ(X, U) Γ(F, U) := isScalarTower_sections π F U
-    haveI : Module.Flat A Γ(X, U) := flat_sections_of_flat π U hU
-    haveI : Module.Projective Γ(X, U) Γ(F, U) := projective_sections_of_locallyTrivial F htriv ⟨U, hU⟩
+    let := algebraOfHom π U
+    let := moduleSectionsOfHom π F U
+    have : IsScalarTower A Γ(X, U) Γ(F, U) := isScalarTower_sections π F U
+    have : Module.Flat A Γ(X, U) := flat_sections_of_flat π U hU
+    have : Module.Projective Γ(X, U) Γ(F, U) := projective_sections_of_locallyTrivial F htriv ⟨U, hU⟩
     exact Module.Flat.trans A Γ(X, U) Γ(F, U)
-  haveI : Module.Flat A S.M0 := flat_sections 𝒱.U0 𝒱.isAffineOpen_U0
-  haveI : Module.Flat A S.M1 := flat_sections 𝒱.U1 𝒱.isAffineOpen_U1
-  haveI : Module.Flat A S.M01 := flat_sections (𝒱.U0 ⊓ 𝒱.U1) 𝒱.isAffineOpen_inf
-  haveI : Module.Flat A (S.M0 × S.M1) := Module.Flat.prod_of_flat S.M0 S.M1
-  haveI : Module.Finite A (LinearMap.ker S.cechDiff) := hfin.1
-  haveI : Module.Finite A (S.M01 ⧸ LinearMap.range S.cechDiff) := hfin.2
+  have : Module.Flat A S.M0 := flat_sections 𝒱.U0 𝒱.isAffineOpen_U0
+  have : Module.Flat A S.M1 := flat_sections 𝒱.U1 𝒱.isAffineOpen_U1
+  have : Module.Flat A S.M01 := flat_sections (𝒱.U0 ⊓ 𝒱.U1) 𝒱.isAffineOpen_inf
+  have : Module.Flat A (S.M0 × S.M1) := Module.Flat.prod_of_flat S.M0 S.M1
+  have : Module.Finite A (LinearMap.ker S.cechDiff) := hfin.1
+  have : Module.Finite A (S.M01 ⧸ LinearMap.range S.cechDiff) := hfin.2
 
   have hsq : ∀ (K : Type u) [Field K] [Algebra A K],
       Function.Surjective (S.cechDiff.baseChange K) ∧
@@ -172,12 +161,12 @@ theorem isLocallyFreeOfRank_pushforward_of_twoAffineOpenCover_aux
     set FK : (Limits.pullback π (specMap A K)).Modules := (Scheme.Modules.pullback fK).obj F with hFK
     set SK := (𝒱.pullback π K).sectionsOf (pullback.snd π (specMap A K)) FK with hSK
     let η := (Scheme.Modules.pullbackPushforwardAdjunction fK).unit.app F
-    letI := moduleSectionsOfHom π F 𝒱.U0
-    letI := moduleSectionsOfHom π F 𝒱.U1
-    letI := moduleSectionsOfHom π F (𝒱.U0 ⊓ 𝒱.U1)
-    letI := moduleSectionsOfHom (pullback.snd π (specMap A K)) FK (fK ⁻¹ᵁ 𝒱.U0)
-    letI := moduleSectionsOfHom (pullback.snd π (specMap A K)) FK (fK ⁻¹ᵁ 𝒱.U1)
-    letI := moduleSectionsOfHom (pullback.snd π (specMap A K)) FK (fK ⁻¹ᵁ (𝒱.U0 ⊓ 𝒱.U1))
+    let := moduleSectionsOfHom π F 𝒱.U0
+    let := moduleSectionsOfHom π F 𝒱.U1
+    let := moduleSectionsOfHom π F (𝒱.U0 ⊓ 𝒱.U1)
+    let := moduleSectionsOfHom (pullback.snd π (specMap A K)) FK (fK ⁻¹ᵁ 𝒱.U0)
+    let := moduleSectionsOfHom (pullback.snd π (specMap A K)) FK (fK ⁻¹ᵁ 𝒱.U1)
+    let := moduleSectionsOfHom (pullback.snd π (specMap A K)) FK (fK ⁻¹ᵁ (𝒱.U0 ⊓ 𝒱.U1))
 
     obtain ⟨ε0, hε0⟩ := exists_linearEquiv_sections_baseChange_of_locallyTrivial π F htriv 𝒱.U0
       𝒱.isAffineOpen_U0 K
@@ -229,15 +218,15 @@ theorem isLocallyFreeOfRank_pushforward_of_twoAffineOpenCover_aux
 
   obtain ⟨e0, he0⟩ := exists_linearEquiv_sectionsOf_H0 𝒱 π F
   let e : globalSectionsModule π F ≃ₗ[A] LinearMap.ker S.cechDiff := (globalSectionsEquiv π F).trans e0
-  haveI : Module.Projective A (globalSectionsModule π F) := Module.Projective.of_equiv e.symm
-  haveI : Module.Finite A (globalSectionsModule π F) := Module.Finite.equiv e.symm
+  have : Module.Projective A (globalSectionsModule π F) := Module.Projective.of_equiv e.symm
+  have : Module.Finite A (globalSectionsModule π F) := Module.Finite.equiv e.symm
   have hrk : ∀ (K : Type u) [Field K] [Algebra A K],
       Module.finrank K (K ⊗[A] globalSectionsModule π F) = n := by
     intro K _ _
     rw [(LinearEquiv.baseChange A K _ _ e).finrank_eq, hrank K, (hsq K).2]
 
   have hLF := isLocallyFreeOfRank_tilde (R := .of A) (globalSectionsModule π F) n hrk
-  haveI := isIso_fromTildeGamma_pushforward_of_locallyTrivial π 𝒱 F htriv
+  have := isIso_fromTildeGamma_pushforward_of_locallyTrivial π 𝒱 F htriv
   exact IsLocallyFreeOfRank.of_iso (asIso (Scheme.Modules.fromTildeΓ (R := .of A)
     ((Scheme.Modules.pushforward π).obj F))) hLF
 
@@ -311,9 +300,9 @@ theorem solution
     Scheme.Modules.IsLocallyFreeOfRank n
       ((Scheme.Modules.pushforward (pullback.snd c (Spec.map (CommRingCat.ofHom (algebraMap R A))))).obj F) := by
 
-  haveI : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing R A
-  haveI : Smooth c := SmoothOfRelativeDimension.smooth 1 c
-  haveI : Flat (pullback.snd c (Spec.map (CommRingCat.ofHom (algebraMap R A)))) := inferInstance
+  have : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing R A
+  have : Smooth c := SmoothOfRelativeDimension.smooth 1 c
+  have : Flat (pullback.snd c (Spec.map (CommRingCat.ofHom (algebraMap R A)))) := inferInstance
 
   obtain ⟨𝔉, -⟩ := h𝔉 0
   obtain ⟨𝔉A, -, -, -, -⟩ := 𝔉.exists_baseChange A
@@ -418,7 +407,7 @@ theorem isLocallyFreeOfRank_pushforward_of_forall_exists_isPullback_aux
     refine (pushforward θ.hom).mapIso ((pullbackComp θ.hom (π ⁻¹ᵁ W).ι).symm.app F) ≪≫ ?_
 
     haveI : (pullback θ.hom).IsEquivalence := by
-      haveI : (pushforward θ.inv).IsEquivalence := (pushforwardIsoEquivalence θ.symm).isEquivalence_functor
+      have : (pushforward θ.inv).IsEquivalence := (pushforwardIsoEquivalence θ.symm).isEquivalence_functor
       exact Functor.isEquivalence_of_iso (pullbackIsoPushforwardInv θ).symm
     exact (asIso ((pullbackPushforwardAdjunction θ.hom).unit.app ((pullback (π ⁻¹ᵁ W).ι).obj F))).symm
 
@@ -464,7 +453,7 @@ theorem exists_isPullback_snd_specMap_algebraOfHom_aux
     ∃ g' : Limits.pullback c (specMap R Γ(T, W)) ⟶ Limits.pullback c t,
       IsPullback g' (Limits.pullback.snd c (specMap R Γ(T, W))) (Limits.pullback.snd c t) hW.fromSpec ∧
         g' ≫ Limits.pullback.fst c t = Limits.pullback.fst c (specMap R Γ(T, W)) := by
-  letI := algebraOfHom t W
+  let := algebraOfHom t W
 
   have key : hW.fromSpec ≫ t = specMap R Γ(T, W) := by
     have h := IsAffineOpen.SpecMap_appLE_fromSpec t (isAffineOpen_top _) hW (le_top (a := W))
@@ -493,7 +482,7 @@ theorem finiteType_algebraOfHom_aux {R : Type u} [CommRing R] {T : Scheme.{u}} (
     [LocallyOfFiniteType t] (W : T.Opens) (hW : IsAffineOpen W) :
     letI := algebraOfHom t W
     Algebra.FiniteType R Γ(T, W) := by
-  letI := algebraOfHom t W
+  let := algebraOfHom t W
   have h : (t.appLE ⊤ W le_top).hom.FiniteType :=
     t.finiteType_appLE (isAffineOpen_top _) hW le_top
   have h' : (Scheme.ΓSpecIso (.of R)).inv.hom.FiniteType :=
@@ -563,8 +552,8 @@ theorem solution
   intro y
   obtain ⟨W, hW, hyW, -⟩ := TopologicalSpace.Opens.isBasis_iff_nbhd.mp T.isBasis_affineOpens
     (show y ∈ (⊤ : T.Opens) from trivial)
-  letI := Scheme.TwoAffineOpenCover.algebraOfHom t W
-  haveI : Algebra.FiniteType R Γ(T, W) := Scheme.TwoAffineOpenCover.finiteType_algebraOfHom t W hW
+  let := Scheme.TwoAffineOpenCover.algebraOfHom t W
+  have : Algebra.FiniteType R Γ(T, W) := Scheme.TwoAffineOpenCover.finiteType_algebraOfHom t W hW
   obtain ⟨g', hcart, -⟩ := Scheme.TwoAffineOpenCover.exists_isPullback_snd_specMap_algebraOfHom c t W hW
   refine ⟨W, hyW, Spec (CommRingCat.of Γ(T, W)),
     pullback c (Spec.map (CommRingCat.ofHom (algebraMap R Γ(T, W)))), hW.isoSpec.symm,

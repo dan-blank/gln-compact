@@ -1,4 +1,3 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawKernel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.EndomorphismExtension
@@ -32,7 +31,7 @@ p2m_export "GoodReductionJacobian.RelativeGroupLaw.LawDescN" "one_natural"
 theorem inv_natural {T T' : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (t' : T' ⟶ Spec (CommRingCat.of R))
     (ψ : T' ⟶ T) (hψ : ψ ≫ t = t') (x : SchemeHomOver t f) :
     GoodReductionJacobian.schemeHomOverComp ψ hψ (L.inv t x) = L.inv t' (GoodReductionJacobian.schemeHomOverComp ψ hψ x) := by
-  letI := L.pointGroup t'
+  let := L.pointGroup t'
   have h := L.mul_natural t t' ψ hψ (L.inv t x) x
   rw [L.inv_mul_cancel, one_natural] at h
   exact (eq_inv_of_mul_eq_one_left h.symm : _)
@@ -97,7 +96,7 @@ theorem exists_eq_mul_of_comp_eq (hR : IsPullback (pullback.snd (ι ≫ f) f) (L
   apply Subtype.ext
   rw [← hφ₂, comp_action' L ι t φ ht]
   congr 2
-  all_goals first | exact Subtype.ext hφ₁ | exact Subtype.ext (Category.assoc _ _ _).symm
+  all_goals first | exact Subtype.ext hφ₁
 
 end Points
 
@@ -193,8 +192,8 @@ scoped instance quasiCompact_twoP : QuasiCompact (twoP g p hg) :=
 theorem epi_p : Epi p := Flat.epi_of_flat_of_surjective p
 
 theorem epi_productProjection : Epi (oneP g p hg ≫ twoP g p hg) := by
-  haveI := Flat.epi_of_flat_of_surjective (oneP g p hg)
-  haveI := Flat.epi_of_flat_of_surjective (twoP g p hg)
+  have := Flat.epi_of_flat_of_surjective (oneP g p hg)
+  have := Flat.epi_of_flat_of_surjective (twoP g p hg)
   exact epi_comp _ _
 
 theorem productProjection_fst : (oneP g p hg ≫ twoP g p hg) ≫ pullback.fst _ _ = pullback.fst f f ≫ p := by
@@ -228,7 +227,7 @@ theorem exists_mul_act_eq {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (
   refine ⟨e', he'f, ?_⟩
   have hpt : (⟨e' ≫ ι, he'f⟩ : SchemeHomOver t f) = L.mul t (L.mul t a ⟨e ≫ ι, he⟩) (L.inv t a) := Subtype.ext he'
   rw [hpt]
-  letI := L.pointGroup t
+  let := L.pointGroup t
   change a * (⟨e ≫ ι, he⟩ * y) = (a * ⟨e ≫ ι, he⟩ * a⁻¹) * (a * y)
   group
 
@@ -267,9 +266,9 @@ theorem cond_two {Z : Scheme.{u}} (g₁ g₂ : Z ⟶ pullback f g) (h : g₁ ≫
   let c := pullback.fst g₁ (oneP g p hg)
   let d₁ := pullback.snd g₁ (oneP g p hg)
   have hcd : c ≫ g₁ = d₁ ≫ oneP g p hg := pullback.condition
-  haveI : Flat c := MorphismProperty.pullback_fst _ _ inferInstance
-  haveI : Surjective c := MorphismProperty.pullback_fst _ _ inferInstance
-  haveI : Epi c := Flat.epi_of_flat_of_surjective c
+  have : Flat c := MorphismProperty.pullback_fst _ _ inferInstance
+  have : Surjective c := MorphismProperty.pullback_fst _ _ inferInstance
+  have : Epi c := Flat.epi_of_flat_of_surjective c
   rw [← cancel_epi c, ← Category.assoc, ← Category.assoc, hcd, Category.assoc, oneP_mOne]
 
   have e1 : c ≫ g₂ ≫ pullback.snd f g ≫ g = d₁ ≫ pullback.snd f f ≫ f :=
@@ -318,7 +317,7 @@ theorem productProjection_quotientMul : (oneP g p hg ≫ twoP g p hg) ≫ mP L �
   rw [Category.assoc, twoP_mP, oneP_mOne]
 
 theorem mP_over : mP L ι g p hg w hR hE_inv hE_norm ≫ g = pullback.fst _ _ ≫ g := by
-  haveI := epi_productProjection g p hg
+  have := epi_productProjection g p hg
   rw [← cancel_epi (oneP g p hg ≫ twoP g p hg), ← Category.assoc, productProjection_quotientMul, Category.assoc, hg, mulMorphism_over,
     ← Category.assoc, productProjection_fst, Category.assoc, hg]
 
@@ -339,7 +338,7 @@ theorem cond_inv {Z : Scheme.{u}} (y₁ y₂ : Z ⟶ J) (h : y₁ ≫ p = y₂ �
     have h2 : (⟨e'' ≫ ι, he''f⟩ : SchemeHomOver t f) =
         L.mul t (L.mul t (L.inv t ⟨y₁, rfl⟩) ⟨e' ≫ ι, he'f⟩) (L.inv t (L.inv t ⟨y₁, rfl⟩)) := Subtype.ext he''
     rw [h2, h1]
-    letI := L.pointGroup t
+    let := L.pointGroup t
     change ((⟨e ≫ ι, he⟩ : SchemeHomOver t f) * ⟨y₁, rfl⟩)⁻¹ =
       ((⟨y₁, rfl⟩ : SchemeHomOver t f)⁻¹ * (⟨e ≫ ι, he⟩ : SchemeHomOver t f)⁻¹ * ((⟨y₁, rfl⟩ : SchemeHomOver t f)⁻¹)⁻¹) *
         (⟨y₁, rfl⟩ : SchemeHomOver t f)⁻¹
@@ -356,7 +355,7 @@ noncomputable def eP : Spec (CommRingCat.of R) ⟶ P := eJ L ≫ p
 theorem quotientOne_over : eP L p ≫ g = 𝟙 _ := by rw [eP, Category.assoc, hg, oneMorphism_over]
 
 theorem quotientInv_over : iP L ι g p hg w hR hE_inv hE_norm ≫ g = g := by
-  haveI := epi_p p
+  have := epi_p p
   rw [← cancel_epi p, ← Category.assoc, projection_quotientInv, Category.assoc, hg, invMorphism_over]
 
 theorem over_p {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)} (x : SchemeHomOver t f) : (x.1 ≫ p) ≫ g = t := by
@@ -394,7 +393,7 @@ theorem point_projection_quotientInv {T : Scheme.{u}} (t : T ⟶ Spec (CommRingC
 
 theorem mP_swap (hcomm : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (x y : SchemeHomOver t f), L.mul t x y = L.mul t y x) : pullback.lift (pullback.snd _ _) (pullback.fst _ _) pullback.condition.symm ≫ mP L ι g p hg w hR hE_inv hE_norm =
     mP L ι g p hg w hR hE_inv hE_norm := by
-  haveI := epi_productProjection g p hg
+  have := epi_productProjection g p hg
   rw [← cancel_epi (oneP g p hg ≫ twoP g p hg)]
   have hsw : (oneP g p hg ≫ twoP g p hg) ≫ pullback.lift (pullback.snd _ _) (pullback.fst _ _) pullback.condition.symm =
       pullback.lift (pullback.snd f f ≫ p) (pullback.fst f f ≫ p)
@@ -410,7 +409,7 @@ theorem mP_swap (hcomm : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)
   rfl
 
 theorem one_mul_id : pullback.lift (g ≫ eP L p) (𝟙 P) (structureMap_quotientOne_over L ι g p hg w hR hE_inv hE_norm) ≫ mP L ι g p hg w hR hE_inv hE_norm = 𝟙 P := by
-  haveI := epi_p p
+  have := epi_p p
   rw [← cancel_epi p, Category.comp_id p, ← Category.assoc]
   have h1 : p ≫ pullback.lift (g ≫ eP L p) (𝟙 P) (structureMap_quotientOne_over L ι g p hg w hR hE_inv hE_norm) =
       pullback.lift ((L.one f).1 ≫ p) ((⟨𝟙 J, Category.id_comp f⟩ : SchemeHomOver f f).1 ≫ p)
@@ -423,7 +422,7 @@ theorem one_mul_id : pullback.lift (g ≫ eP L p) (𝟙 P) (structureMap_quotien
   exact Category.id_comp _
 
 theorem mul_one_id : pullback.lift (𝟙 P) (g ≫ eP L p) (structureMap_quotientOne_over L ι g p hg w hR hE_inv hE_norm).symm ≫ mP L ι g p hg w hR hE_inv hE_norm = 𝟙 P := by
-  haveI := epi_p p
+  have := epi_p p
   rw [← cancel_epi p, Category.comp_id p, ← Category.assoc]
   have h1 : p ≫ pullback.lift (𝟙 P) (g ≫ eP L p) (structureMap_quotientOne_over L ι g p hg w hR hE_inv hE_norm).symm =
       pullback.lift ((⟨𝟙 J, Category.id_comp f⟩ : SchemeHomOver f f).1 ≫ p) ((L.one f).1 ≫ p)
@@ -437,7 +436,7 @@ theorem mul_one_id : pullback.lift (𝟙 P) (g ≫ eP L p) (structureMap_quotien
 
 theorem inv_mul_id : pullback.lift (iP L ι g p hg w hR hE_inv hE_norm) (𝟙 P) (quotientInv_over_id L ι g p hg w hR hE_inv hE_norm) ≫ mP L ι g p hg w hR hE_inv hE_norm =
     g ≫ eP L p := by
-  haveI := epi_p p
+  have := epi_p p
   rw [← cancel_epi p, ← Category.assoc, ← Category.assoc, hg]
   have h1 : p ≫ pullback.lift (iP L ι g p hg w hR hE_inv hE_norm) (𝟙 P) (quotientInv_over_id L ι g p hg w hR hE_inv hE_norm) =
       pullback.lift ((L.inv f ⟨𝟙 J, Category.id_comp f⟩).1 ≫ p) ((⟨𝟙 J, Category.id_comp f⟩ : SchemeHomOver f f).1 ≫ p)
@@ -471,8 +470,8 @@ theorem epi_q3 : Epi (q3 g p hg) := by
   have e₁ : pullback.fst f f ≫ f = pp g p hg ≫ pullback.fst (g) (g) ≫ g := by
     rw [← Category.assoc, productProjection_fst, Category.assoc, hg]
   have e₂ : f = p ≫ g := (hg).symm
-  haveI : Flat (q3 g p hg) := MorphismProperty.pullbackMap (P := @Flat) hflat (inferInstance : Flat p) e₁ e₂
-  haveI : Surjective (q3 g p hg) := MorphismProperty.pullbackMap (P := @Surjective) hsurj (inferInstance : Surjective p) e₁ e₂
+  have : Flat (q3 g p hg) := MorphismProperty.pullbackMap (P := @Flat) hflat (inferInstance : Flat p) e₁ e₂
+  have : Surjective (q3 g p hg) := MorphismProperty.pullbackMap (P := @Surjective) hsurj (inferInstance : Surjective p) e₁ e₂
   exact Flat.epi_of_flat_of_surjective _
 
 @[reassoc] theorem q3_fst : q3 g p hg ≫ pullback.fst _ _ = pullback.fst _ _ ≫ pp g p hg := pullback.lift_fst _ _ _
@@ -522,7 +521,7 @@ theorem q3_β3 : q3 g p hg ≫ β3 L ι g p hg w hR hE_inv hE_norm = (L.mul t3 X
   rw [β3, ← Category.assoc, hin, lift_p_mP]
 
 theorem α3_eq_β3 : α3 L ι g p hg w hR hE_inv hE_norm = β3 L ι g p hg w hR hE_inv hE_norm := by
-  haveI := epi_q3 L ι g p hg w hR hE_inv hE_norm
+  have := epi_q3 L ι g p hg w hR hE_inv hE_norm
   rw [← cancel_epi (q3 g p hg), q3_α3, q3_β3, L.mul_assoc]
 
 noncomputable abbrev pr2 {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)} (u v : SchemeHomOver t (g)) :
@@ -691,7 +690,7 @@ theorem solution
   have hone : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)),
       NeronModelInfra.schemeHomOverComp (LN.one t) iPt = L.one t := by
     intro T t
-    letI := L.pointGroup t
+    let := L.pointGroup t
     have h := hi t (LN.one t) (LN.one t)
     rw [LN.one_mul] at h
     have h' : (NeronModelInfra.schemeHomOverComp (LN.one t) iPt : SchemeHomOver t f) =
@@ -701,7 +700,7 @@ theorem solution
   have hinv : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (n : SchemeHomOver t (i ≫ f)),
       NeronModelInfra.schemeHomOverComp (LN.inv t n) iPt = L.inv t (NeronModelInfra.schemeHomOverComp n iPt) := by
     intro T t n
-    letI := L.pointGroup t
+    let := L.pointGroup t
     have h := hi t (LN.inv t n) n
     rw [LN.inv_mul_cancel, hone] at h
     exact eq_inv_of_mul_eq_one_left h.symm

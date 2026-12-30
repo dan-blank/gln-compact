@@ -19,11 +19,11 @@ lemma exists_algHom_of_perfectField (K : Type u) [Field K] [PerfectField K]
     ∃ (K' : Type u) (_ : Field K') (_ : Algebra K K') (_ : FiniteDimensional K K')
       (_ : Algebra.IsSeparable K K') (_ : S →ₐ[K] K'), True := by
   obtain ⟨M, hM, -⟩ := Ideal.exists_le_maximal p hp
-  letI : Field (S ⧸ M) := Ideal.Quotient.field M
-  haveI : Algebra.FiniteType K (S ⧸ M) := inferInstance
-  haveI : Module.Finite K (S ⧸ M) := finite_of_finite_type_of_isJacobsonRing K (S ⧸ M)
-  haveI : Algebra.IsAlgebraic K (S ⧸ M) := Algebra.IsAlgebraic.of_finite K (S ⧸ M)
-  haveI : Algebra.IsSeparable K (S ⧸ M) := Algebra.IsAlgebraic.isSeparable_of_perfectField
+  let : Field (S ⧸ M) := Ideal.Quotient.field M
+  have : Algebra.FiniteType K (S ⧸ M) := inferInstance
+  have : Module.Finite K (S ⧸ M) := finite_of_finite_type_of_isJacobsonRing K (S ⧸ M)
+  have : Algebra.IsAlgebraic K (S ⧸ M) := Algebra.IsAlgebraic.of_finite K (S ⧸ M)
+  have : Algebra.IsSeparable K (S ⧸ M) := Algebra.IsAlgebraic.isSeparable_of_perfectField
   exact ⟨S ⧸ M, inferInstance, inferInstance, inferInstance, inferInstance,
     Ideal.Quotient.mkₐ K M, trivial⟩
 
@@ -41,8 +41,8 @@ lemma exists_isMaximal_isSeparable_of_etale (K : Type u) [Field K] [Infinite K] 
       FiniteDimensional K (Sf ⧸ M) ∧ Algebra.IsSeparable K (Sf ⧸ M) := by
   classical
 
-  haveI : Module.Flat (MvPolynomial (Fin n) K) Sf := inferInstance
-  haveI : Algebra.HasGoingDown (MvPolynomial (Fin n) K) Sf := Algebra.HasGoingDown.of_flat
+  have : Module.Flat (MvPolynomial (Fin n) K) Sf := inferInstance
+  have : Algebra.HasGoingDown (MvPolynomial (Fin n) K) Sf := Algebra.HasGoingDown.of_flat
   have hopen : IsOpenMap (PrimeSpectrum.comap (algebraMap (MvPolynomial (Fin n) K) Sf)) :=
     PrimeSpectrum.isOpenMap_comap_of_hasGoingDown_of_finitePresentation
 
@@ -62,7 +62,7 @@ lemma exists_isMaximal_isSeparable_of_etale (K : Type u) [Field K] [Infinite K] 
   have hev : Function.Surjective ev := fun x =>
     ⟨MvPolynomial.C x, by simp [ev]⟩
   let m : Ideal (MvPolynomial (Fin n) K) := RingHom.ker ev
-  haveI hm : m.IsMaximal := RingHom.ker_isMaximal_of_surjective ev hev
+  have hm : m.IsMaximal := RingHom.ker_isMaximal_of_surjective ev hev
   have hhm : h ∉ m := by
     change ev h ≠ 0
     simpa [ev, MvPolynomial.aeval_eq_eval, MvPolynomial.coe_aeval_eq_eval] using ha
@@ -75,40 +75,40 @@ lemma exists_isMaximal_isSeparable_of_etale (K : Type u) [Field K] [Infinite K] 
       simpa [PrimeSpectrum.ext_iff] using hQ
     rw [← this]
     exact Ideal.comap_mono hQM
-  letI : Field (Sf ⧸ M) := Ideal.Quotient.field M
+  let : Field (Sf ⧸ M) := Ideal.Quotient.field M
   refine ⟨M, hM, ?_, ?_⟩
   ·
-    haveI : Algebra.FiniteType K (MvPolynomial (Fin n) K) := inferInstance
-    haveI : Algebra.FiniteType (MvPolynomial (Fin n) K) Sf := inferInstance
-    haveI : Algebra.FiniteType K Sf := Algebra.FiniteType.trans (S := (MvPolynomial (Fin n) K)) inferInstance inferInstance
-    haveI : Algebra.FiniteType K (Sf ⧸ M) := inferInstance
+    have : Algebra.FiniteType K (MvPolynomial (Fin n) K) := inferInstance
+    have : Algebra.FiniteType (MvPolynomial (Fin n) K) Sf := inferInstance
+    have : Algebra.FiniteType K Sf := Algebra.FiniteType.trans (S := (MvPolynomial (Fin n) K)) inferInstance inferInstance
+    have : Algebra.FiniteType K (Sf ⧸ M) := inferInstance
     exact finite_of_finite_type_of_isJacobsonRing K (Sf ⧸ M)
   ·
     let κ := (MvPolynomial (Fin n) K) ⧸ m
-    letI : Field κ := Ideal.Quotient.field m
-    letI : Algebra κ (Sf ⧸ M) := (Ideal.quotientMap M (algebraMap (MvPolynomial (Fin n) K) Sf) hmM).toAlgebra
-    haveI : IsScalarTower (MvPolynomial (Fin n) K) κ (Sf ⧸ M) := IsScalarTower.of_algebraMap_eq fun x => by
+    let : Field κ := Ideal.Quotient.field m
+    let : Algebra κ (Sf ⧸ M) := (Ideal.quotientMap M (algebraMap (MvPolynomial (Fin n) K) Sf) hmM).toAlgebra
+    have : IsScalarTower (MvPolynomial (Fin n) K) κ (Sf ⧸ M) := IsScalarTower.of_algebraMap_eq fun x => by
       change Ideal.Quotient.mk M (algebraMap (MvPolynomial (Fin n) K) Sf x) =
         Ideal.quotientMap M (algebraMap (MvPolynomial (Fin n) K) Sf) hmM (Ideal.Quotient.mk m x)
       rw [Ideal.quotientMap_mk]
-    haveI : IsScalarTower K κ (Sf ⧸ M) := IsScalarTower.of_algebraMap_eq fun x => by
+    have : IsScalarTower K κ (Sf ⧸ M) := IsScalarTower.of_algebraMap_eq fun x => by
       change algebraMap Sf (Sf ⧸ M) (algebraMap K Sf x) =
         Ideal.quotientMap M (algebraMap (MvPolynomial (Fin n) K) Sf) hmM (Ideal.Quotient.mk m (algebraMap K (MvPolynomial (Fin n) K) x))
       rw [Ideal.quotientMap_mk, IsScalarTower.algebraMap_apply K (MvPolynomial (Fin n) K) Sf]
       rfl
-    haveI : Algebra.FormallyUnramified (MvPolynomial (Fin n) K) (Sf ⧸ M) :=
+    have : Algebra.FormallyUnramified (MvPolynomial (Fin n) K) (Sf ⧸ M) :=
       Algebra.FormallyUnramified.comp (MvPolynomial (Fin n) K) Sf (Sf ⧸ M)
-    haveI : Algebra.FormallyUnramified κ (Sf ⧸ M) :=
+    have : Algebra.FormallyUnramified κ (Sf ⧸ M) :=
       Algebra.FormallyUnramified.of_restrictScalars (MvPolynomial (Fin n) K) κ (Sf ⧸ M)
-    haveI : Algebra.FiniteType (MvPolynomial (Fin n) K) (Sf ⧸ M) := inferInstance
-    haveI : Algebra.FiniteType κ (Sf ⧸ M) :=
+    have : Algebra.FiniteType (MvPolynomial (Fin n) K) (Sf ⧸ M) := inferInstance
+    have : Algebra.FiniteType κ (Sf ⧸ M) :=
       Algebra.FiniteType.of_restrictScalars_finiteType (MvPolynomial (Fin n) K) κ (Sf ⧸ M)
-    haveI : Algebra.EssFiniteType κ (Sf ⧸ M) := inferInstance
-    haveI : Algebra.IsSeparable κ (Sf ⧸ M) :=
+    have : Algebra.EssFiniteType κ (Sf ⧸ M) := inferInstance
+    have : Algebra.IsSeparable κ (Sf ⧸ M) :=
       (Algebra.FormallyUnramified.iff_isSeparable κ (Sf ⧸ M)).mp inferInstance
 
     let e : κ ≃ₐ[K] K := Ideal.quotientKerAlgEquivOfSurjective hev
-    haveI : Algebra.IsSeparable K κ :=
+    have : Algebra.IsSeparable K κ :=
       Algebra.IsSeparable.of_algHom K K e.toAlgHom
     exact Algebra.IsSeparable.trans K κ (Sf ⧸ M)
 
@@ -120,20 +120,20 @@ lemma exists_algHom_of_smooth (K : Type u) [Field K]
   classical
   cases finite_or_infinite K with
   | inl hfin =>
-    haveI : PerfectField K := inferInstance
+    have : PerfectField K := inferInstance
     exact exists_algHom_of_perfectField K S p (Ideal.IsPrime.ne_top ‹_›)
   | inr hinf =>
     obtain ⟨f, hfp, n, _inst, htower, hstd⟩ :=
       Algebra.IsSmoothAt.exists_isStandardEtale_mvPolynomial (R := K) (S := S) (p := p)
-    haveI := htower
-    haveI := hstd
+    have := htower
+    have := hstd
 
-    haveI hp' : (Ideal.map (algebraMap S (Localization.Away f)) p).IsPrime :=
+    have hp' : (Ideal.map (algebraMap S (Localization.Away f)) p).IsPrime :=
       IsLocalization.isPrime_of_isPrime_disjoint (.powers f) _ _ ‹_›
         ((Ideal.disjoint_powers_iff_notMem_of_isPrime _).mpr hfp)
     obtain ⟨M, hM, hfinM, hsepM⟩ := exists_isMaximal_isSeparable_of_etale K n
       (Localization.Away f) (Ideal.map (algebraMap S (Localization.Away f)) p)
-    letI : Field (Localization.Away f ⧸ M) := Ideal.Quotient.field M
+    let : Field (Localization.Away f ⧸ M) := Ideal.Quotient.field M
     exact ⟨Localization.Away f ⧸ M, inferInstance, inferInstance, hfinM, hsepM,
       (Ideal.Quotient.mkₐ K M).comp (IsScalarTower.toAlgHom K S (Localization.Away f)), trivial⟩
 

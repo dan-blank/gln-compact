@@ -1,9 +1,3 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.MonoidalLocalization
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.ProjPresentation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionsTensorBasic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Basic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.TensorSectionsMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveEmbeddings.MorphismFromSections
 section
@@ -57,8 +51,8 @@ theorem main {R₀ : CommRingCat.{u}} {X Y : Scheme.{u}} (q : Y ⟶ Spec R₀) [
 
   obtain ⟨θU, hθU⟩ := exists_eq_specMap ((hU.fromSpec ≫ g) ≫ q)
   obtain ⟨θV, hθV⟩ := exists_eq_specMap (hV.fromSpec ≫ q)
-  letI algA : Algebra R₀ A := θU.hom.toAlgebra
-  letI algB : Algebra R₀ B := θV.hom.toAlgebra
+  let algA : Algebra R₀ A := θU.hom.toAlgebra
+  let algB : Algebra R₀ B := θV.hom.toAlgebra
   have eU : (hU.fromSpec ≫ g) ≫ q = Spec.map (CommRingCat.ofHom (algebraMap R₀ A)) := by
     rw [← hθU]; rfl
   have eV : hV.fromSpec ≫ q = Spec.map (CommRingCat.ofHom (algebraMap R₀ B)) := by
@@ -75,22 +69,22 @@ theorem main {R₀ : CommRingCat.{u}} {X Y : Scheme.{u}} (q : Y ⟶ Spec R₀) [
       (by simp) (by simp) (by simp [IsAffineOpen.isoSpec_hom]) (by simp [IsAffineOpen.isoSpec_hom])
 
   set ψ := pullback.mapDesc (hU.fromSpec ≫ g) hV.fromSpec q with hψ
-  haveI : IsClosedImmersion ψ := inferInstance
+  have : IsClosedImmersion ψ := inferInstance
   set F : ↑(U ⊓ g ⁻¹ᵁ V) ⟶ Spec (.of (A ⊗[R₀] B)) :=
     hP.isoPullback.hom ≫ ψ ≫ (pullback.congrHom eU eV).hom ≫ (pullbackSpecIso R₀ A B).hom with hF
-  haveI hFci : IsClosedImmersion F := inferInstance
+  have hFci : IsClosedImmersion F := inferInstance
   obtain ⟨-, hsurj⟩ := IsClosedImmersion.isAffine_surjective_of_isAffine F
 
   have hF1 : F ≫ Spec.map (CommRingCat.ofHom Algebra.TensorProduct.includeLeftRingHom) =
       X.homOfLE inf_le_left ≫ hU.isoSpec.hom := by
     rw [hF, hψ]
     simp only [Category.assoc, pullbackSpecIso_hom_fst, pullback.congrHom_hom,
-      pullback.lift_fst, pullback.lift_fst_assoc, Category.comp_id, IsPullback.isoPullback_hom_fst]
+      pullback.lift_fst, Category.comp_id, IsPullback.isoPullback_hom_fst]
   have hF2 : F ≫ Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeRight (R := R₀) (A := A) (B := B) : B →+* A ⊗[R₀] B)) =
       g.resLE V (U ⊓ g ⁻¹ᵁ V) inf_le_right ≫ hV.isoSpec.hom := by
     rw [hF, hψ]
     simp only [Category.assoc, pullbackSpecIso_hom_snd, pullback.congrHom_hom,
-      pullback.lift_snd, pullback.lift_snd_assoc, Category.comp_id, IsPullback.isoPullback_hom_snd]
+      pullback.lift_snd, Category.comp_id, IsPullback.isoPullback_hom_snd]
 
   set Φ : A ⊗[R₀] B →+* Γ(X, U ⊓ g ⁻¹ᵁ V) :=
     ((Scheme.ΓSpecIso (.of (A ⊗[R₀] B))).inv ≫ F.appTop ≫ (U ⊓ g ⁻¹ᵁ V).topIso.hom).hom with hΦ
@@ -368,8 +362,6 @@ theorem mem_standardOpen_of_isUnit_germ (i j : Fin (N + 1)) (p : PP R N) (hp : p
     first
       | simpa using this
       | (have h' := this; simp at h' ⊢; exact h')
-      | (have h' := this; simp at h'; exact h')
-      | exact this
   rw [hcomp] at hu
 
   have hu' : IsUnit (HomogeneousLocalization.mapId 𝒜 hle (ProjSpace.ratio R N i j)) :=
@@ -552,7 +544,7 @@ theorem isProper_of_isFinite (hφ : IsFinite 𝔓.toProj) : IsProper f := by
 
 theorem isAffineOpen_inf (hφ : IsFinite 𝔓.toProj) {U V : X.Opens} (hU : IsAffineOpen U) (hV : IsAffineOpen V) :
     IsAffineOpen (U ⊓ V) := by
-  haveI := isSeparated_of_isFinite 𝔓 hφ
+  have := isSeparated_of_isFinite 𝔓 hφ
   have hd : IsAffineHom (pullback.diagonal f) := inferInstance
   exact isAffineHom_diagonal_iff.mp hd ⊤ (isAffineOpen_top _) U le_top V le_top hU hV
 
@@ -565,9 +557,9 @@ theorem isAffineOpen_chart (hφ : IsFinite 𝔓.toProj) (i : Fin (N + 1)) : IsAf
 theorem isAffineOpen_chart_inf_chart (hφ : IsFinite 𝔓.toProj) (i : Fin (N + 1)) (j : Fin (N' + 1)) :
     IsAffineOpen (chart 𝔓 i ⊓ chart 𝔔 j) := by
   have hU : IsAffineOpen (chart 𝔓 i) := isAffineOpen_chart 𝔓 hφ i
-  haveI : IsAffine (chart 𝔓 i) := hU
-  haveI : IsAffineHom (((chart 𝔓 i).ι ≫ 𝔔.toProj) ≫ ProjSpace.π R N') := inferInstance
-  haveI : IsAffineHom ((chart 𝔓 i).ι ≫ 𝔔.toProj) := IsAffineHom.of_comp _ (ProjSpace.π R N')
+  have : IsAffine (chart 𝔓 i) := hU
+  have : IsAffineHom (((chart 𝔓 i).ι ≫ 𝔔.toProj) ≫ ProjSpace.π R N') := inferInstance
+  have : IsAffineHom ((chart 𝔓 i).ι ≫ 𝔔.toProj) := IsAffineHom.of_comp _ (ProjSpace.π R N')
   have h1 : IsAffineOpen (((chart 𝔓 i).ι ≫ 𝔔.toProj) ⁻¹ᵁ DD R N' j) := (isAffineOpen_standardOpen R N' j).preimage _
   have h2 : IsAffineOpen ((chart 𝔓 i).ι ''ᵁ (((chart 𝔓 i).ι ≫ 𝔔.toProj) ⁻¹ᵁ DD R N' j)) :=
     h1.image_of_isOpenImmersion (chart 𝔓 i).ι
@@ -581,7 +573,7 @@ theorem finiteBySections_tensor (𝔔 : M.ProjPresentation f N') (hφ : IsFinite
   refine ⟨_, 𝔖, ?_⟩
   rw [IsFinite.iff_isProper_and_isAffineHom]
   constructor
-  · haveI : IsProper (𝔖.toProj ≫ ProjSpace.π R (KK N N')) := by
+  · have : IsProper (𝔖.toProj ≫ ProjSpace.π R (KK N N')) := by
       rw [𝔖.toProj_π]
       exact isProper_of_isFinite 𝔓 hφ
     exact IsProper.of_comp 𝔖.toProj (ProjSpace.π R (KK N N'))
@@ -723,7 +715,7 @@ theorem appLE_segre_surjective (𝔔 : M.ProjPresentation f N') (hφ : IsClosedI
     · intro x y _ _ hx hy; rw [map_add, map_add]; exact S.add_mem hx hy
     · intro x y _ _ hx hy; rw [map_mul, map_mul]; exact S.mul_mem hx hy
 
-  haveI : IsSeparated (ProjSpace.π R N') := inferInstance
+  have : IsSeparated (ProjSpace.π R N') := inferInstance
   intro t
 
   have hWW : W ≤ WW 𝔓 𝔔 k := chart_segre_le 𝔖 hσ hW k

@@ -1,9 +1,3 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.TateCurve.SymmetricAdditionDistinctPoints
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.TateCurve.IsometryInvariance
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.TateCurve.AdditionIdentityDefsKey
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCurveAddition.SymmetricAdditionIdentities
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCurveAddition.DifferenceIdentity
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCurveAddition.TorsionParametrizationUnconditional
 
 set_option linter.unusedSectionVars false
@@ -919,12 +913,12 @@ lemma tateTorsionPoint_spec (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1) (hp : p.Prime)
           (nonsingular_point hq0 hq
             (tateParam_ne_zero (zeta_ne_zero hp hζ) (ne_zero_of_pow_prime_eq hq0 hp ht))
             (tateParam_offLattice hq0 hq hζ ht hi hj hij)) := by
-  rw [tateTorsionPoint, dif_pos ⟨hi, hj, hij⟩]
+  rw [tateTorsionPoint, dite_eq_left ⟨hi, hj, hij⟩]
 
 @[simp] lemma tateTorsionPoint_zero_zero (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1) (hp : p.Prime)
     (hζ : IsPrimitiveRoot ζ p) (ht : t ^ p = q) :
     tateTorsionPoint q ζ t hq0 hq hp hζ ht 0 0 = 0 := by
-  rw [tateTorsionPoint, dif_neg (fun h => h.2.2 ⟨rfl, rfl⟩)]
+  rw [tateTorsionPoint, dite_eq_right (fun h => h.2.2 ⟨rfl, rfl⟩)]
 
 lemma tateTorsionPoint_ne_zero (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1) (hp : p.Prime)
     (hζ : IsPrimitiveRoot ζ p) (ht : t ^ p = q)
@@ -942,7 +936,7 @@ lemma nsmul_tateTorsionPoint (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1) (hp : p.Prime
       (tateParam_ne_zero (zeta_ne_zero hp hζ) (ne_zero_of_pow_prime_eq hq0 hp ht))
       (tateParam_offLattice hq0 hq hζ ht hij.1 hij.2.1 hij.2.2)
       (tateParam_pow hζ.pow_eq_one ht i j) hp (hp.odd_of_ne_two (by omega)) _
-  · rw [tateTorsionPoint, dif_neg hij, smul_zero]
+  · rw [tateTorsionPoint, dite_eq_right hij, smul_zero]
 
 lemma tateTorsionPoint_mem (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1) (hp : p.Prime) (hp5 : 5 ≤ p)
     (hζ : IsPrimitiveRoot ζ p) (ht : t ^ p = q) (i j : ℕ) :

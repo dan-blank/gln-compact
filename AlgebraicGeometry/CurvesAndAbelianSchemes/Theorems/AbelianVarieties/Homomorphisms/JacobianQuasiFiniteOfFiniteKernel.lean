@@ -1,4 +1,3 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.EndomorphismExtension
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
@@ -40,8 +39,8 @@ theorem hom_one (LG : RelativeGroupLaw R gG) (LH : RelativeGroupLaw R gH)
           (NeronModelInfra.schemeHomOverComp y u))
     {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) :
     NeronModelInfra.schemeHomOverComp (LG.one t) u = LH.one t := by
-  letI := LG.pointGroup t
-  letI := LH.pointGroup t
+  let := LG.pointGroup t
+  let := LH.pointGroup t
   exact (pointHom LG LH u hu t).map_one
 
 theorem hom_inv (LG : RelativeGroupLaw R gG) (LH : RelativeGroupLaw R gH)
@@ -53,8 +52,8 @@ theorem hom_inv (LG : RelativeGroupLaw R gG) (LH : RelativeGroupLaw R gH)
     {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (x : SchemeHomOver t gG) :
     NeronModelInfra.schemeHomOverComp (LG.inv t x) u =
       LH.inv t (NeronModelInfra.schemeHomOverComp x u) := by
-  letI := LG.pointGroup t
-  letI := LH.pointGroup t
+  let := LG.pointGroup t
+  let := LH.pointGroup t
   exact (pointHom LG LH u hu t).map_inv x
 
 theorem finite_setOf_schemeHomOverComp_eq (LG : RelativeGroupLaw R gG) (LH : RelativeGroupLaw R gH)
@@ -67,8 +66,8 @@ theorem finite_setOf_schemeHomOverComp_eq (LG : RelativeGroupLaw R gG) (LH : Rel
     (hfin : {x : SchemeHomOver t gG | NeronModelInfra.schemeHomOverComp x u = LH.one t}.Finite)
     (c : SchemeHomOver t gH) :
     {x : SchemeHomOver t gG | NeronModelInfra.schemeHomOverComp x u = c}.Finite := by
-  letI := LG.pointGroup t
-  letI := LH.pointGroup t
+  let := LG.pointGroup t
+  let := LH.pointGroup t
   by_cases hne : {x : SchemeHomOver t gG | NeronModelInfra.schemeHomOverComp x u = c}.Nonempty
   · obtain ⟨b₀, hb₀⟩ := hne
     let φ := pointHom LG LH u hu t
@@ -76,7 +75,7 @@ theorem finite_setOf_schemeHomOverComp_eq (LG : RelativeGroupLaw R gG) (LH : Rel
 
     refine Set.Finite.of_finite_image (f := fun x => x * b₀⁻¹) (hfin.subset ?_) ?_
     · rintro _ ⟨x, hx, rfl⟩
-      simp only [Set.mem_setOf_eq] at hx hb₀ ⊢
+      simp only [Set.mem_ofPred_eq] at hx hb₀ ⊢
       rw [← hφ] at hx hb₀ ⊢
       rw [map_mul, map_inv, hx, hb₀, mul_inv_cancel]
       rfl
@@ -140,7 +139,7 @@ theorem finite_sections_pullback (u : SchemeHomOver gG gH)
   have hσ_mem : ∀ p, σ p ∈ {x : SchemeHomOver (ybar ≫ gH) gG |
       NeronModelInfra.schemeHomOverComp x u = ⟨ybar, rfl⟩} := by
     intro p
-    simp only [Set.mem_setOf_eq]
+    simp only [Set.mem_ofPred_eq]
     apply Subtype.ext
     simp only [NeronModelInfra.schemeHomOverComp_coe, σ, Category.assoc]
     rw [pullback.condition, ← Category.assoc, p.2, Category.id_comp]

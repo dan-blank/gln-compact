@@ -550,7 +550,7 @@ theorem flat_of_torVanish_pow [IsNoetherianRing R] [IsNoetherianRing S] [Module.
       LinearMap.range_comp_le_range _ _ h1
     exact range_lTensor_inclusion_le_smul 𝔞 (I ^ m) (I ^ m * 𝔞) le_rfl hle' h2
 
-  haveI : Module.Finite S (M ⊗[R] 𝔞) := finite_lTensor_ideal 𝔞
+  have : Module.Finite S (M ⊗[R] 𝔞) := finite_lTensor_ideal 𝔞
   have hmemS : ∀ m : ℕ, x ∈ ((I.map (algebraMap R S)) ^ m • ⊤ : Submodule S (M ⊗[R] 𝔞)) := by
     intro m
     have key : ∀ y ∈ (I ^ m • ⊤ : Submodule R (M ⊗[R] 𝔞)),
@@ -629,18 +629,18 @@ theorem lTensor_injective_of_torsion (p : Ideal R) [p.IsPrime]
     (h₂ : Module.IsTorsionBySet R Q₂ p) :
     Function.Injective (g.lTensor M) := by
   let Rp := Localization.AtPrime p
-  haveI : IsLocalizedModule p.primeCompl (LinearMap.id : M →ₗ[R] M) :=
+  have : IsLocalizedModule p.primeCompl (LinearMap.id : M →ₗ[R] M) :=
     isLocalizedModule_id_of_units (S := S) p.primeCompl hunit
-  letI : Module Rp M := IsLocalizedModule.module p.primeCompl (LinearMap.id : M →ₗ[R] M)
-  haveI : IsScalarTower R Rp M :=
+  let : Module Rp M := IsLocalizedModule.module p.primeCompl (LinearMap.id : M →ₗ[R] M)
+  have : IsScalarTower R Rp M :=
     IsLocalizedModule.isScalarTower_module p.primeCompl (LinearMap.id : M →ₗ[R] M)
 
   let gp : Rp ⊗[R] Q₁ →ₗ[Rp] Rp ⊗[R] Q₂ := g.baseChange Rp
   have hflat : Module.Flat R Rp := IsLocalization.flat Rp p.primeCompl
   have hgp : Function.Injective gp := Module.Flat.lTensor_preserves_injective_linearMap g hg
   have htor := isTorsionBySet_baseChange p h₂
-  haveI : IsSemisimpleModule Rp (Rp ⊗[R] Q₂) := by
-    letI : Module (IsLocalRing.ResidueField Rp) (Rp ⊗[R] Q₂) := htor.module
+  have : IsSemisimpleModule Rp (Rp ⊗[R] Q₂) := by
+    let : Module (IsLocalRing.ResidueField Rp) (Rp ⊗[R] Q₂) := htor.module
     have : IsSemisimpleModule (IsLocalRing.ResidueField Rp) (Rp ⊗[R] Q₂) := inferInstance
     exact (Module.IsTorsionBySet.isSemisimpleModule_iff htor).mp this
   obtain ⟨r, hr⟩ := IsSemisimpleModule.extension_property gp hgp LinearMap.id

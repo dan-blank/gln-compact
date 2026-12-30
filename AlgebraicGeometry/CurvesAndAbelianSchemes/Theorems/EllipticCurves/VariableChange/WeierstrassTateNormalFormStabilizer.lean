@@ -1,6 +1,5 @@
 import Mathlib.AlgebraicGeometry.EllipticCurve.VariableChange
 import Mathlib.AlgebraicGeometry.EllipticCurve.NormalForms
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.TateCurve.WeierstrassTateNormalFormAutomorphisms
 
 open WeierstrassCurve in

@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ThetaGroups.AdaptedFrame
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Basic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PolarisedAbelianScheme.PullbackIdentity
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PolarisedAbelianScheme.PullbackCancel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PolarisedAbelianScheme.PullbackComposition
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_PolarisedAbelianScheme_thetaTypeLocally_of_isPullback
 
@@ -21,7 +19,7 @@ theorem solution
     (h : PolarisedAbelianScheme.IsPullback φ u u') (hu : PolarisedAbelianScheme.ThetaTypeLocally δ S u) :
     PolarisedAbelianScheme.ThetaTypeLocally δ S' u' := by
   intro R _ _ ζ hζ hζ'
-  letI : Algebra S R := ((algebraMap S' R).comp φ).toAlgebra
+  let : Algebra S R := ((algebraMap S' R).comp φ).toAlgebra
   obtain ⟨R', _, _, hff, het, X', e, hX', had⟩ := hu R ζ hζ hζ'
   refine ⟨R', inferInstance, inferInstance, hff, het, X', e, ?_, had⟩
   exact PolarisedAbelianScheme.IsPullback.of_isPullback_comp φ ((algebraMap R R').comp (algebraMap S' R)) u u'

@@ -1,14 +1,6 @@
 import Mathlib.AlgebraicGeometry.Morphisms.Separated
 import Mathlib.RingTheory.LocalProperties.Submodule
 import Mathlib.RingTheory.Localization.Away.Basic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.OrderedAffineCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.CoverOfOpen
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.OfModules
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Hom
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.DoubleComplex
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.CechBicomplex
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.IteratedCech
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CoherentSheaves.RestrictQuasicoherent
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.QuasicoherentExactness
@@ -346,13 +338,13 @@ theorem htpy_rel (i : ℕ) :
   refine LinearMap.ext fun z => funext fun σ => ?_
   simp only [LinearMap.add_apply, LinearMap.comp_apply, LinearMap.id_apply, Pi.add_apply]
   by_cases hσ : i₀ ∈ altImg K σ
-  · rw [htpy_apply F K i₀ hi₀, dif_pos hσ, add_zero, dOf_apply]
+  · rw [htpy_apply F K i₀ hi₀, dite_eq_left hσ, add_zero, dOf_apply]
     set p₀ := altPos K σ i₀ hσ with hp₀
     have hjp₀ : i₀ ∉ altImg K (K.face σ p₀) := by
       rw [altImg_altFace, hp₀, altIdx_val_altPos]
       exact Finset.notMem_erase _ _
     rw [Finset.sum_eq_single p₀]
-    · rw [htpy_apply F K i₀ hi₀, dif_neg hjp₀,
+    · rw [htpy_apply F K i₀ hi₀, dite_eq_right hjp₀,
         altFace_altPos K σ i₀ hσ hjp₀, map_zsmul, smul_smul,
         ← pow_add, Even.neg_one_pow ⟨_, rfl⟩, one_smul,
         F.res_res,
@@ -366,9 +358,9 @@ theorem htpy_rel (i : ℕ) :
         have h1 : σ.1 j = σ.1 p₀ :=
           heq.symm.trans (altIdx_val_altPos K σ i₀ hσ).symm
         exact σ.2.injective h1
-      rw [htpy_apply F K i₀ hi₀, dif_pos hjmem, map_zero, smul_zero]
+      rw [htpy_apply F K i₀ hi₀, dite_eq_left hjmem, map_zero, smul_zero]
     · intro h; exact absurd (Finset.mem_univ _) h
-  · rw [htpy_apply F K i₀ hi₀, dif_neg hσ,
+  · rw [htpy_apply F K i₀ hi₀, dite_eq_right hσ,
       dOf_apply F K (i + 1) z,
       Fin.sum_univ_succAbove _ (insPos K σ i₀ hσ), map_add, smul_add,
       map_zsmul, smul_smul, ← pow_add, Even.neg_one_pow ⟨_, rfl⟩, one_smul,
@@ -380,7 +372,7 @@ theorem htpy_rel (i : ℕ) :
     refine Finset.sum_eq_zero fun p _ => ?_
     have hjp := notMem_altImg_altFace K i₀ σ hσ p
     obtain ⟨heq, hparity⟩ := sign_rel K i₀ σ hσ p
-    rw [htpy_apply F K i₀ hi₀, dif_neg hjp,
+    rw [htpy_apply F K i₀ hi₀, dite_eq_right hjp,
       map_zsmul, smul_smul, ← pow_add, F.res_res,
       map_zsmul, smul_smul, ← pow_add, F.res_res,
       altC_at_eq F K z heq _
@@ -573,8 +565,8 @@ theorem smul_pow_mem_range (hF : F.IsQuasicoherent) (hW : IsAffineOpen W)
     (hz : dOf F K (p + 1) z = 0) :
     letI := moduleW_altC π F K (p + 1)
     ∃ N : ℕ, f ^ N • z ∈ rangeW π F K p := by
-  letI := moduleW_altC π F K (p + 1)
-  letI := moduleW_altC π F K p
+  let := moduleW_altC π F K (p + 1)
+  let := moduleW_altC π F K p
   set Kf := restrictBasic π K hW f with hKf
   have hi₀f : Kf.U i₀ = V.basicOpen f := inf_eq_right.mpr hfi
   have hzf : dOf F Kf (p + 1) (resBasic π F K hW f (p + 1) z) = 0 := by
@@ -630,7 +622,7 @@ theorem smul_pow_mem_range (hF : F.IsQuasicoherent) (hW : IsAffineOpen W)
 
 theorem affine_acyclic (hF : F.IsQuasicoherent) (hW : IsAffineOpen W) (p : ℕ) :
     LinearMap.ker (dOf F K (p + 1)) ≤ LinearMap.range (dOf F K p) := by
-  letI := moduleW_altC π F K (p + 1)
+  let := moduleW_altC π F K (p + 1)
   intro z hz
   obtain ⟨s, ιs, hspan, hle⟩ := exists_refinement K hW
   have : z ∈ rangeW π F K p :=
@@ -682,9 +674,9 @@ theorem htpy_rel₀ :
         obtain ⟨j, -, hj⟩ := Finset.mem_image.mp hσ; rwa [Fin.fin_one_eq_zero j] at hj
       have hσeq : σ = idx0 K i₀ :=
         Subtype.ext (funext fun j => by rw [Fin.fin_one_eq_zero j]; exact hσ0)
-      rw [htpy_apply, dif_pos hσ, zero_add,
+      rw [htpy_apply, dite_eq_left hσ, zero_add,
         altC_at_eq F K z hσeq.symm (hle_idx0 σ) le_rfl, res_self]
-    · rw [htpy_apply, dif_neg hσ, dOf_apply,
+    · rw [htpy_apply, dite_eq_right hσ, dOf_apply,
         Fin.sum_univ_succAbove _ (insPos K σ i₀ hσ), Fin.sum_univ_one,
         map_add, smul_add, map_zsmul, smul_smul, ← pow_add, Even.neg_one_pow ⟨_, rfl⟩, one_smul,
         F.res_res,
@@ -704,7 +696,7 @@ theorem htpy_rel₀ :
         rw [altImg_altFace, altImg_altInsert, hval0,
           altImg_deg0, altImg_deg0,
           Finset.erase_insert_of_ne hne]
-        simp only [Finset.erase_singleton, if_pos rfl, Finset.insert_empty]
+        simp only [Finset.erase_singleton, Finset.insert_empty]
         rfl
       rw [altC_at_eq F K z hface0 _ (hle_idx0 σ)]
       abel
@@ -754,7 +746,7 @@ theorem smul_pow_mem_rangeAug (hF : F.IsQuasicoherent) (hW : IsAffineOpen W)
     (z : cochainOf F K 0) (hz : dOf F K 0 z = 0) :
     letI := moduleW_altC π F K 0
     ∃ N : ℕ, f ^ N • z ∈ rangeAugW π F K := by
-  letI := moduleW_altC π F K 0
+  let := moduleW_altC π F K 0
   set Kf := restrictBasic π K hW f with hKf
   have hi₀f : Kf.U i₀ = V.basicOpen f := inf_eq_right.mpr hfi
   have hzf : dOf F Kf 0 (resBasic π F K hW f 0 z) = 0 := by
@@ -764,7 +756,7 @@ theorem smul_pow_mem_rangeAug (hF : F.IsQuasicoherent) (hW : IsAffineOpen W)
   obtain ⟨n, a, ha⟩ := (hF ⟨W, hW⟩ f).1 w
 
   have hstep : resBasic π F K hW f 0 (augOf F K a) = resBasic π F K hW f 0 (f ^ n • z) := by
-    letI := moduleW_altC π F Kf 0
+    let := moduleW_altC π F Kf 0
     rw [resBasic_augOf, ha, augOf_smul_section, hw]
     funext s
     simp only [smulW_apply, resBasic_apply, F.res_smul, map_pow, resΓ_resΓ]
@@ -793,7 +785,7 @@ theorem smul_pow_mem_rangeAug (hF : F.IsQuasicoherent) (hW : IsAffineOpen W)
 
 theorem affine_acyclic₀ (hF : F.IsQuasicoherent) (hW : IsAffineOpen W) :
     LinearMap.ker (dOf F K 0) ≤ LinearMap.range (augOf F K) := by
-  letI := moduleW_altC π F K 0
+  let := moduleW_altC π F K 0
   intro z hz
   obtain ⟨s, ιs, hspan, hle⟩ := exists_refinement K hW
   have : z ∈ rangeAugW π F K :=
@@ -803,7 +795,7 @@ theorem affine_acyclic₀ (hF : F.IsQuasicoherent) (hW : IsAffineOpen W) :
 
 theorem augOf_injective (hF : F.IsQuasicoherent) (hW : IsAffineOpen W) :
     Function.Injective (augOf F K) := by
-  letI : Module (V.presheaf.obj (Opposite.op W)) (F.obj W) := F.moduleSections W
+  let : Module (V.presheaf.obj (Opposite.op W)) (F.obj W) := F.moduleSections W
   rw [← LinearMap.ker_eq_bot, eq_bot_iff]
   intro x hx
   obtain ⟨s, ιs, hspan, hle⟩ := exists_refinement K hW
@@ -1035,7 +1027,7 @@ theorem slot_exact (hN : (OModulePresheaf.ofModules π N).IsQuasicoherent)
     (hy : ∀ K', restrictedCechDifferential π ℭ N O (r + 1) y K' = 0) :
     ∃ b : ∀ K : ℭ.Idx r, (OModulePresheaf.ofModules π N).obj (O ⊓ ℭ.toOpenFamily.inter K),
       ∀ K, y K = restrictedCechDifferential π ℭ N O r b K := by
-  haveI : IsAffine (O : Scheme.{u}) := hO
+  have : IsAffine (O : Scheme.{u}) := hO
   have hF' : (OModulePresheaf.ofModules (O.ι ≫ π) (N.restrict O.ι)).IsQuasicoherent := OModulePresheaf.isQuasicoherent_ofModules_restrict π N hN O
   set y' : (OModulePresheaf.ofModules (O.ι ≫ π) (N.restrict O.ι)).cochain (sliceCover π ℭ O hO) (r + 1) := fun K => up π ℭ N O hO K (y K) with hy'
   have hker : y' ∈ LinearMap.ker ((OModulePresheaf.ofModules (O.ι ≫ π) (N.restrict O.ι)).d (sliceCover π ℭ O hO) (r + 1)) := by
@@ -1057,7 +1049,7 @@ theorem slot_exact_zero (hN : (OModulePresheaf.ofModules π N).IsQuasicoherent)
     (hy : ∀ K', restrictedCechDifferential π ℭ N O 0 y K' = 0) :
     ∃! x : (OModulePresheaf.ofModules π N).obj O,
       ∀ K, y K = (OModulePresheaf.ofModules π N).res inf_le_left x := by
-  haveI : IsAffine (O : Scheme.{u}) := hO
+  have : IsAffine (O : Scheme.{u}) := hO
   have hF' : (OModulePresheaf.ofModules (O.ι ≫ π) (N.restrict O.ι)).IsQuasicoherent := OModulePresheaf.isQuasicoherent_ofModules_restrict π N hN O
   set y' : (OModulePresheaf.ofModules (O.ι ≫ π) (N.restrict O.ι)).cochain (sliceCover π ℭ O hO) 0 := fun K => up π ℭ N O hO K (y K) with hy'
   have hd : (OModulePresheaf.ofModules (O.ι ≫ π) (N.restrict O.ι)).d (sliceCover π ℭ O hO) 0 y' = 0 := by
@@ -1394,7 +1386,7 @@ theorem exists_δ_eq_of_δ_eq_zero [IsSeparated π] (hN : (ofModules π N).IsQua
     (hc : δ π N 𝔘 O hOface (p + 1) c = 0) :
     ∃ b : ∀ s : 𝔘.Idx p, (ofModules π N).obj (O p s), δ π N 𝔘 O hOface p b = c := by
   classical
-  haveI : IsAffine (W : Scheme.{u}) := hW
+  have : IsAffine (W : Scheme.{u}) := hW
   have hN' : (OModulePresheaf.ofModules (W.ι ≫ π) (N.restrict W.ι)).IsQuasicoherent :=
     AlgebraicGeometry.OModulePresheaf.isQuasicoherent_ofModules_restrict π N hN W
 
@@ -1691,10 +1683,10 @@ theorem subsingleton_HTot [IsSeparated π] (hN : (FZ).IsQuasicoherent) (hC : Goo
     (fun p m => biCech_ker_verticalDiff_le_range π N 𝔄 𝔅 isAffineOpen_coverInter hcov C hN hC m p)
   obtain ⟨e1⟩ := hG1.2 n
   obtain ⟨e0⟩ := DoubleComplex.nonempty_totalCohomology_transpose_equiv (DK) (n + 1)
-  haveI : Subsingleton (LinearMap.ker (dA π N 𝔄 C (n + 1)) ⧸
+  have : Subsingleton (LinearMap.ker (dA π N 𝔄 C (n + 1)) ⧸
       (LinearMap.range (dA π N 𝔄 C n)).comap (LinearMap.ker (dA π N 𝔄 C (n + 1))).subtype) :=
     Submodule.Quotient.subsingleton_iff.mpr (eq_top_iff.mpr fun g _ => ker_restrictedCoverDiff_le_range π N 𝔄 𝔅 isAffineOpen_coverInter hcov C hN hC n g.2)
-  haveI : Subsingleton (DoubleComplex.TotalComplexCohomology (DoubleComplex.transpose (DK)) (n + 1)) := e1.toEquiv.subsingleton
+  have : Subsingleton (DoubleComplex.TotalComplexCohomology (DoubleComplex.transpose (DK)) (n + 1)) := e1.toEquiv.subsingleton
   exact e0.symm.toEquiv.subsingleton
 
 include isAffineOpen_coverInter hcov in

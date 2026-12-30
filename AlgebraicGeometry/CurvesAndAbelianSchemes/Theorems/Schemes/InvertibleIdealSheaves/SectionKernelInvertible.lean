@@ -126,23 +126,23 @@ theorem formallyUnramified_essFiniteType_quotient {A P E : Type*} [CommRing A] [
       rw [Ideal.Quotient.eq_zero_iff_mem, map_mul]
       exact Ideal.mul_mem_left (Ideal.span {algebraMap P E p₀}) (algebraMap P E b)
         (Ideal.mem_span_singleton_self (algebraMap P E p₀)))
-  letI : Algebra (P ⧸ Ideal.span {p₀}) (E ⧸ Ideal.span {algebraMap P E p₀}) :=
+  let : Algebra (P ⧸ Ideal.span {p₀}) (E ⧸ Ideal.span {algebraMap P E p₀}) :=
     ψ.toRingHom.toAlgebra
-  haveI : IsScalarTower A (P ⧸ Ideal.span {p₀}) (E ⧸ Ideal.span {algebraMap P E p₀}) :=
+  have : IsScalarTower A (P ⧸ Ideal.span {p₀}) (E ⧸ Ideal.span {algebraMap P E p₀}) :=
     IsScalarTower.of_algebraMap_eq' (ψ.comp_algebraMap (R := A)).symm
-  haveI : IsScalarTower P (P ⧸ Ideal.span {p₀}) (E ⧸ Ideal.span {algebraMap P E p₀}) :=
+  have : IsScalarTower P (P ⧸ Ideal.span {p₀}) (E ⧸ Ideal.span {algebraMap P E p₀}) :=
     IsScalarTower.of_algebraMap_eq fun p => by
       change Ideal.Quotient.mk _ (algebraMap P E p) = ψ (Ideal.Quotient.mk _ p)
       simp [ψ]
 
-  haveI : Algebra.FormallyUnramified (P ⧸ Ideal.span {p₀})
+  have : Algebra.FormallyUnramified (P ⧸ Ideal.span {p₀})
       (E ⧸ Ideal.span {algebraMap P E p₀}) :=
     Algebra.FormallyUnramified.of_restrictScalars P _ _
-  haveI : Algebra.FormallyUnramified A (P ⧸ Ideal.span {p₀}) :=
+  have : Algebra.FormallyUnramified A (P ⧸ Ideal.span {p₀}) :=
     Algebra.FormallyUnramified.of_equiv e.symm
   refine ⟨Algebra.FormallyUnramified.comp A (P ⧸ Ideal.span {p₀}) _, ?_⟩
 
-  haveI : Algebra.FiniteType A E := Algebra.FiniteType.trans (S := P) inferInstance inferInstance
+  have : Algebra.FiniteType A E := Algebra.FiniteType.trans (S := P) inferInstance inferInstance
   infer_instance
 
 end RetractionKernel
@@ -170,9 +170,9 @@ theorem section_local_equation {X T : Scheme.{u}} (p : X ⟶ T) [IsSeparated p]
         σ₀.ker.ideal (X.affineBasicOpen u) = Ideal.span {g} := by
   let G := σ₀
 
-  haveI : IsClosedImmersion (G ≫ p) := by
+  have : IsClosedImmersion (G ≫ p) := by
     rw [hσ₀]; infer_instance
-  haveI : IsClosedImmersion G := IsClosedImmersion.of_comp G p
+  have : IsClosedImmersion G := IsClosedImmersion.of_comp G p
   change ∃ (U : X.affineOpens) (u : Γ(X, U)), x ∈ X.basicOpen u ∧
     ∃ g ∈ nonZeroDivisors Γ(X, X.affineBasicOpen u), G.ker.ideal (X.affineBasicOpen u) = Ideal.span {g}
   by_cases hx : x ∈ Set.range G.base
@@ -182,7 +182,7 @@ theorem section_local_equation {X T : Scheme.{u}} (p : X ⟶ T) [IsSeparated p]
     have hqG : ∀ y, q.base (G.base y) = y := fun y => by
       have := congrArg (fun k => k.base y) hσ₀
       simpa using this
-    haveI : Smooth q := SmoothOfRelativeDimension.smooth (n := 1) (f := q)
+    have : Smooth q := SmoothOfRelativeDimension.smooth (n := 1) (f := q)
 
     obtain ⟨W₁, hW₁, U₁, hU₁, hxU₁, e₁, hstd⟩ :=
       SmoothOfRelativeDimension.exists_isStandardSmoothOfRelativeDimension
@@ -222,8 +222,8 @@ theorem section_local_equation {X T : Scheme.{u}} (p : X ⟶ T) [IsSeparated p]
     have hbW₁ : T.basicOpen b ≤ W₁ := T.basicOpen_le b
     set U₂ := X.basicOpen (ρ₁ b) with hU₂def
 
-    haveI hlocE := hU₁.isLocalization_basicOpen (ρ₁ b)
-    haveI hlocA := hW₁.isLocalization_basicOpen b
+    have hlocE := hU₁.isLocalization_basicOpen (ρ₁ b)
+    have hlocA := hW₁.isLocalization_basicOpen b
     let ρ : Γ(T, T.basicOpen b) →+* Γ(X, U₂) := (q.appLE (T.basicOpen b) U₂ hsat').hom
     let σ : Γ(X, U₂) →+* Γ(T, T.basicOpen b) :=
       (G.app U₂ ≫ T.presheaf.map (eqToHom hGU₂.symm).op).hom
@@ -240,7 +240,7 @@ theorem section_local_equation {X T : Scheme.{u}} (p : X ⟶ T) [IsSeparated p]
         exact hmap _
       intro a
       simpa [ρ, σ] using congr(($hcomp).hom a)
-    letI : Algebra Γ(T, T.basicOpen b) Γ(X, U₂) := ρ.toAlgebra
+    let : Algebra Γ(T, T.basicOpen b) Γ(X, U₂) := ρ.toAlgebra
     let σₐ : Γ(X, U₂) →ₐ[Γ(T, T.basicOpen b)] Γ(T, T.basicOpen b) :=
       { σ with commutes' := hσρ }
     have hker : G.ker.ideal ⟨U₂, hU₂⟩ = RingHom.ker σₐ := by
@@ -252,21 +252,21 @@ theorem section_local_equation {X T : Scheme.{u}} (p : X ⟶ T) [IsSeparated p]
       rw [map_eq_zero_iff _ (ConcreteCategory.bijective_of_isIso
         (T.presheaf.map (eqToHom hGU₂.symm).op)).1]
 
-    letI := g₁.toAlgebra
-    haveI : Algebra.Etale (MvPolynomial (Fin 1) Γ(T, W₁)) Γ(X, U₁) := hg₁
+    let := g₁.toAlgebra
+    have : Algebra.Etale (MvPolynomial (Fin 1) Γ(T, W₁)) Γ(X, U₁) := hg₁
     let res : Γ(X, U₁) →+* Γ(X, U₂) := algebraMap _ _
     let ψ : MvPolynomial (Fin 1) Γ(T, T.basicOpen b) →+* Γ(X, U₂) :=
       MvPolynomial.eval₂Hom ρ (fun _ => res (g₁ (MvPolynomial.X 0)))
-    letI : Algebra (MvPolynomial (Fin 1) Γ(T, T.basicOpen b)) Γ(X, U₂) := ψ.toAlgebra
-    haveI : IsScalarTower Γ(T, T.basicOpen b) (MvPolynomial (Fin 1) Γ(T, T.basicOpen b))
+    let : Algebra (MvPolynomial (Fin 1) Γ(T, T.basicOpen b)) Γ(X, U₂) := ψ.toAlgebra
+    have : IsScalarTower Γ(T, T.basicOpen b) (MvPolynomial (Fin 1) Γ(T, T.basicOpen b))
         Γ(X, U₂) :=
       IsScalarTower.of_algebraMap_eq fun a => (MvPolynomial.eval₂Hom_C ρ _ a).symm
 
-    letI := MvPolynomial.algebraMvPolynomial (σ := Fin 1) (R := Γ(T, W₁)) (S := Γ(T, T.basicOpen b))
-    letI : Algebra (MvPolynomial (Fin 1) Γ(T, W₁)) Γ(X, U₂) := (res.comp g₁).toAlgebra
-    haveI : IsScalarTower (MvPolynomial (Fin 1) Γ(T, W₁)) Γ(X, U₁)
+    let := MvPolynomial.algebraMvPolynomial (σ := Fin 1) (R := Γ(T, W₁)) (S := Γ(T, T.basicOpen b))
+    let : Algebra (MvPolynomial (Fin 1) Γ(T, W₁)) Γ(X, U₂) := (res.comp g₁).toAlgebra
+    have : IsScalarTower (MvPolynomial (Fin 1) Γ(T, W₁)) Γ(X, U₁)
         Γ(X, U₂) := IsScalarTower.of_algebraMap_eq fun _ => rfl
-    haveI : IsScalarTower (MvPolynomial (Fin 1) Γ(T, W₁))
+    have : IsScalarTower (MvPolynomial (Fin 1) Γ(T, W₁))
         (MvPolynomial (Fin 1) Γ(T, T.basicOpen b)) Γ(X, U₂) := by
       refine IsScalarTower.of_algebraMap_eq' (MvPolynomial.ringHom_ext (fun a => ?_) (fun i => ?_)).symm
       · change ψ (MvPolynomial.map (algebraMap _ _) (MvPolynomial.C a)) = res (g₁ (MvPolynomial.C a))
@@ -276,33 +276,33 @@ theorem section_local_equation {X T : Scheme.{u}} (p : X ⟶ T) [IsSeparated p]
         rw [Scheme.Hom.map_appLE, Scheme.Hom.appLE_map]
       · change ψ (MvPolynomial.map (algebraMap _ _) (MvPolynomial.X i)) = res (g₁ (MvPolynomial.X i))
         rw [MvPolynomial.map_X, MvPolynomial.eval₂Hom_X', Fin.fin_one_eq_zero i]
-    haveI : Algebra.FormallyUnramified Γ(X, U₁) Γ(X, U₂) :=
+    have : Algebra.FormallyUnramified Γ(X, U₁) Γ(X, U₂) :=
       Algebra.FormallyUnramified.of_isLocalization (M := .powers (ρ₁ b))
-    haveI : Algebra.FormallyUnramified (MvPolynomial (Fin 1) Γ(T, W₁)) Γ(X, U₂) :=
+    have : Algebra.FormallyUnramified (MvPolynomial (Fin 1) Γ(T, W₁)) Γ(X, U₂) :=
       Algebra.FormallyUnramified.comp _ Γ(X, U₁) _
-    haveI : Algebra.FormallyUnramified (MvPolynomial (Fin 1) Γ(T, T.basicOpen b))
+    have : Algebra.FormallyUnramified (MvPolynomial (Fin 1) Γ(T, T.basicOpen b))
         Γ(X, U₂) :=
       Algebra.FormallyUnramified.of_restrictScalars (MvPolynomial (Fin 1) Γ(T, W₁)) _ _
 
-    haveI : Algebra.FiniteType Γ(T, T.basicOpen b) Γ(X, U₂) :=
+    have : Algebra.FiniteType Γ(T, T.basicOpen b) Γ(X, U₂) :=
       HasRingHomProperty.appLE (P := @LocallyOfFiniteType) q inferInstance
         ⟨T.basicOpen b, hW₁.basicOpen b⟩ ⟨U₂, hU₂⟩ hsat'
-    haveI : Algebra.FiniteType (MvPolynomial (Fin 1) Γ(T, T.basicOpen b)) Γ(X, U₂) :=
+    have : Algebra.FiniteType (MvPolynomial (Fin 1) Γ(T, T.basicOpen b)) Γ(X, U₂) :=
       Algebra.FiniteType.of_restrictScalars_finiteType Γ(T, T.basicOpen b) _ _
 
-    haveI : Algebra.Smooth (MvPolynomial (Fin 1) Γ(T, W₁)) Γ(X, U₁) :=
+    have : Algebra.Smooth (MvPolynomial (Fin 1) Γ(T, W₁)) Γ(X, U₁) :=
       ⟨inferInstance, inferInstance⟩
-    haveI : Module.Flat Γ(X, U₁) Γ(X, U₂) :=
+    have : Module.Flat Γ(X, U₁) Γ(X, U₂) :=
       IsLocalization.flat _ (.powers (ρ₁ b))
-    haveI : Module.Flat (MvPolynomial (Fin 1) Γ(T, W₁)) Γ(X, U₂) :=
+    have : Module.Flat (MvPolynomial (Fin 1) Γ(T, W₁)) Γ(X, U₂) :=
       Module.Flat.trans _ Γ(X, U₁) _
-    haveI : Algebra.FormallyUnramified (MvPolynomial (Fin 1) Γ(T, W₁))
+    have : Algebra.FormallyUnramified (MvPolynomial (Fin 1) Γ(T, W₁))
         (MvPolynomial (Fin 1) Γ(T, T.basicOpen b)) :=
       Algebra.FormallyUnramified.of_isLocalization (M := (Submonoid.powers b).map MvPolynomial.C)
-    haveI : Algebra.EssFiniteType (MvPolynomial (Fin 1) Γ(T, W₁))
+    have : Algebra.EssFiniteType (MvPolynomial (Fin 1) Γ(T, W₁))
         (MvPolynomial (Fin 1) Γ(T, T.basicOpen b)) :=
       Algebra.EssFiniteType.of_isLocalization _ ((Submonoid.powers b).map MvPolynomial.C)
-    haveI : Module.Flat (MvPolynomial (Fin 1) Γ(T, T.basicOpen b)) Γ(X, U₂) :=
+    have : Module.Flat (MvPolynomial (Fin 1) Γ(T, T.basicOpen b)) Γ(X, U₂) :=
       Algebra.FormallyUnramified.flat_of_restrictScalars (MvPolynomial (Fin 1) Γ(T, W₁)) _ _
 
     let φ : Γ(T, T.basicOpen b) := σₐ (res (g₁ (MvPolynomial.X 0)))
@@ -332,10 +332,10 @@ theorem section_local_equation {X T : Scheme.{u}} (p : X ⟶ T) [IsSeparated p]
       rw [Scheme.preimage_basicOpen, h0, Scheme.basicOpen_zero] at hx'
       exact hx'
 
-    haveI := hfu
-    haveI := hess
+    have := hfu
+    have := hess
     obtain ⟨u, hu𝔭, hloc⟩ := RetractionKernel.exists_ker_map_eq_span σₐ h hh 𝔭.asIdeal h𝔭
-    haveI := hU₂.isLocalization_basicOpen u
+    have := hU₂.isLocalization_basicOpen u
     refine ⟨⟨U₂, hU₂⟩, u, (hmem u).mpr hu𝔭, ?_⟩
     show ∃ g ∈ nonZeroDivisors Γ(X, X.basicOpen u),
       G.ker.ideal ⟨X.basicOpen u, hU₂.basicOpen u⟩ = Ideal.span {g}
@@ -351,7 +351,7 @@ theorem section_local_equation {X T : Scheme.{u}} (p : X ⟶ T) [IsSeparated p]
     refine ⟨⟨U, hU⟩, 1, by simpa [Scheme.basicOpen_one] using hxU, 1, one_mem _, ?_⟩
     have hbot : G ⁻¹ᵁ (X.affineBasicOpen (1 : Γ(X, (⟨U, hU⟩ : X.affineOpens))) : X.Opens) = ⊥ :=
       eq_bot_iff.mpr fun y hy => (hUc (X.basicOpen_le (1 : Γ(X, U)) hy)) ⟨y, rfl⟩
-    haveI := subsingleton_sections_bot T hbot
+    have := subsingleton_sections_bot T hbot
     rw [Ideal.span_singleton_one, Scheme.Hom.ker_apply, eq_top_iff]
     exact fun s _ => RingHom.mem_ker.mpr (Subsingleton.elim _ _)
 

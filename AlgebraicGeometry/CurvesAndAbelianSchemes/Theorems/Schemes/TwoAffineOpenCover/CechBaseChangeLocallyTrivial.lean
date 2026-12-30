@@ -1,10 +1,8 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicGeometry.TwoChartCechSections
 import Mathlib.LinearAlgebra.TensorProduct.Tower
 import Mathlib.LinearAlgebra.TensorProduct.Prod
 import Mathlib.RingTheory.TensorProduct.Basic
 import Mathlib.RingTheory.Flat.Basic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.TwoAffineOpenCover.SectionsBaseChangeLocallyTrivial
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_cech_sectionsOf_baseChange_equiv_of_locallyTrivial
 attribute [-simp] AlgebraicGeometry.tilde.functorCompPullbackSpecIso_app
@@ -151,7 +149,7 @@ theorem solution
   · obtain ⟨f⟩ := TwoChartCech.Sections.BC.nonempty_coker_baseChange_equiv (A := A) (𝒱.sectionsOf c M).cechDiff
     obtain ⟨g⟩ := TwoChartCech.Sections.BC.nonempty_cokerEquivH1 _ _ e0 e1 e01 h0 h1
     exact ⟨g.symm ≪≫ₗ f⟩
-  · haveI := hflat
+  · have := hflat
     obtain ⟨g⟩ := TwoChartCech.Sections.BC.nonempty_kerEquivH0 _ _ e0 e1 e01 h0 h1
     obtain ⟨f⟩ := TwoChartCech.Sections.BC.nonempty_ker_baseChange_equiv_of_flat (A := A) (𝒱.sectionsOf c M).cechDiff
     exact ⟨g ≪≫ₗ f⟩

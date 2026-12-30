@@ -1,42 +1,19 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.OrderedAffineCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.CoverComap
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.CochainPullback
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Deformations.CechPicardObstruction
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackLocalSection
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModulePullback.CompUnit
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModulePullback.UnitIsoConjugateGlobalOne
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechTrivialisation.TransitionCocycle
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.NilpotentThickenings.PullbackSectionsKernel
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmallExtension.FibreReadingUnique
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmallExtension.FibreReadingOperations
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechTrivialisation.TransitionPullback
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.KaehlerModule
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Morphisms.AffinePreimagePushout
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModuleTensor.UnitAutomorphismSectionMultiplicative
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechTrivialisation.TrivialOfUnitTransitions
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationRosati
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmallExtension.PicardDeformationCocyclePullback
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmallExtension.PicardDeformationCocycleCohomologous
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechTrivialisation.Existence
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.CechCohomology.JacobianInversionOnFirstCohomology
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.AbelianSchemes.JacobianPullback
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.LocallyIsomorphicOnBase.IffIsoOverLocalRing
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackMonoidalBasic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.PullbackDualMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.LocallyIsomorphicOnBase.PullbackOfCommSquare
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.LocallyIsomorphicOnBase.Equivalence
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.DualMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.TensorMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.CechCohomology.JacobianCoboundaryOfSectionPullbacks
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.OrderedAffineCover.CommonRefinement
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmallExtension.PicardDeformationCocycleUnitChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GlobalSections.LiftingUnits
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.GlobalFunctions.JacobianGlobalFunctionsOfPullback
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmallExtension.PicardDeformationCocycleTrivial
 section
 namespace FermatProofs.S_AlgebraicGeometry_SmallExtension_exists_isPicDeformationCocycle_of_cechTrivialisation
@@ -161,7 +138,7 @@ lemma assoc_app'' {W : Scheme.{u}} (f : T' ⟶ T) (g : T ⟶ W) (h : W ⟶ A') (
 lemma comp_congr_right (f : T' ⟶ T) {g g' : T ⟶ A'} (H : g = g') (N : A'.Modules) :
     (pullbackComp f g).inv.app N ≫ eqToHom (by rw [H]) ≫ (pullbackComp f g').hom.app N =
       eqToHom (by rw [H]) := by
-  subst H; simpa using (pullbackComp f g).inv_hom_id_app N
+  subst H; simp
 
 lemma comp_congr_left {f f' : T' ⟶ T} (H : f = f') (g : T ⟶ A') (N : A'.Modules) :
     (pullbackComp f g).inv.app N ≫
@@ -405,13 +382,13 @@ theorem genRestrict_precomp {V V' B : Scheme.{u}} (ι : V ⟶ Y) (ι' : V' ⟶ Y
     erw [← cancel_epi ((Scheme.Modules.pullback k₂).map ((pullbackComp ι' h).inv.app 𝓜)), ← Functor.map_comp,
       Iso.inv_hom_id_app, CategoryTheory.Functor.map_id]
     erw [reassoc_of% A]
-    simp [eqToHom_trans]
+    simp
   apply Iso.ext
   simp only [genRestrict, Iso.trans_hom, Iso.symm_hom, Iso.trans_inv, Iso.app_hom, Iso.app_inv,
     Functor.mapIso_hom, Functor.map_comp, pullbackCongr_inv_app_eq,
     eqToHom_refl, Category.id_comp, Category.assoc]
   erw [reassoc_of% h4]
-  simp only [Category.assoc, eqToHom_refl, Category.id_comp]
+  simp only [eqToHom_refl, Category.id_comp]
 
 end generic
 
@@ -554,7 +531,7 @@ theorem main
   obtain ⟨-, hcoc⟩ :=
     AlgebraicGeometry.Scheme.Modules.CechTrivialisation.isUnit_transition_and_transition_face_mul_eq 𝒰 M τ
 
-  haveI hdiag : IsAffineHom (pullback.diagonal (terminal.from X)) := by
+  have hdiag : IsAffineHom (pullback.diagonal (terminal.from X)) := by
     have e : terminal.from X = f ≫ terminal.from _ := terminal.hom_ext _ _
     rw [e]; infer_instance
   have isAffineOpen_coverInter : ∀ {n : ℕ} (s : 𝒰.Idx n), IsAffineOpen (𝒰.inter s) := fun s =>
@@ -569,7 +546,7 @@ theorem main
   have hker0 : ∀ (U : X.Opens), IsAffineOpen U → ∀ x y : Γ(X, U),
       (g.app U).hom x = 0 → (g.app U).hom y = 0 → x * y = 0 := by
     intro U hU x y hx hy
-    letI := algebraOfHom f U
+    let := algebraOfHom f U
     have hx' : x ∈ (RingHom.ker π).map (algebraMap B₁ Γ(X, U)) := by rw [← (H2 U hU).2]; exact hx
     have hy' : y ∈ (RingHom.ker π).map (algebraMap B₁ Γ(X, U)) := by rw [← (H2 U hU).2]; exact hy
     have hxy := Ideal.mul_mem_mul hx' hy'
@@ -616,7 +593,7 @@ theorem main
       (letI := algebraOfHom f (𝒰.inter s)
        (∑ j, algebraMap B₁ (X.presheaf.obj (op (𝒰.inter s))) (ι (v j)) * sec j) = δ s) := by
     intro s
-    letI := algebraOfHom f (𝒰.inter s)
+    let := algebraOfHom f (𝒰.inter s)
     have hmem : δ s ∈ (RingHom.ker π).map (algebraMap B₁ Γ(X, 𝒰.inter s)) := by
       rw [← (H2 _ (isAffineOpen_coverInter s)).2]; exact hgδ s
     rw [Ideal.map, Submodule.mem_span_set'] at hmem
@@ -809,12 +786,12 @@ theorem solution
     have hi' : IsPullback i fk f (Spec.map (CommRingCat.ofHom (algebraMap B₁ (ResidueField B₁)))) := by
       rw [ResidueField.algebraMap_eq]; exact hi
     obtain ⟨-, hpo⟩ := Scheme.Hom.isAffineOpen_preimage_and_isPushout_of_isPullback f fk i hi' U hU
-    letI iA := f.sectionsAlgebra U
-    letI iAk := fk.sectionsAlgebra (i ⁻¹ᵁ U)
-    letI iT : Algebra Γ(X, U) Γ(Xk, i ⁻¹ᵁ U) := (i.appLE U (i ⁻¹ᵁ U) le_rfl).hom.toAlgebra
-    letI iB : Algebra B₁ Γ(Xk, i ⁻¹ᵁ U) :=
+    let iA := f.sectionsAlgebra U
+    let iAk := fk.sectionsAlgebra (i ⁻¹ᵁ U)
+    let iT : Algebra Γ(X, U) Γ(Xk, i ⁻¹ᵁ U) := (i.appLE U (i ⁻¹ᵁ U) le_rfl).hom.toAlgebra
+    let iB : Algebra B₁ Γ(Xk, i ⁻¹ᵁ U) :=
       ((algebraMap (ResidueField B₁) Γ(Xk, i ⁻¹ᵁ U)).comp (algebraMap B₁ (ResidueField B₁))).toAlgebra
-    haveI : IsScalarTower B₁ (ResidueField B₁) Γ(Xk, i ⁻¹ᵁ U) := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    have : IsScalarTower B₁ (ResidueField B₁) Γ(Xk, i ⁻¹ᵁ U) := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
 
     have htop : (Spec.map (CommRingCat.ofHom (residue B₁))).appLE ⊤ ⊤ le_top =
         (Spec.map (CommRingCat.ofHom (residue B₁))).appTop := Scheme.Hom.appLE_eq_app _
@@ -831,7 +808,7 @@ theorem solution
           (p₁ : i ⁻¹ᵁ U ≤ g₁ ⁻¹ᵁ ⊤) (p₂ : i ⁻¹ᵁ U ≤ g₂ ⁻¹ᵁ ⊤), g₁.appLE ⊤ (i ⁻¹ᵁ U) p₁ = g₂.appLE ⊤ (i ⁻¹ᵁ U) p₂ := by
         rintro g₁ _ rfl p₁ p₂; rfl
       exact key hi.w _ _
-    haveI : IsScalarTower B₁ Γ(X, U) Γ(Xk, i ⁻¹ᵁ U) := IsScalarTower.of_algebraMap_eq (fun b => (hsq b).symm)
+    have : IsScalarTower B₁ Γ(X, U) Γ(Xk, i ⁻¹ᵁ U) := IsScalarTower.of_algebraMap_eq (fun b => (hsq b).symm)
     have hP : Algebra.IsPushout B₁ (ResidueField B₁) Γ(X, U) Γ(Xk, i ⁻¹ᵁ U) := hpo
 
     have key : ∀ z : ResidueField B₁ ⊗[B₁] Γ(X, U), ∃ s : Γ(X, U),
@@ -854,7 +831,7 @@ theorem solution
     rw [Scheme.Hom.app_eq_appLE]
     exact hs
 
-  letI := algebraOfHom f U
+  let := algebraOfHom f U
   let bV := Module.finBasis (ResidueField B₁) V
   choose s hs using fun l : Fin (Module.finrank (ResidueField B₁) V) => hsurj (w (bV.dualBasis l))
   refine ⟨∑ l, algebraMap B₁ (X.presheaf.obj (Opposite.op U)) (ι (bV l)) * s l, ?_, ?_⟩
@@ -915,12 +892,12 @@ theorem solution
   obtain rfl : W = i ⁻¹ᵁ U := le_antisymm hW hW'
   obtain ⟨n, v, s, hsum, hread⟩ := hδ
 
-  letI iA : Algebra B₁ Γ(X, U) := f.sectionsAlgebra U
-  letI iAk : Algebra (ResidueField B₁) Γ(Xk, i ⁻¹ᵁ U) := fk.sectionsAlgebra (i ⁻¹ᵁ U)
-  letI iT : Algebra Γ(X, U) Γ(Xk, i ⁻¹ᵁ U) := (i.appLE U (i ⁻¹ᵁ U) le_rfl).hom.toAlgebra
-  letI iB : Algebra B₁ Γ(Xk, i ⁻¹ᵁ U) :=
+  let iA : Algebra B₁ Γ(X, U) := f.sectionsAlgebra U
+  let iAk : Algebra (ResidueField B₁) Γ(Xk, i ⁻¹ᵁ U) := fk.sectionsAlgebra (i ⁻¹ᵁ U)
+  let iT : Algebra Γ(X, U) Γ(Xk, i ⁻¹ᵁ U) := (i.appLE U (i ⁻¹ᵁ U) le_rfl).hom.toAlgebra
+  let iB : Algebra B₁ Γ(Xk, i ⁻¹ᵁ U) :=
     ((algebraMap (ResidueField B₁) Γ(Xk, i ⁻¹ᵁ U)).comp (algebraMap B₁ (ResidueField B₁))).toAlgebra
-  haveI : IsScalarTower B₁ (ResidueField B₁) Γ(Xk, i ⁻¹ᵁ U) := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  have : IsScalarTower B₁ (ResidueField B₁) Γ(Xk, i ⁻¹ᵁ U) := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
 
   have htop : (Spec.map (CommRingCat.ofHom (residue B₁))).appLE ⊤ ⊤ le_top =
       (Spec.map (CommRingCat.ofHom (residue B₁))).appTop := Scheme.Hom.appLE_eq_app _
@@ -938,11 +915,11 @@ theorem solution
         (p₁ : i ⁻¹ᵁ U ≤ g₁ ⁻¹ᵁ ⊤) (p₂ : i ⁻¹ᵁ U ≤ g₂ ⁻¹ᵁ ⊤), g₁.appLE ⊤ (i ⁻¹ᵁ U) p₁ = g₂.appLE ⊤ (i ⁻¹ᵁ U) p₂ := by
       rintro g₁ _ rfl p₁ p₂; rfl
     exact key hi.w _ _
-  haveI : IsScalarTower B₁ Γ(X, U) Γ(Xk, i ⁻¹ᵁ U) := IsScalarTower.of_algebraMap_eq (fun b => (hsq b).symm)
+  have : IsScalarTower B₁ Γ(X, U) Γ(Xk, i ⁻¹ᵁ U) := IsScalarTower.of_algebraMap_eq (fun b => (hsq b).symm)
   have hi' : IsPullback i fk f (Spec.map (CommRingCat.ofHom (algebraMap B₁ (ResidueField B₁)))) := by
     rw [ResidueField.algebraMap_eq]; exact hi
 
-  haveI hP : Algebra.IsPushout B₁ (ResidueField B₁) Γ(X, U) Γ(Xk, i ⁻¹ᵁ U) :=
+  have hP : Algebra.IsPushout B₁ (ResidueField B₁) Γ(X, U) Γ(Xk, i ⁻¹ᵁ U) :=
     (Scheme.Hom.isAffineOpen_preimage_and_isPushout_of_isPullback f fk i hi' U hU).2
 
   have hsum' : (∑ j, algebraMap B₁ (X.presheaf.obj (Opposite.op U)) (ι (v j)) * s j) = δ := hsum
@@ -1264,7 +1241,7 @@ theorem rc_add (U : X.Opens) (W : Xk.Opens) (hW : W ≤ i ⁻¹ᵁ U) (δ₁ δ�
     (w₁ w₂ : Module.Dual k V →ₗ[k] (OModulePresheaf.unit fk).obj W)
     (h₁ : IsFibreReading V ιJ f fk i U W hW δ₁ w₁) (h₂ : IsFibreReading V ιJ f fk i U W hW δ₂ w₂) :
     IsFibreReading V ιJ f fk i U W hW (δ₁ + δ₂) (w₁ + w₂) := by
-  letI := algebraOfHom f U
+  let := algebraOfHom f U
   obtain ⟨n, v, t, ht, hw⟩ := h₁
   obtain ⟨m, v', t', ht', hw'⟩ := h₂
   refine ⟨n + m, Fin.append v v', Fin.append t t', ?_, fun ξ => ?_⟩
@@ -1275,7 +1252,7 @@ theorem rc_neg (U : X.Opens) (W : Xk.Opens) (hW : W ≤ i ⁻¹ᵁ U) (δ : Γ(X
     (w : Module.Dual k V →ₗ[k] (OModulePresheaf.unit fk).obj W)
     (h : IsFibreReading V ιJ f fk i U W hW δ w) :
     IsFibreReading V ιJ f fk i U W hW (-δ) (-w) := by
-  letI := algebraOfHom f U
+  let := algebraOfHom f U
   obtain ⟨n, v, t, ht, hw⟩ := h
   refine ⟨n, v, fun j => - t j, ?_, fun ξ => ?_⟩
   · rw [← ht, ← Finset.sum_neg_distrib]; congr 1; ext j; ring
@@ -1293,7 +1270,7 @@ theorem rc_mul_eq_zero (hJ : ∀ v v' : V, ιJ v * ιJ v' = 0)
     (w₁ w₂ : Module.Dual k V →ₗ[k] (OModulePresheaf.unit fk).obj W)
     (h₁ : IsFibreReading V ιJ f fk i U W hW δ₁ w₁) (h₂ : IsFibreReading V ιJ f fk i U W hW δ₂ w₂) :
     δ₁ * δ₂ = 0 := by
-  letI := algebraOfHom f U
+  let := algebraOfHom f U
   obtain ⟨n, v, t, ht, -⟩ := h₁
   obtain ⟨m, v', t', ht', -⟩ := h₂
   rw [← ht, ← ht', Finset.sum_mul_sum]
@@ -1308,8 +1285,8 @@ theorem rc_res (U U' : X.Opens) (hU : U' ≤ U) (W W' : Xk.Opens) (hW : W ≤ i 
     (h : IsFibreReading V ιJ f fk i U W hW δ w) :
     IsFibreReading V ιJ f fk i U' W' hW' ((X.presheaf.map (homOfLE hU).op).hom δ)
       (((OModulePresheaf.unit fk).res hWW).comp w) := by
-  letI := algebraOfHom f U
-  letI := algebraOfHom f U'
+  let := algebraOfHom f U
+  let := algebraOfHom f U'
   obtain ⟨n, v, t, ht, hw⟩ := h
   refine ⟨n, v, fun j => (X.presheaf.map (homOfLE hU).op).hom (t j), ?_, fun ξ => ?_⟩
   · rw [← ht, map_sum]
@@ -1412,8 +1389,8 @@ theorem solution
     linear_combination (-1 : Γ(X, 𝒰.U a)) * this
   obtain ⟨τ₂, -, hτ₂⟩ := τ₁.exists_forall_transition_eq_mul_mul c c' hcc'
 
-  haveI : IsSeparated (terminal.from X) := by rw [← terminal.comp_from f]; infer_instance
-  haveI : IsAffineHom (pullback.diagonal (terminal.from X)) := inferInstance
+  have : IsSeparated (terminal.from X) := by rw [← terminal.comp_from f]; infer_instance
+  have : IsAffineHom (pullback.diagonal (terminal.from X)) := inferInstance
   have isAffineOpen_coverInter : ∀ s : 𝒰.Idx 1, IsAffineOpen (𝒰.inter s) := fun s =>
     IsAffineOpen.iInf (fun j => 𝒰.isAffineOpen (s.1 j))
 
@@ -1476,9 +1453,6 @@ theorem solution
       rw [res_idx hf0 (θ ξ) _ hbk, res_idx hf1 (θ ξ) _ hak]
       first
         | module
-        | (norm_num; abel)
-        | (simp only [neg_one_smul, Int.cast_neg, Int.cast_one, neg_smul, one_smul]; abel)
-        | (simp; abel)
     rw [hW0, ← sub_eq_add_neg] at Rsum
     have hD0 : t * (1 + εa) * (1 - εb) - 1 = 0 := by
       rw [hD]
@@ -1656,7 +1630,7 @@ theorem solution
 
   have hsep : IsSeparated (terminal.from X) := by
     rw [show terminal.from X = f ≫ terminal.from _ from terminal.hom_ext _ _]; infer_instance
-  haveI : IsAffineHom (pullback.diagonal (terminal.from X)) := inferInstance
+  have : IsAffineHom (pullback.diagonal (terminal.from X)) := inferInstance
 
   let e := (Fintype.equivFin (𝒦.ι × 𝒦.ι)).symm
   let 𝒲 : X.OrderedAffineCover :=
@@ -1747,7 +1721,7 @@ theorem inv_natural (G : RelativeGroupLaw S f) {T T' : Scheme.{u}} (t : T ⟶ Sp
     (t'' : T' ⟶ Spec (CommRingCat.of S)) (ψ : T' ⟶ T) (hψ : ψ ≫ t = t'') (x : SchemeHomOver t f) :
     GoodReductionJacobian.schemeHomOverComp ψ hψ (G.inv t x) =
       G.inv t'' (GoodReductionJacobian.schemeHomOverComp ψ hψ x) := by
-  letI := G.pointGroup t; letI := G.pointGroup t''
+  let := G.pointGroup t; let := G.pointGroup t''
   exact map_inv (transitionHom G t t'' ψ hψ) x
 
 variable {S' : Type u} [CommRing S'] {A' : Scheme.{u}} {f' : A' ⟶ Spec (CommRingCat.of S')}
@@ -1786,15 +1760,15 @@ theorem pushAlong_mul {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of S')) (P 
 include hom in
 theorem pushAlong_one {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of S')) :
     pushAlong ψ u hu t' (L'.one t') = L.one (t' ≫ ψ) := by
-  letI := L'.pointGroup t'
-  letI := L.pointGroup (t' ≫ ψ)
+  let := L'.pointGroup t'
+  let := L.pointGroup (t' ≫ ψ)
   exact map_one (pushHom L L' ψ u hu hom t')
 
 include hom in
 theorem pushAlong_inv {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of S')) (P : SchemeHomOver t' f') :
     pushAlong ψ u hu t' (L'.inv t' P) = L.inv (t' ≫ ψ) (pushAlong ψ u hu t' P) := by
-  letI := L'.pointGroup t'
-  letI := L.pointGroup (t' ≫ ψ)
+  let := L'.pointGroup t'
+  let := L.pointGroup (t' ≫ ψ)
   exact map_inv (pushHom L L' ψ u hu hom t') P
 
 include hom in
@@ -2103,14 +2077,14 @@ theorem solution
   let ii : Xk ⟶ X := pullback.lift (pullback.fst fk fk ≫ gk) (pullback.snd fk fk ≫ gk)
     (by rw [Category.assoc, Category.assoc, hAk_sq.w, ← Category.assoc, pullback.condition, Category.assoc])
 
-  haveI : IsProper f := hA.proper
-  haveI : Smooth f := hA.smooth
-  haveI : IsSeparated f := inferInstance
-  haveI : Flat f := inferInstance
-  haveI : IsSeparated F := inferInstance
-  haveI : Flat F := inferInstance
-  haveI : CompactSpace ↥A := QuasiCompact.compactSpace_of_compactSpace f
-  haveI : CompactSpace ↥X := QuasiCompact.compactSpace_of_compactSpace (pullback.snd f f)
+  have : IsProper f := hA.proper
+  have : Smooth f := hA.smooth
+  have : IsSeparated f := inferInstance
+  have : Flat f := inferInstance
+  have : IsSeparated F := inferInstance
+  have : Flat F := inferInstance
+  have : CompactSpace ↥A := QuasiCompact.compactSpace_of_compactSpace f
+  have : CompactSpace ↥X := QuasiCompact.compactSpace_of_compactSpace (pullback.snd f f)
 
   have prodCart : ∀ {S' : Scheme.{0}} {A' : Scheme.{0}} (f' : A' ⟶ S') (u : A' ⟶ A) (s : S' ⟶ Spec (CommRingCat.of B₁))
       (hu : IsPullback u f' f s) (uu : pullback f' f' ⟶ X) (h1 : uu ≫ pullback.fst f f = pullback.fst f' f' ≫ u)
@@ -2127,12 +2101,12 @@ theorem solution
     prodCart f₀ g _ hg gg (pullback.lift_fst _ _ _) (pullback.lift_snd _ _ _)
   have hii : IsPullback ii Fk F rk :=
     prodCart fk gk rk hAk_sq ii (pullback.lift_fst _ _ _) (pullback.lift_snd _ _ _)
-  haveI : IsClosedImmersion (Spec.map (CommRingCat.ofHom π)) := IsClosedImmersion.spec_of_surjective _ hπ
-  haveI : IsClosedImmersion gg := MorphismProperty.of_isPullback hgg.flip inferInstance
-  haveI : IsClosedImmersion rk := IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
-  haveI : IsClosedImmersion ii := MorphismProperty.of_isPullback hii.flip inferInstance
-  haveI : IsClosedImmersion gk := MorphismProperty.of_isPullback hAk_sq.flip inferInstance
-  haveI : IsClosedImmersion g := MorphismProperty.of_isPullback hg.flip inferInstance
+  have : IsClosedImmersion (Spec.map (CommRingCat.ofHom π)) := IsClosedImmersion.spec_of_surjective _ hπ
+  have : IsClosedImmersion gg := MorphismProperty.of_isPullback hgg.flip inferInstance
+  have : IsClosedImmersion rk := IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
+  have : IsClosedImmersion ii := MorphismProperty.of_isPullback hii.flip inferInstance
+  have : IsClosedImmersion gk := MorphismProperty.of_isPullback hAk_sq.flip inferInstance
+  have : IsClosedImmersion g := MorphismProperty.of_isPullback hg.flip inferInstance
   have hAk : AbelianSchemePropertyBundle (IsLocalRing.ResidueField B₁) fk := hA.of_isPullback hAk_sq
 
   have hker_top : RingHom.ker π ≠ ⊤ := by
@@ -2150,10 +2124,10 @@ theorem solution
     have : m * (v : B₁) ∈ IsLocalRing.maximalIdeal B₁ * RingHom.ker π := Ideal.mul_mem_mul hm v.2
     rw [hKm] at this
     simpa [smul_eq_mul, mul_comm] using (Submodule.mem_bot B₁).mp this
-  letI modV : Module (IsLocalRing.ResidueField B₁) ↥V := hVtors.module
-  haveI : IsScalarTower B₁ (IsLocalRing.ResidueField B₁) ↥V := hVtors.isScalarTower
-  haveI : Module.Finite B₁ ↥V := inferInstance
-  haveI : Module.Finite (IsLocalRing.ResidueField B₁) ↥V :=
+  let modV : Module (IsLocalRing.ResidueField B₁) ↥V := hVtors.module
+  have : IsScalarTower B₁ (IsLocalRing.ResidueField B₁) ↥V := hVtors.isScalarTower
+  have : Module.Finite B₁ ↥V := inferInstance
+  have : Module.Finite (IsLocalRing.ResidueField B₁) ↥V :=
     Module.Finite.of_restrictScalars_finite B₁ (IsLocalRing.ResidueField B₁) ↥V
   have hιI : LinearMap.range V.subtype = Submodule.restrictScalars B₁ (RingHom.ker π) := by
     rw [Submodule.range_subtype, Submodule.restrictScalars_self]

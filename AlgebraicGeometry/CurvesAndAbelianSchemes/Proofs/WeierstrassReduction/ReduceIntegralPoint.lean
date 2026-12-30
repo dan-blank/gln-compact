@@ -21,10 +21,10 @@ theorem reducePoint_some' (R : Type*) [CommRing R] [IsDomain R] [IsDiscreteValua
   have hey : ∃ r : R, algebraMap R K r = y := ⟨ry, hry⟩
 
   have hcx : reduceCoord R x = residue R rx := by
-    rw [reduceCoord, dif_pos hex]
+    rw [reduceCoord, dite_eq_left hex]
     exact congrArg _ (IsFractionRing.injective R K (hex.choose_spec.trans hrx.symm))
   have hcy : reduceCoord R y = residue R ry := by
-    rw [reduceCoord, dif_pos hey]
+    rw [reduceCoord, dite_eq_left hey]
     exact congrArg _ (IsFractionRing.injective R K (hey.choose_spec.trans hry.symm))
 
   have heqK : ((integralModel R W).map (algebraMap R K)).toAffine.Equation
@@ -38,14 +38,14 @@ theorem reducePoint_some' (R : Type*) [CommRing R] [IsDomain R] [IsDiscreteValua
   have heqk : (reduction R W).toAffine.Equation (residue R rx) (residue R ry) :=
     heqR.map (residue R)
 
-  haveI hell : (reduction R W).IsElliptic :=
+  have hell : (reduction R W).IsElliptic :=
     (hasGoodReduction_iff_isElliptic_reduction R).mp ‹W.HasGoodReduction R›
   have hns : (reduction R W).toAffine.Nonsingular (reduceCoord R x) (reduceCoord R y) := by
     rw [hcx, hcy]
     exact Affine.equation_iff_nonsingular.mp heqk
   have hxy : valuation K (IsDiscreteValuationRing.maximalIdeal R) x ≤ 1 ∧ valuation K (IsDiscreteValuationRing.maximalIdeal R) y ≤ 1 := ⟨hx, hy⟩
   refine ⟨hns, ?_⟩
-  simp only [reducePoint_alt, dif_pos hxy, dif_pos hns]
+  simp only [reducePoint_alt, dite_eq_left hxy, dite_eq_left hns]
 
 end ReduceSome
 

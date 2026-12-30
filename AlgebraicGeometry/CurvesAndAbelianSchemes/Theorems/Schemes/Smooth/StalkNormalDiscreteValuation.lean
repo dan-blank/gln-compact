@@ -1,6 +1,4 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Smooth.NormalLocalization
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_Smooth_isDomain_and_isIntegrallyClosed_stalk_of_isDiscreteValuationRing
 set_option autoImplicit false
@@ -20,10 +18,10 @@ theorem solution
     (Scheme.ΓSpecIso (CommRingCat.of R)).symm.commRingCatIsoToRingEquiv
   let ψ : R →+* Γ(T, V) := (t.appLE ⊤ V hle').hom.comp e.toRingHom
   have hψ : ψ.Smooth := RingHom.Smooth.respectsIso.2 _ e hQ
-  letI : Algebra R Γ(T, V) := ψ.toAlgebra
-  haveI : Algebra.Smooth R Γ(T, V) := RingHom.smooth_algebraMap.mp hψ
-  letI : Algebra Γ(T, V) (T.presheaf.stalk x) := (T.presheaf.germ V x hxV).hom.toAlgebra
-  haveI := hV.isLocalization_stalk ⟨x, hxV⟩
+  let : Algebra R Γ(T, V) := ψ.toAlgebra
+  have : Algebra.Smooth R Γ(T, V) := RingHom.smooth_algebraMap.mp hψ
+  let : Algebra Γ(T, V) (T.presheaf.stalk x) := (T.presheaf.germ V x hxV).hom.toAlgebra
+  have := hV.isLocalization_stalk ⟨x, hxV⟩
   exact Algebra.Smooth.isDomain_and_isIntegrallyClosed_of_isLocalization_atPrime R Γ(T, V)
     (hV.primeIdealOf ⟨x, hxV⟩).asIdeal (T.presheaf.stalk x)
 end S_AlgebraicGeometry_Smooth_isDomain_and_isIntegrallyClosed_stalk_of_isDiscreteValuationRing

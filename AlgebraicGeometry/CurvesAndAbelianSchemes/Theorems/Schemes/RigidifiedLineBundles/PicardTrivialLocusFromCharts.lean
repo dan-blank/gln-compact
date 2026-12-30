@@ -1,13 +1,7 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.SubfunctorRepresentability
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.AlgebraicallyTrivial
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationRosati
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoAffineOpenCover
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.RigidifiedLineBundles.PicardIsomorphismFromOpenCover
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.GlobalFunctions.JacobianGlobalFunctionsOfBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_exists_isClosedImmersion_iff_of_forall_affineOpens_chart
 attribute [-instance] AlgebraicGeometry.SubalgebraStages.compactSpace_pullback AlgebraicGeometry.SubalgebraStages.quasiSeparatedSpace_pullback AlgebraicGeometry.SubalgebraStages.compactSpace_obj AlgebraicGeometry.SubalgebraStages.quasiSeparatedSpace_obj AlgebraicGeometry.SubalgebraStages.quasiCompact_snd AlgebraicGeometry.SubalgebraStages.isAffineHom_leg AlgebraicGeometry.SubalgebraStages.isAffineHom_trans AlgebraicGeometry.SubalgebraStages.isAffineHom_diagram_map AlgebraicGeometry.SubalgebraStages.quasiSeparated_snd AlgebraicGeometry.SubalgebraStages.isCofiltered_op IsDirectLimit.Module.instDirectLimitCoeLinearMapIdOfOfNonempty AdicCompletion.instIsLocalRingMaximalIdeal
@@ -100,7 +94,7 @@ end Chart
 
 theorem ker_app_res {T : Scheme.{0}} (h : T ⟶ X) (V : X.Opens) :
     RingHom.ker (((h ⁻¹ᵁ V).ι ≫ h).app V).hom = RingHom.ker (h.app V).hom := by
-  haveI : IsIso ((h ⁻¹ᵁ V).ι.app (h ⁻¹ᵁ V)) :=
+  have : IsIso ((h ⁻¹ᵁ V).ι.app (h ⁻¹ᵁ V)) :=
     Scheme.Hom.isIso_app _ _ (by rw [Scheme.Opens.opensRange_ι])
   ext x
   simp only [RingHom.mem_ker, Scheme.Hom.comp_app]
@@ -130,7 +124,7 @@ theorem ker_comp_ι_app {T : Scheme.{0}} (V : X.Opens) (k : T ⟶ (V : Scheme.{0
 
   have htop : (k ≫ V.ι) ⁻¹ᵁ V = ⊤ := top_le_iff.mp e
   have hhom : (homOfLE e).op = (eqToHom htop.symm).op := by congr 1
-  haveI : IsIso (T.presheaf.map (homOfLE e).op) := by rw [hhom, eqToHom_op]; infer_instance
+  have : IsIso (T.presheaf.map (homOfLE e).op) := by rw [hhom, eqToHom_op]; infer_instance
   ext x
   rw [Ideal.mem_comap, RingHom.mem_ker, RingHom.mem_ker, ← RingHom.comp_apply, ← CommRingCat.hom_comp, ← h1,
     CommRingCat.hom_comp, RingHom.comp_apply]

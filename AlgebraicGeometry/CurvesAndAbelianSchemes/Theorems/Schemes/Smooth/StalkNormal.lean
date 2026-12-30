@@ -1,6 +1,4 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Etale.NormalLocalization
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_Algebra_Smooth_isDomain_and_isIntegrallyClosed_of_isIntegrallyClosed_of_isLocalization_atPrime
 set_option autoImplicit false
@@ -10,7 +8,7 @@ theorem isIntegrallyClosed_mvPolynomial_fin (R : Type u) [CommRing R] [IsDomain 
     ∀ n : ℕ, IsIntegrallyClosed (MvPolynomial (Fin n) R)
   | 0 => IsIntegrallyClosed.of_equiv (MvPolynomial.isEmptyAlgEquiv R (Fin 0)).symm.toRingEquiv
   | n + 1 => by
-      haveI := isIntegrallyClosed_mvPolynomial_fin R n
+      have := isIntegrallyClosed_mvPolynomial_fin R n
       exact IsIntegrallyClosed.of_equiv (MvPolynomial.finSuccEquiv R n).symm.toRingEquiv
 
 theorem solution
@@ -23,32 +21,32 @@ theorem solution
 
   obtain ⟨f, hf, hstd⟩ := Algebra.IsSmoothAt.exists_notMem_isStandardSmooth R p
   set Sf := Localization.Away f with hSf
-  haveI : Algebra.IsStandardSmooth R Sf := hstd
+  have : Algebra.IsStandardSmooth R Sf := hstd
 
   obtain ⟨ι, σ, hσ, hι, ⟨Pr⟩⟩ := (inferInstance : Algebra.IsStandardSmooth R Sf).out
-  haveI : Algebra.IsStandardSmoothOfRelativeDimension Pr.dimension R Sf := ⟨ι, σ, hσ, hι, Pr, rfl⟩
+  have : Algebra.IsStandardSmoothOfRelativeDimension Pr.dimension R Sf := ⟨ι, σ, hσ, hι, Pr, rfl⟩
   obtain ⟨g, hg⟩ :=
     Algebra.IsStandardSmoothOfRelativeDimension.exists_etale_mvPolynomial Pr.dimension R Sf
-  letI : Algebra (MvPolynomial (Fin Pr.dimension) R) Sf := g.toRingHom.toAlgebra
-  haveI : Algebra.Etale (MvPolynomial (Fin Pr.dimension) R) Sf := hg
+  let : Algebra (MvPolynomial (Fin Pr.dimension) R) Sf := g.toRingHom.toAlgebra
+  have : Algebra.Etale (MvPolynomial (Fin Pr.dimension) R) Sf := hg
 
   have hdisj : Disjoint (Submonoid.powers f : Set S) (p : Set S) :=
     (Ideal.disjoint_powers_iff_notMem_of_isPrime f).mpr hf
   set q : Ideal Sf := p.map (algebraMap S Sf) with hq
-  haveI hqp : q.IsPrime := IsLocalization.isPrime_of_isPrime_disjoint (Submonoid.powers f) Sf p hp hdisj
+  have hqp : q.IsPrime := IsLocalization.isPrime_of_isPrime_disjoint (Submonoid.powers f) Sf p hp hdisj
   have hcomap : q.comap (algebraMap S Sf) = p :=
-    IsLocalization.comap_map_of_isPrime_disjoint (Submonoid.powers f) Sf hp hdisj
+    IsLocalization.under_map_of_isPrime_disjoint (Submonoid.powers f) Sf hp hdisj
 
   have hunit : IsUnit (algebraMap S Sₚ f) := IsLocalization.map_units Sₚ (⟨f, hf⟩ : p.primeCompl)
-  letI : Algebra Sf Sₚ := (IsLocalization.Away.lift f hunit).toAlgebra
-  haveI : IsScalarTower S Sf Sₚ := IsScalarTower.of_algebraMap_eq fun s => by
+  let : Algebra Sf Sₚ := (IsLocalization.Away.lift f hunit).toAlgebra
+  have : IsScalarTower S Sf Sₚ := IsScalarTower.of_algebraMap_eq fun s => by
     simp [RingHom.algebraMap_toAlgebra, IsLocalization.Away.lift_eq]
   have hle : Submonoid.powers f ≤ p.primeCompl := by
     rintro _ ⟨k, rfl⟩
     exact fun h => hf (hp.mem_of_pow_mem k h)
-  haveI hloc : IsLocalization (p.primeCompl.map (algebraMap S Sf)) Sₚ :=
+  have hloc : IsLocalization (p.primeCompl.map (algebraMap S Sf)) Sₚ :=
     IsLocalization.isLocalization_of_submonoid_le Sf Sₚ (Submonoid.powers f) p.primeCompl hle
-  haveI : IsLocalization.AtPrime Sₚ q := by
+  have : IsLocalization.AtPrime Sₚ q := by
     refine IsLocalization.of_le_of_exists_dvd (p.primeCompl.map (algebraMap S Sf)) q.primeCompl ?_ ?_
     · rintro _ ⟨s, hs, rfl⟩
       change algebraMap S Sf s ∉ q
@@ -68,7 +66,7 @@ theorem solution
         · exact h
         · exact absurd (show (m : S) ∈ p by rw [← hcomap]; exact h) hm
       exact ⟨algebraMap S Sf s, ⟨s, hs, rfl⟩, algebraMap S Sf m, (IsLocalization.mk'_spec Sf s m).symm⟩
-  haveI : IsIntegrallyClosed (MvPolynomial (Fin Pr.dimension) R) := isIntegrallyClosed_mvPolynomial_fin R Pr.dimension
+  have : IsIntegrallyClosed (MvPolynomial (Fin Pr.dimension) R) := isIntegrallyClosed_mvPolynomial_fin R Pr.dimension
   exact Algebra.Etale.isDomain_and_isIntegrallyClosed_of_isLocalization_atPrime
     (MvPolynomial (Fin Pr.dimension) R) Sf q Sₚ
 end S_Algebra_Smooth_isDomain_and_isIntegrallyClosed_of_isIntegrallyClosed_of_isLocalization_atPrime
@@ -100,11 +98,11 @@ theorem solution {U S : Scheme.{u}} (f : U ⟶ S) [Smooth f]
   obtain ⟨W, hW, hyW, -⟩ := exists_isAffineOpen_mem_and_subset (X := U) (x := y) (U := ⊤) trivial
 
   have hle : W ≤ f ⁻¹ᵁ ⊤ := by simp
-  letI : Algebra Γ(S, ⊤) Γ(U, W) := (f.appLE ⊤ W hle).hom.toAlgebra
-  haveI : Algebra.Smooth Γ(S, ⊤) Γ(U, W) := Smooth.smooth_appLE f (isAffineOpen_top S) hW hle
+  let : Algebra Γ(S, ⊤) Γ(U, W) := (f.appLE ⊤ W hle).hom.toAlgebra
+  have : Algebra.Smooth Γ(S, ⊤) Γ(U, W) := Smooth.smooth_appLE f (isAffineOpen_top S) hW hle
 
-  letI : Algebra Γ(U, W) (U.presheaf.stalk y) := TopCat.Presheaf.algebra_section_stalk U.presheaf (⟨y, hyW⟩ : W)
-  haveI : IsLocalization.AtPrime (U.presheaf.stalk y) (hW.primeIdealOf ⟨y, hyW⟩).asIdeal :=
+  let : Algebra Γ(U, W) (U.presheaf.stalk y) := TopCat.Presheaf.algebra_section_stalk U.presheaf (⟨y, hyW⟩ : W)
+  have : IsLocalization.AtPrime (U.presheaf.stalk y) (hW.primeIdealOf ⟨y, hyW⟩).asIdeal :=
     hW.isLocalization_stalk ⟨y, hyW⟩
   exact Algebra.Smooth.isDomain_and_isIntegrallyClosed_of_isIntegrallyClosed_of_isLocalization_atPrime Γ(S, ⊤) Γ(U, W)
     (hW.primeIdealOf ⟨y, hyW⟩).asIdeal (U.presheaf.stalk y)

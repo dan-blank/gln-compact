@@ -1,6 +1,4 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoAffineOpenCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GeometricProperties.ConnectedOfIrreducible
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GlobalSections.UniversallyClosedReducedConnected
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.Reduced
@@ -27,9 +25,9 @@ theorem connectedSpace_of_forall_isIdempotentElem {X : Scheme.{u}} [Nontrivial �
   rw [connectedSpace_iff_clopen]
   refine ⟨?_, fun s hs => ?_⟩
   · by_contra hX
-    haveI : IsEmpty X := not_nonempty_iff.mp hX
+    have : IsEmpty X := not_nonempty_iff.mp hX
     have htop : (⊤ : X.Opens) = ⊥ := le_bot_iff.mp fun x _ => (IsEmpty.false x).elim
-    haveI : Subsingleton Γ(X, ⊤) :=
+    have : Subsingleton Γ(X, ⊤) :=
       CommRingCat.subsingleton_of_isTerminal (X.sheaf.isTerminalOfEqEmpty htop)
     exact false_of_nontrivial_of_subsingleton Γ(X, ⊤)
   · let U : X.Opens := ⟨s, hs.isOpen⟩
@@ -77,20 +75,20 @@ theorem connectedSpace_of_forall_isIdempotentElem {X : Scheme.{u}} [Nontrivial �
       left
       by_contra hne
       obtain ⟨x, hx⟩ := Set.nonempty_iff_ne_empty.mpr hne
-      haveI : Nonempty U := ⟨⟨x, hx⟩⟩
+      have : Nonempty U := ⟨⟨x, hx⟩⟩
       have : (1 : Γ(X, U)) = 0 := by rw [← he'U, h0, map_zero]
       exact one_ne_zero this
     ·
       right
       by_contra hne
       obtain ⟨x, hx⟩ := (Set.ne_univ_iff_exists_notMem s).mp hne
-      haveI : Nonempty V := ⟨⟨x, hx⟩⟩
+      have : Nonempty V := ⟨⟨x, hx⟩⟩
       have : (0 : Γ(X, V)) = 1 := by rw [← he'V, h1, map_one]
       exact zero_ne_one this
 
 theorem connectedSpace_of_bijective {K : Type u} [Field K] {X : Scheme.{u}} (φ : K →+* Γ(X, ⊤))
     (hφ : Function.Bijective φ) : ConnectedSpace X := by
-  haveI : Nontrivial Γ(X, ⊤) := hφ.1.nontrivial
+  have : Nontrivial Γ(X, ⊤) := hφ.1.nontrivial
   refine connectedSpace_of_forall_isIdempotentElem fun e he => ?_
   obtain ⟨l, rfl⟩ := hφ.2 e
   have hl : IsIdempotentElem l := by
@@ -102,7 +100,7 @@ theorem connectedSpace_of_bijective {K : Type u} [Field K] {X : Scheme.{u}} (φ 
 
 scoped instance isClosedUnderIsomorphisms_isIntegral :
     ObjectProperty.IsClosedUnderIsomorphisms (C := Scheme.{u}) (fun X : Scheme.{u} => IsIntegral X) :=
-  ⟨fun e h => by haveI := h; exact IsIntegral.of_isIso e.hom⟩
+  ⟨fun e h => by have := h; exact IsIntegral.of_isIso e.hom⟩
 
 end AlgebraicGeometry.ConnectedOfBijectiveSections
 p2m_reactivate "FermatProofs.S_AlgebraicGeometry_geometricallyConnected_of_bijective_algebraMap_sections.AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_geometricallyConnected_of_bijective_algebraMap_sections.AlgebraicGeometry.ConnectedOfBijectiveSections"
@@ -118,7 +116,7 @@ theorem solution
     GeometricallyConnected c := by
   refine ⟨(geometrically_iff_of_commRing_of_isClosedUnderIsomorphisms (P := (ConnectedSpace ·))).mpr ?_⟩
   intro K _ _
-  letI := Scheme.TwoAffineOpenCover.algebraOfHom
+  let := Scheme.TwoAffineOpenCover.algebraOfHom
     (Limits.pullback.snd c (Scheme.TwoAffineOpenCover.specMap R K)) ⊤
   exact connectedSpace_of_bijective (algebraMap K Γ(Limits.pullback c (Scheme.TwoAffineOpenCover.specMap R K), ⊤)) (hH0 K)
 end S_AlgebraicGeometry_geometricallyConnected_of_bijective_algebraMap_sections
@@ -156,13 +154,13 @@ variable {K : Type u} [Field K] {X : Scheme.{u}} (g : X ⟶ Spec (CommRingCat.of
 
 theorem geometricallyReduced_of_smooth [Smooth g] : GeometricallyReduced g := by
   refine ⟨fun L _ y Z fst snd h => ?_⟩
-  haveI : Smooth snd := MorphismProperty.of_isPullback (P := @Smooth) h inferInstance
+  have : Smooth snd := MorphismProperty.of_isPullback (P := @Smooth) h inferInstance
   exact AlgebraicGeometry.Smooth.isReduced_of_isReduced_of_isLocallyNoetherian snd
 
 theorem bijective_of_geometricallyIrreducible [IsProper g] [Smooth g] [GeometricallyIrreducible g] :
     Function.Bijective ((Scheme.ΓSpecIso (CommRingCat.of K)).inv ≫ g.appTop).hom := by
-  haveI := AlgebraicGeometry.GeometricallyIrreducible.geometricallyConnected g
-  haveI := geometricallyReduced_of_smooth g
+  have := AlgebraicGeometry.GeometricallyIrreducible.geometricallyConnected g
+  have := geometricallyReduced_of_smooth g
   have h := AlgebraicGeometry.bijective_appTop_of_universallyClosed_of_geometricallyReduced_of_geometricallyConnected g
   rw [CommRingCat.hom_comp]
   exact h.comp (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso (CommRingCat.of K)).inv)
@@ -170,10 +168,10 @@ theorem bijective_of_geometricallyIrreducible [IsProper g] [Smooth g] [Geometric
 theorem geometricallyIrreducible_of_bijective [IsProper g] [Smooth g] [Nonempty ↥X]
     (hb : Function.Bijective ((Scheme.ΓSpecIso (CommRingCat.of K)).inv ≫ g.appTop).hom) :
     GeometricallyIrreducible g := by
-  haveI : CompactSpace ↥X := QuasiCompact.compactSpace_of_compactSpace g
-  haveI : QuasiSeparatedSpace ↥X := quasiSeparatedSpace_of_quasiSeparated g
+  have : CompactSpace ↥X := QuasiCompact.compactSpace_of_compactSpace g
+  have : QuasiSeparatedSpace ↥X := quasiSeparatedSpace_of_quasiSeparated g
 
-  haveI hgc : GeometricallyConnected g := by
+  have hgc : GeometricallyConnected g := by
     refine AlgebraicGeometry.geometricallyConnected_of_bijective_algebraMap_sections g fun A _ _ => ?_
     have h0 := AlgebraicGeometry.bijective_appTop_pullback_snd_of_bijective_appTop g hb A
     dsimp only [Scheme.Hom.appTop] at h0
@@ -182,14 +180,14 @@ theorem geometricallyIrreducible_of_bijective [IsProper g] [Smooth g] [Nonempty 
 
   let kb : Type u := AlgebraicClosure K
   let y : Spec (CommRingCat.of kb) ⟶ Spec (CommRingCat.of K) := Spec.map (CommRingCat.ofHom (algebraMap K kb))
-  haveI : ConnectedSpace ↥(pullback g y) :=
+  have : ConnectedSpace ↥(pullback g y) :=
     hgc.geometrically_connectedSpace y _ _ (IsPullback.of_hasPullback g y)
-  haveI : Nonempty ↥(pullback g y) := by
+  have : Nonempty ↥(pullback g y) := by
     obtain ⟨x⟩ := (inferInstance : Nonempty ↥X)
     obtain ⟨z, -, -⟩ := Scheme.Pullback.exists_preimage_pullback (f := g) (g := y) x (IsLocalRing.closedPoint kb)
       (Subsingleton.elim _ _)
     exact ⟨z⟩
-  haveI : IsIntegral (pullback g y) :=
+  have : IsIntegral (pullback g y) :=
     AlgebraicGeometry.isIntegral_of_smooth_of_preconnectedSpace (pullback.snd g y)
   exact AlgebraicGeometry.geometricallyIrreducible_of_irreducibleSpace_pullback_of_isAlgClosed g kb
 

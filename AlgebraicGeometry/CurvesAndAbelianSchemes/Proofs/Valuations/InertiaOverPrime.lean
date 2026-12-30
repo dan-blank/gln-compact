@@ -29,9 +29,9 @@ theorem exists_div_rep_or_inv_div_rep_of_ne_bot (P : Ideal (𝓞 F)) [P.IsPrime]
     exact hx hnd.symm
   have hnF : algebraMap (𝓞 F) F n ≠ 0 := fun h0 => hn0 (hφ (by rw [h0, map_zero]))
   have hdF : algebraMap (𝓞 F) F d ≠ 0 := fun h0 => hd0 (hφ (by rw [h0, map_zero]))
-  haveI : IsDomain (Localization.AtPrime P) :=
+  have : IsDomain (Localization.AtPrime P) :=
     IsLocalization.isDomain_of_local_atPrime ‹P.IsPrime›
-  haveI : IsDiscreteValuationRing (Localization.AtPrime P) :=
+  have : IsDiscreteValuationRing (Localization.AtPrime P) :=
     IsLocalization.AtPrime.isDiscreteValuationRing_of_dedekind_domain (𝓞 F) hP _
   obtain ⟨c, hc | hc⟩ :=
     ValuationRing.cond (algebraMap (𝓞 F) (Localization.AtPrime P) n)
@@ -89,7 +89,7 @@ theorem InertiaValuationOverPrime.d0 (A : ValuationSubring (AlgebraicClosure ℚ
       (s : AlgebraicClosure ℚ) ∉ A.nonunits ∧ a * s = x := by
   classical
 
-  haveI halg : Algebra.IsAlgebraic ℚ (AlgebraicClosure ℚ) := by
+  have halg : Algebra.IsAlgebraic ℚ (AlgebraicClosure ℚ) := by
     have h : @Algebra.IsAlgebraic ℚ (AlgebraicClosure ℚ) _ _ (AlgebraicClosure.instAlgebra ℚ) := inferInstance
     exact h
 
@@ -116,8 +116,8 @@ theorem InertiaValuationOverPrime.d0 (A : ValuationSubring (AlgebraicClosure ℚ
 
   have haint : IsIntegral ℚ a := Algebra.IsIntegral.isIntegral a
   let F : IntermediateField ℚ (AlgebraicClosure ℚ) := IntermediateField.adjoin ℚ {a}
-  haveI hFfd : FiniteDimensional ℚ F := IntermediateField.adjoin.finiteDimensional haint
-  haveI : NumberField F :=
+  have hFfd : FiniteDimensional ℚ F := IntermediateField.adjoin.finiteDimensional haint
+  have : NumberField F :=
     { to_charZero := charZero_of_injective_algebraMap (algebraMap ℚ F).injective
       to_finiteDimensional := hFfd }
 
@@ -127,7 +127,7 @@ theorem InertiaValuationOverPrime.d0 (A : ValuationSubring (AlgebraicClosure ℚ
     ((algebraMap F (AlgebraicClosure ℚ)).comp (algebraMap (𝓞 F) F)).codRestrict A.toSubring (fun b => hOA b)
   have hφ : ∀ b : 𝓞 F, (φ b : (AlgebraicClosure ℚ)) = algebraMap F (AlgebraicClosure ℚ) (algebraMap (𝓞 F) F b) := fun b => rfl
   let P : Ideal (𝓞 F) := Ideal.comap φ (IsLocalRing.maximalIdeal A)
-  haveI hPprime : P.IsPrime := Ideal.IsPrime.comap φ
+  have hPprime : P.IsPrime := Ideal.IsPrime.comap φ
   have hmemP : ∀ b : 𝓞 F, b ∈ P ↔ algebraMap F (AlgebraicClosure ℚ) (algebraMap (𝓞 F) F b) ∈ A.nonunits := by
     intro b
     rw [← hφ, ValuationSubring.coe_mem_nonunits_iff]
@@ -297,7 +297,7 @@ theorem solution (𝔔 : Ideal (integralClosure ℤ (AlgebraicClosure ℚ))) [�
   rw [ValuationSubring.inertiaSubgroup, MonoidHom.mem_ker]
   ext r
   obtain ⟨a, rfl⟩ := IsLocalRing.residue_surjective r
-  rw [MulSemiringAction.toRingAut_apply, MulSemiringAction.toRingEquiv_apply,
+  rw [MulSemiringAction.toRingAut_apply, MulSemiringAction.toRingEquiv_apply_apply,
     ← IsLocalRing.ResidueField.residue_smul, RingAut.one_apply, IsLocalRing.residue_def,
     IsLocalRing.residue_def]
   apply Ideal.Quotient.eq.mpr

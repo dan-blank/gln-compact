@@ -2,14 +2,11 @@ import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 import Mathlib.AlgebraicGeometry.Morphisms.Separated
 import Mathlib.AlgebraicGeometry.Morphisms.UnderlyingMap
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CartierDivisors.SumOfPoints
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.RelativeCartierDivisor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RelativeCartierDivisors.ResidualDivisor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RelativeCartierDivisors.IdealInvertible
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RelativeCartierDivisors.PointDivisorPullback
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IdealSheaves.ComapProduct
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleIdealSheaves.Cancellation
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Morphisms.FiniteFlatRankComposition
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_RelEffCartierDiv_exists_split
 
@@ -187,7 +184,7 @@ theorem exists_split : ∀ (r : ℕ) {T : Scheme.{u}} {g : T ⟶ S} (D : RelEffC
     let a : D.I.subscheme ⟶ 𝒞 := D.I.subschemeι ≫ pullback.fst f g
     have ha : a ≫ f = gZ := by
       simp only [a, gZ, π, Category.assoc, pullback.condition]
-    haveI hπsurj : Surjective π := surjective_of_finrank_eq_succ π D.finrank_eq
+    have hπsurj : Surjective π := surjective_of_finrank_eq_succ π D.finrank_eq
 
     have htaut : (D.pullbackAlong π hπ).I ≤ (graphOver f a ha).ker :=
       D.pullbackAlong_I_le_ker_graphOver_taut hπ

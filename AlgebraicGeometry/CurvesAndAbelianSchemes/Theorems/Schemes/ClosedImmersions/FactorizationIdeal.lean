@@ -14,7 +14,7 @@ theorem solution
     ∃ J : Ideal S, ∀ (R : Type u) [CommRing R] (φ : S →+* R),
       (∃ y : Spec (CommRingCat.of R) ⟶ Z, y ≫ ι = Spec.map (CommRingCat.ofHom φ)) ↔ ∀ x ∈ J, φ x = 0 := by
   obtain ⟨hZ, hsurj⟩ := (HasAffineProperty.iff_of_isAffine (P := @IsClosedImmersion) (f := ι)).mp inferInstance
-  haveI : IsAffine Z := hZ
+  have : IsAffine Z := hZ
   set ψ₀ : S →+* Γ(Z, ⊤) := ι.appTop.hom.comp (Scheme.ΓSpecIso (CommRingCat.of S)).inv.hom with hψ₀def
   have hψ₀ : Function.Surjective ψ₀ := by
     rw [hψ₀def]
@@ -80,7 +80,7 @@ theorem solution
     (y : Spec (CommRingCat.of R) ⟶ X) :
     ∃ J : Ideal R, ∀ (R' : Type u) [CommRing R'] (ψ : R →+* R'),
       (∃ z : Spec (CommRingCat.of R') ⟶ Z, z ≫ ι = Spec.map (CommRingCat.ofHom ψ) ≫ y) ↔ J ≤ RingHom.ker ψ := by
-  haveI : IsClosedImmersion (pullback.snd ι y) := inferInstance
+  have : IsClosedImmersion (pullback.snd ι y) := inferInstance
   obtain ⟨J, hJ⟩ := AlgebraicGeometry.IsClosedImmersion.exists_ideal_forall_exists_comp_eq_specMap_iff_forall_map_eq_zero
     (pullback.snd ι y)
   refine ⟨J, fun R' _ ψ => ?_⟩

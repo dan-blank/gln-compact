@@ -1,6 +1,3 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.OrderedAffineCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.DoubleComplex
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.CechBicomplex
 
 set_option autoImplicit false
@@ -85,7 +82,7 @@ def ofCech {V : Scheme.{u}} {π : V ⟶ Spec (CommRingCat.of R)} (F : OModulePre
   d_sq := hdd
   N := Fintype.card K.ι
   hBound n hn := by
-    haveI : IsEmpty (K.Idx n) := by
+    have : IsEmpty (K.Idx n) := by
       refine ⟨fun s => ?_⟩
       have := Fintype.card_le_of_injective s.1 s.2.injective
       simp only [Fintype.card_fin] at this

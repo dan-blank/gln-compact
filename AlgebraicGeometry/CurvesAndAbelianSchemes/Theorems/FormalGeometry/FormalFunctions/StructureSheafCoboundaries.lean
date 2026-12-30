@@ -1,9 +1,4 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.OrderedAffineCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Constructions
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechFiniteness.Proper
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.DifferentialSquareZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_d_eq_d_of_forall_d_mem_pow_of_isProper
 attribute [-instance] AlgebraicGeometry.OModulePresheaf.Leray.relAltC_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltCechDifferential_modΓ AlgebraicGeometry.OModulePresheaf.Leray.relAltC_modΓ AlgebraicGeometry.OModulePresheaf.Leray.biC_abGrp AlgebraicGeometry.OModulePresheaf.Leray.relAltH_modΓ AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltCechDifferential_smul AlgebraicGeometry.OModulePresheaf.Leray.relAltH_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.relAltH_smul AlgebraicGeometry.OModulePresheaf.Leray.biC_module AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instDecidableEqIdx AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintype AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instLinearOrder AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintypeIdx DoubleComplex.instModuleE₂I DoubleComplex.Bounded.modR DoubleComplex.instModuleE₂II DoubleComplex.instAddCommGroupE₂II DoubleComplex.Bounded.abGrp DoubleComplex.instAddCommGroupE₂I AlgebraicGeometry.ChowDatum.hι_closed AlgebraicGeometry.ChowDatumProj.hιN_closed AlgebraicGeometry.ChowDatumProj.hp_proper AlgebraicGeometry.ChowDatum.hp_isoU AlgebraicGeometry.ChowDatum.hp_proper AlgebraicGeometry.ProjSpace.algebraAway AlgebraicGeometry.ProjSpace.instIsProperProdOverπ AlgebraicGeometry.ChowDatumProj.hp_isoU AlgebraicGeometry.ProjSpace.isProper_π AlgebraicGeometry.ProjSpace.finiteType_mvPolynomial ProjSpaceCech.GradedModule.H.module ProjSpaceCech.GradedModule.H.addCommGroup ProjSpaceCech.GradedModule.sec.instAdd ProjSpaceCech.GradedModule.sec.instNeg ProjSpaceCech.GradedModule.addCommGroup₂ ProjSpaceCech.GradedModule.Frac.setoid ProjSpaceCech.GradedModule.modR ProjSpaceCech.GradedModule.sec.instModule ProjSpaceCech.GradedModule.sec.instAddCommGroup ProjSpaceCech.GradedModule.sec.instZero ProjSpaceCech.GradedModule.Presentation.fJ
@@ -320,7 +315,7 @@ lemma F'_ext {W' : (P' I q).Opens} {y y' : (F' I q).obj W'} (h : F'val I q y = F
     y = y' := Subtype.ext h
 
 lemma isCoherent_F' : (F' I q).IsCoherent := fun U => by
-  haveI : Module.Finite Γ(P' I q, U.1) ((OModulePresheaf.unit (π' I q)).obj U.1) :=
+  have : Module.Finite Γ(P' I q, U.1) ((OModulePresheaf.unit (π' I q)).obj U.1) :=
     inferInstanceAs (Module.Finite Γ(P' I q, U.1) Γ(P' I q, U.1))
   exact Module.Finite.of_surjective ((OModulePresheaf.kerImSES (φg I q)).proj.appSections U.1)
     ((OModulePresheaf.kerImSES (φg I q)).surjective U.1)
@@ -336,7 +331,7 @@ lemma isQuasicoherent_F' : (F' I q).IsQuasicoherent := by
   constructor
   · intro x
     obtain ⟨a', ha'⟩ := F'_exists I q x
-    haveI := U.2.isLocalization_basicOpen f
+    have := U.2.isLocalization_basicOpen f
     obtain ⟨⟨a₀, ⟨_, n, rfl⟩⟩, h⟩ := IsLocalization.surj (Submonoid.powers f) a'
     refine ⟨n, ⟨(φg I q).app U.1 a₀, ⟨a₀, rfl⟩⟩, F'_ext I q ?_⟩
     rw [F'_res_val, F'_smul_val, ← ha']
@@ -355,7 +350,7 @@ lemma isQuasicoherent_F' : (F' I q).IsQuasicoherent := by
     have hopen : g I q ⁻¹ᵁ (P' I q).basicOpen f = (P₁ I q).basicOpen f₁ := by
       rw [Scheme.preimage_basicOpen, hf₁, Scheme.Hom.appLE_eq_app]
     rw [res_eq_zero_iff_of_eq hopen _ ((P₁ I q).basicOpen_le f₁)] at h0
-    haveI := (U.2.preimage (g I q)).isLocalization_basicOpen f₁
+    have := (U.2.preimage (g I q)).isLocalization_basicOpen f₁
     have h0' : algebraMap Γ(P₁ I q, g I q ⁻¹ᵁ U.1) Γ(P₁ I q, (P₁ I q).basicOpen f₁)
         (F'val I q y) = 0 := by
       rw [RingHom.algebraMap_toAlgebra]; exact h0
@@ -745,7 +740,7 @@ theorem main (n : ℕ) :
   change (F' I q).d (K' I q K) 0 w' = zC I q K 1 (n + c₀) b hw - z.1 at hw'
 
   have key := congrArg (coeffC I q K 1 (n + c₀)) hw'
-  rw [coeffC_d, coeffC_sub, coeff_monomialCochain, if_pos rfl] at key
+  rw [coeffC_d, coeffC_sub, coeff_monomialCochain, ite_eq_left rfl] at key
   obtain ⟨w₁, hw₁, hdw₁⟩ := Submodule.mem_map.mp (hgood (n + c₀))
   rw [Nat.add_sub_cancel] at hw₁
   refine ⟨w₁ + coeffC I q K 0 (n + c₀) w', fun s => ?_, ?_⟩

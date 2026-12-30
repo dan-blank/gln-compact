@@ -1,11 +1,6 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.IdealSheafModule
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.RelativeCartierDivisor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.PresheafInternalHom
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.CategoryTheory.PresheavesOfModules.LocalIsomorphismsMonoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.Monoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_nonempty_mul_module_iso_tensor
 
@@ -250,7 +245,7 @@ lemma mulApp_tmul (U : (X.Opens)ᵒᵖ) (s : (toModule I).val.obj U) (t : (toMod
     (DFunLike.coe (α := (((toModule I).val ⊗ (toModule J).val).obj U :))
       (β := fun _ => (toModule (I * J)).val.obj U)
       (mulApp I J U).hom (s ⊗ₜ[Γ(X, U.unop)] t)).1 = s.1 * t.1 := by
-  letI : CommRing ((X.ringCatSheaf.obj).obj U) := inferInstanceAs (CommRing Γ(X, U.unop))
+  let : CommRing ((X.ringCatSheaf.obj).obj U) := inferInstanceAs (CommRing Γ(X, U.unop))
   erw [ModuleCat.MonoidalCategory.tensorLift_tmul]
 
 def mulMap : (toModule I).val ⊗ (toModule J).val ⟶ (toModule (I * J)).val where
@@ -373,7 +368,7 @@ lemma map_mem_nonZeroDivisors_of_eq_basicOpen (B : X.affineOpens) (h : Γ(X, B))
     {g : Γ(X, B)} (hg : g ∈ nonZeroDivisors Γ(X, B)) (W : X.Opens) (e : W = X.basicOpen h) :
     X.presheaf.map (homOfLE (e.trans_le (X.basicOpen_le h))).op g ∈ nonZeroDivisors Γ(X, W) := by
   subst e
-  letI := B.2.isLocalization_basicOpen h
+  let := B.2.isLocalization_basicOpen h
   exact IsLocalization.nonZeroDivisors_le_comap (M := .powers h) (S := Γ(X, X.basicOpen h)) hg
 
 lemma sectionsIdeal_eq_span_map (K : X.IdealSheafData) (B : X.affineOpens) (g : Γ(X, B))

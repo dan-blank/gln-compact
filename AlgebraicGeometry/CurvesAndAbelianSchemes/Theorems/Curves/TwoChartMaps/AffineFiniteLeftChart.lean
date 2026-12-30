@@ -1,9 +1,6 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoAffineOpenCover
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Schemes.SmoothProperCurve
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.CurveModel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.TwoChartMaps.FiniteFibresToAffineLine
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Opens_isAffineOpen_and_finite_aeval_of_twoChart
 
@@ -125,9 +122,9 @@ theorem Scheme.Opens.valuativeCriterion_existence_toSpecPolynomial_of_twoChart
       (C.presheaf.map (homOfLE hWV).op).hom g = 1) :
     ValuativeCriterion.Existence (Scheme.Opens.toSpecPolynomial c U f) := by
   rintro ⟨R, K, i₁, i₂, ⟨w⟩⟩
-  haveI : IsDomain (CommRingCat.of R) := ‹_›
-  haveI : ValuationRing (CommRingCat.of R) := ‹_›
-  letI : Field (CommRingCat.of K) := ‹_›
+  have : IsDomain (CommRingCat.of R) := ‹_›
+  have : ValuationRing (CommRingCat.of R) := ‹_›
+  let : Field (CommRingCat.of K) := ‹_›
   set φ := Scheme.Opens.toSpecPolynomial c U f with hφ
   set πC := Spec.map (CommRingCat.ofHom (Polynomial.C : k →+* k[X])) with hπC
   set α := Spec.map (CommRingCat.ofHom (algebraMap R K)) with hα
@@ -228,13 +225,13 @@ theorem Scheme.Opens.isProper_toSpecPolynomial_of_twoChart
     IsProper (Scheme.Opens.toSpecPolynomial c U f) := by
   set φ := Scheme.Opens.toSpecPolynomial c U f with hφ
   have htri := Scheme.Opens.toSpecPolynomial_comp_C c U f
-  haveI : IsAffine (U : Scheme.{u}) := hU
-  haveI : QuasiCompact φ := inferInstance
-  haveI : LocallyOfFiniteType (φ ≫ Spec.map (CommRingCat.ofHom (Polynomial.C : k →+* k[X]))) := by
+  have : IsAffine (U : Scheme.{u}) := hU
+  have : QuasiCompact φ := inferInstance
+  have : LocallyOfFiniteType (φ ≫ Spec.map (CommRingCat.ofHom (Polynomial.C : k →+* k[X]))) := by
     rw [hφ, htri]; infer_instance
-  haveI : LocallyOfFiniteType φ := locallyOfFiniteType_of_comp φ
+  have : LocallyOfFiniteType φ := locallyOfFiniteType_of_comp φ
     (Spec.map (CommRingCat.ofHom (Polynomial.C : k →+* k[X])))
-  haveI : IsSeparated φ := inferInstance
+  have : IsSeparated φ := inferInstance
   refine IsProper.of_valuativeCriterion φ (ValuativeCriterion.iff.mpr ⟨?_, IsSeparated.valuativeCriterion φ⟩)
   exact Scheme.Opens.valuativeCriterion_existence_toSpecPolynomial_of_twoChart c U V W hWU hWV hUVW f g
     hcov hUV hfg
@@ -248,9 +245,9 @@ theorem Scheme.Opens.finite_eval₂RingHom_of_twoChart
     (hfg : (C.presheaf.map (homOfLE hWU).op).hom f *
       (C.presheaf.map (homOfLE hWV).op).hom g = 1) :
     (Polynomial.eval₂RingHom (Scheme.Opens.baseRingHom c U) (U.topIso.inv f)).Finite := by
-  haveI := Scheme.Opens.isProper_toSpecPolynomial_of_twoChart c U V W hWU hWV hUVW hU f g hcov hUV hfg
-  haveI : IsAffine (U : Scheme.{u}) := hU
-  haveI : IsAffineHom (Scheme.Opens.toSpecPolynomial c U f) := inferInstance
+  have := Scheme.Opens.isProper_toSpecPolynomial_of_twoChart c U V W hWU hWV hUVW hU f g hcov hUV hfg
+  have : IsAffine (U : Scheme.{u}) := hU
+  have : IsAffineHom (Scheme.Opens.toSpecPolynomial c U f) := inferInstance
   have hfin : IsFinite (Scheme.Opens.toSpecPolynomial c U f) :=
     IsFinite.iff_isProper_and_isAffineHom.mpr ⟨inferInstance, inferInstance⟩
 
@@ -297,7 +294,7 @@ theorem Scheme.Opens.finite_aeval_of_twoChart
       (C.presheaf.map (homOfLE hWV).op).hom g = 1) :
     letI := Scheme.TwoAffineOpenCover.algebraOfHom c U
     (Polynomial.aeval f : k[X] →ₐ[k] Γ(C, U)).toRingHom.Finite := by
-  letI := Scheme.TwoAffineOpenCover.algebraOfHom c U
+  let := Scheme.TwoAffineOpenCover.algebraOfHom c U
   have h := Scheme.Opens.finite_eval₂RingHom_of_twoChart c U V W hWU hWV hUVW hU f g hcov hUV hfg
   have hiso : (U.topIso.hom.hom : Γ((U : Scheme.{u}), ⊤) →+* Γ(C, U)).Finite :=
     RingHom.Finite.of_surjective _ (fun y => ⟨U.topIso.inv.hom y, by
@@ -332,20 +329,20 @@ theorem Scheme.Opens.isProper_toSpecPolynomial_of_twoChart' [IsNoetherianRing k]
     IsProper (Scheme.Opens.toSpecPolynomial c U f) := by
   set φ := Scheme.Opens.toSpecPolynomial c U f with hφ
   have htri := Scheme.Opens.toSpecPolynomial_comp_C c U f
-  haveI : CompactSpace C :=
+  have : CompactSpace C :=
     (HasAffineProperty.iff_of_isAffine (P := @QuasiCompact) (f := c)).mp inferInstance
-  haveI : IsLocallyNoetherian C := LocallyOfFiniteType.isLocallyNoetherian c
-  haveI : IsNoetherian C := ⟨⟩
-  haveI : CompactSpace (U : Scheme.{u}) :=
+  have : IsLocallyNoetherian C := LocallyOfFiniteType.isLocallyNoetherian c
+  have : IsNoetherian C := ⟨⟩
+  have : CompactSpace (U : Scheme.{u}) :=
     isCompact_iff_compactSpace.mp (TopologicalSpace.NoetherianSpace.isCompact (U : Set C))
-  haveI : QuasiCompact φ := inferInstance
-  haveI : LocallyOfFiniteType (φ ≫ Spec.map (CommRingCat.ofHom (Polynomial.C : k →+* k[X]))) := by
+  have : QuasiCompact φ := inferInstance
+  have : LocallyOfFiniteType (φ ≫ Spec.map (CommRingCat.ofHom (Polynomial.C : k →+* k[X]))) := by
     rw [hφ, htri]; infer_instance
-  haveI : LocallyOfFiniteType φ := locallyOfFiniteType_of_comp φ
+  have : LocallyOfFiniteType φ := locallyOfFiniteType_of_comp φ
     (Spec.map (CommRingCat.ofHom (Polynomial.C : k →+* k[X])))
-  haveI : IsSeparated (φ ≫ Spec.map (CommRingCat.ofHom (Polynomial.C : k →+* k[X]))) := by
+  have : IsSeparated (φ ≫ Spec.map (CommRingCat.ofHom (Polynomial.C : k →+* k[X]))) := by
     rw [hφ, htri]; infer_instance
-  haveI : IsSeparated φ := IsSeparated.of_comp φ
+  have : IsSeparated φ := IsSeparated.of_comp φ
     (Spec.map (CommRingCat.ofHom (Polynomial.C : k →+* k[X])))
   refine IsProper.of_valuativeCriterion φ (ValuativeCriterion.iff.mpr ⟨?_, IsSeparated.valuativeCriterion φ⟩)
   exact Scheme.Opens.valuativeCriterion_existence_toSpecPolynomial_of_twoChart c U V W hWU hWV hUVW f g
@@ -383,7 +380,7 @@ theorem Scheme.Opens.resLE_toSpecPolynomial (U : C.Opens) (f : Γ(C, U)) :
         ((ι ⁻¹ᵁ U).topIso.inv.hom (Scheme.Opens.baseChangeSection c ρ U f))).comp (Polynomial.mapRingHom ρ) by
     congr 2
     apply CommRingCat.hom_ext
-    simp [CommRingCat.hom_comp, CommRingCat.hom_ofHom] at key ⊢
+    simp [CommRingCat.hom_comp] at key ⊢
     exact key
   refine Polynomial.ringHom_ext (fun a => ?_) ?_
   ·
@@ -439,9 +436,9 @@ theorem SpecMap_mapRingHom_injective_of_quotient (I : Ideal k) [I.IsPrime] :
   refine Function.Injective.comp ?_ ?_
   · exact PrimeSpectrum.comap_injective_of_surjective _
       (Polynomial.map_surjective _ Ideal.Quotient.mk_surjective)
-  · letI : Algebra (Polynomial (k ⧸ I)) (Polynomial (FractionRing (k ⧸ I))) :=
+  · let : Algebra (Polynomial (k ⧸ I)) (Polynomial (FractionRing (k ⧸ I))) :=
       Polynomial.algebra (k ⧸ I) (FractionRing (k ⧸ I))
-    haveI : IsLocalization (Submonoid.map Polynomial.C (nonZeroDivisors (k ⧸ I)))
+    have : IsLocalization (Submonoid.map Polynomial.C (nonZeroDivisors (k ⧸ I)))
         (Polynomial (FractionRing (k ⧸ I))) := Polynomial.isLocalization _ _
     have : (Polynomial.mapRingHom (algebraMap (k ⧸ I) (FractionRing (k ⧸ I)))) =
         algebraMap (Polynomial (k ⧸ I)) (Polynomial (FractionRing (k ⧸ I))) := rfl
@@ -476,8 +473,8 @@ theorem transcendental_germToFunctionField_of_sections {K : Type u} [Field K] {X
     (hs : letI := Scheme.TwoAffineOpenCover.algebraOfHom cK U; Transcendental K s) :
     letI := (AlgebraicCurve.baseToFunctionField cK).toAlgebra
     Transcendental K ((X.germToFunctionField U).hom s) := by
-  letI A1 := Scheme.TwoAffineOpenCover.algebraOfHom cK U
-  letI := (AlgebraicCurve.baseToFunctionField cK).toAlgebra
+  let A1 := Scheme.TwoAffineOpenCover.algebraOfHom cK U
+  let := (AlgebraicCurve.baseToFunctionField cK).toAlgebra
   let θ : Γ(X, U) →ₐ[K] X.functionField :=
     { (X.germToFunctionField U).hom with
       commutes' := fun k => by
@@ -512,7 +509,7 @@ theorem Scheme.Opens.isAffineOpen_and_finite_aeval_of_twoChart_of_le [IsNoetheri
     IsAffineOpen U ∧
       (letI := Scheme.TwoAffineOpenCover.algebraOfHom c U
        (Polynomial.aeval f : R[X] →ₐ[R] Γ(C, U)).toRingHom.Finite) := by
-  haveI hprop := Scheme.Opens.isProper_toSpecPolynomial_of_twoChart' c U V W hWU hWV hUVW f g hcov hUV hfg
+  have hprop := Scheme.Opens.isProper_toSpecPolynomial_of_twoChart' c U V W hWU hWV hUVW f g hcov hUV hfg
   set φ := Scheme.Opens.toSpecPolynomial c U f with hφ
 
   have hqf : LocallyQuasiFinite φ := by
@@ -526,7 +523,7 @@ theorem Scheme.Opens.isAffineOpen_and_finite_aeval_of_twoChart_of_le [IsNoetheri
     set c' := pullback.snd c ξ with hc'
     set U' := ι ⁻¹ᵁ U with hU'
     set r := ι.resLE U U' le_rfl with hr
-    haveI : IsIntegral (pullback c ξ) := SmoothProperCurve.isIntegral_pullback_Spec_field R c ξ
+    have : IsIntegral (pullback c ξ) := SmoothProperCurve.isIntegral_pullback_Spec_field R c ξ
     set φ' := Scheme.Opens.toSpecPolynomial c' U' (Scheme.Opens.baseChangeSection c ρ U f) with hφ'
     set πX := Spec.map (CommRingCat.ofHom (Polynomial.mapRingHom ρ)) with hπX
     have hsq : r ≫ φ = φ' ≫ πX := Scheme.Opens.resLE_toSpecPolynomial c ρ U f
@@ -553,7 +550,7 @@ theorem Scheme.Opens.isAffineOpen_and_finite_aeval_of_twoChart_of_le [IsNoetheri
       exact hx'
     by_cases hne : Nonempty U'
     ·
-      haveI := hne
+      have := hne
       have hs : letI := (AlgebraicCurve.baseToFunctionField c').toAlgebra
           Transcendental κ ((pullback c ξ).germToFunctionField U' (Scheme.Opens.baseChangeSection c ρ U f)) := by
         rw [Scheme.Opens.baseChangeSection_eq]
@@ -578,7 +575,7 @@ theorem Scheme.Opens.isAffineOpen_and_finite_aeval_of_twoChart_of_le [IsNoetheri
       intro hu
       obtain ⟨u', -⟩ := hlift u hu
       exact hne ⟨⟨u'.1, u'.2⟩⟩
-  haveI : IsFinite φ := IsFinite.of_isProper_of_locallyQuasiFinite φ
+  have : IsFinite φ := IsFinite.of_isProper_of_locallyQuasiFinite φ
   have hUaff : IsAffine (U : Scheme.{u}) := isAffine_of_isAffineHom φ
   exact ⟨hUaff, Scheme.Opens.finite_aeval_of_twoChart c U V W hWU hWV hUVW hUaff f g hcov hUV hfg⟩
 

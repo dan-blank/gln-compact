@@ -1,24 +1,6 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ThetaGroups.ChangeOfFrame
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ThetaGroups.LevelGroup
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Basic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.ThetaGroup.ActionLinear
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.ThetaGroup.SchrodingerFrameAction
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.ThetaGroup.ActionByAdditiveCharacter
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.ThetaLevel.SchrodingerMatrixMultiplicative
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.ThetaLevel.SchrodingerCommutantScalar
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.FramedPolarised.IsoOfProjectiveEmbedding
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjPresentation.RescaleSections
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.ThetaLevel.IntertwinerExists
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjPresentation.DeterminedBySectionsUniverse
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PolarisedAbelianScheme.LevelRigidity
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjPresentation.UniqueUpToBaseUnit
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.GlobalFunctions.JacobianGlobalFunctionsOfPullback
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.FramedPolarised.ReframeExists
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.FramedPolarised.IsoOfReframe
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.FramedPolarised.PullbackOfReframe
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.FramedPolarised.LocalReframeThetaAdapted
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ThetaGroups.AdaptedFrame
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.FramedPolarised.ThetaAdaptedClosedImmersion
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.ModuliSpaces.PolarisedAbelianSchemes.ThetaModuliOfFramedTheta
 section
@@ -114,9 +96,9 @@ theorem mulFam_schrodMat_theta (h : ThetaLevel.LevelGroupAuxType δ) (τ : Fin n
   rw [mulFam_apply, Finset.sum_eq_single (e.symm (e j + h))]
   · rw [ThetaLevel.schrodMat_apply]
     simp only [ThetaLevel.Heis.theta_h, ThetaLevel.Heis.theta_a, ThetaLevel.Heis.theta_k, Equiv.apply_symm_apply,
-      if_true, ThetaLevel.pair_zero_left, add_zero, ThetaLevel.omegaPow_zero, baseScalar_one, one_smul]
+      ite_true, ThetaLevel.pair_zero_left, add_zero, ThetaLevel.omegaPow_zero, baseScalar_one, one_smul]
   · intro i _ hi
-    rw [ThetaLevel.schrodMat_apply, if_neg, baseScalar_zero, zero_smul]
+    rw [ThetaLevel.schrodMat_apply, ite_eq_right, baseScalar_zero, zero_smul]
     intro hei
     exact hi (e.injective (by rw [Equiv.apply_symm_apply]; exact hei))
   · intro hh; exact absurd (Finset.mem_univ _) hh
@@ -126,9 +108,9 @@ theorem mulFam_schrodMat_eta (k : ThetaLevel.LevelGroupAuxType δ) (τ : Fin n �
       baseScalar f t (ThetaLevel.omegaPow d R ω (ThetaLevel.pair δ d k (e j))) • τ j := by
   rw [mulFam_apply, Finset.sum_eq_single j]
   · rw [ThetaLevel.schrodMat_apply]
-    simp only [ThetaLevel.Heis.eta_h, ThetaLevel.Heis.eta_a, ThetaLevel.Heis.eta_k, add_zero, if_true, zero_add]
+    simp only [ThetaLevel.Heis.eta_h, ThetaLevel.Heis.eta_a, ThetaLevel.Heis.eta_k, add_zero, ite_true, zero_add]
   · intro i _ hi
-    rw [ThetaLevel.schrodMat_apply, if_neg, baseScalar_zero, zero_smul]
+    rw [ThetaLevel.schrodMat_apply, ite_eq_right, baseScalar_zero, zero_smul]
     simp only [ThetaLevel.Heis.eta_h, add_zero]
     exact fun hei => hi (e.injective hei)
   · intro hh; exact absurd (Finset.mem_univ _) hh
@@ -140,9 +122,9 @@ theorem act_sigma_eq_mulFam (hω : ω ^ (2 * d) = 1) (F : SchrodingerFrame f L �
       mulFam f 𝓛 t (ThetaLevel.schrodMat δ d R ω e z) (fun i => F.σ (e i)) j := by
   rw [SchrodingerFrame.act_ofScalar_mul_lift_mul_dualLift_sigma f L 𝓛 t δ d ω hω F z χ hχ c hc (e j), mulFam_apply,
     Finset.sum_eq_single (e.symm (e j + z.h))]
-  · rw [ThetaLevel.schrodMat_apply, Equiv.apply_symm_apply, if_pos rfl]
+  · rw [ThetaLevel.schrodMat_apply, Equiv.apply_symm_apply, ite_eq_left rfl]
   · intro i _ hi
-    rw [ThetaLevel.schrodMat_apply, if_neg, baseScalar_zero, zero_smul]
+    rw [ThetaLevel.schrodMat_apply, ite_eq_right, baseScalar_zero, zero_smul]
     intro hei
     exact hi (e.injective (by rw [Equiv.apply_symm_apply]; exact hei))
   · intro hh; exact absurd (Finset.mem_univ _) hh
@@ -184,7 +166,7 @@ theorem exists_forall_pow_eq_omegaPow_pair (hδd : ∏ i, δ i = N + 1) (ζ ω :
     rw [Pi.smul_apply]
     by_cases hj : j = i
     · subst hj; simp [nsmul_eq_mul]
-    · simp [Pi.single_apply, hj]
+    · simp [hj]
 
   have hqdvd : ∀ i, (N + 1) / δ i ∣ (c (Pi.single i 1)).val := by
     intro i
@@ -193,7 +175,7 @@ theorem exists_forall_pow_eq_omegaPow_pair (hδd : ∏ i, δ i = N + 1) (ζ ω :
       rw [Pi.smul_apply, Pi.zero_apply]
       by_cases hj : j = i
       · subst hj; simp
-      · simp [Pi.single_apply, hj]
+      · simp [hj]
     have h0 : ((δ i * (c (Pi.single i 1)).val : ℕ) : ZMod (N + 1)) = 0 := by
       rw [Nat.cast_mul, ZMod.natCast_zmod_val, ← nsmul_eq_mul, ← map_nsmul, hz, map_zero]
     rw [ZMod.natCast_eq_zero_iff] at h0
@@ -520,7 +502,7 @@ theorem solution
     (hre : X.IsChangeOfFrame ((Matrix.transpose (ThetaLevel.inter δ (N + 1) B ω e ((1 : (ThetaLevel.Heis.Gam (δ := δ) (d := N + 1)))⁻¹).1)).map φB) X') :
     FramedPolarisedAbelianScheme.Iso X' X := by
   classical
-  haveI : NeZero (N + 1) := ⟨Nat.succ_ne_zero N⟩
+  have : NeZero (N + 1) := ⟨Nat.succ_ne_zero N⟩
 
   have hγ : ((1 : ThetaLevel.Heis.Gam (δ := δ) (d := N + 1))⁻¹).1 = (1 : MulAut (ThetaLevel.Heis δ (N + 1))) := by
     rw [inv_one]; rfl
@@ -891,10 +873,10 @@ theorem components_of_schrodMat_eq [Nontrivial B] (hδd : ∏ i, δ i = d) (ζ :
   have hh : w.h = z.h := by
     have h0 := hent 0
     by_contra hne
-    rw [if_neg (fun h' => hne (add_left_cancel h').symm)] at h0
+    rw [ite_eq_right (fun h' => hne (add_left_cancel h').symm)] at h0
     exact not_isUnit_zero (h0 ▸ hunit _)
   have hent' : ∀ y, omegaPow d B ω (w.a + pair δ d w.k y) = omegaPow d B ω (z.a + pair δ d z.k y) := by
-    intro y; have h1 := hent y; rwa [if_pos (by rw [hh])] at h1
+    intro y; have h1 := hent y; rwa [ite_eq_left (by rw [hh])] at h1
   have ha : omegaPow d B ω w.a = omegaPow d B ω z.a := by simpa [pair_zero_right] using hent' 0
   refine ⟨hh, ?_, ha⟩
 

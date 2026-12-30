@@ -1,35 +1,9 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisedAbelianScheme
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PolarisedAbelianScheme.ExistsPullback
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PolarisedAbelianScheme.PullbackMapUnique
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheaf.IsoOfLocallyIsoRigidified
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.GlobalFunctions.JacobianGlobalFunctionsSurjective
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.LineBundles.AutomorphismLiftAlongSection
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheaf.RigidifiedIsoUnique
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Descent.FaithfullyFlatEffectiveDescent
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.ProjPresentation
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.FrameOfLinearCombination
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.FrameOfPullbackFrame
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.LocalGenerator
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafSections.FlatBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveEmbeddings.MorphismFromSections
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjPresentation.BaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjPresentation.TransportIso
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjPresentation.ClosedImmersionOfSpan
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.BaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Descent.QuasiCompactSeparatedFaithfullyFlat
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PolarisedAbelianScheme.HomPreservesIdentitySection
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PolarisedDescent.PullbackOfDescentDatum
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PolarisedAbelianScheme.PullbackUnique
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PolarisedDescent.IsoFaithfullyFlatDescent
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheaf.FiniteTrivializingCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PolarisedAbelianScheme.PullbackComposition
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PolarisedAbelianScheme.IsoBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PolarisedAbelianScheme.IsoEquivalence
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PolarisedAbelianScheme.PullbackIdentity
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PolarisedAbelianScheme.PullbackRigidified
 section
 namespace FermatProofs.S_AlgebraicGeometry_PolarisedAbelianScheme_exists_nerve_of_iso_pullbacks_of_three_le_of_rigidified
 attribute [-instance] GoodReductionJacobian.RelativeGroupLaw.isIso_endKerStr_schemeHomOverId AlgebraicGeometry.Scheme.PresheafOfModules.symmetricCategory SheafOfModules.instFaithfulRingSheafPModToPMod SheafOfModules.symmetricCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalClosed SheafOfModules.instFullRingSheafPModToPMod SheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.Modules.symmetricCategory SheafOfModules.monoidalClosed SheafOfModules.instIsLocalizationPModRingSheafSheafifyFunctorPresheafW SheafOfModules.sheafifyFunctor_monoidal AlgebraicGeometry.Scheme.Modules.monoidalClosed AlgebraicGeometry.instMonoidalPresheafOfModulesModulesSheafify AlgebraicGeometry.Scheme.Modules.monoidalCategory PresheafOfModules.instMonoidalClosed PresheafOfModules.InternalHom.instModuleCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies PresheafOfModules.InternalHom.instModuleCarrierObjOppositeRingCatCompCommRingCatForget₂RingHomCarrierCarrierAbPresheaf PresheafOfModules.InternalHom.instSMulCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies AlgebraicGeometry.OModulePresheaf.isScalarTower AlgebraicGeometry.Scheme.OrderedAffineCover.instLinearOrder AlgebraicGeometry.OModulePresheaf.module AlgebraicGeometry.Scheme.OrderedAffineCover.instFintype AlgebraicGeometry.Scheme.OrderedAffineCover.instFintypeIdx AlgebraicGeometry.OModulePresheaf.addCommGroup AlgebraicGeometry.Scheme.OrderedAffineCover.instDecidableEqIdx AlgebraicGeometry.OModulePresheaf.moduleSections TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA
@@ -282,7 +256,7 @@ def pushAlong {T : Scheme.{0}} (t' : T ⟶ Spec (CommRingCat.of R')) (P : Scheme
 include hmul in
 theorem one_g {T : Scheme.{0}} (t' : T ⟶ Spec (CommRingCat.of R')) :
     (L'.one t').1 ≫ g = (L.one (t' ≫ ι)).1 := by
-  letI := L.pointGroup (t' ≫ ι)
+  let := L.pointGroup (t' ≫ ι)
   let x : SchemeHomOver (t' ≫ ι) f := pushAlong ι g hg t' (L'.one t')
   have h := hmul t' (L'.one t') (L'.one t')
   rw [L'.one_mul] at h
@@ -406,14 +380,13 @@ theorem solution
 
   have E1 : q₁₂.comp i₁ = q₁₃.comp i₁ := by
     rw [hq₁₂, hq₁₃, hi₁]; ext a
-    simp [Algebra.TensorProduct.includeLeft_apply, Algebra.TensorProduct.one_def]
+    simp [Algebra.TensorProduct.includeLeft_apply]
   have E2 : q₁₂.comp i₂ = q₂₃.comp i₁ := by
     rw [hq₁₂, hq₂₃, hi₁, hi₂]; ext a
-    simp [Algebra.TensorProduct.includeLeft_apply, Algebra.TensorProduct.includeRight_apply,
-      Algebra.TensorProduct.one_def]
+    simp [Algebra.TensorProduct.includeLeft_apply, Algebra.TensorProduct.includeRight_apply]
   have E3 : q₂₃.comp i₂ = q₁₃.comp i₂ := by
     rw [hq₁₃, hq₂₃, hi₂]; ext a
-    simp [Algebra.TensorProduct.includeRight_apply, Algebra.TensorProduct.one_def]
+    simp [Algebra.TensorProduct.includeRight_apply]
 
   have hn''' : IsUnit ((n : ℕ) : S' ⊗[S] (S' ⊗[S] S')) := by
     simpa only [map_natCast] using hn'.map (algebraMap S (S' ⊗[S] (S' ⊗[S] S')))
@@ -601,11 +574,9 @@ lemma pullbackComp_inv_app_pullbackUnitIso :
   intro U
   ext x
   simp only [Scheme.Modules.Hom.comp_app, Scheme.Modules.pushforward_map_app,
-    Scheme.Modules.pushforwardComp_hom_app_app, CategoryTheory.comp_apply, Category.comp_id]
+    Scheme.Modules.pushforwardComp_hom_app_app, CategoryTheory.comp_apply]
   first
     | rfl
-    | (change f.app _ (g.app _ x) = (f ≫ g).app _ x; rw [Scheme.comp_app]; rfl)
-    | done
 
 section coh
 
@@ -789,7 +760,6 @@ lemma mapIso_mapIso (lam : T' ⟶ T) (p : T ⟶ A') {N N' : A'.Modules} (τ : N 
   simp only [Functor.comp_map, Category.assoc]
   first
     | (rw [Iso.hom_inv_id_app, Category.comp_id])
-    | (erw [Iso.hom_inv_id_app]; erw [Category.comp_id])
 
 lemma mapIso_pullbackUnitIso (f : T' ⟶ T) (g : T ⟶ A') :
     (Scheme.Modules.pullback f).mapIso (pullbackUnitIso g) =
@@ -839,11 +809,9 @@ lemma core (N : A.Modules) (t : (Scheme.Modules.pullback e).obj N ≅ SheafOfMod
   simp only [Functor.comp_obj, triv, Functor.mapIso_trans, Functor.mapIso_symm, Iso.trans_symm, Iso.symm_symm_eq,
     Iso.trans_assoc,
     mapIso_pullbackComp_app, congr_app_comp hlam, mapIso_congr_app lam hp, congr_app_eqToIso hp₂,
-    mapIso_mapIso, mapIso_pullbackUnitIso, Iso.symm_self_id, Iso.self_symm_id, Iso.symm_self_id_assoc,
-    Iso.self_symm_id_assoc, Iso.refl_trans, Iso.trans_refl]
+    mapIso_mapIso, mapIso_pullbackUnitIso, Iso.symm_self_id, Iso.symm_self_id_assoc, Iso.trans_refl]
   ext : 1
-  simp only [Iso.trans_hom, Iso.symm_hom, eqToIso.hom, eqToIso.inv, eqToHom_trans, eqToHom_trans_assoc,
-    Category.assoc]
+  simp only [Iso.trans_hom, Iso.symm_hom, eqToIso.hom, eqToIso.inv, eqToHom_trans_assoc]
 
 end core
 
@@ -922,9 +890,9 @@ theorem solution
           ((Scheme.Modules.pullbackComp j κ).app L ≪≫ (Scheme.Modules.pullbackCongr rfl).app L)) =
       triv e ε₂ (j ≫ ι) (lam ≫ p) hp₂ L hLe ≪≫ (triv e ε₂ (j ≫ κ) (lam ≫ q) hq₂ L hLe).symm := by
     rw [← core e ι ε p hp ε₂ j lam hlam hp₂ L hLe, ← core e κ ε q hq ε₂ j lam hlam hq₂ L hLe]
-    simp only [congr_app_refl, Iso.trans_refl, Iso.refl_trans, Functor.comp_obj, Functor.mapIso_trans,
+    simp only [congr_app_refl, Iso.trans_refl, Functor.comp_obj, Functor.mapIso_trans,
       Functor.mapIso_symm, Iso.trans_symm, Iso.symm_symm_eq, Iso.trans_assoc, mapIso_mapIso,
-      mapIso_congr_nat hlam, hφ2, Iso.symm_self_id, Iso.self_symm_id, Iso.symm_self_id_assoc, Iso.self_symm_id_assoc]
+      mapIso_congr_nat hlam, hφ2, Iso.self_symm_id_assoc]
   exact congrArg Iso.hom key
 end S_AlgebraicGeometry_Scheme_Modules_pullback_map_conj_eq_trivialization_pair_of_pullback_map_eq
 end FermatProofs
@@ -1056,11 +1024,10 @@ theorem iso_algebra {C D : Type*} [Category C] [Category D] (F : C ⥤ D)
   have r12 := congrArg Iso.hom R₁₂
   have r23 := congrArg Iso.hom R₂₃
   have r13 := congrArg Iso.hom R₁₃
-  simp only [Functor.mapIso_hom, Functor.mapIso_inv, Iso.trans_hom, Iso.symm_hom, Iso.trans_inv, Iso.symm_inv,
+  simp only [Functor.mapIso_hom, Functor.mapIso_inv, Iso.trans_hom, Iso.symm_hom, Iso.trans_inv,
     Functor.map_comp, Category.assoc] at r12 r23 r13 ⊢
   rw [reassoc_of% r12, reassoc_of% r23, r13]
-  simp only [Category.assoc, Iso.inv_hom_id_assoc, ← Functor.map_comp_assoc, Iso.inv_hom_id, Functor.map_id,
-    Category.id_comp, Iso.hom_inv_id_assoc]
+  simp only [← Functor.map_comp_assoc, Iso.inv_hom_id]
   first
     | rfl
     | simp
@@ -1477,10 +1444,10 @@ theorem solution
         𝔔.σ j = ∑ l, ((f'.appLE ⊤ ⊤ le_top).hom ((Scheme.ΓSpecIso (CommRingCat.of S')).inv.hom (a l))) • 𝔓'.σ l := by
   classical
 
-  letI iS : Algebra S Γ(X, ⊤) := ((Scheme.ΓSpecIso (CommRingCat.of S)).inv ≫ f.appTop).hom.toAlgebra
-  letI iSL : Module S Γ(L, ⊤) := Module.compHom _ (algebraMap S Γ(X, ⊤))
-  letI iS' : Algebra S' Γ(X', ⊤) := ((Scheme.ΓSpecIso (CommRingCat.of S')).inv ≫ f'.appTop).hom.toAlgebra
-  letI iS'L : Module S' Γ((Scheme.Modules.pullback c).obj L, ⊤) := Module.compHom _ (algebraMap S' Γ(X', ⊤))
+  let iS : Algebra S Γ(X, ⊤) := ((Scheme.ΓSpecIso (CommRingCat.of S)).inv ≫ f.appTop).hom.toAlgebra
+  let iSL : Module S Γ(L, ⊤) := Module.compHom _ (algebraMap S Γ(X, ⊤))
+  let iS' : Algebra S' Γ(X', ⊤) := ((Scheme.ΓSpecIso (CommRingCat.of S')).inv ≫ f'.appTop).hom.toAlgebra
+  let iS'L : Module S' Γ((Scheme.Modules.pullback c).obj L, ⊤) := Module.compHom _ (algebraMap S' Γ(X', ⊤))
 
   obtain ⟨𝔔₀, hQ₀t, hQ₀σ⟩ := AlgebraicGeometry.Scheme.Modules.ProjPresentation.exists_of_iso 𝔔 e.symm
 
@@ -1522,7 +1489,7 @@ theorem solution
       · rw [hφ, zero_smul]
     simp_rw [h2]
     rw [Fintype.sum_sigma]
-    simp only [Finset.sum_ite_irrel, Finset.sum_const_zero, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+    simp only [Finset.sum_ite_irrel, Finset.sum_const_zero, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
     exact Finset.sum_coe_sort (T j) (fun i => φ i.1 • ψ i.2)
 
   let σ' : Fin (N + 1) → Γ((Scheme.Modules.pullback c).obj L, ⊤) := fun l => β ((1 : S') ⊗ₜ[S] σ l)
@@ -1550,7 +1517,7 @@ theorem solution
     obtain ⟨i, hi⟩ := TopologicalSpace.Opens.mem_iSup.mp hy
     exact TopologicalSpace.Opens.mem_iSup.mpr ⟨i, hi⟩
 
-  haveI : Surjective c := by
+  have : Surjective c := by
     have hs : Surjective (Spec.map (CommRingCat.ofHom (algebraMap S S'))) :=
       ⟨by rw [Spec.map_base]; exact PrimeSpectrum.comap_surjective_of_faithfullyFlat⟩
     exact MorphismProperty.of_isPullback (P := @Surjective) hc.flip hs
@@ -1626,7 +1593,7 @@ scoped instance descendsAlong_isClosedImmersion_surjective_inf_flat_inf_quasicom
   · rw [inf_comm]
     exact inf_le_inf le_rfl (IsLocalIso.le_of_isZariskiLocalAtSource _)
   intro R S Y φ g h hfst
-  haveI := hfst
+  have := hfst
 
   have : IsAffine Y :=
     have : UniversallyInjective g :=
@@ -1724,14 +1691,14 @@ theorem solution
   obtain ⟨M, 𝔔, hQ⟩ := hva
   obtain ⟨e⟩ := hcL
 
-  haveI : IsClosedImmersion 𝔔.toProj := hQ
+  have : IsClosedImmersion 𝔔.toProj := hQ
   have hf' : f' = 𝔔.toProj ≫ ProjSpace.π S' M := 𝔔.toProj_π.symm
-  haveI : QuasiCompact f' := by rw [hf']; infer_instance
-  haveI : IsSeparated f' := by rw [hf']; infer_instance
+  have : QuasiCompact f' := by rw [hf']; infer_instance
+  have : IsSeparated f' := by rw [hf']; infer_instance
 
   obtain ⟨hqc, hsep⟩ := AlgebraicGeometry.quasiCompact_and_isSeparated_of_isPullback_of_faithfullyFlat S' f f' c hc
-  haveI := hqc
-  haveI := hsep
+  have := hqc
+  have := hsep
 
   obtain ⟨N, 𝔓, 𝔓', hsq, hspan⟩ :=
     AlgebraicGeometry.Scheme.Modules.exists_projPresentation_isPullback_toProj_of_faithfullyFlat S' f f' c hc L hL L' e 𝔔
@@ -2050,8 +2017,8 @@ theorem solution
     obtain ⟨k, r, hspan, -, hff₁, hNtriv⟩ :=
       AlgebraicGeometry.Scheme.Modules.IsInvertible.exists_finite_away_cover_trivial _ hInvariantUnderN
     let S'₁ : Type := ∀ i : Fin k, Localization.Away (r i)
-    letI : Module.FaithfullyFlat S' S'₁ := hff₁
-    haveI : Module.FaithfullyFlat S S'₁ := Module.FaithfullyFlat.trans S S' S'₁
+    let : Module.FaithfullyFlat S' S'₁ := hff₁
+    have : Module.FaithfullyFlat S S'₁ := Module.FaithfullyFlat.trans S S' S'₁
 
     obtain ⟨u'₁, hu'₁⟩ := AlgebraicGeometry.PolarisedAbelianScheme.exists_isPullback (algebraMap S' S'₁) u'
     have hrig₁ : Nonempty ((Scheme.Modules.pullback (u'₁.L.one (𝟙 _)).1).obj u'₁.pol ≅ SheafOfModules.unit (Spec (CommRingCat.of S'₁)).ringCatSheaf) :=

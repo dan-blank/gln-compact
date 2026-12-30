@@ -213,7 +213,7 @@ theorem ne_zero_of_notMem_nonunits {a : L} (ha : a ∉ A.nonunits) : a ≠ 0 := 
 
 theorem inv_mem_of_notMem_nonunits {a : L} (ha : a ∉ A.nonunits) : a⁻¹ ∈ A := by
   rw [mem_nonunits_iff_or] at ha
-  push_neg at ha
+  push Not at ha
   exact ha.2
 
 theorem inv_mem_nonunits_of_notMem {a : L} (ha : a ∉ A) : a⁻¹ ∈ A.nonunits :=
@@ -239,7 +239,7 @@ theorem mul_notMem_nonunits {a b : L} (ha : a ∉ A.nonunits) (hb : b ∉ A.nonu
 theorem inv_notMem_nonunits_of_notMem_nonunits {a : L} (ha : a ∈ A) (ha' : a ∉ A.nonunits) :
     a⁻¹ ∉ A.nonunits := by
   rw [mem_nonunits_iff_or]
-  push_neg
+  push Not
   exact ⟨inv_ne_zero (A.ne_zero_of_notMem_nonunits ha'), by rwa [inv_inv]⟩
 
 theorem one_add_notMem_nonunits {a : L} (ha : a ∈ A.nonunits) : 1 + a ∉ A.nonunits :=
@@ -417,7 +417,6 @@ theorem neg_formal_param_add {x y : L} (hy0 : y ≠ 0)
           - (W.map A.subtype).toAffine.a₃ * x) / (y * y') := by
     first
     | (field_simp; ring1)
-    | field_simp
   rw [key, div_eq_zero_iff]
   left
   linear_combination (-x) * hsum
@@ -811,7 +810,6 @@ theorem slope_div_intercept_estimate {x₁ y₁ x₂ y₂ τ : L}
         rw [hVU]
         first
         | (field_simp; ring1)
-        | field_simp
       rw [hℓν, hVsplit]
       refine A.mul_mem_nonunits hUinvA (A.nonunits.neg_mem
         (add_mem (add_mem (A.mul_mem_nonunits ?_ hs₂) (A.mul_mem_nonunits ht₁ hT₁))
@@ -836,7 +834,6 @@ theorem slope_div_intercept_estimate {x₁ y₁ x₂ y₂ τ : L}
             / (y₁ - (W.map A.subtype).toAffine.slope x₁ x₂ y₁ y₂ * x₁)) := by
     first
     | (field_simp; ring1)
-    | field_simp
   rw [hline]
   exact add_mem (inv_Y_div_mem_nonunits h₁ hx₁ ht₁) (A.mul_mem_nonunits ht₁ hℓν')
 
@@ -1053,7 +1050,7 @@ theorem formal_param_nsmul {x y : L} (h : (W.map A.subtype).toAffine.Nonsingular
     exact A.toSubring.neg_mem A.one_mem
   induction j with
   | zero =>
-    refine ⟨fun _ => by simpa using A.nonunits.zero_mem, fun x' y' h' heq => ?_⟩
+    refine ⟨fun _ => by simp, fun x' y' h' heq => ?_⟩
     rw [zero_smul] at heq
     exact absurd heq.symm (some_ne_zero h')
   | succ j ih =>
@@ -1077,7 +1074,7 @@ theorem formal_param_nsmul {x y : L} (h : (W.map A.subtype).toAffine.Nonsingular
       have htj : (xj / yj) / -(x / y) ∈ A := by
         have h1 : -(xj / yj) / -(x / y) ∈ A := by
           have := add_mem (A.nonunits_subset hcong) (show ((j : L)) ∈ A from by
-            simpa using SetLike.coe_mem ((j : ℕ) : A))
+            simp)
           simpa using this
         simpa [neg_div] using A.toSubring.neg_mem h1
       by_cases hcond : xj = x ∧ yj = (W.map A.subtype).toAffine.negY x y
@@ -1093,7 +1090,6 @@ theorem formal_param_nsmul {x y : L} (h : (W.map A.subtype).toAffine.Nonsingular
               + (1 - (-(x / y)) / -(x / y)) := by
           first
           | (field_simp; ring1)
-          | field_simp
         rw [Nat.cast_succ, key]
         have h1 : (1 : L) - (-(x / y)) / -(x / y) = 0 := by
           rw [div_self hτ0]; ring
@@ -1135,7 +1131,6 @@ theorem formal_param_nsmul {x y : L} (h : (W.map A.subtype).toAffine.Nonsingular
             + ((-(x / y)) / -(x / y) - 1) := by
           first
           | (field_simp; ring1)
-          | field_simp
         rw [Nat.cast_succ, key]
         refine add_mem (add_mem hadd2 ?_) ?_
         · exact hcong

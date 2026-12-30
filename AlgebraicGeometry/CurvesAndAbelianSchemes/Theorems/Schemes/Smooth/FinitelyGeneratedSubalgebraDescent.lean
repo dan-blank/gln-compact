@@ -1,4 +1,3 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Algebra.DirectLimit
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
@@ -258,7 +257,6 @@ theorem exists_algHom
       change φ (mapT A j ((1 : G j) ⊗ₜ[R₀] MvPolynomial.aeval P.val (X k))) =
         mapT B j (φ₀ ((1 : G j) ⊗ₜ[R₀] MvPolynomial.aeval P.val (X k)))
       rw [hφ₀, hψA, Algebra.TensorProduct.map_tmul, map_one, AlgHom.id_apply, MvPolynomial.aeval_X]
-      change φ ((1 : R) ⊗ₜ[R₀] P.val k) = mapT B j (((1 : G j) ⊗ₜ[R₀] (1 : B)) * ψ (X k))
       rw [show ((1 : G j) ⊗ₜ[R₀] (1 : B)) = 1 from rfl, one_mul]
       change _ = mapT B j (stepT f B hij (MvPolynomial.aeval y (X k)))
       rw [MvPolynomial.aeval_X, mapT_stepT f hR, hy]
@@ -890,8 +888,8 @@ theorem exists_fg_subalgebra_smooth_tensorProduct
     ∃ T : Subalgebra A₀ A, T.FG ∧ (↑s : Set A) ⊆ T ∧ Algebra.Smooth T (T ⊗[A₀] B₀) := by
   classical
   obtain ⟨A₁, B₁, _, _, hA₁, hB₁, ⟨e⟩⟩ := Algebra.Smooth.exists_subalgebra_fg A₀ A (A ⊗[A₀] B₀)
-  haveI := hB₁
-  haveI : Nonempty (Stage A₁ s) := Stage.nonempty A₁ s hA₁
+  have := hB₁
+  have : Nonempty (Stage A₁ s) := Stage.nonempty A₁ s hA₁
   let e' : A ⊗[A₁] (A₁ ⊗[A₀] B₀) ≃ₐ[A] A ⊗[A₁] B₁ :=
     (Algebra.TensorProduct.cancelBaseChange A₀ A₁ A A B₀).trans e
   obtain ⟨i, e₀, -⟩ :=
@@ -899,7 +897,7 @@ theorem exists_fg_subalgebra_smooth_tensorProduct
       (↥A₁) (fun i : Stage A₁ s => ↥i.1) (Stage.incl A₁ s) A (Stage.isDirectLimit A₁ s hA₁)
       (↥A₁ ⊗[A₀] B₀) B₁ e'
   refine ⟨i.1, i.2.1, i.2.2.2, ?_⟩
-  haveI : Algebra.Smooth i.1 (i.1 ⊗[A₁] (A₁ ⊗[A₀] B₀)) := .of_equiv e₀.symm
+  have : Algebra.Smooth i.1 (i.1 ⊗[A₁] (A₁ ⊗[A₀] B₀)) := .of_equiv e₀.symm
   exact .of_equiv (Algebra.TensorProduct.cancelBaseChange A₀ A₁ i.1 i.1 B₀)
 
 end Stages
@@ -917,9 +915,9 @@ theorem smooth_pullback_snd_Spec_iff {A₀ B R : Type u} [CommRing A₀] [CommRi
 theorem smooth_tensor_of_le {A₀ A B : Type u} [CommRing A₀] [CommRing A] [CommRing B]
     [Algebra A₀ A] [Algebra A₀ B] (T' T : Subalgebra A₀ A) (h : T' ≤ T)
     [Algebra.Smooth T' (T' ⊗[A₀] B)] : Algebra.Smooth T (T ⊗[A₀] B) := by
-  letI : Algebra T' T := (Subalgebra.inclusion h).toAlgebra
-  haveI : IsScalarTower A₀ T' T := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  haveI : Algebra.Smooth T (T ⊗[T'] (T' ⊗[A₀] B)) := inferInstance
+  let : Algebra T' T := (Subalgebra.inclusion h).toAlgebra
+  have : IsScalarTower A₀ T' T := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  have : Algebra.Smooth T (T ⊗[T'] (T' ⊗[A₀] B)) := inferInstance
   exact .of_equiv (Algebra.TensorProduct.cancelBaseChange A₀ T' T T B)
 
 end SmoothDescentFgSubalgebra
@@ -935,28 +933,28 @@ theorem solution
   classical
   set gA := Spec.map (CommRingCat.ofHom (algebraMap A₀ A)) with hgA
 
-  haveI : CompactSpace ↥X := by
+  have : CompactSpace ↥X := by
     constructor
     rw [← Set.preimage_univ (f := f.base)]
     exact QuasiCompact.isCompact_preimage (f := f) _ isOpen_univ isCompact_univ
   let 𝒰₀ := X.affineCover.finiteSubcover
   let 𝒰 : X.OpenCover := 𝒰₀.copy 𝒰₀.I₀ (fun i => Spec Γ(𝒰₀.X i, ⊤)) (fun i => (𝒰₀.X i).isoSpec.inv ≫ 𝒰₀.f i)
     (Equiv.refl _) (fun i => (𝒰₀.X i).isoSpec.symm) (fun i => rfl)
-  haveI : Fintype 𝒰.I₀ := show Fintype 𝒰₀.I₀ from inferInstance
+  have : Fintype 𝒰.I₀ := show Fintype 𝒰₀.I₀ from inferInstance
 
   let B : 𝒰.I₀ → Type u := fun i => Γ(𝒰₀.X i, ⊤)
   let φ : ∀ i, CommRingCat.of A₀ ⟶ Γ(𝒰₀.X i, ⊤) := fun i => Spec.preimage (𝒰.f i ≫ f)
-  letI alg : ∀ i, Algebra A₀ (B i) := fun i => (φ i).hom.toAlgebra
+  let alg : ∀ i, Algebra A₀ (B i) := fun i => (φ i).hom.toAlgebra
   have comp_eq_chart : ∀ i, 𝒰.f i ≫ f = Spec.map (CommRingCat.ofHom (algebraMap A₀ (B i))) := by
     intro i
     exact (Spec.map_preimage (𝒰.f i ≫ f)).symm
-  haveI hfp : ∀ i, Algebra.FinitePresentation A₀ (B i) := by
+  have hfp : ∀ i, Algebra.FinitePresentation A₀ (B i) := by
     intro i
     have h1 : LocallyOfFinitePresentation (𝒰.f i ≫ f) := inferInstance
     rw [comp_eq_chart] at h1
     exact RingHom.finitePresentation_algebraMap.mp ((HasRingHomProperty.Spec_iff (P := @LocallyOfFinitePresentation)).mp h1)
 
-  haveI hsmA : ∀ i, Algebra.Smooth A (A ⊗[A₀] B i) := by
+  have hsmA : ∀ i, Algebra.Smooth A (A ⊗[A₀] B i) := by
     intro i
     rw [← smooth_pullback_snd_Spec_iff, ← hgA]
     have key : Smooth (pullback.snd (𝒰.f i ≫ f) gA) := by
@@ -979,7 +977,7 @@ theorem solution
     apply Algebra.adjoin_mono
     intro x hx
     exact Finset.mem_union_right _ (Finset.mem_biUnion.2 ⟨i, Finset.mem_univ i, hx⟩)
-  haveI hsmT : ∀ i, Algebra.Smooth T (T ⊗[A₀] B i) := fun i =>
+  have hsmT : ∀ i, Algebra.Smooth T (T ⊗[A₀] B i) := fun i =>
     haveI := (hTi i).2.2
     smooth_tensor_of_le (Ti i) T (hle i)
   refine ⟨T, hTfg, hsT, ?_⟩

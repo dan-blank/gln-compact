@@ -1,8 +1,5 @@
-import Mathlib
 import ForMathlib.Compatibility.MemLp
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.EllipticCurve.TateModule
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.GaloisRepresentations.TateModule.KernelCardinalityDeterminant
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_TateModule_charpoly_toMatrix_rep_eq_map_of_natCard_primaryComponent_ker_aeval
 
@@ -54,7 +51,7 @@ theorem exists_int_lift (H : ℤ_[p][X]) (hH : H.Monic) (L : ℕ) :
       ∀ i, (G.map (Int.castRingHom ℤ_[p])).coeff i - H.coeff i ∈
         Ideal.span {(p : ℤ_[p]) ^ L} := by
 
-  haveI : Fact (1 < p ^ (L + 1)) := ⟨Nat.one_lt_pow (Nat.succ_ne_zero L) (Fact.out : p.Prime).one_lt⟩
+  have : Fact (1 < p ^ (L + 1)) := ⟨Nat.one_lt_pow (Nat.succ_ne_zero L) (Fact.out : p.Prime).one_lt⟩
   set φ : ℤ_[p] →+* ZMod (p ^ (L + 1)) := PadicInt.toZModPow (L + 1) with hφ
   have hsurj : Function.Surjective (Int.castRingHom (ZMod (p ^ (L + 1)))) :=
     ZMod.ringHom_surjective _
@@ -275,7 +272,7 @@ theorem eq_of_forall_multiplicity_eq :
     exfalso
     obtain ⟨π, hπ, hπp, hπd, hπQ⟩ := exists_monic_prime_dvd Q hQ (Nat.pos_of_ne_zero hQ0)
     have h1 := hmult π hπ hπp hπd
-    rw [hP1, CompatibilityTheory.multiplicity_of_one_right hπp.not_unit] at h1
+    rw [hP1, CompatibilityTheory.multiplicity_of_one_right hπp.not_isUnit] at h1
     exact (Nat.pos_iff_ne_zero.mp (multiplicity_pos_of_dvd hπQ
       (finiteMultiplicity_of_degree_pos_of_monic (natDegree_pos_iff_degree_pos.mp hπd) hπ hQ.ne_zero))) h1.symm
   · obtain ⟨π, hπ, hπp, hπd, hπP⟩ := exists_monic_prime_dvd P hP (Nat.pos_of_ne_zero h0)
@@ -418,7 +415,7 @@ theorem det_aeval_eq (B : Matrix (Fin r) (Fin r) ℤ_[p]) (G : ℤ_[p][X]) (hG :
   have hL : ι (aeval B G).det = (aeval (B.map ι) (G.map ι)).det := by
     rw [RingHom.map_det, RingHom.mapMatrix_apply]
     congr 1
-    letI : Algebra ℤ_[p] L := ι.toAlgebra
+    let : Algebra ℤ_[p] L := ι.toAlgebra
     have hcomp : (algebraMap L (Matrix (Fin r) (Fin r) L)).comp ι =
         (ι.mapMatrix).comp (algebraMap ℤ_[p] (Matrix (Fin r) (Fin r) ℤ_[p])) := by
       ext c i j

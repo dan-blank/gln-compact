@@ -1,4 +1,3 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModel.TopFormOrder
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
@@ -19,7 +18,7 @@ variable (O : Type u) [CommRing O] [IsDomain O] [IsDiscreteValuationRing O]
 lemma addOrd_of_ne_zero {a : L} (ha : a ≠ 0) :
     addOrd O L a = -(Multiplicative.toAdd (WithZero.unzero
       (((maximalSpectrum O).valuation L).ne_zero_iff.mpr ha))) := by
-  unfold addOrd; rw [dif_neg ha]
+  unfold addOrd; rw [dite_eq_right ha]
 
 lemma addOrd_mul {a b : L} (ha : a ≠ 0) (hb : b ≠ 0) :
     addOrd O L (a * b) = addOrd O L a + addOrd O L b := by

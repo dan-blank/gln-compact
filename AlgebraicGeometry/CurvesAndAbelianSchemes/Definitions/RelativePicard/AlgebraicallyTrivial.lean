@@ -1,5 +1,3 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.SubfunctorRepresentability
 
 set_option autoImplicit false
@@ -72,7 +70,7 @@ theorem geometricallyIntegral_id_Spec (k : Type u) [Field k] :
     GeometricallyIntegral (𝟙 (Spec (CommRingCat.of k))) := by
   constructor
   intro K _ y Z fst snd hP
-  haveI : IsIso snd := hP.isIso_snd_of_isIso
+  have : IsIso snd := hP.isIso_snd_of_isIso
   exact AlgebraicGeometry.IsIntegral.of_isIso (inv snd)
 
 theorem fibrewiseAlgEquivZero_unit {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) :

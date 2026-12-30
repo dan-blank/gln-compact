@@ -1,9 +1,3 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.PresheafExteriorPower
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.Determinant
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.KaehlerModule
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Localization.LocalizedModuleGluing
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Differentials.KaehlerAffineSections
 section
 namespace FermatProofs.S_exteriorPower_exists_linearEquiv_baseChange
@@ -90,7 +84,7 @@ noncomputable def proj : ExteriorAlgebra R M →ₗ[R] (⋀[R]^n M) :=
     (DirectSum.decomposeLinearEquiv (fun i : ℕ => ⋀[R]^i M)).toLinearMap
 
 lemma proj_coe (x : ⋀[R]^n M) : proj R M n (x : ExteriorAlgebra R M) = x := by
-  letI := (ExteriorAlgebra.gradedAlgebra R M).toDecomposition
+  let := (ExteriorAlgebra.gradedAlgebra R M).toDecomposition
   apply Subtype.ext
   simp only [proj, LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe,
     DirectSum.decomposeLinearEquiv_apply, ← DirectSum.apply_eq_component]
@@ -219,7 +213,7 @@ theorem solution
 
   let g : A ⊗[R] M ≃ₗ[A] N := hf.equiv
   let e₂ : ⋀[A]^n (A ⊗[R] M) ≃ₗ[A] ⋀[A]^n N :=
-    LinearEquiv.ofLinear (exteriorPower.map n g.toLinearMap) (exteriorPower.map n g.symm.toLinearMap)
+    LinearEquiv.ofLinearMap (exteriorPower.map n g.toLinearMap) (exteriorPower.map n g.symm.toLinearMap)
       (by rw [← exteriorPower.map_comp]; simp)
       (by rw [← exteriorPower.map_comp]; simp)
   refine IsBaseChange.of_equiv (e₁.trans e₂) fun x => ?_
@@ -442,7 +436,7 @@ lemma Λ_bijective {W : X.Opens} (hW : IsAffineOpen W) : Function.Bijective (Λ 
     AlgebraicGeometry.Scheme.Hom.kaehlerToSections_bijective_of_isAffineOpen f hW
   let e := LinearEquiv.ofBijective (f.kaehlerToSectionsₗ W) hb
   let E : ⋀[Γ(X, W)]^d (f.kaehlerPresheaf.obj (op W)) ≃ₗ[Γ(X, W)] ⋀[Γ(X, W)]^d Γ(f.kaehler, W) :=
-    LinearEquiv.ofLinear (exteriorPower.map d e.toLinearMap) (exteriorPower.map d e.symm.toLinearMap)
+    LinearEquiv.ofLinearMap (exteriorPower.map d e.toLinearMap) (exteriorPower.map d e.symm.toLinearMap)
       (by rw [← exteriorPower.map_comp, show e.toLinearMap ∘ₗ e.symm.toLinearMap = LinearMap.id from
             LinearMap.ext fun x => e.apply_symm_apply x, exteriorPower.map_id])
       (by rw [← exteriorPower.map_comp, show e.symm.toLinearMap ∘ₗ e.toLinearMap = LinearMap.id from
@@ -471,32 +465,31 @@ theorem glue {W : X.Opens} (hW : IsAffineOpen W) {ι : Type u} [Finite ι] (t : 
     (hm : ∀ i j, emap f d (le_left (t i) (t j)) (m i) = emap f d (le_right (t i) (t j)) (m j)) :
     ∃! s : ⋀[Γ(X, W)]^d (f.kaehlerPresheaf.obj (op W)), ∀ i, emap f d (X.basicOpen_le (t i)) s = m i := by
   classical
-  letI algW : Algebra A Γ(X, W) := f.sectionsAlgebra W
-  letI algD : ∀ g : Γ(X, W), Algebra A Γ(X, X.basicOpen g) := fun g => f.sectionsAlgebra (X.basicOpen g)
+  let algW : Algebra A Γ(X, W) := f.sectionsAlgebra W
+  let algD : ∀ g : Γ(X, W), Algebra A Γ(X, X.basicOpen g) := fun g => f.sectionsAlgebra (X.basicOpen g)
   have tower : ∀ g : Γ(X, W), IsScalarTower A Γ(X, W) Γ(X, X.basicOpen g) := by
     intro g
     refine IsScalarTower.of_algebraMap_eq fun a => ?_
     have := f.constToPresheaf.naturality (homOfLE (X.basicOpen_le g)).op
     have h := congrArg (fun φ => φ.hom a) this
-    simp only [Functor.const_obj_obj, Functor.const_obj_map, Category.id_comp, CommRingCat.hom_comp,
-      Function.comp_apply] at h
+    simp only [Functor.const_obj_obj, Functor.const_obj_map, Category.id_comp, CommRingCat.hom_comp] at h
     exact h
-  haveI := tower
-  haveI hloc : ∀ g : Γ(X, W), IsLocalization.Away g Γ(X, X.basicOpen g) := fun g => hW.isLocalization_basicOpen g
+  have := tower
+  have hloc : ∀ g : Γ(X, W), IsLocalization.Away g Γ(X, X.basicOpen g) := fun g => hW.isLocalization_basicOpen g
 
   let κ : ∀ g : Γ(X, W), Ω[Γ(X, W)⁄A] →ₗ[Γ(X, W)] Ω[Γ(X, X.basicOpen g)⁄A] :=
     fun g => KaehlerDifferential.map A A Γ(X, W) Γ(X, X.basicOpen g)
   have hκ : ∀ (g : Γ(X, W)) (w : (f.kaehlerPresheaf.obj (op W) : Type u)),
       pmap f (X.basicOpen_le g) w = κ g (show Ω[Γ(X, W)⁄A] from w) := fun g w => rfl
-  haveI hκloc : ∀ g : Γ(X, W), IsLocalizedModule (Submonoid.powers g) (κ g) := fun g =>
+  have hκloc : ∀ g : Γ(X, W), IsLocalizedModule (Submonoid.powers g) (κ g) := fun g =>
     KaehlerDifferential.isLocalizedModule_map A Γ(X, W) Γ(X, X.basicOpen g) (Submonoid.powers g)
 
   have towerΩ : ∀ g : Γ(X, W), IsScalarTower Γ(X, W) Γ(X, X.basicOpen g) (Ω[Γ(X, X.basicOpen g)⁄A]) :=
     fun g => KaehlerDifferential.isScalarTower_of_tower A Γ(X, X.basicOpen g)
-  haveI := towerΩ
-  letI modN : ∀ g : Γ(X, W), Module Γ(X, W) (f.kaehlerPresheaf.obj (op (X.basicOpen g))) :=
+  have := towerΩ
+  let modN : ∀ g : Γ(X, W), Module Γ(X, W) (f.kaehlerPresheaf.obj (op (X.basicOpen g))) :=
     fun g => (inferInstance : Module Γ(X, W) (Ω[Γ(X, X.basicOpen g)⁄A]))
-  haveI towerN : ∀ g : Γ(X, W),
+  have towerN : ∀ g : Γ(X, W),
       IsScalarTower Γ(X, W) Γ(X, X.basicOpen g) (f.kaehlerPresheaf.obj (op (X.basicOpen g))) :=
     fun g => towerΩ g
 
@@ -517,10 +510,10 @@ theorem glue {W : X.Opens} (hW : IsAffineOpen W) {ι : Type u} [Finite ι] (t : 
       map_smul' := fun r s => by
         rw [RingHom.id_apply, ← algebraMap_smul Γ(X, X.basicOpen g) r (emap f d _ s)]
         exact exteriorRes_smul f d _ r s }
-  haveI hEloc : ∀ g : Γ(X, W), IsLocalizedModule (Submonoid.powers g) (E g) := fun g => by
-    haveI := towerΩ g
-    haveI := hκloc g
-    haveI := hloc g
+  have hEloc : ∀ g : Γ(X, W), IsLocalizedModule (Submonoid.powers g) (E g) := fun g => by
+    have := towerΩ g
+    have := hκloc g
+    have := hloc g
     exact @IsLocalizedModule.of_forall_apply_iotaMulti_eq _ _ (Submonoid.powers g) Γ(X, X.basicOpen g)
       _ _ _ _ _ _ _ _ _ _ (towerΩ g) (κ g) (hκloc g) d (E g)
       (fun mm => by

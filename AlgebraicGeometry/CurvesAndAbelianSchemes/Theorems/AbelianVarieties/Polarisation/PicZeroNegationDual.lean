@@ -1,9 +1,4 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PicZero.IffMumfordBundleTrivial
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.DualMonoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackMonoidalBasic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationPicZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationRosati
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_Polarisation_nonempty_pullback_negMor_iso_dual_of_inPicZero
 attribute [-instance] TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free AlgebraicGeometry.OModulePresheaf.isScalarTower AlgebraicGeometry.Scheme.OrderedAffineCover.instLinearOrder AlgebraicGeometry.OModulePresheaf.module AlgebraicGeometry.Scheme.OrderedAffineCover.instFintype AlgebraicGeometry.Scheme.OrderedAffineCover.instFintypeIdx AlgebraicGeometry.OModulePresheaf.addCommGroup AlgebraicGeometry.Scheme.OrderedAffineCover.instDecidableEqIdx AlgebraicGeometry.OModulePresheaf.moduleSections AlgebraicGeometry.OModulePresheaf.instSubsingletonObjZero AlgebraicGeometry.OModulePresheaf.Leray.relAltC_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltCechDifferential_modΓ AlgebraicGeometry.OModulePresheaf.Leray.relAltC_modΓ AlgebraicGeometry.OModulePresheaf.Leray.biC_abGrp AlgebraicGeometry.OModulePresheaf.Leray.relAltH_modΓ
@@ -24,7 +19,7 @@ variable {k : Type} [Field k] {A : Scheme.{0}} {f : A ⟶ Spec (CommRingCat.of k
 theorem inv_natural {T T' : Scheme.{0}} (s : T ⟶ Spec (CommRingCat.of k)) (s' : T' ⟶ Spec (CommRingCat.of k))
     (ψ : T' ⟶ T) (hψ : ψ ≫ s = s') (x : SchemeHomOver s f) :
     schemeHomOverComp ψ hψ (L.inv s x) = L.inv s' (schemeHomOverComp ψ hψ x) := by
-  letI := L.pointGroup s'
+  let := L.pointGroup s'
   apply eq_inv_of_mul_eq_one_left
   change L.mul s' (schemeHomOverComp ψ hψ (L.inv s x)) (schemeHomOverComp ψ hψ x) = L.one s'
   rw [← L.mul_natural s s' ψ hψ, L.inv_mul_cancel, L.one_natural s s' ψ hψ]
@@ -73,7 +68,7 @@ theorem main (hc : L.IsCommutative) (hA : AbelianSchemePropertyBundle k f) [IsAl
     have h := congrArg Subtype.val (inv_natural L f f n (negMor_over f L) (idPt f))
     have h1 : schemeHomOverComp n (negMor_over f L) (idPt f) = L.inv f (idPt f) := Subtype.ext (Category.comp_id _)
     rw [h1] at h
-    letI := L.pointGroup f
+    let := L.pointGroup f
     have h2 : L.inv f (L.inv f (idPt f)) = idPt f := inv_inv (idPt f)
     rw [h2] at h
     exact h

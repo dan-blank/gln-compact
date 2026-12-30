@@ -26,7 +26,7 @@ private theorem isTopologicallyNilpotent_of_mem_radical (J : Ideal S) {a : S}
     (ha : a ∈ J.radical) :
     letI : TopologicalSpace S := J.adicTopology
     IsTopologicallyNilpotent a := by
-  letI : TopologicalSpace S := J.adicTopology
+  let : TopologicalSpace S := J.adicTopology
   obtain ⟨k, hk⟩ := ha
   show Filter.Tendsto (a ^ ·) Filter.atTop (nhds 0)
   rw [(J.hasBasis_nhds_zero_adic).tendsto_right_iff]
@@ -40,22 +40,22 @@ private theorem hasEval_of_mem_radical [Finite σ] (J : Ideal S) {x : σ → S}
     (hx : ∀ s, x s ∈ J.radical) :
     letI : TopologicalSpace S := J.adicTopology
     MvPowerSeries.HasEval x := by
-  letI : TopologicalSpace S := J.adicTopology
+  let : TopologicalSpace S := J.adicTopology
   refine ⟨fun s => isTopologicallyNilpotent_of_mem_radical J (hx s), ?_⟩
   rw [Filter.cofinite_eq_bot]
   exact Filter.tendsto_bot
 
 theorem adicEval_coe (J : Ideal S) (x : σ → S) (p : MvPolynomial σ R) :
     adicEval J x (p : MvPowerSeries σ R) = MvPolynomial.aeval x p := by
-  letI : UniformSpace R := ⊥
-  letI : WithIdeal S := ⟨J⟩
+  let : UniformSpace R := ⊥
+  let : WithIdeal S := ⟨J⟩
   rw [MvPolynomial.aeval_def]
   exact MvPowerSeries.eval₂_coe (algebraMap R S) x p
 
 theorem adicEval_X (J : Ideal S) (x : σ → S) (s : σ) :
     adicEval J x (X s : MvPowerSeries σ R) = x s := by
-  letI : UniformSpace R := ⊥
-  letI : WithIdeal S := ⟨J⟩
+  let : UniformSpace R := ⊥
+  let : WithIdeal S := ⟨J⟩
   exact MvPowerSeries.eval₂_X (algebraMap R S) x s
 
 def adicEvalAlgHom [Finite σ] (J : Ideal S) [IsAdicComplete J S] {x : σ → S}
@@ -71,13 +71,13 @@ def adicEvalAlgHom [Finite σ] (J : Ideal S) [IsAdicComplete J S] {x : σ → S}
 
 theorem coe_adicEvalAlgHom [Finite σ] (J : Ideal S) [IsAdicComplete J S] {x : σ → S}
     (hx : ∀ s, x s ∈ J.radical) : ⇑(adicEvalAlgHom (R := R) J hx) = adicEval J x := by
-  letI : UniformSpace R := ⊥
-  letI : WithIdeal S := ⟨J⟩
-  haveI : CompleteSpace S :=
+  let : UniformSpace R := ⊥
+  let : WithIdeal S := ⟨J⟩
+  have : CompleteSpace S :=
     ((IsAdic.isAdicComplete_iff (show IsAdic J from rfl)).mp ‹IsAdicComplete J S›).1
-  haveI : T2Space S :=
+  have : T2Space S :=
     ((IsAdic.isAdicComplete_iff (show IsAdic J from rfl)).mp ‹IsAdicComplete J S›).2
-  haveI : ContinuousSMul R S := DiscreteTopology.instContinuousSMul R S
+  have : ContinuousSMul R S := DiscreteTopology.instContinuousSMul R S
   funext f
   exact congrFun (MvPowerSeries.coe_aeval (hasEval_of_mem_radical J hx)) f
 
@@ -86,11 +86,11 @@ open MvPowerSeries.WithPiTopology in
 theorem adicEval_mem_radical [Finite σ] (J : Ideal S) [IsAdicComplete J S] {x : σ → S}
     (hx : ∀ s, x s ∈ J.radical) {f : MvPowerSeries σ R} (hf : f.constantCoeff = 0) :
     adicEval J x f ∈ J.radical := by
-  letI : UniformSpace R := ⊥
-  letI : WithIdeal S := ⟨J⟩
-  haveI : CompleteSpace S :=
+  let : UniformSpace R := ⊥
+  let : WithIdeal S := ⟨J⟩
+  have : CompleteSpace S :=
     ((IsAdic.isAdicComplete_iff (show IsAdic J from rfl)).mp ‹IsAdicComplete J S›).1
-  haveI : T2Space S :=
+  have : T2Space S :=
     ((IsAdic.isAdicComplete_iff (show IsAdic J from rfl)).mp ‹IsAdicComplete J S›).2
   show MvPowerSeries.eval₂ (algebraMap R S) x f ∈ J.radical
   have hφ : Continuous (algebraMap R S) := continuous_of_discreteTopology
@@ -109,11 +109,11 @@ theorem adicEval_subst [Finite σ] {τ : Type*} (J : Ideal S) [IsAdicComplete J 
     (hx : ∀ s, x s ∈ J.radical) {a : τ → MvPowerSeries σ R} (ha : HasSubst a)
     (f : MvPowerSeries τ R) :
     adicEval J x (subst a f) = adicEval J (fun t => adicEval J x (a t)) f := by
-  letI : UniformSpace R := ⊥
-  letI : WithIdeal S := ⟨J⟩
-  haveI : CompleteSpace S :=
+  let : UniformSpace R := ⊥
+  let : WithIdeal S := ⟨J⟩
+  have : CompleteSpace S :=
     ((IsAdic.isAdicComplete_iff (show IsAdic J from rfl)).mp ‹IsAdicComplete J S›).1
-  haveI : T2Space S :=
+  have : T2Space S :=
     ((IsAdic.isAdicComplete_iff (show IsAdic J from rfl)).mp ‹IsAdicComplete J S›).2
   exact MvPowerSeries.eval₂_subst ha (hasEval_of_mem_radical J hx) f
 
@@ -121,16 +121,16 @@ theorem map_adicEval [Finite σ] (J : Ideal S) [IsAdicComplete J S] (J' : Ideal 
     [IsAdicComplete J' S'] (φ : S →ₐ[R] S') (hJ : J.FG) (hφ : ∀ s ∈ J, φ s ∈ J'.radical)
     {x : σ → S} (hx : ∀ s, x s ∈ J.radical) (f : MvPowerSeries σ R) :
     φ (adicEval J x f) = adicEval J' (fun s => φ (x s)) f := by
-  letI : UniformSpace R := ⊥
-  letI : WithIdeal S := ⟨J⟩
-  letI : WithIdeal S' := ⟨J'⟩
-  haveI : CompleteSpace S :=
+  let : UniformSpace R := ⊥
+  let : WithIdeal S := ⟨J⟩
+  let : WithIdeal S' := ⟨J'⟩
+  have : CompleteSpace S :=
     ((IsAdic.isAdicComplete_iff (show IsAdic J from rfl)).mp ‹IsAdicComplete J S›).1
-  haveI : T2Space S :=
+  have : T2Space S :=
     ((IsAdic.isAdicComplete_iff (show IsAdic J from rfl)).mp ‹IsAdicComplete J S›).2
-  haveI : CompleteSpace S' :=
+  have : CompleteSpace S' :=
     ((IsAdic.isAdicComplete_iff (show IsAdic J' from rfl)).mp ‹IsAdicComplete J' S'›).1
-  haveI : T2Space S' :=
+  have : T2Space S' :=
     ((IsAdic.isAdicComplete_iff (show IsAdic J' from rfl)).mp ‹IsAdicComplete J' S'›).2
   have hle : J.map (φ : S →+* S') ≤ J'.radical := by
     rw [Ideal.map_le_iff_le_comap]

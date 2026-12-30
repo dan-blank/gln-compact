@@ -1,10 +1,6 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.HilbertFunctor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CommutativeAlgebra.MacaulayPower
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.MacaulayGrowth.MacaulayBound
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.MacaulayGrowth.MonomialIdealMaximalGrowth
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.MacaulayGrowth.EventualMaximalGrowth
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_MvPolynomial_exists_forall_finrank_piece_succ_le_eval_and_exists_eq_eval
 
@@ -22,7 +18,7 @@ variable {n : ℕ}
 theorem finite_homogeneousSubmodule (A : Type) [CommRing A] (d : ℕ) :
     Module.Finite A ↥(homogeneousSubmodule (Fin (n + 1)) A d) := by
   rw [MvPolynomial.homogeneousSubmodule_eq_finsupp_supported]
-  haveI : Finite {x : Fin (n + 1) →₀ ℕ | x.degree = d} :=
+  have : Finite {x : Fin (n + 1) →₀ ℕ | x.degree = d} :=
     ((Finsupp.finite_of_degree_le d).subset fun x (hx : x.degree = d) => le_of_eq hx).to_subtype
   exact Module.Finite.of_basis (MvPolynomial.basisRestrictSupport A {x : Fin (n + 1) →₀ ℕ | x.degree = d})
 
@@ -39,7 +35,7 @@ theorem natCard_degree_eq (d : ℕ) : Nat.card {s : Fin (n + 1) →₀ ℕ // s.
         rw [Multiset.toFinsupp_toMultiset] at h1
         rw [Finsupp.degree_apply]
         have h2 : (t : Multiset (Fin (n + 1))).card = d := t.2
-        simpa [Finsupp.sum, h2] using h1.symm⟩
+        simp [Finsupp.sum, h2]⟩
       left_inv := fun s => by
         apply Subtype.ext
         simp
@@ -57,7 +53,7 @@ theorem finrank_homogeneousSubmodule (A : Type) [CommRing A] [Nontrivial A] (d :
 
 theorem finrank_piece_le (K : Type) [Field K] (J : Ideal (MvPolynomial (Fin (n + 1)) K)) (d : ℕ) :
     Module.finrank K (piece J d) ≤ (n + d).choose n := by
-  haveI := finite_homogeneousSubmodule (n := n) K d
+  have := finite_homogeneousSubmodule (n := n) K d
   rw [← finrank_homogeneousSubmodule (n := n) K d]
   exact Submodule.finrank_quotient_le _
 

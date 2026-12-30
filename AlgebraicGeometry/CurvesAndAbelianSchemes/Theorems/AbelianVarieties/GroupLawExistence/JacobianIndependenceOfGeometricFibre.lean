@@ -1,8 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.FramedPolarisedAbelianScheme
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackLocalSection
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GroupLawDescent.JacobianGroupLawFinitelyGeneratedModel
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_GoodReductionJacobian_nonempty_relativeGroupLaw_geometricFibre_of_nonempty_of_ker_eq
 attribute [-instance] AlgebraicGeometry.SubalgebraStages.compactSpace_pullback AlgebraicGeometry.SubalgebraStages.quasiSeparatedSpace_pullback AlgebraicGeometry.SubalgebraStages.compactSpace_obj AlgebraicGeometry.SubalgebraStages.quasiSeparatedSpace_obj AlgebraicGeometry.SubalgebraStages.quasiCompact_snd AlgebraicGeometry.SubalgebraStages.isAffineHom_leg AlgebraicGeometry.SubalgebraStages.isAffineHom_trans AlgebraicGeometry.SubalgebraStages.isAffineHom_diagram_map AlgebraicGeometry.SubalgebraStages.quasiSeparated_snd AlgebraicGeometry.SubalgebraStages.isCofiltered_op
@@ -82,12 +80,12 @@ theorem exists_isAlgClosed_ringHom_comp_eq {S : Type u} [CommRing S] (p : Ideal 
     obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective a
     rw [RingHom.mem_ker, Ideal.Quotient.lift_mk, ← RingHom.mem_ker, hx'] at ha
     rw [Submodule.mem_bot, Ideal.Quotient.eq_zero_iff_mem]; exact ha
-  letI : Algebra D k := xD.toAlgebra
-  letI : Algebra D k' := xD'.toAlgebra
-  haveI : Nontrivial (TensorProduct D k k') :=
+  let : Algebra D k := xD.toAlgebra
+  let : Algebra D k' := xD'.toAlgebra
+  have : Nontrivial (TensorProduct D k k') :=
     Algebra.TensorProduct.nontrivial_of_algebraMap_injective_of_isDomain D k k' hxD hxD'
   obtain ⟨𝔫, h𝔫⟩ := Ideal.exists_maximal (TensorProduct D k k')
-  letI : Field (TensorProduct D k k' ⧸ 𝔫) := Ideal.Quotient.field 𝔫
+  let : Field (TensorProduct D k k' ⧸ 𝔫) := Ideal.Quotient.field 𝔫
   let Ω := AlgebraicClosure (TensorProduct D k k' ⧸ 𝔫)
   let q : TensorProduct D k k' →+* Ω := (algebraMap _ Ω).comp (Ideal.Quotient.mk 𝔫)
   refine ⟨Ω, inferInstance, inferInstance, q.comp Algebra.TensorProduct.includeLeftRingHom,
@@ -111,9 +109,9 @@ open GoodReductionJacobian
 theorem exists_algHom_of_finiteType {k A : Type u} [Field k] [IsAlgClosed k] [CommRing A] [Algebra k A]
     [Algebra.FiniteType k A] [Nontrivial A] : Nonempty (A →ₐ[k] k) := by
   obtain ⟨n, hn⟩ := Ideal.exists_maximal A
-  letI : Field (A ⧸ n) := Ideal.Quotient.field n
-  haveI : Module.Finite k (A ⧸ n) := finite_of_finite_type_of_isJacobsonRing k (A ⧸ n)
-  haveI : Algebra.IsIntegral k (A ⧸ n) := Algebra.IsIntegral.of_finite k (A ⧸ n)
+  let : Field (A ⧸ n) := Ideal.Quotient.field n
+  have : Module.Finite k (A ⧸ n) := finite_of_finite_type_of_isJacobsonRing k (A ⧸ n)
+  have : Algebra.IsIntegral k (A ⧸ n) := Algebra.IsIntegral.of_finite k (A ⧸ n)
   have hb := IsAlgClosed.algebraMap_bijective_of_isIntegral (k := k) (K := A ⧸ n)
   let e : k ≃ₐ[k] (A ⧸ n) := AlgEquiv.ofBijective (Algebra.ofId k (A ⧸ n)) hb
   exact ⟨(e.symm : (A ⧸ n) →ₐ[k] k).comp (Ideal.Quotient.mkₐ k n)⟩
@@ -122,7 +120,7 @@ theorem locallyOfFinitePresentation_of_field {K : Type u} [Field K] {X : Scheme.
     (g : X ⟶ Spec (CommRingCat.of K)) [LocallyOfFiniteType g] : LocallyOfFinitePresentation g := by
   rw [HasRingHomProperty.iff_appLE (P := @LocallyOfFinitePresentation)]
   intro U V e
-  haveI : IsNoetherianRing Γ(Spec (CommRingCat.of K), U.1) := IsLocallyNoetherian.component_noetherian U
+  have : IsNoetherianRing Γ(Spec (CommRingCat.of K), U.1) := IsLocallyNoetherian.component_noetherian U
   exact RingHom.FinitePresentation.of_finiteType.mp (HasRingHomProperty.appLE @LocallyOfFiniteType g inferInstance U V e)
 
 theorem main
@@ -137,7 +135,7 @@ theorem main
   classical
 
   obtain ⟨N, ιP, hci, hcomp⟩ := hproj
-  haveI : IsProper f := by rw [← hcomp]; infer_instance
+  have : IsProper f := by rw [← hcomp]; infer_instance
 
   obtain ⟨Ω, _, _, ι, ι', hιι⟩ := exists_isAlgClosed_ringHom_comp_eq s.asIdeal k x hx k' x' hx'
   obtain ⟨G⟩ := h
@@ -156,16 +154,16 @@ theorem main
   have he : e.hom ≫ pullback.snd (pullback.snd f gx) hι = pullback.snd (pullback.snd f gx') hι' := by
     simp only [e, Iso.trans_hom, Iso.symm_hom, Category.assoc, pullbackLeftPullbackSndIso_inv_snd_snd]
     rw [pullback.congrHom_hom, pullback.lift_snd, Category.comp_id, pullbackLeftPullbackSndIso_hom_snd]
-  letI : Algebra k' Ω := ι'.toAlgebra
+  let : Algebra k' Ω := ι'.toAlgebra
   let GΩ' : RelativeGroupLaw Ω (pullback.snd (pullback.snd f gx') (Spec.map (CommRingCat.ofHom (algebraMap k' Ω)))) :=
     ofIso e he GΩ
 
-  haveI : LocallyOfFinitePresentation (pullback.snd f gx') := locallyOfFinitePresentation_of_field _
+  have : LocallyOfFinitePresentation (pullback.snd f gx') := locallyOfFinitePresentation_of_field _
   obtain ⟨T, hTfg, -, Lₜ, -, -, -, -, -, -⟩ :=
     RelativeGroupLaw.exists_fg_subalgebra_relativeGroupLaw_pullback_snd_of_locallyOfFinitePresentation
       (pullback.snd f gx') GΩ' ∅
 
-  haveI : Algebra.FiniteType k' T := (Subalgebra.fg_iff_finiteType T).mp hTfg
+  have : Algebra.FiniteType k' T := (Subalgebra.fg_iff_finiteType T).mp hTfg
   obtain ⟨χ⟩ := exists_algHom_of_finiteType (k := k') (A := T)
 
   let Lχ := Lₜ.baseChange (Spec.map (CommRingCat.ofHom χ.toRingHom))

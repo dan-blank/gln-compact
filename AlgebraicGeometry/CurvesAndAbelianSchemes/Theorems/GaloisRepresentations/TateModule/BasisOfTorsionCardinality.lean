@@ -22,8 +22,8 @@ private theorem finite_torsionBy' [Fact p.Prime]
 private theorem surjective_mulP_of_card_torsionBy [Fact p.Prime]
     (hcard : ∀ n : ℕ, Nat.card (torsionBy ℤ M ((p ^ n : ℕ) : ℤ)) = (p ^ n) ^ r) (n : ℕ) :
     Function.Surjective (mulP p M n) := by
-  haveI := finite_torsionBy' hcard (n + 1)
-  haveI := finite_torsionBy' hcard n
+  have := finite_torsionBy' hcard (n + 1)
+  have := finite_torsionBy' hcard n
   have hker : Nat.card (mulP p M n).ker = p ^ r := by
     rw [Nat.card_congr (kerMulPEquiv p M n), hcard 1, pow_one]
   have h := AddSubgroup.card_eq_card_quotient_mul_card_addSubgroup (mulP p M n).ker
@@ -67,12 +67,12 @@ private theorem exists_indep_tuple_torsionBy_one [Fact p.Prime]
     (hcard : ∀ n : ℕ, Nat.card (torsionBy ℤ M ((p ^ n : ℕ) : ℤ)) = (p ^ n) ^ r) :
     ∃ e : Fin r → M, (∀ i, e i ∈ torsionBy ℤ M ((p ^ 1 : ℕ) : ℤ)) ∧
       ∀ a : Fin r → ℤ, ∑ i, a i • e i = 0 → ∀ i, (p : ℤ) ∣ a i := by
-  haveI := finite_torsionBy' hcard 1
+  have := finite_torsionBy' hcard 1
   have hmod : ∀ m : torsionBy ℤ M ((p ^ 1 : ℕ) : ℤ), p • m = 0 := fun m =>
     Subtype.ext (by
       rw [coe_smul_of_tower, ← Nat.cast_smul_eq_nsmul ℤ, Submodule.coe_zero]
       exact smul_eq_zero_of_mem_torsionBy_one m.2)
-  letI : Module (ZMod p) (torsionBy ℤ M ((p ^ 1 : ℕ) : ℤ)) := AddCommGroup.zmodModule hmod
+  let : Module (ZMod p) (torsionBy ℤ M ((p ^ 1 : ℕ) : ℤ)) := AddCommGroup.zmodModule hmod
   have h1 : Nat.card (torsionBy ℤ M ((p ^ 1 : ℕ) : ℤ)) = p ^ r := by rw [hcard 1, pow_one]
   obtain ⟨v, hv⟩ := exists_tuple_of_card_eq_pow (p := p) h1
   refine ⟨fun i => (v i : M), fun i => (v i).2, fun a ha => hv a (Subtype.ext ?_)⟩
@@ -132,7 +132,7 @@ private noncomputable def levelMap (x : Fin r → TateModule p M) (n : ℕ)
 private theorem levelMap_injective {x : Fin r → TateModule p M}
     (h1 : ∀ a : Fin r → ℤ, (∑ i, a i • ((x i : TateModule p M) : ℕ → M) 1) = 0 → ∀ i, (p : ℤ) ∣ a i)
     (n : ℕ) : Function.Injective (levelMap x n) := by
-  haveI : NeZero (p ^ n) := ⟨pow_ne_zero _ (Fact.out : p.Prime).ne_zero⟩
+  have : NeZero (p ^ n) := ⟨pow_ne_zero _ (Fact.out : p.Prime).ne_zero⟩
   intro c d h
   have h' : (∑ i, (((c i).val : ℤ) - (d i).val) • ((x i : TateModule p M) : ℕ → M) n) = 0 := by
     have hv := sub_eq_zero.mpr (congrArg Subtype.val h)
@@ -148,7 +148,7 @@ private theorem levelMap_bijective
     {x : Fin r → TateModule p M}
     (h1 : ∀ a : Fin r → ℤ, (∑ i, a i • ((x i : TateModule p M) : ℕ → M) 1) = 0 → ∀ i, (p : ℤ) ∣ a i)
     (n : ℕ) : Function.Bijective (levelMap x n) := by
-  haveI : Finite (torsionBy ℤ M ((p ^ n : ℕ) : ℤ)) :=
+  have : Finite (torsionBy ℤ M ((p ^ n : ℕ) : ℤ)) :=
     Nat.finite_of_card_ne_zero (by rw [hcard']; exact pow_ne_zero _ (pow_ne_zero _ (Fact.out : p.Prime).ne_zero))
   refine (levelMap_injective h1 n).bijective_of_nat_card_le ?_
   rw [hcard', Nat.card_pi, Finset.prod_const, Nat.card_zmod, Finset.card_univ, Fintype.card_fin]

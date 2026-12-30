@@ -1,27 +1,5 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.DivisorClassGroup
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.Repartitions
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.IsCurveOver
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.AdelicIndex
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RiemannRochSpace.NegativeDegreeVanishing
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.CurveModel
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothCurves.FunctionFieldIsCurve
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.MappingProperty
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.SubfunctorRepresentability
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.AlgebraicallyTrivial
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Schemes.SmoothProperCurve
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.ChartSections
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Schemes.SmoothProperCurveFiniteMap
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoAffineOpenCover
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RelativePicard.RepresentabilityReducedBase
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothProperCurve.FiniteMapUnitDegree
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothCurves.TwoAffineOpenCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothProperCurve.RiemannRochGenusConstant
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothProperCurve.CurveModelRiemannRoch
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GeometricProperties.IntegralOverAlgebraicallyClosed
 section
 namespace FermatProofs.RiemannRochEllOnePointChoice
 
@@ -42,7 +20,7 @@ namespace RiemannRochPointSelection
 variable {K : Type u} {F : Type v} [Field K] [Field F] [Algebra K F]
 
 private theorem one_le_deg [IsCurveOver K F] (P : Place K F) : 1 ≤ P.deg := by
-  haveI : Module.Finite K P.ResidueField := IsCurveOver.finite_residueField P
+  have : Module.Finite K P.ResidueField := IsCurveOver.finite_residueField P
   exact Module.finrank_pos
 
 private theorem degree_eq_sum_support (D : Divisor K F) :
@@ -106,7 +84,7 @@ private theorem finite_lSpace [IsCurveOver K F]
     have : (1 : ℤ) ≤ (ell D' : ℤ) := by linarith
     have h' : 1 ≤ ell D' := by exact_mod_cast this
     exact h'
-  haveI : Module.Finite K (LSpace D') := Module.finite_of_finrank_pos hpos
+  have : Module.Finite K (LSpace D') := Module.finite_of_finrank_pos hpos
   have hle : D ≤ D' := by
     rw [Finsupp.le_def]; intro v
     rw [hD', Finsupp.add_apply, Finsupp.smul_apply, smul_eq_mul]
@@ -159,7 +137,7 @@ private theorem exists_mem_ell_sub_single_lt [IsCurveOver K F]
   have hle : LSpace (G - Finsupp.single Q 1) ≤ LSpace G := lSpace_mono (sub_single_le G Q)
   have hlt' : LSpace (G - Finsupp.single Q 1) < LSpace G :=
     lt_of_le_of_ne hle fun h => hfnot (h ▸ hfG)
-  haveI : Module.Finite K (LSpace G) := finite_lSpace hRR Q G
+  have : Module.Finite K (LSpace G) := finite_lSpace hRR Q G
   exact Submodule.finrank_lt_finrank_of_lt hlt'
 
 private theorem exists_subset_card_eq_ell_add_le [IsCurveOver K F]
@@ -404,7 +382,7 @@ theorem exists_ord_pos_of_ord_neg [IsAlgClosed K] [IsCurveOver K L] {g : L} (hg 
   classical
   obtain ⟨D, hD, hdeg⟩ := HasPrincipalDivisors.exists_divisor (K := K) g hg
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   have hdeg1 : ∀ w : Place K L, w.deg = 1 := IsCurveOver.forall_deg_eq_one_of_isAlgClosed
   have hw0 : w₀ ∈ D.support := by
     rw [Finsupp.mem_support_iff, hD]
@@ -433,11 +411,11 @@ theorem infinite_place [IsAlgClosed K] [IsCurveOver K L] (w₀ : Place K L) : In
   have hneg : ∀ c : K, w₀.ord (t - algebraMap K L c) < 0 := by
     intro c
     by_contra h
-    push_neg at h
+    push Not at h
     have hmem : t - algebraMap K L c ∈ w₀.toValuationSubring := mem_of_ord_nonneg w₀ (hne c) h
     exact ht_not_mem (by simpa using add_mem hmem (w₀.algebraMap_mem' c))
   choose wc hwc using fun c => exists_ord_pos_of_ord_neg (hne c) (hneg c)
-  haveI : Infinite K := inferInstance
+  have : Infinite K := inferInstance
   refine Infinite.of_injective wc fun c c' h => ?_
   by_contra hcc
   have h1 : 0 < (wc c).ord (t - algebraMap K L c) := hwc c
@@ -460,7 +438,7 @@ theorem infinite_place [IsAlgClosed K] [IsCurveOver K L] (w₀ : Place K L) : In
 theorem eq_zero_of_vanishesAt_off_finite [IsAlgClosed K] [IsCurveOver K L] [Nonempty (Place K L)]
     {g : L} (S : Set (Place K L)) (hS : S.Finite) (h : ∀ w, w ∉ S → VanishesAt w g) : g = 0 := by
   by_contra hg
-  haveI := infinite_place (K := K) (Classical.arbitrary (Place K L))
+  have := infinite_place (K := K) (Classical.arbitrary (Place K L))
   have hT := finite_setOf_ord_ne_zero (K := K) hg
   have hsub : (Set.univ : Set (Place K L)) ⊆ S ∪ {w | w.ord g ≠ 0} := fun w _ => by
     by_cases hw : w ∈ S
@@ -487,7 +465,7 @@ open CategoryTheory AlgebraicGeometry AlgebraicCurve
 variable {K : Type u} [Field K] {L : Type v} [Field L] [Algebra K L]
 
 theorem nonempty_place [IsAlgClosed K] (M : CurveModel K L) : Nonempty (Place K L) := by
-  haveI : JacobsonSpace M.C := LocallyOfFiniteType.jacobsonSpace M.toBase
+  have : JacobsonSpace M.C := LocallyOfFiniteType.jacobsonSpace M.toBase
   have hne : (closedPoints M.C).Nonempty := by
     by_contra h
     rw [Set.not_nonempty_iff_eq_empty] at h
@@ -504,7 +482,7 @@ end InfinitePlace604
 open AlgebraicGeometry AlgebraicCurve in
 theorem solution {K : Type u} [Field K] [IsAlgClosed K] {F : Type v} [Field F] [Algebra K F]
     (M : CurveModel K F) : Infinite (Place K F) := by
-  haveI : IsCurveOver K F :=
+  have : IsCurveOver K F :=
     isCurveOver_of_isIntegral_of_smoothOfRelativeDimension_one M.toBase M.functionFieldEquiv M.functionFieldEquiv_algebraMap
   obtain ⟨w₀⟩ := InfinitePlace604.nonempty_place M
   exact InfinitePlace604.infinite_place w₀
@@ -598,7 +576,7 @@ theorem sectionFibrePoint_injective {K : Type u} [Field K]
 theorem exists_model_self :
     ∃ (L : Type u) (_ : Field L) (_ : Algebra k L) (M : CurveModel k L) (Φ : M.C ≅ C),
       Φ.hom ≫ c = M.toBase := by
-  haveI := geometricallyIntegral k c
+  have := geometricallyIntegral k c
   obtain ⟨L, _, _, M, e, he, -, -, -⟩ :=
     SmoothProperCurve.exists_curveModel_riemannRoch_of_isAlgClosed k c k (𝟙 _)
   refine ⟨L, inferInstance, inferInstance, M, e ≪≫ asIso (pullback.fst c (𝟙 _)), ?_⟩
@@ -616,7 +594,7 @@ p2m_export "AbsoluteJacobian" "finset_subset_affineOpen"
 
 theorem infinite_points : Infinite (SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) c) := by
   obtain ⟨L, _, _, M, Φ, hΦ⟩ := exists_model_self k c
-  haveI : Infinite (Place k L) := CurveModel.infinite_place M
+  have : Infinite (Place k L) := CurveModel.infinite_place M
   let ι : Place k L → SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) c := fun v =>
     ⟨(M.pointEquivPlace.symm v).1 ≫ Φ.hom, by rw [Category.assoc, hΦ]; exact (M.pointEquivPlace.symm v).2⟩
   refine Infinite.of_injective ι fun v w hvw => ?_
@@ -634,7 +612,7 @@ theorem nonempty_twoAffineOpenCover : Nonempty C.TwoAffineOpenCover := by
 
 theorem exists_finiteMapData (ε : SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) c) (m₀ : ℕ) :
     ∃ 𝔉 : SmoothProperCurve.FiniteMapData c ε, m₀ ≤ 𝔉.m := by
-  haveI := geometricallyIntegral k c
+  have := geometricallyIntegral k c
   obtain ⟨𝒱⟩ := nonempty_twoAffineOpenCover k c
   obtain ⟨𝔉, h, -⟩ :=
     SmoothProperCurve.exists_finiteMapData_le_isUnit_of_twoAffineOpenCover k c ε 𝒱 m₀
@@ -645,7 +623,7 @@ theorem exists_genus :
       (L : Type u) [Field L] [Algebra K L] (M : CurveModel K L) (e : M.C ≅ pullback c s)
       (_ : e.hom ≫ pullback.snd c s = M.toBase) (Kc : Divisor K L) (g' : ℕ),
       (∀ D : Divisor K L, (ell D : ℤ) - ell (Kc - D) = Divisor.degree D + 1 - g') → g' = g := by
-  haveI := geometricallyIntegral k c
+  have := geometricallyIntegral k c
   obtain ⟨𝒱⟩ := nonempty_twoAffineOpenCover k c
   exact SmoothProperCurve.exists_genus_forall_geometricFibre_riemannRoch_imp_eq_of_twoAffineOpenCover k c 𝒱
 
@@ -675,7 +653,7 @@ theorem exists_hasChartSections :
       HasChartSections c γ := by
   classical
   obtain ⟨g, hg⟩ := exists_genus k c
-  haveI := infinite_points k c
+  have := infinite_points k c
 
   set r : ℕ := 2 * g + 1 with hr
   let pool : Fin (r + 1) ↪ SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) c :=
@@ -691,7 +669,7 @@ theorem exists_hasChartSections :
     SmoothProperCurve.exists_curveModel_riemannRoch_of_isAlgClosed k c K s
   have hgg : g' = g := hg K s L M e he Kc g' hRR'
   subst hgg
-  haveI : IsCurveOver K L :=
+  have : IsCurveOver K L :=
     isCurveOver_of_isIntegral_of_smoothOfRelativeDimension_one M.toBase M.functionFieldEquiv M.functionFieldEquiv_algebraMap
   refine ⟨L, inferInstance, inferInstance, M, e, he, ⟨Kc, hRR'⟩, ?_⟩
   intro D hD hdeg
@@ -717,7 +695,7 @@ theorem main (ε : SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) c) :
     ∃ D : RelativePic0Candidate k c,
       Nonempty (RepresentsRelSubPic c ε (algEquivZeroCut c ε) D) ∧
         Smooth D.toBase ∧ IsProper D.toBase ∧ GeometricallyConnected D.toBase := by
-  haveI := geometricallyIntegral k c
+  have := geometricallyIntegral k c
   obtain ⟨n, g, r, hgr, γ, hγ⟩ := exists_hasChartSections k c
   exact exists_representsRelSubPic_algEquivZeroCut_of_finiteMapData_of_isReduced k c ε
     (exists_finiteMapData k c ε) n g r hgr γ hγ

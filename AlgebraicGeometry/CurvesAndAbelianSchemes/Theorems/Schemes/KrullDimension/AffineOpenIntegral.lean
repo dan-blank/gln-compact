@@ -1,6 +1,4 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.DimensionTheory.KrullHeightDimensionFormula
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_topologicalKrullDim_eq_ringKrullDim_of_isAffineOpen_of_isIntegral
 
@@ -20,7 +18,7 @@ theorem height_eq_ringKrullDim_of_isMaximal (k : Type u) [Field k] {A : Type v} 
     (m.height : WithBot ℕ∞) = ringKrullDim A := by
   have h := Ideal.height_add_ringKrullDim_quotient_eq_ringKrullDim_of_finiteType k m
   have h0 : ringKrullDim (A ⧸ m) = 0 := by
-    letI : Field (A ⧸ m) := Ideal.Quotient.field m
+    let : Field (A ⧸ m) := Ideal.Quotient.field m
     exact ringKrullDim_eq_zero_of_field (A ⧸ m)
   rwa [h0, add_zero] at h
 
@@ -28,21 +26,21 @@ theorem ringKrullDim_le_ringKrullDim_localization (k : Type u) [Field k] {A : Ty
     [IsDomain A] [Algebra k A] [Algebra.FiniteType k A] {g : A} (hg : g ≠ 0)
     (L : Type v) [CommRing L] [Algebra A L] [IsLocalization.Away g L] :
     ringKrullDim A ≤ ringKrullDim L := by
-  haveI : IsJacobsonRing A := isJacobsonRing_of_finiteType (A := k) (B := A)
+  have : IsJacobsonRing A := isJacobsonRing_of_finiteType (A := k) (B := A)
   have hjac : (⊥ : Ideal A).jacobson = ⊥ := by
-    rw [← Ideal.radical_eq_jacobson, Ideal.radical_bot_of_noZeroDivisors]
+    rw [← Ideal.radical_eq_jacobson, Ideal.radical_bot_of_isReduced]
   have hg' : g ∉ (⊥ : Ideal A).jacobson := by rw [hjac]; simpa using hg
   rw [Ideal.jacobson, Ideal.mem_sInf] at hg'
-  simp only [Set.mem_setOf_eq, not_forall, exists_prop] at hg'
+  simp only [Set.mem_ofPred_eq, not_forall, exists_prop] at hg'
   obtain ⟨M, ⟨-, hM⟩, hgM⟩ := hg'
-  haveI : M.IsMaximal := hM
+  have : M.IsMaximal := hM
   have hdisj : Disjoint ((Submonoid.powers g : Submonoid A) : Set A) (M : Set A) := by
     rw [Set.disjoint_left]
     rintro _ ⟨n, rfl⟩ hn
     exact hgM (hM.isPrime.mem_of_pow_mem n hn)
   have hMap : (M.map (algebraMap A L)).height = M.height :=
     IsLocalization.height_map_of_disjoint (Submonoid.powers g) M hdisj
-  haveI : (M.map (algebraMap A L)).IsPrime :=
+  have : (M.map (algebraMap A L)).IsPrime :=
     IsLocalization.isPrime_of_isPrime_disjoint (Submonoid.powers g) L M hM.isPrime hdisj
   calc ringKrullDim A = M.height := (height_eq_ringKrullDim_of_isMaximal k M).symm
     _ = (M.map (algebraMap A L)).height := by rw [hMap]
@@ -61,8 +59,8 @@ theorem topologicalKrullDim_le_of_forall_exists_isOpenEmbedding {X : Type u} [To
     Order.krullDim_eq_iSup_coheight]
   refine iSup_le fun x => ?_
   obtain ⟨U, _, g, hg, ⟨y, rfl⟩, hU⟩ := h x
-  haveI : QuasiSober U := hg.quasiSober
-  haveI : T0Space U := hg.isEmbedding.t0Space
+  have : QuasiSober U := hg.quasiSober
+  have : T0Space U := hg.isEmbedding.t0Space
   rw [hg.coheight_eq (x := y)]
   calc (↑(Order.coheight y) : WithBot ℕ∞) ≤ Order.krullDim U := Order.coheight_le_krullDim _
     _ = topologicalKrullDim U :=
@@ -108,10 +106,10 @@ theorem ringKrullDim_sections_le {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.o
     rintro rfl
     rw [Scheme.basicOpen_zero] at hzg
     exact hzg
-  haveI : Nonempty U' := ⟨⟨z, hzU'⟩⟩
-  letI := chartAlgebra f U'
-  haveI := chart_finiteType f hU'
-  haveI := hU'.isLocalization_basicOpen g
+  have : Nonempty U' := ⟨⟨z, hzU'⟩⟩
+  let := chartAlgebra f U'
+  have := chart_finiteType f hU'
+  have := hU'.isLocalization_basicOpen g
   have h1 : ringKrullDim Γ(X, U') ≤ ringKrullDim Γ(X, X.basicOpen g) :=
     ringKrullDim_le_ringKrullDim_localization k hg _
   have h2 : ringKrullDim Γ(X, X.basicOpen g) = topologicalKrullDim ↥(X.basicOpen g) :=

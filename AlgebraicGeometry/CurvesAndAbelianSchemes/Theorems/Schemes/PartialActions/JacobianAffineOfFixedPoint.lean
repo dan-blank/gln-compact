@@ -1,9 +1,4 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Morphisms.GlobalSectionsFlatBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.EndomorphismExtension
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.PartialAction
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.PartialActions.JacobianFixedPointOfAction
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.PartialActions.JacobianFaithfulnessOnJets
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.AlgebraicGroupStructure.JacobianAffineOfFaithfulRepresentation
@@ -27,7 +22,7 @@ theorem solution
     exact ⟨r, Ideal.Quotient.eq.mp hρ.symm⟩
   induction k with
   | zero =>
-    haveI : Subsingleton (S ⧸ 𝔪 ^ 0) := Ideal.Quotient.subsingleton_iff.mpr (by rw [pow_zero, Ideal.one_eq_top])
+    have : Subsingleton (S ⧸ 𝔪 ^ 0) := Ideal.Quotient.subsingleton_iff.mpr (by rw [pow_zero, Ideal.one_eq_top])
     exact Module.Finite.of_surjective (Algebra.linearMap R (S ⧸ 𝔪 ^ 0)) fun q => ⟨0, Subsingleton.elim _ _⟩
   | succ k ih =>
     have hle : 𝔪 ^ (k + 1) ≤ 𝔪 ^ k := Ideal.pow_le_pow_right (Nat.le_succ k)
@@ -113,8 +108,8 @@ variable {k : Type u} [Field k]
 theorem fst_injective_of_section {X S : Scheme.{u}} (x : X ⟶ Spec (CommRingCat.of k))
     (s : S ⟶ Spec (CommRingCat.of k)) (σ : Spec (CommRingCat.of k) ⟶ S) (hσ : σ ≫ s = 𝟙 _)
     [Subsingleton ↥S] : Function.Injective (pullback.fst x s) := by
-  haveI : Surjective σ := ⟨Function.surjective_to_subsingleton _⟩
-  haveI : IsIso (σ ≫ s) := by rw [hσ]; infer_instance
+  have : Surjective σ := ⟨Function.surjective_to_subsingleton _⟩
+  have : IsIso (σ ≫ s) := by rw [hσ]; infer_instance
   let π : pullback (pullback.snd x s) σ ⟶ pullback x s := pullback.fst (pullback.snd x s) σ
   have key : π ≫ pullback.fst x s =
       (pullbackLeftPullbackSndIso x s σ).hom ≫ pullback.fst x (σ ≫ s) :=
@@ -133,7 +128,7 @@ theorem subsingleton_primeSpectrum_quotient (O : Type u) [CommRing O] [IsLocalRi
   have hcomap : ∀ Q : PrimeSpectrum (O ⧸ IsLocalRing.maximalIdeal O ^ n),
       Q.asIdeal.comap (Ideal.Quotient.mk _) = IsLocalRing.maximalIdeal O := by
     intro Q
-    haveI : (Q.asIdeal.comap (Ideal.Quotient.mk (IsLocalRing.maximalIdeal O ^ n))).IsPrime :=
+    have : (Q.asIdeal.comap (Ideal.Quotient.mk (IsLocalRing.maximalIdeal O ^ n))).IsPrime :=
       Ideal.IsPrime.comap _
     have hle : IsLocalRing.maximalIdeal O ≤ Q.asIdeal.comap (Ideal.Quotient.mk _) := by
       intro a ha
@@ -189,7 +184,7 @@ theorem main {P : Scheme.{u}} (p : P ⟶ Spec (CommRingCat.of k))
 
   let O : CommRingCat.{u} := P.presheaf.stalk y₀
   let A : Type u := O ⧸ IsLocalRing.maximalIdeal O ^ n
-  letI algA : Algebra k A := φ₀.hom.toAlgebra
+  let algA : Algebra k A := φ₀.hom.toAlgebra
   have hσg : Spec.map qσ ≫ Spec.map φ₀ = 𝟙 _ := by
     rw [← hg, ← Category.assoc, hσ, hP₀]
   have hφq : φ₀ ≫ qσ = 𝟙 _ := by
@@ -203,7 +198,7 @@ theorem main {P : Scheme.{u}} (p : P ⟶ Spec (CommRingCat.of k))
   have hkerq : RingHom.ker qσ.hom ^ n = ⊥ := by
     have hprime : (RingHom.ker qσ.hom).IsPrime := RingHom.ker_isPrime _
     have hcomap : ((RingHom.ker qσ.hom).comap (Ideal.Quotient.mk _)) = IsLocalRing.maximalIdeal O := by
-      haveI : ((RingHom.ker qσ.hom).comap
+      have : ((RingHom.ker qσ.hom).comap
           (Ideal.Quotient.mk (IsLocalRing.maximalIdeal O ^ n))).IsPrime := Ideal.IsPrime.comap _
       have hle : IsLocalRing.maximalIdeal O ≤ (RingHom.ker qσ.hom).comap (Ideal.Quotient.mk _) := by
         intro a ha
@@ -222,7 +217,7 @@ theorem main {P : Scheme.{u}} (p : P ⟶ Spec (CommRingCat.of k))
           Ideal.pow_right_mono hle n
       _ = ⊥ := by rw [← Ideal.map_pow, Ideal.map_quotient_self]
 
-  haveI : Subsingleton ↥(Spec (CommRingCat.of A)) := subsingleton_primeSpectrum_quotient O n
+  have : Subsingleton ↥(Spec (CommRingCat.of A)) := subsingleton_primeSpectrum_quotient O n
   have hfst : Function.Injective (pullback.fst y (Spec.map φ₀)) :=
     fst_injective_of_section y (Spec.map φ₀) (Spec.map qσ) hσg
   have hιsurj : ∀ z : ↥(pullback y (Spec.map φ₀)), ι (pullback.fst y (Spec.map φ₀) z) = z := by
@@ -276,14 +271,14 @@ theorem main {P : Scheme.{u}} (p : P ⟶ Spec (CommRingCat.of k))
     rw [PrimeSpectrum.comap_asIdeal, Ideal.mem_comap, RingHom.mem_ker]
     change ψ.hom r ∈ IsLocalRing.maximalIdeal k ↔ _
     rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff, isUnit_iff_ne_zero, not_not]
-  haveI h𝔭max : 𝔭.IsMaximal := by
+  have h𝔭max : 𝔭.IsMaximal := by
     rw [h𝔭ker]; exact RingHom.ker_isMaximal_of_surjective ψ.hom hψsurj
 
-  letI algRO : Algebra R O := (P.presheaf.germ U y₀ hyU).hom.toAlgebra
-  haveI : IsLocalization.AtPrime O 𝔭 := hU.isLocalization_stalk ⟨y₀, hyU⟩
+  let algRO : Algebra R O := (P.presheaf.germ U y₀ hyU).hom.toAlgebra
+  have : IsLocalization.AtPrime O 𝔭 := hU.isLocalization_stalk ⟨y₀, hyU⟩
 
   set ΓY : Type u := Γ(Y, ⊤) with hΓY
-  letI algY : Algebra k ΓY := ((Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ y.appTop).hom.toAlgebra
+  let algY : Algebra k ΓY := ((Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ y.appTop).hom.toAlgebra
   have H : IsPushout (CommRingCat.ofHom (algebraMap k A)) (CommRingCat.ofHom (algebraMap k ΓY))
       ((Scheme.ΓSpecIso (CommRingCat.of A)).inv ≫ (pullback.snd y (Spec.map φ₀)).appTop)
       (pullback.fst y (Spec.map φ₀)).appTop :=
@@ -598,8 +593,8 @@ variable {k : Type u} [Field k]
 theorem fst_injective_of_section {X S : Scheme.{u}} (x : X ⟶ Spec (CommRingCat.of k))
     (s : S ⟶ Spec (CommRingCat.of k)) (σ : Spec (CommRingCat.of k) ⟶ S) (hσ : σ ≫ s = 𝟙 _)
     [Subsingleton ↥S] : Function.Injective (pullback.fst x s) := by
-  haveI : Surjective σ := ⟨Function.surjective_to_subsingleton _⟩
-  haveI : IsIso (σ ≫ s) := by rw [hσ]; infer_instance
+  have : Surjective σ := ⟨Function.surjective_to_subsingleton _⟩
+  have : IsIso (σ ≫ s) := by rw [hσ]; infer_instance
   let π : pullback (pullback.snd x s) σ ⟶ pullback x s := pullback.fst (pullback.snd x s) σ
   have key : π ≫ pullback.fst x s =
       (pullbackLeftPullbackSndIso x s σ).hom ≫ pullback.fst x (σ ≫ s) :=
@@ -618,7 +613,7 @@ theorem subsingleton_primeSpectrum_quotient (O : Type u) [CommRing O] [IsLocalRi
   have hcomap : ∀ Q : PrimeSpectrum (O ⧸ IsLocalRing.maximalIdeal O ^ n),
       Q.asIdeal.comap (Ideal.Quotient.mk _) = IsLocalRing.maximalIdeal O := by
     intro Q
-    haveI : (Q.asIdeal.comap (Ideal.Quotient.mk (IsLocalRing.maximalIdeal O ^ n))).IsPrime :=
+    have : (Q.asIdeal.comap (Ideal.Quotient.mk (IsLocalRing.maximalIdeal O ^ n))).IsPrime :=
       Ideal.IsPrime.comap _
     have hle : IsLocalRing.maximalIdeal O ≤ Q.asIdeal.comap (Ideal.Quotient.mk _) := by
       intro a ha
@@ -649,7 +644,7 @@ theorem coords_bijective {Y : Scheme.{u}} (y : Y ⟶ Spec (CommRingCat.of k))
         (pullback.snd y (Spec.map (CommRingCat.ofHom (algebraMap k A)))).appTop.hom
           ((Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom (b i))) := by
   set ΓY : Type u := Γ(Y, ⊤) with hΓY
-  letI algY : Algebra k ΓY := ((Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ y.appTop).hom.toAlgebra
+  let algY : Algebra k ΓY := ((Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ y.appTop).hom.toAlgebra
   have H : IsPushout (CommRingCat.ofHom (algebraMap k A)) (CommRingCat.ofHom (algebraMap k ΓY))
       ((Scheme.ΓSpecIso (CommRingCat.of A)).inv ≫
         (pullback.snd y (Spec.map (CommRingCat.ofHom (algebraMap k A)))).appTop)
@@ -806,13 +801,13 @@ theorem main_zero {G : Scheme.{u}} (f : G ⟶ Spec (CommRingCat.of k))
           (a.act _ _ hd).1 = pullback.snd t (jn ≫ p) ≫ jn) := by
   refine ⟨0, fun _ _ => 1, fun _ _ _ => (mul_one _).symm, fun _ _ _ _ _ => (map_one _).symm, ?_⟩
   intro T t x jn hjn _
-  haveI : Subsingleton (P.presheaf.stalk (P₀.1.base (IsLocalRing.closedPoint k)) ⧸
+  have : Subsingleton (P.presheaf.stalk (P₀.1.base (IsLocalRing.closedPoint k)) ⧸
       IsLocalRing.maximalIdeal (P.presheaf.stalk (P₀.1.base (IsLocalRing.closedPoint k))) ^ 0) :=
     Ideal.Quotient.subsingleton_iff.mpr (by rw [pow_zero, Ideal.one_eq_top])
-  haveI hE : IsEmpty (PrimeSpectrum (P.presheaf.stalk (P₀.1.base (IsLocalRing.closedPoint k)) ⧸
+  have hE : IsEmpty (PrimeSpectrum (P.presheaf.stalk (P₀.1.base (IsLocalRing.closedPoint k)) ⧸
       IsLocalRing.maximalIdeal (P.presheaf.stalk (P₀.1.base (IsLocalRing.closedPoint k))) ^ 0)) :=
     inferInstance
-  haveI : IsEmpty ↥(pullback t (jn ≫ p)) := @Function.isEmpty _ _ hE (pullback.snd t (jn ≫ p))
+  have : IsEmpty ↥(pullback t (jn ≫ p)) := @Function.isEmpty _ _ hE (pullback.snd t (jn ≫ p))
   refine ⟨?_, (isInitialOfIsEmpty (X := pullback t (jn ≫ p))).hom_ext _ _⟩
   rintro _ ⟨w, rfl⟩
   exact isEmptyElim w
@@ -852,9 +847,9 @@ theorem main_pos {G : Scheme.{u}} (f : G ⟶ Spec (CommRingCat.of k))
               SchemeHomOver (pullback.fst t (jn ≫ p) ≫ t) p),
           (a.act _ _ hd).1 = pullback.snd t (jn ≫ p) ≫ jn) := by
 
-  haveI : CompactSpace ↥G := QuasiCompact.compactSpace_of_compactSpace f
-  haveI : QuasiSeparatedSpace ↥G := quasiSeparatedSpace_of_quasiSeparated f
-  haveI : IsLocallyNoetherian P := LocallyOfFiniteType.isLocallyNoetherian p
+  have : CompactSpace ↥G := QuasiCompact.compactSpace_of_compactSpace f
+  have : QuasiSeparatedSpace ↥G := quasiSeparatedSpace_of_quasiSeparated f
+  have : IsLocallyNoetherian P := LocallyOfFiniteType.isLocallyNoetherian p
 
   set y₀ : ↥P := P₀.1.base (IsLocalRing.closedPoint k) with hy₀
   set O : CommRingCat.{u} := P.presheaf.stalk y₀ with hO
@@ -894,7 +889,7 @@ theorem main_pos {G : Scheme.{u}} (f : G ⟶ Spec (CommRingCat.of k))
     change (kO ≫ e₀).hom c = c
     rw [hkO]; rfl
 
-  letI algO : Algebra k O := kO.hom.toAlgebra
+  let algO : Algebra k O := kO.hom.toAlgebra
   let A : Type u := O ⧸ IsLocalRing.maximalIdeal O ^ n
   have halgA : ∀ c : k, algebraMap k A c = Ideal.Quotient.mk _ (kO.hom c) := fun c => rfl
   have hq : ∀ b ∈ IsLocalRing.maximalIdeal O ^ n, e₀.hom b = 0 := by
@@ -939,15 +934,15 @@ theorem main_pos {G : Scheme.{u}} (f : G ⟶ Spec (CommRingCat.of k))
       _ = Spec.map (kO ≫ CommRingCat.ofHom (Ideal.Quotient.mk (IsLocalRing.maximalIdeal O ^ n))) :=
           (Spec.map_comp _ _).symm
       _ = sA := by rw [← e1, hsA]
-  haveI : Mono jA := by
+  have : Mono jA := by
     rw [hjA]
-    haveI : IsClosedImmersion (Spec.map (CommRingCat.ofHom
+    have : IsClosedImmersion (Spec.map (CommRingCat.ofHom
         (Ideal.Quotient.mk (IsLocalRing.maximalIdeal O ^ n)))) :=
       IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
     infer_instance
 
-  haveI : Subsingleton ↥(Spec (CommRingCat.of A)) := subsingleton_primeSpectrum_quotient O n
-  haveI : IsLocalHom (algebraMap k O) := by
+  have : Subsingleton ↥(Spec (CommRingCat.of A)) := subsingleton_primeSpectrum_quotient O n
+  have : IsLocalHom (algebraMap k O) := by
     refine ⟨fun c hc => ?_⟩
     by_contra h0
     rw [isUnit_iff_ne_zero, not_not] at h0
@@ -960,7 +955,7 @@ theorem main_pos {G : Scheme.{u}} (f : G ⟶ Spec (CommRingCat.of k))
     rw [IsLocalRing.ResidueField.map_residue]
     change IsLocalRing.residue O (kO.hom (e₀.hom o)) = IsLocalRing.residue O o
     rw [← sub_eq_zero, ← map_sub, IsLocalRing.residue_eq_zero_iff, he₀, map_sub, hkO', sub_self]
-  haveI : Module.Finite k A :=
+  have : Module.Finite k A :=
     IsLocalRing.moduleFinite_quotient_maximalIdeal_pow_of_residueField_map_surjective hres n
   let dA : ℕ := Module.finrank k A
   let b : Module.Basis (Fin dA) k A := Module.finBasis k A
@@ -1082,8 +1077,8 @@ theorem main_pos {G : Scheme.{u}} (f : G ⟶ Spec (CommRingCat.of k))
     rw [map_mul, ← comp_appTop_apply, ← comp_appTop_apply, pullback.lift_fst, pullback.lift_snd]
 
   let f₂ : pullback f f ⟶ Spec (CommRingCat.of k) := pullback.fst f f ≫ f
-  haveI : CompactSpace ↥(pullback f f) := QuasiCompact.compactSpace_of_compactSpace f₂
-  haveI : QuasiSeparatedSpace ↥(pullback f f) := quasiSeparatedSpace_of_quasiSeparated f₂
+  have : CompactSpace ↥(pullback f f) := QuasiCompact.compactSpace_of_compactSpace f₂
+  have : QuasiSeparatedSpace ↥(pullback f f) := quasiSeparatedSpace_of_quasiSeparated f₂
   let p₁ : SchemeHomOver f₂ f := ⟨pullback.fst f f, rfl⟩
   let p₂ : SchemeHomOver f₂ f := ⟨pullback.snd f f, pullback.condition.symm⟩
   have hp₁ : p₁.1 = pullback.fst f f := rfl
@@ -1506,7 +1501,7 @@ theorem exists_forall_kills_of_isNoetherian [IsNoetherian G] {A : ℕ → Type*}
       exact Set.mem_iUnion.mpr ⟨⟨U, hU⟩, hgU⟩)
 
   have hst : ∀ U : G.affineOpens, ∃ N, ∀ n, N ≤ n → J e U.1 N = J e U.1 n := fun U => by
-    haveI : IsNoetherianRing Γ(G, U) := IsLocallyNoetherian.component_noetherian U
+    have : IsNoetherianRing Γ(G, U) := IsLocallyNoetherian.component_noetherian U
     exact exists_J_stable e U.1
   choose Nf hNf using hst
   refine ⟨t.sup Nf, fun {T} x hx n a => ?_⟩
@@ -1685,7 +1680,7 @@ theorem main
   let ι' : Z' ⟶ Z := I.subschemeι
   let q' : Z' ⟶ Spec (CommRingCat.of k) := ι' ≫ q
   have hι'S : ∀ s ∈ S, ι'.appTop.hom s = 0 := fun s hs => subschemeι_appTop_eq_zero S s hs
-  haveI : JacobsonSpace Z' := LocallyOfFiniteType.jacobsonSpace q'
+  have : JacobsonSpace Z' := LocallyOfFiniteType.jacobsonSpace q'
 
   have hclosed : ∀ z : Z', IsClosed ({z} : Set Z') → ι' z = e (IsLocalRing.closedPoint k) := by
     intro z hz
@@ -1701,7 +1696,7 @@ theorem main
     simp only [Scheme.Hom.comp_apply] at h4
     rwa [pointOfClosedPoint_apply] at h4
 
-  haveI : Subsingleton ↥Z' := by
+  have : Subsingleton ↥Z' := by
     constructor
     intro z₁ z₂
     have hinj : Function.Injective ι' := ι'.isClosedEmbedding.injective
@@ -1794,8 +1789,8 @@ variable {k : Type u} [Field k]
 
 theorem isNoetherian_of_locallyOfFiniteType {G : Scheme.{u}} (f : G ⟶ Spec (CommRingCat.of k))
     [QuasiCompact f] [LocallyOfFiniteType f] : IsNoetherian G := by
-  haveI : IsLocallyNoetherian G := LocallyOfFiniteType.isLocallyNoetherian f
-  haveI : CompactSpace G := QuasiCompact.compactSpace_of_compactSpace f
+  have : IsLocallyNoetherian G := LocallyOfFiniteType.isLocallyNoetherian f
+  have : CompactSpace G := QuasiCompact.compactSpace_of_compactSpace f
   exact {}
 
 theorem tower_down {d : ℕ → ℕ} {G : Scheme.{u}} {f : G ⟶ Spec (CommRingCat.of k)}
@@ -1862,7 +1857,7 @@ theorem isAffine
     GoodReductionJacobian.PartialAction.exists_generalLinearGroup_jet_of_forall_defined_act_eq
       k f L p a hu ha P₀ hall
 
-  haveI : IsNoetherian G := isNoetherian_of_locallyOfFiniteType f
+  have : IsNoetherian G := isNoetherian_of_locallyOfFiniteType f
   obtain ⟨N, hN⟩ :=
     AlgebraicGeometry.exists_forall_generalLinearGroup_eq_one_of_forall_le_of_isNoetherian
       (G := G) d (fun n {T} (x : T ⟶ G) => ρ n (x ≫ f) ⟨x, rfl⟩)

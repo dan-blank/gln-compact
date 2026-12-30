@@ -1,4 +1,3 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawKernel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.GroupObject
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
@@ -232,9 +231,9 @@ theorem solution
             (a : Over.mk t ⟶ Over.mk (L.schemeKerStr n)),
           (↑(pts t' (Over.homMk (U := Over.mk t') (V := Over.mk t) ψ hψ ≫ a)) : SchemeHomOver t' f) =
             schemeHomOverComp ψ hψ (↑(pts t a))) := by
-  letI gK : GrpObj (Over.mk (L.schemeKerStr n)) := (L.kerRelativeGroupLaw hcomm n).grpObjOverMk
+  let gK : GrpObj (Over.mk (L.schemeKerStr n)) := (L.kerRelativeGroupLaw hcomm n).grpObjOverMk
 
-  haveI gKcomm : IsCommMonObj (Over.mk (L.schemeKerStr n)) :=
+  have gKcomm : IsCommMonObj (Over.mk (L.schemeKerStr n)) :=
     (L.kerRelativeGroupLaw hcomm n).isCommMonObj_grpObjOverMk_iff_mul_comm.mpr
       (fun t x y => L.kerRelativeGroupLaw_isCommutative hcomm n t x y)
   refine ⟨gK, gKcomm,
@@ -402,7 +401,7 @@ lemma map_braiding_hom_comp_δ [F.OplaxMonoidal] [BraidedCategory C] [BraidedCat
 lemma isCommMonObj_of_fullyFaithful [BraidedCategory C] [BraidedCategory D] [MonObj (F.obj X)]
     [IsCommMonObj (F.obj X)] :
     letI := hF.monObj X; IsCommMonObj X := by
-  letI := hF.monObj X
+  let := hF.monObj X
   refine ⟨hF.map_injective ?_⟩
   simp only [Functor.map_comp, FullyFaithful.monObj_mul, FullyFaithful.map_preimage]
   rw [map_braiding_hom_comp_δ_assoc, IsCommMonObj.mul_comm]
@@ -430,21 +429,21 @@ omit [F.OplaxMonoidal] in
 
 lemma mul_comp_ofIso_inv {M X' Y : D} [MonObj M] (e : M ≅ X') (f₁ f₂ : Y ⟶ X') :
     letI := MonObj.ofIso e; (f₁ * f₂) ≫ e.inv = (f₁ ≫ e.inv) * (f₂ ≫ e.inv) := by
-  letI := MonObj.ofIso e
+  let := MonObj.ofIso e
   exact MonObj.mul_comp f₁ f₂ e.inv
 
 omit [F.OplaxMonoidal] in
 
 lemma isCommMonObj_ofIso [BraidedCategory D] {M X' : D} [MonObj M] [IsCommMonObj M]
     (e : M ≅ X') : letI := MonObj.ofIso e; IsCommMonObj X' := by
-  letI := MonObj.ofIso e
+  let := MonObj.ofIso e
   refine ⟨?_⟩
   rw [MonObj.ofIso_mul, ← BraidedCategory.braiding_naturality_assoc, IsCommMonObj.mul_comm_assoc]
 
 omit [F.OplaxMonoidal] in
 lemma one_comp_ofIso_inv {M X' Y : D} [MonObj M] (e : M ≅ X') :
     letI := MonObj.ofIso e; (1 : Y ⟶ X') ≫ e.inv = 1 := by
-  letI := MonObj.ofIso e
+  let := MonObj.ofIso e
   exact MonObj.one_comp e.inv
 
 end epsilon
@@ -563,7 +562,7 @@ variable (G : Over (Spec (CommRingCat.of R)))
 attribute [local instance] secAlgebra
 
 lemma secModuleFinite [IsFinite G.hom] : Module.Finite R Γ(G.left, ⊤) := by
-  haveI := isAffine_left G
+  have := isAffine_left G
   rw [← RingHom.finite_algebraMap, algebraMap_sec_def, CommRingCat.hom_comp]
   exact (Scheme.Hom.finite_appTop G.hom).comp
     (RingHom.Finite.of_surjective _
@@ -685,7 +684,7 @@ theorem secModuleFlat [IsAffine G.left] [Flat G.hom] : Module.Flat R Γ(G.left, 
 theorem flatΓ [GrpObj G] [IsCommMonObj G] [IsFinite G.hom] [Flat G.hom] :
     haveI : IsAffine G.left := isAffine_left G
     Module.Flat R (ΓOp G).unop := by
-  haveI : IsAffine G.left := isAffine_left G
+  have : IsAffine G.left := isAffine_left G
   exact secModuleFlat G
 
 end FlatUpgrade
@@ -707,7 +706,7 @@ theorem solution (R : Type u) [CommRing R]
           ∀ (g : L →ₐ[R] L') (φ : WithConv (A →ₐ[R] L)),
             (e L' (.toConv (g.comp φ.ofConv))).left =
               Spec.map (CommRingCat.ofHom g.toRingHom) ≫ (e L φ).left) := by
-  haveI : IsAffine G.left := isAffine_left G
+  have : IsAffine G.left := isAffine_left G
   exact ⟨(ΓOp G).unop, inferInstance, hopfAlgebraUnop (ΓOp G), secModuleFinite G,
     flatΓ G, isCocommUnop (ΓOp G), fun L _ _ => ptsEquiv G L,
     fun L _ _ φ ψ => ptsEquiv_mul G L φ ψ,
@@ -768,11 +767,11 @@ theorem solution
             Spec.map (CommRingCat.ofHom g.toRingHom) ≫ (e T φ).val.1) := by
   obtain ⟨gK, gKcomm, pts, hmul, hnat⟩ :=
     GoodReductionJacobian.RelativeGroupLaw.exists_grpObj_schemeKer_eq L hcomm n
-  letI := gK; letI := gKcomm
-  haveI := hfin; haveI := hflat
-  haveI : IsFinite (Over.mk (L.schemeKerStr n)).hom := by
+  let := gK; let := gKcomm
+  have := hfin; have := hflat
+  have : IsFinite (Over.mk (L.schemeKerStr n)).hom := by
     show IsFinite (L.schemeKerStr n); infer_instance
-  haveI : Flat (Over.mk (L.schemeKerStr n)).hom := by
+  have : Flat (Over.mk (L.schemeKerStr n)).hom := by
     show Flat (L.schemeKerStr n); infer_instance
   obtain ⟨H, iCR, iHA, hFinH, hCohomologyFlatBaseChange, hCocomm, e', he'mul, he'nat⟩ :=
     AlgebraicGeometry.exists_hopfAlgebra_flat_of_grpObj_over_spec R (Over.mk (L.schemeKerStr n))

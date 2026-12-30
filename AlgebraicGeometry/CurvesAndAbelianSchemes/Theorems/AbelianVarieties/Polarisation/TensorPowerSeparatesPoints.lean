@@ -1,32 +1,6 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationPicZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisedAbelianScheme
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.MonoidalLocalization
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.TensorPower
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionZeroSchemeBasic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.ProjectiveEmbedding.SectionFromTranslates
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawTranslation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.FramedPolarisedAbelianScheme
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjPresentation.PointsWithSameVanishing
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.RationalPoints.DenseOverAlgebraicallyClosed
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionsTensorBasic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafSections.NonvanishingAtPoint
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.ProjectiveEmbedding.TensorPowerBasePointFree
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.TensorPowerMonoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafSections.FiniteOfProper
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveEmbeddings.CompleteLinearSystem
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.AbelianSchemes.JacobianIntegralOverField
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ZeroScheme.VanishingIffSupportMonoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.MultiplicationMap.JacobianDenseOpenAvoidingTranslates
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.RelativeGroupLaw.JacobianTranslationEqMul
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.RelativeGroupLaw.JacobianTranslationMul
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjPresentation.PullbackIsoOfSameMorphism
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationRosati
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackMonoidalBasic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.PullbackDualMonoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.DualMonoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.LineBundles.JacobianStabilizerOfTensorPower
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.ProjectiveEmbedding.SectionsSeparatePoints
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjPresentation.SeparatesPointsAndTangents
 section
@@ -185,7 +159,7 @@ theorem solution
       (letI := L.pointGroup (𝟙 (Spec (CommRingCat.of k))); b * (x ^ j)⁻¹ * (u ^ (n - j - 1))⁻¹).1 θ ≠ 0) :
     (letI := L.pointGroup (𝟙 (Spec (CommRingCat.of k))); a * x).1 ≫ 𝔓.toProj =
       (letI := L.pointGroup (𝟙 (Spec (CommRingCat.of k))); b * x).1 ≫ 𝔓.toProj := by
-  letI grp : Group (SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) f) := L.pointGroup (𝟙 (Spec (CommRingCat.of k)))
+  let grp : Group (SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) f) := L.pointGroup (𝟙 (Spec (CommRingCat.of k)))
 
   refine AlgebraicGeometry.Scheme.Modules.ProjPresentation.comp_toProj_eq_of_forall_pullbackSection_eq_zero_imp
     k f (𝓛₀.tensorPow j) 𝔓 (a * x).1 (b * x).1 (a * x).2 (b * x).2 ?_
@@ -431,9 +405,9 @@ theorem solution
       Scheme.Modules.pullbackSection a.1 s = 0 → Scheme.Modules.pullbackSection b.1 s = 0) :
     L.IsInStabilizer (𝓛₀.tensorPow j) (𝟙 (Spec (CommRingCat.of k)))
       (letI := L.pointGroup (𝟙 (Spec (CommRingCat.of k))); b * a⁻¹) := by
-  letI grp : Group (SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) f) := L.pointGroup (𝟙 (Spec (CommRingCat.of k)))
-  haveI : IsIntegral A := hA.isIntegral_of_field
-  haveI : IsProper f := hA.proper
+  let grp : Group (SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) f) := L.pointGroup (𝟙 (Spec (CommRingCat.of k)))
+  have : IsIntegral A := hA.isIntegral_of_field
+  have : IsProper f := hA.proper
 
   obtain ⟨θ, u₀, hu₀f, hθ⟩ :=
     AlgebraicGeometry.Scheme.Modules.IsInvertible.exists_pullbackSection_ne_zero_of_finrank_pos k f 𝓛₀ h𝓛₀ hpos
@@ -473,7 +447,7 @@ theorem solution
     · rw [hbu]; exact hθ
     · exact fun h0 => hUx x hxU ((h𝓛₀.pullbackSection_eq_zero_iff_mem_support_monoidalV2 θ _).mp h0)
 
-  haveI : IsSeparated (ProjSpace.π k N) := by unfold ProjSpace.π; infer_instance
+  have : IsSeparated (ProjSpace.π k N) := by unfold ProjSpace.π; infer_instance
   have hFG : L.translate a ≫ 𝔓.toProj = L.translate b ≫ 𝔓.toProj := by
     refine AlgebraicGeometry.Scheme.Hom.eq_of_forall_comp_eq_of_dense_of_isAlgClosed k f
       (L.translate a ≫ 𝔓.toProj) (L.translate b ≫ 𝔓.toProj) (ProjSpace.π k N) ?_ U hUd ?_
@@ -703,7 +677,7 @@ theorem solution
   let t₁ : Spec (CommRingCat.of k) ⟶ Spec (CommRingCat.of k) := 𝟙 _
   let a' : SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) f := ⟨a, ha⟩
   let b' : SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) f := ⟨b, hb⟩
-  letI : Group (SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) f) := L.pointGroup (𝟙 (Spec (CommRingCat.of k)))
+  let : Group (SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) f) := L.pointGroup (𝟙 (Spec (CommRingCat.of k)))
 
   have h2 : L.IsInStabilizer (𝓛₀.tensorPow 2) (𝟙 (Spec (CommRingCat.of k))) (b' * a'⁻¹) :=
     AlgebraicGeometry.Polarisation.isInStabilizer_tensorPow_mul_inv_of_forall_pullbackSection_eq_zero_imp

@@ -1,4 +1,3 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.StandardCover
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.LerayBicomplex
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
@@ -52,7 +51,7 @@ theorem specMap_algebraMap_eq_fromSpec_comp {X : Scheme.{u}} (f : X ⟶ Spec (Co
     {U : X.Opens} (hU : IsAffineOpen U) :
     letI := Scheme.TwoAffineOpenCover.algebraOfHom f U
     Spec.map (CommRingCat.ofHom (algebraMap R Γ(X, U))) = hU.fromSpec ≫ f := by
-  letI := Scheme.TwoAffineOpenCover.algebraOfHom f U
+  let := Scheme.TwoAffineOpenCover.algebraOfHom f U
   have halg : CommRingCat.ofHom (algebraMap R Γ(X, U))
       = (Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫ f.appLE ⊤ U (le_top : U ≤ f ⁻¹ᵁ ⊤) := rfl
   rw [halg, Spec.map_comp, ← Scheme.isoSpec_Spec_inv, ← IsAffineOpen.fromSpec_top,
@@ -61,10 +60,10 @@ theorem specMap_algebraMap_eq_fromSpec_comp {X : Scheme.{u}} (f : X ⟶ Spec (Co
 
 theorem isNoeth_of_proper [IsNoetherianRing R] {V : Scheme.{u}}
     (π : V ⟶ Spec (CommRingCat.of R)) [IsProper π] : IsNoetherian V := by
-  haveI : LocallyOfFiniteType π := inferInstance
-  haveI : IsLocallyNoetherian (Spec (CommRingCat.of R)) := inferInstance
-  haveI : IsLocallyNoetherian V := LocallyOfFiniteType.isLocallyNoetherian π
-  haveI : CompactSpace V := QuasiCompact.compactSpace_of_compactSpace π
+  have : LocallyOfFiniteType π := inferInstance
+  have : IsLocallyNoetherian (Spec (CommRingCat.of R)) := inferInstance
+  have : IsLocallyNoetherian V := LocallyOfFiniteType.isLocallyNoetherian π
+  have : CompactSpace V := QuasiCompact.compactSpace_of_compactSpace π
   exact {}
 
 end Local
@@ -76,10 +75,10 @@ variable (πZ : Z ⟶ Spec (CommRingCat.of R)) (D : ChowDatumProj πZ)
 
 theorem isQuasicoherent_relHPresheaf_chow' [IsSeparated πZ] (b : ℕ) :
     (relHPresheaf D.p πZ (ProjSpace.stdCoverPullback D.ιN) b).IsQuasicoherent := by
-  haveI : IsClosedImmersion D.ιN := D.hιN_closed
-  haveI : IsSeparated (D.p ≫ πZ) := inferInstance
+  have : IsClosedImmersion D.ιN := D.hιN_closed
+  have : IsSeparated (D.p ≫ πZ) := inferInstance
   set K' := ProjSpace.stdCoverPullback D.ιN
-  letI : ∀ O : D.V'.Opens, Module R Γ(D.V', O) := Scheme.OrderedAffineCoverOf.moduleSections (D.p ≫ πZ)
+  let : ∀ O : D.V'.Opens, Module R Γ(D.V', O) := Scheme.OrderedAffineCoverOf.moduleSections (D.p ≫ πZ)
   intro U f
 
   set g : ∀ {q} (τ : K'.Idx q),
@@ -120,7 +119,7 @@ theorem isQuasicoherent_relHPresheaf_chow' [IsSeparated πZ] (b : ℕ) :
           = (D.V'.presheaf.map (homOfLE (inf_le_inf_left _
               ((Opens.map D.p.base).monotone (Z.basicOpen_le f)))).op).hom (g τ) ^ n * x' :=
       fun τ x' => by
-      haveI := (isAffineOpen_coverInter τ).isLocalization_basicOpen (g τ)
+      have := (isAffineOpen_coverInter τ).isLocalization_basicOpen (g τ)
       obtain ⟨⟨a, _, n, rfl⟩, ha⟩ :=
         IsLocalization.surj (S := Γ(D.V', D.V'.basicOpen (g τ))) (.powers (g τ))
           ((D.V'.presheaf.map (homOfLE (hbo τ).le).op).hom x')
@@ -166,7 +165,7 @@ theorem isQuasicoherent_relHPresheaf_chow' [IsSeparated πZ] (b : ℕ) :
         (D.V'.presheaf.map (homOfLE (inf_le_inf_left _
             ((Opens.map D.p.base).monotone (Z.basicOpen_le f)))).op).hom y' = 0 →
         ∃ m, g τ ^ m * y' = 0 := fun τ y' hy' => by
-      haveI := (isAffineOpen_coverInter τ).isLocalization_basicOpen (g τ)
+      have := (isAffineOpen_coverInter τ).isLocalization_basicOpen (g τ)
       obtain ⟨⟨_, m, rfl⟩, hm⟩ :=
         (IsLocalization.map_eq_zero_iff (S := Γ(D.V', D.V'.basicOpen (g τ)))
           (.powers (g τ)) y').mp (by

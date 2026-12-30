@@ -1,13 +1,8 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Valuations.ValuationExtensions.DiscreteRestrictionOverPrime
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Valuations.ValuationSubrings.InertiaRestrictNormal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.Reduction.WeierstrassGoodReductionBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.Reduction.WeierstrassIntegralPointReduction
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.Reduction.WeierstrassReductionKernel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.Reduction.WeierstrassReductionAdditive
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.Reduction.WeierstrassTorsionInjective
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.FreyCurve.Ramification
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.EllipticCurve.PointReduction
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 namespace FermatProofs.S_WeierstrassCurve_galoisRepUnramifiedAt_of_hasGoodReduction
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two
@@ -34,14 +29,14 @@ theorem reduceCoord_map (R : Type*) [CommRing R] [IsDomain R] [IsDiscreteValuati
   by_cases hx : ∃ r : R, algebraMap R K r = x
   · have hσx : ∃ r : R, algebraMap R K r = σK x :=
       ⟨σR hx.choose, by rw [← hcomp, hx.choose_spec]⟩
-    simp only [reduceCoord, dif_pos hx, dif_pos hσx, hres]
+    simp only [reduceCoord, dite_eq_left hx, dite_eq_left hσx, hres]
     have hc : hσx.choose = σR hx.choose :=
       IsFractionRing.injective R K (by rw [hσx.choose_spec, ← hcomp, hx.choose_spec])
     rw [hc]
   · have hσx : ¬ ∃ r : R, algebraMap R K r = σK x := by
       rintro ⟨r, hr⟩
       exact hx ⟨σR.symm r, σK.injective (by rw [hcomp, RingEquiv.apply_symm_apply, hr])⟩
-    simp only [reduceCoord, dif_neg hx, dif_neg hσx, map_zero]
+    simp only [reduceCoord, dite_eq_right hx, dite_eq_right hσx, map_zero]
 
 theorem point_descend_of_mem (W : WeierstrassCurve ℚ) (L : IntermediateField ℚ Qb)
     (x y : Qb) (hx : x ∈ L) (hy : y ∈ L)
@@ -68,9 +63,9 @@ theorem galoisRepUnramifiedAt_of_hasGoodReduction'
     WeierstrassCurve.Affine.Point.GaloisRepUnramifiedAt (K := Qb) ℚ E n q := by
   classical
 
-  haveI : Algebra.IsAlgebraic ℚ Qb := AlgebraicClosure.isAlgebraic ℚ
-  haveI : IsAlgClosure ℚ Qb := ⟨inferInstance, inferInstance⟩
-  haveI : Normal ℚ Qb := IsAlgClosure.normal ℚ Qb
+  have : Algebra.IsAlgebraic ℚ Qb := AlgebraicClosure.isAlgebraic ℚ
+  have : IsAlgClosure ℚ Qb := ⟨inferInstance, inferInstance⟩
+  have : Normal ℚ Qb := IsAlgClosure.normal ℚ Qb
   intro A hA σ₀ hσ₀ P
 
   obtain ⟨σ, hσI, rfl⟩ := Subgroup.mem_map.mp hσ₀
@@ -86,7 +81,7 @@ theorem galoisRepUnramifiedAt_of_hasGoodReduction'
   | zero => rfl
   | some x y h =>
   set L₀ : IntermediateField ℚ Qb := IntermediateField.adjoin ℚ {x, y} with hL₀def
-  haveI : FiniteDimensional ℚ L₀ := by
+  have : FiniteDimensional ℚ L₀ := by
     rw [hL₀def]
     exact IntermediateField.finiteDimensional_adjoin_pair
       (Algebra.IsAlgebraic.isAlgebraic x).isIntegral
@@ -94,13 +89,13 @@ theorem galoisRepUnramifiedAt_of_hasGoodReduction'
   have hx0 : x ∈ L₀ := IntermediateField.subset_adjoin ℚ {x, y} (Set.mem_insert x {y})
   have hy0 : y ∈ L₀ := IntermediateField.subset_adjoin ℚ {x, y} (Set.mem_insert_of_mem x rfl)
   set L : IntermediateField ℚ Qb := IntermediateField.normalClosure ℚ (↥L₀) Qb with hLdef
-  haveI : FiniteDimensional ℚ L := by rw [hLdef]; infer_instance
-  haveI : Normal ℚ L := by rw [hLdef]; exact normalClosure.normal ℚ (↥L₀) Qb
+  have : FiniteDimensional ℚ L := by rw [hLdef]; infer_instance
+  have : Normal ℚ L := by rw [hLdef]; exact normalClosure.normal ℚ (↥L₀) Qb
   have hx : x ∈ L := L₀.le_normalClosure hx0
   have hy : y ∈ L := L₀.le_normalClosure hy0
 
   set S : ValuationSubring L := A.comap (algebraMap L Qb) with hSdef
-  haveI hSdvr : IsDiscreteValuationRing S :=
+  have hSdvr : IsDiscreteValuationRing S :=
     ValuationSubring.isDiscreteValuationRing_comap_of_liesOverPrime L A hq hA
   have hqmem : ((q : ℕ) : L) ∈ S := by
     show algebraMap L Qb ((q : ℕ) : L) ∈ A
@@ -123,7 +118,7 @@ theorem galoisRepUnramifiedAt_of_hasGoodReduction'
     intro h1
     exact hq_nonunit ((S.valuation_eq_one_iff _).mpr h1)
 
-  haveI hGood : (E.baseChange L).HasGoodReduction S :=
+  have hGood : (E.baseChange L).HasGoodReduction S :=
     WeierstrassCurve.hasGoodReduction_baseChange_of_valuation_lt_one R E L S hq hqR hSval
 
   obtain ⟨τ, hτ⟩ := ValuationSubring.exists_inertiaSubgroup_restrictNormal_eq L A ⟨σ, hσI⟩
@@ -201,7 +196,7 @@ theorem galoisRepUnramifiedAt_of_hasGoodReduction'
     intro a b hab hguard
     show (if _ : valuation L (maximalIdeal S) a ≤ 1 ∧ valuation L (maximalIdeal S) b ≤ 1
         then _ else WeierstrassCurve.Affine.Point.zero) = _
-    rw [dif_neg hguard]
+    rw [dite_eq_right hguard]
     rfl
   have homologyReduction_fix : ∀ Q : (E.baseChange L).toAffine.Point,
       reducePoint_alt S (E.baseChange L) (WeierstrassCurve.Affine.Point.map τL.toAlgHom Q)

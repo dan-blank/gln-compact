@@ -1,4 +1,3 @@
-import Mathlib
 import ForMathlib.Compatibility.Declarations
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
@@ -25,8 +24,8 @@ theorem solution
   classical
   have hp : p.Prime := Fact.out
 
-  haveI : Algebra.FiniteType k ↥K := ⟨(Subalgebra.fg_top K).mpr hfg⟩
-  haveI : IsNoetherianRing ↥K := Algebra.FiniteType.isNoetherianRing k ↥K
+  have : Algebra.FiniteType k ↥K := ⟨(Subalgebra.fg_top K).mpr hfg⟩
+  have : IsNoetherianRing ↥K := Algebra.FiniteType.isNoetherianRing k ↥K
   obtain ⟨m, hm⟩ := IsNoetherianRing.isNilpotent_nilradical ↥K
   obtain ⟨r, hr⟩ : ∃ r : ℕ, m ≤ p ^ r := ⟨m, (Nat.lt_pow_self hp.one_lt).le⟩
   have hq0 : p ^ r ≠ 0 := pow_ne_zero r hp.ne_zero
@@ -34,12 +33,12 @@ theorem solution
   have hadd : ∀ x y : H, (x + y) ^ p ^ r = x ^ p ^ r + y ^ p ^ r := by
     rcases subsingleton_or_nontrivial H with hH | hH
     · intro x y; exact Subsingleton.elim _ _
-    · haveI : CharP H p := charP_of_injective_algebraMap (algebraMap k H).injective p
+    · have : CharP H p := charP_of_injective_algebraMap (algebraMap k H).injective p
       intro x y; exact add_pow_char_pow x y p r
   have hadd₂ : ∀ x y : H ⊗[k] H, (x + y) ^ p ^ r = x ^ p ^ r + y ^ p ^ r := by
     rcases subsingleton_or_nontrivial (H ⊗[k] H) with hH | hH
     · intro x y; exact Subsingleton.elim _ _
-    · haveI : CharP (H ⊗[k] H) p := charP_of_injective_algebraMap (algebraMap k (H ⊗[k] H)).injective p
+    · have : CharP (H ⊗[k] H) p := charP_of_injective_algebraMap (algebraMap k (H ⊗[k] H)).injective p
       intro x y; exact add_pow_char_pow x y p r
 
   have hroot' : ∀ (n : ℕ) (c : k), ∃ d : k, d ^ p ^ n = c := by
@@ -58,7 +57,7 @@ theorem solution
     intro x n
     induction n with
     | zero => rw [pow_zero, pow_zero, HopfAlgebra.antipode_one]
-    | succ n ih => rw [pow_succ, HopfAlgebra.antipode_mul, ih, ← pow_succ']
+    | succ n ih => rw [pow_succ, HopfAlgebra.antipode_mul_antidistrib, ih, ← pow_succ']
 
   let K' : Subalgebra k H :=
     { carrier := {y : H | ∃ x ∈ K, y = x ^ p ^ r}
@@ -208,7 +207,7 @@ lemma counitQ_comp_mk : (counitQ I hcounit).comp (Ideal.Quotient.mkₐ F I) = Bi
 noncomputable def antipodeAlgHom : A →ₐ[F] A :=
   AlgHom.ofLinearMap (HopfAlgebraStruct.antipode (R := F))
     (HopfAlgebra.antipode_one (R := F) (A := A))
-    (fun a b => by rw [HopfAlgebra.antipode_mul, mul_comm])
+    (fun a b => by rw [HopfAlgebra.antipode_mul_antidistrib, mul_comm])
 
 lemma antipodeAlgHom_apply (a : A) : antipodeAlgHom (F := F) a = HopfAlgebraStruct.antipode (R := F) a := rfl
 
@@ -391,7 +390,7 @@ theorem solution
       (Module.Finite F A → Module.Finite F A') ∧
       (∀ (T : Type v) [CommRing T] [Algebra F T] (φ : A →ₐ[F] T),
         I ≤ RingHom.ker (φ : A →+* T) → ∃! φ' : A' →ₐ[F] T, φ'.comp (π : A →ₐ[F] A') = φ) := by
-  letI hH : HopfAlgebra F (A ⧸ I) := hopfAlgebraQ I hcomul hcounit hanti
+  let hH : HopfAlgebra F (A ⧸ I) := hopfAlgebraQ I hcomul hcounit hanti
   let π : A →ₐc[F] (A ⧸ I) :=
     BialgHom.ofAlgHom (Ideal.Quotient.mkₐ F I) (counitQ_comp_mk I hcounit) (comulQ_comp_mk I hcomul).symm
   have hπ : ∀ a : A, π a = Ideal.Quotient.mk I a := fun a => rfl
@@ -610,7 +609,7 @@ theorem solution
       have hid : WithConv.toConv (AlgHom.id k Hb) * WithConv.toConv (TakeuchiAntipodeConvolution.S (k := k) (H := Hb)) = 1 := by
         simpa [AlgHom.id_comp] using TakeuchiAntipodeConvolution.mul_comp_S_self (k := k) (AlgHom.id k Hb)
       rw [hid] at e
-      simp only [WithConv.ofConv_toConv, AlgHom.id_comp] at e
+      simp only [AlgHom.id_comp] at e
 
       have e1 : (WithConv.ofConv (1 : WithConv (Hb →ₐ[k] Hb))).comp (π : H →ₐ[k] Hb)
           = WithConv.ofConv (1 : WithConv (H →ₐ[k] Hb)) := by
@@ -749,7 +748,7 @@ noncomputable def mapKₐ : H ⊗[k] H →ₐ[k] H ⊗[↥K] H :=
 
 noncomputable def Sₐ : H →ₐ[k] H :=
   AlgHom.ofLinearMap (HopfAlgebra.antipode k) HopfAlgebra.antipode_one
-    (fun a b => by rw [HopfAlgebra.antipode_mul, mul_comm])
+    (fun a b => by rw [HopfAlgebra.antipode_mul_antidistrib, mul_comm])
 
 noncomputable def ψ₀ : H →ₐ[k] H ⊗[↥K] H :=
   (mapKₐ K).comp ((Algebra.TensorProduct.map (Sₐ (k := k) (H := H)) (AlgHom.id k H)).comp (Bialgebra.comulAlgHom k H))
@@ -1170,7 +1169,7 @@ theorem apply_mem_extendedAugmentationIdeal_of_eq_zero (b : Module.Basis ι k (H
     rw [Finset.sum_apply', Finsupp.mapRange_apply]
     rw [Finset.sum_eq_single j]
     · rw [Finsupp.single_eq_same]
-    · intro j' _ hj'; rw [Finsupp.single_apply, if_neg hj']
+    · intro j' _ hj'; rw [Finsupp.single_apply, ite_eq_right hj']
     · intro hj; rw [Finsupp.single_eq_same, Finsupp.notMem_support_iff.mp hj, map_zero]
   rw [hm, map_zero, map_zero] at hcalc
   have := DFunLike.congr_fun hcalc.symm i
@@ -1185,8 +1184,8 @@ theorem ker_Λ'_eq_bot
   classical
 
   obtain ⟨β, -⟩ := HopfAlgebra.exists_algEquiv_subalgebraTensor_tensorQuotient_of_comul_mem_span K hΔ
-  haveI : Module.Free H (H ⊗[k] (H ⧸ JH K)) := Module.Free.of_basis (Algebra.TensorProduct.basis H b)
-  haveI : Module.Projective H (H ⊗[↥K] H) := Module.Projective.of_equiv β.toLinearEquiv.symm
+  have : Module.Free H (H ⊗[k] (H ⧸ JH K)) := Module.Free.of_basis (Algebra.TensorProduct.basis H b)
+  have : Module.Projective H (H ⊗[↥K] H) := Module.Projective.of_equiv β.toLinearEquiv.symm
 
   have hsurj : Function.Surjective (Λ' K e) := Λ'_surjective K e (range_Λ_eq_top K e hnil b he)
   obtain ⟨σ, hσ⟩ := Module.projective_lifting_property (Λ' K e) LinearMap.id hsurj
@@ -1356,7 +1355,7 @@ noncomputable def mapKₐ : H ⊗[k] H →ₐ[k] H ⊗[↥K] H :=
 
 noncomputable def Sₐ : H →ₐ[k] H :=
   AlgHom.ofLinearMap (HopfAlgebra.antipode k) HopfAlgebra.antipode_one
-    (fun a b => by rw [HopfAlgebra.antipode_mul, mul_comm])
+    (fun a b => by rw [HopfAlgebra.antipode_mul_antidistrib, mul_comm])
 
 noncomputable def ψ₀ : H →ₐ[k] H ⊗[↥K] H :=
   (mapKₐ K).comp ((Algebra.TensorProduct.map (Sₐ (k := k) (H := H)) (AlgHom.id k H)).comp (Bialgebra.comulAlgHom k H))
@@ -1732,9 +1731,9 @@ set_option maxHeartbeats 1600000 in
 
 theorem map_val_id (L : Subalgebra k (Q K')) [Module.Free ↥L (Q K')] :
     (Algebra.TensorProduct.map L.val (AlgHom.id k H) : ↥L ⊗[k] H →ₐ[k] Q K' ⊗[k] H).toRingHom.FaithfullyFlat := by
-  haveI : Nontrivial (Q K') := nontrivial_Q K'
-  haveI : Module.FaithfullyFlat (↥L) (Q K') := inferInstance
-  haveI : Module.FaithfullyFlat (↥L ⊗[k] H) ((↥L ⊗[k] H) ⊗[↥L] Q K') := inferInstance
+  have : Nontrivial (Q K') := nontrivial_Q K'
+  have : Module.FaithfullyFlat (↥L) (Q K') := inferInstance
+  have : Module.FaithfullyFlat (↥L ⊗[k] H) ((↥L ⊗[k] H) ⊗[↥L] Q K') := inferInstance
   have h1 : (algebraMap (↥L ⊗[k] H) ((↥L ⊗[k] H) ⊗[↥L] Q K')).FaithfullyFlat :=
     RingHom.faithfullyFlat_algebraMap_iff.mpr inferInstance
 
@@ -1826,11 +1825,11 @@ theorem solution
     apply e.injective
     rw [AlgEquiv.apply_symm_apply, ← heK, AlgEquiv.apply_symm_apply]
 
-  haveI : Module.Free ↥(Kbar K' K) (Q K') := by
+  have : Module.Free ↥(Kbar K' K) (Q K') := by
     let σ : ↥(K.map π) →+* ↥(Kbar K' K) := eK.symm.toRingEquiv.toRingHom
     let σ' : ↥(Kbar K' K) →+* ↥(K.map π) := eK.toRingEquiv.toRingHom
-    haveI : RingHomInvPair σ σ' := RingHomInvPair.of_ringEquiv eK.symm.toRingEquiv
-    haveI : RingHomInvPair σ' σ := RingHomInvPair.of_ringEquiv eK.toRingEquiv
+    have : RingHomInvPair σ σ' := RingHomInvPair.of_ringEquiv eK.symm.toRingEquiv
+    have : RingHomInvPair σ' σ := RingHomInvPair.of_ringEquiv eK.toRingEquiv
     let f : Hb ≃ₛₗ[σ] Q K' :=
       { e.symm.toLinearEquiv.toAddEquiv with
         map_smul' := fun b x => by
@@ -2005,14 +2004,14 @@ theorem solution
 
   obtain ⟨r, K', hK'K, hK'fg, hK'red, hK'set, hΔ', hS'⟩ :=
     HopfAlgebra.exists_subalgebra_pow_char_pow_isReduced p K hΔ hS hfg
-  haveI : IsReduced ↥K' := hK'red
-  haveI hffK' : Module.FaithfullyFlat ↥K' H := hred K' hΔ' hS' hK'fg hK'red
+  have : IsReduced ↥K' := hK'red
+  have hffK' : Module.FaithfullyFlat ↥K' H := hred K' hΔ' hS' hK'fg hK'red
   have hpowK' : ∀ x ∈ K, x ^ p ^ r ∈ K' := fun x hx => by
     show x ^ p ^ r ∈ (K' : Set H)
     rw [hK'set]; exact ⟨x, hx, rfl⟩
 
-  letI : Algebra ↥K' ↥K := (Subalgebra.inclusion hK'K).toAlgebra
-  haveI : IsScalarTower ↥K' ↥K H := IsScalarTower.of_algebraMap_eq (fun x => rfl)
+  let : Algebra ↥K' ↥K := (Subalgebra.inclusion hK'K).toAlgebra
+  have : IsScalarTower ↥K' ↥K H := IsScalarTower.of_algebraMap_eq (fun x => rfl)
 
   obtain ⟨Hb, _, _, πc, hπsurj, hker, hcounit, hanti, hsub⟩ :=
     HopfAlgebra.exists_hopfAlgebra_surjective_ker_eq_span_of_comul_mem_span_of_antipode_mem K' hΔ' hS'
@@ -2023,8 +2022,8 @@ theorem solution
 
   have hnil : IsNilpotent (RingHom.ker ((Bialgebra.counitAlgHom k Hb).comp (K.map π).val)) := by
     have hKfg : (K.map π).FG := hfg.map π
-    haveI hKft : Algebra.FiniteType k ↥(K.map π) := (Subalgebra.fg_iff_finiteType _).mp hKfg
-    haveI : IsNoetherianRing ↥(K.map π) := Algebra.FiniteType.isNoetherianRing k ↥(K.map π)
+    have hKft : Algebra.FiniteType k ↥(K.map π) := (Subalgebra.fg_iff_finiteType _).mp hKfg
+    have : IsNoetherianRing ↥(K.map π) := Algebra.FiniteType.isNoetherianRing k ↥(K.map π)
     refine (Ideal.FG.isNilpotent_iff_le_nilradical (IsNoetherian.noetherian _)).mpr ?_
     intro y hy
     rw [RingHom.mem_ker] at hy
@@ -2046,11 +2045,11 @@ theorem solution
     rw [Subalgebra.coe_pow, Subalgebra.coe_zero, ← hxy, ← map_pow]
     exact RingHom.mem_ker.mp hmem
 
-  haveI hfree : Module.Free ↥(K.map π) Hb := HopfAlgebra.free_subalgebra_of_isNilpotent_ker_counit (K.map π) hΔb hSb hnil
+  have hfree : Module.Free ↥(K.map π) Hb := HopfAlgebra.free_subalgebra_of_isNilpotent_ker_counit (K.map π) hΔb hSb hnil
 
   have hsq := HopfAlgebra.faithfullyFlat_map_toAlgHom_tensor_of_free_map_of_ker_eq_span K' K hΔ' hΔ Hb π hπsurj' hkerπ
 
-  haveI : Module.FaithfullyFlat ↥K (↥K ⊗[↥K'] H) := Module.FaithfullyFlat.instTensorProduct ↥K' H ↥K
+  have : Module.FaithfullyFlat ↥K (↥K ⊗[↥K'] H) := Module.FaithfullyFlat.instTensorProduct ↥K' H ↥K
   have hQS : (algebraMap ↥K (↥K ⊗[↥K'] H)).FaithfullyFlat := (RingHom.faithfullyFlat_algebraMap_iff).mpr inferInstance
 
   let e : (↥K ⊗[↥K'] H) ⊗[↥K] H ≃ₐ[↥K] H ⊗[↥K'] H :=

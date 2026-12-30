@@ -1,29 +1,17 @@
-import Mathlib
-import ForMathlib.Compatibility.Statements
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Normalization.HartogsExtensionToAffine
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionsTensor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.FrameOfTrivialisation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackLocalSection
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.Pullback
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.UniformizerPrimeInStalk
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.StalkNormalDiscreteValuation
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SheavesOfModules.MorphismGluing
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisedAbelianScheme
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationRosati
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Stalks.KrullCodimensionOneOverDiscreteValuationRing
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CerednikDrinfeld.FakeEllipticCanonicalPolarization
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackMonoidalBasic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.PullbackDualMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.LocallyIsomorphicOnBase.PullbackOfCommSquare
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.LocallyIsomorphicOnBase.Equivalence
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.FibreSections.BaseChangeIsomorphism
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.LocallyIsomorphicOnBase.IffIsoOverField
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.DualMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.TensorMonoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.AbelianSchemes.JacobianGeometricallyIntegralOverField
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.AbelianSchemes.JacobianBaseChangeToField
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_bijective_presheaf_map_inf_of_isIntegrallyClosed_stalk
@@ -97,7 +85,7 @@ theorem solution
     intro x
     let e : T.presheaf.stalk x ≃+* X.presheaf.stalk x.1 := (V.stalkIso x).commRingCatIsoToRingEquiv
     obtain ⟨h1, h2⟩ := hV x.1 x.2
-    haveI : IsDomain (T.presheaf.stalk x) := MulEquiv.isDomain (X.presheaf.stalk x.1) e.toMulEquiv
+    have : IsDomain (T.presheaf.stalk x) := MulEquiv.isDomain (X.presheaf.stalk x.1) e.toMulEquiv
     exact ⟨this, IsIntegrallyClosed.of_equiv e.symm⟩
   have hV' : ∀ x : T, ringKrullDim (T.presheaf.stalk x) ≤ 1 → x ∈ V' := by
     intro x hx
@@ -388,7 +376,7 @@ lemma bijective_pullbackLocalSection_of_isFrameOn {O W : X.Opens} (e : Γ(L, O))
   have hB1 := bijective_smul_of_isFrameOn heW
   have hB2 := bijective_smul_of_isFrameOn heι
   have hι : Function.Bijective (U.ι.app W) := by
-    haveI := U.ι.isIso_app W (by rw [Scheme.Opens.opensRange_ι]; exact hWU)
+    have := U.ι.isIso_app W (by rw [Scheme.Opens.opensRange_ι]; exact hWU)
     exact ConcreteCategory.bijective_of_isIso (U.ι.app W)
   have hcomp : (fun s : Γ(L, W) => pullbackLocalSection U.ι s) ∘
       (fun g : Γ(X, W) => g • L.presheaf.map (homOfLE hWO).op e) =
@@ -550,7 +538,7 @@ theorem main :
   refine ⟨⟨φb ≫ ηL'.inv, (key _).mpr hψ₀, huniq⟩, ?_⟩
 
   intro ψ h hφ
-  haveI := hφ
+  have := hφ
   have hφb' : φb = ηL.hom ≫ (Modules.pushforward U.ι).map φ := Adjunction.homEquiv_unit _ _ _ _
   rw [huniq ψ h, hφb', Category.assoc]
   refine ⟨⟨ηL'.hom ≫ (Modules.pushforward U.ι).map (inv φ) ≫ ηL.inv, ?_, ?_⟩⟩
@@ -615,7 +603,7 @@ theorem solution
   have hϖirr : Irreducible ϖ := (IsDiscreteValuationRing.irreducible_iff_uniformizer ϖ).mpr hϖ
   have hϖ0 : ϖ ≠ 0 := hϖirr.ne_zero
 
-  haveI : IsLocalization.Away ϖ KK := by
+  have : IsLocalization.Away ϖ KK := by
     have hle : Submonoid.powers ϖ ≤ nonZeroDivisors R := by
       rintro y ⟨n, rfl⟩
       exact mem_nonZeroDivisors_of_ne_zero (pow_ne_zero n hϖ0)
@@ -626,8 +614,8 @@ theorem solution
     refine ⟨ϖ ^ n, ⟨n, rfl⟩, ⟨↑u⁻¹, ?_⟩⟩
     rw [hu, mul_assoc, mul_comm (ϖ ^ n), ← mul_assoc, Units.mul_inv, one_mul]
   let ι := Spec.map (CommRingCat.ofHom (algebraMap R KK))
-  haveI hιo : IsOpenImmersion ι := IsOpenImmersion.of_isLocalization ϖ (S := KK)
-  haveI : IsOpenImmersion gK := MorphismProperty.of_isPullback hgK.flip hιo
+  have hιo : IsOpenImmersion ι := IsOpenImmersion.of_isLocalization ϖ (S := KK)
+  have : IsOpenImmersion gK := MorphismProperty.of_isPullback hgK.flip hιo
 
   let r : Γ(Spec (CommRingCat.of R), ⊤) := (Scheme.ΓSpecIso (CommRingCat.of R)).inv ϖ
   have hb : (Spec (CommRingCat.of R)).basicOpen r = PrimeSpectrum.basicOpen (R := (CommRingCat.of R)) ϖ :=
@@ -639,7 +627,7 @@ theorem solution
     rw [hb]; rfl
   have hmem : ∀ x : X, x ∈ X.basicOpen (f.appTop r) ↔ f.base x ≠ IsLocalRing.closedPoint R := by
     intro x
-    rw [hU, ← SetLike.mem_coe, hbset, Set.mem_preimage, Set.mem_setOf_eq]
+    rw [hU, ← SetLike.mem_coe, hbset, Set.mem_preimage, Set.mem_ofPred_eq]
     constructor
     · intro hx heq
       apply hx
@@ -711,7 +699,7 @@ theorem solution
   classical
   obtain ⟨_, ⟨U, hU, rfl⟩, hyU, -⟩ :=
     X.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ y) isOpen_univ
-  letI algy := X.presheaf.algebra_section_stalk ⟨y, hyU⟩
+  let algy := X.presheaf.algebra_section_stalk ⟨y, hyU⟩
   have hLy := hU.isLocalization_stalk ⟨y, hyU⟩
   set q := hU.primeIdealOf ⟨y, hyU⟩ with hq
 
@@ -734,14 +722,14 @@ theorem solution
 
   have hLx : @IsLocalization.AtPrime _ _ (X.presheaf.stalk x) _ (X.presheaf.algebra_section_stalk ⟨x, hxU⟩) p₀.asIdeal _ :=
     hU.isLocalization_stalk' p₀ hxU
-  letI algx := X.presheaf.algebra_section_stalk ⟨x, hxU⟩
-  letI := (X.presheaf.stalkSpecializes h).hom.toAlgebra
+  let algx := X.presheaf.algebra_section_stalk ⟨x, hxU⟩
+  let := (X.presheaf.stalkSpecializes h).hom.toAlgebra
   have htower : ∀ a : Γ(X, U), algebraMap (X.presheaf.stalk y) (X.presheaf.stalk x) (algebraMap Γ(X, U) (X.presheaf.stalk y) a) =
       algebraMap Γ(X, U) (X.presheaf.stalk x) a := by
     intro a
     change (X.presheaf.stalkSpecializes h).hom ((X.presheaf.germ U y hyU).hom a) = (X.presheaf.germ U x hxU).hom a
     rw [← CommRingCat.comp_apply, TopCat.Presheaf.germ_stalkSpecializes]
-  haveI : IsScalarTower Γ(X, U) (X.presheaf.stalk y) (X.presheaf.stalk x) := IsScalarTower.of_algebraMap_eq (fun a => (htower a).symm)
+  have : IsScalarTower Γ(X, U) (X.presheaf.stalk y) (X.presheaf.stalk x) := IsScalarTower.of_algebraMap_eq (fun a => (htower a).symm)
   have hcompl : q.asIdeal.primeCompl ≤ p₀.asIdeal.primeCompl := fun s hs hs' => hs (hp₀q hs')
   have hN := IsLocalization.isLocalization_of_submonoid_le (S := X.presheaf.stalk y) (T := X.presheaf.stalk x)
     q.asIdeal.primeCompl p₀.asIdeal.primeCompl hcompl
@@ -830,7 +818,7 @@ theorem solution
     exact ⟨⟨hirr.genericPoint, hξ⟩, hZle (subset_closure (Set.mem_singleton _)), rfl⟩
   ·
     set ξ := hirr.genericPoint with hξdef
-    letI alg : Algebra R (X.presheaf.stalk ξ) :=
+    let alg : Algebra R (X.presheaf.stalk ξ) :=
       ((Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫ f.appTop ≫ X.presheaf.germ ⊤ ξ trivial).hom.toAlgebra
     have halg : X.fromSpecStalk ξ ≫ f = Spec.map (CommRingCat.ofHom (algebraMap R (X.presheaf.stalk ξ))) := by
       calc X.fromSpecStalk ξ ≫ f
@@ -848,8 +836,8 @@ theorem solution
     set tξ : X.presheaf.stalk ξ := algebraMap R (X.presheaf.stalk ξ) ϖ with htξ
     have hdom : IsDomain (X.presheaf.stalk ξ) :=
       (AlgebraicGeometry.Smooth.isDomain_and_isIntegrallyClosed_stalk_of_isDiscreteValuationRing R f ξ).1
-    haveI := hdom
-    haveI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+    have := hdom
+    have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
 
     have hgerm : ∀ (x : X) (hx : x ⤳ ξ), (X.presheaf.stalkSpecializes hx) tξ =
         (X.presheaf.germ ⊤ x trivial) (f.appTop ((Scheme.ΓSpecIso (CommRingCat.of R)).inv ϖ)) := by
@@ -872,7 +860,7 @@ theorem solution
       have hbset : ((f ⁻¹ᵁ ((Spec (CommRingCat.of R)).basicOpen ((Scheme.ΓSpecIso (CommRingCat.of R)).inv ϖ)) : X.Opens) :
           Set X) = f.base ⁻¹' {p | ϖ ∉ p.asIdeal} := by
         rw [hb]; rfl
-      rw [hU, ← SetLike.mem_coe, hbset, Set.mem_preimage, Set.mem_setOf_eq]
+      rw [hU, ← SetLike.mem_coe, hbset, Set.mem_preimage, Set.mem_ofPred_eq]
       intro hmemϖ
       apply hne'
       apply PrimeSpectrum.ext
@@ -882,10 +870,10 @@ theorem solution
       exact ((IsLocalRing.maximalIdeal.isMaximal R).eq_of_le (f.base x).isPrime.ne_top hle).symm
 
     have hmax : IsLocalRing.maximalIdeal (X.presheaf.stalk ξ) = Ideal.span {tξ} := by
-      haveI := hprime
+      have := hprime
       obtain ⟨x, hx, hloc⟩ := AlgebraicGeometry.Scheme.exists_specializes_isLocalization_atPrime_stalk ξ (Ideal.span {tξ})
-      letI algx := (X.presheaf.stalkSpecializes hx).hom.toAlgebra
-      haveI := hloc
+      let algx := (X.presheaf.stalkSpecializes hx).hom.toAlgebra
+      have := hloc
       have hnu : ¬ IsUnit ((X.presheaf.stalkSpecializes hx) tξ) := by
         intro hu
         have h1 := (IsLocalization.AtPrime.isUnit_to_map_iff (X.presheaf.stalk x) (Ideal.span {tξ}) tξ).mp hu
@@ -979,7 +967,7 @@ theorem solution
   set tW : Γ(X, W₁) := X.presheaf.map (homOfLE (le_top (a := W₁))).op t with htW
   have hbo : X.basicOpen tW = W₁ ⊓ X.basicOpen t := by
     rw [htW]; exact X.basicOpen_res t (homOfLE (le_top (a := W₁))).op
-  haveI : IsLocalization.Away tW Γ(X, X.basicOpen tW) := hW₁aff.isLocalization_basicOpen tW
+  have : IsLocalization.Away tW Γ(X, X.basicOpen tW) := hW₁aff.isLocalization_basicOpen tW
   have hle : X.basicOpen tW ≤ W ⊓ X.basicOpen t := by rw [hbo]; exact inf_le_inf_right _ hW₁W
   set u₁ : Γ(X, X.basicOpen tW) := X.presheaf.map (homOfLE hle).op u with hu₁
   have hu₁u : IsUnit u₁ := hu.map _
@@ -1015,7 +1003,7 @@ theorem solution
     rw [← hγcc', h0, zero_mul]
   obtain ⟨b, w, hw⟩ := IsDiscreteValuationRing.eq_unit_mul_pow_irreducible hγc hirr
 
-  obtain ⟨Uw, hξUw, sw, hsw⟩ := TopCat.Presheaf.germ_exist (x := ξ) X.presheaf (↑w)
+  obtain ⟨Uw, hξUw, sw, hsw⟩ := TopCat.Presheaf.exists_germ_eq (x := ξ) X.presheaf (↑w)
   obtain ⟨Uw', iw, hξUw', hswu⟩ := RingedSpace.isUnit_res_of_isUnit_germ X.toLocallyRingedSpace.toRingedSpace Uw sw ξ hξUw
     (by rw [hsw]; exact Units.isUnit w)
 
@@ -1507,7 +1495,7 @@ theorem solution
     have hxV : V.ι.base x ∈ (V : X.Opens) := by
       rw [← SetLike.mem_coe, ← Scheme.Opens.range_ι]; exact ⟨x, rfl⟩
     rcases hxV with hx | hx
-    · exact ⟨true, by simp only [Uc, if_true]; exact hx⟩
+    · exact ⟨true, by simp only [Uc, ite_true]; exact hx⟩
     · exact ⟨false, by simp only [Uc]; exact hx⟩
   have himU : ∀ O : S.Opens, O ≤ Uc true → V.ι ''ᵁ O ≤ U := by
     intro O hO
@@ -1545,11 +1533,11 @@ theorem solution
     rw [conv_apply, conv_apply]
     by_cases hOU : V.ι ''ᵁ O ≤ U
     · have hO'U : V.ι ''ᵁ O' ≤ U := hh'.trans hOU
-      rw [dif_pos hOU, dif_pos hO'U, hfφ']
+      rw [dite_eq_left hOU, dite_eq_left hO'U, hfφ']
     · by_cases hO'U : V.ι ''ᵁ O' ≤ U
-      · rw [dif_neg hOU, dif_pos hO'U, hfv _ _ (hcase O hO hOU) hh',
+      · rw [dite_eq_right hOU, dite_eq_left hO'U, hfv _ _ (hcase O hO hOU) hh',
           ← hagree _ hO'U (hh'.trans (hcase O hO hOU))]
-      · rw [dif_neg hOU, dif_neg hO'U, hfv]
+      · rw [dite_eq_right hOU, dite_eq_right hO'U, hfv]
   obtain ⟨F, -⟩ := LineBundleIsoGluing.exists_iso_forall_app_eq_of_iSup_eq_top (L.restrict V.ι) (L'.restrict V.ι) Uc hUc f hf
 
   refine ⟨V, le_sup_left, le_sup_right (α := X.Opens) hξ', ⟨?_⟩⟩
@@ -1644,7 +1632,7 @@ theorem solution
   classical
   obtain ⟨ϖ, hϖirr⟩ := IsDiscreteValuationRing.exists_irreducible R
   have hϖ : IsLocalRing.maximalIdeal R = Ideal.span {ϖ} := hϖirr.maximalIdeal_eq
-  haveI : Smooth f := hsm
+  have : Smooth f := hsm
 
   obtain ⟨hmem, ⟨e₀⟩⟩ :=
     AlgebraicGeometry.Scheme.Modules.nonempty_pullback_basicOpen_iso_of_nonempty_pullback_iso_of_isFractionRing
@@ -1653,8 +1641,8 @@ theorem solution
   obtain ⟨ξ, hξ, hcomp, hdom, hdvr, hmax⟩ :=
     AlgebraicGeometry.Smooth.exists_isDiscreteValuationRing_stalk_maximalIdeal_eq_span_germ_of_isIrreducible_fibre
       R ϖ hϖ f (hirr _)
-  haveI := hdom
-  haveI := hdvr
+  have := hdom
+  have := hdvr
 
   obtain ⟨V, hUV, hξV, ⟨eV⟩⟩ :=
     AlgebraicGeometry.Scheme.Modules.IsInvertible.exists_basicOpen_le_mem_nonempty_pullback_iso_of_isDiscreteValuationRing_stalk
@@ -1671,12 +1659,12 @@ theorem solution
       rw [hz]
       exact hξV
 
-  haveI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   have hX := fun x => AlgebraicGeometry.Smooth.isDomain_and_isIntegrallyClosed_stalk_of_isDiscreteValuationRing R f x
   obtain ⟨⟨ψ, hψ, -⟩, hiso⟩ :=
     AlgebraicGeometry.Scheme.Modules.IsInvertible.existsUnique_pullback_map_eq_of_isIntegrallyClosed_stalk
       hX V hdim hM hM' eV.hom
-  haveI : IsIso ψ := hiso ψ hψ inferInstance
+  have : IsIso ψ := hiso ψ hψ inferInstance
   exact ⟨asIso ψ⟩
 end S_AlgebraicGeometry_Scheme_Modules_IsInvertible_nonempty_iso_of_nonempty_pullback_iso_of_isDiscreteValuationRing
 end FermatProofs
@@ -1753,7 +1741,7 @@ theorem inv_natural (G : RelativeGroupLaw S f) {T T' : Scheme.{u}} (t : T ⟶ Sp
     (t'' : T' ⟶ Spec (CommRingCat.of S)) (ψ : T' ⟶ T) (hψ : ψ ≫ t = t'') (x : SchemeHomOver t f) :
     GoodReductionJacobian.schemeHomOverComp ψ hψ (G.inv t x) =
       G.inv t'' (GoodReductionJacobian.schemeHomOverComp ψ hψ x) := by
-  letI := G.pointGroup t; letI := G.pointGroup t''
+  let := G.pointGroup t; let := G.pointGroup t''
   exact map_inv (transitionHom G t t'' ψ hψ) x
 
 variable {S' : Type u} [CommRing S'] {A' : Scheme.{u}} {f' : A' ⟶ Spec (CommRingCat.of S')}
@@ -1792,15 +1780,15 @@ theorem pushAlong_mul {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of S')) (P 
 include hom in
 theorem pushAlong_one {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of S')) :
     pushAlong ψ u hu t' (L'.one t') = L.one (t' ≫ ψ) := by
-  letI := L'.pointGroup t'
-  letI := L.pointGroup (t' ≫ ψ)
+  let := L'.pointGroup t'
+  let := L.pointGroup (t' ≫ ψ)
   exact map_one (pushHom L L' ψ u hu hom t')
 
 include hom in
 theorem pushAlong_inv {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of S')) (P : SchemeHomOver t' f') :
     pushAlong ψ u hu t' (L'.inv t' P) = L.inv (t' ≫ ψ) (pushAlong ψ u hu t' P) := by
-  letI := L'.pointGroup t'
-  letI := L.pointGroup (t' ≫ ψ)
+  let := L'.pointGroup t'
+  let := L.pointGroup (t' ≫ ψ)
   exact map_inv (pushHom L L' ψ u hu hom t') P
 
 include hom in
@@ -2268,17 +2256,17 @@ theorem solution
     rw [show q₁ ≫ fK = q₂ ≫ fK from pullback.condition, show p₁ ≫ f = p₂ ≫ f from pullback.condition]
     exact hPP₀.paste_vert hgK
 
-  haveI : Smooth f := hA.smooth
-  haveI : IsProper f := hA.proper
-  haveI : GeometricallyIrreducible f := by
+  have : Smooth f := hA.smooth
+  have : IsProper f := hA.proper
+  have : GeometricallyIrreducible f := by
     rw [GeometricallyIrreducible.iff_geometricallyIrreducible_fiber]
     intro s
     have hAs := hA.baseChange_of_field ((Spec (CommRingCat.of R)).fromSpecResidueField s)
-    haveI hGI : GeometricallyIntegral (pullback.snd f ((Spec (CommRingCat.of R)).fromSpecResidueField s)) :=
+    have hGI : GeometricallyIntegral (pullback.snd f ((Spec (CommRingCat.of R)).fromSpecResidueField s)) :=
       hAs.geometricallyIntegral
     show GeometricallyIrreducible (pullback.snd f ((Spec (CommRingCat.of R)).fromSpecResidueField s))
     infer_instance
-  haveI : GeometricallyIrreducible (p₁ ≫ f) := GeometricallyIrreducible.comp p₁ f
+  have : GeometricallyIrreducible (p₁ ≫ f) := GeometricallyIrreducible.comp p₁ f
   have hirr : ∀ s : ↥(Spec (CommRingCat.of R)), IsIrreducible ((p₁ ≫ f).base ⁻¹' {s}) := fun s =>
     (p₁ ≫ f).isIrreducible_preimage (p₁ ≫ f).isOpenMap isIrreducible_singleton
   obtain ⟨eFinal⟩ := Scheme.Modules.IsInvertible.nonempty_iso_of_nonempty_pullback_iso_of_isDiscreteValuationRing

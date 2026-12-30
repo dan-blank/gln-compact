@@ -1,9 +1,6 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoAffineOpenCover
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicGeometry.TwoChartCechSections
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.QuasiCoherent.BasicOpenLocalization
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_sectionsOf_overlap_linearEquiv_baseChange_of_isInvertible
 
@@ -119,7 +116,7 @@ theorem exists_pow_mul_eq_algebraMap {U V : X.Opens} (hU : IsAffineOpen U) (hV :
   set k : Γ(X, V) := algebraMap Γ(X, U) Γ(X, V) h with hk
   have hk' : k = X.presheaf.map (homOfLE hVU).op h := halg h
 
-  haveI := hU.isLocalization_basicOpen h
+  have := hU.isLocalization_basicOpen h
   obtain ⟨⟨a, ⟨_, n, rfl⟩⟩, hab⟩ :=
     IsLocalization.surj (Submonoid.powers h) (X.presheaf.map (homOfLE hDV).op b)
 
@@ -137,7 +134,7 @@ theorem exists_pow_mul_eq_algebraMap {U V : X.Opens} (hU : IsAffineOpen U) (hV :
   have hwD' : X.presheaf.map (homOfLE (X.basicOpen_le k)).op w = 0 := by
     rw [ring_map_irrel (homOfLE (X.basicOpen_le k)).op ((homOfLE hDV).op ≫ (homOfLE hkh).op),
       ← ring_map_map, hwD, map_zero]
-  haveI := hV.isLocalization_basicOpen k
+  have := hV.isLocalization_basicOpen k
   obtain ⟨⟨_, m, rfl⟩, hm⟩ :=
     (IsLocalization.map_eq_zero_iff (Submonoid.powers k) Γ(X, X.basicOpen k) w).mp hwD'
 
@@ -174,8 +171,8 @@ theorem exists_baseChange_equiv (M : X.Modules)
       ∀ m : Γ(M, U), e ((1 : Γ(X, V)) ⊗ₜ[Γ(X, U)] m) = M.presheaf.map (homOfLE hVU).op m := by
   classical
 
-  letI : Module Γ(X, U) Γ(M, V) := Module.compHom Γ(M, V) (algebraMap Γ(X, U) Γ(X, V))
-  haveI : IsScalarTower Γ(X, U) Γ(X, V) Γ(M, V) := IsScalarTower.of_algebraMap_smul fun _ _ => rfl
+  let : Module Γ(X, U) Γ(M, V) := Module.compHom Γ(M, V) (algebraMap Γ(X, U) Γ(X, V))
+  have : IsScalarTower Γ(X, U) Γ(X, V) Γ(M, V) := IsScalarTower.of_algebraMap_smul fun _ _ => rfl
 
   let res : Γ(M, U) →ₗ[Γ(X, U)] Γ(M, V) :=
     { toFun := fun m => M.presheaf.map (homOfLE hVU).op m
@@ -268,8 +265,8 @@ theorem solution
                 (𝒱.sectionsOf c M).M01),
       (∀ m, rbc0 ((1 : (𝒱.cover c).A01) ⊗ₜ[(𝒱.cover c).A0] m) = (𝒱.sectionsOf c M).r0 m) ∧
       (∀ m, rbc1 ((1 : (𝒱.cover c).A01) ⊗ₜ[(𝒱.cover c).A1] m) = (𝒱.sectionsOf c M).r1 m) := by
-  letI alg0 : Algebra (𝒱.cover c).A0 (𝒱.cover c).A01 := (𝒱.cover c).ρ0.toRingHom.toAlgebra
-  letI alg1 : Algebra (𝒱.cover c).A1 (𝒱.cover c).A01 := (𝒱.cover c).ρ1.toRingHom.toAlgebra
+  let alg0 : Algebra (𝒱.cover c).A0 (𝒱.cover c).A01 := (𝒱.cover c).ρ0.toRingHom.toAlgebra
+  let alg1 : Algebra (𝒱.cover c).A1 (𝒱.cover c).A01 := (𝒱.cover c).ρ1.toRingHom.toAlgebra
   obtain ⟨e0, he0⟩ := OverlapSectionsBaseChange.exists_baseChange_equiv (alg := alg0) M hM.exists_trivialization
     𝒱.isAffineOpen_U0 𝒱.isAffineOpen_inf inf_le_left (fun _ => rfl)
   obtain ⟨e1, he1⟩ := OverlapSectionsBaseChange.exists_baseChange_equiv (alg := alg1) M hM.exists_trivialization

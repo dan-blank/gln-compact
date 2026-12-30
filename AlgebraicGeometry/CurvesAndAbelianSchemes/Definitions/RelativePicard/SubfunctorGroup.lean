@@ -1,11 +1,5 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.SubfunctorRepresentability
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Subpresheaf
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.GroupObject
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.Monoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.Tensor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.ExistsInverse
 
@@ -138,13 +132,13 @@ def relSubPicCommGrpPresheaf (c : C ⟶ Spec (CommRingCat.of R)) (ε : SchemeHom
           induction y using Quotient.ind
           exact Quotient.sound (RigidifiedLineBundle.nonempty_tensor_pullbackAlong_iso _ _ _) }
   map_id X := by
-    letI := P.commGroupObj X
+    let := P.commGroupObj X
     refine CommGrpCat.hom_ext (MonoidHom.ext fun x => ?_)
     simp
   map_comp {X X' X''} φ ψ := by
-    letI := P.commGroupObj X
-    letI := P.commGroupObj X'
-    letI := P.commGroupObj X''
+    let := P.commGroupObj X
+    let := P.commGroupObj X'
+    let := P.commGroupObj X''
     refine CommGrpCat.hom_ext (MonoidHom.ext fun x => ?_)
     simp
 
@@ -172,9 +166,9 @@ theorem RepresentsRelSubPic.homEquiv_mul {P : SubPicGroupCondition c ε} {D : Re
     letI := h.grpObj
     letI := P.commGroupObj (Opposite.op T)
     h.representableBy.homEquiv (a * b) = h.representableBy.homEquiv a * h.representableBy.homEquiv b := by
-  letI := h.grpObj
-  letI := P.commGroupObj (Opposite.op T)
-  letI := P.commGroupObj (Opposite.op (Over.mk D.toBase ⊗ Over.mk D.toBase))
+  let := h.grpObj
+  let := P.commGroupObj (Opposite.op T)
+  let := P.commGroupObj (Opposite.op (Over.mk D.toBase ⊗ Over.mk D.toBase))
   have hμ := MonObj.ofRepresentableBy_mul (Over.mk D.toBase)
     ((relSubPicCommGrpPresheaf c ε P ⋙ forget₂ CommGrpCat GrpCat) ⋙ forget₂ GrpCat MonCat) h.grpRepresentableBy
 
@@ -197,9 +191,9 @@ theorem RepresentsRelSubPic.homEquiv_one {P : SubPicGroupCondition c ε} {D : Re
     letI := h.grpObj
     letI := P.commGroupObj (Opposite.op T)
     h.representableBy.homEquiv (1 : T ⟶ Over.mk D.toBase) = 1 := by
-  letI := h.grpObj
-  letI := P.commGroupObj (Opposite.op T)
-  letI := P.commGroupObj (Opposite.op (𝟙_ (Over (Spec (CommRingCat.of R)))))
+  let := h.grpObj
+  let := P.commGroupObj (Opposite.op T)
+  let := P.commGroupObj (Opposite.op (𝟙_ (Over (Spec (CommRingCat.of R)))))
   have hη := MonObj.ofRepresentableBy_one (Over.mk D.toBase)
     ((relSubPicCommGrpPresheaf c ε P ⋙ forget₂ CommGrpCat GrpCat) ⋙ forget₂ GrpCat MonCat) h.grpRepresentableBy
   have hη' : h.representableBy.homEquiv (η[Over.mk D.toBase]) = 1 := by
@@ -213,24 +207,24 @@ theorem RepresentsRelSubPic.isCommMonObj {P : SubPicGroupCondition c ε} {D : Re
     (h : RepresentsRelSubPic c ε P.toSubPicCondition D) :
     letI := h.grpObj
     IsCommMonObj (Over.mk D.toBase) := by
-  letI := h.grpObj
+  let := h.grpObj
   rw [isCommMonObj_iff_isMulCommutative]
   intro T
-  letI := P.commGroupObj (Opposite.op T)
+  let := P.commGroupObj (Opposite.op T)
   refine ⟨⟨fun a b => h.representableBy.homEquiv.injective ?_⟩⟩
   rw [h.homEquiv_mul, h.homEquiv_mul, mul_comm]
 
 theorem RepresentsRelSubPic.relativeGroupLaw_isCommutative {P : SubPicGroupCondition c ε}
     {D : RelativePic0Candidate R c} (h : RepresentsRelSubPic c ε P.toSubPicCondition D) :
     h.relativeGroupLaw.IsCommutative := by
-  letI := h.grpObj
+  let := h.grpObj
   intro T t x y
   exact relativeGroupLawOfGrpObj_mul_comm_of_isCommMonObj h.isCommMonObj t x y
 
 theorem RepresentsRelSubPic.relativeGroupLaw_one {P : SubPicGroupCondition c ε}
     {D : RelativePic0Candidate R c} (h : RepresentsRelSubPic c ε P.toSubPicCondition D) :
     (h.relativeGroupLaw.one (𝟙 _)).1 = D.zeroSection := by
-  letI := h.grpObj
+  let := h.grpObj
   have h1 := h.homEquiv_one (Over.mk (𝟙 _))
   have h2 : (1 : Over.mk (𝟙 (Spec (CommRingCat.of R))) ⟶ Over.mk D.toBase) =
       h.representableBy.homEquiv.symm ⟨relPicardPresheaf.unitClass c ε (Over.mk (𝟙 _)), P.unit_mem _⟩ := by

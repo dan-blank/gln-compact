@@ -1,7 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.FramedPolarisedAbelianScheme
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionsTensorBasic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveEmbeddings.MorphismFromSections
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_exists_projPresentation_isSectionBasis_of_finite_sections_of_forall_exists_isFrameOn
 
@@ -143,15 +142,15 @@ theorem solution
     (hgen : ∀ x : X, ∃ (s : Γ(𝓝, ⊤)) (U : X.Opens), x ∈ U ∧ Scheme.Modules.IsFrameOn s U) :
     ∃ (N : ℕ) (𝔓 : Scheme.Modules.ProjPresentation 𝓝 f N), Scheme.Modules.IsSectionBasis f 𝓝 𝔓.σ := by
   classical
-  letI instA : Algebra k Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ le_top).hom.toAlgebra
-  letI instM : Module k Γ(𝓝, ⊤) := Module.compHom _ (algebraMap k (X.presheaf.obj (op ⊤)))
-  haveI : Module.Finite k Γ(𝓝, ⊤) := hfin
+  let instA : Algebra k Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ le_top).hom.toAlgebra
+  let instM : Module k Γ(𝓝, ⊤) := Module.compHom _ (algebraMap k (X.presheaf.obj (op ⊤)))
+  have : Module.Finite k Γ(𝓝, ⊤) := hfin
   have hsmul : ∀ (c : k) (m : Γ(𝓝, ⊤)), c • m = (algebraMap k (X.presheaf.obj (op ⊤)) c) • m := fun _ _ => rfl
 
   obtain ⟨x₀⟩ := hX
-  haveI : Nontrivial Γ(𝓝, ⊤) := by
+  have : Nontrivial Γ(𝓝, ⊤) := by
     obtain ⟨s, U, hxU, hs⟩ := hgen x₀
-    haveI : Nontrivial Γ(X, U) := (X.presheaf.germ U x₀ hxU).hom.domain_nontrivial
+    have : Nontrivial Γ(X, U) := (X.presheaf.germ U x₀ hxU).hom.domain_nontrivial
     refine ⟨⟨s, 0, fun h0 => ?_⟩⟩
     have hb := hs (le_top : U ≤ ⊤) (le_refl U)
     have h10 : (1 : Γ(X, U)) = 0 := hb.1 (by simp only [h0, map_zero, smul_zero])

@@ -1,24 +1,5 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.MappingProperty
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.SubfunctorRepresentability
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.AlgebraicallyTrivial
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoAffineOpenCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicGeometry.TwoChartCechSections
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.CurveModel
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.AdelicIndex
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.Monoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.RelativeCartierDivisor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.IdealSheafModule
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.ThetaBundle
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RelativePicard.SectionTwistFibreCohomology
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.TwoAffineOpenCover.CohomologyFieldExtension
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.TwoAffineOpenCover.CohomologyOfIso
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.Tensor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleIdealSheaves.InverseModuleInvertible
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleIdealSheaves.SectionKernelInvertible
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RelativePicard.FibreCohomologyPullback
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleIdealSheaves.KernelPowerPullback
 section
@@ -60,9 +41,9 @@ theorem solution
   intro k _ s 𝒲
 
   have hsec : rigSection c t ε ≫ pullback.snd c t = 𝟙 _ := pullback.lift_snd _ _ _
-  haveI : MorphismProperty.IsStableUnderBaseChange (@SmoothOfRelativeDimension 1) :=
+  have : MorphismProperty.IsStableUnderBaseChange (@SmoothOfRelativeDimension 1) :=
     smoothOfRelativeDimension_isStableUnderBaseChange 1
-  haveI : SmoothOfRelativeDimension 1 (pullback.snd c t) :=
+  have : SmoothOfRelativeDimension 1 (pullback.snd c t) :=
     MorphismProperty.pullback_snd (P := @SmoothOfRelativeDimension 1) c t inferInstance
   have hI : (sectionIdeal c ε t).IsInvertible :=
     Scheme.Hom.isInvertible_ker_of_comp_eq_id (rigSection c t ε) hsec
@@ -106,7 +87,7 @@ theorem solution
     RelPicard.subsingleton_H1_and_finrank_H0_fibre_tensor_sectionTwist_of_fibrewiseAlgEquivZero_of_isAlgClosed
       R c ε g hg M hM r hr kb sb 𝒱
   refine ⟨?_, ?_⟩
-  · haveI : Subsingleton ((𝒲.pullback (fibreAt c t s) kb).sectionsOf
+  · have : Subsingleton ((𝒲.pullback (fibreAt c t s) kb).sectionsOf
         (pullback.snd (fibreAt c t s) (Scheme.TwoAffineOpenCover.specMap k kb))
         ((Scheme.Modules.pullback (pullback.fst (fibreAt c t s)
           (Scheme.TwoAffineOpenCover.specMap k kb))).obj (fibreModule c t s F))).H1 :=
@@ -208,11 +189,11 @@ theorem solution
     exact IsPullback.of_hasPullback c sK
 
   have hεc : ε.1 ≫ c = 𝟙 S := ε.2
-  haveI : IsClosedImmersion (ε.1 ≫ c) := by rw [hεc]; infer_instance
-  haveI : IsClosedImmersion ε.1 := IsClosedImmersion.of_comp ε.1 c
+  have : IsClosedImmersion (ε.1 ≫ c) := by rw [hεc]; infer_instance
+  have : IsClosedImmersion ε.1 := IsClosedImmersion.of_comp ε.1 c
   have hI : ε.1.ker.IsInvertible := Scheme.Hom.isInvertible_ker_of_comp_eq_id ε.1 hεc
-  haveI := smoothOfRelativeDimension_isStableUnderBaseChange 1
-  haveI : SmoothOfRelativeDimension 1 (pullback.snd c (𝟙 S)) :=
+  have := smoothOfRelativeDimension_isStableUnderBaseChange 1
+  have : SmoothOfRelativeDimension 1 (pullback.snd c (𝟙 S)) :=
     MorphismProperty.pullback_snd (P := @SmoothOfRelativeDimension 1) _ _ inferInstance
   have hσ : rigSection c (𝟙 S) ε ≫ pullback.snd c (𝟙 S) = 𝟙 S := by
     simp only [rigSection, pullback.lift_snd]
@@ -240,7 +221,7 @@ theorem solution
   obtain ⟨h1, h0⟩ :=
     RelPicard.subsingleton_H1_and_finrank_H0_fibre_tensor_sectionTwist_of_fibrewiseAlgEquivZero
       R c ε g hg (RigidifiedLineBundle.unit (c := c) (ε := ε) (𝟙 S)) (fibrewiseAlgEquivZero_unit (𝟙 S)) m hm K sK 𝒲
-  haveI := h1
+  have := h1
   exact ⟨eH1.toEquiv.subsingleton, eH0.finrank_eq.trans h0⟩
 end S_AlgebraicGeometry_SmoothProperCurve_subsingleton_H1_and_finrank_H0_sectionsOf_pullback_invModule_pow_ker
 end FermatProofs

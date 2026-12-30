@@ -1,10 +1,6 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Basic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.HilbertFunctor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.ChartIdealMembership
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.GradedRings.HomogeneousSpanDecomposition
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.IdealSheafClearDenominators
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_ProjSpace_eq_ker_of_ideal_basicOpen_eq_span_of_isClosedImmersion
 
@@ -90,7 +86,7 @@ theorem solution
                   den_mem := ⟨d, rfl⟩ }) }) :
     𝓘 = ι.ker := by
   classical
-  haveI : IsClosedImmersion ι := hι
+  have : IsClosedImmersion ι := hι
   have hXmem : ∀ k : Fin (n + 1), (X k : MvPolynomial (Fin (n + 1)) A) ∈ MvPolynomial.homogeneousSubmodule (Fin (n + 1)) A 1 :=
     ProjSpace.X_mem_one A n
 
@@ -120,14 +116,14 @@ theorem solution
       apply HomogeneousLocalization.val_injective
       rw [val_sum, val_frac, hFeq, mk_sum]
       refine Finset.sum_congr rfl fun G hG => ?_
-      simp only [Tm, dif_pos hG]
+      simp only [Tm, dite_eq_left hG]
       rw [HomogeneousLocalization.val_mul, val_frac, val_frac, Localization.mk_mul]
       congr 1
       exact Subtype.ext (by simp [← pow_add, Nat.sub_add_cancel (hprops G hG).1])
     show ι.app _ ((Proj.awayToSection (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) A) (X i)) (frac i d F hF)) = 0
     rw [hdecomp, map_sum, map_sum]
     refine Finset.sum_eq_zero fun G hG => ?_
-    simp only [Tm, dif_pos hG]
+    simp only [Tm, dite_eq_left hG]
     rw [map_mul, map_mul]
 
     have hG0 : ι.app _ ((Proj.awayToSection (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) A) (X i)) (frac i (e G) G (hprops G hG).2.1)) = 0 := by

@@ -29,7 +29,7 @@ theorem solution
     have h' : f ∈ nilradical A := h
     exact nilradical_le_prime P.asIdeal h')
   rw [Ideal.radical_eq_jacobson, Ideal.jacobson, Submodule.mem_sInf] at hfrad
-  push_neg at hfrad
+  push Not at hfrad
   obtain ⟨M, ⟨-, hM⟩, hfM⟩ := hfrad
   have hMU : (⟨M, hM.isPrime⟩ : PrimeSpectrum A) ∈ U := by
     by_contra h

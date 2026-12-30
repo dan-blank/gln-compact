@@ -1,30 +1,17 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisedAbelianScheme
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Algebra.DirectLimit
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.ProjPresentation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Basic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackLocalSection
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionsTensor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionZeroScheme
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.Monoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GroupLawDescent.JacobianAbelianSchemeFinitelyGeneratedModel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Descent.LineBundleDirectLimit
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafSections.DirectLimit
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Limits.OpenCoverDirectLimit
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveEmbeddings.MorphismFromSections
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjPresentation.BaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjPresentation.TransportIso
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjPresentation.DeterminedBySectionsUniverse
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.BaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Descent.ClosedImmersionQuasiCompactModel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ZeroScheme.FrameOffSupport
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ZeroScheme.IdealPullback
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ZeroScheme.PrincipalIdealOnFrame
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModulePullback.UnitIsoLocalSection
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModuleTensor.ZeroSchemeIdealIso
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_GoodReductionJacobian_AbelianSchemePropertyBundle_exists_fg_subalgebra_abelianScheme_closedImmersionBySections_pullback_iso
 attribute [-instance] AlgebraicGeometry.SubalgebraStages.compactSpace_pullback AlgebraicGeometry.SubalgebraStages.quasiSeparatedSpace_pullback AlgebraicGeometry.SubalgebraStages.compactSpace_obj AlgebraicGeometry.SubalgebraStages.quasiSeparatedSpace_obj AlgebraicGeometry.SubalgebraStages.quasiCompact_snd AlgebraicGeometry.SubalgebraStages.isAffineHom_leg AlgebraicGeometry.SubalgebraStages.isAffineHom_trans AlgebraicGeometry.SubalgebraStages.isAffineHom_diagram_map AlgebraicGeometry.SubalgebraStages.quasiSeparated_snd AlgebraicGeometry.SubalgebraStages.isCofiltered_op AlgebraicGeometry.OModulePresheaf.isScalarTower AlgebraicGeometry.Scheme.OrderedAffineCover.instLinearOrder AlgebraicGeometry.OModulePresheaf.module AlgebraicGeometry.Scheme.OrderedAffineCover.instFintype AlgebraicGeometry.Scheme.OrderedAffineCover.instFintypeIdx AlgebraicGeometry.OModulePresheaf.addCommGroup AlgebraicGeometry.Scheme.OrderedAffineCover.instDecidableEqIdx AlgebraicGeometry.OModulePresheaf.moduleSections TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup
@@ -306,7 +293,7 @@ theorem exists_stage_cover [QuasiCompact f₀] [QuasiSeparated f₀]
     (j : FinitelyGeneratedStages.Idx R) (hij : i₀ R hR ≤ j) {κ : Type} (U : κ → (pullback f₀ (ιst R hR j hij)).Opens)
     (hcov : (⨆ l, (cst R hR f₀ p gA hg j hij) ⁻¹ᵁ U l) = ⊤) :
     ∃ (j' : FinitelyGeneratedStages.Idx R) (hjj' : j ≤ j'), (⨆ l, (trans R hR f₀ j j' hij hjj') ⁻¹ᵁ U l) = ⊤ := by
-  haveI : Nonempty (FinitelyGeneratedStages.Idx R) := FinitelyGeneratedStages.nonempty R hR
+  have : Nonempty (FinitelyGeneratedStages.Idx R) := FinitelyGeneratedStages.nonempty R hR
   have hc := isPullback_baseChangeComparison (ιst R hR j hij) p _ _ (specLeg_ιst R hR j hij) gA hg
   let U' : ULift.{u, 0} κ → (pullback f₀ (ιst R hR j hij)).Opens := fun l => U l.down
   have hcovU' : (⨆ l, (cst R hR f₀ p gA hg j hij) ⁻¹ᵁ U' l) = ⊤ := by
@@ -681,7 +668,7 @@ theorem stage_tail (hg : IsPullback gA p f₀ (Spec.map (CommRingCat.ofHom R.val
           pullback (ProjSpace.π ↥T N') (Spec.map (CommRingCat.ofHom (algebraMap ↥T k))),
         mA ≫ pullback.fst _ _ = pullback.fst _ _ ≫ 𝔓.toProj → mA ≫ pullback.snd _ _ = pullback.snd _ _ →
         IsClosedImmersion mA := by
-  haveI : Nonempty (FinitelyGeneratedStages.Idx R) := FinitelyGeneratedStages.nonempty R hR
+  have : Nonempty (FinitelyGeneratedStages.Idx R) := FinitelyGeneratedStages.nonempty R hR
 
   obtain ⟨e, he⟩ := hsec (cst R hR f₀ p gA hg j hij)
     (baseChangeComparison_fst (ιst R hR j hij) p _ _ (specLeg_ιst R hR j hij) gA hg)
@@ -716,7 +703,7 @@ theorem stage_tail (hg : IsPullback gA p f₀ (Spec.map (CommRingCat.ofHom R.val
     exact compIso_hom_app_pullbackGlobalSection _ _ _ e₁ (t i)
   have heq : 𝔓''.toProj = 𝔓'.toProj :=
     AlgebraicGeometry.Scheme.Modules.ProjPresentation.toProj_eq_of_forall_sections_eq_univ 𝔓'' 𝔓' hσ''
-  haveI : IsClosedImmersion 𝔓k.toProj := by rw [← h𝔓''π, heq]; infer_instance
+  have : IsClosedImmersion 𝔓k.toProj := by rw [← h𝔓''π, heq]; infer_instance
 
   exact ⟨j'.1, j'.2.2, j'.2.1, N, 𝔓,
     isClosedImmersion_of_comm_of_isPullback_toProj (pullback.snd f₀ (ιst R hR j' (hij.trans hjj'))) p
@@ -762,10 +749,10 @@ theorem fg_restrictScalars' (L : Type u) [CommRing L] (T : Subalgebra ℤ L) (T'
 
 theorem quasiCompact_quasiSeparated_finiteType_of_comp_eq {W V B : Scheme.{u}} (m : W ⟶ V) (v : V ⟶ B) (w : W ⟶ B) (hw : m ≫ v = w)
     [IsProper w] [IsSeparated v] : QuasiCompact m ∧ QuasiSeparated m ∧ LocallyOfFiniteType m := by
-  haveI : IsProper (m ≫ v) := by rw [hw]; infer_instance
-  haveI : QuasiCompact (m ≫ v) := inferInstance
-  haveI : QuasiSeparated (m ≫ v) := inferInstance
-  haveI : LocallyOfFiniteType (m ≫ v) := inferInstance
+  have : IsProper (m ≫ v) := by rw [hw]; infer_instance
+  have : QuasiCompact (m ≫ v) := inferInstance
+  have : QuasiSeparated (m ≫ v) := inferInstance
+  have : LocallyOfFiniteType (m ≫ v) := inferInstance
   exact ⟨QuasiCompact.of_comp m v, QuasiSeparated.of_comp m v, locallyOfFiniteType_of_comp m v⟩
 
 theorem isClosedImmersion_toProj_of_forall {T T' : Type u} [CommRing T] [CommRing T'] [Algebra T T']
@@ -832,7 +819,7 @@ theorem abelianSchemeData_of_isPullback {R R' S : Type u} [CommRing R] [CommRing
             ⟨y.1 ≫ baseChangeComparison ι p j j' hj gA hg, by rw [Category.assoc, hg'.w, ← Category.assoc, y.2]⟩).1) ∧
       Nonempty ((Scheme.Modules.pullback (baseChangeComparison ι p j j' hj gA hg)).obj
           ((Scheme.Modules.pullback (pullback.fst f₀ ι)).obj M₀) ≅ pol) := by
-  haveI := hgc
+  have := hgc
   obtain ⟨epol⟩ := hpoliso
   refine ⟨abelianSchemePropertyBundle_baseChange₃ ι hb (L₀.baseChange ι), geometricallyConnected_baseChangeStr ι,
     hM.pullback _, isPullback_baseChangeComparison ι p j j' hj gA hg,
@@ -882,9 +869,9 @@ theorem stageB {S : Type u} [CommRing S] (R : Subalgebra ℤ S) (hR : R.FG)
             ⟨y.1 ≫ gA, by rw [Category.assoc, hg.w, ← Category.assoc, y.2]⟩).1) ∧
       Nonempty ((Scheme.Modules.pullback gA).obj M₀ ≅ pol) := by
   classical
-  haveI := hgc₁
-  haveI := hb₁.proper
-  haveI : Nonempty (FinitelyGeneratedStages.Idx R) := FinitelyGeneratedStages.nonempty R hR
+  have := hgc₁
+  have := hb₁.proper
+  have : Nonempty (FinitelyGeneratedStages.Idx R) := FinitelyGeneratedStages.nonempty R hR
   have h𝓛 := polarization_condition.pullback hg₁.isoPullback.inv
   obtain ⟨j, hij, 𝓛j, h𝓛j, hcmp⟩ :=
     AlgebraicGeometry.Scheme.Modules.exists_isInvertible_nonempty_pullback_iso_of_isInvertible_of_isDirectLimit
@@ -928,7 +915,7 @@ theorem stageD {S : Type u} [CommRing S] (R : Subalgebra ℤ S) (hR : R.FG)
           pullback (ProjSpace.π ↥T N') (Spec.map (CommRingCat.ofHom (algebraMap ↥T S))),
         mA ≫ pullback.fst _ _ = pullback.fst _ _ ≫ 𝔓.toProj → mA ≫ pullback.snd _ _ = pullback.snd _ _ →
         IsClosedImmersion mA := by
-  haveI : Nonempty (FinitelyGeneratedStages.Idx R) := FinitelyGeneratedStages.nonempty R hR
+  have : Nonempty (FinitelyGeneratedStages.Idx R) := FinitelyGeneratedStages.nonempty R hR
   obtain ⟨j, hij, t, hsec⟩ :=
     AlgebraicGeometry.Scheme.Modules.IsInvertible.exists_forall_app_unit_eq_of_isDirectLimit
       (FinitelyGeneratedStages.φ R) (FinitelyGeneratedStages.g R) (FinitelyGeneratedStages.isDirectLimit R hR) (⟨R, hR, le_rfl⟩ : FinitelyGeneratedStages.Idx R)
@@ -955,20 +942,20 @@ theorem approx (L : RelativeGroupLaw S f) (hA : AbelianSchemePropertyBundle S f)
       Nonempty ((Scheme.Modules.pullback gA).obj 𝓛₀ ≅ 𝓛) := by
   classical
 
-  haveI : IsNoetherianRing ↥(⊥ : Subalgebra ℤ S) := (bot_noetherian_finiteType S).1
+  have : IsNoetherianRing ↥(⊥ : Subalgebra ℤ S) := (bot_noetherian_finiteType S).1
   obtain ⟨T₁, hT₁, -, A₁, f₁, L₁, π, hπ, hb₁, hgc₁, hcomm₁, hmulc₁⟩ :=
     GoodReductionJacobian.RelativeGroupLaw.exists_fg_subalgebra_abelianSchemePropertyBundle_isPullback_of_isNoetherianRing
       (A₀ := ↥(⊥ : Subalgebra ℤ S)) L hA ∅
 
   obtain ⟨R, hR, A₀, f₀, L₀, hb, hgc, M₀, hM, gA, hg, hcomm, hmulc, hpoliso⟩ :=
     stageB (T₁.restrictScalars ℤ) (fg_restrictScalars_bot T₁ hT₁) f₁ L₁ hb₁ hgc₁ L π hπ hcomm₁ hmulc₁ 𝓛 hinv
-  haveI := hgc
-  haveI := hb.proper
+  have := hgc
+  have := hb.proper
   obtain ⟨epol⟩ := hpoliso
 
   obtain ⟨N, 𝔓X, hci⟩ := hva
   obtain ⟨𝔓', h𝔓'π, -⟩ := AlgebraicGeometry.Scheme.Modules.ProjPresentation.exists_of_iso 𝔓X epol.symm
-  haveI : IsClosedImmersion 𝔓'.toProj := by rw [h𝔓'π]; exact hci
+  have : IsClosedImmersion 𝔓'.toProj := by rw [h𝔓'π]; exact hci
   obtain ⟨T, hRT, hT, N', 𝔓, hAT⟩ := stageD R hR f₀ M₀ hM f gA hg 𝔓'
 
   have hjT : Spec.map (CommRingCat.ofHom T.val.toRingHom) ≫
@@ -977,13 +964,13 @@ theorem approx (L : RelativeGroupLaw S f) (hA : AbelianSchemePropertyBundle S f)
   obtain ⟨hbT, hgcT, hMT, hgT, hcommT, hmulcT, hpolisoT⟩ :=
     abelianSchemeData_of_isPullback (Spec.map (CommRingCat.ofHom (Subalgebra.inclusion hRT).toRingHom)) _ _ hjT L₀ L 𝓛 hb hgc M₀ hM gA hg
       hcomm hmulc ⟨epol⟩
-  haveI := hgcT
-  haveI := hbT.proper
+  have := hgcT
+  have := hbT.proper
 
   obtain ⟨hqc, hqs, hloft⟩ := quasiCompact_quasiSeparated_finiteType_of_comp_eq 𝔓.toProj (ProjSpace.π ↥T N') _ 𝔓.toProj_π
-  haveI := hqc
-  haveI := hqs
-  haveI := hloft
+  have := hqc
+  have := hqs
+  have := hloft
 
   obtain ⟨T', hT', -, H'⟩ :=
     AlgebraicGeometry.IsClosedImmersion.exists_fg_subalgebra_of_isClosedImmersion_pullback_map_of_quasiCompact

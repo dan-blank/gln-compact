@@ -1,25 +1,10 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.OrderedAffineCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoAffineOpenCover
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.NilpotentLiftLocal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.NilpotentThickenings.PullbackSpecQuotient
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.CoverComap
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Hom
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Deformations.SmallExtensionPairRing
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Deformations.SmallExtensionTangentCoordinates
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Deformations.TangentCoordinatesInChart
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Algebra.PointDerivations
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.GlobalFunctions.JacobianGlobalFunctionsOfFibre
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.GroupLawLifting.JacobianPointedMultiplicationLift
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.GroupLawLifting.JacobianResidueObstructionCocycle
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.GroupLawLifting.JacobianResidueLiftOfCoboundary
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.CoboundaryOfSliceCoboundaries
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.OrderedAffineCover.IntersectionSectionsBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.AbelianSchemes.JacobianPullback
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.LocalRings.ResidueSmallExtensionKernel
 section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_orderedAffineCover_lift_mul_of_smooth
@@ -73,11 +58,11 @@ theorem lift_basicOpen (π : T' →+* T) (hπ : Function.Surjective π) (hker : 
         (algebraMap Γ(P, Q) (Localization.Away a)) Ideal.le_comap_map)) ≫ εQ.hom ≫ (G ⁻¹ᵁ Q).ι ≫ μ) :
     ∃ m : (↑(P.basicOpen a) : Scheme.{u}) ⟶ A,
       m ≫ f = (P.basicOpen a).ι ≫ p ∧ G ∣_ (P.basicOpen a) ≫ m = (G ⁻¹ᵁ (P.basicOpen a)).ι ≫ μ := by
-  letI iQ := Scheme.TwoAffineOpenCover.algebraOfHom p Q
-  letI iD := Scheme.TwoAffineOpenCover.algebraOfHom p (P.basicOpen a)
+  let iQ := Scheme.TwoAffineOpenCover.algebraOfHom p Q
+  let iD := Scheme.TwoAffineOpenCover.algebraOfHom p (P.basicOpen a)
   have hD : IsAffineOpen (P.basicOpen a) := hQ.basicOpen a
-  haveI := hQ.isLocalization_basicOpen a
-  haveI : IsClosedImmersion G :=
+  have := hQ.isLocalization_basicOpen a
+  have : IsClosedImmersion G :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @IsClosedImmersion) hG.flip
       (IsClosedImmersion.spec_of_surjective _ hπ)
 
@@ -189,7 +174,7 @@ theorem chart_lifts (π : T' →+* T) (hπ : Function.Surjective π) (hker : IsN
     ∃ (ι : Type u) (a : ι → Γ(P, Q)) (c : ι →₀ Γ(P, Q)), (c.sum fun i r => r • a i) = 1 ∧
       ∀ i, ∃ m : (↑(P.basicOpen (a i)) : Scheme.{u}) ⟶ A,
         m ≫ f = (P.basicOpen (a i)).ι ≫ p ∧ G ∣_ (P.basicOpen (a i)) ≫ m = (G ⁻¹ᵁ (P.basicOpen (a i))).ι ≫ μ := by
-  letI iQ := Scheme.TwoAffineOpenCover.algebraOfHom p Q
+  let iQ := Scheme.TwoAffineOpenCover.algebraOfHom p Q
   obtain ⟨hJ, εQ, hεQ⟩ :=
     AlgebraicGeometry.IsPullback.exists_iso_Spec_quotient_comp_morphismRestrict_eq π hπ hker p p₀ G hG Q hQ
   have hx₀ : (εQ.hom ≫ (G ⁻¹ᵁ Q).ι ≫ μ) ≫ f =
@@ -231,7 +216,7 @@ theorem cover_lifts (π : T' →+* T) (hπ : Function.Surjective π) (hker : IsN
   choose m hm1 hm2 using mdata
 
   let I : Type u := Σ j : ↥t, ↥(c j).support
-  letI : LinearOrder I := LinearOrder.lift' (Fintype.equivFin I) (Fintype.equivFin I).injective
+  let : LinearOrder I := LinearOrder.lift' (Fintype.equivFin I) (Fintype.equivFin I).injective
   have hcov : ⨆ i : I, P.basicOpen (a i.1 i.2.1) = ⊤ := by
     rw [← top_le_iff]
     intro x _
@@ -267,9 +252,9 @@ theorem solution
         = ((pullback.lift (pullback.fst f₀ f₀ ≫ g) (pullback.snd f₀ f₀ ≫ g)
               (by rw [Category.assoc, Category.assoc, hg.w, ← Category.assoc, ← Category.assoc, pullback.condition])) ⁻¹ᵁ (𝒲.U i)).ι ≫
           (L₀.mul (pullback.fst f₀ f₀ ≫ f₀) ⟨pullback.fst f₀ f₀, rfl⟩ ⟨pullback.snd f₀ f₀, pullback.condition.symm⟩).1 ≫ g) := by
-  haveI := hs
-  haveI := hp
-  haveI : CompactSpace ↥A := QuasiCompact.compactSpace_of_compactSpace f
+  have := hs
+  have := hp
+  have : CompactSpace ↥A := QuasiCompact.compactSpace_of_compactSpace f
   have hG := MulLiftAffineCover.isPullback_prodMap (Spec.map (CommRingCat.ofHom π)) f f₀ g hg
     (by rw [Category.assoc, Category.assoc, hg.w, ← Category.assoc, ← Category.assoc, pullback.condition])
   have hμ : ((L₀.mul (pullback.fst f₀ f₀ ≫ f₀) ⟨pullback.fst f₀ f₀, rfl⟩
@@ -367,9 +352,9 @@ theorem solution
       rw [hp₂a, ← haK.w]; exact hM
     exact ((IsPullback.paste_horiz_iff haK (by rw [hp₁x, hp₂x])).mp hM').flip
 
-  haveI : IsSeparated xK := MorphismProperty.of_isPullback haK inferInstance
-  haveI : IsSeparated p₁ := MorphismProperty.of_isPullback hP.flip inferInstance
-  haveI : IsSeparated p₂ := MorphismProperty.of_isPullback hP inferInstance
+  have : IsSeparated xK := MorphismProperty.of_isPullback haK inferInstance
+  have : IsSeparated p₁ := MorphismProperty.of_isPullback hP.flip inferInstance
+  have : IsSeparated p₂ := MorphismProperty.of_isPullback hP inferInstance
 
   have we : (Spec.map (CommRingCat.ofHom r) ≫ e) ≫ f = 𝟙 _ ≫ Spec.map (CommRingCat.ofHom r) := by
     rw [Category.assoc, he, Category.comp_id, Category.id_comp]
@@ -386,10 +371,10 @@ theorem solution
   have hiY₁ : iY ≫ p₁ = xK ≫ eK := hP.lift_fst _ _ _
   have hiY₂ : iY ≫ p₂ = 𝟙 AK := hP.lift_snd _ _ _
   have hiXc : IsClosedImmersion iX := by
-    haveI : IsClosedImmersion (iX ≫ p₁) := by rw [hiX₁]; infer_instance
+    have : IsClosedImmersion (iX ≫ p₁) := by rw [hiX₁]; infer_instance
     exact IsClosedImmersion.of_comp iX p₁
   have hiYc : IsClosedImmersion iY := by
-    haveI : IsClosedImmersion (iY ≫ p₂) := by rw [hiY₂]; infer_instance
+    have : IsClosedImmersion (iY ≫ p₂) := by rw [hiY₂]; infer_instance
     exact IsClosedImmersion.of_comp iY p₂
 
   have hslX : iX ≫ πP = aK ≫ pullback.lift (𝟙 A) (f ≫ e)
@@ -515,9 +500,9 @@ theorem main
     have hu : IsUnit x := of_not_not ((IsLocalRing.mem_maximalIdeal x).not.mp hxm)
     have hπx : π x = 0 := (RingHom.mem_ker).mp hxk
     have h01 : (0 : T) = 1 := isUnit_zero_iff.mp (hπx ▸ hu.map π)
-    haveI : Subsingleton T := subsingleton_of_zero_eq_one h01
-    haveI : IsEmpty ↥(Spec (CommRingCat.of T)) := show IsEmpty (PrimeSpectrum T) from inferInstance
-    haveI : IsEmpty ↥(pullback f₀ f₀) := ⟨fun p => IsEmpty.false ((pullback.fst f₀ f₀ ≫ f₀).base p)⟩
+    have : Subsingleton T := subsingleton_of_zero_eq_one h01
+    have : IsEmpty ↥(Spec (CommRingCat.of T)) := show IsEmpty (PrimeSpectrum T) from inferInstance
+    have : IsEmpty ↥(pullback f₀ f₀) := ⟨fun p => IsEmpty.false ((pullback.fst f₀ f₀ ≫ f₀).base p)⟩
     refine ⟨pullback.fst f f, rfl, pullback.lift_fst _ _ _, ?_⟩
     exact Limits.IsInitial.hom_ext (AlgebraicGeometry.isInitialOfIsEmpty) _ _
 
@@ -541,9 +526,9 @@ theorem main
         Function.Injective ι ∧ LinearMap.range ι = Submodule.restrictScalars T' (RingHom.ker π) :=
     IsLocalRing.exists_module_residueField_linearMap_range_eq_ker_ringHom_of_mul_maximalIdeal_eq_bot π hsmall
 
-  haveI := hp
-  haveI := hs
-  haveI : IsSeparated (pullback.fst f f ≫ f) := inferInstance
+  have := hp
+  have := hs
+  have : IsSeparated (pullback.fst f f ≫ f) := inferInstance
 
   obtain ⟨𝒲, m, hmf, hmμ⟩ :=
     GoodReductionJacobian.RelativeGroupLaw.exists_orderedAffineCover_lift_mul_of_smooth T' T π hπ hker f₀ L₀ h₀ f hs hp g hg
@@ -572,8 +557,8 @@ theorem main
   let bk := pullback.fst (pullback.fst f f ≫ f) sr
   let yk := pullback.snd (pullback.fst f f ≫ f) sr
   have hbk : IsPullback bk yk (pullback.fst f f ≫ f) sr := IsPullback.of_hasPullback _ _
-  haveI : IsAffineHom sr := inferInstance
-  haveI : IsAffineHom bk := MorphismProperty.pullback_fst _ _ inferInstance
+  have : IsAffineHom sr := inferInstance
+  have : IsAffineHom bk := MorphismProperty.pullback_fst _ _ inferInstance
   have hσ : ∀ (n : ℕ) (s : 𝒲.Idx n),
       letI := algebraOfHom (pullback.fst f f ≫ f) (𝒲.inter s)
       letI := algebraOfHom yk ((𝒲.comap bk).inter s)
@@ -592,13 +577,13 @@ theorem main
 
   obtain ⟨p₁, p₂, ek, iX, iY, hp₁, hp₁k, hp₂, hp₂k, hPk, hek, hekk, hiXc, hiX₁, hiX₂, hiXP, hiYc, hiY₁, hiY₂, hiYP⟩ :=
     AlgebraicGeometry.exists_isPullback_fibre_prod_and_slices_of_section (residue T') f e.1 e.2 (i₀ ≫ g) fk haK
-  haveI := hiXc
-  haveI := hiYc
+  have := hiXc
+  have := hiYc
 
   have hX := GoodReductionJacobian.AbelianSchemePropertyBundle.bijective_appTop_fibre_of_isPullback h₀ ρ fk i₀ hi₀
-  haveI : IsProper fk := (h₀.of_isPullback hi₀).proper
-  haveI : QuasiCompact fk := inferInstance
-  haveI : IsSeparated fk := inferInstance
+  have : IsProper fk := (h₀.of_isPullback hi₀).proper
+  have : QuasiCompact fk := inferInstance
+  have : IsSeparated fk := inferInstance
 
   obtain ⟨c, hO1, hO2, hO3X, hO3Y⟩ :=
     GoodReductionJacobian.RelativeGroupLaw.exists_pointDerivations_obstruction_cocycle_of_local_lifts_anyResidueField
@@ -618,7 +603,7 @@ theorem main
           (Module.Dual (ResidueField T') V →ₗ[ResidueField T'] (OModulePresheaf.unit (p₁ ≫ fk)).cochain (𝒲.comap bk) 0)),
         ∀ (a : Γ(pullback f₀ sρ, Ue)) (ξ : Module.Dual (ResidueField T') V),
           (OModulePresheaf.unit (p₁ ≫ fk)).d (𝒲.comap bk) 0 (b.1 a ξ) = c.1 a ξ := by
-    letI := algebraOfHom fk Ue
+    let := algebraOfHom fk Ue
     exact exists_pointDerivations_comp_eq _ ((OModulePresheaf.unit (p₁ ≫ fk)).d (𝒲.comap bk) 0) c hbdry
 
   obtain ⟨m', hm'f, hm'μ⟩ :=

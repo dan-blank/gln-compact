@@ -2,7 +2,6 @@ import Mathlib.AlgebraicGeometry.Morphisms.Separated
 import Mathlib.RingTheory.Noetherian.Basic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Hom
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.DifferentialSquareZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_AffSES_exists_connectingHom
 

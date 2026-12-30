@@ -1,5 +1,3 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.DivisorClassGroup
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.CurveModel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
@@ -20,7 +18,7 @@ theorem solution
       (algebraMap (C.presheaf.stalk y) C.functionField).range) :
     x = y := by
 
-  haveI : C.IsSeparated := ⟨by
+  have : C.IsSeparated := ⟨by
     rw [show terminal.from C = c ≫ terminal.from _ from terminal.hom_ext _ _]
     infer_instance⟩
   set O := C.presheaf.stalk x with hOdef
@@ -56,7 +54,7 @@ theorem solution
   let α : Spec O ⟶ C := C.fromSpecStalk x
   let β : Spec O ⟶ C := Spec.map (CommRingCat.ofHom e.toRingHom) ≫ C.fromSpecStalk y
   let ι : Spec F ⟶ Spec O := Spec.map (C.presheaf.stalkSpecializes hηx)
-  haveI : IsDominant ι := ⟨by
+  have : IsDominant ι := ⟨by
     have hpt : ∀ p : Spec F, ι.base p = genericPoint (Spec O) := by
       intro p
       rw [genericPoint_eq_bot_of_affine]
@@ -86,7 +84,7 @@ theorem solution
       Scheme.SpecMap_stalkSpecializes_fromSpecStalk]
   have hαβ : α = β := ext_of_isDominant ι hagree
 
-  haveI : IsLocalHom e.toRingHom :=
+  have : IsLocalHom e.toRingHom :=
     ⟨fun a ha => (isLocalHom_equiv e).map_nonunit a ha⟩
   have hcl : (Spec.map (CommRingCat.ofHom e.toRingHom)).base (IsLocalRing.closedPoint O)
       = IsLocalRing.closedPoint O' := by

@@ -1,11 +1,6 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawKernel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.EndomorphismExtension
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.Homomorphisms.JacobianFiniteKernelFromTorsion
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.Homomorphisms.JacobianQuasiFiniteOfFiniteKernel
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.MultiplicationMap.JacobianQuasiFiniteOfUnit
 section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_locallyQuasiFinite_schemeNsmul_of_charP
@@ -44,7 +39,7 @@ variable {R : Type u} [CommRing R] {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat
 theorem pow_eq_nsmul (G : RelativeGroupLaw R f) {T : Scheme.{u}}
     (t : T ⟶ Spec (CommRingCat.of R)) (n : ℕ) (x : SchemeHomOver t f) :
     (letI := G.pointGroup t; x ^ n) = G.nsmul t n x := by
-  letI := G.pointGroup t
+  let := G.pointGroup t
   induction n with
   | zero => rfl
   | succ n ih => rw [pow_succ, ih, G.nsmul_succ]; rfl
@@ -64,7 +59,7 @@ theorem comp_nsmul_idPoint (G : RelativeGroupLaw R f) {T : Scheme.{u}}
 theorem nsmul_mul (G : RelativeGroupLaw R f) (hc : G.IsCommutative) {T : Scheme.{u}}
     (t : T ⟶ Spec (CommRingCat.of R)) (n : ℕ) (x y : SchemeHomOver t f) :
     G.nsmul t n (G.mul t x y) = G.mul t (G.nsmul t n x) (G.nsmul t n y) := by
-  letI : CommGroup (SchemeHomOver t f) := { G.pointGroup t with mul_comm := hc t }
+  let : CommGroup (SchemeHomOver t f) := { G.pointGroup t with mul_comm := hc t }
   rw [← pow_eq_nsmul, ← pow_eq_nsmul, ← pow_eq_nsmul]
   exact mul_pow x y n
 
@@ -88,7 +83,7 @@ theorem solution
     (p : ℕ) [Fact p.Prime] [CharP K p] :
     LocallyQuasiFinite (G.schemeNsmul p) := by
   classical
-  haveI : IsProper f := hA.proper
+  have : IsProper f := hA.proper
   have hc : G.IsCommutative := fun t x y => hcomm t x y
 
   let u : SchemeHomOver f f := G.nsmul f p idPoint
@@ -103,7 +98,7 @@ theorem solution
   refine locallyQuasiFinite_of_finite_setOf_schemeHomOverComp_eq_one G G u hu ?_
   intro Ω _ _ t
 
-  haveI : CharP Ω p := by
+  have : CharP Ω p := by
     obtain ⟨φ, -⟩ : ∃ φ : CommRingCat.of K ⟶ CommRingCat.of Ω, Spec.map φ = t :=
       ⟨Spec.preimage t, Spec.map_preimage t⟩
     exact charP_of_injective_ringHom φ.hom.injective p
@@ -130,7 +125,7 @@ theorem solution
     (fun s x y => hcΩ s x y) uΩ huΩ ℓ hℓ.two_le hℓΩ (by
       intro x hxℓ hxu
 
-      letI := GΩ.pointGroup (𝟙 (Spec (CommRingCat.of Ω)))
+      let := GΩ.pointGroup (𝟙 (Spec (CommRingCat.of Ω)))
       have h1 : x ^ ℓ = 1 := by
         rw [pow_eq_nsmul]; exact hxℓ
       have h2 : x ^ p = 1 := by
@@ -151,7 +146,7 @@ theorem solution
     exact Subtype.ext this
   refine (hfinΩ.preimage he.injOn).subset ?_
   intro x hx
-  simp only [Set.mem_preimage, Set.mem_setOf_eq] at hx ⊢
+  simp only [Set.mem_preimage, Set.mem_ofPred_eq] at hx ⊢
 
   apply (baseChangePointEquiv t (𝟙 _)).injective
   change baseChangePointToBase t _ = baseChangePointToBase t _
@@ -232,7 +227,7 @@ theorem solution
   have pow_eq_nsmul : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of K)) (m : ℕ) (x : SchemeHomOver t f),
       (letI := G.pointGroup t; x ^ m) = G.nsmul t m x := by
     intro T t m x
-    letI := G.pointGroup t
+    let := G.pointGroup t
     induction m with
     | zero => rfl
     | succ m ih => rw [pow_succ, ih, G.nsmul_succ]; rfl
@@ -249,7 +244,7 @@ theorem solution
     exact (congrArg Subtype.val h).symm
   have schemeNsmul_mul : ∀ m k : ℕ, G.schemeNsmul (m * k) = G.schemeNsmul k ≫ G.schemeNsmul m := by
     intro m k
-    letI := G.pointGroup f
+    let := G.pointGroup f
     have h : G.nsmul f (m * k) RelativeGroupLaw.idPoint = G.nsmul f m (G.nsmul f k RelativeGroupLaw.idPoint) := by
       rw [← pow_eq_nsmul, ← pow_eq_nsmul, ← pow_eq_nsmul, ← pow_mul, Nat.mul_comm]
     calc G.schemeNsmul (m * k)
@@ -258,10 +253,10 @@ theorem solution
       _ = (G.nsmul f k RelativeGroupLaw.idPoint).1 ≫ G.schemeNsmul m := nsmul_coe m _
       _ = G.schemeNsmul k ≫ G.schemeNsmul m := rfl
 
-  haveI : IsProper f := hA.proper
+  have : IsProper f := hA.proper
   rcases CharP.exists K with ⟨p, hp⟩
   rcases CharP.char_is_prime_or_zero K p with hprime | rfl
-  · haveI := Fact.mk hprime
+  · have := Fact.mk hprime
 
     have hpk : ∀ a : ℕ, LocallyQuasiFinite (G.schemeNsmul (p ^ a)) := by
       intro a
@@ -272,8 +267,8 @@ theorem solution
           (by rw [Nat.cast_one]; exact isUnit_one)
       | succ a ih =>
         rw [pow_succ, schemeNsmul_mul]
-        haveI := ih
-        haveI : LocallyQuasiFinite (G.schemeNsmul p) :=
+        have := ih
+        have : LocallyQuasiFinite (G.schemeNsmul p) :=
           GoodReductionJacobian.RelativeGroupLaw.locallyQuasiFinite_schemeNsmul_of_charP G hA hcomm p
         infer_instance
     obtain ⟨a, m, hm, rfl⟩ : ∃ a m : ℕ, ¬ p ∣ m ∧ n = p ^ a * m :=
@@ -283,12 +278,12 @@ theorem solution
       rw [isUnit_iff_ne_zero, Ne, CharP.cast_eq_zero_iff K p]
       exact hm
     rw [mul_comm, schemeNsmul_mul]
-    haveI := hpk a
-    haveI : LocallyQuasiFinite (G.schemeNsmul m) :=
+    have := hpk a
+    have : LocallyQuasiFinite (G.schemeNsmul m) :=
       GoodReductionJacobian.RelativeGroupLaw.locallyQuasiFinite_schemeNsmul_of_isUnit G hcomm m hmunit
     infer_instance
   ·
-    haveI : CharZero K := CharP.charP_to_charZero K
+    have : CharZero K := CharP.charP_to_charZero K
     exact GoodReductionJacobian.RelativeGroupLaw.locallyQuasiFinite_schemeNsmul_of_isUnit G hcomm n
       (isUnit_iff_ne_zero.mpr (by exact_mod_cast hn.ne'))
 end S_GoodReductionJacobian_RelativeGroupLaw_locallyQuasiFinite_schemeNsmul_of_field

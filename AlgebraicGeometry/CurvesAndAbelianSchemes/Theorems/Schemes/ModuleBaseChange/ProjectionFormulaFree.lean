@@ -1,8 +1,4 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.Monoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.ProjectionMorphism
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_projectionMorphism_naturality
 
@@ -183,8 +179,8 @@ lemma isIso_biproduct [HasFiniteBiproducts X.Modules] :
   let A : X.Modules := R.obj (𝟙_ Z.Modules)
   let G₁ : X.Modules ⥤ X.Modules := tensorLeft A
   let G₂ : X.Modules ⥤ X.Modules := L ⋙ R
-  haveI : PreservesBinaryBiproducts G₁ := preservesBinaryBiproducts_of_preservesBinaryCoproducts _
-  haveI : G₁.Additive := Functor.additive_of_preservesBinaryBiproducts G₁
+  have : PreservesBinaryBiproducts G₁ := preservesBinaryBiproducts_of_preservesBinaryCoproducts _
+  have : G₁.Additive := Functor.additive_of_preservesBinaryBiproducts G₁
   let θ : ∀ F : X.Modules, G₁.obj F ⟶ G₂.obj F := fun F => projectionMorphism i F
   have hθ : ∀ {F F' : X.Modules} (φ : F ⟶ F'), θ F ≫ G₂.map φ = G₁.map φ ≫ θ F' :=
     fun φ => projectionMorphism_naturality i φ
@@ -228,7 +224,7 @@ end biproduct
 
 theorem main {n : ℕ} (F : X.Modules) (e : F ≅ SheafOfModules.free.{u} (ULift.{u} (Fin n))) :
     IsIso (projectionMorphism i F) := by
-  haveI : HasFiniteBiproducts X.Modules := Abelian.hasFiniteBiproducts
+  have : HasFiniteBiproducts X.Modules := Abelian.hasFiniteBiproducts
 
   let e₁ : (SheafOfModules.free.{u} (ULift.{u} (Fin n)) : X.Modules) ≅ ∐ fam X n :=
     Limits.Sigma.reindex (Equiv.ulift : ULift.{u} (Fin n) ≃ Fin n) (fam X n)

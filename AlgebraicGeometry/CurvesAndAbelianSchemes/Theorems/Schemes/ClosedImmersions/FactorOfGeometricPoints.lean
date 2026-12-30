@@ -1,6 +1,4 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IdealSheaves.ReducedInducedSubscheme
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_IsClosedImmersion_existsUnique_comp_eq_of_range_subset_of_isReduced
 set_option autoImplicit false
@@ -62,7 +60,7 @@ theorem specMap_apply_eq_bot (ι : R →+* K) (hι : Function.Injective ι)
   apply PrimeSpectrum.ext
   change Ideal.comap ι s.asIdeal = ⊥
   have hs : s.asIdeal = ⊥ := by
-    haveI := s.isPrime
+    have := s.isPrime
     exact (Ideal.eq_bot_of_prime s.asIdeal)
   rw [hs]
   exact Ideal.comap_bot_of_injective ι hι
@@ -85,8 +83,8 @@ theorem dense_setOf_geometricPoint [IsAlgClosed K] (ι : R →+* K) (hι : Funct
     with hsK
   let pr : pullback f sK ⟶ X := pullback.fst f sK
   let fK : pullback f sK ⟶ Spec (CommRingCat.of K) := pullback.snd f sK
-  haveI : LocallyOfFiniteType fK := inferInstance
-  haveI := LocallyOfFiniteType.jacobsonSpace fK
+  have : LocallyOfFiniteType fK := inferInstance
+  have := LocallyOfFiniteType.jacobsonSpace fK
   rw [dense_iff_inter_open]
   intro U hU hne
   obtain ⟨x, hxU, hx⟩ := exists_mem_and_apply_eq_bot f hU hne

@@ -1,6 +1,4 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Flatness.KernelOfSurjection
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_Module_exists_projective_complex_quasiIso_of_flat_complex
 
@@ -40,10 +38,10 @@ theorem ιv_apply (m : ℕ) (v : Fin m → R) (k : ℕ) :
   split_ifs <;> rfl
 
 theorem ιv_apply_lt (m : ℕ) (v : Fin m → R) (k : Fin m) : ιv m v k = v k := by
-  rw [ιv_apply, dif_pos k.2]
+  rw [ιv_apply, dite_eq_left k.2]
 
 theorem ιv_mem (m : ℕ) (v : Fin m → R) : ιv m v ∈ W R m := fun k hk => by
-  rw [ιv_apply, dif_neg (not_lt.mpr hk)]
+  rw [ιv_apply, dite_eq_right (not_lt.mpr hk)]
 
 theorem πv_ιv (m : ℕ) (v : Fin m → R) : πv m (ιv m v) = v :=
   funext fun k => by rw [πv_apply, ιv_apply_lt]
@@ -140,7 +138,7 @@ theorem Stage.nonempty_step
     ((hmemB _).mp (hwB k)).2
   choose c hc using hc
 
-  haveI := hfin p
+  have := hfin p
   obtain ⟨s, qgen, hq⟩ := Module.Finite.exists_fin (R := R)
     (M := LinearMap.ker (d (p + 1)) ⧸ (LinearMap.range (d p)).comap (LinearMap.ker (d (p + 1))).subtype)
   have hy : ∀ l, ∃ y : LinearMap.ker (d (p + 1)), Submodule.Quotient.mk y = qgen l :=
@@ -366,21 +364,21 @@ theorem Stage.flat_ker_Δ (hbdd : ∀ i, n < i → Subsingleton (C i)) (i : ℕ)
   | zero =>
     intro i hi
 
-    haveI : Subsingleton (S.K (i + 2)) := by
+    have : Subsingleton (S.K (i + 2)) := by
       rw [show S.K (i + 2) = (Fin (S.m (i + 2)) → R) from rfl, S.bdd (i + 2) (by omega)]
       infer_instance
-    haveI : Subsingleton (C (i + 1)) := hbdd (i + 1) (by omega)
+    have : Subsingleton (C (i + 1)) := hbdd (i + 1) (by omega)
     have htop : LinearMap.ker (S.Δ i) = ⊤ := by
       ext x; simp only [LinearMap.mem_ker, Submodule.mem_top, iff_true]; exact Subsingleton.elim _ _
     rw [htop]
-    haveI : Module.Flat R (S.G i) := flat_prod _ _
+    have : Module.Flat R (S.G i) := flat_prod _ _
     exact Module.Flat.of_linearEquiv (Submodule.topEquiv (R := R) (M := S.G i))
   | succ t ih =>
     intro i hi
     by_cases hni : n ≤ i + t
     · exact ih i hni
-    · haveI := ih (i + 1) (by omega)
-      haveI : Module.Flat R (S.G i) := flat_prod _ _
+    · have := ih (i + 1) (by omega)
+      have : Module.Flat R (S.G i) := flat_prod _ _
 
       let g : S.G i →ₗ[R] LinearMap.ker (S.Δ (i + 1)) :=
         LinearMap.codRestrict _ (S.Δ i) (fun x => LinearMap.mem_ker.mpr (S.Δ_Δ hdd i x))
@@ -414,8 +412,8 @@ theorem Stage.mem_Z0 (v : S.K 1) (c : C 0) : (v, c) ∈ S.Z0 ↔ S.δs 1 v = 0 �
 theorem Stage.finite_Z0 [IsNoetherianRing R] (hfin0 : Module.Finite R (LinearMap.ker (d 0))) :
     Module.Finite R S.Z0 := by
   let pr : S.Z0 →ₗ[R] S.K 1 := LinearMap.fst R _ _ ∘ₗ S.Z0.subtype
-  haveI : Module.Finite R (LinearMap.range pr) := inferInstance
-  haveI : Module.Finite R (S.Z0 ⧸ LinearMap.ker pr) := Module.Finite.equiv pr.quotKerEquivRange.symm
+  have : Module.Finite R (LinearMap.range pr) := inferInstance
+  have : Module.Finite R (S.Z0 ⧸ LinearMap.ker pr) := Module.Finite.equiv pr.quotKerEquivRange.symm
   have h1 : ∀ c : LinearMap.ker (d 0), ((LinearMap.inr R (S.K 1) (C 0)) ∘ₗ (LinearMap.ker (d 0)).subtype) c ∈ S.Z0 := by
     intro c
     rw [LinearMap.comp_apply, Submodule.coe_subtype, LinearMap.inr_apply, Stage.mem_Z0, map_zero, map_zero,
@@ -431,15 +429,15 @@ theorem Stage.finite_Z0 [IsNoetherianRing R] (hfin0 : Module.Finite R (LinearMap
     subst hv0
     have hc : d 0 c = 0 := by rw [Stage.mem_Z0, map_zero, map_zero] at hz; exact hz.2.symm
     exact ⟨⟨c, LinearMap.mem_ker.mpr hc⟩, rfl⟩
-  haveI : Module.Finite R (LinearMap.ker pr) := Module.Finite.of_surjective e he
+  have : Module.Finite R (LinearMap.ker pr) := Module.Finite.of_surjective e he
   exact Module.Finite.of_submodule_quotient (LinearMap.ker pr)
 
 theorem Stage.projective_Z0 [IsNoetherianRing R] [∀ i, Module.Flat R (C i)]
     (hdd : ∀ i, d (i + 1) ∘ₗ d i = 0) (hbdd : ∀ i, n < i → Subsingleton (C i))
     (hfin0 : Module.Finite R (LinearMap.ker (d 0))) : Module.Projective R S.Z0 := by
-  haveI := S.finite_Z0 hfin0
-  haveI : Module.Flat R S.Z0 := S.flat_ker_Δ hdd hbdd 0
-  haveI : Module.FinitePresentation R S.Z0 := Module.finitePresentation_of_finite R _
+  have := S.finite_Z0 hfin0
+  have : Module.Flat R S.Z0 := S.flat_ker_Δ hdd hbdd 0
+  have : Module.FinitePresentation R S.Z0 := Module.finitePresentation_of_finite R _
   exact Module.Flat.projective_of_finitePresentation
 
 abbrev Stage.U (i : ℕ) : Type u := S.K i × S.G i
@@ -491,7 +489,7 @@ theorem Stage.finite_modelTerm [IsNoetherianRing R] (hfin0 : Module.Finite R (Li
     Module.Finite R (S.KK i) := by
   cases i with
   | zero =>
-    haveI := S.finite_Z0 hfin0
+    have := S.finite_Z0 hfin0
     exact (inferInstance : Module.Finite R (LinearMap.range (LinearMap.inr R (S.K 0) (S.G 0) ∘ₗ S.Z0.subtype)))
   | succ j =>
     exact (inferInstance : Module.Finite R (LinearMap.range (LinearMap.inl R (S.K (j + 1)) (S.G (j + 1)))))
@@ -501,7 +499,7 @@ theorem Stage.projective_modelTerm [IsNoetherianRing R] [∀ i, Module.Flat R (C
     (hfin0 : Module.Finite R (LinearMap.ker (d 0))) (i : ℕ) : Module.Projective R (S.KK i) := by
   cases i with
   | zero =>
-    haveI := S.projective_Z0 hdd hbdd hfin0
+    have := S.projective_Z0 hdd hbdd hfin0
     have hinj : Function.Injective (LinearMap.inr R (S.K 0) (S.G 0) ∘ₗ S.Z0.subtype) :=
       LinearMap.inr_injective.comp (Submodule.subtype_injective _)
     exact Module.Projective.of_equiv (LinearEquiv.ofInjective _ hinj)
@@ -511,7 +509,7 @@ theorem Stage.projective_modelTerm [IsNoetherianRing R] [∀ i, Module.Flat R (C
 
 theorem Stage.subsingleton_modelTerm {i : ℕ} (hi : n < i) : Subsingleton (S.KK i) := by
   obtain ⟨j, rfl⟩ : ∃ j, i = j + 1 := ⟨i - 1, by omega⟩
-  haveI : Subsingleton (S.K (j + 1)) := by
+  have : Subsingleton (S.K (j + 1)) := by
     rw [show S.K (j + 1) = (Fin (S.m (j + 1)) → R) from rfl, S.bdd (j + 1) hi]
     infer_instance
   refine ⟨fun x y => Subtype.ext ?_⟩

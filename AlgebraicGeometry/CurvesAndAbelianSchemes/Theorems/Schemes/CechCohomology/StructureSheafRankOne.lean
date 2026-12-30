@@ -154,7 +154,7 @@ theorem H0Equiv_apply (x : Γ(V, ⊤)) (s : K.Idx 0) :
 theorem cechFinrank_zero_eq_one
     (h : letI := Scheme.TwoAffineOpenCover.algebraOfHom π ⊤; Function.Bijective (algebraMap R Γ(V, ⊤))) :
     (OModulePresheaf.unit π).cechFinrank K 0 = 1 := by
-  letI := Scheme.TwoAffineOpenCover.algebraOfHom π ⊤
+  let := Scheme.TwoAffineOpenCover.algebraOfHom π ⊤
   rw [OModulePresheaf.cechFinrank_zero]
   rcases subsingleton_or_nontrivial R with hR | hR
   · exact Module.finrank_subsingleton

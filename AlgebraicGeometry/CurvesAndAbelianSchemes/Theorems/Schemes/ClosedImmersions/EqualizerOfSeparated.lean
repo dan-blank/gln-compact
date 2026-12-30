@@ -39,7 +39,7 @@ theorem locallyOfFinitePresentation_of_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (
 
 theorem locallyOfFinitePresentation_diagonal {H S : Scheme.{u}} (q : H ⟶ S) [LocallyOfFiniteType q] :
     LocallyOfFinitePresentation (pullback.diagonal q) := by
-  haveI : LocallyOfFinitePresentation (pullback.diagonal q ≫ pullback.fst q q) := by
+  have : LocallyOfFinitePresentation (pullback.diagonal q ≫ pullback.fst q q) := by
     rw [pullback.diagonal_fst]; infer_instance
   exact locallyOfFinitePresentation_of_comp _ (pullback.fst q q)
 
@@ -53,7 +53,7 @@ theorem solution
     pullback.fst (pullback.lift u v (hu.trans hv.symm)) (pullback.diagonal q), inferInstance, ?_,
     fun ψ => ⟨fun h => ?_, fun ⟨ψ', hψ'⟩ => ?_⟩⟩
   · intro hq
-    haveI := EqLocus2.locallyOfFinitePresentation_diagonal q
+    have := EqLocus2.locallyOfFinitePresentation_diagonal q
     infer_instance
   · refine ⟨pullback.lift ψ (ψ ≫ u) ?_, pullback.lift_fst _ _ _⟩
     apply pullback.hom_ext

@@ -1,7 +1,4 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.FreyCurve.Ramification
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawKernel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.MultiplicationMap.JacobianUnramifiedOfUnit
 section
@@ -227,11 +224,11 @@ theorem specMap_comp_eq_self [IsProper f] (L : RelativeGroupLaw R f)
   have hτs : τ ≫ sA = sA := by
     simp only [τ, sA, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
     rw [decompRingHom_comp_toValuationSubring]
-  haveI : FormallyUnramified (L.schemeNsmul n) :=
+  have : FormallyUnramified (L.schemeNsmul n) :=
     GoodReductionJacobian.RelativeGroupLaw.formallyUnramified_schemeNsmul_of_isUnit_of_isLocalRing
       L hcomm n hn
-  haveI : LocallyOfFiniteType (L.schemeNsmul n) := by
-    haveI : LocallyOfFiniteType (L.schemeNsmul n ≫ f) := by
+  have : LocallyOfFiniteType (L.schemeNsmul n) := by
+    have : LocallyOfFiniteType (L.schemeNsmul n ≫ f) := by
       rw [L.schemeNsmul_over]; infer_instance
     exact locallyOfFiniteType_of_comp _ f
   have hyτ : y = τ ≫ y := by

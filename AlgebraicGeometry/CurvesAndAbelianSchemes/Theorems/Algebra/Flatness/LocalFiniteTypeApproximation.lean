@@ -1,6 +1,4 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Flatness.LocalCriterion
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_Module_Flat_exists_fg_subalgebra_flat_localization_tensorProduct
 
@@ -315,8 +313,8 @@ theorem rTensor_ker_torsion [p₀.IsPrime] {Q₁ Q₂ : Type*} [AddCommGroup Q�
   let gp : L₀ ⊗[R₀] Q₁ →ₗ[L₀] L₀ ⊗[R₀] Q₂ := g.baseChange L₀
   have hgp : Function.Injective gp := Module.Flat.lTensor_preserves_injective_linearMap g hg
   have htor := isTorsionBySet_baseChange p₀ h₂
-  haveI : IsSemisimpleModule L₀ (L₀ ⊗[R₀] Q₂) := by
-    letI : Module (IsLocalRing.ResidueField L₀) (L₀ ⊗[R₀] Q₂) := htor.module
+  have : IsSemisimpleModule L₀ (L₀ ⊗[R₀] Q₂) := by
+    let : Module (IsLocalRing.ResidueField L₀) (L₀ ⊗[R₀] Q₂) := htor.module
     have : IsSemisimpleModule (IsLocalRing.ResidueField L₀) (L₀ ⊗[R₀] Q₂) := inferInstance
     exact (Module.IsTorsionBySet.isSemisimpleModule_iff htor).mp this
   obtain ⟨r, hr⟩ := IsSemisimpleModule.extension_property gp hgp LinearMap.id
@@ -367,12 +365,12 @@ theorem rel_torsion [p₀.IsPrime] {Q₁ Q₂ : Type*} [AddCommGroup Q₁] [AddC
     [Module A Q₁] [Module A Q₂] (g : Q₁ →ₗ[A] Q₂) (hg : Function.Injective g)
     (h₂ : Module.IsTorsionBySet A Q₂ (J p₀ A)) (x : (A ⊗[R₀] B₀) ⊗[A] Q₁)
     (hx : g.baseChange (A ⊗[R₀] B₀) x = 0) : ∃ s ∈ Smon B₀ p₀ A, s • x = 0 := by
-  letI : Module R₀ Q₁ := Module.compHom Q₁ (algebraMap R₀ A)
-  letI : Module R₀ Q₂ := Module.compHom Q₂ (algebraMap R₀ A)
-  haveI : IsScalarTower R₀ A Q₁ := ⟨fun r a q => by
+  let : Module R₀ Q₁ := Module.compHom Q₁ (algebraMap R₀ A)
+  let : Module R₀ Q₂ := Module.compHom Q₂ (algebraMap R₀ A)
+  have : IsScalarTower R₀ A Q₁ := ⟨fun r a q => by
     show ((r • a) • q : Q₁) = algebraMap R₀ A r • (a • q)
     rw [Algebra.smul_def, mul_smul]⟩
-  haveI : IsScalarTower R₀ A Q₂ := ⟨fun r a q => by
+  have : IsScalarTower R₀ A Q₂ := ⟨fun r a q => by
     show ((r • a) • q : Q₂) = algebraMap R₀ A r • (a • q)
     rw [Algebra.smul_def, mul_smul]⟩
   have h₂' : Module.IsTorsionBySet R₀ Q₂ p₀ := by
@@ -633,8 +631,8 @@ theorem claim [p₀.IsPrime] (h : A →ₐ[R₀] A') (x : (A' ⊗[R₀] B₀) �
     (hx : x ∈ T B₀ p₀ A') :
     ∃ s ∈ Smon B₀ p₀ A', s • x ∈ Submodule.span (A' ⊗[R₀] B₀)
       (ξ B₀ p₀ h '' (T B₀ p₀ A : Set ((A ⊗[R₀] B₀) ⊗[A] ↥(J p₀ A)))) := by
-  letI : Algebra A A' := h.toRingHom.toAlgebra
-  haveI : IsScalarTower R₀ A A' :=
+  let : Algebra A A' := h.toRingHom.toAlgebra
+  have : IsScalarTower R₀ A A' :=
     IsScalarTower.of_algebraMap_eq (fun r => (h.commutes r).symm)
   have hto : IsScalarTower.toAlgHom R₀ A A' = h := AlgHom.ext (fun _ => rfl)
   have hδA : ∀ d, δA B₀ A A' d = δ B₀ h d := fun d => by
@@ -937,8 +935,8 @@ theorem exists_fg_T_torsion [IsNoetherianRing R₀] [Algebra.FiniteType R₀ B�
     ∃ E : Subalgebra R₀ R, E.FG ∧
       ∀ x ∈ T B₀ p₀ ↥E, ∃ c ∉ P.comap (δ B₀ E.val), c • x = 0 := by
   classical
-  haveI : IsNoetherianRing ↥Rb := isNoetherianRing_of_fg Subalgebra.fg_bot
-  haveI : IsNoetherianRing (↥Rb ⊗[R₀] B₀) := Algebra.FiniteType.isNoetherianRing ↥Rb _
+  have : IsNoetherianRing ↥Rb := isNoetherianRing_of_fg Subalgebra.fg_bot
+  have : IsNoetherianRing (↥Rb ⊗[R₀] B₀) := Algebra.FiniteType.isNoetherianRing ↥Rb _
   have hfg : (T B₀ p₀ ↥Rb).FG := IsNoetherian.noetherian _
   obtain ⟨tset, htset⟩ := hfg
 
@@ -963,7 +961,7 @@ theorem exists_fg_T_torsion [IsNoetherianRing R₀] [Algebra.FiniteType R₀ B�
     rw [← htset]; exact Submodule.subset_span
   obtain ⟨E, hE, hgen⟩ := hstage tset htsub
   refine ⟨E, hE, ?_⟩
-  haveI hQ : (P.comap (δ B₀ E.val)).IsPrime := Ideal.comap_isPrime (δ B₀ E.val) P
+  have hQ : (P.comap (δ B₀ E.val)).IsPrime := Ideal.comap_isPrime (δ B₀ E.val) P
 
   have himage : ∀ y ∈ ξ B₀ p₀ (Subalgebra.inclusion (bot_le : ⊥ ≤ E)) '' (T B₀ p₀ ↥Rb : Set _),
       ∃ c ∉ P.comap (δ B₀ E.val), c • y = 0 := by
@@ -1008,7 +1006,7 @@ theorem lTensor_localization_injective {A D : Type*} [CommRing A] [CommRing D] [
     (htor : ∀ z, f.baseChange D z = 0 → ∃ c ∉ P, c • z = 0) :
     Function.Injective (f.lTensor (Localization.AtPrime P)) := by
   let M' := Localization.AtPrime P
-  haveI : Module.Flat D M' := IsLocalization.flat M' P.primeCompl
+  have : Module.Flat D M' := IsLocalization.flat M' P.primeCompl
   set K := LinearMap.ker (f.baseChange D) with hK
   have hzero : ∀ w : M' ⊗[D] K, (K.subtype.lTensor M') w = 0 := by
     intro w
@@ -1142,14 +1140,14 @@ theorem solution
       Module.Flat R₁ (Localization.AtPrime
         (P.comap (Algebra.TensorProduct.map R₁.val (AlgHom.id R₀ B₀)).toRingHom)) := by
   set p₀ := P.comap (algebraMap R₀ (R ⊗[R₀] B₀)) with hp₀
-  haveI : p₀.IsPrime := Ideal.comap_isPrime _ P
+  have : p₀.IsPrime := Ideal.comap_isPrime _ P
   obtain ⟨E, hE, htorE⟩ := exists_fg_T_torsion B₀ p₀ P rfl (T_top_torsion P p₀)
   refine ⟨E, hE, ?_⟩
-  haveI : IsNoetherianRing ↥E := isNoetherianRing_of_fg hE
-  haveI : IsNoetherianRing (↥E ⊗[R₀] B₀) := Algebra.FiniteType.isNoetherianRing ↥E _
+  have : IsNoetherianRing ↥E := isNoetherianRing_of_fg hE
+  have : IsNoetherianRing (↥E ⊗[R₀] B₀) := Algebra.FiniteType.isNoetherianRing ↥E _
   set P₁ := P.comap (Algebra.TensorProduct.map E.val (AlgHom.id R₀ B₀)).toRingHom with hP₁
   have hP₁' : P₁ = P.comap (δ B₀ E.val) := Ideal.ext (fun _ => Iff.rfl)
-  haveI : P₁.IsPrime := Ideal.comap_isPrime _ P
+  have : P₁.IsPrime := Ideal.comap_isPrime _ P
   have hcontr : P₁.comap (algebraMap R₀ (↥E ⊗[R₀] B₀)) = p₀ := by
     ext r
     rw [hP₁', Ideal.mem_comap, Ideal.mem_comap, AlgHom.commutes, hp₀, Ideal.mem_comap]

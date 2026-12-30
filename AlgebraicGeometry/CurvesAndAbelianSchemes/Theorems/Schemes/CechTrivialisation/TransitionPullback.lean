@@ -1,11 +1,6 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.OrderedAffineCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.CoverComap
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Deformations.CechPicardObstruction
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackLocalSection
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModulePullback.CompUnit
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_comap_transition
 
@@ -156,7 +151,7 @@ lemma assoc_app' {W : Scheme.{u}} (f : T' ⟶ T) (g : T ⟶ W) (h : W ⟶ A') (N
 lemma comp_congr_right (f : T' ⟶ T) {g g' : T ⟶ A'} (H : g = g') (N : A'.Modules) :
     (pullbackComp f g).inv.app N ≫ eqToHom (by rw [H]) ≫ (pullbackComp f g').hom.app N =
       eqToHom (by rw [H]) := by
-  subst H; simpa using (pullbackComp f g).inv_hom_id_app N
+  subst H; simp
 
 lemma comp_congr_left {f f' : T' ⟶ T} (H : f = f') (g : T ⟶ A') (N : A'.Modules) :
     (pullbackComp f g).inv.app N ≫
@@ -226,7 +221,7 @@ lemma pre_symm_trans_pre {M : C} {N U : D} {I : C} (P : N ≅ F.obj M) (ε : F.o
     (P ≪≫ F.mapIso Ra ≪≫ ε).symm ≪≫ (P ≪≫ F.mapIso Rb ≪≫ ε) =
       ε.symm ≪≫ F.mapIso (Ra.symm ≪≫ Rb) ≪≫ ε := by
   apply Iso.ext
-  simp only [Iso.trans_hom, Iso.symm_hom, Iso.trans_inv, Iso.symm_inv, Functor.mapIso_hom, Functor.mapIso_inv,
+  simp only [Iso.trans_hom, Iso.symm_hom, Iso.trans_inv, Functor.mapIso_hom, Functor.mapIso_inv,
     Category.assoc, Iso.inv_hom_id_assoc, Functor.map_comp]
 
 end isoAlgebra2
@@ -247,7 +242,7 @@ theorem genRestrict_pullback (h : Y' ⟶ Y) (ι : V ⟶ Y) (j₁ : B ⟶ Y') (k 
   simp only [Functor.comp_map] at natinv
   have u := Scheme.Modules.pullbackComp_hom_app_comp_pullbackUnitIso_hom k₂ k
   apply Iso.ext
-  simp only [genRestrict, Iso.trans_hom, Iso.symm_hom, Iso.trans_inv, Iso.app_inv, Iso.app_hom, Functor.mapIso_hom,
+  simp only [genRestrict, Iso.trans_hom, Iso.symm_hom, Iso.app_inv, Iso.app_hom, Functor.mapIso_hom,
     Functor.map_comp, pullbackCongr_inv_app_eq, eqToHom_refl, Category.id_comp, eqToHom_map]
   simp only [Functor.comp_obj, Category.assoc]
   erw [assoc_app'' k₂ k ι 𝓜]
@@ -258,8 +253,7 @@ theorem genRestrict_pullback (h : Y' ⟶ Y) (ι : V ⟶ Y) (j₁ : B ⟶ Y') (k 
 
   erw [reassoc_of% (assoc_app' k₂ j₁ h 𝓜)]
   erw [reassoc_of% (comp_congr_right k₂ e.symm 𝓜)]
-  simp only [eqToHom_trans_assoc, Category.assoc]
-  done
+  simp only [eqToHom_trans_assoc]
 
 end GG
 

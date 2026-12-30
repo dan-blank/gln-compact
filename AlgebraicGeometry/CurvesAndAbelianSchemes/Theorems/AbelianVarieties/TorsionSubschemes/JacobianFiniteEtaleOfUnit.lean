@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CerednikDrinfeld.FakeEllipticFormalModule
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.Deformation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawKernel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.MultiplicationMap.JacobianFiniteFlatOfUnit
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.MultiplicationMap.JacobianEtaleOfUnit
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_isFinite_flat_etale_schemeKerStr_of_isUnit
 attribute [-instance] int_three_isPrime int_bot_isPrime instTopologicallyFGOfFiniteType
@@ -33,14 +31,14 @@ theorem solution
     GoodReductionJacobian.RelativeGroupLaw.isFinite_and_flat_schemeNsmul_of_isUnit L hA hcomm' n hn
   have het : Etale (L.schemeNsmul n) :=
     GoodReductionJacobian.RelativeGroupLaw.etale_schemeNsmul_of_isUnit_of_smoothOfRelativeDimension L hcomm' d n hn
-  haveI := hfin; haveI := hflat; haveI := het
+  have := hfin; have := hflat; have := het
 
-  haveI : IsProper f := hA.proper
+  have : IsProper f := hA.proper
   have he : IsClosedImmersion (L.one (𝟙 (Spec (CommRingCat.of R)))).1 := by
     have h1 : IsClosedImmersion ((L.one (𝟙 (Spec (CommRingCat.of R)))).1 ≫ f) := by
       rw [(L.one (𝟙 (Spec (CommRingCat.of R)))).2]; infer_instance
     exact IsClosedImmersion.of_comp (L.one (𝟙 (Spec (CommRingCat.of R)))).1 f
-  haveI := he
+  have := he
   refine ⟨inferInstance, inferInstance, ?_, inferInstance⟩
   exact MorphismProperty.pullback_snd _ _ het
 end S_GoodReductionJacobian_RelativeGroupLaw_isFinite_flat_etale_schemeKerStr_of_isUnit

@@ -1,5 +1,3 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GroupScheme.HopfKernelHopfAlgebra
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.HopfAlgebras.AntipodeInvolutive
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.HopfAlgebras.TranslationBijective
@@ -153,11 +151,11 @@ theorem solution
       ↥((Algebra.TensorProduct.map (AlgHom.id k' k') K.val).range) (k' ⊗[k] H)) :
     Module.FaithfullyFlat ↥K H := by
   classical
-  haveI := hff
+  have := hff
 
-  letI algKK' : Algebra ↥K ↥(K' K k') := (ι K k').toRingHom.toAlgebra
+  let algKK' : Algebra ↥K ↥(K' K k') := (ι K k').toRingHom.toAlgebra
   have hsmulK' : ∀ (x : ↥K) (κ : ↥(K' K k')), x • κ = ι K k' x * κ := fun _ _ => rfl
-  haveI towerk : IsScalarTower k ↥K ↥(K' K k') := by
+  have towerk : IsScalarTower k ↥K ↥(K' K k') := by
     refine IsScalarTower.of_algebraMap_eq fun c => ?_
     apply Subtype.ext
     show algebraMap k (k' ⊗[k] H) c = ((ι K k' (algebraMap k ↥K c) : ↥(K' K k')) : k' ⊗[k] H)
@@ -211,11 +209,11 @@ theorem solution
     exact (TensorProduct.comm k ↥K k').injective
       (Module.Flat.lTensor_preserves_injective_linearMap _ Subtype.val_injective h')
   let e : ↥K ⊗[k] k' ≃ₗ[↥K] ↥(K' K k') := LinearEquiv.ofBijective f ⟨hfinj, hfsurj⟩
-  haveI : Module.FaithfullyFlat ↥K ↥(K' K k') := Module.FaithfullyFlat.of_linearEquiv ↥K (↥K ⊗[k] k') e.symm
+  have : Module.FaithfullyFlat ↥K ↥(K' K k') := Module.FaithfullyFlat.of_linearEquiv ↥K (↥K ⊗[k] k') e.symm
 
-  letI modKH' : Module ↥K (k' ⊗[k] H) := Module.compHom (k' ⊗[k] H) (ι K k').toRingHom
+  let modKH' : Module ↥K (k' ⊗[k] H) := Module.compHom (k' ⊗[k] H) (ι K k').toRingHom
   have hsmulH' : ∀ (x : ↥K) (z : k' ⊗[k] H), x • z = ((ι K k' x : ↥(K' K k')) : k' ⊗[k] H) * z := fun _ _ => rfl
-  haveI : IsScalarTower ↥K ↥(K' K k') (k' ⊗[k] H) :=
+  have : IsScalarTower ↥K ↥(K' K k') (k' ⊗[k] H) :=
     ⟨fun x κ z => by
       show (((ι K k' x * κ : ↥(K' K k')) : k' ⊗[k] H)) * z = ((ι K k' x : ↥(K' K k')) : k' ⊗[k] H) * ((κ : k' ⊗[k] H) * z)
       rw [Subalgebra.coe_mul, mul_assoc]⟩
@@ -303,7 +301,7 @@ theorem solution
   have hΦ₀inj : Function.Injective Φ₀ := fun w₁ w₂ h => by
     rw [← hΨΦ w₁, ← hΨΦ w₂, h]
   let Φ : ↥(K' K k') ⊗[↥K] H ≃ₗ[↥(K' K k')] (k' ⊗[k] H) := LinearEquiv.ofBijective Φ₀ ⟨hΦ₀inj, hΦ₀surj⟩
-  haveI : Module.FaithfullyFlat ↥(K' K k') (↥(K' K k') ⊗[↥K] H) :=
+  have : Module.FaithfullyFlat ↥(K' K k') (↥(K' K k') ⊗[↥K] H) :=
     Module.FaithfullyFlat.of_linearEquiv ↥(K' K k') (k' ⊗[k] H) Φ
 
   exact faithfullyFlat_of_faithfullyFlat_baseChange ↥K ↥(K' K k') H
@@ -362,7 +360,7 @@ theorem solution
     let g : ↥S → ↥K := fun s => s.1
     have hgI : ∀ s : ↥S, g s ∈ I := fun s => hS ▸ Ideal.subset_span s.2
     obtain ⟨i, hi⟩ := hfin' g
-    haveI := hff i
+    have := hff i
 
     have hsurj : ∀ z : ↥I ⊗[↥K] H, ∃ h : ↥S → H, z = ∑ s, (⟨g s, hgI s⟩ : ↥I) ⊗ₜ[↥K] h s := by
       intro z
@@ -409,7 +407,7 @@ theorem solution
     have hz' : z' = 0 := by
       apply hinjJ
       rw [map_zero, map_sum]
-      simp [TensorProduct.lift.tmul] at hrel
+      simp at hrel
       exact hrel
 
     have hJI : ∀ j : ↥(F i), j ∈ J → (Subalgebra.inclusion (hle i) j) ∈ I := by
@@ -471,7 +469,7 @@ theorem solution
       exact ⟨m, hm, hmt.symm⟩
     choose m hmI hm using hm₀
     obtain ⟨i, hi⟩ := hfin n m
-    haveI := hff i
+    have := hff i
     let m' : Fin n → ↥(F i) := fun t => ⟨(m t : H), hi t⟩
     let J : Ideal ↥(F i) := Ideal.span (Set.range m')
 
@@ -583,8 +581,8 @@ theorem eq_sum_contractRight_tmul {ι : Type*} [Fintype ι] [DecidableEq ι] (e 
         | mem c hc =>
             obtain ⟨j, rfl⟩ := hc
             rw [Finset.sum_eq_single j]
-            · rw [hψ, if_pos rfl, one_smul]
-            · intro l _ hlj; rw [hψ, if_neg hlj, zero_smul]
+            · rw [hψ, ite_eq_left rfl, one_smul]
+            · intro l _ hlj; rw [hψ, ite_eq_right hlj, zero_smul]
             · intro h; exact absurd (Finset.mem_univ j) h
         | zero => simp
         | add c d _ _ hc hd =>
@@ -626,8 +624,8 @@ theorem eq_sum_tmul_cL {ι : Type*} [Fintype ι] [DecidableEq ι] (u : ι → C)
         | mem c hc =>
             obtain ⟨j, rfl⟩ := hc
             rw [Finset.sum_eq_single j]
-            · rw [hφ, if_pos rfl, one_smul]
-            · intro l _ hlj; rw [hφ, if_neg hlj, zero_smul]
+            · rw [hφ, ite_eq_left rfl, one_smul]
+            · intro l _ hlj; rw [hφ, ite_eq_right hlj, zero_smul]
             · intro h; exact absurd (Finset.mem_univ j) h
         | zero => simp
         | add c d _ _ hc hd =>
@@ -700,7 +698,7 @@ theorem solution
 
   obtain ⟨t, ht_sub, ht_span, ht_li⟩ := exists_linearIndependent k (Set.range b)
   have ht_fin : t.Finite := (Set.finite_range b).subset ht_sub
-  haveI : Fintype ↥t := ht_fin.fintype
+  have : Fintype ↥t := ht_fin.fintype
   let e : ↥t → C := Subtype.val
   obtain ⟨ψ, hψ⟩ := exists_dual_family e ht_li
   have hrange_e : Set.range e = t := Subtype.range_coe
@@ -740,7 +738,7 @@ theorem solution
     rw [hdag] at h2
     simp only [map_sum] at h2
     simp only [LinearMap.rTensor_tmul, LinearMap.lTensor_tmul, lTensor_contractRight_assoc, hψ, ite_smul, one_smul,
-      zero_smul, Finset.sum_ite_eq, Finset.mem_univ, if_true] at h2
+      zero_smul, Finset.sum_ite_eq, Finset.mem_univ, ite_true] at h2
     exact h2
   let N : Submodule k C := Submodule.span k (Set.range a')
   have hNK : N ≤ K := Submodule.span_le.mpr (by rintro _ ⟨l, rfl⟩; exact ha'K l)
@@ -760,7 +758,7 @@ theorem solution
     | smul r _ _ h => rw [map_smul]; exact Submodule.smul_mem _ _ h
 
   obtain ⟨t', ht'_sub, ht'_span, ht'_li⟩ := exists_linearIndependent k (Set.range a')
-  haveI : Fintype ↥t' := ((Set.finite_range a').subset ht'_sub).fintype
+  have : Fintype ↥t' := ((Set.finite_range a').subset ht'_sub).fintype
   let u : ↥t' → C := Subtype.val
   obtain ⟨φ, hφ⟩ := exists_dual_family u ht'_li
   have hspan_u : Submodule.span k (Set.range u) = N := by
@@ -800,13 +798,13 @@ theorem solution
       rw [hddag, map_sum, map_sum]
       refine Finset.sum_congr rfl fun j _ => ?_
       rw [LinearMap.rTensor_tmul, LinearMap.rTensor_tmul, hddag j, map_sum]
-      simp only [cL_tmul, hφ, ite_smul, one_smul, zero_smul, Finset.sum_ite_eq, Finset.mem_univ, if_true]
+      simp only [cL_tmul, hφ, ite_smul, one_smul, zero_smul, Finset.sum_ite_eq, Finset.mem_univ, ite_true]
     have h3 : LinearMap.rTensor C (cL (φ l)) ((TensorProduct.assoc k C C C).symm
         (LinearMap.lTensor C (Coalgebra.comul (R := k)) (Coalgebra.comul (R := k) (u m))))
         = Coalgebra.comul (R := k) (v l m) := by
       rw [hddag, map_sum, map_sum, map_sum]
       simp only [LinearMap.lTensor_tmul, rTensor_cL_assoc_symm, hφ, ite_smul, one_smul, zero_smul,
-        Finset.sum_ite_eq, Finset.mem_univ, if_true]
+        Finset.sum_ite_eq, Finset.mem_univ, ite_true]
     rw [← hco, LinearEquiv.symm_apply_apply] at h3
     rw [← h3, h2]
   refine ⟨D, ?_, ?_, hND hxN, ?_⟩
@@ -923,7 +921,7 @@ theorem solution
 
   let D : Submodule k H := ⨆ x : ↥s, Dx x
   have hDK : D ≤ K.toSubmodule := iSup_le hDxK
-  haveI : FiniteDimensional k ↥D := Submodule.finiteDimensional_iSup _
+  have : FiniteDimensional k ↥D := Submodule.finiteDimensional_iSup _
   have hsD : ∀ x ∈ s, x ∈ D := fun x hx => (le_iSup Dx ⟨x, hx⟩) (hxDx ⟨x, hx⟩)
   have hΔD : ∀ y ∈ D, Coalgebra.comul (R := k) y ∈ spanTmul D D := by
     intro y hy
@@ -938,7 +936,7 @@ theorem solution
     refine sup_le hDK ?_
     rintro _ ⟨z, hz, rfl⟩
     exact hS z (hDK hz)
-  haveI : FiniteDimensional k ↥D' := Submodule.finiteDimensional_sup D SD
+  have : FiniteDimensional k ↥D' := Submodule.finiteDimensional_sup D SD
   have hΔSD : ∀ y ∈ SD, Coalgebra.comul (R := k) y ∈ spanTmul SD SD := by
     rintro _ ⟨z, hz, rfl⟩
     rw [HopfAlgebra.comul_antipode]
@@ -984,7 +982,7 @@ theorem solution
         rw [Algebra.algebraMap_eq_smul_one, map_smul, HopfAlgebra.antipode_one]
         exact K₀.smul_mem K₀.one_mem r
     | add y z _ _ hy hz => rw [map_add]; exact K₀.add_mem hy hz
-    | mul y z _ _ hy hz => rw [HopfAlgebra.antipode_mul]; exact K₀.mul_mem hz hy
+    | mul y z _ _ hy hz => rw [HopfAlgebra.antipode_mul_antidistrib]; exact K₀.mul_mem hz hy
   refine ⟨K₀, ?_, ⟨tfin, hK₀t.symm⟩, fun x hx => hD'K₀ (Submodule.mem_sup_left (hsD x hx)), hΔK₀, hSK₀⟩
   exact Algebra.adjoin_le fun y hy => hD'K hy
 end S_HopfAlgebra_exists_fg_subalgebra_comul_mem_antipode_mem_of_finset_subset
@@ -1028,10 +1026,10 @@ variable {k : Type u} [Field k]
 theorem isOpen_range_comap (K : Type v) [CommRing K] [Algebra k K] [Algebra.FiniteType k K]
     (H : Type w) [CommRing H] [Algebra k H] [Algebra.FiniteType k H] [Algebra K H] [IsScalarTower k K H]
     [Module.Flat K H] : IsOpen (Set.range (PrimeSpectrum.comap (algebraMap K H))) := by
-  haveI : IsNoetherianRing K := Algebra.FiniteType.isNoetherianRing k K
-  haveI : Algebra.FiniteType K H := Algebra.FiniteType.of_restrictScalars_finiteType k K H
-  haveI : Algebra.FinitePresentation K H := (Algebra.FinitePresentation.of_finiteType (R := K) (A := H)).mp inferInstance
-  haveI : Algebra.HasGoingDown K H := Algebra.HasGoingDown.of_flat
+  have : IsNoetherianRing K := Algebra.FiniteType.isNoetherianRing k K
+  have : Algebra.FiniteType K H := Algebra.FiniteType.of_restrictScalars_finiteType k K H
+  have : Algebra.FinitePresentation K H := (Algebra.FinitePresentation.of_finiteType (R := K) (A := H)).mp inferInstance
+  have : Algebra.HasGoingDown K H := Algebra.HasGoingDown.of_flat
   exact (PrimeSpectrum.isOpenMap_comap_of_hasGoingDown_of_finitePresentation (R := K) (S := H)).isOpen_range
 
 theorem algHom_eq_of_ker_eq {A : Type*} [CommRing A] [Algebra k A] (z z' : A →ₐ[k] k)
@@ -1045,11 +1043,11 @@ theorem algHom_eq_of_ker_eq {A : Type*} [CommRing A] [Algebra k A] (z z' : A →
 theorem exists_algHom_of_finiteType [IsAlgClosed k] {A : Type*} [CommRing A] [Algebra k A]
     [Algebra.FiniteType k A] [Nontrivial A] : Nonempty (A →ₐ[k] k) := by
   obtain ⟨M, hM⟩ := Ideal.exists_maximal A
-  haveI := hM
-  letI : Field (A ⧸ M) := Ideal.Quotient.field M
-  haveI : Algebra.FiniteType k (A ⧸ M) := inferInstance
-  haveI : Module.Finite k (A ⧸ M) := finite_of_finite_type_of_isJacobsonRing k (A ⧸ M)
-  haveI : Algebra.IsIntegral k (A ⧸ M) := Algebra.IsIntegral.of_finite k (A ⧸ M)
+  have := hM
+  let : Field (A ⧸ M) := Ideal.Quotient.field M
+  have : Algebra.FiniteType k (A ⧸ M) := inferInstance
+  have : Module.Finite k (A ⧸ M) := finite_of_finite_type_of_isJacobsonRing k (A ⧸ M)
+  have : Algebra.IsIntegral k (A ⧸ M) := Algebra.IsIntegral.of_finite k (A ⧸ M)
   have hbij : Function.Bijective (algebraMap k (A ⧸ M)) := IsAlgClosed.algebraMap_bijective_of_isIntegral
   let e : (A ⧸ M) ≃ₐ[k] k := (AlgEquiv.ofBijective (Algebra.ofId k (A ⧸ M)) hbij).symm
   exact ⟨e.toAlgHom.comp (Ideal.Quotient.mkₐ k M)⟩
@@ -1063,8 +1061,8 @@ theorem mem_range_comap_iff_exists_lift [IsAlgClosed k] (K : Type v) [CommRing K
   constructor
   · rintro ⟨P, hP⟩
     obtain ⟨M, hM, hPM⟩ := Ideal.exists_le_maximal P.asIdeal P.isPrime.ne_top
-    haveI := hM
-    haveI : Nontrivial (H ⧸ M) := Ideal.Quotient.nontrivial_iff.mpr hM.ne_top
+    have := hM
+    have : Nontrivial (H ⧸ M) := Ideal.Quotient.nontrivial_iff.mpr hM.ne_top
     obtain ⟨y₀⟩ := exists_algHom_of_finiteType (k := k) (A := H ⧸ M)
     refine ⟨y₀.comp (Ideal.Quotient.mkₐ k M), ?_⟩
     have hzmax : (RingHom.ker z.toRingHom).IsMaximal :=
@@ -1101,7 +1099,7 @@ variable (K : Type v) [CommRing K] [HopfAlgebra k K]
 
 noncomputable def antipodeAlgHom : K →ₐ[k] K :=
   AlgHom.ofLinearMap (HopfAlgebra.antipode k (A := K)) HopfAlgebra.antipode_one
-    (fun a b => by rw [HopfAlgebra.antipode_mul, mul_comm])
+    (fun a b => by rw [HopfAlgebra.antipode_mul_antidistrib, mul_comm])
 
 theorem antipodeAlgHom_apply (a : K) : antipodeAlgHom (k := k) K a = HopfAlgebra.antipode k a := rfl
 
@@ -1175,8 +1173,8 @@ end Points
 
 theorem exists_pt_eq [IsAlgClosed k] (K : Type v) [CommRing K] [HopfAlgebra k K] [Algebra.FiniteType k K]
     (Q : PrimeSpectrum K) (hQ : Q.asIdeal.IsMaximal) : ∃ z : K →ₐ[k] k, pt z = Q := by
-  haveI := hQ
-  haveI : Nontrivial (K ⧸ Q.asIdeal) := Ideal.Quotient.nontrivial_iff.mpr hQ.ne_top
+  have := hQ
+  have : Nontrivial (K ⧸ Q.asIdeal) := Ideal.Quotient.nontrivial_iff.mpr hQ.ne_top
   obtain ⟨y⟩ := exists_algHom_of_finiteType (k := k) (A := K ⧸ Q.asIdeal)
   refine ⟨y.comp (Ideal.Quotient.mkₐ k Q.asIdeal), ?_⟩
   apply PrimeSpectrum.ext
@@ -1236,7 +1234,7 @@ theorem main [IsAlgClosed k]
         (by rw [(RingHom.injective_iff_ker_eq_bot _).mp hinj]; exact bot_le)
     exact this
   have hU_iff : ∀ z : K →ₐ[k] k, pt z ∈ U ↔ Lifts z := fun z => mem_range_comap_iff_exists_lift K H z
-  haveI : IsJacobsonRing K := isJacobsonRing_of_finiteType (A := k) (B := K)
+  have : IsJacobsonRing K := isJacobsonRing_of_finiteType (A := k) (B := K)
 
   obtain ⟨hbij, -, -⟩ :=
     HopfAlgebra.bijective_translate_and_map_mem_and_exists_comp_translate_eq (k := k) (H := K)
@@ -1278,7 +1276,7 @@ theorem main [IsAlgClosed k]
   have hU : U = Set.univ := by
     apply PrimeSpectrum.eq_univ_of_isOpen_of_nonempty_of_forall_isMaximal U hUopen
     · obtain ⟨y⟩ : Nonempty (K →ₐ[k] k) := by
-        haveI : Nontrivial K := nontrivial_of_ne 1 0 (fun h10 => by
+        have : Nontrivial K := nontrivial_of_ne 1 0 (fun h10 => by
           have := congrArg (Coalgebra.counit (R := k) (A := K)) h10
           rw [Bialgebra.counit_one, map_zero] at this
           exact one_ne_zero this)
@@ -1571,7 +1569,7 @@ theorem val_comul (x : ↥K) :
     Coalgebra.comul (R := k) (x : H) =
       TensorProduct.map (IsScalarTower.toAlgHom k ↥K H).toLinearMap (IsScalarTower.toAlgHom k ↥K H).toLinearMap
         (Coalgebra.comul (R := k) x) := by
-  letI := hopfAlgebra K hΔ hS
+  let := hopfAlgebra K hΔ hS
   change Coalgebra.comul (R := k) (x : H) = TensorProduct.map _ _ (comulLin K hΔ x)
   rw [← ι₂_comulLin K hΔ x]
   rfl
@@ -1633,40 +1631,40 @@ theorem exists_flat_localization_atPrime_of_isReduced_of_injective
     (H : Type w) [CommRing H] [Nontrivial H] [Algebra K H] (hinj : Function.Injective (algebraMap K H)) :
     ∃ Q : PrimeSpectrum H, Module.Flat K (Localization.AtPrime Q.asIdeal) := by
   classical
-  haveI : Nontrivial K := (algebraMap K H).domain_nontrivial
+  have : Nontrivial K := (algebraMap K H).domain_nontrivial
 
   obtain ⟨⟨p, hp⟩⟩ := Ideal.nonempty_minimalPrimes (I := (⊥ : Ideal K)) bot_ne_top
   have hp' : p ∈ minimalPrimes K := hp
   obtain ⟨Q, hQ, hQp⟩ := Ideal.exists_comap_eq_of_mem_minimalPrimes_of_injective hinj p hp'
-  haveI : p.IsPrime := hp.1.1
-  haveI : Q.IsPrime := hQ
+  have : p.IsPrime := hp.1.1
+  have : Q.IsPrime := hQ
   refine ⟨⟨Q, hQ⟩, ?_⟩
 
   let Kp := Localization.AtPrime p
-  haveI : Ring.KrullDimLE 0 Kp := Ring.KrullDimLE.of_isLocalization p hp' Kp
-  haveI : IsReduced Kp := inferInstance
+  have : Ring.KrullDimLE 0 Kp := Ring.KrullDimLE.of_isLocalization p hp' Kp
+  have : IsReduced Kp := inferInstance
   have hfield : IsField Kp := Ring.KrullDimLE.isField_of_isReduced
-  letI : Field Kp := hfield.toField
+  let : Field Kp := hfield.toField
 
   let φ : Kp →+* Localization.AtPrime Q := Localization.localRingHom p Q (algebraMap K H) hQp.symm
-  letI : Algebra Kp (Localization.AtPrime Q) := φ.toAlgebra
-  haveI : IsScalarTower K Kp (Localization.AtPrime Q) := by
+  let : Algebra Kp (Localization.AtPrime Q) := φ.toAlgebra
+  have : IsScalarTower K Kp (Localization.AtPrime Q) := by
     apply IsScalarTower.of_algebraMap_eq
     intro x
     show algebraMap K (Localization.AtPrime Q) x = φ (algebraMap K Kp x)
     rw [Localization.localRingHom_to_map, IsScalarTower.algebraMap_apply K H (Localization.AtPrime Q)]
 
-  haveI : Module.Flat K Kp := IsLocalization.flat Kp p.primeCompl
-  haveI : Module.Flat Kp (Localization.AtPrime Q) := inferInstance
+  have : Module.Flat K Kp := IsLocalization.flat Kp p.primeCompl
+  have : Module.Flat Kp (Localization.AtPrime Q) := inferInstance
   exact Module.Flat.trans K Kp (Localization.AtPrime Q)
 
 variable {k : Type u} [Field k] {H : Type v} [CommRing H] [HopfAlgebra k H]
 
 theorem exists_algHom_ker_eq [IsAlgClosed k] [Algebra.FiniteType k H] (M : Ideal H) [hM : M.IsMaximal] :
     ∃ x : H →ₐ[k] k, RingHom.ker x = M := by
-  letI : Field (H ⧸ M) := Ideal.Quotient.field M
-  haveI : Module.Finite k (H ⧸ M) := finite_of_finite_type_of_isJacobsonRing k (H ⧸ M)
-  haveI : Algebra.IsIntegral k (H ⧸ M) := inferInstance
+  let : Field (H ⧸ M) := Ideal.Quotient.field M
+  have : Module.Finite k (H ⧸ M) := finite_of_finite_type_of_isJacobsonRing k (H ⧸ M)
+  have : Algebra.IsIntegral k (H ⧸ M) := inferInstance
   let e : k ≃ₐ[k] (H ⧸ M) :=
     AlgEquiv.ofBijective (Algebra.ofId k (H ⧸ M)) IsAlgClosed.algebraMap_bijective_of_isIntegral
   refine ⟨e.symm.toAlgHom.comp (Ideal.Quotient.mkₐ k M), ?_⟩
@@ -1699,11 +1697,11 @@ theorem solution
     Module.FaithfullyFlat ↥K H := by
   classical
 
-  letI hK : HopfAlgebra k ↥K := TakeuchiHopfSubalgebraStructure.hopfAlgebra K hΔ hS
-  haveI : Algebra.FiniteType k ↥K := (Subalgebra.fg_iff_finiteType K).mp hfg
-  haveI : IsNoetherianRing ↥K := Algebra.FiniteType.isNoetherianRing k ↥K
-  haveI : Algebra.FiniteType ↥K H := Algebra.FiniteType.of_restrictScalars_finiteType k ↥K H
-  haveI : IsJacobsonRing H := isJacobsonRing_of_finiteType (A := k) (B := H)
+  let hK : HopfAlgebra k ↥K := TakeuchiHopfSubalgebraStructure.hopfAlgebra K hΔ hS
+  have : Algebra.FiniteType k ↥K := (Subalgebra.fg_iff_finiteType K).mp hfg
+  have : IsNoetherianRing ↥K := Algebra.FiniteType.isNoetherianRing k ↥K
+  have : Algebra.FiniteType ↥K H := Algebra.FiniteType.of_restrictScalars_finiteType k ↥K H
+  have : IsJacobsonRing H := isJacobsonRing_of_finiteType (A := k) (B := H)
   have hinj : Function.Injective (algebraMap ↥K H) := Subtype.val_injective
   have hH : Nontrivial H := ⟨⟨1, 0, fun h10 => by
     have := Bialgebra.counit_one (R := k) (A := H)
@@ -1742,7 +1740,7 @@ theorem solution
   have hUtrans : ∀ P Q : PrimeSpectrum H, P.asIdeal.IsMaximal → Q.asIdeal.IsMaximal →
       P ∈ {Q : PrimeSpectrum H | Module.Flat ↥K (Localization.AtPrime Q.asIdeal)} → Q ∈ {Q : PrimeSpectrum H | Module.Flat ↥K (Localization.AtPrime Q.asIdeal)} := by
     intro P Q hP hQ hPU
-    haveI := hP; haveI := hQ
+    have := hP; have := hQ
     obtain ⟨xP, hxP⟩ := exists_algHom_ker_eq (k := k) P.asIdeal
     obtain ⟨xQ, hxQ⟩ := exists_algHom_ker_eq (k := k) Q.asIdeal
     obtain ⟨g, hg⟩ := hτtrans xP xQ
@@ -1756,13 +1754,13 @@ theorem solution
     let σ : ↥K ≃ₐ[k] ↥K := AlgEquiv.ofBijective (τK (g.comp K.val)) (hτKbij _)
     have hσ : ∀ x : ↥K, ((σ x : ↥K) : H) = e x := fun x => hτK g x
     have hPU' : Module.Flat ↥K (Localization.AtPrime P.asIdeal) := hPU
-    haveI : P.asIdeal.IsPrime := hP.isPrime
-    haveI : Q.asIdeal.IsPrime := hQ.isPrime
+    have : P.asIdeal.IsPrime := hP.isPrime
+    have : Q.asIdeal.IsPrime := hQ.isPrime
     exact flat_transport (A := ↥K) (B := H) σ.toRingEquiv e.toRingEquiv (fun a => (hσ a).symm)
       P.asIdeal Q.asIdeal hQP hPU'
   have hU : {Q : PrimeSpectrum H | Module.Flat ↥K (Localization.AtPrime Q.asIdeal)} = Set.univ :=
     PrimeSpectrum.eq_univ_of_isOpen_of_nonempty_of_forall_isMaximal _ hUopen hUne hUtrans
-  haveI hflat : Module.Flat ↥K H := by
+  have hflat : Module.Flat ↥K H := by
     apply Module.flat_of_isLocalized_maximal H H (fun P _ => Localization.AtPrime P)
       (fun P _ => Algebra.linearMap H (Localization.AtPrime P))
     intro P hP
@@ -1822,13 +1820,13 @@ theorem algClosed_case {k : Type u} [Field k] [IsAlgClosed k] {H : Type v} [Comm
     intro K₀ hΔ₀ hS₀ hfg
     obtain ⟨p, hp⟩ := CharP.exists k
     rcases CharP.char_is_prime_or_zero k p with hpr | rfl
-    · haveI := Fact.mk hpr
+    · have := Fact.mk hpr
       exact HopfAlgebra.faithfullyFlat_subalgebra_of_forall_isReduced_of_perfectField p
         (fun K' hΔ' hS' hfg' _ => HopfAlgebra.faithfullyFlat_subalgebra_of_isReduced_of_fg_of_isAlgClosed K' hΔ' hS' hfg')
         K₀ hΔ₀ hS₀ hfg
-    · haveI := CharP.charP_to_charZero k
-      haveI : IsReduced H := HopfAlgebra.isReduced_of_finiteType_of_charZero k H
-      haveI : IsReduced ↥K₀ := isReduced_of_injective K₀.val Subtype.val_injective
+    · have := CharP.charP_to_charZero k
+      have : IsReduced H := HopfAlgebra.isReduced_of_finiteType_of_charZero k H
+      have : IsReduced ↥K₀ := isReduced_of_injective K₀.val Subtype.val_injective
       exact HopfAlgebra.faithfullyFlat_subalgebra_of_isReduced_of_fg_of_isAlgClosed K₀ hΔ₀ hS₀ hfg
 
   let ι := {K₀ : Subalgebra k H // K₀ ≤ K ∧ K₀.FG ∧ ΔStable K₀ ∧ SStable K₀}
@@ -1837,7 +1835,7 @@ theorem algClosed_case {k : Type u} [Field k] [IsAlgClosed k] {H : Type v} [Comm
     obtain ⟨K₀, hle, hfg, hsub, hΔ₀, hS₀⟩ :=
       HopfAlgebra.exists_fg_subalgebra_comul_mem_antipode_mem_of_finset_subset K hΔ hS s hs
     exact ⟨⟨K₀, hle, hfg, hΔ₀, hS₀⟩, hsub⟩
-  haveI : Nonempty ι := by
+  have : Nonempty ι := by
     obtain ⟨i, -⟩ := hex ∅ (by simp)
     exact ⟨i⟩
   refine Subalgebra.faithfullyFlat_of_directed_of_forall_faithfullyFlat K (fun i : ι => i.1) ?_ (fun i => i.2.1)
@@ -1963,23 +1961,23 @@ theorem smoothOfRelativeDimension_specMap :
   (HasRingHomProperty.Spec_iff (P := @SmoothOfRelativeDimension h)).mpr hsm
 
 theorem finiteType : Algebra.FiniteType k H := by
-  haveI := smoothOfRelativeDimension_specMap k H h hsm
-  haveI : Smooth (Spec.map (CommRingCat.ofHom (algebraMap k H))) :=
+  have := smoothOfRelativeDimension_specMap k H h hsm
+  have : Smooth (Spec.map (CommRingCat.ofHom (algebraMap k H))) :=
     SmoothOfRelativeDimension.smooth h _
-  haveI : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap k H))) := inferInstance
+  have : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap k H))) := inferInstance
   have hft : RingHom.FiniteType (algebraMap k H) :=
     (HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)).mp this
   exact RingHom.finiteType_algebraMap.mp hft
 
 theorem isReduced : IsReduced H := by
-  haveI := smoothOfRelativeDimension_specMap k H h hsm
-  haveI : Smooth (Spec.map (CommRingCat.ofHom (algebraMap k H))) :=
+  have := smoothOfRelativeDimension_specMap k H h hsm
+  have : Smooth (Spec.map (CommRingCat.ofHom (algebraMap k H))) :=
     SmoothOfRelativeDimension.smooth h _
   have := AlgebraicGeometry.isReduced_of_smooth_of_field (Spec.map (CommRingCat.ofHom (algebraMap k H)))
   exact (affine_isReduced_iff (CommRingCat.of H)).mp this
 
 theorem ringKrullDim_le : ringKrullDim H ≤ h := by
-  haveI := smoothOfRelativeDimension_specMap k H h hsm
+  have := smoothOfRelativeDimension_specMap k H h hsm
   have := AlgebraicGeometry.SmoothOfRelativeDimension.topologicalKrullDim_le
     (Spec.map (CommRingCat.ofHom (algebraMap k H))) h
   rw [← PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim]
@@ -2041,14 +2039,14 @@ theorem orderOf_ne_of_cast_eq_zero [IsReduced H] (g : GroupLike k H) {q : ℕ} (
     (hqk : (q : k) = 0) : orderOf g ≠ q := by
   intro hord
 
-  haveI : Fact q.Prime := ⟨hq⟩
+  have : Fact q.Prime := ⟨hq⟩
   have hchar : CharP k q := by
     have := (CharP.cast_eq_zero_iff k (ringChar k) q).mp hqk
     rcases (Nat.dvd_prime hq).mp this with h1 | h1
     · exact absurd h1 (CharP.ringChar_ne_one)
     · exact h1 ▸ (inferInstance : CharP k (ringChar k))
-  haveI : Nontrivial H := nontrivial_of_hopf k H
-  haveI : CharP H q := charP_of_injective_algebraMap (algebraMap k H).injective q
+  have : Nontrivial H := nontrivial_of_hopf k H
+  have : CharP H q := charP_of_injective_algebraMap (algebraMap k H).injective q
   have hpow : g.val ^ q = 1 := by
     have := pow_orderOf_eq_one g
     rw [hord] at this
@@ -2062,8 +2060,8 @@ theorem orderOf_ne_of_cast_eq_zero [IsReduced H] (g : GroupLike k H) {q : ℕ} (
 theorem orderOf_ne_of_cast_ne_zero [ConnectedSpace (PrimeSpectrum H)] (g : GroupLike k H) {q : ℕ}
     (hq : q.Prime) (hqk : (q : k) ≠ 0) : orderOf g ≠ q := by
   intro hord
-  haveI : Nontrivial H := nontrivial_of_hopf k H
-  haveI : NeZero q := ⟨hq.ne_zero⟩
+  have : Nontrivial H := nontrivial_of_hopf k H
+  have : NeZero q := ⟨hq.ne_zero⟩
   let x : H := g.val
   have hxq : x ^ q = 1 := by
     have := pow_orderOf_eq_one g
@@ -2090,7 +2088,7 @@ theorem orderOf_ne_of_cast_ne_zero [ConnectedSpace (PrimeSpectrum H)] (g : Group
     apply hqk
     apply (algebraMap k H).injective
     rw [map_natCast, h0, map_zero]
-  haveI : Invertible (q : H) := invertibleOfNonzero (α := k) hqk |>.map (algebraMap k H) |>.copy _
+  have : Invertible (q : H) := invertibleOfNonzero (α := k) hqk |>.map (algebraMap k H) |>.copy _
     (by rw [map_natCast])
   let e : H := ⅟(q : H) * s
   have he : IsIdempotentElem e := by
@@ -2121,16 +2119,16 @@ theorem orderOf_ne_of_cast_ne_zero [ConnectedSpace (PrimeSpectrum H)] (g : Group
           (1 : k) • x ^ (i : ℕ) - (if i = 0 then (q : k) • x ^ (i : ℕ) else 0) := by
         intro i
         by_cases hi : i = 0
-        · simp only [c, if_pos hi, sub_smul]
-        · simp only [c, if_neg hi, sub_zero]
+        · simp only [c, ite_eq_left hi, sub_smul]
+        · simp only [c, ite_eq_right hi, sub_zero]
       simp_rw [hsplit, Finset.sum_sub_distrib, one_smul]
       rw [Finset.sum_ite, Finset.sum_const_zero, add_zero, Finset.filter_eq' Finset.univ (0 : Fin q),
-        if_pos (Finset.mem_univ _), Finset.sum_singleton]
+        ite_eq_left (Finset.mem_univ _), Finset.sum_singleton]
       change s - (q : k) • x ^ ((0 : Fin q) : ℕ) = 0
       rw [hs1, Fin.val_zero, pow_zero, Algebra.smul_def, mul_one, map_natCast, sub_self]
     have := (Fintype.linearIndependent_iff.mp hli) c hsum ⟨1, hq1⟩
     have hne : (⟨1, hq1⟩ : Fin q) ≠ 0 := fun h => absurd (congrArg Fin.val h) (by simp)
-    simp only [c, if_neg hne] at this
+    simp only [c, ite_eq_right hne] at this
     exact one_ne_zero this
 
 theorem groupLike_eq_one_of_pow_eq_one [IsReduced H] [ConnectedSpace (PrimeSpectrum H)]
@@ -2287,7 +2285,7 @@ theorem groupLikeSubalgebraAugmentationIdeal_le_ker (N : Submodule ℤ (CharLat 
 
 theorem mem_of_sub_one_mem_groupLikeAugmentationIdeal [Algebra.FiniteType k H] (N : Submodule ℤ (CharLat k H))
     (m : CharLat k H) (hm : gl m - 1 ∈ augI (N : Set (CharLat k H))) : m ∈ N := by
-  haveI := faithfullyFlat_K (k := k) (H := H)
+  have := faithfullyFlat_K (k := k) (H := H)
 
   have hJ : glK m - 1 ∈ groupLikeSubalgebraAugmentationIdeal (N : Set (CharLat k H)) := by
     rw [← Ideal.comap_map_eq_self_of_faithfullyFlat (B := H) (groupLikeSubalgebraAugmentationIdeal (N : Set (CharLat k H))),
@@ -2302,22 +2300,22 @@ theorem mem_of_sub_one_mem_groupLikeAugmentationIdeal [Algebra.FiniteType k H] (
   exact (Submodule.Quotient.mk_eq_zero N).mp this
 
 theorem moduleFinite_charLat [Algebra.FiniteType k H] : Module.Finite ℤ (CharLat k H) := by
-  haveI : IsNoetherianRing H := Algebra.FiniteType.isNoetherianRing k H
+  have : IsNoetherianRing H := Algebra.FiniteType.isNoetherianRing k H
   let e : Submodule ℤ (CharLat k H) ↪o Ideal H :=
     OrderEmbedding.ofMapLEIff (fun N => augI (N : Set (CharLat k H))) fun N₁ N₂ =>
       ⟨fun h m hm => mem_of_sub_one_mem_groupLikeAugmentationIdeal N₂ m (h (sub_one_mem_groupLikeAugmentationIdeal hm)),
         fun h => groupLikeAugmentationIdeal_mono h⟩
-  haveI : WellFoundedGT (Submodule ℤ (CharLat k H)) := e.strictMono.wellFoundedGT
-  haveI : IsNoetherian ℤ (CharLat k H) := isNoetherian_mk inferInstance
+  have : WellFoundedGT (Submodule ℤ (CharLat k H)) := e.strictMono.wellFoundedGT
+  have : IsNoetherian ℤ (CharLat k H) := isNoetherian_mk inferInstance
   infer_instance
 
 theorem ringKrullDim_le_of_faithfullyFlat (A : Type*) (B : Type*) [CommRing A] [CommRing B]
     [Algebra A B] [Module.FaithfullyFlat A B] : ringKrullDim A ≤ ringKrullDim B := by
-  haveI : Algebra.HasGoingDown A B := inferInstance
+  have : Algebra.HasGoingDown A B := inferInstance
   unfold ringKrullDim Order.krullDim
   refine iSup_le fun l => ?_
   obtain ⟨P, hP⟩ := PrimeSpectrum.comap_surjective_of_faithfullyFlat (A := A) (B := B) l.last
-  haveI : P.asIdeal.LiesOver l.last.asIdeal := ⟨by rw [Ideal.under_def, ← hP]; rfl⟩
+  have : P.asIdeal.LiesOver l.last.asIdeal := ⟨by rw [Ideal.under_def, ← hP]; rfl⟩
   obtain ⟨L, hlen, -, -⟩ := Ideal.exists_ltSeries_of_hasGoingDown l P.asIdeal
   calc (l.length : WithBot ℕ∞) = L.length := by rw [hlen]
     _ ≤ ⨆ (p : LTSeries (PrimeSpectrum B)), (p.length : WithBot ℕ∞) := le_iSup_iff.mpr fun b hb => hb L
@@ -2337,7 +2335,7 @@ theorem ringKrullDim_K [Module.Free ℤ (CharLat k H)] [Module.Finite ℤ (CharL
 theorem finrank_le_ringKrullDim [Algebra.FiniteType k H] [Module.Free ℤ (CharLat k H)]
     [Module.Finite ℤ (CharLat k H)] :
     (Module.finrank ℤ (CharLat k H) : WithBot ℕ∞) ≤ ringKrullDim H := by
-  haveI := faithfullyFlat_K (k := k) (H := H)
+  have := faithfullyFlat_K (k := k) (H := H)
   rw [← ringKrullDim_K (k := k) (H := H)]
   exact ringKrullDim_le_of_faithfullyFlat (K k H) H
 
@@ -2353,11 +2351,11 @@ theorem solution
     (hsm : RingHom.Locally (RingHom.IsStandardSmoothOfRelativeDimension h) (algebraMap k H)) :
     Module.Free ℤ (Additive (GroupLike k H)) ∧ Module.Finite ℤ (Additive (GroupLike k H)) ∧
       Module.finrank ℤ (Additive (GroupLike k H)) ≤ h := by
-  haveI : Algebra.FiniteType k H := finiteType k H h hsm
-  haveI : IsReduced H := isReduced k H h hsm
-  haveI hfin : Module.Finite ℤ (CharLat k H) := moduleFinite_charLat
-  haveI : IsMulTorsionFree (GroupLike k H) := isMulTorsionFree
-  haveI hfree : Module.Free ℤ (CharLat k H) := Module.free_of_finite_type_torsion_free'
+  have : Algebra.FiniteType k H := finiteType k H h hsm
+  have : IsReduced H := isReduced k H h hsm
+  have hfin : Module.Finite ℤ (CharLat k H) := moduleFinite_charLat
+  have : IsMulTorsionFree (GroupLike k H) := isMulTorsionFree
+  have hfree : Module.Free ℤ (CharLat k H) := Module.free_of_finite_type_torsion_free'
   refine ⟨hfree, hfin, ?_⟩
   have h1 := finrank_le_ringKrullDim (k := k) (H := H)
   have h2 := ringKrullDim_le k H h hsm

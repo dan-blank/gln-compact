@@ -1,4 +1,3 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CommutativeAlgebra.MacaulayPower
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
@@ -234,7 +233,7 @@ noncomputable def cnt (t : ℕ) (x : ℕ → ℕ) : ℕ :=
   if h : ∃ p, x p < t then Nat.find h else 0
 
 theorem cnt_eq (t : ℕ) (x : ℕ → ℕ) (h : ∃ p, x p < t) : cnt t x = Nat.find h := by
-  rw [cnt, dif_pos h]
+  rw [cnt, dite_eq_left h]
 
 noncomputable def cv (M : ℕ) (x : ℕ → ℕ) : Fin M → ℕ := fun i => cnt (M - i) x
 

@@ -1,24 +1,7 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Basic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.ChartAlgHom
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Normalization.FiniteNormalization
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.DimensionTheory.KrullHeightDimensionFormula
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Dimension.KrullDimensionTranscendenceDegree
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Birational.KrullProperModelOfValuation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.KrullDimension.AffineOpenIntegral
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.EndomorphismExtension
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.PartialAction
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Dimension.KrullStalkClosureDimensionFormula
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Dimension.KrullFlatPullbackStalkDimension
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GeometricProperties.IrreducibleOverAlgClosed
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.AlgebraicGroupStructure.JacobianIdentityComponentFiniteIndex
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Morphisms.JacobsonOfFiniteType
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Morphisms.GeometricPointOverClosedPoint
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.PartialActions.JacobianKrullCodimensionOneImageClosure
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.PartialActions.JacobianMaximalActionAssociative
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.StalkNormal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmoothRelativeDimension.KrullDimensionLowerBound
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmoothRelativeDimension.KrullDimensionUpperBound
 section
@@ -67,7 +50,7 @@ theorem exists_chart [LocallyOfFiniteType f] (U : X.Opens) (hU : IsAffineOpen U)
 
   let φ₀ : A →+* Γ(X, U) :=
     ((Scheme.ΓSpecIso (CommRingCat.of A)).inv ≫ f.appLE ⊤ U le_top).hom
-  letI : Algebra A Γ(X, U) := φ₀.toAlgebra
+  let : Algebra A Γ(X, U) := φ₀.toAlgebra
   have hft : Algebra.FiniteType A Γ(X, U) := by
     have h1 : (f.appLE ⊤ U le_top).hom.FiniteType :=
       f.finiteType_appLE (isAffineOpen_top _) hU le_top
@@ -92,7 +75,7 @@ theorem exists_chart [LocallyOfFiniteType f] (U : X.Opens) (hU : IsAffineOpen U)
     obtain ⟨p, rfl⟩ := hφ c
     exact hrange ⟨p, rfl⟩
   refine ⟨n, hU.isoSpec.hom ≫ Spec.map (CommRingCat.ofHom θ.toRingHom), ?_, ?_⟩
-  · haveI : IsClosedImmersion (Spec.map (CommRingCat.ofHom θ.toRingHom)) :=
+  · have : IsClosedImmersion (Spec.map (CommRingCat.ofHom θ.toRingHom)) :=
       IsClosedImmersion.spec_of_surjective _ hθsurj
     infer_instance
   · rw [ι_comp_eq_isoSpec_hom f U hU, Category.assoc, ProjSpace.awayι_comp_π,
@@ -234,12 +217,12 @@ lemma isNoetherian_X (D : ChartData f) : IsNoetherian X :=
   {}
 
 scoped instance noetherianSpace_commonOpen : NoetherianSpace (D.Uo : Scheme.{u}) := by
-  haveI := D.isNoetherian_X
+  have := D.isNoetherian_X
   show NoetherianSpace D.Uo
   exact (inferInstance : NoetherianSpace X).set _
 
 scoped instance compactSpace_ambientProduct : CompactSpace D.XP := by
-  haveI := D.isNoetherian_X
+  have := D.isNoetherian_X
   infer_instance
 
 lemma commonOpen_set_nonempty : ((D.Uo : X.Opens) : Set X).Nonempty := by
@@ -270,13 +253,13 @@ scoped instance : IsDominant D.ψ' := inferInstance
 
 scoped instance isReduced_X' : IsReduced D.X' := by
 
-  haveI : ∀ U' : D.XP.affineOpens,
+  have : ∀ U' : D.XP.affineOpens,
       _root_.IsReduced ((Γ(D.XP, (U' : D.XP.Opens)) : Type u) ⧸ D.ψ.ker.ideal U') := fun U' => by
     rw [← Ideal.isRadical_iff_quotient_reduced, Scheme.Hom.ker_apply]
     intro x ⟨n, hn⟩
     rw [RingHom.mem_ker, map_pow] at hn
     exact RingHom.mem_ker.mpr (IsReduced.eq_zero _ ⟨n, hn⟩)
-  haveI : ∀ U' : D.XP.affineOpens, IsReduced (D.ψ.ker.subschemeCover.openCover.X U') :=
+  have : ∀ U' : D.XP.affineOpens, IsReduced (D.ψ.ker.subschemeCover.openCover.X U') :=
     fun U' => by
     show IsReduced (Spec (.of ((Γ(D.XP, (U' : D.XP.Opens)) : Type u) ⧸ D.ψ.ker.ideal U')))
     infer_instance
@@ -403,8 +386,8 @@ lemma chartLift_comp_chartPullbackMap (k : Fin D.m) : D.tk k ≫ D.mT k = (D.V k
   · rw [Category.assoc, chartPullbackMap_snd, ← Category.assoc, tk, pullback.lift_snd, ιΩ_ι, Category.assoc]; rfl
 
 scoped instance (k : Fin D.m) : IsClosedImmersion (D.tk k) := by
-  haveI : IsImmersion (D.tk k ≫ D.mT k) := by rw [chartLift_comp_chartPullbackMap]; infer_instance
-  haveI : IsImmersion (D.tk k) := IsImmersion.of_comp _ (D.mT k)
+  have : IsImmersion (D.tk k ≫ D.mT k) := by rw [chartLift_comp_chartPullbackMap]; infer_instance
+  have : IsImmersion (D.tk k) := IsImmersion.of_comp _ (D.mT k)
   refine IsClosedImmersion.of_isPreimmersion _ ?_
 
   have hrange : Set.range (D.tk k) = D.mT k ⁻¹' Set.range D.α := by
@@ -462,7 +445,7 @@ lemma tk'_comp (k : Fin D.m) :
       pullback.lift_snd, Category.comp_id]
 
 scoped instance (k : Fin D.m) : IsClosedImmersion (D.tk' k) := by
-  haveI : IsClosedImmersion (D.tk' k ≫ (pullback.mapDesc (D.c k) (D.rk k) (D.ik k) ≫
+  have : IsClosedImmersion (D.tk' k ≫ (pullback.mapDesc (D.c k) (D.rk k) (D.ik k) ≫
       (pullback.congrHom (D.chartMap_comp_baseInclusion k) (D.productChartMap_comp_baseInclusion k)).hom)) := by
     rw [tk'_comp]; infer_instance
   exact IsClosedImmersion.of_comp_isClosedImmersion _
@@ -502,8 +485,8 @@ scoped instance nonempty_O (k : Fin D.m) : Nonempty (D.O k : Scheme.{u}) := by
   exact ⟨⟨x, D.V_le_preimage_Ω k hx⟩⟩
 
 scoped instance isProper_chartComparison (k : Fin D.m) : IsProper (D.ek k) := by
-  haveI : IsClosedImmersion (D.ιΩ k) := D.isClosedImmersion_ιΩ k
-  haveI : IsProper (D.ek k ≫ (D.ιι ∣_ D.Ω k)) := by rw [chartComparison_comp]; infer_instance
+  have : IsClosedImmersion (D.ιΩ k) := D.isClosedImmersion_ιΩ k
+  have : IsProper (D.ek k ≫ (D.ιι ∣_ D.Ω k)) := by rw [chartComparison_comp]; infer_instance
   exact IsProper.of_comp _ (D.ιι ∣_ D.Ω k)
 
 theorem V_eq_O (k : Fin D.m) : D.V k = D.O k := by
@@ -538,14 +521,14 @@ variable {A : Type u} [CommRing A] [IsNoetherianRing A] {X : Scheme.{u}} [IsInte
 namespace ChartData
 
 scoped instance isClosedImmersion_restrict (k : Fin D.m) : IsClosedImmersion (D.ιι ∣_ D.Ω k) := by
-  haveI : IsClosedImmersion (D.ιΩ k) := D.isClosedImmersion_ιΩ k
+  have : IsClosedImmersion (D.ιΩ k) := D.isClosedImmersion_ιΩ k
 
-  haveI : Epi (D.ek k).base := by
+  have : Epi (D.ek k).base := by
     rw [TopCat.epi_iff_surjective]
     rintro ⟨x, hx⟩
     have hx' : x ∈ D.V k := by rw [D.V_eq_O k]; exact hx
     exact ⟨⟨x, hx'⟩, Subtype.ext (Scheme.homOfLE_apply _ _)⟩
-  haveI : IsIso (D.ek k) := (isIso_iff_isOpenImmersion_and_epi_base _).mpr ⟨inferInstance, ‹_›⟩
+  have : IsIso (D.ek k) := (isIso_iff_isOpenImmersion_and_epi_base _).mpr ⟨inferInstance, ‹_›⟩
   rw [← MorphismProperty.cancel_left_of_respectsIso @IsClosedImmersion (D.ek k), chartComparison_comp]
   infer_instance
 
@@ -573,8 +556,8 @@ scoped instance isClosedImmersion_ιall : IsClosedImmersion D.ιall := by
     exact ⟨k, hk⟩
   · have h1 : IsClosedImmersion ((D.ιall ≫ D.Ωall.ι) ∣_ D.Ω k) := by rw [ιall_ι]; infer_instance
     rw [morphismRestrict_comp] at h1
-    haveI : IsIso (D.Ωall.ι ∣_ D.Ω k) := by
-      haveI : Epi (D.Ωall.ι ∣_ D.Ω k).base := by
+    have : IsIso (D.Ωall.ι ∣_ D.Ω k) := by
+      have : Epi (D.Ωall.ι ∣_ D.Ω k).base := by
         rw [TopCat.epi_iff_surjective]
         rintro ⟨w, hw⟩
         have hw' : w ∈ D.Ωall := by rw [Ωall, Opens.mem_iSup]; exact ⟨k, hw⟩
@@ -585,16 +568,16 @@ scoped instance isClosedImmersion_ιall : IsClosedImmersion D.ιall := by
 scoped instance isImmersion_ιι : IsImmersion D.ιι := by rw [← ιall_ι]; infer_instance
 
 scoped instance isNoetherian_X' : IsNoetherian D.X' := by
-  haveI := D.isNoetherian_X
-  haveI : IsLocallyNoetherian D.PiS := LocallyOfFiniteType.isLocallyNoetherian D.prπ
-  haveI : IsLocallyNoetherian D.XP := inferInstance
-  haveI : IsLocallyNoetherian D.X' := LocallyOfFiniteType.isLocallyNoetherian D.α
+  have := D.isNoetherian_X
+  have : IsLocallyNoetherian D.PiS := LocallyOfFiniteType.isLocallyNoetherian D.prπ
+  have : IsLocallyNoetherian D.XP := inferInstance
+  have : IsLocallyNoetherian D.X' := LocallyOfFiniteType.isLocallyNoetherian D.α
   exact {}
 
 scoped instance quasiCompact_ιι : QuasiCompact D.ιι := inferInstance
 
 scoped instance surjective_π : Surjective D.π := by
-  haveI := D.isNoetherian_X
+  have := D.isNoetherian_X
   constructor
   rw [← Set.range_eq_univ]
   have hdense : Dense ((D.Uo : X.Opens) : Set X) := (D.Uo).isOpen.dense D.commonOpen_set_nonempty
@@ -618,7 +601,7 @@ def ψu : (D.Uo : Scheme.{u}) ⟶ (D.Vu : Scheme.{u}) := IsOpenImmersion.lift D.
 @[scoped simp] lemma ψu_ι : D.ψu ≫ D.Vu.ι = D.ψ' := IsOpenImmersion.lift_fac ..
 
 scoped instance : IsOpenImmersion D.ψu := by
-  haveI : IsOpenImmersion (D.ψu ≫ D.Vu.ι) := by rw [ψu_ι]; infer_instance
+  have : IsOpenImmersion (D.ψu ≫ D.Vu.ι) := by rw [ψu_ι]; infer_instance
   exact IsOpenImmersion.of_comp D.ψu D.Vu.ι
 
 lemma ψu_restrict : D.ψu ≫ (D.π ∣_ D.Uo) = 𝟙 _ := by
@@ -626,17 +609,17 @@ lemma ψu_restrict : D.ψu ≫ (D.π ∣_ D.Uo) = 𝟙 _ := by
     Category.id_comp]
 
 scoped instance : IsClosedImmersion D.ψu := by
-  haveI : IsClosedImmersion (D.ψu ≫ (D.π ∣_ D.Uo)) := by rw [ψu_restrict]; infer_instance
+  have : IsClosedImmersion (D.ψu ≫ (D.π ∣_ D.Uo)) := by rw [ψu_restrict]; infer_instance
   exact IsClosedImmersion.of_comp (f := D.ψu) (g := D.π ∣_ D.Uo)
 
 scoped instance nonempty_openPart : Nonempty (D.Vu : Scheme.{u}) := ⟨D.ψu.base (Classical.arbitrary _)⟩
 
 scoped instance isIso_ψu : IsIso D.ψu := by
-  haveI : IsIntegral (D.Vu : Scheme.{u}) := isIntegral_of_isOpenImmersion D.Vu.ι
+  have : IsIntegral (D.Vu : Scheme.{u}) := isIntegral_of_isOpenImmersion D.Vu.ι
   have hclopen : IsClopen (Set.range D.ψu.base) :=
     ⟨D.ψu.isClosedEmbedding.isClosed_range, D.ψu.isOpenEmbedding.isOpen_range⟩
   have huniv : Set.range D.ψu.base = Set.univ := hclopen.eq_univ (Set.range_nonempty _)
-  haveI : Epi D.ψu.base := (TopCat.epi_iff_surjective _).mpr (Set.range_eq_univ.mp huniv)
+  have : Epi D.ψu.base := (TopCat.epi_iff_surjective _).mpr (Set.range_eq_univ.mp huniv)
   exact (isIso_iff_isOpenImmersion_and_epi_base _).mpr ⟨inferInstance, ‹_›⟩
 
 theorem isIso_projection_morphismRestrict_open : IsIso (D.π ∣_ D.Uo) := by
@@ -650,13 +633,13 @@ lemma openSubset_ne_bot : D.Uo ≠ ⊥ := by
   exact hx
 
 scoped instance isReduced_P : IsReduced D.ιι.image := by
-  haveI : ∀ U' : D.PiS.affineOpens,
+  have : ∀ U' : D.PiS.affineOpens,
       _root_.IsReduced ((Γ(D.PiS, (U' : D.PiS.Opens)) : Type u) ⧸ D.ιι.ker.ideal U') := fun U' => by
     rw [← Ideal.isRadical_iff_quotient_reduced, Scheme.Hom.ker_apply]
     intro x ⟨n, hn⟩
     rw [RingHom.mem_ker, map_pow] at hn
     exact RingHom.mem_ker.mpr (IsReduced.eq_zero _ ⟨n, hn⟩)
-  haveI : ∀ U' : D.PiS.affineOpens, IsReduced (D.ιι.ker.subschemeCover.openCover.X U') :=
+  have : ∀ U' : D.PiS.affineOpens, IsReduced (D.ιι.ker.subschemeCover.openCover.X U') :=
     fun U' => by
     show IsReduced (Spec (.of ((Γ(D.PiS, (U' : D.PiS.Opens)) : Type u) ⧸ D.ιι.ker.ideal U')))
     infer_instance
@@ -698,7 +681,7 @@ theorem exists_proper_birational_chow_cover {A : Type u} [CommRing A] [IsNoether
     ∃ (X' P : Scheme.{u}) (π : X' ⟶ X) (j : X' ⟶ P) (q : P ⟶ Spec (CommRingCat.of A)),
       IsProper π ∧ Surjective π ∧ IsOpenImmersion j ∧ IsProper q ∧ j ≫ q = π ≫ f ∧
       IsIntegral X' ∧ IsIntegral P ∧ ∃ U : X.Opens, U ≠ ⊥ ∧ IsIso (π ∣_ U) := by
-  haveI : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
+  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
   obtain ⟨D⟩ := nonempty_chartData f
   exact D.chow_lemma_birational
 
@@ -756,13 +739,13 @@ p2m_open "AlgebraicGeometry"
 
 theorem isIso_stalkMap_of_isIso_morphismRestrict {X Y : Scheme.{u}} (g : X ⟶ Y) (U : Y.Opens)
     [IsIso (g ∣_ U)] (x : X) (hx : g.base x ∈ U) : IsIso (g.stalkMap x) := by
-  haveI : IsOpenImmersion ((g ⁻¹ᵁ U).ι ≫ g) := by
+  have : IsOpenImmersion ((g ⁻¹ᵁ U).ι ≫ g) := by
     rw [← morphismRestrict_ι]; infer_instance
   obtain ⟨x', rfl⟩ : ∃ x' : ↥((g ⁻¹ᵁ U : X.Opens) : Scheme.{u}), (g ⁻¹ᵁ U).ι x' = x :=
     ⟨⟨x, hx⟩, rfl⟩
   have h := Scheme.Hom.stalkMap_comp (g ⁻¹ᵁ U).ι g x'
-  haveI i1 : IsIso (((g ⁻¹ᵁ U).ι ≫ g).stalkMap x') := inferInstance
-  haveI i2 : IsIso ((g ⁻¹ᵁ U).ι.stalkMap x') := inferInstance
+  have i1 : IsIso (((g ⁻¹ᵁ U).ι ≫ g).stalkMap x') := inferInstance
+  have i2 : IsIso ((g ⁻¹ᵁ U).ι.stalkMap x') := inferInstance
   rw [h] at i1
   exact @IsIso.of_isIso_comp_right _ _ _ _ _ _ _ i2 i1
 
@@ -781,11 +764,11 @@ theorem solution
 
   obtain ⟨X', Pt, π, j, q, hπ, -, hj, hq, hjq, hX', hPt, U, hU, hiso⟩ :=
     AlgebraicGeometry.exists_isProper_surjective_isOpenImmersion_isIntegral_isIso_morphismRestrict_of_isIntegral f
-  haveI := hπ; haveI := hj; haveI := hq; haveI := hX'; haveI := hPt; haveI := hiso
+  have := hπ; have := hj; have := hq; have := hX'; have := hPt; have := hiso
 
   obtain ⟨P, ν, hPint, hPn, hνfin, -, -, hνiso⟩ :=
     AlgebraicGeometry.exists_isFinite_isIntegrallyClosed_stalk_isIso_morphismRestrict_of_isIntegral k q
-  haveI := hPint; haveI := hνfin
+  have := hPint; have := hνfin
 
   let U₀ : Pt.Opens := j.opensRange
   let D : P.Opens := ν ⁻¹ᵁ U₀
@@ -794,12 +777,12 @@ theorem solution
   let U₁ : Pt.Opens := j ''ᵁ (π ⁻¹ᵁ U)
   have hU₁ : ∀ z ∈ U₁, IsIntegrallyClosed (Pt.presheaf.stalk z) := by
     rintro _ ⟨y, hy, rfl⟩
-    haveI : IsIso (π.stalkMap y) := isIso_stalkMap_of_isIso_morphismRestrict π U y hy
-    haveI : IsIntegrallyClosed (X'.presheaf.stalk y) := by
-      haveI := hX (π.base y)
+    have : IsIso (π.stalkMap y) := isIso_stalkMap_of_isIso_morphismRestrict π U y hy
+    have : IsIntegrallyClosed (X'.presheaf.stalk y) := by
+      have := hX (π.base y)
       exact IsIntegrallyClosed.of_equiv (asIso (π.stalkMap y)).commRingCatIsoToRingEquiv
     exact IsIntegrallyClosed.of_equiv (asIso (j.stalkMap y)).symm.commRingCatIsoToRingEquiv
-  haveI hνU₁ : IsIso (ν ∣_ U₁) := hνiso U₁ hU₁
+  have hνU₁ : IsIso (ν ∣_ U₁) := hνiso U₁ hU₁
   have hle : ν ⁻¹ᵁ U₁ ≤ D := by
     intro z hz
     show ν.base z ∈ U₀
@@ -877,9 +860,9 @@ theorem exists_valuationSubring_centre {B : Type*} [CommRing B] [IsDomain B] {K 
   classical
   let L : Subalgebra B K :=
     Localization.subalgebra.ofField K Q.primeCompl Q.primeCompl_le_nonZeroDivisors
-  haveI : IsLocalization.AtPrime L Q :=
+  have : IsLocalization.AtPrime L Q :=
     Localization.subalgebra.isLocalization_ofField K Q.primeCompl Q.primeCompl_le_nonZeroDivisors
-  haveI hLloc : IsLocalRing L := IsLocalization.AtPrime.isLocalRing L Q
+  have hLloc : IsLocalRing L := IsLocalization.AtPrime.isLocalRing L Q
   have hne : (IsLocalRing.maximalIdeal L : Ideal L.toSubring) ≠ ⊤ :=
     (IsLocalRing.maximalIdeal.isMaximal L).ne_top
   obtain ⟨V, hLV, hnon⟩ :=
@@ -921,7 +904,7 @@ theorem eq_of_one_add_eq_natCast_succ {x : WithBot ℕ∞} {d : ℕ}
       exfalso
       have h1 : (1 : ℕ∞) + ⊤ = ⊤ := by simp
       rw [h1] at h
-      exact ENat.top_ne_coe _ h
+      exact ENat.top_ne_natCast _ h
     | coe m =>
       have h' : ((1 + m : ℕ) : ℕ∞) = ((d + 1 : ℕ) : ℕ∞) := by rw [← h]; push_cast; rfl
       have : 1 + m = d + 1 := by exact_mod_cast h'
@@ -954,7 +937,7 @@ theorem exists_algebraicIndependent_of_ringKrullDim_eq (k : Type u) [Field k] (C
     (h : ringKrullDim C = (d : WithBot ℕ∞)) :
     ∃ x : Fin d → C, AlgebraicIndependent k x := by
   classical
-  haveI : FaithfulSMul k C :=
+  have : FaithfulSMul k C :=
     (faithfulSMul_iff_algebraMap_injective k C).mpr (algebraMap k C).injective
   have htr : Algebra.trdeg k C = d := trdeg_eq_natCast_of_ringKrullDim_eq k C h
   obtain ⟨s, hs⟩ := exists_isTranscendenceBasis k C
@@ -962,7 +945,7 @@ theorem exists_algebraicIndependent_of_ringKrullDim_eq (k : Type u) [Field k] (C
   have hfin : (s : Set C).Finite := by
     rw [← Cardinal.lt_aleph0_iff_set_finite, hcard]
     exact Cardinal.natCast_lt_aleph0
-  haveI : Fintype s := hfin.fintype
+  have : Fintype s := hfin.fintype
   have hcard' : Fintype.card s = d := by
     have : Cardinal.mk s = Fintype.card s := Cardinal.mk_fintype s
     rw [this] at hcard
@@ -985,7 +968,7 @@ theorem main (p : Ideal A) [hp : p.IsPrime] (hp0 : p ≠ ⊥) :
       ∀ Q : MvPolynomial (Fin d) k, O.valuation (MvPolynomial.aeval f Q) < 1 → Q = 0 := by
   classical
   have hinjA : Function.Injective (algebraMap A K) := IsFractionRing.injective A K
-  haveI : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing k A
+  have : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing k A
 
   obtain ⟨n, hn⟩ := exists_ringKrullDim_eq_natCast k A
   have hn1 : 1 ≤ n := by
@@ -1032,29 +1015,29 @@ theorem main (p : Ideal A) [hp : p.IsPrime] (hp0 : p ≠ ⊥) :
     obtain ⟨a, ha, rfl⟩ := hx
     apply V.mem_of_valuation_le_one
     rw [Valuation.map_div]
-    exact div_le_one_of_le₀ (ha₁max a ha) zero_le'
+    exact div_le_one_of_le₀ (ha₁max a ha) zero_le
   let SV : Subalgebra A K :=
     { V.toSubring with
       algebraMap_mem' := fun a => hAV a }
   have hBV : B ≤ SV := Algebra.adjoin_le hTV
   have hBV' : ∀ x : B, (x : K) ∈ V := fun x => hBV x.2
 
-  haveI : Algebra.FiniteType A B :=
+  have : Algebra.FiniteType A B :=
     (Subalgebra.fg_iff_finiteType _).mp (Subalgebra.fg_adjoin_finset T)
-  haveI : IsScalarTower k A B :=
+  have : IsScalarTower k A B :=
     IsScalarTower.of_algebraMap_eq fun r => Subtype.ext (IsScalarTower.algebraMap_apply k A K r)
-  haveI hBft : Algebra.FiniteType k B := Algebra.FiniteType.trans (inferInstance) (S := A) inferInstance
-  haveI : IsNoetherianRing B := Algebra.FiniteType.isNoetherianRing k B
+  have hBft : Algebra.FiniteType k B := Algebra.FiniteType.trans (inferInstance) (S := A) inferInstance
+  have : IsNoetherianRing B := Algebra.FiniteType.isNoetherianRing k B
   have hinjAB : Function.Injective (algebraMap A B) := by
     intro a b hab
     apply hinjA
     have := congrArg (fun x : B => (x : K)) hab
     exact this
-  haveI : FaithfulSMul A B := (faithfulSMul_iff_algebraMap_injective A B).mpr hinjAB
-  haveI : FaithfulSMul k A :=
+  have : FaithfulSMul A B := (faithfulSMul_iff_algebraMap_injective A B).mpr hinjAB
+  have : FaithfulSMul k A :=
     (faithfulSMul_iff_algebraMap_injective k A).mpr (algebraMap k A).injective
-  haveI : Algebra.IsAlgebraic A K := IsLocalization.isAlgebraic K (nonZeroDivisors A)
-  haveI : Algebra.IsAlgebraic A B :=
+  have : Algebra.IsAlgebraic A K := IsLocalization.isAlgebraic K (nonZeroDivisors A)
+  have : Algebra.IsAlgebraic A B :=
     Algebra.IsAlgebraic.of_injective B.val Subtype.val_injective
   have htrB : Algebra.trdeg k B = (d + 1 : ℕ) := by
     have h1 := lift_trdeg_add_eq k A B
@@ -1067,7 +1050,7 @@ theorem main (p : Ideal A) [hp : p.IsPrime] (hp0 : p ≠ ⊥) :
 
   let ψ : B →+* V := (B.val : B →ₐ[A] K).toRingHom.codRestrict V hBV'
   let Q₁ : Ideal B := (IsLocalRing.maximalIdeal V).comap ψ
-  haveI : Q₁.IsPrime := Ideal.comap_isPrime ψ _
+  have : Q₁.IsPrime := Ideal.comap_isPrime ψ _
   have hQ₁ : ∀ x : B, x ∈ Q₁ ↔ V.valuation (x : K) < 1 := by
     intro x
     change ψ x ∈ IsLocalRing.maximalIdeal V ↔ _
@@ -1080,7 +1063,7 @@ theorem main (p : Ideal A) [hp : p.IsPrime] (hp0 : p ≠ ⊥) :
   let I : Ideal B := Ideal.span {b₁}
   have hIQ₁ : I ≤ Q₁ := (Ideal.span_singleton_le_iff_mem _).mpr hb₁Q₁
   obtain ⟨Q, hQmin, hQQ₁⟩ := Ideal.exists_minimalPrimes_le hIQ₁
-  haveI hQ : Q.IsPrime := hQmin.1.1
+  have hQ : Q.IsPrime := hQmin.1.1
   have hIQ : I ≤ Q := hQmin.1.2
   have hb₁Q : b₁ ∈ Q := hIQ (Ideal.subset_span rfl)
 
@@ -1120,7 +1103,7 @@ theorem main (p : Ideal A) [hp : p.IsPrime] (hp0 : p ≠ ⊥) :
     have h := Ideal.height_add_ringKrullDim_quotient_eq_ringKrullDim_of_finiteType k Q
     rw [hdimB, hQht] at h
     exact eq_of_one_add_eq_natCast_succ (by simpa using h)
-  haveI : IsDomain (B ⧸ Q) := Ideal.Quotient.isDomain Q
+  have : IsDomain (B ⧸ Q) := Ideal.Quotient.isDomain Q
   obtain ⟨x, hx⟩ := exists_algebraicIndependent_of_ringKrullDim_eq k (B ⧸ Q) hdimBQ
   let g : Fin d → B := fun i => (Ideal.Quotient.mk_surjective (x i)).choose
   have hg : ∀ i, Ideal.Quotient.mk Q (g i) = x i := fun i =>
@@ -1225,13 +1208,13 @@ theorem exists_notMem {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (C
     by_contra hx
     exact hall ⟨x, hx⟩
 
-  haveI : IsIso D.ι := by
+  have : IsIso D.ι := by
     rw [hTopDegree]
     exact inferInstanceAs (IsIso (Scheme.topIso P).hom)
-  haveI : IsProper (D.ι ≫ p) := inferInstance
-  haveI : IsProper (τ ≫ f) := hτ ▸ inferInstance
+  have : IsProper (D.ι ≫ p) := inferInstance
+  have : IsProper (τ ≫ f) := hτ ▸ inferInstance
 
-  haveI : Surjective τ := by
+  have : Surjective τ := by
     refine ⟨fun y => ?_⟩
     have hcl : IsClosed (Set.range τ.base) :=
       τ.isClosedMap.isClosed_range
@@ -1251,7 +1234,7 @@ theorem exists_notMem {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (C
       rw [← hcl.closure_eq, hdense.closure_eq]
     obtain ⟨z, hz⟩ := (Set.eq_univ_iff_forall.mp this) y
     exact ⟨z, hz⟩
-  haveI : UniversallyClosed f := UniversallyClosed.of_comp_surjective τ f
+  have : UniversallyClosed f := UniversallyClosed.of_comp_surjective τ f
   exact hX ⟨⟩
 
 section Charts
@@ -1283,8 +1266,8 @@ theorem isScalarTower_chart_functionField {X : Scheme.{u}} [IsIntegral X] (f : X
     letI := chartAlgebra f U
     letI := functionFieldAlgebraOverBase f
     IsScalarTower k Γ(X, U) X.functionField := by
-  letI := chartAlgebra f U
-  letI := functionFieldAlgebraOverBase f
+  let := chartAlgebra f U
+  let := functionFieldAlgebraOverBase f
   refine IsScalarTower.of_algebraMap_eq' ?_
   change (X.presheaf.germ ⊤ (genericPoint X) trivial).hom.comp
       (f.appTop.hom.comp (Scheme.ΓSpecIso (CommRingCat.of k)).inv.hom) =
@@ -1330,7 +1313,7 @@ theorem solution
   obtain ⟨x, hxD⟩ := exists_notMem f hX p D τ hτ V ι hτι
   obtain ⟨Ua, hUa, hxUa, -⟩ :=
     exists_isAffineOpen_mem_and_subset (X := P) (x := x) (U := ⊤) trivial
-  haveI hUane : Nonempty Ua := ⟨⟨x, hxUa⟩⟩
+  have hUane : Nonempty Ua := ⟨⟨x, hxUa⟩⟩
 
   have hηD : genericPoint P ∈ D := by
     obtain ⟨v⟩ := (inferInstance : Nonempty (V : Scheme.{u}))
@@ -1351,13 +1334,13 @@ theorem solution
     rw [hUa.fromSpec_primeIdealOf, hUa.fromSpec_primeIdealOf] at h2
     exact h2
 
-  letI algA : Algebra k A := chartAlgebra p Ua
-  haveI : Algebra.FiniteType k A := chart_finiteType p hUa
-  letI algK : Algebra k P.functionField := functionFieldAlgebraOverBase p
-  haveI : IsScalarTower k A P.functionField := isScalarTower_chart_functionField p Ua
-  haveI : IsFractionRing A P.functionField :=
+  let algA : Algebra k A := chartAlgebra p Ua
+  have : Algebra.FiniteType k A := chart_finiteType p hUa
+  let algK : Algebra k P.functionField := functionFieldAlgebraOverBase p
+  have : IsScalarTower k A P.functionField := isScalarTower_chart_functionField p Ua
+  have : IsFractionRing A P.functionField :=
     functionField_isFractionRing_of_isAffineOpen P Ua hUa
-  haveI : 𝔭.asIdeal.IsPrime := 𝔭.2
+  have : 𝔭.asIdeal.IsPrime := 𝔭.2
 
   obtain ⟨O, d, g, hOtop, hAO, descentField1, hd, hgO, hind⟩ :=
     Ideal.exists_valuationSubring_valuation_lt_one_iff_mem_of_finiteType k P.functionField
@@ -1400,9 +1383,9 @@ theorem solution
   obtain ⟨P₁, β, U, s, ℓ, y', hP₁, hβ, hUne, hs, hsβ, hsrange, hℓβ, hℓy', hdim⟩ :=
     AlgebraicGeometry.exists_isProper_ringKrullDim_stalk_eq_one_of_valuationSubring_functionField
       k p O hOtop ℓ₀ hℓ₀ d hd' g hgO hind'
-  haveI := hP₁
-  haveI := hβ
-  haveI := hs
+  have := hP₁
+  have := hβ
+  have := hs
   have hβy' : β.base y' = x := by
     rw [← hℓy', ← Scheme.Hom.comp_apply, hℓβ]
     exact hℓ₀x
@@ -1410,10 +1393,10 @@ theorem solution
   obtain ⟨P', ν, hP', hnorm, hfin, hsurj, hdimeq, hiso⟩ :=
     AlgebraicGeometry.exists_isFinite_isIntegrallyClosed_stalk_isIso_morphismRestrict_of_isIntegral
       k (β ≫ p)
-  haveI := hP'
-  haveI := hfin
+  have := hP'
+  have := hfin
   let π : P' ⟶ P := ν ≫ β
-  haveI hπ : IsProper π := inferInstance
+  have hπ : IsProper π := inferInstance
 
   obtain ⟨w, hw⟩ := hsurj y'
   have hwdim : ringKrullDim (P'.presheaf.stalk w) = 1 := by rw [hdimeq w, hw, hdim]
@@ -1434,10 +1417,10 @@ theorem solution
     have e : (U : Scheme.{u}).presheaf.stalk u ≅ P₁.presheaf.stalk (s.base u) :=
       (asIso (s.stalkMap u)).symm
     exact IsIntegrallyClosed.of_equiv e.commRingCatIsoToRingEquiv
-  haveI hisoU₁ : IsIso (ν ∣_ U₁) := hiso U₁ hU₁norm
+  have hisoU₁ : IsIso (ν ∣_ U₁) := hiso U₁ hU₁norm
 
   let t : (U : Scheme.{u}) ⟶ P' := s.isoOpensRange.hom ≫ inv (ν ∣_ U₁) ≫ (ν ⁻¹ᵁ U₁).ι
-  haveI ht : IsOpenImmersion t := inferInstance
+  have ht : IsOpenImmersion t := inferInstance
   have htπ : t ≫ π = U.ι := by
     change (s.isoOpensRange.hom ≫ inv (ν ∣_ U₁) ≫ (ν ⁻¹ᵁ U₁).ι) ≫ ν ≫ β = U.ι
     simp only [Category.assoc]
@@ -1445,7 +1428,7 @@ theorem solution
       Scheme.Hom.isoOpensRange_hom_ι, hsβ]
 
   let jP : (V : Scheme.{u}) ⟶ P := ι ≫ D.ι
-  haveI : IsOpenImmersion jP := inferInstance
+  have : IsOpenImmersion jP := inferInstance
   let W : (V : Scheme.{u}).Opens := jP ⁻¹ᵁ U
   let V' : X.Opens := V.ι ''ᵁ W
 
@@ -1460,7 +1443,7 @@ theorem solution
   let e : (V' : Scheme.{u}) ⟶ (W : Scheme.{u}) := (V.ι.isoImage W).inv
   have he : e ≫ W.ι ≫ V.ι = V'.ι := Scheme.Hom.isoImage_inv_ι V.ι W
   let ι'₀ : (V' : Scheme.{u}) ⟶ P' := e ≫ (jP ∣_ U) ≫ t
-  haveI hι'₀ : IsOpenImmersion ι'₀ := inferInstance
+  have hι'₀ : IsOpenImmersion ι'₀ := inferInstance
   have hι'₀π : ι'₀ ≫ π = e ≫ W.ι ≫ jP := by
     change (e ≫ (jP ∣_ U) ≫ t) ≫ π = e ≫ W.ι ≫ jP
     simp only [Category.assoc]
@@ -1475,7 +1458,7 @@ theorem solution
   let ι' : (V' : Scheme.{u}) ⟶ (π ⁻¹ᵁ D : Scheme.{u}) := IsOpenImmersion.lift (π ⁻¹ᵁ D).ι ι'₀ hrange
   have hι'fac : ι' ≫ (π ⁻¹ᵁ D).ι = ι'₀ := IsOpenImmersion.lift_fac _ _ _
   have hι' : IsOpenImmersion ι' := by
-    haveI : IsOpenImmersion (ι' ≫ (π ⁻¹ᵁ D).ι) := hι'fac ▸ hι'₀
+    have : IsOpenImmersion (ι' ≫ (π ⁻¹ᵁ D).ι) := hι'fac ▸ hι'₀
     exact IsOpenImmersion.of_comp ι' (π ⁻¹ᵁ D).ι
   have hsec : ι' ≫ (π ∣_ D) ≫ τ = V'.ι := by
     have h1 : ι' ≫ (π ∣_ D) = e ≫ W.ι ≫ ι := by
@@ -1794,17 +1777,17 @@ variable {k : Type u} [Field k] {G : Scheme.{u}} {f : G ⟶ Spec (CommRingCat.of
   {T T' : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of k)} {t' : T' ⟶ Spec (CommRingCat.of k)}
 
 theorem inv_inv (x : SchemeHomOver t f) : L.inv t (L.inv t x) = x := by
-  letI := L.pointGroup t
+  let := L.pointGroup t
   exact _root_.inv_inv x
 
 theorem inv_mul_cancel_left (x y : SchemeHomOver t f) : L.mul t (L.inv t x) (L.mul t x y) = y := by
-  letI := L.pointGroup t
+  let := L.pointGroup t
   exact _root_.inv_mul_cancel_left x y
 
 theorem inv_natural (ψ : T' ⟶ T) (hψ : ψ ≫ t = t') (x : SchemeHomOver t f) :
     GoodReductionJacobian.schemeHomOverComp ψ hψ (L.inv t x) =
       L.inv t' (GoodReductionJacobian.schemeHomOverComp ψ hψ x) := by
-  letI := L.pointGroup t'
+  let := L.pointGroup t'
   have h : L.mul t' (GoodReductionJacobian.schemeHomOverComp ψ hψ (L.inv t x))
       (GoodReductionJacobian.schemeHomOverComp ψ hψ x) = L.one t' := by
     rw [← L.mul_natural t t' ψ hψ, L.inv_mul_cancel, L.one_natural]
@@ -2116,7 +2099,7 @@ theorem exists_rational_defined_one [IsAlgClosed k] [LocallyOfFiniteType (tR a)]
     ((T₁ a).ι ''ᵁ T₃).isOpen.isLocallyClosed.inter
       (isClosed_closure.preimage (Scheme.Hom.continuous _)).isLocallyClosed
   have hAne : A.Nonempty := ⟨r, ⟨⟨r, hr⟩, hΨr, rfl⟩, hrw⟩
-  haveI : JacobsonSpace ↥(R a) := AlgebraicGeometry.jacobsonSpace_of_locallyOfFiniteType (tR a)
+  have : JacobsonSpace ↥(R a) := AlgebraicGeometry.jacobsonSpace_of_locallyOfFiniteType (tR a)
   obtain ⟨t, ⟨⟨t₁', ht₃, ht₁⟩, htw⟩, htc⟩ := nonempty_inter_closedPoints hAne hA
   obtain ⟨τ, hτ, hτt⟩ :=
     AlgebraicGeometry.Scheme.exists_SpecMap_comp_eq_of_isAlgClosed_of_isClosed_singleton (tR a) k t htc
@@ -2202,8 +2185,8 @@ theorem solution
       a.Stable (closure {w'}) ∧
       P₀.1 (IsLocalRing.closedPoint k) ∈ closure {w'} ∧
       a.Defined (L.one (𝟙 (Spec (CommRingCat.of k)))) P₀ := by
-  haveI : IrreducibleSpace G := irreducibleSpace_of_connected L
-  haveI : GeometricallyIrreducible f :=
+  have : IrreducibleSpace G := irreducibleSpace_of_connected L
+  have : GeometricallyIrreducible f :=
     AlgebraicGeometry.GeometricallyIrreducible.of_irreducibleSpace_of_isAlgClosed f
 
   obtain ⟨ζ, hζcl, hζw, hζdim⟩ :=
@@ -2305,7 +2288,7 @@ scoped instance isDomain_sections (k : Type u) [Field k] :
 
 scoped instance isIntegrallyClosed_sections (k : Type u) [Field k] :
     IsIntegrallyClosed (Γ(Spec (CommRingCat.of k), ⊤) : Type u) := by
-  letI : Field (Γ(Spec (CommRingCat.of k), ⊤) : Type u) := (isField_sections k).toField
+  let : Field (Γ(Spec (CommRingCat.of k), ⊤) : Type u) := (isField_sections k).toField
   infer_instance
 
 private theorem _root_.GoodReductionJacobian.PartialAction.GoodModel.isDomain_and_isIntegrallyClosed_stalk {G : Scheme.{u}} (f : G ⟶ Spec (CommRingCat.of k))
@@ -2317,16 +2300,16 @@ p2m_export "GoodReductionJacobian.PartialAction.GoodModel" "isDomain_and_isInteg
 
 theorem isReduced_of_smooth {G : Scheme.{u}} (f : G ⟶ Spec (CommRingCat.of k)) [Smooth f] :
     IsReduced G := by
-  haveI : ∀ x : G, _root_.IsReduced (G.presheaf.stalk x) := fun x => by
-    haveI := (isDomain_and_isIntegrallyClosed_stalk f x).1
+  have : ∀ x : G, _root_.IsReduced (G.presheaf.stalk x) := fun x => by
+    have := (isDomain_and_isIntegrallyClosed_stalk f x).1
     infer_instance
   exact isReduced_of_isReduced_stalk G
 
 theorem isIntegral_of_connectedSpace [IsAlgClosed k] {G : Scheme.{u}}
     (f : G ⟶ Spec (CommRingCat.of k)) [QuasiCompact f] [ConnectedSpace G] [Smooth f]
     (L : RelativeGroupLaw k f) : IsIntegral G := by
-  haveI := irreducibleSpace_of_connectedSpace f L
-  haveI := isReduced_of_smooth f
+  have := irreducibleSpace_of_connectedSpace f L
+  have := isReduced_of_smooth f
   exact isIntegral_of_irreducibleSpace_of_isReduced G
 
 theorem topologicalKrullDim_eq {G : Scheme.{u}} (f : G ⟶ Spec (CommRingCat.of k)) (g : ℕ)
@@ -2352,22 +2335,22 @@ theorem exists_model (k : Type u) [Field k] [IsAlgClosed k] {G : Scheme.{u}}
       P₀.1 (IsLocalRing.closedPoint k) ∈ W ∧
       a.Defined (L.one (𝟙 (Spec (CommRingCat.of k)))) P₀ := by
   have hsm : Smooth f := SmoothOfRelativeDimension.smooth g f
-  haveI : IsIntegral G := isIntegral_of_connectedSpace f L
+  have : IsIntegral G := isIntegral_of_connectedSpace f L
   have hnG : ∀ x : G, IsIntegrallyClosed (G.presheaf.stalk x) := fun x =>
     (isDomain_and_isIntegrallyClosed_stalk f x).2
 
   obtain ⟨P₁, p₁, D₁, τ₁, V₁, ι₁, hp₁, hP₁, hn₁, hτ₁, hτ₁f, hV₁, hι₁, hτι₁⟩ :=
     AlgebraicGeometry.exists_isProper_isIntegrallyClosed_stalk_isOpenImmersion_comp_eq_of_isSeparated
       k f hnG
-  haveI := hp₁; haveI := hP₁; haveI := hτ₁; haveI := hV₁; haveI := hι₁
+  have := hp₁; have := hP₁; have := hτ₁; have := hV₁; have := hι₁
 
   obtain ⟨P₂, π, V₂, ι₂, hP₂, hn₂, hπ, hV₂, hι₂, hτι₂, w₂, hw₂, hw₂₁⟩ :=
     AlgebraicGeometry.exists_isProper_notMem_ringKrullDim_stalk_eq_one_of_not_isProper
       k f hG p₁ hn₁ D₁ τ₁ hτ₁f V₁ ι₁ hτι₁
-  haveI := hP₂; haveI := hπ; haveI := hV₂; haveI := hι₂
+  have := hP₂; have := hπ; have := hV₂; have := hι₂
 
-  haveI hp₂ : IsProper (π ≫ p₁) := inferInstance
-  haveI hτ₂ : IsProper ((π ∣_ D₁) ≫ τ₁) := inferInstance
+  have hp₂ : IsProper (π ≫ p₁) := inferInstance
+  have hτ₂ : IsProper ((π ∣_ D₁) ≫ τ₁) := inferInstance
   have hτ₂f : ((π ∣_ D₁) ≫ τ₁) ≫ f = (π ⁻¹ᵁ D₁).ι ≫ π ≫ p₁ := by
     rw [Category.assoc, hτ₁f, ← Category.assoc, morphismRestrict_ι, Category.assoc]
   have hτι₂' : ι₂ ≫ ((π ∣_ D₁) ≫ τ₁) = V₂.ι := by rw [hτι₂]
@@ -2376,8 +2359,8 @@ theorem exists_model (k : Type u) [Field k] [IsAlgClosed k] {G : Scheme.{u}}
       hw₃₁, hw₃'₁, hsw⟩ :=
     GoodReductionJacobian.PartialAction.exists_closure_image_eq_closure_singleton_of_ringKrullDim_eq_one
       k f L (π ≫ p₁) hn₂ (π ⁻¹ᵁ D₁) ((π ∣_ D₁) ≫ τ₁) hτ₂f V₂ ι₂ hτι₂' w₂ hw₂ hw₂₁
-  haveI := hP₃; haveI := hπ₃; haveI := hV₃; haveI := hι₃o
-  haveI hp₃ : IsProper (π₃ ≫ π ≫ p₁) := inferInstance
+  have := hP₃; have := hπ₃; have := hV₃; have := hι₃o
+  have hp₃ : IsProper (π₃ ≫ π ≫ p₁) := inferInstance
 
   obtain ⟨hu, ha⟩ :=
     GoodReductionJacobian.PartialAction.unitActs_and_assoc_of_compatible_of_maximal
@@ -2387,7 +2370,7 @@ theorem exists_model (k : Type u) [Field k] [IsAlgClosed k] {G : Scheme.{u}}
     GoodReductionJacobian.PartialAction.exists_stable_defined_one_of_closure_image_eq_closure_singleton
       k f L (π₃ ≫ π ≫ p₁) a₃ hu ha hcod₃ w₃ w₃' hw₃₁ hw₃'₁ hsw
 
-  haveI : Nonempty G := ⟨(L.one (𝟙 _)).1.base (IsLocalRing.closedPoint k)⟩
+  have : Nonempty G := ⟨(L.one (𝟙 _)).1.base (IsLocalRing.closedPoint k)⟩
   have hdimG : topologicalKrullDim G = g := topologicalKrullDim_eq f g
   rw [hdim₃, hdimG] at hdimW
   exact ⟨P₃, π₃ ≫ π ≫ p₁, V₃, ι₃, hι₃, a₃, closure {w₃'}, P₀, hp₃, hP₃, hn₃, hV₃, hι₃o, hc₃, hm₃,
@@ -2413,8 +2396,8 @@ theorem solution
           P₀.1 (IsLocalRing.closedPoint k) ∈ W ∧ a.Defined (L.one (𝟙 (Spec (CommRingCat.of k)))) P₀ := by
   obtain ⟨P, p, V, ι, hι, a, W, P₀, hp, hP, -, hV, hιo, hc, hm, -, hW, hdim, hst, hP₀, he⟩ :=
     GoodReductionJacobian.PartialAction.GoodModel.exists_model k f L g hG
-  haveI := hp; haveI := hV; haveI := hιo; haveI := hP
-  haveI : Smooth f := SmoothOfRelativeDimension.smooth g f
+  have := hp; have := hV; have := hιo; have := hP
+  have : Smooth f := SmoothOfRelativeDimension.smooth g f
   obtain ⟨hu, ha⟩ :=
     GoodReductionJacobian.PartialAction.unitActs_and_assoc_of_compatible_of_maximal
       k f L p V ι hι a hc hm

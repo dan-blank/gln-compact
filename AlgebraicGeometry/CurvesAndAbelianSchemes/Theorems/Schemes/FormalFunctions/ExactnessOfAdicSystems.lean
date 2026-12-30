@@ -1,7 +1,4 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.AdicCompletion.Noetherian
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Hom
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.QuasicoherentPresheaves.Kernel
 section
 namespace FermatProofs.S_Ideal_exists_forall_pow_smul_top_inf_ker_le_pow_smul_ker_of_forall_ker_eq_pow_smul_top
@@ -134,8 +131,8 @@ theorem core [IsNoetherianRing B] [Module.Finite B E] (hanti : ∀ k, Msub (k + 
     ∃ c : ℕ, ∀ k n : ℕ, k + c ≤ n →
       (J ^ n • ⊤ : Submodule B E) ⊓ Msub n ≤ J ^ k • Msub n ⊔ J ^ (n + 1) • ⊤ := by
 
-  haveI : IsNoetherianRing (AdicCompletion J B) := AdicCompletion.isNoetherianRing_of_isNoetherianRing J
-  haveI : Module.Finite (AdicCompletion J B) (AdicCompletion J E) :=
+  have : IsNoetherianRing (AdicCompletion J B) := AdicCompletion.isNoetherianRing_of_isNoetherianRing J
+  have : Module.Finite (AdicCompletion J B) (AdicCompletion J E) :=
     Module.Finite.of_surjective (AdicCompletion.ofTensorProduct J E)
       (AdicCompletion.ofTensorProduct_surjective_of_finite J E)
   have hJ : J.FG := (isNoetherianRing_iff_ideal_fg B).mp inferInstance J
@@ -420,8 +417,8 @@ theorem T_def (k : ℕ) (U : P.Opens) : T I E k U = I ^ (k + 1) • (⊤ : Submo
 
 theorem T_smul_mem (k : ℕ) (U : P.Opens) (a : Γ(P, U)) {x : E.obj U} (hx : x ∈ T I E k U) :
     a • x ∈ T I E k U := by
-  letI := Scheme.TwoAffineOpenCover.algebraOfHom q U
-  haveI : IsScalarTower A Γ(P, U) (E.obj U) := E.isScalarTower U
+  let := Scheme.TwoAffineOpenCover.algebraOfHom q U
+  have : IsScalarTower A Γ(P, U) (E.obj U) := E.isScalarTower U
   refine Submodule.smul_induction_on hx (fun i hi y _ => ?_) (fun x y hx hy => ?_)
   · rw [T_def, smul_algebra_smul_comm i a y]
     exact Submodule.smul_mem_smul hi Submodule.mem_top
@@ -447,8 +444,8 @@ noncomputable def trunc (k : ℕ) : OModulePresheaf q where
   module U := inferInstance
   moduleSections U := truncModuleSections I E k U
   isScalarTower U := by
-    letI := Scheme.TwoAffineOpenCover.algebraOfHom q U
-    letI := truncModuleSections I E k U
+    let := Scheme.TwoAffineOpenCover.algebraOfHom q U
+    let := truncModuleSections I E k U
     exact ⟨fun r a => Quotient.ind' fun x => congrArg Submodule.Quotient.mk (smul_assoc r a x)⟩
   res {U U'} hle := Submodule.mapQ _ _ (E.res hle) fun x hx => T_res I E hle k hx
   res_smul {U U'} hle a z := z.inductionOn' fun x => congrArg Submodule.Quotient.mk (E.res_smul hle a x)
@@ -516,7 +513,7 @@ theorem ker_truncτ (k : ℕ) (U : P.affineOpens) :
 
 theorem isCoherent_trunc (hEc : E.IsCoherent) (k : ℕ) : (trunc I E k).IsCoherent := by
   intro U
-  haveI := hEc U
+  have := hEc U
   let f : E.obj U.1 →ₗ[Γ(P, U.1)] (trunc I E k).obj U.1 :=
     { toFun := Submodule.Quotient.mk
       map_add' := fun _ _ => rfl
@@ -554,8 +551,8 @@ theorem isQuasicoherent_trunc (hEq : E.IsQuasicoherent) (k : ℕ) : (trunc I E k
       refine Submodule.smul_induction_on hx (fun i hi x _ => ?_) (fun x x' hx hx' => ?_)
       · obtain ⟨n, w, hw⟩ := hE1 x
         refine ⟨n, i • w, Submodule.smul_mem_smul hi Submodule.mem_top, ?_⟩
-        letI := Scheme.TwoAffineOpenCover.algebraOfHom q (P.basicOpen f)
-        haveI : IsScalarTower A Γ(P, P.basicOpen f) (E.obj (P.basicOpen f)) := E.isScalarTower _
+        let := Scheme.TwoAffineOpenCover.algebraOfHom q (P.basicOpen f)
+        have : IsScalarTower A Γ(P, P.basicOpen f) (E.obj (P.basicOpen f)) := E.isScalarTower _
         rw [LinearMap.map_smul, hw]
         exact (smul_algebra_smul_comm i (fD n) x).symm
       · obtain ⟨n, w, hw, hwx⟩ := hx
@@ -676,8 +673,8 @@ def AR (U : P.affineOpens) (c : ℕ) : Prop :=
 
 theorem exists_artinRees_constant (U : P.affineOpens) [IsNoetherianRing Γ(P, U.1)]
     (hfin : Module.Finite Γ(P, U.1) ((S.G 0).obj U.1)) : ∃ c, S.AR U c := by
-  letI := Scheme.TwoAffineOpenCover.algebraOfHom q U.1
-  haveI := hfin
+  let := Scheme.TwoAffineOpenCover.algebraOfHom q U.1
+  have := hfin
   set J : Ideal Γ(P, U.1) := I.map (algebraMap A Γ(P, U.1)) with hJ
 
   have key : ∀ (M : Type u) [AddCommGroup M] [Module A M] [Module Γ(P, U.1) M]
@@ -791,11 +788,11 @@ def KernelLimitModule (k : ℕ) (U : P.Opens) : Submodule A (∀ n, (S.Q n k).ob
   carrier := {x | ∀ (n : ℕ) (W : P.affineOpens) (hW : W.1 ≤ U),
     (S.t n k).app W ((S.Q (n + 1) k).res hW (x (n + 1))) = (S.Q n k).res hW (x n)}
   add_mem' {x y} hx hy n W hW := by
-    rw [Set.mem_setOf_eq] at hx hy
+    rw [Set.mem_ofPred_eq] at hx hy
     rw [Pi.add_apply, Pi.add_apply, map_add, map_add, map_add, hx n W hW, hy n W hW]
   zero_mem' n W hW := by rw [Pi.zero_apply, Pi.zero_apply, map_zero, map_zero, map_zero]
   smul_mem' a x hx n W hW := by
-    rw [Set.mem_setOf_eq] at hx
+    rw [Set.mem_ofPred_eq] at hx
     rw [Pi.smul_apply, Pi.smul_apply, map_smul, map_smul, map_smul, hx n W hW]
 
 theorem mem_kernelLimitModule {k : ℕ} {U : P.Opens} {x : ∀ n, (S.Q n k).obj U} :
@@ -886,11 +883,11 @@ theorem seqMod_succ (k : ℕ) (U : P.affineOpens) (n : ℕ) (x : ∀ m, (S.Q m k
 theorem seqMod_of_le (k : ℕ) (U : P.affineOpens) (n : ℕ) (x : ∀ m, (S.Q m k).obj U.1)
     (y : (S.Q (n + 1) k).obj U.1) : ∀ m, m ≤ n → S.seqMod k U n x y m = x m
   | 0, _ => rfl
-  | m + 1, hm => by rw [seqMod_succ, if_pos hm]
+  | m + 1, hm => by rw [seqMod_succ, ite_eq_left hm]
 
 theorem seqMod_at (k : ℕ) (U : P.affineOpens) (n : ℕ) (x : ∀ m, (S.Q m k).obj U.1)
     (y : (S.Q (n + 1) k).obj U.1) : S.seqMod k U n x y (n + 1) = y := by
-  rw [seqMod_succ, if_neg (Nat.not_succ_le_self n), dif_pos rfl]
+  rw [seqMod_succ, ite_eq_right (Nat.not_succ_le_self n), dite_eq_left rfl]
 
 theorem ev_surjective (k : ℕ) (U : P.affineOpens) :
     ∀ (n : ℕ) (y : (S.Q n k).obj U.1), ∃ x ∈ S.KernelLimitModule k U.1, x n = y := by
@@ -1060,7 +1057,7 @@ theorem isCoherent_K (hLc : ∀ n, (S.L n).IsCoherent) (hAR : ∀ U : P.affineOp
     (S.K k).IsCoherent := by
   intro U
   obtain ⟨c, hc⟩ := hAR U
-  haveI := isCoherent_trunc I (S.L (k + c)) (hLc (k + c)) k U
+  have := isCoherent_trunc I (S.L (k + c)) (hLc (k + c)) k U
   let ω : (S.K k).obj U.1 →ₗ[Γ(P, U.1)] (S.Q (k + c) k).obj U.1 :=
     { toFun := fun x => x.1 (k + c)
       map_add' := fun _ _ => rfl
@@ -1116,7 +1113,7 @@ theorem main {A : Type u} [CommRing A] [IsNoetherianRing A] (I : Ideal A)
         LinearMap.ker ((κ k).app U) = I ^ (k + 1) • (⊤ : Submodule A ((K (k + 1)).obj U.1))) ∧
       (∀ (k : ℕ) (U : P.affineOpens), (γ k).app U ∘ₗ (j (k + 1)).app U = (j k).app U ∘ₗ (κ k).app U) ∧
       (∀ (k : ℕ) (U : P.affineOpens), LinearMap.range ((j k).app U) = LinearMap.ker ((θ k).app U)) := by
-  haveI : IsLocallyNoetherian P := LocallyOfFiniteType.isLocallyNoetherian q
+  have : IsLocallyNoetherian P := LocallyOfFiniteType.isLocallyNoetherian q
   choose L ι hLc hLq hιi hιr using
     fun n => AlgebraicGeometry.OModulePresheaf.AffHom.exists_isQuasicoherent_injective_range_eq_ker
       (hGq n) (hFq n) (θ n)
@@ -1125,7 +1122,7 @@ theorem main {A : Type u} [CommRing A] [IsNoetherianRing A] (I : Ideal A)
       hθs := hθs, hθc := hθc, hιi := hιi, hιr := hιr }
   have hLc' : ∀ n, (S.L n).IsCoherent := fun n => hLc n inferInstance (hGc n)
   have hAR : ∀ U : P.affineOpens, ∃ c, S.AR U c := fun U => by
-    haveI : IsNoetherianRing Γ(P, U.1) := IsLocallyNoetherian.component_noetherian U
+    have : IsNoetherianRing Γ(P, U.1) := IsLocallyNoetherian.component_noetherian U
     exact S.exists_artinRees_constant U (hGc 0 U)
   refine ⟨S.K, S.κ, S.j, Sys.isCoherent_K hLc' hAR, Sys.isQuasicoherent_K (fun n => hLq n) hAR,
     fun k U => ?_, fun k U => ?_, fun k U => S.j_comp_κ k U, fun k U => S.range_j k U⟩

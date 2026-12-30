@@ -1,7 +1,4 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.MappingProperty
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Schemes.SmoothProperCurve
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoAffineOpenCover
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Schemes.SmoothProperCurveFiniteMap
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
@@ -42,7 +39,6 @@ theorem isPullback_sectionBaseChange :
   · intro s
     rw [Category.assoc, ← hsnd]
   · intro s m h₁ h₂
-    change m = s.fst ≫ pullback.snd c (specMap R R')
     rw [← h₁, Category.assoc, sectionBaseChange_coe_snd, Category.comp_id]
 
 theorem range_sectionBaseChange :
@@ -326,8 +322,8 @@ lemma finite_aeval_tensor {Γ₀ : Type u} [CommRing Γ₀] [Algebra R Γ₀] (f
     (hf : (Polynomial.aeval f : Polynomial R →ₐ[R] Γ₀).toRingHom.Finite) :
     (Polynomial.aeval ((1 : R') ⊗ₜ[R] f) : Polynomial R' →ₐ[R'] R' ⊗[R] Γ₀).toRingHom.Finite := by
   classical
-  letI alg₀ : Algebra (Polynomial R) Γ₀ := (Polynomial.aeval f : Polynomial R →ₐ[R] Γ₀).toRingHom.toAlgebra
-  letI alg₁ : Algebra (Polynomial R') (R' ⊗[R] Γ₀) :=
+  let alg₀ : Algebra (Polynomial R) Γ₀ := (Polynomial.aeval f : Polynomial R →ₐ[R] Γ₀).toRingHom.toAlgebra
+  let alg₁ : Algebra (Polynomial R') (R' ⊗[R] Γ₀) :=
     (Polynomial.aeval ((1 : R') ⊗ₜ[R] f) : Polynomial R' →ₐ[R'] R' ⊗[R] Γ₀).toRingHom.toAlgebra
   have hfin : Module.Finite (Polynomial R) Γ₀ := hf
   change Module.Finite (Polynomial R') (R' ⊗[R] Γ₀)
@@ -378,7 +374,7 @@ lemma finite_aeval_baseChange₂ (f : Γ(C, U))
       ((bcEquiv c R' U hU halg halg').symm : R' ⊗[R] Γ(C, U) →ₐ[R'] _).comp
         (Polynomial.aeval ((1 : R') ⊗ₜ[R] f)) := by
     apply Polynomial.algHom_ext
-    rw [Polynomial.aeval_X, AlgHom.comp_apply, Polynomial.aeval_X, AlgEquiv.coe_algHom,
+    rw [Polynomial.aeval_X, AlgHom.comp_apply, Polynomial.aeval_X, AlgEquiv.coe_toAlgHom,
       bcEquiv_symm_tmul, map_one, one_mul]
   rw [heq]
   exact h2
@@ -412,7 +408,6 @@ lemma ideal_map_θ (f : Γ(C, U)) (s : S) :
       Ideal.span {(1 : S) ⊗ₜ[R] f - s ⊗ₜ[R] (1 : Γ(C, U))} := by
   rw [Ideal.map_span, Set.image_singleton]
   congr 2
-  change θ c R' U hU halg halg' S _ = _
   rw [map_sub, θ_one_tmul_app, θ_tmul_one]
 
 def levelSetEquiv (f : Γ(C, U)) (s : S) :
@@ -444,7 +439,7 @@ lemma etale_transport (f : Γ(C, U)) (s : S)
     Algebra.Etale S (S ⊗[R'] Γ(pullback c (sm (R := R) R'), (p c R') ⁻¹ᵁ U) ⧸
         Ideal.span {(1 : S) ⊗ₜ[R'] (p c R').app U f - s ⊗ₜ[R'] 1}) :=
   by
-    haveI := h
+    have := h
     exact Algebra.Etale.of_equiv
       (A := S ⊗[R] Γ(C, U) ⧸ Ideal.span {(1 : S) ⊗ₜ[R] f - s ⊗ₜ[R] (1 : Γ(C, U))})
       (levelSetEquiv c R' U hU halg halg' S f s).symm
@@ -463,9 +458,9 @@ lemma isLocalHom_algebraMap_of_isIntegral {S : Type u} [CommRing S] [IsLocalRing
   have h1 : IsUnit (algebraMap R R' r) := IsLocalHom.map_nonunit _ hr
   by_contra hnu
   have hr' : r ∈ IsLocalRing.maximalIdeal R := hnu
-  haveI : Nontrivial R' := (algebraMap R' S).domain_nontrivial
+  have : Nontrivial R' := (algebraMap R' S).domain_nontrivial
   obtain ⟨m, hm⟩ := Ideal.exists_maximal R'
-  haveI := hm
+  have := hm
   have hcomap : (m.comap (algebraMap R R')).IsMaximal := Ideal.isMaximal_under_of_isIntegral_of_isMaximal m
   have hmax : m.comap (algebraMap R R') = IsLocalRing.maximalIdeal R := IsLocalRing.eq_maximalIdeal hcomap
   have hmem : algebraMap R R' r ∈ m := by rw [← Ideal.mem_comap, hmax]; exact hr'
@@ -511,8 +506,8 @@ private noncomputable def _root_.AlgebraicGeometry.SmoothProperCurve.FiniteMapDa
     finite_f := finite_aeval_baseChange₂ c R' 𝔉.U 𝔉.isAffineOpen_U (fun _ => rfl) (fun _ => rfl) 𝔉.f 𝔉.finite_f
     finite_g := finite_aeval_baseChange₂ c R' 𝔉.V 𝔉.isAffineOpen_V (fun _ => rfl) (fun _ => rfl) 𝔉.g 𝔉.finite_g
     levelSet_free := fun S _ _ _ s => by
-      letI : Algebra R S := ((algebraMap R' S).comp (algebraMap R R')).toAlgebra
-      haveI : IsScalarTower R R' S := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+      let : Algebra R S := ((algebraMap R' S).comp (algebraMap R R')).toAlgebra
+      have : IsScalarTower R R' S := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
       exact levelSet_transport c R' 𝔉.U 𝔉.isAffineOpen_U (fun _ => rfl) (fun _ => rfl) S 𝔉.f s 𝔉.m
         (𝔉.levelSet_free S s) }
 
@@ -528,13 +523,13 @@ private theorem _root_.AlgebraicGeometry.SmoothProperCurve.FiniteMapData.levelSe
   obtain ⟨D, ⟨i, hi⟩, hD⟩ := h
   refine ⟨D.map (algebraMap R R'), ⟨i, by rw [Polynomial.coeff_map]; exact hi.map _⟩, ?_⟩
   intro S _ _ _ _ s hs
-  letI : Algebra R S := ((algebraMap R' S).comp (algebraMap R R')).toAlgebra
-  haveI : IsScalarTower R R' S := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  haveI : Algebra.IsIntegral R R' := Algebra.IsIntegral.of_finite R R'
-  haveI : IsLocalHom (algebraMap R S) := isLocalHom_algebraMap_of_isIntegral (R := R) R'
+  let : Algebra R S := ((algebraMap R' S).comp (algebraMap R R')).toAlgebra
+  have : IsScalarTower R R' S := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  have : Algebra.IsIntegral R R' := Algebra.IsIntegral.of_finite R R'
+  have : IsLocalHom (algebraMap R S) := isLocalHom_algebraMap_of_isIntegral (R := R) R'
   have hs' : IsUnit (Polynomial.aeval s D) := by rwa [Polynomial.aeval_map_algebraMap] at hs
-  letI := Scheme.TwoAffineOpenCover.algebraOfHom c 𝔉.U
-  letI := Scheme.TwoAffineOpenCover.algebraOfHom (baseChange R c R')
+  let := Scheme.TwoAffineOpenCover.algebraOfHom c 𝔉.U
+  let := Scheme.TwoAffineOpenCover.algebraOfHom (baseChange R c R')
     ((pullback.fst c (specMap R R')) ⁻¹ᵁ 𝔉.U)
   exact etale_transport c R' 𝔉.U 𝔉.isAffineOpen_U (fun _ => rfl) (fun _ => rfl) S 𝔉.f s (hD S s hs')
 

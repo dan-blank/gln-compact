@@ -265,7 +265,7 @@ theorem capAt_insert (c : ℝ) (P : Finset (InfinitePlace F)) (w : InfinitePlace
       = capAt c P D ∩
           (fun g => localHeight (archComponent F w (glArch (𝓞 F) F g))) ⁻¹' Iio (4 * c) := by
   ext g
-  simp only [capAt, Finset.forall_mem_insert, mem_inter_iff, mem_setOf_eq, mem_preimage, mem_Iio]
+  simp only [capAt, Finset.forall_mem_insert, mem_inter_iff, mem_ofPred_eq, mem_preimage, mem_Iio]
   tauto
 
 theorem measurableSet_capAt [MeasurableSpace (AdelicGL2 (𝓞 F) F)] [BorelSpace (AdelicGL2 (𝓞 F) F)]
@@ -444,9 +444,9 @@ theorem adelicGLHaar_centreCutSiegelSet_pos_lt_top {c u d₁ d₂ : ℝ} (hc₀ 
       0 < NumberField.AdelicHaar.adelicGLHaar (Fin 2) (𝓞 F) F (centreCutSiegelSet F c u d₁ d₂) ∧
         NumberField.AdelicHaar.adelicGLHaar (Fin 2) (𝓞 F) F (centreCutSiegelSet F c u d₁ d₂)
           < ⊤) := by
-  letI := NumberField.AdelicHaar.glBorel (Fin 2) (𝓞 F) F
-  haveI := NumberField.AdelicHaar.borelSpace_glBorel (Fin 2) (𝓞 F) F
-  haveI := NumberField.AdelicHaar.isHaarMeasure_adelicGLHaar (Fin 2) (𝓞 F) F
+  let := NumberField.AdelicHaar.glBorel (Fin 2) (𝓞 F) F
+  have := NumberField.AdelicHaar.borelSpace_glBorel (Fin 2) (𝓞 F) F
+  have := NumberField.AdelicHaar.isHaarMeasure_adelicGLHaar (Fin 2) (𝓞 F) F
   exact isHaarMeasure_centreCutSiegelSet_pos_lt_top _ hc₀ hc₁ hu hd₀ hd₁ hd₂
 
 end BoundedSiegelVolume

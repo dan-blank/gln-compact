@@ -1,23 +1,6 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicGeometry.TwoChartCechSections
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.CoverComap
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.OfModules
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.CoherentBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoChartCech
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CohomologyBaseChange.TwoTermComplex
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CohomologyBaseChange.CechBaseChangeEquiv
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.ZeroCocyclesGlobalSections
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.OrderedAffineCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.CochainBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechFiniteness.LocallyTrivial
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.FibreSections.ResidueUpperSemicontinuity
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.SpreadingFromFibre
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.LocalGenerator
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoAffineOpenCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.MappingProperty
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionsTensor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GlobalSections.BaseChangeOverField
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GlobalSections.ProperIntegralConstants
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.Trivialisation
@@ -74,8 +57,8 @@ theorem exists_family_card_eq (𝔭 : PrimeSpectrum R) [Module.Finite R Q] :
   obtain ⟨ι, a, -, hspan', hli⟩ := exists_linearIndependent' (K := K) (TensorProduct.mk R K Q 1)
   rw [hspan] at hspan'
   let b : Module.Basis ι K (K ⊗[R] Q) := Module.Basis.mk hli hspan'.ge
-  haveI : IsNoetherian K (K ⊗[R] Q) := IsNoetherian.iff_fg.2 inferInstance
-  letI : Fintype ι := FiniteDimensional.fintypeBasisIndex b
+  have : IsNoetherian K (K ⊗[R] Q) := IsNoetherian.iff_fg.2 inferInstance
+  let : Fintype ι := FiniteDimensional.fintypeBasisIndex b
   refine ⟨ι, inferInstance, a, (Module.finrank_eq_card_basis b).symm, ?_⟩
   classical
   set φ : (ι → R) →ₗ[R] Q := Fintype.linearCombination R a
@@ -86,7 +69,7 @@ theorem exists_family_card_eq (𝔭 : PrimeSpectrum R) [Module.Finite R Q] :
     rw [LinearMap.baseChange_tmul, Module.Basis.coe_mk]
     change (1 : K) ⊗ₜ[R] φ (Pi.single i 1) = (1 : K) ⊗ₜ[R] a i
     rw [Fintype.linearCombination_apply_single, one_smul]
-  haveI : Subsingleton ((K ⊗[R] Q) ⧸ LinearMap.range (φ.baseChange K)) :=
+  have : Subsingleton ((K ⊗[R] Q) ⧸ LinearMap.range (φ.baseChange K)) :=
     Submodule.Quotient.subsingleton_iff.mpr hrange
   exact (baseChangeCokerEquiv φ K).symm.toEquiv.subsingleton
 
@@ -99,7 +82,7 @@ variable {R : Type u} [CommRing R] (G : CoherentBaseChange.TwoTermComplex.{u, u}
 theorem fibreH0_add_finrank (𝔭 : PrimeSpectrum R) :
     G.fibreH0 𝔭 + Module.finrank R G.C1 =
       Module.finrank R G.C0 + fibreDim (G.C1 ⧸ LinearMap.range G.d) 𝔭 := by
-  haveI : Nontrivial R := ⟨⟨0, 1, fun h => 𝔭.isPrime.ne_top
+  have : Nontrivial R := ⟨⟨0, 1, fun h => 𝔭.isPrime.ne_top
     ((Ideal.eq_top_iff_one _).mpr (h ▸ 𝔭.asIdeal.zero_mem))⟩⟩
   set K := 𝔭.asIdeal.ResidueField
   set dK := G.d.baseChange K
@@ -251,7 +234,7 @@ theorem exists_retractions (hQ : Module.Projective R (G.C1 ⧸ LinearMap.range G
       have hπ : π x = 0 := by rwa [← LinearMap.mem_ker, Submodule.ker_mkQ]
       simp [hπ]
   obtain ⟨s, hs'⟩ := hs
-  haveI : Module.Projective R (LinearMap.range G.d) := Module.Projective.of_split _ s hs'
+  have : Module.Projective R (LinearMap.range G.d) := Module.Projective.of_split _ s hs'
   set d' := G.d.rangeRestrict
   obtain ⟨σ₂, hσ₂⟩ := Module.projective_lifting_property d' LinearMap.id (LinearMap.surjective_rangeRestrict _)
   refine ⟨⟨LinearMap.codRestrict (LinearMap.ker G.d) (LinearMap.id - σ₂ ∘ₗ d') fun x => ?_, ?_⟩, ⟨s, hs'⟩⟩
@@ -275,8 +258,8 @@ theorem projective_ker_and_bijective_kerBaseChangeHom [IsReduced R] (r : ℕ)
     have h := fibreH0_add_finrank G 𝔮
     rw [hconst 𝔮] at h
     omega
-  haveI : Module.FinitePresentation R G.C1 := Module.finitePresentation_of_projective _ _
-  haveI : Module.FinitePresentation R (G.C1 ⧸ LinearMap.range G.d) := by
+  have : Module.FinitePresentation R G.C1 := Module.finitePresentation_of_projective _ _
+  have : Module.FinitePresentation R (G.C1 ⧸ LinearMap.range G.d) := by
     refine Module.finitePresentation_of_surjective (LinearMap.range G.d).mkQ (Submodule.mkQ_surjective _) ?_
     rw [Submodule.ker_mkQ, ← Submodule.map_top]
     exact Module.Finite.fg_top.map _
@@ -467,7 +450,7 @@ theorem main
     let K := 𝔭.asIdeal.ResidueField
     let p₁ := Limits.pullback.fst f (specMap R K)
     let p₂ := Limits.pullback.snd f (specMap R K)
-    letI := Scheme.TwoAffineOpenCover.moduleSectionsOfHom p₂ ((Scheme.Modules.pullback p₁).obj M) ⊤
+    let := Scheme.TwoAffineOpenCover.moduleSectionsOfHom p₂ ((Scheme.Modules.pullback p₁).obj M) ⊤
     obtain ⟨⟨⟨e1⟩, -⟩, -⟩ := OModulePresheaf.nonempty_cech_baseChange_equiv_of_locallyTrivial f 𝒰 M htriv K
     let e2 := H0Equiv p₂ ((Scheme.Modules.pullback p₁).obj M) (𝒰.baseChange f K)
     let e3 := LinearEquiv.ofBijective
@@ -476,7 +459,7 @@ theorem main
   obtain ⟨hproj, hbc⟩ := projective_ker_and_bijective_kerBaseChangeHom G r hconstG
   have hMap := kerMap_bijective G.d ((OModulePresheaf.ofModules f M).d 𝒰 0) ι0 ι1 comm (hbij R)
   refine ⟨?_, fun A _ _ => ?_⟩
-  · haveI := hproj
+  · have := hproj
     exact Module.Projective.of_equiv
       (LinearEquiv.ofBijective (TwoChartCech.kerMap G.d ((OModulePresheaf.ofModules f M).d 𝒰 0) ι0 ι1 comm) hMap)
   · exact bijective_kerBaseChangeHom_of_transfer G.d ((OModulePresheaf.ofModules f M).d 𝒰 0) ι0 ι1 comm A
@@ -674,21 +657,21 @@ theorem main
           (((Scheme.Modules.pullbackPushforwardAdjunction
             (Limits.pullback.fst f (Scheme.TwoAffineOpenCover.specMap R A))).unit.app M).app ⊤) (m j)) := by
   classical
-  haveI : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
+  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
   let 𝒰 := coverOfCompact X
   let p₁ := Limits.pullback.fst f (specMap R A)
   let p₂ := Limits.pullback.snd f (specMap R A)
   let MA : (Limits.pullback f (specMap R A)).Modules := (Scheme.Modules.pullback p₁).obj M
   let F := OModulePresheaf.ofModules f M
   let FA := OModulePresheaf.ofModules p₂ MA
-  letI instMulSemiringAction₂ := Scheme.TwoAffineOpenCover.moduleSectionsOfHom p₂ MA ⊤
-  letI instM := Scheme.TwoAffineOpenCover.moduleSectionsOfHom f M ⊤
+  let instMulSemiringAction₂ := Scheme.TwoAffineOpenCover.moduleSectionsOfHom p₂ MA ⊤
+  let instM := Scheme.TwoAffineOpenCover.moduleSectionsOfHom f M ⊤
 
   obtain ⟨-, hbc⟩ :=
     OModulePresheaf.projective_H0_and_bijective_kerBaseChangeHom_of_isReduced_of_finrank_eq f M htriv r hconst 𝒰
   obtain ⟨E, hEd, hEf⟩ := OModulePresheaf.exists_cochain_baseChange_equiv_of_locallyTrivial f 𝒰 M htriv A
 
-  haveI : Module.Finite R (F.H0 𝒰) := (OModulePresheaf.cechFinite_ofModules_of_locallyTrivial f M htriv 𝒰).1
+  have : Module.Finite R (F.H0 𝒰) := (OModulePresheaf.cechFinite_ofModules_of_locallyTrivial f M htriv 𝒰).1
   obtain ⟨n, g, hg⟩ := Module.Finite.exists_fin (R := R) (M := F.H0 𝒰)
   have hspanA : Submodule.span A (Set.range fun j => (1 : A) ⊗ₜ[R] g j) = ⊤ := by
     have h := congrArg (Submodule.baseChange A) hg
@@ -888,9 +871,9 @@ theorem finrank_eq_one_of_iso_unit {K : Type u} [Field K] {W : Scheme.{u}} (ϖ :
     (N : W.Modules) (e : N ≅ SheafOfModules.unit W.ringCatSheaf) :
     letI := Scheme.TwoAffineOpenCover.moduleSectionsOfHom ϖ N ⊤
     Module.finrank K Γ(N, ⊤) = 1 := by
-  letI := Scheme.TwoAffineOpenCover.algebraOfHom ϖ ⊤
-  letI := Scheme.TwoAffineOpenCover.moduleSectionsOfHom ϖ N ⊤
-  letI := Scheme.TwoAffineOpenCover.moduleSectionsOfHom ϖ (SheafOfModules.unit W.ringCatSheaf) ⊤
+  let := Scheme.TwoAffineOpenCover.algebraOfHom ϖ ⊤
+  let := Scheme.TwoAffineOpenCover.moduleSectionsOfHom ϖ N ⊤
+  let := Scheme.TwoAffineOpenCover.moduleSectionsOfHom ϖ (SheafOfModules.unit W.ringCatSheaf) ⊤
   let e' : Γ(N, ⊤) ≃ₗ[K] K := (sectionsEquivOfIso ϖ e).trans ((unitSectionsEquiv W ϖ).trans
     (LinearEquiv.ofBijective (Algebra.linearMap K Γ(W, ⊤)) hO).symm)
   rw [e'.finrank_eq, Module.finrank_self]
@@ -949,7 +932,7 @@ theorem eq_univ_of_isOpen_of_forall_isMaximal {U : Set (PrimeSpectrum R)} (hU : 
     JacobsonSpace.closure_inter_closedPoints hU.isClosed_compl
   have hempty : Uᶜ ∩ closedPoints (PrimeSpectrum R) = ∅ := by
     ext 𝔪
-    simp only [Set.mem_inter_iff, Set.mem_compl_iff, closedPoints_primeSpectrum, Set.mem_setOf_eq,
+    simp only [Set.mem_inter_iff, Set.mem_compl_iff, closedPoints_primeSpectrum, Set.mem_ofPred_eq,
       Set.mem_empty_iff_false, iff_false, not_and]
     intro h𝔪 hmax
     exact h𝔪 (h 𝔪 hmax)
@@ -961,19 +944,19 @@ theorem eq_one_of_isClosed_of_forall_isMaximal (h : PrimeSpectrum R → ℕ) (h2
     (𝔭 : PrimeSpectrum R) : h 𝔭 = 1 := by
   have hlt : {𝔭 : PrimeSpectrum R | 2 ≤ h 𝔭}ᶜ = Set.univ :=
     eq_univ_of_isOpen_of_forall_isMaximal h2.isOpen_compl fun 𝔪 h𝔪 => by
-      simp only [Set.mem_compl_iff, Set.mem_setOf_eq, hmax 𝔪 h𝔪]; omega
+      simp only [Set.mem_compl_iff, Set.mem_ofPred_eq, hmax 𝔪 h𝔪]; omega
   have hge : {𝔭 : PrimeSpectrum R | 1 ≤ h 𝔭} = Set.univ := by
     have hZ := JacobsonSpace.closure_inter_closedPoints h1
     have hsub : {𝔭 : PrimeSpectrum R | 1 ≤ h 𝔭} ∩ closedPoints (PrimeSpectrum R)
         = closedPoints (PrimeSpectrum R) := by
       refine Set.inter_eq_right.mpr fun 𝔪 h𝔪 => ?_
       rw [closedPoints_primeSpectrum] at h𝔪
-      simp only [Set.mem_setOf_eq, hmax 𝔪 h𝔪, le_refl]
+      simp only [Set.mem_ofPred_eq, hmax 𝔪 h𝔪, le_refl]
     rw [hsub, closure_closedPoints] at hZ
     exact hZ.symm
   have h𝔭2 : 𝔭 ∈ ({𝔭 : PrimeSpectrum R | 2 ≤ h 𝔭}ᶜ) := hlt ▸ Set.mem_univ 𝔭
   have h𝔭1 : 𝔭 ∈ {𝔭 : PrimeSpectrum R | 1 ≤ h 𝔭} := hge ▸ Set.mem_univ 𝔭
-  simp only [Set.mem_compl_iff, Set.mem_setOf_eq, not_le] at h𝔭2 h𝔭1
+  simp only [Set.mem_compl_iff, Set.mem_ofPred_eq, not_le] at h𝔭2 h𝔭1
   omega
 
 end Jacobson
@@ -1002,7 +985,7 @@ theorem appTop_snd_algebraMap (b : R) :
     (Limits.pullback.snd f (specMap R K)).appTop ((Scheme.ΓSpecIso (.of K)).inv (algebraMap R K b))
       = (Limits.pullback.fst f (specMap R K)).appTop
           (letI := algebraOfHom f ⊤; algebraMap R Γ(Y, ⊤) b) := by
-  letI := algebraOfHom f ⊤
+  let := algebraOfHom f ⊤
   have h1 : (letI := algebraOfHom f ⊤; algebraMap R Γ(Y, ⊤) b)
       = f.appTop ((Scheme.ΓSpecIso (.of R)).inv b) := by
     have happ : f.appLE ⊤ ⊤ le_top = f.app ⊤ := Scheme.Hom.appLE_eq_app f
@@ -1036,7 +1019,7 @@ theorem exists_frame_of_isMaximal
       SheafOfModules.unit (Limits.pullback f (specMap R 𝔪.asIdeal.ResidueField)).ringCatSheaf) :
     ∃ (g : R) (m : Γ(L, ⊤)), g ∉ 𝔪.asIdeal ∧ ∀ V : Y.Opens, V ≤ f ⁻¹ᵁ (PrimeSpectrum.basicOpen g) →
       Function.Bijective fun a : Γ(Y, V) => a • (L.presheaf.map (homOfLE (le_top : V ≤ ⊤)).op m : Γ(L, V)) := by
-  haveI := h𝔪
+  have := h𝔪
   let K := 𝔪.asIdeal.ResidueField
   let p₁ := Limits.pullback.fst f (specMap R K)
   let LK : (Limits.pullback f (specMap R K)).Modules := (Scheme.Modules.pullback p₁).obj L
@@ -1050,8 +1033,8 @@ theorem exists_frame_of_isMaximal
   have hlift : ∀ j, ∃ b : R, algebraMap R K b = c 0 j := fun j =>
     Ideal.algebraMap_residueField_surjective 𝔪.asIdeal (c 0 j)
   choose b hb using hlift
-  letI := algebraOfHom f ⊤
-  letI := moduleSectionsOfHom f L ⊤
+  let := algebraOfHom f ⊤
+  let := moduleSectionsOfHom f L ⊤
   let m : Γ(L, ⊤) := ∑ j, b j • m' j
   have hm : eta f L K m = σ := by
     rw [hσ, eta_sum]
@@ -1228,11 +1211,11 @@ theorem finiteType_sections [LocallyOfFiniteType t] (V : T.Opens) (hV : IsAffine
 theorem bijective_algebraMap_residueField [IsAlgClosed k] (R : Type u) [CommRing R] [Algebra k R]
     [Algebra.FiniteType k R] (𝔪 : PrimeSpectrum R) (h𝔪 : 𝔪.asIdeal.IsMaximal) :
     Function.Bijective (algebraMap k 𝔪.asIdeal.ResidueField) := by
-  haveI : Algebra.FiniteType k 𝔪.asIdeal.ResidueField :=
+  have : Algebra.FiniteType k 𝔪.asIdeal.ResidueField :=
     Algebra.FiniteType.of_surjective (IsScalarTower.toAlgHom k R _)
       (Ideal.algebraMap_residueField_surjective 𝔪.asIdeal)
-  haveI : Module.Finite k 𝔪.asIdeal.ResidueField := finite_of_finite_type_of_isJacobsonRing k _
-  haveI : Algebra.IsIntegral k 𝔪.asIdeal.ResidueField := Algebra.IsIntegral.of_finite k _
+  have : Module.Finite k 𝔪.asIdeal.ResidueField := finite_of_finite_type_of_isJacobsonRing k _
+  have : Algebra.IsIntegral k 𝔪.asIdeal.ResidueField := Algebra.IsIntegral.of_finite k _
   exact IsAlgClosed.algebraMap_bijective_of_isIntegral
 
 theorem fromSpec_comp (V : T.Opens) (hV : IsAffineOpen V) :
@@ -1262,7 +1245,7 @@ theorem bijective_algebraMap_of_iso {R : Type u} [CommRing R] {Y Y' : Scheme.{u}
     simp only [Function.comp_apply, algebraMap_algebraOfHom_top, Scheme.Hom.comp_appTop]
     rfl
   rw [key]
-  haveI : IsIso e.hom.appTop := (inferInstance : IsIso (e.hom.app ⊤))
+  have : IsIso e.hom.appTop := (inferInstance : IsIso (e.hom.app ⊤))
   exact (ConcreteCategory.bijective_of_isIso e.hom.appTop).comp h
 
 section Fibre
@@ -1447,8 +1430,8 @@ theorem nonempty_iso_of_isFrameOn (L : (pullback c t).Modules) (g : R)
       SheafOfModules.unit (pullback c (U.ι ≫ t)).ringCatSheaf) := by
   obtain ⟨eW⟩ := AlgebraicGeometry.Scheme.Modules.IsFrameOn.nonempty_pullback_iso_unit hm
     ((pullback.snd c (specMap k R)) ⁻¹ᵁ (PrimeSpectrum.basicOpen g)) le_top le_rfl
-  haveI := isOpenImmersion_baseChangeSnd c (⟨i, hi⟩ : SchemeHomOver (specMap k R) t)
-  haveI := isOpenImmersion_baseChangeSnd c (⟨U.ι, rfl⟩ : SchemeHomOver (U.ι ≫ t) t)
+  have := isOpenImmersion_baseChangeSnd c (⟨i, hi⟩ : SchemeHomOver (specMap k R) t)
+  have := isOpenImmersion_baseChangeSnd c (⟨U.ι, rfl⟩ : SchemeHomOver (U.ι ≫ t) t)
   let φ := IsOpenImmersion.isoOfRangeEq _ _ (range_eq k c t R i hi g U hU)
   have hfac := IsOpenImmersion.isoOfRangeEq_hom_fac _ _ (range_eq k c t R i hi g U hU)
   exact ⟨(Scheme.Modules.pullbackCongr hfac.symm).app L ≪≫
@@ -1471,10 +1454,10 @@ theorem main (k : Type u) [Field k] [IsAlgClosed k] {X : Scheme.{u}} (c : X ⟶ 
       SheafOfModules.unit (Limits.pullback c (U.ι ≫ t)).ringCatSheaf) := by
 
   obtain ⟨V, hV, hxV, -⟩ := exists_isAffineOpen_mem_and_subset (show x ∈ (⊤ : T.Opens) from trivial)
-  letI : Algebra k Γ(T, V) := algebraOfHom t V
-  haveI : Algebra.FiniteType k Γ(T, V) := finiteType_sections k t V hV
-  haveI : IsNoetherianRing Γ(T, V) := Algebra.FiniteType.isNoetherianRing k _
-  haveI : IsJacobsonRing Γ(T, V) := isJacobsonRing_of_finiteType (A := k)
+  let : Algebra k Γ(T, V) := algebraOfHom t V
+  have : Algebra.FiniteType k Γ(T, V) := finiteType_sections k t V hV
+  have : IsNoetherianRing Γ(T, V) := Algebra.FiniteType.isNoetherianRing k _
+  have : IsJacobsonRing Γ(T, V) := isJacobsonRing_of_finiteType (A := k)
   have hi : hV.fromSpec ≫ t = specMap k Γ(T, V) := fromSpec_comp k t V hV
 
   have hX := AlgebraicGeometry.Scheme.bijective_algebraMap_sections_of_isProper_of_isIntegral k c

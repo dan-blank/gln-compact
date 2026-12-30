@@ -4,7 +4,6 @@ import Mathlib.RingTheory.Norm.Basic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.EllipticCurve.FunctionFieldPullback
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.FunctionField.WeierstrassPlaceAtInfinityExists
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.FunctionField.WeierstrassPlaceAtInfinityUnique
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 namespace FermatProofs.S_WeierstrassCurve_Affine_valuation_placeOf_neg_transEquiv_algebraMap
 
 open scoped WithZero Polynomial.Bivariate
@@ -260,7 +259,7 @@ theorem one_lt_valuation_transEquiv_genericX {x_S y_S : K} (hxy : (W⁄K).Nonsin
       (Algebra.ofId K (W⁄K).FunctionField) x_S) ≤ v ℓ := by
     refine Valuation.map_sub_le _ (Valuation.map_sub_le _ (Valuation.map_sub_le _ ?_ ?_) ?_) ?_
     · rw [map_mul, ha1]
-      exact mul_le_of_le_one_left zero_le' (hF _)
+      exact mul_le_of_le_one_left zero_le (hF _)
     · rw [ha2]; exact (hF _).trans hℓ1.le
     · exact (HeightOneSpectrum.valuation_le_one _ _).trans hℓ1.le
     · rw [Algebra.ofId_apply, hKconst]

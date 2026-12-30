@@ -1,6 +1,4 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Dimension.KrullDimensionTranscendenceDegree
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_toENat_trdeg_residueField_eq_topologicalKrullDim_closure
 
@@ -27,8 +25,8 @@ theorem topologicalKrullDim_le_of_forall_exists_isOpenEmbedding {Z : Type u} [To
     Order.krullDim_eq_iSup_coheight]
   refine iSup_le fun z => ?_
   obtain ⟨V, _, g, hg, ⟨y, rfl⟩, hV⟩ := h z
-  haveI : QuasiSober V := hg.quasiSober
-  haveI : T0Space V := hg.isEmbedding.t0Space
+  have : QuasiSober V := hg.quasiSober
+  have : T0Space V := hg.isEmbedding.t0Space
   rw [hg.coheight_eq (x := y)]
   calc (↑(Order.coheight y) : WithBot ℕ∞) ≤ Order.krullDim V := Order.coheight_le_krullDim _
     _ = topologicalKrullDim V :=
@@ -136,12 +134,12 @@ theorem chart_alg [LocallyOfFiniteType f] {x : X} {U : X.Opens} (hU : IsAffineOp
     letI := resAlgebra f x
     ringKrullDim (Γ(X, U) ⧸ (hU.primeIdealOf ⟨x, hxU⟩).asIdeal) =
       (Cardinal.toENat (Algebra.trdeg k (X.residueField x)) : WithBot ℕ∞) := by
-  letI : Algebra k (X.residueField x) := resAlgebra f x
-  letI : Algebra k Γ(X, U) := chartAlgebra f U
-  haveI : Algebra.FiniteType k Γ(X, U) := chart_finiteType f hU
-  letI algSt : Algebra Γ(X, U) (X.presheaf.stalk x) :=
+  let : Algebra k (X.residueField x) := resAlgebra f x
+  let : Algebra k Γ(X, U) := chartAlgebra f U
+  have : Algebra.FiniteType k Γ(X, U) := chart_finiteType f hU
+  let algSt : Algebra Γ(X, U) (X.presheaf.stalk x) :=
     TopCat.Presheaf.algebra_section_stalk X.presheaf ⟨x, hxU⟩
-  haveI hloc : IsLocalization.AtPrime (X.presheaf.stalk x) (hU.primeIdealOf ⟨x, hxU⟩).asIdeal :=
+  have hloc : IsLocalization.AtPrime (X.presheaf.stalk x) (hU.primeIdealOf ⟨x, hxU⟩).asIdeal :=
     hU.isLocalization_stalk ⟨x, hxU⟩
 
   have hev : ∀ a : k, (X.evaluation U x hxU).hom (algebraMap k Γ(X, U) a) = algebraMap k (X.residueField x) a := by
@@ -159,21 +157,21 @@ theorem chart_alg [LocallyOfFiniteType f] {x : X} {U : X.Opens} (hU : IsAffineOp
       (IsLocalization.AtPrime.to_map_mem_maximal_iff (X.presheaf.stalk x)
         (hU.primeIdealOf ⟨x, hxU⟩).asIdeal a)
   rw [← hker]
-  haveI hprime : (RingHom.ker (X.evaluation U x hxU).hom).IsPrime := RingHom.ker_isPrime _
+  have hprime : (RingHom.ker (X.evaluation U x hxU).hom).IsPrime := RingHom.ker_isPrime _
 
-  letI algQ : Algebra (Γ(X, U) ⧸ RingHom.ker (X.evaluation U x hxU).hom) (X.residueField x) :=
+  let algQ : Algebra (Γ(X, U) ⧸ RingHom.ker (X.evaluation U x hxU).hom) (X.residueField x) :=
     (RingHom.kerLift (X.evaluation U x hxU).hom).toAlgebra
-  haveI : IsScalarTower k (Γ(X, U) ⧸ RingHom.ker (X.evaluation U x hxU).hom) (X.residueField x) := by
+  have : IsScalarTower k (Γ(X, U) ⧸ RingHom.ker (X.evaluation U x hxU).hom) (X.residueField x) := by
     refine IsScalarTower.of_algebraMap_eq fun a => ?_
     rw [← Ideal.Quotient.mk_algebraMap,
       RingHom.algebraMap_toAlgebra (RingHom.kerLift (X.evaluation U x hxU).hom), RingHom.kerLift_mk]
     exact (hev a).symm
-  haveI : FaithfulSMul (Γ(X, U) ⧸ RingHom.ker (X.evaluation U x hxU).hom) (X.residueField x) :=
+  have : FaithfulSMul (Γ(X, U) ⧸ RingHom.ker (X.evaluation U x hxU).hom) (X.residueField x) :=
     (faithfulSMul_iff_algebraMap_injective _ _).mpr (RingHom.kerLift_injective _)
-  haveI : FaithfulSMul k (Γ(X, U) ⧸ RingHom.ker (X.evaluation U x hxU).hom) :=
+  have : FaithfulSMul k (Γ(X, U) ⧸ RingHom.ker (X.evaluation U x hxU).hom) :=
     (faithfulSMul_iff_algebraMap_injective _ _).mpr (algebraMap k _).injective
 
-  haveI : Algebra.IsAlgebraic (Γ(X, U) ⧸ RingHom.ker (X.evaluation U x hxU).hom) (X.residueField x) := by
+  have : Algebra.IsAlgebraic (Γ(X, U) ⧸ RingHom.ker (X.evaluation U x hxU).hom) (X.residueField x) := by
     refine ⟨fun z => ?_⟩
     obtain ⟨s, rfl⟩ := X.residue_surjective x z
     obtain ⟨⟨a, t⟩, hat⟩ := IsLocalization.surj (hU.primeIdealOf ⟨x, hxU⟩).asIdeal.primeCompl s
@@ -205,8 +203,8 @@ theorem main [LocallyOfFiniteType f] (x : X) :
     letI := resAlgebra f x
     (Cardinal.toENat (Algebra.trdeg k (X.residueField x)) : WithBot ℕ∞) =
       topologicalKrullDim ↥(closure ({x} : Set X)) := by
-  letI := resAlgebra f x
-  haveI : QuasiSober ↥(closure ({x} : Set X)) :=
+  let := resAlgebra f x
+  have : QuasiSober ↥(closure ({x} : Set X)) :=
     (isClosed_closure.isClosedEmbedding_subtypeVal).quasiSober
   apply le_antisymm
   · obtain ⟨U, hU, hxU, -⟩ :=

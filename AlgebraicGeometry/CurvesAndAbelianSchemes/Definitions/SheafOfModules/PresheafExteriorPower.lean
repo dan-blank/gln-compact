@@ -48,13 +48,13 @@ noncomputable def mapₗ :
 
 lemma mapₗ_ιMulti (m : Fin n → M.obj X) :
     mapₗ n M f (exteriorPower.ιMulti (R.obj X) n m) = exteriorPower.ιMulti (R.obj Y) n (M := M.obj Y) (fun i => M.map f (m i)) := by
-  letI := moduleAlong R f (M.obj Y); letI := moduleAlong R f (⋀[R.obj Y]^n (M.obj Y))
+  let := moduleAlong R f (M.obj Y); let := moduleAlong R f (⋀[R.obj Y]^n (M.obj Y))
   simp [mapₗ]
   rfl
 
 lemma mapₗ_smul (r : R.obj X) (x : ⋀[R.obj X]^n (M.obj X)) :
     mapₗ n M f (r • x) = R.map f r • mapₗ n M f x := by
-  letI := moduleAlong R f (⋀[R.obj Y]^n (M.obj Y))
+  let := moduleAlong R f (⋀[R.obj Y]^n (M.obj Y))
   exact (mapₗ n M f).map_smul r x
 
 end map

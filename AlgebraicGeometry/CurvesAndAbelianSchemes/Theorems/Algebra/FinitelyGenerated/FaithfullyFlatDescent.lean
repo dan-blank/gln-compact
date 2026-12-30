@@ -1,6 +1,4 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Flatness.FiniteTypeApproximation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_Algebra_FiniteType_of_faithfullyFlat_of_finitePresentation
 
@@ -117,19 +115,19 @@ theorem mem_range_comap_of_comap_mem (h : S →ₐ[R₀] S') (𝔮' : PrimeSpect
 
   let κ := 𝔮.asIdeal.ResidueField
   let κ' := 𝔮'.asIdeal.ResidueField
-  letI algR₀κ : Algebra R₀ κ := ((algebraMap S κ).comp (algebraMap R₀ S)).toAlgebra
-  letI : Module R₀ κ := Algebra.toModule
-  haveI : IsScalarTower R₀ S κ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  letI algR₀κ' : Algebra R₀ κ' := ((algebraMap S' κ').comp (algebraMap R₀ S')).toAlgebra
-  letI : Module R₀ κ' := Algebra.toModule
-  haveI : IsScalarTower R₀ S' κ' := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  let algR₀κ : Algebra R₀ κ := ((algebraMap S κ).comp (algebraMap R₀ S)).toAlgebra
+  let : Module R₀ κ := Algebra.toModule
+  have : IsScalarTower R₀ S κ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  let algR₀κ' : Algebra R₀ κ' := ((algebraMap S' κ').comp (algebraMap R₀ S')).toAlgebra
+  let : Module R₀ κ' := Algebra.toModule
+  have : IsScalarTower R₀ S' κ' := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
 
   let φ : κ →+* κ' := Ideal.ResidueField.map 𝔮.asIdeal 𝔮'.asIdeal (h : S →+* S') rfl
-  letI algκκ' : Algebra κ κ' := φ.toAlgebra
-  letI : Module κ κ' := Algebra.toModule
+  let algκκ' : Algebra κ κ' := φ.toAlgebra
+  let : Module κ κ' := Algebra.toModule
   have hφ : ∀ x : S, φ (algebraMap S κ x) = algebraMap S' κ' (h x) := fun x =>
     Ideal.ResidueField.map_algebraMap _ _ _ rfl x
-  haveI : IsScalarTower R₀ κ κ' := by
+  have : IsScalarTower R₀ κ κ' := by
     refine IsScalarTower.of_algebraMap_eq (fun r => ?_)
     change algebraMap S' κ' (algebraMap R₀ S' r) = φ (algebraMap S κ (algebraMap R₀ S r))
     rw [hφ, AlgHom.commutes]
@@ -139,7 +137,7 @@ theorem mem_range_comap_of_comap_mem (h : S →ₐ[R₀] S') (𝔮' : PrimeSpect
   have h2 : Nontrivial (κ ⊗[R₀] C) :=
     (Algebra.TensorProduct.cancelBaseChange R₀ S κ κ C).symm.toEquiv.nontrivial
 
-  haveI : Module.FaithfullyFlat κ κ' := inferInstance
+  have : Module.FaithfullyFlat κ κ' := inferInstance
   have h3 : Nontrivial (κ' ⊗[κ] (κ ⊗[R₀] C)) := inferInstance
   have h4 : Nontrivial (κ' ⊗[R₀] C) :=
     (Algebra.TensorProduct.cancelBaseChange R₀ κ κ' κ' C).symm.toEquiv.nontrivial
@@ -236,7 +234,7 @@ theorem fg_top_of_faithfullyFlat [Module.FaithfullyFlat A (A ⊗[R₀] Bq)]
 
   obtain ⟨E, hEfg, -, hEflat⟩ :=
     Module.Flat.exists_fg_subalgebra_flat_tensorProduct (R₀ := R₀) (R := A) (B₀ := Bq) ∅
-  haveI := hEflat
+  have := hEflat
   set U : Set (PrimeSpectrum E) :=
     Set.range (PrimeSpectrum.comap (algebraMap E (E ⊗[R₀] Bq))) with hUdef
   have hUo : IsOpen U := isOpen_range_comap Bq E
@@ -276,7 +274,7 @@ theorem fg_top_of_faithfullyFlat [Module.FaithfullyFlat A (A ⊗[R₀] Bq)]
   obtain ⟨E', hE'fg, hsub, hE'flat⟩ :=
     Module.Flat.exists_fg_subalgebra_flat_tensorProduct (R₀ := R₀) (R := A) (B₀ := Bq)
       (gE ∪ t.image cf)
-  haveI := hE'flat
+  have := hE'flat
   have hEE' : E ≤ E' := by
     rw [← hgE]
     refine Algebra.adjoin_le fun x hx => hsub ?_
@@ -315,7 +313,7 @@ theorem fg_top_of_faithfullyFlat [Module.FaithfullyFlat A (A ⊗[R₀] Bq)]
 
   have hsurj' : Function.Surjective (PrimeSpectrum.comap (algebraMap E' (E' ⊗[R₀] Bq))) :=
     fun 𝔮' => mem_range_comap_of_comap_mem (Subalgebra.inclusion hEE') 𝔮' (hU' 𝔮')
-  haveI : Module.FaithfullyFlat E' (E' ⊗[R₀] Bq) :=
+  have : Module.FaithfullyFlat E' (E' ⊗[R₀] Bq) :=
     Module.FaithfullyFlat.of_comap_surjective hsurj'
 
   have htop : E' = ⊤ :=
@@ -363,13 +361,13 @@ theorem finiteType_of_lifts [Module.FaithfullyFlat A B] [Algebra.FiniteType R R�
   have hJ : J₀.map (MvPolynomial.map (algebraMap R₀ A)) = RingHom.ker f := by
     rw [← htk]
     exact map_span_range_lift tk g₀ hg₀
-  haveI hfp : Algebra.FinitePresentation R₀ (MvPolynomial (Fin n) R₀ ⧸ J₀) :=
+  have hfp : Algebra.FinitePresentation R₀ (MvPolynomial (Fin n) R₀ ⧸ J₀) :=
     Algebra.FinitePresentation.quotient (Submodule.fg_span (Set.finite_range g₀))
   let Φ : A ⊗[R₀] (MvPolynomial (Fin n) R₀ ⧸ J₀) ≃ₐ[A] B := modelEquiv J₀ f hf hJ
   have hΦ : ∀ p : MvPolynomial (Fin n) R₀,
       Φ ((1 : A) ⊗ₜ Ideal.Quotient.mk J₀ p) = f (MvPolynomial.map (algebraMap R₀ A) p) :=
     modelEquiv_one_tmul_mk J₀ f hf hJ
-  haveI : Module.FaithfullyFlat A (A ⊗[R₀] (MvPolynomial (Fin n) R₀ ⧸ J₀)) :=
+  have : Module.FaithfullyFlat A (A ⊗[R₀] (MvPolynomial (Fin n) R₀ ⧸ J₀)) :=
     Module.FaithfullyFlat.of_linearEquiv (R := A) (M := B) Φ.toLinearEquiv
 
   have hgen : Function.Surjective (Algebra.TensorProduct.includeRight :
@@ -400,7 +398,7 @@ theorem finiteType_of_lifts [Module.FaithfullyFlat A B] [Algebra.FiniteType R R�
 
   have htop : (⊤ : Subalgebra R₀ A).FG :=
     fg_top_of_faithfullyFlat (MvPolynomial (Fin n) R₀ ⧸ J₀) hgen
-  haveI : Algebra.FiniteType R₀ A := ⟨htop⟩
+  have : Algebra.FiniteType R₀ A := ⟨htop⟩
   exact Algebra.FiniteType.trans ‹Algebra.FiniteType R R₀› ‹Algebra.FiniteType R₀ A›
 
 end Assembly
@@ -420,7 +418,7 @@ theorem finiteType_of_faithfullyFlat_of_finitePresentation
 
   let c : Finset A := tk.biUnion coeffSet ∪ sB.biUnion fun b => coeffSet (P b)
   let R₀ : Subalgebra R A := Algebra.adjoin R (↑c : Set A)
-  haveI : Algebra.FiniteType R R₀ := ⟨(Subalgebra.fg_top R₀).mpr (Subalgebra.fg_adjoin_finset c)⟩
+  have : Algebra.FiniteType R R₀ := ⟨(Subalgebra.fg_top R₀).mpr (Subalgebra.fg_adjoin_finset c)⟩
   have hck : ∀ g ∈ tk, ∀ m, g.coeff m ∈ R₀ := fun g hg =>
     coeff_mem_of_coeffSet_subset R₀ g (fun a ha => Algebra.subset_adjoin (by
       simp only [c, Finset.coe_union, Finset.coe_biUnion, Finset.mem_coe, Set.mem_union,

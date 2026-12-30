@@ -1,14 +1,6 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.EndomorphismExtension
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.Rigidity.JacobianPointedMorphismIsHomomorphism02
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.AbelianSchemes.JacobianFibre
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.AbelianSchemes.JacobianGeometricallyIntegralOverField
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GlobalSections.ProperFlatPushforwardStructureSheaf
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Rigidity.FactorThroughSection
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Basic
 section
 namespace FermatProofs.S_GoodReductionJacobian_AbelianSchemePropertyBundle_schemeHomOverComp_mul_eq_mul_of_schemeHomOverComp_one_eq_one
 attribute [-instance] instTopologicallyFGOfFiniteType AlgebraicCurve.CurveModel.isProper AlgebraicCurve.CurveModel.isIntegral AlgebraicCurve.CurveModel.smooth AlgebraicCurve.Place.instIsScalarTowerSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Divisor.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instSMulAlgEquiv AlgebraicCurve.Place.instIsPrincipalIdealRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instIsDiscreteValuationRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Pic0.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instAlgebraSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instMulActionAlgEquiv AlgebraicCurve.Pic0.instSMulAlgEquiv AlgebraicCurve.CurveModel.locallyOfFiniteType_gluedToBase AlgebraicCurve.CurveModel.isFractionRing_overlap AlgebraicCurve.CurveModel.isLocallyNoetherian_glued AlgebraicCurve.CurveModel.jacobsonSpace_glued AlgebraicCurve.CurveModel.isOpenImmersion_ι₀ AlgebraicCurve.CurveModel.isIntegral_glued AlgebraicCurve.CurveModel.quasiSeparated_gluedToBase AlgebraicCurve.CurveModel.compactSpace_glued AlgebraicCurve.CurveModel.isIntegral_adjoin_chartRing AlgebraicCurve.CurveModel.isFractionRing_overlap_functionField AlgebraicCurve.CurveModel.isProper_gluedToBase AlgebraicCurve.CurveModel.isOpenImmersion_ιU AlgebraicCurve.CurveModel.isOpenImmersion_f₀ AlgebraicCurve.CurveModel.isOpenImmersion_fInf AlgebraicCurve.CurveModel.isOpenImmersion_ιInf AlgebraicCurve.CurveModel.algebra_overlap_functionField AlgebraicCurve.CurveModel.quasiCompact_gluedToBase AlgebraicCurve.CurveModel.algebraAdjoin AlgebraicCurve.CurveModel.isDedekindDomain_chartRing AlgebraicCurve.CurveModel.isIntegralClosure AlgebraicCurve.CurveModel.finite_chartRing AlgebraicCurve.CurveModel.centre_isPrime AlgebraicCurve.CurveModel.isFractionRing_chartRing AlgebraicCurve.CurveModel.finiteType_chartRing AlgebraicCurve.CurveModel.isNoetherianRing_chartRing AlgebraicCurve.CurveModel.isScalarTower_base_adjoin AlgebraicCurve.CurveModel.isScalarTower_adjoin
@@ -35,7 +27,7 @@ theorem inv_natural (M : RelativeGroupLaw R g) {T T' : Scheme.{u}}
     (t : T ⟶ Spec (CommRingCat.of R)) (t' : T' ⟶ Spec (CommRingCat.of R)) (ψ : T' ⟶ T) (hψ : ψ ≫ t = t')
     (x : SchemeHomOver t g) :
     schemeHomOverComp ψ hψ (M.inv t x) = M.inv t' (schemeHomOverComp ψ hψ x) := by
-  letI := M.pointGroup t'
+  let := M.pointGroup t'
   have h : M.mul t' (schemeHomOverComp ψ hψ (M.inv t x)) (schemeHomOverComp ψ hψ x) = M.one t' := by
     rw [← M.mul_natural t t' ψ hψ, M.inv_mul_cancel, M.one_natural]
   exact eq_inv_of_mul_eq_one_left h
@@ -100,7 +92,7 @@ theorem subsingleton_spec_field (K : Type u) [Field K] :
 
 theorem connectedSpace_of_bundle {K : Type u} [Field K] {X : Scheme.{u}}
     {q : X ⟶ Spec (CommRingCat.of K)} (hX : AbelianSchemePropertyBundle K q) : ConnectedSpace ↥X := by
-  haveI := subsingleton_spec_field K
+  have := subsingleton_spec_field K
   let p : ↥(Spec (CommRingCat.of K)) := IsLocalRing.closedPoint K
   have hc := hX.connectedFibres p
   have huniv : q.base ⁻¹' {p} = Set.univ := Set.eq_univ_of_forall fun a => Subsingleton.elim _ _
@@ -122,9 +114,9 @@ theorem mul_of_fibre (hA : AbelianSchemePropertyBundle R f) (hB : AbelianSchemeP
       (RelativeGroupLaw.baseChangeStr ι f) := abelianSchemePropertyBundle_fibreStr hA s
   have hBs : AbelianSchemePropertyBundle (RelativeGroupLaw.baseResidueField s)
       (RelativeGroupLaw.baseChangeStr ι g) := abelianSchemePropertyBundle_fibreStr hB s
-  haveI : IsProper (RelativeGroupLaw.baseChangeStr ι f) := hAs.proper
-  haveI : Smooth (RelativeGroupLaw.baseChangeStr ι f) := hAs.smooth
-  haveI : ConnectedSpace ↥(RelativeGroupLaw.baseChangeScheme ι f) := connectedSpace_of_bundle hAs
+  have : IsProper (RelativeGroupLaw.baseChangeStr ι f) := hAs.proper
+  have : Smooth (RelativeGroupLaw.baseChangeStr ι f) := hAs.smooth
+  have : ConnectedSpace ↥(RelativeGroupLaw.baseChangeScheme ι f) := connectedSpace_of_bundle hAs
 
   let φs : SchemeHomOver (RelativeGroupLaw.baseChangeStr ι f) (RelativeGroupLaw.baseChangeStr ι g) :=
     fibreRestrictAlong ι g f φ
@@ -147,14 +139,14 @@ theorem mul_of_fibre (hA : AbelianSchemePropertyBundle R f) (hB : AbelianSchemeP
 
 theorem geometricallyReduced (hA : AbelianSchemePropertyBundle R f) : GeometricallyReduced f := by
   refine ⟨geometrically_iff_forall_fiberToSpecResidueField.mpr fun y => ?_⟩
-  haveI := (abelianSchemePropertyBundle_fibreStr hA y).geometricallyIntegral
+  have := (abelianSchemePropertyBundle_fibreStr hA y).geometricallyIntegral
   exact GeometricallyReduced.geometrically_isReduced (f := RelativeGroupLaw.fibreStr f y)
 
 theorem geometricallyConnected (hA : AbelianSchemePropertyBundle R f) : GeometricallyConnected f := by
   refine ⟨geometrically_iff_forall_fiberToSpecResidueField.mpr fun y => ?_⟩
-  haveI := (abelianSchemePropertyBundle_fibreStr hA y).geometricallyIntegral
+  have := (abelianSchemePropertyBundle_fibreStr hA y).geometricallyIntegral
   intro K _ z Z fst snd h
-  haveI : IrreducibleSpace Z :=
+  have : IrreducibleSpace Z :=
     GeometricallyIrreducible.geometrically_irreducibleSpace (f := RelativeGroupLaw.fibreStr f y) z fst snd h
   infer_instance
 
@@ -214,10 +206,10 @@ theorem main (hA : AbelianSchemePropertyBundle R f) (hB : AbelianSchemePropertyB
       (M.one (𝟙 (Spec (CommRingCat.of R)))).1 ((pullback.fst f f ≫ f) z)
     simp only [Scheme.Hom.comp_apply]
 
-  haveI := hA.proper
-  haveI := hA.smooth
-  haveI := geometricallyReduced hA
-  haveI := geometricallyConnected hA
+  have := hA.proper
+  have := hA.smooth
+  have := geometricallyReduced hA
+  have := geometricallyConnected hA
   have hH0 : ∀ U : A.Opens, IsAffineOpen U → Function.Surjective ((pullback.fst f f).app U) := fun U _ =>
     (bijective_app_of_isProper_of_flat_of_geometricallyReduced_of_geometricallyConnected (pullback.fst f f) U).2
   have hrig := comp_section_comp_eq_of_isClosedMap_of_surjective_app (pullback.fst f f) ε hεp
@@ -248,7 +240,7 @@ theorem solution
   have hX₂ : schemeHomOverComp ψ hψ (X₂ f) = y := Subtype.ext (pullback.lift_snd _ _ _)
   have h := congrArg (schemeHomOverComp ψ hψ) (main hA hB L M φ hφ)
   rw [comp_defect, M.one_natural, hX₁, hX₂] at h
-  letI := M.pointGroup t
+  let := M.pointGroup t
   exact mul_inv_eq_one.mp h
 end S_GoodReductionJacobian_AbelianSchemePropertyBundle_schemeHomOverComp_mul_eq_mul_of_schemeHomOverComp_one_eq_one
 end FermatProofs

@@ -148,7 +148,7 @@ theorem main : Function.Bijective f.appTop := by
 
   set L : Type u := Γ(X, ⊤) with hL
   let algK : K →+* L := f.appTop.hom.comp (Scheme.ΓSpecIso (.of K)).inv.hom
-  letI : Algebra K L := algK.toAlgebra
+  let : Algebra K L := algK.toAlgebra
   have halg : algebraMap K L = algK := rfl
 
   have hint : (algebraMap K L).IsIntegral := by

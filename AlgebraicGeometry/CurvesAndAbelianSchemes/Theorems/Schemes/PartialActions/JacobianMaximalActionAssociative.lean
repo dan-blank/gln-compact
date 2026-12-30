@@ -1,10 +1,6 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.EndomorphismExtension
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.PartialAction
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.AlgebraicGroupStructure.JacobianIdentityComponentGeometricallyConnected
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.Reduced
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_GoodReductionJacobian_PartialAction_unitActs_and_assoc_of_compatible_of_maximal
 
@@ -212,13 +208,13 @@ theorem unitLift_hom (hc : a.Compatible L V ι hι) :
   let ιe : (V : Scheme.{u}) ⟶ (unitOpen L a : P.Opens) :=
     IsOpenImmersion.lift (unitOpen L a).ι ι (by rwa [Scheme.Opens.range_ι])
   have hιe : ιe ≫ (unitOpen L a).ι = ι := IsOpenImmersion.lift_fac _ _ _
-  haveI : IsOpenImmersion ιe := IsOpenImmersion.of_comp ιe (unitOpen L a).ι
-  haveI : Nonempty ((unitOpen L a : P.Opens) : Scheme.{u}) := Nonempty.map ιe inferInstance
-  haveI : IrreducibleSpace ((unitOpen L a : P.Opens) : Scheme.{u}) :=
+  have : IsOpenImmersion ιe := IsOpenImmersion.of_comp ιe (unitOpen L a).ι
+  have : Nonempty ((unitOpen L a : P.Opens) : Scheme.{u}) := Nonempty.map ιe inferInstance
+  have : IrreducibleSpace ((unitOpen L a : P.Opens) : Scheme.{u}) :=
     (unitOpen L a).ι.isOpenEmbedding.irreducibleSpace
-  haveI : IsDominant ιe :=
+  have : IsDominant ιe :=
     ⟨ιe.isOpenEmbedding.isOpenMap.denseRange_of_isPreirreducibleSpace _⟩
-  haveI : IsReduced ((unitOpen L a : P.Opens) : Scheme.{u}) := isReduced_of_isOpenImmersion (unitOpen L a).ι
+  have : IsReduced ((unitOpen L a : P.Opens) : Scheme.{u}) := isReduced_of_isOpenImmersion (unitOpen L a).ι
   refine ext_of_isDominant_of_isSeparated p ?_ ιe ?_
   · rw [Category.assoc, a.hom_comp, unitLift_ι_assoc, unitSlice_snd_assoc]
   ·
@@ -314,7 +310,7 @@ theorem exists_kPoint [IsAlgClosed k] {X : Scheme.{u}} (tX : X ⟶ Spec (CommRin
     [LocallyOfFiniteType tX] {Z : Set X} (hZ : IsLocallyClosed Z) (hne : Z.Nonempty) :
     ∃ x : SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) tX,
       x.1 (IsLocalRing.closedPoint k) ∈ Z := by
-  haveI : JacobsonSpace X := LocallyOfFiniteType.jacobsonSpace tX
+  have : JacobsonSpace X := LocallyOfFiniteType.jacobsonSpace tX
   obtain ⟨x, hxZ, hxc⟩ := nonempty_inter_closedPoints hne hZ
   exact ⟨⟨pointOfClosedPoint tX x hxc, pointOfClosedPoint_comp _ _ _⟩,
     by rwa [pointOfClosedPoint_apply]⟩
@@ -346,7 +342,7 @@ theorem geometricallyIrreducible [LocallyOfFiniteType f] [QuasiCompact f] [Conne
   have hsurj : Function.Surjective i := by
     rw [← Set.range_eq_univ, hrange]
     exact PreconnectedSpace.connectedComponent_eq_univ _
-  haveI : IsIso i :=
+  have : IsIso i :=
     (isIso_iff_isOpenImmersion_and_epi_base i).mpr ⟨hoi, (TopCat.epi_iff_surjective _).mpr hsurj⟩
   exact (MorphismProperty.cancel_left_of_respectsIso @GeometricallyIrreducible i f).mp hgi
 
@@ -558,20 +554,20 @@ theorem defined_associativityProductPoint : a.Defined (μOD L a) (associativityS
 def ψOD : SchemeHomOver (associativityDomainStructureMap L a) p := a.act (μOD L a) (associativitySpacePoint L a) (defined_associativityProductPoint L a)
 
 theorem isReduced_associativityLocus [Smooth f] [IsIntegral P] [LocallyOfFiniteType p] : IsReduced (OD L a) := by
-  haveI : IsLocallyNoetherian P := LocallyOfFiniteType.isLocallyNoetherian p
-  haveI : IsReduced (pullback f p) := isReduced_pullback p
-  haveI : IsReduced (a.dom : Scheme.{u}) := isReduced_of_isOpenImmersion a.dom.ι
-  haveI : IsReduced (Ω₁ a) := isReduced_pullback (tD a)
-  haveI : IsReduced (O a) := isReduced_of_isOpenImmersion (Ω' a).ι
+  have : IsLocallyNoetherian P := LocallyOfFiniteType.isLocallyNoetherian p
+  have : IsReduced (pullback f p) := isReduced_pullback p
+  have : IsReduced (a.dom : Scheme.{u}) := isReduced_of_isOpenImmersion a.dom.ι
+  have : IsReduced (Ω₁ a) := isReduced_pullback (tD a)
+  have : IsReduced (O a) := isReduced_of_isOpenImmersion (Ω' a).ι
   exact isReduced_of_isOpenImmersion (Dset L a).ι
 
 theorem irreducibleSpace_associativityLocus [GeometricallyIrreducible f] [UniversallyOpen f] [IsIntegral P]
     [Nonempty (OD L a)] : IrreducibleSpace (OD L a) := by
-  haveI : Nonempty (O a) := Nonempty.map (Dset L a).ι inferInstance
-  haveI : Nonempty (Ω₁ a) := Nonempty.map (Ω' a).ι inferInstance
-  haveI : Nonempty (a.dom : Scheme.{u}) := Nonempty.map (pullback.snd f (tD a)) inferInstance
-  haveI : IrreducibleSpace (a.dom : Scheme.{u}) := a.dom.ι.isOpenEmbedding.irreducibleSpace
-  haveI : IrreducibleSpace (O a) := (Ω' a).ι.isOpenEmbedding.irreducibleSpace
+  have : Nonempty (O a) := Nonempty.map (Dset L a).ι inferInstance
+  have : Nonempty (Ω₁ a) := Nonempty.map (Ω' a).ι inferInstance
+  have : Nonempty (a.dom : Scheme.{u}) := Nonempty.map (pullback.snd f (tD a)) inferInstance
+  have : IrreducibleSpace (a.dom : Scheme.{u}) := a.dom.ι.isOpenEmbedding.irreducibleSpace
+  have : IrreducibleSpace (O a) := (Ω' a).ι.isOpenEmbedding.irreducibleSpace
   exact (Dset L a).ι.isOpenEmbedding.irreducibleSpace
 
 theorem nonempty_kPoint_V [IsAlgClosed k] [LocallyOfFiniteType f] (V : G.Opens)
@@ -717,7 +713,7 @@ theorem act_mul_eq_act_act_on_associativityLocus [IsAlgClosed k] [GeometricallyI
       exact act_congr a rfl ey₂ _ _
     exact (congrArg Subtype.val lhs).trans (congrArg Subtype.val rhs).symm
 
-  haveI : LocallyOfFiniteType f := inferInstance
+  have : LocallyOfFiniteType f := inferInstance
   obtain ⟨v₀⟩ := nonempty_kPoint_V (f := f) V
   obtain ⟨o, ho, eou, eow, eoz⟩ := exists_rationalPoint_associativityLocus L a ι hι hc v₀
   have hoW₁ : o (IsLocalRing.closedPoint k) ∈ W₁ := by
@@ -743,17 +739,17 @@ theorem act_mul_eq_act_act_on_associativityLocus [IsAlgClosed k] [GeometricallyI
   have hv₀V : (NeronModelInfra.schemeHomOverComp v₀ VG).1 (IsLocalRing.closedPoint k) ∈ V := by
     rw [NeronModelInfra.schemeHomOverComp_coe, Scheme.Hom.comp_apply]
     exact (v₀.1 _).2
-  haveI : Nonempty (W₂ : Scheme.{u}) := ⟨⟨oW (IsLocalRing.closedPoint k), by
+  have : Nonempty (W₂ : Scheme.{u}) := ⟨⟨oW (IsLocalRing.closedPoint k), by
     constructor
     · show vx.1 (oW _) ∈ V
       rw [← Scheme.Hom.comp_apply, ← schemeHomOverComp_rationalPoint_coe oW hoWt, eovx]; exact hv₀V
     · show uvx.1 (oW _) ∈ V
       rw [← Scheme.Hom.comp_apply, ← schemeHomOverComp_rationalPoint_coe oW hoWt, eouvx]; exact hv₀V⟩⟩
 
-  haveI : Nonempty (OD L a) := Nonempty.map jW inferInstance
-  haveI : IsReduced (OD L a) := isReduced_associativityLocus L a
-  haveI : IrreducibleSpace (OD L a) := irreducibleSpace_associativityLocus L a
-  haveI : IsDominant jW := ⟨jW.isOpenEmbedding.isOpenMap.denseRange_of_isPreirreducibleSpace _⟩
+  have : Nonempty (OD L a) := Nonempty.map jW inferInstance
+  have : IsReduced (OD L a) := isReduced_associativityLocus L a
+  have : IrreducibleSpace (OD L a) := irreducibleSpace_associativityLocus L a
+  have : IsDominant jW := ⟨jW.isOpenEmbedding.isOpenMap.denseRange_of_isPreirreducibleSpace _⟩
   apply Subtype.ext
   exact ext_of_isDominant_of_isSeparated p (by rw [(ψOD L a).2, (φOD L a).2]) jW hagree
 
@@ -879,10 +875,10 @@ theorem defined_iteratedDom_product_of_maximal {V : G.Opens} (ι : (V : Scheme.{
     [LocallyOfFiniteType f] [IsIntegral P] [LocallyOfFiniteType p] [IsSeparated p]
     [Nonempty (V : Scheme.{u})] [IsOpenImmersion ι] (hc : a.Compatible L V ι hι)
     (hm : a.Maximal) : a.Defined (μO L a) (zO a) := by
-  haveI : IsLocallyNoetherian P := LocallyOfFiniteType.isLocallyNoetherian p
-  haveI : IsReduced (pullback f p) := isReduced_pullback p
-  haveI : P.IsSeparated := ⟨by rw [← terminal.comp_from p]; infer_instance⟩
-  haveI : IrreducibleSpace G := irreducibleSpace_G (f := f)
+  have : IsLocallyNoetherian P := LocallyOfFiniteType.isLocallyNoetherian p
+  have : IsReduced (pullback f p) := isReduced_pullback p
+  have : P.IsSeparated := ⟨by rw [← terminal.comp_from p]; infer_instance⟩
+  have : IrreducibleSpace G := irreducibleSpace_G (f := f)
   suffices h : ∀ ω : O a, ω ∈ Dset L a by rintro _ ⟨ω, rfl⟩; exact h ω
   intro ω
   by_contra hω
@@ -1029,7 +1025,7 @@ theorem unitActs_and_assoc (k : Type u) [Field k] [IsAlgClosed k] {G : Scheme.{u
     (hι : ι ≫ p = V.ι ≫ f)
     (a : PartialAction k f p) (hc : a.Compatible L V ι hι) (hm : a.Maximal) :
     a.UnitActs L ∧ a.Assoc L := by
-  haveI : GeometricallyIrreducible f := geometricallyIrreducible L
+  have : GeometricallyIrreducible f := geometricallyIrreducible L
   have hA : a.Defined (μO L a) (zO a) := defined_iteratedDom_product_of_maximal L a ι hι hc hm
   suffices hB : a.act (μO L a) (zO a) hA = φO a from
     ⟨fun {T} => unitActs L a V ι hι hc (T := T), fun {T} => assoc_of_universal L a hA hB (T := T)⟩

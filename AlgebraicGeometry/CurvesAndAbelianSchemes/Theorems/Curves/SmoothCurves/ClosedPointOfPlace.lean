@@ -1,9 +1,5 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.DivisorClassGroup
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.CurveModel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmoothRelativeDimension.CurveStalkValuationRing
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothCurves.NongenericPointClosed
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicCurve_exists_closedPoint_range_stalk_eq
 
@@ -87,7 +83,7 @@ theorem solution
     letI := (AlgebraicCurve.baseToFunctionField c).toAlgebra
     ∀ v : AlgebraicCurve.Place K C.functionField, ∃ x : C, IsClosed ({x} : Set C) ∧
       (algebraMap (C.presheaf.stalk x) C.functionField).range = v.toValuationSubring.toSubring := by
-  letI := (baseToFunctionField c).toAlgebra
+  let := (baseToFunctionField c).toAlgebra
   intro v
   classical
   set R := v.toValuationSubring with hRdef
@@ -109,7 +105,7 @@ theorem solution
     simp at this
     exact this
 
-  haveI : ValuationRing (C.presheaf.stalk x) :=
+  have : ValuationRing (C.presheaf.stalk x) :=
     AlgebraicGeometry.valuationRing_stalk_of_smoothOfRelativeDimension_one c x
   let S : ValuationSubring C.functionField :=
     (ValuationRing.valuation (C.presheaf.stalk x) C.functionField).valuationSubring

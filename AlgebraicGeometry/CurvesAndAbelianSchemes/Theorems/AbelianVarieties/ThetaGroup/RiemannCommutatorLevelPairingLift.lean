@@ -1,11 +1,6 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RiemannForm
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ThetaGroups.ThetaGroup
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.RiemannForm.MultiplicationTranslationCommute
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.RiemannForm.ConstantScalarPullback
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_RiemannForm_thetaGroup_isLevelPairingValue_of_isScalarElt_commutatorElement_levelLift
 
@@ -44,7 +39,7 @@ theorem assoc_app₄ (f : X ⟶ Y) (g : Y ⟶ Z) (h : Z ⟶ T') (M : T'.Modules)
       (Scheme.Modules.pullbackComp f (g ≫ h)).hom.app M ≫ eqToHom p ≫
         (Scheme.Modules.pullbackComp (f ≫ g) h).inv.app M := by
   rw [← assoc_app f g h M p]
-  simp only [Category.assoc, Iso.hom_inv_id_app_assoc, Iso.hom_inv_id_app, Iso.inv_hom_id_app_assoc,
+  simp only [Category.assoc, Iso.hom_inv_id_app_assoc, Iso.hom_inv_id_app,
     Functor.comp_obj, Category.comp_id]
 
 @[reassoc]
@@ -137,7 +132,7 @@ theorem unit_app (W : X ⟶ Y) (M : Y.Modules)
     (Scheme.Modules.pullback W).map ((Scheme.Modules.pullbackId Y).inv.app M) ≫
       (Scheme.Modules.pullbackComp W (𝟙 Y)).hom.app M = eqToHom p := by
   have := NatTrans.congr_app (Scheme.Modules.pseudofunctor_left_unitality W) M
-  simp only [NatTrans.comp_app, Functor.whiskerRight_app, Functor.leftUnitor_hom_app, Category.comp_id,
+  simp only [NatTrans.comp_app, Functor.whiskerRight_app, Functor.leftUnitor_hom_app,
     eqToHom_app] at this
 
   have this' : eqToHom p.symm = (Scheme.Modules.pullbackComp W (𝟙 Y)).inv.app M ≫
@@ -204,10 +199,10 @@ theorem isIso_fiber (g : Aut (modulePair (A := A) M)) : IsIso g.hom.fiber := by
     ⟨(Scheme.Modules.pullback g.hom.base).map g.inv.fiber ≫
       (Scheme.Modules.pullbackComp g.hom.base g.inv.base).hom.app M ≫ eqToHom q1 ≫ (Scheme.Modules.pullbackId A).hom.app M, by
     rw [reassoc_of% h1]
-    simp only [Category.assoc, eqToHom_trans_assoc, eqToHom_refl, Category.id_comp, Iso.inv_hom_id_app]
+    simp only [eqToHom_trans_assoc, eqToHom_refl, Category.id_comp, Iso.inv_hom_id_app]
     rfl⟩
 
-  haveI : IsSplitMono ((Scheme.Modules.pullback g.inv.base).map g.hom.fiber) := inferInstance
+  have : IsSplitMono ((Scheme.Modules.pullback g.inv.base).map g.hom.fiber) := inferInstance
   have hψφ : g.inv.fiber ≫ (Scheme.Modules.pullback g.inv.base).map g.hom.fiber =
       ((Scheme.Modules.pullbackId A).inv.app M ≫ eqToHom q2.symm) ≫
         (Scheme.Modules.pullbackComp g.inv.base g.hom.base).inv.app M := by
@@ -215,9 +210,9 @@ theorem isIso_fiber (g : Aut (modulePair (A := A) M)) : IsIso g.hom.fiber := by
         (Scheme.Modules.pullbackComp g.inv.base g.hom.base).hom.app M =
         (Scheme.Modules.pullbackId A).inv.app M ≫ eqToHom q2.symm := h2
     rw [← h2']
-    simp only [Category.assoc, Iso.hom_inv_id_app, Functor.comp_obj, Category.comp_id]
+    simp only [Category.assoc, Iso.hom_inv_id_app, Functor.comp_obj]
     erw [Category.comp_id]
-  haveI : IsSplitEpi ((Scheme.Modules.pullback g.inv.base).map g.hom.fiber) := IsSplitEpi.mk'
+  have : IsSplitEpi ((Scheme.Modules.pullback g.inv.base).map g.hom.fiber) := IsSplitEpi.mk'
     ⟨(Scheme.Modules.pullbackComp g.inv.base g.hom.base).hom.app M ≫ eqToHom q2 ≫
       (Scheme.Modules.pullbackId A).hom.app M ≫ g.inv.fiber, by
       simp only [Category.assoc]
@@ -225,7 +220,7 @@ theorem isIso_fiber (g : Aut (modulePair (A := A) M)) : IsIso g.hom.fiber := by
       simp only [Category.assoc, Iso.hom_inv_id_app_assoc, eqToHom_trans_assoc, eqToHom_refl, Category.id_comp,
         Iso.hom_inv_id_app]
       rfl⟩
-  haveI : IsIso ((Scheme.Modules.pullback g.inv.base).map g.hom.fiber) := isIso_of_mono_of_isSplitEpi _
+  have : IsIso ((Scheme.Modules.pullback g.inv.base).map g.hom.fiber) := isIso_of_mono_of_isSplitEpi _
 
   let θ : Scheme.Modules.pullback g.inv.base ⋙ Scheme.Modules.pullback g.hom.base ≅ 𝟭 _ :=
     Scheme.Modules.pullbackComp g.hom.base g.inv.base ≪≫ Scheme.Modules.pullbackCongr hb ≪≫ Scheme.Modules.pullbackId A
@@ -270,7 +265,7 @@ theorem unitB (W B : A ⟶ A) (hB : B = 𝟙 A) (M : A.Modules)
       (Scheme.Modules.pullback W).map ((Scheme.Modules.pullbackCongr hB).inv.app M) ≫
       (Scheme.Modules.pullbackComp W B).hom.app M = eqToHom p := by
   subst hB
-  simp only [Scheme.Modules.pullbackCongr, eqToIso.inv, eqToHom_app, eqToHom_refl, eqToIso_refl, Iso.refl_inv,
+  simp only [Scheme.Modules.pullbackCongr, eqToHom_refl, eqToIso_refl, Iso.refl_inv,
     NatTrans.id_app, CategoryTheory.Functor.map_id, Category.id_comp]
   exact unit_app W M p
 
@@ -303,7 +298,7 @@ theorem canL (T S N Ty : A ⟶ A) (hx : T ≫ N = N) (hS : S ≫ N = N ≫ Ty) (
   rw [assoc_app₃_assoc T N Ty 𝓛 (by simp only [Category.assoc])]
   rw [congr_left_inv_hom_assoc hx.symm Ty 𝓛 _ (by rw [hx])]
   rw [congr_right_inv_assoc T hS.symm 𝓛 _ (by rw [hS])]
-  simp only [eqToHom_trans_assoc, Category.assoc]
+  simp only [eqToHom_trans_assoc]
 
 theorem canR (T S N : A ⟶ A) (hx : T ≫ N = N) (hTS : T ≫ S = S ≫ T) (𝓛 : A.Modules)
     (P : (Scheme.Modules.pullback (S ≫ N)).obj 𝓛 = (Scheme.Modules.pullback (T ≫ S ≫ N)).obj 𝓛) :
@@ -314,14 +309,13 @@ theorem canR (T S N : A ⟶ A) (hx : T ≫ N = N) (hTS : T ≫ S = S ≫ T) (�
     (Scheme.Modules.pullbackComp S N).hom.app 𝓛 ≫ eqToHom P ≫
       (Scheme.Modules.pullbackComp T (S ≫ N)).inv.app 𝓛 ≫
         (Scheme.Modules.pullback T).map ((Scheme.Modules.pullbackComp S N).inv.app 𝓛) := by
-  simp only [transportIso, Scheme.Modules.pullbackCongr, Iso.trans_hom, Iso.trans_inv, Iso.symm_hom,
-    Iso.symm_inv, Iso.app_hom, Iso.app_inv, eqToIso.hom, eqToIso.inv, eqToHom_app, eqToHom_map,
+  simp only [transportIso, Scheme.Modules.pullbackCongr, Iso.trans_inv, Iso.app_inv, eqToIso.inv, eqToHom_app, eqToHom_map,
     Functor.map_comp, Category.assoc]
   rw [assoc_app₄_assoc S T N 𝓛 (by simp only [Category.assoc])]
   rw [congr_right_hom_assoc S hx.symm 𝓛 _ (by rw [hx])]
   rw [congr_left_inv_assoc hTS.symm N 𝓛 (by rw [hTS])]
   rw [assoc_app₂ T S N 𝓛 (by simp only [Category.assoc])]
-  simp only [eqToHom_trans_assoc, Category.assoc]
+  simp only [eqToHom_trans_assoc]
 
 @[reassoc]
 theorem can_coh' (T S N Ty : A ⟶ A) (hx : T ≫ N = N) (hS : S ≫ N = N ≫ Ty) (hTS : T ≫ S = S ≫ T)

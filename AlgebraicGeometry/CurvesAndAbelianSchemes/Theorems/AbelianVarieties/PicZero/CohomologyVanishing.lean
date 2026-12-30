@@ -1,21 +1,9 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationRosati
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackMonoidalBasic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.DualMonoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationPicZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.OfModules
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.EulerCharacteristic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.Kunneth
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.FinrankIsoPullback
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.MumfordBundle.ShearIsIso
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.TensorUnitEquiv
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.GlobalSectionsEquivH0
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.Polarisation.PicZeroNoSections
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PicZero.IffMumfordBundleTrivial
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PicZero.TensorUnit
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechFiniteness.LocallyTrivial
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.GlobalFunctions.JacobianCechRankOfStructureSheaf
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.EquivOfIso
 section
@@ -133,7 +121,7 @@ theorem dims_eq_zero_of_kunneth (h h' : ℕ → ℕ) (h'0 : 1 ≤ h' 0) (h0 : h 
 theorem nonempty_orderedAffineCover (X : Scheme.{0}) [CompactSpace X] : Nonempty X.OrderedAffineCover := by
   classical
   let 𝒱 := X.affineCover.finiteSubcover
-  letI : LinearOrder 𝒱.I₀ := LinearOrder.lift' (Fintype.equivFin 𝒱.I₀) (Fintype.equivFin 𝒱.I₀).injective
+  let : LinearOrder 𝒱.I₀ := LinearOrder.lift' (Fintype.equivFin 𝒱.I₀) (Fintype.equivFin 𝒱.I₀).injective
   exact ⟨Scheme.OrderedAffineCover.mk (ι := 𝒱.I₀) (U := fun j => (𝒱.f j).opensRange)
     (isAffineOpen := fun j => isAffineOpen_opensRange (𝒱.f j)) (iSup_eq_top := 𝒱.iSup_opensRange)⟩
 
@@ -147,15 +135,15 @@ theorem solution
     (OModulePresheaf.ofModules f M).H0 𝒰 = ⊥ ∧ ∀ i : ℕ, Subsingleton ((OModulePresheaf.ofModules f M).HSucc 𝒰 i) := by
   classical
 
-  haveI hP : IsProper f := hA.proper
+  have hP : IsProper f := hA.proper
   have hMinv : Scheme.Modules.IsInvertible M := hM.1
   have h1inv : Scheme.Modules.IsInvertible (𝟙_ A.Modules) := (inPicZero_tensorUnit k f L).1
 
   have hΛ := (inPicZero_iff_nonempty_mumfordBundle_iso_unit k f L hc hA M hMinv).mp hM
   obtain ⟨eμ⟩ := nonempty_pullback_addMor_iso_tensor_of_mumfordBundle_iso_unit f L M hMinv hΛ
 
-  haveI : CompactSpace ↑(pullback f f) := by
-    haveI : QuasiCompact (pullback.fst f f ≫ f) := inferInstance
+  have : CompactSpace ↑(pullback f f) := by
+    have : QuasiCompact (pullback.fst f f ≫ f) := inferInstance
     exact QuasiCompact.compactSpace_of_compactSpace (pullback.fst f f ≫ f)
   obtain ⟨𝔚⟩ := nonempty_orderedAffineCover (pullback f f)
 
@@ -163,8 +151,8 @@ theorem solution
   have KD2 := OModulePresheaf.cechFinrank_tensor_pullback_eq_sum_mul_of_isProper f f M hMinv M hMinv 𝒰 𝒰 𝔚
 
   set Φ := pullback.lift (pullback.fst f f) (addMor f L) (addMor_over f L).symm with hΦ
-  haveI : IsIso Φ := isIso_lift_fst_addMor f L
-  haveI : IsSeparated (pullback.fst f f ≫ f) := inferInstance
+  have : IsIso Φ := isIso_lift_fst_addMor f L
+  have : IsSeparated (pullback.fst f f ≫ f) := inferInstance
   have hΦfst : Φ ≫ pullback.fst f f = pullback.fst f f := pullback.lift_fst _ _ _
   have hΦsnd : Φ ≫ pullback.snd f f = addMor f L := pullback.lift_snd _ _ _
   have AI := fun n => OModulePresheaf.cechFinrank_ofModules_pullback_eq_of_isIso (pullback.fst f f ≫ f) Φ
@@ -214,8 +202,8 @@ theorem solution
       GoodReductionJacobian.AbelianSchemePropertyBundle.cechFinrank_unit_zero_eq_one k f hA 𝒰]
   have h0 : h 0 = 0 := by
     simp only [hh]
-    haveI := subsingleton_sections_of_inPicZero_of_not_iso_unit k f L hc hA M hM hM1
-    letI := Scheme.TwoAffineOpenCover.moduleSectionsOfHom f M ⊤
+    have := subsingleton_sections_of_inPicZero_of_not_iso_unit k f L hc hA M hM hM1
+    let := Scheme.TwoAffineOpenCover.moduleSectionsOfHom f M ⊤
     obtain ⟨s0⟩ := OModulePresheaf.nonempty_sections_top_equiv_H0_ofModules f M 𝒰
     rw [OModulePresheaf.cechFinrank_zero, ← s0.finrank_eq]
     exact Module.finrank_zero_of_subsingleton
@@ -224,13 +212,13 @@ theorem solution
   have hfin : (OModulePresheaf.ofModules f M).CechFinite 𝒰 :=
     OModulePresheaf.cechFinite_ofModules_of_locallyTrivial f M hMinv.exists_trivialization 𝒰
   refine ⟨?_, fun i => ?_⟩
-  · haveI := hfin.1
+  · have := hfin.1
     have := hzero 0
     simp only [hh, OModulePresheaf.cechFinrank_zero] at this
-    haveI hs : Subsingleton ((OModulePresheaf.ofModules f M).H0 𝒰) := Module.finrank_zero_iff.mp this
+    have hs : Subsingleton ((OModulePresheaf.ofModules f M).H0 𝒰) := Module.finrank_zero_iff.mp this
     exact (Submodule.eq_bot_iff _).mpr fun x hx =>
       congrArg Subtype.val (Subsingleton.elim (⟨x, hx⟩ : (OModulePresheaf.ofModules f M).H0 𝒰) ⟨0, Submodule.zero_mem _⟩)
-  · haveI := hfin.2 i
+  · have := hfin.2 i
     have := hzero (i + 1)
     simp only [hh, OModulePresheaf.cechFinrank_succ] at this
     exact Module.finrank_zero_iff.mp this

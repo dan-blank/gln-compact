@@ -1,9 +1,5 @@
 import Mathlib.Analysis.MellinTransform
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AutomorphicForm.BesselKernel
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Analysis.BesselFunctions.LanglandsKernelIntegrable
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Analysis.BesselFunctions.LanglandsKernelDerivative
-import Mathlib
 section
 namespace FermatProofs.S_LanglandsTunnell_ArchBessel_mul_besselKernel_eq_mul_sub
 
@@ -36,7 +32,7 @@ theorem hasDerivAt_g (x t : ℝ) (ht : t ≠ 0) :
   have h2 : HasDerivAt (fun s : ℝ => -(x * (s + s⁻¹) / 2)) (-(x * (1 + (-(t ^ 2)⁻¹)) / 2)) t :=
     ((h1.const_mul x).div_const 2).neg
   have h3 := h2.exp
-  convert h3 using 1 <;> ring
+  convert h3 using 1
 
 theorem hasDerivAt_ofReal_cpow (ν : ℂ) (t : ℝ) (ht : 0 < t) :
     HasDerivAt (fun s : ℝ => (s : ℂ) ^ ν) (ν * (t : ℂ) ^ (ν - 1)) t := by
@@ -130,8 +126,8 @@ theorem main (ν : ℂ) (x : ℝ) (hx : 0 < x) :
     ν * besselKernel ν x = (x : ℂ) / 2 * (besselKernel (ν + 1) x - besselKernel (ν - 1) x) := by
   classical
   let F : ℝ → ℂ := fun t => if 0 < t then E x t * (t : ℂ) ^ ν else 0
-  have hFeq : EqOn F (fun t => E x t * (t : ℂ) ^ ν) (Ioi 0) := fun t ht => if_pos ht
-  have hF0 : F 0 = 0 := if_neg (lt_irrefl 0)
+  have hFeq : EqOn F (fun t => E x t * (t : ℂ) ^ ν) (Ioi 0) := fun t ht => ite_eq_left ht
+  have hF0 : F 0 = 0 := ite_eq_right (lt_irrefl 0)
   have hderiv : ∀ t ∈ Ioi (0 : ℝ), HasDerivAt F (F' ν x t) t := by
     intro t ht
     exact (hasDerivAt_E_mul_cpow ν x t ht).congr_of_eventuallyEq

@@ -25,7 +25,7 @@ theorem valuationRing_localization_atPrime {R B : Type*} [CommRing R] [CommRing 
     [Algebra R B] [IsDomain B] [IsNoetherianRing B] [Algebra.EssFiniteType R B]
     (q : Ideal B) [q.IsPrime] [Algebra.IsUnramifiedAt R q] (hp : (q.under R).IsPrincipal) :
     ValuationRing (Localization.AtPrime q) := by
-  letI := Localization.AtPrime.algebraOfLiesOver (q.under R) q
+  let := Localization.AtPrime.algebraOfLiesOver (q.under R) q
   have hmap := ((Algebra.isUnramifiedAt_iff_map_eq R (q.under R) q).mp inferInstance).2
   have hprinc : (IsLocalRing.maximalIdeal (Localization.AtPrime q)).IsPrincipal := by
     rw [← hmap]
@@ -33,7 +33,7 @@ theorem valuationRing_localization_atPrime {R B : Type*} [CommRing R] [CommRing 
     refine ⟨⟨algebraMap R _ π, ?_⟩⟩
     rw [hπ, Ideal.submodule_span_eq, Ideal.map_span, Set.image_singleton,
       Ideal.submodule_span_eq]
-  haveI : IsNoetherianRing (Localization.AtPrime q) :=
+  have : IsNoetherianRing (Localization.AtPrime q) :=
     IsLocalization.isNoetherianRing q.primeCompl _ inferInstance
   exact ((tfae_of_isNoetherianRing_of_isLocalRing_of_isDomain
     (Localization.AtPrime q)).out 5 2).mp hprinc
@@ -54,7 +54,7 @@ theorem solution {K : Type u} [Field K] {C : Scheme.{u}} (c : C ⟶ Spec (CommRi
     SmoothOfRelativeDimension.exists_isStandardSmoothOfRelativeDimension (n := 1) (f := c) x
 
   have hU' : U = ⊤ := top_unique fun y _ => by
-    haveI : Subsingleton ↥(Spec (.of K)) := inferInstanceAs (Subsingleton (PrimeSpectrum K))
+    have : Subsingleton ↥(Spec (.of K)) := inferInstanceAs (Subsingleton (PrimeSpectrum K))
     rw [Subsingleton.elim y (c x)]
     exact e hxV
   subst hU'
@@ -65,19 +65,19 @@ theorem solution {K : Type u} [Field K] {C : Scheme.{u}} (c : C ⟶ Spec (CommRi
   obtain ⟨g, -, hg⟩ := hφ.exists_etale_mvPolynomial
   algebraize [g]
 
-  haveI : Nonempty V := ⟨⟨x, hxV⟩⟩
-  haveI : IsDomain Γ(C, V) := IsIntegral.component_integral V
-  haveI : IsNoetherianRing Γ(C, V) :=
+  have : Nonempty V := ⟨⟨x, hxV⟩⟩
+  have : IsDomain Γ(C, V) := IsIntegral.component_integral V
+  have : IsNoetherianRing Γ(C, V) :=
     Algebra.FiniteType.isNoetherianRing (MvPolynomial (Fin 1) K) Γ(C, V)
-  haveI := isPrincipalIdealRing_mvPolynomial_fin_one K
+  have := isPrincipalIdealRing_mvPolynomial_fin_one K
   let q : Ideal Γ(C, V) := (hV.primeIdealOf ⟨x, hxV⟩).asIdeal
   have hq : ValuationRing (Localization.AtPrime q) :=
     valuationRing_localization_atPrime (R := MvPolynomial (Fin 1) K) q
       (IsPrincipalIdealRing.principal _)
 
   show ValuationRing (C.presheaf.stalk ((⟨x, hxV⟩ : V) : C))
-  letI := C.presheaf.algebra_section_stalk (⟨x, hxV⟩ : V)
-  haveI := hV.isLocalization_stalk ⟨x, hxV⟩
+  let := C.presheaf.algebra_section_stalk (⟨x, hxV⟩ : V)
+  have := hV.isLocalization_stalk ⟨x, hxV⟩
   let eqv := IsLocalization.algEquiv q.primeCompl (Localization.AtPrime q)
     (C.presheaf.stalk ((⟨x, hxV⟩ : V) : C))
   exact valuationRing_of_surjective eqv.toRingEquiv.toRingHom eqv.surjective

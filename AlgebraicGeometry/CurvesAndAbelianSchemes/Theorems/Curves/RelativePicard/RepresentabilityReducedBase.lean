@@ -1,39 +1,8 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Schemes.AffineLimit
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Schemes.FinitelyGeneratedSubalgebra
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.NoetherianApproximation.SpecLimitFinitelyGenerated
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.OverTotalPresheaf
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Schemes.LocalRepresentability
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoAffineOpenCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicGeometry.TwoChartCechSections
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Schemes.SubalgebraTensorStage
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.StageHom
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.TwoAffineOpenCover.StageStructureSheafBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.TwoAffineOpenCover.StageSectionsBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.TwoAffineOpenCover.InvertibleSectionsProjective
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.TwoAffineOpenCover.InvertibleIsoOfSections
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.SubfunctorRepresentability
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.AlgebraicallyTrivial
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Subpresheaf
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Schemes.SmoothProperCurveFiniteMap
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.ChartSections
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.SubfunctorGluing
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.ThetaBundle
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CartierDivisors.RelativeEffective
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CartierDivisors.SumOfPoints
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.IdealSheafModule
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.CurveModel
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.AdelicIndex
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.Monoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RelativePicard.PicardZeroLimitSurjective
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RelativePicard.CartierOpenChartFromDivisors
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RelativePicard.FibreEulerCharacteristicOne
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RelativePicard.ChartVanishingH1
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RelativePicard.GeometricFibreRiemannRochGenus
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RelativeCartierDivisors.SumOfSections
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RelativePicard.PicardZeroZariskiSheaf
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RelativePicard.PicardZeroProperConnected
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RelativePicard.PicardZeroSmooth
@@ -270,8 +239,8 @@ lemma eq_of_comp_eq_Spec (h : Hyps f) {i : ι} (B : Type u) [CommRing B] [Algebr
     refine hom_ext_overTotal (Spec.map (CommRingCat.ofHom (algebraMap R ↥A₂))) E1' E2' ?_
     exact (toFibre_map_comp _ (Spec_map_algHom_comp _) _ e1 E1').trans
       (hA₂eq.trans (toFibre_map_comp _ (Spec_map_algHom_comp _) _ e2 E2').symm)
-  haveI : Algebra.FiniteType R ↥A₂ := (Subalgebra.fg_iff_finiteType A₂).mp hA₂
-  haveI : LocallyOfFiniteType ((Spec.map (CommRingCat.ofHom (Subalgebra.inclusion hle).toRingHom) ≫ a₁) ≫
+  have : Algebra.FiniteType R ↥A₂ := (Subalgebra.fg_iff_finiteType A₂).mp hA₂
+  have : LocallyOfFiniteType ((Spec.map (CommRingCat.ofHom (Subalgebra.inclusion hle).toRingHom) ≫ a₁) ≫
       (uliftYonedaEquiv (f i)).1) := by
     rw [ha₂]; exact locallyOfFiniteType_Spec_algebraMap ↥A₂
   have h₂ := eq_of_comp_eq_of_locallyOfFiniteType f h _ _ hab₂
@@ -285,7 +254,7 @@ lemma eq_of_comp_eq (h : Hyps f) {i : ι} {W : Scheme.{u}} (a b : W ⟶ X i)
   suffices e.inv ≫ W.affineCover.f j ≫ a = e.inv ≫ W.affineCover.f j ≫ b by
     simpa using congrArg (e.hom ≫ ·) this
   set t := (e.inv ≫ W.affineCover.f j ≫ a) ≫ (uliftYonedaEquiv (f i)).1 with ht
-  letI : Algebra R Γ(W.affineCover.X j, ⊤) := (Spec.preimage t).hom.toAlgebra
+  let : Algebra R Γ(W.affineCover.X j, ⊤) := (Spec.preimage t).hom.toAlgebra
   refine eq_of_comp_eq_Spec f h Γ(W.affineCover.X j, ⊤) _ _ ?_ (by simp only [Functor.map_comp, Category.assoc, hab])
   rw [RingHom.algebraMap_toAlgebra, CommRingCat.ofHom_hom, Spec.map_preimage]
 
@@ -354,14 +323,14 @@ lemma exists_descent (h : Hyps f) (V : T.Opens) (hV : IsAffineOpen V) :
       (π : (↑V : Scheme.{u}) ⟶ Spec (CommRingCat.of A₀)),
       (uliftYonedaEquiv x₀).1 = Spec.map (CommRingCat.ofHom (algebraMap R A₀)) ∧
       uliftYoneda.{u + 1}.map π ≫ x₀ = uliftYoneda.{u + 1}.map V.ι ≫ x := by
-  haveI : IsAffine (↑V : Scheme.{u}) := hV
+  have : IsAffine (↑V : Scheme.{u}) := hV
   set e := (↑V : Scheme.{u}).isoSpec with he
   set xA := uliftYoneda.{u + 1}.map (e.inv ≫ V.ι) ≫ x with hxA
-  letI : Algebra R Γ(↑V, ⊤) := (Spec.preimage (uliftYonedaEquiv xA).1).hom.toAlgebra
+  let : Algebra R Γ(↑V, ⊤) := (Spec.preimage (uliftYonedaEquiv xA).1).hom.toAlgebra
   have hr : (uliftYonedaEquiv xA).1 = Spec.map (CommRingCat.ofHom (algebraMap R Γ(↑V, ⊤))) := by
     rw [RingHom.algebraMap_toAlgebra, CommRingCat.ofHom_hom, Spec.map_preimage]
   obtain ⟨A₀, hA₀, g₀, hg₀⟩ := h.surj Γ(↑V, ⊤) (Functor.OverTotal.toFibre (specOver R Γ(↑V, ⊤)) (uliftYonedaEquiv xA) hr)
-  haveI : Algebra.FiniteType R ↥A₀ := (Subalgebra.fg_iff_finiteType A₀).mp hA₀
+  have : Algebra.FiniteType R ↥A₀ := (Subalgebra.fg_iff_finiteType A₀).mp hA₀
   set x₀ : uliftYoneda.{u + 1}.obj (Spec (CommRingCat.of ↥A₀)) ⟶ G.overTotal :=
     uliftYonedaEquiv.symm (Functor.OverTotal.ofFibre (specOver R ↥A₀) g₀) with hx₀def
   have hx₀ : uliftYonedaEquiv x₀ = Functor.OverTotal.ofFibre (specOver R ↥A₀) g₀ := Equiv.apply_symm_apply _ _
@@ -392,7 +361,7 @@ lemma mem_of_comp_eq (h : Hyps f) {i : ι} (A₀ : Type u) [CommRing A₀] [Alge
     (B : Type u) [CommRing B] (k : A₀ →+* B) (b : Spec (CommRingCat.of B) ⟶ X i)
     (hb : uliftYoneda.{u + 1}.map b ≫ f i = uliftYoneda.{u + 1}.map (Spec.map (CommRingCat.ofHom k)) ≫ x₀)
     (q : Spec (CommRingCat.of B)) : Spec.map (CommRingCat.ofHom k) q ∈ U₀ := by
-  letI : Algebra R B := (k.comp (algebraMap R A₀)).toAlgebra
+  let : Algebra R B := (k.comp (algebraMap R A₀)).toAlgebra
   let kₐ : A₀ →ₐ[R] B := { k with commutes' := fun _ => rfl }
   have hkR : Spec.map (CommRingCat.ofHom k) ≫ Spec.map (CommRingCat.ofHom (algebraMap R A₀)) =
       Spec.map (CommRingCat.ofHom (algebraMap R B)) := Spec_map_algHom_comp kₐ
@@ -448,7 +417,7 @@ lemma mem_of_comp_eq (h : Hyps f) {i : ι} (A₀ : Type u) [CommRing A₀] [Alge
     refine hom_ext_overTotal (Spec.map (CommRingCat.ofHom (algebraMap R ↥B₂))) E1' E2' ?_
     exact (toFibre_map_comp _ (Spec_map_algHom_comp _) _ e1 E1').trans
       (hB₂eq.trans (toFibre_map_comp _ (Spec_map_algHom_comp _) _ e2 E2').symm)
-  haveI : Algebra.FiniteType R ↥B₂ := (Subalgebra.fg_iff_finiteType B₂).mp hB₂
+  have : Algebra.FiniteType R ↥B₂ := (Subalgebra.fg_iff_finiteType B₂).mp hB₂
   have hlft : LocallyOfFiniteType ((j₂ ≫ σ₁) ≫ (uliftYonedaEquiv x₀).1) := by
     rw [hx₀, Category.assoc, hσ₁def, Spec_map_algHom_comp, hj₂, Spec_map_algHom_comp]
     exact locallyOfFiniteType_Spec_algebraMap ↥B₂
@@ -465,12 +434,12 @@ lemma mem_chartOpen (h : Hyps f) {i : ι} {W : Scheme.{u}} (ψ : W ⟶ T) (φ' :
 
   obtain ⟨V, hV, hpV, -⟩ := exists_isAffineOpen_mem_le (show ψ p ∈ (⊤ : T.Opens) from trivial)
   obtain ⟨A₀, _, _, _, x₀, π, hx₀, hπ⟩ := exists_descent f x h V hV
-  haveI hl : LocallyOfFiniteType (uliftYonedaEquiv x₀).1 := by rw [hx₀]; exact locallyOfFiniteType_Spec_algebraMap A₀
+  have hl : LocallyOfFiniteType (uliftYonedaEquiv x₀).1 := by rw [hx₀]; exact locallyOfFiniteType_Spec_algebraMap A₀
   obtain ⟨U₀, φ₀, -, hU₀⟩ := h.charts x₀ hl
   obtain ⟨h₀, cart₀⟩ := hU₀ i
 
   obtain ⟨W₀, hW₀, hpW₀, hle⟩ := exists_isAffineOpen_mem_le (show p ∈ ψ ⁻¹ᵁ V from hpV)
-  haveI : IsAffine (↑W₀ : Scheme.{u}) := hW₀
+  have : IsAffine (↑W₀ : Scheme.{u}) := hW₀
   set e := (↑W₀ : Scheme.{u}).isoSpec with he
   set ψV : (↑W₀ : Scheme.{u}) ⟶ ↑V := W.homOfLE hle ≫ ψ ∣_ V with hψV
   have hψV_ι : ψV ≫ V.ι = W₀.ι ≫ ψ := by
@@ -496,7 +465,7 @@ lemma mem_chartOpen (h : Hyps f) {i : ι} {W : Scheme.{u}} (ψ : W ⟶ T) (φ' :
 lemma exists_mem_chartOpen (h : Hyps f) (p : T) : ∃ i, p ∈ chartOpen f x i := by
   obtain ⟨V, hV, hpV, -⟩ := exists_isAffineOpen_mem_le (show p ∈ (⊤ : T.Opens) from trivial)
   obtain ⟨A₀, _, _, _, x₀, π, hx₀, hπ⟩ := exists_descent f x h V hV
-  haveI hl : LocallyOfFiniteType (uliftYonedaEquiv x₀).1 := by rw [hx₀]; exact locallyOfFiniteType_Spec_algebraMap A₀
+  have hl : LocallyOfFiniteType (uliftYonedaEquiv x₀).1 := by rw [hx₀]; exact locallyOfFiniteType_Spec_algebraMap A₀
   obtain ⟨U₀, φ₀, hcov, hU₀⟩ := h.charts x₀ hl
   have : π ⟨p, hpV⟩ ∈ (⊤ : (Spec (CommRingCat.of A₀)).Opens) := trivial
   rw [← hcov, Opens.mem_iSup] at this
@@ -554,7 +523,7 @@ lemma isLocallySurjective (h : Hyps f) : Presheaf.IsLocallySurjective Scheme.zar
     rintro _ _ ⟨i⟩
     refine ⟨(Sigma.ι (fun i => uliftYoneda.{u + 1}.obj (X i)) i).app _ ⟨chartMap f x h i⟩, ?_⟩
     rw [← types_comp_apply ((Sigma.ι (fun i => uliftYoneda.{u + 1}.obj (X i)) i).app _) ((Sigma.desc f).app _),
-      ← NatTrans.comp_app, Sigma.ι_desc, app_up]
+      ← NatTrans.comp_app, Sigma.ι_comp_desc, app_up]
     erw [chartMap_w.{u} f x h i]
     erw [uliftYonedaEquiv_map_comp]
     rfl
@@ -667,9 +636,9 @@ theorem finitePresentation_tensorProduct (M N : Type*) [AddCommGroup M] [Module 
     Module.FinitePresentation R (M ⊗[R] N) := by
   classical
   obtain ⟨n, K, e, hK⟩ := Module.FinitePresentation.exists_fin R N
-  haveI : Module.FinitePresentation R (M ⊗[R] (Fin n → R)) :=
+  have : Module.FinitePresentation R (M ⊗[R] (Fin n → R)) :=
     Module.FinitePresentation.of_equiv (TensorProduct.piScalarRight R R M (Fin n)).symm
-  haveI : Module.Finite R K := Module.Finite.iff_fg.mpr hK
+  have : Module.Finite R K := Module.Finite.iff_fg.mpr hK
   refine Module.finitePresentation_of_surjective
     ((e.symm.toLinearMap ∘ₗ K.mkQ).lTensor M)
     (LinearMap.lTensor_surjective M (e.symm.surjective.comp (Submodule.mkQ_surjective K))) ?_
@@ -1015,7 +984,7 @@ theorem iso_desc [Module.FinitePresentation B₀ P] [Module.FinitePresentation B
     simp only [LinearMap.comp_apply, LinearMap.restrictScalars_apply, LinearMap.id_apply] at this
     rw [this]
     simp [LinearMap.rTensor_tmul]
-  refine ⟨k, LinearEquiv.ofLinear (ψ k hik) (ψ' k hik) inv₂ inv₁, ?_⟩
+  refine ⟨k, LinearEquiv.ofLinearMap (ψ k hik) (ψ' k hik) inv₂ inv₁, ?_⟩
 
   apply TensorProduct.ext'
   intro b p
@@ -1044,7 +1013,7 @@ theorem obj (Y : Type w) [AddCommGroup Y] [Module Bω Y] [Module.FinitePresentat
     rw [← AlgHom.comp_apply, hg]
     exact hx₀ (a, k)
   let Kᵢ : Submodule (B i) (Fin n → B i) := Submodule.span (B i) (Set.range y)
-  letI : Algebra (B i) Bω := (g i).toRingHom.toAlgebra
+  let : Algebra (B i) Bω := (g i).toRingHom.toAlgebra
   have halg : ∀ b : B i, algebraMap (B i) Bω b = g i b := fun b => rfl
   refine ⟨i, (Fin n → B i) ⧸ Kᵢ, inferInstance, inferInstance, ?_, ⟨?_⟩⟩
   · exact Module.finitePresentation_of_surjective Kᵢ.mkQ (Submodule.mkQ_surjective Kᵢ)
@@ -1102,20 +1071,20 @@ theorem iso_desc_stage {i : ι} (M N : Type*) [AddCommGroup M] [Module (B i) M]
     (e : letI := (g i).toRingHom.toAlgebra; Bω ⊗[B i] M ≃ₗ[Bω] Bω ⊗[B i] N) :
     ∃ (j : ι) (hij : i ≤ j),
       Nonempty (letI := (τ i j hij).toRingHom.toAlgebra; B j ⊗[B i] M ≃ₗ[B j] B j ⊗[B i] N) := by
-  letI algω : Algebra (B i) Bω := (g i).toRingHom.toAlgebra
+  let algω : Algebra (B i) Bω := (g i).toRingHom.toAlgebra
   let ι' := {j : ι // i ≤ j}
-  letI : Nonempty ι' := ⟨⟨i, le_rfl⟩⟩
-  haveI : IsDirectedOrder ι' := ⟨fun a b => by
+  let : Nonempty ι' := ⟨⟨i, le_rfl⟩⟩
+  have : IsDirectedOrder ι' := ⟨fun a b => by
     obtain ⟨k, h1, h2⟩ := exists_ge_ge a.1 b.1
     exact ⟨⟨k, a.2.trans h1⟩, h1, h2⟩⟩
   let B' : ι' → Type u := fun j => B j.1
-  letI algj : ∀ j : ι', Algebra (B i) (B' j) := fun j => (τ i j.1 j.2).toRingHom.toAlgebra
+  let algj : ∀ j : ι', Algebra (B i) (B' j) := fun j => (τ i j.1 j.2).toRingHom.toAlgebra
   let τ' : ∀ j k : ι', j ≤ k → B' j →ₐ[B i] B' k := fun j k h =>
     { (τ j.1 k.1 h).toRingHom with
       commutes' := fun b => by
         change τ j.1 k.1 h (τ i j.1 j.2 b) = τ i k.1 k.2 b
         exact DirectedSystem.map_map (f := fun i j h => ⇑(τ i j h)) j.2 h b }
-  haveI : DirectedSystem B' (fun j k h => τ' j k h) :=
+  have : DirectedSystem B' (fun j k h => τ' j k h) :=
     ⟨fun j x => DirectedSystem.map_self (f := fun i j h => ⇑(τ i j h)) x,
      fun a b c h1 h2 x => DirectedSystem.map_map (f := fun i j h => ⇑(τ i j h)) h1 h2 x⟩
   let g' : ∀ j : ι', B' j →ₐ[B i] Bω := fun j =>
@@ -1144,15 +1113,15 @@ include hg hsurj hzero in
 
 theorem inv_desc [Module.FinitePresentation B₀ P] [Module.Invertible Bω (Bω ⊗[B₀] P)] :
     ∃ i : ι, Module.Invertible (B i) (B i ⊗[B₀] P) := by
-  haveI : Module.FinitePresentation Bω (Module.Dual Bω (Bω ⊗[B₀] P)) :=
+  have : Module.FinitePresentation Bω (Module.Dual Bω (Bω ⊗[B₀] P)) :=
     Module.finitePresentation_of_projective _ _
   obtain ⟨i, D, _, _, hD, ⟨eD⟩⟩ := obj B τ Bω g hg hsurj (Module.Dual Bω (Bω ⊗[B₀] P))
-  letI algω : Algebra (B i) Bω := (g i).toRingHom.toAlgebra
-  haveI : IsScalarTower B₀ (B i) Bω := IsScalarTower.of_algebraMap_eq fun x => by
+  let algω : Algebra (B i) Bω := (g i).toRingHom.toAlgebra
+  have : IsScalarTower B₀ (B i) Bω := IsScalarTower.of_algebraMap_eq fun x => by
     change algebraMap B₀ Bω x = g i (algebraMap B₀ (B i) x)
     simp
-  haveI := hD
-  haveI := finitePresentation_tensorProduct (R := B i) (B i ⊗[B₀] P) D
+  have := hD
+  have := finitePresentation_tensorProduct (R := B i) (B i ⊗[B₀] P) D
   let e1 := TensorProduct.AlgebraTensorModule.distribBaseChange (B i) Bω (B i ⊗[B₀] P) D
   let e2 : Bω ⊗[B i] (B i ⊗[B₀] P) ≃ₗ[Bω] Bω ⊗[B₀] P :=
     TensorProduct.AlgebraTensorModule.cancelBaseChange B₀ (B i) Bω Bω P
@@ -1162,8 +1131,8 @@ theorem inv_desc [Module.FinitePresentation B₀ P] [Module.Invertible Bω (Bω 
   let e : Bω ⊗[B i] ((B i ⊗[B₀] P) ⊗[B i] D) ≃ₗ[Bω] Bω ⊗[B i] B i :=
     e1 ≪≫ₗ TensorProduct.congr e2 eD ≪≫ₗ e3 ≪≫ₗ e4
   obtain ⟨j, hij, ⟨eⱼ⟩⟩ := iso_desc_stage B τ Bω g hg hsurj hzero ((B i ⊗[B₀] P) ⊗[B i] D) (B i) e
-  letI algj : Algebra (B i) (B j) := (τ i j hij).toRingHom.toAlgebra
-  haveI : IsScalarTower B₀ (B i) (B j) := IsScalarTower.of_algebraMap_eq fun x => by
+  let algj : Algebra (B i) (B j) := (τ i j hij).toRingHom.toAlgebra
+  have : IsScalarTower B₀ (B i) (B j) := IsScalarTower.of_algebraMap_eq fun x => by
     change algebraMap B₀ (B j) x = τ i j hij (algebraMap B₀ (B i) x)
     simp
   let f : (B j ⊗[B₀] P) ⊗[B j] (B j ⊗[B i] D) ≃ₗ[B j] B j :=
@@ -1381,10 +1350,10 @@ theorem linearMap_ext_of_span (F G : A' ⊗[k] P →ₗ[A'] N) (T : Γ → N →
   let S : Submodule Γ P :=
     { carrier := {m | F ((1 : A') ⊗ₜ[k] m) = G ((1 : A') ⊗ₜ[k] m)}
       add_mem' := fun {a b} ha hb => by
-        simp only [Set.mem_setOf_eq, tmul_add, map_add] at ha hb ⊢; rw [ha, hb]
+        simp only [Set.mem_ofPred_eq, tmul_add, map_add] at ha hb ⊢; rw [ha, hb]
       zero_mem' := by simp
       smul_mem' := fun s m hm => by
-        simp only [Set.mem_setOf_eq] at hm ⊢
+        simp only [Set.mem_ofPred_eq] at hm ⊢
         rw [← actR_tmul k A', hF, hG, hm] }
   have hS : S = ⊤ := by
     rw [eq_top_iff, ← hgens, Submodule.span_le]; exact h
@@ -1478,7 +1447,7 @@ theorem mem_span_range_of_algEquiv {Γ'' : Type*} [CommRing Γ''] [Algebra A' Γ
 
 noncomputable def pushEquiv (h : A' →ₐ[k] A'') (e : A' ⊗[k] P ≃ₗ[A'] A' ⊗[k] Q) :
     A'' ⊗[k] P ≃ₗ[A''] A'' ⊗[k] Q :=
-  LinearEquiv.ofLinear (push h (e : A' ⊗[k] P →ₗ[A'] A' ⊗[k] Q))
+  LinearEquiv.ofLinearMap (push h (e : A' ⊗[k] P →ₗ[A'] A' ⊗[k] Q))
     (push h (e.symm : A' ⊗[k] Q →ₗ[A'] A' ⊗[k] P))
     (by rw [← push_comp]; simp [push_id])
     (by rw [← push_comp]; simp [push_id])
@@ -1607,7 +1576,7 @@ theorem toOrient_fromOrient (f : (Γ ⊗[k] A') ⊗[Γ] P →ₗ[Γ ⊗[k] A'] (
 
 noncomputable def fromOrientEquiv (e : (Γ ⊗[k] A') ⊗[Γ] P ≃ₗ[Γ ⊗[k] A'] (Γ ⊗[k] A') ⊗[Γ] Q) :
     A' ⊗[k] P ≃ₗ[A'] A' ⊗[k] Q :=
-  LinearEquiv.ofLinear (fromOrient (e : (Γ ⊗[k] A') ⊗[Γ] P →ₗ[Γ ⊗[k] A'] (Γ ⊗[k] A') ⊗[Γ] Q))
+  LinearEquiv.ofLinearMap (fromOrient (e : (Γ ⊗[k] A') ⊗[Γ] P →ₗ[Γ ⊗[k] A'] (Γ ⊗[k] A') ⊗[Γ] Q))
     (fromOrient (e.symm : (Γ ⊗[k] A') ⊗[Γ] Q →ₗ[Γ ⊗[k] A'] (Γ ⊗[k] A') ⊗[Γ] P))
     (by refine LinearMap.ext fun y => ?_; simp [fromOrient_apply])
     (by refine LinearMap.ext fun y => ?_; simp [fromOrient_apply])
@@ -1622,7 +1591,7 @@ theorem fromOrientEquiv_apply (e : (Γ ⊗[k] A') ⊗[Γ] P ≃ₗ[Γ ⊗[k] A']
 noncomputable def toOrientEquiv (e : A' ⊗[k] P ≃ₗ[A'] A' ⊗[k] Q)
     (he : Intertwines (_root_.id : Γ → Γ) (e : A' ⊗[k] P →ₗ[A'] A' ⊗[k] Q)) :
     (Γ ⊗[k] A') ⊗[Γ] P ≃ₗ[Γ ⊗[k] A'] (Γ ⊗[k] A') ⊗[Γ] Q :=
-  LinearEquiv.ofLinear (toOrient (e : A' ⊗[k] P →ₗ[A'] A' ⊗[k] Q) he)
+  LinearEquiv.ofLinearMap (toOrient (e : A' ⊗[k] P →ₗ[A'] A' ⊗[k] Q) he)
     (toOrient (e.symm : A' ⊗[k] Q →ₗ[A'] A' ⊗[k] P)
       (by simpa using (Intertwines.symm (σ := Equiv.refl Γ) he)))
     (by refine LinearMap.ext fun y => ?_; simp [toOrient_apply])
@@ -1752,10 +1721,10 @@ noncomputable def conjOut (φ : Γ → Γ') (hgen : ∀ y : Γ', y ∈ Submodule
     suffices h : Submodule.span A' (Set.range φ) ≤
         { carrier := {y : Γ' | ∀ q : Q, E (y • q) = y • E q}
           add_mem' := fun {a b} ha hb q => by
-            simp only [Set.mem_setOf_eq] at ha hb ⊢; rw [add_smul, map_add, ha, hb, add_smul]
+            simp only [Set.mem_ofPred_eq] at ha hb ⊢; rw [add_smul, map_add, ha, hb, add_smul]
           zero_mem' := fun q => by simp
           smul_mem' := fun a y hy q => by
-            simp only [Set.mem_setOf_eq] at hy ⊢
+            simp only [Set.mem_ofPred_eq] at hy ⊢
             rw [smul_assoc, map_smul, hy, smul_assoc] } from h (hgen y) q
     rw [Submodule.span_le]
     rintro _ ⟨s, rfl⟩ q
@@ -2012,17 +1981,17 @@ theorem exists_fg_le_nonempty_iso_pullbackAlong
     sectionsOf_isInvertible_projective_finite_finrank (𝒱.pullback c ↥A₀) (Limits.pullback.snd c (specMap R ↥A₀)) M.L M.isInvertible
   obtain ⟨hP0', hF0', -, hP1', hF1', -, hP01', hF01', -⟩ :=
     sectionsOf_isInvertible_projective_finite_finrank (𝒱.pullback c ↥A₀) (Limits.pullback.snd c (specMap R ↥A₀)) M'.L M'.isInvertible
-  haveI : Module.FinitePresentation ((𝒱.pullback c ↥A₀).cover (Limits.pullback.snd c (specMap R ↥A₀))).A0 ((𝒱.pullback c ↥A₀).sectionsOf (Limits.pullback.snd c (specMap R ↥A₀)) M.L).M0 :=
+  have : Module.FinitePresentation ((𝒱.pullback c ↥A₀).cover (Limits.pullback.snd c (specMap R ↥A₀))).A0 ((𝒱.pullback c ↥A₀).sectionsOf (Limits.pullback.snd c (specMap R ↥A₀)) M.L).M0 :=
     @Module.finitePresentation_of_projective _ _ _ _ _ hP0 hF0
-  haveI : Module.FinitePresentation ((𝒱.pullback c ↥A₀).cover (Limits.pullback.snd c (specMap R ↥A₀))).A1 ((𝒱.pullback c ↥A₀).sectionsOf (Limits.pullback.snd c (specMap R ↥A₀)) M.L).M1 :=
+  have : Module.FinitePresentation ((𝒱.pullback c ↥A₀).cover (Limits.pullback.snd c (specMap R ↥A₀))).A1 ((𝒱.pullback c ↥A₀).sectionsOf (Limits.pullback.snd c (specMap R ↥A₀)) M.L).M1 :=
     @Module.finitePresentation_of_projective _ _ _ _ _ hP1 hF1
-  haveI : Module.FinitePresentation ((𝒱.pullback c ↥A₀).cover (Limits.pullback.snd c (specMap R ↥A₀))).A01 ((𝒱.pullback c ↥A₀).sectionsOf (Limits.pullback.snd c (specMap R ↥A₀)) M.L).M01 :=
+  have : Module.FinitePresentation ((𝒱.pullback c ↥A₀).cover (Limits.pullback.snd c (specMap R ↥A₀))).A01 ((𝒱.pullback c ↥A₀).sectionsOf (Limits.pullback.snd c (specMap R ↥A₀)) M.L).M01 :=
     @Module.finitePresentation_of_projective _ _ _ _ _ hP01 hF01
-  haveI : Module.FinitePresentation ((𝒱.pullback c ↥A₀).cover (Limits.pullback.snd c (specMap R ↥A₀))).A0 ((𝒱.pullback c ↥A₀).sectionsOf (Limits.pullback.snd c (specMap R ↥A₀)) M'.L).M0 :=
+  have : Module.FinitePresentation ((𝒱.pullback c ↥A₀).cover (Limits.pullback.snd c (specMap R ↥A₀))).A0 ((𝒱.pullback c ↥A₀).sectionsOf (Limits.pullback.snd c (specMap R ↥A₀)) M'.L).M0 :=
     @Module.finitePresentation_of_projective _ _ _ _ _ hP0' hF0'
-  haveI : Module.FinitePresentation ((𝒱.pullback c ↥A₀).cover (Limits.pullback.snd c (specMap R ↥A₀))).A1 ((𝒱.pullback c ↥A₀).sectionsOf (Limits.pullback.snd c (specMap R ↥A₀)) M'.L).M1 :=
+  have : Module.FinitePresentation ((𝒱.pullback c ↥A₀).cover (Limits.pullback.snd c (specMap R ↥A₀))).A1 ((𝒱.pullback c ↥A₀).sectionsOf (Limits.pullback.snd c (specMap R ↥A₀)) M'.L).M1 :=
     @Module.finitePresentation_of_projective _ _ _ _ _ hP1' hF1'
-  haveI : Module.FinitePresentation ((𝒱.pullback c ↥A₀).cover (Limits.pullback.snd c (specMap R ↥A₀))).A01 ((𝒱.pullback c ↥A₀).sectionsOf (Limits.pullback.snd c (specMap R ↥A₀)) M'.L).M01 :=
+  have : Module.FinitePresentation ((𝒱.pullback c ↥A₀).cover (Limits.pullback.snd c (specMap R ↥A₀))).A01 ((𝒱.pullback c ↥A₀).sectionsOf (Limits.pullback.snd c (specMap R ↥A₀)) M'.L).M01 :=
     @Module.finitePresentation_of_projective _ _ _ _ _ hP01' hF01'
 
   have hval : IsScalarTower.toAlgHom R ↥A₀ A = A₀.val := AlgHom.ext fun _ => rfl
@@ -2053,8 +2022,8 @@ theorem exists_fg_le_nonempty_iso_pullbackAlong
   let A₁ : Subalgebra R A := D.restrictScalars R
   have hle : A₀ ≤ A₁ := fun x hx => D.algebraMap_mem (⟨x, hx⟩ : ↥A₀)
   have hA₁ : A₁.FG := fg_restrictScalars_of_fg A₀ hA₀ D hD
-  letI instAlg : Algebra ↥A₀ ↥A₁ := (Subalgebra.inclusion hle).toRingHom.toAlgebra
-  haveI instIST : IsScalarTower R ↥A₀ ↥A₁ := IsScalarTower.of_algebraMap_eq fun _ => rfl
+  let instAlg : Algebra ↥A₀ ↥A₁ := (Subalgebra.inclusion hle).toRingHom.toAlgebra
+  have instIST : IsScalarTower R ↥A₀ ↥A₁ := IsScalarTower.of_algebraMap_eq fun _ => rfl
   have htoAlg : IsScalarTower.toAlgHom R ↥A₀ ↥A₁ = Subalgebra.inclusion hle := AlgHom.ext fun _ => rfl
 
   let j : ↥D →ₐ[↥A₀] ↥A₁ :=
@@ -2159,7 +2128,7 @@ theorem AlgebraicGeometry.RelPicard.isLocallyFinitePresentationInj_relSubPicPres
     exact this
   obtain ⟨A₁, hA₁, hle, h1⟩ := h A A₀ hA₀ x₀.1 x₀'.1 hx'
   refine ⟨A₁, hA₁, hle, Subtype.ext ?_⟩
-  simp only [relSubPicPresheaf_map_coe] at h1
+  simp only [] at h1
   exact h1
 
 theorem solution
@@ -2253,7 +2222,7 @@ theorem solution
     R _ hG
     (AlgebraicGeometry.RelPicard.isLocallyFinitePresentationSurj_relSubPicPresheaf_algEquivZeroCut R c ε h𝔉)
     (AlgebraicGeometry.RelPicard.isLocallyFinitePresentationInj_relSubPicPresheaf_algEquivZeroCut R c ε h𝔉)
-    X f (fun i => by haveI := hlft i; exact AlgebraicGeometry.AffineLimit.homIsLocallyOfFinitePresentation_of_locallyOfFinitePresentation R _) ?_
+    X f (fun i => by have := hlft i; exact AlgebraicGeometry.AffineLimit.homIsLocallyOfFinitePresentation_of_locallyOfFinitePresentation R _) ?_
   intro T x hx
   have hc := fun i => comp_eq_chart i x hx
   choose U φ hU using hc
@@ -2262,7 +2231,7 @@ theorem solution
   rw [eq_top_iff]
   rintro p -
   let t := (uliftYonedaEquiv x).1
-  haveI : LocallyOfFiniteType t := hx
+  have : LocallyOfFiniteType t := hx
   let L : RigidifiedLineBundle c ε t := Quotient.out (uliftYonedaEquiv x).2.1
   have hLx : Quotient.mk _ L = (uliftYonedaEquiv x).2.1 := Quotient.out_eq _
   have hL : FibrewiseAlgEquivZero L := by
@@ -2350,10 +2319,10 @@ theorem solution
         Smooth D.toBase ∧ IsProper D.toBase ∧ GeometricallyConnected D.toBase := by
   obtain ⟨X, f, hf, hsurj⟩ :=
     AlgebraicGeometry.RelPicard.exists_openCharts_relSubPicPresheaf_algEquivZeroCut_of_finiteMapData_of_isReduced R c ε h𝔉 n g r hgr γ hγ
-  haveI := hsurj
+  have := hsurj
   have hG := AlgebraicGeometry.RelPicard.isSheaf_relSubPicPresheaf_algEquivZeroCut_zariski_of_finiteMapData R c ε h𝔉
   obtain ⟨h⟩ := RepresentsRelSubPic.nonempty_gluedPic0Candidate hG f hf
-  haveI := AlgebraicGeometry.RelPicard.locallyOfFiniteType_of_representsRelSubPic_algEquivZeroCut_of_finiteMapData R c ε h𝔉
+  have := AlgebraicGeometry.RelPicard.locallyOfFiniteType_of_representsRelSubPic_algEquivZeroCut_of_finiteMapData R c ε h𝔉
     (gluedPic0Candidate hG f hf) h
   obtain ⟨hp, hgc⟩ :=
     AlgebraicGeometry.RelPicard.isProper_and_geometricallyConnected_of_representsRelSubPic_algEquivZeroCut_of_finiteMapData

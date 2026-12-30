@@ -1,4 +1,3 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Tensor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Hom
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
@@ -61,11 +60,11 @@ noncomputable def affSES : AffSES (F₁.tensor G) (F₂.tensor G) (F₃.tensor G
   inc := rTensorAffHom G S.inc
   proj := rTensorAffHom G S.proj
   injective U := by
-    haveI := hG U
+    have := hG U
     exact Module.Flat.rTensor_preserves_injective_linearMap (S.inc.appSections U) (S.injective U)
   surjective U := LinearMap.rTensor_surjective (G.obj U.1) (S.surjective U)
   exact U := by
-    haveI := hG U
+    have := hG U
     have h := Module.Flat.rTensor_exact (G.obj U.1) (exact_appSections S U)
     have h' : Function.Exact ((rTensorAffHom G S.inc).app U) ((rTensorAffHom G S.proj).app U) := h
     exact (LinearMap.exact_iff.mp h').symm

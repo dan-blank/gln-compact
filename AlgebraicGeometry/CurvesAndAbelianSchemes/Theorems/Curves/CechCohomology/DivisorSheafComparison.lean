@@ -1,13 +1,7 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.DivisorClassGroup
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.CurveModel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.PlacesOfOpen
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.CechSectionsOfDivisor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoChartCech
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoAffineOpenCover
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicGeometry.TwoChartCechSections
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothCurves.PointDeterminedByStalk
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicCurve_nonempty_linearEquiv_cechH0_and_cechH1_sectionsOf_of_range_eq_lSpaceOn
 
@@ -74,7 +68,7 @@ variable {K : Type u} [Field K] {X : Scheme.{u}} (x : X ⟶ Spec (CommRingCat.of
 theorem placesOf_inf' [IsSeparated x] [SmoothOfRelativeDimension 1 x] (U V : X.Opens) :
     letI := (baseToFunctionField x).toAlgebra
     placesOf x (U ⊓ V) = placesOf x U ∩ placesOf x V := by
-  letI := (baseToFunctionField x).toAlgebra
+  let := (baseToFunctionField x).toAlgebra
   apply Set.Subset.antisymm
   · exact fun v hv => ⟨placesOf_mono x inf_le_left hv, placesOf_mono x inf_le_right hv⟩
   · rintro v ⟨⟨y, hyU, hy, hvy⟩, ⟨z, hzV, -, hvz⟩⟩
@@ -152,21 +146,21 @@ theorem nonempty_linearEquiv_cechH0_and_cechH1_sectionsOf_of_range_eq
     letI := (baseToFunctionField x).toAlgebra
     Nonempty ((𝒱.sectionsOf x M).H0 ≃ₗ[K] ↥(cechH0 (placesOf x 𝒱.U0) (placesOf x 𝒱.U1) D)) ∧
       Nonempty ((𝒱.sectionsOf x M).H1 ≃ₗ[K] cechH1 (placesOf x 𝒱.U0) (placesOf x 𝒱.U1) D) := by
-  letI := (baseToFunctionField x).toAlgebra
-  haveI := h0
-  haveI := h1
-  haveI h01 : Nonempty (𝒱.U0 ⊓ 𝒱.U1 : X.Opens) := by
+  let := (baseToFunctionField x).toAlgebra
+  have := h0
+  have := h1
+  have h01 : Nonempty (𝒱.U0 ⊓ 𝒱.U1 : X.Opens) := by
     obtain ⟨⟨u, hu⟩⟩ := h0
     obtain ⟨⟨w, hw⟩⟩ := h1
     obtain ⟨z, hz⟩ := nonempty_preirreducible_inter 𝒱.U0.isOpen 𝒱.U1.isOpen ⟨u, hu⟩ ⟨w, hw⟩
     exact ⟨⟨z, hz⟩⟩
   have hS01 : placesOf x (𝒱.U0 ⊓ 𝒱.U1) = placesOf x 𝒱.U0 ∩ placesOf x 𝒱.U1 := placesOf_inf' x 𝒱.U0 𝒱.U1
-  letI := Scheme.TwoAffineOpenCover.algebraOfHom x 𝒱.U0
-  letI := Scheme.TwoAffineOpenCover.algebraOfHom x 𝒱.U1
-  letI := Scheme.TwoAffineOpenCover.algebraOfHom x (𝒱.U0 ⊓ 𝒱.U1)
-  letI : Module K Γ(M, 𝒱.U0) := Scheme.TwoAffineOpenCover.moduleSectionsOfHom x M 𝒱.U0
-  letI : Module K Γ(M, 𝒱.U1) := Scheme.TwoAffineOpenCover.moduleSectionsOfHom x M 𝒱.U1
-  letI : Module K Γ(M, 𝒱.U0 ⊓ 𝒱.U1) := Scheme.TwoAffineOpenCover.moduleSectionsOfHom x M (𝒱.U0 ⊓ 𝒱.U1)
+  let := Scheme.TwoAffineOpenCover.algebraOfHom x 𝒱.U0
+  let := Scheme.TwoAffineOpenCover.algebraOfHom x 𝒱.U1
+  let := Scheme.TwoAffineOpenCover.algebraOfHom x (𝒱.U0 ⊓ 𝒱.U1)
+  let : Module K Γ(M, 𝒱.U0) := Scheme.TwoAffineOpenCover.moduleSectionsOfHom x M 𝒱.U0
+  let : Module K Γ(M, 𝒱.U1) := Scheme.TwoAffineOpenCover.moduleSectionsOfHom x M 𝒱.U1
+  let : Module K Γ(M, 𝒱.U0 ⊓ 𝒱.U1) := Scheme.TwoAffineOpenCover.moduleSectionsOfHom x M (𝒱.U0 ⊓ 𝒱.U1)
 
   let e0 := sectionsEquivLSpaceOn x M 𝒱.U0 D (φ 𝒱.U0) (fun a m => hsmul 𝒱.U0 a m) (hinj _ h0)
     (hrange _ 𝒱.isAffineOpen_U0 h0)

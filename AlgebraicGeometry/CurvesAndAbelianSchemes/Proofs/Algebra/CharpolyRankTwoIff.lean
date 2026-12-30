@@ -3,7 +3,6 @@ import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
 import Mathlib.LinearAlgebra.Trace
 import Mathlib.LinearAlgebra.Determinant
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.LinearAlgebra.Endomorphisms.CharpolyRankTwo
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 namespace FermatProofs.S_LinearMap_charpoly_eq_iff_of_finrank_eq_two
 
 open Polynomial

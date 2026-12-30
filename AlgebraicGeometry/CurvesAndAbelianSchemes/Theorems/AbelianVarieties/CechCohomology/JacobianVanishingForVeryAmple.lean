@@ -1,16 +1,6 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisedAbelianScheme
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.ProjPresentation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.OfModules
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.AbelianSchemes.JacobianPullbackToField
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjPresentation.BaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.CoverComap
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.Polarisation.VeryAmpleVanishing
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CohomologyBaseChange.VanishingDescendsFieldExtension
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.OrderedAffineCover.ExistsOfCompactSmall
 section
 namespace FermatProofs.S_GoodReductionJacobian_AbelianSchemePropertyBundle_exists_relativeGroupLaw_pullbackSnd_specMap_and_closedImmersionBySections
 attribute [-simp] AlgebraicGeometry.schemeFibreEndo_snd AlgebraicGeometry.schemeFibreEndo_fst RegularLocalRingQuotientAscent.dualNumberFst_apply
@@ -120,8 +110,8 @@ theorem solution
   obtain ⟨LK, hAK, hinvK, hvaK⟩ :=
     GoodReductionJacobian.AbelianSchemePropertyBundle.exists_relativeGroupLaw_pullbackSnd_specMap_and_closedImmersionBySections
       L hA 𝓛 hinv hva K
-  haveI : IsProper (Limits.pullback.snd f (Scheme.TwoAffineOpenCover.specMap S K)) := hAK.proper
-  haveI : CompactSpace ↥(Limits.pullback f (Scheme.TwoAffineOpenCover.specMap S K)) :=
+  have : IsProper (Limits.pullback.snd f (Scheme.TwoAffineOpenCover.specMap S K)) := hAK.proper
+  have : CompactSpace ↥(Limits.pullback f (Scheme.TwoAffineOpenCover.specMap S K)) :=
     QuasiCompact.compactSpace_of_compactSpace (Limits.pullback.snd f (Scheme.TwoAffineOpenCover.specMap S K))
   obtain ⟨𝒲⟩ := AlgebraicGeometry.Scheme.nonempty_orderedAffineCover_of_compactSpace
     (Limits.pullback f (Scheme.TwoAffineOpenCover.specMap S K))

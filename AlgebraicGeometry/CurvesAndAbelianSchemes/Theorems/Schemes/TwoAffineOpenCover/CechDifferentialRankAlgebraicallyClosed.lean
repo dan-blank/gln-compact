@@ -1,19 +1,7 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.DivisorClassGroup
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.Repartitions
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.IsCurveOver
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.AdelicIndex
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.CurveModel
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoChartCech
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoAffineOpenCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.CechSectionsOfDivisor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.PlacesOfOpen
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.CechCohomology.StructureSheafComparison
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothCurves.PlacesOfOpenCover
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothProper.NotAffine
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.CechCohomology.RiemannRoch
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.Repartitions.IndexOfSpecialtyCohomology
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothCurves.FunctionFieldIsCurve
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothCurves.FunctionFieldFinitelyGenerated
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.FunctionFields.ConstantsOfRationalPlace
@@ -50,7 +38,7 @@ theorem ne_top_of_isAffineOpen {C : Scheme.{u}} (hC : ¬ IsAffine C) {U : C.Open
   intro h
   apply hC
   have hT : IsAffineOpen (⊤ : C.Opens) := h ▸ hU
-  haveI : IsAffine (⊤ : C.Opens) := hT
+  have : IsAffine (⊤ : C.Opens) := hT
   exact IsAffine.of_isIso C.topIso.inv
 
 theorem finite_H0_H1_structureSheaf_of_smoothProperCurve' {K : Type u} [Field K] {C : Scheme.{u}} (𝒱 : C.TwoAffineOpenCover) (c : C ⟶ Spec (CommRingCat.of K))
@@ -66,9 +54,9 @@ theorem finite_H0_H1_structureSheaf_of_smoothProperCurve' {K : Type u} [Field K]
       Module.finrank K (𝒱.structureSheafSections c).H0
         = AlgebraicCurve.ell (0 : AlgebraicCurve.Divisor K C.functionField) ∧
       Module.finrank K (𝒱.structureSheafSections c).H1 = AlgebraicCurve.functionFieldGenus K C.functionField := by
-  letI := (AlgebraicCurve.baseToFunctionField c).toAlgebra
-  haveI := hcurve
-  haveI := hL0
+  let := (AlgebraicCurve.baseToFunctionField c).toAlgebra
+  have := hcurve
+  have := hL0
   obtain ⟨γ, D₀, hγ⟩ := hreach
   have hNA := not_isAffine_of_isProper_of_smoothOfRelativeDimension_one c
   have hne0 : 𝒱.U0 ≠ ⊤ := ne_top_of_isAffineOpen hNA 𝒱.isAffineOpen_U0
@@ -149,7 +137,7 @@ theorem ne_top_of_isAffineOpen' {C : Scheme.{u}} (hC : ¬ IsAffine C) {U : C.Ope
   intro h
   apply hC
   have hT : IsAffineOpen (⊤ : C.Opens) := h ▸ hU
-  haveI : IsAffine (⊤ : C.Opens) := hT
+  have : IsAffine (⊤ : C.Opens) := hT
   exact IsAffine.of_isIso C.topIso.inv
 
 theorem finite_H0_H1_structureSheaf_of_isAlgClosed' {K : Type u} [Field K] [IsAlgClosed K] {C : Scheme.{u}} (𝒱 : C.TwoAffineOpenCover)
@@ -158,11 +146,11 @@ theorem finite_H0_H1_structureSheaf_of_isAlgClosed' {K : Type u} [Field K] [IsAl
     Module.Finite K (𝒱.structureSheafSections c).H0 ∧ Module.Finite K (𝒱.structureSheafSections c).H1 ∧
       Module.finrank K (𝒱.structureSheafSections c).H0 = 1 ∧
       Module.finrank K (𝒱.structureSheafSections c).H1 = AlgebraicCurve.functionFieldGenus K C.functionField := by
-  letI := (AlgebraicCurve.baseToFunctionField c).toAlgebra
+  let := (AlgebraicCurve.baseToFunctionField c).toAlgebra
 
-  haveI hcurve : IsCurveOver K C.functionField :=
+  have hcurve : IsCurveOver K C.functionField :=
     isCurveOver_of_isIntegral_of_smoothOfRelativeDimension_one c (RingEquiv.refl _) (fun _ => rfl)
-  haveI : Algebra.EssFiniteType K C.functionField := essFiniteType_functionField c
+  have : Algebra.EssFiniteType K C.functionField := essFiniteType_functionField c
 
   have hNA := not_isAffine_of_isProper_of_smoothOfRelativeDimension_one c
   have hne0 : 𝒱.U0 ≠ ⊤ := ne_top_of_isAffineOpen' hNA 𝒱.isAffineOpen_U0

@@ -1,8 +1,4 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.OrderedAffineCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.CoverComap
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.CochainPullback
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Deformations.CechPicardObstruction
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
@@ -48,11 +44,11 @@ theorem solution
     (hw : IsFibreReading V ι f fk i U W hW δ w) (hw' : IsFibreReading V ι f fk i U W hW δ w') :
     w = w' := by
   classical
-  letI algU : Algebra B₁ Γ(X, U) := algebraOfHom f U
-  letI algUk : Algebra (ResidueField B₁) Γ(Xk, i ⁻¹ᵁ U) := algebraOfHom fk (i ⁻¹ᵁ U)
-  letI algW : Algebra (ResidueField B₁) Γ(Xk, W) := algebraOfHom fk W
+  let algU : Algebra B₁ Γ(X, U) := algebraOfHom f U
+  let algUk : Algebra (ResidueField B₁) Γ(Xk, i ⁻¹ᵁ U) := algebraOfHom fk (i ⁻¹ᵁ U)
+  let algW : Algebra (ResidueField B₁) Γ(Xk, W) := algebraOfHom fk W
 
-  haveI : Module.Flat B₁ Γ(X, U) := by
+  have : Module.Flat B₁ Γ(X, U) := by
     have hfl : ((Scheme.ΓSpecIso (CommRingCat.of B₁)).inv ≫ f.appLE ⊤ U le_top).hom.Flat := by
       rw [CommRingCat.hom_comp]
       exact RingHom.Flat.comp
@@ -80,7 +76,7 @@ theorem solution
     rfl
 
   let T : Type u := (OModulePresheaf.unit fk).obj W
-  letI modT : Module B₁ T := Module.compHom T (residue B₁)
+  let modT : Module B₁ T := Module.compHom T (residue B₁)
   have smul_def : ∀ (b : B₁) (t : T), b • t = (residue B₁ b) • t := fun _ _ => rfl
   let ρ : Γ(X, U) → T := fun s =>
     (OModulePresheaf.unit fk).res hW (show (OModulePresheaf.unit fk).obj (i ⁻¹ᵁ U) from (i.app U).hom s)

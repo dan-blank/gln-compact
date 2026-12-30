@@ -1,16 +1,5 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.OrderedAffineCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Deformations.CechPicardObstruction
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.MonoidalLocalization
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackMonoidalBasic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModulePullback.CompTensor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModulePullback.TensorUnitIso
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModulePullback.CompUnit
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModuleTensor.UnitAutomorphismSectionMultiplicative
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.DualMonoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.CoverComap
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechTrivialisation.TransitionTensor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechTrivialisation.TrivialOfUnitTransitions
 section
@@ -34,7 +23,7 @@ theorem leftUnitor_conj_tensorIso {C : Type*} [Category C] [MonoidalCategory C] 
   ext
   simp only [Iso.trans_hom, Iso.symm_hom, tensorIso_hom, MonoidalCategory.tensorHom_def, MonoidalCategory.whiskerRight_id,
     MonoidalCategory.id_whiskerLeft, unitors_equal, unitors_inv_equal, Category.assoc, Iso.inv_hom_id,
-    Iso.inv_hom_id_assoc, Category.comp_id, Category.id_comp]
+    Iso.inv_hom_id_assoc, Category.comp_id]
 
 variable {Y : Scheme.{u}}
 
@@ -66,16 +55,14 @@ theorem restrict_tensor (𝒱 : Y.OrderedAffineCover) (𝓛 𝓜 : Y.Modules)
     rw [← pullbackTensorUnitObjIso_eq_pullbackUnitIso]; simp [pullbackTensorUnitObjIso]
   simp only [CechTrivialisation.restrict]
   rw [pullbackComp_app_tensorObj, pullbackCongr_app_tensorObj]
-  simp only [Iso.trans_symm, Iso.symm_symm_eq, Functor.mapIso_trans, Iso.trans_assoc, Iso.symm_self_id_assoc,
-    Iso.self_symm_id_assoc]
+  simp only [Iso.trans_symm, Iso.symm_symm_eq, Functor.mapIso_trans, Iso.trans_assoc, Iso.symm_self_id_assoc]
   apply Iso.ext
-  simp only [Iso.trans_hom, Iso.symm_hom, Functor.mapIso_hom, tensorIso_hom, tensorIso_inv, Iso.symm_inv,
-    Category.assoc, pullbackTensorObjIso, Functor.Monoidal.μIso_hom, Functor.Monoidal.μIso_inv]
+  simp only [Iso.trans_hom, Iso.symm_hom, Functor.mapIso_hom, tensorIso_hom, tensorIso_inv, Iso.symm_inv, pullbackTensorObjIso, Functor.Monoidal.μIso_hom, Functor.Monoidal.μIso_inv]
   rw [← Functor.LaxMonoidal.μ_natural_assoc, Functor.Monoidal.map_leftUnitor]
-  simp only [Category.assoc, Functor.Monoidal.μ_δ_assoc]
+  simp only [Category.assoc]
   rw [hη, ← leftUnitor_naturality, ← MonoidalCategory.tensorHom_def_assoc]
   erw [Functor.Monoidal.μ_δ_assoc]
-  simp only [MonoidalCategory.tensorHom_comp_tensorHom_assoc, Category.assoc]
+  simp only [MonoidalCategory.tensorHom_comp_tensorHom_assoc]
 
 end TT
 

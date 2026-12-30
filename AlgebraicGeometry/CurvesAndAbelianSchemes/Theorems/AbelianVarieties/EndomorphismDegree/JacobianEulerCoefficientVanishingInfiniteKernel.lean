@@ -1,46 +1,13 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.EndomorphismExtension
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.EndomorphismDegree
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.AbelianSchemes.JacobianIntegralOverField
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.ProjPresentation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.TensorPowerBasic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionZeroScheme
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionsTensor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.TwistingSheaf
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.QuasiCoherent.BasicOpenLocalization
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjPresentation.PreimageBasicOpen
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.ExistsFrame
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.TensorPower
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.TensorProduct
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.Trivialisation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ZeroScheme.VanishingIffSupport
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.Tensor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.TensorPower
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.GeneratorPullback
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ZeroScheme.CoefficientIdeal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.Monoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.EulerCharacteristic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.OfModules
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Tensor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Hom
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.LineBundles.JacobianExistenceOfFiniteBySections
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmoothRelativeDimension.KrullDimensionUpperBound
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Topology.KrullDimension.ProperClosedSubset
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ZeroScheme.IdealPullback
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.EulerCharacteristic.TwistDegreeBound
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.EulerCharacteristic.TwistPolynomial
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.EulerCharacteristic.TensorPowerPolynomial
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SheavesOfModules.QuasicoherentTensorSections
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.BijectiveHomEquiv
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.EquivOfIso
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModulePullback.TensorPower
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CoherentSheaves.LocallyTrivialCoherent
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CoherentSheaves.LocallyTrivialQuasicoherent
 section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_isFinite_endKerStr_of_surjective
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
@@ -64,7 +31,7 @@ theorem isIntegral_quotient_of_generators {R C : Type*} [CommRing R] [CommRing C
     (hint : ∀ z ∈ s, IsIntegral R (r • z)) (m : Ideal R) [m.IsMaximal] (hrm : r ∉ m) :
     Algebra.IsIntegral (R ⧸ m) (C ⧸ m.map (algebraMap R C)) := by
   classical
-  letI := Ideal.Quotient.field m
+  let := Ideal.Quotient.field m
   set I : Ideal C := m.map (algebraMap R C) with hI
   let π : C →ₐ[R] C ⧸ I := Ideal.Quotient.mkₐ R I
   have hu : (Ideal.Quotient.mk m r) ≠ 0 := by
@@ -100,17 +67,17 @@ theorem exists_ne_zero_forall_finite_liesOver (R C : Type*) [CommRing R] [IsDoma
   obtain ⟨s, hs⟩ := Algebra.FiniteType.out (R := R) (A := C)
   obtain ⟨r, hr0, hint⟩ := Algebra.IsAlgebraic.exists_integral_multiples R s
   refine ⟨r, hr0, fun m hm hrm => ?_⟩
-  letI : m.IsMaximal := hm
-  letI := Ideal.Quotient.field m
+  let : m.IsMaximal := hm
+  let := Ideal.Quotient.field m
   set I : Ideal C := m.map (algebraMap R C) with hI
-  haveI hintC' : Algebra.IsIntegral (R ⧸ m) (C ⧸ I) :=
+  have hintC' : Algebra.IsIntegral (R ⧸ m) (C ⧸ I) :=
     isIntegral_quotient_of_generators s hs r hint m hrm
-  haveI : Algebra.FiniteType R (C ⧸ I) :=
+  have : Algebra.FiniteType R (C ⧸ I) :=
     Algebra.FiniteType.of_surjective (Ideal.Quotient.mkₐ R I) (Ideal.Quotient.mkₐ_surjective R I)
-  haveI : Algebra.FiniteType (R ⧸ m) (C ⧸ I) :=
+  have : Algebra.FiniteType (R ⧸ m) (C ⧸ I) :=
     Algebra.FiniteType.of_restrictScalars_finiteType R (R ⧸ m) (C ⧸ I)
-  haveI : Module.Finite (R ⧸ m) (C ⧸ I) := Algebra.IsIntegral.finite
-  haveI : IsArtinianRing (C ⧸ I) := IsArtinianRing.of_finite (R ⧸ m) (C ⧸ I)
+  have : Module.Finite (R ⧸ m) (C ⧸ I) := Algebra.IsIntegral.finite
+  have : IsArtinianRing (C ⧸ I) := IsArtinianRing.of_finite (R ⧸ m) (C ⧸ I)
 
   have hsub : {Q : PrimeSpectrum C | Q.asIdeal.comap (algebraMap R C) = m} ⊆
       Set.range (PrimeSpectrum.comap (Ideal.Quotient.mk I)) := by
@@ -135,8 +102,8 @@ theorem isAlgebraic_of_trdeg_eq (K : Type u₁) (R : Type u₂) (C : Type u₃) 
     [IsScalarTower K R C] [Algebra.FiniteType K R] (hinj : Function.Injective (algebraMap R C))
     (h : Cardinal.lift.{u₃} (Algebra.trdeg K R) = Cardinal.lift.{u₂} (Algebra.trdeg K C)) :
     Algebra.IsAlgebraic R C := by
-  haveI : FaithfulSMul R C := (faithfulSMul_iff_algebraMap_injective R C).mpr hinj
-  haveI : FaithfulSMul K R :=
+  have : FaithfulSMul R C := (faithfulSMul_iff_algebraMap_injective R C).mpr hinj
+  have : FaithfulSMul K R :=
     (faithfulSMul_iff_algebraMap_injective K R).mpr (algebraMap K R).injective
   have hadd := lift_trdeg_add_eq K R C
   have hfin : Algebra.trdeg K R < Cardinal.aleph0 := trdeg_lt_aleph0_of_finiteType
@@ -193,14 +160,14 @@ theorem trdeg_sections_eq [IsIntegral A] (U : A.Opens) (hU : IsAffineOpen U) [No
     letI := (algK f U).toAlgebra
     letI := (algebraMapFunctionField f).toAlgebra
     Algebra.trdeg K Γ(A, U) = Algebra.trdeg K A.functionField := by
-  letI := (algK f U).toAlgebra
-  letI := (algebraMapFunctionField f).toAlgebra
-  haveI : IsScalarTower K Γ(A, U) A.functionField :=
+  let := (algK f U).toAlgebra
+  let := (algebraMapFunctionField f).toAlgebra
+  have : IsScalarTower K Γ(A, U) A.functionField :=
     IsScalarTower.of_algebraMap_eq' (germToFunctionField_comp_constantSections f U).symm
-  haveI := functionField_isFractionRing_of_isAffineOpen A U hU
-  haveI : FaithfulSMul K Γ(A, U) :=
+  have := functionField_isFractionRing_of_isAffineOpen A U hU
+  have : FaithfulSMul K Γ(A, U) :=
     (faithfulSMul_iff_algebraMap_injective K _).mpr (algebraMap K Γ(A, U)).injective
-  haveI : FaithfulSMul Γ(A, U) A.functionField :=
+  have : FaithfulSMul Γ(A, U) A.functionField :=
     (faithfulSMul_iff_algebraMap_injective _ _).mpr (IsFractionRing.injective Γ(A, U) _)
   have halg : Algebra.IsAlgebraic Γ(A, U) A.functionField :=
     IsLocalization.isAlgebraic _ (nonZeroDivisors Γ(A, U))
@@ -254,29 +221,29 @@ theorem exists_forall_finite_fibre_inter [IsIntegral A] [LocallyOfFiniteType f] 
   classical
 
   let φ : Γ(A, U) →+* Γ(A, W) := (γ.appLE U W e).hom
-  letI : Algebra K Γ(A, U) := (algK f U).toAlgebra
-  letI : Algebra K Γ(A, W) := (algK f W).toAlgebra
-  letI : Algebra Γ(A, U) Γ(A, W) := φ.toAlgebra
-  haveI : IsScalarTower K Γ(A, U) Γ(A, W) :=
+  let : Algebra K Γ(A, U) := (algK f U).toAlgebra
+  let : Algebra K Γ(A, W) := (algK f W).toAlgebra
+  let : Algebra Γ(A, U) Γ(A, W) := φ.toAlgebra
+  have : IsScalarTower K Γ(A, U) Γ(A, W) :=
     IsScalarTower.of_algebraMap_eq' (appLE_comp_constantSections f γ hγ e).symm
 
-  haveI : LocallyOfFiniteType γ := by
+  have : LocallyOfFiniteType γ := by
     have : LocallyOfFiniteType (γ ≫ f) := by rw [hγ]; infer_instance
     exact locallyOfFiniteType_of_comp γ f
   have hft : φ.FiniteType :=
     HasRingHomProperty.appLE @LocallyOfFiniteType γ inferInstance ⟨U, hU⟩ ⟨W, hW⟩ e
-  haveI : Algebra.FiniteType Γ(A, U) Γ(A, W) := hft
+  have : Algebra.FiniteType Γ(A, U) Γ(A, W) := hft
   have hftK : (algK f U).FiniteType := by
     have h1 : (f.appLE ⊤ U le_top).hom.FiniteType :=
       HasRingHomProperty.appLE @LocallyOfFiniteType f inferInstance ⟨⊤, isAffineOpen_top _⟩ ⟨U, hU⟩
         le_top
     exact h1.comp (RingHom.FiniteType.of_surjective _
       (Scheme.ΓSpecIso (CommRingCat.of K)).commRingCatIsoToRingEquiv.symm.surjective)
-  haveI : Algebra.FiniteType K Γ(A, U) := hftK
+  have : Algebra.FiniteType K Γ(A, U) := hftK
 
-  haveI : Algebra.IsAlgebraic Γ(A, U) Γ(A, W) := by
+  have : Algebra.IsAlgebraic Γ(A, U) Γ(A, W) := by
     refine isAlgebraic_of_trdeg_eq K Γ(A, U) Γ(A, W) (appLE_injective γ hsurj e) ?_
-    letI : Algebra K A.functionField := (algebraMapFunctionField f).toAlgebra
+    let : Algebra K A.functionField := (algebraMapFunctionField f).toAlgebra
     rw [trdeg_sections_eq f U hU, trdeg_sections_eq f W hW]
   obtain ⟨r, hr0, hfin⟩ := exists_ne_zero_forall_finite_liesOver Γ(A, U) Γ(A, W)
   refine ⟨r, hr0, fun y hyU hyc hyr => ?_⟩
@@ -308,7 +275,7 @@ theorem exists_forall_finite_fibre_inter [IsIntegral A] [LocallyOfFiniteType f] 
       exact p.2.2
     rw [hU.isOpenImmersion_fromSpec.base_open.injective key]
   have : Finite {p : A | p ∈ W ∧ γ p = y} := by
-    haveI : Finite {Q : PrimeSpectrum Γ(A, W) | Q.asIdeal.comap (algebraMap Γ(A, U) Γ(A, W)) = m} :=
+    have : Finite {Q : PrimeSpectrum Γ(A, W) | Q.asIdeal.comap (algebraMap Γ(A, U) Γ(A, W)) = m} :=
       hF.to_subtype
     exact Finite.of_injective (fun p => (⟨Θ p, hΘmem p⟩ : {Q : PrimeSpectrum Γ(A, W) |
       Q.asIdeal.comap (algebraMap Γ(A, U) Γ(A, W)) = m})) (fun p q h => hΘinj (congrArg Subtype.val h))
@@ -334,15 +301,15 @@ theorem exists_section_mem [IsAlgClosed K] [LocallyOfFiniteType f] (V : A.Opens)
   classical
   obtain ⟨x, hxV⟩ := hV
   obtain ⟨W, hW, hxW, hWV⟩ := exists_isAffineOpen_mem_and_subset hxV
-  haveI : Nonempty W := ⟨⟨x, hxW⟩⟩
-  letI : Algebra K Γ(A, W) := (algK f W).toAlgebra
-  haveI : Algebra.FiniteType K Γ(A, W) := finiteType_algK f hW
+  have : Nonempty W := ⟨⟨x, hxW⟩⟩
+  let : Algebra K Γ(A, W) := (algK f W).toAlgebra
+  have : Algebra.FiniteType K Γ(A, W) := finiteType_algK f hW
   obtain ⟨𝔪, h𝔪⟩ := Ideal.exists_maximal Γ(A, W)
-  letI := Ideal.Quotient.field 𝔪
-  haveI : Algebra.FiniteType K (Γ(A, W) ⧸ 𝔪) :=
+  let := Ideal.Quotient.field 𝔪
+  have : Algebra.FiniteType K (Γ(A, W) ⧸ 𝔪) :=
     Algebra.FiniteType.of_surjective (Ideal.Quotient.mkₐ K 𝔪) (Ideal.Quotient.mkₐ_surjective K 𝔪)
-  haveI : Module.Finite K (Γ(A, W) ⧸ 𝔪) := finite_of_finite_type_of_isJacobsonRing K _
-  haveI : Algebra.IsIntegral K (Γ(A, W) ⧸ 𝔪) := Algebra.IsIntegral.of_finite K _
+  have : Module.Finite K (Γ(A, W) ⧸ 𝔪) := finite_of_finite_type_of_isJacobsonRing K _
+  have : Algebra.IsIntegral K (Γ(A, W) ⧸ 𝔪) := Algebra.IsIntegral.of_finite K _
   have hbij := IsAlgClosed.algebraMap_bijective_of_isIntegral (k := K) (K := Γ(A, W) ⧸ 𝔪)
   let eKS : K ≃+* Γ(A, W) ⧸ 𝔪 := RingEquiv.ofBijective (algebraMap K (Γ(A, W) ⧸ 𝔪)) hbij
   let ψ : Γ(A, W) →+* K := eKS.symm.toRingHom.comp (Ideal.Quotient.mk 𝔪)
@@ -407,7 +374,7 @@ theorem pull_inv {T T' : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of K)}
     (x : SchemeHomOver t f) :
     GoodReductionJacobian.schemeHomOverComp ψ hψ (L.inv t x) =
       L.inv t' (GoodReductionJacobian.schemeHomOverComp ψ hψ x) := by
-  letI := L.pointGroup t'
+  let := L.pointGroup t'
   have h1 : L.mul t' (GoodReductionJacobian.schemeHomOverComp ψ hψ (L.inv t x))
       (GoodReductionJacobian.schemeHomOverComp ψ hψ x) = L.one t' := by
     rw [← L.mul_natural t t' ψ hψ, L.inv_mul_cancel, pull_one]
@@ -421,7 +388,7 @@ include hβ
 
 theorem hom_one {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of K)) :
     (L.one t) ⊚ β = L.one t := by
-  letI := L.pointGroup t
+  let := L.pointGroup t
   have h : (L.one t) ⊚ β = L.mul t ((L.one t) ⊚ β) ((L.one t) ⊚ β) := by
     conv_lhs => rw [← L.one_mul t (L.one t)]
     exact hβ t _ _
@@ -430,7 +397,7 @@ theorem hom_one {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of K)) :
 
 theorem hom_inv {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of K)) (x : SchemeHomOver t f) :
     (L.inv t x) ⊚ β = L.inv t (x ⊚ β) := by
-  letI := L.pointGroup t
+  let := L.pointGroup t
   have h1 : L.mul t ((L.inv t x) ⊚ β) (x ⊚ β) = L.one t := by
     rw [← hβ, L.inv_mul_cancel, hom_one hβ]
   change ((L.inv t x) ⊚ β) * (x ⊚ β) = 1 at h1
@@ -552,7 +519,7 @@ theorem Ψ_Φ : Ψ L hβ t ξ ≫ Φ L hβ t ξ = 𝟙 _ := by
     have h' := congrArg Subtype.val h
     change Ψ L hβ t ξ ≫ (L.mul _ (k₀ L t) (x₀ L t ξ)).1 = _ at h'
     rw [h', Ψ_pull_k₀, Ψ_pull_x₀]
-    letI := L.pointGroup (t₁ t ξ (β := β))
+    let := L.pointGroup (t₁ t ξ (β := β))
     change ((q₁ t ξ (β := β)) * (x₁ t ξ (β := β))⁻¹ * (x₁ t ξ (β := β))).1 = _
     rw [inv_mul_cancel_right]
     rfl
@@ -583,7 +550,7 @@ theorem Φ_Ψ : Φ L hβ t ξ ≫ Ψ L hβ t ξ = 𝟙 _ := by
       have h' := congrArg Subtype.val h
       change Φ L hβ t ξ ≫ (L.mul _ (q₁ t ξ) (L.inv _ (x₁ t ξ))).1 = _ at h'
       rw [h', pull_inv, Φ_pull_q₁, Φ_pull_x₁]
-      letI := L.pointGroup (t₀ L t (β := β))
+      let := L.pointGroup (t₀ L t (β := β))
       change ((k₀ L t (β := β)) * (x₀ L t ξ) * (x₀ L t ξ)⁻¹).1 = _
       rw [mul_inv_cancel_right]
       rfl
@@ -612,22 +579,22 @@ theorem exists_open_forall_finite_fibre [IsIntegral A] [IsProper f] (γ : A ⟶ 
     (hsurj : Function.Surjective γ) :
     ∃ V : A.Opens, (V : Set A).Nonempty ∧ ∀ y ∈ V, IsClosed ({y} : Set A) → (γ ⁻¹' {y}).Finite := by
   classical
-  haveI : IsProper γ := by
+  have : IsProper γ := by
     have : IsProper (γ ≫ f) := by rw [hγ]; infer_instance
     exact IsProper.of_comp γ f
 
-  haveI : Nonempty A := by
+  have : Nonempty A := by
     by_contra h
     rw [not_nonempty_iff] at h
     exact (IrreducibleSpace.toNonempty (X := A)).elim fun a => h.elim a
   obtain ⟨x₀⟩ := (inferInstance : Nonempty A)
   obtain ⟨U, hU, hx₀U, -⟩ := exists_isAffineOpen_mem_and_subset (x := x₀) (U := ⊤) trivial
-  haveI : Nonempty U := ⟨⟨x₀, hx₀U⟩⟩
+  have : Nonempty U := ⟨⟨x₀, hx₀U⟩⟩
 
   have hc : IsCompact ((γ ⁻¹ᵁ U : A.Opens) : Set A) :=
     QuasiCompact.isCompact_preimage (f := γ) _ U.isOpen hU.isCompact
   obtain ⟨S, hSfin, hSU⟩ := isCompact_iff_finite_and_eq_biUnion_affineOpens.mp hc
-  haveI : Finite S := hSfin.to_subtype
+  have : Finite S := hSfin.to_subtype
   have hWle : ∀ W : S, (W.1.1 : A.Opens) ≤ γ ⁻¹ᵁ U := by
     intro W
     rw [hSU]
@@ -637,17 +604,17 @@ theorem exists_open_forall_finite_fibre [IsIntegral A] [IsProper f] (γ : A ⟶ 
     intro W
     by_cases hne : ((W.1.1 : A.Opens) : Set A).Nonempty
     · obtain ⟨w, hw⟩ := hne
-      haveI : Nonempty (W.1.1 : A.Opens) := ⟨⟨w, hw⟩⟩
+      have : Nonempty (W.1.1 : A.Opens) := ⟨⟨w, hw⟩⟩
       exact exists_forall_finite_fibre_inter f γ hγ hsurj hU W.1.2 (hWle W)
     · refine ⟨1, one_ne_zero, fun y _ _ _ => ?_⟩
       have h0 : {p : A | p ∈ (W.1.1 : A.Opens) ∧ γ p = y} = ∅ := by
         ext p
-        simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false, not_and]
+        simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false, not_and]
         intro hp
         exact absurd ⟨p, hp⟩ hne
       rw [h0]; exact Set.finite_empty
   choose r hr0 hrfin using key
-  haveI : Fintype S := Fintype.ofFinite S
+  have : Fintype S := Fintype.ofFinite S
   let rr : Γ(A, U) := ∏ W : S, r W
   have hrr0 : rr ≠ 0 := Finset.prod_ne_zero_iff.mpr fun W _ => hr0 W
   have hrrle : ∀ W : S, A.basicOpen rr ≤ A.basicOpen (r W) := by
@@ -679,9 +646,9 @@ theorem isFinite_endKerStr (L : RelativeGroupLaw K f) (hA : AbelianSchemePropert
     {γ : SchemeHomOver f f} (hγ : IsHom L γ) (hsurj : Function.Surjective γ.1) :
     IsFinite (L.endKerStr γ) := by
   classical
-  haveI : IsProper f := hA.proper
-  haveI : IsIntegral A := AbelianSchemePropertyBundle.isIntegral_of_field hA
-  haveI : IsProper γ.1 := by
+  have : IsProper f := hA.proper
+  have : IsIntegral A := AbelianSchemePropertyBundle.isIntegral_of_field hA
+  have : IsProper γ.1 := by
     have : IsProper (γ.1 ≫ f) := by rw [γ.2]; infer_instance
     exact IsProper.of_comp γ.1 f
 
@@ -696,7 +663,7 @@ theorem isFinite_endKerStr (L : RelativeGroupLaw K f) (hA : AbelianSchemePropert
   let y : A := γ.1 (a pt)
   have hyV : y ∈ V := haV pt
 
-  haveI hci : IsClosedImmersion (a ≫ γ.1) := by
+  have hci : IsClosedImmersion (a ≫ γ.1) := by
     have : IsClosedImmersion ((a ≫ γ.1) ≫ f) := by
       rw [Category.assoc, γ.2, haf]; infer_instance
     exact IsClosedImmersion.of_comp (a ≫ γ.1) f
@@ -713,7 +680,7 @@ theorem isFinite_endKerStr (L : RelativeGroupLaw K f) (hA : AbelianSchemePropert
   have hfin : (γ.1 ⁻¹' {y}).Finite := hVfin y hyV hyc
 
   let ξ : SchemeHomOver (𝟙 (Spec (CommRingCat.of K))) f := ⟨a, by rw [haf]⟩
-  haveI : Finite (P₁ (𝟙 _) ξ (β := γ)) := by
+  have : Finite (P₁ (𝟙 _) ξ (β := γ)) := by
     have hinj : Function.Injective (pullback.fst γ.1 (ξ.1 ≫ γ.1)) :=
       (pullback.fst γ.1 (ξ.1 ≫ γ.1)).isClosedEmbedding.injective
     have hsub : Set.range (pullback.fst γ.1 (ξ.1 ≫ γ.1)) ⊆ γ.1 ⁻¹' {y} := by
@@ -722,23 +689,23 @@ theorem isFinite_endKerStr (L : RelativeGroupLaw K f) (hA : AbelianSchemePropert
       rw [← Scheme.Hom.comp_apply, pullback.condition, Scheme.Hom.comp_apply,
         Subsingleton.elim (pullback.snd γ.1 (ξ.1 ≫ γ.1) z) pt]
       rfl
-    haveI : Finite (Set.range (pullback.fst γ.1 (ξ.1 ≫ γ.1))) := (hfin.subset hsub).to_subtype
+    have : Finite (Set.range (pullback.fst γ.1 (ξ.1 ≫ γ.1))) := (hfin.subset hsub).to_subtype
     exact Finite.of_injective_finite_range hinj
 
-  haveI : Finite (P₀ L (𝟙 _) (β := γ)) := Finite.of_injective _ (Φ_injective L hγ (𝟙 _) ξ)
-  haveI : Finite (L.endKer γ) := by
+  have : Finite (P₀ L (𝟙 _) (β := γ)) := Finite.of_injective _ (Φ_injective L hγ (𝟙 _) ξ)
+  have : Finite (L.endKer γ) := by
     refine Finite.of_surjective (pullback.fst (L.endKerStr γ) (𝟙 (Spec (CommRingCat.of K)))) ?_
     intro z
     obtain ⟨w, hw, -⟩ := Scheme.Pullback.exists_preimage_pullback (f := L.endKerStr γ)
       (g := 𝟙 (Spec (CommRingCat.of K))) z ((L.endKerStr γ) z) (by rfl)
     exact ⟨w, hw⟩
 
-  haveI : LocallyOfFiniteType γ.1 := inferInstance
-  haveI : IsProper (L.endKerStr γ) :=
+  have : LocallyOfFiniteType γ.1 := inferInstance
+  have : IsProper (L.endKerStr γ) :=
     MorphismProperty.pullback_snd (P := @IsProper) γ.1 _ inferInstance
-  haveI : LocallyOfFiniteType (L.endKerStr γ) :=
+  have : LocallyOfFiniteType (L.endKerStr γ) :=
     MorphismProperty.pullback_snd (P := @LocallyOfFiniteType) γ.1 _ inferInstance
-  haveI : LocallyQuasiFinite (L.endKerStr γ) :=
+  have : LocallyQuasiFinite (L.endKerStr γ) :=
     LocallyQuasiFinite.of_finite_preimage_singleton _ fun _ => Set.toFinite _
   exact IsFinite.of_isProper_of_locallyQuasiFinite _
 
@@ -1360,7 +1327,7 @@ def liftIrreducibleCloseds {B : Set V} (t : Set V) (htB : t ⊆ B) (ht : IsIrred
     have : (Subtype.val ⁻¹' t : Set B) = range (inclusion htB) := by
       rw [range_inclusion]; rfl
     rw [this, ← image_univ]
-    haveI := Subtype.irreducibleSpace ht
+    have := Subtype.irreducibleSpace ht
     exact (IrreducibleSpace.isIrreducible_univ t).image _ (continuous_inclusion htB).continuousOn
   isClosed' := htc.preimage continuous_subtype_val
 
@@ -1635,13 +1602,13 @@ theorem comb_single [DecidableEq ι] (i : ι) : comb π σ (Pi.single i 1) = σ 
 noncomputable def vanishingAt (hM : Scheme.Modules.IsInvertible M) (x : X) : Submodule k (ι → k) where
   carrier := {c | x ∈ (zeroSchemeIdeal (comb π σ c)).support}
   zero_mem' := by
-    simp only [Set.mem_setOf_eq, comb_zero]
+    simp only [Set.mem_ofPred_eq, comb_zero]
     exact mem_support_zeroSchemeIdeal_zero x
   add_mem' := fun {c d} hc hd => by
-    simp only [Set.mem_setOf_eq, comb_add]
+    simp only [Set.mem_ofPred_eq, comb_add]
     exact support_inf_le_support_add hM _ _ ⟨hc, hd⟩
   smul_mem' := fun a c hc => by
-    simp only [Set.mem_setOf_eq, comb_smul]
+    simp only [Set.mem_ofPred_eq, comb_smul]
     exact support_le_support_unitEnd_comp _ _ hc
 
 theorem mem_vanishingAt (hM : Scheme.Modules.IsInvertible M) (x : X) (c : ι → k) :
@@ -1933,8 +1900,8 @@ section Geometry
 variable {K : Type u} [Field K] {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of K)}
 
 theorem isNoetherian [IsProper f] : IsNoetherian A := by
-  haveI : IsLocallyNoetherian A := LocallyOfFiniteType.isLocallyNoetherian f
-  haveI : CompactSpace A := QuasiCompact.compactSpace_of_compactSpace f
+  have : IsLocallyNoetherian A := LocallyOfFiniteType.isLocallyNoetherian f
+  have : CompactSpace A := QuasiCompact.compactSpace_of_compactSpace f
   exact {}
 
 theorem dim_lt_of_ne_univ [IrreducibleSpace A] (g : ℕ) [SmoothOfRelativeDimension g f]
@@ -1949,7 +1916,7 @@ theorem dim_lt_of_ne_univ [IrreducibleSpace A] (g : ℕ) [SmoothOfRelativeDimens
   exact ENat.WithBot.add_one_le_natCast_iff.mp h
 
 private theorem _root_.NonIsogenyDegree.isClosed_range [IsProper f] (γ : SchemeHomOver f f) : IsClosed (Set.range γ.1.base) := by
-  haveI : IsProper γ.1 := by
+  have : IsProper γ.1 := by
     have : IsProper (γ.1 ≫ f) := by rw [γ.2]; infer_instance
     exact IsProper.of_comp γ.1 f
   exact γ.1.isClosedMap.isClosed_range
@@ -2001,7 +1968,7 @@ theorem supportedIn_top (G : OModulePresheaf f) : G.SupportedIn ⊤ := by
   intro U hU
   have hU' : (U.1 : Set A) = ∅ := by simpa [Closeds.coe_top, Set.inter_univ] using hU
   have hbot : U.1 = ⊥ := TopologicalSpace.Opens.ext (by simpa using hU')
-  haveI : Subsingleton Γ(A, U.1) := subsingleton_sections_of_eq_bot U.1 hbot
+  have : Subsingleton Γ(A, U.1) := subsingleton_sections_of_eq_bot U.1 hbot
   exact Module.subsingleton Γ(A, U.1) _
 
 theorem main (L : RelativeGroupLaw K f) (hA : AbelianSchemePropertyBundle K f)
@@ -2017,20 +1984,20 @@ theorem main (L : RelativeGroupLaw K f) (hA : AbelianSchemePropertyBundle K f)
         (((Scheme.Modules.pullback γ.1).obj 𝓛).tensorPow m)).eulerChar 𝒦 : ℚ) = p.eval (m : ℚ)) :
     p.coeff g = 0 := by
   classical
-  haveI : IsProper f := hA.proper
-  haveI : IsIntegral A := AbelianSchemePropertyBundle.isIntegral_of_field hA
-  haveI : IsNoetherian A := isNoetherian (f := f)
+  have : IsProper f := hA.proper
+  have : IsIntegral A := AbelianSchemePropertyBundle.isIntegral_of_field hA
+  have : IsNoetherian A := isNoetherian (f := f)
 
   set B : Set A := Set.range γ.1.base with hBdef
   have hBcl : IsClosed B := isClosed_range γ
   have hBne : B ≠ Set.univ := by
     intro hB
-    haveI : Surjective γ.1 := ⟨Set.range_eq_univ.mp hB⟩
+    have : Surjective γ.1 := ⟨Set.range_eq_univ.mp hB⟩
     exact hker (RelativeGroupLaw.isFinite_endKerStr_of_surjective K f L hA γ hγ)
   have hBdim : topologicalKrullDim B < g := dim_lt_of_ne_univ (f := f) g B hBcl hBne
 
   obtain ⟨𝓗, h𝓗, N, 𝔓, hfin⟩ := AbelianSchemePropertyBundle.exists_isInvertible_finiteBySections K f hA
-  haveI : IsFinite 𝔓.toProj := hfin
+  have : IsFinite 𝔓.toProj := hfin
   obtain ⟨a₀, ha₀⟩ :=
     Scheme.Modules.ProjPresentation.exists_forall_le_forall_exists_notMem_support_zeroSchemeIdeal_tensor_tensorPow
       f 𝔓 𝓛 h𝓛

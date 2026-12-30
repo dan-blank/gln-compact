@@ -1,12 +1,9 @@
 import Mathlib.AlgebraicGeometry.Morphisms.FinitePresentation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ThetaGroups.AdaptedFrame
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Basic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ClosedImmersions.FinitelyGeneratedIdeal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjPresentation.LinearChangeOfSections
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.LinearMapBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.BaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.LinearMapStructureMorphism
 section
 namespace FermatProofs.S_AlgebraicGeometry_locallyOfFinitePresentation_of_comp_of_locallyOfFiniteType
 
@@ -89,24 +86,24 @@ theorem solution
 
   let p₀ : (Spec (CommRingCat.of S)) ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (N + 1)) S) :=
     (X.L.one (𝟙 (Spec (CommRingCat.of S)))).1 ≫ X.frame.toProj ≫ ProjSpace.linMap S N U hU
-  haveI : IsClosedImmersion X.frame.toProj := X.frame_isClosedImmersion
-  haveI : Smooth X.f := X.bundle.smooth
-  haveI : LocallyOfFinitePresentation X.frame.toProj :=
+  have : IsClosedImmersion X.frame.toProj := X.frame_isClosedImmersion
+  have : Smooth X.f := X.bundle.smooth
+  have : LocallyOfFinitePresentation X.frame.toProj :=
     AlgebraicGeometry.locallyOfFinitePresentation_of_comp_of_locallyOfFiniteType
       (g := ProjSpace.π S N) (by rw [X.frame.toProj_π]; infer_instance) inferInstance
-  haveI : IsClosedImmersion (pullback.fst p₀ X.frame.toProj) := inferInstance
-  haveI : LocallyOfFinitePresentation (pullback.fst p₀ X.frame.toProj) := inferInstance
+  have : IsClosedImmersion (pullback.fst p₀ X.frame.toProj) := inferInstance
+  have : LocallyOfFinitePresentation (pullback.fst p₀ X.frame.toProj) := inferInstance
   obtain ⟨J, hJfg, hJ⟩ :=
     AlgebraicGeometry.IsClosedImmersion.exists_ideal_fg_forall_exists_comp_eq_specMap_iff_map_eq_bot (pullback.fst p₀ X.frame.toProj)
   refine ⟨J, hJfg, ?_⟩
   intro T _ φ Y hY P' hP'σ
-  letI : Algebra S T := φ.toAlgebra
+  let : Algebra S T := φ.toAlgebra
   rw [← hJ T φ]
   obtain ⟨gA, hg, hhom, hP, -, hι⟩ := hY
   have hPB := AlgebraicGeometry.ProjSpace.isPullback_map S T N
 
   have one_gA : (Y.L.one (𝟙 (Spec (CommRingCat.of T)))).1 ≫ gA = Spec.map (CommRingCat.ofHom φ) ≫ (X.L.one (𝟙 (Spec (CommRingCat.of S)))).1 := by
-    letI : Group (SchemeHomOver (𝟙 (Spec (CommRingCat.of T)) ≫ Spec.map (CommRingCat.ofHom φ)) X.f) := X.L.pointGroup _
+    let : Group (SchemeHomOver (𝟙 (Spec (CommRingCat.of T)) ≫ Spec.map (CommRingCat.ofHom φ)) X.f) := X.L.pointGroup _
     have h11 := hhom (𝟙 _) (Y.L.one _) (Y.L.one _)
     rw [Y.L.one_mul] at h11
     let a : SchemeHomOver (𝟙 (Spec (CommRingCat.of T)) ≫ Spec.map (CommRingCat.ofHom φ)) X.f :=

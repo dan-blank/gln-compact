@@ -77,8 +77,8 @@ noncomputable def overlapAwayLift : Away 𝒜 (XX i * XX j) →+* B :=
     (g := ψi.toRingHom) (isUnit_ψi_elem R n a i j hj ψi hψi)
 
 theorem overlapAwayLift_mapI (z : Away 𝒜 (XX i)) : overlapAwayLift R n a i j hj ψi hψi (mapI R n i j z) = ψi z := by
-  letI := (mapI R n i j).toAlgebra
-  letI := Away.isLocalization_mul (ProjSpace.X_mem_one R n i) (ProjSpace.X_mem_one R n j)
+  let := (mapI R n i j).toAlgebra
+  let := Away.isLocalization_mul (ProjSpace.X_mem_one R n i) (ProjSpace.X_mem_one R n j)
     (rfl : XX i * XX j = XX i * XX j) one_ne_zero
   exact IsLocalization.Away.lift_eq (S := Away 𝒜 (XX i * XX j))
     (Away.isLocalizationElem (ProjSpace.X_mem_one R n i) (ProjSpace.X_mem_one R n j))

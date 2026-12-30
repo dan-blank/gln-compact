@@ -1,19 +1,5 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModel.WeakNeronModel
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModel.SmoothnessDefect
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.MappingProperty
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.NeronModels.SmoothnessDefectZero
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.NeronModels.SmoothnessDefectDecrease
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Morphisms.SmoothLocusFlatBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.NeronModels.ExtensionFromLocalExtensions
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.NeronModels.JacobianDiagonalDifferenceOpen
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.NeronModels.JacobianExtensionOfDiagonalDifference
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.NeronModels.GenericFibreRestrictionInjective
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.NeronModels.MappingPropertyQuasiCompact
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.EndomorphismExtension
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.NeronModels.GroupModelHenselian
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.RelativeGroupLaw.JacobianCommutativeOfGenericFibre
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.Rigidity.JacobianProperIntegralCommutative
@@ -322,15 +308,15 @@ theorem false_of_badDatum [IsProper f] (hcov : ⨆ i, U i = ⊤)
     (d : ∀ c : {c : R // c ≠ 0}, BadDatum K f U s c.1) : False := by
   classical
 
-  haveI : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
+  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
   let 𝒲 := X.affineCover.finiteSubcover
   let W : 𝒲.I₀ → X.Opens := fun j => (𝒲.f j).opensRange
   have hWaff : ∀ j, IsAffineOpen (W j) := fun j => isAffineOpen_opensRange (𝒲.f j)
   have hWcov : ⨆ j, W j = ⊤ := 𝒲.iSup_opensRange
 
-  haveI : Nonempty {c : R // c ≠ 0} := ⟨⟨1, one_ne_zero⟩⟩
+  have : Nonempty {c : R // c ≠ 0} := ⟨⟨1, one_ne_zero⟩⟩
   let F : Filter {c : R // c ≠ 0} := ⨅ c₀ : {c : R // c ≠ 0}, 𝓟 {c | c₀.1 ∣ c.1}
-  haveI hF : F.NeBot := by
+  have hF : F.NeBot := by
     refine Filter.iInf_neBot_of_directed' ?_ (fun c₀ => Filter.principal_neBot_iff.mpr ⟨c₀, dvd_rfl⟩)
     intro c₁ c₂
     refine ⟨⟨c₁.1 * c₂.1, mul_ne_zero c₁.2 c₂.2⟩, ?_, ?_⟩
@@ -380,7 +366,7 @@ theorem false_of_badDatum [IsProper f] (hcov : ⨆ i, U i = ⊤)
   let ev : Γ(X, W j₀) → Π c : {c : R // c ≠ 0}, Lc c := fun g c =>
     if h : ⊤ ≤ (d c).a ⁻¹ᵁ W j₀ then evalHom (d c).a (W j₀) h g else 0
   have hev : ∀ (g) (c : {c : R // c ≠ 0}) (h : ⊤ ≤ (d c).a ⁻¹ᵁ W j₀), ev g c = evalHom (d c).a (W j₀) h g :=
-    fun g c h => dif_pos h
+    fun g c h => dite_eq_left h
   let Φ : Γ(X, W j₀) →+* Lu :=
     { toFun := fun g => cls Lc 𝔘 (ev g)
       map_one' := by
@@ -936,7 +922,7 @@ theorem catchesIndexOnePoints_family [IsLocalRing R]
     change (pointGenericFibre _).1 ≫ (isPullback_member hs hc i).isoPullback.inv ≫ (hU i).fromSpec = a.1
     rw [eq_specMap_evalHom_comp_fromSpec a.1 (hU i) h, ← Category.assoc]
     congr 1
-    haveI := mono_coordToMember hs hc i
+    have := mono_coordToMember hs hc i
     rw [← cancel_mono (coordToMember K gK U s c i), Category.assoc,
       (isPullback_member hs hc i).isoPullback_inv_fst]
     rw [pointGenericFibre_coe_comp_fst]
@@ -962,7 +948,7 @@ theorem solution
         LocallyOfFiniteType (M.str i) ∧ QuasiCompact (M.str i)) ∧
       M.CatchesIndexOnePoints := by
 
-  haveI : CompactSpace AK := QuasiCompact.compactSpace_of_compactSpace gK
+  have : CompactSpace AK := QuasiCompact.compactSpace_of_compactSpace gK
   let 𝒱 := AK.affineCover.finiteSubcover
   let U : 𝒱.I₀ → AK.Opens := fun j => (𝒱.f j).opensRange
   have hU : ∀ j, IsAffineOpen (U j) := fun j => isAffineOpen_opensRange (𝒱.f j)
@@ -1272,7 +1258,7 @@ theorem exists_comp_comp_eq_pow_smul {n m : ℕ}
     [Module.Projective B (B ⊗[A] ((Fin n → A) ⧸ LinearMap.range N))] :
     ∃ (c : ℕ) (H : (Fin n → A) →ₗ[A] (Fin m → A)), N ∘ₗ H ∘ₗ N = (π ^ c) • N := by
   classical
-  haveI : Module.Projective B ((B ⊗[A] (Fin n → A)) ⧸ LinearMap.range (N.baseChange B)) :=
+  have : Module.Projective B ((B ⊗[A] (Fin n → A)) ⧸ LinearMap.range (N.baseChange B)) :=
     Module.Projective.of_equiv (baseChangeCokerEquiv B N).symm
   obtain ⟨HB, hHB⟩ := exists_comp_comp_eq_self_of_projective_coker (A := B) (N.baseChange B)
   obtain ⟨c, H₀, hH₀⟩ := exists_pow_smul_eq_baseChange π B HB
@@ -1323,8 +1309,8 @@ theorem exists_bound_length_torsion_baseChange_kaehlerDifferential
       Irreducible (algebraMap A S (algebraMap R A π)) →
       Module.length S (Submodule.torsion S (S ⊗[A] Ω[A⁄R])) ≤ C := by
   classical
-  haveI : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing R A
-  haveI : Module.FinitePresentation A Ω[A⁄R] := Module.finitePresentation_of_finite A _
+  have : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing R A
+  have : Module.FinitePresentation A Ω[A⁄R] := Module.finitePresentation_of_finite A _
   obtain ⟨n, K, e, hK⟩ := Module.FinitePresentation.exists_fin A Ω[A⁄R]
   obtain ⟨m, s, hs⟩ := Submodule.fg_iff_exists_fin_generating_family.mp hK
   let N : (Fin m → A) →ₗ[A] (Fin n → A) := Fintype.linearCombination A s
@@ -1332,7 +1318,7 @@ theorem exists_bound_length_torsion_baseChange_kaehlerDifferential
 
   let eN : ((Fin n → A) ⧸ LinearMap.range N) ≃ₗ[A] Ω[A⁄R] :=
     (Submodule.quotEquivOfEq _ _ hN).trans e.symm
-  haveI : Module.Projective B (B ⊗[A] ((Fin n → A) ⧸ LinearMap.range N)) :=
+  have : Module.Projective B (B ⊗[A] ((Fin n → A) ⧸ LinearMap.range N)) :=
     Module.Projective.of_equiv (eN.baseChange A B _ _ ).symm
   obtain ⟨c, H, hH⟩ := exists_comp_comp_eq_pow_smul (algebraMap R A π) B N
   refine ⟨n * c, fun S _ _ _ _ hπ => ?_⟩
@@ -1377,21 +1363,21 @@ theorem smoothnessDefect_eq_length_torsion_global [IsAffine X] :
   rw [smoothnessDefect_def]
 
   set x : X := a (IsLocalRing.closedPoint R') with hx
-  letI iRA : Algebra R Γ(X, ⊤) := globalAlgebra f
-  letI iAR' : Algebra Γ(X, ⊤) R' := globalPointAlgebra a
-  letI iRO : Algebra R (X.presheaf.stalk x) := stalkAlgebra f x
-  letI iOR' : Algebra (X.presheaf.stalk x) R' := pointAlgebra a
-  letI iAO : Algebra Γ(X, ⊤) (X.presheaf.stalk x) :=
+  let iRA : Algebra R Γ(X, ⊤) := globalAlgebra f
+  let iAR' : Algebra Γ(X, ⊤) R' := globalPointAlgebra a
+  let iRO : Algebra R (X.presheaf.stalk x) := stalkAlgebra f x
+  let iOR' : Algebra (X.presheaf.stalk x) R' := pointAlgebra a
+  let iAO : Algebra Γ(X, ⊤) (X.presheaf.stalk x) :=
     TopCat.Presheaf.algebra_section_stalk X.presheaf (⟨x, trivial⟩ : (⊤ : X.Opens))
-  haveI : IsScalarTower R Γ(X, ⊤) (X.presheaf.stalk x) :=
+  have : IsScalarTower R Γ(X, ⊤) (X.presheaf.stalk x) :=
     IsScalarTower.of_algebraMap_eq' rfl
-  haveI : IsScalarTower Γ(X, ⊤) (X.presheaf.stalk x) R' :=
+  have : IsScalarTower Γ(X, ⊤) (X.presheaf.stalk x) R' :=
     IsScalarTower.of_algebraMap_eq' rfl
 
-  haveI : IsLocalization.AtPrime (X.presheaf.stalk x)
+  have : IsLocalization.AtPrime (X.presheaf.stalk x)
       ((isAffineOpen_top X).primeIdealOf (⟨x, trivial⟩ : (⊤ : X.Opens))).asIdeal :=
     (isAffineOpen_top X).isLocalization_stalk ⟨x, trivial⟩
-  haveI : Algebra.FormallyEtale Γ(X, ⊤) (X.presheaf.stalk x) :=
+  have : Algebra.FormallyEtale Γ(X, ⊤) (X.presheaf.stalk x) :=
     Algebra.FormallyEtale.of_isLocalization
       (((isAffineOpen_top X).primeIdealOf (⟨x, trivial⟩ : (⊤ : X.Opens))).asIdeal.primeCompl)
 
@@ -1431,8 +1417,8 @@ theorem algebraMap_globalPointAlgebra_globalAlgebra [Algebra R R']
     (letI : Algebra R Γ(X, ⊤) := globalAlgebra f
      letI : Algebra Γ(X, ⊤) R' := globalPointAlgebra a
      algebraMap Γ(X, ⊤) R' (algebraMap R Γ(X, ⊤) r)) = algebraMap R R' r := by
-  letI iRA : Algebra R Γ(X, ⊤) := globalAlgebra f
-  letI iAR' : Algebra Γ(X, ⊤) R' := globalPointAlgebra a
+  let iRA : Algebra R Γ(X, ⊤) := globalAlgebra f
+  let iAR' : Algebra Γ(X, ⊤) R' := globalPointAlgebra a
   change (Scheme.stalkClosedPointTo a).hom ((X.presheaf.germ ⊤ (a (IsLocalRing.closedPoint R')) trivial).hom
     (f.appTop.hom ((Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom r))) = algebraMap R R' r
 
@@ -1453,7 +1439,7 @@ theorem algebraMap_globalPointAlgebra_globalAlgebra [Algebra R R']
     have h3 := Scheme.germ_stalkClosedPointTo_Spec (CommRingCat.ofHom (algebraMap R R'))
     have := congrArg (fun φ : (Spec (CommRingCat.of R)).presheaf.obj (Opposite.op ⊤) ⟶ CommRingCat.of R' =>
       φ.hom s) h3
-    simp only [CommRingCat.comp_apply, CommRingCat.hom_ofHom] at this
+    simp only [] at this
     exact this
   refine (key (a ≫ f) ha _).trans ?_
   rw [← CommRingCat.comp_apply, Iso.inv_hom_id, CommRingCat.id_apply]
@@ -1499,7 +1485,7 @@ abbrev globalAlgebra' : Algebra R Γ(X, ⊤) :=
 theorem eq_isoSpec_hom_comp_Spec_map [IsAffine X] :
     (letI : Algebra R Γ(X, ⊤) := globalAlgebra' f
      f = X.isoSpec.hom ≫ Spec.map (CommRingCat.ofHom (algebraMap R Γ(X, ⊤)))) := by
-  letI : Algebra R Γ(X, ⊤) := globalAlgebra' f
+  let : Algebra R Γ(X, ⊤) := globalAlgebra' f
   have h1 : CommRingCat.ofHom (algebraMap R Γ(X, ⊤)) =
       (Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫ f.appTop := rfl
   rw [h1, Spec.map_comp, ← Category.assoc, Scheme.isoSpec_hom_naturality, Scheme.isoSpec_Spec_hom,
@@ -1509,9 +1495,9 @@ theorem projective_baseChange_kaehlerDifferential_of_smooth_genericFibre [IsAffi
     (hK : Smooth (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap R K))))) :
     (letI : Algebra R Γ(X, ⊤) := globalAlgebra' f
      Module.Projective (Γ(X, ⊤) ⊗[R] K) ((Γ(X, ⊤) ⊗[R] K) ⊗[Γ(X, ⊤)] Ω[Γ(X, ⊤)⁄R])) := by
-  letI : Algebra R Γ(X, ⊤) := globalAlgebra' f
+  let : Algebra R Γ(X, ⊤) := globalAlgebra' f
   set A : Type u := Γ(X, ⊤) with hA
-  letI : Algebra K (A ⊗[R] K) := Algebra.TensorProduct.rightAlgebra
+  let : Algebra K (A ⊗[R] K) := Algebra.TensorProduct.rightAlgebra
 
   have hf := eq_isoSpec_hom_comp_Spec_map f
   have hf' : Spec.map (CommRingCat.ofHom (algebraMap R A)) ≫ 𝟙 _ = X.isoSpec.inv ≫ f := by
@@ -1523,7 +1509,7 @@ theorem projective_baseChange_kaehlerDifferential_of_smooth_genericFibre [IsAffi
       (Spec.map (CommRingCat.ofHom (algebraMap R K))) =
       m ≫ pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap R K))) := by
     rw [pullback.lift_snd, Category.comp_id]
-  haveI := hK
+  have := hK
   have h2 : Smooth (pullback.snd (Spec.map (CommRingCat.ofHom (algebraMap R A)))
       (Spec.map (CommRingCat.ofHom (algebraMap R K)))) := by
     rw [hm]; infer_instance
@@ -1540,9 +1526,9 @@ theorem projective_baseChange_kaehlerDifferential_of_smooth_genericFibre [IsAffi
   have h4 : RingHom.Smooth ((Algebra.TensorProduct.includeRight (R := R) (A := A) (B := K) : K →ₐ[R] A ⊗[R] K) : K →+* A ⊗[R] K) :=
     (HasRingHomProperty.Spec_iff (P := @Smooth)).mp h3
   have h5 : Algebra.Smooth K (A ⊗[R] K) := h4
-  haveI : Algebra.FormallySmooth K (A ⊗[R] K) := h5.formallySmooth
-  haveI : Module.Projective (A ⊗[R] K) Ω[A ⊗[R] K⁄K] := Algebra.FormallySmooth.projective_kaehlerDifferential
-  haveI : Algebra.IsPushout R K A (A ⊗[R] K) := Algebra.IsPushout.symm inferInstance
+  have : Algebra.FormallySmooth K (A ⊗[R] K) := h5.formallySmooth
+  have : Module.Projective (A ⊗[R] K) Ω[A ⊗[R] K⁄K] := Algebra.FormallySmooth.projective_kaehlerDifferential
+  have : Algebra.IsPushout R K A (A ⊗[R] K) := Algebra.IsPushout.symm inferInstance
   exact Module.Projective.of_equiv (KaehlerDifferential.tensorKaehlerEquiv R K A (A ⊗[R] K)).symm
 
 end GenericFibreSmooth
@@ -1575,27 +1561,27 @@ theorem smoothnessDefect_comp_eq {R : Type u} [CommRing R] {U X : Scheme.{u}} (g
   change _ = (letI : Algebra R (X.presheaf.stalk (g p)) := stalkAlgebra f (g p)
     letI : Algebra (X.presheaf.stalk (g p)) R' := pointAlgebra (a ≫ g)
     Module.length R' (Submodule.torsion R' (R' ⊗[X.presheaf.stalk (g p)] Ω[X.presheaf.stalk (g p)⁄R])))
-  letI iRO : Algebra R (X.presheaf.stalk (g p)) := stalkAlgebra f (g p)
-  letI iOR' : Algebra (X.presheaf.stalk (g p)) R' := pointAlgebra (a ≫ g)
-  letI iRO' : Algebra R (U.presheaf.stalk p) := stalkAlgebra (g ≫ f) p
-  letI iO'R' : Algebra (U.presheaf.stalk p) R' := pointAlgebra a
-  letI iOO' : Algebra (X.presheaf.stalk (g p)) (U.presheaf.stalk p) := (g.stalkMap p).hom.toAlgebra
-  haveI : IsScalarTower R (X.presheaf.stalk (g p)) (U.presheaf.stalk p) :=
+  let iRO : Algebra R (X.presheaf.stalk (g p)) := stalkAlgebra f (g p)
+  let iOR' : Algebra (X.presheaf.stalk (g p)) R' := pointAlgebra (a ≫ g)
+  let iRO' : Algebra R (U.presheaf.stalk p) := stalkAlgebra (g ≫ f) p
+  let iO'R' : Algebra (U.presheaf.stalk p) R' := pointAlgebra a
+  let iOO' : Algebra (X.presheaf.stalk (g p)) (U.presheaf.stalk p) := (g.stalkMap p).hom.toAlgebra
+  have : IsScalarTower R (X.presheaf.stalk (g p)) (U.presheaf.stalk p) :=
     IsScalarTower.of_algebraMap_eq' (by
       apply RingHom.ext
       intro r
       change stalkAlgebraMap (g ≫ f) p r = (g.stalkMap p).hom (stalkAlgebraMap f (g p) r)
       rw [stalkAlgebraMap_apply, stalkAlgebraMap_apply, Scheme.Hom.germ_stalkMap_apply g ⊤ p trivial]
       rfl)
-  haveI : IsScalarTower (X.presheaf.stalk (g p)) (U.presheaf.stalk p) R' :=
+  have : IsScalarTower (X.presheaf.stalk (g p)) (U.presheaf.stalk p) R' :=
     IsScalarTower.of_algebraMap_eq' (by
       change (Scheme.stalkClosedPointTo (a ≫ g)).hom = (Scheme.stalkClosedPointTo a).hom.comp (g.stalkMap p).hom
       rw [Scheme.stalkClosedPointTo_comp]
       rfl)
-  haveI : IsLocalization.Away (1 : X.presheaf.stalk (g p)) (U.presheaf.stalk p) :=
+  have : IsLocalization.Away (1 : X.presheaf.stalk (g p)) (U.presheaf.stalk p) :=
     IsLocalization.away_of_isUnit_of_bijective _ isUnit_one
       (ConcreteCategory.bijective_of_isIso (g.stalkMap p))
-  haveI : Algebra.FormallyEtale (X.presheaf.stalk (g p)) (U.presheaf.stalk p) :=
+  have : Algebra.FormallyEtale (X.presheaf.stalk (g p)) (U.presheaf.stalk p) :=
     Algebra.FormallyEtale.of_isLocalization (Submonoid.powers (1 : X.presheaf.stalk (g p)))
   let e₁ : (U.presheaf.stalk p) ⊗[X.presheaf.stalk (g p)] Ω[X.presheaf.stalk (g p)⁄R] ≃ₗ[U.presheaf.stalk p]
       Ω[U.presheaf.stalk p⁄R] :=
@@ -1621,19 +1607,19 @@ theorem bound_of_isAffine {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValu
       Ideal.map (algebraMap R R') (IsLocalRing.maximalIdeal R) = IsLocalRing.maximalIdeal R' →
       ∀ a : Spec (CommRingCat.of R') ⟶ X, a ≫ f = Spec.map (CommRingCat.ofHom (algebraMap R R')) →
         smoothnessDefect f a ≤ c := by
-  letI iRA : Algebra R Γ(X, ⊤) := globalAlgebra f
-  haveI : Algebra.FiniteType R Γ(X, ⊤) := finiteType_appTop_comp f
+  let iRA : Algebra R Γ(X, ⊤) := globalAlgebra f
+  have : Algebra.FiniteType R Γ(X, ⊤) := finiteType_appTop_comp f
   obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible R
-  haveI := isLocalization_away_of_irreducible K π hπ
-  haveI : IsLocalization.Away (algebraMap R Γ(X, ⊤) π) (Γ(X, ⊤) ⊗[R] K) :=
+  have := isLocalization_away_of_irreducible K π hπ
+  have : IsLocalization.Away (algebraMap R Γ(X, ⊤) π) (Γ(X, ⊤) ⊗[R] K) :=
     IsLocalization.Away.tensor (S := Γ(X, ⊤)) π K
-  haveI : Module.Projective (Γ(X, ⊤) ⊗[R] K) ((Γ(X, ⊤) ⊗[R] K) ⊗[Γ(X, ⊤)] Ω[Γ(X, ⊤)⁄R]) :=
+  have : Module.Projective (Γ(X, ⊤) ⊗[R] K) ((Γ(X, ⊤) ⊗[R] K) ⊗[Γ(X, ⊤)] Ω[Γ(X, ⊤)⁄R]) :=
     projective_baseChange_kaehlerDifferential_of_smooth_genericFibre f K hK
   obtain ⟨C, hC⟩ := exists_bound_length_torsion_baseChange_kaehlerDifferential π (A := Γ(X, ⊤))
     (Γ(X, ⊤) ⊗[R] K)
   refine ⟨C, fun R' _ _ _ _ h a ha => ?_⟩
   rw [smoothnessDefect_eq_length_torsion_global f a]
-  letI iAR' : Algebra Γ(X, ⊤) R' := globalPointAlgebra a
+  let iAR' : Algebra Γ(X, ⊤) R' := globalPointAlgebra a
   have hirr : Irreducible (algebraMap Γ(X, ⊤) R' (algebraMap R Γ(X, ⊤) π)) := by
     rw [algebraMap_globalPointAlgebra_globalAlgebra f a ha π,
       IsDiscreteValuationRing.irreducible_iff_uniformizer, ← h,
@@ -1655,12 +1641,12 @@ theorem solution
       ∀ x : SchemeHomOver (Spec.map (CommRingCat.ofHom (algebraMap R R'))) f,
         smoothnessDefect f x.1 ≤ c  := by
   classical
-  haveI : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
+  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
   let 𝒰 := X.affineCover.finiteSubcover
   have hsm : ∀ i, Smooth (pullback.snd (𝒰.f i ≫ f) (specGenericFibreInclusion R K)) := by
     intro i
     rw [← pullbackRightPullbackFstIso_inv_snd_snd f (specGenericFibreInclusion R K) (𝒰.f i)]
-    haveI := hK
+    have := hK
     infer_instance
   have hb : ∀ i, ∃ c : ℕ, ∀ (R' : Type u) [CommRing R'] [IsDomain R'] [IsDiscreteValuationRing R'] [Algebra R R'],
       Ideal.map (algebraMap R R') (IsLocalRing.maximalIdeal R) = IsLocalRing.maximalIdeal R' →
@@ -1764,8 +1750,8 @@ theorem smooth_snd_of_isIso_genericFibreMap {X' X : Scheme.{u}} (f : X ⟶ Spec 
 theorem mem_smoothLocus_of_apply_eq_bot {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of R))
     [LocallyOfFiniteType f] (hK : Smooth (pullback.snd f (specGenericFibreInclusion R K)))
     (y : X) (hy : f y = (⊥ : PrimeSpectrum R)) : y ∈ f.smoothLocus := by
-  haveI : IsNoetherianRing (CommRingCat.of R) := inferInstanceAs (IsNoetherianRing R)
-  haveI : Flat (specGenericFibreInclusion R K) := by
+  have : IsNoetherianRing (CommRingCat.of R) := inferInstanceAs (IsNoetherianRing R)
+  have : Flat (specGenericFibreInclusion R K) := by
     rw [specGenericFibreInclusion_eq, HasRingHomProperty.Spec_iff (P := @Flat)]
     change (algebraMap R K).Flat
     rw [RingHom.flat_algebraMap_iff]
@@ -1780,7 +1766,7 @@ theorem mem_smoothLocus_of_apply_eq_bot {X : Scheme.{u}} (f : X ⟶ Spec (CommRi
     (g := specGenericFibreInclusion R K) y (⊥ : PrimeSpectrum K) hpt
   have hle := AlgebraicGeometry.Scheme.Hom.smoothLocus_le_preimage_of_isPullback
     (IsPullback.of_hasPullback f (specGenericFibreInclusion R K))
-  haveI := hK
+  have := hK
   have hz' : z ∈ (pullback.snd f (specGenericFibreInclusion R K)).smoothLocus := by
     rw [Scheme.Hom.smoothLocus_eq_top]; trivial
   have := hle hz'
@@ -1857,8 +1843,8 @@ theorem exists_smoothening_of_le (n : ℕ) :
 
     obtain ⟨X₁, v, hsep, hloft, hqc, hiso, -, hlift, hdrop⟩ :=
       NeronModelInfra.exists_hom_isIso_smoothnessDefect_add_one_le_of_smooth_pullback_snd K f hK
-    haveI := hsep; haveI := hloft; haveI := hqc
-    haveI : IsIso (genericFibreMap K f v) := hiso
+    have := hsep; have := hloft; have := hqc
+    have : IsIso (genericFibreMap K f v) := hiso
     have hK₁ : Smooth (pullback.snd (v ≫ f) (specGenericFibreInclusion R K)) :=
       smooth_snd_of_isIso_genericFibreMap K f v hK
     have hδ₁ : ∀ (R' : Type u) [CommRing R'] [IsDomain R'] [IsDiscreteValuationRing R'] [Algebra R R']
@@ -1875,8 +1861,8 @@ theorem exists_smoothening_of_le (n : ℕ) :
       exact (WithTop.add_le_add_iff_right WithTop.one_ne_top).mp h'
 
     obtain ⟨X', u', hsep', hloft', hqc', hiso', hlift', hzero'⟩ := ih (v ≫ f) hK₁ hδ₁
-    haveI := hsep'; haveI := hloft'; haveI := hqc'
-    haveI : IsIso (genericFibreMap K (v ≫ f) u') := hiso'
+    have := hsep'; have := hloft'; have := hqc'
+    have : IsIso (genericFibreMap K (v ≫ f) u') := hiso'
     refine ⟨X', u' ≫ v, inferInstance, ?_, ?_, isIso_genericFibreMap_comp K f v u', ?_, ?_⟩
     · rw [Category.assoc]; exact hloft'
     · rw [Category.assoc]; exact hqc'
@@ -1938,7 +1924,7 @@ theorem main {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of R)) [LocallyOfFini
         [IsLocalHom (algebraMap R R')], IsIndexOneExtension R R' →
         ∀ x : SchemeHomOver (Spec.map (CommRingCat.ofHom (algebraMap R R'))) f,
           ∃ x' : SchemeHomOver (Spec.map (CommRingCat.ofHom (algebraMap R R'))) (u ≫ f), x'.1 ≫ u = x.1 := by
-  haveI : IsNoetherianRing (CommRingCat.of R) := inferInstanceAs (IsNoetherianRing R)
+  have : IsNoetherianRing (CommRingCat.of R) := inferInstanceAs (IsNoetherianRing R)
 
   obtain ⟨c, hc⟩ := NeronModelInfra.exists_forall_smoothnessDefect_le_of_smooth_pullback_snd K f hK
   have hδ : ∀ (R' : Type u) [CommRing R'] [IsDomain R'] [IsDiscreteValuationRing R'] [Algebra R R']
@@ -1948,8 +1934,8 @@ theorem main {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of R)) [LocallyOfFini
     fun R' _ _ _ _ _ h1 x => hc R' h1.map_maximalIdeal x
 
   obtain ⟨X₁, u₁, hsep, hloft, hqc, hiso, hlift, hzero⟩ := exists_smoothening_of_le K c f hK hδ
-  haveI := hsep; haveI := hloft; haveI := hqc
-  haveI : IsIso (genericFibreMap K f u₁) := hiso
+  have := hsep; have := hloft; have := hqc
+  have : IsIso (genericFibreMap K f u₁) := hiso
   set g : X₁ ⟶ Spec (CommRingCat.of R) := u₁ ≫ f with hg
   have hK₁ : Smooth (pullback.snd g (specGenericFibreInclusion R K)) := smooth_snd_of_isIso_genericFibreMap K f u₁ hK
 
@@ -1961,14 +1947,14 @@ theorem main {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of R)) [LocallyOfFini
     exact Scheme.Opens.ι_preimage_self W
   ·
     change QuasiCompact (W.ι ≫ u₁ ≫ f)
-    haveI : IsLocallyNoetherian X₁ := LocallyOfFiniteType.isLocallyNoetherian g
-    haveI : CompactSpace X₁ := QuasiCompact.compactSpace_of_compactSpace g
-    haveI : IsNoetherian X₁ := ⟨⟩
-    haveI : NoetherianSpace X₁ := inferInstance
-    haveI : CompactSpace (W : Scheme.{u}) := NoetherianSpace.compactSpace (W : Set X₁)
+    have : IsLocallyNoetherian X₁ := LocallyOfFiniteType.isLocallyNoetherian g
+    have : CompactSpace X₁ := QuasiCompact.compactSpace_of_compactSpace g
+    have : IsNoetherian X₁ := ⟨⟩
+    have : NoetherianSpace X₁ := inferInstance
+    have : CompactSpace (W : Scheme.{u}) := NoetherianSpace.compactSpace (W : Set X₁)
     exact (quasiCompact_iff_compactSpace (W.ι ≫ u₁ ≫ f)).mpr inferInstance
   ·
-    haveI : IsIso (genericFibreMap K (u₁ ≫ f) W.ι) := isIso_genericFibreMap_smoothLocus K g hK₁
+    have : IsIso (genericFibreMap K (u₁ ≫ f) W.ι) := isIso_genericFibreMap_smoothLocus K g hK₁
     exact isIso_genericFibreMap_comp K f u₁ W.ι
   ·
     intro R' _ _ _ _ _ h1 x
@@ -2105,8 +2091,8 @@ theorem exists_extension (LB : RelativeGroupLaw R g)
   let ι := specGenericFibreInclusion R K
   let T' := pullback z g
   let t' : T' ⟶ Spec (CommRingCat.of R) := pullback.fst z g ≫ z
-  haveI : Smooth t' := inferInstance
-  haveI : QuasiCompact t' := inferInstance
+  have : Smooth t' := inferInstance
+  have : QuasiCompact t' := inferInstance
   let p₁ : SchemeHomOver t' z := ⟨pullback.fst z g, rfl⟩
   let p₂ : SchemeHomOver t' g := ⟨pullback.snd z g, pullback.condition.symm⟩
 
@@ -2218,8 +2204,8 @@ theorem main (LB : RelativeGroupLaw R g)
   neronMapping := by
     apply NeronModelInfra.neronUniqueExtension_of_forall_quasiCompact R K g
     intro T t ht hqc
-    haveI := ht
-    haveI := hqc
+    have := ht
+    have := hqc
     refine ⟨NeronModelInfra.genericFibreRestrict_injective_of_flat_of_isSeparated R K g t, fun uK => ?_⟩
     exact exists_extension K LB htw t uK
 
@@ -2343,7 +2329,7 @@ theorem exists_smooth_modelFamily [Smooth gK]
         ∀ x : SchemeHomOver (Spec.map (CommRingCat.ofHom (algebraMap R R'))) (M₀.str i),
           ∃ x' : SchemeHomOver (Spec.map (CommRingCat.ofHom (algebraMap R R'))) (u ≫ M₀.str i),
             x'.1 ≫ u = x.1 := fun i => by
-    haveI := (hM₀ i).2.1; haveI := (hM₀ i).2.2
+    have := (hM₀ i).2.1; have := (hM₀ i).2.2
     exact NeronModelInfra.exists_smooth_hom_isIso_genericFibre_lift_of_isIndexOneExtension K (M₀.str i) (hK i)
   choose X' u hsm hqc hsep hiso hlift using H
   let M : ModelFamily R K gK :=
@@ -2352,11 +2338,11 @@ theorem exists_smooth_modelFamily [Smooth gK]
       str := fun i => u i ≫ M₀.str i
       chart := fun i => NeronModelInfra.schemeHomOverComp ⟨genericFibreHom K (M₀.str i) (u i), genericFibreHom_snd K (M₀.str i) (u i)⟩ (M₀.chart i)
       isOpenImmersion_chart := fun i => by
-        haveI := hiso i
+        have := hiso i
         show IsOpenImmersion (genericFibreHom K (M₀.str i) (u i) ≫ (M₀.chart i).1)
         infer_instance }
   refine ⟨M, hfin, fun i => ?_, ?_⟩
-  · haveI := hsm i; haveI := hqc i; haveI := hsep i; haveI := (hM₀ i).1
+  · have := hsm i; have := hqc i; have := hsep i; have := (hM₀ i).1
     refine ⟨hsm i, ?_, ?_, hqc i⟩
     · show IsSeparated (u i ≫ M₀.str i); infer_instance
     · show LocallyOfFiniteType (u i ≫ M₀.str i); infer_instance
@@ -2409,9 +2395,9 @@ theorem solution
           (x y : SchemeHomOver t (pullback.snd g (specGenericFibreInclusion R K))),
         NeronModelInfra.schemeHomOverComp ((LB.genericFibre K).mul t x y) e =
           LAK.mul t (NeronModelInfra.schemeHomOverComp x e) (NeronModelInfra.schemeHomOverComp y e)) := by
-  haveI : IsProper gK := hAK.proper
-  haveI : Smooth gK := hAK.smooth
-  haveI : GeometricallyIntegral gK := hAK.geometricallyIntegral
+  have : IsProper gK := hAK.proper
+  have : Smooth gK := hAK.smooth
+  have : GeometricallyIntegral gK := hAK.geometricallyIntegral
   have hc : LAK.IsCommutative :=
     GoodReductionJacobian.RelativeGroupLaw.isCommutative_of_isProper_of_geometricallyIntegral LAK
   obtain ⟨M₀, hfin₀, hM₀, hpts₀⟩ :=
@@ -2421,7 +2407,7 @@ theorem solution
   obtain ⟨B, g, LB, e, hsm, hsep, hloft, hqc, he, hemul, htw⟩ :=
     NeronModelInfra.exists_relativeGroupLaw_genericFibre_iso_nhds_twist_extension_of_catchesIndexOnePoints_of_henselianLocalRing_of_isCommutative
       (R := R) K LAK hc M hfin hM hpts
-  haveI := hsm; haveI := hsep; haveI := hloft; haveI := hqc; haveI := he
+  have := hsm; have := hsep; have := hloft; have := hqc; have := he
   refine ⟨B, g, LB, e, ?_, ?_, he, hemul⟩
   · exact NeronModelInfra.neronModelPropertyBundle_of_forall_nhds_twist_extension K LB htw
   · have hgen : (LB.genericFibre K).IsCommutative := isCommutative_genericFibre K LB LAK hc e hemul

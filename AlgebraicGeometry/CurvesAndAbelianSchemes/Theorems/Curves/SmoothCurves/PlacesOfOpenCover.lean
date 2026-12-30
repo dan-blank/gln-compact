@@ -1,12 +1,7 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.DivisorClassGroup
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.CurveModel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.PlacesOfOpen
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothCurves.ClosedPointOfPlace
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothCurves.NongenericPointClosed
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothCurves.PlaceOfClosedPoint
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothCurves.PointDeterminedByStalk
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicCurve_placesOf_union_eq_univ_of_sup_eq_top
 
@@ -26,7 +21,7 @@ variable {K : Type u} [Field K] {C : Scheme.{u}} (c : C ⟶ Spec (.of K)) [IsInt
 theorem placesOf_top [IsProper c] [SmoothOfRelativeDimension 1 c] :
     letI := (baseToFunctionField c).toAlgebra
     placesOf c (⊤ : C.Opens) = Set.univ := by
-  letI := (baseToFunctionField c).toAlgebra
+  let := (baseToFunctionField c).toAlgebra
   refine Set.eq_univ_of_forall fun v => ?_
   obtain ⟨x, hx, hv⟩ := exists_closedPoint_range_stalk_eq c v
   exact ⟨x, trivial, hx, hv⟩
@@ -35,7 +30,7 @@ theorem exists_not_mem_placesOf [IsProper c] [SmoothOfRelativeDimension 1 c]
     (U V : C.Opens) (hUV : U ⊔ V = ⊤) (hU : U ≠ ⊤) (hV : V ≠ ⊤) :
     letI := (baseToFunctionField c).toAlgebra
     ∃ v : Place K C.functionField, v ∉ placesOf c U := by
-  letI := (baseToFunctionField c).toAlgebra
+  let := (baseToFunctionField c).toAlgebra
 
   have hUne : (U : Set C).Nonempty := by
     by_contra h
@@ -62,7 +57,7 @@ theorem placesOf_union_eq_univ_of_sup_eq_top' [IsProper c] [SmoothOfRelativeDime
     placesOf c U ∪ placesOf c V = Set.univ ∧
       (∃ v : Place K C.functionField, v ∉ placesOf c U) ∧
       (∃ v : Place K C.functionField, v ∉ placesOf c V) := by
-  letI := (baseToFunctionField c).toAlgebra
+  let := (baseToFunctionField c).toAlgebra
   refine ⟨?_, exists_not_mem_placesOf c U V hUV hU hV,
     exists_not_mem_placesOf c V U (sup_comm U V ▸ hUV) hV hU⟩
   rw [← placesOf_sup, hUV, placesOf_top]

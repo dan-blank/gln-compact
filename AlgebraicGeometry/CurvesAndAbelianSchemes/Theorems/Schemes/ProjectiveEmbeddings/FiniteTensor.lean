@@ -1,11 +1,5 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.MonoidalLocalization
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.ProjPresentation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionsTensorBasic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Basic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.TensorSectionsMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveEmbeddings.MorphismFromSections
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_FiniteBySections_tensor_of_projPresentation_monoidalV2
 
@@ -120,8 +114,6 @@ theorem mem_standardOpen_of_isUnit_germ (i j : Fin (N + 1)) (p : PP R N) (hp : p
     first
       | simpa using this
       | (have h' := this; simp at h' ⊢; exact h')
-      | (have h' := this; simp at h'; exact h')
-      | exact this
   rw [hcomp] at hu
 
   have hu' : IsUnit (HomogeneousLocalization.mapId 𝒜 hle (ProjSpace.ratio R N i j)) :=
@@ -304,7 +296,7 @@ theorem isProper_of_isFinite (hφ : IsFinite 𝔓.toProj) : IsProper f := by
 
 theorem isAffineOpen_inf (hφ : IsFinite 𝔓.toProj) {U V : X.Opens} (hU : IsAffineOpen U) (hV : IsAffineOpen V) :
     IsAffineOpen (U ⊓ V) := by
-  haveI := isSeparated_of_isFinite 𝔓 hφ
+  have := isSeparated_of_isFinite 𝔓 hφ
   have hd : IsAffineHom (pullback.diagonal f) := inferInstance
   exact isAffineHom_diagonal_iff.mp hd ⊤ (isAffineOpen_top _) U le_top V le_top hU hV
 
@@ -317,9 +309,9 @@ theorem isAffineOpen_chart (hφ : IsFinite 𝔓.toProj) (i : Fin (N + 1)) : IsAf
 theorem isAffineOpen_chart_inf_chart (hφ : IsFinite 𝔓.toProj) (i : Fin (N + 1)) (j : Fin (N' + 1)) :
     IsAffineOpen (chart 𝔓 i ⊓ chart 𝔔 j) := by
   have hU : IsAffineOpen (chart 𝔓 i) := isAffineOpen_chart 𝔓 hφ i
-  haveI : IsAffine (chart 𝔓 i) := hU
-  haveI : IsAffineHom (((chart 𝔓 i).ι ≫ 𝔔.toProj) ≫ ProjSpace.π R N') := inferInstance
-  haveI : IsAffineHom ((chart 𝔓 i).ι ≫ 𝔔.toProj) := IsAffineHom.of_comp _ (ProjSpace.π R N')
+  have : IsAffine (chart 𝔓 i) := hU
+  have : IsAffineHom (((chart 𝔓 i).ι ≫ 𝔔.toProj) ≫ ProjSpace.π R N') := inferInstance
+  have : IsAffineHom ((chart 𝔓 i).ι ≫ 𝔔.toProj) := IsAffineHom.of_comp _ (ProjSpace.π R N')
   have h1 : IsAffineOpen (((chart 𝔓 i).ι ≫ 𝔔.toProj) ⁻¹ᵁ DD R N' j) := (isAffineOpen_standardOpen R N' j).preimage _
   have h2 : IsAffineOpen ((chart 𝔓 i).ι ''ᵁ (((chart 𝔓 i).ι ≫ 𝔔.toProj) ⁻¹ᵁ DD R N' j)) :=
     h1.image_of_isOpenImmersion (chart 𝔓 i).ι
@@ -333,7 +325,7 @@ theorem finiteBySections_tensor (𝔔 : M.ProjPresentation f N') (hφ : IsFinite
   refine ⟨_, 𝔖, ?_⟩
   rw [IsFinite.iff_isProper_and_isAffineHom]
   constructor
-  · haveI : IsProper (𝔖.toProj ≫ ProjSpace.π R (KK N N')) := by
+  · have : IsProper (𝔖.toProj ≫ ProjSpace.π R (KK N N')) := by
       rw [𝔖.toProj_π]
       exact isProper_of_isFinite 𝔓 hφ
     exact IsProper.of_comp 𝔖.toProj (ProjSpace.π R (KK N N'))

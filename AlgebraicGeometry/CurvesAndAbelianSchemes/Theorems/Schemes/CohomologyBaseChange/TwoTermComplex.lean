@@ -1,10 +1,4 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoChartCech
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.OrderedAffineCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.OfModules
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CohomologyBaseChange.FlatCochains
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.DifferentialSquareZero
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechFiniteness.LocallyTrivial
 section
 namespace FermatProofs.S_Module_exists_twoTermComplex_kerMapBaseChange_bijective_of_flat_complex
@@ -160,7 +154,7 @@ theorem e_comp_φ₀ : e ∘ₗ φ₀ e g = (-g) ∘ₗ δ e g := by
 
 theorem flat_coprodKernel [Module.Flat R M] [Module.Flat R K] (hσ : Function.Surjective (e.coprod g)) :
     Module.Flat R (Kx e g) := by
-  haveI : Module.Flat R (M × (Fin m → R)) := flat_prod _ _
+  have : Module.Flat R (M × (Fin m → R)) := flat_prod _ _
   exact flat_ker_of_surjective _ hσ
 
 theorem Kx_inf_ker_snd_eq_map_inl :
@@ -278,7 +272,7 @@ theorem finite_coker_e' [IsNoetherianRing R] (N : Submodule R M) (hN : LinearMap
     change (d₀ x, (0 : Fin m → R)) = LinearMap.inl R M (Fin m → R) (N.subtype c)
     rw [hx, LinearMap.inl_apply]
   have hrange : (LinearMap.range ψ₀).FG := by
-    haveI := hfin
+    have := hfin
     rw [← Submodule.range_liftQ _ ψ₀ hψ₀]
     exact Module.Finite.iff_fg.mp inferInstance
   have hker : LinearMap.ker f = LinearMap.range ψ₀ := by
@@ -348,14 +342,14 @@ theorem truncStep (p : ℕ) (hdd : d (p + 1) ∘ₗ d p = 0)
     (hfin : Module.Finite R (LinearMap.ker (d (p + 1)) ⧸
       (LinearMap.range (d p)).comap (LinearMap.ker (d (p + 1))).subtype))
     (T : Trunc d (p + 1)) : Nonempty (Trunc d p) := by
-  haveI := T.fin
+  have := T.fin
   obtain ⟨m, g, hσ⟩ := exists_coprod_surjective T.e
   have hed : ∀ x : C p, T.e (d p x) = 0 := fun x => by
     have h1 : d p x ∈ LinearMap.ker (d (p + 1)) := by
       rw [LinearMap.mem_ker, ← LinearMap.comp_apply, hdd, LinearMap.zero_apply]
     rw [← T.ker_eq] at h1
     exact h1
-  haveI : Module.Flat R (Kx T.e g) := flat_coprodKernel T.e g hσ
+  have : Module.Flat R (Kx T.e g) := flat_coprodKernel T.e g hσ
   exact ⟨{
     K := Kx T.e g
     e := e' T.e g (d p) hed
@@ -373,12 +367,12 @@ theorem trunc_all (hdd : ∀ i, d (i + 1) ∘ₗ d i = 0) (n : ℕ) (hbdd : ∀ 
   induction j with
   | zero =>
       intro p hp
-      haveI : Subsingleton (C (p + 1)) := hbdd _ (by omega)
+      have : Subsingleton (C (p + 1)) := hbdd _ (by omega)
       exact ⟨truncBase p⟩
   | succ j ih =>
       intro p hp
       by_cases h : n ≤ p
-      · haveI : Subsingleton (C (p + 1)) := hbdd _ (by omega)
+      · have : Subsingleton (C (p + 1)) := hbdd _ (by omega)
         exact ⟨truncBase p⟩
       · obtain ⟨T⟩ := ih (p + 1) (by omega)
         exact truncStep p (hdd p) (hfin p) T
@@ -404,14 +398,14 @@ theorem exists_model (T : Trunc d 0) (hfin0 : Module.Finite R (LinearMap.ker (d 
       (comm : d 0 ∘ₗ ι0 = ι1 ∘ₗ G.d),
       ∀ (A : Type u) [CommRing A] [Algebra R A],
         Function.Bijective (TwoChartCech.kerMapBaseChange G.d (d 0) ι0 ι1 comm A) := by
-  haveI := T.fin
+  have := T.fin
   obtain ⟨m, g, hσ⟩ := exists_coprod_surjective T.e
 
-  haveI hflat : Module.Flat R (Kx T.e g) := flat_coprodKernel T.e g hσ
+  have hflat : Module.Flat R (Kx T.e g) := flat_coprodKernel T.e g hσ
   have hker0 : Module.Finite R (LinearMap.ker T.e) := by rw [T.ker_eq]; exact hfin0
-  haveI hfinK : Module.Finite R (Kx T.e g) := Module.Finite.iff_fg.mpr (fg_coprodKernel T.e g hker0)
-  haveI : Module.FinitePresentation R (Kx T.e g) := Module.finitePresentation_of_finite R _
-  haveI hproj : Module.Projective R (Kx T.e g) := Module.Flat.projective_of_finitePresentation
+  have hfinK : Module.Finite R (Kx T.e g) := Module.Finite.iff_fg.mpr (fg_coprodKernel T.e g hker0)
+  have : Module.FinitePresentation R (Kx T.e g) := Module.finitePresentation_of_finite R _
+  have hproj : Module.Projective R (Kx T.e g) := Module.Flat.projective_of_finitePresentation
 
   obtain ⟨n, s, hs⟩ := Module.Finite.exists_fin' R (Kx T.e g)
   obtain ⟨i, hsi⟩ := Module.projective_lifting_property s LinearMap.id hs
@@ -576,7 +570,7 @@ theorem isEmpty_idx {X : Scheme.{u}} (𝒰 : X.OrderedAffineCover) (i : ℕ) (hi
 theorem subsingleton_cochain {R : Type u} [CommRing R] {X : Scheme.{u}} {π : X ⟶ Spec (.of R)}
     (F : OModulePresheaf π) (𝒰 : X.OrderedAffineCover) (i : ℕ) (hi : Fintype.card 𝒰.ι < i) :
     Subsingleton (F.cochain 𝒰 i) := by
-  haveI : IsEmpty (𝒰.Idx i) := isEmpty_idx 𝒰 i (by omega)
+  have : IsEmpty (𝒰.Idx i) := isEmpty_idx 𝒰 i (by omega)
   change Subsingleton (∀ s : 𝒰.Idx i, F.obj (𝒰.inter s))
   infer_instance
 
@@ -594,7 +588,7 @@ theorem main
         Function.Bijective
           (TwoChartCech.kerMapBaseChange G.d ((OModulePresheaf.ofModules f M).d 𝒰 0) ι0 ι1 comm A) := by
   set F := OModulePresheaf.ofModules f M with hF
-  haveI : ∀ i, Module.Flat R (F.cochain 𝒰 i) := fun i =>
+  have : ∀ i, Module.Flat R (F.cochain 𝒰 i) := fun i =>
     OModulePresheaf.flat_cochain_ofModules_of_locallyTrivial f M htriv 𝒰 i
   have hdd : ∀ i, F.d 𝒰 (i + 1) ∘ₗ F.d 𝒰 i = 0 := fun i => OModulePresheaf.d_comp_d F 𝒰 i
   have hbdd : ∀ i, Fintype.card 𝒰.ι < i → Subsingleton (F.cochain 𝒰 i) :=

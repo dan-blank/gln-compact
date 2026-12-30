@@ -1,14 +1,8 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Basic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.HilbertFunctor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CommutativeAlgebra.MacaulayPower
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.ModuliSpaces.HilbertFunctor.GeneratedInOneDegree
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.MacaulayGrowth.HilbertFunctionPolynomialBound
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.MacaulayGrowth.MacaulayBound
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.MacaulayGrowth.GenericLinearFormRegular
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.MacaulayGrowth.EventualMaximalGrowth
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.ModuliSpaces.HilbertFunctor.PointBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.ModuliSpaces.HilbertFunctor.GradedPieceBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_HilbertFunctor_exists_forall_mem_of_forall_X_pow_mul_mem_hilbertFunctionOf_field
 
@@ -40,7 +34,7 @@ theorem homogeneous_of_span {K : Type} [CommRing K] {e : ℕ} (J : Ideal (MvPoly
 
 theorem finrank_piece_eq {K : Type} [Field K] {h : ℕ → ℕ} (p : Point K n h) (e : ℕ) :
     Module.finrank K (piece p.I e) = h e := by
-  haveI := p.finite_piece e
+  have := p.finite_piece e
   have h1 := p.rankAtStalk_piece e ⟨⊥, Ideal.isPrime_bot⟩
   rw [Module.rankAtStalk_eq_finrank_of_free] at h1
   exact h1
@@ -54,7 +48,7 @@ theorem mul_mem_of_forall_X_pow_mul_mem {K : Type} [CommRing K] (J : Ideal (MvPo
 
   have hdeg : s.degree = (n + 1) * N := by
     have := hG (mem_support_iff.mp hs)
-    simp [Finsupp.weight_apply, Finsupp.degree] at this
+    simp [Finsupp.weight_apply] at this
     exact this
   obtain ⟨i, hi⟩ : ∃ i : Fin (n + 1), N ≤ s i := by
     by_contra hcon
@@ -287,9 +281,9 @@ theorem eq_zero_of_forall_field {M M' : Type} [AddCommGroup M] [Module A M] [Add
     (fun (P : Ideal A) (_ : P.IsMaximal) => Localization.AtPrime P ⊗[A] M)
     (fun (P : Ideal A) (_ : P.IsMaximal) => TensorProduct.mk A (Localization.AtPrime P) M 1) x ?_
   intro P hP
-  haveI : Module.Free (Localization.AtPrime P) (Localization.AtPrime P ⊗[A] M) :=
+  have : Module.Free (Localization.AtPrime P) (Localization.AtPrime P ⊗[A] M) :=
     Module.free_of_flat_of_isLocalRing
-  haveI : Module.Free (Localization.AtPrime P) (Localization.AtPrime P ⊗[A] M') :=
+  have : Module.Free (Localization.AtPrime P) (Localization.AtPrime P ⊗[A] M') :=
     Module.free_of_flat_of_isLocalRing
   have hl : Φ.baseChange (Localization.AtPrime P) ((1 : Localization.AtPrime P) ⊗ₜ[A] x) = 0 := by
     rw [LinearMap.baseChange_tmul, hx, TensorProduct.tmul_zero]
@@ -362,8 +356,8 @@ theorem solution
   have hφx : ∀ i, phi p.I N d i x = 0 := fun i => by
     rw [show x = Submodule.Quotient.mk G from rfl, phi_mk, mk_eq_zero_iff, mulX_apply_coe]; exact hN' i
 
-  haveI hfin : ∀ e, Module.Finite A (piece p.I e) := p.finite_piece
-  haveI hproj : ∀ e, Module.Projective A (piece p.I e) := p.projective_piece
+  have hfin : ∀ e, Module.Finite A (piece p.I e) := p.finite_piece
+  have hproj : ∀ e, Module.Projective A (piece p.I e) := p.projective_piece
 
   have hfield : ∀ (k : Type) [Field k] [Algebra A k] (z : k ⊗[A] M),
       (∀ i, (phi p.I N d i).baseChange k z = 0) → z = 0 := by
@@ -418,7 +412,7 @@ theorem solution
     rw [hz i, map_zero, ← hG'e, phi_mk, eq_comm, mk_eq_zero_iff, mulX_apply_coe] at this
     exact this
 
-  haveI : Module.Flat A ((i : Fin (n + 1)) → piece p.I (N + d)) :=
+  have : Module.Flat A ((i : Fin (n + 1)) → piece p.I (N + d)) :=
     Module.Flat.of_linearEquiv (DirectSum.linearEquivFunOnFintype A (Fin (n + 1)) (fun _ => piece p.I (N + d))).symm
   refine eq_zero_of_forall_field (LinearMap.pi fun i => phi p.I N d i) ?_ x (by ext i; exact hφx i)
   intro k _ _ z hz

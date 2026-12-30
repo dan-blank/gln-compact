@@ -1908,7 +1908,7 @@ theorem isFullLattice_of_le_of_le [IsNoetherianRing R] {ϖ : R} (hϖ : ϖ ≠ 0)
     (hup : N ≤ stdLattice R K) : IsFullLattice N := by
   constructor
   ·
-    haveI : IsNoetherian R (stdLattice R K) :=
+    have : IsNoetherian R (stdLattice R K) :=
       isNoetherian_of_fg_of_noetherian _ (stdLattice_fg R K)
     have h1 : (Submodule.comap (stdLattice R K).subtype N).FG :=
       IsNoetherian.noetherian _

@@ -1,5 +1,4 @@
 import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.EllipticTorsion.WeierstrassNonintegralPointValuation
 
 theorem WeierstrassCurve.exists_valuation_eq_exp_of_not_le_one

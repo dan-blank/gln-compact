@@ -1,6 +1,5 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IntegralReduced.SmoothPreconnected
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_forall_finset_exists_isAffineOpen_of_isAlgClosed
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
@@ -122,23 +121,23 @@ theorem solution
     ∀ S : Finset A, ∃ U : A.Opens, IsAffineOpen U ∧ ∀ x ∈ S, x ∈ U := by
   classical
   intro S
-  haveI : Smooth f := hA.smooth
-  haveI : LocallyOfFiniteType f := inferInstance
-  haveI : JacobsonSpace A := LocallyOfFiniteType.jacobsonSpace f
+  have : Smooth f := hA.smooth
+  have : LocallyOfFiniteType f := inferInstance
+  have : JacobsonSpace A := LocallyOfFiniteType.jacobsonSpace f
   by_cases hne : Nonempty A
   swap
   · exact ⟨⊥, isAffineOpen_bot A, fun x _ => (hne ⟨x⟩).elim⟩
   obtain ⟨a⟩ := hne
 
-  haveI : PreconnectedSpace A := by
+  have : PreconnectedSpace A := by
     refine ⟨?_⟩
     have h := hA.connectedFibres (f.base a)
     have huniv : f.base ⁻¹' {f.base a} = Set.univ :=
       Set.eq_univ_of_forall fun b => Subsingleton.elim _ _
     rw [huniv] at h
     exact h.isPreconnected
-  haveI : Nonempty A := ⟨a⟩
-  haveI : IsIntegral A := AlgebraicGeometry.isIntegral_of_smooth_of_preconnectedSpace f
+  have : Nonempty A := ⟨a⟩
+  have : IsIntegral A := AlgebraicGeometry.isIntegral_of_smooth_of_preconnectedSpace f
 
   obtain ⟨U₀, hU₀mem, haU₀, -⟩ :=
     (TopologicalSpace.Opens.isBasis_iff_nbhd.mp (Scheme.isBasis_affineOpens A)) (TopologicalSpace.Opens.mem_top a)

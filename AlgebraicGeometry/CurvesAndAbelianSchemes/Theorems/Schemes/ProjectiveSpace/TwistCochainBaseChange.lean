@@ -1,12 +1,6 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Basic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.StandardCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.TwistingSheaf
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.CoverComap
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.TwistTrivialOnChart
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Morphisms.FibreProductAffineSections
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.BaseChangePreimageBasicOpen
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_linearEquiv_baseChange_cochain_twist_of_isPullback
 
@@ -276,10 +270,10 @@ theorem solution
   choose fU hfU1 hfU2 using tU
   choose fU' hfU'1 hfU'2 using tU'
 
-  letI instZ : ∀ U : Z.Opens, Algebra A Γ(Z, U) := fun U => Scheme.TwoAffineOpenCover.algebraOfHom (ι ≫ ProjSpace.π A n) U
-  letI instS : ∀ V : (Spec (CommRingCat.of B)).Opens, Algebra A Γ(Spec (CommRingCat.of B), V) :=
+  let instZ : ∀ U : Z.Opens, Algebra A Γ(Z, U) := fun U => Scheme.TwoAffineOpenCover.algebraOfHom (ι ≫ ProjSpace.π A n) U
+  let instS : ∀ V : (Spec (CommRingCat.of B)).Opens, Algebra A Γ(Spec (CommRingCat.of B), V) :=
     fun V => Scheme.TwoAffineOpenCover.algebraOfHom (Spec.map (CommRingCat.ofHom (algebraMap A B))) V
-  letI instZ'A : ∀ W : Z'.Opens, Algebra A Γ(Z', W) := fun W => Scheme.TwoAffineOpenCover.algebraOfHom (e ≫ (ι ≫ ProjSpace.π A n)) W
+  let instZ'A : ∀ W : Z'.Opens, Algebra A Γ(Z', W) := fun W => Scheme.TwoAffineOpenCover.algebraOfHom (e ≫ (ι ≫ ProjSpace.π A n)) W
   have hΦ : ∀ (i : ℕ) (s : (ProjSpace.stdCoverPullback ι).Idx i), ∃ Φ : Γ(Z, (ProjSpace.stdCoverPullback ι).inter s) ⊗[A] Γ(Spec (CommRingCat.of B), (⊤ : (Spec (CommRingCat.of B)).Opens))
         ≃ₗ[A] Γ(Z', e ⁻¹ᵁ (ProjSpace.stdCoverPullback ι).inter s ⊓ (ι' ≫ ProjSpace.π B n) ⁻¹ᵁ ⊤),
       ∀ (a : Γ(Z, (ProjSpace.stdCoverPullback ι).inter s)) (b : Γ(Spec (CommRingCat.of B), (⊤ : (Spec (CommRingCat.of B)).Opens))), Φ (a ⊗ₜ[A] b) =
@@ -321,7 +315,7 @@ theorem solution
       map_add' := fun x y => map_add _ x y }
   have hρ : ∀ (i : ℕ) (s : (ProjSpace.stdCoverPullback ι).Idx i) x, ρ i s x = ProjSpace.restrictFun (h1 i s) x := fun _ _ _ => rfl
 
-  haveI hst : ∀ (i : ℕ) (s : (ProjSpace.stdCoverPullback ι).Idx i), IsScalarTower A Γ(Z, (ProjSpace.stdCoverPullback ι).inter s) (ProjSpace.twistObj (ι ≫ ProjSpace.π A n) ι d ((ProjSpace.stdCoverPullback ι).inter s)) :=
+  have hst : ∀ (i : ℕ) (s : (ProjSpace.stdCoverPullback ι).Idx i), IsScalarTower A Γ(Z, (ProjSpace.stdCoverPullback ι).inter s) (ProjSpace.twistObj (ι ≫ ProjSpace.π A n) ι d ((ProjSpace.stdCoverPullback ι).inter s)) :=
     fun i s => (ProjSpace.twist (ι ≫ ProjSpace.π A n) ι d).isScalarTower _
   let fUA : ∀ (i : ℕ) (s : (ProjSpace.stdCoverPullback ι).Idx i), ProjSpace.twistObj (ι ≫ ProjSpace.π A n) ι d ((ProjSpace.stdCoverPullback ι).inter s) ≃ₗ[A] Γ(Z, (ProjSpace.stdCoverPullback ι).inter s) :=
     fun i s => (fU i s).restrictScalars A

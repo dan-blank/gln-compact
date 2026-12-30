@@ -1,9 +1,7 @@
-import Mathlib
 import ForMathlib.Compatibility.Declarations
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Schemes.DescentAction
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Descent.Separated
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.NeronEffectiveDescentGroupLaw
 
@@ -50,19 +48,19 @@ theorem props_descend [Module.FaithfullyFlat R R']
   refine ⟨?_, ?_, ?_, ?_⟩
   · exact MorphismProperty.of_pullback_snd_of_descendsAlong (P := @Smooth)
       (Q := @Surjective ⊓ @Flat ⊓ @QuasiCompact) hQ hSm
-  · haveI := AlgebraicGeometry.IsSeparated.descendsAlong_surjective_inf_flat_inf_quasiCompact.{u}
+  · have := AlgebraicGeometry.IsSeparated.descendsAlong_surjective_inf_flat_inf_quasiCompact.{u}
     exact MorphismProperty.of_pullback_snd_of_descendsAlong (P := @IsSeparated)
       (Q := @Surjective ⊓ @Flat ⊓ @QuasiCompact) hQ hSep
   · exact MorphismProperty.of_pullback_snd_of_descendsAlong (P := @LocallyOfFiniteType)
       (Q := @Surjective ⊓ @Flat ⊓ @QuasiCompact) hQ hLoft
   ·
 
-    haveI : CompactSpace ↥B' := QuasiCompact.compactSpace_of_compactSpace g'
-    haveI : CompactSpace ↥(pullback g (sMap R R')) :=
+    have : CompactSpace ↥B' := QuasiCompact.compactSpace_of_compactSpace g'
+    have : CompactSpace ↥(pullback g (sMap R R')) :=
       (TopCat.homeoOfIso (Scheme.forgetToTop.mapIso e)).symm.compactSpace
     have hsurj : Function.Surjective (pullback.fst g (sMap R R')).base :=
       (inferInstance : Surjective (pullback.fst g (sMap R R'))).surj
-    haveI : CompactSpace ↥B := ⟨by
+    have : CompactSpace ↥B := ⟨by
       rw [← hsurj.range_eq]
       exact isCompact_range (pullback.fst g (sMap R R')).base.hom.continuous⟩
     exact HasAffineProperty.iff_of_isAffine.mpr ‹CompactSpace ↥B›
@@ -109,8 +107,8 @@ theorem pointBC_injective [Module.FaithfullyFlat R R'] {B : Scheme.{u}} (g : B �
   intro x y hxy
   have h := congrArg (fun z => z.1 ≫ pullback.fst g (sMap R R')) hxy
   simp only [pointBC_coe_fst] at h
-  haveI : QuasiCompact (pullback.fst t (sMap R R')) := inferInstance
-  haveI : Epi (pullback.fst t (sMap R R')) := inferInstance
+  have : QuasiCompact (pullback.fst t (sMap R R')) := inferInstance
+  have : Epi (pullback.fst t (sMap R R')) := inferInstance
   exact Subtype.ext ((cancel_epi (pullback.fst t (sMap R R'))).1 h)
 
 section Invariant
@@ -291,7 +289,7 @@ theorem inv_natural {S₀ : Type u} [CommRing S₀] {C : Scheme.{u}} {c : C ⟶ 
     (t' : T' ⟶ Spec (CommRingCat.of S₀)) (ψ : T' ⟶ T) (hψ : ψ ≫ t = t') (x : SchemeHomOver t c) :
     GoodReductionJacobian.schemeHomOverComp ψ hψ (L.inv t x) =
       L.inv t' (GoodReductionJacobian.schemeHomOverComp ψ hψ x) := by
-  letI := L.pointGroup t'
+  let := L.pointGroup t'
   have h : L.mul t' (GoodReductionJacobian.schemeHomOverComp ψ hψ (L.inv t x))
       (GoodReductionJacobian.schemeHomOverComp ψ hψ x) = L.one t' := by
     rw [← L.mul_natural t t' ψ hψ, L.inv_mul_cancel, L.one_natural]
@@ -373,7 +371,7 @@ theorem actP_mul (hA₂ : MulCompatible A LB') (x y : SchemeHomOver (t'₃ t) g'
 
 theorem actP_one (hA₂ : MulCompatible A LB') :
     actP A (LB'.one (t'₃ (R := R) (R' := R') t)) = LB'.one (τ₃ t) := by
-  letI := LB'.pointGroup (τ₃ (R := R) (R' := R') t)
+  let := LB'.pointGroup (τ₃ (R := R) (R' := R') t)
   have h := actP_mul (t := t) hA₂ (LB'.one _) (LB'.one _)
   rw [LB'.one_mul] at h
 
@@ -384,7 +382,7 @@ theorem actP_one (hA₂ : MulCompatible A LB') :
 
 theorem actOnPoints_inv (hA₂ : MulCompatible A LB') (x : SchemeHomOver (t'₃ t) g') :
     actP A (LB'.inv (t'₃ t) x) = LB'.inv (τ₃ t) (actP A x) := by
-  letI := LB'.pointGroup (τ₃ (R := R) (R' := R') t)
+  let := LB'.pointGroup (τ₃ (R := R) (R' := R') t)
   have h := actP_mul (t := t) hA₂ (LB'.inv _ x) x
   rw [LB'.inv_mul_cancel, actP_one hA₂] at h
   have h' : actP A (LB'.inv (t'₃ t) x) * actP A x = 1 := h.symm
@@ -694,7 +692,7 @@ theorem sMap_base_eq_closedPoint_iff (p : ↥(Spec (CommRingCat.of R'))) :
     subst h
     apply PrimeSpectrum.ext
     rw [hcomap]
-    haveI : (IsLocalRing.closedPoint R').asIdeal.IsMaximal := IsLocalRing.maximalIdeal.isMaximal R'
+    have : (IsLocalRing.closedPoint R').asIdeal.IsMaximal := IsLocalRing.maximalIdeal.isMaximal R'
     exact IsLocalRing.eq_maximalIdeal (CompatibilityTheory.Ideal.isMaximal_comap_of_isIntegral_of_isMaximal _)
 
 end ClosedPoint
@@ -837,7 +835,7 @@ theorem specGenericFibreInclusion_ne_closedPoint (p : ↥(Spec (CommRingCat.of K
   have h1 : ((specGenericFibreInclusion R K).base p).asIdeal = ⊥ := by
     change (p.asIdeal.comap (algebraMap R K)) = ⊥
     have hp : p.asIdeal = ⊥ := by
-      haveI := p.isPrime
+      have := p.isPrime
       exact (Ideal.eq_bot_of_prime p.asIdeal)
     rw [hp]
     exact (RingHom.injective_iff_ker_eq_bot _).1 (IsFractionRing.injective R K)
@@ -870,7 +868,7 @@ theorem isIso_genericFibreRestrict_incl :
     IsIso (genericFibreRestrict R K f (X'.ι ≫ f) ⟨X'.ι, rfl⟩).1 := by
   rw [genericFibreRestrict_coe_eq_pullbackMap f (X'.ι ≫ f) ⟨X'.ι, rfl⟩ (Category.comp_id _)
     (by rw [Category.comp_id, Category.id_comp])]
-  haveI : IsOpenImmersion (⟨X'.ι, rfl⟩ : SchemeHomOver (X'.ι ≫ f) f).1 := by
+  have : IsOpenImmersion (⟨X'.ι, rfl⟩ : SchemeHomOver (X'.ι ≫ f) f).1 := by
     change IsOpenImmersion X'.ι; infer_instance
   apply isIso_map_of_forall_mem_range
   rintro b ⟨p, hp⟩
@@ -895,7 +893,7 @@ theorem ePrime_coe (hiso : IsIso (genericFibreRestrict R K g (X'.ι ≫ f) jY).1
 include hX'₁ in
 theorem isIso_ePrime [IsIso e.1] (hiso : IsIso (genericFibreRestrict R K g (X'.ι ≫ f) jY).1) :
     IsIso (ePrime f e X' jY hiso).1 := by
-  haveI := isIso_genericFibreRestrict_incl (K := K) f X' hX'₁
+  have := isIso_genericFibreRestrict_incl (K := K) f X' hX'₁
   rw [ePrime_coe]
   infer_instance
 
@@ -968,7 +966,7 @@ theorem ePrime_hom {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of K))
   set jYK := genericFibreRestrict R K g (X'.ι ≫ f) jY with hjYK
   set iXK := genericFibreRestrict R K f (X'.ι ≫ f) ⟨X'.ι, rfl⟩ with hiXK
   set e' := ePrime f e X' jY hiso with he'
-  haveI : IsIso jYK.1 := hiso
+  have : IsIso jYK.1 := hiso
   have hcompat : NeronModelInfra.schemeHomOverComp jYK e' = NeronModelInfra.schemeHomOverComp iXK e :=
     ePrime_comp_eq_genericFibreRestrict_comp f e X' jY hiso
 

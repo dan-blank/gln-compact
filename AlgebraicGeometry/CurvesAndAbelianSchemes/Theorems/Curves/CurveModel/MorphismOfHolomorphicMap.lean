@@ -1,11 +1,4 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.DivisorClassGroup
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.Repartitions
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.IsCurveOver
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.AdelicIndex
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.FunctionFields.CurveOfAlgebraicallyClosed
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.FunctionFields.SeparatingTranscendentalPerfectField
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.PlaceExtensions.ComapValuationSubring
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.FunctionFields.ConstantsOfRationalPlace
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RiemannRoch.IndexOfSpecialtyVanishing
@@ -15,9 +8,7 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.FunctionFields.
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RiemannRoch.StichtenothGenusExists
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RiemannRoch.RiemannGenusStable
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.Repartitions.IndexOfSpecialtyCohomology
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.PlaceEvaluation
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RiemannRochSpace.DimensionDifferenceBound
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.CurveModel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.PlaceEvaluation.ZeroIffOrderPositive
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RiemannSurface.OpenPreimageEmptyOrCofinite
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.RationalPoints.MorphismExtAlgebraicallyClosed
@@ -297,7 +288,7 @@ def lead (k : ℕ) (f : ℂ → ℂ) (c : ℂ) : ℂ :=
 theorem lead_eq {k : ℕ} (hG : AnalyticAt ℂ G c) (heq : wt k c f =ᶠ[𝓝[≠] c] G) :
     lead k f c = G c := by
   have h : ∃ G : ℂ → ℂ, AnalyticAt ℂ G c ∧ wt k c f =ᶠ[𝓝[≠] c] G := ⟨G, hG, heq⟩
-  rw [lead, dif_pos h]
+  rw [lead, dite_eq_left h]
   exact apply_eq_of_eventuallyEq h.choose_spec.1 hG (h.choose_spec.2.symm.trans heq)
 
 theorem lead_add {k : ℕ} (h₁ : MeromorphicAt f₁ c) (hk₁ : ((-(k : ℤ) : ℤ) : WithTop ℤ) ≤ meromorphicOrderAt f₁ c)
@@ -385,7 +376,7 @@ theorem Bdd.smul {ψ : M → ℂ} (a : ℂ) (h : Bdd D ψ) : Bdd D (a • ψ) :=
     funext z; simp [rd, smul_eq_mul]
   have hc : MeromorphicAt (fun _ : ℂ => a) (ctr x) := MeromorphicAt.const a _
   refine ⟨by rw [e]; exact hc.mul (h x).1, ?_⟩
-  rw [e, meromorphicOrderAt_mul hc (h x).1, meromorphicOrderAt_const, if_neg ha, zero_add]
+  rw [e, meromorphicOrderAt_mul hc (h x).1, meromorphicOrderAt_const, ite_eq_right ha, zero_add]
   exact (h x).2
 
 theorem Bdd.sub {ψ₁ ψ₂ : M → ℂ} (h₁ : Bdd D ψ₁) (h₂ : Bdd D ψ₂) : Bdd D (ψ₁ - ψ₂) := by
@@ -412,7 +403,7 @@ theorem Bdd.of_lead_eq_zero {ψ : M → ℂ} (h : Bdd D ψ) {x₀ : M} (hx₀ : 
     rw [hk] at h0 ⊢
     rw [Nat.add_sub_cancel]
     exact le_order_of_lead_eq_zero (h x₀).1 (by rw [← hk]; exact (h x₀).2) h0
-  · rw [Finsupp.single_apply, if_neg hx, Nat.sub_zero]
+  · rw [Finsupp.single_apply, ite_eq_right hx, Nat.sub_zero]
     exact (h x).2
 
 end Bounded
@@ -466,13 +457,13 @@ theorem base {ι : Type*} [Fintype ι] (ψ : ι → M → ℂ) (hψ : ∀ i, Bdd
     have : rd (∑ i, (Pi.single i₁ (1 : ℂ) : ι → ℂ) i • ψ i) x = rd (ψ i₁) x := by
       funext z
       simp only [rd, Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Pi.single_apply, ite_mul,
-        one_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+        one_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
     rw [this]
     filter_upwards [hC i₁ x] with z hz
     rw [hz, h1, Pi.zero_apply]
   · refine ⟨Pi.single i₁ (C i₂) - Pi.single i₂ (C i₁), fun h => h1 ?_, fun x => ?_⟩
     · have := congrFun h i₂
-      simp only [Pi.sub_apply, Pi.single_apply, if_neg hne.symm, zero_sub,
+      simp only [Pi.sub_apply, Pi.single_apply, ite_eq_right hne.symm, zero_sub,
         Pi.zero_apply, neg_eq_zero] at this
       exact this
     · have : rd (∑ i, (Pi.single i₁ (C i₂) - Pi.single i₂ (C i₁) : ι → ℂ) i • ψ i) x =
@@ -480,7 +471,7 @@ theorem base {ι : Type*} [Fintype ι] (ψ : ι → M → ℂ) (hψ : ∀ i, Bdd
         funext z
         simp only [rd, Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Pi.sub_apply,
           Pi.single_apply, sub_mul, Finset.sum_sub_distrib, ite_mul, zero_mul,
-          Finset.sum_ite_eq', Finset.mem_univ, if_true]
+          Finset.sum_ite_eq', Finset.mem_univ, ite_true]
       rw [this]
       filter_upwards [hC i₁ x, hC i₂ x] with z h₁ h₂
       simp only [Pi.sub_apply, Pi.smul_apply, smul_eq_mul, h₁, h₂, Pi.zero_apply]
@@ -547,19 +538,19 @@ theorem bound (n : ℕ) : ∀ (D : M →₀ ℕ), degN D = n → ∀ {ι : Type*
           rw [Finset.sum_subtype (Finset.univ.erase i₀) (p := fun i => i ≠ i₀)
             (fun i => by simp)]
           refine Finset.sum_congr rfl fun j _ => ?_
-          simp only [c, dif_neg j.2]
+          simp only [c, dite_eq_right j.2]
         have hR : ∑ j : ι', c' j • ψ' j =
             ∑ j : ι', c' j • ψ (j : ι) + (-(∑ j : ι', c' j * (lam j / lam i₀))) • ψ i₀ := by
           simp only [ψ', smul_sub, Finset.sum_sub_distrib, smul_smul, neg_smul, Finset.sum_smul]
           abel
         rw [hL, hR, add_comm]
-        simp only [c, dif_pos rfl]
+        simp only [c, dite_eq_left rfl]
       refine ⟨c, ?_, fun x => by rw [hsum]; exact hc' x⟩
       intro hc0
       apply hc'0
       funext j
       have := congrFun hc0 (j : ι)
-      simp only [c, dif_neg j.2, Pi.zero_apply] at this
+      simp only [c, dite_eq_right j.2, Pi.zero_apply] at this
       exact this
 
 end Bound
@@ -625,12 +616,12 @@ theorem solution
     [FiniteDimensional (IntermediateField.adjoin K ({x} : Set F)) F] :
     ConstantsAreBase K F := by
 
-  haveI hICO : IsCurveOver K F := isCurveOver_of_isAlgClosed_of_transcendental x hx
+  have hICO : IsCurveOver K F := isCurveOver_of_isAlgClosed_of_transcendental x hx
 
   obtain ⟨t, htr_t, hfd_t, hsep_t⟩ :=
     exists_separating_transcendental_of_perfectField (K := K) (F := F) hx inferInstance
-  haveI : FiniteDimensional (IntermediateField.adjoin K ({t} : Set F)) F := hfd_t
-  haveI : Algebra.IsSeparable (IntermediateField.adjoin K ({t} : Set F)) F := hsep_t
+  have : FiniteDimensional (IntermediateField.adjoin K ({t} : Set F)) F := hfd_t
+  have : Algebra.IsSeparable (IntermediateField.adjoin K ({t} : Set F)) F := hsep_t
 
   have hxIC : x ∉ (integralClosure K F).toSubring := fun h ↦ hx h.isAlgebraic
 
@@ -721,16 +712,16 @@ theorem solution
       (ell (N • D) : ℤ) = N * Divisor.degree D + 1 - functionFieldGenus K F := by
   classical
 
-  haveI hICO : IsCurveOver K F := isCurveOver_of_isAlgClosed_of_transcendental x hx
+  have hICO : IsCurveOver K F := isCurveOver_of_isAlgClosed_of_transcendental x hx
   have hC : ConstantsAreBase K F := constantsAreBase_of_isAlgClosed_of_transcendental x hx
-  haveI hEFT : Algebra.EssFiniteType K F :=
+  have hEFT : Algebra.EssFiniteType K F :=
     essFiniteType_of_transcendental_of_finiteDimensional hx inferInstance
   have hell0 : ell (0 : Divisor K F) = 1 := ell_zero_eq_one_of_constantsAreBase hC
   refine ⟨hell0, ?_⟩
 
   obtain ⟨hNon, hFD, γ, D₀, hRGA⟩ := stichtenothGenusExists_of_isCurveOver hC
-  haveI : Nonempty (Place K F) := hNon
-  haveI : FiniteDimensional K ↥(LSpace (0 : Divisor K F)) := hFD
+  have : Nonempty (Place K F) := hNon
+  have : FiniteDimensional K ↥(LSpace (0 : Divisor K F)) := hFD
 
   have hidx0 : (indexOfSpecialty (0 : Divisor K F) : ℤ)
       = (ell (0 : Divisor K F) : ℤ) - (Divisor.degree (0 : Divisor K F) + 1 - γ) :=
@@ -893,8 +884,8 @@ theorem finite_setOf_ord_ne_zero [HasPrincipalDivisors K F] {f : F} (hf0 : f ≠
 
 theorem isRational_of_isAlgClosed [IsAlgClosed K] (w : Place K F) [w.FiniteResidue] :
     w.IsRational := by
-  haveI : Module.Finite K w.ResidueField := Place.FiniteResidue.finite
-  haveI : Algebra.IsIntegral K w.ResidueField := Algebra.IsIntegral.of_finite K _
+  have : Module.Finite K w.ResidueField := Place.FiniteResidue.finite
+  have : Algebra.IsIntegral K w.ResidueField := Algebra.IsIntegral.of_finite K _
   exact (IsAlgClosed.algebraMap_bijective_of_isIntegral (k := K) (K := w.ResidueField)).2
 
 theorem residue_algebraMap (w : Place K F) (a : K) :
@@ -1001,7 +992,7 @@ omit [ChartedSpace ℂ (Place ℂ F)] [IsCurveOver ℂ F] in
 
 theorem eventually_nhdsWithin_compl_not_mem {S : Set (Place ℂ F)} (hS : S.Finite)
     (w : Place ℂ F) : ∀ᶠ u in 𝓝[≠] w, u ∉ S := by
-  have hfin : (S \ {w}).Finite := hS.subset diff_subset
+  have hfin : (S \ {w}).Finite := hS.subset sdiff_subset
   have hopen : IsOpen (S \ {w})ᶜ := hfin.isClosed.isOpen_compl
   have hmem : w ∈ (S \ {w})ᶜ := fun h => h.2 rfl
   rw [eventually_nhdsWithin_iff]
@@ -1314,7 +1305,7 @@ theorem main
   have hdegE : 0 ≤ Divisor.degree E := degree_nonneg hE0
 
   obtain ⟨x, hx, hxfd⟩ := hfg
-  haveI := hxfd
+  have := hxfd
   have hx0 : x ≠ 0 := fun h0 => hx (h0 ▸ isAlgebraic_zero)
   have hBfin : (Function.support fun v : Place ℂ F => max 0 (-v.ord x)).Finite := by
     refine (finite_setOf_ord_ne_zero (K := ℂ) hx0).subset fun v hv => ?_
@@ -1351,7 +1342,7 @@ theorem main
       intro v
       right
       simp [v.ord_one]
-    haveI : Module.Finite ℂ ↥(LSpace (0 : Divisor ℂ F)) :=
+    have : Module.Finite ℂ ↥(LSpace (0 : Divisor ℂ F)) :=
       Module.finite_of_finrank_pos (by rw [show Module.finrank ℂ _ = ell (0 : Divisor ℂ F) from rfl, hℓ0]; exact one_pos)
 
     have hli : LinearIndependent ℂ ![(⟨1, h1L⟩ : ↥(LSpace (0 : Divisor ℂ F))), ⟨x, hxL⟩] := by
@@ -1382,7 +1373,7 @@ theorem main
   have hN₁d : (N₁ : ℤ) ≤ N₁ * d := by nlinarith only [hd1, (Nat.cast_nonneg N₁ : (0 : ℤ) ≤ N₁)]
   have hdegEnat : ((Divisor.degree E).toNat : ℤ) = Divisor.degree E := Int.toNat_of_nonneg hdegE
   have hN₁z : (N₁ : ℤ) = Mℓ + γ + Divisor.degree E := by rw [hN₁]; push_cast; rw [hdegEnat]
-  haveI : FiniteDimensional ℂ ↥(LSpace (N₁ • B)) := by
+  have : FiniteDimensional ℂ ↥(LSpace (N₁ • B)) := by
     refine Module.finite_of_finrank_pos ?_
     have : (0 : ℤ) < (ell (N₁ • B) : ℤ) := by
       rw [hℓN₁]; linarith only [hN₁d, hN₁z, hdegE, (Nat.cast_nonneg Mℓ : (0 : ℤ) ≤ Mℓ)]
@@ -1415,14 +1406,14 @@ theorem main
   have hℓN' : (ell (N₂ • B) : ℤ) = N₂ * d + 1 - γ := hMℓ N₂ (by omega)
   have hNd : (N : ℤ) ≤ N * d := by nlinarith only [hd1, (Nat.cast_nonneg N : (0 : ℤ) ≤ N)]
   have hN'd : (N₂ : ℤ) ≤ N₂ * d := by nlinarith only [hd1, (Nat.cast_nonneg N₂ : (0 : ℤ) ≤ N₂)]
-  haveI hfinN : FiniteDimensional ℂ ↥(LSpace (N • B)) := by
+  have hfinN : FiniteDimensional ℂ ↥(LSpace (N • B)) := by
     refine Module.finite_of_finrank_pos ?_
     have : (0 : ℤ) < (ell (N • B) : ℤ) := by
       rw [hℓN]
       linarith only [hNd, h4, h5, hN₁z, hdegE, (Nat.cast_nonneg Mℓ : (0 : ℤ) ≤ Mℓ),
         (Nat.cast_nonneg γ : (0 : ℤ) ≤ γ)]
     exact_mod_cast this
-  haveI hfinN' : FiniteDimensional ℂ ↥(LSpace (N₂ • B)) := by
+  have hfinN' : FiniteDimensional ℂ ↥(LSpace (N₂ • B)) := by
     refine Module.finite_of_finrank_pos ?_
     have : (0 : ℤ) < (ell (N₂ • B) : ℤ) := by
       rw [hℓN']
@@ -1801,7 +1792,7 @@ theorem mem_iff_ord_nonneg (v : Place ℂ F) {f : F} (hf : f ≠ 0) :
   rw [neg_nonneg, WithZero.log_le_iff_le_exp hne, WithZero.exp_zero]
 
 theorem isRational [IsCurveOver ℂ F] (v : Place ℂ F) : v.IsRational := by
-  haveI : Module.Finite ℂ v.ResidueField := IsCurveOver.finiteResidue v
+  have : Module.Finite ℂ v.ResidueField := IsCurveOver.finiteResidue v
   exact (IsAlgClosed.algebraMap_bijective_of_isIntegral (k := ℂ) (K := v.ResidueField)).2
 
 theorem evalAt_sub_algebraMap (v : Place ℂ F) (hv : v.IsRational) {f : F} (hf : f ∈ v.toValuationSubring) (c : ℂ) :
@@ -1838,7 +1829,7 @@ theorem mem_toValuationSubring_and_evalAt_eq_of_eventuallyEq_analyticAt
     (h : (fun z : ℂ => Place.evalAt ((extChartAt 𝓘(ℂ, ℂ) v).symm z) f) =ᶠ[𝓝[≠] (extChartAt 𝓘(ℂ, ℂ) v v)] A) :
     f ∈ v.toValuationSubring ∧ Place.evalAt v f = A (extChartAt 𝓘(ℂ, ℂ) v v) := by
   classical
-  haveI : HasPrincipalDivisors ℂ F := IsCurveOver.hasPrincipalDivisors
+  have : HasPrincipalDivisors ℂ F := IsCurveOver.hasPrincipalDivisors
   set c₀ : ℂ := extChartAt 𝓘(ℂ, ℂ) v v with hc₀
   have hsymm0 : (extChartAt 𝓘(ℂ, ℂ) v).symm c₀ = v := by rw [hc₀]; exact extChartAt_to_inv (I := 𝓘(ℂ, ℂ)) v
   have hrat : ∀ w : Place ℂ F, w.IsRational := fun w => isRational w
@@ -1872,7 +1863,7 @@ theorem mem_toValuationSubring_and_evalAt_eq_of_eventuallyEq_analyticAt
     have hfin : {w : Place ℂ F | f ∉ w.toValuationSubring}.Finite := by
       refine (D.support.finite_toSet).subset ?_
       intro w hw
-      simp only [Set.mem_setOf_eq] at hw
+      simp only [Set.mem_ofPred_eq] at hw
       rw [Finset.mem_coe, Finsupp.mem_support_iff, hD]
       intro h0
       exact hw ((mem_iff_ord_nonneg w hf0).2 (by rw [h0]))
@@ -1989,7 +1980,7 @@ theorem solution
     · exact h
 
   let g : Place ℂ F → ℂ := fun v => if ⊤ ≤ (w v).1 ⁻¹ᵁ U then G v else 0
-  have hgO : ∀ v ∈ O, g v = G v := fun v hv => if_pos hv
+  have hgO : ∀ v ∈ O, g v = G v := fun v hv => ite_eq_left hv
 
   have hGan : ∀ v ∈ O, AnalyticAt ℂ (fun z : ℂ => G ((extChartAt 𝓘(ℂ, ℂ) v).symm z)) (extChartAt 𝓘(ℂ, ℂ) v v) :=
     fun v hv => analyticAt_extChartAt_symm_of_forall_differentiableAt G O hO hGd v hv
@@ -2016,11 +2007,11 @@ theorem solution
 
       have hOv : IsOpen {u : Place ℂ F | u ∈ O ∨ u = v} := by
         have : {u : Place ℂ F | u ∈ O ∨ u = v} = ({u : Place ℂ F | ¬ (⊤ ≤ (w u).1 ⁻¹ᵁ U)} \ {v})ᶜ := by
-          ext u; simp only [Set.mem_setOf_eq, Set.mem_compl_iff, Set.mem_diff, Set.mem_singleton_iff, not_and, not_not]
+          ext u; simp only [Set.mem_ofPred_eq, Set.mem_compl_iff, Set.mem_sdiff, Set.mem_singleton_iff, not_and, not_not]
           show u ∈ O ∨ u = v ↔ (¬ (u ∈ O) → u = v)
           tauto
         rw [this, isOpen_compl_iff]
-        exact (hfin.subset Set.diff_subset).isClosed
+        exact (hfin.subset Set.sdiff_subset).isClosed
 
       have hN : c.target ∩ c.symm ⁻¹' (c.source ∩ ({u | ⊤ ≤ (w u).1 ⁻¹ᵁ (U'' : Y.Opens)} ∩ {u | u ∈ O ∨ u = v})) ∈ 𝓝 (c v) := by
         apply Filter.inter_mem (extChartAt_target_mem_nhds v)
@@ -2069,7 +2060,7 @@ theorem solution
           exact hGb_v₁ this
         · exact h1
 
-      letI := hU''.isLocalization_basicOpen b
+      let := hU''.isLocalization_basicOpen b
       obtain ⟨⟨a, ⟨_, m, rfl⟩⟩, hay⟩ :=
         IsLocalization.surj (Submonoid.powers b) (Y.presheaf.map (homOfLE hbU).op φ)
       have hay' : Y.presheaf.map (homOfLE hbU).op φ *
@@ -2087,7 +2078,7 @@ theorem solution
           rw [← hGb _ hz'']; exact hz
         have huD : ⊤ ≤ (w (c.symm z)).1 ⁻¹ᵁ Y.basicOpen b := (top_le_preimage_basicOpen_iff _ _ hz'' b).2 hbval
         have huU : ⊤ ≤ (w (c.symm z)).1 ⁻¹ᵁ U := le_trans huD (fun p hp => hbU hp)
-        have hgu : g (c.symm z) = G (c.symm z) := if_pos huU
+        have hgu : g (c.symm z) = G (c.symm z) := ite_eq_left huU
         rw [hgu, hG _ huU, hGa _ hz'', hGb _ hz'', eq_div_iff (pow_ne_zero m hbval)]
         exact eval_mul_pow_eq (U'' : Y.Opens) U b hbU φ a m hay' (w (c.symm z)).1 huU hz'' huD
       refine ((hGa_an.meromorphicAt).div ((hGb_an.meromorphicAt).pow m)).congr ?_
@@ -2118,8 +2109,8 @@ theorem solution
 
   have hrat : ∀ v : Place ℂ F, v.IsRational := by
     intro v
-    haveI : Module.Finite ℂ v.ResidueField := IsCurveOver.finiteResidue v
-    haveI : Algebra.IsIntegral ℂ v.ResidueField := Algebra.IsIntegral.of_finite ℂ v.ResidueField
+    have : Module.Finite ℂ v.ResidueField := IsCurveOver.finiteResidue v
+    have : Algebra.IsIntegral ℂ v.ResidueField := Algebra.IsIntegral.of_finite ℂ v.ResidueField
     exact (IsAlgClosed.algebraMap_bijective_of_isIntegral (k := ℂ) (K := v.ResidueField)).2
 
   have hord : ∀ v ∈ O, v.ord (ξ' - ξ) ≠ 0 := by
@@ -2231,7 +2222,7 @@ theorem top_le_preimage_iff {X : Scheme.{0}} (q : Spec (CommRingCat.of ℂ) ⟶ 
 
 theorem exists_mem_closedPoints {X : Scheme.{0}} (f : X ⟶ Spec (CommRingCat.of ℂ)) [LocallyOfFiniteType f] [Nonempty X] :
     ∃ x : X, x ∈ closedPoints X := by
-  haveI : JacobsonSpace X := LocallyOfFiniteType.jacobsonSpace f
+  have : JacobsonSpace X := LocallyOfFiniteType.jacobsonSpace f
   have h := JacobsonSpace.closure_inter_closedPoints_eq_closure (isOpen_univ.isLocallyClosed (X := X))
   rw [Set.univ_inter, closure_univ] at h
   by_contra hne
@@ -2273,7 +2264,7 @@ theorem solution
       ∀ p : {p : Spec (CommRingCat.of ℂ) ⟶ M.C // p ≫ M.toBase = 𝟙 _},
         p.1 ≫ W = (w (M.pointEquivPlace p)).1 := by
   classical
-  haveI : IsReduced M.C := inferInstance
+  have : IsReduced M.C := inferInstance
 
   let I₀ : Type := {U : Y.Opens // IsAffineOpen U ∧ ∃ v : Place ℂ F, ⊤ ≤ (w v).1 ⁻¹ᵁ U}
 
@@ -2323,7 +2314,7 @@ theorem solution
 
   have hcompat : ∀ i j : I₀, pullback.fst (𝒱.f i) (𝒱.f j) ≫ Wp i = pullback.snd (𝒱.f i) (𝒱.f j) ≫ Wp j := by
     intro i j
-    haveI : IsReduced (pullback (𝒱.f i) (𝒱.f j)) :=
+    have : IsReduced (pullback (𝒱.f i) (𝒱.f j)) :=
       isReduced_of_isOpenImmersion (pullback.fst (𝒱.f i) (𝒱.f j) ≫ (V i).ι)
     have hfi : (pullback.fst (𝒱.f i) (𝒱.f j) ≫ Wp i) ≫ pY =
         pullback.fst (𝒱.f i) (𝒱.f j) ≫ (V i).ι ≫ M.toBase := by

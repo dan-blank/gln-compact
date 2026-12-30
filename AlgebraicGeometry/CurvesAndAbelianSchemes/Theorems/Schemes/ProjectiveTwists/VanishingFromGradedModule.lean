@@ -1,9 +1,6 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Tensor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.FramesGradedModule
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveTwists.FrameCompatibleExtension
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.TwistTrivialOnChart
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_subsingleton_HSucc_tensor_twist_of_subsingleton_H_shift_familyFramesGradedModule
 
@@ -48,7 +45,7 @@ theorem proj_basicOpen_awayToSection_ratio (j i : Fin (N + 1)) :
       (ProjectiveSpectrum.Proj.awayToSection_germ 𝒜 (MvPolynomial.X j) x hxj)
     simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] at hgerm
     erw [hgerm]
-    haveI : IsLocalHom (Proj.stalkIso' 𝒜 x).toCommRingCatIso.inv.hom := isLocalHom_of_isIso _
+    have : IsLocalHom (Proj.stalkIso' 𝒜 x).toCommRingCatIso.inv.hom := isLocalHom_of_isIso _
     refine (isUnit_map_iff (Proj.stalkIso' 𝒜 x).toCommRingCatIso.inv.hom _).trans ?_
     rw [← HomogeneousLocalization.isUnit_iff_isUnit_val]
     have hval : (HomogeneousLocalization.mapId 𝒜 (Submonoid.powers_le.mpr hxj') z).val
@@ -191,7 +188,7 @@ theorem isUnit_uPow {i : ℕ} (s : (𝔘 ι).Idx i) (a : Fin (r + 1) → ℕ) (h
 
 def aN {i : ℕ} (s : (𝔘 ι).Idx i) (n : ℕ) : Fin (r + 1) → ℕ := fun l => if l ∈ I s then n else 0
 
-theorem aN_eq_zero_of_notMem {i : ℕ} (s : (𝔘 ι).Idx i) (n : ℕ) : ∀ l ∉ I s, aN s n l = 0 := fun l hl => if_neg hl
+theorem aN_eq_zero_of_notMem {i : ℕ} (s : (𝔘 ι).Idx i) (n : ℕ) : ∀ l ∉ I s, aN s n l = 0 := fun l hl => ite_eq_right hl
 
 theorem sum_simplexExponent_eq_mul {i : ℕ} (s : (𝔘 ι).Idx i) (n : ℕ) : (∑ l, aN s n l) = n * (i + 1) := by
   simp only [aN]
@@ -204,9 +201,9 @@ theorem uprod_aN_eq_prod_frameUnit_pow (j : Fin (r + 1)) {i : ℕ} (s : (𝔘 ι
   have h1 : (∏ l, frameUnit ι j l ^ (if l ∈ I s then n else 0)) = ∏ l ∈ I s, frameUnit ι j l ^ n := by
     rw [← Finset.prod_filter_mul_prod_filter_not Finset.univ (fun l => l ∈ I s)]
     have h2 : (∏ l ∈ Finset.univ.filter (fun l => l ∉ I s), frameUnit ι j l ^ (if l ∈ I s then n else 0)) = 1 :=
-      Finset.prod_eq_one fun l hl => by rw [if_neg (Finset.mem_filter.mp hl).2, pow_zero]
+      Finset.prod_eq_one fun l hl => by rw [ite_eq_right (Finset.mem_filter.mp hl).2, pow_zero]
     rw [h2, mul_one, Finset.filter_mem_eq_inter, Finset.univ_inter]
-    exact Finset.prod_congr rfl fun l hl => by rw [if_pos hl]
+    exact Finset.prod_congr rfl fun l hl => by rw [ite_eq_left hl]
   rw [h1, show I s = Finset.univ.image (c s) from rfl, Finset.prod_image fun a _ b _ h => c_injective s h]
 
 end Simplex

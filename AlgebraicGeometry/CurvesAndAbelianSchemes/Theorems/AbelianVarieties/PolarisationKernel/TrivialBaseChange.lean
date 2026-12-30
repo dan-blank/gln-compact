@@ -1,7 +1,5 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationRosati
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackMonoidalBasic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.PullbackDualMonoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_Polarisation_KernelTrivial_pullback_of_isPullback
 
@@ -136,8 +134,8 @@ theorem solution
 
   have hxe : x = L.one (t' ≫ Spec.map (CommRingCat.ofHom φ)) := h R _ x h2
   have hone : (L'.one t').1 ≫ g = (L.one (t' ≫ Spec.map (CommRingCat.ofHom φ))).1 := by
-    letI := L'.pointGroup t'
-    letI := L.pointGroup (t' ≫ Spec.map (CommRingCat.ofHom φ))
+    let := L'.pointGroup t'
+    let := L.pointGroup (t' ≫ Spec.map (CommRingCat.ofHom φ))
     let F : SchemeHomOver t' f' →* SchemeHomOver (t' ≫ Spec.map (CommRingCat.ofHom φ)) f :=
       MonoidHom.mk' (fun P => ⟨P.1 ≫ g, by rw [Category.assoc, hg.w, ← Category.assoc, P.2]⟩)
         (fun a b => Subtype.ext (hmul t' a b))

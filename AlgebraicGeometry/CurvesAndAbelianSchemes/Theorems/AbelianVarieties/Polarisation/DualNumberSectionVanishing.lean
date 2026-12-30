@@ -1,14 +1,4 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.FramedPolarisedAbelianScheme
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionZeroSchemeBasic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjPresentation.SectionVanishingLinearForm
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.CommutativeRings.TrivialSquareZeroExtensionLocal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawTranslation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisedAbelianScheme
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.MonoidalLocalization
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.TensorPower
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationPicZero
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.ProjectiveEmbedding.SectionFromTranslates
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.RelativeGroupLaw.JacobianTranslationEqMul
 section
@@ -78,7 +68,7 @@ theorem appLE_awayToSection_of_fac {X : Scheme.{u}} {A τ : Type u} [CommRing A]
     rw [Spec.map_comp, reassoc_of% h2]
     try simp only [Category.assoc]
     rw [e, Iso.inv_hom_id, Category.comp_id]
-  haveI : IsIso V.toSpecΓ := by rw [← hV.isoSpec_hom]; infer_instance
+  have : IsIso V.toSpecΓ := by rw [← hV.isoSpec_hom]; infer_instance
   rw [cancel_epi] at h3
   have h4 := Spec.map_inj.mp h3
   have := congr_arg (fun t => t.hom z) h4
@@ -230,7 +220,7 @@ theorem pullbackSection_eq_zero_iff_sum_eq_zero {B : Type u} [CommRing B] [Algeb
 theorem sum_test_mul {B : Type u} [CommRing B] (l i : Fin (N + 1)) (r : B) (x : Fin (N + 1) → B) :
     ∑ j, ((if j = l then (1 : B) else 0) - r * (if j = i then 1 else 0)) * x j = x l - r * x i := by
   simp only [sub_mul, Finset.sum_sub_distrib, ite_mul, one_mul, zero_mul, mul_assoc, Finset.sum_ite_eq',
-    Finset.mem_univ, if_true, ← Finset.mul_sum]
+    Finset.mem_univ, ite_true, ← Finset.mul_sum]
 
 end Pres
 
@@ -415,7 +405,7 @@ noncomputable def pFam (L : RelativeGroupLaw k f) (x u : SchemeHomOver (𝟙 (Sp
 
 theorem finComb_pFam (L : RelativeGroupLaw k f) (x u : SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) f) (j m : ℕ) :
     L.finComb (𝟙 (Spec (CommRingCat.of k))) (pFam L x u j m) (cExp j m) = L.one (𝟙 (Spec (CommRingCat.of k))) := by
-  letI := L.pointGroup (𝟙 (Spec (CommRingCat.of k)))
+  let := L.pointGroup (𝟙 (Spec (CommRingCat.of k)))
   unfold RelativeGroupLaw.finComb pFam cExp
   rw [List.ofFn_succ, List.prod_cons, List.ofFn_succ, List.prod_cons]
   simp only [Fin.cons_zero, Fin.cons_succ, pow_one, List.ofFn_const, List.prod_replicate]
@@ -453,8 +443,8 @@ theorem solution
     (letI := L.pointGroup (Spec.map (CommRingCat.ofHom (algebraMap k (DualNumber k)))); xε * P).1 ≫ 𝔓.toProj =
       Spec.map (CommRingCat.ofHom (algebraMap k (DualNumber k))) ≫
         ((letI := L.pointGroup (𝟙 (Spec (CommRingCat.of k))); x * a).1 ≫ 𝔓.toProj) := by
-  letI grp : Group (SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) f) := L.pointGroup (𝟙 (Spec (CommRingCat.of k)))
-  letI grpε : Group (SchemeHomOver (Spec.map (CommRingCat.ofHom (algebraMap k (DualNumber k)))) f) := L.pointGroup (Spec.map (CommRingCat.ofHom (algebraMap k (DualNumber k))))
+  let grp : Group (SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) f) := L.pointGroup (𝟙 (Spec (CommRingCat.of k)))
+  let grpε : Group (SchemeHomOver (Spec.map (CommRingCat.ofHom (algebraMap k (DualNumber k)))) f) := L.pointGroup (Spec.map (CommRingCat.ofHom (algebraMap k (DualNumber k))))
 
   obtain ⟨m, rfl⟩ : ∃ m, n = j + 1 + m := ⟨n - (j + 1), by omega⟩
   have hm : j + 1 + m - j - 1 = m := by omega

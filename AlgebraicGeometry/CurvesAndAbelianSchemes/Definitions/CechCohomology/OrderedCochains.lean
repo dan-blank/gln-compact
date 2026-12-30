@@ -1,4 +1,3 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.OrderedAffineCover
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.CupProduct
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.CochainPullback
 
@@ -125,13 +124,13 @@ theorem orderedCochainExtend_apply_of_injective (n : ℕ) (z : F.cochain K n) (t
     F.orderedCochainExtension K n z t = ((Equiv.Perm.sign (Tuple.sort t) : ℤˣ) : ℤ) •
       F.res (K.orderedInter_le_inter_orderedSort t hinj) (z (K.orderedSort t hinj)) := by
   classical
-  simp only [orderedCochainExtension, LinearMap.pi_apply, dif_pos hinj, LinearMap.smul_apply, LinearMap.comp_apply,
+  simp only [orderedCochainExtension, LinearMap.pi_apply, dite_eq_left hinj, LinearMap.smul_apply, LinearMap.comp_apply,
     LinearMap.proj_apply]
 
 theorem orderedCochainExtend_apply_of_not_injective (n : ℕ) (z : F.cochain K n) (t : K.OrderedCochainIndex n) (hinj : ¬ Function.Injective t) :
     F.orderedCochainExtension K n z t = 0 := by
   classical
-  simp only [orderedCochainExtension, LinearMap.pi_apply, dif_neg hinj, LinearMap.zero_apply]
+  simp only [orderedCochainExtension, LinearMap.pi_apply, dite_eq_right hinj, LinearMap.zero_apply]
 
 variable {R' : Type u} [CommRing R'] {X Y : Scheme.{u}} {πX : X ⟶ Spec (.of R')} {πY : Y ⟶ Spec (.of R)}
 

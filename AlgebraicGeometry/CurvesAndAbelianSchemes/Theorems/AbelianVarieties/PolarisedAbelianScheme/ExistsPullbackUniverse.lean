@@ -1,11 +1,7 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisedAbelianScheme
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.KrullDimension.FibreSmoothBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.AbelianSchemes.JacobianPullback
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjPresentation.BaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.FibreSections.BaseChangeIsomorphism
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_PolarisedAbelianScheme_exists_isPullback_univ
 attribute [-simp] AlgebraicGeometry.schemeFibreEndo_snd AlgebraicGeometry.schemeFibreEndo_fst RegularLocalRingQuotientAscent.dualNumberFst_apply
@@ -69,7 +65,7 @@ theorem toBase_nsmul {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of R')) (m :
 theorem toBase_finComb {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of R')) {m : ℕ}
     (x : Fin m → SchemeHomOver t' (baseChangeStr ι f)) (c : Fin m → ℕ) :
     baseChangePointToBase ι ((G.baseChange ι).finComb t' x c) = G.finComb (t' ≫ ι) (fun i => baseChangePointToBase ι (x i)) c := by
-  letI := (G.baseChange ι).pointGroup t'; letI := G.pointGroup (t' ≫ ι)
+  let := (G.baseChange ι).pointGroup t'; let := G.pointGroup (t' ≫ ι)
   have hpow : ∀ i, baseChangePointToBase ι (x i ^ c i) = baseChangePointToBase ι (x i) ^ c i :=
     fun i => map_pow (toBaseHom ι G t') (x i) (c i)
   have := map_list_prod (toBaseHom ι G t') (List.ofFn fun i => x i ^ c i)

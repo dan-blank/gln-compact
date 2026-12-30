@@ -1,7 +1,3 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.EndomorphismExtension
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.PartialAction
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.AlgebraicGroupStructure.JacobianIdentityComponentFiniteIndex
 section
@@ -79,7 +75,7 @@ theorem exists_mem_and_ι_comp_eq {X Y : Scheme.{u}} [IsLocallyNoetherian X] (f 
       Spec.map (q n) ≫ X.fromSpecStalk x ≫ g := h
 
   have hfg : f x = g x := by
-    haveI : Nontrivial (A ⧸ 𝔪 ^ 1) :=
+    have : Nontrivial (A ⧸ 𝔪 ^ 1) :=
       Ideal.Quotient.nontrivial_iff.mpr (by
         rw [pow_one]; exact (IsLocalRing.maximalIdeal.isMaximal _).ne_top)
     obtain ⟨p⟩ : Nonempty (PrimeSpectrum (A ⧸ 𝔪 ^ 1)) := inferInstance
@@ -128,13 +124,13 @@ theorem exists_mem_and_ι_comp_eq {X Y : Scheme.{u}} [IsLocallyNoetherian X] (f 
     apply ringHom_ext_of_forall_quotient_pow
     intro n
     have := congrArg (fun φ => CommRingCat.Hom.hom φ) (hring n)
-    simp only [CommRingCat.hom_comp, Category.assoc, CommRingCat.hom_ofHom,
+    simp only [CommRingCat.hom_comp,
       RingHom.comp_assoc] at this
     exact this
 
-  haveI : IsNoetherianRing Γ(X, U₀) := IsLocallyNoetherian.component_noetherian ⟨U₀, hU₀⟩
-  letI := X.presheaf.algebra_section_stalk (⟨x, hxU₀⟩ : U₀)
-  haveI := hU₀.isLocalization_stalk ⟨x, hxU₀⟩
+  have : IsNoetherianRing Γ(X, U₀) := IsLocallyNoetherian.component_noetherian ⟨U₀, hU₀⟩
+  let := X.presheaf.algebra_section_stalk (⟨x, hxU₀⟩ : U₀)
+  have := hU₀.isLocalization_stalk ⟨x, hxU₀⟩
   set φ : Γ(Y, V) →+* Γ(X, U₀) := (f.appLE V U₀ ef).hom with hφ
   set ψ : Γ(Y, V) →+* Γ(X, U₀) := (g.appLE V U₀ eg).hom with hψ
   let I : Ideal Γ(X, U₀) := Ideal.span (Set.range fun b => φ b - ψ b)
@@ -165,7 +161,7 @@ theorem exists_mem_and_ι_comp_eq {X Y : Scheme.{u}} [IsLocallyNoetherian X] (f 
     ext b
     change algebraMap Γ(X, U₀) Γ(X, X.basicOpen m) (φ b) =
       algebraMap Γ(X, U₀) Γ(X, X.basicOpen m) (ψ b)
-    haveI := hU₀.isLocalization_basicOpen m
+    have := hU₀.isLocalization_basicOpen m
     rw [← sub_eq_zero, ← map_sub,
       IsLocalization.map_eq_zero_iff (Submonoid.powers m) Γ(X, X.basicOpen m)]
     exact ⟨⟨m, Submonoid.mem_powers m⟩, hmI _ (Ideal.subset_span ⟨b, rfl⟩)⟩
@@ -259,7 +255,7 @@ theorem eq_of_forall_jets_eq {X Y Z : Scheme.{u}} [IsLocallyNoetherian X]
   obtain ⟨U, hxU, hU⟩ :=
     AlgebraicGeometry.exists_mem_and_iota_comp_eq_of_forall_specMap_quotient_maximalIdeal_pow_comp_eq
       f g x h
-  haveI : IsSchemeTheoreticallyDominant U.ι := hX U ⟨x, hxU⟩
+  have : IsSchemeTheoreticallyDominant U.ι := hX U ⟨x, hxU⟩
   exact eq_of_isSchemeTheoreticallyDominant_comp_eq U.ι f g s hs hU
 
 theorem eq_of_forall_jets_eq_of_isIntegral {X Y Z : Scheme.{u}} [IsIntegral X]
@@ -272,7 +268,7 @@ theorem eq_of_forall_jets_eq_of_isIntegral {X Y Z : Scheme.{u}} [IsIntegral X]
           (IsLocalRing.maximalIdeal (X.presheaf.stalk x) ^ n))) ≫ X.fromSpecStalk x ≫ g) :
     f = g := by
   refine eq_of_forall_jets_eq (fun U hU => ?_) f g s hs x h
-  haveI : IsDominant U.ι := AlgebraicGeometry.Opens.isDominant_ι (U.2.dense hU)
+  have : IsDominant U.ι := AlgebraicGeometry.Opens.isDominant_ι (U.2.dense hU)
   exact IsSchemeTheoreticallyDominant.of_isDominant _
 
 end AlgebraicGeometry.InfinitesimalRigidityGlobal
@@ -335,8 +331,8 @@ variable {k : Type u} [Field k]
 theorem fst_injective_of_section {X S : Scheme.{u}} (x : X ⟶ Spec (CommRingCat.of k))
     (s : S ⟶ Spec (CommRingCat.of k)) (σ : Spec (CommRingCat.of k) ⟶ S) (hσ : σ ≫ s = 𝟙 _)
     [Subsingleton ↥S] : Function.Injective (pullback.fst x s) := by
-  haveI : Surjective σ := ⟨Function.surjective_to_subsingleton _⟩
-  haveI : IsIso (σ ≫ s) := by rw [hσ]; infer_instance
+  have : Surjective σ := ⟨Function.surjective_to_subsingleton _⟩
+  have : IsIso (σ ≫ s) := by rw [hσ]; infer_instance
   let π : pullback (pullback.snd x s) σ ⟶ pullback x s := pullback.fst (pullback.snd x s) σ
   have key : π ≫ pullback.fst x s =
       (pullbackLeftPullbackSndIso x s σ).hom ≫ pullback.fst x (σ ≫ s) :=
@@ -355,20 +351,20 @@ theorem isSchemeTheoreticallyDominant_ι {P S Y : Scheme.{u}} (p : P ⟶ Spec (C
     (s : S ⟶ Spec (CommRingCat.of k)) (σ : Spec (CommRingCat.of k) ⟶ S) (hσ : σ ≫ s = 𝟙 _)
     [Subsingleton ↥S] (g : Y ⟶ pullback p s) [IsOpenImmersion g]
     (U : Y.Opens) (hU : (U : Set ↥Y).Nonempty) : IsSchemeTheoreticallyDominant U.ι := by
-  haveI : IsLocallyNoetherian P := LocallyOfFiniteType.isLocallyNoetherian p
+  have : IsLocallyNoetherian P := LocallyOfFiniteType.isLocallyNoetherian p
   let q : Y ⟶ P := g ≫ pullback.fst p s
   have hqinj : Function.Injective q :=
     (fst_injective_of_section p s σ hσ).comp g.injective
   have hqopen : IsOpenMap q := q.isOpenMap
   let U₀ : P.Opens := ⟨q '' (U : Set ↥Y), hqopen _ U.isOpen⟩
   have hU₀ : ((U₀ : P.Opens) : Set ↥P).Nonempty := hU.image _
-  haveI : IsDominant U₀.ι := by
+  have : IsDominant U₀.ι := by
     rw [isDominant_iff]
     rw [show ⇑U₀.ι = fun z => (U₀.ι : _) z from rfl]
     have : Set.range U₀.ι = (U₀ : Set ↥P) := Scheme.Opens.range_ι U₀
     rw [DenseRange, this]
     exact U₀.isOpen.dense hU₀
-  haveI : IsSchemeTheoreticallyDominant U₀.ι := IsSchemeTheoreticallyDominant.of_isDominant _
+  have : IsSchemeTheoreticallyDominant U₀.ι := IsSchemeTheoreticallyDominant.of_isDominant _
   have H : IsSchemeTheoreticallyDominant (q ⁻¹ᵁ U₀).ι :=
     IsSchemeTheoreticallyDominant.of_isPullback (isPullback_morphismRestrict q U₀)
   have hUeq : q ⁻¹ᵁ U₀ = U := by
@@ -494,8 +490,8 @@ theorem main [IsAlgClosed k] {G : Scheme.{u}} (f : G ⟶ Spec (CommRingCat.of k)
   rcases isEmpty_or_nonempty ↥T with hT | ⟨⟨τ₀⟩⟩
   · exact Subtype.ext ((isInitialOfIsEmpty (X := T)).hom_ext _ _)
 
-  haveI : IrreducibleSpace ↥G := irreducibleSpace_of_connectedSpace f L
-  haveI : JacobsonSpace ↥G := LocallyOfFiniteType.jacobsonSpace f
+  have : IrreducibleSpace ↥G := irreducibleSpace_of_connectedSpace f L
+  have : JacobsonSpace ↥G := LocallyOfFiniteType.jacobsonSpace f
 
   have hτ₀c : IsClosed ({τ₀} : Set ↥T) := by
     have : ({τ₀} : Set ↥T) = Set.univ := Set.eq_univ_of_forall fun z => Subsingleton.elim z τ₀
@@ -542,9 +538,9 @@ theorem main [IsAlgClosed k] {G : Scheme.{u}} (f : G ⟶ Spec (CommRingCat.of k)
       rw [← cancel_mono a.dom.ι, liftDom_ι, Category.assoc, hΦ', ← Category.assoc, hζ', hζ]
     rw [act_coe, hl, Category.assoc, hactx]
 
-  haveI : IsLocallyNoetherian X' :=
+  have : IsLocallyNoetherian X' :=
     LocallyOfFiniteType.isLocallyNoetherian (pullback.snd p t ≫ t)
-  haveI : IsLocallyNoetherian Xd := inferInstance
+  have : IsLocallyNoetherian Xd := inferInstance
   have hdense : ∀ U : Xd.Opens, (U : Set ↥Xd).Nonempty → IsSchemeTheoreticallyDominant U.ι :=
     fun U hU => isSchemeTheoreticallyDominant_ι p t τ hτt D.ι U hU
 

@@ -1,12 +1,5 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Algebra.DirectLimit
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Limits.SectionDescentDirectLimit
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Limits.SectionEqualityDirectLimit
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionsTensor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.FrameOfTrivialisation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackLocalSection
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.Pullback
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_exists_forall_app_eq_of_isCompact_of_isDirectLimit_of_isPullback
@@ -24,7 +17,7 @@ namespace FunFamilySpread
 theorem exists_ge_forall {ι : Type u} [Preorder ι] [Nonempty ι] [IsDirected ι (· ≤ ·)] {κ : Type u} [Finite κ]
     (j : ι) (f : κ → ι) : ∃ m, j ≤ m ∧ ∀ k, f k ≤ m := by
   classical
-  haveI := Fintype.ofFinite κ
+  have := Fintype.ofFinite κ
   obtain ⟨m, hm⟩ := Finset.exists_le (insert j (Finset.univ.image f))
   exact ⟨m, hm _ (Finset.mem_insert_self _ _), fun k => hm _ (Finset.mem_insert_of_mem (Finset.mem_image_of_mem f (Finset.mem_univ k)))⟩
 
@@ -177,7 +170,7 @@ namespace FunFamilyAgree
 theorem exists_ge_forall {ι : Type u} [Preorder ι] [Nonempty ι] [IsDirected ι (· ≤ ·)] {κ : Type u} [Finite κ]
     (j : ι) (f : κ → ι) : ∃ m, j ≤ m ∧ ∀ k, f k ≤ m := by
   classical
-  haveI := Fintype.ofFinite κ
+  have := Fintype.ofFinite κ
   obtain ⟨m, hm⟩ := Finset.exists_le (insert j (Finset.univ.image f))
   exact ⟨m, hm _ (Finset.mem_insert_self _ _), fun k => hm _ (Finset.mem_insert_of_mem (Finset.mem_image_of_mem f (Finset.mem_univ k)))⟩
 
@@ -586,8 +579,8 @@ theorem solution
             (Scheme.Modules.pullback p).obj M,
           ∀ k, e.hom.app ⊤ ((((Scheme.Modules.pullbackPushforwardAdjunction c).unit.app _).app ⊤) (t k)) = s k := by
   classical
-  haveI : CompactSpace ↥X := QuasiCompact.compactSpace_of_compactSpace fX
-  haveI : QuasiSeparatedSpace ↥X := quasiSeparatedSpace_of_quasiSeparated fX
+  have : CompactSpace ↥X := QuasiCompact.compactSpace_of_compactSpace fX
+  have : QuasiSeparatedSpace ↥X := quasiSeparatedSpace_of_quasiSeparated fX
 
   obtain ⟨n, W, hWaff, hWcov, m, hm⟩ :=
     AlgebraicGeometry.Scheme.Modules.IsInvertible.exists_isAffineOpen_iSup_eq_top_isFrameOn M hM

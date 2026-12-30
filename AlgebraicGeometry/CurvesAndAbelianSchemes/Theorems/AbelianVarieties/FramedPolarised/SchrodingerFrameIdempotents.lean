@@ -1,11 +1,5 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ThetaGroups.LevelGroup
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.ThetaLevel.SchrodingerCommutantScalar
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.ThetaLevel.SchrodingerMatrixMultiplicative
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ThetaGroups.AdaptedFrame
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Basic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ThetaGroups.GroupLaw
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.ThetaGroup.MulAction
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.ThetaGroup.OneAction
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.ThetaGroup.ActionLinear
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.ThetaGroup.CommutatorScalar
@@ -151,7 +145,7 @@ theorem sum_four (hδd : ∏ i, δ i = d) (ζ : B) (hζ : ζ ^ d = 1)
   rw [Finset.sum_eq_single (0 : LevelGroupAuxType δ)]
   · simp [h0, mul_comm, hdinv]
   · intro a _ ha
-    rw [if_neg (by simpa using ha), mul_zero]
+    rw [ite_eq_right (by simpa using ha), mul_zero]
   · intro hh; exact absurd (Finset.mem_univ _) hh
 
 theorem four_mul_four (hδd : ∏ i, δ i = d) (ζ : B) (hζ : ζ ^ d = 1)
@@ -171,7 +165,7 @@ theorem four_mul_four (hδd : ∏ i, δ i = d) (ζ : B) (hζ : ζ ^ d = 1)
     rw [mul_assoc, mul_comm (thetaChar δ d B ω l (-a)), ← mul_assoc (lam a), mul_four δ d B ω h2d dinv lam hmul k a,
       show k - l = k + -l by abel, thetaChar_add_left δ d B ω h2d, ← thetaChar_neg_right]
     ring
-  rw [step, sum_thetaChar δ d B ω hδd ζ hζ hζu hω, if_neg (sub_ne_zero.mpr hkl), mul_zero]
+  rw [step, sum_thetaChar δ d B ω hδd ζ hζ hζu hω, ite_eq_right (sub_ne_zero.mpr hkl), mul_zero]
 
 theorem completeOrthogonalIdempotents_four (hδd : ∏ i, δ i = d) (ζ : B) (hζ : ζ ^ d = 1)
     (hζu : ∀ j : ℕ, 0 < j → j < d → IsUnit (1 - ζ ^ j)) (hω : ω ^ 2 = ζ)
@@ -640,9 +634,9 @@ theorem solution
     simp only [Φ, schrodMat_apply, Heis.theta_h, Heis.theta_a, Heis.theta_k, pair_zero_left, add_zero, omegaPow_zero,
       Function.comp_apply]
     rw [Finset.sum_eq_single (e.symm (e j + h')) (fun i _ hi => by
-      rw [if_neg (fun h => hi (by rw [← h, Equiv.symm_apply_apply])), map_zero, zero_smul])
+      rw [ite_eq_right (fun h => hi (by rw [← h, Equiv.symm_apply_apply])), map_zero, zero_smul])
       (fun h => absurd (Finset.mem_univ _) h)]
-    rw [if_pos (by rw [Equiv.apply_symm_apply]), map_one, one_smul, Equiv.apply_symm_apply]
+    rw [ite_eq_left (by rw [Equiv.apply_symm_apply]), map_one, one_smul, Equiv.apply_symm_apply]
     exact congrArg F.σ (add_comm _ _)
   have hMη : ∀ k' : LevelGroupAuxType δ, schrodMat δ (N + 1) S ω e (Heis.eta k') = mat bs (F.σ ∘ e) hσ (F.dualLift (χ k')).act := by
     intro k'
@@ -650,8 +644,8 @@ theorem solution
     rw [Function.comp_apply, F.dualLift_act, hχ, ← hbs]
     simp only [Φ, schrodMat_apply, Heis.eta_h, Heis.eta_a, Heis.eta_k, add_zero, zero_add, Function.comp_apply]
     rw [Finset.sum_eq_single j (fun i _ hi => by
-      rw [if_neg (fun h => hi (e.injective h)), map_zero, zero_smul]) (fun h => absurd (Finset.mem_univ _) h)]
-    rw [if_pos rfl]
+      rw [ite_eq_right (fun h => hi (e.injective h)), map_zero, zero_smul]) (fun h => absurd (Finset.mem_univ _) h)]
+    rw [ite_eq_left rfl]
     rfl
 
   have hcomθ : ∀ h' : LevelGroupAuxType δ, ∃ c : S, (θ.act ∘ (F.lift h').act) = fun s => bs c • ((F.lift h').act ∘ θ.act) s := by
@@ -692,9 +686,9 @@ theorem solution
   conv_lhs => rw [← e.apply_symm_apply x, hT (e.symm x), Finset.smul_sum]
   simp_rw [← hbs, smul_smul, ← map_mul, col]
   rw [Finset.sum_eq_single (e.symm (x + c.1)) (fun i _ hi => by
-      rw [if_neg (fun h => hi (by rw [← h, Equiv.symm_apply_apply])), mul_zero, map_zero, zero_smul])
+      rw [ite_eq_right (fun h => hi (by rw [← h, Equiv.symm_apply_apply])), mul_zero, map_zero, zero_smul])
     (fun h => absurd (Finset.mem_univ _) h)]
-  rw [if_pos (by rw [Equiv.apply_symm_apply]), Equiv.apply_symm_apply]
+  rw [ite_eq_left (by rw [Equiv.apply_symm_apply]), Equiv.apply_symm_apply]
   rfl
 end S_AlgebraicGeometry_FramedPolarisedAbelianScheme_exists_completeOrthogonalIdempotents_forall_act_schrodingerFrame_eq
 end FermatProofs
@@ -807,7 +801,7 @@ theorem schrodMat_cen (a : ZMod (2 * d)) :
   simp only [Heis.cen_h, Heis.cen_a, Heis.cen_k, add_zero, pair_zero_left, smul_eq_mul]
   by_cases hij : i = j
   · subst hij; simp
-  · rw [if_neg (fun h => hij (e.injective h)), if_neg hij, mul_zero]
+  · rw [ite_eq_right (fun h => hij (e.injective h)), ite_eq_right hij, mul_zero]
 
 theorem schrodMat_mk (hω : ω ^ (2 * d) = 1) (a : ZMod (2 * d)) (h k : LevelGroupAuxType δ) :
     schrodMat δ d R ω e ⟨a, h, k⟩ = omegaPow d R ω a • schrodMat δ d R ω e ⟨0, h, k⟩ := by
@@ -815,8 +809,8 @@ theorem schrodMat_mk (hω : ω ^ (2 * d) = 1) (a : ZMod (2 * d)) (h k : LevelGro
   rw [Matrix.smul_apply, schrodMat_apply, schrodMat_apply, smul_eq_mul]
   dsimp only
   by_cases hij : e i = e j + h
-  · rw [if_pos hij, if_pos hij, zero_add, omegaPow_add d R ω hω]
-  · rw [if_neg hij, if_neg hij, mul_zero]
+  · rw [ite_eq_left hij, ite_eq_left hij, zero_add, omegaPow_add d R ω hω]
+  · rw [ite_eq_right hij, ite_eq_right hij, mul_zero]
 
 theorem schrodMat_pow (hω : ω ^ (2 * d) = 1) (z : Heis δ d) (m : ℕ) :
     schrodMat δ d R ω e (z ^ m) = schrodMat δ d R ω e z ^ m := by
@@ -906,7 +900,7 @@ theorem completeOrthogonalIdempotents_pushforward {K I : Type} [Fintype K] [Fint
     · rw [mul_zero]
   complete := by
     rw [Finset.sum_comm]
-    simp_rw [Finset.sum_ite_eq, Finset.mem_univ, if_true]
+    simp_rw [Finset.sum_ite_eq, Finset.mem_univ, ite_true]
     exact hκ.complete
 
 theorem finish (N : ℕ) (ω : S) (hω2d : ω ^ (2 * (N + 1)) = 1) (ε u : S)
@@ -1337,15 +1331,15 @@ theorem schrodMat_cen (a : ZMod (2 * d)) :
   simp only [Heis.cen_h, Heis.cen_a, Heis.cen_k, add_zero, pair_zero_left, EmbeddingLike.apply_eq_iff_eq]
   by_cases hij : i = j
   · subst hij; simp
-  · rw [if_neg hij, Matrix.one_apply_ne hij, mul_zero]
+  · rw [ite_eq_right hij, Matrix.one_apply_ne hij, mul_zero]
 
 theorem schrodMat_entry (z : Heis δ d) (y : LevelGroupAuxType δ) :
     schrodMat δ d S ω e z (e.symm (y + z.h)) (e.symm y) = omegaPow d S ω (z.a + pair δ d z.k y) := by
-  rw [schrodMat_apply, Equiv.apply_symm_apply, Equiv.apply_symm_apply, if_pos rfl]
+  rw [schrodMat_apply, Equiv.apply_symm_apply, Equiv.apply_symm_apply, ite_eq_left rfl]
 
 theorem schrodMat_entry_ne (z : Heis δ d) (y h' : LevelGroupAuxType δ) (hh : h' ≠ z.h) :
     schrodMat δ d S ω e z (e.symm (y + h')) (e.symm y) = 0 := by
-  rw [schrodMat_apply, Equiv.apply_symm_apply, Equiv.apply_symm_apply, if_neg]
+  rw [schrodMat_apply, Equiv.apply_symm_apply, Equiv.apply_symm_apply, ite_eq_right]
   exact fun h0 => hh (add_left_cancel h0)
 
 theorem exists_isUnit_one_sub_omegaPow_pair (hδd : ∏ i, δ i = d) (ζ : S) (hζ : ζ ^ d = 1)
@@ -2239,9 +2233,9 @@ theorem solution
       (φB ω) hω2 F' z (χ z.k) (hχ z.k) (cz z) (hcz z) (e j)]
     simp only [Φ, schrodMat_apply, Function.comp_apply]
     rw [Finset.sum_eq_single (e.symm (e j + z.h)) (fun i _ hi => by
-      rw [if_neg (fun h => hi (by rw [← h, Equiv.symm_apply_apply])), map_zero, zero_smul])
+      rw [ite_eq_right (fun h => hi (by rw [← h, Equiv.symm_apply_apply])), map_zero, zero_smul])
       (fun h => absurd (Finset.mem_univ _) h)]
-    rw [if_pos (by rw [Equiv.apply_symm_apply]), Equiv.apply_symm_apply]
+    rw [ite_eq_left (by rw [Equiv.apply_symm_apply]), Equiv.apply_symm_apply]
     rfl
 
   have hmono : ∀ z : Heis δ (N + 1), ∃ (ε : LevelGroupAuxType δ × LevelGroupAuxType δ → S) (u : Sˣ), CompleteOrthogonalIdempotents ε ∧
@@ -2267,9 +2261,9 @@ theorem solution
         rw [hbs, h9 c (e j), ← hbs]
         simp only [Φ, Matrix.smul_apply, smul_eq_mul, schrodMat_apply, Function.comp_apply, zero_add]
         rw [Finset.sum_eq_single (e.symm (e j + c.1)) (fun i _ hi => by
-          rw [if_neg (fun h => hi (by rw [← h, Equiv.symm_apply_apply])), mul_zero, map_zero, zero_smul])
+          rw [ite_eq_right (fun h => hi (by rw [← h, Equiv.symm_apply_apply])), mul_zero, map_zero, zero_smul])
           (fun h => absurd (Finset.mem_univ _) h)]
-        rw [if_pos (by rw [Equiv.apply_symm_apply]), Equiv.apply_symm_apply]
+        rw [ite_eq_left (by rw [Equiv.apply_symm_apply]), Equiv.apply_symm_apply]
         rfl
       exact congrFun (hσ.1 (h1.trans h2.symm)) i
     have hDerivationWord_sum : W = ∑ c, ε c • ((u : S) • schrodMat δ (N + 1) S (φB ω) e ⟨0, c.1, c.2⟩) := by

@@ -89,9 +89,9 @@ noncomputable def ofHomX (ψ : HomX R x A) : Chart R x A := by
             finite_quotient := Module.Finite.equiv (quotEquiv x ψ).symm
             projective_quotient := Module.Projective.of_equiv (quotEquiv x ψ).symm
             rankAtStalk_eq := fun p => ?_ }, ?_⟩
-  · haveI : Nontrivial A := by
+  · have : Nontrivial A := by
       by_contra h
-      haveI := not_nontrivial_iff_subsingleton.mp h
+      have := not_nontrivial_iff_subsingleton.mp h
       exact IsEmpty.false p
     rw [Module.rankAtStalk_eq_of_equiv (quotEquiv x ψ), Module.rankAtStalk_eq_finrank_of_free,
       Module.finrank_fin_fun]
@@ -154,8 +154,8 @@ lemma map_ofHomX_toSubmodule (ψ : HomX R x A) :
       LinearMap.ker (ext' (pushHomX x φ ψ).1) := by
   classical
   rw [Module.Grassmannian.map_toSubmodule]
-  letI : Algebra A B := φ.toAlgebra
-  letI : IsScalarTower R A B := IsScalarTower.of_algebraMap_eq' <| IsScalarTower.algebraMap_eq R A B
+  let : Algebra A B := φ.toAlgebra
+  let : IsScalarTower R A B := IsScalarTower.of_algebraMap_eq' <| IsScalarTower.algebraMap_eq R A B
 
   let T : B ⊗[A] ((A ⊗[R] M) ⧸ (ofHomX x ψ).1.toSubmodule) ≃ₗ[B] (Fin k → B) :=
     (quotEquiv x ψ).baseChange A B _ _ ≪≫ₗ TensorProduct.piScalarRight A B B (Fin k)

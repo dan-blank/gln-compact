@@ -1,5 +1,3 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Morphisms.FiniteLocallyFreeQuotientBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Quotients.AffineFiniteFlatEquivalenceRelation
 section
@@ -250,7 +248,7 @@ theorem exists_basicOpen_of_finite {X : Scheme.{u}} {U : X.Opens} (hU : IsAffine
     apply hmem'
     rw [hPφ w]
     exact hFV w.2
-  haveI : Fintype F := hF.fintype
+  have : Fintype F := hF.fintype
   have havoid : ¬ ((I : Set Γ(X, U)) ⊆ ⋃ w ∈ (↑(Finset.univ : Finset F) : Set F),
       ((fun w : F => (P w).asIdeal) w : Set Γ(X, U))) := by
     rw [Ideal.subset_union_prime (⟨w₀, hw₀⟩ : F) ⟨w₀, hw₀⟩ (fun w _ _ _ => (P w).isPrime)]
@@ -313,8 +311,8 @@ theorem exists_basicOpen_forall {U : X.Opens} (f : Γ(X, U)) (hD : IsAffineOpen 
   set D := X.basicOpen f with hDdef
   have hV : IsAffineOpen (s ⁻¹ᵁ D) := hD.preimage s
 
-  letI inst : Algebra Γ(X, D) Γ(R, s ⁻¹ᵁ D) := (s.app D).hom.toAlgebra
-  haveI : Module.Finite Γ(X, D) Γ(R, s ⁻¹ᵁ D) := IsFinite.finite_app s D hD
+  let inst : Algebra Γ(X, D) Γ(R, s ⁻¹ᵁ D) := (s.app D).hom.toAlgebra
+  have : Module.Finite Γ(X, D) Γ(R, s ⁻¹ᵁ D) := IsFinite.finite_app s D hD
   have hflat : (s.app D).hom.Flat := by
     rw [Scheme.Hom.app_eq_appLE]
     exact HasRingHomProperty.appLE (P := @Flat) s inferInstance ⟨D, hD⟩ ⟨_, hV⟩ le_rfl
@@ -322,11 +320,11 @@ theorem exists_basicOpen_forall {U : X.Opens} (f : Γ(X, U)) (hD : IsAffineOpen 
     rw [Scheme.Hom.app_eq_appLE]
     exact HasRingHomProperty.appLE (P := @LocallyOfFinitePresentation) s inferInstance ⟨D, hD⟩
       ⟨_, hV⟩ le_rfl
-  haveI : Module.Flat Γ(X, D) Γ(R, s ⁻¹ᵁ D) := hflat
-  haveI : Algebra.FinitePresentation Γ(X, D) Γ(R, s ⁻¹ᵁ D) := hfp
-  haveI : Module.FinitePresentation Γ(X, D) Γ(R, s ⁻¹ᵁ D) :=
+  have : Module.Flat Γ(X, D) Γ(R, s ⁻¹ᵁ D) := hflat
+  have : Algebra.FinitePresentation Γ(X, D) Γ(R, s ⁻¹ᵁ D) := hfp
+  have : Module.FinitePresentation Γ(X, D) Γ(R, s ⁻¹ᵁ D) :=
     Module.FinitePresentation.of_finite_of_finitePresentation _ _
-  haveI : Module.Projective Γ(X, D) Γ(R, s ⁻¹ᵁ D) := Module.Flat.projective_of_finitePresentation
+  have : Module.Projective Γ(X, D) Γ(R, s ⁻¹ᵁ D) := Module.Flat.projective_of_finitePresentation
   obtain ⟨N, hN⟩ := exists_norm Γ(X, D) Γ(R, s ⁻¹ᵁ D)
 
   let b : Γ(R, s ⁻¹ᵁ D) := R.presheaf.map (homOfLE hVU).op (t.app U f)
@@ -382,7 +380,7 @@ theorem main [IsFinite s] [Flat s] [LocallyOfFinitePresentation s]
 
   have hfin : (cls s t x).Finite := by
     have : cls s t x = t.base '' (s.base ⁻¹' {x}) := by
-      ext w; simp only [cls, Set.mem_setOf_eq, Set.mem_image, Set.mem_preimage, Set.mem_singleton_iff]
+      ext w; simp only [cls, Set.mem_ofPred_eq, Set.mem_image, Set.mem_preimage, Set.mem_singleton_iff]
     rw [this]
     exact (s.finite_preimage_singleton x).image _
   obtain ⟨f, hfcls, hfW'⟩ := exists_basicOpen_of_finite hU (cls s t x) hfin (W' s t U)
@@ -528,7 +526,7 @@ lemma W_self (i j : h.J) : h.W i j i = ⊤ := by
 scoped instance (i j : h.J) : IsIso (h.W i j i).ι := by
   rw [show (h.W i j i).ι = ((h.V i j : Scheme.{u}).isoOfEq (h.W_self i j)).hom ≫
       (⊤ : (h.V i j : Scheme.{u}).Opens).ι from ((h.V i j : Scheme.{u}).isoOfEq_hom_ι _).symm]
-  haveI : IsIso (⊤ : (h.V i j : Scheme.{u}).Opens).ι := (Scheme.topIso _).isIso_hom
+  have : IsIso (⊤ : (h.V i j : Scheme.{u}).Opens).ι := (Scheme.topIso _).isIso_hom
   infer_instance
 
 @[reassoc (attr := simp)]
@@ -1429,10 +1427,10 @@ theorem main {X R : Scheme.{u}} (s t : R ⟶ X)
       IsFinite p ∧ Flat p ∧ LocallyOfFinitePresentation p ∧ Surjective p ∧
       IsPullback (sW s (W x)) (tW s t (W x) (hinv x)) p p ∧ Nonempty (IsColimit (Cofork.ofπ p w)) :=
     fun x => by
-      haveI : IsAffine (W x).toScheme := hW x
-      haveI := isFinite_targetRestrict s t (W x) (hinv x)
-      haveI := flat_targetRestrict s t (W x) (hinv x)
-      haveI := locallyOfFinitePresentation_targetRestrict s t (W x) (hinv x)
+      have : IsAffine (W x).toScheme := hW x
+      have := isFinite_targetRestrict s t (W x) (hinv x)
+      have := flat_targetRestrict s t (W x) (hinv x)
+      have := locallyOfFinitePresentation_targetRestrict s t (W x) (hinv x)
       exact AlgebraicGeometry.Scheme.exists_affine_quotient_of_finiteLocallyFree_equivalenceRelation (sW s (W x)) (tW s t (W x) (hinv x))
         (fun a b h₁ h₂ => mono_restrict s t (W x) (hinv x) hmono a b h₁ h₂)
         (equivalence_restrict s t (W x) (hinv x) hequiv)

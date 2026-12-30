@@ -46,7 +46,7 @@ lemma appIso_hom_naturality_apply {Y' X' : Scheme.{u}} (g : Y' ⟶ X') [IsOpenIm
     simp only [Functor.op_map, Scheme.Hom.appIso_hom', Scheme.Hom.appLE_map]
     exact (Scheme.Hom.map_appLE _ _ _).symm
   have := ConcreteCategory.congr_hom hnat y
-  simp [CommRingCat.comp_apply]
+  simp
   exact this.symm
 
 variable {X : Scheme.{u}} (𝒰 : X.OpenCover) (I : ∀ i, (𝒰.X i).IdealSheafData)

@@ -1,8 +1,3 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.HilbertFunctor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.ModuliSpaces.HilbertFunctor.GradedPieceBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Basic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Grassmannian.RepresentableProjective
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.ModuliSpaces.HilbertFunctor.PointBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.ModuliSpaces.HilbertFunctor.GeneratedInOneDegree
@@ -124,18 +119,18 @@ theorem core_vanish (ε : (Fin r → A) →ₗ[A] M) (hε : Function.Surjective 
   have hgs : Function.Surjective g := by
     rw [hg, LinearMap.baseChange_eq_ltensor]
     exact LinearMap.lTensor_surjective C hε
-  haveI : Module.Finite A M := Module.Finite.of_surjective ε hε
-  haveI : Module.Finite C (C ⊗[A] M) := Module.Finite.base_change A C M
-  haveI : Module.Finite C (C ⊗[A] (Fin r → A)) := Module.Finite.base_change A C _
+  have : Module.Finite A M := Module.Finite.of_surjective ε hε
+  have : Module.Finite C (C ⊗[A] M) := Module.Finite.base_change A C M
+  have : Module.Finite C (C ⊗[A] (Fin r → A)) := Module.Finite.base_change A C _
   obtain ⟨E, hE⟩ := exists_equiv_prod_ker g hgs
 
-  haveI : Module.Finite C (LinearMap.ker g) :=
+  have : Module.Finite C (LinearMap.ker g) :=
     Module.Finite.of_surjective ((LinearMap.snd C _ _).comp E.toLinearMap) fun x => ⟨E.symm (0, x), by simp⟩
-  haveI : Module.Projective C (LinearMap.ker g) :=
+  have : Module.Projective C (LinearMap.ker g) :=
     Module.Projective.of_split (E.symm.toLinearMap.comp (LinearMap.inr C _ _))
       ((LinearMap.snd C _ _).comp E.toLinearMap) (by ext x; simp)
-  haveI : Module.Flat C (LinearMap.ker g) := Module.Flat.of_projective
-  haveI : Module.Flat C (C ⊗[A] M) := Module.Flat.of_projective
+  have : Module.Flat C (LinearMap.ker g) := Module.Flat.of_projective
+  have : Module.Flat C (C ⊗[A] M) := Module.Flat.of_projective
   have hrk : Module.rankAtStalk (R := C) (LinearMap.ker g) = 0 := by
     funext q
     have h1 := congrFun (Module.rankAtStalk_eq_of_equiv (M := C ⊗[A] (Fin r → A))
@@ -192,7 +187,7 @@ theorem chart_vanish {A' : Type} [CommRing A'] [Algebra A A'] {m : Fin r → M}
     (hrank : ∀ q : PrimeSpectrum C, Module.rankAtStalk (C ⊗[A] M) q = r) :
     ∀ a ∈ chartIdeal A A' m, algebraMap A' C a = 0 := by
   let e := AlgebraTensorModule.cancelBaseChange A A' C C M
-  haveI : Module.Projective C (C ⊗[A'] (A' ⊗[A] M)) := Module.Projective.of_equiv e.symm
+  have : Module.Projective C (C ⊗[A'] (A' ⊗[A] M)) := Module.Projective.of_equiv e.symm
   have hrank' : ∀ q : PrimeSpectrum C, Module.rankAtStalk (C ⊗[A'] (A' ⊗[A] M)) q = r := fun q => by
     rw [Module.rankAtStalk_eq_of_equiv e]; exact hrank q
   exact core_vanish C (pres A A' m) (pres_surjective hm) hrank'
@@ -223,7 +218,7 @@ theorem exists_chart (p : PrimeSpectrum A)
   rw [hS] at hbspan
   have hbfin : b.Finite := hbli.set_finite_of_isNoetherian
   obtain ⟨n, ι, hι⟩ := hbfin.fin_embedding
-  haveI : Fintype b := hbfin.fintype
+  have : Fintype b := hbfin.fintype
   have hn : n ≤ r := by
     have h1 : Fintype.card b ≤ Module.finrank κ (κ ⊗[A] M) := hbli.fintype_card_le_finrank
     have h2 : Fintype.card (Fin n) = Fintype.card b := by
@@ -323,9 +318,9 @@ theorem compat (g g' : A) (m m' : Fin r → M) (hm : IsChart A (Localization.Awa
     rw [IsScalarTower.algebraMap_apply A' Q C, Ideal.Quotient.algebraMap_eq,
       Ideal.Quotient.eq_zero_iff_mem.mpr hx, map_zero]
   obtain ⟨e⟩ := chart_equiv C hm' hI'
-  haveI : Module.Projective C (C ⊗[A] M) := Module.Projective.of_equiv e.symm
+  have : Module.Projective C (C ⊗[A] M) := Module.Projective.of_equiv e.symm
   have hrank : ∀ q : PrimeSpectrum C, Module.rankAtStalk (C ⊗[A] M) q = r := fun q => by
-    haveI := nontrivial_of_primeSpectrum q
+    have := nontrivial_of_primeSpectrum q
     rw [Module.rankAtStalk_eq_of_equiv e, Module.rankAtStalk_eq_finrank_of_free, Module.finrank_fin_fun]
     rfl
 
@@ -333,8 +328,8 @@ theorem compat (g g' : A) (m m' : Fin r → M) (hm : IsChart A (Localization.Awa
     rw [IsScalarTower.algebraMap_apply A A' C, IsScalarTower.algebraMap_apply A' Q C, Ideal.Quotient.algebraMap_eq]
   have hunit : IsUnit (algebraMap A C g) := by
     rw [hgC]; exact IsLocalization.Away.algebraMap_isUnit gbar
-  letI : Algebra (Localization.Away g) C := (IsLocalization.Away.lift g hunit).toAlgebra
-  haveI : IsScalarTower A (Localization.Away g) C :=
+  let : Algebra (Localization.Away g) C := (IsLocalization.Away.lift g hunit).toAlgebra
+  have : IsScalarTower A (Localization.Away g) C :=
     IsScalarTower.of_algebraMap_eq fun x => (IsLocalization.Away.lift_eq g hunit x).symm
   have hvan := chart_vanish C hm hrank _ ha
   rw [← IsScalarTower.algebraMap_apply A (Localization.Away g) C, IsScalarTower.algebraMap_apply A A' C,
@@ -391,8 +386,8 @@ theorem main
   have hfree : (∀ a ∈ 𝔞, algebraMap A B a = 0) → ∀ (C : Type) [CommRing C] [Algebra A C] [Algebra B C]
       [IsScalarTower A B C], ∀ g ∈ s, IsUnit (algebraMap A C g) → Nonempty ((C ⊗[A] M) ≃ₗ[C] (Fin r → C)) := by
     intro hvan C _ _ _ _ g hg hunit
-    letI : Algebra (Localization.Away g) C := (IsLocalization.Away.lift g hunit).toAlgebra
-    haveI : IsScalarTower A (Localization.Away g) C :=
+    let : Algebra (Localization.Away g) C := (IsLocalization.Away.lift g hunit).toAlgebra
+    have : IsScalarTower A (Localization.Away g) C :=
       IsScalarTower.of_algebraMap_eq fun x => (IsLocalization.Away.lift_eq g hunit x).symm
     refine chart_equiv C (hmg g hg) fun x hx => ?_
     obtain ⟨⟨a, t⟩, rfl⟩ := IsLocalization.mk'_surjective (Submonoid.powers g) x
@@ -423,8 +418,8 @@ theorem main
   constructor
   ·
     rintro ⟨hproj, hrank⟩ a ha
-    haveI := hproj
-    haveI : Module.Finite B (B ⊗[A] M) := Module.Finite.base_change A B M
+    have := hproj
+    have : Module.Finite B (B ⊗[A] M) := Module.Finite.base_change A B M
     apply eq_zero_of_localization
     intro J hJ
     obtain ⟨g, hg, hgJ⟩ := comp_eq_chart J hJ.ne_top
@@ -432,11 +427,11 @@ theorem main
     have hunit : IsUnit (algebraMap A C g) := by
       rw [IsScalarTower.algebraMap_apply A B C]
       exact IsLocalization.map_units C (⟨algebraMap A B g, hgJ⟩ : J.primeCompl)
-    letI : Algebra (Localization.Away g) C := (IsLocalization.Away.lift g hunit).toAlgebra
-    haveI : IsScalarTower A (Localization.Away g) C :=
+    let : Algebra (Localization.Away g) C := (IsLocalization.Away.lift g hunit).toAlgebra
+    have : IsScalarTower A (Localization.Away g) C :=
       IsScalarTower.of_algebraMap_eq fun x => (IsLocalization.Away.lift_eq g hunit x).symm
     let e : C ⊗[B] (B ⊗[A] M) ≃ₗ[C] C ⊗[A] M := AlgebraTensorModule.cancelBaseChange A B C C M
-    haveI : Module.Projective C (C ⊗[A] M) := Module.Projective.of_equiv e
+    have : Module.Projective C (C ⊗[A] M) := Module.Projective.of_equiv e
     have hrankC : ∀ q : PrimeSpectrum C, Module.rankAtStalk (C ⊗[A] M) q = r := fun q => by
       rw [← Module.rankAtStalk_eq_of_equiv e, Module.rankAtStalk_baseChange, hrank]
     have := chart_vanish C (hmg g hg) hrankC _ ((mem𝔞 a).mp ha g hg)
@@ -448,7 +443,7 @@ theorem main
 
     have hstopB : Ideal.span ((algebraMap A B) '' (s : Set A)) = ⊤ := by
       rw [← Ideal.map_span, hstop, Ideal.map_top]
-    haveI : Module.FinitePresentation B Nmod := by
+    have : Module.FinitePresentation B Nmod := by
       refine Module.FinitePresentation.of_localizationSpan _ hstopB ?_
       rintro ⟨_, g, hg, rfl⟩
       let C := Localization.Away (algebraMap A B g)
@@ -527,13 +522,13 @@ variable {n : ℕ}
 theorem finite_homogeneousSubmodule (R : Type) [CommRing R] (d : ℕ) :
     Module.Finite R ↥(homogeneousSubmodule (Fin (n + 1)) R d) := by
   rw [MvPolynomial.homogeneousSubmodule_eq_finsupp_supported]
-  haveI : Finite {x : Fin (n + 1) →₀ ℕ | x.degree = d} :=
+  have : Finite {x : Fin (n + 1) →₀ ℕ | x.degree = d} :=
     ((Finsupp.finite_of_degree_le d).subset fun x (hx : x.degree = d) => le_of_eq hx).to_subtype
   exact Module.Finite.of_basis (MvPolynomial.basisRestrictSupport R {x : Fin (n + 1) →₀ ℕ | x.degree = d})
 
 theorem finite_piece (R : Type) [CommRing R] (J : Ideal (MvPolynomial (Fin (n + 1)) R)) (d : ℕ) :
     Module.Finite R (piece J d) := by
-  haveI := finite_homogeneousSubmodule (n := n) R d
+  have := finite_homogeneousSubmodule (n := n) R d
   exact Module.Finite.quotient R _
 
 theorem span_homogeneous (A : Type) [CommRing A] (s : Set (MvPolynomial (Fin (n + 1)) A)) (m : ℕ)
@@ -564,9 +559,9 @@ theorem solution
       ∀ a ∈ 𝔞, algebraMap A B a = 0 := by
   obtain ⟨s, hs, rfl⟩ := hI
   have hIhom := span_homogeneous A s m hs
-  haveI : Module.Finite A (piece (Ideal.span s) m) := finite_piece A _ m
-  haveI : Module.Finite A (piece (Ideal.span s) (m + 1)) := finite_piece A _ (m + 1)
-  haveI := hproj
+  have : Module.Finite A (piece (Ideal.span s) m) := finite_piece A _ m
+  have : Module.Finite A (piece (Ideal.span s) (m + 1)) := finite_piece A _ (m + 1)
+  have := hproj
 
   have exists_place_above₆ : ∀ 𝔭 : PrimeSpectrum A,
       Module.finrank 𝔭.asIdeal.ResidueField (𝔭.asIdeal.ResidueField ⊗[A] piece (Ideal.span s) (m + 1)) ≤ r := by
@@ -591,10 +586,10 @@ theorem solution
   have hrk := Module.rankAtStalk_eq_of_equiv eB
   constructor
   · rintro ⟨hP, hR⟩
-    haveI := hP
+    have := hP
     exact ⟨Module.Projective.of_equiv eB.symm, fun 𝔮 => by rw [congrFun hrk 𝔮, hR 𝔮]⟩
   · rintro ⟨hP, hR⟩
-    haveI := hP
+    have := hP
     exact ⟨Module.Projective.of_equiv eB, fun 𝔮 => by rw [← congrFun hrk 𝔮, hR 𝔮]⟩
 end S_AlgebraicGeometry_HilbertFunctor_exists_ideal_forall_projective_piece_succ_iff
 end FermatProofs
@@ -818,7 +813,7 @@ noncomputable def sU (U : X.affineOpens) : letI := algU p U; F Γ(X, U) :=
   (pt Γ(X, U)).symm ⟨U.2.fromSpec, fromSpec_over p U⟩
 
 theorem point_affineOpenSection (U : X.affineOpens) : letI := algU p U; (pt Γ(X, U) (sU pt U)).1 = U.2.fromSpec := by
-  letI := algU p U
+  let := algU p U
   change (pt Γ(X, U) ((pt Γ(X, U)).symm _)).1 = _
   rw [Equiv.apply_symm_apply]
 
@@ -835,7 +830,7 @@ include hn in
 theorem functorMap_restrict_affineOpenSection (U V : X.affineOpens) (h : V.1 ≤ U.1) :
     letI := algU p U; letI := algU p V
     Fmap Γ(X, U) Γ(X, V) (resAlg p U V h) (sU pt U) = sU pt V := by
-  letI := algU p U; letI := algU p V
+  let := algU p U; let := algU p V
   apply eq_of_pt_eq (pt := pt)
   rw [hn, point_affineOpenSection, point_affineOpenSection]
   exact IsAffineOpen.map_fromSpec U.2 V.2 (homOfLE h).op
@@ -843,7 +838,7 @@ theorem functorMap_restrict_affineOpenSection (U V : X.affineOpens) (h : V.1 ≤
 noncomputable def J : X.IdealSheafData where
   ideal U := letI := algU p U; cl hc Γ(X, U) (sU pt U)
   map_ideal_basicOpen U f := by
-    letI := algU p U; letI := algU p (X.affineBasicOpen f)
+    let := algU p U; let := algU p (X.affineBasicOpen f)
     have h := cl_map hn hc Γ(X, U) Γ(X, X.affineBasicOpen f)
       (resAlg p U (X.affineBasicOpen f) (X.basicOpen_le f)) (sU pt U)
     rw [functorMap_restrict_affineOpenSection hn] at h
@@ -859,7 +854,7 @@ theorem local_iff (U : X.affineOpens) (a : A) (ha : Da A a ≤ (pt A s).1 ⁻¹�
     letI := algU p U
     (∀ x ∈ cl hc Γ(X, U) (sU pt U), ((pt A s).1.appLE U.1 (Da A a) ha).hom x = 0) ↔
       ∀ x ∈ cl hc A s, (θ' A a).hom x = 0 := by
-  letI := algU p U; letI := algL (R := R) A a
+  let := algU p U; let := algL (R := R) A a
   let g := (pt A s).1
   have hg : g ≫ p = Spec.map (CommRingCat.ofHom (algebraMap R A)) := (pt A s).2
   let ψ' : Γ(X, U.1) ⟶ Γ(Spec (CommRingCat.of A), Da A a) := g.appLE U.1 (Da A a) ha
@@ -1084,7 +1079,7 @@ abbrev Sm : Type := ↥(homogeneousSubmodule (Fin (n + 1)) R₀ m)
 theorem finite_homogeneousSubmodule (R : Type) [CommRing R] (d : ℕ) :
     Module.Finite R ↥(homogeneousSubmodule (Fin (n + 1)) R d) := by
   rw [MvPolynomial.homogeneousSubmodule_eq_finsupp_supported]
-  haveI : Finite {x : Fin (n + 1) →₀ ℕ | x.degree = d} :=
+  have : Finite {x : Fin (n + 1) →₀ ℕ | x.degree = d} :=
     ((Finsupp.finite_of_degree_le d).subset fun x (hx : x.degree = d) => le_of_eq hx).to_subtype
   exact Module.Finite.of_basis (MvPolynomial.basisRestrictSupport R {x : Fin (n + 1) →₀ ℕ | x.degree = d})
 
@@ -1092,7 +1087,7 @@ scoped instance finite_formsOfDegree : Module.Finite R₀ (Sm R₀ n m) := finit
 
 private theorem _root_.HilbertRepresentabilityGotzmann.finite_piece (R : Type) [CommRing R] (J : Ideal (MvPolynomial (Fin (n + 1)) R)) (d : ℕ) :
     Module.Finite R (piece J d) := by
-  haveI := finite_homogeneousSubmodule (n := n) R d
+  have := finite_homogeneousSubmodule (n := n) R d
   exact Module.Finite.quotient R _
 
 p2m_export "HilbertRepresentabilityGotzmann" "finite_piece"
@@ -1170,7 +1165,7 @@ theorem lam_map (p : Sm R₀ n m) :
     intro s hs
     have hsd : s.degree = m := degree_eq_of_mem_support hp hs
     rw [lam_monomial]
-    simp only [w, dif_pos hsd]
+    simp only [w, dite_eq_left hsd]
     rw [TensorProduct.smul_tmul', smul_eq_mul, mul_one,
       show algebraMap R₀ A (coeff s (p : MvPolynomial (Fin (n + 1)) R₀)) =
         coeff s (p : MvPolynomial (Fin (n + 1)) R₀) • (1 : A) by rw [Algebra.smul_def, mul_one],
@@ -1199,7 +1194,7 @@ theorem theta_surjective (q : MvPolynomial (Fin (n + 1)) A) (hq : q.IsHomogeneou
   conv_rhs => rw [q.as_sum]
   refine Finset.sum_congr rfl fun s hs => ?_
   have hsd : s.degree = m := degree_eq_of_mem_support hq hs
-  simp only [w, dif_pos hsd, map_smul, theta_tmul, one_smul, map_monomial, map_one, smul_monomial, smul_eq_mul,
+  simp only [w, dite_eq_left hsd, map_smul, theta_tmul, one_smul, map_monomial, map_one, smul_monomial, smul_eq_mul,
     mul_one]
 
 variable (R₀ n m) in
@@ -1236,8 +1231,8 @@ theorem homogeneousComponent_mem_of_mem_span (V : Submodule A (MvPolynomial (Fin
   · intro v hv
     have hvm : v ∈ homogeneousSubmodule (Fin (n + 1)) A m := hV hv
     refine ⟨?_, fun d hd => ?_⟩
-    · rw [homogeneousComponent_of_mem hvm, if_pos rfl]; exact hv
-    · rw [homogeneousComponent_of_mem hvm, if_neg (Nat.ne_of_lt hd)]
+    · rw [homogeneousComponent_of_mem hvm, ite_eq_left rfl]; exact hv
+    · rw [homogeneousComponent_of_mem hvm, ite_eq_right (Nat.ne_of_lt hd)]
   · exact ⟨by simp, fun d _ => by simp⟩
   · intro x y _ _ hx hy
     exact ⟨by simpa [map_add] using V.add_mem hx.1 hy.1, fun d hd => by simp [map_add, hx.2 d hd, hy.2 d hd]⟩
@@ -1275,7 +1270,7 @@ theorem mem_of_mem_span_of_isHomogeneous (V : Submodule A (MvPolynomial (Fin (n 
     {q : MvPolynomial (Fin (n + 1)) A} (hq : q ∈ Ideal.span (V : Set (MvPolynomial (Fin (n + 1)) A)))
     (hqm : q.IsHomogeneous m) : q ∈ V := by
   have := (homogeneousComponent_mem_of_mem_span V hV hq).1
-  rwa [homogeneousComponent_of_mem (show q ∈ homogeneousSubmodule (Fin (n + 1)) A m from hqm), if_pos rfl] at this
+  rwa [homogeneousComponent_of_mem (show q ∈ homogeneousSubmodule (Fin (n + 1)) A m from hqm), ite_eq_left rfl] at this
 
 end SpanPiece
 
@@ -1349,8 +1344,8 @@ theorem theta_cancel_tmul [Algebra A B] [IsScalarTower R₀ A B] (b : B) (x : A 
 theorem idealOf_map (φ : A →ₐ[R₀] B) (N : Module.Grassmannian A (A ⊗[R₀] Sm R₀ n m) k) :
     idealOf B (Module.Grassmannian.map φ N).toSubmodule =
       (idealOf A N.toSubmodule).map (MvPolynomial.map φ.toRingHom) := by
-  letI : Algebra A B := φ.toAlgebra
-  letI : IsScalarTower R₀ A B := IsScalarTower.of_algebraMap_eq' <| IsScalarTower.algebraMap_eq R₀ A B
+  let : Algebra A B := φ.toAlgebra
+  let : IsScalarTower R₀ A B := IsScalarTower.of_algebraMap_eq' <| IsScalarTower.algebraMap_eq R₀ A B
   have hφ : (algebraMap A B) = φ.toRingHom := rfl
   have hker : (Module.Grassmannian.map φ N).toSubmodule =
       LinearMap.ker (Module.Grassmannian.baseChangeMkQ B N.toSubmodule) :=
@@ -1441,7 +1436,7 @@ theorem formsOf_grOf (P : Point A n h) :
       {p | p ∈ P.I ∧ p.IsHomogeneous m} := by
   ext q
   simp only [formsOf, grOf_toSubmodule, Submodule.map_coe, Set.mem_image, SetLike.mem_coe, Submodule.mem_comap,
-    LinearEquiv.coe_coe, Submodule.coe_subtype, Submodule.restrictScalars_mem, Set.mem_setOf_eq]
+    LinearEquiv.coe_coe, Submodule.coe_subtype, Submodule.restrictScalars_mem, Set.mem_ofPred_eq]
   constructor
   · rintro ⟨x, hx, rfl⟩
     exact ⟨by simpa using hx, theta_mem A x⟩
@@ -1515,7 +1510,7 @@ theorem solution
   have hbc : ∀ (A B : Type) [CommRing A] [CommRing B] (φ : A →+* B) (P : Point A n h),
       ∃ Q : Point B n h, Q.I = Ideal.map (MvPolynomial.map φ) P.I := by
     intro A B _ _ φ P
-    letI : Algebra A B := φ.toAlgebra
+    let : Algebra A B := φ.toAlgebra
     exact AlgebraicGeometry.HilbertFunctor.exists_point_I_eq_map n h A B P
   refine ⟨hbc, ?_⟩
 
@@ -1539,7 +1534,7 @@ theorem solution
       (h (m + 1)) (h₂ m le_rfl) A (idealOf A N.toSubmodule) (idealOf_generated A N.toSubmodule)
       (projective_piece_idealOf h A N) (rankAtStalk_piece_idealOf h A N)
     refine ⟨𝔞, fun B _ _ φ => ?_⟩
-    letI : Algebra A B := φ.toAlgebra
+    let : Algebra A B := φ.toAlgebra
     have key := h𝔞 B
     rw [W, idealOf_map φ N]
     exact key
@@ -1547,8 +1542,8 @@ theorem solution
   obtain ⟨Z, ι, ptZ, hι, hptZ⟩ :=
     AlgebraicGeometry.Scheme.exists_isClosedImmersion_represents_of_forall_exists_ideal ℤ (FG ℤ n m h)
       (fun A B _ _ _ _ φ N => Module.Grassmannian.map φ N) Gr p ptG hnatG (fun A _ _ N => W h A N) hclosed
-  haveI := hι
-  haveI := hιG
+  have := hι
+  have := hιG
 
   let pt : ∀ (A : Type) [CommRing A], Point A n h ≃ (Spec (CommRingCat.of A) ⟶ Z) := fun A _ =>
     (equivW ℤ m h A (hgen A) (hpers A)).trans
@@ -1635,7 +1630,7 @@ theorem solution
     intro e he
     obtain ⟨K, _, J, -, hJe, -⟩ := (hD e (le_trans hm he)).2
     have hnot : ¬ e < m := not_lt.mpr he
-    simp only [hilbertFunctionOf, hnot, if_false]
+    simp only [hilbertFunctionOf, hnot, ite_false]
     rw [← hJe, Int.floor_natCast, Int.toNat_natCast]
   have hcast' : ∀ e, m ≤ e → (hilbertFunctionOf n P m (e + 1) : ℚ) = P.eval ((e : ℚ) + 1) := by
     intro e he
@@ -1733,7 +1728,7 @@ theorem solution
       n P hP
   refine ⟨D₀, fun m hm => ?_⟩
   obtain ⟨hbc, Hilb, pt, hnat, N, ι, hι⟩ := hD₀ m hm
-  haveI : IsClosedImmersion ι := hι
+  have : IsClosedImmersion ι := hι
 
   refine ⟨Hilb, ι ≫ ProjSpace.π ℤ N, pt, hbc, ?_, ?_, ?_, ?_, ?_, N, ι, hι, rfl⟩
   ·
@@ -1749,8 +1744,8 @@ theorem solution
   ·
     infer_instance
   ·
-    haveI : IsNoetherianRing (CommRingCat.of ℤ) := inferInstanceAs (IsNoetherianRing ℤ)
-    haveI : IsLocallyNoetherian (Spec (CommRingCat.of ℤ)) := inferInstance
+    have : IsNoetherianRing (CommRingCat.of ℤ) := inferInstanceAs (IsNoetherianRing ℤ)
+    have : IsLocallyNoetherian (Spec (CommRingCat.of ℤ)) := inferInstance
     infer_instance
   ·
     intro F

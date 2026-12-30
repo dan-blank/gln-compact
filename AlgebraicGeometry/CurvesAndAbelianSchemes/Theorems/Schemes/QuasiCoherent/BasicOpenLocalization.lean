@@ -435,7 +435,7 @@ theorem ψ_res {W₁ W₂ : X.Opens} (h₁ : W₁ ≤ V) (h : W₂ ≤ W₁) (m 
 include V e in
 
 theorem locProp {W : X.Opens} (hW : IsAffineOpen W) (hWV : W ≤ V) (g : Γ(X, W)) : LocProp M W g := by
-  haveI := hW.isLocalization_basicOpen g
+  have := hW.isLocalization_basicOpen g
   have hDV : X.basicOpen g ≤ V := (X.basicOpen_le g).trans hWV
   constructor
   · intro x

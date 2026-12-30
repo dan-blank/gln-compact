@@ -1,5 +1,3 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import Mathlib.RingTheory.Valuation.RamificationGroup
 import Mathlib.FieldTheory.Galois.Basic
 import Mathlib.RingTheory.Invariant.Basic
@@ -68,8 +66,8 @@ theorem solution
       B.comap (algebraMap K Ω) = A.comap (algebraMap K Ω) → B = A) :
     HenselianLocalRing ↥(A.comap (algebraMap K Ω)) := by
   classical
-  haveI : IsAlgClosed Ω := IsAlgClosure.isAlgClosed K
-  haveI halg : Algebra.IsAlgebraic K Ω := IsAlgClosure.isAlgebraic
+  have : IsAlgClosed Ω := IsAlgClosure.isAlgClosed K
+  have halg : Algebra.IsAlgebraic K Ω := IsAlgClosure.isAlgebraic
 
   have hιinj : Function.Injective (algebraMap K Ω) := (algebraMap K Ω).injective
   have hmemR : ∀ x : K, x ∈ A.comap (algebraMap K Ω) ↔ algebraMap K Ω x ∈ A := fun x => ValuationSubring.mem_comap
@@ -402,8 +400,8 @@ theorem solution
   have hO₁ : ∀ x : E, algebraMap E F x ∈ O₁ ↔ x ∈ O := fun x => Iff.rfl
   have hO₂ : ∀ x : E, algebraMap E F x ∈ O₂ ↔ x ∈ O := fun x => (h x).symm
 
-  haveI : (centerQ O O₁ hO₁).IsPrime := (centerQ_isMaximal O O₁ hO₁).isPrime
-  haveI : (centerQ O O₂ hO₂).IsPrime := (centerQ_isMaximal O O₂ hO₂).isPrime
+  have : (centerQ O O₁ hO₁).IsPrime := (centerQ_isMaximal O O₁ hO₁).isPrime
+  have : (centerQ O O₂ hO₂).IsPrime := (centerQ_isMaximal O O₂ hO₂).isPrime
   have hunder : Ideal.under ↥O (centerQ O O₁ hO₁) = Ideal.under ↥O (centerQ O O₂ hO₂) := by
     rw [← Ideal.LiesOver.over (P := centerQ O O₁ hO₁) (p := IsLocalRing.maximalIdeal ↥O),
       ← Ideal.LiesOver.over (P := centerQ O O₂ hO₂) (p := IsLocalRing.maximalIdeal ↥O)]
@@ -534,9 +532,9 @@ lemma overFixed_restrictScalars (τ : Ω ≃ₐ[absFixed L Ω] Ω) :
 
 lemma perfectField_absFixed [IsAlgClosed Ω] : PerfectField (absFixed L Ω) := by
   obtain ⟨p, hp⟩ := ExpChar.exists Ω
-  haveI : ExpChar (absFixed L Ω) p :=
+  have : ExpChar (absFixed L Ω) p :=
     RingHom.expChar (algebraMap (absFixed L Ω) Ω) (algebraMap (absFixed L Ω) Ω).injective p
-  haveI : PerfectRing (absFixed L Ω) p := by
+  have : PerfectRing (absFixed L Ω) p := by
     refine PerfectRing.ofSurjective _ p fun y ↦ ?_
     have hp0 : 0 < p := expChar_pos Ω p
     obtain ⟨z, hz⟩ := IsAlgClosed.exists_pow_nat_eq (y : Ω) hp0
@@ -555,9 +553,9 @@ lemma perfectField_absFixed [IsAlgClosed Ω] : PerfectField (absFixed L Ω) := b
 
 lemma isGalois_absFixed [Algebra.IsAlgebraic L Ω] [IsAlgClosed Ω] :
     IsGalois (absFixed L Ω) Ω := by
-  haveI : Algebra.IsAlgebraic (absFixed L Ω) Ω := Algebra.IsAlgebraic.tower_top (K := L) _
-  haveI : IsAlgClosure (absFixed L Ω) Ω := ⟨inferInstance, inferInstance⟩
-  haveI : PerfectField (absFixed L Ω) := perfectField_absFixed
+  have : Algebra.IsAlgebraic (absFixed L Ω) Ω := Algebra.IsAlgebraic.tower_top (K := L) _
+  have : IsAlgClosure (absFixed L Ω) Ω := ⟨inferInstance, inferInstance⟩
+  have : PerfectField (absFixed L Ω) := perfectField_absFixed
   exact ⟨⟩
 
 lemma exists_pow_mem_range_of_mem_absFixed [Normal L Ω] (q : ℕ) [ExpChar L q]
@@ -570,7 +568,7 @@ lemma exists_pow_mem_range_of_mem_absFixed [Normal L Ω] (q : ℕ) [ExpChar L q]
   have hfix : ∀ σ : Ω ≃ₐ[L] Ω, σ z = z := fun σ ↦
     (IntermediateField.mem_fixedField_iff _ _).mp hz σ trivial
 
-  haveI : Normal L Ω := inferInstance
+  have : Normal L Ω := inferInstance
   let E := AlgebraicClosure Ω
   rw [Polynomial.natSepDegree_eq_of_isAlgClosed (E := E)]
 
@@ -622,8 +620,8 @@ theorem eq_of_forall_smul_eq_of_forall_algebraMap_mem_iff_of_isAlgClosed
     (A B : ValuationSubring Ω) (hdec : ∀ σ : Ω ≃ₐ[L] Ω, σ • A = A)
     (h : ∀ x : L, algebraMap L Ω x ∈ B ↔ algebraMap L Ω x ∈ A) :
     B = A := by
-  haveI := isGalois_absFixed (L := L) (Ω := Ω)
-  haveI : IsAlgClosure L Ω := ⟨inferInstance, inferInstance⟩
+  have := isGalois_absFixed (L := L) (Ω := Ω)
+  have : IsAlgClosure L Ω := ⟨inferInstance, inferInstance⟩
   refine eq_of_forall_smul_eq_of_forall_algebraMap_mem_iff (K := absFixed L Ω) A B
     (fun τ ↦ ?_) (fun z ↦ mem_iff_of_mem_absFixed A B h z.2)
 
@@ -647,7 +645,7 @@ theorem solution
     (hdec : ∀ σ : Ω ≃ₐ[L] Ω, σ ∈ A.decompositionSubgroup L)
     (B : ValuationSubring Ω) (hB : B.comap (algebraMap L Ω) = A.comap (algebraMap L Ω)) :
     B = A := by
-  haveI : IsAlgClosed Ω := IsAlgClosure.isAlgClosed L
+  have : IsAlgClosed Ω := IsAlgClosure.isAlgClosed L
   refine DecFieldUniqueExt.eq_of_forall_smul_eq_of_forall_algebraMap_mem_iff_of_isAlgClosed
     (L := L) A B (fun σ ↦ hdec σ) (fun x ↦ ?_)
   rw [← ValuationSubring.mem_comap, ← ValuationSubring.mem_comap, hB]
@@ -694,10 +692,10 @@ theorem solution
     apply hinjAC
     rw [IsScalarTower.algebraMap_apply A B C, IsScalarTower.algebraMap_apply A B C, h]
 
-  haveI : Algebra.IsIntegral B C := Algebra.IsIntegral.of_finite B C
-  haveI hqmax : q.IsMaximal := Ideal.IsMaximal.under B P
-  haveI : P.LiesOver q := ⟨rfl⟩
-  haveI : q.LiesOver p := by
+  have : Algebra.IsIntegral B C := Algebra.IsIntegral.of_finite B C
+  have hqmax : q.IsMaximal := Ideal.IsMaximal.under B P
+  have : P.LiesOver q := ⟨rfl⟩
+  have : q.LiesOver p := by
     constructor
     rw [hq, Ideal.under_under]
     exact Ideal.LiesOver.over
@@ -723,8 +721,8 @@ theorem solution
     apply Set.eq_singleton_iff_unique_mem.mpr
     refine ⟨⟨inferInstance, inferInstance⟩, ?_⟩
     intro Q hQ
-    haveI := hQ.1
-    haveI := hQ.2
+    have := hQ.1
+    have := hQ.2
     obtain ⟨σ, hσ⟩ := Ideal.exists_smul_eq_of_isGaloisGroup q P Q ↥(MulAction.stabilizer G P)
     rw [← hσ]
     show ((σ : G) • P) = P
@@ -735,11 +733,11 @@ theorem solution
   rw [← Ideal.ramificationIdx'_eq_ramificationIdx (p := q) (q := P) hq0,
     ← Ideal.inertiaDeg'_eq_inertiaDeg (p := q) (P := P)] at h2
 
-  have he := Ideal.ramificationIdx_algebra_tower (p := p) (P := q) (Q := P)
+  have he := Ideal.ramificationIdx'_algebra_tower (p := p) (P := q) (Q := P)
     (by rw [Ne, Ideal.map_eq_bot_iff_of_injective hinjBC]; exact hq0)
     (by rw [Ne, Ideal.map_eq_bot_iff_of_injective hinjAC]; exact hp)
     (Ideal.map_le_iff_le_comap.mpr le_rfl)
-  have hf := Ideal.inertiaDeg_algebra_tower p q P
+  have hf := Ideal.inertiaDeg'_algebra_tower p q P
 
   have hne : Ideal.ramificationIdx' q P * Ideal.inertiaDeg' q P ≠ 0 := by
     rw [h2]; exact Nat.card_pos.ne'
@@ -892,7 +890,7 @@ include K in
 theorem PP_isMaximal_of_dominates (V : ValuationSubring M) (hCV : ∀ c : C, algebraMap C M c ∈ V)
     (hCVmax : ∀ c : C, algebraMap C M c ∈ V.nonunits ↔ c ∈ IsLocalRing.maximalIdeal C) :
     (PP V hCV).IsMaximal := by
-  haveI : IsDedekindDomain ↥(integralClosure C M) := integralClosure.isDedekindDomain C K M
+  have : IsDedekindDomain ↥(integralClosure C M) := integralClosure.isDedekindDomain C K M
   exact Ideal.IsPrime.isMaximal inferInstance (PP_ne_bot_of_dominates K V hCV hCVmax)
 
 include K in
@@ -902,8 +900,8 @@ theorem main (V : ValuationSubring M) (hCV : ∀ c : C, algebraMap C M c ∈ V)
     ∃ P : Ideal ↥(integralClosure C M), P.IsMaximal ∧ P.LiesOver (IsLocalRing.maximalIdeal C) ∧
       (∀ b : ↥(integralClosure C M), b ∈ P ↔ (b : M) ∈ V.nonunits) ∧
       (∀ y : M, y ∈ V ↔ ∃ b s : ↥(integralClosure C M), s ∉ P ∧ y * (s : M) = (b : M)) := by
-  haveI hDD : IsDedekindDomain ↥(integralClosure C M) := integralClosure.isDedekindDomain C K M
-  haveI hFR : IsFractionRing ↥(integralClosure C M) M :=
+  have hDD : IsDedekindDomain ↥(integralClosure C M) := integralClosure.isDedekindDomain C K M
+  have hFR : IsFractionRing ↥(integralClosure C M) M :=
     IsIntegralClosure.isFractionRing_of_finite_extension C K M ↥(integralClosure C M)
   refine ⟨coe_mem V hCV, PP V hCV, PP_isMaximal_of_dominates K V hCV hCVmax, PP_liesOver_maximalIdeal V hCV hCVmax,
     mem_centreIdeal_iff₂ V hCV, ?_⟩
@@ -1005,7 +1003,7 @@ theorem solution
     intro h0
     have hbot : Ideal.map (algebraMap A B) p = ⊥ := by rw [hmap, h0, Ideal.span_singleton_eq_bot]
     have : Ideal.ramificationIdx' p q = 0 :=
-      Ideal.ramificationIdx_eq_zero (fun n => ⟨n + 1, by rw [hbot]; exact bot_le, Nat.lt_succ_self n⟩)
+      Ideal.ramificationIdx'_eq_zero (fun n => ⟨n + 1, by rw [hbot]; exact bot_le, Nat.lt_succ_self n⟩)
     omega
   have hmap0 : Ideal.map (algebraMap A B) p ≠ ⊥ := by
     rw [hmap, Ne, Ideal.span_singleton_eq_bot]; exact hπB0
@@ -1106,24 +1104,24 @@ theorem solution
     (hfix : ∀ σ : M ≃ₐ[K] M, σ • V = V → σ z = z) :
     ∃ c : K, c ≠ 0 ∧ z * (algebraMap K M c)⁻¹ ∈ V ∧ algebraMap K M c * z⁻¹ ∈ V := by
   classical
-  haveI : Algebra.IsAlgebraic K M := Algebra.IsAlgebraic.of_finite K M
+  have : Algebra.IsAlgebraic K M := Algebra.IsAlgebraic.of_finite K M
 
   have hinjCK : Function.Injective (algebraMap C K) := IsFractionRing.injective C K
   have hinjCM : Function.Injective (algebraMap C M) := by
     rw [IsScalarTower.algebraMap_eq C K M]; exact (algebraMap K M).injective.comp hinjCK
 
-  haveI : IsIntegralClosure ↥(integralClosure C M) C M := inferInstance
-  haveI hBfin : Module.Finite C ↥(integralClosure C M) := IsIntegralClosure.finite C K M ↥(integralClosure C M)
-  haveI hBded : IsDedekindDomain ↥(integralClosure C M) := IsIntegralClosure.isDedekindDomain C K M ↥(integralClosure C M)
-  haveI : IsFractionRing ↥(integralClosure C M) M :=
+  have : IsIntegralClosure ↥(integralClosure C M) C M := inferInstance
+  have hBfin : Module.Finite C ↥(integralClosure C M) := IsIntegralClosure.finite C K M ↥(integralClosure C M)
+  have hBded : IsDedekindDomain ↥(integralClosure C M) := IsIntegralClosure.isDedekindDomain C K M ↥(integralClosure C M)
+  have : IsFractionRing ↥(integralClosure C M) M :=
     IsIntegralClosure.isFractionRing_of_finite_extension C K M ↥(integralClosure C M)
   have hinjCB : Function.Injective (algebraMap C ↥(integralClosure C M)) := by
     intro a b h; apply hinjCM
     rw [IsScalarTower.algebraMap_apply C ↥(integralClosure C M) M, IsScalarTower.algebraMap_apply C ↥(integralClosure C M) M, h]
-  haveI : Module.IsTorsionFree C ↥(integralClosure C M) := ValuationDivisionMembership.isTorsionFree_of_injective hinjCB
-  letI instG : MulSemiringAction (M ≃ₐ[K] M) ↥(integralClosure C M) :=
+  have : Module.IsTorsionFree C ↥(integralClosure C M) := ValuationDivisionMembership.isTorsionFree_of_injective hinjCB
+  let instG : MulSemiringAction (M ≃ₐ[K] M) ↥(integralClosure C M) :=
     IsIntegralClosure.MulSemiringAction C K M ↥(integralClosure C M)
-  haveI : IsGaloisGroup (M ≃ₐ[K] M) C ↥(integralClosure C M) :=
+  have : IsGaloisGroup (M ≃ₐ[K] M) C ↥(integralClosure C M) :=
     IsGaloisGroup.of_isFractionRing (M ≃ₐ[K] M) C ↥(integralClosure C M) K M
   have hsmulB : ∀ (σ : M ≃ₐ[K] M) (b : ↥(integralClosure C M)),
       ((σ • b : ↥(integralClosure C M)) : M) = σ (b : M) := fun σ b => algebraMap_galRestrict_apply C σ b
@@ -1131,8 +1129,8 @@ theorem solution
   obtain ⟨hBV, P, hPmax, hPover, hPmem, hLocalGroupFactor⟩ :=
     ValuationSubring.integralClosure_le_and_exists_ideal_mem_iff_mem_nonunits_and_mem_iff_exists_of_isDiscreteValuationRing
       K V hCV hCVmax
-  haveI := hPmax
-  haveI := hPover
+  have := hPmax
+  have := hPover
 
   have hHV : ∀ σ : M ≃ₐ[K] M, σ ∈ MulAction.stabilizer (M ≃ₐ[K] M) P → σ • V = V := by
     intro σ hσ
@@ -1161,20 +1159,20 @@ theorem solution
   set H : Subgroup (M ≃ₐ[K] M) := MulAction.stabilizer (M ≃ₐ[K] M) P with hH
   let Z : IntermediateField K M := FixedPoints.intermediateField ↥H
   have hzZ : z ∈ Z := fun h => hfix h (hHV h h.2)
-  haveI : IsGaloisGroup ↥H ↥Z M := IsGaloisGroup.subgroup (M ≃ₐ[K] M) K M H
+  have : IsGaloisGroup ↥H ↥Z M := IsGaloisGroup.subgroup (M ≃ₐ[K] M) K M H
 
-  haveI : IsScalarTower C ↥Z M := IsScalarTower.of_algebraMap_eq (fun c => rfl)
-  haveI : IsScalarTower C K ↥Z := IsScalarTower.of_algebraMap_eq (fun c => Subtype.ext (by
+  have : IsScalarTower C ↥Z M := IsScalarTower.of_algebraMap_eq (fun c => rfl)
+  have : IsScalarTower C K ↥Z := IsScalarTower.of_algebraMap_eq (fun c => Subtype.ext (by
     show algebraMap C M c = algebraMap K M (algebraMap C K c)
     exact IsScalarTower.algebraMap_apply C K M c))
   have hinjCZ : Function.Injective (algebraMap C ↥Z) := by
     intro a b h; apply hinjCM
     rw [IsScalarTower.algebraMap_apply C ↥Z M, IsScalarTower.algebraMap_apply C ↥Z M, h]
 
-  haveI : IsIntegralClosure ↥(integralClosure C ↥Z) C ↥Z := inferInstance
-  haveI : Module.Finite C ↥(integralClosure C ↥Z) := IsIntegralClosure.finite C K ↥Z ↥(integralClosure C ↥Z)
-  haveI : IsDedekindDomain ↥(integralClosure C ↥Z) := IsIntegralClosure.isDedekindDomain C K ↥Z ↥(integralClosure C ↥Z)
-  haveI : IsFractionRing ↥(integralClosure C ↥Z) ↥Z :=
+  have : IsIntegralClosure ↥(integralClosure C ↥Z) C ↥Z := inferInstance
+  have : Module.Finite C ↥(integralClosure C ↥Z) := IsIntegralClosure.finite C K ↥Z ↥(integralClosure C ↥Z)
+  have : IsDedekindDomain ↥(integralClosure C ↥Z) := IsIntegralClosure.isDedekindDomain C K ↥Z ↥(integralClosure C ↥Z)
+  have : IsFractionRing ↥(integralClosure C ↥Z) ↥Z :=
     IsIntegralClosure.isFractionRing_of_finite_extension C K ↥Z ↥(integralClosure C ↥Z)
   have hinjCZ' : Function.Injective (algebraMap C ↥(integralClosure C ↥Z)) := by
     intro a b h; apply hinjCZ
@@ -1195,23 +1193,23 @@ theorem solution
     have := congrArg (fun x : ↥(integralClosure C M) => (x : M)) hab
     simp only [hf] at this
     exact Subtype.ext ((algebraMap ↥Z M).injective this)
-  letI : Algebra ↥(integralClosure C ↥Z) ↥(integralClosure C M) := f.toAlgebra
-  haveI : IsScalarTower C ↥(integralClosure C ↥Z) ↥(integralClosure C M) :=
+  let : Algebra ↥(integralClosure C ↥Z) ↥(integralClosure C M) := f.toAlgebra
+  have : IsScalarTower C ↥(integralClosure C ↥Z) ↥(integralClosure C M) :=
     IsScalarTower.of_algebraMap_eq (fun c => Subtype.ext (by
       show algebraMap C M c = algebraMap ↥Z M (algebraMap C ↥Z c : ↥Z)
       rw [IsScalarTower.algebraMap_apply C ↥Z M]))
-  haveI : IsScalarTower ↥(integralClosure C ↥Z) ↥Z M := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  haveI : IsScalarTower ↥(integralClosure C ↥Z) ↥(integralClosure C M) M := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  haveI : Module.Finite ↥(integralClosure C ↥Z) ↥(integralClosure C M) :=
+  have : IsScalarTower ↥(integralClosure C ↥Z) ↥Z M := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  have : IsScalarTower ↥(integralClosure C ↥Z) ↥(integralClosure C M) M := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  have : Module.Finite ↥(integralClosure C ↥Z) ↥(integralClosure C M) :=
     Module.Finite.of_restrictScalars_finite C ↥(integralClosure C ↥Z) ↥(integralClosure C M)
-  haveI : Module.IsTorsionFree ↥(integralClosure C ↥Z) ↥(integralClosure C M) :=
+  have : Module.IsTorsionFree ↥(integralClosure C ↥Z) ↥(integralClosure C M) :=
     ValuationDivisionMembership.isTorsionFree_of_injective hfinj
-  haveI : Algebra.IsIntegral ↥(integralClosure C ↥Z) ↥(integralClosure C M) :=
+  have : Algebra.IsIntegral ↥(integralClosure C ↥Z) ↥(integralClosure C M) :=
     Algebra.IsIntegral.tower_top (R := C)
-  haveI : SMulDistribClass ↥H ↥(integralClosure C M) M := ⟨fun h b m => by
+  have : SMulDistribClass ↥H ↥(integralClosure C M) M := ⟨fun h b m => by
     show ((h : M ≃ₐ[K] M) • ((b : M) * m)) = ((((h : M ≃ₐ[K] M) • b : ↥(integralClosure C M)) : M) * ((h : M ≃ₐ[K] M) • m))
     rw [smul_mul', hsmulB]; rfl⟩
-  haveI : IsGaloisGroup ↥H ↥(integralClosure C ↥Z) ↥(integralClosure C M) :=
+  have : IsGaloisGroup ↥H ↥(integralClosure C ↥Z) ↥(integralClosure C M) :=
     IsGaloisGroup.of_isFractionRing ↥H ↥(integralClosure C ↥Z) ↥(integralClosure C M) ↥Z M
 
   have hm0 : IsLocalRing.maximalIdeal C ≠ ⊥ := IsDiscreteValuationRing.not_a_field C
@@ -1228,12 +1226,12 @@ theorem solution
     intro c; rw [hVZ, ValuationSubring.mem_comap, ← IsScalarTower.algebraMap_apply C ↥Z M]; exact hCV c
   have hCVmaxZ : ∀ c : C, algebraMap C ↥Z c ∈ VZ.nonunits ↔ c ∈ IsLocalRing.maximalIdeal C := by
     intro c; rw [hnuZ, ← IsScalarTower.algebraMap_apply C ↥Z M]; exact hCVmax c
-  haveI : Algebra.IsSeparable K ↥Z := Algebra.isSeparable_tower_bot_of_isSeparable K ↥Z M
+  have : Algebra.IsSeparable K ↥Z := Algebra.isSeparable_tower_bot_of_isSeparable K ↥Z M
   obtain ⟨hBZV, PZ, hPZmax, hPZover, hPZmem, hVZloc⟩ :=
     ValuationSubring.integralClosure_le_and_exists_ideal_mem_iff_mem_nonunits_and_mem_iff_exists_of_isDiscreteValuationRing
       K VZ hCVZ hCVmaxZ
-  haveI := hPZmax
-  haveI := hPZover
+  have := hPZmax
+  have := hPZover
 
   have hPZeq : P.under ↥(integralClosure C ↥Z) = PZ := by
     ext b
@@ -1333,7 +1331,7 @@ theorem solution
   classical
   set OL : ValuationSubring L := A.comap (algebraMap L Ω) with hOL
   set O : ValuationSubring ↥M := A.comap (algebraMap ↥M Ω) with hO
-  haveI := hdvr
+  have := hdvr
   obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible ↥OL
   have hmemO : ∀ y : ↥M, y ∈ O ↔ (y : Ω) ∈ A := fun y => by rw [hO, ValuationSubring.mem_comap]; rfl
   have hmemOL : ∀ c : L, c ∈ OL ↔ algebraMap L Ω c ∈ A := fun c => by rw [hOL, ValuationSubring.mem_comap]
@@ -1510,7 +1508,7 @@ theorem solution
   intro x hxM hx0
 
   let S : IntermediateField L Ω := separableClosure L Ω
-  haveI : IsGalois L ↥S := separableClosure.isGalois L Ω
+  have : IsGalois L ↥S := separableClosure.isGalois L Ω
   have hxS : x ∈ S := mem_separableClosure_iff.mpr (hsep x hxM)
   let xS : ↥S := ⟨x, hxS⟩
   let N : FiniteGaloisIntermediateField L ↥S := FiniteGaloisIntermediateField.adjoin L ({xS} : Set ↥S)
@@ -1518,8 +1516,8 @@ theorem solution
     FiniteGaloisIntermediateField.subset_adjoin L ({xS} : Set ↥S) (Set.mem_singleton xS)
 
   let NF : Type u := ↥N.toIntermediateField
-  letI algNΩ : Algebra NF Ω := ((algebraMap ↥S Ω).comp (algebraMap NF ↥S)).toAlgebra
-  haveI : IsScalarTower NF ↥S Ω := IsScalarTower.of_algebraMap_eq fun _ => rfl
+  let algNΩ : Algebra NF Ω := ((algebraMap ↥S Ω).comp (algebraMap NF ↥S)).toAlgebra
+  have : IsScalarTower NF ↥S Ω := IsScalarTower.of_algebraMap_eq fun _ => rfl
   have hNΩ : ∀ y : NF, algebraMap NF Ω y = ((y : ↥S) : Ω) := fun _ => rfl
   have hLN : ∀ c : L, algebraMap NF Ω (algebraMap L NF c) = algebraMap L Ω c := by
     intro c
@@ -1527,8 +1525,8 @@ theorem solution
     rw [← IsScalarTower.algebraMap_apply L NF ↥S, ← IsScalarTower.algebraMap_apply L ↥S Ω]
 
   let C : Type u := ↥(A.comap (algebraMap L Ω))
-  letI algCN : Algebra C NF := ((algebraMap L NF).comp (algebraMap C L)).toAlgebra
-  haveI : IsScalarTower C L NF := IsScalarTower.of_algebraMap_eq fun _ => rfl
+  let algCN : Algebra C NF := ((algebraMap L NF).comp (algebraMap C L)).toAlgebra
+  have : IsScalarTower C L NF := IsScalarTower.of_algebraMap_eq fun _ => rfl
   have hCN : ∀ c : C, algebraMap NF Ω (algebraMap C NF c) = algebraMap L Ω (c : L) := by
     intro c
     exact hLN (c : L)
@@ -1566,9 +1564,9 @@ theorem solution
     have hσt : ∀ s : ↥S, σt (s : Ω) = ((σ₁ s : ↥S) : Ω) := fun s => AlgEquiv.liftNormal_commutes σ₁ Ω s
 
     have hσtA : σt • A = A := by
-      haveI : IsPurelyInseparable ↥S Ω := separableClosure.isPurelyInseparable L Ω
+      have : IsPurelyInseparable ↥S Ω := separableClosure.isPurelyInseparable L Ω
       let q := ringExpChar ↥S
-      haveI hExp : ExpChar ↥S q := ringExpChar.expChar ↥S
+      have hExp : ExpChar ↥S q := ringExpChar.expChar ↥S
       have hq : 0 < q := expChar_pos ↥S q
       have hpow : ∀ (w : Ω) (n : ℕ), (w ^ q ^ n ∈ A ↔ w ∈ A) := by
         intro w n
@@ -1736,7 +1734,7 @@ theorem solution
     · rw [IntermediateField.mem_restrictScalars, mem_separableClosure_iff]
       exact isSeparable_algebraMap (⟨x, hx⟩ : ↥K')
 
-  haveI hAlgK' : IsAlgClosure ↥K' Ω :=
+  have hAlgK' : IsAlgClosure ↥K' Ω :=
     { isAlgClosed := IsAlgClosure.isAlgClosed K, isAlgebraic := Algebra.IsAlgebraic.tower_top (K := K) ↥K' }
 
   have lift : ∀ σ : Ω ≃ₐ[K] Ω, (∀ x : Ω, x ∈ K' → σ x = x) → ∃ σ' : Ω ≃ₐ[↥K'] Ω, ∀ x : Ω, σ' x = σ x := by
@@ -1792,9 +1790,9 @@ theorem solution
   rw [MulAction.mem_stabilizer_iff] at hkey
 
   rw [MulAction.mem_stabilizer_iff]
-  haveI : IsPurelyInseparable ↥E Ω := separableClosure.isPurelyInseparable ↥K' Ω
+  have : IsPurelyInseparable ↥E Ω := separableClosure.isPurelyInseparable ↥K' Ω
   let q := ringExpChar ↥E
-  haveI hExp : ExpChar ↥E q := ringExpChar.expChar ↥E
+  have hExp : ExpChar ↥E q := ringExpChar.expChar ↥E
   have hq : 0 < q := expChar_pos ↥E q
   have hpow : ∀ (z : Ω) (n : ℕ), (z ^ q ^ n ∈ A ↔ z ∈ A) := by
     intro z n
@@ -1867,7 +1865,7 @@ theorem main {A K L : Type*} [CommRing A] [IsDomain A] [IsNoetherianRing A] [Rin
       zero_mem' := O.zero_mem
       algebraMap_mem' := hA }
   have hB := Subalgebra.isNoetherianRing_and_dimensionLEOne_of_isFractionRing_of_finite (K := K) B
-  haveI : IsNoetherianRing B := hB.1
+  have : IsNoetherianRing B := hB.1
 
   let e : B ≃+* O :=
     { toFun := fun x => ⟨x.1, x.2⟩
@@ -1876,7 +1874,7 @@ theorem main {A K L : Type*} [CommRing A] [IsDomain A] [IsNoetherianRing A] [Rin
       right_inv := fun _ => rfl
       map_mul' := fun _ _ => rfl
       map_add' := fun _ _ => rfl }
-  haveI : IsNoetherianRing O := isNoetherianRing_of_ringEquiv B e
+  have : IsNoetherianRing O := isNoetherianRing_of_ringEquiv B e
 
   have hnf : ¬ IsField O := by
     intro hF
@@ -1901,8 +1899,8 @@ theorem main {A K L : Type*} [CommRing A] [IsDomain A] [IsNoetherianRing A] [Rin
       have h1 : x * (x⁻¹ * (y : L)) = x := by rw [hy', mul_one]
       rwa [← mul_assoc, mul_inv_cancel₀ hx0, one_mul] at h1
     exact hx (hyx ▸ y.2)
-  haveI : IsLocalRing O := inferInstance
-  haveI : ValuationRing O := inferInstance
+  have : IsLocalRing O := inferInstance
+  have : ValuationRing O := inferInstance
   have htfae := IsDiscreteValuationRing.TFAE O hnf
   exact (htfae.out 1 2).mpr ‹ValuationRing O›
 
@@ -1965,9 +1963,9 @@ theorem solution
     refine ⟨fun σ hσ => (IntermediateField.mem_fixingSubgroup_iff K' σ).mp hσ.2 x hx, ?_⟩
     exact isSeparable_algebraMap (⟨x, hx⟩ : ↥K')
 
-  haveI hAlgK' : IsAlgClosure ↥K' Ω :=
+  have hAlgK' : IsAlgClosure ↥K' Ω :=
     { isAlgClosed := IsAlgClosure.isAlgClosed K, isAlgebraic := Algebra.IsAlgebraic.tower_top (K := K) ↥K' }
-  haveI hAlgKh : IsAlgClosure ↥Kh Ω :=
+  have hAlgKh : IsAlgClosure ↥Kh Ω :=
     { isAlgClosed := IsAlgClosure.isAlgClosed K, isAlgebraic := Algebra.IsAlgebraic.tower_top (K := K) ↥Kh }
 
   have hres : ∀ (L : IntermediateField K Ω) (σ : Ω ≃ₐ[↥L] Ω),
@@ -1985,8 +1983,8 @@ theorem solution
     exact ((hKh_mem x).mp hx).1 σ ⟨hσD, (IntermediateField.mem_fixingSubgroup_iff K' σ).mpr hσK'⟩
 
   ·
-    letI : Algebra R ↥K' := ((algebraMap K ↥K').comp (algebraMap R K)).toAlgebra
-    haveI : IsScalarTower R K ↥K' := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    let : Algebra R ↥K' := ((algebraMap K ↥K').comp (algebraMap R K)).toAlgebra
+    have : IsScalarTower R K ↥K' := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     have hAK' : ∀ r : R, algebraMap R ↥K' r ∈ A.comap (algebraMap ↥K' Ω) := by
       intro r
       rw [ValuationSubring.mem_comap]

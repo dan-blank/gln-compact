@@ -1,12 +1,9 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionZeroScheme
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.RelativeCartierDivisor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.InternalHomSections
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ZeroScheme.CoefficientIdeal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IdealSheaves.ModuleInclusionRange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheaf.IsoOfLocallySurjective
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.Dual
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleIdealSheaves.ModuleInvertible
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import Mathlib.CategoryTheory.Adjunction.Mates
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.BraidEvaluationAndBidualIso
 section
@@ -94,7 +91,6 @@ lemma resMap_app_moduleι_app (I : X.IdealSheafData) (U : X.Opens) (y : Γ(I.mod
   rw [kernel.condition]
   first
     | rfl
-    | simp
 
 lemma resMap_app_sectionDual_app (hM : Scheme.Modules.IsInvertible M) (s : 𝟙_ X.Modules ⟶ M)
     (U : X.Opens) (t : Γ(Scheme.Modules.dual M, U)) :
@@ -127,7 +123,6 @@ lemma sectionDual_comp_eq_zero (hM : Scheme.Modules.IsInvertible M) (s : 𝟙_ X
   ext U t
   first
     | exact resMap_app_sectionDual_app hM s U.unop t
-    | simpa using resMap_app_sectionDual_app hM s U.unop t
 
 lemma isIso_of_comp_moduleι_eq (hM : Scheme.Modules.IsInvertible M) (s : 𝟙_ X.Modules ⟶ M)
     (I : X.IdealSheafData) (hI : zeroSchemeIdeal s = I) (hZ : I.IsInvertible)
@@ -169,7 +164,7 @@ theorem exists_dual_iso (hM : Scheme.Modules.IsInvertible M) (s : 𝟙_ X.Module
   have hψ₀ : ψ₀ ≫ (zeroSchemeIdeal s).moduleι = sectionDual s :=
     kernel.lift_ι (C := SheafOfModules X.ringCatSheaf)
       (zeroSchemeIdeal s).subschemeι.unitToPushforwardUnit (sectionDual s) h0
-  haveI : IsIso ψ₀ := isIso_of_comp_moduleι_eq hM s _ rfl hZ ψ₀ hψ₀
+  have : IsIso ψ₀ := isIso_of_comp_moduleι_eq hM s _ rfl hZ ψ₀ hψ₀
   exact ⟨asIso ψ₀, hψ₀⟩
 
 end SectionDualIso
@@ -289,7 +284,7 @@ theorem exists_iso_of_psi (hM : Scheme.Modules.IsInvertible M) (s : 𝟙_ X.Modu
     ⟨⟨(MonoidalClosed.pre ψ.hom).app (𝟙_ X.Modules), by
       rw [← NatTrans.comp_app, ← MonoidalClosed.pre_map, Iso.hom_inv_id, MonoidalClosed.pre_id]; rfl, by
       rw [← NatTrans.comp_app, ← MonoidalClosed.pre_map, Iso.inv_hom_id, MonoidalClosed.pre_id]; rfl⟩⟩
-  haveI : IsIso e := IsIso.comp_isIso' h1 h2
+  have : IsIso e := IsIso.comp_isIso' h1 h2
   refine ⟨asIso e, ?_⟩
   change s ≫ ZeroSchemeBidual.toBidual M ≫ (MonoidalClosed.pre ψ.inv).app (𝟙_ X.Modules) = MonoidalClosed.curry' I.moduleι
   exact ZeroSchemeBidual.comp_toBidual_comp_pre_eq_curry' s I.moduleι ψ hψ

@@ -30,7 +30,7 @@ theorem solution
   · intro u
     have e : Spec.map (CommRingCat.ofHom (RingHom.id S)) = 𝟙 (Spec (CommRingCat.of S)) :=
       specMap_ofHom_id S
-    haveI : IsIso (Spec.map (CommRingCat.ofHom (RingHom.id S))) := by rw [e]; infer_instance
+    have : IsIso (Spec.map (CommRingCat.ofHom (RingHom.id S))) := by rw [e]; infer_instance
     have hg : CategoryTheory.IsPullback (𝟙 u.A) u.f u.f (Spec.map (CommRingCat.ofHom (RingHom.id S))) :=
       CategoryTheory.IsPullback.of_horiz_isIso ⟨by rw [e]; simp⟩
     refine ⟨𝟙 u.A, hg, ?_, ?_, ?_⟩

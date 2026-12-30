@@ -76,7 +76,7 @@ theorem finAssocFracIdeal_ne_zero (δ : (FiniteAdeleRing (𝓞 F) F)ˣ) :
   rw [finprod_eq_prod_of_mulSupport_subset _
     (s := (finite_support_finIdeleExponentAt F δ).toFinset)
     (fun v hv => by
-      simp only [Set.Finite.coe_toFinset, Set.mem_setOf_eq]
+      simp only [Set.Finite.coe_toFinset, Set.mem_ofPred_eq]
       intro h
       exact hv (by simp only [h, zpow_zero]))]
   exact Finset.prod_ne_zero_iff.mpr fun v _ =>
@@ -110,9 +110,9 @@ theorem finIdeleExponentAt_localUnit_uniformizer (v w : HeightOneSpectrum (𝓞 
   unfold finIdeleExponentAt
   by_cases hw : w = v
   · subst hw
-    rw [if_pos rfl, localUnit_apply_self, valued_uniformizerUnit, WithZero.log_exp]
+    rw [ite_eq_left rfl, localUnit_apply_self, valued_uniformizerUnit, WithZero.log_exp]
     ring
-  · rw [if_neg hw, localUnit_apply_of_ne (𝓞 F) F v _ hw, map_one, WithZero.log_one, neg_zero]
+  · rw [ite_eq_right hw, localUnit_apply_of_ne (𝓞 F) F v _ hw, map_one, WithZero.log_one, neg_zero]
 
 open scoped nonZeroDivisors in
 
@@ -178,9 +178,9 @@ theorem contentHomFin_surjective : Function.Surjective (contentHomFin F) := by
   simp_rw [finIdeleExponentAt_localUnit_uniformizer, mul_ite, mul_one, mul_zero]
   rw [Finset.sum_ite_eq s w]
   by_cases hws : w ∈ s
-  · rw [if_pos hws, Int.toNat_of_nonneg (FractionalIdeal.count_coe_nonneg F w _)]
-  · rw [if_neg hws]
-    simp only [hs, Set.Finite.mem_toFinset, Set.mem_setOf_eq, not_not] at hws
+  · rw [ite_eq_left hws, Int.toNat_of_nonneg (FractionalIdeal.count_coe_nonneg F w _)]
+  · rw [ite_eq_right hws]
+    simp only [hs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq, not_not] at hws
     exact hws.symm
 
 def classSq : ClassGroup (𝓞 F) →* ClassGroup (𝓞 F) := powMonoidHom 2
@@ -208,7 +208,7 @@ theorem classRepFinIdele_spec (C : ClassGroup (𝓞 F) ⧸ (classSq F).range) :
 @[simp] theorem classRepFinIdele_one : classRepFinIdele F 1 = 1 := by
   classical
   unfold classRepFinIdele
-  rw [if_pos rfl]
+  rw [ite_eq_left rfl]
 
 noncomputable def finIdeleDiag : (FiniteAdeleRing (𝓞 F) F)ˣ →* AdelicGL2 (𝓞 F) F :=
   diagOne.comp (Units.map (finIncl (𝓞 F) F))
@@ -251,11 +251,11 @@ noncomputable def classRepTranslates : Finset (AdelicGL2 (𝓞 F) F) :=
 
 theorem card_classRepTranslates :
     (classRepTranslates F).card = Nat.card (ClassGroup (𝓞 F) ⧸ (classSq F).range) := by
-  letI := Fintype.ofFinite (ClassGroup (𝓞 F) ⧸ (classSq F).range)
+  let := Fintype.ofFinite (ClassGroup (𝓞 F) ⧸ (classSq F).range)
   rw [classRepTranslates, Finset.card_map, Finset.card_univ, Nat.card_eq_fintype_card]
 
 theorem one_mem_classRepTranslates : (1 : AdelicGL2 (𝓞 F) F) ∈ classRepTranslates F := by
-  letI := Fintype.ofFinite (ClassGroup (𝓞 F) ⧸ (classSq F).range)
+  let := Fintype.ofFinite (ClassGroup (𝓞 F) ⧸ (classSq F).range)
   rw [classRepTranslates, Finset.mem_map]
   exact ⟨1, Finset.mem_univ _, classRepEmbedding_one F⟩
 
@@ -280,8 +280,8 @@ theorem subsingleton_quotient_classSq_of_odd (h : Odd (classNumber F)) :
 
 theorem classRepTranslates_eq_singleton_one_of_odd (h : Odd (classNumber F)) :
     classRepTranslates F = {1} := by
-  letI := Fintype.ofFinite (ClassGroup (𝓞 F) ⧸ (classSq F).range)
-  haveI := subsingleton_quotient_classSq_of_odd F h
+  let := Fintype.ofFinite (ClassGroup (𝓞 F) ⧸ (classSq F).range)
+  have := subsingleton_quotient_classSq_of_odd F h
   rw [classRepTranslates]
   have huniv : (Finset.univ : Finset (ClassGroup (𝓞 F) ⧸ (classSq F).range)) = {1} := by
     rw [Finset.eq_singleton_iff_unique_mem]
@@ -335,9 +335,9 @@ theorem adelicGLHaar_mul_right_centreCutSiegelSet_lt_top
     {c : ℝ} (hc : 0 < c) (u : ℝ) {d₁ : ℝ} (hd₁ : 0 < d₁) (d₂ : ℝ) (x : AdelicGL2 (𝓞 F) F) :
     (letI := glBorel (Fin 2) (𝓞 F) F;
       adelicGLHaar (Fin 2) (𝓞 F) F ((· * x) '' centreCutSiegelSet F c u d₁ d₂) < ⊤) := by
-  letI := glBorel (Fin 2) (𝓞 F) F
-  haveI := borelSpace_glBorel (Fin 2) (𝓞 F) F
-  haveI := isHaarMeasure_adelicGLHaar (Fin 2) (𝓞 F) F
+  let := glBorel (Fin 2) (𝓞 F) F
+  have := borelSpace_glBorel (Fin 2) (𝓞 F) F
+  have := isHaarMeasure_adelicGLHaar (Fin 2) (𝓞 F) F
 
   have himg : (· * x) '' centreCutSiegelSet F c u d₁ d₂
       = (· * x⁻¹) ⁻¹' centreCutSiegelSet F c u d₁ d₂ := by
@@ -345,9 +345,9 @@ theorem adelicGLHaar_mul_right_centreCutSiegelSet_lt_top
   rw [himg, ← Measure.map_apply (measurable_mul_const x⁻¹)
     (measurableSet_centreCutSiegelSet c u d₁ d₂)]
 
-  haveI : (Measure.map (· * x⁻¹) (adelicGLHaar (Fin 2) (𝓞 F) F)).IsMulLeftInvariant :=
+  have : (Measure.map (· * x⁻¹) (adelicGLHaar (Fin 2) (𝓞 F) F)).IsMulLeftInvariant :=
     isMulLeftInvariant_map_mul_right _
-  haveI : IsFiniteMeasureOnCompacts (Measure.map (· * x⁻¹) (adelicGLHaar (Fin 2) (𝓞 F) F)) :=
+  have : IsFiniteMeasureOnCompacts (Measure.map (· * x⁻¹) (adelicGLHaar (Fin 2) (𝓞 F) F)) :=
     Measure.IsFiniteMeasureOnCompacts.map _ (Homeomorph.mulRight x⁻¹)
   exact measure_centreCutSiegelSet_lt_top _ hc u hd₁ d₂
 
@@ -355,7 +355,7 @@ theorem productionPinsGeneral_μ_D_pos_lt_top :
     (letI := (productionPinsGeneral F).mS;
       0 < (productionPinsGeneral F).μ (productionPinsGeneral F).D ∧
         (productionPinsGeneral F).μ (productionPinsGeneral F).D < ⊤) := by
-  letI := glBorel (Fin 2) (𝓞 F) F
+  let := glBorel (Fin 2) (𝓞 F) F
   have hcompact := productionPinsCompact_μ_D_pos_lt_top F
   constructor
   · refine lt_of_lt_of_le hcompact.1 (measure_mono ?_)

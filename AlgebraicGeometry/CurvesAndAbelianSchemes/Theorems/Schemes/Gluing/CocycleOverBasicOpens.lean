@@ -163,7 +163,7 @@ def glueData (hinvt : ∀ i j : Fin k, tl r X p hp t ht_over i j ≫ t j i = (V 
     obtain ⟨i⟩ := i'; obtain ⟨j⟩ := j'; obtain ⟨l⟩ := l'
     show t' r X p hp t ht_over i j l ≫ t' r X p hp t ht_over j l i ≫ t' r X p hp t ht_over l i j = 𝟙 _
 
-    haveI : Mono (pullback.fst (fV r X p i j) (fV r X p i l) ≫ (V r X p i j).ι) := mono_comp _ _
+    have : Mono (pullback.fst (fV r X p i j) (fV r X p i l) ≫ (V r X p i j).ι) := mono_comp _ _
     rw [← cancel_mono (pullback.fst (fV r X p i j) (fV r X p i l) ≫ (V r X p i j).ι), Category.id_comp,
       Category.assoc, Category.assoc]
 

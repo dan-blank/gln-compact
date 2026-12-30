@@ -1,22 +1,11 @@
-import Mathlib
-import ForMathlib.Compatibility.Declarations
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.StalkNormal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IntegralReduced.IntegrallyClosedSections
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.EndomorphismExtension
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.PartialAction
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.AlgebraicGroupStructure.JacobianIdentityComponentGeometricallyConnected
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.Reduced
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.RationalMaps.DomainValuationRingStalk
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.KrullDimension.ResidueFieldTranscendenceDegree
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Dimension.KrullStalkClosureDimensionFormula
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.KrullDimension.AffineOpenIntegral
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Dimension.KrullDimensionTranscendenceDegree
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Birational.KrullProperModelOfValuation
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Dimension.KrullFlatPullbackStalkDimension
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GeometricProperties.IrreducibleOverAlgClosed
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.AlgebraicGroupStructure.JacobianIdentityComponentFiniteIndex
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Normalization.FiniteNormalization
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Birational.KrullStalkIsoCodimensionOne
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.PartialActions.JacobianCompatibleActionStalkIsomorphism
@@ -41,20 +30,20 @@ theorem solution
     Y.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ (f.base x)) isOpen_univ
   replace hV : IsAffineOpen (V : Y.Opens) := hV
 
-  haveI : IsAffine (V : Scheme.{u}) := hV
+  have : IsAffine (V : Scheme.{u}) := hV
   have hne : Nonempty (V : Scheme.{u}) := ⟨⟨f.base x, hxV⟩⟩
-  haveI : IsIntegral (V : Scheme.{u}) := isIntegral_of_isOpenImmersion (Scheme.Opens.ι V)
-  haveI : IsDomain Γ((V : Scheme.{u}), ⊤) := inferInstance
-  haveI : IsIntegrallyClosed Γ((V : Scheme.{u}), ⊤) := by
-    haveI : IsIntegrallyClosed Γ(Y, V) := hY V hV
+  have : IsIntegral (V : Scheme.{u}) := isIntegral_of_isOpenImmersion (Scheme.Opens.ι V)
+  have : IsDomain Γ((V : Scheme.{u}), ⊤) := inferInstance
+  have : IsIntegrallyClosed Γ((V : Scheme.{u}), ⊤) := by
+    have : IsIntegrallyClosed Γ(Y, V) := hY V hV
     exact IsIntegrallyClosed.of_equiv (Scheme.Opens.topIso V).commRingCatIsoToRingEquiv.symm
 
-  haveI : Smooth (f ∣_ V) := inferInstance
+  have : Smooth (f ∣_ V) := inferInstance
   have hx' : x ∈ f ⁻¹ᵁ V := hxV
   have h2 := (AlgebraicGeometry.Smooth.isDomain_and_isIntegrallyClosed_stalk (f ∣_ V) ⟨x, hx'⟩).2
   have e2 : ((f ⁻¹ᵁ V : X.Opens) : Scheme.{u}).presheaf.stalk ⟨x, hx'⟩ ≅ X.presheaf.stalk x :=
     (f ⁻¹ᵁ V).stalkIso ⟨x, hx'⟩
-  haveI := h2
+  have := h2
   exact IsIntegrallyClosed.of_equiv e2.commRingCatIsoToRingEquiv
 
 end S_AlgebraicGeometry_isIntegrallyClosed_sections_of_smooth_of_forall_isIntegrallyClosed_sections
@@ -343,13 +332,13 @@ include hι in
 theorem toPartialMap_hom_comp :
     (ρ L ι hι).toPartialMap.hom ≫ p =
       (ρ L ι hι).toPartialMap.domain.ι ≫ pullback.snd f p ≫ p := by
-  letI : (pullback f p).Over (Spec (CommRingCat.of k)) := ⟨q f p⟩
-  letI : P.Over (Spec (CommRingCat.of k)) := ⟨p⟩
-  haveI : (chart L ι hι).IsOver (Spec (CommRingCat.of k)) := by
+  let : (pullback f p).Over (Spec (CommRingCat.of k)) := ⟨q f p⟩
+  let : P.Over (Spec (CommRingCat.of k)) := ⟨p⟩
+  have : (chart L ι hι).IsOver (Spec (CommRingCat.of k)) := by
     rw [Scheme.PartialMap.isOver_iff]
     show hom₀ L ι hι ≫ p = (dom₀ L ι hι).ι ≫ pullback.fst f p ≫ f
     rw [hom₀_comp, pullback.condition]
-  haveI : (ρ L ι hι).IsOver (Spec (CommRingCat.of k)) := by
+  have : (ρ L ι hι).IsOver (Spec (CommRingCat.of k)) := by
     unfold ρ; infer_instance
   have h : (ρ L ι hι).toPartialMap.IsOver (Spec (CommRingCat.of k)) := inferInstance
   rw [Scheme.PartialMap.isOver_iff] at h
@@ -419,7 +408,7 @@ theorem geometricallyIrreducible [LocallyOfFiniteType f] [QuasiCompact f] [Conne
   have hsurj : Function.Surjective i := by
     rw [← Set.range_eq_univ, hrange]
     exact PreconnectedSpace.connectedComponent_eq_univ _
-  haveI : IsIso i :=
+  have : IsIso i :=
     (isIso_iff_isOpenImmersion_and_epi_base i).mpr ⟨hoi, (TopCat.epi_iff_surjective _).mpr hsurj⟩
   exact (MorphismProperty.cancel_left_of_respectsIso @GeometricallyIrreducible i f).mp hgi
 
@@ -435,7 +424,7 @@ theorem valuativeCriterion_existence [IsProper p] : ValuativeCriterion.Existence
 theorem valuationRing_of_ringKrullDim_le_one (R : Type u) [CommRing R] [IsDomain R]
     [IsNoetherianRing R] [IsLocalRing R] [IsIntegrallyClosed R] (h : ringKrullDim R ≤ 1) :
     ValuationRing R := by
-  haveI : Ring.KrullDimLE 1 R := Order.KrullDimLE.mk (by rw [Nat.cast_one]; exact h)
+  have : Ring.KrullDimLE 1 R := Order.KrullDimLE.mk (by rw [Nat.cast_one]; exact h)
   have key : IsIntegrallyClosed R ∧
       ∀ Q : Ideal R, Q ≠ ⊥ → Q.IsPrime → Q = IsLocalRing.maximalIdeal R :=
     ⟨inferInstance, fun Q hQ hQ' => IsLocalRing.eq_maximalIdeal (hQ'.isMaximal_of_ne_bot hQ)⟩
@@ -447,9 +436,9 @@ theorem isIntegrallyClosed_stalk [Smooth f] [IsIntegral P] [IsIntegral (pullback
   have hP : ∀ U : P.Opens, IsAffineOpen U → IsIntegrallyClosed Γ(P, U) := fun U hU =>
     AlgebraicGeometry.IsIntegral.isIntegrallyClosed_sections_of_forall_isIntegrallyClosed_stalk hn U hU
   obtain ⟨U, hU, hzU, -⟩ := exists_isAffineOpen_mem_and_subset (U := ⊤) (Set.mem_univ z)
-  haveI : Nonempty U := ⟨⟨z, hzU⟩⟩
-  haveI : IsDomain Γ(pullback f p, U) := IsIntegral.component_integral U
-  haveI : IsIntegrallyClosed Γ(pullback f p, U) :=
+  have : Nonempty U := ⟨⟨z, hzU⟩⟩
+  have : IsDomain Γ(pullback f p, U) := IsIntegral.component_integral U
+  have : IsIntegrallyClosed Γ(pullback f p, U) :=
     AlgebraicGeometry.isIntegrallyClosed_sections_of_smooth_of_forall_isIntegrallyClosed_sections
       (pullback.snd f p) hP U hU
   let _ := (pullback f p).presheaf.algebra_section_stalk (⟨z, hzU⟩ : U)
@@ -462,10 +451,10 @@ theorem valuationRing_stalk [Smooth f] [IsIntegral P] [LocallyOfFiniteType p]
     (hn : ∀ y : P, IsIntegrallyClosed (P.presheaf.stalk y)) (z : ↥(pullback f p))
     (hz : ringKrullDim ((pullback f p).presheaf.stalk z) ≤ 1) :
     ValuationRing ((pullback f p).presheaf.stalk z) := by
-  haveI : IsLocallyNoetherian P := LocallyOfFiniteType.isLocallyNoetherian p
-  haveI : IsLocallyNoetherian (pullback f p) :=
+  have : IsLocallyNoetherian P := LocallyOfFiniteType.isLocallyNoetherian p
+  have : IsLocallyNoetherian (pullback f p) :=
     LocallyOfFiniteType.isLocallyNoetherian (pullback.snd f p)
-  haveI := isIntegrallyClosed_stalk hn z
+  have := isIntegrallyClosed_stalk hn z
   exact valuationRing_of_ringKrullDim_le_one _ hz
 
 end Structure
@@ -482,12 +471,12 @@ theorem exists_partialAction (k : Type u) [Field k] [IsAlgClosed k] {G : Scheme.
     (hι : ι ≫ p = V.ι ≫ f) :
     ∃ a : PartialAction k f p, a.Compatible L V ι hι ∧ a.Maximal ∧
       ∀ z : ↥(pullback f p), ringKrullDim ((pullback f p).presheaf.stalk z) ≤ 1 → z ∈ a.dom := by
-  haveI : GeometricallyIrreducible f := geometricallyIrreducible L
-  haveI : IsLocallyNoetherian P := LocallyOfFiniteType.isLocallyNoetherian p
-  haveI : IsReduced (pullback f p) := isReduced_pullback
-  haveI : IrreducibleSpace ↥(pullback f p) := inferInstance
-  haveI : IsIntegral (pullback f p) := isIntegral_of_irreducibleSpace_of_isReduced _
-  haveI : P.IsSeparated := ⟨by rw [← terminal.comp_from p]; infer_instance⟩
+  have : GeometricallyIrreducible f := geometricallyIrreducible L
+  have : IsLocallyNoetherian P := LocallyOfFiniteType.isLocallyNoetherian p
+  have : IsReduced (pullback f p) := isReduced_pullback
+  have : IrreducibleSpace ↥(pullback f p) := inferInstance
+  have : IsIntegral (pullback f p) := isIntegral_of_irreducibleSpace_of_isReduced _
+  have : P.IsSeparated := ⟨by rw [← terminal.comp_from p]; infer_instance⟩
   refine ⟨action L ι hι, compatible L ι hι, maximal L ι hι, fun z hz => ?_⟩
   rw [action_dom]
   exact Scheme.PartialMap.mem_domain_toRationalMap_of_valuationRing_stalk
@@ -757,7 +746,7 @@ theorem solution
   let f : O →+* A := ((algebraMap K L).comp O.toSubring.subtype).codRestrict A.toSubring
     (fun o => ValuationSubring.mem_comap.mp o.2)
   have hf : ∀ o : O, (f o : L) = algebraMap K L (o : K) := fun o => rfl
-  haveI : IsLocalHom f := by
+  have : IsLocalHom f := by
     constructor
     intro o ho
     obtain ⟨u, hu⟩ := ho
@@ -772,7 +761,7 @@ theorem solution
       exact ((u⁻¹ : Aˣ) : A).2
     have hinvO : (o : K)⁻¹ ∈ O := ValuationSubring.mem_comap.mpr hinvA
     exact isUnit_iff_exists_inv.mpr ⟨⟨(o : K)⁻¹, hinvO⟩, Subtype.ext (mul_inv_cancel₀ hne)⟩
-  letI : Algebra (IsLocalRing.ResidueField O) (IsLocalRing.ResidueField A) :=
+  let : Algebra (IsLocalRing.ResidueField O) (IsLocalRing.ResidueField A) :=
     (IsLocalRing.ResidueField.map f).toAlgebra
   have hcompat : ∀ b : O,
       algebraMap (IsLocalRing.ResidueField O) (IsLocalRing.ResidueField A) (IsLocalRing.residue _ b) =
@@ -780,11 +769,11 @@ theorem solution
     IsLocalRing.ResidueField.map_residue f b
   have h5 := ValuationSubring.trdeg_residueField_le_trdeg A hcompat
 
-  letI iA : Algebra k (IsLocalRing.ResidueField A) :=
+  let iA : Algebra k (IsLocalRing.ResidueField A) :=
     ((IsLocalRing.residue A).comp ((algebraMap k L).codRestrict A.toSubring hk)).toAlgebra
-  letI iO : Algebra k (IsLocalRing.ResidueField O) :=
+  let iO : Algebra k (IsLocalRing.ResidueField O) :=
     ((IsLocalRing.residue O).comp ((algebraMap k K).codRestrict O.toSubring hkO)).toAlgebra
-  haveI : IsScalarTower k (IsLocalRing.ResidueField O) (IsLocalRing.ResidueField A) := by
+  have : IsScalarTower k (IsLocalRing.ResidueField O) (IsLocalRing.ResidueField A) := by
     apply IsScalarTower.of_algebraMap_eq
     intro x
     show IsLocalRing.residue A ⟨algebraMap k L x, hk x⟩ =
@@ -794,13 +783,13 @@ theorem solution
     apply Subtype.ext
     show algebraMap k L x = algebraMap K L (algebraMap k K x)
     exact IsScalarTower.algebraMap_apply k K L x
-  haveI : FaithfulSMul k (IsLocalRing.ResidueField O) :=
+  have : FaithfulSMul k (IsLocalRing.ResidueField O) :=
     (faithfulSMul_iff_algebraMap_injective k _).mpr (algebraMap k (IsLocalRing.ResidueField O)).injective
-  haveI : FaithfulSMul (IsLocalRing.ResidueField O) (IsLocalRing.ResidueField A) :=
+  have : FaithfulSMul (IsLocalRing.ResidueField O) (IsLocalRing.ResidueField A) :=
     (faithfulSMul_iff_algebraMap_injective _ _).mpr
       (algebraMap (IsLocalRing.ResidueField O) (IsLocalRing.ResidueField A)).injective
-  haveI : FaithfulSMul k K := (faithfulSMul_iff_algebraMap_injective k K).mpr (algebraMap k K).injective
-  haveI : FaithfulSMul K L := (faithfulSMul_iff_algebraMap_injective K L).mpr (algebraMap K L).injective
+  have : FaithfulSMul k K := (faithfulSMul_iff_algebraMap_injective k K).mpr (algebraMap k K).injective
+  have : FaithfulSMul K L := (faithfulSMul_iff_algebraMap_injective K L).mpr (algebraMap K L).injective
   have hadd : Algebra.trdeg k (IsLocalRing.ResidueField O) +
       Algebra.trdeg (IsLocalRing.ResidueField O) (IsLocalRing.ResidueField A) =
         Algebra.trdeg k (IsLocalRing.ResidueField A) :=
@@ -852,7 +841,7 @@ theorem solution
         ((IsLocalRing.residue O).comp (c.codRestrict O.toSubring hc)).toAlgebra
       AlgebraicIndependent k (fun i => IsLocalRing.residue O ⟨g i, hg i⟩) := by
   classical
-  letI instAlg : Algebra k (IsLocalRing.ResidueField O) :=
+  let instAlg : Algebra k (IsLocalRing.ResidueField O) :=
     ((IsLocalRing.residue O).comp (c.codRestrict O.toSubring hc)).toAlgebra
 
   obtain ⟨ι, x, hx⟩ := exists_isTranscendenceBasis' k (IsLocalRing.ResidueField O)
@@ -907,7 +896,7 @@ theorem solution
       AlgebraicIndependent k (fun i => IsLocalRing.residue O ⟨g i, hg i⟩))
     (Q : MvPolynomial (Fin d) k) (hQ : O.valuation (Q.eval₂ c g) < 1) : Q = 0 := by
   classical
-  letI instAlg : Algebra k (IsLocalRing.ResidueField O) :=
+  let instAlg : Algebra k (IsLocalRing.ResidueField O) :=
     ((IsLocalRing.residue O).comp (c.codRestrict O.toSubring hc)).toAlgebra
   let cO : k →+* ↥O := c.codRestrict O.toSubring hc
   let gO : Fin d → ↥O := fun j => ⟨g j, hg j⟩
@@ -971,7 +960,7 @@ theorem valuationRing_of_ringKrullDim_eq_one {R : Type u} [CommRing R] [IsDomain
     intro hF
     have := ringKrullDim_eq_zero_of_isField hF
     rw [h1] at this; exact one_ne_zero this
-  haveI : Ring.KrullDimLE 1 R := Ring.krullDimLE_iff.mpr (by rw [h1]; exact le_rfl)
+  have : Ring.KrullDimLE 1 R := Ring.krullDimLE_iff.mpr (by rw [h1]; exact le_rfl)
   have hm : IsLocalRing.maximalIdeal R ≠ ⊥ := IsLocalRing.isField_iff_maximalIdeal_eq.not.mp hnf
   have h4 : IsIntegrallyClosed R ∧ ∃! P : Ideal R, P ≠ ⊥ ∧ P.IsPrime :=
     ⟨hn, IsLocalRing.maximalIdeal R, ⟨hm, inferInstance⟩,
@@ -1063,10 +1052,10 @@ variable {k : Type u} [Field k]
 theorem trdeg_eq_of_isFractionRing (k A K : Type u) [Field k] [CommRing A] [IsDomain A] [Field K]
     [Algebra k A] [Algebra A K] [IsFractionRing A K] [Algebra k K] [IsScalarTower k A K] :
     Algebra.trdeg k K = Algebra.trdeg k A := by
-  haveI : FaithfulSMul k A := (faithfulSMul_iff_algebraMap_injective k A).mpr (algebraMap k A).injective
-  haveI : FaithfulSMul A K :=
+  have : FaithfulSMul k A := (faithfulSMul_iff_algebraMap_injective k A).mpr (algebraMap k A).injective
+  have : FaithfulSMul A K :=
     (faithfulSMul_iff_algebraMap_injective A K).mpr (IsFractionRing.injective A K)
-  haveI : Algebra.IsAlgebraic A K := IsLocalization.isAlgebraic K (nonZeroDivisors A)
+  have : Algebra.IsAlgebraic A K := IsLocalization.isAlgebraic K (nonZeroDivisors A)
   have h := trdeg_add_eq k A (A := K)
   rw [trdeg_eq_zero (R := A) (A := K), add_zero] at h
   exact h.symm
@@ -1075,28 +1064,28 @@ theorem exists_nat_trdeg_functionField {X : Scheme.{u}} [IsIntegral X] (f : X �
     [LocallyOfFiniteType f] :
     letI : Algebra k X.functionField := (c f).toAlgebra
     ∃ n : ℕ, Algebra.trdeg k X.functionField = n ∧ topologicalKrullDim X = (n : WithBot ℕ∞) := by
-  letI algK : Algebra k X.functionField := (c f).toAlgebra
+  let algK : Algebra k X.functionField := (c f).toAlgebra
   show ∃ n : ℕ, Algebra.trdeg k X.functionField = n ∧ topologicalKrullDim X = (n : WithBot ℕ∞)
 
   obtain ⟨_, ⟨U, hU, rfl⟩, hζU, -⟩ :=
     X.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ (genericPoint X)) isOpen_univ
-  haveI : Nonempty U := ⟨⟨_, hζU⟩⟩
+  have : Nonempty U := ⟨⟨_, hζU⟩⟩
   have hle : U ≤ f ⁻¹ᵁ ⊤ := le_top
   let ι0 := (Scheme.ΓSpecIso (.of k)).inv
-  letI algA : Algebra k Γ(X, U) := (ι0 ≫ f.appLE ⊤ U hle).hom.toAlgebra
-  haveI : Algebra.FiniteType k Γ(X, U) := by
+  let algA : Algebra k Γ(X, U) := (ι0 ≫ f.appLE ⊤ U hle).hom.toAlgebra
+  have : Algebra.FiniteType k Γ(X, U) := by
     have hft : RingHom.FiniteType (f.appLE ⊤ U hle).hom :=
       HasRingHomProperty.appLE (P := @LocallyOfFiniteType) (f := f)
         (inferInstance : LocallyOfFiniteType f) ⟨⊤, isAffineOpen_top _⟩ ⟨U, hU⟩ hle
     have hft0 : RingHom.FiniteType ι0.hom :=
       RingHom.FiniteType.of_surjective _ (ConcreteCategory.bijective_of_isIso ι0).2
     exact hft.comp hft0
-  haveI : IsScalarTower k Γ(X, U) X.functionField := IsScalarTower.of_algebraMap_eq (fun x => by
+  have : IsScalarTower k Γ(X, U) X.functionField := IsScalarTower.of_algebraMap_eq (fun x => by
     change (X.presheaf.germ ⊤ (genericPoint X) trivial).hom (f.appTop.hom (ι0.hom x)) =
       X.presheaf.germ U (genericPoint X) _ ((f.app ⊤ ≫ X.presheaf.map (homOfLE hle).op) (ι0 x))
     rw [CommRingCat.comp_apply, TopCat.Presheaf.germ_res_apply]
     rfl)
-  haveI : IsFractionRing Γ(X, U) X.functionField := functionField_isFractionRing_of_isAffineOpen X U hU
+  have : IsFractionRing Γ(X, U) X.functionField := functionField_isFractionRing_of_isAffineOpen X U hU
   have htr : Algebra.trdeg k X.functionField = Algebra.trdeg k Γ(X, U) :=
     trdeg_eq_of_isFractionRing k Γ(X, U) X.functionField
   obtain ⟨n, hn⟩ := Cardinal.lt_aleph0.mp (trdeg_lt_aleph0_of_finiteType (R := k) (S := Γ(X, U)))
@@ -1112,7 +1101,7 @@ theorem trdeg_residueField_stalk_eq {X : Scheme.{u}} [IsIntegral X] (f : X ⟶ S
       ((IsLocalRing.residue _).comp ((X.presheaf.germ ⊤ z trivial).hom.comp
         (f.appTop.hom.comp (Scheme.ΓSpecIso (.of k)).inv.hom))).toAlgebra
     Algebra.trdeg k (IsLocalRing.ResidueField (X.presheaf.stalk z)) = (n - 1 : ℕ) := by
-  letI alg : Algebra k (IsLocalRing.ResidueField (X.presheaf.stalk z)) :=
+  let alg : Algebra k (IsLocalRing.ResidueField (X.presheaf.stalk z)) :=
     ((IsLocalRing.residue _).comp ((X.presheaf.germ ⊤ z trivial).hom.comp
       (f.appTop.hom.comp (Scheme.ΓSpecIso (.of k)).inv.hom))).toAlgebra
   show Algebra.trdeg k (IsLocalRing.ResidueField (X.presheaf.stalk z)) = (n - 1 : ℕ)
@@ -1128,7 +1117,7 @@ theorem trdeg_residueField_stalk_eq {X : Scheme.{u}} [IsIntegral X] (f : X ⟶ S
     exact_mod_cast h1
   have h3 : Cardinal.toENat (Algebra.trdeg k (IsLocalRing.ResidueField (X.presheaf.stalk z))) = (n - 1 : ℕ) := by
     have hfin : Cardinal.toENat (Algebra.trdeg k (IsLocalRing.ResidueField (X.presheaf.stalk z))) ≠ ⊤ := by
-      intro ht; rw [ht] at h2; exact (ENat.coe_ne_top n) (by simpa using h2.symm)
+      intro ht; rw [ht] at h2; exact (ENat.natCast_ne_top n) (by simpa using h2.symm)
     obtain ⟨m, hm⟩ := ENat.ne_top_iff_exists.mp hfin
     rw [← hm] at h2 ⊢
     have : 1 + m = n := by exact_mod_cast h2
@@ -1255,18 +1244,18 @@ theorem solution
       (φ : CommRingCat.of O ⟶ X.presheaf.stalk z),
       IsLocalHom φ.hom ∧ Spec.map φ ≫ ℓ₀ = U.fromSpecStalkOfMem z hzU ≫ α := by
   classical
-  haveI : Nonempty ↥(U : Scheme.{u}) := ⟨⟨z, hzU⟩⟩
-  haveI : IsIntegral (U : Scheme.{u}) := inferInstance
+  have : Nonempty ↥(U : Scheme.{u}) := ⟨⟨z, hzU⟩⟩
+  have : IsIntegral (U : Scheme.{u}) := inferInstance
 
-  haveI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian fX
-  haveI hiso : IsIso (U.ι.stalkMap (⟨z, hzU⟩ : ↥(U : Scheme.{u}))) := inferInstance
+  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian fX
+  have hiso : IsIso (U.ι.stalkMap (⟨z, hzU⟩ : ↥(U : Scheme.{u}))) := inferInstance
   let e : X.presheaf.stalk z ≅ (U : Scheme.{u}).presheaf.stalk (⟨z, hzU⟩ : ↥(U : Scheme.{u})) := @asIso _ _ _ _ (U.ι.stalkMap (⟨z, hzU⟩ : ↥(U : Scheme.{u}))) hiso
-  haveI : IsLocallyNoetherian (U : Scheme.{u}) := inferInstance
-  haveI : IsNoetherianRing ((U : Scheme.{u}).presheaf.stalk (⟨z, hzU⟩ : ↥(U : Scheme.{u}))) := inferInstance
-  haveI : ValuationRing ((U : Scheme.{u}).presheaf.stalk (⟨z, hzU⟩ : ↥(U : Scheme.{u}))) := by
+  have : IsLocallyNoetherian (U : Scheme.{u}) := inferInstance
+  have : IsNoetherianRing ((U : Scheme.{u}).presheaf.stalk (⟨z, hzU⟩ : ↥(U : Scheme.{u}))) := inferInstance
+  have : ValuationRing ((U : Scheme.{u}).presheaf.stalk (⟨z, hzU⟩ : ↥(U : Scheme.{u}))) := by
     apply valuationRing_of_ringKrullDim_eq_one
     · rw [← hz₁]; exact (ringKrullDim_eq_of_ringEquiv e.commRingCatIsoToRingEquiv).symm
-    · haveI := hzn; exact IsIntegrallyClosed.of_equiv e.commRingCatIsoToRingEquiv
+    · have := hzn; exact IsIntegrallyClosed.of_equiv e.commRingCatIsoToRingEquiv
   have hnd' : ringKrullDim (Y.presheaf.stalk (α.base (⟨z, hzU⟩ : ↥(U : Scheme.{u})))) ≠ 0 := hnd
   obtain ⟨O, hO, ℓ₀, hℓ₀, φ, hφloc, hφ, hOeq⟩ := core k (U.ι ≫ fX) fY α hdom (⟨z, hzU⟩ : ↥(U : Scheme.{u})) hnd'
 
@@ -1278,10 +1267,10 @@ theorem solution
 
     let cK : k →+* Y.functionField := DivisorialValuationTrdeg.c fY
     let cL : k →+* (U : Scheme.{u}).functionField := DivisorialValuationTrdeg.c (U.ι ≫ fX)
-    letI algK : Algebra k Y.functionField := cK.toAlgebra
-    letI algL : Algebra k (U : Scheme.{u}).functionField := cL.toAlgebra
-    letI algKL : Algebra Y.functionField (U : Scheme.{u}).functionField := (functionFieldPullback α hdom).hom.toAlgebra
-    haveI : IsScalarTower k Y.functionField (U : Scheme.{u}).functionField :=
+    let algK : Algebra k Y.functionField := cK.toAlgebra
+    let algL : Algebra k (U : Scheme.{u}).functionField := cL.toAlgebra
+    let algKL : Algebra Y.functionField (U : Scheme.{u}).functionField := (functionFieldPullback α hdom).hom.toAlgebra
+    have : IsScalarTower k Y.functionField (U : Scheme.{u}).functionField :=
       IsScalarTower.of_algebraMap_eq (fun x => (DivisorialValuationTrdeg.functionFieldPullback_c (U.ι ≫ fX) fY α hα hdom x).symm)
     obtain ⟨nY, hnY, hdimY⟩ := DivisorialValuationTrdeg.exists_nat_trdeg_functionField (k := k) fY
     obtain ⟨nV, hnV, hdimV⟩ := DivisorialValuationTrdeg.exists_nat_trdeg_functionField (k := k) (U.ι ≫ fX)
@@ -1304,8 +1293,8 @@ theorem solution
         ⟨fun a b h => hinjRL (congrArg Subtype.val h), (algebraMap R (U : Scheme.{u}).functionField).rangeRestrict_surjective⟩
       let gR : k →+* R := (((U : Scheme.{u}).presheaf.germ ⊤ (⟨z, hzU⟩ : ↥(U : Scheme.{u})) trivial).hom.comp
         ((U.ι ≫ fX).appTop.hom.comp (Scheme.ΓSpecIso (.of k)).inv.hom))
-      letI algR : Algebra k (IsLocalRing.ResidueField R) := ((IsLocalRing.residue R).comp gR).toAlgebra
-      letI algA' : Algebra k (IsLocalRing.ResidueField A) :=
+      let algR : Algebra k (IsLocalRing.ResidueField R) := ((IsLocalRing.residue R).comp gR).toAlgebra
+      let algA' : Algebra k (IsLocalRing.ResidueField A) :=
         ((IsLocalRing.residue A).comp ((algebraMap k (U : Scheme.{u}).functionField).codRestrict A.toSubring hkA)).toAlgebra
       have hA2 : Algebra.trdeg k (IsLocalRing.ResidueField R) = (nV - 1 : ℕ) :=
         DivisorialValuationTrdeg.trdeg_residueField_stalk_eq (k := k) (U.ι ≫ fX) (⟨z, hzU⟩ : ↥(U : Scheme.{u})) hz1' nV hdimV
@@ -1335,7 +1324,7 @@ theorem solution
       have ha : (0 : WithBot ℕ∞) ≤ ringKrullDim (Y.presheaf.stalk (α.base (⟨z, hzU⟩ : ↥(U : Scheme.{u})))) :=
         ringKrullDim_nonneg_of_nontrivial
       have hb : (0 : WithBot ℕ∞) ≤ topologicalKrullDim ↥(closure ({α.base (⟨z, hzU⟩ : ↥(U : Scheme.{u}))} : Set Y)) := by
-        haveI : Nonempty (TopologicalSpace.IrreducibleCloseds ↥(closure ({α.base (⟨z, hzU⟩ : ↥(U : Scheme.{u}))} : Set Y))) :=
+        have : Nonempty (TopologicalSpace.IrreducibleCloseds ↥(closure ({α.base (⟨z, hzU⟩ : ↥(U : Scheme.{u}))} : Set Y))) :=
           ⟨⟨closure {⟨_, subset_closure rfl⟩}, isIrreducible_singleton.closure, isClosed_closure⟩⟩
         exact Order.krullDim_nonneg
       apply hnd
@@ -1359,7 +1348,7 @@ theorem solution
     rw [hdimY]; congr 1; exact_mod_cast Nat.sub_add_cancel hnY1
   refine ⟨O, hO, ℓ₀, hℓ₀, d, hd, g, hg, hind, φ ≫ e.inv, ?_, ?_⟩
   ·
-    haveI := hφloc
+    have := hφloc
     show IsLocalHom (e.inv.hom.comp φ.hom)
     exact RingHom.isLocalHom_comp _ _
   · rw [Spec.map_comp, Category.assoc, hφ]
@@ -1412,7 +1401,7 @@ theorem solution
     ∃ (U' : X.Opens) (hU' : U' ≤ U) (hzU' : z ∈ U') (α' : (U' : Scheme.{u}) ⟶ Y'),
       α' ≫ β = X.homOfLE hU' ≫ α ∧ α'.base ⟨z, hzU'⟩ = ℓ.base (IsLocalRing.closedPoint O) := by
 
-  haveI : (U : Scheme.{u}).IsGermInjectiveAt (⟨z, hzU⟩ : ↥U) := by
+  have : (U : Scheme.{u}).IsGermInjectiveAt (⟨z, hzU⟩ : ↥U) := by
     have hzz : U.ι.base (⟨z, hzU⟩ : ↥U) = z := rfl
     exact (isGermInjectiveAt_iff_of_isOpenImmersion (f := U.ι) (x := (⟨z, hzU⟩ : ↥U))).mp (by rw [hzz]; infer_instance)
 
@@ -1552,17 +1541,17 @@ theorem solution
   obtain ⟨O, hO, ℓ₀, hℓ₀, d, hd, g, hgO, hind, φ, hφloc, hφ⟩ :=
     AlgebraicGeometry.exists_valuationSubring_functionField_of_ringKrullDim_stalk_eq_one fX fY U α hα hdom z hzU hz₁ hzn hnd
 
-  haveI : LocallyOfFiniteType fY := inferInstance
+  have : LocallyOfFiniteType fY := inferInstance
   obtain ⟨Y', β, W, s, ℓ, y', hY'i, hβ, hWne, hs, hsβ, hsr, hℓβ, hℓy', hdim⟩ :=
     AlgebraicGeometry.exists_isProper_ringKrullDim_stalk_eq_one_of_valuationSubring_functionField k fY O hO ℓ₀ hℓ₀ d hd
       g hgO hind
-  haveI := hY'i; haveI := hβ; haveI := hs
+  have := hY'i; have := hβ; have := hs
 
-  haveI hβW : IsIso (β ∣_ W) := AlgebraicGeometry.isIso_morphismRestrict_of_isOpenImmersion_of_range_eq β W s hsβ hsr
+  have hβW : IsIso (β ∣_ W) := AlgebraicGeometry.isIso_morphismRestrict_of_isOpenImmersion_of_range_eq β W s hsβ hsr
 
-  haveI : LocallyOfFiniteType β := inferInstance
-  haveI : X.IsGermInjectiveAt z := inferInstance
-  haveI : IsLocalHom φ.hom := hφloc
+  have : LocallyOfFiniteType β := inferInstance
+  have : X.IsGermInjectiveAt z := inferInstance
+  have : IsLocalHom φ.hom := hφloc
   obtain ⟨U', hU', hzU', α', hα'β, hα'z⟩ :=
     AlgebraicGeometry.exists_opens_comp_eq_base_eq_of_isLocalHom U α z hzU β ℓ₀ ℓ hℓβ φ hφ
 
@@ -1637,7 +1626,7 @@ theorem inv_val_congr {T : Scheme.{u}} {t t' : T ⟶ Spec (CommRingCat.of k)} (e
 theorem inv_natural {T T' : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k))
     (t' : T' ⟶ Spec (CommRingCat.of k)) (ψ : T' ⟶ T) (hψ : ψ ≫ t = t') (x : SchemeHomOver t f) :
     schemeHomOverComp ψ hψ (L.inv t x) = L.inv t' (schemeHomOverComp ψ hψ x) := by
-  letI := L.pointGroup t'
+  let := L.pointGroup t'
   have h : L.mul t' (schemeHomOverComp ψ hψ (L.inv t x)) (schemeHomOverComp ψ hψ x) = L.one t' := by
     rw [← L.mul_natural, L.inv_mul_cancel, L.one_natural]
   exact (inv_eq_of_mul_eq_one_left h).symm
@@ -1655,7 +1644,7 @@ theorem geometricallyIrreducible [LocallyOfFiniteType f] [QuasiCompact f] [Conne
   have hsurj : Function.Surjective i := by
     rw [← Set.range_eq_univ, hrange]
     exact PreconnectedSpace.connectedComponent_eq_univ _
-  haveI : IsIso i :=
+  have : IsIso i :=
     (isIso_iff_isOpenImmersion_and_epi_base i).mpr ⟨hoi, (TopCat.epi_iff_surjective _).mpr hsurj⟩
   exact (MorphismProperty.cancel_left_of_respectsIso @GeometricallyIrreducible i f).mp hgi
 
@@ -1830,9 +1819,9 @@ def ψ : ((U f p D a : (a.dom : Scheme.{u}).Opens) : Scheme.{u}) ⟶ pullback p 
 def Γ : (D : Scheme.{u}) ⟶ pullback p f := pullback.lift D.ι τ hτ.symm
 
 theorem isClosed_range_Γ [IsSeparated p] [IsProper τ] : IsClosed (Set.range (Γ f p D τ hτ)) := by
-  haveI : IsProper (Γ f p D τ hτ ≫ pullback.snd p f) := by
+  have : IsProper (Γ f p D τ hτ ≫ pullback.snd p f) := by
     rw [Γ]; erw [pullback.lift_snd]; infer_instance
-  haveI : IsProper (Γ f p D τ hτ) := IsProper.of_comp (Γ f p D τ hτ) (pullback.snd p f)
+  have : IsProper (Γ f p D τ hτ) := IsProper.of_comp (Γ f p D τ hτ) (pullback.snd p f)
   exact (Γ f p D τ hτ).isClosedMap.isClosed_range
 
 include hτι in
@@ -1918,12 +1907,12 @@ theorem snd_mem [IsAlgClosed k] [IsSeparated f] [QuasiCompact f] [ConnectedSpace
     (z : ↥(a.dom : Scheme.{u})) (hz : a.hom.base z ∈ (D : Set P)) :
     (pullback.snd f p).base (a.dom.ι.base z) ∈ (D : Set P) := by
 
-  haveI : GeometricallyIrreducible f := geometricallyIrreducible L
-  haveI : IrreducibleSpace ↥(pullback f p) := inferInstance
-  haveI : Nonempty ((U f p D a : (a.dom : Scheme.{u}).Opens) : Scheme.{u}) := ⟨⟨z, hz⟩⟩
-  haveI : Nonempty (a.dom : Scheme.{u}) := ⟨z⟩
-  haveI : IrreducibleSpace (a.dom : Scheme.{u}) := a.dom.ι.isOpenEmbedding.irreducibleSpace
-  haveI : IrreducibleSpace ((U f p D a : (a.dom : Scheme.{u}).Opens) : Scheme.{u}) :=
+  have : GeometricallyIrreducible f := geometricallyIrreducible L
+  have : IrreducibleSpace ↥(pullback f p) := inferInstance
+  have : Nonempty ((U f p D a : (a.dom : Scheme.{u}).Opens) : Scheme.{u}) := ⟨⟨z, hz⟩⟩
+  have : Nonempty (a.dom : Scheme.{u}) := ⟨z⟩
+  have : IrreducibleSpace (a.dom : Scheme.{u}) := a.dom.ι.isOpenEmbedding.irreducibleSpace
+  have : IrreducibleSpace ((U f p D a : (a.dom : Scheme.{u}).Opens) : Scheme.{u}) :=
     (U f p D a).ι.isOpenEmbedding.irreducibleSpace
 
   let S : Set ↥((U f p D a : (a.dom : Scheme.{u}).Opens) : Scheme.{u}) :=
@@ -2072,12 +2061,12 @@ namespace ClosureImageCodimOne
 theorem isIntegrallyClosed_stalk_of_isIso_stalkMap
     {X Y : Scheme.{u}} (g : X ⟶ Y) (x : X) [IsIso (g.stalkMap x)]
     (h : IsIntegrallyClosed (Y.presheaf.stalk (g.base x))) : IsIntegrallyClosed (X.presheaf.stalk x) := by
-  haveI := h
+  have := h
   exact IsIntegrallyClosed.of_equiv (asIso (g.stalkMap x)).commRingCatIsoToRingEquiv
 
 theorem isProper_of_comp_eq {k : Type u} [Field k] {X Y : Scheme.{u}} (fX : X ⟶ Spec (.of k)) (fY : Y ⟶ Spec (.of k))
     [IsProper fX] [IsSeparated fY] (g : X ⟶ Y) (hg : g ≫ fY = fX) : IsProper g := by
-  haveI : IsProper (g ≫ fY) := by rw [hg]; infer_instance
+  have : IsProper (g ≫ fY) := by rw [hg]; infer_instance
   exact IsProper.of_comp g fY
 
 theorem eq_genericPoint_of_ringKrullDim_stalk_eq_zero
@@ -2086,9 +2075,9 @@ theorem eq_genericPoint_of_ringKrullDim_stalk_eq_zero
 
   obtain ⟨_, ⟨U, hU, rfl⟩, hxU, -⟩ :=
     X.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ x) isOpen_univ
-  haveI : Nonempty U := ⟨⟨x, hxU⟩⟩
-  letI := X.presheaf.algebra_section_stalk (⟨x, hxU⟩ : U)
-  haveI := hU.isLocalization_stalk ⟨x, hxU⟩
+  have : Nonempty U := ⟨⟨x, hxU⟩⟩
+  let := X.presheaf.algebra_section_stalk (⟨x, hxU⟩ : U)
+  have := hU.isLocalization_stalk ⟨x, hxU⟩
   have hh : (hU.primeIdealOf ⟨x, hxU⟩).asIdeal.height = 0 := by
     have := IsLocalization.AtPrime.ringKrullDim_eq_height (hU.primeIdealOf ⟨x, hxU⟩).asIdeal
       (X.presheaf.stalk x)
@@ -2109,11 +2098,11 @@ theorem isIntegral_pullback_of_geometricallyIrreducible_of_smooth
     {k : Type u} [Field k] {G P : Scheme.{u}} (f : G ⟶ Spec (.of k)) (p : P ⟶ Spec (.of k))
     [GeometricallyIrreducible f] [Smooth f] [LocallyOfFiniteType p] [IsIntegral P] :
     IsIntegral (pullback f p) := by
-  haveI : IrreducibleSpace ↥(pullback f p) := inferInstance
-  haveI : IsLocallyNoetherian P := LocallyOfFiniteType.isLocallyNoetherian p
-  haveI : IsReduced (pullback f p) :=
+  have : IrreducibleSpace ↥(pullback f p) := inferInstance
+  have : IsLocallyNoetherian P := LocallyOfFiniteType.isLocallyNoetherian p
+  have : IsReduced (pullback f p) :=
     AlgebraicGeometry.Smooth.isReduced_of_isReduced_of_isLocallyNoetherian (pullback.snd f p)
-  haveI : Nonempty ↥(pullback f p) := inferInstance
+  have : Nonempty ↥(pullback f p) := inferInstance
   exact isIntegral_of_irreducibleSpace_of_isReduced _
 
 end ClosureImageCodimOne
@@ -2124,12 +2113,12 @@ theorem isIntegrallyClosed_sections_of_stalk {X : Scheme.{u}} [IsIntegral X] {W 
     (hW : IsAffineOpen W) [Nonempty W] (hn : ∀ x : X, IsIntegrallyClosed (X.presheaf.stalk x)) :
     IsIntegrallyClosed Γ(X, W) := by
   refine IsIntegrallyClosed.of_localization_maximal (fun p _ hp => ?_)
-  haveI : p.IsPrime := hp.isPrime
+  have : p.IsPrime := hp.isPrime
   have hmem : hW.fromSpec ⟨p, hp.isPrime⟩ ∈ W := by
     have h : (hW.fromSpec ⟨p, hp.isPrime⟩ : X) ∈ Set.range hW.fromSpec := ⟨_, rfl⟩
     rwa [hW.range_fromSpec] at h
   let x : W := ⟨hW.fromSpec ⟨p, hp.isPrime⟩, hmem⟩
-  letI := X.presheaf.algebra_section_stalk x
+  let := X.presheaf.algebra_section_stalk x
   have hx : hW.primeIdealOf x = ⟨p, hp.isPrime⟩ := by
     apply hW.fromSpec.injective
     rw [hW.fromSpec_primeIdealOf]
@@ -2137,7 +2126,7 @@ theorem isIntegrallyClosed_sections_of_stalk {X : Scheme.{u}} [IsIntegral X] {W 
     have := hW.isLocalization_stalk x
     rw [hx] at this
     exact this
-  haveI := hn (x : X)
+  have := hn (x : X)
   exact IsIntegrallyClosed.of_equiv
     (IsLocalization.algEquiv p.primeCompl (X.presheaf.stalk (x : X))
       (Localization.AtPrime p)).toRingEquiv
@@ -2149,17 +2138,17 @@ theorem isIntegrallyClosed_stalk_pullback_of_smooth
 
   obtain ⟨_, ⟨S, hS, rfl⟩, hyS, -⟩ :=
     P.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ (pullback.snd f p ζ)) isOpen_univ
-  haveI : Nonempty S := ⟨⟨_, hyS⟩⟩
-  haveI : IsAffine (S : Scheme.{u}) := hS
-  haveI : IsIntegrallyClosed Γ(P, S) := isIntegrallyClosed_sections_of_stalk hS hn
-  haveI : IsIntegrallyClosed Γ((S : Scheme.{u}), ⊤) :=
+  have : Nonempty S := ⟨⟨_, hyS⟩⟩
+  have : IsAffine (S : Scheme.{u}) := hS
+  have : IsIntegrallyClosed Γ(P, S) := isIntegrallyClosed_sections_of_stalk hS hn
+  have : IsIntegrallyClosed Γ((S : Scheme.{u}), ⊤) :=
     IsIntegrallyClosed.of_equiv (Scheme.Opens.topIso S).symm.commRingCatIsoToRingEquiv
 
   set V : (pullback f p).Opens := pullback.snd f p ⁻¹ᵁ S with hV
   have hζV : ζ ∈ V := hyS
   obtain ⟨-, hic⟩ := AlgebraicGeometry.Smooth.isDomain_and_isIntegrallyClosed_stalk
     (pullback.snd f p ∣_ S) (⟨ζ, hζV⟩ : ↥V)
-  haveI := hic
+  have := hic
   exact IsIntegrallyClosed.of_equiv (asIso (V.ι.stalkMap ⟨ζ, hζV⟩)).symm.commRingCatIsoToRingEquiv
 
 theorem geometricallyIrreducible_of_connectedSpace_of_smooth'
@@ -2177,23 +2166,23 @@ theorem geometricallyIrreducible_of_connectedSpace_of_smooth'
   have h : IsIrreducible (Set.univ : Set G) := by
     have := (IrreducibleSpace.isIrreducible_univ G₀).image i.base i.base.hom.continuous.continuousOn
     rwa [Set.image_univ, Set.range_eq_univ.mpr hsurj] at this
-  haveI : IrreducibleSpace G := (irreducibleSpace_def G).2 h
+  have : IrreducibleSpace G := (irreducibleSpace_def G).2 h
   exact AlgebraicGeometry.GeometricallyIrreducible.of_irreducibleSpace_of_isAlgClosed f
 
 theorem isIntegral_of_geometricallyIrreducible_of_smooth
     {k : Type u} [Field k] {G : Scheme.{u}} (f : G ⟶ Spec (.of k)) [GeometricallyIrreducible f] [Smooth f] :
     IsIntegral G := by
-  haveI : IrreducibleSpace G := GeometricallyIrreducible.irreducibleSpace_of_subsingleton f
-  haveI : IsReduced G := AlgebraicGeometry.Smooth.isReduced_of_isReduced_of_isLocallyNoetherian f
+  have : IrreducibleSpace G := GeometricallyIrreducible.irreducibleSpace_of_subsingleton f
+  have : IsReduced G := AlgebraicGeometry.Smooth.isReduced_of_isReduced_of_isLocallyNoetherian f
   exact isIntegral_of_irreducibleSpace_of_isReduced _
 
 theorem isIso_stalkMap_of_isIso_morphismRestrict {X Y : Scheme.{u}} (g : X ⟶ Y) (U : Y.Opens) [IsIso (g ∣_ U)]
     (x : X) (hx : g.base x ∈ U) : IsIso (g.stalkMap x) := by
   have e := morphismRestrictStalkMap g U ⟨x, hx⟩
-  haveI h0 : IsIso ((g ∣_ U).stalkMap ⟨x, hx⟩) := inferInstance
+  have h0 : IsIso ((g ∣_ U).stalkMap ⟨x, hx⟩) := inferInstance
   have h : g.stalkMap x = e.inv.left ≫ (g ∣_ U).stalkMap ⟨x, hx⟩ ≫ e.hom.right := Arrow.iso_w' e
-  haveI h1 : IsIso e.inv.left := Arrow.isIso_left (sq := e.inv)
-  haveI h2 : IsIso e.hom.right := Arrow.isIso_right (sq := e.hom)
+  have h1 : IsIso e.inv.left := Arrow.isIso_left (sq := e.inv)
+  have h2 : IsIso e.hom.right := Arrow.isIso_right (sq := e.hom)
   rw [h]; exact IsIso.comp_isIso' h1 (IsIso.comp_isIso' h0 h2)
 
 theorem denseRange_hom_of_compatible
@@ -2248,22 +2237,22 @@ theorem solution
         closure {w''} := by
 
   have hι₀ : (ι ≫ D.ι) ≫ p = V.ι ≫ f := by rw [Category.assoc, ← hτ, ← Category.assoc, hτι]
-  haveI : IsOpenImmersion (ι ≫ D.ι) := inferInstance
+  have : IsOpenImmersion (ι ≫ D.ι) := inferInstance
   obtain ⟨a, hc, hm, hcod⟩ :=
     GoodReductionJacobian.RelativeGroupLaw.exists_partialAction_compatible_maximal_of_isProper k f L p hn V (ι ≫ D.ι) hι₀
 
-  haveI : GeometricallyIrreducible f := geometricallyIrreducible_of_connectedSpace_of_smooth' f L
-  haveI : LocallyOfFiniteType f := inferInstance
+  have : GeometricallyIrreducible f := geometricallyIrreducible_of_connectedSpace_of_smooth' f L
+  have : LocallyOfFiniteType f := inferInstance
   obtain ⟨ζ, hζcl, hζw, hζdim⟩ :=
     AlgebraicGeometry.exists_closure_eq_preimage_closure_and_ringKrullDim_stalk_eq_of_flat f p w
   have hζ₁ : ringKrullDim ((pullback f p).presheaf.stalk ζ) = 1 := by rw [hζdim, hw₁]
   have hζdom : ζ ∈ a.dom := hcod ζ (by rw [hζ₁])
   have hζn : IsIntegrallyClosed ((pullback f p).presheaf.stalk ζ) := isIntegrallyClosed_stalk_pullback_of_smooth f p hn ζ
 
-  haveI : IsIntegral (pullback f p) := isIntegral_pullback_of_geometricallyIrreducible_of_smooth f p
-  haveI : Nonempty ↥(a.dom : Scheme.{u}) := ⟨⟨ζ, hζdom⟩⟩
-  haveI : IsIntegral (a.dom : Scheme.{u}) := inferInstance
-  haveI : LocallyOfFiniteType p := inferInstance
+  have : IsIntegral (pullback f p) := isIntegral_pullback_of_geometricallyIrreducible_of_smooth f p
+  have : Nonempty ↥(a.dom : Scheme.{u}) := ⟨⟨ζ, hζdom⟩⟩
+  have : IsIntegral (a.dom : Scheme.{u}) := inferInstance
+  have : LocallyOfFiniteType p := inferInstance
   have hdomα : DenseRange a.hom.base := denseRange_hom_of_compatible k f L p V (ι ≫ D.ι) hι₀ a hc
   have hbd : a.hom.base ⟨ζ, hζdom⟩ ∉ (D : Set P) :=
     GoodReductionJacobian.PartialAction.hom_base_notMem_of_snd_notMem_of_isProper k f L p D τ hτ V ι hτι a hc ⟨ζ, hζdom⟩ (by
@@ -2280,18 +2269,18 @@ theorem solution
     AlgebraicGeometry.exists_isProper_isIso_morphismRestrict_ringKrullDim_stalk_eq_one_of_ringKrullDim_stalk_eq_one
       (pullback.fst f p ≫ f) p a.dom a.hom (by rw [a.hom_comp, pullback.condition]) hdomα ζ hζdom hζ₁ hζn hnd
 
-  haveI := hP''i; haveI := hP''p
-  haveI : LocallyOfFiniteType p'' := inferInstance
-  haveI : QuasiCompact p'' := inferInstance
+  have := hP''i; have := hP''p
+  have : LocallyOfFiniteType p'' := inferInstance
+  have : QuasiCompact p'' := inferInstance
   obtain ⟨P', ν, hP'i, hP'n, hνfin, hνsurj, hνdim, hνiso⟩ :=
     AlgebraicGeometry.exists_isFinite_isIntegrallyClosed_stalk_isIso_morphismRestrict_of_isIntegral k p''
-  haveI := hP'i; haveI := hνfin
+  have := hP'i; have := hνfin
   refine ⟨P', ν ≫ β, ?_⟩
 
-  haveI hβWn : IsIso (ν ∣_ (β ⁻¹ᵁ W)) := hνiso _ (fun y hy => by
-    haveI := isIso_stalkMap_of_isIso_morphismRestrict β W y hy
+  have hβWn : IsIso (ν ∣_ (β ⁻¹ᵁ W)) := hνiso _ (fun y hy => by
+    have := isIso_stalkMap_of_isIso_morphismRestrict β W y hy
     exact isIntegrallyClosed_stalk_of_isIso_stalkMap β y (hn _))
-  haveI hπW : IsIso ((ν ≫ β) ∣_ W) := by
+  have hπW : IsIso ((ν ≫ β) ∣_ W) := by
     rw [morphismRestrict_comp]; exact @IsIso.comp_isIso _ _ _ _ _ _ _ hβWn hβW
 
   let ι₀ : (V : Scheme.{u}) ⟶ P := ι ≫ D.ι
@@ -2304,22 +2293,22 @@ theorem solution
   have hι' : ι' ≫ (ν ≫ β) ≫ p = V'.ι ≫ f := by
     rw [← Category.assoc, hι'π, Category.assoc, Category.assoc, hι₀, ← Category.assoc ((ι₀ ⁻¹ᵁ W).ι),
       ← Category.assoc, Scheme.Hom.isoImage_inv_ι]
-  haveI : IsOpenImmersion ι' := by
+  have : IsOpenImmersion ι' := by
     simp only [ι']; infer_instance
-  haveI : Nonempty (V' : Scheme.{u}) := by
+  have : Nonempty (V' : Scheme.{u}) := by
     obtain ⟨x, ⟨v, rfl⟩, hxW⟩ := hWd.inter_open_nonempty _ ι₀.isOpenEmbedding.isOpen_range
       (Set.range_nonempty _)
     exact ⟨⟨V.ι.base v, (Scheme.Opens.mem_ι_image_iff V).mpr hxW⟩⟩
 
-  haveI : IsProper β := isProper_of_comp_eq p'' p β hβ
-  haveI : IsProper (ν ≫ β) := inferInstance
-  haveI : IsProper ((ν ≫ β) ≫ p) := inferInstance
+  have : IsProper β := isProper_of_comp_eq p'' p β hβ
+  have : IsProper (ν ≫ β) := inferInstance
+  have : IsProper ((ν ≫ β) ≫ p) := inferInstance
   obtain ⟨a', hc', hm', hcod'⟩ :=
     GoodReductionJacobian.RelativeGroupLaw.exists_partialAction_compatible_maximal_of_isProper k f L ((ν ≫ β) ≫ p)
       hP'n V' ι' hι'
 
-  haveI : LocallyOfFiniteType p := inferInstance
-  haveI : QuasiCompact p := inferInstance
+  have : LocallyOfFiniteType p := inferInstance
+  have : QuasiCompact p := inferInstance
   have hWne : (W : Set P).Nonempty := by
     obtain ⟨v⟩ := (inferInstance : Nonempty (V : Scheme.{u}))
     exact hWd.nonempty_iff.mpr ⟨ι₀.base v⟩
@@ -2328,7 +2317,7 @@ theorem solution
   have hw'₁ : ringKrullDim (P'.presheaf.stalk w') = 1 := by
     rw [← hw₁, ← hπw']
     exact (ringKrullDim_eq_of_ringEquiv (asIso ((ν ≫ β).stalkMap w')).commRingCatIsoToRingEquiv).symm
-  haveI : LocallyOfFiniteType ((ν ≫ β) ≫ p) := inferInstance
+  have : LocallyOfFiniteType ((ν ≫ β) ≫ p) := inferInstance
   obtain ⟨ζ', hζ'cl, hζ'w, hζ'dim⟩ :=
     AlgebraicGeometry.exists_closure_eq_preimage_closure_and_ringKrullDim_stalk_eq_of_flat f ((ν ≫ β) ≫ p) w'
   have hζ'dom : ζ' ∈ a'.dom := hcod' ζ' (by rw [hζ'dim, hw'₁])
@@ -2347,7 +2336,7 @@ theorem solution
     congr 1
     rw [← cancel_mono V.ι, Category.assoc, Scheme.homOfLE_ι]
     exact (Scheme.Hom.isoImage_inv_ι V.ι (ι₀ ⁻¹ᵁ W))
-  haveI : IsSeparated p'' := inferInstance
+  have : IsSeparated p'' := inferInstance
   have hνw'' : ν.base w'' = α'.base ⟨ζ, hζU'⟩ :=
     GoodReductionJacobian.PartialAction.base_hom_eq_of_compatible_of_isIso_stalkMap k f L p V ι₀ hι₀ a hc w ζ hζdom
       hζcl p'' β hβ W U' hU' hζU' α' hα' ν V' hV'V hV'W ι' hι'ι₀ hι' a' hc' w' hπw' hisow' ζ' hζ'dom hζ'cl
@@ -2355,13 +2344,13 @@ theorem solution
   have hsweep : closure (a'.hom.base '' ((a'.dom.ι ≫ pullback.snd f ((ν ≫ β) ≫ p)).base ⁻¹' closure {w'})) =
       closure {w''} :=
     GoodReductionJacobian.PartialAction.closure_image_preimage_closure_eq_closure_singleton a' {w'} ζ' hζ'dom hζ'cl
-  haveI : LocallyOfFiniteType ((ν ≫ β) ≫ p) := inferInstance
+  have : LocallyOfFiniteType ((ν ≫ β) ≫ p) := inferInstance
   have hdimP' : topologicalKrullDim ↥P' = topologicalKrullDim ↥G := by
     have h1 := AlgebraicGeometry.topologicalKrullDim_eq_of_iso_opens ((ν ≫ β) ≫ p) p ((ν ≫ β) ⁻¹ᵁ W) W
       (by obtain ⟨y, hy⟩ := hWne
           exact ⟨((inv ((ν ≫ β) ∣_ W)).base ⟨y, hy⟩).1, ((inv ((ν ≫ β) ∣_ W)).base ⟨y, hy⟩).2⟩)
       (asIso ((ν ≫ β) ∣_ W))
-    haveI : IsIntegral G := isIntegral_of_geometricallyIrreducible_of_smooth f
+    have : IsIntegral G := isIntegral_of_geometricallyIrreducible_of_smooth f
     have h2 := AlgebraicGeometry.topologicalKrullDim_eq_of_iso_opens f p V ι₀.opensRange
       ((Scheme.Opens.nonempty_iff _).mp inferInstance) ι₀.isoOpensRange
     exact h1.trans h2.symm

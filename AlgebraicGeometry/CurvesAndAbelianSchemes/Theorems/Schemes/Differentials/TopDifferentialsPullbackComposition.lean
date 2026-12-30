@@ -1,13 +1,6 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.PresheafExteriorPower
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.Determinant
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.KaehlerModule
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackLocalSection
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModel.TopFormOrder
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.TopFormOrder.NeronTopFormMapComposition
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Differentials.TopDifferentialsPullbackUnique
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModulePullback.AdjunctionUnitComposition
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Hom_eq_pullbackComp_inv_app_comp_map_comp_of_map_pullbackLocalSection_topToSections_eq
 
@@ -141,24 +134,24 @@ theorem solution
   · rintro ⟨⟨⟨W', hW'⟩, ⟨W₀, hW₀⟩⟩, hW'U, hW₀W, hW₀W'⟩
     have h₀ : W₀ ≤ (φ ≫ ψ) ⁻¹ᵁ U := hW₀W.trans hWU
     have hφW' : φ ⁻¹ᵁ W' ≤ φ ⁻¹ᵁ (ψ ⁻¹ᵁ U) := fun y hy => hW'U hy
-    letI := gZ.sectionsAlgebra U; letI := gY.sectionsAlgebra W'; letI := gX.sectionsAlgebra W₀
-    letI : Algebra Γ(Z, U) Γ(Y, W') := (ψ.appLE U W' hW'U).hom.toAlgebra
-    letI : Algebra Γ(Y, W') Γ(X, W₀) := (φ.appLE W' W₀ hW₀W').hom.toAlgebra
-    letI : Algebra Γ(Z, U) Γ(X, W₀) := ((φ ≫ ψ).appLE U W₀ h₀).hom.toAlgebra
-    haveI : IsScalarTower Γ(Z, U) Γ(Y, W') Γ(X, W₀) := IsScalarTower.of_algebraMap_eq' (by
+    let := gZ.sectionsAlgebra U; let := gY.sectionsAlgebra W'; let := gX.sectionsAlgebra W₀
+    let : Algebra Γ(Z, U) Γ(Y, W') := (ψ.appLE U W' hW'U).hom.toAlgebra
+    let : Algebra Γ(Y, W') Γ(X, W₀) := (φ.appLE W' W₀ hW₀W').hom.toAlgebra
+    let : Algebra Γ(Z, U) Γ(X, W₀) := ((φ ≫ ψ).appLE U W₀ h₀).hom.toAlgebra
+    have : IsScalarTower Γ(Z, U) Γ(Y, W') Γ(X, W₀) := IsScalarTower.of_algebraMap_eq' (by
       change ((φ ≫ ψ).appLE U W₀ h₀).hom = (φ.appLE W' W₀ hW₀W').hom.comp (ψ.appLE U W' hW'U).hom
       rw [← CommRingCat.hom_comp, Scheme.Hom.appLE_comp_appLE])
-    letI : Algebra A Γ(Y, W') := ((algebraMap Γ(Z, U) Γ(Y, W')).comp (algebraMap A Γ(Z, U))).toAlgebra
-    haveI : IsScalarTower A Γ(Z, U) Γ(Y, W') := IsScalarTower.of_algebraMap_eq' rfl
-    haveI : IsScalarTower A B Γ(Y, W') :=
+    let : Algebra A Γ(Y, W') := ((algebraMap Γ(Z, U) Γ(Y, W')).comp (algebraMap A Γ(Z, U))).toAlgebra
+    have : IsScalarTower A Γ(Z, U) Γ(Y, W') := IsScalarTower.of_algebraMap_eq' rfl
+    have : IsScalarTower A B Γ(Y, W') :=
       IsScalarTower.of_algebraMap_eq' (RingHom.ext fun a => TopDifferentialsPullbackComp.algebraMap_comm gZ gY ψ hψ U W' hW'U a)
-    letI : Algebra B Γ(X, W₀) := ((algebraMap Γ(Y, W') Γ(X, W₀)).comp (algebraMap B Γ(Y, W'))).toAlgebra
-    haveI : IsScalarTower B Γ(Y, W') Γ(X, W₀) := IsScalarTower.of_algebraMap_eq' rfl
-    haveI : IsScalarTower B C Γ(X, W₀) :=
+    let : Algebra B Γ(X, W₀) := ((algebraMap Γ(Y, W') Γ(X, W₀)).comp (algebraMap B Γ(Y, W'))).toAlgebra
+    have : IsScalarTower B Γ(Y, W') Γ(X, W₀) := IsScalarTower.of_algebraMap_eq' rfl
+    have : IsScalarTower B C Γ(X, W₀) :=
       IsScalarTower.of_algebraMap_eq' (RingHom.ext fun b => TopDifferentialsPullbackComp.algebraMap_comm gY gX φ hφ W' W₀ hW₀W' b)
-    letI : Algebra A Γ(X, W₀) := ((algebraMap Γ(Z, U) Γ(X, W₀)).comp (algebraMap A Γ(Z, U))).toAlgebra
-    haveI : IsScalarTower A Γ(Z, U) Γ(X, W₀) := IsScalarTower.of_algebraMap_eq' rfl
-    haveI : IsScalarTower A C Γ(X, W₀) :=
+    let : Algebra A Γ(X, W₀) := ((algebraMap Γ(Z, U) Γ(X, W₀)).comp (algebraMap A Γ(Z, U))).toAlgebra
+    have : IsScalarTower A Γ(Z, U) Γ(X, W₀) := IsScalarTower.of_algebraMap_eq' rfl
+    have : IsScalarTower A C Γ(X, W₀) :=
       IsScalarTower.of_algebraMap_eq' (RingHom.ext fun a =>
         TopDifferentialsPullbackComp.algebraMap_comm gZ gX (φ ≫ ψ) hφψ U W₀ h₀ a)
     conv_rhs =>

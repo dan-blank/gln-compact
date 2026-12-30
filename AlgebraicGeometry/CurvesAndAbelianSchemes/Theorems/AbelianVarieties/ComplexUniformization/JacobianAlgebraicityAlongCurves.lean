@@ -1,9 +1,4 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.IsCurveOver
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.FunctionFields.CurveFiniteOverTranscendental
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CerednikDrinfeld.FakeEllipticModuli
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.CurveModel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.CurveModel.MorphismOfHolomorphicMap
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothProperCurve.CurveModelFunctionField
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RiemannSurface.ChartedSpace
@@ -23,17 +18,17 @@ theorem solution
 
   have hex : ∃ x : F, Transcendental K x := by
     by_contra h
-    push_neg at h
-    haveI : Algebra.IsAlgebraic K F := ⟨fun x => not_not.1 (h x)⟩
-    haveI : Algebra.FormallyUnramified K F := Algebra.FormallyUnramified.of_isSeparable K F
+    push Not at h
+    have : Algebra.IsAlgebraic K F := ⟨fun x => not_not.1 (h x)⟩
+    have : Algebra.FormallyUnramified K F := Algebra.FormallyUnramified.of_isSeparable K F
     exact false_of_nontrivial_of_subsingleton Ω[F⁄K]
   obtain ⟨x, hx⟩ := hex
   have hfin : FiniteDimensional (IntermediateField.adjoin K ({x} : Set F)) F :=
     AlgebraicCurve.IsCurveOver.finiteDimensional_adjoin_simple_of_transcendental_of_essFiniteType hx
   apply le_antisymm
   ·
-    haveI : Algebra.IsAlgebraic (IntermediateField.adjoin K ({x} : Set F)) F := Algebra.IsAlgebraic.of_finite _ F
-    haveI : Algebra.IsAlgebraic (Algebra.adjoin K ({x} : Set F)) F :=
+    have : Algebra.IsAlgebraic (IntermediateField.adjoin K ({x} : Set F)) F := Algebra.IsAlgebraic.of_finite _ F
+    have : Algebra.IsAlgebraic (Algebra.adjoin K ({x} : Set F)) F :=
       (IsFractionRing.comap_isAlgebraic_iff (A := Algebra.adjoin K ({x} : Set F))
         (K := IntermediateField.adjoin K ({x} : Set F)) (C := F)).2 inferInstance
     have h := Algebra.IsAlgebraic.trdeg_le_cardinalMk K ({x} : Set F)
@@ -121,16 +116,16 @@ theorem solution
         (fun P => e'.symm ((QuotientAddGroup.map Λ.toAddSubgroup Λ'.toAddSubgroup T.toAddMonoidHom hT) (e P))) (mapPt ν hν y) = mapPt w hw y := by
   classical
   obtain ⟨hprop, hsm, hint⟩ := hC
-  haveI := hprop; haveI := hsm; haveI := hint
-  haveI : IsSeparated f := hA.proper.toIsSeparated
-  haveI : IsSeparated f' := hA'.proper.toIsSeparated
-  haveI : LocallyOfFiniteType f' := by
-    haveI := hA'.smooth; infer_instance
+  have := hprop; have := hsm; have := hint
+  have : IsSeparated f := hA.proper.toIsSeparated
+  have : IsSeparated f' := hA'.proper.toIsSeparated
+  have : LocallyOfFiniteType f' := by
+    have := hA'.smooth; infer_instance
 
-  letI : Algebra ℂ C.functionField := (baseToFunctionField c).toAlgebra
+  let : Algebra ℂ C.functionField := (baseToFunctionField c).toAlgebra
   obtain ⟨hco, hess, M, eM, heM, -⟩ :=
     AlgebraicGeometry.SmoothProperCurve.exists_curveModel_iso_germToFunctionField_eq_of_isAlgClosed ℂ C c
-  haveI := hco; haveI := hess
+  have := hco; have := hess
   have htr : Algebra.trdeg ℂ C.functionField = 1 := AlgebraicCurve.IsCurveOver.trdeg_eq_one ℂ C.functionField
   have hTr : Algebra.Transcendental ℂ C.functionField :=
     trdeg_ne_zero_iff.1 (by rw [htr]; exact one_ne_zero)
@@ -141,8 +136,8 @@ theorem solution
       FiniteDimensional (IntermediateField.adjoin ℂ ({x} : Set C.functionField)) C.functionField := ⟨x, hx, hfin⟩
   obtain ⟨τ, cs, hman, hcpt, ht2, hconn, hF⟩ :=
     AlgebraicCurve.Place.exists_chartedSpace_meromorphicOrderAt_evalAt_eq_ord_complex C.functionField hfg
-  letI := τ; letI := cs
-  haveI := hman; haveI := hcpt; haveI := ht2; haveI := hconn
+  let := τ; let := cs
+  have := hman; have := hcpt; have := ht2; have := hconn
 
   let h : SchemeHomOver (𝟙 (Spec (CommRingCat.of ℂ))) f → SchemeHomOver (𝟙 (Spec (CommRingCat.of ℂ))) f' :=
     fun P => e'.symm ((QuotientAddGroup.map Λ.toAddSubgroup Λ'.toAddSubgroup T.toAddMonoidHom hT) (e P))
@@ -205,7 +200,7 @@ theorem solution
       rw [(extChartAt 𝓘(ℂ, ℂ) v).left_inv hsrc] at this
       show ⊤ ≤ (wpl v').1 ⁻¹ᵁ U'
       rw [this]; rw [hO'] at hO; exact hO
-    · intro v hv; simp only [dif_pos hv]
+    · intro v hv; simp only [dite_eq_left hv]
     · intro v hv
       obtain ⟨ε, vl, hε, hball, hdiff, hv0, hz⟩ := hloc v
 
@@ -227,7 +222,7 @@ theorem solution
         have hO2 : ⊤ ≤ (e'.symm ((T (vl z) : Fin g' → ℂ) : (Fin g' → ℂ) ⧸ Λ'.toAddSubgroup)).1 ⁻¹ᵁ U' := by
           rw [hO'] at hO; exact hO
         have hvz : ⊤ ≤ (wpl ((extChartAt 𝓘(ℂ, ℂ) v).symm z)).1 ⁻¹ᵁ U' := by rw [hwz]; exact hO2
-        rw [dif_pos hvz]
+        rw [dite_eq_left hvz]
         have key : ∀ (Q : {P : Spec (CommRingCat.of ℂ) ⟶ G' // P ≫ f' = 𝟙 _}) (hQ : ⊤ ≤ Q.1 ⁻¹ᵁ U'),
             Q = e'.symm ((T (vl z) : Fin g' → ℂ) : (Fin g' → ℂ) ⧸ Λ'.toAddSubgroup) →
             (Scheme.ΓSpecIso (CommRingCat.of ℂ)).hom ((Q.1.appLE U' ⊤ hQ) φ') = F' (T (vl z)) := by

@@ -2,12 +2,9 @@ import Mathlib.Data.Set.Card
 import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FieldSimp
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.EllipticCurve.WeilPairing
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.Multiplication.WeierstrassDivisible
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.FunctionField.WeierstrassConstantOfTrivialDivisor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.WeilPairing.WeierstrassTranslatedWeilFunctionDivisor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.WeilPairing.WeierstrassWeilFunctionNonzero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 namespace FermatProofs.S_WeierstrassCurve_Affine_weilPairing0_self
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv
 attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two
@@ -59,7 +56,7 @@ theorem exists_eq_algebraMap {f : (W⁄K).FunctionField}
 theorem transEquiv_weilFun_self {n : ℕ} (hn : (n : K) ≠ 0) {T : (W⁄K).Point}
     (hT : (n : ℤ) • T = 0) : transEquiv W K T (weilFun W K n T) = weilFun W K n T := by
   classical
-  haveI : (W⁄K).IsElliptic := by
+  have : (W⁄K).IsElliptic := by
     dsimp only [Affine.baseChange, WeierstrassCurve.baseChange]; infer_instance
   have hn0 : (n : ℤ) ≠ 0 := by
     have : n ≠ 0 := by rintro rfl; exact hn Nat.cast_zero

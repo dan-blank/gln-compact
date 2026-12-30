@@ -1,4 +1,3 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
@@ -125,9 +124,9 @@ theorem flat_toFiber : Flat (toFiber y z x) := by
   have sq : IsPullback (toFiber y z x) ((pullback.fst z y).fiberToSpecResidueField x)
       (y.fiberToSpecResidueField (z.base x)) (Spec.map (z.residueFieldMap x)) :=
     s.of_right (pullback.lift_snd _ _ _) (IsPullback.of_hasPullback y (S.fromSpecResidueField (z.base x)))
-  haveI : Flat (Spec.map (z.residueFieldMap x)) := by
+  have : Flat (Spec.map (z.residueFieldMap x)) := by
     rw [HasRingHomProperty.Spec_iff (P := @Flat)]
-    letI := (z.residueFieldMap x).hom.toAlgebra
+    let := (z.residueFieldMap x).hom.toAlgebra
     exact Module.Flat.of_free
   rw [← sq.isoPullback_hom_fst]
   infer_instance
@@ -152,7 +151,7 @@ theorem maximal_image_of_maximal (ζ : ↑((pullback.fst z y).fiber x))
     rw [y.range_fiberι s]
     show y.base p' = s
     rw [hyp', hs]
-  haveI := flat_toFiber y z x
+  have := flat_toFiber y z x
   have hgen : GeneralizingMap g.base := Flat.generalizingMap g
   have h1 : η' ⤳ g.base ζ := by
     rw [Scheme.Hom.comp_apply] at hp'
@@ -168,10 +167,10 @@ theorem dense_fibre_fst_of_fibrewiseDense [LocallyOfFiniteType y] [QuasiCompact 
       ((pullback.snd z y).base ⁻¹' W)) := by
   apply dense_subtype_fibre_of_dense_fiber
   set F := (pullback.fst z y).fiber x
-  haveI : LocallyOfFiniteType ((pullback.fst z y).fiberToSpecResidueField x) :=
+  have : LocallyOfFiniteType ((pullback.fst z y).fiberToSpecResidueField x) :=
     MorphismProperty.pullback_snd _ _ inferInstance
-  haveI : IsLocallyNoetherian F := LocallyOfFiniteType.isLocallyNoetherian ((pullback.fst z y).fiberToSpecResidueField x)
-  haveI : IsNoetherian F := {}
+  have : IsLocallyNoetherian F := LocallyOfFiniteType.isLocallyNoetherian ((pullback.fst z y).fiberToSpecResidueField x)
+  have : IsNoetherian F := {}
   apply dense_of_forall_maximal_mem
   intro ζ hζ
   change ((pullback.fst z y).fiberι x ≫ pullback.snd z y).base ζ ∈ W
@@ -423,7 +422,7 @@ theorem mem_of_dense_fibre [NoetherianSpace Y] (W : Set Y) (hW : IsOpen W)
   have hemb : Topology.IsEmbedding e.base := e.isEmbedding
   have hrange : Set.range e.base = y.base ⁻¹' {s} := y.range_fiberι s
   obtain ⟨ξ, hξ⟩ : x ∈ Set.range e.base := by rw [hrange]; rfl
-  haveI : NoetherianSpace ↑(y.fiber s) := hemb.isInducing.noetherianSpace
+  have : NoetherianSpace ↑(y.fiber s) := hemb.isInducing.noetherianSpace
   have hd' : Dense (e.base ⁻¹' W) := by
     rw [hemb.isInducing.dense_iff]
     intro ζ
@@ -471,7 +470,7 @@ theorem fibrewiseDense_range_rho [IsSeparated y] [NoetherianSpace Y] [IsOpenImme
       Dense ((Subtype.val : {q : ↑(pullback y y) // (pullback.snd y y).base q = x} → ↑(pullback y y)) ⁻¹'
           Set.range (Psi y U m).base)) :
     ∀ p : Y, (∀ p' : Y, p' ⤳ p → y.base p' = y.base p → p' = p) → p ∈ Set.range (rho y U m a ha).base := by
-  haveI := isOpenImmersion_rho y U m a ha
+  have := isOpenImmersion_rho y U m a ha
   refine mem_of_dense_fibre y _ (rho y U m a ha).isOpenEmbedding.isOpen_range (fun s => ?_)
   rw [range_rho]
   exact dense_fibre_preimage_sectionSlice y a ha _ s (hΨ₂ _)
@@ -553,7 +552,7 @@ theorem dense_fibre_snd_U2 [IsOpenImmersion (Psi y U m)] (d : Y)
       (U : Set ↑(pullback y y)))) :
     Dense ((Subtype.val : {q : ↑(pullback y y) // (pullback.snd y y).base q = d} → ↑(pullback y y)) ⁻¹'
       ((U2 y U m a ha : (pullback y y).Opens) : Set ↑(pullback y y))) := by
-  haveI := isOpenImmersion_Θ y U m a ha
+  have := isOpenImmersion_Θ y U m a ha
   let t : Set ↑(pullback y y) := (pullback.snd y y).base ⁻¹' {d}
 
   let ψ : ↥((Ya y U a ha).ι.base ⁻¹' t) → ↥t := t.restrictPreimage (Ya y U a ha).ι.base
@@ -787,11 +786,11 @@ theorem solution
     (∀ x, Dense ((Subtype.val : {q : ↑(pullback y' y') // (pullback.snd y' y').base q = x} → ↑(pullback y' y')) ⁻¹'
         (Set.range (pullback.lift (f := y') (g := y') m'.1 (U'.ι ≫ pullback.snd y' y')
           (m'.2.trans (by rw [Category.assoc, pullback.condition]))).base))) := by
-  haveI := hΨ
+  have := hΨ
 
-  haveI : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian y
-  haveI : CompactSpace Y := QuasiCompact.compactSpace_of_compactSpace y
-  haveI : IsNoetherian Y := {}
+  have : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian y
+  have : CompactSpace Y := QuasiCompact.compactSpace_of_compactSpace y
+  have : IsNoetherian Y := {}
 
   have Eι₁ := fun x => dense_fibre_fst_of_fibrewiseDense y' y' x _ hιd
   have Eι₂ := fun x => dense_fibre_snd_of_fibrewiseDense y' x _ hιd

@@ -281,9 +281,9 @@ variable (K : Type) [Field K] [NumberField K]
 theorem rightConv_add_left {u w f : AdelicGL2 (𝓞 K) K → ℂ} (hu : Continuous u)
     (hw : Continuous w) (hf : Continuous f) (hfc : HasCompactSupport f) :
     rightConv K (u + w) f = rightConv K u f + rightConv K w f := by
-  letI : MeasurableSpace (AdelicGL2 (𝓞 K) K) := AdelicHaar.glBorel (Fin 2) (𝓞 K) K
-  haveI : BorelSpace (AdelicGL2 (𝓞 K) K) := AdelicHaar.borelSpace_glBorel (Fin 2) (𝓞 K) K
-  haveI : (AdelicHaar.adelicGLHaar (Fin 2) (𝓞 K) K).IsHaarMeasure :=
+  let : MeasurableSpace (AdelicGL2 (𝓞 K) K) := AdelicHaar.glBorel (Fin 2) (𝓞 K) K
+  have : BorelSpace (AdelicGL2 (𝓞 K) K) := AdelicHaar.borelSpace_glBorel (Fin 2) (𝓞 K) K
+  have : (AdelicHaar.adelicGLHaar (Fin 2) (𝓞 K) K).IsHaarMeasure :=
     AdelicHaar.isHaarMeasure_adelicGLHaar (Fin 2) (𝓞 K) K
   have hint : ∀ {φ : AdelicGL2 (𝓞 K) K → ℂ}, Continuous φ → ∀ g : AdelicGL2 (𝓞 K) K,
       MeasureTheory.Integrable (fun x => φ (g * x) * f x)
@@ -338,13 +338,13 @@ theorem convTraceOn_eq_traceOn {V : Submodule ℂ (AdelicGL2 (𝓞 K) K → ℂ)
     (hfc : HasCompactSupport f) (hmaps : ∀ u ∈ V, convOp K f u ∈ V) :
     convTraceOn K V hV f hf hfc =
       traceOn V (convOp K f) (isStableLinearOn_convOp K hV hf hfc hmaps) :=
-  dif_pos hmaps
+  dite_eq_left hmaps
 
 theorem convTraceOn_eq_zero {V : Submodule ℂ (AdelicGL2 (𝓞 K) K → ℂ)}
     (hV : ∀ u ∈ V, Continuous u) {f : AdelicGL2 (𝓞 K) K → ℂ} (hf : Continuous f)
     (hfc : HasCompactSupport f) (hmaps : ¬ ∀ u ∈ V, convOp K f u ∈ V) :
     convTraceOn K V hV f hf hfc = 0 :=
-  dif_neg hmaps
+  dite_eq_right hmaps
 
 theorem mapsTo_and_ne_bot_of_convTraceOn_ne_zero {V : Submodule ℂ (AdelicGL2 (𝓞 K) K → ℂ)}
     (hV : ∀ u ∈ V, Continuous u) {f : AdelicGL2 (𝓞 K) K → ℂ} (hf : Continuous f)
@@ -426,14 +426,14 @@ theorem twistedConvTraceOn_eq_traceOn (σ : L ≃ₐ[F] L)
     twistedConvTraceOn F L D σ V hV f hf hfc =
       traceOn V (twistedConvOp F L D σ f)
         (isStableLinearOn_twistedConvOp F L D σ hV hf hfc hmaps) :=
-  dif_pos hmaps
+  dite_eq_left hmaps
 
 theorem twistedConvTraceOn_eq_zero (σ : L ≃ₐ[F] L)
     {V : Submodule ℂ (AdelicGL2 (𝓞 L) L → ℂ)} (hV : ∀ u ∈ V, Continuous u)
     {f : AdelicGL2 (𝓞 L) L → ℂ} (hf : Continuous f) (hfc : HasCompactSupport f)
     (hmaps : ¬ ∀ u ∈ V, twistedConvOp F L D σ f u ∈ V) :
     twistedConvTraceOn F L D σ V hV f hf hfc = 0 :=
-  dif_neg hmaps
+  dite_eq_right hmaps
 
 theorem mapsTo_and_ne_bot_of_twistedConvTraceOn_ne_zero (σ : L ≃ₐ[F] L)
     {V : Submodule ℂ (AdelicGL2 (𝓞 L) L → ℂ)} (hV : ∀ u ∈ V, Continuous u)
@@ -755,7 +755,7 @@ theorem mem_archDualCutSubmodule_iff (tys : ArchTypeFamily F) (f : AdelicGL2 (�
 
 theorem archCutSubmodule_eq_bot_of_card_eq_zero (tys : ArchTypeFamily F) {w : InfinitePlace F}
     (hw : tys.card w = 0) : archCutSubmodule F tys = ⊥ := by
-  haveI : IsEmpty (Fin (tys.card w)) := ⟨fun i => absurd i.2 (by omega)⟩
+  have : IsEmpty (Fin (tys.card w)) := ⟨fun i => absurd i.2 (by omega)⟩
   exact le_bot_iff.mp (le_trans (iInf_le _ w) (iSup_of_empty _).le)
 
 def ArchTypeFamily.IsContainedIn (tys tys' : ArchTypeFamily F) : Prop :=
@@ -855,9 +855,9 @@ theorem hasArchCharacterAt₀_rightConv (w : InfinitePlace F)
       f (rowIsometryInclAt₀ F w k * y) = ((χ k⁻¹ : ℂˣ) : ℂ) * f y) :
     HasArchCharacterAt₀ F w χ (rightConv F φ f) := by
   intro k g
-  letI : MeasurableSpace (AdelicGL2 (𝓞 F) F) := AdelicHaar.glBorel (Fin 2) (𝓞 F) F
-  haveI : BorelSpace (AdelicGL2 (𝓞 F) F) := AdelicHaar.borelSpace_glBorel (Fin 2) (𝓞 F) F
-  haveI : (AdelicHaar.adelicGLHaar (Fin 2) (𝓞 F) F).IsHaarMeasure :=
+  let : MeasurableSpace (AdelicGL2 (𝓞 F) F) := AdelicHaar.glBorel (Fin 2) (𝓞 F) F
+  have : BorelSpace (AdelicGL2 (𝓞 F) F) := AdelicHaar.borelSpace_glBorel (Fin 2) (𝓞 F) F
+  have : (AdelicHaar.adelicGLHaar (Fin 2) (𝓞 F) F).IsHaarMeasure :=
     AdelicHaar.isHaarMeasure_adelicGLHaar (Fin 2) (𝓞 F) F
   have hlaw : ∀ y : AdelicGL2 (𝓞 F) F,
       f ((rowIsometryInclAt₀ F w k)⁻¹ * y) = ((χ k : ℂˣ) : ℂ) * f y := by

@@ -703,7 +703,7 @@ theorem charEqPoly_eq_zero_of_forall_torsionBy (hq1 : 1 ≤ q)
     apply Nat.finite_of_card_ne_zero
     rw [hcard]
     exact pow_ne_zero 2 hr.pos.ne'
-  haveI : Fintype (Submodule.torsionBy ℤ V.toAffine.Point r) := Fintype.ofFinite _
+  have : Fintype (Submodule.torsionBy ℤ V.toAffine.Point r) := Fintype.ofFinite _
   have hcardT : Fintype.card (Submodule.torsionBy ℤ V.toAffine.Point r) = r ^ 2 := by
     rw [← Nat.card_eq_fintype_card]
     exact hcard
@@ -1302,7 +1302,7 @@ theorem frobPointCharEq_of_charEq_on_torsionBy (hq1 : 1 ≤ q)
     apply Nat.finite_of_card_ne_zero
     rw [hcard]
     exact pow_ne_zero 2 hr.pos.ne'
-  haveI : Fintype (Submodule.torsionBy ℤ V.toAffine.Point r) := Fintype.ofFinite _
+  have : Fintype (Submodule.torsionBy ℤ V.toAffine.Point r) := Fintype.ofFinite _
   have hcardT : Fintype.card (Submodule.torsionBy ℤ V.toAffine.Point r) = r ^ 2 := by
     rw [← Nat.card_eq_fintype_card]
     exact hcard

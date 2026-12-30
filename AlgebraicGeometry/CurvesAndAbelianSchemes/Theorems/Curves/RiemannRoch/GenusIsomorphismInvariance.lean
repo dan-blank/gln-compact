@@ -1,4 +1,3 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.Repartitions
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
@@ -60,10 +59,10 @@ private def _root_.AlgebraicCurve.Place.congr (v : Place K F₁) : Place K F₂ 
     rw [ValuationSubring.mem_comap] at this
     simpa using this
   isPrincipalIdealRing' := by
-    haveI := v.isPrincipalIdealRing'
+    have := v.isPrincipalIdealRing'
     let σ : ↥v.toValuationSubring →+* ↥(v.toValuationSubring.comap (e.symm : F₂ →+* F₁)) :=
       { toFun := fun x => ⟨e x.1, by
-          show (e.symm : F₂ →+* F₁) (e x.1) ∈ v.toValuationSubring; simpa using x.2⟩
+          show (e.symm : F₂ →+* F₁) (e x.1) ∈ v.toValuationSubring; simp⟩
         map_one' := Subtype.ext (map_one _)
         map_mul' := fun _ _ => Subtype.ext (map_mul _ _ _)
         map_zero' := Subtype.ext (map_zero _)

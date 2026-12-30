@@ -1,17 +1,10 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawKernel
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawFibre
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Schemes.FibreEndomorphism
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.QuasiFinite.FibrewiseCriterion
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.MultiplicationMap.JacobianFibreCompatibility
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.AbelianSchemes.JacobianFibre
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.RelativeGroupLaw.JacobianFibreCommutative
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.MultiplicationMap.JacobianQuasiFiniteOverField
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CommutativeAlgebra.FiberLocalizationQuotient
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Schemes.FibreStalk
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Flatness.LocalFibrewiseCriterion
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.MultiplicationMap.JacobianFlatOfFinite
 section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_locallyQuasiFinite_schemeNsmul
@@ -187,16 +180,16 @@ theorem kerEq_of_openImmersion {S X Z : Scheme.{0}} (f : X ⟶ S) (m : Z ⟶ X)
     RingHom.ker ((f.fiberι s).stalkMap q).hom =
       (IsLocalRing.maximalIdeal (S.presheaf.stalk (f ((f.fiberι s) q)))).map
         (f.stalkMap ((f.fiberι s) q)).hom := by
-  haveI : IsOpenImmersion (pullback.snd m (f.fiberι s)) :=
+  have : IsOpenImmersion (pullback.snd m (f.fiberι s)) :=
     MorphismProperty.pullback_snd _ _ inferInstance
-  haveI : IsOpenImmersion
+  have : IsOpenImmersion
       (pullbackRightPullbackFstIso f (S.fromSpecResidueField s) m).hom :=
     inferInstance
 
   obtain ⟨w', hw'⟩ : q ∈ Set.range (pullback.snd m (f.fiberι s)) := by
     rw [Scheme.Pullback.range_snd]; exact hq
   subst hw'
-  haveI : IsIso ((pullbackRightPullbackFstIso f (S.fromSpecResidueField s)
+  have : IsIso ((pullbackRightPullbackFstIso f (S.fromSpecResidueField s)
       m).hom.stalkMap w') :=
     inferInstance
 
@@ -245,7 +238,7 @@ theorem ker_of_affine (hAff : FiberInclusionStalkMapKerAffine) :
   obtain ⟨V, hV, hxV, -⟩ :=
     exists_isAffineOpen_mem_and_subset (x := (f.fiberι s).base q) (U := ⊤) trivial
   have eVU : V ≤ f ⁻¹ᵁ ⊤ := by simp
-  letI : Algebra R ↑Γ(X, V) :=
+  let : Algebra R ↑Γ(X, V) :=
     ((Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫ f.appLE ⊤ V eVU).hom.toAlgebra
   have halg : algebraMap R ↑Γ(X, V) =
       ((Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫ f.appLE ⊤ V eVU).hom := rfl
@@ -281,13 +274,13 @@ theorem wire_fibreIdeal_eq_pBq {R S : Type} [CommRing R] [CommRing S] [Algebra R
       ((Spec.map (CommRingCat.ofHom (algebraMap R S))).stalkMap x).hom =
     (((Spec.map (CommRingCat.ofHom (algebraMap R S))).base x).asIdeal.map (algebraMap R S)).map
       (StructureSheaf.toStalk S x).hom := by
-  letI : Algebra R
+  let : Algebra R
       (↑((Spec (CommRingCat.of R)).presheaf.stalk
         ((Spec.map (CommRingCat.ofHom (algebraMap R S))).base x))) :=
     (StructureSheaf.toStalk R ((Spec.map (CommRingCat.ofHom (algebraMap R S))).base x)).hom.toAlgebra
-  letI : Algebra S (↑((Spec (CommRingCat.of S)).presheaf.stalk x)) :=
+  let : Algebra S (↑((Spec (CommRingCat.of S)).presheaf.stalk x)) :=
     (StructureSheaf.toStalk S x).hom.toAlgebra
-  haveI : IsLocalization.AtPrime
+  have : IsLocalization.AtPrime
       (↑((Spec (CommRingCat.of R)).presheaf.stalk
         ((Spec.map (CommRingCat.ofHom (algebraMap R S))).base x)))
       ((Spec.map (CommRingCat.ofHom (algebraMap R S))).base x).asIdeal :=
@@ -319,25 +312,25 @@ theorem ker_specIncludeRight_stalkMap {R S : Type} [CommRing R] [CommRing S]
     (Algebra.TensorProduct.includeRight
       (R := R) (A := s.asIdeal.ResidueField) (B := S))))
   let q : Ideal S := (g.base Q).asIdeal
-  haveI : q.IsPrime := (g.base Q).isPrime
+  have : q.IsPrime := (g.base Q).isPrime
   let Bq := ↑((Spec (CommRingCat.of S)).presheaf.stalk (g.base Q))
   let Fq := ↑((Spec (CommRingCat.of (s.asIdeal.Fiber S))).presheaf.stalk Q)
 
-  letI : Algebra S Bq := (StructureSheaf.toStalk S (g.base Q)).hom.toAlgebra
-  letI : Algebra (s.asIdeal.Fiber S) Fq :=
+  let : Algebra S Bq := (StructureSheaf.toStalk S (g.base Q)).hom.toAlgebra
+  let : Algebra (s.asIdeal.Fiber S) Fq :=
     (StructureSheaf.toStalk (s.asIdeal.Fiber S) Q).hom.toAlgebra
-  haveI : IsLocalization.AtPrime Bq q := StructureSheaf.IsLocalization.to_stalk S (g.base Q)
-  haveI : IsLocalization.AtPrime Fq Q.asIdeal :=
+  have : IsLocalization.AtPrime Bq q := StructureSheaf.IsLocalization.to_stalk S (g.base Q)
+  have : IsLocalization.AtPrime Fq Q.asIdeal :=
     StructureSheaf.IsLocalization.to_stalk (s.asIdeal.Fiber S) Q
 
   let pBq : Ideal Bq := (s.asIdeal.map (algebraMap R S)).map (algebraMap S Bq)
-  letI : Algebra (s.asIdeal.Fiber S) (Bq ⧸ pBq) :=
+  let : Algebra (s.asIdeal.Fiber S) (Bq ⧸ pBq) :=
     (fiberToLocalizedFiber s.asIdeal q Bq).toAlgebra
 
   have hQq : Q.asIdeal.comap (Algebra.TensorProduct.includeRight
       (R := R) (A := s.asIdeal.ResidueField) (B := S)).toRingHom = q := by
     rw [← PrimeSpectrum.comap_asIdeal]; rfl
-  haveI : IsLocalization Q.asIdeal.primeCompl (Bq ⧸ pBq) :=
+  have : IsLocalization Q.asIdeal.primeCompl (Bq ⧸ pBq) :=
     isLocalization_fiberEval s.asIdeal q Q.asIdeal Bq hQq
 
   let e : Fq ≃ₐ[s.asIdeal.Fiber S] Bq ⧸ pBq :=
@@ -414,7 +407,7 @@ theorem affineKer_discharge : FiberInclusionStalkMapKerAffine := by
           (R := R) (A := s.asIdeal.ResidueField) (B := S))))).base q)]
   rw [congrArg PrimeSpectrum.asIdeal hfx]
 
-  haveI : ((Spec.map (CommRingCat.ofHom (RingHomClass.toRingHom
+  have : ((Spec.map (CommRingCat.ofHom (RingHomClass.toRingHom
       (Algebra.TensorProduct.includeRight
         (R := R) (A := s.asIdeal.ResidueField) (B := S))))).base
       ((fiberSpecTensorIso R S s).hom q)).asIdeal.LiesOver s.asIdeal :=
@@ -561,12 +554,12 @@ abbrev FibreStalkEquivNaturality : Prop :=
 theorem stalkQuotientFlat_of_fibreStalkEquivNaturality (hNat : FibreStalkEquivNaturality) :
     StalkQuotientFlatOfFibrewiseFlat := by
   intro R _ A f h hcomm _ _ x hFib
-  letI := (f.stalkMap (h.base x)).hom.toAlgebra
-  letI := (h.stalkMap x).hom.toAlgebra
-  letI := ((h.stalkMap x).hom.comp (f.stalkMap (h.base x)).hom).toAlgebra
-  haveI : IsScalarTower ((Spec (CommRingCat.of R)).presheaf.stalk (f.base (h.base x)))
+  let := (f.stalkMap (h.base x)).hom.toAlgebra
+  let := (h.stalkMap x).hom.toAlgebra
+  let := ((h.stalkMap x).hom.comp (f.stalkMap (h.base x)).hom).toAlgebra
+  have : IsScalarTower ((Spec (CommRingCat.of R)).presheaf.stalk (f.base (h.base x)))
       (A.presheaf.stalk (h.base x)) (A.presheaf.stalk x) := .of_algebraMap_eq' rfl
-  letI := Ideal.Quotient.algebraQuotientOfLEComap
+  let := Ideal.Quotient.algebraQuotientOfLEComap
     (p := (IsLocalRing.maximalIdeal
       ((Spec (CommRingCat.of R)).presheaf.stalk (f.base (h.base x)))).map
       (f.stalkMap (h.base x)).hom)
@@ -577,7 +570,7 @@ theorem stalkQuotientFlat_of_fibreStalkEquivNaturality (hNat : FibreStalkEquivNa
 
   obtain ⟨e_hx, e_p, hsq⟩ := hNat R f h hcomm x
 
-  haveI := hFib (f.base (h.base x))
+  have := hFib (f.base (h.base x))
   have hφ : ((schemeFibreEndo f h hcomm (f.base (h.base x))).stalkMap
       (asFiberOfImage f h hcomm x)).hom.Flat :=
     Flat.stalkMap (schemeFibreEndo f h hcomm (f.base (h.base x))) _
@@ -667,12 +660,12 @@ theorem fibreStalkNaturality_of_ker (hKer : FiberInclusionStalkMapKer) :
     FibreStalkEquivNaturality := by
   intro R _ A f h hcomm _ _ x
 
-  letI := (f.stalkMap (h.base x)).hom.toAlgebra
-  letI := (h.stalkMap x).hom.toAlgebra
-  letI := ((h.stalkMap x).hom.comp (f.stalkMap (h.base x)).hom).toAlgebra
-  haveI : IsScalarTower ((Spec (CommRingCat.of R)).presheaf.stalk (f.base (h.base x)))
+  let := (f.stalkMap (h.base x)).hom.toAlgebra
+  let := (h.stalkMap x).hom.toAlgebra
+  let := ((h.stalkMap x).hom.comp (f.stalkMap (h.base x)).hom).toAlgebra
+  have : IsScalarTower ((Spec (CommRingCat.of R)).presheaf.stalk (f.base (h.base x)))
       (A.presheaf.stalk (h.base x)) (A.presheaf.stalk x) := .of_algebraMap_eq' rfl
-  letI := Ideal.Quotient.algebraQuotientOfLEComap
+  let := Ideal.Quotient.algebraQuotientOfLEComap
     (p := (IsLocalRing.maximalIdeal
       ((Spec (CommRingCat.of R)).presheaf.stalk (f.base (h.base x)))).map
       (f.stalkMap (h.base x)).hom)
@@ -855,27 +848,27 @@ theorem solution
     (hJ : AbelianSchemePropertyBundle R f) (n : ℕ) (hn : 0 < n)
     (exists_place_above₆ : ∀ s, Flat (schemeFibreEndo f (L.schemeNsmul n) (L.schemeNsmul_over n) s)) :
     Flat (L.schemeNsmul n) := by
-  haveI : Smooth f := hJ.smooth
-  haveI : IsProper f := hJ.proper
-  haveI : IsSeparated f := inferInstance
-  haveI : IsLocallyNoetherian J := LocallyOfFiniteType.isLocallyNoetherian f
-  haveI : Flat (L.schemeNsmul n ≫ f) := by rw [L.schemeNsmul_over n]; infer_instance
+  have : Smooth f := hJ.smooth
+  have : IsProper f := hJ.proper
+  have : IsSeparated f := inferInstance
+  have : IsLocallyNoetherian J := LocallyOfFiniteType.isLocallyNoetherian f
+  have : Flat (L.schemeNsmul n ≫ f) := by rw [L.schemeNsmul_over n]; infer_instance
   refine Flat.of_stalkMap (L.schemeNsmul n) (fun x => ?_)
-  letI := (f.stalkMap ((L.schemeNsmul n).base x)).hom.toAlgebra
-  letI := ((L.schemeNsmul n).stalkMap x).hom.toAlgebra
-  letI := (((L.schemeNsmul n).stalkMap x).hom.comp
+  let := (f.stalkMap ((L.schemeNsmul n).base x)).hom.toAlgebra
+  let := ((L.schemeNsmul n).stalkMap x).hom.toAlgebra
+  let := (((L.schemeNsmul n).stalkMap x).hom.comp
     (f.stalkMap ((L.schemeNsmul n).base x)).hom).toAlgebra
-  haveI : IsScalarTower ((Spec (CommRingCat.of R)).presheaf.stalk
+  have : IsScalarTower ((Spec (CommRingCat.of R)).presheaf.stalk
         (f.base ((L.schemeNsmul n).base x)))
       (J.presheaf.stalk ((L.schemeNsmul n).base x)) (J.presheaf.stalk x) :=
     .of_algebraMap_eq' rfl
-  haveI : IsLocalHom (algebraMap ((Spec (CommRingCat.of R)).presheaf.stalk
+  have : IsLocalHom (algebraMap ((Spec (CommRingCat.of R)).presheaf.stalk
       (f.base ((L.schemeNsmul n).base x))) (J.presheaf.stalk ((L.schemeNsmul n).base x))) :=
     inferInstanceAs (IsLocalHom (f.stalkMap ((L.schemeNsmul n).base x)).hom)
-  haveI : IsLocalHom (algebraMap (J.presheaf.stalk ((L.schemeNsmul n).base x))
+  have : IsLocalHom (algebraMap (J.presheaf.stalk ((L.schemeNsmul n).base x))
       (J.presheaf.stalk x)) :=
     inferInstanceAs (IsLocalHom ((L.schemeNsmul n).stalkMap x).hom)
-  letI := Ideal.Quotient.algebraQuotientOfLEComap
+  let := Ideal.Quotient.algebraQuotientOfLEComap
     (p := (IsLocalRing.maximalIdeal ((Spec (CommRingCat.of R)).presheaf.stalk
       (f.base ((L.schemeNsmul n).base x)))).map
       (f.stalkMap ((L.schemeNsmul n).base x)).hom)
@@ -1043,15 +1036,15 @@ theorem solution
     (n : ℕ) (hn : 0 < n) :
     IsFinite (L.schemeNsmul n) ∧ Flat (L.schemeNsmul n) := by
 
-  haveI hfP : IsProper f := hJ.proper
+  have hfP : IsProper f := hJ.proper
   have : IsProper (L.schemeNsmul n ≫ f) := by
     rw [L.schemeNsmul_over n]; infer_instance
-  haveI hP : IsProper (L.schemeNsmul n) := IsProper.of_comp (L.schemeNsmul n) f
+  have hP : IsProper (L.schemeNsmul n) := IsProper.of_comp (L.schemeNsmul n) f
 
-  haveI hLQF : LocallyQuasiFinite (L.schemeNsmul n) :=
+  have hLQF : LocallyQuasiFinite (L.schemeNsmul n) :=
     L.locallyQuasiFinite_schemeNsmul hJ hcomm n hn
 
-  haveI hFin : IsFinite (L.schemeNsmul n) :=
+  have hFin : IsFinite (L.schemeNsmul n) :=
     IsFinite.of_isProper_of_locallyQuasiFinite (L.schemeNsmul n)
 
   exact ⟨hFin, L.flat_schemeNsmul_of_isFinite hJ hcomm n hn hFin⟩

@@ -1,7 +1,4 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.NoetherianApproximation.ProperFlatModel
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.NoetherianApproximation.DescendMorphism
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Flatness.FibrewiseIsomorphismLocusOpen
 section
 namespace FermatProofs.S_AlgebraicGeometry_exists_fg_subalgebra_isPullback_isPullback_comp_eq_of_isProper_of_flat_of_locallyOfFinitePresentation
@@ -49,7 +46,7 @@ lemma package {A₀ B A : Type} [CommRing A₀] [CommRing B] [CommRing A] [Algeb
         IsPullback πZ p p₀ (Spec.map (CommRingCat.ofHom (algebraMap ↥T A))) ∧
         IsPullback πX q q₀ (Spec.map (CommRingCat.ofHom (algebraMap ↥T A))) ∧
         h ≫ πX = πZ ≫ h₀ := by
-  haveI : Algebra.FiniteType B ↥T₃ := (Subalgebra.fg_iff_finiteType _).mp hT₃
+  have : Algebra.FiniteType B ↥T₃ := (Subalgebra.fg_iff_finiteType _).mp hT₃
   have hFT : Algebra.FiniteType A₀ ↥T₃ := Algebra.FiniteType.trans (S := B) inferInstance inferInstance
   exact ⟨T₃.restrictScalars A₀, (Subalgebra.fg_iff_finiteType _).mpr hFT, Z₀, X₀, p₀, q₀, h₀, πZ, πX, H⟩
 
@@ -71,19 +68,19 @@ theorem descend_triple
   obtain ⟨T₁, hT₁, -, X₁, f₁, πX₁, hprop₁, hflat₁, sqX₁⟩ :=
     AlgebraicGeometry.exists_fg_subalgebra_isProper_flat_isPullback_of_isProper_of_flat_of_locallyOfFinitePresentation
       (A₀ := A₀) q (∅ : Finset A)
-  haveI : Algebra.FiniteType A₀ ↥T₁ := (Subalgebra.fg_iff_finiteType _).mp hT₁
-  haveI : IsNoetherianRing ↥T₁ := Algebra.FiniteType.isNoetherianRing A₀ ↥T₁
-  haveI := hprop₁
-  haveI := hflat₁
+  have : Algebra.FiniteType A₀ ↥T₁ := (Subalgebra.fg_iff_finiteType _).mp hT₁
+  have : IsNoetherianRing ↥T₁ := Algebra.FiniteType.isNoetherianRing A₀ ↥T₁
+  have := hprop₁
+  have := hflat₁
 
   obtain ⟨T₂, hT₂, -, Z₂, p₂, πZ₂, hprop₂, hflat₂, sqZ₂⟩ :=
     AlgebraicGeometry.exists_fg_subalgebra_isProper_flat_isPullback_of_isProper_of_flat_of_locallyOfFinitePresentation
       (A₀ := ↥T₁) p (∅ : Finset A)
-  haveI : Algebra.FiniteType ↥T₁ ↥T₂ := (Subalgebra.fg_iff_finiteType _).mp hT₂
-  haveI : Algebra.FiniteType A₀ ↥T₂ := Algebra.FiniteType.trans (S := ↥T₁) inferInstance inferInstance
-  haveI : IsNoetherianRing ↥T₂ := Algebra.FiniteType.isNoetherianRing A₀ ↥T₂
-  haveI := hprop₂
-  haveI := hflat₂
+  have : Algebra.FiniteType ↥T₁ ↥T₂ := (Subalgebra.fg_iff_finiteType _).mp hT₂
+  have : Algebra.FiniteType A₀ ↥T₂ := Algebra.FiniteType.trans (S := ↥T₁) inferInstance inferInstance
+  have : IsNoetherianRing ↥T₂ := Algebra.FiniteType.isNoetherianRing A₀ ↥T₂
+  have := hprop₂
+  have := hflat₂
 
   let κ₁₂ : Spec (CommRingCat.of ↥T₂) ⟶ Spec (CommRingCat.of ↥T₁) := Spec.map (CommRingCat.ofHom (algebraMap ↥T₁ ↥T₂))
   let f₂ := pullback.snd f₁ κ₁₂
@@ -92,12 +89,12 @@ theorem descend_triple
   let πX₂ : X ⟶ pullback f₁ κ₁₂ := pullback.lift πX₁ (q ≫ Spec.map (CommRingCat.ofHom (algebraMap ↥T₂ A))) wX₂
   have sqX₂ : IsPullback πX₂ q f₂ (Spec.map (CommRingCat.ofHom (algebraMap ↥T₂ A))) :=
     isPullback_lift_of_fac sqX₁ κ₁₂ _ (specMap_algebraMap_comp T₂) wX₂
-  haveI : IsProper f₂ := MorphismProperty.pullback_snd (P := @IsProper) _ _ hprop₁
-  haveI : Flat f₂ := MorphismProperty.pullback_snd (P := @Flat) _ _ hflat₁
-  haveI : LocallyOfFinitePresentation f₁ := inferInstance
-  haveI : LocallyOfFinitePresentation f₂ :=
+  have : IsProper f₂ := MorphismProperty.pullback_snd (P := @IsProper) _ _ hprop₁
+  have : Flat f₂ := MorphismProperty.pullback_snd (P := @Flat) _ _ hflat₁
+  have : LocallyOfFinitePresentation f₁ := inferInstance
+  have : LocallyOfFinitePresentation f₂ :=
     MorphismProperty.pullback_snd (P := @LocallyOfFinitePresentation) _ _ inferInstance
-  haveI : LocallyOfFinitePresentation p₂ := inferInstance
+  have : LocallyOfFinitePresentation p₂ := inferInstance
 
   let σ₂ : Spec (CommRingCat.of A) ⟶ Spec (CommRingCat.of ↥T₂) := Spec.map (CommRingCat.ofHom (algebraMap ↥T₂ A))
   let eZ : Z ≅ pullback p₂ σ₂ := sqZ₂.isoPullback
@@ -373,16 +370,16 @@ theorem solution
           (by rw [Category.comp_id, w₀]) (by rw [Category.comp_id, Category.id_comp])) :=
     fun y₁ => AlgebraicGeometry.isIso_fibre_iff_isIso_fibre_of_isPullback_of_isPullback p₀ q₀ h₀ w₀ p₁ q₁ h₁ w₁ π₀ πZ πX sqZ sqX hh₀ y₁
 
-  haveI : IsProper p₀ := hp₀
-  haveI : Flat p₀ := hp₀f
-  haveI : LocallyOfFinitePresentation p₀ := hp₀l
-  haveI : IsProper q₀ := hq₀
-  haveI : Flat q₀ := hq₀f
-  haveI : LocallyOfFinitePresentation q₀ := hq₀l
+  have : IsProper p₀ := hp₀
+  have : Flat p₀ := hp₀f
+  have : LocallyOfFinitePresentation p₀ := hp₀l
+  have : IsProper q₀ := hq₀
+  have : Flat q₀ := hq₀f
+  have : LocallyOfFinitePresentation q₀ := hq₀l
   obtain ⟨U₀, hU₀, -⟩ :=
     AlgebraicGeometry.exists_isOpen_mem_iff_isIso_fibre_and_isIso_restrict_of_isProper_of_isProper_of_flat p₀ q₀ h₀ w₀
-  haveI : Algebra.FiniteType ℤ ↥T := (Subalgebra.fg_iff_finiteType _).mp hT
-  haveI : IsNoetherianRing ↥T := Algebra.FiniteType.isNoetherianRing ℤ ↥T
+  have : Algebra.FiniteType ℤ ↥T := (Subalgebra.fg_iff_finiteType _).mp hT
+  have : IsNoetherianRing ↥T := Algebra.FiniteType.isNoetherianRing ℤ ↥T
   have hcU₀ : IsCompact (U₀ : Set ↥(Spec (CommRingCat.of ↥T))) := TopologicalSpace.NoetherianSpace.isCompact _
 
   have hc₁ : IsCompact (π₀.base ⁻¹' (U₀ : Set ↥(Spec (CommRingCat.of ↥T)))) :=
@@ -391,7 +388,7 @@ theorem solution
           (by rw [Category.comp_id, w₁]) (by rw [Category.comp_id, Category.id_comp]))} =
       π₀.base ⁻¹' (U₀ : Set ↥(Spec (CommRingCat.of ↥T))) := by
     ext y₁
-    simp only [Set.mem_setOf_eq, Set.mem_preimage]
+    simp only [Set.mem_ofPred_eq, Set.mem_preimage]
     rw [hL₀ y₁]
     exact (hU₀ _).symm
   have hset : ((V : Set Y) ∩ {y : Y | IsIso (pullback.map p (Y.fromSpecResidueField y) q (Y.fromSpecResidueField y) h (𝟙 _) (𝟙 _)
@@ -457,7 +454,7 @@ theorem solution
   have hset : ((V : Set Y) ∩ {y : Y | IsIso (pullback.map p (Y.fromSpecResidueField y) q (Y.fromSpecResidueField y) h (𝟙 _) (𝟙 _)
           (by rw [Category.comp_id, w]) (by rw [Category.comp_id, Category.id_comp]))}) = (V : Set Y) ∩ (U : Set Y) := by
     ext y
-    simp only [Set.mem_inter_iff, Set.mem_setOf_eq, SetLike.mem_coe]
+    simp only [Set.mem_inter_iff, Set.mem_ofPred_eq, SetLike.mem_coe]
     exact and_congr_right fun _ => (hU y).symm
   rw [hset] at hc
 

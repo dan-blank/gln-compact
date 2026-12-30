@@ -56,14 +56,14 @@ theorem exists_idealPowSub_eq_bot [IsLocallyNoetherian V] (Y : Closeds V)
     (hFq : OModulePresheaf.IsQuasicoherent F) (hFs : OModulePresheaf.SupportedIn F Y)
     (U : V.affineOpens) :
     ∃ N, idealPowSub π (Scheme.IdealSheafData.vanishingIdeal Y) F N U.1 = ⊥ := by
-  letI := (Scheme.TwoAffineOpenCover.algebraOfHom π U.1).toModule; haveI := F.isScalarTower U.1
-  haveI := IsLocallyNoetherian.component_noetherian U
+  let := (Scheme.TwoAffineOpenCover.algebraOfHom π U.1).toModule; have := F.isScalarTower U.1
+  have := IsLocallyNoetherian.component_noetherian U
   set I := Scheme.IdealSheafData.vanishingIdeal Y
   set ann : Ideal Γ(V, U.1) := Module.annihilator Γ(V, U.1) (F.obj U.1)
 
   have hrad : I.ideal U ≤ ann.radical := fun f hf => by
     have hDdisj := basicOpen_disjoint_of_mem_vanishingIdeal Y U f hf
-    haveI := hFs ⟨V.basicOpen f, U.2.basicOpen f⟩ hDdisj
+    have := hFs ⟨V.basicOpen f, U.2.basicOpen f⟩ hDdisj
     have hann : ∀ y : F.obj U.1, ∃ n, (f ^ n : Γ(V, U.1)) • y = 0 :=
       fun y => (hFq U f).2 y (Subsingleton.elim _ _)
     obtain ⟨s, hs⟩ := Module.finite_def.mp (hFc U)

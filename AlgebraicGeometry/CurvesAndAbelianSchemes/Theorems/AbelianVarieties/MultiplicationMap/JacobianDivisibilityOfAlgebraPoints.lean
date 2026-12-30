@@ -1,8 +1,6 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawPoints
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.RelativeGroupLaw.JacobianMultiplicationSurjectiveOnPoints
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_AlgPoints_exists_nsmul_eq_of_isAlgClosed
 
@@ -17,14 +15,14 @@ theorem solution
     ∃ y₁ : L.AlgPoints hc k, n • y₁ = y := by
   classical
 
-  haveI : Smooth f := hA.smooth
-  haveI : ConnectedSpace A := by
+  have : Smooth f := hA.smooth
+  have : ConnectedSpace A := by
     have hcon := hA.connectedFibres default
     have huniv : f.base ⁻¹' {(default : ↥(Spec (CommRingCat.of k)))} = Set.univ := by
       ext x; simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_univ, iff_true]; exact Subsingleton.elim _ _
     rw [huniv] at hcon
-    haveI : PreconnectedSpace A := ⟨hcon.isPreconnected⟩
-    haveI : Nonempty A := Set.nonempty_iff_univ_nonempty.mpr hcon.nonempty
+    have : PreconnectedSpace A := ⟨hcon.isPreconnected⟩
+    have : Nonempty A := Set.nonempty_iff_univ_nonempty.mpr hcon.nonempty
     exact ConnectedSpace.mk (toNonempty := inferInstance)
   have hsurj := GoodReductionJacobian.RelativeGroupLaw.nsmul_surjective_of_isAlgClosed_of_connectedSpace L (fun t x y => hc t x y) n (isUnit_iff_ne_zero.mpr hn)
 

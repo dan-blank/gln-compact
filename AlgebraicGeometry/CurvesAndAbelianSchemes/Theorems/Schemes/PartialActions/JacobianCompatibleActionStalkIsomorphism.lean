@@ -1,9 +1,5 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.EndomorphismExtension
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.PartialAction
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.AlgebraicGroupStructure.JacobianIdentityComponentGeometricallyConnected
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_GoodReductionJacobian_PartialAction_base_hom_eq_of_compatible_of_isIso_stalkMap
 
@@ -46,7 +42,7 @@ theorem inv_val_congr {T : Scheme.{u}} {t t' : T ⟶ Spec (CommRingCat.of k)} (e
 theorem inv_natural {T T' : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k))
     (t' : T' ⟶ Spec (CommRingCat.of k)) (ψ : T' ⟶ T) (hψ : ψ ≫ t = t') (x : SchemeHomOver t f) :
     schemeHomOverComp ψ hψ (L.inv t x) = L.inv t' (schemeHomOverComp ψ hψ x) := by
-  letI := L.pointGroup t'
+  let := L.pointGroup t'
   have h : L.mul t' (schemeHomOverComp ψ hψ (L.inv t x)) (schemeHomOverComp ψ hψ x) = L.one t' := by
     rw [← L.mul_natural, L.inv_mul_cancel, L.one_natural]
   exact (inv_eq_of_mul_eq_one_left h).symm
@@ -64,7 +60,7 @@ theorem geometricallyIrreducible [LocallyOfFiniteType f] [QuasiCompact f] [Conne
   have hsurj : Function.Surjective i := by
     rw [← Set.range_eq_univ, hrange]
     exact PreconnectedSpace.connectedComponent_eq_univ _
-  haveI : IsIso i :=
+  have : IsIso i :=
     (isIso_iff_isOpenImmersion_and_epi_base i).mpr ⟨hoi, (TopCat.epi_iff_surjective _).mpr hsurj⟩
   exact (MorphismProperty.cancel_left_of_respectsIso @GeometricallyIrreducible i f).mp hgi
 
@@ -230,10 +226,10 @@ theorem compatible_restrict (L : RelativeGroupLaw k f) (a : PartialAction k f p)
       L.mul t γ (NeronModelInfra.schemeHomOverComp vV (⟨V.ι, rfl⟩ : SchemeHomOver (V.ι ≫ f) f)) := by
     have e1 : NeronModelInfra.schemeHomOverComp wV (⟨V.ι, rfl⟩ : SchemeHomOver (V.ι ≫ f) f) =
         NeronModelInfra.schemeHomOverComp w (⟨V'.ι, rfl⟩ : SchemeHomOver (V'.ι ≫ f) f) :=
-      Subtype.ext (by simp [vV, wV])
+      Subtype.ext (by simp [wV])
     have e2 : NeronModelInfra.schemeHomOverComp vV (⟨V.ι, rfl⟩ : SchemeHomOver (V.ι ≫ f) f) =
         NeronModelInfra.schemeHomOverComp v (⟨V'.ι, rfl⟩ : SchemeHomOver (V'.ι ≫ f) f) :=
-      Subtype.ext (by simp [vV, wV])
+      Subtype.ext (by simp [vV])
     rw [e1, e2]; exact hvw
   obtain ⟨hd, hact⟩ := hc t γ vV wV hvw'
   have ev : modelPoint ι₀ hι₀ vV = modelPoint (G.homOfLE hV' ≫ ι₀) hj v := Subtype.ext (by simp [vV])
@@ -309,9 +305,9 @@ theorem solution
     ⟨pullback.lift (pullback.fst _ _) (pullback.snd _ _ ≫ (ν ≫ β)) (by rw [pullback.condition]; simp only [Category.assoc]),
       pullback.lift_fst _ _ _, pullback.lift_snd _ _ _⟩
 
-  haveI : GeometricallyIrreducible f := geometricallyIrreducible L
-  haveI : IrreducibleSpace ↥(pullback f p) := inferInstance
-  haveI : IrreducibleSpace ↥(pullback f ((ν ≫ β) ≫ p)) := inferInstance
+  have : GeometricallyIrreducible f := geometricallyIrreducible L
+  have : IrreducibleSpace ↥(pullback f p) := inferInstance
+  have : IrreducibleSpace ↥(pullback f ((ν ≫ β) ≫ p)) := inferInstance
 
   have hPiζ : PiM ζ' = ζ := by
     have hcl : closure ({PiM ζ'} : Set ↥(pullback f p)) = (pullback.snd f p).base ⁻¹' closure {w} := by
@@ -355,8 +351,8 @@ theorem solution
 
   let D' : (pullback f ((ν ≫ β) ≫ p)).Opens := a'.dom ⊓ PiM ⁻¹ᵁ U'
   have hζ'D : ζ' ∈ D' := ⟨hζ', by show PiM ζ' ∈ (U' : Set _); rw [hPiζ]; exact hζU'⟩
-  haveI : Nonempty (D' : Scheme.{u}) := ⟨⟨ζ', hζ'D⟩⟩
-  haveI : IrreducibleSpace (D' : Scheme.{u}) := D'.ι.isOpenEmbedding.irreducibleSpace
+  have : Nonempty (D' : Scheme.{u}) := ⟨⟨ζ', hζ'D⟩⟩
+  have : IrreducibleSpace (D' : Scheme.{u}) := D'.ι.isOpenEmbedding.irreducibleSpace
   obtain ⟨e₁, he₁⟩ : ∃ e₁ : (D' : Scheme.{u}) ⟶ (a'.dom : Scheme.{u}), e₁ ≫ a'.dom.ι = D'.ι :=
     ⟨(pullback f ((ν ≫ β) ≫ p)).homOfLE inf_le_left, Scheme.homOfLE_ι _ _⟩
   obtain ⟨lam, hlam⟩ : ∃ lam : (D' : Scheme.{u}) ⟶ (U' : Scheme.{u}), lam ≫ U'.ι = D'.ι ≫ PiM :=
@@ -426,7 +422,7 @@ theorem solution
     have h4 : (PiM.base ⁻¹' (U' : Set _)).Nonempty := ⟨ζ', by show PiM ζ' ∈ (U' : Set _); rw [hPiζ]; exact hζU'⟩
     obtain ⟨x, ⟨y, rfl⟩, hx2⟩ := nonempty_preirreducible_inter h1 h3 h2 h4
     exact ⟨⟨y, hx2⟩⟩
-  haveI := hW₀ne
+  have := hW₀ne
 
   obtain ⟨θD, hθD⟩ : ∃ θD : (W₀ : Scheme.{u}) ⟶ (D' : Scheme.{u}), θD ≫ D'.ι = W₀.ι ≫ Wc.ι ≫ pullback.fst _ _ :=
     ⟨IsOpenImmersion.lift D'.ι (W₀.ι ≫ Wc.ι ≫ pullback.fst _ _) (by
@@ -439,7 +435,7 @@ theorem solution
       · show PiM ((Wc.ι ≫ pullback.fst _ _) (W₀.ι x)) ∈ (U' : Set _)
         rw [← Scheme.Hom.comp_apply]
         exact x.2), IsOpenImmersion.lift_fac _ _ _⟩
-  haveI : IsOpenImmersion θD := by
+  have : IsOpenImmersion θD := by
     have : IsOpenImmersion (θD ≫ D'.ι) := by rw [hθD]; infer_instance
     exact IsOpenImmersion.of_comp _ D'.ι
 

@@ -1,4 +1,3 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CerednikDrinfeld.FormalUpperHalfPlaneCharts
 
 set_option autoImplicit false

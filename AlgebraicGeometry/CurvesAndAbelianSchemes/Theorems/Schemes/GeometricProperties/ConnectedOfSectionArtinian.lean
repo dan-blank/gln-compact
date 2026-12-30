@@ -1,8 +1,6 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GeometricProperties.ConnectedOverAlgebraicallyClosed
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GeometricProperties.ConnectedDescendsSurjective
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.NilpotentThickenings.Homeomorphism
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_geometricallyConnected_of_isConnected_preimage_of_section_of_isArtinianRing
 attribute [-instance] AlgebraicGeometry.OModulePresheaf.isScalarTower AlgebraicGeometry.Scheme.OrderedAffineCover.instLinearOrder AlgebraicGeometry.OModulePresheaf.module AlgebraicGeometry.Scheme.OrderedAffineCover.instFintype AlgebraicGeometry.Scheme.OrderedAffineCover.instFintypeIdx AlgebraicGeometry.OModulePresheaf.addCommGroup AlgebraicGeometry.Scheme.OrderedAffineCover.instDecidableEqIdx AlgebraicGeometry.OModulePresheaf.moduleSections TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free AlgebraicGeometry.OModulePresheaf.instSubsingletonObjZero AlgebraicGeometry.OModulePresheaf.Leray.relAltC_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltCechDifferential_modΓ AlgebraicGeometry.OModulePresheaf.Leray.relAltC_modΓ AlgebraicGeometry.OModulePresheaf.Leray.biC_abGrp AlgebraicGeometry.OModulePresheaf.Leray.relAltH_modΓ
@@ -28,30 +26,28 @@ theorem eq_of_fst_eq_section_apply {Y B E : Scheme.{u}} (f : Y ⟶ B) (g : E ⟶
   have hfs : f (σ b) = b := by
     rw [← Scheme.Hom.comp_apply, hσ]; rfl
 
-  haveI hiso : IsIso (f.residueFieldMap (σ b)) := by
+  have hiso : IsIso (f.residueFieldMap (σ b)) := by
     have h2 : IsIso (f.residueFieldMap (σ b) ≫ σ.residueFieldMap b) := by
       rw [← Scheme.residueFieldMap_comp, Scheme.Hom.residueFieldMap_congr hσ, Scheme.residueFieldMap_id]
       first
         | exact IsIso.comp_isIso
         | (apply IsIso.comp_isIso' (Iso.isIso_hom _); exact IsIso.id _)
-        | (erw [Category.comp_id]; infer_instance)
-        | (simp only [Category.comp_id]; infer_instance)
-    haveI hr : IsIso (σ.residueFieldMap b) := by
+    have hr : IsIso (σ.residueFieldMap b) := by
       rw [ConcreteCategory.isIso_iff_bijective]
       refine ⟨(σ.residueFieldMap b).hom.injective, ?_⟩
       have hb := ((ConcreteCategory.isIso_iff_bijective _).mp h2).2
       have hb' : Function.Surjective ((σ.residueFieldMap b).hom ∘ (f.residueFieldMap (σ b)).hom) := by
-        convert hb using 1 <;> try rfl
+        convert hb using 1; try rfl
       exact Function.Surjective.of_comp hb'
     exact IsIso.of_isIso_comp_right (f.residueFieldMap (σ b)) (σ.residueFieldMap b)
 
   let T₀ : Triplet f g := Triplet.mk' (σ b) e (by rw [hfs, he])
-  haveI : IsIso (f.residueFieldMap T₀.x) := by show IsIso (f.residueFieldMap (σ b)); exact hiso
-  haveI : IsIso ((B.residueFieldCongr T₀.hx).inv ≫ f.residueFieldMap T₀.x) := IsIso.comp_isIso
-  haveI hinr : IsIso T₀.tensorInr := by
+  have : IsIso (f.residueFieldMap T₀.x) := by show IsIso (f.residueFieldMap (σ b)); exact hiso
+  have : IsIso ((B.residueFieldCongr T₀.hx).inv ≫ f.residueFieldMap T₀.x) := IsIso.comp_isIso
+  have hinr : IsIso T₀.tensorInr := by
     show IsIso (pushout.inr _ _); infer_instance
   have hsub : Subsingleton ↥(Spec T₀.tensor) := by
-    haveI : Subsingleton ↥(Spec (E.residueField e)) := by
+    have : Subsingleton ↥(Spec (E.residueField e)) := by
       show Subsingleton (PrimeSpectrum _); infer_instance
     exact (Scheme.homeoOfIso (asIso (Spec.map T₀.tensorInr))).toEquiv.subsingleton
 
@@ -77,14 +73,14 @@ theorem solution
   have hpt : ∀ x : Spec (CommRingCat.of T'), x = IsLocalRing.closedPoint T' := by
     intro x
     apply PrimeSpectrum.ext
-    haveI : x.asIdeal.IsMaximal := IsArtinianRing.isMaximal_of_isPrime x.asIdeal
+    have : x.asIdeal.IsMaximal := IsArtinianRing.isMaximal_of_isPrime x.asIdeal
     exact IsLocalRing.eq_maximalIdeal inferInstance
-  haveI : Subsingleton ↥(Spec (CommRingCat.of T')) := ⟨fun a b => by rw [hpt a, hpt b]⟩
+  have : Subsingleton ↥(Spec (CommRingCat.of T')) := ⟨fun a b => by rw [hpt a, hpt b]⟩
 
-  haveI hX : ConnectedSpace X := by
+  have hX : ConnectedSpace X := by
     rw [connectedSpace_iff_univ]
     have : f.base ⁻¹' {IsLocalRing.closedPoint T'} = Set.univ := by
-      ext x; simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_univ, iff_true]; exact hpt _
+      ext x; simp only [Set.mem_preimage, Set.mem_univ, iff_true]; exact hpt _
     rw [← this]; exact hconn _
 
   set k : Type u := ResidueField T' with hk
@@ -96,7 +92,7 @@ theorem solution
   set p := pullback.fst fk κ with hp
   set fK := pullback.snd fk κ with hfK
 
-  haveI hXk : ConnectedSpace ↥(pullback f ι) := by
+  have hXk : ConnectedSpace ↥(pullback f ι) := by
     have hnil : IsNilpotent (RingHom.ker (residue T')) := by
       rw [IsLocalRing.ker_residue, ← IsLocalRing.jacobson_eq_maximalIdeal ⊥ bot_ne_top]
       exact IsArtinianRing.isNilpotent_jacobson_bot
@@ -112,20 +108,20 @@ theorem solution
   have hzKf : zK ≫ fK = 𝟙 _ := by rw [hzK, hfK, pullback.lift_snd]
   have hzKp : zK ≫ p = κ ≫ sk := by rw [hzK, hp, pullback.lift_fst]
 
-  haveI : Subsingleton ↥(Spec (CommRingCat.of k)) := by show Subsingleton (PrimeSpectrum k); infer_instance
-  haveI : Subsingleton ↥(Spec (CommRingCat.of K)) := by show Subsingleton (PrimeSpectrum K); infer_instance
-  let ptK : Spec (CommRingCat.of K) := ⟨⊥, Ideal.bot_prime⟩
-  let ptk : Spec (CommRingCat.of k) := ⟨⊥, Ideal.bot_prime⟩
+  have : Subsingleton ↥(Spec (CommRingCat.of k)) := by show Subsingleton (PrimeSpectrum k); infer_instance
+  have : Subsingleton ↥(Spec (CommRingCat.of K)) := by show Subsingleton (PrimeSpectrum K); infer_instance
+  let ptK : Spec (CommRingCat.of K) := ⟨⊥, Ideal.isPrime_bot⟩
+  let ptk : Spec (CommRingCat.of k) := ⟨⊥, Ideal.isPrime_bot⟩
   set z₀ : ↥(pullback fk κ) := zK ptK with hz₀
 
-  haveI : IsIntegralHom κ := by
+  have : IsIntegralHom κ := by
     rw [hκ, IsIntegralHom.SpecMap_iff]
     show (algebraMap k K).IsIntegral
     exact Algebra.IsIntegral.isIntegral
   have hpopen : IsOpenMap p := by rw [hp]; exact (pullback.fst fk κ).isOpenMap
   have hpclosed : IsClosedMap p := by rw [hp]; exact (pullback.fst fk κ).isClosedMap
 
-  haveI hXK : ConnectedSpace ↥(pullback fk κ) := by
+  have hXK : ConnectedSpace ↥(pullback fk κ) := by
     rw [connectedSpace_iff_clopen]
     refine ⟨⟨z₀⟩, fun U hU => ?_⟩
     by_cases hU0 : z₀ ∈ U
@@ -156,15 +152,15 @@ theorem solution
           (Subsingleton.elim _ _) (Subsingleton.elim _ _)
       exact hU0 (hzz ▸ hzU)
 
-  haveI : IsProper fK := by rw [hfK]; infer_instance
-  haveI hgcK : GeometricallyConnected fK :=
+  have : IsProper fK := by rw [hfK]; infer_instance
+  have hgcK : GeometricallyConnected fK :=
     AlgebraicGeometry.geometricallyConnected_of_isAlgClosed_of_isProper_of_connectedSpace K fK
 
-  haveI : Surjective (κ ≫ ι) := ⟨fun x => ⟨ptK, Subsingleton.elim _ _⟩⟩
+  have : Surjective (κ ≫ ι) := ⟨fun x => ⟨ptK, Subsingleton.elim _ _⟩⟩
   have hsq : IsPullback (p ≫ gk) fK f (κ ≫ ι) := by
     rw [hp, hgk, hfK]
     exact IsPullback.paste_horiz (IsPullback.of_hasPullback fk κ) (by rw [hfk]; exact IsPullback.of_hasPullback f ι)
-  haveI := AlgebraicGeometry.GeometricallyConnected.descendsAlong_surjective.{u}
+  have := AlgebraicGeometry.GeometricallyConnected.descendsAlong_surjective.{u}
   exact MorphismProperty.of_isPullback_of_descendsAlong (P := @GeometricallyConnected) (Q := @Surjective)
     hsq.flip inferInstance hgcK
 end S_AlgebraicGeometry_geometricallyConnected_of_isConnected_preimage_of_section_of_isArtinianRing

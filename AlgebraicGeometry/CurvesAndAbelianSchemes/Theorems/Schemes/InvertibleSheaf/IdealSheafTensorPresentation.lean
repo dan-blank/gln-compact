@@ -1,9 +1,7 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CoherentSheaves.LocallyTrivialQuasicoherent
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CoherentSheaves.LocallyTrivialCoherent
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.LocallyFree.ProjectiveSections
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_idealSheafData_tensor_linearEquiv_of_presentation
 
@@ -285,7 +283,7 @@ theorem finite_sections (M : X.Modules) (hM : Scheme.Modules.IsInvertible M) (U 
 
 theorem flat_sections (M : X.Modules) (hM : Scheme.Modules.IsInvertible M) (U : X.affineOpens) :
     Module.Flat Γ(X, U) Γ(M, U) := by
-  haveI := Scheme.Modules.projective_sections_of_locallyTrivial M hM.1 U
+  have := Scheme.Modules.projective_sections_of_locallyTrivial M hM.1 U
   exact Module.Flat.of_projective
 
 theorem res_surj (M : X.Modules) (hM : Scheme.Modules.IsInvertible M) (U : X.affineOpens) (f : Γ(X, U))
@@ -346,14 +344,14 @@ def idealJ (U : X.affineOpens) : Ideal Γ(X, U) :=
   if h : Nonempty (U : X.Opens) then (haveI := h; numer (φlin M φ hφ₂ U)) else ⊤
 
 theorem idealI_eq (U : X.affineOpens) [h : Nonempty (U : X.Opens)] :
-    idealI M φ hφ₂ U = denom (φlin M φ hφ₂ U) := dif_pos h
+    idealI M φ hφ₂ U = denom (φlin M φ hφ₂ U) := dite_eq_left h
 
 theorem idealJ_eq (U : X.affineOpens) [h : Nonempty (U : X.Opens)] :
-    idealJ M φ hφ₂ U = numer (φlin M φ hφ₂ U) := dif_pos h
+    idealJ M φ hφ₂ U = numer (φlin M φ hφ₂ U) := dite_eq_left h
 
-theorem idealI_eq_top (U : X.affineOpens) (h : ¬ Nonempty (U : X.Opens)) : idealI M φ hφ₂ U = ⊤ := dif_neg h
+theorem idealI_eq_top (U : X.affineOpens) (h : ¬ Nonempty (U : X.Opens)) : idealI M φ hφ₂ U = ⊤ := dite_eq_right h
 
-theorem idealJ_eq_top (U : X.affineOpens) (h : ¬ Nonempty (U : X.Opens)) : idealJ M φ hφ₂ U = ⊤ := dif_neg h
+theorem idealJ_eq_top (U : X.affineOpens) (h : ¬ Nonempty (U : X.Opens)) : idealJ M φ hφ₂ U = ⊤ := dite_eq_right h
 
 variable (hM : Scheme.Modules.IsInvertible M)
   (hφ₁ : ∀ (U V : X.Opens) (h : V ≤ U), Nonempty V →
@@ -367,12 +365,12 @@ theorem map_ideal_basicOpen (U : X.affineOpens) (f : Γ(X, U)) :
       (idealJ M φ hφ₂ U).map (X.presheaf.map (homOfLE <| X.basicOpen_le f).op).hom =
         idealJ M φ hφ₂ (X.affineBasicOpen f) := by
   by_cases hD : Nonempty (X.basicOpen f)
-  · haveI := hD
-    haveI : Nonempty (U : X.Opens) := nonempty_of_le (X.basicOpen_le f)
-    haveI := U.2.isLocalization_basicOpen f
-    haveI hst : IsScalarTower Γ(X, (U : X.Opens)) Γ(X, X.basicOpen f) X.functionField :=
+  · have := hD
+    have : Nonempty (U : X.Opens) := nonempty_of_le (X.basicOpen_le f)
+    have := U.2.isLocalization_basicOpen f
+    have hst : IsScalarTower Γ(X, (U : X.Opens)) Γ(X, X.basicOpen f) X.functionField :=
       isScalarTower_basicOpen (U : X.Opens) f
-    haveI := finite_sections M hM U
+    have := finite_sections M hM U
     have hr : ∀ p : Γ(M, U), φlin M φ hφ₂ (X.basicOpen f)
         ((M.presheaf.map (homOfLE (X.basicOpen_le f)).op).hom p) = φlin M φ hφ₂ U p := fun p =>
       hφ₁ U _ (X.basicOpen_le f) hD p
@@ -391,8 +389,8 @@ theorem map_ideal_basicOpen (U : X.affineOpens) (f : Γ(X, U)) :
       (M.presheaf.map (homOfLE (X.basicOpen_le f)).op).hom hr hsurj
       (X.germToFunctionField_injective (X.basicOpen f))
     exact ⟨h1, h2⟩
-  · haveI : Subsingleton Γ(X, X.basicOpen f) := subsingleton_of_not_nonempty hD
-    haveI : Subsingleton (Ideal Γ(X, X.basicOpen f)) := (Submodule.subsingleton_iff _).mpr inferInstance
+  · have : Subsingleton Γ(X, X.basicOpen f) := subsingleton_of_not_nonempty hD
+    have : Subsingleton (Ideal Γ(X, X.basicOpen f)) := (Submodule.subsingleton_iff _).mpr inferInstance
     exact ⟨Subsingleton.elim _ _, Subsingleton.elim _ _⟩
 
 def sheafI : X.IdealSheafData where
@@ -428,13 +426,13 @@ theorem exists_apply_ne_zero (U : X.affineOpens) [Nonempty (U : X.Opens)] :
   have hξU : genericPoint X ∈ (U : X.Opens) := genericPoint_mem (X := X) (U : X.Opens)
   obtain ⟨g, hgle, hξg⟩ := U.2.exists_basicOpen_le
     (⟨genericPoint X, (⟨hξ, hξU⟩ : genericPoint X ∈ W₀ ⊓ (U : X.Opens))⟩ : (W₀ ⊓ (U : X.Opens) : X.Opens)) hξU
-  haveI hDne : Nonempty (X.basicOpen g) := ⟨⟨_, hξg⟩⟩
+  have hDne : Nonempty (X.basicOpen g) := ⟨⟨_, hξg⟩⟩
 
   let V : W₀.toScheme.Opens := W₀.ι ⁻¹ᵁ X.basicOpen g
   have hV : W₀.ι ''ᵁ V = X.basicOpen g := by
     rw [Scheme.Hom.image_preimage_eq_opensRange_inf, Scheme.Opens.opensRange_ι]
     exact inf_eq_right.mpr (hgle.trans inf_le_left)
-  haveI : Nonempty V := ⟨⟨⟨genericPoint X, hξ⟩, show (W₀.ι ⟨genericPoint X, hξ⟩) ∈ X.basicOpen g from hξg⟩⟩
+  have : Nonempty V := ⟨⟨⟨genericPoint X, hξ⟩, show (W₀.ι ⟨genericPoint X, hξ⟩) ∈ X.basicOpen g from hξg⟩⟩
 
   let trivInv : Γ(W₀.toScheme, V) →+ Γ(M, W₀.ι ''ᵁ V) :=
     ((Scheme.Modules.Hom.app E₀.inv V).hom :
@@ -444,7 +442,7 @@ theorem exists_apply_ne_zero (U : X.affineOpens) [Nonempty (U : X.Opens)] :
   have hm₁ : trivInv 1 ≠ 0 := (map_ne_zero_iff _ hinj).mpr one_ne_zero
 
   have hle : X.basicOpen g ≤ W₀.ι ''ᵁ V := hV.ge
-  haveI : Nonempty (W₀.ι ''ᵁ V) := nonempty_of_le hle
+  have : Nonempty (W₀.ι ''ᵁ V) := nonempty_of_le hle
   set m₂ : Γ(M, X.basicOpen g) := (M.presheaf.map (homOfLE hle).op).hom (trivInv 1) with hm₂
   have hm₂ne : φ (X.basicOpen g) m₂ ≠ 0 := by
     rw [hm₂, hφ₁ _ _ hle hDne]
@@ -457,7 +455,7 @@ theorem exists_apply_ne_zero (U : X.affineOpens) [Nonempty (U : X.Opens)] :
   rw [h0] at key
   change φ (X.basicOpen g) ((M.presheaf.map (homOfLE (X.basicOpen_le g)).op).hom y) = 0 at key
   rw [hy, hφ₂] at key
-  haveI := U.2.isLocalization_basicOpen g
+  have := U.2.isLocalization_basicOpen g
   have hu : IsUnit ((X.presheaf.map (homOfLE (X.basicOpen_le g)).op).hom (g ^ n)) := by
     rw [map_pow]; exact (IsLocalization.Away.algebraMap_isUnit (S := Γ(X, X.basicOpen g)) g).pow n
   exact (mul_ne_zero (hu.map (algebraMap Γ(X, X.basicOpen g) X.functionField)).ne_zero hm₂ne) key
@@ -486,7 +484,7 @@ theorem algebraMap_ePos_tmul (U : X.affineOpens) [Nonempty (U : X.Opens)] (a : �
     (m : Γ(M, U)) :
     algebraMap Γ(X, U) X.functionField (ePos M hM φ hφ₂ hφ₃ U (a ⊗ₜ m) : Γ(X, U)) =
       algebraMap Γ(X, U) X.functionField a * φ U m := by
-  haveI := flat_sections M hM U
+  have := flat_sections M hM U
   simp only [ePos, LinearEquiv.trans_apply, TensorProduct.congr_tmul, LinearEquiv.refl_apply,
     LinearEquiv.ofEq_symm, LinearEquiv.coe_ofEq_apply]
   rw [algebraMap_equiv, mulMap_tmul]
@@ -506,7 +504,7 @@ def eAll (U : X.affineOpens) :
   if h : Nonempty (U : X.Opens) then (haveI := h; ePos M hM φ hφ₂ hφ₃ U) else eEmpty M φ hφ₂ U h
 
 theorem eAll_eq (U : X.affineOpens) [h : Nonempty (U : X.Opens)] :
-    eAll M hM φ hφ₂ hφ₃ U = ePos M hM φ hφ₂ hφ₃ U := dif_pos h
+    eAll M hM φ hφ₂ hφ₃ U = ePos M hM φ hφ₂ hφ₃ U := dite_eq_left h
 
 include hM hφ₁ hφ₂ hφ₃ in
 theorem main :
@@ -530,9 +528,9 @@ theorem main :
     exact Iff.rfl
   ·
     intro U hU
-    haveI := hU
-    haveI := functionField_isFractionRing_of_isAffineOpen X (U : X.Opens) U.2
-    haveI := finite_sections M hM U
+    have := hU
+    have := functionField_isFractionRing_of_isAffineOpen X (U : X.Opens) U.2
+    have := finite_sections M hM U
     obtain ⟨s, hs, hsd⟩ := exists_mem_denom (φlin M φ hφ₂ U) (nonZeroDivisors Γ(X, U))
     have hs0 : s ≠ 0 := nonZeroDivisors.ne_zero hs
     rw [sheafI_ideal, sheafJ_ideal, idealI_eq, idealJ_eq]
@@ -548,8 +546,8 @@ theorem main :
   ·
     intro U V h a m
     by_cases hV : Nonempty (V : X.Opens)
-    · haveI := hV
-      haveI : Nonempty (U : X.Opens) := nonempty_of_le h
+    · have := hV
+      have : Nonempty (U : X.Opens) := nonempty_of_le h
       apply X.germToFunctionField_injective V
       change algebraMap Γ(X, V) X.functionField _ = algebraMap Γ(X, V) X.functionField _
       show algebraMap Γ(X, V) X.functionField
@@ -562,7 +560,7 @@ theorem main :
         algebraMap Γ(X, V) X.functionField ((X.presheaf.map (homOfLE h).op).hom a) *
           φ V (M.presheaf.map (homOfLE h).op m)
       rw [algebraMap_res h, hφ₁ U V h hV m]
-    · haveI : Subsingleton Γ(X, V) := subsingleton_of_not_nonempty hV
+    · have : Subsingleton Γ(X, V) := subsingleton_of_not_nonempty hV
       exact Subsingleton.elim _ _
 
 end Assembly

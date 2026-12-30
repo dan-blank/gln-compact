@@ -1,6 +1,4 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.LerayBicomplex
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Hom
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.CoverOfOpen
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.DoubleComplex
 
 set_option autoImplicit false
@@ -115,7 +113,7 @@ variable (K : Scheme.OrderedAffineCover Z) (K' : Scheme.OrderedAffineCover V')
 theorem verticalDifferential_sq (a b : ℕ) :
     letI := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
     dV p πZ K K' a (b + 1) ∘ₗ dV p πZ K K' a b = 0 := by
-  letI := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
+  let := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
   refine LinearMap.ext fun x => (bicomplexTermUncurry p πZ K K' a (b + 2)).injective (funext fun σ => ?_)
   have h₁ := verticalDiff_uncurry p πZ K K' a (b + 1) (dV p πZ K K' a b x) σ
   rw [verticalDiff_uncurry p πZ K K' a b x σ, relAltCechDifferential_eq_d, relAltCechDifferential_eq_d] at h₁
@@ -125,7 +123,7 @@ theorem verticalDifferential_sq (a b : ℕ) :
 theorem horizontalDifferential_sq (a b : ℕ) :
     letI := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
     dH p πZ K K' (a + 1) b ∘ₗ dH p πZ K K' a b = 0 := by
-  letI := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
+  let := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
   refine LinearMap.ext fun x => (bicomplexTermUncurryVariant p πZ K K' (a + 2) b).injective (funext fun τ => ?_)
   have h₁ := horizontalDiff_uncurry p πZ K K' (a + 1) b (dH p πZ K K' a b x) τ
   rw [horizontalDiff_uncurry p πZ K K' a b x τ] at h₁
@@ -135,7 +133,7 @@ theorem horizontalDifferential_sq (a b : ℕ) :
 theorem dHV_comm (a b : ℕ) :
     letI := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
     dV p πZ K K' (a + 1) b ∘ₗ dH p πZ K K' a b = dH p πZ K K' a (b + 1) ∘ₗ dV p πZ K K' a b := by
-  letI := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
+  let := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
   refine LinearMap.ext fun x => funext fun στ => ?_
   simp only [LinearMap.comp_apply, horizontalDiff_apply_face, verticalDiff_apply_face, map_sum, map_zsmul, Finset.smul_sum, smul_smul,
     Scheme.TwoAffineOpenCover.res_res]

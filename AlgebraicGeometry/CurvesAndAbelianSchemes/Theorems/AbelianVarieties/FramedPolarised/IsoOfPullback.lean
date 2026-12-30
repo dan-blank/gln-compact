@@ -1,8 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ThetaGroups.AdaptedFrame
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Basic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.BaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.FramedPolarised.IsoOfProjectiveEmbedding
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 
 namespace FermatProofs.S_AlgebraicGeometry_FramedPolarisedAbelianScheme_iso_of_iso_of_isPullback_of_isPullback
@@ -24,7 +22,7 @@ theorem solution
     (hY : FramedPolarisedAbelianScheme.IsPullback φ X Y) (hY' : FramedPolarisedAbelianScheme.IsPullback φ X' Y') :
     FramedPolarisedAbelianScheme.Iso Y Y' := by
   classical
-  letI algφ : Algebra S T := φ.toAlgebra
+  let algφ : Algebra S T := φ.toAlgebra
   obtain ⟨e, he, heι, hehom, heP, -⟩ := hXX'
   obtain ⟨gA, hg, hhom, hPY, -, hιY⟩ := hY
   obtain ⟨gA', hg', hhom', hPY', -, hιY'⟩ := hY'
@@ -65,7 +63,7 @@ theorem solution
             ⟨y.1 ≫ γ, by rw [Category.assoc, hγ.w, ← Category.assoc, y.2]⟩).1),
       (Z.L.one (𝟙 (Spec (CommRingCat.of T)))).1 ≫ γ = (W.L.one (𝟙 (Spec (CommRingCat.of T)) ≫ Spec.map (CommRingCat.ofHom φ))).1 := by
     intro Z W γ hγ hγhom
-    letI : Group (SchemeHomOver (𝟙 (Spec (CommRingCat.of T)) ≫ Spec.map (CommRingCat.ofHom φ)) W.f) := W.L.pointGroup _
+    let : Group (SchemeHomOver (𝟙 (Spec (CommRingCat.of T)) ≫ Spec.map (CommRingCat.ofHom φ)) W.f) := W.L.pointGroup _
     have h11 := hγhom (𝟙 _) (Z.L.one _) (Z.L.one _)
     rw [Z.L.one_mul] at h11
     let a : SchemeHomOver (𝟙 (Spec (CommRingCat.of T)) ≫ Spec.map (CommRingCat.ofHom φ)) W.f :=
@@ -74,7 +72,7 @@ theorem solution
     exact congrArg Subtype.val (mul_left_cancel h11')
   have one_e : (X.L.one (𝟙 (Spec (CommRingCat.of T)) ≫ Spec.map (CommRingCat.ofHom φ))).1 ≫ e.hom =
       (X'.L.one (𝟙 (Spec (CommRingCat.of T)) ≫ Spec.map (CommRingCat.ofHom φ))).1 := by
-    letI : Group (SchemeHomOver (𝟙 (Spec (CommRingCat.of T)) ≫ Spec.map (CommRingCat.ofHom φ)) X'.f) := X'.L.pointGroup _
+    let : Group (SchemeHomOver (𝟙 (Spec (CommRingCat.of T)) ≫ Spec.map (CommRingCat.ofHom φ)) X'.f) := X'.L.pointGroup _
     have h11 := hehom (𝟙 (Spec (CommRingCat.of T)) ≫ Spec.map (CommRingCat.ofHom φ)) (X.L.one _) (X.L.one _)
     rw [X.L.one_mul] at h11
     let a : SchemeHomOver (𝟙 (Spec (CommRingCat.of T)) ≫ Spec.map (CommRingCat.ofHom φ)) X'.f :=

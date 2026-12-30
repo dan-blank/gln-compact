@@ -1,36 +1,16 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.LocallyFreeOfRank
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.Monoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackMonoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.ProjectionMorphism
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModuleBaseChange.ProjectionFormulaFree
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModuleBaseChange.ProjectionFormulaRestrict
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SheavesOfModules.IsomorphismLocal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.IdealSheafModule
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SheavesOfModules.EpiLocallySurjective
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IdealSheaves.TensorInclusionMono
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoAffineOpenCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicGeometry.TwoChartCechSections
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.TwoAffineOpenCover.GlobalSectionsH0
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.OrderedAffineCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.OfModules
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionsTensor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SheavesOfModules.MonoInjective
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SheavesOfModules.SectionsLeftExact
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SheavesOfModules.OpenImmersionUnit
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.QuasicoherentExactness
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CoherentSheaves.LocallyTrivialQuasicoherent
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.ExistsFrame
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.Trivialisation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.RelativeCartierDivisor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoChartCech
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.LocallyFree.RankOneIffInvertible
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.Tensor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleIdealSheaves.InverseModuleInvertible
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleIdealSheaves.ModuleInvertible
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.Dual
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.TwoAffineOpenCover.CohomologyOfIso
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechFiniteness.LocallyTrivial
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechFiniteness.TwoAffineCover
@@ -50,7 +30,7 @@ theorem solution
     (hF : Scheme.Modules.IsLocallyFreeOfRank n F) :
     Nonempty ((Scheme.Modules.pushforward i).obj (𝟙_ Z.Modules) ⊗ F ≅
       (Scheme.Modules.pushforward i).obj ((Scheme.Modules.pullback i).obj F)) := by
-  haveI : IsIso (Scheme.Modules.projectionMorphism i F) :=
+  have : IsIso (Scheme.Modules.projectionMorphism i F) :=
     Scheme.Modules.Hom.isIso_of_forall_exists_isIso_pullback_map _ (fun x => by
       obtain ⟨U, hx, ⟨e⟩⟩ := hF.exists_trivialization x
       exact ⟨U, hx, (Scheme.Modules.isIso_pullback_map_projectionMorphism_iff i F U).mpr
@@ -144,8 +124,8 @@ namespace AlgebraicGeometry.Scheme.IdealSheafData
 p2m_open_scoped "AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.Scheme.IdealSheafData" in
 private theorem _root_.AlgebraicGeometry.Scheme.IdealSheafData.shortExact_unitSeq
     {X : Scheme.{u}} (I : X.IdealSheafData) : I.unitSeq.ShortExact := by
-  haveI := I.epi_uMod
-  haveI := I.mono_moduleι'
+  have := I.epi_uMod
+  have := I.mono_moduleι'
   refine ShortComplex.ShortExact.mk' ?_ (by change Mono I.moduleι; infer_instance) (by change Epi I.uMod; infer_instance)
   exact ShortComplex.exact_of_f_is_kernel _ (kernelIsKernel I.subschemeι.unitToPushforwardUnit)
 
@@ -169,8 +149,8 @@ p2m_open_scoped "AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.Sc
 private theorem _root_.AlgebraicGeometry.Scheme.IdealSheafData.shortExact_tensorSeq {X : Scheme.{u}} (I : X.IdealSheafData)
     {n : ℕ} (F : X.Modules) (hF : Scheme.Modules.IsLocallyFreeOfRank n F) :
     (I.tensorSeq F).ShortExact := by
-  haveI := I.mono_whiskerLeft_moduleIota F hF
-  haveI := I.epi_uMod
+  have := I.mono_whiskerLeft_moduleIota F hF
+  have := I.epi_uMod
   let G : X.Modules ⥤ X.Modules := tensorLeft F
 
   have hcok : IsColimit (CokernelCofork.ofπ (I.tensorSeq F).g (I.tensorSeq F).zero) := by
@@ -232,7 +212,7 @@ theorem solution {Z X : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] {n : ℕ
   have fac : e ≫ i.ker.subschemeι = i := IsClosedImmersion.lift_fac _ _ _
   let e' : i.ker.subscheme ⟶ Z := IsClosedImmersion.lift i i.ker.subschemeι (by rw [Scheme.IdealSheafData.ker_subschemeι])
   have fac' : e' ≫ i = i.ker.subschemeι := IsClosedImmersion.lift_fac _ _ _
-  haveI : IsIso e := ⟨e', by rw [← cancel_mono i, Category.assoc, fac', fac, Category.id_comp],
+  have : IsIso e := ⟨e', by rw [← cancel_mono i, Category.assoc, fac', fac, Category.id_comp],
     by rw [← cancel_mono i.ker.subschemeι, Category.assoc, fac, fac', Category.id_comp]⟩
 
   obtain ⟨epf⟩ := Scheme.Modules.nonempty_pushforward_unit_tensor_iso_pushforward_pullback_of_isClosedImmersion
@@ -395,8 +375,8 @@ theorem solution
     obtain ⟨y, rfl⟩ := hg₂ z
     exact ⟨(LinearMap.range d₂).mkQ y, by simp [G₂, Submodule.mapQ_apply]⟩
 
-  haveI iK₂ : FiniteDimensional k (LinearMap.ker d₂) := finiteDimensional_of_exact eK₂
-  haveI iC₂ : FiniteDimensional k (B₂ ⧸ LinearMap.range d₂) := finiteDimensional_of_exact eC₂
+  have iK₂ : FiniteDimensional k (LinearMap.ker d₂) := finiteDimensional_of_exact eK₂
+  have iC₂ : FiniteDimensional k (B₂ ⧸ LinearMap.range d₂) := finiteDimensional_of_exact eC₂
   refine ⟨iK₂, iC₂, ?_⟩
 
   have n₁ : Module.finrank k (LinearMap.ker d₁) = Module.finrank k (LinearMap.range F₁) :=
@@ -513,9 +493,9 @@ theorem restrict_surjective_of_discrete {Z : Scheme.{u}} [DiscreteTopology Z] (N
 
 theorem finite_and_discrete_of_finite {k : Type u} [Field k] {Z : Scheme.{u}} [IsAffine Z]
     (φ : k →+* Γ(Z, ⊤)) (hφ : φ.Finite) : Finite Z ∧ DiscreteTopology Z := by
-  letI : Algebra k Γ(Z, ⊤) := φ.toAlgebra
-  haveI : Module.Finite k Γ(Z, ⊤) := hφ
-  haveI : IsArtinianRing Γ(Z, ⊤) := IsArtinianRing.of_finite k Γ(Z, ⊤)
+  let : Algebra k Γ(Z, ⊤) := φ.toAlgebra
+  have : Module.Finite k Γ(Z, ⊤) := hφ
+  have : IsArtinianRing Γ(Z, ⊤) := IsArtinianRing.of_finite k Γ(Z, ⊤)
   let e : Z ≃ₜ PrimeSpectrum Γ(Z, ⊤) := Scheme.homeoOfIso Z.isoSpec
   exact ⟨Finite.of_equiv _ e.symm.toEquiv, e.discreteTopology_iff.2 inferInstance⟩
 
@@ -566,7 +546,7 @@ theorem exists_addEquiv_of_trivial {Z : Scheme.{u}} (M : Z.Modules) (V : Z.Opens
   let θ : M.restrict V.ι ⟶ SheafOfModules.unit V.toScheme.ringCatSheaf :=
     ((Scheme.Modules.restrictFunctorIsoPullback V.ι).app M).hom ≫ e.hom
   let τ₀ := Scheme.Modules.Hom.app θ W
-  haveI : IsIso τ₀ := inferInstance
+  have : IsIso τ₀ := inferInstance
   let τ : Γ(M, V.ι ''ᵁ W) ≃+ Γ((SheafOfModules.unit Z.ringCatSheaf : Z.Modules), V.ι ''ᵁ W) :=
     AddEquiv.ofBijective
       (show Γ(M, V.ι ''ᵁ W) →+ Γ((SheafOfModules.unit Z.ringCatSheaf : Z.Modules), V.ι ''ᵁ W)
@@ -595,9 +575,9 @@ theorem solution
       ∀ t : Spec (CommRingCat.of k),
         Module.finrank k (𝒱.sectionsOf x ((Scheme.Modules.pushforward i).obj N)).H0 = (i ≫ x).finrank t := by
   classical
-  haveI := hZ
+  have := hZ
   obtain ⟨hZaff, hfinTop⟩ := (HasAffineProperty.iff_of_isAffine (P := @IsFinite)).mp hZ
-  haveI : IsAffine Z := hZaff
+  have : IsAffine Z := hZaff
 
   let φ : CommRingCat.of k ⟶ Γ(Z, ⊤) := (Scheme.ΓSpecIso (.of k)).inv ≫ (i ≫ x).appTop
   have hφfin : φ.hom.Finite :=
@@ -605,7 +585,7 @@ theorem solution
       (RingHom.Finite.of_surjective _
         (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso (.of k)).inv).surjective)
   have hφflat : φ.hom.Flat := by
-    letI := φ.hom.toAlgebra
+    let := φ.hom.toAlgebra
     exact (inferInstance : Module.Flat k Γ(Z, ⊤))
   obtain ⟨hZfin, hZdisc⟩ := finite_and_discrete_of_finite φ.hom hφfin
 
@@ -628,10 +608,10 @@ theorem solution
     have hfac : i ≫ x = Z.isoSpec.hom ≫ Spec.map φ := by
       rw [Spec.map_comp, ← Scheme.isoSpec_Spec_inv, Scheme.isoSpec_hom_naturality_assoc,
         Iso.hom_inv_id, Category.comp_id]
-    haveI : IsFinite (Spec.map φ) := (IsFinite.SpecMap_iff φ).2 hφfin
-    haveI : Flat (Spec.map φ) := Flat.SpecMap_iff.2 hφflat
+    have : IsFinite (Spec.map φ) := (IsFinite.SpecMap_iff φ).2 hφfin
+    have : Flat (Spec.map φ) := Flat.SpecMap_iff.2 hφflat
     rw [hfac, Scheme.Hom.finrank_comp_left_of_isIso, Scheme.Hom.finrank_SpecMap_eq_finrank hφfin hφflat]
-    letI := φ.hom.toAlgebra
+    let := φ.hom.toAlgebra
     simp only [RingHom.finrank, Module.rankAtStalk_eq_finrank_of_free]
     rfl
 
@@ -646,7 +626,7 @@ theorem solution
     rw [h1, Scheme.Hom.comp_appTop]
     rfl
 
-  haveI : Fintype Z := Fintype.ofFinite Z
+  have : Fintype Z := Fintype.ofFinite Z
   choose V hzV eV using hN.exists_trivialization
   let pt : Z → Z.Opens := fun z => ⟨{z}, isOpen_discrete _⟩
   let Wz : ∀ z : Z, (V z).toScheme.Opens := fun z => (V z).ι ⁻¹ᵁ (pt z)
@@ -671,10 +651,10 @@ theorem solution
     exact Set.singleton_inter_eq_empty.2 (by simpa using hab)
 
   let O : Z.Modules := SheafOfModules.unit Z.ringCatSheaf
-  letI instN : Module k Γ(N, ⊤) := modK N ⊤ ψ₀
-  letI instO : Module k Γ(O, ⊤) := modK O ⊤ ψ₀
-  letI instNz : ∀ z, Module k Γ(N, U z) := fun z => modK N (U z) (resHom ψ₀ (U z))
-  letI instOz : ∀ z, Module k Γ(O, U z) := fun z => modK O (U z) (resHom ψ₀ (U z))
+  let instN : Module k Γ(N, ⊤) := modK N ⊤ ψ₀
+  let instO : Module k Γ(O, ⊤) := modK O ⊤ ψ₀
+  let instNz : ∀ z, Module k Γ(N, U z) := fun z => modK N (U z) (resHom ψ₀ (U z))
+  let instOz : ∀ z, Module k Γ(O, U z) := fun z => modK O (U z) (resHom ψ₀ (U z))
   let eN := piEquiv N ψ₀ U hcov hdisj
   let eO := piEquiv O ψ₀ U hcov hdisj
 
@@ -683,8 +663,8 @@ theorem solution
     obtain ⟨τ, hτ⟩ := exists_addEquiv_of_trivial N (V z) (eV z).some (Wz z)
     exact ⟨τ.toLinearEquiv fun r m => hτ (resHom ψ₀ (U z) r) m⟩
 
-  letI : Algebra k Γ(Z, ⊤) := φ.hom.toAlgebra
-  haveI : Module.Finite k Γ(Z, ⊤) := hφfin
+  let : Algebra k Γ(Z, ⊤) := φ.hom.toAlgebra
+  have : Module.Finite k Γ(Z, ⊤) := hφfin
   let ι₀ : Γ(O, ⊤) ≃ₗ[k] Γ(Z, ⊤) :=
     { toFun := fun s => show Γ(Z, ⊤) from s
       invFun := fun s => show Γ(O, ⊤) from s
@@ -694,21 +674,21 @@ theorem solution
       map_smul' := fun r s => by
         show ψ₀ r * (show Γ(Z, ⊤) from s) = φ.hom r * (show Γ(Z, ⊤) from s)
         rw [hψ₀] }
-  haveI : Module.Finite k Γ(O, ⊤) := Module.Finite.equiv ι₀.symm
-  haveI hOz : ∀ z, Module.Finite k Γ(O, U z) := fun z =>
+  have : Module.Finite k Γ(O, ⊤) := Module.Finite.equiv ι₀.symm
+  have hOz : ∀ z, Module.Finite k Γ(O, U z) := fun z =>
     Module.Finite.of_surjective
       ((LinearMap.proj z : (∀ a, Γ(O, U a)) →ₗ[k] Γ(O, U z)).comp eO.toLinearMap)
       ((Function.surjective_eval z).comp eO.surjective)
-  haveI hNz : ∀ z, Module.Finite k Γ(N, U z) := fun z => Module.Finite.equiv (eτ z).some.symm
-  haveI hNfin : Module.Finite k Γ(N, ⊤) := Module.Finite.equiv eN.symm
+  have hNz : ∀ z, Module.Finite k Γ(N, U z) := fun z => Module.Finite.equiv (eτ z).some.symm
+  have hNfin : Module.Finite k Γ(N, ⊤) := Module.Finite.equiv eN.symm
   have hrank : Module.finrank k Γ(N, ⊤) = Module.finrank k Γ(Z, ⊤) := by
     rw [eN.finrank_eq, ← ι₀.finrank_eq, eO.finrank_eq, Module.finrank_pi_fintype,
       Module.finrank_pi_fintype]
     exact Finset.sum_congr rfl fun z _ => (eτ z).some.finrank_eq
 
-  letI := Scheme.TwoAffineOpenCover.moduleSectionsOfHom x P ⊤
+  let := Scheme.TwoAffineOpenCover.moduleSectionsOfHom x P ⊤
   obtain ⟨e, -⟩ := Scheme.TwoAffineOpenCover.exists_linearEquiv_sectionsOf_H0 𝒱 x P
-  haveI hfinP : Module.Finite k Γ(P, ⊤) := hNfin
+  have hfinP : Module.Finite k Γ(P, ⊤) := hNfin
   refine ⟨Module.Finite.equiv e, hH1, fun t => ?_⟩
   rw [← e.finrank_eq, hdeg t]
   exact hrank
@@ -796,7 +776,7 @@ theorem pull_bijective (V : X.Opens) (hV : V ≤ p.opensRange) : Function.Biject
   Scheme.Modules.bijective_unit_app_of_le_opensRange p M V hV
 
 theorem app_bijective (V : X.Opens) (hV : V ≤ p.opensRange) : Function.Bijective (p.app V) := by
-  haveI := Scheme.Hom.isIso_app p V hV
+  have := Scheme.Hom.isIso_app p V hV
   exact ConcreteCategory.bijective_of_isIso (p.app V)
 
 theorem isFrameOn_pull {V : X.Opens} (hV : V ≤ p.opensRange) (s : Γ(M, V)) (hs : IsFrameOn s V) :
@@ -902,7 +882,7 @@ omit ht in
 
 theorem exists_u (hS : S.ShortExact) (hg : ∀ i j, S.g.app _ (c S U f t i j) = 0) (i j : Fin n) :
     ∃ u : Γ(S.X₁, D2 U f i j), S.f.app _ u = c S U f t i j := by
-  haveI : Mono S.f := hS.mono_f
+  have : Mono S.f := hS.mono_f
   exact Scheme.Modules.exists_app_eq_of_exact_of_app_eq_zero S hS.exact _ _ (hg i j)
 
 omit ht in
@@ -912,7 +892,7 @@ theorem cocycle (hS : S.ShortExact) (u : ∀ i j, Γ(S.X₁, D2 U f i j)) (hu : 
     S.X₁.presheaf.map (homOfLE (le_inf (tripleOverlap_le_mid U f i j k) (tripleOverlap_le_right U f i j k))).op (u j k)
       - S.X₁.presheaf.map (homOfLE (le_inf (tripleOverlap_le_left U f i j k) (tripleOverlap_le_right U f i j k))).op (u i k)
       + S.X₁.presheaf.map (homOfLE (le_inf (tripleOverlap_le_left U f i j k) (tripleOverlap_le_mid U f i j k))).op (u i j) = 0 := by
-  haveI : Mono S.f := hS.mono_f
+  have : Mono S.f := hS.mono_f
   apply (Scheme.Modules.Hom.mono_iff_injective S.f).mp inferInstance (D3 U f i j k)
   rw [map_add, map_sub, map_zero, ← app_naturality, ← app_naturality, ← app_naturality, hu, hu, hu,
     res_c S U f t j k _ (tripleOverlap_le_mid U f i j k) (tripleOverlap_le_right U f i j k),
@@ -1188,7 +1168,7 @@ theorem surjective_app (S : ShortComplex X.Modules) (hS : S.ShortExact)
   choose u hu using exists_u S U f t hS hg
   have hcoc := cocycle S U f t hS u hu
 
-  haveI : IsAffine (U : Scheme.{u}) := hU
+  have : IsAffine (U : Scheme.{u}) := hU
   have hF := isQuasicoherent_F S U htriv
   have hd : (F S U).d (cover U hU f hcov) 1 (u' S U hU f hcov u) = 0 := d_u' S U hU f hcov u hcoc
   obtain ⟨v', hv'⟩ := OModulePresheaf.ker_d_succ_le_range_d_of_isQuasicoherent (F S U) hF (cover U hU f hcov) 0
@@ -1353,7 +1333,7 @@ theorem chi_additive (S : ShortComplex X.Modules) (hS : S.ShortExact)
     (Module.finrank k (𝒱.sectionsOf x S.X₂).H0 : ℤ) - Module.finrank k (𝒱.sectionsOf x S.X₂).H1
       = ((Module.finrank k (𝒱.sectionsOf x S.X₁).H0 : ℤ) - Module.finrank k (𝒱.sectionsOf x S.X₁).H1)
         + ((Module.finrank k (𝒱.sectionsOf x S.X₃).H0 : ℤ) - Module.finrank k (𝒱.sectionsOf x S.X₃).H1) := by
-  haveI : Mono S.f := hS.mono_f
+  have : Mono S.f := hS.mono_f
   have hsurj : ∀ U : X.Opens, IsAffineOpen U → Function.Surjective (S.g.app U) := fun U hU =>
     Scheme.Modules.surjective_app_of_shortExact_of_locallyTrivial S hS htriv U hU
   have hf₁ : Function.Injective ((app0 x 𝒱 S.f).prodMap (appChartOne x 𝒱 S.f)) := by
@@ -1441,14 +1421,14 @@ theorem solution
   obtain ⟨⟨t1₀⟩, ⟨t1₁⟩⟩ := EulerCharInvertibleIdealTwist.nonempty_linearEquiv_of_iso x 𝒱 e₁'
   obtain ⟨⟨t2₀⟩, ⟨t2₁⟩⟩ := EulerCharInvertibleIdealTwist.nonempty_linearEquiv_of_iso x 𝒱 e₂
   obtain ⟨⟨t3₀⟩, ⟨t3₁⟩⟩ := EulerCharInvertibleIdealTwist.nonempty_linearEquiv_of_iso x 𝒱 e₃
-  haveI : FiniteDimensional k (𝒱.sectionsOf x S.X₁).H0 :=
+  have : FiniteDimensional k (𝒱.sectionsOf x S.X₁).H0 :=
     haveI := hfinL.1; Module.Finite.equiv t1₀.symm
-  haveI : FiniteDimensional k (𝒱.sectionsOf x S.X₁).H1 :=
+  have : FiniteDimensional k (𝒱.sectionsOf x S.X₁).H1 :=
     haveI := hfinL.2; Module.Finite.equiv t1₁.symm
-  haveI : FiniteDimensional k (𝒱.sectionsOf x S.X₃).H0 :=
+  have : FiniteDimensional k (𝒱.sectionsOf x S.X₃).H0 :=
     haveI := hfin3; Module.Finite.equiv t3₀.symm
-  haveI hsub3' : Subsingleton (𝒱.sectionsOf x S.X₃).H1 := haveI := hsub3; t3₁.toEquiv.subsingleton
-  haveI : FiniteDimensional k (𝒱.sectionsOf x S.X₃).H1 := inferInstance
+  have hsub3' : Subsingleton (𝒱.sectionsOf x S.X₃).H1 := haveI := hsub3; t3₁.toEquiv.subsingleton
+  have : FiniteDimensional k (𝒱.sectionsOf x S.X₃).H1 := inferInstance
 
   have hχ := EulerCharInvertibleIdealTwist.chi_additive x 𝒱 S hS htriv
 

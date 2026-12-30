@@ -1,4 +1,3 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
@@ -35,7 +34,7 @@ theorem inv_natural (L : RelativeGroupLaw R f) {T T' : Scheme.{u}}
     (t : T ⟶ Spec (CommRingCat.of R)) (t' : T' ⟶ Spec (CommRingCat.of R)) (ψ : T' ⟶ T) (hψ : ψ ≫ t = t')
     (x : SchemeHomOver t f) :
     schemeHomOverComp ψ hψ (L.inv t x) = L.inv t' (schemeHomOverComp ψ hψ x) := by
-  letI := L.pointGroup t'
+  let := L.pointGroup t'
   have h : L.mul t' (schemeHomOverComp ψ hψ (L.inv t x)) (schemeHomOverComp ψ hψ x) = L.one t' := by
     rw [← L.mul_natural t t' ψ hψ, L.inv_mul_cancel, L.one_natural]
   exact eq_inv_of_mul_eq_one_left h
@@ -46,19 +45,19 @@ def recentre (L : RelativeGroupLaw R f) (e : SchemeHomOver (𝟙 (Spec (CommRing
   one t := secAt e t
   inv t x := L.mul t (L.mul t (secAt e t) (L.inv t x)) (secAt e t)
   mul_assoc t x y z := by
-    letI := L.pointGroup t
+    let := L.pointGroup t
     show ((x * (secAt e t)⁻¹) * y * (secAt e t)⁻¹) * z = (x * (secAt e t)⁻¹) * ((y * (secAt e t)⁻¹) * z)
     simp only [mul_assoc]
   one_mul t x := by
-    letI := L.pointGroup t
+    let := L.pointGroup t
     show (secAt e t * (secAt e t)⁻¹) * x = x
     rw [mul_inv_cancel, one_mul]
   mul_one t x := by
-    letI := L.pointGroup t
+    let := L.pointGroup t
     show (x * (secAt e t)⁻¹) * secAt e t = x
     rw [inv_mul_cancel_right]
   inv_mul_cancel t x := by
-    letI := L.pointGroup t
+    let := L.pointGroup t
     show ((secAt e t * x⁻¹) * secAt e t) * (secAt e t)⁻¹ * x = secAt e t
     rw [mul_inv_cancel_right, inv_mul_cancel_right]
   mul_natural t t' ψ hψ x y := by
@@ -71,7 +70,7 @@ theorem recentre_one (L : RelativeGroupLaw R f) (e : SchemeHomOver (𝟙 (Spec (
 theorem recentre_isCommutative (L : RelativeGroupLaw R f) (e : SchemeHomOver (𝟙 (Spec (CommRingCat.of R))) f)
     (hL : L.IsCommutative) : (recentre L e).IsCommutative := by
   intro T t x y
-  letI := L.pointGroup t
+  let := L.pointGroup t
   show (x * (secAt e t)⁻¹) * y = (y * (secAt e t)⁻¹) * x
   have hc : ∀ a b : SchemeHomOver t f, a * b = b * a := fun a b => hL.mul_comm t a b
   rw [hc x, mul_assoc, hc x, ← mul_assoc, hc (secAt e t)⁻¹ y]

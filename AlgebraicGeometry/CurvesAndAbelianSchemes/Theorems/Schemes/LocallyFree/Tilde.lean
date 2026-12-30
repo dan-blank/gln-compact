@@ -1,4 +1,3 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.LocallyFreeOfRank
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.TildePullback
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
@@ -41,8 +40,7 @@ theorem free_finite_finrank_baseChange_away {R : Type u} [CommRing R] (P : Type 
   obtain ⟨q, hq⟩ := hp
   have h1 : Module.rankAtStalk (Localization.Away r ⊗[R] P) q =
       Module.finrank (Localization.Away r) (Localization.Away r ⊗[R] P) := by
-    simpa using congrFun (Module.rankAtStalk_eq_finrank_of_free
-      (R := Localization.Away r) (M := Localization.Away r ⊗[R] P)) q
+    simp
   rw [← h1, Module.rankAtStalk_baseChange, hq, Module.rankAtStalk_eq]
   exact hrk _
 
@@ -85,15 +83,15 @@ theorem _root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_isLocallyFreeOfRa
     (hrk : ∀ (K : Type u) [Field K] [Algebra R K], Module.finrank K (K ⊗[R] P) = n) :
     Scheme.Modules.IsLocallyFreeOfRank n (tilde P) := by
   classical
-  haveI : Module.FinitePresentation R P := Module.finitePresentation_of_projective R P
+  have : Module.FinitePresentation R P := Module.finitePresentation_of_projective R P
   refine ⟨fun p => ?_⟩
 
-  haveI : Module.Free (Localization.AtPrime p.asIdeal)
+  have : Module.Free (Localization.AtPrime p.asIdeal)
       (LocalizedModule p.asIdeal.primeCompl P) := Module.free_of_flat_of_isLocalRing
   obtain ⟨r, hr, hfree, -⟩ := Module.FinitePresentation.exists_free_localizedModule_powers
     p.asIdeal.primeCompl (LocalizedModule.mkLinearMap p.asIdeal.primeCompl P)
     (Localization.AtPrime p.asIdeal)
-  haveI : Nontrivial (Localization.Away (r : R)) :=
+  have : Nontrivial (Localization.Away (r : R)) :=
     (IsLocalization.map (M := .powers r) (T := p.asIdeal.primeCompl) (Localization.AtPrime p.asIdeal)
       (RingHom.id _) (Submonoid.powers_le.mpr hr)).domain_nontrivial
   obtain ⟨hF, hFin, hrank⟩ := free_finite_finrank_baseChange_away P n hrk r p hr hfree
@@ -102,10 +100,10 @@ theorem _root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_isLocallyFreeOfRa
   let φ : R ⟶ S := CommRingCat.ofHom (algebraMap R (Localization.Away (r : R)))
   obtain ⟨hF', hFin', hrank'⟩ := free_finite_finrank_of_algebra_eq (A := R) (S := Localization.Away (r : R))
     P n inferInstance φ.hom.toAlgebra (Algebra.algebra_ext _ _ fun _ => rfl) ⟨hF, hFin, hrank⟩
-  haveI : Module.Free S ((ModuleCat.extendScalars φ.hom).obj P) := hF'
-  haveI : Module.Finite S ((ModuleCat.extendScalars φ.hom).obj P) := hFin'
+  have : Module.Free S ((ModuleCat.extendScalars φ.hom).obj P) := hF'
+  have : Module.Finite S ((ModuleCat.extendScalars φ.hom).obj P) := hFin'
   have hn : Module.finrank S ((ModuleCat.extendScalars φ.hom).obj P) = n := hrank'
-  haveI : Nontrivial S := inferInstanceAs (Nontrivial (Localization.Away (r : R)))
+  have : Nontrivial S := inferInstanceAs (Nontrivial (Localization.Away (r : R)))
   refine ⟨PrimeSpectrum.basicOpen r, (show r ∉ p.asIdeal from hr), ⟨?_⟩⟩
   let U : (Spec R).Opens := PrimeSpectrum.basicOpen r
   let e : (U : Scheme.{u}) ≅ Spec S := basicOpenIsoSpecAway (R := R) r

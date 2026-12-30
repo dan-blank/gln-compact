@@ -1,7 +1,4 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoAffineOpenCover
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.NilpotentThickenings.PullbackSpecQuotient
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_IsPullback_surjective_app_and_ker_app_eq_map_ker_of_isAffineOpen
 
@@ -20,7 +17,7 @@ theorem solution
     letI := Scheme.TwoAffineOpenCover.algebraOfHom p D
     Function.Surjective (G.app D).hom ∧
       RingHom.ker (G.app D).hom = (RingHom.ker π).map (algebraMap T' Γ(P, D)) := by
-  letI inst := Scheme.TwoAffineOpenCover.algebraOfHom p D
+  let inst := Scheme.TwoAffineOpenCover.algebraOfHom p D
   obtain ⟨-, ε, hε⟩ :=
     AlgebraicGeometry.IsPullback.exists_iso_Spec_quotient_comp_morphismRestrict_eq π hπ hker p p₀ G hG D hD
 
@@ -47,7 +44,7 @@ theorem solution
     have h6 := h5 =≫ (Scheme.ΓSpecIso (CommRingCat.of (Γ(P, D) ⧸ (RingHom.ker π).map (algebraMap T' Γ(P, D))))).hom
     simp only [Category.assoc, Iso.inv_hom_id, Category.comp_id] at h6
     exact h6
-  haveI : IsIso ε.hom.appTop :=
+  have : IsIso ε.hom.appTop :=
     ⟨⟨ε.inv.appTop, by rw [← Scheme.Hom.comp_appTop, Iso.inv_hom_id, Scheme.Hom.id_appTop],
       by rw [← Scheme.Hom.comp_appTop, Iso.hom_inv_id, Scheme.Hom.id_appTop]⟩⟩
   have hΦiso : IsIso Φ := by rw [hΦ]; infer_instance

@@ -1,6 +1,4 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Flatness.ResidueFibrewiseCriterion
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_flat_of_locallyOfFinitePresentation_of_forall_flat_pullback_snd_fibre
 
@@ -101,14 +99,14 @@ theorem flat_SpecMap_of_forall_flat_pullback_snd_fibre
     (by rw [Category.comp_id, Category.id_comp]) hι
   have e₁ : ψ₁ ≫ pullback.fst pA ((Spec (.of R)).fromSpecResidueField s) = pullback.fst pA ιK := by
     simp only [ψ₁, pullback.lift_fst, Category.comp_id]
-  haveI := exists_place_above₆ s
-  haveI : Flat (pullback.snd g (pullback.fst pA ιK)) := by
+  have := exists_place_above₆ s
+  have : Flat (pullback.snd g (pullback.fst pA ιK)) := by
     rw [← e₁]; exact flat_snd_comp g _ ψ₁
 
   have e₂ : (pullbackSpecIso R A K).inv ≫ pullback.fst pA ιK =
       Spec.map (CommRingCat.ofHom (algebraMap A (A ⊗[R] K))) :=
     pullbackSpecIso_inv_fst' R A K
-  haveI : Flat (pullback.snd g (Spec.map (CommRingCat.ofHom (algebraMap A (A ⊗[R] K))))) := by
+  have : Flat (pullback.snd g (Spec.map (CommRingCat.ofHom (algebraMap A (A ⊗[R] K))))) := by
     rw [← e₂]; exact flat_snd_comp g _ _
 
   exact flat_map_of_flat_pullback_snd (R := R) (A := A) (B := B) (K := K)
@@ -213,8 +211,8 @@ theorem flat_of_forall_flat_pullback_snd_fibre
   obtain ⟨φY, rfl⟩ := Spec.map_surjective pY
   obtain ⟨φ, rfl⟩ := Spec.map_surjective g
   algebraize [φY.hom, φ.hom]
-  letI : Algebra R B := (φ.hom.comp φY.hom).toAlgebra
-  haveI : IsScalarTower R A B := IsScalarTower.of_algebraMap_eq' rfl
+  let : Algebra R B := (φ.hom.comp φY.hom).toAlgebra
+  have : IsScalarTower R A B := IsScalarTower.of_algebraMap_eq' rfl
   have e : Spec.map φ ≫ Spec.map φY = Spec.map (CommRingCat.ofHom (algebraMap R B)) := by
     rw [← Spec.map_comp]; rfl
   have h1 : Flat (Spec.map (CommRingCat.ofHom (algebraMap R B))) := e ▸ ‹_›

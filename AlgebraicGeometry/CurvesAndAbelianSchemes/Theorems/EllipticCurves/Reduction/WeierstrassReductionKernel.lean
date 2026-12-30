@@ -1,6 +1,3 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.EllipticCurve.PointReduction
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.WeierstrassReduction.ReducePointEqZero
 
 theorem WeierstrassCurve.reducePoint_some_eq_zero_iff

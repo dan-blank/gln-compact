@@ -31,7 +31,7 @@ theorem solution
       (∀ a : Γ(X, π ⁻¹ᵁ V), (∀ g : G, σ g a = a) → a ∈ Set.range (algebraMap Γ(Y, V) Γ(X, π ⁻¹ᵁ V))) ∧
       (∀ P : Ideal Γ(X, π ⁻¹ᵁ V), P.IsPrime → ∀ g : G, g ≠ 1 → ∃ a : Γ(X, π ⁻¹ᵁ V), a - σ g a ∉ P) := by
   classical
-  haveI : IsAffineHom π := isAffineOpen_coverInter
+  have : IsAffineHom π := isAffineOpen_coverInter
   have hU : IsAffineOpen (π ⁻¹ᵁ V) := hV.preimage π
   refine ⟨hU, ?_⟩
   have hle : ∀ g : G, π ⁻¹ᵁ V ≤ (ρ g).hom ⁻¹ᵁ (π ⁻¹ᵁ V) := fun g => by
@@ -95,7 +95,7 @@ theorem solution
     intro P hP g hg
     by_contra H
     push Not at H
-    haveI := hP
+    have := hP
     let K : Type u := FractionRing (Γ(X, π ⁻¹ᵁ V) ⧸ P)
     let φ₀ : Γ(X, π ⁻¹ᵁ V) →+* K := (algebraMap (Γ(X, π ⁻¹ᵁ V) ⧸ P) K).comp (Ideal.Quotient.mk P)
     have hφ : φ₀.comp (E g) = φ₀ := by

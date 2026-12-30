@@ -1,4 +1,3 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.FreyCurve.Ramification
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.EllipticCurve.FrobeniusTrace
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 namespace FermatProofs.S_ValuationSubring_IsFrobeniusAt_apply_eq_pow_of_pow_prime_pow_eq_one
@@ -80,7 +79,7 @@ private theorem apply_eq_pow_of_pow_eq_one_of_not_dvd
     exact zero_ne_one h1
 
   have hn' : (n : IsLocalRing.ResidueField A) = 0 := (mul_eq_zero.mp hsum).resolve_right htne
-  haveI hchar : CharP (IsLocalRing.ResidueField A) q := by
+  have hchar : CharP (IsLocalRing.ResidueField A) q := by
     rw [CharP.charP_iff_prime_eq_zero hq]
     have hqA : ((q : A) : AlgebraicClosure ℚ) ∈ A.nonunits := by simp at hA ⊢; exact hA
     have hmax : (q : A) ∈ IsLocalRing.maximalIdeal A := A.coe_mem_nonunits_iff.mp hqA

@@ -1,6 +1,3 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModel.AffineDilatation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.AffineDilatation.RegularGenerator
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.AffineDilatation.UniversalProperty
 section
@@ -276,7 +273,7 @@ theorem exists_of_eq (ha : a ∈ I) (φ : D →ₐ[A] D') (x₁ x₂ : D) (h : �
 
 theorem isLocalization (ha : a ∈ I) (φ : D →ₐ[A] D') :
     @IsLocalization _ _ (Algebra.algebraMapSubmonoid D M) D' _ φ.toRingHom.toAlgebra := by
-  letI : Algebra D D' := φ.toRingHom.toAlgebra
+  let : Algebra D D' := φ.toRingHom.toAlgebra
   have hφ : ∀ x : D, algebraMap D D' x = φ x := fun _ => rfl
   refine (isLocalization_iff _ _).2 ⟨?_, ?_, ?_⟩
   · rintro ⟨_, m, hm, rfl⟩

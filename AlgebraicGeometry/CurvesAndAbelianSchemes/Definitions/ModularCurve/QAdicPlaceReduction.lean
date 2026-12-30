@@ -1,6 +1,4 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModularCurve.QAdicPlace
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModularCurve.ModularFunctionField
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.ModularCurve.JExpansionLeadingCoefficient
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.ModularCurve.JExpansionPowerOrder
 

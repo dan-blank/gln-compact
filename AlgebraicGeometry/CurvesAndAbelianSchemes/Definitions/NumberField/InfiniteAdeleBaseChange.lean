@@ -1,4 +1,3 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NumberField.InfinitePlaceExtension
 
 open NumberField TensorProduct

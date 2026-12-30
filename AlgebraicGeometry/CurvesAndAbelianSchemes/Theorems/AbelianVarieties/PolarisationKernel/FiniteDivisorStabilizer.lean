@@ -1,21 +1,11 @@
-import Mathlib
-import ForMathlib.Compatibility.Declarations
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.MonoidalLocalization
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionZeroSchemeBasic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ZeroScheme.VanishingIffSupportMonoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionsTensorBasic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.InternalHomSectionsBasic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.TrivialisationMonoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ZeroScheme.CoefficientIdealMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.ExistsFrameMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.IsoOfFramesMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SheavesOfModules.MorphismGluing
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ZeroScheme.GenericPointNotInSupportMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.DimensionTheory.AlgebraicHartogs
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ZeroScheme.IdealPullbackMonoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationPicZero
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisedAbelianScheme
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.GroupObject
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.AbelianSchemes.JacobianIntegralOverField
@@ -37,7 +27,7 @@ theorem solution
       (Scheme.Modules.pullbackSection z s = 0 ↔ Scheme.Modules.pullbackSection (z ≫ T) s = 0)) :
     T.base ⁻¹' ((Scheme.Modules.zeroSchemeIdeal s).support : Set X) =
       ((Scheme.Modules.zeroSchemeIdeal s).support : Set X) := by
-  haveI : JacobsonSpace X := LocallyOfFiniteType.jacobsonSpace f
+  have : JacobsonSpace X := LocallyOfFiniteType.jacobsonSpace f
   have hZ : IsClosed ((Scheme.Modules.zeroSchemeIdeal s).support : Set X) :=
     (Scheme.Modules.zeroSchemeIdeal s).support.isClosed
   have hTZ : IsClosed (T.base ⁻¹' ((Scheme.Modules.zeroSchemeIdeal s).support : Set X)) :=
@@ -377,7 +367,7 @@ lemma localMap_eq [IsIntegral X] {M M' : X.Modules} (s : 𝟙_ X.Modules ⟶ M) 
     rcases (W : Set X).eq_empty_or_nonempty with hW | hW
     · obtain rfl : W = ⊥ := SetLike.ext' hW
       exact Subsingleton.elim _ _
-    · haveI : Nonempty W := hW.to_subtype
+    · have : Nonempty W := hW.to_subtype
       have haW0 : aW ≠ 0 := fun h0 =>
         ha₁ (map_injective_of_isIntegral X (homOfLE h₁) (by rw [map_zero]; exact h0))
       exact (mul_eq_zero.mp hdiff).resolve_left haW0
@@ -425,7 +415,7 @@ theorem solution
 
   have hu : ∀ x : X, ∃ u : Γ(X, (V x).1), IsUnit u ∧ a' x = u * a x := by
     intro x
-    haveI := hne x
+    have := hne x
     have hsp : Ideal.span {a x} = Ideal.span {a' x} := by rw [← hZ x, ← hZ' x, h]
     obtain ⟨v, hv⟩ := Ideal.span_singleton_eq_span_singleton.mp hsp
     exact ⟨v, v.isUnit, by rw [← hv, mul_comm]⟩
@@ -463,7 +453,7 @@ theorem solution
     have key := localMap_smul (e x) (he x) (e' x) (u x) (le_refl _) (1 : Γ(X, (V x).1))
     simp only [one_smul, one_mul, mod_map_id, ring_map_id] at key
     exact key
-  haveI : IsIso F := Scheme.Modules.isIso_of_isFrameOn_of_iSup_eq_top_monoidalV2 F
+  have : IsIso F := Scheme.Modules.isIso_of_isFrameOn_of_iSup_eq_top_monoidalV2 F
     (fun x : X => (V x).1) hcov (fun x => e x) (fun x => u x • e' x) (fun x => he x)
     (fun x => isFrameOn_smul (he' x) (hu x)) hFe
   exact ⟨asIso F⟩
@@ -509,16 +499,16 @@ theorem ideal_map_ringEquiv_eq {R : Type*} [CommRing R] [IsLocalRing R] [IsNoeth
   · subst hJ; exact Ideal.map_bot
 
   have hm : (IsLocalRing.maximalIdeal R).map (e : R →+* R) = IsLocalRing.maximalIdeal R := by
-    haveI : (IsLocalRing.maximalIdeal R).IsMaximal := IsLocalRing.maximalIdeal.isMaximal R
+    have : (IsLocalRing.maximalIdeal R).IsMaximal := IsLocalRing.maximalIdeal.isMaximal R
     exact IsLocalRing.eq_maximalIdeal (Ideal.map_isMaximal_of_equiv e)
   by_cases hf : IsField R
   ·
-    haveI := (Ring.isField_iff_isSimpleOrder_ideal.mp hf)
+    have := (Ring.isField_iff_isSimpleOrder_ideal.mp hf)
     rcases eq_bot_or_eq_top J with h | h
     · exact absurd h hJ
     · subst h; exact Ideal.map_top _
   ·
-    haveI : Ring.KrullDimLE 1 R := Ring.krullDimLE_iff.mpr hdim
+    have : Ring.KrullDimLE 1 R := Ring.krullDimLE_iff.mpr hdim
     have hmne : IsLocalRing.maximalIdeal R ≠ ⊥ := fun h =>
       hf (IsLocalRing.isField_iff_maximalIdeal_eq.mpr h)
     have hex : ∃! P : Ideal R, P ≠ ⊥ ∧ P.IsPrime :=
@@ -613,8 +603,8 @@ theorem solution
 
   set φ : X.presheaf.stalk x ⟶ X.presheaf.stalk x :=
     eqToHom (congrArg X.presheaf.stalk hx.symm) ≫ σ.hom.stalkMap x with hφ
-  haveI : IsIso (σ.hom.stalkMap x) := inferInstance
-  haveI : IsIso φ := by rw [hφ]; infer_instance
+  have : IsIso (σ.hom.stalkMap x) := inferInstance
+  have : IsIso φ := by rw [hφ]; infer_instance
   have := ideal_map_ringEquiv_eq hdim (asIso φ).commRingCatIsoToRingEquiv (stalkIdeal I U x hxU)
   exact this
 end S_AlgebraicGeometry_Scheme_IdealSheafData_map_germ_ideal_comap_eq_of_base_eq_of_ringKrullDim_le_one
@@ -704,24 +694,24 @@ theorem solution
       (Scheme.Modules.zeroSchemeIdeal s).ideal U = (Scheme.Modules.zeroSchemeIdeal s').ideal U := by
     intro U x₀ hx₀ τ τ'
     have hU : IsAffineOpen (U : X.Opens) := U.2
-    haveI : Nonempty (U : X.Opens) := ⟨⟨x₀, hx₀⟩⟩
-    haveI : IsDomain Γ(X, U) := IsIntegral.component_integral (U : X.Opens)
-    haveI : IsNoetherianRing Γ(X, U) := IsLocallyNoetherian.component_noetherian U
+    have : Nonempty (U : X.Opens) := ⟨⟨x₀, hx₀⟩⟩
+    have : IsDomain Γ(X, U) := IsIntegral.component_integral (U : X.Opens)
+    have : IsNoetherianRing Γ(X, U) := IsLocallyNoetherian.component_noetherian U
 
     have hmemU : ∀ P : PrimeSpectrum Γ(X, U), hU.fromSpec.base P ∈ (U : X.Opens) := fun P => by
       have : hU.fromSpec.base P ∈ Set.range hU.fromSpec.base := ⟨P, rfl⟩
       rwa [hU.range_fromSpec] at this
 
-    haveI : IsIntegrallyClosed Γ(X, U) := by
+    have : IsIntegrallyClosed Γ(X, U) := by
       apply IsIntegrallyClosed.of_localization_maximal
       intro p _ hp
       let P : PrimeSpectrum Γ(X, U) := ⟨p, hp.isPrime⟩
       let y : X := hU.fromSpec.base P
       have hy : y ∈ (U : X.Opens) := hmemU P
-      letI : Algebra Γ(X, U) (X.presheaf.stalk y) := TopCat.Presheaf.algebra_section_stalk X.presheaf ⟨y, hy⟩
-      haveI : IsLocalization.AtPrime (X.presheaf.stalk y) p := hU.isLocalization_stalk' P hy
-      haveI := (hX y).1
-      haveI := (hX y).2
+      let : Algebra Γ(X, U) (X.presheaf.stalk y) := TopCat.Presheaf.algebra_section_stalk X.presheaf ⟨y, hy⟩
+      have : IsLocalization.AtPrime (X.presheaf.stalk y) p := hU.isLocalization_stalk' P hy
+      have := (hX y).1
+      have := (hX y).2
       exact IsIntegrallyClosed.of_equiv
         (IsLocalization.algEquiv p.primeCompl (X.presheaf.stalk y) (Localization.AtPrime p)).toRingEquiv
 
@@ -749,8 +739,8 @@ theorem solution
       let P : PrimeSpectrum Γ(X, U) := ⟨p, ‹_›⟩
       let y : X := hU.fromSpec.base P
       have hy : y ∈ (U : X.Opens) := hmemU P
-      letI : Algebra Γ(X, U) (X.presheaf.stalk y) := TopCat.Presheaf.algebra_section_stalk X.presheaf ⟨y, hy⟩
-      haveI : IsLocalization.AtPrime (X.presheaf.stalk y) p := hU.isLocalization_stalk' P hy
+      let : Algebra Γ(X, U) (X.presheaf.stalk y) := TopCat.Presheaf.algebra_section_stalk X.presheaf ⟨y, hy⟩
+      have : IsLocalization.AtPrime (X.presheaf.stalk y) p := hU.isLocalization_stalk' P hy
       have hdim : ringKrullDim (X.presheaf.stalk y) ≤ 1 := by
         rw [IsLocalization.AtPrime.ringKrullDim_eq_height p (X.presheaf.stalk y)]
         exact_mod_cast hp
@@ -842,14 +832,14 @@ theorem eq_genericPoint_of_specializes_of_ne {X : Scheme.{u}} [IsIntegral X] {η
     intro h; apply hne; rw [← hfx, ← hfη, h]
   have hlt : pη.asIdeal < px.asIdeal := lt_of_le_of_ne hle (fun h => hne' (PrimeSpectrum.ext h))
 
-  letI := X.presheaf.algebra_section_stalk (⟨x, hxU⟩ : U)
-  haveI : IsLocalization.AtPrime (X.presheaf.stalk x) px.asIdeal := hU.isLocalization_stalk ⟨x, hxU⟩
-  haveI : Nonempty U := ⟨⟨x, hxU⟩⟩
+  let := X.presheaf.algebra_section_stalk (⟨x, hxU⟩ : U)
+  have : IsLocalization.AtPrime (X.presheaf.stalk x) px.asIdeal := hU.isLocalization_stalk ⟨x, hxU⟩
+  have : Nonempty U := ⟨⟨x, hxU⟩⟩
   have hhx : ringKrullDim (X.presheaf.stalk x) = px.asIdeal.height :=
     IsLocalization.AtPrime.ringKrullDim_eq_height px.asIdeal (X.presheaf.stalk x)
   have hpx1 : px.asIdeal.height ≤ 1 := by
     have := hdim; rw [hhx] at this; exact_mod_cast this
-  haveI : px.asIdeal.FiniteHeight :=
+  have : px.asIdeal.FiniteHeight :=
     Ideal.finiteHeight_iff_lt.mpr (Or.inr (lt_of_le_of_lt hpx1 (by simp)))
   have hpη : pη.asIdeal.height < 1 := lt_of_lt_of_le (Ideal.height_strict_mono_of_isPrime_of_isPrime hlt) hpx1
   have hpη0 : pη.asIdeal.height = 0 := ENat.lt_one_iff_eq_zero.mp hpη
@@ -1019,9 +1009,9 @@ theorem solution
         exact this
       rw [h2] at h1
       exact eq_of_closure_singleton_eq h1
-    haveI : IsNoetherianRing (X.presheaf.stalk x) := inferInstance
-    haveI : IsDomain (X.presheaf.stalk x) := (hX x).1
-    haveI : IsIntegrallyClosed (X.presheaf.stalk x) := (hX x).2
+    have : IsNoetherianRing (X.presheaf.stalk x) := inferInstance
+    have : IsDomain (X.presheaf.stalk x) := (hX x).1
+    have : IsIntegrallyClosed (X.presheaf.stalk x) := (hX x).2
     exact (AlgebraicGeometry.Scheme.IdealSheafData.map_germ_ideal_comap_eq_of_base_eq_of_ringKrullDim_le_one
       I σ x hfix hdim U hxU).symm
   · have hxD' : x ∉ (I.comap σ.hom).support := by
@@ -1221,11 +1211,11 @@ theorem TIso_inv [GrpObj (Over.mk f)] (x : Over.mk (𝟙 (Spec (CommRingCat.of k
 theorem left_rightTranslation_eq_translate (L : RelativeGroupLaw k f) (x : Over.mk (𝟙 (Spec (CommRingCat.of k))) ⟶ Over.mk f) :
     letI : GrpObj (Over.mk f) := L.grpObjOverMk
     (rt (Over.mk f) x).left = L.translate (overHomToSchemeHomOver x) := by
-  letI : GrpObj (Over.mk f) := L.grpObjOverMk
+  let : GrpObj (Over.mk f) := L.grpObjOverMk
   have h := congrArg Subtype.val (L.overHomEquivSchemeHomOver_mul (Over.mk f) (𝟙 (Over.mk f))
     (CartesianMonoidalCategory.toUnit (Over.mk f) ≫ x))
   have hw : (CartesianMonoidalCategory.toUnit (Over.mk f)).left = f := by
-    simpa using Over.w (CartesianMonoidalCategory.toUnit (Over.mk f))
+    simp
   have hx : x.left ≫ f = 𝟙 _ := by
     simpa using Over.w x
   have e1 : overHomEquivSchemeHomOver (Over.mk f) f (𝟙 (Over.mk f)) =
@@ -1251,19 +1241,19 @@ theorem solution
     Set.Finite {x : Over.mk (𝟙 (Spec (CommRingCat.of k))) ⟶ Over.mk f |
         ∀ z : Over.mk (𝟙 (Spec (CommRingCat.of k))) ⟶ Over.mk f,
           Scheme.Modules.pullbackSection z.left θ = 0 ↔ Scheme.Modules.pullbackSection (z * x).left θ = 0} := by
-  letI inst : GrpObj (Over.mk f) := L.grpObjOverMk
+  let inst : GrpObj (Over.mk f) := L.grpObjOverMk
 
-  haveI : IsIntegral A := hA.isIntegral_of_field
-  haveI hsm : Smooth f := hA.smooth
-  haveI : IsProper f := hA.proper
-  haveI : LocallyOfFiniteType f := inferInstance
-  haveI : IsLocallyNoetherian A := LocallyOfFiniteType.isLocallyNoetherian f
-  haveI : CompactSpace A := QuasiCompact.compactSpace_of_compactSpace f
-  haveI : IsNoetherian A := {}
+  have : IsIntegral A := hA.isIntegral_of_field
+  have hsm : Smooth f := hA.smooth
+  have : IsProper f := hA.proper
+  have : LocallyOfFiniteType f := inferInstance
+  have : IsLocallyNoetherian A := LocallyOfFiniteType.isLocallyNoetherian f
+  have : CompactSpace A := QuasiCompact.compactSpace_of_compactSpace f
+  have : IsNoetherian A := {}
   have hX : ∀ x : A, IsDomain (A.presheaf.stalk x) ∧ IsIntegrallyClosed (A.presheaf.stalk x) := by
     have e : Γ(Spec (CommRingCat.of k), ⊤) ≃+* k := (Scheme.ΓSpecIso (CommRingCat.of k)).commRingCatIsoToRingEquiv
     have hF : IsField Γ(Spec (CommRingCat.of k), ⊤) := e.toMulEquiv.isField (Field.toIsField k)
-    letI : Field Γ(Spec (CommRingCat.of k), ⊤) := hF.toField
+    let : Field Γ(Spec (CommRingCat.of k), ⊤) := hF.toField
     exact AlgebraicGeometry.Smooth.isDomain_and_isIntegrallyClosed_stalk f
 
   set S : Set (Over.mk (𝟙 (Spec (CommRingCat.of k))) ⟶ Over.mk f) :=
@@ -1294,12 +1284,12 @@ theorem solution
     rwa [heq] at hm
 
   by_contra hinf
-  haveI : Infinite S := Set.infinite_coe_iff.mpr hinf
-  haveI : Finite Comp := hCompfin.to_subtype
+  have : Infinite S := Set.infinite_coe_iff.mpr hinf
+  have : Finite Comp := hCompfin.to_subtype
   let Φ : S → (Comp → Comp) := fun x C => ⟨(rt (Over.mk f) x.1).left.base '' C.1, hperm x.1 x.2 C.1 C.2⟩
   obtain ⟨π, hπ⟩ := Finite.exists_infinite_fiber Φ
   obtain ⟨x₀, hx₀⟩ := (Set.infinite_coe_iff.mp hπ).nonempty
-  haveI : Finite (kernelPts f L 𝓜) := hK.to_subtype
+  have : Finite (kernelPts f L 𝓜) := hK.to_subtype
 
   have key : ∀ x : S, Φ x = π → overHomToSchemeHomOver (x.1 * x₀.1⁻¹) ∈ kernelPts f L 𝓜 := by
     intro x hxπ

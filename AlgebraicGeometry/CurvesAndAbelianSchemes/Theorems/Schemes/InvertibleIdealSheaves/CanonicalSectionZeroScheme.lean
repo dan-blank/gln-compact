@@ -1,12 +1,8 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionZeroScheme
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.InternalHomSections
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.RelativeCartierDivisor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ZeroScheme.CoefficientIdeal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IdealSheaves.ModuleInclusionRange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.BraidEvaluationAndBidualIso
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleIdealSheaves.InverseModuleInvertible
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleIdealSheaves.ModuleInvertible
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_ofUnitSection_sectionDual_app
 
@@ -169,7 +165,7 @@ variable {X : Scheme.{u}}
 theorem zeroSchemeIdeal_invModuleSection {I : X.IdealSheafData} (hI : I.IsInvertible) :
     zeroSchemeIdeal I.invModuleSection = I := by
   have hM : Scheme.Modules.IsInvertible I.invModule := hI.isInvertible_invModule
-  haveI hj : IsIso (InvModuleSectionZeroScheme.toBidual I.module) :=
+  have hj : IsIso (InvModuleSectionZeroScheme.toBidual I.module) :=
     (hI.isInvertible_module.isIso_ev_app_and_isIso_curry_braiding_ev).2
   have hcomp : InvModuleSectionZeroScheme.toBidual I.module ≫ sectionDual I.invModuleSection = I.moduleι :=
     InvModuleSectionZeroScheme.toBidual_comp_pre_app_comp_unitIsoSelf_hom I.moduleι

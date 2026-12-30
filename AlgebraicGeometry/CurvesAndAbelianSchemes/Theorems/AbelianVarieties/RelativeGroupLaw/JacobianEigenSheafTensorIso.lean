@@ -1,16 +1,6 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.MonoidalLocalization
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.TensorPower
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionsTensorBasic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawKernel
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawTranslation
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.MultiplicationEigensections
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Constructions
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.OfModules
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.AffineCriterion
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.IsoOfFramesMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.TensorSectionsMonoidal
@@ -328,7 +318,7 @@ theorem solution
     (EigenSheafTensor.pairing L n hG N₁ N₂ N₃ φ₁ φ₂ ψ₃) (fun i s t => EigenSheafTensor.map_pairing L n hG N₁ N₂ N₃ φ₁ φ₂ ψ₃ i s t)
 
   choose V hV s t hst using hfr
-  haveI : IsIso ν := by
+  have : IsIso ν := by
     refine AlgebraicGeometry.Scheme.Modules.isIso_of_isFrameOn_of_iSup_eq_top_monoidalV2 ν (fun y : A => (V y).1) ?_
       (fun y => Scheme.Modules.tensorSections (EigenSheafTensor.secOf L n hG N₁ ψ₁ (V y).1 (s y)) (EigenSheafTensor.secOf L n hG N₂ ψ₂ (V y).1 (t y)))
       (fun y => EigenSheafTensor.secOf L n hG N₃ ψ₃ (V y).1 (L.eigenMul n hG (s y) (t y))) ?_ ?_ ?_

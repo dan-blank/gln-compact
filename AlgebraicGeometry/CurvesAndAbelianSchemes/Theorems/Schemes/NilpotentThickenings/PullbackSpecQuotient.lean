@@ -89,7 +89,7 @@ theorem solution
     ∃ ε : Spec (CommRingCat.of (Γ(P, D) ⧸ (RingHom.ker π).map (algebraMap T' Γ(P, D)))) ≅ ↑(G ⁻¹ᵁ D),
       ε.hom ≫ G ∣_ D ≫ hD.isoSpec.hom =
         Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk ((RingHom.ker π).map (algebraMap T' Γ(P, D))))) := by
-  letI inst := Scheme.TwoAffineOpenCover.algebraOfHom p D
+  let inst := Scheme.TwoAffineOpenCover.algebraOfHom p D
   refine ⟨PullbackSpecQuotient.isNilpotent_map _ hker, ?_⟩
 
   have hφ : CommRingCat.ofHom (algebraMap T' Γ(P, D)) =

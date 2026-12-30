@@ -1,4 +1,3 @@
-import Mathlib
 
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Hom
 
@@ -31,7 +30,7 @@ def homSub (U : V.Opens) : Submodule R (HomPi F G U) where
   smul_mem' r {φ} hφ := by
     refine ⟨fun W a x => ?_, fun W W' h x => ?_⟩
     · simp only [Pi.smul_apply, LinearMap.smul_apply, hφ.1]
-      letI := Scheme.TwoAffineOpenCover.algebraOfHom π W.1.1
+      let := Scheme.TwoAffineOpenCover.algebraOfHom π W.1.1
       rw [← algebraMap_smul (A := Γ(V, W.1.1)) r (a • φ W x), ← algebraMap_smul (A := Γ(V, W.1.1)) r (φ W x),
         smul_smul, smul_smul, mul_comm]
     · simp only [Pi.smul_apply, LinearMap.smul_apply, hφ.2 W W' h, map_smul]
@@ -42,7 +41,7 @@ theorem mem_homSub_iff (U : V.Opens) (φ : HomPi F G U) :
   Iff.rfl
 
 theorem smul_comm_sections (W : V.Opens) (c : R) (b : Γ(V, W)) (y : G.obj W) : c • (b • y) = b • (c • y) := by
-  letI := Scheme.TwoAffineOpenCover.algebraOfHom π W
+  let := Scheme.TwoAffineOpenCover.algebraOfHom π W
   rw [← algebraMap_smul (A := Γ(V, W)) c (b • y), ← algebraMap_smul (A := Γ(V, W)) c y, smul_smul, smul_smul,
     mul_comm]
 
@@ -100,10 +99,10 @@ def internalHom : OModulePresheaf π where
   module U := inferInstance
   moduleSections U := moduleSectionsHomSub F G U
   isScalarTower U := by
-    letI := Scheme.TwoAffineOpenCover.algebraOfHom π U
+    let := Scheme.TwoAffineOpenCover.algebraOfHom π U
     refine ⟨fun r a φ => ?_⟩
     ext W x
-    letI := Scheme.TwoAffineOpenCover.algebraOfHom π W.1.1
+    let := Scheme.TwoAffineOpenCover.algebraOfHom π W.1.1
     have hr : (V.presheaf.map (homOfLE W.2).op).hom (algebraMap R Γ(V, U) r) = algebraMap R Γ(V, W.1.1) r :=
       (Scheme.TwoAffineOpenCover.restrictAlgHom π W.2).commutes r
     simp only [sections_smul_apply, Algebra.smul_def, mul_smul, Submodule.coe_smul, Pi.smul_apply,

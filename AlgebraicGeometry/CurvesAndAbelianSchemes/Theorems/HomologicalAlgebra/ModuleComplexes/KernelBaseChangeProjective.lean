@@ -45,9 +45,9 @@ theorem solution
     fun a => (TensorProduct.AlgebraTensorModule.cancelBaseChange R A (L a) (L a) C1).restrictScalars A
   let f0 : ∀ a : t, A ⊗[R] C0 →ₗ[A] (L a) ⊗[R] C0 := fun a => (e0 a).toLinearMap ∘ₗ TensorProduct.mk A (L a) (A ⊗[R] C0) 1
   let f1 : ∀ a : t, A ⊗[R] C1 →ₗ[A] (L a) ⊗[R] C1 := fun a => (e1 a).toLinearMap ∘ₗ TensorProduct.mk A (L a) (A ⊗[R] C1) 1
-  haveI hl0 : ∀ a : t, IsLocalizedModule (Submonoid.powers (a : A)) (f0 a) :=
+  have hl0 : ∀ a : t, IsLocalizedModule (Submonoid.powers (a : A)) (f0 a) :=
     fun a => IsLocalizedModule.of_linearEquiv _ _ _
-  haveI hl1 : ∀ a : t, IsLocalizedModule (Submonoid.powers (a : A)) (f1 a) :=
+  have hl1 : ∀ a : t, IsLocalizedModule (Submonoid.powers (a : A)) (f1 a) :=
     fun a => IsLocalizedModule.of_linearEquiv _ _ _
   have hf0 : ∀ (a : t) (x : A) (c : C0), f0 a (x ⊗ₜ c) = algebraMap A (L a) x ⊗ₜ c := by
     intro a x c
@@ -68,7 +68,7 @@ theorem solution
   let eF : ∀ a : t, (L a) ⊗[A] (A ⊗[R] F) ≃ₗ[A] (L a) ⊗[R] F :=
     fun a => (TensorProduct.AlgebraTensorModule.cancelBaseChange R A (L a) (L a) F).restrictScalars A
   let fF : ∀ a : t, A ⊗[R] F →ₗ[A] (L a) ⊗[R] F := fun a => (eF a).toLinearMap ∘ₗ TensorProduct.mk A (L a) (A ⊗[R] F) 1
-  haveI hlF : ∀ a : t, IsLocalizedModule (Submonoid.powers (a : A)) (fF a) :=
+  have hlF : ∀ a : t, IsLocalizedModule (Submonoid.powers (a : A)) (fF a) :=
     fun a => IsLocalizedModule.of_linearEquiv _ _ _
   have hfF : ∀ (a : t) (x : A) (c : F), fF a (x ⊗ₜ c) = algebraMap A (L a) x ⊗ₜ c := by
     intro a x c
@@ -88,9 +88,9 @@ theorem solution
   let φ : ∀ a : t, ↥(LinearMap.ker (δ.baseChange A)) →ₗ[A] ↥(Kl a) := fun a =>
     (LinearEquiv.ofEq _ _ (hkerEq a)).toLinearMap ∘ₗ
       LinearMap.toKerIsLocalized (Submonoid.powers (a : A)) (f0 a) (f1 a) (δ.baseChange A)
-  haveI hlφ : ∀ a : t, IsLocalizedModule (Submonoid.powers (a : A)) (φ a) := by
+  have hlφ : ∀ a : t, IsLocalizedModule (Submonoid.powers (a : A)) (φ a) := by
     intro a
-    haveI := LinearMap.toKerLocalized_isLocalizedModule (L a) (Submonoid.powers (a : A)) (f0 a) (f1 a) (δ.baseChange A)
+    have := LinearMap.toKerLocalized_isLocalizedModule (L a) (Submonoid.powers (a : A)) (f0 a) (f1 a) (δ.baseChange A)
     exact IsLocalizedModule.of_linearEquiv _ _ _
 
   have hgood' : ∀ a : t,
@@ -107,14 +107,14 @@ theorem solution
 
   let ι : ∀ a : t, ↥(Kl a) ≃ₗ[L a] ↥(LinearMap.ker (δ.baseChange (L a))) := fun a =>
     Submodule.restrictScalarsEquiv A (L a) _ (LinearMap.ker (δ.baseChange (L a)))
-  haveI hfinl : ∀ a : t, Module.Finite (L a) ↥(Kl a) := fun a => by
-    haveI := (hgood' a).1
+  have hfinl : ∀ a : t, Module.Finite (L a) ↥(Kl a) := fun a => by
+    have := (hgood' a).1
     exact Module.Finite.equiv (ι a).symm
-  haveI hprojl : ∀ a : t, Module.Projective (L a) ↥(Kl a) := fun a => by
-    haveI := (hgood' a).2.1
+  have hprojl : ∀ a : t, Module.Projective (L a) ↥(Kl a) := fun a => by
+    have := (hgood' a).2.1
     exact Module.Projective.of_equiv (ι a).symm
 
-  haveI hfp : Module.FinitePresentation A ↥(LinearMap.ker (δ.baseChange A)) := by
+  have hfp : Module.FinitePresentation A ↥(LinearMap.ker (δ.baseChange A)) := by
     refine Module.FinitePresentation.of_localizationSpan' (M := ↥(LinearMap.ker (δ.baseChange A))) t ht (Mₚ := fun a => ↥(Kl a)) (Rₚ := L) (fun a => φ a) ?_
     intro a
     exact Module.finitePresentation_of_projective (L a) ↥(Kl a)
@@ -122,8 +122,8 @@ theorem solution
 
   have hflat : Module.Flat A ↥(LinearMap.ker (δ.baseChange A)) := by
     refine Module.flat_of_isLocalized_span (R := A) A ↥(LinearMap.ker (δ.baseChange A)) t ht (fun a => ↥(Kl a)) (fun a => φ a) (fun a => ?_)
-    haveI : Module.Flat (L a) ↥(Kl a) := Module.Flat.of_projective
-    haveI : Module.Flat A (L a) := IsLocalization.flat (L a) (Submonoid.powers (a : A))
+    have : Module.Flat (L a) ↥(Kl a) := Module.Flat.of_projective
+    have : Module.Flat A (L a) := IsLocalization.flat (L a) (Submonoid.powers (a : A))
     exact Module.Flat.trans A (L a) ↥(Kl a)
   have hproj : Module.Projective A ↥(LinearMap.ker (δ.baseChange A)) := by
     exact Module.Flat.projective_of_finitePresentation (R := A) (M := ↥(LinearMap.ker (δ.baseChange A)))

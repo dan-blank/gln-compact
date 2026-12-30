@@ -1,14 +1,6 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModuleDescent.OpenCoverEssentiallySurjective
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisedAbelianScheme
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Gluing.ChartOverlapPullback
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheaf.IsoOfLocallyIsoRigidified
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheaf.EndomorphismIsScalar
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModulePullback.ScalarEndomorphism
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheaf.FaithfulScalarAction
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheaf.RigidifiedIsoUnique
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModulePullback.TrivializationCompatibility
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_exists_forall_pullback_iso_of_cocycle
@@ -245,7 +237,7 @@ theorem descentHom_comp (hc : Cocycle ι M φ) {i₁ i₂ i₃ : I} {T : Scheme.
     simpa only [Category.assoc, eqToHom_trans, eqToHom_refl, Category.comp_id] using this
   simp only [Category.assoc]
   rw [eqToHom_trans_assoc, reassoc_of% key]
-  simp only [Category.assoc, eqToHom_trans, eqToHom_trans_assoc]
+  simp only [eqToHom_trans, eqToHom_trans_assoc]
 
 theorem descentHom_fst_snd (i j : I) (w : Limits.pullback.fst (ι i) (ι j) ≫ ι i = Limits.pullback.snd (ι i) (ι j) ≫ ι j) :
     homD ι M φ i j (Limits.pullback.fst (ι i) (ι j)) (Limits.pullback.snd (ι i) (ι j)) w = (φ i j).hom := by
@@ -313,7 +305,7 @@ theorem solution
             (Scheme.Modules.pullback (Limits.pullback.snd (ι i) (ι j))).mapIso (ψ j) := by
   have hc : Cocycle ι M φ := hcocycle
   let D : (Mdl.{u}).DescentData ι := datum ι M φ hc
-  haveI hsurj : ((Mdl.{u}).toDescentData ι).EssSurj :=
+  have hsurj : ((Mdl.{u}).toDescentData ι).EssSurj :=
     AlgebraicGeometry.Scheme.Modules.toDescentData_essSurj_of_openCover ι
       (fun y => by obtain ⟨i, x, hx⟩ := hι y; exact ⟨i, x, hx⟩)
   let Mg : Y.Modules := ((Mdl.{u}).toDescentData ι).objPreimage D
@@ -345,7 +337,7 @@ theorem solution
   simp only [Scheme.Modules.pullbackCongr, eqToIso_refl, Iso.refl_hom, NatTrans.id_app, Category.comp_id] at hcomm
   rw [← cancel_epi ((Scheme.Modules.pullbackComp (Limits.pullback.fst (ι i) (ι j)) (ι i)).hom.app Mg),
     Iso.hom_inv_id_app_assoc]
-  first | exact hcomm | simpa [Scheme.Modules.pullbackCongr] using hcomm | (simp [Scheme.Modules.pullbackCongr] at hcomm; exact hcomm)
+  first | exact hcomm
 end S_AlgebraicGeometry_Scheme_Modules_exists_forall_pullback_iso_of_cocycle
 end FermatProofs
 end
@@ -475,7 +467,7 @@ theorem solution
     set L' := Localization.Away r' with hL'
     obtain ⟨b, hb⟩ : ∃ b : B, Associated (algebraMap B C b) r' :=
       ⟨(IsLocalization.Away.sec t₀ r').1, IsLocalization.Away.associated_sec_fst t₀ r'⟩
-    haveI : IsLocalization.Away (t₀ * b) (Localization.Away r') := IsLocalization.Away.mul_of_associated t₀ b r' hb
+    have : IsLocalization.Away (t₀ * b) (Localization.Away r') := IsLocalization.Away.mul_of_associated t₀ b r' hb
 
     have hsq1 := IsPullback.of_hasPullback f' (Spec.map (CommRingCat.ofHom (algebraMap C (Localization.Away r'))))
     have norms_le_uniformBound := IsPullback.paste_horiz hsq1 hsq
@@ -546,18 +538,18 @@ theorem solution
 
   let D' := Localization.Away (algebraMap S C (r l))
   let D'' := Localization.Away (algebraMap S (B l) (r i * r j))
-  haveI : IsLocalization.Away (r i * r j * r l) D' := inferInstance
-  haveI : IsLocalization.Away (r i * r j * r l) D'' := inferInstance
+  have : IsLocalization.Away (r i * r j * r l) D' := inferInstance
+  have : IsLocalization.Away (r i * r j * r l) D'' := inferInstance
   let eD : D' ≃ₐ[S] Localization.Away (r i * r j * r l) := IsLocalization.algEquiv (Submonoid.powers (r i * r j * r l)) D' _
   let eD2 : D'' ≃ₐ[S] Localization.Away (r i * r j * r l) := IsLocalization.algEquiv (Submonoid.powers (r i * r j * r l)) D'' _
   let c : C →ₐ[S] Localization.Away (r i * r j * r l) := eD.toAlgHom.comp (IsScalarTower.toAlgHom S C D')
   let σ : B l →ₐ[S] Localization.Away (r i * r j * r l) := eD2.toAlgHom.comp (IsScalarTower.toAlgHom S (B l) D'')
   let τ : B i →ₐ[S] Localization.Away (r i * r j * r l) := c.comp ρ₁
-  letI algC : Algebra C (Localization.Away (r i * r j * r l)) := c.toRingHom.toAlgebra
-  letI algL : Algebra (B l) (Localization.Away (r i * r j * r l)) := σ.toRingHom.toAlgebra
-  letI algI : Algebra (B i) (Localization.Away (r i * r j * r l)) := τ.toRingHom.toAlgebra
-  letI algIC : Algebra (B i) C := ρ₁.toRingHom.toAlgebra
-  haveI : IsScalarTower (B i) C (Localization.Away (r i * r j * r l)) := IsScalarTower.of_algebraMap_eq (fun x => rfl)
+  let algC : Algebra C (Localization.Away (r i * r j * r l)) := c.toRingHom.toAlgebra
+  let algL : Algebra (B l) (Localization.Away (r i * r j * r l)) := σ.toRingHom.toAlgebra
+  let algI : Algebra (B i) (Localization.Away (r i * r j * r l)) := τ.toRingHom.toAlgebra
+  let algIC : Algebra (B i) C := ρ₁.toRingHom.toAlgebra
+  have : IsScalarTower (B i) C (Localization.Away (r i * r j * r l)) := IsScalarTower.of_algebraMap_eq (fun x => rfl)
   have hawayC : IsLocalization.Away (algebraMap S C (r l)) (Localization.Away (r i * r j * r l)) := by
     let h : D' ≃ₐ[C] Localization.Away (r i * r j * r l) := AlgEquiv.ofRingEquiv (f := eD.toRingEquiv) (fun x => rfl)
     exact IsLocalization.isLocalization_of_algEquiv (Submonoid.powers (algebraMap S C (r l))) h
@@ -566,7 +558,7 @@ theorem solution
     exact IsLocalization.isLocalization_of_algEquiv (Submonoid.powers (algebraMap S (B l) (r i * r j))) h
 
   have hτ : IsLocalization.Away (algebraMap S (B i) (r j * r l)) (Localization.Away (r i * r j * r l)) := by
-    haveI := hloc
+    have := hloc
     have h2 : IsLocalization.Away (algebraMap (B i) C (algebraMap S (B i) (r l))) (Localization.Away (r i * r j * r l)) := by
       have : algebraMap (B i) C (algebraMap S (B i) (r l)) = algebraMap S C (r l) := ρ₁.commutes (r l)
       rw [this]; exact hawayC
@@ -575,7 +567,7 @@ theorem solution
 
   have hpo : IsPushout (CommRingCat.ofHom (algebraMap S (B l))) (CommRingCat.ofHom (algebraMap S C))
       (CommRingCat.ofHom (algebraMap (B l) (Localization.Away (r i * r j * r l)))) (CommRingCat.ofHom c.toRingHom) := by
-    haveI := hawayL
+    have := hawayL
     refine CommRingCat.isPushout_of_isLocalization (algebraMap S (B l)) c.toRingHom ?_ (Submonoid.powers (r i * r j))
     exact RingHom.ext fun s => (c.commutes s).trans (σ.commutes s).symm
   have hbot : IsPullback (Spec.map (CommRingCat.ofHom c.toRingHom)) (Spec.map (CommRingCat.ofHom σ.toRingHom))
@@ -758,8 +750,8 @@ theorem solution
         ((pullback.snd (fP i j) (Spec.map (CommRingCat.ofHom
           (algebraMap (Localization.Away (r i * r j)) (Localization.Away r'))))).appTop).hom := by
     intro i j
-    letI : Algebra (B i) (Localization.Away (r i * r j)) := (ρ₁ i j).toRingHom.toAlgebra
-    haveI : IsLocalization.Away (algebraMap S (B i) (r j)) (Localization.Away (r i * r j)) := hloc i j
+    let : Algebra (B i) (Localization.Away (r i * r j)) := (ρ₁ i j).toRingHom.toAlgebra
+    have : IsLocalization.Away (algebraMap S (B i) (r j)) (Localization.Away (r i * r j)) := hloc i j
     exact AlgebraicGeometry.Scheme.exists_section_and_surjective_appTop_of_isPullback_of_isLocalization_away
       (algebraMap S (B i) (r j)) (f' i) (e i) (he i) (hΓ i) (fP i j) (Limits.pullback.fst (ι i) (ι j)) (hsqP i j)
   choose eP heP1 heP3 heP5 heP6 using hE
@@ -1257,8 +1249,8 @@ theorem chain_hom {Y : Scheme.{u}} {I : Type u} {X : I → Scheme.{u}} (ι : ∀
     simp only [Iso.trans_hom, Iso.symm_hom, Functor.mapIso_hom, Iso.app_hom, Iso.app_inv, Category.assoc,
       Scheme.Modules.pullbackCongr, eqToIso_refl, Iso.refl_hom, NatTrans.id_app, Category.id_comp, Category.comp_id]
   · rw [pullHom_eq]
-    simp only [Iso.trans_hom, Iso.symm_hom, Functor.mapIso_hom, Iso.app_hom, Iso.app_inv, Category.assoc,
-      Scheme.Modules.pullbackCongr, eqToIso_refl, Iso.refl_hom, NatTrans.id_app, Category.id_comp, Category.comp_id]
+    simp only [Iso.trans_hom, Iso.symm_hom, Functor.mapIso_hom, Iso.app_hom, Iso.app_inv,
+      Scheme.Modules.pullbackCongr, eqToIso_refl, Iso.refl_hom, NatTrans.id_app, Category.comp_id]
 
 end R3
 
@@ -1867,7 +1859,7 @@ theorem solution
             congrArg (fun z => (Scheme.Modules.pullback eT).mapIso ((Scheme.Modules.pullbackComp p1 (Limits.pullback.snd (ι i) (ι j))).app (M j) ≪≫ (Scheme.Modules.pullbackCongr (Limits.pullback.condition)).app (M j) ≪≫ ((Scheme.Modules.pullbackComp p2 (Limits.pullback.fst (ι j) (ι l))).app (M j)).symm) ≪≫ ((RigidifiedChartCocycle.NF eT p2 (Limits.pullback.fst (ι j) (ι l)) (M j) (e j) ρj (u₂₃ ≫ Spec.map (CommRingCat.ofHom (ρ₁ j l).toRingHom)) P₂' ≪≫ Iso.symm z) ≪≫ (Scheme.Modules.pullback eT).mapIso ((Scheme.Modules.pullbackComp p2 (Limits.pullback.snd (ι j) (ι l))).app (M l) ≪≫ (Scheme.Modules.pullbackCongr h₃.symm).app (M l) ≪≫ ((Scheme.Modules.pullbackComp π₁₃ (Limits.pullback.snd (ι i) (ι l))).app (M l)).symm))) c_l
         _ = ((Scheme.Modules.pullback eT).mapIso ((Scheme.Modules.pullbackComp p1 (Limits.pullback.snd (ι i) (ι j))).app (M j) ≪≫ (Scheme.Modules.pullbackCongr (Limits.pullback.condition)).app (M j) ≪≫ ((Scheme.Modules.pullbackComp p2 (Limits.pullback.fst (ι j) (ι l))).app (M j)).symm) ≪≫ RigidifiedChartCocycle.NF eT p2 (Limits.pullback.fst (ι j) (ι l)) (M j) (e j) ρj (u₂₃ ≫ Spec.map (CommRingCat.ofHom (ρ₁ j l).toRingHom)) P₂') ≪≫ (RigidifiedChartCocycle.NF eT π₁₃ (Limits.pullback.snd (ι i) (ι l)) (M l) (e l) ρl (u₁₃ ≫ Spec.map (CommRingCat.ofHom (ρ₂ i l).toRingHom)) P₃').symm := by
             simp only [Iso.trans_symm, Iso.trans_assoc, Iso.symm_self_id, Iso.trans_refl]
-            try (dsimp only [Functor.comp_obj]); try rfl
+            try (dsimp only [Functor.comp_obj])
     have h23 : (Scheme.Modules.pullback eT).mapIso (((Scheme.Modules.pullbackComp p1 (Limits.pullback.snd (ι i) (ι j))).app (M j) ≪≫ (Scheme.Modules.pullbackCongr (Limits.pullback.condition)).app (M j) ≪≫ ((Scheme.Modules.pullbackComp p2 (Limits.pullback.fst (ι j) (ι l))).app (M j)).symm) ≪≫ ((Scheme.Modules.pullback p2).mapIso (φ j l)) ≪≫ ((Scheme.Modules.pullbackComp p2 (Limits.pullback.snd (ι j) (ι l))).app (M l) ≪≫ (Scheme.Modules.pullbackCongr h₃.symm).app (M l) ≪≫ ((Scheme.Modules.pullbackComp π₁₃ (Limits.pullback.snd (ι i) (ι l))).app (M l)).symm)) = RigidifiedChartCocycle.NF eT p1 (Limits.pullback.snd (ι i) (ι j)) (M j) (e j) ρj (u₁₂ ≫ Spec.map (CommRingCat.ofHom (ρ₂ i j).toRingHom)) P₂ ≪≫ (RigidifiedChartCocycle.NF eT π₁₃ (Limits.pullback.snd (ι i) (ι l)) (M l) (e l) ρl (u₁₃ ≫ Spec.map (CommRingCat.ofHom (ρ₂ i l).toRingHom)) P₃').symm :=
       h23c.trans (congrArg (fun z => z ≪≫ (RigidifiedChartCocycle.NF eT π₁₃ (Limits.pullback.snd (ι i) (ι l)) (M l) (e l) ρl (u₁₃ ≫ Spec.map (CommRingCat.ofHom (ρ₂ i l).toRingHom)) P₃').symm) c_j.symm)
     have h13 : (Scheme.Modules.pullback eT).mapIso (((Scheme.Modules.pullbackComp p1 (Limits.pullback.fst (ι i) (ι j))).app (M i) ≪≫ (Scheme.Modules.pullbackCongr h₁.symm).app (M i) ≪≫ ((Scheme.Modules.pullbackComp π₁₃ (Limits.pullback.fst (ι i) (ι l))).app (M i)).symm) ≪≫ ((Scheme.Modules.pullback π₁₃).mapIso (φ i l))) = RigidifiedChartCocycle.NF eT p1 (Limits.pullback.fst (ι i) (ι j)) (M i) (e i) ρi (u₁₂ ≫ Spec.map (CommRingCat.ofHom (ρ₁ i j).toRingHom)) P₁ ≪≫ (RigidifiedChartCocycle.NF eT π₁₃ (Limits.pullback.snd (ι i) (ι l)) (M l) (e l) ρl (u₁₃ ≫ Spec.map (CommRingCat.ofHom (ρ₂ i l).toRingHom)) P₃').symm :=

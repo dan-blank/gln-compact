@@ -9,8 +9,6 @@ import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import Mathlib.FieldTheory.IntermediateField.Basic
 import Mathlib.RingTheory.Localization.AtPrime.Basic
 import Mathlib.RingTheory.Valuation.ValuationRing
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.FreyCurve.FreyData
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.FreyCurve.TorsionGaloisIrreducibility
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.FreyCurve.Ramification
 import Mathlib.RingTheory.Valuation.LocalSubring
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
@@ -35,8 +33,8 @@ theorem comap_isDiscreteValuationRing (L : IntermediateField ℚ Qb)
   have hA' : A.valuation (q : Qb) < 1 := hA
   set S : ValuationSubring L := A.comap (algebraMap L Qb) with hSdef
 
-  haveI : CharZero ↥L := charZero_of_injective_algebraMap (algebraMap ℚ ↥L).injective
-  haveI : NumberField ↥L := ⟨⟩
+  have : CharZero ↥L := charZero_of_injective_algebraMap (algebraMap ℚ ↥L).injective
+  have : NumberField ↥L := ⟨⟩
 
   have hOS : ∀ x : 𝓞 ↥L, algebraMap (𝓞 ↥L) ↥L x ∈ S := by
     intro x
@@ -55,7 +53,7 @@ theorem comap_isDiscreteValuationRing (L : IntermediateField ℚ Qb)
     IsFractionRing.injective (𝓞 ↥L) ↥L (congrArg (fun s : ↥S => (s : ↥L)) hab)
 
   set p : Ideal (𝓞 ↥L) := Ideal.comap f (IsLocalRing.maximalIdeal ↥S) with hpdef
-  haveI : p.IsPrime := Ideal.IsPrime.comap f
+  have : p.IsPrime := Ideal.IsPrime.comap f
 
   have hqS : ¬ IsUnit ((q : ℕ) : ↥S) := by
     intro h
@@ -92,16 +90,16 @@ theorem comap_isDiscreteValuationRing (L : IntermediateField ℚ Qb)
     refine IsUnit.mk0 _ ?_
     have hy0 : (y : 𝓞 ↥L) ≠ 0 := nonZeroDivisors.ne_zero (hcompl_le y.2)
     exact (map_ne_zero_iff _ (IsFractionRing.injective (𝓞 ↥L) ↥L)).mpr hy0
-  letI : Algebra (Localization.AtPrime p) ↥L := RingHom.toAlgebra (IsLocalization.lift hu)
-  haveI : IsScalarTower (𝓞 ↥L) (Localization.AtPrime p) ↥L :=
+  let : Algebra (Localization.AtPrime p) ↥L := RingHom.toAlgebra (IsLocalization.lift hu)
+  have : IsScalarTower (𝓞 ↥L) (Localization.AtPrime p) ↥L :=
     IsScalarTower.of_algebraMap_eq fun x => (IsLocalization.lift_eq hu x).symm
-  haveI : IsFractionRing (Localization.AtPrime p) ↥L :=
+  have : IsFractionRing (Localization.AtPrime p) ↥L :=
     IsFractionRing.isFractionRing_of_isDomain_of_isLocalization p.primeCompl _ _
-  haveI hdvr_loc : IsDiscreteValuationRing (Localization.AtPrime p) :=
+  have hdvr_loc : IsDiscreteValuationRing (Localization.AtPrime p) :=
     IsLocalization.AtPrime.isDiscreteValuationRing_of_dedekind_domain (𝓞 ↥L) hp_ne _
 
-  letI : Algebra (𝓞 ↥L) ↥S := f.toAlgebra
-  haveI : IsLocalization.AtPrime ↥S p := by
+  let : Algebra (𝓞 ↥L) ↥S := f.toAlgebra
+  have : IsLocalization.AtPrime ↥S p := by
     refine ⟨fun t => ?_, fun z => ?_, fun {x y} hxy => ?_⟩
     ·
       rw [RingHom.algebraMap_toAlgebra]

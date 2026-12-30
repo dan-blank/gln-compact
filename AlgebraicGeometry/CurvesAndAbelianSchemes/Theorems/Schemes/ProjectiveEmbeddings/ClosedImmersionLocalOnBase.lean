@@ -1,12 +1,8 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.QuasiCoherent.BasicOpenLocalization
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisedAbelianScheme
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SheavesOfModules.OpenImmersionUnit
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveEmbeddings.MorphismFromSections
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjPresentation.BaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjPresentation.TransportIso
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.BaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjPresentation.ClosedImmersionOfSpan
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_isLocalization_basicOpen_of_locallyTrivial_of_qcqs
@@ -106,7 +102,7 @@ theorem ker_of_isCompact {U : X.Opens} (hU : IsCompact (U : Set X)) (f : Γ(X, U
     show rM M (X.basicOpen_le _) (rM M (h₁ i) y) = 0
     rw [moduleRes_moduleRes, ← moduleRes_moduleRes M (X.basicOpen_le f) hle, hy, moduleRes_zero]
   choose n hn using H'
-  haveI := hs.to_subtype
+  have := hs.to_subtype
   cases nonempty_fintype s
   refine ⟨Finset.univ.sup n, ?_⟩
   apply TopCat.Sheaf.eq_of_locally_eq' (F M) (fun i : s => (i : X.Opens)) U (fun i => homOfLE (h₁ i)) (le_of_eq e)
@@ -276,8 +272,8 @@ theorem subsingleton_functions_bot : Subsingleton (Γ(X, (⊥ : X.Opens)) : Type
 theorem bijective_smul_of_le_bot (M : X.Modules) {W : X.Opens} (hW : W ≤ ⊥) (s : Γ(M, W)) :
     Function.Bijective fun g : Γ(X, W) => g • s := by
   obtain rfl : W = ⊥ := le_bot_iff.mp hW
-  haveI := subsingleton_sections_bot M
-  haveI : Subsingleton (Γ(X, (⊥ : X.Opens)) : Type u) := subsingleton_functions_bot
+  have := subsingleton_sections_bot M
+  have : Subsingleton (Γ(X, (⊥ : X.Opens)) : Type u) := subsingleton_functions_bot
   exact ⟨fun a b _ => Subsingleton.elim a b, fun y => ⟨0, Subsingleton.elim _ _⟩⟩
 
 theorem coef_eq {B : Type u} [CommRing B] (f : X ⟶ Spec (.of B)) (c : B) :
@@ -311,7 +307,7 @@ theorem pull_bijective (V : X.Opens) (hV : V ≤ p.opensRange) : Function.Biject
   Scheme.Modules.bijective_unit_app_of_le_opensRange p M V hV
 
 theorem app_bijective (V : X.Opens) (hV : V ≤ p.opensRange) : Function.Bijective (p.app V) := by
-  haveI := Scheme.Hom.isIso_app p V hV
+  have := Scheme.Hom.isIso_app p V hV
   exact ConcreteCategory.bijective_of_isIso (p.app V)
 
 theorem bijective_smul_of_bijective_smul_pull (σ : Γ(M, ⊤)) {V : X.Opens} (hV : V ≤ p.opensRange)
@@ -385,10 +381,9 @@ theorem range_p_base :
 
 include hp in
 theorem opensRange_p [IsOpenImmersion p] : p.opensRange = Ug r f := by
-  haveI := isOpenImmersion_specAway (B := B) r
+  have := isOpenImmersion_specAway (B := B) r
   ext1
   rw [Scheme.Hom.coe_opensRange]
-  change Set.range ⇑p.base = _
   rw [range_p_base f f' p hp, Scheme.Pullback.range_fst, ← Scheme.Hom.coe_opensRange, coe_opensRange_specAway (B := B) r,
     ← preimage_basicOpen_eq_nonvanishingOpen]
   rfl
@@ -601,12 +596,12 @@ theorem main :
           (𝔔 i).σ j = ∑ l, (((f' i).appLE ⊤ ⊤ le_top).hom
             ((Scheme.ΓSpecIso (CommRingCat.of (B i))).inv.hom (a l))) • 𝔓'.σ l := by
   classical
-  haveI := hf
-  haveI : CompactSpace A := QuasiCompact.compactSpace_of_compactSpace f
-  haveI : QuasiSeparatedSpace A := by
-    haveI := quasiSeparatedSpace_of_isAffine (Spec (.of S))
+  have := hf
+  have : CompactSpace A := QuasiCompact.compactSpace_of_compactSpace f
+  have : QuasiSeparatedSpace A := by
+    have := quasiSeparatedSpace_of_isAffine (Spec (.of S))
     exact quasiSeparatedSpace_of_quasiSeparated f
-  haveI hgi : ∀ i, IsOpenImmersion (g i) := fun i => isOpenImmersion_p (r i) f (f' i) (g i) (hg i)
+  have hgi : ∀ i, IsOpenImmersion (g i) := fun i => isOpenImmersion_p (r i) f (f' i) (g i) (hg i)
 
   choose 𝔔₀ h𝔔₀t h𝔔₀σ using fun i => Scheme.Modules.ProjPresentation.exists_of_iso (𝔔 i) (e i).symm
 

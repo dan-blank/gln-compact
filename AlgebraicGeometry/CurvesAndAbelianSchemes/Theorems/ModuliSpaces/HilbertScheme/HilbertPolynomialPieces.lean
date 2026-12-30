@@ -1,13 +1,3 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.ProjPresentation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisedAbelianScheme
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.MonoidalLocalization
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackMonoidalBasic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.FibreSections.BaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.ModuliSpaces.HilbertScheme.HilbertPolynomialLocallyConstant
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Morphisms.CoproductClopenDecomposition
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Gluing.MorphismToCoproduct
@@ -96,14 +86,14 @@ theorem solution
   rw [← MorphismProperty.cancel_left_of_respectsIso @IsClosedImmersion H.isoPullback.hom, IsPullback.isoPullback_hom_snd]
   by_cases hij : i = j
   · subst hij
-    have hfi : Sigma.ι X i ≫ Sigma.desc f = f i := Sigma.ι_desc _ _
-    haveI : IsSeparated (Sigma.ι X i ≫ Sigma.desc f) := by rw [hfi]; exact hf i
-    haveI : IsClosedImmersion
+    have hfi : Sigma.ι X i ≫ Sigma.desc f = f i := Sigma.ι_comp_desc _ _
+    have : IsSeparated (Sigma.ι X i ≫ Sigma.desc f) := by rw [hfi]; exact hf i
+    have : IsClosedImmersion
         (pullback.fst (Sigma.ι X i) (Sigma.ι X i) ≫ pullback.diagonal (Sigma.ι X i ≫ Sigma.desc f)) :=
       inferInstance
     convert this using 2
     apply pullback.hom_ext <;> simp [fst_eq_snd_of_mono_eq]
-  · haveI : IsEmpty ↑(pullback (Sigma.ι X i) (Sigma.ι X j)) := isEmpty_pullback_sigmaι_of_ne X hij
+  · have : IsEmpty ↑(pullback (Sigma.ι X i) (Sigma.ι X j)) := isEmpty_pullback_sigmaι_of_ne X hij
     infer_instance
 end S_AlgebraicGeometry_isSeparated_sigmaDesc_of_forall_isSeparated
 end FermatProofs
@@ -168,7 +158,7 @@ theorem poly_eq_of_eventually {P Q : Polynomial ℚ} {h : ℕ → ℕ}
   apply Polynomial.eq_of_infinite_eval_eq
   have hsub : Set.range (fun n : ℕ => ((max a b + n : ℕ) : ℚ)) ⊆ {x | Polynomial.eval x P = Polynomial.eval x Q} := by
     rintro _ ⟨n, rfl⟩
-    simp only [Set.mem_setOf_eq]
+    simp only [Set.mem_ofPred_eq]
     rw [← ha _ (by omega), ← hb _ (by omega)]
   refine Set.Infinite.mono hsub (Set.infinite_range_of_injective ?_)
   intro m n hmn
@@ -281,7 +271,7 @@ theorem opensRange_baseChange_subscheme [IsOpenImmersion (Spec.map (CommRingCat.
     (bcE f ψ s s'' hs ι).opensRange = (ι ≫ pullback.snd f s) ⁻¹ᵁ (Spec.map (CommRingCat.ofHom ψ)).opensRange := by
   apply TopologicalSpace.Opens.ext
   have h__af := range_eq_of_isPullback (isPullback_baseChangeMap₃ f ψ s s'' hs ι)
-  simp [Set.preimage_preimage] at h__af
+  simp at h__af
   exact h__af
 
 end BC
@@ -437,7 +427,7 @@ theorem eventually_eq_of_range_subset
 
   let A : Type := Localization.Away (r j)
   let ψ : S' →+* A := algebraMap S' A
-  haveI := hι; haveI := hfl; haveI := hfp
+  have := hι; have := hfl; have := hfp
   have hHPj : HP f 𝓛X (bcι f ψ s _ rfl ι) (Pj j) := by
     rw [HP_iff]
     intro k' _ _ sk'
@@ -480,9 +470,9 @@ theorem pieces (Pℚ : Polynomial ℚ) :
   · have h1 := (AlgebraicGeometry.Scheme.isClopen_preimage_sigmaInj_and_existsUnique_lift_of_hom_sigma F.C (𝟙 (∐ F.C))).1 Pℚ
     exact h1
   · have he : (Sigma.ι F.C Pℚ).opensRange.ι ≫ Sigma.desc F.πC = (Sigma.ι F.C Pℚ).isoOpensRange.inv ≫ F.πC Pℚ := by
-      rw [← Scheme.Hom.isoOpensRange_inv_comp_assoc, Sigma.ι_desc]
+      rw [← Scheme.Hom.isoOpensRange_inv_comp_assoc, Sigma.ι_comp_desc]
     rw [he]
-    haveI := F.properC Pℚ
+    have := F.properC Pℚ
     infer_instance
   · intro S' _ s Z ι hι hfl hfp
     constructor
@@ -675,7 +665,7 @@ theorem surj (x : SchemeHomOver s (Sigma.desc F.πC)) :
 
   have hxP : ∀ P, ((F.isoT x.1 P).hom ≫ v P) ≫ F.πC P = F.sP x.1 s P := by
     intro P
-    have h1 : F.πC P = Sigma.ι F.C P ≫ Sigma.desc F.πC := (Sigma.ι_desc F.πC P).symm
+    have h1 : F.πC P = Sigma.ι F.C P ≫ Sigma.desc F.πC := (Sigma.ι_comp_desc F.πC P).symm
     have h2 : (F.T x.1 P).ι ≫ x.1 ≫ Sigma.desc F.πC = (F.T x.1 P).ι ≫ s := by rw [x.2]
     calc ((F.isoT x.1 P).hom ≫ v P) ≫ F.πC P = (F.isoT x.1 P).hom ≫ (v P ≫ Sigma.ι F.C P) ≫ Sigma.desc F.πC := by
           rw [h1]; simp only [Category.assoc]
@@ -694,21 +684,21 @@ theorem surj (x : SchemeHomOver s (Sigma.desc F.πC)) :
   have hιι : ∀ P, Sigma.ι Zf P ≫ ι = ιf P ≫ F.jP x.1 s P := fun P => by
     simp only [ι, Sigma.ι_map_assoc, hφ]
   have hιc : IsClosedImmersion ι := by
-    haveI : IsClosedImmersion (Limits.Sigma.map ιf) :=
+    have : IsClosedImmersion (Limits.Sigma.map ιf) :=
       AlgebraicGeometry.IsZariskiLocalAtTarget.sigmaMap @IsClosedImmersion ιf hιf
     infer_instance
   have hcomp : ι ≫ pullback.snd f s =
       Sigma.desc (fun P => (ιf P ≫ pullback.snd f (F.sP x.1 s P)) ≫ Spec.map (CommRingCat.ofHom (F.ψ x.1 P))) := by
     apply Sigma.hom_ext
     intro P
-    rw [Sigma.ι_desc, ← Category.assoc, hιι, Category.assoc, pullbackBaseChangeMap_snd, Category.assoc]
+    rw [Sigma.ι_comp_desc, ← Category.assoc, hιι, Category.assoc, pullbackBaseChangeMap_snd, Category.assoc]
   have hιfl : Flat (ι ≫ pullback.snd f s) := by
     rw [hcomp]
-    haveI := hflf
+    have := hflf
     exact IsZariskiLocalAtSource.sigmaDesc (P := @Flat) (fun P => inferInstance)
   have hιfp : LocallyOfFinitePresentation (ι ≫ pullback.snd f s) := by
     rw [hcomp]
-    haveI := hfpf
+    have := hfpf
     exact IsZariskiLocalAtSource.sigmaDesc (P := @LocallyOfFinitePresentation) (fun P => inferInstance)
   refine ⟨∐ Zf, ι, hιc, hιfl, hιfp, ?_⟩
 
@@ -757,7 +747,7 @@ theorem HP_piece (u : Spec (CommRingCat.of S') ⟶ ∐ F.C)
     (P : Polynomial ℚ) : HP f 𝓛X (F.ιP u s ι P) P := by
   rw [HP_iff]
   intro k _ _ sk
-  haveI := hι
+  have := hι
   obtain ⟨d₀, hd⟩ := F.eventually_eq_of_range_subset hX₁ hX₂ s Z ι hι hfl hfp k (sk.comp (F.ψ u P)) P (by
     rintro _ ⟨y, rfl⟩
     rw [hu, CommRingCat.ofHom_comp, Spec.map_comp, Category.assoc, Scheme.Hom.comp_apply, Scheme.Hom.comp_apply]
@@ -777,7 +767,7 @@ theorem inj (Z Z' : Scheme.{0}) (ι : Z ⟶ pullback f s) (ι' : Z' ⟶ pullback
     (hfl : Flat (ι ≫ pullback.snd f s)) (hfl' : Flat (ι' ≫ pullback.snd f s))
     (hfp : LocallyOfFinitePresentation (ι ≫ pullback.snd f s)) (hfp' : LocallyOfFinitePresentation (ι' ≫ pullback.snd f s))
     (heq : F.pt S' s Z ι hι hfl hfp = F.pt S' s Z' ι' hι' hfl' hfp') : ∃ e : Z ≅ Z', e.hom ≫ ι' = ι := by
-  haveI := hι; haveI := hι'; haveI := hfl; haveI := hfl'; haveI := hfp; haveI := hfp'
+  have := hι; have := hι'; have := hfl; have := hfl'; have := hfp; have := hfp'
   set u := (F.pt S' s Z ι hι hfl hfp).1 with hu
   have hHP : ∀ P, HP f 𝓛X (F.ιP u s ι P) P := F.HP_piece hX₁ hX₂ s u Z ι hι hfl hfp rfl
   have hHP' : ∀ P, HP f 𝓛X (F.ιP u s ι' P) P :=
@@ -945,7 +935,7 @@ theorem solution
   refine ⟨fun S' _ s x => F.surj s x,
     fun S' _ s Z Z' ι ι' hι hι' hfl hfl' hfp hfp' h => F.inj hX₁ hX₂ s Z Z' ι ι' hι hι' hfl hfl' hfp hfp' h, ?_, ?_,
     fun Pℚ => F.pieces hX₁ hX₂ Pℚ⟩
-  · haveI := hproperC
+  · have := hproperC
     exact AlgebraicGeometry.isSeparated_sigmaDesc_of_forall_isSeparated C πC (fun P => inferInstance)
   · exact IsZariskiLocalAtSource.sigmaDesc (P := @LocallyOfFinitePresentation) hlfpC
 end S_AlgebraicGeometry_surj_inj_isSeparated_pieces_sigmaDesc_of_forall_represents_hilbertPolynomial_eq_of_nat_of_eq_comp_sigmaInj

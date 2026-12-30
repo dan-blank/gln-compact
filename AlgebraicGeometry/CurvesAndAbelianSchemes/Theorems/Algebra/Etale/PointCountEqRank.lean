@@ -10,11 +10,11 @@ theorem solution
     Nat.card (R →ₐ[k] k) = Module.finrank k R := by
   classical
   obtain ⟨ι, _, L, _, _, e, hL⟩ := (Algebra.Etale.iff_exists_algEquiv_prod k R).mp ‹_›
-  haveI : Fintype ι := Fintype.ofFinite ι
+  have : Fintype ι := Fintype.ofFinite ι
 
   have hLk : ∀ i, Nonempty (L i ≃ₐ[k] k) := fun i => by
-    haveI := (hL i).1
-    haveI : Algebra.IsIntegral k (L i) := Algebra.IsIntegral.of_finite k (L i)
+    have := (hL i).1
+    have : Algebra.IsIntegral k (L i) := Algebra.IsIntegral.of_finite k (L i)
     exact ⟨(AlgEquiv.ofBijective (Algebra.ofId k (L i))
       IsAlgClosed.algebraMap_bijective_of_isIntegral).symm⟩
 
@@ -26,7 +26,7 @@ theorem solution
     refine ⟨fun i j hij => ?_, fun φ => (AlgHom.eq_piEvalAlgHom φ).imp fun _ h => h.symm⟩
     have := DFunLike.congr_fun hij (Pi.single i 1)
     simp only [Pi.evalAlgHom_apply, Pi.single_apply] at this
-    by_contra hne; simp [if_neg (Ne.symm hne)] at this
+    by_contra hne; simp [ite_eq_right (Ne.symm hne)] at this
   have hcard : Nat.card (R →ₐ[k] k) = Fintype.card ι := by
     rw [Nat.card_congr (AlgEquiv.arrowCongr f AlgEquiv.refl),
       ← Nat.card_eq_fintype_card (α := ι),

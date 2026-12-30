@@ -1,6 +1,3 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmoothRelativeDimension.FlatDescent
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.LocalRelativeDimension
@@ -118,7 +115,7 @@ namespace GroupEquidimensional
 theorem of_isAlgClosed {K : Type u} [Field K] [IsAlgClosed K] {X : Scheme.{u}} {g : X ⟶ Spec (CommRingCat.of K)} [Smooth g]
     (L : RelativeGroupLaw K g) : ∃ d : ℕ, SmoothOfRelativeDimension d g := by
   classical
-  haveI : JacobsonSpace X := LocallyOfFiniteType.jacobsonSpace g
+  have : JacobsonSpace X := LocallyOfFiniteType.jacobsonSpace g
 
   let e : Spec (CommRingCat.of K) ⟶ X := (L.one (𝟙 _)).1
   obtain ⟨V₀, d, he, hV₀⟩ := AlgebraicGeometry.Smooth.exists_mem_and_smoothOfRelativeDimension_opensInclusion_comp g (e.base (IsLocalRing.closedPoint K))
@@ -167,13 +164,13 @@ theorem solution
 
   let Kb : Type u := AlgebraicClosure K
   let ι : Spec (CommRingCat.of Kb) ⟶ Spec (CommRingCat.of K) := Spec.map (CommRingCat.ofHom (algebraMap K Kb))
-  haveI : Smooth (pullback.snd g ι) := inferInstance
+  have : Smooth (pullback.snd g ι) := inferInstance
   obtain ⟨d, hd⟩ := GroupEquidimensional.of_isAlgClosed (L.baseChange ι)
-  haveI := hd
-  haveI : Flat ι := by
+  have := hd
+  have : Flat ι := by
     rw [HasRingHomProperty.Spec_iff (P := @Flat)]
     exact RingHom.flat_algebraMap_iff.mpr inferInstance
-  haveI : Surjective ι := ⟨fun p => ⟨IsLocalRing.closedPoint Kb, Subsingleton.elim _ _⟩⟩
+  have : Surjective ι := ⟨fun p => ⟨IsLocalRing.closedPoint Kb, Subsingleton.elim _ _⟩⟩
   exact ⟨d, SmoothOfRelativeDimension.of_isPullback_of_flat_of_surjective d (IsPullback.of_hasPullback g ι).flip⟩
 end S_GoodReductionJacobian_RelativeGroupLaw_exists_smoothOfRelativeDimension_of_smooth
 end FermatProofs

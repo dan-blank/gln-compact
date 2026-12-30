@@ -1,9 +1,6 @@
-import Mathlib
 import ForMathlib.Compatibility.Declarations
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.MappingProperty
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.StalkNormalDiscreteValuation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_extension_of_diagonal_difference_extension
 
@@ -132,7 +129,7 @@ theorem overlapProj_surjective [Smooth t]
     · let S := {y : T // t.base y = IsLocalRing.closedPoint R}
       have hSc : IsClosed {y : T | t.base y = IsLocalRing.closedPoint R} :=
         (IsLocalRing.isClosed_singleton_closedPoint R).preimage (Scheme.Hom.continuous t)
-      haveI : QuasiSober S := hSc.isClosedEmbedding_subtypeVal.quasiSober
+      have : QuasiSober S := hSc.isClosedEmbedding_subtypeVal.quasiSober
       let x' : S := ⟨x, hx⟩
       have hC : irreducibleComponent x' ∈ irreducibleComponents S :=
         irreducibleComponent_mem_irreducibleComponents x'
@@ -150,11 +147,11 @@ theorem overlapProj_surjective [Smooth t]
   let πs := t.fiberToSpecResidueField s₀
   let jx : Spec (T.residueField x) ⟶ Spec ((Spec (CommRingCat.of R)).residueField s₀) :=
     Spec.map (t.residueFieldMap x)
-  haveI : Flat jx := by
+  have : Flat jx := by
     rw [HasRingHomProperty.Spec_iff (P := @Flat)]
     show (t.residueFieldMap x).hom.Flat
     unfold RingHom.Flat
-    letI := (t.residueFieldMap x).hom.toAlgebra
+    let := (t.residueFieldMap x).hom.toAlgebra
     infer_instance
   have hnat : T.fromSpecResidueField x ≫ t = jx ≫ (Spec (CommRingCat.of R)).fromSpecResidueField s₀ :=
     (Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField t x).symm
@@ -211,8 +208,8 @@ theorem overlapProj_surjective [Smooth t]
 
 theorem isReduced_kernelPair [Smooth t] :
     IsReduced (pullback (pZ t V W) (pZ t V W)) := by
-  haveI : Smooth (pullback.fst (pZ t V W) (pZ t V W) ≫ pZ t V W ≫ t) := inferInstance
-  haveI : ∀ k : ↥(pullback (pZ t V W) (pZ t V W)),
+  have : Smooth (pullback.fst (pZ t V W) (pZ t V W) ≫ pZ t V W ≫ t) := inferInstance
+  have : ∀ k : ↥(pullback (pZ t V W) (pZ t V W)),
       _root_.IsReduced ((pullback (pZ t V W) (pZ t V W)).presheaf.stalk k) := fun k =>
     haveI := (AlgebraicGeometry.Smooth.isDomain_and_isIntegrallyClosed_stalk_of_isDiscreteValuationRing R
       (pullback.fst (pZ t V W) (pZ t V W) ≫ pZ t V W ≫ t) k).1
@@ -225,7 +222,7 @@ theorem dense_kernelPair_fstV [Smooth t]
       Set ↥(pullback (pZ t V W) (pZ t V W))) := by
   intro k
   let g := pullback.fst (pZ t V W) (pZ t V W) ≫ pZ t V W ≫ t
-  haveI : Flat g := inferInstance
+  have : Flat g := inferInstance
   let η : ↥(Spec (CommRingCat.of R)) := (⟨⊥, Ideal.isPrime_bot⟩ : PrimeSpectrum R)
   have hη : η ⤳ g.base k :=
     (PrimeSpectrum.le_iff_specializes (x := η) (y := g.base k)).mp bot_le
@@ -265,13 +262,13 @@ theorem main
   set p := pZ t V W with hp
   set r := rZ G t V v W d with hr
   have hsurj : Function.Surjective p.base := overlapProj_surjective R t V W hVη hVs hd.1
-  haveI : Surjective p := ⟨hsurj⟩
+  have : Surjective p := ⟨hsurj⟩
 
   let K := pullback p p
   have hcompat : pullback.fst p p ≫ r.1 = pullback.snd p p ≫ r.1 := by
-    haveI : IsReduced K := isReduced_kernelPair R t V W
+    have : IsReduced K := isReduced_kernelPair R t V W
     let KV : K.Opens := (pullback.fst p p ≫ p) ⁻¹ᵁ V
-    haveI : IsDominant KV.ι := by
+    have : IsDominant KV.ι := by
       rw [isDominant_iff, DenseRange, Scheme.Opens.range_ι]
       exact dense_kernelPair_fstV R t V W hVη
     have hfg : (pullback.fst p p ≫ r.1) ≫ f = (pullback.snd p p ≫ r.1) ≫ f := by

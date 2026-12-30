@@ -1,15 +1,7 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.PresheafInternalHom
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.CategoryTheory.PresheavesOfModules.LocalIsomorphismsMonoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.Monoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.PresheafPullbackMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackMonoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.TensorPowerBasic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionsTensor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackLocalSection
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModuleTensor.SheafifyTensorSections
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModuleTensor.TensorHomTensorSections
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_pullbackTensorUnitObjIso_hom_app_pullbackLocalSection_unitSection
 
@@ -137,8 +129,8 @@ lemma sheafify_δ_app_shUnit_tmul (A B : X.PresheafOfModules) (W : X.Opens) (a :
 lemma e_hom_app_tensor_comp_δ (P Q : Y.PresheafOfModules) :
     (e f).hom.app (P ⊗ Q) ≫ δ (pullback₀ f ⋙ Modules.sheafify X) P Q =
       δ (Modules.sheafify Y ⋙ Modules.pullback f) P Q ≫ ((e f).hom.app P ⊗ₘ (e f).hom.app Q) := by
-  letI := SheafOfModules.presheafW_isMonoidal Y.sheaf.obj Y.ringCatSheaf.property
-  haveI hmon : NatTrans.IsMonoidal (F₁ := Modules.sheafify Y ⋙ Modules.pullback f)
+  let := SheafOfModules.presheafW_isMonoidal Y.sheaf.obj Y.ringCatSheaf.property
+  have hmon : NatTrans.IsMonoidal (F₁ := Modules.sheafify Y ⋙ Modules.pullback f)
       (F₂ := pullback₀ f ⋙ Modules.sheafify X) (e f).hom :=
     Localization.Monoidal.lifting_isMonoidal (Modules.sheafify Y)
       (SheafOfModules.presheafW (Opens.grothendieckTopology Y) Y.sheaf.obj)
@@ -206,7 +198,7 @@ set_option maxHeartbeats 3200000 in
 lemma pullback_ε_app_unitSection (V : Y.Opens) :
     Scheme.Modules.Hom.app (ε (Modules.pullback f)) (f ⁻¹ᵁ V) (Modules.unitSection (f ⁻¹ᵁ V))
       = pullbackLocalSection f (Modules.unitSection V) := by
-  letI := SheafOfModules.presheafW_isMonoidal Y.sheaf.obj Y.ringCatSheaf.property
+  let := SheafOfModules.presheafW_isMonoidal Y.sheaf.obj Y.ringCatSheaf.property
   have hε := Localization.Monoidal.functorMonoidalOfComp_ε (Modules.sheafify Y)
     (SheafOfModules.presheafW (Opens.grothendieckTopology Y) Y.sheaf.obj)
     (Modules.pullback f) (pullback₀ f ⋙ Modules.sheafify X)
@@ -255,7 +247,6 @@ theorem pullbackTensorUnitObjIso_hom_app_pullbackLocalSection' (V : Y.Opens) (g 
       pullbackTensorUnitObjIso_hom_app_pullbackLocalSection_unitSection]
     change f.app V (show Γ(Y, V) from g) * 1 = _
     rw [mul_one]
-    all_goals rfl
   rw [hg] at key
   exact key
 

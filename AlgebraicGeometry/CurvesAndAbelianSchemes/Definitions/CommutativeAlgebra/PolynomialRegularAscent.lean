@@ -1,4 +1,3 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CommutativeAlgebra.RegularFlatLocalAscent
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CommutativeAlgebra.StandardSmoothRegularStalks
 
@@ -24,8 +23,8 @@ theorem isRegularLocalRing_of_isLocalization_primeCompl
     (h : IsLocalization J.primeCompl S)
     (hreg : IsRegularLocalRing (Localization.AtPrime J)) :
     IsRegularLocalRing S := by
-  haveI := h
-  haveI := hreg
+  have := h
+  have := hreg
   exact IsRegularLocalRing.of_ringEquiv (R := Localization.AtPrime J)
     (IsLocalization.algEquiv J.primeCompl (Localization.AtPrime J) S).toRingEquiv
 
@@ -35,8 +34,8 @@ theorem isRegularLocalRing_atPrime_of_isLocalization_primeCompl
     (h : IsLocalization J.primeCompl S)
     (hreg : IsRegularLocalRing S) :
     IsRegularLocalRing (Localization.AtPrime J) := by
-  haveI := h
-  haveI := hreg
+  have := h
+  have := hreg
   exact IsRegularLocalRing.of_ringEquiv (R := S)
     (IsLocalization.algEquiv J.primeCompl S (Localization.AtPrime J)).toRingEquiv
 
@@ -45,9 +44,9 @@ theorem isRegularLocalRing_atPrime_of_comap_C_eq_bot
     (Q : Ideal (Polynomial D)) [Q.IsPrime]
     (hQ0 : ∀ d : D, Polynomial.C d ∈ Q → d = 0) :
     IsRegularLocalRing (Localization.AtPrime Q) := by
-  letI : Algebra (Polynomial D) (Polynomial (FractionRing D)) :=
+  let : Algebra (Polynomial D) (Polynomial (FractionRing D)) :=
     Polynomial.algebra D (FractionRing D)
-  haveI hloc : IsLocalization
+  have hloc : IsLocalization
       ((nonZeroDivisors D).map (Polynomial.C : D →+* Polynomial D))
       (Polynomial (FractionRing D)) :=
     Polynomial.isLocalization (nonZeroDivisors D) (FractionRing D)
@@ -60,13 +59,13 @@ theorem isRegularLocalRing_atPrime_of_comap_C_eq_bot
     obtain ⟨d, hd, rfl⟩ := Submonoid.mem_map.mp hx
     exact mem_nonZeroDivisors_iff_ne_zero.mp hd (hQ0 d hxQ)
 
-  haveI hq'' : (Q.map (algebraMap (Polynomial D) (Polynomial (FractionRing D)))).IsPrime :=
+  have hq'' : (Q.map (algebraMap (Polynomial D) (Polynomial (FractionRing D)))).IsPrime :=
     IsLocalization.isPrime_of_isPrime_disjoint
       ((nonZeroDivisors D).map (Polynomial.C : D →+* Polynomial D))
       (Polynomial (FractionRing D)) Q inferInstance hdisj
   have hcom : (Q.map (algebraMap (Polynomial D) (Polynomial (FractionRing D)))).comap
       (algebraMap (Polynomial D) (Polynomial (FractionRing D))) = Q :=
-    IsLocalization.comap_map_of_isPrime_disjoint
+    IsLocalization.under_map_of_isPrime_disjoint
       ((nonZeroDivisors D).map (Polynomial.C : D →+* Polynomial D))
       (Polynomial (FractionRing D)) inferInstance hdisj
   have htrans := IsLocalization.isLocalization_isLocalization_atPrime_isLocalization
@@ -98,7 +97,7 @@ theorem isRegularLocalRing_localization_atPrime_fiberPrime
   have hIP : Ideal.map Polynomial.C (P.under R) ≤ P := by
     rw [Ideal.map_le_iff_le_comap, ← Polynomial.algebraMap_eq]
 
-  haveI : IsRegularLocalRing (Localization.AtPrime
+  have : IsRegularLocalRing (Localization.AtPrime
       ((P.map (Ideal.Quotient.mk (Ideal.map Polynomial.C (P.under R)))).comap
         (P.under R).polynomialQuotientEquivQuotientPolynomial)) := by
     apply isRegularLocalRing_atPrime_of_comap_C_eq_bot
@@ -142,7 +141,7 @@ theorem isRegularLocalRing_quotient_fiber
           (Ideal.map Polynomial.C (P.under R))) := by
   have hIP : Ideal.map Polynomial.C (P.under R) ≤ P := by
     rw [Ideal.map_le_iff_le_comap, ← Polynomial.algebraMap_eq]
-  haveI hPbar : (P.map (Ideal.Quotient.mk (Ideal.map Polynomial.C (P.under R)))).IsPrime := by
+  have hPbar : (P.map (Ideal.Quotient.mk (Ideal.map Polynomial.C (P.under R)))).IsPrime := by
     refine Ideal.map_isPrime_of_surjective Ideal.Quotient.mk_surjective ?_
     rw [Ideal.mk_ker]
     exact hIP
@@ -172,7 +171,7 @@ theorem isRegularLocalRing_quotient_fiber
       intro hbP
       exact (Ideal.mem_primeCompl_iff.mp hx) (Ideal.mem_map_of_mem _ hbP)
 
-  haveI hloc2 : IsLocalization
+  have hloc2 : IsLocalization
       (P.map (Ideal.Quotient.mk (Ideal.map Polynomial.C (P.under R)))).primeCompl
       (Localization.AtPrime P ⧸
         Ideal.map (algebraMap (Polynomial R) (Localization.AtPrime P))
@@ -199,16 +198,16 @@ theorem isRegularLocalRing_atPrime_polynomial_of_isRegularRing
     (R : Type u) [CommRing R] [IsRegularRing R]
     (P : Ideal (Polynomial R)) [P.IsPrime] :
     IsRegularLocalRing (Localization.AtPrime P) := by
-  letI := Localization.AtPrime.algebraOfLiesOver (P.under R) P
-  haveI : IsRegularLocalRing (Localization.AtPrime (P.under R)) :=
+  let := Localization.AtPrime.algebraOfLiesOver (P.under R) P
+  have : IsRegularLocalRing (Localization.AtPrime (P.under R)) :=
     IsRegularRing.isRegularLocalRing_localization (P.under R)
-  haveI : Module.Free R (Polynomial R) := Module.Free.of_basis (Polynomial.basisMonomials R)
-  haveI : Module.Flat R (Polynomial R) := inferInstance
-  haveI : Module.Flat (Localization.AtPrime (P.under R)) (Localization.AtPrime P) :=
+  have : Module.Free R (Polynomial R) := Module.Free.of_basis (Polynomial.basisMonomials R)
+  have : Module.Flat R (Polynomial R) := inferInstance
+  have : Module.Flat (Localization.AtPrime (P.under R)) (Localization.AtPrime P) :=
     inferInstance
-  haveI : IsLocalHom (algebraMap (Localization.AtPrime (P.under R))
+  have : IsLocalHom (algebraMap (Localization.AtPrime (P.under R))
       (Localization.AtPrime P)) := by
-    rw [Localization.AtPrime.IsLiesOverAlgebra.algebraMap_eq (p := P.under R) (P := P)]
+    rw [Localization.AtPrime.algebraMap_eq (p := P.under R) (P := P)]
     infer_instance
   have hfiber : IsRegularLocalRing
       (Localization.AtPrime P ⧸
@@ -231,7 +230,7 @@ theorem isRegularLocalRing_atPrime_polynomial_of_isRegularRing
 theorem isRegularRing_polynomial_of_isRegularRing
     (R : Type u) [CommRing R] [IsRegularRing R] :
     IsRegularRing (Polynomial R) := by
-  haveI : IsNoetherianRing (Polynomial R) := Polynomial.isNoetherianRing
+  have : IsNoetherianRing (Polynomial R) := Polynomial.isNoetherianRing
   refine isRegularRing_iff.mpr ?_
   intro P hP
   exact isRegularLocalRing_atPrime_polynomial_of_isRegularRing R P
@@ -241,13 +240,13 @@ theorem isRegularRing_mvPolynomial_fin₂
     IsRegularRing (MvPolynomial (Fin n) k) := by
   induction n with
   | zero =>
-    haveI : IsRegularRing k := by
-      haveI : IsDedekindDomain k := inferInstance
+    have : IsRegularRing k := by
+      have : IsDedekindDomain k := inferInstance
       infer_instance
     exact IsRegularRing.of_ringEquiv (MvPolynomial.isEmptyAlgEquiv k (Fin 0)).symm.toRingEquiv
   | succ n ih =>
-    haveI := ih
-    haveI : IsRegularRing (Polynomial (MvPolynomial (Fin n) k)) :=
+    have := ih
+    have : IsRegularRing (Polynomial (MvPolynomial (Fin n) k)) :=
       isRegularRing_polynomial_of_isRegularRing (MvPolynomial (Fin n) k)
     exact IsRegularRing.of_ringEquiv (MvPolynomial.finSuccEquiv k n).symm.toRingEquiv
 
@@ -258,12 +257,12 @@ theorem smooth_and_regular_stalks_mvPolynomial
         IsRegularLocalRing (Localization.AtPrime P) := by
   refine ⟨{ formallySmooth := inferInstance, finitePresentation := inferInstance }, ?_⟩
   intro P hP
-  haveI := isRegularRing_mvPolynomial_fin₂ k n
+  have := isRegularRing_mvPolynomial_fin₂ k n
   exact IsRegularRing.isRegularLocalRing_localization P
 
 theorem isRegularRing_polynomial_int :
     IsRegularRing (Polynomial ℤ) := by
-  haveI : IsRegularRing ℤ := by
-    haveI : IsDedekindDomain ℤ := inferInstance
+  have : IsRegularRing ℤ := by
+    have : IsDedekindDomain ℤ := inferInstance
     infer_instance
   exact isRegularRing_polynomial_of_isRegularRing ℤ

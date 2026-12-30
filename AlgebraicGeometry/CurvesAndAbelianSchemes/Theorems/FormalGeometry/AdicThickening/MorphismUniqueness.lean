@@ -1,7 +1,3 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Schemes.AdicThickening
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Basic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.FormalGeometry.AdicThickenings.IsomorphismCriterion
 section
 namespace FermatProofs.S_AlgebraicGeometry_exists_isClosedImmersion_iff_comp_eq_of_isSeparated
@@ -75,13 +71,13 @@ theorem solution
     (ψ ψ' : X ⟶ Y) (hψ : ψ ≫ g = f) (hψ' : ψ' ≫ g = f)
     (h : ∀ n : ℕ, adicThickeningι f I n ≫ ψ = adicThickeningι f I n ≫ ψ') :
     ψ = ψ' := by
-  haveI := hιX
-  haveI := hιY
-  haveI : IsSeparated g := by rw [← hιYg]; infer_instance
+  have := hιX
+  have := hιY
+  have : IsSeparated g := by rw [← hιYg]; infer_instance
 
   obtain ⟨E, j, hj, hE⟩ :=
     AlgebraicGeometry.exists_isClosedImmersion_iff_comp_eq_of_isSeparated g f ψ ψ' hψ hψ'
-  haveI := hj
+  have := hj
 
   have hs : ∀ n : ℕ, ∃ s : adicThickening f I n ⟶ E, s ≫ j = adicThickeningι f I n :=
     fun n => (hE (adicThickeningι f I n)).mp (h n)
@@ -104,7 +100,7 @@ theorem solution
     (hPX n).lift_snd _ _ _
 
   have hiso : ∀ n : ℕ, IsIso (jn n) := fun n => by
-    haveI : Mono (jn n) := mono_of_mono_fac (hjn n)
+    have : Mono (jn n) := mono_of_mono_fac (hjn n)
     have hσw : s n ≫ (j ≫ f) = adicThickeningToBase f I n ≫ adicThickeningBase I n := by
       rw [← Category.assoc, hs, (hPX n).w]
     let σ : adicThickening f I n ⟶ adicThickening (j ≫ f) I n :=
@@ -115,10 +111,10 @@ theorem solution
       apply (hPX n).hom_ext
       · rw [Category.assoc, hjn, ← Category.assoc, hσ₁, hs, Category.id_comp]
       · rw [Category.assoc, hjn', hσ₂, Category.id_comp]
-    haveI : IsSplitEpi (jn n) := IsSplitEpi.mk' ⟨σ, hsec⟩
+    have : IsSplitEpi (jn n) := IsSplitEpi.mk' ⟨σ, hsec⟩
     exact isIso_of_mono_of_isSplitEpi (jn n)
 
-  haveI : IsIso j :=
+  have : IsIso j :=
     AlgebraicGeometry.isIso_of_forall_isIso_adicThickening_of_isAdicComplete_of_isClosedImmersion_proj
       I (j ≫ f) f N (j ≫ ιX) inferInstance (by rw [Category.assoc, hιXf]) N ιX hιX hιXf j rfl jn hjn hjn' hiso
 

@@ -1,4 +1,3 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Schemes.FinitelyGeneratedSubalgebra
 
 set_option autoImplicit false

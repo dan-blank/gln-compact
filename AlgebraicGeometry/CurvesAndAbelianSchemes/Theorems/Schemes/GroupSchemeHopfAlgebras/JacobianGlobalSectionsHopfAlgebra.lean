@@ -1,7 +1,4 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.RelativeGroupLaw.JacobianGroupObject
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_hopfAlgebra_algEquiv_globalSections_of_isAffineHom
 attribute [-simp] GoodReductionJacobian.relativeGroupLawOfGrpObj_inv GoodReductionJacobian.relativeGroupLawOfGrpObj_mul GoodReductionJacobian.overHomEquivSchemeHomOver_apply_coe GoodReductionJacobian.relativeGroupLawOfGrpObj_one GoodReductionJacobian.overHomEquivSchemeHomOver_symm_apply_left
@@ -67,7 +64,7 @@ scoped instance isCocommUnop (A : (CommAlgCat.{u} R)ᵒᵖ) [MonObj A] [IsCommMo
     simp only [unop_comp, CommAlgCat.hom_comp, AlgHom.comp_toLinearMap, unop_hom_braiding,
       CommAlgCat.braiding_hom_hom] at h
     rw [comul_unop_def]
-    convert h using 2 <;> rfl
+    convert h using 2; rfl
 
 end alpha
 
@@ -118,7 +115,7 @@ lemma map_braiding_hom_comp_δ [F.OplaxMonoidal] [BraidedCategory C] [BraidedCat
 lemma isCommMonObj_of_fullyFaithful [BraidedCategory C] [BraidedCategory D] [MonObj (F.obj X)]
     [IsCommMonObj (F.obj X)] :
     letI := hF.monObj X; IsCommMonObj X := by
-  letI := hF.monObj X
+  let := hF.monObj X
   refine ⟨hF.map_injective ?_⟩
   simp only [Functor.map_comp, FullyFaithful.monObj_mul, FullyFaithful.map_preimage]
   rw [map_braiding_hom_comp_δ_assoc, IsCommMonObj.mul_comm]
@@ -146,21 +143,21 @@ omit [F.OplaxMonoidal] in
 
 lemma mul_comp_ofIso_inv {M X' Y : D} [MonObj M] (e : M ≅ X') (f₁ f₂ : Y ⟶ X') :
     letI := MonObj.ofIso e; (f₁ * f₂) ≫ e.inv = (f₁ ≫ e.inv) * (f₂ ≫ e.inv) := by
-  letI := MonObj.ofIso e
+  let := MonObj.ofIso e
   exact MonObj.mul_comp f₁ f₂ e.inv
 
 omit [F.OplaxMonoidal] in
 
 lemma isCommMonObj_ofIso [BraidedCategory D] {M X' : D} [MonObj M] [IsCommMonObj M]
     (e : M ≅ X') : letI := MonObj.ofIso e; IsCommMonObj X' := by
-  letI := MonObj.ofIso e
+  let := MonObj.ofIso e
   refine ⟨?_⟩
   rw [MonObj.ofIso_mul, ← BraidedCategory.braiding_naturality_assoc, IsCommMonObj.mul_comm_assoc]
 
 omit [F.OplaxMonoidal] in
 lemma one_comp_ofIso_inv {M X' Y : D} [MonObj M] (e : M ≅ X') :
     letI := MonObj.ofIso e; (1 : Y ⟶ X') ≫ e.inv = 1 := by
-  letI := MonObj.ofIso e
+  let := MonObj.ofIso e
   exact MonObj.one_comp e.inv
 
 end epsilon
@@ -279,7 +276,7 @@ variable (G : Over (Spec (CommRingCat.of R)))
 attribute [local instance] secAlgebra
 
 lemma secFiniteType [IsAffineHom G.hom] [LocallyOfFiniteType G.hom] : Algebra.FiniteType R Γ(G.left, ⊤) := by
-  haveI := isAffine_left G
+  have := isAffine_left G
   rw [← RingHom.finiteType_algebraMap, algebraMap_sec_def, CommRingCat.hom_comp]
   have h1 : (G.hom.appTop).hom.FiniteType :=
     (HasRingHomProperty.iff_of_isAffine (P := @LocallyOfFiniteType)).mp inferInstance
@@ -403,7 +400,7 @@ theorem secModuleFlat [IsAffine G.left] [Flat G.hom] : Module.Flat R Γ(G.left, 
 theorem flatΓ [GrpObj G] [IsCommMonObj G] [IsAffineHom G.hom] [Flat G.hom] :
     haveI : IsAffine G.left := isAffine_left G
     Module.Flat R (ΓOp G).unop := by
-  haveI : IsAffine G.left := isAffine_left G
+  have : IsAffine G.left := isAffine_left G
   exact secModuleFlat G
 
 end FlatUpgrade
@@ -440,8 +437,8 @@ theorem solution
             Spec.map (CommRingCat.ofHom σ.toRingHom) ≫ (e T φ).1) := by
   classical
   obtain ⟨gE, hmul, hone, hinv⟩ := GoodReductionJacobian.RelativeGroupLaw.exists_grpObj_eq L
-  letI := gE
-  haveI : IsCommMonObj (Over.mk g) := by
+  let := gE
+  have : IsCommMonObj (Over.mk g) := by
     refine ⟨?_⟩
     have key : ∀ (a b : (Over.mk g) ⊗ (Over.mk g) ⟶ Over.mk g),
         CartesianMonoidalCategory.lift a b ≫ MonObj.mul = CartesianMonoidalCategory.lift b a ≫ MonObj.mul := by
@@ -456,11 +453,11 @@ theorem solution
     have h := key (CartesianMonoidalCategory.snd _ _) (CartesianMonoidalCategory.fst _ _)
     rw [CartesianMonoidalCategory.lift_snd_fst, CartesianMonoidalCategory.lift_fst_snd, Category.id_comp] at h
     exact h
-  haveI : IsAffineHom (Over.mk g).hom := by change IsAffineHom g; infer_instance
-  haveI : Flat (Over.mk g).hom := by change Flat g; infer_instance
-  haveI : LocallyOfFiniteType (Over.mk g).hom := by change LocallyOfFiniteType g; infer_instance
-  haveI : IsAffine (Over.mk g).left := isAffine_left (Over.mk g)
-  letI : Algebra R Γ(A, ⊤) := ((Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫ g.appTop).hom.toAlgebra
+  have : IsAffineHom (Over.mk g).hom := by change IsAffineHom g; infer_instance
+  have : Flat (Over.mk g).hom := by change Flat g; infer_instance
+  have : LocallyOfFiniteType (Over.mk g).hom := by change LocallyOfFiniteType g; infer_instance
+  have : IsAffine (Over.mk g).left := isAffine_left (Over.mk g)
+  let : Algebra R Γ(A, ⊤) := ((Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫ g.appTop).hom.toAlgebra
 
   let iso : (ΓOp (Over.mk g)).unop ≃ₐ[R] Γ(A, ⊤) := { (RingEquiv.refl _) with commutes' := fun r => rfl }
   refine ⟨(ΓOp (Over.mk g)).unop, inferInstance, hopfAlgebraUnop (ΓOp (Over.mk g)), secFiniteType (Over.mk g),

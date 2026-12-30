@@ -1,6 +1,4 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationRosati
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.LocallyIsomorphicOnBase.BaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_Polarisation_IsSymmetric_pullback_of_isPullback
 
@@ -23,8 +21,8 @@ theorem inv_natural {S : Type u} [CommRing S] {A T T' : Scheme.{u}} {f : A ⟶ S
     (L : RelativeGroupLaw S f) (t : T ⟶ Spec (CommRingCat.of S)) (t' : T' ⟶ Spec (CommRingCat.of S))
     (ψ : T' ⟶ T) (hψ : ψ ≫ t = t') (x : SchemeHomOver t f) :
     GoodReductionJacobian.schemeHomOverComp ψ hψ (L.inv t x) = L.inv t' (GoodReductionJacobian.schemeHomOverComp ψ hψ x) := by
-  letI := L.pointGroup t
-  letI := L.pointGroup t'
+  let := L.pointGroup t
+  let := L.pointGroup t'
   let F : SchemeHomOver t f →* SchemeHomOver t' f :=
     MonoidHom.mk' (GoodReductionJacobian.schemeHomOverComp ψ hψ) (fun a b => L.mul_natural t t' ψ hψ a b)
   exact map_inv F x
@@ -51,8 +49,8 @@ theorem solution
         (L.inv (t' ≫ Spec.map (CommRingCat.ofHom φ))
           ⟨P.1 ≫ g, by rw [Category.assoc, hg.w, ← Category.assoc, P.2]⟩).1 := by
     intro T t' P
-    letI := L'.pointGroup t'
-    letI := L.pointGroup (t' ≫ Spec.map (CommRingCat.ofHom φ))
+    let := L'.pointGroup t'
+    let := L.pointGroup (t' ≫ Spec.map (CommRingCat.ofHom φ))
     let F : SchemeHomOver t' f' →* SchemeHomOver (t' ≫ Spec.map (CommRingCat.ofHom φ)) f :=
       MonoidHom.mk' (fun P => ⟨P.1 ≫ g, by rw [Category.assoc, hg.w, ← Category.assoc, P.2]⟩)
         (fun a b => Subtype.ext (hmul t' a b))

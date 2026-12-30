@@ -1,15 +1,9 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.DivisorClassGroup
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.Repartitions
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.CurveModel
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoChartCech
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoAffineOpenCover
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.CechSectionsOfDivisor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.PlacesOfOpen
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothCurves.PointDeterminedByStalk
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.Places.ValuationSubringAdicValuation
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothCurves.AffineSectionsIntersection
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicCurve_nonempty_linearEquiv_cechH0_and_cechH1
 attribute [-instance] AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation
@@ -78,7 +72,7 @@ variable {K : Type u} [Field K] {C : Scheme.{u}} (c : C ⟶ Spec (.of K)) [IsInt
 theorem placesOf_inf [IsSeparated c] [SmoothOfRelativeDimension 1 c] (U V : C.Opens) :
     letI := (baseToFunctionField c).toAlgebra
     placesOf c (U ⊓ V) = placesOf c U ∩ placesOf c V := by
-  letI := (baseToFunctionField c).toAlgebra
+  let := (baseToFunctionField c).toAlgebra
   apply Set.Subset.antisymm
   · exact fun v hv => ⟨placesOf_mono c inf_le_left hv, placesOf_mono c inf_le_right hv⟩
   · rintro v ⟨⟨x, hxU, hx, hvx⟩, ⟨y, hyV, -, hvy⟩⟩
@@ -127,7 +121,7 @@ theorem range_germ_eq_lSpaceOn (U : C.Opens) [Nonempty U]
       (C.germToFunctionField U).hom.range = ⨅ v ∈ placesOf c U, v.toValuationSubring.toSubring) :
     letI := (baseToFunctionField c).toAlgebra
     Set.range (germLinear c U) = (lSpaceOn (placesOf c U) (0 : Divisor K C.functionField) : Set C.functionField) := by
-  letI := (baseToFunctionField c).toAlgebra
+  let := (baseToFunctionField c).toAlgebra
   ext f
   have h1 : f ∈ Set.range (germLinear c U) ↔ f ∈ (C.germToFunctionField U).hom.range := by
     simp only [Set.mem_range, RingHom.mem_range, germLinear_apply]
@@ -171,13 +165,13 @@ theorem nonempty_linearEquiv_cechH0_and_cechH1' [IsSeparated c] [SmoothOfRelativ
         ≃ₗ[K] ↥(cechH0 (placesOf c 𝒱.U0) (placesOf c 𝒱.U1) (0 : Divisor K C.functionField))) ∧
       Nonempty ((𝒱.structureSheafSections c).H1
         ≃ₗ[K] cechH1 (placesOf c 𝒱.U0) (placesOf c 𝒱.U1) (0 : Divisor K C.functionField)) := by
-  letI := (baseToFunctionField c).toAlgebra
-  haveI := h0
-  haveI := h1
+  let := (baseToFunctionField c).toAlgebra
+  have := h0
+  have := h1
   have h01' : ((𝒱.U0 ⊓ 𝒱.U1 : C.Opens) : Set C).Nonempty :=
     nonempty_preirreducible_inter 𝒱.U0.isOpen 𝒱.U1.isOpen
       (Set.nonempty_coe_sort.mp h0) (Set.nonempty_coe_sort.mp h1)
-  haveI h01 : Nonempty (𝒱.U0 ⊓ 𝒱.U1 : C.Opens) := h01'.to_subtype
+  have h01 : Nonempty (𝒱.U0 ⊓ 𝒱.U1 : C.Opens) := h01'.to_subtype
   have hS01 : placesOf c (𝒱.U0 ⊓ 𝒱.U1) = placesOf c 𝒱.U0 ∩ placesOf c 𝒱.U1 :=
     placesOf_inf c 𝒱.U0 𝒱.U1
 
@@ -192,9 +186,9 @@ theorem nonempty_linearEquiv_cechH0_and_cechH1' [IsSeparated c] [SmoothOfRelativ
       = lSpaceOn (placesOf c 𝒱.U0 ∩ placesOf c 𝒱.U1) 0 := by rw [hS01]
   let e01 := e01'.trans (LinearEquiv.ofEq _ _ hL01)
 
-  letI := Scheme.TwoAffineOpenCover.algebraOfHom c 𝒱.U0
-  letI := Scheme.TwoAffineOpenCover.algebraOfHom c 𝒱.U1
-  letI := Scheme.TwoAffineOpenCover.algebraOfHom c (𝒱.U0 ⊓ 𝒱.U1)
+  let := Scheme.TwoAffineOpenCover.algebraOfHom c 𝒱.U0
+  let := Scheme.TwoAffineOpenCover.algebraOfHom c 𝒱.U1
+  let := Scheme.TwoAffineOpenCover.algebraOfHom c (𝒱.U0 ⊓ 𝒱.U1)
   let ι0 : Γ(C, 𝒱.U0) × Γ(C, 𝒱.U1)
       →ₗ[K] ↥(lSpaceOn (placesOf c 𝒱.U0) (0 : Divisor K C.functionField))
         × ↥(lSpaceOn (placesOf c 𝒱.U1) (0 : Divisor K C.functionField)) :=

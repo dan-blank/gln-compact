@@ -1,7 +1,4 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawKernel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.MultiplicationMap.JacobianUnramifiedOfUnit
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_etale_schemeNsmul_of_isUnit_of_smoothOfRelativeDimension
 
@@ -37,8 +34,8 @@ theorem subsingleton_kaehler_of_surjective
 theorem formallyEtale_of_formallySmooth_of_bijective [Algebra.FormallySmooth R T]
     (h : Function.Bijective (KaehlerDifferential.mapBaseChange R S T)) :
     Algebra.FormallyEtale S T := by
-  haveI hΩ : Subsingleton Ω[T⁄S] := subsingleton_kaehler_of_surjective h.2
-  haveI : Algebra.FormallyUnramified S T := ⟨hΩ⟩
+  have hΩ : Subsingleton Ω[T⁄S] := subsingleton_kaehler_of_surjective h.2
+  have : Algebra.FormallyUnramified S T := ⟨hΩ⟩
 
   have hδ : ∀ x, Algebra.H1Cotangent.δ R S T x = 0 := by
     intro x
@@ -49,7 +46,7 @@ theorem formallyEtale_of_formallySmooth_of_bijective [Algebra.FormallySmooth R T
       exact hex.apply_apply_eq_zero x
     rwa [LinearMap.ker_eq_bot.mpr h.1, Submodule.mem_bot] at hmem
 
-  haveI hH1 : Subsingleton (Algebra.H1Cotangent S T) := by
+  have hH1 : Subsingleton (Algebra.H1Cotangent S T) := by
     refine ⟨fun a b => ?_⟩
     have hex := Algebra.H1Cotangent.exact_map_δ R S T
     have ha : a ∈ Set.range (Algebra.H1Cotangent.map R S T T) := (hex a).mp (hδ a)
@@ -57,8 +54,8 @@ theorem formallyEtale_of_formallySmooth_of_bijective [Algebra.FormallySmooth R T
     obtain ⟨a', rfl⟩ := ha
     obtain ⟨b', rfl⟩ := hb
     rw [Subsingleton.elim a' b']
-  haveI : Module.Projective T Ω[T⁄S] := Module.Projective.of_free
-  haveI : Algebra.FormallySmooth S T := ⟨inferInstance, hH1⟩
+  have : Module.Projective T Ω[T⁄S] := Module.Projective.of_free
+  have : Algebra.FormallySmooth S T := ⟨inferInstance, hH1⟩
   exact Algebra.FormallyEtale.of_formallyUnramified_and_formallySmooth
 
 theorem mapBaseChange_surjective_of_formallyUnramified [Algebra.FormallyUnramified S T] :
@@ -81,9 +78,9 @@ theorem formallyEtale_of_formallyUnramified_of_isStandardSmoothOfRelativeDimensi
     [Algebra.IsStandardSmoothOfRelativeDimension n R T]
     [Algebra.FormallyUnramified S T] :
     Algebra.FormallyEtale S T := by
-  haveI : Algebra.IsStandardSmooth R S :=
+  have : Algebra.IsStandardSmooth R S :=
     Algebra.IsStandardSmoothOfRelativeDimension.isStandardSmooth n
-  haveI : Algebra.IsStandardSmooth R T :=
+  have : Algebra.IsStandardSmooth R T :=
     Algebra.IsStandardSmoothOfRelativeDimension.isStandardSmooth n
   refine formallyEtale_of_formallySmooth_of_bijective (R := R) ?_
   have hsurj := mapBaseChange_surjective_of_formallyUnramified (R := R) (S := S) (T := T)
@@ -91,7 +88,7 @@ theorem formallyEtale_of_formallyUnramified_of_isStandardSmoothOfRelativeDimensi
   | inl hT =>
       exact ⟨fun a b _ => Subsingleton.elim _ _, hsurj⟩
   | inr hT =>
-      haveI : Nontrivial S := (algebraMap S T).domain_nontrivial
+      have : Nontrivial S := (algebraMap S T).domain_nontrivial
       have hS : Module.rank S Ω[S⁄R] = n :=
         Algebra.IsStandardSmoothOfRelativeDimension.rank_kaehlerDifferential n
       have hTr : Module.rank T Ω[T⁄R] = n :=
@@ -106,13 +103,13 @@ theorem etale_of_formallyUnramified_of_isStandardSmoothOfRelativeDimension (n : 
     [Algebra.IsStandardSmoothOfRelativeDimension n R T]
     [Algebra.FormallyUnramified S T] :
     Algebra.Etale S T := by
-  haveI := formallyEtale_of_formallyUnramified_of_isStandardSmoothOfRelativeDimension
+  have := formallyEtale_of_formallyUnramified_of_isStandardSmoothOfRelativeDimension
     (R := R) (S := S) (T := T) n
-  haveI : Algebra.IsStandardSmooth R S :=
+  have : Algebra.IsStandardSmooth R S :=
     Algebra.IsStandardSmoothOfRelativeDimension.isStandardSmooth n
-  haveI : Algebra.IsStandardSmooth R T :=
+  have : Algebra.IsStandardSmooth R T :=
     Algebra.IsStandardSmoothOfRelativeDimension.isStandardSmooth n
-  haveI : Algebra.FinitePresentation S T :=
+  have : Algebra.FinitePresentation S T :=
     Algebra.FinitePresentation.of_restrict_scalars_finitePresentation R S T
   exact Algebra.Etale.mk
 
@@ -146,7 +143,7 @@ theorem ringHom_etale_of_formallyUnramified_of_locally_isStandardSmoothOfRelativ
       have := congrArg (Ideal.map ψ) hsS
       rwa [Ideal.map_span, Ideal.map_top] at this
     have h2 : Ideal.span sT * Ideal.span (ψ '' sS) = Ideal.span (Set.range g) := by
-      rw [Ideal.span_mul_span']
+      rw [Ideal.span_mul_span]
       congr 1
       ext x
       simp only [Set.mem_mul, Set.mem_image, Set.mem_range, g, ι, Prod.exists, Subtype.exists,

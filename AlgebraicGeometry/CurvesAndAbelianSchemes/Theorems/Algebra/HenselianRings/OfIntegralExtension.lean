@@ -1,7 +1,4 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.HenselianRings.OfFiniteExtension
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.HenselianRings.FiniteAlgebraLocalDecomposition
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_HenselianLocalRing_of_isIntegral_of_isLocalRing
 
@@ -64,11 +61,11 @@ theorem solution
   set T : Set S := insert a₀ (↑f.coeffs : Set S) with hT
   have hTfin : T.Finite := (Finset.finite_toSet _).insert a₀
   let S₀ : Subalgebra R S := Algebra.adjoin R T
-  haveI : Module.Finite R S₀ :=
+  have : Module.Finite R S₀ :=
     Algebra.finite_adjoin_of_finite_of_isIntegral hTfin (fun x _ => Algebra.IsIntegral.isIntegral x)
-  haveI : Algebra.IsIntegral S₀ S := ⟨fun x => (Algebra.IsIntegral.isIntegral (R := R) x).tower_top⟩
-  haveI : IsLocalRing S₀ := isLocalRing_subalgebra (R := R) S₀
-  haveI : HenselianLocalRing S₀ := HenselianLocalRing.of_moduleFinite_of_isLocalRing (R := R) (S := ↥S₀)
+  have : Algebra.IsIntegral S₀ S := ⟨fun x => (Algebra.IsIntegral.isIntegral (R := R) x).tower_top⟩
+  have : IsLocalRing S₀ := isLocalRing_subalgebra (R := R) S₀
+  have : HenselianLocalRing S₀ := HenselianLocalRing.of_moduleFinite_of_isLocalRing (R := R) (S := ↥S₀)
 
   have hcomap : (maximalIdeal S).comap (algebraMap S₀ S) = maximalIdeal S₀ :=
     IsLocalRing.eq_maximalIdeal (Ideal.isMaximal_under_of_isIntegral_of_isMaximal (R := S₀) (maximalIdeal S))

@@ -1,7 +1,3 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Schemes.SubalgebraStages
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Morphisms.SubalgebraStagesLimit
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.NoetherianApproximation.ProperFlatModel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GlobalSections.FaithfullyFlatDescent
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GlobalSections.ProperFlatNoetherianLocal
@@ -21,7 +17,7 @@ theorem solution
   classical
 
   let 𝔭 : Ideal ↥T := (IsLocalRing.maximalIdeal R).comap T.val.toRingHom
-  haveI h𝔭 : 𝔭.IsPrime := Ideal.comap_isPrime _ _
+  have h𝔭 : 𝔭.IsPrime := Ideal.comap_isPrime _ _
   have hunitR : ∀ u : ↥T, u ∉ 𝔭 ↔ IsUnit (u : R) := by
     intro u
     change (u : R) ∉ IsLocalRing.maximalIdeal R ↔ IsUnit (u : R)
@@ -56,7 +52,7 @@ theorem solution
   refine ⟨ψₐ.range, ?_, ?_, ?_, ?_⟩
   ·
     ext x
-    rw [AlgHom.coe_range, Set.mem_range, Set.mem_setOf_eq]
+    rw [AlgHom.coe_range, Set.mem_range, Set.mem_ofPred_eq]
     constructor
     · rintro ⟨y, rfl⟩
       obtain ⟨⟨t, u⟩, rfl⟩ := IsLocalization.mk'_surjective 𝔭.primeCompl y
@@ -124,7 +120,7 @@ namespace NewLocalAux
 theorem bijective_appTop_of_iso {P P' Y : Scheme.{u}} (e : P ≅ P') (s : P ⟶ Y) (s' : P' ⟶ Y) (w : e.hom ≫ s' = s)
     (h : Function.Bijective s'.appTop) : Function.Bijective s.appTop := by
   rw [← w, Scheme.Hom.comp_appTop]
-  haveI : IsIso e.hom.appTop := ⟨⟨e.inv.appTop, by rw [← Scheme.Hom.comp_appTop, e.inv_hom_id]; simp,
+  have : IsIso e.hom.appTop := ⟨⟨e.inv.appTop, by rw [← Scheme.Hom.comp_appTop, e.inv_hom_id]; simp,
     by rw [← Scheme.Hom.comp_appTop, e.hom_inv_id]; simp⟩⟩
   have he : Function.Bijective e.hom.appTop := (ConcreteCategory.isIso_iff_bijective _).mp inferInstance
   show Function.Bijective (e.hom.appTop.hom ∘ s'.appTop.hom)
@@ -165,13 +161,13 @@ theorem bijective_stage [IsNoetherianRing ↥S] {X₀ : Scheme.{u}} (f₀ : X₀
   let ιR := Spec.map (CommRingCat.ofHom (algebraMap T R))
   let ιS := Spec.map (CommRingCat.ofHom (algebraMap T ↥S))
   let q : pullback f₀ ιS ⟶ Spec (CommRingCat.of ↥S) := pullback.snd f₀ ιS
-  haveI : IsProper q := MorphismProperty.pullback_snd (P := @IsProper) _ _ inferInstance
-  haveI : Flat q := MorphismProperty.pullback_snd (P := @Flat) _ _ inferInstance
+  have : IsProper q := MorphismProperty.pullback_snd (P := @IsProper) _ _ inferInstance
+  have : Flat q := MorphismProperty.pullback_snd (P := @Flat) _ _ inferInstance
   let kS : Type u := ↥S ⧸ IsLocalRing.maximalIdeal ↥S
   let κ : Type u := R ⧸ IsLocalRing.maximalIdeal R
-  letI : Field kS := Ideal.Quotient.field _
-  letI : Field κ := Ideal.Quotient.field _
-  letI : Algebra kS κ := (resMap S hunit).toAlgebra
+  let : Field kS := Ideal.Quotient.field _
+  let : Field κ := Ideal.Quotient.field _
+  let : Algebra kS κ := (resMap S hunit).toAlgebra
   let mkS : Spec (CommRingCat.of kS) ⟶ Spec (CommRingCat.of ↥S) :=
     Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (IsLocalRing.maximalIdeal ↥S)))
   let mkR : Spec (CommRingCat.of κ) ⟶ Spec (CommRingCat.of R) :=
@@ -180,11 +176,11 @@ theorem bijective_stage [IsNoetherianRing ↥S] {X₀ : Scheme.{u}} (f₀ : X₀
 
   let F := pullback q mkS
   let fF : F ⟶ Spec (CommRingCat.of kS) := pullback.snd q mkS
-  haveI : CompactSpace ↥F :=
+  have : CompactSpace ↥F :=
     @QuasiCompact.compactSpace_of_compactSpace _ _ fF
       (MorphismProperty.pullback_snd (P := @QuasiCompact) _ _ inferInstance)
       (inferInstance : CompactSpace (PrimeSpectrum kS))
-  haveI : QuasiSeparatedSpace ↥F :=
+  have : QuasiSeparatedSpace ↥F :=
     @quasiSeparatedSpace_of_quasiSeparated _ _ fF inferInstance
       (MorphismProperty.pullback_snd (P := @QuasiSeparated) _ _ inferInstance)
 
@@ -209,9 +205,9 @@ theorem bijective_stage [IsNoetherianRing ↥S] {X₀ : Scheme.{u}} (f₀ : X₀
   have hF : Function.Bijective (pullback.snd fF e).appTop :=
     bijective_appTop_of_iso (sq1.isoIsPullback _ _ sq2) _ _ (sq1.isoIsPullback_hom_snd _ _ sq2) h
 
-  haveI : Module.Free kS κ := Module.Free.of_divisionRing kS κ
-  haveI : Nontrivial κ := inferInstance
-  haveI : Module.FaithfullyFlat kS κ := @Module.FaithfullyFlat.instOfNontrivialOfFree kS κ _ _ _ ‹Nontrivial κ› ‹Module.Free kS κ›
+  have : Module.Free kS κ := Module.Free.of_divisionRing kS κ
+  have : Nontrivial κ := inferInstance
+  have : Module.FaithfullyFlat kS κ := @Module.FaithfullyFlat.instOfNontrivialOfFree kS κ _ _ _ ‹Nontrivial κ› ‹Module.Free kS κ›
   have hk : Function.Bijective ((Scheme.ΓSpecIso (CommRingCat.of kS)).inv ≫ fF.appTop).hom :=
     AlgebraicGeometry.bijective_appTop_of_bijective_appTop_pullback_snd_of_faithfullyFlat fF κ
       ((bijective_ΓSpecIso_inv_comp_iff _).mpr hF)
@@ -233,15 +229,15 @@ theorem NewLocalAux.main {X : Scheme.{u}} {R : Type u} [CommRing R] [IsLocalRing
     Function.Bijective g.appTop := by
   classical
 
-  letI : Algebra (ULift.{u} ℤ) R := ((algebraMap ℤ R).comp (ULift.ringEquiv (R := ℤ)).toRingHom).toAlgebra
-  haveI : IsNoetherianRing (ULift.{u} ℤ) := isNoetherianRing_of_ringEquiv ℤ (ULift.ringEquiv (R := ℤ)).symm
+  let : Algebra (ULift.{u} ℤ) R := ((algebraMap ℤ R).comp (ULift.ringEquiv (R := ℤ)).toRingHom).toAlgebra
+  have : IsNoetherianRing (ULift.{u} ℤ) := isNoetherianRing_of_ringEquiv ℤ (ULift.ringEquiv (R := ℤ)).symm
   obtain ⟨T, hT, -, X₀, f₀, π, hprop, hflat, sq⟩ :=
     AlgebraicGeometry.exists_fg_subalgebra_isProper_flat_isPullback_of_isProper_of_flat_of_locallyOfFinitePresentation
       (A₀ := ULift.{u} ℤ) g ∅
-  haveI := hprop
-  haveI := hflat
-  haveI : Algebra.FiniteType (ULift.{u} ℤ) ↥T := (Subalgebra.fg_iff_finiteType _).mp hT
-  haveI : IsNoetherianRing ↥T := Algebra.FiniteType.isNoetherianRing (ULift.{u} ℤ) ↥T
+  have := hprop
+  have := hflat
+  have : Algebra.FiniteType (ULift.{u} ℤ) ↥T := (Subalgebra.fg_iff_finiteType _).mp hT
+  have : IsNoetherianRing ↥T := Algebra.FiniteType.isNoetherianRing (ULift.{u} ℤ) ↥T
   let ιT : Spec (CommRingCat.of R) ⟶ Spec (CommRingCat.of ↥T) := specHomTop (A₀ := ↥T) (A := R)
   let mkR : Spec (CommRingCat.of (R ⧸ IsLocalRing.maximalIdeal R)) ⟶ Spec (CommRingCat.of R) :=
     Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (IsLocalRing.maximalIdeal R)))
@@ -258,8 +254,8 @@ theorem NewLocalAux.main {X : Scheme.{u}} {R : Type u} [CommRing R] [IsLocalRing
       ((IsPullback.of_hasPullback (pullback.snd f₀ ιT) mkR).isoIsPullback_hom_snd _ _ sqa) h
 
   let ι : Type u := {T' : Subalgebra ↥T R // T'.FG}
-  haveI : Nonempty ι := ⟨⟨⊥, Subalgebra.fg_bot⟩⟩
-  haveI : IsDirected ι (· ≤ ·) := ⟨fun T₁ T₂ =>
+  have : Nonempty ι := ⟨⟨⊥, Subalgebra.fg_bot⟩⟩
+  have : IsDirected ι (· ≤ ·) := ⟨fun T₁ T₂ =>
     ⟨⟨T₁.1 ⊔ T₂.1, T₁.2.sup T₂.2⟩, (le_sup_left : T₁.1 ≤ T₁.1 ⊔ T₂.1), (le_sup_right : T₂.1 ≤ T₁.1 ⊔ T₂.1)⟩⟩
   have hN : ∀ i : ι, IsNoetherianRing ↥(i.1) := fun i =>
     haveI : Algebra.FiniteType ↥T ↥(i.1) := (Subalgebra.fg_iff_finiteType _).mp i.2
@@ -288,12 +284,12 @@ theorem NewLocalAux.main {X : Scheme.{u}} {R : Type u} [CommRing R] [IsLocalRing
       exact fun h1 => (IsLocalRing.maximalIdeal.isMaximal R).ne_top ((Ideal.eq_top_iff_one _).mpr h1)
     exact this
   obtain ⟨hc⟩ := AlgebraicGeometry.SubalgebraStages.nonempty_isLimit_cone So hcov f₀
-  haveI : QuasiCompact f₀ := inferInstance
-  haveI : QuasiSeparated f₀ := inferInstance
+  have : QuasiCompact f₀ := inferInstance
+  have : QuasiSeparated f₀ := inferInstance
 
   have hstage : ∀ i : ι, Function.Bijective (pullback.snd f₀ (specHom So i)).appTop := fun i => by
-    haveI : IsNoetherianRing ↥(S i) := (hS i).2.1
-    haveI : IsLocalRing ↥(S i) := (hS i).2.2.1
+    have : IsNoetherianRing ↥(S i) := (hS i).2.1
+    have : IsLocalRing ↥(S i) := (hS i).2.2.1
     exact bijective_stage (S i) (hS i).2.2.2 f₀ h'
 
   have key1 : ∀ (i : ι) (a : ↥(S i)),

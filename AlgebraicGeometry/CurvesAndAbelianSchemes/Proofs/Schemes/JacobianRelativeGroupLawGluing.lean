@@ -1,8 +1,4 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.RelativeGroupLaw.JacobianUnitSectionChartCompatibility
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GroupLawDescent.JacobianInverseCompatibleOnCharts
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_isCommutative_forall_mul_comp_eq_of_charts
 
 set_option autoImplicit false
@@ -40,7 +36,7 @@ noncomputable def compHom {T T' : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)
 theorem comp_inv {T T' : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (t' : T' ⟶ Spec (CommRingCat.of R))
     (ψ : T' ⟶ T) (hψ : ψ ≫ t = t') (x : SchemeHomOver t f) :
     schemeHomOverComp ψ hψ (G.inv t x) = G.inv t' (schemeHomOverComp ψ hψ x) := by
-  letI := G.pointGroup t; letI := G.pointGroup t'
+  let := G.pointGroup t; let := G.pointGroup t'
   exact map_inv (compHom G t t' ψ hψ) x
 
 end transport
@@ -81,8 +77,6 @@ theorem isOpenCover_V : TopologicalSpace.IsOpenCover (V r t) := by
   erw [this]
   first
     | rfl
-    | exact Scheme.Hom.preimage_top t
-    | (ext x; simp)
 
 noncomputable def 𝒱 : T.OpenCover := T.openCoverOfIsOpenCover (V r t) (isOpenCover_V r hr t)
 
@@ -95,7 +89,7 @@ noncomputable def tV (i : Fin k) : (V r t i : Scheme.{u}) ⟶ Spec (CommRingCat.
 
 omit hr in
 theorem tV_comp_sigma (i : Fin k) : tV r B t i ≫ σ S B i = (V r t i).ι ≫ t := by
-  haveI := isOpenImmersion_σ r B i
+  have := isOpenImmersion_σ r B i
   exact IsOpenImmersion.lift_fac _ _ _
 
 noncomputable def liftPt (i : Fin k) (x : SchemeHomOver t f) : SchemeHomOver (tV r B t i) (f' i) :=
@@ -325,7 +319,7 @@ noncomputable def glued : RelativeGroupLaw S f where
     have hres : (V r (ψ ≫ t) i).ι ≫ ψ = ψV ≫ (V r t i).ι := (Scheme.Hom.resLE_comp_ι _ _).symm
     rw [inclusion_comp_mulG, ← Category.assoc, hres, Category.assoc, inclusion_comp_mulG, comp_mulV]
 
-    haveI := isOpenImmersion_σ r B i
+    have := isOpenImmersion_σ r B i
     have hb : ψV ≫ tV r B t i = tV r B (ψ ≫ t) i := by
       rw [← cancel_mono (σ S B i), Category.assoc, tV_comp_sigma, tV_comp_sigma, ← Category.assoc, ← hres, Category.assoc]
 

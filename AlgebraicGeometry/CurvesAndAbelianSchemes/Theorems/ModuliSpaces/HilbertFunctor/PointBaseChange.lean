@@ -1,7 +1,4 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.HilbertFunctor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.ModuliSpaces.HilbertFunctor.GradedPieceBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_HilbertFunctor_exists_point_I_eq_map
 
@@ -18,20 +15,20 @@ theorem solution
   have hfin : ∀ d, Module.Finite B (piece (P.I.map (MvPolynomial.map (algebraMap A B))) d) := by
     intro d
     obtain ⟨e, -⟩ := exists_opens_agree_mem d
-    haveI := P.finite_piece d
+    have := P.finite_piece d
     exact Module.Finite.equiv e
   have hproj : ∀ d, Module.Projective B (piece (P.I.map (MvPolynomial.map (algebraMap A B))) d) := by
     intro d
     obtain ⟨e, -⟩ := exists_opens_agree_mem d
-    haveI := P.projective_piece d
-    haveI : Module.Projective B (B ⊗[A] piece P.I d) := Module.Projective.tensorProduct
+    have := P.projective_piece d
+    have : Module.Projective B (B ⊗[A] piece P.I d) := Module.Projective.tensorProduct
     exact Module.Projective.of_equiv e
   have hrank : ∀ (d : ℕ) (q : PrimeSpectrum B),
       Module.rankAtStalk (piece (P.I.map (MvPolynomial.map (algebraMap A B))) d) q = h d := by
     intro d q
     obtain ⟨e, -⟩ := exists_opens_agree_mem d
-    haveI := P.finite_piece d
-    haveI := P.projective_piece d
+    have := P.finite_piece d
+    have := P.projective_piece d
     rw [← congrArg (fun g => g q) (Module.rankAtStalk_eq_of_equiv e), Module.rankAtStalk_baseChange,
       P.rankAtStalk_piece]
   exact ⟨{ I := P.I.map (MvPolynomial.map (algebraMap A B))

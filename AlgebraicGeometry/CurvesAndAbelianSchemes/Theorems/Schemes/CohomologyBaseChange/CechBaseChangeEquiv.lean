@@ -1,9 +1,5 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.CoverComap
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.OfModules
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.CochainBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.DifferentialSquareZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_nonempty_cech_baseChange_equiv_of_locallyTrivial
 attribute [-simp] AlgebraicGeometry.tilde.functorCompPullbackSpecIso_app
@@ -206,7 +202,7 @@ theorem solution
     · rw [LinearMap.ker_comp, Submodule.ker_mkQ]
       exact comap_kerEquiv_comap_range (E i) (E (i + 1)) (E (i + 2)) _ _ _ _ (hEd i) (hEd (i + 1))
   refine ⟨⟨h0, h1⟩, fun hflat => ?_⟩
-  haveI := hflat
+  have := hflat
   have hdd : ∀ i : ℕ, (OModulePresheaf.ofModules π M).d 𝒰 (i + 1) ∘ₗ (OModulePresheaf.ofModules π M).d 𝒰 i = 0 :=
     fun i => AlgebraicGeometry.OModulePresheaf.d_comp_d _ 𝒰 i
   refine ⟨?_, fun i => ?_⟩

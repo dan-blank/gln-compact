@@ -1,6 +1,3 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.RelativeGroupLaw.JacobianGroupObject
 section
 namespace FermatProofs.S_AlgebraicGeometry_exists_isMonHom_comp_eq_of_forall_comp_eq_one_of_flat_of_surjective
@@ -198,7 +195,7 @@ theorem solution
   obtain ⟨gA, hAmul, hAone, -⟩ := LA.exists_grpObj_eq
   obtain ⟨gB, hBmul, hBone, -⟩ := LB.exists_grpObj_eq
   obtain ⟨gC, hCmul, hCone, -⟩ := LC.exists_grpObj_eq
-  letI := gA; letI := gB; letI := gC
+  let := gA; let := gB; let := gC
   let 𝒜 : Over (Spec (CommRingCat.of R)) := Over.mk fA
   let ℬ : Over (Spec (CommRingCat.of R)) := Over.mk fB
   let 𝒞 : Over (Spec (CommRingCat.of R)) := Over.mk fC
@@ -259,11 +256,11 @@ theorem solution
       rw [overHomToSchemeHomOver_coe] at this
       rw [this]
       exact congrArg Subtype.val (congrArg₂ (LX.mul t₂) (Subtype.ext rfl) (Subtype.ext rfl))
-  haveI : IsMonHom P := monOf LB hBmul hBone p hp p_hom
-  haveI : IsMonHom G := monOf LC hCmul hCone g hg g_hom
-  haveI : Flat P.left := ‹Flat p›
-  haveI : Surjective P.left := ‹Surjective p›
-  haveI : QuasiCompact P.left := ‹QuasiCompact p›
+  have : IsMonHom P := monOf LB hBmul hBone p hp p_hom
+  have : IsMonHom G := monOf LC hCmul hCone g hg g_hom
+  have : Flat P.left := ‹Flat p›
+  have : Surjective P.left := ‹Surjective p›
+  have : QuasiCompact P.left := ‹QuasiCompact p›
 
   have hker' : ∀ (T : Over (Spec (CommRingCat.of R))) (a : T ⟶ 𝒜), a ≫ P = 1 → a ≫ G = 1 := by
     intro T a ha
@@ -305,9 +302,9 @@ theorem solution
       try rfl
     rw [e1] at key
     rw [key]
-    congr 1 <;> apply Subtype.ext <;> simp [a, b, Over.comp_left]
+    congr 1 <;> apply Subtype.ext
   · intro h' hh'
-    haveI : Epi p := AlgebraicGeometry.Flat.epi_of_flat_of_surjective p
+    have : Epi p := AlgebraicGeometry.Flat.epi_of_flat_of_surjective p
     have hh'C : h' ≫ fC = fB := by
       rw [← cancel_epi p, ← Category.assoc, hh', hg, hp]
     let H' : ℬ ⟶ 𝒞 := Over.homMk h' hh'C

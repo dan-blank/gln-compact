@@ -1,11 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationPicZero
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationRosati
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackMonoidalBasic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.GroupObject
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.InvertibleSheaf.CubePullbackFormulaMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.AbelianSchemes.JacobianGeometricallyIntegralOverField
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.DualMonoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_Polarisation_locIsoOnBase_sliceAt_mumfordBundle_mul_tensor
 attribute [-instance] AlgebraicGeometry.SmoothOfRelativeDimension.fiberToSpecResidueField AlgebraicGeometry.SmoothOfRelativeDimension.pullback_snd AlgebraicGeometry.SmoothOfRelativeDimension.pullback_fst AlgebraicGeometry.SmoothOfRelativeDimension.smooth_one AlgebraicGeometry.SmoothProperCurve.isIntegral_pullback_Spec_field AlgebraicGeometry.IsProper.fiberToSpecResidueField AlgebraicCurve.CurveModel.isProper AlgebraicCurve.CurveModel.isIntegral AlgebraicCurve.CurveModel.smooth AlgebraicCurve.Place.instIsScalarTowerSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Divisor.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instSMulAlgEquiv AlgebraicCurve.Place.instIsPrincipalIdealRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instIsDiscreteValuationRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Pic0.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instAlgebraSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instMulActionAlgEquiv AlgebraicCurve.Pic0.instSMulAlgEquiv TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup
@@ -39,10 +35,10 @@ variable {k : Type} [Field k] {A : Scheme.{0}} {f : A ⟶ Spec (CommRingCat.of k
   {R : Type} [CommRing R] (t : Spec (CommRingCat.of R) ⟶ Spec (CommRingCat.of k))
 
 theorem geometricallyConnected (hA : AbelianSchemePropertyBundle k f) : GeometricallyConnected f := by
-  haveI := hA.geometricallyIntegral
+  have := hA.geometricallyIntegral
   have hirr : GeometricallyIrreducible f := inferInstance
   refine ⟨fun K _ y Z fst snd h => ?_⟩
-  haveI : IrreducibleSpace Z := hirr.geometrically_irreducibleSpace y fst snd h
+  have : IrreducibleSpace Z := hirr.geometrically_irreducibleSpace y fst snd h
   infer_instance
 
 abbrev Y : Over (Spec (CommRingCat.of k)) := Over.mk (pullback.snd f t ≫ t)
@@ -61,7 +57,7 @@ theorem sndPoint_mul (x y : SchemeHomOver t f) :
 theorem left_Fpt_mul_Spt (x : SchemeHomOver t f) :
     letI := L.grpObjOverMk
     (Fpt L t * Spt L t x).left = L.mulRight t x := by
-  letI := L.grpObjOverMk
+  let := L.grpObjOverMk
   have h := L.overHomToSchemeHomOver_mul (pullback.snd f t ≫ t) (Fpt L t) (Spt L t x)
   rw [Fpt, Spt, overHomToSchemeHomOver_schemeHomOverToOverHom, overHomToSchemeHomOver_schemeHomOverToOverHom] at h
   exact congrArg Subtype.val h
@@ -69,7 +65,7 @@ theorem left_Fpt_mul_Spt (x : SchemeHomOver t f) :
 theorem Spt_mul_Spt (x y : SchemeHomOver t f) :
     letI := L.grpObjOverMk
     Spt L t x * Spt L t y = Spt L t (L.mul t x y) := by
-  letI := L.grpObjOverMk
+  let := L.grpObjOverMk
   apply overHomToSchemeHomOver_injective
   rw [L.overHomToSchemeHomOver_mul, Spt, Spt, Spt, overHomToSchemeHomOver_schemeHomOverToOverHom,
     overHomToSchemeHomOver_schemeHomOverToOverHom, overHomToSchemeHomOver_schemeHomOverToOverHom, sndPoint_mul]
@@ -87,8 +83,8 @@ theorem cube [IsAlgClosed k] (hc : L.IsCommutative) (hA : AbelianSchemePropertyB
       (Scheme.Modules.pullback (Fpt L t * Spt L t x).left).obj 𝓛 ⊗
         (Scheme.Modules.pullback (Fpt L t * Spt L t y).left).obj 𝓛 ⊗
           (Scheme.Modules.pullback (Spt L t x * Spt L t y).left).obj 𝓛) := by
-  letI := L.grpObjOverMk
-  haveI : IsCommMonObj (Over.mk f) := L.isCommMonObj_grpObjOverMk_iff_mul_comm.mpr (fun t x y => hc t x y)
+  let := L.grpObjOverMk
+  have : IsCommMonObj (Over.mk f) := L.isCommMonObj_grpObjOverMk_iff_mul_comm.mpr (fun t x y => hc t x y)
   exact Scheme.Modules.nonempty_pullback_mul_mul_tensor_iso_monoidalV2 k f hA.smooth hA.proper
     (geometricallyConnected hA) 𝓛 h𝓛 (Fpt L t) (Spt L t x) (Spt L t y)
 
@@ -126,7 +122,7 @@ end CubeTensorRearrangement
 theorem sliceAt_addMor (z : SchemeHomOver t f) :
     letI := L.grpObjOverMk
     sliceAt f z ≫ addMor f L = (Fpt L t * Spt L t z).left := by
-  letI := L.grpObjOverMk
+  let := L.grpObjOverMk
   rw [left_Fpt_mul_Spt]
   have hψ : sliceAt f z ≫ (pullback.fst f f ≫ f) = pullback.snd f t ≫ t := by
     rw [← Category.assoc, sliceAt, pullback.lift_fst]; exact pullback.condition
@@ -173,7 +169,7 @@ theorem main [IsAlgClosed k] (hc : L.IsCommutative) (hA : AbelianSchemePropertyB
     Nonempty ((Scheme.Modules.pullback (sliceAt f x)).obj (mumfordBundle f L 𝓛) ⊗
         (Scheme.Modules.pullback (sliceAt f y)).obj (mumfordBundle f L 𝓛) ≅
       (Scheme.Modules.pullback (sliceAt f (L.mul t x y))).obj (mumfordBundle f L 𝓛)) := by
-  letI := L.grpObjOverMk
+  let := L.grpObjOverMk
   obtain ⟨e𝓛⟩ := (Scheme.Modules.IsInvertible.dual_monoidalV2 h𝓛).2
   obtain ⟨c⟩ := cube L t hc hA 𝓛 h𝓛 x y
   have hFS : (Fpt L t * Spt L t x * Spt L t y).left = (Fpt L t * Spt L t (L.mul t x y)).left := by

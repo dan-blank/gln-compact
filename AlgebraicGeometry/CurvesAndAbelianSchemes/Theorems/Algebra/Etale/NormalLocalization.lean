@@ -116,7 +116,7 @@ theorem solution
 
   obtain ⟨I, hI, F, hF, hIsLocallyTrivialOverAlgebra, e, -⟩ :=
     (Algebra.FormallyEtale.iff_exists_algEquiv_prod L (L ⊗[P] A)).mp inferInstance
-  haveI : Fintype I := Fintype.ofFinite I
+  have : Fintype I := Fintype.ofFinite I
   let e₀ : B₀ ≃+* (Π j, F j) := (Algebra.TensorProduct.comm P A L).toRingEquiv.trans e.toRingEquiv
 
   let θ : A →+* (Π j, F j) := e₀.toRingHom.comp (algebraMap A B₀)
@@ -179,13 +179,13 @@ theorem solution
     have ha : ρ a = 0 := by simpa using hx
     rw [IsLocalization.mk'_eq_zero_iff]
     exact ⟨⟨ε i, hi⟩, by simpa [mul_comm] using hker a ha⟩
-  haveI hdom : IsDomain A_q := Function.Injective.isDomain ρ' hρ'inj
+  have hdom : IsDomain A_q := Function.Injective.isDomain ρ' hρ'inj
   refine ⟨hdom, ?_⟩
 
-  letI : Algebra A_q (F i) := ρ'.toAlgebra
-  letI : Algebra A (F i) := ρ.toAlgebra
-  haveI : IsScalarTower A A_q (F i) := IsScalarTower.of_algebraMap_eq fun a => (hρ' a).symm
-  haveI : FaithfulSMul A_q (F i) := (faithfulSMul_iff_algebraMap_injective A_q (F i)).mpr hρ'inj
+  let : Algebra A_q (F i) := ρ'.toAlgebra
+  let : Algebra A (F i) := ρ.toAlgebra
+  have : IsScalarTower A A_q (F i) := IsScalarTower.of_algebraMap_eq fun a => (hρ' a).symm
+  have : FaithfulSMul A_q (F i) := (faithfulSMul_iff_algebraMap_injective A_q (F i)).mpr hρ'inj
   refine isIntegrallyClosed_of_integralClosure_eq_bot A_q (F i) ?_
   refine le_antisymm ?_ bot_le
   intro z hz

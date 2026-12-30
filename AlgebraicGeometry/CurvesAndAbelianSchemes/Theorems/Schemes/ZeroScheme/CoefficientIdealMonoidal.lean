@@ -4,7 +4,6 @@ import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
 import Mathlib.RingTheory.LocalProperties.Submodule
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IdealSheaves.OpenCoverGluing
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IdealSheaves.ComapAffineIdeal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_coeffIdeal_le_and_ideal_zeroSchemeIdeal_eq_monoidalV2
 
@@ -252,7 +251,7 @@ theorem mem_ideal_of_forall_exists_basicOpen {Y : Scheme.{u}} (I : Y.IdealSheafD
     obtain ⟨g, hyg, hg⟩ := h y hy
     exact TopologicalSpace.Opens.mem_iSup.mpr ⟨⟨g, hg⟩, hyg⟩
   have hspan : Ideal.span S = ⊤ := Ω.2.self_le_iSup_basicOpen_iff.mp hcov
-  haveI : ∀ g : S, IsLocalization.Away g.1 Γ(Y, Y.basicOpen g.1) :=
+  have : ∀ g : S, IsLocalization.Away g.1 Γ(Y, Y.basicOpen g.1) :=
     fun g => Ω.2.isLocalization_basicOpen g.1
   refine Submodule.mem_of_isLocalized_span S hspan
     (fun g : S => Γ(Y, Y.basicOpen g.1))
@@ -385,7 +384,7 @@ lemma P_comap (j : Idx M) : (P s hM).comap j.1.1.ι = piece s j :=
 
 lemma ideal_P_self (W : X.affineOpens) (τ : M.restrict W.1.ι ≅ 𝟙_ (W.1 : Scheme.{u}).Modules) :
     (P s hM).ideal W = Ideal.span {cX s τ.hom (le_refl _)} := by
-  haveI : IsAffine (W.1 : Scheme.{u}) := W.2
+  have : IsAffine (W.1 : Scheme.{u}) := W.2
   let T : (W.1 : Scheme.{u}).affineOpens := ⟨⊤, isAffineOpen_top _⟩
   have h1 := congrArg (fun I : (W.1 : Scheme.{u}).IdealSheafData => I.ideal T)
     (P_comap s hM ⟨W, τ⟩)

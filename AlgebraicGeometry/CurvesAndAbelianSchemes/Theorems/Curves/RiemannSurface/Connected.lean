@@ -1,17 +1,10 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.DivisorClassGroup
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.IsCurveOver
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.PlaceEvaluation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.CanonicalDivisor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.RiemannRoch
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.Differentials.UniformizerGenerates
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.FunctionFields.SeparatingTranscendental
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RationalFunctionField.IsCurve
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.FunctionFields.FinitelyGeneratedOfTranscendental
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RiemannRoch.AlgebraicallyClosed
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.Differentials.CanonicalDivisor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.PlaceOrder.PoleOfTranscendental
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicCurve_Place_connectedSpace_of_chartedSpace_of_meromorphicOrderAt_eq_ord_complex
 attribute [-instance] AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring AlgebraicCurve.Place.isScalarTower_integers_integers ModularCurve.TateResidue.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.continuousSMul_adicCompletionComap AlgebraicCurve.Place.isScalarTower_integers_completion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_algebraicGeometry AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.CanonicalLocalResidue.isLocalRing_completion AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt
@@ -64,8 +57,8 @@ theorem ord_pos_of_mem_maximalIdeal (v : Place K F) {f : F} (hf0 : f ≠ 0)
 
 theorem isRational_of_isAlgClosed [IsAlgClosed K] [IsCurveOver K F] (v : Place K F) :
     v.IsRational := by
-  haveI : Module.Finite K v.ResidueField := IsCurveOver.finiteResidue v
-  haveI : Algebra.IsIntegral K v.ResidueField := Algebra.IsIntegral.of_finite K v.ResidueField
+  have : Module.Finite K v.ResidueField := IsCurveOver.finiteResidue v
+  have : Algebra.IsIntegral K v.ResidueField := Algebra.IsIntegral.of_finite K v.ResidueField
   exact (IsAlgClosed.algebraMap_bijective_of_isIntegral (k := K) (K := v.ResidueField)).2
 
 theorem evalAt_algebraMap (v : Place K F) (c : K) : v.evalAt (algebraMap K F c) = c := by
@@ -105,10 +98,10 @@ theorem functionFieldRiemannRoch [IsAlgClosed K] [Algebra.EssFiniteType K F] [Is
   classical
   obtain ⟨t, ht, htfd, htsep⟩ :=
     IsCurveOver.exists_separating_transcendental (K := K) (F := F)
-  haveI := htfd
-  haveI := htsep
+  have := htfd
+  have := htsep
   set e : RatFunc K ≃ₐ[K] K⟮t⟯ := RatFunc.algEquivOfTranscendental t ht with he
-  letI : Algebra (RatFunc K) F :=
+  let : Algebra (RatFunc K) F :=
     ((algebraMap K⟮t⟯ F).comp e.toAlgHom.toRingHom).toAlgebra
   have hsq : RingHom.comp (algebraMap (RatFunc K) F)
         (e.symm.toRingEquiv : K⟮t⟯ →+* RatFunc K)
@@ -116,17 +109,17 @@ theorem functionFieldRiemannRoch [IsAlgClosed K] [Algebra.EssFiniteType K F] [Is
     refine RingHom.ext fun a => ?_
     show algebraMap K⟮t⟯ F (e (e.symm a)) = algebraMap K⟮t⟯ F a
     rw [e.apply_symm_apply]
-  haveI : IsScalarTower K (RatFunc K) F :=
+  have : IsScalarTower K (RatFunc K) F :=
     IsScalarTower.of_algebraMap_eq fun a => by
       show algebraMap K F a = algebraMap K⟮t⟯ F (e (algebraMap K (RatFunc K) a))
       rw [e.commutes, ← IsScalarTower.algebraMap_apply]
-  haveI : FiniteDimensional (RatFunc K) F :=
+  have : FiniteDimensional (RatFunc K) F :=
     Module.Finite.of_equiv_equiv e.symm.toRingEquiv (RingEquiv.refl F) hsq
-  haveI : Algebra.IsSeparable (RatFunc K) F :=
+  have : Algebra.IsSeparable (RatFunc K) F :=
     Algebra.IsSeparable.of_equiv_equiv e.symm.toRingEquiv (RingEquiv.refl F) hsq
-  haveI : Algebra.IsIntegral (RatFunc K) F := Algebra.IsIntegral.of_finite (RatFunc K) F
-  haveI : IsCurveOver K (RatFunc K) := isCurveOver_ratFunc K
-  haveI : FiniteDimensional (IntermediateField.adjoin K ({RatFunc.X} : Set (RatFunc K)))
+  have : Algebra.IsIntegral (RatFunc K) F := Algebra.IsIntegral.of_finite (RatFunc K) F
+  have : IsCurveOver K (RatFunc K) := isCurveOver_ratFunc K
+  have : FiniteDimensional (IntermediateField.adjoin K ({RatFunc.X} : Set (RatFunc K)))
       (RatFunc K) := by
     refine Module.Finite.of_surjective
       (Algebra.linearMap (IntermediateField.adjoin K ({RatFunc.X} : Set (RatFunc K)))
@@ -134,11 +127,11 @@ theorem functionFieldRiemannRoch [IsAlgClosed K] [Algebra.EssFiniteType K F] [Is
     refine ⟨⟨y, ?_⟩, rfl⟩
     rw [RatFunc.adjoin_X]
     exact IntermediateField.mem_top
-  haveI : Algebra.EssFiniteType K (RatFunc K) :=
+  have : Algebra.EssFiniteType K (RatFunc K) :=
     essFiniteType_of_transcendental_of_finiteDimensional
       (RatFunc.transcendental_X (K := K)) inferInstance
-  haveI : ∀ v : Place K (RatFunc K), v.DCoordGenerates := dCoordGenerates_of_isCurveOver
-  haveI : ∀ v : Place K F, v.DCoordGenerates := dCoordGenerates_of_isCurveOver
+  have : ∀ v : Place K (RatFunc K), v.DCoordGenerates := dCoordGenerates_of_isCurveOver
+  have : ∀ v : Place K F, v.DCoordGenerates := dCoordGenerates_of_isCurveOver
   intro _ _ _ η hη D
   exact functionFieldRiemannRoch_of_isAlgClosed_of_isCurveOver (K := K) (F := F) hη D
 
@@ -147,8 +140,8 @@ theorem exists_nonconst_mem_of_ne [IsAlgClosed K] [PerfectField K] [Algebra.EssF
     ∃ f : F, f ∉ Set.range (algebraMap K F) ∧
       ∀ w : Place K F, w ≠ v₀ → f ∈ w.toValuationSubring := by
   classical
-  haveI : HasCanonicalDivisor (K := K) (F := F) := hasCanonicalDivisor_of_isCurveOver
-  haveI : ∀ v : Place K F, v.DCoordGenerates := dCoordGenerates_of_isCurveOver
+  have : HasCanonicalDivisor (K := K) (F := F) := hasCanonicalDivisor_of_isCurveOver
+  have : ∀ v : Place K F, v.DCoordGenerates := dCoordGenerates_of_isCurveOver
   obtain ⟨η, hη⟩ := exists_ne (0 : Ω[F⁄K])
   set D : Divisor K F := Finsupp.single v₀ ((genus K F : ℤ) + 1) with hD
   have hRR := functionFieldRiemannRoch (K := K) (F := F) hη D
@@ -165,7 +158,7 @@ theorem exists_nonconst_mem_of_ne [IsAlgClosed K] [PerfectField K] [Algebra.EssF
     have hle' : LSpace D ≤ LinearMap.range (Algebra.linearMap K F) := fun f hf => by
       obtain ⟨c, hc⟩ := hle hf
       exact ⟨c, hc⟩
-    haveI : Module.Finite K (LinearMap.range (Algebra.linearMap K F)) :=
+    have : Module.Finite K (LinearMap.range (Algebra.linearMap K F)) :=
       Module.Finite.range (Algebra.linearMap K F)
     have h1 : Module.finrank K (LSpace D)
         ≤ Module.finrank K (LinearMap.range (Algebra.linearMap K F)) :=
@@ -183,7 +176,7 @@ theorem exists_nonconst_mem_of_ne [IsAlgClosed K] [PerfectField K] [Algebra.EssF
     exact hfc ⟨0, by simp⟩
   have hford := ((mem_lSpace_iff_ord (D := D)).mp hfL).resolve_left hf0 w
   have hDw : D w = 0 := by
-    rw [hD, Finsupp.single_apply, if_neg (fun h => hw h.symm)]
+    rw [hD, Finsupp.single_apply, ite_eq_right (fun h => hw h.symm)]
   exact mem_of_ord_nonneg w hf0 (by simpa [hDw] using hford)
 
 section Analytic
@@ -351,13 +344,13 @@ theorem solution
           (extChartAt 𝓘(ℂ, ℂ) v v) = (v.ord f : WithTop ℤ)) :
     ConnectedSpace (Place ℂ F) := by
   obtain ⟨x, hx, hxfd⟩ := hfg
-  haveI := hxfd
-  haveI : Algebra.EssFiniteType ℂ F :=
+  have := hxfd
+  have : Algebra.EssFiniteType ℂ F :=
     essFiniteType_of_transcendental_of_finiteDimensional hx hxfd
   have hF' : OrderHypothesis F := hF
 
   obtain ⟨v₁, -⟩ := Place.exists_ord_neg_of_transcendental (K := ℂ) x hx
-  haveI : Nonempty (Place ℂ F) := ⟨v₁⟩
+  have : Nonempty (Place ℂ F) := ⟨v₁⟩
 
   have hpre : PreconnectedSpace (Place ℂ F) := by
     rw [preconnectedSpace_iff_clopen]

@@ -1,7 +1,5 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Algebra.AdicCompletionLocalRing
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.AdicCompletion.Noetherian
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AdicCompletion_isNoetherianRing_and_exists_isLocalRing_maximalIdeal_eq_map_of_isMaximal
 
@@ -18,10 +16,10 @@ theorem solution
   classical
 
   have hfg : 𝔫.FG := IsNoetherian.noetherian 𝔫
-  haveI hN : IsNoetherianRing (AdicCompletion 𝔫 C) :=
+  have hN : IsNoetherianRing (AdicCompletion 𝔫 C) :=
     AdicCompletion.isNoetherianRing_of_isNoetherianRing 𝔫
 
-  haveI hcM : IsAdicComplete (𝔫.map (algebraMap C (AdicCompletion 𝔫 C))) (AdicCompletion 𝔫 C) :=
+  have hcM : IsAdicComplete (𝔫.map (algebraMap C (AdicCompletion 𝔫 C))) (AdicCompletion 𝔫 C) :=
     (IsAdicComplete.map_algebraMap_iff 𝔫 (AdicCompletion 𝔫 C)).mpr (AdicCompletion.isAdicComplete hfg)
 
   have hker : RingHom.ker ((Ideal.quotEquivOfEq (pow_one 𝔫)).toRingHom.comp
@@ -33,12 +31,12 @@ theorem solution
   have hsurj1 : Function.Surjective ((Ideal.quotEquivOfEq (pow_one 𝔫)).toRingHom.comp
       (AdicCompletion.evalₐ 𝔫 1).toRingHom) :=
     (Ideal.quotEquivOfEq (pow_one 𝔫)).surjective.comp (AdicCompletion.surjective_evalₐ 𝔫 1)
-  haveI hmaxM : (𝔫.map (algebraMap C (AdicCompletion 𝔫 C))).IsMaximal := by
-    letI := Ideal.Quotient.field 𝔫
+  have hmaxM : (𝔫.map (algebraMap C (AdicCompletion 𝔫 C))).IsMaximal := by
+    let := Ideal.Quotient.field 𝔫
     rw [← hker]
     exact RingHom.ker_isMaximal_of_surjective _ hsurj1
 
-  haveI hloc : IsLocalRing (AdicCompletion 𝔫 C) :=
+  have hloc : IsLocalRing (AdicCompletion 𝔫 C) :=
     isLocalRing_of_isAdicComplete_maximal (𝔫.map (algebraMap C (AdicCompletion 𝔫 C)))
   have hmax : IsLocalRing.maximalIdeal (AdicCompletion 𝔫 C)
       = 𝔫.map (algebraMap C (AdicCompletion 𝔫 C)) :=

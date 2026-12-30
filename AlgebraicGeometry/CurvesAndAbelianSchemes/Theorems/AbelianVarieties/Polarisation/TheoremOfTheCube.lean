@@ -1,26 +1,9 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationRosati
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawProduct
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.LineBundles.JacobianIsomorphismOverSquareZeroExtension
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.AbelianSchemes.JacobianPullback
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.LocallyIsomorphicOnBase.PullbackOfCommSquare
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.LocallyIsomorphicOnBase.IffIsoOverLocalRing
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoAffineOpenCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackMonoidalBasic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.LocallyIsomorphicOnBase.Equivalence
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.Polarisation.IsoOfLocallyIsoRigidified
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.GlobalFunctions.JacobianGlobalFunctionsOfBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.AbelianSchemes.JacobianProduct
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.RigidifiedLineBundles.PicardTrivialLocusFinitePresentation
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.RigidifiedLineBundles.PicardNoetherianModel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.GroupObject
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.DualMonoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.PullbackDualMonoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.TensorMonoidal
 section
 namespace FermatProofs.S_Module_flat_of_maximalIdeal_rTensor_injective_of_isLocalHom
 
@@ -171,15 +154,15 @@ theorem gamma [IsNoetherianRing A] (h𝔪 : Function.Injective (LinearMap.lTenso
       have : x ∈ (⊤ : Submodule A N) := trivial
       rw [hN] at this; exact this
     have : Subsingleton N' := ⟨fun a b => hu (Subsingleton.elim _ _)⟩
-    haveI : Subsingleton (M ⊗[A] N') := inferInstance
+    have : Subsingleton (M ⊗[A] N') := inferInstance
     exact fun a b _ => Subsingleton.elim a b
   | succ n ih =>
     intro N _ _ _ hN N' _ _ u hu
 
     let N₀ : Submodule A N := maximalIdeal A • ⊤
     let N'₀ : Submodule A N' := N₀.comap u
-    haveI : IsNoetherian A N := inferInstance
-    haveI : Module.Finite A ↥N₀ := Module.Finite.iff_fg.mpr (IsNoetherian.noetherian N₀)
+    have : IsNoetherian A N := inferInstance
+    have : Module.Finite A ↥N₀ := Module.Finite.iff_fg.mpr (IsNoetherian.noetherian N₀)
     have hN₀ : (maximalIdeal A) ^ n • (⊤ : Submodule A ↥N₀) = ⊥ := by
       rw [eq_bot_iff]
       intro x hx
@@ -207,7 +190,7 @@ theorem gamma [IsNoetherianRing A] (h𝔪 : Function.Injective (LinearMap.lTenso
     have iι : Function.Injective (LinearMap.lTensor M N₀.subtype) :=
       beta M h𝔪 N₀.subtype Subtype.val_injective fun a ha x => by
         rw [Submodule.range_subtype]; exact Submodule.smul_mem_smul ha trivial
-    haveI : Module.Finite A (N ⧸ N₀) := inferInstance
+    have : Module.Finite A (N ⧸ N₀) := inferInstance
     have iū : Function.Injective (LinearMap.lTensor M ū) :=
       beta M h𝔪 ū hū fun a ha x => by
         obtain ⟨x, rfl⟩ := Submodule.Quotient.mk_surjective N₀ x
@@ -260,7 +243,7 @@ theorem finite_tensor {A B : Type u} [CommRing A] [CommRing B] [Algebra A B]
       change ∑ y' : ↥s, (if y' = ⟨y, hy⟩ then m else 0) ⊗ₜ[A] (y' : I) = m ⊗ₜ[A] y
       rw [Finset.sum_eq_single (⟨y, hy⟩ : ↥s)]
       · simp
-      · intro y' _ hne; rw [if_neg hne, TensorProduct.zero_tmul]
+      · intro y' _ hne; rw [ite_eq_right hne, TensorProduct.zero_tmul]
       · intro h; exact absurd (Finset.mem_univ _) h
     | zero => intro m; exact ⟨0, by rw [map_zero, TensorProduct.tmul_zero]⟩
     | add z₁ z₂ _ _ h₁ h₂ =>
@@ -359,9 +342,9 @@ theorem solution
         rw [TensorProduct.tmul_add]; exact add_mem h₁ h₂
     | add z₁ z₂ h₁ h₂ => rw [map_add]; exact add_mem h₁ h₂
 
-  haveI : SMulCommClass A B M := IsScalarTower.to_smulCommClass
-  haveI : Module.Finite A ↥I := Module.Finite.iff_fg.mpr (IsNoetherian.noetherian I)
-  haveI : Module.Finite B (M ⊗[A] ↥I) := finite_tensor M ↥I
+  have : SMulCommClass A B M := IsScalarTower.to_smulCommClass
+  have : Module.Finite A ↥I := Module.Finite.iff_fg.mpr (IsNoetherian.noetherian I)
+  have : Module.Finite B (M ⊗[A] ↥I) := finite_tensor M ↥I
   have hKrull := Ideal.iInf_pow_smul_eq_bot_of_isLocalRing (maximalIdeal B) (M := M ⊗[A] ↥I)
     (Ideal.IsPrime.ne_top inferInstance)
   have hmap : ∀ a ∈ maximalIdeal A, algebraMap A B a ∈ maximalIdeal B := by
@@ -540,7 +523,7 @@ theorem exists_retraction_succ {R : Type u} [CommRing R] {M : Scheme.{u}} (ϖ : 
   let p : ↑A ⧸ maximalIdeal ↑A ^ (n + 1 + 1) →+* ↑A ⧸ maximalIdeal ↑A ^ (n + 1) :=
     Ideal.Quotient.factor (Ideal.pow_le_pow_right (Nat.le_succ (n + 1)) : maximalIdeal ↑A ^ (n + 1 + 1) ≤ maximalIdeal ↑A ^ (n + 1))
   have hpq : p.comp (q (n + 1 + 1)) = q (n + 1) := Ideal.Quotient.factor_comp_mk _
-  haveI : IsLocalHom p := IsLocalHom.of_surjective p (factor_surjective (↑A) n)
+  have : IsLocalHom p := IsLocalHom.of_surjective p (factor_surjective (↑A) n)
 
   let ι : CommRingCat.of R ⟶ A := StructureSheaf.toStalk R (ϖ.base x)
   have hfrom : (Spec (CommRingCat.of R)).fromSpecStalk (ϖ.base x) = Spec.map ι := Spec.fromSpecStalk_eq' _ _
@@ -566,8 +549,8 @@ theorem exists_retraction_succ {R : Type u} [CommRing R] {M : Scheme.{u}} (ϖ : 
     rw [Spec.map_comp, Spec.map_comp, ← hfrom, Category.assoc, Scheme.SpecMap_stalkMap_fromSpecStalk, ← Category.assoc, hψ',
       hm'1]
 
-  letI : Algebra R ↑A := (ι.hom).toAlgebra
-  haveI : IsLocalization.AtPrime (↑A) (ϖ.base x).asIdeal := StructureSheaf.IsLocalization.to_stalk R (ϖ.base x)
+  let : Algebra R ↑A := (ι.hom).toAlgebra
+  have : IsLocalization.AtPrime (↑A) (ϖ.base x).asIdeal := StructureSheaf.IsLocalization.to_stalk R (ϖ.base x)
   have := IsLocalization.ringHom_ext (S := ↑A) ((ϖ.base x).asIdeal.primeCompl)
     (j := (ϖ.stalkMap x ≫ ψ').hom) (k := (CommRingCat.ofHom (q (n + 1 + 1))).hom)
     (congrArg CommRingCat.Hom.hom key)
@@ -580,8 +563,8 @@ namespace StalkQuotientRetraction
 
 theorem isNoetherianRing_stalk {R : Type u} [CommRing R] [IsNoetherianRing R] (p : ↥(Spec (CommRingCat.of R))) :
     IsNoetherianRing ((Spec (CommRingCat.of R)).presheaf.stalk p) := by
-  letI : Algebra R ↑((Spec (CommRingCat.of R)).presheaf.stalk p) := (StructureSheaf.toStalk R p).hom.toAlgebra
-  haveI : IsLocalization.AtPrime (↑((Spec (CommRingCat.of R)).presheaf.stalk p)) p.asIdeal :=
+  let : Algebra R ↑((Spec (CommRingCat.of R)).presheaf.stalk p) := (StructureSheaf.toStalk R p).hom.toAlgebra
+  have : IsLocalization.AtPrime (↑((Spec (CommRingCat.of R)).presheaf.stalk p)) p.asIdeal :=
     StructureSheaf.IsLocalization.to_stalk R p
   exact IsLocalization.isNoetherianRing p.asIdeal.primeCompl _ inferInstance
 
@@ -840,7 +823,7 @@ theorem residueField_algebraMap_bijective_of_isEpi [Algebra.IsEpi A B] :
     exact epi_comp _ _
   have : Epi (CommRingCat.ofHom (algebraMap (ResidueField A) (ResidueField B))) :=
     epi_of_epi (CommRingCat.ofHom (residue A)) _
-  haveI : Algebra.IsEpi (ResidueField A) (ResidueField B) := CommRingCat.epi_iff_epi.mp this
+  have : Algebra.IsEpi (ResidueField A) (ResidueField B) := CommRingCat.epi_iff_epi.mp this
   exact surjective_algebraMap_of_isEpi_of_field (ResidueField A) (ResidueField B)
 
 theorem exists_retraction_one [Algebra.IsEpi A B] :
@@ -861,7 +844,7 @@ theorem exists_retraction_one [Algebra.IsEpi A B] :
       rfl
     rw [this]
     rfl
-  haveI : Nontrivial (A ⧸ maximalIdeal A ^ 1) :=
+  have : Nontrivial (A ⧸ maximalIdeal A ^ 1) :=
     Ideal.Quotient.nontrivial_iff.mpr (by rw [pow_one]; exact (maximalIdeal.isMaximal A).ne_top)
   refine ⟨ψ, ⟨fun b hb => ?_⟩, RingHom.ext hψa⟩
   by_contra hnu
@@ -887,12 +870,12 @@ theorem flat_stalkMap {R : Type u} [CommRing R] [IsNoetherianRing R] {M : Scheme
     (x : M) : (ϖ.stalkMap x).hom.Flat := by
   set A : CommRingCat.{u} := (Spec (CommRingCat.of R)).presheaf.stalk (ϖ.base x) with hA
   set B : CommRingCat.{u} := M.presheaf.stalk x with hB
-  haveI : IsLocallyNoetherian M := LocallyOfFiniteType.isLocallyNoetherian ϖ
-  haveI : IsNoetherianRing B := inferInstance
-  haveI : IsNoetherianRing A := inferInstance
-  letI : Algebra A B := (ϖ.stalkMap x).hom.toAlgebra
-  haveI : IsLocalHom (algebraMap A B) := inferInstanceAs (IsLocalHom (ϖ.stalkMap x).hom)
-  haveI : Algebra.IsEpi A B :=
+  have : IsLocallyNoetherian M := LocallyOfFiniteType.isLocallyNoetherian ϖ
+  have : IsNoetherianRing B := inferInstance
+  have : IsNoetherianRing A := inferInstance
+  let : Algebra A B := (ϖ.stalkMap x).hom.toAlgebra
+  have : IsLocalHom (algebraMap A B) := inferInstanceAs (IsLocalHom (ϖ.stalkMap x).hom)
+  have : Algebra.IsEpi A B :=
     CommRingCat.epi_iff_epi.mp (StalkQuotientRetraction.epi_stalkMap_of_mono ϖ x)
 
   have tower : ∀ n : ℕ, ∃ ψ : (B : Type u) →+* (A ⧸ maximalIdeal A ^ (n + 1)),
@@ -902,7 +885,7 @@ theorem flat_stalkMap {R : Type u} [CommRing R] [IsNoetherianRing R] {M : Scheme
     | zero => exact exists_retraction_one
     | succ n ih =>
       obtain ⟨ψ, hψl, hψ⟩ := ih
-      haveI : IsLocalHom (CommRingCat.ofHom ψ).hom := hψl
+      have : IsLocalHom (CommRingCat.ofHom ψ).hom := hψl
       obtain ⟨ψ', hψ'l, hψ'⟩ := StalkQuotientRetraction.exists_retraction_succ ϖ h x n (CommRingCat.ofHom ψ)
         (by ext b; exact RingHom.congr_fun hψ b)
       exact ⟨ψ'.hom, hψ'l, by ext a; exact congrArg (fun φ => φ.hom a) hψ'⟩
@@ -939,7 +922,7 @@ theorem solution
         m ≫ ϖ = Spec.map (CommRingCat.ofHom p) ≫ s →
         ∃ m' : Spec (CommRingCat.of T') ⟶ M, m' ≫ ϖ = s ∧ Spec.map (CommRingCat.ofHom p) ≫ m' = m) :
     IsOpenImmersion ϖ := by
-  haveI : Flat ϖ := Flat.of_stalkMap ϖ fun x => flat_stalkMap ϖ h x
+  have : Flat ϖ := Flat.of_stalkMap ϖ fun x => flat_stalkMap ϖ h x
   exact IsOpenImmersion.of_flat_of_mono ϖ
 end S_AlgebraicGeometry_isOpenImmersion_of_mono_of_forall_exists_lift_of_isArtinianRing_of_isLocalRing
 end FermatProofs
@@ -982,12 +965,12 @@ theorem solution
   apply IsZariskiLocalAtTarget.of_iSup_eq_top (P := @IsOpenImmersion) (fun U : X.affineOpens => (U : X.Opens))
     (iSup_affineOpens_eq_top X)
   intro U
-  haveI : IsNoetherianRing Γ(X, (U : X.Opens)) := IsLocallyNoetherian.component_noetherian U
+  have : IsNoetherianRing Γ(X, (U : X.Opens)) := IsLocallyNoetherian.component_noetherian U
   let e : (↑(U : X.Opens) : Scheme.{u}) ≅ Spec Γ(X, (U : X.Opens)) := U.2.isoSpec
-  haveI : Mono (ϖ ∣_ (U : X.Opens)) :=
+  have : Mono (ϖ ∣_ (U : X.Opens)) :=
     mono_of_mono_fac (morphismRestrict_ι ϖ (U : X.Opens))
-  haveI : Mono (ϖ ∣_ (U : X.Opens) ≫ e.hom) := mono_comp _ _
-  haveI : LocallyOfFinitePresentation (ϖ ∣_ (U : X.Opens) ≫ e.hom) := inferInstance
+  have : Mono (ϖ ∣_ (U : X.Opens) ≫ e.hom) := mono_comp _ _
+  have : LocallyOfFinitePresentation (ϖ ∣_ (U : X.Opens) ≫ e.hom) := inferInstance
   have key : IsOpenImmersion (ϖ ∣_ (U : X.Opens) ≫ e.hom) := by
     refine AlgebraicGeometry.isOpenImmersion_of_mono_of_forall_exists_lift_of_isArtinianRing_of_isLocalRing
       (ϖ ∣_ (U : X.Opens) ≫ e.hom) ?_
@@ -1007,7 +990,7 @@ theorem solution
       rw [ht]
       exact (e.inv.base (s.base t)).2
     refine ⟨IsOpenImmersion.lift (ϖ ⁻¹ᵁ (U : X.Opens)).ι m₁ hrange, ?_, ?_⟩
-    · haveI : Mono (e.inv ≫ (U : X.Opens).ι) := mono_comp _ _
+    · have : Mono (e.inv ≫ (U : X.Opens).ι) := mono_comp _ _
       apply (cancel_mono (e.inv ≫ (U : X.Opens).ι)).1
       rw [Category.assoc, Category.assoc, e.hom_inv_id_assoc, morphismRestrict_ι, ← Category.assoc,
         IsOpenImmersion.lift_fac, hm₁]
@@ -1072,7 +1055,7 @@ theorem solution
     refine ⟨e₀.base y, ?_⟩
     have := congrArg (fun φ => φ.base y) he₀
     simpa using this
-  haveI : Surjective ι := ⟨Set.range_eq_univ.1 hrange⟩
+  have : Surjective ι := ⟨Set.range_eq_univ.1 hrange⟩
   exact (isIso_iff_isOpenImmersion_and_surjective ι).mpr ⟨inferInstance, inferInstance⟩
 end S_AlgebraicGeometry_isIso_of_isOpenImmersion_of_isClosedImmersion_of_section_of_isConnected_fibres
 end FermatProofs
@@ -1211,7 +1194,7 @@ theorem solution
       (RigidifiedLineBundle.unit (c := prodStr f f) (ε := (L.prod L).one (𝟙 (Spec (CommRingCat.of S)))) _).L) := by
   classical
   obtain ⟨iT⟩ := hs
-  letI : Algebra T' T := p.toAlgebra
+  let : Algebra T' T := p.toAlgebra
 
   let σ : Spec (CommRingCat.of T') ⟶ Spec (CommRingCat.of S) := s ≫ f
   let f₁ := pullback.snd f σ
@@ -1500,7 +1483,7 @@ theorem solution
   have hP : AbelianSchemePropertyBundle S c := hA.prodStr_commRing hA
   have hB : AbelianSchemePropertyBundle S (pullback.snd c (𝟙 (Spec (CommRingCat.of S)))) :=
     hP.of_isPullback (IsPullback.of_hasPullback c (𝟙 _))
-  haveI : IsProper (pullback.snd c (𝟙 (Spec (CommRingCat.of S)))) := hB.proper
+  have : IsProper (pullback.snd c (𝟙 (Spec (CommRingCat.of S)))) := hB.proper
   have hH0 := hB.bijective_algebraMap_sections_pullback
   exact nonempty_iso_of_locIsoOnBase_of_pullback_iso_unit_of_forall_bijective
     (pullback.snd c (𝟙 _)) hH0 (rigSection c (𝟙 _) ((L.prod L).one (𝟙 _))) (pullback.lift_snd _ _ _)
@@ -1570,12 +1553,12 @@ theorem solution
         (pullback.lift (𝟙 _) (L.one (prodStr f f)).1 (by rw [Category.id_comp, (L.one _).2]))).obj M.L) (𝟙_ _)) :
     Nonempty (M.L ≅ (RigidifiedLineBundle.unit (c := prodStr f f) (ε := (L.prod L).one (𝟙 (Spec (CommRingCat.of S)))) f).L) := by
   classical
-  haveI : Smooth f := hA.smooth
+  have : Smooth f := hA.smooth
 
   obtain ⟨Z, ι, hcl, hlfp, hZ⟩ := AlgebraicGeometry.RelPicard.RigidifiedLineBundle.exists_isClosedImmersion_locallyOfFinitePresentation_forall_iff_of_locallyOfFinitePresentation (L.prod L) (GoodReductionJacobian.AbelianSchemePropertyBundle.prodStr_commRing hA hA) f M
-  haveI := hcl
-  haveI := hlfp
-  haveI : IsLocallyNoetherian A := LocallyOfFiniteType.isLocallyNoetherian f
+  have := hcl
+  have := hlfp
+  have : IsLocallyNoetherian A := LocallyOfFiniteType.isLocallyNoetherian f
 
   have hopen : IsOpenImmersion ι := by
     refine AlgebraicGeometry.isOpenImmersion_of_mono_of_forall_exists_lift_of_isArtinianRing_of_isLocallyNoetherian ι (fun T' T _ _ _ _ _ p hp hsmall s m hm => ?_)
@@ -1586,7 +1569,7 @@ theorem solution
     obtain ⟨m', hm'⟩ := (hZ _ _).mp (AlgebraicGeometry.RelPicard.RigidifiedLineBundle.nonempty_pullbackAlong_iso_unit_of_smallExtension_of_locIsoOnBase_faces L hA M h₁ h₂ T' T p hp hsmall s hT)
     refine ⟨m', hm', ?_⟩
     rw [← cancel_mono ι, Category.assoc, hm', hm]
-  haveI := hopen
+  have := hopen
 
   have hiso : IsIso ι :=
     AlgebraicGeometry.isIso_of_isOpenImmersion_of_isClosedImmersion_of_section_of_isConnected_fibres f hA.connectedFibres (L.one (𝟙 _)).1 (L.one (𝟙 _)).2 ι ((hZ _ (L.one (𝟙 _))).mp (AlgebraicGeometry.RelPicard.RigidifiedLineBundle.nonempty_pullbackAlong_one_iso_unit_of_locIsoOnBase_face L hA M h₃))
@@ -1923,13 +1906,13 @@ abbrev eG : Spec (CommRingCat.of S) ⟶ X := (G.one (𝟙 (Spec (CommRingCat.of 
 theorem one_left (T : Over (Spec (CommRingCat.of S))) :
     letI := G.grpObjOverMk
     (1 : T ⟶ Over.mk f).left = (G.one T.hom).1 := by
-  letI := G.grpObjOverMk
+  let := G.grpObjOverMk
   exact congrArg Subtype.val (G.overHomEquivSchemeHomOver_one T)
 
 theorem one_left' (T : Over (Spec (CommRingCat.of S))) :
     letI := G.grpObjOverMk
     (1 : T ⟶ Over.mk f).left = T.hom ≫ eG f G := by
-  letI := G.grpObjOverMk
+  let := G.grpObjOverMk
   rw [one_left]
   have h := G.one_natural (𝟙 (Spec (CommRingCat.of S))) T.hom T.hom (Category.comp_id _)
   exact (congrArg Subtype.val h).symm
@@ -1937,7 +1920,7 @@ theorem one_left' (T : Over (Spec (CommRingCat.of S))) :
 theorem Λ_one (T : Over (Spec (CommRingCat.of S))) :
     letI := G.grpObjOverMk
     Λ f 𝓛 (1 : T ⟶ Over.mk f) = CubeBundleClass 𝓛 (eG f G) T := by
-  letI := G.grpObjOverMk
+  let := G.grpObjOverMk
   rw [Λ, pullbackClass_congr_hom (one_left' f G T)]
   exact (pullbackClass_comp _ _ _).symm
 
@@ -2007,7 +1990,7 @@ def σ₀ : Over.mk f ⟶ A3 f :=
     rw [F₀, rigSection, pullback.lift_fst_assoc, Category.assoc, ((G.prod G).one _).2, Category.comp_id])
 
 theorem σ₁_p₁ : letI := G.grpObjOverMk; σ₁ f G ≫ p₁ f = 1 := by
-  letI := G.grpObjOverMk
+  let := G.grpObjOverMk
   apply Over.OverMorphism.ext; rw [one_left]; exact F₁_fst_fst f G
 theorem σ₁_p₂ : σ₁ f G ≫ p₂ f = fst _ _ := by
   apply Over.OverMorphism.ext; exact F₁_fst_snd f G
@@ -2016,7 +1999,7 @@ theorem σ₁_p₃ : σ₁ f G ≫ p₃ f = snd _ _ := by
 theorem σ₂_p₁ : σ₂ f G ≫ p₁ f = fst _ _ := by
   apply Over.OverMorphism.ext; exact F₂_fst_fst f G
 theorem σ₂_p₂ : letI := G.grpObjOverMk; σ₂ f G ≫ p₂ f = 1 := by
-  letI := G.grpObjOverMk
+  let := G.grpObjOverMk
   apply Over.OverMorphism.ext; rw [one_left]; exact F₂_fst_snd f G
 theorem σ₂_p₃ : σ₂ f G ≫ p₃ f = snd _ _ := by
   apply Over.OverMorphism.ext; exact F₂_snd f G
@@ -2025,20 +2008,20 @@ theorem σ₃_p₁ : σ₃ f G ≫ p₁ f = fst _ _ := by
 theorem σ₃_p₂ : σ₃ f G ≫ p₂ f = snd _ _ := by
   apply Over.OverMorphism.ext; exact F₃_fst_snd f G
 theorem σ₃_p₃ : letI := G.grpObjOverMk; σ₃ f G ≫ p₃ f = 1 := by
-  letI := G.grpObjOverMk
+  let := G.grpObjOverMk
   apply Over.OverMorphism.ext; rw [one_left]; exact F₃_snd f G
 theorem σ₀_p₁ : letI := G.grpObjOverMk; σ₀ f G ≫ p₁ f = 1 := by
-  letI := G.grpObjOverMk
+  let := G.grpObjOverMk
   apply Over.OverMorphism.ext; rw [one_left']; exact F₀_fst_fst f G
 theorem σ₀_p₂ : letI := G.grpObjOverMk; σ₀ f G ≫ p₂ f = 1 := by
-  letI := G.grpObjOverMk
+  let := G.grpObjOverMk
   apply Over.OverMorphism.ext; rw [one_left']; exact F₀_fst_snd f G
 theorem σ₀_p₃ : σ₀ f G ≫ p₃ f = 𝟙 _ := by
   apply Over.OverMorphism.ext; exact F₀_snd f G
 
 theorem pullbackClass_firstFace_eq : letI := G.grpObjOverMk
     pullbackClass₂ (σ₁ f G).left (M₁ f 𝓛) = pullbackClass₂ (σ₁ f G).left (M₂ f 𝓛 (eG f G)) := by
-  letI := G.grpObjOverMk
+  let := G.grpObjOverMk
   rw [pullbackClass_cubeOddFactor f 𝓛 (σ₁ f G) 1 (fst _ _) (snd _ _) (σ₁_p₁ f G) (σ₁_p₂ f G) (σ₁_p₃ f G),
     pullbackClass_cubeEvenFactor f 𝓛 (eG f G) (σ₁ f G) 1 (fst _ _) (snd _ _) (σ₁_p₁ f G) (σ₁_p₂ f G) (σ₁_p₃ f G)]
   simp only [one_mul, mul_one, Λ_one]
@@ -2046,7 +2029,7 @@ theorem pullbackClass_firstFace_eq : letI := G.grpObjOverMk
 
 theorem pullbackClass_secondFace_eq : letI := G.grpObjOverMk
     pullbackClass₂ (σ₂ f G).left (M₁ f 𝓛) = pullbackClass₂ (σ₂ f G).left (M₂ f 𝓛 (eG f G)) := by
-  letI := G.grpObjOverMk
+  let := G.grpObjOverMk
   rw [pullbackClass_cubeOddFactor f 𝓛 (σ₂ f G) (fst _ _) 1 (snd _ _) (σ₂_p₁ f G) (σ₂_p₂ f G) (σ₂_p₃ f G),
     pullbackClass_cubeEvenFactor f 𝓛 (eG f G) (σ₂ f G) (fst _ _) 1 (snd _ _) (σ₂_p₁ f G) (σ₂_p₂ f G) (σ₂_p₃ f G)]
   simp only [one_mul, mul_one, Λ_one]
@@ -2054,14 +2037,14 @@ theorem pullbackClass_secondFace_eq : letI := G.grpObjOverMk
 
 theorem pullbackClass_thirdFace_eq : letI := G.grpObjOverMk
     pullbackClass₂ (σ₃ f G).left (M₁ f 𝓛) = pullbackClass₂ (σ₃ f G).left (M₂ f 𝓛 (eG f G)) := by
-  letI := G.grpObjOverMk
+  let := G.grpObjOverMk
   rw [pullbackClass_cubeOddFactor f 𝓛 (σ₃ f G) (fst _ _) (snd _ _) 1 (σ₃_p₁ f G) (σ₃_p₂ f G) (σ₃_p₃ f G),
     pullbackClass_cubeEvenFactor f 𝓛 (eG f G) (σ₃ f G) (fst _ _) (snd _ _) 1 (σ₃_p₁ f G) (σ₃_p₂ f G) (σ₃_p₃ f G)]
   simp only [one_mul, mul_one, Λ_one]
 
 theorem pcls_sigma_zero : letI := G.grpObjOverMk
     pullbackClass₂ (σ₀ f G).left (M₁ f 𝓛) = pullbackClass₂ (σ₀ f G).left (M₂ f 𝓛 (eG f G)) := by
-  letI := G.grpObjOverMk
+  let := G.grpObjOverMk
   rw [pullbackClass_cubeOddFactor f 𝓛 (σ₀ f G) 1 1 (𝟙 _) (σ₀_p₁ f G) (σ₀_p₂ f G) (σ₀_p₃ f G),
     pullbackClass_cubeEvenFactor f 𝓛 (eG f G) (σ₀ f G) 1 1 (𝟙 _) (σ₀_p₁ f G) (σ₀_p₂ f G) (σ₀_p₃ f G)]
   simp only [one_mul, mul_one, Λ_one]
@@ -2083,7 +2066,7 @@ def RigidifiedCubeBundle (hL : Scheme.Modules.IsInvertible 𝓛) :
 theorem N_trivial (hA : AbelianSchemePropertyBundle S f) (hL : Scheme.Modules.IsInvertible 𝓛) :
     letI := G.grpObjOverMk
     Nonempty (N f 𝓛 (eG f G) ≅ 𝟙_ _) := by
-  letI := G.grpObjOverMk
+  let := G.grpObjOverMk
   obtain ⟨i⟩ := RigidifiedLineBundle.nonempty_iso_unit_of_locIsoOnBase_unit_faces G hA (RigidifiedCubeBundle f G 𝓛 hL)
     (locIsoOnBase_of_nonempty _ (slice_trivial f 𝓛 (eG f G) hL (σ₁ f G) (pullbackClass_firstFace_eq f G 𝓛)))
     (locIsoOnBase_of_nonempty _ (slice_trivial f 𝓛 (eG f G) hL (σ₂ f G) (pullbackClass_secondFace_eq f G 𝓛)))
@@ -2109,7 +2092,7 @@ theorem solution
           (Scheme.Modules.pullback (g₂ * g₃).left).obj 𝓛 ⊗
             (Scheme.Modules.pullback Y.hom).obj
               ((Scheme.Modules.pullback (L.one (𝟙 (Spec (CommRingCat.of S)))).1).obj 𝓛)) := by
-  letI := L.grpObjOverMk
+  let := L.grpObjOverMk
   exact TheoremOfCubeClasses.main f 𝓛 (TheoremOfCubeClasses.eG f L) h𝓛 (TheoremOfCubeClasses.N_trivial f L 𝓛 hA h𝓛) g₁ g₂ g₃
 end S_AlgebraicGeometry_Polarisation_nonempty_pullback_mul_mul_tensor_iso_tensor_pullback_one_of_commRing
 end FermatProofs

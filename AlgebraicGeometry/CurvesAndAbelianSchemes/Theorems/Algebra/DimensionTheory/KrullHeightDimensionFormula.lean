@@ -1,4 +1,3 @@
-import Mathlib
 import ForMathlib.Compatibility.Declarations
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
@@ -17,7 +16,7 @@ private lemma exists_ltSeries_comap_eq_last {R S : Type*} [CommRing R] [CommRing
     (l : LTSeries (PrimeSpectrum R)) :
     ∃ L : LTSeries (PrimeSpectrum S), L.length = l.length ∧
       PrimeSpectrum.comap (algebraMap R S) L.last = l.last := by
-  haveI : FaithfulSMul R S := (faithfulSMul_iff_algebraMap_injective R S).mpr hinj
+  have : FaithfulSMul R S := (faithfulSMul_iff_algebraMap_injective R S).mpr hinj
   induction l using RelSeries.inductionOn' with
   | singleton x =>
     obtain ⟨q, hq⟩ := Algebra.IsIntegral.comap_surjective R S x
@@ -55,14 +54,14 @@ theorem ringKrullDim_eq_of_isIntegral_of_injective {R S : Type*} [CommRing R] [C
     intro q1 q2 hlt
     rw [← PrimeSpectrum.asIdeal_lt_asIdeal]
     obtain ⟨y, hy2, hy1⟩ := SetLike.exists_of_lt ((PrimeSpectrum.asIdeal_lt_asIdeal _ _).mpr hlt)
-    exact Ideal.comap_lt_comap_of_integral_mem_sdiff
+    exact Ideal.under_lt_under_of_integral_mem_sdiff
       ((PrimeSpectrum.asIdeal_le_asIdeal _ _).mpr hlt.le) ⟨hy2, hy1⟩
       (Algebra.IsIntegral.isIntegral y)
 
 theorem height_le_height_under_of_isIntegral {R S : Type*} [CommRing R] [CommRing S]
     [Algebra R S] [Algebra.IsIntegral R S] (P : Ideal S) [P.IsPrime] :
     P.height ≤ (P.under R).height := by
-  haveI : (P.under R).IsPrime := inferInstance
+  have : (P.under R).IsPrime := inferInstance
   rw [show P.height = Order.height (⟨P, ‹_›⟩ : PrimeSpectrum S) from
       PrimeSpectrum.height_eq_orderHeight ⟨P, _⟩,
     show (P.under R).height = Order.height (⟨P.under R, ‹_›⟩ : PrimeSpectrum R) from
@@ -71,7 +70,7 @@ theorem height_le_height_under_of_isIntegral {R S : Type*} [CommRing R] [CommRin
     intro q1 q2 hlt
     rw [← PrimeSpectrum.asIdeal_lt_asIdeal]
     obtain ⟨y, hy2, hy1⟩ := SetLike.exists_of_lt ((PrimeSpectrum.asIdeal_lt_asIdeal _ _).mpr hlt)
-    exact Ideal.comap_lt_comap_of_integral_mem_sdiff
+    exact Ideal.under_lt_under_of_integral_mem_sdiff
       ((PrimeSpectrum.asIdeal_le_asIdeal _ _).mpr hlt.le) ⟨hy2, hy1⟩
       (Algebra.IsIntegral.isIntegral y)
   exact Order.height_le_height_apply_of_strictMono _ hf ⟨P, ‹_›⟩
@@ -101,13 +100,13 @@ theorem height_eq_of_isMaximal_mvPolynomial (k : Type u) [Field k] :
     simpa using this
   | succ n ih =>
     intro M hM
-    haveI := hM
+    have := hM
     let e : MvPolynomial (Fin (n + 1)) k ≃+* (MvPolynomial (Fin n) k)[X] :=
       (MvPolynomial.finSuccEquiv k n).toRingEquiv
     let M' : Ideal (MvPolynomial (Fin n) k)[X] := M.map e
-    haveI hM' : M'.IsMaximal := Ideal.map_isMaximal_of_equiv e
+    have hM' : M'.IsMaximal := Ideal.map_isMaximal_of_equiv e
     let p : Ideal (MvPolynomial (Fin n) k) := M'.under (MvPolynomial (Fin n) k)
-    haveI : M'.LiesOver p := ⟨rfl⟩
+    have : M'.LiesOver p := ⟨rfl⟩
     have hp : p.IsMaximal := by
       have : p = M'.comap (C : MvPolynomial (Fin n) k →+* (MvPolynomial (Fin n) k)[X]) := by
         simp only [p, Ideal.under_def, Polynomial.algebraMap_eq]
@@ -123,12 +122,12 @@ theorem height_eq_ringKrullDim_of_isMaximal (k : Type u) {A : Type v} [Field k] 
     [IsDomain A] [Algebra k A] [Algebra.FiniteType k A] (m : Ideal A) [hm : m.IsMaximal] :
     (m.height : WithBot ℕ∞) = ringKrullDim A := by
   obtain ⟨s, g, hinj, hfin⟩ := exists_finite_inj_algHom_of_fg k A
-  letI : Algebra (MvPolynomial (Fin s) k) A := g.toRingHom.toAlgebra
+  let : Algebra (MvPolynomial (Fin s) k) A := g.toRingHom.toAlgebra
   have hint : g.toRingHom.IsIntegral := RingHom.Finite.to_isIntegral hfin
-  haveI : Algebra.IsIntegral (MvPolynomial (Fin s) k) A := ⟨hint⟩
-  haveI : FaithfulSMul (MvPolynomial (Fin s) k) A :=
+  have : Algebra.IsIntegral (MvPolynomial (Fin s) k) A := ⟨hint⟩
+  have : FaithfulSMul (MvPolynomial (Fin s) k) A :=
     (faithfulSMul_iff_algebraMap_injective _ _).mpr hinj
-  haveI : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing k A
+  have : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing k A
   have hdim : ringKrullDim A = s := by
     rw [← ringKrullDim_mvPolynomial_fin k s]
     exact (ringKrullDim_eq_of_isIntegral_of_injective (R := MvPolynomial (Fin s) k) hinj).symm
@@ -149,7 +148,7 @@ theorem ringKrullDim_quotient_radical_span_add_one (k : Type u) {A : Type v} [Fi
     [IsDomain A] [Algebra k A] [Algebra.FiniteType k A] (m : Ideal A) [m.IsMaximal]
     {f : A} (hf : f ≠ 0) (hfm : f ∈ m) :
     ringKrullDim (A ⧸ (Ideal.span {f}).radical) + 1 = ringKrullDim A := by
-  haveI : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing k A
+  have : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing k A
   rw [ringKrullDim_quotient_radical]
   exact Module.ringKrullDim_quotient_add_one_of_mem_nonZeroDivisors
     (mem_nonZeroDivisors_of_ne_zero hf) (height_eq_ringKrullDim_of_isMaximal k m) hfm
@@ -157,8 +156,8 @@ theorem ringKrullDim_quotient_radical_span_add_one (k : Type u) {A : Type v} [Fi
 theorem exists_ringKrullDim_eq_natCast (k : Type u) (A : Type v) [Field k] [CommRing A]
     [Nontrivial A] [Algebra k A] [Algebra.FiniteType k A] : ∃ n : ℕ, ringKrullDim A = n := by
   obtain ⟨s, g, hinj, hfin⟩ := exists_finite_inj_algHom_of_fg k A
-  letI : Algebra (MvPolynomial (Fin s) k) A := g.toRingHom.toAlgebra
-  haveI : Algebra.IsIntegral (MvPolynomial (Fin s) k) A := ⟨RingHom.Finite.to_isIntegral hfin⟩
+  let : Algebra (MvPolynomial (Fin s) k) A := g.toRingHom.toAlgebra
+  have : Algebra.IsIntegral (MvPolynomial (Fin s) k) A := ⟨RingHom.Finite.to_isIntegral hfin⟩
   refine ⟨s, ?_⟩
   rw [← ringKrullDim_mvPolynomial_fin k s]
   exact (ringKrullDim_eq_of_isIntegral_of_injective (R := MvPolynomial (Fin s) k) hinj).symm
@@ -238,14 +237,14 @@ theorem ringKrullDim_quotient_eq_coheight {A : Type v} [CommRing A] (P : Ideal A
     ringKrullDim (A ⧸ P) = Order.coheight (⟨P, ‹_›⟩ : PrimeSpectrum A) := by
   rw [ringKrullDim_quotient, Order.coheight_eq_krullDim_Ici]
   apply Order.krullDim_eq_of_orderIso
-  refine OrderIso.setCongr _ _ ?_
+  refine Set.orderIsoOfEq _ _ ?_
   ext q
   simp only [PrimeSpectrum.mem_zeroLocus, Set.mem_Ici, ← PrimeSpectrum.asIdeal_le_asIdeal,
     SetLike.coe_subset_coe]
 
 theorem height_add_ringKrullDim_quotient_le {A : Type v} [CommRing A] (P : Ideal A) [P.IsPrime] :
     (P.height : WithBot ℕ∞) + ringKrullDim (A ⧸ P) ≤ ringKrullDim A := by
-  haveI : Nonempty (PrimeSpectrum A) := ⟨⟨P, ‹_›⟩⟩
+  have : Nonempty (PrimeSpectrum A) := ⟨⟨P, ‹_›⟩⟩
   rw [ringKrullDim_quotient_eq_coheight,
     show P.height = Order.height (⟨P, ‹_›⟩ : PrimeSpectrum A) from
       PrimeSpectrum.height_eq_orderHeight ⟨P, _⟩,
@@ -258,12 +257,12 @@ theorem ringKrullDim_quotient_add_one_of_height_eq_one (k : Type u) {A : Type v}
     (P : Ideal A) [P.IsPrime] (hP : P.height = 1) :
     ringKrullDim (A ⧸ P) + 1 = ringKrullDim A := by
   obtain ⟨s, g, hinj, hfin⟩ := exists_finite_inj_algHom_of_fg k A
-  letI : Algebra (MvPolynomial (Fin s) k) A := g.toRingHom.toAlgebra
+  let : Algebra (MvPolynomial (Fin s) k) A := g.toRingHom.toAlgebra
   have hint : g.toRingHom.IsIntegral := RingHom.Finite.to_isIntegral hfin
-  haveI : Algebra.IsIntegral (MvPolynomial (Fin s) k) A := ⟨hint⟩
-  haveI : FaithfulSMul (MvPolynomial (Fin s) k) A :=
+  have : Algebra.IsIntegral (MvPolynomial (Fin s) k) A := ⟨hint⟩
+  have : FaithfulSMul (MvPolynomial (Fin s) k) A :=
     (faithfulSMul_iff_algebraMap_injective _ _).mpr hinj
-  haveI : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing k A
+  have : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing k A
   set B := MvPolynomial (Fin s) k with hB
 
   let p : Ideal B := P.comap (algebraMap B A)
@@ -275,7 +274,7 @@ theorem ringKrullDim_quotient_add_one_of_height_eq_one (k : Type u) {A : Type v}
     exact zero_ne_one hp
   obtain ⟨f, hfp, hfprime⟩ := Ideal.IsPrime.exists_mem_prime_of_ne_bot (inferInstance : p.IsPrime) hp0
   have hf0 : f ≠ 0 := hfprime.ne_zero
-  haveI hfP : (Ideal.span {f} : Ideal B).IsPrime :=
+  have hfP : (Ideal.span {f} : Ideal B).IsPrime :=
     (Ideal.span_singleton_prime hf0).mpr hfprime
   have hspan : Ideal.span {f} = p := by
     refine Ideal.eq_of_le_of_height_le (Ideal.span {f})
@@ -289,7 +288,7 @@ theorem ringKrullDim_quotient_add_one_of_height_eq_one (k : Type u) {A : Type v}
     exact this
 
   obtain ⟨M, hMmax, hpM⟩ := Ideal.exists_le_maximal p (Ideal.IsPrime.ne_top inferInstance)
-  haveI := hMmax
+  have := hMmax
   have hdimB : ringKrullDim (B ⧸ p) + 1 = ringKrullDim B := by
     have h1 := ringKrullDim_quotient_radical_span_add_one k M hf0 (hpM hfp)
     rwa [Ideal.IsPrime.radical hfP, hspan] at h1
@@ -297,7 +296,7 @@ theorem ringKrullDim_quotient_add_one_of_height_eq_one (k : Type u) {A : Type v}
   have hdimA : ringKrullDim A = ringKrullDim B :=
     (ringKrullDim_eq_of_isIntegral_of_injective (R := B) (S := A) hinj).symm
   have hdimQ : ringKrullDim (A ⧸ P) = ringKrullDim (B ⧸ p) := by
-    haveI : Algebra.IsIntegral (B ⧸ p) (A ⧸ P) := Algebra.IsIntegral.quotient
+    have : Algebra.IsIntegral (B ⧸ p) (A ⧸ P) := Algebra.IsIntegral.quotient
     exact (ringKrullDim_eq_of_isIntegral_of_injective (R := B ⧸ p) (S := A ⧸ P)
       Ideal.algebraMap_quotient_injective).symm
   rw [hdimA, hdimQ, hdimB]
@@ -309,7 +308,7 @@ theorem main (k : Type u) [Field k] : ∀ (n : ℕ) {A : Type v} [CommRing A] [I
   induction n using Nat.strong_induction_on with
   | _ n ih =>
   intro A _ _ _ _ hA P _
-  haveI : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing k A
+  have : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing k A
   refine le_antisymm (height_add_ringKrullDim_quotient_le P) ?_
   by_cases hP0 : P = ⊥
   · subst hP0
@@ -319,7 +318,7 @@ theorem main (k : Type u) [Field k] : ∀ (n : ℕ) {A : Type v} [CommRing A] [I
   obtain ⟨f, hfP, hf0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hP0
   obtain ⟨P₁, hP₁min, hP₁P⟩ := Ideal.exists_minimalPrimes_le
     ((Ideal.span_singleton_le_iff_mem P).mpr hfP)
-  haveI hP₁ : P₁.IsPrime := hP₁min.1.1
+  have hP₁ : P₁.IsPrime := hP₁min.1.1
   have hP₁ne : P₁ ≠ ⊥ := by
     intro h
     have hfP₁ : f ∈ P₁ := hP₁min.1.2 (Ideal.mem_span_singleton_self f)
@@ -332,15 +331,15 @@ theorem main (k : Type u) [Field k] : ∀ (n : ℕ) {A : Type v} [CommRing A] [I
     rwa [Ideal.height_bot, zero_add] at this
   have hdrop := ringKrullDim_quotient_add_one_of_height_eq_one k P₁ hht1
 
-  haveI : Nontrivial (A ⧸ P₁) := Ideal.Quotient.nontrivial_iff.mpr hP₁.ne_top
-  haveI : Nontrivial (A ⧸ P) := Ideal.Quotient.nontrivial_iff.mpr (Ideal.IsPrime.ne_top ‹_›)
+  have : Nontrivial (A ⧸ P₁) := Ideal.Quotient.nontrivial_iff.mpr hP₁.ne_top
+  have : Nontrivial (A ⧸ P) := Ideal.Quotient.nontrivial_iff.mpr (Ideal.IsPrime.ne_top ‹_›)
   obtain ⟨m, hm⟩ := exists_ringKrullDim_eq_natCast k (A ⧸ P₁)
   obtain ⟨e, he⟩ := exists_ringKrullDim_eq_natCast k (A ⧸ P)
   have hmn : m + 1 = n := by
     rw [hm, hA] at hdrop
     exact_mod_cast hdrop
 
-  haveI hPb : (P.map (Ideal.Quotient.mk P₁)).IsPrime :=
+  have hPb : (P.map (Ideal.Quotient.mk P₁)).IsPrime :=
     Ideal.map_isPrime_of_surjective Ideal.Quotient.mk_surjective (by rwa [Ideal.mk_ker])
   have hIH := ih m (by omega) hm (P.map (Ideal.Quotient.mk P₁))
   have hqq : ringKrullDim ((A ⧸ P₁) ⧸ P.map (Ideal.Quotient.mk P₁)) = ringKrullDim (A ⧸ P) :=
@@ -363,7 +362,7 @@ theorem solution
     (k : Type u) [Field k] {A : Type v} [CommRing A] [IsDomain A] [Algebra k A]
     [Algebra.FiniteType k A] (P : Ideal A) [P.IsPrime] :
     (P.height : WithBot ℕ∞) + ringKrullDim (A ⧸ P) = ringKrullDim A := by
-  haveI : Nontrivial A := inferInstance
+  have : Nontrivial A := inferInstance
   obtain ⟨n, hn⟩ := FiniteTypeDimensionFormula.exists_ringKrullDim_eq_natCast k A
   exact FiniteTypeDimensionFormula.main k n hn P
 end S_Ideal_height_add_ringKrullDim_quotient_eq_ringKrullDim_of_finiteType

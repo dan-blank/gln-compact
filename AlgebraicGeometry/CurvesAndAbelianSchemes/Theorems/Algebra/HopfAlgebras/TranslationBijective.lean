@@ -34,7 +34,7 @@ theorem lid_map_eq (g : H →ₐ[k] k) (z : H ⊗[k] H) :
 
 noncomputable def Sₐ : H →ₐ[k] H :=
   AlgHom.ofLinearMap (HopfAlgebra.antipode k) HopfAlgebra.antipode_one
-    (fun a b => by rw [HopfAlgebra.antipode_mul, mul_comm])
+    (fun a b => by rw [HopfAlgebra.antipode_mul_antidistrib, mul_comm])
 
 @[scoped simp] theorem Sₐ_apply (h : H) : Sₐ (k := k) h = HopfAlgebra.antipode k h := rfl
 

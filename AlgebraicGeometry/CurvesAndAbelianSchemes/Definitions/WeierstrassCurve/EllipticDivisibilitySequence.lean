@@ -383,13 +383,13 @@ theorem rel₄_of_anti_oddRec_evenRec (one : W 1 ∈ R⁰) (two : W 2 ∈ R⁰)
     linarith only [hba]
   obtain ⟨m, rfl|rfl⟩ := b.even_or_odd'
   · have ea : Even a := by rw [← ha']; exact (even_two_mul _).add even_two
-    simp_rw [cMin, dMin, if_pos ea]
+    simp_rw [cMin, dMin, ite_eq_left ea]
     have hm : m ≥ 2 := by linarith only [h6, ha']
     convert (rel₃_iff₄ W (m + 1) m 1).mp ((rel₃_iff_oddRec W m).mpr <| oddRec _ hm) using 2
     all_goals ring
   · have nea : ¬ Even a := by
       rw [← ha', Int.not_even_iff_odd]; convert odd_two_mul_add_one (m + 1) using 1; ring
-    simp_rw [cMin, dMin, if_neg nea]
+    simp_rw [cMin, dMin, ite_eq_right nea]
     have hm : m + 1 ≥ 3 := by linarith only [h6, ha']
     convert (rel₄_iff_evenRec W (m + 1)).mpr (evenRec _ hm) using 2
     all_goals ring
@@ -606,9 +606,9 @@ lemma compl₂EDS_mul_b : letI W := normEDS b c d
   exact complEDS₂_mul_b b c d m
 
 lemma normEDS_six_eq_mul : normEDS b c d 6 = (normEDS b c d 5 - d ^ 2) * b * c := by
-  rw [show (6 : ℤ) = 2 * 3 by rfl, ← normEDS_mul_compl₂EDS, compl₂EDS, if_neg (by decide)]
+  rw [show (6 : ℤ) = 2 * 3 by rfl, ← normEDS_mul_compl₂EDS, compl₂EDS, ite_eq_right (by decide)]
   simp_rw [Int.reduceAdd, Int.reduceSub, normEDS_three, normEDS]
-  rw [preNormEDS_one, preNormEDS_two, preNormEDS_four, if_neg (by decide)]
+  rw [preNormEDS_one, preNormEDS_two, preNormEDS_four, ite_eq_right (by decide)]
   ring
 
 namespace EllSequence
@@ -808,10 +808,10 @@ lemma IsEllSequence'.mul_compl_eq_apply_mul_of_mem_nonZeroDivisors (mem : W m �
     rw [EllSequence.compl, Int.sign_eq_one_of_pos (by omega),
       Int.natAbs_natCast, compl', Int.cast_one, one_mul]
     obtain ⟨k, rfl|rfl⟩ := n.even_or_odd'
-    · rw [dif_pos (even_two_mul _), k.mul_div_cancel_left zero_lt_two, mul_comm (compl₂ _),
+    · rw [dite_eq_left (even_two_mul _), k.mul_div_cancel_left zero_lt_two, mul_comm (compl₂ _),
         ← mul_assoc, ← compl_ofNat, ih _ (by omega), h₂, ← mul_assoc, add_assoc, ← two_mul,
         ← left_distrib, Nat.cast_mul]; rfl
-    simp_rw [dif_neg (Nat.not_even_two_mul_add_one _), show (2 * k + 1) / 2 = k by omega]
+    simp_rw [dite_eq_right (Nat.not_even_two_mul_add_one _), show (2 * k + 1) / 2 = k by omega]
     rw [← mul_cancel_right_mem_nonZeroDivisors (mul_mem mem <| pow_mem one 2)]
     have := (ellW ((k + 1 + 1) * m) ((k + 1) * m) 1).symm
     simp_rw [← right_distrib, ← mul_sub_right_distrib, add_sub_cancel_left,
@@ -1537,7 +1537,7 @@ theorem zsmul_point_eq_smulX_smulY : n ≠ 0 →
     all_goals obtain ⟨ns, eq⟩ := ih 1 (by omega) one_ne_zero
     · erw [← addX_smul_one_smul_one, ← addY_smul_one_smul_one, zero_add, add_zsmul _ 1 1, eq]
       exact ⟨Affine.nonsingular_add ns ns fun h ↦ smulY_one_ne_negY h.2,
-        dif_neg fun h ↦ smulY_one_ne_negY h.2⟩
+        dite_eq_right fun h ↦ smulY_one_ne_negY h.2⟩
     set n2 := n + 1 + 1
     obtain ⟨ns1, eq1⟩ := ih (n + 1) (by omega) (by omega)
     obtain ⟨ns2, eq2⟩ := ih n2 (by omega) (by omega)

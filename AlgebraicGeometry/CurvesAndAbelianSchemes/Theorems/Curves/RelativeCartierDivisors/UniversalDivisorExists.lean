@@ -1,17 +1,13 @@
 import Mathlib.AlgebraicGeometry.Sites.BigZariski
 import Mathlib.AlgebraicGeometry.Cover.Open
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CartierDivisors.Functor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IdealSheaves.OpenCoverGluing
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IdealSheaves.OpenCoverExtensionality
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import Mathlib.AlgebraicGeometry.Sites.Representability
 import Mathlib.CategoryTheory.Limits.Types.Pullbacks
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CartierDivisors.SupportedIn
 import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 import Mathlib.AlgebraicGeometry.Morphisms.Separated
 import Mathlib.AlgebraicGeometry.Morphisms.UnderlyingMap
 import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CartierDivisors.SumOfPoints
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RelativeCartierDivisors.SplittingCover
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RelativeCartierDivisors.SumOfSections
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IdealSheaves.GraphIdealProductPullback
@@ -28,7 +24,6 @@ import Mathlib.Algebra.Category.Ring.Constructions
 import Mathlib.LinearAlgebra.TensorProduct.RightExactness
 import Mathlib.RingTheory.IsTensorProduct
 import Mathlib.RingTheory.RingHom.FaithfullyFlat
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CartierDivisors.RelativeEffective
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IdealSheaves.ComapInjectiveFaithfullyFlat
 import Mathlib.AlgebraicGeometry.Morphisms.Flat
 import Mathlib.AlgebraicGeometry.Morphisms.Affine
@@ -628,8 +623,7 @@ theorem comap_includeLeft_map_includeRight [Module.Flat A B] (I : Ideal B) :
     rw [Ideal.mem_comap, Ideal.mem_comap]
     have : Algebra.TensorProduct.includeLeftRingHom (algebraMap A B a) =
         (Algebra.TensorProduct.includeRight : B →ₐ[A] B ⊗[A] B) (algebraMap A B a) := by
-      simp [Algebra.TensorProduct.includeLeftRingHom, Algebra.algebraMap_eq_smul_one,
-        TensorProduct.smul_tmul]
+      simp [Algebra.TensorProduct.includeLeftRingHom, Algebra.algebraMap_eq_smul_one]
     rw [this]
     exact Ideal.mem_map_of_mem _ ha
 
@@ -888,14 +882,14 @@ omit [IsFinite p] in
 lemma faithfullyFlat_appTop_mapOnProdOver :
     letI := (mapOnProdOver f p hp).appTop.hom.toAlgebra
     Module.FaithfullyFlat Γ(pullback f gY, ⊤) Γ(pullback f gX, ⊤) := by
-  haveI : IsAffine (pullback f gY) := isAffine_of_isAffineHom (pullback.snd f gY)
-  haveI : IsAffine (pullback f gX) := isAffine_of_isAffineHom (pullback.snd f gX)
+  have : IsAffine (pullback f gY) := isAffine_of_isAffineHom (pullback.snd f gY)
+  have : IsAffine (pullback f gX) := isAffine_of_isAffineHom (pullback.snd f gX)
   set π := mapOnProdOver f p hp
-  haveI : Flat π := MorphismProperty.of_isPullback (isPullback_mapOnProdOver f p hp).flip inferInstance
-  haveI : Surjective π :=
+  have : Flat π := MorphismProperty.of_isPullback (isPullback_mapOnProdOver f p hp).flip inferInstance
+  have : Surjective π :=
     MorphismProperty.of_isPullback (isPullback_mapOnProdOver f p hp).flip inferInstance
-  letI := π.appTop.hom.toAlgebra
-  haveI : Module.Flat Γ(pullback f gY, ⊤) Γ(pullback f gX, ⊤) := Scheme.Hom.flat_appTop π
+  let := π.appTop.hom.toAlgebra
+  have : Module.Flat Γ(pullback f gY, ⊤) Γ(pullback f gX, ⊤) := Scheme.Hom.flat_appTop π
   refine Module.FaithfullyFlat.of_comap_surjective ?_
 
   have hsurj : Surjective (Spec.map π.appTop) := by
@@ -921,14 +915,14 @@ theorem solution
     ∃! DY : RelEffCartierDiv f r gY, DY.pullbackAlong p hp = D := by
   classical
 
-  haveI : IsAffine (pullback f gY) := isAffine_of_isAffineHom (pullback.snd f gY)
-  haveI : IsAffine (pullback f gX) := isAffine_of_isAffineHom (pullback.snd f gX)
-  haveI : IsAffineHom s := MorphismProperty.of_isPullback hR.flip inferInstance
-  haveI : IsAffine R := isAffine_of_isAffineHom s
-  haveI : IsAffine (pullback f gR) := isAffine_of_isAffineHom (pullback.snd f gR)
+  have : IsAffine (pullback f gY) := isAffine_of_isAffineHom (pullback.snd f gY)
+  have : IsAffine (pullback f gX) := isAffine_of_isAffineHom (pullback.snd f gX)
+  have : IsAffineHom s := MorphismProperty.of_isPullback hR.flip inferInstance
+  have : IsAffine R := isAffine_of_isAffineHom s
+  have : IsAffine (pullback f gR) := isAffine_of_isAffineHom (pullback.snd f gR)
   set π := mapOnProdOver f p hp with hπ
-  haveI : Flat π := MorphismProperty.of_isPullback (isPullback_mapOnProdOver f p hp).flip inferInstance
-  haveI : Surjective π :=
+  have : Flat π := MorphismProperty.of_isPullback (isPullback_mapOnProdOver f p hp).flip inferInstance
+  have : Surjective π :=
     MorphismProperty.of_isPullback (isPullback_mapOnProdOver f p hp).flip inferInstance
 
   have huniq : ∀ DY DY' : RelEffCartierDiv f r gY,
@@ -940,8 +934,8 @@ theorem solution
     obtain ⟨DY, hDY⟩ := hex
     exact ⟨DY, hDY, fun DY' hDY' => huniq DY' DY hDY' hDY⟩
 
-  letI alg := π.appTop.hom.toAlgebra
-  haveI : Module.FaithfullyFlat Γ(pullback f gY, ⊤) Γ(pullback f gX, ⊤) :=
+  let alg := π.appTop.hom.toAlgebra
+  have : Module.FaithfullyFlat Γ(pullback f gY, ⊤) Γ(pullback f gX, ⊤) :=
     faithfullyFlat_appTop_mapOnProdOver p hp
   have h1 := isPushout_appTop_of_isPullback
     (isPullback_mapOnProdOver_kernelPair (f := f) p hp s t hs ht hR)
@@ -987,30 +981,30 @@ theorem solution
   have sq := isPullback_comap_snd_over DYI p hp
   set zY := DYI.subschemeι ≫ pullback.snd f gY with hzY
   set zX := (DYI.comap (mapOnProdOver f p hp)).subschemeι ≫ pullback.snd f gX with hzX
-  haveI : IsFinite zX := by rw [hzX, key]; exact D.isFinite
-  haveI : Flat zX := by rw [hzX, key]; exact D.flat
-  haveI : LocallyOfFinitePresentation zX := by rw [hzX, key]; exact D.locallyOfFinitePresentation
+  have : IsFinite zX := by rw [hzX, key]; exact D.isFinite
+  have : Flat zX := by rw [hzX, key]; exact D.flat
+  have : LocallyOfFinitePresentation zX := by rw [hzX, key]; exact D.locallyOfFinitePresentation
   have hrkX : ∀ x, zX.finrank x = r := by rw [hzX, key]; exact D.finrank_eq
   have hQ : (@Surjective ⊓ @Flat ⊓ @QuasiCompact : MorphismProperty Scheme) p :=
     ⟨⟨inferInstance, inferInstance⟩, inferInstance⟩
 
-  haveI : Flat zY :=
+  have : Flat zY :=
     MorphismProperty.of_isPullback_of_descendsAlong (P := @Flat)
       (Q := @Surjective ⊓ @Flat ⊓ @QuasiCompact) sq.flip hQ inferInstance
-  haveI : LocallyOfFinitePresentation zY :=
+  have : LocallyOfFinitePresentation zY :=
     MorphismProperty.of_isPullback_of_descendsAlong (P := @LocallyOfFinitePresentation)
       (Q := @Surjective ⊓ @Flat ⊓ @QuasiCompact) sq.flip hQ inferInstance
-  haveI : LocallyOfFiniteType zY :=
+  have : LocallyOfFiniteType zY :=
     MorphismProperty.of_isPullback_of_descendsAlong (P := @LocallyOfFiniteType)
       (Q := @Surjective ⊓ @Flat ⊓ @QuasiCompact) sq.flip hQ inferInstance
-  haveI : UniversallyClosed zY :=
+  have : UniversallyClosed zY :=
     MorphismProperty.of_isPullback_of_descendsAlong (P := @UniversallyClosed)
       (Q := @Surjective ⊓ @Flat ⊓ @QuasiCompact) sq.flip hQ inferInstance
-  haveI : IsAffine DYI.subscheme := isAffine_of_isAffineHom DYI.subschemeι
-  haveI : IsIntegralHom zY := by
+  have : IsAffine DYI.subscheme := isAffine_of_isAffineHom DYI.subschemeι
+  have : IsIntegralHom zY := by
     rw [HasAffineProperty.iff_of_isAffine (P := @IsIntegralHom)]
     exact ⟨inferInstance, isIntegral_appTop_of_universallyClosed zY⟩
-  haveI : IsFinite zY := (IsFinite.iff_isIntegralHom_and_locallyOfFiniteType zY).2 ⟨inferInstance, inferInstance⟩
+  have : IsFinite zY := (IsFinite.iff_isIntegralHom_and_locallyOfFiniteType zY).2 ⟨inferInstance, inferInstance⟩
   have hrkY : ∀ y, zY.finrank y = r := by
     intro y
     obtain ⟨x, rfl⟩ := p.surjective y
@@ -1055,9 +1049,9 @@ theorem solution
   have hI := congrArg RelEffCartierDiv.I h
   change D.I.comap (mapOnProdOver f φ hφ) = E.I.comap (mapOnProdOver f φ hφ) at hI
 
-  haveI : Flat (mapOnProdOver f φ hφ) :=
+  have : Flat (mapOnProdOver f φ hφ) :=
     MorphismProperty.of_isPullback (isPullback_mapOnProdOver f φ hφ).flip inferInstance
-  haveI : Surjective (mapOnProdOver f φ hφ) :=
+  have : Surjective (mapOnProdOver f φ hφ) :=
     MorphismProperty.of_isPullback (isPullback_mapOnProdOver f φ hφ).flip inferInstance
   exact RelEffCartierDiv.ext
     (Scheme.IdealSheafData.comap_injective_of_flat_of_surjective (mapOnProdOver f φ hφ) hI)
@@ -1423,13 +1417,13 @@ theorem solution
           right_inv := fun _ => rfl }) (by intros; rfl)
     exact (isUniversal_empty f).representableBy.ofIso e0
   ·
-    haveI : IsAffine (U : Scheme.{u}) := U.2
-    haveI : IsAffine ((V : S.Opens) : Scheme.{u}) := V.2
+    have : IsAffine (U : Scheme.{u}) := U.2
+    have : IsAffine ((V : S.Opens) : Scheme.{u}) := V.2
     set V' : S.Opens := (V : S.Opens) with hV'
     set U' : 𝒞.Opens := (U : 𝒞.Opens) with hU'
     let fU : (U' : Scheme.{u}) ⟶ (V' : Scheme.{u}) := f.resLE V' U' hUV
-    haveI : SmoothOfRelativeDimension 1 (f ∣_ V') := IsZariskiLocalAtTarget.restrict ‹_› V'
-    haveI : SmoothOfRelativeDimension 1 fU := by
+    have : SmoothOfRelativeDimension 1 (f ∣_ V') := IsZariskiLocalAtTarget.restrict ‹_› V'
+    have : SmoothOfRelativeDimension 1 fU := by
       change SmoothOfRelativeDimension 1 (Scheme.Hom.resLE f V' U' hUV)
       delta Scheme.Hom.resLE
       exact inferInstanceAs (SmoothOfRelativeDimension (0 + 1) (𝒞.homOfLE hUV ≫ f ∣_ V'))
@@ -1641,7 +1635,7 @@ theorem solution
     (MorphismProperty.cancel_left_of_respectsIso _ _ _).2
       (RelEffCartierDiv.isOpenImmersion_presheaf_supportedIn_incl f r _)
 
-  haveI : Presheaf.IsLocallySurjective Scheme.zariskiTopology (Limits.Sigma.desc fam) := by
+  have : Presheaf.IsLocallySurjective Scheme.zariskiTopology (Limits.Sigma.desc fam) := by
     constructor
     rintro T ⟨g, D⟩
     rw [Scheme.mem_grothendieckTopology_iff]
@@ -1660,7 +1654,7 @@ theorem solution
         (fam i).app _ ((e i).inv.app _ sec) := by
       rw [← types_comp_apply ((Limits.Sigma.ι (fun i => yoneda.obj (X i)) i).app _)
           ((Limits.Sigma.desc fam).app _),
-        ← NatTrans.comp_app, Limits.Sigma.ι_desc]
+        ← NatTrans.comp_app, Limits.Sigma.ι_comp_desc]
     change (Limits.Sigma.desc fam).app (op (W t : Scheme.{u}))
         ((Limits.Sigma.ι (fun i => yoneda.obj (X i)) i).app _ ((e i).inv.app _ sec)) =
       (RelEffCartierDiv.functor f r).map (W t).ι.op ⟨g, D⟩

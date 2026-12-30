@@ -1,7 +1,5 @@
-import Mathlib
 import ForMathlib.Compatibility.Declarations
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.CommutativeRings.PowerSeriesNoetherian
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AdicCompletion_isNoetherianRing_of_isNoetherianRing
 
@@ -129,7 +127,7 @@ end AdicCompletionNoetherian
 theorem solution {R : Type u} [CommRing R]
     [IsNoetherianRing R] (I : Ideal R) : IsNoetherianRing (AdicCompletion I R) := by
   obtain ⟨n, f, hf⟩ := Submodule.fg_iff_exists_fin_generating_family.mp (IsNoetherian.noetherian I)
-  haveI : IsNoetherianRing (MvPowerSeries (Fin n) R) := MvPowerSeries.isNoetherianRing_of_finite
+  have : IsNoetherianRing (MvPowerSeries (Fin n) R) := MvPowerSeries.isNoetherianRing_of_finite
   exact isNoetherianRing_of_surjective _ _ (AdicCompletionNoetherian.Phi I f hf)
     (AdicCompletionNoetherian.Phi_surjective I f hf)
 end S_AdicCompletion_isNoetherianRing_of_isNoetherianRing

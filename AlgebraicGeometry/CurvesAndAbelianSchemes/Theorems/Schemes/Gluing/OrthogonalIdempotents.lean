@@ -55,7 +55,7 @@ theorem solution
     by_cases hkl : k = l
     · subst hkl
       exact congrArg (fun t => t ≫ x k) (fst_eq_snd_of_mono_eq (𝒰.f k))
-    · haveI := hempty k l hkl
+    · have := hempty k l hkl
       exact Limits.IsInitial.hom_ext isInitialOfIsEmpty _ _
   refine ⟨Scheme.Cover.glueMorphisms 𝒰 x hf, fun k => Scheme.Cover.ι_glueMorphisms 𝒰 x hf k, ?_⟩
   intro y hy

@@ -1,6 +1,4 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.HenselianRings.SmoothSectionLift
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_Smooth_exists_comp_eq_id_and_specMap_comp_eq_of_henselianLocalRing
 
@@ -18,7 +16,7 @@ theorem exists_lift_of_smooth
     (S : Type u) [CommRing S] [Algebra R S] [Algebra.Smooth R S]
     (φ : S →ₐ[R] ResidueField R) :
     ∃ ψ : S →ₐ[R] R, ∀ s, algebraMap R (ResidueField R) (ψ s) = φ s := by
-  haveI := RingHom.ker_isPrime φ
+  have := RingHom.ker_isPrime φ
   exact HenselianLocalRing.exists_algHom_lift_of_isSmoothAt S φ
 
 theorem exists_section {X : Scheme.{u}}
@@ -55,8 +53,8 @@ theorem exists_section {X : Scheme.{u}}
   have hs : Smooth (Spec.map φ) := by rw [hφ]; infer_instance
   rw [HasRingHomProperty.Spec_iff (P := @Smooth)] at hs
 
-  letI : Algebra R Γ(X, V) := φ.hom.toAlgebra
-  haveI : Algebra.Smooth R Γ(X, V) := hs
+  let : Algebra R Γ(X, V) := φ.hom.toAlgebra
+  have : Algebra.Smooth R Γ(X, V) := hs
   let πa : Γ(X, V) →ₐ[R] ResidueField R :=
     { π.hom with
       commutes' := fun r => by

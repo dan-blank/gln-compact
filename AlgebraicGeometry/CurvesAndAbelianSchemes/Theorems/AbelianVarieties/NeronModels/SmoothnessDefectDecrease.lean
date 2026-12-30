@@ -1,10 +1,3 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModel.AffineDilatation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.AffineDilatation.UniversalProperty
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.AffineDilatation.Localization
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModel.WeakNeronModel
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModel.SmoothnessDefect
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.NeronModels.SmoothnessDefectDilatation
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.NeronModels.IndexOneStratification
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.NeronModels.SmoothnessDefectZero
@@ -138,7 +131,7 @@ theorem exists_ringHom {C : Type u} [CommRing C] (I : Ideal A) (a : A) (v : A �
     (hreg : ∀ c c' : C, v a * c = v a * c' → c = c')
     (hI : ∀ g ∈ I, ∃ c : C, v g = v a * c) :
     ∃ φ : Ring I a →+* C, φ.comp (algebraMap A (Ring I a)) = v := by
-  letI : Algebra A C := v.toAlgebra
+  let : Algebra A C := v.toAlgebra
   have hreg' : IsSMulRegular C a := by
     intro c c' h
     exact hreg c c' (by simpa [Algebra.smul_def, RingHom.algebraMap_toAlgebra] using h)
@@ -445,7 +438,7 @@ theorem coequifibered : (toDiagram f Y hY π).Coequifibered := by
   refine coequifibered_iff_forall_isLocalizationAway.mpr fun U r => ?_
   change @IsLocalization.Away (objRing f Y hY π U) _ (algebraMap Γ(X, U.1) (objRing f Y hY π U) r)
     (objRing f Y hY π (U.basicOpen r)) _ (transition f Y hY π (U.basicOpen_le r)).toAlgebra
-  haveI : IsLocalization.Away r Γ(X, X.basicOpen r) := U.2.isLocalization_basicOpen r
+  have : IsLocalization.Away r Γ(X, X.basicOpen r) := U.2.isLocalization_basicOpen r
   obtain ⟨φ, hφ⟩ := AffineDilatation.exists_algHom_isLocalization_map (idl Y hY U) (sec f π U.1)
     (sec_mem_idl_affineOpen f Y hY hπ hYs U) (Submonoid.powers r) Γ(X, X.basicOpen r)
   have hI : (idl Y hY U).map (algebraMap Γ(X, U.1) Γ(X, X.basicOpen r)) = idl Y hY (U.basicOpen r) :=
@@ -461,14 +454,14 @@ theorem coequifibered : (toDiagram f Y hY π).Coequifibered := by
     rw [φ.commutes g, IsScalarTower.algebraMap_apply Γ(X, U.1) Γ(X, X.basicOpen r) _ g, e.commutes]
     rfl
   rw [key]
-  letI : Algebra (objRing f Y hY π U)
+  let : Algebra (objRing f Y hY π U)
       (AffineDilatation.Ring ((idl Y hY U).map (algebraMap Γ(X, U.1) Γ(X, X.basicOpen r)))
         (algebraMap Γ(X, U.1) Γ(X, X.basicOpen r) (sec f π U.1))) := φ.toRingHom.toAlgebra
-  letI : Algebra (objRing f Y hY π U) (objRing f Y hY π (U.basicOpen r)) :=
+  let : Algebra (objRing f Y hY π U) (objRing f Y hY π (U.basicOpen r)) :=
     (e.toRingEquiv.toRingHom.comp φ.toRingHom).toAlgebra
   have hM : Algebra.algebraMapSubmonoid (objRing f Y hY π U) (Submonoid.powers r) =
       Submonoid.powers (algebraMap Γ(X, U.1) (objRing f Y hY π U) r) := Submonoid.map_powers _ _
-  haveI : IsLocalization (Submonoid.powers (algebraMap Γ(X, U.1) (objRing f Y hY π U) r))
+  have : IsLocalization (Submonoid.powers (algebraMap Γ(X, U.1) (objRing f Y hY π U) r))
       (AffineDilatation.Ring ((idl Y hY U).map (algebraMap Γ(X, U.1) Γ(X, X.basicOpen r)))
         (algebraMap Γ(X, U.1) Γ(X, X.basicOpen r) (sec f π U.1))) := hM ▸ hφ
   exact IsLocalization.isLocalization_of_algEquiv (Submonoid.powers _)
@@ -528,13 +521,13 @@ scoped instance isAffineHom_p : IsAffineHom (p f Y hY hπ hYs) := by
   exact isAffineOpen_opensRange _
 
 theorem locallyOfFiniteType_p [LocallyOfFiniteType f] : LocallyOfFiniteType (p f Y hY hπ hYs) := by
-  haveI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   refine IsZariskiLocalAtTarget.of_iSup_eq_top (P := @LocallyOfFiniteType) (fun U : X.affineOpens => U.1)
     (iSup_affineOpens_eq_top X) fun U => (restrict_iff f Y hY hπ hYs _ ⟨U.1, U.2⟩).mpr ?_
   rw [HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)]
   change (algebraMap Γ(X, U.1) (objRing f Y hY π ⟨U.1, U.2⟩)).FiniteType
   rw [RingHom.finiteType_algebraMap]
-  haveI : IsNoetherianRing Γ(X, U.1) := IsLocallyNoetherian.component_noetherian U
+  have : IsNoetherianRing Γ(X, U.1) := IsLocallyNoetherian.component_noetherian U
   exact AffineDilatation.finiteType_of_fg _ _ (IsNoetherian.noetherian _)
 
 omit hYs in
@@ -756,7 +749,7 @@ theorem isSeparated_of_openCover [∀ i, IsSeparated (𝒲.f i ≫ v)]
         pullback.map _ _ _ _ (𝟙 _) (𝟙 _) v (Category.id_comp _).symm (Category.id_comp _).symm := by
       rw [Iso.eq_inv_comp, IsPullback.isoPullback_hom_snd]
     rw [e, MorphismProperty.cancel_left_of_respectsIso @IsClosedImmersion]
-    haveI : IsIso (pullback.diagonal (𝒲.f i)) := (pullback.isIso_diagonal_iff _).mpr inferInstance
+    have : IsIso (pullback.diagonal (𝒲.f i)) := (pullback.isIso_diagonal_iff _).mpr inferInstance
     have e2 : pullback.map _ _ _ _ (𝟙 _) (𝟙 _) v (Category.id_comp (𝒲.f i ≫ v)).symm
         (Category.id_comp (𝒲.f i ≫ v)).symm =
         inv (pullback.diagonal (𝒲.f i)) ≫ pullback.diagonal (𝒲.f i ≫ v) := by
@@ -786,7 +779,7 @@ theorem isIso_pullback_snd_of_range_subset {T : Scheme.{u}} (k : T ⟶ X) (W : X
     rintro _ ⟨t, rfl⟩; rw [Scheme.Opens.range_ι]; exact hk t
   let g := IsOpenImmersion.lift W.ι k hr
   have hg : g ≫ W.ι = k := IsOpenImmersion.lift_fac _ _ _
-  haveI : IsIso (pullback.snd v W.ι) := by
+  have : IsIso (pullback.snd v W.ι) := by
     rw [← pullbackRestrictIsoRestrict_hom_morphismRestrict]; infer_instance
   have : ∀ (k' : T ⟶ X), k' = g ≫ W.ι → IsIso (pullback.snd v k') := by
     rintro k' rfl
@@ -801,7 +794,7 @@ theorem isIso_pullback_map {S T : Scheme.{u}} (f : X ⟶ S) (ι : T ⟶ S) (W : 
     (hι : ∀ t : ↥(pullback f ι), pullback.fst f ι t ∈ W) :
     IsIso (pullback.map (v ≫ f) ι f ι v (𝟙 T) (𝟙 S) (Category.comp_id _)
       ((Category.comp_id _).trans (Category.id_comp _).symm)) := by
-  haveI := isIso_pullback_snd_of_range_subset v (pullback.fst f ι) W hW hι
+  have := isIso_pullback_snd_of_range_subset v (pullback.fst f ι) W hW hι
   have e : pullback.map (v ≫ f) ι f ι v (𝟙 T) (𝟙 S) (Category.comp_id _)
       ((Category.comp_id _).trans (Category.id_comp _).symm) =
       (pullbackRightPullbackFstIso f ι v).inv ≫ pullback.snd v (pullback.fst f ι) := by
@@ -813,7 +806,7 @@ theorem isIso_pullback_map {S T : Scheme.{u}} (f : X ⟶ S) (ι : T ⟶ S) (W : 
 
 theorem isIso_of_isOpenImmersion_of_surjective {Y Z : Scheme.{u}} (g : Y ⟶ Z) [IsOpenImmersion g]
     (h : Function.Surjective g) : IsIso g := by
-  haveI : Epi g.base := (TopCat.epi_iff_surjective _).mpr h
+  have : Epi g.base := (TopCat.epi_iff_surjective _).mpr h
   exact (isIso_iff_isOpenImmersion_and_epi_base g).mpr ⟨inferInstance, inferInstance⟩
 
 theorem isIso_ι_morphismRestrict (U W : X.Opens) (h : W ≤ U) : IsIso (U.ι ∣_ W) := by
@@ -1008,7 +1001,7 @@ def prevZero : Prev f Y hY 0 where
   sep := inferInstance
   loft := inferInstance
   qc := by
-    haveI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+    have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
     infer_instance
   isoK := isIso_ι_morphismRestrict _ _ (XK_le_C_of_subset_specialFibre f Y hY hYs 0)
   isoC := isIso_ι_morphismRestrict _ _ le_rfl
@@ -1129,7 +1122,7 @@ theorem cov_f_left : (cov hY hYs 𝔓 𝔇).f WalkingSpan.left = jE hY hYs 𝔓 
 theorem cov_f_right : (cov hY hYs 𝔓 𝔇).f WalkingSpan.right = jQ hY hYs 𝔓 𝔇 := rfl
 
 scoped instance isSeparated_v : IsSeparated (v hY hYs 𝔓 𝔇) := by
-  haveI : ∀ i, IsSeparated ((cov hY hYs 𝔓 𝔇).f i ≫ v hY hYs 𝔓 𝔇) := by
+  have : ∀ i, IsSeparated ((cov hY hYs 𝔓 𝔇).f i ≫ v hY hYs 𝔓 𝔇) := by
     rintro (_ | _ | _)
     · rw [cov_f_zero, Category.assoc, jE_comp_v_eq]; infer_instance
     · rw [cov_f_left, jE_comp_v_eq]; infer_instance
@@ -1152,8 +1145,8 @@ scoped instance locallyOfFiniteType_v : LocallyOfFiniteType (v hY hYs 𝔓 𝔇)
   · rw [cov_f_right, jQ_comp_v_eq]; infer_instance
 
 scoped instance quasiCompact_v [LocallyOfFiniteType f] : QuasiCompact (v hY hYs 𝔓 𝔇) := by
-  haveI : IsLocallyNoetherian 𝔇.D := LocallyOfFiniteType.isLocallyNoetherian (𝔇.p ≫ f)
-  haveI : QuasiCompact ((E hY 𝔇).ι ≫ 𝔇.p) := inferInstance
+  have : IsLocallyNoetherian 𝔇.D := LocallyOfFiniteType.isLocallyNoetherian (𝔇.p ≫ f)
+  have : QuasiCompact ((E hY 𝔇).ι ≫ 𝔇.p) := inferInstance
   constructor
   intro U hUo hUc
   have hset : v hY hYs 𝔓 𝔇 ⁻¹' U =
@@ -1229,7 +1222,7 @@ theorem exists_lift_D (x : Spec (CommRingCat.of R') ⟶ X)
       CommRingCat.comp_apply, ← CommRingCat.comp_apply _ (Scheme.ΓSpecIso (CommRingCat.of R)).hom,
       Iso.inv_hom_id]
     rfl
-  letI alg : Algebra Γ(X, U) R' := φ'.hom.toAlgebra
+  let alg : Algebra Γ(X, U) R' := φ'.hom.toAlgebra
   have hreg : IsSMulRegular R' a := by
     intro r s hrs
     simp only [Algebra.smul_def, RingHom.algebraMap_toAlgebra, hφ'a] at hrs
@@ -1377,13 +1370,13 @@ include hYs hC hR' in
 
 theorem lift_unique (x₁ x₂ : Spec (CommRingCat.of R') ⟶ X₁) (h : x₁ ≫ v = x₂ ≫ v)
     (hx : x₁ ≫ v ≫ f = Spec.map (CommRingCat.ofHom (algebraMap R R'))) : x₁ = x₂ := by
-  haveI := hC
+  have := hC
   let K' := FractionRing R'
   let ι := Spec.map (CommRingCat.ofHom (algebraMap R' K'))
   have happ : ι.appTop = (Scheme.ΓSpecIso _).hom ≫ CommRingCat.ofHom (algebraMap R' K') ≫
       (Scheme.ΓSpecIso _).inv := by
     rw [← Scheme.ΓSpecIso_naturality_assoc, Iso.hom_inv_id, Category.comp_id]
-  haveI : IsDominant ι := isDominant_of_of_appTop_injective (by
+  have : IsDominant ι := isDominant_of_of_appTop_injective (by
     rw [happ]
     exact (Scheme.ΓSpecIso (CommRingCat.of K')).commRingCatIsoToRingEquiv.symm.injective.comp
       ((IsFractionRing.injective R' K').comp
@@ -1582,27 +1575,27 @@ theorem smoothnessDefect_comp_eq {R : Type u} [CommRing R] {U X : Scheme.{u}} (g
   change _ = (letI : Algebra R (X.presheaf.stalk (g p)) := stalkAlgebra f (g p)
     letI : Algebra (X.presheaf.stalk (g p)) R' := pointAlgebra (a ≫ g)
     Module.length R' (Submodule.torsion R' (R' ⊗[X.presheaf.stalk (g p)] Ω[X.presheaf.stalk (g p)⁄R])))
-  letI iRO : Algebra R (X.presheaf.stalk (g p)) := stalkAlgebra f (g p)
-  letI iOR' : Algebra (X.presheaf.stalk (g p)) R' := pointAlgebra (a ≫ g)
-  letI iRO' : Algebra R (U.presheaf.stalk p) := stalkAlgebra (g ≫ f) p
-  letI iO'R' : Algebra (U.presheaf.stalk p) R' := pointAlgebra a
-  letI iOO' : Algebra (X.presheaf.stalk (g p)) (U.presheaf.stalk p) := (g.stalkMap p).hom.toAlgebra
-  haveI : IsScalarTower R (X.presheaf.stalk (g p)) (U.presheaf.stalk p) :=
+  let iRO : Algebra R (X.presheaf.stalk (g p)) := stalkAlgebra f (g p)
+  let iOR' : Algebra (X.presheaf.stalk (g p)) R' := pointAlgebra (a ≫ g)
+  let iRO' : Algebra R (U.presheaf.stalk p) := stalkAlgebra (g ≫ f) p
+  let iO'R' : Algebra (U.presheaf.stalk p) R' := pointAlgebra a
+  let iOO' : Algebra (X.presheaf.stalk (g p)) (U.presheaf.stalk p) := (g.stalkMap p).hom.toAlgebra
+  have : IsScalarTower R (X.presheaf.stalk (g p)) (U.presheaf.stalk p) :=
     IsScalarTower.of_algebraMap_eq' (by
       apply RingHom.ext
       intro r
       change stalkAlgebraMap (g ≫ f) p r = (g.stalkMap p).hom (stalkAlgebraMap f (g p) r)
       rw [stalkAlgebraMap_apply, stalkAlgebraMap_apply, Scheme.Hom.germ_stalkMap_apply g ⊤ p trivial]
       rfl)
-  haveI : IsScalarTower (X.presheaf.stalk (g p)) (U.presheaf.stalk p) R' :=
+  have : IsScalarTower (X.presheaf.stalk (g p)) (U.presheaf.stalk p) R' :=
     IsScalarTower.of_algebraMap_eq' (by
       change (Scheme.stalkClosedPointTo (a ≫ g)).hom = (Scheme.stalkClosedPointTo a).hom.comp (g.stalkMap p).hom
       rw [Scheme.stalkClosedPointTo_comp]
       rfl)
-  haveI : IsLocalization.Away (1 : X.presheaf.stalk (g p)) (U.presheaf.stalk p) :=
+  have : IsLocalization.Away (1 : X.presheaf.stalk (g p)) (U.presheaf.stalk p) :=
     IsLocalization.away_of_isUnit_of_bijective _ isUnit_one
       (ConcreteCategory.bijective_of_isIso (g.stalkMap p))
-  haveI : Algebra.FormallyEtale (X.presheaf.stalk (g p)) (U.presheaf.stalk p) :=
+  have : Algebra.FormallyEtale (X.presheaf.stalk (g p)) (U.presheaf.stalk p) :=
     Algebra.FormallyEtale.of_isLocalization (Submonoid.powers (1 : X.presheaf.stalk (g p)))
   let e₁ : (U.presheaf.stalk p) ⊗[X.presheaf.stalk (g p)] Ω[X.presheaf.stalk (g p)⁄R] ≃ₗ[U.presheaf.stalk p]
       Ω[U.presheaf.stalk p⁄R] :=
@@ -1680,7 +1673,7 @@ theorem apply_bot_mem_smoothLocus (hK : Smooth (pullback.snd f (specGenericFibre
     {R' : Type u} [CommRing R'] [IsDomain R'] [Algebra R R'] (hinj : Function.Injective (algebraMap R R'))
     (a : Spec (CommRingCat.of R') ⟶ X) (ha : a ≫ f = Spec.map (CommRingCat.ofHom (algebraMap R R'))) :
     a (⊥ : PrimeSpectrum R') ∈ f.smoothLocus := by
-  haveI := hK
+  have := hK
   have h1 : f (a (⊥ : PrimeSpectrum R')) = (⊥ : PrimeSpectrum R) := by
     rw [← Scheme.Hom.comp_apply, ha]
     apply PrimeSpectrum.ext
@@ -1693,7 +1686,7 @@ theorem apply_bot_mem_smoothLocus (hK : Smooth (pullback.snd f (specGenericFibre
     exact Ideal.comap_bot_of_injective _ (IsFractionRing.injective R K)
   obtain ⟨z, hz, -⟩ := Scheme.Pullback.exists_preimage_pullback (f := f)
     (g := specGenericFibreInclusion R K) (a (⊥ : PrimeSpectrum R')) (⊥ : PrimeSpectrum K) (by rw [h1, h2])
-  haveI : Flat (specGenericFibreInclusion R K) := by
+  have : Flat (specGenericFibreInclusion R K) := by
     rw [specGenericFibreInclusion_eq, HasRingHomProperty.Spec_iff (P := @Flat), CommRingCat.hom_ofHom]
     have : Module.Flat R K := IsLocalization.flat K (nonZeroDivisors R)
     exact RingHom.flat_algebraMap_iff.mpr this
@@ -1715,19 +1708,19 @@ theorem mem_smoothLocus_iff_mem_algebra_smoothLocus (x : X) (hx : x ∈ U) :
     x ∈ f.smoothLocus ↔
       (letI : Algebra R Γ(X, U) := chartAlgebra f U
        hU.primeIdealOf ⟨x, hx⟩ ∈ Algebra.smoothLocus R Γ(X, U)) := by
-  letI iR : Algebra R Γ(X, U) := chartAlgebra f U
-  letI iΓ : Algebra Γ(Spec (CommRingCat.of R), ⊤) Γ(X, U) := (f.appLE ⊤ U le_top).hom.toAlgebra
-  letI iRΓ : Algebra R Γ(Spec (CommRingCat.of R), ⊤) := (Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom.toAlgebra
-  haveI : IsScalarTower R Γ(Spec (CommRingCat.of R), ⊤) Γ(X, U) :=
+  let iR : Algebra R Γ(X, U) := chartAlgebra f U
+  let iΓ : Algebra Γ(Spec (CommRingCat.of R), ⊤) Γ(X, U) := (f.appLE ⊤ U le_top).hom.toAlgebra
+  let iRΓ : Algebra R Γ(Spec (CommRingCat.of R), ⊤) := (Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom.toAlgebra
+  have : IsScalarTower R Γ(Spec (CommRingCat.of R), ⊤) Γ(X, U) :=
     IsScalarTower.of_algebraMap_eq' rfl
   rw [Scheme.Hom.mem_smoothLocus,
     AlgebraicGeometry.formallySmooth_stalkMap_iff ⊤ (isAffineOpen_top _) U hU le_top hx]
   change Algebra.IsSmoothAt Γ(Spec (CommRingCat.of R), ⊤) (hU.primeIdealOf ⟨x, hx⟩).asIdeal ↔
     Algebra.IsSmoothAt R (hU.primeIdealOf ⟨x, hx⟩).asIdeal
-  haveI : IsLocalization.Away (1 : R) Γ(Spec (CommRingCat.of R), ⊤) :=
+  have : IsLocalization.Away (1 : R) Γ(Spec (CommRingCat.of R), ⊤) :=
     IsLocalization.away_of_isUnit_of_bijective _ isUnit_one
       (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso (CommRingCat.of R)).inv)
-  haveI : Algebra.FormallyEtale R Γ(Spec (CommRingCat.of R), ⊤) :=
+  have : Algebra.FormallyEtale R Γ(Spec (CommRingCat.of R), ⊤) :=
     Algebra.FormallyEtale.of_isLocalization (Submonoid.powers (1 : R))
   exact (Algebra.FormallySmooth.iff_restrictScalars (R := R) (A := Γ(Spec (CommRingCat.of R), ⊤))).symm
 
@@ -1769,10 +1762,10 @@ theorem solution
   obtain ⟨X₁, v, hsep, hlft, hqc, hiso, hisoY, hlift, hW⟩ :=
     NeronModelInfra.exists_hom_isIso_morphismRestrict_compl_iso_affineDilatation_of_antitone_isClosed
       K f t Y hYc hanti hYt hYs
-  haveI := hsep; haveI := hlft; haveI := hqc
+  have := hsep; have := hlft; have := hqc
   refine ⟨X₁, v, hsep, inferInstance, inferInstance, hiso, ?_, ?_, ?_⟩
   ·
-    haveI := hisoY
+    have := hisoY
     exact isIso_morphismRestrict_of_le v (U := f.smoothLocus) (V := ⟨(Y 0)ᶜ, (hYc 0).isOpen_compl⟩)
       (fun y hy hy0 => hYsm y hy0 hy)
   · intro R' _ _ _ _ _ hR' x
@@ -1807,7 +1800,7 @@ theorem solution
         (NeronModelInfra.smoothnessDefect_eq_zero_iff_apply_closedPoint_mem_smoothLocus f (x₁.1 ≫ v) hgen).mpr
           hsm
       let V : X.Opens := ⟨(Y 0)ᶜ, (hYc 0).isOpen_compl⟩
-      haveI : IsIso (v ∣_ V) := hisoY
+      have : IsIso (v ∣_ V) := hisoY
       have hx₁V : x₁.1 (IsLocalRing.closedPoint R') ∈ Set.range (v ⁻¹ᵁ V).ι := by
         rw [Scheme.Opens.range_ι]; exact hs
       obtain ⟨y, hy⟩ := exists_lift_of_apply_closedPoint_mem (v ⁻¹ᵁ V).ι x₁.1 hx₁V
@@ -1833,7 +1826,7 @@ theorem solution
       obtain ⟨U, hU, hxU, hUY, hN, hgood⟩ := comp_eq_chart i hit R' hR' x hsi hsi1
       obtain ⟨W, e, hWv, hWpt⟩ := hW i hit U hU hUY π hπ
       have hx₁W : x₁.1 (IsLocalRing.closedPoint R') ∈ W := hWpt R' hR'.map_maximalIdeal x₁ hsi hxU
-      letI iRA : Algebra R Γ(X, U) := chartAlgebra f U
+      let iRA : Algebra R Γ(X, U) := chartAlgebra f U
 
       let J : Ideal Γ(X, U) :=
         PrimeSpectrum.vanishingIdeal ((fun y : U => hU.primeIdealOf y) '' {y : U | (y : X) ∈ Y i})
@@ -1885,7 +1878,7 @@ theorem solution
       have hJ𝔭 : J ≤ (hU.primeIdealOf ⟨s, hxU⟩).asIdeal := fun g hg =>
         (PrimeSpectrum.mem_vanishingIdeal _ _).mp hg _ ⟨⟨s, hxU⟩, hsi, rfl⟩
       let 𝔮 : Ideal (Γ(X, U) ⧸ J) := (hU.primeIdealOf ⟨s, hxU⟩).asIdeal.map (Ideal.Quotient.mk J)
-      haveI h𝔮p : 𝔮.IsPrime :=
+      have h𝔮p : 𝔮.IsPrime :=
         Ideal.map_isPrime_of_surjective Ideal.Quotient.mk_surjective (by rwa [Ideal.mk_ker])
       have h𝔮c : 𝔮.comap (Ideal.Quotient.mk J) = (hU.primeIdealOf ⟨s, hxU⟩).asIdeal := by
         rw [Ideal.comap_map_of_surjective _ Ideal.Quotient.mk_surjective, ← RingHom.ker_eq_comap_bot, Ideal.mk_ker,
@@ -1905,8 +1898,8 @@ theorem solution
         exact h2
       have hle : maximalIdeal R ≤ J.comap (algebraMap R Γ(X, U)) := by
         rw [hπ, Ideal.span_singleton_le_iff_mem]; exact hπJ
-      letI ik : Algebra (ResidueField R) (Γ(X, U) ⧸ J) := (Ideal.quotientMap J (algebraMap R Γ(X, U)) hle).toAlgebra
-      haveI : IsScalarTower R (ResidueField R) (Γ(X, U) ⧸ J) :=
+      let ik : Algebra (ResidueField R) (Γ(X, U) ⧸ J) := (Ideal.quotientMap J (algebraMap R Γ(X, U)) hle).toAlgebra
+      have : IsScalarTower R (ResidueField R) (Γ(X, U) ⧸ J) :=
         IsScalarTower.of_algebraMap_eq' (RingHom.ext fun r => rfl)
       obtain ⟨hsmooth, hfree⟩ := hgood 𝔮 h𝔮c
 
@@ -1927,7 +1920,7 @@ theorem solution
         rw [hpt, ← haφ] at key
         exact key
 
-      haveI : Algebra.FiniteType R Γ(X, U) := finiteType_chartAlgebra f U hU
+      have : Algebra.FiniteType R Γ(X, U) := finiteType_chartAlgebra f U hU
       have key := NeronModelInfra.smoothnessDefect_affineDilatation_add_one_le_of_isSmoothAt_of_mem_freeLocus
         π hπ J hπJ hN R' hR' φ hgen' 𝔮 (by rw [h𝔮c, h𝔭']) hsmooth hfree φ' hφ'
 

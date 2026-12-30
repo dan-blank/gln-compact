@@ -53,7 +53,7 @@ theorem spanFinrank_maximalIdeal_le_of_surjective [IsLocalRing A] [IsLocalRing B
     [IsNoetherianRing B] (f : A →+* B) (hf : Function.Surjective f)
     (hker : Submodule.FG (RingHom.ker f)) :
     (maximalIdeal A).spanFinrank ≤ (maximalIdeal B).spanFinrank + (RingHom.ker f).spanFinrank := by
-  haveI : IsLocalHom f := IsLocalHom.of_surjective f hf
+  have : IsLocalHom f := IsLocalHom.of_surjective f hf
   have hcomap : Ideal.comap f (maximalIdeal B) = maximalIdeal A :=
     IsLocalRing.maximalIdeal_comap f
   calc (maximalIdeal A).spanFinrank
@@ -79,7 +79,7 @@ theorem isRegularLocalRing_of_isRegularLocalRing_quotient {x : A} (hx : x ∈ ma
     (hnzd : x ∈ nonZeroDivisors A)
     (hquot : IsRegularLocalRing (A ⧸ Ideal.span {x})) :
     IsRegularLocalRing A := by
-  haveI := hquot
+  have := hquot
 
   have hker_eq : RingHom.ker (Ideal.Quotient.mk (Ideal.span {x})) = Ideal.span {x} := Ideal.mk_ker
   have hkerfg : Submodule.FG (RingHom.ker (Ideal.Quotient.mk (Ideal.span {x}))) := by
@@ -113,7 +113,7 @@ theorem isRegularLocalRing_of_surjective_ker_span_singleton {B : Type*} [CommRin
     (hker : RingHom.ker f = Ideal.span {x}) (hx : x ∈ maximalIdeal A)
     (hnzd : x ∈ nonZeroDivisors A) (hB : IsRegularLocalRing B) :
     IsRegularLocalRing A := by
-  haveI := hB
+  have := hB
 
   have e : (A ⧸ Ideal.span {x}) ≃+* B :=
     (Ideal.quotEquivOfEq hker.symm).trans (RingHom.quotientKerEquivOfSurjective hf)
@@ -141,17 +141,17 @@ theorem padicInt_hypotheses :
   · exact IsRegularLocalRing.of_ringEquiv (padicIntQuotientSpanPEquiv p).symm
 
 theorem gate_isRegularLocalRing_padicInt : IsRegularLocalRing ℤ_[p] := by
-  haveI : IsNoetherianRing ℤ_[p] := PrincipalIdealRing.isNoetherianRing
+  have : IsNoetherianRing ℤ_[p] := PrincipalIdealRing.isNoetherianRing
   obtain ⟨h1, h2, h3⟩ := padicInt_hypotheses p
   exact isRegularLocalRing_of_isRegularLocalRing_quotient h1 h2 h3
 
 theorem padicInt_conclusion_consistency : IsRegularLocalRing ℤ_[p] := by
-  haveI : IsNoetherianRing ℤ_[p] := PrincipalIdealRing.isNoetherianRing
+  have : IsNoetherianRing ℤ_[p] := PrincipalIdealRing.isNoetherianRing
   infer_instance
 
 theorem padicInt_dimension_jump :
     ringKrullDim (ℤ_[p] ⧸ Ideal.span {(p : ℤ_[p])}) + 1 = ringKrullDim ℤ_[p] := by
-  haveI : IsNoetherianRing ℤ_[p] := PrincipalIdealRing.isNoetherianRing
+  have : IsNoetherianRing ℤ_[p] := PrincipalIdealRing.isNoetherianRing
   obtain ⟨h1, h2, _⟩ := padicInt_hypotheses p
   exact ringKrullDim_quotient_span_singleton_succ_eq_ringKrullDim_of_mem_nonZeroDivisors h2 h1
 
@@ -221,10 +221,10 @@ theorem not_isRegularLocalRing_dualNumber : ¬ IsRegularLocalRing (DualNumber �
       obtain ⟨n, hn⟩ := hone
       rw [one_pow] at hn
       exact one_ne_zero hn
-  haveI : (nilradical (DualNumber ℚ)).IsMaximal := by
+  have : (nilradical (DualNumber ℚ)).IsMaximal := by
     rw [hnil]
     exact DualNumber.isMaximal_span_singleton_eps
-  haveI : Ring.KrullDimLE 0 (DualNumber ℚ) :=
+  have : Ring.KrullDimLE 0 (DualNumber ℚ) :=
     Ring.KrullDimLE.of_isMaximal_nilradical (DualNumber ℚ)
   have hdim : ringKrullDim (DualNumber ℚ) = 0 :=
     ringKrullDimZero_iff_ringKrullDim_eq_zero.mp inferInstance
@@ -242,7 +242,7 @@ theorem not_forall_isRegularLocalRing_of_quotient_dropping_nonZeroDivisor :
         x ∈ maximalIdeal A → IsRegularLocalRing (A ⧸ Ideal.span {x}) →
         IsRegularLocalRing A) := by
   intro hclaim
-  haveI : IsNoetherianRing (DualNumber ℚ) := PrincipalIdealRing.isNoetherianRing
+  have : IsNoetherianRing (DualNumber ℚ) := PrincipalIdealRing.isNoetherianRing
   exact not_isRegularLocalRing_dualNumber
     (hclaim (DualNumber ℚ) DualNumber.eps eps_mem_maximalIdeal
       quotient_span_eps_isRegularLocalRing)

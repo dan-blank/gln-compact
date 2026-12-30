@@ -1,9 +1,7 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.Reduced
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.StalkNormalDiscreteValuation
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.QuasiFinite.OpenImmersionOverNormal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.NeronOpenImmersionOfQuasiFinite
 
@@ -82,9 +80,9 @@ theorem dense_range_productChart [Smooth y'] [LocallyOfFiniteType y'] [QuasiComp
     (hιd : ∀ p : Y', (∀ p' : Y', p' ⤳ p → y'.base p' = y'.base p → p' = p) → p ∈ Set.range ι.1.base) :
     Dense (Set.range (ch y y' ι ι)) := by
 
-  haveI : IsLocallyNoetherian Y' := LocallyOfFiniteType.isLocallyNoetherian y'
-  haveI : CompactSpace Y' := QuasiCompact.compactSpace_of_compactSpace y'
-  haveI : IsNoetherian Y' := {}
+  have : IsLocallyNoetherian Y' := LocallyOfFiniteType.isLocallyNoetherian y'
+  have : CompactSpace Y' := QuasiCompact.compactSpace_of_compactSpace y'
+  have : IsNoetherian Y' := {}
   have hd : Dense (Set.range ι.1.base) :=
     dense_of_forall_maximal_mem fun p hp => hιd p fun p' h _ => hp p' h
   rw [range_pullbackProdMap]
@@ -338,8 +336,8 @@ theorem mem_L (x : ↑(A y D M)) :
 
 theorem dense_L [Smooth y] [UniversallyOpen M.1] (hU : Dense (U : Set ↑(pullback y y))) :
     Dense (L y D M U : Set ↑(A y D M)) := by
-  haveI := universallyOpen_mulFst y D M
-  haveI := universallyOpen_mulSnd y D M
+  have := universallyOpen_mulFst y D M
+  have := universallyOpen_mulSnd y D M
   have h1 : Dense (((A y D M).ι ≫ Q12 y D ≫ D.ι) ⁻¹ᵁ U : Set ↑(A y D M)) :=
     hU.preimage (Scheme.Hom.isOpenMap _)
   have h2 : Dense (((A y D M).ι ≫ Q23 y D ≫ D.ι) ⁻¹ᵁ U : Set ↑(A y D M)) :=
@@ -364,10 +362,10 @@ include hM hassoc in
 theorem firstAuxMap_eq_secondAuxMap [IsDomain R] [IsDiscreteValuationRing R] [Smooth y] [IsSeparated y] [UniversallyOpen M.1]
     (hU : Dense (U : Set ↑(pullback y y))) : FF y D M = GG y D M := by
 
-  haveI : IsReduced (A y D M : Scheme.{u}) :=
+  have : IsReduced (A y D M : Scheme.{u}) :=
     AlgebraicGeometry.Smooth.isReduced_of_isReduced_of_isLocallyNoetherian
       ((A y D M).ι ≫ Q12 y D ≫ D.ι ≫ pullback.fst y y ≫ y)
-  haveI : IsDominant (L y D M U).ι := by
+  have : IsDominant (L y D M U).ι := by
     refine ⟨?_⟩
     rw [DenseRange, Scheme.Opens.range_ι]
     exact dense_L y D M U hU
@@ -482,20 +480,20 @@ theorem isOpenImmersion_of_zariskiMainTheorem (f : (U' : Scheme.{u}) ⟶ pullbac
     (pr : pullback y' y' ⟶ Y') [IsSeparated pr] [LocallyOfFiniteType pr] (hf : f ≫ pr = U'.ι ≫ pr)
     (V : (pullback y' y').Opens) (hV : Dense (V : Set ↑(pullback y' y')))
     (s : (V : Scheme.{u}) ⟶ U') (hs : s ≫ f = V.ι) (hsd : DenseRange s.base) : IsOpenImmersion f := by
-  haveI : IsLocallyNoetherian (pullback y' y') :=
+  have : IsLocallyNoetherian (pullback y' y') :=
     LocallyOfFiniteType.isLocallyNoetherian (pullback.fst y' y' ≫ y')
-  haveI : CompactSpace ↑(pullback y' y') :=
+  have : CompactSpace ↑(pullback y' y') :=
     QuasiCompact.compactSpace_of_compactSpace (pullback.fst y' y' ≫ y')
-  haveI : IsNoetherian (pullback y' y') := {}
-  haveI : NoetherianSpace ↑(U' : Scheme.{u}) := U'.ι.isOpenEmbedding.isInducing.noetherianSpace
-  haveI : IsReduced (U' : Scheme.{u}) :=
+  have : IsNoetherian (pullback y' y') := {}
+  have : NoetherianSpace ↑(U' : Scheme.{u}) := U'.ι.isOpenEmbedding.isInducing.noetherianSpace
+  have : IsReduced (U' : Scheme.{u}) :=
     AlgebraicGeometry.Smooth.isReduced_of_isReduced_of_isLocallyNoetherian
       (U'.ι ≫ pullback.fst y' y' ≫ y')
-  haveI : IsSeparated (f ≫ pr) := by rw [hf]; infer_instance
-  haveI : IsSeparated f := IsSeparated.of_comp f pr
-  haveI : LocallyOfFiniteType (f ≫ pr) := by rw [hf]; infer_instance
-  haveI : LocallyOfFiniteType f := locallyOfFiniteType_of_comp f pr
-  haveI : QuasiCompact f := inferInstance
+  have : IsSeparated (f ≫ pr) := by rw [hf]; infer_instance
+  have : IsSeparated f := IsSeparated.of_comp f pr
+  have : LocallyOfFiniteType (f ≫ pr) := by rw [hf]; infer_instance
+  have : LocallyOfFiniteType f := locallyOfFiniteType_of_comp f pr
+  have : QuasiCompact f := inferInstance
   have hY : ∀ z : ↑(pullback y' y'), IsDomain ((pullback y' y').presheaf.stalk z) ∧
       IsIntegrallyClosed ((pullback y' y').presheaf.stalk z) := fun z =>
     AlgebraicGeometry.Smooth.isDomain_and_isIntegrallyClosed_stalk_of_isDiscreteValuationRing R
@@ -748,8 +746,8 @@ theorem solution
       q.1 ≫ U'.ι ≫ pullback.fst y' y' = u.1 ≫ U'.ι ≫ pullback.fst y' y' →
       q.1 ≫ U'.ι ≫ pullback.snd y' y' = v.1 ≫ m'.1 →
       p.1 ≫ m'.1 = q.1 ≫ m'.1) := by
-  haveI := hΦ
-  haveI := hΨ
+  have := hΦ
+  have := hΨ
 
   obtain ⟨w₀, hw₀, hw₀m⟩ := exists_w0 y U m y' ι U' m' hext
   have hUD : U0 y U y' ι ≤ U' := U0_le w₀ hw₀
@@ -782,7 +780,7 @@ theorem solution
     · rw [DenseRange, hsr]; exact hdw₀
   refine ⟨hΦ'oi, hΨ'oi, ?_⟩
 
-  haveI : UniversallyOpen m'.1 := by
+  have : UniversallyOpen m'.1 := by
     have h : m'.1 = Φ' ≫ pullback.snd y' y' := (pullback.lift_snd _ _ _).symm
     rw [h]; infer_instance
   intro T t u v p q h₁ h₂ h₃ h₄ h₅

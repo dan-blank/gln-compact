@@ -1,7 +1,3 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.Reduced
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.BirationalGroupLaws.NeronFiniteEtaleEnlargement
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.BirationalGroupLaws.NeronFiniteEtaleDescent
 section
@@ -63,13 +59,13 @@ theorem fibMax_fst_of_isPullback {P X Y Z : Scheme.{u}} {fst : P ⟶ X} {snd : P
 
   obtain ⟨φ, hφflat, hφι⟩ : ∃ φ : snd.fiber (snd.base ω) ⟶ f.fiber (g.base (snd.base ω)),
       Flat φ ∧ φ ≫ f.fiberι (g.base (snd.base ω)) = snd.fiberι (snd.base ω) ≫ fst := by
-    haveI : Flat (Spec.map (g.residueFieldMap (snd.base ω))) := by
-      haveI : Subsingleton ↥(Spec (Z.residueField (g.base (snd.base ω)))) :=
+    have : Flat (Spec.map (g.residueFieldMap (snd.base ω))) := by
+      have : Subsingleton ↥(Spec (Z.residueField (g.base (snd.base ω)))) :=
         inferInstanceAs (Subsingleton (PrimeSpectrum (Z.residueField (g.base (snd.base ω)))))
       infer_instance
     exact ⟨_, MorphismProperty.of_isPullback (isPullback_fiberToSpecResidueField_of_isPullback h (snd.base ω)).flip
       inferInstance, pullback.lift_fst _ _ _⟩
-  haveI := hφflat
+  have := hφflat
   have hgen : GeneralizingMap φ.base := Flat.generalizingMap φ
 
   let ξ : ↥(snd.fiber (snd.base ω)) := snd.asFiber ω
@@ -159,7 +155,7 @@ theorem mem_of_dense_fibre_of_fibMax {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOf
 
   let F : Scheme.{u} := f.fiber x₀
   let ι : F ⟶ X := f.fiberι x₀
-  haveI : IsLocallyNoetherian F := by
+  have : IsLocallyNoetherian F := by
     change IsLocallyNoetherian (pullback f (Y.fromSpecResidueField x₀)); infer_instance
   have hrange : Set.range ι.base = f.base ⁻¹' {x₀} := Scheme.Hom.range_fiberι f x₀
   obtain ⟨ξ, hξ⟩ : q ∈ Set.range ι.base := by rw [hrange]; simpa using hq
@@ -183,15 +179,15 @@ theorem mem_of_dense_fibre_of_fibMax {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOf
     exact ⟨w, hzS, rfl⟩
 
   obtain ⟨_, ⟨A, hA, rfl⟩, hξA, -⟩ := F.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ ξ) isOpen_univ
-  haveI : IsNoetherianRing Γ(F, A) := IsLocallyNoetherian.component_noetherian ⟨A, hA⟩
-  haveI : TopologicalSpace.NoetherianSpace ↥A := noetherianSpace_of_isAffineOpen A hA
+  have : IsNoetherianRing Γ(F, A) := IsLocallyNoetherian.component_noetherian ⟨A, hA⟩
+  have : TopologicalSpace.NoetherianSpace ↥A := noetherianSpace_of_isAffineOpen A hA
   have hOA : Dense ((Scheme.Opens.ι A).base ⁻¹' ((ι ⁻¹ᵁ S : F.Opens) : Set F)) :=
     hO.preimage (Scheme.Opens.ι A).isOpenEmbedding.isOpenMap
   have hξ' : ∀ x : ↥A, x ⤳ (⟨ξ, hξA⟩ : ↥A) → x = ⟨ξ, hξA⟩ := by
     intro x hx
     apply Subtype.ext
     exact hξmax _ (hx.map continuous_subtype_val)
-  haveI : TopologicalSpace.NoetherianSpace ↥((A : F.Opens) : Scheme.{u}) := this
+  have : TopologicalSpace.NoetherianSpace ↥((A : F.Opens) : Scheme.{u}) := this
   have key := mem_of_dense_of_maximal (T := ↥((A : F.Opens) : Scheme.{u})) hOA
     ((ι ⁻¹ᵁ S).isOpen.preimage (Scheme.Opens.ι A).continuous) hξ'
   change ι.base ((Scheme.Opens.ι A).base ⟨ξ, hξA⟩) ∈ S at key
@@ -236,7 +232,7 @@ theorem exists_extension_of_descent {S Z Z' Yt : Scheme.{u}} (s : Z ⟶ S) (yS :
 
   have key : pullback.fst p p ≫ f' = pullback.snd p p ≫ f' := by
     let Ω₂ : (pullback p p).Opens := pullback.fst p p ⁻¹ᵁ Ω ⊓ pullback.snd p p ⁻¹ᵁ Ω
-    haveI : IsDominant Ω₂.ι := by
+    have : IsDominant Ω₂.ι := by
       refine ⟨?_⟩
       rw [DenseRange, Scheme.Opens.range_ι]
       simp only [Ω₂, TopologicalSpace.Opens.coe_inf]
@@ -259,13 +255,13 @@ theorem exists_extension_of_descent {S Z Z' Yt : Scheme.{u}} (s : Z ⟶ S) (yS :
   let F : Z ⟶ Yt := EffectiveEpi.desc p f' hdesc
   have hF : p ≫ F = f' := EffectiveEpi.fac p f' hdesc
   have hFs : F ≫ yS = s := by
-    haveI : Epi p := inferInstance
+    have : Epi p := inferInstance
     rw [← cancel_epi p, reassoc_of% hF, hf']
   refine ⟨F, hF, ?_, hFs⟩
 
   let ρ : (Ω : Scheme.{u}) ⟶ V := p.resLE V Ω hΩV
   have hρ : ρ ≫ V.ι = Ω.ι ≫ p := Scheme.Hom.resLE_comp_ι _ _
-  haveI : IsDominant ρ := by
+  have : IsDominant ρ := by
     refine ⟨?_⟩
     have hd : Dense (V.ι.base ⁻¹' (p.base '' (Ω : Set Z'))) :=
       (p.surjective.denseRange.dense_image p.continuous hΩ).preimage V.ι.isOpenMap
@@ -559,9 +555,9 @@ theorem fM_restrict_eq_mul_of_assoc (hassoc : D.Assoc) :
 theorem exists_M [IsDomain R] [IsDiscreteValuationRing R] (hassoc : D.Assoc) (hU₁ : D.FibDense D.π₁ D.U)
     (hV₂ : D.FibDense D.π₂ (Set.range D.Φ.base)) (Y₀ : D.Y.Opens) (hY₀ : D.MaxMem Y₀) (hY₀U : D.SqSub Y₀) :
     ∃ M : D.P ⟶ D.Y, D.U.ι ≫ M = D.m ∧ M ≫ D.y = D.π₁ ≫ D.y := by
-  haveI := D.isReduced_P
-  haveI := D.surjective_mulChartProjection hU₁ hV₂ Y₀ hY₀ hY₀U
-  haveI : IsReduced (pullback D.pM D.pM) :=
+  have := D.isReduced_P
+  have := D.surjective_mulChartProjection hU₁ hV₂ Y₀ hY₀ hY₀U
+  have : IsReduced (pullback D.pM D.pM) :=
     AlgebraicGeometry.Smooth.isReduced_of_isReduced_of_isLocallyNoetherian
       (pullback.fst D.pM D.pM ≫ D.ΩM.ι ≫ pullback.fst _ _ ≫ D.U.ι ≫ D.π₁ ≫ D.y)
   have hUd : Dense (D.U : Set D.P) := dense_of_forall_dense_fibre D.π₁ _ hU₁
@@ -800,9 +796,9 @@ theorem exists_extension_leftDiv [IsDomain R] [IsDiscreteValuationRing R] (hasso
     (hV₁ : D.FibDense D.π₁ (Set.range D.Φ.base)) (hV₂ : D.FibDense D.π₂ (Set.range D.Φ.base))
     (Y₀ : D.Y.Opens) (hY₀ : D.MaxMem Y₀) (hY₀U : D.SqSub Y₀) :
     ∃ Dv : D.P ⟶ D.Y, D.V.ι ≫ Dv = D.divl ∧ Dv ≫ D.y = D.π₁ ≫ D.y := by
-  haveI := D.isReduced_P
-  haveI := D.surjective_divChartProjection hV₁ hV₂ Y₀ hY₀ hY₀U
-  haveI : IsReduced (pullback D.pD D.pD) :=
+  have := D.isReduced_P
+  have := D.surjective_divChartProjection hV₁ hV₂ Y₀ hY₀ hY₀U
+  have : IsReduced (pullback D.pD D.pD) :=
     AlgebraicGeometry.Smooth.isReduced_of_isReduced_of_isLocallyNoetherian
       (pullback.fst D.pD D.pD ≫ D.ΩD.ι ≫ pullback.fst D.m (D.U.ι ≫ D.π₁) ≫ D.U.ι ≫ D.π₁ ≫ D.y)
   have hf : D.divl ≫ D.y = D.V.ι ≫ D.π₁ ≫ D.y := by
@@ -817,8 +813,8 @@ theorem isIso_translation [IsDomain R] [IsDiscreteValuationRing R] (hassoc : D.A
     (hV₁ : D.FibDense D.π₁ (Set.range D.Φ.base)) (hV₂ : D.FibDense D.π₂ (Set.range D.Φ.base))
     (Y₀ : D.Y.Opens) (hY₀ : D.MaxMem Y₀) (hY₀U : D.SqSub Y₀) :
     IsIso (D.hP.lift D.π₁ M (by rw [hMy])) := by
-  haveI := D.isReduced_P
-  haveI : IsSeparated D.π₁ := MorphismProperty.of_isPullback D.hP.flip inferInstance
+  have := D.isReduced_P
+  have : IsSeparated D.π₁ := MorphismProperty.of_isPullback D.hP.flip inferInstance
   obtain ⟨Dv, hDv, hDy⟩ := D.exists_extension_leftDiv hassoc hV₁ hV₂ Y₀ hY₀ hY₀U
   set ΦM := D.hP.lift D.π₁ M (by rw [hMy])
   let N : D.P ⟶ D.P := D.hP.lift D.π₁ Dv (by rw [hDy])
@@ -836,8 +832,8 @@ theorem isIso_translation [IsDomain R] [IsDiscreteValuationRing R] (hassoc : D.A
     refine dense_of_forall_maximal_mem fun q hq => hY₀U q ?_ ?_
     · exact hY₀ _ (fibMax_of_maximal _ (maximal_of_generalizingMap D.π₁ (Flat.generalizingMap _) hq))
     · exact hY₀ _ (fibMax_of_maximal _ (maximal_of_generalizingMap D.π₂ (Flat.generalizingMap _) hq))
-  haveI : IsDominant D.U.ι := ⟨by rw [DenseRange, Scheme.Opens.range_ι]; exact hUd⟩
-  haveI : IsDominant D.V.ι := ⟨by rw [DenseRange, Scheme.Opens.range_ι]; exact hVd⟩
+  have : IsDominant D.U.ι := ⟨by rw [DenseRange, Scheme.Opens.range_ι]; exact hUd⟩
+  have : IsDominant D.V.ι := ⟨by rw [DenseRange, Scheme.Opens.range_ι]; exact hVd⟩
   refine ⟨N, ?_, ?_⟩
   · refine ext_of_isDominant_of_isSeparated (D.π₁ ≫ D.y) ?_ D.U.ι ?_
     · rw [Category.assoc, IsPullback.lift_fst_assoc, IsPullback.lift_fst_assoc, Category.id_comp]
@@ -906,9 +902,9 @@ theorem solution
       IsIso (pullback.lift (f := y) (g := y) (pullback.fst y y) M.1 M.2.symm) ∧
       IsIso (pullback.lift (f := y) (g := y) M.1 (pullback.snd y y) (M.2.trans pullback.condition)) := by
 
-  haveI : Surjective y := ⟨fun s => ⟨a.base s, by rw [← Scheme.Hom.comp_apply, ha]; rfl⟩⟩
-  haveI := hΦ
-  haveI := hΨ
+  have : Surjective y := ⟨fun s => ⟨a.base s, by rw [← Scheme.Hom.comp_apply, ha]; rfl⟩⟩
+  have := hΦ
+  have := hΨ
 
   let D : MultiplicationExtension.Chunk R :=
     { Y := Y, P := pullback y y, y := y, π₁ := pullback.fst y y, π₂ := pullback.snd y y,
@@ -1311,7 +1307,7 @@ theorem universallyOpen_M [Smooth y] [IsIso (PhiM y M)] : UniversallyOpen M.1 :=
 
 theorem dense_assocLocus [Smooth y] [IsIso (PhiM y M)] (Y₀ : Y.Opens) (hd : Dense (Y₀ : Set Y)) :
     Dense (assocLocus y M Y₀ : Set (Y3 y)) := by
-  haveI := universallyOpen_M y M
+  have := universallyOpen_M y M
   have h1 : Dense ((P12 y ≫ pullback.fst y y) ⁻¹ᵁ Y₀ : Set (Y3 y)) := hd.preimage (Scheme.Hom.isOpenMap _)
   have h2 : Dense ((P12 y ≫ pullback.snd y y) ⁻¹ᵁ Y₀ : Set (Y3 y)) := hd.preimage (Scheme.Hom.isOpenMap _)
   have h3 : Dense ((P23 y ≫ pullback.snd y y) ⁻¹ᵁ Y₀ : Set (Y3 y)) := hd.preimage (Scheme.Hom.isOpenMap _)
@@ -1339,11 +1335,11 @@ include hassoc hMm hY₀ hY₀U in
 
 theorem mulFst_M_eq_mulSnd_M : mulFst y M ≫ M.1 = mulSnd y M ≫ M.1 := by
 
-  haveI : IsReduced (Y3 y) :=
+  have : IsReduced (Y3 y) :=
     AlgebraicGeometry.Smooth.isReduced_of_isReduced_of_isLocallyNoetherian (P12 y ≫ pullback.fst y y ≫ y)
 
   let L : (Y3 y).Opens := assocLocus y M Y₀
-  haveI : IsDominant L.ι := by
+  have : IsDominant L.ι := by
     refine ⟨?_⟩
     rw [DenseRange, Scheme.Opens.range_ι]
     exact dense_assocLocus y M Y₀ (dense_of_forall_maximal_mem fun x hx => hY₀ x fun x' h _ => hx x' h)
@@ -1461,8 +1457,8 @@ theorem solution
   obtain ⟨M, hMm, hΦM, hΨM⟩ :=
     NeronModelInfra.exists_mul_extension_isIso_lift_of_forall_dense_preimage_fibre_of_forall_mem_opens_of_section
       y U m hU₁ hU₂ hΦ hΦ₁ hΦ₂ hΨ hΨ₁ hΨ₂ hassoc a ha Y₀ hY₀ hY₀U
-  haveI : IsIso (GroupLawFromBirationalLaw.PhiM y M) := hΦM
-  haveI : IsIso (GroupLawFromBirationalLaw.PsiM y M) := hΨM
+  have : IsIso (GroupLawFromBirationalLaw.PhiM y M) := hΦM
+  have : IsIso (GroupLawFromBirationalLaw.PsiM y M) := hΨM
   refine ⟨GroupLawFromBirationalLaw.law y M (GroupLawFromBirationalLaw.mulPt_assoc y M U m hassoc hMm Y₀ hY₀ hY₀U) a ha, ?_⟩
   intro T t w b c d hb hc hd
   apply Subtype.ext
@@ -1628,11 +1624,11 @@ theorem solution
       hext, ⟨a', ha'⟩, hsq⟩ :=
     NeronModelInfra.exists_finite_etale_isOpenImmersion_forall_mem_of_mem_range_of_forall_dense_preimage_fibre_of_henselianLocalRing
       K LXK f hXk e W m hW₁ hW₂ hmK hΦ hΦ₂ hΨ hΨ₂ X' U hUW hX'₁ hX'₂ hU₁ hU₂ hU₃
-  haveI : Smooth y' := hsm
-  haveI : IsSeparated y' := hsep
-  haveI : LocallyOfFiniteType y' := hloft
-  haveI : QuasiCompact y' := hqc
-  haveI : IsOpenImmersion ι.1 := hιo
+  have : Smooth y' := hsm
+  have : IsSeparated y' := hsep
+  have : LocallyOfFiniteType y' := hloft
+  have : QuasiCompact y' := hqc
+  have : IsOpenImmersion ι.1 := hιo
 
   obtain ⟨L, hL⟩ :=
     NeronModelInfra.exists_relativeGroupLaw_mul_eq_of_forall_dense_preimage_fibre_of_forall_mem_opens_of_section
@@ -1848,7 +1844,7 @@ theorem solution
   obtain ⟨R', _, _, _, _, _, _, _, B', g', LB', jY', hg'₁, hg'₂, hg'₃, hg'₄, hjY', hjY'₁, hjY'₂, hres'⟩ :=
     NeronModelInfra.exists_finite_etale_relativeGroupLaw_isOpenImmersion_of_forall_dense_preimage_fibre_of_henselianLocalRing
       K LXK f hXk e W m hW₁ hW₂ hmK hΦ hΦ₂ hΨ hΨ₂ X' U hUW hX'₁ hX'₂ hU₁ hU₂ hU₃
-  haveI := hg'₁; haveI := hg'₂; haveI := hg'₃; haveI := hg'₄; haveI := hjY'
+  have := hg'₁; have := hg'₂; have := hg'₃; have := hg'₄; have := hjY'
 
   exact
     NeronModelInfra.exists_relativeGroupLaw_isOpenImmersion_opens_of_finite_etale_relativeGroupLaw_isOpenImmersion_of_henselianLocalRing

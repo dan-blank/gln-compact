@@ -1,9 +1,4 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.OfModules
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackLocalSection
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.FramedPolarisedAbelianScheme
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.AbelianSchemes.JacobianDescentToFinitelyGeneratedSubalgebra
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CoherentCohomology.ProjectiveSectionsOfVanishing
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.CechCohomology.JacobianVanishingForVeryAmple
@@ -77,17 +72,17 @@ theorem solution
     letI : Algebra S S' := φ.toAlgebra
     ∃ e : S' ⊗[S] Γ(𝓛, ⊤) ≃ₗ[S'] Γ((Scheme.Modules.pullback gA).obj 𝓛, gA ⁻¹ᵁ ⊤),
       ∀ (b : S') (m : Γ(𝓛, ⊤)), e (b ⊗ₜ[S] m) = b • Scheme.Modules.pullbackLocalSection gA m := by
-  letI algS : Algebra S₀ S := ψ₀.toAlgebra
-  letI algS' : Algebra S S' := φ.toAlgebra
-  letI algS₀S' : Algebra S₀ S' := (φ.comp ψ₀).toAlgebra
-  haveI hst : IsScalarTower S₀ S S' := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  letI mΓ₀ : Module S₀ Γ(𝓛₀, ⊤) := Module.compHom _ ((Scheme.ΓSpecIso (CommRingCat.of S₀)).inv ≫ f₀.appTop).hom
-  letI mΓ : Module S Γ(𝓛, ⊤) := Module.compHom _ ((Scheme.ΓSpecIso (CommRingCat.of S)).inv ≫ f.appTop).hom
-  letI m1 : Module S Γ((Scheme.Modules.pullback g₀).obj 𝓛₀, g₀ ⁻¹ᵁ ⊤) :=
+  let algS : Algebra S₀ S := ψ₀.toAlgebra
+  let algS' : Algebra S S' := φ.toAlgebra
+  let algS₀S' : Algebra S₀ S' := (φ.comp ψ₀).toAlgebra
+  have hst : IsScalarTower S₀ S S' := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  let mΓ₀ : Module S₀ Γ(𝓛₀, ⊤) := Module.compHom _ ((Scheme.ΓSpecIso (CommRingCat.of S₀)).inv ≫ f₀.appTop).hom
+  let mΓ : Module S Γ(𝓛, ⊤) := Module.compHom _ ((Scheme.ΓSpecIso (CommRingCat.of S)).inv ≫ f.appTop).hom
+  let m1 : Module S Γ((Scheme.Modules.pullback g₀).obj 𝓛₀, g₀ ⁻¹ᵁ ⊤) :=
     Module.compHom _ ((Scheme.ΓSpecIso (CommRingCat.of S)).inv ≫ f.appLE ⊤ (g₀ ⁻¹ᵁ ⊤) le_top).hom
-  letI m2 : Module S' Γ((Scheme.Modules.pullback gA).obj 𝓛, gA ⁻¹ᵁ ⊤) :=
+  let m2 : Module S' Γ((Scheme.Modules.pullback gA).obj 𝓛, gA ⁻¹ᵁ ⊤) :=
     Module.compHom _ ((Scheme.ΓSpecIso (CommRingCat.of S')).inv ≫ f'.appLE ⊤ (gA ⁻¹ᵁ ⊤) le_top).hom
-  letI m3 : Module S' Γ((Scheme.Modules.pullback (gA ≫ g₀)).obj 𝓛₀, (gA ≫ g₀) ⁻¹ᵁ ⊤) :=
+  let m3 : Module S' Γ((Scheme.Modules.pullback (gA ≫ g₀)).obj 𝓛₀, (gA ≫ g₀) ⁻¹ᵁ ⊤) :=
     Module.compHom _ ((Scheme.ΓSpecIso (CommRingCat.of S')).inv ≫ f'.appLE ⊤ ((gA ≫ g₀) ⁻¹ᵁ ⊤) le_top).hom
 
   obtain ⟨eS, heS⟩ := hbc₀ S ψ₀ A f g₀ hg₀
@@ -284,10 +279,10 @@ theorem solution
   obtain ⟨S₀, hfg, A₀, f₀, L₀, hA₀, hgc, 𝓛₀, hinv₀, hva₀, gA₀, hg₀, hcomm, hmul, ⟨e₀⟩⟩ :=
     GoodReductionJacobian.AbelianSchemePropertyBundle.exists_fg_subalgebra_abelianScheme_closedImmersionBySections_pullback_iso
       L hA 𝓛 hinv hva
-  haveI : Algebra.FiniteType ℤ ↥S₀ := (Subalgebra.fg_iff_finiteType S₀).mp hfg
-  haveI : IsNoetherianRing ↥S₀ := Algebra.FiniteType.isNoetherianRing ℤ ↥S₀
-  haveI : IsProper f₀ := hA₀.proper
-  haveI : Smooth f₀ := hA₀.smooth
+  have : Algebra.FiniteType ℤ ↥S₀ := (Subalgebra.fg_iff_finiteType S₀).mp hfg
+  have : IsNoetherianRing ↥S₀ := Algebra.FiniteType.isNoetherianRing ℤ ↥S₀
+  have : IsProper f₀ := hA₀.proper
+  have : Smooth f₀ := hA₀.smooth
   have hN3 := (AlgebraicGeometry.Scheme.Modules.finite_projective_sections_and_baseChange_of_vanishing
     f₀ 𝓛₀ (fun x => hinv₀.exists_trivialization x)
     (fun K _ _ =>

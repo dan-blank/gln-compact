@@ -1,17 +1,7 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.OrderedAffineCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.OfModules
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.EulerCharacteristic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.CoverComap
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Tensor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Constructions
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Hom
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.IndependenceOfCover
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.PullbackTwistPushforwardEquiv
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CoherentSheaves.LocallyTrivialQuasicoherent
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.EquivOfIso
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_H0_eq_bot_and_subsingleton_HSucc_of_iso_pullback_of_isIso
 attribute [-instance] AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instDecidableEqIdx AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintype AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instLinearOrder AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintypeIdx PresheafOfModules.instMonoidalClosed PresheafOfModules.InternalHom.instModuleCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies PresheafOfModules.InternalHom.instModuleCarrierObjOppositeRingCatCompCommRingCatForget₂RingHomCarrierCarrierAbPresheaf PresheafOfModules.InternalHom.instSMulCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies AlgebraicGeometry.Scheme.PresheafOfModules.symmetricCategory SheafOfModules.instFaithfulRingSheafPModToPMod SheafOfModules.symmetricCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalClosed SheafOfModules.instFullRingSheafPModToPMod SheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.Modules.symmetricCategory SheafOfModules.monoidalClosed SheafOfModules.instIsLocalizationPModRingSheafSheafifyFunctorPresheafW SheafOfModules.sheafifyFunctor_monoidal AlgebraicGeometry.Scheme.Modules.monoidalClosed AlgebraicGeometry.instMonoidalPresheafOfModulesModulesSheafify AlgebraicGeometry.Scheme.Modules.monoidalCategory
@@ -40,7 +30,7 @@ theorem cechEquiv_of_affHom_inverse
     intro i f; funext s; simp only [AffHom.cochainMap_apply, h₁]
   have hc₂ : ∀ (i : ℕ) (g : G.cochain K i), φ.cochainMap K i (ψ.cochainMap K i g) = g := by
     intro i g; funext s; simp only [AffHom.cochainMap_apply, h₂]
-  refine ⟨⟨LinearEquiv.ofLinear (φ.H0Map K) (ψ.H0Map K) ?_ ?_⟩, fun i => ⟨LinearEquiv.ofLinear (φ.HSuccMap K i) (ψ.HSuccMap K i) ?_ ?_⟩⟩
+  refine ⟨⟨LinearEquiv.ofLinearMap (φ.H0Map K) (ψ.H0Map K) ?_ ?_⟩, fun i => ⟨LinearEquiv.ofLinearMap (φ.HSuccMap K i) (ψ.HSuccMap K i) ?_ ?_⟩⟩
   · refine LinearMap.ext fun x => Subtype.ext ?_
     show φ.cochainMap K 0 (ψ.cochainMap K 0 x.1) = x.1
     exact hc₂ 0 x.1
@@ -221,7 +211,7 @@ theorem solution
   have htrivP : ∀ x : P, ∃ U : P.Opens, x ∈ U ∧
       Nonempty ((Scheme.Modules.pullback U.ι).obj ((Scheme.Modules.pullback Φ).obj N') ≅
         SheafOfModules.unit U.toScheme.ringCatSheaf) := (hN'.pullback Φ).exists_trivialization
-  haveI : IsSeparated (Φ ≫ π') := inferInstance
+  have : IsSeparated (Φ ≫ π') := inferInstance
 
   obtain ⟨⟨a0⟩, aS, -⟩ := OModulePresheaf.nonempty_cechEquiv_ofModules_of_iso (Φ ≫ π') e 𝔚
 
@@ -234,13 +224,13 @@ theorem solution
   obtain ⟨⟨g0⟩, gS⟩ := cechEquiv_twist_pushforwardUnit_of_isIso π' Φ N' 𝔚'
   refine ⟨?_, fun j => ?_⟩
   · have E := ((a0.trans e0).trans f0).trans g0
-    haveI hs' : Subsingleton ((OModulePresheaf.ofModules π' N').H0 𝔚') := by
+    have hs' : Subsingleton ((OModulePresheaf.ofModules π' N').H0 𝔚') := by
       rw [h.1]; infer_instance
-    haveI hs : Subsingleton ((OModulePresheaf.ofModules (Φ ≫ π') N).H0 𝔚) := E.toEquiv.subsingleton
+    have hs : Subsingleton ((OModulePresheaf.ofModules (Φ ≫ π') N).H0 𝔚) := E.toEquiv.subsingleton
     exact (Submodule.eq_bot_iff _).mpr fun x hx =>
       congrArg Subtype.val (Subsingleton.elim (⟨x, hx⟩ : (OModulePresheaf.ofModules (Φ ≫ π') N).H0 𝔚) ⟨0, Submodule.zero_mem _⟩)
   · obtain ⟨a⟩ := aS j; obtain ⟨e'⟩ := eS j; obtain ⟨f'⟩ := fS j; obtain ⟨g'⟩ := gS j
-    haveI := h.2 j
+    have := h.2 j
     exact (((a.trans e').trans f').trans g').toEquiv.subsingleton
 end S_AlgebraicGeometry_OModulePresheaf_H0_eq_bot_and_subsingleton_HSucc_of_iso_pullback_of_isIso
 end FermatProofs

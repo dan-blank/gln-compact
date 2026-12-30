@@ -52,7 +52,7 @@ def supportedInLocus (D : RelEffCartierDiv f r g) (U : 𝒞.Opens) : T.Opens whe
         ((D.I.subschemeι ≫ pullback.fst f g) ⁻¹ᵁ U).2.isClosed_compl
     convert hcl.isOpen_compl using 1
     ext t
-    simp only [Set.mem_setOf_eq, Set.mem_compl_iff, Set.mem_image, not_exists, not_and]
+    simp only [Set.mem_ofPred_eq, Set.mem_compl_iff, Set.mem_image, not_exists, not_and]
     exact ⟨fun h z hz hzt => hz (by simpa [Scheme.Hom.comp_apply] using h z hzt),
       fun h z hzt => by
         by_contra hz

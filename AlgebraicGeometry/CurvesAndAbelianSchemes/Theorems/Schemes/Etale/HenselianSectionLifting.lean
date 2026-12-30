@@ -1,6 +1,4 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.HenselianRings.EtaleSectionLift
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_exists_section_comp_eq_of_etale_of_henselianLocalRing
 
@@ -25,8 +23,8 @@ theorem affine_case {R : Type u} [CommRing R] [HenselianLocalRing R] {B : CommRi
   have hcomp : ψ₀ ≫ χ = CommRingCat.ofHom (IsLocalRing.residue R) := by
     apply Spec.map_injective
     rw [Spec.map_comp, hχ, hψ₀, he]
-  letI alg : Algebra R B := ψ₀.hom.toAlgebra
-  haveI : Algebra.Etale R B := by
+  let alg : Algebra R B := ψ₀.hom.toAlgebra
+  have : Algebra.Etale R B := by
     have hE : Etale (Spec.map ψ₀) := by rw [hψ₀]; infer_instance
     exact (HasRingHomProperty.Spec_iff (P := @Etale)).mp hE
   have hcomp' : ∀ r : R, χ.hom (ψ₀.hom r) = IsLocalRing.residue R r := by
@@ -69,7 +67,7 @@ theorem general {R : Type u} [CommRing R] [HenselianLocalRing R] {X : Scheme.{u}
   have he1 : e1 ≫ ι = e := IsOpenImmersion.lift_fac ι e hrange
   have he1g : e1 ≫ (ι ≫ f) = Spec.map (CommRingCat.ofHom (IsLocalRing.residue R)) := by
     rw [← Category.assoc, he1, he]
-  haveI hι : IsOpenImmersion ι := X.affineCover.map_prop j
+  have hι : IsOpenImmersion ι := X.affineCover.map_prop j
   have hEt : Etale (ι ≫ f) := inferInstance
   obtain ⟨s, hs1, hs2⟩ := @affine_case R _ _ _ (ι ≫ f) hEt e1 he1g
   refine ⟨s ≫ ι, ?_, ?_⟩

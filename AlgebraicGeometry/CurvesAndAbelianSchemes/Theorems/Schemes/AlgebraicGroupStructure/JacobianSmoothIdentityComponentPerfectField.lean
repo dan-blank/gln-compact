@@ -1,14 +1,9 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.EndomorphismExtension
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IdealSheaves.ReducedInducedSubscheme
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GeometricProperties.ReducedPerfectField
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.RelativeGroupLaw.JacobianSmoothOfGeometricallyReduced
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.AlgebraicGroupStructure.JacobianIdentityComponentGeometricallyConnected
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.RelativeDimensionPreconnected
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmoothRelativeDimension.KrullDimensionLowerBound
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmoothRelativeDimension.KrullDimensionUpperBound
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_isClosedImmersion_smoothOfRelativeDimension_range_eq_connectedComponent_of_perfectField
 attribute [-simp] GoodReductionJacobian.relativeGroupLawOfGrpObj_inv GoodReductionJacobian.relativeGroupLawOfGrpObj_mul GoodReductionJacobian.overHomEquivSchemeHomOver_apply_coe GoodReductionJacobian.relativeGroupLawOfGrpObj_one GoodReductionJacobian.overHomEquivSchemeHomOver_symm_apply_left
@@ -79,7 +74,7 @@ theorem inv_natural {T T' : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k))
     (x : SchemeHomOver t f) :
     GoodReductionJacobian.schemeHomOverComp ψ hψ (L.inv t x) =
       L.inv t' (GoodReductionJacobian.schemeHomOverComp ψ hψ x) := by
-  letI := L.pointGroup t'
+  let := L.pointGroup t'
   have h : GoodReductionJacobian.schemeHomOverComp ψ hψ (L.inv t x) *
       GoodReductionJacobian.schemeHomOverComp ψ hψ x = 1 := by
     show L.mul t' _ _ = L.one t'
@@ -128,8 +123,8 @@ theorem geometricallyReduced_fr : GeometricallyReduced (fr f) :=
   AlgebraicGeometry.GeometricallyReduced.of_isReduced_of_perfectField (fr f)
 
 theorem isReduced_pullback_fr : IsReduced (pullback (fr f) (fr f)) := by
-  haveI : GeometricallyReduced (fr f) := geometricallyReduced_fr
-  haveI : IsLocallyNoetherian (Gr G) := LocallyOfFiniteType.isLocallyNoetherian (fr f)
+  have : GeometricallyReduced (fr f) := geometricallyReduced_fr
+  have : IsLocallyNoetherian (Gr G) := LocallyOfFiniteType.isLocallyNoetherian (fr f)
   infer_instance
 
 def M : pullback (fr f) (fr f) ⟶ G :=
@@ -143,7 +138,7 @@ def Mr : pullback (fr f) (fr f) ⟶ Gr G :=
 
 @[reassoc]
 theorem reducedMul_comp_inclusion : Mr L ≫ ιr G = M L := by
-  haveI : IsReduced (pullback (fr f) (fr f)) := isReduced_pullback_fr
+  have : IsReduced (pullback (fr f) (fr f)) := isReduced_pullback_fr
   exact liftr_ι _
 
 def mulPt {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k)) (x y : SchemeHomOver t (fr f)) :
@@ -339,17 +334,17 @@ theorem solution
             x = L.mul (𝟙 (Spec (CommRingCat.of k))) s
               (NeronModelInfra.schemeHomOverComp a (⟨i, rfl⟩ : SchemeHomOver (i ≫ f) f)) := by
 
-  haveI : Smooth (fr f) := smooth_fr L
-  haveI : QuasiCompact (fr f) := inferInstance
+  have : Smooth (fr f) := smooth_fr L
+  have : QuasiCompact (fr f) := inferInstance
 
   obtain ⟨G₀, i₀, L₀, hoi, hci, hirr, hgi, -, hrange, -, hhom, hcomm, S, hSfin, hS⟩ :=
     GoodReductionJacobian.RelativeGroupLaw.exists_isOpenImmersion_geometricallyConnected_range_eq_connectedComponent
       k (reducedGroupLaw L)
   have e : i₀ ≫ ιr G ≫ f = (i₀ ≫ ιr G) ≫ f := (Category.assoc _ _ _).symm
-  haveI : Smooth ((i₀ ≫ ιr G) ≫ f) := by rw [Category.assoc]; infer_instance
+  have : Smooth ((i₀ ≫ ιr G) ≫ f) := by rw [Category.assoc]; infer_instance
   obtain ⟨n, hn⟩ :=
     AlgebraicGeometry.Smooth.exists_smoothOfRelativeDimension_of_preconnectedSpace ((i₀ ≫ ιr G) ≫ f)
-  haveI : Nonempty G₀ := inferInstance
+  have : Nonempty G₀ := inferInstance
   refine ⟨G₀, i₀ ≫ ιr G, castLaw e L₀, n, inferInstance, hirr, hn, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · rw [Category.assoc]; exact hgi
   · rw [Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp]
@@ -361,7 +356,7 @@ theorem solution
       congrArg Subtype.val (toG_reducedGroupLaw_one L (𝟙 _))
     rw [← h1]
     rfl
-  · haveI := hn
+  · have := hn
     exact le_antisymm
       (AlgebraicGeometry.SmoothOfRelativeDimension.topologicalKrullDim_le ((i₀ ≫ ιr G) ≫ f) n)
       (AlgebraicGeometry.SmoothOfRelativeDimension.le_topologicalKrullDim ((i₀ ≫ ιr G) ≫ f) n)

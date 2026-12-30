@@ -1,12 +1,9 @@
 import Mathlib.FieldTheory.Galois.Basic
 import Mathlib.FieldTheory.Fixed
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.EllipticCurve.FunctionFieldPullback
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.Torsion.WeierstrassTorsionCardinality
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.DedekindDomains.PrincipalPrimeOfMap
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.Multiplication.WeierstrassPullbackDegreeBound
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.Multiplication.WeierstrassDivisible
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.Multiplication.WeierstrassGenericPointMultiple
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 namespace FermatProofs.S_WeierstrassCurve_Affine_eq_zero_of_forall_transEquiv_eq
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two
@@ -32,13 +29,13 @@ theorem solution {F K : Type*} [Field F] [Field K] [Algebra F K] [DecidableEq K]
     have : n ≠ 0 := fun h => hnK (by rw [h, Nat.cast_zero])
     exact_mod_cast this
   have hnK' : ((n : ℤ) : K) ≠ 0 := by exact_mod_cast hnK
-  haveI hEK : (W⁄K).IsElliptic := by
+  have hEK : (W⁄K).IsElliptic := by
     dsimp only [Affine.baseChange, WeierstrassCurve.baseChange]; infer_instance
   have hgood : MulGood W K (n : ℤ) := WeierstrassCurve.Affine.zsmul_genericPoint_good W K hnK'
 
   obtain ⟨hfd, hdeg⟩ := WeierstrassCurve.Affine.finrank_fieldRange_mulPull_le (K := K) W hgood
   rw [Int.natAbs_natCast] at hdeg
-  haveI := hfd
+  have := hfd
 
   have hsurj : ∀ P : (W⁄K).Point, ∃ Q : (W⁄K).Point, (n : ℤ) • Q = P := fun P =>
     WeierstrassCurve.Affine.Point.exists_zsmul_eq_of_isAlgClosed (W⁄K) hn0 P
@@ -74,8 +71,8 @@ theorem solution {F K : Type*} [Field F] [Field K] [Algebra F K] [DecidableEq K]
   have hcardH : Nat.card H = n ^ 2 := by
     rw [← hcardEn]
     exact Subgroup.card_map_of_injective hφ
-  haveI : Finite H := Nat.finite_of_card_ne_zero (by rw [hcardH]; exact pow_ne_zero _ (by exact_mod_cast hn0))
-  haveI : Fintype H := Fintype.ofFinite H
+  have : Finite H := Nat.finite_of_card_ne_zero (by rw [hcardH]; exact pow_ne_zero _ (by exact_mod_cast hn0))
+  have : Fintype H := Fintype.ofFinite H
   have hfix : Module.finrank (IntermediateField.fixedField H) (W⁄K).FunctionField = n ^ 2 := by
     rw [show Module.finrank (IntermediateField.fixedField H) (W⁄K).FunctionField =
         Module.finrank (FixedPoints.subfield H (W⁄K).FunctionField) (W⁄K).FunctionField from rfl,
@@ -131,12 +128,12 @@ theorem solution {F K : Type*} [Field F] [Field K] [Algebra F K] [DecidableEq K]
     intro v hv
     obtain ⟨hv', hw⟩ := hNsome v _ hv
     have hPT : (n : ℤ) • pt v = T := placeOf_injective W K _ _ hw
-    rw [← hptv v, hg (pt v) (hpt0 v) hv', if_pos hPT]
+    rw [← hptv v, hg (pt v) (hpt0 v) hv', ite_eq_left hPT]
   ·
     intro v w hvw hw
     obtain ⟨hv', rfl⟩ := hNsome v w hvw
     have hPT : (n : ℤ) • pt v ≠ T := fun h' => hw (WeilPairingNondegenerate.placeOf_congr W K _ _ h')
-    rw [← hptv v, hg (pt v) (hpt0 v) hv', if_neg hPT]
+    rw [← hptv v, hg (pt v) (hpt0 v) hv', ite_eq_right hPT]
 
   obtain ⟨r, hr⟩ := key
   have hr0 : r ≠ 0 := by

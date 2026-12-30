@@ -1,7 +1,5 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.IsCurveOver
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.FunctionFields.FiniteOverTranscendental
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicCurve_IsCurveOver_finiteDimensional_adjoin_simple_of_transcendental_of_essFiniteType
 
@@ -36,8 +34,8 @@ theorem subsingleton_kaehler_adjoin (x : F)
 theorem exists_finiteDimensional_adjoin [IsCurveOver K F] [Algebra.EssFiniteType K F] :
     ∃ x : F, FiniteDimensional K⟮x⟯ F := by
   obtain ⟨hfree, hrank⟩ := (IsCurveOver.kaehler_free_rank_one (K := K) (F := F))
-  haveI := hfree
-  haveI : Module.Finite F Ω[F⁄K] := Module.finite_of_finrank_eq_succ hrank
+  have := hfree
+  have : Module.Finite F Ω[F⁄K] := Module.finite_of_finrank_eq_succ hrank
 
   obtain ⟨x, hx⟩ : ∃ x : F, KaehlerDifferential.D K F x ≠ 0 := by
     by_contra! h
@@ -55,9 +53,9 @@ theorem exists_finiteDimensional_adjoin [IsCurveOver K F] [Algebra.EssFiniteType
     apply Submodule.eq_top_of_finrank_eq
     rw [hrank, finrank_span_singleton hx]
   refine ⟨x, ?_⟩
-  haveI : Subsingleton Ω[F⁄K⟮x⟯] := subsingleton_kaehler_adjoin x hspan
-  haveI : Algebra.FormallyUnramified K⟮x⟯ F := ⟨inferInstance⟩
-  haveI : Algebra.EssFiniteType K⟮x⟯ F := Algebra.EssFiniteType.of_comp K K⟮x⟯ F
+  have : Subsingleton Ω[F⁄K⟮x⟯] := subsingleton_kaehler_adjoin x hspan
+  have : Algebra.FormallyUnramified K⟮x⟯ F := ⟨inferInstance⟩
+  have : Algebra.EssFiniteType K⟮x⟯ F := Algebra.EssFiniteType.of_comp K K⟮x⟯ F
   exact Algebra.FormallyUnramified.finite_of_free (R := K⟮x⟯) (S := F)
 
 end KaehlerAdjoinFiniteness
@@ -67,7 +65,7 @@ theorem solution
     {t : F} (ht : Transcendental K t) :
     FiniteDimensional K⟮t⟯ F := by
   obtain ⟨x, hx⟩ := KaehlerAdjoinFiniteness.exists_finiteDimensional_adjoin (K := K) (F := F)
-  haveI := hx
+  have := hx
   exact AlgebraicCurve.finiteDimensional_adjoin_of_transcendental x ht
 end S_AlgebraicCurve_IsCurveOver_finiteDimensional_adjoin_simple_of_transcendental_of_essFiniteType
 end FermatProofs

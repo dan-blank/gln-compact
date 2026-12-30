@@ -1,4 +1,3 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.LocalHecke.HeckePair
 
 set_option autoImplicit false

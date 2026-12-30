@@ -1,8 +1,4 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoAffineOpenCover
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.GlobalFunctions.JacobianGlobalFunctionsOfBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_GoodReductionJacobian_AbelianSchemePropertyBundle_bijective_specIso_inv_comp_appTop_of_isPullback
 attribute [-instance] AlgebraicGeometry.SubalgebraStages.compactSpace_pullback AlgebraicGeometry.SubalgebraStages.quasiSeparatedSpace_pullback AlgebraicGeometry.SubalgebraStages.compactSpace_obj AlgebraicGeometry.SubalgebraStages.quasiSeparatedSpace_obj AlgebraicGeometry.SubalgebraStages.quasiCompact_snd AlgebraicGeometry.SubalgebraStages.isAffineHom_leg AlgebraicGeometry.SubalgebraStages.isAffineHom_trans AlgebraicGeometry.SubalgebraStages.isAffineHom_diagram_map AlgebraicGeometry.SubalgebraStages.quasiSeparated_snd AlgebraicGeometry.SubalgebraStages.isCofiltered_op IsDirectLimit.Module.instDirectLimitCoeLinearMapIdOfOfNonempty AlgebraicGeometry.ChowDatum.hι_closed AlgebraicGeometry.ChowDatumProj.hιN_closed AlgebraicGeometry.ChowDatumProj.hp_proper AlgebraicGeometry.ChowDatum.hp_isoU AlgebraicGeometry.ChowDatum.hp_proper AlgebraicGeometry.ProjSpace.algebraAway AlgebraicGeometry.ProjSpace.instIsProperProdOverπ AlgebraicGeometry.ChowDatumProj.hp_isoU AlgebraicGeometry.ProjSpace.isProper_π AlgebraicGeometry.ProjSpace.finiteType_mvPolynomial AdicCompletion.instIsLocalRingMaximalIdeal
@@ -23,13 +19,13 @@ theorem solution
     (hg : IsPullback g f' f (Spec.map (CommRingCat.ofHom φ))) :
     Function.Bijective ((Scheme.ΓSpecIso (CommRingCat.of T)).inv ≫ f'.appTop).hom := by
   classical
-  letI : Algebra S T := φ.toAlgebra
+  let : Algebra S T := φ.toAlgebra
   let e := hg.isoPullback
   have hf' : f' = e.hom ≫ pullback.snd f (Spec.map (CommRingCat.ofHom φ)) := (hg.isoPullback_hom_snd).symm
   have happ : f'.appTop = (pullback.snd f (Spec.map (CommRingCat.ofHom φ))).appTop ≫ e.hom.appTop := by
     rw [hf', Scheme.Hom.comp_appTop]
 
-  letI inst₀ : Algebra T ((pullback f (Scheme.TwoAffineOpenCover.specMap S T)).presheaf.obj (Opposite.op ⊤)) :=
+  let inst₀ : Algebra T ((pullback f (Scheme.TwoAffineOpenCover.specMap S T)).presheaf.obj (Opposite.op ⊤)) :=
     Scheme.TwoAffineOpenCover.algebraOfHom (pullback.snd f (Scheme.TwoAffineOpenCover.specMap S T)) ⊤
   have H := hA.bijective_algebraMap_sections_pullback T
   have hm : (pullback f (Spec.map (CommRingCat.ofHom φ))).presheaf.map

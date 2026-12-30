@@ -1,12 +1,10 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CartierDivisors.OfPoint
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.RelativeCartierDivisor
 import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 import Mathlib.AlgebraicGeometry.Morphisms.Separated
 import Mathlib.Algebra.Module.LocalizedModule.Exact
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleIdealSheaves.SectionKernelInvertible
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Modules.RankAtStalkLocallyIsomorphic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Flatness.FinitePresentationOfConstantRank
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_RelEffCartierDiv_exists_I_eq_ker_graphOver_mul
 
@@ -107,7 +105,7 @@ noncomputable def colonSheaf (I 𝔞 : X.IdealSheafData)
   ideal U := (I.ideal U).colon (𝔞.ideal U)
   map_ideal_basicOpen U f := by
     obtain ⟨T, hT⟩ := h𝔞 U
-    haveI := U.2.isLocalization_basicOpen f
+    have := U.2.isLocalization_basicOpen f
     have key := map_colon_span_of_finite (Submonoid.powers f) Γ(X, X.basicOpen f)
       (I.ideal U) (T := (T : Set Γ(X, U.1))) T.finite_toSet
     rw [hT] at key
@@ -140,8 +138,8 @@ theorem exists_affineOpen_ker_graph_eq_span_nonZeroDivisor (a₀ : T ⟶ C) (h�
     (x : ↥(pullback c t)) :
     ∃ U : (pullback c t).affineOpens, x ∈ U.1 ∧
       ∃ g ∈ nonZeroDivisors Γ(pullback c t, U.1), (graphHom a₀ h₀).ker.ideal U = Ideal.span {g} := by
-  haveI := smoothOfRelativeDimension_isStableUnderBaseChange (n := 1)
-  haveI : SmoothOfRelativeDimension 1 (pullback.snd c t) :=
+  have := smoothOfRelativeDimension_isStableUnderBaseChange (n := 1)
+  have : SmoothOfRelativeDimension 1 (pullback.snd c t) :=
     MorphismProperty.pullback_snd _ _ inferInstance
   obtain ⟨U, u, hxu, g, hg, hU⟩ := Scheme.Hom.isInvertible_ker_of_comp_eq_id
     (graphOver c a₀ h₀) (graphOver_snd c a₀ h₀) x
@@ -176,14 +174,14 @@ theorem fg_ideal_of_forall_exists_span {X : Scheme.{u}} (𝔞 : X.IdealSheafData
         exact inf_eq_right.mpr hle₂
       have heq : X.affineBasicOpen f = X.affineBasicOpen f₁ := by
         exact Subtype.ext hopen.symm
-      rw [hs, Set.mem_setOf_eq, heq, ← 𝔞.map_ideal_basicOpen (X.affineBasicOpen h₁) f₁]
+      rw [hs, Set.mem_ofPred_eq, heq, ← 𝔞.map_ideal_basicOpen (X.affineBasicOpen h₁) f₁]
       rw [hW₁, Ideal.map_span, Set.image_singleton]
       exact ⟨_, rfl⟩
     exact TopologicalSpace.Opens.mem_iSup.mpr ⟨⟨f, hf⟩, hx₂⟩
 
   have hspan : Ideal.span s = ⊤ := U.2.self_le_iSup_basicOpen_iff.mp hcov
 
-  haveI : ∀ f : s, IsLocalization.Away f.1 Γ(X, X.basicOpen f.1) :=
+  have : ∀ f : s, IsLocalization.Away f.1 Γ(X, X.basicOpen f.1) :=
     fun f => U.2.isLocalization_basicOpen f.1
   have hfin : Module.Finite Γ(X, U.1) (𝔞.ideal U) := by
     refine Module.Finite.of_localizationSpan' (M := ↥(𝔞.ideal U)) s hspan
@@ -237,7 +235,7 @@ theorem I_eq_ker_mul_residualSheaf {r : ℕ} (D : RelEffCartierDiv c (r + 1) t)
 
 theorem isClosedImmersion_inclusion {X : Scheme.{u}} {I J : X.IdealSheafData} (h : I ≤ J) :
     IsClosedImmersion (Scheme.IdealSheafData.inclusion h) := by
-  haveI : IsClosedImmersion (Scheme.IdealSheafData.inclusion h ≫ I.subschemeι) := by
+  have : IsClosedImmersion (Scheme.IdealSheafData.inclusion h ≫ I.subschemeι) := by
     rw [Scheme.IdealSheafData.inclusion_subschemeι]; infer_instance
   exact IsClosedImmersion.of_comp_isClosedImmersion _ I.subschemeι
 
@@ -250,8 +248,8 @@ theorem le_residualSheaf {r : ℕ} (D : RelEffCartierDiv c (r + 1) t)
 theorem isFinite_residualSheaf {r : ℕ} (D : RelEffCartierDiv c (r + 1) t)
     (a₀ : T ⟶ C) (h₀ : a₀ ≫ c = t) :
     IsFinite ((residualSheaf D a₀ h₀).subschemeι ≫ pullback.snd c t) := by
-  haveI := D.isFinite
-  haveI := isClosedImmersion_inclusion (le_residualSheaf D a₀ h₀)
+  have := D.isFinite
+  have := isClosedImmersion_inclusion (le_residualSheaf D a₀ h₀)
   have hfac : (residualSheaf D a₀ h₀).subschemeι ≫ pullback.snd c t =
       Scheme.IdealSheafData.inclusion (le_residualSheaf D a₀ h₀) ≫
         (D.I.subschemeι ≫ pullback.snd c t) := by
@@ -319,9 +317,9 @@ theorem exists_affineOpen_le_span_nonZeroDivisor (a₀ : T ⟶ C) (h₀ : a₀ �
   obtain ⟨V, hxV, g, hgnzd, hg⟩ :=
     exists_affineOpen_ker_graph_eq_span_nonZeroDivisor a₀ h₀ x
   obtain ⟨f, hle, hxf⟩ := V.2.exists_basicOpen_le (V := V₀ ⊓ V.1) ⟨x, hx, hxV⟩ hxV
-  letI := ((pullback c t).presheaf.map
+  let := ((pullback c t).presheaf.map
     (homOfLE <| (pullback c t).basicOpen_le f).op).hom.toAlgebra
-  haveI hloc : IsLocalization.Away f Γ(pullback c t, (pullback c t).basicOpen f) :=
+  have hloc : IsLocalization.Away f Γ(pullback c t, (pullback c t).basicOpen f) :=
     V.2.isLocalization_basicOpen f
   refine ⟨(pullback c t).affineBasicOpen f, hxf, hle.trans inf_le_left,
     algebraMap Γ(pullback c t, V.1) Γ(pullback c t, (pullback c t).basicOpen f) g, ?_, ?_⟩
@@ -448,7 +446,7 @@ theorem nonempty_linearEquiv_prod_of_surjective {R : Type*} [CommRing R] {A B : 
   have hfs : ∀ b, f (s b) = b := fun b => LinearMap.congr_fun hs b
   have hmem : ∀ a : A, a - s (f a) ∈ LinearMap.ker f := fun a => by
     simp [LinearMap.mem_ker, hfs]
-  refine ⟨LinearEquiv.ofLinear
+  refine ⟨LinearEquiv.ofLinearMap
     (LinearMap.prod ((LinearMap.id - s ∘ₗ f).codRestrict _ hmem) f)
     ((LinearMap.ker f).subtype ∘ₗ LinearMap.fst R _ B + s ∘ₗ LinearMap.snd R _ B) ?_ ?_⟩
   · apply LinearMap.ext
@@ -467,8 +465,8 @@ theorem forall_finrank_eq_iff_of_isAffine {X Y : Scheme.{u}} [IsAffine X] [IsAff
       ∀ x : PrimeSpectrum Γ(Y, ⊤), g.appTop.hom.finrank x = n := by
   have hfl : g.appTop.hom.Flat := g.flat_appTop
   have hfi : g.appTop.hom.Finite := g.finite_appTop
-  haveI : Flat (Spec.map g.appTop) := Flat.SpecMap_iff.mpr hfl
-  haveI : IsFinite (Spec.map g.appTop) := (IsFinite.SpecMap_iff _).mpr hfi
+  have : Flat (Spec.map g.appTop) := Flat.SpecMap_iff.mpr hfl
+  have : IsFinite (Spec.map g.appTop) := (IsFinite.SpecMap_iff _).mpr hfi
   have H : IsPullback X.isoSpec.hom g (Spec.map g.appTop) Y.isoSpec.hom :=
     IsPullback.of_horiz_isIso ⟨Scheme.isoSpec_hom_naturality g⟩
   have key : ∀ y, g.finrank y = g.appTop.hom.finrank (Y.isoSpec.hom y) := fun y => by
@@ -482,10 +480,10 @@ theorem forall_mem_finrank_eq_iff {Z Y : Scheme.{u}} (q : Z ⟶ Y) [Flat q] [IsF
     (U : Y.affineOpens) (n : ℕ) :
     (∀ s ∈ U.1, q.finrank s = n) ↔
       ∀ x : PrimeSpectrum Γ(Y, U.1), (q.appLE U.1 (q ⁻¹ᵁ U.1) le_rfl).hom.finrank x = n := by
-  haveI : IsAffine (U.1 : Y.Opens) := U.2
-  haveI : IsAffine (q ⁻¹ᵁ U.1) := U.2.preimage q
-  haveI : Flat (q ∣_ U.1) := IsZariskiLocalAtTarget.restrict ‹Flat q› U.1
-  haveI : IsFinite (q ∣_ U.1) := IsZariskiLocalAtTarget.restrict ‹IsFinite q› U.1
+  have : IsAffine (U.1 : Y.Opens) := U.2
+  have : IsAffine (q ⁻¹ᵁ U.1) := U.2.preimage q
+  have : Flat (q ∣_ U.1) := IsZariskiLocalAtTarget.restrict ‹Flat q› U.1
+  have : IsFinite (q ∣_ U.1) := IsZariskiLocalAtTarget.restrict ‹IsFinite q› U.1
   have h1 : (∀ s ∈ U.1, q.finrank s = n) ↔ ∀ y : U.1, (q ∣_ U.1).finrank y = n := by
     rw [Subtype.forall]
     refine forall₂_congr fun s hs => ?_
@@ -548,9 +546,9 @@ noncomputable scoped instance algRC : Algebra Rᵤ Cᵤ :=
 
 omit [IsSeparated c] [SmoothOfRelativeDimension 1 c] in
 theorem flat_A : Module.Flat Rᵤ Aᵤ := by
-  haveI := D.flat
-  haveI : IsAffine (U.1 : T.Opens) := U.2
-  haveI : IsAffine ((D.I.subschemeι ≫ pullback.snd c t) ⁻¹ᵁ (U.1 : T.Opens)) :=
+  have := D.flat
+  have : IsAffine (U.1 : T.Opens) := U.2
+  have : IsAffine ((D.I.subschemeι ≫ pullback.snd c t) ⁻¹ᵁ (U.1 : T.Opens)) :=
     U.2.preimage _
   exact (property_morphismRestrict_appTop_iff_appLE (D.I.subschemeι ≫ pullback.snd c t) U.1
     (fun {R S} g => (CommRingCat.Hom.hom g).Flat)).mp
@@ -559,9 +557,9 @@ theorem flat_A : Module.Flat Rᵤ Aᵤ := by
 
 omit [IsSeparated c] [SmoothOfRelativeDimension 1 c] in
 theorem finite_A : Module.Finite Rᵤ Aᵤ := by
-  haveI := D.isFinite
-  haveI : IsAffine (U.1 : T.Opens) := U.2
-  haveI : IsAffine ((D.I.subschemeι ≫ pullback.snd c t) ⁻¹ᵁ (U.1 : T.Opens)) :=
+  have := D.isFinite
+  have : IsAffine (U.1 : T.Opens) := U.2
+  have : IsAffine ((D.I.subschemeι ≫ pullback.snd c t) ⁻¹ᵁ (U.1 : T.Opens)) :=
     U.2.preimage _
   exact (property_morphismRestrict_appTop_iff_appLE (D.I.subschemeι ≫ pullback.snd c t) U.1
     (fun {R S} g => (CommRingCat.Hom.hom g).Finite)).mp
@@ -581,8 +579,8 @@ scoped instance isFinite_inclusion_comp :
   exact isFinite_residualSheaf D a₀ h₀
 
 theorem finite_B : Module.Finite Rᵤ Bᵤ := by
-  haveI : IsAffine (U.1 : T.Opens) := U.2
-  haveI : IsAffine ((Scheme.IdealSheafData.inclusion (le_residualSheaf D a₀ h₀) ≫
+  have : IsAffine (U.1 : T.Opens) := U.2
+  have : IsAffine ((Scheme.IdealSheafData.inclusion (le_residualSheaf D a₀ h₀) ≫
       (D.I.subschemeι ≫ pullback.snd c t)) ⁻¹ᵁ (U.1 : T.Opens)) :=
     U.2.preimage _
   have h := (property_morphismRestrict_appTop_iff_appLE (Scheme.IdealSheafData.inclusion (le_residualSheaf D a₀ h₀) ≫
@@ -648,8 +646,8 @@ theorem πC_surjective : Function.Surjective (πC D a₀ h₀ hle U) :=
 
 noncomputable def kerπCEquiv : (RingHom.ker (πC D a₀ h₀ hle U).toRingHom) ≃ₗ[Rᵤ]
     ↥(LinearMap.ker (πC D a₀ h₀ hle U).toLinearMap) :=
-  { toFun := fun x => ⟨x.1, by have h__af := x.2; simp [LinearMap.mem_ker] at h__af; exact h__af⟩
-    invFun := fun x => ⟨x.1, by have h__af := x.2; simp [RingHom.mem_ker] at h__af; exact h__af⟩
+  { toFun := fun x => ⟨x.1, by have h__af := x.2; simp at h__af; exact h__af⟩
+    invFun := fun x => ⟨x.1, by have h__af := x.2; simp at h__af; exact h__af⟩
     map_add' := fun _ _ => rfl
     map_smul' := fun _ _ => rfl
     left_inv := fun _ => rfl
@@ -676,10 +674,10 @@ theorem exists_basicOpen_localizedModule_equiv (z : D.I.subscheme)
     ∃ h : Aᵤ, z ∈ D.I.subscheme.basicOpen h ∧
       Nonempty (LocalizedModule (Submonoid.powers h) Bᵤ ≃ₗ[Aᵤ]
         LocalizedModule (Submonoid.powers h) (RingHom.ker (πC D a₀ h₀ hle U).toRingHom)) := by
-  haveI hCIE : IsClosedImmersion
+  have hCIE : IsClosedImmersion
       (Scheme.IdealSheafData.inclusion (le_residualSheaf D a₀ h₀)) :=
     isClosedImmersion_inclusion _
-  haveI hCI𝔞 : IsClosedImmersion (Scheme.IdealSheafData.inclusion hle) :=
+  have hCI𝔞 : IsClosedImmersion (Scheme.IdealSheafData.inclusion hle) :=
     isClosedImmersion_inclusion hle
 
   have hx : (D.I.subschemeι.base z : ↥(pullback c t)) ∈
@@ -697,7 +695,7 @@ theorem exists_basicOpen_localizedModule_equiv (z : D.I.subscheme)
         (D.I.subschemeι ≫ pullback.snd c t) ⁻¹ᵁ U.1)]
       LocalizedModule (Submonoid.powers h) (RingHom.ker (πC D a₀ h₀ hle U).toRingHom)) := by
 
-    letI : Algebra
+    let : Algebra
         Γ((residualSheaf D a₀ h₀).subscheme,
           (Scheme.IdealSheafData.inclusion (le_residualSheaf D a₀ h₀) ≫
             (D.I.subschemeι ≫ pullback.snd c t)) ⁻¹ᵁ U.1)
@@ -709,7 +707,7 @@ theorem exists_basicOpen_localizedModule_equiv (z : D.I.subscheme)
                   (D.I.subschemeι ≫ pullback.snd c t)) ⁻¹ᵁ U.1) h)) :=
       (((residualSheaf D a₀ h₀).subscheme.presheaf.map (homOfLE
         ((residualSheaf D a₀ h₀).subscheme.basicOpen_le _)).op).hom).toAlgebra
-    haveI hBloc : IsLocalization.Away
+    have hBloc : IsLocalization.Away
         (algebraMap Γ(D.I.subscheme, (D.I.subschemeι ≫ pullback.snd c t) ⁻¹ᵁ U.1)
           Γ((residualSheaf D a₀ h₀).subscheme,
             (Scheme.IdealSheafData.inclusion (le_residualSheaf D a₀ h₀) ≫
@@ -723,14 +721,14 @@ theorem exists_basicOpen_localizedModule_equiv (z : D.I.subscheme)
       (U.2.preimage (Scheme.IdealSheafData.inclusion (le_residualSheaf D a₀ h₀) ≫
         (D.I.subschemeι ≫ pullback.snd c t))).isLocalization_basicOpen _
 
-    letI : Algebra Γ(D.I.subscheme, (D.I.subschemeι ≫ pullback.snd c t) ⁻¹ᵁ U.1)
+    let : Algebra Γ(D.I.subscheme, (D.I.subschemeι ≫ pullback.snd c t) ⁻¹ᵁ U.1)
         Γ(D.I.subscheme, D.I.subscheme.basicOpen h) :=
       ((D.I.subscheme.presheaf.map (homOfLE
         (D.I.subscheme.basicOpen_le h)).op).hom).toAlgebra
-    haveI hLocalExponentialFactor : IsLocalization.Away h Γ(D.I.subscheme, D.I.subscheme.basicOpen h) :=
+    have hLocalExponentialFactor : IsLocalization.Away h Γ(D.I.subscheme, D.I.subscheme.basicOpen h) :=
       (U.2.preimage (D.I.subschemeι ≫ pullback.snd c t)).isLocalization_basicOpen h
 
-    letI : Algebra Γ(D.I.subscheme, (D.I.subschemeι ≫ pullback.snd c t) ⁻¹ᵁ U.1)
+    let : Algebra Γ(D.I.subscheme, (D.I.subschemeι ≫ pullback.snd c t) ⁻¹ᵁ U.1)
         Γ((residualSheaf D a₀ h₀).subscheme,
           (residualSheaf D a₀ h₀).subscheme.basicOpen
             (algebraMap Γ(D.I.subscheme, (D.I.subschemeι ≫ pullback.snd c t) ⁻¹ᵁ U.1)
@@ -750,7 +748,7 @@ theorem exists_basicOpen_localizedModule_equiv (z : D.I.subscheme)
           Γ((residualSheaf D a₀ h₀).subscheme,
           (Scheme.IdealSheafData.inclusion (le_residualSheaf D a₀ h₀) ≫
             (D.I.subschemeι ≫ pullback.snd c t)) ⁻¹ᵁ U.1))).toAlgebra
-    haveI htower2 : IsScalarTower Γ(D.I.subscheme, (D.I.subschemeι ≫ pullback.snd c t) ⁻¹ᵁ U.1)
+    have htower2 : IsScalarTower Γ(D.I.subscheme, (D.I.subschemeι ≫ pullback.snd c t) ⁻¹ᵁ U.1)
         Γ((residualSheaf D a₀ h₀).subscheme,
           (Scheme.IdealSheafData.inclusion (le_residualSheaf D a₀ h₀) ≫
             (D.I.subschemeι ≫ pullback.snd c t)) ⁻¹ᵁ U.1)
@@ -761,7 +759,7 @@ theorem exists_basicOpen_localizedModule_equiv (z : D.I.subscheme)
                 (Scheme.IdealSheafData.inclusion (le_residualSheaf D a₀ h₀) ≫
                   (D.I.subschemeι ≫ pullback.snd c t)) ⁻¹ᵁ U.1) h)) :=
       IsScalarTower.of_algebraMap_eq' rfl
-    haveI hBloc' : IsLocalization
+    have hBloc' : IsLocalization
         (Algebra.algebraMapSubmonoid Γ((residualSheaf D a₀ h₀).subscheme,
           (Scheme.IdealSheafData.inclusion (le_residualSheaf D a₀ h₀) ≫
             (D.I.subschemeι ≫ pullback.snd c t)) ⁻¹ᵁ U.1)
@@ -781,7 +779,7 @@ theorem exists_basicOpen_localizedModule_equiv (z : D.I.subscheme)
             (D.I.subschemeι ≫ pullback.snd c t)) ⁻¹ᵁ U.1) h) :=
         Submonoid.map_powers _ _
       exact heq ▸ hBloc
-    haveI hBmod : IsLocalizedModule (Submonoid.powers h)
+    have hBmod : IsLocalizedModule (Submonoid.powers h)
         (IsScalarTower.toAlgHom Γ(D.I.subscheme, (D.I.subschemeι ≫ pullback.snd c t) ⁻¹ᵁ U.1)
           Γ((residualSheaf D a₀ h₀).subscheme,
           (Scheme.IdealSheafData.inclusion (le_residualSheaf D a₀ h₀) ≫
@@ -1062,12 +1060,12 @@ theorem rankAtStalk_A (x : PrimeSpectrum Rᵤ) : Module.rankAtStalk (R := Rᵤ) 
 omit [SmoothOfRelativeDimension 1 c] in
 theorem rankAtStalk_kerπC (x : PrimeSpectrum Rᵤ) :
     Module.rankAtStalk (R := Rᵤ) (RingHom.ker (πC D a₀ h₀ hle U).toRingHom) x = r := by
-  haveI := flat_A D U
-  haveI := finite_A D U
-  haveI := flat_ker_of_surjective (πC D a₀ h₀ hle U).toLinearMap (πC_surjective D a₀ h₀ hle U)
-  haveI := finite_ker_of_surjective (πC D a₀ h₀ hle U).toLinearMap
+  have := flat_A D U
+  have := finite_A D U
+  have := flat_ker_of_surjective (πC D a₀ h₀ hle U).toLinearMap (πC_surjective D a₀ h₀ hle U)
+  have := finite_ker_of_surjective (πC D a₀ h₀ hle U).toLinearMap
     (πC_surjective D a₀ h₀ hle U)
-  haveI : Nontrivial Rᵤ := ⟨⟨0, 1, fun h01 => x.2.ne_top
+  have : Nontrivial Rᵤ := ⟨⟨0, 1, fun h01 => x.2.ne_top
     ((Ideal.eq_top_iff_one _).mpr (h01 ▸ x.asIdeal.zero_mem))⟩⟩
   obtain ⟨e⟩ := nonempty_linearEquiv_prod_of_surjective (πC D a₀ h₀ hle U).toLinearMap
     (πC_surjective D a₀ h₀ hle U)
@@ -1081,11 +1079,11 @@ theorem rankAtStalk_kerπC (x : PrimeSpectrum Rᵤ) :
 include hle in
 
 theorem rankAtStalk_B (x : PrimeSpectrum Rᵤ) : Module.rankAtStalk (R := Rᵤ) Bᵤ x = r := by
-  haveI := finite_A D U
-  haveI := finite_B D a₀ h₀ U
-  haveI := flat_B D a₀ h₀ hle U
-  haveI := flat_kerπC D a₀ h₀ hle U
-  haveI := finite_kerπC D a₀ h₀ hle U
+  have := finite_A D U
+  have := finite_B D a₀ h₀ U
+  have := flat_B D a₀ h₀ hle U
+  have := flat_kerπC D a₀ h₀ hle U
+  have := finite_kerπC D a₀ h₀ hle U
   rw [Module.rankAtStalk_eq_of_forall_localizedModule_equiv (R := Rᵤ) (A := Aᵤ) Bᵤ
     (RingHom.ker (πC D a₀ h₀ hle U).toRingHom) _
     (span_setOf_localizedModule_equiv_eq_top D a₀ h₀ hle U) (fun h hh => hh)]
@@ -1107,8 +1105,8 @@ theorem flat_residualSheaf {r : ℕ} (D : RelEffCartierDiv c (r + 1) t)
   rw [← inclusion_comp_eq_subschemeι]
   rw [IsZariskiLocalAtTarget.iff_of_iSup_eq_top (P := @Flat) _ (iSup_affineOpens_eq_top T)]
   intro U
-  haveI hU : IsAffine (U.1 : T.Opens) := U.2
-  haveI hV : IsAffine ((Scheme.IdealSheafData.inclusion (le_residualSheaf D a₀ h₀) ≫
+  have hU : IsAffine (U.1 : T.Opens) := U.2
+  have hV : IsAffine ((Scheme.IdealSheafData.inclusion (le_residualSheaf D a₀ h₀) ≫
       (D.I.subschemeι ≫ pullback.snd c t)) ⁻¹ᵁ U.1) :=
     U.2.preimage _
   rw [HasRingHomProperty.iff_of_isAffine (P := @Flat)]
@@ -1123,15 +1121,15 @@ theorem locallyOfFinitePresentation_residualSheaf {r : ℕ} (D : RelEffCartierDi
   rw [IsZariskiLocalAtTarget.iff_of_iSup_eq_top (P := @LocallyOfFinitePresentation) _
     (iSup_affineOpens_eq_top T)]
   intro U
-  haveI hU : IsAffine (U.1 : T.Opens) := U.2
-  haveI hV : IsAffine ((Scheme.IdealSheafData.inclusion (le_residualSheaf D a₀ h₀) ≫
+  have hU : IsAffine (U.1 : T.Opens) := U.2
+  have hV : IsAffine ((Scheme.IdealSheafData.inclusion (le_residualSheaf D a₀ h₀) ≫
       (D.I.subschemeι ≫ pullback.snd c t)) ⁻¹ᵁ U.1) :=
     U.2.preimage _
   rw [HasRingHomProperty.iff_of_isAffine (P := @LocallyOfFinitePresentation)]
   refine (property_morphismRestrict_appTop_iff_appLE _ _
     (fun {R S} g => (CommRingCat.Hom.hom g).FinitePresentation)).mpr ?_
   rw [Scheme.Hom.comp_appLE]
-  haveI := finitePresentation_B D a₀ h₀ hle U
+  have := finitePresentation_B D a₀ h₀ hle U
   exact (Algebra.FinitePresentation.of_finitePresentation _ _ :
     Algebra.FinitePresentation Γ(T, U.1) Γ((residualSheaf D a₀ h₀).subscheme,
       (Scheme.IdealSheafData.inclusion (le_residualSheaf D a₀ h₀) ≫
@@ -1141,7 +1139,7 @@ theorem finrank_residualSheaf {r : ℕ} (D : RelEffCartierDiv c (r + 1) t)
     (a₀ : T ⟶ C) (h₀ : a₀ ≫ c = t) (hle : D.I ≤ (graphHom a₀ h₀).ker) (s : T) :
     ((residualSheaf D a₀ h₀).subschemeι ≫ pullback.snd c t).finrank s = r := by
   rw [← inclusion_comp_eq_subschemeι D a₀ h₀]
-  haveI : Flat (Scheme.IdealSheafData.inclusion (le_residualSheaf D a₀ h₀) ≫
+  have : Flat (Scheme.IdealSheafData.inclusion (le_residualSheaf D a₀ h₀) ≫
       (D.I.subschemeι ≫ pullback.snd c t)) := by
     rw [inclusion_comp_eq_subschemeι]
     exact flat_residualSheaf D a₀ h₀ hle

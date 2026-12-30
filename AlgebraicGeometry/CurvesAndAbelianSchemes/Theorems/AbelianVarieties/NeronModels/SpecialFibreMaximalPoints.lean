@@ -1,8 +1,6 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModel.WeakNeronModel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IntegralReduced.SmoothPreconnected
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IntegralReduced.IrreducibleComponentOpen
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.SpecialFibreMaximalPoints
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
@@ -142,22 +140,22 @@ theorem exists_preconnected_nhd {X : Scheme.{u}} [TopologicalSpace.NoetherianSpa
 
 theorem isDomain_stalk_of_smooth {k : Type u} [Field k] {X : Scheme.{u}} (g : X ⟶ Spec (CommRingCat.of k))
     [Smooth g] [LocallyOfFiniteType g] [CompactSpace X] (x : X) : IsDomain (X.presheaf.stalk x) := by
-  haveI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian g
-  haveI : IsNoetherian X := {}
+  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian g
+  have : IsNoetherian X := {}
   obtain ⟨U, hxU, hU⟩ := exists_preconnected_nhd x
-  haveI : PreconnectedSpace (U : Scheme.{u}) := isPreconnected_iff_preconnectedSpace.mp hU
-  haveI : Nonempty (U : Scheme.{u}) := ⟨⟨x, hxU⟩⟩
+  have : PreconnectedSpace (U : Scheme.{u}) := isPreconnected_iff_preconnectedSpace.mp hU
+  have : Nonempty (U : Scheme.{u}) := ⟨⟨x, hxU⟩⟩
   have hint : IsIntegral (U : Scheme.{u}) :=
     AlgebraicGeometry.isIntegral_of_smooth_of_preconnectedSpace (U.ι ≫ g)
 
-  haveI : IsDomain ((U : Scheme.{u}).presheaf.stalk ⟨x, hxU⟩) := inferInstance
+  have : IsDomain ((U : Scheme.{u}).presheaf.stalk ⟨x, hxU⟩) := inferInstance
   exact Function.Injective.isDomain (U.ι.stalkMap ⟨x, hxU⟩).hom
     (ConcreteCategory.injective_of_mono_of_preservesPullback (U.ι.stalkMap ⟨x, hxU⟩))
 
 theorem unique_component_of_smooth {k : Type u} [Field k] {X : Scheme.{u}} (g : X ⟶ Spec (CommRingCat.of k))
     [Smooth g] [LocallyOfFiniteType g] [CompactSpace X] :
     ∀ x : X, ∀ Z ∈ irreducibleComponents X, x ∈ Z → Z = irreducibleComponent x := by
-  haveI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian g
+  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian g
   intro x Z hZ hxZ
   exact (AlgebraicGeometry.isOpen_irreducibleComponent_of_isDomain_stalk (isDomain_stalk_of_smooth g) x).2 Z hZ hxZ
 
@@ -190,14 +188,14 @@ theorem main
     exact IsClosed.preimage f.base.hom.continuous
       ((PrimeSpectrum.isClosed_singleton_iff_isMaximal p₀).mpr (IsLocalRing.maximalIdeal.isMaximal R))
   have hcemb : Topology.IsClosedEmbedding ι.base := ⟨hemb, by rw [hrange]; exact hS⟩
-  haveI : Smooth g := by
+  have : Smooth g := by
     change Smooth (pullback.snd f ((Spec (CommRingCat.of R)).fromSpecResidueField p₀))
     exact MorphismProperty.pullback_snd _ _ inferInstance
-  haveI : LocallyOfFiniteType g := by
+  have : LocallyOfFiniteType g := by
     change LocallyOfFiniteType (pullback.snd f ((Spec (CommRingCat.of R)).fromSpecResidueField p₀))
     exact MorphismProperty.pullback_snd _ _ inferInstance
-  haveI : IsLocallyNoetherian Xk := LocallyOfFiniteType.isLocallyNoetherian g
-  haveI : IsNoetherian Xk := {}
+  have : IsLocallyNoetherian Xk := LocallyOfFiniteType.isLocallyNoetherian g
+  have : IsNoetherian Xk := {}
   have huniq := unique_component_of_smooth g
 
   have hmem : ∀ {y : Y}, f.base y = p₀ → ∃ x : Xk, ι.base x = y := fun {y} hy => by

@@ -1,6 +1,4 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GeometricProperties.ReducedPerfectField
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_geometricallyReduced_pullback_snd_specMap_of_isReduced_of_charZero
 
@@ -22,12 +20,12 @@ theorem isReduced_pullback_of_isAffine (M : Submonoid 𝒪₀) [IsLocalization M
   set ψ : CommRingCat.of 𝒪₀ ⟶ Γ(U, ⊤) := Spec.preimage (U.isoSpec.inv ≫ g) with hψ
   have hg : g = U.isoSpec.hom ≫ Spec.map ψ := by
     rw [hψ, Spec.map_preimage, Iso.hom_inv_id_assoc]
-  letI : Algebra 𝒪₀ Γ(U, ⊤) := ψ.hom.toAlgebra
+  let : Algebra 𝒪₀ Γ(U, ⊤) := ψ.hom.toAlgebra
   have hψ' : Spec.map (CommRingCat.ofHom (algebraMap 𝒪₀ Γ(U, ⊤))) = Spec.map ψ := rfl
 
-  haveI : _root_.IsReduced (Γ(U, ⊤) ⊗[𝒪₀] K₀) :=
+  have : _root_.IsReduced (Γ(U, ⊤) ⊗[𝒪₀] K₀) :=
     isReduced_localizationPreserves (Algebra.algebraMapSubmonoid Γ(U, ⊤) M) (Γ(U, ⊤) ⊗[𝒪₀] K₀) inferInstance
-  haveI : IsReduced (pullback (Spec.map (CommRingCat.ofHom (algebraMap 𝒪₀ Γ(U, ⊤))))
+  have : IsReduced (pullback (Spec.map (CommRingCat.ofHom (algebraMap 𝒪₀ Γ(U, ⊤))))
       (Spec.map (CommRingCat.ofHom (algebraMap 𝒪₀ K₀)))) :=
     isReduced_of_isOpenImmersion (pullbackSpecIso 𝒪₀ Γ(U, ⊤) K₀).hom
 
@@ -43,12 +41,12 @@ theorem solution
     (K₀ : Type u) [Field K₀] [Algebra 𝒪₀ K₀] [IsFractionRing 𝒪₀ K₀]
     (𝒳₀ : Scheme.{u}) (f₀ : 𝒳₀ ⟶ Spec (CommRingCat.of 𝒪₀)) [IsReduced 𝒳₀] [LocallyOfFiniteType f₀] :
     GeometricallyReduced (Limits.pullback.snd f₀ (Spec.map (CommRingCat.ofHom (algebraMap 𝒪₀ K₀)))) := by
-  haveI : CharZero K₀ := charZero_of_injective_algebraMap (IsFractionRing.injective 𝒪₀ K₀)
+  have : CharZero K₀ := charZero_of_injective_algebraMap (IsFractionRing.injective 𝒪₀ K₀)
 
-  haveI : IsReduced (pullback f₀ (Spec.map (CommRingCat.ofHom (algebraMap 𝒪₀ K₀)))) := by
+  have : IsReduced (pullback f₀ (Spec.map (CommRingCat.ofHom (algebraMap 𝒪₀ K₀)))) := by
     let 𝒰 := Scheme.Pullback.openCoverOfLeft 𝒳₀.affineCover f₀ (Spec.map (CommRingCat.ofHom (algebraMap 𝒪₀ K₀)))
-    haveI : ∀ i, IsReduced (𝒰.X i) := fun i => by
-      haveI : IsReduced (𝒳₀.affineCover.X i) := isReduced_of_isOpenImmersion (𝒳₀.affineCover.f i)
+    have : ∀ i, IsReduced (𝒰.X i) := fun i => by
+      have : IsReduced (𝒳₀.affineCover.X i) := isReduced_of_isOpenImmersion (𝒳₀.affineCover.f i)
       exact GenericFibreReducedSol.isReduced_pullback_of_isAffine K₀ (nonZeroDivisors 𝒪₀) (𝒳₀.affineCover.X i)
         (𝒳₀.affineCover.f i ≫ f₀)
     exact IsReduced.of_openCover (X := pullback f₀ _) 𝒰
@@ -85,7 +83,7 @@ theorem solution
 
   have hι : Spec.map (CommRingCat.ofHom (algebraMap k k)) = 𝟙 _ := by
     rw [show algebraMap k k = RingHom.id k from rfl, CommRingCat.ofHom_id]; exact Spec.map_id _
-  haveI : IsIso (Spec.map (CommRingCat.ofHom (algebraMap k k))) := by rw [hι]; infer_instance
+  have : IsIso (Spec.map (CommRingCat.ofHom (algebraMap k k))) := by rw [hι]; infer_instance
 
   have hcond := pullback.condition (f := g) (g := Spec.map (CommRingCat.ofHom (algebraMap k k)))
   have h1 : GeometricallyReduced (pullback.snd g (Spec.map (CommRingCat.ofHom (algebraMap k k))) ≫

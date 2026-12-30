@@ -1,13 +1,7 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.RelativeGroupLaw.JacobianKrullTorsionPointsCardinality
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Etale.SplitOverAlgebraicallyClosed
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.KrullDimension.FibreSmoothBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.AbelianSchemes.JacobianCommutativity
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.AbelianSchemes.JacobianPullback
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationType
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawPoints
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.Torsion.JacobianTorsionFiniteEtaleSubscheme
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GroupLawDescent.JacobianPullbackGroupLaw
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.KrullDimension.FibreSmoothPullback
@@ -91,7 +85,7 @@ theorem natCard_algHom_eq_natCard_torsionSubset (L : RelativeGroupLaw S f) (n : 
     (k : Type) [CommRing k] [Algebra S k] :
     Nat.card (B →ₐ[S] k) = Nat.card (L.torsionSubset (Spec.map (CommRingCat.ofHom (algebraMap S k))) n) := by
   classical
-  haveI : Mono ι := inferInstance
+  have : Mono ι := inferInstance
 
   have hover : ∀ φ : B →ₐ[S] k, (Spec.map (CommRingCat.ofHom (φ : B →+* k)) ≫ ι) ≫ f = Spec.map (CommRingCat.ofHom (algebraMap S k)) := by
     intro φ
@@ -151,8 +145,8 @@ theorem rankAtStalk_eq_natCard_algHom (B : Type) [CommRing B] [Algebra S B] [Mod
     rfl
 
   obtain ⟨hfin, hbij⟩ := Algebra.Etale.finite_and_bijective_lift_pi_algHom_of_isAlgClosed κ (κ ⊗[S] B) k
-  haveI := hfin
-  haveI : Fintype (WithConv ((κ ⊗[S] B) →ₐ[κ] k)) := Fintype.ofFinite _
+  have := hfin
+  have : Fintype (WithConv ((κ ⊗[S] B) →ₐ[κ] k)) := Fintype.ofFinite _
   let e₁ : k ⊗[κ] (κ ⊗[S] B) ≃ₗ[k] (WithConv ((κ ⊗[S] B) →ₐ[κ] k) → k) :=
     LinearEquiv.ofBijective (Algebra.TensorProduct.lift (Algebra.ofId k (WithConv ((κ ⊗[S] B) →ₐ[κ] k) → k))
       (Pi.algHom κ _ fun ν : WithConv ((κ ⊗[S] B) →ₐ[κ] k) => (WithConv.ofConv ν : (κ ⊗[S] B) →ₐ[κ] k))
@@ -188,7 +182,7 @@ theorem main
   have hsq := IsPullback.of_hasPullback f ι'
   have hA' : AbelianSchemePropertyBundle k (pullback.snd f ι') := hA.of_isPullback hsq
   have hc' : (L.baseChange ι').IsCommutative := hA'.isCommutative _
-  haveI := hA.smooth
+  have := hA.smooth
   have hdim' : ∀ s : ↥(Spec (CommRingCat.of k)), topologicalKrullDim ↥((pullback.snd f ι').base ⁻¹' {s}) = g :=
     AlgebraicGeometry.topologicalKrullDim_preimage_pullback_snd_eq_of_smooth_of_isConnected (algebraMap S k) f hA.connectedFibres g hdim
   have hcount := GoodReductionJacobian.RelativeGroupLaw.natCard_torsionBy_algPoints_eq_pow_of_topologicalKrullDim_eq (L.baseChange ι') hc' hA' g hdim' k n hnk
@@ -433,9 +427,9 @@ theorem mulL_surjective (hℓ : 0 < ℓ)
     Surjective (mulL (M := M) ℓ m) := by
   set f := mulL (M := M) ℓ m with hf
   have hℓ0 : ℓ ≠ 0 := hℓ.ne'
-  haveI hfin1 : Finite (torsionBy ℤ M ((ℓ ^ (m + 1) : ℕ) : ℤ)) :=
+  have hfin1 : Finite (torsionBy ℤ M ((ℓ ^ (m + 1) : ℕ) : ℤ)) :=
     Nat.finite_of_card_ne_zero (by rw [hm1]; positivity)
-  haveI hfin0 : Finite (torsionBy ℤ M ((ℓ ^ m : ℕ) : ℤ)) :=
+  have hfin0 : Finite (torsionBy ℤ M ((ℓ ^ m : ℕ) : ℤ)) :=
     Nat.finite_of_card_ne_zero (by rw [hm]; positivity)
 
   have hmul := Submodule.card_eq_card_quotient_mul_card (LinearMap.ker f)
@@ -531,10 +525,10 @@ theorem nonempty_basis_of_prime {M : Type*} [AddCommGroup M] {N : ℕ} (hN : N.P
     {W : Type*} [AddCommGroup W] [Module (ZMod N) W] (P : Pres M N W)
     (hcard : Nat.card (torsionBy ℤ M ((N : ℕ) : ℤ)) = N ^ r) :
     Nonempty (Basis (Fin r) (ZMod N) W) := by
-  haveI := Fact.mk hN
+  have := Fact.mk hN
   have hW : Nat.card W = N ^ r := P.natCard_eq.trans hcard
-  haveI : Finite W := Nat.finite_of_card_ne_zero (by rw [hW]; exact pow_ne_zero _ hN.ne_zero)
-  haveI : Module.Finite (ZMod N) W := Module.Finite.of_finite
+  have : Finite W := Nat.finite_of_card_ne_zero (by rw [hW]; exact pow_ne_zero _ hN.ne_zero)
+  have : Module.Finite (ZMod N) W := Module.Finite.of_finite
   have hrank : finrank (ZMod N) W = r := by
     have h := Module.natCard_eq_pow_finrank (K := ZMod N) (V := W)
     rw [Nat.card_zmod, hW] at h
@@ -602,7 +596,7 @@ theorem natCard_ker_mulBy (D : LiftData M ℓ r m V V') {j : ℕ} (hj : j ≤ m 
     rw [map_nsmul, hw, hy, map_zero]
 
 theorem exists_eq_pow_smul_of_smul_eq_zero (D : LiftData M ℓ r m V V') (w : V') (hw : ℓ • w = 0) : ∃ z : V', w = ℓ ^ m • z := by
-  haveI := D.finite_V'
+  have := D.finite_V'
   set g := mulBy (V' := V') (ℓ ^ m) with hg
 
   have hmul := Submodule.card_eq_card_quotient_mul_card (LinearMap.ker g)
@@ -673,9 +667,9 @@ theorem N_eq_top (D : LiftData M ℓ r m V V') (hm0 : 0 < m) : D.N = ⊤ := by
   exact hu
 
 theorem linearIndependent_v' (D : LiftData M ℓ r m V V') (hm0 : 0 < m) : LinearIndependent (ZMod (ℓ ^ (m + 1))) D.v' := by
-  haveI := D.finite_V'
-  haveI : NeZero (ℓ ^ (m + 1)) := ⟨pow_ne_zero _ D.hℓ.ne'⟩
-  haveI : Finite (Fin r →₀ ZMod (ℓ ^ (m + 1))) :=
+  have := D.finite_V'
+  have : NeZero (ℓ ^ (m + 1)) := ⟨pow_ne_zero _ D.hℓ.ne'⟩
+  have : Finite (Fin r →₀ ZMod (ℓ ^ (m + 1))) :=
     Finite.of_equiv (Fin r → ZMod (ℓ ^ (m + 1))) Finsupp.equivFunOnFinite.symm
   have hsurj : Surjective (Finsupp.linearCombination (ZMod (ℓ ^ (m + 1))) D.v') := by
     rw [← LinearMap.range_eq_top, Finsupp.range_linearCombination]
@@ -787,8 +781,8 @@ theorem nonempty_basis_of_subsingleton {R : Type*} [Semiring R] [Subsingleton R]
 
 theorem levelZero (ℓ r : ℕ) :
     Nonempty (Basis (Fin r) (ZMod (ℓ ^ 0)) (torsionBy ℤ M ((ℓ ^ 0 : ℕ) : ℤ))) := by
-  haveI : Subsingleton (ZMod (ℓ ^ 0)) := ZMod.subsingleton_iff.2 (pow_zero ℓ)
-  haveI : Subsingleton (torsionBy ℤ M ((ℓ ^ 0 : ℕ) : ℤ)) := ⟨fun x y => Subtype.ext (by
+  have : Subsingleton (ZMod (ℓ ^ 0)) := ZMod.subsingleton_iff.2 (pow_zero ℓ)
+  have : Subsingleton (torsionBy ℤ M ((ℓ ^ 0 : ℕ) : ℤ)) := ⟨fun x y => Subtype.ext (by
     have hx : (1 : ℕ) • (x : M) = 0 := by simpa only [pow_zero] using nsmul_coe_torsionBy (ℓ ^ 0) x
     have hy : (1 : ℕ) • (y : M) = 0 := by simpa only [pow_zero] using nsmul_coe_torsionBy (ℓ ^ 0) y
     rw [one_smul] at hx hy
@@ -837,7 +831,7 @@ theorem solution (ℓ : ℕ) [Fact ℓ.Prime]
     (ι : V →+ M) (hι : Function.Injective ι)
     (hιr : ∀ x : M, x ∈ ι.range ↔ ((ℓ ^ m : ℕ) : ℤ) • x = 0) :
     Nonempty (Module.Basis (Fin r) (ZMod (ℓ ^ m)) V) := by
-  letI := TorsionByZModBasis.modInst (M := M) (ℓ ^ m)
+  let := TorsionByZModBasis.modInst (M := M) (ℓ ^ m)
   obtain ⟨b⟩ := TorsionByZModBasis.nonempty_basis_torsionBy ℓ r m hcard m le_rfl
   exact TorsionByZModBasis.nonempty_basis_of_carrier (ℓ ^ m) b ι hι hιr
 end S_AddCommGroup_nonempty_basis_zmod_pow_of_card_torsionBy
@@ -973,7 +967,7 @@ theorem nonempty_piZmodAddEquiv_torsionBy_mul_of_coprime (r : ℕ) {M N : ℕ} (
 theorem nonempty_piZmodAddEquiv_torsionBy_prime_pow (r : ℕ) {p k : ℕ} (hp : p.Prime)
     (hcard : ∀ j ≤ k, Nat.card (Submodule.torsionBy ℤ A ((p ^ j : ℕ) : ℤ)) = (p ^ j) ^ r) :
     Nonempty ((Fin r → ZMod (p ^ k)) ≃+ Submodule.torsionBy ℤ A ((p ^ k : ℕ) : ℤ)) := by
-  haveI : Fact p.Prime := ⟨hp⟩
+  have : Fact p.Prime := ⟨hp⟩
   let V := Submodule.torsionBy ℤ A ((p ^ k : ℕ) : ℤ)
   have hV : ∀ x : V, (p ^ k) • x = 0 := fun x => by
     have hx := x.2
@@ -982,7 +976,7 @@ theorem nonempty_piZmodAddEquiv_torsionBy_prime_pow (r : ℕ) {p k : ℕ} (hp : 
     apply Subtype.ext
     rw [Submodule.coe_smul, Submodule.coe_zero]
     exact hx
-  letI : Module (ZMod (p ^ k)) V := AddCommGroup.zmodModule hV
+  let : Module (ZMod (p ^ k)) V := AddCommGroup.zmodModule hV
   let ι : V →+ A := (Submodule.subtype V).toAddMonoidHom
   have hι : Function.Injective ι := Subtype.coe_injective
   have hιr : ∀ x : A, x ∈ ι.range ↔ ((p ^ k : ℕ) : ℤ) • x = 0 := by
@@ -1000,13 +994,13 @@ end AbstractTorsionStructure
 
 theorem nonempty_piZmodAddEquiv_torsionBy_one {A : Type*} [AddCommGroup A] (r : ℕ) :
     Nonempty ((Fin r → ZMod 1) ≃+ Submodule.torsionBy ℤ A ((1 : ℕ) : ℤ)) := by
-  haveI : Subsingleton (Submodule.torsionBy ℤ A ((1 : ℕ) : ℤ)) := by
+  have : Subsingleton (Submodule.torsionBy ℤ A ((1 : ℕ) : ℤ)) := by
     refine ⟨fun x y => Subtype.ext ?_⟩
     have hx := x.2; have hy := y.2
     rw [Submodule.mem_torsionBy_iff] at hx hy
     simp only [Nat.cast_one, one_smul] at hx hy
     rw [hx, hy]
-  haveI : Subsingleton (ZMod 1) := inferInstanceAs (Subsingleton (Fin 1))
+  have : Subsingleton (ZMod 1) := inferInstanceAs (Subsingleton (Fin 1))
   refine ⟨AddEquiv.ofBijective (0 : (Fin r → ZMod 1) →+ Submodule.torsionBy ℤ A ((1 : ℕ) : ℤ)) ⟨?_, ?_⟩⟩
   · intro a b _; exact Subsingleton.elim a b
   · intro y; exact ⟨0, Subsingleton.elim _ _⟩
@@ -1088,7 +1082,7 @@ theorem val_one_congr {T : Scheme.{u}} {t t' : T ⟶ Spec (CommRingCat.of R)} (h
 
 theorem pow_eq_nsmul {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (P : SchemeHomOver t f) (n : ℕ) :
     (letI := L.pointGroup t; P ^ n) = L.nsmul t n P := by
-  letI := L.pointGroup t
+  let := L.pointGroup t
   induction n with
   | zero => rw [pow_zero, RelativeGroupLaw.nsmul_zero]; rfl
   | succ n ih => rw [pow_succ, ih, RelativeGroupLaw.nsmul_succ]; rfl
@@ -1114,8 +1108,8 @@ theorem solution
         L.nsmul (Spec.map (CommRingCat.ofHom sk)) n Q = L.one (Spec.map (CommRingCat.ofHom sk)) →
         ∃ c : Fin (2 * g) → Fin n, L.finComb (Spec.map (CommRingCat.ofHom sk)) P (fun i => (c i : ℕ)) = Q) := by
   classical
-  haveI : NeZero n := ⟨hn.ne'⟩
-  letI : Algebra S k := sk.toAlgebra
+  have : NeZero n := ⟨hn.ne'⟩
+  let : Algebra S k := sk.toAlgebra
   have hsk : algebraMap S k = sk := rfl
 
   let t : Spec (CommRingCat.of k) ⟶ Spec (CommRingCat.of S) := Spec.map (CommRingCat.ofHom sk)
@@ -1129,7 +1123,7 @@ theorem solution
   have hA' : AbelianSchemePropertyBundle k f' := GoodReductionJacobian.AbelianSchemePropertyBundle.of_isPullback hA hg
   have hdim' : ∀ s : ↥(Spec (CommRingCat.of k)), topologicalKrullDim ↥(f'.base ⁻¹' {s}) = g := by
     intro s
-    haveI : Smooth f := hA.smooth
+    have : Smooth f := hA.smooth
     rw [AlgebraicGeometry.topologicalKrullDim_preimage_eq_of_isPullback_of_smooth_of_isConnected f hA.smooth _ f' gA hg s
       (hA.connectedFibres _)]
     exact hdim _
@@ -1174,7 +1168,7 @@ theorem solution
     rw [ofA'_val, hL'one t']
     exact val_one_congr L htt
 
-  letI instG : CommGroup (SchemeHomOver (Spec.map (CommRingCat.ofHom sk)) f) := L.pointCommGroup hc _
+  let instG : CommGroup (SchemeHomOver (Spec.map (CommRingCat.ofHom sk)) f) := L.pointCommGroup hc _
   let χ : Multiplicative (Fin (2 * g) → ZMod n) →* SchemeHomOver (Spec.map (CommRingCat.ofHom sk)) f :=
     { toFun := fun v => ofA' (RelativeGroupLaw.AlgPoints.toPoint ((e (Multiplicative.toAdd v) : Submodule.torsionBy ℤ M n) : M))
       map_one' := by
@@ -1203,8 +1197,8 @@ theorem solution
     have hv : (fun i => (c i : ZMod n)) = ∑ i, c i • (Pi.single i (1 : ZMod n)) := by
       funext j
       rw [Finset.sum_apply]
-      simp only [Pi.smul_apply, Pi.single_apply, smul_ite, smul_zero, Finset.sum_ite_eq, Finset.sum_ite_eq',
-        Finset.mem_univ, if_true, nsmul_eq_mul, mul_one]
+      simp only [Pi.smul_apply, Pi.single_apply, smul_ite, smul_zero, Finset.sum_ite_eq,
+        Finset.mem_univ, ite_true, nsmul_eq_mul, mul_one]
     rw [hv, ofAdd_sum, map_prod]
     refine Finset.prod_congr rfl fun i _ => ?_
     rw [ofAdd_nsmul, map_pow]
@@ -1343,8 +1337,8 @@ theorem solution
       (∀ 𝔭 : Ideal C, 𝔭.IsPrime → (e ∉ 𝔭 ↔ ∀ b : B, x b - y b ∈ 𝔭)) ∧
       (∀ (k : Type) [Field k] (χ : C →+* k), χ.comp x.toRingHom = χ.comp y.toRingHom → χ e = 1) := by
   classical
-  haveI : Algebra.FormallyUnramified S B := inferInstance
-  haveI : Algebra.EssFiniteType S B := inferInstance
+  have : Algebra.FormallyUnramified S B := inferInstance
+  have : Algebra.EssFiniteType S B := inferInstance
   set t := Algebra.FormallyUnramified.elem S B with ht
   let Φ : B ⊗[S] B →ₐ[S] C := Algebra.TensorProduct.productMap x y
 
@@ -1444,8 +1438,8 @@ theorem solution
     refine ⟨Algebra.ofId S D, fun i => Fin.elim0 i, fun w _ => Subsingleton.elim _ _⟩
   | succ m ih =>
     obtain ⟨C, _, _, _, _, u, hu⟩ := ih
-    haveI : Algebra.Etale C (C ⊗[S] B) := Algebra.Etale.baseChange S B C
-    haveI : Algebra.Etale S (C ⊗[S] B) := Algebra.Etale.comp S C (C ⊗[S] B)
+    have : Algebra.Etale C (C ⊗[S] B) := Algebra.Etale.baseChange S B C
+    have : Algebra.Etale S (C ⊗[S] B) := Algebra.Etale.comp S C (C ⊗[S] B)
     refine ⟨C ⊗[S] B, inferInstance, inferInstance, inferInstance, inferInstance,
       Fin.cases (Algebra.TensorProduct.includeRight) (fun i => (Algebra.TensorProduct.includeLeft).comp (u i)), ?_⟩
     intro D _ _ v
@@ -1529,7 +1523,7 @@ theorem solution
       rcases n with _ | n
       · exact h𝔭.ne_top ((Ideal.eq_top_iff_one _).mpr (by simpa using hx))
       · exact he𝔭 (h𝔭.mem_of_pow_mem (n + 1) hx)
-    haveI h𝔓 : (Ideal.map (algebraMap C (Localization.Away e)) 𝔭).IsPrime :=
+    have h𝔓 : (Ideal.map (algebraMap C (Localization.Away e)) 𝔭).IsPrime :=
       IsLocalization.isPrime_of_isPrime_disjoint (Submonoid.powers e) (Localization.Away e) 𝔭 h𝔭 hd
     refine ⟨⟨Ideal.map (algebraMap C (Localization.Away e)) 𝔭, h𝔓⟩, ?_⟩
     apply PrimeSpectrum.ext
@@ -1582,7 +1576,7 @@ private noncomputable def _root_.GoodReductionJacobian.RelativeGroupLaw.compHom 
 p2m_export "GoodReductionJacobian.RelativeGroupLaw" "compHom"
 theorem nsmul_eq_pow {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of S)) (n : ℕ) (x : SchemeHomOver t f) :
     L.nsmul t n x = (letI := L.pointGroup t; x ^ n) := by
-  letI := L.pointGroup t
+  let := L.pointGroup t
   induction n with
   | zero => rw [pow_zero]; rfl
   | succ n ih =>
@@ -1592,7 +1586,7 @@ theorem nsmul_eq_pow {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of S)) (n : �
 private theorem _root_.GoodReductionJacobian.RelativeGroupLaw.finComb_natural {T T' : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of S)) (t' : T' ⟶ Spec (CommRingCat.of S))
     (ψ : T' ⟶ T) (hψ : ψ ≫ t = t') {m : ℕ} (x : Fin m → SchemeHomOver t f) (c : Fin m → ℕ) :
     schemeHomOverComp ψ hψ (L.finComb t x c) = L.finComb t' (fun i => schemeHomOverComp ψ hψ (x i)) c := by
-  letI := L.pointGroup t; letI := L.pointGroup t'
+  let := L.pointGroup t; let := L.pointGroup t'
   show (L.compHom t t' ψ hψ) (L.finComb t x c) = L.finComb t' (fun i => (L.compHom t t' ψ hψ) (x i)) c
   unfold finComb
   rw [map_list_prod, List.map_ofFn]
@@ -1603,7 +1597,7 @@ p2m_export "GoodReductionJacobian.RelativeGroupLaw" "finComb_natural"
 private theorem _root_.GoodReductionJacobian.RelativeGroupLaw.nsmul_finComb_eq_one (hc : L.IsCommutative) {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of S)) (n : ℕ) {m : ℕ}
     (x : Fin m → SchemeHomOver t f) (hx : ∀ i, L.nsmul t n (x i) = L.one t) (c : Fin m → ℕ) :
     L.nsmul t n (L.finComb t x c) = L.one t := by
-  letI : CommGroup (SchemeHomOver t f) := { L.pointGroup t with mul_comm := fun a b => hc t a b }
+  let : CommGroup (SchemeHomOver t f) := { L.pointGroup t with mul_comm := fun a b => hc t a b }
   have hx' : ∀ i, x i ^ n = 1 := fun i => by
     have := hx i; rw [nsmul_eq_pow] at this; exact this
   rw [nsmul_eq_pow]
@@ -1682,7 +1676,7 @@ theorem exhaust_of_injective
     refine ⟨fun c c' h => hPinj c c' (congrArg Subtype.val h), fun Q => ?_⟩
     obtain ⟨c, hc⟩ := hPex Q.1 Q.2
     exact ⟨c, Subtype.ext hc⟩
-  haveI : Finite Tor := Finite.of_surjective eP hePbij.2
+  have : Finite Tor := Finite.of_surjective eP hePbij.2
 
   let eR : (Fin m → Fin n) → Tor := fun c => ⟨L.finComb tk R (fun i => (c i : ℕ)), hRtor c⟩
   have heRinj : Function.Injective eR := fun c c' h => hRinj c c' (congrArg Subtype.val h)
@@ -1722,13 +1716,13 @@ theorem exists_prime_comap_eq_not_mem (hc : L.IsCommutative) (n m : ℕ)
     (𝔮 : Ideal S) (h𝔮 : 𝔮.IsPrime) :
     ∃ 𝔭 : Ideal C, 𝔭.IsPrime ∧ 𝔭.comap (algebraMap S C) = 𝔮 ∧ ∀ c c' : Fin m → Fin n, c ≠ c' → e c c' ∈ 𝔭 := by
   classical
-  haveI := h𝔮
+  have := h𝔮
 
   let k : Type := AlgebraicClosure (FractionRing (S ⧸ 𝔮))
   let g : S ⧸ 𝔮 →+* k := (algebraMap (FractionRing (S ⧸ 𝔮)) k).comp (algebraMap (S ⧸ 𝔮) (FractionRing (S ⧸ 𝔮)))
   have hg : Function.Injective g :=
     (algebraMap (FractionRing (S ⧸ 𝔮)) k).injective.comp (IsFractionRing.injective (S ⧸ 𝔮) (FractionRing (S ⧸ 𝔮)))
-  letI : Algebra S k := (g.comp (Ideal.Quotient.mk 𝔮)).toAlgebra
+  let : Algebra S k := (g.comp (Ideal.Quotient.mk 𝔮)).toAlgebra
   have hker : RingHom.ker (algebraMap S k) = 𝔮 := by
     ext s
     rw [RingHom.mem_ker]
@@ -1842,7 +1836,7 @@ theorem solution
     intro 𝔮 h𝔮
     obtain ⟨𝔭, h𝔭, hcomap, hmem⟩ := exists_prime_comap_eq_not_mem L hc n m B ι hι hιc hιn exists_place_above₆ C u huniv φ hφ e he4 𝔮 h𝔮
     refine ⟨𝔭, h𝔭, hcomap, fun hdmem => ?_⟩
-    haveI := h𝔭
+    have := h𝔭
     obtain ⟨p, hp, hp'⟩ := (Ideal.IsPrime.prod_mem_iff (p := 𝔭)).mp hdmem
     have hne : p.1 ≠ p.2 := (Finset.mem_filter.mp hp).2
     have := 𝔭.add_mem hp' (hmem p.1 p.2 hne)
@@ -1872,7 +1866,7 @@ theorem solution
         Spec.map (CommRingCat.ofHom sk) ≫ (L.finComb _ P (fun i => (c' i : ℕ))).1 → c = c' := by
     intro k _ _ sk c c' heq
     by_contra hne
-    haveI : Mono ι := inferInstance
+    have : Mono ι := inferInstance
     let w : C →+* k := sk.comp (algebraMap C (Localization.Away d))
     have key : ∀ c₀ : Fin m → Fin n, Spec.map (CommRingCat.ofHom sk) ≫ (L.finComb _ P (fun i => (c₀ i : ℕ))).1 =
         Spec.map (CommRingCat.ofHom (w.comp (φ c₀).toRingHom)) ≫ ι := by
@@ -2011,7 +2005,7 @@ theorem nsmul_eq_pow (hc : L.IsCommutative) {T : Scheme.{0}} (t : T ⟶ Spec (Co
     (x : SchemeHomOver t f) :
     letI := commGroup L hc t
     L.nsmul t n x = x ^ n := by
-  letI := commGroup L hc t
+  let := commGroup L hc t
   induction n with
   | zero => rw [pow_zero]; rfl
   | succ k ih => rw [RelativeGroupLaw.nsmul_succ, pow_succ, ← ih]; rfl
@@ -2020,14 +2014,14 @@ theorem finComb_eq_prod (hc : L.IsCommutative) {T : Scheme.{0}} (t : T ⟶ Spec 
     (x : Fin m → SchemeHomOver t f) (c : Fin m → ℕ) :
     letI := commGroup L hc t
     L.finComb t x c = ∏ i, x i ^ c i := by
-  letI := commGroup L hc t
+  let := commGroup L hc t
   show (List.ofFn fun i => x i ^ c i).prod = ∏ i, x i ^ c i
   exact List.prod_ofFn
 
 theorem finComb_zero (hc : L.IsCommutative) {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S)) {m : ℕ}
     (x : Fin m → SchemeHomOver t f) (c : Fin m → ℕ) (h0 : ∀ i, c i = 0) :
     L.finComb t x c = L.one t := by
-  letI := commGroup L hc t
+  let := commGroup L hc t
   rw [finComb_eq_prod L hc]
   show ∏ i, x i ^ c i = (1 : SchemeHomOver t f)
   exact Finset.prod_eq_one fun i _ => by rw [h0 i, pow_zero]
@@ -2035,7 +2029,7 @@ theorem finComb_zero (hc : L.IsCommutative) {T : Scheme.{0}} (t : T ⟶ Spec (Co
 theorem nsmul_finComb_eq_one (hc : L.IsCommutative) {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S)) {m : ℕ} (n : ℕ)
     (x : Fin m → SchemeHomOver t f) (hx : ∀ i, L.nsmul t n (x i) = L.one t) (c : Fin m → ℕ) :
     L.nsmul t n (L.finComb t x c) = L.one t := by
-  letI := commGroup L hc t
+  let := commGroup L hc t
   have hx' : ∀ i, x i ^ n = 1 := fun i => by rw [← nsmul_eq_pow L hc]; exact hx i
   rw [nsmul_eq_pow L hc, finComb_eq_prod L hc]
   show (∏ i, x i ^ c i) ^ n = (1 : SchemeHomOver t f)
@@ -2046,7 +2040,7 @@ theorem finComb_add_mod (hc : L.IsCommutative) {T : Scheme.{0}} (t : T ⟶ Spec 
     (x : Fin m → SchemeHomOver t f) (hx : ∀ i, L.nsmul t n (x i) = L.one t) (a b : Fin m → Fin n) :
     L.finComb t x (fun i => ((a i + b i : Fin n) : ℕ)) =
       L.mul t (L.finComb t x (fun i => (a i : ℕ))) (L.finComb t x (fun i => (b i : ℕ))) := by
-  letI := commGroup L hc t
+  let := commGroup L hc t
   have hx' : ∀ i, x i ^ n = 1 := fun i => by rw [← nsmul_eq_pow L hc]; exact hx i
   rw [finComb_eq_prod L hc, finComb_eq_prod L hc, finComb_eq_prod L hc]
   show ∏ i, x i ^ ((a i + b i : Fin n) : ℕ) = (∏ i, x i ^ (a i : ℕ)) * ∏ i, x i ^ (b i : ℕ)
@@ -2068,7 +2062,7 @@ def ofCoords {g n : ℕ} (c : Fin (2 * g) → Fin n) : (Fin g → ZMod n) × (Fi
   (fun j => ((c ⟨j, by omega⟩ : Fin n) : ℕ), fun j => ((c ⟨g + j, by omega⟩ : Fin n) : ℕ))
 
 theorem coords_ofCoords {g n : ℕ} (hn : 0 < n) (c : Fin (2 * g) → Fin n) : coords hn (ofCoords c) = c := by
-  haveI : NeZero n := ⟨Nat.pos_iff_ne_zero.mp hn⟩
+  have : NeZero n := ⟨Nat.pos_iff_ne_zero.mp hn⟩
   funext i
   unfold coords ofCoords
   split_ifs with hi
@@ -2084,27 +2078,27 @@ theorem coords_ofCoords {g n : ℕ} (hn : 0 < n) (c : Fin (2 * g) → Fin n) : c
     omega
 
 theorem coords_injective {g n : ℕ} (hn : 0 < n) : Function.Injective (coords (g := g) hn) := by
-  haveI : NeZero n := ⟨Nat.pos_iff_ne_zero.mp hn⟩
+  have : NeZero n := ⟨Nat.pos_iff_ne_zero.mp hn⟩
   intro h h' H
   apply Prod.ext
   · funext j
     have := congrFun H ⟨j, by omega⟩
     unfold coords at this
-    rw [dif_pos (show ((⟨j, by omega⟩ : Fin (2 * g)) : ℕ) < g from j.is_lt),
-      dif_pos (show ((⟨j, by omega⟩ : Fin (2 * g)) : ℕ) < g from j.is_lt)] at this
+    rw [dite_eq_left (show ((⟨j, by omega⟩ : Fin (2 * g)) : ℕ) < g from j.is_lt),
+      dite_eq_left (show ((⟨j, by omega⟩ : Fin (2 * g)) : ℕ) < g from j.is_lt)] at this
     exact ZMod.val_injective n (congrArg Fin.val this)
   · funext j
     have := congrFun H ⟨g + j, by omega⟩
     unfold coords at this
-    rw [dif_neg (show ¬ ((⟨g + j, by omega⟩ : Fin (2 * g)) : ℕ) < g by simp),
-      dif_neg (show ¬ ((⟨g + j, by omega⟩ : Fin (2 * g)) : ℕ) < g by simp)] at this
+    rw [dite_eq_right (show ¬ ((⟨g + j, by omega⟩ : Fin (2 * g)) : ℕ) < g by simp),
+      dite_eq_right (show ¬ ((⟨g + j, by omega⟩ : Fin (2 * g)) : ℕ) < g by simp)] at this
     have h2 := ZMod.val_injective n (congrArg Fin.val this)
     have hj : (⟨((⟨g + j, by omega⟩ : Fin (2 * g)) : ℕ) - g, by simp⟩ : Fin g) = j := Fin.ext (by simp)
     simpa only [hj] using h2
 
 theorem coords_add {g n : ℕ} (hn : 0 < n) (h h' : (Fin g → ZMod n) × (Fin g → ZMod n)) (i : Fin (2 * g)) :
     coords hn (h + h') i = coords hn h i + coords hn h' i := by
-  haveI : NeZero n := ⟨Nat.pos_iff_ne_zero.mp hn⟩
+  have : NeZero n := ⟨Nat.pos_iff_ne_zero.mp hn⟩
   unfold coords
   split_ifs with hi
   · apply Fin.ext
@@ -2118,7 +2112,7 @@ theorem coords_add {g n : ℕ} (hn : 0 < n) (h h' : (Fin g → ZMod n) × (Fin g
 
 theorem coords_zero {g n : ℕ} (hn : 0 < n) (i : Fin (2 * g)) :
     ((coords hn (0 : (Fin g → ZMod n) × (Fin g → ZMod n)) i : Fin n) : ℕ) = 0 := by
-  haveI : NeZero n := ⟨Nat.pos_iff_ne_zero.mp hn⟩
+  have : NeZero n := ⟨Nat.pos_iff_ne_zero.mp hn⟩
   unfold coords
   split_ifs with hi
   · simp only [Prod.fst_zero, Pi.zero_apply, ZMod.val_zero]

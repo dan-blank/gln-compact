@@ -1,15 +1,8 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Algebra.DirectLimit
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionsTensor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackLocalSection
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoAffineOpenCover
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.IsomorphismOfCoveringFrames
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.Pullback
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.FrameOfTrivialisation
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.BaseChange.AffineSectionsTensor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.TensorProduct.DirectLimit
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_exists_nonempty_iso_pullback_of_nonempty_iso_pullback_of_isDirectLimit
 attribute [-instance] SheafOfModules.isIso_ihomModelToIhom PresheafOfModules.PullbackMonoidal.pullback_monoidal PresheafOfModules.PullbackMonoidal.isIso_δ PresheafOfModules.pushforward_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_η PresheafOfModules.free_monoidal PresheafOfModules.restrictScalars_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_pullback_oplax_tensorator PresheafOfModules.pullback_oplaxMonoidal PresheafOfModules.PullbackMonoidal.instPreservesColimitsOfSizeCompOppositeCommRingCatRingCatForget₂RingHomCarrierCarrierPb PresheafOfModules.pullback_monoidal' AlgebraicGeometry.Scheme.Modules.preservesBinaryProducts_opensMap AlgebraicGeometry.Scheme.Modules.pullback_monoidal AlgebraicGeometry.Scheme.Modules.sheafify_isLocalization' AlgebraicGeometry.Scheme.Modules.preservesTerminal_opensMap AlgebraicGeometry.Scheme.Modules.pullback₀_monoidal AlgebraicGeometry.Scheme.Modules.preservesFiniteProducts_opensMap AlgebraicGeometry.Scheme.Modules.instLiftingPresheafOfModulesSheafifyPresheafWOpensCarrierCarrierCommRingCatGrothendieckTopologyObjFunctorOppositeIsSheafSheafCompPullback₀Pullback
@@ -299,7 +292,7 @@ lemma map_one_tmul {K : Type u} [CommRing K] {A A' B : Type u} [CommRing A] [Com
 lemma exists_ge₂ {J : Type u} [Preorder J] [Nonempty J] [IsDirected J (· ≤ ·)] {α β : Type*} [Finite α] [Finite β]
     (f : α → J) (g : β → J) : ∃ m : J, (∀ a, f a ≤ m) ∧ ∀ b, g b ≤ m := by
   classical
-  haveI := Fintype.ofFinite α; haveI := Fintype.ofFinite β
+  have := Fintype.ofFinite α; have := Fintype.ofFinite β
   obtain ⟨m, hm⟩ := Finset.exists_le (Finset.univ.image f ∪ Finset.univ.image g)
   exact ⟨m, fun a => hm _ (Finset.mem_union_left _ (Finset.mem_image_of_mem f (Finset.mem_univ a))),
     fun b => hm _ (Finset.mem_union_right _ (Finset.mem_image_of_mem g (Finset.mem_univ b)))⟩
@@ -332,25 +325,25 @@ theorem solution
        (Scheme.Modules.pullback (Limits.pullback.fst fX (Spec.map (CommRingCat.ofHom (φ i j hij))))).obj 𝓛₂) := by
   classical
 
-  haveI : CompactSpace ↥(Spec (CommRingCat.of (G i))) := (inferInstance : CompactSpace (PrimeSpectrum (G i)))
-  haveI : CompactSpace ↥X := QuasiCompact.compactSpace_of_compactSpace fX
-  haveI : QuasiSeparatedSpace ↥X := (quasiSeparated_iff_quasiSeparatedSpace fX).mp inferInstance
+  have : CompactSpace ↥(Spec (CommRingCat.of (G i))) := (inferInstance : CompactSpace (PrimeSpectrum (G i)))
+  have : CompactSpace ↥X := QuasiCompact.compactSpace_of_compactSpace fX
+  have : QuasiSeparatedSpace ↥X := (quasiSeparated_iff_quasiSeparatedSpace fX).mp inferInstance
 
   let J : Type u := {j : ι // i ≤ j}
-  haveI : Nonempty J := ⟨⟨i, le_rfl⟩⟩
-  haveI : IsDirected J (· ≤ ·) := ⟨fun a b => by
+  have : Nonempty J := ⟨⟨i, le_rfl⟩⟩
+  have : IsDirected J (· ≤ ·) := ⟨fun a b => by
     obtain ⟨c, hac, hbc⟩ := directed_of (· ≤ ·) a.1 b.1
     exact ⟨⟨c, a.2.trans hac⟩, hac, hbc⟩⟩
-  letI algK : ∀ j : J, Algebra (G i) (G j.1) := fun j => (φ i j.1 j.2).toAlgebra
-  letI algR : Algebra (G i) R := (g i).toAlgebra
-  letI algGR : ∀ j : J, Algebra (G j.1) R := fun j => (g j.1).toAlgebra
-  haveI hST : ∀ j : J, IsScalarTower (G i) (G j.1) R := fun j =>
+  let algK : ∀ j : J, Algebra (G i) (G j.1) := fun j => (φ i j.1 j.2).toAlgebra
+  let algR : Algebra (G i) R := (g i).toAlgebra
+  let algGR : ∀ j : J, Algebra (G j.1) R := fun j => (g j.1).toAlgebra
+  have hST : ∀ j : J, IsScalarTower (G i) (G j.1) R := fun j =>
     IsScalarTower.of_algebraMap_eq (fun r => (IsDirectLimit.compatibility (f := fun i j h => ⇑(φ i j h))
       (g := fun i => ⇑(g i)) i j.1 j.2 r).symm)
   let f' : ∀ j k : J, j ≤ k → G j.1 →ₐ[G i] G k.1 := fun j k h =>
     { toRingHom := φ j.1 k.1 h
       commutes' := fun r => DirectedSystem.map_map (f := fun i j h => ⇑(φ i j h)) j.2 h r }
-  haveI hDS : DirectedSystem (fun j : J => G j.1) (fun j k h => ⇑(f' j k h)) :=
+  have hDS : DirectedSystem (fun j : J => G j.1) (fun j k h => ⇑(f' j k h)) :=
     ⟨fun j x => DirectedSystem.map_self (f := fun i j h => ⇑(φ i j h)) x,
      fun k j l hlj hjk x => DirectedSystem.map_map (f := fun i j h => ⇑(φ i j h)) hlj hjk x⟩
   have hR' : IsDirectLimit (fun j k h => ⇑(f' j k h)) (fun j : J => ⇑(algebraMap (G j.1) R)) := by
@@ -362,8 +355,8 @@ theorem solution
       exact ⟨⟨l, j.2.trans hjl⟩, hjl, hkl, e⟩
     · exact hR.compatibility j.1 k.1 h x
 
-  letI instK : ∀ V : X.Opens, Algebra (G i) Γ(X, V) := fun V => Scheme.TwoAffineOpenCover.algebraOfHom fX V
-  letI instKR : ∀ W : (Limits.pullback fX (Spec.map (CommRingCat.ofHom (algebraMap (G i) R)))).Opens,
+  let instK : ∀ V : X.Opens, Algebra (G i) Γ(X, V) := fun V => Scheme.TwoAffineOpenCover.algebraOfHom fX V
+  let instKR : ∀ W : (Limits.pullback fX (Spec.map (CommRingCat.ofHom (algebraMap (G i) R)))).Opens,
       Algebra (G i) Γ(Limits.pullback fX (Spec.map (CommRingCat.ofHom (algebraMap (G i) R))), W) := fun W =>
     Scheme.TwoAffineOpenCover.algebraOfHom
       (Limits.pullback.fst fX (Spec.map (CommRingCat.ofHom (algebraMap (G i) R))) ≫ fX) W
@@ -416,7 +409,7 @@ theorem solution
   choose S hSfin hSeq using hP
   have hSle : ∀ (k l : Fin n) (W : ↥(S k l)), ((W : X.affineOpens) : X.Opens) ≤ U k ⊓ U l := fun k l W => by
     rw [hSeq k l]; exact le_iSup₂ (f := fun (i : X.affineOpens) (_ : i ∈ S k l) => (i : X.Opens)) W.1 W.2
-  haveI : ∀ k l : Fin n, Finite ↥(S k l) := fun k l => (hSfin k l).to_subtype
+  have : ∀ k l : Fin n, Finite ↥(S k l) := fun k l => (hSfin k l).to_subtype
 
   have s1 := fun k => (hDLv (U k)).surj (γR (U k) (hUaff k) (u k))
   choose j₁ uT huT using s1
@@ -465,7 +458,7 @@ theorem solution
 
   obtain ⟨m₁, hm₃, hm₄⟩ := exists_ge₂ j₃ (fun p : Σ k : Fin n, Σ l : Fin n, ↥(S k l) => j₄ p.1 p.2.1 p.2.2)
   obtain ⟨js, h0s, h1s⟩ := directed_of (· ≤ ·) j₀ m₁
-  letI instKs : ∀ W : (Limits.pullback fX (Spec.map (CommRingCat.ofHom (algebraMap (G i) (G js.1))))).Opens,
+  let instKs : ∀ W : (Limits.pullback fX (Spec.map (CommRingCat.ofHom (algebraMap (G i) (G js.1))))).Opens,
       Algebra (G i) Γ(Limits.pullback fX (Spec.map (CommRingCat.ofHom (algebraMap (G i) (G js.1)))), W) := fun W =>
     Scheme.TwoAffineOpenCover.algebraOfHom
       (Limits.pullback.fst fX (Spec.map (CommRingCat.ofHom (algebraMap (G i) (G js.1)))) ≫ fX) W

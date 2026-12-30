@@ -1,6 +1,4 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GlobalSections.BijectiveBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_exists_eq_snd_comp_of_comp_eq_const_of_isProper
 
@@ -22,10 +20,10 @@ theorem AlgebraicGeometry.bijective_algebraMap_appTop_of_isProper_of_isIntegral_
     (x₀ : Spec (CommRingCat.of k) ⟶ X) (hx₀ : x₀ ≫ fX = 𝟙 _) :
     Function.Bijective ((Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ fX.appTop).hom := by
   set φ : k →+* Γ(X, ⊤) := ((Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ fX.appTop).hom with hφ
-  haveI : Nonempty (⊤ : X.Opens) := by
+  have : Nonempty (⊤ : X.Opens) := by
     obtain ⟨x⟩ := (inferInstance : Nonempty X)
     exact ⟨⟨x, trivial⟩⟩
-  haveI : IsDomain Γ(X, ⊤) := IsIntegral.component_integral ⊤
+  have : IsDomain Γ(X, ⊤) := IsIntegral.component_integral ⊤
 
   let ev : Γ(X, ⊤) →+* k := (x₀.appTop ≫ (Scheme.ΓSpecIso (CommRingCat.of k)).hom).hom
   have hev : ∀ c : k, ev (φ c) = c := by
@@ -64,8 +62,8 @@ theorem AlgebraicGeometry.bijective_algebraMap_appTop_of_isProper_of_isIntegral_
     rw [hfX]
     change (X.toSpecΓ ≫ Spec.map (CommRingCat.ofHom ψ)) ≫ Spec.map (CommRingCat.ofHom (algebraMap k k[X])) = _
     rw [Category.assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp, hψC]
-  haveI : IsProper (g ≫ π) := by rw [hgπ]; infer_instance
-  haveI : IsProper g := IsProper.of_comp g π
+  have : IsProper (g ≫ π) := by rw [hgπ]; infer_instance
+  have : IsProper g := IsProper.of_comp g π
 
   have hgx : ∀ x : X, (g.base x).asIdeal = Ideal.comap ψ (X.toSpecΓ.base x).asIdeal := fun x => rfl
   have hT : ∀ x : X, Polynomial.X ∈ (g.base x).asIdeal ↔ x ∉ X.basicOpen a' := by
@@ -98,12 +96,12 @@ theorem AlgebraicGeometry.bijective_algebraMap_appTop_of_isProper_of_isIntegral_
 
   have hnsurj : ¬ Function.Surjective g.base := by
     intro hsurj
-    haveI : Surjective g := ⟨hsurj⟩
+    have : Surjective g := ⟨hsurj⟩
     have hπ : UniversallyClosed π := UniversallyClosed.of_comp_surjective g π
     have hint : IsIntegralHom π :=
       IsIntegralHom.iff_universallyClosed_and_isAffineHom.mpr ⟨hπ, inferInstance⟩
     have hI : (algebraMap k k[X]).IsIntegral := IsIntegralHom.SpecMap_iff.mp hint
-    haveI : Algebra.IsIntegral k k[X] := ⟨hI⟩
+    have : Algebra.IsIntegral k k[X] := ⟨hI⟩
     exact Polynomial.not_finite (Algebra.IsIntegral.finite (R := k) (A := k[X]))
 
   have hclosed : IsClosed (Set.range g.base) := g.isClosedMap.isClosed_range
@@ -176,7 +174,7 @@ theorem AlgebraicGeometry.exists_opens_ι_comp_eq_of_isClosedMap_of_app_bijectiv
   have e₂ : W ≤ (p ≫ ε ≫ f) ⁻¹ᵁ V := fun x hx => hle hx
   refine ⟨U, hsU, ?_⟩
 
-  haveI : IsAffine V := hV
+  have : IsAffine V := hV
   suffices key : f.appLE V W e₁ = (p ≫ ε ≫ f).appLE V W e₂ by
     have h1 : f.resLE V W e₁ = (p ≫ ε ≫ f).resLE V W e₂ := by
       apply ext_of_isAffine
@@ -239,7 +237,7 @@ theorem AlgebraicGeometry.RigidityAux.bijective_app_pullback_snd_of_isAffineOpen
     (hX : Function.Bijective ((Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ fX.appTop).hom)
     (fY : Y ⟶ Spec (CommRingCat.of k)) (V : Y.Opens) (hV : IsAffineOpen V) :
     Function.Bijective ((pullback.snd fX fY).app V).hom := by
-  haveI : IsAffine V := hV
+  have : IsAffine V := hV
 
   let q := (pullback.snd fX fY).resLE V ((pullback.snd fX fY) ⁻¹ᵁ V) le_rfl
   have hq : q.appTop = V.topIso.hom ≫ (pullback.snd fX fY).app V ≫ ((pullback.snd fX fY) ⁻¹ᵁ V).topIso.inv := by
@@ -258,7 +256,7 @@ theorem AlgebraicGeometry.RigidityAux.bijective_app_pullback_snd_of_isAffineOpen
 
   let B : CommRingCat.{u} := Γ(V, ⊤)
   let r : k →+* B := ((Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ gV.appTop).hom
-  letI : Algebra k B := r.toAlgebra
+  let : Algebra k B := r.toAlgebra
   have hgV : gV = (V : Scheme.{u}).isoSpec.hom ≫ Spec.map (CommRingCat.ofHom (algebraMap k B)) := by
     rw [Scheme.isoSpec_hom, RingHom.algebraMap_toAlgebra]
     have h1 := Scheme.toSpecΓ_naturality gV
@@ -317,8 +315,8 @@ theorem solution
   have hpc : IsClosedMap (pullback.snd fX fY).base := (pullback.snd fX fY).isClosedMap
   have hpo : IsOpenMap (pullback.snd fX fY).base := (pullback.snd fX fY).isOpenMap
 
-  haveI : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace fX
-  haveI : QuasiSeparatedSpace X := (quasiSeparated_iff_quasiSeparatedSpace fX).mp inferInstance
+  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace fX
+  have : QuasiSeparatedSpace X := (quasiSeparated_iff_quasiSeparatedSpace fX).mp inferInstance
   have hXΓ := AlgebraicGeometry.bijective_algebraMap_appTop_of_isProper_of_isIntegral_of_section k fX x₀ hx₀
   have hO : ∀ U : Y.Opens, IsAffineOpen U → Function.Bijective ((pullback.snd fX fY).app U).hom := fun U hU =>
     AlgebraicGeometry.RigidityAux.bijective_app_pullback_snd_of_isAffineOpen fX hXΓ fY U hU
@@ -328,9 +326,9 @@ theorem solution
     fun y z h => AlgebraicGeometry.exists_opens_ι_comp_eq_of_isClosedMap_of_app_bijective_of_isAffineOpen
       (pullback.snd fX fY) hpc hO (pullback.lift (fY ≫ x₀) (𝟙 Y) (by rw [Category.assoc, hx₀, Category.comp_id, Category.id_comp])) hεp φ y z h
 
-  haveI : Z.IsSeparated := (HasAffineProperty.iff_of_isAffine (P := @IsSeparated)).mp (inferInstance : IsSeparated fZ)
+  have : Z.IsSeparated := (HasAffineProperty.iff_of_isAffine (P := @IsSeparated)).mp (inferInstance : IsSeparated fZ)
   let ι := equalizer.ι φ ((pullback.snd fX fY) ≫ (pullback.lift (fY ≫ x₀) (𝟙 Y) (by rw [Category.assoc, hx₀, Category.comp_id, Category.id_comp])) ≫ φ)
-  haveI : IsClosedImmersion ι := inferInstance
+  have : IsClosedImmersion ι := inferInstance
   have hEclosed : IsClosed (Set.range ι.base) := ι.isClosedEmbedding.isClosed_range
 
   let T : Set Y := {y | ∃ U : Y.Opens, y ∈ U ∧ ((pullback.snd fX fY) ⁻¹ᵁ U).ι ≫ φ = ((pullback.snd fX fY) ⁻¹ᵁ U).ι ≫ (pullback.snd fX fY) ≫ (pullback.lift (fY ≫ x₀) (𝟙 Y) (by rw [Category.assoc, hx₀, Category.comp_id, Category.id_comp])) ≫ φ}
@@ -391,7 +389,7 @@ theorem solution
     exact Subsingleton.elim _ _
 
   have hTuniv : T = Set.univ := by
-    haveI := hY
+    have := hY
     exact IsClopen.eq_univ ⟨hTclosed, hTopen⟩ hy₀T
 
   have hcov : ∀ y : Y, ∃ U : Y.Opens, y ∈ U ∧ ((pullback.snd fX fY) ⁻¹ᵁ U).ι ≫ φ = ((pullback.snd fX fY) ⁻¹ᵁ U).ι ≫ (pullback.snd fX fY) ≫ (pullback.lift (fY ≫ x₀) (𝟙 Y) (by rw [Category.assoc, hx₀, Category.comp_id, Category.id_comp])) ≫ φ :=

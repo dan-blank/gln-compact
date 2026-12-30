@@ -1,8 +1,3 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.StandardCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.CechGradedModule
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.TwistingSheaf
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.TwistModuleFinitelyGenerated
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpaceCech.SerreVanishing
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpaceCech.CohomologyOfSaturatedMap
@@ -57,7 +52,7 @@ theorem proj_basicOpen_awayMk (j : Fin (N + 1)) {d : ℕ}
       (ProjectiveSpectrum.Proj.awayToSection_germ 𝒜 (MvPolynomial.X j) x hxj)
     simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] at hgerm
     erw [hgerm]
-    haveI : IsLocalHom (Proj.stalkIso' 𝒜 x).toCommRingCatIso.inv.hom := isLocalHom_of_isIso _
+    have : IsLocalHom (Proj.stalkIso' 𝒜 x).toCommRingCatIso.inv.hom := isLocalHom_of_isIso _
     refine (isUnit_map_iff (Proj.stalkIso' 𝒜 x).toCommRingCatIso.inv.hom _).trans ?_
     rw [← HomogeneousLocalization.isUnit_iff_isUnit_val]
     have hval : (HomogeneousLocalization.mapId 𝒜 (Submonoid.powers_le.mpr hxj') z).val
@@ -566,7 +561,7 @@ variable {A : Type u} [CommRing A] {N : ℕ} {X : Scheme.{u}}
 
 theorem exists_pow_mul_eq_zero_of_restrict_basicOpen {V : X.Opens} (hV : IsAffineOpen V) (g s : Γ(X, V))
     (hs : restrictFun (X.basicOpen_le g) s = 0) : ∃ n : ℕ, g ^ n * s = 0 := by
-  haveI := hV.isLocalization_basicOpen g
+  have := hV.isLocalization_basicOpen g
   have h0 : algebraMap Γ(X, V) Γ(X, X.basicOpen g) s = algebraMap Γ(X, V) Γ(X, X.basicOpen g) 0 := by
     rw [map_zero]; exact hs
   obtain ⟨⟨_, n, rfl⟩, hc⟩ := IsLocalization.exists_of_eq (M := Submonoid.powers g) h0
@@ -671,7 +666,7 @@ theorem stepC (a : Fin (N + 1) → ℕ) (f : ((twistGradedModule φ π).shift (m
   · rw [hd]
     have hprod : (∏ j, uTop φ i j ^ ((if j ∈ I then n else 0) + (if j = i₀ then K else 0)))
         = uTop φ i i₀ ^ K * ∏ j ∈ I, uTop φ i j ^ n := by
-      simp only [pow_add, Finset.prod_mul_distrib, pow_ite, pow_zero, Finset.prod_ite_eq', Finset.mem_univ, if_true,
+      simp only [pow_add, Finset.prod_mul_distrib, pow_ite, pow_zero, Finset.prod_ite_eq', Finset.mem_univ, ite_true,
         Finset.prod_ite_mem, Finset.univ_inter]
       ring
     rw [hprod]
@@ -728,7 +723,7 @@ variable {A : Type u} [CommRing A] {N : ℕ} {X : Scheme.{u}}
 theorem exists_extend_of_affine {V O : X.Opens} (hV : IsAffineOpen V) (g : Γ(X, V)) (hOV : O ≤ V) (hgO : X.basicOpen g ≤ O)
     (s : Γ(X, O)) : ∃ (n : ℕ) (t : Γ(X, V)),
       restrictFun (X.basicOpen_le g) t = restrictFun (X.basicOpen_le g) g ^ n * restrictFun hgO s := by
-  haveI := hV.isLocalization_basicOpen g
+  have := hV.isLocalization_basicOpen g
   obtain ⟨⟨t, ⟨_, n, rfl⟩⟩, ht⟩ := IsLocalization.surj (Submonoid.powers g) (restrictFun hgO s)
   refine ⟨n, t, ?_⟩
 
@@ -911,7 +906,7 @@ theorem invProd_single_self (M : ℕ) : invProd φ I i₀ (Pi.single i₀ M) = 1
       have h1 : frameUnit φ (j : Fin (N + 1)) i₀ = 1 := by rw [hj, frameUnit_self]
       rw [h1, map_one]
     rw [this, one_pow]
-  · rw [Pi.single_apply, if_neg hj, pow_zero]
+  · rw [Pi.single_apply, ite_eq_right hj, pow_zero]
 
 theorem restrictFun_frameProd_pow (n : ℕ) :
     restrictFun (Wop_le_top φ) (restrictFun (inf_le_right : (⊤ : X.Opens) ⊓ pullbackChart φ i₀ ≤ pullbackChart φ i₀) (frameProd φ I i₀)) ^ n
@@ -919,7 +914,7 @@ theorem restrictFun_frameProd_pow (n : ℕ) :
   classical
   rw [restrictFun_restrictFun, frameProd, map_prod, ← Finset.prod_attach I, ← Finset.prod_pow, dirProd]
   refine Finset.prod_congr rfl fun j _ => ?_
-  rw [if_pos j.2]
+  rw [ite_eq_left j.2]
 
 theorem PsiNum_surjective (h : Γ(X, Wop φ I i₀)) :
     ∃ x : ProjSpaceCech.GradedModule.Frac ((twistGradedModule φ π).shift (m : ℤ)) I, PsiNum φ π m (i₀ := i₀) x = h := by
@@ -956,14 +951,14 @@ theorem PsiNum_surjective (h : Γ(X, Wop φ I i₀)) :
     with hnum_def
   have hnum : num ∈ ((twistGradedModule φ π).shift (m : ℤ)).grade (∑ j, (a j : ℤ)) := by
     refine ⟨fun d' hd' => ?_, fun hd => ?_, fun hd => ?_⟩
-    · simp only [hnum_def, if_neg hd']
+    · simp only [hnum_def, ite_eq_right hd']
     · exfalso; rw [hdeg] at hd; omega
     · show TwistCompatible φ _ ⊤ (num ((∑ j, (a j : ℤ)) + m))
-      simp only [hnum_def, if_pos rfl, hdeg, Int.toNat_natCast]
+      simp only [hnum_def, ite_eq_left rfl, hdeg, Int.toNat_natCast]
       exact hG
   refine ⟨⟨a, ha, num, hnum⟩, ?_⟩
 
-  have hnum_at : num ((∑ j, (a j : ℤ)) + m) = fun i => uTop φ i i₀ ^ R * F i := by simp only [hnum_def, if_pos rfl]
+  have hnum_at : num ((∑ j, (a j : ℤ)) + m) = fun i => uTop φ i i₀ ^ R * F i := by simp only [hnum_def, ite_eq_left rfl]
   have hfi₀ : restrictFun (Wop_le_top φ (I := I)) (f i₀) = restrictFun (Wop_le_top φ) t := by
     have := congrArg (restrictFun (le_inf (Wop_le_top φ (I := I)) inf_le_right : Wop φ I i₀ ≤ Ot φ i₀ i₀)) (hf i₀)
     simp only [map_mul, map_pow, restrictFun_restrictFun, frameUnit_self, map_one, one_pow, one_mul] at this
@@ -1020,19 +1015,19 @@ theorem invProd_eq_prod_dite {K : Finset (Fin (N + 1))} (hIK : I ⊆ K) (a : Fin
       = ∏ j ∈ K.attach, (fun j : Fin (N + 1) =>
           if hj : j ∈ K then restrictFun (Wop_le_chart φ (i₀ := i₀) hj) (frameUnit φ j i₀) ^ a j else 1) j := by
     refine Finset.prod_congr rfl fun j _ => ?_
-    simp only [dif_pos j.2]
+    simp only [dite_eq_left j.2]
   rw [h1, Finset.prod_attach K (fun j : Fin (N + 1) =>
       if hj : j ∈ K then restrictFun (Wop_le_chart φ (i₀ := i₀) hj) (frameUnit φ j i₀) ^ a j else 1)]
   rw [Finset.prod_subset (Finset.subset_univ K)
     (f := fun j : Fin (N + 1) => if hj : j ∈ K then restrictFun (Wop_le_chart φ (i₀ := i₀) hj) (frameUnit φ j i₀) ^ a j else 1)
-    (fun j _ hj => by simp only [dif_neg hj])]
+    (fun j _ hj => by simp only [dite_eq_right hj])]
   refine Finset.prod_congr rfl fun j _ => ?_
   by_cases hjI : j ∈ I
-  · rw [dif_pos (hIK hjI), dif_pos hjI]
-  · rw [dif_neg hjI]
+  · rw [dite_eq_left (hIK hjI), dite_eq_left hjI]
+  · rw [dite_eq_right hjI]
     by_cases hjK : j ∈ K
-    · rw [dif_pos hjK, ha j hjI, pow_zero]
-    · rw [dif_neg hjK]
+    · rw [dite_eq_left hjK, ha j hjI, pow_zero]
+    · rw [dite_eq_right hjK]
 
 theorem restrictFun_invProd (hIJ : I ⊆ J) (a : Fin (N + 1) → ℕ) (ha : ∀ j ∉ I, a j = 0) :
     restrictFun (inf_le_inf_right (pullbackChart φ i₀) (interI_anti φ hIJ) : Wop φ J i₀ ≤ Wop φ I i₀) (invProd φ I i₀ a)
@@ -1041,8 +1036,8 @@ theorem restrictFun_invProd (hIJ : I ⊆ J) (a : Fin (N + 1) → ℕ) (ha : ∀ 
   rw [invProd_eq_prod_dite φ (subset_refl I) a ha, invProd_eq_prod_dite φ hIJ a ha, map_prod]
   refine Finset.prod_congr rfl fun j _ => ?_
   by_cases hjI : j ∈ I
-  · rw [dif_pos hjI, dif_pos hjI, map_pow, restrictFun_restrictFun]
-  · rw [dif_neg hjI, dif_neg hjI, map_one]
+  · rw [dite_eq_left hjI, dite_eq_left hjI, map_pow, restrictFun_restrictFun]
+  · rw [dite_eq_right hjI, dite_eq_right hjI, map_one]
 
 theorem secIncl_mk (hIJ : I ⊆ J) (x : ProjSpaceCech.GradedModule.Frac ((twistGradedModule φ π).shift (m : ℤ)) I) :
     ProjSpaceCech.GradedModule.secIncl ((twistGradedModule φ π).shift (m : ℤ)) hIJ (ProjSpaceCech.GradedModule.sec.mk _ I x)
@@ -1093,9 +1088,9 @@ theorem invProd_change (a : Fin (N + 1) → ℕ) (ha : ∀ j ∉ I, a j = 0) :
     ← Finset.prod_pow_eq_pow_sum, ← Finset.prod_mul_distrib]
   refine Finset.prod_congr rfl fun j _ => ?_
   by_cases hj : j ∈ I
-  · rw [dif_pos hj, dif_pos hj, map_pow, map_pow, restrictFun_restrictFun, restrictFun_restrictFun, ← mul_pow,
+  · rw [dite_eq_left hj, dite_eq_left hj, map_pow, map_pow, restrictFun_restrictFun, restrictFun_restrictFun, ← mul_pow,
       frameUnit_cocycle_of_le φ j i₁ i₀]
-  · rw [dif_neg hj, dif_neg hj, map_one, map_one, ha j hj, pow_zero, mul_one]
+  · rw [dite_eq_right hj, dite_eq_right hj, map_one, map_one, ha j hj, pow_zero, mul_one]
 
 theorem Psi_eq_of_mem : Psi φ π m hi₀ (I := I) = Psi φ π m hi₁ := by
   refine LinearMap.ext fun s => ?_
@@ -1313,7 +1308,7 @@ theorem chainMapBackward_apply (i : ℕ) (g : (ProjSpace.twist π φ m).cochain 
 def chainEquiv (i : ℕ) :
     ProjSpaceCech.GradedModule.cochain ((ProjSpace.twistGradedModule φ π).shift (m : ℤ)) i
       ≃ₗ[A] (ProjSpace.twist π φ m).cochain (ProjSpace.stdCoverPullback φ) i := by
-  refine LinearEquiv.ofLinear (chainFwd φ π m i) (chainMapBackward φ π m i) ?_ ?_
+  refine LinearEquiv.ofLinearMap (chainFwd φ π m i) (chainMapBackward φ π m i) ?_ ?_
   · refine LinearMap.ext fun g => funext fun s => ?_
     rw [LinearMap.comp_apply, chainFwd_apply, chainMapBackward_apply, LinearEquiv.apply_symm_apply, LinearMap.id_apply]
     show ProjSpace.twistRes π φ m (inter_eq φ i s).le (ProjSpace.twistRes π φ m (inter_eq φ i s).ge (g s)) = g s
@@ -1405,7 +1400,7 @@ theorem exists_forall_subsingleton_HSucc_twist (hπ : φ ≫ ProjSpace.π A N = 
   have h1 : Subsingleton (ProjSpaceCech.GradedModule.H (M'.shift (m : ℤ)) (i + 1)) :=
     hd₀ (m : ℤ) (by omega) (i + 1) (by omega)
   have hbij := ProjSpaceCech.GradedModule.Hom.cohomologyMap_bijective_of_saturated (ψ.shift (m : ℤ)) hinj (sat_shift φ π ψ hsat m) (i + 1)
-  haveI h2 : Subsingleton (ProjSpaceCech.GradedModule.H ((ProjSpace.twistGradedModule φ π).shift (m : ℤ)) (i + 1)) :=
+  have h2 : Subsingleton (ProjSpaceCech.GradedModule.H ((ProjSpace.twistGradedModule φ π).shift (m : ℤ)) (i + 1)) :=
     hbij.2.subsingleton
   obtain ⟨e⟩ := AlgebraicGeometry.ProjSpace.Pack.nonempty_H_equiv_HSucc φ π m i
   exact e.symm.toEquiv.subsingleton

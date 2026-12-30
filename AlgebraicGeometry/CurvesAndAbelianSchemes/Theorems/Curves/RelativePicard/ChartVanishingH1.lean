@@ -1,73 +1,14 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.DivisorClassGroup
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.AdelicIndex
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.CurveModel
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.PlacesOfOpen
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.CechSectionsOfDivisor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothCurves.AffineSectionsIntersection
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.Places.ValuationSubringAdicValuation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.Repartitions
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.IsCurveOver
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoChartCech
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoAffineOpenCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicGeometry.TwoChartCechSections
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.CechCohomology.DivisorSheafComparison
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothCurves.PlacesOfOpenCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothProper.NotAffine
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothCurves.FunctionFieldIsCurve
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothCurves.FunctionFieldFinitelyGenerated
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.FunctionFields.ConstantsOfRationalPlace
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RiemannRoch.StichtenothGenusExists
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.Repartitions.IndexOfSpecialtyCohomology
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RiemannRoch.IndexOfSpecialtyFormula
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.CechCohomology.RiemannRoch
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.Monoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.IdealSheafModule
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.TensorPowerBasic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionsTensor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.InvertibleSheaf.DivisorPresentation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.LineBundles.PresentationsLinearlyEquivalent
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.ExistsFrame
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.TensorProduct
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.Tensor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothCurves.ClosedPointOfPlace
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.RelativeCartierDivisor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RiemannRochSpace.DimensionAddPrincipal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.InvertibleSheaf.PrincipalDivisorPointPower
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleIdealSheaves.SectionKernelInvertible
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleIdealSheaves.Power
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleIdealSheaves.ModuleInvertible
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleIdealSheaves.InverseModuleInvertible
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.IdealSheafModuleMaps
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothCurves.IsomorphicFunctionFieldIsCurve
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.TwoAffineOpenCover.CohomologyOfIso
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleIdealSheaves.InverseModuleProduct
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleIdealSheaves.ModuleProduct
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IdealSheaves.ComapProduct
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleIdealSheaves.InverseModulePullback
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleIdealSheaves.PullbackComparison
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.AlgebraicallyTrivial
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.ThetaBundle
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.ChartSections
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CartierDivisors.RelativeEffective
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CartierDivisors.SumOfPoints
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Schemes.SmoothProperCurve
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.AbelJacobiFamily
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RelativePicard.SectionTwistBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RelativeCartierDivisors.IdealInvertible
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RelativePicard.FibreCohomologyFieldExtension
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RelativePicard.AlgebraicEquivalenceEulerCharacteristic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RelativePicard.SectionTwistFibreCohomology
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.TwoAffineOpenCover.GlobalSectionsH0
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RelativeCartierDivisors.EulerZeroSchemeOfSection
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RelativeCartierDivisors.SumOfPointsAlgebraicallyClosed
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IdealSheaves.GraphIdealProductPullback
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.TwoAffineOpenCover.StructureSheafCohomologyRank
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothCurves.TwoAffineOpenCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothCurves.AffineOpenContainingFiniteSet
 section
 namespace FermatProofs.S_AlgebraicCurve_exists_placeEquiv_ord_eq_and_ell_mapDomain_eq
 
@@ -361,7 +302,7 @@ noncomputable def φ (U : X.Opens) : Γ(OU X, U) →+ (X.functionField : Type u)
 
 theorem φ_apply (U : X.Opens) [h : Nonempty U] (m : Γ(OU X, U)) :
     φ U m = (X.germToFunctionField U).hom (show Γ(X, U) from m) := by
-  simp only [φ, dif_pos h]
+  simp only [φ, dite_eq_left h]
   rfl
 
 theorem φ_nat {U V : X.Opens} (h : V ≤ U) [Nonempty U] [Nonempty V] (m : Γ(OU X, U)) :
@@ -384,7 +325,7 @@ theorem φ_injective (U : X.Opens) [Nonempty U] : Function.Injective (φ (X := X
 theorem range_φ [SmoothOfRelativeDimension 1 x] (U : X.Opens) (hU : IsAffineOpen U) [Nonempty U] :
     letI := (baseToFunctionField x).toAlgebra
     Set.range (φ (X := X) U) = (lSpaceOn (placesOf x U) (0 : Divisor K X.functionField) : Set X.functionField) := by
-  letI := (baseToFunctionField x).toAlgebra
+  let := (baseToFunctionField x).toAlgebra
   have hsec := range_algebraMap_functionField_eq_iInf_of_isAffineOpen x U hU
   ext f
   have h1 : f ∈ Set.range (φ (X := X) U) ↔ f ∈ (algebraMap Γ(X, U) X.functionField).range := by
@@ -425,12 +366,12 @@ theorem AlgebraicGeometry.Scheme.Modules.exists_unit_range_eq_lSpaceOn_zero'
       (∀ U : X.Opens, IsAffineOpen U → Nonempty U →
           Set.range (φ U) = (AlgebraicCurve.lSpaceOn (AlgebraicCurve.placesOf x U)
             (0 : AlgebraicCurve.Divisor K X.functionField) : Set X.functionField)) := by
-  letI := (AlgebraicCurve.baseToFunctionField x).toAlgebra
+  let := (AlgebraicCurve.baseToFunctionField x).toAlgebra
   refine ⟨fun U => φ U, fun U _ m => φ_apply U m, ?_, fun U _ a m => φ_smul U a m,
-    fun U hU => by haveI := hU; exact φ_injective U, fun U hU hne => by haveI := hne; exact range_φ x U hU⟩
+    fun U hU => by have := hU; exact φ_injective U, fun U hU hne => by have := hne; exact range_φ x U hU⟩
   intro U V h hV m
-  haveI := hV
-  haveI : Nonempty U := let ⟨⟨z, hz⟩⟩ := hV; ⟨⟨z, h hz⟩⟩
+  have := hV
+  have : Nonempty U := let ⟨⟨z, hz⟩⟩ := hV; ⟨⟨z, h hz⟩⟩
   exact φ_nat h m
 
 open AlgebraicGeometry.Scheme.Modules.UnitSheafFunctionField in
@@ -506,7 +447,7 @@ theorem ne_top_of_isAffineOpen_of_not_isAffine {C : Scheme.{u}} (hC : ¬ IsAffin
   intro h
   apply hC
   have hT : IsAffineOpen (⊤ : C.Opens) := h ▸ hU
-  haveI : IsAffine (⊤ : C.Opens) := hT
+  have : IsAffine (⊤ : C.Opens) := hT
   exact IsAffine.of_isIso C.topIso.inv
 
 theorem finrank_H0_H1_sectionsOf_of_range_eq_lSpaceOn'
@@ -529,10 +470,10 @@ theorem finrank_H0_H1_sectionsOf_of_range_eq_lSpaceOn'
       Module.finrank K (𝒱.sectionsOf x M).H1 = indexOfSpecialty D ∧
       (Module.finrank K (𝒱.sectionsOf x M).H0 : ℤ) - Module.finrank K (𝒱.sectionsOf x M).H1
         = Divisor.degree D + 1 - functionFieldGenus K X.functionField := by
-  letI := (baseToFunctionField x).toAlgebra
-  haveI hcurve : IsCurveOver K X.functionField :=
+  let := (baseToFunctionField x).toAlgebra
+  have hcurve : IsCurveOver K X.functionField :=
     isCurveOver_of_isIntegral_of_smoothOfRelativeDimension_one x (RingEquiv.refl _) (fun _ => rfl)
-  haveI : Algebra.EssFiniteType K X.functionField := essFiniteType_functionField x
+  have : Algebra.EssFiniteType K X.functionField := essFiniteType_functionField x
   have hNA := not_isAffine_of_isProper_of_smoothOfRelativeDimension_one x
   have hne0 : 𝒱.U0 ≠ ⊤ := ne_top_of_isAffineOpen_of_not_isAffine hNA 𝒱.isAffineOpen_U0
   have hne1 : 𝒱.U1 ≠ ⊤ := ne_top_of_isAffineOpen_of_not_isAffine hNA 𝒱.isAffineOpen_U1
@@ -557,11 +498,11 @@ theorem finrank_H0_H1_sectionsOf_of_range_eq_lSpaceOn'
   obtain ⟨hcov, hS0, hS1⟩ :=
     placesOf_union_eq_univ_of_sup_eq_top x 𝒱.U0 𝒱.U1 𝒱.sup_eq_top hne0 hne1
   obtain ⟨v₀, hv₀⟩ := hS0
-  haveI : Nonempty (Place K X.functionField) := ⟨v₀⟩
+  have : Nonempty (Place K X.functionField) := ⟨v₀⟩
   have hC : ConstantsAreBase K X.functionField :=
     constantsAreBase_of_deg_eq_one v₀ (IsCurveOver.deg_eq_one_of_isAlgClosed v₀)
   obtain ⟨-, hL0, γ, D₀, hγ⟩ := stichtenothGenusExists_of_isCurveOver hC
-  haveI := hL0
+  have := hL0
 
   obtain ⟨⟨e0⟩, ⟨e1⟩⟩ :=
     nonempty_linearEquiv_cechH0_and_cechH1_sectionsOf_of_range_eq_lSpaceOn 𝒱 x h0 h1 M D φ hnat
@@ -573,8 +514,8 @@ theorem finrank_H0_H1_sectionsOf_of_range_eq_lSpaceOn'
     rw [ell_zero_eq_one_of_constantsAreBase hC, map_zero, indexOfSpecialty_eq_finrank_H1] at h0
     change (Module.finrank K (H1 (0 : Divisor K X.functionField)) : ℤ) = γ
     omega
-  haveI : Module.Finite K ↥(cechH0 (placesOf x 𝒱.U0) (placesOf x 𝒱.U1) D) := hfin0
-  haveI : Module.Finite K (cechH1 (placesOf x 𝒱.U0) (placesOf x 𝒱.U1) D) := hfin1
+  have : Module.Finite K ↥(cechH0 (placesOf x 𝒱.U0) (placesOf x 𝒱.U1) D) := hfin0
+  have : Module.Finite K (cechH1 (placesOf x 𝒱.U0) (placesOf x 𝒱.U1) D) := hfin1
   refine ⟨Module.Finite.equiv e0.symm, Module.Finite.equiv e1.symm, ?_, ?_, ?_⟩
   · rw [e0.finrank_eq, hrk0]
   · rw [e1.finrank_eq, hrk1]
@@ -908,12 +849,12 @@ theorem adicValuation_alg_le_one (W : X.Opens) (y : X) (hyW : y ∈ W) (hy : IsC
     letI := (baseToFunctionField x).toAlgebra
     haveI : Nonempty W := ⟨⟨y, hyW⟩⟩
     v.adicValuation (alg W a) ≤ 1 := by
-  letI := (baseToFunctionField x).toAlgebra
-  haveI : Nonempty W := ⟨⟨y, hyW⟩⟩
+  let := (baseToFunctionField x).toAlgebra
+  have : Nonempty W := ⟨⟨y, hyW⟩⟩
 
   obtain ⟨W', hW'aff, hyW', hW'W⟩ :=
     (Opens.isBasis_iff_nbhd.mp X.isBasis_affineOpens) hyW
-  haveI : Nonempty W' := ⟨⟨y, hyW'⟩⟩
+  have : Nonempty W' := ⟨⟨y, hyW'⟩⟩
   rw [← toFunctionField_structureRes hW'W a]
   apply (Place.mem_iff_adicValuation_le_one v).mp
   have hmem : alg W' (rO hW'W a) ∈ (algebraMap Γ(X, W') X.functionField).range := ⟨rO hW'W a, rfl⟩
@@ -995,7 +936,7 @@ theorem exists_forall_tensorSections_eq_mul
   obtain ⟨U₁, s₁, hη₁, hs₁⟩ := hL.exists_isFrameOn (genericPoint X)
   obtain ⟨U₂, t₂, hη₂, ht₂⟩ := hL'.exists_isFrameOn (genericPoint X)
   let V : X.Opens := U₁ ⊓ U₂
-  haveI : Nonempty V := ⟨⟨genericPoint X, hη₁, hη₂⟩⟩
+  have : Nonempty V := ⟨⟨genericPoint X, hη₁, hη₂⟩⟩
   let s₀ : Γ(L, V) := rM L inf_le_left s₁
   let t₀ : Γ(L', V) := rM L' inf_le_right t₂
   have hs₀ : IsFrameOn s₀ V := (hs₁.map (homOfLE (inf_le_left : V ≤ U₁))).mono inf_le_left
@@ -1010,7 +951,7 @@ theorem exists_forall_tensorSections_eq_mul
   refine ⟨φ'' V (tensorSections s₀ t₀) / (φ V s₀ * φ' V t₀), div_ne_zero hφst (mul_ne_zero hφs hφt), ?_⟩
   intro U hU s t
   let W : X.Opens := U ⊓ V
-  haveI : Nonempty W := nonempty_inf U V
+  have : Nonempty W := nonempty_inf U V
 
   obtain ⟨a, ha⟩ := (hs₀ (inf_le_right : W ≤ V) inf_le_right).2 (rM L (inf_le_left : W ≤ U) s)
   obtain ⟨b, hb⟩ := (ht₀ (inf_le_right : W ≤ V) inf_le_right).2 (rM L' (inf_le_left : W ≤ U) t)
@@ -1077,7 +1018,7 @@ theorem AlgebraicGeometry.Scheme.Modules.isPrincipal_sub_sub_of_presentations_te
     letI := (AlgebraicCurve.baseToFunctionField x).toAlgebra
     AlgebraicCurve.Divisor.IsPrincipal (D'' - D - D') := by
   classical
-  letI := (AlgebraicCurve.baseToFunctionField x).toAlgebra
+  let := (AlgebraicCurve.baseToFunctionField x).toAlgebra
 
   obtain ⟨E, ψ, e1, e2, e3, e4, e5⟩ := Scheme.Modules.IsInvertible.exists_divisor_range_eq_lSpaceOn x L hL
   obtain ⟨E', ψ', e1', e2', e3', e4', e5'⟩ := Scheme.Modules.IsInvertible.exists_divisor_range_eq_lSpaceOn x L' hL'
@@ -1094,7 +1035,7 @@ theorem AlgebraicGeometry.Scheme.Modules.isPrincipal_sub_sub_of_presentations_te
     obtain ⟨U₂, t₂, hy₂, ht₂⟩ := hL'.exists_isFrameOn y
     let W : X.Opens := U₁ ⊓ U₂
     have hyW : y ∈ W := ⟨hy₁, hy₂⟩
-    haveI : Nonempty W := ⟨⟨y, hyW⟩⟩
+    have : Nonempty W := ⟨⟨y, hyW⟩⟩
     let s : Γ(L, W) := rM L inf_le_left s₁
     let t : Γ(L', W) := rM L' inf_le_right t₂
     have hs : IsFrameOn s W := (hs₁.map (homOfLE (inf_le_left : W ≤ U₁))).mono inf_le_left
@@ -1123,7 +1064,7 @@ theorem AlgebraicGeometry.Scheme.Modules.isPrincipal_sub_sub_of_presentations_te
   have hsec : ∀ {M : X.Modules}, Scheme.Modules.IsInvertible M → ∃ (U : X.Opens) (m : Γ(M, U)), m ≠ 0 := by
     intro M hM
     obtain ⟨U, s, hη, hs⟩ := hM.exists_isFrameOn (genericPoint X)
-    haveI : Nonempty U := ⟨⟨_, hη⟩⟩
+    have : Nonempty U := ⟨⟨_, hη⟩⟩
     exact ⟨U, s, IsFrameOn.ne_zero_of_nontrivial hs⟩
 
   obtain ⟨-, -, -, -, hP1⟩ := Scheme.Modules.exists_eq_mul_and_eq_add_ord_of_presentations x L D E φ ψ
@@ -1304,7 +1245,7 @@ theorem IsPresentation.of_iso {L L' : X.Modules} (e : L ≅ L')
     rw [Scheme.Modules.Hom.app_smul]
     exact h.smul U a _
   · exact (h.inj U hU).comp (ConcreteCategory.bijective_of_isIso (Scheme.Modules.Hom.app e.hom U)).1
-  · letI := (baseToFunctionField x).toAlgebra
+  · let := (baseToFunctionField x).toAlgebra
     have hs : Function.Surjective (Scheme.Modules.Hom.app e.hom U) :=
       (ConcreteCategory.bijective_of_isIso (Scheme.Modules.Hom.app e.hom U)).2
     show Set.range (φ' U ∘ (Scheme.Modules.Hom.app e.hom U)) = _
@@ -1365,7 +1306,7 @@ theorem IsPresentation.isPrincipal_sub_of_iso {L L' : X.Modules} (e : L ≅ L')
     (h : IsPresentation x L D φ) (h' : IsPresentation x L' D' φ') :
     letI := (baseToFunctionField x).toAlgebra
     Divisor.IsPrincipal (D - D') := by
-  letI := (baseToFunctionField x).toAlgebra
+  let := (baseToFunctionField x).toAlgebra
   obtain ⟨φ₀, h₀⟩ := exists_isPresentation_unit x
   have hL' : Scheme.Modules.IsInvertible L' := isInvertible_of_iso e hL
   have key := IsPresentation.isPrincipal_tensor x hL' (Scheme.Modules.isInvertible_unit X) h' h₀
@@ -1382,7 +1323,7 @@ theorem IsPresentation.isPrincipal_of_unit
     (h : IsPresentation x (𝟙_ X.Modules) D φ) :
     letI := (baseToFunctionField x).toAlgebra
     Divisor.IsPrincipal D := by
-  letI := (baseToFunctionField x).toAlgebra
+  let := (baseToFunctionField x).toAlgebra
   obtain ⟨φ₀, h₀⟩ := exists_isPresentation_unit x
   have h1 : Scheme.Modules.IsInvertible (𝟙_ X.Modules) := Scheme.Modules.isInvertible_unit X
   have key := IsPresentation.isPrincipal_tensor x h1 h1 h h₀ (h₀.of_iso (λ_ (𝟙_ X.Modules)))
@@ -1493,7 +1434,7 @@ theorem solution
             ((Module.finrank k (𝒱.sectionsOf M.toBase (𝟙_ M.C.Modules)).H0 : ℤ) -
               Module.finrank k (𝒱.sectionsOf M.toBase (𝟙_ M.C.Modules)).H1) = Divisor.degree D) := by
   classical
-  letI := M.functionFieldAlgebra
+  let := M.functionFieldAlgebra
 
   obtain ⟨π, hπ1, -, -, hπ4, hπ5, hπ6⟩ :=
     AlgebraicCurve.exists_placeEquiv_ord_eq_and_ell_mapDomain_eq M.functionFieldAlgEquiv
@@ -1508,7 +1449,7 @@ theorem solution
   let cl : M.C.Modules → Pic k F := fun L =>
     if hL : Scheme.Modules.IsInvertible L then QuotientAddGroup.mk (Finsupp.mapDomain π.symm (Dp L hL)) else 0
   have hcl : ∀ (L : M.C.Modules) (hL : Scheme.Modules.IsInvertible L),
-      cl L = QuotientAddGroup.mk (Finsupp.mapDomain π.symm (Dp L hL)) := fun L hL => dif_pos hL
+      cl L = QuotientAddGroup.mk (Finsupp.mapDomain π.symm (Dp L hL)) := fun L hL => dite_eq_left hL
   have htr : ∀ {E : Divisor k M.C.functionField}, Divisor.IsPrincipal E →
       Finsupp.mapDomain π.symm E ∈ Divisor.principal (K := k) (F := F) :=
     fun hE => isPrincipal_mapDomain_symm π hπ6 hE
@@ -1733,7 +1674,7 @@ theorem model_case (M : CurveModel K F) {a b : ℕ} (P : Fin a → Pt M) (Q : Fi
         ((∏ m, (P m).1.ker).invModule ⊗ (∏ j, (Q j).1.ker).module)).H0 =
       ell ((∑ m, Finsupp.single (M.pointEquivPlace (P m)) (1 : ℤ)) -
            ∑ j, Finsupp.single (M.pointEquivPlace (Q j)) (1 : ℤ)) := by
-  haveI : IsCurveOver K F :=
+  have : IsCurveOver K F :=
     isCurveOver_of_ringEquiv_functionField_of_isIntegral_of_smoothOfRelativeDimension_one
       M.toBase M.functionFieldEquiv M.functionFieldEquiv_algebraMap
   obtain ⟨cl, h_iso, h_tensor, -, h_ker, h_coh⟩ := CurveModel.exists_divisorClassMap M
@@ -1793,7 +1734,7 @@ theorem solution
   have hcQinv : ((∏ j, (Q j).1.ker).comap e.hom).IsInvertible := by rw [hcQ]; exact hIQ'
 
   obtain ⟨i1⟩ := Scheme.IdealSheafData.IsInvertible.nonempty_pullback_invModule_iso e.hom hIP hcPinv
-  haveI := Scheme.IdealSheafData.IsInvertible.isIso_pullbackModuleComparison e.hom hIQ hcQinv
+  have := Scheme.IdealSheafData.IsInvertible.isIso_pullbackModuleComparison e.hom hIQ hcQinv
   have eN : ((∏ m, (P' m).1.ker).invModule ⊗ (∏ j, (Q' j).1.ker).module) ≅
       (Scheme.Modules.pullback e.hom).obj ((∏ m, (P m).1.ker).invModule ⊗ (∏ j, (Q j).1.ker).module) :=
     eqToIso (by rw [hcP, hcQ]) ≪≫
@@ -1804,8 +1745,8 @@ theorem solution
     Scheme.TwoAffineOpenCover.exists_linearEquiv_sectionsOf_of_iso M.toBase x e he 𝒱 _ _ eN
   obtain ⟨hfin0, hfin1, hrank⟩ := model_case M P' Q' 𝒱₀
   refine ⟨?_, ?_, ?_⟩
-  · haveI := hfin0; exact Module.Finite.equiv f0
-  · haveI := hfin1; exact Module.Finite.equiv f1
+  · have := hfin0; exact Module.Finite.equiv f0
+  · have := hfin1; exact Module.Finite.equiv f1
   · rw [← f0.finrank_eq]; exact hrank
 end S_AlgebraicCurve_CurveModel_finrank_H0_sectionsOf_invModule_prod_ker_tensor_module_prod_ker_eq_ell
 end FermatProofs
@@ -2104,10 +2045,10 @@ theorem geom
       Subsingleton (𝒲.sectionsOf (fibreAt c t s) (fibreModule c t s
         (L.L ⊗ (sectionTwist c ε t r ⊗ ((Dγ i).pullbackAlong t (Category.comp_id t)).idealModule)))).H1 := by
 
-  haveI : IsSeparated c := inferInstance
-  haveI : IsIntegral (pullback c (s ≫ t)) :=
+  have : IsSeparated c := inferInstance
+  have : IsIntegral (pullback c (s ≫ t)) :=
     GeometricallyIntegral.geometrically_isIntegral _ _ _ (.of_hasPullback c (s ≫ t))
-  haveI : IsProper (pullback.snd c (s ≫ t)) := inferInstance
+  have : IsProper (pullback.snd c (s ≫ t)) := inferInstance
   let φ : pullback (pullback.snd c t) s ≅ pullback c (s ≫ t) := fibreIso c t s (s ≫ t) rfl
 
   obtain ⟨U, V, hU, hV, hUV, hsup⟩ := AlgebraicCurve.exists_isAffineOpen_sup_eq_top (pullback.snd c (s ≫ t))
@@ -2144,7 +2085,7 @@ theorem geom
   have h0Y : Module.finrank K (𝒱.sectionsOf (pullback.snd c (s ≫ t)) (LY ⊗ TwY)).H0 = r + 1 - g :=
     f0.finrank_eq.symm.trans hf0
   have h1Y : Module.finrank K (𝒱.sectionsOf (pullback.snd c (s ≫ t)) (LY ⊗ TwY)).H1 = 0 := by
-    haveI : Subsingleton (𝒱.sectionsOf (pullback.snd c (s ≫ t)) (LY ⊗ TwY)).H1 :=
+    have : Subsingleton (𝒱.sectionsOf (pullback.snd c (s ≫ t)) (LY ⊗ TwY)).H1 :=
       Equiv.subsingleton f1.symm.toEquiv
     exact Module.finrank_zero_of_subsingleton
 
@@ -2171,7 +2112,7 @@ theorem geom
   obtain ⟨Pt, hPt, hDI⟩ := RelEffCartierDiv.exists_I_eq_prodKerGraph_of_isAlgClosed D
 
   obtain ⟨F, instF, instA, M, e, he, -, hch⟩ := hγ K (s ≫ t)
-  haveI : IsCurveOver K F :=
+  have : IsCurveOver K F :=
     isCurveOver_of_ringEquiv_functionField_of_isIntegral_of_smoothOfRelativeDimension_one
       M.toBase M.functionFieldEquiv M.functionFieldEquiv_algebraMap
   have hpt : ∀ m : Fin r, (graphOver c (Pt m) (hPt m) ≫ e.inv) ≫ M.toBase = 𝟙 _ := fun m => by
@@ -2179,7 +2120,7 @@ theorem geom
   have heff : ∀ v : Place K F, 0 ≤ (∑ m : Fin r, Finsupp.single (M.pointEquivPlace ⟨graphOver c (Pt m) (hPt m) ≫ e.inv, hpt m⟩) (1 : ℤ)) v := by
     classical
     intro v
-    rw [Finsupp.finset_sum_apply]
+    rw [Finsupp.finsetSum_apply]
     refine Finset.sum_nonneg fun m _ => ?_
     rw [Finsupp.single_apply]
     split_ifs
@@ -2252,7 +2193,7 @@ theorem geom
   obtain ⟨⟨k0⟩, ⟨k1⟩⟩ := nonempty_linearEquiv_of_iso (pullback.snd c (s ≫ t)) 𝒱' eMN
   have hM0 : Module.finrank K (𝒱'.sectionsOf (pullback.snd c (s ≫ t)) (LY ⊗ Nc)).H0 = 1 :=
     k0.finrank_eq.trans hrk
-  haveI hyp211 : Module.Finite K (𝒱'.sectionsOf (pullback.snd c (s ≫ t)) (LY ⊗ Nc)).H1 :=
+  have hyp211 : Module.Finite K (𝒱'.sectionsOf (pullback.snd c (s ≫ t)) (LY ⊗ Nc)).H1 :=
     Module.Finite.equiv k1.symm
 
   have hχc := IsAlgEquivZero.eulerChar_sectionsOf_tensor_eq (pullback.snd c (s ≫ t)) 𝒱' LY Nc hLY hNc hAEZ
@@ -2301,7 +2242,7 @@ theorem solution
   obtain ⟨i, hi⟩ := geom R c ε n g r hgr hg γ hγ Dγ hDγ hχ t L hL (AlgebraicClosure k)
     (Scheme.TwoAffineOpenCover.specMap k (AlgebraicClosure k) ≫ s)
   refine ⟨i, fun 𝒲 => ?_⟩
-  haveI : IsSeparated c := inferInstance
+  have : IsSeparated c := inferInstance
   have hσ : rigSection c t ε ≫ pullback.snd c t = 𝟙 _ := pullback.lift_snd _ _ _
   have hTw : Scheme.Modules.IsInvertible (sectionTwist c ε t r) :=
     ((Scheme.Hom.isInvertible_ker_of_comp_eq_id (rigSection c t ε) hσ).pow r).isInvertible_invModule

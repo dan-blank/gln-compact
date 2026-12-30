@@ -1,10 +1,4 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.HilbertFunctor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CommutativeAlgebra.MacaulayPower
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.MacaulayGrowth.HilbertFunctionOfMaximalGrowth
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.MacaulayGrowth.MacaulayBound
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.MacaulayGrowth.MonomialIdealMaximalGrowth
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_MvPolynomial_forall_finrank_piece_succ_eq_macaulayPow_of_finrank_piece_succ_eq_macaulayPow
 
@@ -299,7 +293,7 @@ theorem finrank_piece_eq_card (K : Type) [Field K] (J : Ideal (MvPolynomial (Fin
   let φ : ↥V →ₗ[K] (↥D → K) :=
     { toFun := fun p m => coeff m.1 p.1
       map_add' := fun p q => by ext m; simp [coeff]
-      map_smul' := fun c p => by ext m; simp [coeff_smul] }
+      map_smul' := fun c p => by ext m; simp }
   have hφ : ∀ (p : ↥V) (m : ↥D), φ p m = coeff m.1 p.1 := fun _ _ => rfl
 
   have hker : LinearMap.ker φ = Submodule.comap V.subtype (J.restrictScalars K) := by
@@ -321,7 +315,7 @@ theorem finrank_piece_eq_card (K : Type) [Field K] (J : Ideal (MvPolynomial (Fin
     rw [Finset.sum_eq_single m']
     · simp
     · intro m _ hm
-      rw [if_neg]
+      rw [ite_eq_right]
       exact fun h => hm (Subtype.ext h)
     · intro h; exact absurd (Finset.mem_univ _) h
   have e₁ : piece J e ≃ₗ[K] (↥D → K) :=
@@ -367,7 +361,7 @@ theorem finrank_piece_le (K : Type) [Field K] (J : Ideal (MvPolynomial (Fin (n +
     rw [Submodule.restrictScalars_bot, Submodule.comap_bot, Submodule.ker_subtype]
   let e₀ : piece (⊥ : Ideal (MvPolynomial (Fin (n + 1)) K)) e ≃ₗ[K] ↥V := Submodule.quotEquivOfEqBot _ hbot
   have hV : Module.finrank K ↥V = (n + e).choose n := by rw [← e₀.finrank_eq, h0]
-  haveI : Module.Finite K ↥V :=
+  have : Module.Finite K ↥V :=
     Module.finite_of_finrank_pos (by rw [hV]; exact Nat.choose_pos (by omega))
   rw [← hV]
   exact Submodule.finrank_quotient_le _

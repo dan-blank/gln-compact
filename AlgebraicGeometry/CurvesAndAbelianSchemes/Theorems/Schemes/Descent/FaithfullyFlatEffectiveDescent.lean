@@ -1,23 +1,12 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.CanonicalMapToProj
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.ProjPresentation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SectionRing.Dehomogenization
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.UnionMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SectionRing.SectionExtension
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SectionRing.PowerKillsVanishingSection
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SectionRing.NilpotentOfEmptyBasicOpen
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SectionRing.BasicOpenPreimageAffine
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SectionRing.CanonicalToProjCompProjMap
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SectionRing.CanonicalToProjCommSquare
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Proj.BasicOpenMul
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.SectionRing
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SectionRing.Existence
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SectionRing.ProjBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafDescent.EffectiveOfCocycle
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjPresentation.BaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.GradedRings.TensorProductBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Subalgebras.GradingBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SectionRing.BaseChangeIncludeLeft
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SectionRing.BaseChangeIncludeRight
@@ -103,7 +92,7 @@ theorem tmul_one_injective [Module.FaithfullyFlat A B] :
     | add x y hx hy => simp only [map_add, hx, hy]
     | tmul b n => simp [r, g]
   have hinj : Function.Injective (g.lTensor B) := Function.LeftInverse.injective hr
-  letI : AddCommGroup (N ⊗[A] B) := inferInstance
+  let : AddCommGroup (N ⊗[A] B) := inferInstance
   exact (Module.FaithfullyFlat.lTensor_injective_iff_injective A B g).mp hinj
 
 end Defs
@@ -210,11 +199,11 @@ theorem isDescentDatum_canonical : IsDescentDatum B (canonical (A := A) B M₀) 
   right b x := by
     induction x using TensorProduct.induction_on with
     | zero => simp
-    | add x y hx hy => simp only [smul_add, map_add, hx, hy]
+    | add x y hx hy => simp only [map_add, hx, hy]
     | tmul z b' =>
       induction z using TensorProduct.induction_on with
       | zero => simp
-      | add x y hx hy => simp only [smul_add, add_tmul, map_add, hx, hy]
+      | add x y hx hy => simp only [add_tmul, map_add, hx, hy]
       | tmul c m =>
         rw [LinearMap.lTensor_tmul, LinearMap.mulLeft_apply, canonical_tmul, canonical_tmul,
           LinearMap.lTensor_tmul, DistribSMul.toLinearMap_apply, TensorProduct.smul_tmul',
@@ -445,7 +434,7 @@ theorem solution
     apply LinearMap.ext
     intro w
     have key := AlgHom.congr_fun hφcoc w
-    simp only [AlgHom.coe_comp, Function.comp_apply, AlgEquiv.toAlgHom_eq_coe, AlgHom.coe_coe] at key
+    simp only [AlgHom.coe_comp, Function.comp_apply] at key
     simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe]
     rw [← agree_mapR, ← agree_assoc1, ← agree_mapL, ← agree_assoc2, ← agree_commN, ← agree_assoc2s, ← agree_mapR,
       ← agree_assoc1, ← agree_commL]
@@ -499,8 +488,8 @@ theorem solution
         replace hx : x ∈ 𝒜' m := hx
         rw [TensorProduct.mk_apply, LinearMap.baseChange_tmul, hπ]
         by_cases hmn : m = n
-        · subst hmn; rw [if_pos rfl, DirectSum.decompose_of_mem_same 𝒜' hx]
-        · rw [if_neg hmn, DirectSum.decompose_of_mem_ne 𝒜' hx hmn, TensorProduct.tmul_zero]
+        · subst hmn; rw [ite_eq_left rfl, DirectSum.decompose_of_mem_same 𝒜' hx]
+        · rw [ite_eq_right hmn, DirectSum.decompose_of_mem_ne 𝒜' hx hmn, TensorProduct.tmul_zero]
       | zero => simp
       | add y z _ _ hy hz => rw [map_add, hy, hz]; split_ifs <;> simp
       | smul s y _ hy => rw [map_smul, hy]; split_ifs <;> simp
@@ -791,7 +780,7 @@ theorem solution
     exact happ y
   have key : a.resLE (Proj.basicOpen 𝒜 r) (a ⁻¹ᵁ Proj.basicOpen 𝒜 r) le_rfl =
       b.resLE (Proj.basicOpen 𝒜 r) (a ⁻¹ᵁ Proj.basicOpen 𝒜 r) e.le := by
-    haveI : IsAffine (Proj.basicOpen 𝒜 r).toScheme := Proj.isAffineOpen_basicOpen 𝒜 r hr hn
+    have : IsAffine (Proj.basicOpen 𝒜 r).toScheme := Proj.isAffineOpen_basicOpen 𝒜 r hr hn
     apply ext_of_isAffine
     simp only [Scheme.Hom.appTop, Scheme.Hom.resLE_app_top, happLE]
   have e₁ := Scheme.Hom.resLE_comp_ι a (U := Proj.basicOpen 𝒜 r) (V := a ⁻¹ᵁ Proj.basicOpen 𝒜 r) le_rfl
@@ -1274,10 +1263,10 @@ theorem solution
     IsIso (θ ∣_ Proj.basicOpen 𝓡 (τ : R)) := by
   classical
 
-  haveI : IsAffine (Proj.basicOpen 𝓡 (τ : R)) := Proj.isAffineOpen_basicOpen 𝓡 (τ : R) τ.2 hm
-  haveI : IsAffine (θ ⁻¹ᵁ Proj.basicOpen 𝓡 (τ : R)) := isAffineOpen_coverInter
+  have : IsAffine (Proj.basicOpen 𝓡 (τ : R)) := Proj.isAffineOpen_basicOpen 𝓡 (τ : R) τ.2 hm
+  have : IsAffine (θ ⁻¹ᵁ Proj.basicOpen 𝓡 (τ : R)) := isAffineOpen_coverInter
 
-  haveI hι : IsIso (Proj.awayToSection 𝓡 (τ : R)) := by
+  have hι : IsIso (Proj.awayToSection 𝓡 (τ : R)) := by
     rw [← Proj.basicOpenIsoAway_hom 𝓡 (τ : R) τ.2 hm]; infer_instance
 
   have hbij : Function.Bijective (Proj.awayToSection 𝓡 (τ : R) ≫
@@ -1339,7 +1328,7 @@ theorem solution
       show _ • _ = _ • _
       rw [hρ k t, hkt]
   have happLE : IsIso (θ.appLE (Proj.basicOpen 𝓡 (τ : R)) (θ ⁻¹ᵁ Proj.basicOpen 𝓡 (τ : R)) le_rfl) := by
-    haveI : IsIso (Proj.awayToSection 𝓡 (τ : R) ≫
+    have : IsIso (Proj.awayToSection 𝓡 (τ : R) ≫
         θ.appLE (Proj.basicOpen 𝓡 (τ : R)) (θ ⁻¹ᵁ Proj.basicOpen 𝓡 (τ : R)) le_rfl) :=
       (ConcreteCategory.isIso_iff_bijective _).mpr hbij
     exact IsIso.of_isIso_comp_left (Proj.awayToSection 𝓡 (τ : R)) _
@@ -1392,11 +1381,11 @@ theorem solution
     UniversallyClosed θ := by
   obtain ⟨N, 𝔓, h𝔓⟩ := hva
 
-  haveI : UniversallyClosed 𝔓.toProj := by haveI := h𝔓; infer_instance
-  haveI : UniversallyClosed f := by
+  have : UniversallyClosed 𝔓.toProj := by have := h𝔓; infer_instance
+  have : UniversallyClosed f := by
     rw [← 𝔓.toProj_π]; infer_instance
 
-  haveI : UniversallyClosed (θ ≫ (Proj.toSpecZero 𝓡 ≫
+  have : UniversallyClosed (θ ≫ (Proj.toSpecZero 𝓡 ≫
       Spec.map (CommRingCat.ofHom ((GradedRing.projZeroRingHom' 𝓡).comp (algebraMap S R))))) := by
     rw [hθ.comp_toSpecZero]; infer_instance
   exact UniversallyClosed.of_comp_of_isSeparated θ (Proj.toSpecZero 𝓡 ≫
@@ -1449,7 +1438,7 @@ theorem solution
 
   have hcomp : ∃ i : ℕ, (DirectSum.decompose 𝓡 f₀ i : R) ∉ p.asHomogeneousIdeal := by
     by_contra h
-    push_neg at h
+    push Not at h
     apply hf₀p
     rw [← DirectSum.sum_support_decompose 𝓡 f₀]
     exact Ideal.sum_mem _ fun i _ => h i
@@ -1457,7 +1446,7 @@ theorem solution
 
   have hrel : ∃ (j : ℕ) (h : R), 0 < j ∧ h ∈ 𝓡 j ∧ h ∉ p.asHomogeneousIdeal := by
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     apply p.not_irrelevant_le
     intro a ha
     rw [← DirectSum.sum_support_decompose 𝓡 a]
@@ -1570,7 +1559,7 @@ theorem solution
       Scheme.Hom.preimage_top]
 
   have hsurj : Function.Surjective θ.base := by
-    haveI := AlgebraicGeometry.GradedOAlgebra.IsCanonicalToProj.universallyClosed f L R 𝓡 ι hR hL ⟨N, 𝔓, h𝔓⟩ θ hθ
+    have := AlgebraicGeometry.GradedOAlgebra.IsCanonicalToProj.universallyClosed f L R 𝓡 ι hR hL ⟨N, 𝔓, h𝔓⟩ θ hθ
     have hcl : IsClosed (Set.range θ.base) := θ.isClosedMap.isClosed_range
     have hd := AlgebraicGeometry.GradedOAlgebra.IsCanonicalToProj.denseRange f L R 𝓡 ι hR hL ⟨N, 𝔓, h𝔓⟩ θ hθ
     rw [← Set.range_eq_univ, ← hcl.closure_eq, hd.closure_range]
@@ -1657,7 +1646,7 @@ include h₁ h₂ hpre hpow in
 theorem resLE_eq (n : ℕ) (hn : 0 < n) (σ : 𝓡 n) :
     θ₁.resLE (Proj.basicOpen 𝓡 (σ : R)) (θ₁ ⁻¹ᵁ Proj.basicOpen 𝓡 (σ : R)) le_rfl =
       θ₂.resLE (Proj.basicOpen 𝓡 (σ : R)) (θ₁ ⁻¹ᵁ Proj.basicOpen 𝓡 (σ : R)) (by rw [hpre n hn σ]) := by
-  haveI : IsAffine (Proj.basicOpen 𝓡 (σ : R)).toScheme := Proj.isAffineOpen_basicOpen 𝓡 (σ : R) σ.2 hn
+  have : IsAffine (Proj.basicOpen 𝓡 (σ : R)).toScheme := Proj.isAffineOpen_basicOpen 𝓡 (σ : R) σ.2 hn
   apply ext_of_isAffine
   simp only [Scheme.Hom.appTop, Scheme.Hom.resLE_app_top, appLE_eq f L R 𝓡 ι θ₁ θ₂ h₁ h₂ hpre hpow n hn σ]
 
@@ -2237,8 +2226,8 @@ theorem solution
   classical
 
   obtain ⟨N, 𝔓, h𝔓⟩ := hva
-  haveI : IsClosedImmersion 𝔓.toProj := h𝔓
-  haveI : IsProper f' := by rw [← 𝔓.toProj_π]; infer_instance
+  have : IsClosedImmersion 𝔓.toProj := h𝔓
+  have : IsProper f' := by rw [← 𝔓.toProj_π]; infer_instance
   have hva' : Scheme.Modules.ClosedImmersionBySections L' f' := ⟨N, 𝔓, h𝔓⟩
 
   have hincl : (Algebra.TensorProduct.includeLeft : S' →ₐ[S] S' ⊗[S] S').toRingHom = algebraMap S' (S' ⊗[S] S') :=
@@ -2247,13 +2236,13 @@ theorem solution
     rw [← hincl]; exact ha₁
 
   obtain ⟨R', _, _, 𝓡', _, ι', hR'⟩ := AlgebraicGeometry.GradedOAlgebra.exists_isSectionRing f' L' hL'
-  letI : Algebra S R' := ((algebraMap S' R').comp (algebraMap S S')).toAlgebra
-  haveI : IsScalarTower S S' R' := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  let : Algebra S R' := ((algebraMap S' R').comp (algebraMap S S')).toAlgebra
+  have : IsScalarTower S S' R' := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   have hL'' : Scheme.Modules.IsInvertible ((Scheme.Modules.pullback a₁).obj L') := hL'.pullback a₁
   obtain ⟨R'', _, _, 𝓡'', _, ι'', hR''⟩ :=
     AlgebraicGeometry.GradedOAlgebra.exists_isSectionRing f'' ((Scheme.Modules.pullback a₁).obj L') hL''
-  letI : Algebra S R'' := ((algebraMap (S' ⊗[S] S') R'').comp (algebraMap S (S' ⊗[S] S'))).toAlgebra
-  haveI : IsScalarTower S (S' ⊗[S] S') R'' :=
+  let : Algebra S R'' := ((algebraMap (S' ⊗[S] S') R'').comp (algebraMap S (S' ⊗[S] S'))).toAlgebra
+  have : IsScalarTower S (S' ⊗[S] S') R'' :=
     IsScalarTower.of_algebraMap_eq (R := S) (S := S' ⊗[S] S') (A := R'') (fun _ => rfl)
 
   obtain ⟨ϑ₁, hϑ₁deg, hϑ₁, hϑ₁lin, hspan₁, hbij₁⟩ :=
@@ -2288,7 +2277,7 @@ theorem solution
   have hc₀ := AlgebraicGeometry.GradedOAlgebra.isPullback_projMap_of_isBaseChange S' A 𝓐 R' 𝓡' A.val h𝓐 hbcA hirrA
 
   obtain ⟨θ', hθ'⟩ := AlgebraicGeometry.GradedOAlgebra.IsSectionRing.exists_isCanonicalToProj f' L' R' 𝓡' ι' hR' hL' hva'
-  haveI : IsIso θ' := AlgebraicGeometry.GradedOAlgebra.IsCanonicalToProj.isIso f' L' R' 𝓡' ι' hR' hL' hva' θ' hθ'
+  have : IsIso θ' := AlgebraicGeometry.GradedOAlgebra.IsCanonicalToProj.isIso f' L' R' 𝓡' ι' hR' hL' hva' θ' hθ'
   have hva'' : Scheme.Modules.ClosedImmersionBySections ((Scheme.Modules.pullback a₁).obj L') f'' := by
     obtain ⟨𝔓'', -, -, hsq⟩ := AlgebraicGeometry.Scheme.Modules.ProjPresentation.exists_baseChange_of_isPullback ha₁' 𝔓
     exact ⟨N, 𝔓'', MorphismProperty.of_isPullback (P := @IsClosedImmersion) hsq h𝔓⟩
@@ -2300,8 +2289,8 @@ theorem solution
   have hirr₂ := HomogeneousIdeal.irrelevant_le_map_of_forall_le_span_image R' 𝓡' R'' 𝓡'' ϑ₂.toRingHom hϑ₂deg
     (fun n _ => hspan₂ n)
   have hnat₁ : θ'' ≫ Proj.map ({ ϑ₁.toRingHom with map_mem := fun h => hϑ₁deg _ _ h } : 𝓡' →+*ᵍ 𝓡'') hirr₁ = a₁ ≫ θ' := by
-    letI : Algebra S' R'' := ((algebraMap (S' ⊗[S] S') R'').comp (algebraMap S' (S' ⊗[S] S'))).toAlgebra
-    haveI : IsScalarTower S' (S' ⊗[S] S') R'' :=
+    let : Algebra S' R'' := ((algebraMap (S' ⊗[S] S') R'').comp (algebraMap S' (S' ⊗[S] S'))).toAlgebra
+    have : IsScalarTower S' (S' ⊗[S] S') R'' :=
       IsScalarTower.of_algebraMap_eq (R := S') (S := S' ⊗[S] S') (A := R'') (fun _ => rfl)
     let ϑ₁' : R' →ₐ[S'] R'' :=
       { toRingHom := ϑ₁.toRingHom
@@ -2311,11 +2300,11 @@ theorem solution
     exact AlgebraicGeometry.GradedOAlgebra.IsCanonicalToProj.comp_map_eq_comp (S' ⊗[S] S') f' f'' a₁ ha₁' L' hL' _
       (Iso.refl _) R' 𝓡' ι' hR' R'' 𝓡'' ι'' hR'' ϑ₁' hϑ₁deg hϑ₁ hirr₁ θ' hθ' θ'' hθ''
   have hnat₂ : θ'' ≫ Proj.map ({ ϑ₂.toRingHom with map_mem := fun h => hϑ₂deg _ _ h } : 𝓡' →+*ᵍ 𝓡'') hirr₂ = a₂ ≫ θ' := by
-    letI instR : Algebra S' (S' ⊗[S] S') := Algebra.TensorProduct.rightAlgebra
-    letI : Algebra S' R'' :=
+    let instR : Algebra S' (S' ⊗[S] S') := Algebra.TensorProduct.rightAlgebra
+    let : Algebra S' R'' :=
       ((algebraMap (S' ⊗[S] S') R'').comp (Algebra.TensorProduct.includeRight : S' →ₐ[S] S' ⊗[S] S').toRingHom).toAlgebra
 
-    haveI hst := IsScalarTower.of_algebraMap_eq (R := S') (S := S' ⊗[S] S') (A := R'') (fun _ => rfl)
+    have hst := IsScalarTower.of_algebraMap_eq (R := S') (S := S' ⊗[S] S') (A := R'') (fun _ => rfl)
     let ϑ₂' : R' →ₐ[S'] R'' :=
       { toRingHom := ϑ₂.toRingHom
         commutes' := fun s => by

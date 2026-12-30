@@ -1,13 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationPicZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationRosati
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackMonoidalBasic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.GroupObject
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.Polarisation.TheoremOfTheCube
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.LocallyIsomorphicOnBase.Tensor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.LocallyIsomorphicOnBase.Equivalence
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.DualMonoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.PullbackDualMonoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_Polarisation_locIsoOnBase_sliceAt_mumfordBundle_mul_tensor_of_commRing
 attribute [-instance] TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free AlgebraicGeometry.SubalgebraStages.compactSpace_pullback AlgebraicGeometry.SubalgebraStages.quasiSeparatedSpace_pullback AlgebraicGeometry.SubalgebraStages.compactSpace_obj AlgebraicGeometry.SubalgebraStages.quasiSeparatedSpace_obj AlgebraicGeometry.SubalgebraStages.quasiCompact_snd AlgebraicGeometry.SubalgebraStages.isAffineHom_leg AlgebraicGeometry.SubalgebraStages.isAffineHom_trans AlgebraicGeometry.SubalgebraStages.isAffineHom_diagram_map AlgebraicGeometry.SubalgebraStages.quasiSeparated_snd AlgebraicGeometry.SubalgebraStages.isCofiltered_op IsDirectLimit.Module.instDirectLimitCoeLinearMapIdOfOfNonempty AdicCompletion.instIsLocalRingMaximalIdeal AlgebraicGeometry.OModulePresheaf.isScalarTower AlgebraicGeometry.Scheme.OrderedAffineCover.instLinearOrder
@@ -50,7 +43,7 @@ theorem sndPoint_mul (x y : SchemeHomOver t f) :
 theorem left_Fpt_mul_Spt (x : SchemeHomOver t f) :
     letI := L.grpObjOverMk
     (Fpt L t * Spt L t x).left = L.mulRight t x := by
-  letI := L.grpObjOverMk
+  let := L.grpObjOverMk
   have h := L.overHomToSchemeHomOver_mul (pullback.snd f t ≫ t) (Fpt L t) (Spt L t x)
   rw [Fpt, Spt, overHomToSchemeHomOver_schemeHomOverToOverHom, overHomToSchemeHomOver_schemeHomOverToOverHom] at h
   exact congrArg Subtype.val h
@@ -58,7 +51,7 @@ theorem left_Fpt_mul_Spt (x : SchemeHomOver t f) :
 theorem Spt_mul_Spt (x y : SchemeHomOver t f) :
     letI := L.grpObjOverMk
     Spt L t x * Spt L t y = Spt L t (L.mul t x y) := by
-  letI := L.grpObjOverMk
+  let := L.grpObjOverMk
   apply overHomToSchemeHomOver_injective
   rw [L.overHomToSchemeHomOver_mul, Spt, Spt, Spt, overHomToSchemeHomOver_schemeHomOverToOverHom,
     overHomToSchemeHomOver_schemeHomOverToOverHom, overHomToSchemeHomOver_schemeHomOverToOverHom, sndPoint_mul]
@@ -79,7 +72,7 @@ theorem cube (hc : L.IsCommutative) (hA : AbelianSchemePropertyBundle S f)
       (Scheme.Modules.pullback (Fpt L t * Spt L t x).left).obj 𝓛 ⊗
         (Scheme.Modules.pullback (Fpt L t * Spt L t y).left).obj 𝓛 ⊗
           (Scheme.Modules.pullback (Spt L t x * Spt L t y).left).obj 𝓛 ⊗ SliceCorrectionFactor L t 𝓛) := by
-  letI := L.grpObjOverMk
+  let := L.grpObjOverMk
   exact AlgebraicGeometry.Polarisation.nonempty_pullback_mul_mul_tensor_iso_tensor_pullback_one_of_commRing f L hc hA 𝓛 h𝓛
     (Fpt L t) (Spt L t x) (Spt L t y)
 
@@ -132,7 +125,7 @@ end CubeTensorRearrangement
 theorem sliceAt_addMor (z : SchemeHomOver t f) :
     letI := L.grpObjOverMk
     sliceAt f z ≫ addMor f L = (Fpt L t * Spt L t z).left := by
-  letI := L.grpObjOverMk
+  let := L.grpObjOverMk
   rw [left_Fpt_mul_Spt]
   have hψ : sliceAt f z ≫ (pullback.fst f f ≫ f) = pullback.snd f t ≫ t := by
     rw [← Category.assoc, sliceAt, pullback.lift_fst]; exact pullback.condition
@@ -185,7 +178,7 @@ theorem main (hc : L.IsCommutative) (hA : AbelianSchemePropertyBundle S f)
       (Scheme.Modules.pullback (sliceAt f (L.mul t x y))).obj (mumfordBundle f L 𝓛) ⊗
         (Scheme.Modules.pullback (Y (f := f) t).hom).obj
           (Scheme.Modules.dual ((Scheme.Modules.pullback (L.one (𝟙 (Spec (CommRingCat.of S)))).1).obj 𝓛))) := by
-  letI := L.grpObjOverMk
+  let := L.grpObjOverMk
   obtain ⟨e𝓛⟩ := (Scheme.Modules.IsInvertible.dual_monoidalV2 h𝓛).2
   have he : Scheme.Modules.IsInvertible ((Scheme.Modules.pullback (L.one (𝟙 (Spec (CommRingCat.of S)))).1).obj 𝓛) := h𝓛.pullback _
   obtain ⟨eE⟩ := (Scheme.Modules.IsInvertible.dual_monoidalV2 he).2

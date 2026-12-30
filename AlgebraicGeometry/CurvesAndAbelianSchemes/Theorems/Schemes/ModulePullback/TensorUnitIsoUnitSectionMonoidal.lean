@@ -1,12 +1,6 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.PresheafInternalHom
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.MonoidalLocalization
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.PresheafPullbackMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackMonoidalBasic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.TensorPower
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionsTensorBasic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackLocalSection
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_pullbackTensorUnitObjIso_hom_app_pullbackLocalSection_unitSection_monoidalV2
 
@@ -102,7 +96,7 @@ lemma unitSection_eq {Z : Scheme.{u}} (V : Z.Opens) :
 lemma η_pullback_eq : η (Modules.pullback f) =
     (Modules.pullback f).map (ε (Modules.sheafify Y)) ≫ (e f).hom.app (𝟙_ Y.PresheafOfModules) ≫
       η (pullback₀ f ⋙ Modules.sheafify X) := by
-  letI := SheafOfModules.presheafW_isMonoidal Y.sheaf.obj Y.ringCatSheaf.property
+  let := SheafOfModules.presheafW_isMonoidal Y.sheaf.obj Y.ringCatSheaf.property
   have hε : ε (Modules.pullback f) = ε (pullback₀ f ⋙ Modules.sheafify X) ≫
       (e f).inv.app (𝟙_ Y.PresheafOfModules) ≫ (Modules.pullback f).map (η (Modules.sheafify Y)) :=
     Localization.Monoidal.functorMonoidalOfComp_ε (Modules.sheafify Y)

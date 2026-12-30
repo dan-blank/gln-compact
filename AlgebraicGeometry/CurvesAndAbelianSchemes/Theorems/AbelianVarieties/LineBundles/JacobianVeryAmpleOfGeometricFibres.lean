@@ -1,11 +1,5 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionsTensorBasic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackLocalSection
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.FrameOfPullbackFrame
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.FrameOfLinearCombination
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.FramedPolarisedAbelianScheme
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjPresentation.ClosedImmersionOfSpan
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CerednikDrinfeld.FakeEllipticCanonicalPolarization
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CoherentCohomology.SpanningSectionsBaseChange
@@ -13,7 +7,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjPresentati
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveEmbeddings.MorphismFromSections
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjPresentation.BaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.UnionMonoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.BaseChange
 section
 namespace FermatProofs.S_AlgebraicGeometry_isClosedImmersion_of_universallyClosed_of_universallyInjective_of_formallyUnramified
 
@@ -69,8 +62,8 @@ theorem subsingleton_baseChange_kaehler
     (h : (Algebra.TensorProduct.map (IsScalarTower.toAlgHom S A B) (AlgHom.id S k)).toRingHom.FormallyUnramified) :
     Subsingleton ((B ⊗[S] k) ⊗[B] Ω[B⁄A]) := by
   let f := Algebra.TensorProduct.map (IsScalarTower.toAlgHom S A B) (AlgHom.id S k)
-  letI : Algebra (A ⊗[S] k) (B ⊗[S] k) := f.toRingHom.toAlgebra
-  haveI : IsScalarTower A (A ⊗[S] k) (B ⊗[S] k) :=
+  let : Algebra (A ⊗[S] k) (B ⊗[S] k) := f.toRingHom.toAlgebra
+  have : IsScalarTower A (A ⊗[S] k) (B ⊗[S] k) :=
     IsScalarTower.of_algebraMap_eq (R := A) (S := A ⊗[S] k) (A := B ⊗[S] k) (fun a => by
     rw [RingHom.algebraMap_toAlgebra]
     show algebraMap A (B ⊗[S] k) a = f (algebraMap A (A ⊗[S] k) a)
@@ -79,14 +72,14 @@ theorem subsingleton_baseChange_kaehler
     show algebraMap A B a ⊗ₜ[S] (1 : k) = f (a ⊗ₜ 1)
     rw [Algebra.TensorProduct.map_tmul]
     rfl)
-  haveI : Algebra.IsPushout A (A ⊗[S] k) B (B ⊗[S] k) := by
+  have : Algebra.IsPushout A (A ⊗[S] k) B (B ⊗[S] k) := by
     refine (Algebra.IsPushout.tensorProduct_tensorProduct S k A B ?_).symm
     ext x
     show f ((1 : A) ⊗ₜ[S] x) = (1 : B) ⊗ₜ[S] x
     rw [Algebra.TensorProduct.map_tmul, map_one]
     rfl
-  haveI : Algebra.FormallyUnramified (A ⊗[S] k) (B ⊗[S] k) := h
-  haveI : Subsingleton Ω[(B ⊗[S] k)⁄(A ⊗[S] k)] := Algebra.FormallyUnramified.subsingleton_kaehlerDifferential
+  have : Algebra.FormallyUnramified (A ⊗[S] k) (B ⊗[S] k) := h
+  have : Subsingleton Ω[(B ⊗[S] k)⁄(A ⊗[S] k)] := Algebra.FormallyUnramified.subsingleton_kaehlerDifferential
   exact (KaehlerDifferential.tensorKaehlerEquiv A (A ⊗[S] k) B (B ⊗[S] k)).toEquiv.subsingleton
 
 theorem subsingleton_tensor_of_subsingleton_baseChange
@@ -96,8 +89,8 @@ theorem subsingleton_tensor_of_subsingleton_baseChange
     Subsingleton (k ⊗[B] M) := by
   let ψ : B ⊗[S] k →ₐ[S] k := Algebra.TensorProduct.lift (IsScalarTower.toAlgHom S B k) (AlgHom.id S k)
     (fun _ _ => Commute.all _ _)
-  letI : Algebra (B ⊗[S] k) k := ψ.toRingHom.toAlgebra
-  haveI : IsScalarTower B (B ⊗[S] k) k :=
+  let : Algebra (B ⊗[S] k) k := ψ.toRingHom.toAlgebra
+  have : IsScalarTower B (B ⊗[S] k) k :=
     IsScalarTower.of_algebraMap_eq (R := B) (S := B ⊗[S] k) (A := k) (fun b => by
     rw [RingHom.algebraMap_toAlgebra]
     show algebraMap B k b = ψ (b ⊗ₜ 1)
@@ -109,7 +102,7 @@ theorem subsingleton_tensor_of_field_ext
     {B : Type u} [CommRing B] (κ : Type u) [Field κ] [Algebra B κ] (k : Type u) [Field k] [Algebra κ k] [Algebra B k]
     [IsScalarTower B κ k] (M : Type*) [AddCommGroup M] [Module B M] [h : Subsingleton (k ⊗[B] M)] :
     Subsingleton (κ ⊗[B] M) := by
-  haveI : Subsingleton (k ⊗[κ] (κ ⊗[B] M)) :=
+  have : Subsingleton (k ⊗[κ] (κ ⊗[B] M)) :=
     (TensorProduct.AlgebraTensorModule.cancelBaseChange B κ k k M).toEquiv.subsingleton
   exact (Module.FaithfullyFlat.subsingleton_tensorProduct_iff_right κ k).mp this
 
@@ -146,21 +139,21 @@ theorem solution
       (Algebra.TensorProduct.map (IsScalarTower.toAlgHom S A B) (AlgHom.id S k)).toRingHom.FormallyUnramified) :
     Algebra.FormallyUnramified A B := by
   classical
-  haveI : Algebra.FiniteType A B := Algebra.FiniteType.of_restrictScalars_finiteType S A B
-  haveI : Module.Finite B Ω[B⁄A] := inferInstance
+  have : Algebra.FiniteType A B := Algebra.FiniteType.of_restrictScalars_finiteType S A B
+  have : Module.Finite B Ω[B⁄A] := inferInstance
   suffices hs : Subsingleton Ω[B⁄A] from ⟨hs⟩
   rw [← Module.support_eq_empty_iff (R := B), Set.eq_empty_iff_forall_notMem]
   intro p hp
   obtain ⟨m, hm, hpm⟩ := Ideal.exists_le_maximal p.asIdeal p.isPrime.ne_top
-  haveI := hm
+  have := hm
   have hmsupp : (⟨m, hm.isPrime⟩ : PrimeSpectrum B) ∈ Module.support B Ω[B⁄A] := Module.mem_support_mono hpm hp
 
-  letI : Field (B ⧸ m) := Ideal.Quotient.field m
-  haveI : Subsingleton ((B ⊗[S] AlgebraicClosure (B ⧸ m)) ⊗[B] Ω[B⁄A]) :=
+  let : Field (B ⧸ m) := Ideal.Quotient.field m
+  have : Subsingleton ((B ⊗[S] AlgebraicClosure (B ⧸ m)) ⊗[B] Ω[B⁄A]) :=
     subsingleton_baseChange_kaehler (AlgebraicClosure (B ⧸ m)) (h (AlgebraicClosure (B ⧸ m)))
-  haveI : Subsingleton (AlgebraicClosure (B ⧸ m) ⊗[B] Ω[B⁄A]) :=
+  have : Subsingleton (AlgebraicClosure (B ⧸ m) ⊗[B] Ω[B⁄A]) :=
     subsingleton_tensor_of_subsingleton_baseChange (S := S) (AlgebraicClosure (B ⧸ m)) Ω[B⁄A]
-  haveI : Subsingleton ((B ⧸ m) ⊗[B] Ω[B⁄A]) := subsingleton_tensor_of_field_ext (B ⧸ m) (AlgebraicClosure (B ⧸ m)) Ω[B⁄A]
+  have : Subsingleton ((B ⧸ m) ⊗[B] Ω[B⁄A]) := subsingleton_tensor_of_field_ext (B ⧸ m) (AlgebraicClosure (B ⧸ m)) Ω[B⁄A]
   exact not_mem_support_of_subsingleton_quotient_tensor Ω[B⁄A] m hmsupp
 end S_Algebra_FormallyUnramified_of_forall_isAlgClosed_formallyUnramified_tensorProduct_map
 end FermatProofs
@@ -220,16 +213,16 @@ theorem fibre_step
     letI : Algebra (Y.presheaf.obj (Opposite.op U.1)) (X.presheaf.obj (Opposite.op V.1)) := (φ.appLE U V e).hom.toAlgebra
     ∀ [IsScalarTower S (Y.presheaf.obj (Opposite.op U.1)) (X.presheaf.obj (Opposite.op V.1))],
     (Algebra.TensorProduct.map (IsScalarTower.toAlgHom S (Y.presheaf.obj (Opposite.op U.1)) (X.presheaf.obj (Opposite.op V.1))) (AlgHom.id S k)).toRingHom.FormallyUnramified := by
-  letI : Algebra S (Y.presheaf.obj (Opposite.op U.1)) :=
+  let : Algebra S (Y.presheaf.obj (Opposite.op U.1)) :=
     ((q.appLE ⊤ U.1 le_top).hom.comp (Scheme.ΓSpecIso (CommRingCat.of S)).inv.hom).toAlgebra
-  letI : Algebra S (X.presheaf.obj (Opposite.op V.1)) :=
+  let : Algebra S (X.presheaf.obj (Opposite.op V.1)) :=
     ((p.appLE ⊤ V.1 le_top).hom.comp (Scheme.ΓSpecIso (CommRingCat.of S)).inv.hom).toAlgebra
-  letI : Algebra (Y.presheaf.obj (Opposite.op U.1)) (X.presheaf.obj (Opposite.op V.1)) := (φ.appLE U V e).hom.toAlgebra
+  let : Algebra (Y.presheaf.obj (Opposite.op U.1)) (X.presheaf.obj (Opposite.op V.1)) := (φ.appLE U V e).hom.toAlgebra
   intro _
   let sk : CommRingCat.of S ⟶ CommRingCat.of k := CommRingCat.ofHom (algebraMap S k)
 
-  haveI : IsAffineHom iX := MorphismProperty.IsStableUnderBaseChange.of_isPullback hX.flip inferInstance
-  haveI : IsAffineHom iY := MorphismProperty.IsStableUnderBaseChange.of_isPullback hY.flip inferInstance
+  have : IsAffineHom iX := MorphismProperty.IsStableUnderBaseChange.of_isPullback hX.flip inferInstance
+  have : IsAffineHom iY := MorphismProperty.IsStableUnderBaseChange.of_isPullback hY.flip inferInstance
   have hV' : IsAffineOpen (iX ⁻¹ᵁ V.1) := V.2.preimage iX
   have hU' : IsAffineOpen (iY ⁻¹ᵁ U.1) := U.2.preimage iY
   have hV'eq : iX ⁻¹ᵁ V.1 = iX ⁻¹ᵁ V.1 ⊓ p' ⁻¹ᵁ ⊤ := by simp
@@ -248,11 +241,11 @@ theorem fibre_step
   have sqY := (isIso_pushoutSection_iff hY (US := ⊤) (UT := ⊤) le_top (le_top : U.1 ≤ q ⁻¹ᵁ ⊤) hU'eq).mp
     (isIso_pushoutSection_of_isAffineOpen hY le_top le_top hU'eq (isAffineOpen_top _) (isAffineOpen_top _) U.2)
 
-  letI : Algebra (X.presheaf.obj (Opposite.op V.1)) (X'.presheaf.obj (Opposite.op (iX ⁻¹ᵁ V.1))) := (iX.appLE V.1 (iX ⁻¹ᵁ V.1) le_rfl).hom.toAlgebra
-  letI : Algebra (Y.presheaf.obj (Opposite.op U.1)) (Y'.presheaf.obj (Opposite.op (iY ⁻¹ᵁ U.1))) := (iY.appLE U.1 (iY ⁻¹ᵁ U.1) le_rfl).hom.toAlgebra
-  letI : Algebra k (X'.presheaf.obj (Opposite.op (iX ⁻¹ᵁ V.1))) :=
+  let : Algebra (X.presheaf.obj (Opposite.op V.1)) (X'.presheaf.obj (Opposite.op (iX ⁻¹ᵁ V.1))) := (iX.appLE V.1 (iX ⁻¹ᵁ V.1) le_rfl).hom.toAlgebra
+  let : Algebra (Y.presheaf.obj (Opposite.op U.1)) (Y'.presheaf.obj (Opposite.op (iY ⁻¹ᵁ U.1))) := (iY.appLE U.1 (iY ⁻¹ᵁ U.1) le_rfl).hom.toAlgebra
+  let : Algebra k (X'.presheaf.obj (Opposite.op (iX ⁻¹ᵁ V.1))) :=
     ((p'.appLE ⊤ (iX ⁻¹ᵁ V.1) le_top).hom.comp (Scheme.ΓSpecIso (CommRingCat.of k)).inv.hom).toAlgebra
-  letI : Algebra k (Y'.presheaf.obj (Opposite.op (iY ⁻¹ᵁ U.1))) :=
+  let : Algebra k (Y'.presheaf.obj (Opposite.op (iY ⁻¹ᵁ U.1))) :=
     ((q'.appLE ⊤ (iY ⁻¹ᵁ U.1) le_top).hom.comp (Scheme.ΓSpecIso (CommRingCat.of k)).inv.hom).toAlgebra
 
   have hsk : (Spec.map sk).appLE ⊤ ⊤ le_top ≫ (Scheme.ΓSpecIso (CommRingCat.of k)).hom =
@@ -273,20 +266,20 @@ theorem fibre_step
     simp only [Iso.refl_hom, Category.comp_id, Category.id_comp, RingHom.algebraMap_toAlgebra, CommRingCat.ofHom_comp,
       CommRingCat.ofHom_hom, Iso.hom_inv_id_assoc]
 
-  letI : Algebra S (X'.presheaf.obj (Opposite.op (iX ⁻¹ᵁ V.1))) := ((algebraMap (X.presheaf.obj (Opposite.op V.1)) (X'.presheaf.obj (Opposite.op (iX ⁻¹ᵁ V.1)))).comp (algebraMap S (X.presheaf.obj (Opposite.op V.1)))).toAlgebra
-  letI : Algebra S (Y'.presheaf.obj (Opposite.op (iY ⁻¹ᵁ U.1))) := ((algebraMap (Y.presheaf.obj (Opposite.op U.1)) (Y'.presheaf.obj (Opposite.op (iY ⁻¹ᵁ U.1)))).comp (algebraMap S (Y.presheaf.obj (Opposite.op U.1)))).toAlgebra
-  haveI : IsScalarTower S (X.presheaf.obj (Opposite.op V.1)) (X'.presheaf.obj (Opposite.op (iX ⁻¹ᵁ V.1))) := IsScalarTower.of_algebraMap_eq (R := S) (S := (X.presheaf.obj (Opposite.op V.1))) (A := (X'.presheaf.obj (Opposite.op (iX ⁻¹ᵁ V.1)))) (fun _ => rfl)
-  haveI : IsScalarTower S (Y.presheaf.obj (Opposite.op U.1)) (Y'.presheaf.obj (Opposite.op (iY ⁻¹ᵁ U.1))) := IsScalarTower.of_algebraMap_eq (R := S) (S := (Y.presheaf.obj (Opposite.op U.1))) (A := (Y'.presheaf.obj (Opposite.op (iY ⁻¹ᵁ U.1)))) (fun _ => rfl)
-  haveI : IsScalarTower S k (X'.presheaf.obj (Opposite.op (iX ⁻¹ᵁ V.1))) := IsScalarTower.of_algebraMap_eq (R := S) (S := k) (A := (X'.presheaf.obj (Opposite.op (iX ⁻¹ᵁ V.1)))) (fun s => by
+  let : Algebra S (X'.presheaf.obj (Opposite.op (iX ⁻¹ᵁ V.1))) := ((algebraMap (X.presheaf.obj (Opposite.op V.1)) (X'.presheaf.obj (Opposite.op (iX ⁻¹ᵁ V.1)))).comp (algebraMap S (X.presheaf.obj (Opposite.op V.1)))).toAlgebra
+  let : Algebra S (Y'.presheaf.obj (Opposite.op (iY ⁻¹ᵁ U.1))) := ((algebraMap (Y.presheaf.obj (Opposite.op U.1)) (Y'.presheaf.obj (Opposite.op (iY ⁻¹ᵁ U.1)))).comp (algebraMap S (Y.presheaf.obj (Opposite.op U.1)))).toAlgebra
+  have : IsScalarTower S (X.presheaf.obj (Opposite.op V.1)) (X'.presheaf.obj (Opposite.op (iX ⁻¹ᵁ V.1))) := IsScalarTower.of_algebraMap_eq (R := S) (S := (X.presheaf.obj (Opposite.op V.1))) (A := (X'.presheaf.obj (Opposite.op (iX ⁻¹ᵁ V.1)))) (fun _ => rfl)
+  have : IsScalarTower S (Y.presheaf.obj (Opposite.op U.1)) (Y'.presheaf.obj (Opposite.op (iY ⁻¹ᵁ U.1))) := IsScalarTower.of_algebraMap_eq (R := S) (S := (Y.presheaf.obj (Opposite.op U.1))) (A := (Y'.presheaf.obj (Opposite.op (iY ⁻¹ᵁ U.1)))) (fun _ => rfl)
+  have : IsScalarTower S k (X'.presheaf.obj (Opposite.op (iX ⁻¹ᵁ V.1))) := IsScalarTower.of_algebraMap_eq (R := S) (S := k) (A := (X'.presheaf.obj (Opposite.op (iX ⁻¹ᵁ V.1)))) (fun s => by
     have := congrArg (fun t => CommRingCat.Hom.hom t s) sqX'.w
     simp at this
     exact this)
-  haveI : IsScalarTower S k (Y'.presheaf.obj (Opposite.op (iY ⁻¹ᵁ U.1))) := IsScalarTower.of_algebraMap_eq (R := S) (S := k) (A := (Y'.presheaf.obj (Opposite.op (iY ⁻¹ᵁ U.1)))) (fun s => by
+  have : IsScalarTower S k (Y'.presheaf.obj (Opposite.op (iY ⁻¹ᵁ U.1))) := IsScalarTower.of_algebraMap_eq (R := S) (S := k) (A := (Y'.presheaf.obj (Opposite.op (iY ⁻¹ᵁ U.1)))) (fun s => by
     have := congrArg (fun t => CommRingCat.Hom.hom t s) sqY'.w
     simp at this
     exact this)
-  haveI hPB : Algebra.IsPushout S (X.presheaf.obj (Opposite.op V.1)) k (X'.presheaf.obj (Opposite.op (iX ⁻¹ᵁ V.1))) := CommRingCat.isPushout_iff_isPushout.mp sqX'
-  haveI hPA : Algebra.IsPushout S (Y.presheaf.obj (Opposite.op U.1)) k (Y'.presheaf.obj (Opposite.op (iY ⁻¹ᵁ U.1))) := CommRingCat.isPushout_iff_isPushout.mp sqY'
+  have hPB : Algebra.IsPushout S (X.presheaf.obj (Opposite.op V.1)) k (X'.presheaf.obj (Opposite.op (iX ⁻¹ᵁ V.1))) := CommRingCat.isPushout_iff_isPushout.mp sqX'
+  have hPA : Algebra.IsPushout S (Y.presheaf.obj (Opposite.op U.1)) k (Y'.presheaf.obj (Opposite.op (iY ⁻¹ᵁ U.1))) := CommRingCat.isPushout_iff_isPushout.mp sqY'
   let eB := Algebra.IsPushout.equiv S (X.presheaf.obj (Opposite.op V.1)) k (X'.presheaf.obj (Opposite.op (iX ⁻¹ᵁ V.1)))
   let eA := Algebra.IsPushout.equiv S (Y.presheaf.obj (Opposite.op U.1)) k (Y'.presheaf.obj (Opposite.op (iY ⁻¹ᵁ U.1)))
 
@@ -339,18 +332,18 @@ theorem solution
     FormallyUnramified φ := by
   rw [HasRingHomProperty.iff_appLE (P := @FormallyUnramified)]
   intro U V e
-  letI iA : Algebra S (Y.presheaf.obj (Opposite.op U.1)) :=
+  let iA : Algebra S (Y.presheaf.obj (Opposite.op U.1)) :=
     ((q.appLE ⊤ U.1 le_top).hom.comp (Scheme.ΓSpecIso (CommRingCat.of S)).inv.hom).toAlgebra
-  letI iB : Algebra S (X.presheaf.obj (Opposite.op V.1)) :=
+  let iB : Algebra S (X.presheaf.obj (Opposite.op V.1)) :=
     ((p.appLE ⊤ V.1 le_top).hom.comp (Scheme.ΓSpecIso (CommRingCat.of S)).inv.hom).toAlgebra
-  letI iAB : Algebra (Y.presheaf.obj (Opposite.op U.1)) (X.presheaf.obj (Opposite.op V.1)) := (φ.appLE U V e).hom.toAlgebra
-  haveI : IsScalarTower S (Y.presheaf.obj (Opposite.op U.1)) (X.presheaf.obj (Opposite.op V.1)) :=
+  let iAB : Algebra (Y.presheaf.obj (Opposite.op U.1)) (X.presheaf.obj (Opposite.op V.1)) := (φ.appLE U V e).hom.toAlgebra
+  have : IsScalarTower S (Y.presheaf.obj (Opposite.op U.1)) (X.presheaf.obj (Opposite.op V.1)) :=
     IsScalarTower.of_algebraMap_eq (R := S) (S := Y.presheaf.obj (Opposite.op U.1)) (A := X.presheaf.obj (Opposite.op V.1))
       (fun s => by
         simp only [RingHom.algebraMap_toAlgebra, RingHom.comp_apply]
         show (p.appLE ⊤ V.1 le_top).hom _ = (q.appLE ⊤ U.1 le_top ≫ φ.appLE U V e).hom _
         rw [Scheme.Hom.appLE_comp_appLE, Alpha1Sol.appLE_congr_hom hφ])
-  haveI : Algebra.FiniteType S (X.presheaf.obj (Opposite.op V.1)) := by
+  have : Algebra.FiniteType S (X.presheaf.obj (Opposite.op V.1)) := by
     have h1 : (p.appLE ⊤ V.1 le_top).hom.FiniteType :=
       HasRingHomProperty.appLE (P := @LocallyOfFiniteType) p inferInstance ⟨⊤, isAffineOpen_top _⟩ V le_top
     have h2 : (Scheme.ΓSpecIso (CommRingCat.of S)).inv.hom.FiniteType :=
@@ -453,7 +446,7 @@ theorem solution
     · rw [Category.assoc, pullback.lift_snd, ← Category.assoc, pullback.diagonal_snd, Category.id_comp, Category.assoc,
         pullback.diagonal_snd, Category.comp_id]
 
-  haveI := hinj
+  have := hinj
   have hsurj' : Function.Surjective (pullback.diagonal φ') := ((UniversallyInjective.iff_diagonal φ').mp hinj).1
   let t : ↥(Spec (CommRingCat.of K)) := default
   obtain ⟨x', hx'⟩ := hsurj' (z' t)
@@ -733,10 +726,10 @@ theorem solution
           ∀ (s' : S') (τ : Γ(M, ⊤)), e (s' ⊗ₜ[S] τ) = s' • Scheme.Modules.pullbackLocalSection gA τ) :
     Scheme.Modules.ClosedImmersionBySections M f := by
   classical
-  letI modS : Module S Γ(M, ⊤) := Module.compHom _ ((Scheme.ΓSpecIso (CommRingCat.of S)).inv ≫ f.appTop).hom
-  haveI : IsProper f := hA.proper
+  let modS : Module S Γ(M, ⊤) := Module.compHom _ ((Scheme.ΓSpecIso (CommRingCat.of S)).inv ≫ f.appTop).hom
+  have : IsProper f := hA.proper
 
-  haveI : Module.Finite S Γ(M, ⊤) := hfg.1
+  have : Module.Finite S Γ(M, ⊤) := hfg.1
   obtain ⟨n, s, hs⟩ := Module.Finite.exists_fin (R := S) (M := Γ(M, ⊤))
   let σ : Fin (n + 1) → Γ(M, ⊤) := Fin.cons 0 s
   have hσ : Submodule.span S (Set.range σ) = ⊤ := by
@@ -784,7 +777,7 @@ theorem solution
 
   refine AlgebraicGeometry.isClosedImmersion_of_isProper_of_forall_geometricFibre_isClosedImmersion f (ProjSpace.π S n)
     𝔓.toProj 𝔓.toProj_π fun k _ _ sk => ?_
-  letI : Algebra S k := sk.toAlgebra
+  let : Algebra S k := sk.toAlgebra
   obtain ⟨𝔓', h𝔓'σ, h𝔓'map, -⟩ := AlgebraicGeometry.Scheme.Modules.ProjPresentation.exists_baseChange_of_isPullback
     (IsPullback.of_hasPullback f (Spec.map (CommRingCat.ofHom (algebraMap S k)))) 𝔓
   refine ⟨Limits.pullback f (Spec.map (CommRingCat.ofHom sk)), _, Limits.pullback.snd f (Spec.map (CommRingCat.ofHom sk)),

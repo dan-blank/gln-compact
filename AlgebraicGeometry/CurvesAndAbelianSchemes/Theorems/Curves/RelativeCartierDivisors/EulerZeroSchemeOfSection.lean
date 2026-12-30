@@ -5,18 +5,11 @@ import Mathlib.AlgebraicGeometry.Morphisms.Finite
 import Mathlib.AlgebraicGeometry.Morphisms.FinitePresentation
 import Mathlib.AlgebraicGeometry.Geometrically.Irreducible
 import Mathlib.RingTheory.FinitePresentation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionZeroScheme
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CartierDivisors.RelativeEffective
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ZeroScheme.GenericPointNotInSupport
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IntegralReduced.ReducedOfSmoothOverField
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothCurves.OpenComplementFinite
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicGeometry.TwoChartCechSections
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RelativeCartierDivisors.IdealInvertible
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ZeroScheme.InverseIdealModule
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RelativeCartierDivisors.EulerCharacteristicTensor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.TwoAffineOpenCover.CohomologyOfIso
 section
 namespace FermatProofs.S_AlgebraicGeometry_RelEffCartierDiv_exists_I_eq_zeroSchemeIdeal_of_ne_zero_of_isProper
 attribute [-instance] AlgebraicCurve.Place.instIsScalarTowerSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Divisor.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instSMulAlgEquiv AlgebraicCurve.Place.instIsPrincipalIdealRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instIsDiscreteValuationRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Pic0.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instAlgebraSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instMulActionAlgEquiv AlgebraicCurve.Pic0.instSMulAlgEquiv AlgebraicCurve.CurveModel.isProper AlgebraicCurve.CurveModel.isIntegral AlgebraicCurve.CurveModel.smooth
@@ -38,18 +31,18 @@ theorem solution
 
   let C : Scheme.{u} := pullback f x
   let c : C ⟶ Spec (CommRingCat.of k) := pullback.snd f x
-  haveI : IsProper c := inferInstance
-  haveI := smoothOfRelativeDimension_isStableUnderBaseChange 1
-  haveI : SmoothOfRelativeDimension 1 c :=
+  have : IsProper c := inferInstance
+  have := smoothOfRelativeDimension_isStableUnderBaseChange 1
+  have : SmoothOfRelativeDimension 1 c :=
     MorphismProperty.pullback_snd (P := @SmoothOfRelativeDimension 1) f x inferInstance
-  haveI : QuasiCompact c := inferInstance
+  have : QuasiCompact c := inferInstance
 
-  haveI : IrreducibleSpace ↥C :=
+  have : IrreducibleSpace ↥C :=
     GeometricallyIrreducible.geometrically_irreducibleSpace (f := f) x (pullback.fst f x) c
       (IsPullback.of_hasPullback f x)
-  haveI : IsReduced C :=
+  have : IsReduced C :=
     isReduced_of_smooth_over_field (g := c) (SmoothOfRelativeDimension.smooth 1 c)
-  haveI : IsIntegral C := isIntegral_of_irreducibleSpace_of_isReduced _
+  have : IsIntegral C := isIntegral_of_irreducibleSpace_of_isReduced _
 
   let I : C.IdealSheafData := Scheme.Modules.zeroSchemeIdeal s
   let g : I.subscheme ⟶ Spec (CommRingCat.of k) := I.subschemeι ≫ c
@@ -59,27 +52,27 @@ theorem solution
   have hfin : (I.support : Set C).Finite := by
     have h := AlgebraicCurve.finite_compl_of_isOpen c I.support.compl ⟨genericPoint _, hη⟩
     simpa [TopologicalSpace.Closeds.coe_compl, compl_compl] using h
-  haveI : Finite ↥(I.subscheme) := by
-    haveI : Finite (I.support : Set C) := hfin.to_subtype
+  have : Finite ↥(I.subscheme) := by
+    have : Finite (I.support : Set C) := hfin.to_subtype
     refine Finite.of_injective (fun z => (⟨I.subschemeι.base z, ?_⟩ : (I.support : Set C))) ?_
     · rw [← Scheme.IdealSheafData.range_subschemeι]; exact ⟨z, rfl⟩
     · intro a b hab
       exact I.subschemeι.isClosedEmbedding.injective (congrArg Subtype.val hab)
 
-  haveI : LocallyQuasiFinite g :=
+  have : LocallyQuasiFinite g :=
     LocallyQuasiFinite.of_finite_preimage_singleton g fun y => Set.toFinite _
-  haveI : IsProper g := inferInstance
-  haveI hgfin : IsFinite g := IsFinite.of_isProper_of_locallyQuasiFinite g
-  haveI : Flat g := inferInstance
+  have : IsProper g := inferInstance
+  have hgfin : IsFinite g := IsFinite.of_isProper_of_locallyQuasiFinite g
+  have : Flat g := inferInstance
 
   have hlofp : LocallyOfFinitePresentation g := by
-    haveI : IsAffine I.subscheme := isAffine_of_isAffineHom g
+    have : IsAffine I.subscheme := isAffine_of_isAffineHom g
     rw [HasRingHomProperty.iff_of_isAffine (P := @LocallyOfFinitePresentation)]
     have hft : g.appTop.hom.Finite :=
       ((HasAffineProperty.iff_of_isAffine (P := @IsFinite) (f := g)).mp hgfin).2
-    letI := g.appTop.hom.toAlgebra
-    haveI : Module.Finite Γ(Spec (CommRingCat.of k), ⊤) Γ(I.subscheme, ⊤) := hft
-    haveI : IsNoetherianRing Γ(Spec (CommRingCat.of k), ⊤) :=
+    let := g.appTop.hom.toAlgebra
+    have : Module.Finite Γ(Spec (CommRingCat.of k), ⊤) Γ(I.subscheme, ⊤) := hft
+    have : IsNoetherianRing Γ(Spec (CommRingCat.of k), ⊤) :=
       isNoetherianRing_of_ringEquiv k (Scheme.ΓSpecIso (CommRingCat.of k)).symm.commRingCatIsoToRingEquiv
     exact Algebra.FinitePresentation.of_finiteType.mp inferInstance
 

@@ -22,9 +22,9 @@ theorem finiteDimensional_completion (v : InfinitePlace K) (w : InfinitePlace L)
     [w.1.LiesOver v.1] : FiniteDimensional v.Completion w.Completion := by
   by_cases h : w.IsUnramified K
   · exact FiniteDimensional.of_finrank_pos
-      (by rw [Completion.finrank_eq_one_of_isUnramified v h]; norm_num)
+      (by rw [IsUnramified.finrank_eq_one v h]; norm_num)
   · exact FiniteDimensional.of_finrank_pos
-      (by rw [Completion.finrank_eq_two_of_isRamified v h]; norm_num)
+      (by rw [IsRamified.finrank_eq_two v h]; norm_num)
 
 omit [NumberField K] [NumberField L] in
 instance instIsScalarTowerCompletion (w : InfinitePlace L) : IsScalarTower K L w.Completion :=
@@ -69,12 +69,12 @@ theorem denseRange_algebraMap_completion (w : InfinitePlace L) :
 
 theorem psiFactor_surjective (v : InfinitePlace K) (w : InfinitePlace L) [w.1.LiesOver v.1] :
     Function.Surjective (psiFactor v w) := by
-  letI : NontriviallyNormedField v.Completion := nontriviallyNormedCompletion v
-  haveI : Module.Finite K L := Module.Finite.of_restrictScalars_finite ℚ K L
-  haveI : FiniteDimensional v.Completion (v.Completion ⊗[K] L) :=
+  let : NontriviallyNormedField v.Completion := nontriviallyNormedCompletion v
+  have : Module.Finite K L := Module.Finite.of_restrictScalars_finite ℚ K L
+  have : FiniteDimensional v.Completion (v.Completion ⊗[K] L) :=
     Module.Finite.base_change K v.Completion L
   set S : Submodule v.Completion w.Completion := LinearMap.range (psiFactor v w).toLinearMap with hS
-  haveI : FiniteDimensional v.Completion ↥S := inferInstance
+  have : FiniteDimensional v.Completion ↥S := inferInstance
   have hclosed : IsClosed (S : Set w.Completion) := S.closed_of_finiteDimensional
   have hsub : Set.range (algebraMap L w.Completion) ⊆ (S : Set w.Completion) := by
     rintro - ⟨l, rfl⟩
@@ -100,9 +100,9 @@ private theorem aux_ker_ne (v : InfinitePlace K) (w w' : InfinitePlace L)
     [w.1.LiesOver v.1] [w'.1.LiesOver v.1] {x : L} (hx : w x < 1) (hx' : ¬ w' x < 1) :
     RingHom.ker (psiFactor v w) ≠ RingHom.ker (psiFactor v w') := by
   intro hker
-  letI : NontriviallyNormedField v.Completion := nontriviallyNormedCompletion v
-  haveI := finiteDimensional_completion v w
-  haveI := finiteDimensional_completion v w'
+  let : NontriviallyNormedField v.Completion := nontriviallyNormedCompletion v
+  have := finiteDimensional_completion v w
+  have := finiteDimensional_completion v w'
 
   let e₁ := Ideal.quotientKerAlgEquivOfSurjective (psiFactor_surjective v w)
   let e₂ := Ideal.quotientKerAlgEquivOfSurjective (psiFactor_surjective v w')
@@ -176,7 +176,7 @@ theorem psi_surjective (v : InfinitePlace K) : Function.Surjective (psi (K := K)
     psiFactor_surjective v w.1 (y w)
   choose xw hxw using hsurj
 
-  haveI hmax : ∀ w : v.Extension L, (RingHom.ker (psiFactor v w.1)).IsMaximal :=
+  have hmax : ∀ w : v.Extension L, (RingHom.ker (psiFactor v w.1)).IsMaximal :=
     fun w => RingHom.ker_isMaximal_of_surjective _ (psiFactor_surjective v w.1)
   have hcop : ∀ w w' : v.Extension L, w ≠ w' →
       IsCoprime (RingHom.ker (psiFactor v w.1))
@@ -202,7 +202,7 @@ theorem psi_surjective (v : InfinitePlace K) : Function.Surjective (psi (K := K)
 
 def extensionEquivPlacesOver (v : InfinitePlace K) : v.Extension L ≃ ↥(v.placesOver L) where
   toFun w := ⟨w.1, liesOver_of_comap_eq w.2⟩
-  invFun w := ⟨w.1, by haveI : w.1.1.LiesOver v.1 := w.2; exact LiesOver.comap_eq w.1 v⟩
+  invFun w := ⟨w.1, by have : w.1.1.LiesOver v.1 := w.2; exact LiesOver.comap_eq w.1 v⟩
   left_inv w := Subtype.ext rfl
   right_inv w := Subtype.ext rfl
 
@@ -210,9 +210,9 @@ theorem finrank_pi_extension (v : InfinitePlace K) :
     Module.finrank v.Completion ((w : v.Extension L) → w.1.Completion)
       = Module.finrank K L := by
   classical
-  haveI : ∀ w : v.Extension L, FiniteDimensional v.Completion w.1.Completion :=
+  have : ∀ w : v.Extension L, FiniteDimensional v.Completion w.1.Completion :=
     fun w => finiteDimensional_completion v w.1
-  haveI : ∀ w : v.Extension L, Module.Free v.Completion w.1.Completion :=
+  have : ∀ w : v.Extension L, Module.Free v.Completion w.1.Completion :=
     fun w => Module.Free.of_divisionRing _ _
   rw [Module.finrank_pi_fintype v.Completion]
   rw [← sum_inertiaDeg_eq_finrank K L v]
@@ -230,12 +230,12 @@ theorem finrank_pi_extension (v : InfinitePlace K) :
   exact Fintype.sum_equiv E _ _ (fun w => (inertiaDeg_eq_finrank v w.1).symm)
 
 theorem psi_bijective (v : InfinitePlace K) : Function.Bijective (psi (K := K) (L := L) v) := by
-  haveI : Module.Finite K L := Module.Finite.of_restrictScalars_finite ℚ K L
-  haveI : ∀ w : v.Extension L, FiniteDimensional v.Completion w.1.Completion :=
+  have : Module.Finite K L := Module.Finite.of_restrictScalars_finite ℚ K L
+  have : ∀ w : v.Extension L, FiniteDimensional v.Completion w.1.Completion :=
     fun w => finiteDimensional_completion v w.1
-  haveI : Module.Finite v.Completion ((w : v.Extension L) → w.1.Completion) :=
+  have : Module.Finite v.Completion ((w : v.Extension L) → w.1.Completion) :=
     Module.Finite.pi
-  haveI : FiniteDimensional v.Completion (v.Completion ⊗[K] L) :=
+  have : FiniteDimensional v.Completion (v.Completion ⊗[K] L) :=
     Module.Finite.base_change K v.Completion L
   have hdim : Module.finrank v.Completion (v.Completion ⊗[K] L)
       = Module.finrank v.Completion ((w : v.Extension L) → w.1.Completion) := by
@@ -268,7 +268,7 @@ set_option maxHeartbeats 400000 in
 theorem continuous_conorm :
     Continuous (genuineInfinitePlaceData (K := K) (L := L)).conorm := by
   refine continuous_pi fun w => ?_
-  haveI : w.1.LiesOver (w.comap (algebraMap K L)).1 := liesOver_of_comap_eq rfl
+  have : w.1.LiesOver (w.comap (algebraMap K L)).1 := liesOver_of_comap_eq rfl
   have hcomp : (fun x : InfiniteAdeleRing K =>
       (genuineInfinitePlaceData (K := K) (L := L)).conorm x w)
       = fun x => algebraMap ((w.comap (algebraMap K L)).Completion) w.Completion

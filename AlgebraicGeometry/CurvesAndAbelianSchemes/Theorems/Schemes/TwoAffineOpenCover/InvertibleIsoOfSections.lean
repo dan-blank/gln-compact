@@ -1,10 +1,5 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SheavesOfModules.FibreProduct
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SheavesOfModules.IsomorphismOnCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoAffineOpenCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicGeometry.TwoChartCechSections
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.QuasiCoherent.TildeOfLocallyTrivial
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.TwoAffineOpenCover.OverlapSectionsBaseChange
 section
@@ -609,7 +604,7 @@ def φ : M ⟶ N :=
   v f₀ f₁ g₀ g₁ hg N ψ₀ ψ₁ hψ ≫ inv (can f₀ f₁ g₀ g₁ hg N)
 
 theorem φ_can : φ f₀ f₁ g₀ g₁ hg hov N hcov ψ₀ ψ₁ hψ ≫ can f₀ f₁ g₀ g₁ hg N = v f₀ f₁ g₀ g₁ hg N ψ₀ ψ₁ hψ := by
-  haveI := isIso_can f₀ f₁ g₀ g₁ hg hov N hcov
+  have := isIso_can f₀ f₁ g₀ g₁ hg hov N hcov
   simp [φ]
 
 theorem φ_η₀ : φ f₀ f₁ g₀ g₁ hg hov N hcov ψ₀ ψ₁ hψ ≫ η₀ f₀ N = u₀ f₀ N ψ₀ := by
@@ -977,7 +972,7 @@ theorem ψ_eq : ψ U hU L L' hL hL' e =
 theorem ψ_app_top_τ' (m : Γ(L, U)) :
     (ψ U hU L L' hL hL' e).app ⊤ (imageSectionToRestrict hU.fromSpec L ⊤ (L.presheaf.map (ιd U hU) m)) =
       imageSectionToRestrict hU.fromSpec L' ⊤ (L'.presheaf.map (ιd U hU) (e m)) := by
-  haveI := isIso_fromTildeΓ U hU L hL
+  have := isIso_fromTildeΓ U hU L hL
 
   have h1 : (inv (Scheme.Modules.fromTildeΓ (R := X.presheaf.obj (op U)) (RL U hU L))).app ⊤
       (imageSectionToRestrict hU.fromSpec L ⊤ (L.presheaf.map (ιd U hU) m)) =
@@ -1246,7 +1241,7 @@ theorem T1_app_top (t : Γ(L.restrict (g0 U0 U1 ≫ hU0.fromSpec), ⊤)) :
 include he0 he1 span0 span1 in
 
 theorem T0_eq_T1 : T0 U0 U1 hU0 L L' hL hL' e0 = T1 U0 U1 hU0 hU1 hU01 L L' hL hL' e1 := by
-  haveI := isIso_fromTildeΓ_restrict (g0 U0 U1 ≫ hU0.fromSpec) L hL
+  have := isIso_fromTildeΓ_restrict (g0 U0 U1 ≫ hU0.fromSpec) L hL
   refine Scheme.Modules.hom_ext_of_isIso_fromTildeGamma (R := X.presheaf.obj (op (U0 ⊓ U1)))
     (M := show (Spec (.of (X.presheaf.obj (op (U0 ⊓ U1))))).Modules from L.restrict (g0 U0 U1 ≫ hU0.fromSpec))
     (N := show (Spec (.of (X.presheaf.obj (op (U0 ⊓ U1))))).Modules from L'.restrict (g0 U0 U1 ≫ hU0.fromSpec))
@@ -1346,7 +1341,7 @@ include hU0 hU1 hU01 hL hL' e0 e1 e01 he0 he1 span0 span1 hsup in
 
 theorem nonempty_iso : Nonempty (L ≅ L') := by
   obtain ⟨φ, h0, h1⟩ := exists_φ U0 U1 hU0 hU1 hU01 L L' hL hL' e0 e1 e01 he0 he1 span0 span1 hsup
-  haveI := isIso_of_restrict U0 U1 hU0 hU1 L L' hL hL' e0 e1 hsup φ h0 h1
+  have := isIso_of_restrict U0 U1 hU0 hU1 L L' hL hL' e0 e1 hsup φ h0 h1
   exact ⟨asIso φ⟩
 
 end Main
@@ -1401,13 +1396,13 @@ theorem solution
     (he0 : ∀ m, e01 ((𝒱.sectionsOf c L).r0 m) = (𝒱.sectionsOf c L').r0 (e0 m))
     (he1 : ∀ m, e01 ((𝒱.sectionsOf c L).r1 m) = (𝒱.sectionsOf c L').r1 (e1 m)) :
     Nonempty (L ≅ L') := by
-  haveI := isOpenImmersion_g0 𝒱.U0 𝒱.U1 𝒱.isAffineOpen_U0 𝒱.isAffineOpen_inf
-  haveI := isOpenImmersion_g1 𝒱.U0 𝒱.U1 𝒱.isAffineOpen_U1 𝒱.isAffineOpen_inf
+  have := isOpenImmersion_g0 𝒱.U0 𝒱.U1 𝒱.isAffineOpen_U0 𝒱.isAffineOpen_inf
+  have := isOpenImmersion_g1 𝒱.U0 𝒱.U1 𝒱.isAffineOpen_U1 𝒱.isAffineOpen_inf
   obtain ⟨rbc0, rbc1, h0, h1⟩ :=
     AlgebraicGeometry.Scheme.TwoAffineOpenCover.exists_sectionsOf_overlap_linearEquiv_baseChange_of_isInvertible
       𝒱 c L hL
-  letI : Algebra (𝒱.cover c).A0 (𝒱.cover c).A01 := (𝒱.cover c).ρ0.toRingHom.toAlgebra
-  letI : Algebra (𝒱.cover c).A1 (𝒱.cover c).A01 := (𝒱.cover c).ρ1.toRingHom.toAlgebra
+  let : Algebra (𝒱.cover c).A0 (𝒱.cover c).A01 := (𝒱.cover c).ρ0.toRingHom.toAlgebra
+  let : Algebra (𝒱.cover c).A1 (𝒱.cover c).A01 := (𝒱.cover c).ρ1.toRingHom.toAlgebra
   have span0 := span_eq_top_of_baseChange (fun m => (𝒱.sectionsOf c L).r0 m) rbc0 h0
   have span1 := span_eq_top_of_baseChange (fun m => (𝒱.sectionsOf c L).r1 m) rbc1 h1
   exact nonempty_iso 𝒱.U0 𝒱.U1 𝒱.isAffineOpen_U0 𝒱.isAffineOpen_U1 𝒱.isAffineOpen_inf L L' hL hL'

@@ -1,4 +1,3 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.IsCurveOver
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.CurveModel
 import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 import Mathlib.FieldTheory.SeparablyGenerated
@@ -11,7 +10,6 @@ import Mathlib.RingTheory.Smooth.StandardSmoothCotangent
 import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.FunctionFields.CurveOfSeparableTranscendental
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicCurve_isCurveOver_of_isIntegral_of_smoothOfRelativeDimension_one
 attribute [-instance] AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
@@ -31,11 +29,11 @@ theorem stageA {K : Type u} [Field K] {C : Scheme.{u}} (c : C ⟶ Spec (.of K)) 
     letI := (baseToFunctionField c).toAlgebra
     Algebra.EssFiniteType K C.functionField ∧
       Module.rank C.functionField Ω[C.functionField⁄K] = 1 := by
-  letI algKF : Algebra K C.functionField := (baseToFunctionField c).toAlgebra
+  let algKF : Algebra K C.functionField := (baseToFunctionField c).toAlgebra
   obtain ⟨x⟩ := (inferInstance : Nonempty C)
   obtain ⟨U, hU, V, hV, hxV, e, hstd⟩ :=
     SmoothOfRelativeDimension.exists_isStandardSmoothOfRelativeDimension (n := 1) (f := c) x
-  haveI : Nonempty V := ⟨⟨x, hxV⟩⟩
+  have : Nonempty V := ⟨⟨x, hxV⟩⟩
 
   obtain rfl : U = ⊤ := by
     ext y
@@ -44,23 +42,23 @@ theorem stageA {K : Type u} [Field K] {C : Scheme.{u}} (c : C ⟶ Spec (.of K)) 
     rw [this]; exact e hxV
 
   let eK : Γ(Spec (CommRingCat.of K), ⊤) ≃+* K := (Scheme.ΓSpecIso (.of K)).commRingCatIsoToRingEquiv
-  letI baseAlgebraFirstSections : Algebra Γ(Spec (CommRingCat.of K), ⊤) Γ(C, V) := (c.appLE ⊤ V e).hom.toAlgebra
+  let baseAlgebraFirstSections : Algebra Γ(Spec (CommRingCat.of K), ⊤) Γ(C, V) := (c.appLE ⊤ V e).hom.toAlgebra
   have hstdA : Algebra.IsStandardSmoothOfRelativeDimension 1 Γ(Spec (CommRingCat.of K), ⊤) Γ(C, V) :=
     hstd
-  letI algKR : Algebra K Γ(Spec (CommRingCat.of K), ⊤) := eK.symm.toRingHom.toAlgebra
-  haveI : Algebra.IsStandardSmoothOfRelativeDimension 0 K Γ(Spec (CommRingCat.of K), ⊤) :=
+  let algKR : Algebra K Γ(Spec (CommRingCat.of K), ⊤) := eK.symm.toRingHom.toAlgebra
+  have : Algebra.IsStandardSmoothOfRelativeDimension 0 K Γ(Spec (CommRingCat.of K), ⊤) :=
     .of_algebraMap_bijective eK.symm.bijective
-  letI algKA : Algebra K Γ(C, V) :=
+  let algKA : Algebra K Γ(C, V) :=
     ((algebraMap Γ(Spec (CommRingCat.of K), ⊤) Γ(C, V)).comp
       (algebraMap K Γ(Spec (CommRingCat.of K), ⊤))).toAlgebra
-  haveI : IsScalarTower K Γ(Spec (CommRingCat.of K), ⊤) Γ(C, V) :=
+  have : IsScalarTower K Γ(Spec (CommRingCat.of K), ⊤) Γ(C, V) :=
     IsScalarTower.of_algebraMap_eq fun _ => rfl
-  haveI hKA : Algebra.IsStandardSmoothOfRelativeDimension (1 + 0) K Γ(C, V) :=
+  have hKA : Algebra.IsStandardSmoothOfRelativeDimension (1 + 0) K Γ(C, V) :=
     Algebra.IsStandardSmoothOfRelativeDimension.trans 0 1 K Γ(Spec (CommRingCat.of K), ⊤) Γ(C, V)
 
-  haveI : IsFractionRing Γ(C, V) C.functionField :=
+  have : IsFractionRing Γ(C, V) C.functionField :=
     functionField_isFractionRing_of_isAffineOpen C V hV
-  haveI : IsScalarTower K Γ(C, V) C.functionField := by
+  have : IsScalarTower K Γ(C, V) C.functionField := by
     refine IsScalarTower.of_algebraMap_eq fun k => ?_
     change baseToFunctionField c k =
       (C.germToFunctionField V).hom ((c.appLE ⊤ V e).hom (eK.symm k))
@@ -69,13 +67,13 @@ theorem stageA {K : Type u} [Field K] {C : Scheme.{u}} (c : C ⟶ Spec (.of K)) 
     rw [TopCat.Presheaf.germ_res_apply]
     rfl
 
-  haveI := Algebra.IsStandardSmoothOfRelativeDimension.isStandardSmooth (n := 1 + 0) (R := K)
+  have := Algebra.IsStandardSmoothOfRelativeDimension.isStandardSmooth (n := 1 + 0) (R := K)
     (S := Γ(C, V))
-  haveI : Algebra.EssFiniteType Γ(C, V) C.functionField :=
+  have : Algebra.EssFiniteType Γ(C, V) C.functionField :=
     Algebra.EssFiniteType.of_isLocalization C.functionField (nonZeroDivisors Γ(C, V))
   refine ⟨Algebra.EssFiniteType.comp K Γ(C, V) C.functionField, ?_⟩
 
-  haveI : Algebra.FormallyEtale Γ(C, V) C.functionField :=
+  have : Algebra.FormallyEtale Γ(C, V) C.functionField :=
     Algebra.FormallyEtale.of_isLocalization (nonZeroDivisors Γ(C, V))
   have h := (KaehlerDifferential.tensorKaehlerEquivOfFormallyEtale K Γ(C, V)
     C.functionField).lift_rank_eq
@@ -89,19 +87,19 @@ theorem rank_kaehler_adjoin {K : Type u} [Field K] {F : Type v} [Field F] [Algeb
       Ω[IntermediateField.adjoin K (Set.range ((↑) : s → F))⁄K] = Fintype.card s := by
   set L := IntermediateField.adjoin K (Set.range ((↑) : s → F))
   let e : FractionRing (MvPolynomial s K) ≃ₐ[K] L := hs.aevalEquivField
-  letI : Algebra (MvPolynomial s K) L :=
+  let : Algebra (MvPolynomial s K) L :=
     ((e : FractionRing (MvPolynomial s K) →ₐ[K] L).comp
       (IsScalarTower.toAlgHom K (MvPolynomial s K) (FractionRing (MvPolynomial s K)))).toAlgebra
-  haveI : IsScalarTower K (MvPolynomial s K) L :=
+  have : IsScalarTower K (MvPolynomial s K) L :=
     IsScalarTower.of_algebraMap_eq fun k => by
       simp [RingHom.algebraMap_toAlgebra]
   have e' : FractionRing (MvPolynomial s K) ≃ₐ[MvPolynomial s K] L :=
     { e.toRingEquiv with commutes' := fun p => rfl }
-  haveI : IsFractionRing (MvPolynomial s K) L :=
+  have : IsFractionRing (MvPolynomial s K) L :=
     IsLocalization.isLocalization_of_algEquiv (nonZeroDivisors (MvPolynomial s K)) e'
-  haveI : Algebra.FormallyEtale (MvPolynomial s K) L :=
+  have : Algebra.FormallyEtale (MvPolynomial s K) L :=
     Algebra.FormallyEtale.of_isLocalization (nonZeroDivisors (MvPolynomial s K))
-  haveI : Module.Free (MvPolynomial s K) Ω[MvPolynomial s K⁄K] :=
+  have : Module.Free (MvPolynomial s K) Ω[MvPolynomial s K⁄K] :=
     Module.Free.of_basis (KaehlerDifferential.mvPolynomialBasis K s)
   have eΩ := KaehlerDifferential.tensorKaehlerEquivOfFormallyEtale K (MvPolynomial s K) L
   have h := eΩ.lift_rank_eq
@@ -115,7 +113,7 @@ theorem isCurveOver_of_rank_eq_one {K : Type u} [Field K] [PerfectField K] {F : 
   have hr : (s : Set F) = Set.range ((↑) : s → F) := by ext; simp
   rw [hr] at hsep
   have hcard : (Fintype.card s : Cardinal.{v}) = 1 := by
-    haveI : Algebra.FormallyEtale (IntermediateField.adjoin K (Set.range ((↑) : s → F))) F :=
+    have : Algebra.FormallyEtale (IntermediateField.adjoin K (Set.range ((↑) : s → F))) F :=
       Algebra.FormallyEtale.of_isSeparable _ F
     have h1 := (KaehlerDifferential.tensorKaehlerEquivOfFormallyEtale K
       (IntermediateField.adjoin K (Set.range ((↑) : s → F))) F).lift_rank_eq
@@ -128,9 +126,9 @@ theorem isCurveOver_of_rank_eq_one {K : Type u} [Field K] [PerfectField K] {F : 
   have hx : Set.range ((↑) : ({x} : Finset F) → F) = {x} := by ext; simp
   rw [hx] at hsep
   have htr : Transcendental K x := hs.1.transcendental ⟨x, Finset.mem_singleton_self x⟩
-  haveI : Algebra.IsAlgebraic (IntermediateField.adjoin K ({x} : Set F)) F := by
+  have : Algebra.IsAlgebraic (IntermediateField.adjoin K ({x} : Set F)) F := by
     have := hs.isAlgebraic_field; rwa [hx] at this
-  haveI : Algebra.EssFiniteType (IntermediateField.adjoin K ({x} : Set F)) F :=
+  have : Algebra.EssFiniteType (IntermediateField.adjoin K ({x} : Set F)) F :=
     Algebra.EssFiniteType.of_comp K _ F
   exact AlgebraicCurve.isCurveOver_of_transcendental htr
     (Algebra.finite_of_essFiniteType_of_isAlgebraic
@@ -139,12 +137,12 @@ theorem isCurveOver_of_rank_eq_one {K : Type u} [Field K] [PerfectField K] {F : 
 theorem rank_kaehler_eq_one_of_algEquiv {K : Type u} [Field K] {F : Type v} [Field F]
     [Algebra K F] {L : Type*} [Field L] [Algebra K L] (e : F ≃ₐ[K] L)
     (h : Module.rank L Ω[L⁄K] = 1) : Module.rank F Ω[F⁄K] = 1 := by
-  letI : Algebra L F := (e.symm : L →ₐ[K] F).toRingHom.toAlgebra
-  haveI : IsScalarTower K L F :=
+  let : Algebra L F := (e.symm : L →ₐ[K] F).toRingHom.toAlgebra
+  have : IsScalarTower K L F :=
     IsScalarTower.of_algebraMap_eq fun k => by simp [RingHom.algebraMap_toAlgebra]
   have e' : L ≃ₐ[L] F := { e.symm.toRingEquiv with commutes' := fun l => rfl }
-  haveI : Algebra.FormallyEtale L L := Algebra.FormallyEtale.of_formallyUnramified_and_formallySmooth
-  haveI : Algebra.FormallyEtale L F := Algebra.FormallyEtale.of_equiv e'
+  have : Algebra.FormallyEtale L L := Algebra.FormallyEtale.of_formallyUnramified_and_formallySmooth
+  have : Algebra.FormallyEtale L F := Algebra.FormallyEtale.of_equiv e'
   have h1 := (KaehlerDifferential.tensorKaehlerEquivOfFormallyEtale K L F).lift_rank_eq
   rw [Module.rank_baseChange, h] at h1
   simpa using h1.symm
@@ -157,9 +155,9 @@ theorem assembly {K : Type u} [Field K] [PerfectField K] {F : Type v} [Field F] 
     (hA2 : letI := (baseToFunctionField c).toAlgebra;
       Module.rank C.functionField Ω[C.functionField⁄K] = 1) :
     IsCurveOver K F := by
-  letI := (baseToFunctionField c).toAlgebra
+  let := (baseToFunctionField c).toAlgebra
   let e : F ≃ₐ[K] C.functionField := AlgEquiv.ofRingEquiv (f := φ) hφ
-  haveI : Algebra.EssFiniteType K F := (Algebra.EssFiniteType.iff_of_algEquiv e).mpr hA1
+  have : Algebra.EssFiniteType K F := (Algebra.EssFiniteType.iff_of_algEquiv e).mpr hA1
   exact isCurveOver_of_rank_eq_one (rank_kaehler_eq_one_of_algEquiv e hA2)
 
 end SmoothModelFunctionField

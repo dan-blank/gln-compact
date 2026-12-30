@@ -1,13 +1,3 @@
-import Mathlib
-import ForMathlib.Compatibility.Statements
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.HilbertFunctor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CommutativeAlgebra.MacaulayPower
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.GradedRings.MacaulayHyperplaneRestriction
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.MacaulayGrowth.GenericLinearFormRegular
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.MacaulayGrowth.MacaulayBound
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.MacaulayGrowth.MonomialIdealMaximalGrowth
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.ModuliSpaces.HilbertFunctor.GradedPieceBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.MacaulayGrowth.HilbertFunctionOfMaximalGrowth
 section
 namespace FermatProofs.S_Module_free_quotient_range_of_ker_baseChange_residueField_le
@@ -111,7 +101,7 @@ variable {A : Type} [CommRing A]
 theorem finite_homogeneousSubmodule (A : Type) [CommRing A] (d : ℕ) :
     Module.Finite A ↥(homogeneousSubmodule (Fin (n + 1)) A d) := by
   rw [MvPolynomial.homogeneousSubmodule_eq_finsupp_supported]
-  haveI : Finite {x : Fin (n + 1) →₀ ℕ | x.degree = d} :=
+  have : Finite {x : Fin (n + 1) →₀ ℕ | x.degree = d} :=
     ((Finsupp.finite_of_degree_le d).subset fun x (hx : x.degree = d) => le_of_eq hx).to_subtype
   exact Module.Finite.of_basis (MvPolynomial.basisRestrictSupport A {x : Fin (n + 1) →₀ ℕ | x.degree = d})
 
@@ -138,7 +128,7 @@ p2m_export "GotzmannLocalLifting" "proj"
 theorem proj_of_mem (d : ℕ) (p : ↥(homogeneousSubmodule (Fin (n + 1)) A d)) :
     proj A d (p : MvPolynomial (Fin (n + 1)) A) = p := by
   apply Subtype.ext
-  rw [proj_apply_coe, homogeneousComponent_of_mem p.2, if_pos rfl]
+  rw [proj_apply_coe, homogeneousComponent_of_mem p.2, ite_eq_left rfl]
 
 theorem homogeneousComponent_mul_add {F : MvPolynomial (Fin (n + 1)) A} {m : ℕ} (hF : F.IsHomogeneous m)
     (a : MvPolynomial (Fin (n + 1)) A) (d : ℕ) :
@@ -154,7 +144,7 @@ theorem homogeneousComponent_mul_of_lt {F : MvPolynomial (Fin (n + 1)) A} {m : �
   classical
   have := DirectSum.coe_decompose_mul_of_right_mem (𝒜 := homogeneousSubmodule (Fin (n + 1)) A)
     (a := a) e (show F ∈ homogeneousSubmodule (Fin (n + 1)) A m from hF)
-  rw [decompose_eq, if_neg (not_le.mpr he)] at this
+  rw [decompose_eq, ite_eq_right (not_le.mpr he)] at this
   exact this
 
 theorem map_homogeneousComponent {B : Type} [CommRing B] (f : A →+* B) (d : ℕ)
@@ -203,14 +193,14 @@ theorem exists_eq_sum_of_mem (u : MvPolynomial (Fin (n + 1)) A) (hu : u ∈ Idea
   refine ⟨fun i => homogeneousComponent d (a i), fun i => homogeneousComponent_isHomogeneous _ _, ?_⟩
   rw [← homogeneousComponent_sum_mul_add F hF,
     homogeneousComponent_of_mem (show ∑ i, a i * F i ∈ homogeneousSubmodule (Fin (n + 1)) A (m + d) from hud),
-    if_pos rfl]
+    ite_eq_left rfl]
 
 theorem eq_zero_of_mem_of_lt (u : MvPolynomial (Fin (n + 1)) A) (hu : u ∈ Ideal.span (Set.range F)) {e : ℕ}
     (he : e < m) (hue : u.IsHomogeneous e) : u = 0 := by
   obtain ⟨a, rfl⟩ := (mem_span_iff F _).mp hu
   have := homogeneousComponent_sum_mul_of_lt F hF a he
   rwa [homogeneousComponent_of_mem (show ∑ i, a i * F i ∈ homogeneousSubmodule (Fin (n + 1)) A e from hue),
-    if_pos rfl] at this
+    ite_eq_left rfl] at this
 
 theorem homogeneousComponent_mem_span {u : MvPolynomial (Fin (n + 1)) A} (hu : u ∈ Ideal.span (Set.range F))
     (e : ℕ) : homogeneousComponent e u ∈ Ideal.span (Set.range F) := by
@@ -403,7 +393,7 @@ theorem lifts_of_forall_relation (h0 : Lifts F 0) (h1 : Lifts F 1)
       obtain ⟨q, hq⟩ := MvPolynomial.map_surjective (IsLocalRing.residue A) IsLocalRing.residue_surjective (l i)
       refine ⟨homogeneousComponent d' q, ?_, homogeneousComponent_isHomogeneous _ _⟩
       rw [hρ, map_homogeneousComponent, hq,
-        homogeneousComponent_of_mem (show l i ∈ homogeneousSubmodule _ _ d' from hl i), if_pos rfl]
+        homogeneousComponent_of_mem (show l i ∈ homogeneousSubmodule _ _ d' from hl i), ite_eq_left rfl]
     choose L hLρ hLh using hex
     have hInM' : InM (∑ i, L i * F i) := by
       rw [inM_iff_map_eq_zero, ← hρ, map_sum]
@@ -482,9 +472,9 @@ theorem range_presMap (d : ℕ) :
 
 theorem free_piece_add (d : ℕ) (hL : Lifts F d) : Module.Free A (piece (Ideal.span (Set.range F)) (m + d)) := by
   classical
-  haveI := finite_homogeneousSubmodule (n := n) A d
-  haveI := finite_homogeneousSubmodule (n := n) A (m + d)
-  haveI := free_homogeneousSubmodule (n := n) A (m + d)
+  have := finite_homogeneousSubmodule (n := n) A d
+  have := finite_homogeneousSubmodule (n := n) A (m + d)
+  have := free_homogeneousSubmodule (n := n) A (m + d)
   set f := presMap F hF d with hf
   have hker : LinearMap.ker (f.baseChange (IsLocalRing.ResidueField A)) ≤
       LinearMap.range ((LinearMap.ker f).subtype.baseChange (IsLocalRing.ResidueField A)) := by
@@ -507,7 +497,7 @@ theorem free_piece_add (d : ℕ) (hL : Lifts F d) : Module.Free A (piece (Ideal.
       rw [hf, presMap_apply_coe, presMap_apply_coe]
       change ∑ i, homogeneousComponent d (μ i) * F i = ∑ i, (a i : MvPolynomial (Fin (n + 1)) A) * F i
       rw [← homogeneousComponent_sum_mul_add F hF μ d, ← hμeq,
-        homogeneousComponent_of_mem (isHomogeneous_sum_mul F hF _ d fun i => (a i).2), if_pos rfl]
+        homogeneousComponent_of_mem (isHomogeneous_sum_mul F hF _ d fun i => (a i).2), ite_eq_left rfl]
     have hker' : a - a' ∈ LinearMap.ker f := by
       rw [LinearMap.mem_ker, map_sub, ha', sub_self]
     have ha'mem : a' ∈ IsLocalRing.maximalIdeal A • (⊤ : Submodule A (Fin g → ↥(homogeneousSubmodule (Fin (n + 1)) A d))) := by
@@ -530,7 +520,7 @@ omit [IsLocalRing A] hF in
 
 theorem free_piece_of_lt (hF : ∀ i, (F i).IsHomogeneous m) {e : ℕ} (he : e < m) :
     Module.Free A (piece (Ideal.span (Set.range F)) e) := by
-  haveI := free_homogeneousSubmodule (n := n) A e
+  have := free_homogeneousSubmodule (n := n) A e
   have hbot : Submodule.comap (homogeneousSubmodule (Fin (n + 1)) A e).subtype
       ((Ideal.span (Set.range F)).restrictScalars A) = ⊥ := by
     rw [Submodule.eq_bot_iff]
@@ -630,11 +620,11 @@ theorem hc_mul_right_of_le {a b : MvPolynomial σ K} {i d : ℕ} (hb : b.IsHomog
 
 theorem hc_of_isHomogeneous_self {p : MvPolynomial σ K} {d : ℕ} (hp : p.IsHomogeneous d) :
     homogeneousComponent d p = p := by
-  rw [homogeneousComponent_of_mem (show p ∈ homogeneousSubmodule σ K d from hp), if_pos rfl]
+  rw [homogeneousComponent_of_mem (show p ∈ homogeneousSubmodule σ K d from hp), ite_eq_left rfl]
 
 theorem hc_of_isHomogeneous_ne {p : MvPolynomial σ K} {d e : ℕ} (hp : p.IsHomogeneous e) (h : d ≠ e) :
     homogeneousComponent d p = 0 := by
-  rw [homogeneousComponent_of_mem (show p ∈ homogeneousSubmodule σ K e from hp), if_neg h]
+  rw [homogeneousComponent_of_mem (show p ∈ homogeneousSubmodule σ K e from hp), ite_eq_right h]
 
 theorem map_homogeneousComponent (φ : MvPolynomial σ K →ₐ[K] MvPolynomial τ K)
     (hφh : ∀ (d : ℕ) (p : MvPolynomial σ K), p.IsHomogeneous d → (φ p).IsHomogeneous d)
@@ -901,7 +891,7 @@ theorem idealDegreePart_mono {I I' : Ideal (MvPolynomial (Fin (n + 1)) L)} (h : 
 scoped instance finite_homogeneousSubmodule (d : ℕ) :
     Module.Finite L ↥(homogeneousSubmodule (Fin (n + 1)) L d) := by
   rw [MvPolynomial.homogeneousSubmodule_eq_finsupp_supported]
-  haveI : Finite {x : Fin (n + 1) →₀ ℕ | x.degree = d} :=
+  have : Finite {x : Fin (n + 1) →₀ ℕ | x.degree = d} :=
     ((Finsupp.finite_of_degree_le d).subset fun x (hx : x.degree = d) => le_of_eq hx).to_subtype
   exact Module.Finite.of_basis (MvPolynomial.basisRestrictSupport L {x : Fin (n + 1) →₀ ℕ | x.degree = d})
 
@@ -1041,7 +1031,7 @@ theorem finrank_homogeneousSubmodule_le (d : ℕ) :
     have h2 := congrArg Multiset.toFinsupp h1
     rw [Finsupp.toMultiset_toFinsupp, Finsupp.toMultiset_toFinsupp] at h2
     exact Subtype.ext h2
-  haveI : Finite {s : Fin (n + 1) →₀ ℕ // s.degree = d} := Finite.of_injective e he
+  have : Finite {s : Fin (n + 1) →₀ ℕ // s.degree = d} := Finite.of_injective e he
   have := Nat.card_le_card_of_injective e he
   rw [Nat.card_eq_fintype_card (α := Sym (Fin (n + 1)) d), Sym.card_sym_eq_choose, Fintype.card_fin,
     show n + 1 + d - 1 = n + d by omega] at this
@@ -1412,7 +1402,7 @@ theorem Λ_map (f : L →ₗ[K] K) (hf : f 1 = 1) (p : MvPolynomial σ K) : Λ L
 theorem Λ_isHomogeneous (f : L →ₗ[K] K) {q : MvPolynomial σ L} {d : ℕ} (hq : q.IsHomogeneous d) :
     (Λ L f q).IsHomogeneous d := by
   intro u hu
-  ((first | rewrite [coeff_Λ] at hu | (unfold MvPolynomial.coeff at hu; rewrite [coeff_Λ] at hu) | (have hh_ := coeff_Λ; unfold MvPolynomial.coeff at hh_; (try unfold MvPolynomial.coeff at hu); rewrite [hh_] at hu; clear hh_) | (have hh_ := @coeff_Λ; unfold MvPolynomial.coeff at hh_; (try unfold MvPolynomial.coeff at hu); rewrite [hh_] at hu; clear hh_) | erw [coeff_Λ] at hu | simp only [coeff_Λ] at hu | skip); (try with_reducible rfl))
+  ((first | rewrite [coeff_Λ] at hu | (have hh_ := @coeff_Λ; unfold MvPolynomial.coeff at hh_; (try unfold MvPolynomial.coeff at hu); rewrite [hh_] at hu; clear hh_)))
   exact hq fun h => hu (by rw [h, map_zero])
 
 theorem exists_functional_one : ∃ f : L →ₗ[K] K, f 1 = 1 := by
@@ -1592,7 +1582,7 @@ variable {A : Type} [CommRing A]
 theorem finite_homogeneousSubmodule (A : Type) [CommRing A] (d : ℕ) :
     Module.Finite A ↥(homogeneousSubmodule (Fin (n + 1)) A d) := by
   rw [MvPolynomial.homogeneousSubmodule_eq_finsupp_supported]
-  haveI : Finite {x : Fin (n + 1) →₀ ℕ | x.degree = d} :=
+  have : Finite {x : Fin (n + 1) →₀ ℕ | x.degree = d} :=
     ((Finsupp.finite_of_degree_le d).subset fun x (hx : x.degree = d) => le_of_eq hx).to_subtype
   exact Module.Finite.of_basis (MvPolynomial.basisRestrictSupport A {x : Fin (n + 1) →₀ ℕ | x.degree = d})
 
@@ -1603,7 +1593,7 @@ theorem free_homogeneousSubmodule (A : Type) [CommRing A] (d : ℕ) :
 
 theorem finite_piece (A : Type) [CommRing A] (J : Ideal (MvPolynomial (Fin (n + 1)) A)) (d : ℕ) :
     Module.Finite A (piece J d) := by
-  haveI := finite_homogeneousSubmodule (n := n) A d
+  have := finite_homogeneousSubmodule (n := n) A d
   exact Module.Finite.quotient A _
 
 theorem natCard_degree_eq (d : ℕ) : Nat.card {s : Fin (n + 1) →₀ ℕ // s.degree = d} = (n + d).choose n := by
@@ -1619,7 +1609,7 @@ theorem natCard_degree_eq (d : ℕ) : Nat.card {s : Fin (n + 1) →₀ ℕ // s.
         rw [Multiset.toFinsupp_toMultiset] at h1
         rw [Finsupp.degree_apply]
         have h2 : (t : Multiset (Fin (n + 1))).card = d := t.2
-        simpa [Finsupp.sum, h2] using h1.symm⟩
+        simp [Finsupp.sum, h2]⟩
       left_inv := fun s => by
         apply Subtype.ext
         simp
@@ -1654,7 +1644,7 @@ theorem homogeneousComponent_mul_of_lt {G : MvPolynomial (Fin (n + 1)) A} {m : �
   classical
   have := DirectSum.coe_decompose_mul_of_right_mem (𝒜 := homogeneousSubmodule (Fin (n + 1)) A)
     (a := a) e (show G ∈ homogeneousSubmodule (Fin (n + 1)) A m from hG)
-  rw [decompose_eq, if_neg (not_le.mpr he)] at this
+  rw [decompose_eq, ite_eq_right (not_le.mpr he)] at this
   exact this
 
 theorem span_homogeneous (A : Type) [CommRing A] (s : Set (MvPolynomial (Fin (n + 1)) A)) (m : ℕ)
@@ -1729,7 +1719,7 @@ theorem exists_eq_sum_of_mem (u : MvPolynomial (Fin (n + 1)) A) (hu : u ∈ Idea
   refine ⟨fun i => homogeneousComponent d (a i), fun i => homogeneousComponent_isHomogeneous _ _, ?_⟩
   rw [← homogeneousComponent_sum_mul_add F hF,
     homogeneousComponent_of_mem (show ∑ i, a i * F i ∈ homogeneousSubmodule (Fin (n + 1)) A (m + d) from hud),
-    if_pos rfl]
+    ite_eq_left rfl]
 
 theorem eq_zero_of_mem_of_lt (u : MvPolynomial (Fin (n + 1)) A) (hu : u ∈ Ideal.span (Set.range F)) {e : ℕ}
     (he : e < m) (hue : u.IsHomogeneous e) : u = 0 := by
@@ -1738,7 +1728,7 @@ theorem eq_zero_of_mem_of_lt (u : MvPolynomial (Fin (n + 1)) A) (hu : u ∈ Idea
     rw [map_sum]
     exact Finset.sum_eq_zero fun i _ => homogeneousComponent_mul_of_lt (hF i) (a i) he
   rwa [homogeneousComponent_of_mem (show ∑ i, a i * F i ∈ homogeneousSubmodule (Fin (n + 1)) A e from hue),
-    if_pos rfl] at this
+    ite_eq_left rfl] at this
 
 theorem comap_eq_bot_of_lt {e : ℕ} (he : e < m) :
     Submodule.comap (homogeneousSubmodule (Fin (n + 1)) A e).subtype
@@ -1782,9 +1772,9 @@ theorem range_presMap (d : ℕ) :
     exact hax
 
 theorem finitePresentation_piece (e : ℕ) : Module.FinitePresentation A (piece (Ideal.span (Set.range F)) e) := by
-  haveI := finite_homogeneousSubmodule (n := n) A e
-  haveI := free_homogeneousSubmodule (n := n) A e
-  haveI : Module.FinitePresentation A ↥(homogeneousSubmodule (Fin (n + 1)) A e) :=
+  have := finite_homogeneousSubmodule (n := n) A e
+  have := free_homogeneousSubmodule (n := n) A e
+  have : Module.FinitePresentation A ↥(homogeneousSubmodule (Fin (n + 1)) A e) :=
     Module.finitePresentation_of_projective A _
   refine Module.finitePresentation_of_surjective
     (Submodule.comap (homogeneousSubmodule (Fin (n + 1)) A e).subtype
@@ -1794,7 +1784,7 @@ theorem finitePresentation_piece (e : ℕ) : Module.FinitePresentation A (piece 
   · rw [comap_eq_bot_of_lt F hF he]
     exact Submodule.fg_bot
   · obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le (not_lt.mp he)
-    haveI := finite_homogeneousSubmodule (n := n) A d
+    have := finite_homogeneousSubmodule (n := n) A d
     rw [← range_presMap F hF d, LinearMap.range_eq_map]
     exact Module.Finite.fg_top.map _
 
@@ -1827,8 +1817,8 @@ theorem finrank_piece_residueField (p : PrimeSpectrum A) (d : ℕ)
     Module.finrank p.asIdeal.ResidueField
         (piece (Ideal.span (Set.range fun i => MvPolynomial.map (algebraMap A p.asIdeal.ResidueField) (F i))) d) =
       Module.rankAtStalk (piece (Ideal.span (Set.range F)) d) p := by
-  haveI := hproj
-  haveI := finite_piece A (Ideal.span (Set.range F)) d
+  have := hproj
+  have := finite_piece A (Ideal.span (Set.range F)) d
   obtain ⟨-, hbc⟩ := AlgebraicGeometry.HilbertFunctor.exists_linearEquiv_baseChange_piece_map n A
     p.asIdeal.ResidueField (Ideal.span (Set.range F)) (span_range_homogeneous F hF)
   obtain ⟨e, -⟩ := hbc d
@@ -1849,9 +1839,9 @@ theorem free_piece_atPrime (p : PrimeSpectrum A) (e : ℕ) :
   have hprojp : ∀ d, Module.Projective A (piece (Ideal.span (Set.range F)) d) →
       Module.Projective Ap (piece (Ideal.span (Set.range Fp)) d) := by
     intro d hd
-    haveI := hd
+    have := hd
     obtain ⟨e, -⟩ := hbc d
-    haveI : Module.Projective Ap (Ap ⊗[A] piece (Ideal.span (Set.range F)) d) := Module.Projective.tensorProduct
+    have : Module.Projective Ap (Ap ⊗[A] piece (Ideal.span (Set.range F)) d) := Module.Projective.tensorProduct
     have := Module.Projective.of_equiv e
     rwa [map_span_range F] at this
   have h0 := hprojp m hm.1
@@ -1915,12 +1905,12 @@ theorem solution
 
   obtain ⟨g, F, hF, hIF⟩ : ∃ (g : ℕ) (F : Fin g → MvPolynomial (Fin (n + 1)) A),
       (∀ i, (F i).IsHomogeneous m) ∧ Ideal.span (Set.range F) = I := by
-    haveI := hm.1
-    haveI := finite_homogeneousSubmodule (n := n) A m
+    have := hm.1
+    have := finite_homogeneousSubmodule (n := n) A m
     let Km : Submodule A ↥(homogeneousSubmodule (Fin (n + 1)) A m) :=
       Submodule.comap (homogeneousSubmodule (Fin (n + 1)) A m).subtype (I.restrictScalars A)
     obtain ⟨E, -⟩ := exists_equiv_prod_ker Km.mkQ (Submodule.mkQ_surjective _)
-    haveI : Module.Finite A (LinearMap.ker Km.mkQ) :=
+    have : Module.Finite A (LinearMap.ker Km.mkQ) :=
       Module.Finite.of_surjective ((LinearMap.snd A _ _).comp E.toLinearMap) fun k => ⟨E.symm (0, k), by simp⟩
     obtain ⟨g, v, hv⟩ := Module.Finite.exists_fin (R := A) (M := ↥(LinearMap.ker Km.mkQ))
     have hvI : ∀ i, (((v i : ↥(LinearMap.ker Km.mkQ)) : ↥(homogeneousSubmodule (Fin (n + 1)) A m)) :
@@ -1957,12 +1947,12 @@ theorem solution
 
   have hproj : ∀ d, Module.Projective A (piece (Ideal.span (Set.range F)) d) := by
     intro d
-    haveI := finitePresentation_piece F hF d
+    have := finitePresentation_piece F hF d
     refine Module.projective_of_localization_maximal fun P hP => ?_
     let p : PrimeSpectrum A := ⟨P, hP.isPrime⟩
     have hfree := free_piece_atPrime h h₂ F hF hm hm₁ p d
     rw [← map_span_range F] at hfree
-    haveI := hfree
+    have := hfree
     obtain ⟨-, hbc⟩ := AlgebraicGeometry.HilbertFunctor.exists_linearEquiv_baseChange_piece_map n A
       (Localization.AtPrime P) (Ideal.span (Set.range F)) (span_range_homogeneous F hF)
     obtain ⟨e, -⟩ := hbc d

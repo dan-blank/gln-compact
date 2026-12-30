@@ -1,11 +1,6 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.IdealSheafModule
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.RelativeCartierDivisor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.PresheafInternalHom
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.CategoryTheory.PresheavesOfModules.LocalIsomorphismsMonoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.Monoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_isInvertible_module
 
@@ -292,7 +287,7 @@ include hg in
 lemma gOn_mem_nonZeroDivisors (h' : Γ(X, B)) (W : X.Opens) (e : W = X.basicOpen h') :
     gOn B g W (e.trans_le (X.basicOpen_le h')) ∈ nonZeroDivisors Γ(X, W) := by
   subst e
-  letI := B.2.isLocalization_basicOpen h'
+  let := B.2.isLocalization_basicOpen h'
   exact IsLocalization.nonZeroDivisors_le_comap (M := .powers h') (S := Γ(X, X.basicOpen h')) hg
 
 def mulGen : SheafOfModules.unit ((B : X.Opens) : Scheme.{u}).ringCatSheaf ⟶
@@ -387,7 +382,7 @@ theorem solution {X : AlgebraicGeometry.Scheme.{u}} {I : X.IdealSheafData} (hI :
   have h1 : Scheme.Modules.IsInvertible I.toModule := by
     refine ⟨fun x => ?_⟩
     obtain ⟨U, f, hxf, g, hg, hIg⟩ := hI x
-    haveI := isIso_mulGen I (X.affineBasicOpen f) g hg hIg
+    have := isIso_mulGen I (X.affineBasicOpen f) g hg hIg
     exact ⟨X.basicOpen f, hxf, ⟨(restrictFunctor'IsoPullback (X.basicOpen f)).symm.app _ ≪≫
       (asIso (mulGen I (X.affineBasicOpen f) g hIg)).symm⟩⟩
   refine ⟨fun x => ?_⟩

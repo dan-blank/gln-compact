@@ -1,7 +1,4 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Flatness.FlatCokernelTensorInjective
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Flatness.KernelOfSurjection
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_Module_Flat_ker_baseChange_eq_bot_and_ker_le_range_of_flat_of_exact
 
@@ -41,12 +38,12 @@ theorem solution
     induction k with
     | zero =>
       intro i hi
-      haveI : Subsingleton (C i) := hbd i (by omega)
+      have : Subsingleton (C i) := hbd i (by omega)
       infer_instance
     | succ k ih =>
       intro i hi
-      haveI : Module.Flat R ↥(Z (i + 1)) := ih (i + 1) (by omega)
-      haveI := Module.Flat.ker_of_surjective_of_flat (g i) (hg_surj i)
+      have : Module.Flat R ↥(Z (i + 1)) := ih (i + 1) (by omega)
+      have := Module.Flat.ker_of_surjective_of_flat (g i) (hg_surj i)
       exact Module.Flat.of_linearEquiv (M := ↥(LinearMap.ker (g i)))
         (LinearEquiv.ofEq (Z i) (LinearMap.ker (g i)) (LinearMap.ker_codRestrict (Z (i + 1)) (d i) (hdZ i)).symm)
   have hflat' : ∀ i, Module.Flat R ↥(Z i) := fun i => hflat n i (Nat.le_add_left n i)
@@ -70,7 +67,7 @@ theorem solution
     rw [hker 0] at hx'
     obtain ⟨y, rfl⟩ := hx'
     have hZ0 : Z 0 = ⊥ := h0
-    haveI : Subsingleton ↥(Z 0) := by rw [hZ0]; infer_instance
+    have : Subsingleton ↥(Z 0) := by rw [hZ0]; infer_instance
     rw [Subsingleton.elim y 0, map_zero]
   · intro i x hx
     rw [LinearMap.mem_ker, LinearMap.baseChange_eq_ltensor] at hx

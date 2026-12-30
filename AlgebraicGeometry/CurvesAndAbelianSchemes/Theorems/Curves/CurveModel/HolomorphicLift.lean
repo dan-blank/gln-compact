@@ -1,13 +1,5 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.CurveModel
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.PlaceEvaluation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.RatFuncPlaces
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.DivisorClassGroup
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.IsCurveOver
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothCurves.OpenComplementFinite
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.PlaceEvaluation.ZeroIffOrderPositive
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CerednikDrinfeld.FakeEllipticModuli
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.ComplexUniformization.PointNeighbourhoodBall
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Analysis.SeveralComplexVariables.HolomorphicIsContinuouslyDifferentiable
 section
@@ -151,7 +143,7 @@ theorem residue_germ_surjective (k : Type u) [Field k] :
         ((Spec (CommRingCat.of k)).presheaf.germ ⊤ (closedPoint k) trivial t)) := by
   intro z
   obtain ⟨s, rfl⟩ := (Spec (CommRingCat.of k)).residue_surjective (closedPoint k) z
-  obtain ⟨U, hU, t, rfl⟩ := TopCat.Presheaf.germ_exist (Spec (CommRingCat.of k)).presheaf s
+  obtain ⟨U, hU, t, rfl⟩ := TopCat.Presheaf.exists_germ_eq (Spec (CommRingCat.of k)).presheaf s
   have hUtop : U = ⊤ := by
     ext y
     simp only [TopologicalSpace.Opens.coe_top, Set.mem_univ, iff_true]
@@ -170,7 +162,7 @@ theorem solution
     ∀ (v : AlgebraicCurve.Place k X.functionField),
       (algebraMap (X.presheaf.stalk (σ.base (IsLocalRing.closedPoint k))) X.functionField).range =
         v.toValuationSubring.toSubring → v.IsRational := by
-  letI := (AlgebraicCurve.baseToFunctionField c).toAlgebra
+  let := (AlgebraicCurve.baseToFunctionField c).toAlgebra
   intro v hv
 
   set x : X := σ.base (closedPoint k) with hxdef
@@ -271,7 +263,7 @@ theorem solution
     (x : {p : Spec (CommRingCat.of K) ⟶ M.C // p ≫ M.toBase = 𝟙 _}) :
     (M.pointEquivPlace x).IsRational := by
   classical
-  letI := M.functionFieldAlgebra
+  let := M.functionFieldAlgebra
   have hff : ∀ a : K, M.functionFieldEquiv (algebraMap K L a) = algebraMap K M.C.functionField a := M.functionFieldEquiv_algebraMap
 
   have hrat' : (AlgebraicCurve.Place.congrRingEquiv M.functionFieldEquiv hff (M.pointEquivPlace x)).IsRational := by
@@ -388,7 +380,7 @@ theorem solution
 
   have hopen : IsOpen {v : Place ℂ F | ⊤ ≤ (M.pointEquivPlace.symm v).1 ⁻¹ᵁ U} := by
     by_cases hU : (U : Set M.C).Nonempty
-    · haveI : QuasiCompact M.toBase := inferInstance
+    · have : QuasiCompact M.toBase := inferInstance
       have hfin : ((U : Set M.C)ᶜ).Finite := AlgebraicCurve.finite_compl_of_isOpen M.toBase U hU
 
       have hinj : Function.Injective (fun v : Place ℂ F => (M.pointEquivPlace.symm v).1.base (IsLocalRing.closedPoint ℂ)) := by
@@ -400,23 +392,23 @@ theorem solution
       have hcf : ({v : Place ℂ F | ⊤ ≤ (M.pointEquivPlace.symm v).1 ⁻¹ᵁ U}ᶜ).Finite := by
         have : {v : Place ℂ F | ⊤ ≤ (M.pointEquivPlace.symm v).1 ⁻¹ᵁ U}ᶜ =
             (fun v : Place ℂ F => (M.pointEquivPlace.symm v).1.base (IsLocalRing.closedPoint ℂ)) ⁻¹' ((U : Set M.C)ᶜ) := by
-          ext v; simp only [Set.mem_compl_iff, Set.mem_setOf_eq, Set.mem_preimage, hS v]; rfl
+          ext v; simp only [Set.mem_compl_iff, Set.mem_ofPred_eq, Set.mem_preimage, hS v]; rfl
         rw [this]
         exact hfin.preimage (hinj.injOn)
       have : IsClosed ({v : Place ℂ F | ⊤ ≤ (M.pointEquivPlace.symm v).1 ⁻¹ᵁ U}ᶜ) := hcf.isClosed
       simpa using this
     · have : {v : Place ℂ F | ⊤ ≤ (M.pointEquivPlace.symm v).1 ⁻¹ᵁ U} = ∅ := by
         ext v
-        simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false]
+        simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false]
         intro h
         exact hU ⟨_, (hS v).1 h⟩
       rw [this]; exact isOpen_empty
   refine ⟨hopen, ⟨fun v => if hv : ⊤ ≤ (M.pointEquivPlace.symm v).1 ⁻¹ᵁ U then
       (Scheme.ΓSpecIso (CommRingCat.of ℂ)).hom (((M.pointEquivPlace.symm v).1.appLE U ⊤ hv) t) else 0, ?_, ?_⟩⟩
-  · intro v hv; simp only [dif_pos hv]
+  · intro v hv; simp only [dite_eq_left hv]
   · intro v₀ hv₀
     have hx₀ : (M.pointEquivPlace.symm v₀).1.base (IsLocalRing.closedPoint ℂ) ∈ U := (hS v₀).1 hv₀
-    haveI : Nonempty U := ⟨⟨_, hx₀⟩⟩
+    have : Nonempty U := ⟨⟨_, hx₀⟩⟩
 
     set f : F := M.functionFieldEquiv.symm (M.C.germToFunctionField U t) with hf
 
@@ -430,8 +422,8 @@ theorem solution
           (M.C.presheaf.germ U _ hxU t)
       have hgerm : (algebraMap (M.C.presheaf.stalk ((M.pointEquivPlace.symm v).1.base (IsLocalRing.closedPoint ℂ))) M.C.functionField)
           (M.C.presheaf.germ U _ hxU t) = M.C.germToFunctionField U t := by
-        letI := M.C.presheaf.algebra_section_stalk (⟨_, hxU⟩ : U)
-        haveI hst := functionField_isScalarTower M.C U ⟨_, hxU⟩
+        let := M.C.presheaf.algebra_section_stalk (⟨_, hxU⟩ : U)
+        have hst := functionField_isScalarTower M.C U ⟨_, hxU⟩
         have h1 := (IsScalarTower.algebraMap_apply Γ(M.C, U)
           (M.C.presheaf.stalk (((⟨_, hxU⟩ : U) : M.C))) M.C.functionField t).symm
         exact h1
@@ -474,7 +466,7 @@ theorem solution
       filter_upwards [hN] with z hz
       have hz' : ⊤ ≤ (M.pointEquivPlace.symm ((extChartAt 𝓘(ℂ, ℂ) v₀).symm z)).1 ⁻¹ᵁ U := hz
       obtain ⟨hmemz, hvalz⟩ := hval _ hz'
-      rw [dif_pos hz', ← hvalz, evalAt_sub_algebraMap _ (hrat _) hmemz c]
+      rw [dite_eq_left hz', ← hvalz, evalAt_sub_algebraMap _ (hrat _) hmemz c]
       ring
     refine (Filter.EventuallyEq.differentiableAt_iff heq).2 ?_
     by_cases hf0 : f - algebraMap ℂ F c = 0

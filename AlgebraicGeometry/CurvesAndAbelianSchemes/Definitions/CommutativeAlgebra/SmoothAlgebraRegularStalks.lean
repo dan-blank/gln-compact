@@ -13,7 +13,7 @@ namespace SmoothFieldFiberRegularStalks
 
 theorem isRegularLocalRing_of_isField (R : Type*) [CommRing R] (hf : IsField R) :
     IsRegularLocalRing R := by
-  letI := hf.toField
+  let := hf.toField
   infer_instance
 
 theorem isRegularLocalRing_localization_atPrime_of_isArtinianRing_of_isReduced
@@ -35,15 +35,15 @@ theorem isRegularLocalRing_localization_atPrime_of_formallyUnramified
     [Algebra.FormallyUnramified k A] [Algebra.EssFiniteType k A]
     (p : Ideal A) [p.IsPrime] :
     IsRegularLocalRing (Localization.AtPrime p) := by
-  haveI : Algebra.FormallyUnramified A (Localization.AtPrime p) :=
+  have : Algebra.FormallyUnramified A (Localization.AtPrime p) :=
     Algebra.FormallyUnramified.of_isLocalization (Rₘ := Localization.AtPrime p) p.primeCompl
-  haveI : Algebra.FormallyUnramified k (Localization.AtPrime p) :=
+  have : Algebra.FormallyUnramified k (Localization.AtPrime p) :=
     Algebra.FormallyUnramified.comp k A (Localization.AtPrime p)
-  haveI : Module.Finite k (Localization.AtPrime p) :=
+  have : Module.Finite k (Localization.AtPrime p) :=
     Algebra.FormallyUnramified.finite_of_free k (Localization.AtPrime p)
-  haveI : IsArtinianRing (Localization.AtPrime p) :=
+  have : IsArtinianRing (Localization.AtPrime p) :=
     IsArtinianRing.of_finite k (Localization.AtPrime p)
-  haveI : IsReduced (Localization.AtPrime p) :=
+  have : IsReduced (Localization.AtPrime p) :=
     Algebra.FormallyUnramified.isReduced_of_field k (Localization.AtPrime p)
   exact isRegularLocalRing_of_isField _
     (IsArtinianRing.isField_of_isReduced_of_isLocalRing (Localization.AtPrime p))
@@ -57,7 +57,7 @@ theorem isRegularLocalRing_localization_atPrime_of_etale
 theorem isRegularRing_of_etale
     (k A : Type*) [Field k] [CommRing A] [Algebra k A] [Algebra.Etale k A] :
     IsRegularRing A := by
-  haveI : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing k A
+  have : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing k A
   refine isRegularRing_iff.mpr ?_
   intro p hp
   exact isRegularLocalRing_localization_atPrime_of_etale k A p
@@ -73,7 +73,7 @@ theorem isRegularRing_of_smooth_of_input
     (hinput : SmoothFieldFiberRegularStalksInput.{u})
     (k A : Type u) [Field k] [CommRing A] [Algebra k A] [Algebra.Smooth k A] :
     IsRegularRing A := by
-  haveI : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing k A
+  have : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing k A
   refine isRegularRing_iff.mpr ?_
   intro p hp
   exact hinput k A ‹Algebra.Smooth k A› p
@@ -101,10 +101,10 @@ theorem nilradical_dualNumber_eq_span_eps (K : Type*) [Field K] :
 
 theorem ringKrullDim_dualNumber_eq_zero (K : Type*) [Field K] :
     ringKrullDim (DualNumber K) = 0 := by
-  haveI : (nilradical (DualNumber K)).IsMaximal := by
+  have : (nilradical (DualNumber K)).IsMaximal := by
     rw [nilradical_dualNumber_eq_span_eps K]
     exact DualNumber.isMaximal_span_singleton_eps
-  haveI : Ring.KrullDimLE 0 (DualNumber K) :=
+  have : Ring.KrullDimLE 0 (DualNumber K) :=
     Ring.KrullDimLE.of_isMaximal_nilradical (DualNumber K)
   exact ringKrullDimZero_iff_ringKrullDim_eq_zero.mp inferInstance
 
@@ -135,19 +135,19 @@ theorem not_isRegularLocalRing_localization_atPrime_dualNumber (K : Type*) [Fiel
     ¬ IsRegularLocalRing (Localization.AtPrime (maximalIdeal (DualNumber K))) := by
   intro h
 
-  haveI : IsNoetherianRing (DualNumber K) := PrincipalIdealRing.isNoetherianRing
-  haveI : (nilradical (DualNumber K)).IsMaximal := by
+  have : IsNoetherianRing (DualNumber K) := PrincipalIdealRing.isNoetherianRing
+  have : (nilradical (DualNumber K)).IsMaximal := by
     rw [nilradical_dualNumber_eq_span_eps K]
     exact DualNumber.isMaximal_span_singleton_eps
-  haveI : Ring.KrullDimLE 0 (DualNumber K) :=
+  have : Ring.KrullDimLE 0 (DualNumber K) :=
     Ring.KrullDimLE.of_isMaximal_nilradical (DualNumber K)
-  haveI : IsArtinianRing (DualNumber K) :=
+  have : IsArtinianRing (DualNumber K) :=
     IsNoetherianRing.isArtinianRing_of_krullDimLE_zero
 
   have hf : IsField (Localization.AtPrime (maximalIdeal (DualNumber K))) :=
     isField_of_isRegularLocalRing_of_krullDimLE_zero
       (Localization.AtPrime (maximalIdeal (DualNumber K)))
-  haveI := hf.isDomain
+  have := hf.isDomain
   have hz : algebraMap (DualNumber K)
       (Localization.AtPrime (maximalIdeal (DualNumber K))) DualNumber.eps = 0 :=
     (DualNumber.isNilpotent_eps.map (algebraMap (DualNumber K)

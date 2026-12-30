@@ -1,7 +1,5 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.NeronModels.GenericFibreRestrictionInjective
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_isCommutative_of_isCommutative_genericFibre
 
@@ -57,7 +55,7 @@ theorem mul_fst_snd_eq (LB : RelativeGroupLaw R g) (h : (LB.genericFibre K).IsCo
     · rw [genericFibreRestrict_coe_comp_fst, genericFibreRestrict_coe_comp_fst]
       exact hgen1
     · rw [genericFibreRestrict_coe_comp_snd, genericFibreRestrict_coe_comp_snd]
-  haveI : Flat t₀ := inferInstance
+  have : Flat t₀ := inferInstance
   exact NeronModelInfra.genericFibreRestrict_injective_of_flat_of_isSeparated R K g t₀ hres
 
 theorem main (LB : RelativeGroupLaw R g) (h : (LB.genericFibre K).IsCommutative) : LB.IsCommutative := by

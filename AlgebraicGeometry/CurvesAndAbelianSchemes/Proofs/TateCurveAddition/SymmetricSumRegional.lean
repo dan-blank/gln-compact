@@ -1,14 +1,6 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.TateCurve.SymmetricAdditionIdentities
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.TateCurve.AdditionIdentityDefsKey
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCurveAddition.SeriesIdentitiesPart01
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCurveAddition.SeriesIdentitiesPart02
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCurveAddition.SeriesIdentitiesPart03
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCurveAddition.SeriesIdentitiesPart04
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCurveAddition.SeriesIdentitiesPart05
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCurveAddition.SeriesIdentitiesPart06
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCurveAddition.SeriesIdentitiesPart07
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 namespace FermatProofs.S_TateCurve_symAdd_sum_regional
 attribute [-simp] WeierstrassCurve.Affine.Point.netCol_one WeierstrassCurve.Affine.Point.xOrZero_zero WeierstrassCurve.Affine.Point.netPairing_zero_right WeierstrassCurve.Affine.Point.ellipticNetTwoZero_some WeierstrassCurve.Affine.Point.netCol_zero WeierstrassCurve.Affine.Point.netPairing_zero_left WeierstrassCurve.Affine.Point.xOrZero_some WeierstrassCurve.Affine.Point.ellipticNetTwoZero_zero
 
@@ -2609,12 +2601,12 @@ lemma sum_sub_ite_zero_mul_zpow {t : Finset ℤ} {w : ℤ → K} {C : K} (h0t : 
       = ∑ j ∈ t, (w j * z ^ j - if j = 0 then C * z ^ j else 0) :=
         Finset.sum_congr rfl fun j _ => by
           by_cases hj : j = 0
-          · rw [if_pos hj, if_pos hj]; ring
-          · rw [if_neg hj, if_neg hj]; ring
+          · rw [ite_eq_left hj, ite_eq_left hj]; ring
+          · rw [ite_eq_right hj, ite_eq_right hj]; ring
     _ = (∑ j ∈ t, w j * z ^ j) - ∑ j ∈ t, (if j = 0 then C * z ^ j else 0) := by
         rw [Finset.sum_sub_distrib]
     _ = (∑ j ∈ t, w j * z ^ j) - C := by
-        rw [Finset.sum_ite_eq' t 0 (fun j => C * z ^ j), if_pos h0t, zpow_zero, mul_one]
+        rw [Finset.sum_ite_eq' t 0 (fun j => C * z ^ j), ite_eq_left h0t, zpow_zero, mul_one]
 
 end UFreeColumn
 
@@ -2951,7 +2943,7 @@ theorem sum_fzMonoCoeff_zpow (M : ℕ) (c : ℕ → ℤ) (C : ℤ) (z : K) :
       (if j = 0 then ((C : ℤ) : K) - 2 * ∑ n ∈ Finset.Icc 1 M, ((c n : ℤ) : K) else 0) * z ^ j
       = ((C : ℤ) : K) - 2 * ∑ n ∈ Finset.Icc 1 M, ((c n : ℤ) : K) := by
     rw [Finset.sum_congr rfl (fun j _ => by rw [ite_mul, zero_mul]), Finset.sum_ite_eq']
-    rw [if_pos (zero_mem_s1MonoSupport M), zpow_zero, mul_one]
+    rw [ite_eq_left (zero_mem_s1MonoSupport M), zpow_zero, mul_one]
   rw [hfst, hsnd, htrd]
 
   have hFz : ∀ n ∈ Finset.Icc 1 M, ((c n : ℤ) : K) * Fz z (n : ℤ)

@@ -1,8 +1,5 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.DivisorClassGroup
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.CurveModel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmoothRelativeDimension.ClosedPointStalkDiscreteValuation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicCurve_exists_place_range_stalk_eq
 
@@ -38,8 +35,8 @@ theorem solution
     letI := (AlgebraicCurve.baseToFunctionField c).toAlgebra
     ∃ v : AlgebraicCurve.Place K C.functionField,
       (algebraMap (C.presheaf.stalk x) C.functionField).range = v.toValuationSubring.toSubring := by
-  letI := (baseToFunctionField c).toAlgebra
-  haveI hdvr : IsDiscreteValuationRing (C.presheaf.stalk x) :=
+  let := (baseToFunctionField c).toAlgebra
+  have hdvr : IsDiscreteValuationRing (C.presheaf.stalk x) :=
     AlgebraicGeometry.SmoothOfRelativeDimension.isDiscreteValuationRing_stalk_of_isClosed c x hx
   set O := C.presheaf.stalk x with hO
   set F := C.functionField with hF

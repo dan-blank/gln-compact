@@ -1,7 +1,4 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.MappingProperty
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.NeronModels.GenericFibreRestrictionInjective
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.ExtensionFromLocalExtensions
 
@@ -59,15 +56,15 @@ theorem solution
   classical
 
   obtain ⟨ϖ, hϖ⟩ := IsDiscreteValuationRing.exists_irreducible R
-  haveI : IsLocalization.Away ϖ K := isLocalizationAway_of_isFractionRing_of_irreducible R K hϖ
-  haveI hoi : IsOpenImmersion (specGenericFibreInclusion R K) := by
+  have : IsLocalization.Away ϖ K := isLocalizationAway_of_isFractionRing_of_irreducible R K hϖ
+  have hoi : IsOpenImmersion (specGenericFibreInclusion R K) := by
     rw [specGenericFibreInclusion_eq]; exact IsOpenImmersion.of_isLocalization ϖ
 
   let Ts := {x : T // t.base x = IsLocalRing.closedPoint R}
   have hS : IsClosed {y : T | t.base y = IsLocalRing.closedPoint R} :=
     ((PrimeSpectrum.isClosed_singleton_iff_isMaximal _).mpr
       (IsLocalRing.maximalIdeal.isMaximal R)).preimage t.base.hom.continuous
-  haveI : QuasiSober Ts := hS.isClosedEmbedding_subtypeVal.quasiSober
+  have : QuasiSober Ts := hS.isClosedEmbedding_subtypeVal.quasiSober
 
   let ι := Option (irreducibleComponents Ts)
 
@@ -144,8 +141,8 @@ theorem solution
     have hsm1 : Smooth (pullback.fst (𝒰.f i) (𝒰.f j)) := inferInstance
     have hsm0 : Smooth (U i).ι := inferInstance
     have hsm2 : Smooth ((U i).ι ≫ t) := MorphismProperty.comp_mem @Smooth _ _ hsm0 inferInstance
-    haveI : Smooth p := MorphismProperty.comp_mem @Smooth _ _ hsm1 hsm2
-    haveI : Flat p := inferInstance
+    have : Smooth p := MorphismProperty.comp_mem @Smooth _ _ hsm1 hsm2
+    have : Flat p := inferInstance
     let a : SchemeHomOver p f := ⟨pullback.fst _ _ ≫ (g i).1, by
       rw [Category.assoc]; exact congrArg (fun h => pullback.fst (𝒰.f i) (𝒰.f j) ≫ h) (g i).2⟩
     let b : SchemeHomOver p f := ⟨pullback.snd _ _ ≫ (g j).1, by
@@ -154,7 +151,7 @@ theorem solution
     apply NeronModelInfra.genericFibreRestrict_injective_of_flat_of_isSeparated R K f p
     apply Subtype.ext
     apply pullback.hom_ext
-    · simp only [Category.assoc, genericFibreRestrict_coe_comp_fst]
+    · simp only [genericFibreRestrict_coe_comp_fst]
       have key : ∀ (k : ι) (q : pullback (𝒰.f i) (𝒰.f j) ⟶ (U k).toScheme) (hq : q ≫ (U k).ι ≫ t = p),
           pullback.fst p (specGenericFibreInclusion R K) ≫ q ≫ (g k).1 =
             pullback.lift (pullback.fst p (specGenericFibreInclusion R K) ≫ q ≫ (U k).ι) (pullback.snd p (specGenericFibreInclusion R K))
@@ -169,7 +166,7 @@ theorem solution
         congr 2
         apply pullback.hom_ext
         · simp only [Category.assoc, pullback.map, pullback.lift_fst, pullback.lift_fst_assoc]
-        · simp only [Category.assoc, pullback.map, pullback.lift_snd, pullback.lift_snd_assoc,
+        · simp only [Category.assoc, pullback.map, pullback.lift_snd,
             Category.comp_id]
       change pullback.fst p (specGenericFibreInclusion R K) ≫ pullback.fst (𝒰.f i) (𝒰.f j) ≫ (g i).1 =
         pullback.fst p (specGenericFibreInclusion R K) ≫ pullback.snd (𝒰.f i) (𝒰.f j) ≫ (g j).1

@@ -1,15 +1,9 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.TensorMap
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.TwistingSheaf
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Constructions
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.InternalHom
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.LinearRestriction
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.TwistTrivialOnChart
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.TwistQuasicoherent
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CoherentSheaves.KernelQuasicoherent
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CoherentSheaves.RestrictionIsLocalization
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.InternalHomGluing
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_isCoherent_forall_surjective_of_forall_H0Map_tensorMap_eq_of_span_eq_top
 
@@ -49,7 +43,7 @@ variable (q) in
 
 theorem isQuasicoherent_unit : (unit q).IsQuasicoherent := by
   intro U f
-  haveI := U.2.isLocalization_basicOpen f
+  have := U.2.isLocalization_basicOpen f
   refine ⟨fun x => ?_, fun y hy => ?_⟩
   · obtain ⟨⟨a, ⟨_, n, rfl⟩⟩, h⟩ := IsLocalization.surj (Submonoid.powers f) (show Γ(P, P.basicOpen f) from x)
     refine ⟨n, a, ?_⟩
@@ -294,7 +288,7 @@ theorem finite_local {j : Fin (r + 1)} (hf : P.basicOpen f ≤ pullbackChart ι 
 end Local
 
 theorem finite : Module.Finite Γ(P, U.1) ((E ι q d m).obj U.1) := by
-  haveI := fun g : smallFuns ι U => isLocalizedModule_res ι q d m U g.1
+  have := fun g : smallFuns ι U => isLocalizedModule_res ι q d m U g.1
   refine Module.Finite.of_localizationSpan' (smallFuns ι U) (span_smallFuns ι U)
     (Mₚ := fun g : smallFuns ι U => (E ι q d m).obj (P.basicOpen g.1))
     (Rₚ := fun g : smallFuns ι U => Γ(P, P.basicOpen g.1))
@@ -544,8 +538,8 @@ theorem span_eq_top_of_span_image_eq_top (k : ℕ) (U : P.affineOpens) {n : ℕ}
     (hφt : ∀ a, (φ k).app U (t' a) = t a)
     (hgen : Submodule.span Γ(P, U.1) (Set.range t) = ⊤) :
     Submodule.span Γ(P, U.1) (Set.range t') = ⊤ := by
-  letI := Scheme.TwoAffineOpenCover.algebraOfHom q U.1
-  haveI : IsScalarTower A Γ(P, U.1) ((F (k + 1)).obj U.1) := (F (k + 1)).isScalarTower U.1
+  let := Scheme.TwoAffineOpenCover.algebraOfHom q U.1
+  have : IsScalarTower A Γ(P, U.1) ((F (k + 1)).obj U.1) := (F (k + 1)).isScalarTower U.1
   set Sp : Submodule Γ(P, U.1) ((F (k + 1)).obj U.1) := Submodule.span Γ(P, U.1) (Set.range t') with hSp
   set J : Ideal A := I ^ (k + 1) with hJ
   let SpA : Submodule A ((F (k + 1)).obj U.1) := Sp.restrictScalars A

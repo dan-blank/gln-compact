@@ -1,34 +1,11 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.Monoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.InvertibleSheaf.CubePullbackFormula
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheaf.TrivialOverField
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionZeroScheme
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.RelativeCartierDivisor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ZeroScheme.VanishingIffSupport
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleIdealSheaves.CanonicalSectionZeroScheme
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleIdealSheaves.InverseModuleInvertible
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.StalkRegular
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.RegularRings.UniqueFactorization
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.RationalMaps.KrullIndeterminacyCodimensionOne
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.TensorPowerBasic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionsTensor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.ProjPresentation
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.Schemes.ProperIrreducibleBasicOpen
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ZeroScheme.FrameOffSupport
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ZeroScheme.CoefficientIdeal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.RationalPoints.SectionThroughClosedPoint
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.TensorPower
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.LineBundles.CubeSectionSupport
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Morphisms.JacobsonOfFiniteType
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ZeroScheme.GenericPointNotInSupport
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.GroupObject
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveEmbeddings.MorphismFromSections
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.Tensor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.AbelianSchemes.JacobianIntegralOverField
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.AbelianSchemes.JacobianGeometricallyIntegralOverField
 section
@@ -417,13 +394,13 @@ theorem isInvertible_vanishingIdeal [IsIntegral X] [IsLocallyNoetherian X]
 
   obtain ⟨_, ⟨V, hV, rfl⟩, hxV, -⟩ :=
     X.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ x) isOpen_univ
-  haveI : Nonempty V := ⟨⟨x, hxV⟩⟩
-  haveI : IsNoetherianRing Γ(X, V) := IsLocallyNoetherian.component_noetherian ⟨V, hV⟩
+  have : Nonempty V := ⟨⟨x, hxV⟩⟩
+  have : IsNoetherianRing Γ(X, V) := IsLocallyNoetherian.component_noetherian ⟨V, hV⟩
   let p : PrimeSpectrum Γ(X, V) := hV.primeIdealOf ⟨x, hxV⟩
-  letI : Algebra Γ(X, V) (X.presheaf.stalk x) :=
+  let : Algebra Γ(X, V) (X.presheaf.stalk x) :=
     TopCat.Presheaf.algebra_section_stalk X.presheaf (⟨x, hxV⟩ : V)
   have hS : IsLocalization.AtPrime (X.presheaf.stalk x) p.asIdeal := hV.isLocalization_stalk ⟨x, hxV⟩
-  haveI := hX x
+  have := hX x
 
   let 𝔞 : Ideal Γ(X, V) := (Scheme.IdealSheafData.vanishingIdeal Z).ideal ⟨V, hV⟩
   have h𝔞 : 𝔞 = PrimeSpectrum.vanishingIdeal (hV.fromSpec ⁻¹' (Z : Set X)) :=
@@ -468,10 +445,10 @@ theorem isInvertible_vanishingIdeal [IsIntegral X] [IsLocallyNoetherian X]
   have hht : ∀ Q ∈ J.minimalPrimes, ∀ P : Ideal (X.presheaf.stalk x),
       P.IsPrime → P ≠ ⊥ → P ≤ Q → P = Q := by
     intro Q hQ P hP hP0 hPQ
-    haveI hQp : Q.IsPrime := hQ.1.1
+    have hQp : Q.IsPrime := hQ.1.1
 
     let q : Ideal Γ(X, V) := Q.comap (algebraMap Γ(X, V) (X.presheaf.stalk x))
-    haveI hq : q.IsPrime := Ideal.IsPrime.comap _
+    have hq : q.IsPrime := Ideal.IsPrime.comap _
     have hQq : q.map (algebraMap Γ(X, V) (X.presheaf.stalk x)) = Q :=
       IsLocalization.map_under p.asIdeal.primeCompl _ Q
     have hdisj : Disjoint (p.asIdeal.primeCompl : Set Γ(X, V)) (q : Set Γ(X, V)) := by
@@ -511,12 +488,12 @@ theorem isInvertible_vanishingIdeal [IsIntegral X] [IsLocallyNoetherian X]
       rw [← hfP', this]
 
     have hdim : Ring.KrullDimLE 1 (X.presheaf.stalk y) := Ring.krullDimLE_iff.mpr (hcodim y hyZ hymax)
-    letI : Algebra Γ(X, V) (X.presheaf.stalk y) :=
+    let : Algebra Γ(X, V) (X.presheaf.stalk y) :=
       TopCat.Presheaf.algebra_section_stalk X.presheaf (⟨y, hyV⟩ : V)
     have hy : IsLocalization.AtPrime (X.presheaf.stalk y) q := hV.isLocalization_stalk' ⟨q, hq⟩ hyV
 
     let r : Ideal Γ(X, V) := P.comap (algebraMap Γ(X, V) (X.presheaf.stalk x))
-    haveI hr : r.IsPrime := hP.comap _
+    have hr : r.IsPrime := hP.comap _
     have hPr : r.map (algebraMap Γ(X, V) (X.presheaf.stalk x)) = P :=
       IsLocalization.map_under p.asIdeal.primeCompl _ P
     have hrq : r ≤ q := Ideal.comap_mono hPQ
@@ -565,8 +542,8 @@ theorem isInvertible_vanishingIdeal [IsIntegral X] [IsLocallyNoetherian X]
   have hxf : x ∈ X.basicOpen f := by
     rw [X.mem_basicOpen f x hxV]
     exact (IsLocalization.AtPrime.isUnit_to_map_iff (X.presheaf.stalk x) p.asIdeal f).mpr hfp
-  haveI : Nonempty (X.basicOpen f) := ⟨⟨x, hxf⟩⟩
-  haveI : Nonempty ((X.affineBasicOpen (U := ⟨V, hV⟩) f : X.affineOpens) : X.Opens) :=
+  have : Nonempty (X.basicOpen f) := ⟨⟨x, hxf⟩⟩
+  have : Nonempty ((X.affineBasicOpen (U := ⟨V, hV⟩) f : X.affineOpens) : X.Opens) :=
     ⟨⟨x, show x ∈ X.basicOpen f from hxf⟩⟩
   have hloc := hV.isLocalization_basicOpen f
   have hinjf : Function.Injective (algebraMap Γ(X, V) Γ(X, X.basicOpen f)) :=
@@ -604,19 +581,19 @@ lemma isRegularRing_stalk (k : Type u) [Field k] (t : X ⟶ Spec (CommRingCat.of
     X.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ x) isOpen_univ
   let R := Γ(X, V)
   let S := X.presheaf.stalk x
-  letI : Algebra R S := TopCat.Presheaf.algebra_section_stalk X.presheaf (⟨x, hxV⟩ : V)
+  let : Algebra R S := TopCat.Presheaf.algebra_section_stalk X.presheaf (⟨x, hxV⟩ : V)
   have hS : IsLocalization.AtPrime S (hV.primeIdealOf ⟨x, hxV⟩).asIdeal := hV.isLocalization_stalk ⟨x, hxV⟩
   let T := Localization.AtPrime P
-  haveI : IsScalarTower R S T := inferInstance
+  have : IsScalarTower R S T := inferInstance
   let q : Ideal R := P.comap (algebraMap R S)
-  haveI hq : q.IsPrime := Ideal.IsPrime.comap _
+  have hq : q.IsPrime := Ideal.IsPrime.comap _
   have hT : IsLocalization.AtPrime T q :=
     IsLocalization.isLocalization_isLocalization_atPrime_isLocalization
       (hV.primeIdealOf ⟨x, hxV⟩).asIdeal.primeCompl (S := S) T P
 
   let y : X := hV.fromSpec ⟨q, hq⟩
   have hyV : y ∈ V := hV.range_fromSpec.le ⟨_, rfl⟩
-  letI : Algebra R (X.presheaf.stalk y) :=
+  let : Algebra R (X.presheaf.stalk y) :=
     TopCat.Presheaf.algebra_section_stalk X.presheaf (⟨y, hyV⟩ : V)
   have hy : IsLocalization.AtPrime (X.presheaf.stalk y) q := hV.isLocalization_stalk' ⟨q, hq⟩ hyV
   let e : T ≃ₐ[R] X.presheaf.stalk y := IsLocalization.algEquiv q.primeCompl T (X.presheaf.stalk y)
@@ -787,7 +764,7 @@ lemma isClosed_GroupAuxiliarySubset {Z : Set X} (hZ : IsClosed Z) : IsClosed (Gr
 
 lemma mem_GroupAuxiliarySubset_iff {Z : Set X} (x : Pt t) :
     pt x ∈ GroupAuxiliarySubset t Z ↔ ∀ z : Pt t, pt z ∈ Z → pt (z * x) ∈ Z := by
-  simp only [GroupAuxiliarySubset, Set.mem_iInter, Set.mem_setOf_eq, Set.mem_preimage, pt_mul]
+  simp only [GroupAuxiliarySubset, Set.mem_iInter, Set.mem_ofPred_eq, Set.mem_preimage, pt_mul]
 
 def C (t : X ⟶ Spec (CommRingCat.of k)) [GrpObj (Over.mk t)] (Z : Set X) : Set X :=
   GroupAuxiliarySubset t Z ∩ (invLeft t) ⁻¹' GroupAuxiliarySubset t Z
@@ -829,7 +806,7 @@ lemma finite_of_isClosed_of_subset_affineOpen [IsProper t] {C : Set X} (hC : IsC
   have hAff : IsAffine I.subscheme := by
     have h1 : IsAffineOpen (I.subschemeι ⁻¹ᵁ U) := hU.preimage I.subschemeι
     rw [htop] at h1
-    haveI : IsAffine (⊤ : I.subscheme.Opens) := h1
+    have : IsAffine (⊤ : I.subscheme.Opens) := h1
     exact IsAffine.of_isIso I.subscheme.topIso.inv
 
   have hfin : IsFinite (I.subschemeι ≫ t) := by
@@ -1050,13 +1027,13 @@ theorem solution
   set y := f.base x with hy
   set F := f.fiber y with hF
   set x₀ : F := f.asFiber x with hx₀
-  haveI : LocallyOfFiniteType (f.fiberToSpecResidueField y) :=
+  have : LocallyOfFiniteType (f.fiberToSpecResidueField y) :=
     MorphismProperty.pullback_snd (P := @LocallyOfFiniteType) _ _ inferInstance
-  haveI : IsLocallyNoetherian F := LocallyOfFiniteType.isLocallyNoetherian (f.fiberToSpecResidueField y)
+  have : IsLocallyNoetherian F := LocallyOfFiniteType.isLocallyNoetherian (f.fiberToSpecResidueField y)
 
   obtain ⟨U, hU, hxU, -⟩ := exists_isAffineOpen_mem_and_subset (X := F) (x := x₀) (U := ⊤) trivial
-  haveI : IsAffine U := hU
-  haveI : IsNoetherian (U : Scheme.{u}) := { }
+  have : IsAffine U := hU
+  have : IsNoetherian (U : Scheme.{u}) := { }
   set u₀ : (U : Scheme.{u}) := ⟨x₀, hxU⟩ with hu₀
   have hu₀open : ¬ IsOpen ({u₀} : Set (U : Scheme.{u})) := by
     intro ho
@@ -1462,7 +1439,7 @@ lemma S_base_P (y c : Over.mk (𝟙 (Spec (CommRingCat.of k))) ⟶ Over.mk t) :
   rw [← P_comp, pt_comp_S]
 
 lemma surjective_left_base (φ : Over.mk t ⟶ Over.mk t) [IsIso φ] : Function.Surjective φ.left.base := by
-  haveI : IsIso φ.left := (inferInstance : IsIso ((Over.forget _).map φ))
+  have : IsIso φ.left := (inferInstance : IsIso ((Over.forget _).map φ))
   exact (ConcreteCategory.bijective_of_isIso φ.left.base).2
 
 lemma compl_preimage (φ : Over.mk t ⟶ Over.mk t) [IsIso φ] {D : Set X} (hD : IsClosed D) (hD' : D ≠ Set.univ) :
@@ -1478,7 +1455,7 @@ variable [IsAlgClosed k] [LocallyOfFiniteType t] [IsIntegral X] [IsCommMonObj (O
 
 lemma exists_P_mem {U : Set X} (hU : IsOpen U) (hne : U.Nonempty) :
     ∃ b : Over.mk (𝟙 (Spec (CommRingCat.of k))) ⟶ Over.mk t, P t b ∈ U := by
-  haveI : JacobsonSpace X := LocallyOfFiniteType.jacobsonSpace t
+  have : JacobsonSpace X := LocallyOfFiniteType.jacobsonSpace t
   have hdense : Dense (closedPoints X) := by
     rw [dense_iff_closure_eq]
     simpa using JacobsonSpace.closure_inter_closedPoints (X := X) (Z := Set.univ) isClosed_univ
@@ -1668,10 +1645,10 @@ theorem solution
     {N : ℕ} (𝔓 : (L.tensorPow 3).ProjPresentation t N) :
     IsFinite 𝔓.toProj := by
 
-  haveI : IsProper (𝔓.toProj ≫ ProjSpace.π k N) := by rw [𝔓.toProj_π]; infer_instance
-  haveI : IsProper 𝔓.toProj := IsProper.of_comp 𝔓.toProj (ProjSpace.π k N)
+  have : IsProper (𝔓.toProj ≫ ProjSpace.π k N) := by rw [𝔓.toProj_π]; infer_instance
+  have : IsProper 𝔓.toProj := IsProper.of_comp 𝔓.toProj (ProjSpace.π k N)
 
-  haveI : JacobsonSpace X := LocallyOfFiniteType.jacobsonSpace t
+  have : JacobsonSpace X := LocallyOfFiniteType.jacobsonSpace t
 
   by_contra hfin
   have hnlqf : ¬ LocallyQuasiFinite 𝔓.toProj := fun h => hfin (IsFinite.of_isProper_of_locallyQuasiFinite _)
@@ -1683,7 +1660,7 @@ theorem solution
       apply hnlqf
       rw [← Scheme.Hom.quasiFiniteLocus_eq_top_iff]
       exact TopologicalSpace.Opens.ext (htop.trans TopologicalSpace.Opens.coe_top.symm)
-    haveI : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace t
+    have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace t
     obtain ⟨x, hx, hxc⟩ := IsClosed.exists_closed_singleton (𝔓.toProj.quasiFiniteLocus.isOpen.isClosed_compl) hne
     exact ⟨x, hxc, fun h => hx (Scheme.Hom.mem_quasiFiniteLocus.mpr h)⟩
 
@@ -1893,7 +1870,7 @@ theorem solution
     ∃ (N : ℕ) (σ : Fin (N + 1) → Γ(L.tensorPow 3, ⊤)) (U : Fin (N + 1) → X.Opens),
       iSup U = ⊤ ∧ ∀ i, Scheme.Modules.IsFrameOn (σ i) (U i) := by
   classical
-  haveI : JacobsonSpace X := jacobsonSpace_of_locallyOfFiniteType t
+  have : JacobsonSpace X := jacobsonSpace_of_locallyOfFiniteType t
   let D : Set X := ((Scheme.Modules.zeroSchemeIdeal θ).support : Set X)
   have hDc : IsClosed D := (Scheme.Modules.zeroSchemeIdeal θ).support.isClosed
   have hD : D ≠ Set.univ := fun h =>
@@ -1966,7 +1943,7 @@ theorem solution
       exact hne'.ne_empty this.symm
     exact hx (Set.mem_iUnion.2 ⟨⟨x, hxc⟩, hsOf x hxc⟩)
 
-  haveI : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace t
+  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace t
   obtain ⟨F, hF⟩ := isCompact_univ.elim_finite_subcover (fun u : CP => (W u : Set X)) (fun u => (W u).isOpen)
     hcov.symm.le
   have hFne : F.Nonempty := by
@@ -2058,20 +2035,20 @@ theorem geometricallyConnected_of_geometricallyIntegral {X Y : Scheme.{u}} (f : 
   have h : geometrically (IrreducibleSpace ·) f := by
     rw [← GeometricallyIrreducible.eq_geometrically]; infer_instance
   refine ⟨fun K _ y Z fst snd hp => ?_⟩
-  haveI : IrreducibleSpace Z := h y fst snd hp
+  have : IrreducibleSpace Z := h y fst snd hp
   infer_instance
 
 theorem main (K : Type u) [Field K] [IsAlgClosed K] {A : Scheme.{u}} (f : A ⟶ Spec (CommRingCat.of K))
     (hA : AbelianSchemePropertyBundle K f) :
     ∃ 𝓛 : A.Modules, Scheme.Modules.IsInvertible 𝓛 ∧ 𝓛.FiniteBySections f := by
-  haveI : IsProper f := hA.proper
-  haveI : IsIntegral A := hA.isIntegral_of_field
-  haveI : GeometricallyIntegral f := hA.geometricallyIntegral
+  have : IsProper f := hA.proper
+  have : IsIntegral A := hA.isIntegral_of_field
+  have : GeometricallyIntegral f := hA.geometricallyIntegral
   obtain ⟨G⟩ := hA.hasGroupLaw
-  letI : GrpObj (Over.mk f) := G.grpObjOverMk
-  haveI : IsProper (Over.mk f : Over (Spec (CommRingCat.of K))).hom := ‹IsProper f›
-  haveI : GeometricallyIntegral (Over.mk f : Over (Spec (CommRingCat.of K))).hom := ‹GeometricallyIntegral f›
-  haveI : IsCommMonObj (Over.mk f) := isCommMonObj_of_isProper_of_geometricallyIntegral (Over.mk f)
+  let : GrpObj (Over.mk f) := G.grpObjOverMk
+  have : IsProper (Over.mk f : Over (Spec (CommRingCat.of K))).hom := ‹IsProper f›
+  have : GeometricallyIntegral (Over.mk f : Over (Spec (CommRingCat.of K))).hom := ‹GeometricallyIntegral f›
+  have : IsCommMonObj (Over.mk f) := isCommMonObj_of_isProper_of_geometricallyIntegral (Over.mk f)
   have hgc : GeometricallyConnected f := geometricallyConnected_of_geometricallyIntegral f
 
   obtain ⟨L, hL, θ, hθ, hfin⟩ :=

@@ -302,11 +302,11 @@ theorem aeval_add_eq_add_sum_pderiv_mul_of_sq_eq_bot
         congr 1
         · ring
         rcases eq_or_ne i j with rfl | hne
-        · rw [if_pos rfl, pderiv_X_self, map_one, mul_one]
-        · rw [if_neg hne, pderiv_X_of_ne (Ne.symm hne), map_zero, mul_zero, zero_mul]
+        · rw [ite_eq_left rfl, pderiv_X_self, map_one, mul_one]
+        · rw [ite_eq_right hne, pderiv_X_of_ne (Ne.symm hne), map_zero, mul_zero, zero_mul]
       rw [Finset.sum_congr rfl fun i _ => hterm i, Finset.sum_add_distrib,
         ← Finset.sum_mul, ← Finset.mul_sum,
-        Finset.sum_ite_eq' Finset.univ j (fun _ => b j), if_pos (Finset.mem_univ j)]
+        Finset.sum_ite_eq' Finset.univ j (fun _ => b j), ite_eq_left (Finset.mem_univ j)]
     have hkill : (∑ i, aeval a (pderiv i p) * b i) * b j = 0 := by
       rw [Finset.sum_mul]
       exact Finset.sum_eq_zero fun i _ => by rw [mul_assoc, hbb, mul_zero]
@@ -344,7 +344,7 @@ theorem eq_zero_of_sum_tmul_linearIndependent
       = if i = j then m i else 0 := fun i => by
     split_ifs with h <;> simp [TensorProduct.rid_tmul]
   rw [Finset.sum_congr rfl fun i _ => hterm i,
-    Finset.sum_ite_eq' Finset.univ j m, if_pos (Finset.mem_univ j)] at hcoord
+    Finset.sum_ite_eq' Finset.univ j m, ite_eq_left (Finset.mem_univ j)] at hcoord
   exact hcoord
 
 end TmulLinIndep
@@ -692,7 +692,7 @@ theorem solution
         = Coalgebra.counit (R := K) a := (Bialgebra.counitAlgHom K A).commutes _
     rw [map_sub, hε1, sub_self]
 
-  haveI : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing K A
+  have : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing K A
   obtain ⟨s, hs⟩ := (IsNoetherian.noetherian I : I.FG)
   let Q := Ideal.Quotient.mk (I ^ 2)
 
@@ -718,9 +718,9 @@ theorem solution
     exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨↑j, j.2, rfl⟩)
 
   let V : Submodule K (A ⧸ I ^ 2) := Submodule.span K (Q '' (↑s : Set A))
-  haveI : Module.Finite K V := Module.Finite.span_of_finite K (s.finite_toSet.image _)
+  have : Module.Finite K V := Module.Finite.span_of_finite K (s.finite_toSet.image _)
   let B := Module.Free.chooseBasis K V
-  haveI : Fintype (Module.Free.ChooseBasisIndex K V) := inferInstance
+  have : Fintype (Module.Free.ChooseBasisIndex K V) := inferInstance
 
   have hVsub : ∀ v ∈ V, ∃ a ∈ I, Q a = v := by
     intro v hv
@@ -790,12 +790,12 @@ theorem solution
     haveI : (RingHom.ker (Bialgebra.counitAlgHom K A).toRingHom).IsPrime :=
       RingHom.ker_isPrime (Bialgebra.counitAlgHom K A).toRingHom
     IsDomain (Localization.AtPrime (RingHom.ker (Bialgebra.counitAlgHom K A).toRingHom)) := by
-  haveI hIp : (RingHom.ker (Bialgebra.counitAlgHom K A).toRingHom).IsPrime :=
+  have hIp : (RingHom.ker (Bialgebra.counitAlgHom K A).toRingHom).IsPrime :=
     RingHom.ker_isPrime (Bialgebra.counitAlgHom K A).toRingHom
   classical
   set I := RingHom.ker (Bialgebra.counitAlgHom K A).toRingHom with hI
   set S := Localization.AtPrime I
-  haveI : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing K A
+  have : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing K A
 
   obtain ⟨d, ξ, hξI, hξli, hξspan⟩ :=
     HopfAlgebra.exists_fin_lift_basis_ker_counitAlgHom_sq_of_finiteType K A
@@ -879,7 +879,7 @@ theorem solution
     have ham₀'' : a ∉ I ^ (m₀ - 1 + 1) := by rwa [Nat.sub_add_cancel hm₀pos]
     have hbn₀'' : b ∉ I ^ (n₀ - 1 + 1) := by rwa [Nat.sub_add_cancel hn₀pos]
     exact hgr ham₀' ham₀'' hbn₀' hbn₀'' (hab_all _)
-  haveI : NoZeroDivisors S := ⟨fun {a b} => hNZD a b⟩
+  have : NoZeroDivisors S := ⟨fun {a b} => hNZD a b⟩
   exact { }
 
 end
@@ -914,7 +914,7 @@ def rightTranslate (χ : A →ₐ[K] K) : A →ₐ[K] A :=
 
 def antipodeAlgHom : A →ₐ[K] A :=
   AlgHom.ofLinearMap (HopfAlgebra.antipode K) HopfAlgebra.antipode_one
-    (fun a b => (HopfAlgebra.antipode_mul a b).trans (mul_comm _ _))
+    (fun a b => (HopfAlgebra.antipode_mul_antidistrib a b).trans (mul_comm _ _))
 
 variable {K A}
 
@@ -949,7 +949,7 @@ theorem counitAlgHom_comp_rightTranslate (χ : A →ₐ[K] K) :
       = (TensorProduct.lid K K).toLinearMap.comp
           (χ.toLinearMap.lTensor K |>.comp ((Coalgebra.counit (R := K)).rTensor A)) := by
     ext a b
-    simp [Algebra.TensorProduct.rid_tmul, TensorProduct.lid_tmul, Algebra.smul_def, mul_comm]
+    simp [TensorProduct.lid_tmul, Algebra.smul_def, mul_comm]
   have h2 := congrArg (· (Coalgebra.comul (R := K) x)) (congrArg DFunLike.coe hmap)
   simp only [LinearMap.comp_apply, AlgHom.toLinearMap_apply, AlgEquiv.toLinearMap_apply,
     LinearEquiv.coe_toLinearMap, Coalgebra.rTensor_counit_comul, LinearMap.lTensor_tmul,
@@ -1101,8 +1101,8 @@ theorem solution
     (χ : A →ₐ[K] K) :
     haveI : (RingHom.ker χ.toRingHom).IsPrime := RingHom.ker_isPrime χ.toRingHom
     IsDomain (Localization.AtPrime (RingHom.ker χ.toRingHom)) := by
-  haveI hMp : (RingHom.ker χ.toRingHom).IsPrime := RingHom.ker_isPrime χ.toRingHom
-  haveI hIp : (RingHom.ker (Bialgebra.counitAlgHom K A).toRingHom).IsPrime :=
+  have hMp : (RingHom.ker χ.toRingHom).IsPrime := RingHom.ker_isPrime χ.toRingHom
+  have hIp : (RingHom.ker (Bialgebra.counitAlgHom K A).toRingHom).IsPrime :=
     RingHom.ker_isPrime (Bialgebra.counitAlgHom K A).toRingHom
   set I := RingHom.ker (Bialgebra.counitAlgHom K A).toRingHom with hI
   set M := RingHom.ker χ.toRingHom with hM
@@ -1129,7 +1129,7 @@ theorem solution
     IsLocalization.ringEquivOfRingEquiv (M := M.primeCompl) (T := I.primeCompl)
       (Localization.AtPrime M) (Localization.AtPrime I) e.toRingEquiv hmap
 
-  haveI : IsDomain (Localization.AtPrime I) :=
+  have : IsDomain (Localization.AtPrime I) :=
     HopfAlgebra.isDomain_localization_atPrime_ker_counitAlgHom_of_finiteType_of_charZero K A
   exact E.injective.isDomain _
 end S_HopfAlgebra_isDomain_localization_atPrime_ker_algHom_of_finiteType_of_charZero
@@ -1159,12 +1159,12 @@ theorem solution
   intro J hJ
 
   obtain ⟨χ, hχ⟩ : ∃ χ : A →ₐ[K] K, J = RingHom.ker χ.toRingHom := by
-    haveI := hJ
-    letI : Field (A ⧸ J) := Ideal.Quotient.field J
-    haveI : Algebra.FiniteType K (A ⧸ J) :=
+    have := hJ
+    let : Field (A ⧸ J) := Ideal.Quotient.field J
+    have : Algebra.FiniteType K (A ⧸ J) :=
       Algebra.FiniteType.of_surjective (Ideal.Quotient.mkₐ K J) Ideal.Quotient.mk_surjective
 
-    haveI : Module.Finite K (A ⧸ J) := finite_of_finite_type_of_isJacobsonRing K (A ⧸ J)
+    have : Module.Finite K (A ⧸ J) := finite_of_finite_type_of_isJacobsonRing K (A ⧸ J)
 
     have hbij : Function.Bijective (algebraMap K (A ⧸ J)) :=
       IsAlgClosed.algebraMap_bijective_of_isIntegral
@@ -1178,8 +1178,8 @@ theorem solution
       Ideal.Quotient.eq_zero_iff_mem]
   subst hχ
 
-  haveI : (RingHom.ker χ.toRingHom).IsPrime := RingHom.ker_isPrime χ.toRingHom
-  haveI : IsDomain (Localization.AtPrime (RingHom.ker χ.toRingHom)) :=
+  have : (RingHom.ker χ.toRingHom).IsPrime := RingHom.ker_isPrime χ.toRingHom
+  have : IsDomain (Localization.AtPrime (RingHom.ker χ.toRingHom)) :=
     HopfAlgebra.isDomain_localization_atPrime_ker_algHom_of_finiteType_of_charZero K A χ
   infer_instance
 
@@ -1206,7 +1206,7 @@ theorem solution
     IsReduced A := by
   let Ω := AlgebraicClosure K
 
-  haveI : IsReduced (Ω ⊗[K] A) :=
+  have : IsReduced (Ω ⊗[K] A) :=
     HopfAlgebra.isReduced_of_finiteType_of_isAlgClosed_of_charZero Ω (Ω ⊗[K] A)
 
   have hinj : Function.Injective

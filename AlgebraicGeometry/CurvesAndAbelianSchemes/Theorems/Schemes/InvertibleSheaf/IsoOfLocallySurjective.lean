@@ -141,7 +141,7 @@ theorem isIso_of_isIso_app_of_iSup_eq_top₂ {X : Scheme.{u}} {M N : X.Modules} 
   let F : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u} := ⟨M.presheaf, M.isSheaf⟩
   let G : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u} := ⟨N.presheaf, N.isSheaf⟩
   let ψ : F ⟶ G := ⟨φ.mapPresheaf⟩
-  haveI : (Opens.grothendieckTopology X).HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{u}) :=
+  have : (Opens.grothendieckTopology X).HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{u}) :=
     inferInstance
   have hψ : IsIso ψ := by
     refine (Sheaf.isLocallyBijective_iff_isIso ψ).mp ⟨?_, ?_⟩

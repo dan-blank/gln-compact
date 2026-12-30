@@ -1,9 +1,6 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SheavesOfModules.MonoInjective
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.DualMonoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisedAbelianScheme
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationRosati
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_unit_hom_tensor_ne_zero
 attribute [-instance] PresheafOfModules.PullbackMonoidal.pullback_monoidal PresheafOfModules.PullbackMonoidal.isIso_δ PresheafOfModules.pushforward_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_η PresheafOfModules.free_monoidal PresheafOfModules.restrictScalars_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_pullback_oplax_tensorator PresheafOfModules.pullback_oplaxMonoidal PresheafOfModules.PullbackMonoidal.instPreservesColimitsOfSizeCompOppositeCommRingCatRingCatForget₂RingHomCarrierCarrierPb PresheafOfModules.pullback_monoidal' AlgebraicGeometry.Scheme.Modules.preservesBinaryProducts_opensMap AlgebraicGeometry.Scheme.Modules.pullback_monoidal AlgebraicGeometry.Scheme.Modules.sheafify_isLocalization' AlgebraicGeometry.Scheme.Modules.preservesTerminal_opensMap AlgebraicGeometry.Scheme.Modules.pullback₀_monoidal AlgebraicGeometry.Scheme.Modules.preservesFiniteProducts_opensMap AlgebraicGeometry.Scheme.Modules.instLiftingPresheafOfModulesSheafifyPresheafWOpensCarrierCarrierCommRingCatGrothendieckTopologyObjFunctorOppositeIsSheafSheafCompPullback₀Pullback
 attribute [-simp] PresheafOfModules.freeεIso_hom_app PresheafOfModules.freeμIso_hom_app
@@ -105,7 +102,7 @@ theorem hom_eq_zero_of_pullback_ι_map_eq_zero {X : Scheme} [IsIntegral X] {𝓛
     have h0 : (T.hom.val.app (op W₂)) (0 : Γ(𝓜, ιW ''ᵁ W₂)) = 0 := map_zero _
     exact hn.symm.trans h0
 
-  haveI : Nonempty (W₀ : Scheme) := ⟨⟨y, hW y⟩⟩
+  have : Nonempty (W₀ : Scheme) := ⟨⟨y, hW y⟩⟩
   have hW₂ : ((W₂ : Set (W₀ : Scheme))).Nonempty := by
     obtain ⟨z, ⟨hzW, hzV⟩, hzU⟩ := nonempty_preirreducible_inter (W₀ ⊓ V).isOpen U.isOpen ⟨y, hW y, hyV⟩ hU
     exact ⟨⟨z, hzW⟩, ⟨hzV, hzU⟩⟩
@@ -221,8 +218,8 @@ theorem solution
     ∃ u : 𝟙_ X.Modules ⟶ 𝓛 ⊗ 𝓜, u ≠ 0 := by
   obtain ⟨s, hs⟩ := hs
   obtain ⟨t, ht⟩ := ht
-  haveI : Mono s := InvertibleHomMono.mono_of_ne_zero h𝓛 s hs
-  haveI : Mono t := InvertibleHomMono.mono_of_ne_zero h𝓜 t ht
+  have : Mono s := InvertibleHomMono.mono_of_ne_zero h𝓛 s hs
+  have : Mono t := InvertibleHomMono.mono_of_ne_zero h𝓜 t ht
 
   obtain ⟨hd, ⟨e⟩⟩ := Scheme.Modules.IsInvertible.dual_monoidalV2 h𝓛
   let e' : Scheme.Modules.dual 𝓛 ⊗ 𝓛 ≅ 𝟙_ X.Modules := β_ _ _ ≪≫ e
@@ -231,7 +228,7 @@ theorem solution
   let E : X.Modules ≌ X.Modules := CategoryTheory.Equivalence.mk (tensorLeft 𝓛) (tensorLeft (Scheme.Modules.dual 𝓛))
     ((leftUnitorNatIso X.Modules).symm ≪≫ tl e'.symm ≪≫ tensorLeftTensor _ _)
     ((tensorLeftTensor _ _).symm ≪≫ tl e ≪≫ leftUnitorNatIso X.Modules)
-  haveI : (tensorLeft 𝓛).PreservesMonomorphisms := (inferInstance : E.functor.PreservesMonomorphisms)
+  have : (tensorLeft 𝓛).PreservesMonomorphisms := (inferInstance : E.functor.PreservesMonomorphisms)
   have hm₂ : Mono (𝓛 ◁ t) := (inferInstance : Mono ((tensorLeft 𝓛).map t))
   have hm₁ : Mono (s ▷ 𝟙_ X.Modules) := by
     have : s ▷ 𝟙_ X.Modules = (ρ_ _).hom ≫ s ≫ (ρ_ 𝓛).inv := by
@@ -239,8 +236,8 @@ theorem solution
     rw [this]
     infer_instance
   let u : 𝟙_ X.Modules ⟶ 𝓛 ⊗ 𝓜 := (ρ_ (𝟙_ X.Modules)).inv ≫ (s ▷ 𝟙_ X.Modules) ≫ (𝓛 ◁ t)
-  haveI : Mono u := by
-    haveI := hm₁; haveI := hm₂
+  have : Mono u := by
+    have := hm₁; have := hm₂
     exact mono_comp _ _
   refine ⟨u, fun hu => ?_⟩
 

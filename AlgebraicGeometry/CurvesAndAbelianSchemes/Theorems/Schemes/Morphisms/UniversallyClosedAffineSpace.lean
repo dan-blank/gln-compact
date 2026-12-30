@@ -23,7 +23,7 @@ variable {R : Type u} [CommRing R] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat
 theorem comp_eq_SpecMap :
     letI := chartAlgebra f C uC
     uC ≫ f = Spec.map (CommRingCat.ofHom (algebraMap R C)) := by
-  letI := chartAlgebra f C uC
+  let := chartAlgebra f C uC
   have : CommRingCat.ofHom (algebraMap R C) = Spec.preimage (uC ≫ f) := rfl
   rw [this, Spec.map_preimage]
 
@@ -41,7 +41,7 @@ theorem chartMap_fst :
     letI := chartAlgebra f C uC
     chartMap f C uC T ≫ pullback.fst f _ =
       Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeLeftRingHom (R := R) (A := C) (B := T))) ≫ uC := by
-  letI := chartAlgebra f C uC
+  let := chartAlgebra f C uC
   simp only [chartMap, Category.assoc, pullback.lift_fst, pullback.congrHom_inv, pullback.lift_fst_assoc,
     Category.comp_id]
   rw [← Category.assoc, pullbackSpecIso_inv_fst]
@@ -50,7 +50,7 @@ theorem chartMap_snd :
     letI := chartAlgebra f C uC
     chartMap f C uC T ≫ pullback.snd f _ =
       Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeRight (R := R) (A := C) (B := T)).toRingHom) := by
-  letI := chartAlgebra f C uC
+  let := chartAlgebra f C uC
   simp only [chartMap, Category.assoc, pullback.lift_snd, pullback.congrHom_inv,
     Category.comp_id]
   exact pullbackSpecIso_inv_snd R C T
@@ -58,7 +58,7 @@ theorem chartMap_snd :
 scoped instance chartMap_isOpenImmersion :
     letI := chartAlgebra f C uC
     IsOpenImmersion (chartMap f C uC T) := by
-  letI := chartAlgebra f C uC
+  let := chartAlgebra f C uC
   unfold chartMap
   infer_instance
 
@@ -66,7 +66,7 @@ theorem mem_range_chartMap (p : ↥(pullback f (Spec.map (CommRingCat.ofHom (alg
     (hp : pullback.fst f _ p ∈ Set.range uC) :
     letI := chartAlgebra f C uC
     p ∈ Set.range (chartMap f C uC T) := by
-  letI := chartAlgebra f C uC
+  let := chartAlgebra f C uC
   have h1 : p ∈ Set.range (pullback.map (uC ≫ f) (Spec.map (CommRingCat.ofHom (algebraMap R T))) f
       (Spec.map (CommRingCat.ofHom (algebraMap R T))) uC (𝟙 _) (𝟙 _) (by simp) (by simp)) := by
     rw [Scheme.Pullback.range_map]
@@ -96,7 +96,7 @@ theorem chartMap_comp_q
     (hq₂ : q ≫ pullback.snd f _ = pullback.snd f _ ≫ Spec.map (CommRingCat.ofHom (algebraMap ↥S A))) :
     letI := chartAlgebra f C uC
     chartMap f C uC A ≫ q = Spec.map (CommRingCat.ofHom (τ S f C uC).toRingHom) ≫ chartMap f C uC ↥S := by
-  letI := chartAlgebra f C uC
+  let := chartAlgebra f C uC
   have e1 : (τ S f C uC).toRingHom.comp (Algebra.TensorProduct.includeLeftRingHom (R := R) (A := C) (B := ↥S)) =
       Algebra.TensorProduct.includeLeftRingHom := RingHom.ext fun c => by
     change (τ S f C uC) (c ⊗ₜ 1) = c ⊗ₜ 1
@@ -138,14 +138,14 @@ theorem solution
     ∃ (i : ι) (W : (pullback f (Spec.map (CommRingCat.ofHom (algebraMap R ↥(S i))))).Opens),
       w ∈ (q i) ⁻¹ᵁ W ∧ (q i) ⁻¹ᵁ W ≤ U := by
   classical
-  haveI : Nonempty ι := by obtain ⟨i, -⟩ := hS 0; exact ⟨i⟩
+  have : Nonempty ι := by obtain ⟨i, -⟩ := hS 0; exact ⟨i⟩
 
   let 𝒰 := X.affineOpenCover
   let k := 𝒰.idx (pullback.fst f _ w)
   let C : CommRingCat := 𝒰.X k
   let uC : Spec C ⟶ X := 𝒰.f k
-  haveI : IsOpenImmersion uC := 𝒰.map_prop k
-  letI := chartAlgebra f C uC
+  have : IsOpenImmersion uC := 𝒰.map_prop k
+  let := chartAlgebra f C uC
   obtain ⟨w₀, hw₀⟩ := mem_range_chartMap f C uC A w (𝒰.covers _)
 
   have hw₀U : w₀ ∈ (chartMap f C uC A) ⁻¹ᵁ U := by
@@ -298,7 +298,7 @@ theorem solution
     (H : ∀ i, IsClosedMap (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap R ↥(S i))))).base) :
     IsClosedMap (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap R A)))).base := by
   classical
-  haveI : Nonempty ι := by obtain ⟨i, -⟩ := hS 0; exact ⟨i⟩
+  have : Nonempty ι := by obtain ⟨i, -⟩ := hS 0; exact ⟨i⟩
   set fA := pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap R A))) with hfA
   change IsClosedMap fA
   rw [isClosedMap_iff_specializingMap, specializingMap_iff_closure_singleton_subset]
@@ -419,7 +419,7 @@ theorem isClosedMap_of_surjective {T T' : Type u} [CommRing T] [CommRing T'] [Al
     (hT' : IsClosedMap (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap R T')))).base) :
     IsClosedMap (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap R T)))).base := by
   let c : Spec (CommRingCat.of T) ⟶ Spec (CommRingCat.of T') := Spec.map (CommRingCat.ofHom ψ.toRingHom)
-  haveI : IsClosedImmersion c := IsClosedImmersion.spec_of_surjective _ hψ
+  have : IsClosedImmersion c := IsClosedImmersion.spec_of_surjective _ hψ
   have hc : c ≫ Spec.map (CommRingCat.ofHom (algebraMap R T')) = Spec.map (CommRingCat.ofHom (algebraMap R T)) := by
     rw [← Spec.map_comp, ← CommRingCat.ofHom_comp]
     congr 2
@@ -456,7 +456,7 @@ theorem isClosedMap_of_algebra [QuasiCompact f]
   refine AlgebraicGeometry.isClosedMap_pullback_snd_of_directed_subalgebra S hdir hS f q
     (fun F => pullback.lift_fst _ _ _) (fun F => pullback.lift_snd _ _ _) fun F => ?_
 
-  haveI : Finite ↥((F : Finset A) : Set A) := F.finite_toSet.to_subtype
+  have : Finite ↥((F : Finset A) : Set A) := F.finite_toSet.to_subtype
   let ψ : MvPolynomial ↥((F : Finset A) : Set A) R →ₐ[R] A := MvPolynomial.aeval Subtype.val
   have hrange : S F = ψ.range := Algebra.adjoin_eq_range R _
   let ψ' : MvPolynomial ↥((F : Finset A) : Set A) R →ₐ[R] ↥(S F) :=
@@ -471,7 +471,7 @@ theorem isClosedMap_of_isAffine [QuasiCompact f]
     (T : Scheme.{u}) [IsAffine T] (t : T ⟶ Spec (CommRingCat.of R)) :
     IsClosedMap (pullback.snd f t).base := by
   let φ := Spec.preimage (T.isoSpec.inv ≫ t)
-  letI : Algebra R Γ(T, ⊤) := φ.hom.toAlgebra
+  let : Algebra R Γ(T, ⊤) := φ.hom.toAlgebra
   have e : T.isoSpec.inv ≫ t = Spec.map (CommRingCat.ofHom (algebraMap R Γ(T, ⊤))) := by
     have : CommRingCat.ofHom (algebraMap R Γ(T, ⊤)) = φ := rfl
     rw [this, Spec.map_preimage]
@@ -496,7 +496,7 @@ theorem isClosedMap_pullback_snd [QuasiCompact f]
   have hcov : TopologicalSpace.IsOpenCover (fun V : T.affineOpens => (V : T.Opens)) := iSup_affineOpens_eq_top T
   rw [hcov.isClosedMap_iff_restrictPreimage]
   intro V
-  haveI : IsAffine (V : T.Opens) := V.2
+  have : IsAffine (V : T.Opens) := V.2
   have h := isClosedMap_of_isAffine f H (V : T.Opens) ((V : T.Opens).ι ≫ t)
   have h2 : IsClosedMap (pullback.snd (pullback.snd f t) (V : T.Opens).ι).base := by
     rw [← pullbackLeftPullbackSndIso_hom_snd f t (V : T.Opens).ι]
@@ -514,7 +514,7 @@ theorem solution
     (H : ∀ (ι : Type u) [Finite ι], IsClosedMap
       (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap R (MvPolynomial ι R))))).base) :
     UniversallyClosed f := by
-  haveI : (topologically @IsClosedMap).RespectsIso :=
+  have : (topologically @IsClosedMap).RespectsIso :=
     topologically_respectsIso _ (fun e => e.isClosedMap) (fun _ _ hf hg => hg.comp hf)
   rw [universallyClosed_iff]
   apply MorphismProperty.universally_mk'

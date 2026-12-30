@@ -20,11 +20,11 @@ theorem AlgebraicGeometry.Scheme.quotient_baseChange_of_fppf_of_isPullback
     (w' : s' ≫ p' = t' ≫ p') :
     QuasiCompact p' ∧ Flat p' ∧ LocallyOfFinitePresentation p' ∧ Surjective p' ∧
       IsPullback s' t' p' p' ∧ Nonempty (IsColimit (Cofork.ofπ p' w')) := by
-  haveI : QuasiCompact p' := MorphismProperty.of_isPullback (P := @QuasiCompact) hX inferInstance
-  haveI : Flat p' := MorphismProperty.of_isPullback (P := @Flat) hX inferInstance
-  haveI : LocallyOfFinitePresentation p' :=
+  have : QuasiCompact p' := MorphismProperty.of_isPullback (P := @QuasiCompact) hX inferInstance
+  have : Flat p' := MorphismProperty.of_isPullback (P := @Flat) hX inferInstance
+  have : LocallyOfFinitePresentation p' :=
     MorphismProperty.of_isPullback (P := @LocallyOfFinitePresentation) hX inferInstance
-  haveI : Surjective p' := MorphismProperty.of_isPullback (P := @Surjective) hX inferInstance
+  have : Surjective p' := MorphismProperty.of_isPullback (P := @Surjective) hX inferInstance
   have hker : IsPullback s' t' p' p' := by
     refine IsPullback.of_isLimit' ⟨w'⟩ (PullbackCone.IsLimit.mk _ (fun c => ?_) (fun c => ?_)
       (fun c => ?_) (fun c m hm₁ hm₂ => ?_))
@@ -118,7 +118,7 @@ lemma W_self (i j : h.J) : h.W i j i = ⊤ := by
 scoped instance (i j : h.J) : IsIso (h.W i j i).ι := by
   rw [show (h.W i j i).ι = ((h.V i j : Scheme.{u}).isoOfEq (h.W_self i j)).hom ≫
       (⊤ : (h.V i j : Scheme.{u}).Opens).ι from ((h.V i j : Scheme.{u}).isoOfEq_hom_ι _).symm]
-  haveI : IsIso (⊤ : (h.V i j : Scheme.{u}).Opens).ι := (Scheme.topIso _).isIso_hom
+  have : IsIso (⊤ : (h.V i j : Scheme.{u}).Opens).ι := (Scheme.topIso _).isIso_hom
   infer_instance
 
 @[reassoc (attr := simp)]

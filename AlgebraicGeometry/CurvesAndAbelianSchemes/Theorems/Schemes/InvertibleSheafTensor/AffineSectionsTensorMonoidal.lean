@@ -1,8 +1,3 @@
-import Mathlib
-import ForMathlib.Compatibility.Statements
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionsTensorBasic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.TensorSectionsMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.TensorMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CoherentSheaves.LocallyTrivialQuasicoherent
@@ -238,7 +233,7 @@ def toSpecTop (X : Scheme.{u}) : X ⟶ Spec (.of Γ(X, ⊤)) := X.toSpecΓ
 
 theorem isLocalizedModule_restrictToBasicOpen (hN : Scheme.Modules.IsInvertible N) (hU : IsAffineOpen U) :
     IsLocalizedModule (Submonoid.powers f) (restrictToBasicOpen N U f) := by
-  haveI : IsLocalization.Away f Γ(X, X.basicOpen f) := hU.isLocalization_basicOpen f
+  have : IsLocalization.Away f Γ(X, X.basicOpen f) := hU.isLocalization_basicOpen f
   obtain ⟨h1, h2⟩ :=
     (OModulePresheaf.isQuasicoherent_ofModules_of_locallyTrivial (toSpecTop X) N hN.1) ⟨U, hU⟩ f
   refine ⟨?_, ?_, ?_⟩
@@ -302,7 +297,7 @@ theorem tensorBasicOpenMap_comp_map :
 
 theorem tensorBasicOpenMap_bijective_of (hU : IsAffineOpen U)
     (h : Function.Bijective (theta L M (X.basicOpen f))) : Function.Bijective (tensorBasicOpenMap L M U f) := by
-  haveI : IsLocalization.Away f Γ(X, X.basicOpen f) := hU.isLocalization_basicOpen f
+  have : IsLocalization.Away f Γ(X, X.basicOpen f) := hU.isLocalization_basicOpen f
   let e : Γ(L, X.basicOpen f) ⊗[Γ(X, X.basicOpen f)] Γ(M, X.basicOpen f) ≃ₗ[Γ(X, U)]
       Γ(L, X.basicOpen f) ⊗[Γ(X, U)] Γ(M, X.basicOpen f) :=
     (IsLocalization.moduleTensorEquiv (Submonoid.powers f) Γ(X, X.basicOpen f)
@@ -395,12 +390,12 @@ theorem main (hL : Scheme.Modules.IsInvertible L) (hM : Scheme.Modules.IsInverti
     intro x hx
     obtain ⟨f, hxf, hfL, hfM⟩ := exists_basicOpen_isFrameOn hL hM (U : X.Opens) U.2 hx
     exact TopologicalSpace.Opens.mem_iSup.mpr ⟨⟨f, hfL, hfM⟩, hxf⟩
-  haveI hLM : Scheme.Modules.IsInvertible (L ⊗ M) := hL.tensor hM
-  haveI : ∀ r : s, IsLocalizedModule.Away r.1 (restrictToBasicOpen L (U : X.Opens) r.1) := fun r =>
+  have hLM : Scheme.Modules.IsInvertible (L ⊗ M) := hL.tensor hM
+  have : ∀ r : s, IsLocalizedModule.Away r.1 (restrictToBasicOpen L (U : X.Opens) r.1) := fun r =>
     isLocalizedModule_restrictToBasicOpen L U r.1 hL U.2
-  haveI : ∀ r : s, IsLocalizedModule.Away r.1 (restrictToBasicOpen M (U : X.Opens) r.1) := fun r =>
+  have : ∀ r : s, IsLocalizedModule.Away r.1 (restrictToBasicOpen M (U : X.Opens) r.1) := fun r =>
     isLocalizedModule_restrictToBasicOpen M U r.1 hM U.2
-  haveI : ∀ r : s, IsLocalizedModule.Away r.1 (restrictToBasicOpen (L ⊗ M) (U : X.Opens) r.1) := fun r =>
+  have : ∀ r : s, IsLocalizedModule.Away r.1 (restrictToBasicOpen (L ⊗ M) (U : X.Opens) r.1) := fun r =>
     isLocalizedModule_restrictToBasicOpen (L ⊗ M) U r.1 hLM U.2
   refine bijective_of_isLocalized_span s hspan
     (fun r : s => Γ(L, X.basicOpen r.1) ⊗[Γ(X, U)] Γ(M, X.basicOpen r.1))

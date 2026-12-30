@@ -125,7 +125,7 @@ def kerToDegreeZeroTerm : LinearMap.ker d →ₗ[R] K0 d :=
       exact hx)
 
 def kerEquiv : LinearMap.ker (dK d) ≃ₗ[R] LinearMap.ker d := by
-  refine LinearEquiv.ofLinear
+  refine LinearEquiv.ofLinearMap
     (LinearMap.codRestrict (LinearMap.ker d) ((iota0 d).comp (LinearMap.ker (dK d)).subtype) ?_)
     (LinearMap.codRestrict (LinearMap.ker (dK d)) (kerToDegreeZeroTerm d) (fun x => by
       simp only [LinearMap.mem_ker, dK_apply]; rfl))
@@ -144,9 +144,9 @@ def kerEquiv : LinearMap.ker (dK d) ≃ₗ[R] LinearMap.ker d := by
     rw [hv']
 
 theorem finite_K0 [IsNoetherianRing R] [Module.Finite R (LinearMap.ker d)] : Module.Finite R (K0 d) := by
-  haveI hker : Module.Finite R (LinearMap.ker (dK d)) := Module.Finite.equiv (kerEquiv d).symm
-  haveI hquot : Module.Finite R (K0 d ⧸ LinearMap.ker (dK d)) := by
-    haveI : Module.Finite R (LinearMap.range (dK d)) := inferInstance
+  have hker : Module.Finite R (LinearMap.ker (dK d)) := Module.Finite.equiv (kerEquiv d).symm
+  have hquot : Module.Finite R (K0 d ⧸ LinearMap.ker (dK d)) := by
+    have : Module.Finite R (LinearMap.range (dK d)) := inferInstance
     exact Module.Finite.equiv (dK d).quotKerEquivRange.symm
   exact Module.Finite.of_submodule_quotient (LinearMap.ker (dK d))
 
@@ -261,8 +261,8 @@ section Free
 variable [IsNoetherianRing R] [Module.Flat R C0] [Module.Flat R C1] [Module.Finite R (LinearMap.ker d)]
 
 theorem projective_K0 : Module.Projective R (K0 d) := by
-  haveI := finite_K0 d; haveI := flat_K0 d
-  haveI : Module.FinitePresentation R (K0 d) := Module.finitePresentation_of_finite R _
+  have := finite_K0 d; have := flat_K0 d
+  have : Module.FinitePresentation R (K0 d) := Module.finitePresentation_of_finite R _
   exact Module.Flat.projective_of_finitePresentation
 
 def n : ℕ := by haveI := finite_K0 d; exact (Module.Finite.exists_fin' R (K0 d)).choose
@@ -271,7 +271,7 @@ def pi : (Fin (n d) → R) →ₗ[R] K0 d := by
   haveI := finite_K0 d; exact (Module.Finite.exists_fin' R (K0 d)).choose_spec.choose
 omit [Module.Flat R C0] [Module.Flat R C1] in
 theorem pi_surjective : Function.Surjective (pi d) := by
-  haveI := finite_K0 d; exact (Module.Finite.exists_fin' R (K0 d)).choose_spec.choose_spec
+  have := finite_K0 d; exact (Module.Finite.exists_fin' R (K0 d)).choose_spec.choose_spec
 
 def sec : K0 d →ₗ[R] (Fin (n d) → R) :=
   haveI := projective_K0 d

@@ -1,15 +1,9 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.OrderedAffineCover
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.CoverComap
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.OfModules
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Tensor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Constructions
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Hom
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafSections.AffineBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.DifferentialSquareZero
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.HomologicalAlgebra.ModuleComplexes.QuasiIsoOfAcyclicKernel
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_nonempty_cechEquiv_ofModules_pullback_comap_twist_pushforwardUnit
 attribute [-instance] PresheafOfModules.instMonoidalClosed PresheafOfModules.InternalHom.instModuleCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies PresheafOfModules.InternalHom.instModuleCarrierObjOppositeRingCatCompCommRingCatForget₂RingHomCarrierCarrierAbPresheaf PresheafOfModules.InternalHom.instSMulCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies AlgebraicGeometry.Scheme.PresheafOfModules.symmetricCategory SheafOfModules.instFaithfulRingSheafPModToPMod SheafOfModules.symmetricCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalClosed SheafOfModules.instFullRingSheafPModToPMod SheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.Modules.symmetricCategory SheafOfModules.monoidalClosed SheafOfModules.instIsLocalizationPModRingSheafSheafifyFunctorPresheafW SheafOfModules.sheafifyFunctor_monoidal AlgebraicGeometry.Scheme.Modules.monoidalClosed AlgebraicGeometry.instMonoidalPresheafOfModulesModulesSheafify AlgebraicGeometry.Scheme.Modules.monoidalCategory
@@ -113,7 +107,7 @@ theorem theta_apply (U : V.affineOpens) (x : TwistPushforwardSections π γ N U.
     theta π γ N β U x = β U (TensorProduct.congr (kappa π γ U.1) (LinearEquiv.refl Γ(V, U.1) ((OModulePresheaf.ofModules π N).obj U.1)) x) := rfl
 
 theorem theta_bijective (U : V.affineOpens) : Function.Bijective (theta π γ N β U) := by
-  letI := preimageSectionsAlgebra γ U.1
+  let := preimageSectionsAlgebra γ U.1
   exact (β U).bijective.comp (TensorProduct.congr (kappa π γ U.1) (LinearEquiv.refl Γ(V, U.1) ((OModulePresheaf.ofModules π N).obj U.1))).bijective
 
 include hβ in
@@ -121,7 +115,7 @@ include hβ in
 theorem theta_tmul (U : V.affineOpens) (b : Γ(W, γ ⁻¹ᵁ U.1)) (s : Γ(N, U.1)) :
     theta π γ N β U ((show (OModulePresheaf.pushforwardUnit π γ).obj U.1 from b) ⊗ₜ[Γ(V, U.1)]
       (show (OModulePresheaf.ofModules π N).obj U.1 from s)) = b • eta γ N U.1 s := by
-  letI := preimageSectionsAlgebra γ U.1
+  let := preimageSectionsAlgebra γ U.1
   rw [theta_apply, TensorProduct.congr_tmul, kappa_apply, LinearEquiv.refl_apply]
   have h1 : β U (b ⊗ₜ[Γ(V, U.1)] s) = b • eta γ N U.1 s := by
     rw [show b ⊗ₜ[Γ(V, U.1)] s = b • ((1 : Γ(W, γ ⁻¹ᵁ U.1)) ⊗ₜ[Γ(V, U.1)] s) by
@@ -131,7 +125,7 @@ theorem theta_tmul (U : V.affineOpens) (b : Γ(W, γ ⁻¹ᵁ U.1)) (s : Γ(N, U
 
 theorem theta_smulA (U : V.affineOpens) (a : Γ(V, U.1)) (x : TwistPushforwardSections π γ N U.1) :
     theta π γ N β U (a • x) = γ.app U.1 a • theta π γ N β U x := by
-  letI := preimageSectionsAlgebra γ U.1
+  let := preimageSectionsAlgebra γ U.1
   rw [theta_apply, theta_apply, LinearEquiv.map_smul]
   show β U (algebraMap Γ(V, U.1) Γ(W, γ ⁻¹ᵁ U.1) a • _) = _
   rw [LinearEquiv.map_smul]
@@ -170,9 +164,9 @@ local notation "F₂" => OModulePresheaf.twist (OModulePresheaf.pushforwardUnit 
 theorem res_app_algebraMap (U : V.Opens) (O : W.Opens) (hO : O ≤ γ ⁻¹ᵁ U) (r : R) :
     (W.presheaf.map (homOfLE hO).op).hom (γ.app U ((Scheme.TwoAffineOpenCover.algebraOfHom π U).algebraMap r)) =
       (Scheme.TwoAffineOpenCover.algebraOfHom (γ ≫ π) O).algebraMap r := by
-  letI := Scheme.TwoAffineOpenCover.algebraOfHom π U
-  letI := Scheme.TwoAffineOpenCover.algebraOfHom (γ ≫ π) (γ ⁻¹ᵁ U)
-  letI := Scheme.TwoAffineOpenCover.algebraOfHom (γ ≫ π) O
+  let := Scheme.TwoAffineOpenCover.algebraOfHom π U
+  let := Scheme.TwoAffineOpenCover.algebraOfHom (γ ≫ π) (γ ⁻¹ᵁ U)
+  let := Scheme.TwoAffineOpenCover.algebraOfHom (γ ≫ π) O
   rw [← appLE_rfl_apply γ U, OModulePresheaf.appLE_algebraMap (π := π) γ U r]
   exact (Scheme.TwoAffineOpenCover.restrictAlgHom (γ ≫ π) hO).commutes r
 

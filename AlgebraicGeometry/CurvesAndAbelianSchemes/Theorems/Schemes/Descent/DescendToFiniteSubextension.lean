@@ -318,19 +318,19 @@ scoped instance isAffineHom_D_map {i j : (FiniteIntermediateField₂ k K)ᵒᵖ}
     inferInstance inferInstance (Category.id_comp _).symm (specMap_inclusion_comp_structureMap k K _).symm
 
 scoped instance compactSpace_pullback_subfield [CompactSpace X] (L : FiniteIntermediateField₂ k K) : CompactSpace ↥(pullback fX (gF k K L)) := by
-  haveI : IsAffineHom (gF k K L) := inferInstance
-  haveI : QuasiCompact (gF k K L) := inferInstance
+  have : IsAffineHom (gF k K L) := inferInstance
+  have : QuasiCompact (gF k K L) := inferInstance
   infer_instance
 
 scoped instance quasiSeparatedSpace_pullback_subfield [QuasiSeparatedSpace X] (L : FiniteIntermediateField₂ k K) :
     QuasiSeparatedSpace ↥(pullback fX (gF k K L)) := by
-  haveI : QuasiSeparated (pullback.fst fX (gF k K L)) := inferInstance
+  have : QuasiSeparated (pullback.fst fX (gF k K L)) := inferInstance
   exact quasiSeparatedSpace_of_quasiSeparated (pullback.fst fX (gF k K L))
 
 scoped instance quasiSeparatedSpace_D_obj [QuasiSeparatedSpace X] (i : (FiniteIntermediateField₂ k K)ᵒᵖ) :
     QuasiSeparatedSpace ((D k K X fX).obj i) := by
   dsimp only [D]
-  haveI : QuasiSeparated (pullback.fst fX (gF k K i.unop)) := inferInstance
+  have : QuasiSeparated (pullback.fst fX (gF k K i.unop)) := inferInstance
   exact quasiSeparatedSpace_of_quasiSeparated (pullback.fst fX (gF k K i.unop))
 
 end Instances
@@ -367,7 +367,7 @@ theorem solution
   let tg := FinSubfieldAux.t k K X fX
   let cg := FinSubfieldAux.c k K X fX
   have hc : IsLimit cg := FinSubfieldAux.isLimitCone
-  haveI : LocallyOfFinitePresentation fY := LocallyOfFinitePresentation.iff_locallyOfFiniteType.mpr inferInstance
+  have : LocallyOfFinitePresentation fY := LocallyOfFinitePresentation.iff_locallyOfFiniteType.mpr inferInstance
   let a : cg.pt ⟶ Y := f ≫ pullback.fst fY (Spec.map (CommRingCat.ofHom (algebraMap k K)))
   have ha : cg.π ≫ tg = (Functor.const _).map (a ≫ fY) := by
     ext i
@@ -376,9 +376,9 @@ theorem solution
     exact (Category.assoc _ _ _).symm.trans ((congrArg (· ≫ fX) e1).trans (pullback.condition.trans
       ((congrArg (· ≫ gK k K) hf).symm.trans ((Category.assoc f _ _).trans
         ((congrArg (f ≫ ·) pullback.condition.symm).trans (Category.assoc _ _ _).symm)))))
-  haveI hC : ∀ i : (FinSubfieldAux.FiniteIntermediateField₂ k K)ᵒᵖ, CompactSpace ↥(Dg.obj i) :=
+  have hC : ∀ i : (FinSubfieldAux.FiniteIntermediateField₂ k K)ᵒᵖ, CompactSpace ↥(Dg.obj i) :=
     fun i => FinSubfieldAux.compactSpace_pullback_subfield k K X fX i.unop
-  haveI hQ : ∀ i : (FinSubfieldAux.FiniteIntermediateField₂ k K)ᵒᵖ, QuasiSeparatedSpace ↥(Dg.obj i) :=
+  have hQ : ∀ i : (FinSubfieldAux.FiniteIntermediateField₂ k K)ᵒᵖ, QuasiSeparatedSpace ↥(Dg.obj i) :=
     fun i => FinSubfieldAux.quasiSeparatedSpace_pullback_subfield k K X fX i.unop
   obtain ⟨i, g₀, hg₀a, hg₀f⟩ :=
     Scheme.exists_π_app_comp_eq_of_locallyOfFinitePresentation Dg tg fY cg hc a ha

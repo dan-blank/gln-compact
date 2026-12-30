@@ -1,5 +1,3 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.FinitelyGenerated.GenericNoetherNormalization
 section
 namespace FermatProofs.S_Algebra_TensorProduct_isField_of_isSeparable_of_forall_isSeparable_mem_range
@@ -20,7 +18,7 @@ theorem natDegree_minpoly_eq (hsc : ∀ y : F, IsSeparable k y → y ∈ (algebr
     {β : M} (hβ : IsSeparable k β) :
     (minpoly F β).natDegree = (minpoly k β).natDegree := by
   set K₁ : IntermediateField k F := algebraicClosure k F with hK₁
-  haveI : IsPurelyInseparable k K₁ := by
+  have : IsPurelyInseparable k K₁ := by
     rw [isPurelyInseparable_iff]
     intro x
     refine ⟨Algebra.IsIntegral.isIntegral x, fun hx => ?_⟩
@@ -107,9 +105,9 @@ theorem exists_le_adjoin_singleton [Algebra.IsSeparable k K]
   choose y hy using hpre
   let S : Set K := Set.range y
   let K₀ : IntermediateField k K := IntermediateField.adjoin k S
-  haveI : FiniteDimensional k K₀ :=
+  have : FiniteDimensional k K₀ :=
     IntermediateField.finiteDimensional_adjoin fun x _ => Algebra.IsIntegral.isIntegral x
-  haveI : Algebra.IsSeparable k K₀ := Algebra.isSeparable_tower_bot_of_isSeparable k K₀ K
+  have : Algebra.IsSeparable k K₀ := Algebra.isSeparable_tower_bot_of_isSeparable k K₀ K
   obtain ⟨α, hα⟩ := Field.exists_primitive_element k K₀
   refine ⟨(α : K), ?_⟩
   have hK₀ : K₀ = k⟮(α : K)⟯ := by
@@ -135,7 +133,7 @@ theorem exists_le_adjoin_singleton [Algebra.IsSeparable k K]
 theorem linearDisjoint_range [Algebra.IsSeparable k K]
     (hsc : ∀ y : F, IsSeparable k y → y ∈ (algebraMap k F).range) :
     fa.fieldRange.toSubalgebra.LinearDisjoint fb.range := by
-  haveI : Algebra.IsIntegral k fb.range := by
+  have : Algebra.IsIntegral k fb.range := by
     refine ⟨fun x => ?_⟩
     obtain ⟨_, y, rfl⟩ := x
     exact (isIntegral_algHom_iff fb.range.val Subtype.val_injective).mp
@@ -209,7 +207,7 @@ theorem main [Algebra.IsAlgebraic K Ω]
 
   have hF : IsField (L ⊗[K] Ωs) :=
     Algebra.TensorProduct.isField_of_isSeparable_of_forall_isSeparable_mem_range K L Ωs hsc
-  letI : Field (L ⊗[K] Ωs) := hF.toField
+  let : Field (L ⊗[K] Ωs) := hF.toField
 
   let ι : L ⊗[K] Ωs →ₐ[K] L ⊗[K] Ω := Algebra.TensorProduct.map (AlgHom.id K L) Ωs.val
   have hι : Function.Injective ι := by
@@ -220,10 +218,10 @@ theorem main [Algebra.IsAlgebraic K Ω]
     change ι a = ι b
     exact hab
 
-  haveI : Nontrivial (L ⊗[K] Ω) :=
+  have : Nontrivial (L ⊗[K] Ω) :=
     (Algebra.TensorProduct.includeLeft_injective (R := K) (A := L) (B := Ω) (S := K)
       (algebraMap K Ω).injective).nontrivial
-  haveI : ExpChar (L ⊗[K] Ω) q :=
+  have : ExpChar (L ⊗[K] Ω) q :=
     expChar_of_injective_algebraMap (algebraMap K (L ⊗[K] Ω)).injective q
 
   have hmono : ∀ (t : L ⊗[K] Ω) (n m : ℕ), t ^ q ^ n ∈ ι.range → t ^ q ^ (n + m) ∈ ι.range := by
@@ -345,7 +343,7 @@ lemma dvd_of_eval₂_eq_zero (G : (MvPolynomial (Fin d) K)[X])
   set φ : P →+* L := (MvPolynomial.aeval x : P →ₐ[K] L).toRingHom with hφ
   have hφinj : Function.Injective φ := hx
   let ψ : M₀ →+* L := IsFractionRing.lift hφinj
-  letI : Algebra M₀ L := ψ.toAlgebra
+  let : Algebra M₀ L := ψ.toAlgebra
   have hψalg : ∀ p : P, ψ (algebraMap P M₀ p) = φ p := fun p => IsFractionRing.lift_algebraMap hφinj p
   have hψcomp : ψ.comp (algebraMap P M₀) = φ := RingHom.ext hψalg
 
@@ -634,7 +632,7 @@ lemma nilradical_baseChangeQuotient_isPrime (hsc : ∀ θ : L, IsSeparable K θ 
       (FractionRing (MvPolynomial (Fin d) K)))))
     (hroot : F.eval₂ (MvPolynomial.aeval x : MvPolynomial (Fin d) K →ₐ[K] L).toRingHom y = 0) :
     (nilradical (Qb F)).IsPrime := by
-  haveI hP : (nilradical (L ⊗[K] Kb K)).IsPrime :=
+  have hP : (nilradical (L ⊗[K] Kb K)).IsPrime :=
     Algebra.TensorProduct.nilradical_isPrime_of_isAlgebraic_of_forall_isSeparable_mem_range
       K L (Kb K) hsc
   have heq : nilradical (Qb F) = (nilradical (L ⊗[K] Kb K)).comap (Φ x y F hroot) := by
@@ -688,8 +686,8 @@ lemma isReduced_baseChangeQuotient (F : (MvPolynomial (Fin d) K)[X]) (hFm : F.Mo
   have hsepb := separable_baseChangePolynomial F hFsep
   have hFbm : (Fb F).Monic := hFm.map _
 
-  haveI : DecompositionMonoid (Mb K d)[X] := UniqueFactorizationMonoid.instDecompositionMonoid
-  haveI hred : IsReduced ((Mb K d)[X] ⧸
+  have : DecompositionMonoid (Mb K d)[X] := UniqueFactorizationMonoid.instDecompositionMonoid
+  have hred : IsReduced ((Mb K d)[X] ⧸
       Ideal.span {(Fb F).map (algebraMap (MvPolynomial (Fin d) (Kb K)) (Mb K d))}) := by
     rw [← Ideal.isRadical_iff_quotient_reduced, ← isRadical_iff_span_singleton]
     exact hsepb.squarefree.isRadical
@@ -728,18 +726,18 @@ theorem main (hsc : ∀ θ : L, IsSeparable K θ → θ ∈ (algebraMap K L).ran
     Irreducible (F.map (MvPolynomial.map (algebraMap K (AlgebraicClosure K)))) := by
   change Irreducible (Fb F)
   have hFbm : (Fb F).Monic := hFm.map _
-  haveI hred : IsReduced (Qb F) := isReduced_baseChangeQuotient F hFm hFsep
+  have hred : IsReduced (Qb F) := isReduced_baseChangeQuotient F hFm hFsep
   have hprime : (nilradical (Qb F)).IsPrime := nilradical_baseChangeQuotient_isPrime hsc x hx y F hFm hFirr hroot
   have hnil : nilradical (Qb F) = ⊥ := nilradical_eq_zero (Qb F)
   rw [hnil] at hprime
-  haveI : Nontrivial (Qb F) := by
+  have : Nontrivial (Qb F) := by
     refine ⟨⟨0, 1, fun h => hprime.ne_top ?_⟩⟩
     rw [Ideal.eq_top_iff_one, ← h]
     exact Submodule.zero_mem _
-  haveI : NoZeroDivisors (Qb F) := ⟨fun {a b} h =>
+  have : NoZeroDivisors (Qb F) := ⟨fun {a b} h =>
     (hprime.mem_or_mem (show a * b ∈ (⊥ : Ideal (Qb F)) by rw [h]; exact Submodule.zero_mem _)).imp
       (fun ha => (Submodule.mem_bot _).mp ha) (fun hb => (Submodule.mem_bot _).mp hb)⟩
-  haveI hdom : IsDomain (Qb F) := NoZeroDivisors.to_isDomain _
+  have hdom : IsDomain (Qb F) := NoZeroDivisors.to_isDomain _
   have hsp : (Ideal.span {Fb F}).IsPrime :=
     (Ideal.Quotient.isDomain_iff_prime (Ideal.span {Fb F})).mp hdom
   exact ((Ideal.span_singleton_prime hFbm.ne_zero).mp hsp).irreducible
@@ -813,7 +811,7 @@ theorem isSeparable_pow_add (q : ℕ) [ExpChar F q] {t : E} {n : ℕ} (h : IsSep
     IsSeparable F (t ^ q ^ (n + m)) := by
   have : t ^ q ^ (n + m) = (t ^ q ^ n) ^ q ^ m := by rw [← pow_mul, ← pow_add]
   rw [this]
-  haveI := (IntermediateField.isSeparable_adjoin_simple_iff_isSeparable F E).2 h
+  have := (IntermediateField.isSeparable_adjoin_simple_iff_isSeparable F E).2 h
   exact IntermediateField.isSeparable_of_mem_isSeparable F E
     (pow_mem (IntermediateField.mem_adjoin_simple_self F (t ^ q ^ n)) (q ^ m))
 
@@ -883,8 +881,8 @@ theorem exists_ne_zero_map_eq_C_mul {R K : Type*} [CommRing R] [IsDomain R] [Fie
     ∃ ρ : R, ρ ≠ 0 ∧ ∃ p₀ : MvPolynomial (Fin d) R,
       MvPolynomial.map (algebraMap R K) p₀ = MvPolynomial.C (algebraMap R K ρ) * p := by
   classical
-  letI : Algebra (MvPolynomial (Fin d) R) (MvPolynomial (Fin d) K) := MvPolynomial.algebraMvPolynomial
-  haveI hloc := MvPolynomial.isLocalization (σ := Fin d) (nonZeroDivisors R) K
+  let : Algebra (MvPolynomial (Fin d) R) (MvPolynomial (Fin d) K) := MvPolynomial.algebraMvPolynomial
+  have hloc := MvPolynomial.isLocalization (σ := Fin d) (nonZeroDivisors R) K
   obtain ⟨⟨p₀, s⟩, hps⟩ := IsLocalization.surj ((nonZeroDivisors R).map (MvPolynomial.C : R →+* MvPolynomial (Fin d) R)) p
   obtain ⟨ρ, hρ, hρs⟩ := (Submonoid.mem_map).mp s.2
   refine ⟨ρ, nonZeroDivisors.ne_zero hρ, p₀, ?_⟩
@@ -920,9 +918,9 @@ theorem main
 
   let K := FractionRing R
   let L := FractionRing C
-  letI : Algebra K L := FractionRing.liftAlgebra R L
-  haveI : IsScalarTower R K L := FractionRing.isScalarTower_liftAlgebra R L
-  haveI : IsScalarTower k R L := IsScalarTower.of_algebraMap_eq (fun a => by
+  let : Algebra K L := FractionRing.liftAlgebra R L
+  have : IsScalarTower R K L := FractionRing.isScalarTower_liftAlgebra R L
+  have : IsScalarTower k R L := IsScalarTower.of_algebraMap_eq (fun a => by
     rw [IsScalarTower.algebraMap_apply k C L, IsScalarTower.algebraMap_apply k R C,
       ← IsScalarTower.algebraMap_apply R C L])
   have hCL : Function.Injective (algebraMap C L) := IsFractionRing.injective C L
@@ -941,7 +939,7 @@ theorem main
       rw [MvPolynomial.comp_aeval]; rfl
     rw [this, AlgHom.coe_comp]
     exact hCL.comp hz
-  haveI : Algebra.IsAlgebraic R K := IsLocalization.isAlgebraic (R := R) (S := K) (nonZeroDivisors R)
+  have : Algebra.IsAlgebraic R K := IsLocalization.isAlgebraic (R := R) (S := K) (nonZeroDivisors R)
   have hx : AlgebraicIndependent K x := hxR.extendScalars K
 
   let φ : MvPolynomial (Fin d) K →+* L := (MvPolynomial.aeval x : MvPolynomial (Fin d) K →ₐ[K] L).toRingHom
@@ -956,14 +954,14 @@ theorem main
     rfl
   have hφC : ∀ a : K, φ (MvPolynomial.C a) = algebraMap K L a := fun a =>
     (MvPolynomial.aeval x : MvPolynomial (Fin d) K →ₐ[K] L).commutes a
-  letI algPL : Algebra (MvPolynomial (Fin d) K) L := φ.toAlgebra
-  haveI : IsScalarTower K (MvPolynomial (Fin d) K) L := IsScalarTower.of_algebraMap_eq (fun a => (hφC a).symm)
+  let algPL : Algebra (MvPolynomial (Fin d) K) L := φ.toAlgebra
+  have : IsScalarTower K (MvPolynomial (Fin d) K) L := IsScalarTower.of_algebraMap_eq (fun a => (hφC a).symm)
   let ψ₀ : FractionRing (MvPolynomial (Fin d) K) →+* L := IsFractionRing.lift hφinj
-  letI algML : Algebra (FractionRing (MvPolynomial (Fin d) K)) L := ψ₀.toAlgebra
+  let algML : Algebra (FractionRing (MvPolynomial (Fin d) K)) L := ψ₀.toAlgebra
   have hψ₀ : ∀ p, ψ₀ (algebraMap (MvPolynomial (Fin d) K) _ p) = φ p := fun p => IsFractionRing.lift_algebraMap hφinj p
-  haveI : IsScalarTower (MvPolynomial (Fin d) K) (FractionRing (MvPolynomial (Fin d) K)) L :=
+  have : IsScalarTower (MvPolynomial (Fin d) K) (FractionRing (MvPolynomial (Fin d) K)) L :=
     IsScalarTower.of_algebraMap_eq (fun p => (hψ₀ p).symm)
-  haveI : IsScalarTower K (FractionRing (MvPolynomial (Fin d) K)) L := IsScalarTower.of_algebraMap_eq (fun a => by
+  have : IsScalarTower K (FractionRing (MvPolynomial (Fin d) K)) L := IsScalarTower.of_algebraMap_eq (fun a => by
     rw [IsScalarTower.algebraMap_apply K (MvPolynomial (Fin d) K) (FractionRing (MvPolynomial (Fin d) K)),
       ← IsScalarTower.algebraMap_apply (MvPolynomial (Fin d) K)]
     exact (hφC a).symm)
@@ -1015,11 +1013,11 @@ theorem main
     (hintC c).tower_top
 
   obtain ⟨q, hq⟩ := ExpChar.exists K
-  haveI hqK : ExpChar K q := hq
-  haveI hqM : ExpChar (FractionRing (MvPolynomial (Fin d) K)) q :=
+  have hqK : ExpChar K q := hq
+  have hqM : ExpChar (FractionRing (MvPolynomial (Fin d) K)) q :=
     expChar_of_injective_algebraMap (algebraMap K _).injective q
-  haveI hqL : ExpChar L q := expChar_of_injective_algebraMap (algebraMap K L).injective q
-  haveI hqC : ExpChar C q := by
+  have hqL : ExpChar L q := expChar_of_injective_algebraMap (algebraMap K L).injective q
+  have hqC : ExpChar C q := by
     exact (algebraMap C L).expChar hCL q
   obtain ⟨s, hs⟩ := Algebra.FiniteType.out (R := R) (A := C)
   have hex : ∀ c : C, ∃ n : ℕ, IsSeparable (FractionRing (MvPolynomial (Fin d) K)) (algebraMap C L c ^ q ^ n) :=
@@ -1036,9 +1034,9 @@ theorem main
   let L₁ : IntermediateField (FractionRing (MvPolynomial (Fin d) K)) L := IntermediateField.adjoin _ T
   have hTint : ∀ t ∈ T, IsIntegral (FractionRing (MvPolynomial (Fin d) K)) t := by
     rintro _ ⟨c, -, rfl⟩; exact (hintM c).pow _
-  haveI hL₁sep : Algebra.IsSeparable (FractionRing (MvPolynomial (Fin d) K)) L₁ :=
+  have hL₁sep : Algebra.IsSeparable (FractionRing (MvPolynomial (Fin d) K)) L₁ :=
     (IntermediateField.isSeparable_adjoin_iff_isSeparable _ L).2 (by rintro _ ⟨c, hc, rfl⟩; exact hsepgen c hc)
-  haveI hL₁fin : FiniteDimensional (FractionRing (MvPolynomial (Fin d) K)) L₁ :=
+  have hL₁fin : FiniteDimensional (FractionRing (MvPolynomial (Fin d) K)) L₁ :=
     IntermediateField.finiteDimensional_adjoin hTint
   have hML : ∀ p : MvPolynomial (Fin d) K,
       algebraMap (FractionRing (MvPolynomial (Fin d) K)) L (algebraMap _ _ p) = φ p := hψ₀
@@ -1183,8 +1181,8 @@ theorem main
   have hwL₁ : (FractionRing (MvPolynomial (Fin d) K))⟮algebraMap C L w⟯ = L₁ := by
     rw [hw, ← hML, hadj_mul _ ((map_ne_zero_iff _ (IsFractionRing.injective (MvPolynomial (Fin d) K) _)).mpr
       ((map_ne_zero_iff _ (MvPolynomial.C_injective _ _)).mpr ((map_ne_zero_iff _ hRK).mpr hρ))) _, hyL₁]
-  haveI : IsGCDMonoid (MvPolynomial (Fin d) K) := ⟨UniqueFactorizationMonoid.toGCDMonoid _⟩
-  haveI : IsIntegrallyClosed (MvPolynomial (Fin d) K) := GCDMonoid.toIsIntegrallyClosed
+  have : IsGCDMonoid (MvPolynomial (Fin d) K) := ⟨UniqueFactorizationMonoid.toGCDMonoid _⟩
+  have : IsIntegrallyClosed (MvPolynomial (Fin d) K) := GCDMonoid.toIsIntegrallyClosed
   have hdeg : (minpoly (FractionRing (MvPolynomial (Fin d) K)) (algebraMap C L w)).natDegree =
       (F₁.map (algebraMap (MvPolynomial (Fin d) K) (FractionRing (MvPolynomial (Fin d) K)))).natDegree := by
     rw [Polynomial.natDegree_map_eq_of_injective (IsFractionRing.injective (MvPolynomial (Fin d) K) _),
@@ -1221,13 +1219,13 @@ theorem main
   have hwsep : IsSeparable (FractionRing (MvPolynomial (Fin d) K)) (algebraMap C L w) :=
     IntermediateField.isSeparable_of_mem_isSeparable _ L (L := L₁)
       (by rw [← hwL₁]; exact IntermediateField.mem_adjoin_simple_self _ _)
-  haveI : Algebra.IsSeparable (FractionRing (MvPolynomial (Fin d) K)) (FractionRing (MvPolynomial (Fin d) K))⟮algebraMap C L w⟯ :=
+  have : Algebra.IsSeparable (FractionRing (MvPolynomial (Fin d) K)) (FractionRing (MvPolynomial (Fin d) K))⟮algebraMap C L w⟯ :=
     (IntermediateField.isSeparable_adjoin_simple_iff_isSeparable _ L).2 hwsep
-  haveI : FiniteDimensional (FractionRing (MvPolynomial (Fin d) K)) (FractionRing (MvPolynomial (Fin d) K))⟮algebraMap C L w⟯ :=
+  have : FiniteDimensional (FractionRing (MvPolynomial (Fin d) K)) (FractionRing (MvPolynomial (Fin d) K))⟮algebraMap C L w⟯ :=
     IntermediateField.adjoin.finiteDimensional (hintM w)
-  haveI : IsScalarTower (MvPolynomial (Fin d) K) (FractionRing (MvPolynomial (Fin d) K)) (FractionRing (MvPolynomial (Fin d) K))⟮algebraMap C L w⟯ :=
+  have : IsScalarTower (MvPolynomial (Fin d) K) (FractionRing (MvPolynomial (Fin d) K)) (FractionRing (MvPolynomial (Fin d) K))⟮algebraMap C L w⟯ :=
     IsScalarTower.of_algebraMap_eq (fun p => Subtype.ext (IsScalarTower.algebraMap_apply _ _ L p))
-  haveI : IsScalarTower (MvPolynomial (Fin d) K) (FractionRing (MvPolynomial (Fin d) K))⟮algebraMap C L w⟯ L := IsScalarTower.of_algebraMap_eq (fun p => rfl)
+  have : IsScalarTower (MvPolynomial (Fin d) K) (FractionRing (MvPolynomial (Fin d) K))⟮algebraMap C L w⟯ L := IsScalarTower.of_algebraMap_eq (fun p => rfl)
   have hintKy : ∀ t : (FractionRing (MvPolynomial (Fin d) K))⟮algebraMap C L w⟯, IsIntegral (MvPolynomial (Fin d) K) (t : L) → IsIntegral (MvPolynomial (Fin d) K) t := by
     intro t ht
     exact (isIntegral_algHom_iff (IsScalarTower.toAlgHom (MvPolynomial (Fin d) K) (FractionRing (MvPolynomial (Fin d) K))⟮algebraMap C L w⟯ L) Subtype.val_injective).mp ht

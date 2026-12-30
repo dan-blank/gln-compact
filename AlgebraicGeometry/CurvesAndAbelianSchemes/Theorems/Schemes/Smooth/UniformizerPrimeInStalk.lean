@@ -1,6 +1,4 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IntegralReduced.SmoothPreconnected
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_Smooth_algebraMap_stalk_ne_zero_and_isPrime_span_of_apply_eq_closedPoint
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
@@ -50,23 +48,23 @@ theorem exists_preconnected_nhd {X : Scheme.{u}} [TopologicalSpace.NoetherianSpa
 
 theorem isDomain_stalk_of_smooth {k : Type u} [Field k] {X : Scheme.{u}} (g : X ⟶ Spec (CommRingCat.of k))
     [Smooth g] [LocallyOfFiniteType g] [CompactSpace X] (x : X) : IsDomain (X.presheaf.stalk x) := by
-  haveI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian g
-  haveI : IsNoetherian X := {}
+  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian g
+  have : IsNoetherian X := {}
   obtain ⟨U, hxU, hU⟩ := exists_preconnected_nhd x
-  haveI : PreconnectedSpace (U : Scheme.{u}) := isPreconnected_iff_preconnectedSpace.mp hU
-  haveI : Nonempty (U : Scheme.{u}) := ⟨⟨x, hxU⟩⟩
+  have : PreconnectedSpace (U : Scheme.{u}) := isPreconnected_iff_preconnectedSpace.mp hU
+  have : Nonempty (U : Scheme.{u}) := ⟨⟨x, hxU⟩⟩
   have hint : IsIntegral (U : Scheme.{u}) :=
     AlgebraicGeometry.isIntegral_of_smooth_of_preconnectedSpace (U.ι ≫ g)
-  haveI : IsDomain ((U : Scheme.{u}).presheaf.stalk ⟨x, hxU⟩) := inferInstance
+  have : IsDomain ((U : Scheme.{u}).presheaf.stalk ⟨x, hxU⟩) := inferInstance
   exact Function.Injective.isDomain (U.ι.stalkMap ⟨x, hxU⟩).hom
     (ConcreteCategory.injective_of_mono_of_preservesPullback (U.ι.stalkMap ⟨x, hxU⟩))
 
 theorem isDomain_localization_atPrime_of_smooth {k : Type u} [Field k] {C : Type u} [CommRing C] [Algebra k C]
     [Algebra.Smooth k C] (q : Ideal C) [q.IsPrime] : IsDomain (Localization.AtPrime q) := by
   let g : Spec (CommRingCat.of C) ⟶ Spec (CommRingCat.of k) := Spec.map (CommRingCat.ofHom (algebraMap k C))
-  haveI : Smooth g := HasRingHomProperty.Spec_iff.mpr (RingHom.smooth_algebraMap.mpr ‹Algebra.Smooth k C›)
+  have : Smooth g := HasRingHomProperty.Spec_iff.mpr (RingHom.smooth_algebraMap.mpr ‹Algebra.Smooth k C›)
   have h := isDomain_stalk_of_smooth g ⟨q, inferInstance⟩
-  haveI : IsDomain ((AlgebraicGeometry.structurePresheafInCommRingCat C).stalk ⟨q, inferInstance⟩) := h
+  have : IsDomain ((AlgebraicGeometry.structurePresheafInCommRingCat C).stalk ⟨q, inferInstance⟩) := h
   exact MulEquiv.isDomain _ (StructureSheaf.stalkIso C ⟨q, inferInstance⟩).toMulEquiv
 
 theorem isDomain_quot_of_smooth
@@ -78,10 +76,10 @@ theorem isDomain_quot_of_smooth
     IsDomain (O ⧸ Ideal.map (algebraMap B O) (Ideal.span {algebraMap R B ϖ})) := by
   classical
   let I₀ : Ideal R := Ideal.span {ϖ}
-  haveI hmax : I₀.IsMaximal := by
+  have hmax : I₀.IsMaximal := by
     rw [show I₀ = IsLocalRing.maximalIdeal R from hϖ.symm]; exact IsLocalRing.maximalIdeal.isMaximal R
   let k := R ⧸ I₀
-  letI : Field k := Ideal.Quotient.field I₀
+  let : Field k := Ideal.Quotient.field I₀
   let I : Ideal B := Ideal.span {algebraMap R B ϖ}
   have hI : I = I₀.map (algebraMap R B) := by
     change Ideal.span {algebraMap R B ϖ} = Ideal.map (algebraMap R B) (Ideal.span {ϖ})
@@ -91,7 +89,7 @@ theorem isDomain_quot_of_smooth
     rw [Ideal.span_le, Set.singleton_subset_iff]; exact hϖ𝔓
   let C := B ⧸ I
 
-  letI algkC : Algebra k C := Ideal.Quotient.algebraQuotientOfLEComap (by rw [hI]; exact Ideal.le_comap_map)
+  let algkC : Algebra k C := Ideal.Quotient.algebraQuotientOfLEComap (by rw [hI]; exact Ideal.le_comap_map)
   have hsmooth : Algebra.Smooth k C := by
     let e₁ : C ≃ₐ[B] B ⊗[R] k :=
       (Ideal.quotientEquivAlgOfEq B hI).trans (Algebra.TensorProduct.quotIdealMapEquivTensorQuot B I₀)
@@ -119,12 +117,12 @@ theorem isDomain_quot_of_smooth
     change Ideal.comap (Ideal.Quotient.mk I) (Ideal.map (Ideal.Quotient.mk I) 𝔓) = 𝔓
     rw [Ideal.comap_map_of_surjective _ Ideal.Quotient.mk_surjective, ← RingHom.ker_eq_comap_bot, Ideal.mk_ker,
       sup_eq_left.mpr hIle]
-  haveI hq : q.IsPrime := by
+  have hq : q.IsPrime := by
     refine Ideal.map_isPrime_of_surjective Ideal.Quotient.mk_surjective ?_
     rw [Ideal.mk_ker]; exact hIle
   let O' := O ⧸ Ideal.map (algebraMap B O) I
-  letI algCO' : Algebra C O' := Ideal.Quotient.algebraQuotientOfLEComap Ideal.le_comap_map
-  haveI : IsLocalization (𝔓.primeCompl.map (Ideal.Quotient.mk I)) O' :=
+  let algCO' : Algebra C O' := Ideal.Quotient.algebraQuotientOfLEComap Ideal.le_comap_map
+  have : IsLocalization (𝔓.primeCompl.map (Ideal.Quotient.mk I)) O' :=
     IsLocalization.of_surjective (M := 𝔓.primeCompl) (S := O) (Ideal.Quotient.mk I) Ideal.Quotient.mk_surjective
       (Ideal.Quotient.mk (Ideal.map (algebraMap B O) I)) Ideal.Quotient.mk_surjective (by rfl)
       (by rw [Ideal.mk_ker, Ideal.mk_ker])
@@ -142,10 +140,10 @@ theorem isDomain_quot_of_smooth
       refine ⟨b, ?_, rfl⟩
       intro hb
       exact hc (Ideal.mem_map_of_mem _ hb)
-  haveI : IsLocalization.AtPrime O' q := by
+  have : IsLocalization.AtPrime O' q := by
     change IsLocalization q.primeCompl O'
     rw [← hM]; infer_instance
-  haveI : IsDomain (Localization.AtPrime q) := isDomain_localization_atPrime_of_smooth (k := k) q
+  have : IsDomain (Localization.AtPrime q) := isDomain_localization_atPrime_of_smooth (k := k) q
   exact MulEquiv.isDomain (Localization.AtPrime q) (IsLocalization.algEquiv q.primeCompl O' (Localization.AtPrime q)).toMulEquiv
 
 set_option maxHeartbeats 3200000 in
@@ -178,23 +176,23 @@ theorem main
     Y.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ p) isOpen_univ
   let A := Γ(Spec (CommRingCat.of R), ⊤)
   let B := Γ(Y, V)
-  letI algAB : Algebra A B := (f.appLE ⊤ V le_top).hom.toAlgebra
+  let algAB : Algebra A B := (f.appLE ⊤ V le_top).hom.toAlgebra
   have hsAB : (f.appLE ⊤ V le_top).hom.Smooth :=
     HasRingHomProperty.appLE (P := @Smooth) f inferInstance ⟨⊤, isAffineOpen_top _⟩ ⟨V, hV⟩ le_top
-  haveI : Algebra.Smooth A B := hsAB
-  letI baseAlgebraFirstSections : Algebra R A := (Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom.toAlgebra
-  letI baseAlgebraSecondSections : Algebra R B := ((algebraMap A B).comp (algebraMap R A)).toAlgebra
-  haveI : IsScalarTower R A B := IsScalarTower.of_algebraMap_eq fun _ => rfl
-  haveI : Algebra.Smooth R A := by
-    haveI : Algebra.Smooth R R := {}
+  have : Algebra.Smooth A B := hsAB
+  let baseAlgebraFirstSections : Algebra R A := (Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom.toAlgebra
+  let baseAlgebraSecondSections : Algebra R B := ((algebraMap A B).comp (algebraMap R A)).toAlgebra
+  have : IsScalarTower R A B := IsScalarTower.of_algebraMap_eq fun _ => rfl
+  have : Algebra.Smooth R A := by
+    have : Algebra.Smooth R R := {}
     refine Algebra.Smooth.of_equiv (A := R) ?_
     exact AlgEquiv.ofBijective (Algebra.ofId R A)
       (Scheme.ΓSpecIso (CommRingCat.of R)).commRingCatIsoToRingEquiv.symm.bijective
-  haveI : Algebra.Smooth R B := Algebra.Smooth.comp R A B
+  have : Algebra.Smooth R B := Algebra.Smooth.comp R A B
 
   let 𝔓 := hV.primeIdealOf ⟨p, hpV⟩
-  letI algBO : Algebra B O := TopCat.Presheaf.algebra_section_stalk Y.presheaf (⟨p, hpV⟩ : V)
-  haveI hloc : IsLocalization.AtPrime O 𝔓.asIdeal := hV.isLocalization_stalk ⟨p, hpV⟩
+  let algBO : Algebra B O := TopCat.Presheaf.algebra_section_stalk Y.presheaf (⟨p, hpV⟩ : V)
+  have hloc : IsLocalization.AtPrime O 𝔓.asIdeal := hV.isLocalization_stalk ⟨p, hpV⟩
   have htow : ∀ r : R, algebraMap B O (algebraMap R B r) = algebraMap R O r := by
     intro r
     rw [hc r]
@@ -204,10 +202,10 @@ theorem main
     rw [← CommRingCat.comp_apply, ← CommRingCat.comp_apply _ (f.stalkMap p),
       Scheme.Hom.germ_stalkMap f ⊤ p trivial, Scheme.Hom.appLE, Category.assoc]
     erw [TopCat.Presheaf.germ_res]
-  haveI : IsScalarTower R B O := IsScalarTower.of_algebraMap_eq fun r => (htow r).symm
+  have : IsScalarTower R B O := IsScalarTower.of_algebraMap_eq fun r => (htow r).symm
 
-  haveI : Module.Flat B O := IsLocalization.flat O 𝔓.asIdeal.primeCompl
-  haveI : Module.Flat R O := Module.Flat.trans R B O
+  have : Module.Flat B O := IsLocalization.flat O 𝔓.asIdeal.primeCompl
+  have : Module.Flat R O := Module.Flat.trans R B O
   have hne : algebraMap R O ϖ ≠ 0 := by
     intro h
     have hreg := Module.Flat.isSMulRegular_of_nonZeroDivisors (M := O) (mem_nonZeroDivisors_of_ne_zero hϖ0)
@@ -222,7 +220,7 @@ theorem main
     have : ϖ ∈ (f.base p).asIdeal := by
       rw [hp]; change ϖ ∈ IsLocalRing.maximalIdeal R; rw [hϖ]; exact Ideal.mem_span_singleton_self ϖ
     intro hmem
-    simp only [PrimeSpectrum.mem_basicOpen, SetLike.mem_coe] at hmem
+    simp only [] at hmem
     exact hmem this
   have hdom := isDomain_quot_of_smooth ϖ hϖ 𝔓.asIdeal hmem O
   have hmap : Ideal.map (algebraMap B O) (Ideal.span {algebraMap R B ϖ}) = Ideal.span {algebraMap R O ϖ} := by

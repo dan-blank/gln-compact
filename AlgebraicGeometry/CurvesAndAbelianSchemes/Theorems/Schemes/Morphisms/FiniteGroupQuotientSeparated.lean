@@ -1,5 +1,3 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.FinitelyGenerated.FaithfullyFlatDescent
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Hom
 section
@@ -18,10 +16,10 @@ theorem solution
     (hint : IsIntegralHom π) (hsurj : Function.Surjective π.base)
     (hsep : IsSeparated πM) (hqc : QuasiCompact πM) :
     IsSeparated πX ∧ QuasiCompact πX := by
-  haveI := hint
-  haveI hπsurj : Surjective π := ⟨hsurj⟩
-  haveI := hsep
-  haveI := hqc
+  have := hint
+  have hπsurj : Surjective π := ⟨hsurj⟩
+  have := hsep
+  have := hqc
   constructor
   ·
     let ππ : pullback πM πM ⟶ pullback πX πX :=
@@ -51,7 +49,6 @@ theorem solution
     intro U hU hUc
     have : πX ⁻¹' U = π '' (πM ⁻¹' U) := by
       rw [← hπX]
-      change πX.base ⁻¹' U = π.base '' ((π ≫ πX).base ⁻¹' U)
       rw [Scheme.Hom.comp_base, TopCat.coe_comp, Set.preimage_comp, Set.image_preimage_eq _ hsurj]
     rw [this]
     exact (QuasiCompact.isCompact_preimage U hU hUc).image π.continuous
@@ -131,26 +128,26 @@ theorem finitePresentation_of_projective_of_faithfullyFlat
     [Module.Projective A B] [Module.Finite A B] [Module.FaithfullyFlat A B] [Algebra.FinitePresentation R B] :
     Algebra.FinitePresentation R A := by
   classical
-  haveI : Module.FinitePresentation A B := Module.finitePresentation_of_projective A B
-  haveI : Algebra.FinitePresentation A B := inferInstance
-  haveI : Algebra.FiniteType R B := inferInstance
-  haveI hft : Algebra.FiniteType R A := Algebra.FiniteType.of_faithfullyFlat_of_finitePresentation R A B
+  have : Module.FinitePresentation A B := Module.finitePresentation_of_projective A B
+  have : Algebra.FinitePresentation A B := inferInstance
+  have : Algebra.FiniteType R B := inferInstance
+  have hft : Algebra.FiniteType R A := Algebra.FiniteType.of_faithfullyFlat_of_finitePresentation R A B
   obtain ⟨n, f, hf⟩ := Algebra.FiniteType.iff_quotient_mvPolynomial''.1 hft
   let P := MvPolynomial (Fin n) R
-  letI algPA : Algebra P A := f.toRingHom.toAlgebra
-  haveI : IsScalarTower R P A := IsScalarTower.of_algebraMap_eq (fun r => (f.commutes r).symm)
-  letI algPB : Algebra P B := ((algebraMap A B).comp f.toRingHom).toAlgebra
-  haveI : IsScalarTower P A B := IsScalarTower.of_algebraMap_eq (fun p => rfl)
-  haveI : IsScalarTower R P B := IsScalarTower.of_algebraMap_eq (fun r => by
+  let algPA : Algebra P A := f.toRingHom.toAlgebra
+  have : IsScalarTower R P A := IsScalarTower.of_algebraMap_eq (fun r => (f.commutes r).symm)
+  let algPB : Algebra P B := ((algebraMap A B).comp f.toRingHom).toAlgebra
+  have : IsScalarTower P A B := IsScalarTower.of_algebraMap_eq (fun p => rfl)
+  have : IsScalarTower R P B := IsScalarTower.of_algebraMap_eq (fun r => by
     change algebraMap R B r = algebraMap A B (f (algebraMap R P r))
     rw [f.commutes, ← IsScalarTower.algebraMap_apply])
-  haveI : Algebra.FinitePresentation P B :=
+  have : Algebra.FinitePresentation P B :=
     Algebra.FinitePresentation.of_restrict_scalars_finitePresentation R P B
-  haveI : Module.Finite P A :=
+  have : Module.Finite P A :=
     Module.Finite.of_surjective (Algebra.linearMap P A) (by
       intro a; obtain ⟨p, rfl⟩ := hf a; exact ⟨p, rfl⟩)
-  haveI : Module.Finite P B := Module.Finite.trans A B
-  haveI : Module.FinitePresentation P B := Module.FinitePresentation.of_finite_of_finitePresentation P B
+  have : Module.Finite P B := Module.Finite.trans A B
+  have : Module.FinitePresentation P B := Module.FinitePresentation.of_finite_of_finitePresentation P B
 
   obtain ⟨k, φ, hφ⟩ := exists_surjective_of_projective_of_faithfullyFlat A B
   obtain ⟨x0, hx0⟩ := hφ 1
@@ -176,8 +173,8 @@ theorem finitePresentation_of_projective_of_faithfullyFlat
       simp [LinearMap.mem_range]
     rw [h1, LinearMap.range_eq_map]
     exact Submodule.FG.map _ Module.Finite.fg_top
-  haveI : Module.FinitePresentation P A := Module.finitePresentation_of_surjective φP hφP hkerP
-  haveI : Algebra.FinitePresentation P A := inferInstance
+  have : Module.FinitePresentation P A := Module.finitePresentation_of_surjective φP hφP hkerP
+  have : Algebra.FinitePresentation P A := inferInstance
   exact Algebra.FinitePresentation.trans (R := R) (A := P) (B := A)
 
 theorem finitePresentation_of_finite_of_faithfullyFlat
@@ -186,8 +183,8 @@ theorem finitePresentation_of_finite_of_faithfullyFlat
     [Module.Finite A B] [Module.FaithfullyFlat A B] [Algebra.FinitePresentation A B]
     [Algebra.FinitePresentation R B] :
     Algebra.FinitePresentation R A := by
-  haveI : Module.FinitePresentation A B := Module.FinitePresentation.of_finite_of_finitePresentation A B
-  haveI : Module.Projective A B :=
+  have : Module.FinitePresentation A B := Module.FinitePresentation.of_finite_of_finitePresentation A B
+  have : Module.Projective A B :=
     (Module.freeLocus_eq_univ_iff (R := A) (M := B)).1 (Module.freeLocus_eq_univ (R := A) (M := B))
   exact finitePresentation_of_projective_of_faithfullyFlat R A B
 
@@ -245,7 +242,7 @@ theorem solution
     rfl
 
   algebraize [φRA, φAB, φAB.comp φRA]
-  haveI : Module.FaithfullyFlat (Γ(Y, V) : Type u) (Γ(X, p ⁻¹ᵁ (V : Y.Opens)) : Type u) :=
+  have : Module.FaithfullyFlat (Γ(Y, V) : Type u) (Γ(X, p ⁻¹ᵁ (V : Y.Opens)) : Type u) :=
     Module.FaithfullyFlat.of_comap_surjective hsurj
   exact FinitePresentationDescent.finitePresentation_of_finite_of_faithfullyFlat (Γ(Z, U) : Type u) (Γ(Y, V) : Type u)
     (Γ(X, p ⁻¹ᵁ (V : Y.Opens)) : Type u)
@@ -288,19 +285,19 @@ theorem solution
     IsSeparated πY ∧ QuasiCompact πY ∧ LocallyOfFinitePresentation πY ∧
       (∀ F : Finset Y, ∃ U : Y.Opens, IsAffineOpen U ∧ ∀ x ∈ F, x ∈ U) := by
   classical
-  haveI := hqfin; haveI := hqflat; haveI := hqfp; haveI := hsep
-  haveI : Surjective q := ⟨hqsurj⟩
+  have := hqfin; have := hqflat; have := hqfp; have := hsep
+  have : Surjective q := ⟨hqsurj⟩
 
   obtain ⟨hsepY, hqcY⟩ :=
     AlgebraicGeometry.Scheme.isSeparated_and_quasiCompact_of_isIntegralHom_of_surjective πX πY q hqπ inferInstance hqsurj hsep hqc
 
   have hfpY : LocallyOfFinitePresentation πY := by
-    haveI : LocallyOfFinitePresentation (q ≫ πY) := by rw [hqπ]; exact hfp
+    have : LocallyOfFinitePresentation (q ≫ πY) := by rw [hqπ]; exact hfp
     exact AlgebraicGeometry.LocallyOfFinitePresentation.of_comp_of_isFinite_of_flat_of_surjective q πY
   refine ⟨hsepY, hqcY, hfpY, ?_⟩
 
   intro F
-  haveI : Fintype Γ := Fintype.ofFinite Γ
+  have : Fintype Γ := Fintype.ofFinite Γ
 
   choose lift hlift using fun y : Y => hqsurj y
   let F' : Finset X := (F.product (Finset.univ : Finset Γ)).image fun p => (ρ p.2).hom.base (lift p.1)

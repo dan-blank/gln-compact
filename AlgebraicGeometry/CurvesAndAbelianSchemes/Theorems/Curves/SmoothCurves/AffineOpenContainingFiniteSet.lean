@@ -1,19 +1,11 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.CurveModel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.TwoChartMaps.FiniteFibresToAffineLine
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmoothRelativeDimension.CurveStalkValuationRing
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.DivisorClassGroup
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.Repartitions
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.IsCurveOver
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.AdelicIndex
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RiemannRoch.StichtenothGenusExists
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.Places.DegreePositive
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothCurves.FunctionFieldIsCurve
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothCurves.FunctionFieldFinitelyGenerated
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothCurves.PlaceOfClosedPoint
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothCurves.PointDeterminedByStalk
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothCurves.NongenericPointClosed
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.FunctionFields.ConstantsOfRationalPlace
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.AffineOpens.SectionsAsStalkIntersection
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothCurves.InfinitelyManyClosedPoints
@@ -136,9 +128,9 @@ theorem Scheme.Opens.valuativeCriterion_existence_toSpecPolynomial
       (algebraMap (C.presheaf.stalk x) C.functionField).range → x ∈ U) :
     ValuativeCriterion.Existence (Scheme.Opens.toSpecPolynomial c U s) := by
   rintro ⟨R, K, i₁, i₂, ⟨w⟩⟩
-  haveI : IsDomain (CommRingCat.of R) := ‹_›
-  haveI : ValuationRing (CommRingCat.of R) := ‹_›
-  letI : Field (CommRingCat.of K) := ‹_›
+  have : IsDomain (CommRingCat.of R) := ‹_›
+  have : ValuationRing (CommRingCat.of R) := ‹_›
+  let : Field (CommRingCat.of K) := ‹_›
   set φ := Scheme.Opens.toSpecPolynomial c U s with hφ
   set πC := Spec.map (CommRingCat.ofHom (Polynomial.C : k →+* k[X])) with hπC
   set α := Spec.map (CommRingCat.ofHom (algebraMap R K)) with hα
@@ -177,7 +169,7 @@ theorem Scheme.Opens.valuativeCriterion_existence_toSpecPolynomial
 
   have hx₁U : x₁ ∈ U := by
     apply hU
-    haveI := hval x₁
+    have := hval x₁
     rcases ValuationRing.isInteger_or_isInteger (C.presheaf.stalk x₁) (C.germToFunctionField U s)
       with ⟨a, ha⟩ | ⟨a, ha⟩
     · exact ⟨a, ha⟩
@@ -247,21 +239,21 @@ theorem Scheme.Opens.isProper_toSpecPolynomial_of_maximal'
   set φ := Scheme.Opens.toSpecPolynomial c U s with hφ
   have htri := Scheme.Opens.toSpecPolynomial_comp_C c U s
 
-  haveI : CompactSpace C :=
+  have : CompactSpace C :=
     (HasAffineProperty.iff_of_isAffine (P := @QuasiCompact) (f := c)).mp inferInstance
-  haveI : IsLocallyNoetherian C := LocallyOfFiniteType.isLocallyNoetherian c
-  haveI : IsNoetherian C := ⟨⟩
-  haveI : CompactSpace (U : Scheme.{u}) :=
+  have : IsLocallyNoetherian C := LocallyOfFiniteType.isLocallyNoetherian c
+  have : IsNoetherian C := ⟨⟩
+  have : CompactSpace (U : Scheme.{u}) :=
     isCompact_iff_compactSpace.mp (TopologicalSpace.NoetherianSpace.isCompact (U : Set C))
-  haveI : QuasiCompact φ := inferInstance
+  have : QuasiCompact φ := inferInstance
 
-  haveI : LocallyOfFiniteType (φ ≫ Spec.map (CommRingCat.ofHom (Polynomial.C : k →+* k[X]))) := by
+  have : LocallyOfFiniteType (φ ≫ Spec.map (CommRingCat.ofHom (Polynomial.C : k →+* k[X]))) := by
     rw [hφ, htri]; infer_instance
-  haveI : LocallyOfFiniteType φ := locallyOfFiniteType_of_comp φ
+  have : LocallyOfFiniteType φ := locallyOfFiniteType_of_comp φ
     (Spec.map (CommRingCat.ofHom (Polynomial.C : k →+* k[X])))
-  haveI : IsSeparated (φ ≫ Spec.map (CommRingCat.ofHom (Polynomial.C : k →+* k[X]))) := by
+  have : IsSeparated (φ ≫ Spec.map (CommRingCat.ofHom (Polynomial.C : k →+* k[X]))) := by
     rw [hφ, htri]; infer_instance
-  haveI : IsSeparated φ := IsSeparated.of_comp φ
+  have : IsSeparated φ := IsSeparated.of_comp φ
     (Spec.map (CommRingCat.ofHom (Polynomial.C : k →+* k[X])))
   refine IsProper.of_valuativeCriterion φ (ValuativeCriterion.iff.mpr ⟨?_, IsSeparated.valuativeCriterion φ⟩)
   exact Scheme.Opens.valuativeCriterion_existence_toSpecPolynomial c hval U s hU
@@ -319,13 +311,13 @@ theorem solution
       (Polynomial.eval₂RingHom ((U.ι ≫ c).appTop.hom.comp (Scheme.ΓSpecIso (CommRingCat.of k)).inv.hom)
         (U.topIso.inv s)))
 
-  haveI : IsProper φ := Scheme.Opens.isProper_toSpecPolynomial_of_maximal c
+  have : IsProper φ := Scheme.Opens.isProper_toSpecPolynomial_of_maximal c
     (valuationRing_stalk_of_smoothOfRelativeDimension_one c) U s hU
 
-  haveI : LocallyQuasiFinite φ := LocallyQuasiFinite.of_finite_preimage_singleton φ
+  have : LocallyQuasiFinite φ := LocallyQuasiFinite.of_finite_preimage_singleton φ
     (Scheme.Opens.finite_preimage_singleton_toSpecPolynomial c U s hs)
 
-  haveI : IsFinite φ := IsFinite.of_isProper_of_locallyQuasiFinite φ
+  have : IsFinite φ := IsFinite.of_isProper_of_locallyQuasiFinite φ
   exact isAffine_of_isAffineHom φ
 end S_AlgebraicCurve_isAffineOpen_of_maximal_domain
 end FermatProofs
@@ -423,7 +415,7 @@ theorem solution
 
   have hnot : ¬ (LSpace D ≤ LSpace (0 : Divisor K F)) := by
     intro hle
-    haveI := hfin0
+    have := hfin0
     have hle' : Module.finrank K (LSpace D) ≤ Module.finrank K (LSpace (0 : Divisor K F)) :=
       LinearMap.finrank_le_finrank_of_injective (f := Submodule.inclusion hle)
         (Submodule.inclusion_injective hle)
@@ -443,11 +435,11 @@ theorem solution
     by_cases hw : w = v
     · subst hw; exact w.adicValuation_le_one_of_mem hfv
     · have h := hfD' w
-      have hDw : D w = 0 := by rw [hD, Finsupp.single_apply, if_neg (Ne.symm hw)]
+      have hDw : D w = 0 := by rw [hD, Finsupp.single_apply, ite_eq_right (Ne.symm hw)]
       rwa [hDw, WithZero.exp_zero] at h
   · intro w hw
     have h := hfD' w
-    have hDw : D w = 0 := by rw [hD, Finsupp.single_apply, if_neg (Ne.symm hw)]
+    have hDw : D w = 0 := by rw [hD, Finsupp.single_apply, ite_eq_right (Ne.symm hw)]
     rw [hDw, WithZero.exp_zero] at h
     exact (w.adicValuation_le_one_iff_mem).mp h
 end S_AlgebraicCurve_Place_exists_not_mem_and_forall_ne_mem
@@ -484,14 +476,14 @@ theorem solution
     letI := (AlgebraicCurve.baseToFunctionField c).toAlgebra
     ∃ f : C.functionField, Transcendental K f ∧
       ∀ x : C, f ∈ (algebraMap (C.presheaf.stalk x) C.functionField).range ↔ x ≠ Q := by
-  letI hKF : Algebra K C.functionField := (AlgebraicCurve.baseToFunctionField c).toAlgebra
+  let hKF : Algebra K C.functionField := (AlgebraicCurve.baseToFunctionField c).toAlgebra
 
-  haveI : IsCurveOver K C.functionField :=
+  have : IsCurveOver K C.functionField :=
     AlgebraicCurve.isCurveOver_of_isIntegral_of_smoothOfRelativeDimension_one c
       (RingEquiv.refl _) (fun _ => rfl)
-  haveI := SmoothOfRelativeDimension.smooth 1 c
-  haveI : LocallyOfFiniteType c := inferInstance
-  haveI : Algebra.EssFiniteType K C.functionField := AlgebraicCurve.essFiniteType_functionField c
+  have := SmoothOfRelativeDimension.smooth 1 c
+  have : LocallyOfFiniteType c := inferInstance
+  have : Algebra.EssFiniteType K C.functionField := AlgebraicCurve.essFiniteType_functionField c
 
   obtain ⟨vQ, hvQ⟩ := AlgebraicCurve.exists_place_range_stalk_eq c Q hQ
   have hC : ConstantsAreBase K C.functionField :=
@@ -586,8 +578,8 @@ theorem solution
   apply le_antisymm
   ·
     refine le_iInf₂ fun x hx => ?_
-    letI := TopCat.Presheaf.algebra_section_stalk X.presheaf (⟨x, hx⟩ : U)
-    haveI : IsScalarTower Γ(X, U) (X.presheaf.stalk x) X.functionField :=
+    let := TopCat.Presheaf.algebra_section_stalk X.presheaf (⟨x, hx⟩ : U)
+    have : IsScalarTower Γ(X, U) (X.presheaf.stalk x) X.functionField :=
       functionField_isScalarTower X U ⟨x, hx⟩
     rintro _ ⟨a, rfl⟩
     exact ⟨algebraMap Γ(X, U) (X.presheaf.stalk x) a,
@@ -598,7 +590,7 @@ theorem solution
     have hW : ∀ x : U, ∃ W : X.Opens, IsAffineOpen W ∧ (x : X) ∈ W ∧ (W : Set X) ⊆ U := fun x =>
       exists_isAffineOpen_mem_and_subset x.2
     choose W hWaff hxW hWU using hW
-    haveI hWne : ∀ x : U, Nonempty (W x) := fun x => ⟨⟨x, hxW x⟩⟩
+    have hWne : ∀ x : U, Nonempty (W x) := fun x => ⟨⟨x, hxW x⟩⟩
 
     have hsec : ∀ x : U, ∃ s : Γ(X, W x), (X.germToFunctionField (W x)).hom s = f := by
       intro x
@@ -612,7 +604,7 @@ theorem solution
 
     have hcompat : TopCat.Presheaf.IsCompatible X.sheaf.1 W sf := by
       intro x y
-      haveI : Nonempty ((W x ⊓ W y : X.Opens)) := by
+      have : Nonempty ((W x ⊓ W y : X.Opens)) := by
         obtain ⟨z, hz⟩ := nonempty_preirreducible_inter (W x).isOpen (W y).isOpen
           ⟨x, hxW x⟩ ⟨y, hxW y⟩
         exact ⟨⟨z, hz⟩⟩
@@ -663,9 +655,9 @@ theorem solution
   classical
 
   have hinf := AlgebraicCurve.infinite_setOf_isClosed_singleton c
-  obtain ⟨Q, hQ, hQF⟩ := (hinf.diff F.finite_toSet).nonempty
-  obtain ⟨Q', hQ', hQ'Q⟩ := (hinf.diff (Set.finite_singleton Q)).nonempty
-  simp only [Set.mem_setOf_eq] at hQ hQ'
+  obtain ⟨Q, hQ, hQF⟩ := (hinf.sdiff F.finite_toSet).nonempty
+  obtain ⟨Q', hQ', hQ'Q⟩ := (hinf.sdiff (Set.finite_singleton Q)).nonempty
+  simp only [Set.mem_ofPred_eq] at hQ hQ'
 
   obtain ⟨f, hf, hfQ⟩ := AlgebraicCurve.exists_transcendental_mem_range_stalk_iff_ne c Q hQ
 
@@ -673,7 +665,7 @@ theorem solution
   have hU_mem : ∀ x : C, x ∈ U ↔ x ≠ Q := fun x => by
     change x ∈ ({Q} : Set C)ᶜ ↔ x ≠ Q
     simp
-  haveI : Nonempty U := ⟨⟨Q', (hU_mem Q').mpr (by simpa using hQ'Q)⟩⟩
+  have : Nonempty U := ⟨⟨Q', (hU_mem Q').mpr (by simpa using hQ'Q)⟩⟩
 
   have hfU : f ∈ (algebraMap Γ(C, U) C.functionField).range := by
     rw [AlgebraicGeometry.Scheme.Opens.range_algebraMap_functionField_eq_iInf]

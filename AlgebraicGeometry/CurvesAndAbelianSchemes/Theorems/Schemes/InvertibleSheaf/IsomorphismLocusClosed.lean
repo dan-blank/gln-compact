@@ -1,16 +1,7 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawTranslation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicGeometry.TwoChartCechSections
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheaf.TrivialityLocusIdeal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.PresheafInternalHom
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.MonoidalLocalization
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionsTensorBasic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SheavesOfModules.IsomorphismOnCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackMonoidalBasic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.TensorMonoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.DualMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.PullbackDualMonoidal
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_isClosedImmersion_forall_iff_locallyIsoOver_unit_of_flat_of_isProper
@@ -307,13 +298,13 @@ def mU (U : T.affineOpens) : letI := algebraOfHom t U; XB c Γ(T, U) ⟶ Limits.
 theorem mU_fst (U : T.affineOpens) :
     letI := algebraOfHom t U
     mU c t U ≫ Limits.pullback.fst c t = fB c Γ(T, U) := by
-  letI := algebraOfHom t U
+  let := algebraOfHom t U
   rw [mU, fB, pullback.lift_fst, Category.comp_id]
 
 theorem mU_snd (U : T.affineOpens) :
     letI := algebraOfHom t U
     mU c t U ≫ Limits.pullback.snd c t = sB c Γ(T, U) ≫ U.2.fromSpec := by
-  letI := algebraOfHom t U
+  let := algebraOfHom t U
   rw [mU, sB, pullback.lift_snd]
 
 variable (U : T.affineOpens) {T' : Scheme.{u}}
@@ -330,7 +321,7 @@ theorem πU_hom_snd (ψ' : T' ⟶ Spec (.of Γ(T, U))) :
     letI := algebraOfHom t U
     (πU c t U ψ').hom ≫ Limits.pullback.snd (Limits.pullback.snd c t) (ψ' ≫ U.2.fromSpec) =
       Limits.pullback.snd (sB c Γ(T, U)) ψ' := by
-  letI := algebraOfHom t U
+  let := algebraOfHom t U
   change ((pullbackLeftPullbackSndIso c (specMap R Γ(T, U)) ψ').hom ≫ (pullback.congrHom rfl _).hom ≫
     (pullbackLeftPullbackSndIso c t (ψ' ≫ U.2.fromSpec)).inv) ≫ _ = _
   have h2 : (pullbackLeftPullbackSndIso c t (ψ' ≫ U.2.fromSpec)).inv ≫
@@ -343,7 +334,7 @@ theorem πU_hom_fst (ψ' : T' ⟶ Spec (.of Γ(T, U))) :
     letI := algebraOfHom t U
     (πU c t U ψ').hom ≫ Limits.pullback.fst (Limits.pullback.snd c t) (ψ' ≫ U.2.fromSpec) =
       Limits.pullback.fst (sB c Γ(T, U)) ψ' ≫ mU c t U := by
-  letI := algebraOfHom t U
+  let := algebraOfHom t U
   apply pullback.hom_ext
   · have e1 : (pullbackLeftPullbackSndIso c t (ψ' ≫ U.2.fromSpec)).inv ≫
         Limits.pullback.fst (Limits.pullback.snd c t) (ψ' ≫ U.2.fromSpec) ≫ Limits.pullback.fst c t =
@@ -379,7 +370,7 @@ theorem F_chart_iff (ψ' : T' ⟶ Spec (.of Γ(T, U))) :
       LIO (Limits.pullback.snd (sB c Γ(T, U)) ψ')
         ((Scheme.Modules.pullback (Limits.pullback.fst (sB c Γ(T, U)) ψ')).obj
           ((Scheme.Modules.pullback (mU c t U)).obj N)) := by
-  letI := algebraOfHom t U
+  let := algebraOfHom t U
   constructor
   · intro h
     have h1 := locallyIsoOver_precomp _ (πU c t U ψ').hom _ h
@@ -408,9 +399,9 @@ theorem bijective_unit_app {Y Y' : Scheme.{u}} (e : Y' ≅ Y) (M : Y.Modules) :
         (Scheme.Modules.pullbackComp e.inv e.hom).symm)
     (Scheme.Modules.pullbackComp e.hom e.inv ≪≫ Scheme.Modules.pullbackCongr e.hom_inv_id ≪≫
         Scheme.Modules.pullbackId Y')
-  haveI : (Scheme.Modules.pullback e.hom).IsEquivalence := E.isEquivalence_functor
-  haveI := (Scheme.Modules.pullbackPushforwardAdjunction e.hom).unit_isIso_of_L_fully_faithful
-  haveI : IsIso ((Scheme.Modules.pullbackPushforwardAdjunction e.hom).unit.app M) := inferInstance
+  have : (Scheme.Modules.pullback e.hom).IsEquivalence := E.isEquivalence_functor
+  have := (Scheme.Modules.pullbackPushforwardAdjunction e.hom).unit_isIso_of_L_fully_faithful
+  have : IsIso ((Scheme.Modules.pullbackPushforwardAdjunction e.hom).unit.app M) := inferInstance
   exact ConcreteCategory.bijective_of_isIso _
 
 theorem exists_ne_zero_iff {Y Y' : Scheme.{u}} (e : Y' ≅ Y) (M : Y.Modules) :
@@ -453,8 +444,8 @@ variable (hinv : ∀ (Y : Scheme.{u}) (g : Y ⟶ Limits.pullback c t),
 include hH0 hN hInvariantUnderN exists_place_above₆ hinv
 
 theorem exists_locusIdeal (U : T.affineOpens) : ∃ I : Ideal Γ(T, U), KI c t N U I := by
-  letI := algebraOfHom t U
-  haveI : IsNoetherianRing Γ(T, U) := IsLocallyNoetherian.component_noetherian U
+  let := algebraOfHom t U
+  have : IsNoetherianRing Γ(T, U) := IsLocallyNoetherian.component_noetherian U
   let c' : XB c Γ(T, U) ⟶ Spec (.of Γ(T, U)) := sB c Γ(T, U)
   let N' : (XB c Γ(T, U)).Modules := (Scheme.Modules.pullback (mU c t U)).obj N
   let Ninv' : (XB c Γ(T, U)).Modules := (Scheme.Modules.pullback (mU c t U)).obj InvariantUnderN
@@ -462,12 +453,12 @@ theorem exists_locusIdeal (U : T.affineOpens) : ∃ I : Ideal Γ(T, U), KI c t N
   have hH0' : ∀ (B : Type u) [CommRing B] [Algebra Γ(T, U) B],
       Function.Bijective (Limits.pullback.snd c' (Spec.map (CommRingCat.ofHom (algebraMap Γ(T, U) B)))).appTop := by
     intro B _ _
-    letI : Algebra R B := ((algebraMap Γ(T, U) B).comp (algebraMap R Γ(T, U))).toAlgebra
-    haveI : IsScalarTower R Γ(T, U) B := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    let : Algebra R B := ((algebraMap Γ(T, U) B).comp (algebraMap R Γ(T, U))).toAlgebra
+    have : IsScalarTower R Γ(T, U) B := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     have h1 : Limits.pullback.snd c' (specMap Γ(T, U) B) = (θ c Γ(T, U) B).hom ≫ sB c B := (θ_hom_snd c Γ(T, U) B).symm
     change Function.Bijective (Limits.pullback.snd c' (specMap Γ(T, U) B)).appTop
     rw [h1, Scheme.Hom.comp_appTop]
-    haveI : IsIso ((θ c Γ(T, U) B).hom.app ⊤) := inferInstance
+    have : IsIso ((θ c Γ(T, U) B).hom.app ⊤) := inferInstance
     exact (ConcreteCategory.bijective_of_isIso ((θ c Γ(T, U) B).hom.app ⊤)).comp (hH0 B)
   have hinv' : ∀ (Y : Scheme.{u}) (g : Y ⟶ XB c Γ(T, U)),
       Nonempty ((Scheme.Modules.pullback g).obj N' ≅ SheafOfModules.unit Y.ringCatSheaf) →
@@ -883,7 +874,7 @@ lemma homOfDualSection_ne_zero (s' : Γ(Scheme.Modules.dual P, ⊤)) (hs' : s' �
   have h2 : homOfSection (Scheme.Modules.dual P) s' = 0 := by
     rw [← MonoidalClosed.curry_uncurry (homOfSection (Scheme.Modules.dual P) s'), h1,
       MonoidalClosed.curry_eq]
-    haveI : (ihom P).IsRightAdjoint := (ihom.adjunction P).isRightAdjoint
+    have : (ihom P).IsRightAdjoint := (ihom.adjunction P).isRightAdjoint
     rw [Functor.map_zero, Limits.comp_zero]
   exact homOfSection_ne_zero s' hs' h2
 
@@ -929,10 +920,10 @@ theorem map_injective_of_isInvertible [IsIntegral Y] (hP : Scheme.Modules.IsInve
   rw [← hg]
   suffices hg0 : g = 0 by rw [hg0, zero_smul]
   rcases (V' : Set Y).eq_empty_or_nonempty with hemp | hne
-  · haveI := subsingleton_of_eq_bot (Opens.coe_eq_empty.1 hemp)
+  · have := subsingleton_of_eq_bot (Opens.coe_eq_empty.1 hemp)
     exact Subsingleton.elim _ _
-  · haveI : Nonempty V' := hne.to_subtype
-    haveI : Nonempty (W ⊓ V' : Y.Opens) := nonempty_inf hW inferInstance
+  · have : Nonempty V' := hne.to_subtype
+    have : Nonempty (W ⊓ V' : Y.Opens) := nonempty_inf hW inferInstance
     apply map_injective_of_isIntegral Y (homOfLE (inf_le_right : W ⊓ V' ≤ V'))
     rw [map_zero]
 
@@ -985,10 +976,10 @@ theorem hom_unit_eq_zero_of_app_frame_eq_zero [IsIntegral Y] (φ : P ⟶ 𝟙_ Y
   rw [Scheme.Modules.Hom.zero_app]
   change fn (φ.app W x) = (0 : Γ(Y, W))
   rcases (W : Set Y).eq_empty_or_nonempty with hemp | hne
-  · haveI := subsingleton_of_eq_bot (Opens.coe_eq_empty.1 hemp)
+  · have := subsingleton_of_eq_bot (Opens.coe_eq_empty.1 hemp)
     exact Subsingleton.elim _ _
-  haveI : Nonempty W := hne.to_subtype
-  haveI : Nonempty (W ⊓ U : Y.Opens) := nonempty_inf inferInstance hU
+  have : Nonempty W := hne.to_subtype
+  have : Nonempty (W ⊓ U : Y.Opens) := nonempty_inf inferInstance hU
   apply map_injective_of_isIntegral Y (homOfLE (inf_le_left : W ⊓ U ≤ W))
   rw [map_zero, ← fn_map, ← app_map]
 
@@ -1028,7 +1019,7 @@ theorem main [IsIntegral Y] (hunit : ∀ t : Γ(Y, ⊤), t ≠ 0 → IsUnit t)
   have ha : a ≠ 0 := by
     intro ha0
     let y₀ : Y := Nonempty.some inferInstance
-    haveI : Nonempty (U y₀) := ⟨⟨y₀, hyU y₀⟩⟩
+    have : Nonempty (U y₀) := ⟨⟨y₀, hyU y₀⟩⟩
     obtain ⟨b, b', hb, hb', hab⟩ := exists_local_coeffs s φ (hf y₀)
     have h0 : b * b' = 0 := by rw [← hab]; change Y.presheaf.map _ a = 0; rw [ha0, map_zero]
     rcases mul_eq_zero.1 h0 with hb0 | hb'0
@@ -1068,7 +1059,7 @@ theorem main [IsIntegral Y] (hunit : ∀ t : Γ(Y, ⊤), t ≠ 0 → IsUnit t)
     have hfn : Function.Bijective (fn : Γ(𝟙_ Y.Modules, W) → Γ(Y, W)) := Function.bijective_id
     exact (hf y hWU hWU).comp
       ((IsUnit.isUnit_iff_mulRight_bijective.mp (hbu.map (Y.presheaf.map (homOfLE hWU).op).hom)).comp hfn)
-  haveI : IsIso σ := Scheme.Modules.Hom.isIso_of_isIso_app_of_iSup_eq_top σ U hcover hσ
+  have : IsIso σ := Scheme.Modules.Hom.isIso_of_isIso_app_of_iSup_eq_top σ U hcover hσ
   exact ⟨(asIso σ).symm⟩
 
 end AlgebraicGeometry.Scheme.Modules.TrivialOfSectionAndDualSection
@@ -1220,9 +1211,9 @@ theorem main
 
     have hsq : IsPullback (g ≫ Limits.pullback.fst c t) (Limits.pullback.snd (Limits.pullback.snd c t) k) c (k ≫ t) :=
       IsPullback.paste_horiz (IsPullback.of_hasPullback (Limits.pullback.snd c t) k) (IsPullback.of_hasPullback c t)
-    haveI : IsIntegral Y := GeometricallyIntegral.geometrically_isIntegral (f := c) (k ≫ t) _ _ hsq
+    have : IsIntegral Y := GeometricallyIntegral.geometrically_isIntegral (f := c) (k ≫ t) _ _ hsq
 
-    letI : Algebra R K := (Spec.preimage (k ≫ t)).hom.toAlgebra
+    let : Algebra R K := (Spec.preimage (k ≫ t)).hom.toAlgebra
     have hk : Spec.map (CommRingCat.ofHom (algebraMap R K)) = k ≫ t := by
       change Spec.map (CommRingCat.ofHom (Spec.preimage (k ≫ t)).hom) = _
       rw [CommRingCat.ofHom_hom, Spec.map_preimage]
@@ -1235,7 +1226,7 @@ theorem main
       (IsPullback.isoIsPullback_hom_snd _ _ hsq hsq').symm
     have hbij : Function.Bijective (Limits.pullback.snd (Limits.pullback.snd c t) k).appTop := by
       rw [hsnd, Scheme.Hom.comp_appTop]
-      haveI : IsIso (e.hom.app ⊤) := inferInstance
+      have : IsIso (e.hom.app ⊤) := inferInstance
       exact (ConcreteCategory.bijective_of_isIso (e.hom.app ⊤)).comp (hH0 K)
     have hunit : ∀ f : Γ(Y, ⊤), f ≠ 0 → IsUnit f := by
       intro f hf

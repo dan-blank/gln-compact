@@ -3,7 +3,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Pro
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Proj.BasicOpenMul
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.TensorSectionsMonoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_GradedOAlgebra_IsCanonicalToProj_preimage_basicOpen_eq_preimage_of_projPresentation_of_isClosedImmersion
 
@@ -225,7 +224,7 @@ theorem solution
       (fun x hx => ChartSol.mem_preimage_basicOpen_of_isFrameOn_pow hR hθ τ hfrτV x hx)
   refine ⟨heq, ?_⟩
   rw [heq]
-  haveI : IsClosedImmersion 𝔓.toProj := h𝔓
+  have : IsClosedImmersion 𝔓.toProj := h𝔓
   exact (Proj.isAffineOpen_basicOpen 𝒜 (MvPolynomial.X i) (ProjSpace.X_mem_one S N i) one_pos).preimage 𝔓.toProj
 end S_AlgebraicGeometry_GradedOAlgebra_IsCanonicalToProj_preimage_basicOpen_eq_preimage_of_projPresentation_of_isClosedImmersion
 end FermatProofs

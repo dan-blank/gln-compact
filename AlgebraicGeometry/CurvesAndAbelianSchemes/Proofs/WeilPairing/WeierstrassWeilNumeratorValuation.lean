@@ -2,12 +2,9 @@ import Mathlib.Data.Set.Card
 import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FieldSimp
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.EllipticCurve.WeilPairing
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.Torsion.WeierstrassTorsionCardinality
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.FunctionField.WeierstrassPrincipalDivisorCriterion
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.Torsion.WeierstrassTorsionSumZero
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.Multiplication.WeierstrassFiberFinite
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 namespace FermatProofs.S_WeierstrassCurve_Affine_valuation_weilNum
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two
@@ -24,12 +21,12 @@ theorem torsion_finite {n : ℕ} (hn : (n : K) ≠ 0) :
     {S : (W⁄K).Point | (n : ℤ) • S = 0}.Finite := by
   have hcard := WeierstrassCurve.card_torsion_of_isAlgClosed (K := K) W hn
   have hn0 : n ≠ 0 := by rintro rfl; exact hn Nat.cast_zero
-  haveI : Finite (Submodule.torsionBy ℤ (W⁄K).Point n) :=
+  have : Finite (Submodule.torsionBy ℤ (W⁄K).Point n) :=
     Nat.finite_of_card_ne_zero (by rw [hcard]; exact pow_ne_zero 2 hn0)
   have hset : {S : (W⁄K).Point | (n : ℤ) • S = 0} =
       ((Submodule.torsionBy ℤ (W⁄K).Point n : Submodule ℤ (W⁄K).Point) : Set (W⁄K).Point) := by
     ext S
-    rw [Set.mem_setOf_eq, SetLike.mem_coe, Submodule.mem_torsionBy_iff]
+    rw [Set.mem_ofPred_eq, SetLike.mem_coe, Submodule.mem_torsionBy_iff]
   rw [hset]
   exact Set.toFinite _
 
@@ -39,7 +36,7 @@ theorem card_torsion_toFinset {n : ℕ} (hn : (n : K) ≠ 0) :
   have hset : {S : (W⁄K).Point | (n : ℤ) • S = 0} =
       ((Submodule.torsionBy ℤ (W⁄K).Point n : Submodule ℤ (W⁄K).Point) : Set (W⁄K).Point) := by
     ext S
-    rw [Set.mem_setOf_eq, SetLike.mem_coe, Submodule.mem_torsionBy_iff]
+    rw [Set.mem_ofPred_eq, SetLike.mem_coe, Submodule.mem_torsionBy_iff]
   rw [hset]
   rfl
 
@@ -52,7 +49,7 @@ theorem sum_fibSet_eq_zero {n : ℕ} (hn : (n : K) ≠ 0) {T : (W⁄K).Point} (h
     set t := (torsion_finite W hn).toFinset with ht
     have hts : s = t.image (· + P₀) := by
       ext P
-      simp only [hs, ht, Set.Finite.mem_toFinset, mem_fibSet, Finset.mem_image, Set.mem_setOf_eq]
+      simp only [hs, ht, Set.Finite.mem_toFinset, mem_fibSet, Finset.mem_image, Set.mem_ofPred_eq]
       constructor
       · intro hP
         exact ⟨P - P₀, by rw [smul_sub, hP, hP₀, sub_self], sub_add_cancel P P₀⟩
@@ -63,7 +60,7 @@ theorem sum_fibSet_eq_zero {n : ℕ} (hn : (n : K) ≠ 0) {T : (W⁄K).Point} (h
       WeierstrassCurve.sum_eq_zero_of_forall_mem_iff_smul_eq_zero W hn t ?_, zero_add]
     · rw [pow_two, mul_nsmul', ← natCast_zsmul P₀, hP₀, ← natCast_zsmul T, hT]
     · intro P
-      rw [ht, Set.Finite.mem_toFinset, Set.mem_setOf_eq, natCast_zsmul]
+      rw [ht, Set.Finite.mem_toFinset, Set.mem_ofPred_eq, natCast_zsmul]
   · have h0 : s = ∅ := by
       rw [Finset.eq_empty_iff_forall_notMem]
       intro P hP
@@ -105,8 +102,8 @@ theorem intValuation_of_span_eq_prod (s : Finset (W⁄K).Point) {r : (W⁄K).Coo
         (placeOf W K P hP0).isMaximal.eq_of_le v.isPrime.ne_top hPle
       exact placeOf_injective W K hP0 hP₁ (HeightOneSpectrum.ext heq)
   by_cases hmem : P₁ ∈ s
-  · rw [if_pos hmem]
-    have hsplit := Finset.prod_eq_mul_prod_diff_singleton_of_mem hmem (fun P => placeIdeal W K P)
+  · rw [ite_eq_left hmem]
+    have hsplit := Finset.prod_eq_mul_prod_sdiff_singleton_of_mem hmem (fun P => placeIdeal W K P)
     have hmem1 : r ∈ v.asIdeal ^ 1 := by
       rw [pow_one, ← Ideal.span_singleton_le_iff_mem, hr, hsplit, hv, ← placeIdeal_of_ne_zero W K hP₁]
       exact Ideal.mul_le_left
@@ -129,7 +126,7 @@ theorem intValuation_of_span_eq_prod (s : Finset (W⁄K).Point) {r : (W⁄K).Coo
     push_cast at hle1 hgt2
     congr 1
     omega
-  · rw [if_neg hmem, intValuation_eq_one_iff]
+  · rw [ite_eq_right hmem, intValuation_eq_one_iff]
     intro hrv
     rw [← Ideal.span_singleton_le_iff_mem, hr] at hrv
     obtain ⟨P, hPs, hPle⟩ := (Ideal.IsPrime.prod_le v.isPrime).mp hrv

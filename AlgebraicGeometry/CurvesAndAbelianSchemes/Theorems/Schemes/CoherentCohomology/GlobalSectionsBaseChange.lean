@@ -1,4 +1,3 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.OfModules
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackLocalSection
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
@@ -134,8 +133,8 @@ theorem solution
   intro ρ hρ hbc'
   subst hρ
   clear hbc
-  letI instRM : Module R Γ(M, ⊤) := Module.compHom _ ((Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫ f.appTop).hom
-  letI instRB : Algebra R B := φ.toAlgebra
+  let instRM : Module R Γ(M, ⊤) := Module.compHom _ ((Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫ f.appTop).hom
+  let instRB : Algebra R B := φ.toAlgebra
 
   have hg' : IsPullback g f' f (Scheme.TwoAffineOpenCover.specMap R B) := hg
   obtain ⟨κ, hκ1, hκ2⟩ : ∃ κ : X' ≅ Limits.pullback f (Scheme.TwoAffineOpenCover.specMap R B),
@@ -146,11 +145,11 @@ theorem solution
   clear hg hg'
   obtain ⟨e₁, he₁⟩ := hbc' B
 
-  letI instB1 := Scheme.TwoAffineOpenCover.moduleSectionsOfHom
+  let instB1 := Scheme.TwoAffineOpenCover.moduleSectionsOfHom
     (Limits.pullback.snd f (Scheme.TwoAffineOpenCover.specMap R B))
     ((Scheme.Modules.pullback (Limits.pullback.fst f (Scheme.TwoAffineOpenCover.specMap R B))).obj M)
     ((Limits.pullback.fst f (Scheme.TwoAffineOpenCover.specMap R B)) ⁻¹ᵁ ⊤)
-  letI instB2 : Module B Γ((Scheme.Modules.pullback (κ.hom ≫ Limits.pullback.fst f (Scheme.TwoAffineOpenCover.specMap R B))).obj M,
+  let instB2 : Module B Γ((Scheme.Modules.pullback (κ.hom ≫ Limits.pullback.fst f (Scheme.TwoAffineOpenCover.specMap R B))).obj M,
       (κ.hom ≫ Limits.pullback.fst f (Scheme.TwoAffineOpenCover.specMap R B)) ⁻¹ᵁ ⊤) :=
     Module.compHom _ ((Scheme.ΓSpecIso (CommRingCat.of B)).inv ≫
       (κ.hom ≫ Limits.pullback.snd f (Scheme.TwoAffineOpenCover.specMap R B)).appLE ⊤

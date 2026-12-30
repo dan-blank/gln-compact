@@ -1,10 +1,3 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Basic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.OrderedAffineCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.ProjPresentation
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.LineBundles.JacobianExistenceOfFiniteBySections
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmoothRelativeDimension.KrullDimensionUpperBound
 section
@@ -40,7 +33,7 @@ def liftIrreducibleCloseds {B : Set V} (t : Set V) (htB : t ⊆ B) (ht : IsIrred
     have : (Subtype.val ⁻¹' t : Set B) = range (inclusion htB) := by
       rw [range_inclusion]; rfl
     rw [this, ← image_univ]
-    haveI := Subtype.irreducibleSpace ht
+    have := Subtype.irreducibleSpace ht
     exact (IrreducibleSpace.isIrreducible_univ t).image _ (continuous_inclusion htB).continuousOn
   isClosed' := htc.preimage continuous_subtype_val
 
@@ -291,11 +284,11 @@ theorem main (K : Type u) [Field K] [IsAlgClosed K] {A : Scheme.{u}} (f : A ⟶ 
     (hA : GoodReductionJacobian.AbelianSchemePropertyBundle K f) (g : ℕ) [SmoothOfRelativeDimension g f] :
     ∃ 𝒦 : A.OrderedAffineCover, Fintype.card 𝒦.ι = g + 1 := by
   obtain ⟨𝓛, -, N, 𝔓, hfin⟩ := hA.exists_isInvertible_finiteBySections
-  haveI := hfin
-  haveI : IsProper f := hA.proper
-  haveI : IsLocallyNoetherian A := LocallyOfFiniteType.isLocallyNoetherian f
-  haveI : CompactSpace A := QuasiCompact.compactSpace_of_compactSpace f
-  haveI : IsNoetherian A := {}
+  have := hfin
+  have : IsProper f := hA.proper
+  have : IsLocallyNoetherian A := LocallyOfFiniteType.isLocallyNoetherian f
+  have : CompactSpace A := QuasiCompact.compactSpace_of_compactSpace f
+  have : IsNoetherian A := {}
   have hdim : topologicalKrullDim A < (g + 1 : ℕ) :=
     lt_of_le_of_lt (AlgebraicGeometry.SmoothOfRelativeDimension.topologicalKrullDim_le f g)
       (by exact_mod_cast Nat.lt_succ_self g)

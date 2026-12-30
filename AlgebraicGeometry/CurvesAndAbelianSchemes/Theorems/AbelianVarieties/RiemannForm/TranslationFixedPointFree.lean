@@ -1,4 +1,3 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RiemannForm
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
@@ -32,7 +31,7 @@ theorem solution
   congr 1
   rw [Scheme.SpecToEquivOfField_eq_iff]
   refine ⟨rfl, ?_⟩
-  haveI : Mono (CommRingCat.ofHom i) := ConcreteCategory.mono_of_injective _ i.injective
+  have : Mono (CommRingCat.ofHom i) := ConcreteCategory.mono_of_injective _ i.injective
   rw [← cancel_mono (CommRingCat.ofHom i)]
   simpa using hφ
 end S_AlgebraicGeometry_eq_of_specMap_comp_eq_of_field
@@ -88,7 +87,7 @@ theorem comp_toPoint_eq_of_comp_translation_eq {V : Scheme.{0}} (h : V ⟶ A) (R
         (L.one (Spec.map (CommRingCat.ofHom (algebraMap k k)))) :=
     (L.one_natural _ _ _ _).symm
   have hv := congrArg Subtype.val (hone.trans hone')
-  simp only [RV, GoodReductionJacobian.schemeHomOverComp_coe, constPt, RelativeGroupLaw.AlgPoints.toPoint_zero, Category.assoc] at hv
+  simp only [RV, GoodReductionJacobian.schemeHomOverComp_coe, constPt, Category.assoc] at hv
   exact hv
 
 theorem eq_zero_of_comp_translation_eq {V : Scheme.{0}} [Nonempty V] (h : V ⟶ A) (R : L.AlgPoints hc k)
@@ -110,7 +109,7 @@ theorem eq_zero_of_comp_translation_eq {V : Scheme.{0}} [Nonempty V] (h : V ⟶ 
 
 theorem eq_zero_of_comp_translation_eq' {Z : Scheme.{0}} (hZ : Nonempty Z) (v : Z ⟶ A) (P : L.AlgPoints hc k)
     (h : v ≫ translation f L (RelativeGroupLaw.AlgPoints.toPoint P) = v) : P = 0 := by
-  haveI := hZ
+  have := hZ
   exact eq_zero_of_comp_translation_eq f L hc v P h
 
 end FreeTranslation

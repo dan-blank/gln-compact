@@ -24,7 +24,7 @@ theorem eq_irreducibleComponent_of_mem {X : Scheme.{u}} {x : X} (hx : IsDomain (
   have hr : Set.range (X.fromSpecStalk x).base = {y | y ⤳ x} := Scheme.range_fromSpecStalk
   obtain ⟨p, hp⟩ : ξ ∈ Set.range (X.fromSpecStalk x).base := by rw [hr]; exact h1
   obtain ⟨p', hp'⟩ : ξ' ∈ Set.range (X.fromSpecStalk x).base := by rw [hr]; exact h2
-  haveI : IsDomain (X.presheaf.stalk x) := hx
+  have : IsDomain (X.presheaf.stalk x) := hx
   set g : X := (X.fromSpecStalk x).base (genericPoint (Spec (X.presheaf.stalk x))) with hg
   have hc : Continuous (X.fromSpecStalk x).base := (X.fromSpecStalk x).continuous
   have hg1 : g ⤳ ξ := hp ▸ (genericPoint_specializes p).map hc
@@ -44,7 +44,7 @@ theorem exists_open_subset_irreducibleComponent {X : Scheme.{u}} [IsLocallyNoeth
 
   obtain ⟨_, ⟨U, hU, rfl⟩, hzU, -⟩ :=
     X.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ z) isOpen_univ
-  haveI : IsNoetherianRing Γ(X, U) := IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
+  have : IsNoetherianRing Γ(X, U) := IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
 
   let φ : ↥(Spec Γ(X, U)) → (U : Set X) := fun q => ⟨hU.fromSpec.base q, by
     have : hU.fromSpec.base q ∈ Set.range hU.fromSpec.base := ⟨q, rfl⟩
@@ -55,7 +55,7 @@ theorem exists_open_subset_irreducibleComponent {X : Scheme.{u}} [IsLocallyNoeth
     have : y ∈ Set.range hU.fromSpec.base := by rw [hU.range_fromSpec]; exact hy
     obtain ⟨q, rfl⟩ := this
     exact ⟨q, rfl⟩
-  haveI : NoetherianSpace (U : Set X) := noetherianSpace_of_surjective φ hφc hφs
+  have : NoetherianSpace (U : Set X) := noetherianSpace_of_surjective φ hφc hφs
 
   set z' : (U : Set X) := ⟨z, hzU⟩
   set F : Set (U : Set X) := ⋃ C ∈ {C ∈ irreducibleComponents (U : Set X) | z' ∉ C}, C with hF
@@ -63,7 +63,7 @@ theorem exists_open_subset_irreducibleComponent {X : Scheme.{u}} [IsLocallyNoeth
     NoetherianSpace.finite_irreducibleComponents.subset (Set.sep_subset _ _)
   have hFcl : IsClosed F := hFfin.isClosed_biUnion fun C hC => isClosed_of_mem_irreducibleComponents C hC.1
   have hzF : z' ∉ F := by
-    simp only [hF, Set.mem_iUnion, Set.mem_setOf_eq, not_exists, and_imp]
+    simp only [hF, Set.mem_iUnion, Set.mem_ofPred_eq, not_exists, and_imp]
     exact fun C _ hzC hzC' => hzC hzC'
   refine ⟨Subtype.val '' Fᶜ, U.isOpen.isOpenMap_subtype_val _ hFcl.isOpen_compl, ⟨z', hzF, rfl⟩, ?_⟩
   rintro _ ⟨y, hyF, rfl⟩

@@ -1,14 +1,6 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.BaseChangeHom
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModulePullback.AdjunctionUnitComposition
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModuleBaseChange.IndependentOfPullback
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModuleBaseChange.OpenImmersion
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SheavesOfModules.IsomorphismOnCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SheavesOfModules.OpenImmersionUnit
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicGeometry.TwoChartCechSections
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.TildePullback
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.QuasiCoherent.TildePushforwardLocallyTrivial
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.HomologicalAlgebra.TwoChartCech.MumfordProjectiveKernel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.LocallyFree.ProjectiveSections
@@ -16,21 +8,12 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.TwoAffineOpenC
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.TwoAffineOpenCover.GlobalSectionsH0
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CoherentCohomology.AffineSectionsBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModulePullback.TildePullbackGlobalSection
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.QuasiCoherent.SectionsBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.AlgebraicallyTrivial
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Schemes.SmoothProperCurveFiniteMap
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.LocallyFreeOfRank
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.ThetaBundle
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Schemes.SmoothProperCurve
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.SubfunctorBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SheavesOfModules.PullbackBaseChangeIsomorphism
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.TwoAffineOpenCover.AffineOpenPullbackSquare
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.TwoAffineOpenCover.SectionsFiniteGeneration
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.TwoAffineOpenCover.CohomologyOfIso
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothProperCurve.FiniteMapBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothProperCurve.CohomologyFinite
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CartierDivisors.RelativeEffective
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoAffineOpenCover
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RelativePicard.FibreCohomologyPullback
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_baseChangeHom_comp_horizontal
@@ -216,15 +199,15 @@ theorem _root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_isIso_baseChangeH
   · exact eq_top_iff.2 fun y _ => TopologicalSpace.Opens.mem_iSup.2 ⟨y, hy y⟩
   intro y V hVle
 
-  haveI : IsOpenImmersion ((e' y).hom ≫ (W' y).ι) := inferInstance
-  haveI : IsOpenImmersion ((e y).hom ≫ (W y).ι) := inferInstance
+  have : IsOpenImmersion ((e' y).hom ≫ (W' y).ι) := inferInstance
+  have : IsOpenImmersion ((e y).hom ≫ (W y).ι) := inferInstance
 
   have sqj := IsPullback.of_hasPullback π' ((e' y).hom ≫ (W' y).ι)
   have norms_le_uniformBound : IsPullback (pullback.fst π' ((e' y).hom ≫ (W' y).ι) ≫ g') (pullback.snd π' ((e' y).hom ≫ (W' y).ι))
       π (((e' y).hom ≫ (W' y).ι) ≫ ψ) := sqj.paste_horiz hcart
   have ph1 := baseChangeHom_comp_horizontal hcart.w sqj.w norms_le_uniformBound.w F
 
-  haveI ioi1 : IsIso (baseChangeHom sqj.w ((pullback g').obj F)) :=
+  have ioi1 : IsIso (baseChangeHom sqj.w ((pullback g').obj F)) :=
     isIso_baseChangeHom_of_isOpenImmersion sqj ((pullback g').obj F)
 
   have hvu : IsPullback (v y ≫ u y) (ρ' y) π (((e' y).hom ≫ (W' y).ι) ≫ ψ) := by
@@ -232,8 +215,8 @@ theorem _root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_isIso_baseChangeH
     exact (hv y).paste_horiz (hu y)
   have h12 : (v y ≫ u y) ≫ π = ρ' y ≫ (φ y ≫ (e y).hom ≫ (W y).ι) := ((hv y).paste_horiz (hu y)).w
   have ph2 := baseChangeHom_comp_horizontal (hu y).w (hv y).w h12 F
-  haveI ioi2 : IsIso (baseChangeHom (hu y).w F) := isIso_baseChangeHom_of_isOpenImmersion (hu y) F
-  haveI : IsIso (baseChangeHom (hv y).w ((pullback (u y)).obj F)) := hiso y
+  have ioi2 : IsIso (baseChangeHom (hu y).w F) := isIso_baseChangeHom_of_isOpenImmersion (hu y) F
+  have : IsIso (baseChangeHom (hv y).w ((pullback (u y)).obj F)) := hiso y
 
   have hA : IsIso (baseChangeHom h12 F) := by
     rw [ph2]
@@ -489,12 +472,12 @@ theorem exists_linearEquiv_ker_baseChange_cechDiff (𝒱 : X.TwoAffineOpenCover)
   set FK : (Limits.pullback π (specMap A A')).Modules := (Scheme.Modules.pullback fK).obj F with hFK
   set SK := (𝒱.pullback π A').sectionsOf (Limits.pullback.snd π (specMap A A')) FK with hSK
   let η := (Scheme.Modules.pullbackPushforwardAdjunction fK).unit.app F
-  letI := moduleSectionsOfHom π F 𝒱.U0
-  letI := moduleSectionsOfHom π F 𝒱.U1
-  letI := moduleSectionsOfHom π F (𝒱.U0 ⊓ 𝒱.U1)
-  letI := moduleSectionsOfHom (Limits.pullback.snd π (specMap A A')) FK (fK ⁻¹ᵁ 𝒱.U0)
-  letI := moduleSectionsOfHom (Limits.pullback.snd π (specMap A A')) FK (fK ⁻¹ᵁ 𝒱.U1)
-  letI := moduleSectionsOfHom (Limits.pullback.snd π (specMap A A')) FK (fK ⁻¹ᵁ (𝒱.U0 ⊓ 𝒱.U1))
+  let := moduleSectionsOfHom π F 𝒱.U0
+  let := moduleSectionsOfHom π F 𝒱.U1
+  let := moduleSectionsOfHom π F (𝒱.U0 ⊓ 𝒱.U1)
+  let := moduleSectionsOfHom (Limits.pullback.snd π (specMap A A')) FK (fK ⁻¹ᵁ 𝒱.U0)
+  let := moduleSectionsOfHom (Limits.pullback.snd π (specMap A A')) FK (fK ⁻¹ᵁ 𝒱.U1)
+  let := moduleSectionsOfHom (Limits.pullback.snd π (specMap A A')) FK (fK ⁻¹ᵁ (𝒱.U0 ⊓ 𝒱.U1))
   obtain ⟨ε0, hε0⟩ := exists_linearEquiv_sections_baseChange_of_locallyTrivial π F htriv 𝒱.U0
     𝒱.isAffineOpen_U0 A'
   obtain ⟨ε1, hε1⟩ := exists_linearEquiv_sections_baseChange_of_locallyTrivial π F htriv 𝒱.U1
@@ -616,18 +599,18 @@ theorem isIso_baseChangeHom_of_twoAffineOpenCover_aux
     have flat_sections : ∀ (U : X.Opens), IsAffineOpen U →
         letI := moduleSectionsOfHom π F U; Module.Flat A Γ(F, U) := by
       intro U hU
-      letI := algebraOfHom π U
-      letI := moduleSectionsOfHom π F U
-      haveI : IsScalarTower A Γ(X, U) Γ(F, U) := isScalarTower_sections π F U
-      haveI : Module.Flat A Γ(X, U) := flat_sections_of_flat π U hU
-      haveI : Module.Projective Γ(X, U) Γ(F, U) := projective_sections_of_locallyTrivial F htriv ⟨U, hU⟩
+      let := algebraOfHom π U
+      let := moduleSectionsOfHom π F U
+      have : IsScalarTower A Γ(X, U) Γ(F, U) := isScalarTower_sections π F U
+      have : Module.Flat A Γ(X, U) := flat_sections_of_flat π U hU
+      have : Module.Projective Γ(X, U) Γ(F, U) := projective_sections_of_locallyTrivial F htriv ⟨U, hU⟩
       exact Module.Flat.trans A Γ(X, U) Γ(F, U)
-    haveI : Module.Flat A S.M0 := flat_sections 𝒱.U0 𝒱.isAffineOpen_U0
-    haveI : Module.Flat A S.M1 := flat_sections 𝒱.U1 𝒱.isAffineOpen_U1
-    haveI : Module.Flat A S.M01 := flat_sections (𝒱.U0 ⊓ 𝒱.U1) 𝒱.isAffineOpen_inf
-    haveI : Module.Flat A (S.M0 × S.M1) := Module.Flat.prod_of_flat S.M0 S.M1
-    haveI : Module.Finite A (LinearMap.ker S.cechDiff) := hfin.1
-    haveI : Module.Finite A (S.M01 ⧸ LinearMap.range S.cechDiff) := hfin.2
+    have : Module.Flat A S.M0 := flat_sections 𝒱.U0 𝒱.isAffineOpen_U0
+    have : Module.Flat A S.M1 := flat_sections 𝒱.U1 𝒱.isAffineOpen_U1
+    have : Module.Flat A S.M01 := flat_sections (𝒱.U0 ⊓ 𝒱.U1) 𝒱.isAffineOpen_inf
+    have : Module.Flat A (S.M0 × S.M1) := Module.Flat.prod_of_flat S.M0 S.M1
+    have : Module.Finite A (LinearMap.ker S.cechDiff) := hfin.1
+    have : Module.Finite A (S.M01 ⧸ LinearMap.range S.cechDiff) := hfin.2
 
     have hsq : ∀ (K : Type u) [Field K] [Algebra A K], Function.Surjective (S.cechDiff.baseChange K) := by
       intro K _ _
@@ -640,8 +623,8 @@ theorem isIso_baseChangeHom_of_twoAffineOpenCover_aux
     obtain ⟨-, κ, hκ⟩ := exists_linearEquiv_ker_baseChange_cechDiff π A' 𝒱 F htriv
     obtain ⟨σ, hσ⟩ := exists_linearEquiv_tensor_ΓMod_pullback A' ((pushforward π).obj F)
       (isIso_fromTildeGamma_pushforward_of_locallyTrivial π 𝒱 F htriv)
-    letI := moduleSectionsOfHom π F ⊤
-    letI := moduleSectionsOfHom sA FA ⊤
+    let := moduleSectionsOfHom π F ⊤
+    let := moduleSectionsOfHom sA FA ⊤
     obtain ⟨eX, heX⟩ := exists_linearEquiv_sectionsOf_H0 𝒱 π F
     obtain ⟨eP, heP⟩ := exists_linearEquiv_sectionsOf_H0 (𝒱.pullback π A') sA FA
     let gX := globalSectionsEquiv π F
@@ -800,7 +783,7 @@ theorem fromSpec_comp_eq_specMap {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.o
     (hW : IsAffineOpen W) :
     letI := Scheme.TwoAffineOpenCover.algebraOfHom t W
     hW.fromSpec ≫ t = Scheme.TwoAffineOpenCover.specMap R Γ(T, W) := by
-  letI := Scheme.TwoAffineOpenCover.algebraOfHom t W
+  let := Scheme.TwoAffineOpenCover.algebraOfHom t W
   have h := IsAffineOpen.SpecMap_appLE_fromSpec t (isAffineOpen_top _) hW (le_top (a := W))
   rw [IsAffineOpen.fromSpec_top, Scheme.isoSpec_Spec_inv, ← Spec.map_comp] at h
   change _ = Spec.map (CommRingCat.ofHom ((Scheme.ΓSpecIso (.of R)).inv ≫ t.appLE ⊤ W le_top).hom)
@@ -832,11 +815,11 @@ theorem solution
     (show ψ.1.base y ∈ (⊤ : T.Opens) from trivial)
   obtain ⟨W', hW', hyW', hle⟩ := TopologicalSpace.Opens.isBasis_iff_nbhd.mp T'.isBasis_affineOpens
     (show y ∈ ψ.1 ⁻¹ᵁ W from hyW)
-  letI := Scheme.TwoAffineOpenCover.algebraOfHom t W
-  letI := Scheme.TwoAffineOpenCover.algebraOfHom t' W'
-  letI algW : Algebra Γ(T, W) Γ(T', W') := (ψ.1.appLE W W' hle).hom.toAlgebra
-  haveI : Algebra.FiniteType R Γ(T, W) := Scheme.TwoAffineOpenCover.finiteType_algebraOfHom t W hW
-  haveI : IsNoetherianRing Γ(T, W) := Algebra.FiniteType.isNoetherianRing R Γ(T, W)
+  let := Scheme.TwoAffineOpenCover.algebraOfHom t W
+  let := Scheme.TwoAffineOpenCover.algebraOfHom t' W'
+  let algW : Algebra Γ(T, W) Γ(T', W') := (ψ.1.appLE W W' hle).hom.toAlgebra
+  have : Algebra.FiniteType R Γ(T, W) := Scheme.TwoAffineOpenCover.finiteType_algebraOfHom t W hW
+  have : IsNoetherianRing Γ(T, W) := Algebra.FiniteType.isNoetherianRing R Γ(T, W)
 
   obtain ⟨u, hu, -⟩ := Scheme.TwoAffineOpenCover.exists_isPullback_snd_specMap_algebraOfHom c t W hW
 
@@ -866,8 +849,8 @@ theorem solution
     pullback.snd c (Scheme.TwoAffineOpenCover.specMap R Γ(T, W)), u, hu,
     pullback.snd c (Scheme.TwoAffineOpenCover.specMap R Γ(T', W')), baseChangeSnd c ψW, hv, ?_⟩
 
-  haveI : Smooth c := SmoothOfRelativeDimension.smooth 1 c
-  haveI : Flat (pullback.snd c (Scheme.TwoAffineOpenCover.specMap R Γ(T, W))) := inferInstance
+  have : Smooth c := SmoothOfRelativeDimension.smooth 1 c
+  have : Flat (pullback.snd c (Scheme.TwoAffineOpenCover.specMap R Γ(T, W))) := inferInstance
   obtain ⟨𝔉, -⟩ := h𝔉 0
   obtain ⟨𝔉A, -, -, -, -⟩ := 𝔉.exists_baseChange Γ(T, W)
   have hFu : Scheme.Modules.IsInvertible ((Scheme.Modules.pullback u).obj F) := hF.pullback u
@@ -952,14 +935,11 @@ theorem app_top_eq_zero_of_counit_eq_zero (N : Y.Modules)
     ((Scheme.Modules.Hom.app ((Scheme.Modules.pullbackPushforwardAdjunction π).unit.app _) ⊤)
       (show Γ((Scheme.Modules.pushforward π).obj N, ⊤) from m))) h
 
-  simp only [Scheme.Modules.Hom.zero_app] at e3
+  simp only [] at e3
   have e4 : (show Γ((Scheme.Modules.pushforward π).obj N, ⊤) from m) = 0 :=
     e1.symm.trans (e3.trans (by
       first
-        | rfl
-        | (rw [Scheme.Modules.Hom.zero_app]; rfl)
-        | simp [Scheme.Modules.Hom.zero_app]
-        | exact map_zero _))
+        | rfl))
   exact e4
 
 end AlgebraicGeometry.RelPicard.CounitNonvanishing
@@ -987,7 +967,7 @@ theorem main
       ((Scheme.Modules.pullbackPushforwardAdjunction (pullback.snd c t)).counit.app M) ≠ 0 := by
   intro h0
 
-  haveI hbc := RelPicard.isIso_baseChangeHom_pushforward_of_forall_fibre R c ε h𝔉
+  have hbc := RelPicard.isIso_baseChangeHom_pushforward_of_forall_fibre R c ε h𝔉
     (⟨x, rfl⟩ : SchemeHomOver (x ≫ t) t) M hM 1 exists_place_above₆
 
   have key := Scheme.Modules.baseChangeHom_counit (π := pullback.snd c t) (ψ := x) (π' := pullback.snd c (x ≫ t))
@@ -1016,7 +996,7 @@ theorem main
   have hsec : ∀ m : Γ((Scheme.Modules.pullback (mapOnProdOver c x rfl)).obj M, ⊤), m = 0 :=
     app_top_eq_zero_of_counit_eq_zero (pullback.snd c (x ≫ t)) _ hcounit
 
-  letI : Algebra R k := (Spec.preimage (x ≫ t)).hom.toAlgebra
+  let : Algebra R k := (Spec.preimage (x ≫ t)).hom.toAlgebra
   have hx : Spec.map (CommRingCat.ofHom (algebraMap R k)) = x ≫ t := by
     change Spec.map (CommRingCat.ofHom (Spec.preimage (x ≫ t)).hom) = _
     rw [CommRingCat.ofHom_hom, Spec.map_preimage]
@@ -1033,7 +1013,7 @@ theorem main
 
   obtain ⟨eΓ, -⟩ := 𝒱.exists_linearEquiv_sectionsOf_H0 (pullback.snd c (x ≫ t))
     ((Scheme.Modules.pullback (mapOnProdOver c x rfl)).obj M)
-  haveI : Nontrivial (𝒱.sectionsOf (pullback.snd c (x ≫ t))
+  have : Nontrivial (𝒱.sectionsOf (pullback.snd c (x ≫ t))
       ((Scheme.Modules.pullback (mapOnProdOver c x rfl)).obj M)).H0 := Module.nontrivial_of_finrank_eq_succ hrank
   obtain ⟨a, b, hab⟩ := exists_pair_ne (𝒱.sectionsOf (pullback.snd c (x ≫ t))
       ((Scheme.Modules.pullback (mapOnProdOver c x rfl)).obj M)).H0

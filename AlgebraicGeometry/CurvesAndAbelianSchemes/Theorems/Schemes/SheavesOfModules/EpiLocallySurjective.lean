@@ -24,14 +24,14 @@ theorem epi_toSheaf_map_of_epi {M N : SheafOfModules.{v} R} (φ : M ⟶ N) [Epi 
   let G := SheafOfModules.forget.{v} R ⋙ PresheafOfModules.restrictScalars (𝟙 R.obj)
   let S := PresheafOfModules.sheafification.{v} (𝟙 R.obj)
   let ψ := G.map φ
-  haveI hcounit : IsIso adj.counit :=
+  have hcounit : IsIso adj.counit :=
     inferInstanceAs (IsIso (PresheafOfModules.sheafificationAdjunction.{v} (𝟙 R.obj)).counit)
   let εM : S.obj (G.obj M) ≅ M :=
     @asIso _ _ _ _ (adj.counit.app M) (NatIso.isIso_app_of_isIso adj.counit M)
   let εN : S.obj (G.obj N) ≅ N :=
     @asIso _ _ _ _ (adj.counit.app N) (NatIso.isIso_app_of_isIso adj.counit N)
   have hnat : S.map ψ ≫ εN.hom = εM.hom ≫ φ := adj.counit.naturality φ
-  haveI : Epi (S.map ψ) := by
+  have : Epi (S.map ψ) := by
     have : S.map ψ = (εM.hom ≫ φ) ≫ εN.inv := (Iso.eq_comp_inv εN).2 hnat
     rw [this]; infer_instance
   have h0 : S.map (cokernel.π ψ) = 0 := by
@@ -45,7 +45,7 @@ theorem epi_toSheaf_map_of_epi {M N : SheafOfModules.{v} R} (φ : M ⟶ N) [Epi 
     rw [hT, h0]
     exact Functor.map_zero _ _ _
   have hc := isColimitOfHasCokernelOfPreservesColimit T ψ
-  haveI hTψ : Epi (T.map ψ) := by
+  have hTψ : Epi (T.map ψ) := by
     refine Preadditive.epi_of_cancel_zero _ (fun g hg => ?_)
     obtain ⟨d, hd⟩ := CokernelCofork.IsColimit.desc' hc g hg
     rw [← hd]
@@ -60,7 +60,7 @@ theorem epi_toSheaf_map_of_epi {M N : SheafOfModules.{v} R} (φ : M ⟶ N) [Epi 
       ((toSheaf R).mapIso εM).inv ≫ T.map ψ ≫ ((toSheaf R).mapIso εN).hom :=
     (Iso.eq_inv_comp _).2 h2.symm
   rw [this]
-  haveI h1 : Epi (T.map ψ ≫ ((toSheaf R).mapIso εN).hom) :=
+  have h1 : Epi (T.map ψ ≫ ((toSheaf R).mapIso εN).hom) :=
     @epi_comp _ _ _ _ _ (T.map ψ) hTψ _ inferInstance
   exact @epi_comp _ _ _ _ _ _ inferInstance _ h1
 
@@ -86,11 +86,11 @@ theorem _root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_Hom_epi_iff_local
     · intro hφ
       have hepi : @Epi (SheafOfModules.{u} X.ringCatSheaf) _ M N φ :=
         ⟨fun g h w => (cancel_epi φ).1 w⟩
-      haveI : Epi (F.map φ) :=
+      have : Epi (F.map φ) :=
         @SheafOfModules.epi_toSheaf_map_of_epi _ _ _ X.ringCatSheaf _ _ M N φ hepi
       exact (Sheaf.isLocallySurjective_iff_epi' (A := AddCommGrpCat.{u}) (φ := F.map φ)).2 inferInstance
     · intro h
-      haveI : Epi (F.map φ) := (Sheaf.isLocallySurjective_iff_epi' (A := AddCommGrpCat.{u}) (φ := F.map φ)).1 h
+      have : Epi (F.map φ) := (Sheaf.isLocallySurjective_iff_epi' (A := AddCommGrpCat.{u}) (φ := F.map φ)).1 h
       have hepi : @Epi (SheafOfModules.{u} X.ringCatSheaf) _ M N φ := F.epi_of_epi_map inferInstance
       exact ⟨fun g h w => (@cancel_epi _ _ _ _ _ φ hepi _ _).1 w⟩
   rw [key]

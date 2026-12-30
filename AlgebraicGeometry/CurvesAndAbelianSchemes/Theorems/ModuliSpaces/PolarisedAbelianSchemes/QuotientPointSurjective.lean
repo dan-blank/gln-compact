@@ -1,13 +1,8 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.AffineOpens.FiniteFlatPreimage
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationType
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.FramedPolarisedAbelianScheme
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PolarisedAbelianScheme.PullbackUnique
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PolarisedAbelianScheme.PullbackComposition
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PolarisedAbelianScheme.IsoEquivalence
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PolarisedAbelianScheme.PullbackIdentity
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Ideals.FiniteBasicOpenCover
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PolarisedDescent.LocalPullbackOfIso
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PolarisedDescent.EtaleLocalPropertyIsoInvariant
 section
@@ -75,9 +70,9 @@ theorem solution
     {A B : Type u} [CommRing A] [CommRing B] (φ : A →+* B)
     (hφ : Function.Injective φ) (hfin : φ.Finite) :
     CategoryTheory.Epi (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) := by
-  haveI : Surjective (Spec.map (CommRingCat.ofHom φ)) :=
+  have : Surjective (Spec.map (CommRingCat.ofHom φ)) :=
     ⟨hfin.to_isIntegral.comap_surjective hφ⟩
-  haveI := isSchemeTheoreticallyDominant_specMap_of_injective (CommRingCat.ofHom φ) hφ
+  have := isSchemeTheoreticallyDominant_specMap_of_injective (CommRingCat.ofHom φ) hφ
   exact Scheme.epi_of_surjective_of_app_injective _ ((Spec.map (CommRingCat.ofHom φ)).app_injective)
 end S_AlgebraicGeometry_epi_specMap_of_injective_of_finite
 end FermatProofs
@@ -111,29 +106,29 @@ theorem solution
       Module.Finite S S' ∧ Module.FaithfullyFlat S S' ∧ Algebra.Etale S S' ∧
       ∃ y : Spec (CommRingCat.of S') ⟶ H, IsPullback (Spec.map (CommRingCat.ofHom (algebraMap S S'))) y x q := by
   classical
-  haveI : Surjective q := ⟨hqsurj⟩
-  haveI : IsAffine (pullback x q) := isAffine_of_isAffineHom (pullback.fst x q)
+  have : Surjective q := ⟨hqsurj⟩
+  have : IsAffine (pullback x q) := isAffine_of_isAffineHom (pullback.fst x q)
 
   let R₀ : Type u := Γ(Spec (CommRingCat.of S), ⊤)
   let S' : Type u := Γ(pullback x q, ⊤)
   let fst := pullback.fst x q
-  letI algR₀ : Algebra S R₀ := (Scheme.ΓSpecIso (CommRingCat.of S)).inv.hom.toAlgebra
-  letI alg' : Algebra R₀ S' := (pullback.fst x q).appTop.hom.toAlgebra
-  letI algS' : Algebra S S' := ((pullback.fst x q).appTop.hom.comp (Scheme.ΓSpecIso (CommRingCat.of S)).inv.hom).toAlgebra
-  haveI : IsScalarTower S R₀ S' := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  let algR₀ : Algebra S R₀ := (Scheme.ΓSpecIso (CommRingCat.of S)).inv.hom.toAlgebra
+  let alg' : Algebra R₀ S' := (pullback.fst x q).appTop.hom.toAlgebra
+  let algS' : Algebra S S' := ((pullback.fst x q).appTop.hom.comp (Scheme.ΓSpecIso (CommRingCat.of S)).inv.hom).toAlgebra
+  have : IsScalarTower S R₀ S' := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
 
   let eR : S ≃ₐ[S] R₀ :=
     AlgEquiv.ofRingEquiv (f := (Scheme.ΓSpecIso (CommRingCat.of S)).symm.commRingCatIsoToRingEquiv) (fun _ => rfl)
-  haveI : Module.Finite S R₀ := Module.Finite.equiv eR.toLinearEquiv
-  haveI : Module.FaithfullyFlat S R₀ := Module.FaithfullyFlat.of_linearEquiv S S eR.toLinearEquiv.symm
-  haveI : Algebra.Etale S R₀ :=
+  have : Module.Finite S R₀ := Module.Finite.equiv eR.toLinearEquiv
+  have : Module.FaithfullyFlat S R₀ := Module.FaithfullyFlat.of_linearEquiv S S eR.toLinearEquiv.symm
+  have : Algebra.Etale S R₀ :=
     { formallyEtale := Algebra.FormallyEtale.of_equiv eR, finitePresentation := Algebra.FinitePresentation.equiv eR }
 
-  haveI : Module.Finite R₀ S' := IsFinite.finite_app (f := pullback.fst x q) ⊤ (isAffineOpen_top _)
-  haveI : Module.FaithfullyFlat R₀ S' :=
+  have : Module.Finite R₀ S' := IsFinite.finite_app (f := pullback.fst x q) ⊤ (isAffineOpen_top _)
+  have : Module.FaithfullyFlat R₀ S' :=
     (AlgebraicGeometry.isAffineOpen_preimage_and_faithfullyFlat_of_isFinite_of_flat_of_surjective (pullback.fst x q)
       (pullback.fst x q).surjective ⊤ (isAffineOpen_top _)).2.2
-  haveI : Algebra.Etale R₀ S' := by
+  have : Algebra.Etale R₀ S' := by
     have h := Etale.etale_appLE (pullback.fst x q) (U := ⊤) (isAffineOpen_top _) (V := ⊤) (isAffineOpen_top _) le_top
     have h1 : (pullback.fst x q).appLE ⊤ ⊤ le_top = (pullback.fst x q).appTop := by
       simp [Scheme.Hom.appLE, Scheme.Hom.appTop]
@@ -333,7 +328,7 @@ theorem solution
       ∃ U : PolarisedAbelianScheme.Satisfying g (N + 1) n Q S, pt S s U = x := by
   intro S _ s x
   classical
-  haveI := hqfin; haveI := hqflat; haveI := hqet
+  have := hqfin; have := hqflat; have := hqet
   have hunit : ∀ (T : Type) [CommRing T] (τ : Spec (CommRingCat.of T) ⟶ Spec (CommRingCat.of 𝒪)), IsUnit ((n : ℕ) : T) := by
     intro T _ τ
     have := hn'.map (Spec.preimage τ).hom
@@ -346,7 +341,7 @@ theorem solution
     fun a b => (AlgebraicGeometry.PolarisedAbelianScheme.Iso.refl_symm_trans (g := g) (d := N + 1) (n := n)).2.1 a b
 
   obtain ⟨S', _, _, hfinS', hffS', hetS', y, hsq⟩ := AlgebraicGeometry.exists_finite_faithfullyFlat_etale_isPullback_specMap_of_isFinite_of_flat_of_etale_of_surjective q hqsurj x.1
-  haveI := hfinS'; haveI := hffS'; haveI := hetS'
+  have := hfinS'; have := hffS'; have := hetS'
   let s' : Spec (CommRingCat.of S') ⟶ Spec (CommRingCat.of 𝒪) := Spec.map (CommRingCat.ofHom (algebraMap S S')) ≫ s
   have hy : y ≫ πΘ = s' := by
     rw [← hqπ, ← Category.assoc, ← hsq.w, Category.assoc, x.2]
@@ -446,7 +441,7 @@ theorem solution
   apply Subtype.ext
   obtain ⟨m, r, hr, hloc⟩ := AlgebraicGeometry.PolarisedAbelianScheme.exists_cover_isPullback_of_isPullback_of_iso v u' hvu'
 
-  haveI : Epi (Spec.map (CommRingCat.ofHom (algebraMap S S'))) :=
+  have : Epi (Spec.map (CommRingCat.ofHom (algebraMap S S'))) :=
     AlgebraicGeometry.epi_specMap_of_injective_of_finite _
       (FaithfulSMul.algebraMap_injective S S') (RingHom.finite_algebraMap.mpr hfinS')
   rw [← cancel_epi (Spec.map (CommRingCat.ofHom (algebraMap S S')))]

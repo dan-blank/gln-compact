@@ -1,23 +1,7 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.HomologicalAlgebra.ModuleComplexes.ProjectiveModelOfFlatComplex
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.HomologicalAlgebra.ModuleComplexes.QuasiIsoBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.CoverComap
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.OfModules
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.EulerCharacteristic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CohomologyBaseChange.FlatCochains
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechFiniteness.LocallyTrivial
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.DifferentialSquareZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CohomologyBaseChange.CechBaseChangeEquiv
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationRosati
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.RiemannRoch.JacobianEulerCharacteristicOfTrivialKernel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.RiemannRoch.JacobianTrivialKernelOfEulerCharacteristic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.MumfordBundle.JacobianTrivialKernelOfGeometricFibres
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.AbelianSchemes.JacobianPullbackToField
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.OrderedAffineCover.ExistsOfCompactSmall
 section
 namespace FermatProofs.S_Module_finrank_add_alternatingSum_finrank_eq_of_finite_complex
 
@@ -84,7 +68,7 @@ theorem solution
   have hh0 : (Module.finrank k H0 : ℤ) = (Module.finrank k (LinearMap.ker (δ 0)) : ℤ) := by
     rw [e₀.finrank_eq]
   have hrn : (Module.finrank k (LinearMap.range (δ n)) : ℤ) = 0 := by
-    haveI := hbdd (n + 1) (Nat.lt_succ_self n)
+    have := hbdd (n + 1) (Nat.lt_succ_self n)
     have hδn : δ n = 0 := LinearMap.ext fun x => Subsingleton.elim _ _
     rw [hδn, LinearMap.range_zero, finrank_bot]
     rfl
@@ -163,7 +147,7 @@ theorem solution
     Module.exists_projective_complex_quasiIso_of_flat_complex R C d hdd n hbdd hfin0 hfin
   refine ⟨∑ i ∈ Finset.range (n + 1), (-1 : ℤ) ^ i * (Module.finrank R (K i) : ℤ), ?_⟩
   intro A _ _ H0 _ _ e₀ H _ _ π hπ hπker
-  haveI : ∀ i, Module.Flat R (K i) := fun i => inferInstance
+  have : ∀ i, Module.Flat R (K i) := fun i => inferInstance
   obtain ⟨obj48, obj50, binj, bsurj⟩ := Module.quasiIso_baseChange_of_quasiIso_of_flat R K δ hδδ C d hdd n
     hKbdd hbdd ψ hψ h0inj h0surj hinj hsurj A
 
@@ -216,16 +200,16 @@ theorem solution
       rw [← LinearMap.comp_apply, ← LinearMap.baseChange_comp, hψ i, LinearMap.baseChange_comp,
         LinearMap.comp_apply, hz]
 
-  haveI : ∀ i, Module.Finite A (A ⊗[R] K i) := fun i => inferInstance
+  have : ∀ i, Module.Finite A (A ⊗[R] K i) := fun i => inferInstance
   have hKbddA : ∀ i, n < i → Subsingleton (A ⊗[R] K i) := fun i hi => by
-    haveI := hKbdd i hi
+    have := hKbdd i hi
     exact AlgChiModel.subsingleton_tensor R A (K i)
   have hδδA : ∀ i, (δ (i + 1)).baseChange A ∘ₗ (δ i).baseChange A = 0 := fun i => by
     rw [← LinearMap.baseChange_comp, hδδ, LinearMap.baseChange_zero]
   rw [Module.finrank_add_alternatingSum_finrank_eq_of_finite_complex A (fun i => A ⊗[R] K i)
     (fun i => (δ i).baseChange A) hδδA n hKbddA H0 e₀' H π' hπ' hπ'ker]
   refine Finset.sum_congr rfl fun i _ => ?_
-  haveI : Module.Free R (K i) := Module.free_of_flat_of_isLocalRing
+  have : Module.Free R (K i) := Module.free_of_flat_of_isLocalRing
   rw [Module.finrank_baseChange]
 end S_Module_exists_forall_alternatingSum_finrank_cohomology_baseChange_eq_of_flat_complex_of_isLocalRing
 end FermatProofs
@@ -281,7 +265,7 @@ theorem isEmpty_idx {V : Scheme.{u}} (K : V.OrderedAffineCover) {i : ℕ} (hi : 
 theorem subsingleton_cochain {R : Type u} [CommRing R] {V : Scheme.{u}} {π : V ⟶ Spec (.of R)}
     (F : OModulePresheaf π) (K : V.OrderedAffineCover) {i : ℕ} (hi : Fintype.card K.ι < i + 1) :
     Subsingleton (F.cochain K i) := by
-  haveI := isEmpty_idx K hi
+  have := isEmpty_idx K hi
   infer_instance
 
 end MumfordModelChi
@@ -306,7 +290,7 @@ theorem solution
     have : Fintype.card (𝒰.baseChange π A).ι = 0 := h0
     rw [this, Finset.range_zero, Finset.sum_empty]
   obtain ⟨m, hm⟩ : ∃ m, Fintype.card 𝒰.ι = m + 1 := ⟨Fintype.card 𝒰.ι - 1, by omega⟩
-  haveI hflat : ∀ i, Module.Flat R ((OModulePresheaf.ofModules π M).cochain 𝒰 i) := fun i =>
+  have hflat : ∀ i, Module.Flat R ((OModulePresheaf.ofModules π M).cochain 𝒰 i) := fun i =>
     OModulePresheaf.flat_cochain_ofModules_of_locallyTrivial π M htriv 𝒰 i
   have hfinC : (OModulePresheaf.ofModules π M).CechFinite 𝒰 := OModulePresheaf.cechFinite_ofModules_of_locallyTrivial π M htriv 𝒰
   obtain ⟨χ₀, hχ⟩ :=
@@ -396,9 +380,9 @@ theorem solution
       ((Scheme.Modules.pullback (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap R K))))).obj 𝓛)) :
     KernelTrivial f L 𝓛 := by
   classical
-  haveI : IsProper f := hA.proper
-  haveI : Smooth f := hA.smooth
-  haveI : CompactSpace A := by
+  have : IsProper f := hA.proper
+  have : Smooth f := hA.smooth
+  have : CompactSpace A := by
     have := QuasiCompact.isCompact_preimage (f := f) (Set.univ) isOpen_univ isCompact_univ
     simpa using (isCompact_univ_iff).mp (by simpa using this)
   obtain ⟨𝒰⟩ := AlgebraicGeometry.Scheme.nonempty_orderedAffineCover_of_compactSpace A
@@ -422,7 +406,7 @@ theorem solution
 
   refine GoodReductionJacobian.AbelianSchemePropertyBundle.kernelTrivial_of_forall_kernelTrivial_geomFibre_of_isNoetherianRing
     L hA 𝓛 h𝓛 (fun k _ _ φ => ?_)
-  letI : Algebra R k := φ.toAlgebra
+  let : Algebra R k := φ.toAlgebra
   have hAk := hA.of_isPullback_of_field k φ
     (pullback.snd f (Spec.map (CommRingCat.ofHom φ)))
     (pullback.fst f (Spec.map (CommRingCat.ofHom φ))) (IsPullback.of_hasPullback _ _)

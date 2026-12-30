@@ -1,8 +1,5 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Schemes.SubalgebraStages
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Morphisms.SubalgebraStagesLimit
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Proper.ChowLemma
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_IsProper_exists_fg_subalgebra_of_isProper_pullback_snd
 attribute [-instance] AlgebraicGeometry.ChowDatum.hι_closed AlgebraicGeometry.ChowDatumProj.hιN_closed AlgebraicGeometry.ChowDatumProj.hp_proper AlgebraicGeometry.ChowDatum.hp_isoU AlgebraicGeometry.ChowDatum.hp_proper AlgebraicGeometry.ProjSpace.algebraAway AlgebraicGeometry.ProjSpace.instIsProperProdOverπ AlgebraicGeometry.ChowDatumProj.hp_isoU AlgebraicGeometry.ProjSpace.isProper_π AlgebraicGeometry.ProjSpace.finiteType_mvPolynomial
@@ -55,22 +52,22 @@ lemma isClosed_range_pullbackImmersion [IsProper π] [IsSeparated q] [IsProper (
     IsClosed (Set.range ⇑(jY j q ι')) := by
   have h1 : IsProper (ρ f π j q hjq ι' ≫ pullback.snd f ι') := inferInstance
   rw [ρ_snd] at h1
-  haveI : IsSeparated (pullback.snd q ι') := MorphismProperty.pullback_snd (P := @IsSeparated) _ _ inferInstance
-  haveI : IsProper (jY j q ι') := IsProper.of_comp (jY j q ι') (pullback.snd q ι')
+  have : IsSeparated (pullback.snd q ι') := MorphismProperty.pullback_snd (P := @IsSeparated) _ _ inferInstance
+  have : IsProper (jY j q ι') := IsProper.of_comp (jY j q ι') (pullback.snd q ι')
   exact (jY j q ι').isClosedMap.isClosed_range
 
 include hjq in
 
 lemma isProper_snd_of_isClosed_range [IsOpenImmersion j] [IsProper q] [Surjective π] [IsSeparated f]
     [LocallyOfFiniteType f] (h : IsClosed (Set.range ⇑(jY j q ι'))) : IsProper (pullback.snd f ι') := by
-  haveI : IsClosedImmersion (jY j q ι') := IsClosedImmersion.of_isPreimmersion _ h
-  haveI : IsProper (pullback.snd q ι') := MorphismProperty.pullback_snd (P := @IsProper) _ _ inferInstance
+  have : IsClosedImmersion (jY j q ι') := IsClosedImmersion.of_isPreimmersion _ h
+  have : IsProper (pullback.snd q ι') := MorphismProperty.pullback_snd (P := @IsProper) _ _ inferInstance
   have h1 : IsProper (jY j q ι' ≫ pullback.snd q ι') := inferInstance
   rw [← ρ_snd f π j q hjq ι'] at h1
-  haveI : UniversallyClosed (ρ f π j q hjq ι' ≫ pullback.snd f ι') := inferInstance
-  haveI : UniversallyClosed (pullback.snd f ι') := UniversallyClosed.of_comp_surjective (ρ f π j q hjq ι') _
-  haveI : IsSeparated (pullback.snd f ι') := MorphismProperty.pullback_snd (P := @IsSeparated) _ _ inferInstance
-  haveI : LocallyOfFiniteType (pullback.snd f ι') :=
+  have : UniversallyClosed (ρ f π j q hjq ι' ≫ pullback.snd f ι') := inferInstance
+  have : UniversallyClosed (pullback.snd f ι') := UniversallyClosed.of_comp_surjective (ρ f π j q hjq ι') _
+  have : IsSeparated (pullback.snd f ι') := MorphismProperty.pullback_snd (P := @IsSeparated) _ _ inferInstance
+  have : LocallyOfFiniteType (pullback.snd f ι') :=
     MorphismProperty.pullback_snd (P := @LocallyOfFiniteType) _ _ inferInstance
   exact ⟨⟩
 
@@ -92,8 +89,8 @@ theorem solution
     AlgebraicGeometry.exists_isProper_surjective_isOpenImmersion_comp_eq_of_isSeparated f
 
   let ι : Type u := {T : Subalgebra A₀ A // T.FG ∧ (↑s : Set A) ⊆ T}
-  haveI : Nonempty ι := ⟨⟨Algebra.adjoin A₀ ↑s, Subalgebra.fg_adjoin_finset s, Algebra.subset_adjoin⟩⟩
-  haveI : IsDirected ι (· ≤ ·) := ⟨fun T₁ T₂ =>
+  have : Nonempty ι := ⟨⟨Algebra.adjoin A₀ ↑s, Subalgebra.fg_adjoin_finset s, Algebra.subset_adjoin⟩⟩
+  have : IsDirected ι (· ≤ ·) := ⟨fun T₁ T₂ =>
     ⟨⟨T₁.1 ⊔ T₂.1, T₁.2.1.sup T₂.2.1, T₁.2.2.trans (SetLike.coe_subset_coe.mpr le_sup_left)⟩,
       (le_sup_left : T₁.1 ≤ T₁.1 ⊔ T₂.1), (le_sup_right : T₂.1 ≤ T₁.1 ⊔ T₂.1)⟩⟩
   let S : ι →o Subalgebra A₀ A := ⟨fun T => T.1, fun _ _ h => h⟩
@@ -103,9 +100,9 @@ theorem solution
       Algebra.subset_adjoin (by simp)⟩
   obtain ⟨hc⟩ := SubalgebraStages.nonempty_isLimit_cone S hS q
 
-  haveI : CompactSpace ↥X := QuasiCompact.compactSpace_of_compactSpace f
-  haveI : CompactSpace ↥X' := QuasiCompact.compactSpace_of_compactSpace π
-  haveI : CompactSpace ↥(cone S q).pt :=
+  have : CompactSpace ↥X := QuasiCompact.compactSpace_of_compactSpace f
+  have : CompactSpace ↥X' := QuasiCompact.compactSpace_of_compactSpace π
+  have : CompactSpace ↥(cone S q).pt :=
     @QuasiCompact.compactSpace_of_compactSpace _ _ (pullback.snd q specHomTop)
       (MorphismProperty.pullback_snd (P := @QuasiCompact) _ _ inferInstance)
       (inferInstance : CompactSpace (PrimeSpectrum A))
@@ -168,7 +165,7 @@ theorem solution
     exact Opens.isOpen _
 
   refine ⟨S i₃.unop, i₃.unop.2.1, i₃.unop.2.2, ?_⟩
-  haveI := hπ; haveI := hsurj; haveI := hj; haveI := hq
+  have := hπ; have := hsurj; have := hj; have := hq
   apply isProper_snd_of_isClosed_range f π j q hjq (specHom S i₃.unop)
   rw [range_pullbackImmersion_eq_preimage, ← hU]
   exact hclosed

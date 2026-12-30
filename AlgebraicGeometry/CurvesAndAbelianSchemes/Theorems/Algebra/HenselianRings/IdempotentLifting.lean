@@ -1,6 +1,4 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.HenselianRings.EtaleSectionLift
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_HenselianLocalRing_existsUnique_isIdempotentElem_mk_eq_of_moduleFinite
 
@@ -28,7 +26,7 @@ theorem coeff_poly {n : ℕ} (c : Fin n → T) (j : ℕ) :
   · rw [Finset.sum_eq_single ⟨j, h⟩]
     · simp
     · intro b _ hb
-      rw [if_neg]
+      rw [ite_eq_right]
       intro hj
       apply hb
       ext
@@ -36,12 +34,12 @@ theorem coeff_poly {n : ℕ} (c : Fin n → T) (j : ℕ) :
     · intro hj; exact absurd (Finset.mem_univ _) hj
   · apply Finset.sum_eq_zero
     intro i _
-    rw [if_neg]
+    rw [ite_eq_right]
     intro hj
     exact h (hj ▸ i.2)
 
 theorem coeff_poly_fin {n : ℕ} (c : Fin n → T) (i : Fin n) : (poly c).coeff i = c i := by
-  rw [coeff_poly, dif_pos i.2]
+  rw [coeff_poly, dite_eq_left i.2]
 
 theorem degree_poly_lt {n : ℕ} (c : Fin n → T) : (poly c).degree < n :=
   degree_sum_fin_lt c
@@ -248,7 +246,7 @@ theorem exists_algHom_of_isIdempotentElem (hf : f.Monic)
     ∃ ψ : E f →ₐ[R] B, AdjoinRoot.mk (f.map (algebraMap R B))
       (elemOf (ψ.comp (Ideal.Quotient.mkₐ R (idemIdeal f)))) = x := by
   rcases subsingleton_or_nontrivial B with hB | hB
-  · haveI : Subsingleton (AdjoinRoot (f.map (algebraMap R B))) :=
+  · have : Subsingleton (AdjoinRoot (f.map (algebraMap R B))) :=
       (AdjoinRoot.mk_surjective).subsingleton
     refine ⟨Ideal.Quotient.liftₐ (idemIdeal f) (evalAt (f := f) fun _ => 0) ?_, Subsingleton.elim _ _⟩
     intro a _; exact Subsingleton.elim _ _
@@ -346,7 +344,7 @@ theorem exists_dvd_and_map_residue_eq {f : R[X]} (hf : f.Monic)
     exact he₀
   set φ : E f →ₐ[R] ResidueField R := Ideal.Quotient.liftₐ (idemIdeal f) (evalAt (f := f) c₀) hkill
     with hφ
-  haveI : Algebra.Etale R (E f) := etale_E hf
+  have : Algebra.Etale R (E f) := etale_E hf
   obtain ⟨ψ, hψ⟩ := HenselianLocalRing.exists_algHom_lift_of_etale (E f) φ
   set χ : P f →ₐ[R] R := ψ.comp (Ideal.Quotient.mkₐ R (idemIdeal f)) with hχ
   refine ⟨elemOf χ, degree_elemOf_lt χ, ?_, ?_⟩
@@ -453,8 +451,8 @@ theorem existsUnique_isIdempotentElem_mk_eq {S : Type*} [CommRing S] [Algebra R 
     intro p
     rw [hπ, AdjoinRoot.lift_mk, Polynomial.eval₂_map, hjres, ← Polynomial.hom_eval₂]
 
-  haveI : Module.Finite κ (AdjoinRoot fκ) := hfκm.finite_adjoinRoot
-  haveI : IsArtinianRing (AdjoinRoot fκ) := IsArtinianRing.of_finite κ (AdjoinRoot fκ)
+  have : Module.Finite κ (AdjoinRoot fκ) := hfκm.finite_adjoinRoot
+  have : IsArtinianRing (AdjoinRoot fκ) := IsArtinianRing.of_finite κ (AdjoinRoot fκ)
   obtain ⟨N, d, hN1, hε, hcN⟩ := exists_isIdempotentElem_of_isArtinianRing (AdjoinRoot.root fκ)
   set ε := d * AdjoinRoot.root fκ ^ N with hεdef
 
@@ -471,7 +469,7 @@ theorem existsUnique_isIdempotentElem_mk_eq {S : Type*} [CommRing S] [Algebra R 
 
   rcases subsingleton_or_nontrivial κ with hκ | hκ
   ·
-    haveI : Subsingleton (S ⧸ 𝔪S) := by
+    have : Subsingleton (S ⧸ 𝔪S) := by
       have h1 : (1 : S ⧸ 𝔪S) = 0 := by
         rw [← map_one j, Subsingleton.elim (1 : κ) 0, map_zero]
       exact subsingleton_of_zero_eq_one h1.symm

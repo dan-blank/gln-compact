@@ -1,8 +1,5 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationType
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawKernel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Morphisms.UnramifiedEqualizerClopen
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_cover_comp_eq_comp_finComb_of_nsmul_eq_one_of_etale
 
@@ -24,7 +21,7 @@ noncomputable def compHom {T T' : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S)
 
 theorem nsmul_eq_pow {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S)) (n : ℕ) (x : SchemeHomOver t f) :
     L.nsmul t n x = (letI := L.pointGroup t; x ^ n) := by
-  letI := L.pointGroup t
+  let := L.pointGroup t
   induction n with
   | zero => rfl
   | succ n ih => rw [RelativeGroupLaw.nsmul_succ, ih, pow_succ]; rfl
@@ -32,7 +29,7 @@ theorem nsmul_eq_pow {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S)) (n : �
 theorem nsmul_finComb_eq_one (hc : L.IsCommutative) {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S)) (n : ℕ)
     {m : ℕ} (x : Fin m → SchemeHomOver t f) (hx : ∀ i, L.nsmul t n (x i) = L.one t) (c : Fin m → ℕ) :
     L.nsmul t n (L.finComb t x c) = L.one t := by
-  letI : CommGroup (SchemeHomOver t f) := { L.pointGroup t with mul_comm := fun a b => hc t a b }
+  let : CommGroup (SchemeHomOver t f) := { L.pointGroup t with mul_comm := fun a b => hc t a b }
   rw [nsmul_eq_pow]
   show (List.ofFn fun i => x i ^ c i).prod ^ n = 1
   have hmem : (List.ofFn fun i => x i ^ c i).prod ∈ MonoidHom.mker (powMonoidHom n : SchemeHomOver t f →* _) := by
@@ -51,7 +48,7 @@ theorem range_specMap_eq_singleton {R : Type} [CommRing R] {k : Type} [Field k] 
     intro x
     apply PrimeSpectrum.ext
     have hx : x.asIdeal = ⊥ := by
-      haveI : Subsingleton (PrimeSpectrum k) := inferInstance
+      have : Subsingleton (PrimeSpectrum k) := inferInstance
       have : x = (⊥ : PrimeSpectrum k) := Subsingleton.elim _ _
       rw [this]; rfl
     show Ideal.comap sk x.asIdeal = s.asIdeal
@@ -129,15 +126,15 @@ theorem solution
       Spec.map (CommRingCat.ofHom ((algebraMap S' R).comp (algebraMap S S'))) := by
     rw [CommRingCat.ofHom_comp, Spec.map_comp]
 
-  haveI : Etale (Spec.map (CommRingCat.ofHom (algebraMap S B))) :=
+  have : Etale (Spec.map (CommRingCat.ofHom (algebraMap S B))) :=
     (HasRingHomProperty.Spec_iff (P := @Etale)).mpr (RingHom.etale_algebraMap.mpr ‹Algebra.Etale S B›)
-  haveI : Mono ι := inferInstance
+  have : Mono ι := inferInstance
   let tR := Spec.map (CommRingCat.ofHom ((algebraMap S' R).comp (algebraMap S S')))
   let πB := Spec.map (CommRingCat.ofHom (algebraMap S B))
   let p := pullback.snd πB tR
-  haveI : FormallyUnramified p := inferInstance
-  haveI : LocallyOfFiniteType p := inferInstance
-  haveI : IsSeparated p := inferInstance
+  have : FormallyUnramified p := inferInstance
+  have : LocallyOfFiniteType p := inferInstance
+  have : IsSeparated p := inferInstance
 
   obtain ⟨zy, hzy⟩ := (hιn _ tR y).mp hy
   have hzyB : zy ≫ πB = 𝟙 _ ≫ tR := by

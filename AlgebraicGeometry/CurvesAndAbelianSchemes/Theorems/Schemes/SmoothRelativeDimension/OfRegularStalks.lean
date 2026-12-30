@@ -1,7 +1,5 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.RegularRings.IsDomain
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CommutativeAlgebra.RegularLocalRingQuotient
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 import Mathlib.RingTheory.RegularLocalRing.Defs
 import Mathlib.RingTheory.KrullDimension.Basic
@@ -110,13 +108,13 @@ theorem ker_eq_bot_of_ker_le_sq {P : Type u} [CommRing P] [IsLocalRing P] [IsNoe
       ((Set.ncard_image_le T.finite_toSet).trans (Set.ncard_coe_finset T).le)
 
   have hPS : ringKrullDim S ≤ ringKrullDim P := ringKrullDim_le_of_surjective f hf
-  haveI : IsRegularLocalRing P := IsRegularLocalRing.of_spanFinrank_maximalIdeal_le P <|
+  have : IsRegularLocalRing P := IsRegularLocalRing.of_spanFinrank_maximalIdeal_le P <|
     calc ((maximalIdeal P).spanFinrank : WithBot ℕ∞) ≤ (maximalIdeal S).spanFinrank := by
           exact_mod_cast hA
       _ = ringKrullDim S := IsRegularLocalRing.spanFinrank_maximalIdeal
       _ ≤ ringKrullDim P := hPS
 
-  haveI : IsDomain P := IsRegularLocalRing.isDomain P
+  have : IsDomain P := IsRegularLocalRing.isDomain P
 
   by_contra hne
   obtain ⟨x, hx, hx0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hne
@@ -129,7 +127,7 @@ theorem ker_eq_bot_of_ker_le_sq {P : Type u} [CommRing P] [IsLocalRing P] [IsNoe
     ringKrullDim_le_of_surjective _ (Ideal.Quotient.lift_surjective_of_surjective _ hlift hf)
   have hdrop := ringKrullDim_quotient_span_singleton_succ_eq_ringKrullDim_of_mem_nonZeroDivisors
     (mem_nonZeroDivisors_of_ne_zero hx0) hxm
-  haveI := RegularQuotientEngine.isLocalRing_quotient_span_singleton P hxm
+  have := RegularQuotientEngine.isLocalRing_quotient_span_singleton P hxm
   obtain ⟨d, hd⟩ := RegularQuotientEngine.exists_ringKrullDim_eq_natCast (P ⧸ Ideal.span {x})
   have hS : ringKrullDim S = ((maximalIdeal S).spanFinrank : WithBot ℕ∞) :=
     IsRegularLocalRing.spanFinrank_maximalIdeal.symm
@@ -213,7 +211,7 @@ theorem spanFinrank_ker_add_le {P : Type u} [CommRing P] [IsLocalRing P] [IsNoet
     · obtain ⟨x, hxk, hx2⟩ := SetLike.not_le_iff_exists.mp hker
       have hxm : x ∈ maximalIdeal P := le_maximalIdeal (RingHom.ker_ne_top f) hxk
       have h₁ := RegularQuotientEngine.one_le_spanFinrank_maximalIdeal_of_notMem_sq P hxm hx2
-      haveI := RegularQuotientEngine.isLocalRing_quotient_span_singleton P hxm
+      have := RegularQuotientEngine.isLocalRing_quotient_span_singleton P hxm
       have h₂ := RegularQuotientEngine.spanFinrank_maximalIdeal_quotient_le_sub_one P hxm hx2
       have hlift : ∀ a : P, a ∈ Ideal.span {x} → f a = 0 := by
         intro a ha
@@ -460,7 +458,7 @@ theorem formallySmooth_of_isRegularLocalRing {k : Type u} [Field k] {P : Type u}
     { Ring := P, σ := Function.surjInv hPS, algebraMap_σ := Function.surjInv_eq hPS }
   have hker : E.ker.FG := IsNoetherian.noetherian _
   rw [Algebra.FormallySmooth.iff_injective_lTensor_residueField E hker]
-  haveI : Module.Finite S E.Cotangent := Algebra.Extension.Cotangent.finite hker
+  have : Module.Finite S E.Cotangent := Algebra.Extension.Cotangent.finite hker
 
   set κ := ResidueField S with hκ
   let f : κ ⊗[S] E.Cotangent →ₗ[κ] κ ⊗[S] E.CotangentSpace := E.cotangentComplex.baseChange κ
@@ -510,10 +508,10 @@ namespace JacobianCriterionAtClosedPoints
 theorem exists_ringHom_localization_atPrime {k : Type u} [Field k] [IsAlgClosed k] {R : Type u}
     [CommRing R] [Algebra k R] [Algebra.FiniteType k R] (m : Ideal R) [m.IsMaximal] :
     ∃ π : Localization.AtPrime m →+* k, ∀ c, π (algebraMap k (Localization.AtPrime m) c) = c := by
-  letI : Field (R ⧸ m) := Ideal.Quotient.field m
-  haveI : Algebra.FiniteType k (R ⧸ m) :=
+  let : Field (R ⧸ m) := Ideal.Quotient.field m
+  have : Algebra.FiniteType k (R ⧸ m) :=
     Algebra.FiniteType.of_surjective (Ideal.Quotient.mkₐ k m) (Ideal.Quotient.mkₐ_surjective k m)
-  haveI : Module.Finite k (R ⧸ m) := finite_of_finite_type_of_isJacobsonRing k (R ⧸ m)
+  have : Module.Finite k (R ⧸ m) := finite_of_finite_type_of_isJacobsonRing k (R ⧸ m)
   have hbij : Function.Bijective (algebraMap k (R ⧸ m)) :=
     IsAlgClosed.algebraMap_bijective_of_isIntegral
   let e : (R ⧸ m) ≃+* k := (RingEquiv.ofBijective (algebraMap k (R ⧸ m)) hbij).symm
@@ -544,12 +542,12 @@ theorem isSmoothAt_of_isRegularLocalRing {k : Type u} [Field k] [IsAlgClosed k] 
   let Q : Ideal A := m.comap g
   let P := Localization.AtPrime Q
   let toS : P →+* S := Localization.localRingHom Q m g rfl
-  letI : Algebra P S := toS.toAlgebra
+  let : Algebra P S := toS.toAlgebra
   have htoS : ∀ c, toS (algebraMap k P c) = algebraMap k S c := fun c => by
     rw [IsScalarTower.algebraMap_apply k A P, Localization.localRingHom_to_map,
       IsScalarTower.algebraMap_apply k R S]
     exact congrArg (algebraMap R S) (f.commutes c)
-  haveI : IsScalarTower k P S := IsScalarTower.of_algebraMap_eq fun c => (htoS c).symm
+  have : IsScalarTower k P S := IsScalarTower.of_algebraMap_eq fun c => (htoS c).symm
   have hsurj : Function.Surjective (algebraMap P S) := by
     intro z
     obtain ⟨⟨r, s⟩, rfl⟩ := IsLocalization.mk'_surjective m.primeCompl z
@@ -564,13 +562,13 @@ theorem isSmoothAt_of_isRegularLocalRing {k : Type u} [Field k] [IsAlgClosed k] 
     congr 1
     exact Subtype.ext hb
 
-  haveI : Algebra.FormallyEtale A P := Algebra.FormallyEtale.of_isLocalization (Rₘ := P) Q.primeCompl
-  haveI : Module.Free A Ω[A⁄k] := Module.Free.of_basis (KaehlerDifferential.mvPolynomialBasis k (Fin N))
-  haveI : Module.Finite A Ω[A⁄k] :=
+  have : Algebra.FormallyEtale A P := Algebra.FormallyEtale.of_isLocalization (Rₘ := P) Q.primeCompl
+  have : Module.Free A Ω[A⁄k] := Module.Free.of_basis (KaehlerDifferential.mvPolynomialBasis k (Fin N))
+  have : Module.Finite A Ω[A⁄k] :=
     Module.Finite.of_basis (KaehlerDifferential.mvPolynomialBasis k (Fin N))
   let eΩ := KaehlerDifferential.tensorKaehlerEquivOfFormallyEtale k A P
-  haveI : Module.Free P Ω[P⁄k] := Module.Free.of_equiv eΩ
-  haveI : Module.Finite P Ω[P⁄k] := Module.Finite.equiv eΩ
+  have : Module.Free P Ω[P⁄k] := Module.Free.of_equiv eΩ
+  have : Module.Finite P Ω[P⁄k] := Module.Finite.equiv eΩ
   exact JacobianCriterionAtClosedPoints.formallySmooth_of_isRegularLocalRing hsurj π hπ
 
 theorem exists_isStandardSmoothOfRelativeDimension_away {k : Type u} [Field k] [IsAlgClosed k]
@@ -579,31 +577,31 @@ theorem exists_isStandardSmoothOfRelativeDimension_away {k : Type u} [Field k] [
     (hdim : ringKrullDim (Localization.AtPrime m) = (n : ℕ∞)) :
     ∃ t ∉ m, Algebra.IsStandardSmoothOfRelativeDimension n k (Localization.Away t) := by
   classical
-  haveI : Algebra.IsSmoothAt k m := isSmoothAt_of_isRegularLocalRing m
-  haveI : IsNoetherianRing R := Algebra.FiniteType.isNoetherianRing k R
-  haveI : Algebra.FinitePresentation k R := Algebra.FinitePresentation.of_finiteType.mp ‹_›
+  have : Algebra.IsSmoothAt k m := isSmoothAt_of_isRegularLocalRing m
+  have : IsNoetherianRing R := Algebra.FiniteType.isNoetherianRing k R
+  have : Algebra.FinitePresentation k R := Algebra.FinitePresentation.of_finiteType.mp ‹_›
   obtain ⟨t, ht, hstd⟩ := Algebra.IsSmoothAt.exists_notMem_isStandardSmooth k m
   refine ⟨t, ht, ?_⟩
-  haveI : Algebra.IsStandardSmooth k (Localization.Away t) := hstd
+  have : Algebra.IsStandardSmooth k (Localization.Away t) := hstd
   obtain ⟨ι, σ, _, hι, ⟨Pr⟩⟩ := hstd.out
-  haveI := hι
+  have := hι
 
   have hu : IsUnit (algebraMap R (ResidueField (Localization.AtPrime m)) t) := by
     rw [IsScalarTower.algebraMap_apply R (Localization.AtPrime m)
       (ResidueField (Localization.AtPrime m))]
     exact (IsLocalization.map_units (Localization.AtPrime m) (⟨t, ht⟩ : m.primeCompl)).map _
-  letI : Algebra (Localization.Away t) (ResidueField (Localization.AtPrime m)) :=
+  let : Algebra (Localization.Away t) (ResidueField (Localization.AtPrime m)) :=
     (IsLocalization.Away.lift t hu).toAlgebra
-  haveI : IsScalarTower R (Localization.Away t) (ResidueField (Localization.AtPrime m)) :=
+  have : IsScalarTower R (Localization.Away t) (ResidueField (Localization.AtPrime m)) :=
     IsScalarTower.of_algebraMap_eq fun r => (IsLocalization.Away.lift_eq t hu r).symm
-  haveI : Nontrivial (Localization.Away t) :=
+  have : Nontrivial (Localization.Away t) :=
     (algebraMap (Localization.Away t) (ResidueField (Localization.AtPrime m))).domain_nontrivial
 
-  haveI : Algebra.IsStandardSmoothOfRelativeDimension Pr.dimension k (Localization.Away t) :=
+  have : Algebra.IsStandardSmoothOfRelativeDimension Pr.dimension k (Localization.Away t) :=
     Pr.isStandardSmoothOfRelativeDimension rfl
   have hrank := Algebra.IsStandardSmoothOfRelativeDimension.rank_kaehlerDifferential
     (R := k) (S := Localization.Away t) Pr.dimension
-  haveI : Module.Finite (Localization.Away t) Ω[Localization.Away t⁄k] :=
+  have : Module.Finite (Localization.Away t) Ω[Localization.Away t⁄k] :=
     Module.finite_of_rank_eq_nat hrank
   have hfin : Module.finrank (Localization.Away t) Ω[Localization.Away t⁄k] = Pr.dimension :=
     Module.finrank_eq_of_rank_eq hrank
@@ -619,9 +617,9 @@ theorem exists_isStandardSmoothOfRelativeDimension_away {k : Type u} [Field k] [
     have h := (IsRegularLocalRing.iff_finrank_cotangentSpace (R := Localization.AtPrime m)).mp ‹_›
     rw [hdim] at h
     exact_mod_cast h
-  haveI : Algebra.FormallyEtale R (Localization.AtPrime m) :=
+  have : Algebra.FormallyEtale R (Localization.AtPrime m) :=
     Algebra.FormallyEtale.of_isLocalization (Rₘ := Localization.AtPrime m) m.primeCompl
-  haveI : Algebra.FormallyEtale R (Localization.Away t) :=
+  have : Algebra.FormallyEtale R (Localization.Away t) :=
     Algebra.FormallyEtale.of_isLocalization (Rₘ := Localization.Away t) (Submonoid.powers t)
   let eS := KaehlerDifferential.tensorKaehlerEquivOfFormallyEtale k R (Localization.AtPrime m)
   let eT := KaehlerDifferential.tensorKaehlerEquivOfFormallyEtale k R (Localization.Away t)
@@ -663,7 +661,7 @@ theorem solution (k : Type u) [Field k] [IsAlgClosed k]
   have key : ∀ (p : Ideal R) (_ : p.IsMaximal),
       ∃ t ∉ p, Algebra.IsStandardSmoothOfRelativeDimension n k (Localization.Away t) := by
     intro p hp
-    haveI := (hreg p hp).1
+    have := (hreg p hp).1
     exact exists_isStandardSmoothOfRelativeDimension_away n p (hreg p hp).2
   choose t ht hst using key
   refine ⟨Set.range fun p : MaximalSpectrum R => t p.asIdeal p.isMaximal, ?_, ?_⟩
@@ -708,8 +706,8 @@ theorem solution
     SmoothOfRelativeDimension n g := by
   classical
 
-  haveI : JacobsonSpace ↥(Spec (CommRingCat.of k)) := inferInstance
-  haveI : JacobsonSpace ↥Y := LocallyOfFiniteType.jacobsonSpace g
+  have : JacobsonSpace ↥(Spec (CommRingCat.of k)) := inferInstance
+  have : JacobsonSpace ↥Y := LocallyOfFiniteType.jacobsonSpace g
 
   rw [IsZariskiLocalAtSource.iff_of_iSup_eq_top (P := @SmoothOfRelativeDimension n)
     (fun U : Y.affineOpens => (U : Y.Opens)) (iSup_affineOpens_eq_top Y)]
@@ -720,11 +718,11 @@ theorem solution
     hU.isoSpec_inv_ι]
   set f : Spec Γ(Y, U) ⟶ Spec (CommRingCat.of k) := hU.fromSpec ≫ g with hf
 
-  letI alg : Algebra k Γ(Y, U) := (Spec.preimage f).hom.toAlgebra
+  let alg : Algebra k Γ(Y, U) := (Spec.preimage f).hom.toAlgebra
   have hfeq : Spec.map (CommRingCat.ofHom (algebraMap k Γ(Y, U))) = f := by
     rw [show CommRingCat.ofHom (algebraMap k Γ(Y, U)) = Spec.preimage f from rfl, Spec.map_preimage]
-  haveI : LocallyOfFiniteType f := inferInstance
-  haveI : Algebra.FiniteType k Γ(Y, U) := by
+  have : LocallyOfFiniteType f := inferInstance
+  have : Algebra.FiniteType k Γ(Y, U) := by
     have h1 := (HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType) (φ := Spec.preimage f)).1
       (by rw [Spec.map_preimage]; infer_instance)
     exact h1
@@ -745,10 +743,10 @@ theorem solution
     exact hmem
   obtain ⟨hreg, hdim⟩ := h _ hclosed
 
-  letI : Algebra Γ(Y, U) (Y.presheaf.stalk (hU.fromSpec.base pt)) :=
+  let : Algebra Γ(Y, U) (Y.presheaf.stalk (hU.fromSpec.base pt)) :=
     TopCat.Presheaf.algebra_section_stalk Y.presheaf (⟨hU.fromSpec.base pt, hptU⟩ : (U : Y.Opens))
   have hloc : IsLocalization.AtPrime (Y.presheaf.stalk (hU.fromSpec.base pt)) p := hU.isLocalization_stalk' pt hptU
-  haveI := hloc
+  have := hloc
   let e : Localization.AtPrime p ≃+* Y.presheaf.stalk (hU.fromSpec.base pt) :=
     (IsLocalization.algEquiv p.primeCompl (Localization.AtPrime p) (Y.presheaf.stalk (hU.fromSpec.base pt))).toRingEquiv
   exact ⟨IsRegularLocalRing.of_ringEquiv e.symm, by rw [ringKrullDim_eq_of_ringEquiv e]; exact hdim⟩

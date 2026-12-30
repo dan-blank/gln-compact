@@ -1,9 +1,5 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GlobalSections.ProperFlatFinitePresentationLocal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.GlobalFunctions.JacobianGlobalFunctionsOfFibre
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.AbelianSchemes.JacobianPullback
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_GoodReductionJacobian_AbelianSchemePropertyBundle_surjective_appTop_and_pullback_snd_away
 attribute [-instance] AlgebraicGeometry.SubalgebraStages.compactSpace_pullback AlgebraicGeometry.SubalgebraStages.quasiSeparatedSpace_pullback AlgebraicGeometry.SubalgebraStages.compactSpace_obj AlgebraicGeometry.SubalgebraStages.quasiSeparatedSpace_obj AlgebraicGeometry.SubalgebraStages.quasiCompact_snd AlgebraicGeometry.SubalgebraStages.isAffineHom_leg AlgebraicGeometry.SubalgebraStages.isAffineHom_trans AlgebraicGeometry.SubalgebraStages.isAffineHom_diagram_map AlgebraicGeometry.SubalgebraStages.quasiSeparated_snd AlgebraicGeometry.SubalgebraStages.isCofiltered_op IsDirectLimit.Module.instDirectLimitCoeLinearMapIdOfOfNonempty AlgebraicGeometry.ChowDatum.hι_closed AlgebraicGeometry.ChowDatumProj.hιN_closed AlgebraicGeometry.ChowDatumProj.hp_proper AlgebraicGeometry.ChowDatum.hp_isoU AlgebraicGeometry.ChowDatum.hp_proper AlgebraicGeometry.ProjSpace.algebraAway AlgebraicGeometry.ProjSpace.instIsProperProdOverπ AlgebraicGeometry.ChowDatumProj.hp_isoU AlgebraicGeometry.ProjSpace.isProper_π AlgebraicGeometry.ProjSpace.finiteType_mvPolynomial AdicCompletion.instIsLocalRingMaximalIdeal
@@ -56,7 +52,7 @@ theorem mem_range_lam_iff (q : PrimeSpectrum S) : q ∈ Set.range (lam 𝔭).bas
   have h := Set.ext_iff.mp (PrimeSpectrum.localization_comap_range (Rp 𝔭) 𝔭.asIdeal.primeCompl) q
   have h2 : q ∈ Set.range (lam 𝔭).base ↔ q ∈ Set.range (PrimeSpectrum.comap (algebraMap S (Rp 𝔭))) :=
     Iff.rfl
-  rw [h2, h, Set.mem_setOf_eq,
+  rw [h2, h, Set.mem_ofPred_eq,
     show ((𝔭.asIdeal.primeCompl : Submonoid S) : Set S) = (𝔭.asIdeal : Set S)ᶜ from rfl,
     Set.disjoint_compl_left_iff_subset]
   rfl
@@ -66,8 +62,8 @@ scoped instance flat_lam : Flat (lam 𝔭) :=
 
 theorem bijective_primeBaseChange_appTop (hA : AbelianSchemePropertyBundle S f) :
     Function.Bijective (pp f 𝔭).appTop := by
-  haveI := hA.proper
-  haveI := hA.smooth
+  have := hA.proper
+  have := hA.smooth
   apply AlgebraicGeometry.bijective_appTop_of_isProper_of_flat_of_locallyOfFinitePresentation_of_isLocalRing
   set mk := Ideal.Quotient.mk (IsLocalRing.maximalIdeal (Rp 𝔭)) with hmk
   let k : Type u := IsLocalRing.ResidueField (Rp 𝔭)
@@ -142,19 +138,19 @@ theorem appTop_comp_eq (hA : AbelianSchemePropertyBundle S f) (t : Γ(A, ⊤)) :
     (f ≫ e).appTop t = t := by
   let Y : PrimeSpectrum S → Scheme.{u} := fun 𝔭 => Ap f 𝔭
   let v : (∐ Y) ⟶ A := Sigma.desc fun 𝔭 => cp f 𝔭
-  haveI : Flat v := inferInstance
-  haveI : Surjective v := by
+  have : Flat v := inferInstance
+  have : Surjective v := by
     apply Surjective.sigmaDesc_of_union_range_eq_univ
     refine Set.eq_univ_of_forall fun a => ?_
     refine Set.mem_iUnion.mpr ⟨f.base a, ?_⟩
     show a ∈ Set.range (pullback.fst f (lam (f.base a))).base
     rw [Scheme.Pullback.range_fst]
     exact (mem_range_lam_iff _ _).mpr le_rfl
-  haveI : Epi v := Flat.epi_of_flat_of_surjective v
+  have : Epi v := Flat.epi_of_flat_of_surjective v
   apply eq_of_epi_comp_χ v
   apply Sigma.hom_ext
   intro 𝔭
-  rw [← Category.assoc, ← Category.assoc, Sigma.ι_desc, comp_χ, comp_χ, comparisonAtPrime_appTop_comp_section_eq f 𝔭 e he hA]
+  rw [← Category.assoc, ← Category.assoc, Sigma.ι_comp_desc, comp_χ, comp_χ, comparisonAtPrime_appTop_comp_section_eq f 𝔭 e he hA]
 
 theorem surjective_appTop (hA : AbelianSchemePropertyBundle S f) : Function.Surjective f.appTop.hom := by
   obtain ⟨L⟩ := hA.hasGroupLaw

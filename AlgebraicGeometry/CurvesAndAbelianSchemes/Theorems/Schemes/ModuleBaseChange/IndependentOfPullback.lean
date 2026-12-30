@@ -1,7 +1,6 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.BaseChangeHom
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModulePullback.AdjunctionUnitComposition
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_isIso_baseChangeHom_iff_of_isPullback
 
@@ -95,18 +94,18 @@ theorem _root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_isIso_baseChangeH
   subst hθπ
   rw [baseChangeHom_iso_comp θ h₂.w h₁.w F]
 
-  haveI : (pushforward θ.hom).IsEquivalence := (pushforwardIsoEquivalence₂ θ).isEquivalence_functor
-  haveI i0 : IsIso ((pullbackPushforwardAdjunction θ.hom).unit.app ((pullback g₂).obj F)) := inferInstance
-  haveI i1 : IsIso ((pushforward π₂).map ((pullbackPushforwardAdjunction θ.hom).unit.app ((pullback g₂).obj F))) :=
+  have : (pushforward θ.hom).IsEquivalence := (pushforwardIsoEquivalence₂ θ).isEquivalence_functor
+  have i0 : IsIso ((pullbackPushforwardAdjunction θ.hom).unit.app ((pullback g₂).obj F)) := inferInstance
+  have i1 : IsIso ((pushforward π₂).map ((pullbackPushforwardAdjunction θ.hom).unit.app ((pullback g₂).obj F))) :=
     Functor.map_isIso _ _
-  haveI i2 : IsIso ((pushforwardComp θ.hom π₂).hom.app ((pullback θ.hom).obj ((pullback g₂).obj F))) :=
+  have i2 : IsIso ((pushforwardComp θ.hom π₂).hom.app ((pullback θ.hom).obj ((pullback g₂).obj F))) :=
     inferInstance
-  haveI i3 : IsIso ((pushforward (θ.hom ≫ π₂)).map ((pullbackComp θ.hom g₂).hom.app F)) :=
+  have i3 : IsIso ((pushforward (θ.hom ≫ π₂)).map ((pullbackComp θ.hom g₂).hom.app F)) :=
     Functor.map_isIso _ _
-  haveI i23 : IsIso ((pushforwardComp θ.hom π₂).hom.app ((pullback θ.hom).obj ((pullback g₂).obj F)) ≫
+  have i23 : IsIso ((pushforwardComp θ.hom π₂).hom.app ((pullback θ.hom).obj ((pullback g₂).obj F)) ≫
       (pushforward (θ.hom ≫ π₂)).map ((pullbackComp θ.hom g₂).hom.app F)) :=
     @IsIso.comp_isIso _ _ _ _ _ _ _ i2 i3
-  haveI iW : IsIso ((pushforward π₂).map ((pullbackPushforwardAdjunction θ.hom).unit.app ((pullback g₂).obj F)) ≫
+  have iW : IsIso ((pushforward π₂).map ((pullbackPushforwardAdjunction θ.hom).unit.app ((pullback g₂).obj F)) ≫
       (pushforwardComp θ.hom π₂).hom.app ((pullback θ.hom).obj ((pullback g₂).obj F)) ≫
         (pushforward (θ.hom ≫ π₂)).map ((pullbackComp θ.hom g₂).hom.app F)) :=
     @IsIso.comp_isIso _ _ _ _ _ _ _ i1 i23

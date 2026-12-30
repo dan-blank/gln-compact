@@ -1,8 +1,3 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.DivisorClassGroup
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.IsCurveOver
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.PlaceEvaluation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RiemannSurface.LocalParameter
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RiemannSurface.FiniteLocalParameterCover
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RiemannSurface.Connected
@@ -84,8 +79,8 @@ theorem residue_eq_zero_of_ord_pos (v : Place K F) {f : F} (hf : f ∈ v.toValua
 
 theorem isRational_of_isCurveOver [IsAlgClosed K] [IsCurveOver K F] (v : Place K F) :
     v.IsRational := by
-  haveI : Module.Finite K v.ResidueField := IsCurveOver.finiteResidue v
-  haveI : Algebra.IsIntegral K v.ResidueField := Algebra.IsIntegral.of_finite K v.ResidueField
+  have : Module.Finite K v.ResidueField := IsCurveOver.finiteResidue v
+  have : Algebra.IsIntegral K v.ResidueField := Algebra.IsIntegral.of_finite K v.ResidueField
   exact (IsAlgClosed.algebraMap_bijective_of_isIntegral (k := K) (K := v.ResidueField)).2
 
 theorem evalAt_algebraMap (v : Place K F) (c : K) : v.evalAt (algebraMap K F c) = c := by
@@ -159,7 +154,7 @@ section FurtherPreliminaries
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 
 theorem evalAt_of_not_mem (v : Place K F) {f : F} (hf : f ∉ v.toValuationSubring) :
-    v.evalAt f = 0 := dif_neg hf
+    v.evalAt f = 0 := dite_eq_right hf
 
 theorem evalAt_zero (v : Place K F) : v.evalAt (0 : F) = 0 := by
   simpa using evalAt_algebraMap v (0 : K)
@@ -606,8 +601,8 @@ theorem residue_eq_zero_of_ord_pos (v : Place K F) {f : F} (hf : f ∈ v.toValua
 
 theorem isRational_of_isCurveOver [IsAlgClosed K] [IsCurveOver K F] (v : Place K F) :
     v.IsRational := by
-  haveI : Module.Finite K v.ResidueField := IsCurveOver.finiteResidue v
-  haveI : Algebra.IsIntegral K v.ResidueField := Algebra.IsIntegral.of_finite K v.ResidueField
+  have : Module.Finite K v.ResidueField := IsCurveOver.finiteResidue v
+  have : Algebra.IsIntegral K v.ResidueField := Algebra.IsIntegral.of_finite K v.ResidueField
   exact (IsAlgClosed.algebraMap_bijective_of_isIntegral (k := K) (K := v.ResidueField)).2
 
 theorem evalAt_algebraMap (v : Place K F) (c : K) : v.evalAt (algebraMap K F c) = c := by
@@ -820,7 +815,7 @@ section Structure
 theorem mem_atlas_iff (e : @OpenPartialHomeomorph (Place ℂ F) ℂ P.topology _) :
     (letI := P.topology; letI := P.charted; e ∈ atlas ℂ (Place ℂ F)) ↔
       ∃ v, e = P.core.openPartialHomeomorph (P.chart v) ⟨v, rfl⟩ := by
-  letI := P.topology; letI := P.charted
+  let := P.topology; let := P.charted
   change e ∈ ⋃ (e : PartialEquiv (Place ℂ F) ℂ) (he : e ∈ P.core.atlas),
     {P.core.openPartialHomeomorph e he} ↔ _
   simp only [mem_iUnion, mem_singleton_iff]
@@ -830,7 +825,7 @@ theorem mem_atlas_iff (e : @OpenPartialHomeomorph (Place ℂ F) ℂ P.topology _
 
 theorem isManifold :
     letI := P.topology; letI := P.charted; IsManifold 𝓘(ℂ, ℂ) ω (Place ℂ F) := by
-  letI := P.topology; letI := P.charted
+  let := P.topology; let := P.charted
   refine isManifold_of_contDiffOn 𝓘(ℂ, ℂ) ω (Place ℂ F) fun e e' he he' => ?_
   obtain ⟨v, rfl⟩ := (P.mem_atlas_iff e).mp he
   obtain ⟨v', rfl⟩ := (P.mem_atlas_iff e').mp he'
@@ -840,13 +835,13 @@ theorem isManifold :
 
 theorem extChartAt_symm_apply (v : Place ℂ F) (z : ℂ) :
     (letI := P.topology; letI := P.charted; (extChartAt 𝓘(ℂ, ℂ) v).symm z) = P.γ v z := by
-  letI := P.topology; letI := P.charted
+  let := P.topology; let := P.charted
   rw [extChartAt_coe_symm, modelWithCornersSelf_coe_symm]
   rfl
 
 theorem extChartAt_self (v : Place ℂ F) :
     (letI := P.topology; letI := P.charted; extChartAt 𝓘(ℂ, ℂ) v v) = 0 := by
-  letI := P.topology; letI := P.charted
+  let := P.topology; let := P.charted
   rw [extChartAt_coe, modelWithCornersSelf_coe]
   exact P.chart_self v
 
@@ -857,7 +852,7 @@ theorem orderClause :
           (extChartAt 𝓘(ℂ, ℂ) v v) ∧
       meromorphicOrderAt (fun z : ℂ => Place.evalAt ((extChartAt 𝓘(ℂ, ℂ) v).symm z) f)
           (extChartAt 𝓘(ℂ, ℂ) v v) = (v.ord f : WithTop ℤ) := by
-  letI := P.topology; letI := P.charted
+  let := P.topology; let := P.charted
   intro f hf v
   have hfun : (fun z : ℂ => Place.evalAt ((extChartAt 𝓘(ℂ, ℂ) v).symm z) f)
       = fun u : ℂ => (P.γ v u).evalAt f := by
@@ -869,13 +864,13 @@ theorem orderClause :
 
 theorem continuousOn_γ (v : Place ℂ F) :
     letI := P.topology; ContinuousOn (P.γ v) (ball (0 : ℂ) (P.ρ v)) := by
-  letI := P.topology
+  let := P.topology
   exact (P.core.openPartialHomeomorph (P.chart v) ⟨v, rfl⟩).continuousOn_symm
 
 theorem isOpen_image_γ (v : Place ℂ F) {s : Set ℂ} (hs : IsOpen s)
     (hsub : s ⊆ ball (0 : ℂ) (P.ρ v)) :
     IsOpen[P.topology] (P.γ v '' s) := by
-  letI := P.topology
+  let := P.topology
   exact (P.core.openPartialHomeomorph (P.chart v) ⟨v, rfl⟩).isOpen_image_symm_of_subset_target
     hs hsub
 
@@ -909,7 +904,7 @@ theorem exists_small_disc (v : Place ℂ F) {s : F} (hs : s ≠ 0) (hv : 0 < v.o
 
 theorem t2Space : @T2Space (Place ℂ F) P.topology := by
   classical
-  letI := P.topology
+  let := P.topology
   refine ⟨fun v v' hne => ?_⟩
 
   obtain ⟨s, hs0, hs⟩ := Place.exists_forall_ord_eq ({v, v'} : Finset (Place ℂ F))
@@ -945,7 +940,7 @@ theorem compactSpace
     (hfg : ∃ x : F, Transcendental ℂ x ∧
       FiniteDimensional (IntermediateField.adjoin ℂ ({x} : Set F)) F) :
     @CompactSpace (Place ℂ F) P.topology := by
-  letI := P.topology
+  let := P.topology
   obtain ⟨S, r, hr, hcov⟩ := Place.exists_finset_forall_exists_localParam_eq_complex F hfg
     P.ρ P.γ P.t P.ρ_pos P.γ_zero P.ord_t P.pkg
   refine ⟨?_⟩
@@ -961,8 +956,8 @@ theorem connectedSpace
     (hfg : ∃ x : F, Transcendental ℂ x ∧
       FiniteDimensional (IntermediateField.adjoin ℂ ({x} : Set F)) F) :
     @ConnectedSpace (Place ℂ F) P.topology := by
-  letI := P.topology; letI := P.charted
-  haveI := P.compactSpace hfg
+  let := P.topology; let := P.charted
+  have := P.compactSpace hfg
   exact Place.connectedSpace_of_chartedSpace_of_meromorphicOrderAt_eq_ord_complex F hfg
     P.orderClause
 

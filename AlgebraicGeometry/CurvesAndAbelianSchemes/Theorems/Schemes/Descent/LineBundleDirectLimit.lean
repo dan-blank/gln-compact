@@ -1,19 +1,7 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionsTensor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.GluingOfCocycle
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackLocalSection
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.GluingOfCocycle
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.Pullback
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.PresheafInternalHom
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.CategoryTheory.PresheavesOfModules.LocalIsomorphismsMonoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.Monoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.TensorPowerBasic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.Trivialisation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Algebra.DirectLimit
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Limits.SectionDescentDirectLimit
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Limits.SectionEqualityDirectLimit
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Limits.OpenCoverDirectLimit
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.ExistsFrame
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.IsomorphismOfCoveringFrames
@@ -406,8 +394,8 @@ theorem main {κ : Type u} [Finite κ] (W : κ → X.Opens) (hW : ∀ k, IsCompa
       ∀ a b, val φ g hR i fX j hij (W a ⊓ W b) (cu a b) =
         (show Γ(XR g i fX, prR g i fX ⁻¹ᵁ (W a ⊓ W b)) from gc.u a b) := by
   classical
-  haveI : Fintype κ := Fintype.ofFinite κ
-  haveI : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated fX
+  have : Fintype κ := Fintype.ofFinite κ
+  have : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated fX
   have hW2 : ∀ a b, IsCompact ((W a ⊓ W b : X.Opens) : Set X) := fun a b =>
     (hW a).inter_of_isOpen (hW b) (W a).isOpen (W b).isOpen
   have hW3 : ∀ a b c, IsCompact ((W a ⊓ W b ⊓ W c : X.Opens) : Set X) := fun a b c =>
@@ -696,8 +684,8 @@ scoped instance isAffineHom_D_map {j k : κᵒᵖ} (f : j ⟶ k) : IsAffineHom (
   MorphismProperty.of_isPullback (P := @IsAffineHom) (isPullback_D_map φ b hb fX f).flip inferInstance
 
 scoped instance compactSpace_pullback_sφ [CompactSpace X] (j : κ) : CompactSpace ↥(pullback fX (sφ φ (hb j))) := by
-  haveI : IsAffineHom (sφ φ (hb j)) := inferInstance
-  haveI : QuasiCompact (sφ φ (hb j)) := inferInstance
+  have : IsAffineHom (sφ φ (hb j)) := inferInstance
+  have : QuasiCompact (sφ φ (hb j)) := inferInstance
   infer_instance
 
 scoped instance compactSpace_D_obj [CompactSpace X] (j : κᵒᵖ) : CompactSpace ((D φ b hb fX).obj j) :=
@@ -705,7 +693,7 @@ scoped instance compactSpace_D_obj [CompactSpace X] (j : κᵒᵖ) : CompactSpac
 
 scoped instance quasiSeparatedSpace_pullback_sφ [QuasiSeparatedSpace X] (j : κ) :
     QuasiSeparatedSpace ↥(pullback fX (sφ φ (hb j))) := by
-  haveI : QuasiSeparated (pullback.fst fX (sφ φ (hb j))) := inferInstance
+  have : QuasiSeparated (pullback.fst fX (sφ φ (hb j))) := inferInstance
   exact quasiSeparatedSpace_of_quasiSeparated (pullback.fst fX (sφ φ (hb j)))
 
 scoped instance quasiSeparatedSpace_D_obj [QuasiSeparatedSpace X] (j : κᵒᵖ) : QuasiSeparatedSpace ((D φ b hb fX).obj j) :=
@@ -754,7 +742,7 @@ variable [Nonempty κ] [IsDirectedOrder κ] (hR : IsDirectLimit (fun j k h => �
 
 noncomputable def isLimitCone : IsLimit (c φ g b hb fX hR.compatibility) :=
   haveI : IsConnected κᵒᵖ := by
-    haveI : IsConnected κ := IsFiltered.isConnected κ
+    have : IsConnected κ := IsFiltered.isConnected κ
     infer_instance
   isLimitOfIsPullbackOfIsConnected (α φ b hb fX) _ (specCone φ g hR)
     { hom := pullback.snd fX (sg g b)
@@ -929,10 +917,10 @@ theorem solution
         (⨆ k, c ⁻¹ᵁ W k) = ⊤ ∧
         ∃ s : ∀ k, Γ(𝓛, c ⁻¹ᵁ W k), ∀ k, Scheme.Modules.IsFrameOn (s k) (c ⁻¹ᵁ W k) := by
   classical
-  haveI : IsDirectedOrder ι := ‹IsDirected ι (· ≤ ·)›
+  have : IsDirectedOrder ι := ‹IsDirected ι (· ≤ ·)›
   have hR' := isDirectLimit' φ g i hR
-  haveI : CompactSpace ↥X := QuasiCompact.compactSpace_of_compactSpace fX
-  haveI : QuasiSeparatedSpace ↥X := quasiSeparatedSpace_of_quasiSeparated fX
+  have : CompactSpace ↥X := QuasiCompact.compactSpace_of_compactSpace fX
+  have : QuasiSeparatedSpace ↥X := quasiSeparatedSpace_of_quasiSeparated fX
 
   have hc := isLimitCone (φ' φ i) (g' g i) (bot i) (bot_le i) fX hR'
 
@@ -1190,8 +1178,8 @@ theorem solution
   have hc₀₂ : c₀ ≫ f₀ = sndR ≫ Spec.map (CommRingCat.ofHom (g j₀)) := Limits.pullback.lift_snd _ _ _
   obtain ⟨hcov₀, s, hs⟩ := HW c₀ hc₀₁ hc₀₂
 
-  haveI : QuasiCompact f₀ := inferInstance
-  haveI : QuasiSeparated f₀ := inferInstance
+  have : QuasiCompact f₀ := inferInstance
+  have : QuasiSeparated f₀ := inferInstance
   let X'R := Limits.pullback f₀ (Spec.map (CommRingCat.ofHom (g j₀)))
   let pr'R := Limits.pullback.fst f₀ (Spec.map (CommRingCat.ofHom (g j₀)))
   let snd'R := Limits.pullback.snd f₀ (Spec.map (CommRingCat.ofHom (g j₀)))
@@ -1284,7 +1272,7 @@ theorem solution
   let 𝓛j : Xj.Modules := (Scheme.Modules.pullback ej.inv).obj 𝓛'j
   refine ⟨j, hij₀.trans hj₀j, 𝓛j, h𝓛'j.pullback ej.inv, fun cX h1 h2 => ?_⟩
 
-  haveI : Mono ej.hom := (Iso.isIso_hom ej).mono_of_iso
+  have : Mono ej.hom := (Iso.isIso_hom ej).mono_of_iso
   have hkey : cX ≫ ej.inv = e.inv ≫ cX' := by
     rw [← cancel_mono ej.hom, Category.assoc, ej.inv_hom_id, Category.comp_id, Category.assoc]
     apply Limits.pullback.hom_ext

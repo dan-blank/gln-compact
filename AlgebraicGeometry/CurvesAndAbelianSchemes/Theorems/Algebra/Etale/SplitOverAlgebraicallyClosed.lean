@@ -1,7 +1,5 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Etale.PointsSeparateElements
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Etale.PointCountEqRank
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_Algebra_Etale_finite_and_bijective_lift_pi_algHom_of_isAlgClosed
 
@@ -46,8 +44,8 @@ theorem evalMap_apply_eq (x : L ⊗[K] A) (ν : A →ₐ[K] L) :
 theorem main [Module.Finite K A] [Algebra.Etale K A] [IsAlgClosed L] :
     Finite (WithConv (A →ₐ[K] L)) ∧ Function.Bijective (evalMap K A L) := by
   classical
-  haveI : Algebra.Etale L (L ⊗[K] A) := inferInstance
-  haveI : Module.Finite L (L ⊗[K] A) := inferInstance
+  have : Algebra.Etale L (L ⊗[K] A) := inferInstance
+  have : Module.Finite L (L ⊗[K] A) := inferInstance
   have hcard : Nat.card (A →ₐ[K] L) = Module.finrank K A := by
     rw [← Nat.card_congr (pointsEquiv K A L), Algebra.Etale.natCard_algHom_eq_finrank_of_isAlgClosed L (L ⊗[K] A),
       Module.finrank_baseChange]
@@ -55,16 +53,16 @@ theorem main [Module.Finite K A] [Algebra.Etale K A] [IsAlgClosed L] :
     rw [Nat.card_congr (WithConv.equiv (A →ₐ[K] L)), hcard]
   have hfin : Finite (WithConv (A →ₐ[K] L)) := by
     by_cases h0 : Module.finrank K A = 0
-    · haveI : Subsingleton A := Module.finrank_zero_iff.mp h0
-      haveI : IsEmpty (WithConv (A →ₐ[K] L)) := ⟨fun ν => zero_ne_one (α := L) (by
+    · have : Subsingleton A := Module.finrank_zero_iff.mp h0
+      have : IsEmpty (WithConv (A →ₐ[K] L)) := ⟨fun ν => zero_ne_one (α := L) (by
         have h1 := map_one (WithConv.ofConv ν)
         rw [Subsingleton.elim (1 : A) 0, map_zero] at h1
         exact h1)⟩
       infer_instance
     · exact Nat.finite_of_card_ne_zero (hcardW ▸ h0)
   refine ⟨hfin, ?_⟩
-  haveI := hfin
-  haveI : Fintype (WithConv (A →ₐ[K] L)) := Fintype.ofFinite _
+  have := hfin
+  have : Fintype (WithConv (A →ₐ[K] L)) := Fintype.ofFinite _
   have hinj : Function.Injective (evalMap K A L) := by
     intro x y hxy
     apply Algebra.Etale.eq_of_forall_algHom_apply_eq (K := L) (Ω := L)

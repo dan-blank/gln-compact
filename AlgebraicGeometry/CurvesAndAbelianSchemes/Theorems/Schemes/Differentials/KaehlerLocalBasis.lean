@@ -1,9 +1,4 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.PresheafExteriorPower
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.Determinant
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.KaehlerModule
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Differentials.KaehlerAffineSections
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Hom_exists_basis_kaehler_of_isAffineOpen_of_smoothOfRelativeDimension
 
@@ -60,12 +55,12 @@ theorem main (d : ℕ) [SmoothOfRelativeDimension d f] (x : X) :
   obtain ⟨⟨t, hts⟩, hxt⟩ : ∃ t : (↑s : Set Γ(X, V)), x ∈ X.basicOpen (t : Γ(X, V)) :=
     Opens.mem_iSup.mp (hcov hxV)
   have hU : IsAffineOpen (X.basicOpen t) := hV.basicOpen t
-  haveI : IsLocalization.Away t Γ(X, X.basicOpen t) := hV.isLocalization_basicOpen t
+  have : IsLocalization.Away t Γ(X, X.basicOpen t) := hV.isLocalization_basicOpen t
   have hstd : RingHom.IsStandardSmoothOfRelativeDimension d
       ((algebraMap Γ(X, V) Γ(X, X.basicOpen t)).comp (f.appLE ⊤ V le_top).hom) :=
     hP t (Finset.mem_coe.mp hts) Γ(X, X.basicOpen t)
 
-  letI algU : Algebra A Γ(X, X.basicOpen t) := f.sectionsAlgebra (X.basicOpen t)
+  let algU : Algebra A Γ(X, X.basicOpen t) := f.sectionsAlgebra (X.basicOpen t)
   have hstdU : Algebra.IsStandardSmoothOfRelativeDimension d A Γ(X, X.basicOpen t) := by
     have h1 : (algebraMap Γ(X, V) Γ(X, X.basicOpen t)).comp (f.appLE ⊤ V le_top).hom =
         (f.appLE ⊤ (X.basicOpen t) le_top).hom := by
@@ -84,8 +79,8 @@ theorem main (d : ℕ) [SmoothOfRelativeDimension d f] (x : X) :
 
   obtain ⟨b₀⟩ : Nonempty (Module.Basis (Fin d) Γ(X, X.basicOpen t) (Ω[Γ(X, X.basicOpen t)⁄A])) := by
     obtain ⟨ι, σ, _, _, P, hP⟩ := hstdU.out
-    letI := Fintype.ofFinite ι
-    letI := Fintype.ofFinite σ
+    let := Fintype.ofFinite ι
+    let := Fintype.ofFinite σ
     have hcard : Fintype.card ((Set.range P.map)ᶜ : Set ι) = d := by
       rw [Fintype.card_compl_set, Set.card_range_of_injective P.map_inj, ← hP,
         Algebra.Presentation.dimension, Nat.card_eq_fintype_card, Nat.card_eq_fintype_card]
@@ -94,12 +89,12 @@ theorem main (d : ℕ) [SmoothOfRelativeDimension d f] (x : X) :
   refine ⟨X.basicOpen t, hxt, fun i => f.kaehlerToSections (X.basicOpen t)
     (show (f.kaehlerPresheaf.obj (op (X.basicOpen t)) : Type u) from b₀ i), ?_⟩
   intro W hW hWaff
-  letI algW : Algebra A Γ(X, W) := f.sectionsAlgebra W
-  letI algUW : Algebra Γ(X, X.basicOpen t) Γ(X, W) := (X.presheaf.map (homOfLE hW).op).hom.toAlgebra
-  haveI : IsScalarTower A Γ(X, X.basicOpen t) Γ(X, W) :=
+  let algW : Algebra A Γ(X, W) := f.sectionsAlgebra W
+  let algUW : Algebra Γ(X, X.basicOpen t) Γ(X, W) := (X.presheaf.map (homOfLE hW).op).hom.toAlgebra
+  have : IsScalarTower A Γ(X, X.basicOpen t) Γ(X, W) :=
     IsScalarTower.of_algebraMap_eq fun a => algebraMap_sections_eq f hW a
 
-  haveI : Algebra.FormallyEtale Γ(X, X.basicOpen t) Γ(X, W) := by
+  have : Algebra.FormallyEtale Γ(X, X.basicOpen t) Γ(X, W) := by
     have hE : RingHom.Etale ((𝟙 X : X ⟶ X).appLE (X.basicOpen t) W hW).hom :=
       HasRingHomProperty.appLE (P := @Etale) (𝟙 X) inferInstance ⟨X.basicOpen t, hU⟩ ⟨W, hWaff⟩ hW
     have hE' : RingHom.Etale (X.presheaf.map (homOfLE hW).op).hom := hE

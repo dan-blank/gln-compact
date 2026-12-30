@@ -25,16 +25,16 @@ theorem solution
     ⟨⟨hsurj, hflat⟩, inferInstance⟩
   refine ⟨?_, ?_⟩
   ·
-    haveI : Surjective c := MorphismProperty.of_isPullback (P := @Surjective) hc.flip hsurj
-    haveI : CompactSpace X' := QuasiCompact.compactSpace_of_compactSpace f'
+    have : Surjective c := MorphismProperty.of_isPullback (P := @Surjective) hc.flip hsurj
+    have : CompactSpace X' := QuasiCompact.compactSpace_of_compactSpace f'
     have hs : Function.Surjective c.base := c.surjective
-    haveI : CompactSpace X := ⟨by rw [← hs.range_eq]; exact isCompact_range c.continuous⟩
+    have : CompactSpace X := ⟨by rw [← hs.range_eq]; exact isCompact_range c.continuous⟩
     exact (quasiCompact_iff_compactSpace f).mpr inferInstance
   ·
     have hP : (MorphismProperty.diagonal @UniversallyClosed : MorphismProperty Scheme.{u}) f' := by
       show UniversallyClosed (pullback.diagonal f')
       infer_instance
-    haveI hU : UniversallyClosed (pullback.diagonal f) :=
+    have hU : UniversallyClosed (pullback.diagonal f) :=
       MorphismProperty.of_isPullback_of_descendsAlong (P := MorphismProperty.diagonal @UniversallyClosed)
         (Q := @Surjective ⊓ @Flat ⊓ @QuasiCompact) hc.flip hQ hP
     exact ⟨IsClosedImmersion.of_isPreimmersion _ (pullback.diagonal f).isClosedMap.isClosed_range⟩

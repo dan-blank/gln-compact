@@ -1,15 +1,10 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationType
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawKernel
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.MultiplicationMap.JacobianEtaleOfUnit
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.MultiplicationMap.JacobianBaseChange02
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.RelativeGroupLaw.JacobianRelativeDimensionOverLocalRing
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.TorsionSubschemes.JacobianQuasiFiniteAfterBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Etale.UnramifiedOfLocalizations
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Etale.EtaleOfLocalizations
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.MultiplicationMap.JacobianMultipleAsComposition
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_GoodReductionJacobian_AbelianSchemePropertyBundle_exists_finite_etale_isClosedImmersion_nsmul_eq_one_iff_of_isUnit
 
@@ -81,13 +76,13 @@ theorem isFinite_and_etale_schemeKerStr
   have hpr : IsProper f := hA.proper
 
   have he : (L.one (𝟙 _)).1 ≫ f = 𝟙 _ := (L.one (𝟙 _)).2
-  haveI : IsClosedImmersion (L.one (𝟙 (Spec (CommRingCat.of S)))).1 := by
+  have : IsClosedImmersion (L.one (𝟙 (Spec (CommRingCat.of S)))).1 := by
     have : IsClosedImmersion ((L.one (𝟙 _)).1 ≫ f) := by rw [he]; infer_instance
     exact IsClosedImmersion.of_comp _ f
   have hnA_over : L.schemeNsmul n ≫ f = f := L.schemeNsmul_over n
-  haveI : LocallyOfFinitePresentation (L.schemeNsmul n) :=
+  have : LocallyOfFinitePresentation (L.schemeNsmul n) :=
     TorsionKernelFinitePresentation.lfp_of_comp (L.schemeNsmul n) f (by rw [hnA_over]; infer_instance) inferInstance
-  haveI : LocallyOfFinitePresentation (L.schemeKerStr n) := by
+  have : LocallyOfFinitePresentation (L.schemeKerStr n) := by
     show LocallyOfFinitePresentation (pullback.snd (L.schemeNsmul n) (L.one (𝟙 _)).1)
     infer_instance
 
@@ -96,20 +91,20 @@ theorem isFinite_and_etale_schemeKerStr
     have h1 : pullback.fst (L.schemeNsmul n) (L.one (𝟙 _)).1 ≫ f =
         pullback.fst (L.schemeNsmul n) (L.one (𝟙 _)).1 ≫ (L.schemeNsmul n ≫ f) := by rw [hnA_over]
     rw [h1, ← Category.assoc, pullback.condition, Category.assoc, he, Category.comp_id]
-  haveI : IsProper (L.schemeKerStr n) := by rw [hκ]; infer_instance
+  have : IsProper (L.schemeKerStr n) := by rw [hκ]; infer_instance
 
   have hEt : Etale (L.schemeKerStr n) := by
     refine AlgebraicGeometry.Etale.of_forall_pullback_snd_localization_atPrime (L.schemeKerStr n) (fun p _ => ?_)
     let ι : Spec (CommRingCat.of (Localization.AtPrime p)) ⟶ Spec (CommRingCat.of S) :=
       Spec.map (CommRingCat.ofHom (algebraMap S (Localization.AtPrime p)))
     let G' := L.baseChange ι
-    haveI : Smooth (RelativeGroupLaw.baseChangeStr ι f) := by
+    have : Smooth (RelativeGroupLaw.baseChangeStr ι f) := by
       show Smooth (pullback.snd f ι); infer_instance
     obtain ⟨d, hd⟩ := GoodReductionJacobian.RelativeGroupLaw.exists_smoothOfRelativeDimension_of_smooth_of_isLocalRing G'
-    haveI := hd
+    have := hd
     have hunit' : IsUnit ((n : ℕ) : Localization.AtPrime p) := by
       simpa using hunit.map (algebraMap S (Localization.AtPrime p))
-    haveI hEt' : Etale (G'.schemeNsmul n) :=
+    have hEt' : Etale (G'.schemeNsmul n) :=
       GoodReductionJacobian.RelativeGroupLaw.etale_schemeNsmul_of_isUnit_of_smoothOfRelativeDimension G'
         (fun t x y => (RelativeGroupLaw.IsCommutative.baseChange ι hc) t x y) d n hunit'
 
@@ -132,7 +127,7 @@ theorem isFinite_and_etale_schemeKerStr
     rw [e1]
     infer_instance
 
-  haveI : LocallyQuasiFinite (L.schemeKerStr n) := by
+  have : LocallyQuasiFinite (L.schemeKerStr n) := by
     refine LocallyQuasiFinite.of_fiberToSpecResidueField _ (fun x => ?_)
     obtain ⟨φ, hφ⟩ := Spec.map_surjective ((Spec (CommRingCat.of S)).fromSpecResidueField x)
     have hmx : IsUnit ((n : ℕ) : ↑((Spec (CommRingCat.of S)).residueField x)) := by
@@ -155,16 +150,16 @@ theorem solution
         L.nsmul t n y = L.one t ↔ ∃ z : T ⟶ Spec (CommRingCat.of B), z ≫ ι = y.1 := by
   classical
   obtain ⟨hfin, het⟩ := TorsionFiniteEtale.isFinite_and_etale_schemeKerStr L hc hA n hunit
-  haveI := hfin
-  haveI := het
-  haveI : IsAffine (L.schemeKer n) := isAffine_of_isAffineHom (L.schemeKerStr n)
-  haveI hpr : IsProper f := hA.proper
+  have := hfin
+  have := het
+  have : IsAffine (L.schemeKer n) := isAffine_of_isAffineHom (L.schemeKerStr n)
+  have hpr : IsProper f := hA.proper
 
   have he : (L.one (𝟙 _)).1 ≫ f = 𝟙 _ := (L.one (𝟙 _)).2
-  haveI : IsClosedImmersion (L.one (𝟙 (Spec (CommRingCat.of S)))).1 := by
+  have : IsClosedImmersion (L.one (𝟙 (Spec (CommRingCat.of S)))).1 := by
     have : IsClosedImmersion ((L.one (𝟙 _)).1 ≫ f) := by rw [he]; infer_instance
     exact IsClosedImmersion.of_comp _ f
-  haveI : IsClosedImmersion (pullback.fst (L.schemeNsmul n) (L.one (𝟙 (Spec (CommRingCat.of S)))).1) :=
+  have : IsClosedImmersion (pullback.fst (L.schemeNsmul n) (L.one (𝟙 (Spec (CommRingCat.of S)))).1) :=
     MorphismProperty.pullback_fst (P := @IsClosedImmersion) _ _ inferInstance
   have hκ : L.schemeKerStr n = pullback.fst (L.schemeNsmul n) (L.one (𝟙 _)).1 ≫ f := by
     show pullback.snd (L.schemeNsmul n) (L.one (𝟙 _)).1 = _
@@ -174,7 +169,7 @@ theorem solution
 
   let φ : S →+* Γ(L.schemeKer n, ⊤) :=
     ((Scheme.ΓSpecIso (CommRingCat.of S)).inv ≫ (L.schemeKerStr n).appTop).hom
-  letI alg : Algebra S Γ(L.schemeKer n, ⊤) := φ.toAlgebra
+  let alg : Algebra S Γ(L.schemeKer n, ⊤) := φ.toAlgebra
   have hφ : CommRingCat.ofHom (algebraMap S Γ(L.schemeKer n, ⊤)) =
       (Scheme.ΓSpecIso (CommRingCat.of S)).inv ≫ (L.schemeKerStr n).appTop := rfl
   have hinv : (Spec (CommRingCat.of S)).isoSpec.inv = Spec.map (Scheme.ΓSpecIso (CommRingCat.of S)).inv := by
@@ -183,8 +178,8 @@ theorem solution
   have hI : Spec.map (CommRingCat.ofHom (algebraMap S Γ(L.schemeKer n, ⊤))) =
       (L.schemeKer n).isoSpec.inv ≫ L.schemeKerStr n := by
     rw [hφ, Spec.map_comp, ← hinv, Scheme.isoSpec_inv_naturality]
-  haveI : IsFinite (Spec.map (CommRingCat.ofHom (algebraMap S Γ(L.schemeKer n, ⊤)))) := by rw [hI]; infer_instance
-  haveI : Etale (Spec.map (CommRingCat.ofHom (algebraMap S Γ(L.schemeKer n, ⊤)))) := by rw [hI]; infer_instance
+  have : IsFinite (Spec.map (CommRingCat.ofHom (algebraMap S Γ(L.schemeKer n, ⊤)))) := by rw [hI]; infer_instance
+  have : Etale (Spec.map (CommRingCat.ofHom (algebraMap S Γ(L.schemeKer n, ⊤)))) := by rw [hI]; infer_instance
   have hFin : Module.Finite S Γ(L.schemeKer n, ⊤) :=
     (IsFinite.SpecMap_iff _).mp ‹IsFinite (Spec.map (CommRingCat.ofHom (algebraMap S Γ(L.schemeKer n, ⊤))))›
   have hEt : Algebra.Etale S Γ(L.schemeKer n, ⊤) :=

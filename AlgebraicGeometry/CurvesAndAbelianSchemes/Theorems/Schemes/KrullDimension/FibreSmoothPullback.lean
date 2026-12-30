@@ -1,8 +1,5 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.KrullDimension.FibreSmoothBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmoothRelativeDimension.KrullFibreDimension
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.RelativeDimensionPreconnected
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_topologicalKrullDim_preimage_eq_of_isPullback_of_smooth_of_isConnected
 
@@ -28,22 +25,22 @@ theorem solution
     (hg : IsPullback g f' f b) (s' : ↥S') (hconn : _root_.IsConnected (f.base ⁻¹' {b.base s'})) :
     topologicalKrullDim ↥(f'.base ⁻¹' {s'}) = topologicalKrullDim ↥(f.base ⁻¹' {b.base s'}) := by
   classical
-  haveI := hs
+  have := hs
   set s : ↥S := b.base s' with hsdef
 
   let F := f.fiber s
   let pF : F ⟶ Spec (S.residueField s) := f.fiberToSpecResidueField s
-  haveI : Smooth pF := MorphismProperty.pullback_snd _ _ hs
-  haveI hne : Nonempty ↥(f.base ⁻¹' {s}) := hconn.nonempty.to_subtype
-  haveI : ConnectedSpace ↥(f.base ⁻¹' {s}) := isConnected_iff_connectedSpace.mp hconn
-  haveI : ConnectedSpace ↥F := (f.fiberHomeo s).connectedSpace_iff.mpr inferInstance
-  haveI : Subsingleton ↥(Spec (S.residueField s)) := inferInstanceAs (Subsingleton (PrimeSpectrum (S.residueField s)))
-  haveI : Subsingleton ↥(Spec (S'.residueField s')) := inferInstanceAs (Subsingleton (PrimeSpectrum (S'.residueField s')))
+  have : Smooth pF := MorphismProperty.pullback_snd _ _ hs
+  have hne : Nonempty ↥(f.base ⁻¹' {s}) := hconn.nonempty.to_subtype
+  have : ConnectedSpace ↥(f.base ⁻¹' {s}) := isConnected_iff_connectedSpace.mp hconn
+  have : ConnectedSpace ↥F := (f.fiberHomeo s).connectedSpace_iff.mpr inferInstance
+  have : Subsingleton ↥(Spec (S.residueField s)) := inferInstanceAs (Subsingleton (PrimeSpectrum (S.residueField s)))
+  have : Subsingleton ↥(Spec (S'.residueField s')) := inferInstanceAs (Subsingleton (PrimeSpectrum (S'.residueField s')))
   obtain ⟨n, hn⟩ := AlgebraicGeometry.Smooth.exists_smoothOfRelativeDimension_of_preconnectedSpace pF
 
   have hdimF : ∀ t : ↥(Spec (S.residueField s)), topologicalKrullDim ↥(pF.base ⁻¹' {t}) = n := by
     intro t
-    haveI := hn
+    have := hn
     refine AlgebraicGeometry.SmoothOfRelativeDimension.topologicalKrullDim_preimage_singleton_eq pF n t ?_
     obtain ⟨y⟩ := hne
     exact ⟨(f.fiberHomeo s).symm y, Subsingleton.elim _ _⟩
@@ -78,7 +75,7 @@ theorem solution
     IsHomeomorph.topologicalKrullDim_eq (Scheme.homeoOfIso e) (Scheme.homeoOfIso e).isHomeomorph
   have hdim2 : topologicalKrullDim ↥(f'.fiber s') = topologicalKrullDim ↥(f'.base ⁻¹' {s'}) :=
     IsHomeomorph.topologicalKrullDim_eq (f'.fiberHomeo s') (f'.fiberHomeo s').isHomeomorph
-  haveI : Subsingleton ↥(Spec (CommRingCat.of ↑(S'.residueField s'))) :=
+  have : Subsingleton ↥(Spec (CommRingCat.of ↑(S'.residueField s'))) :=
     inferInstanceAs (Subsingleton (PrimeSpectrum (S'.residueField s')))
   have hbc' : topologicalKrullDim ↥(pullback pF (Spec.map (CommRingCat.ofHom φ.hom))) = n :=
     (topologicalKrullDim_preimage_eq_of_subsingleton

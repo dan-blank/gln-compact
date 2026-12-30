@@ -66,7 +66,7 @@ theorem eq_comap_of_valuationSubring_le_comap_aux {L' : Type*} [Field L'] {v : V
     obtain ⟨y, hy⟩ := hv γ
     exact ⟨σ.symm y, by rw [comap_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom,
       RingEquiv.apply_symm_apply, hy]⟩
-  haveI : w.IsNontrivial := by
+  have : w.IsNontrivial := by
     obtain ⟨π, hπ⟩ := hw (WithZero.exp (-1))
     exact ⟨π, by rw [hπ]; exact ⟨WithZero.exp_ne_zero, by decide⟩⟩
   have hne : (v.comap σ.toRingHom).valuationSubring ≠ ⊤ := by

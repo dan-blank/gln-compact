@@ -1,6 +1,5 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GeometricProperties.IrreducibleOverAlgClosed
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_geometricallyIrreducible_of_irreducibleSpace_pullback_of_isAlgClosed
 
@@ -21,17 +20,17 @@ theorem main {K : Type u} [Field K] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCa
     [IrreducibleSpace ↑(pullback f (Spec.map (CommRingCat.ofHom (algebraMap K k))))] :
     GeometricallyIrreducible f := by
 
-  haveI hk : GeometricallyIrreducible (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap K k)))) :=
+  have hk : GeometricallyIrreducible (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap K k)))) :=
     AlgebraicGeometry.GeometricallyIrreducible.of_irreducibleSpace_of_isAlgClosed _
   refine ⟨fun L _ y Z fst snd h => ?_⟩
   obtain ⟨φ, rfl⟩ := Spec.map_surjective y
-  letI : Algebra K L := φ.hom.toAlgebra
+  let : Algebra K L := φ.hom.toAlgebra
 
-  haveI : Nontrivial (L ⊗[K] k) :=
+  have : Nontrivial (L ⊗[K] k) :=
     Algebra.TensorProduct.nontrivial_of_algebraMap_injective_of_isDomain K L k
       (algebraMap K L).injective (algebraMap K k).injective
   obtain ⟨m, hm⟩ := Ideal.exists_maximal (L ⊗[K] k)
-  letI : Field ((L ⊗[K] k) ⧸ m) := Ideal.Quotient.field m
+  let : Field ((L ⊗[K] k) ⧸ m) := Ideal.Quotient.field m
   let iL : L →+* (L ⊗[K] k) ⧸ m := (Ideal.Quotient.mk m).comp Algebra.TensorProduct.includeLeftRingHom
   let ik : k →+* (L ⊗[K] k) ⧸ m := (Ideal.Quotient.mk m).comp (Algebra.TensorProduct.includeRight (R := K) (A := L)).toRingHom
   have hcompat : iL.comp φ.hom = ik.comp (algebraMap K k) := by
@@ -45,7 +44,7 @@ theorem main {K : Type u} [Field K] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCa
     rw [← Spec.map_comp, ← Spec.map_comp, ← CommRingCat.ofHom_hom φ, ← CommRingCat.ofHom_comp, ← CommRingCat.ofHom_comp, hcompat]
 
   let fk := pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap K k)))
-  haveI : IrreducibleSpace ↥(pullback fk yk) :=
+  have : IrreducibleSpace ↥(pullback fk yk) :=
     hk.geometrically_irreducibleSpace yk _ _ (IsPullback.of_hasPullback fk yk)
 
   have houter : IsPullback (pullback.fst fk yk ≫ pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap K k))))
@@ -58,8 +57,8 @@ theorem main {K : Type u} [Field K] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCa
   have ht₂ : t ≫ snd = pullback.snd fk yk ≫ yL := h.lift_snd _ _ _
   have hsq : IsPullback t (pullback.snd fk yk) snd yL :=
     IsPullback.of_right (by rw [ht₁]; exact houter) ht₂ h
-  haveI := surjective_specMap_of_field iL
-  haveI : Surjective t := MorphismProperty.of_isPullback (P := @Surjective) hsq.flip (inferInstance : Surjective yL)
+  have := surjective_specMap_of_field iL
+  have : Surjective t := MorphismProperty.of_isPullback (P := @Surjective) hsq.flip (inferInstance : Surjective yL)
   exact t.surjective.irreducibleSpace t.continuous
 
 end IrreducibleOfAlgClosedPullback

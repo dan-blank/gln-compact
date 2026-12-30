@@ -1,19 +1,11 @@
-import Mathlib
 import ForMathlib.Compatibility.ShortNames
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawKernel
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.EndomorphismExtension
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.AlgebraicGroupStructure.JacobianIdentityComponentGeometricallyConnected
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Completion.FiniteModuleAdicComplete
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GlobalSections.FiniteOfProper
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Morphisms.ZariskiConnectedness
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Proper.ChowLemma
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Algebra.AdicCompletionLocalRing
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.AdicCompletion.Noetherian
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.MappingProperty
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.Uniqueness
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.NeronModels.AbelianSchemeIsNeronModel
 section
@@ -40,7 +32,7 @@ theorem inv_natural {T T' : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R))
     (x : SchemeHomOver t gN) :
     GoodReductionJacobian.schemeHomOverComp ψ hψ (LN.inv t x) =
       LN.inv t' (GoodReductionJacobian.schemeHomOverComp ψ hψ x) := by
-  letI := LN.pointGroup t'
+  let := LN.pointGroup t'
   have h : GoodReductionJacobian.schemeHomOverComp ψ hψ (LN.inv t x) *
       GoodReductionJacobian.schemeHomOverComp ψ hψ x = 1 := by
     show LN.mul t' _ _ = LN.one t'
@@ -223,7 +215,7 @@ theorem range_mul_subset_W (x y : SchemeHomOver t g) (hx : Set.range x.1 ⊆ W L
   rw [range_subset_W_iff] at hx hy ⊢
   rw [res_mul]
   obtain ⟨G₀, i₀, L₀, hopen, hrange, hhom⟩ := exists_idComp LB ι
-  haveI := hopen
+  have := hopen
 
   let a : SchemeHomOver (tι ι t) (i₀ ≫ pullback.snd g ι) :=
     ⟨IsOpenImmersion.lift i₀ (res ι t x).1 (by rw [hrange]; exact hx), by
@@ -252,9 +244,9 @@ theorem range_inv_subset_W (x : SchemeHomOver t g) (hx : Set.range x.1 ⊆ W LB 
   rw [range_subset_W_iff] at hx ⊢
   rw [res_inv]
   obtain ⟨G₀, i₀, L₀, hopen, hrange, hhom⟩ := exists_idComp LB ι
-  haveI := hopen
-  letI := L₀.pointGroup (tι ι t)
-  letI := (Lι LB ι).pointGroup (tι ι t)
+  have := hopen
+  let := L₀.pointGroup (tι ι t)
+  let := (Lι LB ι).pointGroup (tι ι t)
   let a : SchemeHomOver (tι ι t) (i₀ ≫ pullback.snd g ι) :=
     ⟨IsOpenImmersion.lift i₀ (res ι t x).1 (by rw [hrange]; exact hx), by
       rw [IsOpenImmersion.lift_fac_assoc]; exact (res ι t x).2⟩
@@ -559,15 +551,15 @@ lemma isArtinianRing_quotient (A : Type u) [CommRing A] [IsLocalRing A]
     (B : Type u) [CommRing B] [Algebra A B] [Module.Finite A B] :
     IsArtinianRing (B ⧸ (maximalIdeal A).map (algebraMap A B)) := by
 
-  letI : Algebra (A ⧸ maximalIdeal A) (B ⧸ (maximalIdeal A).map (algebraMap A B)) :=
+  let : Algebra (A ⧸ maximalIdeal A) (B ⧸ (maximalIdeal A).map (algebraMap A B)) :=
     Ideal.Quotient.algebraQuotientOfLEComap Ideal.le_comap_map
-  haveI : IsScalarTower A (A ⧸ maximalIdeal A) (B ⧸ (maximalIdeal A).map (algebraMap A B)) :=
+  have : IsScalarTower A (A ⧸ maximalIdeal A) (B ⧸ (maximalIdeal A).map (algebraMap A B)) :=
     IsScalarTower.of_algebraMap_eq (fun a => rfl)
-  haveI : Module.Finite A (B ⧸ (maximalIdeal A).map (algebraMap A B)) :=
+  have : Module.Finite A (B ⧸ (maximalIdeal A).map (algebraMap A B)) :=
     Module.Finite.of_surjective (Ideal.Quotient.mkₐ A _).toLinearMap Ideal.Quotient.mk_surjective
-  haveI : Module.Finite (A ⧸ maximalIdeal A) (B ⧸ (maximalIdeal A).map (algebraMap A B)) :=
+  have : Module.Finite (A ⧸ maximalIdeal A) (B ⧸ (maximalIdeal A).map (algebraMap A B)) :=
     Module.Finite.of_restrictScalars_finite A _ _
-  letI : Field (A ⧸ maximalIdeal A) := Ideal.Quotient.field _
+  let : Field (A ⧸ maximalIdeal A) := Ideal.Quotient.field _
   exact IsArtinianRing.of_finite (A ⧸ maximalIdeal A) _
 
 lemma map_maximalIdeal_le_of_isMaximal (A : Type u) [CommRing A] [IsLocalRing A]
@@ -583,9 +575,9 @@ theorem isLocalRing_of_forall_isIdempotentElem (A : Type u) [CommRing A] [IsNoet
     (B : Type u) [CommRing B] [Algebra A B] [Module.Finite A B] [Nontrivial B]
     (h : ∀ e : B, IsIdempotentElem e → e = 0 ∨ e = 1) : IsLocalRing B := by
   classical
-  haveI : IsArtinianRing (B ⧸ ((maximalIdeal A).map (algebraMap A B))) :=
+  have : IsArtinianRing (B ⧸ ((maximalIdeal A).map (algebraMap A B))) :=
     isArtinianRing_quotient A B
-  haveI : IsAdicComplete (maximalIdeal A) B :=
+  have : IsAdicComplete (maximalIdeal A) B :=
     IsAdicComplete.of_finite_of_isNoetherianRing (maximalIdeal A) B
 
   have huniq : ∀ M₁ M₂ : Ideal B, M₁.IsMaximal → M₂.IsMaximal → M₁ = M₂ := by
@@ -611,7 +603,7 @@ theorem isLocalRing_of_forall_isIdempotentElem (A : Type u) [CommRing A] [IsNoet
     have hp : M₂.map (Ideal.Quotient.mk ((maximalIdeal A).map (algebraMap A B))) ≠
         M₁.map (Ideal.Quotient.mk ((maximalIdeal A).map (algebraMap A B))) :=
       fun heq => hne (by rw [← hc₁, ← hc₂, heq])
-    haveI := hp₁.isPrime
+    have := hp₁.isPrime
     obtain ⟨r, hr₁, hr, hr'⟩ := IsArtinianRing.exists_not_mem_forall_mem_of_ne
       (M₁.map (Ideal.Quotient.mk ((maximalIdeal A).map (algebraMap A B))))
     have hr₂ : r ∈ M₂.map (Ideal.Quotient.mk ((maximalIdeal A).map (algebraMap A B))) :=
@@ -639,11 +631,11 @@ theorem comap_eq_maximalIdeal_iff (A : Type u) [CommRing A] [IsLocalRing A]
     p.comap (algebraMap A B) = maximalIdeal A ↔ p = maximalIdeal B := by
   constructor
   · intro hp
-    haveI : (p.comap (algebraMap A B)).IsMaximal := hp ▸ inferInstance
-    haveI : p.IsMaximal := CompatibilityTheory.Ideal.isMaximal_of_isIntegral_of_isMaximal_comap p this
+    have : (p.comap (algebraMap A B)).IsMaximal := hp ▸ inferInstance
+    have : p.IsMaximal := CompatibilityTheory.Ideal.isMaximal_of_isIntegral_of_isMaximal_comap p this
     exact IsLocalRing.eq_maximalIdeal this
   · rintro rfl
-    haveI : ((maximalIdeal B).comap (algebraMap A B)).IsMaximal :=
+    have : ((maximalIdeal B).comap (algebraMap A B)).IsMaximal :=
       CompatibilityTheory.Ideal.isMaximal_comap_of_isIntegral_of_isMaximal _
     exact IsLocalRing.eq_maximalIdeal this
 
@@ -732,25 +724,25 @@ lemma apply_eq_comap_toSpecΓ {Q : Scheme.{u}} (g : Q ⟶ Spec (CommRingCat.of A
 
 theorem isPreconnected_fibre_of_connectedSpace {Q : Scheme.{u}} (g : Q ⟶ Spec (CommRingCat.of A))
     [IsProper g] [ConnectedSpace Q] : _root_.IsPreconnected (g ⁻¹' {closedPoint A}) := by
-  haveI : CompactSpace Q := QuasiCompact.compactSpace_of_compactSpace g
+  have : CompactSpace Q := QuasiCompact.compactSpace_of_compactSpace g
 
   let φ : A →+* Γ(Q, ⊤) := g.appTop.hom.comp (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom
-  letI : Algebra A Γ(Q, ⊤) := φ.toAlgebra
-  haveI : Module.Finite A Γ(Q, ⊤) := by
+  let : Algebra A Γ(Q, ⊤) := φ.toAlgebra
+  have : Module.Finite A Γ(Q, ⊤) := by
     have hF : g.appTop.hom.Finite :=
       AlgebraicGeometry.finite_appTop_of_isProper_of_isNoetherianRing g
     have : φ.Finite := RingHom.Finite.comp hF (RingHom.Finite.of_surjective _
       (Scheme.ΓSpecIso (CommRingCat.of A)).symm.commRingCatIsoToRingEquiv.surjective)
     exact this
-  haveI : Nonempty (⊤ : Q.Opens) := ⟨⟨Classical.arbitrary Q, trivial⟩⟩
-  haveI : Nontrivial Γ(Q, ⊤) := inferInstance
-  haveI : IsLocalRing Γ(Q, ⊤) := SolPiAlg.isLocalRing_of_forall_isIdempotentElem A Γ(Q, ⊤)
+  have : Nonempty (⊤ : Q.Opens) := ⟨⟨Classical.arbitrary Q, trivial⟩⟩
+  have : Nontrivial Γ(Q, ⊤) := inferInstance
+  have : IsLocalRing Γ(Q, ⊤) := SolPiAlg.isLocalRing_of_forall_isIdempotentElem A Γ(Q, ⊤)
     (fun e he => isIdempotentElem_eq_zero_or_one e he)
-  haveI : IsNoetherianRing Γ(Q, ⊤) := IsNoetherianRing.of_finite A Γ(Q, ⊤)
+  have : IsNoetherianRing Γ(Q, ⊤) := IsNoetherianRing.of_finite A Γ(Q, ⊤)
 
-  haveI : IsProper (Q.toSpecΓ ≫ Spec.map g.appTop) := by
+  have : IsProper (Q.toSpecΓ ≫ Spec.map g.appTop) := by
     rw [← Scheme.toSpecΓ_naturality]; infer_instance
-  haveI : IsProper Q.toSpecΓ := IsProper.of_comp _ (Spec.map g.appTop)
+  have : IsProper Q.toSpecΓ := IsProper.of_comp _ (Spec.map g.appTop)
   have hbij : Function.Bijective Q.toSpecΓ.appTop := by
     rw [Scheme.toSpecΓ_appTop]; exact ConcreteCategory.bijective_of_isIso _
 
@@ -782,7 +774,7 @@ theorem isOpen_connectedComponent' {X : Type*} [TopologicalSpace X] [NoetherianS
   have hcompl : (connectedComponent x)ᶜ =
       ⋃ Z ∈ {Z ∈ irreducibleComponents X | Disjoint Z (connectedComponent x)}, Z := by
     ext y
-    simp only [Set.mem_compl_iff, Set.mem_setOf_eq, Set.mem_iUnion, exists_prop]
+    simp only [Set.mem_compl_iff, Set.mem_ofPred_eq, Set.mem_iUnion, exists_prop]
     constructor
     · intro hy
       refine ⟨irreducibleComponent y, ⟨irreducibleComponent_mem_irreducibleComponents y, ?_⟩,
@@ -851,14 +843,14 @@ variable {A : Type u} [CommRing A] [IsNoetherianRing A] [IsLocalRing A]
 
 lemma isPreconnected_preimage_connectedComponent (x : P) :
     _root_.IsPreconnected (pullback.fst q ι ⁻¹' connectedComponent x) := by
-  haveI : IsLocallyNoetherian P := LocallyOfFiniteType.isLocallyNoetherian q
-  haveI : CompactSpace P := QuasiCompact.compactSpace_of_compactSpace q
-  haveI : IsNoetherian P := {}
+  have : IsLocallyNoetherian P := LocallyOfFiniteType.isLocallyNoetherian q
+  have : CompactSpace P := QuasiCompact.compactSpace_of_compactSpace q
+  have : IsNoetherian P := {}
 
   let U : P.Opens := ⟨connectedComponent x, isOpen_connectedComponent' x⟩
-  haveI : ConnectedSpace U := isConnected_iff_connectedSpace.mp isConnected_connectedComponent
-  haveI : ConnectedSpace (U : Scheme.{u}) := ‹ConnectedSpace U›
-  haveI : IsClosedImmersion U.ι := IsClosedImmersion.of_isPreimmersion _
+  have : ConnectedSpace U := isConnected_iff_connectedSpace.mp isConnected_connectedComponent
+  have : ConnectedSpace (U : Scheme.{u}) := ‹ConnectedSpace U›
+  have : IsClosedImmersion U.ι := IsClosedImmersion.of_isPreimmersion _
     (by rw [Scheme.Opens.range_ι]; exact isClosed_connectedComponent)
   have h1 : _root_.IsPreconnected ((U.ι ≫ q) ⁻¹' {closedPoint A}) :=
     isPreconnected_fibre_of_connectedSpace (U.ι ≫ q)
@@ -893,9 +885,9 @@ lemma isPreconnected_preimage_connectedComponent (x : P) :
 
 theorem main (V₀ : Set ↥(pullback q ι)) (hV₀ : IsClopen V₀) :
     ∃ V : Set P, IsClopen V ∧ pullback.fst q ι ⁻¹' V = V₀ := by
-  haveI : IsLocallyNoetherian P := LocallyOfFiniteType.isLocallyNoetherian q
-  haveI : CompactSpace P := QuasiCompact.compactSpace_of_compactSpace q
-  haveI : IsNoetherian P := {}
+  have : IsLocallyNoetherian P := LocallyOfFiniteType.isLocallyNoetherian q
+  have : CompactSpace P := QuasiCompact.compactSpace_of_compactSpace q
+  have : IsNoetherian P := {}
   let f := pullback.fst q ι
   refine ⟨⋃ z ∈ V₀, connectedComponent (f z), ⟨?_, ?_⟩, ?_⟩
   ·
@@ -1073,7 +1065,7 @@ lemma isProper_j₀ : IsProper (j₀ ι j q) :=
 
 lemma isClopen_range_j₀ (hp : IsProper (j₀ ι j q)) : IsClopen (Set.range (j₀ ι j q)) := by
   refine ⟨?_, ?_⟩
-  · haveI := hp; exact (j₀ ι j q).isClosedMap.isClosed_range
+  · have := hp; exact (j₀ ι j q).isClosedMap.isClosed_range
   · rw [Scheme.Pullback.range_snd]
     exact (IsOpenImmersion.isOpen_range j).preimage (pP ι q).continuous
 
@@ -1105,7 +1097,7 @@ lemma isProper_Zop : IsProper ((Zop j V hV).ι ≫ j ≫ q) := by
   have hrange : Set.range ((Zop j V hV).ι ≫ j) = V := by
     rw [Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp, Scheme.Opens.range_ι]
     exact image_Zop f ι π j q hcomm V hV hVfib
-  haveI : IsClosedImmersion ((Zop j V hV).ι ≫ j) :=
+  have : IsClosedImmersion ((Zop j V hV).ι ≫ j) :=
     IsClosedImmersion.of_isPreimmersion _ (by rw [hrange]; exact hV.1)
   rw [← Category.assoc]; infer_instance
 
@@ -1212,7 +1204,7 @@ lemma isProper_Uop : IsProper ((Uop π j V hV).ι ≫ f) := by
   have h1 : IsProper (πU f ι π j q hcomm V hV hVfib ≫ (Uop π j V hV).ι ≫ f) := by
     rw [← Category.assoc, πU_fac f ι π j q hcomm V hV hVfib, Category.assoc, ← hcomm]
     exact isProper_Zop f ι π j q hcomm V hV hVfib
-  haveI := surjective_πU f ι π j q hcomm V hV hVfib
+  have := surjective_πU f ι π j q hcomm V hV hVfib
   have h2 : UniversallyClosed ((Uop π j V hV).ι ≫ f) :=
     UniversallyClosed.of_comp_surjective (πU f ι π j q hcomm V hV hVfib) _
   exact ⟨⟩
@@ -1384,7 +1376,7 @@ lemma ιhat_apply (z : Spec (CommRingCat.of K)) :
   apply PrimeSpectrum.ext
   change Ideal.comap (ghat ι) z.asIdeal = maximalIdeal (CompletedBase R)
   have hz : z.asIdeal = ⊥ := by
-    haveI := z.isPrime
+    have := z.isPrime
     exact (Ideal.eq_bot_or_top z.asIdeal).resolve_right z.isPrime.ne_top
   rw [hz, ← RingHom.ker_eq_comap_bot]
   exact IsLocalRing.eq_maximalIdeal (RingHom.ker_isMaximal_of_surjective _ (surjective_completedRingHom ι))
@@ -1458,7 +1450,7 @@ lemma isProper_completedHom : IsProper (completedBaseChange₂ f) := by
 include e he ι in
 theorem isProper : IsProper f := by
   have h1 : UniversallyClosed (completedBaseChange₂ f) := by
-    haveI := isProper_completedHom f e he ι; infer_instance
+    have := isProper_completedHom f e he ι; infer_instance
   have h2 : UniversallyClosed f :=
     MorphismProperty.of_pullback_snd_of_descendsAlong (P := @UniversallyClosed)
       (Q := @Surjective ⊓ @Flat ⊓ @QuasiCompact) (f := f) (g := cmap R)
@@ -1582,8 +1574,8 @@ noncomputable def transportLaw (e : SchemeHomOver gX gY) [IsIso e.1] (L : Relati
 theorem abelianSchemePropertyBundle_of_isIso (e : SchemeHomOver gX gY) [IsIso e.1]
     (hX : AbelianSchemePropertyBundle S gX) : AbelianSchemePropertyBundle S gY := by
   have hg : gY = inv e.1 ≫ gX := by rw [IsIso.eq_inv_comp, e.2]
-  haveI := hX.smooth
-  haveI := hX.proper
+  have := hX.smooth
+  have := hX.proper
   obtain ⟨L⟩ := hX.hasGroupLaw
   refine ⟨?_, ?_, ?_, ⟨transportLaw e L⟩⟩
   · rw [hg]; infer_instance
@@ -1611,10 +1603,10 @@ theorem isOpenImmersion_genericFibreRestrict (u : SchemeHomOver gU g) [IsOpenImm
 theorem isClosed_range_genericFibreRestrict (u : SchemeHomOver gU g) [IsProper gU]
     [IsSeparated g] :
     IsClosed (Set.range (genericFibreRestrict R K g gU u).1.base) := by
-  haveI : IsProper ((genericFibreRestrict R K g gU u).1 ≫
+  have : IsProper ((genericFibreRestrict R K g gU u).1 ≫
       pullback.snd g (specGenericFibreInclusion R K)) := by
     rw [(genericFibreRestrict R K g gU u).2]; infer_instance
-  haveI : IsProper (genericFibreRestrict R K g gU u).1 :=
+  have : IsProper (genericFibreRestrict R K g gU u).1 :=
     IsProper.of_comp _ (pullback.snd g (specGenericFibreInclusion R K))
   exact (genericFibreRestrict R K g gU u).1.isClosedMap.isClosed_range
 
@@ -1642,14 +1634,14 @@ theorem isIso_and_abelianSchemePropertyBundle_of_isOpenImmersion
 
   have hNU : NeronModelPropertyBundle R K gU :=
     NeronModelInfra.NeronModelPropertyBundle.of_abelianSchemePropertyBundle R K hU
-  haveI := hU.proper
-  haveI := hN.separated
+  have := hU.proper
+  have := hN.separated
   obtain ⟨LU⟩ := hU.hasGroupLaw
   let u : SchemeHomOver gU g := ⟨i, hi⟩
-  haveI : IsOpenImmersion u.1 := ‹IsOpenImmersion i›
+  have : IsOpenImmersion u.1 := ‹IsOpenImmersion i›
   let uK := genericFibreRestrict R K g gU u
 
-  haveI hopen : IsOpenImmersion uK.1 := isOpenImmersion_genericFibreRestrict K u
+  have hopen : IsOpenImmersion uK.1 := isOpenImmersion_genericFibreRestrict K u
   have hclopen : IsClopen (Set.range uK.1.base) :=
     ⟨isClosed_range_genericFibreRestrict K u, uK.1.isOpenEmbedding.isOpen_range⟩
   have hne : (Set.range uK.1.base).Nonempty := by
@@ -1659,10 +1651,10 @@ theorem isIso_and_abelianSchemePropertyBundle_of_isOpenImmersion
     rcases isClopen_iff.mp hclopen with h | h
     · exact absurd h hne.ne_empty
     · exact h
-  haveI : Epi uK.1.base := by
+  have : Epi uK.1.base := by
     rw [TopCat.epi_iff_surjective, ← Set.range_eq_univ]
     exact hrange
-  haveI hisoK : IsIso uK.1 := IsOpenImmersion.isIso uK.1
+  have hisoK : IsIso uK.1 := IsOpenImmersion.isIso uK.1
 
   let vK : SchemeHomOver (pullback.snd g (specGenericFibreInclusion R K))
       (pullback.snd gU (specGenericFibreInclusion R K)) :=
@@ -1670,7 +1662,7 @@ theorem isIso_and_abelianSchemePropertyBundle_of_isOpenImmersion
   have hiso : IsIso u.1 :=
     neronTwoModels_isoExtension_isIso (K := K) hNU.neronMapping hN.neronMapping hU.smooth
       hN.smooth vK (IsIso.hom_inv_id uK.1) (IsIso.inv_hom_id uK.1) (u := u) rfl
-  haveI : IsIso i := hiso
+  have : IsIso i := hiso
   exact ⟨hiso, abelianSchemePropertyBundle_of_isIso (⟨i, hi⟩ : SchemeHomOver gU g) hU⟩
 
 end Main
@@ -1759,7 +1751,7 @@ theorem exists_eq_comp_or (K' : Type u) [Field K'] (φ : R →+* K') :
     ext x
     simp [IsFractionRing.lift_algebraMap]
   · right
-    haveI : IsLocalHom φ := by
+    have : IsLocalHom φ := by
       constructor
       intro a ha
       by_contra hna
@@ -1767,7 +1759,7 @@ theorem exists_eq_comp_or (K' : Type u) [Field K'] (φ : R →+* K') :
       have hker : RingHom.ker φ ≠ ⊥ := by
         intro h
         exact hinj ((RingHom.injective_iff_ker_eq_bot φ).mpr h)
-      haveI : (RingHom.ker φ).IsPrime := RingHom.ker_isPrime φ
+      have : (RingHom.ker φ).IsPrime := RingHom.ker_isPrime φ
       have hmax : (RingHom.ker φ).IsMaximal := Ideal.IsPrime.isMaximal inferInstance hker
       have hle : IsLocalRing.maximalIdeal R = RingHom.ker φ :=
         (IsLocalRing.eq_maximalIdeal hmax).symm
@@ -1806,13 +1798,13 @@ theorem specGeneric_ne_specClosed (x : Spec (CommRingCat.of K))
   have h1 : (PrimeSpectrum.comap (algebraMap R K) x).asIdeal = ⊥ := by
     rw [PrimeSpectrum.comap_asIdeal]
     have hx : x.asIdeal = ⊥ := by
-      haveI : x.asIdeal.IsPrime := x.2
+      have : x.asIdeal.IsPrime := x.2
       exact (Ideal.eq_bot_of_prime x.asIdeal)
     rw [hx, Ideal.comap_bot_of_injective _ (IsFractionRing.injective R K)]
   have h2 : (PrimeSpectrum.comap (IsLocalRing.residue R) y).asIdeal = IsLocalRing.maximalIdeal R := by
     rw [PrimeSpectrum.comap_asIdeal]
     have hy : y.asIdeal = ⊥ := by
-      haveI : y.asIdeal.IsPrime := y.2
+      have : y.asIdeal.IsPrime := y.2
       exact (Ideal.eq_bot_of_prime y.asIdeal)
     rw [hy, ← RingHom.ker_eq_comap_bot, IsLocalRing.ker_residue]
   have h' := congrArg (fun p => p.asIdeal) h
@@ -1824,7 +1816,7 @@ end DVR
 
 theorem connectedSpace_of_bundle {k : Type u} [Field k] {X : Scheme.{u}} {f : X ⟶ Spec (CommRingCat.of k)}
     (h : AbelianSchemePropertyBundle k f) : ConnectedSpace X := by
-  haveI : Subsingleton (Spec (CommRingCat.of k)) :=
+  have : Subsingleton (Spec (CommRingCat.of k)) :=
     inferInstanceAs (Subsingleton (PrimeSpectrum k))
   obtain ⟨s⟩ := (inferInstance : Nonempty (Spec (CommRingCat.of k)))
   have hs := h.connectedFibres s
@@ -1839,13 +1831,13 @@ theorem geometricallyConnected_of_connectedSpace {k : Type u} [Field k] {G : Sch
   obtain ⟨G₀, i, L₀, hopen, _hcl, _hirr, _hgi, hgc, hrange, -⟩ :=
     GoodReductionJacobian.RelativeGroupLaw.exists_isOpenImmersion_geometricallyConnected_range_eq_connectedComponent
       k L
-  haveI := hopen
-  haveI := hgc
+  have := hopen
+  have := hgc
   have hsurj : Function.Surjective i := by
     rw [← Set.range_eq_univ, hrange]
     exact PreconnectedSpace.connectedComponent_eq_univ _
-  haveI : Epi i.base := (TopCat.epi_iff_surjective _).mpr hsurj
-  haveI : IsIso i := IsOpenImmersion.isIso i
+  have : Epi i.base := (TopCat.epi_iff_surjective _).mpr hsurj
+  have : IsIso i := IsOpenImmersion.isIso i
   exact geometricallyConnected_of_comp_iso i f rfl
 
 end NeronProperTransfer
@@ -1869,22 +1861,22 @@ theorem solution
         IsProper (i ≫ pullback.snd g (Spec.map (CommRingCat.ofHom (IsLocalRing.residue R))))) :
     AbelianSchemePropertyBundle R g := by
   classical
-  haveI : Smooth g := hN.smooth
-  haveI : IsSeparated g := hN.separated
-  haveI : LocallyOfFiniteType g := hN.locallyOfFiniteType
-  haveI : QuasiCompact g := hN.quasiCompact
-  haveI : IsLocallyNoetherian B := LocallyOfFiniteType.isLocallyNoetherian g
+  have : Smooth g := hN.smooth
+  have : IsSeparated g := hN.separated
+  have : LocallyOfFiniteType g := hN.locallyOfFiniteType
+  have : QuasiCompact g := hN.quasiCompact
+  have : IsLocallyNoetherian B := LocallyOfFiniteType.isLocallyNoetherian g
   set k : Type u := IsLocalRing.ResidueField R with hk
   set ι : Spec (CommRingCat.of k) ⟶ Spec (CommRingCat.of R) :=
     Spec.map (CommRingCat.ofHom (IsLocalRing.residue R)) with hι
-  haveI : IsClosedImmersion ι :=
+  have : IsClosedImmersion ι :=
     IsClosedImmersion.spec_of_surjective _ IsLocalRing.residue_surjective
   set ιK := specGenericFibreInclusion R K with hιK
 
   obtain ⟨U, iU, LU, hopenU, hrangeU, hpreU, hcomplU, -, -⟩ :=
     GoodReductionJacobian.RelativeGroupLaw.exists_isOpenImmersion_preimage_range_eq_connectedComponent_of_isClosedImmersion
       LB ι
-  haveI := hopenU
+  have := hopenU
 
   let j : pullback (iU ≫ g) ι ⟶ pullback g ι :=
     pullback.map (iU ≫ g) ι g ι iU (𝟙 _) (𝟙 _) (by simp) (by simp)
@@ -1895,22 +1887,22 @@ theorem solution
         (IsLocalRing.closedPoint k)) := by
     rw [Scheme.Pullback.range_map, ← hpreU]
     simp [Set.range_id]
-  haveI : IsProper (pullback.snd (iU ≫ g) ι) := by
+  have : IsProper (pullback.snd (iU ≫ g) ι) := by
     rw [← hj_snd]; exact hproper _ j hrange_j
-  haveI : GeometricallyConnected (pullback.snd (iU ≫ g) ι) := by
+  have : GeometricallyConnected (pullback.snd (iU ≫ g) ι) := by
     obtain ⟨G₀, i₀, L₀, hopen₀, -, -, -, hgc₀, hrange₀, -⟩ :=
       GoodReductionJacobian.RelativeGroupLaw.exists_isOpenImmersion_geometricallyConnected_range_eq_connectedComponent
         k (LB.baseChange ι)
-    haveI := hopen₀
-    haveI := hgc₀
+    have := hopen₀
+    have := hgc₀
     let e := IsOpenImmersion.isoOfRangeEq j i₀ (hrange_j.trans hrange₀.symm)
     have he : e.hom ≫ (i₀ ≫ pullback.snd g ι) = pullback.snd (iU ≫ g) ι := by
       rw [← Category.assoc, IsOpenImmersion.isoOfRangeEq_hom_fac, hj_snd]
     rw [← he]
     exact geometricallyConnected_of_iso_comp _ _
 
-  haveI : ConnectedSpace ↥(pullback g ιK) := connectedSpace_of_bundle hBK
-  haveI : GeometricallyConnected (pullback.snd g ιK) :=
+  have : ConnectedSpace ↥(pullback g ιK) := connectedSpace_of_bundle hBK
+  have : GeometricallyConnected (pullback.snd g ιK) :=
     geometricallyConnected_of_connectedSpace _ (LB.baseChange ιK)
   let jK : pullback (iU ≫ g) ιK ⟶ pullback g ιK :=
     pullback.map (iU ≫ g) ιK g ιK iU (𝟙 _) (𝟙 _) (by simp) (by simp)
@@ -1929,14 +1921,14 @@ theorem solution
       rw [← Scheme.Hom.comp_apply, pullback.condition, Scheme.Hom.comp_apply]
     rw [hw, h2] at h1
     exact specGeneric_ne_specClosed K _ _ h1
-  haveI : GeometricallyConnected (pullback.snd (iU ≫ g) ιK) := by
-    haveI : Epi jK.base := (TopCat.epi_iff_surjective _).mpr hjK_surj
-    haveI : IsIso jK := IsOpenImmersion.isIso jK
+  have : GeometricallyConnected (pullback.snd (iU ≫ g) ιK) := by
+    have : Epi jK.base := (TopCat.epi_iff_surjective _).mpr hjK_surj
+    have : IsIso jK := IsOpenImmersion.isIso jK
     rw [← hjK_snd]
     exact geometricallyConnected_of_iso_comp _ _
 
-  haveI : GeometricallyConnected (iU ≫ g) := geometricallyConnected_of_fibres K (iU ≫ g)
-  haveI : IsProper (iU ≫ g) :=
+  have : GeometricallyConnected (iU ≫ g) := geometricallyConnected_of_fibres K (iU ≫ g)
+  have : IsProper (iU ≫ g) :=
     AlgebraicGeometry.isProper_of_isProper_pullback_snd_of_geometricallyConnected_of_isLocalRing (iU ≫ g)
       (LU.one (𝟙 _)).1 (LU.one (𝟙 _)).2 ι
   have hU : AbelianSchemePropertyBundle R (iU ≫ g) :=
@@ -1945,7 +1937,7 @@ theorem solution
       connectedFibres := fun s => (iU ≫ g).isConnected_preimage_singleton s
       hasGroupLaw := ⟨LU⟩ }
 
-  haveI : PreconnectedSpace ↥(pullback g (specGenericFibreInclusion R K)) := inferInstance
+  have : PreconnectedSpace ↥(pullback g (specGenericFibreInclusion R K)) := inferInstance
   exact (NeronModelInfra.NeronModelPropertyBundle.isIso_and_abelianSchemePropertyBundle_of_isOpenImmersion K hN iU
     rfl hU).2
 end S_GoodReductionJacobian_RelativeGroupLaw_abelianSchemePropertyBundle_of_neronModelPropertyBundle_of_forall_isProper

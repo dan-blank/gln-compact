@@ -1,23 +1,6 @@
-import Mathlib
 import ForMathlib.Compatibility.ShortNames
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.DivisorClassGroup
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.RatFuncPlaces
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.IsCurveOver
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModularCurve.CanonicalDivisor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModularCurve.CanonicalDivisorUniformizer
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.Repartitions
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.AdelicIndex
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.CanonicalDivisor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.LocalResidue
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.DivisorPushforwardPullback
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.PlacesOverDVR
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.DedekindDomain.CompletionResidueField
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.PlaceCompletion
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.TateResidue
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.ResidueOrderAtPlace
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.Residues.ResidueTraceCompletionCommute
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RationalFunctionField.ResidueTheorem
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 namespace FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed
 
 set_option autoImplicit false
@@ -517,7 +500,7 @@ theorem finite_setOf_valuation_ne_one {f : RatFunc K} (hf : f ≠ 0) :
   refine Set.Finite.subset ((Ideal.finite_factors hnum).union (Ideal.finite_factors hden))
     fun w hw => ?_
   by_contra hcon
-  simp only [Set.mem_union, Set.mem_setOf_eq, not_or, Ideal.dvd_span_singleton] at hcon
+  simp only [Set.mem_union, Set.mem_ofPred_eq, not_or, Ideal.dvd_span_singleton] at hcon
   refine hw ?_
   have h1 : w.valuation (RatFunc K) (algebraMap K[X] (RatFunc K) f.num) = 1 :=
     (HeightOneSpectrum.valuation_eq_one_iff_notMem w).mpr hcon.1
@@ -535,8 +518,8 @@ theorem finite_setOf_ord_ne_zero {f : RatFunc K} (hf : f ≠ 0) :
         (finite_setOf_valuation_ne_one hf))
       (Set.Subsingleton.finite subsingleton_setOf_forall_ne_ofHeightOneSpectrum))
     fun v hv => ?_
-  simp only [Set.mem_setOf_eq] at hv
-  simp only [Set.mem_union, Set.mem_image, Set.mem_setOf_eq]
+  simp only [Set.mem_ofPred_eq] at hv
+  simp only [Set.mem_union, Set.mem_image, Set.mem_ofPred_eq]
   by_cases hcase : ∃ w : HeightOneSpectrum K[X], v = Place.ofHeightOneSpectrum w
   · obtain ⟨w, rfl⟩ := hcase
     refine Or.inl ⟨w, fun hone => hv ?_, rfl⟩
@@ -602,7 +585,7 @@ theorem exists_sub_algebraMap_intDegree_neg {x : RatFunc K}
   have hlc : x.num.leadingCoeff = (Polynomial.C c * x.denom).leadingCoeff := by
     rw [Polynomial.leadingCoeff_mul, Polynomial.leadingCoeff_C, hc,
       div_mul_cancel₀ _ (Polynomial.leadingCoeff_ne_zero.mpr hden0)]
-  have hlt := Polynomial.degree_sub_lt hdegeq hnum0 hlc
+  have hlt := Polynomial.degree_sub_lt_left hdegeq hnum0 hlc
   rw [hdegeq, hCdeg] at hlt
   exact_mod_cast Polynomial.natDegree_lt_natDegree hnz hlt
 
@@ -780,7 +763,7 @@ theorem finite_setOf_ord_ne_zero_of_finiteDimensional {f : F'} (hf : f ≠ 0) :
   ·
     intro w hw
     obtain ⟨i, hi, hci, hord⟩ := w.exists_coeff_ord_ne_zero (F := RatFunc K) hf hw
-    simp only [Set.mem_iUnion, Set.mem_setOf_eq, exists_prop]
+    simp only [Set.mem_iUnion, Set.mem_ofPred_eq, exists_prop]
     refine ⟨i, hi, w.restrict (RatFunc K), ?_, rfl⟩
     intro h0
     apply hord
@@ -1008,7 +991,7 @@ theorem ramificationIndex_eq_ramificationIdx_fiberCenter (hw : w.restrict F = v)
     rw [ord_algebraMap_integralClosureAt hw, ValuationSubring.algebraMap_apply,
       v.ord_coe_irreducible hπ, mul_one]
 
-  refine (Ideal.ramificationIdx_spec ?_ ?_).symm
+  refine (Ideal.ramificationIdx'_spec ?_ ?_).symm
   · rw [hmap, Ideal.span_singleton_le_iff_mem,
       ← le_ord_iff_mem_pow_fiberCenter hw hπC, hord]
   · rw [hmap, Ideal.span_singleton_le_iff_mem,
@@ -1067,7 +1050,7 @@ theorem surjective_residueOfCenter (hw : w.restrict F = v) :
       w.ord_nonneg_of_mem (forall_mem_of_restrict_eq hw s)
     omega
 
-  haveI hmax : (fiberCenter F' v hw).asIdeal.IsMaximal :=
+  have hmax : (fiberCenter F' v hw).asIdeal.IsMaximal :=
     (fiberCenter F' v hw).isPrime.isMaximal (fiberCenter F' v hw).ne_bot
   obtain ⟨t, i, hi, hti⟩ := hmax.exists_inv hsP
   have hst : s * t - 1 ∈ (fiberCenter F' v hw).asIdeal := by
@@ -1135,8 +1118,8 @@ theorem inertiaDeg_eq_inertiaDeg_fiberCenter (hw : w.restrict F = v) :
     w.inertiaDeg F =
       (IsLocalRing.maximalIdeal v.toValuationSubring).inertiaDeg'
         (fiberCenter F' v hw).asIdeal := by
-  haveI := fiberCenter_liesOver hw
-  rw [Ideal.inertiaDeg_algebraMap]
+  have := fiberCenter_liesOver hw
+  rw [Ideal.inertiaDeg'_algebraMap]
   show Module.finrank (w.restrict F).ResidueField w.ResidueField = _
   refine Algebra.finrank_eq_of_equiv_equiv (restrictResidueFieldEquiv hw)
     (residueFieldEquivQuotientCenter hw).symm ?_
@@ -1247,7 +1230,7 @@ p2m_open "AlgebraicCurve"
 
 theorem le_exp_neg_one_of_lt_one {x : ℤᵐ⁰} (hx : x < 1) : x ≤ exp (-1 : ℤ) := by
   rcases eq_or_ne x 0 with rfl | hx0
-  · exact zero_le'
+  · exact zero_le
   · rw [← exp_log hx0] at hx ⊢
     rw [show (1 : ℤᵐ⁰) = exp 0 from rfl, exp_lt_exp] at hx
     rw [exp_le_exp]
@@ -2218,7 +2201,7 @@ variable {K F : Type*} [Field K] [Field F] [Algebra K F] (V : Place K F)
 theorem norm_adicCompletion_eq (x : V.adicCompletion) :
     letI := placeCompletionRankOne V
     ‖x‖ = (WithZeroMulInt.toNNReal (two_ne_zero) (Valued.v x) : ℝ) := by
-  letI := placeCompletionRankOne V
+  let := placeCompletionRankOne V
   have h := valueGroup₀_equiv_withZeroMulInt_restrict_apply_of_surjective
     (V.heightOneSpectrum.valuedAdicCompletion_surjective F) x
   simp only [Valued.toNormedField.norm_def, Valuation.RankOne.hom]
@@ -2241,8 +2224,8 @@ theorem placeCompletionAbsoluteValue_extends (c : (W.restrict F).adicCompletion)
     letI := placeCompletionRankOne (W.restrict F)
     placeCompletionAbsoluteValue F W
       (algebraMap (W.restrict F).adicCompletion W.adicCompletion c) = ‖c‖ := by
-  letI := placeCompletionRankOne (W.restrict F)
-  letI := placeCompletionRankOne W
+  let := placeCompletionRankOne (W.restrict F)
+  let := placeCompletionRankOne W
   have hr : (0 : ℝ) < (W.ramificationIndex F : ℝ) :=
     Nat.cast_pos.mpr (W.ramificationIndex_pos (F := F))
   show ‖algebraMap (W.restrict F).adicCompletion W.adicCompletion c‖
@@ -2267,11 +2250,11 @@ theorem isIntegral_adicCompletionIntegers_of_algebraic
     [Algebra.IsAlgebraic (W.restrict F).adicCompletion W.adicCompletion]
     (x : W.adicCompletionIntegers) :
     _root_.IsIntegral (W.restrict F).adicCompletionIntegers x := by
-  letI := placeCompletionRankOne (W.restrict F)
-  letI := placeCompletionRankOne W
-  letI : NontriviallyNormedField (W.restrict F).adicCompletion :=
+  let := placeCompletionRankOne (W.restrict F)
+  let := placeCompletionRankOne W
+  let : NontriviallyNormedField (W.restrict F).adicCompletion :=
     Valued.toNontriviallyNormedField (W.restrict F).adicCompletion ℤᵐ⁰
-  haveI : IsUltrametricDist (W.restrict F).adicCompletion :=
+  have : IsUltrametricDist (W.restrict F).adicCompletion :=
     IsUltrametricDist.isUltrametricDist_of_isNonarchimedean_norm
       (fun a b => Valuation.norm_add_le Valued.v a b)
   have hr : (0 : ℝ) < ((W.ramificationIndex F : ℝ))⁻¹ :=
@@ -2321,7 +2304,7 @@ theorem isIntegralClosure_adicCompletionIntegers
     constructor
     · intro hx
       have hxW : _root_.IsIntegral W.adicCompletionIntegers x := hx.tower_top
-      haveI : IsIntegrallyClosed W.adicCompletionIntegers :=
+      have : IsIntegrallyClosed W.adicCompletionIntegers :=
         Valuation.Integers.isIntegrallyClosed
           (HeightOneSpectrum.adicCompletionIntegers.integers
             (K := F') (v := W.heightOneSpectrum))
@@ -5583,7 +5566,7 @@ theorem residueTheoremK_of_cotraceResidueIdentityK
     (hIdentK : FiberKaehlerCotraceResidueIdentityK K F E) :
     ResidueTheoremK K F := by
   intro RfamF _ ωF hωF f
-  haveI : Nontrivial Ω[F⁄K] := ⟨ωF, 0, hωF⟩
+  have : Nontrivial Ω[F⁄K] := ⟨ωF, 0, hωF⟩
   rcases isEmpty_or_nonempty (Place K F) with hempty | hne
   ·
     rw [weilOfKaehlerK_apply]
@@ -5725,7 +5708,7 @@ theorem t3_toValuationSubring_eq_of_dedekind_le
     (O : ValuationSubring F) (hO : IsDedekindDomain O)
     (v : Place k F) (hle : O ≤ v.toValuationSubring) :
     v.toValuationSubring = O := by
-  haveI := hO
+  have := hO
   have hSP : O.ofPrime (O.idealOfLE v.toValuationSubring hle) = v.toValuationSubring :=
     ValuationSubring.ofPrime_idealOfLE O v.toValuationSubring hle
   rcases eq_or_ne (O.idealOfLE v.toValuationSubring hle) ⊥ with hP | hP
@@ -7306,8 +7289,8 @@ variable [FiniteDimensional E F]
 theorem completionLinearCombination_surjective
     (w' : Place K F) {ι : Type*} [Fintype ι] (b : Module.Basis ι E F) :
     Function.Surjective (placeCompletionLinearCombination E w' b) := by
-  letI := placeCompletionRankOne (K := K) (w'.restrict E)
-  letI : NontriviallyNormedField (w'.restrict E).adicCompletion :=
+  let := placeCompletionRankOne (K := K) (w'.restrict E)
+  let : NontriviallyNormedField (w'.restrict E).adicCompletion :=
     Valued.toNontriviallyNormedField (w'.restrict E).adicCompletion
       (WithZero (Multiplicative ℤ))
   rw [← Set.range_eq_univ, ← LinearMap.coe_range,
@@ -7375,7 +7358,7 @@ theorem completionSemilocalDiag_surjective_of_distinctKernels
   intro y
   let m : v.fiber F → Ideal (v.adicCompletion ⊗[E] F) :=
     fun w' => RingHom.ker (completionSemilocalComponent F v w').toRingHom
-  haveI : ∀ w', (m w').IsMaximal :=
+  have : ∀ w', (m w').IsMaximal :=
     ker_semilocalComponent_isMaximal v
   have hcop : Pairwise (Function.onFun IsCoprime m) := fun i j hij =>
     Ideal.isCoprime_of_isMaximal (I := m i) (J := m j) (hdist v i j hij)
@@ -7408,10 +7391,10 @@ theorem completionSemilocalBijective_of_distinctKernels_finrank
   have hsurj := completionSemilocalDiag_surjective_of_distinctKernels hdist v
   refine ⟨?_, hsurj⟩
 
-  letI srPi : Semiring ((w' : v.fiber F) → w'.1.adicCompletion) := inferInstance
-  letI algPi : Algebra v.adicCompletion ((w' : v.fiber F) → w'.1.adicCompletion) :=
+  let srPi : Semiring ((w' : v.fiber F) → w'.1.adicCompletion) := inferInstance
+  let algPi : Algebra v.adicCompletion ((w' : v.fiber F) → w'.1.adicCompletion) :=
     inferInstance
-  letI modPi : Module v.adicCompletion ((w' : v.fiber F) → w'.1.adicCompletion) :=
+  let modPi : Module v.adicCompletion ((w' : v.fiber F) → w'.1.adicCompletion) :=
     @Algebra.toModule _ _ _ srPi algPi
 
   have hdimcod : Module.finrank v.adicCompletion ((w' : v.fiber F) → w'.1.adicCompletion)
@@ -7439,7 +7422,7 @@ theorem completionSemilocalBijective_of_distinctKernels_finrank
   have hsurj' : Function.Surjective
       (completionSemilocalDiag F v).toLinearMap := hsurj
 
-  haveI fdPi : FiniteDimensional v.adicCompletion
+  have fdPi : FiniteDimensional v.adicCompletion
       ((w' : v.fiber F) → w'.1.adicCompletion) := inferInstance
   exact (@LinearMap.injective_iff_surjective_of_finrank_eq_finrank
     v.adicCompletion (v.adicCompletion ⊗[E] F) _ _ _
@@ -7583,7 +7566,7 @@ theorem isSeparable_fiberCompletion
     rw [eq_top_iff]; intro x _
     exact IntermediateField.algebra_adjoin_le_adjoin _ _ (hgen ▸ Algebra.mem_top)
 
-  haveI hsepAdj : Algebra.IsSeparable v.adicCompletion
+  have hsepAdj : Algebra.IsSeparable v.adicCompletion
       (IntermediateField.adjoin v.adicCompletion
         (Set.range (algebraMap F w'.1.adicCompletion))) :=
     (IntermediateField.isSeparable_adjoin_iff_isSeparable v.adicCompletion
@@ -7612,13 +7595,13 @@ theorem spectralNorm_eq_absoluteValue [FiniteDimensional E F]
       Valued.toNontriviallyNormedField (w'.restrict E).adicCompletion ℤᵐ⁰
     spectralNorm (w'.restrict E).adicCompletion w'.adicCompletion y
       = placeCompletionAbsoluteValue E w' y := by
-  letI := placeCompletionRankOne (w'.restrict E)
-  letI : NontriviallyNormedField (w'.restrict E).adicCompletion :=
+  let := placeCompletionRankOne (w'.restrict E)
+  let : NontriviallyNormedField (w'.restrict E).adicCompletion :=
     Valued.toNontriviallyNormedField (w'.restrict E).adicCompletion ℤᵐ⁰
-  haveI : IsUltrametricDist (w'.restrict E).adicCompletion :=
+  have : IsUltrametricDist (w'.restrict E).adicCompletion :=
     IsUltrametricDist.isUltrametricDist_of_isNonarchimedean_norm
       (fun a b => Valuation.norm_add_le Valued.v a b)
-  haveI : Algebra.IsAlgebraic (w'.restrict E).adicCompletion w'.adicCompletion :=
+  have : Algebra.IsAlgebraic (w'.restrict E).adicCompletion w'.adicCompletion :=
     Algebra.IsAlgebraic.of_finite _ _
   exact (spectralNorm_unique_field_norm_ext (f := placeCompletionAbsoluteValue E w')
     (placeCompletionAbsoluteValue_extends E w') y).symm
@@ -7654,7 +7637,7 @@ theorem absoluteValue_algebraMap_le_one_iff
     (w' : Place K F) (g : F) :
     placeCompletionAbsoluteValue E w' (algebraMap F w'.adicCompletion g) ≤ 1
       ↔ g ∈ w'.toValuationSubring := by
-  letI := placeCompletionRankOne w'
+  let := placeCompletionRankOne w'
   have hr : (0 : ℝ) < ((w'.ramificationIndex E : ℝ))⁻¹ :=
     inv_pos.mpr (Nat.cast_pos.mpr (w'.ramificationIndex_pos (F := E)))
 
@@ -7710,8 +7693,8 @@ theorem semilocalDistinctKernels_holds :
     rwa [completionSemilocalComponent_tmul, map_one, one_mul,
       completionSemilocalComponent_tmul, map_one, one_mul] at h'
 
-  letI := placeCompletionRankOne v
-  letI : NontriviallyNormedField v.adicCompletion :=
+  let := placeCompletionRankOne v
+  let : NontriviallyNormedField v.adicCompletion :=
     Valued.toNontriviallyNormedField v.adicCompletion ℤᵐ⁰
   have hσinj : Function.Injective σ := σ.toRingHom.injective
   have hσspec : ∀ y, spectralNorm v.adicCompletion w''.1.adicCompletion (σ y)
@@ -7775,7 +7758,7 @@ theorem ramificationIdx_completion_eq
       valued_adicCompletionComap, hπval', ← WithZero.coe_pow, WithZero.coe_inj,
       ← ofAdd_nsmul, nsmul_eq_mul, mul_neg_one, he]
 
-  refine Ideal.ramificationIdx_spec ?_ ?_
+  refine Ideal.ramificationIdx'_spec ?_ ?_
   · rw [hmap, Ideal.span_singleton_le_iff_mem,
       show maximalIdeal (w'.adicCompletionIntegers : Type _)
         = w'.heightOneSpectrum.completionIdeal F from rfl,
@@ -7808,10 +7791,10 @@ theorem inertiaDeg_completion_eq
     (maximalIdeal (w'.restrict E).adicCompletionIntegers).inertiaDeg'
       (maximalIdeal w'.adicCompletionIntegers) = w'.inertiaDeg E := by
 
-  haveI : IsLocalHom (algebraMap (w'.restrict E).adicCompletionIntegers
+  have : IsLocalHom (algebraMap (w'.restrict E).adicCompletionIntegers
       w'.adicCompletionIntegers) :=
     isLocalHom_placeCompletionIntegersComap E w'
-  haveI : (maximalIdeal w'.adicCompletionIntegers).LiesOver
+  have : (maximalIdeal w'.adicCompletionIntegers).LiesOver
       (maximalIdeal (w'.restrict E).adicCompletionIntegers) := by
     have hcomap : (maximalIdeal w'.adicCompletionIntegers).comap
         (algebraMap (w'.restrict E).adicCompletionIntegers w'.adicCompletionIntegers)
@@ -7839,22 +7822,22 @@ theorem finrankCompletionEqRamificationInertia_of_isSeparable [Algebra.IsSeparab
   intro _ _ _ v wfib
   have hv : wfib.1.restrict E = v := Place.mem_fiber.mp wfib.2
 
-  haveI hsep : Algebra.IsSeparable v.adicCompletion wfib.1.adicCompletion :=
+  have hsep : Algebra.IsSeparable v.adicCompletion wfib.1.adicCompletion :=
     isSeparable_fiberCompletion v wfib
   rcases wfib with ⟨w', hw'⟩
   dsimp only at hv hsep ⊢
   subst hv
 
-  haveI : Algebra.IsSeparable (w'.restrict E).adicCompletion w'.adicCompletion := hsep
-  haveI : Algebra.IsAlgebraic (w'.restrict E).adicCompletion w'.adicCompletion :=
+  have : Algebra.IsSeparable (w'.restrict E).adicCompletion w'.adicCompletion := hsep
+  have : Algebra.IsAlgebraic (w'.restrict E).adicCompletion w'.adicCompletion :=
     Algebra.IsAlgebraic.of_finite _ _
-  haveI : IsIntegralClosure w'.adicCompletionIntegers
+  have : IsIntegralClosure w'.adicCompletionIntegers
       (w'.restrict E).adicCompletionIntegers w'.adicCompletion :=
     isIntegralClosure_adicCompletionIntegers E w'
-  haveI : IsNoetherian (w'.restrict E).adicCompletionIntegers w'.adicCompletionIntegers :=
+  have : IsNoetherian (w'.restrict E).adicCompletionIntegers w'.adicCompletionIntegers :=
     IsIntegralClosure.isNoetherian (w'.restrict E).adicCompletionIntegers
       (w'.restrict E).adicCompletion w'.adicCompletion w'.adicCompletionIntegers
-  haveI : Module.Finite (w'.restrict E).adicCompletionIntegers w'.adicCompletionIntegers :=
+  have : Module.Finite (w'.restrict E).adicCompletionIntegers w'.adicCompletionIntegers :=
     Module.IsNoetherian.finite _ _
 
   have hpne : maximalIdeal (w'.restrict E).adicCompletionIntegers ≠ ⊥ := by

@@ -1,7 +1,4 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.OrderedAffineCover
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.FormalGeometry.FormalFunctions.StructureSheafCoboundaries
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_exists_appTop_pullback_map_eq_appTop_pullback_fst_of_isProper
 attribute [-instance] AlgebraicGeometry.OModulePresheaf.instSubsingletonObjZero AlgebraicGeometry.OModulePresheaf.Leray.relAltC_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltCechDifferential_modΓ AlgebraicGeometry.OModulePresheaf.Leray.relAltC_modΓ AlgebraicGeometry.OModulePresheaf.Leray.biC_abGrp AlgebraicGeometry.OModulePresheaf.Leray.relAltH_modΓ AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltCechDifferential_smul AlgebraicGeometry.OModulePresheaf.Leray.relAltH_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.relAltH_smul AlgebraicGeometry.OModulePresheaf.Leray.biC_module AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instDecidableEqIdx AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintype AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instLinearOrder AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintypeIdx DoubleComplex.instModuleE₂I DoubleComplex.Bounded.modR DoubleComplex.instModuleE₂II DoubleComplex.instAddCommGroupE₂II DoubleComplex.Bounded.abGrp DoubleComplex.instAddCommGroupE₂I AlgebraicGeometry.ChowDatum.hι_closed AlgebraicGeometry.ChowDatumProj.hιN_closed AlgebraicGeometry.ChowDatumProj.hp_proper AlgebraicGeometry.ChowDatum.hp_isoU AlgebraicGeometry.ChowDatum.hp_proper AlgebraicGeometry.ProjSpace.algebraAway AlgebraicGeometry.ProjSpace.instIsProperProdOverπ AlgebraicGeometry.ChowDatumProj.hp_isoU AlgebraicGeometry.ProjSpace.isProper_π AlgebraicGeometry.ProjSpace.finiteType_mvPolynomial ProjSpaceCech.GradedModule.H.module ProjSpaceCech.GradedModule.H.addCommGroup ProjSpaceCech.GradedModule.sec.instAdd ProjSpaceCech.GradedModule.sec.instNeg ProjSpaceCech.GradedModule.addCommGroup₂ ProjSpaceCech.GradedModule.Frac.setoid ProjSpaceCech.GradedModule.modR ProjSpaceCech.GradedModule.sec.instModule ProjSpaceCech.GradedModule.sec.instAddCommGroup ProjSpaceCech.GradedModule.sec.instZero
@@ -480,8 +477,8 @@ theorem main (n : ℕ) :
               rw [Category.comp_id, ← Spec.map_comp, ← CommRingCat.ofHom_comp,
                 Ideal.Quotient.factor_comp_mk])).appTop t =
           (pullback.fst q (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (I ^ n))))).appTop a := by
-  haveI : CompactSpace P := QuasiCompact.compactSpace_of_compactSpace q
-  haveI : IsAffineHom (pullback.diagonal (terminal.from P)) := by
+  have : CompactSpace P := QuasiCompact.compactSpace_of_compactSpace q
+  have : IsAffineHom (pullback.diagonal (terminal.from P)) := by
     have : IsSeparated (terminal.from P) := by rw [← terminal.comp_from q]; infer_instance
     infer_instance
   let K := SolML0C.cover P
@@ -634,7 +631,7 @@ lemma exists_section_eq_one_eq_zero :
     intro b b'
     by_cases hbb' : b = b'
     · subst hbb'; rfl
-    · haveI := hsub b b' hbb'
+    · have := hsub b b' hbb'
       exact Subsingleton.elim _ _
   obtain ⟨e, he, -⟩ := Y.sheaf.existsUnique_gluing' W ⊤ (fun b => homOfLE le_top) hcover sf hcompat
   exact ⟨e, he true, he false⟩

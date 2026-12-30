@@ -1,7 +1,5 @@
 import Mathlib.Analysis.MellinTransform
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AutomorphicForm.BesselKernel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Analysis.BesselFunctions.LanglandsKernelIntegrable
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_LanglandsTunnell_ArchBessel_hasDerivAt_besselKernel
 
@@ -45,7 +43,7 @@ theorem hasDerivAt_g (x t : ℝ) :
   have h1 : HasDerivAt (fun y : ℝ => -(y * (t + t⁻¹) / 2)) (-(1 * (t + t⁻¹) / 2)) x :=
     (((hasDerivAt_id x).mul_const (t + t⁻¹)).div_const 2).neg
   have h2 := h1.exp
-  convert h2 using 1 <;> ring
+  convert h2 using 1; ring
 
 noncomputable def F' (ν : ℂ) (x t : ℝ) : ℂ :=
   -((E x t * (t : ℂ) ^ (ν - 1 - 1) + E x t * (t : ℂ) ^ (ν + 1 - 1)) / 2)

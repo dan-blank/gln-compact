@@ -86,7 +86,7 @@ lemma counit_app_pullbackLocalSection {N : X.Modules} {U : Y.Opens} (n : Γ((Mod
       (n : Γ(N, φ ⁻¹ᵁ U)) := by
   have h := congrArg (fun k => Scheme.Modules.Hom.app k U n)
     ((Modules.pullbackPushforwardAdjunction φ).right_triangle_components N)
-  simp only [Functor.id_obj, Functor.comp_obj, Scheme.Modules.Hom.comp_app, Scheme.Modules.Hom.id_app,
+  simp only [Scheme.Modules.Hom.comp_app, Scheme.Modules.Hom.id_app,
     CategoryTheory.comp_apply, CategoryTheory.id_apply] at h
   exact h
 

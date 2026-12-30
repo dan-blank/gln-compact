@@ -1,4 +1,3 @@
-import Mathlib
 import ForMathlib.Compatibility.Statements
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.FreyCurve.Ramification
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
@@ -314,7 +313,7 @@ theorem valuation_sub_lt_one_of_mem_inertiaSubgroupIn' (A : ValuationSubring F) 
   refine ⟨hmem, ?_⟩
   rw [inertiaSubgroup, MonoidHom.mem_ker] at hd
   have h := RingEquiv.congr_fun hd (IsLocalRing.residue A ⟨a, ha⟩)
-  rw [MulSemiringAction.toRingAut_apply, MulSemiringAction.toRingEquiv_apply,
+  rw [MulSemiringAction.toRingAut_apply, MulSemiringAction.toRingEquiv_apply_apply,
     ← IsLocalRing.ResidueField.residue_smul, RingAut.one_apply, IsLocalRing.residue_def,
     IsLocalRing.residue_def] at h
   have h2 : d • (⟨a, ha⟩ : A) - ⟨a, ha⟩ ∈ IsLocalRing.maximalIdeal A := Ideal.Quotient.eq.mp h
@@ -371,7 +370,7 @@ private theorem _root_.ValuationSubring.exists_integralClosure_mul_eq_of_mem (hp
     ∃ x s : integralClosure ℤ (AlgebraicClosure ℚ), s ∉ A.center ∧
       a * s = x := by
   let F : IntermediateField ℚ (AlgebraicClosure ℚ) := IntermediateField.adjoin ℚ {a}
-  haveI : FiniteDimensional ℚ F :=
+  have : FiniteDimensional ℚ F :=
     IntermediateField.adjoin.finiteDimensional (Algebra.IsIntegral.isIntegral a)
   let a' : F := ⟨a, IntermediateField.mem_adjoin_simple_self ℚ a⟩
   have ha' : algebraMap F (AlgebraicClosure ℚ) a' = a := rfl
@@ -462,7 +461,7 @@ private theorem _root_.ValuationSubring.mem_inertiaSubgroupIn_of_forall_valuatio
   rw [inertiaSubgroup, MonoidHom.mem_ker]
   ext r
   obtain ⟨a, rfl⟩ := IsLocalRing.residue_surjective r
-  rw [MulSemiringAction.toRingAut_apply, MulSemiringAction.toRingEquiv_apply,
+  rw [MulSemiringAction.toRingAut_apply, MulSemiringAction.toRingEquiv_apply_apply,
     ← IsLocalRing.ResidueField.residue_smul, RingAut.one_apply, IsLocalRing.residue_def,
     IsLocalRing.residue_def]
   apply Ideal.Quotient.eq.mpr
@@ -615,51 +614,51 @@ theorem exists_lift_valuation_sub_lt_one_of_mem_inertia (τ : L ≃ₐ[F] L)
       ∀ b : integralClosure ℤ (AlgebraicClosure ℚ),
         A.valuation (σ b - b) < 1 := by
   classical
-  haveI : Algebra.IsAlgebraic F (AlgebraicClosure ℚ) := Algebra.IsAlgebraic.tower_top (K := ℚ) F
-  haveI : Normal F (AlgebraicClosure ℚ) := Normal.tower_top_of_normal ℚ F _
-  haveI : Algebra.IsSeparable F (AlgebraicClosure ℚ) :=
+  have : Algebra.IsAlgebraic F (AlgebraicClosure ℚ) := Algebra.IsAlgebraic.tower_top (K := ℚ) F
+  have : Normal F (AlgebraicClosure ℚ) := Normal.tower_top_of_normal ℚ F _
+  have : Algebra.IsSeparable F (AlgebraicClosure ℚ) :=
     Algebra.isSeparable_tower_top_of_isSeparable ℚ F _
-  haveI : Algebra.IsAlgebraic L (AlgebraicClosure ℚ) := Algebra.IsAlgebraic.tower_top (K := F) L
-  haveI : Algebra.IsIntegral L (AlgebraicClosure ℚ) :=
+  have : Algebra.IsAlgebraic L (AlgebraicClosure ℚ) := Algebra.IsAlgebraic.tower_top (K := F) L
+  have : Algebra.IsIntegral L (AlgebraicClosure ℚ) :=
     Algebra.isAlgebraic_iff_isIntegral.mp inferInstance
-  haveI : Normal L (AlgebraicClosure ℚ) := Normal.tower_top_of_normal F L _
-  haveI : Algebra.IsSeparable L (AlgebraicClosure ℚ) :=
+  have : Normal L (AlgebraicClosure ℚ) := Normal.tower_top_of_normal F L _
+  have : Algebra.IsSeparable L (AlgebraicClosure ℚ) :=
     Algebra.isSeparable_tower_top_of_isSeparable F L _
-  haveI : IsGalois L (AlgebraicClosure ℚ) := ⟨⟩
+  have : IsGalois L (AlgebraicClosure ℚ) := ⟨⟩
   set Q : Ideal (𝓞 L) := primeUnder A L with hQdef
   set 𝔔 : Ideal (integralClosure ℤ (AlgebraicClosure ℚ)) := A.center with h𝔔def
   have hτ' : ∀ x : 𝓞 L, τ • x - x ∈ Q := fun x => (AddSubgroup.mem_inertia.mp hτ) x
   have hstabτ : τ • Q = Q := Ideal.inertia_le_stabilizer Q hτ
 
-  letI actG : MulSemiringAction (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)
+  let actG : MulSemiringAction (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)
       (integralClosure ℤ (AlgebraicClosure ℚ)) := inferInstance
-  letI actGI : DistribMulAction (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)
+  let actGI : DistribMulAction (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)
       (Ideal (integralClosure ℤ (AlgebraicClosure ℚ))) := Ideal.pointwiseDistribMulAction
-  letI obj572 : MulAction (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)
+  let obj572 : MulAction (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)
       (Ideal (integralClosure ℤ (AlgebraicClosure ℚ))) := DistribMulAction.toMulAction
-  letI dsmulGI : DistribSMul (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)
+  let dsmulGI : DistribSMul (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)
       (Ideal (integralClosure ℤ (AlgebraicClosure ℚ))) := DistribMulAction.toDistribSMul
-  letI smulzGI : SMulZeroClass (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)
+  let smulzGI : SMulZeroClass (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)
       (Ideal (integralClosure ℤ (AlgebraicClosure ℚ))) := DistribSMul.toSMulZeroClass
-  letI smulGI : SMul (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)
+  let smulGI : SMul (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)
       (Ideal (integralClosure ℤ (AlgebraicClosure ℚ))) := SMulZeroClass.toSMul
 
   let f : 𝓞 L →+* integralClosure ℤ (AlgebraicClosure ℚ) :=
     (algebraMap (𝓞 L) (AlgebraicClosure ℚ)).codRestrict (integralClosure ℤ (AlgebraicClosure ℚ))
       fun x => (map_isIntegral_int (algebraMap (𝓞 L) (AlgebraicClosure ℚ))
         (Algebra.IsIntegral.isIntegral x))
-  letI algOB : Algebra (𝓞 L) (integralClosure ℤ (AlgebraicClosure ℚ)) := f.toAlgebra
+  let algOB : Algebra (𝓞 L) (integralClosure ℤ (AlgebraicClosure ℚ)) := f.toAlgebra
   have hf_coe : ∀ x : 𝓞 L, ((algebraMap (𝓞 L) (integralClosure ℤ (AlgebraicClosure ℚ)) x :
       integralClosure ℤ (AlgebraicClosure ℚ)) : AlgebraicClosure ℚ) =
         algebraMap L (AlgebraicClosure ℚ) (x : L) :=
     fun x => rfl
-  haveI : IsScalarTower (𝓞 L) (integralClosure ℤ (AlgebraicClosure ℚ)) (AlgebraicClosure ℚ) :=
+  have : IsScalarTower (𝓞 L) (integralClosure ℤ (AlgebraicClosure ℚ)) (AlgebraicClosure ℚ) :=
     IsScalarTower.of_algebraMap_eq fun x => rfl
 
   have hmemQ : ∀ x : 𝓞 L, algebraMap (𝓞 L) (integralClosure ℤ (AlgebraicClosure ℚ)) x ∈ 𝔔 ↔
       x ∈ Q := fun x => by
     rw [h𝔔def, ValuationSubring.mem_center_iff, hf_coe, hQdef, mem_primeUnder_iff]
-  haveI h𝔔lies : 𝔔.LiesOver Q := ⟨by
+  have h𝔔lies : 𝔔.LiesOver Q := ⟨by
     ext x
     rw [Ideal.under_def, Ideal.mem_comap, hmemQ]⟩
 
@@ -700,17 +699,17 @@ theorem exists_lift_valuation_sub_lt_one_of_mem_inertia (τ : L ≃ₐ[F] L)
       algebraMap L (AlgebraicClosure ℚ) x
     rw [AlgEquiv.restrictNormal_commutes]
     exact g.commutes x
-  letI actL : MulSemiringAction (AlgebraicClosure ℚ ≃ₐ[L] AlgebraicClosure ℚ)
+  let actL : MulSemiringAction (AlgebraicClosure ℚ ≃ₐ[L] AlgebraicClosure ℚ)
       (integralClosure ℤ (AlgebraicClosure ℚ)) := MulSemiringAction.compHom _ rsh
-  letI actLI : DistribMulAction (AlgebraicClosure ℚ ≃ₐ[L] AlgebraicClosure ℚ)
+  let actLI : DistribMulAction (AlgebraicClosure ℚ ≃ₐ[L] AlgebraicClosure ℚ)
       (Ideal (integralClosure ℤ (AlgebraicClosure ℚ))) := Ideal.pointwiseDistribMulAction
-  letI obj573 : MulAction (AlgebraicClosure ℚ ≃ₐ[L] AlgebraicClosure ℚ)
+  let obj573 : MulAction (AlgebraicClosure ℚ ≃ₐ[L] AlgebraicClosure ℚ)
       (Ideal (integralClosure ℤ (AlgebraicClosure ℚ))) := DistribMulAction.toMulAction
-  letI dsmulLI : DistribSMul (AlgebraicClosure ℚ ≃ₐ[L] AlgebraicClosure ℚ)
+  let dsmulLI : DistribSMul (AlgebraicClosure ℚ ≃ₐ[L] AlgebraicClosure ℚ)
       (Ideal (integralClosure ℤ (AlgebraicClosure ℚ))) := DistribMulAction.toDistribSMul
-  letI smulzLI : SMulZeroClass (AlgebraicClosure ℚ ≃ₐ[L] AlgebraicClosure ℚ)
+  let smulzLI : SMulZeroClass (AlgebraicClosure ℚ ≃ₐ[L] AlgebraicClosure ℚ)
       (Ideal (integralClosure ℤ (AlgebraicClosure ℚ))) := DistribSMul.toSMulZeroClass
-  letI smulLI : SMul (AlgebraicClosure ℚ ≃ₐ[L] AlgebraicClosure ℚ)
+  let smulLI : SMul (AlgebraicClosure ℚ ≃ₐ[L] AlgebraicClosure ℚ)
       (Ideal (integralClosure ℤ (AlgebraicClosure ℚ))) := SMulZeroClass.toSMul
   have hrs : ∀ (g : AlgebraicClosure ℚ ≃ₐ[L] AlgebraicClosure ℚ)
       (b : integralClosure ℤ (AlgebraicClosure ℚ)), g • b = rsh g • b := fun _ _ => rfl
@@ -721,18 +720,18 @@ theorem exists_lift_valuation_sub_lt_one_of_mem_inertia (τ : L ≃ₐ[F] L)
     rw [Ideal.mem_pointwise_smul_iff_inv_smul_mem, Ideal.mem_pointwise_smul_iff_inv_smul_mem,
       ← map_inv, hrs]
 
-  haveI : SMulCommClass (AlgebraicClosure ℚ ≃ₐ[L] AlgebraicClosure ℚ) (𝓞 L)
+  have : SMulCommClass (AlgebraicClosure ℚ ≃ₐ[L] AlgebraicClosure ℚ) (𝓞 L)
       (integralClosure ℤ (AlgebraicClosure ℚ)) := ⟨fun g a b => by
     apply Subtype.ext
     change g ((algebraMap L (AlgebraicClosure ℚ) (a : L)) * (b : AlgebraicClosure ℚ)) =
       algebraMap L (AlgebraicClosure ℚ) (a : L) * g (b : AlgebraicClosure ℚ)
     rw [map_mul, AlgEquiv.commutes]⟩
-  letI : TopologicalSpace (integralClosure ℤ (AlgebraicClosure ℚ)) := ⊥
-  haveI : DiscreteTopology (integralClosure ℤ (AlgebraicClosure ℚ)) := ⟨rfl⟩
-  haveI : ContinuousSMul (AlgebraicClosure ℚ ≃ₐ[L] AlgebraicClosure ℚ)
+  let : TopologicalSpace (integralClosure ℤ (AlgebraicClosure ℚ)) := ⊥
+  have : DiscreteTopology (integralClosure ℤ (AlgebraicClosure ℚ)) := ⟨rfl⟩
+  have : ContinuousSMul (AlgebraicClosure ℚ ≃ₐ[L] AlgebraicClosure ℚ)
       (integralClosure ℤ (AlgebraicClosure ℚ)) := by
     refine continuousSMul_iff_stabilizer_isOpen.mpr fun b => ?_
-    haveI : FiniteDimensional L (IntermediateField.adjoin L {(b : AlgebraicClosure ℚ)}) :=
+    have : FiniteDimensional L (IntermediateField.adjoin L {(b : AlgebraicClosure ℚ)}) :=
       IntermediateField.adjoin.finiteDimensional
         (Algebra.IsIntegral.isIntegral (b : AlgebraicClosure ℚ))
     refine Subgroup.isOpen_mono ?_
@@ -744,7 +743,7 @@ theorem exists_lift_valuation_sub_lt_one_of_mem_inertia (τ : L ≃ₐ[F] L)
     change g (b : AlgebraicClosure ℚ) = b
     rw [IntermediateField.mem_fixingSubgroup_iff] at hg
     exact hg _ (IntermediateField.mem_adjoin_simple_self L (b : AlgebraicClosure ℚ))
-  haveI : Algebra.IsInvariant (𝓞 L) (integralClosure ℤ (AlgebraicClosure ℚ))
+  have : Algebra.IsInvariant (𝓞 L) (integralClosure ℤ (AlgebraicClosure ℚ))
       (AlgebraicClosure ℚ ≃ₐ[L] AlgebraicClosure ℚ) := ⟨fun b hb => by
     have hb' : (b : AlgebraicClosure ℚ) ∈ Set.range (algebraMap L (AlgebraicClosure ℚ)) := by
       rw [InfiniteGalois.mem_range_algebraMap_iff_fixed]
@@ -953,8 +952,8 @@ theorem inertia_eq_top (I : Subgroup (M ≃ₐ[F] M)) (hI : I ≤ Q.inertia (M �
 theorem ramificationIdx_under_fixedField_inertia (I : Subgroup (M ≃ₐ[F] M))
     (hI : I = Q.inertia (M ≃ₐ[F] M)) :
     (Q.under (𝓞 (fixedField I))).ramificationIdx' Q = (Q.under (𝓞 F)).ramificationIdx' Q := by
-  haveI : (Q.under (𝓞 (fixedField I))).IsMaximal := Ideal.IsMaximal.under (𝓞 (fixedField I)) Q
-  haveI : (Q.under (𝓞 F)).IsMaximal := Ideal.IsMaximal.under (𝓞 F) Q
+  have : (Q.under (𝓞 (fixedField I))).IsMaximal := Ideal.IsMaximal.under (𝓞 (fixedField I)) Q
+  have : (Q.under (𝓞 F)).IsMaximal := Ideal.IsMaximal.under (𝓞 F) Q
   have hpE : Q.under (𝓞 (fixedField I)) ≠ ⊥ :=
     Ring.ne_bot_of_isMaximal_of_not_isField ‹_› (RingOfIntegers.not_isField (fixedField I))
   have hpF : Q.under (𝓞 F) ≠ ⊥ :=
@@ -986,12 +985,12 @@ theorem main (E : IntermediateField F M)
   subst hE
   have key := ramificationIdx_under_fixedField_inertia F M Q (Q.inertia (M ≃ₐ[F] M)) rfl
   refine ⟨?_, key⟩
-  haveI : (Q.under (𝓞 F)).IsMaximal := Ideal.IsMaximal.under (𝓞 F) Q
+  have : (Q.under (𝓞 F)).IsMaximal := Ideal.IsMaximal.under (𝓞 F) Q
   have hpF : Q.under (𝓞 F) ≠ ⊥ :=
     Ring.ne_bot_of_isMaximal_of_not_isField ‹_› (RingOfIntegers.not_isField F)
   have hne : (Q.under (𝓞 F)).ramificationIdx' Q ≠ 0 :=
-    IsDedekindDomain.ramificationIdx_ne_zero_of_liesOver Q hpF
-  have tower := Ideal.ramificationIdx_algebra_tower' (Q.under (𝓞 F))
+    IsDedekindDomain.ramificationIdx'_ne_zero_of_liesOver Q hpF
+  have tower := Ideal.ramificationIdx'_algebra_tower' (Q.under (𝓞 F))
     (Q.under (𝓞 ↥(IntermediateField.fixedField (Q.inertia (M ≃ₐ[F] M))))) Q
   rw [key] at tower
   exact (mul_eq_right₀ hne).mp tower.symm
@@ -1196,7 +1195,7 @@ theorem algebraMap_mem_pow_ramificationIdx_mul (Q : Ideal B) (hQ : Q.IsPrime) (h
   have hmapI : ¬ I.map (algebraMap A B) ≤ Q := by
     rwa [Ideal.map_le_iff_le_comap]
 
-  have hle : 𝔮.map (algebraMap A B) ≤ Q ^ e := Ideal.le_pow_ramificationIdx
+  have hle : 𝔮.map (algebraMap A B) ≤ Q ^ e := Ideal.le_pow_ramificationIdx'
   have hcount : (UniqueFactorizationMonoid.normalizedFactors (𝔮.map (algebraMap A B))).count Q = e :=
     (Ideal.IsDedekindDomain.ramificationIdx'_eq_normalizedFactors_count hmap0 hQ hQ0).symm
   have hpowle : (𝔮.map (algebraMap A B)) ^ m ≤ Q ^ (e * m) := by
@@ -1270,18 +1269,18 @@ theorem main
     ∃ n : ℤ, P.valuation (((y : AlgebraicClosure ℚ)) * (algebraMap F (AlgebraicClosure ℚ) ϖ) ^ n) = 1 := by
   classical
 
-  haveI : IsScalarTower ℚ F ↥M := IsScalarTower.of_algebraMap_eq fun r => by rw [eq_ratCast, eq_ratCast, map_ratCast]
-  haveI : CharZero ↥M := charZero_of_injective_algebraMap (algebraMap F ↥M).injective
-  haveI : FiniteDimensional ℚ ↥M := Module.Finite.trans F ↥M
-  haveI hNF : NumberField ↥M := @NumberField.mk _ _ inferInstance inferInstance
+  have : IsScalarTower ℚ F ↥M := IsScalarTower.of_algebraMap_eq fun r => by rw [eq_ratCast, eq_ratCast, map_ratCast]
+  have : CharZero ↥M := charZero_of_injective_algebraMap (algebraMap F ↥M).injective
+  have : FiniteDimensional ℚ ↥M := Module.Finite.trans F ↥M
+  have hNF : NumberField ↥M := @NumberField.mk _ _ inferInstance inferInstance
 
   set E : IntermediateField F ↥M := IntermediateField.fixedField (Q.inertia (↥M ≃ₐ[F] ↥M)) with hE
   have hyE : y ∈ E := (IntermediateField.mem_fixedField_iff _ _).mpr hfix
-  haveI : IsScalarTower ℚ F ↥E := IsScalarTower.of_algebraMap_eq fun r => by rw [eq_ratCast, eq_ratCast, map_ratCast]
-  haveI : CharZero ↥E := charZero_of_injective_algebraMap (algebraMap F ↥E).injective
-  haveI : FiniteDimensional F ↥E := IntermediateField.finiteDimensional_left E
-  haveI : FiniteDimensional ℚ ↥E := Module.Finite.trans F ↥E
-  haveI hNE : NumberField ↥E := @NumberField.mk _ _ inferInstance inferInstance
+  have : IsScalarTower ℚ F ↥E := IsScalarTower.of_algebraMap_eq fun r => by rw [eq_ratCast, eq_ratCast, map_ratCast]
+  have : CharZero ↥E := charZero_of_injective_algebraMap (algebraMap F ↥E).injective
+  have : FiniteDimensional F ↥E := IntermediateField.finiteDimensional_left E
+  have : FiniteDimensional ℚ ↥E := Module.Finite.trans F ↥E
+  have hNE : NumberField ↥E := @NumberField.mk _ _ inferInstance inferInstance
 
   obtain ⟨-, hee⟩ := NumberField.ramificationIdx_under_fixedField_inertia_eq_one F ↥M Q E hE
   set e := (Q.under (𝓞 F)).ramificationIdx' Q with hedef
@@ -1318,11 +1317,11 @@ theorem main
   have hQle' : (Q.under (𝓞 F)).map (algebraMap (𝓞 F) (𝓞 ↥M)) ≤ Q := Ideal.map_comap_le
   have he0 : e ≠ 0 := by
     rw [hedef]
-    exact Ideal.IsDedekindDomain.ramificationIdx_ne_zero hmapF0 hQm.isPrime hQle'
+    exact Ideal.IsDedekindDomain.ramificationIdx'_ne_zero hmapF0 hQm.isPrime hQle'
   set W := V ^ e with hWdef
   have hW0 : W ≠ 0 := pow_ne_zero e hV0
-  have hWlt : W < 1 := pow_lt_one₀ zero_le' hVlt he0
-  have hWpos : 0 < W := lt_of_le_of_ne zero_le' hW0.symm
+  have hWlt : W < 1 := pow_lt_one₀ zero_le hVlt he0
+  have hWpos : 0 < W := lt_of_le_of_ne zero_le hW0.symm
 
   have hreadF : ∀ (c : 𝓞 F) (m : ℕ), c ∈ Q.under (𝓞 F) ^ m → c ∉ Q.under (𝓞 F) ^ (m + 1) →
       P.valuation (algebraMap F (AlgebraicClosure ℚ) c) = W ^ m := by
@@ -1430,7 +1429,7 @@ theorem main
       have h1le : 1 ≤ W ^ k := by
         obtain ⟨n, hn⟩ : ∃ n : ℕ, k = -(n : ℤ) := ⟨(-k).toNat, by omega⟩
         rw [hn, zpow_neg, zpow_natCast, one_le_inv₀ (pow_pos hWpos n)]
-        exact pow_le_one₀ zero_le' hWlt.le
+        exact pow_le_one₀ zero_le hWlt.le
       exact absurd (hk ▸ hvϖlt) (not_lt.mpr h1le)
     by_contra hne
     have hk2 : 2 ≤ k := by omega
@@ -1446,7 +1445,7 @@ theorem main
     have htP : algebraMap F (AlgebraicClosure ℚ) (ϖ / (πF : F) ^ n) ∈ P :=
       (P.valuation_le_one_iff _).mp (hvt.le.trans hWlt.le)
     have hpP : algebraMap F (AlgebraicClosure ℚ) ((πF : F) ^ n) ∈ P :=
-      (P.valuation_le_one_iff _).mp (hvp.le.trans (pow_le_one₀ zero_le' hWlt.le))
+      (P.valuation_le_one_iff _).mp (hvp.le.trans (pow_le_one₀ zero_le hWlt.le))
     have hprod : (⟨ϖ, hϖP⟩ : ↥(P.comap (algebraMap F (AlgebraicClosure ℚ)))) =
         (⟨ϖ / (πF : F) ^ n, htP⟩ : ↥(P.comap (algebraMap F (AlgebraicClosure ℚ)))) * ⟨(πF : F) ^ n, hpP⟩ := by
       apply Subtype.ext
@@ -1460,7 +1459,7 @@ theorem main
     · have := hunit _ hu
       change P.valuation (algebraMap F (AlgebraicClosure ℚ) ((πF : F) ^ n)) = 1 at this
       rw [hvp] at this
-      exact (pow_lt_one₀ zero_le' hWlt hn1).ne this
+      exact (pow_lt_one₀ zero_le hWlt hn1).ne this
   have hvϖW : P.valuation (algebraMap F (AlgebraicClosure ℚ) ϖ) = W := by rw [hk, hk1, zpow_one]
 
   have hyE0 : (⟨y, hyE⟩ : ↥E) ≠ 0 := fun h => hy (congrArg Subtype.val h)
@@ -1536,23 +1535,23 @@ theorem key (hP : P.LiesOverPrime q) (ϖ : F) (hϖP : algebraMap F (AlgebraicClo
       y = u * (algebraMap F (AlgebraicClosure ℚ) ϖ) ^ m := by
   classical
 
-  haveI : IsScalarTower ℚ F (AlgebraicClosure ℚ) :=
+  have : IsScalarTower ℚ F (AlgebraicClosure ℚ) :=
     IsScalarTower.of_algebraMap_eq fun r => by rw [eq_ratCast, eq_ratCast, map_ratCast]
-  haveI : Algebra.IsAlgebraic ℚ (AlgebraicClosure ℚ) := AlgebraicClosure.isAlgebraic ℚ
-  haveI : Algebra.IsAlgebraic F (AlgebraicClosure ℚ) := Algebra.IsAlgebraic.tower_top (K := ℚ) F
-  haveI : IsAlgClosure F (AlgebraicClosure ℚ) := ⟨inferInstance, inferInstance⟩
-  haveI : Normal F (AlgebraicClosure ℚ) := inferInstance
+  have : Algebra.IsAlgebraic ℚ (AlgebraicClosure ℚ) := AlgebraicClosure.isAlgebraic ℚ
+  have : Algebra.IsAlgebraic F (AlgebraicClosure ℚ) := Algebra.IsAlgebraic.tower_top (K := ℚ) F
+  have : IsAlgClosure F (AlgebraicClosure ℚ) := ⟨inferInstance, inferInstance⟩
+  have : Normal F (AlgebraicClosure ℚ) := inferInstance
   let K₁ : IntermediateField F (AlgebraicClosure ℚ) := IntermediateField.adjoin F {y}
-  haveI : FiniteDimensional F ↥K₁ :=
+  have : FiniteDimensional F ↥K₁ :=
     IntermediateField.adjoin.finiteDimensional (Algebra.IsIntegral.isIntegral y)
-  haveI : FiniteDimensional F ↥(IntermediateField.normalClosure F ↥K₁ (AlgebraicClosure ℚ)) := inferInstance
-  haveI : IsGalois F ↥(IntermediateField.normalClosure F ↥K₁ (AlgebraicClosure ℚ)) := by
+  have : FiniteDimensional F ↥(IntermediateField.normalClosure F ↥K₁ (AlgebraicClosure ℚ)) := inferInstance
+  have : IsGalois F ↥(IntermediateField.normalClosure F ↥K₁ (AlgebraicClosure ℚ)) := by
     rw [isGalois_iff]; exact ⟨inferInstance, inferInstance⟩
   have hyM : y ∈ IntermediateField.normalClosure F ↥K₁ (AlgebraicClosure ℚ) := IntermediateField.le_normalClosure K₁ (IntermediateField.mem_adjoin_simple_self F y)
   obtain ⟨Q, hQmax, hQle, hQlt, hQI⟩ :=
     ValuationSubring.exists_ideal_ringOfIntegers_inertia_eq_map_restrictNormalHom_of_isGalois F P q hP
       (IntermediateField.normalClosure F ↥K₁ (AlgebraicClosure ℚ))
-  haveI := hQmax
+  have := hQmax
   have hfix' : ∀ τ : ↥(IntermediateField.normalClosure F ↥K₁ (AlgebraicClosure ℚ)) ≃ₐ[F] ↥(IntermediateField.normalClosure F ↥K₁ (AlgebraicClosure ℚ)), τ ∈ Q.inertia (↥(IntermediateField.normalClosure F ↥K₁ (AlgebraicClosure ℚ)) ≃ₐ[F] ↥(IntermediateField.normalClosure F ↥K₁ (AlgebraicClosure ℚ))) → τ ⟨y, hyM⟩ = ⟨y, hyM⟩ := by
     intro τ hτ
     rw [← hQI] at hτ
@@ -1576,7 +1575,7 @@ theorem key (hP : P.LiesOverPrime q) (ϖ : F) (hϖP : algebraMap F (AlgebraicClo
       rw [← hk, zpow_natCast, map_mul, map_pow]
       calc P.valuation y * P.valuation (algebraMap F (AlgebraicClosure ℚ) ϖ) ^ n.toNat
           ≤ 1 * P.valuation (algebraMap F (AlgebraicClosure ℚ) ϖ) ^ n.toNat := by gcongr
-        _ < 1 := by rw [one_mul]; exact pow_lt_one₀ zero_le' hϖ1 hk0
+        _ < 1 := by rw [one_mul]; exact pow_lt_one₀ zero_le hϖ1 hk0
     exact absurd hn hlt.ne
   refine ⟨(-n).toNat, y * algebraMap F (AlgebraicClosure ℚ) ϖ ^ n, by simpa using hn, ?_, ?_⟩
   · intro σ hσ
@@ -1677,8 +1676,8 @@ theorem main (hP : P.LiesOverPrime q) (ϖ : F) (hϖP : algebraMap F (AlgebraicCl
     set V := P.valuation (algebraMap F (AlgebraicClosure ℚ) ϖ) with hV
     have hpos : 0 < V := by
       rw [hV]; exact (Valuation.pos_iff _).mpr hϖ0
-    have hpi : V ^ i ≤ V := pow_le_of_le_one zero_le' hvϖ.le (Nat.pos_iff_ne_zero.mp hi)
-    have hpj : V ^ j ≤ V := pow_le_of_le_one zero_le' hvϖ.le (Nat.pos_iff_ne_zero.mp hj)
+    have hpi : V ^ i ≤ V := pow_le_of_le_one zero_le hvϖ.le (Nat.pos_iff_ne_zero.mp hi)
+    have hpj : V ^ j ≤ V := pow_le_of_le_one zero_le hvϖ.le (Nat.pos_iff_ne_zero.mp hj)
     have h1 : P.valuation ((ua : T′) : AlgebraicClosure ℚ) * V ^ i ≤ V :=
       (mul_le_mul' hua1 hpi).trans_eq (one_mul V)
     have h2 : P.valuation ((ub : T′) : AlgebraicClosure ℚ) * V ^ j ≤ V :=

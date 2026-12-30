@@ -1,23 +1,5 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.TateCurve.SymmetricAdditionIdentities
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.TateCurve.WeierstrassDefectCoefficients
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.TateCurve.DivisorConvolution
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.TateCurve.AdditionIdentityDefsKey
 
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCurveAddition.SeriesIdentitiesPart01
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCurveAddition.SeriesIdentitiesPart02
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCurve.XCoordinateInverse
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCurve.XCoordinatePeriodic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCurve.XCoordinatePeriodicPowers
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCurve.DefectCoefficientOne
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCurve.XCoordinateQExpansion
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCurve.YCoordinateQExpansion
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCurve.YCoordinatePeriodic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Parts.TateCurvePoint
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCurve.YCoordinatePeriodicPowers
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCurve.TranslateIntoAnnulus
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCurve.EquationOfDefectVanishing
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 namespace FermatProofs.TateDifferenceExpansionRegion
 
 open scoped NNReal
@@ -348,7 +330,7 @@ private lemma oddEnvelopeTotalTerm_eq_add (hq0 : q ≠ 0) (_hw0 : w ≠ 0) (p : 
     oddEnvelopeTotalTerm c w q p = oddEnvelopeAlphaTerm c w q p + oddEnvelopeBetaTerm c w q p := by
   simp only [oddEnvelopeTotalTerm, oddEnvelopeAlphaTerm, oddEnvelopeBetaTerm]
   by_cases hg : 1 ≤ p.2 ∧ p.2 ≤ p.1
-  · rw [if_pos hg, if_pos hg, if_pos hg]
+  · rw [ite_eq_left hg, ite_eq_left hg, ite_eq_left hg]
     obtain ⟨j, hj⟩ : ∃ j, p.1 = j + p.2 := ⟨p.1 - p.2, by omega⟩
     rw [hj]
     have hsub : j + p.2 - p.2 = j := by omega
@@ -360,7 +342,7 @@ private lemma oddEnvelopeTotalTerm_eq_add (hq0 : q ≠ 0) (_hw0 : w ≠ 0) (p : 
       rw [mul_inv, mul_pow]
     rw [hsplit]
     linear_combination (-(c (j + p.2) p.2 * w⁻¹ ^ p.2 * q ^ j)) * hcancel
-  · rw [if_neg hg, if_neg hg, if_neg hg]
+  · rw [ite_eq_right hg, ite_eq_right hg, ite_eq_right hg]
     ring
 
 variable {B : ℝ} {d : ℕ}
@@ -380,11 +362,11 @@ private lemma summable_oddEnvelopeAlphaTerm (hB : 0 ≤ B)
     (fun i => by positivity) (fun k => by positivity) ?_ ?_
   · intro p hp
     simp only [oddEnvelopeAlphaTerm]
-    exact if_neg fun hg => hp hg.2
+    exact ite_eq_right fun hg => hp hg.2
   · intro p
     simp only [oddEnvelopeAlphaTerm, oddEnvelopeShiftPair]
     by_cases hg : 1 ≤ p.2
-    · rw [if_pos ⟨hg, by omega⟩]
+    · rw [ite_eq_left ⟨hg, by omega⟩]
       rw [norm_mul, norm_mul, norm_pow, norm_pow]
       have h1 : ‖c (p.1 + p.2) p.2‖ ≤ B * (((p.1 : ℝ) + 1) ^ d * ((p.2 : ℝ) + 1) ^ d) :=
         le_trans (hc _ _)
@@ -402,7 +384,7 @@ private lemma summable_oddEnvelopeAlphaTerm (hB : 0 ≤ B)
             refine mul_le_mul_of_nonneg_left h3 (by positivity)
         _ = (B * ((p.1 : ℝ) + 1) ^ d * ‖q‖ ^ p.1)
               * (((p.2 : ℝ) + 1) ^ d * (‖q‖ * ‖w‖) ^ p.2) := by ring
-    · rw [if_neg fun hcon => hg hcon.1, norm_zero]
+    · rw [ite_eq_right fun hcon => hg hcon.1, norm_zero]
       positivity
 
 set_option maxHeartbeats 4000000 in
@@ -422,11 +404,11 @@ private lemma summable_oddEnvelopeBetaTerm (hB : 0 ≤ B)
     (fun i => by positivity) (fun k => by positivity) ?_ ?_
   · intro p hp
     simp only [oddEnvelopeBetaTerm]
-    exact if_neg fun hg => hp hg.2
+    exact ite_eq_right fun hg => hp hg.2
   · intro p
     simp only [oddEnvelopeBetaTerm, oddEnvelopeShiftPair]
     by_cases hg : 1 ≤ p.2
-    · rw [if_pos ⟨hg, by omega⟩]
+    · rw [ite_eq_left ⟨hg, by omega⟩]
       have h0 : p.1 + p.2 - p.2 = p.1 := by omega
       rw [h0, norm_neg, norm_mul, norm_mul, norm_pow, norm_pow]
       have h1 : ‖c (p.1 + p.2) p.2‖ ≤ B * (((p.1 : ℝ) + 1) ^ d * ((p.2 : ℝ) + 1) ^ d) :=
@@ -438,7 +420,7 @@ private lemma summable_oddEnvelopeBetaTerm (hB : 0 ≤ B)
             exact mul_le_mul_of_nonneg_right h1 (by positivity)
         _ = (B * ((p.1 : ℝ) + 1) ^ d * ‖q‖ ^ p.1)
               * (((p.2 : ℝ) + 1) ^ d * ‖w⁻¹‖ ^ p.2) := by ring
-    · rw [if_neg fun hcon => hg hcon.1, norm_zero]
+    · rw [ite_eq_right fun hcon => hg hcon.1, norm_zero]
       positivity
 
 private lemma summable_oddEnvelopeTotalTerm (hB : 0 ≤ B)
@@ -467,8 +449,8 @@ private lemma tsum_oddEnvelopeAlphaTerm (hB : 0 ≤ B)
   have hpM : p.1 + p.2 = M := Finset.HasAntidiagonal.mem_antidiagonal.mp hp
   simp only [oddEnvelopeAlphaTerm]
   by_cases hg : 1 ≤ p.2 ∧ p.2 ≤ p.1
-  · rw [if_pos hg, if_pos hg, hpM]
-  · rw [if_neg hg, if_neg hg, zero_mul]
+  · rw [ite_eq_left hg, ite_eq_left hg, hpM]
+  · rw [ite_eq_right hg, ite_eq_right hg, zero_mul]
 
 set_option maxHeartbeats 4000000 in
 private lemma tsum_oddEnvelopeBetaTerm (hB : 0 ≤ B)
@@ -480,7 +462,7 @@ private lemma tsum_oddEnvelopeBetaTerm (hB : 0 ≤ B)
     by_contra hcon
     refine hp ?_
     simp only [oddEnvelopeBetaTerm]
-    refine if_neg fun hg => hcon (mem_range_oddEnvelopeShiftPair hg.2)
+    refine ite_eq_right fun hg => hcon (mem_range_oddEnvelopeShiftPair hg.2)
   rw [← shiftPairE_injective.tsum_eq hsupport]
   have hcomp : Summable fun p : ℕ × ℕ => oddEnvelopeBetaTerm c w q (oddEnvelopeShiftPair p) :=
     (summable_oddEnvelopeBetaTerm hB hc hq0 hw hqw).comp_injective shiftPairE_injective
@@ -491,10 +473,10 @@ private lemma tsum_oddEnvelopeBetaTerm (hB : 0 ≤ B)
   refine tsum_congr fun k => ?_
   simp only [oddEnvelopeBetaTerm, oddEnvelopeShiftPair]
   by_cases hk : 1 ≤ k
-  · rw [if_pos ⟨hk, by omega⟩, if_pos hk]
+  · rw [ite_eq_left ⟨hk, by omega⟩, ite_eq_left hk]
     have h0 : M + k - k = M := by omega
     rw [h0]
-  · rw [if_neg fun hcon => hk hcon.1, if_neg hk, zero_mul, neg_zero]
+  · rw [ite_eq_right fun hcon => hk hcon.1, ite_eq_right hk, zero_mul, neg_zero]
 
 set_option maxHeartbeats 4000000 in
 private lemma tsum_oddEnvelopeTotalTerm (hB : 0 ≤ B)
@@ -508,12 +490,12 @@ private lemma tsum_oddEnvelopeTotalTerm (hB : 0 ≤ B)
   have hvanish : ∀ k ∉ Finset.Icc 1 N, oddEnvelopeTotalTerm c w q (N, k) = 0 := by
     intro k hk
     simp only [oddEnvelopeTotalTerm]
-    refine if_neg fun hg => hk (Finset.mem_Icc.mpr ⟨hg.1, hg.2⟩)
+    refine ite_eq_right fun hg => hk (Finset.mem_Icc.mpr ⟨hg.1, hg.2⟩)
   rw [tsum_eq_sum hvanish, Finset.sum_mul]
   refine Finset.sum_congr rfl fun k hk => ?_
   have hk' := Finset.mem_Icc.mp hk
   simp only [oddEnvelopeTotalTerm]
-  rw [if_pos ⟨hk'.1, hk'.2⟩]
+  rw [ite_eq_left ⟨hk'.1, hk'.2⟩]
 
 end EnvRegroup
 
@@ -552,7 +534,7 @@ private lemma norm_specTail_le_env (hB : 0 ≤ B)
     mul_nonneg (mul_nonneg hB (by positivity)) (polyGeomBound_nonneg d (le_of_lt hr0))
   refine norm_tsum_le_of_forall_le_of_nonneg hC0 fun k => ?_
   by_cases hk : 1 ≤ k
-  · rw [if_pos hk, norm_mul, norm_pow]
+  · rw [ite_eq_left hk, norm_mul, norm_pow]
     have h1 : ‖c (M + k) k‖ ≤ B * (((M : ℝ) + 1) ^ d * ((k : ℝ) + 1) ^ d) :=
       le_trans (hc _ _)
         (mul_le_mul_of_nonneg_left (add_one_pow_le_mul_add_one_pow d M k) hB)
@@ -565,7 +547,7 @@ private lemma norm_specTail_le_env (hB : 0 ≤ B)
           refine mul_le_mul_of_nonneg_left (le_polyGeomBound d hr0 hr1 k) ?_
           exact mul_nonneg hB (by positivity)
       _ = B * ((M : ℝ) + 1) ^ d * polyGeomBound d r := by ring
-  · rw [if_neg hk, norm_zero]
+  · rw [ite_eq_right hk, norm_zero]
     exact hC0
 
 private lemma norm_auxiliaryEvalRows_le_env {s : ℕ → ℕ → Finset ℤ} {a : ℕ → ℕ → ℤ → K}
@@ -814,7 +796,7 @@ private lemma spec_eq_zero_of_diamond_odd_env (hB : 0 ≤ B)
         field_simp
         ring
       rcases lt_trichotomy k k₀ with hlt | heq | hgt
-      · rw [if_neg (Nat.ne_of_lt hlt)]
+      · rw [ite_eq_right (Nat.ne_of_lt hlt)]
         have hw1 : ‖x ^ k * (x ^ k₀)⁻¹‖ < 1 := by
           rw [norm_mul, norm_inv, norm_pow, norm_pow, ← div_eq_mul_inv]
           rw [div_lt_one (pow_pos (lt_trans one_pos hx) k₀)]
@@ -835,7 +817,7 @@ private lemma spec_eq_zero_of_diamond_odd_env (hB : 0 ≤ B)
         rw [sub_zero, mul_zero] at hlim
         refine Tendsto.congr (fun t => (hpt t).symm) hlim
       · subst heq
-        rw [if_pos rfl]
+        rw [ite_eq_left rfl]
         have hw1 : x ^ k * (x ^ k)⁻¹ = 1 := mul_inv_cancel₀ (pow_ne_zero _ hx0)
         have hz : ‖(x ^ (k + k))⁻¹‖ < 1 := by
           rw [norm_inv, inv_lt_one_iff₀]
@@ -853,7 +835,7 @@ private lemma spec_eq_zero_of_diamond_odd_env (hB : 0 ≤ B)
           exact (h1.sub hzlim).const_mul _
         rw [sub_zero, mul_one] at hlim
         refine Tendsto.congr (fun t => (hpt t).symm) hlim
-      · rw [if_neg (by omega)]
+      · rw [ite_eq_right (by omega)]
         have hzero : c M k = 0 := norms_le_uniformBound k hgt hkM
         have hconst : ∀ t, c M k * ((v t) ^ k - (v t)⁻¹ ^ k) * (v t)⁻¹ ^ k₀ = 0 := by
           intro t
@@ -866,7 +848,7 @@ private lemma spec_eq_zero_of_diamond_odd_env (hB : 0 ≤ B)
       tendsto_finsetSum _ hterm
     have hcollapse : (∑ k ∈ Finset.Icc 1 M, if k = k₀ then c M k₀ else 0) = c M k₀ := by
       rw [Finset.sum_ite_eq' (Finset.Icc 1 M) k₀ (fun _ => c M k₀)]
-      rw [if_pos (Finset.mem_Icc.mpr ⟨hk₀1, hk₀M⟩)]
+      rw [ite_eq_left (Finset.mem_Icc.mpr ⟨hk₀1, hk₀M⟩)]
     rw [hcollapse] at hsum
     exact Tendsto.congr (fun t => (hfeq t).symm) hsum
   exact tendsto_nhds_unique hflim hf0
@@ -1183,7 +1165,7 @@ private lemma evenEnvelopeTotalTerm_eq_add (hq0 : q ≠ 0) (_hw0 : w ≠ 0) (p :
     evenEnvelopeTotalTerm c w q p = evenEnvelopeAlphaTerm c w q p + evenEnvelopeBetaTerm c w q p + evenEnvelopeGammaTerm c q p := by
   simp only [evenEnvelopeTotalTerm, evenEnvelopeAlphaTerm, evenEnvelopeBetaTerm, evenEnvelopeGammaTerm]
   by_cases hg : 1 ≤ p.2 ∧ p.2 ≤ p.1
-  · rw [if_pos hg, if_pos hg, if_pos hg, if_pos hg]
+  · rw [ite_eq_left hg, ite_eq_left hg, ite_eq_left hg, ite_eq_left hg]
     obtain ⟨j, hj⟩ : ∃ j, p.1 = j + p.2 := ⟨p.1 - p.2, by omega⟩
     rw [hj]
     have hsub : j + p.2 - p.2 = j := by omega
@@ -1195,7 +1177,7 @@ private lemma evenEnvelopeTotalTerm_eq_add (hq0 : q ≠ 0) (_hw0 : w ≠ 0) (p :
       rw [mul_inv, mul_pow]
     rw [hsplit]
     linear_combination (c (j + p.2) p.2 * w⁻¹ ^ p.2 * q ^ j) * hcancel
-  · rw [if_neg hg, if_neg hg, if_neg hg, if_neg hg]
+  · rw [ite_eq_right hg, ite_eq_right hg, ite_eq_right hg, ite_eq_right hg]
     ring
 
 variable {B : ℝ} {d : ℕ}
@@ -1215,11 +1197,11 @@ private lemma summable_evenEnvelopeAlphaTerm (hB : 0 ≤ B)
     (fun i => by positivity) (fun k => by positivity) ?_ ?_
   · intro p hp
     simp only [evenEnvelopeAlphaTerm]
-    exact if_neg fun hg => hp hg.2
+    exact ite_eq_right fun hg => hp hg.2
   · intro p
     simp only [evenEnvelopeAlphaTerm, evenEnvelopeShiftPair]
     by_cases hg : 1 ≤ p.2
-    · rw [if_pos ⟨hg, by omega⟩]
+    · rw [ite_eq_left ⟨hg, by omega⟩]
       rw [norm_mul, norm_mul, norm_pow, norm_pow]
       have h1 : ‖c (p.1 + p.2) p.2‖ ≤ B * (((p.1 : ℝ) + 1) ^ d * ((p.2 : ℝ) + 1) ^ d) :=
         le_trans (hc _ _)
@@ -1237,7 +1219,7 @@ private lemma summable_evenEnvelopeAlphaTerm (hB : 0 ≤ B)
             refine mul_le_mul_of_nonneg_left h3 (by positivity)
         _ = (B * ((p.1 : ℝ) + 1) ^ d * ‖q‖ ^ p.1)
               * (((p.2 : ℝ) + 1) ^ d * (‖q‖ * ‖w‖) ^ p.2) := by ring
-    · rw [if_neg fun hcon => hg hcon.1, norm_zero]
+    · rw [ite_eq_right fun hcon => hg hcon.1, norm_zero]
       positivity
 
 set_option maxHeartbeats 4000000 in
@@ -1257,11 +1239,11 @@ private lemma summable_evenEnvelopeBetaTerm (hB : 0 ≤ B)
     (fun i => by positivity) (fun k => by positivity) ?_ ?_
   · intro p hp
     simp only [evenEnvelopeBetaTerm]
-    exact if_neg fun hg => hp hg.2
+    exact ite_eq_right fun hg => hp hg.2
   · intro p
     simp only [evenEnvelopeBetaTerm, evenEnvelopeShiftPair]
     by_cases hg : 1 ≤ p.2
-    · rw [if_pos ⟨hg, by omega⟩]
+    · rw [ite_eq_left ⟨hg, by omega⟩]
       have h0 : p.1 + p.2 - p.2 = p.1 := by omega
       rw [h0, norm_mul, norm_mul, norm_pow, norm_pow]
       have h1 : ‖c (p.1 + p.2) p.2‖ ≤ B * (((p.1 : ℝ) + 1) ^ d * ((p.2 : ℝ) + 1) ^ d) :=
@@ -1273,7 +1255,7 @@ private lemma summable_evenEnvelopeBetaTerm (hB : 0 ≤ B)
             exact mul_le_mul_of_nonneg_right h1 (by positivity)
         _ = (B * ((p.1 : ℝ) + 1) ^ d * ‖q‖ ^ p.1)
               * (((p.2 : ℝ) + 1) ^ d * ‖w⁻¹‖ ^ p.2) := by ring
-    · rw [if_neg fun hcon => hg hcon.1, norm_zero]
+    · rw [ite_eq_right fun hcon => hg hcon.1, norm_zero]
       positivity
 
 set_option maxHeartbeats 4000000 in
@@ -1291,11 +1273,11 @@ private lemma summable_evenEnvelopeGammaTerm (hB : 0 ≤ B)
     (fun i => by positivity) (fun k => by positivity) ?_ ?_
   · intro p hp
     simp only [evenEnvelopeGammaTerm]
-    exact if_neg fun hg => hp hg.2
+    exact ite_eq_right fun hg => hp hg.2
   · intro p
     simp only [evenEnvelopeGammaTerm, evenEnvelopeShiftPair]
     by_cases hg : 1 ≤ p.2
-    · rw [if_pos ⟨hg, by omega⟩]
+    · rw [ite_eq_left ⟨hg, by omega⟩]
       rw [norm_mul, norm_mul, norm_pow]
       have h1 : ‖c (p.1 + p.2) p.2‖ ≤ B * (((p.1 : ℝ) + 1) ^ d * ((p.2 : ℝ) + 1) ^ d) :=
         le_trans (hc _ _)
@@ -1307,7 +1289,7 @@ private lemma summable_evenEnvelopeGammaTerm (hB : 0 ≤ B)
             exact mul_le_mul norm_neg_ofNat_two_le_one h1 (norm_nonneg _) zero_le_one
         _ = (B * ((p.1 : ℝ) + 1) ^ d * ‖q‖ ^ p.1)
               * (((p.2 : ℝ) + 1) ^ d * ‖q‖ ^ p.2) := by rw [h2]; ring
-    · rw [if_neg fun hcon => hg hcon.1, norm_zero]
+    · rw [ite_eq_right fun hcon => hg hcon.1, norm_zero]
       positivity
 
 private lemma summable_evenEnvelopeTotalTerm (hB : 0 ≤ B)
@@ -1336,8 +1318,8 @@ private lemma tsum_evenEnvelopeAlphaTerm (hB : 0 ≤ B)
   have hpM : p.1 + p.2 = M := Finset.HasAntidiagonal.mem_antidiagonal.mp hp
   simp only [evenEnvelopeAlphaTerm]
   by_cases hg : 1 ≤ p.2 ∧ p.2 ≤ p.1
-  · rw [if_pos hg, if_pos hg, hpM]
-  · rw [if_neg hg, if_neg hg, zero_mul]
+  · rw [ite_eq_left hg, ite_eq_left hg, hpM]
+  · rw [ite_eq_right hg, ite_eq_right hg, zero_mul]
 
 set_option maxHeartbeats 4000000 in
 private lemma tsum_evenEnvelopeBetaTerm (hB : 0 ≤ B)
@@ -1349,7 +1331,7 @@ private lemma tsum_evenEnvelopeBetaTerm (hB : 0 ≤ B)
     by_contra hcon
     refine hp ?_
     simp only [evenEnvelopeBetaTerm]
-    refine if_neg fun hg => hcon (mem_range_evenEnvelopeShiftPair hg.2)
+    refine ite_eq_right fun hg => hcon (mem_range_evenEnvelopeShiftPair hg.2)
   rw [← evenEnvelopeShiftPair_injective.tsum_eq hsupport]
   have hcomp : Summable fun p : ℕ × ℕ => evenEnvelopeBetaTerm c w q (evenEnvelopeShiftPair p) :=
     (summable_evenEnvelopeBetaTerm hB hc hq0 hw hqw).comp_injective evenEnvelopeShiftPair_injective
@@ -1360,10 +1342,10 @@ private lemma tsum_evenEnvelopeBetaTerm (hB : 0 ≤ B)
   refine tsum_congr fun k => ?_
   simp only [evenEnvelopeBetaTerm, evenEnvelopeShiftPair]
   by_cases hk : 1 ≤ k
-  · rw [if_pos ⟨hk, by omega⟩, if_pos hk]
+  · rw [ite_eq_left ⟨hk, by omega⟩, ite_eq_left hk]
     have h0 : M + k - k = M := by omega
     rw [h0]
-  · rw [if_neg fun hcon => hk hcon.1, if_neg hk, zero_mul]
+  · rw [ite_eq_right fun hcon => hk hcon.1, ite_eq_right hk, zero_mul]
 
 set_option maxHeartbeats 4000000 in
 private lemma tsum_evenEnvelopeGammaTerm (hB : 0 ≤ B)
@@ -1375,14 +1357,14 @@ private lemma tsum_evenEnvelopeGammaTerm (hB : 0 ≤ B)
   have hvanish : ∀ k ∉ Finset.Icc 1 N, evenEnvelopeGammaTerm c q (N, k) = 0 := by
     intro k hk
     simp only [evenEnvelopeGammaTerm]
-    refine if_neg fun hg => hk (Finset.mem_Icc.mpr ⟨hg.1, hg.2⟩)
+    refine ite_eq_right fun hg => hk (Finset.mem_Icc.mpr ⟨hg.1, hg.2⟩)
   rw [tsum_eq_sum hvanish]
   simp only [specGamma]
   rw [Finset.sum_mul]
   refine Finset.sum_congr rfl fun k hk => ?_
   have hk' := Finset.mem_Icc.mp hk
   simp only [evenEnvelopeGammaTerm]
-  rw [if_pos ⟨hk'.1, hk'.2⟩]
+  rw [ite_eq_left ⟨hk'.1, hk'.2⟩]
 
 set_option maxHeartbeats 4000000 in
 
@@ -1397,12 +1379,12 @@ private lemma tsum_evenEnvelopeTotalTerm (hB : 0 ≤ B)
   have hvanish : ∀ k ∉ Finset.Icc 1 N, evenEnvelopeTotalTerm c w q (N, k) = 0 := by
     intro k hk
     simp only [evenEnvelopeTotalTerm]
-    refine if_neg fun hg => hk (Finset.mem_Icc.mpr ⟨hg.1, hg.2⟩)
+    refine ite_eq_right fun hg => hk (Finset.mem_Icc.mpr ⟨hg.1, hg.2⟩)
   rw [tsum_eq_sum hvanish, Finset.sum_mul]
   refine Finset.sum_congr rfl fun k hk => ?_
   have hk' := Finset.mem_Icc.mp hk
   simp only [evenEnvelopeTotalTerm]
-  rw [if_pos ⟨hk'.1, hk'.2⟩]
+  rw [ite_eq_left ⟨hk'.1, hk'.2⟩]
 
 end EnvRegroupEven
 
@@ -1441,7 +1423,7 @@ private lemma norm_specTail_le_envEv_even (hB : 0 ≤ B)
     mul_nonneg (mul_nonneg hB (by positivity)) (polyGeomBound_nonneg d (le_of_lt hr0))
   refine norm_tsum_le_of_forall_le_of_nonneg hC0 fun k => ?_
   by_cases hk : 1 ≤ k
-  · rw [if_pos hk, norm_mul, norm_pow]
+  · rw [ite_eq_left hk, norm_mul, norm_pow]
     have h1 : ‖c (M + k) k‖ ≤ B * (((M : ℝ) + 1) ^ d * ((k : ℝ) + 1) ^ d) :=
       le_trans (hc _ _)
         (mul_le_mul_of_nonneg_left (add_one_pow_le_mul_add_one_pow d M k) hB)
@@ -1454,7 +1436,7 @@ private lemma norm_specTail_le_envEv_even (hB : 0 ≤ B)
           refine mul_le_mul_of_nonneg_left (le_polyGeomBound d hr0 hr1 k) ?_
           exact mul_nonneg hB (by positivity)
       _ = B * ((M : ℝ) + 1) ^ d * polyGeomBound d r := by ring
-  · rw [if_neg hk, norm_zero]
+  · rw [ite_eq_right hk, norm_zero]
     exact hC0
 
 private lemma norm_specGamma_le_env_even (hB : 0 ≤ B)
@@ -1739,7 +1721,7 @@ private lemma spec_eq_zero_of_diamond_env_even (hB : 0 ≤ B)
         field_simp
         ring
       rcases lt_trichotomy k k₀ with hlt | heq | hgt
-      · rw [if_neg (Nat.ne_of_lt hlt)]
+      · rw [ite_eq_right (Nat.ne_of_lt hlt)]
         have hw1 : ‖x ^ k * (x ^ k₀)⁻¹‖ < 1 := by
           rw [norm_mul, norm_inv, norm_pow, norm_pow, ← div_eq_mul_inv]
           rw [div_lt_one (pow_pos (lt_trans one_pos hx) k₀)]
@@ -1760,7 +1742,7 @@ private lemma spec_eq_zero_of_diamond_env_even (hB : 0 ≤ B)
         rw [add_zero, mul_zero] at hlim
         refine Tendsto.congr (fun t => (hpt t).symm) hlim
       · subst heq
-        rw [if_pos rfl]
+        rw [ite_eq_left rfl]
         have hw1 : x ^ k * (x ^ k)⁻¹ = 1 := mul_inv_cancel₀ (pow_ne_zero _ hx0)
         have hz : ‖(x ^ (k + k))⁻¹‖ < 1 := by
           rw [norm_inv, inv_lt_one_iff₀]
@@ -1778,7 +1760,7 @@ private lemma spec_eq_zero_of_diamond_env_even (hB : 0 ≤ B)
           exact (h1.add hzlim).const_mul _
         rw [add_zero, mul_one] at hlim
         refine Tendsto.congr (fun t => (hpt t).symm) hlim
-      · rw [if_neg (by omega)]
+      · rw [ite_eq_right (by omega)]
         have hzero : c M k = 0 := norms_le_uniformBound k hgt hkM
         have hconst : ∀ t, c M k * ((v t) ^ k + (v t)⁻¹ ^ k) * (v t)⁻¹ ^ k₀ = 0 := by
           intro t
@@ -1791,7 +1773,7 @@ private lemma spec_eq_zero_of_diamond_env_even (hB : 0 ≤ B)
       tendsto_finsetSum _ hterm
     have hcollapse : (∑ k ∈ Finset.Icc 1 M, if k = k₀ then c M k₀ else 0) = c M k₀ := by
       rw [Finset.sum_ite_eq' (Finset.Icc 1 M) k₀ (fun _ => c M k₀)]
-      rw [if_pos (Finset.mem_Icc.mpr ⟨hk₀1, hk₀M⟩)]
+      rw [ite_eq_left (Finset.mem_Icc.mpr ⟨hk₀1, hk₀M⟩)]
     rw [hcollapse] at hsum
     exact Tendsto.congr (fun t => (hfeq t).symm) hsum
   exact tendsto_nhds_unique hflim hf0
@@ -2362,7 +2344,6 @@ theorem two_mul_sum_Ico_id_cast (d : ℕ) :
     · simp
     · rw [Finset.sum_Ico_succ_top (by omega : 1 ≤ d), mul_add]
       push_cast
-      push_cast at ih
       linear_combination ih
 
 theorem six_mul_sum_Ico_mul_cast (d : ℕ) :

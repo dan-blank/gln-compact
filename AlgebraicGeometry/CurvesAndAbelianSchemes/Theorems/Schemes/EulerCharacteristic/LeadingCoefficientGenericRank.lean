@@ -1,25 +1,4 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.EulerCharacteristic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Tensor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Constructions
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Hom
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.TensorPowerBasic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Topology.KrullDimension.ProperClosedSubset
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.EulerCharacteristic.Additivity
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.QuasicoherentPresheaves.ExactSequenceTensorFlat
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CoherentSheaves.DevissageInduction
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechFiniteness.Proper
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CoherentSheaves.TensorCoherent
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CoherentSheaves.LocallyTrivialCoherent
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CoherentSheaves.LocallyTrivialQuasicoherent
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.LocallyFree.ProjectiveSections
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.Tensor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.EulerCharacteristic.TwistPolynomial
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CoherentSheaves.PushforwardStructureSheafCoherent
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.BijectiveHomEquiv
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.OfModules
 section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_coeff_eq_rankAtStalk_mul_coeff_of_forall_eulerChar_twist_tensorPow_eq
 attribute [-instance] AlgebraicGeometry.OModulePresheaf.Leray.relAltC_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltCechDifferential_modΓ AlgebraicGeometry.OModulePresheaf.Leray.relAltC_modΓ AlgebraicGeometry.OModulePresheaf.Leray.biC_abGrp AlgebraicGeometry.OModulePresheaf.Leray.relAltH_modΓ AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltCechDifferential_smul AlgebraicGeometry.OModulePresheaf.Leray.relAltH_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.relAltH_smul AlgebraicGeometry.OModulePresheaf.Leray.biC_module AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instDecidableEqIdx AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintype AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instLinearOrder AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintypeIdx DoubleComplex.instModuleE₂I DoubleComplex.Bounded.modR DoubleComplex.instModuleE₂II DoubleComplex.instAddCommGroupE₂II DoubleComplex.Bounded.abGrp DoubleComplex.instAddCommGroupE₂I AlgebraicGeometry.ChowDatum.hι_closed AlgebraicGeometry.ChowDatumProj.hιN_closed AlgebraicGeometry.ChowDatumProj.hp_proper AlgebraicGeometry.ChowDatum.hp_isoU AlgebraicGeometry.ChowDatum.hp_proper AlgebraicGeometry.ProjSpace.algebraAway AlgebraicGeometry.ProjSpace.instIsProperProdOverπ AlgebraicGeometry.ChowDatumProj.hp_isoU AlgebraicGeometry.ProjSpace.isProper_π AlgebraicGeometry.ProjSpace.finiteType_mvPolynomial ProjSpaceCech.GradedModule.H.module ProjSpaceCech.GradedModule.H.addCommGroup ProjSpaceCech.GradedModule.sec.instAdd ProjSpaceCech.GradedModule.sec.instNeg ProjSpaceCech.GradedModule.addCommGroup₂ ProjSpaceCech.GradedModule.Frac.setoid ProjSpaceCech.GradedModule.modR ProjSpaceCech.GradedModule.sec.instModule ProjSpaceCech.GradedModule.sec.instAddCommGroup ProjSpaceCech.GradedModule.sec.instZero ProjSpaceCech.GradedModule.Presentation.fJ
@@ -45,7 +24,7 @@ theorem rankAtStalk_eq_zero_of_forall_exists_smul_eq_zero {M : Type u} [AddCommG
     (𝔭 : PrimeSpectrum B) (h : ∀ m : M, ∃ a : B, a ∉ 𝔭.asIdeal ∧ a • m = 0) :
     Module.rankAtStalk (R := B) M 𝔭 = 0 := by
   unfold Module.rankAtStalk
-  haveI : Subsingleton (LocalizedModule 𝔭.asIdeal.primeCompl M) := by
+  have : Subsingleton (LocalizedModule 𝔭.asIdeal.primeCompl M) := by
     refine ⟨fun x y => ?_⟩
     have hx : ∀ z : LocalizedModule 𝔭.asIdeal.primeCompl M, z = 0 := by
       intro z
@@ -80,7 +59,7 @@ theorem genRank_add {M₁ M₂ M₃ : Type u} [AddCommGroup M₁] [Module B M₁
     [AddCommGroup M₃] [Module B M₃] [Module.Finite B M₂]
     (f : M₁ →ₗ[B] M₂) (g : M₂ →ₗ[B] M₃) (hf : Function.Injective f) (hg : Function.Surjective g)
     (hfg : Function.Exact f g) : genRank (B := B) M₂ = genRank (B := B) M₁ + genRank (B := B) M₃ := by
-  haveI : Module.Flat B (FractionRing B) := IsLocalization.flat (FractionRing B) (nonZeroDivisors B)
+  have : Module.Flat B (FractionRing B) := IsLocalization.flat (FractionRing B) (nonZeroDivisors B)
   have hf' : Function.Injective (f.baseChange (FractionRing B)) := by
     rw [LinearMap.baseChange_eq_ltensor]
     exact Module.Flat.lTensor_preserves_injective_linearMap f hf
@@ -127,7 +106,7 @@ theorem withBot_aux (D : WithBot ℕ∞) (hD : 0 ≤ D) (d : ℕ) (h : D + 1 ≤
       have hn : n + 1 ≤ d := by exact_mod_cast h'
       refine ⟨by omega, ?_⟩
       have hn' : n ≤ d - 1 := by omega
-      have : (n : ℕ∞) ≤ ((d - 1 : ℕ) : ℕ∞) := (ENat.coe_le_coe).mpr hn'
+      have : (n : ℕ∞) ≤ ((d - 1 : ℕ) : ℕ∞) := (ENat.natCast_le_natCast).mpr hn'
       exact (WithBot.coe_le_coe).mpr this
 
 theorem dim_lt_of_ne_top [IrreducibleSpace V] (Z₀ : Closeds V) (hne : (Z₀ : Set V).Nonempty) (hZ : Z₀ ≠ ⊤)
@@ -176,7 +155,7 @@ theorem cechFinite_twist [IsProper π] (G : OModulePresheaf π) (hc : G.IsCohere
 include hL in
 theorem flat_sections (n : ℕ) (U : V.affineOpens) :
     Module.Flat Γ(V, U.1) ((OModulePresheaf.ofModules π (L.tensorPow n)).obj U.1) := by
-  haveI := Scheme.Modules.projective_sections_of_locallyTrivial (L.tensorPow n) (locTriv_tensorPow L hL n) U
+  have := Scheme.Modules.projective_sections_of_locallyTrivial (L.tensorPow n) (locTriv_tensorPow L hL n) U
   show Module.Flat Γ(V, U.1) Γ(L.tensorPow n, U.1)
   exact Module.Flat.of_projective
 
@@ -194,18 +173,18 @@ theorem chi_add [IsProper π] {G₁ G₂ G₃ : OModulePresheaf π} (S : OModule
 theorem eulerChar_eq_zero_of_subsingleton [IsSeparated π] (G : OModulePresheaf π)
     (hG : ∀ U : V.affineOpens, Subsingleton (G.obj U.1)) : G.eulerChar K = 0 := by
   have hco : ∀ i, Subsingleton (G.cochain K i) := fun i => by
-    haveI : ∀ s : K.Idx i, Subsingleton (G.obj (K.inter s)) := fun s => hG (K.affineInter π s)
+    have : ∀ s : K.Idx i, Subsingleton (G.obj (K.inter s)) := fun s => hG (K.affineInter π s)
     infer_instance
   have hcf : ∀ i, G.cechFinrank K i = 0 := by
     intro i
     cases i with
     | zero =>
-      haveI := hco 0
-      haveI : Subsingleton (G.H0 K) := inferInstance
+      have := hco 0
+      have : Subsingleton (G.H0 K) := inferInstance
       exact Module.finrank_zero_of_subsingleton
     | succ j =>
-      haveI := hco (j + 1)
-      haveI : Subsingleton (G.HSucc K j) := inferInstance
+      have := hco (j + 1)
+      have : Subsingleton (G.HSucc K j) := inferInstance
       exact Module.finrank_zero_of_subsingleton
   rw [OModulePresheaf.eulerChar_def]
   exact Finset.sum_eq_zero fun i _ => by rw [hcf i]; simp
@@ -213,7 +192,7 @@ theorem eulerChar_eq_zero_of_subsingleton [IsSeparated π] (G : OModulePresheaf 
 theorem chi_eq_zero_of_subsingleton [IsSeparated π] (G : OModulePresheaf π)
     (hG : ∀ U : V.affineOpens, Subsingleton (G.obj U.1)) (n : ℕ) : chi π K L G n = 0 := by
   refine eulerChar_eq_zero_of_subsingleton π K _ fun U => ?_
-  haveI := hG U
+  have := hG U
   show Subsingleton (G.obj U.1 ⊗[Γ(V, U.1)] Γ(L.tensorPow n, U.1))
   infer_instance
 
@@ -252,7 +231,7 @@ theorem nonempty_chart : Nonempty U₀.1 := by
 
 theorem rk_eq_zero_of_subsingleton (G : OModulePresheaf π) (hG : ∀ U : V.affineOpens, Subsingleton (G.obj U.1)) :
     rk π U₀ 𝔭 G = 0 := by
-  haveI := hG U₀
+  have := hG U₀
   unfold rk
   rw [Module.rankAtStalk_eq_zero_of_subsingleton]
   rfl
@@ -263,8 +242,8 @@ include h𝔭 in
 
 theorem rk_add {G₁ G₂ G₃ : OModulePresheaf π} (S : OModulePresheaf.AffSES G₁ G₂ G₃) (h₂c : G₂.IsCoherent) :
     rk π U₀ 𝔭 G₂ = rk π U₀ 𝔭 G₁ + rk π U₀ 𝔭 G₃ := by
-  haveI := nonempty_chart U₀ 𝔭
-  haveI : Module.Finite Γ(V, U₀.1) (G₂.obj U₀.1) := h₂c U₀
+  have := nonempty_chart U₀ 𝔭
+  have : Module.Finite Γ(V, U₀.1) (G₂.obj U₀.1) := h₂c U₀
   unfold rk
   rw [rankAtStalk_eq_genRank 𝔭 h𝔭, rankAtStalk_eq_genRank 𝔭 h𝔭, rankAtStalk_eq_genRank 𝔭 h𝔭]
   have hex : Function.Exact (S.inc.appSections U₀) (S.proj.appSections U₀) := by
@@ -276,7 +255,7 @@ include h𝔭 in
 
 theorem rk_eq_zero_of_supportedIn (G : OModulePresheaf π) (hq : G.IsQuasicoherent) (Y : Closeds V)
     (hY : G.SupportedIn Y) (x : V) (hxU : x ∈ U₀.1) (hxY : x ∉ Y) : rk π U₀ 𝔭 G = 0 := by
-  haveI := nonempty_chart U₀ 𝔭
+  have := nonempty_chart U₀ 𝔭
 
   obtain ⟨a, hale, hxa⟩ := U₀.2.exists_basicOpen_le (V := U₀.1 ⊓ Y.compl) ⟨x, ⟨hxU, hxY⟩⟩ hxU
   have hdisj : ((V.basicOpen a : V.Opens) : Set V) ∩ Y = ∅ := by
@@ -305,8 +284,8 @@ noncomputable def actApp (U : V.affineOpens) : (unit π).obj U.1 →ₗ[R] (push
   toFun a := show Γ(Z, ι ⁻¹ᵁ U.1) from ι.appLE U.1 (ι ⁻¹ᵁ U.1) le_rfl a
   map_add' a b := map_add _ a b
   map_smul' r a := by
-    letI := Scheme.TwoAffineOpenCover.algebraOfHom π U.1
-    letI := Scheme.TwoAffineOpenCover.algebraOfHom (ι ≫ π) (ι ⁻¹ᵁ U.1)
+    let := Scheme.TwoAffineOpenCover.algebraOfHom π U.1
+    let := Scheme.TwoAffineOpenCover.algebraOfHom (ι ≫ π) (ι ⁻¹ᵁ U.1)
     show ι.appLE U.1 (ι ⁻¹ᵁ U.1) le_rfl (algebraMap R Γ(V, U.1) r * (show Γ(V, U.1) from a)) =
       algebraMap R Γ(Z, ι ⁻¹ᵁ U.1) r * ι.appLE U.1 (ι ⁻¹ᵁ U.1) le_rfl (show Γ(V, U.1) from a)
     rw [map_mul, OModulePresheaf.appLE_algebraMap]
@@ -393,7 +372,7 @@ noncomputable def lidApp (U : V.affineOpens) : ((unit π).twist N).obj U.1 →�
   toFun t := show Γ(N, U.1) from TensorProduct.lid Γ(V, U.1) Γ(N, U.1) (show Γ(V, U.1) ⊗[Γ(V, U.1)] Γ(N, U.1) from t)
   map_add' s t := map_add _ s t
   map_smul' r t := by
-    letI := Scheme.TwoAffineOpenCover.algebraOfHom π U.1
+    let := Scheme.TwoAffineOpenCover.algebraOfHom π U.1
     show TensorProduct.lid Γ(V, U.1) Γ(N, U.1) (algebraMap R Γ(V, U.1) r • (show Γ(V, U.1) ⊗[Γ(V, U.1)] Γ(N, U.1) from t))
       = algebraMap R Γ(V, U.1) r • TensorProduct.lid Γ(V, U.1) Γ(N, U.1) _
     exact map_smul _ _ _
@@ -523,7 +502,7 @@ include hL hd hq h𝔭 in
 theorem Q_int (Z₀ : Closeds V) (hne : (Z₀ : Set V).Nonempty)
     (_hint : IsIntegral (Scheme.IdealSheafData.vanishingIdeal Z₀).subscheme) :
     Q π K L d q U₀ 𝔭 Z₀ (OModulePresheaf.pushforwardUnit π (Scheme.IdealSheafData.vanishingIdeal Z₀).subschemeι) := by
-  haveI := nonempty_chart U₀ 𝔭
+  have := nonempty_chart U₀ 𝔭
   set ι := (Scheme.IdealSheafData.vanishingIdeal Z₀).subschemeι with hι
   obtain ⟨hOc, hOq, hOs⟩ := isCoherent_isQuasicoherent_supportedIn_pushforwardUnit π ι
   have hOs' : (pushforwardUnit π ι).SupportedIn Z₀ := by

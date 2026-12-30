@@ -1,5 +1,3 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawKernel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.EndomorphismExtension
 
@@ -46,7 +44,7 @@ def endAeval (G : RelativeGroupLaw R f) (hc : G.IsCommutative) (β : SchemeHomOv
 
 theorem endAeval_X (G : RelativeGroupLaw R f) (hc : G.IsCommutative) (β : SchemeHomOver f f) :
     G.endAeval hc β Polynomial.X = β := by
-  letI := G.pointCommGroup hc f
+  let := G.pointCommGroup hc f
   rw [endAeval, Polynomial.natDegree_X, Finset.prod_range_succ, Finset.prod_range_succ,
     Finset.prod_range_zero, Polynomial.coeff_X_zero, Polynomial.coeff_X_one, zpow_zero, zpow_one,
     _root_.one_mul, _root_.one_mul, NeronModelInfra.schemeHomOverNpow_succ,
@@ -90,11 +88,11 @@ def endDegree (G : RelativeGroupLaw K f) (β : SchemeHomOver f f) : ℕ := by
 theorem endDegree_of_isFinite (G : RelativeGroupLaw K f) (β : SchemeHomOver f f)
     [h : IsFinite (G.endKerStr β)] :
     G.endDegree β = (G.endKerStr β).finrank (IsLocalRing.closedPoint K) := by
-  rw [endDegree, if_pos h]
+  rw [endDegree, ite_eq_left h]
 
 theorem endDegree_of_not_isFinite (G : RelativeGroupLaw K f) (β : SchemeHomOver f f)
     (h : ¬ IsFinite (G.endKerStr β)) : G.endDegree β = 0 := by
-  rw [endDegree, if_neg h]
+  rw [endDegree, ite_eq_right h]
 
 instance isIso_endKerStr_schemeHomOverId (G : RelativeGroupLaw K f) :
     IsIso (G.endKerStr (schemeHomOverId f)) := by
@@ -103,7 +101,7 @@ instance isIso_endKerStr_schemeHomOverId (G : RelativeGroupLaw K f) :
 
 theorem endDegree_schemeHomOverId (G : RelativeGroupLaw K f) :
     G.endDegree (schemeHomOverId f) = 1 := by
-  haveI : IsFinite (G.endKerStr (schemeHomOverId f)) := inferInstance
+  have : IsFinite (G.endKerStr (schemeHomOverId f)) := inferInstance
   rw [endDegree_of_isFinite]
   exact congrFun (Scheme.Hom.finrank_eq_one_of_isIso _) _
 

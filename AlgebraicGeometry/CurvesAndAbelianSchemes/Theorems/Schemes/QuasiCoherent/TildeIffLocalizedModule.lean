@@ -10,8 +10,8 @@ open CategoryTheory Opposite TopologicalSpace
 theorem solution {C : Type u} [Category.{v} C] {X : TopCat.{w}}
     {ι : Type u'} {B : ι → Opens X} (hB : Opens.IsBasis (Set.range B)) {F G : TopCat.Sheaf C X} (φ : F ⟶ G)
     (h : ∀ i, IsIso (φ.1.app (op (B i)))) : IsIso φ := by
-  haveI := TopCat.Opens.coverDense_inducedFunctor hB
-  haveI : IsIso (Functor.whiskerLeft (inducedFunctor B).op φ.1) := by
+  have := TopCat.Opens.coverDense_inducedFunctor hB
+  have : IsIso (Functor.whiskerLeft (inducedFunctor B).op φ.1) := by
     refine @NatIso.isIso_of_isIso_app _ _ _ _ _ _ _ ?_
     intro i
     exact h i.unop
@@ -47,8 +47,8 @@ theorem solution {R : CommRingCat.{u}}
     generalize hr : (modulesSpecToSheaf.obj M).1.map
         (homOfLE (le_top : PrimeSpectrum.basicOpen f ≤ ⊤)).op = r
     have happ := (Scheme.Modules.toOpen_fromTildeΓ_app M (PrimeSpectrum.basicOpen f)).trans hr
-    haveI : IsIso (modulesSpecToSheaf.map M.fromTildeΓ).1 := by
-      haveI : IsIso (modulesSpecToSheaf.map M.fromTildeΓ) := inferInstance
+    have : IsIso (modulesSpecToSheaf.map M.fromTildeΓ).1 := by
+      have : IsIso (modulesSpecToSheaf.map M.fromTildeΓ) := inferInstance
       infer_instance
     let e := (asIso ((modulesSpecToSheaf.map M.fromTildeΓ).1.app (op (PrimeSpectrum.basicOpen f)))).toLinearEquiv
     have hre : r.hom = e.toLinearMap ∘ₗ
@@ -74,7 +74,7 @@ theorem solution {R : CommRingCat.{u}}
       with hl₁
     set g := ((modulesSpecToSheaf.map M.fromTildeΓ).1.app (op (PrimeSpectrum.basicOpen f))).hom with hgdef
     have hg : g ∘ₗ l₁ = r.hom := by rw [← happ]; rfl
-    haveI : IsLocalizedModule (Submonoid.powers (M := R) f) l₁ := by rw [hl₁]; infer_instance
+    have : IsLocalizedModule (Submonoid.powers (M := R) f) l₁ := by rw [hl₁]; infer_instance
     let e := IsLocalizedModule.linearEquiv (Submonoid.powers (M := R) f) l₁ r.hom
     have he' : e.toLinearMap ∘ₗ l₁ = r.hom := by
       ext x; simp [e]

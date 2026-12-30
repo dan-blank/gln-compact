@@ -77,7 +77,7 @@ theorem X_pow_sub_one_eq_prod {m : ℕ} (hm : 0 < m) {ζ : R} (hζ : ζ ^ m = 1)
   ·
     by_cases h0 : (X ^ m - 1 : R[X]) - ∏ j ∈ range m, (X - C (ζ ^ j)) = 0
     · rw [h0, Polynomial.degree_zero]; exact WithBot.bot_lt_coe m
-    · have := Polynomial.degree_sub_lt (p := (X ^ m - 1 : R[X])) (q := ∏ j ∈ range m, (X - C (ζ ^ j)))
+    · have := Polynomial.degree_sub_lt_left (p := (X ^ m - 1 : R[X])) (q := ∏ j ∈ range m, (X - C (ζ ^ j)))
         (by rw [Polynomial.degree_eq_natDegree hPm.ne_zero, Polynomial.degree_eq_natDegree hQm.ne_zero, hPd, hQd])
         hPm.ne_zero (by rw [hPm.leadingCoeff, hQm.leadingCoeff])
       rwa [Polynomial.degree_eq_natDegree hPm.ne_zero, hPd] at this
@@ -97,7 +97,7 @@ theorem main (N : ℕ) (ζ : R) (hζ : ζ ^ (N + 1) = 1) (hζu : ∀ j : ℕ, 0 
   have hD := congrArg (fun p : R[X] => (Polynomial.derivative p).eval 1) hfac
   simp only [Polynomial.derivative_sub, Polynomial.derivative_X_pow, Polynomial.derivative_one, sub_zero,
     Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.eval_X, one_pow, mul_one, Polynomial.eval_C,
-    Polynomial.derivative_prod_finset, Polynomial.eval_finset_sum, Polynomial.derivative_sub,
+    Polynomial.derivative_prod_finset, Polynomial.eval_finsetSum, Polynomial.derivative_sub,
     Polynomial.derivative_X, Polynomial.derivative_C] at hD
 
   show IsUnit ((Nat.succ N : ℕ) : R)

@@ -123,7 +123,7 @@ lemma isIso_pullback_pullback_smulHom (s : Γ(M, ⊤)) {V : X.Opens}
     Modules.pullbackComp _ _ ≪≫ Modules.pullbackCongr hfact ≪≫ (Modules.pullbackComp _ _).symm
   have h1 : IsIso ((Modules.pullback V.ι ⋙ Modules.pullback (p ∣_ V)).map (smulHom M s)) := by
     change IsIso ((Modules.pullback (p ∣_ V)).map ((Modules.pullback V.ι).map (smulHom M s)))
-    haveI := isIso_pullback_smulHom M s hs
+    have := isIso_pullback_smulHom M s hs
     infer_instance
   exact (NatIso.isIso_map_iff e (smulHom M s)).mpr h1
 
@@ -174,7 +174,7 @@ lemma isIso_pullback_smulHom_eta (s : Γ(M, ⊤)) {V : X.Opens}
     (hs : ∀ W : X.Opens, W ≤ V → Function.Bijective fun g : Γ(X, W) => g • resTop M W s) :
     IsIso ((Modules.pullback (p ⁻¹ᵁ V).ι).map (smulHom (F p M) (eta p M ⊤ s))) := by
   rw [smulHom_eta_eq, CategoryTheory.Functor.map_comp]
-  haveI := isIso_pullback_pullback_smulHom p M s hs
+  have := isIso_pullback_pullback_smulHom p M s hs
   infer_instance
 
 omit M in

@@ -1,19 +1,7 @@
-import Mathlib
 import ForMathlib.Compatibility.ShortNames
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Basic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.StandardCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.TwistingSheaf
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.EulerCharacteristic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.ProjPresentation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.OfModules
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.TensorPower
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackMonoidalBasic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.EulerCharacteristic.TensorPowerPolynomialMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjPresentation.TensorPowerTwist
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.EquivOfIso
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CoherentSheaves.LocallyTrivialCoherent
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CoherentSheaves.LocallyTrivialQuasicoherent
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.HomologicalAlgebra.ModuleComplexes.CohomologyOfIsomorphicComplexes
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.LineBundleOfMorphism
 section
@@ -209,7 +197,7 @@ theorem supportedIn_top (M : V.Modules) : (OModulePresheaf.ofModules π M).Suppo
   intro W hW
   have hW' : ((W : V.Opens) : Set V) = ∅ := by simpa using hW
   have hbot : (W : V.Opens) = ⊥ := TopologicalSpace.Opens.ext (by simpa using hW')
-  haveI : Subsingleton Γ(V, (W : V.Opens)) := by rw [hbot]; infer_instance
+  have : Subsingleton Γ(V, (W : V.Opens)) := by rw [hbot]; infer_instance
   exact Module.subsingleton Γ(V, (W : V.Opens)) _
 
 end TwistEulerCharPolynomial
@@ -224,7 +212,7 @@ theorem solution
   obtain ⟨L, 𝔓, h𝔓, hL⟩ := AlgebraicGeometry.ProjSpace.exists_projPresentation_toProj_eq_and_locallyTrivial ι
   have hdim : topologicalKrullDim Z ≤ n := AlgebraicGeometry.ProjSpace.topologicalKrullDim_le_of_isClosedImmersion ι
 
-  haveI : IsProper (ι ≫ ProjSpace.π k n) := inferInstance
+  have : IsProper (ι ≫ ProjSpace.π k n) := inferInstance
 
   have h1 : ∀ x : Z, ∃ U : Z.Opens, x ∈ U ∧
       Nonempty ((Scheme.Modules.pullback U.ι).obj (𝟙_ Z.Modules) ≅ SheafOfModules.unit U.toScheme.ringCatSheaf) :=
@@ -259,7 +247,7 @@ theorem solution
         smul := fun U r x => ?_
         natural := fun h x => hnat _ _ h x } (ProjSpace.stdCoverPullback 𝔓.toProj) ?_
     ·
-      letI := Scheme.TwoAffineOpenCover.algebraOfHom (ι ≫ ProjSpace.π k n) U
+      let := Scheme.TwoAffineOpenCover.algebraOfHom (ι ≫ ProjSpace.π k n) U
       show e U (r • x) = r • e U x
       rw [OModulePresheaf.ofModules_algebraMap_smul]
       erw [(e U).map_smul]
@@ -319,7 +307,7 @@ theorem eulerChar_eq_finrank_H0 {R : Type u} [CommRing R] {V : Scheme.{u}} {π :
   · simp [cechFinrank_zero]
   · intro i hi hne
     obtain ⟨j, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hne
-    haveI := hvan j
+    have := hvan j
     rw [cechFinrank_succ, Module.finrank_zero_of_subsingleton, Nat.cast_zero, mul_zero]
 
 end C5Sol
@@ -335,7 +323,7 @@ theorem solution
   obtain ⟨P, hdeg, hP⟩ := AlgebraicGeometry.ProjSpace.exists_polynomial_natDegree_le_forall_eulerChar_twist_stdCoverPullback_eq ι
   refine ⟨P, hdeg, fun d hd => ?_⟩
   rw [← hP d]
-  haveI : Nonempty (ProjSpace.stdCoverPullback ι).ι := ⟨ULift.up 0⟩
+  have : Nonempty (ProjSpace.stdCoverPullback ι).ι := ⟨ULift.up 0⟩
   rw [C5Sol.eulerChar_eq_finrank_H0 _ _ (hvan d hd)]
   push_cast
   rfl

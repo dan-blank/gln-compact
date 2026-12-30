@@ -54,7 +54,7 @@ theorem solution
     rw [HomogeneousLocalization.val_mk]
     exact Localization.mk_eq_mk_iff.2 (Localization.r_of_eq (by simp [hz']))
 
-  letI iSA : Algebra S (HomogeneousLocalization.Away 𝓡 r) :=
+  let iSA : Algebra S (HomogeneousLocalization.Away 𝓡 r) :=
     { algebraMap := toA
       commutes' := fun _ _ => mul_comm _ _
       smul_def' := fun s y => by
@@ -63,7 +63,7 @@ theorem solution
         rw [HomogeneousLocalization.val_smul, HomogeneousLocalization.val_mul, val_toA,
           HomogeneousLocalization.val_mk, Localization.smul_mk, Localization.mk_mul]
         exact Localization.mk_eq_mk_iff.2 (Localization.r_of_eq (by simp [Algebra.smul_def])) }
-  letI iS'B : Algebra S' (HomogeneousLocalization.Away 𝓡' (θ r)) :=
+  let iS'B : Algebra S' (HomogeneousLocalization.Away 𝓡' (θ r)) :=
     { algebraMap := toB
       commutes' := fun _ _ => mul_comm _ _
       smul_def' := fun s y => by
@@ -72,9 +72,9 @@ theorem solution
         rw [HomogeneousLocalization.val_smul, HomogeneousLocalization.val_mul, val_toB,
           HomogeneousLocalization.val_mk, Localization.smul_mk, Localization.mk_mul]
         exact Localization.mk_eq_mk_iff.2 (Localization.r_of_eq (by simp [Algebra.smul_def])) }
-  letI iAB : Algebra (HomogeneousLocalization.Away 𝓡 r) (HomogeneousLocalization.Away 𝓡' (θ r)) := m.toAlgebra
-  letI iSB : Algebra S (HomogeneousLocalization.Away 𝓡' (θ r)) := (toB.comp (algebraMap S S')).toAlgebra
-  haveI : IsScalarTower S S' (HomogeneousLocalization.Away 𝓡' (θ r)) :=
+  let iAB : Algebra (HomogeneousLocalization.Away 𝓡 r) (HomogeneousLocalization.Away 𝓡' (θ r)) := m.toAlgebra
+  let iSB : Algebra S (HomogeneousLocalization.Away 𝓡' (θ r)) := (toB.comp (algebraMap S S')).toAlgebra
+  have : IsScalarTower S S' (HomogeneousLocalization.Away 𝓡' (θ r)) :=
     (IsScalarTower.of_algebraMap_eq (R := S) (S := S') (A := HomogeneousLocalization.Away 𝓡' (θ r))
       (fun _ => rfl) :)
   have hsq : ∀ s : S, m (toA s) = toB (algebraMap S S' s) := by
@@ -85,7 +85,7 @@ theorem solution
     rw [HomogeneousLocalization.Away.map, HomogeneousLocalization.map_mk, HomogeneousLocalization.val_mk]
     refine Localization.mk_eq_mk_iff.2 (Localization.r_of_eq ?_)
     simp [hz, hθ, IsScalarTower.algebraMap_apply S S' R']
-  haveI : IsScalarTower S (HomogeneousLocalization.Away 𝓡 r) (HomogeneousLocalization.Away 𝓡' (θ r)) :=
+  have : IsScalarTower S (HomogeneousLocalization.Away 𝓡 r) (HomogeneousLocalization.Away 𝓡' (θ r)) :=
     (IsScalarTower.of_algebraMap_eq (R := S) (S := HomogeneousLocalization.Away 𝓡 r)
       (A := HomogeneousLocalization.Away 𝓡' (θ r)) (fun s => (hsq s).symm) :)
 
@@ -223,7 +223,7 @@ theorem solution
       rw [hφτ, LinearEquiv.apply_symm_apply]
       rfl
   let e : S' ⊗[S] HomogeneousLocalization.Away 𝓡 r ≃ₗ[S'] HomogeneousLocalization.Away 𝓡' (θ r) := LinearEquiv.ofBijective φ φ_bij
-  haveI : Algebra.IsPushout S S' (HomogeneousLocalization.Away 𝓡 r) (HomogeneousLocalization.Away 𝓡' (θ r)) :=
+  have : Algebra.IsPushout S S' (HomogeneousLocalization.Away 𝓡 r) (HomogeneousLocalization.Away 𝓡' (θ r)) :=
     ⟨IsBaseChange.of_equiv e (fun a => by
       show φ ((1 : S') ⊗ₜ a) = m a
       rw [φ_tmul, one_smul])⟩

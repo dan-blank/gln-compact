@@ -34,7 +34,7 @@ include h in
 
 lemma finrank_localization_eq_one (m : Ideal A) [m.IsMaximal] :
     Module.finrank (Localization.AtPrime m) (Localization.AtPrime m ⊗[A] P) = 1 := by
-  haveI : Module.Free (Localization.AtPrime m) (Localization.AtPrime m ⊗[A] P) :=
+  have : Module.Free (Localization.AtPrime m) (Localization.AtPrime m ⊗[A] P) :=
     Module.free_of_flat_of_isLocalRing
   have h1 := h (IsLocalRing.ResidueField (Localization.AtPrime m))
   have h2 := Module.finrank_baseChange (R := IsLocalRing.ResidueField (Localization.AtPrime m))
@@ -50,9 +50,9 @@ lemma apply_mul_apply_comm (φ ψ : Module.Dual A P) (p q : P) : φ p * ψ q = �
   rw [← sub_eq_zero]
   apply eq_zero_of_localization
   intro m hm
-  haveI : m.IsMaximal := hm
+  have : m.IsMaximal := hm
   set B := Localization.AtPrime m
-  haveI : Module.Free B (B ⊗[A] P) := Module.free_of_flat_of_isLocalRing
+  have : Module.Free B (B ⊗[A] P) := Module.free_of_flat_of_isLocalRing
   obtain ⟨e⟩ := Module.nonempty_linearEquiv_of_finrank_eq_one (finrank_localization_eq_one h m)
   have hΦ : ∀ x : P, φ.baseChange B (1 ⊗ₜ x) = algebraMap A B (φ x) := fun x ↦ by
     rw [Module.Dual.baseChange_apply_tmul, Algebra.algebraMap_eq_smul_one]
@@ -82,7 +82,7 @@ lemma surjective_contractLeft : Function.Surjective (contractLeft A P) := by
   rw [← LinearMap.range_eq_top]
   by_contra hT
   obtain ⟨m, hm, hTm⟩ := Ideal.exists_le_maximal _ hT
-  letI := Ideal.Quotient.field m
+  let := Ideal.Quotient.field m
   have hP : (⊤ : Submodule A P) ≤ m • ⊤ := by
     rintro p -
     rw [← hx p]

@@ -1,8 +1,6 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.NoetherianApproximation.DescendMorphism
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.NoetherianApproximation.DescendMorphismEquality
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_fg_subalgebra_relativeGroupLaw_pullback_snd_of_locallyOfFinitePresentation
 attribute [-instance] AlgebraicGeometry.SubalgebraStages.compactSpace_pullback AlgebraicGeometry.SubalgebraStages.quasiSeparatedSpace_pullback AlgebraicGeometry.SubalgebraStages.compactSpace_obj AlgebraicGeometry.SubalgebraStages.quasiSeparatedSpace_obj AlgebraicGeometry.SubalgebraStages.quasiCompact_snd AlgebraicGeometry.SubalgebraStages.isAffineHom_leg AlgebraicGeometry.SubalgebraStages.isAffineHom_trans AlgebraicGeometry.SubalgebraStages.isAffineHom_diagram_map AlgebraicGeometry.SubalgebraStages.quasiSeparated_snd AlgebraicGeometry.SubalgebraStages.isCofiltered_op
@@ -501,7 +499,7 @@ theorem one_val {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R')) : (L.one t
 
 theorem inv_val {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R')) (x : SchemeHomOver t (fb f b)) :
     (L.inv t x).1 = x.1 ≫ (ofLaw L).ι := by
-  letI := L.pointGroup t
+  let := L.pointGroup t
   have hx : schemeHomOverComp x.1 x.2 (Pid f b) = x := Subtype.ext (Category.comp_id _)
   have hmul : L.mul t (schemeHomOverComp x.1 x.2 (L.inv (fb f b) (Pid f b))) x = L.one t := by
     have h0 : L.mul t (schemeHomOverComp x.1 x.2 (L.inv (fb f b) (Pid f b))) (schemeHomOverComp x.1 x.2 (Pid f b)) =
@@ -610,10 +608,10 @@ theorem Dat.invPt_mulPt {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R')) (x
 include hD in
 theorem Dat.mulPt_onePt {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R')) (x : SchemeHomOver t (fb f b)) :
     D.mulPt t x (D.onePt t) = x := by
-  letI : Mul (SchemeHomOver t (fb f b)) := ⟨D.mulPt t⟩
-  letI : One (SchemeHomOver t (fb f b)) := ⟨D.onePt t⟩
-  letI : Inv (SchemeHomOver t (fb f b)) := ⟨D.invPt t⟩
-  letI : Group (SchemeHomOver t (fb f b)) :=
+  let : Mul (SchemeHomOver t (fb f b)) := ⟨D.mulPt t⟩
+  let : One (SchemeHomOver t (fb f b)) := ⟨D.onePt t⟩
+  let : Inv (SchemeHomOver t (fb f b)) := ⟨D.invPt t⟩
+  let : Group (SchemeHomOver t (fb f b)) :=
     Group.ofLeftAxioms (D.mulPt_assoc hD t) (D.onePt_mulPt hD t) (D.invPt_mulPt hD t)
   exact _root_.mul_one x
 
@@ -787,9 +785,9 @@ theorem le_flat : T ≤ flat T T' := fun x hx => T'.algebraMap_mem (⟨x, hx⟩ 
 
 theorem flat_fg (hT : T.FG) (hT' : T'.FG) : (flat T T').FG := by
   rw [Subalgebra.fg_iff_finiteType] at hT hT' ⊢
-  haveI := hT
-  haveI := hT'
-  haveI : Algebra.FiniteType A₀ ↥T' := Algebra.FiniteType.trans (S := ↥T) inferInstance inferInstance
+  have := hT
+  have := hT'
+  have : Algebra.FiniteType A₀ ↥T' := Algebra.FiniteType.trans (S := ↥T) inferInstance inferInstance
   exact this
 
 theorem subset_flat {s : Set A} (h : s ⊆ T') : s ⊆ flat T T' := h

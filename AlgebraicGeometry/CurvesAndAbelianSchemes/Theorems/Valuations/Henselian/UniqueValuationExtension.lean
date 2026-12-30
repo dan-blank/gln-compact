@@ -1,8 +1,5 @@
-import Mathlib
-import ForMathlib.Compatibility.Declarations
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.HenselianRings.FiniteDomainIsLocal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Valuations.ValuationExtensions.LocalizationOfIntegralClosure
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_ValuationSubring_forall_mem_iff_isIntegral_and_eq_of_henselianLocalRing
 
@@ -88,9 +85,9 @@ lemma isIntegral_inv_of_valuation_eq_one (O : ValuationSubring K) [HenselianLoca
     {s : L} (hs : IsIntegral O s) (hs1 : V.valuation s = 1) : IsIntegral O s⁻¹ := by
 
   set S : Subalgebra O L := Algebra.adjoin O {s} with hSdef
-  haveI : Module.Finite O S := Algebra.finite_adjoin_simple_of_isIntegral hs
-  haveI : Algebra.IsIntegral O S := Algebra.IsIntegral.of_finite O S
-  haveI : IsLocalRing S :=
+  have : Module.Finite O S := Algebra.finite_adjoin_simple_of_isIntegral hs
+  have : Algebra.IsIntegral O S := Algebra.IsIntegral.of_finite O S
+  have : IsLocalRing S :=
     HenselianLocalRing.isLocalRing_of_isDomain_of_moduleFinite (R := O) (S := S)
 
   have hSle : S ≤ integralClosure O L := by
@@ -113,7 +110,7 @@ lemma isIntegral_inv_of_valuation_eq_one (O : ValuationSubring K) [HenselianLoca
     rfl
 
   let P : Ideal S := Ideal.comap φ (maximalIdeal V)
-  haveI hPprime : P.IsPrime := Ideal.comap_isPrime φ (maximalIdeal V)
+  have hPprime : P.IsPrime := Ideal.comap_isPrime φ (maximalIdeal V)
   have hPO : Ideal.comap (algebraMap O S) P = maximalIdeal O := by
     ext o
     change φ (algebraMap O S o) ∈ maximalIdeal V ↔ _

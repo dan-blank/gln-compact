@@ -1,18 +1,9 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoAffineOpenCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicGeometry.TwoChartCechSections
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Schemes.AffineLimit
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Schemes.FinitelyGeneratedSubalgebra
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Schemes.SubalgebraTensorStage
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.StageHom
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.RigidifiedLineBundle
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Modules.DirectLimitIsomorphismDescent
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Modules.InvertibleOfRankOne
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.TwoAffineOpenCover.InvertibleSectionsProjective
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.TwoAffineOpenCover.OverlapSectionsBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.TwoAffineOpenCover.StructureSheafBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.TwoAffineOpenCover.StageStructureSheafBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.TwoAffineOpenCover.StageSectionsBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.TwoAffineOpenCover.GluingInvertibleModule
@@ -71,9 +62,9 @@ theorem finitePresentation_tensorProduct (M N : Type*) [AddCommGroup M] [Module 
     Module.FinitePresentation R (M ⊗[R] N) := by
   classical
   obtain ⟨n, K, e, hK⟩ := Module.FinitePresentation.exists_fin R N
-  haveI : Module.FinitePresentation R (M ⊗[R] (Fin n → R)) :=
+  have : Module.FinitePresentation R (M ⊗[R] (Fin n → R)) :=
     Module.FinitePresentation.of_equiv (TensorProduct.piScalarRight R R M (Fin n)).symm
-  haveI : Module.Finite R K := Module.Finite.iff_fg.mpr hK
+  have : Module.Finite R K := Module.Finite.iff_fg.mpr hK
   refine Module.finitePresentation_of_surjective
     ((e.symm.toLinearMap ∘ₗ K.mkQ).lTensor M)
     (LinearMap.lTensor_surjective M (e.symm.surjective.comp (Submodule.mkQ_surjective K))) ?_
@@ -419,7 +410,7 @@ theorem iso_desc [Module.FinitePresentation B₀ P] [Module.FinitePresentation B
     simp only [LinearMap.comp_apply, LinearMap.restrictScalars_apply, LinearMap.id_apply] at this
     rw [this]
     simp [LinearMap.rTensor_tmul]
-  refine ⟨k, LinearEquiv.ofLinear (ψ k hik) (ψ' k hik) inv₂ inv₁, ?_⟩
+  refine ⟨k, LinearEquiv.ofLinearMap (ψ k hik) (ψ' k hik) inv₂ inv₁, ?_⟩
 
   apply TensorProduct.ext'
   intro b p
@@ -448,7 +439,7 @@ theorem obj (Y : Type w) [AddCommGroup Y] [Module Bω Y] [Module.FinitePresentat
     rw [← AlgHom.comp_apply, hg]
     exact hx₀ (a, k)
   let Kᵢ : Submodule (B i) (Fin n → B i) := Submodule.span (B i) (Set.range y)
-  letI : Algebra (B i) Bω := (g i).toRingHom.toAlgebra
+  let : Algebra (B i) Bω := (g i).toRingHom.toAlgebra
   have halg : ∀ b : B i, algebraMap (B i) Bω b = g i b := fun b => rfl
   refine ⟨i, (Fin n → B i) ⧸ Kᵢ, inferInstance, inferInstance, ?_, ⟨?_⟩⟩
   · exact Module.finitePresentation_of_surjective Kᵢ.mkQ (Submodule.mkQ_surjective Kᵢ)
@@ -506,20 +497,20 @@ theorem iso_desc_stage {i : ι} (M N : Type*) [AddCommGroup M] [Module (B i) M]
     (e : letI := (g i).toRingHom.toAlgebra; Bω ⊗[B i] M ≃ₗ[Bω] Bω ⊗[B i] N) :
     ∃ (j : ι) (hij : i ≤ j),
       Nonempty (letI := (τ i j hij).toRingHom.toAlgebra; B j ⊗[B i] M ≃ₗ[B j] B j ⊗[B i] N) := by
-  letI algω : Algebra (B i) Bω := (g i).toRingHom.toAlgebra
+  let algω : Algebra (B i) Bω := (g i).toRingHom.toAlgebra
   let ι' := {j : ι // i ≤ j}
-  letI : Nonempty ι' := ⟨⟨i, le_rfl⟩⟩
-  haveI : IsDirectedOrder ι' := ⟨fun a b => by
+  let : Nonempty ι' := ⟨⟨i, le_rfl⟩⟩
+  have : IsDirectedOrder ι' := ⟨fun a b => by
     obtain ⟨k, h1, h2⟩ := exists_ge_ge a.1 b.1
     exact ⟨⟨k, a.2.trans h1⟩, h1, h2⟩⟩
   let B' : ι' → Type u := fun j => B j.1
-  letI algj : ∀ j : ι', Algebra (B i) (B' j) := fun j => (τ i j.1 j.2).toRingHom.toAlgebra
+  let algj : ∀ j : ι', Algebra (B i) (B' j) := fun j => (τ i j.1 j.2).toRingHom.toAlgebra
   let τ' : ∀ j k : ι', j ≤ k → B' j →ₐ[B i] B' k := fun j k h =>
     { (τ j.1 k.1 h).toRingHom with
       commutes' := fun b => by
         change τ j.1 k.1 h (τ i j.1 j.2 b) = τ i k.1 k.2 b
         exact DirectedSystem.map_map (f := fun i j h => ⇑(τ i j h)) j.2 h b }
-  haveI : DirectedSystem B' (fun j k h => τ' j k h) :=
+  have : DirectedSystem B' (fun j k h => τ' j k h) :=
     ⟨fun j x => DirectedSystem.map_self (f := fun i j h => ⇑(τ i j h)) x,
      fun a b c h1 h2 x => DirectedSystem.map_map (f := fun i j h => ⇑(τ i j h)) h1 h2 x⟩
   let g' : ∀ j : ι', B' j →ₐ[B i] Bω := fun j =>
@@ -548,15 +539,15 @@ include hg hsurj hzero in
 
 theorem inv_desc [Module.FinitePresentation B₀ P] [Module.Invertible Bω (Bω ⊗[B₀] P)] :
     ∃ i : ι, Module.Invertible (B i) (B i ⊗[B₀] P) := by
-  haveI : Module.FinitePresentation Bω (Module.Dual Bω (Bω ⊗[B₀] P)) :=
+  have : Module.FinitePresentation Bω (Module.Dual Bω (Bω ⊗[B₀] P)) :=
     Module.finitePresentation_of_projective _ _
   obtain ⟨i, D, _, _, hD, ⟨eD⟩⟩ := obj B τ Bω g hg hsurj (Module.Dual Bω (Bω ⊗[B₀] P))
-  letI algω : Algebra (B i) Bω := (g i).toRingHom.toAlgebra
-  haveI : IsScalarTower B₀ (B i) Bω := IsScalarTower.of_algebraMap_eq fun x => by
+  let algω : Algebra (B i) Bω := (g i).toRingHom.toAlgebra
+  have : IsScalarTower B₀ (B i) Bω := IsScalarTower.of_algebraMap_eq fun x => by
     change algebraMap B₀ Bω x = g i (algebraMap B₀ (B i) x)
     simp
-  haveI := hD
-  haveI := finitePresentation_tensorProduct (R := B i) (B i ⊗[B₀] P) D
+  have := hD
+  have := finitePresentation_tensorProduct (R := B i) (B i ⊗[B₀] P) D
   let e1 := TensorProduct.AlgebraTensorModule.distribBaseChange (B i) Bω (B i ⊗[B₀] P) D
   let e2 : Bω ⊗[B i] (B i ⊗[B₀] P) ≃ₗ[Bω] Bω ⊗[B₀] P :=
     TensorProduct.AlgebraTensorModule.cancelBaseChange B₀ (B i) Bω Bω P
@@ -566,8 +557,8 @@ theorem inv_desc [Module.FinitePresentation B₀ P] [Module.Invertible Bω (Bω 
   let e : Bω ⊗[B i] ((B i ⊗[B₀] P) ⊗[B i] D) ≃ₗ[Bω] Bω ⊗[B i] B i :=
     e1 ≪≫ₗ TensorProduct.congr e2 eD ≪≫ₗ e3 ≪≫ₗ e4
   obtain ⟨j, hij, ⟨eⱼ⟩⟩ := iso_desc_stage B τ Bω g hg hsurj hzero ((B i ⊗[B₀] P) ⊗[B i] D) (B i) e
-  letI algj : Algebra (B i) (B j) := (τ i j hij).toRingHom.toAlgebra
-  haveI : IsScalarTower B₀ (B i) (B j) := IsScalarTower.of_algebraMap_eq fun x => by
+  let algj : Algebra (B i) (B j) := (τ i j hij).toRingHom.toAlgebra
+  have : IsScalarTower B₀ (B i) (B j) := IsScalarTower.of_algebraMap_eq fun x => by
     change algebraMap B₀ (B j) x = τ i j hij (algebraMap B₀ (B i) x)
     simp
   let f : (B j ⊗[B₀] P) ⊗[B j] (B j ⊗[B i] D) ≃ₗ[B j] B j :=
@@ -584,24 +575,24 @@ theorem inv_obj (Y : Type*) [AddCommGroup Y] [Module Bω Y] [Module.Invertible B
     ∃ (i : ι) (L : Type u) (_ : AddCommGroup L) (_ : Module (B i) L),
       Module.Invertible (B i) L ∧
       Nonempty (letI := (g i).toRingHom.toAlgebra; Bω ⊗[B i] L ≃ₗ[Bω] Y) := by
-  haveI : Module.FinitePresentation Bω Y := Module.finitePresentation_of_projective _ _
-  haveI : Module.FinitePresentation Bω (Module.Dual Bω Y) :=
+  have : Module.FinitePresentation Bω Y := Module.finitePresentation_of_projective _ _
+  have : Module.FinitePresentation Bω (Module.Dual Bω Y) :=
     Module.finitePresentation_of_projective _ _
   obtain ⟨i₁, L₁, _, _, hL₁, ⟨eL⟩⟩ := obj B τ Bω g hg hsurj Y
   obtain ⟨i₂, D₂, _, _, hD₂, ⟨eD⟩⟩ := obj B τ Bω g hg hsurj (Module.Dual Bω Y)
-  haveI := hL₁
-  haveI := hD₂
+  have := hL₁
+  have := hD₂
   obtain ⟨i, h₁, h₂⟩ := exists_ge_ge i₁ i₂
 
-  letI aω₁ : Algebra (B i₁) Bω := (g i₁).toRingHom.toAlgebra
-  letI aω₂ : Algebra (B i₂) Bω := (g i₂).toRingHom.toAlgebra
-  letI aω : Algebra (B i) Bω := (g i).toRingHom.toAlgebra
-  letI a₁ : Algebra (B i₁) (B i) := (τ i₁ i h₁).toRingHom.toAlgebra
-  letI a₂ : Algebra (B i₂) (B i) := (τ i₂ i h₂).toRingHom.toAlgebra
-  haveI : IsScalarTower (B i₁) (B i) Bω := IsScalarTower.of_algebraMap_eq fun x => by
+  let aω₁ : Algebra (B i₁) Bω := (g i₁).toRingHom.toAlgebra
+  let aω₂ : Algebra (B i₂) Bω := (g i₂).toRingHom.toAlgebra
+  let aω : Algebra (B i) Bω := (g i).toRingHom.toAlgebra
+  let a₁ : Algebra (B i₁) (B i) := (τ i₁ i h₁).toRingHom.toAlgebra
+  let a₂ : Algebra (B i₂) (B i) := (τ i₂ i h₂).toRingHom.toAlgebra
+  have : IsScalarTower (B i₁) (B i) Bω := IsScalarTower.of_algebraMap_eq fun x => by
     change g i₁ x = g i (τ i₁ i h₁ x)
     rw [← AlgHom.comp_apply, hg]
-  haveI : IsScalarTower (B i₂) (B i) Bω := IsScalarTower.of_algebraMap_eq fun x => by
+  have : IsScalarTower (B i₂) (B i) Bω := IsScalarTower.of_algebraMap_eq fun x => by
     change g i₂ x = g i (τ i₂ i h₂ x)
     rw [← AlgHom.comp_apply, hg]
 
@@ -611,16 +602,16 @@ theorem inv_obj (Y : Type*) [AddCommGroup Y] [Module Bω Y] [Module.Invertible B
     TensorProduct.AlgebraTensorModule.cancelBaseChange (B i₁) (B i) Bω Bω L₁ ≪≫ₗ eL
   let eDᵢ : Bω ⊗[B i] Dᵢ ≃ₗ[Bω] Module.Dual Bω Y :=
     TensorProduct.AlgebraTensorModule.cancelBaseChange (B i₂) (B i) Bω Bω D₂ ≪≫ₗ eD
-  haveI := finitePresentation_tensorProduct (R := B i) Lᵢ Dᵢ
+  have := finitePresentation_tensorProduct (R := B i) Lᵢ Dᵢ
   let e : Bω ⊗[B i] (Lᵢ ⊗[B i] Dᵢ) ≃ₗ[Bω] Bω ⊗[B i] B i :=
     TensorProduct.AlgebraTensorModule.distribBaseChange (B i) Bω Lᵢ Dᵢ ≪≫ₗ
       TensorProduct.congr eLᵢ eDᵢ ≪≫ₗ
       (TensorProduct.comm _ _ _ ≪≫ₗ Module.Invertible.linearEquiv Bω Y) ≪≫ₗ
       (TensorProduct.AlgebraTensorModule.rid (B i) Bω Bω).symm
   obtain ⟨j, hij, ⟨eⱼ⟩⟩ := iso_desc_stage B τ Bω g hg hsurj hzero (Lᵢ ⊗[B i] Dᵢ) (B i) e
-  letI aj : Algebra (B i) (B j) := (τ i j hij).toRingHom.toAlgebra
-  letI aωj : Algebra (B j) Bω := (g j).toRingHom.toAlgebra
-  haveI : IsScalarTower (B i) (B j) Bω := IsScalarTower.of_algebraMap_eq fun x => by
+  let aj : Algebra (B i) (B j) := (τ i j hij).toRingHom.toAlgebra
+  let aωj : Algebra (B j) Bω := (g j).toRingHom.toAlgebra
+  have : IsScalarTower (B i) (B j) Bω := IsScalarTower.of_algebraMap_eq fun x => by
     change g i x = g j (τ i j hij x)
     rw [← AlgHom.comp_apply, hg]
   let f : (B j ⊗[B i] Lᵢ) ⊗[B j] (B j ⊗[B i] Dᵢ) ≃ₗ[B j] B j :=
@@ -787,10 +778,10 @@ theorem linearMap_ext_of_span (F G : A' ⊗[k] P →ₗ[A'] N) (T : Γ → N →
   let S : Submodule Γ P :=
     { carrier := {m | F ((1 : A') ⊗ₜ[k] m) = G ((1 : A') ⊗ₜ[k] m)}
       add_mem' := fun {a b} ha hb => by
-        simp only [Set.mem_setOf_eq, tmul_add, map_add] at ha hb ⊢; rw [ha, hb]
+        simp only [Set.mem_ofPred_eq, tmul_add, map_add] at ha hb ⊢; rw [ha, hb]
       zero_mem' := by simp
       smul_mem' := fun s m hm => by
-        simp only [Set.mem_setOf_eq] at hm ⊢
+        simp only [Set.mem_ofPred_eq] at hm ⊢
         rw [← actR_tmul k A', hF, hG, hm] }
   have hS : S = ⊤ := by
     rw [eq_top_iff, ← hgens, Submodule.span_le]; exact h
@@ -884,7 +875,7 @@ theorem mem_span_range_of_algEquiv {Γ'' : Type*} [CommRing Γ''] [Algebra A' Γ
 
 noncomputable def pushEquiv (h : A' →ₐ[k] A'') (e : A' ⊗[k] P ≃ₗ[A'] A' ⊗[k] Q) :
     A'' ⊗[k] P ≃ₗ[A''] A'' ⊗[k] Q :=
-  LinearEquiv.ofLinear (push h (e : A' ⊗[k] P →ₗ[A'] A' ⊗[k] Q))
+  LinearEquiv.ofLinearMap (push h (e : A' ⊗[k] P →ₗ[A'] A' ⊗[k] Q))
     (push h (e.symm : A' ⊗[k] Q →ₗ[A'] A' ⊗[k] P))
     (by rw [← push_comp]; simp [push_id])
     (by rw [← push_comp]; simp [push_id])
@@ -1013,7 +1004,7 @@ theorem toOrient_fromOrient (f : (Γ ⊗[k] A') ⊗[Γ] P →ₗ[Γ ⊗[k] A'] (
 
 noncomputable def fromOrientEquiv (e : (Γ ⊗[k] A') ⊗[Γ] P ≃ₗ[Γ ⊗[k] A'] (Γ ⊗[k] A') ⊗[Γ] Q) :
     A' ⊗[k] P ≃ₗ[A'] A' ⊗[k] Q :=
-  LinearEquiv.ofLinear (fromOrient (e : (Γ ⊗[k] A') ⊗[Γ] P →ₗ[Γ ⊗[k] A'] (Γ ⊗[k] A') ⊗[Γ] Q))
+  LinearEquiv.ofLinearMap (fromOrient (e : (Γ ⊗[k] A') ⊗[Γ] P →ₗ[Γ ⊗[k] A'] (Γ ⊗[k] A') ⊗[Γ] Q))
     (fromOrient (e.symm : (Γ ⊗[k] A') ⊗[Γ] Q →ₗ[Γ ⊗[k] A'] (Γ ⊗[k] A') ⊗[Γ] P))
     (by refine LinearMap.ext fun y => ?_; simp [fromOrient_apply])
     (by refine LinearMap.ext fun y => ?_; simp [fromOrient_apply])
@@ -1028,7 +1019,7 @@ theorem fromOrientEquiv_apply (e : (Γ ⊗[k] A') ⊗[Γ] P ≃ₗ[Γ ⊗[k] A']
 noncomputable def toOrientEquiv (e : A' ⊗[k] P ≃ₗ[A'] A' ⊗[k] Q)
     (he : Intertwines (_root_.id : Γ → Γ) (e : A' ⊗[k] P →ₗ[A'] A' ⊗[k] Q)) :
     (Γ ⊗[k] A') ⊗[Γ] P ≃ₗ[Γ ⊗[k] A'] (Γ ⊗[k] A') ⊗[Γ] Q :=
-  LinearEquiv.ofLinear (toOrient (e : A' ⊗[k] P →ₗ[A'] A' ⊗[k] Q) he)
+  LinearEquiv.ofLinearMap (toOrient (e : A' ⊗[k] P →ₗ[A'] A' ⊗[k] Q) he)
     (toOrient (e.symm : A' ⊗[k] Q →ₗ[A'] A' ⊗[k] P)
       (by simpa using (Intertwines.symm (σ := Equiv.refl Γ) he)))
     (by refine LinearMap.ext fun y => ?_; simp [toOrient_apply])
@@ -1095,10 +1086,10 @@ noncomputable def conjOut (φ : Γ → Γ') (hgen : ∀ y : Γ', y ∈ Submodule
     suffices h : Submodule.span A' (Set.range φ) ≤
         { carrier := {y : Γ' | ∀ q : Q, E (y • q) = y • E q}
           add_mem' := fun {a b} ha hb q => by
-            simp only [Set.mem_setOf_eq] at ha hb ⊢; rw [add_smul, map_add, ha, hb, add_smul]
+            simp only [Set.mem_ofPred_eq] at ha hb ⊢; rw [add_smul, map_add, ha, hb, add_smul]
           zero_mem' := fun q => by simp
           smul_mem' := fun a y hy q => by
-            simp only [Set.mem_setOf_eq] at hy ⊢
+            simp only [Set.mem_ofPred_eq] at hy ⊢
             rw [smul_assoc, map_smul, hy, smul_assoc] } from h (hgen y) q
     rw [Submodule.span_le]
     rintro _ ⟨s, rfl⟩ q
@@ -1203,8 +1194,8 @@ theorem exists_presentEquiv (φ : S →+* S') (e : A' ⊗[k] S ≃ₐ[A'] S') (h
     ∃ Z : A' ⊗[k] (S ⊗[B] L) ≃ₗ[A'] S' ⊗[B] L,
       (∀ (a : A') (s : S) (l : L), Z (a ⊗ₜ[k] (s ⊗ₜ[B] l)) = (a • φ s) ⊗ₜ[B] l) ∧
       (∀ (a : A') (s : S) (p : S ⊗[B] L), Z (a ⊗ₜ[k] (s • p)) = (a • φ s) • Z ((1 : A') ⊗ₜ[k] p)) := by
-  letI : Algebra S S' := φ.toAlgebra
-  haveI : IsScalarTower B S S' := IsScalarTower.of_algebraMap_eq fun b => by
+  let : Algebra S S' := φ.toAlgebra
+  have : IsScalarTower B S S' := IsScalarTower.of_algebraMap_eq fun b => by
     rw [RingHom.algebraMap_toAlgebra]; exact hB b
 
   let ce : S ⊗[k] A' ≃ₐ[k] S' := (Algebra.TensorProduct.comm k S A').trans (e.restrictScalars k)
@@ -1469,11 +1460,11 @@ theorem exists_fg_gluingData
           ∀ m, σ (e01 (S.r1 m)) = (1 : (V D).A01) ⊗ₜ[(V D).A1] e1 m) →
         Nonempty (ChartBC (k := ↥D.1) (A' := A) (φ0 D) (φ1 D) (φ01 D) S T) := by
   classical
-  haveI : IsDirectedOrder (FGSubalgebra R A) := ⟨IsDirected.directed⟩
+  have : IsDirectedOrder (FGSubalgebra R A) := ⟨IsDirected.directed⟩
 
-  letI algΓU0 : Algebra 𝒰.A0 UA.A0 := algebraOfPresent R A 𝒰.A0 UA.A0 eU0
-  letI algΓU1 : Algebra 𝒰.A1 UA.A1 := algebraOfPresent R A 𝒰.A1 UA.A1 eU1
-  letI algΓU01 : Algebra 𝒰.A01 UA.A01 := algebraOfPresent R A 𝒰.A01 UA.A01 eU01
+  let algΓU0 : Algebra 𝒰.A0 UA.A0 := algebraOfPresent R A 𝒰.A0 UA.A0 eU0
+  let algΓU1 : Algebra 𝒰.A1 UA.A1 := algebraOfPresent R A 𝒰.A1 UA.A1 eU1
+  let algΓU01 : Algebra 𝒰.A01 UA.A01 := algebraOfPresent R A 𝒰.A01 UA.A01 eU01
 
   obtain ⟨D0, L0, _, _, hinv0, ⟨ι0⟩⟩ := Module.IsDirectLimit.exists_invertible_linearEquiv_baseChange
     (tensorStage R A 𝒰.A0) (fun i j h => tensorStageMap R A 𝒰.A0 i j h) UA.A0 (stageToVertexHom R A 𝒰.A0 UA.A0 eU0)
@@ -1481,26 +1472,26 @@ theorem exists_fg_gluingData
   obtain ⟨D1, L1, _, _, hinv1, ⟨ι1⟩⟩ := Module.IsDirectLimit.exists_invertible_linearEquiv_baseChange
     (tensorStage R A 𝒰.A1) (fun i j h => tensorStageMap R A 𝒰.A1 i j h) UA.A1 (stageToVertexHom R A 𝒰.A1 UA.A1 eU1)
     (stageToVertexHom_comp R A 𝒰.A1 UA.A1 eU1) (stageToVertexHom_surj R A 𝒰.A1 UA.A1 eU1) (stageToVertexHom_zero R A 𝒰.A1 UA.A1 eU1) T.M1
-  haveI := hinv0
-  haveI := hinv1
-  letI algB0U0 : Algebra (tensorStage R A 𝒰.A0 D0) UA.A0 := (stageToVertexHom R A 𝒰.A0 UA.A0 eU0 D0).toRingHom.toAlgebra
-  letI algB1U1 : Algebra (tensorStage R A 𝒰.A1 D1) UA.A1 := (stageToVertexHom R A 𝒰.A1 UA.A1 eU1 D1).toRingHom.toAlgebra
+  have := hinv0
+  have := hinv1
+  let algB0U0 : Algebra (tensorStage R A 𝒰.A0 D0) UA.A0 := (stageToVertexHom R A 𝒰.A0 UA.A0 eU0 D0).toRingHom.toAlgebra
+  let algB1U1 : Algebra (tensorStage R A 𝒰.A1 D1) UA.A1 := (stageToVertexHom R A 𝒰.A1 UA.A1 eU1 D1).toRingHom.toAlgebra
 
   obtain ⟨D2, h02, h12⟩ := directed_of (· ≤ ·) D0 D1
-  letI algB0B' : Algebra (tensorStage R A 𝒰.A0 D0) (tensorStage R A 𝒰.A01 D2) :=
+  let algB0B' : Algebra (tensorStage R A 𝒰.A0 D0) (tensorStage R A 𝒰.A01 D2) :=
     (Algebra.TensorProduct.map 𝒰.ρ0 (Subalgebra.inclusion (show D0.1 ≤ D2.1 from h02))).toRingHom.toAlgebra
-  letI algB1B' : Algebra (tensorStage R A 𝒰.A1 D1) (tensorStage R A 𝒰.A01 D2) :=
+  let algB1B' : Algebra (tensorStage R A 𝒰.A1 D1) (tensorStage R A 𝒰.A01 D2) :=
     (Algebra.TensorProduct.map 𝒰.ρ1 (Subalgebra.inclusion (show D1.1 ≤ D2.1 from h12))).toRingHom.toAlgebra
-  letI algB'U01 : Algebra (tensorStage R A 𝒰.A01 D2) UA.A01 := (stageToVertexHom R A 𝒰.A01 UA.A01 eU01 D2).toRingHom.toAlgebra
-  letI algU0U01 : Algebra UA.A0 UA.A01 := UA.ρ0.toRingHom.toAlgebra
-  letI algU1U01 : Algebra UA.A1 UA.A01 := UA.ρ1.toRingHom.toAlgebra
-  letI algB0U01 : Algebra (tensorStage R A 𝒰.A0 D0) UA.A01 :=
+  let algB'U01 : Algebra (tensorStage R A 𝒰.A01 D2) UA.A01 := (stageToVertexHom R A 𝒰.A01 UA.A01 eU01 D2).toRingHom.toAlgebra
+  let algU0U01 : Algebra UA.A0 UA.A01 := UA.ρ0.toRingHom.toAlgebra
+  let algU1U01 : Algebra UA.A1 UA.A01 := UA.ρ1.toRingHom.toAlgebra
+  let algB0U01 : Algebra (tensorStage R A 𝒰.A0 D0) UA.A01 :=
     (UA.ρ0.toRingHom.comp (stageToVertexHom R A 𝒰.A0 UA.A0 eU0 D0).toRingHom).toAlgebra
-  letI algB1U01 : Algebra (tensorStage R A 𝒰.A1 D1) UA.A01 :=
+  let algB1U01 : Algebra (tensorStage R A 𝒰.A1 D1) UA.A01 :=
     (UA.ρ1.toRingHom.comp (stageToVertexHom R A 𝒰.A1 UA.A1 eU1 D1).toRingHom).toAlgebra
-  haveI towB0U0U01 : IsScalarTower (tensorStage R A 𝒰.A0 D0) UA.A0 UA.A01 := IsScalarTower.of_algebraMap_eq fun _ => rfl
-  haveI towB1U1U01 : IsScalarTower (tensorStage R A 𝒰.A1 D1) UA.A1 UA.A01 := IsScalarTower.of_algebraMap_eq fun _ => rfl
-  haveI towB0B'U01 : IsScalarTower (tensorStage R A 𝒰.A0 D0) (tensorStage R A 𝒰.A01 D2) UA.A01 := by
+  have towB0U0U01 : IsScalarTower (tensorStage R A 𝒰.A0 D0) UA.A0 UA.A01 := IsScalarTower.of_algebraMap_eq fun _ => rfl
+  have towB1U1U01 : IsScalarTower (tensorStage R A 𝒰.A1 D1) UA.A1 UA.A01 := IsScalarTower.of_algebraMap_eq fun _ => rfl
+  have towB0B'U01 : IsScalarTower (tensorStage R A 𝒰.A0 D0) (tensorStage R A 𝒰.A01 D2) UA.A01 := by
     refine IsScalarTower.of_algebraMap_eq fun x => ?_
     induction x using TensorProduct.induction_on with
     | zero => simp only [map_zero]
@@ -1510,7 +1501,7 @@ theorem exists_fg_gluingData
       rw [Algebra.TensorProduct.map_tmul, stageToVertexHom_tmul, stageToVertexHom_tmul]
       exact hρU0 d γ
     | add x y hx hy => simp only [map_add, hx, hy]
-  haveI towB1B'U01 : IsScalarTower (tensorStage R A 𝒰.A1 D1) (tensorStage R A 𝒰.A01 D2) UA.A01 := by
+  have towB1B'U01 : IsScalarTower (tensorStage R A 𝒰.A1 D1) (tensorStage R A 𝒰.A01 D2) UA.A01 := by
     refine IsScalarTower.of_algebraMap_eq fun x => ?_
     induction x using TensorProduct.induction_on with
     | zero => simp only [map_zero]
@@ -1520,10 +1511,10 @@ theorem exists_fg_gluingData
       rw [Algebra.TensorProduct.map_tmul, stageToVertexHom_tmul, stageToVertexHom_tmul]
       exact hρU1 d γ
     | add x y hx hy => simp only [map_add, hx, hy]
-  haveI : Module.FinitePresentation (tensorStage R A 𝒰.A01 D2) (tensorStage R A 𝒰.A01 D2 ⊗[tensorStage R A 𝒰.A0 D0] L0) :=
+  have : Module.FinitePresentation (tensorStage R A 𝒰.A01 D2) (tensorStage R A 𝒰.A01 D2 ⊗[tensorStage R A 𝒰.A0 D0] L0) :=
     Module.finitePresentation_of_projective (tensorStage R A 𝒰.A01 D2)
       (tensorStage R A 𝒰.A01 D2 ⊗[tensorStage R A 𝒰.A0 D0] L0)
-  haveI : Module.FinitePresentation (tensorStage R A 𝒰.A01 D2) (tensorStage R A 𝒰.A01 D2 ⊗[tensorStage R A 𝒰.A1 D1] L1) :=
+  have : Module.FinitePresentation (tensorStage R A 𝒰.A01 D2) (tensorStage R A 𝒰.A01 D2 ⊗[tensorStage R A 𝒰.A1 D1] L1) :=
     Module.finitePresentation_of_projective (tensorStage R A 𝒰.A01 D2)
       (tensorStage R A 𝒰.A01 D2 ⊗[tensorStage R A 𝒰.A1 D1] L1)
 
@@ -1546,29 +1537,29 @@ theorem exists_fg_gluingData
     (stageToVertexHom_comp R A 𝒰.A01 UA.A01 eU01) (stageToVertexHom_surj R A 𝒰.A01 UA.A01 eU01) (stageToVertexHom_zero R A 𝒰.A01 UA.A01 eU01)
     D2 (fun _ => rfl) (tensorStage R A 𝒰.A01 D2 ⊗[tensorStage R A 𝒰.A0 D0] L0)
       (tensorStage R A 𝒰.A01 D2 ⊗[tensorStage R A 𝒰.A1 D1] L1) (θ0 ≪≫ₗ θ1.symm)
-  letI algB'B'' : Algebra (tensorStage R A 𝒰.A01 D2) (tensorStage R A 𝒰.A01 D3) :=
+  let algB'B'' : Algebra (tensorStage R A 𝒰.A01 D2) (tensorStage R A 𝒰.A01 D3) :=
     (tensorStageMap R A 𝒰.A01 D2 D3 h23).toRingHom.toAlgebra
 
   have h03 : D0 ≤ D3 := le_trans h02 h23
   have h13 : D1 ≤ D3 := le_trans h12 h23
-  letI algB0V0 : Algebra (tensorStage R A 𝒰.A0 D0) (V D3).A0 :=
+  let algB0V0 : Algebra (tensorStage R A 𝒰.A0 D0) (V D3).A0 :=
     ((tensorStageHom R A 𝒰.A0 D3 (V D3).A0 (eV0 D3)).comp (tensorStageMap R A 𝒰.A0 D0 D3 h03).toRingHom).toAlgebra
-  letI algB1V1 : Algebra (tensorStage R A 𝒰.A1 D1) (V D3).A1 :=
+  let algB1V1 : Algebra (tensorStage R A 𝒰.A1 D1) (V D3).A1 :=
     ((tensorStageHom R A 𝒰.A1 D3 (V D3).A1 (eV1 D3)).comp (tensorStageMap R A 𝒰.A1 D1 D3 h13).toRingHom).toAlgebra
-  letI algV0V01 : Algebra (V D3).A0 (V D3).A01 := (V D3).ρ0.toRingHom.toAlgebra
-  letI algV1V01 : Algebra (V D3).A1 (V D3).A01 := (V D3).ρ1.toRingHom.toAlgebra
-  letI algB0V01 : Algebra (tensorStage R A 𝒰.A0 D0) (V D3).A01 :=
+  let algV0V01 : Algebra (V D3).A0 (V D3).A01 := (V D3).ρ0.toRingHom.toAlgebra
+  let algV1V01 : Algebra (V D3).A1 (V D3).A01 := (V D3).ρ1.toRingHom.toAlgebra
+  let algB0V01 : Algebra (tensorStage R A 𝒰.A0 D0) (V D3).A01 :=
     ((V D3).ρ0.toRingHom.comp (algebraMap (tensorStage R A 𝒰.A0 D0) (V D3).A0)).toAlgebra
-  letI algB1V01 : Algebra (tensorStage R A 𝒰.A1 D1) (V D3).A01 :=
+  let algB1V01 : Algebra (tensorStage R A 𝒰.A1 D1) (V D3).A01 :=
     ((V D3).ρ1.toRingHom.comp (algebraMap (tensorStage R A 𝒰.A1 D1) (V D3).A1)).toAlgebra
-  haveI towB0V0V01 : IsScalarTower (tensorStage R A 𝒰.A0 D0) (V D3).A0 (V D3).A01 := IsScalarTower.of_algebraMap_eq fun _ => rfl
-  haveI towB1V1V01 : IsScalarTower (tensorStage R A 𝒰.A1 D1) (V D3).A1 (V D3).A01 := IsScalarTower.of_algebraMap_eq fun _ => rfl
-  letI algB''V01 : Algebra (tensorStage R A 𝒰.A01 D3) (V D3).A01 := (tensorStageHom R A 𝒰.A01 D3 (V D3).A01 (eV01 D3)).toAlgebra
-  letI algB'V01 : Algebra (tensorStage R A 𝒰.A01 D2) (V D3).A01 :=
+  have towB0V0V01 : IsScalarTower (tensorStage R A 𝒰.A0 D0) (V D3).A0 (V D3).A01 := IsScalarTower.of_algebraMap_eq fun _ => rfl
+  have towB1V1V01 : IsScalarTower (tensorStage R A 𝒰.A1 D1) (V D3).A1 (V D3).A01 := IsScalarTower.of_algebraMap_eq fun _ => rfl
+  let algB''V01 : Algebra (tensorStage R A 𝒰.A01 D3) (V D3).A01 := (tensorStageHom R A 𝒰.A01 D3 (V D3).A01 (eV01 D3)).toAlgebra
+  let algB'V01 : Algebra (tensorStage R A 𝒰.A01 D2) (V D3).A01 :=
     ((tensorStageHom R A 𝒰.A01 D3 (V D3).A01 (eV01 D3)).comp (tensorStageMap R A 𝒰.A01 D2 D3 h23).toRingHom).toAlgebra
-  haveI towB'B''V01 : IsScalarTower (tensorStage R A 𝒰.A01 D2) (tensorStage R A 𝒰.A01 D3) (V D3).A01 :=
+  have towB'B''V01 : IsScalarTower (tensorStage R A 𝒰.A01 D2) (tensorStage R A 𝒰.A01 D3) (V D3).A01 :=
     IsScalarTower.of_algebraMap_eq fun _ => rfl
-  haveI towB0B'V01 : IsScalarTower (tensorStage R A 𝒰.A0 D0) (tensorStage R A 𝒰.A01 D2) (V D3).A01 := by
+  have towB0B'V01 : IsScalarTower (tensorStage R A 𝒰.A0 D0) (tensorStage R A 𝒰.A01 D2) (V D3).A01 := by
     refine IsScalarTower.of_algebraMap_eq fun x => ?_
     induction x using TensorProduct.induction_on with
     | zero => simp only [map_zero]
@@ -1580,7 +1571,7 @@ theorem exists_fg_gluingData
         tensorStageHom_tmul, AlgHom.coe_id, id_eq, AlgHom.coe_id, id_eq, hρV0]
       rfl
     | add x y hx hy => simp only [map_add, hx, hy]
-  haveI towB1B'V01 : IsScalarTower (tensorStage R A 𝒰.A1 D1) (tensorStage R A 𝒰.A01 D2) (V D3).A01 := by
+  have towB1B'V01 : IsScalarTower (tensorStage R A 𝒰.A1 D1) (tensorStage R A 𝒰.A01 D2) (V D3).A01 := by
     refine IsScalarTower.of_algebraMap_eq fun x => ?_
     induction x using TensorProduct.induction_on with
     | zero => simp only [map_zero]
@@ -1596,15 +1587,15 @@ theorem exists_fg_gluingData
   have hrk0 : ∀ (K : Type u) [Field K] [Algebra (V D3).A0 K],
       Module.finrank K (K ⊗[(V D3).A0] ((V D3).A0 ⊗[tensorStage R A 𝒰.A0 D0] L0)) = 1 := by
     intro K _ _
-    letI : Algebra (tensorStage R A 𝒰.A0 D0) K := ((algebraMap (V D3).A0 K).comp (algebraMap _ (V D3).A0)).toAlgebra
-    haveI : IsScalarTower (tensorStage R A 𝒰.A0 D0) (V D3).A0 K := IsScalarTower.of_algebraMap_eq fun _ => rfl
+    let : Algebra (tensorStage R A 𝒰.A0 D0) K := ((algebraMap (V D3).A0 K).comp (algebraMap _ (V D3).A0)).toAlgebra
+    have : IsScalarTower (tensorStage R A 𝒰.A0 D0) (V D3).A0 K := IsScalarTower.of_algebraMap_eq fun _ => rfl
     rw [(TensorProduct.AlgebraTensorModule.cancelBaseChange (tensorStage R A 𝒰.A0 D0) (V D3).A0 K K L0).finrank_eq]
     exact finrank_baseChange_eq_one_of_invertible L0 K
   have hrk1 : ∀ (K : Type u) [Field K] [Algebra (V D3).A1 K],
       Module.finrank K (K ⊗[(V D3).A1] ((V D3).A1 ⊗[tensorStage R A 𝒰.A1 D1] L1)) = 1 := by
     intro K _ _
-    letI : Algebra (tensorStage R A 𝒰.A1 D1) K := ((algebraMap (V D3).A1 K).comp (algebraMap _ (V D3).A1)).toAlgebra
-    haveI : IsScalarTower (tensorStage R A 𝒰.A1 D1) (V D3).A1 K := IsScalarTower.of_algebraMap_eq fun _ => rfl
+    let : Algebra (tensorStage R A 𝒰.A1 D1) K := ((algebraMap (V D3).A1 K).comp (algebraMap _ (V D3).A1)).toAlgebra
+    have : IsScalarTower (tensorStage R A 𝒰.A1 D1) (V D3).A1 K := IsScalarTower.of_algebraMap_eq fun _ => rfl
     rw [(TensorProduct.AlgebraTensorModule.cancelBaseChange (tensorStage R A 𝒰.A1 D1) (V D3).A1 K K L1).finrank_eq]
     exact finrank_baseChange_eq_one_of_invertible L1 K
   let κ0 : (V D3).A01 ⊗[(V D3).A0] ((V D3).A0 ⊗[tensorStage R A 𝒰.A0 D0] L0) ≃ₗ[(V D3).A01]
@@ -1630,14 +1621,14 @@ theorem exists_fg_gluingData
     (V D3).A1 ⊗[tensorStage R A 𝒰.A1 D1] L1, inferInstance, inferInstance, inferInstance, inferInstance,
     hrk0, hrk1, σV, fun S e0 e1 e01 hC0 hC1 => ?_⟩
 
-  haveI : SMulCommClass (tensorStage R A 𝒰.A0 D0) ↥D3.1 (V D3).A0 := smulCommClass_of_algebras _ _ _
-  haveI : SMulCommClass (tensorStage R A 𝒰.A0 D0) ↥D3.1 (V D3).A01 := smulCommClass_of_algebras _ _ _
-  haveI : SMulCommClass (tensorStage R A 𝒰.A1 D1) ↥D3.1 (V D3).A1 := smulCommClass_of_algebras _ _ _
-  haveI : SMulCommClass (V D3).A0 ↥D3.1 (V D3).A01 := smulCommClass_of_algebras _ _ _
-  haveI : SMulCommClass (V D3).A1 ↥D3.1 (V D3).A01 := smulCommClass_of_algebras _ _ _
-  haveI : SMulCommClass (tensorStage R A 𝒰.A0 D0) A UA.A0 := smulCommClass_of_algebras _ _ _
-  haveI : SMulCommClass (tensorStage R A 𝒰.A0 D0) A UA.A01 := smulCommClass_of_algebras _ _ _
-  haveI : SMulCommClass (tensorStage R A 𝒰.A1 D1) A UA.A1 := smulCommClass_of_algebras _ _ _
+  have : SMulCommClass (tensorStage R A 𝒰.A0 D0) ↥D3.1 (V D3).A0 := smulCommClass_of_algebras _ _ _
+  have : SMulCommClass (tensorStage R A 𝒰.A0 D0) ↥D3.1 (V D3).A01 := smulCommClass_of_algebras _ _ _
+  have : SMulCommClass (tensorStage R A 𝒰.A1 D1) ↥D3.1 (V D3).A1 := smulCommClass_of_algebras _ _ _
+  have : SMulCommClass (V D3).A0 ↥D3.1 (V D3).A01 := smulCommClass_of_algebras _ _ _
+  have : SMulCommClass (V D3).A1 ↥D3.1 (V D3).A01 := smulCommClass_of_algebras _ _ _
+  have : SMulCommClass (tensorStage R A 𝒰.A0 D0) A UA.A0 := smulCommClass_of_algebras _ _ _
+  have : SMulCommClass (tensorStage R A 𝒰.A0 D0) A UA.A01 := smulCommClass_of_algebras _ _ _
+  have : SMulCommClass (tensorStage R A 𝒰.A1 D1) A UA.A1 := smulCommClass_of_algebras _ _ _
   obtain ⟨Z0', hZ0', hZ0's⟩ := exists_presentEquiv ↥D3.1 A (V D3).A0 UA.A0 (tensorStage R A 𝒰.A0 D0) L0
     (φ0 D3) (eφ0 D3) (heφ0 D3) (by
       intro b
@@ -2025,11 +2016,11 @@ theorem exists_fg_nonempty_iso_pullbackAlong
 
   obtain ⟨hP0, hF0, hrkT0, hP1, hF1, hrkT1, -, -, -⟩ :=
     sectionsOf_isInvertible_projective_finite_finrank (𝒱.pullback c A) (Limits.pullback.snd c (specMap R A)) M.L M.isInvertible
-  haveI := hP0; haveI := hF0; haveI := hP1; haveI := hF1
-  haveI : Module.Invertible ((𝒱.pullback c A).cover (Limits.pullback.snd c (specMap R A))).A0
+  have := hP0; have := hF0; have := hP1; have := hF1
+  have : Module.Invertible ((𝒱.pullback c A).cover (Limits.pullback.snd c (specMap R A))).A0
       ((𝒱.pullback c A).sectionsOf (Limits.pullback.snd c (specMap R A)) M.L).M0 :=
     Module.Invertible.of_projective_of_forall_finrank_eq_one _ hrkT0
-  haveI : Module.Invertible ((𝒱.pullback c A).cover (Limits.pullback.snd c (specMap R A))).A1
+  have : Module.Invertible ((𝒱.pullback c A).cover (Limits.pullback.snd c (specMap R A))).A1
       ((𝒱.pullback c A).sectionsOf (Limits.pullback.snd c (specMap R A)) M.L).M1 :=
     Module.Invertible.of_projective_of_forall_finrank_eq_one _ hrkT1
   obtain ⟨rbc0, rbc1, hrbc0, hrbc1⟩ := exists_sectionsOf_overlap_linearEquiv_baseChange_of_isInvertible

@@ -64,7 +64,7 @@ theorem charP_residueField {L : Type*} [Field L] [CharZero L] (A : ValuationSubr
 theorem exists_int_poly_map_ne_zero {L : Type*} [Field L] [CharZero L] [Algebra ℚ L] (A : ValuationSubring L)
     {q : ℕ} (hq : q.Prime) (hA : A.LiesOverPrime q) (a : ↥A) (ha : IsAlgebraic ℚ (a : L)) :
     ∃ f : ℤ[X], f.map (Int.castRingHom (ZMod q)) ≠ 0 ∧ eval₂ (Int.castRingHom ↥A) a f = 0 := by
-  haveI : Fact q.Prime := ⟨hq⟩
+  have : Fact q.Prime := ⟨hq⟩
   obtain ⟨p, hp0, hp⟩ := (IsFractionRing.isAlgebraic_iff ℤ ℚ L).mpr ha
   refine ⟨p.primPart, ?_, ?_⟩
   · intro h0
@@ -75,7 +75,7 @@ theorem exists_int_poly_map_ne_zero {L : Type*} [Field L] [CharZero L] [Algebra 
       simp only [coeff_map, coeff_zero, Int.coe_castRingHom, ZMod.intCast_zmod_eq_zero_iff_dvd] at this
       exact this
     have := p.isPrimitive_primPart (q : ℤ) hdvd
-    exact (Nat.prime_iff_prime_int.mp hq).not_unit this
+    exact (Nat.prime_iff_prime_int.mp hq).not_isUnit this
   · have h1 : aeval (a : L) p = aeval (a : L) (C p.content) * aeval (a : L) p.primPart := by
       rw [← map_mul, ← p.eq_C_content_mul_primPart]
     rw [hp, aeval_C, eq_comm, mul_eq_zero] at h1
@@ -103,7 +103,7 @@ theorem solution
           ⟨algebraMap ↥(IntermediateField.fixedField (A.inertiaSubgroupIn ℚ)) (AlgebraicClosure ℚ)
               (y : ↥(IntermediateField.fixedField (A.inertiaSubgroupIn ℚ))), y.2⟩ = x := by
   classical
-  haveI hchar : CharP (IsLocalRing.ResidueField ↥A) q := charP_residueField A (Fact.out) hA
+  have hchar : CharP (IsLocalRing.ResidueField ↥A) q := charP_residueField A (Fact.out) hA
   have hq : q.Prime := Fact.out
 
   let red' : ↥(A.comap (algebraMap ↥(IntermediateField.fixedField (A.inertiaSubgroupIn ℚ)) (AlgebraicClosure ℚ))) → (IsLocalRing.ResidueField ↥A) :=
@@ -150,13 +150,13 @@ theorem solution
           rw [this, red'_one] }
   have hk'mem : ∀ y, red' y ∈ k' := fun y => ⟨y, rfl⟩
 
-  haveI : CharP ↥k' q := by
+  have : CharP ↥k' q := by
     refine (CharP.charP_iff_prime_eq_zero hq).mpr (k'.subtype.injective ?_)
     rw [map_natCast, map_zero, CharP.cast_eq_zero]
-  letI : Algebra (ZMod q) ↥k' := ZMod.algebra _ q
+  let : Algebra (ZMod q) ↥k' := ZMod.algebra _ q
   have halgL : ∀ b : (AlgebraicClosure ℚ), IsAlgebraic ℚ b := fun b => by
     convert (AlgebraicClosure.isAlgebraic ℚ).isAlgebraic b
-  haveI : Algebra.IsAlgebraic (ZMod q) ↥k' := by
+  have : Algebra.IsAlgebraic (ZMod q) ↥k' := by
     refine ⟨fun z => ?_⟩
     obtain ⟨y, hy⟩ := z.2
     have halg : IsAlgebraic ℚ (algebraMap ↥(IntermediateField.fixedField (A.inertiaSubgroupIn ℚ)) (AlgebraicClosure ℚ) (y : ↥(IntermediateField.fixedField (A.inertiaSubgroupIn ℚ)))) := halgL _
@@ -168,7 +168,7 @@ theorem solution
         (IsLocalRing.residue ↥A).comp (Int.castRingHom ↥A) from RingHom.ext_int _ _]
     have hz : k'.subtype z = IsLocalRing.residue ↥A ⟨_, y.2⟩ := hy.symm
     rw [hz, ← Polynomial.hom_eval₂, hf, map_zero]
-  haveI : PerfectField ↥k' := Algebra.IsAlgebraic.perfectField (K := ZMod q)
+  have : PerfectField ↥k' := Algebra.IsAlgebraic.perfectField (K := ZMod q)
 
   obtain ⟨a, rfl⟩ := IsLocalRing.residue_surjective x
   have haint : IsIntegral ℚ (a : (AlgebraicClosure ℚ)) := (halgL _).isIntegral
@@ -181,7 +181,7 @@ theorem solution
     hfinL.preimage Subtype.val_injective.injOn
   set F := hfin.toFinset with hF
   have hmemF : ∀ b : ↥A, b ∈ F ↔ ∃ σ ∈ A.inertiaSubgroupIn ℚ, σ (a : (AlgebraicClosure ℚ)) = (b : (AlgebraicClosure ℚ)) := fun b => by
-    rw [hF, Set.Finite.mem_toFinset, Set.mem_preimage, Set.mem_setOf_eq]
+    rw [hF, Set.Finite.mem_toFinset, Set.mem_preimage, Set.mem_ofPred_eq]
   have haF : a ∈ F := (hmemF a).mpr ⟨1, one_mem _, rfl⟩
 
   have hres : ∀ b ∈ F, IsLocalRing.residue ↥A b = IsLocalRing.residue ↥A a := by

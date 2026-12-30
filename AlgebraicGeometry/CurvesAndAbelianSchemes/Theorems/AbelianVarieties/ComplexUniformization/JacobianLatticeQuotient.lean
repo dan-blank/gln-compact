@@ -1,20 +1,11 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.KaehlerModule
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IntegralReduced.ReducedOfSmooth
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.StalkRegular
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.RegularRings.IsDomain
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoAffineOpenCover
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.AffineOpens.RationalPoints
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Morphisms.PullbackAffineSectionsTensor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.AffineOpens.HolomorphicSections
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.LieTheory.LocalGroupLaws.LocalExponential
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CerednikDrinfeld.FakeEllipticModuli
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Analysis.LocalHomomorphisms.LocalHomomorphismExtension
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.ComplexUniformization.JacobianSequentialCompactness
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.RelativeGroupLaw.JacobianMultiplicationSurjectiveOnPoints
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmoothRelativeDimension.KrullDimensionUpperBound
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmoothRelativeDimension.KrullDimensionLowerBound
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.RelativeGroupLaw.JacobianRelativeDimensionOverLocalRing
 section
@@ -188,7 +179,7 @@ theorem notMem_support_h1Cotangent [Algebra ℂ S] [Algebra.FormallySmooth ℂ S
   set C : 𝔪.primeCompl := ∏ i, c i with hC
   have hCa : ∀ i, (C : S) * a i = 0 := by
     intro i
-    rw [hC, Submonoid.coe_finset_prod, ← Finset.prod_erase_mul _ _ (Finset.mem_univ i), mul_assoc, hc i, mul_zero]
+    rw [hC, Submonoid.coe_finsetProd, ← Finset.prod_erase_mul _ _ (Finset.mem_univ i), mul_assoc, hc i, mul_zero]
   refine ⟨C, C.2, hinj ?_⟩
   rw [LinearMap.map_smul, map_zero, hsum, Finset.smul_sum]
   refine Finset.sum_eq_zero fun i _ => ?_
@@ -208,21 +199,21 @@ theorem solution
         ((algebraMap S (Localization.Away g)).comp (MvPolynomial.aeval t).toRingHom).toAlgebra
       Algebra.IsStandardEtale (MvPolynomial (Fin n) ℂ) (Localization.Away g) := by
   classical
-  haveI := hsm
-  letI algX : Algebra (MvPolynomial (Fin n) ℂ) S := (MvPolynomial.aeval t).toRingHom.toAlgebra
+  have := hsm
+  let algX : Algebra (MvPolynomial (Fin n) ℂ) S := (MvPolynomial.aeval t).toRingHom.toAlgebra
   have halg : ∀ p : MvPolynomial (Fin n) ℂ, algebraMap (MvPolynomial (Fin n) ℂ) S p = MvPolynomial.aeval t p :=
     fun _ => rfl
-  haveI : IsScalarTower ℂ (MvPolynomial (Fin n) ℂ) S := IsScalarTower.of_algebraMap_eq (fun c => by
+  have : IsScalarTower ℂ (MvPolynomial (Fin n) ℂ) S := IsScalarTower.of_algebraMap_eq (fun c => by
     rw [halg, MvPolynomial.algebraMap_eq, MvPolynomial.aeval_C])
   have hX : ∀ i, algebraMap (MvPolynomial (Fin n) ℂ) S (MvPolynomial.X i) = t i := fun i => by
     rw [halg, MvPolynomial.aeval_X]
-  haveI : Algebra.FiniteType (MvPolynomial (Fin n) ℂ) S :=
+  have : Algebra.FiniteType (MvPolynomial (Fin n) ℂ) S :=
     Algebra.FiniteType.of_restrictScalars_finiteType ℂ (MvPolynomial (Fin n) ℂ) S
-  haveI : Algebra.FinitePresentation (MvPolynomial (Fin n) ℂ) S :=
+  have : Algebra.FinitePresentation (MvPolynomial (Fin n) ℂ) S :=
     (Algebra.FinitePresentation.of_finiteType (R := MvPolynomial (Fin n) ℂ) (A := S)).mp ‹_›
 
   set 𝔪 : Ideal S := RingHom.ker σ₀.toRingHom with h𝔪
-  haveI h𝔪max : 𝔪.IsMaximal := by
+  have h𝔪max : 𝔪.IsMaximal := by
     rw [h𝔪]; exact RingHom.ker_isMaximal_of_surjective σ₀.toRingHom (fun c => ⟨algebraMap ℂ S c, σ₀.commutes c⟩)
 
   have hn : Module.rankAtStalk (Ω[S⁄ℂ]) ⟨𝔪, inferInstance⟩ = n := rankAtStalk_eq hrank _
@@ -324,7 +315,7 @@ theorem solution
     · rw [← hev]; exact (P.hasMap.isUnit_derivative_f.map τ).ne_zero
   ·
     intro τ τ' hX hx
-    letI instk : Algebra R k := (MvPolynomial.eval fun i : Fin n => τ (algebraMap R A (MvPolynomial.X i))).toAlgebra
+    let instk : Algebra R k := (MvPolynomial.eval fun i : Fin n => τ (algebraMap R A (MvPolynomial.X i))).toAlgebra
     have hv : (fun i : Fin n => τ' (algebraMap R A (MvPolynomial.X i)))
         = fun i : Fin n => τ (algebraMap R A (MvPolynomial.X i)) := funext fun i => (hX i).symm
     let τR : A →ₐ[R] k :=
@@ -348,7 +339,7 @@ theorem solution
     exact this
   ·
     intro z w hF hG
-    letI instk : Algebra R k := (MvPolynomial.eval z).toAlgebra
+    let instk : Algebra R k := (MvPolynomial.eval z).toAlgebra
     have haev : ∀ q : Polynomial R, aeval (R := R) w q = (q.map (MvPolynomial.eval z)).eval w := by
       intro q
       rw [aeval_def, show algebraMap R k = MvPolynomial.eval z from rfl, eval₂_eq_eval_map]
@@ -488,7 +479,7 @@ theorem solution
     have hv : (z, w) ∈ Metric.ball (z₀, w₀) ε := by
       rw [← ball_prod_same]; exact ⟨h4, hw⟩
     have h5 := hεsub hv
-    simp only [Set.mem_setOf_eq] at h5
+    simp only [Set.mem_ofPred_eq] at h5
     rw [f00] at h5
     exact (h5.1 hw').symm
 end S_Complex_exists_differentiableOn_forall_eval_map_eval_eq_zero_iff_eq_of_derivative_ne_zero_pi
@@ -566,12 +557,12 @@ theorem solution
   classical
 
   obtain ⟨g, hg, hSE⟩ := Algebra.exists_isStandardEtale_mvPolynomial_localizationAway_of_smooth_of_kaehlerDifferential S hsm hrank σ₀ t hdt
-  letI instA : Algebra (MvPolynomial (Fin n) ℂ) (Localization.Away g) :=
+  let instA : Algebra (MvPolynomial (Fin n) ℂ) (Localization.Away g) :=
     ((algebraMap S (Localization.Away g)).comp (MvPolynomial.aeval t).toRingHom).toAlgebra
-  haveI : Algebra.IsStandardEtale (MvPolynomial (Fin n) ℂ) (Localization.Away g) := hSE
+  have : Algebra.IsStandardEtale (MvPolynomial (Fin n) ℂ) (Localization.Away g) := hSE
   have halg : ∀ p : MvPolynomial (Fin n) ℂ, algebraMap (MvPolynomial (Fin n) ℂ) (Localization.Away g) p =
       algebraMap S (Localization.Away g) (MvPolynomial.aeval t p) := fun p => rfl
-  haveI : IsScalarTower ℂ (MvPolynomial (Fin n) ℂ) (Localization.Away g) := by
+  have : IsScalarTower ℂ (MvPolynomial (Fin n) ℂ) (Localization.Away g) := by
     refine IsScalarTower.of_algebraMap_eq fun c => ?_
     rw [halg, MvPolynomial.algebraMap_eq, MvPolynomial.aeval_C, ← IsScalarTower.algebraMap_apply]
 
@@ -706,7 +697,7 @@ theorem solution
         Metric.isOpen_ball.preimage (continuous_fst.comp continuous_snd)
       have : V = {p : ℂ × (Fin n → ℂ) × ℂ | p.1 ≠ 0 ∧ p.2.2 / p.1 ^ m ∈ Metric.ball (τ₀ x) ρ} ∩
           {p | p.2.1 ∈ Metric.ball (fun i : Fin n => σ₀ (t i)) r'} := by
-        ext p; simp only [hV, Set.mem_setOf_eq, Set.mem_inter_iff]; tauto
+        ext p; simp only [hV, Set.mem_ofPred_eq, Set.mem_inter_iff]; tauto
       rw [this]; exact h3.inter h2
     have hPV : ((τ.comp ι) g, (fun i : Fin n => (τ.comp ι) (t i)), (τ.comp ι) a) ∈ V := by
       refine ⟨hτg τ, ?_, ?_⟩
@@ -798,8 +789,8 @@ theorem exists_notMem_isDomain_away
     · exact fun h1 ↦ ‹P.IsPrime›.ne_top ((Ideal.eq_top_iff_one P).mpr h1)
     · intro q hq
       by_cases h : q ∈ minimalPrimes R ∧ q ≠ Q₀
-      · simp only [g', dif_pos h]; exact (hg q h.1 h.2).2
-      · simp only [g', dif_neg h]
+      · simp only [g', dite_eq_left h]; exact (hg q h.1 h.2).2
+      · simp only [g', dite_eq_right h]
         exact fun h1 ↦ ‹P.IsPrime›.ne_top ((Ideal.eq_top_iff_one P).mpr h1)
   have hfq : ∀ q ∈ minimalPrimes R, q ≠ Q₀ → f ∈ q := by
     intro q hq hne
@@ -807,7 +798,7 @@ theorem exists_notMem_isDomain_away
     change f = _ at hc
     rw [hc]
     refine q.mul_mem_right c ?_
-    simp only [g', dif_pos (show q ∈ minimalPrimes R ∧ q ≠ Q₀ from ⟨hq, hne⟩)]
+    simp only [g', dite_eq_left (show q ∈ minimalPrimes R ∧ q ≠ Q₀ from ⟨hq, hne⟩)]
     exact (hg q hq hne).1
 
   have hfr : ∀ r ∈ Q₀, f * r = 0 := by
@@ -819,7 +810,7 @@ theorem exists_notMem_isDomain_away
       · exact Ideal.mul_mem_right r q (hfq q hq hne)
     have h0 : sInf (minimalPrimes R) = (⊥ : Ideal R) := by
       rw [minimalPrimes, Ideal.sInf_minimalPrimes]
-      simpa [nilradical] using nilradical_eq_zero R
+      simp [nilradical]
     rw [h0] at hmem
     simpa using hmem
   have hfQ₀ : f ∉ Q₀ := fun h ↦ hfP (hQ₀P h)
@@ -829,13 +820,13 @@ theorem exists_notMem_isDomain_away
     rcases hQ₀prime.mem_or_mem hmr with h | h
     · exact absurd (hQ₀prime.mem_of_pow_mem k h) hfQ₀
     · exact h
-  haveI : Nontrivial Rf := by
+  have : Nontrivial Rf := by
     refine ⟨⟨1, 0, fun h10 ↦ ?_⟩⟩
     obtain ⟨m, hm⟩ := (IsLocalization.map_eq_zero_iff (Submonoid.powers f) Rf (1 : R)).mp
       (by simpa using h10)
     have : (1 : R) ∈ Q₀ := hpowQ m 1 (by simp [hm])
     exact hQ₀prime.ne_top ((Ideal.eq_top_iff_one _).mpr this)
-  haveI : NoZeroDivisors Rf := by
+  have : NoZeroDivisors Rf := by
     refine ⟨fun {a b} hab ↦ ?_⟩
     obtain ⟨ra, sa, rfl⟩ := IsLocalization.exists_mk'_eq (Submonoid.powers f) a
     obtain ⟨rb, sb, rfl⟩ := IsLocalization.exists_mk'_eq (Submonoid.powers f) b
@@ -854,7 +845,7 @@ theorem isStandardSmoothOfRelativeDimension_basicOpen {k : Type} [Field k] (M : 
     (hV : IsAffineOpen V) (e : V ≤ πM ⁻¹ᵁ ⊤) {n : ℕ}
     (hstd : (πM.appLE ⊤ V e).hom.IsStandardSmoothOfRelativeDimension n) (f : Γ(M, V)) :
     ((Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ πM.appLE ⊤ (M.basicOpen f) le_top).hom.IsStandardSmoothOfRelativeDimension n := by
-  haveI : IsLocalization.Away f Γ(M, M.basicOpen f) := hV.isLocalization_basicOpen f
+  have : IsLocalization.Away f Γ(M, M.basicOpen f) := hV.isLocalization_basicOpen f
   have h1 := (RingHom.IsStandardSmoothOfRelativeDimension.algebraMap_isLocalizationAway
       (Rᵣ := Γ(M, M.basicOpen f)) f).comp hstd
   have h2 : (Scheme.ΓSpecIso (CommRingCat.of k)).inv.hom.IsStandardSmoothOfRelativeDimension 0 :=
@@ -910,14 +901,14 @@ theorem solution
         (RingHom.ker σ₀.toRingHom) • (⊤ : Submodule Γ(M, U) (KaehlerDifferential k Γ(M, U))) ⊔
           Submodule.span Γ(M, U) (Set.range fun i : Fin n => KaehlerDifferential.D k Γ(M, U) (t i)) = ⊤ := by
   classical
-  haveI := hsm
-  haveI : Smooth πM := SmoothOfRelativeDimension.smooth n πM
-  haveI : IsReduced M := AlgebraicGeometry.isReduced_of_smooth_of_field πM
-  haveI : IsLocallyNoetherian M := LocallyOfFiniteType.isLocallyNoetherian πM
+  have := hsm
+  have : Smooth πM := SmoothOfRelativeDimension.smooth n πM
+  have : IsReduced M := AlgebraicGeometry.isReduced_of_smooth_of_field πM
+  have : IsLocallyNoetherian M := LocallyOfFiniteType.isLocallyNoetherian πM
 
   set x : ↥M := σ.base (IsLocalRing.closedPoint k) with hxdef
   have hdomx : IsDomain (M.presheaf.stalk x) := by
-    haveI := AlgebraicGeometry.Smooth.isRegularLocalRing_stalk (f := πM) x
+    have := AlgebraicGeometry.Smooth.isRegularLocalRing_stalk (f := πM) x
     exact IsRegularLocalRing.isDomain _
 
   obtain ⟨U', hU', V, hV, hxV, e, hstd⟩ := hsm.exists_isStandardSmoothOfRelativeDimension x
@@ -926,17 +917,17 @@ theorem solution
     rw [Subsingleton.elim p (πM.base x)]
     exact e hxV
 
-  letI : Algebra Γ(M, V) (M.presheaf.stalk x) := M.presheaf.algebra_section_stalk ⟨x, hxV⟩
+  let : Algebra Γ(M, V) (M.presheaf.stalk x) := M.presheaf.algebra_section_stalk ⟨x, hxV⟩
   have hloc : IsLocalization.AtPrime (M.presheaf.stalk x) (hV.primeIdealOf ⟨x, hxV⟩).asIdeal :=
     hV.isLocalization_stalk ⟨x, hxV⟩
-  haveI : IsNoetherianRing Γ(M, V) := IsLocallyNoetherian.component_noetherian ⟨V, hV⟩
+  have : IsNoetherianRing Γ(M, V) := IsLocallyNoetherian.component_noetherian ⟨V, hV⟩
   obtain ⟨f, hfP, hdom⟩ := exists_notMem_isDomain_away (Rp := M.presheaf.stalk x)
     (hV.primeIdealOf ⟨x, hxV⟩).asIdeal
   have hxf : x ∈ M.basicOpen f := by
     rw [M.mem_basicOpen f x hxV]
     exact (IsLocalization.AtPrime.isUnit_to_map_iff (M.presheaf.stalk x)
       (hV.primeIdealOf ⟨x, hxV⟩).asIdeal f).mpr hfP
-  haveI : IsLocalization.Away f Γ(M, M.basicOpen f) := hV.isLocalization_basicOpen f
+  have : IsLocalization.Away f Γ(M, M.basicOpen f) := hV.isLocalization_basicOpen f
   have hdomU : IsDomain Γ(M, M.basicOpen f) := hdom _
   have hσU : ⊤ ≤ σ ⁻¹ᵁ M.basicOpen f := by
     intro p _
@@ -944,16 +935,16 @@ theorem solution
     rw [Subsingleton.elim p (IsLocalRing.closedPoint k)]
     exact hxf
 
-  letI inst : Algebra k Γ(M, M.basicOpen f) := πM.sectionsAlgebra (M.basicOpen f)
+  let inst : Algebra k Γ(M, M.basicOpen f) := πM.sectionsAlgebra (M.basicOpen f)
   have halg : algebraMap k Γ(M, M.basicOpen f) =
       ((Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ πM.appLE ⊤ (M.basicOpen f) le_top).hom := rfl
   have hφ : (algebraMap k Γ(M, M.basicOpen f)).IsStandardSmoothOfRelativeDimension n := by
     rw [halg]; exact isStandardSmoothOfRelativeDimension_basicOpen M πM V hV e hstd f
-  haveI hss : Algebra.IsStandardSmoothOfRelativeDimension n k Γ(M, M.basicOpen f) :=
+  have hss : Algebra.IsStandardSmoothOfRelativeDimension n k Γ(M, M.basicOpen f) :=
     (RingHom.isStandardSmoothOfRelativeDimension_algebraMap n).mp hφ
-  haveI : Algebra.IsStandardSmooth k Γ(M, M.basicOpen f) :=
+  have : Algebra.IsStandardSmooth k Γ(M, M.basicOpen f) :=
     Algebra.IsStandardSmoothOfRelativeDimension.isStandardSmooth n
-  haveI : IsDomain Γ(M, M.basicOpen f) := hdomU
+  have : IsDomain Γ(M, M.basicOpen f) := hdomU
   have hrank : Module.rank Γ(M, M.basicOpen f) (KaehlerDifferential k Γ(M, M.basicOpen f)) = n := by
     simpa using Algebra.IsStandardSmoothOfRelativeDimension.rank_kaehlerDifferential
       (R := k) (S := Γ(M, M.basicOpen f)) n
@@ -961,7 +952,7 @@ theorem solution
   let σ₀ : Γ(M, M.basicOpen f) →ₐ[k] k := evalAlgHom πM (M.basicOpen f) σ hσ hσU
 
   obtain ⟨ι, τ, _, _, P, hP⟩ := hss.out
-  letI := Fintype.ofFinite ι
+  let := Fintype.ofFinite ι
   have hcard : Fintype.card ↥((Set.range P.map)ᶜ) = n := by
     have h1 := rank_eq_card_basis P.basisKaehler
     rw [hrank] at h1
@@ -1074,7 +1065,7 @@ theorem exists_point_of_algHom (hU : IsAffineOpen U) :
     letI := f.sectionsAlgebra U
     ∀ σ : Γ(X, U) →ₐ[K] K, ∃ (P : SchemeHomOver (𝟙 (Spec (CommRingCat.of K))) f) (hP : ⊤ ≤ P.1 ⁻¹ᵁ U),
       ∀ s : Γ(X, U), σ s = (Scheme.ΓSpecIso (CommRingCat.of K)).hom ((P.1.appLE U ⊤ hP) s) := by
-  letI := f.sectionsAlgebra U
+  let := f.sectionsAlgebra U
   intro σ
   obtain ⟨p, hp, hpU, heq⟩ :=
     (AlgebraicGeometry.IsAffineOpen.eq_of_appLE_eq_and_exists_appLE_eq_of_ringHom f U hU).2 σ.toRingHom
@@ -1137,9 +1128,9 @@ theorem prodSections {R : Type} [CommRing R] {X Y : Scheme.{0}}
           s = ∑ i : Fin n,
             ((pullback.fst πX πY).appLE U ((pullback.fst πX πY) ⁻¹ᵁ U ⊓ (pullback.snd πX πY) ⁻¹ᵁ V) inf_le_left) (a i) *
             ((pullback.snd πX πY).appLE V ((pullback.fst πX πY) ⁻¹ᵁ U ⊓ (pullback.snd πX πY) ⁻¹ᵁ V) inf_le_right) (b i) := by
-  letI i1 := Scheme.TwoAffineOpenCover.algebraOfHom πX U
-  letI i2 := Scheme.TwoAffineOpenCover.algebraOfHom πY V
-  letI i3 := Scheme.TwoAffineOpenCover.algebraOfHom (pullback.fst πX πY ≫ πX)
+  let i1 := Scheme.TwoAffineOpenCover.algebraOfHom πX U
+  let i2 := Scheme.TwoAffineOpenCover.algebraOfHom πY V
+  let i3 := Scheme.TwoAffineOpenCover.algebraOfHom (pullback.fst πX πY ≫ πX)
     ((pullback.fst πX πY) ⁻¹ᵁ U ⊓ (pullback.snd πX πY) ⁻¹ᵁ V)
   obtain ⟨hW, e, he⟩ :=
     AlgebraicGeometry.Scheme.Pullback.isAffineOpen_and_exists_algEquiv_tensor_sections_fst_preimage_inf_snd_preimage
@@ -1204,18 +1195,18 @@ theorem solution
   obtain ⟨U, hUaff, heU, hA⟩ :=
     AlgebraicGeometry.SmoothOfRelativeDimension.exists_isAffineOpen_smooth_rank_eq_etaleCoordinates_of_point
       G f hsm e.1 e.2
-  letI algU : Algebra ℂ Γ(G, U) := f.sectionsAlgebra U
+  let algU : Algebra ℂ Γ(G, U) := f.sectionsAlgebra U
   obtain ⟨hdom, hft, hsmooth, hrank, σ₀, t, hσ₀, ht0, hdt⟩ := hA
 
-  haveI : IsDomain Γ(G, U) := hdom
-  haveI : Algebra.FiniteType ℂ Γ(G, U) := hft
+  have : IsDomain Γ(G, U) := hdom
+  have : Algebra.FiniteType ℂ Γ(G, U) := hft
   obtain ⟨r, 𝒰, hr, hσ₀𝒰, hbij, hF, hopen⟩ :=
     Algebra.exists_bijOn_eval_differentiableOn_pi_of_smooth_of_kaehlerDifferential Γ(G, U) hsmooth hrank σ₀ t hdt
   have hc0 : (fun i : Fin g => σ₀ (t i)) = 0 := funext ht0
   rw [hc0] at hbij hF
 
   set χ : (Γ(G, U) →ₐ[ℂ] ℂ) → (Fin g → ℂ) := fun σ i => σ (t i) with hχ
-  haveI : Nonempty (Γ(G, U) →ₐ[ℂ] ℂ) := ⟨σ₀⟩
+  have : Nonempty (Γ(G, U) →ₐ[ℂ] ℂ) := ⟨σ₀⟩
   have hinv : Set.InvOn (Function.invFunOn χ 𝒰) χ 𝒰 (Metric.ball (0 : Fin g → ℂ) r) := hbij.invOn_invFunOn
   set χi : (Fin g → ℂ) → (Γ(G, U) →ₐ[ℂ] ℂ) := Function.invFunOn χ 𝒰 with hχi
   have hχi𝒰 : ∀ v ∈ Metric.ball (0 : Fin g → ℂ) r, χi v ∈ 𝒰 := fun v hv =>
@@ -1228,7 +1219,7 @@ theorem solution
   set ψ : (Fin g → ℂ) → SchemeHomOver (𝟙 (Spec (CommRingCat.of ℂ))) f :=
     fun v => if v ∈ Metric.ball (0 : Fin g → ℂ) r then pt (χi v) else e with hψ
   have hψ_ball : ∀ v ∈ Metric.ball (0 : Fin g → ℂ) r, ψ v = pt (χi v) := fun v hv => by
-    simp only [hψ, if_pos hv]
+    simp only [hψ, ite_eq_left hv]
   have hψU : ∀ v ∈ Metric.ball (0 : Fin g → ℂ) r, ⊤ ≤ (ψ v).1 ⁻¹ᵁ U := fun v hv => by
     rw [hψ_ball v hv]; exact hptU _
 
@@ -1578,7 +1569,7 @@ theorem solution
         Metric.ball (0 : Fin g → ℂ) rb ∩
           e ⁻¹' {u : Fin g → ℂ | u ∈ Metric.ball (0 : Fin g → ℂ) r ∧ ⊤ ≤ (ψ u).1 ⁻¹ᵁ V} := by
       ext v
-      simp only [Set.mem_setOf_eq, Set.mem_inter_iff, Set.mem_preimage]
+      simp only [Set.mem_ofPred_eq, Set.mem_inter_iff, Set.mem_preimage]
       constructor
       · rintro ⟨hv, h⟩; exact ⟨hv, heball v hv, h⟩
       · rintro ⟨hv, -, h⟩; exact ⟨hv, h⟩
@@ -1701,7 +1692,7 @@ p2m_export "ExpUnif" "val"
 theorem val_of_le (P : Pt f) (U : G.Opens) (s : Γ(G, U)) (h : ⊤ ≤ P.1 ⁻¹ᵁ U) :
     val P U s = (Scheme.ΓSpecIso (CommRingCat.of ℂ)).hom (P.1.appLE U ⊤ h s) := by
   classical
-  unfold val; rw [dif_pos h]
+  unfold val; rw [dite_eq_left h]
 
 theorem appLE_eq_of_eq {X Y : Scheme.{0}} {a b : X ⟶ Y} (h : a = b) (U : Y.Opens) (V : X.Opens)
     (e : V ≤ a ⁻¹ᵁ U) : a.appLE U V e = b.appLE U V (h ▸ e) := by
@@ -1786,7 +1777,7 @@ theorem val_mul (P Q : Pt f) (U : G.Opens) (s : Γ(G, U)) :
     rfl
   · have h' : ¬ ⊤ ≤ (L.mul (𝟙 _) P Q).1 ⁻¹ᵁ U := fun h' => h ((le_preimage_mul_iff L P Q U).1 h')
     unfold val
-    rw [dif_neg h, dif_neg h']
+    rw [dite_eq_right h, dite_eq_right h']
 
 end Transl
 
@@ -1811,7 +1802,7 @@ theorem exists_conv (hA : AbelianSchemePropertyBundle ℂ f) {g : ℕ}
   rw [val_of_le _ _ _ hQ]
   refine (hs s).congr' (eventually_atTop.2 ⟨n₀, fun n hn => ?_⟩)
   show _ = val (P (φ n)) U s
-  rw [dif_pos hn, val_of_le]
+  rw [dite_eq_left hn, val_of_le]
 
 theorem conv_mul (P : ℕ → Pt f) (Q R : Pt f) (h : Conv P Q) :
     Conv (fun n => L.mul (𝟙 _) R (P n)) (L.mul (𝟙 _) R Q) := by
@@ -1858,11 +1849,11 @@ variable {G : Scheme.{0}} {f : G ⟶ Spec (CommRingCat.of ℂ)} (L : RelativeGro
 
 include L hA hdim in
 theorem smoothOfRelativeDimension : SmoothOfRelativeDimension g f := by
-  haveI : Smooth f := hA.smooth
+  have : Smooth f := hA.smooth
   obtain ⟨d, hd⟩ :=
     GoodReductionJacobian.RelativeGroupLaw.exists_smoothOfRelativeDimension_of_smooth_of_isLocalRing L
-  haveI := hd
-  haveI : Nonempty G := ⟨(L.one (𝟙 _)).1.base (IsLocalRing.closedPoint ℂ)⟩
+  have := hd
+  have : Nonempty G := ⟨(L.one (𝟙 _)).1.base (IsLocalRing.closedPoint ℂ)⟩
   have h1 := AlgebraicGeometry.SmoothOfRelativeDimension.le_topologicalKrullDim f d
   have h2 := AlgebraicGeometry.SmoothOfRelativeDimension.topologicalKrullDim_le f d
   have hG : topologicalKrullDim G = d := le_antisymm h2 h1
@@ -1905,8 +1896,8 @@ theorem nsmul_eq_pow (n : ℕ) (P : PtGrp L hc) :
 include hA in
 
 theorem exists_pow_eq (n : ℕ) (hn : n ≠ 0) (Q : PtGrp L hc) : ∃ P : PtGrp L hc, P ^ n = Q := by
-  haveI : Smooth f := hA.smooth
-  haveI : ConnectedSpace G := connectedSpace hA
+  have : Smooth f := hA.smooth
+  have : ConnectedSpace G := connectedSpace hA
   have hu : IsUnit (n : ℂ) := isUnit_iff_ne_zero.2 (Nat.cast_ne_zero.2 hn)
   obtain ⟨P, hP⟩ :=
     GoodReductionJacobian.RelativeGroupLaw.nsmul_surjective_of_isAlgClosed_of_connectedSpace L
@@ -2079,7 +2070,7 @@ theorem eventually_exists_of_conv_one (P : ℕ → Pt f) (h : Conv P (L.one (�
 include hA hdim in
 theorem finite_quotient : Finite (PtGrp L hc ⧸ H L hc E) := by
   by_contra hinf
-  haveI : Infinite (PtGrp L hc ⧸ H L hc E) := not_finite_iff_infinite.1 hinf
+  have : Infinite (PtGrp L hc ⧸ H L hc E) := not_finite_iff_infinite.1 hinf
   let q : ℕ ↪ PtGrp L hc ⧸ H L hc E := Infinite.natEmbedding _
   let P : ℕ → PtGrp L hc := fun n => (q n).out
   have hPq : ∀ n, (QuotientGroup.mk (P n) : PtGrp L hc ⧸ H L hc E) = q n := fun n => (q n).out_eq
@@ -2106,7 +2097,7 @@ theorem finite_quotient : Finite (PtGrp L hc ⧸ H L hc E) := by
 
 include hA hdim in
 theorem H_eq_top : H L hc E = ⊤ := by
-  haveI := finite_quotient L hc hA hdim E
+  have := finite_quotient L hc hA hdim E
   rw [eq_top_iff]
   intro Q _
   set m := Nat.card (PtGrp L hc ⧸ H L hc E) with hm
@@ -2212,7 +2203,7 @@ theorem isZLattice_Λ : IsZLattice ℝ (Λ L hc E) := ⟨by rw [span_Λ_eq_top L
 include hA hdim in
 theorem exists_basis : ∃ b₀ : Module.Basis (Fin (2 * g)) ℝ (Fin g → ℂ),
     Λ L hc E = Submodule.span ℤ (Set.range b₀) := by
-  haveI := isZLattice_Λ L hc hA hdim E
+  have := isZLattice_Λ L hc hA hdim E
   let b := Module.Free.chooseBasis ℤ (Λ L hc E)
   have hcard : Fintype.card (Module.Free.ChooseBasisIndex ℤ (Λ L hc E)) = 2 * g := by
     rw [← Module.finrank_eq_card_chooseBasisIndex, ZLattice.rank ℝ (Λ L hc E),

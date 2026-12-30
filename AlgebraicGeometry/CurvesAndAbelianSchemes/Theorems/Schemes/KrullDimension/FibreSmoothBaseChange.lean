@@ -1,8 +1,6 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.RelativeDimensionPreconnected
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmoothRelativeDimension.KrullDimensionLowerBound
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmoothRelativeDimension.KrullDimensionUpperBound
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_topologicalKrullDim_preimage_pullback_snd_eq_of_smooth_of_isConnected
 
@@ -23,10 +21,10 @@ p2m_export "KrullDimensionBaseChange" "topologicalKrullDim_eq"
 theorem smoothOfRelativeDimension_fiber {X Y : Scheme.{u}} (f : X ⟶ Y) [Smooth f] (s : ↥Y)
     (hconn : _root_.IsConnected (f.base ⁻¹' {s})) (n : ℕ) (hdim : topologicalKrullDim ↥(f.base ⁻¹' {s}) = n) :
     Nonempty ↥(f.fiber s) ∧ SmoothOfRelativeDimension n (f.fiberToSpecResidueField s) := by
-  haveI : Smooth (f.fiberToSpecResidueField s) := MorphismProperty.pullback_snd (P := @Smooth) _ _ inferInstance
-  haveI : ConnectedSpace ↥(f.base ⁻¹' {s}) := isConnected_iff_connectedSpace.mp hconn
-  haveI hne : Nonempty ↥(f.fiber s) := (Equiv.nonempty_congr (f.fiberHomeo s).toEquiv).mpr inferInstance
-  haveI : PreconnectedSpace ↥(f.fiber s) := by
+  have : Smooth (f.fiberToSpecResidueField s) := MorphismProperty.pullback_snd (P := @Smooth) _ _ inferInstance
+  have : ConnectedSpace ↥(f.base ⁻¹' {s}) := isConnected_iff_connectedSpace.mp hconn
+  have hne : Nonempty ↥(f.fiber s) := (Equiv.nonempty_congr (f.fiberHomeo s).toEquiv).mpr inferInstance
+  have : PreconnectedSpace ↥(f.fiber s) := by
     constructor
     rw [← Set.preimage_univ (f := f.fiberHomeo s), Homeomorph.isPreconnected_preimage]
     exact isPreconnected_univ
@@ -72,12 +70,12 @@ theorem solution
     topologicalKrullDim ↥((pullback.snd f (Spec.map (CommRingCat.ofHom φ))).base ⁻¹' {s'}) = n := by
   obtain ⟨hne, hsm⟩ := smoothOfRelativeDimension_fiber f ((Spec.map (CommRingCat.ofHom φ)).base s') (hconn _) n (hdim _)
   obtain ⟨u, hu⟩ := isPullback_fiber f (Spec.map (CommRingCat.ofHom φ)) s'
-  haveI := hsm
-  haveI := smoothOfRelativeDimension_isStableUnderBaseChange n
+  have := hsm
+  have := smoothOfRelativeDimension_isStableUnderBaseChange n
   have hsm' : SmoothOfRelativeDimension n ((pullback.snd f (Spec.map (CommRingCat.ofHom φ))).fiberToSpecResidueField s') :=
     MorphismProperty.of_isPullback (P := @SmoothOfRelativeDimension n) hu hsm
 
-  haveI : Surjective u := by
+  have : Surjective u := by
     refine MorphismProperty.of_isPullback (P := @Surjective) hu.flip ?_
     exact ⟨fun p => ⟨default, Subsingleton.elim _ _⟩⟩
   have hne' : Nonempty ↥((pullback.snd f (Spec.map (CommRingCat.ofHom φ))).fiber s') := by

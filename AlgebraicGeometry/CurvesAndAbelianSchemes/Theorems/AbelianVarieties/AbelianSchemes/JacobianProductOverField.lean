@@ -1,9 +1,5 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawProduct
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.AbelianSchemes.JacobianGeometricallyIntegralOverField
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_GoodReductionJacobian_abelianSchemePropertyBundle_prodStr
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
@@ -19,15 +15,15 @@ theorem solution
     {h : C ⟶ Spec (CommRingCat.of K)} (hB : AbelianSchemePropertyBundle K g)
     (hC : AbelianSchemePropertyBundle K h) :
     AbelianSchemePropertyBundle K (prodStr g h) := by
-  haveI : Smooth g := hB.smooth
-  haveI : Smooth h := hC.smooth
-  haveI : IsProper g := hB.proper
-  haveI : IsProper h := hC.proper
-  haveI : GeometricallyIntegral g := hB.geometricallyIntegral
-  haveI : GeometricallyIntegral h := hC.geometricallyIntegral
-  haveI : IrreducibleSpace C := GeometricallyIrreducible.irreducibleSpace_of_subsingleton h
-  haveI : UniversallyOpen g := UniversallyOpen.of_flat g
-  haveI : IrreducibleSpace ↥(pullback g h) := inferInstance
+  have : Smooth g := hB.smooth
+  have : Smooth h := hC.smooth
+  have : IsProper g := hB.proper
+  have : IsProper h := hC.proper
+  have : GeometricallyIntegral g := hB.geometricallyIntegral
+  have : GeometricallyIntegral h := hC.geometricallyIntegral
+  have : IrreducibleSpace C := GeometricallyIrreducible.irreducibleSpace_of_subsingleton h
+  have : UniversallyOpen g := UniversallyOpen.of_flat g
+  have : IrreducibleSpace ↥(pullback g h) := inferInstance
   obtain ⟨GB⟩ := hB.hasGroupLaw
   obtain ⟨GC⟩ := hC.hasGroupLaw
   refine ⟨inferInstance, inferInstance, fun s => ?_, ⟨GB.prod GC⟩⟩

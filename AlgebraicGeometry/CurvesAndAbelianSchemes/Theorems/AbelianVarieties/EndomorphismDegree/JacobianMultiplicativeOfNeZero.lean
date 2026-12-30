@@ -1,17 +1,10 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Etale.OfUnramifiedStandardSmooth
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.CommutativeRings.PolynomialRingStandardSmooth
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Etale.NormalLocalization
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IntegralReduced.ReducedOfSmooth
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.Homomorphisms.JacobianFiniteOfFiniteKernel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.QuasiFinite.FiniteFlatSurjective
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.EndomorphismDegree.JacobianMultiplicativeOfFiniteFlat
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawKernel
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.EndomorphismExtension
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.EndomorphismDegree
 section
 namespace FermatProofs.S_Algebra_IsStandardSmoothOfRelativeDimension_exists_etale_aeval
 
@@ -33,7 +26,7 @@ theorem main {R : Type*} {S : Type*} [CommRing R] [CommRing S] [Algebra R S] (n 
     rwa [Nat.card_eq_fintype_card, Fintype.card_fin] at this
   rcases subsingleton_or_nontrivial S with hS | hS
   · refine ⟨fun _ => 0, ?_⟩
-    letI : Algebra (MvPolynomial (Fin n) R) S :=
+    let : Algebra (MvPolynomial (Fin n) R) S :=
       (MvPolynomial.aeval (fun _ => (0 : S)) : MvPolynomial (Fin n) R →ₐ[R] S).toRingHom.toAlgebra
     change Algebra.Etale (MvPolynomial (Fin n) R) S
     infer_instance
@@ -48,9 +41,9 @@ theorem main {R : Type*} {S : Type*} [CommRing R] [CommRing S] [Algebra R S] (n 
   let x : Fin n → S := fun j => P.val (e j : ι)
   refine ⟨x, ?_⟩
   set A := MvPolynomial (Fin n) R with hAdef
-  letI : Algebra A S := (MvPolynomial.aeval x : A →ₐ[R] S).toRingHom.toAlgebra
+  let : Algebra A S := (MvPolynomial.aeval x : A →ₐ[R] S).toRingHom.toAlgebra
   have halg : ∀ a : A, algebraMap A S a = MvPolynomial.aeval x a := fun _ => rfl
-  haveI : IsScalarTower R A S := IsScalarTower.of_algebraMap_eq fun r => by
+  have : IsScalarTower R A S := IsScalarTower.of_algebraMap_eq fun r => by
     rw [halg, MvPolynomial.algebraMap_eq, MvPolynomial.aeval_C]
   change Algebra.Etale A S
 
@@ -61,7 +54,7 @@ theorem main {R : Type*} {S : Type*} [CommRing R] [CommRing S] [Algebra R S] (n 
     rw [KaehlerDifferential.mapBaseChange_tmul, one_smul, KaehlerDifferential.map_D, halg,
       MvPolynomial.aeval_X, P.basisKaehler_apply]
     simp [x]
-  haveI : Algebra.FormallyUnramified A S := by
+  have : Algebra.FormallyUnramified A S := by
     refine ⟨⟨fun ω₁ ω₂ => ?_⟩⟩
     have hzero : ∀ ω : Ω[S⁄A], ω = 0 := by
       intro ω
@@ -114,7 +107,7 @@ theorem solution
     ¬ IsDomain (Y.presheaf.stalk y) := by
   intro hdom
 
-  haveI : IrreducibleSpace ↥(Spec (Y.presheaf.stalk y)) :=
+  have : IrreducibleSpace ↥(Spec (Y.presheaf.stalk y)) :=
     inferInstanceAs (IrreducibleSpace (PrimeSpectrum (Y.presheaf.stalk y)))
   have hS : IsIrreducible {x : ↥Y | x ⤳ y} := by
     rw [← Scheme.range_fromSpecStalk, ← Set.image_univ]
@@ -176,17 +169,17 @@ theorem isDomain_stalk {k : Type u} [Field k] (M : Scheme.{u}) (πM : M ⟶ Spec
   let R : Type u := Γ(Spec (CommRingCat.of k), ⊤)
   let S : Type u := Γ(M, V)
   let eR : R ≃+* k := (Scheme.ΓSpecIso (CommRingCat.of k)).commRingCatIsoToRingEquiv
-  haveI : IsDomain R := eR.toMulEquiv.isDomain_iff.mpr inferInstance
-  haveI : UniqueFactorizationMonoid R := MulEquiv.uniqueFactorizationMonoid eR.symm.toMulEquiv inferInstance
-  letI algRS : Algebra R S := (πM.appLE ⊤ V e).hom.toAlgebra
-  haveI : Algebra.IsStandardSmoothOfRelativeDimension n R S := hf
+  have : IsDomain R := eR.toMulEquiv.isDomain_iff.mpr inferInstance
+  have : UniqueFactorizationMonoid R := MulEquiv.uniqueFactorizationMonoid eR.symm.toMulEquiv inferInstance
+  let algRS : Algebra R S := (πM.appLE ⊤ V e).hom.toAlgebra
+  have : Algebra.IsStandardSmoothOfRelativeDimension n R S := hf
   obtain ⟨xs, hxs⟩ := Algebra.IsStandardSmoothOfRelativeDimension.exists_etale_aeval (R := R) (S := S) n
   let P : Type u := MvPolynomial (Fin n) R
-  letI algPS : Algebra P S := (MvPolynomial.aeval xs : P →ₐ[R] S).toRingHom.toAlgebra
-  haveI : Algebra.Etale P S := hxs
-  haveI : IsIntegrallyClosed P := inferInstance
-  letI algSy : Algebra S (M.presheaf.stalk y) := TopCat.Presheaf.algebra_section_stalk M.presheaf ⟨y, hy⟩
-  haveI hloc : IsLocalization.AtPrime (M.presheaf.stalk y) (hV.primeIdealOf ⟨y, hy⟩).asIdeal :=
+  let algPS : Algebra P S := (MvPolynomial.aeval xs : P →ₐ[R] S).toRingHom.toAlgebra
+  have : Algebra.Etale P S := hxs
+  have : IsIntegrallyClosed P := inferInstance
+  let algSy : Algebra S (M.presheaf.stalk y) := TopCat.Presheaf.algebra_section_stalk M.presheaf ⟨y, hy⟩
+  have hloc : IsLocalization.AtPrime (M.presheaf.stalk y) (hV.primeIdealOf ⟨y, hy⟩).asIdeal :=
     hV.isLocalization_stalk ⟨y, hy⟩
   exact (Algebra.Etale.isDomain_and_isIntegrallyClosed_of_isLocalization_atPrime P S
     (hV.primeIdealOf ⟨y, hy⟩).asIdeal (M.presheaf.stalk y)).1
@@ -201,13 +194,13 @@ theorem eq_of_mem_irreducibleComponents {k : Type u} [Field k] (M : Scheme.{u}) 
 
 theorem isOpen_of_mem_irreducibleComponents {k : Type u} [Field k] (M : Scheme.{u}) (πM : M ⟶ Spec (CommRingCat.of k)) (n : ℕ)
     [SmoothOfRelativeDimension n πM] (Z : Set M) (hZ : Z ∈ irreducibleComponents (M : Type u)) : IsOpen Z := by
-  haveI : Smooth πM := SmoothOfRelativeDimension.smooth (n := n) (f := πM)
-  haveI : IsLocallyNoetherian M := LocallyOfFiniteType.isLocallyNoetherian πM
+  have : Smooth πM := SmoothOfRelativeDimension.smooth (n := n) (f := πM)
+  have : IsLocallyNoetherian M := LocallyOfFiniteType.isLocallyNoetherian πM
   rw [isOpen_iff_forall_mem_open]
   intro z hz
   obtain ⟨V, hV, hzV, -⟩ := exists_isAffineOpen_mem_and_subset (X := M) (x := z) (U := ⊤) trivial
-  haveI : IsNoetherianRing Γ(M, V) := IsLocallyNoetherian.component_noetherian ⟨V, hV⟩
-  haveI : TopologicalSpace.NoetherianSpace V := noetherianSpace_of_isAffineOpen V hV
+  have : IsNoetherianRing Γ(M, V) := IsLocallyNoetherian.component_noetherian ⟨V, hV⟩
+  have : TopologicalSpace.NoetherianSpace V := noetherianSpace_of_isAffineOpen V hV
   have hfin : (irreducibleComponents (V : Type u)).Finite := TopologicalSpace.NoetherianSpace.finite_irreducibleComponents
 
   let Bad : Set (Set V) := {T | T ∈ irreducibleComponents (V : Type u) ∧ ¬ ((Subtype.val : V → M) '' T ⊆ Z)}
@@ -265,7 +258,6 @@ theorem solution
       mul_mem' := fun {a b} ha hb => by
         show (ρ (a * b)).hom ⁻¹ᵁ C₀ = C₀
         rw [map_mul, Aut.Aut_mul_def, Iso.trans_hom, Scheme.Hom.comp_preimage]
-        change (ρ b).hom ⁻¹ᵁ ((ρ a).hom ⁻¹ᵁ C₀) = C₀
         rw [ha, hb]
       inv_mem' := fun {a} ha => by
         show (ρ a⁻¹).hom ⁻¹ᵁ C₀ = C₀
@@ -274,10 +266,10 @@ theorem solution
   refine ⟨C₀, G₀, isClosed_irreducibleComponent, isIrreducible_irreducibleComponent.isConnected,
     mem_irreducibleComponent, ?_, fun g => Iff.rfl, ?_⟩
   ·
-    haveI : Smooth πM := SmoothOfRelativeDimension.smooth (n := n) (f := πM)
-    haveI : IsReduced M := AlgebraicGeometry.isReduced_of_smooth_of_field πM
-    haveI : IsReduced (C₀ : Scheme.{u}) := isReduced_of_isOpenImmersion C₀.ι
-    haveI : IrreducibleSpace (C₀ : Scheme.{u}) := Subtype.irreducibleSpace isIrreducible_irreducibleComponent
+    have : Smooth πM := SmoothOfRelativeDimension.smooth (n := n) (f := πM)
+    have : IsReduced M := AlgebraicGeometry.isReduced_of_smooth_of_field πM
+    have : IsReduced (C₀ : Scheme.{u}) := isReduced_of_isOpenImmersion C₀.ι
+    have : IrreducibleSpace (C₀ : Scheme.{u}) := Subtype.irreducibleSpace isIrreducible_irreducibleComponent
     exact isIntegral_of_irreducibleSpace_of_isReduced _
   · intro g hg
     show (ρ g).hom ⁻¹ᵁ C₀ = C₀
@@ -335,20 +327,20 @@ theorem isIntegral_and_preconnectedSpace {K : Type u} [Field K] {A : Scheme.{u}}
     exact Subsingleton.elim _ _
   have hconn : _root_.IsConnected (Set.univ : Set A) := by
     rw [← exists_place_above₆]; exact hA.connectedFibres _
-  haveI : ConnectedSpace A := connectedSpace_iff_univ.mpr hconn
+  have : ConnectedSpace A := connectedSpace_iff_univ.mpr hconn
   obtain ⟨x⟩ := hconn.nonempty
 
   obtain ⟨C₀, -, hC₀cl, -, hx, hC₀int, -, -⟩ :=
     AlgebraicGeometry.exists_component_isIntegral_and_stabilizer_of_smoothOfRelativeDimension A f g x PUnit.{u + 1}
       (1 : PUnit.{u + 1} →* Aut A)
   have hC₀univ : (C₀ : Set A) = Set.univ := IsClopen.eq_univ ⟨hC₀cl, C₀.2⟩ ⟨x, hx⟩
-  haveI := hC₀int
+  have := hC₀int
   have hirr : IsIrreducible (C₀ : Set A) :=
     isIrreducible_iff_irreducibleSpace.mpr (inferInstance : IrreducibleSpace (C₀ : Scheme.{u}))
   rw [hC₀univ] at hirr
-  haveI : IrreducibleSpace A := (irreducibleSpace_def A).mpr hirr
-  haveI : Smooth f := hA.smooth
-  haveI : IsReduced A := AlgebraicGeometry.isReduced_of_smooth_of_field f
+  have : IrreducibleSpace A := (irreducibleSpace_def A).mpr hirr
+  have : Smooth f := hA.smooth
+  have : IsReduced A := AlgebraicGeometry.isReduced_of_smooth_of_field f
   exact ⟨isIntegral_of_irreducibleSpace_of_isReduced A, inferInstance⟩
 
 end AbelianVarietyIntegralConnected
@@ -366,21 +358,21 @@ theorem solution
         L.mul t (NeronModelInfra.schemeHomOverComp x γ) (NeronModelInfra.schemeHomOverComp y γ))
     (hβ0 : L.endDegree β ≠ 0) (hγ0 : L.endDegree γ ≠ 0) :
     L.endDegree (NeronModelInfra.schemeHomOverComp β γ) = L.endDegree β * L.endDegree γ := by
-  haveI : IsProper f := hA.proper
+  have : IsProper f := hA.proper
   obtain ⟨hint, hpre⟩ := AbelianVarietyIntegralConnected.isIntegral_and_preconnectedSpace f hA g
-  haveI := hint
-  haveI := hpre
+  have := hint
+  have := hpre
 
-  haveI hkβ : IsFinite (L.endKerStr β) := by
+  have hkβ : IsFinite (L.endKerStr β) := by
     by_contra h; exact hβ0 (L.endDegree_of_not_isFinite β h)
-  haveI hkγ : IsFinite (L.endKerStr γ) := by
+  have hkγ : IsFinite (L.endKerStr γ) := by
     by_contra h; exact hγ0 (L.endDegree_of_not_isFinite γ h)
 
-  haveI : IsFinite β.1 := GoodReductionJacobian.RelativeGroupLaw.isFinite_of_isFinite_endKerStr K f L β hβ
-  haveI : IsFinite γ.1 := GoodReductionJacobian.RelativeGroupLaw.isFinite_of_isFinite_endKerStr K f L γ hγ
-  haveI : Flat β.1 :=
+  have : IsFinite β.1 := GoodReductionJacobian.RelativeGroupLaw.isFinite_of_isFinite_endKerStr K f L β hβ
+  have : IsFinite γ.1 := GoodReductionJacobian.RelativeGroupLaw.isFinite_of_isFinite_endKerStr K f L γ hγ
+  have : Flat β.1 :=
     (AlgebraicGeometry.isFinite_and_flat_and_surjective_of_locallyQuasiFinite_of_smoothOfRelativeDimension f f g β.1 β.2).2.1
-  haveI : Flat γ.1 :=
+  have : Flat γ.1 :=
     (AlgebraicGeometry.isFinite_and_flat_and_surjective_of_locallyQuasiFinite_of_smoothOfRelativeDimension f f g γ.1 γ.2).2.1
   exact GoodReductionJacobian.RelativeGroupLaw.endDegree_schemeHomOverComp_of_isFinite_of_flat K f L β γ
 

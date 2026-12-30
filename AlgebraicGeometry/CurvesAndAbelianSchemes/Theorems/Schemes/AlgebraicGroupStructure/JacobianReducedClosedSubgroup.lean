@@ -1,9 +1,7 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.EndomorphismExtension
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IdealSheaves.ReducedInducedSubscheme
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GeometricProperties.ReducedPerfectField
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_isClosedImmersion_isReduced_range_eq_of_isClosed_of_mul_mem
 
@@ -65,7 +63,7 @@ theorem inv_natural {T T' : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k))
     (x : SchemeHomOver t f) :
     GoodReductionJacobian.schemeHomOverComp ψ hψ (L.inv t x) =
       L.inv t' (GoodReductionJacobian.schemeHomOverComp ψ hψ x) := by
-  letI := L.pointGroup t'
+  let := L.pointGroup t'
   have h : GoodReductionJacobian.schemeHomOverComp ψ hψ (L.inv t x) *
       GoodReductionJacobian.schemeHomOverComp ψ hψ x = 1 := by
     show L.mul t' _ _ = L.one t'
@@ -104,7 +102,7 @@ theorem transl_comp (s s' : SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) f) :
   exact h
 
 scoped instance isIso_transl (s : SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) f) : IsIso (transl L s) := by
-  letI := L.pointGroup (𝟙 (Spec (CommRingCat.of k)))
+  let := L.pointGroup (𝟙 (Spec (CommRingCat.of k)))
   refine ⟨⟨transl L (L.inv (𝟙 _) s), ?_, ?_⟩⟩
   · rw [transl_comp, show L.mul (𝟙 _) (L.inv (𝟙 _) s) s = L.one (𝟙 _) from
       L.inv_mul_cancel (𝟙 _) s, transl_one]
@@ -161,7 +159,7 @@ theorem eq_univ_of_forall_rationalPoint_mem {X : Scheme.{u}} (tX : X ⟶ Spec (C
     [LocallyOfFiniteType tX] {C : Set X} (hC : IsClosed C)
     (h : ∀ x : SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) tX, x.1 (IsLocalRing.closedPoint k) ∈ C) :
     C = Set.univ := by
-  haveI : JacobsonSpace X := LocallyOfFiniteType.jacobsonSpace tX
+  have : JacobsonSpace X := LocallyOfFiniteType.jacobsonSpace tX
   have hsub : closedPoints X ⊆ C := by
     intro s hs
     obtain ⟨x, rfl⟩ := exists_rationalPoint_eq_of_isClosed tX hs
@@ -197,7 +195,7 @@ include hZ hmul in
 
 theorem transl_image_subset (s : SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) f)
     (hs : underlyingPoint₂ s ∈ Z) : transl L s '' Z ⊆ Z := by
-  haveI : JacobsonSpace G := LocallyOfFiniteType.jacobsonSpace f
+  have : JacobsonSpace G := LocallyOfFiniteType.jacobsonSpace f
   have hZeq : Z = closure (Z ∩ closedPoints G) := by
     rw [JacobsonSpace.closure_inter_closedPoints_eq_closure hZ.isLocallyClosed, hZ.closure_eq]
   conv_lhs => rw [hZeq]
@@ -214,10 +212,10 @@ include hZ hmul in
 theorem transl_image_eq [QuasiCompact f] (s : SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) f)
     (hs : underlyingPoint₂ s ∈ Z) : transl L s '' Z = Z := by
 
-  haveI : IsLocallyNoetherian G := LocallyOfFiniteType.isLocallyNoetherian f
-  haveI : CompactSpace G := QuasiCompact.compactSpace_of_compactSpace f
-  haveI : IsNoetherian G := {}
-  haveI : NoetherianSpace G := IsNoetherian.noetherianSpace
+  have : IsLocallyNoetherian G := LocallyOfFiniteType.isLocallyNoetherian f
+  have : CompactSpace G := QuasiCompact.compactSpace_of_compactSpace f
+  have : IsNoetherian G := {}
+  have : NoetherianSpace G := IsNoetherian.noetherianSpace
   let φ : G → G := transl L s
   have hφinj : Function.Injective φ := (transl L s).homeomorph.injective
   have hφcl : IsClosedMap φ := (transl L s).homeomorph.isClosedMap
@@ -254,7 +252,7 @@ theorem inv_closedPoint_mem [QuasiCompact f]
     (hone : underlyingPoint₂ (L.one (𝟙 (Spec (CommRingCat.of k)))) ∈ Z)
     (s : SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) f) (hs : underlyingPoint₂ s ∈ Z) :
     underlyingPoint₂ (L.inv (𝟙 _) s) ∈ Z := by
-  letI := L.pointGroup (𝟙 (Spec (CommRingCat.of k)))
+  let := L.pointGroup (𝟙 (Spec (CommRingCat.of k)))
   have heZ : underlyingPoint₂ (L.one (𝟙 _)) ∈ transl L s '' Z := by
     rw [transl_image_eq L Z hZ hmul s hs]; exact hone
   obtain ⟨z, hz, hze⟩ := heZ
@@ -358,9 +356,9 @@ theorem reducedSubgroupOne_comp_inclusion (hone : underlyingPoint₂ (L.one (�
 variable [IsAlgClosed k] [LocallyOfFiniteType f]
 
 theorem isReduced_pullback : IsReduced (pullback (redι Z ≫ f) (redι Z ≫ f)) := by
-  haveI : IsLocallyNoetherian (redSub Z) := LocallyOfFiniteType.isLocallyNoetherian (redι Z ≫ f)
-  haveI : PerfectField k := IsAlgClosed.perfectField k
-  haveI : GeometricallyReduced (redι Z ≫ f) :=
+  have : IsLocallyNoetherian (redSub Z) := LocallyOfFiniteType.isLocallyNoetherian (redι Z ≫ f)
+  have : PerfectField k := IsAlgClosed.perfectField k
+  have : GeometricallyReduced (redι Z ≫ f) :=
     AlgebraicGeometry.GeometricallyReduced.of_isReduced_of_perfectField _
   infer_instance
 
@@ -396,7 +394,7 @@ def mulH : pullback (redι Z ≫ f) (redι Z ≫ f) ⟶ redSub Z :=
 
 @[reassoc (attr := simp)]
 theorem reducedSubgroupMul_comp_inclusion : mulH L Z hmul ≫ redι Z = mulMap L Z := by
-  haveI := isReduced_pullback Z (f := f)
+  have := isReduced_pullback Z (f := f)
   exact redLift_ι _ _ _
 
 variable [QuasiCompact f]

@@ -1,19 +1,11 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoChartCech
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.HomologicalAlgebra.ModuleComplexes.ExactOfFibrewiseExact
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.HomologicalAlgebra.ModuleComplexes.FlatKernelBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.OfModules
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackLocalSection
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.CoverComap
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CohomologyBaseChange.CechBaseChangeEquiv
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CohomologyBaseChange.FlatCochains
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.DifferentialSquareZero
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechFiniteness.LocallyTrivial
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.CochainBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.ZeroCocyclesGlobalSections
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CoherentSheaves.LocallyTrivialQuasicoherent
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.IndependenceOfCover
 section
 namespace FermatProofs.S_Module_Flat_projective_ker_and_bijective_kerBaseChangeHom_of_forall_ker_baseChange_le_range
@@ -41,13 +33,13 @@ theorem solution
         LinearMap.ker ((d (i + 1)).baseChange A) ≤ LinearMap.range ((d i).baseChange A) := by
   have hex : ∀ i : ℕ, LinearMap.ker (d (i + 1)) ≤ LinearMap.range (d i) :=
     Module.Flat.ker_le_range_of_forall_isMaximal_ker_baseChange_quotient_le_range C d hdd n hbd hfin
-      (fun 𝔪 _ i => by letI := Ideal.Quotient.field 𝔪; exact exists_place_above₆ (R ⧸ 𝔪) i)
+      (fun 𝔪 _ i => by let := Ideal.Quotient.field 𝔪; exact exists_place_above₆ (R ⧸ 𝔪) i)
   obtain ⟨hflat, hbij, hc⟩ :=
     Module.Flat.flat_ker_and_bijective_kerBaseChangeHom_of_forall_ker_le_range C d hdd n hbd hex
   refine ⟨?_, hbij, hc⟩
-  haveI := hflat
-  haveI := hfin0
-  haveI : Module.FinitePresentation R ↥(LinearMap.ker (d 0)) := Module.finitePresentation_of_finite R _
+  have := hflat
+  have := hfin0
+  have : Module.FinitePresentation R ↥(LinearMap.ker (d 0)) := Module.finitePresentation_of_finite R _
   exact Module.Flat.projective_of_finitePresentation
 end S_Module_Flat_projective_ker_and_bijective_kerBaseChangeHom_of_forall_ker_baseChange_le_range
 end FermatProofs
@@ -281,7 +273,7 @@ theorem isEmpty_idx {X : Scheme.{u}} (𝒰 : X.OrderedAffineCover) (i : ℕ) (hi
 theorem subsingleton_cochain {R : Type u} [CommRing R] {X : Scheme.{u}} {π : X ⟶ Spec (.of R)}
     (F : OModulePresheaf π) (𝒰 : X.OrderedAffineCover) (i : ℕ) (hi : Fintype.card 𝒰.ι ≤ i) :
     Subsingleton (F.cochain 𝒰 i) := by
-  haveI : IsEmpty (𝒰.Idx i) := isEmpty_idx 𝒰 i (by omega)
+  have : IsEmpty (𝒰.Idx i) := isEmpty_idx 𝒰 i (by omega)
   change Subsingleton (∀ s : 𝒰.Idx i, F.obj (𝒰.inter s))
   infer_instance
 
@@ -319,11 +311,11 @@ theorem main
         ∀ (a : A) (m : Γ(M, ⊤)),
           e (a ⊗ₜ[R] m) = a • Scheme.Modules.pullbackLocalSection (Limits.pullback.fst f (Scheme.TwoAffineOpenCover.specMap R A)) m := by
   classical
-  haveI : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
+  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
   let 𝒰 := coverOfCompact X
   let F := OModulePresheaf.ofModules f M
-  letI instM := Scheme.TwoAffineOpenCover.moduleSectionsOfHom f M ⊤
-  haveI : ∀ i, Module.Flat R (F.cochain 𝒰 i) := fun i =>
+  let instM := Scheme.TwoAffineOpenCover.moduleSectionsOfHom f M ⊤
+  have : ∀ i, Module.Flat R (F.cochain 𝒰 i) := fun i =>
     OModulePresheaf.flat_cochain_ofModules_of_locallyTrivial f M htriv 𝒰 i
   have hdd : ∀ i, F.d 𝒰 (i + 1) ∘ₗ F.d 𝒰 i = 0 := fun i => OModulePresheaf.d_comp_d F 𝒰 i
   have hbd : ∀ i, Fintype.card 𝒰.ι ≤ i → Subsingleton (F.cochain 𝒰 i) := fun i hi => subsingleton_cochain F 𝒰 i hi
@@ -341,8 +333,8 @@ theorem main
     have hq := OModulePresheaf.isQuasicoherent_ofModules_of_locallyTrivial p₂ MK htrivK
     obtain ⟨eK⟩ := (OModulePresheaf.nonempty_cechEquiv_ofModules_of_isQuasicoherent_of_isSeparated p₂ MK hq
       (𝒰.baseChange f K) 𝒲).2 i
-    haveI := h𝒲 i
-    haveI : Subsingleton ((OModulePresheaf.ofModules p₂ MK).HSucc (𝒰.baseChange f K) i) := eK.toEquiv.subsingleton
+    have := h𝒲 i
+    have : Subsingleton ((OModulePresheaf.ofModules p₂ MK).HSucc (𝒰.baseChange f K) i) := eK.toEquiv.subsingleton
     obtain ⟨φ, -, hφ⟩ := (OModulePresheaf.nonempty_cech_baseChange_equiv_of_locallyTrivial f 𝒰 M htriv K).1.2 i
     exact ker_le_range_of_subsingleton _ _ φ hφ
 
@@ -351,15 +343,15 @@ theorem main
       (fun i => F.cochain 𝒰 i) (fun i => F.d 𝒰 i) hdd (Fintype.card 𝒰.ι) hbd hCF.1 hCF.2 exists_place_above₆
 
   let ε₀ : Γ(M, ⊤) ≃ₗ[R] F.H0 𝒰 := sectionsEquivH0 f M 𝒰
-  haveI : Module.Finite R (F.H0 𝒰) := hCF.1
-  haveI : Module.Projective R (F.H0 𝒰) := hproj
+  have : Module.Finite R (F.H0 𝒰) := hCF.1
+  have : Module.Projective R (F.H0 𝒰) := hproj
   refine ⟨⟨Module.Finite.equiv ε₀.symm, Module.Projective.of_equiv ε₀.symm⟩, ?_⟩
   intro A _ _
   let p₁ := Limits.pullback.fst f (specMap R A)
   let p₂ := Limits.pullback.snd f (specMap R A)
   let MA : (Limits.pullback f (specMap R A)).Modules := (Scheme.Modules.pullback p₁).obj M
   let FA := OModulePresheaf.ofModules p₂ MA
-  letI instMulSemiringAction₂ := Scheme.TwoAffineOpenCover.moduleSectionsOfHom p₂ MA ⊤
+  let instMulSemiringAction₂ := Scheme.TwoAffineOpenCover.moduleSectionsOfHom p₂ MA ⊤
   obtain ⟨E, hEd, hEf⟩ := OModulePresheaf.exists_cochain_baseChange_equiv_of_locallyTrivial f 𝒰 M htriv A
   let e1 : Γ(MA, ⊤) ≃ₗ[A] FA.H0 (𝒰.baseChange f A) := sectionsEquivH0 p₂ MA (𝒰.baseChange f A)
   let e2 : LinearMap.ker ((F.d 𝒰 0).baseChange A) ≃ₗ[A] FA.H0 (𝒰.baseChange f A) :=

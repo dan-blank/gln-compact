@@ -1,6 +1,4 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.DimensionTheory.AlgebraicHartogs
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_existsUnique_extension_to_affine_of_isIntegrallyClosed_stalk
 
@@ -41,8 +39,8 @@ theorem isIntegrallyClosed_sections [IsDomain Γ(X, ⊤)]
     (h : ∀ x : X, IsIntegrallyClosed (X.presheaf.stalk x)) : IsIntegrallyClosed Γ(X, ⊤) := by
   apply IsIntegrallyClosed.of_localization_maximal
   intro p _ hp
-  haveI := h (pointOfPrime ⟨p, hp.isPrime⟩).1
-  haveI := isLocalization_stalk_pointOfPrime (X := X) ⟨p, hp.isPrime⟩
+  have := h (pointOfPrime ⟨p, hp.isPrime⟩).1
+  have := isLocalization_stalk_pointOfPrime (X := X) ⟨p, hp.isPrime⟩
   exact IsIntegrallyClosed.of_equiv
     (IsLocalization.algEquiv p.primeCompl (X.presheaf.stalk (pointOfPrime ⟨p, hp.isPrime⟩).1)
       (Localization.AtPrime p)).toRingEquiv
@@ -76,10 +74,10 @@ theorem restrict_surjective [IsLocallyNoetherian X] (hX : ∀ x : X, IsIntegrall
     Function.Surjective (X.presheaf.map (homOfLE (le_top : V ≤ ⊤)).op) := by
   intro σ
   have hξ := genericPoint_mem_of_ringKrullDim V hV
-  haveI : Nonempty (⊤ : X.Opens) := ⟨⟨genericPoint X, trivial⟩⟩
-  haveI : IsIntegrallyClosed Γ(X, ⊤) := isIntegrallyClosed_sections hX
-  haveI : IsNoetherianRing Γ(X, ⊤) := IsLocallyNoetherian.component_noetherian ⟨⊤, isAffineOpen_top X⟩
-  haveI : IsFractionRing Γ(X, ⊤) X.functionField :=
+  have : Nonempty (⊤ : X.Opens) := ⟨⟨genericPoint X, trivial⟩⟩
+  have : IsIntegrallyClosed Γ(X, ⊤) := isIntegrallyClosed_sections hX
+  have : IsNoetherianRing Γ(X, ⊤) := IsLocallyNoetherian.component_noetherian ⟨⊤, isAffineOpen_top X⟩
+  have : IsFractionRing Γ(X, ⊤) X.functionField :=
     functionField_isFractionRing_of_isAffineOpen X ⊤ (isAffineOpen_top X)
 
   let x : X.functionField := X.presheaf.germ V (genericPoint X) hξ σ
@@ -88,7 +86,7 @@ theorem restrict_surjective [IsLocallyNoetherian X] (hX : ∀ x : X, IsIntegrall
       ∃ r s : Γ(X, ⊤), s ∉ p ∧ x * algebraMap Γ(X, ⊤) X.functionField s = algebraMap Γ(X, ⊤) X.functionField r := by
     intro p _ hp
     let y : (⊤ : X.Opens) := pointOfPrime ⟨p, ‹_›⟩
-    haveI := isLocalization_stalk_pointOfPrime (X := X) ⟨p, ‹_›⟩
+    have := isLocalization_stalk_pointOfPrime (X := X) ⟨p, ‹_›⟩
     have hy : y.1 ∈ V := hV y.1 (by
       rw [show y = pointOfPrime ⟨p, ‹_›⟩ from rfl, ringKrullDim_stalk_pointOfPrime]; exact_mod_cast hp.le)
 
@@ -129,7 +127,7 @@ theorem existsUnique_extension [IsLocallyNoetherian X] (hX : ∀ x : X, IsIntegr
     {Y : Scheme.{u}} [IsAffine Y] (V : X.Opens) (hV : ∀ x : X, ringKrullDim (X.presheaf.stalk x) ≤ 1 → x ∈ V)
     (v : (V : Scheme.{u}) ⟶ Y) : ∃! φ : X ⟶ Y, V.ι ≫ φ = v := by
   have hb := appTop_bijective hX V hV
-  haveI : Mono V.ι.appTop := ConcreteCategory.mono_of_injective _ hb.1
+  have : Mono V.ι.appTop := ConcreteCategory.mono_of_injective _ hb.1
 
   have huniq : ∀ φ₁ φ₂ : X ⟶ Y, V.ι ≫ φ₁ = v → V.ι ≫ φ₂ = v → φ₁ = φ₂ := by
     intro φ₁ φ₂ h₁ h₂
@@ -162,7 +160,7 @@ theorem exists_isDomain_away {B : Type*} [CommRing B] [IsNoetherianRing B] [_roo
   let e := IsLocalization.AtPrime.orderIsoOfPrime Bp p
   let q₀ : Ideal B := (e ⟨⊥, Ideal.isPrime_bot⟩).1
   have hq₀p : q₀ ≤ p := (e ⟨⊥, Ideal.isPrime_bot⟩).2.2
-  haveI hq₀ : q₀.IsPrime := (e ⟨⊥, Ideal.isPrime_bot⟩).2.1
+  have hq₀ : q₀.IsPrime := (e ⟨⊥, Ideal.isPrime_bot⟩).2.1
   have hleast : ∀ q : Ideal B, q.IsPrime → q ≤ p → q₀ ≤ q := by
     intro q hq hqp
     have : e ⟨⊥, Ideal.isPrime_bot⟩ ≤ e (e.symm ⟨q, hq, hqp⟩) :=
@@ -225,8 +223,8 @@ theorem exists_isDomain_away {B : Type*} [CommRing B] [IsNoetherianRing B] [_roo
     have hfb := hkill b hz
     rw [IsLocalization.mk'_eq_zero_iff]
     exact ⟨⟨f, 1, pow_one f⟩, hfb⟩
-  haveI : Nontrivial C := ⟨⟨0, 1, fun h => zero_ne_one (α := Bp) (by simpa using congrArg φ h)⟩⟩
-  haveI : NoZeroDivisors C := Function.Injective.noZeroDivisors φ hinj (map_zero φ) (fun x y => map_mul φ x y)
+  have : Nontrivial C := ⟨⟨0, 1, fun h => zero_ne_one (α := Bp) (by simpa using congrArg φ h)⟩⟩
+  have : NoZeroDivisors C := Function.Injective.noZeroDivisors φ hinj (map_zero φ) (fun x y => map_mul φ x y)
   exact NoZeroDivisors.to_isDomain C
 
 end LocallyIntegral
@@ -238,12 +236,12 @@ variable {T : Scheme.{u}} [IsLocallyNoetherian T]
 theorem exists_isIntegral_affineOpen (hT : ∀ x : T, IsDomain (T.presheaf.stalk x)) (x : T) :
     ∃ U : T.Opens, x ∈ U ∧ IsAffineOpen U ∧ IsIntegral (U : Scheme.{u}) := by
   obtain ⟨U₀, hU₀, hxU₀, -⟩ := exists_isAffineOpen_mem_and_subset (U := ⊤) (Set.mem_univ x)
-  haveI : IsNoetherianRing Γ(T, U₀) := IsLocallyNoetherian.component_noetherian ⟨U₀, hU₀⟩
-  haveI : ∀ y : T, _root_.IsReduced (T.presheaf.stalk y) := fun y => inferInstance
-  haveI : IsReduced T := isReduced_of_isReduced_stalk T
+  have : IsNoetherianRing Γ(T, U₀) := IsLocallyNoetherian.component_noetherian ⟨U₀, hU₀⟩
+  have : ∀ y : T, _root_.IsReduced (T.presheaf.stalk y) := fun y => inferInstance
+  have : IsReduced T := isReduced_of_isReduced_stalk T
   obtain ⟨x', hx'⟩ : ∃ x' : U₀, x'.1 = x := ⟨⟨x, hxU₀⟩, rfl⟩
-  haveI := hU₀.isLocalization_stalk x'
-  haveI : IsDomain (T.presheaf.stalk x'.1) := hT x'.1
+  have := hU₀.isLocalization_stalk x'
+  have : IsDomain (T.presheaf.stalk x'.1) := hT x'.1
   obtain ⟨f, hfp, hdom⟩ := exists_isDomain_away (hU₀.primeIdealOf x').asIdeal (T.presheaf.stalk x'.1)
   have hxf : x ∈ T.basicOpen f := by
     have h1 : hU₀.primeIdealOf x' ∈ hU₀.fromSpec ⁻¹ᵁ T.basicOpen f := by
@@ -252,11 +250,11 @@ theorem exists_isIntegral_affineOpen (hT : ∀ x : T, IsDomain (T.presheaf.stalk
     have h2 : hU₀.fromSpec.base (hU₀.primeIdealOf x') ∈ T.basicOpen f := h1
     rwa [hU₀.fromSpec_primeIdealOf, hx'] at h2
   refine ⟨T.basicOpen f, hxf, hU₀.basicOpen f, ?_⟩
-  · haveI : IsAffine (T.basicOpen f : Scheme.{u}) := hU₀.basicOpen f
-    haveI : Nonempty (T.basicOpen f : Scheme.{u}) := ⟨⟨x, hxf⟩⟩
-    haveI := hU₀.isLocalization_basicOpen f
-    haveI : IsDomain Γ(T, T.basicOpen f) := hdom _
-    haveI : IsDomain Γ(T.basicOpen f, ⊤) :=
+  · have : IsAffine (T.basicOpen f : Scheme.{u}) := hU₀.basicOpen f
+    have : Nonempty (T.basicOpen f : Scheme.{u}) := ⟨⟨x, hxf⟩⟩
+    have := hU₀.isLocalization_basicOpen f
+    have : IsDomain Γ(T, T.basicOpen f) := hdom _
+    have : IsDomain Γ(T.basicOpen f, ⊤) :=
       MulEquiv.isDomain Γ(T, T.basicOpen f) (T.basicOpen f).topIso.commRingCatIsoToRingEquiv.toMulEquiv
     exact isIntegral_of_isAffine_of_isDomain _
 
@@ -272,7 +270,7 @@ theorem hyp_restrict (hT : ∀ x : T, IsDomain (T.presheaf.stalk x) ∧ IsIntegr
     (∀ y : (U : Scheme.{u}), ringKrullDim ((U : Scheme.{u}).presheaf.stalk y) ≤ 1 → y ∈ U.ι ⁻¹ᵁ V) := by
   constructor
   · intro y
-    haveI := (hT y.1).2
+    have := (hT y.1).2
     exact IsIntegrallyClosed.of_equiv (U.stalkIso y).commRingCatIsoToRingEquiv.symm
   · intro y hy
     change U.ι.base y ∈ V
@@ -285,13 +283,13 @@ theorem exists_piece [IsLocallyNoetherian T]
     {Y : Scheme.{u}} [IsAffine Y] (V : T.Opens) (hV : ∀ x : T, ringKrullDim (T.presheaf.stalk x) ≤ 1 → x ∈ V)
     (v : (V : Scheme.{u}) ⟶ Y) (U : T.Opens) (hU : IsAffineOpen U) [IsIntegral (U : Scheme.{u})] :
     ∃! φ : (U : Scheme.{u}) ⟶ Y, (U.ι ⁻¹ᵁ V).ι ≫ φ = U.ι.resLE V (U.ι ⁻¹ᵁ V) le_rfl ≫ v := by
-  haveI : IsAffine (U : Scheme.{u}) := hU
-  haveI : IsLocallyNoetherian (U : Scheme.{u}) := isLocallyNoetherian_of_isOpenImmersion U.ι
+  have : IsAffine (U : Scheme.{u}) := hU
+  have : IsLocallyNoetherian (U : Scheme.{u}) := isLocallyNoetherian_of_isOpenImmersion U.ι
   exact existsUnique_extension (hyp_restrict hT V hV U).1 (U.ι ⁻¹ᵁ V) (hyp_restrict hT V hV U).2 _
 
 theorem ext_of_agree {P Y : Scheme.{u}} [IsIntegral P] [IsAffine Y] (W : P.Opens) (hW : (W : Set P).Nonempty)
     (g₁ g₂ : P ⟶ Y) (h : W.ι ≫ g₁ = W.ι ≫ g₂) : g₁ = g₂ := by
-  haveI : IsDominant W.ι := by
+  have : IsDominant W.ι := by
     rw [isDominant_iff, DenseRange, Scheme.Opens.range_ι]
     exact W.2.dense hW
   exact ext_of_isDominant W.ι h
@@ -316,7 +314,7 @@ theorem hartogs {T Y : Scheme.{u}} [IsLocallyNoetherian T]
 
   have exists_opens_agree_mem : ∀ i : I, ∃! φ : (U i : Scheme.{u}) ⟶ Y,
       ((U i).ι ⁻¹ᵁ V).ι ≫ φ = (U i).ι.resLE V ((U i).ι ⁻¹ᵁ V) le_rfl ≫ v := fun i => by
-    haveI := i.2.2
+    have := i.2.2
     exact exists_piece hT V hV v (U i) i.2.1
   choose φ hφ using fun i => (exists_opens_agree_mem i).exists
 
@@ -337,9 +335,9 @@ theorem hartogs {T Y : Scheme.{u}} [IsLocallyNoetherian T]
     change pullback.fst (U i).ι (U j).ι ≫ φ i = pullback.snd (U i).ι (U j).ι ≫ φ j
     rcases isEmpty_or_nonempty ↥(pullback (U i).ι (U j).ι) with hP | hP
     · exact (isInitialOfIsEmpty (X := pullback (U i).ι (U j).ι)).hom_ext _ _
-    haveI := i.2.2
-    haveI := j.2.2
-    haveI : IsIntegral (pullback (U i).ι (U j).ι) := isIntegral_of_isOpenImmersion (pullback.fst (U i).ι (U j).ι)
+    have := i.2.2
+    have := j.2.2
+    have : IsIntegral (pullback (U i).ι (U j).ι) := isIntegral_of_isOpenImmersion (pullback.fst (U i).ι (U j).ι)
     let W : (pullback (U i).ι (U j).ι).Opens := pullback.fst (U i).ι (U j).ι ⁻¹ᵁ ((U i).ι ⁻¹ᵁ V)
     have hWj : W ≤ pullback.snd (U i).ι (U j).ι ⁻¹ᵁ ((U j).ι ⁻¹ᵁ V) := by
       change pullback.fst (U i).ι (U j).ι ⁻¹ᵁ ((U i).ι ⁻¹ᵁ V) ≤ _

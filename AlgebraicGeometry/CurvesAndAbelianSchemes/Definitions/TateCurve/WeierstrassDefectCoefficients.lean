@@ -1,5 +1,3 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.TateCurve.WeierstrassDefect
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.TateCurve.DivisorConvolution
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCurve.DefectCoefficientOne
 
@@ -163,7 +161,7 @@ variable {u : K}
 theorem defectCoeff_two (hu0 : u ≠ 0) (hu1 : u ≠ 1) : defectCoeff u 2 = 0 := by
   have h1u : (1 : K) - u ≠ 0 := sub_ne_zero.mpr (Ne.symm hu1)
   simp only [defectCoeff, cauchyMul_two, cauchyMul_one, cauchyMul_zero,
-    xCoeffFull_zero, yCoeffFull_zero, a₄Coeff_zero, a₆Coeff_zero,
+    xCoeffFull_zero, yCoeffFull_zero, a₄Coeff_zero,
     xCoeffFull_one_eq, yCoeffFull_one_eq, xCoeffFull_two_eq, yCoeffFull_two_eq,
     a₄Coeff_one_eq, a₄Coeff_two_eq, a₆Coeff_two_eq, tateXTerm, yfun]
   field_simp
@@ -172,7 +170,7 @@ theorem defectCoeff_two (hu0 : u ≠ 0) (hu1 : u ≠ 1) : defectCoeff u 2 = 0 :=
 theorem defectCoeff_three (hu0 : u ≠ 0) (hu1 : u ≠ 1) : defectCoeff u 3 = 0 := by
   have h1u : (1 : K) - u ≠ 0 := sub_ne_zero.mpr (Ne.symm hu1)
   simp only [defectCoeff, cauchyMul_three, cauchyMul_two, cauchyMul_one, cauchyMul_zero,
-    xCoeffFull_zero, yCoeffFull_zero, a₄Coeff_zero, a₆Coeff_zero,
+    xCoeffFull_zero, yCoeffFull_zero, a₄Coeff_zero,
     xCoeffFull_one_eq, yCoeffFull_one_eq, xCoeffFull_two_eq, yCoeffFull_two_eq,
     xCoeffFull_three_eq, yCoeffFull_three_eq,
     a₄Coeff_one_eq, a₄Coeff_two_eq, a₄Coeff_three_eq, a₆Coeff_three_eq, tateXTerm, yfun]
@@ -182,7 +180,7 @@ theorem defectCoeff_three (hu0 : u ≠ 0) (hu1 : u ≠ 1) : defectCoeff u 3 = 0 
 theorem defectCoeff_four (hu0 : u ≠ 0) (hu1 : u ≠ 1) : defectCoeff u 4 = 0 := by
   have h1u : (1 : K) - u ≠ 0 := sub_ne_zero.mpr (Ne.symm hu1)
   simp only [defectCoeff, cauchyMul_four, cauchyMul_three, cauchyMul_two, cauchyMul_one,
-    cauchyMul_zero, xCoeffFull_zero, yCoeffFull_zero, a₄Coeff_zero, a₆Coeff_zero,
+    cauchyMul_zero, xCoeffFull_zero, yCoeffFull_zero, a₄Coeff_zero,
     xCoeffFull_one_eq, yCoeffFull_one_eq, xCoeffFull_two_eq, yCoeffFull_two_eq,
     xCoeffFull_three_eq, yCoeffFull_three_eq, xCoeffFull_four_eq, yCoeffFull_four_eq,
     a₄Coeff_one_eq, a₄Coeff_two_eq, a₄Coeff_three_eq, a₄Coeff_four_eq, a₆Coeff_four_eq,
@@ -609,7 +607,7 @@ noncomputable def boundaryTerm (u : K) (d : ℕ) : K :=
 theorem boundaryTerm_eq_neg_sum [CharZero K] (hu0 : u ≠ 0) (hu1 : u ≠ 1) (d : ℕ) :
     boundaryTerm u d
       = -∑ j ∈ Finset.Ico 1 d, ((boundaryWeight d j : ℕ) : K) * Fz u (j : ℤ) := by
-  haveI : NeZero (2 : K) := ⟨by norm_num⟩
+  have : NeZero (2 : K) := ⟨by norm_num⟩
   rcases Nat.eq_zero_or_pos d with rfl | hd
   · rw [Finset.Ico_eq_empty (by omega), Finset.sum_empty, neg_zero]
     have h1 : xDivTerm u 0 = 0 := by simp [xDivTerm]

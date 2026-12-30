@@ -1,8 +1,6 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Basic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.HilbertFunctor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IdealSheaves.ComapAffineIdeal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_ProjSpace_eq_comap_map_of_ideal_basicOpen_eq_span
 
@@ -124,10 +122,10 @@ theorem dehomogenize_decompose_mem_of_mem_span (S : Set (MvPolynomial (Fin (n + 
     refine T.sum_mem fun a _ => ?_
     by_cases hae : a ≤ e
     · rw [dehomogenize_eq_mul_of_coe_eq_mul n i (Nat.add_sub_cancel' hae) ((DirectSum.decompose 𝒜 c) a) ((DirectSum.decompose 𝒜 p) (e - a))
-        _ (by rw [DirectSum.coe_decompose_mul_of_left_mem 𝒜 e ((DirectSum.decompose 𝒜 c) a).2, if_pos hae])]
+        _ (by rw [DirectSum.coe_decompose_mul_of_left_mem 𝒜 e ((DirectSum.decompose 𝒜 c) a).2, ite_eq_left hae])]
       exact T.mul_mem_left _ (hp (e - a))
     · rw [dehomogenize_eq_zero n i
-        (by rw [DirectSum.coe_decompose_mul_of_left_mem 𝒜 e ((DirectSum.decompose 𝒜 c) a).2, if_neg hae])]
+        (by rw [DirectSum.coe_decompose_mul_of_left_mem 𝒜 e ((DirectSum.decompose 𝒜 c) a).2, ite_eq_right hae])]
       exact T.zero_mem
 
 theorem decompose_of_isHomogeneous {d : ℕ} {F : MvPolynomial (Fin (n + 1)) R} (hF : F.IsHomogeneous d) :

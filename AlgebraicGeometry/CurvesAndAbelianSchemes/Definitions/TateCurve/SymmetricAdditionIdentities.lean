@@ -1,4 +1,3 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.TateCurve.XCoordinateMultiplicativeStructure
 
 set_option autoImplicit false

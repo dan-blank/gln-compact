@@ -1,5 +1,3 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Morphisms.UniversallyClosedAffineSpace
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.LocalRings.KrullDimensionOneQuotientAvoiding
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Proper.ResidueValuativeSquareDiscreteValuation
@@ -143,22 +141,22 @@ theorem isJacobsonRing_int : IsJacobsonRing ℤ := by
     rw [Ideal.mem_bot]
     have h := (Ideal.mem_jacobson_bot.mp hx) x
     rcases Int.isUnit_iff.mp h with h1 | h1 <;> nlinarith [sq_nonneg x]
-  · haveI := hP
-    haveI := IsPrime.to_maximal_ideal (S := P) hP0
+  · have := hP
+    have := IsPrime.to_maximal_ideal (S := P) hP0
     exact Ideal.jacobson_eq_self_of_isMaximal
 
 theorem finite_of_field_of_moduleFinite_int (F : Type u) [Field F] [Module.Finite ℤ F] : Finite F := by
   classical
   obtain ⟨p, hp⟩ := CharP.exists F
   rcases CharP.char_is_prime_or_zero F p with hpp | hp0
-  · haveI : Fact p.Prime := ⟨hpp⟩
-    letI : Algebra (ZMod p) F := ZMod.algebra F p
-    haveI : Module.Finite (ZMod p) F := Module.Finite.of_restrictScalars_finite ℤ (ZMod p) F
+  · have : Fact p.Prime := ⟨hpp⟩
+    let : Algebra (ZMod p) F := ZMod.algebra F p
+    have : Module.Finite (ZMod p) F := Module.Finite.of_restrictScalars_finite ℤ (ZMod p) F
     exact Module.finite_of_finite (ZMod p)
   · exfalso
     subst hp0
-    haveI : CharZero F := CharP.charP_to_charZero F
-    haveI : IsNoetherian ℤ F := isNoetherian_of_isNoetherianRing_of_finite ℤ F
+    have : CharZero F := CharP.charP_to_charZero F
+    have : IsNoetherian ℤ F := isNoetherian_of_isNoetherianRing_of_finite ℤ F
     have h2 : (2 : F) ≠ 0 := two_ne_zero
     let N : ℕ → Submodule ℤ F := fun n => Submodule.span ℤ {((2 : F) ^ n)⁻¹}
     have hmono : ∀ n, N n < N (n + 1) := by
@@ -186,13 +184,13 @@ theorem finite_of_field_of_moduleFinite_int (F : Type u) [Field F] [Module.Finit
 theorem finite_quotient_mvPolynomial_of_isMaximal {B : Type u} [CommRing B] [Algebra.FiniteType ℤ B]
     {ι : Type u} [Finite ι] (m : Ideal (MvPolynomial ι B)) [m.IsMaximal] : Finite (MvPolynomial ι B ⧸ m) := by
   classical
-  haveI : IsJacobsonRing ℤ := isJacobsonRing_int
-  letI : Field (MvPolynomial ι B ⧸ m) := Ideal.Quotient.field m
+  have : IsJacobsonRing ℤ := isJacobsonRing_int
+  let : Field (MvPolynomial ι B ⧸ m) := Ideal.Quotient.field m
 
   have h := finite_of_finite_type_of_isJacobsonRing ℤ (MvPolynomial ι B ⧸ m)
   have key : ((Ring.toIntAlgebra (MvPolynomial ι B ⧸ m)).toModule : Module ℤ (MvPolynomial ι B ⧸ m)) =
       AddCommGroup.toIntModule _ := Subsingleton.elim _ _
-  haveI : Module.Finite ℤ (MvPolynomial ι B ⧸ m) := by
+  have : Module.Finite ℤ (MvPolynomial ι B ⧸ m) := by
     have e : @Module.Finite ℤ (MvPolynomial ι B ⧸ m) _ _ (Ring.toIntAlgebra _).toModule =
         @Module.Finite ℤ (MvPolynomial ι B ⧸ m) _ _ (AddCommGroup.toIntModule _) := by rw [key]
     exact e.mp h
@@ -201,7 +199,7 @@ theorem finite_quotient_mvPolynomial_of_isMaximal {B : Type u} [CommRing B] [Alg
 theorem locallyOfFinitePresentation_of_isNoetherianRing {C : Type u} [CommRing C] [IsNoetherianRing C]
     {X : Scheme.{u}} (g : X ⟶ Spec (CommRingCat.of C)) [LocallyOfFiniteType g] :
     LocallyOfFinitePresentation g := by
-  haveI : IsNoetherianRing ↑Γ(Spec (CommRingCat.of C), ⊤) :=
+  have : IsNoetherianRing ↑Γ(Spec (CommRingCat.of C), ⊤) :=
     isNoetherianRing_of_ringEquiv C (Scheme.ΓSpecIso (CommRingCat.of C)).symm.commRingCatIsoToRingEquiv
   refine HasRingHomProperty.of_source_openCover (P := @LocallyOfFinitePresentation) X.affineCover fun i => ?_
   have hft : ((X.affineCover.f i ≫ g).appTop).hom.FiniteType :=
@@ -218,8 +216,8 @@ theorem hasLift_baseChange {X Y X' Y' : Scheme.{u}} {f : X ⟶ Y} {f' : X' ⟶ Y
       i₁ := S.i₁ ≫ iX
       i₂ := S.i₂ ≫ iY
       commSq := ⟨by simp only [Category.assoc, hP.w, reassoc_of% S.commSq.w]⟩ }
-  haveI : IsDiscreteValuationRing S'.R := ‹IsDiscreteValuationRing S.R›
-  haveI : Finite (ResidueField S'.R) := ‹Finite (ResidueField S.R)›
+  have : IsDiscreteValuationRing S'.R := ‹IsDiscreteValuationRing S.R›
+  have : Finite (ResidueField S'.R) := ‹Finite (ResidueField S.R)›
   obtain ⟨l₀, hl₁, hl₂⟩ := (H S').exists_lift
   refine ⟨⟨⟨hP.lift l₀ S.i₂ (by simpa [S'] using hl₂), ?_, hP.lift_snd _ _ _⟩⟩⟩
   apply hP.hom_ext
@@ -257,14 +255,14 @@ theorem eq_or_eq_maximalIdeal_of_ringKrullDim_quotient_eq_one {R : Type u} [Comm
     (q : Ideal R) [q.IsPrime] (hq : ringKrullDim (R ⧸ q) = 1) (p : Ideal R) [p.IsPrime] (hqp : q ≤ p) :
     p = q ∨ p = maximalIdeal R := by
   classical
-  haveI : Nontrivial (R ⧸ q) := Ideal.Quotient.nontrivial_iff.mpr (Ideal.IsPrime.ne_top ‹_›)
-  haveI : IsLocalRing (R ⧸ q) := IsLocalRing.of_surjective' (Ideal.Quotient.mk q) Ideal.Quotient.mk_surjective
+  have : Nontrivial (R ⧸ q) := Ideal.Quotient.nontrivial_iff.mpr (Ideal.IsPrime.ne_top ‹_›)
+  have : IsLocalRing (R ⧸ q) := IsLocalRing.of_surjective' (Ideal.Quotient.mk q) Ideal.Quotient.mk_surjective
   have h1 : (maximalIdeal (R ⧸ q)).height = 1 := by
     have := IsLocalRing.maximalIdeal_height_eq_ringKrullDim (R := R ⧸ q)
     rw [hq] at this
     exact_mod_cast this
   let pbar := p.map (Ideal.Quotient.mk q)
-  haveI hpbar : pbar.IsPrime := Ideal.isPrime_map_quotientMk_of_isPrime hqp
+  have hpbar : pbar.IsPrime := Ideal.isPrime_map_quotientMk_of_isPrime hqp
   have hcomap : pbar.comap (Ideal.Quotient.mk q) = p := by
     rw [Ideal.comap_map_of_surjective _ Ideal.Quotient.mk_surjective, ← RingHom.ker_eq_comap_bot, Ideal.mk_ker,
       sup_eq_left.mpr hqp]
@@ -294,12 +292,12 @@ theorem exists_coheightOne {C : Type u} [CommRing C] [IsNoetherianRing C] (𝔭 
   have hdisj : ∀ {I : Ideal C}, I ≤ 𝔪 → Disjoint (𝔪.primeCompl : Set C) (I : Set C) := fun hI =>
     Set.disjoint_left.mpr fun x hx hxI => hx (hI hxI)
   let P : Ideal R₀ := 𝔭.map (algebraMap C R₀)
-  haveI hP : P.IsPrime := IsLocalization.isPrime_of_isPrime_disjoint 𝔪.primeCompl R₀ 𝔭 ‹_› (hdisj hpm)
+  have hP : P.IsPrime := IsLocalization.isPrime_of_isPrime_disjoint 𝔪.primeCompl R₀ 𝔭 ‹_› (hdisj hpm)
   have hPu : P.comap (algebraMap C R₀) = 𝔭 := IsLocalization.under_map_of_isPrime_disjoint 𝔪.primeCompl R₀ ‹_› (hdisj hpm)
   have hMu : (maximalIdeal R₀).comap (algebraMap C R₀) = 𝔪 := Localization.AtPrime.under_maximalIdeal
   have hMm : 𝔪.map (algebraMap C R₀) = maximalIdeal R₀ := Localization.AtPrime.map_eq_maximalIdeal
-  haveI : Nontrivial (R₀ ⧸ P) := Ideal.Quotient.nontrivial_iff.mpr hP.ne_top
-  haveI : IsLocalRing (R₀ ⧸ P) := IsLocalRing.of_surjective' (Ideal.Quotient.mk P) Ideal.Quotient.mk_surjective
+  have : Nontrivial (R₀ ⧸ P) := Ideal.Quotient.nontrivial_iff.mpr hP.ne_top
+  have : IsLocalRing (R₀ ⧸ P) := IsLocalRing.of_surjective' (Ideal.Quotient.mk P) Ideal.Quotient.mk_surjective
   let φ : C →+* R₀ ⧸ P := (Ideal.Quotient.mk P).comp (algebraMap C R₀)
   have hφker : ∀ x, φ x = 0 ↔ x ∈ 𝔭 := fun x => by
     rw [← hPu, Ideal.mem_comap]; exact Ideal.Quotient.eq_zero_iff_mem
@@ -312,7 +310,7 @@ theorem exists_coheightOne {C : Type u} [CommRing C] [IsNoetherianRing C] (𝔭 
   obtain ⟨qbar, hqbar, hsq, hdim⟩ :=
     IsLocalRing.exists_isPrime_not_mem_ringKrullDim_quotient_eq_one hnf (φ s) (fun h => hs ((hφker s).mp h))
   let Q : Ideal R₀ := qbar.comap (Ideal.Quotient.mk P)
-  haveI hQ : Q.IsPrime := Ideal.IsPrime.comap _
+  have hQ : Q.IsPrime := Ideal.IsPrime.comap _
   have hPQ : P ≤ Q := fun x hx => by
     show Ideal.Quotient.mk P x ∈ qbar
     rw [Ideal.Quotient.eq_zero_iff_mem.mpr hx]; exact qbar.zero_mem
@@ -333,21 +331,21 @@ theorem exists_coheightOne {C : Type u} [CommRing C] [IsNoetherianRing C] (𝔭 
       · exact absurd (hQmap.symm.trans (hQM ▸ htop) ▸ hqbar.ne_top) (fun h => h rfl)
       · exact hmax
     have h0 : ringKrullDim ((R₀ ⧸ P) ⧸ qbar) = 0 := by
-      letI := Ideal.Quotient.field qbar
+      let := Ideal.Quotient.field qbar
       exact ringKrullDim_eq_zero_of_field _
     rw [h0] at hdim
     exact zero_ne_one hdim
   · rwa [Ideal.mem_comap, Ideal.mem_comap]
   · intro p hp hQp hpM
-    haveI := hp
+    have := hp
     let p₀ : Ideal R₀ := p.map (algebraMap C R₀)
-    haveI hp₀ : p₀.IsPrime := IsLocalization.isPrime_of_isPrime_disjoint 𝔪.primeCompl R₀ p hp (hdisj hpM)
+    have hp₀ : p₀.IsPrime := IsLocalization.isPrime_of_isPrime_disjoint 𝔪.primeCompl R₀ p hp (hdisj hpM)
     have hp₀u : p₀.comap (algebraMap C R₀) = p := IsLocalization.under_map_of_isPrime_disjoint 𝔪.primeCompl R₀ hp (hdisj hpM)
     have hQp₀ : Q ≤ p₀ := by
       have := IsLocalization.map_under 𝔪.primeCompl R₀ Q
       rw [← this]
       exact Ideal.map_mono hQp
-    haveI : (p₀.map (Ideal.Quotient.mk P)).IsPrime := Ideal.isPrime_map_quotientMk_of_isPrime (hPQ.trans hQp₀)
+    have : (p₀.map (Ideal.Quotient.mk P)).IsPrime := Ideal.isPrime_map_quotientMk_of_isPrime (hPQ.trans hQp₀)
     have key := eq_or_eq_maximalIdeal_of_ringKrullDim_quotient_eq_one qbar hdim (p₀.map (Ideal.Quotient.mk P))
       (by rw [← hQmap]; exact Ideal.map_mono hQp₀)
     have hback : (p₀.map (Ideal.Quotient.mk P)).comap (Ideal.Quotient.mk P) = p₀ := by
@@ -376,7 +374,7 @@ theorem mem_image_of_specializes_of_isClosed
   obtain ⟨U, hU, ht'U, hUZ⟩ := exists_isOpen_inter_closure_subset hZc t' ht'
   obtain ⟨_, ⟨_, ⟨s, rfl⟩, rfl⟩, hts, hsU⟩ := PrimeSpectrum.isBasis_basic_opens.exists_subset_of_mem_open ht'U hU
 
-  haveI hmax : t.asIdeal.IsMaximal := (PrimeSpectrum.isClosed_singleton_iff_isMaximal t).mp ht
+  have hmax : t.asIdeal.IsMaximal := (PrimeSpectrum.isClosed_singleton_iff_isMaximal t).mp ht
   have hle : t'.asIdeal ≤ t.asIdeal := (PrimeSpectrum.le_iff_specializes t' t).mpr h
   have hne : t'.asIdeal ≠ t.asIdeal := fun e => htt (PrimeSpectrum.ext e)
   obtain ⟨𝔮, h𝔮, hp𝔮, h𝔮m, h𝔮ne, hs𝔮, hcov⟩ := exists_coheightOne t'.asIdeal t.asIdeal hle hne s hts
@@ -391,8 +389,8 @@ theorem mem_image_of_specializes_of_isClosed
   obtain ⟨S, hR, hfinR, hi₂, hi₁⟩ :=
     AlgebraicGeometry.exists_valuativeCommSq_isDiscreteValuationRing_finite_residueField_of_specializes
       hfin g z t ht hzt hznt (by rw [hz]; exact hcov)
-  haveI := hR
-  haveI := hfinR
+  have := hR
+  have := hfinR
   obtain ⟨l, hl₁, hl₂⟩ := (H S).exists_lift
   refine ⟨l.base (closedPoint S.R), ?_, ?_⟩
   ·
@@ -422,9 +420,9 @@ theorem solution
   apply AlgebraicGeometry.universallyClosed_of_forall_finite_isClosedMap_pullback_snd_mvPolynomial f
   intro ι _
 
-  haveI : IsNoetherianRing B := Algebra.FiniteType.isNoetherianRing ℤ B
-  haveI : IsJacobsonRing ℤ := DVRValCritFin.isJacobsonRing_int
-  haveI : IsJacobsonRing B := isJacobsonRing_of_finiteType (A := ℤ)
+  have : IsNoetherianRing B := Algebra.FiniteType.isNoetherianRing ℤ B
+  have : IsJacobsonRing ℤ := DVRValCritFin.isJacobsonRing_int
+  have : IsJacobsonRing B := isJacobsonRing_of_finiteType (A := ℤ)
   have hfinC : ∀ (m : Ideal (MvPolynomial ι B)) [m.IsMaximal], Finite (MvPolynomial ι B ⧸ m) := fun m _ =>
     DVRValCritFin.finite_quotient_mvPolynomial_of_isMaximal m
   have HC : ∀ (S : ValuativeCommSq (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap B (MvPolynomial ι B))))))
@@ -434,14 +432,14 @@ theorem solution
 
   intro Z hZ
 
-  haveI : IsLocallyNoetherian (pullback f (Spec.map (CommRingCat.ofHom (algebraMap B (MvPolynomial ι B))))) :=
+  have : IsLocallyNoetherian (pullback f (Spec.map (CommRingCat.ofHom (algebraMap B (MvPolynomial ι B))))) :=
     LocallyOfFiniteType.isLocallyNoetherian (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap B (MvPolynomial ι B)))))
-  haveI : CompactSpace ↥(pullback f (Spec.map (CommRingCat.ofHom (algebraMap B (MvPolynomial ι B))))) :=
+  have : CompactSpace ↥(pullback f (Spec.map (CommRingCat.ofHom (algebraMap B (MvPolynomial ι B))))) :=
     QuasiCompact.compactSpace_of_compactSpace (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap B (MvPolynomial ι B)))))
-  haveI : IsNoetherian (pullback f (Spec.map (CommRingCat.ofHom (algebraMap B (MvPolynomial ι B))))) := {}
+  have : IsNoetherian (pullback f (Spec.map (CommRingCat.ofHom (algebraMap B (MvPolynomial ι B))))) := {}
   have hZc : Topology.IsConstructible Z :=
     Topology.IsConstructible.of_compl ((TopologicalSpace.NoetherianSpace.isCompact Zᶜ).isConstructible hZ.isOpen_compl)
-  haveI := DVRValCritFin.locallyOfFinitePresentation_of_isNoetherianRing
+  have := DVRValCritFin.locallyOfFinitePresentation_of_isNoetherianRing
     (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap B (MvPolynomial ι B)))))
   have himg := Scheme.Hom.isConstructible_image
     (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap B (MvPolynomial ι B))))) hZc

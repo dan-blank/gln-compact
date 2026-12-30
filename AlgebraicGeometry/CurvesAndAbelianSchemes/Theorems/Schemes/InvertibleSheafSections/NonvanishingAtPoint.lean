@@ -1,7 +1,4 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionZeroSchemeBasic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ZeroScheme.VanishingIffSupportMonoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ZeroScheme.CoefficientIdealMonoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_pullbackSection_ne_zero_of_finrank_pos
 
@@ -129,16 +126,16 @@ theorem solution
     ∃ (θ : 𝟙_ X.Modules ⟶ M) (u : Spec (CommRingCat.of k) ⟶ X), u ≫ f = 𝟙 _ ∧
       Scheme.Modules.pullbackSection u θ ≠ 0 := by
   obtain ⟨m, hm⟩ : ∃ m : Γ(M, ⊤), m ≠ 0 := by
-    letI : Algebra k Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ le_top).hom.toAlgebra
-    letI : Module k Γ(M, ⊤) := Module.compHom _ (algebraMap k Γ(X, ⊤))
-    haveI : Nontrivial Γ(M, ⊤) := Module.nontrivial_of_finrank_pos hpos
+    let : Algebra k Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ le_top).hom.toAlgebra
+    let : Module k Γ(M, ⊤) := Module.compHom _ (algebraMap k Γ(X, ⊤))
+    have : Nontrivial Γ(M, ⊤) := Module.nontrivial_of_finrank_pos hpos
     exact exists_ne 0
   obtain ⟨θ, hθ⟩ := exists_unitHom_ne_zero M m hm
   by_contra hall
   push Not at hall
   apply hθ
 
-  haveI : JacobsonSpace X := LocallyOfFiniteType.jacobsonSpace f
+  have : JacobsonSpace X := LocallyOfFiniteType.jacobsonSpace f
   have hcl : closedPoints X ⊆ ((Scheme.Modules.zeroSchemeIdeal θ).support : Set X) := by
     intro x hx
     have := (hM.pullbackSection_eq_zero_iff_mem_support_monoidalV2 θ (pointOfClosedPoint f x hx)).mp

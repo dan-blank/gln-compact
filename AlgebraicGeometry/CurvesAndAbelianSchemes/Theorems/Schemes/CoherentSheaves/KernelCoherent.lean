@@ -33,9 +33,9 @@ variable [IsLocallyNoetherian V]
 
 theorem isCoherent_ker (hF : OModulePresheaf.IsCoherent F) :
     OModulePresheaf.IsCoherent (OModulePresheaf.ker φ) := fun U => by
-  haveI := hF U
-  haveI : IsNoetherianRing Γ(V, U.1) := IsLocallyNoetherian.component_noetherian U
-  haveI : _root_.IsNoetherian (Γ(V, U.1)) (F.obj U.1) := isNoetherian_of_isNoetherianRing_of_finite _ _
+  have := hF U
+  have : IsNoetherianRing Γ(V, U.1) := IsLocallyNoetherian.component_noetherian U
+  have : _root_.IsNoetherian (Γ(V, U.1)) (F.obj U.1) := isNoetherian_of_isNoetherianRing_of_finite _ _
   exact Module.Finite.of_injective ((OModulePresheaf.kerImSES φ).inc.appSections U.1)
     ((OModulePresheaf.kerImSES φ).injective U.1)
 

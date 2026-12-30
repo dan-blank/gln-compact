@@ -1,4 +1,3 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
@@ -53,7 +52,7 @@ def tangentHom (ρ : A →ₐ[k] k) (I : Ideal A) (hρ : ∀ a, a - algebraMap k
     · simp
     · simp [phi_mul ρ I hρ φ hφ1 hφ2 a b, mul_comm]
   map_zero' := by ext <;> simp
-  map_add' a b := by ext <;> simp [add_add_add_comm]
+  map_add' a b := by ext <;> simp
   commutes' c := by
     ext
     · simp [Algebra.algebraMap_eq_smul_one]
@@ -403,7 +402,7 @@ theorem main [Algebra k ↑(G.presheaf.stalk (ePt k g L))]
     fun a b ha hb => h2 _ (by rw [pow_two]; exact Ideal.mul_mem_mul ha hb)
   let τ := tangentHom ρ (maximalIdeal _) hρ φ hφ1 hφ2
   let τ' : G.presheaf.stalk (ePt k g L) ⟶ CommRingCat.of (DualNumber k) := CommRingCat.ofHom τ.toRingHom
-  haveI hτl : IsLocalHom τ'.hom := by
+  have hτl : IsLocalHom τ'.hom := by
     constructor
     intro a ha
     have h := isUnit_iff_isUnit_fst.mp ha
@@ -461,7 +460,7 @@ theorem solution
       ∃ D : Derivation k (G.presheaf.stalk e) (G.presheaf.stalk e),
         ∀ a : G.presheaf.stalk e, D a - algebraMap k (G.presheaf.stalk e) (φ a) ∈ IsLocalRing.maximalIdeal (G.presheaf.stalk e) := by
   intro e
-  letI instAlg : Algebra k (G.presheaf.stalk e) :=
+  let instAlg : Algebra k (G.presheaf.stalk e) :=
     ((G.presheaf.germ ⊤ e trivial).hom.comp (g.appTop.hom.comp (Scheme.ΓSpecIso (CommRingCat.of k)).inv.hom)).toAlgebra
   have halg : ∀ c : k, algebraMap k (G.presheaf.stalk (InvariantDerivationAtUnit.ePt k g L)) c =
       (InvariantDerivationAtUnit.ι k g L).hom c := fun c => rfl
@@ -535,7 +534,7 @@ theorem derivation_aeval {n : ℕ} (D : Derivation k A A) (x : Fin n → A) (F :
     D (aeval x F) = ∑ j, aeval x (pderiv j F) * D (x j) := by
   induction F using MvPolynomial.induction_on with
   | C c =>
-    simp [pderiv_C]
+    simp
   | add p q hp hq =>
     simp only [map_add, hp, hq, add_mul, Finset.sum_add_distrib]
   | mul_X p j hp =>
@@ -546,7 +545,7 @@ theorem derivation_aeval {n : ℕ} (D : Derivation k A A) (x : Fin n → A) (F :
     · rw [Finset.mul_sum]
       exact Finset.sum_congr rfl fun i _ => by ring
     · rw [Finset.sum_eq_single j]
-      · simp [pderiv_X_self]
+      · simp
       · intro i _ hij
         simp [pderiv_X_of_ne (Ne.symm hij)]
       · simp
@@ -598,7 +597,7 @@ theorem exists_coords [IsLocalRing A] [IsNoetherianRing A]
   have hπc : ∀ c : k, π (algebraMap k A c) = 0 := fun c =>
     (Submodule.Quotient.mk_eq_zero K0).2 (Submodule.mem_sup_left ⟨c, rfl⟩)
   obtain ⟨κ, a, ha, hspan, hli⟩ := exists_linearIndependent' k (fun s : S => π s.1)
-  haveI : Fintype κ := Fintype.ofInjective a ha
+  have : Fintype κ := Fintype.ofInjective a ha
 
   let n := Fintype.card κ
   let e : κ ≃ Fin n := Fintype.equivFin κ
@@ -803,7 +802,7 @@ theorem solution
     Ideal.iInf_pow_eq_bot_of_isLocalRing _ (maximalIdeal.isMaximal A).ne_top
   have hex : ∃ d, a ∉ maximalIdeal A ^ (d + 1) := by
     by_contra h
-    push_neg at h
+    push Not at h
     have : a ∈ ⨅ i : ℕ, maximalIdeal A ^ i := by
       refine Ideal.mem_iInf.2 fun i => ?_
       cases i with
@@ -817,7 +816,7 @@ theorem solution
     rcases Nat.eq_zero_or_pos d with h0 | hpos
     · rw [h0]; simp
     · have := Nat.find_min hex (m := d - 1) (by omega)
-      push_neg at this
+      push Not at this
       rwa [Nat.sub_add_cancel hpos] at this
   obtain ⟨F, hF, hFa⟩ := exists_form x hx hspan hk d a hd0
   have hF0 : F ≠ 0 := by
@@ -872,11 +871,11 @@ theorem solution
     (L : RelativeGroupLaw k g) :
     _root_.IsReduced (G.presheaf.stalk ((L.one (𝟙 (Spec (CommRingCat.of k)))).1 (IsLocalRing.closedPoint k))) := by
   set e : ↥G := (L.one (𝟙 (Spec (CommRingCat.of k)))).1 (IsLocalRing.closedPoint k) with he
-  letI alg : Algebra k (G.presheaf.stalk e) :=
+  let alg : Algebra k (G.presheaf.stalk e) :=
     ((G.presheaf.germ ⊤ e trivial).hom.comp (g.appTop.hom.comp (Scheme.ΓSpecIso (CommRingCat.of k)).inv.hom)).toAlgebra
   obtain ⟨hk, hder⟩ :=
     GoodReductionJacobian.RelativeGroupLaw.forall_exists_sub_algebraMap_mem_and_exists_derivation_stalk_one k g L
-  haveI : IsLocallyNoetherian G := LocallyOfFiniteType.isLocallyNoetherian g
+  have : IsLocallyNoetherian G := LocallyOfFiniteType.isLocallyNoetherian g
   exact IsLocalRing.isReduced_of_forall_exists_derivation_of_charZero k (G.presheaf.stalk e) hk hder
 end S_GoodReductionJacobian_RelativeGroupLaw_isReduced_stalk_one_of_charZero
 end FermatProofs

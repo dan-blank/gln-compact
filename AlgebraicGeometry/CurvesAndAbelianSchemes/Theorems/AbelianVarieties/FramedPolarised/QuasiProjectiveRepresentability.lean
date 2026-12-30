@@ -1,57 +1,22 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Basic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.HilbertFunctor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.IdealSheafOfHomogeneousIdeal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.ModuliSpaces.HilbertFunctor.PointFlat
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.ClosedSubschemeFinitePresentation
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.IdealSheafBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.ModuliSpaces.HilbertFunctor.Saturation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.ChartIdealMembership
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.IdealSheafEqKernel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.BaseChangeUnique
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.ModuliSpaces.HilbertFunctor.PointOfFlatSubscheme
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.BaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.ModuliSpaces.HilbertFunctor.GeneratedInOneDegree
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.MacaulayGrowth.HilbertFunctionPolynomialBound
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisedAbelianScheme
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationRosati
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.AbelianSchemes.JacobianGeometricallyIntegral
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.AbelianSchemes.JacobianPullback
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.KrullDimension.FibreSmoothBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.FramedPolarisedAbelianScheme
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackLocalSection
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GroupLawDescent.JacobianPullbackGroupLaw
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.Rigidity.JacobianGroupLawDeterminedByIdentity
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.EndomorphismExtension
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.ModuliSpaces.HilbertFunctor.Representability
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Immersions.LocallyClosedLocus
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.GroupLawExistence.JacobianAbelianFibreLocusOpen
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.GroupLawExistence.JacobianGroupLawOfAbelianFibres
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GeometricProperties.KrullFibreConnectedDimension
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.LineBundles.JacobianSectionBasisLocusOpen
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.TorsionSubschemes.JacobianTorsionLocusIdeal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.TorsionSubschemes.JacobianTorsionBasisLocusClopen
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.RelativeGroupLaw.JacobianTorsionBasisLocusBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.LineBundleOfMorphism
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.LineBundles.JacobianSectionBasisPullback
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.ClosedSubschemeDeterminedByForms
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjPresentation.SectionBasisPullback
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GeometricProperties.SmoothIrreducibleFibresOpen
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.BaseChangeComposition
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.GroupLawExistence.JacobianGroupLawOfSmoothProjective
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Projective.ProductClosedImmersionPoints
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.FramedPolarised.HilbertPointOfFrame
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.FramedPolarised.EmptyWithoutHilbertPolynomial
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ClosedImmersions.FactorizationIdeal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.FramedPolarised.NonemptyOverZeroRing
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjPresentation.IsoOfSameMorphism
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjPresentation.TransportIso
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjPresentation.UniqueUpToUnit
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjPresentation.Pullback
 section
 namespace FermatProofs.S_AlgebraicGeometry_HilbertFunctor_exists_closedImmersion_flat_lfp_forall_mem_iff_of_point_hilbertFunctionOf
 attribute [-instance] AlgebraicGeometry.OModulePresheaf.isScalarTower AlgebraicGeometry.Scheme.OrderedAffineCover.instLinearOrder AlgebraicGeometry.OModulePresheaf.module AlgebraicGeometry.Scheme.OrderedAffineCover.instFintype AlgebraicGeometry.Scheme.OrderedAffineCover.instFintypeIdx AlgebraicGeometry.OModulePresheaf.addCommGroup AlgebraicGeometry.Scheme.OrderedAffineCover.instDecidableEqIdx AlgebraicGeometry.OModulePresheaf.moduleSections TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free AlgebraicGeometry.ProjSpace.twistObj.addCommGroup AlgebraicGeometry.ProjSpace.twistFam.module AlgebraicGeometry.ProjSpace.twistObj.module AlgebraicGeometry.ProjSpace.twistObj.moduleSections AlgebraicGeometry.ProjSpace.twistFam.addCommGroup ProjSpaceCech.GradedModule.H.module
@@ -208,7 +173,7 @@ theorem solution
   have hcast : ∀ e : ℕ, m ≤ e → ((hilbertFunctionOf n P m e : ℕ) : ℚ) = P.eval (e : ℚ) := by
     intro e he
     have hPe := hd₁ e (le_trans hm₁ he)
-    simp only [hilbertFunctionOf, if_neg (not_lt.mpr he)]
+    simp only [hilbertFunctionOf, ite_eq_right (not_lt.mpr he)]
     rw [← hPe, Int.floor_natCast, Int.toNat_natCast]
 
   have hgen : ∀ (A : Type) [CommRing A] (p : Point A n (hilbertFunctionOf n P m)),
@@ -264,12 +229,12 @@ theorem solution
             refine Submodule.mem_map.mpr ⟨f, ?_, ?_⟩
             · rw [MvPolynomial.mem_restrictTotalDegree]
               exact ((MvPolynomial.mem_homogeneousSubmodule m f).mp (hSm ▸ hf)).totalDegree_le
-            · rw [homogeneousComponent_of_mem (hSm ▸ hf), if_pos rfl]
+            · rw [homogeneousComponent_of_mem (hSm ▸ hf), ite_eq_left rfl]
           · rintro f ⟨g, -, rfl⟩
             rw [hSm]; exact homogeneousComponent_mem m g
         rw [h2]; exact h1.map _
-      haveI : Module.Finite A Sm := Module.Finite.iff_fg.mpr hSmfg
-      haveI : Module.Projective A (Sm ⧸ Km) := by rw [hKm, hSm]; exact p.projective_piece m
+      have : Module.Finite A Sm := Module.Finite.iff_fg.mpr hSmfg
+      have : Module.Projective A (Sm ⧸ Km) := by rw [hKm, hSm]; exact p.projective_piece m
 
       have hKmfg : Km.FG := by
         obtain ⟨s, hs⟩ := Module.projective_lifting_property Km.mkQ LinearMap.id (Submodule.mkQ_surjective Km)
@@ -384,7 +349,7 @@ theorem solution
         rw [h0, map_zero]
       · intro h0
         rw [h0, map_zero])
-    haveI : IsClosedImmersion ι := hι
+    have : IsClosedImmersion ι := hι
     have h𝓘 := sheafOf_spec n A p.I
     have hK5 : sheafOf n A p.I = ι.ker := by
       refine AlgebraicGeometry.ProjSpace.eq_ker_of_ideal_basicOpen_eq_span_of_isClosedImmersion n A Z ι hι m (sheafOf n A p.I) ?_
@@ -392,7 +357,7 @@ theorem solution
       rw [h𝓘 i, hp]
     have hle : ι.ker ≤ (Phi n _ A p).2.ker := by
       dsimp [Phi]; rw [Scheme.IdealSheafData.ker_subschemeι, hK5]
-    haveI : IsIso (IsClosedImmersion.lift ι (Phi n _ A p).2 hle) :=
+    have : IsIso (IsClosedImmersion.lift ι (Phi n _ A p).2 hle) :=
       IsClosedImmersion.isIso_lift ι (Phi n _ A p).2 (by dsimp [Phi]; rw [Scheme.IdealSheafData.ker_subschemeι, hK5])
     exact ⟨p, asIso (IsClosedImmersion.lift ι (Phi n _ A p).2 hle), IsClosedImmersion.lift_fac _ _ _⟩
   ·
@@ -488,12 +453,12 @@ theorem solution
       ∀ s : ↥(Spec (CommRingCat.of R)), IsPreirreducible (f.base ⁻¹' {s} : Set ↥A)) ∧
     (Smooth (pullback.fst f f ≫ f) ∧ QuasiCompact (pullback.fst f f ≫ f) ∧ IsIntegral (pullback f f) ∧
       ∀ s : ↥(Spec (CommRingCat.of R)), IsPreirreducible ((pullback.fst f f ≫ f).base ⁻¹' {s} : Set ↥(pullback f f))) := by
-  haveI : Smooth f := hA.smooth
-  haveI : IsProper f := hA.proper
-  haveI : GeometricallyIntegral f := hA.geometricallyIntegral_of_commRing
-  haveI : IsIntegral A := GeometricallyIntegral.isIntegral_of_isLocallyNoetherian f
-  haveI : IsLocallyNoetherian A := LocallyOfFiniteType.isLocallyNoetherian f
-  haveI : IsIntegral (pullback f f) := inferInstance
+  have : Smooth f := hA.smooth
+  have : IsProper f := hA.proper
+  have : GeometricallyIntegral f := hA.geometricallyIntegral_of_commRing
+  have : IsIntegral A := GeometricallyIntegral.isIntegral_of_isLocallyNoetherian f
+  have : IsLocallyNoetherian A := LocallyOfFiniteType.isLocallyNoetherian f
+  have : IsIntegral (pullback f f) := inferInstance
   have hirrA : ∀ s : ↥(Spec (CommRingCat.of R)), IsIrreducible (f.base ⁻¹' {s} : Set ↥A) :=
     fun s => f.isIrreducible_preimage f.isOpenMap isIrreducible_singleton
   have hirr : ∀ s : ↥(Spec (CommRingCat.of R)),
@@ -548,7 +513,7 @@ theorem solution
     (GoodReductionJacobian.AbelianSchemePropertyBundle.isIntegral_and_isPreirreducible_fibre_of_isDomain L' hA').1.2.2.1
   refine ⟨hA'.smooth, inferInstance, ?_, ⟨L'⟩⟩
 
-  haveI : Smooth f := hA.smooth
+  have : Smooth f := hA.smooth
   let s' : ↥(Spec (CommRingCat.of k)) := IsLocalRing.closedPoint k
   have h := AlgebraicGeometry.topologicalKrullDim_preimage_pullback_snd_eq_of_smooth_of_isConnected x f
     hA.connectedFibres g hdim s'
@@ -597,7 +562,7 @@ theorem solution
   classical
 
   set e : (Scheme.Modules.pullback (𝟙 X)).obj M ⟶ M := (Scheme.Modules.pullbackId X).hom.app M with he
-  haveI : IsIso e := by rw [he]; show IsIso ((Scheme.Modules.pullbackId X).app M).hom; infer_instance
+  have : IsIso e := by rw [he]; show IsIso ((Scheme.Modules.pullbackId X).app M).hom; infer_instance
   have hcomp : (Scheme.Modules.pullbackPushforwardAdjunction (𝟙 X)).unit.app M ≫
       (Scheme.Modules.pushforward (𝟙 X)).map e = (Scheme.Modules.pushforwardId X).inv.app M := by
     have h0 := Scheme.Modules.conjugateEquiv_pullbackId_hom X
@@ -659,7 +624,7 @@ theorem solution
       (L.mul (t' ≫ Spec.map (CommRingCat.ofHom φ))
         ⟨x.1 ≫ gA, by rw [Category.assoc, hgA.w, ← Category.assoc, x.2]⟩
         ⟨y.1 ≫ gA, by rw [Category.assoc, hgA.w, ← Category.assoc, y.2]⟩).1 := by
-  letI : Algebra R R' := φ.toAlgebra
+  let : Algebra R R' := φ.toAlgebra
   have hgA' : IsPullback gA f' f (Spec.map (CommRingCat.ofHom (algebraMap R R'))) := hgA
   obtain ⟨L₁, hmul, hone₁, -⟩ := GoodReductionJacobian.RelativeGroupLaw.exists_forall_mul_comp_eq_of_isPullback f f' gA hgA' L
 
@@ -820,13 +785,13 @@ noncomputable def sectionToProj {R : Type} [CommRing R] (s : Spec (CommRingCat.o
 
 theorem sectionToProj_π {R : Type} [CommRing R] (s : Spec (CommRingCat.of R) ⟶ C.W₀) (j : Fin (2 * g + 1)) :
     C.sectionToProj s j ≫ ProjSpace.π R N = 𝟙 _ := by
-  letI : Algebra B R := (C.β s).toAlgebra
+  let : Algebra B R := (C.β s).toAlgebra
   exact (AlgebraicGeometry.ProjSpace.isPullback_map B R N).lift_snd _ _ _
 
 theorem sectionToProj_map {R : Type} [CommRing R] (s : Spec (CommRingCat.of R) ⟶ C.W₀) (j : Fin (2 * g + 1)) :
     letI : Algebra B R := (C.β s).toAlgebra
     C.sectionToProj s j ≫ ProjSpace.map B R N = s ≫ C.prY j := by
-  letI : Algebra B R := (C.β s).toAlgebra
+  let : Algebra B R := (C.β s).toAlgebra
   exact (AlgebraicGeometry.ProjSpace.isPullback_map B R N).lift_fst _ _ _
 
 theorem β_comp {R R' : Type} [CommRing R] [CommRing R'] (ψ : R →+* R') (s : Spec (CommRingCat.of R) ⟶ C.W₀) :
@@ -847,7 +812,7 @@ theorem exists_cmp {R R' : Type} [CommRing R] [CommRing R'] (ψ : R →+* R') (s
     ∃ e : C.Z (Spec.map (CommRingCat.ofHom ψ) ≫ s) ⟶ C.Z s,
       IsPullback e (C.f (Spec.map (CommRingCat.ofHom ψ) ≫ s)) (C.f s) (Spec.map (CommRingCat.ofHom ψ)) ∧
       e ≫ C.ι s = C.ι (Spec.map (CommRingCat.ofHom ψ) ≫ s) ≫ ProjSpace.map R R' N := by
-  letI : Algebra R R' := ψ.toAlgebra
+  let : Algebra R R' := ψ.toAlgebra
   exact C.Map_baseChange₃ R R' (C.q s) (C.q _) (C.q_comp_I ψ s)
 
 theorem map_comp_map (A B' C' : Type) [CommRing A] [CommRing B'] [CommRing C'] [Algebra A B'] [Algebra B' C'] [Algebra A C']
@@ -863,10 +828,10 @@ theorem sectionToProj_comp {R R' : Type} [CommRing R] [CommRing R'] (ψ : R →+
     (j : Fin (2 * g + 1)) :
     letI : Algebra R R' := ψ.toAlgebra
     C.sectionToProj (Spec.map (CommRingCat.ofHom ψ) ≫ s) j ≫ ProjSpace.map R R' N = Spec.map (CommRingCat.ofHom ψ) ≫ C.sectionToProj s j := by
-  letI : Algebra R R' := ψ.toAlgebra
-  letI iB : Algebra B R := (C.β s).toAlgebra
-  letI iB' : Algebra B R' := (C.β (Spec.map (CommRingCat.ofHom ψ) ≫ s)).toAlgebra
-  haveI : IsScalarTower B R R' := IsScalarTower.of_algebraMap_eq (fun b => by
+  let : Algebra R R' := ψ.toAlgebra
+  let iB : Algebra B R := (C.β s).toAlgebra
+  let iB' : Algebra B R' := (C.β (Spec.map (CommRingCat.ofHom ψ) ≫ s)).toAlgebra
+  have : IsScalarTower B R R' := IsScalarTower.of_algebraMap_eq (fun b => by
     show (C.β (Spec.map (CommRingCat.ofHom ψ) ≫ s)) b = ψ ((C.β s) b)
     rw [β_comp]; rfl)
   apply (AlgebraicGeometry.ProjSpace.isPullback_map B R N).hom_ext
@@ -894,7 +859,7 @@ theorem sectionLiftIdeal_eq_bot_iff {R : Type} [CommRing R] (s : Spec (CommRingC
 
 theorem sectionLiftIdeal_comp {R R' : Type} [CommRing R] [CommRing R'] (ψ : R →+* R') (s : Spec (CommRingCat.of R) ⟶ C.W₀)
     (j : Fin (2 * g + 1)) : C.SectionLiftIdeal (Spec.map (CommRingCat.ofHom ψ) ≫ s) j = (C.SectionLiftIdeal s j).map ψ := by
-  letI : Algebra R R' := ψ.toAlgebra
+  let : Algebra R R' := ψ.toAlgebra
   apply ideal_eq_of_forall_le_ker_iff
   intro R'' _ χ
   have hcomap : (C.SectionLiftIdeal s j).map ψ ≤ RingHom.ker χ ↔ C.SectionLiftIdeal s j ≤ RingHom.ker (χ.comp ψ) := by
@@ -1095,8 +1060,8 @@ variable (hmul : ∀ {T : Scheme.{0}} (t' : T ⟶ Spec (CommRingCat.of R')) (x y
 include hmul in
 theorem one_comp_of_mul_comp {T : Scheme.{0}} (t' : T ⟶ Spec (CommRingCat.of R')) :
     (L'.one t').1 ≫ gA = (L.one (t' ≫ ι)).1 := by
-  letI := L.pointGroup (t' ≫ ι)
-  letI := L'.pointGroup t'
+  let := L.pointGroup (t' ≫ ι)
+  let := L'.pointGroup t'
   have hΦ : ∀ x y : SchemeHomOver t' f', pushAlong ι gA w (x * y) = pushAlong ι gA w x * pushAlong ι gA w y :=
     fun x y => Subtype.ext (hmul t' x y)
   have h1 : pushAlong ι gA w (1 : SchemeHomOver t' f') = 1 := by
@@ -1144,7 +1109,7 @@ include he in
 
 theorem liftedSection_baseChange (j : Fin (2 * g + 1)) :
     (C.zsec (Spec.map (CommRingCat.ofHom ψ) ≫ s) h₁' j).1 ≫ e = Spec.map (CommRingCat.ofHom ψ) ≫ (C.zsec s h₁ j).1 := by
-  letI : Algebra R R' := ψ.toAlgebra
+  let : Algebra R R' := ψ.toAlgebra
   rw [← cancel_mono (C.ι s), Category.assoc, he, ← Category.assoc, liftedSection_comp_eq_sectionToProj, Category.assoc, liftedSection_comp_eq_sectionToProj]
   exact C.sectionToProj_comp ψ s j
 
@@ -1341,7 +1306,7 @@ theorem U₄lin_comp {R' : Type} [CommRing R'] (ψ : R →+* R')
     (heι : letI : Algebra R R' := ψ.toAlgebra
       e ≫ C.ι s = C.ι (Spec.map (CommRingCat.ofHom ψ) ≫ s) ≫ ProjSpace.map R R' N) :
     C.U₄lin (Spec.map (CommRingCat.ofHom ψ) ≫ s) h₁' h₂' = (Spec.map (CommRingCat.ofHom ψ)).base ⁻¹' (C.U₄lin s h₁ h₂) := by
-  letI : Algebra R R' := ψ.toAlgebra
+  let : Algebra R R' := ψ.toAlgebra
   apply HNSol.set_eq_of_forall_range_comap_subset_iff
   intro R'' _ χ
   refine Iff.trans ?_ (range_comap_subset_preimage_iff ψ χ (C.U₄lin s h₁ h₂)).symm
@@ -1652,9 +1617,9 @@ theorem ptW_eq_iff_embedded {R : Type} [CommRing R] [Algebra B R] (X X' : Framed
     refine ⟨e₀, ?_, he₀, ?_, fun i => ?_⟩
     · rw [← X'.frame.toProj_π, ← Category.assoc, he₀, X.frame.toProj_π]
     · have h0 := (framedSec_eq_iff (B := B) X X' ⟨0, by omega⟩).mp (hy _)
-      simpa only [framedSecR, dif_pos] using h0
+      simpa only [framedSecR, dite_eq_left] using h0
     · have hi := (framedSec_eq_iff (B := B) X X' ⟨i.1 + 1, by omega⟩).mp (hy _)
-      simp only [framedSecR, Nat.add_eq_zero_iff, one_ne_zero, and_false, dif_neg, not_false_eq_true,
+      simp only [framedSecR, Nat.add_eq_zero_iff, one_ne_zero, and_false, dite_eq_right, not_false_eq_true,
         Nat.add_sub_cancel, Fin.eta] at hi
       exact hi
   · rintro ⟨e₀, -, he₀, h0, hP⟩
@@ -1674,8 +1639,8 @@ theorem framedSec_comp {R R' : Type} [CommRing R] [CommRing R'] [Algebra B R] [A
     (X : FramedPolarisedAbelianScheme g N n R) (X' : FramedPolarisedAbelianScheme g N n R')
     (h : FramedPolarisedAbelianScheme.IsPullback φ.toRingHom X X') (j : Fin (2 * g + 1)) :
     framedSec (B := B) X' j = Spec.map (CommRingCat.ofHom φ.toRingHom) ≫ framedSec (B := B) X j := by
-  letI : Algebra R R' := φ.toRingHom.toAlgebra
-  haveI : IsScalarTower B R R' := IsScalarTower.of_algebraMap_eq (fun b => (φ.commutes b).symm)
+  let : Algebra R R' := φ.toRingHom.toAlgebra
+  have : IsScalarTower B R R' := IsScalarTower.of_algebraMap_eq (fun b => (φ.commutes b).symm)
   obtain ⟨gA, hg, hmul, hP, -, hframe⟩ := h
 
   have hsec : framedSecR X' j ≫ gA = Spec.map (CommRingCat.ofHom φ.toRingHom) ≫ framedSecR X j := by
@@ -1728,7 +1693,7 @@ theorem subsingleton_of_framed (g N n : ℕ) (hP : ¬ ∃ (K : Type) (_ : Field 
         (Polynomial.C ((N : ℚ) + 1) * Polynomial.X ^ g).eval (d : ℚ))
     (R : Type) [CommRing R] (X : FramedPolarisedAbelianScheme g N n R) : Subsingleton R := by
   by_contra hR
-  haveI : Nontrivial R := not_subsingleton_iff_nontrivial.mp hR
+  have : Nontrivial R := not_subsingleton_iff_nontrivial.mp hR
   exact (AlgebraicGeometry.FramedPolarisedAbelianScheme.isEmpty_of_not_exists_hilbertPolynomial g N n hP R).false X
 
 theorem holeE (g N n : ℕ) (B : Type) [CommRing B] (hP : ¬ ∃ (K : Type) (_ : Field K) (I : Ideal (MvPolynomial (Fin (N + 1)) K)),
@@ -1762,18 +1727,18 @@ theorem holeE (g N n : ℕ) (B : Type) [CommRing B] (hP : ¬ ∃ (K : Type) (_ :
     haveI : IsEmpty ↥(Spec (CommRingCat.of R)) := inferInstanceAs (IsEmpty (PrimeSpectrum R))
     exact ⟨(isInitialOfIsEmpty (X := Spec (CommRingCat.of R))).to _, (isInitialOfIsEmpty (X := Spec (CommRingCat.of R))).hom_ext _ _⟩
   · intro R _ _ h _
-    haveI : IsEmpty ↥(Spec (CommRingCat.of R)) := Function.isEmpty h.base
-    haveI : Subsingleton R := by
+    have : IsEmpty ↥(Spec (CommRingCat.of R)) := Function.isEmpty h.base
+    have : Subsingleton R := by
       by_contra hR
-      haveI : Nontrivial R := not_subsingleton_iff_nontrivial.mp hR
+      have : Nontrivial R := not_subsingleton_iff_nontrivial.mp hR
       exact (‹IsEmpty ↥(Spec (CommRingCat.of R))›).false (Nonempty.some (inferInstance : Nonempty (PrimeSpectrum R)))
     obtain ⟨X⟩ := AlgebraicGeometry.FramedPolarisedAbelianScheme.nonempty_of_subsingleton g N n R
     exact ⟨X, (isInitialOfIsEmpty (X := Spec (CommRingCat.of R))).hom_ext _ _⟩
   · intro R _ _ X X'
-    haveI : Subsingleton R := subsingleton_of_framed g N n hP R X
-    haveI hE : IsEmpty ↥(Spec (CommRingCat.of R)) := inferInstanceAs (IsEmpty (PrimeSpectrum R))
-    haveI hA : IsEmpty ↥X.A := Function.isEmpty X.f.base
-    haveI hA' : IsEmpty ↥X'.A := Function.isEmpty X'.f.base
+    have : Subsingleton R := subsingleton_of_framed g N n hP R X
+    have hE : IsEmpty ↥(Spec (CommRingCat.of R)) := inferInstanceAs (IsEmpty (PrimeSpectrum R))
+    have hA : IsEmpty ↥X.A := Function.isEmpty X.f.base
+    have hA' : IsEmpty ↥X'.A := Function.isEmpty X'.f.base
     refine iff_of_true ((isInitialOfIsEmpty (X := Spec (CommRingCat.of R))).hom_ext _ _) ?_
     let e₀ : X.A ≅ X'.A :=
       { hom := (isInitialOfIsEmpty (X := X.A)).to _
@@ -1784,8 +1749,8 @@ theorem holeE (g N n : ℕ) (B : Type) [CommRing B] (hP : ¬ ∃ (K : Type) (_ :
       (isInitialOfIsEmpty (X := Spec (CommRingCat.of R))).hom_ext _ _, fun i => ?_⟩
     exact (isInitialOfIsEmpty (X := Spec (CommRingCat.of R))).hom_ext _ _
   · intro R R' _ _ _ _ φ X X' _
-    haveI : Subsingleton R' := subsingleton_of_framed g N n hP R' X'
-    haveI : IsEmpty ↥(Spec (CommRingCat.of R')) := inferInstanceAs (IsEmpty (PrimeSpectrum R'))
+    have : Subsingleton R' := subsingleton_of_framed g N n hP R' X'
+    have : IsEmpty ↥(Spec (CommRingCat.of R')) := inferInstanceAs (IsEmpty (PrimeSpectrum R'))
     exact (isInitialOfIsEmpty (X := Spec (CommRingCat.of R'))).hom_ext _ _
 
 end HNSol
@@ -1801,14 +1766,14 @@ theorem isImmersion_locallyOfFiniteType_quasiCompact_comp {B : Type} [CommRing B
     IsImmersion (j₄ ≫ j₃ ≫ j₂ ≫ j₁ ≫ jW) ∧ LocallyOfFiniteType (j₄ ≫ j₃ ≫ j₂ ≫ j₁ ≫ jW) ∧
       QuasiCompact (j₄ ≫ j₃ ≫ j₂ ≫ j₁ ≫ jW) := by
 
-  haveI : IsLocallyNoetherian (Proj (MvPolynomial.homogeneousSubmodule (Fin (M + 1)) B)) :=
+  have : IsLocallyNoetherian (Proj (MvPolynomial.homogeneousSubmodule (Fin (M + 1)) B)) :=
     LocallyOfFiniteType.isLocallyNoetherian (ProjSpace.π B M)
-  haveI : IsLocallyNoetherian W₀ := LocallyOfFiniteType.isLocallyNoetherian jW
-  haveI : IsLocallyNoetherian C₁ := LocallyOfFiniteType.isLocallyNoetherian j₁
-  haveI : IsLocallyNoetherian V₁ := LocallyOfFiniteType.isLocallyNoetherian j₂
-  haveI : IsLocallyNoetherian C₂ := LocallyOfFiniteType.isLocallyNoetherian j₃
-  haveI : QuasiCompact j₄ := inferInstance
-  haveI : QuasiCompact j₂ := inferInstance
+  have : IsLocallyNoetherian W₀ := LocallyOfFiniteType.isLocallyNoetherian jW
+  have : IsLocallyNoetherian C₁ := LocallyOfFiniteType.isLocallyNoetherian j₁
+  have : IsLocallyNoetherian V₁ := LocallyOfFiniteType.isLocallyNoetherian j₂
+  have : IsLocallyNoetherian C₂ := LocallyOfFiniteType.isLocallyNoetherian j₃
+  have : QuasiCompact j₄ := inferInstance
+  have : QuasiCompact j₂ := inferInstance
   exact ⟨inferInstance, inferInstance, inferInstance⟩
 
 end HNSol
@@ -1899,7 +1864,7 @@ theorem fpt_ideal_eq_map_of_isPullback (R R' : Type) [CommRing R] [CommRing R'] 
     (Xf : FramedPolarisedAbelianScheme g N n R) (Xf' : FramedPolarisedAbelianScheme g N n R')
     (hX : FramedPolarisedAbelianScheme.IsPullback φ.toRingHom Xf Xf') :
     (associatedPoint₂ P m n hFH R' Xf').I = Ideal.map (MvPolynomial.map φ.toRingHom) (associatedPoint₂ P m n hFH R Xf).I := by
-  letI : Algebra R R' := φ.toRingHom.toAlgebra
+  let : Algebra R R' := φ.toRingHom.toAlgebra
   obtain ⟨y, hy⟩ := C.ptH_map R R' φ.toRingHom (associatedPoint₂ P m n hFH R Xf)
   rw [← hy]
   congr 1
@@ -2064,7 +2029,7 @@ theorem groupLaw_ptW {T : Scheme.{0}} (t' : T ⟶ Spec (CommRingCat.of R))
   show (C.zsec (C.ptW F X).1 (C.exists_lift_sectionToProj_ptW F X) 0).1 ≫ _ = _
   rw [liftedSection_ptW_eq, Category.assoc, Iso.inv_hom_id, Category.comp_id]
   unfold secX
-  rw [dif_pos (Fin.val_zero _)]
+  rw [dite_eq_left (Fin.val_zero _)]
 
 theorem h₃_ptW :
     C.I₃ (C.ptW F X).1 (C.exists_lift_sectionToProj_ptW F X) (C.h₂_ptW F X) n = ⊥ := by
@@ -2087,7 +2052,7 @@ theorem h₃_ptW :
     show (C.zsec (C.ptW F X).1 (C.exists_lift_sectionToProj_ptW F X) ⟨i.1 + 1, by omega⟩).1 ≫ _ = _
     rw [liftedSection_ptW_eq, Category.assoc, Iso.inv_hom_id, Category.comp_id]
     unfold secX
-    rw [dif_neg (Nat.succ_ne_zero _)]
+    rw [dite_eq_right (Nat.succ_ne_zero _)]
     congr 2
   rw [nsmul_coe_congr X.L hid n _ (X.P i) hP, one_coe_congr X.L hid]
   exact congrArg Subtype.val (X.P_torsion i)
@@ -2210,7 +2175,7 @@ theorem h₄_ptW {n : ℕ} (F : C.FramedPt n) {R : Type} [CommRing R] [Algebra B
     show (C.zsec (C.ptW F X).1 (C.exists_lift_sectionToProj_ptW F X) ⟨i.1 + 1, by omega⟩).1 ≫ _ = _
     rw [liftedSection_ptW_eq, Category.assoc, Iso.inv_hom_id, Category.comp_id]
     unfold secX
-    rw [dif_neg (Nat.succ_ne_zero _)]
+    rw [dite_eq_right (Nat.succ_ne_zero _)]
     congr 2
   have hlev : C.U₄lev (C.ptW F X).1 (C.exists_lift_sectionToProj_ptW F X) (C.h₂_ptW F X) n = Set.univ := by
     have key := GoodReductionJacobian.RelativeGroupLaw.setOf_finComb_injective_and_forall_torsion_exists_baseChange_eq_preimage
@@ -2296,13 +2261,13 @@ theorem solution
     @AlgebraicGeometry.ProjSpace.exists_iso_comp_eq_of_isClosedImmersion_of_forall_app_awayToSection_eq_zero_iff A _ N m Z Z' ι ι' hι hι'
   let F : C.FramedPt n := C.framedPt (Polynomial.C ((N : ℚ) + 1) * Polynomial.X ^ g) m n (hFH m (le_max_right _ _)) hΦ5 hLiftUniqueness
   obtain ⟨H, C₂, V₁, C₁, j₄, j₃, j₂, j₁, ho₄, hc₃, ho₂, hc₁, hchain⟩ := C.exists_chain n hn
-  haveI := ho₄; haveI := hc₃; haveI := ho₂; haveI := hc₁; haveI := hjW
+  have := ho₄; have := hc₃; have := ho₂; have := hc₁; have := hjW
   obtain ⟨hImm, hLFT, hQC⟩ := HNSol.isImmersion_locallyOfFiniteType_quasiCompact_comp (B := B) j₄ j₃ j₂ j₁ jW
 
   have hnR : ∀ (R : Type) [CommRing R] [Algebra B R], IsUnit ((n : ℕ) : R) := fun R _ _ => by
     simpa only [map_natCast] using hn.map (algebraMap B R)
 
-  haveI hmono : Mono (j₄ ≫ j₃ ≫ j₂ ≫ j₁) := by infer_instance
+  have hmono : Mono (j₄ ≫ j₃ ≫ j₂ ≫ j₁) := by infer_instance
 
   have hpt : ∀ (R : Type) [CommRing R] [Algebra B R] (X : FramedPolarisedAbelianScheme g N n R),
       ∃ h : Spec (CommRingCat.of R) ⟶ H, h ≫ j₄ ≫ j₃ ≫ j₂ ≫ j₁ = (C.ptW F X).1 :=

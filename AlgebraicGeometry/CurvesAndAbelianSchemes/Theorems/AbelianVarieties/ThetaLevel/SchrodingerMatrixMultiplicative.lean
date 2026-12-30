@@ -19,7 +19,7 @@ theorem schrod_single (z : Heis δ d) (y x : LevelGroupAuxType δ) :
   rw [schrod_apply]
   by_cases hx : x = y + z.h
   · subst hx
-    rw [if_pos rfl, thetaChar, add_sub_cancel_right, Pi.single_eq_same, mul_one]
+    rw [ite_eq_left rfl, thetaChar, add_sub_cancel_right, Pi.single_eq_same, mul_one]
   · have : x - z.h ≠ y := fun h' => hx (by rw [← h']; abel)
     simp [this, hx]
 
@@ -30,8 +30,8 @@ theorem schrodMat_eq_submatrix (hω : ω ^ (2 * d) = 1) {n : ℕ} (e : Fin n ≃
   rw [Matrix.submatrix_apply, LinearMap.toMatrix_apply, Pi.basisFun_repr, Pi.basisFun_apply, schrod_single,
     schrodMat_apply]
   by_cases hij : e i = e j + z.h
-  · rw [if_pos hij, if_pos hij, omegaPow_add d B ω hω]
-  · rw [if_neg hij, if_neg hij]
+  · rw [ite_eq_left hij, ite_eq_left hij, omegaPow_add d B ω hω]
+  · rw [ite_eq_right hij, ite_eq_right hij]
 
 end SchrodingerRepresentation.HeisHom
 

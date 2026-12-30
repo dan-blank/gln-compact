@@ -1,9 +1,3 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawKernel
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.EndomorphismExtension
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawAction
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Etale.OfUnramifiedStandardSmooth
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GroupSchemeQuotients.JacobianAffineUnramifiedSlice
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Morphisms.FinitePresentationOverNoetherian
@@ -35,7 +29,7 @@ variable {R : Type u} [CommRing R] {G : Scheme.{u}} {f : G ⟶ Spec (CommRingCat
 theorem inv_natural (L : RelativeGroupLaw R f) {T T' : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R))
     (t' : T' ⟶ Spec (CommRingCat.of R)) (ψ : T' ⟶ T) (hψ : ψ ≫ t = t') (x : SchemeHomOver t f) :
     GoodReductionJacobian.schemeHomOverComp ψ hψ (L.inv t x) = L.inv t' (GoodReductionJacobian.schemeHomOverComp ψ hψ x) := by
-  letI := L.pointGroup t'
+  let := L.pointGroup t'
   have h : L.mul t' (GoodReductionJacobian.schemeHomOverComp ψ hψ (L.inv t x))
       (GoodReductionJacobian.schemeHomOverComp ψ hψ x) = L.one t' := by
     rw [← L.mul_natural, L.inv_mul_cancel, L.one_natural]
@@ -60,7 +54,7 @@ theorem hom_one
           (NeronModelInfra.schemeHomOverComp y (⟨i, rfl⟩ : SchemeHomOver (i ≫ f) f)))
     {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) :
     NeronModelInfra.schemeHomOverComp (LN.one t) (⟨i, rfl⟩ : SchemeHomOver (i ≫ f) f) = L.one t := by
-  letI := L.pointGroup t
+  let := L.pointGroup t
   have h := hi t (LN.one t) (LN.one t)
   rw [LN.one_mul] at h
 
@@ -78,7 +72,7 @@ theorem hom_inv
     {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (n : SchemeHomOver t (i ≫ f)) :
     NeronModelInfra.schemeHomOverComp (LN.inv t n) (⟨i, rfl⟩ : SchemeHomOver (i ≫ f) f) =
       L.inv t (NeronModelInfra.schemeHomOverComp n (⟨i, rfl⟩ : SchemeHomOver (i ≫ f) f)) := by
-  letI := L.pointGroup t
+  let := L.pointGroup t
   have h := hi t (LN.inv t n) n
   rw [LN.inv_mul_cancel, hom_one L i LN hi] at h
   exact eq_inv_of_mul_eq_one_left (G := SchemeHomOver t f) h.symm
@@ -190,7 +184,7 @@ theorem solution
       show b ≫ pullback.snd (i ≫ f) f ≫ f = a ≫ pullback.snd (i ≫ f) f ≫ f
       rw [← Category.assoc, ← hs, Category.assoc]
     rw [comp_action' L i a t rfl, comp_action' L i b t hbt] at ht
-    letI := L.pointGroup t
+    let := L.pointGroup t
     have hx : (⟨b ≫ pullback.snd (i ≫ f) f, by rw [← hbt, Category.assoc]⟩ : SchemeHomOver t f) =
         ⟨a ≫ pullback.snd (i ≫ f) f, by rw [Category.assoc]⟩ := Subtype.ext hs.symm
     rw [hx] at ht
@@ -229,7 +223,7 @@ theorem solution
         show _ ≫ pullback.snd (i ≫ f) f ≫ f = t
         rw [← Category.assoc, pullback.lift_snd, Category.assoc, L.action_over]
       rw [comp_action' L i _ t hsrc]
-      letI := L.pointGroup t
+      let := L.pointGroup t
       have key : L.mul t (NeronModelInfra.schemeHomOverComp (LN.inv t n) ⟨i, rfl⟩)
           (L.mul t (NeronModelInfra.schemeHomOverComp n ⟨i, rfl⟩) x) = x := by
         rw [hom_inv L i LN hi, ← L.mul_assoc, L.inv_mul_cancel, L.one_mul]
@@ -334,12 +328,12 @@ lemma isUnramifiedAt_of_formallyUnramified_stalkMap {x : X} (U : Y.Opens)
     (H : (f.stalkMap x).hom.FormallyUnramified) :
     letI := (f.appLE U V hVU).hom.toAlgebra
     Algebra.IsUnramifiedAt Γ(Y, U) (hV.primeIdealOf ⟨x, hx⟩).asIdeal := by
-  letI := (f.appLE U V hVU).hom.toAlgebra
+  let := (f.appLE U V hVU).hom.toAlgebra
   let p := (hU.primeIdealOf ⟨f x, hVU hx⟩).asIdeal
   let q := (hV.primeIdealOf ⟨x, hx⟩).asIdeal
   have : q.LiesOver p :=
     ⟨congr($(IsAffineOpen.comap_primeIdealOf_appLE U hU V hV hVU hx).1).symm⟩
-  letI := Localization.AtPrime.algebraOfLiesOver p q
+  let := Localization.AtPrime.algebraOfLiesOver p q
   have h1 : Algebra.FormallyUnramified (Localization.AtPrime p) (Localization.AtPrime q) := by
     rw [← RingHom.formallyUnramified_algebraMap]
     exact (RingHom.FormallyUnramified.respectsIso.arrow_mk_iso_iff
@@ -410,7 +404,7 @@ theorem solution
     exact (hV₃.primeIdealOf ⟨x, hxr⟩).isPrime.ne_top this
   have hxt : x ∈ X.basicOpen t := mem_basicOpen_of_not_mem hV₃ hxr t htx
   have hV₄ : IsAffineOpen (X.basicOpen t) := hV₃.basicOpen t
-  haveI := hV₃.isLocalization_basicOpen t
+  have := hV₃.isLocalization_basicOpen t
 
   have hT : (((φ ≫ fY).appLE U' (X.basicOpen t) ((X.basicOpen_le t).trans e₃)).hom)
       |>.IsStandardSmoothOfRelativeDimension n := by
@@ -831,9 +825,9 @@ theorem main [IsAlgClosed k] (f : G ⟶ Spec (CommRingCat.of k)) [LocallyOfFinit
   let piece : KP → (P f i j').Opens := fun n => (transl LN j' n.1 n.2) ⁻¹ᵁ W
   have exists_opens_agree_mem : ∀ n : KP, Etale ((piece n).ι ≫ act L i j') := by
     intro n
-    haveI := isIso_transl LN j' n.1 n.2
+    have := isIso_transl LN j' n.1 n.2
     have hn' : (n.1 ≫ i) ≫ f = 𝟙 _ := by rw [Category.assoc]; exact n.2
-    haveI := isIso_ltrans L (n.1 ≫ i) hn'
+    have := isIso_ltrans L (n.1 ≫ i) hn'
     have hTa := transl_comp_act L LN j' hi n.1 n.2
     have ha : act L i j' = transl LN j' n.1 n.2 ≫ act L i j' ≫ CategoryTheory.inv (ltrans L (n.1 ≫ i) hn') := by
       rw [← Category.assoc, hTa, Category.assoc, IsIso.hom_inv_id, Category.comp_id]
@@ -863,7 +857,7 @@ theorem main [IsAlgClosed k] (f : G ⟶ Spec (CommRingCat.of k)) [LocallyOfFinit
     rw [← Scheme.Hom.comp_apply, hsec]; exact hzW
 
   have hle : pullback.snd (i ≫ f) (j' ≫ f) ⁻¹ᵁ S₀ ≤ V := by
-    haveI : JacobsonSpace (P f i j') := LocallyOfFiniteType.jacobsonSpace (tP f i j')
+    have : JacobsonSpace (P f i j') := LocallyOfFiniteType.jacobsonSpace (tP f i j')
     intro z hz
     by_contra hzV
     obtain ⟨z₀, ⟨hz₀, hz₀V⟩, hz₀c⟩ := nonempty_inter_closedPoints (X := P f i j')
@@ -979,20 +973,20 @@ theorem solution
           ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i) := by
   obtain ⟨hhg, S', j', eS, heS, hS'aff, hS'sm, hunr⟩ :=
     GoodReductionJacobian.RelativeGroupLaw.exists_affine_formallyUnramified_stalkMap_action_one k f L g i LN h hi
-  haveI := hS'aff
-  haveI := hS'sm
-  haveI : Smooth f := SmoothOfRelativeDimension.smooth g f
-  haveI : Smooth (j' ≫ f) := SmoothOfRelativeDimension.smooth (g - h) (j' ≫ f)
-  haveI : LocallyOfFiniteType f := inferInstance
-  haveI : LocallyOfFiniteType (j' ≫ f) := inferInstance
+  have := hS'aff
+  have := hS'sm
+  have : Smooth f := SmoothOfRelativeDimension.smooth g f
+  have : Smooth (j' ≫ f) := SmoothOfRelativeDimension.smooth (g - h) (j' ≫ f)
+  have : LocallyOfFiniteType f := inferInstance
+  have : LocallyOfFiniteType (j' ≫ f) := inferInstance
 
-  haveI : MorphismProperty.IsStableUnderBaseChange (@SmoothOfRelativeDimension h) :=
+  have : MorphismProperty.IsStableUnderBaseChange (@SmoothOfRelativeDimension h) :=
     smoothOfRelativeDimension_isStableUnderBaseChange h
-  haveI hsnd : SmoothOfRelativeDimension h (pullback.snd (i ≫ f) (j' ≫ f)) :=
+  have hsnd : SmoothOfRelativeDimension h (pullback.snd (i ≫ f) (j' ≫ f)) :=
     MorphismProperty.pullback_snd (P := @SmoothOfRelativeDimension h) _ _ inferInstance
   have hX : SmoothOfRelativeDimension (h + (g - h)) (pullback.snd (i ≫ f) (j' ≫ f) ≫ (j' ≫ f)) := inferInstance
   rw [Nat.add_sub_cancel' hhg] at hX
-  haveI := hX
+  have := hX
   have hφ : (pullback.map (i ≫ f) (j' ≫ f) (i ≫ f) f (𝟙 N) j' (𝟙 _)
           ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i) ≫ f =
         pullback.snd (i ≫ f) (j' ≫ f) ≫ (j' ≫ f) := by
@@ -1027,8 +1021,8 @@ theorem solution
     obtain ⟨ι', hι'⟩ : ∃ ι' : pullback (i ≫ f) (((Scheme.Opens.ι S) ≫ j') ≫ f) ⟶ ↑(pullback.snd (i ≫ f) (j' ≫ f) ⁻¹ᵁ S₀),
         ι' ≫ (pullback.snd (i ≫ f) (j' ≫ f) ⁻¹ᵁ S₀).ι = m :=
       ⟨_, IsOpenImmersion.lift_fac _ _ hm⟩
-    haveI : IsOpenImmersion (ι' ≫ (pullback.snd (i ≫ f) (j' ≫ f) ⁻¹ᵁ S₀).ι) := by rw [hι']; infer_instance
-    haveI : IsOpenImmersion ι' := IsOpenImmersion.of_comp ι' (pullback.snd (i ≫ f) (j' ≫ f) ⁻¹ᵁ S₀).ι
+    have : IsOpenImmersion (ι' ≫ (pullback.snd (i ≫ f) (j' ≫ f) ⁻¹ᵁ S₀).ι) := by rw [hι']; infer_instance
+    have : IsOpenImmersion ι' := IsOpenImmersion.of_comp ι' (pullback.snd (i ≫ f) (j' ≫ f) ⁻¹ᵁ S₀).ι
     have heq : pullback.map (i ≫ f) (((Scheme.Opens.ι S) ≫ j') ≫ f) (i ≫ f) f (𝟙 N) ((Scheme.Opens.ι S) ≫ j') (𝟙 _)
           ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i =
         ι' ≫ ((pullback.snd (i ≫ f) (j' ≫ f) ⁻¹ᵁ S₀).ι ≫
@@ -1088,15 +1082,15 @@ theorem isNoetherianRing_of_faithfullyFlat (A B : Type*) [CommRing A] [CommRing 
     [Module.FaithfullyFlat A B] [IsNoetherianRing B] : IsNoetherianRing A := by
   have hmono : StrictMono (Ideal.map (algebraMap A B)) :=
     Monotone.strictMono_of_injective (fun I J h => Ideal.map_mono h) Ideal.map_injective_of_faithfullyFlat
-  haveI : WellFoundedGT (Ideal B) := isNoetherian_iff'.mp (isNoetherianRing_iff.mp inferInstance)
-  haveI : WellFoundedGT (Ideal A) := hmono.wellFoundedGT
-  exact isNoetherianRing_iff.mpr (isNoetherian_iff'.mpr inferInstance)
+  have : WellFoundedGT (Ideal B) := _root_.isNoetherian_iff.mp (isNoetherianRing_iff.mp inferInstance)
+  have : WellFoundedGT (Ideal A) := hmono.wellFoundedGT
+  exact isNoetherianRing_iff.mpr (_root_.isNoetherian_iff.mpr inferInstance)
 
 theorem flat_pi {R : Type*} [CommRing R] {ι : Type*} [Finite ι] (S : ι → Type*) [∀ i, CommRing (S i)] [∀ i, Algebra R (S i)]
     [∀ i, Module.Flat R (S i)] : Module.Flat R (Π i, S i) := by
   classical
-  haveI := Fintype.ofFinite ι
-  haveI : Module.Flat R (DirectSum ι S) := Module.Flat.directSum_iff.mpr inferInstance
+  have := Fintype.ofFinite ι
+  have : Module.Flat R (DirectSum ι S) := Module.Flat.directSum_iff.mpr inferInstance
   exact Module.Flat.of_linearEquiv (DirectSum.linearEquivFunOnFintype R ι S).symm
 
 end NoethDesc
@@ -1109,7 +1103,7 @@ theorem solution
 
   have hc : IsCompact ((f ⁻¹ᵁ (V : Y.Opens) : X.Opens) : Set X) := f.isCompact_preimage V.2.isCompact
   obtain ⟨s, hs, hsU⟩ := isCompact_iff_finite_and_eq_biUnion_affineOpens.mp hc
-  haveI : Finite s := hs.to_subtype
+  have : Finite s := hs.to_subtype
   have hle : ∀ i : s, ((i : X.affineOpens) : X.Opens) ≤ f ⁻¹ᵁ (V : Y.Opens) := by
     intro i
     rw [hsU]
@@ -1118,16 +1112,16 @@ theorem solution
   let R := Γ(Y, (V : Y.Opens))
   let S : s → Type _ := fun i => Γ(X, ((i : X.affineOpens) : X.Opens))
   let φ : ∀ i : s, R →+* S i := fun i => (f.appLE (V : Y.Opens) ((i : X.affineOpens) : X.Opens) (hle i)).hom
-  letI : ∀ i : s, Algebra R (S i) := fun i => (φ i).toAlgebra
+  let : ∀ i : s, Algebra R (S i) := fun i => (φ i).toAlgebra
 
-  haveI : ∀ i : s, Module.Flat R (S i) := fun i => by
+  have : ∀ i : s, Module.Flat R (S i) := fun i => by
     have hflat : (φ i).Flat :=
       HasRingHomProperty.appLE (P := @AlgebraicGeometry.Flat) f (inferInstance : AlgebraicGeometry.Flat f) V i.1 (hle i)
     exact hflat
-  haveI : ∀ i : s, IsNoetherianRing (S i) := fun i => IsLocallyNoetherian.component_noetherian (i : X.affineOpens)
+  have : ∀ i : s, IsNoetherianRing (S i) := fun i => IsLocallyNoetherian.component_noetherian (i : X.affineOpens)
 
-  haveI : Module.Flat R (Π i : s, S i) := NoethDesc.flat_pi S
-  haveI : IsNoetherianRing (Π i : s, S i) := inferInstance
+  have : Module.Flat R (Π i : s, S i) := NoethDesc.flat_pi S
+  have : IsNoetherianRing (Π i : s, S i) := inferInstance
 
   have hsurj : Function.Surjective (PrimeSpectrum.comap (algebraMap R (Π i : s, S i))) := by
     intro 𝔭
@@ -1162,7 +1156,7 @@ theorem solution
     refine ⟨PrimeSpectrum.comap (Pi.evalRingHom (fun i : s => S i) ⟨i, hi⟩) 𝔮, ?_⟩
     rw [← hcomap, ← PrimeSpectrum.comap_comp_apply]
     rfl
-  haveI : Module.FaithfullyFlat R (Π i : s, S i) := Module.FaithfullyFlat.of_comap_surjective hsurj
+  have : Module.FaithfullyFlat R (Π i : s, S i) := Module.FaithfullyFlat.of_comap_surjective hsurj
   exact NoethDesc.isNoetherianRing_of_faithfullyFlat R (Π i : s, S i)
 end S_AlgebraicGeometry_isLocallyNoetherian_of_flat_of_surjective_of_quasiCompact
 end FermatProofs
@@ -1317,7 +1311,7 @@ variable (hi : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k)) (x y : S
 
 include hi in
 theorem inclusionPoint_one {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k)) : auxiliaryPoint i (LN.one t) = L.one t := by
-  letI := L.pointGroup t
+  let := L.pointGroup t
   have h := inclusionPoint_mul L i LN hi t (LN.one t) (LN.one t)
   rw [LN.one_mul] at h
 
@@ -1327,7 +1321,7 @@ theorem inclusionPoint_one {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k)) 
 include hi in
 theorem inclusionPoint_inv {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k)) (m : SchemeHomOver t (i ≫ f)) :
     auxiliaryPoint i (LN.inv t m) = L.inv t (auxiliaryPoint i m) := by
-  letI := L.pointGroup t
+  let := L.pointGroup t
   have h := inclusionPoint_mul L i LN hi t (LN.inv t m) m
   rw [LN.inv_mul_cancel, inclusionPoint_one L i LN hi] at h
 
@@ -1424,7 +1418,7 @@ theorem snd_mem_image_of_action_mem_image (V : Set ↥S) (x : ↥(pullback (i �
     have hn : pairNS i j n _ hs ≫ amap L i j = pullback.fst _ _ ≫ L.action i := by
       rw [← eq_pairNS i j (pullback.snd _ _) t rfl, pullback.condition]
     have hact := comp_action L i (pullback.fst (L.action i) (amap L i j)) t (by rw [Category.assoc] at hm; exact hm)
-    letI := L.pointGroup t
+    let := L.pointGroup t
 
     have key : L.mul t (L.inv t (auxiliaryPoint i m)) ⟨pairNS i j n _ hs ≫ amap L i j, by
         rw [pairLift_actionMap]; exact (L.mul t _ _).2⟩ =
@@ -1512,7 +1506,7 @@ theorem surjective_if : Surjective (i ≫ f) := by
 include LN in
 theorem nonempty_actionImageOpen [UniversallyOpen (amap L i j)] [Nonempty V.toScheme] : Nonempty (ActionImageOpen L i j V).toScheme := by
   obtain ⟨v⟩ := (inferInstance : Nonempty V.toScheme)
-  haveI := surjective_if i LN
+  have := surjective_if i LN
   obtain ⟨y, hy⟩ := (pullback.snd (i ≫ f) (j ≫ f)).surjective (V.ι.base v)
   have hyV : y ∈ NV (f := f) i j V := by
     show (pullback.snd (i ≫ f) (j ≫ f)).base y ∈ (V : Set ↥S)
@@ -1586,7 +1580,7 @@ theorem kernel_pair [IsClosedImmersion i] [UniversallyOpen (amap L i j)]
   have hr : r ≫ amap L i j = ((g₂ ≫ (NV (f := f) i j V).ι) ≫ pullback.snd _ _) ≫ j := by
     show pairNS i j (LN.mul t (LN.inv t n₂) n₁) _ hs₁ ≫ amap L i j = _
     rw [pairLift_mul_actionMap L i LN j hi, inclusionPoint_inv L i LN hi]
-    letI := L.pointGroup t
+    let := L.pointGroup t
     have e1 : (⟨pairNS i j n₁ _ hs₁ ≫ amap L i j, by rw [pairLift_actionMap]; exact (L.mul t _ _).2⟩ : SchemeHomOver t f) =
         L.mul t (auxiliaryPoint i n₂) ⟨((g₂ ≫ (NV (f := f) i j V).ι) ≫ pullback.snd _ _) ≫ j, by rw [Category.assoc]; exact hs₂⟩ := by
       rw [← key]; apply Subtype.ext; exact pairLift_actionMap L i j n₁ _ hs₁
@@ -1678,17 +1672,17 @@ theorem cover_descendedQuotientMap : cover L i j V ≫ descendedQuotientMap L i 
 
 include LN in
 theorem surjective_descendedQuotientMap [Surjective π] : Surjective (descendedQuotientMap L i LN hi j V hV π w) := by
-  haveI := surjective_if i LN
-  haveI := surjective_morphismRestrict (pullback.snd (i ≫ f) (j ≫ f)) V
-  haveI : Surjective (cover L i j V ≫ descendedQuotientMap L i LN hi j V hV π w) := by rw [cover_descendedQuotientMap]; infer_instance
+  have := surjective_if i LN
+  have := surjective_morphismRestrict (pullback.snd (i ≫ f) (j ≫ f)) V
+  have : Surjective (cover L i j V ≫ descendedQuotientMap L i LN hi j V hV π w) := by rw [cover_descendedQuotientMap]; infer_instance
   exact Surjective.of_comp (cover L i j V) _
 
 theorem flat_descendedQuotientMap [Flat (i ≫ f)] [Flat π] : Flat (descendedQuotientMap L i LN hi j V hV π w) := by
-  haveI : Flat (cover L i j V ≫ descendedQuotientMap L i LN hi j V hV π w) := by rw [cover_descendedQuotientMap]; infer_instance
+  have : Flat (cover L i j V ≫ descendedQuotientMap L i LN hi j V hV π w) := by rw [cover_descendedQuotientMap]; infer_instance
   exact AlgebraicGeometry.Flat.of_comp_of_flat_of_surjective (cover L i j V) _
 
 theorem quasiCompact_descendedQuotientMap [QuasiCompact (i ≫ f)] [QuasiCompact π] : QuasiCompact (descendedQuotientMap L i LN hi j V hV π w) := by
-  haveI : QuasiCompact (cover L i j V ≫ descendedQuotientMap L i LN hi j V hV π w) := by rw [cover_descendedQuotientMap]; infer_instance
+  have : QuasiCompact (cover L i j V ≫ descendedQuotientMap L i LN hi j V hV π w) := by rw [cover_descendedQuotientMap]; infer_instance
   exact quasiCompact_of_comp_surjective (cover L i j V) _
 
 def yK (hcoeq : IsColimit (Cofork.ofπ π w)) : Y ⟶ Spec (CommRingCat.of k) :=
@@ -1718,16 +1712,16 @@ theorem descendedQuotientMap_comp_structureMap (hcoeq : IsColimit (Cofork.ofπ �
 omit [IsClosedImmersion i] in
 theorem isLocallyNoetherian_Y [IsAffine S] [LocallyOfFiniteType (j ≫ f)] [Flat π] [Surjective π] [QuasiCompact π] :
     IsLocallyNoetherian Y := by
-  haveI : IsLocallyNoetherian S := LocallyOfFiniteType.isLocallyNoetherian (j ≫ f)
+  have : IsLocallyNoetherian S := LocallyOfFiniteType.isLocallyNoetherian (j ≫ f)
   exact AlgebraicGeometry.isLocallyNoetherian_of_flat_of_surjective_of_quasiCompact π
 
 theorem locallyOfFinitePresentation_descendedQuotientMap (hcoeq : IsColimit (Cofork.ofπ π w)) [LocallyOfFiniteType f]
     [IsAffine S] [LocallyOfFiniteType (j ≫ f)] [Flat π] [Surjective π] [QuasiCompact π] :
     LocallyOfFinitePresentation (descendedQuotientMap L i LN hi j V hV π w) := by
-  haveI : LocallyOfFiniteType (descendedQuotientMap L i LN hi j V hV π w ≫ yK L i j V hV π w hcoeq) := by
+  have : LocallyOfFiniteType (descendedQuotientMap L i LN hi j V hV π w ≫ yK L i j V hV π w hcoeq) := by
     rw [descendedQuotientMap_comp_structureMap]; infer_instance
-  haveI : LocallyOfFiniteType (descendedQuotientMap L i LN hi j V hV π w) := locallyOfFiniteType_of_comp _ (yK L i j V hV π w hcoeq)
-  haveI := isLocallyNoetherian_Y (f := f) j V π
+  have : LocallyOfFiniteType (descendedQuotientMap L i LN hi j V hV π w) := locallyOfFiniteType_of_comp _ (yK L i j V hV π w hcoeq)
+  have := isLocallyNoetherian_Y (f := f) j V π
   exact AlgebraicGeometry.locallyOfFinitePresentation_of_comp_eq_of_isLocallyNoetherian
     (descendedQuotientMap L i LN hi j V hV π w) (𝟙 Y) (descendedQuotientMap L i LN hi j V hV π w) (Category.comp_id _)
 
@@ -1795,8 +1789,8 @@ theorem square (hU : pullback.snd (i ≫ f) f ⁻¹ᵁ ActionImageOpen L i j V =
       (((pullback (i ≫ f) f).isoOfEq hU).hom ≫ (L.action i ∣_ ActionImageOpen L i j V)) ≫ descendedQuotientMap L i LN hi j V hV π w := by
   let P₁ := pullback.snd (i ≫ f) f ∣_ ActionImageOpen L i j V
   let ν := pullback.fst P₁ (cover L i j V)
-  haveI : Epi ν := by
-    haveI : EffectiveEpi ν := inferInstance
+  have : Epi ν := by
+    have : EffectiveEpi ν := inferInstance
     infer_instance
   rw [← cancel_epi ν]
 
@@ -1865,7 +1859,7 @@ theorem eq_of_snd_eq_of_action_eq {T : Scheme.{u}} (a b : T ⟶ pullback (i ≫ 
   have eb := comp_action L i b t htb
   rw [h₂, eb] at ea
 
-  letI := L.pointGroup t
+  let := L.pointGroup t
   have hg : (⟨b ≫ pullback.snd (i ≫ f) f, by rw [Category.assoc, ← pullback.condition]; exact htb⟩ : SchemeHomOver t f) =
       ⟨a ≫ pullback.snd (i ≫ f) f, by rw [Category.assoc, ← pullback.condition]; exact hta⟩ := Subtype.ext h₁.symm
   have key : auxiliaryPoint i ⟨b ≫ pullback.fst (i ≫ f) f, htb⟩ = auxiliaryPoint i ⟨a ≫ pullback.fst (i ≫ f) f, hta⟩ := by
@@ -1922,7 +1916,7 @@ theorem exists_section (hV : q₁ L i j ⁻¹ᵁ V = q₂ L i j ⁻¹ᵁ V) {Y :
     simp only [Category.assoc]; rw [← pullback.condition]; simpa only [Category.assoc] using ht₁⟩
   let jv' : SchemeHomOver t f := ⟨(c₂ ≫ (NV (f := f) i j V).ι) ≫ pullback.snd (i ≫ f) (j ≫ f) ≫ j, by
     simp only [Category.assoc]; rw [← pullback.condition]; simpa only [Category.assoc] using ht₂⟩
-  letI := L.pointGroup t
+  let := L.pointGroup t
 
   have rel : L.mul t (auxiliaryPoint i n'') jv = jv' := by
     apply Subtype.ext
@@ -2002,7 +1996,7 @@ theorem effective :
   have hκ₁ : κ ≫ pullback.fst _ _ = P₁ L i j V := pullback.lift_fst _ _ _
   have hκ₂ : κ ≫ pullback.snd _ _ = P₂ L i j V hU := pullback.lift_snd _ _ _
 
-  haveI : Mono κ := ⟨fun {T} a b h => by
+  have : Mono κ := ⟨fun {T} a b h => by
     have h1 : a ≫ P₁ L i j V = b ≫ P₁ L i j V := by rw [← hκ₁, ← Category.assoc, h, Category.assoc]
     have h2 : a ≫ P₂ L i j V hU = b ≫ P₂ L i j V hU := by rw [← hκ₂, ← Category.assoc, h, Category.assoc]
     rw [← cancel_mono (pullback.snd (i ≫ f) f ⁻¹ᵁ ActionImageOpen L i j V).ι]
@@ -2037,7 +2031,7 @@ theorem effective :
   have hQ : (@Surjective ⊓ @Flat ⊓ @LocallyOfFinitePresentation : MorphismProperty Scheme.{u}) cc :=
     ⟨⟨(inferInstance : Surjective (e₁ ≫ d₁)), (inferInstance : Flat (e₁ ≫ d₁))⟩,
       (inferInstance : LocallyOfFinitePresentation (e₁ ≫ d₁))⟩
-  haveI hκ : IsIso κ := (MorphismProperty.isomorphisms.iff κ).1
+  have hκ : IsIso κ := (MorphismProperty.isomorphisms.iff κ).1
     (MorphismProperty.of_pullback_fst_of_descendsAlong (P := MorphismProperty.isomorphisms Scheme.{u})
       (Q := @Surjective ⊓ @Flat ⊓ @LocallyOfFinitePresentation) hQ ((MorphismProperty.isomorphisms.iff _).2 hiso))
   exact IsPullback.of_iso_pullback ⟨sq⟩ (asIso κ) hκ₁ hκ₂
@@ -2081,17 +2075,17 @@ theorem solution
         Flat p ∧ LocallyOfFinitePresentation p ∧ QuasiCompact p ∧ Surjective p ∧
         IsPullback (CategoryTheory.Limits.pullback.snd (i ≫ f) f ∣_ U)
           (((CategoryTheory.Limits.pullback (i ≫ f) f).isoOfEq hU).hom ≫ (L.action i ∣_ U)) p p := by
-  haveI := hEt
-  haveI : Smooth (amap L i j) := inferInstance
-  haveI : Flat (amap L i j) := instFlatOfSmooth _
-  haveI : LocallyOfFinitePresentation (amap L i j) := inferInstance
-  haveI : UniversallyOpen (amap L i j) := inferInstance
-  haveI : Smooth (i ≫ f) := SmoothOfRelativeDimension.smooth h _
-  haveI : Flat (i ≫ f) := inferInstance
-  haveI : QuasiCompact (i ≫ f) := inferInstance
-  haveI : Smooth f := SmoothOfRelativeDimension.smooth g f
-  haveI : LocallyOfFinitePresentation f := inferInstance
-  haveI : LocallyOfFiniteType f := inferInstance
+  have := hEt
+  have : Smooth (amap L i j) := inferInstance
+  have : Flat (amap L i j) := instFlatOfSmooth _
+  have : LocallyOfFinitePresentation (amap L i j) := inferInstance
+  have : UniversallyOpen (amap L i j) := inferInstance
+  have : Smooth (i ≫ f) := SmoothOfRelativeDimension.smooth h _
+  have : Flat (i ≫ f) := inferInstance
+  have : QuasiCompact (i ≫ f) := inferInstance
+  have : Smooth f := SmoothOfRelativeDimension.smooth g f
+  have : LocallyOfFinitePresentation f := inferInstance
+  have : LocallyOfFiniteType f := inferInstance
   have hU := actionImageOpen_saturated L i LN hi j V
   refine ⟨ActionImageOpen L i j V, hU, nonempty_actionImageOpen L i LN j V, Y, descendedQuotientMap L i LN hi j V hV π w,
     square L i LN hi j V hV π w hU, flat_descendedQuotientMap L i LN hi j V hV π w,
@@ -2172,16 +2166,16 @@ theorem solution
           (((CategoryTheory.Limits.pullback (i ≫ f) f).isoOfEq hU).hom ≫ (L.action i ∣_ U)) p p := by
   obtain ⟨S, j, hSaff, hSne, hSsm, hEt⟩ :=
     GoodReductionJacobian.RelativeGroupLaw.exists_affine_etale_slice_of_isAlgClosed k f L g i LN h hi
-  haveI := hSaff; haveI := hSne; haveI := hSsm
-  haveI : Smooth (j ≫ f) := SmoothOfRelativeDimension.smooth (g - h) (j ≫ f)
-  haveI : LocallyOfFiniteType (j ≫ f) := inferInstance
+  have := hSaff; have := hSne; have := hSsm
+  have : Smooth (j ≫ f) := SmoothOfRelativeDimension.smooth (g - h) (j ≫ f)
+  have : LocallyOfFiniteType (j ≫ f) := inferInstance
   obtain ⟨V, hV, hVne, hf1, hfl1, hlfp1, hf2, hfl2, hlfp2, hmono, hequiv, isAffineOpen_coverInter⟩ :=
     GoodReductionJacobian.RelativeGroupLaw.exists_opens_saturated_finiteLocallyFree_sliceRelation_of_etale
       k f L g i LN h hi S j hEt
-  haveI := hVne; haveI := hf1; haveI := hfl1; haveI := hlfp1; haveI := hf2; haveI := hfl2; haveI := hlfp2
+  have := hVne; have := hf1; have := hfl1; have := hlfp1; have := hf2; have := hfl2; have := hlfp2
   obtain ⟨Y, π, w, hπf, hπfl, hπlfp, hπsurj, hRπ, ⟨hcoeq⟩⟩ :=
     AlgebraicGeometry.Scheme.exists_quotient_of_finiteLocallyFree_equivalenceRelation _ _ hmono hequiv isAffineOpen_coverInter
-  haveI := hπf; haveI := hπfl; haveI := hπlfp; haveI := hπsurj
+  have := hπf; have := hπfl; have := hπlfp; have := hπsurj
   exact GoodReductionJacobian.RelativeGroupLaw.exists_opens_saturated_fppf_quotient_of_sliceQuotient
     k f L g i LN h hi S j hEt V hV π w hRπ hcoeq
 end S_GoodReductionJacobian_RelativeGroupLaw_exists_opens_saturated_fppf_quotient_of_isClosedImmersion_of_isAlgClosed
@@ -2249,8 +2243,8 @@ theorem solution
     GoodReductionJacobian.RelativeGroupLaw.action_shear_and_equivalence_of_isClosedImmersion L i LN hi
   obtain ⟨U, hU, hne, hloc⟩ :=
     GoodReductionJacobian.RelativeGroupLaw.exists_opens_saturated_fppf_quotient_of_isClosedImmersion_of_isAlgClosed k f L g i LN h hi
-  haveI := hne
-  haveI : Smooth f := SmoothOfRelativeDimension.smooth g f
+  have := hne
+  have : Smooth f := SmoothOfRelativeDimension.smooth g f
   have cover :=
     GoodReductionJacobian.RelativeGroupLaw.forall_exists_opens_saturated_fppf_quotient_of_isAlgClosed k f L i U hU hloc
   choose W hW hxW hlocW using cover
@@ -2259,7 +2253,7 @@ theorem solution
 
   let fQ : Q ⟶ Spec (CommRingCat.of k) := hcoeq.desc (Cofork.ofπ f hst.symm)
   have hq : q ≫ fQ = f := hcoeq.fac (Cofork.ofπ f hst.symm) Limits.WalkingParallelPair.one
-  haveI := hflat; haveI := hlfp; haveI := hqc; haveI := hsurj
+  have := hflat; have := hlfp; have := hqc; have := hsurj
   obtain ⟨hsep, hqc'⟩ :=
     GoodReductionJacobian.RelativeGroupLaw.isSeparated_and_quasiCompact_of_isPullback_action_of_surjective k f L i fQ q hq hR
   exact ⟨Q, fQ, q, w, hq, hsep, hqc', hflat, hlfp, hsurj, hR, ⟨hcoeq⟩⟩
@@ -2335,15 +2329,15 @@ theorem solution
   obtain ⟨Q, fQ, q, w, hq, hsep, hqc, hflat, hlfp, hsurj, hR, ⟨hcoeq⟩⟩ :=
     GoodReductionJacobian.RelativeGroupLaw.exists_fppf_quotient_isPullback_action_of_isClosedImmersion
       k f L g i LN h hi hnormal
-  haveI := hflat; haveI := hlfp; haveI := hsurj; haveI := hsep
-  haveI hqqc : QuasiCompact q := by
+  have := hflat; have := hlfp; have := hsurj; have := hsep
+  have hqqc : QuasiCompact q := by
     have : QuasiCompact (q ≫ fQ) := by rw [hq]; infer_instance
     exact QuasiCompact.of_comp q fQ
   let q' : SchemeHomOver f fQ := ⟨q, hq⟩
   obtain ⟨LQ, hhom, hcomm, hker⟩ :=
     GoodReductionJacobian.RelativeGroupLaw.exists_relativeGroupLaw_quotient_of_isPullback_action_of_surjective
       L i LN hi hnormal q' w hR hcoeq
-  haveI : Nonempty N := ⟨(LN.one (𝟙 _)).1.base (IsLocalRing.closedPoint k)⟩
+  have : Nonempty N := ⟨(LN.one (𝟙 _)).1.base (IsLocalRing.closedPoint k)⟩
   obtain ⟨hqs, hQs, hle⟩ :=
     GoodReductionJacobian.RelativeGroupLaw.smoothOfRelativeDimension_of_isPullback_action_of_surjective
       k f L g i h fQ q hq hR

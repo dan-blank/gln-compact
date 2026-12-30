@@ -1,6 +1,4 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.NoetherianApproximation.FinitePresentationModel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.FinitelyGeneratedSubalgebraDescent
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Descent.SeparatedFiniteTypeModel
@@ -9,7 +7,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.NoetherianAppr
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GroupLawDescent.JacobianGroupLawFinitelyGeneratedModel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.AlgebraicGroupStructure.JacobianIdentityComponentGeometricallyConnected
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GeometricProperties.ConnectedOfSurjectiveComposition
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_fg_subalgebra_abelianSchemePropertyBundle_isPullback_of_isNoetherianRing
 attribute [-instance] IsDirectLimit.Module.instDirectLimitCoeLinearMapIdOfOfNonempty AlgebraicGeometry.SubalgebraStages.compactSpace_pullback AlgebraicGeometry.SubalgebraStages.quasiSeparatedSpace_pullback AlgebraicGeometry.SubalgebraStages.compactSpace_obj AlgebraicGeometry.SubalgebraStages.quasiSeparatedSpace_obj AlgebraicGeometry.SubalgebraStages.quasiCompact_snd AlgebraicGeometry.SubalgebraStages.isAffineHom_leg AlgebraicGeometry.SubalgebraStages.isAffineHom_trans AlgebraicGeometry.SubalgebraStages.isAffineHom_diagram_map AlgebraicGeometry.SubalgebraStages.quasiSeparated_snd AlgebraicGeometry.SubalgebraStages.isCofiltered_op AlgebraicGeometry.ChowDatum.hι_closed AlgebraicGeometry.ChowDatumProj.hιN_closed AlgebraicGeometry.ChowDatumProj.hp_proper AlgebraicGeometry.ChowDatum.hp_isoU AlgebraicGeometry.ChowDatum.hp_proper AlgebraicGeometry.ProjSpace.algebraAway AlgebraicGeometry.ProjSpace.instIsProperProdOverπ AlgebraicGeometry.ChowDatumProj.hp_isoU AlgebraicGeometry.ProjSpace.isProper_π AlgebraicGeometry.ProjSpace.finiteType_mvPolynomial AlgebraicGeometry.OModulePresheaf.isScalarTower AlgebraicGeometry.Scheme.OrderedAffineCover.instLinearOrder AlgebraicGeometry.OModulePresheaf.module AlgebraicGeometry.Scheme.OrderedAffineCover.instFintype AlgebraicGeometry.Scheme.OrderedAffineCover.instFintypeIdx AlgebraicGeometry.OModulePresheaf.addCommGroup AlgebraicGeometry.Scheme.OrderedAffineCover.instDecidableEqIdx AlgebraicGeometry.OModulePresheaf.moduleSections TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing
@@ -124,24 +121,24 @@ end Transport
 theorem geometricallyConnected_of_bundle {R : Type u} [CommRing R] {X : Scheme.{u}}
     {f : X ⟶ Spec (CommRingCat.of R)} (L : RelativeGroupLaw R f) (hX : AbelianSchemePropertyBundle R f) :
     GeometricallyConnected f := by
-  haveI : Smooth f := hX.smooth
-  haveI : IsProper f := hX.proper
+  have : Smooth f := hX.smooth
+  have : IsProper f := hX.proper
   rw [GeometricallyConnected.iff_geometricallyConnected_fiber]
   intro s
   let Y : Scheme.{u} := Spec (CommRingCat.of R)
   let k : Type u := ↥(Y.residueField s)
   let ι : Spec (CommRingCat.of k) ⟶ Spec (CommRingCat.of R) := Y.fromSpecResidueField s
   let Lk : RelativeGroupLaw k (pullback.snd f ι) := L.baseChange ι
-  haveI : ConnectedSpace ↥(pullback f ι) := by
+  have : ConnectedSpace ↥(pullback f ι) := by
     have h1 : _root_.IsConnected (f.base ⁻¹' {s}) := hX.connectedFibres s
-    haveI h2 : ConnectedSpace ↥(f.base ⁻¹' {s}) := isConnected_iff_connectedSpace.mp h1
+    have h2 : ConnectedSpace ↥(f.base ⁻¹' {s}) := isConnected_iff_connectedSpace.mp h1
     exact (Homeomorph.connectedSpace_iff (f.fiberHomeo s).symm).mp h2
   obtain ⟨G₀, i, L₀, hopen, hclosed, _, _, hgc, hrange, -⟩ :=
     GoodReductionJacobian.RelativeGroupLaw.exists_isOpenImmersion_geometricallyConnected_range_eq_connectedComponent
       k Lk
   rw [PreconnectedSpace.connectedComponent_eq_univ] at hrange
-  haveI : Surjective i := ⟨Set.range_eq_univ.mp hrange⟩
-  haveI := hgc
+  have : Surjective i := ⟨Set.range_eq_univ.mp hrange⟩
+  have := hgc
   exact AlgebraicGeometry.GeometricallyConnected.of_comp_of_surjective i (pullback.snd f ι)
 
 theorem bundle_of_geometricallyConnected {R : Type u} [CommRing R] {X : Scheme.{u}}
@@ -175,9 +172,9 @@ theorem le_flat : T ≤ flat T T' := fun x hx => T'.algebraMap_mem (⟨x, hx⟩ 
 
 theorem flat_fg (hT : T.FG) (hT' : T'.FG) : (flat T T').FG := by
   rw [Subalgebra.fg_iff_finiteType] at hT hT' ⊢
-  haveI := hT
-  haveI := hT'
-  haveI : Algebra.FiniteType A₀ ↥T' := Algebra.FiniteType.trans (S := ↥T) inferInstance inferInstance
+  have := hT
+  have := hT'
+  have : Algebra.FiniteType A₀ ↥T' := Algebra.FiniteType.trans (S := ↥T) inferInstance inferInstance
   exact this
 
 def flatHom : ↥T' →+* ↥(flat T T') where
@@ -201,7 +198,7 @@ theorem specSubalgebra_comp_eq_specMap_algebraMap : uA (flat T T') ≫ uF T T' =
 variable {T T'}
 
 theorem isNoetherianRing_stage [IsNoetherianRing A₀] (hT : T.FG) : IsNoetherianRing ↥T := by
-  haveI := (Subalgebra.fg_iff_finiteType T).mp hT
+  have := (Subalgebra.fg_iff_finiteType T).mp hT
   exact Algebra.FiniteType.isNoetherianRing A₀ ↥T
 
 theorem isPullback_lift_of_fac {X Y C B B' : Scheme.{u}} {π : X ⟶ Y} {f : X ⟶ C} {fY : Y ⟶ B} {b : C ⟶ B}
@@ -274,17 +271,17 @@ theorem solution
               ⟨y.1 ≫ π, by rw [Category.assoc, hπ.w, ← Category.assoc, y.2]⟩).1 := by
   classical
 
-  haveI : Smooth f := hX.smooth
-  haveI : IsProper f := hX.proper
-  haveI hGC : GeometricallyConnected f := geometricallyConnected_of_bundle L hX
+  have : Smooth f := hX.smooth
+  have : IsProper f := hX.proper
+  have hGC : GeometricallyConnected f := geometricallyConnected_of_bundle L hX
 
   obtain ⟨T₁, hT₁, hs₁, Y₁, f₁, π₁, hlfp₁, hqc₁, hqs₁, hπ₁⟩ :=
     AlgebraicGeometry.exists_fg_subalgebra_isPullback_of_locallyOfFinitePresentation (A₀ := A₀) (A := A) f s
-  haveI := hlfp₁
-  haveI := hqc₁
-  haveI := hqs₁
+  have := hlfp₁
+  have := hqc₁
+  have := hqs₁
 
-  haveI : Smooth (pullback.snd f₁ (uA T₁)) := prop_snd_of_isPullback hπ₁ @Smooth inferInstance
+  have : Smooth (pullback.snd f₁ (uA T₁)) := prop_snd_of_isPullback hπ₁ @Smooth inferInstance
   obtain ⟨U₂, hU₂, -, hS₂⟩ :=
     AlgebraicGeometry.Smooth.exists_fg_subalgebra_of_smooth_pullback_snd (A₀ := ↥T₁) (A := A) f₁ ∅
   let T₂ : Subalgebra A₀ A := flat T₁ U₂
@@ -292,11 +289,11 @@ theorem solution
   have h₁₂ : T₁ ≤ T₂ := le_flat T₁ U₂
   let Y₂ : Scheme.{u} := pullback f₁ (uT h₁₂)
   let f₂ : Y₂ ⟶ Spec (CommRingCat.of ↥T₂) := pullback.snd f₁ (uT h₁₂)
-  haveI hS₂' : Smooth f₂ := prop_snd_specInclusion_of_prop_snd_algebraMap f₁ @Smooth hS₂
+  have hS₂' : Smooth f₂ := prop_snd_specInclusion_of_prop_snd_algebraMap f₁ @Smooth hS₂
   let π₂ : X ⟶ Y₂ := pullback.lift π₁ (f ≫ uA T₂) (by rw [Category.assoc, specToStage_comp_transition, hπ₁.w])
   have hπ₂ : IsPullback π₂ f f₂ (uA T₂) := isPullback_lift_of_fac hπ₁ (uT h₁₂) (uA T₂) (specToStage_comp_transition h₁₂)
 
-  haveI : IsSeparated (pullback.snd f₂ (uA T₂)) := prop_snd_of_isPullback hπ₂ @IsSeparated inferInstance
+  have : IsSeparated (pullback.snd f₂ (uA T₂)) := prop_snd_of_isPullback hπ₂ @IsSeparated inferInstance
   obtain ⟨U₃, hU₃, -, hSep₃⟩ :=
     AlgebraicGeometry.IsSeparated.exists_fg_subalgebra_of_isSeparated_pullback_snd (A₀ := ↥T₂) (A := A) f₂ ∅
   let T₃ : Subalgebra A₀ A := flat T₂ U₃
@@ -304,12 +301,12 @@ theorem solution
   have h₂₃ : T₂ ≤ T₃ := le_flat T₂ U₃
   let Y₃ : Scheme.{u} := pullback f₂ (uT h₂₃)
   let f₃ : Y₃ ⟶ Spec (CommRingCat.of ↥T₃) := pullback.snd f₂ (uT h₂₃)
-  haveI hSep₃' : IsSeparated f₃ := prop_snd_specInclusion_of_prop_snd_algebraMap f₂ @IsSeparated hSep₃
+  have hSep₃' : IsSeparated f₃ := prop_snd_specInclusion_of_prop_snd_algebraMap f₂ @IsSeparated hSep₃
   let π₃ : X ⟶ Y₃ := pullback.lift π₂ (f ≫ uA T₃) (by rw [Category.assoc, specToStage_comp_transition, hπ₂.w])
   have hπ₃ : IsPullback π₃ f f₃ (uA T₃) := isPullback_lift_of_fac hπ₂ (uT h₂₃) (uA T₃) (specToStage_comp_transition h₂₃)
 
-  haveI : IsNoetherianRing ↥T₃ := isNoetherianRing_stage hT₃
-  haveI : IsProper (pullback.snd f₃ (uA T₃)) := prop_snd_of_isPullback hπ₃ @IsProper inferInstance
+  have : IsNoetherianRing ↥T₃ := isNoetherianRing_stage hT₃
+  have : IsProper (pullback.snd f₃ (uA T₃)) := prop_snd_of_isPullback hπ₃ @IsProper inferInstance
   obtain ⟨U₄, hU₄, -, hP₄⟩ :=
     AlgebraicGeometry.IsProper.exists_fg_subalgebra_of_isProper_pullback_snd (A₀ := ↥T₃) (A := A) f₃ ∅
   let T₄ : Subalgebra A₀ A := flat T₃ U₄
@@ -317,12 +314,12 @@ theorem solution
   have h₃₄ : T₃ ≤ T₄ := le_flat T₃ U₄
   let Y₄ : Scheme.{u} := pullback f₃ (uT h₃₄)
   let f₄ : Y₄ ⟶ Spec (CommRingCat.of ↥T₄) := pullback.snd f₃ (uT h₃₄)
-  haveI hP₄' : IsProper f₄ := prop_snd_specInclusion_of_prop_snd_algebraMap f₃ @IsProper hP₄
+  have hP₄' : IsProper f₄ := prop_snd_specInclusion_of_prop_snd_algebraMap f₃ @IsProper hP₄
   let π₄ : X ⟶ Y₄ := pullback.lift π₃ (f ≫ uA T₄) (by rw [Category.assoc, specToStage_comp_transition, hπ₃.w])
   have hπ₄ : IsPullback π₄ f f₄ (uA T₄) := isPullback_lift_of_fac hπ₃ (uT h₃₄) (uA T₄) (specToStage_comp_transition h₃₄)
 
-  haveI : IsNoetherianRing ↥T₄ := isNoetherianRing_stage hT₄
-  haveI : GeometricallyConnected (pullback.snd f₄ (uA T₄)) :=
+  have : IsNoetherianRing ↥T₄ := isNoetherianRing_stage hT₄
+  have : GeometricallyConnected (pullback.snd f₄ (uA T₄)) :=
     prop_snd_of_isPullback hπ₄ @GeometricallyConnected inferInstance
   obtain ⟨U₅, hU₅, -, hG₅⟩ :=
     AlgebraicGeometry.GeometricallyConnected.exists_fg_subalgebra_of_geometricallyConnected_pullback_snd
@@ -332,7 +329,7 @@ theorem solution
   have h₄₅ : T₄ ≤ T₅ := le_flat T₄ U₅
   let Y₅ : Scheme.{u} := pullback f₄ (uT h₄₅)
   let f₅ : Y₅ ⟶ Spec (CommRingCat.of ↥T₅) := pullback.snd f₄ (uT h₄₅)
-  haveI hG₅' : GeometricallyConnected f₅ := prop_snd_specInclusion_of_prop_snd_algebraMap f₄ @GeometricallyConnected hG₅
+  have hG₅' : GeometricallyConnected f₅ := prop_snd_specInclusion_of_prop_snd_algebraMap f₄ @GeometricallyConnected hG₅
   let π₅ : X ⟶ Y₅ := pullback.lift π₄ (f ≫ uA T₅) (by rw [Category.assoc, specToStage_comp_transition, hπ₄.w])
   have hπ₅ : IsPullback π₅ f f₅ (uA T₅) := isPullback_lift_of_fac hπ₄ (uT h₄₅) (uA T₅) (specToStage_comp_transition h₄₅)
 
@@ -342,7 +339,7 @@ theorem solution
   obtain ⟨U₆, hU₆, -, L₆, c, hciso, hc_snd, hc_fst, hcmul, hccomm⟩ :=
     GoodReductionJacobian.RelativeGroupLaw.exists_fg_subalgebra_relativeGroupLaw_pullback_snd_of_locallyOfFinitePresentation
       (A₀ := ↥T₅) (A := A) f₅ L' ∅
-  haveI := hciso
+  have := hciso
   let T : Subalgebra A₀ A := flat T₅ U₆
   have hT : T.FG := flat_fg T₅ U₆ hT₅ hU₆
   have h₅T : T₅ ≤ T := le_flat T₅ U₆
@@ -357,9 +354,9 @@ theorem solution
   let X₀ : Scheme.{u} := pullback g₆ (uF T₅ U₆)
   let f₀ : X₀ ⟶ Spec (CommRingCat.of ↥T) := pullback.snd g₆ (uF T₅ U₆)
   let L₀ : RelativeGroupLaw ↥T f₀ := L₆.baseChange (uF T₅ U₆)
-  haveI : Smooth f₀ := inferInstance
-  haveI : IsProper f₀ := inferInstance
-  haveI : GeometricallyConnected f₀ := inferInstance
+  have : Smooth f₀ := inferInstance
+  have : IsProper f₀ := inferInstance
+  have : GeometricallyConnected f₀ := inferInstance
   have hA₀ : AbelianSchemePropertyBundle ↥T f₀ := bundle_of_geometricallyConnected L₀
 
   have hfac : uA T ≫ uF T₅ U₆ = a₆ := specSubalgebra_comp_eq_specMap_algebraMap T₅ U₆
@@ -378,7 +375,7 @@ theorem solution
   have hψ : ψ ≫ pullback.snd g₆ a₆ = f := by
     show (e₅.hom ≫ c) ≫ _ = f
     rw [Category.assoc, hc_snd, he₅]
-  haveI : IsIso ψ := IsIso.comp_isIso
+  have : IsIso ψ := IsIso.comp_isIso
   have hψκ : IsPullback (ψ ≫ κ) f f₀ (uA T) := by
     have hsq : IsPullback ψ f (pullback.snd g₆ a₆) (𝟙 _) := IsPullback.of_horiz_isIso ⟨by rw [Category.comp_id, hψ]⟩
     have := hsq.paste_horiz hκ

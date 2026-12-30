@@ -1,4 +1,3 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.MappingProperty
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
@@ -26,8 +25,8 @@ theorem ext_of_isSchemeTheoreticallyDominant_of_isSeparated {W T X S : Scheme.{u
   have hp' : p' ≫ a' = p' ≫ b' := Over.OverMorphism.ext (by simpa [a', b', p'] using h)
   let l : Over.mk (p ≫ t) ⟶ equalizer a' b' := equalizer.lift p' hp'
   have hl : l ≫ equalizer.ι a' b' = p' := equalizer.lift_ι _ _
-  haveI : IsSeparated X'.hom := ‹IsSeparated f›
-  haveI : IsClosedImmersion (equalizer.ι a' b').left := isClosedImmersion_equalizer_ι_left a' b'
+  have : IsSeparated X'.hom := ‹IsSeparated f›
+  have : IsClosedImmersion (equalizer.ι a' b').left := isClosedImmersion_equalizer_ι_left a' b'
   have hcomp : l.left ≫ (equalizer.ι a' b').left = p := by
     rw [← Over.comp_left, hl]; rfl
   have hker : Scheme.Hom.ker (equalizer.ι a' b').left = ⊥ := by
@@ -38,7 +37,7 @@ theorem ext_of_isSchemeTheoreticallyDominant_of_isSeparated {W T X S : Scheme.{u
   have hcond : (equalizer.ι a' b').left ≫ a = (equalizer.ι a' b').left ≫ b := by
     have := equalizer.condition a' b'
     simpa [a', b'] using congrArg CommaMorphism.left this
-  haveI : Epi (equalizer.ι a' b').left := @IsIso.epi_of_iso _ _ _ _ _ hiso
+  have : Epi (equalizer.ι a' b').left := @IsIso.epi_of_iso _ _ _ _ _ hiso
   exact (cancel_epi (equalizer.ι a' b').left).mp hcond
 
 end NeronModelInfra.GenericFibreRestrictInjective
@@ -54,7 +53,7 @@ theorem solution
       pullback.fst t (specGenericFibreInclusion R K) ≫ ψ.1 := by
     have := congrArg (fun χ : SchemeHomOver _ _ => χ.1 ≫ pullback.fst f (specGenericFibreInclusion R K)) h
     rwa [genericFibreRestrict_coe_comp_fst, genericFibreRestrict_coe_comp_fst] at this
-  haveI : IsDominant (specGenericFibreInclusion R K) := by
+  have : IsDominant (specGenericFibreInclusion R K) := by
     rw [isDominant_iff, specGenericFibreInclusion]
     have : RingHom.ker (algebraMap R K) ≤ nilradical R := by
       rw [(RingHom.injective_iff_ker_eq_bot _).mp (IsFractionRing.injective R K)]
@@ -62,9 +61,9 @@ theorem solution
     have h__af := (PrimeSpectrum.denseRange_comap_iff_ker_le_nilRadical (algebraMap R K)).mpr this
     simp at h__af ⊢
     exact h__af
-  haveI : IsSchemeTheoreticallyDominant (specGenericFibreInclusion R K) :=
+  have : IsSchemeTheoreticallyDominant (specGenericFibreInclusion R K) :=
     IsSchemeTheoreticallyDominant.of_isDominant _
-  haveI : IsSchemeTheoreticallyDominant (pullback.fst t (specGenericFibreInclusion R K)) :=
+  have : IsSchemeTheoreticallyDominant (pullback.fst t (specGenericFibreInclusion R K)) :=
     IsSchemeTheoreticallyDominant.pullbackFst t _
   exact Subtype.ext (ext_of_isSchemeTheoreticallyDominant_of_isSeparated f t φ.2 ψ.2 _ h1)
 end GenericFibreRestrictionInjective

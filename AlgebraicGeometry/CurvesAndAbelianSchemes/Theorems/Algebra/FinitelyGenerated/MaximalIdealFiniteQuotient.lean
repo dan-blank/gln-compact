@@ -1,4 +1,3 @@
-import Mathlib
 import ForMathlib.Compatibility.Declarations
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
@@ -12,16 +11,16 @@ theorem solution
     (𝔭 : Ideal B) [𝔭.IsMaximal] (h𝔪 : Ideal.map (algebraMap A B) 𝔪 ≤ 𝔭) :
     Finite (B ⧸ 𝔭) := by
   classical
-  letI : Field (A ⧸ 𝔪) := Ideal.Quotient.field 𝔪
-  letI : Field (B ⧸ 𝔭) := Ideal.Quotient.field 𝔭
+  let : Field (A ⧸ 𝔪) := Ideal.Quotient.field 𝔪
+  let : Field (B ⧸ 𝔭) := Ideal.Quotient.field 𝔭
   have hle : 𝔪 ≤ 𝔭.comap (algebraMap A B) := Ideal.map_le_iff_le_comap.mp h𝔪
   let f : A ⧸ 𝔪 →+* B ⧸ 𝔭 := Ideal.quotientMap 𝔭 (algebraMap A B) hle
-  letI : Algebra (A ⧸ 𝔪) (B ⧸ 𝔭) := f.toAlgebra
-  haveI : IsScalarTower A (A ⧸ 𝔪) (B ⧸ 𝔭) :=
+  let : Algebra (A ⧸ 𝔪) (B ⧸ 𝔭) := f.toAlgebra
+  have : IsScalarTower A (A ⧸ 𝔪) (B ⧸ 𝔭) :=
     IsScalarTower.of_algebraMap_eq (fun a => rfl)
-  haveI : Algebra.FiniteType A (B ⧸ 𝔭) := inferInstance
-  haveI : Algebra.FiniteType (A ⧸ 𝔪) (B ⧸ 𝔭) := Algebra.FiniteType.of_restrictScalars_finiteType A _ _
-  haveI : Module.Finite (A ⧸ 𝔪) (B ⧸ 𝔭) := finite_of_finite_type_of_isJacobsonRing _ _
+  have : Algebra.FiniteType A (B ⧸ 𝔭) := inferInstance
+  have : Algebra.FiniteType (A ⧸ 𝔪) (B ⧸ 𝔭) := Algebra.FiniteType.of_restrictScalars_finiteType A _ _
+  have : Module.Finite (A ⧸ 𝔪) (B ⧸ 𝔭) := finite_of_finite_type_of_isJacobsonRing _ _
   exact Module.finite_of_finite (A ⧸ 𝔪)
 end S_Ideal_finite_quotient_of_isMaximal_of_finiteType_of_finite_quotient
 end FermatProofs
@@ -52,7 +51,7 @@ scoped instance instIsJacobsonRingInt_algebraicGeometry : IsJacobsonRing ℤ := 
     rw [Ideal.jacobson, Ideal.mem_sInf] at hn
     by_contra hne
     obtain ⟨p, hpgt, hp⟩ := Nat.exists_infinite_primes (n.natAbs + 1)
-    haveI := Fact.mk hp
+    have := Fact.mk hp
     have hmax : (Ideal.span {(p : ℤ)} : Ideal ℤ).IsMaximal :=
       PrincipalIdealRing.isMaximal_of_irreducible (Nat.prime_iff_prime_int.1 hp).irreducible
     have hmem := hn ⟨bot_le, hmax⟩
@@ -75,21 +74,21 @@ theorem solution
   classical
   obtain ⟨𝔪, h𝔪⟩ := Ideal.exists_maximal R
   refine ⟨𝔪, h𝔪, ?_⟩
-  haveI := h𝔪
-  letI : Field (R ⧸ 𝔪) := Ideal.Quotient.field 𝔪
-  letI instAlg : Algebra ℤ (R ⧸ 𝔪) := Ideal.Quotient.algebra ℤ
-  letI instMod : Module ℤ (R ⧸ 𝔪) := Algebra.toModule
+  have := h𝔪
+  let : Field (R ⧸ 𝔪) := Ideal.Quotient.field 𝔪
+  let instAlg : Algebra ℤ (R ⧸ 𝔪) := Ideal.Quotient.algebra ℤ
+  let instMod : Module ℤ (R ⧸ 𝔪) := Algebra.toModule
 
-  haveI : Algebra.FiniteType ℤ (R ⧸ 𝔪) :=
+  have : Algebra.FiniteType ℤ (R ⧸ 𝔪) :=
     Algebra.FiniteType.of_surjective (Ideal.Quotient.mkₐ ℤ 𝔪) (Ideal.Quotient.mkₐ_surjective ℤ 𝔪)
-  haveI hfin : Module.Finite ℤ (R ⧸ 𝔪) := finite_of_finite_type_of_isJacobsonRing ℤ (R ⧸ 𝔪)
-  haveI : Algebra.IsIntegral ℤ (R ⧸ 𝔪) := @Algebra.IsIntegral.of_finite ℤ (R ⧸ 𝔪) _ _ _ hfin
+  have hfin : Module.Finite ℤ (R ⧸ 𝔪) := finite_of_finite_type_of_isJacobsonRing ℤ (R ⧸ 𝔪)
+  have : Algebra.IsIntegral ℤ (R ⧸ 𝔪) := @Algebra.IsIntegral.of_finite ℤ (R ⧸ 𝔪) _ _ _ hfin
 
   let P : Ideal ℤ := 𝔪.comap (algebraMap ℤ R)
   have hPeq : P = (⊥ : Ideal (R ⧸ 𝔪)).comap (algebraMap ℤ (R ⧸ 𝔪)) := by
     rw [show algebraMap ℤ (R ⧸ 𝔪) = (Ideal.Quotient.mk 𝔪).comp (algebraMap ℤ R) from rfl, ← Ideal.comap_comap,
       ← RingHom.ker_eq_comap_bot, Ideal.mk_ker]
-  haveI hPmax : P.IsMaximal := by
+  have hPmax : P.IsMaximal := by
     rw [hPeq]; exact CompatibilityTheory.Ideal.isMaximal_comap_of_isIntegral_of_isMaximal (R := ℤ) (⊥ : Ideal (R ⧸ 𝔪))
 
   have hPne : P ≠ ⊥ := by
@@ -99,10 +98,10 @@ theorem solution
       rw [bot_lt_iff_ne_bot, ne_eq, Ideal.span_singleton_eq_bot]; norm_num
     rw [Ideal.span_singleton_eq_top] at h2
     exact absurd (Int.isUnit_iff.1 h2) (by norm_num)
-  haveI : Finite (ℤ ⧸ P) := by
+  have : Finite (ℤ ⧸ P) := by
     obtain ⟨g, hg⟩ : ∃ g : ℤ, P = Ideal.span {g} := ⟨_, ((IsPrincipalIdealRing.principal P).span_singleton_generator).symm⟩
     have hg0 : g ≠ 0 := by rintro rfl; exact hPne (by rw [hg, Ideal.span_singleton_eq_bot])
-    haveI : NeZero g.natAbs := ⟨Int.natAbs_ne_zero.2 hg0⟩
+    have : NeZero g.natAbs := ⟨Int.natAbs_ne_zero.2 hg0⟩
     rw [hg]
     exact Finite.of_equiv _ (Int.quotientSpanEquivZMod g).toEquiv.symm
   exact Ideal.finite_quotient_of_isMaximal_of_finiteType_of_finite_quotient ℤ P R 𝔪 Ideal.map_comap_le

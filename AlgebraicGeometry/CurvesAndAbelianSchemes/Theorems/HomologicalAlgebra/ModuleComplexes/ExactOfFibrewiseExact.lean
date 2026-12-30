@@ -1,7 +1,4 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Flatness.KernelOfSurjection
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.HomologicalAlgebra.ModuleComplexes.ExactnessBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_Module_Flat_ker_le_range_of_forall_isMaximal_ker_baseChange_quotient_le_range
 
@@ -17,7 +14,7 @@ theorem subsingleton_of_forall_isMaximal {R : Type u} [CommRing R] {H : Type u} 
     [Module.Finite R H] (h : ∀ (𝔪 : Ideal R) [𝔪.IsMaximal], Subsingleton ((R ⧸ 𝔪) ⊗[R] H)) :
     Subsingleton H := by
   by_contra hne
-  haveI : Nontrivial H := not_subsingleton_iff_nontrivial.mp hne
+  have : Nontrivial H := not_subsingleton_iff_nontrivial.mp hne
   have hann : Module.annihilator R H ≠ ⊤ := by
     intro htop
     have h1 : (1 : R) ∈ Module.annihilator R H := htop ▸ Submodule.mem_top
@@ -27,7 +24,7 @@ theorem subsingleton_of_forall_isMaximal {R : Type u} [CommRing R] {H : Type u} 
   obtain ⟨𝔪, h𝔪, hle⟩ := Ideal.exists_le_maximal _ hann
   have htop : (⊤ : Submodule R H) ≤ 𝔪 • ⊤ := by
     intro x _
-    haveI : Subsingleton (H ⧸ (𝔪 • (⊤ : Submodule R H))) :=
+    have : Subsingleton (H ⧸ (𝔪 • (⊤ : Submodule R H))) :=
       (TensorProduct.quotTensorEquivQuotSMul H 𝔪).symm.toEquiv.subsingleton
     rw [← Submodule.Quotient.mk_eq_zero]
     exact Subsingleton.elim _ _
@@ -95,7 +92,7 @@ theorem subtype_baseChange {R : Type u} [CommRing R] (C : ℕ → Type u) [∀ i
     (A : Type u) [CommRing A] [Algebra R A] :
     Function.Injective ((LinearMap.ker (d (j + 1))).subtype.baseChange A) ∧
       LinearMap.ker ((d (j + 1)).baseChange A) ≤ LinearMap.range ((LinearMap.ker (d (j + 1))).subtype.baseChange A) := by
-  haveI := flatT C d j hZ
+  have := flatT C d j hZ
   have hdd' : ∀ i, dT C d j (i + 1) ∘ₗ dT C d j i = 0 := by
     intro i
     cases i with
@@ -141,9 +138,9 @@ theorem solution
     induction k with
     | zero =>
       intro j hj
-      haveI : ∀ i, n ≤ i → ∀ (x y : C i), x = y := fun i hi x y => (hbd i hi).elim x y
+      have : ∀ i, n ≤ i → ∀ (x y : C i), x = y := fun i hi x y => (hbd i hi).elim x y
       refine ⟨?_, fun i hi x _ => ⟨0, ?_⟩⟩
-      · haveI : Subsingleton ↥(LinearMap.ker (d j)) := ⟨fun x y => Subtype.ext (this j (by omega) _ _)⟩
+      · have : Subsingleton ↥(LinearMap.ker (d j)) := ⟨fun x y => Subtype.ext (this j (by omega) _ _)⟩
         exact Module.Flat.of_free
       · exact this (i + 1) (by omega) _ _
     | succ k ih =>
@@ -153,7 +150,7 @@ theorem solution
       have hmem : ∀ c, d j c ∈ LinearMap.ker (d (j + 1)) := fun c => by
         rw [LinearMap.mem_ker, ← LinearMap.comp_apply, hdd, LinearMap.zero_apply]
       let δ : C j →ₗ[R] ↥(LinearMap.ker (d (j + 1))) := (d j).codRestrict _ hmem
-      haveI : Module.Finite R (↥(LinearMap.ker (d (j + 1))) ⧸ LinearMap.range δ) := by
+      have : Module.Finite R (↥(LinearMap.ker (d (j + 1))) ⧸ LinearMap.range δ) := by
         rw [LinearMap.range_codRestrict]; exact hfin j
 
       have hδK : ∀ (𝔪 : Ideal R) [𝔪.IsMaximal], Function.Surjective (δ.baseChange (R ⧸ 𝔪)) := by

@@ -1,26 +1,6 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.DivisorClassGroup
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.CurveModel
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.PlacesOfOpen
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.CechSectionsOfDivisor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.Monoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.IdealSheafModule
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionZeroScheme
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.RelativeCartierDivisor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.InvertibleSheaf.DivisorPresentation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.LineBundles.RationalPresentationsProportional
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IdealSheaves.ModuleInclusionRange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleIdealSheaves.ModuleInvertible
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleIdealSheaves.InverseModuleInvertible
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleIdealSheaves.CanonicalSectionZeroScheme
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ZeroScheme.CoefficientIdeal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.Places.ValuationSubringAdicValuation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothCurves.AffineSectionsIntersection
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.LineBundles.PresentationsLinearlyEquivalent
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothCurves.ClosedPointOfPlace
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothCurves.PointDeterminedByStalk
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleIdealSheaves.SectionKernelInvertible
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleIdealSheaves.Power
 section
@@ -288,12 +268,12 @@ theorem adicValuation_alg_le_one (W : X.Opens) (y : X) (hyW : y ∈ W) (hy : IsC
     letI := (baseToFunctionField x).toAlgebra
     haveI : Nonempty W := ⟨⟨y, hyW⟩⟩
     v.adicValuation (alg W a) ≤ 1 := by
-  letI := (baseToFunctionField x).toAlgebra
-  haveI : Nonempty W := ⟨⟨y, hyW⟩⟩
+  let := (baseToFunctionField x).toAlgebra
+  have : Nonempty W := ⟨⟨y, hyW⟩⟩
 
   obtain ⟨W', hW'aff, hyW', hW'W⟩ :=
     (Opens.isBasis_iff_nbhd.mp X.isBasis_affineOpens) hyW
-  haveI : Nonempty W' := ⟨⟨y, hyW'⟩⟩
+  have : Nonempty W' := ⟨⟨y, hyW'⟩⟩
   rw [← toFunctionField_structureRes hW'W a]
   apply (Place.mem_iff_adicValuation_le_one v).mp
   have hmem : alg W' (rO hW'W a) ∈ (algebraMap Γ(X, W') X.functionField).range := ⟨rO hW'W a, rfl⟩
@@ -429,8 +409,8 @@ theorem adicValuation_alg_eq_of_span_eq (W : X.Opens) (y : X) (hyW : y ∈ W) (h
     letI := (baseToFunctionField x).toAlgebra
     haveI : Nonempty W := ⟨⟨y, hyW⟩⟩
     v.adicValuation (alg W g) = v.adicValuation (alg W g') := by
-  letI := (baseToFunctionField x).toAlgebra
-  haveI : Nonempty W := ⟨⟨y, hyW⟩⟩
+  let := (baseToFunctionField x).toAlgebra
+  have : Nonempty W := ⟨⟨y, hyW⟩⟩
   have h1 : g ∈ Ideal.span {g'} := hgg' ▸ Ideal.mem_span_singleton_self g
   have h2 : g' ∈ Ideal.span {g} := hgg'.symm ▸ Ideal.mem_span_singleton_self g'
   obtain ⟨a, ha⟩ := Ideal.mem_span_singleton'.mp h1
@@ -556,12 +536,12 @@ theorem AlgebraicGeometry.Scheme.IdealSheafData.IsInvertible.exists_divisor_rang
             D v + v.ord (φ ⊤ (I.invModuleSection.app ⊤ (Scheme.Modules.toUnitSection ⊤ 1))) =
               v.ord (algebraMap Γ(X, U) X.functionField g)) := by
   classical
-  letI := (AlgebraicCurve.baseToFunctionField x).toAlgebra
+  let := (AlgebraicCurve.baseToFunctionField x).toAlgebra
   have hM : Scheme.Modules.IsInvertible I.invModule := hI.isInvertible_invModule
   obtain ⟨D, φ, h1, h2, h3, h4, h5⟩ :=
     Scheme.Modules.IsInvertible.exists_divisor_range_eq_lSpaceOn x I.invModule hM
   set σ : 𝟙_ X.Modules ⟶ I.invModule := I.invModuleSection with hσ
-  haveI : Nonempty (⊤ : X.Opens) := ⟨⟨genericPoint X, trivial⟩⟩
+  have : Nonempty (⊤ : X.Opens) := ⟨⟨genericPoint X, trivial⟩⟩
   have hZ : Scheme.Modules.zeroSchemeIdeal σ = I := hI.zeroSchemeIdeal_invModuleSection
 
   have hideal : ∀ (W : X.affineOpens) (τ : I.invModule.restrict W.1.ι ≅ 𝟙_ (W.1 : Scheme.{u}).Modules),
@@ -579,10 +559,10 @@ theorem AlgebraicGeometry.Scheme.IdealSheafData.IsInvertible.exists_divisor_rang
         WithZero.exp (D v) * v.adicValuation (alg U g) =
           v.adicValuation (φ ⊤ (σ.app ⊤ (toUnitSection ⊤ 1))) := by
     intro U hU g y hyU hy hg v hv
-    haveI : Nonempty U := ⟨⟨y, hyU⟩⟩
+    have : Nonempty U := ⟨⟨y, hyU⟩⟩
 
     obtain ⟨W, hyW, hWU, ⟨τ⟩⟩ := Scheme.Modules.IsInvertible.exists_restrict_iso hM (V := U) hyU
-    haveI : Nonempty W.1 := ⟨⟨y, hyW⟩⟩
+    have : Nonempty W.1 := ⟨⟨y, hyW⟩⟩
 
     let s : Γ(I.invModule, W.1) := frame I.invModule W.1 τ
     have hs : IsGeneratorAt I.invModule W.1 s y := isGeneratorAt_frame I.invModule W.1 τ y
@@ -612,8 +592,8 @@ theorem AlgebraicGeometry.Scheme.IdealSheafData.IsInvertible.exists_divisor_rang
     obtain ⟨U, f, hηf, g, hg, hIg⟩ := hI (genericPoint X)
     obtain ⟨W, hηW, hWU, ⟨τ⟩⟩ :=
       Scheme.Modules.IsInvertible.exists_restrict_iso hM (V := X.affineBasicOpen f) hηf
-    haveI : Nonempty W.1 := ⟨⟨genericPoint X, hηW⟩⟩
-    haveI : Nonempty (X.affineBasicOpen f : X.Opens) := ⟨⟨genericPoint X, hηf⟩⟩
+    have : Nonempty W.1 := ⟨⟨genericPoint X, hηW⟩⟩
+    have : Nonempty (X.affineBasicOpen f : X.Opens) := ⟨⟨genericPoint X, hηf⟩⟩
     have hW0 : σ.app W.1 (toUnitSection W.1 1) = 0 := by
       rw [← moduleRestrict_app_toUnitSection_one I.invModule σ (le_top : W.1 ≤ ⊤), h0, moduleRes_zero]
     have hIW1 := hideal W τ
@@ -632,7 +612,7 @@ theorem AlgebraicGeometry.Scheme.IdealSheafData.IsInvertible.exists_divisor_rang
     exact hσ1 (h3 ⊤ inferInstance (by rw [h0, map_zero]))
   refine ⟨D, φ, ⟨h1, h2, h3, h4, h5⟩, hf, ?_⟩
   intro U hU g y hyU hy hg v hv
-  haveI : Nonempty U := ⟨⟨y, hyU⟩⟩
+  have : Nonempty U := ⟨⟨y, hyU⟩⟩
   have k := key U hU g y hyU hy hg v hv
   have hf' : v.adicValuation (φ ⊤ (σ.app ⊤ (toUnitSection ⊤ 1))) ≠ 0 := (Valuation.ne_zero_iff _).mpr hf
   have hg' : v.adicValuation (alg U g) ≠ 0 := by
@@ -980,12 +960,12 @@ theorem adicValuation_alg_le_one (W : X.Opens) (y : X) (hyW : y ∈ W) (hy : IsC
     letI := (baseToFunctionField x).toAlgebra
     haveI : Nonempty W := ⟨⟨y, hyW⟩⟩
     v.adicValuation (alg W a) ≤ 1 := by
-  letI := (baseToFunctionField x).toAlgebra
-  haveI : Nonempty W := ⟨⟨y, hyW⟩⟩
+  let := (baseToFunctionField x).toAlgebra
+  have : Nonempty W := ⟨⟨y, hyW⟩⟩
 
   obtain ⟨W', hW'aff, hyW', hW'W⟩ :=
     (Opens.isBasis_iff_nbhd.mp X.isBasis_affineOpens) hyW
-  haveI : Nonempty W' := ⟨⟨y, hyW'⟩⟩
+  have : Nonempty W' := ⟨⟨y, hyW'⟩⟩
   rw [← toFunctionField_structureRes hW'W a]
   apply (Place.mem_iff_adicValuation_le_one v).mp
   have hmem : alg W' (rO hW'W a) ∈ (algebraMap Γ(X, W') X.functionField).range := ⟨rO hW'W a, rfl⟩
@@ -1121,8 +1101,8 @@ theorem adicValuation_alg_eq_of_span_eq (W : X.Opens) (y : X) (hyW : y ∈ W) (h
     letI := (baseToFunctionField x).toAlgebra
     haveI : Nonempty W := ⟨⟨y, hyW⟩⟩
     v.adicValuation (alg W g) = v.adicValuation (alg W g') := by
-  letI := (baseToFunctionField x).toAlgebra
-  haveI : Nonempty W := ⟨⟨y, hyW⟩⟩
+  let := (baseToFunctionField x).toAlgebra
+  have : Nonempty W := ⟨⟨y, hyW⟩⟩
   have h1 : g ∈ Ideal.span {g'} := hgg' ▸ Ideal.mem_span_singleton_self g
   have h2 : g' ∈ Ideal.span {g} := hgg'.symm ▸ Ideal.mem_span_singleton_self g'
   obtain ⟨a, ha⟩ := Ideal.mem_span_singleton'.mp h1
@@ -1176,7 +1156,7 @@ theorem AlgebraicGeometry.Scheme.IdealSheafData.IsInvertible.exists_divisor_rang
               haveI : Nonempty U := ⟨⟨y, hyU⟩⟩
               D v + v.ord c + v.ord (algebraMap Γ(X, U) X.functionField g) = 0) := by
   classical
-  letI := (AlgebraicCurve.baseToFunctionField x).toAlgebra
+  let := (AlgebraicCurve.baseToFunctionField x).toAlgebra
   have hM : Scheme.Modules.IsInvertible I.module := hI.isInvertible_module
   obtain ⟨D, φ, h1, h2, h3, h4, h5⟩ :=
     Scheme.Modules.IsInvertible.exists_divisor_range_eq_lSpaceOn x I.module hM
@@ -1195,13 +1175,13 @@ theorem AlgebraicGeometry.Scheme.IdealSheafData.IsInvertible.exists_divisor_rang
     else 0
   have hφ₀ : ∀ (U : X.Opens) [hU : Nonempty U] (m : Γ(I.module, U)), φ₀ U m = alg U (fn I U m) := by
     intro U hU m
-    simp only [φ₀, dif_pos hU]
+    simp only [φ₀, dite_eq_left hU]
     rfl
   have n1 : ∀ (U V : X.Opens) (h : V ≤ U), Nonempty V →
       ∀ m : Γ(I.module, U), φ₀ V (I.module.presheaf.map (homOfLE h).op m) = φ₀ U m := by
     intro U V h hV m
-    haveI := hV
-    haveI : Nonempty U := let ⟨⟨z, hz⟩⟩ := hV; ⟨⟨z, h hz⟩⟩
+    have := hV
+    have : Nonempty U := let ⟨⟨z, hz⟩⟩ := hV; ⟨⟨z, h hz⟩⟩
     rw [hφ₀, hφ₀]
     change alg V (fn I V (rM I.module h m)) = _
     rw [toFunction_restrictModule, toFunctionField_structureRes]
@@ -1216,7 +1196,7 @@ theorem AlgebraicGeometry.Scheme.IdealSheafData.IsInvertible.exists_divisor_rang
     exact fn_injective I U (alg_injective U h)
 
   obtain ⟨V₀, e₀, hηV₀⟩ := htriv (genericPoint X)
-  haveI : Nonempty V₀ := ⟨⟨genericPoint X, hηV₀⟩⟩
+  have : Nonempty V₀ := ⟨⟨genericPoint X, hηV₀⟩⟩
   have hsec : ∃ (U : X.Opens) (m : Γ(I.module, U)), m ≠ 0 := ⟨V₀, frame I.module V₀ e₀, frame_ne_zero I V₀ e₀⟩
 
   obtain ⟨c, hc0, hc⟩ := Scheme.Modules.exists_forall_eq_mul_of_presentations I.module φ₀ φ n1 h1 n2 h2 n3 h3 hsec
@@ -1225,14 +1205,14 @@ theorem AlgebraicGeometry.Scheme.IdealSheafData.IsInvertible.exists_divisor_rang
     rw [hc U m, hφ₀]
     rfl
   · intro U hU g y hyU hy hg v hv
-    haveI : Nonempty U := ⟨⟨y, hyU⟩⟩
+    have : Nonempty U := ⟨⟨y, hyU⟩⟩
 
     obtain ⟨V, e, hyV⟩ := htriv y
     obtain ⟨W, hWaff, hyW, hWle⟩ :=
       (Opens.isBasis_iff_nbhd.mp X.isBasis_affineOpens) (show y ∈ U ⊓ V from ⟨hyU, hyV⟩)
     have hWU : W ≤ U := hWle.trans inf_le_left
     have hWV : W ≤ V := hWle.trans inf_le_right
-    haveI : Nonempty W := ⟨⟨y, hyW⟩⟩
+    have : Nonempty W := ⟨⟨y, hyW⟩⟩
 
     let s : Γ(I.module, W) := rM I.module hWV (frame I.module V e)
     have hs : IsGeneratorAt I.module W s y := isGeneratorAt_moduleRes I.module hWV _ y (isGeneratorAt_frame I.module V e y)
@@ -1605,12 +1585,12 @@ theorem adicValuation_alg_le_one (W : X.Opens) (y : X) (hyW : y ∈ W) (hy : IsC
     letI := (baseToFunctionField x).toAlgebra
     haveI : Nonempty W := ⟨⟨y, hyW⟩⟩
     v.adicValuation (alg W a) ≤ 1 := by
-  letI := (baseToFunctionField x).toAlgebra
-  haveI : Nonempty W := ⟨⟨y, hyW⟩⟩
+  let := (baseToFunctionField x).toAlgebra
+  have : Nonempty W := ⟨⟨y, hyW⟩⟩
 
   obtain ⟨W', hW'aff, hyW', hW'W⟩ :=
     (Opens.isBasis_iff_nbhd.mp X.isBasis_affineOpens) hyW
-  haveI : Nonempty W' := ⟨⟨y, hyW'⟩⟩
+  have : Nonempty W' := ⟨⟨y, hyW'⟩⟩
   rw [← toFunctionField_structureRes hW'W a]
   apply (Place.mem_iff_adicValuation_le_one v).mp
   have hmem : alg W' (rO hW'W a) ∈ (algebraMap Γ(X, W') X.functionField).range := ⟨rO hW'W a, rfl⟩
@@ -1659,7 +1639,7 @@ theorem alg_pow (W : X.Opens) [Nonempty W] (a : Γ(X, W)) (n : ℕ) : alg W (a ^
 theorem alg_eq_algebraMap_germ (W : X.Opens) (y : X) (hyW : y ∈ W) (a : Γ(X, W)) :
     haveI : Nonempty W := ⟨⟨y, hyW⟩⟩
     alg W a = algebraMap (X.presheaf.stalk y) X.functionField (X.presheaf.germ W y hyW a) := by
-  haveI : Nonempty W := ⟨⟨y, hyW⟩⟩
+  have : Nonempty W := ⟨⟨y, hyW⟩⟩
   show (X.presheaf.germ W (genericPoint X) _) a = (X.presheaf.stalkSpecializes _) ((X.presheaf.germ W y hyW) a)
   rw [← CommRingCat.comp_apply, TopCat.Presheaf.germ_stalkSpecializes]
 
@@ -1671,8 +1651,8 @@ theorem adicValuation_alg_le_one' (W : X.Opens) (y : X) (hyW : y ∈ W)
     letI := (baseToFunctionField x).toAlgebra
     haveI : Nonempty W := ⟨⟨y, hyW⟩⟩
     v.adicValuation (alg W a) ≤ 1 := by
-  letI := (baseToFunctionField x).toAlgebra
-  haveI : Nonempty W := ⟨⟨y, hyW⟩⟩
+  let := (baseToFunctionField x).toAlgebra
+  have : Nonempty W := ⟨⟨y, hyW⟩⟩
   apply (Place.mem_iff_adicValuation_le_one v).mp
   show alg W a ∈ v.toValuationSubring.toSubring
   rw [← hv, alg_eq_algebraMap_germ W y hyW a]
@@ -1685,7 +1665,7 @@ theorem adicValuation_algebraMap_stalk_le_one (y : X)
     (q : X.presheaf.stalk y) :
     letI := (baseToFunctionField x).toAlgebra
     v.adicValuation (algebraMap (X.presheaf.stalk y) X.functionField q) ≤ 1 := by
-  letI := (baseToFunctionField x).toAlgebra
+  let := (baseToFunctionField x).toAlgebra
   apply (Place.mem_iff_adicValuation_le_one v).mp
   show _ ∈ v.toValuationSubring.toSubring
   rw [← hv]
@@ -1698,7 +1678,7 @@ theorem adicValuation_algebraMap_stalk_eq_one (y : X)
     (q : X.presheaf.stalk y) (hq : IsUnit q) :
     letI := (baseToFunctionField x).toAlgebra
     v.adicValuation (algebraMap (X.presheaf.stalk y) X.functionField q) = 1 := by
-  letI := (baseToFunctionField x).toAlgebra
+  let := (baseToFunctionField x).toAlgebra
   obtain ⟨w, hw⟩ := hq.exists_right_inv
   have h1 := adicValuation_algebraMap_stalk_le_one x y v hv q
   have h2 := adicValuation_algebraMap_stalk_le_one x y v hv w
@@ -1718,7 +1698,7 @@ theorem adicValuation_algebraMap_stalk_lt_one (y : X)
     (q : X.presheaf.stalk y) (hq : ¬ IsUnit q) :
     letI := (baseToFunctionField x).toAlgebra
     v.adicValuation (algebraMap (X.presheaf.stalk y) X.functionField q) < 1 := by
-  letI := (baseToFunctionField x).toAlgebra
+  let := (baseToFunctionField x).toAlgebra
   have h1 := adicValuation_algebraMap_stalk_le_one x y v hv q
   refine lt_of_le_of_ne h1 ?_
   intro heq
@@ -1743,7 +1723,7 @@ omit [IsIntegral X] in
 
 theorem le_exp_neg_one_of_lt_one {u : ℤᵐ⁰} (hu : u < 1) : u ≤ exp (-1 : ℤ) := by
   rcases eq_or_ne u 0 with rfl | h0
-  · exact zero_le'
+  · exact zero_le
   · obtain ⟨m, rfl⟩ : ∃ m : ℤ, exp m = u := ⟨WithZero.log u, WithZero.exp_log h0⟩
     rw [← WithZero.exp_zero, WithZero.exp_lt_exp] at hu
     rw [WithZero.exp_le_exp]
@@ -1772,10 +1752,10 @@ theorem AlgebraicGeometry.Scheme.Hom.ord_eq_of_ker_pow_ideal_eq_span'
     (P.base (IsLocalRing.closedPoint K) = y → v.ord (algebraMap Γ(X, U) X.functionField g) = n) ∧
       (P.base (IsLocalRing.closedPoint K) ≠ y → v.ord (algebraMap Γ(X, U) X.functionField g) = 0) := by
   classical
-  letI := (AlgebraicCurve.baseToFunctionField x).toAlgebra
-  haveI : Nonempty U := ⟨⟨y, hyU⟩⟩
+  let := (AlgebraicCurve.baseToFunctionField x).toAlgebra
+  have : Nonempty U := ⟨⟨y, hyU⟩⟩
   set pt : X := P.base (IsLocalRing.closedPoint K) with hpt
-  haveI : IsClosedImmersion P := by
+  have : IsClosedImmersion P := by
     have : IsClosedImmersion (P ≫ x) := by rw [hP]; infer_instance
     exact IsClosedImmersion.of_comp P x
 
@@ -1804,12 +1784,12 @@ theorem AlgebraicGeometry.Scheme.Hom.ord_eq_of_ker_pow_ideal_eq_span'
   let J : ℕ → Ideal Γ(X, U) := fun m =>
     { carrier := {a | v.adicValuation (alg U a) ≤ exp (-(m : ℤ))}
       add_mem' := fun {a b} ha hb => by
-        simp only [Set.mem_setOf_eq] at ha hb ⊢
+        simp only [Set.mem_ofPred_eq] at ha hb ⊢
         rw [alg_add]
         exact (Valuation.map_add _ _ _).trans (max_le ha hb)
-      zero_mem' := by simp only [Set.mem_setOf_eq, alg_zero, Valuation.map_zero]; exact zero_le'
+      zero_mem' := by simp only [Set.mem_ofPred_eq, alg_zero, Valuation.map_zero]; exact zero_le
       smul_mem' := fun c a ha => by
-        simp only [Set.mem_setOf_eq, smul_eq_mul] at ha ⊢
+        simp only [Set.mem_ofPred_eq, smul_eq_mul] at ha ⊢
         rw [alg_mul, Valuation.map_mul]
         calc _ ≤ 1 * v.adicValuation (alg U a) :=
               mul_le_mul_left (adicValuation_alg_le_one' x U y hyU v hv c) _
@@ -1829,9 +1809,9 @@ theorem AlgebraicGeometry.Scheme.Hom.ord_eq_of_ker_pow_ideal_eq_span'
     refine ⟨fun _ => ?_, fun h => (h rfl).elim⟩
     show v.ord (alg U g) = (n : ℤ)
     let Q : Ideal Γ(X, U) := (hU.primeIdealOf ⟨pt, hyU⟩).asIdeal
-    haveI hQp : Q.IsPrime := (hU.primeIdealOf ⟨pt, hyU⟩).isPrime
-    letI algSt : Algebra Γ(X, U) (X.presheaf.stalk pt) := (X.presheaf.germ U pt hyU).hom.toAlgebra
-    haveI : IsLocalization.AtPrime (X.presheaf.stalk pt) Q := hU.isLocalization_stalk ⟨pt, hyU⟩
+    have hQp : Q.IsPrime := (hU.primeIdealOf ⟨pt, hyU⟩).isPrime
+    let algSt : Algebra Γ(X, U) (X.presheaf.stalk pt) := (X.presheaf.germ U pt hyU).hom.toAlgebra
+    have : IsLocalization.AtPrime (X.presheaf.stalk pt) Q := hU.isLocalization_stalk ⟨pt, hyU⟩
     have halgSt : ∀ a : Γ(X, U), algebraMap Γ(X, U) (X.presheaf.stalk pt) a = X.presheaf.germ U pt hyU a :=
       fun a => rfl
 
@@ -1919,7 +1899,7 @@ theorem AlgebraicGeometry.Scheme.Hom.ord_eq_of_ker_pow_ideal_eq_span'
       intro h; rw [h, Valuation.map_zero] at hb1; exact zero_ne_one hb1
     have horda : v.ord (alg U a) = 1 := by
       rw [halga, Place.ord_mul _ hϖ0 hb0, Place.ord_coe_irreducible _ hϖ]
-      simp only [Place.ord, hb1, Valuation.map_one, WithZero.log_one, neg_zero, add_zero]
+      simp only [Place.ord, hb1, WithZero.log_one, neg_zero, add_zero]
     have haQ : a ∈ Q := by
       rw [hQmem]
       intro hu
@@ -2086,7 +2066,7 @@ theorem AlgebraicGeometry.Scheme.Modules.isPrincipal_sub_single_of_presentation_
     AlgebraicCurve.Divisor.IsPrincipal (D - n • Finsupp.single v 1) ∧
       AlgebraicCurve.Divisor.IsPrincipal (D' + n • Finsupp.single v 1) := by
   classical
-  letI := (AlgebraicCurve.baseToFunctionField x).toAlgebra
+  let := (AlgebraicCurve.baseToFunctionField x).toAlgebra
   set pt : X := P.base (IsLocalRing.closedPoint K) with hpt
   have hI : (P.ker ^ n).IsInvertible := (Scheme.Hom.isInvertible_ker_of_comp_eq_id P hP).pow n
 
@@ -2112,13 +2092,13 @@ theorem AlgebraicGeometry.Scheme.Modules.isPrincipal_sub_single_of_presentation_
         ((n • Finsupp.single v (1 : ℤ) : Divisor K X.functionField) w : ℤ) =
           w.ord (algebraMap Γ(X, U) X.functionField g) := by
     intro U hU g y hyU hy hg w hw
-    haveI : Nonempty U := ⟨⟨y, hyU⟩⟩
+    have : Nonempty U := ⟨⟨y, hyU⟩⟩
     have hord := Scheme.Hom.ord_eq_of_ker_pow_ideal_eq_span x P hP n U hU g hg y hyU hy w hw
     obtain ⟨h1, h2⟩ := hplace y w hw
-    simp only [Finsupp.smul_apply, Finsupp.single_apply, smul_eq_mul, nsmul_eq_mul]
+    simp only [Finsupp.smul_apply, Finsupp.single_apply, nsmul_eq_mul]
     by_cases hyp : pt = y
-    · rw [hord.1 hyp, if_pos (h1 hyp).symm, mul_one]
-    · rw [hord.2 hyp, if_neg (fun h => h2 hyp h.symm), mul_zero]
+    · rw [hord.1 hyp, ite_eq_left (h1 hyp).symm, mul_one]
+    · rw [hord.2 hyp, ite_eq_right (fun h => h2 hyp h.symm), mul_zero]
   constructor
   ·
     obtain ⟨D₀, φ₀, ⟨h1, h2, h3, h4, h5⟩, hf, hpin⟩ :=
@@ -2135,7 +2115,7 @@ theorem AlgebraicGeometry.Scheme.Modules.isPrincipal_sub_single_of_presentation_
     have hp := hpin (X.affineBasicOpen r) (X.affineBasicOpen r).2 g y hyr hy hIg w hw
     simp only [Finsupp.coe_sub, Pi.sub_apply]
     rw [hc, hDw w, Place.ord_mul _ hg₁ (inv_ne_zero hf), Place.ord_inv]
-    haveI : Nonempty (X.affineBasicOpen r : X.Opens) := ⟨⟨y, hyr⟩⟩
+    have : Nonempty (X.affineBasicOpen r : X.Opens) := ⟨⟨y, hyr⟩⟩
     have hp' : D₀ w + w.ord (φ₀ ⊤ ((P.ker ^ n).invModuleSection.app ⊤ (toUnitSection ⊤ 1))) =
         w.ord (algebraMap Γ(X, X.affineBasicOpen r) X.functionField g) := hp
     change D₀ w + w.ord g₁ - _ = _
@@ -2146,7 +2126,7 @@ theorem AlgebraicGeometry.Scheme.Modules.isPrincipal_sub_single_of_presentation_
 
     have hsec : ∃ (U : X.Opens) (m : Γ((P.ker ^ n).module, U)), m ≠ 0 := by
       obtain ⟨U, r, hηr, g, hgnz, hIg⟩ := hI (genericPoint X)
-      haveI : Nonempty (X.affineBasicOpen r : X.Opens) := ⟨⟨genericPoint X, hηr⟩⟩
+      have : Nonempty (X.affineBasicOpen r : X.Opens) := ⟨⟨genericPoint X, hηr⟩⟩
       have hrg := (Scheme.IdealSheafData.range_moduleIota_app_and_injective (P.ker ^ n) (X.affineBasicOpen r)).1
       have hgmem : (toUnitSection (X.affineBasicOpen r) g) ∈ Set.range ((P.ker ^ n).moduleι.app (X.affineBasicOpen r)) := by
         rw [hrg, hIg]
@@ -2165,7 +2145,7 @@ theorem AlgebraicGeometry.Scheme.Modules.isPrincipal_sub_single_of_presentation_
     have hp := hpin (X.affineBasicOpen r) (X.affineBasicOpen r).2 g y hyr hy hIg w hw
     simp only [Finsupp.coe_add, Pi.add_apply]
     rw [hc, hDw w, Place.ord_mul _ hg₂ (inv_ne_zero hc0), Place.ord_inv]
-    haveI : Nonempty (X.affineBasicOpen r : X.Opens) := ⟨⟨y, hyr⟩⟩
+    have : Nonempty (X.affineBasicOpen r : X.Opens) := ⟨⟨y, hyr⟩⟩
     change D₀ w + w.ord g₂ + _ = _
     have hp' : D₀ w + w.ord c + w.ord (algebraMap Γ(X, X.affineBasicOpen r) X.functionField g) = 0 := hp
     omega

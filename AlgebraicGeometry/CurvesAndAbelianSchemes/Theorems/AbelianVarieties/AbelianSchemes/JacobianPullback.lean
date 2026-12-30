@@ -1,8 +1,4 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.AbelianSchemes.JacobianBaseChangeToField
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_GoodReductionJacobian_AbelianSchemePropertyBundle_of_isPullback
 attribute [-simp] AlgebraicGeometry.schemeFibreEndo_snd AlgebraicGeometry.schemeFibreEndo_fst RegularLocalRingQuotientAscent.dualNumberFst_apply
@@ -92,12 +88,12 @@ theorem isConnected_fibre (hA : AbelianSchemePropertyBundle R f) (hg : IsPullbac
 
   have hk : AbelianSchemePropertyBundle ((Spec (CommRingCat.of R')).residueField s') (pullback.snd f (ιk ≫ ι)) :=
     hA.baseChange_of_field (k := (Spec (CommRingCat.of R')).residueField s') (ιk ≫ ι)
-  haveI : ConnectedSpace ↥(pullback f (ιk ≫ ι)) := connectedSpace_of_field hk
+  have : ConnectedSpace ↥(pullback f (ιk ≫ ι)) := connectedSpace_of_field hk
 
   have hsq : IsPullback (pullback.fst f' ιk ≫ g) (pullback.snd f' ιk) f (ιk ≫ ι) :=
     (IsPullback.of_hasPullback f' ιk).paste_horiz hg
   let e : f'.fiber s' ≅ pullback f (ιk ≫ ι) := hsq.isoPullback
-  haveI : ConnectedSpace ↥(f'.fiber s') :=
+  have : ConnectedSpace ↥(f'.fiber s') :=
     (AlgebraicGeometry.Scheme.homeoOfIso e).symm.surjective.connectedSpace
       (AlgebraicGeometry.Scheme.homeoOfIso e).symm.continuous
 

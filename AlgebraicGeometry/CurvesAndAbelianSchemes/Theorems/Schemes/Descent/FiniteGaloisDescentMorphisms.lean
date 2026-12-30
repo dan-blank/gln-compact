@@ -89,7 +89,7 @@ theorem tensorSelfToPi_bijective : Function.Bijective (tensorSelfToPi k K) := by
   classical
   let e := Module.Free.chooseBasis k K
   let bT := Algebra.TensorProduct.basis K e
-  haveI : FiniteDimensional K (K ⊗[k] K) := Module.Finite.of_basis bT
+  have : FiniteDimensional K (K ⊗[k] K) := Module.Finite.of_basis bT
   have hdim : Module.finrank K (K ⊗[k] K) = Module.finrank K ((K ≃ₐ[k] K) → K) := by
     rw [Module.finrank_eq_card_basis bT, Module.finrank_fintype_fun_eq_card, ← Module.finrank_eq_card_basis e,
       Fintype.card_eq_nat_card, IsGalois.card_aut_eq_finrank]
@@ -155,7 +155,7 @@ noncomputable def specTensorCover [FiniteDimensional k K] [IsGalois k K] :
       change IsOpenImmersion (Spec.map (CommRingCat.ofHom ((Pi.evalRingHom (fun _ : K ≃ₐ[k] K => K) σ).comp
         (tensorSelfAlgEquivPi k K).toRingEquiv.toRingHom)))
       rw [CommRingCat.ofHom_comp, Spec.map_comp]
-      haveI : IsIso (Spec.map (CommRingCat.ofHom (tensorSelfAlgEquivPi k K).toRingEquiv.toRingHom)) :=
+      have : IsIso (Spec.map (CommRingCat.ofHom (tensorSelfAlgEquivPi k K).toRingEquiv.toRingHom)) :=
         inferInstanceAs (IsIso (Spec.map (tensorSelfAlgEquivPi k K).toRingEquiv.toCommRingCatIso.hom))
       infer_instance)
 
@@ -226,13 +226,13 @@ theorem exists_eq_pullback_map
     ∃ g : X ⟶ Y, ∃ hg : g ≫ fY = fX,
       f = pullback.map fX (gK k K) fY (gK k K) g (𝟙 _) (𝟙 _) (by rw [Category.comp_id, hg])
             (by rw [Category.comp_id, Category.id_comp]) := by
-  haveI : QuasiCompact (gK k K) := inferInstance
-  haveI : Flat (gK k K) := inferInstance
-  haveI : Surjective (gK k K) := inferInstance
-  haveI : QuasiCompact (pullback.fst fX (gK k K)) := inferInstance
-  haveI : Flat (pullback.fst fX (gK k K)) := inferInstance
-  haveI : Surjective (pullback.fst fX (gK k K)) := inferInstance
-  haveI : EffectiveEpi (pullback.fst fX (gK k K)) := inferInstance
+  have : QuasiCompact (gK k K) := inferInstance
+  have : Flat (gK k K) := inferInstance
+  have : Surjective (gK k K) := inferInstance
+  have : QuasiCompact (pullback.fst fX (gK k K)) := inferInstance
+  have : Flat (pullback.fst fX (gK k K)) := inferInstance
+  have : Surjective (pullback.fst fX (gK k K)) := inferInstance
+  have : EffectiveEpi (pullback.fst fX (gK k K)) := inferInstance
   let e : pullback fX (gK k K) ⟶ Y := f ≫ pullback.fst fY (gK k K)
 
   have hcoeq : ∀ {Z : Scheme.{u}} (g₁ g₂ : Z ⟶ pullback fX (gK k K)),
@@ -286,15 +286,15 @@ theorem eq_of_pullback_fst_comp_eq
     (g₁ g₂ : X ⟶ Y)
     (H : pullback.fst fX (Spec.map (CommRingCat.ofHom (algebraMap k K))) ≫ g₁ =
       pullback.fst fX (Spec.map (CommRingCat.ofHom (algebraMap k K))) ≫ g₂) : g₁ = g₂ := by
-  haveI := isSchemeTheoreticallyDominant_specMap_of_injective (algebraMap k K) (algebraMap k K).injective
-  haveI : IsSchemeTheoreticallyDominant (pullback.fst fX (Spec.map (CommRingCat.ofHom (algebraMap k K)))) :=
+  have := isSchemeTheoreticallyDominant_specMap_of_injective (algebraMap k K) (algebraMap k K).injective
+  have : IsSchemeTheoreticallyDominant (pullback.fst fX (Spec.map (CommRingCat.ofHom (algebraMap k K)))) :=
     inferInstance
 
-  haveI : Y.IsSeparated := by
+  have : Y.IsSeparated := by
     rw [Scheme.isSeparated_iff, ← terminal.comp_from fY]
     infer_instance
   let e := equalizer.ι g₁ g₂
-  haveI : IsClosedImmersion e := inferInstance
+  have : IsClosedImmersion e := inferInstance
 
   let l := equalizer.lift _ H
   have hl : l ≫ e = pullback.fst fX (Spec.map (CommRingCat.ofHom (algebraMap k K))) := equalizer.lift_ι _ _
@@ -303,7 +303,7 @@ theorem eq_of_pullback_fst_comp_eq
     have := Scheme.Hom.le_ker_comp l e
     rw [hl, Scheme.Hom.ker_eq_bot (pullback.fst fX (Spec.map (CommRingCat.ofHom (algebraMap k K))))] at this
     exact this
-  haveI : IsIso e := IsClosedImmersion.isIso_iff_ker_eq_bot.mpr hker
+  have : IsIso e := IsClosedImmersion.isIso_iff_ker_eq_bot.mpr hker
   exact eq_of_epi_equalizer
 
 end GaloisDescent

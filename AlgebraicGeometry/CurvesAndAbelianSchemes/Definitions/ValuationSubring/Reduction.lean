@@ -55,8 +55,8 @@ variable {A}
 theorem pow_residueChar_bijective [IsAlgClosed L] {q : ℕ} (hq : q.Prime)
     (hA : A.LiesOverPrime q) :
     Function.Bijective (fun x : ResidueField A => x ^ q) := by
-  haveI : CharP (ResidueField A) q := charP_residueField_of_liesOverPrime_def hq hA
-  haveI : Fact q.Prime := ⟨hq⟩
+  have : CharP (ResidueField A) q := charP_residueField_of_liesOverPrime_def hq hA
+  have : Fact q.Prime := ⟨hq⟩
   constructor
   ·
     intro x y hxy
@@ -228,10 +228,10 @@ variable {A hA}
 
 theorem reduceAt_of_mem {a : L} (h : a ∈ A) :
     reduceAt A hA a = residueFieldEquivAlgebraicClosure A hA (residue A ⟨a, h⟩) :=
-  dif_pos h
+  dite_eq_left h
 
 theorem reduceAt_of_notMem {a : L} (h : a ∉ A) : reduceAt A hA a = 0 :=
-  dif_neg h
+  dite_eq_right h
 
 @[simp]
 theorem reduceAt_coe (a : A) :

@@ -1,30 +1,6 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.GradedRings.HomogeneousPrimeAvoidance
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Basic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.BaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.FramedPolarisedAbelianScheme
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.FramedPolarised.QuasiProjectiveRepresentability
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.FramedPolarised.IsoOfProjectiveEmbedding
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.HilbertFunctor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackLocalSection
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.EndomorphismExtension
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.ModuliSpaces.HilbertFunctor.Representability
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.LineBundles.JacobianSectionBasisPullback
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GeometricProperties.SmoothIrreducibleFibresOpen
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.GroupLawExistence.JacobianGroupLawOfSmoothProjective
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.GroupLawExistence.JacobianGroupLawLocusOpen
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.TorsionSubschemes.JacobianTorsionLocusIdeal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.TorsionSubschemes.JacobianTorsionBasisLocusClopen
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.LineBundles.JacobianSectionBasisLocusOpen
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.FramedPolarised.PullbackExists
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjPresentation.ClosedImmersionOfSectionBasis
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ThetaGroups.AdaptedFrame
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.ModuliSpaces.PolarisedAbelianSchemes.ThetaModuliOfFramed
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.ModuliSpaces.PolarisedAbelianSchemes.FineModuliPrimitiveRootDescent
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.ThetaGroup.LocalThetaStructureBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.ThetaGroup.LocalThetaStructureEtaleDescent
 section
 namespace FermatProofs.S_AlgebraicGeometry_exists_isAffineOpen_forall_mem_of_isImmersion_proj
 
@@ -103,7 +79,7 @@ private theorem _root_.AlgebraicGeometry.IsAffineOpen.ι_preimage_of_le {Y : Sch
   have himg : IsAffineOpen (U.ι ''ᵁ (U.ι ⁻¹ᵁ V)) := by
     rw [Scheme.Hom.image_preimage_eq_opensRange_inf, Scheme.Opens.opensRange_ι, inf_eq_right.mpr h]
     exact hV
-  haveI : IsAffine (U.ι ''ᵁ U.ι ⁻¹ᵁ V) := himg
+  have : IsAffine (U.ι ''ᵁ U.ι ⁻¹ᵁ V) := himg
   exact IsAffine.of_isIso (U.ι.isoImage (U.ι ⁻¹ᵁ V)).hom
 
 end IsAffineOpen
@@ -186,7 +162,7 @@ theorem solution
         (Spec.map (CommRingCat.ofHom (algebraMap R 𝒪))) := by
       rw [hj₂]; exact hg
     have top : IsPullback g j' j (ProjSpace.map R 𝒪 M) := IsPullback.of_bot big (by rw [hj₁]) hsq
-    haveI : IsImmersion j' := MorphismProperty.of_isPullback (P := @IsImmersion) top inferInstance
+    have : IsImmersion j' := MorphismProperty.of_isPullback (P := @IsImmersion) top inferInstance
     exact AlgebraicGeometry.exists_isAffineOpen_forall_mem_of_isImmersion_proj _ j' F
 end S_AlgebraicGeometry_isSeparated_and_quasiCompact_and_locallyOfFinitePresentation_and_forall_finset_exists_isAffineOpen_of_isPullback_of_isImmersion
 end FermatProofs
@@ -409,10 +385,10 @@ theorem solution
       simpa using this
     have hnB : IsUnit (Int.castRingHom B ((n : ℕ) : ℤ)) := by simpa using hn
     let ψ : R₀ →+* B := IsLocalization.Away.lift ((n : ℕ) : ℤ) hnB
-    letI iB : Algebra R₀ B := ψ.toAlgebra
+    let iB : Algebra R₀ B := ψ.toAlgebra
     obtain ⟨H, M, j, hj₁, hj₂, hj₃, pt, hsurj, hinj, hnat⟩ :=
       AlgebraicGeometry.FramedPolarisedAbelianScheme.exists_isImmersion_proj_represents_embedded_of_isNoetherianRing g N n R₀ hn₀
-    haveI := hj₁; haveI := hj₂; haveI := hj₃
+    have := hj₁; have := hj₂; have := hj₃
 
     let HB : Scheme.{0} := pullback (j ≫ ProjSpace.π R₀ M) (Spec.map (CommRingCat.ofHom ψ))
     let πH : HB ⟶ Spec (CommRingCat.of B) := pullback.snd _ _
@@ -531,8 +507,8 @@ theorem solution
     have hcomp : Spec.preimage s ≫ CommRingCat.ofHom φ = Spec.preimage s' := by
       apply Spec.map_injective
       rw [Spec.map_comp, Spec.map_preimage, Spec.map_preimage, hss']
-    letI i1 : Algebra 𝒪 S := alg S s
-    letI i2 : Algebra 𝒪 S' := alg S' s'
+    let i1 : Algebra 𝒪 S := alg S s
+    let i2 : Algebra 𝒪 S' := alg S' s'
     let φa : S →ₐ[𝒪] S' :=
       { φ with
         commutes' := fun r => by

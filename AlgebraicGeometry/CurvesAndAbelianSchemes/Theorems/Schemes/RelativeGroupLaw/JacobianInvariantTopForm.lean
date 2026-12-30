@@ -1,12 +1,3 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.PresheafExteriorPower
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.Determinant
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionsTensor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.KaehlerModule
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModel.TopFormOrder
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.TopFormOrder.NeronTopFormMapComposition
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.RelativeGroupLaw.JacobianInvariantTopFormOnOpens
 section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_topFormMap_mul_eq_of_forall_topFormMap_appLE_mul_eq
@@ -106,7 +97,7 @@ theorem solution
           g.topToSections d U'' ω'' = (g.topDifferentials d).presheaf.map (homOfLE le_top).op ω →
           TopFormOrder.topFormMap K L Γ(G, U'') F d ω'' = TopFormOrder.topFormMap K L Γ(G, U') F d ω' := by
   intro L F _ _ _ _ _ _ a x U' U'' hU' hU'' algU'F algU''F
-  letI := g.sectionsAlgebra U'; letI := g.sectionsAlgebra U''
+  let := g.sectionsAlgebra U'; let := g.sectionsAlgebra U''
   intro _ _ hx hax ω' ω'' hω' hω''
   classical
 
@@ -118,13 +109,13 @@ theorem solution
     (LG.mul (pullback.fst g g ≫ g) ⟨pullback.fst g g, rfl⟩ ⟨pullback.snd g g, pullback.condition.symm⟩).2
 
   obtain ⟨V, hV, haV, -⟩ := exists_affineOpen_le (⊤ : G.Opens) (a.1.base (IsLocalRing.closedPoint L)) trivial
-  letI := g.sectionsAlgebra V
+  let := g.sectionsAlgebra V
   obtain ⟨ρ, hρ⟩ := exists_ringHom_of_mem hV a.1 haV
-  letI algVL : Algebra Γ(G, V) L := ρ.toAlgebra
-  letI algVF : Algebra Γ(G, V) F := ((algebraMap L F).comp ρ).toAlgebra
-  haveI : IsScalarTower Γ(G, V) L F := IsScalarTower.of_algebraMap_eq fun _ => rfl
+  let algVL : Algebra Γ(G, V) L := ρ.toAlgebra
+  let algVF : Algebra Γ(G, V) F := ((algebraMap L F).comp ρ).toAlgebra
+  have : IsScalarTower Γ(G, V) L F := IsScalarTower.of_algebraMap_eq fun _ => rfl
 
-  haveI : IsScalarTower K Γ(G, V) L := by
+  have : IsScalarTower K Γ(G, V) L := by
     refine IsScalarTower.of_algebraMap_eq fun k => ?_
     have h1 : Spec.map (CommRingCat.ofHom ((algebraMap Γ(G, V) L).comp (algebraMap K Γ(G, V)))) =
         Spec.map (CommRingCat.ofHom (algebraMap K L)) := by
@@ -177,28 +168,28 @@ theorem solution
   have hWU'' : W ≤ m ⁻¹ᵁ U'' := hWO.trans inf_le_right
   obtain ⟨ζ, hζ⟩ := exists_ringHom_of_mem hW z hzW
 
-  letI := (pullback.fst g g ≫ g).sectionsAlgebra W
-  letI preimageSectionsAlgebra : Algebra Γ(G, V) Γ(pullback g g, W) := ((pullback.fst g g).appLE V W hWV).hom.toAlgebra
-  letI algU'W : Algebra Γ(G, U') Γ(pullback g g, W) := ((pullback.snd g g).appLE U' W hWU').hom.toAlgebra
-  letI algU''W : Algebra Γ(G, U'') Γ(pullback g g, W) := (m.appLE U'' W hWU'').hom.toAlgebra
-  letI algWF : Algebra Γ(pullback g g, W) F := ζ.toAlgebra
+  let := (pullback.fst g g ≫ g).sectionsAlgebra W
+  let preimageSectionsAlgebra : Algebra Γ(G, V) Γ(pullback g g, W) := ((pullback.fst g g).appLE V W hWV).hom.toAlgebra
+  let algU'W : Algebra Γ(G, U') Γ(pullback g g, W) := ((pullback.snd g g).appLE U' W hWU').hom.toAlgebra
+  let algU''W : Algebra Γ(G, U'') Γ(pullback g g, W) := (m.appLE U'' W hWU'').hom.toAlgebra
+  let algWF : Algebra Γ(pullback g g, W) F := ζ.toAlgebra
 
   have tower : ∀ (f : pullback g g ⟶ G) (hf : f ≫ g = pullback.fst g g ≫ g) (U : G.Opens) (hWU : W ≤ f ⁻¹ᵁ U),
       letI := g.sectionsAlgebra U
       letI : Algebra Γ(G, U) Γ(pullback g g, W) := (f.appLE U W hWU).hom.toAlgebra
       IsScalarTower K Γ(G, U) Γ(pullback g g, W) := by
     intro f hf U hWU
-    letI := g.sectionsAlgebra U
-    letI : Algebra Γ(G, U) Γ(pullback g g, W) := (f.appLE U W hWU).hom.toAlgebra
+    let := g.sectionsAlgebra U
+    let : Algebra Γ(G, U) Γ(pullback g g, W) := (f.appLE U W hWU).hom.toAlgebra
     refine IsScalarTower.of_algebraMap_eq fun k => ?_
     change ((Scheme.ΓSpecIso (CommRingCat.of K)).inv ≫ (pullback.fst g g ≫ g).appLE ⊤ W le_top).hom k =
       (f.appLE U W hWU).hom (((Scheme.ΓSpecIso (CommRingCat.of K)).inv ≫ g.appLE ⊤ U le_top).hom k)
     rw [← CommRingCat.comp_apply, Category.assoc, Scheme.Hom.appLE_comp_appLE, appLE_congr hf]
-  haveI : IsScalarTower K Γ(G, V) Γ(pullback g g, W) := tower (pullback.fst g g) rfl V hWV
-  haveI : IsScalarTower K Γ(G, U') Γ(pullback g g, W) := tower (pullback.snd g g) pullback.condition.symm U' hWU'
-  haveI : IsScalarTower K Γ(G, U'') Γ(pullback g g, W) := tower m hmg U'' hWU''
+  have : IsScalarTower K Γ(G, V) Γ(pullback g g, W) := tower (pullback.fst g g) rfl V hWV
+  have : IsScalarTower K Γ(G, U') Γ(pullback g g, W) := tower (pullback.snd g g) pullback.condition.symm U' hWU'
+  have : IsScalarTower K Γ(G, U'') Γ(pullback g g, W) := tower m hmg U'' hWU''
 
-  haveI : IsScalarTower Γ(G, V) Γ(pullback g g, W) F := by
+  have : IsScalarTower Γ(G, V) Γ(pullback g g, W) F := by
     refine IsScalarTower.of_algebraMap_eq fun v => ?_
     have : ζ.comp ((pullback.fst g g).appLE V W hWV).hom = (algebraMap L F).comp ρ := by
       apply ringHom_eq_of_SpecMap_comp_fromSpec hV
@@ -206,14 +197,14 @@ theorem solution
         IsAffineOpen.SpecMap_appLE_fromSpec _ hV hW hWV, ← Category.assoc, hζ, hz, pullback.lift_fst,
         CommRingCat.ofHom_comp, Spec.map_comp, Category.assoc, hρ]
     exact (congrArg (fun φ => φ v) this).symm
-  haveI : IsScalarTower Γ(G, U') Γ(pullback g g, W) F := by
+  have : IsScalarTower Γ(G, U') Γ(pullback g g, W) F := by
     refine IsScalarTower.of_algebraMap_eq fun v => ?_
     have : ζ.comp ((pullback.snd g g).appLE U' W hWU').hom = algebraMap Γ(G, U') F := by
       apply ringHom_eq_of_SpecMap_comp_fromSpec hU'
       rw [CommRingCat.ofHom_comp, Spec.map_comp, Category.assoc, CommRingCat.ofHom_hom,
         IsAffineOpen.SpecMap_appLE_fromSpec _ hU' hW hWU', ← Category.assoc, hζ, hz, pullback.lift_snd, hx]
     exact (congrArg (fun φ => φ v) this).symm
-  haveI : IsScalarTower Γ(G, U'') Γ(pullback g g, W) F := by
+  have : IsScalarTower Γ(G, U'') Γ(pullback g g, W) F := by
     refine IsScalarTower.of_algebraMap_eq fun v => ?_
     have : ζ.comp (m.appLE U'' W hWU'').hom = algebraMap Γ(G, U'') F := by
       apply ringHom_eq_of_SpecMap_comp_fromSpec hU''

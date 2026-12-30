@@ -1,6 +1,3 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawKernel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.MultiplicationMap.JacobianUnramifiedOfUnit
 section
 namespace FermatProofs.S_AlgebraicGeometry_eq_of_comp_eq_of_formallyUnramified_of_preconnectedSpace
@@ -21,7 +18,7 @@ theorem isOpen_range_diagonal [FormallyUnramified g] [LocallyOfFiniteType g] :
 
 theorem isClosed_range_diagonal [IsSeparated g] :
     IsClosed (Set.range (pullback.diagonal g).base) := by
-  haveI : IsClosedImmersion (pullback.diagonal g) := IsSeparated.isClosedImmersion_diagonal
+  have : IsClosedImmersion (pullback.diagonal g) := IsSeparated.isClosedImmersion_diagonal
   exact (pullback.diagonal g).isClosedEmbedding.isClosed_range
 
 variable {g}
@@ -170,15 +167,15 @@ theorem eq_of_isTorsionPoint_of_comp_eq [IsSeparated f] [LocallyOfFiniteType f]
     (x y : SchemeHomOver t f) (hx : G.IsTorsionPoint t n x) (hy : G.IsTorsionPoint t n y)
     {Z : Scheme.{u}} [Nonempty Z] (p : Z ⟶ T) (hp : p ≫ x.1 = p ≫ y.1) :
     x = y := by
-  haveI : FormallyUnramified (G.schemeNsmul n) :=
+  have : FormallyUnramified (G.schemeNsmul n) :=
     GoodReductionJacobian.RelativeGroupLaw.formallyUnramified_schemeNsmul_of_isUnit_of_isLocalRing
       G hcomm n hn
-  haveI : LocallyOfFiniteType (G.schemeNsmul n ≫ f) := by
+  have : LocallyOfFiniteType (G.schemeNsmul n ≫ f) := by
     rw [G.schemeNsmul_over n]; infer_instance
-  haveI : LocallyOfFiniteType (G.schemeNsmul n) := locallyOfFiniteType_of_comp _ f
-  haveI : IsSeparated (G.schemeNsmul n ≫ f) := by
+  have : LocallyOfFiniteType (G.schemeNsmul n) := locallyOfFiniteType_of_comp _ f
+  have : IsSeparated (G.schemeNsmul n ≫ f) := by
     rw [G.schemeNsmul_over n]; infer_instance
-  haveI : IsSeparated (G.schemeNsmul n) := IsSeparated.of_comp _ f
+  have : IsSeparated (G.schemeNsmul n) := IsSeparated.of_comp _ f
   apply Subtype.ext
   refine AlgebraicGeometry.eq_of_comp_eq_of_formallyUnramified_of_preconnectedSpace
     (G.schemeNsmul n) x.1 y.1 ?_ p hp

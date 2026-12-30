@@ -1,16 +1,5 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.ProjPresentation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.AbelianSchemes.JacobianPullback
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.Rigidity.JacobianPointedMorphismIsHomomorphism
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GlobalSections.ProperFlatFinitePresentationLocal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.GlobalFunctions.JacobianGlobalFunctionsOfFibre
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisedAbelianScheme
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.MonoidalLocalization
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.ModuliSpaces.HilbertScheme.HomSchemeRepresentable
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ClosedImmersions.EqualizerOfSeparated
 section
@@ -162,8 +151,8 @@ theorem map_one_of_map_mul {R₁ R₂ : Type} [CommRing R₁] [CommRing R₂] {A
     (φ : SchemeHomOver t₁ f₁ → SchemeHomOver t₂ f₂)
     (hφ : ∀ x y, φ (G₁.mul t₁ x y) = G₂.mul t₂ (φ x) (φ y)) :
     φ (G₁.one t₁) = G₂.one t₂ := by
-  letI := G₁.pointGroup t₁
-  letI := G₂.pointGroup t₂
+  let := G₁.pointGroup t₁
+  let := G₂.pointGroup t₂
   exact map_one (MonoidHom.mk' φ hφ)
 
 theorem map_inv_of_map_mul {R₁ R₂ : Type} [CommRing R₁] [CommRing R₂] {A₁ A₂ T₁ T₂ : Scheme.{0}}
@@ -173,8 +162,8 @@ theorem map_inv_of_map_mul {R₁ R₂ : Type} [CommRing R₁] [CommRing R₂] {A
     (φ : SchemeHomOver t₁ f₁ → SchemeHomOver t₂ f₂)
     (hφ : ∀ x y, φ (G₁.mul t₁ x y) = G₂.mul t₂ (φ x) (φ y)) (x : SchemeHomOver t₁ f₁) :
     φ (G₁.inv t₁ x) = G₂.inv t₂ (φ x) := by
-  letI := G₁.pointGroup t₁
-  letI := G₂.pointGroup t₂
+  let := G₁.pointGroup t₁
+  let := G₂.pointGroup t₂
   exact map_inv (MonoidHom.mk' φ hφ) x
 
 theorem inv_natural {R : Type} [CommRing R] {A T T' : Scheme.{0}} {f : A ⟶ Spec (CommRingCat.of R)}
@@ -225,7 +214,7 @@ abbrev δ : D.A' ⟶ D.B := D.δpt.1
 abbrev ε : D.A' ⟶ D.B := D.εpt.1
 
 theorem φ_eq_of_δ_eq_ε (h : D.δpt = D.εpt) : D.φ₁ = D.φ₂ := by
-  letI := D.LB.pointGroup D.tA
+  let := D.LB.pointGroup D.tA
   have h' : D.Φ₁ * D.Φ₂⁻¹ = 1 := h
   have : D.Φ₁ = D.Φ₂ := mul_inv_eq_one.mp h'
   exact congrArg Subtype.val this
@@ -258,7 +247,7 @@ def σ : Spec (CommRingCat.of S') ⟶ D.A' :=
 @[scoped simp] theorem σ_p : D.σ ≫ D.p = 𝟙 _ := pullback.lift_snd _ _ _
 
 theorem σ_φ₁ : D.σ ≫ D.φ₁ = (D.LB.one (𝟙 _ ≫ D.s)).1 := by
-  letI := D.LB.pointGroup (𝟙 _ ≫ D.s)
+  let := D.LB.pointGroup (𝟙 _ ≫ D.s)
   have h := D.hhom₁ (Spec (CommRingCat.of S')) (𝟙 _) (D.LA.one _) (D.LA.one _)
   rw [D.LA.one_mul] at h
 
@@ -273,7 +262,7 @@ theorem σ_φ₁ : D.σ ≫ D.φ₁ = (D.LB.one (𝟙 _ ≫ D.s)).1 := by
   exact congrArg Subtype.val h3
 
 theorem σ_φ₂ : D.σ ≫ D.φ₂ = (D.LB.one (𝟙 _ ≫ D.s)).1 := by
-  letI := D.LB.pointGroup (𝟙 _ ≫ D.s)
+  let := D.LB.pointGroup (𝟙 _ ≫ D.s)
   have h := D.hhom₂ (Spec (CommRingCat.of S')) (𝟙 _) (D.LA.one _) (D.LA.one _)
   rw [D.LA.one_mul] at h
   set u : SchemeHomOver (𝟙 _ ≫ D.s) D.g := ⟨pullback.lift (D.LA.one (𝟙 _ ≫ D.s)).1 (𝟙 _)
@@ -334,7 +323,7 @@ theorem surjective_baseChangeMap_of_ker_nilpotent (hψ : Function.Surjective ψ)
 
 theorem δ_base_eq (hψ : Function.Surjective ψ) (hnil : ∃ n : ℕ, RingHom.ker ψ ^ n = ⊥)
     (hred : D.jmap ψ ≫ D.φ₁ = D.jmap ψ ≫ D.φ₂) (a : D.A') : D.δ.base a = D.ε.base a := by
-  haveI := D.surjective_baseChangeMap_of_ker_nilpotent ψ hψ hnil
+  have := D.surjective_baseChangeMap_of_ker_nilpotent ψ hψ hnil
   obtain ⟨a'', rfl⟩ := (D.jmap ψ).surjective a
   show (D.jmap ψ ≫ D.δ).base a'' = (D.jmap ψ ≫ D.ε).base a''
   rw [D.comp_δ_eq_comp_ε_of _ hred]
@@ -356,7 +345,7 @@ theorem mem_range_lam_iff (q : PrimeSpectrum S') : q ∈ Set.range (lam 𝔭).ba
   have h := Set.ext_iff.mp (PrimeSpectrum.localization_comap_range (Rp 𝔭) 𝔭.asIdeal.primeCompl) q
   have h2 : q ∈ Set.range (lam 𝔭).base ↔ q ∈ Set.range (PrimeSpectrum.comap (algebraMap S' (Rp 𝔭))) :=
     Iff.rfl
-  rw [h2, h, Set.mem_setOf_eq,
+  rw [h2, h, Set.mem_ofPred_eq,
     show ((𝔭.asIdeal.primeCompl : Submonoid S') : Set S') = (𝔭.asIdeal : Set S')ᶜ from rfl,
     Set.disjoint_compl_left_iff_subset]
   rfl
@@ -385,8 +374,8 @@ theorem base_mem_of_isOpen {S'' : Type} [CommRing S''] (ψ : S' →+* S'') (hψ 
 
 theorem bijective_primeBaseChange_appTop (hA : AbelianSchemePropertyBundle S D.f) :
     Function.Bijective (D.pp 𝔭).appTop := by
-  haveI := hA.proper
-  haveI := hA.smooth
+  have := hA.proper
+  have := hA.smooth
   apply AlgebraicGeometry.bijective_appTop_of_isProper_of_flat_of_locallyOfFinitePresentation_of_isLocalRing
 
   set mk := Ideal.Quotient.mk (IsLocalRing.maximalIdeal (Rp 𝔭)) with hmk
@@ -482,19 +471,19 @@ theorem δ_eq_ε (hA : AbelianSchemePropertyBundle S D.f) {S'' : Type} [CommRing
     (hred : D.jmap ψ ≫ D.φ₁ = D.jmap ψ ≫ D.φ₂) : D.δ = D.ε := by
   let Y : PrimeSpectrum S' → Scheme.{0} := fun 𝔭 => D.Ap 𝔭
   let u : (∐ Y) ⟶ D.A' := Sigma.desc fun 𝔭 => D.cp 𝔭
-  haveI : Flat u := inferInstance
-  haveI : Surjective u := by
+  have : Flat u := inferInstance
+  have : Surjective u := by
     apply Surjective.sigmaDesc_of_union_range_eq_univ
     refine Set.eq_univ_of_forall fun a => ?_
     refine Set.mem_iUnion.mpr ⟨D.p.base a, ?_⟩
     show a ∈ Set.range (pullback.fst D.p (lam (D.p.base a))).base
     rw [Scheme.Pullback.range_fst]
     exact (mem_range_lam_iff _ _).mpr le_rfl
-  haveI : Epi u := Flat.epi_of_flat_of_surjective u
+  have : Epi u := Flat.epi_of_flat_of_surjective u
   rw [← cancel_epi u]
   apply Sigma.hom_ext
   intro 𝔭
-  rw [← Category.assoc, ← Category.assoc, Sigma.ι_desc]
+  rw [← Category.assoc, ← Category.assoc, Sigma.ι_comp_desc]
   exact D.comp_difference_eq_comp_unit_at_prime 𝔭 hA ψ hψ hnil hred
 
 end HData
@@ -833,7 +822,7 @@ theorem of_affine {V : Scheme.{u}} [IsAffine V] (ι : V ⟶ H) [Mono ι]
     FormallyUnramified (ι ≫ q) := by
   rw [HasRingHomProperty.iff_of_isAffine (P := @FormallyUnramified)]
   let φ := (ι ≫ q).appTop
-  letI : Algebra Γ(Spec (CommRingCat.of S), ⊤) Γ(V, ⊤) := φ.hom.toAlgebra
+  let : Algebra Γ(Spec (CommRingCat.of S), ⊤) Γ(V, ⊤) := φ.hom.toAlgebra
   show Algebra.FormallyUnramified Γ(Spec (CommRingCat.of S), ⊤) Γ(V, ⊤)
   rw [Algebra.FormallyUnramified.iff_comp_injective]
   intro B' _ _ I hI a₁ a₂ ha
@@ -963,12 +952,12 @@ def compHom {T T' : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S)) (t' : T' ⟶
 theorem comp_inv {T T' : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S)) (t' : T' ⟶ Spec (CommRingCat.of S))
     (ψ : T' ⟶ T) (hψ : ψ ≫ t = t') (x : SchemeHomOver t g) :
     schemeHomOverComp ψ hψ (LB.inv t x) = LB.inv t' (schemeHomOverComp ψ hψ x) := by
-  letI := LB.pointGroup t
-  letI := LB.pointGroup t'
+  let := LB.pointGroup t
+  let := LB.pointGroup t'
   exact map_inv (compHom LB t t' ψ hψ) x
 
 theorem inv_one {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S)) : LB.inv t (LB.one t) = LB.one t := by
-  letI := LB.pointGroup t
+  let := LB.pointGroup t
   exact _root_.inv_one
 
 theorem mul_inv_self {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S)) (x : SchemeHomOver t g) :
@@ -1300,7 +1289,7 @@ theorem piecesH [IsClosedImmersion j] (𝓛A : A.Modules) (𝓛B : B.Modules)
                   (fun _ M => M ⊗ ((Scheme.Modules.pullback (pullback.fst f s)).obj 𝓛A ⊗ (Scheme.Modules.pullback φ).obj 𝓛B)) d) k sk : ℕ) : ℚ) = Pℚ.eval (d : ℚ)) := by
   obtain ⟨U, hUc, hUqc, hU'⟩ := hpieces Pℚ
   refine ⟨j ⁻¹ᵁ U, hUc.preimage j.continuous, ?_, ?_⟩
-  · haveI := hUqc
+  · have := hUqc
     rw [← Category.assoc, ← morphismRestrict_ι, Category.assoc]
     infer_instance
   · intro S' _ s φ hφ hhom
@@ -1382,10 +1371,10 @@ theorem solution
               ((Scheme.Modules.geomFibreH0Finrank (pullback.snd f s)
                 (Nat.rec (motive := fun _ => (pullback f s).Modules) (𝟙_ (pullback f s).Modules)
                   (fun _ M => M ⊗ ((Scheme.Modules.pullback (pullback.fst f s)).obj 𝓛A ⊗ (Scheme.Modules.pullback φ).obj 𝓛B)) d) k sk : ℕ) : ℚ) = Pℚ.eval (d : ℚ))) := by
-  haveI : Smooth f := hA.smooth
-  haveI : IsProper f := hA.proper
-  haveI : Smooth g := hB.smooth
-  haveI : IsProper g := hB.proper
+  have : Smooth f := hA.smooth
+  have : IsProper f := hA.proper
+  have : Smooth g := hB.smooth
+  have : IsProper g := hB.proper
   obtain ⟨M, πM, ptM, hnat, hsurj, hinj, hsep, hlfp, hpieces⟩ :=
     AlgebraicGeometry.exists_scheme_represents_schemeHomOver_hilbertPieces_of_isProper_of_flat
       S f g 𝓛A hA₁ hA₂ 𝓛B hB₁ hB₂
@@ -1395,10 +1384,10 @@ theorem solution
   obtain ⟨Z, j, hjci, hjlfp, hZ⟩ :=
     AlgebraicGeometry.exists_isClosedImmersion_locallyOfFinitePresentation_iff_comp_eq_of_isSeparated g πM
       (HomSchemeAsm.uM LA πM Φ) (HomSchemeAsm.vM LB πM) (HomSchemeAsm.imageSection_comp_eq_structureMap LA πM Φ hΦg) (HomSchemeAsm.targetSection_comp_eq_structureMap LB πM)
-  haveI := hjci
-  haveI := hsep
-  haveI := hlfp
-  haveI : LocallyOfFinitePresentation j := hjlfp inferInstance
+  have := hjci
+  have := hsep
+  have := hlfp
+  have : LocallyOfFinitePresentation j := hjlfp inferInstance
   refine ⟨Z, j ≫ πM, HomSchemeAsm.ptH LA LB πM ptM Φ j hZ hU, ?_, ?_, ?_, inferInstance, inferInstance, inferInstance, ?_, ?_⟩
   · exact HomSchemeAsm.natH LA LB πM ptM Φ j hZ hU hnat
   · exact HomSchemeAsm.surjH LA LB hAc hBc hA hB πM ptM Φ j hZ hU hsurj

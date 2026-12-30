@@ -1,30 +1,13 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Basic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.StandardCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.TwistingSheaf
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Hom
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Constructions
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.HilbertFunctor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CommutativeAlgebra.MacaulayPower
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.FormsToTwistSections
 import Mathlib.AlgebraicGeometry.Morphisms.Separated
 import Mathlib.RingTheory.Noetherian.Basic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.ConnectingHom
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.HilbertPolynomial
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.TwistSectionsFromForms
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.TwistCohomologyOfZeroPiece
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.MacaulayGrowth.EventuallyPolynomial
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.MacaulayGrowth.GotzmannPersistence
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.IdealSheafOfHomogeneousIdeal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.LinearSectionMaximalGrowth
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.SerreVanishing
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.TwistCochainBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.ModuliSpaces.HilbertFunctor.GeneratedInOneDegree
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.MacaulayGrowth.HilbertFunctionPolynomialBound
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.MacaulayGrowth.MacaulayBound
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.MacaulayGrowth.EventualMaximalGrowth
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.ModuliSpaces.HilbertFunctor.GradedPieceBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.TwistSectionsFieldDescent
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.HomogeneousIdealFieldBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.ClosedSubschemeBaseChange
@@ -48,8 +31,8 @@ theorem eq_zero_of_restrict_mul_eq_zero {X : Scheme.{u}} {U : X.Opens} (hU : IsA
     (hg : (X.presheaf.map (homOfLE hV).op).hom t * g = 0) : g = 0 := by
   refine TopCat.Presheaf.section_ext X.sheaf V g 0 fun x hx => ?_
   rw [map_zero]
-  letI := X.presheaf.algebra_section_stalk (⟨x, hV hx⟩ : U)
-  haveI hloc := hU.isLocalization_stalk ⟨x, hV hx⟩
+  let := X.presheaf.algebra_section_stalk (⟨x, hV hx⟩ : U)
+  have hloc := hU.isLocalization_stalk ⟨x, hV hx⟩
   have htn : t ∈ nonZeroDivisors Γ(X, U) := by
     rw [mem_nonZeroDivisors_iff]
     exact ⟨fun y hy => ht y hy, fun y hy => ht y (by rw [mul_comm]; exact hy)⟩
@@ -111,7 +94,7 @@ noncomputable def mulHom (e : ℕ) (t : ∀ i : Fin (N + 1), Γ(Z, pullbackChart
         change restrictFun _ (t i) * (g.val i + g'.val i) = restrictFun _ (t i) * g.val i + restrictFun _ (t i) * g'.val i
         rw [mul_add])
       map_smul' := fun r g => twistObj.ext (funext fun i => by
-        letI := Scheme.TwoAffineOpenCover.algebraOfHom π U
+        let := Scheme.TwoAffineOpenCover.algebraOfHom π U
         change restrictFun (inf_le_right : U ⊓ pullbackChart ι i ≤ pullbackChart ι i) (t i)
             * (restrictFun (inf_le_left : U ⊓ pullbackChart ι i ≤ U) (algebraMap A (Γ(Z, U) : Type u) r) * g.val i)
           = restrictFun (inf_le_left : U ⊓ pullbackChart ι i ≤ U) (algebraMap A (Γ(Z, U) : Type u) r)
@@ -401,7 +384,7 @@ theorem frac_mem_span (ℓ : S) (hℓ : ℓ.IsHomogeneous 1) (i : Fin (n + 1)) (
       if 1 ≤ d then (DirectSum.decompose 𝒜 H (d - 1) : S) * ℓ else 0 := by
     rw [← hH]; exact DirectSum.coe_decompose_mul_of_right_mem 𝒜 d ((MvPolynomial.mem_homogeneousSubmodule 1 ℓ).mpr hℓ)
   by_cases hd : 1 ≤ d
-  · rw [if_pos hd] at hdec
+  · rw [ite_eq_left hd] at hdec
     have key : frac n k i d ⟨G, (MvPolynomial.mem_homogeneousSubmodule d G).mpr hG⟩ =
         frac n k i (d - 1) (DirectSum.decompose 𝒜 H (d - 1)) *
           frac n k i 1 ⟨ℓ, (MvPolynomial.mem_homogeneousSubmodule 1 ℓ).mpr hℓ⟩ := by
@@ -412,7 +395,7 @@ theorem frac_mem_span (ℓ : S) (hℓ : ℓ.IsHomogeneous 1) (i : Fin (n + 1)) (
       exact this _ (Nat.sub_add_cancel hd) _ (by rw [← hGd, hdec])
     rw [key, map_mul]
     exact Ideal.mul_mem_left _ _ (Ideal.subset_span rfl)
-  · rw [if_neg hd] at hdec
+  · rw [ite_eq_right hd] at hdec
     rw [frac_eq_zero n k i d _ (hGd.symm.trans hdec), map_zero]
     exact Ideal.zero_mem _
 
@@ -896,7 +879,7 @@ theorem T_res {i i' : ℕ} (s : (K).Idx i) (s' : (K).Idx i') (h : (K).inter s �
 
 include hsurj hker in
 theorem T_bijective {i : ℕ} (s : (K).Idx i) : Function.Bijective (T ιk j d μ resJ resJ_μ s) := by
-  haveI : IsSeparated (ProjSpace.π k n) := inferInstance
+  have : IsSeparated (ProjSpace.π k n) := inferInstance
   have hV : IsAffineOpen ((K₀).inter s) := (K₀).isAffineOpen_inter (ProjSpace.π k n) s
   have hle : (K₀).inter s ≤ Proj.basicOpen (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k) (MvPolynomial.X (s.1 0).down) :=
     (K₀).inter_le s 0
@@ -1060,7 +1043,7 @@ theorem solution
   obtain ⟨j, hj⟩ : ∃ j : Z' ⟶ Zk, j ≫ ιk = ι' :=
     ⟨IsClosedImmersion.lift ιk ι' (hker ▸ le_sup_left), IsClosedImmersion.lift_fac _ _ _⟩
   subst hj
-  haveI : IsClosedImmersion j := IsClosedImmersion.of_comp_isClosedImmersion j ιk
+  have : IsClosedImmersion j := IsClosedImmersion.of_comp_isClosedImmersion j ιk
 
   have resJ_μ : ∀ (U : Zk.Opens) (x : (ProjSpace.twist (ιk ≫ ProjSpace.π k n) ιk d).obj U),
       TwistCokernelSections.resJ ιk j (d + 1) U (μ.app U x) = 0 := by
@@ -1493,7 +1476,7 @@ theorem solution
   intro i
   cases i with
   | zero => exact InjectiveCohomologyMap.injective_HSuccMap_zero S K hsurj
-  | succ i => haveI := h₃ i; exact InjectiveCohomologyMap.injective_HSuccMap_succ S K i
+  | succ i => have := h₃ i; exact InjectiveCohomologyMap.injective_HSuccMap_succ S K i
 end S_AlgebraicGeometry_OModulePresheaf_AffSES_injective_inc_HSuccMap_of_forall_subsingleton_HSucc_of_surjective_proj_H0Map
 end FermatProofs
 end
@@ -1764,7 +1747,7 @@ theorem solution
     rw [hQP, ← hP d hd] at h1
     rw [hrank d hd]
     exact_mod_cast h1
-  haveI : Module.Finite k ↥((ProjSpace.twist (ιk ≫ ProjSpace.π k n) ιk d).H0 (ProjSpace.stdCoverPullback ιk)) :=
+  have : Module.Finite k ↥((ProjSpace.twist (ιk ≫ ProjSpace.π k n) ιk d).H0 (ProjSpace.stdCoverPullback ιk)) :=
     Module.finite_of_finrank_pos (by rw [← hfin, hrank d hd]; exact hpos d hd)
   have htop : LinearMap.range (Θ d) = ⊤ := Submodule.eq_top_of_finrank_eq hfin
 
@@ -1861,7 +1844,7 @@ theorem subsingleton_of_tower (T : ℕ → Type u) (m m₀ : ℕ)
     | succ r ih =>
       intro d hd h0
       obtain ⟨f, hf⟩ := hstep d hd
-      haveI : Subsingleton (T (d + 1)) := ih (d + 1) (by omega) (by omega)
+      have : Subsingleton (T (d + 1)) := ih (d + 1) (by omega) (by omega)
       exact hf.subsingleton
   intro d hd
   exact key m₀ d hd (by omega)
@@ -2226,7 +2209,7 @@ theorem homogeneous_of_span {K : Type} [CommRing K] {e : ℕ} (J : Ideal (MvPoly
 
 theorem finrank_piece_eq {K : Type} [Field K] {h : ℕ → ℕ} (p : Point K n h) (e : ℕ) :
     Module.finrank K (piece p.I e) = h e := by
-  haveI := p.finite_piece e
+  have := p.finite_piece e
   have h1 := p.rankAtStalk_piece e ⟨⊥, Ideal.isPrime_bot⟩
   rw [Module.rankAtStalk_eq_finrank_of_free] at h1
   exact h1
@@ -2328,7 +2311,7 @@ theorem solution
   let K' : Type := AlgebraicClosure k
   obtain ⟨Zk', ιk', hcl, e, hpb, hcomp⟩ :=
     AlgebraicGeometry.ProjSpace.exists_isClosedImmersion_isPullback_comp_eq_map ιk K'
-  haveI := hcl
+  have := hcl
   obtain ⟨-, hbc⟩ := AlgebraicGeometry.HilbertFunctor.exists_linearEquiv_baseChange_piece_map n k K' q.I q.homogeneous
   have hJ' : ∃ s : Set (MvPolynomial (Fin (n + 1)) K'), (∀ f ∈ s, f.IsHomogeneous m) ∧
       q.I.map (MvPolynomial.map (algebraMap k K')) = Ideal.span s := by
@@ -2340,7 +2323,7 @@ theorem solution
       = Module.finrank k (piece q.I d) := by
     intro d
     obtain ⟨ε, -⟩ := hbc d
-    haveI := q.finite_piece d
+    have := q.finite_piece d
     rw [← ε.finrank_eq, Module.finrank_baseChange]
   have hmax' : Module.finrank K' (piece (q.I.map (MvPolynomial.map (algebraMap k K'))) (m + 1))
       = Nat.macaulayPow m (Module.finrank K' (piece (q.I.map (MvPolynomial.map (algebraMap k K'))) m)) := by

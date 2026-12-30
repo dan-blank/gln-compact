@@ -1,18 +1,6 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoAffineOpenCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Deformations.SquareZeroDeformation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Deformations.SquareZeroRelativeTangent
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Deformations.SmallExtensionPairRing
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Deformations.TangentCoordinatesOfPair
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Deformations.SmallExtensionTangentCoordinates
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Deformations.TangentCoordinatesInChart
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Algebra.PointDerivations
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmallExtension.TangentCoordinatesExist
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmallExtension.TangentCoordinatesPointDerivations
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.OrderedAffineCover
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.CoverComap
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Hom
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmallExtension.TangentCoordinatesComp
@@ -141,7 +129,7 @@ theorem ΓSpecIso_inv_residue (r : T') :
 theorem algebraMap_sectionsAlgebra₂ (U' : Ak.Opens) (r : T') :
     letI := algebraOfHom fk U'
     (algT fk U').algebraMap r = algebraMap (ResidueField T') Γ(Ak, U') (residue T' r) := by
-  letI := algebraOfHom fk U'
+  let := algebraOfHom fk U'
   change ((fk ≫ Spec.map (CommRingCat.ofHom (residue T'))).appLE ⊤ U' le_top).hom
       ((Scheme.ΓSpecIso (CommRingCat.of T')).inv.hom r) =
     (fk.appLE ⊤ U' le_top).hom ((Scheme.ΓSpecIso (CommRingCat.of (ResidueField T'))).inv.hom (residue T' r))
@@ -184,8 +172,8 @@ theorem Phi_tmul (W : A.Opens) (U' : Ak.Opens) (h : U' ≤ ak ⁻¹ᵁ W) (a : R
     letI := algebraOfHom f W
     letI := algebraOfHom fk U'
     Phi f fk ak hak W U' h (a ⊗ₜ[T'] x) = algebraMap (ResidueField T') Γ(Ak, U') a * (ak.appLE W U' h).hom x := by
-  letI := algebraOfHom f W
-  letI := algT fk U'
+  let := algebraOfHom f W
+  let := algT fk U'
   show Algebra.TensorProduct.lift (phiK fk U') (phiA f fk ak hak W U' h) _ (a ⊗ₜ[T'] x) = _
   rw [Algebra.TensorProduct.lift_tmul]
   rfl
@@ -198,14 +186,14 @@ theorem res_Phi (W W₂ : A.Opens) (hW : W₂ ≤ W) (U' U₂ : Ak.Opens) (hU : 
       Phi f fk ak hak W₂ U₂ h₂
         ((Algebra.TensorProduct.map (AlgHom.id (ResidueField T') (ResidueField T'))
           (restrictAlgHom f hW)).toLinearMap y) := by
-  letI := algebraOfHom f W
-  letI := algebraOfHom f W₂
+  let := algebraOfHom f W
+  let := algebraOfHom f W₂
   induction y using TensorProduct.induction_on with
   | zero => simp only [map_zero]
   | tmul a x =>
     rw [AlgHom.toLinearMap_apply, Algebra.TensorProduct.map_tmul, Phi_tmul, Phi_tmul, map_mul]
     congr 1
-    · letI := algebraOfHom fk U'; letI := algebraOfHom fk U₂
+    · let := algebraOfHom fk U'; let := algebraOfHom fk U₂
       change (fk.appLE ⊤ U' le_top ≫ Ak.presheaf.map (homOfLE hU).op).hom _ = (fk.appLE ⊤ U₂ le_top).hom _
       rw [Scheme.Hom.appLE_map]; rfl
     · change (ak.appLE W U' h ≫ Ak.presheaf.map (homOfLE hU).op).hom x =
@@ -249,10 +237,10 @@ theorem sigma_push (hiP : iS ≫ bk = ak ≫ s) (hiSy : iS ≫ yk = fk) (W : P.O
     (Ak.presheaf.map (homOfLE hU').op).hom ((iS.app Wk).hom (σ z)) =
       Phi f fk ak hak (s ⁻¹ᵁ W) U' h
         ((Algebra.TensorProduct.map (AlgHom.id (ResidueField T') (ResidueField T')) hS).toLinearMap z) := by
-  letI := algebraOfHom qP W
-  letI := algebraOfHom f (s ⁻¹ᵁ W)
-  letI := algebraOfHom yk Wk
-  letI := algebraOfHom fk U'
+  let := algebraOfHom qP W
+  let := algebraOfHom f (s ⁻¹ᵁ W)
+  let := algebraOfHom yk Wk
+  let := algebraOfHom fk U'
   induction z using TensorProduct.induction_on with
   | zero => simp only [map_zero]
   | add y z hy hz => simp only [map_add, hy, hz]
@@ -293,7 +281,7 @@ theorem fromSpec_comp_eq {R : Type u} [CommRing R] {X : Scheme.{u}} (q : X ⟶ S
     {U : X.Opens} (hU : IsAffineOpen U) :
     letI := algebraOfHom q U
     hU.fromSpec ≫ q = Spec.map (CommRingCat.ofHom (algebraMap R Γ(X, U))) := by
-  letI := algebraOfHom q U
+  let := algebraOfHom q U
   have h1 : CommRingCat.ofHom (algebraMap R Γ(X, U)) = (Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫ q.appLE ⊤ U le_top := rfl
   rw [h1, Spec.map_comp, ← Scheme.isoSpec_Spec_inv, ← IsAffineOpen.fromSpec_top,
     IsAffineOpen.SpecMap_appLE_fromSpec q (isAffineOpen_top (Spec (CommRingCat.of R))) hU le_top]
@@ -376,11 +364,11 @@ theorem slice_coords_eq_sub (W₀ W₁ Wt : P.Opens) (hW₀ : Wt ≤ W₀) (hW�
           (restrictAlgHom f (show s ⁻¹ᵁ Wt ≤ s ⁻¹ᵁ W₁ from fun x hx => hW₁ hx))).toLinearMap ∘ₗ b₁ a -
       (Algebra.TensorProduct.map (AlgHom.id (ResidueField T') (ResidueField T'))
           (restrictAlgHom f (show s ⁻¹ᵁ Wt ≤ s ⁻¹ᵁ W₀ from fun x hx => hW₀ hx))).toLinearMap ∘ₗ b₀ a := by
-  letI := algebraOfHom qP Wt
-  letI i₀ := algebraOfHom f (s ⁻¹ᵁ W₀)
-  letI i₁ := algebraOfHom f (s ⁻¹ᵁ W₁)
-  letI it := algebraOfHom f (s ⁻¹ᵁ Wt)
-  haveI : Module.Flat T' Γ(A, s ⁻¹ᵁ Wt) := flat_sections_of_flat f (s ⁻¹ᵁ Wt) hDt
+  let := algebraOfHom qP Wt
+  let i₀ := algebraOfHom f (s ⁻¹ᵁ W₀)
+  let i₁ := algebraOfHom f (s ⁻¹ᵁ W₁)
+  let it := algebraOfHom f (s ⁻¹ᵁ Wt)
+  have : Module.Flat T' Γ(A, s ⁻¹ᵁ Wt) := flat_sections_of_flat f (s ⁻¹ᵁ Wt) hDt
   have le₀ : s ⁻¹ᵁ Wt ≤ s ⁻¹ᵁ W₀ := fun x hx => hW₀ hx
   have le₁ : s ⁻¹ᵁ Wt ≤ s ⁻¹ᵁ W₁ := fun x hx => hW₁ hx
 
@@ -439,7 +427,7 @@ theorem slice_coords_eq_sub (W₀ W₁ Wt : P.Opens) (hW₀ : Wt ≤ W₀) (hW�
         Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (I.map (algebraMap T' Γ(A, s ⁻¹ᵁ Wt))))) ≫ Spec.map (CommRingCat.ofHom (restrictAlgHom f leW).toRingHom) =
           Spec.map (CommRingCat.ofHom ρbar) ≫ Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (I.map (algebraMap T' Γ(A, s ⁻¹ᵁ W))))) := by
     intro W leW
-    letI iW := algebraOfHom f (s ⁻¹ᵁ W)
+    let iW := algebraOfHom f (s ⁻¹ᵁ W)
     have hle : I.map (algebraMap T' Γ(A, s ⁻¹ᵁ W)) ≤
         (I.map (algebraMap T' Γ(A, s ⁻¹ᵁ Wt))).comap (restrictAlgHom f leW).toRingHom := by
       rw [Ideal.map_le_iff_le_comap]
@@ -570,10 +558,10 @@ theorem slice_core (a : Γ(Ak, Ue)) (ξ : Module.Dual (ResidueField T') V) :
   refine ⟨fun r => Phi f fk ak hakw (s ⁻¹ᵁ 𝒲.U (r.1 0)) (((𝒲.comap bk).comap iS).inter r) (hle r)
     (bf (r.1 0) a ξ), ?_⟩
   funext t
-  letI i0 := algebraOfHom f (s ⁻¹ᵁ 𝒲.U (t.1 0))
-  letI i1 := algebraOfHom f (s ⁻¹ᵁ 𝒲.U (t.1 1))
-  letI it := algebraOfHom f (s ⁻¹ᵁ 𝒲.inter t)
-  letI iq := algebraOfHom qP (𝒲.inter t)
+  let i0 := algebraOfHom f (s ⁻¹ᵁ 𝒲.U (t.1 0))
+  let i1 := algebraOfHom f (s ⁻¹ᵁ 𝒲.U (t.1 1))
+  let it := algebraOfHom f (s ⁻¹ᵁ 𝒲.inter t)
+  let iq := algebraOfHom qP (𝒲.inter t)
   rw [OModulePresheaf.d_apply, Fin.sum_univ_two]
   simp only [Fin.val_zero, pow_zero, one_smul, Fin.val_one, pow_one, neg_one_zsmul]
 
@@ -732,12 +720,12 @@ theorem solution
               ((iY.app ((𝒲.comap bk).inter t)).hom (c.1 a ξ t))) := by
   classical
 
-  haveI : Smooth f := hs
-  haveI : Flat f := inferInstance
-  haveI : IsProper f := hp
-  haveI : IsSeparated f := inferInstance
-  haveI : IsSeparated (pullback.fst f f) := MorphismProperty.pullback_fst _ _ inferInstance
-  haveI : IsSeparated (pullback.snd f f) := MorphismProperty.pullback_snd _ _ inferInstance
+  have : Smooth f := hs
+  have : Flat f := inferInstance
+  have : IsProper f := hp
+  have : IsSeparated f := inferInstance
+  have : IsSeparated (pullback.fst f f) := MorphismProperty.pullback_fst _ _ inferInstance
+  have : IsSeparated (pullback.snd f f) := MorphismProperty.pullback_snd _ _ inferInstance
   have hak : IsPullback (i₀ ≫ g) fk f (Spec.map (CommRingCat.ofHom (residue T'))) := by
     have h := IsPullback.paste_horiz hi₀ hg
     rwa [← Spec.map_comp, show CommRingCat.ofHom π ≫ CommRingCat.ofHom ρ = CommRingCat.ofHom (residue T') from by
@@ -751,18 +739,18 @@ theorem solution
   have hiSyY : iY ≫ yk = fk := by rw [← hp₂k, ← Category.assoc, hiY₂, Category.id_comp]
   have hiPX : iX ≫ bk = (i₀ ≫ g) ≫ sX := by rw [hiXP, hsX]
   have hiPY : iY ≫ bk = (i₀ ≫ g) ≫ sY := by rw [hiYP, hsY]
-  haveI : IsClosedImmersion sX := by
+  have : IsClosedImmersion sX := by
     have : IsClosedImmersion (sX ≫ pullback.fst f f) := by rw [hsXfst]; infer_instance
     exact IsClosedImmersion.of_comp sX (pullback.fst f f)
-  haveI : IsClosedImmersion sY := by
+  have : IsClosedImmersion sY := by
     have : IsClosedImmersion (sY ≫ pullback.snd f f) := by rw [hsYsnd]; infer_instance
     exact IsClosedImmersion.of_comp sY (pullback.snd f f)
   have hsaffX : ∀ W : (pullback f f).Opens, IsAffineOpen W → IsAffineOpen (sX ⁻¹ᵁ W) := fun W hW => hW.preimage sX
   have hsaffY : ∀ W : (pullback f f).Opens, IsAffineOpen W → IsAffineOpen (sY ⁻¹ᵁ W) := fun W hW => hW.preimage sY
   have hWaff : ∀ {n : ℕ} (t : 𝒲.Idx n), IsAffineOpen (𝒲.inter t) := fun t =>
     Scheme.OrderedAffineCover.isAffineOpen_inter (pullback.fst f f ≫ f) 𝒲 t
-  haveI : IsAffineHom iX := inferInstance
-  haveI : IsAffineHom iY := inferInstance
+  have : IsAffineHom iX := inferInstance
+  have : IsAffineHom iY := inferInstance
   refine ⟨fun a ξ => ?_, fun a ξ => ?_⟩
   · exact SliceTangentCoordinates.slice_core (RingHom.ker π) hI hsmall V ι hι hιI f (pullback.fst f f ≫ f) fk Lk (i₀ ≫ g) hak
       Ue hUe e₁ he₁ 𝒲 m hmf (fun t => hWaff t) bk yk (fun t => σ t) (fun t x => hσ₁ t x) (fun t a => hσ₂ t a)
@@ -901,7 +889,7 @@ theorem fromSpec_comp_eq {R : Type u} [CommRing R] {X : Scheme.{u}} (q : X ⟶ S
     {U : X.Opens} (hU : IsAffineOpen U) :
     letI := algebraOfHom q U
     hU.fromSpec ≫ q = Spec.map (CommRingCat.ofHom (algebraMap R Γ(X, U))) := by
-  letI := algebraOfHom q U
+  let := algebraOfHom q U
   have h1 : CommRingCat.ofHom (algebraMap R Γ(X, U)) = (Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫ q.appLE ⊤ U le_top := rfl
   rw [h1, Spec.map_comp, ← Scheme.isoSpec_Spec_inv, ← IsAffineOpen.fromSpec_top,
     IsAffineOpen.SpecMap_appLE_fromSpec q (isAffineOpen_top (Spec (CommRingCat.of R))) hU le_top]
@@ -915,7 +903,7 @@ theorem specMap_mk_comp_isoSpec_inv_comp_eq {T' T : Type u} [CommRing T'] [CommR
     Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk ((RingHom.ker π).map (algebraMap T' Γ(X, U))))) ≫ hU.isoSpec.inv ≫ w
       = Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk ((RingHom.ker π).map (algebraMap T' Γ(X, U))))) ≫
         hU.isoSpec.inv ≫ w' := by
-  letI := algebraOfHom p U
+  let := algebraOfHom p U
   obtain ⟨-, ε, hε⟩ := AlgebraicGeometry.IsPullback.exists_iso_Spec_quotient_comp_morphismRestrict_eq π hπ hker p p₀ G hG U hU
   have hε' : Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk ((RingHom.ker π).map (algebraMap T' Γ(X, U))))) ≫ hU.isoSpec.inv
       = ε.hom ≫ (G ∣_ U) := by
@@ -963,8 +951,8 @@ theorem slice_chart
       ∃ b : Γ(Ak, Ue) → (Module.Dual (ResidueField T') V →ₗ[ResidueField T'] ((ResidueField T') ⊗[T'] Γ(A, s ⁻¹ᵁ W))),
         IsTangentCoordsOfPairAt (RingHom.ker π) V ι Γ(A, s ⁻¹ᵁ W) hU.fromSpec (hU.isoSpec.inv ≫ (s ∣_ W) ≫ mW)
           fk Lk ak Ue b := by
-  letI inst := algebraOfHom f (s ⁻¹ᵁ W)
-  haveI : Module.Flat T' Γ(A, s ⁻¹ᵁ W) :=
+  let inst := algebraOfHom f (s ⁻¹ᵁ W)
+  have : Module.Flat T' Γ(A, s ⁻¹ᵁ W) :=
     AlgebraicGeometry.Scheme.TwoAffineOpenCover.flat_sections_of_flat f (s ⁻¹ᵁ W) hU
 
   have hle : g ⁻¹ᵁ (s ⁻¹ᵁ W) ≤ s₀ ⁻¹ᵁ (G ⁻¹ᵁ W) := by
@@ -1070,7 +1058,7 @@ theorem solution
           (OModulePresheaf.unit fk).d ((𝒲.comap bk).comap iY) 0 b = fun t =>
             (Ak.presheaf.map (homOfLE ((𝒲.comap bk).comap_inter_le iY t)).op).hom
               ((iY.app ((𝒲.comap bk).inter t)).hom (c.1 a ξ t))) := by
-  haveI := hs
+  have := hs
   have hak := SliceObstructionCocycle.isPullback_specialFibre π f₀ f g hg ρ hρ fk i₀ hi₀
   have he1 : (L₀.one (𝟙 (Spec (CommRingCat.of T)))).1 ≫ f₀ = 𝟙 _ := (L₀.one (𝟙 _)).2
 
@@ -1247,7 +1235,7 @@ theorem fromSpec_comp_eq {R : Type u} [CommRing R] {X : Scheme.{u}} (q : X ⟶ S
     {U : X.Opens} (hU : IsAffineOpen U) :
     letI := algebraOfHom q U
     hU.fromSpec ≫ q = Spec.map (CommRingCat.ofHom (algebraMap R Γ(X, U))) := by
-  letI := algebraOfHom q U
+  let := algebraOfHom q U
   have h1 : CommRingCat.ofHom (algebraMap R Γ(X, U)) = (Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫ q.appLE ⊤ U le_top := rfl
   rw [h1, Spec.map_comp, ← Scheme.isoSpec_Spec_inv, ← IsAffineOpen.fromSpec_top,
     IsAffineOpen.SpecMap_appLE_fromSpec q (isAffineOpen_top (Spec (CommRingCat.of R))) hU le_top]
@@ -1261,7 +1249,7 @@ theorem specMap_mk_comp_isoSpec_inv_comp_eq {T' T : Type u} [CommRing T'] [CommR
     Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk ((RingHom.ker π).map (algebraMap T' Γ(X, U))))) ≫ hU.isoSpec.inv ≫ w
       = Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk ((RingHom.ker π).map (algebraMap T' Γ(X, U))))) ≫
         hU.isoSpec.inv ≫ w' := by
-  letI := algebraOfHom p U
+  let := algebraOfHom p U
   obtain ⟨-, ε, hε⟩ := AlgebraicGeometry.IsPullback.exists_iso_Spec_quotient_comp_morphismRestrict_eq π hπ hker p p₀ G hG U hU
   have hε' : Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk ((RingHom.ker π).map (algebraMap T' Γ(X, U))))) ≫ hU.isoSpec.inv
       = ε.hom ≫ (G ∣_ U) := by
@@ -1278,9 +1266,9 @@ variable {T' : Type u} [CommRing T'] {A : Scheme.{u}} (f : A ⟶ Spec (CommRingC
 theorem flat_sections (hs : Smooth f) {n : ℕ} (s : 𝒲.Idx n) :
     letI := algebraOfHom (pullback.fst f f ≫ f) (𝒲.inter s)
     Module.Flat T' Γ(pullback f f, 𝒲.inter s) := by
-  haveI : Smooth f := hs
-  haveI : Flat (pullback.fst f f) := MorphismProperty.pullback_fst _ _ inferInstance
-  haveI : Flat (pullback.fst f f ≫ f) := inferInstance
+  have : Smooth f := hs
+  have : Flat (pullback.fst f f) := MorphismProperty.pullback_fst _ _ inferInstance
+  have : Flat (pullback.fst f f ≫ f) := inferInstance
   exact Scheme.TwoAffineOpenCover.flat_sections_of_flat (pullback.fst f f ≫ f) (𝒲.inter s)
     (Scheme.OrderedAffineCover.isAffineOpen_inter (pullback.fst f f ≫ f) 𝒲 s)
 
@@ -1408,10 +1396,10 @@ theorem sigma_restrict (yk : Pk ⟶ Spec (CommRingCat.of (ResidueField T')))
           (restrictAlgHom (pullback.fst f f ≫ f) (𝒲.inter_le_inter_face t j)) x)
       = (Pk.presheaf.map (homOfLE ((𝒲.comap bk).inter_le_inter_face t j :
             (𝒲.comap bk).inter t ≤ (𝒲.comap bk).inter (𝒲.face t j))).op).hom (σ (𝒲.face t j) x) := by
-  letI := algebraOfHom (pullback.fst f f ≫ f) (𝒲.inter t)
-  letI := algebraOfHom (pullback.fst f f ≫ f) (𝒲.inter (𝒲.face t j))
-  letI := algebraOfHom yk ((𝒲.comap bk).inter t)
-  letI := algebraOfHom yk ((𝒲.comap bk).inter (𝒲.face t j))
+  let := algebraOfHom (pullback.fst f f ≫ f) (𝒲.inter t)
+  let := algebraOfHom (pullback.fst f f ≫ f) (𝒲.inter (𝒲.face t j))
+  let := algebraOfHom yk ((𝒲.comap bk).inter t)
+  let := algebraOfHom yk ((𝒲.comap bk).inter (𝒲.face t j))
   induction x using TensorProduct.induction_on with
   | zero => rw [map_zero, map_zero, map_zero]; exact (map_zero _).symm
   | add x y hx hy => rw [map_add, map_add, hx, hy, map_add]; exact (map_add _ _ _).symm
@@ -1586,9 +1574,9 @@ theorem coords_restrict_face
       fk Lk ak Ue
       (fun a => (Algebra.TensorProduct.map (AlgHom.id (ResidueField T') (ResidueField T'))
           (restrictAlgHom (pullback.fst f f ≫ f) (𝒲.inter_le_inter_face t r))).toLinearMap ∘ₗ δr a) := by
-  letI := algebraOfHom (pullback.fst f f ≫ f) (𝒲.inter t)
-  letI := algebraOfHom (pullback.fst f f ≫ f) (𝒲.inter (𝒲.face t r))
-  haveI := hflat
+  let := algebraOfHom (pullback.fst f f ≫ f) (𝒲.inter t)
+  let := algebraOfHom (pullback.fst f f ≫ f) (𝒲.inter (𝒲.face t r))
+  have := hflat
   have h := AlgebraicGeometry.SmallExtension.isTangentCoordsOfPairAt_comp_of_flat I hI hsmall V ι hι hιI
     Γ(pullback f f, 𝒲.inter (𝒲.face t r)) Γ(pullback f f, 𝒲.inter t)
     (restrictAlgHom (pullback.fst f f ≫ f) (𝒲.inter_le_inter_face t r)) _ _ fk Lk ak Ue _ hδr
@@ -1727,8 +1715,8 @@ theorem main
             (pullback f f).homOfLE (𝒲.inter_le s 1) ≫ m (s.1 1))
           fk Lk (i₀ ≫ g) Ue (fun a => δ.1 a) := by
     intro s
-    letI := algebraOfHom (pullback.fst f f ≫ f) (𝒲.inter s)
-    haveI := slot_flat s
+    let := algebraOfHom (pullback.fst f f ≫ f) (𝒲.inter s)
+    have := slot_flat s
     exact AlgebraicGeometry.SmallExtension.exists_pointDerivations_isTangentCoordsOfPairAt_of_flat
       (RingHom.ker π) hI hsmall V ι hι hιI Γ(pullback f f, 𝒲.inter s) f
       _ (slot_over s (s.1 0) (𝒲.inter_le s 0)) _ (slot_over s (s.1 1) (𝒲.inter_le s 1))
@@ -1743,8 +1731,8 @@ theorem main
       ∃ L : ((ResidueField T') ⊗[T'] Γ(pullback f f, 𝒲.inter s)) →ₗ[ResidueField T']
           (OModulePresheaf.unit (p₁ ≫ fk)).obj ((𝒲.comap bk).inter s), ∀ x, L x = σ s x := by
     intro n s
-    letI := algebraOfHom (pullback.fst f f ≫ f) (𝒲.inter s)
-    letI := algebraOfHom (p₁ ≫ fk) ((𝒲.comap bk).inter s)
+    let := algebraOfHom (pullback.fst f f ≫ f) (𝒲.inter s)
+    let := algebraOfHom (p₁ ≫ fk) ((𝒲.comap bk).inter s)
     refine ⟨{ toFun := fun x => σ s x, map_add' := fun x y => map_add (σ s) x y, map_smul' := fun r x => ?_ }, fun x => rfl⟩
     show σ s (r • x) = r • σ s x
     rw [Algebra.smul_def, Algebra.TensorProduct.algebraMap_apply, Algebra.algebraMap_self, RingHom.id_apply, map_mul,
@@ -1757,7 +1745,7 @@ theorem main
     intro n s r x
     rw [← hσL, ← hσL, map_smul]
 
-  letI := algebraOfHom fk Ue
+  let := algebraOfHom fk Ue
   obtain ⟨c, hc0⟩ := exists_pointDerivations_pi
     ((Ue.topIso.inv ≫ e₁.appTop ≫ (Scheme.ΓSpecIso (CommRingCat.of (ResidueField T'))).hom).hom)
     (fun s : 𝒲.Idx 1 => letI := algebraOfHom (pullback.fst f f ≫ f) (𝒲.inter s)
@@ -1784,7 +1772,7 @@ theorem main
     intro a ξ
     funext t
     rw [OModulePresheaf.d_apply, Pi.zero_apply]
-    letI := algebraOfHom (pullback.fst f f ≫ f) (𝒲.inter t)
+    let := algebraOfHom (pullback.fst f f ≫ f) (𝒲.inter t)
 
     let w : Fin (1 + 2) → (Spec (CommRingCat.of Γ(pullback f f, 𝒲.inter t)) ⟶ A) := fun x =>
       (Scheme.OrderedAffineCover.isAffineOpen_inter (pullback.fst f f ≫ f) 𝒲 t).isoSpec.inv ≫

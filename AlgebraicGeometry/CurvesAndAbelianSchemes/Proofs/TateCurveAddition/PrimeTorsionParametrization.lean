@@ -1,9 +1,7 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.TateCurve.SymmetricAdditionDistinctPoints
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.TateCurve.IsometryInvariance
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.Torsion.WeierstrassPrimeTorsionCardinalityBound
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.Torsion.WeierstrassPrimeTorsionFinite
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 namespace FermatProofs.S_TateCurve_eq_zero_or_eq_tateParam_of_prime_nsmul_eq_zero
 attribute [-instance] instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two
@@ -183,8 +181,8 @@ private theorem coords_eq_tateParam_of_prime_nsmul_eq_zero
     exact hq0 (by rw [← ht, h0, zero_pow hp.ne_zero])
   have hodd : Odd p := hp.odd_of_ne_two (by omega)
   have hpK : (p : K) ≠ 0 := Nat.cast_ne_zero.mpr hp.ne_zero
-  haveI : (curve q).IsElliptic := ⟨isUnit_iff_ne_zero.mpr (Δ_ne_zero hq0 hq)⟩
-  haveI : Finite ((curve q).n_torsionGen p) :=
+  have : (curve q).IsElliptic := ⟨isUnit_iff_ne_zero.mpr (Δ_ne_zero hq0 hq)⟩
+  have : Finite ((curve q).n_torsionGen p) :=
     WeierstrassCurve.finite_p_torsion_of_natCast_ne_zero (W := curve q) hp hp5 hpK
 
   set par : ℕ → ℕ → (curve q).toAffine.Point := fun i j =>
@@ -200,11 +198,11 @@ private theorem coords_eq_tateParam_of_prime_nsmul_eq_zero
           (tateParam_offLattice hq0 hq hζ ht hi hj hij)) := by
     intro i j hi hj hij
     simp only [hpar]
-    rw [dif_pos ⟨hi, hj, hij⟩]
+    rw [dite_eq_left ⟨hi, hj, hij⟩]
   have hpar_zero : ∀ {i j : ℕ}, (i = 0 ∧ j = 0) → par i j = 0 := by
     intro i j hij
     simp only [hpar]
-    rw [dif_neg (fun h => h.2.2 hij)]
+    rw [dite_eq_right (fun h => h.2.2 hij)]
 
   have hpar_mem : ∀ i j : ℕ, par i j ∈ Submodule.torsionBy ℤ (curve q).toAffine.Point p := by
     intro i j
@@ -216,7 +214,7 @@ private theorem coords_eq_tateParam_of_prime_nsmul_eq_zero
     ·
 
       simp only [hpar]
-      rw [dif_neg hij]
+      rw [dite_eq_right hij]
       exact Submodule.zero_mem _
 
   let f : Fin p × Fin p → (curve q).n_torsionGen p :=

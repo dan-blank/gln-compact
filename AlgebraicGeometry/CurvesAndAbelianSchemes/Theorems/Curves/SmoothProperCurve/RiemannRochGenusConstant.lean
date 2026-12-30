@@ -1,25 +1,15 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoAffineOpenCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.OrderedAffineCover
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechFiniteness.TwoAffineCover
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechFiniteness.StructureSheafProper
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import Mathlib.AlgebraicGeometry.Morphisms.Proper
 import Mathlib.RingTheory.Finiteness.Basic
 import Mathlib.RingTheory.Noetherian.Basic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoChartCech
 import Mathlib.RingTheory.Flat.Basic
 import Mathlib.RingTheory.Flat.Equalizer
 import Mathlib.RingTheory.LocalRing.Module
 import Mathlib.LinearAlgebra.TensorProduct.Prod
 import Mathlib.LinearAlgebra.TensorProduct.RightExactness
 import Mathlib.Algebra.Module.Projective
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.CoherentBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.MappingProperty
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Schemes.SmoothProperCurve
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.CurveModel
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.AdelicIndex
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.Repartitions
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RiemannRoch.GenusIsomorphismInvariance
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.TwoAffineOpenCover.SectionsFlat
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.TwoAffineOpenCover.CechDifferentialRankAlgebraicallyClosed
@@ -107,8 +97,8 @@ theorem solution {R : Type u} [CommRing R] [IsNoetherianRing R] {X : Scheme.{u}}
     rfl
   have hι0 : Function.Bijective ι0 := ⟨fun _ _ h => h, fun p => ⟨p, rfl⟩⟩
   have hι1 : Function.Bijective ι1 := ⟨fun _ _ h => h, fun p => ⟨p, rfl⟩⟩
-  haveI := h0
-  haveI := h1
+  have := h0
+  have := h1
   exact ⟨Module.Finite.equiv (LinearEquiv.ofBijective _
       (TwoChartCech.Sk1.kerMap_bijective_of_bijective S.cechDiff T.cechDiff ι0 ι1 comm hι0 hι1.1)),
     Module.Finite.equiv (LinearEquiv.ofBijective _
@@ -248,7 +238,7 @@ def kerToDegreeZeroTerm : LinearMap.ker d →ₗ[R] K0 d :=
       exact hx)
 
 def kerEquiv : LinearMap.ker (dK d) ≃ₗ[R] LinearMap.ker d := by
-  refine LinearEquiv.ofLinear
+  refine LinearEquiv.ofLinearMap
     (LinearMap.codRestrict (LinearMap.ker d) ((iota0 d).comp (LinearMap.ker (dK d)).subtype) ?_)
     (LinearMap.codRestrict (LinearMap.ker (dK d)) (kerToDegreeZeroTerm d) (fun x => by
       simp only [LinearMap.mem_ker, dK_apply]; rfl))
@@ -267,9 +257,9 @@ def kerEquiv : LinearMap.ker (dK d) ≃ₗ[R] LinearMap.ker d := by
     rw [hv']
 
 theorem finite_K0 [IsNoetherianRing R] [Module.Finite R (LinearMap.ker d)] : Module.Finite R (K0 d) := by
-  haveI hker : Module.Finite R (LinearMap.ker (dK d)) := Module.Finite.equiv (kerEquiv d).symm
-  haveI hquot : Module.Finite R (K0 d ⧸ LinearMap.ker (dK d)) := by
-    haveI : Module.Finite R (LinearMap.range (dK d)) := inferInstance
+  have hker : Module.Finite R (LinearMap.ker (dK d)) := Module.Finite.equiv (kerEquiv d).symm
+  have hquot : Module.Finite R (K0 d ⧸ LinearMap.ker (dK d)) := by
+    have : Module.Finite R (LinearMap.range (dK d)) := inferInstance
     exact Module.Finite.equiv (dK d).quotKerEquivRange.symm
   exact Module.Finite.of_submodule_quotient (LinearMap.ker (dK d))
 
@@ -512,7 +502,7 @@ theorem rk_add_h1 :
 theorem main :
     (Module.finrank K (LinearMap.ker (G.d.baseChange K)) : ℤ) -
       Module.finrank K ((K ⊗[R] G.C1) ⧸ LinearMap.range (G.d.baseChange K)) = G.chi := by
-  haveI : Nontrivial R := (algebraMap R K).domain_nontrivial
+  have : Nontrivial R := (algebraMap R K).domain_nontrivial
   have h0 := h0_add_rk G K
   have h1 := rk_add_h1 G K
   rw [Module.finrank_baseChange] at h0 h1
@@ -594,18 +584,18 @@ theorem solution
       (∀ D : Divisor k L, (ell D : ℤ) - ell (Kc - D) = Divisor.degree D + 1 - g') → g' = g := by
   classical
 
-  haveI : Module.Flat R (𝒱.cover c).A0 :=
+  have : Module.Flat R (𝒱.cover c).A0 :=
     Scheme.TwoAffineOpenCover.flat_sections_of_flat c 𝒱.U0 𝒱.isAffineOpen_U0
-  haveI : Module.Flat R (𝒱.cover c).A1 :=
+  have : Module.Flat R (𝒱.cover c).A1 :=
     Scheme.TwoAffineOpenCover.flat_sections_of_flat c 𝒱.U1 𝒱.isAffineOpen_U1
-  haveI : Module.Flat R (𝒱.cover c).A01 :=
+  have : Module.Flat R (𝒱.cover c).A01 :=
     Scheme.TwoAffineOpenCover.flat_sections_of_flat c (𝒱.U0 ⊓ 𝒱.U1) 𝒱.isAffineOpen_inf
-  haveI : Module.Flat R ((𝒱.structureSheafSections c).M0 × (𝒱.structureSheafSections c).M1) :=
+  have : Module.Flat R ((𝒱.structureSheafSections c).M0 × (𝒱.structureSheafSections c).M1) :=
     FlatProdModule.flat_prod
-  haveI : Module.Flat R (𝒱.structureSheafSections c).M01 := inferInstance
+  have : Module.Flat R (𝒱.structureSheafSections c).M01 := inferInstance
   obtain ⟨hfin0, hfin1⟩ := Scheme.TwoAffineOpenCover.finite_H0_H1_structureSheaf 𝒱 c
-  haveI := hfin0
-  haveI := hfin1
+  have := hfin0
+  have := hfin1
   obtain ⟨Γ⟩ := TwoChartCech.GrothendieckComplex.nonempty_of_isLocalRing
     (𝒱.structureSheafSections c).cechDiff
   refine ⟨(1 - Γ.G.chi).toNat, ?_⟩
@@ -613,7 +603,7 @@ theorem solution
 
   obtain ⟨f, rfl⟩ : ∃ f : CommRingCat.of R ⟶ CommRingCat.of k, Spec.map f = s :=
     ⟨Spec.preimage s, Spec.map_preimage s⟩
-  letI : Algebra R k := f.hom.toAlgebra
+  let : Algebra R k := f.hom.toAlgebra
 
   have h1 : g' = functionFieldGenus k L := CurveModel.eq_functionFieldGenus_of_forall_ell_sub_ell_eq M hRR
 
@@ -621,8 +611,8 @@ theorem solution
       letI := (baseToFunctionField
         (pullback.snd c (Scheme.TwoAffineOpenCover.specMap R k))).toAlgebra
       exact functionFieldGenus k (pullback c (Scheme.TwoAffineOpenCover.specMap R k)).functionField) := by
-    letI := M.functionFieldAlgebra
-    letI := (baseToFunctionField
+    let := M.functionFieldAlgebra
+    let := (baseToFunctionField
       (pullback.snd c (Scheme.TwoAffineOpenCover.specMap R k))).toAlgebra
     obtain ⟨φ⟩ := nonempty_algEquiv_functionField_of_iso M.toBase
       (pullback.snd c (Scheme.TwoAffineOpenCover.specMap R k)) e he

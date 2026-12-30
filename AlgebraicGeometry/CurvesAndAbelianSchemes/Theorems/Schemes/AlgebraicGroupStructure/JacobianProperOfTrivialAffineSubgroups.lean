@@ -1,20 +1,5 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.DimensionTheory.KrullHeightDimensionFormula
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IdealSheaves.ReducedInducedSubscheme
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.EndomorphismExtension
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.PartialAction
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.AlgebraicGroupStructure.JacobianIdentityComponentGeometricallyConnected
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.AlgebraicGroupStructure.JacobianReducedClosedSubgroup
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmoothRelativeDimension.KrullDimensionLowerBound
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmoothRelativeDimension.KrullDimensionUpperBound
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.AlgebraicGroupStructure.JacobianSmoothIdentityComponentPerfectField
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Topology.KrullDimension.ProperClosedSubset
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IntegralReduced.SmoothPreconnected
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawKernel
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.PartialActions.JacobianFixedPointOfAction
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.PartialActions.JacobianAffineOfFixedPoint
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.PartialActions.JacobianStableSubsetOfNonProper
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.AlgebraicGroupStructure.JacobianComplementOfProperSubgroup
@@ -41,16 +26,16 @@ theorem height_eq_ringKrullDim_of_isMaximal (k : Type u) [Field k] {A : Type v} 
     (m.height : WithBot ℕ∞) = ringKrullDim A := by
   have h := Ideal.height_add_ringKrullDim_quotient_eq_ringKrullDim_of_finiteType k m
   have h0 : ringKrullDim (A ⧸ m) = 0 := by
-    letI : Field (A ⧸ m) := Ideal.Quotient.field m
+    let : Field (A ⧸ m) := Ideal.Quotient.field m
     exact ringKrullDim_eq_zero_of_field (A ⧸ m)
   rwa [h0, add_zero] at h
 
 theorem exists_ringKrullDim_eq_natCast (k : Type u) {A : Type v} [Field k] [CommRing A]
     [IsDomain A] [Algebra k A] [Algebra.FiniteType k A] : ∃ n : ℕ, ringKrullDim A = n := by
-  haveI : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing k A
+  have : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing k A
   obtain ⟨m, hm⟩ := Ideal.exists_maximal A
   have hfin : m.height ≠ ⊤ := by
-    haveI : m.FiniteHeight := inferInstance
+    have : m.FiniteHeight := inferInstance
     exact Ideal.height_ne_top hm.ne_top
   obtain ⟨n, hn⟩ := ENat.ne_top_iff_exists.mp hfin
   refine ⟨n, ?_⟩
@@ -61,15 +46,15 @@ theorem ringKrullDim_le_ringKrullDim_localization (k : Type u) [Field k] {A : Ty
     [IsDomain A] [Algebra k A] [Algebra.FiniteType k A] {g : A} (hg : g ≠ 0)
     (L : Type v) [CommRing L] [Algebra A L] [IsLocalization.Away g L] :
     ringKrullDim A ≤ ringKrullDim L := by
-  haveI : IsJacobsonRing A := isJacobsonRing_of_finiteType (A := k) (B := A)
+  have : IsJacobsonRing A := isJacobsonRing_of_finiteType (A := k) (B := A)
 
   have hjac : (⊥ : Ideal A).jacobson = ⊥ := by
-    rw [← Ideal.radical_eq_jacobson, Ideal.radical_bot_of_noZeroDivisors]
+    rw [← Ideal.radical_eq_jacobson, Ideal.radical_bot_of_isReduced]
   have hg' : g ∉ (⊥ : Ideal A).jacobson := by rw [hjac]; simpa using hg
   rw [Ideal.jacobson, Ideal.mem_sInf] at hg'
-  simp only [Set.mem_setOf_eq, not_forall, exists_prop] at hg'
+  simp only [Set.mem_ofPred_eq, not_forall, exists_prop] at hg'
   obtain ⟨M, ⟨-, hM⟩, hgM⟩ := hg'
-  haveI : M.IsMaximal := hM
+  have : M.IsMaximal := hM
 
   have hdisj : Disjoint ((Submonoid.powers g : Submonoid A) : Set A) (M : Set A) := by
     rw [Set.disjoint_left]
@@ -77,7 +62,7 @@ theorem ringKrullDim_le_ringKrullDim_localization (k : Type u) [Field k] {A : Ty
     exact hgM (hM.isPrime.mem_of_pow_mem n hn)
   have hMap : (M.map (algebraMap A L)).height = M.height :=
     IsLocalization.height_map_of_disjoint (Submonoid.powers g) M hdisj
-  haveI : (M.map (algebraMap A L)).IsPrime :=
+  have : (M.map (algebraMap A L)).IsPrime :=
     IsLocalization.isPrime_of_isPrime_disjoint (Submonoid.powers g) L M hM.isPrime hdisj
   calc ringKrullDim A = M.height := (height_eq_ringKrullDim_of_isMaximal k M).symm
     _ = (M.map (algebraMap A L)).height := by rw [hMap]
@@ -90,19 +75,19 @@ theorem exists_minimalPrime_ringKrullDim_le (k : Type u) [Field k] {A : Type v} 
     ∃ Q : Ideal A, Q.IsPrime ∧ Q ≤ P ∧ m.map φ ≤ Q ∧
       ringKrullDim A ≤ ringKrullDim (A ⧸ Q) +
         ((m.map (Ideal.Quotient.mk (RingHom.ker φ))).height : WithBot ℕ∞) := by
-  haveI : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing k A
+  have : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing k A
 
   set J : Ideal A := m.map φ with hJ
   have hJP : J ≤ P := by rw [hJ, Ideal.map_le_iff_le_comap, hmP]
   obtain ⟨Q, hQmin, hQP⟩ := Ideal.exists_minimalPrimes_le hJP
-  haveI hQ : Q.IsPrime := hQmin.1.1
+  have hQ : Q.IsPrime := hQmin.1.1
   have hJQ : J ≤ Q := hQmin.1.2
   refine ⟨Q, hQ, hQP, hJQ, ?_⟩
 
   set I : Ideal B := RingHom.ker φ with hI
   let ψ : B ⧸ I →+* A := RingHom.kerLift φ
   have hψmk : ψ.comp (Ideal.Quotient.mk I) = φ := RingHom.ext fun b => RingHom.kerLift_mk φ b
-  letI : Algebra (B ⧸ I) A := ψ.toAlgebra
+  let : Algebra (B ⧸ I) A := ψ.toAlgebra
 
   set m' : Ideal (B ⧸ I) := m.map (Ideal.Quotient.mk I) with hm'
   have hIm : I ≤ m := by
@@ -111,7 +96,7 @@ theorem exists_minimalPrime_ringKrullDim_le (k : Type u) [Field k] {A : Type v} 
   have hm'c : m'.comap (Ideal.Quotient.mk I) = m := by
     rw [hm', Ideal.comap_map_of_surjective _ Ideal.Quotient.mk_surjective, ← RingHom.ker_eq_comap_bot,
       Ideal.mk_ker, sup_eq_left.mpr hIm]
-  haveI hm'max : m'.IsMaximal := by
+  have hm'max : m'.IsMaximal := by
     refine (Ideal.map_eq_top_or_isMaximal_of_surjective _ Ideal.Quotient.mk_surjective hm).resolve_left ?_
     intro htop
     apply hm.ne_top
@@ -121,7 +106,7 @@ theorem exists_minimalPrime_ringKrullDim_le (k : Type u) [Field k] {A : Type v} 
   have hm'J : m'.map (algebraMap (B ⧸ I) A) = J := by
     show (m.map (Ideal.Quotient.mk I)).map ψ = m.map φ
     rw [Ideal.map_map, hψmk]
-  haveI : Q.LiesOver m' := by
+  have : Q.LiesOver m' := by
     refine ⟨(hm'max.eq_of_le ?_ ?_)⟩
     · exact Ideal.IsPrime.ne_top inferInstance
     · rw [Ideal.under_def, ← Ideal.map_le_iff_le_comap, hm'J]
@@ -136,7 +121,7 @@ theorem exists_minimalPrime_ringKrullDim_le (k : Type u) [Field k] {A : Type v} 
       exact this
     have hqeq : Q.map (Ideal.Quotient.mk J) = q := by
       rw [← hqQ, Ideal.map_comap_of_surjective _ Ideal.Quotient.mk_surjective]
-    haveI : q.IsPrime := hq.1.1
+    have : q.IsPrime := hq.1.1
     rw [hqeq]
     exact Ideal.height_eq_zero_iff.mpr hq
   rw [hQJ, add_zero] at hkrull
@@ -162,8 +147,8 @@ theorem topologicalKrullDim_le_of_forall_exists_isOpenEmbedding {X : Type u} [To
     Order.krullDim_eq_iSup_coheight]
   refine iSup_le fun x => ?_
   obtain ⟨U, _, g, hg, ⟨y, rfl⟩, hU⟩ := h x
-  haveI : QuasiSober U := hg.quasiSober
-  haveI : T0Space U := hg.isEmbedding.t0Space
+  have : QuasiSober U := hg.quasiSober
+  have : T0Space U := hg.isEmbedding.t0Space
   rw [hg.coheight_eq (x := y)]
   calc (↑(Order.coheight y) : WithBot ℕ∞) ≤ Order.krullDim U := Order.coheight_le_krullDim _
     _ = topologicalKrullDim U :=
@@ -237,10 +222,10 @@ theorem topologicalKrullDim_le_ringKrullDim {X : Scheme.{u}} (fX : X ⟶ Spec (C
     rw [Scheme.basicOpen_zero] at hzg
     exact hzg
 
-  haveI : Nonempty U' := ⟨⟨ξ, hξU'⟩⟩
-  letI := chartAlgebra fX U'
-  haveI := chart_finiteType fX hU'
-  haveI := hU'.isLocalization_basicOpen g
+  have : Nonempty U' := ⟨⟨ξ, hξU'⟩⟩
+  let := chartAlgebra fX U'
+  have := chart_finiteType fX hU'
+  have := hU'.isLocalization_basicOpen g
   have h1 : ringKrullDim Γ(X, U') ≤ ringKrullDim Γ(X, X.basicOpen g) :=
     ringKrullDim_le_ringKrullDim_localization k hg _
   have h2 : ringKrullDim Γ(X, X.basicOpen g) = topologicalKrullDim ↥(X.basicOpen g) :=
@@ -264,18 +249,18 @@ theorem main_integral {X Y : Scheme.{u}}
   obtain ⟨U, hU, hxU, hUV⟩ := exists_isAffineOpen_mem_and_subset hxV
   have hUV' : U ≤ o ⁻¹ᵁ V := hUV
 
-  haveI : Nonempty U := ⟨⟨x, hxU⟩⟩
-  letI algA := chartAlgebra fX U
-  haveI : Algebra.FiniteType k Γ(X, U) := chart_finiteType fX hU
-  haveI : IsNoetherianRing Γ(Y, V) := by
-    letI := chartAlgebra fY V
-    haveI : Algebra.FiniteType k Γ(Y, V) := chart_finiteType fY hV
+  have : Nonempty U := ⟨⟨x, hxU⟩⟩
+  let algA := chartAlgebra fX U
+  have : Algebra.FiniteType k Γ(X, U) := chart_finiteType fX hU
+  have : IsNoetherianRing Γ(Y, V) := by
+    let := chartAlgebra fY V
+    have : Algebra.FiniteType k Γ(Y, V) := chart_finiteType fY hV
     exact Algebra.FiniteType.isNoetherianRing k Γ(Y, V)
   let φ : Γ(Y, V) →+* Γ(X, U) := (o.appLE V U hUV').hom
 
   let px : PrimeSpectrum Γ(X, U) := hU.primeIdealOf ⟨x, hxU⟩
   let py : PrimeSpectrum Γ(Y, V) := hV.primeIdealOf ⟨y, hyV⟩
-  haveI hmax : py.asIdeal.IsMaximal := hV.primeIdealOf_isMaximal_of_isClosed ⟨y, hyV⟩ hy
+  have hmax : py.asIdeal.IsMaximal := hV.primeIdealOf_isMaximal_of_isClosed ⟨y, hyV⟩ hy
   have hcomap : px.comap φ = py := by
     have h := IsAffineOpen.comap_primeIdealOf_appLE (f := o) V hV U hU hUV' hxU
 
@@ -374,7 +359,7 @@ theorem main {X Y : Scheme.{u}}
 
   let Xr : Scheme.{u} := (vanishingIdeal (⊤ : Closeds X)).subscheme
   let ι : Xr ⟶ X := (vanishingIdeal (⊤ : Closeds X)).subschemeι
-  haveI : IsReduced Xr :=
+  have : IsReduced Xr :=
     (AlgebraicGeometry.Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal_and_le_ker
       (⊤ : Closeds X)).1
   have hrange : Set.range ι = Set.univ := by
@@ -388,8 +373,8 @@ theorem main {X Y : Scheme.{u}}
   have hemb : IsEmbedding ι := ι.isClosedEmbedding.isEmbedding
   let e : Xr ≃ₜ X := hemb.toHomeomorphOfSurjective hsurj
   have he : ∀ z, e z = ι z := fun z => rfl
-  haveI : IrreducibleSpace Xr := e.irreducibleSpace_iff.mpr inferInstance
-  haveI : IsIntegral Xr := isIntegral_of_irreducibleSpace_of_isReduced Xr
+  have : IrreducibleSpace Xr := e.irreducibleSpace_iff.mpr inferInstance
+  have : IsIntegral Xr := isIntegral_of_irreducibleSpace_of_isReduced Xr
 
   obtain ⟨x', hx'⟩ := hsurj x
   have hx'' : (ι ≫ o) x' = y := by rw [Scheme.Hom.comp_apply, hx', hx]
@@ -578,7 +563,7 @@ theorem exists_kPoint [IsAlgClosed k] {X : Scheme.{u}} (tX : X ⟶ Spec (CommRin
     [LocallyOfFiniteType tX] {Z : Set X} (hZ : IsLocallyClosed Z) (hne : Z.Nonempty) :
     ∃ x : SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) tX,
       x.1 (IsLocalRing.closedPoint k) ∈ Z := by
-  haveI : JacobsonSpace X := LocallyOfFiniteType.jacobsonSpace tX
+  have : JacobsonSpace X := LocallyOfFiniteType.jacobsonSpace tX
   obtain ⟨x, hxZ, hxc⟩ := nonempty_inter_closedPoints hne hZ
   exact ⟨⟨pointOfClosedPoint tX x hxc, pointOfClosedPoint_comp _ _ _⟩,
     by rwa [pointOfClosedPoint_apply]⟩
@@ -620,7 +605,7 @@ theorem geometricallyIrreducible [LocallyOfFiniteType f] [QuasiCompact f] [Conne
   have hsurj : Function.Surjective i := by
     rw [← Set.range_eq_univ, hrange]
     exact PreconnectedSpace.connectedComponent_eq_univ _
-  haveI : IsIso i :=
+  have : IsIso i :=
     (isIso_iff_isOpenImmersion_and_epi_base i).mpr ⟨hoi, (TopCat.epi_iff_surjective _).mpr hsurj⟩
   exact (MorphismProperty.cancel_left_of_respectsIso @GeometricallyIrreducible i f).mp hgi
 
@@ -771,7 +756,7 @@ def Zset : Set ↥G := closure (StabilizerImage a P₀)
 
 theorem stabilizerClosure_eq_closure_closedPoints [IsAlgClosed k] [LocallyOfFiniteType p] [LocallyOfFiniteType f] :
     Zset a P₀ = closure (StabilizerImage a P₀ ∩ closedPoints G) := by
-  haveI : JacobsonSpace G := LocallyOfFiniteType.jacobsonSpace f
+  have : JacobsonSpace G := LocallyOfFiniteType.jacobsonSpace f
   exact (JacobsonSpace.closure_inter_closedPoints_eq_closure (isLocallyClosed_stabilizerImage a P₀)).symm
 
 theorem leftTranslation_image_stabilizerClosure [IsAlgClosed k] [LocallyOfFiniteType p] [LocallyOfFiniteType f]
@@ -887,7 +872,7 @@ theorem apply_one_eq {H : Scheme.{u}} (i : H ⟶ G) (LH : RelativeGroupLaw k (i 
         L.mul t (NeronModelInfra.schemeHomOverComp x (⟨i, rfl⟩ : SchemeHomOver (i ≫ f) f))
           (NeronModelInfra.schemeHomOverComp y (⟨i, rfl⟩ : SchemeHomOver (i ≫ f) f))) :
     i ((LH.one (𝟙 _)).1 (IsLocalRing.closedPoint k)) = (L.one (𝟙 _)).1 (IsLocalRing.closedPoint k) := by
-  letI := L.pointGroup (𝟙 (Spec (CommRingCat.of k)))
+  let := L.pointGroup (𝟙 (Spec (CommRingCat.of k)))
   set j := NeronModelInfra.schemeHomOverComp (LH.one (𝟙 _)) (⟨i, rfl⟩ : SchemeHomOver (i ≫ f) f)
   have h := hhom (𝟙 _) (LH.one (𝟙 _)) (LH.one (𝟙 _))
   rw [LH.one_mul] at h
@@ -916,7 +901,7 @@ theorem main (k : Type u) [Field k] [IsAlgClosed k] {G : Scheme.{u}}
       Set.range i ≠ Set.univ ∧
       1 ≤ topologicalKrullDim
         ↥(connectedComponent ((LH.one (𝟙 (Spec (CommRingCat.of k)))).1 (IsLocalRing.closedPoint k))) := by
-  haveI : Smooth f := SmoothOfRelativeDimension.smooth g f
+  have : Smooth f := SmoothOfRelativeDimension.smooth g f
 
   obtain ⟨H, i, LH, hci, -, hrange, hhom⟩ :=
     RelativeGroupLaw.exists_isClosedImmersion_isReduced_range_eq_of_isClosed_of_mul_mem k f L
@@ -929,11 +914,11 @@ theorem main (k : Type u) [Field k] [IsAlgClosed k] {G : Scheme.{u}}
     rw [hrange] at hmem
     exact not_mem_stabilizerClosure_of_act_ne a P₀ γ₀ hγ₀ hne hmem
   ·
-    haveI : GeometricallyIrreducible f := geometricallyIrreducible L
-    haveI : IrreducibleSpace G := GeometricallyIrreducible.irreducibleSpace_of_subsingleton f
+    have : GeometricallyIrreducible f := geometricallyIrreducible L
+    have : IrreducibleSpace G := GeometricallyIrreducible.irreducibleSpace_of_subsingleton f
     have heΩ : (L.one (𝟙 _)).1 (IsLocalRing.closedPoint k) ∈ Ω a P₀ := (defined_iff_mem a P₀ _).mp he
-    haveI : Nonempty ((Ω a P₀ : G.Opens) : Scheme.{u}) := ⟨⟨_, heΩ⟩⟩
-    haveI : IrreducibleSpace ((Ω a P₀ : G.Opens) : Scheme.{u}) :=
+    have : Nonempty ((Ω a P₀ : G.Opens) : Scheme.{u}) := ⟨⟨_, heΩ⟩⟩
+    have : IrreducibleSpace ((Ω a P₀ : G.Opens) : Scheme.{u}) :=
       (Ω a P₀).ι.isOpenEmbedding.irreducibleSpace
 
     have horb : orb a P₀ (kΩ a P₀ (L.one _) he (IsLocalRing.closedPoint k)) =
@@ -942,7 +927,7 @@ theorem main (k : Type u) [Field k] [IsAlgClosed k] {G : Scheme.{u}}
       AlgebraicGeometry.exists_isIrreducible_topologicalKrullDim_le_add_of_apply_eq_of_isClosed_singleton
         ((Ω a P₀).ι ≫ f) p (orb a P₀) (orb_p a P₀) (isClosed_kPoint p P₀) horb
 
-    haveI : SmoothOfRelativeDimension g ((Ω a P₀).ι ≫ f) := by
+    have : SmoothOfRelativeDimension g ((Ω a P₀).ι ≫ f) := by
       have : SmoothOfRelativeDimension (0 + g) ((Ω a P₀).ι ≫ f) := inferInstance
       rwa [zero_add] at this
     have hΩ : topologicalKrullDim ↥((Ω a P₀ : G.Opens) : Scheme.{u}) = g :=
@@ -953,8 +938,8 @@ theorem main (k : Type u) [Field k] [IsAlgClosed k] {G : Scheme.{u}}
       Topology.IsInducing.topologicalKrullDim_le
         (IsEmbedding.inclusion (closure_minimal (range_orb_subset a P₀ W hst hP₀) hW)).isInducing
     have h0 : 0 ≤ topologicalKrullDim ↥Z₁ := by
-      haveI : IrreducibleSpace ↥Z₁ := Subtype.irreducibleSpace hZ₁irr
-      haveI : Nonempty (TopologicalSpace.IrreducibleCloseds ↥Z₁) :=
+      have : IrreducibleSpace ↥Z₁ := Subtype.irreducibleSpace hZ₁irr
+      have : Nonempty (TopologicalSpace.IrreducibleCloseds ↥Z₁) :=
         ⟨⟨Set.univ, IrreducibleSpace.isIrreducible_univ _, isClosed_univ⟩⟩
       exact Order.krullDim_nonneg
     have h1 : 1 ≤ topologicalKrullDim ↥Z₁ := one_le_of_bounds h0 hWg hcl (hΩ ▸ hdim)
@@ -978,7 +963,7 @@ theorem main (k : Type u) [Field k] [IsAlgClosed k] {G : Scheme.{u}}
       show hi.isEmbedding.toHomeomorph.symm _ = _
       convert hi.isEmbedding.toHomeomorph_symm_apply ((LH.one (𝟙 _)).1 (IsLocalRing.closedPoint k))
       exact (apply_one_eq L i LH hhom).symm
-    haveI : ConnectedSpace ↥T₁ := isConnected_iff_connectedSpace.mp hT₁irr.isConnected
+    have : ConnectedSpace ↥T₁ := isConnected_iff_connectedSpace.mp hT₁irr.isConnected
     have hsub : Set.range φ₂ ⊆
         connectedComponent ((LH.one (𝟙 _)).1 (IsLocalRing.closedPoint k)) :=
       (isPreconnected_range hφ₂.continuous).subset_connectedComponent (hu₁ ▸ ⟨_, rfl⟩)
@@ -1093,10 +1078,10 @@ theorem solution
             (NeronModelInfra.schemeHomOverComp y (⟨i', rfl⟩ : SchemeHomOver (i' ≫ f) f))) ∧
       1 ≤ h ∧ h < g := by
   classical
-  haveI : PerfectField k := inferInstance
+  have : PerfectField k := inferInstance
   have hsmf : Smooth f := SmoothOfRelativeDimension.smooth g f
-  haveI : LocallyOfFiniteType (i ≫ f) := inferInstance
-  haveI : QuasiCompact (i ≫ f) := inferInstance
+  have : LocallyOfFiniteType (i ≫ f) := inferInstance
+  have : QuasiCompact (i ≫ f) := inferInstance
   obtain ⟨G₀, i₀, L₀, n, hci, hirr, hsm, -, -, hrange, hdimG₀, hhom, -, -⟩ :=
     GoodReductionJacobian.RelativeGroupLaw.exists_isClosedImmersion_smoothOfRelativeDimension_range_eq_connectedComponent_of_perfectField
       k LH
@@ -1121,8 +1106,8 @@ theorem solution
     rw [← hrange, hdim₀, hdimG₀] at hdim
     exact_mod_cast hdim
   ·
-    haveI : Nonempty G := ⟨(L.one (𝟙 _)).1 (IsLocalRing.closedPoint k)⟩
-    haveI : IsIntegral G := AlgebraicGeometry.isIntegral_of_smooth_of_preconnectedSpace f
+    have : Nonempty G := ⟨(L.one (𝟙 _)).1 (IsLocalRing.closedPoint k)⟩
+    have : IsIntegral G := AlgebraicGeometry.isIntegral_of_smooth_of_preconnectedSpace f
     have hY : IsClosed (Set.range (i₀ ≫ i)) := (i₀ ≫ i).isClosedEmbedding.isClosed_range
     have hYne : Set.range (i₀ ≫ i) ≠ Set.univ := by
       intro h
@@ -1199,19 +1184,19 @@ theorem solution
           L.mul t (NeronModelInfra.schemeHomOverComp x (⟨i, rfl⟩ : SchemeHomOver (i ≫ f) f))
             (NeronModelInfra.schemeHomOverComp y (⟨i, rfl⟩ : SchemeHomOver (i ≫ f) f))) ∧
       1 ≤ h ∧ h < g := by
-  haveI : Smooth f := SmoothOfRelativeDimension.smooth g f
+  have : Smooth f := SmoothOfRelativeDimension.smooth g f
   obtain ⟨V, hVne, P, p, hPs, hPl, hPi, ι, hιo, hι, a, hc, hu, ha, W, hW, hst, hWg, P₀, hP₀, he⟩ :=
     GoodReductionJacobian.PartialAction.exists_compatible_stable_defined_one_of_not_isProper k f L g hG
-  haveI := hVne; haveI := hPs; haveI := hPl; haveI := hPi; haveI := hιo
+  have := hVne; have := hPs; have := hPl; have := hPi; have := hιo
   by_cases hmov : ∃ (γ₀ : SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) f) (hγ₀ : a.Defined γ₀ P₀), a.act γ₀ P₀ hγ₀ ≠ P₀
   · obtain ⟨γ₀, hγ₀, hne⟩ := hmov
     obtain ⟨H, i, LH, hi, hhom, hrange, hdim⟩ :=
       GoodReductionJacobian.PartialAction.exists_isClosedImmersion_range_ne_univ_of_act_ne k f L g p a hu ha W hW hWg hst
         P₀ hP₀ he γ₀ hγ₀ hne
-    haveI := hi
+    have := hi
     exact Or.inr (GoodReductionJacobian.RelativeGroupLaw.exists_isClosedImmersion_connectedSpace_lt_of_range_ne_univ
       k f L g i LH hhom hrange hdim)
-  · push_neg at hmov
+  · push Not at hmov
     refine Or.inl (GoodReductionJacobian.PartialAction.isAffine_of_forall_exists_defined_act_eq k f L p V ι hι a hc
       hu ha P₀ (fun t γ => ?_))
     exact GoodReductionJacobian.PartialAction.exists_defined_act_eq_of_forall_act_eq k f L p a ha P₀ he
@@ -1398,7 +1383,7 @@ theorem isProper_of_noAffSub (k : Type u) [Field k] [IsAlgClosed k] :
           ⟨pullback.fst (i ≫ f) (i₂ ≫ f) ≫ i, Category.assoc _ _ _⟩
           ⟨pullback.snd (i ≫ f) (i₂ ≫ f) ≫ i₂,
             (Category.assoc _ _ _).trans pullback.condition.symm⟩ with hm
-      haveI : Surjective m.1 := hsurj
+      have : Surjective m.1 := hsurj
       have hmf : m.1 ≫ f = pullback.fst (i ≫ f) (i₂ ≫ f) ≫ i ≫ f := m.2
       have huc : UniversallyClosed (m.1 ≫ f) := by rw [hmf]; infer_instance
       have hucf : UniversallyClosed f := UniversallyClosed.of_comp_surjective m.1 f

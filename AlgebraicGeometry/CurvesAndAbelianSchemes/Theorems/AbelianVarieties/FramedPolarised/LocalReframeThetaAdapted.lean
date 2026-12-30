@@ -1,16 +1,3 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ThetaGroups.ChangeOfFrame
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Basic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.FramedPolarisedAbelianScheme
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.ProjPresentation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackLocalSection
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjPresentation.Pullback
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjPresentation.RescaleSections
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.BaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisedAbelianScheme
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SheavesOfModules.OpenImmersionUnit
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ThetaGroups.LevelGroup
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.FramedPolarised.SchrodingerFrameIdempotents
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.FramedPolarised.ReframeExists
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PolarisedDescent.LocalPullbackOfIso
@@ -143,7 +130,7 @@ theorem bijective_pullbackLocalSection_of_isIso {Y P : Scheme.{u}} (p : P ⟶ Y)
   have e' : M ≅ (Scheme.Modules.pushforward e.hom).obj ((Scheme.Modules.pushforward e.inv).obj M) :=
     ((Scheme.Modules.pushforwardId Y).app _).symm ≪≫ ((Scheme.Modules.pushforwardCongr e.inv_hom_id).app _).symm ≪≫
       ((Scheme.Modules.pushforwardComp e.inv e.hom).app _).symm
-  haveI hu : IsIso ((Scheme.Modules.pullbackPushforwardAdjunction p).unit.app M) :=
+  have hu : IsIso ((Scheme.Modules.pullbackPushforwardAdjunction p).unit.app M) :=
     (Scheme.Modules.pullbackPushforwardAdjunction e.hom).isIso_unit_app_of_iso e'
   set u := (Scheme.Modules.pullbackPushforwardAdjunction p).unit.app M with hu_def
   have h1 : ∀ s : Γ(M, ⊤), (inv u).app ⊤ (u.app ⊤ s) = s := by
@@ -214,7 +201,7 @@ theorem solution
   subst he
   obtain ⟨Q, hQσ, hQt⟩ :=
     AlgebraicGeometry.Scheme.Modules.ProjPresentation.exists_projPresentation_pullback_sigma_eq_toProj_eq e.hom P'
-  haveI := h₁
+  have := h₁
   refine ⟨O2Sol.mapIso Q ψ, fun i => ?_, ?_, ?_, ?_⟩
   · show ψ.hom.app ⊤ (Q.σ i) = _
     rw [hQσ]
@@ -422,7 +409,7 @@ theorem iso_of_isPullback_of_isPullback {S S' : Type u} [CommRing S] [CommRing S
     (X : FramedPolarisedAbelianScheme g N n S) (Y Y' : FramedPolarisedAbelianScheme g N n S')
     (h : FramedPolarisedAbelianScheme.IsPullback φ X Y) (h' : FramedPolarisedAbelianScheme.IsPullback φ X Y') :
     FramedPolarisedAbelianScheme.Iso Y Y' := by
-  letI : Algebra S S' := φ.toAlgebra
+  let : Algebra S S' := φ.toAlgebra
   obtain ⟨gY, hg, hmul, hP, ⟨eY⟩, hproj⟩ := h
   obtain ⟨gY', hg', hmul', hP', ⟨eY'⟩, hproj'⟩ := h'
 
@@ -601,7 +588,7 @@ theorem iso_of_isPullback_of_isPullback {S S' : Type u} [CommRing S] [CommRing S
     (X : FramedPolarisedAbelianScheme g N n S) (Y Y' : FramedPolarisedAbelianScheme g N n S')
     (h : FramedPolarisedAbelianScheme.IsPullback φ X Y) (h' : FramedPolarisedAbelianScheme.IsPullback φ X Y') :
     FramedPolarisedAbelianScheme.Iso Y Y' := by
-  letI : Algebra S S' := φ.toAlgebra
+  let : Algebra S S' := φ.toAlgebra
   obtain ⟨gY, hg, hmul, hP, ⟨eY⟩, hproj⟩ := h
   obtain ⟨gY', hg', hmul', hP', ⟨eY'⟩, hproj'⟩ := h'
 

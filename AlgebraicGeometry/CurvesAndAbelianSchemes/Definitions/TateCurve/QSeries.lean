@@ -99,7 +99,7 @@ theorem nnnorm_coeffSum_sub_le (hq : ‖q‖₊ < 1) :
     refine nnnorm_tsum_le_of_forall_le fun n => ?_
     rcases eq_or_ne n 1 with rfl | hn
     · simp
-    rw [if_neg hn]
+    rw [ite_eq_right hn]
     rcases Nat.eq_zero_or_pos n with rfl | hn0
     · simp
 

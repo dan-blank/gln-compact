@@ -1,7 +1,5 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionsTensorBasic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.OfModules
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_bijective_lift_tensorSectionsBilin_of_isQuasicoherent_monoidalV2
 
@@ -39,7 +37,7 @@ theorem restrictToBasicOpen_apply (x : Γ(N, U)) : restrictToBasicOpen N U f x =
 theorem isLocalizedModule_restrictToBasicOpen {R : Type u} [CommRing R] (π : X ⟶ Spec (.of R))
     (hN : (OModulePresheaf.ofModules π N).IsQuasicoherent) (hU : IsAffineOpen U) :
     IsLocalizedModule (Submonoid.powers f) (restrictToBasicOpen N U f) := by
-  haveI : IsLocalization.Away f Γ(X, X.basicOpen f) := hU.isLocalization_basicOpen f
+  have : IsLocalization.Away f Γ(X, X.basicOpen f) := hU.isLocalization_basicOpen f
   obtain ⟨h1, h2⟩ := hN ⟨U, hU⟩ f
   refine ⟨?_, ?_, ?_⟩
   · rintro ⟨s, n, rfl⟩
@@ -203,7 +201,7 @@ theorem resT_comp {W W' : X.Opens} (i : W ⟶ U) (j : W' ⟶ W) (z : Γ(L, U) �
 
 theorem exists_resT_eq_of_theta_eq (z z' : Γ(L, U) ⊗[Γ(X, U)] Γ(M, U)) (h : theta L M U z = theta L M U z')
     {x : X} (hx : x ∈ U) : ∃ (W : X.Opens) (i : W ⟶ U), x ∈ W ∧ resT L M U i z = resT L M U i z' := by
-  haveI := phi_isLocallyInjective L M
+  have := phi_isLocallyInjective L M
   have hφ : phiU L M U z = phiU L M U z' := by rw [phiU_eq_theta, phiU_eq_theta, h]
   have hmem := Presheaf.equalizerSieve_mem (Opens.grothendieckTopology X) (phi L M) (X := op U) z z' hφ
   obtain ⟨W, i, hi, hxW⟩ := hmem x hx
@@ -212,7 +210,7 @@ theorem exists_resT_eq_of_theta_eq (z z' : Γ(L, U) ⊗[Γ(X, U)] Γ(M, U)) (h :
 theorem exists_theta_eq_res (y : Γ(L ⊗ M, U)) {x : X} (hx : x ∈ U) :
     ∃ (W : X.Opens) (i : W ⟶ U), x ∈ W ∧
       ∃ w : Γ(L, W) ⊗[Γ(X, W)] Γ(M, W), theta L M W w = (L ⊗ M).presheaf.map i.op y := by
-  haveI := phi_isLocallySurjective L M
+  have := phi_isLocallySurjective L M
   have hmem := Presheaf.imageSieve_mem (Opens.grothendieckTopology X) (phi L M) (U := op U) y
   obtain ⟨W, i, ⟨t, ht⟩, hxW⟩ := hmem x hx
   refine ⟨W, i, hxW, t, ?_⟩
@@ -259,9 +257,9 @@ theorem theta_injective {R : Type u} [CommRing R] (π : X ⟶ Spec (.of R))
       have : homOfLE (X.basicOpen_le g) = homOfLE hgW ≫ i := Subsingleton.elim _ _
       rw [this, resT_comp, hW, ← resT_comp, map_zero]
     rw [← tensorBasicOpenEquiv_resT L M U hU g z, h1, map_zero]
-  haveI : ∀ r : s, IsLocalizedModule (.powers r.1) (restrictToBasicOpen L U r.1) := fun r =>
+  have : ∀ r : s, IsLocalizedModule (.powers r.1) (restrictToBasicOpen L U r.1) := fun r =>
     isLocalizedModule_restrictToBasicOpen L U r.1 π hL hU
-  haveI : ∀ r : s, IsLocalizedModule (.powers r.1) (restrictToBasicOpen M U r.1) := fun r =>
+  have : ∀ r : s, IsLocalizedModule (.powers r.1) (restrictToBasicOpen M U r.1) := fun r =>
     isLocalizedModule_restrictToBasicOpen M U r.1 π hM hU
   exact Module.eq_zero_of_isLocalized_span s hspan
     (fun r : s => Γ(L, X.basicOpen r.1) ⊗[Γ(X, U)] Γ(M, X.basicOpen r.1))
@@ -286,8 +284,8 @@ theorem exists_basicOpen_theta_res (y : Γ(L ⊗ M, U)) {x : X} (hx : x ∈ U) :
   have hw' : theta L M (X.basicOpen g) (resT L M W (homOfLE hgW) w) = restrictToBasicOpen (L ⊗ M) U g y := by
     rw [theta_resT, hw, restrictToBasicOpen_apply, ← CategoryTheory.ConcreteCategory.comp_apply, ← Functor.map_comp]
     rfl
-  haveI := isLocalizedModule_restrictToBasicOpen L U g π hL hU
-  haveI := isLocalizedModule_restrictToBasicOpen M U g π hM hU
+  have := isLocalizedModule_restrictToBasicOpen L U g π hL hU
+  have := isLocalizedModule_restrictToBasicOpen M U g π hM hU
   obtain ⟨⟨z, ⟨_, n, rfl⟩⟩, hz⟩ := IsLocalizedModule.surj (Submonoid.powers g)
     (TensorProduct.map (restrictToBasicOpen L U g) (restrictToBasicOpen M U g)) (tensorBasicOpenEquiv L M U g hU (resT L M W (homOfLE hgW) w))
   refine ⟨z, n, ?_⟩
@@ -327,8 +325,8 @@ theorem exists_pow_smul_sub_eq_zero (y : Γ(L ⊗ M, U)) (g g' : Γ(X, U))
   have h0 : TensorProduct.map (restrictToBasicOpen L U (g * g')) (restrictToBasicOpen M U (g * g')) (g' ^ n • z - g ^ n • z') = 0 := by
     apply hinj
     rw [tensorBasicOpenMap_map, key, map_zero]
-  haveI := isLocalizedModule_restrictToBasicOpen L U (g * g') π hL hU
-  haveI := isLocalizedModule_restrictToBasicOpen M U (g * g') π hM hU
+  have := isLocalizedModule_restrictToBasicOpen L U (g * g') π hL hU
+  have := isLocalizedModule_restrictToBasicOpen M U (g * g') π hM hU
   obtain ⟨⟨_, m, rfl⟩, hm⟩ := (IsLocalizedModule.eq_zero_iff (Submonoid.powers (g * g'))
     (f := TensorProduct.map (restrictToBasicOpen L U (g * g')) (restrictToBasicOpen M U (g * g')))).mp h0
   exact ⟨m, hm⟩
@@ -399,7 +397,7 @@ theorem theta_surjective : Function.Surjective (theta L M U) := by
 
   have hloc : ∀ g₀ : s, restrictToBasicOpen (L ⊗ M) U g₀.1 (theta L M U (∑ g : s, c g • z₂ g)) = restrictToBasicOpen (L ⊗ M) U g₀.1 y := by
     intro g₀
-    haveI : IsLocalization.Away (g₀.1 : Γ(X, U)) Γ(X, X.basicOpen (g₀.1 : Γ(X, U))) :=
+    have : IsLocalization.Away (g₀.1 : Γ(X, U)) Γ(X, X.basicOpen (g₀.1 : Γ(X, U))) :=
       hU.isLocalization_basicOpen _
     have hu : IsUnit (algebraMap Γ(X, U) Γ(X, X.basicOpen (g₀.1 : Γ(X, U))) ((g₀.1 : Γ(X, U)) ^ (K + N))) := by
       rw [map_pow]; exact (IsLocalization.Away.algebraMap_isUnit (g₀.1 : Γ(X, U))).pow (K + N)

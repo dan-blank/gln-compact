@@ -1,7 +1,6 @@
 import Mathlib.LinearAlgebra.Charpoly.BaseChange
 import Mathlib.LinearAlgebra.Trace
 import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GaloisRepresentation.Residual
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GaloisRepresentation.ResidualEquivalence
 
 open scoped TensorProduct

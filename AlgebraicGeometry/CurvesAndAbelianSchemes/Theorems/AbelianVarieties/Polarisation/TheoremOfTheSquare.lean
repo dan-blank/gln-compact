@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationPicZero
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationRosati
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.GroupObject
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.LineBundles.TheoremOfTheSquare
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GeometricProperties.ConnectedOverAlgebraicallyClosed
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_Polarisation_nonempty_pullback_translate_mul_tensor_iso
 attribute [-instance] PresheafOfModules.PullbackMonoidal.pullback_monoidal PresheafOfModules.PullbackMonoidal.isIso_δ PresheafOfModules.pushforward_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_η PresheafOfModules.free_monoidal PresheafOfModules.restrictScalars_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_pullback_oplax_tensorator PresheafOfModules.pullback_oplaxMonoidal PresheafOfModules.PullbackMonoidal.instPreservesColimitsOfSizeCompOppositeCommRingCatRingCatForget₂RingHomCarrierCarrierPb PresheafOfModules.pullback_monoidal' AlgebraicGeometry.Scheme.Modules.preservesBinaryProducts_opensMap AlgebraicGeometry.Scheme.Modules.pullback_monoidal AlgebraicGeometry.Scheme.Modules.sheafify_isLocalization' AlgebraicGeometry.Scheme.Modules.preservesTerminal_opensMap AlgebraicGeometry.Scheme.Modules.pullback₀_monoidal AlgebraicGeometry.Scheme.Modules.preservesFiniteProducts_opensMap AlgebraicGeometry.Scheme.Modules.instLiftingPresheafOfModulesSheafifyPresheafWOpensCarrierCarrierCommRingCatGrothendieckTopologyObjFunctorOppositeIsSheafSheafCompPullback₀Pullback AlgebraicGeometry.SmoothOfRelativeDimension.fiberToSpecResidueField AlgebraicGeometry.SmoothOfRelativeDimension.pullback_snd AlgebraicGeometry.SmoothOfRelativeDimension.pullback_fst AlgebraicGeometry.SmoothOfRelativeDimension.smooth_one AlgebraicGeometry.SmoothProperCurve.isIntegral_pullback_Spec_field AlgebraicGeometry.IsProper.fiberToSpecResidueField AlgebraicCurve.CurveModel.isProper AlgebraicCurve.CurveModel.isIntegral AlgebraicCurve.CurveModel.smooth AlgebraicCurve.Place.instIsScalarTowerSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Divisor.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instSMulAlgEquiv AlgebraicCurve.Place.instIsPrincipalIdealRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instIsDiscreteValuationRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Pic0.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instAlgebraSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instMulActionAlgEquiv AlgebraicCurve.Pic0.instSMulAlgEquiv TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing
@@ -45,7 +43,7 @@ theorem left_one_mul_toUnit_comp {k : Type} [Field k] {A : Scheme.{0}} {f : A �
     (L : RelativeGroupLaw k f) (z : SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) f) :
     letI := L.grpObjOverMk
     (𝟙 (Over.mk f) * (CartesianMonoidalCategory.toUnit (Over.mk f) ≫ schemeHomOverToOverHom z)).left = L.translate z := by
-  letI := L.grpObjOverMk
+  let := L.grpObjOverMk
   have h := congrArg Subtype.val (L.overHomEquivSchemeHomOver_mul (Over.mk f) (𝟙 (Over.mk f))
     (CartesianMonoidalCategory.toUnit (Over.mk f) ≫ schemeHomOverToOverHom z))
   have h1 : overHomEquivSchemeHomOver (Over.mk f) f (𝟙 (Over.mk f)) =
@@ -68,10 +66,10 @@ theorem solution
     Nonempty (
       (Scheme.Modules.pullback (L.translate (L.mul (𝟙 (Spec (CommRingCat.of k))) x y))).obj 𝓛 ⊗ 𝓛 ≅
       (Scheme.Modules.pullback (L.translate x)).obj 𝓛 ⊗ (Scheme.Modules.pullback (L.translate y)).obj 𝓛) := by
-  letI : GrpObj (Over.mk f) := L.grpObjOverMk
-  haveI : IsCommMonObj (Over.mk f) := L.isCommMonObj_grpObjOverMk_iff_mul_comm.mpr (fun t x y => hc t x y)
-  haveI : IsProper f := hA.proper
-  haveI : ConnectedSpace A := connectedSpace hA
+  let : GrpObj (Over.mk f) := L.grpObjOverMk
+  have : IsCommMonObj (Over.mk f) := L.isCommMonObj_grpObjOverMk_iff_mul_comm.mpr (fun t x y => hc t x y)
+  have : IsProper f := hA.proper
+  have : ConnectedSpace A := connectedSpace hA
   have hgc : GeometricallyConnected f :=
     AlgebraicGeometry.geometricallyConnected_of_isAlgClosed_of_isProper_of_connectedSpace k f
   let x' : Over.mk (𝟙 (Spec (CommRingCat.of k))) ⟶ Over.mk f := schemeHomOverToOverHom x

@@ -1,8 +1,5 @@
-import Mathlib
 import ForMathlib.Compatibility.Declarations
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawKernel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.MultiplicationMap.JacobianUnramifiedSquareZeroCriterion
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_formallyUnramified_schemeNsmul_of_isUnit_of_isLocalRing
 
@@ -51,7 +48,7 @@ p2m_export "GoodReductionJacobian.RelativeGroupLaw" "one_coe_eq_comp_one"
 theorem pow_eq_nsmul₂ (G : RelativeGroupLaw R f) {T : Scheme.{u}}
     (t : T ⟶ Spec (CommRingCat.of R)) (n : ℕ) (x : SchemeHomOver t f) :
     (letI := G.pointGroup t; x ^ n) = G.nsmul t n x := by
-  letI := G.pointGroup t
+  let := G.pointGroup t
   induction n with
   | zero => rfl
   | succ n ih => rw [pow_succ, ih, G.nsmul_succ]; rfl
@@ -697,10 +694,10 @@ theorem sqZeroKerNTorsionFreeAt_of_isUnit (G : RelativeGroupLaw R f)
   let pt : (Spec (CommRingCat.of R) : Scheme.{u}) := IsLocalRing.closedPoint R
   let j := A.affineCover.idx (G.groupLawUnitSection.base pt)
   let B₁ : CommRingCat.{u} := CommRingCat.of Γ(A.affineCover.X j, ⊤)
-  haveI : IsAffine (A.affineCover.X j) := inferInstance
+  have : IsAffine (A.affineCover.X j) := inferInstance
   let ι : Spec B₁ ⟶ A := (A.affineCover.X j).isoSpec.inv ≫ A.affineCover.f j
-  haveI : IsOpenImmersion ι := inferInstance
-  letI : Algebra R B₁ := (Spec.preimage (ι ≫ f)).hom.toAlgebra
+  have : IsOpenImmersion ι := inferInstance
+  let : Algebra R B₁ := (Spec.preimage (ι ≫ f)).hom.toAlgebra
   have hιf : ι ≫ f = Spec.map (CommRingCat.ofHom (algebraMap R B₁)) :=
     (Spec.map_preimage (ι ≫ f)).symm.trans (congrArg Spec.map (CommRingCat.hom_ext rfl))
   have hιe : Set.range G.groupLawUnitSection.base ⊆ Set.range ι.base := by
@@ -714,7 +711,7 @@ theorem sqZeroKerNTorsionFreeAt_of_isUnit (G : RelativeGroupLaw R f)
       ι.isOpenEmbedding.isOpen_range.preimage G.groupLawUnitSection.base.hom.continuous
     rintro _ ⟨p, rfl⟩
     exact (IsLocalRing.specializes_closedPoint p).mem_open hopen hpt
-  letI : Algebra R R' := (Spec.preimage t).hom.toAlgebra
+  let : Algebra R R' := (Spec.preimage t).hom.toAlgebra
   have htR' : (algebraMap R R' : R →+* R') = (Spec.preimage t).hom := rfl
 
   have hδ := kerAlg_nsmul_sub G B₁ ι hιf hιe φ hsurj hker t htR' k hk n

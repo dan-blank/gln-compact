@@ -1,12 +1,7 @@
-import Mathlib
-import ForMathlib.Compatibility.Statements
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionsTensor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.TensorProduct
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.FrameOfTrivialisation
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.Tensor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CoherentSheaves.LocallyTrivialQuasicoherent
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_bijective_lift_tensorSectionsBilin
 attribute [-instance] PresheafOfModules.PullbackMonoidal.pullback_monoidal PresheafOfModules.PullbackMonoidal.isIso_δ PresheafOfModules.pushforward_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_η PresheafOfModules.free_monoidal PresheafOfModules.restrictScalars_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_pullback_oplax_tensorator PresheafOfModules.pullback_oplaxMonoidal PresheafOfModules.PullbackMonoidal.instPreservesColimitsOfSizeCompOppositeCommRingCatRingCatForget₂RingHomCarrierCarrierPb PresheafOfModules.pullback_monoidal' AlgebraicGeometry.Scheme.Modules.preservesBinaryProducts_opensMap AlgebraicGeometry.Scheme.Modules.pullback_monoidal AlgebraicGeometry.Scheme.Modules.sheafify_isLocalization' AlgebraicGeometry.Scheme.Modules.preservesTerminal_opensMap AlgebraicGeometry.Scheme.Modules.pullback₀_monoidal AlgebraicGeometry.Scheme.Modules.preservesFiniteProducts_opensMap AlgebraicGeometry.Scheme.Modules.instLiftingPresheafOfModulesSheafifyPresheafWOpensCarrierCarrierCommRingCatGrothendieckTopologyObjFunctorOppositeIsSheafSheafCompPullback₀Pullback
@@ -47,7 +42,7 @@ def toSpecTop (X : Scheme.{u}) : X ⟶ Spec (.of Γ(X, ⊤)) := X.toSpecΓ
 
 theorem isLocalizedModule_restrictToBasicOpen (hN : Scheme.Modules.IsInvertible N) (hU : IsAffineOpen U) :
     IsLocalizedModule (Submonoid.powers f) (restrictToBasicOpen N U f) := by
-  haveI : IsLocalization.Away f Γ(X, X.basicOpen f) := hU.isLocalization_basicOpen f
+  have : IsLocalization.Away f Γ(X, X.basicOpen f) := hU.isLocalization_basicOpen f
   obtain ⟨h1, h2⟩ :=
     (OModulePresheaf.isQuasicoherent_ofModules_of_locallyTrivial (toSpecTop X) N hN.1) ⟨U, hU⟩ f
   refine ⟨?_, ?_, ?_⟩
@@ -111,7 +106,7 @@ theorem tensorBasicOpenMap_comp_map :
 
 theorem tensorBasicOpenMap_bijective_of (hU : IsAffineOpen U)
     (h : Function.Bijective (theta L M (X.basicOpen f))) : Function.Bijective (tensorBasicOpenMap L M U f) := by
-  haveI : IsLocalization.Away f Γ(X, X.basicOpen f) := hU.isLocalization_basicOpen f
+  have : IsLocalization.Away f Γ(X, X.basicOpen f) := hU.isLocalization_basicOpen f
   let e : Γ(L, X.basicOpen f) ⊗[Γ(X, X.basicOpen f)] Γ(M, X.basicOpen f) ≃ₗ[Γ(X, U)]
       Γ(L, X.basicOpen f) ⊗[Γ(X, U)] Γ(M, X.basicOpen f) :=
     (IsLocalization.moduleTensorEquiv (Submonoid.powers f) Γ(X, X.basicOpen f)
@@ -204,12 +199,12 @@ theorem main (hL : Scheme.Modules.IsInvertible L) (hM : Scheme.Modules.IsInverti
     intro x hx
     obtain ⟨f, hxf, hfL, hfM⟩ := exists_basicOpen_isFrameOn hL hM (U : X.Opens) U.2 hx
     exact TopologicalSpace.Opens.mem_iSup.mpr ⟨⟨f, hfL, hfM⟩, hxf⟩
-  haveI hLM : Scheme.Modules.IsInvertible (L ⊗ M) := hL.tensor hM
-  haveI : ∀ r : s, IsLocalizedModule.Away r.1 (restrictToBasicOpen L (U : X.Opens) r.1) := fun r =>
+  have hLM : Scheme.Modules.IsInvertible (L ⊗ M) := hL.tensor hM
+  have : ∀ r : s, IsLocalizedModule.Away r.1 (restrictToBasicOpen L (U : X.Opens) r.1) := fun r =>
     isLocalizedModule_restrictToBasicOpen L U r.1 hL U.2
-  haveI : ∀ r : s, IsLocalizedModule.Away r.1 (restrictToBasicOpen M (U : X.Opens) r.1) := fun r =>
+  have : ∀ r : s, IsLocalizedModule.Away r.1 (restrictToBasicOpen M (U : X.Opens) r.1) := fun r =>
     isLocalizedModule_restrictToBasicOpen M U r.1 hM U.2
-  haveI : ∀ r : s, IsLocalizedModule.Away r.1 (restrictToBasicOpen (L ⊗ M) (U : X.Opens) r.1) := fun r =>
+  have : ∀ r : s, IsLocalizedModule.Away r.1 (restrictToBasicOpen (L ⊗ M) (U : X.Opens) r.1) := fun r =>
     isLocalizedModule_restrictToBasicOpen (L ⊗ M) U r.1 hLM U.2
   refine bijective_of_isLocalized_span s hspan
     (fun r : s => Γ(L, X.basicOpen r.1) ⊗[Γ(X, U)] Γ(M, X.basicOpen r.1))

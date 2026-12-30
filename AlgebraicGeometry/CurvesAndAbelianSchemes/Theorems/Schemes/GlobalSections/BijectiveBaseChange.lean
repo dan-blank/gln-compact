@@ -55,10 +55,10 @@ theorem isPushout_toSec_app {U : X.Opens} (hU : IsAffineOpen U) :
       ((pullback.fst fX (bc A)).app U) := by
   set fst := pullback.fst fX (bc A) with hfst
   set snd := pullback.snd fX (bc A) with hsnd
-  haveI : IsAffineHom fst := MorphismProperty.pullback_fst _ _ inferInstance
+  have : IsAffineHom fst := MorphismProperty.pullback_fst _ _ inferInstance
   have hU' : IsAffineOpen (fst ⁻¹ᵁ U) := hU.preimage fst
-  haveI : IsAffine U := hU
-  haveI : IsAffine (fst ⁻¹ᵁ U) := hU'
+  have : IsAffine U := hU
+  have : IsAffine (fst ⁻¹ᵁ U) := hU'
 
   have sq : IsPullback (fst ∣_ U) ((fst ⁻¹ᵁ U).ι ≫ snd) (U.ι ≫ fX) (bc A) :=
     (isPullback_morphismRestrict fst U).paste_vert (IsPullback.of_hasPullback fX (bc A))
@@ -188,7 +188,7 @@ theorem baseChangeSections_eq_equiv {U : X.Opens} (hU : IsAffineOpen U) :
     haveI := isPushout_sections k X A hU
     (baseChangeSections k X A U : A ⊗[k] Γ(X, U) → _) =
       Algebra.IsPushout.equiv k A Γ(X, U) (Γ(XA k X A, (fstA k X A) ⁻¹ᵁ U)) := by
-  haveI := isPushout_sections k X A hU
+  have := isPushout_sections k X A hU
   have : baseChangeSections k X A U = (Algebra.IsPushout.equiv k A Γ(X, U)
       Γ(XA k X A, (fstA k X A) ⁻¹ᵁ U)).toAlgHom := by
     apply Algebra.TensorProduct.ext'
@@ -201,7 +201,7 @@ theorem baseChangeSections_eq_equiv {U : X.Opens} (hU : IsAffineOpen U) :
 
 theorem bijective_baseChangeSections {U : X.Opens} (hU : IsAffineOpen U) :
     Function.Bijective (baseChangeSections k X A U) := by
-  haveI := isPushout_sections k X A hU
+  have := isPushout_sections k X A hU
   rw [baseChangeSections_eq_equiv k X A hU]
   exact (Algebra.IsPushout.equiv k A Γ(X, U) _).bijective
 
@@ -303,12 +303,12 @@ theorem injective_baseChangeSections [Module.Flat k A] {V : X.Opens} (hV : IsCom
       obtain ⟨U, hU, hxU, hUV⟩ := TopologicalSpace.Opens.isBasis_iff_nbhd.mp hbasis hx
       exact Set.mem_biUnion (x := U) (show U ∈ {U : X.Opens | IsAffineOpen U ∧ U ≤ V} from ⟨hU, hUV⟩) hxU
     obtain ⟨t, htsub, htfin, hVt⟩ := hV.elim_finite_subcover_image (fun U hU => U.isOpen) hcov
-    haveI := htfin.fintype
+    have := htfin.fintype
     refine ⟨t, inferInstance, fun U => U.1, fun U => (htsub U.2).1, fun U => (htsub U.2).2, ?_⟩
     intro x hx
     obtain ⟨U, hUt, hxU⟩ := Set.mem_iUnion₂.mp (hVt hx)
     exact Opens.mem_iSup.mpr ⟨⟨U, hUt⟩, hxU⟩
-  haveI := hfin
+  have := hfin
   intro x y hxy
 
   have hcomp : LinearMap.lTensor A (resPi k X W hWle) x = LinearMap.lTensor A (resPi k X W hWle) y := by
@@ -334,7 +334,7 @@ theorem exists_finite_affine_cover {V : X.Opens} (hV : IsCompact (V : Set X)) :
     obtain ⟨U, hU, hxU, hUV⟩ := TopologicalSpace.Opens.isBasis_iff_nbhd.mp hbasis hx
     exact Set.mem_biUnion (x := U) (show U ∈ {U : X.Opens | IsAffineOpen U ∧ U ≤ V} from ⟨hU, hUV⟩) hxU
   obtain ⟨t, htsub, htfin, hVt⟩ := hV.elim_finite_subcover_image (fun U hU => U.isOpen) hcov
-  haveI := htfin.fintype
+  have := htfin.fintype
   refine ⟨t, inferInstance, fun U => U.1, fun U => (htsub U.2).1, fun U => (htsub U.2).2, ?_⟩
   intro x hx
   obtain ⟨U, hUt, hxU⟩ := Set.mem_iUnion₂.mp (hVt hx)
@@ -362,7 +362,7 @@ theorem bijective_baseChangeSections_top [CompactSpace X] [QuasiSeparatedSpace X
     Function.Bijective (baseChangeSections k X A ⊤) := by
   classical
   obtain ⟨ι, hfin, U, hUaff, -, hXU⟩ := exists_finite_affine_cover X (V := ⊤) (by simpa using isCompact_univ)
-  haveI := hfin
+  have := hfin
 
   let U' : ι → (XA k X A).Opens := fun i => (fstA k X A) ⁻¹ᵁ (U i)
   have hle' : ∀ i, U' i ≤ (fstA k X A) ⁻¹ᵁ ⊤ := fun i => preimage_mono k X A le_top
@@ -445,7 +445,7 @@ theorem isPushout_appTop [CompactSpace X] [QuasiSeparatedSpace X] [Module.Flat k
       ((Scheme.ΓSpecIso (CommRingCat.of A)).inv ≫
         (pullback.snd fX (Spec.map (CommRingCat.ofHom (algebraMap k A)))).appTop)
       (pullback.fst fX (Spec.map (CommRingCat.ofHom (algebraMap k A)))).appTop := by
-  letI : X.Over (Spec (CommRingCat.of k)) := ⟨fX⟩
+  let : X.Over (Spec (CommRingCat.of k)) := ⟨fX⟩
   have hbij := bijective_baseChangeSections_top k X A
   let e : A ⊗[k] Γ(X, ⊤) ≃ₐ[A] Γ(XA k X A, (fstA k X A) ⁻¹ᵁ ⊤) :=
     AlgEquiv.ofBijective (baseChangeSections k X A ⊤) hbij
@@ -478,11 +478,11 @@ theorem bijective_appTop_snd {k : Type u} [Field k] {X : Scheme.{u}} (fX : X ⟶
     Function.Bijective ((Scheme.ΓSpecIso (CommRingCat.of A)).inv ≫
       (pullback.snd fX (Spec.map (CommRingCat.ofHom (algebraMap k A)))).appTop).hom := by
   have h := isPushout_appTop fX A
-  haveI : IsIso ((Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ fX.appTop) := by
-    haveI : IsIso ((forget CommRingCat).map ((Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ fX.appTop)) :=
+  have : IsIso ((Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ fX.appTop) := by
+    have : IsIso ((forget CommRingCat).map ((Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ fX.appTop)) :=
       (isIso_iff_bijective _).mpr hX
     exact isIso_of_reflects_iso _ (forget CommRingCat)
-  haveI := h.isIso_inl_of_isIso
+  have := h.isIso_inl_of_isIso
   exact ConcreteCategory.bijective_of_isIso _
 
 end Final

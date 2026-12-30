@@ -1,8 +1,4 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.Reduced
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.BirationalGroupLaws.NeronGraphClosure
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.NeronOpenImmersionOfExtension
 
@@ -20,11 +16,11 @@ section General
 
 theorem exists_lift_of_isClosedImmersion {D G Z : Scheme.{u}} [IsReduced D] (f : D ⟶ Z) (γ : G ⟶ Z)
     [IsClosedImmersion γ] (h : Set.range f.base ⊆ Set.range γ.base) : ∃ g : D ⟶ G, g ≫ γ = f := by
-  haveI : Surjective (pullback.fst f γ) := ⟨by
+  have : Surjective (pullback.fst f γ) := ⟨by
     rw [← Set.range_eq_univ, Scheme.Pullback.range_fst, Set.eq_univ_iff_forall]
     intro d
     exact h ⟨d, rfl⟩⟩
-  haveI : IsIso (pullback.fst f γ) := isIso_of_isClosedImmersion_of_surjective _
+  have : IsIso (pullback.fst f γ) := isIso_of_isClosedImmersion_of_surjective _
   exact ⟨inv (pullback.fst f γ) ≫ pullback.snd f γ, by
     rw [Category.assoc, ← pullback.condition, IsIso.inv_hom_id_assoc]⟩
 
@@ -128,7 +124,7 @@ theorem exists_isOpenImmersion_comp_eq_extendedMulGraph [IsReduced (D : Scheme.{
   obtain ⟨g, hg⟩ := exists_lift_of_isClosedImmersion (extendedMulGraph y D M) γ h
   have hgι : g ≫ (γ ≫ pullback.fst (pullback.fst y y ≫ y) y) = D.ι := by
     rw [← Category.assoc, hg, pullback.lift_fst]
-  haveI : IsOpenImmersion (g ≫ (γ ≫ pullback.fst (pullback.fst y y ≫ y) y)) := by
+  have : IsOpenImmersion (g ≫ (γ ≫ pullback.fst (pullback.fst y y ≫ y) y)) := by
     rw [hgι]; infer_instance
   exact ⟨g, IsOpenImmersion.of_comp g (γ ≫ pullback.fst (pullback.fst y y ≫ y) y), hg⟩
 
@@ -406,8 +402,8 @@ theorem mem_L (x : ↑(A y D M)) :
 
 theorem dense_L [Smooth y] [UniversallyOpen M.1] (hU : Dense (U : Set ↑(pullback y y))) :
     Dense (L y D M U : Set ↑(A y D M)) := by
-  haveI := universallyOpen_mulFst y D M
-  haveI := universallyOpen_mulSnd y D M
+  have := universallyOpen_mulFst y D M
+  have := universallyOpen_mulSnd y D M
   have h1 : Dense (((A y D M).ι ≫ Q12 y D ≫ D.ι) ⁻¹ᵁ U : Set ↑(A y D M)) :=
     hU.preimage (Scheme.Hom.isOpenMap _)
   have h2 : Dense (((A y D M).ι ≫ Q23 y D ≫ D.ι) ⁻¹ᵁ U : Set ↑(A y D M)) :=
@@ -432,10 +428,10 @@ include hM hassoc in
 theorem firstAuxMap_eq_secondAuxMap [IsDomain R] [IsDiscreteValuationRing R] [Smooth y] [IsSeparated y] [UniversallyOpen M.1]
     (hU : Dense (U : Set ↑(pullback y y))) : FF y D M = GG y D M := by
 
-  haveI : IsReduced (A y D M : Scheme.{u}) :=
+  have : IsReduced (A y D M : Scheme.{u}) :=
     AlgebraicGeometry.Smooth.isReduced_of_isReduced_of_isLocallyNoetherian
       ((A y D M).ι ≫ Q12 y D ≫ D.ι ≫ pullback.fst y y ≫ y)
-  haveI : IsDominant (L y D M U).ι := by
+  have : IsDominant (L y D M U).ι := by
     refine ⟨?_⟩
     rw [DenseRange, Scheme.Opens.range_ι]
     exact dense_L y D M U hU
@@ -618,24 +614,24 @@ theorem solution
   obtain ⟨G, γ, hγ, -, hrange, hq12, hq13, hq23, -⟩ :=
     NeronModelInfra.exists_isClosedImmersion_range_eq_closure_isOpenImmersion_of_forall_dense_preimage_fibre
       y U m hU₁ hU₂ hΦ hΦ₁ hΦ₂ hΨ hΨ₁ hΨ₂ hassoc
-  haveI := hγ
-  haveI := hq12
-  haveI := hq13
-  haveI := hq23
+  have := hγ
+  have := hq12
+  have := hq13
+  have := hq23
 
   have hU : Dense (U : Set ↑(pullback y y)) :=
     DomainExtensionOpenImmersion.dense_of_forall_dense_fibre (fun q => (pullback.fst y y).base q) _ hU₁
-  haveI : IsReduced (D : Scheme.{u}) :=
+  have : IsReduced (D : Scheme.{u}) :=
     AlgebraicGeometry.Smooth.isReduced_of_isReduced_of_isLocallyNoetherian (D.ι ≫ pullback.fst y y ≫ y)
 
   have hsub : Set.range (DomainExtensionOpenImmersion.extendedMulGraph y D M).base ⊆ Set.range γ.base := by
     rw [hrange]
     exact DomainExtensionOpenImmersion.range_extendedMulGraph_subset_closure y U m D hUD M hM hU
   obtain ⟨g, hg, hgγ⟩ := DomainExtensionOpenImmersion.exists_isOpenImmersion_comp_eq_extendedMulGraph y D M γ hsub
-  haveI := hg
+  have := hg
   have hΦM : IsOpenImmersion (DomainExtensionOpenImmersion.PhiM y D M) := DomainExtensionOpenImmersion.isOpenImmersion_extendedLeftShear_of_graph y D M γ g hgγ
   have hΨM : IsOpenImmersion (DomainExtensionOpenImmersion.PsiM y D M) := DomainExtensionOpenImmersion.isOpenImmersion_extendedRightShear_of_graph y D M γ g hgγ
-  haveI : UniversallyOpen M.1 := by
+  have : UniversallyOpen M.1 := by
     have h : M.1 = DomainExtensionOpenImmersion.PhiM y D M ≫ pullback.snd y y := (pullback.lift_snd _ _ _).symm
     rw [h]
     infer_instance

@@ -15,7 +15,7 @@ variable {n : ℕ}
 theorem finite_homogeneousSubmodule (A : Type) [CommRing A] (d : ℕ) :
     Module.Finite A ↥(homogeneousSubmodule (Fin (n + 1)) A d) := by
   rw [MvPolynomial.homogeneousSubmodule_eq_finsupp_supported]
-  haveI : Finite {x : Fin (n + 1) →₀ ℕ | x.degree = d} :=
+  have : Finite {x : Fin (n + 1) →₀ ℕ | x.degree = d} :=
     ((Finsupp.finite_of_degree_le d).subset fun x (hx : x.degree = d) => le_of_eq hx).to_subtype
   exact Module.Finite.of_basis (MvPolynomial.basisRestrictSupport A {x : Fin (n + 1) →₀ ℕ | x.degree = d})
 
@@ -32,7 +32,7 @@ theorem natCard_degree_eq (d : ℕ) : Nat.card {s : Fin (n + 1) →₀ ℕ // s.
         rw [Multiset.toFinsupp_toMultiset] at h1
         rw [Finsupp.degree_apply]
         have h2 : (t : Multiset (Fin (n + 1))).card = d := t.2
-        simpa [Finsupp.sum, h2] using h1.symm⟩
+        simp [Finsupp.sum, h2]⟩
       left_inv := fun s => by
         apply Subtype.ext
         simp
@@ -59,7 +59,7 @@ theorem homogeneousComponent_mul_of_lt {A : Type} [CommRing A] {G : MvPolynomial
   classical
   have := DirectSum.coe_decompose_mul_of_right_mem (𝒜 := homogeneousSubmodule (Fin (n + 1)) A)
     (a := a) e (show G ∈ homogeneousSubmodule (Fin (n + 1)) A m from hG)
-  rw [decompose_eq, if_neg (not_le.mpr he)] at this
+  rw [decompose_eq, ite_eq_right (not_le.mpr he)] at this
   exact this
 
 end PointOfHilbertFunction
@@ -107,7 +107,7 @@ theorem solution
     rintro ⟨F, hF⟩ hFJ
     simp only [Submodule.mem_comap, Submodule.subtype_apply, Submodule.restrictScalars_mem] at hFJ
     have h1 : homogeneousComponent d F = F := by
-      rw [homogeneousComponent_of_mem hF, if_pos rfl]
+      rw [homogeneousComponent_of_mem hF, ite_eq_left rfl]
     have h2 := hJlt F hFJ d hd
     rw [h1] at h2
     simp [h2]
@@ -121,7 +121,7 @@ theorem solution
   refine ⟨{ I := J
             homogeneous := hJhom
             finite_piece := fun d => by
-              haveI := finite_homogeneousSubmodule (n := n) k d
+              have := finite_homogeneousSubmodule (n := n) k d
               exact Module.Finite.quotient k _
             projective_piece := fun d => inferInstance
             rankAtStalk_piece := ?_ }, ?_⟩
@@ -130,8 +130,8 @@ theorem solution
     show Module.finrank k (piece J d) = hilbertFunctionOf n P m d
     unfold hilbertFunctionOf
     by_cases hdm : d < m
-    · rw [if_pos hdm, hrank_lt d hdm]
-    · rw [if_neg hdm, hrank_ge d (not_lt.mp hdm), ← hP d (not_lt.mp hdm), Int.floor_natCast, Int.toNat_natCast]
+    · rw [ite_eq_left hdm, hrank_lt d hdm]
+    · rw [ite_eq_right hdm, hrank_ge d (not_lt.mp hdm), ← hP d (not_lt.mp hdm), Int.floor_natCast, Int.toNat_natCast]
   · intro d hd F hF
     exact ⟨fun h => hJI h, fun h => hmemS d hd F hF h⟩
 end S_AlgebraicGeometry_HilbertFunctor_exists_point_hilbertFunctionOf_forall_mem_iff_of_forall_finrank_piece_eq

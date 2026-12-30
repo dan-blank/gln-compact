@@ -1,10 +1,6 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Basic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.ProjPresentation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionsTensorBasic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SheavesOfModules.MorphismGluing
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.IsoOfFramesMonoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_ProjPresentation_nonempty_iso_of_toProj_eq
 
@@ -148,7 +144,7 @@ theorem solution
   obtain ⟨F, hF, -⟩ := AlgebraicGeometry.Scheme.Modules.existsUnique_hom_app_eq_of_iSup_eq_top
     M M' (U 𝔓) (iSup_U 𝔓)
     (fun W hW => floc 𝔓 𝔔 W hW) (fun W W' hW hle x => map_localHom 𝔓 𝔔 h W W' hW hle x)
-  haveI : IsIso F :=
+  have : IsIso F :=
     AlgebraicGeometry.Scheme.Modules.isIso_of_isFrameOn_of_iSup_eq_top_monoidalV2 F (U 𝔓) (iSup_U 𝔓)
       (fun i => a 𝔓 i (U 𝔓 i)) (fun i => a 𝔔 i (U 𝔓 i))
       (fun i => isFrameOn_a 𝔓 i _) (fun i => (isFrameOn_a 𝔔 i (U 𝔓 i)).mono (U_eq 𝔓 𝔔 h i).le)

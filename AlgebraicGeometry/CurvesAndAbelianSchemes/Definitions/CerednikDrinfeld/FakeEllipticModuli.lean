@@ -7,7 +7,6 @@ import Mathlib.Topology.KrullDimension
 import Mathlib.Algebra.DualNumber
 import Mathlib.LinearAlgebra.Trace
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CerednikDrinfeld.ShimuraCurve
 
 set_option autoImplicit false

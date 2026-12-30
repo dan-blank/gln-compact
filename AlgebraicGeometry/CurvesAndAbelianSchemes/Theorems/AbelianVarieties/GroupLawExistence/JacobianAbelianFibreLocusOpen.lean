@@ -1,16 +1,7 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Basic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.GroupLawExistence.JacobianIndependenceOfGeometricFibre
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GeometricProperties.IrreducibleOfBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GeometricProperties.ResidueIrreducibleFibreCriterion
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.KrullDimension.FibreSmoothPullback
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.RelativeGroupLaw.JacobianGeometricFibrePullback
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GeometricProperties.SmoothIrreducibleFibresOpen
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.GroupLawExistence.JacobianGroupLawLocusOpen
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.BaseChange
 section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_smooth_irreducibleSpace_geometricFibre_iff_of_ker_eq_ker
 attribute [-instance] AlgebraicGeometry.SubalgebraStages.compactSpace_pullback AlgebraicGeometry.SubalgebraStages.quasiSeparatedSpace_pullback AlgebraicGeometry.SubalgebraStages.compactSpace_obj AlgebraicGeometry.SubalgebraStages.quasiSeparatedSpace_obj AlgebraicGeometry.SubalgebraStages.quasiCompact_snd AlgebraicGeometry.SubalgebraStages.isAffineHom_leg AlgebraicGeometry.SubalgebraStages.isAffineHom_trans AlgebraicGeometry.SubalgebraStages.isAffineHom_diagram_map AlgebraicGeometry.SubalgebraStages.quasiSeparated_snd AlgebraicGeometry.SubalgebraStages.isCofiltered_op
@@ -64,8 +55,8 @@ theorem fpqc_specMap {K k : Type} [Field K] [Field k] (φ : K →+* k) :
   refine ⟨⟨⟨fun p => ⟨IsLocalRing.closedPoint k, Subsingleton.elim _ _⟩⟩, ?_⟩, inferInstance⟩
   rw [HasRingHomProperty.Spec_iff (P := @Flat)]
   show φ.Flat
-  letI : Algebra K k := φ.toAlgebra
-  haveI : Module.Free K k := Module.Free.of_divisionRing K k
+  let : Algebra K k := φ.toAlgebra
+  have : Module.Free K k := Module.Free.of_divisionRing K k
   exact (inferInstance : Module.Flat K k)
 
 theorem smooth_descendsAlong :
@@ -107,14 +98,14 @@ theorem abelian_geometricFibre_imp [IsProper f] [Flat f] [LocallyOfFinitePresent
   obtain ⟨φ₁, t₁, sq₁⟩ := exists_isPullback_fiber f s x₁ hx₁
   obtain ⟨φ₂, t₂, sq₂⟩ := exists_isPullback_fiber f s x₂ hx₂
 
-  haveI := smooth_descendsAlong
+  have := smooth_descendsAlong
   have hsmF : Smooth (f.fiberToSpecResidueField s) :=
     MorphismProperty.of_isPullback_of_descendsAlong (P := @Smooth) (Q := @Surjective ⊓ @Flat ⊓ @QuasiCompact)
       sq₁.flip (fpqc_specMap φ₁) hsm₁
   have hsm₂ : Smooth (pullback.snd f (Spec.map (CommRingCat.ofHom x₂))) :=
     MorphismProperty.of_isPullback (P := @Smooth) sq₂ hsmF
 
-  haveI : IrreducibleSpace ↥(pullback (f.fiberToSpecResidueField s) (Spec.map (CommRingCat.ofHom φ₁))) :=
+  have : IrreducibleSpace ↥(pullback (f.fiberToSpecResidueField s) (Spec.map (CommRingCat.ofHom φ₁))) :=
     (Scheme.homeoOfIso sq₁.isoPullback).irreducibleSpace_iff.mp hirr₁
   have hgi : GeometricallyIrreducible (f.fiberToSpecResidueField s) :=
     @AlgebraicGeometry.geometricallyIrreducible_of_irreducibleSpace_pullback_of_isAlgClosed
@@ -123,7 +114,7 @@ theorem abelian_geometricFibre_imp [IsProper f] [Flat f] [LocallyOfFinitePresent
     (AlgebraicGeometry.forall_irreducibleSpace_pullback_iff_geometricallyIrreducible_fiberToSpecResidueField f s).mpr
       hgi k₂ x₂ hx₂
 
-  haveI hirrF : IrreducibleSpace ↥(f.fiber s) := by
+  have hirrF : IrreducibleSpace ↥(f.fiber s) := by
     have hsurj : Surjective t₁ :=
       MorphismProperty.of_isPullback (P := @Surjective) sq₁.flip (fpqc_specMap φ₁).1.1
     have h := (IrreducibleSpace.isIrreducible_univ (X := ↥(pullback f (Spec.map (CommRingCat.ofHom x₁))))).image
@@ -272,9 +263,9 @@ theorem solution
   set fr : Zr ⟶ Spec (CommRingCat.of (Localization.Away r)) := pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap R (Localization.Away r)))) with hfr
   set gZ : Zr ⟶ Z := pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap R (Localization.Away r)))) with hgZ
   have hpb : IsPullback gZ fr f (Spec.map (CommRingCat.ofHom (algebraMap R (Localization.Away r)))) := IsPullback.of_hasPullback _ _
-  haveI : IsProper fr := inferInstance
-  haveI : Flat fr := inferInstance
-  haveI : LocallyOfFinitePresentation fr := inferInstance
+  have : IsProper fr := inferInstance
+  have : Flat fr := inferInstance
+  have : LocallyOfFinitePresentation fr := inferInstance
 
   have hcomap : ∀ t : ↥(Spec (CommRingCat.of (Localization.Away r))), r ∉ ((Spec.map (CommRingCat.ofHom (algebraMap R (Localization.Away r)))).base t).asIdeal := by
     intro t
@@ -302,7 +293,7 @@ theorem solution
   have hprojr : ∃ (N : ℕ) (ι : Zr ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (N + 1)) (Localization.Away r))),
       IsClosedImmersion ι ∧ ι ≫ ProjSpace.π (Localization.Away r) N = fr := by
     have hP := AlgebraicGeometry.ProjSpace.isPullback_map R (Localization.Away r) N
-    haveI := hι
+    have := hι
     let ιr := hP.lift (gZ ≫ ι) fr (by rw [Category.assoc, hιf]; exact hpb.w)
     have h1 : ιr ≫ ProjSpace.map R (Localization.Away r) N = gZ ≫ ι := hP.lift_fst _ _ _
     have h2 : ιr ≫ ProjSpace.π (Localization.Away r) N = fr := hP.lift_snd _ _ _
@@ -315,7 +306,7 @@ theorem solution
   have hconn : ∀ (k : Type) [Field k] [IsAlgClosed k] (x : (Localization.Away r) →+* k),
       ConnectedSpace ↥(pullback fr (Spec.map (CommRingCat.ofHom x))) := by
     intro k _ _ x
-    haveI := (h3 k x).2.1
+    have := (h3 k x).2.1
     infer_instance
   let εr : SchemeHomOver (𝟙 (Spec (CommRingCat.of (Localization.Away r)))) fr :=
     ⟨pullback.lift (Spec.map (CommRingCat.ofHom (algebraMap R (Localization.Away r))) ≫ ε.1) (𝟙 _) (by rw [Category.assoc, ε.2, Category.comp_id, Category.id_comp]),

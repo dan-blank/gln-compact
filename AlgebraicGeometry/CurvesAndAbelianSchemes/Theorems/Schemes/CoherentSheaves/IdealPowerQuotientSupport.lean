@@ -33,8 +33,8 @@ variable {R : Type u} [CommRing R] {V : Scheme.{u}} (π : V ⟶ Spec (.of R))
 theorem supportedIn_idealPowQuot (I : V.IdealSheafData) (F : OModulePresheaf π) (k : ℕ)
     {Y : Closeds V} (hFs : OModulePresheaf.SupportedIn F Y) :
     OModulePresheaf.SupportedIn (idealPowQuot π I F k) Y := fun U hU => by
-  haveI := hFs U hU
-  haveI : Subsingleton ((idealPow π I F k).obj U.1) :=
+  have := hFs U hU
+  have : Subsingleton ((idealPow π I F k).obj U.1) :=
     ⟨fun a b => Subtype.ext (Subsingleton.elim _ _)⟩
   exact ⟨fun a b => by
     obtain ⟨a', rfl⟩ := (idealPowSuccSub π I F k U.1).mkQ_surjective a

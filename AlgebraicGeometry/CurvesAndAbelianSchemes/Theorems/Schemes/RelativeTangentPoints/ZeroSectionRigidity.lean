@@ -1,9 +1,4 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Deformations.SquareZeroDeformation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Deformations.SquareZeroRelativeTangent
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.NilpotentThickenings.Homeomorphism
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Deformations.TangentCoordinatesOfPair
 section
 namespace FermatProofs.S_AlgebraicGeometry_RelTangentPoints_const_bijective_of_bijective_of_compactSpace
@@ -19,7 +14,7 @@ namespace ConstantTangentPoints
 theorem comp_bijective_of_appTop_bijective {Z S T : Scheme.{u}} [IsAffine T] (g : Z ⟶ S)
     (hg : Function.Bijective g.appTop.hom) :
     Function.Bijective (fun f : S ⟶ T => g ≫ f) := by
-  haveI : IsIso g.appTop := (ConcreteCategory.isIso_iff_bijective g.appTop).mpr hg
+  have : IsIso g.appTop := (ConcreteCategory.isIso_iff_bijective g.appTop).mpr hg
   refine ⟨fun f₁ f₂ h => ?_, fun w => ?_⟩
   · apply ext_of_isAffine
     have h' : (g ≫ f₁).appTop = (g ≫ f₂).appTop := by rw [show g ≫ f₁ = g ≫ f₂ from h]
@@ -53,20 +48,20 @@ include hZ in
 theorem appTop_snd_bijective [CompactSpace Z₀] [QuasiSeparatedSpace Z₀]
     (h₀ : Function.Bijective ((Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ f₀.appTop).hom) :
     Function.Bijective q₂.appTop.hom := by
-  haveI : Flat (SquareZero.toBase k V) := by
+  have : Flat (SquareZero.toBase k V) := by
     rw [SquareZero.toBase, Flat.SpecMap_iff]
     exact RingHom.flat_algebraMap_iff.mpr inferInstance
 
-  haveI : IsIso ((Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ f₀.appTop) :=
+  have : IsIso ((Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ f₀.appTop) :=
     (ConcreteCategory.isIso_iff_bijective _).mpr h₀
-  haveI hf₀ : IsIso f₀.appTop := IsIso.of_isIso_comp_left (Scheme.ΓSpecIso (CommRingCat.of k)).inv _
+  have hf₀ : IsIso f₀.appTop := IsIso.of_isIso_comp_left (Scheme.ΓSpecIso (CommRingCat.of k)).inv _
   have hUSX : (⊤ : Z₀.Opens) ≤ f₀ ⁻¹ᵁ ⊤ := by simp
   have hUST : (⊤ : (SquareZero.spec k V).Opens) ≤ SquareZero.toBase k V ⁻¹ᵁ ⊤ := by simp
   have hUY : (⊤ : Z.Opens) = q₁ ⁻¹ᵁ ⊤ ⊓ q₂ ⁻¹ᵁ ⊤ := by simp
-  haveI : IsIso (f₀.appLE ⊤ ⊤ hUSX) :=
+  have : IsIso (f₀.appLE ⊤ ⊤ hUSX) :=
     (ConcreteCategory.isIso_iff_bijective _).mpr
       ((bijective_appLE_top_iff f₀ hUSX).mpr (ConcreteCategory.bijective_of_isIso f₀.appTop))
-  haveI hps := isIso_pushoutSection_of_isQuasiSeparated_of_flat_right hZ hUST hUSX hUY
+  have hps := isIso_pushoutSection_of_isQuasiSeparated_of_flat_right hZ hUST hUSX hUY
     (isAffineOpen_top _) (isAffineOpen_top _)
     (by rw [TopologicalSpace.Opens.coe_top]; exact isCompact_univ) (by rw [TopologicalSpace.Opens.coe_top]; exact isQuasiSeparated_univ)
   have hcomp : pushout.inr (f₀.appLE ⊤ ⊤ hUSX) ((SquareZero.toBase k V).appLE ⊤ ⊤ hUST) ≫
@@ -124,15 +119,15 @@ theorem solution
 
   have hq₂ : Function.Bijective q₂.appTop.hom := appTop_snd_bijective V f₀ q₁ q₂ hZ h₀
   have hf₀ : Function.Bijective f₀.appTop.hom := by
-    haveI : IsIso ((Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ f₀.appTop) :=
+    have : IsIso ((Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ f₀.appTop) :=
       (ConcreteCategory.isIso_iff_bijective _).mpr h₀
-    haveI : IsIso f₀.appTop := IsIso.of_isIso_comp_left (Scheme.ΓSpecIso (CommRingCat.of k)).inv _
+    have : IsIso f₀.appTop := IsIso.of_isIso_comp_left (Scheme.ΓSpecIso (CommRingCat.of k)).inv _
     exact ConcreteCategory.bijective_of_isIso f₀.appTop
 
-  haveI : Subsingleton (Spec (CommRingCat.of k)) :=
+  have : Subsingleton (Spec (CommRingCat.of k)) :=
     (inferInstance : Subsingleton (PrimeSpectrum k))
   let s₀ : ↥(Spec (CommRingCat.of k)) := (⟨⊥, Ideal.isPrime_bot⟩ : PrimeSpectrum k)
-  haveI : Subsingleton ↥(SquareZero.spec k V) := subsingleton_spec (k := k) V
+  have : Subsingleton ↥(SquareZero.spec k V) := subsingleton_spec (k := k) V
   let p : X := pt s₀
   let 𝒰 := X.affineCover
   let j := 𝒰.idx p
@@ -143,7 +138,7 @@ theorem solution
     rw [Subsingleton.elim s s₀]
     exact hjp
 
-  haveI hzs : Surjective (SquareZero.zeroSection V f₀ q₁ q₂ hZ) := zeroSection_surjective V f₀ q₁ q₂ hZ
+  have hzs : Surjective (SquareZero.zeroSection V f₀ q₁ q₂ hZ) := zeroSection_surjective V f₀ q₁ q₂ hZ
   refine ⟨?_, ?_⟩
   ·
     intro v₁ v₂ h

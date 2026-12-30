@@ -97,7 +97,7 @@ theorem exists_lift [IsProper fZ] (φ : Spec (CommRingCat.of (LaurentPolynomial 
       (Spec.map (CommRingCat.ofHom (algebraMap k (O k)))) := ⟨by
     rw [Category.assoc, hφ, ← Spec.map_comp, ← Spec.map_comp, ← CommRingCat.ofHom_comp, ← CommRingCat.ofHom_comp,
       lam_comp_algebraMap]⟩
-  haveI : hsq.HasLift := ValuativeCriterion.existence hV (ValuativeCommSq.mk (O k) (Kx k) _ _ hsq)
+  have : hsq.HasLift := ValuativeCriterion.existence hV (ValuativeCommSq.mk (O k) (Kx k) _ _ hsq)
   exact ⟨hsq.lift, hsq.fac_left, hsq.fac_right⟩
 
 variable (k)
@@ -146,7 +146,7 @@ theorem exists_spread [IsProper fZ] (φ : Spec (CommRingCat.of (LaurentPolynomia
           Spec ((𝔸 k).presheaf.stalk (x₀ k)) ⟶ Z) = U.fromSpecStalkOfMem (x₀ k) hx ≫ f ∧
       f ≫ fZ = U.ι ≫ sA k := by
   obtain ⟨l, hl₁, hl₂, hl₃⟩ := exists_lift_stalk k fZ φ hφ
-  haveI : LocallyOfFiniteType fZ := by
+  have : LocallyOfFiniteType fZ := by
     have h := (inferInstance : IsProper fZ)
     rw [AlgebraicGeometry.IsProper.eq_valuativeCriterion] at h
     exact h.2
@@ -220,7 +220,7 @@ theorem exists_extension [IsProper fZ] (φ : Spec (CommRingCat.of (LaurentPolyno
       have hxeq : x = x₀ k := by
         apply PrimeSpectrum.ext
         have hle : P0 k ≤ x.asIdeal := (Ideal.span_singleton_le_iff_mem _).mpr hxX
-        haveI : (P0 k).IsMaximal := Ideal.IsPrime.isMaximal inferInstance (P0_ne_bot k)
+        have : (P0 k).IsMaximal := Ideal.IsPrime.isMaximal inferInstance (P0_ne_bot k)
         exact ((Ideal.IsMaximal.eq_of_le inferInstance x.2.ne_top hle)).symm
       exact ⟨true, ⟨x, hxeq ▸ hx⟩, rfl⟩
     ·
@@ -263,9 +263,9 @@ theorem exists_extension [IsProper fZ] (φ : Spec (CommRingCat.of (LaurentPolyno
       rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, lam_comp_toLaurent]
     have hab : a ≫ U.ι = b ≫ ιG k := by rw [ha_ι, hb_ι]
     let w : Spec (CommRingCat.of (Kx k)) ⟶ pullback U.ι (ιG k) := pullback.lift a b hab
-    haveI : IsDominant w :=
+    have : IsDominant w :=
       isDominant_of_comp_eq_η k (pullback.fst U.ι (ιG k) ≫ U.ι) w (by rw [pullback.lift_fst_assoc, ha_ι])
-    haveI : IsReduced (pullback U.ι (ιG k)) := isReduced_of_isOpenImmersion (pullback.fst U.ι (ιG k) ≫ U.ι)
+    have : IsReduced (pullback U.ι (ιG k)) := isReduced_of_isOpenImmersion (pullback.fst U.ι (ιG k) ≫ U.ι)
     refine ext_of_isDominant_of_isSeparated fZ ?_ w ?_
     · rw [Category.assoc, hfU, Category.assoc, hφ, ← ιG_sA, pullback.condition_assoc]
     ·

@@ -1,4 +1,3 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.CechTwist
 
 set_option autoImplicit false
@@ -55,7 +54,7 @@ theorem GradedModule.noncommProd_one (s : Finset (Fin (n + 1)))
   | insert j s hj ih =>
     rw [Finset.noncommProd_insert_of_notMem _ _ _ _ hj,
       hf j (Finset.mem_insert_self j s),
-      ih (hc.mono (by simp [Finset.subset_insert]))
+      ih (hc.mono (by simp))
         (fun i hi => hf i (Finset.mem_insert_of_mem hi)),
       one_mul]
 
@@ -112,13 +111,13 @@ theorem GradedModule.monMul_mem_grade (a : Fin (n + 1) → ℕ) (d : ℤ) :
     intro hc m hm
     rw [Finset.noncommProd_insert_of_notMem _ _ _ _ hj, Finset.sum_insert hj]
     have hc' : (↑s : Set (Fin (n + 1))).Pairwise (Commute on fun k => D.xMul k ^ a k) :=
-      hc.mono (by simp [Finset.subset_insert])
+      hc.mono (by simp)
     have h1 := GradedModule.xMul_pow_mem_grade D j (a j) (d + ∑ i ∈ s, (a i : ℤ))
       ((s.noncommProd (fun k => D.xMul k ^ a k) hc') m) (ih hc' m hm)
     have hmul : ((D.xMul j ^ a j) * s.noncommProd (fun k => D.xMul k ^ a k) hc') m
         = (D.xMul j ^ a j) ((s.noncommProd (fun k => D.xMul k ^ a k) hc') m) := rfl
     rw [hmul]
-    convert h1 using 2; push_cast; ring
+    convert h1 using 2; ring
 
 theorem GradedModule.monMul_commute (a b : Fin (n + 1) → ℕ) :
     Commute (GradedModule.monMul D a) (GradedModule.monMul D b) := by
@@ -467,8 +466,8 @@ def GradedModule.free : GradedModule R n where
       have hdeg : (d + 1).toNat = 1 + d.toNat := by omega
       rw [hdeg, mem_homogeneousSubmodule]
       exact (isHomogeneous_X R j).mul hm
-    · simp only [GradedModule.freeGrade, hd, if_false, Submodule.mem_bot] at hm
-      simp [GradedModule.freeXMul, hm, Submodule.zero_mem]
+    · simp only [GradedModule.freeGrade, hd, ite_false, Submodule.mem_bot] at hm
+      simp [GradedModule.freeXMul, hm]
   xMul_comm j k := by
     refine LinearMap.ext fun p => ?_
     show (X j : MvPolynomial (Fin (n + 1)) R) * (X k * p) = X k * (X j * p)
@@ -530,7 +529,7 @@ theorem GradedModule.free_monMul_apply (a : Fin (n + 1) → ℕ)
   | insert j s hj ih =>
     intro hc
     rw [Finset.noncommProd_insert_of_notMem _ _ _ _ hj, Finset.prod_insert hj,
-      Module.End.mul_apply, ih (hc.mono (by simp [Finset.subset_insert])), hpow]
+      Module.End.mul_apply, ih (hc.mono (by simp)), hpow]
     exact (mul_assoc (X j ^ a j) (∏ i ∈ s, X i ^ a i) p).symm
 
 theorem GradedModule.free_monMul_injective (a : Fin (n + 1) → ℕ) :
@@ -616,8 +615,8 @@ theorem GradedModule.Hom.map_monMul (φ : GradedModule.Hom D₁ D₂) (a : Fin (
     intro hc₁ hc₂
     rw [Finset.noncommProd_insert_of_notMem _ _ _ _ hj,
       Finset.noncommProd_insert_of_notMem _ _ _ _ hj, Module.End.mul_apply, Module.End.mul_apply]
-    have hih := ih (hc₁.mono (by simp [Finset.subset_insert]))
-      (hc₂.mono (by simp [Finset.subset_insert]))
+    have hih := ih (hc₁.mono (by simp))
+      (hc₂.mono (by simp))
     induction a j with
     | zero => simpa using hih
     | succ p ihp =>

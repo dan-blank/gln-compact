@@ -1,5 +1,3 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.NilpotentThickenings.Homeomorphism
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Hom_map_germ_ker_ideal_eq_ker_stalkMap
@@ -20,10 +18,10 @@ theorem map_germ_ker_ideal_eq_ker_stalkMap {X Y : Scheme.{u}} (σ : Y ⟶ X) [Is
   have hV : IsAffineOpen (σ ⁻¹ᵁ (U : X.Opens)) := hU.preimage σ
   have hy : y ∈ σ ⁻¹ᵁ (U : X.Opens) := hx
 
-  letI algX := X.presheaf.algebra_section_stalk (⟨σ.base y, hx⟩ : (U : X.Opens))
-  haveI locX := hU.isLocalization_stalk ⟨σ.base y, hx⟩
-  letI algY := Y.presheaf.algebra_section_stalk (⟨y, hy⟩ : σ ⁻¹ᵁ (U : X.Opens))
-  haveI locY := hV.isLocalization_stalk ⟨y, hy⟩
+  let algX := X.presheaf.algebra_section_stalk (⟨σ.base y, hx⟩ : (U : X.Opens))
+  have locX := hU.isLocalization_stalk ⟨σ.base y, hx⟩
+  let algY := Y.presheaf.algebra_section_stalk (⟨y, hy⟩ : σ ⁻¹ᵁ (U : X.Opens))
+  have locY := hV.isLocalization_stalk ⟨y, hy⟩
   set φ := (σ.app (U : X.Opens)).hom with hφ
   have hφsurj : Function.Surjective φ := σ.app_surjective U hU
   have hker : σ.ker.ideal U = RingHom.ker φ := Scheme.Hom.ker_apply σ U
@@ -124,8 +122,8 @@ theorem solution
         Ideal.map ((X.presheaf.germ ⊤ (g.base y) trivial).hom.comp
           ((f.appTop).hom.comp (Scheme.ΓSpecIso (CommRingCat.of O)).inv.hom)) (RingHom.ker q) := by
   classical
-  haveI : IsClosedImmersion (Spec.map (CommRingCat.ofHom q)) := IsClosedImmersion.spec_of_surjective _ hq
-  haveI : IsClosedImmersion g := MorphismProperty.of_isPullback H.flip inferInstance
+  have : IsClosedImmersion (Spec.map (CommRingCat.ofHom q)) := IsClosedImmersion.spec_of_surjective _ hq
+  have : IsClosedImmersion g := MorphismProperty.of_isPullback H.flip inferInstance
   refine ⟨SurjectiveOnStalks.stalkMap_surjective g y, ?_⟩
 
   obtain ⟨U, hU, hxU, -⟩ := exists_isAffineOpen_mem_and_subset (X := X) (x := g.base y) (U := ⊤) trivial
@@ -178,7 +176,7 @@ theorem solution
             ((Scheme.ΓSpecIso (CommRingCat.of (Γ(X, U) ⧸ J))).inv.hom (πJ a)) := by
         show ((Spec.map (CommRingCat.ofHom πJ) ≫ hU.fromSpec).app U).hom a = _
         rw [Scheme.Hom.comp_app, hε]
-        simp only [CommRingCat.hom_comp, RingHom.comp_apply]
+        simp only []
         have h4 := congrArg (fun φ => φ.hom ((Scheme.ΓSpecIso Γ(X, U)).inv.hom a)) hnat2
         simp only [CommRingCat.hom_comp, RingHom.comp_apply] at h4
         erw [h4]
@@ -364,9 +362,9 @@ theorem bijective_of_bijective_reduction
     (hkA : RingHom.ker sA ≤ N.map iA) (hkB : RingHom.ker sB ≤ N.map iB)
     (hA : iA.Flat) (hu₀ : Function.Bijective u₀) :
     Function.Bijective u := by
-  letI algA : Algebra T A := iA.toAlgebra
-  letI algB : Algebra T B := iB.toAlgebra
-  haveI : Module.Flat T A := hA
+  let algA : Algebra T A := iA.toAlgebra
+  let algB : Algebra T B := iB.toAlgebra
+  have : Module.Flat T A := hA
 
   let uₗ : B →ₗ[T] A :=
     { toFun := u

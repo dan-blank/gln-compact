@@ -1,9 +1,3 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.MonoidalLocalization
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.ProjPresentation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionsTensorBasic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Basic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.TensorSectionsMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveEmbeddings.MorphismFromSections
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjPresentation.Pullback
@@ -141,8 +135,8 @@ theorem solution
   let β : R ⟶ B := Spec.preimage (b ≫ S.isoSpec.hom)
   have hα : Spec.map α = a ≫ S.isoSpec.hom := Spec.map_preimage _
   have hβ : Spec.map β = b ≫ S.isoSpec.hom := Spec.map_preimage _
-  letI : Algebra R A := α.hom.toAlgebra
-  letI : Algebra R B := β.hom.toAlgebra
+  let : Algebra R A := α.hom.toAlgebra
+  let : Algebra R B := β.hom.toAlgebra
   have hα' : Spec.map (CommRingCat.ofHom (algebraMap R A)) = a ≫ S.isoSpec.hom := hα
   have hβ' : Spec.map (CommRingCat.ofHom (algebraMap R B)) = b ≫ S.isoSpec.hom := hβ
   let a₀ := Spec.map (CommRingCat.ofHom (algebraMap R A))
@@ -151,7 +145,7 @@ theorem solution
   let κ : pullback a b ⟶ pullback a₀ b₀ :=
     pullback.map a b a₀ b₀ (𝟙 _) (𝟙 _) S.isoSpec.hom (by rw [Category.id_comp]; exact hα'.symm)
       (by rw [Category.id_comp]; exact hβ'.symm)
-  haveI hκ : IsIso κ := by dsimp only [κ]; infer_instance
+  have hκ : IsIso κ := by dsimp only [κ]; infer_instance
 
   have hκbij : Function.Bijective κ.appTop := by
     have h1 : ∀ y, κ.appTop ((inv κ).appTop y) = y := fun y => by
@@ -541,7 +535,7 @@ theorem mem_closure_awayToSection (i : Fin (N + 1)) (x : Γ(PP R N, DD R N i)) :
         Set.range (fun a : Fin (N + 1) => Proj.awayToSection (MvPolynomial.homogeneousSubmodule (Fin (N + 1)) R)
           (MvPolynomial.X i) (ProjSpace.ratio R N i a))) := by
   set 𝒜 := MvPolynomial.homogeneousSubmodule (Fin (N + 1)) R with h𝒜
-  haveI : IsIso (Proj.awayToSection 𝒜 (MvPolynomial.X i)) := by
+  have : IsIso (Proj.awayToSection 𝒜 (MvPolynomial.X i)) := by
     rw [← Proj.basicOpenIsoAway_hom 𝒜 (MvPolynomial.X i) (ProjSpace.X_mem_one R N i) one_pos]
     infer_instance
   obtain ⟨z, rfl⟩ := (ConcreteCategory.bijective_of_isIso (Proj.awayToSection 𝒜 (MvPolynomial.X i))).2 x
@@ -582,8 +576,6 @@ theorem mem_standardOpen_of_isUnit_germ (i j : Fin (N + 1)) (p : PP R N) (hp : p
     first
       | simpa using this
       | (have h' := this; simp at h' ⊢; exact h')
-      | (have h' := this; simp at h'; exact h')
-      | exact this
   rw [hcomp] at hu
 
   have hu' : IsUnit (HomogeneousLocalization.mapId 𝒜 hle (ProjSpace.ratio R N i j)) :=
@@ -817,8 +809,8 @@ theorem closedImmersionBySections (hφ : IsClosedImmersion 𝔓.toProj) (hψ : I
     Scheme.Modules.ClosedImmersionBySections
       ((Scheme.Modules.pullback (pullback.fst f g)).obj L ⊗ (Scheme.Modules.pullback (pullback.snd f g)).obj M)
       (pullback.fst f g ≫ f) := by
-  haveI := hφ
-  haveI := hψ
+  have := hφ
+  have := hψ
   obtain ⟨𝔓', -, hto'⟩ :=
     Scheme.Modules.ProjPresentation.exists_projPresentation_pullback_sigma_eq_toProj_eq (pullback.fst f g) 𝔓
   obtain ⟨𝔔₀, -, hto₀⟩ :=

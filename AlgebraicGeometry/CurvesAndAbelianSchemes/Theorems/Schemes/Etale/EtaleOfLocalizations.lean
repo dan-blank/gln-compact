@@ -1,5 +1,3 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Etale.UnramifiedOfLocalizations
 section
 namespace FermatProofs.S_AlgebraicGeometry_Flat_of_forall_pullback_snd_localization_atPrime
@@ -121,10 +119,10 @@ theorem solution
     (H : ∀ (p : Ideal R) [p.IsPrime],
       Etale (pullback.snd g (Spec.map (CommRingCat.ofHom (algebraMap R (Localization.AtPrime p)))))) :
     Etale g := by
-  haveI : Flat g := AlgebraicGeometry.Flat.of_forall_pullback_snd_localization_atPrime g
-    (fun p _ => by haveI := H p; infer_instance)
-  haveI : FormallyUnramified g := AlgebraicGeometry.FormallyUnramified.of_forall_pullback_snd_localization_atPrime g
-    (fun p _ => by haveI := H p; infer_instance)
+  have : Flat g := AlgebraicGeometry.Flat.of_forall_pullback_snd_localization_atPrime g
+    (fun p _ => by have := H p; infer_instance)
+  have : FormallyUnramified g := AlgebraicGeometry.FormallyUnramified.of_forall_pullback_snd_localization_atPrime g
+    (fun p _ => by have := H p; infer_instance)
   exact Etale.of_formallyUnramified_of_flat g
 end S_AlgebraicGeometry_Etale_of_forall_pullback_snd_localization_atPrime
 end FermatProofs

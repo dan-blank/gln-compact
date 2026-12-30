@@ -1,12 +1,5 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisedAbelianScheme
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawKernel
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.TorsionSubschemes.JacobianTorsionPointCardinality
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.RelativeGroupLaw.JacobianKrullRelativeDimensionOfFibreDimension
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.EndomorphismExtension
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.EndomorphismDegree
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.Rigidity.JacobianAutomorphismFixingTorsion
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.Rigidity.JacobianEqualityOfGeometricPoints
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PolarisedAbelianScheme.ExistsPullback
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PolarisedAbelianScheme.AutomorphismFiniteOrderAlgClosed
 section
@@ -39,8 +32,8 @@ theorem solution
     (ℓ : ℕ) (hℓ : IsUnit ((ℓ : ℕ) : k)) (hℓ0 : ℓ ≠ 0) :
     {x : SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) u.f | u.L.IsTorsionPoint (𝟙 _) ℓ x}.Finite ∧
       {x : SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) u.f | u.L.IsTorsionPoint (𝟙 _) ℓ x}.ncard ≤ ℓ ^ (2 * g) := by
-  haveI : Smooth u.f := u.bundle.smooth
-  haveI : SmoothOfRelativeDimension g u.f :=
+  have : Smooth u.f := u.bundle.smooth
+  have : SmoothOfRelativeDimension g u.f :=
     GoodReductionJacobian.RelativeGroupLaw.smoothOfRelativeDimension_of_forall_topologicalKrullDim_eq u.L g u.dim_fibre
   have hne : ((ℓ : ℕ) : k) ≠ 0 := hℓ.ne_zero
   have hcard := GoodReductionJacobian.RelativeGroupLaw.natCard_isTorsionPoint_eq_pow_of_natCast_ne_zero
@@ -118,7 +111,7 @@ theorem main
         Nonempty ((Scheme.Modules.pullback (u'.f ⁻¹ᵁ U).ι).obj ((Scheme.Modules.pullback σ'.1).obj u'.pol) ≅
           (Scheme.Modules.pullback (u'.f ⁻¹ᵁ U).ι).obj u'.pol)) ∧
       σ'.1 ≫ gA = gA ≫ σ.1 := by
-  haveI := hσiso
+  have := hσiso
 
   have w : (gA ≫ σ.1) ≫ u.f = u'.f ≫ Spec.map (CommRingCat.ofHom φ) := by rw [Category.assoc, σ.2, hg.w]
   set ε : u'.A ⟶ u'.A := hg.lift (gA ≫ σ.1) u'.f w with hεdef
@@ -319,7 +312,7 @@ def IsHom (σ : SchemeHomOver f f) : Prop :=
 
 theorem IsHom.one {σ : SchemeHomOver f f} (hσ : IsHom L σ) {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) :
     NeronModelInfra.schemeHomOverComp (L.one t) σ = L.one t := by
-  letI := L.pointGroup t
+  let := L.pointGroup t
   have h := hσ t 1 1
   change NeronModelInfra.schemeHomOverComp ((1 : SchemeHomOver t f) * 1) σ =
     NeronModelInfra.schemeHomOverComp 1 σ * NeronModelInfra.schemeHomOverComp 1 σ at h
@@ -363,7 +356,7 @@ theorem iterate_factorial_eq_self {α : Type u} (S : Set α) (hS : S.Finite) (B 
     (P : α → α) (hPS : ∀ z ∈ S, P z ∈ S) (hPinj : ∀ z ∈ S, ∀ z' ∈ S, P z = P z' → z = z')
     (z : α) (hz : z ∈ S) : P^[Nat.factorial B] z = z := by
   classical
-  haveI : Fintype ↥S := hS.fintype
+  have : Fintype ↥S := hS.fintype
   let Q : ↥S → ↥S := fun x => ⟨P x.1, hPS x.1 x.2⟩
   have hQinj : Function.Injective Q := fun x y hxy => Subtype.ext (hPinj x.1 x.2 y.1 y.2 (congrArg Subtype.val hxy))
   have hQbij : Function.Bijective Q := Finite.injective_iff_bijective.mp hQinj
@@ -406,8 +399,8 @@ def push {T : Scheme.{0}} (t' : T ⟶ Spec (CommRingCat.of S')) (x : SchemeHomOv
 include hgmul in
 theorem push_one {T : Scheme.{0}} (t' : T ⟶ Spec (CommRingCat.of S')) :
     push φ u u' gA hg t' (u'.L.one t') = u.L.one (t' ≫ Spec.map (CommRingCat.ofHom φ)) := by
-  letI := u'.L.pointGroup t'
-  letI := u.L.pointGroup (t' ≫ Spec.map (CommRingCat.ofHom φ))
+  let := u'.L.pointGroup t'
+  let := u.L.pointGroup (t' ≫ Spec.map (CommRingCat.ofHom φ))
   have hmul : ∀ x y : SchemeHomOver t' u'.f, push φ u u' gA hg t' (x * y) = push φ u u' gA hg t' x * push φ u u' gA hg t' y :=
     fun x y => Subtype.ext (hgmul t' x y)
   exact (MonoidHom.mk' (push φ u u' gA hg t') hmul).map_one
@@ -481,7 +474,7 @@ theorem npow_factorial_eq_id_of_isAlgClosed {g d n : ℕ} {k : Type} [Field k] [
     obtain ⟨hTfin, hTcard⟩ := htb
     have hB : {x : SchemeHomOver (𝟙 (Spec (CommRingCat.of K))) vK.f | vK.L.IsTorsionPoint (𝟙 _) ℓ x}.ncard ≤ 4 ^ (2 * g) :=
       hTcard.trans (Nat.pow_le_pow_left hℓ4 _)
-    haveI := hτKiso
+    have := hτKiso
     have key := iterate_factorial_eq_self _ hTfin (4 ^ (2 * g)) hB
       (fun w => NeronModelInfra.schemeHomOverComp w τK)
       (fun z hz => by

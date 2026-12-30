@@ -1,8 +1,5 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Valuations.DiscreteValuationRings.DominatingLocalRing
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Valuations.ValuationExtensions.DominatingDiscreteValuationRing
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Subalgebras.KrullAkizuki
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_IsLocalRing_exists_valuationSubring_isDiscreteValuationRing_dominates_finite_residueField
 
@@ -22,9 +19,9 @@ theorem finite_of_isFiniteLength {A : Type u} [CommRing A] [IsLocalRing A] [Fini
 
     obtain ⟨I, hI, ⟨e⟩⟩ := isSimpleModule_iff_quot_maximal.mp hsimp
     have hI' : I = maximalIdeal A := (IsLocalRing.eq_maximalIdeal hI)
-    haveI : Finite (A ⧸ I) := by rw [hI']; exact ‹Finite (ResidueField A)›
-    haveI : Finite (M ⧸ N) := Finite.of_equiv _ e.toEquiv.symm
-    haveI : Finite N := ih
+    have : Finite (A ⧸ I) := by rw [hI']; exact ‹Finite (ResidueField A)›
+    have : Finite (M ⧸ N) := Finite.of_equiv _ e.toEquiv.symm
+    have : Finite N := ih
 
     have hs : Function.Surjective (N.mkQ) := Submodule.mkQ_surjective N
     choose s hs' using hs
@@ -51,10 +48,10 @@ theorem solution
 
   have hA' : ¬ IsField A := fun hF => by
     have h0 : ringKrullDim A = 0 := by
-      letI := hF.toField
+      let := hF.toField
       exact ringKrullDim_eq_zero_of_field A
     rw [h0] at hA; exact zero_ne_one hA
-  haveI : Ring.KrullDimLE 1 A := (Ring.krullDimLE_iff).mpr hA.le
+  have : Ring.KrullDimLE 1 A := (Ring.krullDimLE_iff).mpr hA.le
 
   obtain ⟨V₀, hV₀, hAV₀, hmV₀⟩ :=
     IsLocalRing.exists_valuationSubring_isDiscreteValuationRing_dominates hA' K
@@ -100,7 +97,7 @@ theorem solution
       (Ideal.map_comap_of_surjective _ e.surjective _).symm
     rw [this, h, Ideal.map_bot]
   have hfl := hKA _ hJ
-  haveI : Finite (↥VB ⧸ (maximalIdeal ↥V).comap e.toRingHom) := FiniteLengthFiniteResidueField.finite_of_isFiniteLength hfl
+  have : Finite (↥VB ⧸ (maximalIdeal ↥V).comap e.toRingHom) := FiniteLengthFiniteResidueField.finite_of_isFiniteLength hfl
   exact Finite.of_surjective (Ideal.quotientMap (maximalIdeal ↥V) e.toRingHom le_rfl)
     (Ideal.quotientMap_surjective e.surjective)
 end S_IsLocalRing_exists_valuationSubring_isDiscreteValuationRing_dominates_finite_residueField
@@ -178,10 +175,10 @@ theorem height_quotientIdeal_of_covBy (hqm : 𝔮 ≤ 𝔪) (hne : 𝔮 ≠ 𝔪
     (hcov : ∀ p : Ideal C, p.IsPrime → 𝔮 ≤ p → p ≤ 𝔪 → p = 𝔮 ∨ p = 𝔪) :
     haveI := quotientIdeal_isMaximal 𝔮 𝔪 hqm
     (mbar 𝔮 𝔪).height = 1 := by
-  haveI := quotientIdeal_isMaximal 𝔮 𝔪 hqm
+  have := quotientIdeal_isMaximal 𝔮 𝔪 hqm
   apply le_antisymm
   · refine (Ideal.height_le_iff (n := 1)).mpr fun P hP hPlt => ?_
-    haveI := hP
+    have := hP
     rw [eq_bot_of_lt_quotientIdeal 𝔮 𝔪 hqm hcov P hPlt, Ideal.height_bot]
     exact zero_lt_one
   · rw [ENat.one_le_iff_ne_zero]
@@ -207,23 +204,23 @@ theorem solution
 
   set 𝔮 : Ideal C := (g.base x).asIdeal with h𝔮def
   have hmax : t.asIdeal.IsMaximal := (PrimeSpectrum.isClosed_singleton_iff_isMaximal t).mp ht
-  haveI := hmax
+  have := hmax
   have hqm : 𝔮 ≤ t.asIdeal := (PrimeSpectrum.le_iff_specializes _ _).mpr hxt
   have hneI : 𝔮 ≠ t.asIdeal := fun h => hne (PrimeSpectrum.ext h)
 
-  haveI hmb : (SpecializationValuativeSquare.mbar 𝔮 t.asIdeal).IsMaximal := SpecializationValuativeSquare.quotientIdeal_isMaximal 𝔮 t.asIdeal hqm
+  have hmb : (SpecializationValuativeSquare.mbar 𝔮 t.asIdeal).IsMaximal := SpecializationValuativeSquare.quotientIdeal_isMaximal 𝔮 t.asIdeal hqm
   let R₀ : Type u := C ⧸ 𝔮
   let A : Type u := Localization.AtPrime (SpecializationValuativeSquare.mbar 𝔮 t.asIdeal)
   let K₀ : Type u := FractionRing R₀
-  haveI : IsDomain A := IsLocalization.isDomain_of_le_nonZeroDivisors (M := (SpecializationValuativeSquare.mbar 𝔮 t.asIdeal).primeCompl) A
+  have : IsDomain A := IsLocalization.isDomain_of_le_nonZeroDivisors (M := (SpecializationValuativeSquare.mbar 𝔮 t.asIdeal).primeCompl) A
     (Ideal.primeCompl_le_nonZeroDivisors _)
-  haveI : IsNoetherianRing A := IsLocalization.isNoetherianRing (SpecializationValuativeSquare.mbar 𝔮 t.asIdeal).primeCompl A inferInstance
+  have : IsNoetherianRing A := IsLocalization.isNoetherianRing (SpecializationValuativeSquare.mbar 𝔮 t.asIdeal).primeCompl A inferInstance
   have hdim : ringKrullDim A = 1 := by
     rw [IsLocalization.AtPrime.ringKrullDim_eq_height (SpecializationValuativeSquare.mbar 𝔮 t.asIdeal) A,
       SpecializationValuativeSquare.height_quotientIdeal_of_covBy 𝔮 t.asIdeal hqm hneI hcov]
     rfl
-  haveI : Finite (IsLocalRing.ResidueField A) := by
-    haveI : Finite (C ⧸ t.asIdeal) := hfin t.asIdeal
+  have : Finite (IsLocalRing.ResidueField A) := by
+    have : Finite (C ⧸ t.asIdeal) := hfin t.asIdeal
     have e1 : (R₀ ⧸ SpecializationValuativeSquare.mbar 𝔮 t.asIdeal) ≃+* A ⧸ IsLocalRing.maximalIdeal A :=
       IsLocalization.AtPrime.equivQuotMaximalIdeal (SpecializationValuativeSquare.mbar 𝔮 t.asIdeal) A
     have e2 : (R₀ ⧸ SpecializationValuativeSquare.mbar 𝔮 t.asIdeal) ≃+* C ⧸ t.asIdeal := DoubleQuot.quotQuotEquivQuotOfLE hqm
@@ -234,7 +231,7 @@ theorem solution
     rw [← RingHom.comap_ker, (RingHom.injective_iff_ker_eq_bot _).mp (IsFractionRing.injective R₀ K₀),
       ← RingHom.ker_eq_comap_bot, Ideal.mk_ker]
   let XK := pullback g (Spec.map (CommRingCat.ofHom iK))
-  haveI : JacobsonSpace XK := LocallyOfFiniteType.jacobsonSpace (pullback.snd g (Spec.map (CommRingCat.ofHom iK)))
+  have : JacobsonSpace XK := LocallyOfFiniteType.jacobsonSpace (pullback.snd g (Spec.map (CommRingCat.ofHom iK)))
 
   let pt : Spec (CommRingCat.of K₀) := IsLocalRing.closedPoint K₀
   have hpt : g.base x = (Spec.map (CommRingCat.ofHom iK)).base pt := by
@@ -255,14 +252,14 @@ theorem solution
   let ψ : CommRingCat.of K₀ ⟶ XK.residueField z' :=
     Spec.preimage (XK.fromSpecResidueField z' ≫ pullback.snd g (Spec.map (CommRingCat.ofHom iK)))
   have hψ : Spec.map ψ = XK.fromSpecResidueField z' ≫ pullback.snd g _ := Spec.map_preimage _
-  haveI : IsClosedImmersion (XK.fromSpecResidueField z') := isClosed_singleton_iff_isClosedImmersion.mp hz'c
+  have : IsClosedImmersion (XK.fromSpecResidueField z') := isClosed_singleton_iff_isClosedImmersion.mp hz'c
   have hfinψ : ψ.hom.Finite := by
     rw [← IsFinite.SpecMap_iff, hψ]
     exact (isFinite_iff_locallyOfFiniteType_of_jacobsonSpace).mpr inferInstance
-  letI algKL : Algebra K₀ L := ψ.hom.toAlgebra
-  haveI : Module.Finite K₀ L := hfinψ
-  letI algAL : Algebra A L := (ψ.hom.comp (algebraMap A K₀)).toAlgebra
-  haveI : IsScalarTower A K₀ L := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  let algKL : Algebra K₀ L := ψ.hom.toAlgebra
+  have : Module.Finite K₀ L := hfinψ
+  let algAL : Algebra A L := (ψ.hom.comp (algebraMap A K₀)).toAlgebra
+  have : IsScalarTower A K₀ L := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
 
   obtain ⟨V, hVdvr, hVsub, hVdom, hVfin⟩ :=
     IsLocalRing.exists_valuationSubring_isDiscreteValuationRing_dominates_finite_residueField (A := A) hdim (K := K₀) (L := L)

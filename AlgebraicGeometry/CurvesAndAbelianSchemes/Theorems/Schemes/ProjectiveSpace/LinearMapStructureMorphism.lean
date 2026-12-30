@@ -38,7 +38,7 @@ theorem solution {R : Type u} [CommRing R] (n : ℕ)
     ProjSpace.linMap R n M hM ≫ ProjSpace.π R n = ProjSpace.π R n := by
   rw [ProjSpace.linMap_eq]
   refine (Proj.mapAffineOpenCover _ (ProjSpace.irrelevant_le_map_linSubst R n M hM)).openCover.hom_ext _ _ fun s => ?_
-  simp only [Scheme.AffineOpenCover.openCover_X, Scheme.AffineOpenCover.openCover_f, Proj.mapAffineOpenCover_f]
+  simp only [Scheme.AffineOpenCover.openCover_f, Proj.mapAffineOpenCover_f]
   rw [Proj.awayι_comp_map_assoc (ProjSpace.linSubst R n M) (ProjSpace.irrelevant_le_map_linSubst R n M hM) s.1.2 _ s.2.2]
   unfold ProjSpace.π
   simp only [Proj.awayι_toSpecZero_assoc]

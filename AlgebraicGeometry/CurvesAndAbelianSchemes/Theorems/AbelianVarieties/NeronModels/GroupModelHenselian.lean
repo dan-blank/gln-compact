@@ -1,9 +1,3 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.NeronModels.ExtensionFromLocalExtensions
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.NeronModels.GenericFibreRestrictionInjective
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModel.WeakNeronModel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.NeronModels.ModelWithTranslationExtension
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.BirationalGroupLaws.NeronGroupLawOnOpen
 section
@@ -52,8 +46,8 @@ theorem image_subset_spFib (Z : Set {x : P // p.base x = IsLocalRing.closedPoint
 open Classical in
 
 theorem finite_isMaximalInSpecialFibre [IsLocallyNoetherian P] [CompactSpace P] : {x : P | IsMaximalInSpecialFibre p x}.Finite := by
-  haveI : IsNoetherian P := {}
-  haveI : TopologicalSpace.NoetherianSpace {x : P // p.base x = IsLocalRing.closedPoint R} :=
+  have : IsNoetherian P := {}
+  have : TopologicalSpace.NoetherianSpace {x : P // p.base x = IsLocalRing.closedPoint R} :=
     TopologicalSpace.NoetherianSpace.set (spFib p)
   let c : P → Set {x : P // p.base x = IsLocalRing.closedPoint R} := fun x =>
     if hx : p.base x = IsLocalRing.closedPoint R then
@@ -62,12 +56,12 @@ theorem finite_isMaximalInSpecialFibre [IsLocallyNoetherian P] [CompactSpace P] 
   · refine (TopologicalSpace.NoetherianSpace.finite_irreducibleComponents
       (α := {x : P // p.base x = IsLocalRing.closedPoint R})).subset ?_
     rintro _ ⟨x, hx, rfl⟩
-    simp only [c, dif_pos hx.1]
+    simp only [c, dite_eq_left hx.1]
     exact irreducibleComponent_mem_irreducibleComponents _
   · intro x hx y hy hxy
     have hx' : IsMaximalInSpecialFibre p x := hx
     have hy' : IsMaximalInSpecialFibre p y := hy
-    simp only [c, dif_pos hx'.1, dif_pos hy'.1] at hxy
+    simp only [c, dite_eq_left hx'.1, dite_eq_left hy'.1] at hxy
     have h1 := hx'.isGenericPoint p
       ((irreducibleComponent_mem_irreducibleComponents
         (⟨x, hx'.1⟩ : {x : P // p.base x = IsLocalRing.closedPoint R})).1.image _
@@ -141,7 +135,7 @@ theorem isLocalization_away {ϖ : R} (hϖ : Irreducible ϖ) : IsLocalization.Awa
 
 scoped instance isOpenImmersion_specGenericFibreInclusion : IsOpenImmersion (specGenericFibreInclusion R K) := by
   obtain ⟨ϖ, hϖ⟩ := IsDiscreteValuationRing.exists_irreducible R
-  haveI := isLocalization_away R K hϖ
+  have := isLocalization_away R K hϖ
   exact IsOpenImmersion.of_isLocalization ϖ
 
 theorem range_specGenericFibreInclusion :
@@ -229,7 +223,7 @@ theorem MulRel.genericFibreRestrict_snd_eq [IsIso e.1] {T : Scheme.{u}} {t : T �
     genericFibreRestrict R K f t b = genericFibreRestrict R K f t b' := by
   unfold MulRel at h h'
   rw [hτ, ha, h'] at h
-  letI := LXK.pointGroup (pullback.snd t (specGenericFibreInclusion R K))
+  let := LXK.pointGroup (pullback.snd t (specGenericFibreInclusion R K))
   exact comp_e_injective (mul_left_cancel h).symm
 
 theorem MulRel.genericFibreRestrict_fst_eq [IsIso e.1] {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)}
@@ -239,7 +233,7 @@ theorem MulRel.genericFibreRestrict_fst_eq [IsIso e.1] {T : Scheme.{u}} {t : T �
     genericFibreRestrict R K f t a = genericFibreRestrict R K f t a' := by
   unfold MulRel at h h'
   rw [hτ, hb, h'] at h
-  letI := LXK.pointGroup (pullback.snd t (specGenericFibreInclusion R K))
+  let := LXK.pointGroup (pullback.snd t (specGenericFibreInclusion R K))
   exact comp_e_injective (mul_right_cancel h).symm
 
 theorem mulRel_iff_display (U : (pullback f f).Opens) (τ : SchemeHomOver (U.ι ≫ pullback.fst f f ≫ f) f)
@@ -368,7 +362,7 @@ theorem inv_natural {S : Type u} [CommRing S] {A : Scheme.{u}} {g : A ⟶ Spec (
     (G : RelativeGroupLaw S g) {T T' : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of S))
     (t' : T' ⟶ Spec (CommRingCat.of S)) (ψ : T' ⟶ T) (hψ : ψ ≫ t = t') (x : SchemeHomOver t g) :
     GoodReductionJacobian.schemeHomOverComp ψ hψ (G.inv t x) = G.inv t' (GoodReductionJacobian.schemeHomOverComp ψ hψ x) := by
-  letI := G.pointGroup t'
+  let := G.pointGroup t'
   have h : G.mul t' (GoodReductionJacobian.schemeHomOverComp ψ hψ (G.inv t x))
       (GoodReductionJacobian.schemeHomOverComp ψ hψ x) = G.one t' := by
     rw [← G.mul_natural, G.inv_mul_cancel, G.one_natural]
@@ -694,7 +688,7 @@ theorem maximal_mem_range [IsLocallyNoetherian (pullback f f)] [CompactSpace ↑
     [IsOpenImmersion Φ'] (hover : Φ' ≫ pullback.fst f f ≫ f = W.ι ≫ pullback.fst f f ≫ f)
     (hW : ∀ x, IsMaximalInSpecialFibre (pullback.fst f f ≫ f) x → x ∈ W)
     (y : ↑(pullback f f)) (hy : IsMaximalInSpecialFibre (pullback.fst f f ≫ f) y) : y ∈ Set.range Φ'.base := by
-  haveI : Finite {x : ↑(pullback f f) // IsMaximalInSpecialFibre (pullback.fst f f ≫ f) x} :=
+  have : Finite {x : ↑(pullback f f) // IsMaximalInSpecialFibre (pullback.fst f f ≫ f) x} :=
     (finite_isMaximalInSpecialFibre (pullback.fst f f ≫ f)).to_subtype
   let g : {x : ↑(pullback f f) // IsMaximalInSpecialFibre (pullback.fst f f ≫ f) x} →
       {x : ↑(pullback f f) // IsMaximalInSpecialFibre (pullback.fst f f ≫ f) x} := fun x =>
@@ -785,8 +779,8 @@ theorem main
         (∀ y : ↑(pullback f f), y ⤳ p → (pullback.fst f f ≫ f).base y = IsLocalRing.closedPoint R → y = p) →
         p ∈ Set.range (pullback.lift (f := f) (g := f) m.1 (W.ι ≫ pullback.snd f f)
           (m.2.trans (by rw [Category.assoc, pullback.condition]))).base) := by
-  haveI : IsLocallyNoetherian (pullback f f) := LocallyOfFiniteType.isLocallyNoetherian (pullback.fst f f ≫ f)
-  haveI : CompactSpace ↑(pullback f f) := QuasiCompact.compactSpace_of_compactSpace (pullback.fst f f ≫ f)
+  have : IsLocallyNoetherian (pullback f f) := LocallyOfFiniteType.isLocallyNoetherian (pullback.fst f f ≫ f)
+  have : CompactSpace ↑(pullback f f) := QuasiCompact.compactSpace_of_compactSpace (pullback.fst f f ≫ f)
 
   have hL' : ∀ η : ↑(pullback f f), IsMaximalInSpecialFibre (pullback.fst f f ≫ f) η →
       ∃ (U : (pullback f f).Opens) (_ : η ∈ U) (τ : SchemeHomOver (U.ι ≫ pullback.fst f f ≫ f) f),
@@ -880,7 +874,7 @@ theorem main
       · rw [Category.assoc, Category.assoc, pullback.lift_snd, pullback.lift_snd]
         exact restrict_eq_restrict (hWηW η h) (hWηL η h) m (τL η h) relm (relL η h)
     rw [heq]
-    haveI := oiL η h
+    have := oiL η h
     infer_instance
   have hΨloc : ∀ η h, IsOpenImmersion ((pullback f f).homOfLE (hWηW η h) ≫ Ψ) := by
     intro η h
@@ -893,11 +887,11 @@ theorem main
       · rw [Category.assoc, Category.assoc, pullback.lift_snd, pullback.lift_snd, Scheme.homOfLE_ι_assoc,
           Scheme.homOfLE_ι_assoc]
     rw [heq]
-    haveI := oiR η h
+    have := oiR η h
     infer_instance
 
   let jW := pullback.fst (W.ι ≫ pullback.fst f f ≫ f) (specGenericFibreInclusion R K)
-  haveI hgfW : IsOpenImmersion (genericFibreRestrict R K _ _ (incl f W)).1 := by
+  have hgfW : IsOpenImmersion (genericFibreRestrict R K _ _ (incl f W)).1 := by
     rw [genericFibreRestrict_coe_eq_pullbackMap _ _ (incl f W) (Category.comp_id _)
       ((Category.comp_id _).trans (Category.id_comp _).symm)]
     exact MorphismProperty.pullbackMap (P := @IsOpenImmersion) (inferInstanceAs (IsOpenImmersion W.ι))
@@ -1248,7 +1242,7 @@ theorem exists_preimage_maximal {Z X B : Scheme.{u}} (z : Z ⟶ Spec (CommRingCa
     ∃ η : ↑(pullback z f), (prodMap z f g j).base η = η' ∧
       (pullback.fst z f ≫ z).base η = IsLocalRing.closedPoint R ∧
       (∀ y : ↑(pullback z f), y ⤳ η → (pullback.fst z f ≫ z).base y = IsLocalRing.closedPoint R → y = η) := by
-  haveI := isOpenImmersion_prodMap z f g j
+  have := isOpenImmersion_prodMap z f g j
 
   have hb : g.base ((pullback.snd z g).base η') = IsLocalRing.closedPoint R := by
     rw [← Scheme.Hom.comp_apply, ← pullback.condition]; exact hη'
@@ -1415,7 +1409,7 @@ theorem twist
               (genericFibreRestrict R K z (pullback.fst z g ≫ z) ⟨pullback.fst z g, rfl⟩) uK')
             (genericFibreRestrict R K g (pullback.fst z g ≫ z)
               ⟨pullback.snd z g, pullback.condition.symm⟩)).1 := by
-  haveI := isOpenImmersion_prodMap z f g j
+  have := isOpenImmersion_prodMap z f g j
 
   obtain ⟨η, hη, hηs, hηmax⟩ := exists_preimage_maximal z f g j hj₂ η' hη' hmax'
 
@@ -1610,8 +1604,8 @@ theorem restrict_translation
                 ⟨pullback.snd z (X'.ι ≫ f), pullback.condition.symm⟩)
               (NeronModelInfra.schemeHomOverComp (genericFibreRestrict R K f (X'.ι ≫ f) ⟨X'.ι, rfl⟩) e))).1 := by
 
-  haveI hQ : IsOpenImmersion (prodMap z (X'.ι ≫ f) f ⟨X'.ι, rfl⟩) := isOpenImmersion_prodMap z (X'.ι ≫ f) f _
-  haveI hQ' : IsOpenImmersion (prodMapOver z (X'.ι ≫ f) f ⟨X'.ι, rfl⟩).1 := hQ
+  have hQ : IsOpenImmersion (prodMap z (X'.ι ≫ f) f ⟨X'.ι, rfl⟩) := isOpenImmersion_prodMap z (X'.ι ≫ f) f _
+  have hQ' : IsOpenImmersion (prodMapOver z (X'.ι ≫ f) f ⟨X'.ι, rfl⟩).1 := hQ
 
   obtain ⟨hη, hmax⟩ := map_maximal (pullback.fst z (X'.ι ≫ f) ≫ z) (pullback.fst z f ≫ z)
     (prodMapOver z (X'.ι ≫ f) f ⟨X'.ι, rfl⟩) η₁ hη₁ hmax₁
@@ -1623,7 +1617,7 @@ theorem restrict_translation
     let Φ : SchemeHomOver (U.ι ≫ pullback.fst z f ≫ z) (pullback.fst z f ≫ z) :=
       ⟨pullback.lift (f := z) (g := f) (U.ι ≫ pullback.fst z f) τ.1 ((Category.assoc _ _ _).trans τ.2.symm),
         by rw [pullback.lift_fst_assoc, Category.assoc]⟩
-    haveI : IsOpenImmersion Φ.1 := hoi
+    have : IsOpenImmersion Φ.1 := hoi
     obtain ⟨hθ, hθmax⟩ := map_maximal (U.ι ≫ pullback.fst z f ≫ z) (pullback.fst z f ≫ z) Φ ⟨_, hηU⟩
       (by rw [Scheme.Hom.comp_apply]; exact hη) (maximal_of_opens (pullback.fst z f ≫ z) U _ hηU hmax)
     obtain ⟨hs, hsmax⟩ := snd_maximal z f _ hθ hθmax
@@ -1713,7 +1707,7 @@ theorem main [HenselianLocalRing R]
   obtain ⟨X, f, e, hsm, hsep, hloft, hqc, hXk, he, hL, hR⟩ :=
     NeronModelInfra.exists_model_forall_nhds_translation_extension_isOpenImmersion_of_catchesIndexOnePoints_of_isCommutative
       K LXK hcomm M hfin hM hpts
-  haveI := hsm; haveI := hsep; haveI := hloft; haveI := hqc; haveI := he
+  have := hsm; have := hsep; have := hloft; have := hqc; have := he
 
   obtain ⟨W, m, hW₁, hW₂, hmK, hΦ, hΦ₂, hΨ, hΨ₂⟩ :=
     NeronModelInfra.exists_opens_mul_extension_isOpenImmersion_lift_of_forall_nhds_translation_extension
@@ -1722,7 +1716,7 @@ theorem main [HenselianLocalRing R]
   obtain ⟨X', B, g, LB, jY, e', -, hX'₂, hg₁, hg₂, hg₃, hg₄, hjY, -, hjY₂, he', hhom, hcompat⟩ :=
     NeronModelInfra.exists_opens_relativeGroupLaw_isOpenImmersion_genericFibre_iso_of_isOpenImmersion_lift_mul_of_henselianLocalRing
       K LXK f hXk e W m hW₁ hW₂ hmK hΦ hΦ₂ hΨ hΨ₂
-  haveI := hjY; haveI := he'
+  have := hjY; have := he'
   refine ⟨B, g, LB, e', hg₁, hg₂, hg₃, hg₄, he', hhom, ?_⟩
 
   intro Z z _ _ uK' η' hη' hmax'

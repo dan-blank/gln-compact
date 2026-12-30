@@ -1,12 +1,4 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.OrderedAffineCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.OfModules
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.DoubleComplex
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.CechBicomplex
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.DifferentialSquareZero
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.HomologicalAlgebra.DoubleComplex.TotalCohomologyOfLevelwiseEquivalence
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CoherentSheaves.RestrictQuasicoherent
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.IndependenceOfCover
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.DoubleComplexProductCover
 section
@@ -64,7 +56,7 @@ theorem main
   obtain ⟨t, ht⟩ := hUc.elim_finite_subcover (fun i : ι₀ => (i.1 : Set X)) (fun i => i.1.isOpen) hcov
 
   let ι : Type u := {i : ι₀ // i ∈ t}
-  letI : LinearOrder ι := LinearOrder.lift' (Fintype.equivFin ι) (Fintype.equivFin ι).injective
+  let : LinearOrder ι := LinearOrder.lift' (Fintype.equivFin ι) (Fintype.equivFin ι).injective
   refine ⟨{ ι := ι
             U := fun j => U.ι ⁻¹ᵁ j.1.1
             isAffineOpen := fun j => j.1.2.1.preimage_of_isOpenImmersion U.ι
@@ -272,11 +264,11 @@ theorem face_mix_left {p q n : ℕ} (hn : p + q + 1 = n) (s : 𝔙.Idx (p + 1)) 
   by_cases hk : (k : ℕ) < p + 1
   · have hk' : ((Fin.succAbove (⟨j, by omega⟩ : Fin (n + 2)) k : Fin (n + 2)) : ℕ) < p + 1 + 1 := by
       rw [hv]; split_ifs <;> omega
-    rw [dif_pos hk', dif_pos hk]
+    rw [dite_eq_left hk', dite_eq_left hk]
     exact congrArg eV (congrArg s.1 (Fin.ext (by simp only [hv, val_succAbove])))
   · have hk' : ¬ ((Fin.succAbove (⟨j, by omega⟩ : Fin (n + 2)) k : Fin (n + 2)) : ℕ) < p + 1 + 1 := by
       rw [hv]; split_ifs <;> omega
-    rw [dif_neg hk', dif_neg hk]
+    rw [dite_eq_right hk', dite_eq_right hk]
     exact congrArg eU (congrArg t.1 (Fin.ext (by simp only [hv]; split_ifs <;> omega)))
 
 theorem face_mix_right {p q n : ℕ} (hn : p + q + 1 = n) (s : 𝔙.Idx p) (t : 𝔘.Idx (q + 1))
@@ -291,11 +283,11 @@ theorem face_mix_right {p q n : ℕ} (hn : p + q + 1 = n) (s : 𝔙.Idx p) (t : 
   by_cases hl : (l : ℕ) < p + 1
   · have hl' : ((Fin.succAbove (⟨p + 1 + k, by omega⟩ : Fin (n + 2)) l : Fin (n + 2)) : ℕ) < p + 1 := by
       rw [hv]; split_ifs <;> omega
-    rw [dif_pos hl', dif_pos hl]
+    rw [dite_eq_left hl', dite_eq_left hl]
     exact congrArg eV (congrArg s.1 (Fin.ext (by simp only [hv]; split_ifs <;> omega)))
   · have hl' : ¬ ((Fin.succAbove (⟨p + 1 + k, by omega⟩ : Fin (n + 2)) l : Fin (n + 2)) : ℕ) < p + 1 := by
       rw [hv]; split_ifs <;> omega
-    rw [dif_neg hl', dif_neg hl]
+    rw [dite_eq_right hl', dite_eq_right hl]
     exact congrArg eU (congrArg t.1 (Fin.ext (by simp only [hv, val_succAbove]; split_ifs <;> omega)))
 
 theorem face_mix_zero {q : ℕ} (s : 𝔙.Idx 0) (t : 𝔘.Idx q) :
@@ -303,7 +295,7 @@ theorem face_mix_zero {q : ℕ} (s : 𝔙.Idx 0) (t : 𝔘.Idx q) :
   apply Subtype.ext
   funext l
   simp only [Scheme.OrderedAffineCover.face_val, Function.comp_apply, mix_val, secondCoverIdx_val, Fin.succAbove_zero]
-  rw [dif_neg (by simp)]
+  rw [dite_eq_right (by simp)]
   exact congrArg eU (congrArg t.1 (Fin.ext (by simp)))
 
 theorem face_mix_last {p : ℕ} (s : 𝔙.Idx p) (t : 𝔘.Idx 0) :
@@ -312,7 +304,7 @@ theorem face_mix_last {p : ℕ} (s : 𝔙.Idx p) (t : 𝔘.Idx 0) :
   apply Subtype.ext
   funext l
   simp only [Scheme.OrderedAffineCover.face_val, Function.comp_apply, mix_val, firstCoverIdx_val, Fin.succAbove_last]
-  rw [dif_pos (by simp [l.isLt])]
+  rw [dite_eq_left (by simp [l.isLt])]
   exact congrArg eV (congrArg s.1 (Fin.ext (by simp)))
 
 theorem first_index_map_ne_second_index_map (b : 𝔙.ι) (a : 𝔘.ι) : eV b ≠ eU a := (hlt b a).ne
@@ -321,14 +313,14 @@ theorem firstCoverIdx_ne_mix {p q n : ℕ} (h : p + q + 1 = n) (s₀ : 𝔙.Idx 
     firstCoverIdx 𝔙 𝔛' eV s₀ ≠ mix 𝔙 𝔘 𝔛' eV eU hlt h s t := by
   intro e
   have := congrFun (congrArg Subtype.val e) ⟨p + 1, by omega⟩
-  rw [firstCoverIdx_val, mix_val, dif_neg (by simp)] at this
+  rw [firstCoverIdx_val, mix_val, dite_eq_right (by simp)] at this
   exact first_index_map_ne_second_index_map 𝔙 𝔘 𝔛' eV eU hlt _ _ this
 
 theorem secondCoverIdx_ne_mix {p q n : ℕ} (h : p + q + 1 = n) (t₀ : 𝔘.Idx n) (s : 𝔙.Idx p) (t : 𝔘.Idx q) :
     secondCoverIdx 𝔘 𝔛' eU t₀ ≠ mix 𝔙 𝔘 𝔛' eV eU hlt h s t := by
   intro e
   have := congrFun (congrArg Subtype.val e) ⟨0, by omega⟩
-  rw [secondCoverIdx_val, mix_val, dif_pos (by simp)] at this
+  rw [secondCoverIdx_val, mix_val, dite_eq_left (by simp)] at this
   exact first_index_map_ne_second_index_map 𝔙 𝔘 𝔛' eV eU hlt _ _ this.symm
 
 theorem firstCoverIdx_ne_secondCoverIdx {n : ℕ} (s : 𝔙.Idx n) (t : 𝔘.Idx n) : firstCoverIdx 𝔙 𝔛' eV s ≠ secondCoverIdx 𝔘 𝔛' eU t := by
@@ -341,10 +333,10 @@ theorem mix_eq_mix_fst {p q p' q' n : ℕ} (h : p + q + 1 = n) (h' : p' + q' + 1
   by_contra hne
   rcases Nat.lt_or_gt_of_ne hne with hlt' | hgt
   · have := congrFun (congrArg Subtype.val e) ⟨p + 1, by omega⟩
-    rw [mix_val, mix_val, dif_neg (by simp), dif_pos (by simp; omega)] at this
+    rw [mix_val, mix_val, dite_eq_right (by simp), dite_eq_left (by simp; omega)] at this
     exact first_index_map_ne_second_index_map 𝔙 𝔘 𝔛' eV eU hlt _ _ this.symm
   · have := congrFun (congrArg Subtype.val e) ⟨p' + 1, by omega⟩
-    rw [mix_val, mix_val, dif_pos (by simp; omega), dif_neg (by simp)] at this
+    rw [mix_val, mix_val, dite_eq_left (by simp; omega), dite_eq_right (by simp)] at this
     exact first_index_map_ne_second_index_map 𝔙 𝔘 𝔛' eV eU hlt _ _ this
 
 theorem mix_injective {p q n : ℕ} (h : p + q + 1 = n)
@@ -353,13 +345,13 @@ theorem mix_injective {p q n : ℕ} (h : p + q + 1 = n)
   have ev := fun j => congrFun (congrArg Subtype.val e) j
   refine ⟨Subtype.ext (funext fun j => ?_), Subtype.ext (funext fun j => ?_)⟩
   · have := ev ⟨j, by omega⟩
-    rw [mix_val, mix_val, dif_pos (by simp <;> omega),
-      dif_pos (by simp <;> omega)] at this
+    rw [mix_val, mix_val, dite_eq_left (by simp; omega),
+      dite_eq_left (by simp; omega)] at this
     have := eV.injective this
     rwa [show (⟨((⟨j, by omega⟩ : Fin (n + 1)) : ℕ), _⟩ : Fin (p + 1)) = j from Fin.ext rfl] at this
   · have := ev ⟨p + 1 + j, by omega⟩
-    rw [mix_val, mix_val, dif_neg (by simp <;> omega),
-      dif_neg (by simp <;> omega)] at this
+    rw [mix_val, mix_val, dite_eq_right (by simp; omega),
+      dite_eq_right (by simp; omega)] at this
     have := eU.injective this
     rwa [show (⟨((⟨p + 1 + j, by omega⟩ : Fin (n + 1)) : ℕ) - (p + 1), _⟩ : Fin (q + 1)) = j from
       Fin.ext (by simp)] at this
@@ -457,11 +449,11 @@ theorem trichotomy (hcov : ∀ j, j ∈ Set.range eV ∨ j ∈ Set.range eU) :
         refine Or.inr (Or.inr ⟨m, 0, by omega, s, single 𝔘 a, Subtype.ext (funext fun k => ?_)⟩)
         rw [mix_val]
         by_cases hk : (k : ℕ) < m + 1
-        · rw [dif_pos hk]
+        · rw [dite_eq_left hk]
           have e1 : σ.1 k = σ'.1 ⟨k, hk⟩ :=
             (congrArg σ.1 (Fin.ext rfl : k = (⟨k, hk⟩ : Fin (m + 1)).castSucc)).trans (hbelow ⟨k, hk⟩)
           rw [e1, hs, firstCoverIdx_val]
-        · rw [dif_neg hk]
+        · rw [dite_eq_right hk]
           have : k = Fin.last (m + 1) := Fin.ext (by have := k.isLt; simp; omega)
           exact (congrArg σ.1 this).trans ha.symm
     · rcases hcov (σ.1 (Fin.last (m + 1))) with ⟨b, hb⟩ | ⟨a, ha⟩
@@ -482,7 +474,7 @@ theorem trichotomy (hcov : ∀ j, j ∈ Set.range eV ∨ j ∈ Set.range eU) :
     · rcases hcov (σ.1 (Fin.last (m + 1))) with ⟨b, hb⟩ | ⟨a, ha⟩
       · exfalso
         have h1 : σ'.1 (Fin.last m) = eU (t.1 ⟨m - (p + 1), by omega⟩) := by
-          rw [hst, mix_val, dif_neg (by simp; omega)]
+          rw [hst, mix_val, dite_eq_right (by simp; omega)]
           exact congrArg eU (congrArg t.1 (Fin.ext (by simp)))
         rw [h1, ← hb] at hlast
         exact (lt_asymm hlast (hlt _ _)).elim
@@ -490,14 +482,14 @@ theorem trichotomy (hcov : ∀ j, j ∈ Set.range eV ∨ j ∈ Set.range eU) :
           apply eU.lt_iff_lt.mp
           rw [ha]
           have h1 : σ'.1 (Fin.last m) = eU (t.1 (Fin.last q)) := by
-            rw [hst, mix_val, dif_neg (by simp; omega)]
+            rw [hst, mix_val, dite_eq_right (by simp; omega)]
             exact congrArg eU (congrArg t.1 (Fin.ext (by simp; omega)))
           rw [← h1]; exact hlast
         refine Or.inr (Or.inr ⟨p, q + 1, by omega, s, snocSecondCoverIdx 𝔘 t a ha', Subtype.ext (funext fun k => ?_)⟩)
         rw [mix_val]
         by_cases hk : k = Fin.last (m + 1)
         · subst hk
-          rw [dif_neg (by simp; omega)]
+          rw [dite_eq_right (by simp; omega)]
           have : (⟨(Fin.last (m + 1) : ℕ) - (p + 1), by simp; omega⟩ : Fin (q + 2)) = Fin.last (q + 1) :=
             Fin.ext (by simp; omega)
           rw [this, snocSecondCoverIdx_last]; exact ha.symm
@@ -505,8 +497,8 @@ theorem trichotomy (hcov : ∀ j, j ∈ Set.range eV ∨ j ∈ Set.range eU) :
           rw [hbelow, hst, mix_val]
           simp only [Fin.val_castSucc]
           by_cases hk' : (k' : ℕ) < p + 1
-          · rw [dif_pos hk', dif_pos hk']
-          · rw [dif_neg hk', dif_neg hk']
+          · rw [dite_eq_left hk', dite_eq_left hk']
+          · rw [dite_eq_right hk', dite_eq_right hk']
             have : (⟨(k' : ℕ) - (p + 1), by omega⟩ : Fin (q + 2))
                 = (⟨(k' : ℕ) - (p + 1), by omega⟩ : Fin (q + 1)).castSucc := Fin.ext rfl
             rw [this, snocSecondCoverIdx_castSucc]
@@ -558,10 +550,10 @@ theorem inter_mix_le {p q n : ℕ} (h : p + q + 1 = n) (s : 𝔙.Idx p) (t : �
   refine le_inf (le_iInf fun j => ?_) (le_iInf fun k => ?_)
   · refine (iInf_le _ ⟨j, by omega⟩).trans ?_
     show 𝔛'.U ((mix 𝔙 𝔘 𝔛' eV eU hlt h s t).1 ⟨j, _⟩) ≤ V.ι ''ᵁ 𝔙.U (s.1 j)
-    rw [mix_val, dif_pos (by simp <;> omega), hV]
+    rw [mix_val, dite_eq_left (by simp; omega), hV]
   · refine (iInf_le _ ⟨p + 1 + k, by omega⟩).trans ?_
     show 𝔛'.U ((mix 𝔙 𝔘 𝔛' eV eU hlt h s t).1 ⟨p + 1 + k, _⟩) ≤ U.ι ''ᵁ 𝔘.U (t.1 k)
-    rw [mix_val, dif_neg (by simp <;> omega), hU]
+    rw [mix_val, dite_eq_right (by simp; omega), hU]
     apply le_of_eq; congr 2; apply congrArg; exact Fin.ext (by simp)
 
 include hV hU in
@@ -573,10 +565,10 @@ theorem le_inter_mix {p q n : ℕ} (h : p + q + 1 = n) (s : 𝔙.Idx p) (t : �
   by_cases hl : (l : ℕ) < p + 1
   · refine inf_le_left.trans ((iInf_le _ ⟨l, hl⟩).trans ?_)
     show V.ι ''ᵁ 𝔙.U (s.1 ⟨l, hl⟩) ≤ 𝔛'.U ((mix 𝔙 𝔘 𝔛' eV eU hlt h s t).1 l)
-    rw [mix_val, dif_pos hl, hV]
+    rw [mix_val, dite_eq_left hl, hV]
   · refine inf_le_right.trans ((iInf_le _ ⟨(l : ℕ) - (p + 1), by omega⟩).trans ?_)
     show U.ι ''ᵁ 𝔘.U (t.1 ⟨(l : ℕ) - (p + 1), _⟩) ≤ 𝔛'.U ((mix 𝔙 𝔘 𝔛' eV eU hlt h s t).1 l)
-    rw [mix_val, dif_neg hl, hU]
+    rw [mix_val, dite_eq_right hl, hU]
 
 end Opens
 
@@ -700,7 +692,7 @@ theorem extV_firstCoverIdx {m : ℕ} (z : (FV).cochain 𝔙 m) (s : 𝔙.Idx m) 
   have h : ∃ s', firstCoverIdx 𝔙 𝔛' eV s' = firstCoverIdx 𝔙 𝔛' eV s := ⟨s, rfl⟩
   classical
   show dite _ _ _ = _
-  rw [dif_pos h, extVAux_indep 𝔙 𝔛' eV π N hV z _ h.choose s h.choose_spec rfl]
+  rw [dite_eq_left h, extVAux_indep 𝔙 𝔛' eV π N hV z _ h.choose s h.choose_spec rfl]
   rfl
 
 omit hlt in
@@ -709,7 +701,7 @@ theorem extV_of_ne {m : ℕ} (z : (FV).cochain 𝔙 m) (σ : 𝔛'.Idx m) (hσ :
     extV 𝔙 𝔛' eV π N hV z σ = 0 := by
   classical
   show dite _ _ _ = _
-  rw [dif_neg (fun ⟨s, hs⟩ => hσ s hs)]
+  rw [dite_eq_right (fun ⟨s, hs⟩ => hσ s hs)]
 
 omit hlt in
 include hV in
@@ -793,7 +785,7 @@ theorem ofTot_mix {n : ℕ} (mm : DoubleComplex.Tot DD n) (pq : DoubleComplex.Di
         = mix 𝔙 𝔘 𝔛' eV eU hlt (n := n + 1) (by have := pq.2; omega) st.1 st.2 := ⟨pq, st, rfl⟩
   classical
   show dite _ _ _ = _
-  rw [dif_pos h, ofTotAux_indep 𝔙 𝔘 𝔛' eV eU hlt π N hV hU mm _ h.choose pq h.choose_spec.choose st
+  rw [dite_eq_left h, ofTotAux_indep 𝔙 𝔘 𝔛' eV eU hlt π N hV hU mm _ h.choose pq h.choose_spec.choose st
     h.choose_spec.choose_spec rfl]
   rfl
 
@@ -802,7 +794,7 @@ theorem ofTot_firstCoverIdx {n : ℕ} (mm : DoubleComplex.Tot DD n) (s : 𝔙.Id
     ofTot 𝔙 𝔘 𝔛' eV eU hlt π N hV hU mm (firstCoverIdx 𝔙 𝔛' eV s) = 0 := by
   classical
   show dite _ _ _ = _
-  rw [dif_neg]
+  rw [dite_eq_right]
   rintro ⟨pq, st, e⟩
   exact firstCoverIdx_ne_mix 𝔙 𝔘 𝔛' eV eU hlt _ s st.1 st.2 e.symm
 
@@ -811,7 +803,7 @@ theorem ofTot_secondCoverIdx {n : ℕ} (mm : DoubleComplex.Tot DD n) (t : 𝔘.I
     ofTot 𝔙 𝔘 𝔛' eV eU hlt π N hV hU mm (secondCoverIdx 𝔘 𝔛' eU t) = 0 := by
   classical
   show dite _ _ _ = _
-  rw [dif_neg]
+  rw [dite_eq_right]
   rintro ⟨pq, st, e⟩
   exact secondCoverIdx_ne_mix 𝔙 𝔘 𝔛' eV eU hlt _ t st.1 st.2 e.symm
 
@@ -1259,12 +1251,12 @@ theorem main
         ((U ⊓ V).ι ≫ π) (N.restrict (U ⊓ V).ι) hFZ (𝔄.prodCover 𝔅 isAffineOpen_coverInter hcov) 𝔚
     cases n with
     | zero =>
-      haveI : Subsingleton
+      have : Subsingleton
           ↥((OModulePresheaf.ofModules ((U ⊓ V).ι ≫ π) (N.restrict (U ⊓ V).ι)).H0 𝔚) := by
         rw [hW.1]; infer_instance
       exact (e0.trans c0).toEquiv.subsingleton
     | succ i =>
-      haveI := hW.2 i
+      have := hW.2 i
       obtain ⟨e1⟩ := eS i
       obtain ⟨c1⟩ := cS i
       exact (e1.trans c1).toEquiv.subsingleton
@@ -1339,7 +1331,7 @@ theorem main
     rw [he]
     exact map_map_eq N _ _ _ _ _
 
-  haveI := hZ
+  have := hZ
   obtain ⟨eT⟩ := DoubleComplex.nonempty_totalCohomology_equiv_of_levelwise_equiv
     ((OModulePresheaf.ofModules π N).biCech (𝔙.imageFamily V.ι) (𝔘.imageFamily U.ι))
     ((OModulePresheaf.ofModules ((U ⊓ V).ι ≫ π) (N.restrict (U ⊓ V).ι)).biCech 𝔄 𝔅) e hH hV n
@@ -1420,7 +1412,7 @@ theorem solution
     · have := Subsingleton.elim (⟨x, hx⟩ : (OModulePresheaf.ofModules π N).H0 𝔛') ⟨0, Submodule.zero_mem _⟩
       exact congrArg Subtype.val this
     · obtain ⟨e⟩ := he i
-      haveI := hX.2 i
+      have := hX.2 i
       exact e.symm.toEquiv.subsingleton
   have hD := OModulePresheaf.subsingleton_HTot_biCech_imageFamily_of_forall_subsingleton_HSucc
     π N hN U V 𝔙 𝔘 𝔚 hW

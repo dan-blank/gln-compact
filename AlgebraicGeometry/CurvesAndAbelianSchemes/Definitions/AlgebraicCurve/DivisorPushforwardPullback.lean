@@ -75,9 +75,9 @@ private theorem comap_algebraMap_ne_top [Algebra.IsIntegral F F'] :
     ValuationSubring.mem_comap.mp (htop ▸ ValuationSubring.mem_top f)
 
   refine SetLike.ext fun x => ⟨fun _ => ValuationSubring.mem_top x, fun _ => ?_⟩
-  letI : Algebra F w.toValuationSubring :=
+  let : Algebra F w.toValuationSubring :=
     ((algebraMap F F').codRestrict w.toValuationSubring.toSubring hF).toAlgebra
-  letI : IsScalarTower F w.toValuationSubring F' :=
+  let : IsScalarTower F w.toValuationSubring F' :=
     IsScalarTower.of_algebraMap_eq fun f => rfl
   have hx : IsIntegral w.toValuationSubring x :=
     (Algebra.IsIntegral.isIntegral (R := F) x).tower_top
@@ -478,7 +478,7 @@ theorem pushforward_apply [DecidableEq (Place K F)] (D : Divisor K F') (v : Plac
   rw [pushforward, Finsupp.liftAddHom_apply, Finsupp.sum_apply, Finsupp.sum]
   refine Finset.sum_congr rfl fun w _ => ?_
   simp [Finsupp.single_apply]
-  all_goals (first | rfl | assumption | exact Subsingleton.elim _ _ | infer_instance | fun_prop | (simp; done) | ring1 | omega | positivity | (norm_num; done) | (ext; simp; done) | (congr 1; done) | (simp_all; done) | exact Measurable.aemeasurable (by first | assumption | fun_prop | solve_by_elim))
+  all_goals (first | rfl | assumption | exact Subsingleton.elim _ _ | infer_instance | fun_prop | ring1 | omega | positivity | (simp_all; done) | exact Measurable.aemeasurable (by first | assumption | fun_prop | solve_by_elim))
 
 variable (K F F') in
 
@@ -523,7 +523,7 @@ def fiber (v : Place K F) : Finset (Place K F') :=
 @[simp]
 theorem mem_fiber {v : Place K F} {w : Place K F'} :
     w ∈ v.fiber F' ↔ w.restrict F = v := by
-  simp only [fiber, Set.Finite.mem_toFinset, Set.mem_setOf_eq]
+  simp only [fiber, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
 
 theorem restrict_mem_fiber (w : Place K F') : w ∈ (w.restrict F).fiber F' :=
   mem_fiber.mpr rfl

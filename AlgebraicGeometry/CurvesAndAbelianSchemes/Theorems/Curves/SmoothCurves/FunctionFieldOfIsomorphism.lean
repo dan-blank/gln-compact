@@ -1,4 +1,3 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.CurveModel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
@@ -17,8 +16,8 @@ theorem solution
     letI := (baseToFunctionField cX).toAlgebra
     letI := (baseToFunctionField cY).toAlgebra
     Nonempty (X.functionField ≃ₐ[K] Y.functionField) := by
-  letI := (baseToFunctionField cX).toAlgebra
-  letI := (baseToFunctionField cY).toAlgebra
+  let := (baseToFunctionField cX).toAlgebra
+  let := (baseToFunctionField cY).toAlgebra
 
   have hsurj : Function.Surjective e.hom.base := by
     rw [← Scheme.coe_homeoOfIso]; exact (Scheme.homeoOfIso e).surjective

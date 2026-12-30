@@ -36,7 +36,7 @@ def Scheme.Modules.pushforwardSpecCompΓIso :
           simp only [h1, h2, CategoryTheory.Functor.map_id, RingCat.hom_id, RingHom.id_apply]
           congr 1
           have key := congrArg (fun ψ : R ⟶ Γ(Spec S, ⊤) => ψ.hom r) (Scheme.ΓSpecIso_inv_naturality φ)
-          simp only [Scheme.ΓSpecIso_inv, StructureSheaf.globalSectionsIso_hom] at key
+          simp only [Scheme.ΓSpecIso_inv] at key
           exact key.symm })
     (fun f => by ext; rfl)
 

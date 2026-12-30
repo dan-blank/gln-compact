@@ -1,8 +1,4 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModel.WeakNeronModel
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModel.SmoothnessDefect
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.NeronModels.AffineChartOfPoint
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 
 namespace FermatProofs.IndexOneVanishingIdealClosure
@@ -30,7 +26,7 @@ theorem solution
         [IsLocalHom (algebraMap R R'')], IsIndexOneExtension R R'' →
         ∀ c : Γ(X, U) →ₐ[R] R'', J ≤ (IsLocalRing.maximalIdeal R'').comap c →
           g ∈ (IsLocalRing.maximalIdeal R'').comap c) → g ∈ J := by
-  letI : Algebra R Γ(X, U) :=
+  let : Algebra R Γ(X, U) :=
     ((X.presheaf.map (homOfLE le_top).op).hom.comp (f.appTop.hom.comp (Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom)).toAlgebra
   intro J g hg
   rw [PrimeSpectrum.mem_vanishingIdeal]
@@ -126,26 +122,26 @@ theorem core_smooth {R k A A' : Type u} [CommRing R] [CommRing k] [CommRing A] [
     Algebra.IsSmoothAt k 𝔮' := by
   classical
   set ι : A ⧸ J →+* A' ⧸ J' := Ideal.quotientMap J' (algebraMap A A') hle with hι
-  letI algBB' : Algebra (A ⧸ J) (A' ⧸ J') := ι.toAlgebra
+  let algBB' : Algebra (A ⧸ J) (A' ⧸ J') := ι.toAlgebra
   have hιalg : algebraMap (A ⧸ J) (A' ⧸ J') = ι := rfl
-  haveI : IsScalarTower A (A ⧸ J) (A' ⧸ J') := IsScalarTower.of_algebraMap_eq fun a => by
+  have : IsScalarTower A (A ⧸ J) (A' ⧸ J') := IsScalarTower.of_algebraMap_eq fun a => by
     rw [hιalg, hι, Ideal.Quotient.algebraMap_eq, Ideal.quotientMap_mk]; rfl
-  haveI : IsScalarTower R (A ⧸ J) (A' ⧸ J') := IsScalarTower.of_algebraMap_eq fun r => by
+  have : IsScalarTower R (A ⧸ J) (A' ⧸ J') := IsScalarTower.of_algebraMap_eq fun r => by
     rw [IsScalarTower.algebraMap_apply R A (A ⧸ J), IsScalarTower.algebraMap_apply R A' (A' ⧸ J'),
       IsScalarTower.algebraMap_apply R A A', ← IsScalarTower.algebraMap_apply A (A ⧸ J) (A' ⧸ J'),
       IsScalarTower.algebraMap_apply A A' (A' ⧸ J')]
 
-  haveI hloc : IsLocalization.Away (algebraMap A (A ⧸ J) h) (A' ⧸ J') := by
+  have hloc : IsLocalization.Away (algebraMap A (A ⧸ J) h) (A' ⧸ J') := by
     have := IsLocalization.of_surjective (.powers h) A' (Ideal.Quotient.mk J) Ideal.Quotient.mk_surjective
       (Ideal.Quotient.mk J') Ideal.Quotient.mk_surjective
       (by ext a; rw [RingHom.comp_apply, RingHom.comp_apply, hιalg, hι, Ideal.quotientMap_mk])
       (by rw [Ideal.mk_ker, Ideal.mk_ker, hJ'])
     rwa [Submonoid.map_powers] at this
 
-  letI : Algebra k (A ⧸ J) := φ.toAlgebra
-  haveI : IsScalarTower R k (A ⧸ J) := IsScalarTower.of_algebraMap_eq fun r => by
+  let : Algebra k (A ⧸ J) := φ.toAlgebra
+  have : IsScalarTower R k (A ⧸ J) := IsScalarTower.of_algebraMap_eq fun r => by
     rw [RingHom.algebraMap_toAlgebra, ← RingHom.comp_apply, hφ]
-  haveI : IsScalarTower k (A ⧸ J) (A' ⧸ J') := IsScalarTower.of_algebraMap_eq fun x => by
+  have : IsScalarTower k (A ⧸ J) (A' ⧸ J') := IsScalarTower.of_algebraMap_eq fun x => by
     obtain ⟨r, rfl⟩ := hk x
     rw [← IsScalarTower.algebraMap_apply R k (A' ⧸ J'), ← IsScalarTower.algebraMap_apply R k (A ⧸ J),
       ← IsScalarTower.algebraMap_apply R (A ⧸ J) (A' ⧸ J')]
@@ -164,16 +160,16 @@ theorem core_free {R A A' : Type u} [CommRing R] [CommRing A] [CommRing A']
     (⟨𝔮', ‹_›⟩ : PrimeSpectrum (A' ⧸ J')) ∈ Module.freeLocus (A' ⧸ J') ((A' ⧸ J') ⊗[A'] Ω[A'⁄R]) := by
   classical
   set ι : A ⧸ J →+* A' ⧸ J' := Ideal.quotientMap J' (algebraMap A A') hle with hι
-  letI algBB' : Algebra (A ⧸ J) (A' ⧸ J') := ι.toAlgebra
+  let algBB' : Algebra (A ⧸ J) (A' ⧸ J') := ι.toAlgebra
   have hιalg : algebraMap (A ⧸ J) (A' ⧸ J') = ι := rfl
-  haveI : IsScalarTower A (A ⧸ J) (A' ⧸ J') := IsScalarTower.of_algebraMap_eq fun a => by
+  have : IsScalarTower A (A ⧸ J) (A' ⧸ J') := IsScalarTower.of_algebraMap_eq fun a => by
     rw [hιalg, hι, Ideal.Quotient.algebraMap_eq, Ideal.quotientMap_mk]; rfl
-  haveI : IsScalarTower R (A ⧸ J) (A' ⧸ J') := IsScalarTower.of_algebraMap_eq fun r => by
+  have : IsScalarTower R (A ⧸ J) (A' ⧸ J') := IsScalarTower.of_algebraMap_eq fun r => by
     rw [IsScalarTower.algebraMap_apply R A (A ⧸ J), IsScalarTower.algebraMap_apply R A' (A' ⧸ J'),
       IsScalarTower.algebraMap_apply R A A', ← IsScalarTower.algebraMap_apply A (A ⧸ J) (A' ⧸ J'),
       IsScalarTower.algebraMap_apply A A' (A' ⧸ J')]
 
-  haveI hloc : IsLocalization.Away (algebraMap A (A ⧸ J) h) (A' ⧸ J') := by
+  have hloc : IsLocalization.Away (algebraMap A (A ⧸ J) h) (A' ⧸ J') := by
     have := IsLocalization.of_surjective (.powers h) A' (Ideal.Quotient.mk J) Ideal.Quotient.mk_surjective
       (Ideal.Quotient.mk J') Ideal.Quotient.mk_surjective
       (by ext a; rw [RingHom.comp_apply, RingHom.comp_apply, hιalg, hι, Ideal.quotientMap_mk])
@@ -281,17 +277,17 @@ theorem solution
           ((Γ(X, X.basicOpen h) ⧸ J') ⊗[Γ(X, X.basicOpen h)] Ω[Γ(X, X.basicOpen h)⁄R]) := by
   intro J J' hgood 𝔮' _ h𝔮'
   classical
-  letI algA : Algebra R Γ(X, U) :=
+  let algA : Algebra R Γ(X, U) :=
     ((X.presheaf.map (homOfLE le_top).op).hom.comp
       (f.appTop.hom.comp (Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom)).toAlgebra
-  letI algA' : Algebra R Γ(X, X.basicOpen h) :=
+  let algA' : Algebra R Γ(X, X.basicOpen h) :=
     ((X.presheaf.map (homOfLE le_top).op).hom.comp
       (f.appTop.hom.comp (Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom)).toAlgebra
 
-  haveI : IsLocalization.Away h Γ(X, X.basicOpen h) := hU.isLocalization_basicOpen h
+  have : IsLocalization.Away h Γ(X, X.basicOpen h) := hU.isLocalization_basicOpen h
   have halg : ∀ t : Γ(X, U), algebraMap Γ(X, U) Γ(X, X.basicOpen h) t = (X.presheaf.map (homOfLE (X.basicOpen_le h)).op).hom t :=
     fun t => rfl
-  haveI : IsScalarTower R Γ(X, U) Γ(X, X.basicOpen h) := IsScalarTower.of_algebraMap_eq fun r => by
+  have : IsScalarTower R Γ(X, U) Γ(X, X.basicOpen h) := IsScalarTower.of_algebraMap_eq fun r => by
     rw [halg]
     show (X.presheaf.map (homOfLE le_top).op).hom (f.appTop.hom ((Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom r)) =
       (X.presheaf.map (homOfLE (X.basicOpen_le h)).op).hom
@@ -342,7 +338,7 @@ theorem solution
 
   set ι' : Γ(X, U) ⧸ J →+* Γ(X, X.basicOpen h) ⧸ J' :=
     Ideal.quotientMap J' (algebraMap Γ(X, U) Γ(X, X.basicOpen h)) hJle with hι'
-  haveI : (𝔮'.comap ι').IsPrime := Ideal.comap_isPrime ι' 𝔮'
+  have : (𝔮'.comap ι').IsPrime := Ideal.comap_isPrime ι' 𝔮'
   have h𝔮 : (𝔮'.comap ι').comap (Ideal.Quotient.mk J) = (hU.primeIdealOf ⟨y, hyU⟩).asIdeal := by
     rw [Ideal.comap_comap, hι', Ideal.quotientMap_comp_mk hJle, ← Ideal.comap_comap, h𝔮', hS2 y hyU hyh]
   obtain ⟨hsm, hfr⟩ := hgood (𝔮'.comap ι') h𝔮
@@ -422,12 +418,12 @@ theorem solution
     (c : k) (hc : ∀ b : k, b ^ p ≠ c) :
     KaehlerDifferential.D (⊥ : Subfield k) k c ≠ 0 := by
   classical
-  haveI : Fact p.Prime := ⟨hp⟩
+  have : Fact p.Prime := ⟨hp⟩
   have hchark : CharP k p := by
     cases ‹ExpChar k p› with
     | zero => exact absurd hp Nat.not_prime_one
     | prime hprime => assumption
-  haveI := hchark
+  have := hchark
 
   set 𝒮 : Set (Set k) := {F | (∃ F' : Subfield k, (F' : Set k) = F) ∧ (∀ y : k, y ^ p ∈ F) ∧ c ∉ F} with h𝒮
   set F₀ : Subfield k := (frobenius k p).fieldRange with hF₀
@@ -504,7 +500,7 @@ theorem solution
         have heq := hFmax.eq_of_subset hmem hle
         have : a ∈ (F : Set k) := by rw [heq]; exact mem_adjoin_simple_self F a
         exact ha this
-      haveI : FiniteDimensional F F⟮a⟯ := adjoin.finiteDimensional (hint a)
+      have : FiniteDimensional F F⟮a⟯ := adjoin.finiteDimensional (hint a)
       have hle : F⟮c⟯ ≤ F⟮a⟯ := adjoin_simple_le_iff.mpr hca
       have heq : F⟮c⟯ = F⟮a⟯ := eq_of_le_of_finrank_eq hle (by rw [hdeg c hcF, hdeg a ha])
       rw [heq]; exact mem_adjoin_simple_self F a
@@ -527,11 +523,11 @@ theorem solution
       have hb : b ∈ (⊤ : Submodule k Ω[k⁄F]) := Submodule.mem_top
       rw [hbot, Submodule.mem_bot] at ha hb
       rw [ha, hb]
-    haveI : Algebra.FormallyUnramified F k := ⟨hsub⟩
+    have : Algebra.FormallyUnramified F k := ⟨hsub⟩
     have hfr : Module.finrank F k = p := by rw [← IntermediateField.finrank_top', ← htop, hdeg c hcF]
-    haveI : Module.Finite F k := Module.finite_of_finrank_pos (by rw [hfr]; exact hp.pos)
-    haveI : Algebra.EssFiniteType F k := inferInstance
-    haveI := Algebra.FormallyEtale.of_formallyUnramified_of_field F k
+    have : Module.Finite F k := Module.finite_of_finrank_pos (by rw [hfr]; exact hp.pos)
+    have : Algebra.EssFiniteType F k := inferInstance
+    have := Algebra.FormallyEtale.of_formallyUnramified_of_field F k
     have hsep : Algebra.IsSeparable F k := (Algebra.FormallyEtale.iff_isSeparable F k).mp ‹_›
     have hcsep : IsSeparable F c := Algebra.IsSeparable.isSeparable F c
     rw [IsSeparable, hmin c hcF, Polynomial.Separable] at hcsep
@@ -542,8 +538,8 @@ theorem solution
     rw [natDegree_X_pow_sub_C] at h1
     exact hp.ne_zero h1
 
-  letI : Algebra (⊥ : Subfield k) F := (Subfield.inclusion (bot_le : (⊥ : Subfield k) ≤ F)).toAlgebra
-  haveI : IsScalarTower (⊥ : Subfield k) F k := IsScalarTower.of_algebraMap_eq (fun x => rfl)
+  let : Algebra (⊥ : Subfield k) F := (Subfield.inclusion (bot_le : (⊥ : Subfield k) ≤ F)).toAlgebra
+  have : IsScalarTower (⊥ : Subfield k) F k := IsScalarTower.of_algebraMap_eq (fun x => rfl)
   intro h0
   apply hDF
   have := KaehlerDifferential.map_D (⊥ : Subfield k) F k k c
@@ -580,19 +576,19 @@ theorem Algebra.FormallySmooth.linearIndepOn_pow_of_linearIndepOn_id₂
     ∀ s : Finset K, LinearIndepOn k _root_.id (s : Set K) → LinearIndepOn k (· ^ p) (s : Set K) := by
   classical
 
-  haveI : Fact p.Prime := ⟨hp⟩
+  have : Fact p.Prime := ⟨hp⟩
   have hchark : CharP k p := by
     cases ‹ExpChar k p› with
     | zero => exact absurd hp Nat.not_prime_one
     | prime hprime => assumption
-  haveI := hchark
-  haveI hcharK : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
+  have := hchark
+  have hcharK : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
 
   let k₀ : Subfield k := ⊥
 
   have hinj : Function.Injective (KaehlerDifferential.mapBaseChange k₀ k K) := by
     have hex := Algebra.H1Cotangent.exact_δ_mapBaseChange k₀ k K
-    haveI : Subsingleton (Algebra.H1Cotangent k K) := Algebra.FormallySmooth.subsingleton_h1Cotangent
+    have : Subsingleton (Algebra.H1Cotangent k K) := Algebra.FormallySmooth.subsingleton_h1Cotangent
     rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
     intro x hx
     obtain ⟨y, rfl⟩ := (hex x).mp hx
@@ -778,10 +774,10 @@ theorem PR.of_field (K : Type u) [Field K] [Algebra k K] (hp : p.Prime) [CharP K
     PR k p K := by
   intro n a y hind hsum
   classical
-  haveI : Fact p.Prime := ⟨hp⟩
+  have : Fact p.Prime := ⟨hp⟩
 
   let V : Submodule k K := Submodule.span k (Set.range y)
-  haveI : Module.Finite k V := Module.Finite.span_of_finite k (Set.finite_range y)
+  have : Module.Finite k V := Module.Finite.span_of_finite k (Set.finite_range y)
   let bV := Module.finBasis k V
   let w : Fin (Module.finrank k V) → K := fun i => (bV i : K)
   have hw : LinearIndependent k w := bV.linearIndependent.map' V.subtype (Submodule.ker_subtype V)
@@ -825,14 +821,14 @@ theorem linearIndepOn_pow_of_aux_condition (L : Type u) [Field L] [Algebra k L] 
     (h : PR k p L) (t : Finset L) (ht : LinearIndepOn k _root_.id (t : Set L)) :
     LinearIndepOn k (· ^ p) (t : Set L) := by
   classical
-  haveI : Fact p.Prime := ⟨hp⟩
+  have : Fact p.Prime := ⟨hp⟩
   unfold LinearIndepOn at ht ⊢
   rw [Fintype.linearIndependent_iff] at ht ⊢
   intro g hg
 
   let K₀ : Subfield k := (frobenius k p).fieldRange
   let W : Submodule K₀ k := Submodule.span K₀ (Set.range g)
-  haveI : Module.Finite K₀ W := Module.Finite.span_of_finite K₀ (Set.finite_range g)
+  have : Module.Finite K₀ W := Module.Finite.span_of_finite K₀ (Set.finite_range g)
   let bW := Module.finBasis K₀ W
   let aW : Fin (Module.finrank K₀ W) → k := fun m => (bW m : k)
   have hind : ∀ d : Fin (Module.finrank K₀ W) → k, ∑ m, d m ^ p * aW m = 0 → d = 0 := by
@@ -894,7 +890,7 @@ theorem solution
     LinearIndepOn k (· ^ p) (s : Set (Localization.AtPrime 𝔮)) := by
   classical
 
-  haveI : CharP k p := by
+  have : CharP k p := by
     obtain h0 | ⟨p', hp', hc⟩ := CharP.exists' k
     · have h1 : 1 = p := ExpChar.eq (@ExpChar.zero k _ h0) ‹ExpChar k p›
       exact absurd h1 hp.one_lt.ne
@@ -904,8 +900,8 @@ theorem solution
   have hRS : ∀ 𝔰 ∈ S, PR k p 𝔰.asIdeal.ResidueField := by
     intro 𝔰 h𝔰
     obtain ⟨K, iF, iA, hK, ⟨φ⟩⟩ := hsep 𝔰 h𝔰
-    letI := iF; letI := iA
-    haveI : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
+    let := iF; let := iA
+    have : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
     exact PR.of_injective φ φ.toRingHom.injective (PR.of_field K hp hK)
   have hRB : PR k p B := PR.of_dense S hdense hRS
   have hRL : PR k p (Localization.AtPrime 𝔮) := PR.localization hp.pos 𝔮.primeCompl _ hRB
@@ -917,8 +913,8 @@ theorem solution
     rw [← Localization.AtPrime.map_eq_maximalIdeal, ← hrad, Ideal.map_bot]
     exact nilradical_eq_zero (Localization.AtPrime 𝔮)
   have hfield : IsField (Localization.AtPrime 𝔮) := IsLocalRing.isField_iff_maximalIdeal_eq.mpr hmax
-  letI : Field (Localization.AtPrime 𝔮) := hfield.toField
-  haveI : CharP (Localization.AtPrime 𝔮) p :=
+  let : Field (Localization.AtPrime 𝔮) := hfield.toField
+  have : CharP (Localization.AtPrime 𝔮) p :=
     charP_of_injective_algebraMap (algebraMap k (Localization.AtPrime 𝔮)).injective p
   exact linearIndepOn_pow_of_aux_condition (Localization.AtPrime 𝔮) hp hRL s hs
 end S_Algebra_linearIndepOn_pow_localization_atPrime_of_mem_minimalPrimes_of_dense
@@ -967,14 +963,14 @@ theorem isSmoothAt_of_forall_linearIndepOn_pow
     rw [← Localization.AtPrime.map_eq_maximalIdeal, ← hrad, Ideal.map_bot]
     exact nilradical_eq_zero (Localization.AtPrime 𝔮)
   have hfield : IsField (Localization.AtPrime 𝔮) := IsLocalRing.isField_iff_maximalIdeal_eq.mpr hmax
-  letI : Field (Localization.AtPrime 𝔮) := hfield.toField
-  haveI : Algebra.EssFiniteType k (Localization.AtPrime 𝔮) := inferInstance
+  let : Field (Localization.AtPrime 𝔮) := hfield.toField
+  have : Algebra.EssFiniteType k (Localization.AtPrime 𝔮) := inferInstance
   show Algebra.FormallySmooth k (Localization.AtPrime 𝔮)
   rcases expChar_is_prime_or_one k p with hprime | hp1
   swap
   · subst hp1
-    haveI : CharZero k := charZero_of_expChar_one' k
-    haveI : PerfectField k := PerfectField.ofCharZero
+    have : CharZero k := charZero_of_expChar_one' k
+    have : PerfectField k := PerfectField.ofCharZero
     exact Algebra.FormallySmooth.of_perfectField
   · obtain ⟨s, hs, hsep⟩ :=
       exists_isTranscendenceBasis_and_isSeparable_of_linearIndepOn_pow_of_essFiniteType p hprime H
@@ -996,9 +992,9 @@ theorem solution
   classical
   obtain ⟨p, hp⟩ := ExpChar.exists k
   rcases hp with ⟨hp0⟩ | ⟨hpp, hpc⟩
-  · haveI : ExpChar k 1 := ExpChar.zero
+  · have : ExpChar k 1 := ExpChar.zero
     exact GenericSmoothnessMinimalPrime.isSmoothAt_of_forall_linearIndepOn_pow 1 𝔮 h𝔮 (fun s hs => by simp only [pow_one] at hs ⊢; exact hs)
-  · haveI : ExpChar k p := ExpChar.prime hpp
+  · have : ExpChar k p := ExpChar.prime hpp
     refine GenericSmoothnessMinimalPrime.isSmoothAt_of_forall_linearIndepOn_pow p 𝔮 h𝔮 (fun s hs => ?_)
     refine Algebra.linearIndepOn_pow_localization_atPrime_of_mem_minimalPrimes_of_dense p hpp S hdense
       (fun 𝔰 h𝔰 => ?_) 𝔮 h𝔮 s hs
@@ -1044,7 +1040,7 @@ theorem solution
     ∀ 𝔮 : PrimeSpectrum (A ⧸ J), 𝔮.asIdeal ∈ minimalPrimes (A ⧸ J) →
       Algebra.IsSmoothAt k 𝔮.asIdeal ∧ 𝔮 ∈ Module.freeLocus (A ⧸ J) ((A ⧸ J) ⊗[A] M) := by
   classical
-  haveI : Algebra.FinitePresentation k (A ⧸ J) := Algebra.FinitePresentation.of_finiteType.mp inferInstance
+  have : Algebra.FinitePresentation k (A ⧸ J) := Algebra.FinitePresentation.of_finiteType.mp inferInstance
   refine ⟨?_, ?_⟩
   · have h1 : IsOpen (Algebra.smoothLocus k (A ⧸ J)) := Algebra.isOpen_smoothLocus
     have h2 : IsOpen (Module.freeLocus (A ⧸ J) ((A ⧸ J) ⊗[A] M)) := Module.isOpen_freeLocus
@@ -1057,9 +1053,9 @@ theorem solution
   · intro 𝔮 h𝔮
     refine ⟨Algebra.isSmoothAt_of_mem_minimalPrimes_of_dense_of_formallySmooth_residueField S hdense hsep 𝔮.asIdeal h𝔮, ?_⟩
     rw [Module.mem_freeLocus]
-    haveI : Ring.KrullDimLE 0 (Localization.AtPrime 𝔮.asIdeal) :=
+    have : Ring.KrullDimLE 0 (Localization.AtPrime 𝔮.asIdeal) :=
       Ring.KrullDimLE.of_isLocalization 𝔮.asIdeal h𝔮 (Localization.AtPrime 𝔮.asIdeal)
-    letI hF : Field (Localization.AtPrime 𝔮.asIdeal) := Ring.KrullDimLE.isField_of_isReduced.toField
+    let hF : Field (Localization.AtPrime 𝔮.asIdeal) := Ring.KrullDimLE.isField_of_isReduced.toField
     exact Module.Free.of_divisionRing (Localization.AtPrime 𝔮.asIdeal) _
 end S_Algebra_isOpen_setOf_isSmoothAt_and_mem_freeLocus_and_minimalPrimes_subset
 end FermatProofs
@@ -1114,7 +1110,7 @@ theorem isScalarTower_residueFieldAlgebra
     (h : ∀ r ∈ IsLocalRing.maximalIdeal R, algebraMap R B r = 0) :
     letI := residueFieldAlgebra h
     IsScalarTower R (IsLocalRing.ResidueField R) B := by
-  letI := residueFieldAlgebra h
+  let := residueFieldAlgebra h
   exact IsScalarTower.of_algebraMap_eq fun r => rfl
 
 theorem algebra_residueField_ext (i₁ i₂ : Algebra (IsLocalRing.ResidueField R) B)
@@ -1189,7 +1185,7 @@ theorem solution
               Algebra.IsSmoothAt (IsLocalRing.ResidueField R) 𝔮) ∧
             (⟨𝔮, ‹_›⟩ : PrimeSpectrum (Γ(X, U) ⧸ J)) ∈
               Module.freeLocus (Γ(X, U) ⧸ J) ((Γ(X, U) ⧸ J) ⊗[Γ(X, U)] Ω[Γ(X, U)⁄R])) := by
-  letI iRA : Algebra R Γ(X, U) :=
+  let iRA : Algebra R Γ(X, U) :=
     ((X.presheaf.map (homOfLE le_top).op).hom.comp
       (f.appTop.hom.comp (Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom)).toAlgebra
   intro J
@@ -1231,18 +1227,18 @@ theorem solution
     intro r hr
     rw [← Ideal.Quotient.mk_algebraMap]
     exact Ideal.Quotient.eq_zero_iff_mem.mpr (hmJ r hr)
-  letI ikB : Algebra (IsLocalRing.ResidueField R) (Γ(X, U) ⧸ J) := residueFieldAlgebra hmB
-  haveI itow : IsScalarTower R (IsLocalRing.ResidueField R) (Γ(X, U) ⧸ J) :=
+  let ikB : Algebra (IsLocalRing.ResidueField R) (Γ(X, U) ⧸ J) := residueFieldAlgebra hmB
+  have itow : IsScalarTower R (IsLocalRing.ResidueField R) (Γ(X, U) ⧸ J) :=
     isScalarTower_residueFieldAlgebra hmB
 
-  haveI : IsReduced (Γ(X, U) ⧸ J) :=
+  have : IsReduced (Γ(X, U) ⧸ J) :=
     (Ideal.isRadical_iff_quotient_reduced J).1 (PrimeSpectrum.isRadical_vanishingIdeal _)
-  haveI iFT : Algebra.FiniteType R Γ(X, U) := finiteType_chart f U hU
-  haveI : Algebra.FiniteType R (Γ(X, U) ⧸ J) := inferInstance
-  haveI : Algebra.FiniteType (IsLocalRing.ResidueField R) (Γ(X, U) ⧸ J) :=
+  have iFT : Algebra.FiniteType R Γ(X, U) := finiteType_chart f U hU
+  have : Algebra.FiniteType R (Γ(X, U) ⧸ J) := inferInstance
+  have : Algebra.FiniteType (IsLocalRing.ResidueField R) (Γ(X, U) ⧸ J) :=
     Algebra.FiniteType.of_restrictScalars_finiteType R _ _
-  haveI : Algebra.FinitePresentation R Γ(X, U) := Algebra.FinitePresentation.of_finiteType.1 iFT
-  haveI : Module.FinitePresentation Γ(X, U) Ω[Γ(X, U)⁄R] := inferInstance
+  have : Algebra.FinitePresentation R Γ(X, U) := Algebra.FinitePresentation.of_finiteType.1 iFT
+  have : Module.FinitePresentation Γ(X, U) Ω[Γ(X, U)⁄R] := inferInstance
   set S' : Set (PrimeSpectrum (Γ(X, U) ⧸ J)) := PrimeSpectrum.comap (Ideal.Quotient.mk J) ⁻¹' S₀ with hS'def
   have hdense : ∀ g : Γ(X, U) ⧸ J, (∀ 𝔰 ∈ S', g ∈ 𝔰.asIdeal) → g = 0 := by
     intro g hg
@@ -1321,7 +1317,7 @@ theorem solution
       rw [hrange, ← hT]; exact ⟨⟨x, hxU⟩, hxc, rfl⟩
     obtain ⟨q, hqmin, -⟩ :=
       Ideal.exists_minimalPrimes_le (I := (⊥ : Ideal (Γ(X, U) ⧸ J))) (J := 𝔮₁.asIdeal) bot_le
-    haveI hqprime : q.IsPrime := hqmin.1.1
+    have hqprime : q.IsPrime := hqmin.1.1
     have hqO : PrimeSpectrum.comap (Ideal.Quotient.mk J) ⟨q, hqprime⟩ ∈ O :=
       (hGiff _).2 (hmin ⟨q, hqprime⟩ hqmin)
     obtain ⟨z, hz, hzq⟩ : PrimeSpectrum.comap (Ideal.Quotient.mk J) ⟨q, hqprime⟩ ∈
@@ -1426,7 +1422,7 @@ def Good (C : Set X) : Set X := {y | ∃ (U : X.Opens) (hU : IsAffineOpen U) (hy
 
 def step (S : Set X) : Set X := S \ Good f (closure S)
 
-theorem step_subset (S : Set X) : step f S ⊆ S := Set.diff_subset
+theorem step_subset (S : Set X) : step f S ⊆ S := Set.sdiff_subset
 
 theorem iterate_step_subset (S : Set X) (n : ℕ) : (step f)^[n] S ⊆ S := by
   induction n with
@@ -1522,12 +1518,12 @@ theorem solution
       exact hyngood ⟨U, hU, hWU hyW, (hWgood y (hWU hyW) (subset_closure hyS)).mp hyW⟩
     exact hmiss (hle hwS) hwW
 
-  haveI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  haveI : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  haveI : IsNoetherian X := {}
+  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
+  have : IsNoetherian X := {}
   have hterm : ∃ t : ℕ, Sq t = ∅ := by
     by_contra hne
-    push_neg at hne
+    push Not at hne
 
     have hchain : ∀ n, (⟨closure (Sq (n + 1)), isClosed_closure⟩ : TopologicalSpace.Closeds X) <
         ⟨closure (Sq n), isClosed_closure⟩ := by
@@ -1582,7 +1578,7 @@ theorem solution
       exact hyi1 (subset_closure (by rw [hSq_succ]; exact ⟨hySi, h⟩))
     obtain ⟨U, hU, hyU, hgoodU⟩ := hgood
 
-    letI algU : Algebra R Γ(X, U) :=
+    let algU : Algebra R Γ(X, U) :=
       ((X.presheaf.map (homOfLE le_top).op).hom.comp
         (f.appTop.hom.comp (Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom)).toAlgebra
     have hmem_basic : ∀ (h : Γ(X, U)) (z : X) (hz : z ∈ U), z ∈ X.basicOpen h ↔ h ∉ (hU.primeIdealOf ⟨z, hz⟩).asIdeal := by

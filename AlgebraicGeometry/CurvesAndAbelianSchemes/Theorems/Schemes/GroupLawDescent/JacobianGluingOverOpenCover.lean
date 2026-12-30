@@ -1,4 +1,3 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
@@ -178,7 +177,7 @@ theorem locMul_locInv_left (i : ι) {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCa
 theorem eq_locInv_of_locMul_eq_locOne (i : ι) {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R))
     (ht : ∀ p : ↥T, t.base p ∈ U i) (a : T ⟶ A) (ha : a ≫ f = t) (c : T ⟶ A) (hc : c ≫ f = t)
     (h : locMul f U L i t ht c hc a ha = locOne f U L i t) : c = locInv f U L i t ht a ha := by
-  letI := (L i).pointGroup t
+  let := (L i).pointGroup t
   have h' : ((L i).mul t (liftPt f (U i) t c hc ht) (liftPt f (U i) t a ha ht)).1 ≫ (f ⁻¹ᵁ U i).ι =
       ((L i).one t).1 ≫ (f ⁻¹ᵁ U i).ι := h
   have h'' : (L i).mul t (liftPt f (U i) t c hc ht) (liftPt f (U i) t a ha ht) = (L i).one t :=

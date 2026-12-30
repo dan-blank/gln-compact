@@ -1,11 +1,8 @@
-import Mathlib
 import ForMathlib.Compatibility.Statements
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawKernel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.EndomorphismExtension
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.HenselianRings.IdempotentLifting
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GroupSchemeHopfAlgebras.JacobianGlobalSectionsHopfAlgebra
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.HopfAlgebras.CartierReducedness
 section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_relativeGroupLaw_schemeKer_forall_mem_torsionSubset_iff
@@ -45,7 +42,7 @@ theorem k_eq_schemeKerStr : k L n = L.schemeKerStr n := by
   rwa [L.schemeNsmul_over, unit_comp_f, Category.comp_id] at h2
 
 scoped instance mono_unit : Mono (unit L) := by
-  haveI : IsSplitMono (unit L) := IsSplitMono.mk' ⟨f, unit_comp_f L⟩
+  have : IsSplitMono (unit L) := IsSplitMono.mk' ⟨f, unit_comp_f L⟩
   infer_instance
 
 scoped instance mono_fst : Mono (fst L n) := pullback.fst_of_mono
@@ -113,7 +110,7 @@ variable (hcomm : ∀ {T : Scheme.{u}} (t : T ⟶ (Spec (CommRingCat.of R))) (x 
 
 theorem nsmul_eq_pow (x : SchemeHomOver t f) :
     L.nsmul t n x = (letI := L.pointGroup t; x ^ n) := by
-  letI := L.pointGroup t
+  let := L.pointGroup t
   induction n with
   | zero => rfl
   | succ m ih =>
@@ -124,8 +121,8 @@ theorem nsmul_eq_pow (x : SchemeHomOver t f) :
 include hcomm in
 theorem mul_mem {x y : SchemeHomOver t f} (hx : x ∈ L.torsionSubset t n) (hy : y ∈ L.torsionSubset t n) :
     L.mul t x y ∈ L.torsionSubset t n := by
-  letI := L.pointGroup t
-  haveI : Std.Commutative (α := SchemeHomOver t f) (· * ·) := ⟨fun a b => hcomm t a b⟩
+  let := L.pointGroup t
+  have : Std.Commutative (α := SchemeHomOver t f) (· * ·) := ⟨fun a b => hcomm t a b⟩
   rw [L.mem_torsionSubset, L.isTorsionPoint_def, nsmul_eq_pow] at hx hy ⊢
   change (x * y) ^ n = 1
   change x ^ n = 1 at hx
@@ -136,7 +133,7 @@ theorem mul_mem {x y : SchemeHomOver t f} (hx : x ∈ L.torsionSubset t n) (hy :
 theorem one_mem : L.one t ∈ L.torsionSubset t n := L.isTorsionPoint_unit t n
 
 theorem inv_mem {x : SchemeHomOver t f} (hx : x ∈ L.torsionSubset t n) : L.inv t x ∈ L.torsionSubset t n := by
-  letI := L.pointGroup t
+  let := L.pointGroup t
   rw [L.mem_torsionSubset, L.isTorsionPoint_def, nsmul_eq_pow] at hx ⊢
   change x⁻¹ ^ n = 1
   change x ^ n = 1 at hx
@@ -286,16 +283,16 @@ theorem exists_isIdempotentElem_notMem_iff {C : Type*} [CommRing C] [IsArtinianR
     simp only [y, AlgEquiv.apply_symm_apply]
   rw [h2] at h1
 
-  haveI : 𝔫.IsMaximal := h𝔫
+  have : 𝔫.IsMaximal := h𝔫
   rw [← Ideal.Quotient.eq_zero_iff_mem, ← h1]
   simp only [χ, I]
   constructor
   · intro h
     by_contra hT
-    rw [if_neg hT] at h
+    rw [ite_eq_right hT] at h
     exact h rfl
   · intro h
-    rw [if_pos h]
+    rw [ite_eq_left h]
     exact one_ne_zero
 
 section finiteAlg
@@ -317,10 +314,10 @@ theorem exists_isIdempotentElem_notMem_iff_of_moduleFinite (R : Type*) [CommRing
     ((Ideal.Quotient.mk 𝔪A).comp (algebraMap R A)) (fun a ha => by
       rw [RingHom.comp_apply, Ideal.Quotient.eq_zero_iff_mem]
       exact Ideal.mem_map_of_mem _ ha)
-  letI : Algebra κ (A ⧸ 𝔪A) := j.toAlgebra
-  haveI : IsScalarTower R κ (A ⧸ 𝔪A) := IsScalarTower.of_algebraMap_eq (fun r => rfl)
-  haveI : Module.Finite κ (A ⧸ 𝔪A) := Module.Finite.of_restrictScalars_finite R κ (A ⧸ 𝔪A)
-  haveI : IsArtinianRing (A ⧸ 𝔪A) := IsArtinianRing.of_finite κ (A ⧸ 𝔪A)
+  let : Algebra κ (A ⧸ 𝔪A) := j.toAlgebra
+  have : IsScalarTower R κ (A ⧸ 𝔪A) := IsScalarTower.of_algebraMap_eq (fun r => rfl)
+  have : Module.Finite κ (A ⧸ 𝔪A) := Module.Finite.of_restrictScalars_finite R κ (A ⧸ 𝔪A)
+  have : IsArtinianRing (A ⧸ 𝔪A) := IsArtinianRing.of_finite κ (A ⧸ 𝔪A)
 
   set Tbar : Set (Ideal (A ⧸ 𝔪A)) := {𝔫 | 𝔫.comap (Ideal.Quotient.mk 𝔪A) ∈ T} with hTbar
   obtain ⟨ē, hē, hēT⟩ := exists_isIdempotentElem_notMem_iff Tbar
@@ -328,7 +325,7 @@ theorem exists_isIdempotentElem_notMem_iff_of_moduleFinite (R : Type*) [CommRing
   obtain ⟨ε, ⟨hε, hεē⟩, -⟩ :=
     HenselianLocalRing.existsUnique_isIdempotentElem_mk_eq_of_moduleFinite (R := R) ē hē
   refine ⟨ε, hε, fun 𝔑 h𝔑 => ?_⟩
-  haveI : 𝔑.IsMaximal := h𝔑
+  have : 𝔑.IsMaximal := h𝔑
   have hle : 𝔪A ≤ 𝔑 := map_maximalIdeal_le_of_isMaximal 𝔑
   have hsurj : Function.Surjective (Ideal.Quotient.mk 𝔪A) := Ideal.Quotient.mk_surjective
 
@@ -343,7 +340,7 @@ theorem exists_isIdempotentElem_notMem_iff_of_moduleFinite (R : Type*) [CommRing
     · exact h
   have hmem : ε ∈ 𝔑 ↔ ē ∈ 𝔑.map (Ideal.Quotient.mk 𝔪A) := by
     rw [← hεē, ← Ideal.mem_comap, hcomap]
-  rw [hmem, hēT _ hmax, hTbar, Set.mem_setOf_eq, hcomap]
+  rw [hmem, hēT _ hmax, hTbar, Set.mem_ofPred_eq, hcomap]
 
 end finiteAlg
 
@@ -362,13 +359,13 @@ theorem exists_finitePart :
   have hTfin : T.Finite := Algebra.QuasiFinite.finite_primesOver (maximalIdeal R)
   have hTmem : ∀ 𝔮 : Ideal S, 𝔮 ∈ T ↔ 𝔮.IsPrime ∧ 𝔮.comap (algebraMap R S) = maximalIdeal R := by
     intro 𝔮
-    rw [hT, Ideal.primesOver, Set.mem_setOf_eq, Ideal.liesOver_iff, Ideal.under_def, eq_comm]
+    rw [hT, Ideal.primesOver, Set.mem_ofPred_eq, Ideal.liesOver_iff, Ideal.under_def, eq_comm]
 
   obtain ⟨X, hX⟩ := Algebra.FiniteType.out (R := R) (A := S)
 
   have hZMT : ∀ 𝔮 ∈ T, ∃ r ∉ 𝔮, IsIntegral R r ∧ ∀ x : S, ∃ m : ℕ, IsIntegral R (r ^ m * x) := by
     intro 𝔮 h𝔮
-    haveI : 𝔮.IsPrime := ((hTmem 𝔮).mp h𝔮).1
+    have : 𝔮.IsPrime := ((hTmem 𝔮).mp h𝔮).1
     exact Algebra.zariskisMainProperty_iff.mp (Algebra.ZariskisMainProperty.of_finiteType 𝔮)
   choose! r hr𝔮 hrint hrx using hZMT
   choose! m hm using hrx
@@ -382,7 +379,7 @@ theorem exists_finitePart :
     · exact hrint 𝔮 h𝔮
     · exact hm 𝔮 h𝔮 x
   set A : Subalgebra R S := Algebra.adjoin R G with hA
-  haveI hAfin : Module.Finite R A :=
+  have hAfin : Module.Finite R A :=
     ⟨(Submodule.fg_top _).mpr (fg_adjoin_of_finite hFiniteAdelicSubgroup hGint)⟩
   have hrA : ∀ 𝔮 ∈ T, r 𝔮 ∈ A := fun 𝔮 h𝔮 =>
     Algebra.subset_adjoin (Or.inl ⟨𝔮, h𝔮, rfl⟩)
@@ -398,11 +395,11 @@ theorem exists_finitePart :
     let J : Ideal A :=
       { carrier := {a : A | (a : S) * x ∈ A}
         add_mem' := fun {a b} ha hb => by
-          simp only [Set.mem_setOf_eq, Subalgebra.coe_add, add_mul]
+          simp only [Set.mem_ofPred_eq, Subalgebra.coe_add, add_mul]
           exact A.add_mem ha hb
-        zero_mem' := by simp only [Set.mem_setOf_eq, ZeroMemClass.coe_zero, zero_mul]; exact A.zero_mem
+        zero_mem' := by simp only [Set.mem_ofPred_eq, ZeroMemClass.coe_zero, zero_mul]; exact A.zero_mem
         smul_mem' := fun c {a} ha => by
-          simp only [Set.mem_setOf_eq, smul_eq_mul, Subalgebra.coe_mul, mul_assoc]
+          simp only [Set.mem_ofPred_eq, smul_eq_mul, Subalgebra.coe_mul, mul_assoc]
           exact A.mul_mem c.2 ha }
     have hJmem : ∀ a : A, a ∈ J ↔ (a : S) * x ∈ A := fun a => Iff.rfl
 
@@ -424,7 +421,7 @@ theorem exists_finitePart :
         exact hrxA 𝔮 h𝔮T x hx
       have hr𝔑 := hle (Ideal.mem_sup_left hrJ)
       rw [Ideal.mem_comap] at hr𝔑
-      haveI : 𝔮.IsPrime := ((hTmem 𝔮).mp h𝔮T).1
+      have : 𝔮.IsPrime := ((hTmem 𝔮).mp h𝔮T).1
       exact hr𝔮 𝔮 h𝔮T (Ideal.IsPrime.mem_of_pow_mem ‹𝔮.IsPrime› _ hr𝔑)
     have h1 : (1 : A) ∈ J ⊔ Ideal.span {1 - ε} := htop ▸ Submodule.mem_top
     obtain ⟨a, ha, b, hb, hab⟩ := Submodule.mem_sup.mp h1
@@ -466,7 +463,7 @@ theorem exists_finitePart :
   intro 𝔮 h𝔮 h𝔮m he𝔮
   have h𝔮T : 𝔮 ∈ T := (hTmem 𝔮).mpr ⟨h𝔮, h𝔮m⟩
   have hmax : (𝔮.comap (A.val : A →+* S)).IsMaximal := by
-    haveI : (𝔮.comap (A.val : A →+* S)).IsPrime := Ideal.comap_isPrime _ 𝔮
+    have : (𝔮.comap (A.val : A →+* S)).IsPrime := Ideal.comap_isPrime _ 𝔮
     apply CompatibilityTheory.Ideal.isMaximal_of_isIntegral_of_isMaximal_comap (R := R)
     rw [Ideal.comap_comap]
     have : (A.val : A →+* S).comp (algebraMap R A) = algebraMap R S := A.val.comp_algebraMap
@@ -567,11 +564,11 @@ theorem affine_piece {R : Type u} [CommRing R] [HenselianLocalRing R] {X : Schem
   classical
   let φ : CommRingCat.of R ⟶ Γ(X, U) := Spec.preimage (hU.fromSpec ≫ g)
   have hφ : Spec.map φ = hU.fromSpec ≫ g := Spec.map_preimage _
-  letI alg : Algebra R Γ(X, U) := φ.hom.toAlgebra
-  haveI : Algebra.FiniteType R Γ(X, U) := by
+  let alg : Algebra R Γ(X, U) := φ.hom.toAlgebra
+  have : Algebra.FiniteType R Γ(X, U) := by
     have : LocallyOfFiniteType (Spec.map φ) := by rw [hφ]; infer_instance
     exact (HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)).mp this
-  haveI : Algebra.QuasiFinite R Γ(X, U) := by
+  have : Algebra.QuasiFinite R Γ(X, U) := by
     have : LocallyQuasiFinite (Spec.map φ) := by rw [hφ]; infer_instance
     exact (HasRingHomProperty.Spec_iff (P := @LocallyQuasiFinite)).mp this
   obtain ⟨e, he, hfin, hprime⟩ :=
@@ -582,7 +579,7 @@ theorem affine_piece {R : Type u} [CommRing R] [HenselianLocalRing R] {X : Schem
   let ψ : Spec (.of L) ⟶ X := Spec.map (CommRingCat.ofHom (algebraMap Γ(X, U) L)) ≫ hU.fromSpec
   have hψg : ψ ≫ g = Spec.map (φ ≫ CommRingCat.ofHom (algebraMap Γ(X, U) L)) := by
     simp only [ψ, Category.assoc, ← hφ, Spec.map_comp]
-  haveI hfinψ : IsFinite (ψ ≫ g) := by
+  have hfinψ : IsFinite (ψ ≫ g) := by
     rw [hψg, IsFinite.SpecMap_iff, CommRingCat.hom_comp, CommRingCat.hom_ofHom]
     suffices hL : Module.Finite R L by
       have h := RingHom.finite_algebraMap.mpr hL
@@ -652,7 +649,7 @@ theorem solution
       Disjoint (Set.range i) (Set.range j) ∧
       IsLocalRing.closedPoint R ∉ Set.range (j ≫ g) := by
   classical
-  haveI : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace g
+  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace g
 
   obtain ⟨t, ht⟩ : ∃ t : Finset X.affineOpens, ∀ x : X, ∃ W ∈ t, x ∈ (W : X.Opens) := by
     obtain ⟨t, ht⟩ := isCompact_univ.elim_finite_subcover
@@ -673,7 +670,7 @@ theorem solution
     obtain ⟨W, hWt, hxW⟩ := ht x
     exact Opens.mem_iSup.mpr ⟨⟨W, hWt⟩, hVmem W x hxW hx⟩
 
-  haveI : UniversallyClosed (Xf.ι ≫ g) := by
+  have : UniversallyClosed (Xf.ι ≫ g) := by
     refine QFHens.universallyClosed_of_finite_cover (Xf.ι ≫ g)
       (fun W : t ↦ X.homOfLE (le_iSup (fun W : t ↦ V W.1) W)) ?_ fun W ↦ ?_
     · apply Set.eq_univ_of_forall
@@ -685,9 +682,9 @@ theorem solution
       rw [Scheme.Opens.ι_apply]
       exact hW
     · rw [Scheme.homOfLE_ι_assoc]
-      haveI := hVfin W.1
+      have := hVfin W.1
       infer_instance
-  haveI : IsProper (Xf.ι ≫ g) := {}
+  have : IsProper (Xf.ι ≫ g) := {}
   have hfin : IsFinite (Xf.ι ≫ g) := IsFinite.of_isProper_of_locallyQuasiFinite _
   refine ⟨Xf, Xo, Xf.ι, Xo.ι, inferInstance, inferInstance, hfin, ?_, ?_, ?_⟩
   · rw [Scheme.Opens.range_ι, Scheme.Opens.range_ι]
@@ -859,7 +856,7 @@ theorem inv_natural {X : Scheme.{u}} {f : X ⟶ Spec (CommRingCat.of R)}
     (t : T ⟶ Spec (CommRingCat.of R)) (t' : T' ⟶ Spec (CommRingCat.of R)) (ψ : T' ⟶ T) (hψ : ψ ≫ t = t')
     (x : SchemeHomOver t f) :
     GoodReductionJacobian.schemeHomOverComp ψ hψ (G.inv t x) = G.inv t' (GoodReductionJacobian.schemeHomOverComp ψ hψ x) := by
-  letI := G.pointGroup t'
+  let := G.pointGroup t'
   have h : G.mul t' (GoodReductionJacobian.schemeHomOverComp ψ hψ (G.inv t x))
       (GoodReductionJacobian.schemeHomOverComp ψ hψ x) = G.one t' := by
     rw [← G.mul_natural, G.inv_mul_cancel, G.one_natural]
@@ -893,7 +890,7 @@ theorem exists_hopfAlgebra_finitePart_of_henselianLocalRing
 
   obtain ⟨Xf, X', i, j', hi, hj', hfin, hcover, hdisj, hempty, hclosed, hemptyfib⟩ :=
     AlgebraicGeometry.exists_isFinite_isOpenImmersion_isClosed_cover_isEmpty_pullback_of_locallyQuasiFinite_of_henselianLocalRing gK
-  haveI := hi; haveI := hj'; haveI := hfin
+  have := hi; have := hj'; have := hfin
   let iF : SchemeHomOver (i ≫ gK) gK := ⟨i, rfl⟩
 
   have hinjF : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)),
@@ -909,17 +906,17 @@ theorem exists_hopfAlgebra_finitePart_of_henselianLocalRing
   let p2 : SchemeHomOver (pullback.fst (i ≫ gK) (i ≫ gK) ≫ (i ≫ gK)) gK :=
     ⟨pullback.snd (i ≫ gK) (i ≫ gK) ≫ i, by rw [Category.assoc, ← hPcond]⟩
   let M : SchemeHomOver (pullback.fst (i ≫ gK) (i ≫ gK) ≫ (i ≫ gK)) gK := LK.mul _ p1 p2
-  haveI : UniversallyClosed (M.1 ≫ gK) := by rw [M.2]; infer_instance
+  have : UniversallyClosed (M.1 ≫ gK) := by rw [M.2]; infer_instance
   obtain ⟨m', hm', -⟩ := AlgebraicGeometry.existsUnique_comp_eq_of_universallyClosed_of_closedPoint_notMem_range
     gK i j' hcover hempty M.1
 
   let O1 : SchemeHomOver (𝟙 (Spec (CommRingCat.of R))) gK := LK.one (𝟙 _)
-  haveI : UniversallyClosed (O1.1 ≫ gK) := by rw [O1.2]; infer_instance
+  have : UniversallyClosed (O1.1 ≫ gK) := by rw [O1.2]; infer_instance
   obtain ⟨o', ho', -⟩ := AlgebraicGeometry.existsUnique_comp_eq_of_universallyClosed_of_closedPoint_notMem_range
     gK i j' hcover hempty O1.1
 
   let Iv : SchemeHomOver (i ≫ gK) gK := LK.inv (i ≫ gK) iF
-  haveI : UniversallyClosed (Iv.1 ≫ gK) := by rw [Iv.2]; infer_instance
+  have : UniversallyClosed (Iv.1 ≫ gK) := by rw [Iv.2]; infer_instance
   obtain ⟨v', hv', -⟩ := AlgebraicGeometry.existsUnique_comp_eq_of_universallyClosed_of_closedPoint_notMem_range
     gK i j' hcover hempty Iv.1
   have hm'K : m' ≫ i ≫ gK = pullback.fst (i ≫ gK) (i ≫ gK) ≫ (i ≫ gK) := by rw [← Category.assoc, hm', M.2]
@@ -1010,11 +1007,11 @@ theorem exists_hopfAlgebra_finitePart_of_henselianLocalRing
     show NeronModelInfra.schemeHomOverComp (mulF t x y) iF = NeronModelInfra.schemeHomOverComp (mulF t y x) iF
     rw [hmulF, hmulF, hcommK])
 
-  haveI : IsAffineHom (i ≫ gK) := inferInstance
-  haveI : Flat (i ≫ gK) := inferInstance
-  haveI : LocallyOfFiniteType (i ≫ gK) := inferInstance
-  letI : Algebra R Γ(Xf, ⊤) := ((Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫ (i ≫ gK).appTop).hom.toAlgebra
-  haveI : IsAffine Xf := isAffine_of_isAffineHom (i ≫ gK)
+  have : IsAffineHom (i ≫ gK) := inferInstance
+  have : Flat (i ≫ gK) := inferInstance
+  have : LocallyOfFiniteType (i ≫ gK) := inferInstance
+  let : Algebra R Γ(Xf, ⊤) := ((Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫ (i ≫ gK).appTop).hom.toAlgebra
+  have : IsAffine Xf := isAffine_of_isAffineHom (i ≫ gK)
   obtain ⟨H, _instCommRing₂, _instHopf, hHft, hHflat, hHcocomm, iso, eF, heF_formula, heF_mul, heF_nat⟩ :=
     GoodReductionJacobian.RelativeGroupLaw.exists_hopfAlgebra_algEquiv_globalSections_of_isAffineHom LF hcommF
 
@@ -1024,15 +1021,15 @@ theorem exists_hopfAlgebra_finitePart_of_henselianLocalRing
       have hfi : ((Scheme.ΓSpecIso (CommRingCat.of R)).inv).hom.Finite :=
         RingHom.Finite.of_surjective _ (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso (CommRingCat.of R)).inv).2
       exact hfa.comp hfi
-    haveI : Module.Finite R Γ(Xf, ⊤) := h1
+    have : Module.Finite R Γ(Xf, ⊤) := h1
     exact Module.Finite.equiv iso.symm.toLinearEquiv
 
   let j₀ : Spec (CommRingCat.of H) ⟶ Xf :=
     Spec.map (CommRingCat.ofHom (iso.symm : Γ(Xf, ⊤) →ₐ[R] H).toRingHom) ≫ Xf.isoSpec.inv
-  haveI : IsIso (Spec.map (CommRingCat.ofHom (iso.symm : Γ(Xf, ⊤) →ₐ[R] H).toRingHom)) := by
+  have : IsIso (Spec.map (CommRingCat.ofHom (iso.symm : Γ(Xf, ⊤) →ₐ[R] H).toRingHom)) := by
     show IsIso (Spec.map (iso.symm.toRingEquiv.toCommRingCatIso).hom)
     infer_instance
-  haveI : IsIso j₀ := by show IsIso (_ ≫ _); infer_instance
+  have : IsIso j₀ := by show IsIso (_ ≫ _); infer_instance
   have heF1 : ∀ (T : Type u) [CommRing T] [Algebra R T] (φ : WithConv (H →ₐ[R] T)),
       (eF T φ).1 = Spec.map (CommRingCat.ofHom φ.ofConv.toRingHom) ≫ j₀ := by
     intro T _ _ φ
@@ -1082,9 +1079,9 @@ theorem exists_hopfAlgebra_finitePart_of_henselianLocalRing
     exact (eF T).injective (hinjF _ h)
   ·
     intro T _ _ _ y
-    haveI : IsFinite (Spec.map (CommRingCat.ofHom (algebraMap R T))) :=
+    have : IsFinite (Spec.map (CommRingCat.ofHom (algebraMap R T))) :=
       (IsFinite.SpecMap_iff _).mpr (RingHom.finite_algebraMap.mpr ‹_›)
-    haveI : UniversallyClosed (y.1 ≫ gK) := by rw [y.2]; infer_instance
+    have : UniversallyClosed (y.1 ≫ gK) := by rw [y.2]; infer_instance
     obtain ⟨y', hy', -⟩ := AlgebraicGeometry.existsUnique_comp_eq_of_universallyClosed_of_closedPoint_notMem_range
       gK i j' hcover hempty y.1
     let z : SchemeHomOver (Spec.map (CommRingCat.ofHom (algebraMap R T))) (i ≫ gK) :=
@@ -1139,19 +1136,19 @@ theorem solution
   obtain ⟨LK, hstr, hcommK, hhomK, hinjK, hiffK⟩ :=
     GoodReductionJacobian.RelativeGroupLaw.exists_relativeGroupLaw_schemeKer_forall_mem_torsionSubset_iff L hcomm n
 
-  haveI : IsClosedImmersion (L.one (𝟙 (Spec (CommRingCat.of R)))).1 := by
+  have : IsClosedImmersion (L.one (𝟙 (Spec (CommRingCat.of R)))).1 := by
     have : IsClosedImmersion ((L.one (𝟙 (Spec (CommRingCat.of R)))).1 ≫ f) := by
       rw [(L.one (𝟙 _)).2]; infer_instance
     exact IsClosedImmersion.of_comp _ f
-  haveI : LocallyQuasiFinite (pullback.fst (L.schemeNsmul n) (L.one (𝟙 (Spec (CommRingCat.of R)))).1 ≫ f) := by
+  have : LocallyQuasiFinite (pullback.fst (L.schemeNsmul n) (L.one (𝟙 (Spec (CommRingCat.of R)))).1 ≫ f) := by
     rw [hstr]; infer_instance
-  haveI : QuasiCompact (pullback.fst (L.schemeNsmul n) (L.one (𝟙 (Spec (CommRingCat.of R)))).1 ≫ f) := by
+  have : QuasiCompact (pullback.fst (L.schemeNsmul n) (L.one (𝟙 (Spec (CommRingCat.of R)))).1 ≫ f) := by
     rw [hstr]; infer_instance
-  haveI : Flat (pullback.fst (L.schemeNsmul n) (L.one (𝟙 (Spec (CommRingCat.of R)))).1 ≫ f) := by
+  have : Flat (pullback.fst (L.schemeNsmul n) (L.one (𝟙 (Spec (CommRingCat.of R)))).1 ≫ f) := by
     rw [hstr]; infer_instance
-  haveI : LocallyOfFiniteType (pullback.fst (L.schemeNsmul n) (L.one (𝟙 (Spec (CommRingCat.of R)))).1 ≫ f) :=
+  have : LocallyOfFiniteType (pullback.fst (L.schemeNsmul n) (L.one (𝟙 (Spec (CommRingCat.of R)))).1 ≫ f) :=
     inferInstance
-  haveI : IsSeparated (pullback.fst (L.schemeNsmul n) (L.one (𝟙 (Spec (CommRingCat.of R)))).1 ≫ f) :=
+  have : IsSeparated (pullback.fst (L.schemeNsmul n) (L.one (𝟙 (Spec (CommRingCat.of R)))).1 ≫ f) :=
     inferInstance
   obtain ⟨H, _instCommRing₂, _instHopf, hMF, hHflat, hHcocomm, j, eK, hj, hjo, hjc, hjfib, heK1, hinj, hsurj, hmul, hnat⟩ :=
     exists_hopfAlgebra_finitePart_of_henselianLocalRing LK hcommK
@@ -1381,7 +1378,7 @@ variable [IsFinite (ι ≫ f)]
 
 theorem isFinite_schemeKerStr (n : ℕ) : IsFinite ((restrict L ι hone hmul).schemeKerStr n) := by
   rw [← pullback_fst_comp_eq_schemeKerStr L ι hone hmul n]
-  haveI : IsClosedImmersion ((restrict L ι hone hmul).one (𝟙 (Spec (CommRingCat.of k)))).1 :=
+  have : IsClosedImmersion ((restrict L ι hone hmul).one (𝟙 (Spec (CommRingCat.of k)))).1 :=
     isClosedImmersion_of_comp_eq_id (ι ≫ f) _ ((restrict L ι hone hmul).one (𝟙 (Spec (CommRingCat.of k)))).2
   infer_instance
 
@@ -1432,13 +1429,13 @@ theorem main {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of k)}
   classical
   set LC := restrict L ι hone hmul with hLC
 
-  haveI : IsAffineHom (ι ≫ f) := inferInstance
-  haveI : IsSeparated (ι ≫ f) := inferInstance
-  haveI : LocallyOfFiniteType (ι ≫ f) := inferInstance
-  haveI hfinK : IsFinite (LC.schemeKerStr 0) := isFinite_schemeKerStr L ι hone hmul 0
-  haveI : LocallyQuasiFinite (LC.schemeKerStr 0) := inferInstance
-  haveI : QuasiCompact (LC.schemeKerStr 0) := inferInstance
-  haveI : Flat (LC.schemeKerStr 0) := flat_schemeKerStr L ι hone hmul 0
+  have : IsAffineHom (ι ≫ f) := inferInstance
+  have : IsSeparated (ι ≫ f) := inferInstance
+  have : LocallyOfFiniteType (ι ≫ f) := inferInstance
+  have hfinK : IsFinite (LC.schemeKerStr 0) := isFinite_schemeKerStr L ι hone hmul 0
+  have : LocallyQuasiFinite (LC.schemeKerStr 0) := inferInstance
+  have : QuasiCompact (LC.schemeKerStr 0) := inferInstance
+  have : Flat (LC.schemeKerStr 0) := flat_schemeKerStr L ι hone hmul 0
   obtain ⟨H, instCommRing₂, instHopf, hfin, hflat, hcoc, j, e, hj, hopen, hclosed, hcover, hpts, hinj, hsurj, hmulE, hnat⟩ :=
     GoodReductionJacobian.RelativeGroupLaw.exists_hopfAlgebra_finitePart_schemeKer_of_henselianLocalRing
       LC (fun t x y => restrict_comm L ι hone hmul hcomm t x y) 0
@@ -1447,13 +1444,13 @@ theorem main {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of k)}
     intro x
     obtain ⟨y, hy⟩ := hcover x (Subsingleton.elim _ _)
     exact ⟨y, hy⟩
-  haveI : IsIso j := by
+  have : IsIso j := by
     apply isIso_of_isOpenImmersion_of_opensRange_eq_top
     ext x
     simp only [Scheme.Hom.opensRange, TopologicalSpace.Opens.coe_mk, Set.mem_range, TopologicalSpace.Opens.coe_top,
       Set.mem_univ, iff_true]
     exact hjsurj x
-  haveI hfst : IsIso (pullback.fst (LC.schemeNsmul 0) (LC.one (𝟙 (Spec (CommRingCat.of k)))).1) :=
+  have hfst : IsIso (pullback.fst (LC.schemeNsmul 0) (LC.one (𝟙 (Spec (CommRingCat.of k)))).1) :=
     isIso_pullback_fst_zero L ι hone hmul
   set p₁ := pullback.fst (LC.schemeNsmul 0) (LC.one (𝟙 (Spec (CommRingCat.of k)))).1 with hp₁
   have hp₁str : p₁ ≫ (ι ≫ f) = LC.schemeKerStr 0 := pullback_fst_comp_eq_schemeKerStr L ι hone hmul 0
@@ -1608,7 +1605,7 @@ variable {k : Type u} [Field k] {G H : Scheme.{u}} {g : G ⟶ Spec (CommRingCat.
 include hp in
 theorem comp_one {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k)) :
     NeronModelInfra.schemeHomOverComp (LG.one t) p = LH.one t := by
-  letI := LH.pointGroup t
+  let := LH.pointGroup t
   have e : NeronModelInfra.schemeHomOverComp (LG.one t) p * NeronModelInfra.schemeHomOverComp (LG.one t) p =
       NeronModelInfra.schemeHomOverComp (LG.one t) p := by
     show LH.mul t _ _ = _
@@ -1618,7 +1615,7 @@ theorem comp_one {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k)) :
 include hp in
 theorem comp_inv {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k)) (x : SchemeHomOver t g) :
     NeronModelInfra.schemeHomOverComp (LG.inv t x) p = LH.inv t (NeronModelInfra.schemeHomOverComp x p) := by
-  letI := LH.pointGroup t
+  let := LH.pointGroup t
   have e : NeronModelInfra.schemeHomOverComp (LG.inv t x) p * NeronModelInfra.schemeHomOverComp x p = 1 := by
     show LH.mul t _ _ = LH.one t
     rw [← hp, LG.inv_mul_cancel, comp_one LG LH p hp]
@@ -1632,22 +1629,22 @@ variable {k : Type u} [Field k] [IsAlgClosed k] {A : Type u} [CommRing A] [Algeb
 
 theorem exists_algHom_ker_eq [Module.Finite k A] (m : Ideal A) [m.IsMaximal] :
     ∃ ψ : A →ₐ[k] k, RingHom.ker ψ = m := by
-  haveI : Module.Finite k (A ⧸ m) := inferInstance
-  haveI : Algebra.IsIntegral k (A ⧸ m) := Algebra.IsIntegral.of_finite k (A ⧸ m)
+  have : Module.Finite k (A ⧸ m) := inferInstance
+  have : Algebra.IsIntegral k (A ⧸ m) := Algebra.IsIntegral.of_finite k (A ⧸ m)
   have hbij : Function.Bijective (algebraMap k (A ⧸ m)) := IsAlgClosed.algebraMap_bijective_of_isIntegral
   let e : k ≃ₐ[k] A ⧸ m := AlgEquiv.ofBijective (Algebra.ofId k (A ⧸ m)) hbij
   refine ⟨e.symm.toAlgHom.comp (Ideal.Quotient.mkₐ k m), ?_⟩
   ext x
-  simp only [RingHom.mem_ker, AlgHom.coe_comp, AlgEquiv.coe_algHom, Function.comp_apply, Ideal.Quotient.mkₐ_eq_mk,
+  simp only [RingHom.mem_ker, AlgHom.coe_comp, AlgEquiv.coe_toAlgHom, Function.comp_apply, Ideal.Quotient.mkₐ_eq_mk,
     EmbeddingLike.map_eq_zero_iff, Ideal.Quotient.eq_zero_iff_mem]
 
 theorem algebraMap_bijective_of_subsingleton_algHom [Module.Finite k A] [IsReduced A]
     (h1 : Subsingleton (A →ₐ[k] k)) (h2 : Nonempty (A →ₐ[k] k)) : Function.Bijective (algebraMap k A) := by
   obtain ⟨φ⟩ := h2
-  haveI : Nontrivial A := φ.toRingHom.domain_nontrivial
-  haveI : IsArtinianRing A := IsArtinianRing.of_finite k A
+  have : Nontrivial A := φ.toRingHom.domain_nontrivial
+  have : IsArtinianRing A := IsArtinianRing.of_finite k A
 
-  haveI : IsLocalRing A := by
+  have : IsLocalRing A := by
     apply IsLocalRing.of_unique_max_ideal
     obtain ⟨m, hm⟩ := Ideal.exists_maximal A
     refine ⟨m, hm, fun m' hm' => ?_⟩
@@ -1655,8 +1652,8 @@ theorem algebraMap_bijective_of_subsingleton_algHom [Module.Finite k A] [IsReduc
     obtain ⟨ψ', hψ'⟩ := exists_algHom_ker_eq (k := k) m'
     rw [← hψ, ← hψ', Subsingleton.elim ψ ψ']
   have hF : IsField A := IsArtinianRing.isField_of_isReduced_of_isLocalRing A
-  haveI : IsDomain A := hF.isDomain
-  haveI : Algebra.IsIntegral k A := Algebra.IsIntegral.of_finite k A
+  have : IsDomain A := hF.isDomain
+  have : Algebra.IsIntegral k A := Algebra.IsIntegral.of_finite k A
   exact IsAlgClosed.algebraMap_bijective_of_isIntegral
 
 end Algebra
@@ -1682,12 +1679,12 @@ theorem main : IsIso p.1 := by
   classical
 
   have he : (LH.one (𝟙 S)).1 ≫ h = 𝟙 S := (LH.one (𝟙 S)).2
-  haveI : IsClosedImmersion (LH.one (𝟙 S)).1 := isClosedImmersion_of_comp_eq_id (Y := S) h _ he
+  have : IsClosedImmersion (LH.one (𝟙 S)).1 := isClosedImmersion_of_comp_eq_id (Y := S) h _ he
   let N : Scheme.{u} := pullback p.1 (LH.one (𝟙 S)).1
   let ιN : N ⟶ G := pullback.fst p.1 (LH.one (𝟙 S)).1
   let nS : N ⟶ S := pullback.snd p.1 (LH.one (𝟙 S)).1
-  haveI : IsClosedImmersion ιN := inferInstance
-  haveI : IsProper nS := inferInstance
+  have : IsClosedImmersion ιN := inferInstance
+  have : IsProper nS := inferInstance
   have hpg : p.1 ≫ h = g := p.2
   have hιg : ιN ≫ g = nS := by
     rw [← hpg, ← Category.assoc, pullback.condition, Category.assoc, he, Category.comp_id]
@@ -1725,8 +1722,8 @@ theorem main : IsIso p.1 := by
     obtain ⟨P₀, hP₀⟩ := (factors_iff (𝟙 S) x₀).mpr hx₀
     exact ⟨⟨P₀, by rw [← hιg, ← Category.assoc, hP₀]; exact x₀.2⟩⟩
 
-  haveI : LocallyOfFiniteType nS := inferInstance
-  haveI : JacobsonSpace N := LocallyOfFiniteType.jacobsonSpace (Y := S) nS
+  have : LocallyOfFiniteType nS := inferInstance
+  have : JacobsonSpace N := LocallyOfFiniteType.jacobsonSpace (Y := S) nS
   have hclosed : (closedPoints N).Subsingleton := by
     intro a ha b hb
     have := congrArg (fun q => ((pointEquivClosedPoint nS) q).1)
@@ -1737,10 +1734,10 @@ theorem main : IsIso p.1 := by
     rw [← Set.univ_subset_iff, ← closure_closedPoints, closure_subset_iff_isClosed,
       ← (closedPoints N).biUnion_of_singleton]
     exact hfin.isClosed_biUnion fun _ ↦ id
-  haveI : Finite N := Set.finite_univ_iff.mp (hcl ▸ hfin)
-  haveI : LocallyQuasiFinite nS := .of_finite_preimage_singleton nS fun _ => Set.toFinite _
-  haveI : IsFinite nS := IsFinite.of_isProper_of_locallyQuasiFinite nS
-  haveI : IsFinite (ιN ≫ g) := by rw [hιg]; infer_instance
+  have : Finite N := Set.finite_univ_iff.mp (hcl ▸ hfin)
+  have : LocallyQuasiFinite nS := .of_finite_preimage_singleton nS fun _ => Set.toFinite _
+  have : IsFinite nS := IsFinite.of_isProper_of_locallyQuasiFinite nS
+  have : IsFinite (ιN ≫ g) := by rw [hιg]; infer_instance
 
   have hone' : ∀ {T : Scheme.{u}} (t : T ⟶ S), ∃ P₀ : T ⟶ N, P₀ ≫ ιN = (LG.one t).1 := by
     intro T t
@@ -1753,14 +1750,14 @@ theorem main : IsIso p.1 := by
     constructor
     · rw [hp, hP, hQ, LH.one_mul]
     · rw [factors_iff, comp_inv LG LH p hp, hP]
-      letI := LH.pointGroup t
+      let := LH.pointGroup t
       exact inv_one
   obtain ⟨A, _, _, hAfin, -, j, e, hjiso, hjstr, -, hebij, -, -⟩ :=
     RelativeGroupLaw.exists_hopfAlgebra_iso_of_isClosedImmersion_of_isFinite_of_subgroup LG
       (fun t x y => hcG t x y) ιN hone' hmul'
-  haveI : Module.Finite k A := hAfin
-  haveI : Algebra.FiniteType k A := inferInstance
-  haveI : _root_.IsReduced A := HopfAlgebra.isReduced_of_finiteType_of_charZero k A
+  have : Module.Finite k A := hAfin
+  have : Algebra.FiniteType k A := inferInstance
+  have : _root_.IsReduced A := HopfAlgebra.isReduced_of_finiteType_of_charZero k A
 
   have hs1 : Spec.map (CommRingCat.ofHom (algebraMap k k)) = 𝟙 S := by
     rw [Algebra.algebraMap_self, CommRingCat.ofHom_id]; exact Spec.map_id _
@@ -1779,13 +1776,13 @@ theorem main : IsIso p.1 := by
     exact ⟨φ.ofConv⟩
   have hAk : Function.Bijective (algebraMap k A) := algebraMap_bijective_of_subsingleton_algHom hA1 hA2
 
-  haveI : IsIso (Spec.map (CommRingCat.ofHom (algebraMap k A))) := by
+  have : IsIso (Spec.map (CommRingCat.ofHom (algebraMap k A))) := by
     have : IsIso (CommRingCat.ofHom (algebraMap k A)) := by
       apply (ConcreteCategory.isIso_iff_bijective _).mpr
       exact hAk
     infer_instance
-  haveI : IsIso j := hjiso
-  haveI : IsIso nS := by
+  have : IsIso j := hjiso
+  have : IsIso nS := by
     have e1 : j ≫ nS = Spec.map (CommRingCat.ofHom (algebraMap k A)) := by rw [← hjstr, hιg]
     have e2 : nS = inv j ≫ Spec.map (CommRingCat.ofHom (algebraMap k A)) := by
       rw [← e1, IsIso.inv_hom_id_assoc]
@@ -1802,7 +1799,7 @@ theorem main : IsIso p.1 := by
     have h3 : P₀ = O₀ := by rw [← cancel_mono nS, h1, h2]
     apply Subtype.ext
     rw [← hP₀, h3, hO₀]
-  haveI : Mono p.1 := by
+  have : Mono p.1 := by
     refine ⟨fun {T} a b hab => ?_⟩
     let t : T ⟶ S := a ≫ g
     let xa : SchemeHomOver t g := ⟨a, rfl⟩
@@ -1810,8 +1807,8 @@ theorem main : IsIso p.1 := by
       show b ≫ g = a ≫ g
       rw [← hpg, ← Category.assoc, ← hab, Category.assoc]⟩
     have hpx : NeronModelInfra.schemeHomOverComp xa p = NeronModelInfra.schemeHomOverComp xb p := Subtype.ext hab
-    letI := LG.pointGroup t
-    letI := LH.pointGroup t
+    let := LG.pointGroup t
+    let := LH.pointGroup t
     have hd : NeronModelInfra.schemeHomOverComp (xa * xb⁻¹) p = LH.one t := by
       show NeronModelInfra.schemeHomOverComp (LG.mul t xa (LG.inv t xb)) p = LH.one t
       rw [hp, comp_inv LG LH p hp, hpx]
@@ -1822,10 +1819,10 @@ theorem main : IsIso p.1 := by
       rw [← mul_inv_eq_one]
       exact h'
     exact congrArg Subtype.val hab'
-  haveI : IsClosedImmersion p.1 := (IsClosedImmersion.iff_isProper_and_mono p.1).mpr ⟨inferInstance, inferInstance⟩
+  have : IsClosedImmersion p.1 := (IsClosedImmersion.iff_isProper_and_mono p.1).mpr ⟨inferInstance, inferInstance⟩
 
-  haveI : JacobsonSpace H := LocallyOfFiniteType.jacobsonSpace (Y := S) h
-  haveI : Surjective p.1 := by
+  have : JacobsonSpace H := LocallyOfFiniteType.jacobsonSpace (Y := S) h
+  have : Surjective p.1 := by
     refine ⟨fun y => ?_⟩
     have hsub : closedPoints H ⊆ Set.range p.1 := by
       intro y hy

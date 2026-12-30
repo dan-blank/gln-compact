@@ -1,8 +1,4 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.OrderedAffineCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.CoverComap
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.CochainPullback
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Deformations.CechPicardObstruction
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
@@ -41,8 +37,8 @@ theorem solution
         δ ∈ Ideal.map (algebraMap B₁ Γ(X, U)) (LinearMap.range ι)) →
         ∃ w : Module.Dual k V →ₗ[k] (OModulePresheaf.unit fk).obj W, IsFibreReading V ι f fk i U W hW δ w) := by
   classical
-  letI instU : Algebra B₁ Γ(X, U) := Scheme.TwoAffineOpenCover.algebraOfHom f U
-  letI instW : Algebra k Γ(Xk, W) := Scheme.TwoAffineOpenCover.algebraOfHom fk W
+  let instU : Algebra B₁ Γ(X, U) := Scheme.TwoAffineOpenCover.algebraOfHom f U
+  let instW : Algebra k Γ(Xk, W) := Scheme.TwoAffineOpenCover.algebraOfHom fk W
 
   let ρ : Γ(X, U) → (OModulePresheaf.unit fk).obj W := fun x =>
     (OModulePresheaf.unit fk).res hW (show (OModulePresheaf.unit fk).obj (i ⁻¹ᵁ U) from (i.app U).hom x)
@@ -96,7 +92,7 @@ theorem solution
       exact (LinearMap.map_neg _ _).symm
 
   · rintro δ w U' W' hU' hW'W hW' ⟨n, v, s, h₁, hw₁⟩
-    letI instU' : Algebra B₁ Γ(X, U') := Scheme.TwoAffineOpenCover.algebraOfHom f U'
+    let instU' : Algebra B₁ Γ(X, U') := Scheme.TwoAffineOpenCover.algebraOfHom f U'
     refine ⟨n, v, fun j => (X.presheaf.map (homOfLE hU').op).hom (s j), ?_, ?_⟩
     · rw [← h₁, map_sum]
       refine Finset.sum_congr rfl fun j _ => ?_

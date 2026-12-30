@@ -37,7 +37,6 @@ theorem map_nsmul (hr : 0 < r) (m : ℕ) (w : V) (hm : ‖((m : ℕ) : ℝ) • 
       refine lt_of_le_of_lt ?_ hm
       rw [norm_smul, norm_smul, Real.norm_of_nonneg (by positivity), Real.norm_of_nonneg (by positivity)]
       gcongr
-      push_cast
       linarith
     have hsplit : (((m + 1 : ℕ) : ℝ)) • w = ((m : ℕ) : ℝ) • w + w := by
       push_cast; rw [add_smul, one_smul]

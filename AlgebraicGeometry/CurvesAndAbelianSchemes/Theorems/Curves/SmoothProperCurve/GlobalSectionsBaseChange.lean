@@ -1,6 +1,5 @@
 import Mathlib.Algebra.Module.Projective
 import Mathlib.RingTheory.Nilpotent.Defs
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.CoherentBaseChange
 import Mathlib.Algebra.Module.FinitePresentation
 import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.LinearAlgebra.Dimension.RankNullity
@@ -20,12 +19,8 @@ import Mathlib.RingTheory.Localization.Ideal
 import Mathlib.RingTheory.Localization.BaseChange
 import Mathlib.RingTheory.Nilpotent.Lemmas
 import Mathlib.RingTheory.Noetherian.Basic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoChartCech
 import Mathlib.LinearAlgebra.Dimension.Finrank
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoAffineOpenCover
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.TwoAffineOpenCover.ToH0Bijective
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.TwoAffineOpenCover.StructureSheafBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.HomologicalAlgebra.TwoChartCech.TwoTermComplexBaseChange
 import Mathlib.RingTheory.LocalProperties.Exactness
 import Mathlib.Algebra.Module.LocalizedModule.Basic
@@ -36,7 +31,6 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 import Mathlib.RingTheory.OrzechProperty
 import Mathlib.LinearAlgebra.TensorProduct.Prod
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Schemes.SmoothProperCurveFiniteMap
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.HomologicalAlgebra.TwoChartCech.FiniteH1
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.HomologicalAlgebra.TwoChartCech.FiniteH0
 import Mathlib.RingTheory.Adjoin.Polynomial.Basic
 import Mathlib.AlgebraicGeometry.Properties
@@ -46,8 +40,6 @@ import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
 import Mathlib.RingTheory.Flat.Basic
 import Mathlib.LinearAlgebra.TensorProduct.Tower
 import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.MappingProperty
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Schemes.SmoothProperCurve
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.TwoAffineOpenCover.CechDifferentialRankAlgebraicallyClosed
 section
@@ -163,7 +155,7 @@ theorem exists_basis_one_tmul [Module.Finite R M] (𝔭 : PrimeSpectrum R) :
       ∀ i, b i = (1 : κ 𝔭) ⊗ₜ[R] m i := by
   obtain ⟨ι, a, -, haspan, hli⟩ :=
     exists_linearIndependent' (κ 𝔭) (fun x : M => (1 : κ 𝔭) ⊗ₜ[R] x)
-  haveI : Finite ι := hli.finite_of_isNoetherian
+  have : Finite ι := hli.finite_of_isNoetherian
   let _ : Fintype ι := Fintype.ofFinite ι
   refine ⟨ι, inferInstance, a, Module.Basis.mk hli ?_, fun i => ?_⟩
   · rw [haspan, span_one_tmul_eq_top]
@@ -221,11 +213,11 @@ theorem baseChange_injective_of_le [Module.Finite R M] {e : ℕ}
     rw [← LinearMap.range_eq_top, ← LinearMap.exact_iff.mp hexact, LinearMap.ker_eq_top]
     ext x
     exact hsub.elim _ _
-  haveI : Nontrivial R := by
+  have : Nontrivial R := by
     by_contra hR
     rw [not_nontrivial_iff_subsingleton] at hR
     exact (inferInstance : IsEmpty (PrimeSpectrum R)).false 𝔮
-  haveI : StrongRankCondition R := commRing_strongRankCondition R
+  have : StrongRankCondition R := commRing_strongRankCondition R
   have hdom : Module.finrank (κ 𝔮) (κ 𝔮 ⊗[R] (ι → R)) = e := by
     rw [Module.finrank_baseChange, Module.finrank_fintype_fun_eq_card,
       ← hconst 𝔭, Module.finrank_eq_card_basis b]
@@ -328,7 +320,7 @@ theorem projective_of_isReduced_of_finrank_const [IsReduced R] [Module.FinitePre
     {e : ℕ} (hconst : ∀ 𝔮 : PrimeSpectrum R, Module.finrank (κ 𝔮) (κ 𝔮 ⊗[R] M) = e) :
     Module.Projective R M := by
   refine Module.projective_of_localization_maximal (fun I hI => ?_)
-  haveI := free_localizedModule_of_isReduced hconst ⟨I, hI.isPrime⟩
+  have := free_localizedModule_of_isReduced hconst ⟨I, hI.isPrime⟩
   exact Module.Projective.of_free
 
 end FittingFree
@@ -412,9 +404,9 @@ p2m_export "CoherentBaseChange.TwoTermComplex" "finrank_residue_tensor_coker"
 
 private theorem _root_.CoherentBaseChange.TwoTermComplex.fibreH1_eq_of_fibreH0_const {c : ℕ} (h0 : ∀ 𝔭, G.fibreH0 𝔭 = c)
     (𝔭 𝔮 : PrimeSpectrum R) : G.fibreH1 𝔭 = G.fibreH1 𝔮 := by
-  haveI : Nontrivial R :=
+  have : Nontrivial R :=
     ⟨0, 1, fun h01 => 𝔭.isPrime.ne_top ((Ideal.eq_top_iff_one _).mpr (h01 ▸ 𝔭.asIdeal.zero_mem))⟩
-  haveI : StrongRankCondition R := commRing_strongRankCondition R
+  have : StrongRankCondition R := commRing_strongRankCondition R
   have h𝔭 := G.fibre_euler 𝔭
   have h𝔮 := G.fibre_euler 𝔮
   rw [h0 𝔭] at h𝔭
@@ -427,7 +419,7 @@ private theorem _root_.CoherentBaseChange.TwoTermComplex.projective_coker_of_isR
     (h0 : ∀ 𝔭, G.fibreH0 𝔭 = c) : Module.Projective R G.coker := by
   refine Module.projective_of_localization_maximal (fun I hI => ?_)
   let 𝔪 : PrimeSpectrum R := ⟨I, hI.isPrime⟩
-  haveI := free_localizedModule_of_isReduced (M := G.coker) (e := G.fibreH1 𝔪)
+  have := free_localizedModule_of_isReduced (M := G.coker) (e := G.fibreH1 𝔪)
     (fun 𝔮 => by rw [G.finrank_residue_tensor_coker, G.fibreH1_eq_of_fibreH0_const h0 𝔮 𝔪]) 𝔪
   exact Module.Projective.of_free
 
@@ -455,7 +447,7 @@ p2m_export "CoherentBaseChange.TwoTermComplex" "exists_retraction_range"
 
 private theorem _root_.CoherentBaseChange.TwoTermComplex.projective_range_of_isReduced_of_fibreH0_const [IsReduced R] {c : ℕ}
     (h0 : ∀ 𝔭, G.fibreH0 𝔭 = c) : Module.Projective R (LinearMap.range G.d) := by
-  haveI := G.projective_coker_of_isReduced_of_fibreH0_const h0
+  have := G.projective_coker_of_isReduced_of_fibreH0_const h0
   obtain ⟨r, hr⟩ := G.exists_retraction_range
   exact Module.Projective.of_split (LinearMap.range G.d).subtype r hr
 
@@ -463,7 +455,7 @@ p2m_export "CoherentBaseChange.TwoTermComplex" "projective_range_of_isReduced_of
 
 private theorem _root_.CoherentBaseChange.TwoTermComplex.projective_ker_of_isReduced_impl [IsReduced R] {c : ℕ}
     (h0 : ∀ 𝔭, G.fibreH0 𝔭 = c) : Module.Projective R (LinearMap.ker G.d) := by
-  haveI := G.projective_range_of_isReduced_of_fibreH0_const h0
+  have := G.projective_range_of_isReduced_of_fibreH0_const h0
   rw [← LinearMap.ker_rangeRestrict]
   exact projective_ker_of_surjective_of_projective G.d.rangeRestrict
     (LinearMap.surjective_rangeRestrict G.d)
@@ -476,8 +468,8 @@ theorem kerBaseChangeHom_eq (A : Type w) [CommRing A] [Algebra R A] :
 private theorem _root_.CoherentBaseChange.TwoTermComplex.kerBaseChangeHom_bijective_of_isReduced_impl [IsReduced R] {c : ℕ}
     (h0 : ∀ 𝔭, G.fibreH0 𝔭 = c) (A : Type w) [CommRing A] [Algebra R A] :
     Function.Bijective (G.kerBaseChangeHom A) := by
-  haveI := G.projective_coker_of_isReduced_of_fibreH0_const h0
-  haveI := G.projective_range_of_isReduced_of_fibreH0_const h0
+  have := G.projective_coker_of_isReduced_of_fibreH0_const h0
+  have := G.projective_range_of_isReduced_of_fibreH0_const h0
   set d' := G.d.rangeRestrict with hd'
   set ι := (LinearMap.range G.d).subtype with hι
   have hfac : G.d = ι ∘ₗ d' := (LinearMap.subtype_comp_codRestrict _ _ _).symm
@@ -734,14 +726,14 @@ variable {R : Type u} [CommRing R] {X : Scheme.{u}} (c : X ⟶ Spec (.of R))
 theorem specMap_algebraMap_eq' (U : X.Opens) (hU : IsAffineOpen U) :
     letI := algebraOfHom c U
     Spec.map (CommRingCat.ofHom (algebraMap R Γ(X, U))) = hU.fromSpec ≫ c := by
-  letI := algebraOfHom c U
+  let := algebraOfHom c U
   have halg : (algebraMap R Γ(X, U)) = ((Scheme.ΓSpecIso (.of R)).inv ≫ c.appLE ⊤ U le_top).hom := rfl
   rw [halg, CommRingCat.ofHom_hom, Spec.map_comp, ← Scheme.isoSpec_Spec_inv, ← IsAffineOpen.fromSpec_top,
     IsAffineOpen.SpecMap_appLE_fromSpec c (isAffineOpen_top (Spec (.of R))) hU (le_top : U ≤ c ⁻¹ᵁ ⊤)]
 
 theorem flat_sections [Flat c] (U : X.Opens) (hU : IsAffineOpen U) :
     letI := algebraOfHom c U; Module.Flat R Γ(X, U) := by
-  letI := algebraOfHom c U
+  let := algebraOfHom c U
   have hflat : Flat (Spec.map (CommRingCat.ofHom (algebraMap R Γ(X, U)))) := by
     rw [specMap_algebraMap_eq' c U hU]; infer_instance
   exact (HasRingHomProperty.Spec_iff (P := @Flat)).mp hflat
@@ -771,7 +763,7 @@ theorem bijective_algebraMap_of_finrank_eq_one {B : Type u} [CommRing B] [Algebr
     Function.Bijective (algebraMap R B) := by
   classical
   let κ := IsLocalRing.ResidueField R
-  haveI : Nontrivial (κ ⊗[R] B) := Module.nontrivial_of_finrank_pos (R := κ) (by rw [h1]; exact Nat.one_pos)
+  have : Nontrivial (κ ⊗[R] B) := Module.nontrivial_of_finrank_pos (R := κ) (by rw [h1]; exact Nat.one_pos)
   have hne : ((1 : κ) ⊗ₜ[R] (1 : B)) ≠ 0 := by rw [← Algebra.TensorProduct.one_def]; exact one_ne_zero
   let b : Module.Basis Unit κ (κ ⊗[R] B) := FiniteDimensional.basisSingleton Unit h1 _ hne
   have hspan : Submodule.span R (Set.range fun _ : Unit => (1 : B)) = ⊤ :=
@@ -805,10 +797,10 @@ theorem bijective_algebraMap_of_forall_finrank_eq_one {B : Type u} [CommRing B] 
   intro P hP
   let R' := Localization.AtPrime P
 
-  haveI : Module.Finite R' (R' ⊗[R] B) := inferInstance
-  haveI : Module.Projective R' (R' ⊗[R] B) := inferInstance
-  haveI : Module.Flat R' (R' ⊗[R] B) := inferInstance
-  haveI : Module.Free R' (R' ⊗[R] B) := Module.free_of_flat_of_isLocalRing
+  have : Module.Finite R' (R' ⊗[R] B) := inferInstance
+  have : Module.Projective R' (R' ⊗[R] B) := inferInstance
+  have : Module.Flat R' (R' ⊗[R] B) := inferInstance
+  have : Module.Free R' (R' ⊗[R] B) := Module.free_of_flat_of_isLocalRing
   have hdim : Module.finrank (IsLocalRing.ResidueField R') ((IsLocalRing.ResidueField R') ⊗[R'] (R' ⊗[R] B)) = 1 := by
     rw [(TensorProduct.AlgebraTensorModule.cancelBaseChange R R' (IsLocalRing.ResidueField R')
       (IsLocalRing.ResidueField R') B).finrank_eq]
@@ -841,25 +833,25 @@ theorem bijective_algebraMap_sections_baseChange_of_isReduced'
     letI := algebraOfHom (Limits.pullback.snd c (specMap R A)) ⊤
     Function.Bijective (algebraMap A Γ(Limits.pullback c (specMap R A), ⊤)) := by
   classical
-  letI instA := algebraOfHom (Limits.pullback.snd c (specMap R A)) ⊤
+  let instA := algebraOfHom (Limits.pullback.snd c (specMap R A)) ⊤
 
   set S := 𝒱.structureSheafSections c with hS
-  haveI : Module.Flat R (𝒱.cover c).A0 := flat_sections c 𝒱.U0 𝒱.isAffineOpen_U0
-  haveI : Module.Flat R (𝒱.cover c).A1 := flat_sections c 𝒱.U1 𝒱.isAffineOpen_U1
-  haveI : Module.Flat R (𝒱.cover c).A01 := flat_sections c (𝒱.U0 ⊓ 𝒱.U1) 𝒱.isAffineOpen_inf
-  haveI : Module.Flat R (S.M0 × S.M1) := flat_prod'
-  haveI : Module.Flat R S.M01 := inferInstanceAs (Module.Flat R (𝒱.cover c).A01)
-  haveI : Module.Finite R (LinearMap.ker S.cechDiff) := hfin.1
-  haveI : Module.Finite R (S.M01 ⧸ LinearMap.range S.cechDiff) := hfin.2
+  have : Module.Flat R (𝒱.cover c).A0 := flat_sections c 𝒱.U0 𝒱.isAffineOpen_U0
+  have : Module.Flat R (𝒱.cover c).A1 := flat_sections c 𝒱.U1 𝒱.isAffineOpen_U1
+  have : Module.Flat R (𝒱.cover c).A01 := flat_sections c (𝒱.U0 ⊓ 𝒱.U1) 𝒱.isAffineOpen_inf
+  have : Module.Flat R (S.M0 × S.M1) := flat_prod'
+  have : Module.Flat R S.M01 := inferInstanceAs (Module.Flat R (𝒱.cover c).A01)
+  have : Module.Finite R (LinearMap.ker S.cechDiff) := hfin.1
+  have : Module.Finite R (S.M01 ⧸ LinearMap.range S.cechDiff) := hfin.2
   obtain ⟨G, ι0, ι1, comm, hG⟩ := TwoChartCech.exists_twoTermComplex_kerMapBaseChange_bijective S.cechDiff
   obtain ⟨hproj, hbc, hrank⟩ :=
     TwoChartCech.projective_ker_of_isReduced_of_kerMapBaseChange_bijective G ι0 ι1 comm hG (n := 1)
       (fun 𝔭 => hH0 𝔭.asIdeal.ResidueField)
 
-  letI instB := algebraOfHom c ⊤
+  let instB := algebraOfHom c ⊤
   let eB : Γ(X, ⊤) ≃ₗ[R] S.H0 := LinearEquiv.ofBijective (𝒱.toH0 c) (toH0_bijective 𝒱 c)
-  haveI : Module.Finite R Γ(X, ⊤) := Module.Finite.equiv eB.symm
-  haveI : Module.Projective R Γ(X, ⊤) := Module.Projective.of_equiv eB.symm
+  have : Module.Finite R Γ(X, ⊤) := Module.Finite.equiv eB.symm
+  have : Module.Projective R Γ(X, ⊤) := Module.Projective.of_equiv eB.symm
 
   have hdim : ∀ 𝔭 : PrimeSpectrum R,
       Module.finrank 𝔭.asIdeal.ResidueField (𝔭.asIdeal.ResidueField ⊗[R] Γ(X, ⊤)) = 1 := by
@@ -912,9 +904,9 @@ theorem bijective_algebraMap_sections_baseChange_of_isReduced'
           (algebraMap A Γ(Limits.pullback c (specMap R A), ⊤) a))
         = eH0 (TwoChartCech.kerBaseChangeHom S.cechDiff A (ι a)) := by
     intro a
-    letI := algebraOfHom (Limits.pullback.snd c (specMap R A)) ⊤
-    letI := algebraOfHom (Limits.pullback.snd c (specMap R A)) (𝒱.pullback c A).U0
-    letI := algebraOfHom (Limits.pullback.snd c (specMap R A)) (𝒱.pullback c A).U1
+    let := algebraOfHom (Limits.pullback.snd c (specMap R A)) ⊤
+    let := algebraOfHom (Limits.pullback.snd c (specMap R A)) (𝒱.pullback c A).U0
+    let := algebraOfHom (Limits.pullback.snd c (specMap R A)) (𝒱.pullback c A).U1
     apply Subtype.ext
     rw [heH0, toH0_apply_coe, TwoChartCech.kerBaseChangeHom_apply_coe]
     show _ = (e0 (TensorProduct.prodRight R A A _ _ (((LinearMap.ker S.cechDiff).subtype.baseChange A) (a ⊗ₜ[R] u))).1,
@@ -1008,7 +1000,7 @@ theorem exists_pow_mul_eq_res {U W : X.Opens} (hU : IsAffineOpen U) (f : Γ(X, U
     ∃ (x : Γ(X, U)) (n : ℕ), res (hW.le.trans (X.basicOpen_le f)) f ^ n * m
       = res (hW.le.trans (X.basicOpen_le f)) x := by
   subst hW
-  haveI := hU.isLocalization_basicOpen f
+  have := hU.isLocalization_basicOpen f
   obtain ⟨⟨x, ⟨_, n, rfl⟩⟩, h⟩ := IsLocalization.surj (Submonoid.powers f) m
   refine ⟨x, n, ?_⟩
 
@@ -1020,7 +1012,7 @@ theorem exists_pow_mul_eq_zero {U W : X.Opens} (hU : IsAffineOpen U) (f : Γ(X, 
     (x : Γ(X, U)) (hx : res (hW.le.trans (X.basicOpen_le f)) x = 0) :
     ∃ n : ℕ, f ^ n * x = 0 := by
   subst hW
-  haveI := hU.isLocalization_basicOpen f
+  have := hU.isLocalization_basicOpen f
   have hx' : algebraMap Γ(X, U) Γ(X, X.basicOpen f) x = 0 := hx
   rw [IsLocalization.map_eq_zero_iff (Submonoid.powers f)] at hx'
   obtain ⟨⟨_, n, rfl⟩, hn⟩ := hx'
@@ -1029,8 +1021,8 @@ theorem exists_pow_mul_eq_zero {U W : X.Opens} (hU : IsAffineOpen U) (f : Γ(X, 
 theorem finite_adjoin_of_aeval_finite {R : Type u} [CommRing R] {A : Type u} [CommRing A] [Algebra R A] (f : A)
     (h : (Polynomial.aeval f : Polynomial R →ₐ[R] A).toRingHom.Finite) :
     Module.Finite (Algebra.adjoin R ({f} : Set A)) A := by
-  letI : Algebra (Polynomial R) A := (Polynomial.aeval f : Polynomial R →ₐ[R] A).toRingHom.toAlgebra
-  haveI : Module.Finite (Polynomial R) A := h
+  let : Algebra (Polynomial R) A := (Polynomial.aeval f : Polynomial R →ₐ[R] A).toRingHom.toAlgebra
+  have : Module.Finite (Polynomial R) A := h
   obtain ⟨s, hs⟩ := Module.finite_def.mp (inferInstance : Module.Finite (Polynomial R) A)
   refine Module.finite_def.mpr ⟨s, ?_⟩
   rw [eq_top_iff]
@@ -1286,14 +1278,14 @@ theorem finrank_ker_eq_one_of_isAlgClosed
     [Module.Finite L (LinearMap.ker ((𝒱.structureSheafSections c).cechDiff.baseChange L))] :
     Module.finrank L (LinearMap.ker ((𝒱.structureSheafSections c).cechDiff.baseChange L)) = 1 := by
   obtain ⟨e0, e1, e01, eH0, eH1, -, -, -, -, -⟩ := exists_baseChangeIsos_structureSheaf 𝒱 c L
-  letI := algebraOfHom (Limits.pullback.snd c (specMap R L)) ⊤
+  let := algebraOfHom (Limits.pullback.snd c (specMap R L)) ⊤
   have hT := toH0_bijective (𝒱.pullback c L) (Limits.pullback.snd c (specMap R L))
 
   let e : Γ(Limits.pullback c (specMap R L), ⊤) ≃ₗ[L]
       LinearMap.ker ((𝒱.structureSheafSections c).cechDiff.baseChange L) :=
     (LinearEquiv.ofBijective _ hT).trans eH0.symm
-  haveI : Module.Finite L Γ(Limits.pullback c (specMap R L), ⊤) := Module.Finite.equiv e.symm
-  haveI : Algebra.IsIntegral L Γ(Limits.pullback c (specMap R L), ⊤) := Algebra.IsIntegral.of_finite L _
+  have : Module.Finite L Γ(Limits.pullback c (specMap R L), ⊤) := Module.Finite.equiv e.symm
+  have : Algebra.IsIntegral L Γ(Limits.pullback c (specMap R L), ⊤) := Algebra.IsIntegral.of_finite L _
   have hbij : Function.Bijective (algebraMap L Γ(Limits.pullback c (specMap R L), ⊤)) :=
     IsAlgClosed.algebraMap_bijective_of_isIntegral
   let eL : L ≃ₗ[L] Γ(Limits.pullback c (specMap R L), ⊤) :=
@@ -1310,8 +1302,8 @@ theorem _root_.FermatProofs.S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_finran
     (K : Type u) [Field K] [Algebra R K] :
     Module.finrank K (LinearMap.ker ((𝒱.structureSheafSections c).cechDiff.baseChange K)) = 1 := by
   let L := AlgebraicClosure K
-  haveI := hint L
-  haveI := hfin L
+  have := hint L
+  have := hfin L
   rw [TwoChartCech.finrank_ker_baseChange_eq _ K L]
   exact finrank_ker_eq_one_of_isAlgClosed 𝒱 c L
 

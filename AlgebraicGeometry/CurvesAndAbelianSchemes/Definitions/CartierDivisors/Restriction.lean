@@ -174,7 +174,7 @@ variable [IsSeparated f] (hg : gV ≫ V.ι = g)
 
 @[simp] lemma extendAlong_restrictAlong (D : RelEffCartierDiv f r g) (hD : D.SupportedIn U) :
     extendAlong f r V U hUV gV g hg (restrictAlong f r V U hUV gV g hg D hD) = D := by
-  haveI := isIso_pullback_snd_resProdMap f r V U hUV gV g hg D hD
+  have := isIso_pullback_snd_resProdMap f r V U hUV gV g hg D hD
   refine RelEffCartierDiv.ext ?_
   rw [extendAlong_I, restrictAlong_I, ← Scheme.IdealSheafData.comapIso_hom_fst, Category.assoc,
     pullback.condition, ← Category.assoc, Scheme.Hom.ker_comp_of_isIso,
@@ -190,7 +190,7 @@ variable [IsSeparated f] (hg : gV ≫ V.ι = g)
 
   have hfst : pullback.fst j h = pullback.snd j h ≫ D'.I.subschemeι :=
     (cancel_mono j).mp (by rw [Category.assoc, pullback.condition])
-  haveI : IsIso (pullback.snd j h) := by
+  have : IsIso (pullback.snd j h) := by
     apply isIso_of_isOpenImmersion_of_opensRange_eq_top
     ext1
     rw [Scheme.Hom.coe_opensRange, TopologicalSpace.Opens.coe_top, Scheme.Pullback.range_snd,

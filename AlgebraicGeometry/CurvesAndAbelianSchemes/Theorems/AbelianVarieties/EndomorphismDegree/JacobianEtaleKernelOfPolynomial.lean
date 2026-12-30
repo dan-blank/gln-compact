@@ -1,10 +1,6 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.EndomorphismExtension
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.EndomorphismDegree
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.MultiplicationMap.JacobianUnramifiedOfUnit
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_etale_endKerStr_endAeval_of_map_maximalIdeal_le_sq
 
@@ -36,7 +32,7 @@ theorem formallyUnramified_of_forall_derivation_eq_zero [Algebra.EssFiniteType R
     exact (LinearEquiv.map_eq_zero_iff _).mp h
 
   have key : (m • ⊤ : Submodule S Ω[S⁄R]) = ⊤ := by
-    letI : Field (S ⧸ m) := Ideal.Quotient.field m
+    let : Field (S ⧸ m) := Ideal.Quotient.field m
     rw [← Submodule.Quotient.subsingleton_iff]
     refine ⟨fun a b => ?_⟩
     rw [← sub_eq_zero, ← Module.forall_dual_apply_eq_zero_iff (S ⧸ m)]
@@ -265,12 +261,12 @@ def fixSub {M : Type*} [Group M] (F : M →* M) : Subgroup M where
   carrier := {u | F u = u}
   mul_mem' := by
     intro a b ha hb
-    simp only [Set.mem_setOf_eq] at ha hb ⊢
+    simp only [Set.mem_ofPred_eq] at ha hb ⊢
     rw [map_mul, ha, hb]
   one_mem' := map_one F
   inv_mem' := by
     intro a ha
-    simp only [Set.mem_setOf_eq] at ha ⊢
+    simp only [Set.mem_ofPred_eq] at ha ⊢
     rw [map_inv, ha]
 
 def pullHom (L : RelativeGroupLaw K f) (hc : L.IsCommutative) {T T' : Scheme.{u}}
@@ -293,7 +289,7 @@ theorem pullHom_apply_coe (L : RelativeGroupLaw K f) (hc : L.IsCommutative) {T T
 theorem pow_eq_nsmul (L : RelativeGroupLaw K f) (hc : L.IsCommutative) {T : Scheme.{u}}
     (t : T ⟶ Spec (CommRingCat.of K)) (x : SchemeHomOver t f) (n : ℕ) :
     (letI := L.pointCommGroup hc t; x ^ n) = L.nsmul t n x := by
-  letI := L.pointCommGroup hc t
+  let := L.pointCommGroup hc t
   induction n with
   | zero => rfl
   | succ n ih => rw [pow_succ, ih]; rfl
@@ -303,8 +299,8 @@ theorem ρ_comp_eq_of_endAeval (L : RelativeGroupLaw K f) (hc : L.IsCommutative)
     (G : Polynomial ℤ) (hG : ((G.coeff 0 : ℤ) : K) ≠ 0) (v : SchemeHomOver (pε K) f)
     (hv : ρ K ≫ v.1 ≫ (L.endAeval hc π G).1 = v.1 ≫ (L.endAeval hc π G).1) :
     ρ K ≫ v.1 = v.1 := by
-  letI instE : CommGroup (SchemeHomOver f f) := L.pointCommGroup hc f
-  letI instP : CommGroup (SchemeHomOver (pε K) f) := L.pointCommGroup hc (pε K)
+  let instE : CommGroup (SchemeHomOver f f) := L.pointCommGroup hc f
+  let instP : CommGroup (SchemeHomOver (pε K) f) := L.pointCommGroup hc (pε K)
   let ev : SchemeHomOver f f →* SchemeHomOver (pε K) f := pullHom L hc v.1 v.2
   let Fρ : SchemeHomOver (pε K) f →* SchemeHomOver (pε K) f := pullHom L hc (ρ K) (ρ_comp_pε K)
   let H : Subgroup (SchemeHomOver (pε K) f) := fixSub Fρ
@@ -361,7 +357,7 @@ theorem ρ_comp_eq_of_endAeval (L : RelativeGroupLaw K f) (hc : L.IsCommutative)
     have := (memH _).mp h3
     rwa [hvn] at this
 
-  haveI : FormallyUnramified (L.schemeNsmul n) :=
+  have : FormallyUnramified (L.schemeNsmul n) :=
     RelativeGroupLaw.formallyUnramified_schemeNsmul_of_isUnit_of_isLocalRing L
       (fun t x y => hc t x y) n hn
   exact FormallyUnramified.hom_ext (iε K) (isNilpotent_ker_iε K) (L.schemeNsmul n)
@@ -410,20 +406,20 @@ theorem formallyUnramified_endAeval [IsAlgClosed K] [LocallyOfFiniteType f]
     (G : Polynomial ℤ) (hG : ((G.coeff 0 : ℤ) : K) ≠ 0) :
     FormallyUnramified (L.endAeval hc π G).1 := by
   set β := L.endAeval hc π G with hβdef
-  haveI : LocallyOfFiniteType β.1 := by
+  have : LocallyOfFiniteType β.1 := by
     have : LocallyOfFiniteType (β.1 ≫ f) := by rw [β.2]; infer_instance
     exact locallyOfFiniteType_of_comp β.1 f
   refine ⟨fun {U} hU {V} hV hVU ↦ ?_⟩
-  letI algUV := (β.1.appLE U V hVU).hom.toAlgebra
-  haveI : Algebra.FiniteType Γ(A, U) Γ(A, V) := β.1.finiteType_appLE hU hV hVU
+  let algUV := (β.1.appLE U V hVU).hom.toAlgebra
+  have : Algebra.FiniteType Γ(A, U) Γ(A, V) := β.1.finiteType_appLE hU hV hVU
   change Algebra.FormallyUnramified Γ(A, U) Γ(A, V)
   refine formallyUnramified_of_forall_derivation_eq_zero (fun m hm δ => ?_)
 
-  letI algKV : Algebra K Γ(A, V) := (ιop f V).hom.toAlgebra
-  haveI : Algebra.FiniteType K Γ(A, V) := ιop_finiteType f V hV
-  haveI := hm
-  letI : Field (Γ(A, V) ⧸ m) := Ideal.Quotient.field m
-  haveI : Module.Finite K (Γ(A, V) ⧸ m) := finite_of_finite_type_of_isJacobsonRing K _
+  let algKV : Algebra K Γ(A, V) := (ιop f V).hom.toAlgebra
+  have : Algebra.FiniteType K Γ(A, V) := ιop_finiteType f V hV
+  have := hm
+  let : Field (Γ(A, V) ⧸ m) := Ideal.Quotient.field m
+  have : Module.Finite K (Γ(A, V) ⧸ m) := finite_of_finite_type_of_isJacobsonRing K _
   have hbij := IsAlgClosed.algebraMap_bijective_of_isIntegral (k := K) (K := Γ(A, V) ⧸ m)
   let e : K ≃+* Γ(A, V) ⧸ m := RingEquiv.ofBijective _ hbij
   have he : ∀ c : K, e c = algebraMap K (Γ(A, V) ⧸ m) c := fun _ => rfl
@@ -535,21 +531,21 @@ theorem solution
       IsLocalRing.maximalIdeal (A.presheaf.stalk x) ^ 2)
     (G : Polynomial ℤ) (hG : ((G.coeff 0 : ℤ) : K) ≠ 0) :
     Etale (L.endKerStr (L.endAeval hc π G)) := by
-  haveI := hA.smooth
+  have := hA.smooth
   set β := L.endAeval hc π G with hβdef
-  haveI hβlft : LocallyOfFiniteType β.1 := by
+  have hβlft : LocallyOfFiniteType β.1 := by
     have : LocallyOfFiniteType (β.1 ≫ f) := by rw [β.2]; infer_instance
     exact locallyOfFiniteType_of_comp β.1 f
-  haveI hβfu : FormallyUnramified β.1 := formallyUnramified_endAeval f L hc π hdπ G hG
-  haveI : FormallyUnramified (L.endKerStr β) :=
+  have hβfu : FormallyUnramified β.1 := formallyUnramified_endAeval f L hc π hdπ G hG
+  have : FormallyUnramified (L.endKerStr β) :=
     MorphismProperty.pullback_snd (P := @FormallyUnramified) _ _ hβfu
-  haveI : LocallyOfFiniteType (L.endKerStr β) :=
+  have : LocallyOfFiniteType (L.endKerStr β) :=
     MorphismProperty.pullback_snd (P := @LocallyOfFiniteType) _ _ hβlft
-  haveI : IsLocallyNoetherian (Spec (CommRingCat.of K)) := inferInstance
-  haveI : LocallyOfFinitePresentation (L.endKerStr β) := inferInstance
-  haveI : Subsingleton (Spec (CommRingCat.of K)) :=
+  have : IsLocallyNoetherian (Spec (CommRingCat.of K)) := inferInstance
+  have : LocallyOfFinitePresentation (L.endKerStr β) := inferInstance
+  have : Subsingleton (Spec (CommRingCat.of K)) :=
     inferInstanceAs (Subsingleton (PrimeSpectrum K))
-  haveI : Flat (L.endKerStr β) := inferInstance
+  have : Flat (L.endKerStr β) := inferInstance
   exact Etale.of_formallyUnramified_of_flat _
 end
 end S_GoodReductionJacobian_RelativeGroupLaw_etale_endKerStr_endAeval_of_map_maximalIdeal_le_sq

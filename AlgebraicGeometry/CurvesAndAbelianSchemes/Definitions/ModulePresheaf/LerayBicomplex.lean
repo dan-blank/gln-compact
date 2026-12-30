@@ -1,5 +1,3 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.OrderedAffineCover
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.CoverOfOpen
 
 set_option autoImplicit false
@@ -25,11 +23,11 @@ theorem _root_.AlgebraicGeometry.Scheme.OrderedAffineCover.fiberAffineOpen
   have hpb : IsPullback (V'.homOfLE (inf_le_left : W ⊓ (Opens.map p.base).obj U ≤ W))
       (V'.homOfLE inf_le_right ≫ (p ∣_ U)) (W.ι ≫ p) U.ι :=
     (hpb₁.flip.paste_horiz hpb₂).flip
-  haveI : IsAffine (W : Scheme.{u}) := hW
-  haveI : IsAffine (U : Scheme.{u}) := hU
-  haveI haffSR : IsAffine (pullback ((W.ι ≫ p) ≫ πZ) (U.ι ≫ πZ)) := inferInstance
-  haveI hcl : IsClosedImmersion (pullback.mapDesc (W.ι ≫ p) U.ι πZ) := inferInstance
-  haveI : IsAffine (pullback (W.ι ≫ p) U.ι) :=
+  have : IsAffine (W : Scheme.{u}) := hW
+  have : IsAffine (U : Scheme.{u}) := hU
+  have haffSR : IsAffine (pullback ((W.ι ≫ p) ≫ πZ) (U.ι ≫ πZ)) := inferInstance
+  have hcl : IsClosedImmersion (pullback.mapDesc (W.ι ≫ p) U.ι πZ) := inferInstance
+  have : IsAffine (pullback (W.ι ≫ p) U.ι) :=
     isAffine_of_isAffineHom (pullback.mapDesc (W.ι ≫ p) U.ι πZ)
   exact .of_isIso hpb.isoPullback.hom
 
@@ -111,7 +109,7 @@ theorem horizontalDifferential_apply (a b : ℕ) (f : bicomplexTerm p πZ K K' a
             (inf_le_inf_left _ ((Opens.map p.base).monotone
               (K.inter_le_inter_face στ.1 j)))
             (f ⟨K.face στ.1 j, στ.2⟩) := by
-  letI := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
+  let := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
   simp only [dH, LinearMap.pi_apply, LinearMap.sum_apply]
   exact Finset.sum_congr rfl fun j _ => rfl
 
@@ -122,7 +120,7 @@ theorem horizontalDiff_apply_face (a b : ℕ) (f : bicomplexTerm p πZ K K' a b)
           (V'.presheaf.map (homOfLE (inf_le_inf_left (K'.inter στ.2)
             ((Opens.map p.base).monotone (K.inter_le_inter_face στ.1 j)))).op).hom
             (f ⟨K.face στ.1 j, στ.2⟩) := by
-  letI := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
+  let := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
   simp only [dH, LinearMap.pi_apply, LinearMap.sum_apply]
   exact Finset.sum_congr rfl fun j _ => rfl
 
@@ -134,7 +132,7 @@ theorem verticalDifferential_apply (a b : ℕ) (f : bicomplexTerm p πZ K K' a b
           Scheme.OrderedAffineCoverOf.res (p ≫ πZ)
             (inf_le_inf_right _ (K'.inter_le_inter_face στ.2 j))
             (f ⟨στ.1, K'.face στ.2 j⟩) := by
-  letI := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
+  let := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
   simp only [dV, LinearMap.pi_apply, LinearMap.sum_apply]
   exact Finset.sum_congr rfl fun j _ => rfl
 
@@ -146,7 +144,7 @@ theorem verticalDiff_apply_face (a b : ℕ) (f : bicomplexTerm p πZ K K' a b)
             ((Opens.map p.base).obj (K.inter στ.1))
             (K'.inter_le_inter_face στ.2 j))).op).hom
             (f ⟨στ.1, K'.face στ.2 j⟩) := by
-  letI := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
+  let := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
   simp only [dV, LinearMap.pi_apply, LinearMap.sum_apply]
   exact Finset.sum_congr rfl fun j _ => rfl
 
@@ -217,9 +215,9 @@ def pushOpen (U : Z.Opens) : OModulePresheaf (p ≫ πZ) where
   moduleSections W := Module.compHom _
     (V'.presheaf.map (homOfLE (inf_le_left : W ⊓ (Opens.map p.base).obj U ≤ W)).op).hom
   isScalarTower W := by
-    letI := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ) W
-    letI := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ) (W ⊓ (Opens.map p.base).obj U)
-    letI : Module Γ(V', W) Γ(V', W ⊓ (Opens.map p.base).obj U) := Module.compHom _
+    let := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ) W
+    let := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ) (W ⊓ (Opens.map p.base).obj U)
+    let : Module Γ(V', W) Γ(V', W ⊓ (Opens.map p.base).obj U) := Module.compHom _
       (V'.presheaf.map (homOfLE (inf_le_left : W ⊓ (Opens.map p.base).obj U ≤ W)).op).hom
     refine ⟨fun r a x => ?_⟩
     show (V'.presheaf.map (homOfLE (inf_le_left (b := (Opens.map p.base).obj U))).op).hom
@@ -253,9 +251,9 @@ def pullOpen (W : V'.Opens) : OModulePresheaf πZ where
   moduleSections U := Module.compHom _
     (p.appLE U (W ⊓ (Opens.map p.base).obj U) inf_le_right).hom
   isScalarTower U := by
-    letI := Scheme.OrderedAffineCoverOf.moduleSections πZ U
-    letI := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ) (W ⊓ (Opens.map p.base).obj U)
-    letI : Module Γ(Z, U) Γ(V', W ⊓ (Opens.map p.base).obj U) :=
+    let := Scheme.OrderedAffineCoverOf.moduleSections πZ U
+    let := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ) (W ⊓ (Opens.map p.base).obj U)
+    let : Module Γ(Z, U) Γ(V', W ⊓ (Opens.map p.base).obj U) :=
       Module.compHom _ (p.appLE U (W ⊓ (Opens.map p.base).obj U) inf_le_right).hom
     refine ⟨fun r a x => ?_⟩
 
@@ -291,7 +289,7 @@ theorem relAltCechDifferential_Γsmul (U : Z.Opens) (b : ℕ) (a : Γ(Z, U))
     letI := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
     relAltCechDifferential p πZ K' U b (a • f) = a • relAltCechDifferential p πZ K' U b f := by
 
-  letI := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
+  let := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
   have hstep : ∀ (W₁ W₂ : V'.Opens) (h : W₁ ≤ W₂)
       (e₁ : W₁ ⊓ (Opens.map p.base).obj U ≤ p ⁻¹ᵁ U)
       (e₂ : W₂ ⊓ (Opens.map p.base).obj U ≤ p ⁻¹ᵁ U)
@@ -314,7 +312,7 @@ theorem relAltCechDifferential_Γsmul (U : Z.Opens) (b : ℕ) (a : Γ(Z, U))
 instance relAltC_scalarTower (U : Z.Opens) (b : ℕ) :
     letI := Scheme.OrderedAffineCoverOf.moduleSections πZ U
     IsScalarTower R Γ(Z, U) (relAltC p πZ K' U b) := by
-  letI := Scheme.OrderedAffineCoverOf.moduleSections πZ U
+  let := Scheme.OrderedAffineCoverOf.moduleSections πZ U
   exact ⟨fun r a f => funext fun τ =>
     ((pullOpen p πZ (K'.inter τ)).isScalarTower U).smul_assoc
       r a (f τ)⟩
@@ -338,7 +336,7 @@ theorem relAltCechCoboundaries_Γsmul (U : Z.Opens) (b : ℕ) (a : Γ(Z, U))
       ↥(LinearMap.ker (relAltCechDifferential p πZ K' U b)))
     (hx : x ∈ relAltCechCoboundaries p πZ K' U b) :
     a • x ∈ relAltCechCoboundaries p πZ K' U b := by
-  letI := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
+  let := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
   rcases b with _ | b'
   · exact (Submodule.mem_bot R).mpr (by rw [(Submodule.mem_bot R).mp hx, smul_zero])
   · obtain ⟨y, hy⟩ := hx
@@ -364,8 +362,8 @@ instance relAltH_modΓ (U : Z.Opens) (b : ℕ) :
 instance relAltH_scalarTower (U : Z.Opens) (b : ℕ) :
     letI := Scheme.OrderedAffineCoverOf.moduleSections πZ U
     IsScalarTower R Γ(Z, U) (relAltH p πZ K' U b) := by
-  letI := Scheme.OrderedAffineCoverOf.moduleSections πZ U
-  letI := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
+  let := Scheme.OrderedAffineCoverOf.moduleSections πZ U
+  let := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
   refine ⟨fun r a => Quotient.ind' fun x => congrArg Submodule.Quotient.mk
     (Subtype.ext ?_)⟩
   exact (relAltC_scalarTower p πZ K' U b).smul_assoc r a x.1
@@ -385,7 +383,7 @@ theorem relRes_apply {U U' : Z.Opens} (h : U ≤ U') (b : ℕ) (f : relAltC p π
 theorem relRes_comm {U U' : Z.Opens} (h : U ≤ U') (b : ℕ) :
     letI := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
     relRes p πZ K' h (b + 1) ∘ₗ relAltCechDifferential p πZ K' U' b = relAltCechDifferential p πZ K' U b ∘ₗ relRes p πZ K' h b := by
-  letI := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
+  let := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
   refine LinearMap.ext fun f => funext fun τ => ?_
   rw [LinearMap.comp_apply, LinearMap.comp_apply, relRes_apply, relAltCechDifferential_apply', relAltCechDifferential_apply', map_sum]
   refine Finset.sum_congr rfl fun j _ => ?_
@@ -411,7 +409,7 @@ theorem relAltCechCoboundaries_res_le {U U' : Z.Opens} (h : U ≤ U') (b : ℕ) 
     relAltCechCoboundaries p πZ K' U' b
       ≤ (relAltCechCoboundaries p πZ K' U b).comap
           (relResKer p πZ K' h b) := by
-  letI := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
+  let := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
   rcases b with _ | b'
   · exact bot_le
   · rintro x ⟨y, hy⟩
@@ -434,17 +432,17 @@ def relHPresheaf (b : ℕ) : OModulePresheaf πZ where
     Submodule.mapQ _ _ (relResKer p πZ K' h b) (relAltCechCoboundaries_res_le p πZ K' h b)
   res_smul {U U'} h a z := by
 
-    letI := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
+    let := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
     induction z using Quotient.inductionOn' with | _ x => ?_
     exact congrArg Submodule.Quotient.mk (Subtype.ext (funext fun τ =>
       (pullOpen p πZ (K'.inter τ)).res_smul h a (x.1 τ)))
   res_refl U := by
-    letI := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
+    let := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
     refine LinearMap.ext fun z => z.inductionOn' fun x =>
       congrArg Submodule.Quotient.mk (Subtype.ext (funext fun τ => ?_))
     exact LinearMap.congr_fun ((OModulePresheaf.unit (p ≫ πZ)).res_refl _) (x.1 τ)
   res_comp {U U' U''} h h' := by
-    letI := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
+    let := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
     refine LinearMap.ext fun z => z.inductionOn' fun x =>
       congrArg Submodule.Quotient.mk (Subtype.ext (funext fun τ => ?_))
     exact LinearMap.congr_fun ((OModulePresheaf.unit (p ≫ πZ)).res_comp
@@ -478,7 +476,7 @@ theorem verticalDiff_uncurry (a b : ℕ) :
         (dV p πZ K K' a b x) σ
       = relAltCechDifferential p πZ K' (K.inter σ) b
           (bicomplexTermUncurry p πZ K K' a b x σ) := by
-  letI := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
+  let := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
   intro x σ; funext τ
   simp only [bicomplexTermUncurry, dV, relAltCechDifferential,
     LinearEquiv.coe_mk, LinearMap.coe_mk, AddHom.coe_mk, LinearMap.pi_apply,
@@ -505,7 +503,7 @@ theorem horizontalDiff_uncurry (a b : ℕ) :
         (dH p πZ K K' a b x) τ
       = OModulePresheaf.d (pullOpen p πZ (K'.inter τ))
           K a (bicomplexTermUncurryVariant p πZ K K' a b x τ) := by
-  letI := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
+  let := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
   intro x τ; funext σ
   simp only [bicomplexTermUncurryVariant, dH, OModulePresheaf.d,
     LinearEquiv.coe_mk, LinearMap.coe_mk, AddHom.coe_mk, LinearMap.pi_apply,

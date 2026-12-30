@@ -219,7 +219,7 @@ include π
 theorem affine_acyclic₀ :
     letI := Scheme.OrderedAffineCoverOf.moduleSections π
     LinearMap.ker (K.d π 0) = LinearMap.range (K.aug π) := by
-  letI := Scheme.OrderedAffineCoverOf.moduleSections π
+  let := Scheme.OrderedAffineCoverOf.moduleSections π
   refine le_antisymm (fun z hz => ?_) ?_
   ·
     have hcov : W ≤ ⨆ σ : K.Idx 0, K.inter σ := by

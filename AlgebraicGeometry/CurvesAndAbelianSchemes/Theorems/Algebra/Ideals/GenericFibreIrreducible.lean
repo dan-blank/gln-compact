@@ -1,6 +1,4 @@
-import Mathlib
 import ForMathlib.Compatibility.Statements
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.DimensionTheory.KrullHeightDimensionFormula
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.FinitelyGenerated.IrreducibleHypersurfaceModel
 section
@@ -86,7 +84,7 @@ lemma coeff_sum_monomial {E : Type w} [CommRing E] (c : BddExp σ d → E) (a : 
   rw [Finset.sum_eq_single a]
   · simp
   · intro b _ hb
-    rw [if_neg]
+    rw [ite_eq_right]
     intro h
     exact hb (Subtype.ext h)
   · intro h; exact absurd (Finset.mem_univ a) h
@@ -135,7 +133,7 @@ lemma eq_sum_monomial_of_bdd {E : Type w} [CommRing E] (g : MvPolynomial σ E)
     · by_contra h
       exact hm (hg m (CompatibilityTheory.MvPolynomial.mem_support_iff.mpr h))
     · intro b _
-      rw [if_neg]
+      rw [ite_eq_right]
       intro h
       exact hm (h ▸ b.2)
 
@@ -186,9 +184,9 @@ theorem exists_C_mem_of_forall_exists_aeval_ne_zero
   classical
   by_contra hcon
   push Not at hcon
-  letI : Algebra (MvPolynomial ι R) (MvPolynomial ι (FractionRing R)) :=
+  let : Algebra (MvPolynomial ι R) (MvPolynomial ι (FractionRing R)) :=
     MvPolynomial.algebraMvPolynomial
-  haveI : IsLocalization ((nonZeroDivisors R).map (C : R →+* MvPolynomial ι R))
+  have : IsLocalization ((nonZeroDivisors R).map (C : R →+* MvPolynomial ι R))
       (MvPolynomial ι (FractionRing R)) :=
     MvPolynomial.isLocalization _ _
   have hdisj : Disjoint
@@ -201,15 +199,15 @@ theorem exists_C_mem_of_forall_exists_aeval_ne_zero
     (IsLocalization.map_algebraMap_ne_top_iff_disjoint
       ((nonZeroDivisors R).map (C : R →+* MvPolynomial ι R)) _ J).mpr hdisj
   obtain ⟨m, hm, hJm⟩ := Ideal.exists_le_maximal _ hne
-  haveI : m.IsMaximal := hm
+  have : m.IsMaximal := hm
   have hint : ((Ideal.Quotient.mk m).comp C :
       FractionRing R →+* MvPolynomial ι (FractionRing R) ⧸ m).IsIntegral := by
-    letI : Field (MvPolynomial ι (FractionRing R) ⧸ m) := Ideal.Quotient.field m
+    let : Field (MvPolynomial ι (FractionRing R) ⧸ m) := Ideal.Quotient.field m
     exact MvPolynomial.comp_C_integral_of_surjective_of_isJacobsonRing _
       Ideal.Quotient.mk_surjective
-  haveI : Algebra.IsIntegral (FractionRing R) (MvPolynomial ι (FractionRing R) ⧸ m) :=
+  have : Algebra.IsIntegral (FractionRing R) (MvPolynomial ι (FractionRing R) ⧸ m) :=
     ⟨fun x => hint x⟩
-  haveI : IsDomain (MvPolynomial ι (FractionRing R) ⧸ m) := Ideal.Quotient.isDomain m
+  have : IsDomain (MvPolynomial ι (FractionRing R) ⧸ m) := Ideal.Quotient.isDomain m
   let θ : (MvPolynomial ι (FractionRing R) ⧸ m) →ₐ[FractionRing R]
       AlgebraicClosure (FractionRing R) :=
     IsAlgClosed.lift (R := FractionRing R) (M := AlgebraicClosure (FractionRing R))
@@ -265,7 +263,7 @@ lemma exists_coeff_ne_zero_of_not_isUnit {E : Type w} [Field E] {p : MvPolynomia
     rw [CompatibilityTheory.MvPolynomial.coeff_C]
     by_cases hm : m = 0
     · subst hm; simp
-    · rw [if_neg (Ne.symm hm), hcon m hm]
+    · rw [ite_eq_right (Ne.symm hm), hcon m hm]
 
 lemma not_isUnit_of_coeff_ne_zero {E : Type w} [CommRing E] [IsReduced E] {p : MvPolynomial σ E}
     {m : σ →₀ ℕ} (hm : m ≠ 0) (h : p.coeff m ≠ 0) : ¬ IsUnit p := by
@@ -273,7 +271,7 @@ lemma not_isUnit_of_coeff_ne_zero {E : Type w} [CommRing E] [IsReduced E] {p : M
   intro hu
   rw [MvPolynomial.isUnit_iff_eq_C_of_isReduced] at hu
   obtain ⟨r, -, rfl⟩ := hu
-  rw [CompatibilityTheory.MvPolynomial.coeff_C, if_neg (Ne.symm hm)] at h
+  rw [CompatibilityTheory.MvPolynomial.coeff_C, ite_eq_right (Ne.symm hm)] at h
   exact h rfl
 
 lemma totalDegree_map_le {E : Type w} [CommRing E] (φ : R →+* E) (F : MvPolynomial σ R) :
@@ -422,7 +420,7 @@ private lemma exists_ltSeries_comap_eq_last {R S : Type*} [CommRing R] [CommRing
     (l : LTSeries (PrimeSpectrum R)) :
     ∃ L : LTSeries (PrimeSpectrum S), L.length = l.length ∧
       PrimeSpectrum.comap (algebraMap R S) L.last = l.last := by
-  haveI : FaithfulSMul R S := (faithfulSMul_iff_algebraMap_injective R S).mpr hinj
+  have : FaithfulSMul R S := (faithfulSMul_iff_algebraMap_injective R S).mpr hinj
   induction l using RelSeries.inductionOn' with
   | singleton x =>
     obtain ⟨q, hq⟩ := Algebra.IsIntegral.comap_surjective R S x
@@ -482,8 +480,8 @@ variable (k : Type u) [Field k] {R : Type v} {C : Type w} [CommRing R] [IsDomain
 theorem exists_ringKrullDim_eq_natCast (A : Type*) [CommRing A]
     [Nontrivial A] [Algebra k A] [Algebra.FiniteType k A] : ∃ n : ℕ, ringKrullDim A = n := by
   obtain ⟨s, g, hinj, hfin⟩ := exists_finite_inj_algHom_of_fg k A
-  letI : Algebra (MvPolynomial (Fin s) k) A := g.toRingHom.toAlgebra
-  haveI : Algebra.IsIntegral (MvPolynomial (Fin s) k) A := ⟨RingHom.Finite.to_isIntegral hfin⟩
+  let : Algebra (MvPolynomial (Fin s) k) A := g.toRingHom.toAlgebra
+  have : Algebra.IsIntegral (MvPolynomial (Fin s) k) A := ⟨RingHom.Finite.to_isIntegral hfin⟩
   have h1 : ringKrullDim A ≤ ringKrullDim (MvPolynomial (Fin s) k) := by
     change Order.krullDim (PrimeSpectrum A) ≤ Order.krullDim (PrimeSpectrum (MvPolynomial (Fin s) k))
     refine Order.krullDim_le_of_strictMono (PrimeSpectrum.comap (algebraMap _ A)) ?_
@@ -508,20 +506,20 @@ theorem ringKrullDim_localization_add_le
     (hint : ∀ c : C, ∃ n : ℕ, IsIntegral (Algebra.adjoin R (Set.range z)) (r ^ n • c)) :
     ringKrullDim (Localization.Away r) + d ≤ ringKrullDim C := by
   classical
-  haveI : IsNoetherianRing R := Algebra.FiniteType.isNoetherianRing k R
+  have : IsNoetherianRing R := Algebra.FiniteType.isNoetherianRing k R
   have hrC : algebraMap R C r ≠ 0 := (map_ne_zero_iff _ hz.algebraMap_injective).mpr hr
-  haveI : IsDomain (Localization.Away (algebraMap R C r)) :=
+  have : IsDomain (Localization.Away (algebraMap R C r)) :=
     IsLocalization.isDomain_localization (powers_le_nonZeroDivisors_of_noZeroDivisors hrC)
   let f : Localization.Away r →+* Localization.Away (algebraMap R C r) :=
     IsLocalization.Away.map (Localization.Away r) (Localization.Away (algebraMap R C r)) (algebraMap R C) r
-  letI : Algebra (Localization.Away r) (Localization.Away (algebraMap R C r)) := f.toAlgebra
+  let : Algebra (Localization.Away r) (Localization.Away (algebraMap R C r)) := f.toAlgebra
   have hf : ∀ x : R, algebraMap (Localization.Away r) (Localization.Away (algebraMap R C r))
       (algebraMap R (Localization.Away r) x) =
       algebraMap C (Localization.Away (algebraMap R C r)) (algebraMap R C x) := by
     intro x
     change f _ = _
     exact IsLocalization.map_eq _ _
-  haveI : IsScalarTower R (Localization.Away r) (Localization.Away (algebraMap R C r)) :=
+  have : IsScalarTower R (Localization.Away r) (Localization.Away (algebraMap R C r)) :=
     IsScalarTower.of_algebraMap_eq (fun x => by
       rw [hf, ← IsScalarTower.algebraMap_apply])
 
@@ -542,9 +540,9 @@ theorem ringKrullDim_localization_add_le
   have hψinj : Function.Injective ψ := by
     rw [injective_iff_map_eq_zero]
     intro q hq
-    letI : Algebra (MvPolynomial (Fin d) R) (MvPolynomial (Fin d) (Localization.Away r)) :=
+    let : Algebra (MvPolynomial (Fin d) R) (MvPolynomial (Fin d) (Localization.Away r)) :=
       MvPolynomial.algebraMvPolynomial
-    haveI hloc := MvPolynomial.isLocalization (σ := Fin d) (Submonoid.powers r) (Localization.Away r)
+    have hloc := MvPolynomial.isLocalization (σ := Fin d) (Submonoid.powers r) (Localization.Away r)
     obtain ⟨⟨q₀, s⟩, hqs⟩ := IsLocalization.surj
       ((Submonoid.powers r).map (MvPolynomial.C : R →+* MvPolynomial (Fin d) R)) q
     have hqs' : q * MvPolynomial.map (algebraMap R (Localization.Away r)) s =
@@ -567,7 +565,7 @@ theorem ringKrullDim_localization_add_le
         (MvPolynomial (Fin d) (Localization.Away r)) s
     exact (hsunit.mul_left_eq_zero).mp h4
 
-  letI : Algebra (MvPolynomial (Fin d) (Localization.Away r)) (Localization.Away (algebraMap R C r)) :=
+  let : Algebra (MvPolynomial (Fin d) (Localization.Away r)) (Localization.Away (algebraMap R C r)) :=
     ψ.toRingHom.toAlgebra
   have halg : ∀ t, algebraMap (MvPolynomial (Fin d) (Localization.Away r))
       (Localization.Away (algebraMap R C r)) t = ψ t := fun _ => rfl
@@ -626,7 +624,7 @@ theorem ringKrullDim_localization_add_le
     rw [heq]
     exact (isIntegral_algebraMap).mul hint1
 
-  haveI hIntAll : Algebra.IsIntegral (MvPolynomial (Fin d) (Localization.Away r))
+  have hIntAll : Algebra.IsIntegral (MvPolynomial (Fin d) (Localization.Away r))
       (Localization.Away (algebraMap R C r)) := by
     refine ⟨fun x => ?_⟩
     obtain ⟨c, s, rfl⟩ := IsLocalization.exists_mk'_eq (Submonoid.powers (algebraMap R C r)) x
@@ -670,25 +668,25 @@ theorem main {d : ℕ} (z : Fin d → C) (hz : AlgebraicIndependent R z) (r : R)
     (Q : Ideal C) (hQ : Q ∈ (p.map (algebraMap R C)).minimalPrimes) :
     (d : WithBot ℕ∞) ≤ ringKrullDim (C ⧸ Q) := by
   classical
-  haveI hQprime : Q.IsPrime := hQ.1.1
-  haveI : IsNoetherianRing R := Algebra.FiniteType.isNoetherianRing k R
-  haveI : Algebra.FiniteType k C := Algebra.FiniteType.trans (S := R) inferInstance inferInstance
-  haveI : IsNoetherianRing C := Algebra.FiniteType.isNoetherianRing k C
+  have hQprime : Q.IsPrime := hQ.1.1
+  have : IsNoetherianRing R := Algebra.FiniteType.isNoetherianRing k R
+  have : Algebra.FiniteType k C := Algebra.FiniteType.trans (S := R) inferInstance inferInstance
+  have : IsNoetherianRing C := Algebra.FiniteType.isNoetherianRing k C
 
   have hQp : Q.under R = p := by
     have h1 : p ≤ Q.under R := by
       rw [Ideal.under_def, ← Ideal.map_le_iff_le_comap]; exact hQ.1.2
     exact (Ideal.IsMaximal.eq_of_le inferInstance (Ideal.IsPrime.ne_top inferInstance) h1).symm
-  haveI : Q.LiesOver p := ⟨hQp.symm⟩
+  have : Q.LiesOver p := ⟨hQp.symm⟩
 
   have hker : p.map (algebraMap R C) ≤ Q := hQ.1.2
-  haveI hQb : (Q.map (Ideal.Quotient.mk (p.map (algebraMap R C)))).IsPrime :=
+  have hQb : (Q.map (Ideal.Quotient.mk (p.map (algebraMap R C)))).IsPrime :=
     Ideal.map_isPrime_of_surjective Ideal.Quotient.mk_surjective (by rwa [Ideal.mk_ker])
   have exists_place_above₆ : (Q.map (Ideal.Quotient.mk (p.map (algebraMap R C)))).height = 0 := by
     rw [Ideal.height_eq_zero_iff]
     refine ⟨⟨hQb, bot_le⟩, ?_⟩
     rintro P' ⟨hP', -⟩ hle
-    haveI := hP'
+    have := hP'
     have hcm : (Q.map (Ideal.Quotient.mk (p.map (algebraMap R C)))).comap
         (Ideal.Quotient.mk (p.map (algebraMap R C))) = Q := by
       rw [Ideal.comap_map_of_surjective _ Ideal.Quotient.mk_surjective, ← RingHom.ker_eq_comap_bot,
@@ -720,8 +718,8 @@ theorem main {d : ℕ} (z : Fin d → C) (hz : AlgebraicIndependent R z) (r : R)
   have hDF := Ideal.height_add_ringKrullDim_quotient_eq_ringKrullDim_of_finiteType k Q
   have hC := ringKrullDim_localization_add_le k z hz r hr hint
 
-  haveI : Nontrivial (C ⧸ Q) := Ideal.Quotient.nontrivial_iff.mpr (Ideal.IsPrime.ne_top inferInstance)
-  haveI : Nontrivial (Localization.Away r) :=
+  have : Nontrivial (C ⧸ Q) := Ideal.Quotient.nontrivial_iff.mpr (Ideal.IsPrime.ne_top inferInstance)
+  have : Nontrivial (Localization.Away r) :=
     (IsLocalization.isDomain_localization (M := Submonoid.powers r)
       (powers_le_nonZeroDivisors_of_noZeroDivisors hr)).toNontrivial
   obtain ⟨nR, hnR⟩ := exists_ringKrullDim_eq_natCast k R
@@ -731,9 +729,9 @@ theorem main {d : ℕ} (z : Fin d → C) (hz : AlgebraicIndependent R z) (r : R)
     hnR ▸ ringKrullDim_localization_le (Submonoid.powers r)
   obtain ⟨a, ha⟩ := exists_nat_eq (ringKrullDim_nonneg_of_nontrivial) hRr_le
   obtain ⟨hq, hhq⟩ : ∃ hq : ℕ, Q.height = hq :=
-    ⟨_, (ENat.coe_toNat (Ideal.height_ne_top (Ideal.IsPrime.ne_top inferInstance))).symm⟩
+    ⟨_, (ENat.natCast_toNat (Ideal.height_ne_top (Ideal.IsPrime.ne_top inferInstance))).symm⟩
   obtain ⟨hp, hhp⟩ : ∃ hp : ℕ, p.height = hp :=
-    ⟨_, (ENat.coe_toNat (Ideal.height_ne_top (Ideal.IsPrime.ne_top inferInstance))).symm⟩
+    ⟨_, (ENat.natCast_toNat (Ideal.height_ne_top (Ideal.IsPrime.ne_top inferInstance))).symm⟩
   rw [hhq, hnC, he] at hDF
   rw [ha, hnC] at hC
   rw [hhp, ha] at hhtp
@@ -800,7 +798,7 @@ theorem nilradical_isPrime_of_radicial {A D : Type*} [CommRing A] [Nontrivial A]
     intro a ha
     rw [nilradical, Ideal.radical_eq_sInf, Submodule.mem_sInf]
     rintro P ⟨hP0, hP⟩
-    haveI := hP
+    have := hP
     obtain ⟨Q, hQ, hQP⟩ := Ideal.exists_minimalPrimes_le hP0
     exact hQP (ha Q hQ)
 
@@ -808,7 +806,7 @@ theorem nilradical_isPrime_of_radicial {A D : Type*} [CommRing A] [Nontrivial A]
     intro a m M hM h0
     apply hmem
     intro Q hQ
-    haveI : Q.IsPrime := hQ.1.1
+    have : Q.IsPrime := hQ.1.1
     have h1 : g ^ m * a ∈ Q := Ideal.IsPrime.mem_of_pow_mem inferInstance M (by rw [h0]; exact zero_mem Q)
     rcases Ideal.IsPrime.mem_or_mem inferInstance h1 with h | h
     · exact absurd (Ideal.IsPrime.mem_of_pow_mem inferInstance m h) (hg Q hQ)
@@ -886,14 +884,14 @@ section General
 
 theorem ringKrullDim_le_of_isIntegral {B S : Type*} [CommRing B] [CommRing S] (f : B →+* S)
     (hf : f.IsIntegral) : ringKrullDim S ≤ ringKrullDim B := by
-  letI : Algebra B S := f.toAlgebra
-  haveI : Algebra.IsIntegral B S := ⟨hf⟩
+  let : Algebra B S := f.toAlgebra
+  have : Algebra.IsIntegral B S := ⟨hf⟩
   change Order.krullDim (PrimeSpectrum S) ≤ Order.krullDim (PrimeSpectrum B)
   refine Order.krullDim_le_of_strictMono (PrimeSpectrum.comap (algebraMap B S)) ?_
   intro q1 q2 hlt
   rw [← PrimeSpectrum.asIdeal_lt_asIdeal]
   obtain ⟨y, hy2, hy1⟩ := SetLike.exists_of_lt ((PrimeSpectrum.asIdeal_lt_asIdeal _ _).mpr hlt)
-  exact Ideal.comap_lt_comap_of_integral_mem_sdiff
+  exact Ideal.under_lt_under_of_integral_mem_sdiff
     ((PrimeSpectrum.asIdeal_le_asIdeal _ _).mpr hlt.le) ⟨hy2, hy1⟩
     (Algebra.IsIntegral.isIntegral y)
 
@@ -909,15 +907,15 @@ theorem radical_eq_comap_nilradical {C : Type*} [CommRing C] (I : Ideal C) :
 
 theorem comap_mem_minimalPrimes {C : Type*} [CommRing C] (I : Ideal C) {Qb : Ideal (C ⧸ I)}
     (hQb : Qb ∈ minimalPrimes (C ⧸ I)) : Qb.comap (Ideal.Quotient.mk I) ∈ I.minimalPrimes := by
-  haveI : Qb.IsPrime := hQb.1.1
+  have : Qb.IsPrime := hQb.1.1
   refine ⟨⟨Ideal.comap_isPrime _ Qb, ?_⟩, ?_⟩
   · intro x hx
     rw [Ideal.mem_comap, Ideal.Quotient.eq_zero_iff_mem.mpr hx]
     exact zero_mem _
   · rintro P ⟨hP, hIP⟩ hle
-    haveI := hP
+    have := hP
     have hker : RingHom.ker (Ideal.Quotient.mk I) ≤ P := by rwa [Ideal.mk_ker]
-    haveI hPm : (P.map (Ideal.Quotient.mk I)).IsPrime :=
+    have hPm : (P.map (Ideal.Quotient.mk I)).IsPrime :=
       Ideal.map_isPrime_of_surjective Ideal.Quotient.mk_surjective hker
     have h1 : P.map (Ideal.Quotient.mk I) ≤ Qb := by
       rw [← Ideal.map_comap_of_surjective (Ideal.Quotient.mk I) Ideal.Quotient.mk_surjective Qb]
@@ -962,7 +960,7 @@ theorem main
   obtain ⟨μ, hμ⟩ := CompatibilityTheory.MvPolynomial.ne_zero_iff.mp hg0
   refine ⟨r₁ * c₂ * g.coeff μ, mul_ne_zero (mul_ne_zero hr₁ hc₂) hμ, ?_⟩
   intro n hn hrn
-  haveI := hn
+  have := hn
   have hr₁n : r₁ ∉ n := fun h => hrn (n.mul_mem_right _ (n.mul_mem_right _ h))
   have hc₂n : c₂ ∉ n := fun h => hrn (n.mul_mem_right _ (n.mul_mem_left _ h))
   have hγn : g.coeff μ ∉ n := fun h => hrn (n.mul_mem_left _ h)
@@ -970,7 +968,7 @@ theorem main
   · exact Or.inl htop
   right
 
-  haveI hAnt : Nontrivial (C ⧸ n.map (algebraMap R C)) := Ideal.Quotient.nontrivial_iff.mpr htop
+  have hAnt : Nontrivial (C ⧸ n.map (algebraMap R C)) := Ideal.Quotient.nontrivial_iff.mpr htop
   let φ : R →+* n.ResidueField := algebraMap R n.ResidueField
   have hφ0 : ∀ x : R, φ x = 0 ↔ x ∈ n := fun x => Ideal.algebraMap_residueField_eq_zero
   let π : C →+* C ⧸ n.map (algebraMap R C) := Ideal.Quotient.mk (n.map (algebraMap R C))
@@ -1007,9 +1005,9 @@ theorem main
   have hGbirr : Irreducible (MvPolynomial.map φ G) := hBN n.ResidueField φ ((hφ0 c₂).not.mpr hc₂n)
   have hGbprime : Prime (MvPolynomial.map φ G) :=
     (UniqueFactorizationMonoid.irreducible_iff_prime.mp hGbirr)
-  haveI hDprime : (Ideal.span {MvPolynomial.map φ G}).IsPrime :=
+  have hDprime : (Ideal.span {MvPolynomial.map φ G}).IsPrime :=
     (Ideal.span_singleton_prime hGbprime.ne_zero).mpr hGbprime
-  haveI : IsDomain (MvPolynomial (Option (Fin d)) n.ResidueField ⧸ Ideal.span {MvPolynomial.map φ G}) :=
+  have : IsDomain (MvPolynomial (Option (Fin d)) n.ResidueField ⧸ Ideal.span {MvPolynomial.map φ G}) :=
     Ideal.Quotient.isDomain _
 
   let j₀ : MvPolynomial (Option (Fin d)) n.ResidueField →+* C ⧸ n.map (algebraMap R C) :=
@@ -1127,7 +1125,7 @@ theorem main
   have hinjQ : ∀ Qb ∈ minimalPrimes (C ⧸ n.map (algebraMap R C)),
       ∀ b : MvPolynomial (Fin d) n.ResidueField, Ideal.Quotient.mk Qb (ψ b) = 0 → b = 0 := by
     intro Qb hQb
-    haveI hQbp : Qb.IsPrime := hQb.1.1
+    have hQbp : Qb.IsPrime := hQb.1.1
 
     have hQ : Qb.comap (Ideal.Quotient.mk (n.map (algebraMap R C))) ∈ (n.map (algebraMap R C)).minimalPrimes :=
       comap_mem_minimalPrimes _ hQb
@@ -1145,8 +1143,8 @@ theorem main
     let ψb : MvPolynomial (Fin d) n.ResidueField →+* (C ⧸ n.map (algebraMap R C)) ⧸ Qb :=
       (Ideal.Quotient.mk Qb).comp ψ
     have hψb : ∀ b, ψb b = Ideal.Quotient.mk Qb (ψ b) := fun _ => rfl
-    haveI : IsDomain ((C ⧸ n.map (algebraMap R C)) ⧸ Qb) := Ideal.Quotient.isDomain Qb
-    haveI hpprime : (RingHom.ker ψb).IsPrime := RingHom.ker_isPrime ψb
+    have : IsDomain ((C ⧸ n.map (algebraMap R C)) ⧸ Qb) := Ideal.Quotient.isDomain Qb
+    have hpprime : (RingHom.ker ψb).IsPrime := RingHom.ker_isPrime ψb
 
     have hψbint : ψb.IsIntegral :=
       RingHom.IsIntegral.trans ψ (Ideal.Quotient.mk Qb) hintA
@@ -1168,7 +1166,7 @@ theorem main
     rw [hdimB] at hDF
     have hht0 : (RingHom.ker ψb).height = 0 := by
       obtain ⟨hq, hhq⟩ : ∃ hq : ℕ, (RingHom.ker ψb).height = hq :=
-        ⟨_, (ENat.coe_toNat (Ideal.height_ne_top (Ideal.IsPrime.ne_top inferInstance))).symm⟩
+        ⟨_, (ENat.natCast_toNat (Ideal.height_ne_top (Ideal.IsPrime.ne_top inferInstance))).symm⟩
       have hle : (d : WithBot ℕ∞) ≤ ringKrullDim (MvPolynomial (Fin d) n.ResidueField ⧸ RingHom.ker ψb) :=
         hdimQb.trans hdim1
       have hlt : ringKrullDim (MvPolynomial (Fin d) n.ResidueField ⧸ RingHom.ker ψb) ≤ d := by
@@ -1204,7 +1202,7 @@ theorem main
     rw [injective_iff_map_eq_zero]
     intro x hx
     by_contra hx0
-    letI : Algebra (MvPolynomial (Fin d) n.ResidueField)
+    let : Algebra (MvPolynomial (Fin d) n.ResidueField)
         (MvPolynomial (Option (Fin d)) n.ResidueField ⧸ Ideal.span {MvPolynomial.map φ G}) := θ.toAlgebra
     have hxint : IsIntegral (MvPolynomial (Fin d) n.ResidueField) x := hθint x
     have hne := CompatibilityTheory.Ideal.comap_ne_bot_of_integral_mem (I := RingHom.ker j) hx0 ((RingHom.mem_ker).mpr hx) hxint

@@ -1,15 +1,7 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawKernel
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.EndomorphismExtension
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Descent.FiniteGaloisDescentMorphisms
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GroupSchemeQuotients.JacobianSmoothQuotientByNormalSubgroup
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.RationalPoints.SeparablePointOfSmooth
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.AbelianSchemes.RationalMapExtension
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.Rigidity.JacobianPointedMorphismIsHomomorphism02
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.AlgebraicGroupStructure.JacobianIdentityComponentGeometricallyConnected
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IntegralReduced.ReducedOfSmooth
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.RelativeGroupLaw.JacobianRelativeDimensionOverLocalRing
 section
@@ -44,7 +36,7 @@ def bigProd (LA : RelativeGroupLaw K fA) (hc : LA.IsCommutative) {T : Scheme.{u}
 theorem nsmul_eq_pow (LA : RelativeGroupLaw K fA) (hc : LA.IsCommutative) {T : Scheme.{u}}
     (t : T ⟶ Spec (CommRingCat.of K)) (n : ℕ) (x : SchemeHomOver t fA) :
     LA.nsmul t n x = @HPow.hPow _ ℕ _ (@instHPow _ ℕ (pointCommGroup LA hc t).toMonoid.toPow) x n := by
-  letI := pointCommGroup LA hc t
+  let := pointCommGroup LA hc t
   induction n with
   | zero => rfl
   | succ n ih => rw [LA.nsmul_succ, pow_succ, ih]; rfl
@@ -54,8 +46,8 @@ theorem bigProd_natural (LA : RelativeGroupLaw K fA) (hc : LA.IsCommutative) {T 
     (hψ : ψ ≫ t = t') {ι : Type*} (s : Finset ι) (F : ι → SchemeHomOver t fA) :
     GoodReductionJacobian.schemeHomOverComp ψ hψ (bigProd LA hc t s F) =
       bigProd LA hc t' s (fun i => GoodReductionJacobian.schemeHomOverComp ψ hψ (F i)) := by
-  letI := pointCommGroup LA hc t
-  letI := pointCommGroup LA hc t'
+  let := pointCommGroup LA hc t
+  let := pointCommGroup LA hc t'
   let φ : SchemeHomOver t fA →* SchemeHomOver t' fA :=
     { toFun := GoodReductionJacobian.schemeHomOverComp ψ hψ
       map_one' := LA.one_natural t t' ψ hψ
@@ -67,7 +59,7 @@ theorem bigProd_mul_left (LA : RelativeGroupLaw K fA) (hc : LA.IsCommutative) {T
     (F : ι → SchemeHomOver t fA) :
     bigProd LA hc t Finset.univ (fun i => LA.mul t a (F i)) =
       LA.mul t (bigProd LA hc t Finset.univ F) (LA.nsmul t (Fintype.card ι) a) := by
-  letI := pointCommGroup LA hc t
+  let := pointCommGroup LA hc t
   rw [nsmul_eq_pow LA hc]
   show (∏ i, a * F i) = (∏ i, F i) * a ^ (Fintype.card ι)
   rw [Finset.prod_mul_distrib, Finset.prod_const, Finset.card_univ, mul_comm]
@@ -76,14 +68,14 @@ theorem bigProd_equiv (LA : RelativeGroupLaw K fA) (hc : LA.IsCommutative) {T : 
     (t : T ⟶ Spec (CommRingCat.of K)) {ι : Type*} [Fintype ι] (e : ι ≃ ι)
     (F G : ι → SchemeHomOver t fA) (h : ∀ i, F i = G (e i)) :
     bigProd LA hc t Finset.univ F = bigProd LA hc t Finset.univ G := by
-  letI := pointCommGroup LA hc t
+  let := pointCommGroup LA hc t
   exact Fintype.prod_equiv e F G h
 
 theorem bigProd_congr (LA : RelativeGroupLaw K fA) (hc : LA.IsCommutative) {T : Scheme.{u}}
     (t : T ⟶ Spec (CommRingCat.of K)) {ι : Type*} (s : Finset ι)
     (F G : ι → SchemeHomOver t fA) (h : ∀ i, F i = G i) :
     bigProd LA hc t s F = bigProd LA hc t s G := by
-  letI := pointCommGroup LA hc t
+  let := pointCommGroup LA hc t
   exact Finset.prod_congr rfl fun i _ => h i
 
 structure TorsorData (LA : RelativeGroupLaw K fA) {V : Scheme.{u}}
@@ -486,7 +478,7 @@ abbrev pointCommGroup (L : RelativeGroupLaw k fX) (hc : L.IsCommutative) {T : Sc
 theorem nsmul_eq_pow (L : RelativeGroupLaw k fX) (hc : L.IsCommutative) {T : Scheme.{u}}
     (t : T ⟶ Spec (CommRingCat.of k)) (n : ℕ) (x : SchemeHomOver t fX) :
     L.nsmul t n x = @HPow.hPow _ ℕ _ (@instHPow _ ℕ (pointCommGroup L hc t).toMonoid.toPow) x n := by
-  letI := pointCommGroup L hc t
+  let := pointCommGroup L hc t
   induction n with
   | zero => rfl
   | succ n ih => rw [L.nsmul_succ, pow_succ, ih]; rfl
@@ -519,7 +511,7 @@ theorem comp_lawInv (LY : RelativeGroupLaw k fY) {T : Scheme.{u}}
     {t : T ⟶ Spec (CommRingCat.of k)} (x : SchemeHomOver t fX) (P : SchemeHomOver fX fY) :
     NeronModelInfra.schemeHomOverComp x (LY.inv fX P) =
       LY.inv t (NeronModelInfra.schemeHomOverComp x P) := by
-  letI := LY.pointGroup t
+  let := LY.pointGroup t
   have h : LY.mul t (NeronModelInfra.schemeHomOverComp x (LY.inv fX P))
       (NeronModelInfra.schemeHomOverComp x P) = LY.one t := by
     rw [← comp_lawMul, LY.inv_mul_cancel, comp_lawOne]
@@ -538,7 +530,7 @@ variable {LX : RelativeGroupLaw k fX} {LY : RelativeGroupLaw k fY} {LZ : Relativ
 theorem one {φ : SchemeHomOver fX fY} (h : IsHom LX LY φ) {T : Scheme.{u}}
     (t : T ⟶ Spec (CommRingCat.of k)) :
     NeronModelInfra.schemeHomOverComp (LX.one t) φ = LY.one t := by
-  letI := LY.pointGroup t
+  let := LY.pointGroup t
   have h1 := h t (LX.one t) (LX.one t)
   rw [LX.one_mul] at h1
 
@@ -551,7 +543,7 @@ theorem inv {φ : SchemeHomOver fX fY} (h : IsHom LX LY φ) {T : Scheme.{u}}
     (t : T ⟶ Spec (CommRingCat.of k)) (x : SchemeHomOver t fX) :
     NeronModelInfra.schemeHomOverComp (LX.inv t x) φ =
       LY.inv t (NeronModelInfra.schemeHomOverComp x φ) := by
-  letI := LY.pointGroup t
+  let := LY.pointGroup t
   have h1 : LY.mul t (NeronModelInfra.schemeHomOverComp (LX.inv t x) φ)
       (NeronModelInfra.schemeHomOverComp x φ) = LY.one t := by
     rw [← h, LX.inv_mul_cancel, h.one]
@@ -657,7 +649,7 @@ theorem isIso_specMap_residue_genericPoint (X : Scheme.{u}) [IsIntegral X] :
     rw [RingHom.injective_iff_ker_eq_bot, IsLocalRing.ker_residue,
       ← IsLocalRing.isField_iff_maximalIdeal_eq]
     exact hF
-  haveI : IsIso (X.residue (genericPoint X)) :=
+  have : IsIso (X.residue (genericPoint X)) :=
     (ConcreteCategory.isIso_iff_bijective _).mpr hbij
   infer_instance
 
@@ -875,24 +867,24 @@ theorem exists_retraction (k : Type u) [Field k] [IsAlgClosed k] {G : Scheme.{u}
           L.mul t (L.mul t x (NeronModelInfra.schemeHomOverComp m jG)) (L.inv t x) := by
     intro T t x m
     refine ⟨m, ?_⟩
-    letI := pointCommGroup L hc t
+    let := pointCommGroup L hc t
     show _ = x * _ * x⁻¹
     rw [mul_right_comm, _root_.mul_inv_cancel, _root_.one_mul]
   obtain ⟨Q, fQ, LQ, q, hQsep, hQqc, hQsm, -, hqsm, hqsurj, hqhom, hQcomm, hqker⟩ :=
     GoodReductionJacobian.RelativeGroupLaw.exists_quotient_smoothOfRelativeDimension_sub_of_isClosedImmersion_of_isAlgClosed
       k f L g j LA a hj hnormal
-  haveI : Smooth q.1 := SmoothOfRelativeDimension.smooth a q.1
+  have : Smooth q.1 := SmoothOfRelativeDimension.smooth a q.1
   have hqH : IsHom L LQ q := hqhom
 
-  haveI : IrreducibleSpace G := by
+  have : IrreducibleSpace G := by
     obtain ⟨G₀, i₀, -, hoi, -, hirr, -, -, hrange, -⟩ :=
       GoodReductionJacobian.RelativeGroupLaw.exists_isOpenImmersion_geometricallyConnected_range_eq_connectedComponent
         k L
     rw [PreconnectedSpace.connectedComponent_eq_univ, Set.range_eq_univ] at hrange
     rw [irreducibleSpace_def, Set.top_eq_univ, ← Set.image_univ_of_surjective hrange]
     exact IsIrreducible.image (IrreducibleSpace.isIrreducible_univ G₀) _ i₀.continuous.continuousOn
-  haveI : IsReduced G := AlgebraicGeometry.isReduced_of_smooth_of_field f
-  haveI : IsIntegral G := isIntegral_of_irreducibleSpace_of_isReduced G
+  have : IsReduced G := AlgebraicGeometry.isReduced_of_smooth_of_field f
+  have : IsIntegral G := isIntegral_of_irreducibleSpace_of_isReduced G
   set η : G := genericPoint G with hη
   set y : Q := q.1.base η with hy
 
@@ -901,29 +893,29 @@ theorem exists_retraction (k : Type u) [Field k] [IsAlgClosed k] {G : Scheme.{u}
   let V : Scheme.{u} := pullback q.1 ιη
   let gV : V ⟶ Spec (CommRingCat.of K) := pullback.snd q.1 ιη
   let ιV : V ⟶ G := pullback.fst q.1 ιη
-  haveI : Smooth gV := by show Smooth (pullback.snd _ _); infer_instance
-  haveI : QuasiCompact q.1 :=
+  have : Smooth gV := by show Smooth (pullback.snd _ _); infer_instance
+  have : QuasiCompact q.1 :=
     MorphismProperty.of_postcomp (W := @QuasiCompact) (W' := @QuasiSeparated) q.1 fQ inferInstance
       (by rw [q.2]; infer_instance)
-  haveI : QuasiCompact gV := by show QuasiCompact (pullback.snd _ _); infer_instance
-  haveI : Nonempty V := ⟨show ↥(q.1.fiber y) from q.1.asFiber η⟩
-  haveI : IsReduced V := AlgebraicGeometry.isReduced_of_smooth_of_field gV
+  have : QuasiCompact gV := by show QuasiCompact (pullback.snd _ _); infer_instance
+  have : Nonempty V := ⟨show ↥(q.1.fiber y) from q.1.asFiber η⟩
+  have : IsReduced V := AlgebraicGeometry.isReduced_of_smooth_of_field gV
 
   obtain ⟨K', _, _, _, _, P', hP'⟩ :=
     AlgebraicGeometry.exists_isSeparable_specMap_comp_eq_of_smooth_of_nonempty K gV
   let F₀ := SeparableClosure K
   let φ₀ : K' →ₐ[K] F₀ := IsSepClosed.lift
-  letI : Algebra K' F₀ := φ₀.toRingHom.toAlgebra
-  haveI : IsScalarTower K K' F₀ := IsScalarTower.of_algebraMap_eq fun x => (φ₀.commutes x).symm
+  let : Algebra K' F₀ := φ₀.toRingHom.toAlgebra
+  have : IsScalarTower K K' F₀ := IsScalarTower.of_algebraMap_eq fun x => (φ₀.commutes x).symm
   let K'' := IntermediateField.normalClosure K K' F₀
   let P : Spec (CommRingCat.of K'') ⟶ V := Spec.map (CommRingCat.ofHom (algebraMap K' K'')) ≫ P'
   have hP : P ≫ gV = Spec.map (CommRingCat.ofHom (algebraMap K K'')) := by
     simp only [P, Category.assoc, hP', ← Spec.map_comp, ← CommRingCat.ofHom_comp,
       ← IsScalarTower.algebraMap_eq]
 
-  haveI : IsSeparated (RelativeGroupLaw.baseChangeStr (ιη ≫ fQ) (j ≫ f)) := by
+  have : IsSeparated (RelativeGroupLaw.baseChangeStr (ιη ≫ fQ) (j ≫ f)) := by
     show IsSeparated (pullback.snd _ _); infer_instance
-  haveI : LocallyOfFiniteType (RelativeGroupLaw.baseChangeStr (ιη ≫ fQ) (j ≫ f)) := by
+  have : LocallyOfFiniteType (RelativeGroupLaw.baseChangeStr (ιη ≫ fQ) (j ≫ f)) := by
     show LocallyOfFiniteType (pullback.snd _ _); infer_instance
   obtain ⟨φ, hφ⟩ :=
     GoodReductionJacobian.RelativeGroupLaw.exists_schemeHomOverComp_act_eq_mul_nsmul_finrank_of_isGalois
@@ -945,15 +937,15 @@ theorem exists_retraction (k : Type u) [Field k] [IsAlgClosed k] {G : Scheme.{u}
     rw [pullback.condition, ← Category.assoc, φ.2, hιVf]
   let ξ : Spec (G.residueField η) ⟶ V := q.1.asFiberHom η
   have hξι : ξ ≫ ιV = G.fromSpecResidueField η := q.1.asFiberHom_fiberι η
-  haveI : IsDominant ξ := isDominant_asFiberHom_genericPoint q.1
-  haveI hres : IsIso (Spec.map (G.residue η)) := isIso_specMap_residue_genericPoint G
+  have : IsDominant ξ := isDominant_asFiberHom_genericPoint q.1
+  have hres : IsIso (Spec.map (G.residue η)) := isIso_specMap_residue_genericPoint G
   let φst : Spec (G.presheaf.stalk η) ⟶ A := CategoryTheory.inv (Spec.map (G.residue η)) ≫ ξ ≫ φA
   have hφst : φst ≫ (j ≫ f) = G.fromSpecStalk η ≫ f := by
     simp only [φst, Category.assoc]
     rw [hφAf, ← Category.assoc ξ ιV f, hξι, Scheme.fromSpecResidueField, Category.assoc,
       IsIso.inv_hom_id_assoc]
   obtain ⟨U, hηU, fU, hfU1, hfU2⟩ := spread_out_of_isGermInjective' f (j ≫ f) φst hφst
-  haveI : Nonempty U.toScheme := ⟨(⟨η, hηU⟩ : U)⟩
+  have : Nonempty U.toScheme := ⟨(⟨η, hηU⟩ : U)⟩
   obtain ⟨ψ, hψ1, hψ2⟩ :=
     AlgebraicGeometry.exists_comp_eq_of_isOpenImmersion_of_abelianSchemePropertyBundle f hAab U.ι fU hfU2
 
@@ -988,7 +980,7 @@ theorem exists_retraction (k : Type u) [Field k] [IsAlgClosed k] {G : Scheme.{u}
       NeronModelInfra.schemeHomOverComp (NeronModelInfra.schemeHomOverComp a₀ jG) π =
         LA.nsmul _ nn a₀ := by
     intro T t a₀ v
-    letI := pointCommGroup LA hAc (t ≫ ιη ≫ fQ)
+    let := pointCommGroup LA hAc (t ≫ ιη ≫ fQ)
 
     have h1 := congrArg (RelativeGroupLaw.baseChangePointToBase (ιη ≫ fQ))
       (hφ t (RelativeGroupLaw.baseChangePointOfBase (ιη ≫ fQ) a₀) v)
@@ -1025,12 +1017,12 @@ theorem exists_retraction (k : Type u) [Field k] [IsAlgClosed k] {G : Scheme.{u}
     exact mul_right_cancel h2
 
   obtain ⟨hσfl, hσsurj⟩ := flat_and_surjective_of_field (K := K) (k := k) (ιη ≫ fQ)
-  haveI := hσfl
-  haveI := hσsurj
-  haveI : Surjective gV := ⟨fun p => ⟨Classical.arbitrary V, Subsingleton.elim _ _⟩⟩
-  haveI : Flat (gV ≫ ιη ≫ fQ) := inferInstance
-  haveI : Surjective (gV ≫ ιη ≫ fQ) := inferInstance
-  haveI : Epi (pullback.fst (j ≫ f) (gV ≫ ιη ≫ fQ)) := Flat.epi_of_flat_of_surjective _
+  have := hσfl
+  have := hσsurj
+  have : Surjective gV := ⟨fun p => ⟨Classical.arbitrary V, Subsingleton.elim _ _⟩⟩
+  have : Flat (gV ≫ ιη ≫ fQ) := inferInstance
+  have : Surjective (gV ≫ ιη ≫ fQ) := inferInstance
+  have : Epi (pullback.fst (j ≫ f) (gV ≫ ιη ≫ fQ)) := Flat.epi_of_flat_of_surjective _
   have hE : j ≫ π.1 = LA.schemeNsmul nn := by
     rw [← cancel_epi (pullback.fst (j ≫ f) (gV ≫ ιη ≫ fQ))]
     let t₀ : pullback (j ≫ f) (gV ≫ ιη ≫ fQ) ⟶ Spec (CommRingCat.of K) := pullback.snd _ _ ≫ gV

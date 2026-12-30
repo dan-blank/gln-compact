@@ -1,13 +1,9 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CerednikDrinfeld.FakeEllipticModuli
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawKernel
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.MultiplicationMap.JacobianEtaleOfUnit
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.MultiplicationMap.JacobianBaseChange02
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.RelativeGroupLaw.JacobianRelativeDimensionOverLocalRing
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.TorsionSubschemes.JacobianQuasiFiniteAfterBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Etale.EtaleOfLocalizations
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.CerednikDrinfeldKernelFiniteEtale
 
@@ -80,13 +76,13 @@ theorem isFinite_and_etale_schemeKerStr {S : Type} [CommRing S] {A : Scheme.{0}}
   have hpr : IsProper f := hbundle.proper
 
   have he : (L.one (𝟙 _)).1 ≫ f = 𝟙 _ := (L.one (𝟙 _)).2
-  haveI : IsClosedImmersion (L.one (𝟙 (Spec (CommRingCat.of S)))).1 := by
+  have : IsClosedImmersion (L.one (𝟙 (Spec (CommRingCat.of S)))).1 := by
     have : IsClosedImmersion ((L.one (𝟙 _)).1 ≫ f) := by rw [he]; infer_instance
     exact IsClosedImmersion.of_comp _ f
   have hnA_over : L.schemeNsmul m ≫ f = f := L.schemeNsmul_over m
-  haveI : LocallyOfFinitePresentation (L.schemeNsmul m) :=
+  have : LocallyOfFinitePresentation (L.schemeNsmul m) :=
     TorsionKernelFiniteEtaleOpen.lfp_of_comp (L.schemeNsmul m) f (by rw [hnA_over]; infer_instance) inferInstance
-  haveI : LocallyOfFinitePresentation (L.schemeKerStr m) := by
+  have : LocallyOfFinitePresentation (L.schemeKerStr m) := by
     show LocallyOfFinitePresentation (pullback.snd (L.schemeNsmul m) (L.one (𝟙 _)).1)
     infer_instance
 
@@ -95,20 +91,20 @@ theorem isFinite_and_etale_schemeKerStr {S : Type} [CommRing S] {A : Scheme.{0}}
     have h1 : pullback.fst (L.schemeNsmul m) (L.one (𝟙 _)).1 ≫ f =
         pullback.fst (L.schemeNsmul m) (L.one (𝟙 _)).1 ≫ (L.schemeNsmul m ≫ f) := by rw [hnA_over]
     rw [h1, ← Category.assoc, pullback.condition, Category.assoc, he, Category.comp_id]
-  haveI : IsProper (L.schemeKerStr m) := by rw [hκ]; infer_instance
+  have : IsProper (L.schemeKerStr m) := by rw [hκ]; infer_instance
 
   have hEt : Etale (L.schemeKerStr m) := by
     refine AlgebraicGeometry.Etale.of_forall_pullback_snd_localization_atPrime (L.schemeKerStr m) (fun p _ => ?_)
     let ι : Spec (CommRingCat.of (Localization.AtPrime p)) ⟶ Spec (CommRingCat.of S) :=
       Spec.map (CommRingCat.ofHom (algebraMap S (Localization.AtPrime p)))
     let G' := L.baseChange ι
-    haveI : Smooth (RelativeGroupLaw.baseChangeStr ι f) := by
+    have : Smooth (RelativeGroupLaw.baseChangeStr ι f) := by
       show Smooth (pullback.snd f ι); infer_instance
     obtain ⟨d, hd⟩ := GoodReductionJacobian.RelativeGroupLaw.exists_smoothOfRelativeDimension_of_smooth_of_isLocalRing G'
-    haveI := hd
+    have := hd
     have hm' : IsUnit ((m : ℕ) : Localization.AtPrime p) := by
       simpa using hm.map (algebraMap S (Localization.AtPrime p))
-    haveI hEt' : Etale (G'.schemeNsmul m) :=
+    have hEt' : Etale (G'.schemeNsmul m) :=
       GoodReductionJacobian.RelativeGroupLaw.etale_schemeNsmul_of_isUnit_of_smoothOfRelativeDimension G'
         (fun t x y => (RelativeGroupLaw.IsCommutative.baseChange ι hcomm) t x y) d m hm'
 
@@ -131,7 +127,7 @@ theorem isFinite_and_etale_schemeKerStr {S : Type} [CommRing S] {A : Scheme.{0}}
     rw [e1]
     infer_instance
 
-  haveI : LocallyQuasiFinite (L.schemeKerStr m) := by
+  have : LocallyQuasiFinite (L.schemeKerStr m) := by
     refine LocallyQuasiFinite.of_fiberToSpecResidueField _ (fun x => ?_)
     obtain ⟨φ, hφ⟩ := Spec.map_surjective ((Spec (CommRingCat.of S)).fromSpecResidueField x)
     have hmx : IsUnit ((m : ℕ) : ↑((Spec (CommRingCat.of S)).residueField x)) := by
@@ -246,32 +242,32 @@ variable (w : lev ≫ L.schemeNsmul N = (lev ≫ f) ≫ (L.one (𝟙 (Spec (Comm
 @[scoped simp, reassoc] theorem kernelLift_comp_schemeKerStr : jC L lev N w ≫ L.schemeKerStr N = lev ≫ f := pullback.lift_snd _ _ _
 
 theorem isClosedImmersion_levelToKernel (hlev_closed : IsClosedImmersion lev) : IsClosedImmersion (jC L lev N w) := by
-  haveI : IsClosedImmersion (jC L lev N w ≫ kerι L N) := by rw [kernelLift_comp_kernelInclusion]; exact hlev_closed
+  have : IsClosedImmersion (jC L lev N w ≫ kerι L N) := by rw [kernelLift_comp_kernelInclusion]; exact hlev_closed
   exact IsClosedImmersion.of_comp (jC L lev N w) (kerι L N)
 
 include w in
 
 theorem etale_lev_f (hlev_closed : IsClosedImmersion lev) (hlev_flat : Flat (lev ≫ f))
     (hlev_fp : LocallyOfFinitePresentation (lev ≫ f)) (het : Etale (L.schemeKerStr N)) : Etale (lev ≫ f) := by
-  haveI := het
-  haveI := isClosedImmersion_levelToKernel L lev N w hlev_closed
-  haveI : FormallyUnramified (lev ≫ f) := by
+  have := het
+  have := isClosedImmersion_levelToKernel L lev N w hlev_closed
+  have : FormallyUnramified (lev ≫ f) := by
     rw [← kernelLift_comp_schemeKerStr L lev N w]
     exact MorphismProperty.comp_mem _ _ _ (inferInstance : FormallyUnramified (jC L lev N w))
       (inferInstance : FormallyUnramified (L.schemeKerStr N))
-  haveI := hlev_flat
-  haveI := hlev_fp
+  have := hlev_flat
+  have := hlev_fp
   exact Etale.of_formallyUnramified_of_flat _
 
 theorem isOpenImmersion_levelToKernel (hlev_closed : IsClosedImmersion lev) (hlev_flat : Flat (lev ≫ f))
     (hlev_fp : LocallyOfFinitePresentation (lev ≫ f)) (het : Etale (L.schemeKerStr N)) :
     IsOpenImmersion (jC L lev N w) := by
-  haveI := het
-  haveI : Etale (jC L lev N w ≫ L.schemeKerStr N) := by
+  have := het
+  have : Etale (jC L lev N w ≫ L.schemeKerStr N) := by
     rw [kernelLift_comp_schemeKerStr]; exact etale_lev_f L lev N w hlev_closed hlev_flat hlev_fp het
-  haveI : Etale (jC L lev N w) := Etale.of_comp (jC L lev N w) (L.schemeKerStr N)
-  haveI : Mono (jC L lev N w) := by
-    haveI := hlev_closed
+  have : Etale (jC L lev N w) := Etale.of_comp (jC L lev N w) (L.schemeKerStr N)
+  have : Mono (jC L lev N w) := by
+    have := hlev_closed
     exact mono_of_mono_fac (kernelLift_comp_kernelInclusion L lev N w)
   exact IsOpenImmersion.of_flat_of_mono _
 

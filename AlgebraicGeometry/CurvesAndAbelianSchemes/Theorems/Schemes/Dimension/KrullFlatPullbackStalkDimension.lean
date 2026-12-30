@@ -34,8 +34,8 @@ theorem chart_finiteType {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of k))
 theorem chart_isNoetherianRing {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of k))
     [LocallyOfFiniteType f] {U : X.Opens} (hU : IsAffineOpen U) :
     IsNoetherianRing Γ(X, U) := by
-  letI := chartAlgebra f U
-  haveI := chart_finiteType f hU
+  let := chartAlgebra f U
+  have := chart_finiteType f hU
   exact Algebra.FiniteType.isNoetherianRing k Γ(X, U)
 
 theorem primeIdealOf_fromSpec {X : Scheme.{u}} {U : X.Opens} (hU : IsAffineOpen U)
@@ -47,8 +47,8 @@ theorem primeIdealOf_fromSpec {X : Scheme.{u}} {U : X.Opens} (hU : IsAffineOpen 
 theorem ringKrullDim_stalk_eq_height {X : Scheme.{u}} {U : X.Opens} (hU : IsAffineOpen U)
     (x : X) (hx : x ∈ U) :
     ringKrullDim (X.presheaf.stalk x) = (hU.primeIdealOf ⟨x, hx⟩).asIdeal.height := by
-  letI := X.presheaf.algebra_section_stalk (⟨x, hx⟩ : U)
-  haveI := hU.isLocalization_stalk ⟨x, hx⟩
+  let := X.presheaf.algebra_section_stalk (⟨x, hx⟩ : U)
+  have := hU.isLocalization_stalk ⟨x, hx⟩
   exact IsLocalization.AtPrime.ringKrullDim_eq_height (hU.primeIdealOf ⟨x, hx⟩).asIdeal
     (X.presheaf.stalk x)
 
@@ -98,11 +98,11 @@ theorem height_eq [Flat f] [LocallyOfFiniteType f] [LocallyOfFiniteType p] (w : 
   let φ : Γ(P, V) →+* Γ(pullback f p, U) := (g.appLE V U hUV).hom
   have hφ : φ.Flat :=
     HasRingHomProperty.appLE @Flat g (inferInstance : Flat g) ⟨V, hV⟩ ⟨U, hU⟩ hUV
-  letI : Algebra Γ(P, V) Γ(pullback f p, U) := φ.toAlgebra
-  haveI : Module.Flat Γ(P, V) Γ(pullback f p, U) := hφ
-  haveI : Algebra.HasGoingDown Γ(P, V) Γ(pullback f p, U) := inferInstance
-  haveI : IsNoetherianRing Γ(P, V) := chart_isNoetherianRing p hV
-  haveI : IsNoetherianRing Γ(pullback f p, U) := chart_isNoetherianRing (pullback.fst f p ≫ f) hU
+  let : Algebra Γ(P, V) Γ(pullback f p, U) := φ.toAlgebra
+  have : Module.Flat Γ(P, V) Γ(pullback f p, U) := hφ
+  have : Algebra.HasGoingDown Γ(P, V) Γ(pullback f p, U) := inferInstance
+  have : IsNoetherianRing Γ(P, V) := chart_isNoetherianRing p hV
+  have : IsNoetherianRing Γ(pullback f p, U) := chart_isNoetherianRing (pullback.fst f p ≫ f) hU
   set Q : PrimeSpectrum Γ(pullback f p, U) := hU.primeIdealOf ⟨ζ, hζU⟩ with hQ
   set pw : PrimeSpectrum Γ(P, V) := hV.primeIdealOf ⟨w, hwV⟩ with hpw
 
@@ -130,7 +130,7 @@ theorem height_eq [Flat f] [LocallyOfFiniteType f] [LocallyOfFiniteType p] (w : 
 
     have : (⟨hV.fromSpec (PrimeSpectrum.comap φ Q), hmemV _⟩ : V) = ⟨w, hwV⟩ := Subtype.ext h1
     rw [this]
-  haveI hlies : Q.asIdeal.LiesOver pw.asIdeal := by
+  have hlies : Q.asIdeal.LiesOver pw.asIdeal := by
     refine ⟨?_⟩
     rw [Ideal.under_def]
     have := congrArg PrimeSpectrum.asIdeal hunder
@@ -169,12 +169,12 @@ theorem height_eq [Flat f] [LocallyOfFiniteType f] [LocallyOfFiniteType p] (w : 
     exact le_of_eq (hlies.over.symm ▸ rfl)
   have exists_place_above₆ : (Q.asIdeal.map (Ideal.Quotient.mk J)).height = 0 := by
     rw [Ideal.height_eq_zero_iff]
-    haveI hQm : (Q.asIdeal.map (Ideal.Quotient.mk J)).IsPrime :=
+    have hQm : (Q.asIdeal.map (Ideal.Quotient.mk J)).IsPrime :=
       Ideal.map_isPrime_of_surjective Ideal.Quotient.mk_surjective (by rwa [Ideal.mk_ker])
     refine ⟨⟨hQm, bot_le⟩, ?_⟩
     rintro q' ⟨hq', -⟩ hq'le
 
-    haveI := hq'
+    have := hq'
     let Q' : PrimeSpectrum Γ(pullback f p, U) := ⟨q'.comap (Ideal.Quotient.mk J), inferInstance⟩
     have hJQ' : pw.asIdeal.map φ ≤ Q'.asIdeal := by
       show J ≤ q'.comap (Ideal.Quotient.mk J)
@@ -217,8 +217,8 @@ theorem main {G P : Scheme.{u}} (f : G ⟶ Spec (CommRingCat.of k))
       (pullback.snd f p).base ζ = w ∧
       ringKrullDim ((pullback f p).presheaf.stalk ζ) = ringKrullDim (P.presheaf.stalk w) := by
 
-  haveI : Flat f := inferInstance
-  haveI : UniversallyOpen f := inferInstance
+  have : Flat f := inferInstance
+  have : UniversallyOpen f := inferInstance
   obtain ⟨ζ, hζ, hζw⟩ := exists_isGenericPoint f p w
   refine ⟨ζ, hζ, hζw, ?_⟩
 

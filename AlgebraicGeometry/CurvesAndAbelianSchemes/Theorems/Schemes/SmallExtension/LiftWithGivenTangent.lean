@@ -1,11 +1,6 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.NilpotentThickenings.SpecPushout
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.LocalRings.SmallExtensionFibreProduct
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Deformations.SquareZeroDeformation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Deformations.SquareZeroRelativeTangent
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Deformations.SmallExtensionPairRing
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Deformations.TangentCoordinatesOfPair
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_SmallExtension_existsUnique_comp_eq_and_isTangentOfPair_of_flat_of_comp_eq
 
@@ -150,9 +145,9 @@ theorem solution
         (Algebra.TensorProduct.map (AlgHom.id (ResidueField T') ((ResidueField T') ⊗[T'] C)) (TrivSqZeroExt.fstHom (ResidueField T') (ResidueField T') V)) := by
     apply Algebra.TensorProduct.ext
     · ext a
-      simp [Algebra.TensorProduct.lift_tmul, Algebra.TensorProduct.map_tmul, Algebra.TensorProduct.rid_tmul]
+      simp [Algebra.TensorProduct.map_tmul, Algebra.TensorProduct.rid_tmul]
     · ext t
-      simp [Algebra.TensorProduct.lift_tmul, Algebra.TensorProduct.map_tmul, Algebra.TensorProduct.rid_tmul, Algebra.algebraMap_eq_smul_one]
+      simp [Algebra.algebraMap_eq_smul_one]
   have haug_nil : ∀ z ∈ RingHom.ker (CommRingCat.ofHom (R := (thickening T' V C)) (S := (ResidueField T') ⊗[T'] C) aug).hom,
       IsNilpotent z := by
     intro z hz

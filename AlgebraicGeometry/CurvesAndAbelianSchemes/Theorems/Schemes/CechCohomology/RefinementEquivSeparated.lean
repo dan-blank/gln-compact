@@ -1,15 +1,4 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.DoubleComplex
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.OrderedAffineCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.CupProduct
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.CochainPullback
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.OrderedCochains
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Combinatorics.Permutations.SignOfDeletedPermutation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Combinatorics.Tuples.SortingSuccAbove
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.CoverComap
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.LerayDoubleComplex
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.CechBicomplex
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.BoundedCochainTensor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Leray.RowsExact
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Leray.AugmentationCommutesWithDifferential
@@ -1207,18 +1196,18 @@ def cat {a b : ℕ} (σ : 𝔓.Idx a) (τ : 𝒲.Idx b) (m : ℕ) (hm : a + b + 
 
 theorem cat_apply_lt {a b : ℕ} (σ : 𝔓.Idx a) (τ : 𝒲.Idx b) (m : ℕ) (hm : a + b + 2 = m) (k : Fin m)
     (h : (k : ℕ) < a + 1) : cat 𝔓 𝒲 lam σ τ m hm k = σ.1 ⟨k, h⟩ := by
-  simp only [cat, dif_pos h]
+  simp only [cat, dite_eq_left h]
 
 theorem cat_apply_ge {a b : ℕ} (σ : 𝔓.Idx a) (τ : 𝒲.Idx b) (m : ℕ) (hm : a + b + 2 = m) (k : Fin m)
     (h : ¬ (k : ℕ) < a + 1) : cat 𝔓 𝒲 lam σ τ m hm k = lam (τ.1 ⟨k - (a + 1), by omega⟩) := by
-  simp only [cat, dif_neg h]
+  simp only [cat, dite_eq_right h]
 
 omit 𝔓 𝒲 lam in
 theorem val_succAbove {m : ℕ} (p : Fin (m + 1)) (i : Fin m) :
     (p.succAbove i).1 = if i.1 < p.1 then i.1 else i.1 + 1 := by
   by_cases hi : Fin.castSucc i < p
-  · rw [Fin.succAbove_of_castSucc_lt _ _ hi, if_pos (by simpa [Fin.lt_def] using hi)]; rfl
-  · rw [Fin.succAbove_of_le_castSucc _ _ (not_lt.1 hi), if_neg (by simpa [Fin.lt_def] using hi)]; rfl
+  · rw [Fin.succAbove_of_castSucc_lt _ _ hi, ite_eq_left (by simpa [Fin.lt_def] using hi)]; rfl
+  · rw [Fin.succAbove_of_le_castSucc _ _ (not_lt.1 hi), ite_eq_right (by simpa [Fin.lt_def] using hi)]; rfl
 
 theorem orderedFace_cat_left {a b n : ℕ} (σ : 𝔓.Idx (a + 1)) (τ : 𝒲.Idx b) (hm : a + 1 + b + 2 = n + 3)
     (j : Fin (a + 2)) (hj : (j : ℕ) < n + 3) :

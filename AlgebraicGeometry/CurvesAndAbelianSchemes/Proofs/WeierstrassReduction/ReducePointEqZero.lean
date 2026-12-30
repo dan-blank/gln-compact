@@ -1,7 +1,5 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.Reduction.WeierstrassIntegralOrdinate
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.Reduction.WeierstrassIntegralPointReduction
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.EllipticCurve.PointReduction
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 namespace FermatProofs.S_WeierstrassCurve_reducePoint_some_eq_zero_iff
 
 set_option autoImplicit false
@@ -26,4 +24,4 @@ theorem solution
     show (if _ : valuation K (IsDiscreteValuationRing.maximalIdeal R) x ≤ 1 ∧
         valuation K (IsDiscreteValuationRing.maximalIdeal R) y ≤ 1
         then _ else Affine.Point.zero) = Affine.Point.zero
-    rw [dif_neg (fun hc => hx hc.1)]
+    rw [dite_eq_right (fun hc => hx hc.1)]

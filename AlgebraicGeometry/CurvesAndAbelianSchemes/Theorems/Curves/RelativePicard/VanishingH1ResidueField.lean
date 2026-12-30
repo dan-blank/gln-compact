@@ -1,22 +1,8 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoAffineOpenCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicGeometry.TwoChartCechSections
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.OrderedAffineCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.OfModules
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionsTensor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SheavesOfModules.OpenImmersionUnit
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.QuasicoherentExactness
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CoherentSheaves.LocallyTrivialQuasicoherent
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.ExistsFrame
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.Trivialisation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.AlgebraicallyTrivial
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.ThetaBundle
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Schemes.SmoothProperCurveFiniteMap
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CartierDivisors.RelativeEffective
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.IdealSheafModule
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.Monoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RelativePicard.FibreCohomologyPullback
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RelativePicard.FibreCohomologyFieldExtension
 section
@@ -83,7 +69,7 @@ theorem pull_bijective (V : X.Opens) (hV : V ≤ p.opensRange) : Function.Biject
   Scheme.Modules.bijective_unit_app_of_le_opensRange p M V hV
 
 theorem app_bijective (V : X.Opens) (hV : V ≤ p.opensRange) : Function.Bijective (p.app V) := by
-  haveI := Scheme.Hom.isIso_app p V hV
+  have := Scheme.Hom.isIso_app p V hV
   exact ConcreteCategory.bijective_of_isIso (p.app V)
 
 theorem isFrameOn_pull {V : X.Opens} (hV : V ≤ p.opensRange) (s : Γ(M, V)) (hs : IsFrameOn s V) :
@@ -370,7 +356,7 @@ theorem exists_sub_eq (s : Γ(N, P0 ⊓ P1)) :
     ∃ (x0 : Γ(N, P0)) (x1 : Γ(N, P1)),
       s = N.presheaf.map (homOfLE inf_le_right).op x1 - N.presheaf.map (homOfLE inf_le_left).op x0 := by
   classical
-  haveI : IsAffine (U : Scheme.{u}) := hU
+  have : IsAffine (U : Scheme.{u}) := hU
   let P : Fin 2 → X.Opens := fam P0 P1
 
   let u : ∀ i j : Fin 2, Γ(N, P2 P i j) := fun i j =>
@@ -479,7 +465,7 @@ theorem chase (A B A' B' : X.Opens) (hAB : A ⊔ B = ⊤) (hA'B' : A' ⊔ B' = �
     (s : Γ(M, A ⊓ B)) :
     ∃ (s0 : Γ(M, A)) (s1 : Γ(M, B)), s = rs M inf_le_right s1 - rs M inf_le_left s0 := by
   have aff : ∀ {P Q : X.Opens}, IsAffineOpen P → IsAffineOpen Q → IsAffineOpen (P ⊓ Q) := fun {P Q} hP hQ => by
-    haveI : IsAffineHom (pullback.diagonal c) := inferInstance
+    have : IsAffineHom (pullback.diagonal c) := inferInstance
     exact isAffineHom_diagonal_iff.mp this ⊤ (isAffineOpen_top _) P (by simp) Q (by simp) hP hQ
   have cov2 : ∀ (W : X.Opens), W ≤ (A ⊓ W) ⊔ (B ⊓ W) := fun W x hx => by
     have : x ∈ (⊤ : X.Opens) := trivial
@@ -707,7 +693,7 @@ theorem solution
       Subsingleton (𝒲b.sectionsOf (fibreAt c t s') (fibreModule c t s' M)).H1 →
         Subsingleton (𝒲a.sectionsOf (fibreAt c t s') (fibreModule c t s' M)).H1 := by
     intro k' _ s' 𝒲a 𝒲b h
-    haveI : IsSeparated (fibreAt c t s') := by unfold fibreAt; infer_instance
+    have : IsSeparated (fibreAt c t s') := by unfold fibreAt; infer_instance
     exact Scheme.TwoAffineOpenCover.subsingleton_H1_sectionsOf_of_subsingleton_H1 (fibreAt c t s')
       (fibreModule c t s' M) (hM.pullback _).exists_trivialization 𝒲a 𝒲b h
 
@@ -740,7 +726,7 @@ theorem solution
     rw [hφbar, Ideal.Quotient.lift_mk] at ha
     exact Ideal.Quotient.eq_zero_iff_mem.mpr (hker ▸ (RingHom.mem_ker.mpr ha))
   set ψ : K₀ →+* k := IsFractionRing.lift (A := A ⧸ 𝔭.asIdeal) (K := K₀) (g := φbar) hinj with hψ
-  letI : Algebra K₀ k := ψ.toAlgebra
+  let : Algebra K₀ k := ψ.toAlgebra
   have hφfac : φ = CommRingCat.ofHom ((algebraMap K₀ k).comp (algebraMap A K₀)) := by
     ext a
     show φ.hom a = ψ ((algebraMap A K₀) a)

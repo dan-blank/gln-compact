@@ -1,13 +1,6 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RiemannForm
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.MonoidalLocalization
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.RiemannForm.ConstantScalarTensor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationRosati
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CerednikDrinfeld.FakeEllipticModuli
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackMonoidalBasic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.RiemannForm.TorsionTranslationMultiplication
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModulePullback.CompTensor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.DualMonoidal
@@ -312,12 +305,11 @@ theorem D_assoc {W X Y Z : Scheme.{0}} (f : W ⟶ X) (g : X ⟶ Y) (h : Y ⟶ Z)
       (D f gh fgh (by rw [← hgh, ← Category.assoc, hfg, h1])).hom.app M =
       (D f g fg hfg).hom.app ((Scheme.Modules.pullback h).obj M) ≫ (D fg h fgh h1).hom.app M := by
   subst hfg hgh h1
-  simp only [D, Iso.trans_hom, NatTrans.comp_app, Scheme.Modules.pullbackCongr, eqToIso_refl, Iso.refl_hom,
-    NatTrans.id_app, Category.comp_id, Functor.map_comp]
+  simp only [D, Iso.trans_hom, NatTrans.comp_app, Scheme.Modules.pullbackCongr, eqToIso_refl, Iso.refl_hom, Category.comp_id]
   have := assoc_app f g h M
   simp only [Scheme.Modules.pullbackCongr] at this
   rw [← this]
-  simp only [Category.assoc, Iso.hom_inv_id_app_assoc]
+  simp only [Iso.hom_inv_id_app_assoc]
   erw [← Functor.map_comp_assoc, Iso.hom_inv_id_app, CategoryTheory.Functor.map_id, Category.id_comp]
 
 def sq {X Y Y' Z : Scheme.{0}} {u : X ⟶ Y} {v : Y ⟶ Z} {u' : X ⟶ Y'} {v' : Y' ⟶ Z} (h : u ≫ v = u' ≫ v') :
@@ -521,7 +513,7 @@ theorem sig_tensor_hom {T F : A ⟶ A} (hx : T ≫ F = F) {M M₀ : A.Modules}
     simp
   erw [reassoc_of% nat]
   simp only [← tensorHom_id]
-  simp only [tensorHom_comp_tensorHom_assoc, tensorHom_comp_tensorHom, Category.id_comp, Category.comp_id]
+  simp only [tensorHom_comp_tensorHom_assoc, Category.id_comp]
   erw [Iso.inv_hom_id_app]
 
 theorem isConstScalar_sig_tensor (f : A ⟶ Spec (CommRingCat.of k)) {T F : A ⟶ A} (hx : T ≫ F = F) {M M₀ : A.Modules}

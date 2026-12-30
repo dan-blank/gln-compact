@@ -1,5 +1,3 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.DivisorClassGroup
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.DivisorPushforwardPullback
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.DedekindDomain.CompletionResidueField
 
@@ -91,7 +89,7 @@ theorem uniformContinuous_withValMapAlgebraMap :
     rw [ne_eq, Valuation.restrict_eq_zero_iff, hx₀v]
     exact hc0
   refine ⟨Units.mk0 _ hδ0, fun x hx => ?_⟩
-  simp only [Set.mem_setOf_eq, Units.val_mk0] at hx ⊢
+  simp only [Set.mem_ofPred_eq, Units.val_mk0] at hx ⊢
   rw [Valuation.restrict_lt_iff, hx₀v] at hx
 
   rw [Valuation.restrict_lt_iff_lt_embedding, valued_withValMapAlgebraMap F W x]
@@ -369,8 +367,8 @@ theorem denseRange_completionLinearCombination {ι : Type*} [Fintype ι]
 
 instance finiteDimensional_adicCompletion [FiniteDimensional F F'] :
     FiniteDimensional (W.restrict F).adicCompletion W.adicCompletion := by
-  letI := placeCompletionRankOne (W.restrict F)
-  letI : NontriviallyNormedField (W.restrict F).adicCompletion :=
+  let := placeCompletionRankOne (W.restrict F)
+  let : NontriviallyNormedField (W.restrict F).adicCompletion :=
     Valued.toNontriviallyNormedField (W.restrict F).adicCompletion ℤᵐ⁰
   let b := Module.finBasis F F'
   exact Module.Finite.of_surjective (placeCompletionLinearCombination F W b) (by
@@ -425,7 +423,6 @@ theorem valued_algebraMap_adicCompletion (v : Place K E) (x : E) :
     (K := E) v.heightOneSpectrum x
   first
     | exact h
-    | (rw [IsDedekindDomain.HeightOneSpectrum.algebraMap_adicCompletion]; exact h)
 
 namespace Place
 

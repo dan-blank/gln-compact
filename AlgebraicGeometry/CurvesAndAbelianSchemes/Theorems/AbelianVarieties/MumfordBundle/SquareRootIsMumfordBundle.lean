@@ -1,27 +1,9 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RiemannForm
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationRosati
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationPicZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.TensorPower
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.MonoidalLocalization
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.PresheafInternalHom
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackMonoidalBasic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.Polarisation.BirigidifiedAdditive
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PolarisationKernel.MemIffMumfordSliceTrivial
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PolarisationKernel.MemIffTranslateIso
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ThetaGroups.ThetaGroup
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.MultiplicationMap.JacobianLiftsDifferByTorsionPoint
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Descent.FreeActionDescentData
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.RiemannForm.TranslationFixedPointFree
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafDescent.EffectiveFlatAffineHom
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.MultiplicationMap.JacobianFiniteFlatOfUnit
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.RelativeGroupLaw.JacobianMultiplicationSurjectiveOfFlat
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.AbelianSchemes.JacobianIntegralOverField
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.DualMonoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.TensorMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.TensorPowerMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.Polarisation.MumfordBundleTensor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.Polarisation.BirigidifiedMultiplicationPullback
@@ -163,7 +145,7 @@ theorem rigid_at {W : Scheme.{0}} {w : W ⟶ Spec (CommRingCat.of k)} (c : Schem
   classical
   obtain ⟨e⟩ := h₁
   let t₀ : Spec (CommRingCat.of k) ⟶ Spec (CommRingCat.of k) := Spec.map (CommRingCat.ofHom (algebraMap k k))
-  haveI : IsIso t₀ := by rw [show t₀ = 𝟙 _ from specMap_algebraMap_self]; infer_instance
+  have : IsIso t₀ := by rw [show t₀ = 𝟙 _ from specMap_algebraMap_self]; infer_instance
   let ψ : W ⟶ Spec (CommRingCat.of k) := w ≫ inv t₀
   have hψ : ψ ≫ t₀ = w := by simp [ψ]
   let μ : W ⟶ pullback f t₀ := pullback.lift c.1 ψ (by rw [c.2, hψ])
@@ -360,7 +342,7 @@ theorem isIso_fiber (a : Aut (modulePair (A := A) M)) :
     Scheme.Modules.fibration_map_toFunctor, fib_mapComp_inv_app, fib_mapId_inv_app] at e1 e2
   change IsIso φ
   have sm' : IsSplitMono φ' := isSplitMono_of_comp_eq φ' _ _ e2
-  haveI : Mono ((Scheme.Modules.pullback b).map φ') := (sm'.exists_splitMono.some.map (Scheme.Modules.pullback b)).mono
+  have : Mono ((Scheme.Modules.pullback b).map φ') := (sm'.exists_splitMono.some.map (Scheme.Modules.pullback b)).mono
   exact isIso_of_comp_eq_of_mono φ _ _ e1
 
 def fibreIso (a : Aut (modulePair (A := A) M)) {T : A ⟶ A} (h : a.hom.base = T) :
@@ -553,11 +535,11 @@ def Hn : AddSubgroup (L.AlgPoints hc k) where
   zero_mem' := by simp
   add_mem' := by
     intro a b ha hb
-    simp only [Set.mem_setOf_eq] at ha hb ⊢
+    simp only [Set.mem_ofPred_eq] at ha hb ⊢
     rw [nsmul_add, ha, hb, add_zero]
   neg_mem' := by
     intro a ha
-    simp only [Set.mem_setOf_eq] at ha ⊢
+    simp only [Set.mem_ofPred_eq] at ha ⊢
     rw [neg_nsmul, ha, neg_zero]
 
 end A2Inst
@@ -676,11 +658,11 @@ theorem main
       k f L hc hA g hdim 2 hn 𝓛₀ ψ hψ0 hψadd
   have hff := GoodReductionJacobian.RelativeGroupLaw.isFinite_and_flat_schemeNsmul_of_isUnit L hA
     (fun t x y => hc t x y) 2 (isUnit_iff_ne_zero.mpr hn)
-  haveI : IsFinite (L.schemeNsmul 2) := hff.1
-  haveI : Flat (L.schemeNsmul 2) := hff.2
-  haveI : IsIntegral A := GoodReductionJacobian.AbelianSchemePropertyBundle.isIntegral_of_field hA
-  haveI : Smooth f := hA.smooth
-  haveI : Surjective (L.schemeNsmul 2) :=
+  have : IsFinite (L.schemeNsmul 2) := hff.1
+  have : Flat (L.schemeNsmul 2) := hff.2
+  have : IsIntegral A := GoodReductionJacobian.AbelianSchemePropertyBundle.isIntegral_of_field hA
+  have : Smooth f := hA.smooth
+  have : Surjective (L.schemeNsmul 2) :=
     GoodReductionJacobian.RelativeGroupLaw.surjective_schemeNsmul_of_flat_of_field L hc 2
   obtain ⟨𝓜', h𝓜', ⟨e⟩⟩ :=
     AlgebraicGeometry.Scheme.Modules.IsInvertible.exists_iso_toDescentData_of_isAffineHom_of_flat_of_surjective
@@ -1258,7 +1240,7 @@ theorem eps_id : eps M (𝟙 (modulePair (A := A) M)) = 𝟙 _ := by
   have hb : Mono (𝟙 (modulePair (A := A) M) : modulePair (A := A) M ⟶ modulePair (A := A) M).base := by
     change Mono (𝟙 A)
     infer_instance
-  haveI : Mono (eps M (𝟙 (modulePair (A := A) M))) := by
+  have : Mono (eps M (𝟙 (modulePair (A := A) M))) := by
     unfold eps
     refine @Pseudofunctor.CoGrothendieck.mono_homMk _ _ _ (modulePair (A := A) (M ⊗ M)) (modulePair (A := A) (M ⊗ M)) _ hb
       (epsFiber M (𝟙 (modulePair (A := A) M) : modulePair (A := A) M ⟶ modulePair (A := A) M).base

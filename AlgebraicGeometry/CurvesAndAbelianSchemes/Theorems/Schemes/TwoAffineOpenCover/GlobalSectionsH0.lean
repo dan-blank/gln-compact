@@ -60,7 +60,7 @@ theorem sectionsToH0_apply_coe (s : Γ(M, ⊤)) :
         M.presheaf.map (homOfLE (le_top : 𝒱.U1 ≤ ⊤)).op s) := rfl
 
 theorem sectionsToH0_injective : letI := moduleSectionsOfHom c M ⊤; Function.Injective (sectionsToH0 𝒱 c M) := by
-  letI := moduleSectionsOfHom c M ⊤
+  let := moduleSectionsOfHom c M ⊤
   intro s t hst
   have h := congrArg Subtype.val hst
   rw [sectionsToH0_apply_coe, sectionsToH0_apply_coe] at h
@@ -77,7 +77,7 @@ theorem iSup_U2 : iSup (U2 𝒱) = ⊤ := by
   · exact sup_le (le_iSup (U2 𝒱) false) (le_iSup (U2 𝒱) true)
 
 theorem sectionsToH0_surjective : letI := moduleSectionsOfHom c M ⊤; Function.Surjective (sectionsToH0 𝒱 c M) := by
-  letI := moduleSectionsOfHom c M ⊤
+  let := moduleSectionsOfHom c M ⊤
   rintro ⟨⟨p0, p1⟩, hp⟩
   have hp' : rM M inf_le_left p0 = rM M inf_le_right p1 :=
     (TwoChartCech.Sections.mem_H0_iff _ _).mp hp
@@ -110,7 +110,7 @@ theorem exists_linearEquiv :
       ((e s : (𝒱.sectionsOf c M).M0 × (𝒱.sectionsOf c M).M1)) =
         (M.presheaf.map (homOfLE (le_top : 𝒱.U0 ≤ ⊤)).op s,
           M.presheaf.map (homOfLE (le_top : 𝒱.U1 ≤ ⊤)).op s) := by
-  letI := moduleSectionsOfHom c M ⊤
+  let := moduleSectionsOfHom c M ⊤
   exact ⟨LinearEquiv.ofBijective (sectionsToH0 𝒱 c M) ⟨sectionsToH0_injective 𝒱 c M, sectionsToH0_surjective 𝒱 c M⟩,
     fun s => sectionsToH0_apply_coe 𝒱 c M s⟩
 

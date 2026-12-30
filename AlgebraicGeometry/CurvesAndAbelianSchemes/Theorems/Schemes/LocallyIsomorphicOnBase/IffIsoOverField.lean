@@ -1,6 +1,5 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationPicZero
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationRosati
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_Polarisation_locIsoOnBase_iff_nonempty_iso_of_field
 
@@ -21,7 +20,7 @@ theorem solution
       show g x ∈ U
       rw [Subsingleton.elim (g x) (IsLocalRing.closedPoint K)]
       exact hsU
-    haveI : IsIso V.ι := by
+    have : IsIso V.ι := by
       rw [isIso_iff_isOpenImmersion_and_epi_base]
       refine ⟨inferInstance, ?_⟩
       rw [TopCat.epi_iff_surjective]

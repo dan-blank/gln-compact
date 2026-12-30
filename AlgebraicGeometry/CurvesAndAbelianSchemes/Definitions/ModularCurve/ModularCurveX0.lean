@@ -37,7 +37,7 @@ theorem qExpand_coeff_mul (f : LaurentSeries R) (k : ℤ) :
 
 theorem qExpand_coeff_of_not_dvd (f : LaurentSeries R) {k : ℤ} (hk : ¬ (N : ℤ) ∣ k) :
     (qExpand R N f).coeff k = 0 := by
-  refine HahnSeries.embDomain_notin_range ?_
+  refine HahnSeries.embDomain_of_notMem_range ?_
   rintro ⟨m, rfl⟩
   exact hk ⟨m, rfl⟩
 
@@ -160,7 +160,7 @@ def jq : LaurentSeries ℚ :=
 theorem ofPowerSeries_coeff_of_neg {R : Type*} [Semiring R] (f : PowerSeries R) {k : ℤ}
     (hk : k < 0) : (HahnSeries.ofPowerSeries ℤ R f).coeff k = 0 := by
   rw [HahnSeries.ofPowerSeries_apply]
-  refine HahnSeries.embDomain_notin_range ?_
+  refine HahnSeries.embDomain_of_notMem_range ?_
   rintro ⟨m, rfl⟩
   exact absurd hk (not_lt.mpr (Int.natCast_nonneg m))
 
@@ -202,7 +202,7 @@ def dedekindPsi (N : ℕ) : ℕ := ∑ d ∈ N.divisors with Squarefree d, N / d
 
 @[simp]
 theorem dedekindPsi_one : dedekindPsi 1 = 1 := by
-  rw [dedekindPsi, Nat.divisors_one, Finset.filter_singleton, if_pos squarefree_one]
+  rw [dedekindPsi, Nat.divisors_one, Finset.filter_singleton, ite_eq_left squarefree_one]
   simp
 
 def evalAtJ : Polynomial ℤ →+* LaurentSeries ℚ :=
@@ -236,7 +236,7 @@ def FunctionFieldGeneration (M : ℕ) [NeZero M] : Prop :=
 
 theorem functionFieldGeneration_one : FunctionFieldGeneration 1 := by
   intro d hd hne
-  haveI := hne
+  have := hne
   rw [Nat.dvd_one] at hd
   subst hd
   exact subset_adjoin ℚ _ (Set.mem_insert_of_mem _ rfl)
@@ -322,7 +322,7 @@ theorem full_degeneracy_le {N M : ℕ} [NeZero N] [NeZero M] (h : N ∣ M) :
     modularFunctionFieldFull N ≤ modularFunctionFieldFull M := by
   rw [modularFunctionFieldFull, adjoin_le_iff]
   rintro x ⟨d, hne, hdvd, rfl⟩
-  haveI := hne
+  have := hne
   exact qExpand_jq_mem_modularFunctionFieldFull M (hdvd.trans h)
 
 omit [NeZero N] in
@@ -331,8 +331,8 @@ theorem full_degeneracy_map_le (ℓ : ℕ) [NeZero ℓ] :
     (modularFunctionFieldFull N).map (qExpandₐ ℓ) ≤ modularFunctionFieldFull (N * ℓ) := by
   rw [modularFunctionFieldFull, adjoin_map, adjoin_le_iff]
   rintro x ⟨y, ⟨d, hne, hdvd, rfl⟩, rfl⟩
-  haveI := hne
-  haveI : NeZero (ℓ * d) := ⟨Nat.mul_ne_zero (NeZero.ne ℓ) (NeZero.ne d)⟩
+  have := hne
+  have : NeZero (ℓ * d) := ⟨Nat.mul_ne_zero (NeZero.ne ℓ) (NeZero.ne d)⟩
   show qExpandₐ ℓ (qExpand ℚ d jq) ∈ _
   rw [qExpandₐ_apply, qExpand_qExpand]
   exact qExpand_jq_mem_modularFunctionFieldFull (N * ℓ) ((mul_dvd_mul_left ℓ hdvd).trans (dvd_of_eq (mul_comm ℓ N)))

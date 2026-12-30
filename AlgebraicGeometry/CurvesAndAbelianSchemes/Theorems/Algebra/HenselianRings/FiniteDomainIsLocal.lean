@@ -1,7 +1,5 @@
-import Mathlib
 import ForMathlib.Compatibility.Declarations
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.HenselianRings.IdempotentLifting
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_HenselianLocalRing_isLocalRing_of_isDomain_of_moduleFinite
 
@@ -18,14 +16,14 @@ theorem isArtinianRing_quotient_map_maximalIdeal
     IsArtinianRing (S ⧸ (IsLocalRing.maximalIdeal R).map (algebraMap R S)) := by
   set J : Ideal S := (IsLocalRing.maximalIdeal R).map (algebraMap R S) with hJ
   let k := R ⧸ IsLocalRing.maximalIdeal R
-  letI : Field k := Ideal.Quotient.field _
+  let : Field k := Ideal.Quotient.field _
   have hJR : ∀ r ∈ IsLocalRing.maximalIdeal R, algebraMap R (S ⧸ J) r = 0 := by
     intro r hr
     rw [IsScalarTower.algebraMap_apply R S (S ⧸ J), Ideal.Quotient.algebraMap_eq, Ideal.Quotient.eq_zero_iff_mem]
     exact Ideal.mem_map_of_mem _ hr
-  letI : Algebra k (S ⧸ J) := (Ideal.Quotient.lift _ (algebraMap R (S ⧸ J)) hJR).toAlgebra
-  haveI : IsScalarTower R k (S ⧸ J) := IsScalarTower.of_algebraMap_eq (fun r => rfl)
-  haveI : Module.Finite k (S ⧸ J) := Module.Finite.of_restrictScalars_finite R k (S ⧸ J)
+  let : Algebra k (S ⧸ J) := (Ideal.Quotient.lift _ (algebraMap R (S ⧸ J)) hJR).toAlgebra
+  have : IsScalarTower R k (S ⧸ J) := IsScalarTower.of_algebraMap_eq (fun r => rfl)
+  have : Module.Finite k (S ⧸ J) := Module.Finite.of_restrictScalars_finite R k (S ⧸ J)
   exact IsArtinianRing.of_finite k (S ⧸ J)
 
 theorem isLocalRing_of_isDomain_of_moduleFinite
@@ -56,11 +54,11 @@ theorem isLocalRing_of_isDomain_of_moduleFinite
   have hJle : ∀ m : Ideal S, m.IsMaximal → J ≤ m := by
     intro m hm
     rw [hJ, Ideal.map_le_iff_le_comap]
-    haveI := hm
+    have := hm
     have hmax : (m.comap (algebraMap R S)).IsMaximal := CompatibilityTheory.Ideal.isMaximal_comap_of_isIntegral_of_isMaximal m
     rw [IsLocalRing.eq_maximalIdeal hmax]
 
-  haveI : IsArtinianRing (S ⧸ J) := isArtinianRing_quotient_map_maximalIdeal
+  have : IsArtinianRing (S ⧸ J) := isArtinianRing_quotient_map_maximalIdeal
   have hsurj : Function.Surjective (Ideal.Quotient.mk J) := Ideal.Quotient.mk_surjective
   have hmaxq : ∀ m : Ideal S, m.IsMaximal → (m.map (Ideal.Quotient.mk J)).IsMaximal := by
     intro m hm

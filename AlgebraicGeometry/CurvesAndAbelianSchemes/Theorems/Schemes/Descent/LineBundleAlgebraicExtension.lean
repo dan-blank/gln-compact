@@ -1,8 +1,4 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Algebra.DirectLimit
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Descent.LineBundleDirectLimit
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_exists_intermediateField_isInvertible_nonempty_pullback_iso_of_isAlgebraic
 attribute [-instance] PresheafOfModules.instMonoidalClosed PresheafOfModules.InternalHom.instModuleCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies PresheafOfModules.InternalHom.instModuleCarrierObjOppositeRingCatCompCommRingCatForget₂RingHomCarrierCarrierAbPresheaf PresheafOfModules.InternalHom.instSMulCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies AlgebraicGeometry.Scheme.PresheafOfModules.symmetricCategory SheafOfModules.instFaithfulRingSheafPModToPMod SheafOfModules.symmetricCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalClosed SheafOfModules.instFullRingSheafPModToPMod SheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.Modules.symmetricCategory SheafOfModules.monoidalClosed SheafOfModules.instIsLocalizationPModRingSheafSheafifyFunctorPresheafW SheafOfModules.sheafifyFunctor_monoidal AlgebraicGeometry.Scheme.Modules.monoidalClosed AlgebraicGeometry.instMonoidalPresheafOfModulesModulesSheafify AlgebraicGeometry.Scheme.Modules.monoidalCategory AlgebraicGeometry.Scheme.Modules.GlueOfCocycle.instSMulCarrierObjOppositeOpensCarrierCarrierCommRingCatPresheafOpOpensSubtypeForallMinMemAddSubgroupFamilies AlgebraicGeometry.Scheme.Modules.GlueOfCocycle.instModulePreGlue AlgebraicGeometry.Scheme.Modules.GlueOfCocycle.instModuleCarrierObjOppositeOpensCarrierCarrierCommRingCatPresheafOpOpensSubtypeForallMinMemAddSubgroupFamilies SheafOfModules.isIso_ihomModelToIhom PresheafOfModules.PullbackMonoidal.pullback_monoidal PresheafOfModules.PullbackMonoidal.isIso_δ PresheafOfModules.pushforward_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_η PresheafOfModules.free_monoidal PresheafOfModules.restrictScalars_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_pullback_oplax_tensorator PresheafOfModules.pullback_oplaxMonoidal PresheafOfModules.PullbackMonoidal.instPreservesColimitsOfSizeCompOppositeCommRingCatRingCatForget₂RingHomCarrierCarrierPb PresheafOfModules.pullback_monoidal' AlgebraicGeometry.Scheme.Modules.preservesBinaryProducts_opensMap AlgebraicGeometry.Scheme.Modules.pullback_monoidal AlgebraicGeometry.Scheme.Modules.sheafify_isLocalization' AlgebraicGeometry.Scheme.Modules.preservesTerminal_opensMap AlgebraicGeometry.Scheme.Modules.pullback₀_monoidal AlgebraicGeometry.Scheme.Modules.preservesFiniteProducts_opensMap AlgebraicGeometry.Scheme.Modules.instLiftingPresheafOfModulesSheafifyPresheafWOpensCarrierCarrierCommRingCatGrothendieckTopologyObjFunctorOppositeIsSheafSheafCompPullback₀Pullback TwoChartCech.Sections.M0_moduleA
@@ -65,7 +61,7 @@ scoped instance directedSystem : DirectedSystem (G K Kbar) (fun i j h => ⇑(φ 
     cases a <;> cases b <;> cases c <;> first | exact False.elim hab | exact False.elim hbc | rfl
 
 theorem fd_sup (F F' : {F : IntermediateField K Kbar // FiniteDimensional K F}) : FiniteDimensional K ↥(F.1 ⊔ F'.1) := by
-  haveI := F.2; haveI := F'.2
+  have := F.2; have := F'.2
   exact IntermediateField.finiteDimensional_sup F.1 F'.1
 
 scoped instance isDirected : IsDirected (Idx K Kbar) (· ≤ ·) where
@@ -117,8 +113,8 @@ theorem solution
             Spec.map (CommRingCat.ofHom (algebraMap F Kbar)) →
         Nonempty ((Scheme.Modules.pullback cX).obj 𝓛F ≅ 𝓛) := by
   classical
-  haveI : @QuasiCompact X (Spec (CommRingCat.of (FDStages19.G K Kbar none))) fX := ‹QuasiCompact fX›
-  haveI : @QuasiSeparated X (Spec (CommRingCat.of (FDStages19.G K Kbar none))) fX := ‹QuasiSeparated fX›
+  have : @QuasiCompact X (Spec (CommRingCat.of (FDStages19.G K Kbar none))) fX := ‹QuasiCompact fX›
+  have : @QuasiSeparated X (Spec (CommRingCat.of (FDStages19.G K Kbar none))) fX := ‹QuasiSeparated fX›
   obtain ⟨j, hij, 𝓛j, h𝓛j, hcmp⟩ :=
     AlgebraicGeometry.Scheme.Modules.exists_isInvertible_nonempty_pullback_iso_of_isInvertible_of_isDirectLimit
       (FDStages19.φ K Kbar) (FDStages19.g K Kbar) (FDStages19.isDirectLimit K Kbar) (none : FDStages19.Idx K Kbar) fX 𝓛 h𝓛
@@ -126,7 +122,7 @@ theorem solution
   | some F => exact ⟨F.1, F.2, 𝓛j, h𝓛j, hcmp⟩
   | none =>
 
-    haveI : FiniteDimensional K ↥(⊥ : IntermediateField K Kbar) := inferInstance
+    have : FiniteDimensional K ↥(⊥ : IntermediateField K Kbar) := inferInstance
     have w : pullback.fst fX (Spec.map (CommRingCat.ofHom (algebraMap K ↥(⊥ : IntermediateField K Kbar)))) ≫ fX =
         (pullback.snd fX (Spec.map (CommRingCat.ofHom (algebraMap K ↥(⊥ : IntermediateField K Kbar)))) ≫
           Spec.map (CommRingCat.ofHom (algebraMap K ↥(⊥ : IntermediateField K Kbar)))) ≫

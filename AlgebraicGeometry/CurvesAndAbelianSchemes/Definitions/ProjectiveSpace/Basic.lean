@@ -66,10 +66,10 @@ instance finiteType_mvPolynomial :
 
 instance isProper_π : IsProper (π R n) := by
   unfold π
-  haveI : IsProper (Proj.toSpecZero 𝒜) := inferInstance
-  haveI : IsIso (CommRingCat.ofHom (grad0Equiv R n).toRingHom) :=
+  have : IsProper (Proj.toSpecZero 𝒜) := inferInstance
+  have : IsIso (CommRingCat.ofHom (grad0Equiv R n).toRingHom) :=
     (ConcreteCategory.isIso_iff_bijective _).mpr (grad0Equiv R n).bijective
-  haveI : IsIso (Spec.map (CommRingCat.ofHom (grad0Equiv R n).toRingHom)) :=
+  have : IsIso (Spec.map (CommRingCat.ofHom (grad0Equiv R n).toRingHom)) :=
     inferInstance
   infer_instance
 
@@ -248,7 +248,7 @@ theorem isProper_prodOverπ {m : ℕ} (e : Fin m → ℕ) :
   induction m with
   | zero => exact inferInstanceAs (IsProper (𝟙 _))
   | succ m ih =>
-    haveI := ih (e ∘ Fin.succ)
+    have := ih (e ∘ Fin.succ)
     change IsProper (pullback.fst _ _ ≫ π R (e 0))
     infer_instance
 

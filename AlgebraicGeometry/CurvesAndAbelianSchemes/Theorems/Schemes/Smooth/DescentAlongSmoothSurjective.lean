@@ -1,7 +1,4 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.FinitelyGenerated.FaithfullyFlatDescent
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Flatness.FiniteTypeApproximation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_Algebra_FinitePresentation_of_faithfullyFlat_of_finitePresentation
 
@@ -50,13 +47,13 @@ lemma faithfullyFlat_baseChange_of_map_eq_top [Module.Flat A₀ B₀] (𝔞 : Id
   let K := q.asIdeal.ResidueField
   let φ : k →ₐ[A₀] K := Ideal.ResidueField.mapₐ p.asIdeal q.asIdeal (Algebra.ofId A₀ A') (by
     simp [hpdef])
-  letI : Algebra k K := φ.toRingHom.toAlgebra
-  haveI : IsScalarTower A₀ k K := IsScalarTower.of_algebraMap_eq fun r ↦ (φ.commutes r).symm
+  let : Algebra k K := φ.toRingHom.toAlgebra
+  have : IsScalarTower A₀ k K := IsScalarTower.of_algebraMap_eq fun r ↦ (φ.commutes r).symm
   let e₁ : K ⊗[A'] (A' ⊗[A₀] B₀) ≃ₗ[K] K ⊗[A₀] B₀ :=
     TensorProduct.AlgebraTensorModule.cancelBaseChange A₀ A' K K B₀
   let e₂ : K ⊗[k] (k ⊗[A₀] B₀) ≃ₗ[K] K ⊗[A₀] B₀ :=
     TensorProduct.AlgebraTensorModule.cancelBaseChange A₀ k K K B₀
-  haveI : Nontrivial (K ⊗[k] (k ⊗[A₀] B₀)) := nontrivial_tensor_of_field
+  have : Nontrivial (K ⊗[k] (k ⊗[A₀] B₀)) := nontrivial_tensor_of_field
   exact (e₂.toEquiv.trans e₁.symm.toEquiv).symm.nontrivial
 
 end FF
@@ -97,7 +94,7 @@ lemma ker_includeRight_le_map (h : Function.Surjective (algebraMap A' A)) :
   | tmul q b' =>
     rw [LinearMap.rTensor_tmul, TensorProduct.lid_tmul, Submodule.subtype_apply, Algebra.smul_def]
     refine Ideal.mul_mem_right _ _ (Ideal.mem_map_of_mem _ ?_)
-    simpa [g, RingHom.mem_ker] using q.2
+    simp [g, RingHom.mem_ker]
   | add x y hx hy => rw [map_add, map_add]; exact Ideal.add_mem _ hx hy
 
 lemma exists_fg_le_of_le_map {S : Type*} [CommRing S] (φ : A' →+* S) (I : Ideal A') (N : Ideal S)
@@ -195,8 +192,7 @@ theorem ker_fg_of_faithfullyFlat_baseChange (h : Function.Surjective (algebraMap
     simp only [comap_asIdeal, Ideal.comap_comap]
     congr 1
     ext b
-    simp [Algebra.TensorProduct.includeRight_apply, Algebra.TensorProduct.algebraMap_apply,
-      Algebra.algebraMap_eq_smul_one, TensorProduct.smul_tmul]
+    simp [Algebra.algebraMap_eq_smul_one]
   have h𝔞A : 𝔞.map (algebraMap A' A) = ⊤ := by
     by_contra hne
     obtain ⟨𝔪, h𝔪, hle⟩ := Ideal.exists_le_maximal _ hne
@@ -210,8 +206,8 @@ theorem ker_fg_of_faithfullyFlat_baseChange (h : Function.Surjective (algebraMap
 
   set J : Ideal A' := J₁ ⊔ Ideal.span {y} with hJdef
   have hJQ : J ≤ Q := sup_le hJ₁Q ((Ideal.span_singleton_le_iff_mem _).mpr hyQ)
-  have hJfg : J.FG := Submodule.FG.sup hJ₁fg ⟨{y}, by simp [J]⟩
-  haveI : Module.FaithfullyFlat (A' ⧸ J) ((A' ⧸ J) ⊗[A'] B') := by
+  have hJfg : J.FG := Submodule.FG.sup hJ₁fg ⟨{y}, by simp⟩
+  have : Module.FaithfullyFlat (A' ⧸ J) ((A' ⧸ J) ⊗[A'] B') := by
     refine faithfullyFlat_baseChange_of_map_eq_top 𝔞 (fun p hp ↦ (h𝔞 p).mpr hp) (A' ⧸ J) ?_
     rw [Ideal.eq_top_iff_one]
     have : Ideal.Quotient.mk J a₀ = 1 := by
@@ -249,7 +245,7 @@ theorem ker_fg_of_faithfullyFlat_baseChange (h : Function.Surjective (algebraMap
     apply hinj
     apply (TensorProduct.lid _ _).injective
     rw [hzero, hzero]
-  haveI := hQJ
+  have := hQJ
   have hQJ0 : Subsingleton QJ :=
     Module.FaithfullyFlat.rTensor_reflects_triviality (A' ⧸ J) ((A' ⧸ J) ⊗[A'] B') QJ
   have hQJ : Q ≤ J := by
@@ -419,31 +415,31 @@ theorem ker_fg_of_descent (P : Type*) (A : Type*) (B : Type*) [CommRing P] [Comm
   let σ : A₁ →+* A' := ((algebraMap R₁ A₁).liftOfSurjective hρ) ⟨_, hkerσ⟩
   have hσ : ∀ r : R₁, σ (algebraMap R₁ A₁ r) = Ideal.Quotient.mk I₁ (algebraMap R₁ P r) := fun r ↦
     RingHom.liftOfSurjective_comp_apply (algebraMap R₁ A₁) hρ ⟨_, hkerσ⟩ r
-  letI algA₁A' : Algebra A₁ A' := σ.toAlgebra
+  let algA₁A' : Algebra A₁ A' := σ.toAlgebra
   let τ : A' →ₐ[P] A := Ideal.Quotient.liftₐ I₁ (Algebra.ofId P A) fun a ha ↦ hI₁ ha
-  letI algA'A : Algebra A' A := τ.toRingHom.toAlgebra
-  haveI : IsScalarTower P A' A := IsScalarTower.of_algebraMap_eq fun p ↦ (τ.commutes p).symm
+  let algA'A : Algebra A' A := τ.toRingHom.toAlgebra
+  have : IsScalarTower P A' A := IsScalarTower.of_algebraMap_eq fun p ↦ (τ.commutes p).symm
   have hτ : Function.Surjective (algebraMap A' A) := fun a ↦ by
     obtain ⟨p, rfl⟩ := hπ a
     exact ⟨Ideal.Quotient.mk I₁ p, τ.commutes p⟩
-  haveI : IsScalarTower A₁ A' A := IsScalarTower.of_algebraMap_eq fun x ↦ by
+  have : IsScalarTower A₁ A' A := IsScalarTower.of_algebraMap_eq fun x ↦ by
     obtain ⟨r, rfl⟩ := hρ x
     change algebraMap A₁ A (algebraMap R₁ A₁ r) = τ (σ (algebraMap R₁ A₁ r))
     rw [hσ, hcompat]
     exact (τ.commutes (algebraMap R₁ P r)).symm
-  letI algA'B : Algebra A' B := ((algebraMap A B).comp (algebraMap A' A)).toAlgebra
-  haveI : IsScalarTower A' A B := IsScalarTower.of_algebraMap_eq fun r ↦ rfl
-  haveI : IsScalarTower P A' B := IsScalarTower.of_algebraMap_eq fun p ↦ by
+  let algA'B : Algebra A' B := ((algebraMap A B).comp (algebraMap A' A)).toAlgebra
+  have : IsScalarTower A' A B := IsScalarTower.of_algebraMap_eq fun r ↦ rfl
+  have : IsScalarTower P A' B := IsScalarTower.of_algebraMap_eq fun p ↦ by
     change algebraMap P B p = algebraMap A B (algebraMap A' A (algebraMap P A' p))
     rw [← IsScalarTower.algebraMap_apply P A' A, ← IsScalarTower.algebraMap_apply P A B]
-  haveI : Algebra.FiniteType P A' := inferInstance
-  haveI : Algebra.FinitePresentation A' B := Algebra.FinitePresentation.of_restrict_scalars_finitePresentation P A' B
+  have : Algebra.FiniteType P A' := inferInstance
+  have : Algebra.FinitePresentation A' B := Algebra.FinitePresentation.of_restrict_scalars_finitePresentation P A' B
 
   let Ξ : A ⊗[A'] (A' ⊗[A₁] B₁) ≃ₐ[A] B := (Algebra.TensorProduct.cancelBaseChange A₁ A' A A B₁).trans e
-  haveI : Module.FaithfullyFlat A (A ⊗[A'] (A' ⊗[A₁] B₁)) :=
+  have : Module.FaithfullyFlat A (A ⊗[A'] (A' ⊗[A₁] B₁)) :=
     Module.FaithfullyFlat.of_linearEquiv (R := A) (M := B) Ξ.toLinearEquiv
   let Ξ' : B ≃ₐ[A'] A ⊗[A'] (A' ⊗[A₁] B₁) := (Ξ.restrictScalars A').symm
-  haveI : Algebra.FinitePresentation A' (A ⊗[A'] (A' ⊗[A₁] B₁)) :=
+  have : Algebra.FinitePresentation A' (A ⊗[A'] (A' ⊗[A₁] B₁)) :=
     Algebra.FinitePresentation.equiv (R := A') (A := B) (B := A ⊗[A'] (A' ⊗[A₁] B₁)) Ξ'
 
   have hQ : (RingHom.ker (algebraMap A' A)).FG :=
@@ -463,10 +459,10 @@ theorem ker_fg_of_model (P : Type*) (A : Type*) (B : Type*) [CommRing P] [CommRi
     (RingHom.ker (algebraMap P A)).FG := by
   classical
 
-  haveI : Module.Flat A (A ⊗[R₀] Bq) := Module.Flat.of_linearEquiv Φ.toLinearEquiv
+  have : Module.Flat A (A ⊗[R₀] Bq) := Module.Flat.of_linearEquiv Φ.toLinearEquiv
   obtain ⟨A₁, hA₁fg, -, hA₁flat⟩ :=
     Module.Flat.exists_fg_subalgebra_flat_tensorProduct (R₀ := R₀) (R := A) (B₀ := Bq) ∅
-  haveI := hA₁flat
+  have := hA₁flat
 
   obtain ⟨s₁, hs₁⟩ := hA₁fg
   have hπ2 : ∀ a : A, ∃ p : P, algebraMap P A p = a := hπ
@@ -483,9 +479,9 @@ theorem ker_fg_of_model (P : Type*) (A : Type*) (B : Type*) [CommRing P] [CommRi
     rintro ⟨a, ha⟩
     obtain ⟨r, hr⟩ := hrange.ge ha
     exact ⟨r, Subtype.ext hr⟩
-  letI algR₁A₁ : Algebra R₁ A₁ := ρ.toRingHom.toAlgebra
-  haveI : Algebra.FiniteType R₀ R₁ := ⟨(Subalgebra.fg_top R₁).mpr (Subalgebra.fg_adjoin_finset _)⟩
-  haveI : IsNoetherianRing R₁ := Algebra.FiniteType.isNoetherianRing R₀ R₁
+  let algR₁A₁ : Algebra R₁ A₁ := ρ.toRingHom.toAlgebra
+  have : Algebra.FiniteType R₀ R₁ := ⟨(Subalgebra.fg_top R₁).mpr (Subalgebra.fg_adjoin_finset _)⟩
+  have : IsNoetherianRing R₁ := Algebra.FiniteType.isNoetherianRing R₀ R₁
   exact ker_fg_of_descent P A B hπ A₁ (A₁ ⊗[R₀] Bq)
     ((Algebra.TensorProduct.cancelBaseChange R₀ A₁ A A Bq).trans Φ) R₁ hρ fun r ↦ rfl
 
@@ -502,7 +498,7 @@ theorem ker_fg_of_lifts (P : Type*) (A : Type*) (B : Type*) [CommRing P] [CommRi
   let J₀ : Ideal (MvPolynomial (Fin k) R₀) := Ideal.span (Set.range g₀)
   have hJ : J₀.map (MvPolynomial.map (algebraMap R₀ A)) = RingHom.ker ψ := by
     rw [← htk]; exact map_span_range_lift tk g₀ hg₀
-  haveI : Algebra.FinitePresentation R₀ (MvPolynomial (Fin k) R₀ ⧸ J₀) :=
+  have : Algebra.FinitePresentation R₀ (MvPolynomial (Fin k) R₀ ⧸ J₀) :=
     Algebra.FinitePresentation.quotient (Submodule.fg_span (Set.finite_range g₀))
   exact ker_fg_of_model P A B hπ R₀ (MvPolynomial (Fin k) R₀ ⧸ J₀) (modelEquiv J₀ ψ hψ hJ)
 
@@ -518,8 +514,8 @@ theorem ker_fg_of_surjective (P : Type*) (A : Type*) (B : Type*) [CommRing P] [C
   choose gl hgl using fun g : tk ↦ MvPolynomial.map_surjective (algebraMap P A) hπ (g : MvPolynomial (Fin k) A)
   let c : Finset P := Finset.univ.biUnion fun g : tk ↦ coeffSet (gl g)
   let R₀ : Subalgebra ℤ P := Algebra.adjoin ℤ (↑c : Set P)
-  haveI : Algebra.FiniteType ℤ R₀ := ⟨(Subalgebra.fg_top R₀).mpr (Subalgebra.fg_adjoin_finset c)⟩
-  haveI : IsNoetherianRing R₀ := Algebra.FiniteType.isNoetherianRing ℤ R₀
+  have : Algebra.FiniteType ℤ R₀ := ⟨(Subalgebra.fg_top R₀).mpr (Subalgebra.fg_adjoin_finset c)⟩
+  have : IsNoetherianRing R₀ := Algebra.FiniteType.isNoetherianRing ℤ R₀
   have hcoef : ∀ g : tk, ∀ m, (gl g).coeff m ∈ R₀ := fun g ↦
     coeff_mem_of_coeffSet_subset R₀ (gl g) fun a ha ↦ Algebra.subset_adjoin (by
       simp only [c, Finset.coe_biUnion, Finset.coe_univ, Set.mem_univ, Set.iUnion_true, Set.mem_iUnion,
@@ -535,25 +531,25 @@ theorem main (R : Type u) (A : Type v) (B : Type w) [CommRing R] [CommRing A] [C
     [Module.FaithfullyFlat A B] [Algebra.FinitePresentation A B] [Algebra.FinitePresentation R B] :
     Algebra.FinitePresentation R A := by
   classical
-  haveI : Algebra.FiniteType R B := inferInstance
+  have : Algebra.FiniteType R B := inferInstance
   have hft : Algebra.FiniteType R A := Algebra.FiniteType.of_faithfullyFlat_of_finitePresentation R A B
   obtain ⟨n, π, hπ⟩ := Algebra.FiniteType.iff_quotient_mvPolynomial''.1 hft
-  letI algPA : Algebra (MvPolynomial (Fin n) R) A := π.toRingHom.toAlgebra
-  haveI : IsScalarTower R (MvPolynomial (Fin n) R) A := IsScalarTower.of_algebraMap_eq fun r ↦ (π.commutes r).symm
-  letI algPB : Algebra (MvPolynomial (Fin n) R) B := ((algebraMap A B).comp π.toRingHom).toAlgebra
-  haveI : IsScalarTower (MvPolynomial (Fin n) R) A B := IsScalarTower.of_algebraMap_eq fun p ↦ rfl
-  haveI : IsScalarTower R (MvPolynomial (Fin n) R) B := IsScalarTower.of_algebraMap_eq fun r ↦ by
+  let algPA : Algebra (MvPolynomial (Fin n) R) A := π.toRingHom.toAlgebra
+  have : IsScalarTower R (MvPolynomial (Fin n) R) A := IsScalarTower.of_algebraMap_eq fun r ↦ (π.commutes r).symm
+  let algPB : Algebra (MvPolynomial (Fin n) R) B := ((algebraMap A B).comp π.toRingHom).toAlgebra
+  have : IsScalarTower (MvPolynomial (Fin n) R) A B := IsScalarTower.of_algebraMap_eq fun p ↦ rfl
+  have : IsScalarTower R (MvPolynomial (Fin n) R) B := IsScalarTower.of_algebraMap_eq fun r ↦ by
     change algebraMap R B r = algebraMap A B (π (algebraMap R (MvPolynomial (Fin n) R) r))
     rw [π.commutes, ← IsScalarTower.algebraMap_apply]
-  haveI : Algebra.FinitePresentation (MvPolynomial (Fin n) R) B :=
+  have : Algebra.FinitePresentation (MvPolynomial (Fin n) R) B :=
     Algebra.FinitePresentation.of_restrict_scalars_finitePresentation R (MvPolynomial (Fin n) R) B
   have hπ' : Function.Surjective (Algebra.ofId (MvPolynomial (Fin n) R) A) := hπ
   have hI : (RingHom.ker (Algebra.ofId (MvPolynomial (Fin n) R) A)).FG :=
     ker_fg_of_surjective (MvPolynomial (Fin n) R) A B hπ
-  haveI : Algebra.FinitePresentation (MvPolynomial (Fin n) R)
+  have : Algebra.FinitePresentation (MvPolynomial (Fin n) R)
       (MvPolynomial (Fin n) R ⧸ RingHom.ker (Algebra.ofId (MvPolynomial (Fin n) R) A)) :=
     Algebra.FinitePresentation.quotient hI
-  haveI : Algebra.FinitePresentation (MvPolynomial (Fin n) R) A :=
+  have : Algebra.FinitePresentation (MvPolynomial (Fin n) R) A :=
     Algebra.FinitePresentation.equiv (Ideal.quotientKerAlgEquivOfSurjective hπ')
   exact Algebra.FinitePresentation.trans (R := R) (A := MvPolynomial (Fin n) R) (B := A)
 
@@ -603,11 +599,11 @@ theorem exists_affine_cover (W : Scheme.{u}) [CompactSpace W] :
     ∃ (T : Scheme.{u}) (p : T ⟶ W), Surjective p ∧ Flat p ∧ LocallyOfFinitePresentation p ∧ IsAffine T := by
   let 𝒰 := W.affineCover.finiteSubcover
   let p : ∐ (fun i : 𝒰.I₀ ↦ 𝒰.X i) ⟶ W := Sigma.desc (fun i ↦ 𝒰.f i)
-  have hι : ∀ i, Sigma.ι (fun i : 𝒰.I₀ ↦ 𝒰.X i) i ≫ p = 𝒰.f i := fun i ↦ Sigma.ι_desc _ _
+  have hι : ∀ i, Sigma.ι (fun i : 𝒰.I₀ ↦ 𝒰.X i) i ≫ p = 𝒰.f i := fun i ↦ Sigma.ι_comp_desc _ _
   refine ⟨_, p, ⟨fun x ↦ ?_⟩, ?_, ?_, inferInstance⟩
   · obtain ⟨i, x, rfl⟩ := W.affineCover.finiteSubcover.exists_eq x
     use Sigma.ι W.affineCover.finiteSubcover.X i x
-    rw [← Scheme.Hom.comp_apply, Sigma.ι_desc]
+    rw [← Scheme.Hom.comp_apply, Sigma.ι_comp_desc]
   · rw [IsZariskiLocalAtSource.iff_of_openCover (P := @Flat) (sigmaOpenCover _)]
     intro i
     change Flat (Sigma.ι (fun i : 𝒰.I₀ ↦ 𝒰.X i) i ≫ p)
@@ -631,7 +627,7 @@ theorem solution
   set W : X.Opens := f ⁻¹ᵁ (V : Y.Opens) with hWdef
   have hWc : IsCompact (W : Set X) :=
     QuasiCompact.isCompact_preimage (f := f) _ (V : Y.Opens).isOpen hV.isCompact
-  haveI : CompactSpace (W : X.Opens) := isCompact_iff_compactSpace.mp hWc
+  have : CompactSpace (W : X.Opens) := isCompact_iff_compactSpace.mp hWc
   obtain ⟨T, p, hp, hpflat, hplfp, hT⟩ := exists_affine_cover (W : X.Opens)
 
   let q : T ⟶ Y := p ≫ W.ι ≫ f
@@ -651,9 +647,9 @@ theorem solution
   have hcomp : φAB.comp φRA = ((q ≫ g).appLE U ⊤ eqU).hom := by
     rw [hφRA, hφAB, ← CommRingCat.hom_comp, Scheme.Hom.appLE_comp_appLE]
 
-  haveI : Flat q := by simp only [q]; infer_instance
-  haveI : LocallyOfFinitePresentation q := by simp only [q]; infer_instance
-  haveI : LocallyOfFinitePresentation (q ≫ g) := by
+  have : Flat q := by simp only [q]; infer_instance
+  have : LocallyOfFinitePresentation q := by simp only [q]; infer_instance
+  have : LocallyOfFinitePresentation (q ≫ g) := by
     have : q ≫ g = p ≫ W.ι ≫ (f ≫ g) := by simp only [q, Category.assoc]
     rw [this]; infer_instance
 
@@ -684,7 +680,7 @@ theorem solution
     rfl
 
   algebraize [φRA, φAB, φAB.comp φRA]
-  haveI : Module.FaithfullyFlat (Γ(Y, V) : Type u) (Γ(T, ⊤) : Type u) :=
+  have : Module.FaithfullyFlat (Γ(Y, V) : Type u) (Γ(T, ⊤) : Type u) :=
     Module.FaithfullyFlat.of_comap_surjective hsurj
   exact Algebra.FinitePresentation.of_faithfullyFlat_of_finitePresentation (Γ(Z, U) : Type u) (Γ(Y, V) : Type u) (Γ(T, ⊤) : Type u)
 
@@ -1340,7 +1336,7 @@ lemma self_mem_goodIdeal {n : ℕ} (r c : Fin n → B) (hc : ∑ j, r j * c j = 
   · exact sub_self _
   · ring
   · simp only [mul_sub, Finset.sum_sub_distrib, mul_ite, mul_zero, Finset.sum_ite_eq',
-      Finset.mem_univ, if_true]
+      Finset.mem_univ, ite_true]
     split_ifs with h
     · rw [hc, sub_zero, mul_comm]
     · rw [Finset.sum_const_zero, sub_zero, mul_comm]
@@ -1363,7 +1359,7 @@ lemma exists_isAlt_integer {n : ℕ} (M : Submonoid B) (L : Type*) [CommRing L] 
     rcases lt_trichotomy j l with h | rfl | h
     · simp [h, he]
     · simp [hD.1 j]
-    · simp only [h, not_lt.mpr h.le, if_false, if_true, map_neg, he]
+    · simp only [h, not_lt.mpr h.le, ite_false, ite_true, map_neg, he]
       rw [hD.2 j l, smul_neg]
 
 theorem hasKoszulSyzygies_of_forall_isWeaklyRegular {n : ℕ} (r : Fin n → B)
@@ -1432,7 +1428,7 @@ theorem hasKoszulSyzygies_get_of_forall_isWeaklyRegular (f : List B)
     rw [Ideal.ofList]
     congr 1
     ext b
-    simp only [Set.mem_range, Set.mem_setOf_eq, List.mem_iff_get]
+    simp only [Set.mem_range, Set.mem_ofPred_eq, List.mem_iff_get]
   have hmap : ∀ (L : Type _) [CommRing L] [Algebra B L],
       f.map (algebraMap B L) = List.ofFn fun j => algebraMap B L (f.get j) := by
     intro L _ _
@@ -1520,7 +1516,7 @@ theorem chart {T' : Type w} [CommRing T'] [Algebra R T'] [Algebra S T'] [IsScala
     rw [Ideal.ofList]
     congr 1
     ext b
-    simp only [Set.mem_range, Set.mem_setOf_eq, List.mem_iff_get]
+    simp only [Set.mem_range, Set.mem_ofPred_eq, List.mem_iff_get]
   refine Algebra.injective_liftBaseChange_h1CotangentMap_of_ker_eq_span_range_of_forall_exists_alternating
     x hx f.get (hf.trans hspan) fun c hc => ?_
   obtain ⟨d, hd, hcd⟩ := hsyz c (by simpa only [mul_comm] using hc)
@@ -1543,7 +1539,7 @@ theorem main [Module.Flat S T]
     (fun g : s => phi S T (Localization.Away (g : T)) (Algebra.H1Cotangent R S)) x ?_
   rintro ⟨g, hg⟩
   obtain ⟨ι, y, f, hy, hf, hreg⟩ := H g hg
-  haveI : Module.Flat S (Localization.Away g) := Module.Flat.trans S T (Localization.Away g)
+  have : Module.Flat S (Localization.Away g) := Module.Flat.trans S T (Localization.Away g)
   have hinj := chart (R := R) (S := S) (T' := Localization.Away g) y f hy hf hreg
   rw [injective_iff_map_eq_zero] at hinj
   refine hinj _ ?_
@@ -1626,7 +1622,7 @@ theorem isWeaklyRegular_pair {B : Type*} [CommRing B] (f g : B) (hf : f ∈ nonZ
     intro x hx
     obtain ⟨y, -, hy⟩ := (Submodule.mem_smul_pointwise_iff_exists _ _ _).mp hx
     rw [smul_eq_mul, smul_eq_mul] at hy
-    haveI := IsLocalization.adjoin_inv g
+    have := IsLocalization.adjoin_inv g
     have hfA : algebraMap B (AdjoinRoot (C g * X - 1)) f ∈ nonZeroDivisors (AdjoinRoot (C g * X - 1)) :=
       IsLocalization.map_nonZeroDivisors_le (Submonoid.powers g) (AdjoinRoot (C g * X - 1)) ⟨f, hf, rfl⟩
     have h0 : AdjoinRoot.mk (C g * X - 1) (C f * x) = 0 := by
@@ -1662,13 +1658,13 @@ theorem solution (R D T : Type u)
   have hs : Ideal.span s = ⊤ := by
     by_contra hne
     obtain ⟨m, hm, hle⟩ := Ideal.exists_le_maximal _ hne
-    haveI := hm.isPrime
+    have := hm.isPrime
     obtain ⟨t, htm, ht⟩ := Algebra.IsEtaleAt.exists_isStandardEtale (R := D) m
     exact htm (hle (Ideal.subset_span ht))
   refine Algebra.injective_liftBaseChange_h1CotangentMap_of_span_eq_top_of_forall_exists_isWeaklyRegular
     s hs ?_
   intro t ht
-  haveI : Algebra.IsStandardEtale D (Localization.Away t) := ht
+  have : Algebra.IsStandardEtale D (Localization.Away t) := ht
   obtain ⟨Pr⟩ := (Algebra.IsStandardEtale.nonempty_standardEtalePresentation :
     Nonempty (StandardEtalePresentation D (Localization.Away t)))
   let Q := Pr.toPresentation
@@ -1689,12 +1685,12 @@ theorem solution (R D T : Type u)
       Set.union_empty, mul_comm (Polynomial.X) (Polynomial.C Pr.g)]
     congr 1
     ext p
-    simp only [F, Set.mem_union, Set.mem_singleton_iff, Set.mem_setOf_eq, List.mem_cons,
+    simp only [F, Set.mem_union, Set.mem_singleton_iff, Set.mem_ofPred_eq, List.mem_cons,
       List.not_mem_nil, or_false]
     tauto
   ·
     intro m _ hm
-    haveI : Module.Flat (MvPolynomial (Fin 2) D) (Localization.AtPrime m) :=
+    have : Module.Flat (MvPolynomial (Fin 2) D) (Localization.AtPrime m) :=
       IsLocalization.flat (Localization.AtPrime m) m.primeCompl
     have h2 := hF.isWeaklyRegular_lTensor (M₂ := Localization.AtPrime m)
     have h3 := ((TensorProduct.rid (MvPolynomial (Fin 2) D) (Localization.AtPrime m)).isWeaklyRegular_congr
@@ -1747,14 +1743,14 @@ noncomputable def polyEquiv :
   AlgEquiv.ofRingEquiv (f := (Algebra.TensorProduct.comm R (MvPolynomial (Fin n) R) S).toRingEquiv.trans
       (MvPolynomial.algebraTensorAlgEquiv (σ := Fin n) R S).toRingEquiv) (by
     intro p
-    simp only [RingEquiv.trans_apply, AlgEquiv.toRingEquiv_eq_coe, AlgEquiv.coe_ringEquiv,
+    simp only [RingEquiv.trans_apply, AlgEquiv.coe_ringEquiv,
       Algebra.TensorProduct.algebraMap_apply, Algebra.algebraMap_self, RingHom.id_apply,
       Algebra.TensorProduct.comm_tmul, MvPolynomial.algebraTensorAlgEquiv_tmul, one_smul]
     rfl)
 
 theorem polyEquiv_tmul (p : MvPolynomial (Fin n) R) (s : S) :
     polyEquiv R S n (p ⊗ₜ s) = s • MvPolynomial.map (algebraMap R S) p := by
-  simp only [polyEquiv, AlgEquiv.ofRingEquiv_apply, RingEquiv.trans_apply, AlgEquiv.toRingEquiv_eq_coe,
+  simp only [polyEquiv, AlgEquiv.ofRingEquiv_apply, RingEquiv.trans_apply,
     AlgEquiv.coe_ringEquiv, Algebra.TensorProduct.comm_tmul, MvPolynomial.algebraTensorAlgEquiv_tmul]
 
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
@@ -1769,19 +1765,19 @@ theorem poly_step :
   let D := MvPolynomial (Fin n) S
   let H := Algebra.H1Cotangent R S
   let e₀ : R' ⊗[R] S ≃ₐ[R'] D := polyEquiv R S n
-  letI algD : Algebra (R' ⊗[R] S) D := e₀.toRingHom.toAlgebra
+  let algD : Algebra (R' ⊗[R] S) D := e₀.toRingHom.toAlgebra
   have he₀ : ∀ y : R' ⊗[R] S, algebraMap (R' ⊗[R] S) D y = e₀ y := fun _ => rfl
   have he₁ : ∀ s : S, e₀ (algebraMap S (R' ⊗[R] S) s) = algebraMap S D s := by
     intro s
     change e₀ ((1 : R') ⊗ₜ[R] s) = algebraMap S D s
     rw [polyEquiv_tmul, map_one, Algebra.smul_def, mul_one]
-  haveI : IsScalarTower R' (R' ⊗[R] S) D := ⟨fun p y d => by
+  have : IsScalarTower R' (R' ⊗[R] S) D := ⟨fun p y d => by
     change e₀ (p • y) * d = p • (e₀ y * d)
     rw [map_smul, Algebra.smul_def, Algebra.smul_def, mul_assoc]⟩
-  haveI : IsScalarTower S (R' ⊗[R] S) D := ⟨fun s y d => by
+  have : IsScalarTower S (R' ⊗[R] S) D := ⟨fun s y d => by
     change e₀ (s • y) * d = s • (e₀ y * d)
     rw [Algebra.smul_def, map_mul, he₁, Algebra.smul_def, mul_assoc]⟩
-  haveI : IsScalarTower R (R' ⊗[R] S) D := ⟨fun r y d => by
+  have : IsScalarTower R (R' ⊗[R] S) D := ⟨fun r y d => by
     rw [← algebraMap_smul S r y, ← algebraMap_smul S r, smul_assoc]⟩
 
   let c₀ : D ⊗[S] H →ₗ[D] Algebra.H1Cotangent R D := (Algebra.H1Cotangent.map R R S D).liftBaseChange D
@@ -1877,15 +1873,15 @@ theorem chart_step (R S T : Type u) [CommRing R] [CommRing S] [CommRing T] [Alge
     Function.Injective ((Algebra.H1Cotangent.map R R S T).liftBaseChange T) := by
   obtain ⟨g, hg⟩ := Algebra.IsStandardSmoothOfRelativeDimension.exists_etale_mvPolynomial m S T
   let D := MvPolynomial (Fin m) S
-  letI algDT : Algebra D T := g.toRingHom.toAlgebra
-  haveI : IsScalarTower S D T := IsScalarTower.of_algebraMap_eq fun s => (g.commutes s).symm
-  haveI : IsScalarTower R D T := IsScalarTower.of_algebraMap_eq fun r => by
+  let algDT : Algebra D T := g.toRingHom.toAlgebra
+  have : IsScalarTower S D T := IsScalarTower.of_algebraMap_eq fun s => (g.commutes s).symm
+  have : IsScalarTower R D T := IsScalarTower.of_algebraMap_eq fun r => by
     rw [IsScalarTower.algebraMap_apply R S D, IsScalarTower.algebraMap_apply R S T,
       IsScalarTower.algebraMap_apply S D T]
-  haveI : Algebra.Etale D T := by
+  have : Algebra.Etale D T := by
     have : (algebraMap D T).Etale := hg
     exact RingHom.etale_algebraMap.mp this
-  haveI : Module.Flat D T := inferInstance
+  have : Module.Flat D T := inferInstance
   let H := Algebra.H1Cotangent R S
   let cD : D ⊗[S] H →ₗ[D] Algebra.H1Cotangent R D := (Algebra.H1Cotangent.map R R S D).liftBaseChange D
   let E : T ⊗[D] Algebra.H1Cotangent R D →ₗ[T] Algebra.H1Cotangent R T :=
@@ -1934,11 +1930,11 @@ theorem main (R S T : Type u) [CommRing R] [CommRing S] [CommRing T] [Algebra R 
     (fun r => TensorProduct.mk T (Localization.Away r.1) (T ⊗[S] H) 1) x fun r => ?_
 
   let Tr := Localization.Away r.1
-  haveI : Algebra.IsStandardSmooth S Tr := by
+  have : Algebra.IsStandardSmooth S Tr := by
     have := hstd r.1 r.2
     rwa [← IsScalarTower.algebraMap_eq (R := S) (S := T) (A := Tr), RingHom.isStandardSmooth_algebraMap] at this
   obtain ⟨ι, σ, _, _, ⟨P⟩⟩ := (inferInstance : Algebra.IsStandardSmooth S Tr)
-  haveI : Algebra.IsStandardSmoothOfRelativeDimension P.dimension S Tr := P.isStandardSmoothOfRelativeDimension rfl
+  have : Algebra.IsStandardSmoothOfRelativeDimension P.dimension S Tr := P.isStandardSmoothOfRelativeDimension rfl
   have comp_eq_chart := chart_step R S Tr P.dimension
 
   let e : Tr ⊗[T] (T ⊗[S] H) ≃ₗ[Tr] Tr ⊗[S] H := TensorProduct.AlgebraTensorModule.cancelBaseChange S T Tr Tr H
@@ -1958,7 +1954,7 @@ theorem main (R S T : Type u) [CommRing R] [CommRing S] [CommRing T] [Algebra R 
       simp only [e, cr, c, TensorProduct.AlgebraTensorModule.cancelBaseChange_tmul, LinearMap.liftBaseChange_tmul,
         LinearMap.map_smul_of_tower, hfun]
       rw [smul_assoc, one_smul]
-  have h0 : cr (e ((1 : Tr) ⊗ₜ[T] x)) = 0 := by rw [hsq]; change ℓ (c x) = 0; rw [hx, map_zero]
+  have h0 : cr (e ((1 : Tr) ⊗ₜ[T] x)) = 0 := by rw [hsq]; rw [hx, map_zero]
   have h1 : e ((1 : Tr) ⊗ₜ[T] x) = 0 := comp_eq_chart (by rw [h0, map_zero])
   simpa using h1
 
@@ -2009,20 +2005,20 @@ theorem projective_kaehlerDifferential_of_faithfullyFlat (R A B : Type u) [CommR
     rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
     intro x hx
     obtain ⟨y, rfl⟩ := (Algebra.H1Cotangent.exact_δ_mapBaseChange R A B x).mp hx
-    haveI : Subsingleton (Algebra.H1Cotangent A B) := Algebra.FormallySmooth.subsingleton_h1Cotangent
+    have : Subsingleton (Algebra.H1Cotangent A B) := Algebra.FormallySmooth.subsingleton_h1Cotangent
     rw [Subsingleton.elim y 0, map_zero]
   have hsurj : Function.Surjective (KaehlerDifferential.map R A B B) := KaehlerDifferential.map_surjective R A B
-  haveI : Module.Projective B Ω[B⁄A] := (Algebra.formallySmooth_iff A B).mp inferInstance |>.1
-  haveI : Module.Projective B Ω[B⁄R] := (Algebra.formallySmooth_iff R B).mp inferInstance |>.1
+  have : Module.Projective B Ω[B⁄A] := (Algebra.formallySmooth_iff A B).mp inferInstance |>.1
+  have : Module.Projective B Ω[B⁄R] := (Algebra.formallySmooth_iff R B).mp inferInstance |>.1
   obtain ⟨l, hl⟩ := Module.projective_lifting_property (KaehlerDifferential.map R A B B) LinearMap.id hsurj
   obtain ⟨e, he₁, -⟩ := hex.splitSurjectiveEquiv hinj ⟨l, hl⟩
-  haveI : Module.Projective B (B ⊗[A] Ω[A⁄R]) := by
+  have : Module.Projective B (B ⊗[A] Ω[A⁄R]) := by
     refine Module.Projective.of_split (KaehlerDifferential.mapBaseChange R A B)
       ((LinearMap.fst B _ _).comp e.toLinearMap) ?_
     rw [he₁]
     ext x
     simp
-  haveI : Module.Flat A Ω[A⁄R] := Module.Flat.of_flat_tensorProduct A Ω[A⁄R] B
+  have : Module.Flat A Ω[A⁄R] := Module.Flat.of_flat_tensorProduct A Ω[A⁄R] B
   exact Module.Flat.projective_of_finitePresentation
 
 end SrcSmoothDescent
@@ -2033,23 +2029,23 @@ theorem solution (R S T : Type u) [CommRing R] [CommRing S] [CommRing T]
     (h : Algebra.IsSmoothAt R 𝔓) (𝔭 : Ideal S) [𝔭.IsPrime] (h𝔭 : 𝔓.under S = 𝔭) :
     Algebra.IsSmoothAt R 𝔭 := by
   subst h𝔭
-  haveI : 𝔓.LiesOver (𝔓.under S) := ⟨rfl⟩
-  letI algAB : Algebra (Localization.AtPrime (𝔓.under S)) (Localization.AtPrime 𝔓) :=
+  have : 𝔓.LiesOver (𝔓.under S) := ⟨rfl⟩
+  let algAB : Algebra (Localization.AtPrime (𝔓.under S)) (Localization.AtPrime 𝔓) :=
     Localization.AtPrime.algebraOfLiesOver (𝔓.under S) 𝔓
 
   let A := Localization.AtPrime (𝔓.under S)
   let B := Localization.AtPrime 𝔓
 
-  haveI : Algebra.FormallySmooth R B := h
-  haveI : Module.Flat A B := inferInstance
-  haveI : IsLocalHom (algebraMap A B) :=
+  have : Algebra.FormallySmooth R B := h
+  have : Module.Flat A B := inferInstance
+  have : IsLocalHom (algebraMap A B) :=
     inferInstanceAs (IsLocalHom (Localization.localRingHom (𝔓.under S) 𝔓 (algebraMap S T) Ideal.LiesOver.over))
-  haveI : Module.FaithfullyFlat A B := Module.FaithfullyFlat.of_flat_of_isLocalHom
-  haveI : Algebra.FormallySmooth S B := inferInstance
-  haveI : Algebra.FormallySmooth A B := Algebra.FormallySmooth.localization_base (𝔓.under S).primeCompl
+  have : Module.FaithfullyFlat A B := Module.FaithfullyFlat.of_flat_of_isLocalHom
+  have : Algebra.FormallySmooth S B := inferInstance
+  have : Algebra.FormallySmooth A B := Algebra.FormallySmooth.localization_base (𝔓.under S).primeCompl
 
-  haveI : Algebra.FormallyEtale S A := Algebra.FormallyEtale.of_isLocalization (𝔓.under S).primeCompl
-  haveI : Module.FinitePresentation A Ω[A⁄R] :=
+  have : Algebra.FormallyEtale S A := Algebra.FormallyEtale.of_isLocalization (𝔓.under S).primeCompl
+  have : Module.FinitePresentation A Ω[A⁄R] :=
     Module.FinitePresentation.of_equiv (KaehlerDifferential.tensorKaehlerEquivOfFormallyEtale R S A)
   show Algebra.FormallySmooth R A
   rw [Algebra.formallySmooth_iff]
@@ -2064,14 +2060,14 @@ theorem solution (R S T : Type u) [CommRing R] [CommRing S] [CommRing T]
       ≪≫ₗ (TensorProduct.AlgebraTensorModule.cancelBaseChange S T B B (Algebra.H1Cotangent R S)).symm
   have eB : B ⊗[T] Algebra.H1Cotangent R T ≃ₗ[B] Algebra.H1Cotangent R B :=
     Algebra.tensorH1CotangentOfIsLocalization R B 𝔓.primeCompl
-  haveI : Subsingleton (Algebra.H1Cotangent R B) := Algebra.FormallySmooth.subsingleton_h1Cotangent
-  haveI : Module.Flat T B := inferInstance
+  have : Subsingleton (Algebra.H1Cotangent R B) := Algebra.FormallySmooth.subsingleton_h1Cotangent
+  have : Module.Flat T B := inferInstance
   have hinj : Function.Injective
       (((Algebra.H1Cotangent.map R R S T).liftBaseChange T).baseChange B :
         B ⊗[T] (T ⊗[S] Algebra.H1Cotangent R S) →ₗ[B] B ⊗[T] Algebra.H1Cotangent R T) :=
     Module.Flat.lTensor_preserves_injective_linearMap _
       (Algebra.H1Cotangent.liftBaseChange_map_injective_of_smooth R S T)
-  haveI : Subsingleton (B ⊗[A] (A ⊗[S] Algebra.H1Cotangent R S)) := by
+  have : Subsingleton (B ⊗[A] (A ⊗[S] Algebra.H1Cotangent R S)) := by
     rw [e1.toEquiv.subsingleton_congr]
     exact (eB.toEquiv.injective.comp hinj).subsingleton
   exact Module.FaithfullyFlat.lTensor_reflects_triviality A B (A ⊗[S] Algebra.H1Cotangent R S)
@@ -2120,14 +2116,14 @@ theorem solution
 
   have hfp := g.finitePresentation_appLE hU hV hVU
   have hsm := f.smooth_appLE hV hW hWV
-  letI algRS := (g.appLE U V hVU).hom.toAlgebra
-  letI algST := (f.appLE V W hWV).hom.toAlgebra
-  letI algRT := ((f ≫ g).appLE U W hWU).hom.toAlgebra
-  haveI : IsScalarTower Γ(Z, U) Γ(Y, V) Γ(X, W) := IsScalarTower.of_algebraMap_eq fun r => by
+  let algRS := (g.appLE U V hVU).hom.toAlgebra
+  let algST := (f.appLE V W hWV).hom.toAlgebra
+  let algRT := ((f ≫ g).appLE U W hWU).hom.toAlgebra
+  have : IsScalarTower Γ(Z, U) Γ(Y, V) Γ(X, W) := IsScalarTower.of_algebraMap_eq fun r => by
     simp only [RingHom.algebraMap_toAlgebra]
     rw [← CommRingCat.comp_apply, Scheme.Hom.appLE_comp_appLE f g U V W hVU hWV]
-  haveI : Algebra.FinitePresentation Γ(Z, U) Γ(Y, V) := hfp
-  haveI : Algebra.Smooth Γ(Y, V) Γ(X, W) := hsm
+  have : Algebra.FinitePresentation Γ(Z, U) Γ(Y, V) := hfp
+  have : Algebra.Smooth Γ(Y, V) Γ(X, W) := hsm
 
   have hx' : Algebra.IsSmoothAt Γ(Z, U) (hW.primeIdealOf ⟨x, hxW⟩).asIdeal := by
     have H : ((f ≫ g).stalkMap x).hom.FormallySmooth :=
@@ -2168,7 +2164,7 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 theorem solution
     {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) [Smooth f] [Surjective f] [QuasiCompact f]
     [Smooth (f ≫ g)] : Smooth g := by
-  haveI : LocallyOfFinitePresentation g :=
+  have : LocallyOfFinitePresentation g :=
     AlgebraicGeometry.LocallyOfFinitePresentation.of_comp_of_flat_of_surjective f g
   exact AlgebraicGeometry.Smooth.of_comp_of_smooth_of_surjective_of_locallyOfFinitePresentation f g
 

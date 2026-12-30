@@ -1,7 +1,5 @@
 import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.EllipticCurve.TateModule
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.GaloisRepresentations.TateModule.BasisOfTorsionCardinality
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_TateModule_nonempty_basis_and_forall_exists_proj_eq_of_natCard_torsionBy_eq_pow
 
@@ -20,8 +18,8 @@ theorem finite_torsionBy_r {r : ℕ} (hcard : ∀ n : ℕ, Nat.card (torsionBy �
 
 theorem mulP_surjective_of_card_torsionBy {r : ℕ} (hcard : ∀ n : ℕ, Nat.card (torsionBy ℤ M ((p ^ n : ℕ) : ℤ)) = (p ^ n) ^ r)
     (n : ℕ) : Function.Surjective (TateModule.mulP p M n) := by
-  haveI := finite_torsionBy_r hcard (n + 1)
-  haveI := finite_torsionBy_r hcard n
+  have := finite_torsionBy_r hcard (n + 1)
+  have := finite_torsionBy_r hcard n
   have hker : Nat.card (TateModule.mulP p M n).ker = p ^ r := by
     rw [Nat.card_congr (TateModule.kerMulPEquiv p M n), hcard 1, pow_one]
   have h := AddSubgroup.card_eq_card_quotient_mul_card_addSubgroup (TateModule.mulP p M n).ker

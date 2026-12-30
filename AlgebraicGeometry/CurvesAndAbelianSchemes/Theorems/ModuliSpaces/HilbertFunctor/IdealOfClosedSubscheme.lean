@@ -1,11 +1,7 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Basic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.HilbertFunctor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CommutativeAlgebra.MacaulayPower
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.MacaulayGrowth.MacaulayBound
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.MacaulayGrowth.EventualMaximalGrowth
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.MacaulayGrowth.EventuallyPolynomial
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_HilbertFunctor_exists_ideal_forall_mem_iff_app_awayToSection_eq_zero_and_polynomial
 
@@ -133,7 +129,7 @@ noncomputable def satIdeal : Ideal (MvPolynomial (Fin (n + 1)) k) where
     · have hc0 : comp d (homogeneousComponent e c * p) = 0 := by
         apply Subtype.ext
         simp only [comp, homogeneousComponent_mul_of_mem_left (homogeneousComponent_mem e c) p d,
-          if_neg (not_le.mpr hde), Submodule.coe_zero]
+          ite_eq_right (not_le.mpr hde), Submodule.coe_zero]
       rw [hc0]; exact Van_zero ιk d
     · obtain ⟨d', rfl⟩ := Nat.exists_eq_add_of_le hed
       have hceq : comp (e + d') (homogeneousComponent e c * p) =
@@ -141,7 +137,7 @@ noncomputable def satIdeal : Ideal (MvPolynomial (Fin (n + 1)) k) where
             SetLike.mul_mem_graded (comp e c).2 (comp d' p).2⟩ := by
         apply Subtype.ext
         simp only [comp, homogeneousComponent_mul_of_mem_left (homogeneousComponent_mem e c) p (e + d'),
-          if_pos (Nat.le_add_right e d'), Nat.add_sub_cancel_left]
+          ite_eq_left (Nat.le_add_right e d'), Nat.add_sub_cancel_left]
       rw [hceq]
       exact Van_mul_left ιk e (comp e c) (hp d')
 
@@ -164,7 +160,7 @@ theorem mem_satIdeal_iff_of_isHomogeneous {d : ℕ} {F : MvPolynomial (Fin (n + 
   constructor
   · intro h
     have := h d
-    rwa [comp_of_mem ((MvPolynomial.mem_homogeneousSubmodule d F).mpr hF), dif_pos rfl] at this
+    rwa [comp_of_mem ((MvPolynomial.mem_homogeneousSubmodule d F).mpr hF), dite_eq_left rfl] at this
   · intro h e
     rw [comp_of_mem ((MvPolynomial.mem_homogeneousSubmodule d F).mpr hF)]
     split_ifs with hed

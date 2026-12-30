@@ -1,6 +1,3 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.PresheafInternalHom
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.Monoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.TensorPowerBasic
 
 set_option autoImplicit false
@@ -56,14 +53,14 @@ lemma tensorSections_add_right (s : Γ(L, U)) (t t' : Γ(M, U)) :
 lemma tensorSections_smul_left (g : Γ(X, U)) (s : Γ(L, U)) (t : Γ(M, U)) :
     tensorSections (g • s) t = g • tensorSections s t := by
   rw [tensorSections_def, tensorSections_def]
-  letI : CommRing ((X.ringCatSheaf.obj).obj (op U)) := inferInstanceAs (CommRing Γ(X, U))
+  let : CommRing ((X.ringCatSheaf.obj).obj (op U)) := inferInstanceAs (CommRing Γ(X, U))
   erw [← TensorProduct.smul_tmul', LinearMap.map_smul]
   rfl
 
 lemma tensorSections_smul_right (g : Γ(X, U)) (s : Γ(L, U)) (t : Γ(M, U)) :
     tensorSections s (g • t) = g • tensorSections s t := by
   rw [tensorSections_def, tensorSections_def]
-  letI : CommRing ((X.ringCatSheaf.obj).obj (op U)) := inferInstanceAs (CommRing Γ(X, U))
+  let : CommRing ((X.ringCatSheaf.obj).obj (op U)) := inferInstanceAs (CommRing Γ(X, U))
   erw [TensorProduct.tmul_smul, LinearMap.map_smul]
   rfl
 
@@ -114,7 +111,6 @@ lemma map_tensorSections {V : X.Opens} (i : V ⟶ U) (s : Γ(L, U)) (t : Γ(M, U
     ((s : L.val.obj (op U)) ⊗ₜ[Γ(X, U)] (t : M.val.obj (op U)))
   first
     | erw [PresheafOfModulesOfCommRing.Monoidal.tensorObj_map_tmul] at h; exact h.symm
-    | exact h.symm
 
 lemma map_homOfLE_tensorSections {V : X.Opens} (h : V ≤ U) (s : Γ(L, U)) (t : Γ(M, U)) :
     (L ⊗ M).presheaf.map (homOfLE h).op (tensorSections s t) =

@@ -1,6 +1,4 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Valuations.ValuationExtensions.DominatingDiscreteValuationRing
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_IsDiscreteValuationRing_exists_isDiscreteValuationRing_isFractionRing_faithfullyFlat_of_finiteDimensional
 
@@ -50,7 +48,7 @@ theorem solution
 
   obtain ⟨V, hV, hdom, hnon⟩ :=
     ValuationSubring.exists_isDiscreteValuationRing_dominates_of_finiteDimensional (F := K) (E := K') W hW
-  haveI := hV
+  have := hV
   have hmemV : ∀ y : 𝒪, algebraMap 𝒪 K' y ∈ V := fun y => by
     rw [IsScalarTower.algebraMap_apply 𝒪 K K']
     exact hdom _ ((hWmem _).mpr ⟨y, rfl⟩)
@@ -60,11 +58,11 @@ theorem solution
     have := congrArg Subtype.val h
     rw [hg, hg, IsScalarTower.algebraMap_apply 𝒪 K K', IsScalarTower.algebraMap_apply 𝒪 K K'] at this
     exact hinjK ((algebraMap K K').injective this)
-  letI alg : Algebra 𝒪 ↥V := g.toAlgebra
+  let alg : Algebra 𝒪 ↥V := g.toAlgebra
   have halg : ∀ y : 𝒪, algebraMap 𝒪 ↥V y = g y := fun _ => rfl
-  haveI tower : IsScalarTower 𝒪 ↥V K' := IsScalarTower.of_algebraMap_eq (fun y => rfl)
+  have tower : IsScalarTower 𝒪 ↥V K' := IsScalarTower.of_algebraMap_eq (fun y => rfl)
 
-  haveI hloc : IsLocalHom (algebraMap 𝒪 ↥V) := by
+  have hloc : IsLocalHom (algebraMap 𝒪 ↥V) := by
     refine ⟨fun a ha => ?_⟩
     by_contra hna
     have ham : a ∈ maximalIdeal 𝒪 := (IsLocalRing.mem_maximalIdeal _).mpr hna
@@ -76,7 +74,7 @@ theorem solution
     rw [he, ← IsScalarTower.algebraMap_apply 𝒪 K K', ← hg a, ValuationSubring.coe_mem_nonunits_iff] at h1
     exact (IsLocalRing.mem_maximalIdeal _).mp h1 (halg a ▸ ha)
 
-  haveI hflat : Module.Flat 𝒪 ↥V := by
+  have hflat : Module.Flat 𝒪 ↥V := by
     refine IsDedekindDomain.flat_iff_torsion_eq_bot.mpr ?_
     rw [Submodule.eq_bot_iff]
     intro v hv

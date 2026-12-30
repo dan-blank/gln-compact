@@ -50,7 +50,7 @@ theorem finrank_fieldRange_le (X Y : L) (hgen : adjoin K {X, Y} = ⊤) (A B : L)
   have hXalg : IsAlgebraic M X := ⟨P, hP0, hPX⟩
   have hXint : IsIntegral M X := hXalg.isIntegral
 
-  haveI hN'fd : FiniteDimensional M M⟮X⟯ := adjoin.finiteDimensional hXint
+  have hN'fd : FiniteDimensional M M⟮X⟯ := adjoin.finiteDimensional hXint
   have hN'deg : Module.finrank M M⟮X⟯ ≤ d := by
     rw [adjoin.finrank hXint, ← hPdeg]
     exact natDegree_le_natDegree (minpoly.degree_le_of_ne_zero M X hP0 hPX)

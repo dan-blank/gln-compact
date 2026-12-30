@@ -1,22 +1,13 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoAffineOpenCover
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.BaseChange.AffineSectionsTensor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionsTensor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackLocalSection
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.IsomorphismOfCoveringFrames
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.Pullback
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.FrameOfTrivialisation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.GluingOfCocycle
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.GluingOfCocycle
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.UnitCocycle
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.Trivialisation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisedAbelianScheme
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationRosati
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.StalkRegularDiscreteValuation
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.RegularRings.UniqueFactorization
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.RegularRings.IsDomain
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IntegralReduced.IntegralOfDomainStalks
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_isRegularRing_stalk_of_forall_isRegularLocalRing_stalk
@@ -33,16 +24,16 @@ theorem solution
 
   obtain ⟨U, hU, hxU, -⟩ := exists_isAffineOpen_mem_and_subset (X := X) (x := x) (U := ⊤) trivial
 
-  letI algx : Algebra Γ(X, U) (X.presheaf.stalk x) := TopCat.Presheaf.algebra_section_stalk X.presheaf ⟨x, hxU⟩
-  haveI hlocx : IsLocalization.AtPrime (X.presheaf.stalk x) (hU.primeIdealOf ⟨x, hxU⟩).asIdeal :=
+  let algx : Algebra Γ(X, U) (X.presheaf.stalk x) := TopCat.Presheaf.algebra_section_stalk X.presheaf ⟨x, hxU⟩
+  have hlocx : IsLocalization.AtPrime (X.presheaf.stalk x) (hU.primeIdealOf ⟨x, hxU⟩).asIdeal :=
     hU.isLocalization_stalk ⟨x, hxU⟩
-  haveI : IsRegularLocalRing (X.presheaf.stalk x) := hX x
+  have : IsRegularLocalRing (X.presheaf.stalk x) := hX x
   rw [isRegularRing_iff]
   intro q hq
 
   set T := Localization.AtPrime q with hT
   set q' : Ideal Γ(X, U) := q.comap (algebraMap Γ(X, U) (X.presheaf.stalk x)) with hq'
-  haveI hq'p : q'.IsPrime := Ideal.comap_isPrime _ q
+  have hq'p : q'.IsPrime := Ideal.comap_isPrime _ q
   have hlocT : IsLocalization.AtPrime T q' :=
     IsLocalization.isLocalization_isLocalization_atPrime_isLocalization
       ((hU.primeIdealOf ⟨x, hxU⟩).asIdeal.primeCompl) (T := T) q
@@ -52,9 +43,9 @@ theorem solution
     have : hU.fromSpec y ∈ Set.range hU.fromSpec := ⟨y, rfl⟩
     rwa [hU.range_fromSpec] at this
   have hlocy := hU.isLocalization_stalk' y hyU
-  letI algy : Algebra Γ(X, U) (X.presheaf.stalk (hU.fromSpec y)) :=
+  let algy : Algebra Γ(X, U) (X.presheaf.stalk (hU.fromSpec y)) :=
     TopCat.Presheaf.algebra_section_stalk X.presheaf ⟨hU.fromSpec y, hyU⟩
-  haveI : IsRegularLocalRing (X.presheaf.stalk (hU.fromSpec y)) := hX _
+  have : IsRegularLocalRing (X.presheaf.stalk (hU.fromSpec y)) := hX _
 
   have e : X.presheaf.stalk (hU.fromSpec y) ≃ₐ[Γ(X, U)] T :=
     @IsLocalization.algEquiv Γ(X, U) _ y.asIdeal.primeCompl (X.presheaf.stalk (hU.fromSpec y)) _ algy hlocy T _ _
@@ -162,15 +153,15 @@ theorem solution
         pullback.fst q (Spec.map (CommRingCat.ofHom (algebraMap R T))) ⁻¹ᵁ V) := by
 
   let ι : Spec (CommRingCat.of T) ⟶ Spec (CommRingCat.of R) := Spec.map (CommRingCat.ofHom (algebraMap R T))
-  letI algB : Algebra R Γ(B, V) := Scheme.TwoAffineOpenCover.algebraOfHom q V
-  letI algP : Algebra Γ(B, V) Γ(pullback q ι, pullback.fst q ι ⁻¹ᵁ V) :=
+  let algB : Algebra R Γ(B, V) := Scheme.TwoAffineOpenCover.algebraOfHom q V
+  let algP : Algebra Γ(B, V) Γ(pullback q ι, pullback.fst q ι ⁻¹ᵁ V) :=
     ((pullback.fst q ι).app V).hom.toAlgebra
 
-  letI algRP : Algebra R Γ(pullback q ι, pullback.fst q ι ⁻¹ᵁ V) :=
+  let algRP : Algebra R Γ(pullback q ι, pullback.fst q ι ⁻¹ᵁ V) :=
     Scheme.TwoAffineOpenCover.algebraOfHom (pullback.fst q ι ≫ q) (pullback.fst q ι ⁻¹ᵁ V)
   show IsLocalization (Algebra.algebraMapSubmonoid Γ(B, V) M) Γ(pullback q ι, pullback.fst q ι ⁻¹ᵁ V)
 
-  haveI hT : IsLocalization (Algebra.algebraMapSubmonoid Γ(B, V) M) (Γ(B, V) ⊗[R] T) :=
+  have hT : IsLocalization (Algebra.algebraMapSubmonoid Γ(B, V) M) (Γ(B, V) ⊗[R] T) :=
     IsLocalization.tensor T M
 
   obtain ⟨ε, -, hε, -, -⟩ :=
@@ -508,8 +499,8 @@ lemma isUnit_baseFun_baseChangeProjection (W : (BC T q).Opens) (m : M) : IsUnit 
 
 lemma baseChange_sections_exists_mul_baseFun_eq_app (V : B.Opens) (hV : IsAffineOpen V) (x : Γ(BC T q, pr T q ⁻¹ᵁ V)) :
     ∃ (y : Γ(B, V)) (m : M), x * baseFun (pr T q ≫ q) (pr T q ⁻¹ᵁ V) m = (pr T q).app V y := by
-  letI := ((pr T q).app V).hom.toAlgebra
-  haveI := isLocalization_sections M T q V hV
+  let := ((pr T q).app V).hom.toAlgebra
+  have := isLocalization_sections M T q V hV
   obtain ⟨⟨y, ⟨_, ⟨m, hm, rfl⟩⟩⟩, h⟩ := IsLocalization.surj (M.map (baseFun q V : R →* Γ(B, V))) x
   refine ⟨y, ⟨m, hm⟩, ?_⟩
   rw [← app_baseFun]
@@ -518,8 +509,8 @@ lemma baseChange_sections_exists_mul_baseFun_eq_app (V : B.Opens) (hV : IsAffine
 lemma baseChange_sections_exists_mul_eq_of_app_eq (V : B.Opens) (hV : IsAffineOpen V) (y y' : Γ(B, V))
     (h : (pr T q).app V y = (pr T q).app V y') :
     ∃ m : M, baseFun q V m * y = baseFun q V m * y' := by
-  letI := ((pr T q).app V).hom.toAlgebra
-  haveI := isLocalization_sections M T q V hV
+  let := ((pr T q).app V).hom.toAlgebra
+  have := isLocalization_sections M T q V hV
   obtain ⟨⟨_, ⟨m, hm, rfl⟩⟩, hc⟩ := (IsLocalization.eq_iff_exists (M.map (baseFun q V : R →* Γ(B, V))) _).1 h
   exact ⟨⟨m, hm⟩, hc⟩
 
@@ -528,7 +519,7 @@ lemma exists_of_eq_of_isCompact [QuasiSeparatedSpace B] (W : B.Opens) (hW : IsCo
     ∃ m : M, baseFun q W m * y = baseFun q W m * y' := by
   classical
   obtain ⟨S, hSfin, hWS⟩ := (isCompact_iff_finite_and_eq_biUnion_affineOpens (U := W)).1 hW
-  haveI : Fintype S := hSfin.fintype
+  have : Fintype S := hSfin.fintype
   have hle : ∀ V : S, ((V : B.affineOpens) : B.Opens) ≤ W := fun V => by
     rw [hWS]; exact le_iSup₂ (f := fun (i : B.affineOpens) (_ : i ∈ S) => (i : B.Opens)) V.1 V.2
   have key : ∀ V : S, ∃ m : M,
@@ -570,7 +561,7 @@ lemma spread [QuasiSeparatedSpace B] {ι : Type} [Finite ι] {U : ι → B.Opens
           (BC T' q).presheaf.map (homOfLE (inf_le_right : pr T' q ⁻¹ᵁ U i ⊓ pr T' q ⁻¹ᵁ U j ≤ _)).op (v j) *
             (pr T' q).appInf (U i) (U j) (t₂ i j) := by
   classical
-  haveI := Fintype.ofFinite ι
+  have := Fintype.ofFinite ι
 
   have hsurj := fun k => baseChange_sections_exists_mul_baseFun_eq_app M T q (U k) (hUaff k) (u k)
   choose y m hy using hsurj
@@ -744,21 +735,21 @@ theorem solution
               (by rw [Limits.pullback.condition, Category.assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp, hψr]))).obj 𝓛₂) := by
   classical
 
-  haveI : CompactSpace ↥(Spec (CommRingCat.of (Localization.Away r₀))) :=
+  have : CompactSpace ↥(Spec (CommRingCat.of (Localization.Away r₀))) :=
     (inferInstance : CompactSpace (PrimeSpectrum (Localization.Away r₀)))
-  haveI : CompactSpace
+  have : CompactSpace
       ↑(Limits.pullback f (Spec.map (CommRingCat.ofHom (algebraMap S (Localization.Away r₀))))) :=
     QuasiCompact.compactSpace_of_compactSpace
       (Limits.pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap S (Localization.Away r₀)))))
-  haveI : QuasiSeparatedSpace
+  have : QuasiSeparatedSpace
       ↑(Limits.pullback f (Spec.map (CommRingCat.ofHom (algebraMap S (Localization.Away r₀))))) :=
     (quasiSeparated_iff_quasiSeparatedSpace
       (Limits.pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap S (Localization.Away r₀)))))).mp inferInstance
 
-  letI algRT : Algebra (Localization.Away r₀) (Localization.AtPrime 𝔭) := ψ.toAlgebra
-  haveI : IsScalarTower S (Localization.Away r₀) (Localization.AtPrime 𝔭) :=
+  let algRT : Algebra (Localization.Away r₀) (Localization.AtPrime 𝔭) := ψ.toAlgebra
+  have : IsScalarTower S (Localization.Away r₀) (Localization.AtPrime 𝔭) :=
     IsScalarTower.of_algebraMap_eq (fun x => (congrArg (fun g : S →+* Localization.AtPrime 𝔭 => g x) hψ).symm)
-  haveI hM : IsLocalization ((𝔭.primeCompl).map (algebraMap S (Localization.Away r₀))) (Localization.AtPrime 𝔭) :=
+  have hM : IsLocalization ((𝔭.primeCompl).map (algebraMap S (Localization.Away r₀))) (Localization.AtPrime 𝔭) :=
     IsLocalization.isLocalization_of_submonoid_le (Localization.Away r₀) (Localization.AtPrime 𝔭)
       (Submonoid.powers r₀) 𝔭.primeCompl (Submonoid.powers_le.2 (show r₀ ∈ 𝔭.primeCompl from hr₀))
 
@@ -795,7 +786,7 @@ theorem solution
   let ψr : Localization.Away r₀ →+* Localization.Away (r₀ * s) := IsLocalization.Away.lift r₀ hunit₀
   have hψr : ψr.comp (algebraMap S (Localization.Away r₀)) = algebraMap S (Localization.Away (r₀ * s)) :=
     IsLocalization.Away.lift_comp r₀ hunit₀
-  letI algRT' : Algebra (Localization.Away r₀) (Localization.Away (r₀ * s)) := ψr.toAlgebra
+  let algRT' : Algebra (Localization.Away r₀) (Localization.Away (r₀ * s)) := ψr.toAlgebra
   have hunit : IsUnit (algebraMap (Localization.Away r₀) (Localization.Away (r₀ * s))
       (algebraMap S (Localization.Away r₀) s)) := by
     change IsUnit (ψr (algebraMap S (Localization.Away r₀) s))
@@ -967,7 +958,7 @@ theorem solution
   · exact ⟨fun _ => 1, fun i hi => absurd hi (not_exists.mp hJ i),
       fun i j hi _ => absurd hi (not_exists.mp hJ i)⟩
   obtain ⟨i₀, hs⟩ := hJ
-  letI : NormalizationMonoid B := UniqueFactorizationMonoid.strongNormalizationMonoid.toNormalizationMonoid
+  let : NormalizationMonoid B := UniqueFactorizationMonoid.strongNormalizationMonoid.toNormalizationMonoid
   have hφ0 : ∀ {x : B}, x ≠ 0 → φ x ≠ 0 := fun hx => (map_ne_zero_iff φ hφ).mpr hx
 
   have hunit : ∀ i j, b i ≠ 0 → b j ≠ 0 → u i j * u j i = 1 := fun i j hi hj => by
@@ -1024,7 +1015,7 @@ theorem solution
       apply hφ
       simp only [map_pow, map_mul]
       rw [← hw, ← hNX j' hj', ← hNX j hj, ← hcocycle j j' i₀ hj hj' hs]
-      simp only [map_pow, map_mul]
+      simp only [map_mul]
       ring
     have hν := congrArg (ν p) key
     simp only [ν_mul p (mul_ne_zero hw0 hX0') (pow_ne_zero _ (mul_ne_zero hj hs)), ν_mul p hw0 hX0',
@@ -1061,17 +1052,17 @@ theorem solution
     rw [ν_mul p hX0 hF₁0, ν_mul p (pow_ne_zero _ (mul_ne_zero hj hs)) hF₂0, ν_pow, hνF₁, hνF₂]
     by_cases hps : p ∈ normalizedFactors (b i₀)
     · have hpP : p ∈ (normalizedFactors (b i₀)).toFinset := Multiset.mem_toFinset.mpr hps
-      rw [if_pos hpP, if_pos hpP]
+      rw [ite_eq_left hpP, ite_eq_left hpP]
       have hex : ∃ j, b j ≠ 0 ∧ p ∉ normalizedFactors (b j) := ⟨j, hj, hpj⟩
       have he : e p = c j p := by
-        rw [he_def, dif_pos hex]
+        rw [he_def, dite_eq_left hex]
         exact hc _ _ p (Classical.choose_spec hex).1 hj (Classical.choose_spec hex).2 hpj
       have ht := (e p).toNat_sub_toNat_neg
       rw [hc_def] at he
       linarith
     · have hpP : p ∉ (normalizedFactors (b i₀)).toFinset :=
         fun h => hps (Multiset.mem_toFinset.mp h)
-      rw [if_neg hpP, if_neg hpP, ν_mul p hj hs, ν_eq_zero_of_not_mem hpj,
+      rw [ite_eq_right hpP, ite_eq_right hpP, ν_mul p hj hs, ν_eq_zero_of_not_mem hpj,
         ν_eq_zero_of_not_mem hps]
       have hX : ν p (X j) = 0 :=
         ν_eq_zero_of_dvd_pow hX0 (mul_ne_zero hj hs) hM (by
@@ -1368,7 +1359,7 @@ theorem main [UniqueFactorizationMonoid B] (g : Y ⟶ Spec (CommRingCat.of B)) [
     have hle3 : (S B).basicOpen fij ≤ g ''ᵁ (U i ⊓ U j) := (hDij.trans himg.symm).le
     have memij : genericPoint (S B) ∈ (S B).basicOpen fij := hDij.symm ▸ genericPoint_mem (hD2 i j)
     let z : Γ(S B, g ''ᵁ (U i ⊓ U j)) := (g.appIso (U i ⊓ U j)).inv.hom (c.u i j)
-    haveI hloc := (isAffineOpen_top (S B)).isLocalization_basicOpen fij
+    have hloc := (isAffineOpen_top (S B)).isLocalization_basicOpen fij
     obtain ⟨n, a, hna⟩ := IsLocalization.Away.surj fij (rO hle3 z)
     refine ⟨n, (Scheme.ΓSpecIso (CommRingCat.of B)).hom.hom a, ?_⟩
     have h := congrArg (γ ((S B).basicOpen fij) memij) hna
@@ -1398,7 +1389,7 @@ theorem main [UniqueFactorizationMonoid B] (g : Y ⟶ Spec (CommRingCat.of B)) [
     intro i
     obtain ⟨hi0, ⟨n, x, hx⟩, ⟨m, y, hy⟩⟩ := hh1 i (hne i)
     let f : Γ(S B, ⊤) := toΓ i.1
-    haveI hloc := (isAffineOpen_top (S B)).isLocalization_basicOpen f
+    have hloc := (isAffineOpen_top (S B)).isLocalization_basicOpen f
     have memi : genericPoint (S B) ∈ D i := genericPoint_mem (hD i)
     let s : Γ(S B, D i) := IsLocalization.mk' Γ(S B, D i) (toΓ x) (⟨f ^ n, n, rfl⟩ : Submonoid.powers f)
     let t : Γ(S B, D i) := IsLocalization.mk' Γ(S B, D i) (toΓ y) (⟨f ^ m, m, rfl⟩ : Submonoid.powers f)
@@ -1507,19 +1498,19 @@ theorem solution
       Nonempty ((Scheme.Modules.pullback (W ⊓ V).ι).obj 𝓛 ≅ SheafOfModules.unit (↑(W ⊓ V) : Scheme.{u}).ringCatSheaf) := by
   classical
   obtain ⟨U₀, hU₀, hz0, -⟩ := exists_isAffineOpen_mem_and_subset (x := z) (U := ⊤) (Opens.mem_top z)
-  haveI : IsNoetherianRing Γ(X, U₀) := IsLocallyNoetherian.component_noetherian ⟨U₀, hU₀⟩
-  haveI : Nonempty U₀ := ⟨⟨z, hz0⟩⟩
+  have : IsNoetherianRing Γ(X, U₀) := IsLocallyNoetherian.component_noetherian ⟨U₀, hU₀⟩
+  have : Nonempty U₀ := ⟨⟨z, hz0⟩⟩
 
   let S : Type u := Γ(X, U₀)
   let 𝔭 : Ideal S := (hU₀.primeIdealOf ⟨z, hz0⟩).asIdeal
-  haveI h𝔭 : 𝔭.IsPrime := (hU₀.primeIdealOf ⟨z, hz0⟩).isPrime
+  have h𝔭 : 𝔭.IsPrime := (hU₀.primeIdealOf ⟨z, hz0⟩).isPrime
 
   let A : Scheme.{u} := (W ⊓ U₀ : X.Opens)
   let f : A ⟶ Spec (CommRingCat.of S) := X.homOfLE (inf_le_right : W ⊓ U₀ ≤ U₀) ≫ hU₀.isoSpec.hom
-  haveI : IsOpenImmersion f := inferInstance
-  haveI : IsLocallyNoetherian (Spec (CommRingCat.of S)) := inferInstance
-  haveI : QuasiCompact f := inferInstance
-  haveI : QuasiSeparated f := inferInstance
+  have : IsOpenImmersion f := inferInstance
+  have : IsLocallyNoetherian (Spec (CommRingCat.of S)) := inferInstance
+  have : QuasiCompact f := inferInstance
+  have : QuasiSeparated f := inferInstance
 
   let ι1 : Spec (CommRingCat.of (Localization.Away (1 : S))) ⟶ Spec (CommRingCat.of S) :=
     Spec.map (CommRingCat.ofHom (algebraMap S (Localization.Away (1 : S))))
@@ -1552,12 +1543,12 @@ theorem solution
     pullback.lift (pullback.fst f ι𝔭) (pullback.snd f ι𝔭 ≫ Spec.map (CommRingCat.ofHom ψ))
       (by rw [pullback.condition, Category.assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp, hψ])
 
-  haveI : IsDomain S := show IsDomain Γ(X, U₀) from inferInstance
-  letI : Algebra S (X.presheaf.stalk z) := X.presheaf.algebra_section_stalk (⟨z, hz0⟩ : U₀)
+  have : IsDomain S := show IsDomain Γ(X, U₀) from inferInstance
+  let : Algebra S (X.presheaf.stalk z) := X.presheaf.algebra_section_stalk (⟨z, hz0⟩ : U₀)
   let eSt : X.presheaf.stalk z ≃ₐ[S] Localization.AtPrime 𝔭 :=
     @IsLocalization.algEquiv S _ 𝔭.primeCompl (X.presheaf.stalk z) _ _ (hU₀.isLocalization_stalk ⟨z, hz0⟩)
       (Localization.AtPrime 𝔭) _ _ _
-  haveI : UniqueFactorizationMonoid (Localization.AtPrime 𝔭) := MulEquiv.uniqueFactorizationMonoid eSt.toMulEquiv hz
+  have : UniqueFactorizationMonoid (Localization.AtPrime 𝔭) := MulEquiv.uniqueFactorizationMonoid eSt.toMulEquiv hz
 
   obtain ⟨e𝔭⟩ := AlgebraicGeometry.Scheme.Modules.IsInvertible.nonempty_iso_unit_of_isOpenImmersion_of_uniqueFactorizationMonoid
     (pullback.snd f ι𝔭) (h₁.pullback φ𝔭)
@@ -2014,19 +2005,19 @@ theorem solution
     (fK : AK ⟶ Spec (CommRingCat.of KK)) (gK : AK ⟶ A) (hgK : IsPullback gK fK f (Spec.map (CommRingCat.ofHom (algebraMap R KK))))
     (𝓛K : AK.Modules) (h𝓛K : Scheme.Modules.IsInvertible 𝓛K) :
     ∃ 𝓛 : A.Modules, Scheme.Modules.IsInvertible 𝓛 ∧ Nonempty ((Scheme.Modules.pullback gK).obj 𝓛 ≅ 𝓛K) := by
-  haveI : Smooth f := hA.smooth
-  haveI : IsProper f := hA.proper
+  have : Smooth f := hA.smooth
+  have : IsProper f := hA.proper
 
   have hreg : ∀ x : A, IsRegularLocalRing (A.presheaf.stalk x) := fun x =>
     AlgebraicGeometry.Smooth.isRegularLocalRing_stalk_of_isDiscreteValuationRing R f x
   have hdom : ∀ x : A, IsDomain (A.presheaf.stalk x) := fun x => by
-    haveI := hreg x; exact IsRegularLocalRing.isDomain _
+    have := hreg x; exact IsRegularLocalRing.isDomain _
 
-  haveI : IsLocallyNoetherian A := LocallyOfFiniteType.isLocallyNoetherian f
-  haveI : CompactSpace A := QuasiCompact.compactSpace_of_compactSpace f
-  haveI : IsNoetherian A := ⟨⟩
+  have : IsLocallyNoetherian A := LocallyOfFiniteType.isLocallyNoetherian f
+  have : CompactSpace A := QuasiCompact.compactSpace_of_compactSpace f
+  have : IsNoetherian A := ⟨⟩
 
-  haveI : ConnectedSpace A := by
+  have : ConnectedSpace A := by
     rw [connectedSpace_iff_univ]
     have exists_place_above₆ : ∀ s : ↥(Spec (CommRingCat.of R)), _root_.IsConnected ((⇑f) ⁻¹' {s}) := fun s => hA.connectedFibres s
     have hsurj : Function.Surjective (⇑f) := fun s => by
@@ -2035,14 +2026,14 @@ theorem solution
     have hq : Topology.IsQuotientMap (⇑f) := (f.isClosedMap).isQuotientMap f.continuous hsurj
     have h := Topology.IsCoinducing.isConnected_preimage_of_isClosed exists_place_above₆ hq.isCoinducing isClosed_univ isConnected_univ
     rwa [Set.preimage_univ] at h
-  haveI : IsIntegral A :=
+  have : IsIntegral A :=
     AlgebraicGeometry.isIntegral_of_isLocallyNoetherian_of_connectedSpace_of_forall_isDomain_stalk A hdom
   have hfact : ∀ x : A, UniqueFactorizationMonoid (A.presheaf.stalk x) := fun x => by
-    haveI := AlgebraicGeometry.Scheme.isRegularRing_stalk_of_forall_isRegularLocalRing_stalk hreg x
+    have := AlgebraicGeometry.Scheme.isRegularRing_stalk_of_forall_isRegularLocalRing_stalk hreg x
     exact IsRegularRing.uniqueFactorizationMonoid_of_isLocalRing _
 
   obtain ⟨ϖ, hϖ⟩ := IsDiscreteValuationRing.exists_irreducible R
-  haveI : IsLocalization.Away ϖ KK := by
+  have : IsLocalization.Away ϖ KK := by
     refine (IsLocalization.iff_of_le_of_exists_dvd (M := Submonoid.powers ϖ) (S := KK) (nonZeroDivisors R) ?_ ?_).mpr
       (show IsLocalization (nonZeroDivisors R) KK from inferInstance)
     · exact Submonoid.powers_le.mpr (mem_nonZeroDivisors_of_ne_zero hϖ.ne_zero)
@@ -2052,7 +2043,7 @@ theorem solution
       exact ⟨ϖ ^ m, ⟨m, rfl⟩, ⟨↑u⁻¹, by rw [hm, mul_comm (↑u : R), mul_assoc, Units.mul_inv, mul_one]⟩⟩
   have hopen : IsOpenImmersion (Spec.map (CommRingCat.ofHom (algebraMap R KK))) :=
     IsOpenImmersion.of_isLocalization ϖ
-  haveI : IsOpenImmersion gK := MorphismProperty.of_isPullback hgK.flip hopen
+  have : IsOpenImmersion gK := MorphismProperty.of_isPullback hgK.flip hopen
   exact Scheme.Modules.IsInvertible.exists_isInvertible_pullback_iso_of_isOpenImmersion_of_uniqueFactorizationMonoid_stalk
     hfact gK 𝓛K h𝓛K
 end S_GoodReductionJacobian_AbelianSchemePropertyBundle_exists_isInvertible_pullback_iso_of_isDiscreteValuationRing

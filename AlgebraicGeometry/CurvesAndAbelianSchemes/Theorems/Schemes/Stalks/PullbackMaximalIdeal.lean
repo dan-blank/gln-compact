@@ -96,8 +96,8 @@ theorem solution
   clear y z hy hz
   have hX : IsAffineOpen (⊤ : (pullback pY pZ).Opens) := isAffineOpen_top _
 
-  letI algB : Algebra k Γ(Y, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ pY.appTop).hom.toAlgebra
-  letI algC : Algebra k Γ(Z, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ pZ.appTop).hom.toAlgebra
+  let algB : Algebra k Γ(Y, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ pY.appTop).hom.toAlgebra
+  let algC : Algebra k Γ(Z, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ pZ.appTop).hom.toAlgebra
 
   let εB : Γ(Y, ⊤) →ₐ[k] k := ⟨ev (s ≫ pullback.fst pY pZ), fun r =>
     congrArg (fun φ : k →+* k => φ r) (ev_comp_appTop pY _ hs1)⟩
@@ -171,10 +171,10 @@ theorem solution
       simp [Algebra.TensorProduct.map_tmul]
     | add x x' hx hx' => simp only [map_add, hx, hx']
 
-  letI algSt : Algebra Γ(pullback pY pZ, ⊤) ((pullback pY pZ).presheaf.stalk (s (closedPoint k))) :=
+  let algSt : Algebra Γ(pullback pY pZ, ⊤) ((pullback pY pZ).presheaf.stalk (s (closedPoint k))) :=
     TopCat.Presheaf.algebra_section_stalk (pullback pY pZ).presheaf
       (⟨s (closedPoint k), trivial⟩ : (⊤ : (pullback pY pZ).Opens))
-  haveI hloc : IsLocalization.AtPrime ((pullback pY pZ).presheaf.stalk (s (closedPoint k)))
+  have hloc : IsLocalization.AtPrime ((pullback pY pZ).presheaf.stalk (s (closedPoint k)))
       (hX.primeIdealOf ⟨s (closedPoint k), trivial⟩).asIdeal :=
     hX.isLocalization_stalk ⟨s (closedPoint k), trivial⟩
   rw [← IsLocalization.AtPrime.map_eq_maximalIdeal (hX.primeIdealOf ⟨s (closedPoint k), trivial⟩).asIdeal
@@ -297,14 +297,14 @@ lemma transport {W W' Y Z U V : Scheme.{u}} (ι : W' ⟶ W) [IsOpenImmersion ι]
       (maximalIdeal _).map (g₁.stalkMap w').hom ⊔ (maximalIdeal _).map (g₂.stalkMap w').hom) :
     maximalIdeal (W.presheaf.stalk (ι w')) ≤
       (maximalIdeal _).map (f₁.stalkMap (ι w')).hom ⊔ (maximalIdeal _).map (f₂.stalkMap (ι w')).hom := by
-  haveI hι : IsIso (ι.stalkMap w') := (IsOpenImmersion.iff_isIso_stalkMap.mp inferInstance).2 w'
+  have hι : IsIso (ι.stalkMap w') := (IsOpenImmersion.iff_isIso_stalkMap.mp inferInstance).2 w'
 
   have key : ∀ {T T' : Scheme.{u}} (f : W ⟶ T) (g : W' ⟶ T') (j : T' ⟶ T) [IsOpenImmersion j]
       (h : ι ≫ f = g ≫ j),
       ((maximalIdeal _).map (f.stalkMap (ι w')).hom).map (ι.stalkMap w').hom =
         (maximalIdeal _).map (g.stalkMap w').hom := by
     intro T T' f g j _ h
-    haveI hj : IsIso (j.stalkMap (g w')) := (IsOpenImmersion.iff_isIso_stalkMap.mp inferInstance).2 _
+    have hj : IsIso (j.stalkMap (g w')) := (IsOpenImmersion.iff_isIso_stalkMap.mp inferInstance).2 _
     have hpt : f (ι w') = j (g w') := by rw [← Scheme.Hom.comp_apply, h, Scheme.Hom.comp_apply]
     let c : T.presheaf.stalk (f (ι w')) ≅ T.presheaf.stalk (j (g w')) := T.presheaf.stalkCongr (.of_eq hpt)
     have e : (ι.stalkMap w').hom.comp (f.stalkMap (ι w')).hom =
@@ -346,8 +346,8 @@ theorem solution
     Z.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ (z (closedPoint k))) isOpen_univ
   let U' : Y.Opens := U
   let V' : Z.Opens := V
-  haveI : IsAffine U' := hU
-  haveI : IsAffine V' := hV
+  have : IsAffine U' := hU
+  have : IsAffine V' := hV
 
   have hpt : ∀ p : ↑(Spec (CommRingCat.of k)), p = closedPoint k := fun p ↦ Subsingleton.elim _ _
   have hry : Set.range y ⊆ Set.range U'.ι := by

@@ -1,4 +1,3 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Algebra.RegularLocalRingNonZeroDivisor
 
 set_option autoImplicit false
@@ -91,7 +90,7 @@ theorem isRegularLocalRing_of_isRegularLocalRing_quotient_ofList (rs : List A)
     (hreg : Sequence.IsRegular A rs)
     (hquot : IsRegularLocalRing (A ⧸ Ideal.ofList rs)) :
     IsRegularLocalRing A := by
-  haveI := hquot
+  have := hquot
 
   have hkey : (maximalIdeal A).spanFinrank
       ≤ (maximalIdeal (A ⧸ Ideal.ofList rs)).spanFinrank + rs.length :=
@@ -129,7 +128,7 @@ theorem isRegularLocalRing_of_surjective_ker_ofList {B : Type*} [CommRing B]
     (hreg : Sequence.IsRegular A rs)
     (hB : IsRegularLocalRing B) :
     IsRegularLocalRing A := by
-  haveI := hB
+  have := hB
 
   have e : (A ⧸ Ideal.ofList rs) ≃+* B :=
     (Ideal.quotEquivOfEq hker.symm).trans (RingHom.quotientKerEquivOfSurjective hf)
@@ -152,7 +151,7 @@ theorem isRegularLocalRing_of_isRegularLocalRing_quotient_ofList_iterated :
     | nil =>
 
       rw [Ideal.ofList_nil] at hquot
-      haveI := hquot
+      have := hquot
       exact IsRegularLocalRing.of_ringEquiv (RingEquiv.quotientBot A)
     | cons x rest => exact absurd hlen (by simp)
   | succ n IH =>
@@ -172,8 +171,8 @@ theorem isRegularLocalRing_of_isRegularLocalRing_quotient_ofList_iterated :
         rw [Ne, Ideal.span_singleton_eq_top]
         intro hu
         exact (maximalIdeal.isMaximal A).ne_top (Ideal.eq_top_of_isUnit_mem _ hxm hu)
-      haveI : Nontrivial (A ⧸ Ideal.span {x}) := Ideal.Quotient.nontrivial_iff.mpr hxne
-      haveI : IsLocalRing (A ⧸ Ideal.span {x}) :=
+      have : Nontrivial (A ⧸ Ideal.span {x}) := Ideal.Quotient.nontrivial_iff.mpr hxne
+      have : IsLocalRing (A ⧸ Ideal.span {x}) :=
         IsLocalRing.of_surjective' (Ideal.Quotient.mk (Ideal.span {x}))
           Ideal.Quotient.mk_surjective
 
@@ -190,7 +189,7 @@ theorem isRegularLocalRing_of_isRegularLocalRing_quotient_ofList_iterated :
 
       have hquot' : IsRegularLocalRing ((A ⧸ Ideal.span {x}) ⧸
           Ideal.ofList (rest.map (Ideal.Quotient.mk (Ideal.span {x})))) := by
-        haveI := hquot
+        have := hquot
         refine IsRegularLocalRing.of_ringEquiv (R := A ⧸ Ideal.ofList (x :: rest)) ?_
         exact (Ideal.quotEquivOfEq (Ideal.ofList_cons x rest)).trans
           (((DoubleQuot.quotQuotEquivQuotSup (Ideal.span {x}) (Ideal.ofList rest)).symm).trans
@@ -218,7 +217,7 @@ variable (p : ℕ) [Fact p.Prime]
 
 theorem padicInt_isRegular_singleton_p :
     Sequence.IsRegular ℤ_[p] [(p : ℤ_[p])] := by
-  haveI : IsNoetherianRing ℤ_[p] := PrincipalIdealRing.isNoetherianRing
+  have : IsNoetherianRing ℤ_[p] := PrincipalIdealRing.isNoetherianRing
   apply Sequence.IsRegular.of_isWeaklyRegular_of_mem_maximalIdeal
   · intro r hr
     rw [List.mem_singleton] at hr
@@ -236,13 +235,13 @@ theorem padicInt_quotient_ofList_isRegularLocalRing :
   exact IsRegularLocalRing.of_ringEquiv (padicIntQuotientSpanPEquiv p).symm
 
 theorem isRegularLocalRing_padicInt_via_sequence : IsRegularLocalRing ℤ_[p] := by
-  haveI : IsNoetherianRing ℤ_[p] := PrincipalIdealRing.isNoetherianRing
+  have : IsNoetherianRing ℤ_[p] := PrincipalIdealRing.isNoetherianRing
   exact isRegularLocalRing_of_isRegularLocalRing_quotient_ofList _
     (padicInt_isRegular_singleton_p p)
     (padicInt_quotient_ofList_isRegularLocalRing p)
 
 theorem isRegularLocalRing_padicInt_via_iterated_ascent : IsRegularLocalRing ℤ_[p] := by
-  haveI : IsNoetherianRing ℤ_[p] := PrincipalIdealRing.isNoetherianRing
+  have : IsNoetherianRing ℤ_[p] := PrincipalIdealRing.isNoetherianRing
   exact isRegularLocalRing_of_isRegularLocalRing_quotient_ofList_via_iterated_ascent _
     (padicInt_isRegular_singleton_p p)
     (padicInt_quotient_ofList_isRegularLocalRing p)
@@ -250,7 +249,7 @@ theorem isRegularLocalRing_padicInt_via_iterated_ascent : IsRegularLocalRing ℤ
 theorem padicInt_dimension_jump_length :
     ringKrullDim (ℤ_[p] ⧸ Ideal.ofList [(p : ℤ_[p])])
       + ([(p : ℤ_[p])].length : WithBot ℕ∞) = ringKrullDim ℤ_[p] := by
-  haveI : IsNoetherianRing ℤ_[p] := PrincipalIdealRing.isNoetherianRing
+  have : IsNoetherianRing ℤ_[p] := PrincipalIdealRing.isNoetherianRing
   exact ringKrullDim_add_length_eq_ringKrullDim_of_isRegular _
     (padicInt_isRegular_singleton_p p)
 
@@ -269,7 +268,7 @@ theorem not_forall_isRegularLocalRing_of_quotient_ofList_dropping_isRegular :
         (∀ r ∈ rs, r ∈ maximalIdeal A) → IsRegularLocalRing (A ⧸ Ideal.ofList rs) →
         IsRegularLocalRing A) := by
   intro hclaim
-  haveI : IsNoetherianRing (DualNumber ℚ) := PrincipalIdealRing.isNoetherianRing
+  have : IsNoetherianRing (DualNumber ℚ) := PrincipalIdealRing.isNoetherianRing
   refine not_isRegularLocalRing_dualNumber
     (hclaim (DualNumber ℚ) [DualNumber.eps] ?_ ?_)
   · intro r hr

@@ -4,7 +4,6 @@ import Mathlib.RingTheory.Finiteness.Defs
 import Mathlib.RingTheory.Finiteness.Basic
 import Mathlib.RingTheory.Ideal.Span
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.QuasiCoherent.BasicOpenLocalization
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_finite_sections_of_locallyTrivial
 
@@ -182,7 +181,7 @@ theorem ψ_res {W₁ W₂ : X.Opens} (h₁ : W₁ ≤ V) (h : W₂ ≤ W₁) (m 
 include V e in
 
 theorem locProp {W : X.Opens} (hW : IsAffineOpen W) (hWV : W ≤ V) (g : Γ(X, W)) : LocProp M W g := by
-  haveI := hW.isLocalization_basicOpen g
+  have := hW.isLocalization_basicOpen g
   have hDV : X.basicOpen g ≤ V := (X.basicOpen_le g).trans hWV
   constructor
   · intro x
@@ -253,7 +252,7 @@ theorem finite_sections_of_locallyTrivial'
   have key : ∀ (m : Γ(M, U.1)) (x : U.1), ∃ e : ℕ,
       (hOf x ^ e : Γ(X, U.1)) • m ∈ Submodule.span Γ(X, U.1) ({y x} : Set Γ(M, U.1)) := by
     intro m x
-    haveI := U.2.isLocalization_basicOpen (hOf x)
+    have := U.2.isLocalization_basicOpen (hOf x)
     have hle : X.basicOpen (hOf x) ≤ U.1 := X.basicOpen_le (hOf x)
     obtain ⟨⟨b, ⟨_, k, rfl⟩⟩, hab⟩ := IsLocalization.surj (Submonoid.powers (hOf x))
       (ψ M (VOf x) (eOf x) (hDV x) (rM M hle m))

@@ -42,7 +42,7 @@ theorem solution
 
   have : Nonempty X := inferInstance
   obtain ⟨p₀, hp₀⟩ : ∃ p : X, IsClosed ({p} : Set X) := by
-    haveI : JacobsonSpace X := LocallyOfFiniteType.jacobsonSpace x
+    have : JacobsonSpace X := LocallyOfFiniteType.jacobsonSpace x
     have hcpd : Dense (closedPoints X) := by
       rw [dense_iff_closure_eq, closure_closedPoints]
     obtain ⟨p₀, hp₀⟩ := hcpd.nonempty
@@ -69,7 +69,7 @@ theorem solution
     let φ : pullback x y ⟶ pullback z y := pullback.lift f (pullback.snd x y) hφc
     have hφ_fst : φ ≫ pullback.fst z y = f := pullback.lift_fst _ _ _
     have hφ_snd : φ ≫ pullback.snd z y = pullback.snd x y := pullback.lift_snd _ _ _
-    haveI := LocallyOfFiniteType.jacobsonSpace (pullback.snd x y ≫ y)
+    have := LocallyOfFiniteType.jacobsonSpace (pullback.snd x y ≫ y)
 
     let σX : X ⟶ pullback x y := ProperFactorThroughBase.sliceThrough x y y₀ hy₀
     have hσX_fst : σX ≫ pullback.fst x y = 𝟙 X := pullback.lift_fst _ _ _
@@ -95,17 +95,17 @@ theorem solution
     have hH : (φ.base '' ((φ ≫ pullback.snd z y).base ⁻¹'
         {y₀ (IsLocalRing.closedPoint K)})).Finite := by
       refine Set.Finite.subset (Set.finite_singleton (d (IsLocalRing.closedPoint K))) ?_
-      rw [Set.image_subset_iff, ← Set.diff_eq_empty, ← Set.not_nonempty_iff_eq_empty]
+      rw [Set.image_subset_iff, ← Set.sdiff_eq_empty, ← Set.not_nonempty_iff_eq_empty]
       intro H
       have hpt : IsClosed ({IsLocalRing.closedPoint K} : Set (Spec (CommRingCat.of K))) :=
         isClosed_discrete _
-      haveI : IsClosedImmersion y₀ := isClosedImmersion_of_comp_eq_id y y₀ hy₀
+      have : IsClosedImmersion y₀ := isClosedImmersion_of_comp_eq_id y y₀ hy₀
       have hdsnd : d ≫ pullback.snd z y = y₀ := by
         simp only [d, Category.assoc, hφ_snd]
         rw [hσX_snd, reassoc_of% hx₀]
       have hdsec : d ≫ pullback.snd z y ≫ y = 𝟙 _ := by
         rw [← Category.assoc, hdsnd, hy₀]
-      haveI : IsClosedImmersion d :=
+      have : IsClosedImmersion d :=
         isClosedImmersion_of_comp_eq_id (pullback.snd z y ≫ y) d hdsec
       have hy₀closed : IsClosed ({y₀ (IsLocalRing.closedPoint K)} : Set Y) :=
         Set.image_singleton ▸ y₀.isClosedMap _ hpt
@@ -148,7 +148,7 @@ theorem solution
         simp only [Set.mem_preimage, Set.mem_singleton_iff]
         exact h7
 
-    haveI : IsProper (φ ≫ pullback.snd z y) := by
+    have : IsProper (φ ≫ pullback.snd z y) := by
       rw [hφ_snd]; infer_instance
     obtain ⟨V, hy₀V, hVfin⟩ :=
       exists_finite_imageι_comp_morphismRestrict_of_finite_image_preimage
@@ -158,8 +158,8 @@ theorem solution
 
     have hvC : IsClosed ({(pullback.snd x y) w} : Set Y) := by
       simpa using (pullback.snd x y).isClosedMap _ hwc
-    haveI hφproper : IsProper φ := by
-      haveI : IsProper (φ ≫ pullback.snd z y) := by rw [hφ_snd]; infer_instance
+    have hφproper : IsProper φ := by
+      have : IsProper (φ ≫ pullback.snd z y) := by rw [hφ_snd]; infer_instance
       exact .of_comp _ (pullback.snd z y)
     have hfibr : ((pullback.snd z y).base ⁻¹' {(pullback.snd x y) w}
         ∩ Set.range φ.base).Finite := by
@@ -242,11 +242,11 @@ theorem solution
         rw [← ha, hγσ]
         rw [Scheme.Hom.comp_apply]
 
-    haveI := LocallyOfFiniteType.jacobsonSpace x
-    haveI hPσvf : IsProper (σv ≫ f) := by
+    have := LocallyOfFiniteType.jacobsonSpace x
+    have hPσvf : IsProper (σv ≫ f) := by
       have h1 : (σv ≫ f) ≫ z = x := by
         rw [Category.assoc, hf, ← Category.assoc, hσv_fst, Category.id_comp]
-      haveI : IsProper ((σv ≫ f) ≫ z) := by rw [h1]; infer_instance
+      have : IsProper ((σv ≫ f) ≫ z) := by rw [h1]; infer_instance
       exact .of_comp _ z
     have hsub : ((σv ≫ f).base '' closure Set.univ).Subsingleton := by
       refine subsingleton_image_closure_of_finite_of_isPreirreducible
@@ -286,17 +286,17 @@ theorem solution
     rw [h1, h2]
     exact hsub ⟨p, rfl⟩ ⟨q, rfl⟩
 
-  haveI : LocallyOfFiniteType (f ≫ z) := by
+  have : LocallyOfFiniteType (f ≫ z) := by
     rw [hf]
     infer_instance
   obtain ⟨V, hy₀V, hagree⟩ := hmain
   have hVdense2 : Dense (V : Set Y) := V.isOpen.dense ⟨_, hy₀V⟩
   have hsndOpen2 : IsOpenMap ((pullback.snd x y).base) := by
-    haveI : UniversallyOpen x := inferInstance
+    have : UniversallyOpen x := inferInstance
     exact (pullback.snd x y).isOpenMap
   have hSdense2 : Dense ((pullback.snd x y).base ⁻¹' (V : Set Y)) :=
     hVdense2.preimage hsndOpen2
-  haveI : LocallyOfFiniteType (f ≫ z) := by
+  have : LocallyOfFiniteType (f ≫ z) := by
     rw [hf]
     infer_instance
   exact ext_of_apply_eq z ((pullback.snd x y).base ⁻¹' (V : Set Y))

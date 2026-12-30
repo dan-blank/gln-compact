@@ -35,7 +35,7 @@ theorem solution
     show (Fin.cycleRange (σ j)).symm (σ' (Fin.cycleRange j (j.succAbove k))) = (σ j).succAbove (d.2 k)
     rw [Fin.cycleRange_succAbove, hsucc, Fin.cycleRange_symm_succ]
   · have hs : Equiv.Perm.sign σ' = Equiv.Perm.sign d.2 := by
-      rw [hσ'd, Equiv.Perm.decomposeFin.symm_sign, hd1, if_pos rfl, one_mul]
+      rw [hσ'd, Equiv.Perm.decomposeFin.symm_sign, hd1, ite_eq_left rfl, one_mul]
     have hs' : Equiv.Perm.sign σ' = (-1) ^ ((σ j : Fin (n + 1)) : ℕ) * Equiv.Perm.sign σ * (-1) ^ (j : ℕ) := by
       simp only [hσ', Equiv.Perm.sign_mul, Equiv.Perm.sign_inv, Fin.sign_cycleRange]
     rw [hs'] at hs

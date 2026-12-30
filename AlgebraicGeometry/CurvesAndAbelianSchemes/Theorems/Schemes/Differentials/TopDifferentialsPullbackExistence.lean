@@ -1,12 +1,7 @@
-import Mathlib
 import ForMathlib.Compatibility.Declarations
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.PresheafExteriorPower
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.Determinant
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.KaehlerModule
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackLocalSection
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModel.TopFormOrder
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.TopFormOrder.NeronTopFormMapComposition
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Hom_exists_hom_pullback_topDifferentials_map_pullbackLocalSection_topToSections_eq
 
@@ -216,7 +211,7 @@ def EA (ℓ : M →+ N) (hℓ : ∀ (r : R) (m : M), ℓ (r • m) = f r • ℓ
 variable {f d} in
 lemma exteriorPowerSemilinear_iotaMulti (ℓ : M →+ N) (hℓ : ∀ (r : R) (m : M), ℓ (r • m) = f r • ℓ m) (m : Fin d → M) :
     EA d ℓ hℓ (exteriorPower.ιMulti R d m) = exteriorPower.ιMulti S d (fun i => ℓ (m i)) := by
-  letI := modAlong f (⋀[S]^d N)
+  let := modAlong f (⋀[S]^d N)
   show (exteriorPower.alternatingMapLinearEquiv (ιAlong d ℓ hℓ)) (exteriorPower.ιMulti R d m) = _
   rw [exteriorPower.alternatingMapLinearEquiv_apply_ιMulti]
   rfl
@@ -224,7 +219,7 @@ lemma exteriorPowerSemilinear_iotaMulti (ℓ : M →+ N) (hℓ : ∀ (r : R) (m 
 variable {f d} in
 lemma exteriorPowerSemilinear_smul (ℓ : M →+ N) (hℓ : ∀ (r : R) (m : M), ℓ (r • m) = f r • ℓ m) (r : R) (x : ⋀[R]^d M) :
     EA d ℓ hℓ (r • x) = f r • EA d ℓ hℓ x := by
-  letI := modAlong f (⋀[S]^d N)
+  let := modAlong f (⋀[S]^d N)
   exact (exteriorPower.alternatingMapLinearEquiv (ιAlong d ℓ hℓ)).map_smul r x
 
 end EA
@@ -244,7 +239,7 @@ lemma kd_smul (r : O) (m : Ω[O⁄R']) :
 lemma topFormMap_ιMulti (ω : Fin d → Ω[O⁄R']) :
     NeronModelInfra.TopFormOrder.topFormMap R' K' O F d (exteriorPower.ιMulti O d ω) =
       exteriorPower.ιMulti F d (fun i => KaehlerDifferential.map R' K' O F (ω i)) := by
-  letI := NeronModelInfra.TopFormOrder.moduleAlong O F (⋀[F]^d (Ω[F⁄K']))
+  let := NeronModelInfra.TopFormOrder.moduleAlong O F (⋀[F]^d (Ω[F⁄K']))
   show (exteriorPower.alternatingMapLinearEquiv (NeronModelInfra.TopFormOrder.ιMultiAlong R' K' O F d))
     (exteriorPower.ιMulti O d ω) = _
   rw [exteriorPower.alternatingMapLinearEquiv_apply_ιMulti]
@@ -253,13 +248,13 @@ lemma topFormMap_ιMulti (ω : Fin d → Ω[O⁄R']) :
 lemma topFormMap_smul (r : O) (x : ⋀[O]^d (Ω[O⁄R'])) :
     NeronModelInfra.TopFormOrder.topFormMap R' K' O F d (r • x) =
       algebraMap O F r • NeronModelInfra.TopFormOrder.topFormMap R' K' O F d x := by
-  letI := NeronModelInfra.TopFormOrder.moduleAlong O F (⋀[F]^d (Ω[F⁄K']))
+  let := NeronModelInfra.TopFormOrder.moduleAlong O F (⋀[F]^d (Ω[F⁄K']))
   exact (NeronModelInfra.TopFormOrder.topFormMap R' K' O F d).map_smul r x
 
 lemma topFormMap_eq_exteriorMap (x : ⋀[O]^d (Ω[O⁄R'])) :
     NeronModelInfra.TopFormOrder.topFormMap R' K' O F d x =
       EA (f := algebraMap O F) d (KaehlerDifferential.map R' K' O F).toAddMonoidHom (kd_smul R' K' O F) x := by
-  letI := NeronModelInfra.TopFormOrder.moduleAlong O F (⋀[F]^d (Ω[F⁄K']))
+  let := NeronModelInfra.TopFormOrder.moduleAlong O F (⋀[F]^d (Ω[F⁄K']))
   refine Λext_apply d (g₁ := (NeronModelInfra.TopFormOrder.topFormMap R' K' O F d).toAddMonoidHom)
     (g₂ := EA (f := algebraMap O F) d (KaehlerDifferential.map R' K' O F).toAddMonoidHom (kd_smul R' K' O F))
     (fun r y hy => ?_) (fun m => ?_) x
@@ -522,9 +517,9 @@ lemma key (U : Y.Opens) (η : ⋀[Γ(Y, U)]^d (gY.kaehlerPresheaf.obj (op U))) :
       exteriorPower.map d (gX.kaehlerToSectionsₗ (φ ⁻¹ᵁ U))
         (NeronModelInfra.TopFormOrder.topFormMap A B Γ(Y, U) Γ(X, φ ⁻¹ᵁ U) d η) := by
   intro _ _
-  letI := gY.sectionsAlgebra U; letI := gX.sectionsAlgebra (φ ⁻¹ᵁ U)
-  letI : Algebra Γ(Y, U) Γ(X, φ ⁻¹ᵁ U) := (φ.app U).hom.toAlgebra
-  letI : Algebra A Γ(X, φ ⁻¹ᵁ U) :=
+  let := gY.sectionsAlgebra U; let := gX.sectionsAlgebra (φ ⁻¹ᵁ U)
+  let : Algebra Γ(Y, U) Γ(X, φ ⁻¹ᵁ U) := (φ.app U).hom.toAlgebra
+  let : Algebra A Γ(X, φ ⁻¹ᵁ U) :=
     (CommRingCat.ofHom (algebraMap A B) ≫ gX.constToPresheaf.app (op (φ ⁻¹ᵁ U))).hom.toAlgebra
   refine Λext_apply d
     (g₁ := (EA (f := (φ.app U).hom) d (kaehlerPullbackAddHom gY gX φ hφ U) (kaehlerPullbackAddHom_smul gY gX φ hφ U)).comp
@@ -570,8 +565,8 @@ lemma exteriorRes_eq_topFormMap {V W : X.Opens} (h : W ≤ V) (z : ⋀[Γ(X, V)]
     ∀ [IsScalarTower B Γ(X, V) Γ(X, W)],
     T0.emap gX d h z = NeronModelInfra.TopFormOrder.topFormMap B B Γ(X, V) Γ(X, W) d z := by
   intro _
-  letI := gX.sectionsAlgebra V; letI := gX.sectionsAlgebra W
-  letI : Algebra Γ(X, V) Γ(X, W) := (X.presheaf.map (homOfLE h).op).hom.toAlgebra
+  let := gX.sectionsAlgebra V; let := gX.sectionsAlgebra W
+  let : Algebra Γ(X, V) Γ(X, W) := (X.presheaf.map (homOfLE h).op).hom.toAlgebra
   refine Λext_apply d
     (g₁ := ((T0.preK gX d).map (homOfLE h).op).hom.toAddMonoidHom)
     (g₂ := (letI := NeronModelInfra.TopFormOrder.moduleAlong Γ(X, V) Γ(X, W) (⋀[Γ(X, W)]^d (Ω[Γ(X, W)⁄B]))
@@ -595,8 +590,8 @@ lemma tower_sections {V W : X.Opens} (h : W ≤ V) :
     letI := gX.sectionsAlgebra V; letI := gX.sectionsAlgebra W
     letI : Algebra Γ(X, V) Γ(X, W) := (X.presheaf.map (homOfLE h).op).hom.toAlgebra
     IsScalarTower B Γ(X, V) Γ(X, W) := by
-  letI := gX.sectionsAlgebra V; letI := gX.sectionsAlgebra W
-  letI : Algebra Γ(X, V) Γ(X, W) := (X.presheaf.map (homOfLE h).op).hom.toAlgebra
+  let := gX.sectionsAlgebra V; let := gX.sectionsAlgebra W
+  let : Algebra Γ(X, V) Γ(X, W) := (X.presheaf.map (homOfLE h).op).hom.toAlgebra
   refine IsScalarTower.of_algebraMap_eq fun b => ?_
   have := gX.constToPresheaf.naturality (homOfLE h).op
   have h' := congrArg (fun ψ => ψ.hom b) this
@@ -617,17 +612,17 @@ theorem main :
   refine ⟨θ gY gX φ hφ d, ?_⟩
   intro U _ W _ hWU instAW instABW instAYW η
 
-  letI := gY.sectionsAlgebra U; letI := gX.sectionsAlgebra W; letI := gX.sectionsAlgebra (φ ⁻¹ᵁ U)
-  letI : Algebra Γ(Y, U) Γ(X, W) := (φ.appLE U W hWU).hom.toAlgebra
-  letI : Algebra Γ(Y, U) Γ(X, φ ⁻¹ᵁ U) := (φ.app U).hom.toAlgebra
-  letI : Algebra A Γ(X, φ ⁻¹ᵁ U) :=
+  let := gY.sectionsAlgebra U; let := gX.sectionsAlgebra W; let := gX.sectionsAlgebra (φ ⁻¹ᵁ U)
+  let : Algebra Γ(Y, U) Γ(X, W) := (φ.appLE U W hWU).hom.toAlgebra
+  let : Algebra Γ(Y, U) Γ(X, φ ⁻¹ᵁ U) := (φ.app U).hom.toAlgebra
+  let : Algebra A Γ(X, φ ⁻¹ᵁ U) :=
     (CommRingCat.ofHom (algebraMap A B) ≫ gX.constToPresheaf.app (op (φ ⁻¹ᵁ U))).hom.toAlgebra
-  haveI : IsScalarTower A B Γ(X, φ ⁻¹ᵁ U) := IsScalarTower.of_algebraMap_eq' rfl
-  haveI : IsScalarTower A Γ(Y, U) Γ(X, φ ⁻¹ᵁ U) :=
+  have : IsScalarTower A B Γ(X, φ ⁻¹ᵁ U) := IsScalarTower.of_algebraMap_eq' rfl
+  have : IsScalarTower A Γ(Y, U) Γ(X, φ ⁻¹ᵁ U) :=
     IsScalarTower.of_algebraMap_eq' (congrArg CommRingCat.Hom.hom (fac gY gX φ hφ U))
-  letI : Algebra Γ(X, φ ⁻¹ᵁ U) Γ(X, W) := (X.presheaf.map (homOfLE hWU).op).hom.toAlgebra
-  haveI : IsScalarTower Γ(Y, U) Γ(X, φ ⁻¹ᵁ U) Γ(X, W) := IsScalarTower.of_algebraMap_eq' rfl
-  haveI : IsScalarTower B Γ(X, φ ⁻¹ᵁ U) Γ(X, W) := tower_sections gX hWU
+  let : Algebra Γ(X, φ ⁻¹ᵁ U) Γ(X, W) := (X.presheaf.map (homOfLE hWU).op).hom.toAlgebra
+  have : IsScalarTower Γ(Y, U) Γ(X, φ ⁻¹ᵁ U) Γ(X, W) := IsScalarTower.of_algebraMap_eq' rfl
+  have : IsScalarTower B Γ(X, φ ⁻¹ᵁ U) Γ(X, W) := tower_sections gX hWU
 
   rw [θ_pullbackLocalSection, T0.topToSections_eq, kd_app_unitD_eq_exteriorPullbackAddHom, exteriorPullbackAddHom_apply, key gY gX φ hφ d U η,
     ← T0.topToSections_eq]

@@ -1,6 +1,3 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawFibre
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.RelativeGroupLaw.JacobianRelativeDimensionOverLocalRing
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmoothRelativeDimension.KrullFibreDimension
@@ -20,9 +17,9 @@ theorem rank_kaehlerDifferential_of_isLocalization
     [IsScalarTower A S O] (M : Submonoid S) [IsLocalization M O] [Nontrivial O]
     (r : ℕ) [Algebra.IsStandardSmoothOfRelativeDimension r A S] :
     Module.rank O (Ω[O⁄A]) = r := by
-  haveI : Nontrivial S := (algebraMap S O).domain_nontrivial
-  haveI : Algebra.IsStandardSmooth A S := Algebra.IsStandardSmoothOfRelativeDimension.isStandardSmooth r
-  haveI : IsLocalizedModule M (KaehlerDifferential.map A A S O) := KaehlerDifferential.isLocalizedModule_map A S O M
+  have : Nontrivial S := (algebraMap S O).domain_nontrivial
+  have : Algebra.IsStandardSmooth A S := Algebra.IsStandardSmoothOfRelativeDimension.isStandardSmooth r
+  have : IsLocalizedModule M (KaehlerDifferential.map A A S O) := KaehlerDifferential.isLocalizedModule_map A S O M
   let b := Module.Free.chooseBasis S (Ω[S⁄A])
   let b' := b.ofIsLocalizedModule O M (KaehlerDifferential.map A A S O)
   rw [← b'.mk_eq_rank'', ← Module.Free.rank_eq_card_chooseBasisIndex,
@@ -51,30 +48,30 @@ theorem solution
     exact e' hwV'
   subst hUtop hU'top
 
-  letI algAO : Algebra (Γ(Spec (CommRingCat.of k), ⊤)) (F.presheaf.stalk w) :=
+  let algAO : Algebra (Γ(Spec (CommRingCat.of k), ⊤)) (F.presheaf.stalk w) :=
     (g.app ⊤ ≫ F.presheaf.germ (g ⁻¹ᵁ ⊤) w (e hw)).hom.toAlgebra
 
-  letI a₁ : Algebra (Γ(Spec (CommRingCat.of k), ⊤)) Γ(F, W) := (g.appLE ⊤ W e).hom.toAlgebra
-  haveI : Algebra.IsStandardSmoothOfRelativeDimension m (Γ(Spec (CommRingCat.of k), ⊤)) Γ(F, W) := hm
-  letI s₁ : Algebra Γ(F, W) (F.presheaf.stalk w) := F.presheaf.algebra_section_stalk (⟨w, hw⟩ : W)
-  haveI t₁ : IsScalarTower (Γ(Spec (CommRingCat.of k), ⊤)) Γ(F, W) (F.presheaf.stalk w) :=
+  let a₁ : Algebra (Γ(Spec (CommRingCat.of k), ⊤)) Γ(F, W) := (g.appLE ⊤ W e).hom.toAlgebra
+  have : Algebra.IsStandardSmoothOfRelativeDimension m (Γ(Spec (CommRingCat.of k), ⊤)) Γ(F, W) := hm
+  let s₁ : Algebra Γ(F, W) (F.presheaf.stalk w) := F.presheaf.algebra_section_stalk (⟨w, hw⟩ : W)
+  have t₁ : IsScalarTower (Γ(Spec (CommRingCat.of k), ⊤)) Γ(F, W) (F.presheaf.stalk w) :=
     IsScalarTower.of_algebraMap_eq' (by
       change (g.app ⊤ ≫ F.presheaf.germ (g ⁻¹ᵁ ⊤) w (e hw)).hom =
         (F.presheaf.germ W w hw).hom.comp (g.appLE ⊤ W e).hom
       rw [← CommRingCat.hom_comp, Scheme.Hom.appLE, Category.assoc, TopCat.Presheaf.germ_res])
-  haveI l₁ := hW.isLocalization_stalk ⟨w, hw⟩
+  have l₁ := hW.isLocalization_stalk ⟨w, hw⟩
   have r₁ := KaehlerRankOfLocalization.rank_kaehlerDifferential_of_isLocalization (Γ(Spec (CommRingCat.of k), ⊤)) Γ(F, W)
     (F.presheaf.stalk w) (hW.primeIdealOf ⟨w, hw⟩).asIdeal.primeCompl m
 
-  letI a₂ : Algebra (Γ(Spec (CommRingCat.of k), ⊤)) Γ(F, V') := (g.appLE ⊤ V' e').hom.toAlgebra
-  haveI : Algebra.IsStandardSmoothOfRelativeDimension n (Γ(Spec (CommRingCat.of k), ⊤)) Γ(F, V') := hn
-  letI s₂ : Algebra Γ(F, V') (F.presheaf.stalk w) := F.presheaf.algebra_section_stalk (⟨w, hwV'⟩ : V')
-  haveI t₂ : IsScalarTower (Γ(Spec (CommRingCat.of k), ⊤)) Γ(F, V') (F.presheaf.stalk w) :=
+  let a₂ : Algebra (Γ(Spec (CommRingCat.of k), ⊤)) Γ(F, V') := (g.appLE ⊤ V' e').hom.toAlgebra
+  have : Algebra.IsStandardSmoothOfRelativeDimension n (Γ(Spec (CommRingCat.of k), ⊤)) Γ(F, V') := hn
+  let s₂ : Algebra Γ(F, V') (F.presheaf.stalk w) := F.presheaf.algebra_section_stalk (⟨w, hwV'⟩ : V')
+  have t₂ : IsScalarTower (Γ(Spec (CommRingCat.of k), ⊤)) Γ(F, V') (F.presheaf.stalk w) :=
     IsScalarTower.of_algebraMap_eq' (by
       change (g.app ⊤ ≫ F.presheaf.germ (g ⁻¹ᵁ ⊤) w (e hw)).hom =
         (F.presheaf.germ V' w hwV').hom.comp (g.appLE ⊤ V' e').hom
       rw [← CommRingCat.hom_comp, Scheme.Hom.appLE, Category.assoc, TopCat.Presheaf.germ_res])
-  haveI l₂ := hV'.isLocalization_stalk ⟨w, hwV'⟩
+  have l₂ := hV'.isLocalization_stalk ⟨w, hwV'⟩
   have r₂ := KaehlerRankOfLocalization.rank_kaehlerDifferential_of_isLocalization (Γ(Spec (CommRingCat.of k), ⊤)) Γ(F, V')
     (F.presheaf.stalk w) (hV'.primeIdealOf ⟨w, hwV'⟩).asIdeal.primeCompl n
   exact_mod_cast r₁.symm.trans r₂
@@ -132,9 +129,9 @@ theorem solution
   let V' : (f.fiber y).Opens := (f.fiberι y) ⁻¹ᵁ V ⊓ (f.fiberToSpecResidueField y) ⁻¹ᵁ ⊤
   have H' := Scheme.Hom.isPullback_resLE H hιU e (UY := V') rfl
 
-  haveI : IsAffine U := hU
-  haveI : IsAffine V := hV
-  haveI : IsAffine (⊤ : (Spec (Y.residueField y)).Opens) := isAffineOpen_top (Spec (Y.residueField y))
+  have : IsAffine U := hU
+  have : IsAffine V := hV
+  have : IsAffine (⊤ : (Spec (Y.residueField y)).Opens) := isAffineOpen_top (Spec (Y.residueField y))
 
   have h1 : P (f.resLE U V e).appTop.hom := (hPi.arrow_mk_iso_iff (arrowResLEAppIso f U V e)).mpr h
 
@@ -144,8 +141,8 @@ theorem solution
   let c := H'.flip.isoPullback
   have hc : c.hom ≫ pullback.fst _ _ = (f.fiberToSpecResidueField y).resLE ⊤ V' (by simp [V']) :=
     H'.flip.isoPullback_hom_fst
-  haveI : IsAffine V' := IsAffine.of_isIso c.hom
-  haveI : IsIso c.hom.appTop := by show IsIso (c.hom.app ⊤); infer_instance
+  have : IsAffine V' := IsAffine.of_isIso c.hom
+  have : IsIso c.hom.appTop := by show IsIso (c.hom.app ⊤); infer_instance
   have h3 : P ((f.fiberToSpecResidueField y).resLE ⊤ V' (by simp [V'])).appTop.hom := by
     rw [← hc, Scheme.Hom.comp_appTop, CommRingCat.hom_comp, hPi.cancel_right_isIso]
     exact h2
@@ -194,7 +191,7 @@ theorem solution
   obtain ⟨U, hU, V, hV, hxV, e, hstd⟩ := Smooth.exists_isStandardSmooth f x
 
   obtain ⟨m, hm⟩ : ∃ m : ℕ, (f.appLE U V e).hom.IsStandardSmoothOfRelativeDimension m := by
-    letI := (f.appLE U V e).hom.toAlgebra
+    let := (f.appLE U V e).hom.toAlgebra
     have : Algebra.IsStandardSmooth Γ(Y, U) Γ(X, V) := hstd
     obtain ⟨ι, σ, _, _, ⟨P⟩⟩ := this
     exact ⟨P.dimension, P.isStandardSmoothOfRelativeDimension rfl⟩
@@ -239,12 +236,12 @@ theorem solution
   apply AlgebraicGeometry.smoothOfRelativeDimension_of_smooth_of_forall_fiber f n
   intro s
 
-  haveI hsm : Smooth (RelativeGroupLaw.fibreStr f s) := by
+  have hsm : Smooth (RelativeGroupLaw.fibreStr f s) := by
     dsimp only [RelativeGroupLaw.fibreStr]
     infer_instance
   obtain ⟨d, hd⟩ :=
     GoodReductionJacobian.RelativeGroupLaw.exists_smoothOfRelativeDimension_of_smooth_of_isLocalRing (G.fibre s)
-  haveI := hd
+  have := hd
 
   have hx₀ : (G.one (𝟙 (Spec (CommRingCat.of R)))).1.base s ∈ f.base ⁻¹' {s} := by
     show f.base ((G.one (𝟙 (Spec (CommRingCat.of R)))).1.base s) = s

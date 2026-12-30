@@ -1,20 +1,8 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Tensor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.TwistingSheaf
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.StandardCover
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveTwists.TwistedSpanningSections
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.TwistTrivialOnChart
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Hom
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.FramesGradedModule
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpaceCech.SerreVanishingSaturated
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveTwists.VanishingFromGradedModule
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.TensorMap
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.TwistCoherentFlat
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.QuasicoherentPresheaves.ExactSequenceTensorFlat
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.ConnectingHom
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.QuasicoherentPresheaves.Kernel
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Basic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.FormalFunctions.CoherentSurjectionOntoAdicSystem
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.FormalFunctions.ExactnessOfAdicSystems
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.FormalFunctions.UniqueLiftOfHomomorphism
@@ -329,8 +317,8 @@ theorem j_mem_pow (k : ℕ) (U : V.affineOpens) (x : (S.K k).obj U.1) :
 
 theorem sections_smul_comm (G : OModulePresheaf π) (U : V.Opens) (a : A) (f : Γ(V, U)) (x : G.obj U) :
     f • (a • x) = a • (f • x) := by
-  letI := Scheme.TwoAffineOpenCover.algebraOfHom π U
-  haveI : IsScalarTower A Γ(V, U) (G.obj U) := G.isScalarTower U
+  let := Scheme.TwoAffineOpenCover.algebraOfHom π U
+  have : IsScalarTower A Γ(V, U) (G.obj U) := G.isScalarTower U
   exact smul_algebra_smul_comm a f x
 
 theorem smul_lift_mem_range (m : Fin S.s) (k : ℕ) (U : V.affineOpens) (x : (S.K k).obj U.1)
@@ -642,7 +630,7 @@ theorem proj_basicOpen_awayToSection_ratio (N : ℕ) (j i : Fin (N + 1)) :
       (ProjectiveSpectrum.Proj.awayToSection_germ 𝒜 (MvPolynomial.X j) x hxj)
     simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] at hgerm
     erw [hgerm]
-    haveI : IsLocalHom (Proj.stalkIso' 𝒜 x).toCommRingCatIso.inv.hom := isLocalHom_of_isIso _
+    have : IsLocalHom (Proj.stalkIso' 𝒜 x).toCommRingCatIso.inv.hom := isLocalHom_of_isIso _
     refine (isUnit_map_iff (Proj.stalkIso' 𝒜 x).toCommRingCatIso.inv.hom _).trans ?_
     rw [← HomogeneousLocalization.isUnit_iff_isUnit_val]
     have hval : (HomogeneousLocalization.mapId 𝒜 (Submonoid.powers_le.mpr hxj') z).val
@@ -1190,8 +1178,8 @@ theorem GoodAt.smul_const_uprod {z : (G k).obj (pullbackChart ι l)} (h : GoodAt
   · have h1 := (hs.monMul cc).smul (MvPolynomial.C a)
     rw [monMul_single, single_C_smul, ← Nat.cast_sum, ← Nat.cast_add] at h1
     exact h1
-  · letI := Scheme.TwoAffineOpenCover.algebraOfHom q (pullbackChart ι l)
-    haveI : IsScalarTower A Γ(P, pullbackChart ι l) ((G k).obj (pullbackChart ι l)) := (G k).isScalarTower _
+  · let := Scheme.TwoAffineOpenCover.algebraOfHom q (pullbackChart ι l)
+    have : IsScalarTower A Γ(P, pullbackChart ι l) ((G k).obj (pullbackChart ι l)) := (G k).isScalarTower _
     show a ⨳ (uprod ι l cc ⨳ g l) = _
     rw [hz, ← smul_assoc, Algebra.smul_def]
 
@@ -1507,8 +1495,8 @@ theorem main :
       Function.Surjective
         ((OModulePresheaf.AffHom.tensorMap (φ k) (OModulePresheaf.AffHom.id (ProjSpace.twist q ι d))).H0Map
           (ProjSpace.stdCoverPullback ι)) := by
-  haveI : LocallyOfFiniteType q := locallyOfFiniteType ι hιq
-  haveI : IsLocallyNoetherian P := LocallyOfFiniteType.isLocallyNoetherian q
+  have : LocallyOfFiniteType q := locallyOfFiniteType ι hιq
+  have : IsLocallyNoetherian P := LocallyOfFiniteType.isLocallyNoetherian q
 
   choose K j hKc hKq hji hjr using
     fun k => AlgebraicGeometry.OModulePresheaf.AffHom.exists_isQuasicoherent_injective_range_eq_ker
@@ -1535,7 +1523,7 @@ theorem main :
 
   obtain ⟨δ₀, δ, hδ₀, -, -, -⟩ :=
     AlgebraicGeometry.OModulePresheaf.AffSES.exists_connectingHom S' (ProjSpace.stdCoverPullback ι)
-  haveI : Subsingleton (((K k).tensor T).HSucc (ProjSpace.stdCoverPullback ι) 0) := hd₀ d hd k 0
+  have : Subsingleton (((K k).tensor T).HSucc (ProjSpace.stdCoverPullback ι) 0) := hd₀ d hd k 0
   have hker : LinearMap.ker δ₀ = ⊤ := by
     rw [eq_top_iff]
     intro x _
@@ -1631,7 +1619,7 @@ theorem main :
       E.IsCoherent ∧ E.IsQuasicoherent ∧
       (∀ (k : ℕ) (U : P.affineOpens), Function.Surjective ((θ k).app U)) ∧
       (∀ (k : ℕ) (U : P.affineOpens), (φ k).app U ∘ₗ (θ (k + 1)).app U = (θ k).app U) := by
-  haveI : IsSeparated q := isSeparated ι hιq
+  have : IsSeparated q := isSeparated ι hιq
 
   obtain ⟨d₁, hd₁⟩ :=
     AlgebraicGeometry.OModulePresheaf.exists_forall_exists_H0_tensor_twist_span_eq_top ι hιq (F 0) (hc 0) (hq 0)
@@ -1764,8 +1752,8 @@ noncomputable def Q : OModulePresheaf q where
   module U := inferInstance
   moduleSections U := qModuleSections h U
   isScalarTower U := by
-    letI := Scheme.TwoAffineOpenCover.algebraOfHom q U
-    letI := qModuleSections h U
+    let := Scheme.TwoAffineOpenCover.algebraOfHom q U
+    let := qModuleSections h U
     exact ⟨fun r a => Quotient.ind' fun x => congrArg Submodule.Quotient.mk (smul_assoc r a x)⟩
   res {U U'} hle := Submodule.mapQ _ _ (G.res hle) fun x hx => N_res h hle hx
   res_smul {U U'} hle a z := z.inductionOn' fun x => congrArg Submodule.Quotient.mk (G.res_smul hle a x)
@@ -1800,7 +1788,7 @@ theorem ker_ρ (U : P.affineOpens) : LinearMap.ker ((ρ h).app U) = LinearMap.ra
 
 theorem isCoherent_Q (hGc : G.IsCoherent) : (Q h).IsCoherent := by
   intro U
-  haveI := hGc U
+  have := hGc U
   let f : G.obj U.1 →ₗ[Γ(P, U.1)] (Q h).obj U.1 :=
     { toFun := Submodule.Quotient.mk
       map_add' := fun _ _ => rfl
@@ -2122,8 +2110,8 @@ theorem T_def (k : ℕ) (U : P.Opens) : T I E k U = I ^ (k + 1) • (⊤ : Submo
 
 theorem T_smul_mem (k : ℕ) (U : P.Opens) (a : Γ(P, U)) {x : E.obj U} (hx : x ∈ T I E k U) :
     a • x ∈ T I E k U := by
-  letI := Scheme.TwoAffineOpenCover.algebraOfHom q U
-  haveI : IsScalarTower A Γ(P, U) (E.obj U) := E.isScalarTower U
+  let := Scheme.TwoAffineOpenCover.algebraOfHom q U
+  have : IsScalarTower A Γ(P, U) (E.obj U) := E.isScalarTower U
   refine Submodule.smul_induction_on hx (fun i hi y _ => ?_) (fun x y hx hy => ?_)
   · rw [T_def, smul_algebra_smul_comm i a y]
     exact Submodule.smul_mem_smul hi Submodule.mem_top
@@ -2149,8 +2137,8 @@ noncomputable def trunc (k : ℕ) : OModulePresheaf q where
   module U := inferInstance
   moduleSections U := truncModuleSections I E k U
   isScalarTower U := by
-    letI := Scheme.TwoAffineOpenCover.algebraOfHom q U
-    letI := truncModuleSections I E k U
+    let := Scheme.TwoAffineOpenCover.algebraOfHom q U
+    let := truncModuleSections I E k U
     exact ⟨fun r a => Quotient.ind' fun x => congrArg Submodule.Quotient.mk (smul_assoc r a x)⟩
   res {U U'} hle := Submodule.mapQ _ _ (E.res hle) fun x hx => T_res I E hle k hx
   res_smul {U U'} hle a z := z.inductionOn' fun x => congrArg Submodule.Quotient.mk (E.res_smul hle a x)
@@ -2224,7 +2212,7 @@ theorem ker_truncτ (k : ℕ) (U : P.affineOpens) :
 
 theorem isCoherent_trunc (hEc : E.IsCoherent) (k : ℕ) : (trunc I E k).IsCoherent := by
   intro U
-  haveI := hEc U
+  have := hEc U
   let f : E.obj U.1 →ₗ[Γ(P, U.1)] (trunc I E k).obj U.1 :=
     { toFun := Submodule.Quotient.mk
       map_add' := fun _ _ => rfl
@@ -2262,8 +2250,8 @@ theorem isQuasicoherent_trunc (hEq : E.IsQuasicoherent) (k : ℕ) : (trunc I E k
       refine Submodule.smul_induction_on hx (fun i hi x _ => ?_) (fun x x' hx hx' => ?_)
       · obtain ⟨n, w, hw⟩ := hE1 x
         refine ⟨n, i • w, Submodule.smul_mem_smul hi Submodule.mem_top, ?_⟩
-        letI := Scheme.TwoAffineOpenCover.algebraOfHom q (P.basicOpen f)
-        haveI : IsScalarTower A Γ(P, P.basicOpen f) (E.obj (P.basicOpen f)) := E.isScalarTower _
+        let := Scheme.TwoAffineOpenCover.algebraOfHom q (P.basicOpen f)
+        have : IsScalarTower A Γ(P, P.basicOpen f) (E.obj (P.basicOpen f)) := E.isScalarTower _
         rw [LinearMap.map_smul, hw]
         exact (smul_algebra_smul_comm i (fD n) x).symm
       · obtain ⟨n, w, hw, hwx⟩ := hx
@@ -2304,8 +2292,8 @@ theorem main
         LinearMap.ker ((ψ k).app U) = I ^ (k + 1) • (⊤ : Submodule A (G.obj U.1))) ∧
       (∀ (k : ℕ) (U : P.affineOpens), (φ k).app U ∘ₗ (ψ (k + 1)).app U = (ψ k).app U) := by
 
-  haveI : IsProper (ι ≫ ProjSpace.π A r) := inferInstance
-  haveI : LocallyOfFiniteType (ι ≫ ProjSpace.π A r) := inferInstance
+  have : IsProper (ι ≫ ProjSpace.π A r) := inferInstance
+  have : LocallyOfFiniteType (ι ≫ ProjSpace.π A r) := inferInstance
 
   obtain ⟨E, θ, hEc, hEq, hθs, hθc⟩ :=
     AlgebraicGeometry.OModulePresheaf.exists_isCoherent_forall_surjective_of_forall_ker_eq_pow_smul_top_of_isClosedImmersion

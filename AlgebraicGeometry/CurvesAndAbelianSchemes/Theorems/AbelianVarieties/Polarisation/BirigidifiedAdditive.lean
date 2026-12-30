@@ -1,17 +1,9 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RiemannForm
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationRosati
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.TensorPower
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.MappingProperty
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.MonoidalLocalization
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackMonoidalBasic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.InvertibleSheaf.TheoremOfTheCube
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.AbelianSchemes.JacobianIntegralOverField
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.TensorMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.ExistsInverseMonoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_Polarisation_nonempty_pullback_addMorProd_iso_tensor_of_birigidified
 attribute [-instance] AlgebraicGeometry.SmoothOfRelativeDimension.fiberToSpecResidueField AlgebraicGeometry.SmoothOfRelativeDimension.pullback_snd AlgebraicGeometry.SmoothOfRelativeDimension.pullback_fst AlgebraicGeometry.SmoothOfRelativeDimension.smooth_one AlgebraicGeometry.SmoothProperCurve.isIntegral_pullback_Spec_field AlgebraicGeometry.IsProper.fiberToSpecResidueField AlgebraicCurve.CurveModel.isProper AlgebraicCurve.CurveModel.isIntegral AlgebraicCurve.CurveModel.smooth AlgebraicCurve.Place.instIsScalarTowerSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Divisor.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instSMulAlgEquiv AlgebraicCurve.Place.instIsPrincipalIdealRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instIsDiscreteValuationRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Pic0.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instAlgebraSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instMulActionAlgEquiv AlgebraicCurve.Pic0.instSMulAlgEquiv TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup
@@ -71,7 +63,7 @@ theorem first_slice_eq_pullback_lift :
     (lift (toUnit (AO f ⊗ AO f) ≫ pt f x₀) (𝟙 (AO f ⊗ AO f)) : AO f ⊗ AO f ⟶ AO f ⊗ AO f ⊗ AO f).left ≫ (frameIso f).inv =
       pullback.lift (𝟙 (pullback f f)) ((pullback.fst f f ≫ f) ≫ x₀.1)
         (by rw [Category.id_comp, Category.assoc, x₀.2, Category.comp_id]) := by
-  apply pullback.hom_ext <;> simp [frameIso, pt, pullback.lift_fst, pullback.lift_snd, pullback.lift_fst_assoc, pullback.lift_snd_assoc]
+  apply pullback.hom_ext <;> simp [frameIso, pt, pullback.lift_fst, pullback.lift_snd]
 
 theorem second_slice_eq_pullback_lift :
     (lift (fst (AO f) (AO f)) (lift (toUnit (AO f ⊗ AO f) ≫ pt f x₀) (snd (AO f) (AO f))) :
@@ -80,8 +72,8 @@ theorem second_slice_eq_pullback_lift :
           (by rw [Category.assoc, x₀.2, Category.comp_id, pullback.condition]))
         (pullback.fst f f) (by rw [← Category.assoc, pullback.lift_fst, Category.assoc, x₀.2, Category.comp_id]) := by
   apply pullback.hom_ext
-  · apply pullback.hom_ext <;> simp [frameIso, pt, pullback.lift_fst, pullback.lift_snd, pullback.lift_fst_assoc, pullback.lift_snd_assoc]
-  · simp [frameIso, pt, pullback.lift_fst, pullback.lift_snd, pullback.lift_fst_assoc, pullback.lift_snd_assoc]
+  · apply pullback.hom_ext <;> simp [frameIso, pt, pullback.lift_fst, pullback.lift_snd]
+  · simp [frameIso, pt, pullback.lift_fst, pullback.lift_snd]
 
 theorem third_slice_eq_pullback_lift :
     (lift (fst (AO f) (AO f)) (lift (snd (AO f) (AO f)) (toUnit (AO f ⊗ AO f) ≫ pt f x₀)) :
@@ -90,8 +82,8 @@ theorem third_slice_eq_pullback_lift :
           (by rw [Category.assoc, x₀.2, Category.comp_id, pullback.condition]))
         (pullback.fst f f) (by rw [← Category.assoc, pullback.lift_fst, pullback.condition]) := by
   apply pullback.hom_ext
-  · apply pullback.hom_ext <;> simp [frameIso, pt, pullback.lift_fst, pullback.lift_snd, pullback.lift_fst_assoc, pullback.lift_snd_assoc]
-  · simp [frameIso, pt, pullback.lift_fst, pullback.lift_snd, pullback.lift_fst_assoc, pullback.lift_snd_assoc]
+  · apply pullback.hom_ext <;> simp [frameIso, pt, pullback.lift_fst, pullback.lift_snd]
+  · simp [frameIso, pt, pullback.lift_fst, pullback.lift_snd]
 
 variable {f}
 
@@ -118,14 +110,14 @@ theorem theorem_of_the_cube_pullback_lift (hk : IsAlgClosed k) [IsProper f] [IsI
           (by rw [Category.assoc, z₀.2, Category.comp_id, pullback.condition]))
         (pullback.fst f f) (by rw [← Category.assoc, pullback.lift_fst, pullback.condition]))).obj M ≅ 𝟙_ _)) :
     Nonempty (M ≅ 𝟙_ _) := by
-  haveI := hk
+  have := hk
   let L : (AO f ⊗ AO f ⊗ AO f).left.Modules := (Scheme.Modules.pullback (frameIso f).inv).obj M
   have hL : Scheme.Modules.IsInvertible L := hM.pullback _
-  haveI : IsProper (AO f).hom := inferInstanceAs (IsProper f)
-  haveI : IsIntegral (AO f).left := inferInstanceAs (IsIntegral A)
-  haveI : IsSeparated (AO f).hom := inferInstance
-  haveI : LocallyOfFiniteType (AO f).hom := inferInstance
-  haveI : QuasiCompact (AO f).hom := inferInstance
+  have : IsProper (AO f).hom := inferInstanceAs (IsProper f)
+  have : IsIntegral (AO f).left := inferInstanceAs (IsIntegral A)
+  have : IsSeparated (AO f).hom := inferInstance
+  have : LocallyOfFiniteType (AO f).hom := inferInstance
+  have : QuasiCompact (AO f).hom := inferInstance
   obtain ⟨e₁⟩ := h₁; obtain ⟨e₂⟩ := h₂; obtain ⟨e₃⟩ := h₃
   obtain ⟨e⟩ := AlgebraicGeometry.Scheme.Modules.nonempty_iso_tensorUnit_of_pullback_three_slices_monoidalV2 k
     (AO f) (AO f) (AO f) (pt f x₀) (pt f y₀) (pt f z₀) L hL
@@ -182,8 +174,8 @@ theorem solution
   classical
   obtain ⟨e₁⟩ := h₁
   obtain ⟨e₂⟩ := h₂
-  haveI : IsProper f := hA.proper
-  haveI : IsIntegral A := hA.isIntegral_of_field
+  have : IsProper f := hA.proper
+  have : IsIntegral A := hA.isIntegral_of_field
 
   set m13 := pullback.lift (pullback.fst (pullback.fst f f ≫ f) f ≫ addMor f L) (pullback.snd (pullback.fst f f ≫ f) f)
       (by rw [Category.assoc, addMor_over]; exact pullback.condition) with hm13
@@ -209,8 +201,8 @@ theorem solution
   let ιA : A ⟶ pullback f t₀ := pullback.lift (𝟙 A) f (by rw [Category.id_comp, ht₀, Category.comp_id])
   have hz : ιA ≫ sliceAt f O = z := by
     apply pullback.hom_ext
-    · simp [z, ιA, sliceAt, pullback.lift_fst, pullback.lift_snd]
-    · simp [z, ιA, sliceAt, pullback.lift_fst, pullback.lift_snd, pullback.lift_snd_assoc]
+    · simp [z, ιA, sliceAt, pullback.lift_fst]
+    · simp [z, ιA, sliceAt, pullback.lift_snd, pullback.lift_snd_assoc]
       rfl
 
   have tz : (Scheme.Modules.pullback z).obj 𝓟 ≅ 𝟙_ _ :=
@@ -278,11 +270,11 @@ theorem solution
       (pullback.fst f f) (by rw [← Category.assoc, pullback.lift_fst, pullback.condition])
 
   have c1m : s₁ ≫ m13 = addMor f L ≫ z := by
-    apply pullback.hom_ext <;> simp [s₁, z, hm13, pullback.lift_fst, pullback.lift_snd, addMor_over, pullback.lift_fst_assoc, pullback.lift_snd_assoc] <;> first | rfl | (rw [← Category.assoc, ← Category.assoc, addMor_over]) | (rw [← Category.assoc, ← Category.assoc, ← pullback.condition]) | skip
+    apply pullback.hom_ext <;> simp [s₁, z, hm13, pullback.lift_fst, pullback.lift_snd, pullback.lift_fst_assoc] <;> first | rfl | (rw [← Category.assoc, ← Category.assoc, addMor_over])
   have c1p : s₁ ≫ p13 = pullback.fst f f ≫ z := by
-    apply pullback.hom_ext <;> simp [s₁, z, hp13, pullback.lift_fst, pullback.lift_snd, pullback.lift_fst_assoc, pullback.lift_snd_assoc]
+    apply pullback.hom_ext <;> simp [s₁, z, hp13, pullback.lift_fst, pullback.lift_snd, pullback.lift_fst_assoc]
   have c1q : s₁ ≫ p23 = pullback.snd f f ≫ z := by
-    apply pullback.hom_ext <;> simp [s₁, z, hp23, pullback.lift_fst, pullback.lift_snd, pullback.lift_fst_assoc, pullback.lift_snd_assoc, pullback.condition]
+    apply pullback.hom_ext <;> simp [s₁, z, hp23, pullback.lift_fst, pullback.lift_snd, pullback.lift_fst_assoc, pullback.condition]
   have c2m : s₂ ≫ m13 = (pullbackSymmetry f f).hom := by
     apply pullback.hom_ext
     · rw [pullbackSymmetry_hom_comp_fst, Category.assoc, hm13, pullback.lift_fst, ← Category.assoc]
@@ -290,9 +282,9 @@ theorem solution
       exact E2
     · rw [pullbackSymmetry_hom_comp_snd, Category.assoc, hm13, pullback.lift_snd]; simp [s₂, pullback.lift_snd]
   have c2p : s₂ ≫ p13 = pullback.fst f f ≫ z ≫ (pullbackSymmetry f f).hom := by
-    apply pullback.hom_ext <;> simp [s₂, z, hp13, pullback.lift_fst, pullback.lift_snd, pullback.lift_fst_assoc, pullback.lift_snd_assoc, pullback.condition] <;> first | rfl | (rw [← Category.assoc, ← Category.assoc, addMor_over]) | (rw [← Category.assoc, ← Category.assoc, ← pullback.condition]) | skip
+    apply pullback.hom_ext <;> simp [s₂, z, hp13, pullback.lift_fst, pullback.lift_snd, pullback.lift_fst_assoc, pullback.condition] <;> first | rfl | (rw [← Category.assoc, ← Category.assoc, addMor_over]) | (rw [← Category.assoc, ← Category.assoc, ← pullback.condition])
   have c2q : s₂ ≫ p23 = (pullbackSymmetry f f).hom := by
-    apply pullback.hom_ext <;> simp [s₂, hp23, pullback.lift_fst, pullback.lift_snd, pullback.lift_fst_assoc, pullback.lift_snd_assoc]
+    apply pullback.hom_ext <;> simp [s₂, hp23, pullback.lift_fst, pullback.lift_snd, pullback.lift_fst_assoc]
   have c3m : s₃ ≫ m13 = (pullbackSymmetry f f).hom := by
     apply pullback.hom_ext
     · rw [pullbackSymmetry_hom_comp_fst, Category.assoc, hm13, pullback.lift_fst, ← Category.assoc]
@@ -300,9 +292,9 @@ theorem solution
       exact E3
     · rw [pullbackSymmetry_hom_comp_snd, Category.assoc, hm13, pullback.lift_snd]; simp [s₃, pullback.lift_snd]
   have c3p : s₃ ≫ p13 = (pullbackSymmetry f f).hom := by
-    apply pullback.hom_ext <;> simp [s₃, hp13, pullback.lift_fst, pullback.lift_snd, pullback.lift_fst_assoc, pullback.lift_snd_assoc]
+    apply pullback.hom_ext <;> simp [s₃, hp13, pullback.lift_fst, pullback.lift_snd, pullback.lift_fst_assoc]
   have c3q : s₃ ≫ p23 = pullback.fst f f ≫ z ≫ (pullbackSymmetry f f).hom := by
-    apply pullback.hom_ext <;> simp [s₃, z, hp23, pullback.lift_fst, pullback.lift_snd, pullback.lift_fst_assoc, pullback.lift_snd_assoc, pullback.condition] <;> first | rfl | (rw [← Category.assoc, ← Category.assoc, addMor_over]) | (rw [← Category.assoc, ← Category.assoc, ← pullback.condition]) | skip
+    apply pullback.hom_ext <;> simp [s₃, z, hp23, pullback.lift_fst, pullback.lift_snd, pullback.lift_fst_assoc, pullback.condition] <;> first | rfl | (rw [← Category.assoc, ← Category.assoc, addMor_over]) | (rw [← Category.assoc, ← Category.assoc, ← pullback.condition])
 
   set X := (Scheme.Modules.pullback m13).obj 𝓟 with hX
   set Y := (Scheme.Modules.pullback p13).obj 𝓟 with hY

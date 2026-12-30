@@ -1,14 +1,10 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Constructions
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.QuasicoherentPresheaves.GenericFreeness
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechFiniteness.ShortExactLeft
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechFiniteness.ShortExactMiddle
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechFiniteness.ShortExactRight
 import Mathlib.AlgebraicGeometry.Morphisms.Proper
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import Mathlib.AlgebraicGeometry.Morphisms.Separated
 import Mathlib.AlgebraicGeometry.Noetherian
 import Mathlib.RingTheory.Localization.Away.Basic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.IdealFiltration
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CoherentSheaves.IdealPowerAnnihilates
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CoherentSheaves.DevissageStep
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CoherentSheaves.IdealPowerQuotientCoherent
@@ -20,7 +16,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechFiniteness
 import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
 import Mathlib.RingTheory.Finiteness.Basic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechFiniteness.StructureSheafIntegral
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.OrderedAffineCover
 section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_cechFinite_pushforward_of_isIntegral_of_ih
 
@@ -68,13 +63,13 @@ section KerCoker
 variable {F G : OModulePresheaf π} (φ : Hom F G)
 
 theorem isCoherent_ker [IsLocallyNoetherian V] (hF : F.IsCoherent) : (ker φ).IsCoherent := fun U => by
-  haveI := hF U
-  haveI : IsNoetherianRing Γ(V, U.1) := IsLocallyNoetherian.component_noetherian U
-  haveI : _root_.IsNoetherian Γ(V, U.1) (F.obj U.1) := isNoetherian_of_isNoetherianRing_of_finite _ _
+  have := hF U
+  have : IsNoetherianRing Γ(V, U.1) := IsLocallyNoetherian.component_noetherian U
+  have : _root_.IsNoetherian Γ(V, U.1) (F.obj U.1) := isNoetherian_of_isNoetherianRing_of_finite _ _
   exact Module.Finite.of_injective ((kerImSES φ).inc.appSections U.1) ((kerImSES φ).injective U.1)
 
 theorem isCoherent_coker (hG : G.IsCoherent) : (coker φ).IsCoherent := fun U => by
-  haveI := hG U
+  have := hG U
   exact Module.Finite.of_surjective ((imCokerSES φ).proj.appSections U.1) ((imCokerSES φ).surjective U.1)
 
 theorem isQuasicoherent_coker (hG : G.IsQuasicoherent) (hF : F.IsQuasicoherent) :
@@ -112,7 +107,7 @@ end KerCoker
 
 theorem isCoherent_prod {F G : OModulePresheaf π} (hF : F.IsCoherent) (hG : G.IsCoherent) :
     (F.prod G).IsCoherent :=
-  fun U => by haveI := hF U; haveI := hG U; exact Module.Finite.prod
+  fun U => by have := hF U; have := hG U; exact Module.Finite.prod
 
 theorem isQuasicoherent_prod {F G : OModulePresheaf π} (hF : F.IsQuasicoherent) (hG : G.IsQuasicoherent) :
     (F.prod G).IsQuasicoherent := fun U f => by
@@ -132,7 +127,7 @@ theorem isQuasicoherent_prod {F G : OModulePresheaf π} (hF : F.IsQuasicoherent)
         rw [pow_add, mul_smul, hn₂, smul_zero])⟩
 
 theorem isCoherent_pow {F : OModulePresheaf π} (n : ℕ) (hF : F.IsCoherent) : (F.pow n).IsCoherent :=
-  fun U => by haveI := hF U; exact Module.Finite.pi
+  fun U => by have := hF U; exact Module.Finite.pi
 
 theorem isQuasicoherent_pow {F : OModulePresheaf π} (n : ℕ) (hF : F.IsQuasicoherent) :
     (F.pow n).IsQuasicoherent := fun U f => by
@@ -195,10 +190,10 @@ theorem eq_zero_of_res_basicOpen_eq_zero {F : OModulePresheaf π} (hF : F.IsQuas
 
 theorem isNoetherian_of_isProper [IsNoetherianRing R] (π : V ⟶ Spec (.of R)) [IsProper π] :
     IsNoetherian V := by
-  haveI : LocallyOfFiniteType π := inferInstance
-  haveI : IsLocallyNoetherian (Spec (CommRingCat.of R)) := inferInstance
-  haveI : IsLocallyNoetherian V := LocallyOfFiniteType.isLocallyNoetherian π
-  haveI : CompactSpace V := QuasiCompact.compactSpace_of_compactSpace π
+  have : LocallyOfFiniteType π := inferInstance
+  have : IsLocallyNoetherian (Spec (CommRingCat.of R)) := inferInstance
+  have : IsLocallyNoetherian V := LocallyOfFiniteType.isLocallyNoetherian π
+  have : CompactSpace V := QuasiCompact.compactSpace_of_compactSpace π
   exact {}
 
 section PushUnit
@@ -208,14 +203,14 @@ variable {Z : Scheme.{u}} (i : Z ⟶ V) [IsClosedImmersion i]
 theorem isCoherent_pushforwardUnit : (pushforwardUnit π i).IsCoherent := fun U => by
   show @Module.Finite Γ(V, U.1) Γ(Z, i ⁻¹ᵁ U.1) _ _
     (Module.compHom _ (i.appLE U.1 (i ⁻¹ᵁ U.1) le_rfl).hom)
-  letI : Algebra Γ(V, U.1) Γ(Z, i ⁻¹ᵁ U.1) := (i.appLE U.1 (i ⁻¹ᵁ U.1) le_rfl).hom.toAlgebra
+  let : Algebra Γ(V, U.1) Γ(Z, i ⁻¹ᵁ U.1) := (i.appLE U.1 (i ⁻¹ᵁ U.1) le_rfl).hom.toAlgebra
   exact Module.Finite.of_surjective (Algebra.linearMap _ _) fun x =>
     (i.app_surjective U.1 U.2 x).imp fun a ha =>
       show (i.appLE U.1 _ le_rfl).hom a = x by rw [Scheme.Hom.appLE_eq_app]; exact ha
 
 theorem isQuasicoherent_unit (π : V ⟶ Spec (.of R)) : (unit π).IsQuasicoherent := by
   intro U f
-  haveI := U.2.isLocalization_basicOpen f
+  have := U.2.isLocalization_basicOpen f
   refine ⟨fun x₀ => ?_, fun y hy => ?_⟩
   · let x : Γ(V, V.basicOpen f) := x₀
     obtain ⟨⟨y, _, n, rfl⟩, hxy⟩ :=
@@ -353,15 +348,15 @@ theorem solution
     (hc : (OModulePresheaf.pushforward π (Scheme.IdealSheafData.vanishingIdeal Z₀).subschemeι H).IsCoherent)
     (hq : (OModulePresheaf.pushforward π (Scheme.IdealSheafData.vanishingIdeal Z₀).subschemeι H).IsQuasicoherent) :
     (OModulePresheaf.pushforward π (Scheme.IdealSheafData.vanishingIdeal Z₀).subschemeι H).CechFinite K := by
-  haveI : IsSeparated π := inferInstance
-  haveI : IsNoetherian V := PivotAux.isNoetherian_of_isProper π
-  haveI : IsLocallyNoetherian V := inferInstance
+  have : IsSeparated π := inferInstance
+  have : IsNoetherian V := PivotAux.isNoetherian_of_isProper π
+  have : IsLocallyNoetherian V := inferInstance
   let Z₀S := (Scheme.IdealSheafData.vanishingIdeal Z₀).subscheme
   let iZ := (Scheme.IdealSheafData.vanishingIdeal Z₀).subschemeι
   let G : OModulePresheaf π := OModulePresheaf.pushforward π iZ H
   let O : OModulePresheaf π := OModulePresheaf.pushforwardUnit π iZ
-  haveI := hint
-  haveI : IsProper (iZ ≫ π) := inferInstance
+  have := hint
+  have : IsProper (iZ ≫ π) := inferInstance
   have hOc : O.IsCoherent := PivotAux.isCoherent_pushforwardUnit iZ
   have hOq : O.IsQuasicoherent := PivotAux.isQuasicoherent_pushforwardUnit iZ
   show G.CechFinite K
@@ -396,12 +391,12 @@ theorem solution
     have hψ₀_apply : ∀ {W} (hWU : W ≤ U₀.1) (m : Fin r → Γ(Z₀S, iZ ⁻¹ᵁ W)),
         ψ₀ W hWU m = ∑ i, m i • H.res ((Opens.map iZ.base).monotone hWU) (y i) :=
       fun {W} hWU m => by
-        letI := (fun O => (Scheme.TwoAffineOpenCover.algebraOfHom (iZ ≫ π) O).toModule) (iZ ⁻¹ᵁ W)
+        let := (fun O => (Scheme.TwoAffineOpenCover.algebraOfHom (iZ ≫ π) O).toModule) (iZ ⁻¹ᵁ W)
         exact LinearMap.sum_apply (M₂ := H.obj (iZ ⁻¹ᵁ W)) _ _ m
 
     have hψ₀_Γlin : ∀ {W} (hWU : W ≤ U₀.1) (b : Γ(V, W)) (m : Or.obj W),
         ψ₀ W hWU (b • m) = b • ψ₀ W hWU m := fun {W} hWU b m => by
-      letI := (fun O => (Scheme.TwoAffineOpenCover.algebraOfHom (iZ ≫ π) O).toModule) (iZ ⁻¹ᵁ W)
+      let := (fun O => (Scheme.TwoAffineOpenCover.algebraOfHom (iZ ≫ π) O).toModule) (iZ ⁻¹ᵁ W)
       let m' : Fin r → Γ(Z₀S, iZ ⁻¹ᵁ W) := m
       let bm' : Fin r → Γ(Z₀S, iZ ⁻¹ᵁ W) := b • m
       refine (hψ₀_apply hWU bm').trans
@@ -414,8 +409,8 @@ theorem solution
     have hψ₀_nat : ∀ {W W' : V.Opens} (hWW' : W ≤ W') (hW'U : W' ≤ U₀.1) (m : Or.obj W'),
         G.res hWW' (ψ₀ W' hW'U m) = ψ₀ W (hWW'.trans hW'U) (Or.res hWW' m) :=
       fun {W W'} hWW' hW'U m => by
-        letI := (fun O => (Scheme.TwoAffineOpenCover.algebraOfHom (iZ ≫ π) O).toModule) (iZ ⁻¹ᵁ W')
-        letI := (fun O => (Scheme.TwoAffineOpenCover.algebraOfHom (iZ ≫ π) O).toModule) (iZ ⁻¹ᵁ W)
+        let := (fun O => (Scheme.TwoAffineOpenCover.algebraOfHom (iZ ≫ π) O).toModule) (iZ ⁻¹ᵁ W')
+        let := (fun O => (Scheme.TwoAffineOpenCover.algebraOfHom (iZ ≫ π) O).toModule) (iZ ⁻¹ᵁ W)
         let m' : Fin r → Γ(Z₀S, iZ ⁻¹ᵁ W') := m
         let rm' : Fin r → Γ(Z₀S, iZ ⁻¹ᵁ W) := Or.res hWW' m
         refine (congrArg (G.res hWW') (hψ₀_apply hW'U m')).trans
@@ -635,7 +630,7 @@ theorem exists_cechFinite_idealPow [IsSeparated π] [IsLocallyNoetherian V]
       (idealPow π (Scheme.IdealSheafData.vanishingIdeal Y) F N) := by
 
   let T : Type u := Σ q : Fin (Fintype.card K.ι), K.Idx q
-  haveI : Fintype T := inferInstance
+  have : Fintype T := inferInstance
   choose Nqs hNqs using fun t : T => OModulePresheaf.exists_idealPowSub_eq_bot π Y F hFc hFq hFs
     ⟨K.inter t.2, K.isAffineOpen_inter π t.2⟩
   refine ⟨Finset.univ.sup Nqs,
@@ -713,10 +708,10 @@ p2m_open "AlgebraicGeometry.OModulePresheaf AlgebraicGeometry"
 variable {R : Type u} [CommRing R] {V : Scheme.{u}}
 
 theorem isNoetherian_of_isProper [IsNoetherianRing R] (π : V ⟶ Spec (.of R)) [IsProper π] : IsNoetherian V := by
-  haveI : LocallyOfFiniteType π := inferInstance
-  haveI : IsLocallyNoetherian (Spec (CommRingCat.of R)) := inferInstance
-  haveI : IsLocallyNoetherian V := LocallyOfFiniteType.isLocallyNoetherian π
-  haveI : CompactSpace V := QuasiCompact.compactSpace_of_compactSpace π
+  have : LocallyOfFiniteType π := inferInstance
+  have : IsLocallyNoetherian (Spec (CommRingCat.of R)) := inferInstance
+  have : IsLocallyNoetherian V := LocallyOfFiniteType.isLocallyNoetherian π
+  have : CompactSpace V := QuasiCompact.compactSpace_of_compactSpace π
   exact {}
 
 theorem cechFinite_of_supportedIn_empty (π : V ⟶ Spec (.of R)) [IsSeparated π] (K : V.OrderedAffineCover)
@@ -726,8 +721,8 @@ theorem cechFinite_of_supportedIn_empty (π : V ⟶ Spec (.of R)) [IsSeparated �
       (hFs ⟨_, Scheme.OrderedAffineCover.isAffineOpen_inter π K s⟩ (by rw [hY]; exact Set.inter_empty _)) _ _⟩
   rw [OModulePresheaf.cechFinite_iff]
   refine ⟨?_, fun i => ?_⟩
-  · haveI := hCF 0; infer_instance
-  · haveI := hCF (i + 1); infer_instance
+  · have := hCF 0; infer_instance
+  · have := hCF (i + 1); infer_instance
 
 end AlgebraicGeometry.OModulePresheaf.Driver
 
@@ -743,9 +738,9 @@ theorem solution
       (OModulePresheaf.pushforwardUnit π (Scheme.IdealSheafData.vanishingIdeal Z₀).subschemeι).CechFinite K) :
     ∀ (Y : TopologicalSpace.Closeds V) (F : OModulePresheaf π),
       F.IsCoherent → F.IsQuasicoherent → F.SupportedIn Y → F.CechFinite K := by
-  haveI : IsSeparated π := inferInstance
-  haveI : IsNoetherian V := isNoetherian_of_isProper π
-  haveI : IsLocallyNoetherian V := inferInstance
+  have : IsSeparated π := inferInstance
+  have : IsNoetherian V := isNoetherian_of_isProper π
+  have : IsLocallyNoetherian V := inferInstance
   intro Y
   induction Y using WellFoundedLT.induction with
   | _ Y ihY =>
@@ -812,19 +807,19 @@ variable {R : Type u} [CommRing R] {V Z : Scheme.{u}} (π : V ⟶ Spec (.of R)) 
 variable (F : OModulePresheaf (i ≫ π))
 
 theorem isCoherent_pushforward (hFc : F.IsCoherent) : (pushforward π i F).IsCoherent := fun U => by
-  letI : Module Γ(V, U.1) (F.obj (i ⁻¹ᵁ U.1)) := (pushforward π i F).moduleSections U.1
-  letI : Algebra Γ(V, U.1) Γ(Z, i ⁻¹ᵁ U.1) := (i.appLE U.1 (i ⁻¹ᵁ U.1) le_rfl).hom.toAlgebra
-  haveI : IsScalarTower Γ(V, U.1) Γ(Z, i ⁻¹ᵁ U.1) (F.obj (i ⁻¹ᵁ U.1)) :=
+  let : Module Γ(V, U.1) (F.obj (i ⁻¹ᵁ U.1)) := (pushforward π i F).moduleSections U.1
+  let : Algebra Γ(V, U.1) Γ(Z, i ⁻¹ᵁ U.1) := (i.appLE U.1 (i ⁻¹ᵁ U.1) le_rfl).hom.toAlgebra
+  have : IsScalarTower Γ(V, U.1) Γ(Z, i ⁻¹ᵁ U.1) (F.obj (i ⁻¹ᵁ U.1)) :=
     ⟨fun a b x => by show ((i.appLE U.1 _ le_rfl).hom a * b) • x = _; rw [mul_smul]; rfl⟩
-  haveI : Module.Finite Γ(V, U.1) Γ(Z, i ⁻¹ᵁ U.1) :=
+  have : Module.Finite Γ(V, U.1) Γ(Z, i ⁻¹ᵁ U.1) :=
     Module.Finite.of_surjective (Algebra.linearMap _ _) fun x => by
       obtain ⟨a, ha⟩ := i.app_surjective U.1 U.2 x
       exact ⟨a, show (i.appLE U.1 (i ⁻¹ᵁ U.1) le_rfl).hom a = x by rw [Scheme.Hom.appLE_eq_app]; exact ha⟩
-  haveI := hFc ⟨i ⁻¹ᵁ U.1, U.2.preimage i⟩
+  have := hFc ⟨i ⁻¹ᵁ U.1, U.2.preimage i⟩
   exact Module.Finite.trans (R := Γ(V, U.1)) Γ(Z, i ⁻¹ᵁ U.1) (F.obj (i ⁻¹ᵁ U.1))
 
 theorem isQuasicoherent_pushforward (hFq : F.IsQuasicoherent) : (pushforward π i F).IsQuasicoherent := fun U f => by
-  letI : Module Γ(V, U.1) (F.obj (i ⁻¹ᵁ U.1)) := (pushforward π i F).moduleSections U.1
+  let : Module Γ(V, U.1) (F.obj (i ⁻¹ᵁ U.1)) := (pushforward π i F).moduleSections U.1
   set g : Γ(Z, i ⁻¹ᵁ U.1) := (i.app U.1).hom f with hg_def
   have hbo : i ⁻¹ᵁ V.basicOpen f = Z.basicOpen g := Scheme.preimage_basicOpen i f
   obtain ⟨hs, ha⟩ := hFq ⟨i ⁻¹ᵁ U.1, U.2.preimage i⟩ g
@@ -921,8 +916,8 @@ theorem solution
     F.CechFinite K := by
   refine AlgebraicGeometry.OModulePresheaf.cechFinite_of_forall_integral π K ?_ ⊤ F hc hq ?_
   · intro Z₀ _ hint ih0
-    haveI := hint
-    haveI : IsProper ((Scheme.IdealSheafData.vanishingIdeal Z₀).subschemeι ≫ π) := inferInstance
+    have := hint
+    have : IsProper ((Scheme.IdealSheafData.vanishingIdeal Z₀).subschemeι ≫ π) := inferInstance
     exact (AlgebraicGeometry.OModulePresheaf.cechFinite_pushforward_iff
         (Scheme.IdealSheafData.vanishingIdeal Z₀).subschemeι (OModulePresheaf.unit _) K).mpr
       (AlgebraicGeometry.OModulePresheaf.cechFinite_unit_of_isIntegral_of_ih
@@ -934,7 +929,7 @@ theorem solution
     intro U hU
     have hUbot : (U : V.Opens) = ⊥ :=
       le_bot_iff.mp fun x hx => (Set.ext_iff.mp hU x).mp ⟨hx, trivial⟩
-    haveI : Subsingleton Γ(V, U.1) := hUbot ▸ (inferInstance : Subsingleton Γ(V, (⊥ : V.Opens)))
+    have : Subsingleton Γ(V, U.1) := hUbot ▸ (inferInstance : Subsingleton Γ(V, (⊥ : V.Opens)))
     exact Module.subsingleton Γ(V, U.1) _
 end S_AlgebraicGeometry_OModulePresheaf_cechFinite_of_isProper
 end FermatProofs

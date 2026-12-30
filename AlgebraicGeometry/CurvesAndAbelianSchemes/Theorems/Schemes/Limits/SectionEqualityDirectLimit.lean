@@ -1,9 +1,5 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Algebra.DirectLimit
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoAffineOpenCover
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.BaseChange.AffineSectionsTensor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.TensorProduct.DirectLimit
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_exists_app_eq_app_of_isCompact_of_isDirectLimit
 
@@ -67,7 +63,7 @@ lemma map_one_tmul {K : Type u} [CommRing K] {A A' B : Type u} [CommRing A] [Com
 lemma exists_ge₂ {J : Type u} [Preorder J] [Nonempty J] [IsDirected J (· ≤ ·)] {α β : Type*} [Finite α] [Finite β]
     (f : α → J) (g : β → J) : ∃ m : J, (∀ a, f a ≤ m) ∧ ∀ b, g b ≤ m := by
   classical
-  haveI := Fintype.ofFinite α; haveI := Fintype.ofFinite β
+  have := Fintype.ofFinite α; have := Fintype.ofFinite β
   obtain ⟨m, hm⟩ := Finset.exists_le (Finset.univ.image f ∪ Finset.univ.image g)
   exact ⟨m, fun a => hm _ (Finset.mem_union_left _ (Finset.mem_image_of_mem f (Finset.mem_univ a))),
     fun b => hm _ (Finset.mem_union_right _ (Finset.mem_image_of_mem g (Finset.mem_univ b)))⟩
@@ -151,11 +147,11 @@ lemma nat_gamma (K : Type u) [CommRing K] {X : Scheme.{u}} (fX : X ⟶ Spec (Com
           ((Limits.pullback.fst fX (Spec.map (CommRingCat.ofHom (algebraMap K H')))) ⁻¹ᵁ V)
           (by rw [← hc₁]; exact le_rfl) s)) =
       Algebra.TensorProduct.map ψ (AlgHom.id K Γ(X, V)) (Algebra.TensorProduct.comm K Γ(X, V) H (ε V hV s)) := by
-  letI instK : ∀ V : X.Opens, Algebra K Γ(X, V) := fun V => Scheme.TwoAffineOpenCover.algebraOfHom fX V
-  letI instH : ∀ W : (Limits.pullback fX (Spec.map (CommRingCat.ofHom (algebraMap K H)))).Opens,
+  let instK : ∀ V : X.Opens, Algebra K Γ(X, V) := fun V => Scheme.TwoAffineOpenCover.algebraOfHom fX V
+  let instH : ∀ W : (Limits.pullback fX (Spec.map (CommRingCat.ofHom (algebraMap K H)))).Opens,
       Algebra K Γ(Limits.pullback fX (Spec.map (CommRingCat.ofHom (algebraMap K H))), W) := fun W =>
     Scheme.TwoAffineOpenCover.algebraOfHom (Limits.pullback.fst fX (Spec.map (CommRingCat.ofHom (algebraMap K H))) ≫ fX) W
-  letI instH' : ∀ W : (Limits.pullback fX (Spec.map (CommRingCat.ofHom (algebraMap K H')))).Opens,
+  let instH' : ∀ W : (Limits.pullback fX (Spec.map (CommRingCat.ofHom (algebraMap K H')))).Opens,
       Algebra K Γ(Limits.pullback fX (Spec.map (CommRingCat.ofHom (algebraMap K H'))), W) := fun W =>
     Scheme.TwoAffineOpenCover.algebraOfHom (Limits.pullback.fst fX (Spec.map (CommRingCat.ofHom (algebraMap K H'))) ≫ fX) W
   intro ε hε1 hε1' ε' hε'1 hε'1' V hV s
@@ -227,25 +223,25 @@ theorem solution
         c ≫ Limits.pullback.snd fX (Spec.map (CommRingCat.ofHom (φ i j hij))) = Limits.pullback.snd fX (Spec.map (CommRingCat.ofHom (φ i j' (hij.trans hjj')))) ≫ Spec.map (CommRingCat.ofHom (φ j j' hjj')) →
         c.app ((Limits.pullback.fst fX (Spec.map (CommRingCat.ofHom (φ i j hij)))) ⁻¹ᵁ W) t = c.app ((Limits.pullback.fst fX (Spec.map (CommRingCat.ofHom (φ i j hij)))) ⁻¹ᵁ W) t' := by
   classical
-  haveI : CompactSpace ↥(Spec (CommRingCat.of (G i))) := (inferInstance : CompactSpace (PrimeSpectrum (G i)))
-  haveI : CompactSpace ↥X := QuasiCompact.compactSpace_of_compactSpace fX
-  haveI : QuasiSeparatedSpace ↥X := (quasiSeparated_iff_quasiSeparatedSpace fX).mp inferInstance
+  have : CompactSpace ↥(Spec (CommRingCat.of (G i))) := (inferInstance : CompactSpace (PrimeSpectrum (G i)))
+  have : CompactSpace ↥X := QuasiCompact.compactSpace_of_compactSpace fX
+  have : QuasiSeparatedSpace ↥X := (quasiSeparated_iff_quasiSeparatedSpace fX).mp inferInstance
 
   let J : Type u := {j : ι // i ≤ j}
-  haveI : Nonempty J := ⟨⟨i, le_rfl⟩⟩
-  haveI : IsDirected J (· ≤ ·) := ⟨fun a b => by
+  have : Nonempty J := ⟨⟨i, le_rfl⟩⟩
+  have : IsDirected J (· ≤ ·) := ⟨fun a b => by
     obtain ⟨c, hac, hbc⟩ := directed_of (· ≤ ·) a.1 b.1
     exact ⟨⟨c, a.2.trans hac⟩, hac, hbc⟩⟩
-  letI algK : ∀ j : J, Algebra (G i) (G j.1) := fun j => (φ i j.1 j.2).toAlgebra
-  letI algR : Algebra (G i) R := (g i).toAlgebra
-  letI algGR : ∀ j : J, Algebra (G j.1) R := fun j => (g j.1).toAlgebra
-  haveI hST : ∀ j : J, IsScalarTower (G i) (G j.1) R := fun j =>
+  let algK : ∀ j : J, Algebra (G i) (G j.1) := fun j => (φ i j.1 j.2).toAlgebra
+  let algR : Algebra (G i) R := (g i).toAlgebra
+  let algGR : ∀ j : J, Algebra (G j.1) R := fun j => (g j.1).toAlgebra
+  have hST : ∀ j : J, IsScalarTower (G i) (G j.1) R := fun j =>
     IsScalarTower.of_algebraMap_eq (fun r => (IsDirectLimit.compatibility (f := fun i j h => ⇑(φ i j h))
       (g := fun i => ⇑(g i)) i j.1 j.2 r).symm)
   let f' : ∀ j k : J, j ≤ k → G j.1 →ₐ[G i] G k.1 := fun j k h =>
     { toRingHom := φ j.1 k.1 h
       commutes' := fun r => DirectedSystem.map_map (f := fun i j h => ⇑(φ i j h)) j.2 h r }
-  haveI hDS : DirectedSystem (fun j : J => G j.1) (fun j k h => ⇑(f' j k h)) :=
+  have hDS : DirectedSystem (fun j : J => G j.1) (fun j k h => ⇑(f' j k h)) :=
     ⟨fun j x => DirectedSystem.map_self (f := fun i j h => ⇑(φ i j h)) x,
      fun k j l hlj hjk x => DirectedSystem.map_map (f := fun i j h => ⇑(φ i j h)) hlj hjk x⟩
   have hR' : IsDirectLimit (fun j k h => ⇑(f' j k h)) (fun j : J => ⇑(algebraMap (G j.1) R)) := by
@@ -257,8 +253,8 @@ theorem solution
       exact ⟨⟨l, j.2.trans hjl⟩, hjl, hkl, e⟩
     · exact hR.compatibility j.1 k.1 h x
 
-  letI instK : ∀ V : X.Opens, Algebra (G i) Γ(X, V) := fun V => Scheme.TwoAffineOpenCover.algebraOfHom fX V
-  letI instKR : ∀ W : (Limits.pullback fX (Spec.map (CommRingCat.ofHom (algebraMap (G i) R)))).Opens,
+  let instK : ∀ V : X.Opens, Algebra (G i) Γ(X, V) := fun V => Scheme.TwoAffineOpenCover.algebraOfHom fX V
+  let instKR : ∀ W : (Limits.pullback fX (Spec.map (CommRingCat.ofHom (algebraMap (G i) R)))).Opens,
       Algebra (G i) Γ(Limits.pullback fX (Spec.map (CommRingCat.ofHom (algebraMap (G i) R))), W) := fun W =>
     Scheme.TwoAffineOpenCover.algebraOfHom
       (Limits.pullback.fst fX (Spec.map (CommRingCat.ofHom (algebraMap (G i) R))) ≫ fX) W
@@ -298,7 +294,7 @@ theorem solution
     exact (Algebra.TensorProduct.comm_comp_map_apply _ _ _).symm
 
   let jj : J := ⟨j, hij⟩
-  letI instKj : ∀ W' : (Limits.pullback fX (Spec.map (CommRingCat.ofHom (algebraMap (G i) (G jj.1))))).Opens, Algebra (G i) Γ((Limits.pullback fX (Spec.map (CommRingCat.ofHom (algebraMap (G i) (G jj.1))))), W') := fun W' =>
+  let instKj : ∀ W' : (Limits.pullback fX (Spec.map (CommRingCat.ofHom (algebraMap (G i) (G jj.1))))).Opens, Algebra (G i) Γ((Limits.pullback fX (Spec.map (CommRingCat.ofHom (algebraMap (G i) (G jj.1))))), W') := fun W' =>
     Scheme.TwoAffineOpenCover.algebraOfHom ((Limits.pullback.fst fX (Spec.map (CommRingCat.ofHom (algebraMap (G i) (G jj.1))))) ≫ fX) W'
   obtain ⟨εj, hεjaff, hεj1, hεj1', hεj2⟩ :=
     AlgebraicGeometry.exists_algEquiv_sections_pullback_fst_preimage_tensor_of_isAffineOpen (G i) fX (G jj.1)
@@ -320,7 +316,7 @@ theorem solution
     εj hεj1 hεj1' εR hε1 hε1'
 
   obtain ⟨S, hSfin, hSeq⟩ := (isCompact_iff_finite_and_eq_biUnion_affineOpens (U := W)).1 hW
-  haveI : Finite ↥S := hSfin.to_subtype
+  have : Finite ↥S := hSfin.to_subtype
   have hSle : ∀ V : ↥S, ((V : X.affineOpens) : X.Opens) ≤ W := fun V => by
     rw [hSeq]; exact le_iSup₂ (f := fun (i : X.affineOpens) (_ : i ∈ S) => (i : X.Opens)) V.1 V.2
 
@@ -352,7 +348,7 @@ theorem solution
   obtain ⟨js, hjjs, hm₁s⟩ := directed_of (· ≤ ·) jj m₁
   refine ⟨js.1, hjjs, fun c' hc'₁ hc'₂ => ?_⟩
 
-  letI instKs : ∀ W' : (Limits.pullback fX (Spec.map (CommRingCat.ofHom (algebraMap (G i) (G js.1))))).Opens, Algebra (G i) Γ((Limits.pullback fX (Spec.map (CommRingCat.ofHom (algebraMap (G i) (G js.1))))), W') := fun W' =>
+  let instKs : ∀ W' : (Limits.pullback fX (Spec.map (CommRingCat.ofHom (algebraMap (G i) (G js.1))))).Opens, Algebra (G i) Γ((Limits.pullback fX (Spec.map (CommRingCat.ofHom (algebraMap (G i) (G js.1))))), W') := fun W' =>
     Scheme.TwoAffineOpenCover.algebraOfHom ((Limits.pullback.fst fX (Spec.map (CommRingCat.ofHom (algebraMap (G i) (G js.1))))) ≫ fX) W'
   obtain ⟨εs, -, hεs1, hεs1', -⟩ :=
     AlgebraicGeometry.exists_algEquiv_sections_pullback_fst_preimage_tensor_of_isAffineOpen (G i) fX (G js.1)

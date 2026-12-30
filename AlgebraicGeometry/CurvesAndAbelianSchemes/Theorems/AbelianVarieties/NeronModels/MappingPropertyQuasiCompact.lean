@@ -1,7 +1,4 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.MappingProperty
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.NeronModels.GenericFibreRestrictionInjective
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.NeronPropertyQuasiCompact
 
@@ -139,11 +136,11 @@ theorem solution
       Function.Bijective (genericFibreRestrict R K f t)) :
     NeronUniqueExtension R K f := by
   intro T t ht
-  haveI := ht
+  have := ht
 
   have hsm : ∀ i : T.affineCover.I₀, Smooth (T.affineCover.f i ≫ t) := fun i => inferInstance
   have hqc : ∀ i : T.affineCover.I₀, QuasiCompact (T.affineCover.f i ≫ t) := fun i => by
-    haveI : IsAffine (T.affineCover.X i) := by dsimp [Scheme.affineCover]; infer_instance
+    have : IsAffine (T.affineCover.X i) := by dsimp [Scheme.affineCover]; infer_instance
     infer_instance
   constructor
   ·
@@ -158,7 +155,7 @@ theorem solution
       intro i j
 
       let n : pullback (T.affineCover.f i) (T.affineCover.f j) ⟶ T := pullback.fst _ _ ≫ T.affineCover.f i
-      haveI : Flat (n ≫ t) := inferInstance
+      have : Flat (n ≫ t) := inferInstance
       have e₁ := chartSolution_restrict_eq R K f (T.affineCover.f i) ψ (φ i) (congrArg Subtype.val (hφ i))
         (pullback.fst _ _) n rfl
       have hn₂ : pullback.snd (T.affineCover.f i) (T.affineCover.f j) ≫ T.affineCover.f j = n :=

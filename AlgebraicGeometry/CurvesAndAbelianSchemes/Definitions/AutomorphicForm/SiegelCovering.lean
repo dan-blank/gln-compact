@@ -254,12 +254,12 @@ theorem glFin_globalPoints_mapGL_mem (γ : SL(2, ℤ)) :
   constructor
   · intro i j
     rw [glFin_globalPoints_apply]
-    convert algebraMap_intCast_mem_integralFiniteAdeles (F := F) (γ i j) using 2 <;>
+    convert algebraMap_intCast_mem_integralFiniteAdeles (F := F) (γ i j) using 2;
       simp only [Matrix.SpecialLinearGroup.mapGL_coe_matrix, Matrix.SpecialLinearGroup.map_apply_coe,
         RingHom.mapMatrix_apply, Matrix.map_apply, eq_intCast]
   · intro i j
     rw [← map_inv, ← map_inv, ← map_inv, glFin_globalPoints_apply]
-    convert algebraMap_intCast_mem_integralFiniteAdeles (F := F) ((γ⁻¹ : SL(2, ℤ)) i j) using 2 <;>
+    convert algebraMap_intCast_mem_integralFiniteAdeles (F := F) ((γ⁻¹ : SL(2, ℤ)) i j) using 2;
       simp only [Matrix.SpecialLinearGroup.mapGL_coe_matrix, Matrix.SpecialLinearGroup.map_apply_coe,
         RingHom.mapMatrix_apply, Matrix.map_apply, eq_intCast]
 
@@ -281,9 +281,9 @@ theorem archComponent_centralScalar_archCentralUnit_apply (w₀ : InfinitePlace 
   simp only [archComponent_apply, glArch_apply]
   by_cases h : i = j
   · subst h
-    rw [centralScalar_apply_eq, if_pos rfl]
+    rw [centralScalar_apply_eq, ite_eq_left rfl]
     exact archCentralUnit_fst_self w₀ a
-  · rw [centralScalar_apply_ne _ h, if_neg h]
+  · rw [centralScalar_apply_ne _ h, ite_eq_right h]
     rfl
 
 theorem archComponent_glArch_globalPoints_mapGL (w : InfinitePlace F) (γ : SL(2, ℤ)) :
@@ -326,8 +326,8 @@ theorem coversModCentre_centreCutSiegelSet_rat (hfin : FiniteIntegralCovering �
   have h01 := archComponent_centralScalar_archCentralUnit_apply (F := ℚ) w₀ a 0 1
   have h10 := archComponent_centralScalar_archCentralUnit_apply (F := ℚ) w₀ a 1 0
   have h11 := archComponent_centralScalar_archCentralUnit_apply (F := ℚ) w₀ a 1 1
-  rw [if_pos rfl] at h00 h11
-  rw [if_neg (by decide)] at h01 h10
+  rw [ite_eq_left rfl] at h00 h11
+  rw [ite_eq_right (by decide)] at h01 h10
   rw [hY, mem_centreCutSiegelSet_iff]
   refine ⟨?_, ?_, ?_, ?_⟩
   · rw [map_mul, glFin_centralScalar_archCentralUnit, one_mul, hX, map_mul, hg₁, map_mul]

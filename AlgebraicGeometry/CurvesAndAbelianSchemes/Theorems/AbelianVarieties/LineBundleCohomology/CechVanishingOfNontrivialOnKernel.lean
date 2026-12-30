@@ -1,11 +1,3 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisedAbelianScheme
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationRosati
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationPicZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.TensorPower
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.OrderedAffineCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.OfModules
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.EulerCharacteristic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PicZero.CohomologyVanishing
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PicZero.PullbackToKernel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.Polarisation.AdditionPullbackOnKernel
@@ -13,11 +5,7 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.MumfordBundle.SliceShearIso
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.AbelianSchemes.JacobianGeometricallyIntegral
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.AbelianSchemes.JacobianIntegralOverField
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.OrderedAffineCover.ExistsOfCompactSmall
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechFiniteness.LocallyTrivial
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.GlobalSectionsEquivH0
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.GroupObject
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_Polarisation_cechFinrank_eq_zero_of_forall_comp_mem_kernelPts_of_not_nonempty_pullback_iso_unit
 attribute [-instance] PresheafOfModules.PullbackMonoidal.pullback_monoidal PresheafOfModules.PullbackMonoidal.isIso_δ PresheafOfModules.pushforward_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_η PresheafOfModules.free_monoidal PresheafOfModules.restrictScalars_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_pullback_oplax_tensorator PresheafOfModules.pullback_oplaxMonoidal PresheafOfModules.PullbackMonoidal.instPreservesColimitsOfSizeCompOppositeCommRingCatRingCatForget₂RingHomCarrierCarrierPb PresheafOfModules.pullback_monoidal' AlgebraicGeometry.Scheme.Modules.preservesBinaryProducts_opensMap AlgebraicGeometry.Scheme.Modules.pullback_monoidal AlgebraicGeometry.Scheme.Modules.sheafify_isLocalization' AlgebraicGeometry.Scheme.Modules.preservesTerminal_opensMap AlgebraicGeometry.Scheme.Modules.pullback₀_monoidal AlgebraicGeometry.Scheme.Modules.preservesFiniteProducts_opensMap AlgebraicGeometry.Scheme.Modules.instLiftingPresheafOfModulesSheafifyPresheafWOpensCarrierCarrierCommRingCatGrothendieckTopologyObjFunctorOppositeIsSheafSheafCompPullback₀Pullback DoubleComplex.instModuleE₂I DoubleComplex.Bounded.modR DoubleComplex.instModuleE₂II DoubleComplex.instAddCommGroupE₂II DoubleComplex.Bounded.abGrp DoubleComplex.instAddCommGroupE₂I AlgebraicGeometry.Scheme.OrderedOpenFamily.instFintype AlgebraicGeometry.Scheme.OrderedOpenFamily.instDecidableEqIdx AlgebraicGeometry.Scheme.OrderedOpenFamily.instLinearOrder AlgebraicGeometry.Scheme.OrderedOpenFamily.instFintypeIdx AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instDecidableEqIdx AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintype AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instLinearOrder AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintypeIdx AlgebraicGeometry.OModulePresheaf.instSubsingletonObjZero AlgebraicGeometry.OModulePresheaf.Leray.relAltC_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltCechDifferential_modΓ AlgebraicGeometry.OModulePresheaf.Leray.relAltC_modΓ AlgebraicGeometry.OModulePresheaf.Leray.biC_abGrp AlgebraicGeometry.OModulePresheaf.Leray.relAltH_modΓ AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltCechDifferential_smul AlgebraicGeometry.OModulePresheaf.Leray.relAltH_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.relAltH_smul
@@ -49,11 +37,11 @@ theorem solution
     (hne : ¬ Nonempty ((Scheme.Modules.pullback j).obj 𝓛 ≅ 𝟙_ Y.Modules))
     (𝒦 : A.OrderedAffineCover) (n : ℕ) :
     (OModulePresheaf.ofModules f 𝓛).cechFinrank 𝒦 n = 0 := by
-  haveI : IsProper f := hA.proper
-  haveI : IsProper fY := hY.proper
-  haveI : CompactSpace Y := QuasiCompact.compactSpace_of_compactSpace fY
-  haveI : IsIntegral Y := hY.isIntegral_of_field
-  haveI : GeometricallyIntegral fY := hY.geometricallyIntegral_of_commRing
+  have : IsProper f := hA.proper
+  have : IsProper fY := hY.proper
+  have : CompactSpace Y := QuasiCompact.compactSpace_of_compactSpace fY
+  have : IsIntegral Y := hY.isIntegral_of_field
+  have : GeometricallyIntegral fY := hY.geometricallyIntegral_of_commRing
 
   obtain ⟨𝔙⟩ := AlgebraicGeometry.Scheme.nonempty_orderedAffineCover_of_compactSpace Y
 
@@ -66,12 +54,12 @@ theorem solution
   have hfin : (OModulePresheaf.ofModules fY (𝟙_ Y.Modules)).CechFinite 𝔙 :=
     AlgebraicGeometry.OModulePresheaf.cechFinite_ofModules_of_locallyTrivial fY (𝟙_ Y.Modules)
       (fun y => ⟨⊤, trivial, ⟨Scheme.Modules.pullbackUnitIso _⟩⟩) 𝔙
-  haveI : Module.Finite k ((OModulePresheaf.ofModules fY (𝟙_ Y.Modules)).H0 𝔙) := hfin.1
+  have : Module.Finite k ((OModulePresheaf.ofModules fY (𝟙_ Y.Modules)).H0 𝔙) := hfin.1
   have hY0 : 0 < (OModulePresheaf.ofModules fY (𝟙_ Y.Modules)).cechFinrank 𝔙 0 := by
     obtain ⟨eH⟩ := AlgebraicGeometry.OModulePresheaf.nonempty_sections_top_equiv_H0_ofModules fY (𝟙_ Y.Modules) 𝔙
-    haveI : Nonempty (⊤ : Y.Opens) := ⟨⟨(inferInstance : Nonempty Y).some, trivial⟩⟩
+    have : Nonempty (⊤ : Y.Opens) := ⟨⟨(inferInstance : Nonempty Y).some, trivial⟩⟩
     have hnt : Nontrivial Γ((𝟙_ Y.Modules), (⊤ : Y.Opens)) := Scheme.component_nontrivial Y ⊤
-    haveI : Nontrivial ((OModulePresheaf.ofModules fY (𝟙_ Y.Modules)).H0 𝔙) := eH.injective.nontrivial
+    have : Nontrivial ((OModulePresheaf.ofModules fY (𝟙_ Y.Modules)).H0 𝔙) := eH.injective.nontrivial
     rw [OModulePresheaf.cechFinrank_zero]
     exact Module.finrank_pos
 

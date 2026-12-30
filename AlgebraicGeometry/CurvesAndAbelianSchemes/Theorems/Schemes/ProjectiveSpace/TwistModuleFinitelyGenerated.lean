@@ -1,6 +1,3 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.StandardCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.CechGradedModule
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.TwistingSheaf
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
@@ -54,7 +51,7 @@ theorem proj_basicOpen_awayMk (j : Fin (N + 1)) {d : ℕ}
       (ProjectiveSpectrum.Proj.awayToSection_germ 𝒜 (MvPolynomial.X j) x hxj)
     simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] at hgerm
     erw [hgerm]
-    haveI : IsLocalHom (Proj.stalkIso' 𝒜 x).toCommRingCatIso.inv.hom := isLocalHom_of_isIso _
+    have : IsLocalHom (Proj.stalkIso' 𝒜 x).toCommRingCatIso.inv.hom := isLocalHom_of_isIso _
     refine (isUnit_map_iff (Proj.stalkIso' 𝒜 x).toCommRingCatIso.inv.hom _).trans ?_
     rw [← HomogeneousLocalization.isUnit_iff_isUnit_val]
     have hval : (HomogeneousLocalization.mapId 𝒜 (Submonoid.powers_le.mpr hxj') z).val
@@ -563,7 +560,7 @@ variable {A : Type u} [CommRing A] {N : ℕ} {X : Scheme.{u}}
 
 theorem exists_pow_mul_eq_zero_of_restrict_basicOpen {V : X.Opens} (hV : IsAffineOpen V) (g s : Γ(X, V))
     (hs : restrictFun (X.basicOpen_le g) s = 0) : ∃ n : ℕ, g ^ n * s = 0 := by
-  haveI := hV.isLocalization_basicOpen g
+  have := hV.isLocalization_basicOpen g
   have h0 : algebraMap Γ(X, V) Γ(X, X.basicOpen g) s = algebraMap Γ(X, V) Γ(X, X.basicOpen g) 0 := by
     rw [map_zero]; exact hs
   obtain ⟨⟨_, n, rfl⟩, hc⟩ := IsLocalization.exists_of_eq (M := Submonoid.powers g) h0
@@ -668,7 +665,7 @@ theorem stepC (a : Fin (N + 1) → ℕ) (f : ((twistGradedModule φ π).shift (m
   · rw [hd]
     have hprod : (∏ j, uTop φ i j ^ ((if j ∈ I then n else 0) + (if j = i₀ then K else 0)))
         = uTop φ i i₀ ^ K * ∏ j ∈ I, uTop φ i j ^ n := by
-      simp only [pow_add, Finset.prod_mul_distrib, pow_ite, pow_zero, Finset.prod_ite_eq', Finset.mem_univ, if_true,
+      simp only [pow_add, Finset.prod_mul_distrib, pow_ite, pow_zero, Finset.prod_ite_eq', Finset.mem_univ, ite_true,
         Finset.prod_ite_mem, Finset.univ_inter]
       ring
     rw [hprod]
@@ -725,7 +722,7 @@ variable {A : Type u} [CommRing A] {N : ℕ} {X : Scheme.{u}}
 theorem exists_extend_of_affine {V O : X.Opens} (hV : IsAffineOpen V) (g : Γ(X, V)) (hOV : O ≤ V) (hgO : X.basicOpen g ≤ O)
     (s : Γ(X, O)) : ∃ (n : ℕ) (t : Γ(X, V)),
       restrictFun (X.basicOpen_le g) t = restrictFun (X.basicOpen_le g) g ^ n * restrictFun hgO s := by
-  haveI := hV.isLocalization_basicOpen g
+  have := hV.isLocalization_basicOpen g
   obtain ⟨⟨t, ⟨_, n, rfl⟩⟩, ht⟩ := IsLocalization.surj (Submonoid.powers g) (restrictFun hgO s)
   refine ⟨n, t, ?_⟩
 
@@ -908,7 +905,7 @@ theorem invProd_single_self (M : ℕ) : invProd φ I i₀ (Pi.single i₀ M) = 1
       have h1 : frameUnit φ (j : Fin (N + 1)) i₀ = 1 := by rw [hj, frameUnit_self]
       rw [h1, map_one]
     rw [this, one_pow]
-  · rw [Pi.single_apply, if_neg hj, pow_zero]
+  · rw [Pi.single_apply, ite_eq_right hj, pow_zero]
 
 theorem restrictFun_frameProd_pow (n : ℕ) :
     restrictFun (Wop_le_top φ) (restrictFun (inf_le_right : (⊤ : X.Opens) ⊓ pullbackChart φ i₀ ≤ pullbackChart φ i₀) (frameProd φ I i₀)) ^ n
@@ -916,7 +913,7 @@ theorem restrictFun_frameProd_pow (n : ℕ) :
   classical
   rw [restrictFun_restrictFun, frameProd, map_prod, ← Finset.prod_attach I, ← Finset.prod_pow, dirProd]
   refine Finset.prod_congr rfl fun j _ => ?_
-  rw [if_pos j.2]
+  rw [ite_eq_left j.2]
 
 theorem PsiNum_surjective (h : Γ(X, Wop φ I i₀)) :
     ∃ x : ProjSpaceCech.GradedModule.Frac ((twistGradedModule φ π).shift (m : ℤ)) I, PsiNum φ π m (i₀ := i₀) x = h := by
@@ -953,14 +950,14 @@ theorem PsiNum_surjective (h : Γ(X, Wop φ I i₀)) :
     with hnum_def
   have hnum : num ∈ ((twistGradedModule φ π).shift (m : ℤ)).grade (∑ j, (a j : ℤ)) := by
     refine ⟨fun d' hd' => ?_, fun hd => ?_, fun hd => ?_⟩
-    · simp only [hnum_def, if_neg hd']
+    · simp only [hnum_def, ite_eq_right hd']
     · exfalso; rw [hdeg] at hd; omega
     · show TwistCompatible φ _ ⊤ (num ((∑ j, (a j : ℤ)) + m))
-      simp only [hnum_def, if_pos rfl, hdeg, Int.toNat_natCast]
+      simp only [hnum_def, ite_eq_left rfl, hdeg, Int.toNat_natCast]
       exact hG
   refine ⟨⟨a, ha, num, hnum⟩, ?_⟩
 
-  have hnum_at : num ((∑ j, (a j : ℤ)) + m) = fun i => uTop φ i i₀ ^ R * F i := by simp only [hnum_def, if_pos rfl]
+  have hnum_at : num ((∑ j, (a j : ℤ)) + m) = fun i => uTop φ i i₀ ^ R * F i := by simp only [hnum_def, ite_eq_left rfl]
   have hfi₀ : restrictFun (Wop_le_top φ (I := I)) (f i₀) = restrictFun (Wop_le_top φ) t := by
     have := congrArg (restrictFun (le_inf (Wop_le_top φ (I := I)) inf_le_right : Wop φ I i₀ ≤ Ot φ i₀ i₀)) (hf i₀)
     simp only [map_mul, map_pow, restrictFun_restrictFun, frameUnit_self, map_one, one_pow, one_mul] at this
@@ -1013,7 +1010,7 @@ theorem evalLin_X_mul (v : D.M) (j : Fin (n + 1)) (p : MvPolynomial (Fin (n + 1)
     evalLin D v (X j * p) = D.xMul j (evalLin D v p) := by
   induction p using MvPolynomial.induction_on' with
   | monomial e r =>
-    rw [X, monomial_mul, one_mul, evalLin_monomial, evalLin_monomial, map_smul]
+    rw [X, monomial_mul_monomial, one_mul, evalLin_monomial, evalLin_monomial, map_smul]
     congr 1
     have hcoe : (⇑((Finsupp.single j 1 + e : Fin (n + 1) →₀ ℕ)) : Fin (n + 1) → ℕ) = Pi.single j 1 + ⇑e := by
       funext k
@@ -1047,7 +1044,7 @@ theorem evalLin_mem_grade {a : ℤ} {v : D.M} (hv : v ∈ D.grade a) {d : ℤ} {
       rw [h3, Int.toNat_of_nonneg hd]
     have := GradedModule.monMul_mem_grade D (⇑e) a v hv
     rwa [hdeg, show a + (d + -a) = d by ring] at this
-  · simp only [GradedModule.freeGrade, hd, if_false, Submodule.mem_bot] at hp
+  · simp only [GradedModule.freeGrade, hd, ite_false, Submodule.mem_bot] at hp
     rw [hp, map_zero]
     exact Submodule.zero_mem _
 
@@ -1189,9 +1186,9 @@ theorem exists_chart_generators [IsFinite φ] (i : Fin (N + 1)) :
         (hp : ∀ g, p g ∈ 𝒜 (k g • 1)),
         s = ∑ g ∈ S, fracFun φ i (k g) (p g) (hp g) * g := by
   classical
-  letI alg : Algebra Γ(Proj 𝒜, Proj.basicOpen 𝒜 (MvPolynomial.X i)) Γ(X, pullbackChart φ i) :=
+  let alg : Algebra Γ(Proj 𝒜, Proj.basicOpen 𝒜 (MvPolynomial.X i)) Γ(X, pullbackChart φ i) :=
     (φ.app (Proj.basicOpen 𝒜 (MvPolynomial.X i))).hom.toAlgebra
-  haveI : Module.Finite Γ(Proj 𝒜, Proj.basicOpen 𝒜 (MvPolynomial.X i)) Γ(X, pullbackChart φ i) :=
+  have : Module.Finite Γ(Proj 𝒜, Proj.basicOpen 𝒜 (MvPolynomial.X i)) Γ(X, pullbackChart φ i) :=
     IsFinite.finite_app φ _ (Proj.isAffineOpen_basicOpen 𝒜 _ (X_mem_one A N i) one_pos)
   obtain ⟨S, hS⟩ := Module.Finite.fg_top (R := Γ(Proj 𝒜, Proj.basicOpen 𝒜 (MvPolynomial.X i))) (M := Γ(X, pullbackChart φ i))
   refine ⟨S, fun s => ?_⟩

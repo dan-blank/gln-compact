@@ -1,6 +1,4 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.TateCurve.TorsionParametrization
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 namespace FermatProofs.S_TateCurve_point_mul_eq_add_of_norm_le_one
 
 set_option linter.unusedSectionVars false
@@ -200,8 +198,8 @@ theorem exists_pow_eq_one_forall_ne {L : Type*} [Field L] [IsAlgClosed L] [CharZ
   have hfac : ∀ t ∈ l, (C t.1 * X ^ t.2.2 - C t.2.1 : L[X]) ≠ 0 := by
     intro t ht h
     have h2 := congrArg (fun p : L[X] => p.coeff t.2.2) h
-    simp only [coeff_sub, coeff_C_mul, coeff_X_pow, if_true, mul_one, coeff_C, (hl t ht).2,
-      if_false, sub_zero, coeff_zero] at h2
+    simp only [coeff_sub, coeff_C_mul, coeff_X_pow, ite_true, mul_one, coeff_C, (hl t ht).2,
+      ite_false, sub_zero, coeff_zero] at h2
     exact (hl t ht).1 h2
   have hP : P ≠ 0 := by
     refine List.prod_ne_zero fun h0 => ?_
@@ -210,7 +208,7 @@ theorem exists_pow_eq_one_forall_ne {L : Type*} [Field L] [IsAlgClosed L] [CharZ
   let B : Finset L := P.roots.toFinset
   set n : ℕ := B.card + 1 with hn
   have hn0 : n ≠ 0 := Nat.succ_ne_zero _
-  haveI : NeZero (n : L) := NeZero.charZero
+  have : NeZero (n : L) := NeZero.charZero
   obtain ⟨ζ, hζ⟩ := HasEnoughRootsOfUnity.exists_primitiveRoot L n
   have hcard : B.card < (Polynomial.nthRootsFinset n (1 : L)).card := by
     rw [hζ.card_nthRootsFinset]; omega

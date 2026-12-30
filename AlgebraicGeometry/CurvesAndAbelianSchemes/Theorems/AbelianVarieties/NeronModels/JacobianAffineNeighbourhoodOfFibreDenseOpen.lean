@@ -1,7 +1,5 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.DiscreteSpecialFibreGenericStalk
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Morphisms.FiniteLocallyFreeQuotientBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Quotients.AffineFiniteFlatEquivalenceRelation
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.FiniteEtalePointHenselian
@@ -23,7 +21,7 @@ variable {R : Type u} [CommRing R]
 theorem inv_natural {T T' : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R))
     (t' : T' ⟶ Spec (CommRingCat.of R)) (ψ : T' ⟶ T) (hψ : ψ ≫ t = t') (x : SchemeHomOver t g) :
     schemeHomOverComp ψ hψ (LB.inv t x) = LB.inv t' (schemeHomOverComp ψ hψ x) := by
-  letI := LB.pointGroup t'
+  let := LB.pointGroup t'
   have h1 : LB.mul t' (schemeHomOverComp ψ hψ (LB.inv t x)) (schemeHomOverComp ψ hψ x) = LB.one t' := by
     rw [← LB.mul_natural, LB.inv_mul_cancel, LB.one_natural]
 
@@ -102,7 +100,7 @@ theorem isIso_rightTrans {T₀ : Scheme.{u}} (t₀ : T₀ ⟶ Spec (CommRingCat.
   have h := rightTrans_comp_rightTrans_inv LB t₀ (LB.inv t₀ σ)
 
   have hii : LB.inv t₀ (LB.inv t₀ σ) = σ := by
-    letI := LB.pointGroup t₀
+    let := LB.pointGroup t₀
     exact inv_inv σ
   rwa [hii] at h
 
@@ -137,10 +135,10 @@ theorem exists_specializes_fst_eq (s₀ : B) (hs₀ : ∀ y : B, s₀ ⤳ y → 
       Category.comp_id]
     exact pullbackLeftPullbackSndIso_hom_fst g ιt σb
 
-  haveI : Flat σb := by
+  have : Flat σb := by
     rw [HasRingHomProperty.Spec_iff (P := @Flat)]
     exact RingHom.Flat.of_isField (Field.toIsField _) _
-  haveI : Flat p' := inferInstance
+  have : Flat p' := inferInstance
   have hgen : GeneralizingMap p'.base := Flat.generalizingMap p'
 
   set e' := E.inv.base e with he'
@@ -218,11 +216,11 @@ theorem eq_of_specializes_of_fst_eq (s₀ : B) (hs₀ : ∀ y : B, s₀ ⤳ y �
     (w e : ↑(pullback g (B.fromSpecResidueField s₀ ≫ g))) (hwe : w ⤳ e)
     (hp : (pullback.fst g (B.fromSpecResidueField s₀ ≫ g)).base w =
       (pullback.fst g (B.fromSpecResidueField s₀ ≫ g)).base e) : w = e := by
-  haveI := locallyOfFiniteType_fromSpecResidueField (g := g) s₀ hs₀
-  haveI : LocallyOfFiniteType (B.fromSpecResidueField s₀ ≫ g) := inferInstance
-  haveI : LocallyQuasiFinite (B.fromSpecResidueField s₀ ≫ g) :=
+  have := locallyOfFiniteType_fromSpecResidueField (g := g) s₀ hs₀
+  have : LocallyOfFiniteType (B.fromSpecResidueField s₀ ≫ g) := inferInstance
+  have : LocallyQuasiFinite (B.fromSpecResidueField s₀ ≫ g) :=
     .of_injective (fun a b _ => Subsingleton.elim a b)
-  haveI : LocallyQuasiFinite (pullback.fst g (B.fromSpecResidueField s₀ ≫ g)) :=
+  have : LocallyQuasiFinite (pullback.fst g (B.fromSpecResidueField s₀ ≫ g)) :=
     MorphismProperty.pullback_fst _ _ inferInstance
   have hdisc := (pullback.fst g (B.fromSpecResidueField s₀ ≫ g)).isDiscrete_preimage_singleton
     ((pullback.fst g (B.fromSpecResidueField s₀ ≫ g)).base e)
@@ -240,16 +238,16 @@ theorem exists_mem_specializes_of_mem_closure_image (s₀ : B)
     ∃ e ∈ E, (pullback.fst g (B.fromSpecResidueField s₀ ≫ g)).base e ⤳ η := by
   let p := pullback.fst g (B.fromSpecResidueField s₀ ≫ g)
 
-  haveI : IsNoetherian ↑(pullback g (B.fromSpecResidueField s₀ ≫ g)) :=
+  have : IsNoetherian ↑(pullback g (B.fromSpecResidueField s₀ ≫ g)) :=
     (isNoetherian_iff _).mpr ⟨inferInstance, inferInstance⟩
-  haveI : TopologicalSpace.NoetherianSpace ↑(pullback g (B.fromSpecResidueField s₀ ≫ g)) := inferInstance
+  have : TopologicalSpace.NoetherianSpace ↑(pullback g (B.fromSpecResidueField s₀ ≫ g)) := inferInstance
 
   obtain ⟨S, hSfin, hScl, hSirr, hSE⟩ := TopologicalSpace.NoetherianSpace.exists_finite_set_isClosed_irreducible hE
 
   let γ : ↑S → ↑(pullback g (B.fromSpecResidueField s₀ ≫ g)) := fun t => (hSirr t.1 t.2).genericPoint
   have hγ : ∀ t : ↑S, IsGenericPoint (γ t) (t.1 : Set _) := fun t =>
     (hSirr t.1 t.2).isGenericPoint_genericPoint (hScl t.1 t.2)
-  haveI : Finite ↑S := hSfin.to_subtype
+  have : Finite ↑S := hSfin.to_subtype
   have hsub : p.base '' E ⊆ ⋃ t : ↑S, closure {p.base (γ t)} := by
     rintro b ⟨e, he, rfl⟩
     rw [hSE] at he
@@ -963,7 +961,7 @@ theorem exists_basicOpen_of_finite {X : Scheme.{u}} {U : X.Opens} (hU : IsAffine
     apply hmem'
     rw [hPφ w]
     exact hFV w.2
-  haveI : Fintype F := hF.fintype
+  have : Fintype F := hF.fintype
   have havoid : ¬ ((I : Set Γ(X, U)) ⊆ ⋃ w ∈ (↑(Finset.univ : Finset F) : Set F),
       ((fun w : F => (P w).asIdeal) w : Set Γ(X, U))) := by
     rw [Ideal.subset_union_prime (⟨w₀, hw₀⟩ : F) ⟨w₀, hw₀⟩ (fun w _ _ _ => (P w).isPrime)]
@@ -1026,8 +1024,8 @@ theorem exists_basicOpen_forall {U : X.Opens} (f : Γ(X, U)) (hD : IsAffineOpen 
   set D := X.basicOpen f with hDdef
   have hV : IsAffineOpen (s ⁻¹ᵁ D) := hD.preimage s
 
-  letI inst : Algebra Γ(X, D) Γ(R, s ⁻¹ᵁ D) := (s.app D).hom.toAlgebra
-  haveI : Module.Finite Γ(X, D) Γ(R, s ⁻¹ᵁ D) := IsFinite.finite_app s D hD
+  let inst : Algebra Γ(X, D) Γ(R, s ⁻¹ᵁ D) := (s.app D).hom.toAlgebra
+  have : Module.Finite Γ(X, D) Γ(R, s ⁻¹ᵁ D) := IsFinite.finite_app s D hD
   have hflat : (s.app D).hom.Flat := by
     rw [Scheme.Hom.app_eq_appLE]
     exact HasRingHomProperty.appLE (P := @Flat) s inferInstance ⟨D, hD⟩ ⟨_, hV⟩ le_rfl
@@ -1035,11 +1033,11 @@ theorem exists_basicOpen_forall {U : X.Opens} (f : Γ(X, U)) (hD : IsAffineOpen 
     rw [Scheme.Hom.app_eq_appLE]
     exact HasRingHomProperty.appLE (P := @LocallyOfFinitePresentation) s inferInstance ⟨D, hD⟩
       ⟨_, hV⟩ le_rfl
-  haveI : Module.Flat Γ(X, D) Γ(R, s ⁻¹ᵁ D) := hflat
-  haveI : Algebra.FinitePresentation Γ(X, D) Γ(R, s ⁻¹ᵁ D) := hfp
-  haveI : Module.FinitePresentation Γ(X, D) Γ(R, s ⁻¹ᵁ D) :=
+  have : Module.Flat Γ(X, D) Γ(R, s ⁻¹ᵁ D) := hflat
+  have : Algebra.FinitePresentation Γ(X, D) Γ(R, s ⁻¹ᵁ D) := hfp
+  have : Module.FinitePresentation Γ(X, D) Γ(R, s ⁻¹ᵁ D) :=
     Module.FinitePresentation.of_finite_of_finitePresentation _ _
-  haveI : Module.Projective Γ(X, D) Γ(R, s ⁻¹ᵁ D) := Module.Flat.projective_of_finitePresentation
+  have : Module.Projective Γ(X, D) Γ(R, s ⁻¹ᵁ D) := Module.Flat.projective_of_finitePresentation
   obtain ⟨N, hN⟩ := exists_norm Γ(X, D) Γ(R, s ⁻¹ᵁ D)
 
   let b : Γ(R, s ⁻¹ᵁ D) := R.presheaf.map (homOfLE hVU).op (t.app U f)
@@ -1102,7 +1100,7 @@ theorem main_finite [IsFinite s] [Flat s] [LocallyOfFinitePresentation s]
   have hfin : C.Finite := by
     refine hS.biUnion fun x _ => ?_
     have : cls s t x = t.base '' (s.base ⁻¹' {x}) := by
-      ext w; simp only [cls, Set.mem_setOf_eq, Set.mem_image, Set.mem_preimage, Set.mem_singleton_iff]
+      ext w; simp only [cls, Set.mem_ofPred_eq, Set.mem_image, Set.mem_preimage, Set.mem_singleton_iff]
     rw [this]
     exact (s.finite_preimage_singleton x).image _
   have hCW' : C ⊆ (W' s t U : Set X) := by
@@ -1331,26 +1329,26 @@ theorem solution {X R Y : Scheme.{u}} (s t : R ⟶ X)
   obtain ⟨-, -, -, -, -, ⟨hcolim'⟩⟩ :=
     AlgebraicGeometry.Scheme.quotient_baseChange_of_finiteLocallyFree_of_isPullback hR hX hsq htq w'
 
-  haveI : IsAffine (p ⁻¹ᵁ V).toScheme := by rw [hVW]; exact hW
-  haveI : IsFinite s' := MorphismProperty.of_isPullback (P := @IsFinite) hsq ‹IsFinite s›
-  haveI : Flat s' := MorphismProperty.of_isPullback (P := @Flat) hsq ‹Flat s›
-  haveI : LocallyOfFinitePresentation s' :=
+  have : IsAffine (p ⁻¹ᵁ V).toScheme := by rw [hVW]; exact hW
+  have : IsFinite s' := MorphismProperty.of_isPullback (P := @IsFinite) hsq ‹IsFinite s›
+  have : Flat s' := MorphismProperty.of_isPullback (P := @Flat) hsq ‹Flat s›
+  have : LocallyOfFinitePresentation s' :=
     MorphismProperty.of_isPullback (P := @LocallyOfFinitePresentation) hsq ‹LocallyOfFinitePresentation s›
   have htsq : IsPullback (t ⁻¹ᵁ (p ⁻¹ᵁ V)).ι (t ∣_ (p ⁻¹ᵁ V)) t (p ⁻¹ᵁ V).ι :=
     (isPullback_morphismRestrict t (p ⁻¹ᵁ V)).flip
-  haveI : IsFinite (t ∣_ (p ⁻¹ᵁ V)) := MorphismProperty.of_isPullback (P := @IsFinite) htsq ‹IsFinite t›
-  haveI : Flat (t ∣_ (p ⁻¹ᵁ V)) := MorphismProperty.of_isPullback (P := @Flat) htsq ‹Flat t›
-  haveI : LocallyOfFinitePresentation (t ∣_ (p ⁻¹ᵁ V)) :=
+  have : IsFinite (t ∣_ (p ⁻¹ᵁ V)) := MorphismProperty.of_isPullback (P := @IsFinite) htsq ‹IsFinite t›
+  have : Flat (t ∣_ (p ⁻¹ᵁ V)) := MorphismProperty.of_isPullback (P := @Flat) htsq ‹Flat t›
+  have : LocallyOfFinitePresentation (t ∣_ (p ⁻¹ᵁ V)) :=
     MorphismProperty.of_isPullback (P := @LocallyOfFinitePresentation) htsq ‹LocallyOfFinitePresentation t›
-  haveI : IsFinite t' := inferInstance
-  haveI : Flat t' := inferInstance
-  haveI : LocallyOfFinitePresentation t' := inferInstance
+  have : IsFinite t' := inferInstance
+  have : Flat t' := inferInstance
+  have : LocallyOfFinitePresentation t' := inferInstance
   obtain ⟨hmono', hequiv'⟩ := equivalenceRelation_restrict s t (p ⁻¹ᵁ V) hinv' hmono hequiv
   obtain ⟨Y'', hY'', p'', w'', -, -, -, -, -, ⟨hcolim''⟩⟩ :=
     AlgebraicGeometry.Scheme.exists_affine_quotient_of_finiteLocallyFree_equivalenceRelation s' t' hmono' hequiv'
 
   let e : V.toScheme ≅ Y'' := IsColimit.coconePointUniqueUpToIso hcolim' hcolim''
-  haveI : IsAffine Y'' := hY''
+  have : IsAffine Y'' := hY''
   exact IsAffine.of_isIso e.hom
 end S_AlgebraicGeometry_Scheme_exists_isAffineOpen_preimage_eq_of_invariant
 end FermatProofs
@@ -1561,7 +1559,7 @@ theorem solution
     · rw [Category.assoc, Category.id_comp]
       change lam' ≫ lam ≫ q = q
       rw [lam_snd, lam'_snd]
-  haveI : IsIso lam := ⟨⟨lam', h1, h2⟩⟩
+  have : IsIso lam := ⟨⟨lam', h1, h2⟩⟩
 
   let W : (pullback g t₁).Opens := lam ⁻¹ᵁ (p ⁻¹ᵁ U)
   have hW : IsAffineOpen W := (hU.preimage p).preimage lam
@@ -1648,13 +1646,13 @@ theorem solution
 
   have hS := hZ (a.base (IsLocalRing.closedPoint R')) haZ hz' R' a ha rfl
 
-  haveI : IsFinite (Spec.map (CommRingCat.ofHom (algebraMap R R'))) :=
+  have : IsFinite (Spec.map (CommRingCat.ofHom (algebraMap R R'))) :=
     (IsFinite.SpecMap_iff _).mpr (RingHom.finite_algebraMap.mpr ‹Module.Finite R R'›)
-  haveI : Flat (Spec.map (CommRingCat.ofHom (algebraMap R R'))) :=
+  have : Flat (Spec.map (CommRingCat.ofHom (algebraMap R R'))) :=
     Flat.SpecMap_iff.mpr (RingHom.flat_algebraMap_iff.mpr inferInstance)
-  haveI : LocallyOfFinitePresentation (Spec.map (CommRingCat.ofHom (algebraMap R R'))) :=
+  have : LocallyOfFinitePresentation (Spec.map (CommRingCat.ofHom (algebraMap R R'))) :=
     HasRingHomProperty.Spec_iff.mpr (RingHom.finitePresentation_algebraMap.mpr inferInstance)
-  haveI : Surjective (Spec.map (CommRingCat.ofHom (algebraMap R R'))) :=
+  have : Surjective (Spec.map (CommRingCat.ofHom (algebraMap R R'))) :=
     ⟨PrimeSpectrum.comap_surjective_of_faithfullyFlat (A := R) (B := R')⟩
 
   exact GoodReductionJacobian.RelativeGroupLaw.exists_isAffineOpen_forall_mem_of_forall_mul_mem LB

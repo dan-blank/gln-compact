@@ -1,6 +1,3 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Basic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.StandardCover
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.TwistingSheaf
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.HilbertFunctor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CommutativeAlgebra.MacaulayPower
@@ -49,14 +46,14 @@ theorem solution
   intro d hd
   set 𝒜 := MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k with h𝒜
 
-  haveI : Module.Finite k ↥(MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k m) := by
+  have : Module.Finite k ↥(MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k m) := by
     refine Module.Finite.of_injective
       (Submodule.inclusion (show MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k m ≤
         MvPolynomial.restrictTotalDegree (Fin (n + 1)) k m from fun p hp =>
           (MvPolynomial.mem_restrictTotalDegree _ _ _).2
             (((MvPolynomial.mem_homogeneousSubmodule m p).1 hp).totalDegree_le)))
       (Submodule.inclusion_injective _)
-  haveI hsub : Subsingleton (piece J m) := Module.finrank_zero_iff.1 hJ0
+  have hsub : Subsingleton (piece J m) := Module.finrank_zero_iff.1 hJ0
   have hXJ : ∀ i : Fin (n + 1), (MvPolynomial.X i : MvPolynomial (Fin (n + 1)) k) ^ m ∈ J := by
     intro i
     have hmem : (MvPolynomial.X i : MvPolynomial (Fin (n + 1)) k) ^ m ∈ MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k m :=
@@ -90,9 +87,9 @@ theorem solution
   have hto : ∀ (e : ℕ) (U : Zk.Opens), Subsingleton (ProjSpace.twistObj (ιk ≫ ProjSpace.π k n) ιk e U) := by
     intro e U
     refine ⟨fun a b => ProjSpace.twistObj.ext (funext fun i => ?_)⟩
-    haveI := hss U i
+    have := hss U i
     exact Subsingleton.elim _ _
-  haveI hobj : ∀ (U : Zk.Opens), Subsingleton ((ProjSpace.twist (ιk ≫ ProjSpace.π k n) ιk d).obj U) :=
+  have hobj : ∀ (U : Zk.Opens), Subsingleton ((ProjSpace.twist (ιk ≫ ProjSpace.π k n) ιk d).obj U) :=
     fun U => hto d U
   refine ⟨fun i => ?_, fun c _ => ?_⟩
   ·
@@ -105,7 +102,7 @@ theorem solution
     exact Subsingleton.elim _ _
   ·
     refine ⟨0, MvPolynomial.isHomogeneous_zero _ _ _, fun s i => ?_⟩
-    haveI := hss ((ProjSpace.stdCoverPullback ιk).inter s) i
+    have := hss ((ProjSpace.stdCoverPullback ιk).inter s) i
     exact Subsingleton.elim _ _
 end S_AlgebraicGeometry_ProjSpace_forall_subsingleton_HSucc_twist_and_forall_H0_exists_of_finrank_piece_eq_zero
 end FermatProofs

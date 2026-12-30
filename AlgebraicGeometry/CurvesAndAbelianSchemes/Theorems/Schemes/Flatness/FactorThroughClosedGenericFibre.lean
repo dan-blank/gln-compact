@@ -17,7 +17,7 @@ theorem solution
     (hψK : ψK ≫ ι = pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap R K))) ≫ φ) :
     ∃! ψ : X ⟶ Z, ψ ≫ ι = φ := by
 
-  haveI : IsSchemeTheoreticallyDominant (Spec.map (CommRingCat.ofHom (algebraMap R K))) := by
+  have : IsSchemeTheoreticallyDominant (Spec.map (CommRingCat.ofHom (algebraMap R K))) := by
     rw [isSchemeTheoreticallyDominant_iff, Scheme.ker_of_isAffine]
     have hinj : Function.Injective (Spec.map (CommRingCat.ofHom (algebraMap R K))).appTop.hom := by
       have e : (Spec.map (CommRingCat.ofHom (algebraMap R K))).appTop =
@@ -35,7 +35,7 @@ theorem solution
     rw [(RingHom.injective_iff_ker_eq_bot _).mp hinj]
     apply Scheme.IdealSheafData.ext_of_isAffine
     simp [Scheme.IdealSheafData.ideal_bot]
-  haveI : IsSchemeTheoreticallyDominant
+  have : IsSchemeTheoreticallyDominant
       (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap R K)))) := inferInstance
 
   have H : ι.ker ≤ φ.ker := by

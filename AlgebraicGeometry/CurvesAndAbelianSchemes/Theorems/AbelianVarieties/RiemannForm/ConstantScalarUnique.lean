@@ -1,8 +1,4 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.GlobalFunctions.JacobianCechRankOfStructureSheaf
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.EulerCharacteristic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RiemannForm
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
 section
@@ -22,7 +18,7 @@ theorem solution
     letI := Scheme.TwoAffineOpenCover.algebraOfHom f ⊤
     ∃ c : K, s = algebraMap K Γ(A, ⊤) c := by
   classical
-  letI instK : ∀ U : A.Opens, Algebra K Γ(A, U) := fun U => Scheme.TwoAffineOpenCover.algebraOfHom f U
+  let instK : ∀ U : A.Opens, Algebra K Γ(A, U) := fun U => Scheme.TwoAffineOpenCover.algebraOfHom f U
   let F := OModulePresheaf.unit f
 
   let ρ : Γ(A, ⊤) →ₗ[K] F.cochain 𝒦 0 :=
@@ -59,12 +55,12 @@ theorem solution
   have h1 : Module.finrank K ↥(F.H0 𝒦) = 1 := by
     have := GoodReductionJacobian.AbelianSchemePropertyBundle.cechFinrank_unit_zero_eq_one K f hA 𝒦
     rwa [OModulePresheaf.cechFinrank_zero] at this
-  haveI : Module.Finite K ↥(F.H0 𝒦) := Module.finite_of_finrank_pos (by rw [h1]; exact one_pos)
-  haveI : Module.Finite K Γ(A, ⊤) := Module.Finite.of_injective ρ' hinj
+  have : Module.Finite K ↥(F.H0 𝒦) := Module.finite_of_finrank_pos (by rw [h1]; exact one_pos)
+  have : Module.Finite K Γ(A, ⊤) := Module.Finite.of_injective ρ' hinj
   have hle : Module.finrank K Γ(A, ⊤) ≤ 1 := h1 ▸ LinearMap.finrank_le_finrank_of_injective hinj
 
   rcases Nat.lt_or_ge 0 (Module.finrank K Γ(A, ⊤)) with hpos | hzero
-  · haveI : Nontrivial Γ(A, ⊤) := Module.finrank_pos_iff.mp hpos
+  · have : Nontrivial Γ(A, ⊤) := Module.finrank_pos_iff.mp hpos
     have hinjK : Function.Injective (Algebra.linearMap K Γ(A, ⊤)) := (algebraMap K Γ(A, ⊤)).injective
     have hrange : LinearMap.range (Algebra.linearMap K Γ(A, ⊤)) = ⊤ := by
       apply Submodule.eq_top_of_finrank_eq
@@ -74,7 +70,7 @@ theorem solution
     obtain ⟨c, hc⟩ := this
     exact ⟨c, hc.symm⟩
   · have h0 : Module.finrank K Γ(A, ⊤) = 0 := by omega
-    haveI : Subsingleton Γ(A, ⊤) := Module.finrank_zero_iff.mp h0
+    have : Subsingleton Γ(A, ⊤) := Module.finrank_zero_iff.mp h0
     exact ⟨0, Subsingleton.elim _ _⟩
 end S_GoodReductionJacobian_AbelianSchemePropertyBundle_exists_eq_algebraMap_sections_top
 end FermatProofs
@@ -270,8 +266,8 @@ theorem exists_orderedAffineCover (Y : Scheme.{0}) [CompactSpace Y] : Nonempty Y
       obtain ⟨_, ⟨U, hU, rfl⟩, hyU, -⟩ := Y.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ y) isOpen_univ
       exact Set.mem_iUnion.2 ⟨⟨U, hU⟩, hyU⟩)
   let ι : Type := {U : Y.affineOpens // U ∈ t}
-  letI : Fintype ι := inferInstance
-  letI : LinearOrder ι := LinearOrder.lift' (Fintype.equivFin ι) (Fintype.equivFin ι).injective
+  let : Fintype ι := inferInstance
+  let : LinearOrder ι := LinearOrder.lift' (Fintype.equivFin ι) (Fintype.equivFin ι).injective
   refine ⟨{ ι := ι, U := fun i => (i.1 : Y.Opens), isAffineOpen := fun i => i.1.2, iSup_eq_top := ?_ }⟩
   refine eq_top_iff.2 fun y _ => ?_
   have := ht (Set.mem_univ y)
@@ -289,8 +285,8 @@ theorem solution
     (M : A.Modules) (hM : Scheme.Modules.IsInvertible M) (σ : M ⟶ M) :
     ∃! c : k, IsConstScalar f σ c := by
   classical
-  haveI : IsProper f := hA.proper
-  haveI : CompactSpace A := by
+  have : IsProper f := hA.proper
+  have : CompactSpace A := by
     constructor
     have := QuasiCompact.isCompact_preimage (f := f) Set.univ isOpen_univ CompactSpace.isCompact_univ
     simpa using this
@@ -315,7 +311,7 @@ theorem solution
     have e1 := hc' (Wo M hM x) s
     have e2 := hcval (Wo M hM x) s
     rw [← e1, ← e2]
-  haveI : Nonempty ↥(Wo M hM x) := ⟨⟨x, mem_chosenOpen M hM x⟩⟩
+  have : Nonempty ↥(Wo M hM x) := ⟨⟨x, mem_chosenOpen M hM x⟩⟩
   let φ : k →+* Γ(A, Wo M hM x) :=
     (A.presheaf.map (homOfLE (le_top (a := Wo M hM x))).op).hom.comp
       (f.appTop.hom.comp (Scheme.ΓSpecIso (CommRingCat.of k)).inv.hom)

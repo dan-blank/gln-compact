@@ -1,10 +1,7 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Rigidity.FactorThroughSection
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GlobalSections.ProperFlatPushforwardStructureSheaf
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.AbelianSchemes.JacobianFibre
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.AbelianSchemes.JacobianGeometricallyIntegralOverField
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_GoodReductionJacobian_AbelianSchemePropertyBundle_eq_id_of_one_comp_eq_of_forall_comp_eq_of_isAlgClosed
 attribute [-instance] AlgebraicGeometry.SubalgebraStages.compactSpace_pullback AlgebraicGeometry.SubalgebraStages.quasiSeparatedSpace_pullback AlgebraicGeometry.SubalgebraStages.compactSpace_obj AlgebraicGeometry.SubalgebraStages.quasiSeparatedSpace_obj AlgebraicGeometry.SubalgebraStages.quasiCompact_snd AlgebraicGeometry.SubalgebraStages.isAffineHom_leg AlgebraicGeometry.SubalgebraStages.isAffineHom_trans AlgebraicGeometry.SubalgebraStages.isAffineHom_diagram_map AlgebraicGeometry.SubalgebraStages.quasiSeparated_snd AlgebraicGeometry.SubalgebraStages.isCofiltered_op IsDirectLimit.Module.instDirectLimitCoeLinearMapIdOfOfNonempty AlgebraicGeometry.ChowDatum.hι_closed AlgebraicGeometry.ChowDatumProj.hιN_closed AlgebraicGeometry.ChowDatumProj.hp_proper AlgebraicGeometry.ChowDatum.hp_isoU AlgebraicGeometry.ChowDatum.hp_proper AlgebraicGeometry.ProjSpace.algebraAway AlgebraicGeometry.ProjSpace.instIsProperProdOverπ AlgebraicGeometry.ChowDatumProj.hp_isoU AlgebraicGeometry.ProjSpace.isProper_π AlgebraicGeometry.ProjSpace.finiteType_mvPolynomial AdicCompletion.instIsLocalRingMaximalIdeal
@@ -24,30 +21,30 @@ theorem inv_natural (L : RelativeGroupLaw R f) {T T' : Scheme.{u}}
     (t : T ⟶ Spec (CommRingCat.of R)) (t' : T' ⟶ Spec (CommRingCat.of R)) (ψ : T' ⟶ T) (hψ : ψ ≫ t = t')
     (x : SchemeHomOver t f) :
     schemeHomOverComp ψ hψ (L.inv t x) = L.inv t' (schemeHomOverComp ψ hψ x) := by
-  letI := L.pointGroup t'
+  let := L.pointGroup t'
   have h : L.mul t' (schemeHomOverComp ψ hψ (L.inv t x)) (schemeHomOverComp ψ hψ x) = L.one t' := by
     rw [← L.mul_natural t t' ψ hψ, L.inv_mul_cancel, L.one_natural]
   exact eq_inv_of_mul_eq_one_left h
 
 theorem geometricallyReduced (hA : AbelianSchemePropertyBundle R f) : GeometricallyReduced f := by
   refine ⟨geometrically_iff_forall_fiberToSpecResidueField.mpr fun y => ?_⟩
-  haveI := (abelianSchemePropertyBundle_fibreStr hA y).geometricallyIntegral
+  have := (abelianSchemePropertyBundle_fibreStr hA y).geometricallyIntegral
   exact GeometricallyReduced.geometrically_isReduced (f := RelativeGroupLaw.fibreStr f y)
 
 theorem geometricallyConnected (hA : AbelianSchemePropertyBundle R f) : GeometricallyConnected f := by
   refine ⟨geometrically_iff_forall_fiberToSpecResidueField.mpr fun y => ?_⟩
-  haveI := (abelianSchemePropertyBundle_fibreStr hA y).geometricallyIntegral
+  have := (abelianSchemePropertyBundle_fibreStr hA y).geometricallyIntegral
   intro K _ z Z fst snd h
-  haveI : IrreducibleSpace Z :=
+  have : IrreducibleSpace Z :=
     GeometricallyIrreducible.geometrically_irreducibleSpace (f := RelativeGroupLaw.fibreStr f y) z fst snd h
   infer_instance
 
 theorem surjective_app (hA : AbelianSchemePropertyBundle R f) (U : (Spec (CommRingCat.of R)).Opens) :
     Function.Surjective (f.app U) := by
-  haveI := hA.proper
-  haveI := hA.smooth
-  haveI := geometricallyReduced hA
-  haveI := geometricallyConnected hA
+  have := hA.proper
+  have := hA.smooth
+  have := geometricallyReduced hA
+  have := geometricallyConnected hA
   exact (bijective_app_of_isProper_of_flat_of_geometricallyReduced_of_geometricallyConnected f U).2
 
 theorem comp_diff (L : RelativeGroupLaw R f) (e : A ⟶ A) (he : e ≫ f = f)
@@ -69,7 +66,7 @@ theorem solution
     (hone : (L.one (𝟙 (Spec (CommRingCat.of R)))).1 ≫ e = (L.one (𝟙 (Spec (CommRingCat.of R)))).1)
     (hfix : ∀ (k : Type u) [Field k] [IsAlgClosed k] (x : Spec (CommRingCat.of k) ⟶ A), x ≫ e = x) :
     e = 𝟙 A := by
-  haveI := hA.proper
+  have := hA.proper
 
   set ε : Spec (CommRingCat.of R) ⟶ A := (L.one (𝟙 (Spec (CommRingCat.of R)))).1 with hε_def
   have hε : ε ≫ f = 𝟙 _ := (L.one (𝟙 (Spec (CommRingCat.of R)))).2
@@ -131,7 +128,7 @@ theorem solution
   rw [hεF, hfε] at hrig
   have hF1 : F = L.one f := Subtype.ext hrig.symm
 
-  letI := L.pointGroup f
+  let := L.pointGroup f
   have hE : (⟨e, he⟩ : SchemeHomOver f f) = ⟨𝟙 A, Category.id_comp f⟩ := mul_inv_eq_one.mp hF1
   exact congrArg Subtype.val hE
 end S_GoodReductionJacobian_AbelianSchemePropertyBundle_eq_id_of_one_comp_eq_of_forall_comp_eq_of_isAlgClosed

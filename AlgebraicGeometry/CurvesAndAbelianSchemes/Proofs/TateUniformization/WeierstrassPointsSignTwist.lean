@@ -1,9 +1,6 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.TateCurve.TateParameter
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.FreyCurve.TorsionGaloisIrreducibility
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.WeierstrassCurve.VariableChangePointEquiv
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.VariableChange.WeierstrassInverseAdditive
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 namespace FermatProofs.S_WeierstrassCurve_exists_addEquiv_point_tateCurve_signTwist_of_variableChange_galois_signBehavior
 
 open scoped NNReal WeierstrassCurve.Affine
@@ -146,6 +143,6 @@ theorem solution
               (σ.toAlgHom (vcXInv C x)) (σ.toAlgHom (vcYInv C x y))
         rw [hσφ, negY, hE₂a₁, hE₂a₃, one_mul, sub_zero,
           map_vcXInv, map_vcYInv, hfuinv, hfr, hfs, hft]
-        simp only [vcXInv, vcYInv, Units.val_inv_eq_inv_val]
+        simp only [vcYInv, Units.val_inv_eq_inv_val]
         field_simp
         ring

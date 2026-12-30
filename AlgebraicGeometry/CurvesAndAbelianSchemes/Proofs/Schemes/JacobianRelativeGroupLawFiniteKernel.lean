@@ -1,14 +1,4 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawKernel
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.EndomorphismExtension
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.EndomorphismDegree
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.TorsionSubschemes.JacobianKernelRank
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.Homomorphisms.JacobianFiniteOfFiniteKernel
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.Homomorphisms.JacobianFiniteEndomorphismFlat
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.RelativeGroupLaw.JacobianEndomorphismDegreeFinrank
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_isFinite_endKerStr_and_endDegree_ne_zero_of_hom_of_schemeHomOverComp_eq_nsmul
 attribute [-instance] AlgebraicGeometry.Scheme.PresheafOfModules.symmetricCategory SheafOfModules.instFaithfulRingSheafPModToPMod SheafOfModules.symmetricCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalClosed SheafOfModules.instFullRingSheafPModToPMod SheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.Modules.symmetricCategory SheafOfModules.monoidalClosed SheafOfModules.instIsLocalizationPModRingSheafSheafifyFunctorPresheafW SheafOfModules.sheafifyFunctor_monoidal AlgebraicGeometry.Scheme.Modules.monoidalClosed AlgebraicGeometry.instMonoidalPresheafOfModulesModulesSheafify AlgebraicGeometry.Scheme.Modules.monoidalCategory PresheafOfModules.instMonoidalClosed PresheafOfModules.InternalHom.instModuleCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies PresheafOfModules.InternalHom.instModuleCarrierObjOppositeRingCatCompCommRingCatForget₂RingHomCarrierCarrierAbPresheaf PresheafOfModules.InternalHom.instSMulCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies AlgebraicGeometry.Scheme.Hom.opensMapFinal AlgebraicGeometry.RelPicard.RigidifiedLineBundle.setoid AlgebraicGeometry.RelPicard.RigidifiedLineBundle.instInhabited AlgebraicGeometry.OModulePresheaf.isScalarTower AlgebraicGeometry.Scheme.OrderedAffineCover.instLinearOrder AlgebraicGeometry.OModulePresheaf.module AlgebraicGeometry.Scheme.OrderedAffineCover.instFintype AlgebraicGeometry.Scheme.OrderedAffineCover.instFintypeIdx AlgebraicGeometry.OModulePresheaf.addCommGroup AlgebraicGeometry.Scheme.OrderedAffineCover.instDecidableEqIdx AlgebraicGeometry.OModulePresheaf.moduleSections TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing
 attribute [-instance] TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free AlgebraicGeometry.OModulePresheaf.instSubsingletonObjZero AlgebraicGeometry.Scheme.Modules.preservesBinaryProducts_opensMap AlgebraicGeometry.Scheme.Modules.pullback_monoidal AlgebraicGeometry.Scheme.Modules.sheafify_isLocalization' AlgebraicGeometry.Scheme.Modules.preservesTerminal_opensMap AlgebraicGeometry.Scheme.Modules.pullback₀_monoidal AlgebraicGeometry.Scheme.Modules.preservesFiniteProducts_opensMap AlgebraicGeometry.Scheme.Modules.instLiftingPresheafOfModulesSheafifyPresheafWOpensCarrierCarrierCommRingCatGrothendieckTopologyObjFunctorOppositeIsSheafSheafCompPullback₀Pullback PresheafOfModules.PullbackMonoidal.pullback_monoidal PresheafOfModules.PullbackMonoidal.isIso_δ PresheafOfModules.pushforward_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_η PresheafOfModules.free_monoidal PresheafOfModules.restrictScalars_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_pullback_oplax_tensorator PresheafOfModules.pullback_oplaxMonoidal PresheafOfModules.PullbackMonoidal.instPreservesColimitsOfSizeCompOppositeCommRingCatRingCatForget₂RingHomCarrierCarrierPb PresheafOfModules.pullback_monoidal' AlgebraicGeometry.SmoothOfRelativeDimension.fiberToSpecResidueField AlgebraicGeometry.SmoothOfRelativeDimension.pullback_snd AlgebraicGeometry.SmoothOfRelativeDimension.pullback_fst AlgebraicGeometry.SmoothOfRelativeDimension.smooth_one AlgebraicGeometry.SmoothProperCurve.isIntegral_pullback_Spec_field AlgebraicGeometry.IsProper.fiberToSpecResidueField AlgebraicCurve.CurveModel.isProper
@@ -41,7 +31,7 @@ variable {K : Type u} [Field K] {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of
 
 theorem preimage_base_singleton_eq_univ (s : ↥(Spec (CommRingCat.of K))) :
     f.base ⁻¹' {s} = Set.univ := by
-  haveI : Subsingleton ↥(Spec (CommRingCat.of K)) := inferInstanceAs (Subsingleton (PrimeSpectrum K))
+  have : Subsingleton ↥(Spec (CommRingCat.of K)) := inferInstanceAs (Subsingleton (PrimeSpectrum K))
   exact Set.eq_univ_of_forall fun _ => Subsingleton.elim _ _
 
 theorem connectedSpace (hA : AbelianSchemePropertyBundle K f) : ConnectedSpace A := by
@@ -52,7 +42,7 @@ theorem connectedSpace (hA : AbelianSchemePropertyBundle K f) : ConnectedSpace A
   exact connectedSpace_iff_univ.mpr h'
 
 theorem locallyOfFiniteType (hA : AbelianSchemePropertyBundle K f) : LocallyOfFiniteType f := by
-  haveI := hA.smooth
+  have := hA.smooth
   infer_instance
 
 theorem one_comp (L : RelativeGroupLaw K f) (γ : SchemeHomOver f f)
@@ -60,7 +50,7 @@ theorem one_comp (L : RelativeGroupLaw K f) (γ : SchemeHomOver f f)
       NeronModelInfra.schemeHomOverComp (L.mul t x y) γ =
         L.mul t (NeronModelInfra.schemeHomOverComp x γ) (NeronModelInfra.schemeHomOverComp y γ)) :
     (L.one (𝟙 (Spec (CommRingCat.of K)))).1 ≫ γ.1 = (L.one (𝟙 (Spec (CommRingCat.of K)))).1 := by
-  letI := L.pointGroup (𝟙 (Spec (CommRingCat.of K)))
+  let := L.pointGroup (𝟙 (Spec (CommRingCat.of K)))
   have h := hγ (𝟙 _) (L.one _) (L.one _)
   rw [L.one_mul] at h
 
@@ -92,8 +82,8 @@ theorem solution
     IsFinite (L.endKerStr β) ∧ L.endDegree β ≠ 0 := by
 
   let e : Spec (CommRingCat.of K) ⟶ A := (L.one (𝟙 (Spec (CommRingCat.of K)))).1
-  haveI : IsProper f := hA.proper
-  haveI : IsClosedImmersion e := by
+  have : IsProper f := hA.proper
+  have : IsClosedImmersion e := by
     have : IsClosedImmersion (e ≫ f) := by
       rw [show e ≫ f = 𝟙 _ from (L.one (𝟙 (Spec (CommRingCat.of K)))).2]; infer_instance
     exact IsClosedImmersion.of_comp e f
@@ -107,21 +97,21 @@ theorem solution
   let j : L.endKer β ⟶ L.schemeKer M := pullback.lift (L.endKerι β) (L.endKerStr β) hsq
   have hj1 : j ≫ pullback.fst (L.schemeNsmul M) e = L.endKerι β := pullback.lift_fst _ _ _
   have hj2 : j ≫ L.schemeKerStr M = L.endKerStr β := pullback.lift_snd _ _ _
-  haveI : IsClosedImmersion (L.endKerι β) := by
+  have : IsClosedImmersion (L.endKerι β) := by
     show IsClosedImmersion (pullback.fst β.1 e); infer_instance
-  haveI : IsClosedImmersion (pullback.fst (L.schemeNsmul M) e) := inferInstance
-  haveI : IsClosedImmersion j := by
+  have : IsClosedImmersion (pullback.fst (L.schemeNsmul M) e) := inferInstance
+  have : IsClosedImmersion j := by
     have : IsClosedImmersion (j ≫ pullback.fst (L.schemeNsmul M) e) := by rw [hj1]; infer_instance
     exact IsClosedImmersion.of_comp j (pullback.fst (L.schemeNsmul M) e)
-  haveI : IsFinite (L.schemeKerStr M) :=
+  have : IsFinite (L.schemeKerStr M) :=
     (GoodReductionJacobian.RelativeGroupLaw.isFinite_schemeKerStr_and_finrank_eq_pow_and_finrank_schemeNsmul_eq_pow
       K f L hc hA g M hM).1
-  haveI hfin : IsFinite (L.endKerStr β) := by rw [← hj2]; infer_instance
+  have hfin : IsFinite (L.endKerStr β) := by rw [← hj2]; infer_instance
   refine ⟨hfin, ?_⟩
 
-  haveI : IsFinite β.1 := GoodReductionJacobian.RelativeGroupLaw.isFinite_of_isFinite_endKerStr K f L β hβ
-  haveI : Flat β.1 := GoodReductionJacobian.AbelianSchemePropertyBundle.flat_of_isFinite K hA β
-  haveI : LocallyOfFiniteType f := locallyOfFiniteType hA
-  haveI : PreconnectedSpace A := by haveI := connectedSpace hA; infer_instance
+  have : IsFinite β.1 := GoodReductionJacobian.RelativeGroupLaw.isFinite_of_isFinite_endKerStr K f L β hβ
+  have : Flat β.1 := GoodReductionJacobian.AbelianSchemePropertyBundle.flat_of_isFinite K hA β
+  have : LocallyOfFiniteType f := locallyOfFiniteType hA
+  have : PreconnectedSpace A := by have := connectedSpace hA; infer_instance
   have h := (GoodReductionJacobian.RelativeGroupLaw.surjective_and_endDegree_eq_finrank_of_isFinite_of_flat K f L β).2.1
   exact Nat.pos_iff_ne_zero.mp h

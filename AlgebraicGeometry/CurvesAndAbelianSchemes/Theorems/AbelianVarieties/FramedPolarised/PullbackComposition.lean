@@ -1,8 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ThetaGroups.AdaptedFrame
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Basic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.BaseChangeComposition
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModulePullback.CompLocalSection
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 
 namespace FermatProofs.S_AlgebraicGeometry_FramedPolarisedAbelianScheme_isPullback_comp
@@ -21,10 +19,10 @@ theorem solution
     (h : FramedPolarisedAbelianScheme.IsPullback φ X X') (h' : FramedPolarisedAbelianScheme.IsPullback ψ X' X'') :
     FramedPolarisedAbelianScheme.IsPullback (ψ.comp φ) X X'' := by
   classical
-  letI a1 : Algebra S S' := φ.toAlgebra
-  letI a2 : Algebra S' S'' := ψ.toAlgebra
-  letI a3 : Algebra S S'' := (ψ.comp φ).toAlgebra
-  haveI : IsScalarTower S S' S'' := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  let a1 : Algebra S S' := φ.toAlgebra
+  let a2 : Algebra S' S'' := ψ.toAlgebra
+  let a3 : Algebra S S'' := (ψ.comp φ).toAlgebra
+  have : IsScalarTower S S' S'' := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   obtain ⟨gA', hg', hhom', hP', ⟨pol'⟩, hι'⟩ := h
   obtain ⟨gA'', hg'', hhom'', hP'', ⟨pol''⟩, hι''⟩ := h'
   have hSpec : Spec.map (CommRingCat.ofHom (ψ.comp φ)) =
@@ -45,7 +43,7 @@ theorem solution
       congrArg Subtype.val (X.L.mul_natural _ _ (𝟙 T₀) hψ1 a b)
     simp only [GoodReductionJacobian.schemeHomOverComp_coe, Category.id_comp] at key
     rw [key]
-    congr 2 <;> exact Subtype.ext (by simp [GoodReductionJacobian.schemeHomOverComp_coe])
+    congr 2
   ·
     intro i
     rw [← Category.assoc, hP'' i, Category.assoc, hP' i, ← Category.assoc, ← hSpec]

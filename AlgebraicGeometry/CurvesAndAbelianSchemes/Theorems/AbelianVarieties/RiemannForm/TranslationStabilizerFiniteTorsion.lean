@@ -1,9 +1,3 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RiemannForm
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.EndomorphismExtension
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.MappingProperty
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.RiemannForm.TranslationStabilizerSubgroup
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.RiemannForm.TranslationStabilizerClosed
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.AlgebraicGroupStructure.JacobianReducedClosedSubgroup
@@ -11,7 +5,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.AlgebraicGroup
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.RelativeGroupLaw.JacobianKrullTorsionPointsCardinality
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.QuasiFinite.FiniteOfRelativeDimensionZero
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.RationalPoints.FinitePointsOfFinite
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_RiemannForm_finite_setOf_nonempty_pullback_translation_iso_of_finite_torsion
 attribute [-instance] AlgebraicGeometry.ChowDatum.hι_closed AlgebraicGeometry.ChowDatumProj.hιN_closed AlgebraicGeometry.ChowDatumProj.hp_proper AlgebraicGeometry.ChowDatum.hp_isoU AlgebraicGeometry.ChowDatum.hp_proper AlgebraicGeometry.ProjSpace.algebraAway AlgebraicGeometry.ProjSpace.instIsProperProdOverπ AlgebraicGeometry.ChowDatumProj.hp_isoU AlgebraicGeometry.ProjSpace.isProper_π AlgebraicGeometry.ProjSpace.finiteType_mvPolynomial PresheafOfModules.instMonoidalClosed PresheafOfModules.InternalHom.instModuleCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies PresheafOfModules.InternalHom.instModuleCarrierObjOppositeRingCatCompCommRingCatForget₂RingHomCarrierCarrierAbPresheaf PresheafOfModules.InternalHom.instSMulCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies AlgebraicGeometry.Scheme.PresheafOfModules.symmetricCategory SheafOfModules.instFaithfulRingSheafPModToPMod SheafOfModules.symmetricCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalClosed SheafOfModules.instFullRingSheafPModToPMod SheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.Modules.symmetricCategory SheafOfModules.monoidalClosed SheafOfModules.instIsLocalizationPModRingSheafSheafifyFunctorPresheafW SheafOfModules.sheafifyFunctor_monoidal AlgebraicGeometry.Scheme.Modules.monoidalClosed AlgebraicGeometry.instMonoidalPresheafOfModulesModulesSheafify AlgebraicGeometry.Scheme.Modules.monoidalCategory PresheafOfModules.PullbackMonoidal.pullback_monoidal PresheafOfModules.PullbackMonoidal.isIso_δ PresheafOfModules.pushforward_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_η PresheafOfModules.free_monoidal PresheafOfModules.restrictScalars_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_pullback_oplax_tensorator PresheafOfModules.pullback_oplaxMonoidal PresheafOfModules.PullbackMonoidal.instPreservesColimitsOfSizeCompOppositeCommRingCatRingCatForget₂RingHomCarrierCarrierPb PresheafOfModules.pullback_monoidal' AlgebraicGeometry.Scheme.Modules.preservesBinaryProducts_opensMap AlgebraicGeometry.Scheme.Modules.pullback_monoidal
@@ -121,8 +114,8 @@ theorem solution
     refine hHfin.subset ?_
     intro Q hQ
     exact (hHiff Q).2 hQ
-  haveI : IsProper f := hA.proper
-  haveI : Smooth f := hA.smooth
+  have : IsProper f := hA.proper
+  have : Smooth f := hA.smooth
   let pt := IsLocalRing.closedPoint k
   have hk1 : Spec.map (CommRingCat.ofHom (algebraMap k k)) = 𝟙 (Spec (CommRingCat.of k)) := specMap_algebraMap_self
 
@@ -147,8 +140,8 @@ theorem solution
   obtain ⟨Hs, i, LH, hci, hred, hrange, hcompat⟩ :=
     GoodReductionJacobian.RelativeGroupLaw.exists_isClosedImmersion_isReduced_range_eq_of_isClosed_of_mul_mem
       k f L Z hZ hone hmul
-  haveI : IsClosedImmersion i := hci
-  haveI : IsReduced Hs := hred
+  have : IsClosedImmersion i := hci
+  have : IsReduced Hs := hred
 
   have hval : ∀ {T : Scheme.{0}} {t : T ⟶ Spec (CommRingCat.of k)} (x : SchemeHomOver t (i ≫ f)),
       (NeronModelInfra.schemeHomOverComp x (⟨i, rfl⟩ : SchemeHomOver (i ≫ f) f)).1 = x.1 ≫ i := fun x => rfl
@@ -165,9 +158,9 @@ theorem solution
     GoodReductionJacobian.RelativeGroupLaw.exists_isClosedImmersion_smoothOfRelativeDimension_range_eq_connectedComponent_of_perfectField
       k LH
   have hcB : LB.IsCommutative := hcommB hcH
-  haveI : IsClosedImmersion j := hcj
-  haveI : IrreducibleSpace B := hirr
-  haveI : SmoothOfRelativeDimension n (j ≫ i ≫ f) := hsm
+  have : IsClosedImmersion j := hcj
+  have : IrreducibleSpace B := hirr
+  have : SmoothOfRelativeDimension n (j ≫ i ≫ f) := hsm
 
   let fB : B ⟶ Spec (CommRingCat.of k) := j ≫ i ≫ f
   have hfibB : ∀ s : ↥(Spec (CommRingCat.of k)), fB.base ⁻¹' {s} = Set.univ := fun s =>
@@ -240,7 +233,7 @@ theorem solution
   set Kt : Set (L.AlgPoints hc k) := {Q : L.AlgPoints hc k | (∃ n : ℕ, ℓ ^ n • Q = 0) ∧
       Nonempty ((Scheme.Modules.pullback (translation f L (RelativeGroupLaw.AlgPoints.toPoint Q))).obj 𝓜 ≅ 𝓜)}
     with hKt
-  haveI : Finite Kt := hfin.to_subtype
+  have : Finite Kt := hfin.to_subtype
   have hcount : ∀ r : ℕ, (ℓ ^ r) ^ (2 * n) ≤ Nat.card Kt := by
     intro r
     rw [← hcardB r]
@@ -260,13 +253,13 @@ theorem solution
   have hn : n = 0 := eq_zero_of_pow_le (Fact.out : ℓ.Prime).two_le hcount
   subst hn
 
-  haveI : QuasiCompact fB := inferInstance
-  haveI : IsFinite fB := AlgebraicGeometry.IsFinite.of_smoothOfRelativeDimension_zero_of_field fB
-  haveI : Finite (SchemeHomOver (Spec.map (CommRingCat.ofHom (algebraMap k k))) fB) :=
+  have : QuasiCompact fB := inferInstance
+  have : IsFinite fB := AlgebraicGeometry.IsFinite.of_smoothOfRelativeDimension_zero_of_field fB
+  have : Finite (SchemeHomOver (Spec.map (CommRingCat.ofHom (algebraMap k k))) fB) :=
     AlgebraicGeometry.finite_schemeHomOver_of_isFinite fB k _
-  haveI : Finite (LB.AlgPoints hcB k) :=
+  have : Finite (LB.AlgPoints hcB k) :=
     Finite.of_injective _ RelativeGroupLaw.AlgPoints.toPoint_injective
-  haveI : Finite S' := hS'.to_subtype
+  have : Finite S' := hS'.to_subtype
 
   refine (Set.finite_range (fun p : S' × LB.AlgPoints hcB k => (p.1 : L.AlgPoints hc k) + φ p.2)).subset ?_
   intro x hx

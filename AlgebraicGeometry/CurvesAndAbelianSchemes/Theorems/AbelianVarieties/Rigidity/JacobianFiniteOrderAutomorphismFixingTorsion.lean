@@ -1,12 +1,4 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawKernel
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.EndomorphismExtension
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.EndomorphismDegree
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.MultiplicationMap.JacobianFiniteFlatOfUnit
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.MultiplicationMap.JacobianUnramifiedOfUnit
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.Rigidity.JacobianEqOnPrimePowerTorsion
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.RelativeGroupLaw.JacobianMultiplicationSurjectiveOnPoints
 section
@@ -50,7 +42,7 @@ theorem one_coe (L : RelativeGroupLaw R f) {T : Scheme.{u}} (t : T ⟶ Spec (Com
 theorem nsmul_eq_pow (L : RelativeGroupLaw R f) (hc : L.IsCommutative) {T : Scheme.{u}}
     (t : T ⟶ Spec (CommRingCat.of R)) (n : ℕ) (x : SchemeHomOver t f) :
     L.nsmul t n x = (letI := L.pointCommGroup hc t; x ^ n) := by
-  letI := L.pointCommGroup hc t
+  let := L.pointCommGroup hc t
   induction n with
   | zero => rfl
   | succ n ih =>
@@ -75,7 +67,7 @@ variable {L : RelativeGroupLaw R f} {β : SchemeHomOver f f}
 
 theorem comp_one (H : IsHom L β) {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) :
     NeronModelInfra.schemeHomOverComp (L.one t) β = L.one t := by
-  letI := L.pointGroup t
+  let := L.pointGroup t
   have h := H t (L.one t) (L.one t)
   rw [L.one_mul] at h
 
@@ -109,35 +101,35 @@ theorem hom_ext_of_forall_point [IsAlgClosed K] {Z : Scheme.{u}}
     (g : Z ⟶ Spec (CommRingCat.of K)) [IsFinite g] [Etale g] {Y : Scheme.{u}} (u v : Z ⟶ Y)
     (h : ∀ p : Spec (CommRingCat.of K) ⟶ Z, p ≫ g = 𝟙 _ → p ≫ u = p ≫ v) : u = v := by
   classical
-  haveI : IsAffine Z := isAffine_of_isAffineHom g
+  have : IsAffine Z := isAffine_of_isAffineHom g
 
   set ψ : CommRingCat.of K ⟶ Γ(Z, ⊤) := (Scheme.ΓSpecIso (CommRingCat.of K)).inv ≫ g.appTop with hψ
   have hg : g = Z.isoSpec.hom ≫ Spec.map ψ := by
     rw [hψ, Spec.map_comp, Scheme.isoSpec_hom_naturality_assoc, Scheme.isoSpec_Spec_hom,
       ← Spec.map_comp, Iso.inv_hom_id, Spec.map_id, Category.comp_id]
   have hSpec : Spec.map ψ = Z.isoSpec.inv ≫ g := by rw [hg, Iso.inv_hom_id_assoc]
-  haveI : IsFinite (Spec.map ψ) := by rw [hSpec]; infer_instance
-  haveI : Etale (Spec.map ψ) := by rw [hSpec]; infer_instance
+  have : IsFinite (Spec.map ψ) := by rw [hSpec]; infer_instance
+  have : Etale (Spec.map ψ) := by rw [hSpec]; infer_instance
   have hfin : ψ.hom.Finite := (IsFinite.SpecMap_iff ψ).mp inferInstance
   have het : ψ.hom.Etale := (HasRingHomProperty.Spec_iff (P := @Etale)).mp inferInstance
-  letI alg : Algebra K Γ(Z, ⊤) := ψ.hom.toAlgebra
-  haveI : Algebra.Etale K Γ(Z, ⊤) := het
-  haveI : Module.Finite K Γ(Z, ⊤) := hfin
+  let alg : Algebra K Γ(Z, ⊤) := ψ.hom.toAlgebra
+  have : Algebra.Etale K Γ(Z, ⊤) := het
+  have : Module.Finite K Γ(Z, ⊤) := hfin
   obtain ⟨I, hI, Ai, _, _, e, hsep⟩ :=
     (Algebra.FormallyEtale.iff_exists_algEquiv_prod K Γ(Z, ⊤)).mp inferInstance
 
   have hAi : ∀ i, Function.Bijective (algebraMap K (Ai i)) := fun i => by
-    haveI := hsep i
-    haveI : Algebra.IsIntegral K (Ai i) := ⟨Algebra.IsSeparable.isIntegral K⟩
+    have := hsep i
+    have : Algebra.IsIntegral K (Ai i) := ⟨Algebra.IsSeparable.isIntegral K⟩
     exact IsAlgClosed.algebraMap_bijective_of_isIntegral
   let ei : ∀ i, K ≃ₐ[K] Ai i := fun i => AlgEquiv.ofBijective (Algebra.ofId K (Ai i)) (hAi i)
   let e' : Γ(Z, ⊤) ≃ₐ[K] (I → K) := e.trans (AlgEquiv.piCongrRight fun i => (ei i).symm)
-  haveI := Fintype.ofFinite I
+  have := Fintype.ofFinite I
 
   let Rg : I → CommRingCat.{u} := fun _ => CommRingCat.of K
   let φiso : Γ(Z, ⊤) ≅ CommRingCat.of (I → K) := e'.toRingEquiv.toCommRingCatIso
   let Φ : (∐ fun i : I => Spec (Rg i)) ⟶ Z := sigmaSpec Rg ≫ Spec.map φiso.hom ≫ Z.isoSpec.inv
-  haveI : IsIso Φ := inferInstance
+  have : IsIso Φ := inferInstance
   apply (cancel_epi Φ).mp
   apply Sigma.hom_ext
   intro i
@@ -169,8 +161,8 @@ theorem connectedSpace (hA : AbelianSchemePropertyBundle K f) : ConnectedSpace A
 
 theorem surjective_of_isFinite_of_flat [LocallyOfFiniteType f] [PreconnectedSpace A]
     (N : A ⟶ A) [IsFinite N] [Flat N] : Surjective N := by
-  haveI : IsLocallyNoetherian A := LocallyOfFiniteType.isLocallyNoetherian f
-  haveI : LocallyOfFinitePresentation N := inferInstance
+  have : IsLocallyNoetherian A := LocallyOfFiniteType.isLocallyNoetherian f
+  have : LocallyOfFinitePresentation N := inferInstance
   have hlc := Scheme.Hom.isLocallyConstant_finrank N
   refine (Scheme.Hom.one_le_finrank_iff_surjective N).mp fun x => ?_
   rw [hlc.apply_eq_of_preconnectedSpace x (N x)]
@@ -184,15 +176,15 @@ theorem nsmul_props (L : RelativeGroupLaw K f) (hc : L.IsCommutative)
       L.mul t x y = L.mul t y x := fun t x y => hc t x y
   have hn' : IsUnit (n : K) := isUnit_iff_ne_zero.mpr hn
   obtain ⟨hfinN, hflatN⟩ := L.isFinite_and_flat_schemeNsmul_of_isUnit hA hcomm n hn'
-  haveI := hfinN
-  haveI := hflatN
-  haveI : FormallyUnramified (L.schemeNsmul n) :=
+  have := hfinN
+  have := hflatN
+  have : FormallyUnramified (L.schemeNsmul n) :=
     L.formallyUnramified_schemeNsmul_of_isUnit_of_isLocalRing hcomm n hn'
-  haveI : Smooth f := hA.smooth
-  haveI : ConnectedSpace A := connectedSpace hA
-  haveI : IsLocallyNoetherian A := LocallyOfFiniteType.isLocallyNoetherian f
-  haveI : LocallyOfFinitePresentation (L.schemeNsmul n) := inferInstance
-  haveI : Etale (L.schemeNsmul n) := Etale.of_formallyUnramified_of_flat _
+  have : Smooth f := hA.smooth
+  have : ConnectedSpace A := connectedSpace hA
+  have : IsLocallyNoetherian A := LocallyOfFiniteType.isLocallyNoetherian f
+  have : LocallyOfFinitePresentation (L.schemeNsmul n) := inferInstance
+  have : Etale (L.schemeNsmul n) := Etale.of_formallyUnramified_of_flat _
   exact ⟨hfinN, hflatN, this, surjective_of_isFinite_of_flat (f := f) (L.schemeNsmul n)⟩
 
 end Nsmul
@@ -270,7 +262,7 @@ theorem comp_eq_of_comp_nsmul_eq (L : RelativeGroupLaw K f) (hc : L.IsCommutativ
       _ = g₁ ≫ f := by rw [Category.assoc, L.schemeNsmul_over]
   let x : SchemeHomOver (g₁ ≫ f) f := ⟨g₁, rfl⟩
   let y : SchemeHomOver (g₁ ≫ f) f := ⟨g₂, hy⟩
-  letI := L.pointCommGroup hc (g₁ ≫ f)
+  let := L.pointCommGroup hc (g₁ ≫ f)
   have hxy : x ^ n = y ^ n := by
     rw [← nsmul_eq_pow, ← nsmul_eq_pow]
     apply Subtype.ext
@@ -334,7 +326,7 @@ theorem isHom_of_nsmul_comp_eq (L : RelativeGroupLaw K f) (hc : L.IsCommutative)
     change (p₂ ≫ p₁) ≫ y.1 = q₂ ≫ L.schemeNsmul n
     rw [Category.assoc]
     exact hpq₂
-  haveI : Epi ψ := epi_comp _ _
+  have : Epi ψ := epi_comp _ _
   apply Subtype.ext
   apply (cancel_epi ψ).mp
   have lhs : ψ ≫ (NeronModelInfra.schemeHomOverComp (L.mul t x y) γ).1 =
@@ -354,7 +346,7 @@ theorem isHom_of_nsmul_comp_eq (L : RelativeGroupLaw K f) (hc : L.IsCommutative)
     rfl
   rw [lhs, rhs]
   congr 1
-  letI := L.pointCommGroup hc t₂
+  let := L.pointCommGroup hc t₂
   have hmul : L.mul t₂ (L.nsmul t₂ n x') (L.nsmul t₂ n y') = L.nsmul t₂ n (L.mul t₂ x' y') := by
     rw [nsmul_eq_pow L hc, nsmul_eq_pow L hc, nsmul_eq_pow L hc]
     change x' ^ n * y' ^ n = (x' * y') ^ n
@@ -385,10 +377,10 @@ theorem main (K : Type u) [Field K] [IsAlgClosed K] {A : Scheme.{u}}
         NeronModelInfra.schemeHomOverComp x β = L.one (𝟙 (Spec (CommRingCat.of K)))) :
     ∃ γ : SchemeHomOver f f, IsHom L γ ∧ β = (letI := L.pointCommGroup hc f; γ ^ n) := by
   obtain ⟨hfin, hflat, het, hsurj⟩ := nsmul_props L hc hA n hn
-  haveI := hfin
-  haveI := hflat
-  haveI := het
-  haveI := hsurj
+  have := hfin
+  have := hflat
+  have := het
+  have := hsurj
   have hK := kerι_comp_eq L n β hker
   have hT : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of K)) (d : SchemeHomOver t f),
       L.IsTorsionPoint t n d → NeronModelInfra.schemeHomOverComp d β = L.one t :=
@@ -847,7 +839,7 @@ theorem comp_one {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of K)} (x : Schem
 theorem comp_inv {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of K)}
     (x : SchemeHomOver t f) (φ : SchemeHomOver f f) :
     NeronModelInfra.schemeHomOverComp x (L.inv f φ) = L.inv t (NeronModelInfra.schemeHomOverComp x φ) := by
-  letI := L.pointGroup t
+  let := L.pointGroup t
   have h : L.mul t (NeronModelInfra.schemeHomOverComp x (L.inv f φ)) (NeronModelInfra.schemeHomOverComp x φ) =
       L.one t := by
     rw [← comp_mul, L.inv_mul_cancel, comp_one]
@@ -876,7 +868,7 @@ theorem comp_npow {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of K)} (x : Sche
 
 theorem nsmul_eq_pow {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of K)) (k : ℕ) (x : SchemeHomOver t f) :
     L.nsmul t k x = (letI := L.pointGroup t; x ^ k) := by
-  letI := L.pointGroup t
+  let := L.pointGroup t
   induction k with
   | zero => rfl
   | succ k ih => rw [L.nsmul_succ, ih, pow_succ]; rfl
@@ -886,7 +878,7 @@ theorem comp_one_pt_of_hom {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of K)) 
       NeronModelInfra.schemeHomOverComp (L.mul t x y) σ =
         L.mul t (NeronModelInfra.schemeHomOverComp x σ) (NeronModelInfra.schemeHomOverComp y σ)) :
     NeronModelInfra.schemeHomOverComp (L.one t) σ = L.one t := by
-  letI := L.pointGroup t
+  let := L.pointGroup t
   have h := hσ t (L.one t) (L.one t)
   rw [L.one_mul] at h
 
@@ -909,7 +901,7 @@ theorem comp_hom_pow (hc : L.IsCommutative) {T : Scheme.{u}} (t : T ⟶ Spec (Co
     (γ : SchemeHomOver f f) (k : ℕ) (x : SchemeHomOver t f) :
     NeronModelInfra.schemeHomOverComp x (letI := L.pointCommGroup hc f; γ ^ k) =
       L.nsmul t k (NeronModelInfra.schemeHomOverComp x γ) := by
-  letI := L.pointCommGroup hc f
+  let := L.pointCommGroup hc f
   induction k with
   | zero =>
       rw [pow_zero, L.nsmul_zero]
@@ -962,7 +954,7 @@ def add (x y : TateSeq L p) : TateSeq L p :=
     refine ⟨?_, fun j => ?_⟩
     · change L.mul _ (x.1 0) (y.1 0) = _
       rw [x.2.1, y.2.1, L.one_mul]
-    · letI := L.pointCommGroup IsComm.out (𝟙 (Spec (CommRingCat.of K)))
+    · let := L.pointCommGroup IsComm.out (𝟙 (Spec (CommRingCat.of K)))
       have hx := x.2.2 j
       have hy := y.2.2 j
       rw [nsmul_eq_pow] at hx hy
@@ -974,7 +966,7 @@ def add (x y : TateSeq L p) : TateSeq L p :=
 
 def neg (x : TateSeq L p) : TateSeq L p :=
   ⟨fun j => L.inv _ (x.1 j), by
-    letI := L.pointCommGroup IsComm.out (𝟙 (Spec (CommRingCat.of K)))
+    let := L.pointCommGroup IsComm.out (𝟙 (Spec (CommRingCat.of K)))
     refine ⟨?_, fun j => ?_⟩
     · change L.inv _ (x.1 0) = _
       rw [x.2.1]; exact inv_one
@@ -1025,7 +1017,7 @@ omit [IsComm L] in
 
 theorem torsion (x : TateSeq L p) (j : ℕ) :
     L.nsmul _ (p ^ j) (x.1 j) = L.one _ := by
-  letI := L.pointGroup (𝟙 (Spec (CommRingCat.of K)))
+  let := L.pointGroup (𝟙 (Spec (CommRingCat.of K)))
   induction j with
   | zero => rw [pow_zero, L.nsmul_one_apply]; exact x.2.1
   | succ j ih =>
@@ -1099,7 +1091,7 @@ theorem exists_tateSeq_val_eq (L : RelativeGroupLaw K f) (p : ℕ)
     (j : ℕ) (z : Pt f) (hz : L.nsmul _ (p ^ j) z = L.one _) :
     ∃ x : TateSeq L p, x.1 j = z := by
   classical
-  letI := L.pointGroup (𝟙 (Spec (CommRingCat.of K)))
+  let := L.pointGroup (𝟙 (Spec (CommRingCat.of K)))
 
   choose root hroot using hdiv
 
@@ -1108,8 +1100,8 @@ theorem exists_tateSeq_val_eq (L : RelativeGroupLaw K f) (p : ℕ)
   have hs : ∀ i, L.nsmul _ p (s (i + 1)) = s i := fun i => hroot (s i)
 
   let x : ℕ → Pt f := fun i => if i ≤ j then L.nsmul _ (p ^ (j - i)) z else s (i - j)
-  have hxle : ∀ i, i ≤ j → x i = L.nsmul _ (p ^ (j - i)) z := fun i hi => if_pos hi
-  have hxgt : ∀ i, j < i → x i = s (i - j) := fun i hi => if_neg (not_le.mpr hi)
+  have hxle : ∀ i, i ≤ j → x i = L.nsmul _ (p ^ (j - i)) z := fun i hi => ite_eq_left hi
+  have hxgt : ∀ i, j < i → x i = s (i - j) := fun i hi => ite_eq_right (not_le.mpr hi)
   refine ⟨⟨x, ?_, fun i => ?_⟩, ?_⟩
   · rw [hxle 0 (Nat.zero_le _), Nat.sub_zero]; exact hz
   · rcases lt_trichotomy (i + 1) (j + 1) with h | h | h
@@ -1175,14 +1167,14 @@ theorem solution
   have hfix' : ∀ x : Pt f, L.nsmul e (p ^ a) x = L.one e → NeronModelInfra.schemeHomOverComp x σ = x := by
     intro x hx
     apply hfix
-    letI := L.pointGroup e
+    let := L.pointGroup e
     change L.nsmul e n x = L.one e
     rw [nsmul_eq_pow] at hx ⊢
     change x ^ n = 1
     change x ^ p ^ a = 1 at hx
     rw [hc', pow_mul, hx, one_pow]
 
-  letI instE := L.pointCommGroup hc f
+  let instE := L.pointCommGroup hc f
   set β : SchemeHomOver f f := σ * (NeronModelInfra.schemeHomOverId f)⁻¹ with hβdef
   have hβval : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of K)) (x : SchemeHomOver t f),
       NeronModelInfra.schemeHomOverComp x β = L.mul t (NeronModelInfra.schemeHomOverComp x σ) (L.inv t x) := by
@@ -1194,7 +1186,7 @@ theorem solution
       NeronModelInfra.schemeHomOverComp (L.mul t x y) β =
         L.mul t (NeronModelInfra.schemeHomOverComp x β) (NeronModelInfra.schemeHomOverComp y β) := by
     intro T t x y
-    letI := L.pointCommGroup hc t
+    let := L.pointCommGroup hc t
     rw [hβval, hβval, hβval, hσ]
     change (NeronModelInfra.schemeHomOverComp x σ * NeronModelInfra.schemeHomOverComp y σ) * (x * y)⁻¹ =
       (NeronModelInfra.schemeHomOverComp x σ * x⁻¹) * (NeronModelInfra.schemeHomOverComp y σ * y⁻¹)
@@ -1209,7 +1201,7 @@ theorem solution
     GoodReductionJacobian.RelativeGroupLaw.exists_eq_pow_of_forall_isTorsionPoint_schemeHomOverComp_eq_one
       K f L hc hA (p ^ a) hpaK β hβhom hβker
 
-  haveI : IsComm L := ⟨hc⟩
+  have : IsComm L := ⟨hc⟩
   let u : TateSeq L p →ₗ[ℤ] TateSeq L p := TateSeq.mapEnd σ hσ
   have hu_apply : ∀ x : TateSeq L p, u x = TateSeq.mapHom σ hσ x := fun x => rfl
   have multiplier_Hm_pow : ∀ (k : ℕ) (x : TateSeq L p) (j : ℕ),
@@ -1239,8 +1231,8 @@ theorem solution
     have := congrArg (fun z : TateSeq L p => z.1 j) (LinearMap.congr_fun hu1 x)
     simpa [hu_apply] using this
 
-  haveI : Smooth f := hA.smooth
-  haveI : ConnectedSpace A := connectedSpace_of_bundle hA
+  have : Smooth f := hA.smooth
+  have : ConnectedSpace A := connectedSpace_of_bundle hA
   have hdiv : Function.Surjective (L.nsmul (𝟙 (Spec (CommRingCat.of K))) p) :=
     GoodReductionJacobian.RelativeGroupLaw.nsmul_surjective_of_isAlgClosed_of_connectedSpace L
       (fun t x y => hc t x y) p (isUnit_iff_ne_zero.mpr hpK)

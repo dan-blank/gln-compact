@@ -1,8 +1,5 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ThetaGroups.AdaptedFrame
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Basic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.BaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_FramedPolarisedAbelianScheme_iso_symm
 
@@ -114,7 +111,7 @@ theorem iso_of_isPullback_of_isPullback {S S' : Type u} [CommRing S] [CommRing S
     (X : FramedPolarisedAbelianScheme g N n S) (Y Y' : FramedPolarisedAbelianScheme g N n S')
     (h : FramedPolarisedAbelianScheme.IsPullback φ X Y) (h' : FramedPolarisedAbelianScheme.IsPullback φ X Y') :
     FramedPolarisedAbelianScheme.Iso Y Y' := by
-  letI : Algebra S S' := φ.toAlgebra
+  let : Algebra S S' := φ.toAlgebra
   obtain ⟨gY, hg, hmul, hP, ⟨eY⟩, hproj⟩ := h
   obtain ⟨gY', hg', hmul', hP', ⟨eY'⟩, hproj'⟩ := h'
 

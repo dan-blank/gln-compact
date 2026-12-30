@@ -1,10 +1,5 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CerednikDrinfeld.FakeEllipticCanonicalPolarization
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.Schemes.GeometricFibreSectionsIso
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisedAbelianScheme
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationRosati
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationPicZero
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PicZero.TranslateSurjective
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.FibreSections.LocalIsomorphismInvariance
 section
@@ -105,7 +100,7 @@ theorem solution
     k f L hc hA 𝓜 h𝓜 hK P hP
   have e' : 𝓜 ⊗ P ≅ (Scheme.Modules.pullback (L.translate x)).obj 𝓜 := β_ 𝓜 P ≪≫ e
   rw [Scheme.Modules.geomFibreH0Finrank_eq_of_locIsoOnBase f (locIsoOnBase_of_iso e') k' sk]
-  haveI := isIso_translate L x
+  have := isIso_translate L x
   exact Scheme.Modules.geomFibreH0Finrank_pullback_inv_of_iso f f (asIso (L.translate x)).symm
     (by rw [Iso.symm_hom, asIso_inv, IsIso.inv_comp_eq, L.translate_over]) 𝓜 k' sk
 end S_AlgebraicGeometry_Polarisation_geomFibreH0Finrank_tensor_eq_of_inPicZero_of_kernelPts_finite

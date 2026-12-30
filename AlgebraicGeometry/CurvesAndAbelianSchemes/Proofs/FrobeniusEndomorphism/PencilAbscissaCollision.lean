@@ -2,7 +2,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.EllipticCurve.Frobe
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.DivisionPolynomials.WeierstrassMultipleAbscissa
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.DivisionPolynomials.WeierstrassMultipleOrdinate
 import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Degree
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 namespace FermatProofs.S_FrobeniusEndo_exists_x_linePencil_frobEnd_mul_collision_sq
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two
@@ -578,11 +577,11 @@ lemma mk_eq_zero_of_evalEval_eq_zero [IsAlgClosed K] [W.IsElliptic] {T : Set K} 
     CoordinateRing.mk W g = 0 := by
 
   have hbad : (T ∪ {x : K | W.Ψ₂Sq.IsRoot x}).Finite :=
-    hT.union (Polynomial.finite_setOf_isRoot (Ψ₂Sq_ne_zero W))
+    hT.union (Polynomial.finite_setOfPred_isRoot (Ψ₂Sq_ne_zero W))
   have key : ∀ x : K, x ∉ T ∪ {x : K | W.Ψ₂Sq.IsRoot x} →
       (redY W g).eval x = 0 ∧ (redX W g).eval x = 0 := by
     intro x hx
-    simp only [Set.mem_union, Set.mem_setOf_eq, not_or] at hx
+    simp only [Set.mem_union, Set.mem_ofPred_eq, not_or] at hx
     obtain ⟨hxT, hxΨ⟩ := hx
     obtain ⟨y, hy⟩ := exists_equation W x
     have hy' : W.toAffine.Equation x (W.toAffine.negY x y) := (Affine.equation_neg x y).mpr hy

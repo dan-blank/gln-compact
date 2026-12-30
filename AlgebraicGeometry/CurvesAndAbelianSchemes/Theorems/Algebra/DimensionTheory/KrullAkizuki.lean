@@ -1,6 +1,4 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Subalgebras.KrullAkizuki
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_IsNoetherianRing_of_ringKrullDim_le_one_of_finiteDimensional_subalgebra
 
@@ -14,10 +12,10 @@ theorem solution
     (L : Type w) [Field L] [Algebra R L] [Algebra K L] [IsScalarTower R K L] [FiniteDimensional K L]
     (B : Subalgebra R L) :
     IsNoetherianRing ↥B ∧ ringKrullDim ↥B ≤ 1 := by
-  haveI : Ring.KrullDimLE 1 R := Ring.krullDimLE_iff.mpr hR
+  have : Ring.KrullDimLE 1 R := Ring.krullDimLE_iff.mpr hR
   obtain ⟨hN, hD, -⟩ :=
     Subalgebra.isNoetherianRing_and_dimensionLEOne_of_isFractionRing_of_finite (K := K) B
-  haveI := hD
+  have := hD
   exact ⟨hN, Ring.krullDimLE_iff.mp (inferInstance : Ring.KrullDimLE 1 ↥B)⟩
 end S_IsNoetherianRing_of_ringKrullDim_le_one_of_finiteDimensional_subalgebra
 end FermatProofs

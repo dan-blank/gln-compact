@@ -1,6 +1,3 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafDescent.EffectiveFlatAffineHom
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Descent.CocycleDescentData
 section
@@ -23,8 +20,8 @@ theorem solution
         (Algebra.TensorProduct.includeLeft : B →ₐ[R] B ⊗[R] C)).toRingHom)
       (CommRingCat.ofHom (Algebra.TensorProduct.includeRight : B ⊗[R] C →ₐ[R] A ⊗[R] (B ⊗[R] C)).toRingHom) := by
   classical
-  letI : Algebra B (A ⊗[R] B) := Algebra.TensorProduct.rightAlgebra
-  haveI : IsScalarTower R B (A ⊗[R] B) := Algebra.TensorProduct.right_isScalarTower
+  let : Algebra B (A ⊗[R] B) := Algebra.TensorProduct.rightAlgebra
+  have : IsScalarTower R B (A ⊗[R] B) := Algebra.TensorProduct.right_isScalarTower
 
   have h0 := CommRingCat.isPushout_tensorProduct B (A ⊗[R] B) (B ⊗[R] C)
 
@@ -154,12 +151,12 @@ theorem main
     Spec.map (CommRingCat.ofHom
       (Algebra.TensorProduct.includeRight : S' ⊗[S] S' →ₐ[S] S' ⊗[S] (S' ⊗[S] S')).toRingHom)
 
-  haveI : Flat ι := flat_specMap
-  haveI : Surjective ι := ⟨PrimeSpectrum.comap_surjective_of_faithfullyFlat⟩
-  haveI : IsAffineHom ι := inferInstance
-  haveI : Flat c := MorphismProperty.of_isPullback hc.flip inferInstance
-  haveI : Surjective c := MorphismProperty.of_isPullback hc.flip inferInstance
-  haveI : IsAffineHom c := MorphismProperty.of_isPullback hc.flip inferInstance
+  have : Flat ι := flat_specMap
+  have : Surjective ι := ⟨PrimeSpectrum.comap_surjective_of_faithfullyFlat⟩
+  have : IsAffineHom ι := inferInstance
+  have : Flat c := MorphismProperty.of_isPullback hc.flip inferInstance
+  have : Surjective c := MorphismProperty.of_isPullback hc.flip inferInstance
+  have : IsAffineHom c := MorphismProperty.of_isPullback hc.flip inferInstance
 
   have hSpec : IsPullback v w ι ι :=
     isPullback_SpecMap_of_isPushout _ _ _ _ (CommRingCat.isPushout_tensorProduct S S' S')

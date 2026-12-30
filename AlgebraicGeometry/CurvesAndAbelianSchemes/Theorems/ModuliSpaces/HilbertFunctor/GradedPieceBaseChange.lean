@@ -1,4 +1,3 @@
-import Mathlib
 import ForMathlib.Compatibility.Declarations
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.HilbertFunctor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
@@ -196,7 +195,7 @@ theorem Psi'_map (p : MvPolynomial (Fin (n + 1)) A) (hp : p.IsHomogeneous d) :
     intro s hs
     have hsd : s.degree = d := degree_eq_of_mem_support hp hs
     rw [Psi'_monomial]
-    simp only [v, dif_pos hsd]
+    simp only [v, dite_eq_left hsd]
     rw [TensorProduct.smul_tmul', smul_eq_mul, mul_one,
       show algebraMap A B (coeff s p) = coeff s p • (1 : B) by rw [Algebra.smul_def, mul_one],
       TensorProduct.smul_tmul, ← Submodule.Quotient.mk_smul]
@@ -270,7 +269,7 @@ theorem E_Psi (hI : ∀ p ∈ I, ∀ d : ℕ, homogeneousComponent d p ∈ I) (z
     intro s hs
     have hsd : s.degree = d := degree_eq_of_mem_support hq hs
     rw [Psi'_monomial]
-    simp only [v, dif_pos hsd]
+    simp only [v, dite_eq_left hsd]
     rw [map_smul, E_tmul, one_smul, ← Submodule.Quotient.mk_smul]
     congr 1
     apply Subtype.ext
@@ -282,7 +281,7 @@ theorem E_Psi (hI : ∀ p ∈ I, ∀ d : ℕ, homogeneousComponent d p ∈ I) (z
 
 noncomputable def equiv (hI : ∀ p ∈ I, ∀ d : ℕ, homogeneousComponent d p ∈ I) :
     B ⊗[A] piece I d ≃ₗ[B] piece (I' (B := B) I) d :=
-  LinearEquiv.ofLinear (E (B := B) I d) (Psi (B := B) I d hI)
+  LinearEquiv.ofLinearMap (E (B := B) I d) (Psi (B := B) I d hI)
     (LinearMap.ext fun z => E_Psi I d hI z) (LinearMap.ext fun x => Psi_E I d hI x)
 
 theorem equiv_tmul_mk (hI : ∀ p ∈ I, ∀ d : ℕ, homogeneousComponent d p ∈ I)

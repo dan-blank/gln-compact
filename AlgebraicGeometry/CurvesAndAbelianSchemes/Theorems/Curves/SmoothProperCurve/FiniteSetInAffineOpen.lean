@@ -1,7 +1,5 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Basic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Schemes.SmoothProperCurveFiniteMap
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Projective.AffineOpenContainingFiniteSet
 section
 namespace FermatProofs.S_AlgebraicGeometry_SmoothProperCurve_FiniteMapData_exists_hom_proj_preimage_basicOpen_eq
@@ -486,7 +484,7 @@ theorem solution
     fun i => ProjSpace.X_mem_one R 1 i
   have hcovP : (⨆ i : Fin 2, Proj.basicOpen (MvPolynomial.homogeneousSubmodule (Fin 2) R) (MvPolynomial.X i)) = ⊤ :=
     Proj.iSup_basicOpen_eq_top _ _ (ProjSpace.irrelevant_le_span_X R 1)
-  haveI : IsAffineHom π := by
+  have : IsAffineHom π := by
     refine isAffineHom_of_forall_exists_isAffineOpen _ fun y => ?_
     have hy : y ∈ (⨆ i : Fin 2, Proj.basicOpen (MvPolynomial.homogeneousSubmodule (Fin 2) R) (MvPolynomial.X i)) := by
       rw [hcovP]; trivial
@@ -498,7 +496,7 @@ theorem solution
 
   obtain ⟨W, hW, hFW⟩ := AlgebraicGeometry.exists_isAffineOpen_forall_mem_of_isAffineHom_proj (MvPolynomial.homogeneousSubmodule (Fin 2) R) π F
 
-  haveI : IsAffine W := hW
+  have : IsAffine W := hW
   refine ⟨W.ι ''ᵁ ((W.ι ≫ c) ⁻¹ᵁ (V : (Spec (CommRingCat.of R)).Opens)), ?_, ?_, ?_⟩
   · exact (V.2.preimage (W.ι ≫ c)).image_of_isOpenImmersion W.ι
   · have : W.ι ''ᵁ ((W.ι ≫ c) ⁻¹ᵁ (V : (Spec (CommRingCat.of R)).Opens)) =

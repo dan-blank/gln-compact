@@ -1,4 +1,3 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Basic
 import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
 import Mathlib.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
 import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Proper
@@ -6,24 +5,17 @@ import Mathlib.AlgebraicGeometry.ZariskisMainTheorem
 import Mathlib.AlgebraicGeometry.Noetherian
 import Mathlib.AlgebraicGeometry.RationalMap
 import Mathlib.AlgebraicGeometry.Morphisms.Proper
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import Mathlib.RingTheory.TensorProduct.Basic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.LerayDoubleComplex
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Leray.RowsExact
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Leray.AugmentationCommutesWithDifferential
 import Mathlib.AlgebraicGeometry.Morphisms.Separated
 import Mathlib.LinearAlgebra.Quotient.Pi
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.StandardCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechFiniteness.StructureSheafProjective
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Leray.ChowDirectImageCoherent
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Leray.ChowDirectImageQuasicoherent
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Leray.ChowDirectImageSupport
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Leray.ChowShortExactSequence
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.HomologicalAlgebra.DoubleComplex.FinitenessOfBottomRow
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.HomologicalAlgebra.DoubleComplex.BoundedSpectralSequence
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechFiniteness.ShortExactLeft
 import Mathlib.RingTheory.Noetherian.Basic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.OrderedAffineCover
 section
 namespace FermatProofs.S_AlgebraicGeometry_ChowDatum_nonempty
 
@@ -65,7 +57,7 @@ attribute [scoped instance] FinAffCover.fι FinAffCover.linι
 theorem FinAffCover.exists_of_isProper {R : Type u} [CommRing R] {V : Scheme.{u}}
     (π : V ⟶ Spec (CommRingCat.of R)) [IsProper π] :
     Nonempty (FinAffCover V) := by
-  haveI : CompactSpace V := QuasiCompact.compactSpace_of_compactSpace π
+  have : CompactSpace V := QuasiCompact.compactSpace_of_compactSpace π
 
   have hcov_all : (⊤ : Set V) ⊆ ⋃ W : V.affineOpens, (W.1 : Set V) := fun x _ => by
     obtain ⟨W, hWaff, hxW, -⟩ :=
@@ -108,7 +100,7 @@ include hW
 theorem gammaFiniteType :
     letI := canonicalAlg π W
     Algebra.FiniteType R Γ(V, W) := by
-  letI := canonicalAlg π W
+  let := canonicalAlg π W
   have happ : (π.appLE ⊤ W le_top).hom.FiniteType :=
     π.finiteType_appLE (isAffineOpen_top _) hW le_top
   have hcomp : ((π.appLE ⊤ W le_top).hom.comp
@@ -136,7 +128,7 @@ def chartφ :
     (MvPolynomial.eval₂Hom (algebraMap R _) (Fin.cons 1 (fun k => f₀ (MvPolynomial.X k))))
 
 theorem chartφ_surj : Function.Surjective (chartφ π W hW) := by
-  letI := canonicalAlg π W
+  let := canonicalAlg π W
   refine (W.topIso.symm.commRingCatIsoToRingEquiv.surjective).comp ?_
   set hft := Algebra.FiniteType.iff_quotient_mvPolynomial''.mp
     (gammaFiniteType π W hW) with hft_def
@@ -174,7 +166,7 @@ def chartJ : W.toScheme ⟶ Proj 𝒜W :=
 theorem chartJ_over :
     chartJ π W hW ≫ ProjSpace.π R (chartN π W hW)
       = W.ι ≫ π := by
-  letI := canonicalAlg π W
+  let := canonicalAlg π W
 
   rw [chartJ, ProjSpace.π, ← Category.assoc,
     Proj.fromOfGlobalSections_toSpecZero, Category.assoc, ← Spec.map_comp,
@@ -221,11 +213,11 @@ theorem chartToBasicOpenZero_ι :
   simp
 
 theorem chartToBasicOpenZero_closed : IsClosedImmersion (chartToBasicOpenZero π W hW) := by
-  haveI : IsAffine W.toScheme := hW
+  have : IsAffine W.toScheme := hW
   have hX0_deg : (MvPolynomial.X 0 : MvPolynomial _ R) ∈ 𝒜W 1 :=
     (MvPolynomial.mem_homogeneousSubmodule 1 _).mpr (MvPolynomial.isHomogeneous_X R _)
 
-  haveI hbOι_iso : IsIso (W.toScheme.basicOpen (chartφ π W hW (X 0))).ι := by
+  have hbOι_iso : IsIso (W.toScheme.basicOpen (chartφ π W hW (X 0))).ι := by
     rw [chartφ_X0 π W hW, Scheme.basicOpen_one]
     exact inferInstanceAs (IsIso (Scheme.topIso W.toScheme).hom)
   have hfac : chartToBasicOpenZero π W hW
@@ -240,7 +232,7 @@ theorem chartToBasicOpenZero_closed : IsClosedImmersion (chartToBasicOpenZero π
       chartJ]
   rw [hfac]
 
-  haveI : IsIso W.toScheme.toSpecΓ := IsAffine.affine
+  have : IsIso W.toScheme.toSpecΓ := IsAffine.affine
   show (@IsClosedImmersion) _
   rw [MorphismProperty.cancel_left_of_respectsIso (P := @IsClosedImmersion)]
   unfold Proj.toBasicOpenOfGlobalSections
@@ -302,7 +294,7 @@ theorem chowDatum_nonempty : Nonempty (ChowDatum π) := by
   obtain ⟨K⟩ := FinAffCover.exists_of_isProper π
 
   let ι' : Type u := {i : K.ι // (K.U i).1.Nonempty}
-  haveI : Fintype ι' := Subtype.fintype _
+  have : Fintype ι' := Subtype.fintype _
   let m := Fintype.card ι'
   let σ : Fin m ≃ ι' := (Fintype.equivFin ι').symm
 
@@ -348,18 +340,18 @@ theorem chowDatum_nonempty : Nonempty (ChowDatum π) := by
   have hjU_over : jU ≫ ProjSpace.prodOverπ R e = U.ι ≫ π :=
     ProjSpace.prodLift_comp_prodOverπ R (U.ι ≫ π) e gU hgU
 
-  haveI : IsSeparated (ProjSpace.prodOverπ R e) :=
+  have : IsSeparated (ProjSpace.prodOverπ R e) :=
     (ProjSpace.isProper_prodOverπ R e).toIsSeparated
   let ψ₀ : U.toScheme ⟶ pullback (jU ≫ ProjSpace.prodOverπ R e)
       (ProjSpace.prodOverπ R e) :=
     pullback.lift (𝟙 _) jU (Category.id_comp _)
-  haveI hψ₀ : IsClosedImmersion ψ₀ := inferInstance
+  have hψ₀ : IsClosedImmersion ψ₀ := inferInstance
 
   let θ : pullback (jU ≫ ProjSpace.prodOverπ R e) (ProjSpace.prodOverπ R e)
       ⟶ pullback π (ProjSpace.prodOverπ R e) :=
     pullback.map _ _ _ _ U.ι (𝟙 _) (𝟙 _) (by rw [hjU_over, Category.comp_id])
       (by rw [Category.comp_id, Category.id_comp])
-  haveI hθ : IsOpenImmersion θ := Scheme.pullback_map_isOpenImmersion _ _ _ _ _ _ _ _ _
+  have hθ : IsOpenImmersion θ := Scheme.pullback_map_isOpenImmersion _ _ _ _ _ _ _ _ _
   have hθ_fst : θ ≫ pullback.fst _ _ = pullback.fst _ _ ≫ U.ι :=
     pullback.lift_fst _ _ _
   have hθ_snd : θ ≫ pullback.snd _ _ = pullback.snd _ _ :=
@@ -373,14 +365,14 @@ theorem chowDatum_nonempty : Nonempty (ChowDatum π) := by
     rw [show ψ = ψ₀ ≫ θ from rfl, Category.assoc, hθ_snd,
       show ψ₀ ≫ pullback.snd _ _ = jU from pullback.lift_snd _ _ _]
 
-  haveI : IsLocallyNoetherian (Spec (CommRingCat.of R)) := inferInstance
-  haveI : IsLocallyNoetherian V := LocallyOfFiniteType.isLocallyNoetherian π
-  haveI : CompactSpace V := QuasiCompact.compactSpace_of_compactSpace π
-  haveI : IsNoetherian V := ⟨⟩
-  haveI : NoetherianSpace V := inferInstance
-  haveI : NoetherianSpace U.toScheme :=
+  have : IsLocallyNoetherian (Spec (CommRingCat.of R)) := inferInstance
+  have : IsLocallyNoetherian V := LocallyOfFiniteType.isLocallyNoetherian π
+  have : CompactSpace V := QuasiCompact.compactSpace_of_compactSpace π
+  have : IsNoetherian V := ⟨⟩
+  have : NoetherianSpace V := inferInstance
+  have : NoetherianSpace U.toScheme :=
     U.ι.isOpenEmbedding.isInducing.noetherianSpace
-  haveI : QuasiCompact ψ := inferInstance
+  have : QuasiCompact ψ := inferInstance
 
   let V' : Scheme := ψ.image
   let α : V' ⟶ pullback π (ProjSpace.prodOverπ R e) := ψ.imageι
@@ -395,10 +387,10 @@ theorem chowDatum_nonempty : Nonempty (ChowDatum π) := by
     rw [show ι = ψ.imageι ≫ pullback.snd _ _ from rfl, ← Category.assoc,
       Scheme.Hom.toImage_imageι, hψ_snd]
 
-  haveI hfst_proper : IsProper (pullback.fst π (ProjSpace.prodOverπ R e)) := inferInstance
-  haveI hp_proper : IsProper p := inferInstanceAs (IsProper (α ≫ pullback.fst _ _))
+  have hfst_proper : IsProper (pullback.fst π (ProjSpace.prodOverπ R e)) := inferInstance
+  have hp_proper : IsProper p := inferInstanceAs (IsProper (α ≫ pullback.fst _ _))
 
-  haveI hψ_dom : IsDominant ψ.toImage := inferInstance
+  have hψ_dom : IsDominant ψ.toImage := inferInstance
   have hp_surj : Function.Surjective p := by
     rw [← Set.range_eq_univ, ← (IsClosedMap.isClosed_range p.isClosedMap).closure_eq,
       ← Set.univ_subset_iff, ← open_dense.closure_eq]
@@ -408,12 +400,12 @@ theorem chowDatum_nonempty : Nonempty (ChowDatum π) := by
       exact Set.range_comp_subset_range (⇑(Scheme.Hom.toImage ψ).base) (⇑p.base)
     simpa only [Scheme.Opens.range_ι] using hr
 
-  haveI hU_red : IsReduced U.toScheme := inferInstance
+  have hU_red : IsReduced U.toScheme := inferInstance
   have hUV_irr : IsIrreducible (U : Set V) :=
     isIrreducible_iff_closure.mp (open_dense.closure_eq ▸ IrreducibleSpace.isIrreducible_univ _)
-  haveI hU_irr : IrreducibleSpace U.toScheme := isIrreducible_iff_irreducibleSpace.mp hUV_irr
-  haveI hV'_ne : Nonempty V' := ⟨(ψ.toImage).base hU_ne.to_subtype.some⟩
-  haveI hV'_irr : IrreducibleSpace V' := by
+  have hU_irr : IrreducibleSpace U.toScheme := isIrreducible_iff_irreducibleSpace.mp hUV_irr
+  have hV'_ne : Nonempty V' := ⟨(ψ.toImage).base hU_ne.to_subtype.some⟩
+  have hV'_irr : IrreducibleSpace V' := by
     have hrange : IsIrreducible (Set.range (α : V' → _)) := by
       rw [show (α : V' ⟶ _) = ψ.imageι from rfl,
         show Set.range (ψ.imageι : V' → _) = (ψ.ker.support : Set _) from
@@ -436,8 +428,8 @@ theorem chowDatum_nonempty : Nonempty (ChowDatum π) := by
     obtain ⟨_, ⟨x, rfl⟩, hx_u', hx_v'⟩ := key
     exact ⟨x, trivial, hx_u', hx_v'⟩
 
-  haveI : QuasiCompact ψ.toImage := inferInstance
-  haveI : IsSchemeTheoreticallyDominant ψ.toImage := by
+  have : QuasiCompact ψ.toImage := inferInstance
+  have : IsSchemeTheoreticallyDominant ψ.toImage := by
 
     refine ⟨Scheme.IdealSheafData.ext_of_iSup_eq_top
       (ι := (pullback π (ProjSpace.prodOverπ R e)).affineOpens)
@@ -451,16 +443,16 @@ theorem chowDatum_nonempty : Nonempty (ChowDatum π) := by
     · simp only [Scheme.Hom.ker_apply, Scheme.IdealSheafData.ideal_bot, Pi.bot_apply]
       exact (RingHom.injective_iff_ker_eq_bot _).mp
         (Scheme.Hom.toImage_app_injective ψ W'')
-  haveI hV'_red : IsReduced V' := IsSchemeTheoreticallyDominant.isReduced ψ.toImage
-  haveI hV'_int : IsIntegral V' := isIntegral_of_irreducibleSpace_of_isReduced V'
+  have hV'_red : IsReduced V' := IsSchemeTheoreticallyDominant.isReduced ψ.toImage
+  have hV'_int : IsIntegral V' := isIntegral_of_irreducibleSpace_of_isReduced V'
 
-  haveI : IsLocallyNoetherian V' := LocallyOfFiniteType.isLocallyNoetherian p
-  haveI : NoetherianSpace V' := by
-    haveI : CompactSpace V' := QuasiCompact.compactSpace_of_compactSpace p
-    haveI : IsNoetherian V' := ⟨⟩
+  have : IsLocallyNoetherian V' := LocallyOfFiniteType.isLocallyNoetherian p
+  have : NoetherianSpace V' := by
+    have : CompactSpace V' := QuasiCompact.compactSpace_of_compactSpace p
+    have : IsNoetherian V' := ⟨⟩
     infer_instance
 
-  haveI hι_proper : IsProper ι := by
+  have hι_proper : IsProper ι := by
     have : IsProper (ι ≫ ProjSpace.prodOverπ R e) := hover ▸ inferInstance
     exact IsProper.of_comp ι (ProjSpace.prodOverπ R e)
 
@@ -472,7 +464,7 @@ theorem chowDatum_nonempty : Nonempty (ChowDatum π) := by
   have hjₖ_mono : ∀ k : Fin m, Mono (chartJ π (K.U (σ k).1) (K.hU (σ k).1)) := by
     intro k
     rw [← chartToBasicOpenZero_ι]
-    haveI := chartToBasicOpenZero_closed π (K.U (σ k).1) (K.hU (σ k).1)
+    have := chartToBasicOpenZero_closed π (K.U (σ k).1) (K.hU (σ k).1)
     infer_instance
 
   have h5b : ∀ k : Fin m,
@@ -485,11 +477,11 @@ theorem chowDatum_nonempty : Nonempty (ChowDatum π) := by
       pullback.lift ψ.toImage (V.homOfLE (hU_le k))
         (by rw [hψ_toImage_p, Scheme.homOfLE_ι])
 
-    haveI : IsOpenImmersion (pullback.fst p (K.U (σ k).1).ι) := inferInstance
-    haveI : IsReduced (pullback p (K.U (σ k).1).ι) :=
+    have : IsOpenImmersion (pullback.fst p (K.U (σ k).1).ι) := inferInstance
+    have : IsReduced (pullback p (K.U (σ k).1).ι) :=
       isReduced_of_isOpenImmersion (pullback.fst p (K.U (σ k).1).ι)
     have hβₖ_fst : βₖ ≫ pullback.fst _ _ = ψ.toImage := pullback.lift_fst _ _ _
-    haveI : IsDominant βₖ := by
+    have : IsDominant βₖ := by
       refine ⟨?_⟩
       rw [DenseRange, dense_iff_closure_eq,
         (pullback.fst p (K.U (σ k).1).ι).isOpenEmbedding.isEmbedding.isInducing
@@ -543,7 +535,7 @@ theorem chowDatum_nonempty : Nonempty (ChowDatum π) := by
             image_closure_subset_closure_image (ι ≫ ProjSpace.prodProjection R e k).continuous
           _ = _ := by rw [hc]
 
-      haveI := chartToBasicOpenZero_closed π (K.U (σ k).1) (K.hU (σ k).1)
+      have := chartToBasicOpenZero_closed π (K.U (σ k).1) (K.hU (σ k).1)
       let D₀ₖ : (Proj (MvPolynomial.homogeneousSubmodule (Fin (e k + 1)) R)).Opens :=
         Proj.basicOpen _ (MvPolynomial.X (0 : Fin (e k + 1)))
       let γₖ : (ι ⁻¹ᵁ Wₖ k).toScheme ⟶ D₀ₖ.toScheme :=
@@ -576,7 +568,7 @@ theorem chowDatum_nonempty : Nonempty (ChowDatum π) := by
         rw [hw]
         exact closure_mono (Set.range_comp_subset_range _ _) (hrange1 ⟨_, rfl⟩)
 
-      haveI : IsReduced (ι ⁻¹ᵁ Wₖ k).toScheme :=
+      have : IsReduced (ι ⁻¹ᵁ Wₖ k).toScheme :=
         isReduced_of_isOpenImmersion (ι ⁻¹ᵁ Wₖ k).ι
       have hψ_range : Set.range ⇑ψ.toImage.base ⊆ Set.range ⇑(ι ⁻¹ᵁ Wₖ k).ι.base := by
         rw [Scheme.Opens.range_ι]
@@ -589,7 +581,7 @@ theorem chowDatum_nonempty : Nonempty (ChowDatum π) := by
       let δ : U.toScheme ⟶ (ι ⁻¹ᵁ Wₖ k).toScheme :=
         IsOpenImmersion.lift (ι ⁻¹ᵁ Wₖ k).ι ψ.toImage hψ_range
       have hδ_ι : δ ≫ (ι ⁻¹ᵁ Wₖ k).ι = ψ.toImage := IsOpenImmersion.lift_fac _ _ _
-      haveI : IsDominant δ := by
+      have : IsDominant δ := by
         refine ⟨?_⟩
         rw [DenseRange, dense_iff_closure_eq,
           (ι ⁻¹ᵁ Wₖ k).ι.isOpenEmbedding.isInducing.closure_eq_preimage_closure_image,
@@ -598,9 +590,9 @@ theorem chowDatum_nonempty : Nonempty (ChowDatum π) := by
           hδ_ι, hψ_dom.denseRange.closure_eq, Set.preimage_univ]
 
       have hker : (chartToBasicOpenZero π (K.U (σ k).1) (K.hU (σ k).1)).ker ≤ γₖ.ker := by
-        haveI : NoetherianSpace (ι ⁻¹ᵁ Wₖ k).toScheme :=
+        have : NoetherianSpace (ι ⁻¹ᵁ Wₖ k).toScheme :=
           (ι ⁻¹ᵁ Wₖ k).ι.isOpenEmbedding.isInducing.noetherianSpace
-        haveI : QuasiCompact γₖ := inferInstance
+        have : QuasiCompact γₖ := inferInstance
 
         have h1 : (chartToBasicOpenZero π (K.U (σ k).1) (K.hU (σ k).1)).ker
             ≤ γₖ.ker.radical := by
@@ -635,7 +627,7 @@ theorem chowDatum_nonempty : Nonempty (ChowDatum π) := by
         ·
 
           have hδφ : δ ≫ φₖ = V.homOfLE (hU_le k) := by
-            haveI : Mono (chartToBasicOpenZero π (K.U (σ k).1) (K.hU (σ k).1)) := inferInstance
+            have : Mono (chartToBasicOpenZero π (K.U (σ k).1) (K.hU (σ k).1)) := inferInstance
             rw [← cancel_mono (chartToBasicOpenZero π (K.U (σ k).1) (K.hU (σ k).1)),
               Category.assoc, hφₖ_fac, ← cancel_mono D₀ₖ.ι, Category.assoc, hγₖ_ι,
               ← Category.assoc, hδ_ι, hψ_ιpr k, Category.assoc,
@@ -666,7 +658,7 @@ theorem chowDatum_nonempty : Nonempty (ChowDatum π) := by
           Proj.basicOpen _ (MvPolynomial.X (0 : Fin (e k + 1)))
       rw [chartJ_preimage_D0]; trivial
 
-  haveI hι_closed : IsClosedImmersion ι := by
+  have hι_closed : IsClosedImmersion ι := by
     rw [IsClosedImmersion.iff_isProper_and_mono]
     refine ⟨hι_proper, ⟨fun {T} a b hab => ?_⟩⟩
 
@@ -721,7 +713,7 @@ theorem chowDatum_nonempty : Nonempty (ChowDatum π) := by
         exact key.symm
 
       have ha'b' : a' = b' := by
-        haveI := hjₖ_mono k
+        have := hjₖ_mono k
         rw [← cancel_mono (chartJ π (K.U (σ k).1) (K.hU (σ k).1)),
           ha'_j, hb'_j]
         exact Tₖ.ι ≫= (hab =≫ ProjSpace.prodProjection R e k)
@@ -731,15 +723,15 @@ theorem chowDatum_nonempty : Nonempty (ChowDatum π) := by
       _ _ (fun k => ?_)
     exact hlocal k
 
-  haveI hp_isoU : IsIso (pullback.snd p U.ι) := by
-    haveI : IsSeparated p := hp_proper.toIsSeparated
+  have hp_isoU : IsIso (pullback.snd p U.ι) := by
+    have : IsSeparated p := hp_proper.toIsSeparated
 
     let β₀ : U.toScheme ⟶ pullback (ψ.toImage ≫ p) p :=
       pullback.lift (𝟙 _) ψ.toImage (Category.id_comp _)
-    haveI : IsClosedImmersion β₀ := inferInstance
+    have : IsClosedImmersion β₀ := inferInstance
     let β : U.toScheme ⟶ pullback p U.ι :=
       β₀ ≫ (pullback.congrHom hψ_toImage_p rfl).hom ≫ (pullbackSymmetry _ _).hom
-    haveI hβ_closed : IsClosedImmersion β :=
+    have hβ_closed : IsClosedImmersion β :=
       MorphismProperty.comp_mem _ _ _ inferInstance inferInstance
     have hβ_fst : β ≫ pullback.fst p U.ι = ψ.toImage := by
       simp only [β, β₀, Category.assoc, pullbackSymmetry_hom_comp_fst,
@@ -748,7 +740,7 @@ theorem chowDatum_nonempty : Nonempty (ChowDatum π) := by
       simp only [β, β₀, Category.assoc, pullbackSymmetry_hom_comp_snd,
         pullback.congrHom_hom, pullback.lift_fst, Category.comp_id]
 
-    haveI : IsOpenImmersion (pullback.fst p U.ι) := inferInstance
+    have : IsOpenImmersion (pullback.fst p U.ι) := inferInstance
 
     have hβ_surj : Function.Surjective β := by
       rw [← Set.range_eq_univ, ← β.isClosedEmbedding.isClosed_range.closure_eq,
@@ -764,10 +756,10 @@ theorem chowDatum_nonempty : Nonempty (ChowDatum π) := by
         exact hψ_dom.denseRange.closure_eq
       rw [hfst_emb.isEmbedding.isInducing.closure_eq_preimage_closure_image, hdense']
       exact Set.mem_preimage.mpr trivial
-    haveI : Surjective β := ⟨hβ_surj⟩
+    have : Surjective β := ⟨hβ_surj⟩
 
-    haveI : IsReduced (pullback p U.ι) := isReduced_of_isOpenImmersion (pullback.fst p U.ι)
-    haveI : IsIso β := isIso_of_isClosedImmersion_of_surjective β
+    have : IsReduced (pullback p U.ι) := isReduced_of_isOpenImmersion (pullback.fst p U.ι)
+    have : IsIso β := isIso_of_isClosedImmersion_of_surjective β
     rw [show pullback.snd p U.ι = inv β from (IsIso.inv_eq_of_hom_inv_id hβ_snd).symm]
     infer_instance
 
@@ -1107,9 +1099,9 @@ theorem range_SpecMap_awayMap (i k : Fin (n + 1)) :
         (rfl : (X i * X k : MvPolynomial (Fin (n+1)) R) = X i * X k)))).base
       = (PrimeSpectrum.basicOpen (ProjSpace.ratio R n i k)
           : Set (PrimeSpectrum (Away 𝒜ˣ (X i)))) := by
-  letI := (HomogeneousLocalization.awayMap 𝒜ˣ (ProjSpace.X_mem_one R n k)
+  let := (HomogeneousLocalization.awayMap 𝒜ˣ (ProjSpace.X_mem_one R n k)
     (rfl : (X i * X k : MvPolynomial (Fin (n+1)) R) = X i * X k)).toAlgebra
-  letI := HomogeneousLocalization.Away.isLocalization_mul
+  let := HomogeneousLocalization.Away.isLocalization_mul
     (ProjSpace.X_mem_one R n i) (ProjSpace.X_mem_one R n k) rfl one_ne_zero
   rw [← isLocElem_ratio R n i k]
   exact PrimeSpectrum.localization_away_comap_range _ _
@@ -1254,7 +1246,7 @@ theorem chartMap_compatible_on_overlap (ij kl : Fin (n + 1) × Fin (p + 1)) :
       = (rfl : (_ : MvPolynomial (Fin (p+1)) R) = X j * X l).trans (mul_comm _ _) from rfl]
     rw [Category.assoc, Proj.pullbackAwayιIso_hom_SpecMap_awayMap_right, pullback.lift_snd]
 
-  haveI hoi : IsOpenImmersion (Spec.map (CommRingCat.ofHom (HomogeneousLocalization.awayMap 𝒜ᶻ
+  have hoi : IsOpenImmersion (Spec.map (CommRingCat.ofHom (HomogeneousLocalization.awayMap 𝒜ᶻ
       (ProjSpace.X_mem_one R N (idx n p (k, l)))
       (rfl : (X (idx n p (i, j)) * X (idx n p (k, l))
         : MvPolynomial (Fin (N+1)) R) = _)))) := by
@@ -1654,9 +1646,9 @@ def segreAux0 : SegreDatum R (Fin.elim0 : Fin 0 → ℕ) where
     (eval0 R) (eval0_irrelevant R)
   hσ_closed := by
 
-    haveI hsep : IsSeparated (ProjSpace.π R 0) :=
+    have hsep : IsSeparated (ProjSpace.π R 0) :=
       (ProjSpace.isProper_π R 0).toIsSeparated
-    haveI hcomp : IsClosedImmersion (Proj.fromOfGlobalSections (homogeneousSubmodule (Fin (0 + 1)) R)
+    have hcomp : IsClosedImmersion (Proj.fromOfGlobalSections (homogeneousSubmodule (Fin (0 + 1)) R)
         (eval0 R) (eval0_irrelevant R)
         ≫ ProjSpace.π R 0) := by
       rw [segreAux0_section R]; infer_instance
@@ -1674,7 +1666,7 @@ def segreAuxSucc {m : ℕ} (e : Fin (m + 1) → ℕ)
 
     ≫ segre2 R (e 0) ih.Nd
   hσ_closed := by
-    haveI : IsClosedImmersion (pullback.map (ProjSpace.π R (e 0))
+    have : IsClosedImmersion (pullback.map (ProjSpace.π R (e 0))
         (ProjSpace.prodOverπ R (e ∘ Fin.succ)) (ProjSpace.π R (e 0))
         (ProjSpace.π R ih.Nd) (𝟙 _) ih.segσ (𝟙 _) (by simp)
         (by simp [ih.hσ_over])) := by
@@ -1723,8 +1715,8 @@ private def _root_.AlgebraicGeometry.ChowDatum.toChowDatumProj (D : ChowDatum π
   ιN := D.ι ≫ (segreAux R D.e).segσ
   hp_proper := D.hp_proper
   hιN_closed := by
-    haveI := D.hι_closed
-    haveI := (segreAux R D.e).hσ_closed
+    have := D.hι_closed
+    have := (segreAux R D.e).hσ_closed
     exact MorphismProperty.IsStableUnderComposition.comp_mem _ _ inferInstance inferInstance
   hoverN := by
     rw [Category.assoc, (segreAux R D.e).hσ_over, D.hover]
@@ -2188,7 +2180,7 @@ theorem colB_eq_pi (a b : ℕ) :
     letI := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
     (DoubleComplex.colB (D) a b).map (kerVerticalDiffEquiv p πZ K K' a b).toLinearMap
       = Submodule.pi Set.univ (fun σ => relAltCechCoboundaries p πZ K' (K.inter σ) b) := by
-  letI := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
+  let := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
   rcases b with _ | b'
   · refine (Submodule.map_bot _).trans (Eq.symm ((Submodule.eq_bot_iff _).mpr fun y hy => ?_))
     exact funext fun σ => (Submodule.mem_bot R).mp (hy σ (Set.mem_univ σ))
@@ -2226,7 +2218,7 @@ theorem columnCohomologyEquivCochain_mk (a b : ℕ) (x : LinearMap.ker ((D).dV a
 theorem columnCohomologyEquivCochain_comp_diff (a b : ℕ) :
     (columnCohomologyEquivCochain p πZ K K' (a + 1) b).toLinearMap ∘ₗ DoubleComplex.columnCohomologyDiff (D) a b
       = (relHPresheaf p πZ K' b).d K a ∘ₗ (columnCohomologyEquivCochain p πZ K K' a b).toLinearMap := by
-  letI := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
+  let := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
   refine LinearMap.ext fun z => z.inductionOn' fun x => funext fun σ => ?_
   simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, OModulePresheaf.d_apply]
   refine (congrArg (Submodule.mkQ (relAltCechCoboundaries p πZ K' (K.inter σ) b))
@@ -2243,7 +2235,7 @@ def kerColumnHomologyEquiv (a b : ℕ) :
   have hI : ∀ x, columnCohomologyEquivCochain p πZ K K' (a + 1) b (DoubleComplex.columnCohomologyDiff (D) a b x)
       = (relHPresheaf p πZ K' b).d K a (columnCohomologyEquivCochain p πZ K K' a b x) :=
     fun x => LinearMap.congr_fun (columnCohomologyEquivCochain_comp_diff p πZ K K' a b) x
-  LinearEquiv.ofLinear
+  LinearEquiv.ofLinearMap
     ((columnCohomologyEquivCochain p πZ K K' a b).toLinearMap.restrict fun x hx =>
       LinearMap.mem_ker.mpr <| (hI x).symm.trans <| (congrArg _ (LinearMap.mem_ker.mp hx)).trans ((columnCohomologyEquivCochain p πZ K K' (a + 1) b).map_zero))
     ((columnCohomologyEquivCochain p πZ K K' a b).symm.toLinearMap.restrict fun y hy =>
@@ -2358,7 +2350,7 @@ theorem cechFinite_relHPresheaf_zero_chow (K : Z.OrderedAffineCover) (D : ChowDa
     (ih : ∀ F : OModulePresheaf πZ, F.IsCoherent → F.IsQuasicoherent →
       ∀ Y' < (⊤ : Closeds Z), F.SupportedIn Y' → F.CechFinite K) :
     (relHPresheaf D.p πZ (ProjSpace.stdCoverPullback D.ιN) 0).CechFinite K := by
-  haveI : IsSeparated (D.p ≫ πZ) := inferInstance
+  have : IsSeparated (D.p ≫ πZ) := inferInstance
   set K' : Scheme.OrderedAffineCover D.V' := ProjSpace.stdCoverPullback D.ιN with hK'
   set LD := LerayDoubleComplex D.p πZ K K' with hLD
   obtain ⟨conv⟩ := DoubleComplex.boundedSpectralSequence R LD
@@ -2369,9 +2361,9 @@ theorem cechFinite_relHPresheaf_zero_chow (K : Z.OrderedAffineCover) (D : ChowDa
   have hH : ∀ n, Module.Finite R (DoubleComplex.TotalComplexCohomology LD n) := by
     obtain ⟨⟨e0⟩, es⟩ := nonempty_HTot_lerayDoubleComplex_equiv D.p πZ K K'
     rintro (_ | n)
-    · haveI := hiva.1; exact Module.Finite.equiv e0.symm
+    · have := hiva.1; exact Module.Finite.equiv e0.symm
     · obtain ⟨e⟩ := es n
-      haveI := hiva.2 n; exact Module.Finite.equiv e.symm
+      have := hiva.2 n; exact Module.Finite.equiv e.symm
 
   obtain ⟨e2z, e2s⟩ := nonempty_secondPage_leray_equiv_relHPresheaf D.p πZ K K'
   have hE₂ : ∀ a b, 1 ≤ b → Module.Finite R (DoubleComplex.E₂I LD a b) := by
@@ -2382,16 +2374,16 @@ theorem cechFinite_relHPresheaf_zero_chow (K : Z.OrderedAffineCover) (D : ChowDa
     rw [OModulePresheaf.cechFinite_iff] at haf
     rcases a with _ | a'
     · obtain ⟨e⟩ := e2z b
-      haveI := haf.1; exact Module.Finite.equiv e.symm
+      have := haf.1; exact Module.Finite.equiv e.symm
     · obtain ⟨e⟩ := e2s a' b
-      haveI := haf.2 a'; exact Module.Finite.equiv e.symm
+      have := haf.2 a'; exact Module.Finite.equiv e.symm
 
   have hE₂0 : ∀ a, Module.Finite R (DoubleComplex.E₂I LD a 0) := by
     intro a
     rcases le_or_gt a LD.N with hle | hgt
     · exact DoubleComplex.Convergence.finite_E2_q0 conv hH hE₂ a hle
-    · haveI : Subsingleton (LD.C a 0) := LD.hBound a 0 (Or.inl hgt.le)
-      haveI : Subsingleton (DoubleComplex.E₂I LD a 0) := inferInstance
+    · have : Subsingleton (LD.C a 0) := LD.hBound a 0 (Or.inl hgt.le)
+      have : Subsingleton (DoubleComplex.E₂I LD a 0) := inferInstance
       infer_instance
   rw [OModulePresheaf.cechFinite_iff]
   refine ⟨?_, fun a => ?_⟩

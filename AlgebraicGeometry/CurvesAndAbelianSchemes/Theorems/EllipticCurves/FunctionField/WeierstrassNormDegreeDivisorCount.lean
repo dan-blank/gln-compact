@@ -1,5 +1,4 @@
 import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.WeierstrassFunctionField.NormDegreeCount
 
 open scoped nonZeroDivisors

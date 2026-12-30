@@ -61,7 +61,7 @@ instance isClosed_center :
   have : ((Subgroup.center (GL (Fin 2) (AdeleRing R K)) : Set (GL (Fin 2) (AdeleRing R K))))
       = ⋂ g : GL (Fin 2) (AdeleRing R K), {z | g * z = z * g} := by
     ext z
-    simp only [SetLike.mem_coe, Subgroup.mem_center_iff, Set.mem_iInter, Set.mem_setOf_eq]
+    simp only [SetLike.mem_coe, Subgroup.mem_center_iff, Set.mem_iInter, Set.mem_ofPred_eq]
   rw [this]
   exact isClosed_iInter fun g =>
     isClosed_eq (continuous_const.mul continuous_id) (continuous_id.mul continuous_const)
@@ -79,24 +79,24 @@ def adelicPGLHaar : @Measure (AdelicPGL2 R K) (pglBorel R K) := by
 
 theorem isHaarMeasure_adelicPGLHaar :
     @Measure.IsHaarMeasure (AdelicPGL2 R K) _ _ (pglBorel R K) (adelicPGLHaar R K) := by
-  letI := pglBorel R K
-  haveI := borelSpace_pglBorel R K
+  let := pglBorel R K
+  have := borelSpace_pglBorel R K
   exact Measure.isHaarMeasure_haarMeasure _
 
 theorem adelicPGLHaar_image_pos {D : Set (GL (Fin 2) (AdeleRing R K))}
     (h : ∃ U : Set (GL (Fin 2) (AdeleRing R K)), IsOpen U ∧ U.Nonempty ∧ U ⊆ D) :
     0 < adelicPGLHaar R K ((QuotientGroup.mk : _ → AdelicPGL2 R K) '' D) := by
-  letI := pglBorel R K
-  haveI := borelSpace_pglBorel R K
-  haveI := isHaarMeasure_adelicPGLHaar R K
+  let := pglBorel R K
+  have := borelSpace_pglBorel R K
+  have := isHaarMeasure_adelicPGLHaar R K
   exact measure_image_mk_pos R K _ h
 
 theorem adelicPGLHaar_image_lt_top_of_subset {D C : Set (GL (Fin 2) (AdeleRing R K))} (hC : IsCompact C)
     (h : D ⊆ C * ((Subgroup.center (GL (Fin 2) (AdeleRing R K)) : Set (GL (Fin 2) (AdeleRing R K))))) :
     adelicPGLHaar R K ((QuotientGroup.mk : _ → AdelicPGL2 R K) '' D) < ⊤ := by
-  letI := pglBorel R K
-  haveI := borelSpace_pglBorel R K
-  haveI := isHaarMeasure_adelicPGLHaar R K
+  let := pglBorel R K
+  have := borelSpace_pglBorel R K
+  have := isHaarMeasure_adelicPGLHaar R K
   exact lt_of_le_of_lt (measure_mono (image_mk_subset_of_subset_mul_center R K h))
     (measure_image_mk_lt_top R K _ hC)
 

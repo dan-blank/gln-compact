@@ -1,24 +1,5 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.PresheafInternalHom
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.CategoryTheory.PresheavesOfModules.LocalIsomorphismsMonoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.Monoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.PresheafPullbackMonoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackMonoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionZeroScheme
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ZeroScheme.CoefficientIdeal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.AlgebraicallyTrivial
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.ThetaBundle
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Schemes.SmoothProperCurveFiniteMap
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoAffineOpenCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicGeometry.TwoChartCechSections
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CartierDivisors.RelativeEffective
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.IdealSheafModule
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothCurves.InfinitelyManyClosedPoints
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IntegralReduced.ReducedOfSmoothOverField
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.LocallyFreeOfRank
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.RelativeCartierDivisor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RelativePicard.PushforwardLocallyFree
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.LocallyFree.RankOneIffInvertible
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModuleTensor.ZeroSchemeIdealIso
@@ -27,7 +8,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RelativeCartier
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IdealSheaves.OpenCoverExtensionality
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ZeroScheme.IdealPullback
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.Tensor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PushforwardRestrict
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_nonempty_pullback_tensor_pullback_iso_of_trivial_on_open
 
@@ -187,26 +167,26 @@ theorem main
   classical
   let q := pullback.snd c t
 
-  haveI : MorphismProperty.IsStableUnderBaseChange (@SmoothOfRelativeDimension 1) :=
+  have : MorphismProperty.IsStableUnderBaseChange (@SmoothOfRelativeDimension 1) :=
     smoothOfRelativeDimension_isStableUnderBaseChange 1
   have hsm1 : SmoothOfRelativeDimension 1 q := MorphismProperty.pullback_snd c t inferInstance
   have hsm2 : SmoothOfRelativeDimension 1 (q.fiberToSpecResidueField x) :=
     MorphismProperty.pullback_snd q (T.fromSpecResidueField x) hsm1
   have hsmooth : Smooth (q.fiberToSpecResidueField x) := @SmoothOfRelativeDimension.smooth 1 _ _ _ hsm2
-  haveI : IsReduced (q.fiber x) := isReduced_of_smooth_over_field hsmooth
-  haveI : IrreducibleSpace ↥(q.fiber x) := inferInstance
-  haveI : IsIntegral (q.fiber x) := isIntegral_of_irreducibleSpace_of_isReduced _
+  have : IsReduced (q.fiber x) := isReduced_of_smooth_over_field hsmooth
+  have : IrreducibleSpace ↥(q.fiber x) := inferInstance
+  have : IsIntegral (q.fiber x) := isIntegral_of_irreducibleSpace_of_isReduced _
   have hinf : Infinite ↥(q.fiber x) := by
     have h := @AlgebraicCurve.infinite_setOf_isClosed_singleton _ _ _ (q.fiberToSpecResidueField x) inferInstance hsm2
-    haveI := h.to_subtype
+    have := h.to_subtype
     exact Infinite.of_injective (fun z : {y : ↥(q.fiber x) | IsClosed ({y} : Set ↥(q.fiber x))} => (z : ↥(q.fiber x)))
       Subtype.val_injective
 
-  haveI : IsFinite (D.I.subschemeι ≫ q) := D.isFinite
+  have : IsFinite (D.I.subschemeι ≫ q) := D.isFinite
   have hfin : ((D.I.subschemeι ≫ q).base ⁻¹' {x}).Finite := Scheme.Hom.finite_preimage_singleton _ x
 
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   have hsub : ∀ z : ↥(q.fiber x), ∃ w : ↥(D.I.subscheme), D.I.subschemeι.base w = (q.fiberι x).base z := by
     intro z
     have hx : q.base ((q.fiberι x).base z) = x := by
@@ -225,13 +205,13 @@ theorem main
     have : (q.fiberι x).base z ∈ q.base ⁻¹' {x} := by
       rw [← Scheme.Hom.range_fiberι]; exact ⟨z, rfl⟩
     exact this
-  haveI : Finite ↥((D.I.subschemeι ≫ q).base ⁻¹' {x}) := hfin.to_subtype
+  have : Finite ↥((D.I.subschemeι ≫ q).base ⁻¹' {x}) := hfin.to_subtype
   have hinj : Function.Injective (fun z : ↥(q.fiber x) => (⟨w z, hwS z⟩ : ↥((D.I.subschemeι ≫ q).base ⁻¹' {x}))) := by
     intro z₁ z₂ h12
     have h' : w z₁ = w z₂ := congrArg Subtype.val h12
     have := (hw z₁).symm.trans ((congrArg (fun v => D.I.subschemeι.base v) h') ▸ (hw z₂))
     exact (q.fiberι x).isEmbedding.injective (by rw [← hw z₁, ← hw z₂, h'])
-  haveI := Finite.of_injective _ hinj
+  have := Finite.of_injective _ hinj
   exact not_finite ↥(q.fiber x)
 
 end AlgebraicGeometry.RelEffCartierDiv.OffSupportSol
@@ -433,7 +413,7 @@ theorem solution
     (e₂ : D₂.lineBundle ≅ M ⊗ (Scheme.Modules.pullback (pullback.snd c t)).obj N₂) :
     D₁.I = D₂.I := by
   classical
-  haveI : IsSeparated c := inferInstance
+  have : IsSeparated c := inferInstance
   set q := pullback.snd c t with hq
 
   set s₁ : 𝟙_ (pullback c t).Modules ⟶ M ⊗ (Scheme.Modules.pullback q).obj N₁ := D₁.I.invModuleSection ≫ e₁.hom with hs₁

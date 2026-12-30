@@ -1,8 +1,5 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafSections.AffineBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Morphisms.AffinePreimagePushout
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackLocalSection
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SheavesOfModules.SheafCondition
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.AffineOpens.IntersectionInSeparated
@@ -42,18 +39,18 @@ theorem solution
     AlgebraicGeometry.Scheme.Modules.IsInvertible.exists_baseChange_sections_linearEquiv_pullback
       c hM U hU hcU
 
-  letI iA : Algebra S Γ(X, U) :=
+  let iA : Algebra S Γ(X, U) :=
     ((Scheme.ΓSpecIso (CommRingCat.of S)).inv ≫ f.appLE ⊤ U le_top).hom.toAlgebra
-  letI : Module S Γ(M, U) := Module.compHom _ (algebraMap S Γ(X, U))
-  letI iB : Algebra S' Γ(X', c ⁻¹ᵁ U) :=
+  let : Module S Γ(M, U) := Module.compHom _ (algebraMap S Γ(X, U))
+  let iB : Algebra S' Γ(X', c ⁻¹ᵁ U) :=
     ((Scheme.ΓSpecIso (CommRingCat.of S')).inv ≫ f'.appLE ⊤ (c ⁻¹ᵁ U) le_top).hom.toAlgebra
-  letI : Module S' Γ((Scheme.Modules.pullback c).obj M, c ⁻¹ᵁ U) :=
+  let : Module S' Γ((Scheme.Modules.pullback c).obj M, c ⁻¹ᵁ U) :=
     Module.compHom _ (algebraMap S' Γ(X', c ⁻¹ᵁ U))
 
-  letI iAB : Algebra Γ(X, U) Γ(X', c ⁻¹ᵁ U) := (c.app U).hom.toAlgebra
-  letI iSB : Algebra S Γ(X', c ⁻¹ᵁ U) :=
+  let iAB : Algebra Γ(X, U) Γ(X', c ⁻¹ᵁ U) := (c.app U).hom.toAlgebra
+  let iSB : Algebra S Γ(X', c ⁻¹ᵁ U) :=
     ((algebraMap Γ(X, U) Γ(X', c ⁻¹ᵁ U)).comp (algebraMap S Γ(X, U))).toAlgebra
-  haveI obj595 : IsScalarTower S Γ(X, U) Γ(X', c ⁻¹ᵁ U) := IsScalarTower.of_algebraMap_eq' rfl
+  have obj595 : IsScalarTower S Γ(X, U) Γ(X', c ⁻¹ᵁ U) := IsScalarTower.of_algebraMap_eq' rfl
 
   have hw : f' ≫ Spec.map (CommRingCat.ofHom (algebraMap S S')) = c ≫ f := hc.w.symm
   have h1 : (Spec.map (CommRingCat.ofHom (algebraMap S S'))).appTop ≫ f'.appLE ⊤ (c ⁻¹ᵁ U) le_top =
@@ -68,20 +65,20 @@ theorem solution
       ((Scheme.ΓSpecIso (CommRingCat.of S')).inv ≫ f'.appLE ⊤ (c ⁻¹ᵁ U) le_top) =
       ((Scheme.ΓSpecIso (CommRingCat.of S)).inv ≫ f.appLE ⊤ U le_top) ≫ c.app U := by
     rw [Scheme.ΓSpecIso_inv_naturality_assoc, Category.assoc, h1, h3]
-  haveI tSS'B : IsScalarTower S S' Γ(X', c ⁻¹ᵁ U) :=
+  have tSS'B : IsScalarTower S S' Γ(X', c ⁻¹ᵁ U) :=
     IsScalarTower.of_algebraMap_eq fun s => (congrArg (fun k => k.hom s) E).symm
-  haveI : IsScalarTower S Γ(X, U) Γ(M, U) := IsScalarTower.of_algebraMap_smul fun _ _ => rfl
-  haveI : IsScalarTower S' Γ(X', c ⁻¹ᵁ U) Γ((Scheme.Modules.pullback c).obj M, c ⁻¹ᵁ U) :=
+  have : IsScalarTower S Γ(X, U) Γ(M, U) := IsScalarTower.of_algebraMap_smul fun _ _ => rfl
+  have : IsScalarTower S' Γ(X', c ⁻¹ᵁ U) Γ((Scheme.Modules.pullback c).obj M, c ⁻¹ᵁ U) :=
     IsScalarTower.of_algebraMap_smul fun _ _ => rfl
 
   have key : c.appLE U (c ⁻¹ᵁ U) le_rfl = c.app U := Scheme.Hom.appLE_eq_app c
   have obj596 : (letI : Algebra Γ(X, U) Γ(X', c ⁻¹ᵁ U) := (c.appLE U (c ⁻¹ᵁ U) le_rfl).hom.toAlgebra
       IsScalarTower S Γ(X, U) Γ(X', c ⁻¹ᵁ U)) := by
-    letI : Algebra Γ(X, U) Γ(X', c ⁻¹ᵁ U) := (c.appLE U (c ⁻¹ᵁ U) le_rfl).hom.toAlgebra
+    let : Algebra Γ(X, U) Γ(X', c ⁻¹ᵁ U) := (c.appLE U (c ⁻¹ᵁ U) le_rfl).hom.toAlgebra
     exact IsScalarTower.of_algebraMap_eq fun s => by
       change _ = (c.appLE U (c ⁻¹ᵁ U) le_rfl).hom (algebraMap S Γ(X, U) s)
       rw [key]; rfl
-  haveI : Algebra.IsPushout S S' Γ(X, U) Γ(X', c ⁻¹ᵁ U) := by
+  have : Algebra.IsPushout S S' Γ(X, U) Γ(X', c ⁻¹ᵁ U) := by
     have hP := @hpush iSB tSS'B obj596
     convert hP using 2 <;> try rfl
     rw [key]
@@ -310,11 +307,11 @@ theorem solution
       ∀ s : Γ(M, ⊤), β (1 ⊗ₜ s) = (((Scheme.Modules.pullbackPushforwardAdjunction c).unit.app M).app ⊤) s := by
   classical
 
-  letI algTop : Algebra S Γ(X, ⊤) := ((Scheme.ΓSpecIso (CommRingCat.of S)).inv ≫ f.appTop).hom.toAlgebra
-  letI modTop : Module S Γ(M, ⊤) := Module.compHom _ (algebraMap S Γ(X, ⊤))
-  letI algTop' : Algebra S' Γ(X', ⊤) := ((Scheme.ΓSpecIso (CommRingCat.of S')).inv ≫ f'.appTop).hom.toAlgebra
+  let algTop : Algebra S Γ(X, ⊤) := ((Scheme.ΓSpecIso (CommRingCat.of S)).inv ≫ f.appTop).hom.toAlgebra
+  let modTop : Module S Γ(M, ⊤) := Module.compHom _ (algebraMap S Γ(X, ⊤))
+  let algTop' : Algebra S' Γ(X', ⊤) := ((Scheme.ΓSpecIso (CommRingCat.of S')).inv ≫ f'.appTop).hom.toAlgebra
   set N := (Scheme.Modules.pullback c).obj M with hN
-  letI modTop' : Module S' Γ(N, ⊤) := Module.compHom _ (algebraMap S' Γ(X', ⊤))
+  let modTop' : Module S' Γ(N, ⊤) := Module.compHom _ (algebraMap S' Γ(X', ⊤))
   let η := (Scheme.Modules.pullbackPushforwardAdjunction c).unit.app M
   have hcomp : ∀ a : S, c.appTop (algebraMap S Γ(X, ⊤) a) = algebraMap S' Γ(X', ⊤) (algebraMap S S' a) := by
     intro a
@@ -323,8 +320,8 @@ theorem solution
     congr 2
     rw [← Scheme.Hom.comp_appTop, hc.w, Scheme.Hom.comp_appTop, ← Category.assoc, ← Category.assoc,
       Scheme.ΓSpecIso_inv_naturality]
-  letI modTopS : Module S Γ(N, ⊤) := Module.compHom _ (algebraMap S S')
-  haveI towTop : IsScalarTower S S' Γ(N, ⊤) := ⟨fun a b y => by
+  let modTopS : Module S Γ(N, ⊤) := Module.compHom _ (algebraMap S S')
+  have towTop : IsScalarTower S S' Γ(N, ⊤) := ⟨fun a b y => by
     show (a • b) • y = (algebraMap S S' a) • (b • y)
     rw [Algebra.smul_def, mul_smul]⟩
   let ηtop : Γ(M, ⊤) → Γ(N, ⊤) := fun s => η.app ⊤ s
@@ -338,7 +335,7 @@ theorem solution
         rw [ηtop_smul, ← hcomp] }
   have u_apply : ∀ s, u s = Scheme.Modules.pullbackLocalSection c s := fun s => rfl
 
-  haveI : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
+  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
   obtain ⟨ι, instι, U, hUaff, hUcov⟩ : ∃ (ι : Type u) (_ : Fintype ι) (U : ι → X.Opens),
       (∀ i, IsAffineOpen (U i)) ∧ (⨆ i, U i) = ⊤ :=
     ⟨X.affineCover.finiteSubcover.I₀, inferInstance, fun i => (X.affineCover.finiteSubcover.f i).opensRange,
@@ -357,10 +354,10 @@ theorem solution
       S' f f' c hc M hM V hV
   choose βV hβV using hW2
 
-  letI instB : ∀ i, Module S Γ(M, U i) := fun i => InvertibleSectionsFlatBaseChange.modOf f M (U i)
-  letI instC : ∀ i j, Module S Γ(M, U i ⊓ U j) := fun i j => InvertibleSectionsFlatBaseChange.modOf f M (U i ⊓ U j)
-  letI instB' : ∀ i, Module S' Γ(N, c ⁻¹ᵁ U i) := fun i => InvertibleSectionsFlatBaseChange.modOf f' N (c ⁻¹ᵁ U i)
-  letI instC' : ∀ i j, Module S' Γ(N, c ⁻¹ᵁ (U i ⊓ U j)) := fun i j => InvertibleSectionsFlatBaseChange.modOf f' N (c ⁻¹ᵁ (U i ⊓ U j))
+  let instB : ∀ i, Module S Γ(M, U i) := fun i => InvertibleSectionsFlatBaseChange.modOf f M (U i)
+  let instC : ∀ i j, Module S Γ(M, U i ⊓ U j) := fun i j => InvertibleSectionsFlatBaseChange.modOf f M (U i ⊓ U j)
+  let instB' : ∀ i, Module S' Γ(N, c ⁻¹ᵁ U i) := fun i => InvertibleSectionsFlatBaseChange.modOf f' N (c ⁻¹ᵁ U i)
+  let instC' : ∀ i j, Module S' Γ(N, c ⁻¹ᵁ (U i ⊓ U j)) := fun i j => InvertibleSectionsFlatBaseChange.modOf f' N (c ⁻¹ᵁ (U i ⊓ U j))
 
   let res : ∀ i, Γ(M, ⊤) →ₗ[S] Γ(M, U i) := fun i =>
     InvertibleSectionsFlatBaseChange.resL M (homOfLE (le_top : U i ≤ ⊤)) (algebraMap S Γ(X, ⊤))

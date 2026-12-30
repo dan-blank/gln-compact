@@ -1,7 +1,5 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.EllipticCurve.TateModule
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.FreyCurve.Modularity
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.Reduction.WeierstrassGaloisUnramifiedOfGoodReduction
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 namespace FermatProofs.S_WeierstrassCurve_tateModuleRep_isUnramifiedAt_of_isGoodPrimeFor
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two
@@ -48,7 +46,7 @@ scoped instance instIsDiscreteValuationRingZq : IsDiscreteValuationRing (Zq q) :
       exact hq.out.ne_zero (by exact_mod_cast h0)) _
 
 scoped instance instIsFractionRingZqRat : IsFractionRing (Zq q) ℚ := by
-  haveI := IsScalarTower.of_algebraMap_eq (R := ℤ) (S := Zq q) (A := ℚ) fun x =>
+  have := IsScalarTower.of_algebraMap_eq (R := ℤ) (S := Zq q) (A := ℚ) fun x =>
     (algebraMap_intLocalization_apply q x).symm
   exact IsFractionRing.isFractionRing_of_isDomain_of_isLocalization
     (Ideal.span {(q : ℤ)}).primeCompl (Zq q) ℚ
@@ -93,7 +91,7 @@ theorem hasGoodReduction_map (W : WeierstrassCurve ℤ) (hgood : ¬ (q : ℤ) �
       rw [hcoef, hE, map_Δ, eq_intCast]
     rw [h1]
     exact hval_unit _ (isUnit_intCast_of_not_dvd q hgood)
-  haveI := hInt
+  have := hInt
   have hMin : IsMinimal (Zq q) E := by
     refine ⟨⟨by simpa using hInt, ?_⟩⟩
     intro C hC _
@@ -111,8 +109,8 @@ theorem galoisRepUnramifiedAt_of_goodReduction_of_not_dvd (W : WeierstrassCurve 
     (hq : q.Prime) (hqn : ¬ q ∣ n) (hgood : W.IsGoodPrimeFor q) :
     WeierstrassCurve.Affine.Point.GaloisRepUnramifiedAt (K := AlgebraicClosure ℚ) ℚ
       (W.map (Int.castRingHom ℚ)) n q := by
-  haveI : Fact q.Prime := ⟨hq⟩
-  haveI := hasGoodReduction_map q W hgood
+  have : Fact q.Prime := ⟨hq⟩
+  have := hasGoodReduction_map q W hgood
   exact WeierstrassCurve.galoisRepUnramifiedAt_of_hasGoodReduction (Zq q)
     (W.map (Int.castRingHom ℚ)) hq (irreducible_q q) hqn
 

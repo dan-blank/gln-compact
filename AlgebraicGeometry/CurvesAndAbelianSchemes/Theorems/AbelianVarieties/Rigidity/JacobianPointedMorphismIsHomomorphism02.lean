@@ -1,16 +1,9 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawKernel
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.EndomorphismExtension
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.AbelianSchemes.RationalMapExtension
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Rigidity.RigidityLemma
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.AlgebraicGroupStructure.JacobianIdentityComponentGeometricallyConnected
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.AbelianSchemes.JacobianBaseChangeToField
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Morphisms.ExtGeometricPointsFlat
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.StalkNormal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothProper.ConnectingPointsSeparated
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_comp_mul_eq_mul_comp_of_comp_one_eq_one_of_abelianSchemePropertyBundle
 attribute [-instance] instTopologicallyFGOfFiniteType AlgebraicCurve.CurveModel.isProper AlgebraicCurve.CurveModel.isIntegral AlgebraicCurve.CurveModel.smooth AlgebraicCurve.Place.instIsScalarTowerSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Divisor.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instSMulAlgEquiv AlgebraicCurve.Place.instIsPrincipalIdealRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instIsDiscreteValuationRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Pic0.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instAlgebraSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instMulActionAlgEquiv AlgebraicCurve.Pic0.instSMulAlgEquiv AlgebraicCurve.CurveModel.locallyOfFiniteType_gluedToBase AlgebraicCurve.CurveModel.isFractionRing_overlap AlgebraicCurve.CurveModel.isLocallyNoetherian_glued AlgebraicCurve.CurveModel.jacobsonSpace_glued AlgebraicCurve.CurveModel.isOpenImmersion_ι₀ AlgebraicCurve.CurveModel.isIntegral_glued AlgebraicCurve.CurveModel.quasiSeparated_gluedToBase AlgebraicCurve.CurveModel.compactSpace_glued AlgebraicCurve.CurveModel.isIntegral_adjoin_chartRing AlgebraicCurve.CurveModel.isFractionRing_overlap_functionField AlgebraicCurve.CurveModel.isProper_gluedToBase AlgebraicCurve.CurveModel.isOpenImmersion_ιU AlgebraicCurve.CurveModel.isOpenImmersion_f₀ AlgebraicCurve.CurveModel.isOpenImmersion_fInf AlgebraicCurve.CurveModel.isOpenImmersion_ιInf AlgebraicCurve.CurveModel.algebra_overlap_functionField AlgebraicCurve.CurveModel.quasiCompact_gluedToBase AlgebraicCurve.CurveModel.algebraAdjoin AlgebraicCurve.CurveModel.isDedekindDomain_chartRing AlgebraicCurve.CurveModel.isIntegralClosure AlgebraicCurve.CurveModel.finite_chartRing AlgebraicCurve.CurveModel.centre_isPrime AlgebraicCurve.CurveModel.isFractionRing_chartRing AlgebraicCurve.CurveModel.finiteType_chartRing AlgebraicCurve.CurveModel.isNoetherianRing_chartRing AlgebraicCurve.CurveModel.isScalarTower_base_adjoin AlgebraicCurve.CurveModel.isScalarTower_adjoin
@@ -35,7 +28,7 @@ variable {k : Type u} [CommRing k] {A : Scheme.{u}} {fA : A ⟶ Spec (CommRingCa
 theorem inv_natural {T T' : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k))
     (t' : T' ⟶ Spec (CommRingCat.of k)) (ψ : T' ⟶ T) (hψ : ψ ≫ t = t') (x : SchemeHomOver t fA) :
     schemeHomOverComp ψ hψ (LA.inv t x) = LA.inv t' (schemeHomOverComp ψ hψ x) := by
-  letI := LA.pointGroup t'
+  let := LA.pointGroup t'
   have h : LA.mul t' (schemeHomOverComp ψ hψ (LA.inv t x)) (schemeHomOverComp ψ hψ x) = LA.one t' := by
     rw [← LA.mul_natural t t' ψ hψ, LA.inv_mul_cancel, LA.one_natural]
   have h' : (schemeHomOverComp ψ hψ (LA.inv t x)) * (schemeHomOverComp ψ hψ x) = 1 := h
@@ -83,7 +76,7 @@ theorem defect_natural_val {T T' : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k
 
 theorem defect_eq_one_iff {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k)) (x y : SchemeHomOver t f) :
     defect L LA φ t x y = LA.one t ↔ IsHomAt L LA φ t x y := by
-  letI := LA.pointGroup t
+  let := LA.pointGroup t
   change (NeronModelInfra.schemeHomOverComp (L.mul t x y) φ) *
       (LA.mul t (NeronModelInfra.schemeHomOverComp x φ) (NeronModelInfra.schemeHomOverComp y φ))⁻¹ =
         1 ↔ _
@@ -144,8 +137,8 @@ scoped instance isIntegrallyClosed_sections_spec (k : Type u) [Field k] :
 
 theorem isReduced_of_smooth (k : Type u) [Field k] {X : Scheme.{u}}
     (g : X ⟶ Spec (CommRingCat.of k)) [Smooth g] : IsReduced X := by
-  haveI : ∀ x : X, _root_.IsReduced (X.presheaf.stalk x) := fun x => by
-    haveI := (AlgebraicGeometry.Smooth.isDomain_and_isIntegrallyClosed_stalk g x).1
+  have : ∀ x : X, _root_.IsReduced (X.presheaf.stalk x) := fun x => by
+    have := (AlgebraicGeometry.Smooth.isDomain_and_isIntegrallyClosed_stalk g x).1
     infer_instance
   exact isReduced_of_isReduced_stalk _
 
@@ -157,23 +150,23 @@ include L in
 theorem geometricallyIrreducible_of_connectedSpace : GeometricallyIrreducible f := by
   obtain ⟨G₀, i, L₀, hopen, -, -, hgi, -, hrange, -⟩ :=
     RelativeGroupLaw.exists_isOpenImmersion_geometricallyConnected_range_eq_connectedComponent k L
-  haveI := hopen
+  have := hopen
   rw [PreconnectedSpace.connectedComponent_eq_univ, Set.range_eq_univ] at hrange
-  haveI : Epi i.base := (TopCat.epi_iff_surjective _).mpr hrange
-  haveI : IsIso i := (isIso_iff_isOpenImmersion_and_epi_base i).mpr ⟨hopen, inferInstance⟩
+  have : Epi i.base := (TopCat.epi_iff_surjective _).mpr hrange
+  have : IsIso i := (isIso_iff_isOpenImmersion_and_epi_base i).mpr ⟨hopen, inferInstance⟩
   exact (MorphismProperty.cancel_left_of_respectsIso @GeometricallyIrreducible i f).mp hgi
 
 variable (K : Type u) [Field K] (σ : Spec (CommRingCat.of K) ⟶ Spec (CommRingCat.of k))
 
 include L in
 theorem irreducibleSpace_pullback : IrreducibleSpace ↑(pullback f σ) := by
-  haveI := geometricallyIrreducible_of_connectedSpace k f L
+  have := geometricallyIrreducible_of_connectedSpace k f L
   exact GeometricallyIrreducible.geometrically_irreducibleSpace _ _ _ (.of_hasPullback _ _)
 
 include L in
 theorem isIntegral_pullback : IsIntegral (pullback f σ) := by
-  haveI := irreducibleSpace_pullback k f L K σ
-  haveI := isReduced_of_smooth K (pullback.snd f σ)
+  have := irreducibleSpace_pullback k f L K σ
+  have := isReduced_of_smooth K (pullback.snd f σ)
   exact isIntegral_of_irreducibleSpace_of_isReduced _
 
 end Geometry
@@ -261,11 +254,11 @@ theorem goodSet_stable
     (hq : q ≫ U.ι ≫ c = 𝟙 _) (hpS : p ≫ ψ ∈ goodSet σ L LA φ) : q ≫ ψ ∈ goodSet σ L LA φ := by
   intro hqg
 
-  haveI := SmoothOfRelativeDimension.smooth 1 c
-  haveI := geometricallyIrreducible_of_connectedSpace k f L
-  haveI : IrreducibleSpace ↑(pullback f σ) := irreducibleSpace_pullback k f L K σ
+  have := SmoothOfRelativeDimension.smooth 1 c
+  have := geometricallyIrreducible_of_connectedSpace k f L
+  have : IrreducibleSpace ↑(pullback f σ) := irreducibleSpace_pullback k f L K σ
   have hAK : AbelianSchemePropertyBundle K (pullback.snd fA σ) := hA.baseChange_of_field σ
-  haveI : IsProper (pullback.snd fA σ) := hAK.proper
+  have : IsProper (pullback.snd fA σ) := hAK.proper
   have hpg : (p ≫ ψ) ≫ pullback.snd f σ = 𝟙 _ := by rw [Category.assoc, hψ, hp]
   have HP := hpS hpg
 
@@ -290,7 +283,7 @@ theorem goodSet_stable
 
   let wp : Spec (CommRingCat.of K) ⟶ pullback c fG :=
     pullback.lift (p ≫ U.ι) (unitPt σ L) (by rw [Category.assoc, hp, unitPt_snd])
-  haveI : Nonempty (W : Scheme.{u}) := by
+  have : Nonempty (W : Scheme.{u}) := by
     obtain ⟨x, hx⟩ := range_subset_range_ι prC U wp p (pullback.lift_fst _ _ _)
       ⟨IsLocalRing.closedPoint K, rfl⟩
     exact ⟨x⟩
@@ -305,7 +298,7 @@ theorem goodSet_stable
     (by rw [Category.id_comp, Category.assoc, unitPt_snd, Category.comp_id])
   have hsl : sl ≫ prC = 𝟙 C := pullback.lift_fst _ _ _
   have hconst : sl ≫ Δ = c ≫ eA := by
-    haveI : IsDominant U.ι :=
+    have : IsDominant U.ι :=
       Opens.isDominant_ι (U.isOpen.dense ⟨_, (p (IsLocalRing.closedPoint K)).2⟩)
     apply ext_of_isDominant_of_isSeparated (pullback.snd fA σ) ?_ U.ι ?_
     · rw [Category.assoc, hΔ₁, reassoc_of% hsl, Category.assoc, unitPt_snd, Category.comp_id]
@@ -383,7 +376,7 @@ theorem mem_goodSet [IsAlgClosed K]
       LA.one (𝟙 (Spec (CommRingCat.of k))))
     (g : Spec (CommRingCat.of K) ⟶ pullback f σ) (hg : g ≫ pullback.snd f σ = 𝟙 _) :
     g ∈ goodSet σ L LA φ := by
-  haveI := isIntegral_pullback k f L K σ
+  have := isIntegral_pullback k f L K σ
   exact mem_of_isSeparated_of_forall_smoothProperCurve_opens_mem (pullback.snd f σ)
     (goodSet σ L LA φ) (unitPt σ L) (unitPt_snd σ L) (unitPt_mem_goodSet σ L LA φ hφ)
     (fun C c _ _ _ U ψ hψ p q hp hq hpS => goodSet_stable σ L LA φ hA hφ C c U ψ hψ p q hp hq hpS)
@@ -436,8 +429,8 @@ theorem isHomAt_universal :
   let gY : pullback f f ⟶ Spec (CommRingCat.of k) := pullback.fst f f ≫ f
   let π₁ : SchemeHomOver gY f := ⟨pullback.fst f f, rfl⟩
   let π₂ : SchemeHomOver gY f := ⟨pullback.snd f f, pullback.condition.symm⟩
-  haveI : IsReduced (pullback f f) := isReduced_of_smooth k gY
-  haveI : IsProper fA := hA.proper
+  have : IsReduced (pullback f f) := isReduced_of_smooth k gY
+  have : IsProper fA := hA.proper
   unfold IsHomAt
   apply SchemeHomOver.ext_of_forall_algebraicClosure_point_of_isReduced_of_flat (R := k) k K
   intro z

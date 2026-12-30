@@ -1,6 +1,3 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.TateCurve.PointSeries
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.TateCurve.SeriesTails
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.TateCurve.PointYQExpansion
 
 open TateCurve

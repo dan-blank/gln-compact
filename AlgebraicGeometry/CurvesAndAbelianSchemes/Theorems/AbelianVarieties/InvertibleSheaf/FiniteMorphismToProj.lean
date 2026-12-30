@@ -1,14 +1,5 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.MonoidalLocalization
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.TensorPower
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionsTensorBasic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.ProjPresentation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionZeroSchemeBasic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.Schemes.ProperIrreducibleBasicOpenMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ZeroScheme.FrameOffSupportMonoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ZeroScheme.CoefficientIdealMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.RationalPoints.SectionThroughClosedPoint
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.TensorPowerMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ZeroScheme.VanishingIffSupportMonoidal
@@ -67,13 +58,13 @@ theorem solution
   set y := f.base x with hy
   set F := f.fiber y with hF
   set x₀ : F := f.asFiber x with hx₀
-  haveI : LocallyOfFiniteType (f.fiberToSpecResidueField y) :=
+  have : LocallyOfFiniteType (f.fiberToSpecResidueField y) :=
     MorphismProperty.pullback_snd (P := @LocallyOfFiniteType) _ _ inferInstance
-  haveI : IsLocallyNoetherian F := LocallyOfFiniteType.isLocallyNoetherian (f.fiberToSpecResidueField y)
+  have : IsLocallyNoetherian F := LocallyOfFiniteType.isLocallyNoetherian (f.fiberToSpecResidueField y)
 
   obtain ⟨U, hU, hxU, -⟩ := exists_isAffineOpen_mem_and_subset (X := F) (x := x₀) (U := ⊤) trivial
-  haveI : IsAffine U := hU
-  haveI : IsNoetherian (U : Scheme.{u}) := { }
+  have : IsAffine U := hU
+  have : IsNoetherian (U : Scheme.{u}) := { }
   set u₀ : (U : Scheme.{u}) := ⟨x₀, hxU⟩ with hu₀
   have hu₀open : ¬ IsOpen ({u₀} : Set (U : Scheme.{u})) := by
     intro ho
@@ -488,7 +479,7 @@ lemma S_base_P (y c : Over.mk (𝟙 (Spec (CommRingCat.of k))) ⟶ Over.mk t) :
   rw [← P_comp, pt_comp_S]
 
 lemma surjective_left_base (φ : Over.mk t ⟶ Over.mk t) [IsIso φ] : Function.Surjective φ.left.base := by
-  haveI : IsIso φ.left := (inferInstance : IsIso ((Over.forget _).map φ))
+  have : IsIso φ.left := (inferInstance : IsIso ((Over.forget _).map φ))
   exact (ConcreteCategory.bijective_of_isIso φ.left.base).2
 
 lemma compl_preimage (φ : Over.mk t ⟶ Over.mk t) [IsIso φ] {D : Set X} (hD : IsClosed D) (hD' : D ≠ Set.univ) :
@@ -504,7 +495,7 @@ variable [IsAlgClosed k] [LocallyOfFiniteType t] [IsIntegral X] [IsCommMonObj (O
 
 lemma exists_P_mem {U : Set X} (hU : IsOpen U) (hne : U.Nonempty) :
     ∃ b : Over.mk (𝟙 (Spec (CommRingCat.of k))) ⟶ Over.mk t, P t b ∈ U := by
-  haveI : JacobsonSpace X := LocallyOfFiniteType.jacobsonSpace t
+  have : JacobsonSpace X := LocallyOfFiniteType.jacobsonSpace t
   have hdense : Dense (closedPoints X) := by
     rw [dense_iff_closure_eq]
     simpa using JacobsonSpace.closure_inter_closedPoints (X := X) (Z := Set.univ) isClosed_univ
@@ -718,10 +709,10 @@ theorem solution
     {N : ℕ} (𝔓 : (L.tensorPow 3).ProjPresentation t N) :
     IsFinite 𝔓.toProj := by
 
-  haveI : IsProper (𝔓.toProj ≫ ProjSpace.π k N) := by rw [𝔓.toProj_π]; infer_instance
-  haveI : IsProper 𝔓.toProj := IsProper.of_comp 𝔓.toProj (ProjSpace.π k N)
+  have : IsProper (𝔓.toProj ≫ ProjSpace.π k N) := by rw [𝔓.toProj_π]; infer_instance
+  have : IsProper 𝔓.toProj := IsProper.of_comp 𝔓.toProj (ProjSpace.π k N)
 
-  haveI : JacobsonSpace X := LocallyOfFiniteType.jacobsonSpace t
+  have : JacobsonSpace X := LocallyOfFiniteType.jacobsonSpace t
 
   by_contra hfin
   have hnlqf : ¬ LocallyQuasiFinite 𝔓.toProj := fun h => hfin (IsFinite.of_isProper_of_locallyQuasiFinite _)
@@ -733,7 +724,7 @@ theorem solution
       apply hnlqf
       rw [← Scheme.Hom.quasiFiniteLocus_eq_top_iff]
       exact TopologicalSpace.Opens.ext (htop.trans TopologicalSpace.Opens.coe_top.symm)
-    haveI : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace t
+    have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace t
     obtain ⟨x, hx, hxc⟩ := IsClosed.exists_closed_singleton (𝔓.toProj.quasiFiniteLocus.isOpen.isClosed_compl) hne
     exact ⟨x, hxc, fun h => hx (Scheme.Hom.mem_quasiFiniteLocus.mpr h)⟩
 

@@ -1,6 +1,3 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisedAbelianScheme
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PolarisedAbelianScheme.ExistsPullback
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PolarisedAbelianScheme.PullbackMapUnique
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Gluing.CocycleOverBasicOpens
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.LocallyIsomorphicOnBase.PullbackOfCommSquare
@@ -377,7 +374,7 @@ noncomputable def θ (i j : Fin k) : ((V S r B u i j : (u i).A.Opens) : Scheme.{
   IsOpenImmersion.isoOfRangeEq (V S r B u i j).ι (gA₁ S B u i j) (by rw [Scheme.Opens.range_ι, range_gA₁ S r B u i j])
 
 theorem θ_hom_gA₁ (i j : Fin k) : (θ S r B u i j).hom ≫ gA₁ S B u i j = (V S r B u i j).ι := by
-  haveI := isOpenImmersion_gA₁ S r B u i j
+  have := isOpenImmersion_gA₁ S r B u i j
   exact IsOpenImmersion.isoOfRangeEq_hom_fac _ _ _
 
 variable (hover : ∀ (i j : Fin k) (C : Type) [CommRing C] [Algebra S C] [IsLocalization.Away (r i * r j) C]
@@ -772,8 +769,8 @@ noncomputable def ω : ((W S r B u i j l : (u i).A.Opens) : Scheme.{0}) ≅ (w S
 
 include hopen in
 theorem ω_hom_fac : (ω S r B u i j l incL hrange).hom ≫ gw S B u i j incL ≫ gA₁ S B u i j = (W S r B u i j l).ι := by
-  haveI := isOpenImmersion_gA₁ S r B u i j
-  haveI := isOpenImmersion_overlapInclusion S B u i j incL
+  have := isOpenImmersion_gA₁ S r B u i j
+  have := isOpenImmersion_overlapInclusion S B u i j incL
   exact IsOpenImmersion.isoOfRangeEq_hom_fac _ _ _
 
 variable (lam : B l →+* D) (τj : C S B j l →+* D) (τi : C S B i l →+* D)
@@ -850,9 +847,9 @@ theorem t_cocycle (hn : 3 ≤ n) (hnD : IsUnit ((n : ℕ) : D))
     exists_ν (S := S) (r := r) (B := B) (u := u) (hover := hover) (i := i) (j := j) (l := l) (incL := incL) (τj := τj) hτj₁
   have hωinv : (ω S r B u i j l incL hrange).inv ≫ (W S r B u i j l).ι = gw S B u i j incL ≫ gA₁ S B u i j := by
     rw [← ω_hom_fac S r B u i j l incL hrange, Iso.inv_hom_id_assoc]
-  haveI := isOpenImmersion_gA₁ S r B u i j
-  haveI := isOpenImmersion_gA₁ S r B u j l
-  haveI := isOpenImmersion_gA₁ S r B u i l
+  have := isOpenImmersion_gA₁ S r B u i j
+  have := isOpenImmersion_gA₁ S r B u j l
+  have := isOpenImmersion_gA₁ S r B u i l
   have hgw : (ω S r B u i j l incL hrange).inv ≫ (u i).A.homOfLE ((p S B u i).preimage_mono inf_le_left) ≫ (θ S r B u i j).hom =
       gw S B u i j incL := by
     rw [← cancel_mono (gA₁ S B u i j), Category.assoc, Category.assoc, θ_hom_gA₁, Scheme.homOfLE_ι, hωinv]
@@ -983,7 +980,7 @@ variable {Y : Scheme.{0}} (f : Y ⟶ Spec (CommRingCat.of S)) (ι : ∀ i, (u i)
 include hιopen hιf hιrange in
 
 theorem chart_isPullback (i : Fin k) : IsPullback (ι i) (u i).f f (alg S B i) := by
-  haveI : IsOpenImmersion (alg S B i) := IsOpenImmersion.of_isLocalization (r i)
+  have : IsOpenImmersion (alg S B i) := IsOpenImmersion.of_isLocalization (r i)
   refine (IsOpenImmersion.isPullback (u i).f (ι i) (alg S B i) f (hιf i) ?_).flip
   have hU : (alg S B i).opensRange = PrimeSpectrum.basicOpen (r i) :=
     TopologicalSpace.Opens.ext (PrimeSpectrum.localization_away_comap_range (B i) (r i))
@@ -1038,8 +1035,8 @@ theorem laws_agree (i j : Fin k) {T : Scheme.{0}} (tᵢ : T ⟶ Spec (CommRingCa
         ((u j).L.mul (t' ≫ Spec.map (CommRingCat.ofHom (ρ₂ S B i j).toRingHom))
           ⟨x.1 ≫ gA₂ S B u i j, by rw [Category.assoc, (gA₂_isPullback S B u i j).w, ← Category.assoc, x.2]⟩
           ⟨y.1 ≫ gA₂ S B u i j, by rw [Category.assoc, (gA₂_isPullback S B u i j).w, ← Category.assoc, y.2]⟩).1 := hmul₂
-  haveI := isOpenImmersion_gA₁ S r B u i j
-  haveI : IsOpenImmersion (Spec.map (CommRingCat.ofHom (ρ₁ S B i j).toRingHom)) := isOpenImmersion_specρ₁ S r B i j
+  have := isOpenImmersion_gA₁ S r B u i j
+  have : IsOpenImmersion (Spec.map (CommRingCat.ofHom (ρ₁ S B i j).toRingHom)) := isOpenImmersion_specρ₁ S r B i j
 
   have hlift : ∀ (c : SchemeHomOver tᵢ (u i).f) (c' : SchemeHomOver tⱼ (u j).f), c.1 ≫ ι i = c'.1 ≫ ι j →
       ∃ c₁ : T ⟶ (v₁ S B u i j).A, c₁ ≫ gA₁ S B u i j = c.1 := by
@@ -1095,7 +1092,7 @@ theorem pol_agree (i j : Fin k) (q : ↥(pullback (ι i) (ι j))) : ∃ U : (Spe
       (Scheme.Modules.pullback ((pullback.fst (ι i) (ι j) ≫ ι i ≫ f) ⁻¹ᵁ U).ι).obj
         ((Scheme.Modules.pullback (pullback.snd (ι i) (ι j))).obj (u j).pol)) := by
   classical
-  haveI := isOpenImmersion_gA₁ S r B u i j
+  have := isOpenImmersion_gA₁ S r B u i j
   obtain ⟨hpb₁, hmul₁, hP₁, ⟨ψ₁⟩⟩ := (hv₁ S B u i j).choose_spec
   obtain ⟨hpb₂, hmul₂, hP₂, ⟨ψ₂⟩⟩ := (hv₂ S B u i j).choose_spec
   obtain ⟨he, hemul, helev, hepol⟩ := (iso_v S r B u hover i j).choose_spec
@@ -1107,7 +1104,7 @@ theorem pol_agree (i j : Fin k) (q : ↥(pullback (ι i) (ι j))) : ∃ U : (Spe
   let G := pullback.snd (ι i) (ι j)
   let π := F ≫ ι i ≫ f
   let αC := Spec.map (CommRingCat.ofHom (algebraMap S (C S B i j)))
-  haveI : IsOpenImmersion αC := IsOpenImmersion.of_isLocalization (r i * r j)
+  have : IsOpenImmersion αC := IsOpenImmersion.of_isLocalization (r i * r j)
 
   have hrange : Set.range (gA₁ S B u i j).base = Set.range F.base := by
     rw [range_gA₁ S r B u i j, Scheme.Pullback.range_fst, hιrange j]
@@ -1209,7 +1206,7 @@ theorem solution
               (Scheme.Modules.pullback ((pullback.fst (ι i) (ι j) ≫ ι i ≫ f) ⁻¹ᵁ U).ι).obj
                 ((Scheme.Modules.pullback (pullback.snd (ι i) (ι j))).obj (u j).pol))) := by
   obtain ⟨Y, f, ι, hιopen, hιf, hιrange, hιt, hιsurj⟩ := exists_glued S r B u hover hn hn' hr
-  haveI : ∀ i, IsOpenImmersion (ι i) := hιopen
+  have : ∀ i, IsOpenImmersion (ι i) := hιopen
   exact ⟨Y, f, ι, hιopen, chart_isPullback S r B u f ι hιf hιrange, hιsurj,
     fun i j C _ _ _ σ₁ σ₂ m => sections_agree S r B u hover ι hιt i j C σ₁ σ₂ m,
     fun i j T tᵢ tⱼ a b a' b' ha hb => laws_agree S r B u hover f ι hιf hιrange hιt i j tᵢ tⱼ a b a' b' ha hb,

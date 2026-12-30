@@ -1,4 +1,3 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModularCurve.PlaceWidth
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModularCurve.QExpansionDifferential
 set_option autoImplicit false

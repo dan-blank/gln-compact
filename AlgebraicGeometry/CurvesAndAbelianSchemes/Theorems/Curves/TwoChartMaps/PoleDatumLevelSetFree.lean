@@ -1,12 +1,5 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.MappingProperty
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoAffineOpenCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Schemes.SmoothProperCurveFiniteMap
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Flatness.ResidueFibrewiseCriterion
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GeometricProperties.TensorSectionsIsDomain
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.TwoChartMaps.PoleDatumTranscendental
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmoothRelativeDimension.SectionStalkDiscreteValuation
 section
 namespace FermatProofs.S_AlgebraicGeometry_SmoothProperCurve_flat_aeval_of_twoChartPoleDatum
 
@@ -22,18 +15,18 @@ namespace PoleDatumAevalFlat
 theorem flat_aeval_of_injective {κ D : Type u} [Field κ] [CommRing D] [IsDomain D] [Algebra κ D] (y : D)
     (hinj : Function.Injective (Polynomial.aeval y : κ[X] →ₐ[κ] D)) :
     (Polynomial.aeval y : κ[X] →ₐ[κ] D).toRingHom.Flat := by
-  letI : Algebra κ[X] D := (Polynomial.aeval y : κ[X] →ₐ[κ] D).toRingHom.toAlgebra
-  haveI : Module.IsTorsionFree κ[X] D := Module.isTorsionFree_iff_algebraMap_injective.mpr hinj
+  let : Algebra κ[X] D := (Polynomial.aeval y : κ[X] →ₐ[κ] D).toRingHom.toAlgebra
+  have : Module.IsTorsionFree κ[X] D := Module.isTorsionFree_iff_algebraMap_injective.mpr hinj
   show Module.Flat κ[X] D
   infer_instance
 
 theorem flat_of_subsingleton {A D : Type u} [CommRing A] [CommRing D] [Subsingleton D] (φ : A →+* D) :
     φ.Flat := by
-  letI : Algebra A D := φ.toAlgebra
+  let : Algebra A D := φ.toAlgebra
   show Module.Flat A D
   rw [Module.Flat.iff_rTensor_preserves_injective_linearMap]
   intro N N' _ _ _ _ f _
-  haveI : Subsingleton (N ⊗[A] D) := inferInstance
+  have : Subsingleton (N ⊗[A] D) := inferInstance
   exact Function.injective_of_subsingleton _
 
 section Sections
@@ -118,14 +111,14 @@ theorem main
       (C.presheaf.map (homOfLE (inf_le_right : U ⊓ V ≤ V)).op).hom g = 1) :
     letI := Scheme.TwoAffineOpenCover.algebraOfHom c U
     (Polynomial.aeval f : Polynomial R →ₐ[R] Γ(C, U)).toRingHom.Flat := by
-  letI := Scheme.TwoAffineOpenCover.algebraOfHom c U
+  let := Scheme.TwoAffineOpenCover.algebraOfHom c U
 
-  haveI : Smooth c := SmoothOfRelativeDimension.smooth 1 c
-  haveI : Module.Flat R Γ(C, U) := flat_sections c hU
-  haveI : Algebra.FinitePresentation R Γ(C, U) := finitePresentation_sections c hU
+  have : Smooth c := SmoothOfRelativeDimension.smooth 1 c
+  have : Module.Flat R Γ(C, U) := flat_sections c hU
+  have : Algebra.FinitePresentation R Γ(C, U) := finitePresentation_sections c hU
 
-  letI algXB : Algebra R[X] Γ(C, U) := (Polynomial.aeval f : R[X] →ₐ[R] Γ(C, U)).toRingHom.toAlgebra
-  haveI : IsScalarTower R R[X] Γ(C, U) := IsScalarTower.of_algebraMap_eq fun r => by
+  let algXB : Algebra R[X] Γ(C, U) := (Polynomial.aeval f : R[X] →ₐ[R] Γ(C, U)).toRingHom.toAlgebra
+  have : IsScalarTower R R[X] Γ(C, U) := IsScalarTower.of_algebraMap_eq fun r => by
     show algebraMap R Γ(C, U) r = (Polynomial.aeval f : R[X] →ₐ[R] Γ(C, U)) (algebraMap R R[X] r)
     rw [AlgHom.commutes]
   have hX : algebraMap R[X] Γ(C, U) Polynomial.X = f := Polynomial.aeval_X f
@@ -135,12 +128,12 @@ theorem main
     (R := R) (A := R[X]) (B := Γ(C, U)) fun p _ => ?_
   refine flat_fibreMap_of_flat_aeval f p.ResidueField hX ?_
   by_cases hne : Nontrivial (p.ResidueField ⊗[R] Γ(C, U))
-  · haveI := AlgebraicGeometry.isDomain_tensorProduct_sections_of_geometricallyIntegral c U hU
+  · have := AlgebraicGeometry.isDomain_tensorProduct_sections_of_geometricallyIntegral c U hU
       p.ResidueField hne
     exact flat_aeval_of_injective _
       (AlgebraicGeometry.SmoothProperCurve.injective_aeval_tensor_of_twoChartPoleDatum
         R c ε U V hU hV hUV hUε f g hf hg hfg p.ResidueField hne)
-  · haveI : Subsingleton (p.ResidueField ⊗[R] Γ(C, U)) := not_nontrivial_iff_subsingleton.mp hne
+  · have : Subsingleton (p.ResidueField ⊗[R] Γ(C, U)) := not_nontrivial_iff_subsingleton.mp hne
     exact flat_of_subsingleton _
 
 end PoleDatumAevalFlat
@@ -289,8 +282,8 @@ variable (K : Type u) [Field K] (D : Type u) [CommRing D] [Algebra K D] [Algebra
 theorem finrank_quotient_span_sub [Module.Finite K[X] D] [Module.Free K[X] D] (x : K) :
     Module.finrank K (D ⧸ Ideal.span {algebraMap K[X] D X - algebraMap K D x}) = Module.finrank K[X] D := by
 
-  letI algKX : Algebra K[X] K := (Polynomial.aeval x : K[X] →ₐ[K] K).toRingHom.toAlgebra
-  haveI : IsScalarTower K K[X] K := IsScalarTower.of_algebraMap_eq fun r => by
+  let algKX : Algebra K[X] K := (Polynomial.aeval x : K[X] →ₐ[K] K).toRingHom.toAlgebra
+  have : IsScalarTower K K[X] K := IsScalarTower.of_algebraMap_eq fun r => by
     show algebraMap K K r = (Polynomial.aeval x : K[X] →ₐ[K] K) (algebraMap K K[X] r)
     rw [AlgHom.commutes]
   have hs : algebraMap K[X] K X = x := Polynomial.aeval_X x
@@ -327,7 +320,7 @@ theorem injective_aeval_of_glued (hφinj : Function.Injective φ) (hab : φ a * 
     Function.Injective (Polynomial.aeval b : K[X] →ₐ[K] E) := by
   rw [injective_iff_map_eq_zero]
   intro P hP
-  haveI : Invertible (ψ b) := ⟨φ a, hab, by rw [mul_comm]; exact hab⟩
+  have : Invertible (ψ b) := ⟨φ a, hab, by rw [mul_comm]; exact hab⟩
   have h1 : Polynomial.eval₂ (algebraMap K O) (ψ b) P = 0 := by
     rw [← Polynomial.aeval_def, Polynomial.aeval_algHom_apply, hP, map_zero]
   have h2 : Polynomial.eval₂ (algebraMap K O) (⅟ (ψ b)) P.reverse = 0 :=
@@ -357,19 +350,19 @@ theorem finrank_laurent_eq [Module.Free K[X] D] (φ : D →ₐ[K] O)
     (hunit : IsUnit ((φ.toRingHom.comp (algebraMap K[X] D)) X)) :
     letI : Algebra K[T;T⁻¹] O := (IsLocalization.Away.lift (X : K[X]) hunit).toAlgebra
     Module.finrank K[T;T⁻¹] O = Module.finrank K[X] D := by
-  letI algDO : Algebra D O := φ.toRingHom.toAlgebra
-  letI algXO : Algebra K[X] O := (φ.toRingHom.comp (algebraMap K[X] D)).toAlgebra
-  haveI : IsScalarTower K[X] D O := IsScalarTower.of_algebraMap_eq fun _ => rfl
-  letI algTO : Algebra K[T;T⁻¹] O := (IsLocalization.Away.lift (X : K[X]) hunit).toAlgebra
-  haveI : IsScalarTower K[X] K[T;T⁻¹] O := IsScalarTower.of_algebraMap_eq fun p =>
+  let algDO : Algebra D O := φ.toRingHom.toAlgebra
+  let algXO : Algebra K[X] O := (φ.toRingHom.comp (algebraMap K[X] D)).toAlgebra
+  have : IsScalarTower K[X] D O := IsScalarTower.of_algebraMap_eq fun _ => rfl
+  let algTO : Algebra K[T;T⁻¹] O := (IsLocalization.Away.lift (X : K[X]) hunit).toAlgebra
+  have : IsScalarTower K[X] K[T;T⁻¹] O := IsScalarTower.of_algebraMap_eq fun p =>
     (IsLocalization.Away.lift_eq (X : K[X]) hunit p).symm
   have hM : Algebra.algebraMapSubmonoid D (Submonoid.powers (X : K[X])) =
       Submonoid.powers (algebraMap K[X] D X) := by
     show Submonoid.map _ _ = _
     rw [Submonoid.map_powers]
-  haveI : IsLocalization (Algebra.algebraMapSubmonoid D (Submonoid.powers (X : K[X]))) O := by
+  have : IsLocalization (Algebra.algebraMapSubmonoid D (Submonoid.powers (X : K[X]))) O := by
     rw [hM]; exact hloc
-  haveI : IsLocalizedModule (Submonoid.powers (X : K[X])) (IsScalarTower.toAlgHom K[X] D O).toLinearMap :=
+  have : IsLocalizedModule (Submonoid.powers (X : K[X])) (IsScalarTower.toAlgHom K[X] D O).toLinearMap :=
     inferInstance
   have hBC := IsLocalizedModule.isBaseChange (Submonoid.powers (X : K[X])) K[T;T⁻¹]
     (IsScalarTower.toAlgHom K[X] D O).toLinearMap
@@ -398,23 +391,23 @@ theorem main {K : Type u} [Field K] {D E O : Type u} [CommRing D] [CommRing E] [
       rw [Polynomial.aeval_X, map_zero, h]
     exact Polynomial.X_ne_zero (hinj this)
   have hφinj : Function.Injective φ := by
-    letI := φ.toRingHom.toAlgebra
+    let := φ.toRingHom.toAlgebra
     exact IsLocalization.injective (M := Submonoid.powers a) O
       (powers_le_nonZeroDivisors_of_noZeroDivisors ha0)
   have hinjE := injective_aeval_of_glued φ ψ a b hφinj hab hinj
 
-  letI algXD : Algebra K[X] D := (Polynomial.aeval a : K[X] →ₐ[K] D).toRingHom.toAlgebra
-  letI algXE : Algebra K[X] E := (Polynomial.aeval b : K[X] →ₐ[K] E).toRingHom.toAlgebra
-  haveI : IsScalarTower K K[X] D := IsScalarTower.of_algebraMap_eq fun r => by
+  let algXD : Algebra K[X] D := (Polynomial.aeval a : K[X] →ₐ[K] D).toRingHom.toAlgebra
+  let algXE : Algebra K[X] E := (Polynomial.aeval b : K[X] →ₐ[K] E).toRingHom.toAlgebra
+  have : IsScalarTower K K[X] D := IsScalarTower.of_algebraMap_eq fun r => by
     show algebraMap K D r = (Polynomial.aeval a : K[X] →ₐ[K] D) (algebraMap K K[X] r)
     rw [AlgHom.commutes]
-  haveI : IsScalarTower K K[X] E := IsScalarTower.of_algebraMap_eq fun r => by
+  have : IsScalarTower K K[X] E := IsScalarTower.of_algebraMap_eq fun r => by
     show algebraMap K E r = (Polynomial.aeval b : K[X] →ₐ[K] E) (algebraMap K K[X] r)
     rw [AlgHom.commutes]
-  haveI : Module.Finite K[X] D := hfinD
-  haveI : Module.Finite K[X] E := hfinE
-  haveI : Module.IsTorsionFree K[X] D := Module.isTorsionFree_iff_algebraMap_injective.mpr hinj
-  haveI : Module.IsTorsionFree K[X] E := Module.isTorsionFree_iff_algebraMap_injective.mpr hinjE
+  have : Module.Finite K[X] D := hfinD
+  have : Module.Finite K[X] E := hfinE
+  have : Module.IsTorsionFree K[X] D := Module.isTorsionFree_iff_algebraMap_injective.mpr hinj
+  have : Module.IsTorsionFree K[X] E := Module.isTorsionFree_iff_algebraMap_injective.mpr hinjE
   have haX : algebraMap K[X] D X = a := Polynomial.aeval_X a
   have hbX : algebraMap K[X] E X = b := Polynomial.aeval_X b
 
@@ -537,8 +530,8 @@ theorem exists_mem_fibre_not_mem_range
   let F := c.fiber y
   let ι := c.fiberι y
   let q := c.fiberToSpecResidueField y
-  haveI := smoothOfRelativeDimension_isStableUnderBaseChange 1
-  haveI hsrd : SmoothOfRelativeDimension 1 q := by
+  have := smoothOfRelativeDimension_isStableUnderBaseChange 1
+  have hsrd : SmoothOfRelativeDimension 1 q := by
     show SmoothOfRelativeDimension 1 (pullback.snd _ _)
     exact MorphismProperty.pullback_snd _ _ inferInstance
   let p : Spec ((Spec (CommRingCat.of R)).residueField y) ⟶ F :=
@@ -548,7 +541,7 @@ theorem exists_mem_fibre_not_mem_range
   have hpι : p ≫ ι = (Spec (CommRingCat.of R)).fromSpecResidueField y ≫ ε.1 := pullback.lift_fst _ _ _
 
   let x₀ : F := p.base (IsLocalRing.closedPoint ((Spec (CommRingCat.of R)).residueField y))
-  haveI hdvr : IsDiscreteValuationRing (F.presheaf.stalk x₀) :=
+  have hdvr : IsDiscreteValuationRing (F.presheaf.stalk x₀) :=
     @AlgebraicGeometry.SmoothOfRelativeDimension.isDiscreteValuationRing_stalk_of_section _ _ F q
       inferInstance hsrd p hp
 
@@ -607,14 +600,14 @@ theorem nontrivial_tensor_fields {R : Type u} [CommRing R] (𝔭 : Ideal R) [�
     exact hr
   have hK' : 𝔭 ≤ RingHom.ker (algebraMap R K) := fun r hr => (hK r).mpr hr
   have hF' : 𝔭 ≤ RingHom.ker (algebraMap R F) := fun r hr => (hF r).mpr hr
-  letI algK : Algebra κ K := (Ideal.ResidueField.lift 𝔭 (algebraMap R K) hK' (liftable K hK)).toAlgebra
-  letI algF : Algebra κ F := (Ideal.ResidueField.lift 𝔭 (algebraMap R F) hF' (liftable F hF)).toAlgebra
-  haveI : IsScalarTower R κ K := IsScalarTower.of_algebraMap_eq fun r =>
+  let algK : Algebra κ K := (Ideal.ResidueField.lift 𝔭 (algebraMap R K) hK' (liftable K hK)).toAlgebra
+  let algF : Algebra κ F := (Ideal.ResidueField.lift 𝔭 (algebraMap R F) hF' (liftable F hF)).toAlgebra
+  have : IsScalarTower R κ K := IsScalarTower.of_algebraMap_eq fun r =>
     (Ideal.ResidueField.lift_algebraMap 𝔭 (algebraMap R K) hK' _ r).symm
-  haveI : IsScalarTower R κ F := IsScalarTower.of_algebraMap_eq fun r =>
+  have : IsScalarTower R κ F := IsScalarTower.of_algebraMap_eq fun r =>
     (Ideal.ResidueField.lift_algebraMap 𝔭 (algebraMap R F) hF' _ r).symm
 
-  haveI : Nontrivial (K ⊗[κ] F) := inferInstance
+  have : Nontrivial (K ⊗[κ] F) := inferInstance
 
   let L : K ⊗[R] F →ₗ[R] K ⊗[κ] F :=
     TensorProduct.lift
@@ -640,7 +633,7 @@ theorem eval_algebraMap_eq_zero_iff
     {U : C.Opens} (u : C) (hu : u ∈ U) (r : R) :
     letI := Scheme.TwoAffineOpenCover.algebraOfHom c U
     (C.evaluation U u hu).hom (algebraMap R Γ(C, U) r) = 0 ↔ r ∈ (c.base u).asIdeal := by
-  letI := Scheme.TwoAffineOpenCover.algebraOfHom c U
+  let := Scheme.TwoAffineOpenCover.algebraOfHom c U
   rw [Scheme.TwoAffineOpenCover.algebraMap_algebraOfHom]
   erw [Scheme.evaluation_eq_zero_iff_notMem_basicOpen, Scheme.basicOpen_appLE, basicOpen_eq_of_affine]
   rw [TopologicalSpace.Opens.mem_inf, not_and]
@@ -667,15 +660,15 @@ theorem main
     (K : Type u) [Field K] [Algebra R K] :
     letI := Scheme.TwoAffineOpenCover.algebraOfHom c U
     Nontrivial (K ⊗[R] Γ(C, U)) := by
-  letI := Scheme.TwoAffineOpenCover.algebraOfHom c U
-  haveI : (RingHom.ker (algebraMap R K)).IsPrime := RingHom.ker_isPrime _
+  let := Scheme.TwoAffineOpenCover.algebraOfHom c U
+  have : (RingHom.ker (algebraMap R K)).IsPrime := RingHom.ker_isPrime _
 
   let y : Spec (CommRingCat.of R) := ⟨RingHom.ker (algebraMap R K), RingHom.ker_isPrime _⟩
   obtain ⟨u, hcu, hur⟩ := exists_mem_fibre_not_mem_range c ε y
   have hu : u ∈ U := (hUε u).mpr hur
 
   let ev : Γ(C, U) →+* C.residueField u := (C.evaluation U u hu).hom
-  letI algRF : Algebra R (C.residueField u) := (ev.comp (algebraMap R Γ(C, U))).toAlgebra
+  let algRF : Algebra R (C.residueField u) := (ev.comp (algebraMap R Γ(C, U))).toAlgebra
   let evₐ : Γ(C, U) →ₐ[R] C.residueField u :=
     { ev with commutes' := fun _ => rfl }
   have hF : ∀ r : R, algebraMap R (C.residueField u) r = 0 ↔ r ∈ RingHom.ker (algebraMap R K) := by
@@ -683,7 +676,7 @@ theorem main
     show ev (algebraMap R Γ(C, U) r) = 0 ↔ _
     rw [eval_algebraMap_eq_zero_iff c u hu r, hcu]
   have hK : ∀ r : R, algebraMap R K r = 0 ↔ r ∈ RingHom.ker (algebraMap R K) := fun r => Iff.rfl
-  haveI := nontrivial_tensor_fields (RingHom.ker (algebraMap R K)) K (C.residueField u) hK hF
+  have := nontrivial_tensor_fields (RingHom.ker (algebraMap R K)) K (C.residueField u) hK hF
   exact (Algebra.TensorProduct.map (AlgHom.id K K) evₐ).toRingHom.domain_nontrivial
 
 end PoleDatumNontrivialSections
@@ -749,9 +742,9 @@ theorem finite_aeval_baseChange {R : Type u} [CommRing R] {A : Type u} [CommRing
     (L : Type u) [CommRing L] [Algebra R L] :
     (Polynomial.aeval ((1 : L) ⊗ₜ[R] f) : L[X] →ₐ[L] L ⊗[R] A).toRingHom.Finite := by
   classical
-  letI baseAlgebraFirstSections : Algebra R[X] A := (Polynomial.aeval f : R[X] →ₐ[R] A).toRingHom.toAlgebra
-  haveI : Module.Finite R[X] A := hfin
-  letI algLD : Algebra L[X] (L ⊗[R] A) :=
+  let baseAlgebraFirstSections : Algebra R[X] A := (Polynomial.aeval f : R[X] →ₐ[R] A).toRingHom.toAlgebra
+  have : Module.Finite R[X] A := hfin
+  let algLD : Algebra L[X] (L ⊗[R] A) :=
     (Polynomial.aeval ((1 : L) ⊗ₜ[R] f) : L[X] →ₐ[L] L ⊗[R] A).toRingHom.toAlgebra
   show Module.Finite L[X] (L ⊗[R] A)
   obtain ⟨s, hs⟩ := Module.Finite.fg_top (R := R[X]) (M := A)
@@ -811,15 +804,15 @@ theorem isLocalization_away_baseChange {U W : C.Opens} (hU : IsAffineOpen U) (f 
     letI := (Algebra.TensorProduct.map (AlgHom.id L L)
       (Scheme.TwoAffineOpenCover.restrictAlgHom c hW)).toRingHom.toAlgebra
     IsLocalization.Away ((1 : L) ⊗ₜ[R] f) (L ⊗[R] Γ(C, W)) := by
-  letI := Scheme.TwoAffineOpenCover.algebraOfHom c U
-  letI := Scheme.TwoAffineOpenCover.algebraOfHom c W
-  letI algUW : Algebra Γ(C, U) Γ(C, W) := (C.presheaf.map (homOfLE hW).op).hom.toAlgebra
-  haveI : IsScalarTower R Γ(C, U) Γ(C, W) := IsScalarTower.of_algebraMap_eq fun r =>
+  let := Scheme.TwoAffineOpenCover.algebraOfHom c U
+  let := Scheme.TwoAffineOpenCover.algebraOfHom c W
+  let algUW : Algebra Γ(C, U) Γ(C, W) := (C.presheaf.map (homOfLE hW).op).hom.toAlgebra
+  have : IsScalarTower R Γ(C, U) Γ(C, W) := IsScalarTower.of_algebraMap_eq fun r =>
     ((Scheme.TwoAffineOpenCover.restrictAlgHom c hW).commutes r).symm
-  haveI : IsLocalization.Away f Γ(C, W) := isLocalization_away_of_eq_basicOpen hU f hW h
+  have : IsLocalization.Away f Γ(C, W) := isLocalization_away_of_eq_basicOpen hU f hW h
   have hρ : Scheme.TwoAffineOpenCover.restrictAlgHom c hW = IsScalarTower.toAlgHom R Γ(C, U) Γ(C, W) := by
     ext x; rfl
-  letI alg : Algebra (L ⊗[R] Γ(C, U)) (L ⊗[R] Γ(C, W)) :=
+  let alg : Algebra (L ⊗[R] Γ(C, U)) (L ⊗[R] Γ(C, W)) :=
     (Algebra.TensorProduct.map (AlgHom.id L L)
       (Scheme.TwoAffineOpenCover.restrictAlgHom c hW)).toRingHom.toAlgebra
   have H : (algebraMap (L ⊗[R] (C.presheaf.obj (Opposite.op U))) (L ⊗[R] (C.presheaf.obj (Opposite.op W)))).comp
@@ -894,9 +887,9 @@ theorem main
     (L : Type u) [Field L] [Algebra R L] (x : L) :
     letI := Scheme.TwoAffineOpenCover.algebraOfHom c U
     Module.finrank L (L ⊗[R] Γ(C, U) ⧸ Ideal.span {(1 : L) ⊗ₜ[R] f - x ⊗ₜ[R] (1 : Γ(C, U))}) = m := by
-  letI aU := Scheme.TwoAffineOpenCover.algebraOfHom c U
-  letI aV := Scheme.TwoAffineOpenCover.algebraOfHom c V
-  letI aW := Scheme.TwoAffineOpenCover.algebraOfHom c (U ⊓ V)
+  let aU := Scheme.TwoAffineOpenCover.algebraOfHom c U
+  let aV := Scheme.TwoAffineOpenCover.algebraOfHom c V
+  let aW := Scheme.TwoAffineOpenCover.algebraOfHom c (U ⊓ V)
 
   let ρU := Scheme.TwoAffineOpenCover.restrictAlgHom c (inf_le_left : U ⊓ V ≤ U)
   let ρV := Scheme.TwoAffineOpenCover.restrictAlgHom c (inf_le_right : U ⊓ V ≤ V)
@@ -913,9 +906,9 @@ theorem main
     rw [hfg, map_one, one_mul]
     rfl
 
-  haveI hneU := AlgebraicGeometry.SmoothProperCurve.nontrivial_tensor_sections_of_twoChartPoleDatum
+  have hneU := AlgebraicGeometry.SmoothProperCurve.nontrivial_tensor_sections_of_twoChartPoleDatum
     R c ε U V hU hV hUV hUε f g hf hg hfg L
-  haveI : IsDomain (L ⊗[R] Γ(C, U)) :=
+  have : IsDomain (L ⊗[R] Γ(C, U)) :=
     AlgebraicGeometry.isDomain_tensorProduct_sections_of_geometricallyIntegral c U hU L hneU
   have hinj := AlgebraicGeometry.SmoothProperCurve.injective_aeval_tensor_of_twoChartPoleDatum
     R c ε U V hU hV hUV hUε f g hf hg hfg L hneU
@@ -926,12 +919,12 @@ theorem main
       rw [Polynomial.aeval_X, map_zero, h]
     exact Polynomial.X_ne_zero (hinj this)
   have hφinj : Function.Injective φ := by
-    letI := φ.toRingHom.toAlgebra
+    let := φ.toRingHom.toAlgebra
     exact IsLocalization.injective (M := Submonoid.powers ((1 : L) ⊗ₜ[R] f)) _
       (powers_le_nonZeroDivisors_of_noZeroDivisors ha0)
-  haveI : Nontrivial (L ⊗[R] Γ(C, U ⊓ V)) := hφinj.nontrivial
-  haveI hneV : Nontrivial (L ⊗[R] Γ(C, V)) := ψ.toRingHom.domain_nontrivial
-  haveI : IsDomain (L ⊗[R] Γ(C, V)) :=
+  have : Nontrivial (L ⊗[R] Γ(C, U ⊓ V)) := hφinj.nontrivial
+  have hneV : Nontrivial (L ⊗[R] Γ(C, V)) := ψ.toRingHom.domain_nontrivial
+  have : IsDomain (L ⊗[R] Γ(C, V)) :=
     AlgebraicGeometry.isDomain_tensorProduct_sections_of_geometricallyIntegral c V hV L hneV
 
   have hfinD := finite_aeval_baseChange f hfin L
@@ -1119,17 +1112,17 @@ theorem main
       Module.Free S (S ⊗[R] A ⧸ Ideal.span {(1 : S) ⊗ₜ[R] f - s ⊗ₜ[R] (1 : A)}) ∧
       Module.finrank S (S ⊗[R] A ⧸ Ideal.span {(1 : S) ⊗ₜ[R] f - s ⊗ₜ[R] (1 : A)}) = d := by
 
-  letI algA : Algebra R[X] A := (Polynomial.aeval f : R[X] →ₐ[R] A).toRingHom.toAlgebra
-  haveI : IsScalarTower R R[X] A := IsScalarTower.of_algebraMap_eq fun r => by
+  let algA : Algebra R[X] A := (Polynomial.aeval f : R[X] →ₐ[R] A).toRingHom.toAlgebra
+  have : IsScalarTower R R[X] A := IsScalarTower.of_algebraMap_eq fun r => by
     show algebraMap R A r = (Polynomial.aeval f : R[X] →ₐ[R] A) (algebraMap R R[X] r)
     rw [AlgHom.commutes]
-  haveI : Module.Finite R[X] A := hfin
-  haveI : Module.Flat R[X] A := hflat
+  have : Module.Finite R[X] A := hfin
+  have : Module.Flat R[X] A := hflat
   have hf : algebraMap R[X] A X = f := by
     show (Polynomial.aeval f : R[X] →ₐ[R] A) X = f
     exact Polynomial.aeval_X f
-  letI algS : Algebra R[X] S := (Polynomial.aeval s : R[X] →ₐ[R] S).toRingHom.toAlgebra
-  haveI : IsScalarTower R R[X] S := IsScalarTower.of_algebraMap_eq fun r => by
+  let algS : Algebra R[X] S := (Polynomial.aeval s : R[X] →ₐ[R] S).toRingHom.toAlgebra
+  have : IsScalarTower R R[X] S := IsScalarTower.of_algebraMap_eq fun r => by
     show algebraMap R S r = (Polynomial.aeval s : R[X] →ₐ[R] S) (algebraMap R R[X] r)
     rw [AlgHom.commutes]
   have hs : algebraMap R[X] S X = s := by
@@ -1138,11 +1131,11 @@ theorem main
 
   let e : (S ⊗[R] A ⧸ Ideal.span {(1 : S) ⊗ₜ[R] f - s ⊗ₜ[R] (1 : A)}) ≃ₗ[S] S ⊗[R[X]] A :=
     (levelSetEquiv R A S f s hf hs).toLinearEquiv
-  haveI hfinS : Module.Finite S (S ⊗[R] A ⧸ Ideal.span {(1 : S) ⊗ₜ[R] f - s ⊗ₜ[R] (1 : A)}) :=
+  have hfinS : Module.Finite S (S ⊗[R] A ⧸ Ideal.span {(1 : S) ⊗ₜ[R] f - s ⊗ₜ[R] (1 : A)}) :=
     Module.Finite.equiv e.symm
-  haveI hflatS : Module.Flat S (S ⊗[R] A ⧸ Ideal.span {(1 : S) ⊗ₜ[R] f - s ⊗ₜ[R] (1 : A)}) :=
+  have hflatS : Module.Flat S (S ⊗[R] A ⧸ Ideal.span {(1 : S) ⊗ₜ[R] f - s ⊗ₜ[R] (1 : A)}) :=
     Module.Flat.of_linearEquiv e
-  haveI hfree : Module.Free S (S ⊗[R] A ⧸ Ideal.span {(1 : S) ⊗ₜ[R] f - s ⊗ₜ[R] (1 : A)}) :=
+  have hfree : Module.Free S (S ⊗[R] A ⧸ Ideal.span {(1 : S) ⊗ₜ[R] f - s ⊗ₜ[R] (1 : A)}) :=
     Module.free_of_flat_of_isLocalRing
   refine ⟨hfinS, hfree, ?_⟩
 
@@ -1151,7 +1144,7 @@ theorem main
     rw [IsScalarTower.algebraMap_apply R[X] S κ, hs]; rfl
   have h1 : Module.finrank S (S ⊗[R] A ⧸ Ideal.span {(1 : S) ⊗ₜ[R] f - s ⊗ₜ[R] (1 : A)}) =
       Module.finrank S (S ⊗[R[X]] A) := e.finrank_eq
-  haveI : Module.Free S (S ⊗[R[X]] A) := Module.Free.of_equiv e
+  have : Module.Free S (S ⊗[R[X]] A) := Module.Free.of_equiv e
   have h2 : Module.finrank S (S ⊗[R[X]] A) = Module.finrank κ (κ ⊗[S] (S ⊗[R[X]] A)) :=
     (Module.finrank_baseChange (R := κ) (S := S) (M' := S ⊗[R[X]] A)).symm
   have h3 : Module.finrank κ (κ ⊗[S] (S ⊗[R[X]] A)) = Module.finrank κ (κ ⊗[R[X]] A) :=
@@ -1234,7 +1227,7 @@ theorem solution
       Module.Finite S (S ⊗[R] Γ(C, U) ⧸ Ideal.span {(1 : S) ⊗ₜ[R] f - s ⊗ₜ[R] (1 : Γ(C, U))}) ∧
         Module.Free S (S ⊗[R] Γ(C, U) ⧸ Ideal.span {(1 : S) ⊗ₜ[R] f - s ⊗ₜ[R] (1 : Γ(C, U))}) ∧
         Module.finrank S (S ⊗[R] Γ(C, U) ⧸ Ideal.span {(1 : S) ⊗ₜ[R] f - s ⊗ₜ[R] (1 : Γ(C, U))}) = m := by
-  letI := Scheme.TwoAffineOpenCover.algebraOfHom c U
+  let := Scheme.TwoAffineOpenCover.algebraOfHom c U
   have hflat := AlgebraicGeometry.SmoothProperCurve.flat_aeval_of_twoChartPoleDatum
     R c ε U V hU hV hUV hUε f g hf hg hfg
   have hrk : ∀ (L : Type u) [Field L] [Algebra R L] (x : L),

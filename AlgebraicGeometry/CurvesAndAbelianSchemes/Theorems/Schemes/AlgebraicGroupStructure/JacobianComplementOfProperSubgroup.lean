@@ -1,15 +1,8 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawKernel
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.EndomorphismExtension
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.AlgebraicGroupStructure.JacobianQuasiRetractionOntoProperSubgroup
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.AlgebraicGroupStructure.JacobianSmoothIdentityComponentPerfectField
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GroupSchemeQuotients.JacobianSmoothQuotientByNormalSubgroup
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.TorsionSubschemes.JacobianTorsionPointCardinality
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.TorsionSubschemes.JacobianKernelRank
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.RationalPoints.LiftAlongSurjective
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.AlgebraicGroupStructure.JacobianIdentityComponentFiniteIndex
 section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_schemeHomOver_pullback_unit_equiv_ker
 
@@ -105,10 +98,10 @@ theorem schemeNsmul_comp_eq_comp_schemeNsmul_of_hom :
 include hu in
 theorem isFinite_schemeNsmul_of_isFinite_hom (hufin : IsFinite u.1) (n : ℕ)
     (hfin : IsFinite (L.schemeNsmul n)) : IsFinite (LB.schemeNsmul n) := by
-  haveI := hufin; haveI := hfin
-  haveI : IsFinite (LB.schemeNsmul n ≫ u.1) := by
+  have := hufin; have := hfin
+  have : IsFinite (LB.schemeNsmul n ≫ u.1) := by
     rw [schemeNsmul_comp LB L u hu n]; infer_instance
-  haveI : IsSeparated u.1 := inferInstance
+  have : IsSeparated u.1 := inferInstance
   exact IsFinite.of_comp (LB.schemeNsmul n) u.1
 
 omit hu in
@@ -284,7 +277,7 @@ theorem nonempty_inter_closedPoints_of_isLocallyConstructible [JacobsonSpace X] 
     (hs : IsLocallyConstructible s) (hne : s.Nonempty) : (s ∩ closedPoints X).Nonempty := by
   obtain ⟨x, hx⟩ := hne
   obtain ⟨U, hUx, hUo, hUc⟩ := hs x
-  haveI : JacobsonSpace U := .of_isOpenEmbedding hUo.isOpenEmbedding_subtypeVal
+  have : JacobsonSpace U := .of_isOpenEmbedding hUo.isOpenEmbedding_subtypeVal
   have hxU : x ∈ U := mem_of_mem_nhds hUx
   obtain ⟨y, hys, hyc⟩ :=
     nonempty_inter_closedPoints_of_isConstructible hUc ⟨⟨x, hxU⟩, show (⟨x, hxU⟩ : U).1 ∈ s from hx⟩
@@ -480,7 +473,7 @@ abbrev pointCommGroup (L : RelativeGroupLaw k fX) (hc : L.IsCommutative) {T : Sc
 theorem nsmul_eq_pow (L : RelativeGroupLaw k fX) (hc : L.IsCommutative) {T : Scheme.{u}}
     (t : T ⟶ Spec (CommRingCat.of k)) (n : ℕ) (x : SchemeHomOver t fX) :
     L.nsmul t n x = @HPow.hPow _ ℕ _ (@instHPow _ ℕ (pointCommGroup L hc t).toMonoid.toPow) x n := by
-  letI := pointCommGroup L hc t
+  let := pointCommGroup L hc t
   induction n with
   | zero => rfl
   | succ n ih => rw [L.nsmul_succ, pow_succ, ih]; rfl
@@ -513,7 +506,7 @@ theorem comp_lawInv (LY : RelativeGroupLaw k fY) {T : Scheme.{u}}
     {t : T ⟶ Spec (CommRingCat.of k)} (x : SchemeHomOver t fX) (P : SchemeHomOver fX fY) :
     NeronModelInfra.schemeHomOverComp x (LY.inv fX P) =
       LY.inv t (NeronModelInfra.schemeHomOverComp x P) := by
-  letI := LY.pointGroup t
+  let := LY.pointGroup t
   have h : LY.mul t (NeronModelInfra.schemeHomOverComp x (LY.inv fX P))
       (NeronModelInfra.schemeHomOverComp x P) = LY.one t := by
     rw [← comp_lawMul, LY.inv_mul_cancel, comp_lawOne]
@@ -532,7 +525,7 @@ variable {LX : RelativeGroupLaw k fX} {LY : RelativeGroupLaw k fY} {LZ : Relativ
 theorem one {φ : SchemeHomOver fX fY} (h : IsHom LX LY φ) {T : Scheme.{u}}
     (t : T ⟶ Spec (CommRingCat.of k)) :
     NeronModelInfra.schemeHomOverComp (LX.one t) φ = LY.one t := by
-  letI := LY.pointGroup t
+  let := LY.pointGroup t
   have h1 := h t (LX.one t) (LX.one t)
   rw [LX.one_mul] at h1
 
@@ -545,7 +538,7 @@ theorem inv {φ : SchemeHomOver fX fY} (h : IsHom LX LY φ) {T : Scheme.{u}}
     (t : T ⟶ Spec (CommRingCat.of k)) (x : SchemeHomOver t fX) :
     NeronModelInfra.schemeHomOverComp (LX.inv t x) φ =
       LY.inv t (NeronModelInfra.schemeHomOverComp x φ) := by
-  letI := LY.pointGroup t
+  let := LY.pointGroup t
   have h1 : LY.mul t (NeronModelInfra.schemeHomOverComp (LX.inv t x) φ)
       (NeronModelInfra.schemeHomOverComp x φ) = LY.one t := by
     rw [← h, LX.inv_mul_cancel, h.one]
@@ -675,7 +668,7 @@ theorem exists_kerLaw (L : RelativeGroupLaw k f) (LA : RelativeGroupLaw k fA) (�
           rw [hπ, (e t y).2, (e t y').2, LA.one_mul]⟩
       one := fun t => (e t).symm ⟨L.one t, hπ.one t⟩
       inv := fun t y => (e t).symm ⟨L.inv t (e t y).1, by
-          letI := LA.pointGroup t
+          let := LA.pointGroup t
           rw [hπ.inv, (e t y).2]
           exact inv_one⟩
       mul_assoc := fun t x y z => by
@@ -769,7 +762,7 @@ theorem translate_comp_translate_inv (L : RelativeGroupLaw k f)
     have e1 : constPt f s = GoodReductionJacobian.schemeHomOverComp f (Category.comp_id f) s := rfl
     have e2 : constPt f (L.inv _ s) =
         GoodReductionJacobian.schemeHomOverComp f (Category.comp_id f) (L.inv _ s) := rfl
-    letI := L.pointGroup f
+    let := L.pointGroup f
     have h : L.mul f (constPt f (L.inv _ s)) (constPt f s) = L.one f := by
       rw [e1, e2, ← L.mul_natural, L.inv_mul_cancel, L.one_natural]
     exact (inv_eq_of_mul_eq_one_left h).symm
@@ -823,21 +816,21 @@ theorem exists_complement {G : Scheme.{u}}
           ⟨pullback.snd (j ≫ f) (i ≫ f) ≫ i,
             (Category.assoc _ _ _).trans pullback.condition.symm⟩).1 := by
   classical
-  haveI : Smooth f := SmoothOfRelativeDimension.smooth g f
-  haveI : Smooth (j ≫ f) := SmoothOfRelativeDimension.smooth a (j ≫ f)
+  have : Smooth f := SmoothOfRelativeDimension.smooth g f
+  have : Smooth (j ≫ f) := SmoothOfRelativeDimension.smooth a (j ≫ f)
   have hAc : LA.IsCommutative := isCommutative_of_isHom_mono hc ⟨j, rfl⟩ hj
   set jG : SchemeHomOver (j ≫ f) f := ⟨j, rfl⟩ with hjG
 
   obtain ⟨L₀, h0hom, h0comm, h0ker, h0lift⟩ := exists_kerLaw L LA π hπ
   set ι₀ : SchemeHomOver (kerStr LA π) f := kerIncl LA π with hι₀
   have hf₀ : ι₀.1 ≫ f = kerStr LA π := ι₀.2
-  haveI : LocallyOfFiniteType (kerStr LA π) := by rw [← hf₀]; infer_instance
-  haveI : QuasiCompact (kerStr LA π) := by rw [← hf₀]; infer_instance
+  have : LocallyOfFiniteType (kerStr LA π) := by rw [← hf₀]; infer_instance
+  have : QuasiCompact (kerStr LA π) := by rw [← hf₀]; infer_instance
   obtain ⟨N, i₁, L₁, h, hci₁, hirr, hsm₁, -, -, -, -, hhom₁, -, S, hSfin, hcov⟩ :=
     GoodReductionJacobian.RelativeGroupLaw.exists_isClosedImmersion_smoothOfRelativeDimension_range_eq_connectedComponent_of_perfectField
       k L₀
-  haveI := hci₁
-  haveI := hirr
+  have := hci₁
+  have := hirr
 
   set i : N ⟶ G := i₁ ≫ ι₀.1 with hi
   have ei : i₁ ≫ kerStr LA π = i ≫ f := by rw [hi, Category.assoc, hf₀]
@@ -845,8 +838,8 @@ theorem exists_complement {G : Scheme.{u}}
   have h1hom : IsHom L₁ L₀ ⟨i₁, rfl⟩ := hhom₁
   have hLNhom : IsHom LN L ⟨i, rfl⟩ :=
     castLaw_isHom ei L₁ L (NeronModelInfra.schemeHomOverComp ⟨i₁, rfl⟩ ι₀) (h1hom.comp h0hom)
-  haveI : IsClosedImmersion i := by rw [hi]; infer_instance
-  haveI hsmN : SmoothOfRelativeDimension h (i ≫ f) := by rw [← ei]; exact hsm₁
+  have : IsClosedImmersion i := by rw [hi]; infer_instance
+  have hsmN : SmoothOfRelativeDimension h (i ≫ f) := by rw [← ei]; exact hsm₁
 
   have hCyclotomicLogKernel : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k)) (y : SchemeHomOver t (i ≫ f)),
       NeronModelInfra.schemeHomOverComp (NeronModelInfra.schemeHomOverComp y ⟨i, rfl⟩) π =
@@ -867,24 +860,24 @@ theorem exists_complement {G : Scheme.{u}}
             (L.inv t x) := by
     intro T t x m
     refine ⟨m, ?_⟩
-    letI := pointCommGroup L hc t
+    let := pointCommGroup L hc t
     show _ = x * _ * x⁻¹
     rw [mul_right_comm, _root_.mul_inv_cancel, _root_.one_mul]
   obtain ⟨Q, fQ, LQ, q, hQsep, hQqc, hQsm, hhg, hqsm, hqsurj, hqhom, hQcomm, hqker⟩ :=
     GoodReductionJacobian.RelativeGroupLaw.exists_quotient_smoothOfRelativeDimension_sub_of_isClosedImmersion_of_isAlgClosed
       k f L g i LN h hLNhom hnormal
-  haveI := hQsep
-  haveI := hQqc
-  haveI := hQsm
-  haveI := hqsurj
-  haveI : Smooth fQ := SmoothOfRelativeDimension.smooth (g - h) fQ
-  haveI : Smooth q.1 := SmoothOfRelativeDimension.smooth h q.1
+  have := hQsep
+  have := hQqc
+  have := hQsm
+  have := hqsurj
+  have : Smooth fQ := SmoothOfRelativeDimension.smooth (g - h) fQ
+  have : Smooth q.1 := SmoothOfRelativeDimension.smooth h q.1
   have hqH : IsHom L LQ q := hqhom
 
   set u : A ⟶ Q := j ≫ q.1 with hu_def
   have hu : u ≫ fQ = j ≫ f := by rw [hu_def, Category.assoc, q.2]
-  haveI : IsProper (u ≫ fQ) := by rw [hu]; infer_instance
-  haveI : IsProper u := IsProper.of_comp u fQ
+  have : IsProper (u ≫ fQ) := by rw [hu]; infer_instance
+  have : IsProper u := IsProper.of_comp u fQ
   have hCA : IsClosed (Set.range u.base) := u.isClosedMap.isClosed_range
 
   have hAab : AbelianSchemePropertyBundle k (j ≫ f) :=
@@ -895,10 +888,10 @@ theorem exists_complement {G : Scheme.{u}}
   have hnsurj : Function.Surjective (LA.schemeNsmul n) :=
     (GoodReductionJacobian.RelativeGroupLaw.isFinite_schemeKerStr_and_finrank_eq_pow_and_finrank_schemeNsmul_eq_pow
       k (j ≫ f) LA hAc hAab a n hn.ne').2.2.2.2.1
-  haveI : Surjective (LA.schemeNsmul n) := ⟨hnsurj⟩
-  haveI : LocallyOfFiniteType (LA.schemeNsmul n) := by
+  have : Surjective (LA.schemeNsmul n) := ⟨hnsurj⟩
+  have : LocallyOfFiniteType (LA.schemeNsmul n) := by
     have e : LA.schemeNsmul n ≫ (j ≫ f) = j ≫ f := LA.schemeNsmul_over n
-    haveI : LocallyOfFiniteType (LA.schemeNsmul n ≫ j ≫ f) := by rw [e]; infer_instance
+    have : LocallyOfFiniteType (LA.schemeNsmul n ≫ j ≫ f) := by rw [e]; infer_instance
     exact locallyOfFiniteType_of_comp _ (j ≫ f)
 
   have hdec₀ : ∀ x : SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) f,
@@ -908,8 +901,8 @@ theorem exists_complement {G : Scheme.{u}}
         x * (NeronModelInfra.schemeHomOverComp s ι₀)⁻¹ =
           NeronModelInfra.schemeHomOverComp a' jG * NeronModelInfra.schemeHomOverComp y ⟨i, rfl⟩ := by
     intro x
-    letI := pointCommGroup L hc (𝟙 (Spec (CommRingCat.of k)))
-    letI := pointCommGroup LA hAc (𝟙 (Spec (CommRingCat.of k)))
+    let := pointCommGroup L hc (𝟙 (Spec (CommRingCat.of k)))
+    let := pointCommGroup LA hAc (𝟙 (Spec (CommRingCat.of k)))
 
     obtain ⟨a₀, ha₀⟩ :=
       AlgebraicGeometry.exists_comp_eq_of_surjective_of_locallyOfFiniteType_of_isAlgClosed
@@ -959,8 +952,8 @@ theorem exists_complement {G : Scheme.{u}}
     intro x
     obtain ⟨s, hs, a', y, hxy⟩ := hdec₀ x
     refine ⟨s, hs, ?_⟩
-    letI := pointCommGroup L hc (𝟙 (Spec (CommRingCat.of k)))
-    letI := pointCommGroup LQ (hQcomm hc) (𝟙 (Spec (CommRingCat.of k)))
+    let := pointCommGroup L hc (𝟙 (Spec (CommRingCat.of k)))
+    let := pointCommGroup LQ (hQcomm hc) (𝟙 (Spec (CommRingCat.of k)))
     show (translate L _).1.base (pt x) ∈ q.1.base ⁻¹' Set.range u.base
     have e1 : (translate L (L.inv _ (NeronModelInfra.schemeHomOverComp s ι₀))).1.base (pt x) =
         pt (x * (NeronModelInfra.schemeHomOverComp s ι₀)⁻¹) := by
@@ -972,8 +965,8 @@ theorem exists_complement {G : Scheme.{u}}
     rw [hqH, (hqker _ (NeronModelInfra.schemeHomOverComp y ⟨i, rfl⟩)).mpr ⟨y, rfl⟩, LQ.mul_one]
     refine ⟨pt a', ?_⟩
     rw [pt_comp, pt_comp, hu_def, Scheme.Hom.comp_apply]
-  haveI : JacobsonSpace G := LocallyOfFiniteType.jacobsonSpace f
-  haveI : JacobsonSpace A := LocallyOfFiniteType.jacobsonSpace (j ≫ f)
+  have : JacobsonSpace G := LocallyOfFiniteType.jacobsonSpace f
+  have : JacobsonSpace A := LocallyOfFiniteType.jacobsonSpace (j ≫ f)
   have hUnion : (⋃ s ∈ S, Z s) = Set.univ := by
     have hcl : IsClosed (⋃ s ∈ S, Z s) := hSfin.isClosed_biUnion fun s _ => hZcl s
     apply Set.eq_univ_of_univ_subset
@@ -984,7 +977,7 @@ theorem exists_complement {G : Scheme.{u}}
     obtain ⟨s, hs, hmem⟩ := hZmem x
     exact Set.mem_biUnion hs hmem
 
-  haveI : IrreducibleSpace G := by
+  have : IrreducibleSpace G := by
     obtain ⟨G₀, i₀', -, hoi, -, hirr', hrange', -⟩ :=
       GoodReductionJacobian.RelativeGroupLaw.exists_isOpenImmersion_irreducibleSpace_range_eq_connectedComponent_finiteIndex
         k L
@@ -1045,8 +1038,8 @@ theorem exists_complement {G : Scheme.{u}}
       show _ = q.1.base (j.base p₀)
       rw [← Scheme.Hom.comp_apply]
       exact hp₀F.symm
-    letI := pointCommGroup L hc (𝟙 (Spec (CommRingCat.of k)))
-    letI := pointCommGroup LQ (hQcomm hc) (𝟙 (Spec (CommRingCat.of k)))
+    let := pointCommGroup L hc (𝟙 (Spec (CommRingCat.of k)))
+    let := pointCommGroup LQ (hQcomm hc) (𝟙 (Spec (CommRingCat.of k)))
     have hk : NeronModelInfra.schemeHomOverComp (z * (NeronModelInfra.schemeHomOverComp a' jG)⁻¹) q =
         LQ.one _ := by
       show NeronModelInfra.schemeHomOverComp
@@ -1064,12 +1057,12 @@ theorem exists_complement {G : Scheme.{u}}
   set xN : SchemeHomOver tT f := ⟨pullback.snd (j ≫ f) (i ≫ f) ≫ i,
     (Category.assoc _ _ _).trans pullback.condition.symm⟩ with hxN
   set m := L.mul tT xA xN with hm
-  haveI : LocallyOfFiniteType tT := by rw [htT]; infer_instance
-  haveI : LocallyOfFiniteType (m.1 ≫ f) := by rw [m.2]; infer_instance
-  haveI : LocallyOfFiniteType m.1 := locallyOfFiniteType_of_comp _ f
-  haveI : QuasiCompact tT := by rw [htT]; infer_instance
-  haveI : QuasiCompact (m.1 ≫ f) := by rw [m.2]; infer_instance
-  haveI : QuasiCompact m.1 := MorphismProperty.of_postcomp (W := @QuasiCompact) (W' := @QuasiSeparated)
+  have : LocallyOfFiniteType tT := by rw [htT]; infer_instance
+  have : LocallyOfFiniteType (m.1 ≫ f) := by rw [m.2]; infer_instance
+  have : LocallyOfFiniteType m.1 := locallyOfFiniteType_of_comp _ f
+  have : QuasiCompact tT := by rw [htT]; infer_instance
+  have : QuasiCompact (m.1 ≫ f) := by rw [m.2]; infer_instance
+  have : QuasiCompact m.1 := MorphismProperty.of_postcomp (W := @QuasiCompact) (W' := @QuasiSeparated)
     m.1 f inferInstance inferInstance
   have hsurjm : Surjective m.1 := by
     apply AlgebraicGeometry.surjective_of_forall_exists_comp_eq_of_isAlgClosed m.1 f
@@ -1087,16 +1080,16 @@ theorem exists_complement {G : Scheme.{u}}
     rw [eA, eN, ← hzy] at e
     simpa only [NeronModelInfra.schemeHomOverComp_coe, hm] using e
 
-  haveI : Surjective u := ⟨by
+  have : Surjective u := ⟨by
     rw [← Set.range_eq_univ, Set.eq_univ_iff_forall]
     intro w
     obtain ⟨z, rfl⟩ := q.1.surjective w
     exact hall z⟩
-  haveI : UniversallyClosed fQ := by
-    haveI : UniversallyClosed (u ≫ fQ) := by rw [hu]; infer_instance
+  have : UniversallyClosed fQ := by
+    have : UniversallyClosed (u ≫ fQ) := by rw [hu]; infer_instance
     exact UniversallyClosed.of_comp_surjective u fQ
-  haveI : IsProper fQ := ⟨⟩
-  haveI : ConnectedSpace Q := Function.Surjective.connectedSpace q.1.surjective q.1.continuous
+  have : IsProper fQ := ⟨⟩
+  have : ConnectedSpace Q := Function.Surjective.connectedSpace q.1.surjective q.1.continuous
   have hQab : AbelianSchemePropertyBundle k fQ :=
     ⟨inferInstance, inferInstance, fun s => by
       have : fQ.base ⁻¹' {s} = Set.univ := Set.eq_univ_of_forall fun w => Subsingleton.elim _ _
@@ -1108,9 +1101,9 @@ theorem exists_complement {G : Scheme.{u}}
   have hcardQ :=
     GoodReductionJacobian.RelativeGroupLaw.natCard_isTorsionPoint_eq_pow_of_natCast_ne_zero
       k fQ LQ (hQcomm hc) hQab (g - h) ℓ hℓk
-  letI instA := pointCommGroup LA hAc (𝟙 (Spec (CommRingCat.of k)))
-  letI instQ := pointCommGroup LQ (hQcomm hc) (𝟙 (Spec (CommRingCat.of k)))
-  letI instG := pointCommGroup L hc (𝟙 (Spec (CommRingCat.of k)))
+  let instA := pointCommGroup LA hAc (𝟙 (Spec (CommRingCat.of k)))
+  let instQ := pointCommGroup LQ (hQcomm hc) (𝟙 (Spec (CommRingCat.of k)))
+  let instG := pointCommGroup L hc (𝟙 (Spec (CommRingCat.of k)))
   have huH : IsHom LA LQ (NeronModelInfra.schemeHomOverComp jG q) := hj.comp hqH
   let φ : SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) (j ≫ f) →*
       SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) fQ :=
@@ -1121,7 +1114,7 @@ theorem exists_complement {G : Scheme.{u}}
     fun a' => (NeronModelInfra.schemeHomOverComp_assoc _ _ _).symm
   have hφsurj : Function.Surjective φ := by
     intro w
-    haveI : LocallyOfFiniteType q.1 := inferInstance
+    have : LocallyOfFiniteType q.1 := inferInstance
     obtain ⟨zpt, hz⟩ :=
       AlgebraicGeometry.exists_comp_eq_of_surjective_of_locallyOfFiniteType_of_isAlgClosed q.1 w.1
     let z : SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) f :=
@@ -1189,8 +1182,8 @@ theorem solution
           ⟨pullback.fst (j ≫ f) (i ≫ f) ≫ j, Category.assoc _ _ _⟩
           ⟨pullback.snd (j ≫ f) (i ≫ f) ≫ i,
             (Category.assoc _ _ _).trans pullback.condition.symm⟩).1 := by
-  haveI : Smooth f := SmoothOfRelativeDimension.smooth g f
-  haveI : Smooth (j ≫ f) := SmoothOfRelativeDimension.smooth a (j ≫ f)
+  have : Smooth f := SmoothOfRelativeDimension.smooth g f
+  have : Smooth (j ≫ f) := SmoothOfRelativeDimension.smooth a (j ≫ f)
   obtain ⟨n, π, hn, hπ, hπj⟩ :=
     GoodReductionJacobian.RelativeGroupLaw.exists_schemeHomOverComp_schemeHomOverComp_eq_nsmul_of_isProper_of_isCommutative_of_isAlgClosed
       k f L hc j LA hj

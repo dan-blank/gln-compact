@@ -56,8 +56,8 @@ theorem noeth_and_dim (κ : Type*) [Field κ] :
           map_add' := fun f g => rfl }
       let E : AddMonoidAlgebra κ (Fin (t + 1) → ℤ) ≃+* LaurentPolynomial (AddMonoidAlgebra κ (Fin t → ℤ)) :=
         (AddMonoidAlgebra.domCongr κ κ e1).toRingEquiv.trans AddMonoidAlgebra.curryRingEquiv
-      haveI := hN
-      haveI : IsNoetherianRing (LaurentPolynomial (AddMonoidAlgebra κ (Fin t → ℤ))) :=
+      have := hN
+      have : IsNoetherianRing (LaurentPolynomial (AddMonoidAlgebra κ (Fin t → ℤ))) :=
         IsLocalization.isNoetherianRing (.powers (X : (AddMonoidAlgebra κ (Fin t → ℤ))[X])) _ inferInstance
       refine ⟨isNoetherianRing_of_ringEquiv _ E.symm, ?_⟩
       rw [ringKrullDim_eq_of_ringEquiv E, ringKrullDim_laurentPolynomial, hd]

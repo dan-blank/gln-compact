@@ -1,6 +1,4 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GeometricProperties.IrreducibleOfBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_forall_irreducibleSpace_pullback_iff_geometricallyIrreducible_fiberToSpecResidueField
 
@@ -62,12 +60,12 @@ theorem geometricallyIrreducible_of_forall (s : ↥(Spec (CommRingCat.of S)))
     have h2 : Ideal.comap φ.hom (IsLocalRing.closedPoint kb).asIdeal = s.asIdeal := by
       rw [← PrimeSpectrum.comap_asIdeal]; exact congrArg PrimeSpectrum.asIdeal h1
     rwa [Ideal.eq_bot_of_prime (IsLocalRing.closedPoint kb).asIdeal, ← RingHom.ker_eq_comap_bot] at h2
-  haveI hirr : IrreducibleSpace ↥(pullback f (Spec.map (CommRingCat.ofHom φ.hom))) := hs kb φ.hom hker
+  have hirr : IrreducibleSpace ↥(pullback f (Spec.map (CommRingCat.ofHom φ.hom))) := hs kb φ.hom hker
 
   let e : pullback (f.fiberToSpecResidueField s) h ≅ pullback f (Spec.map (CommRingCat.ofHom φ.hom)) :=
     pullbackLeftPullbackSndIso f ((Spec (CommRingCat.of S)).fromSpecResidueField s) h ≪≫
       pullback.congrHom rfl (by rw [CommRingCat.ofHom_hom, hφ])
-  haveI : IrreducibleSpace ↥(pullback (f.fiberToSpecResidueField s) h) :=
+  have : IrreducibleSpace ↥(pullback (f.fiberToSpecResidueField s) h) :=
     (Scheme.homeoOfIso e).irreducibleSpace_iff.mpr hirr
   exact @AlgebraicGeometry.geometricallyIrreducible_of_irreducibleSpace_pullback_of_isAlgClosed κ _ _
     (f.fiberToSpecResidueField s) kb _ (inferInstance : Algebra κ kb) _ this

@@ -1,4 +1,3 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.OrderedAffineCover
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.DoubleComplex
 
@@ -286,9 +285,9 @@ end BiCech
   N := max (Fintype.card 𝔄.ι) (Fintype.card 𝔅.ι)
   hBound p q h := by
     rcases h with h | h
-    · haveI := 𝔄.isEmpty_idx_of_card_le ((le_max_left _ _).trans h)
+    · have := 𝔄.isEmpty_idx_of_card_le ((le_max_left _ _).trans h)
       infer_instance
-    · haveI := 𝔅.isEmpty_idx_of_card_le ((le_max_right _ _).trans h)
+    · have := 𝔅.isEmpty_idx_of_card_le ((le_max_right _ _).trans h)
       infer_instance
 
 theorem biCech_C (p q : ℕ) : (F.biCech 𝔄 𝔅).C p q = BiCech.C F 𝔄 𝔅 p q := rfl

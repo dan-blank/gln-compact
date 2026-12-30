@@ -80,7 +80,7 @@ theorem comap_center_eq (O : ValuationSubring E) (O' : ValuationSubring F)
 
 theorem center_isMaximal (O : ValuationSubring E) (O' : ValuationSubring F)
     (hO' : ∀ x : E, algebraMap E F x ∈ O' ↔ x ∈ O) : (center O O' hO').IsMaximal := by
-  haveI : (center O O' hO').IsPrime :=
+  have : (center O O' hO').IsPrime :=
     (IsLocalRing.maximalIdeal ↥O').comap_isPrime (centerHom O O' hO')
   have h : ((center O O' hO').comap (algebraMap ↥O ↥(integralClosure ↥O F))).IsMaximal := by
     rw [comap_center_eq O O' hO']
@@ -95,7 +95,7 @@ theorem exists_center_eq (O : ValuationSubring E) (M : Ideal ↥(integralClosure
   obtain ⟨V, hBV, hMV⟩ :=
     Ideal.image_subset_nonunits_valuationSubring
       (A := (integralClosure ↥O F).toSubring) M hM.ne_top
-  haveI := hM
+  have := hM
   have hcomap : M.comap (algebraMap ↥O ↥(integralClosure ↥O F)) =
       IsLocalRing.maximalIdeal ↥O :=
     IsLocalRing.eq_maximalIdeal (Ideal.isMaximal_under_of_isIntegral_of_isMaximal M)

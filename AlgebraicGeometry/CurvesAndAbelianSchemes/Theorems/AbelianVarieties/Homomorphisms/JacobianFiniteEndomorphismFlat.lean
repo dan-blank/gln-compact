@@ -1,13 +1,8 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.EndomorphismExtension
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.StalkRegular
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.AbelianSchemes.JacobianIntegralOverField
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Dimension.KrullStalkDimensionFiniteEndomorphism
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.QuasiFinite.KrullFiniteFibreStalkDimension
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Flatness.KrullMiracleFlatness
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_GoodReductionJacobian_AbelianSchemePropertyBundle_flat_of_isFinite
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
@@ -25,24 +20,24 @@ namespace IsogenyFlat
 variable {K : Type u} [Field K] {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of K)}
 
 private theorem _root_.IsogenyFlat.isLocallyNoetherian (hA : AbelianSchemePropertyBundle K f) : IsLocallyNoetherian A := by
-  haveI : Smooth f := hA.smooth
+  have : Smooth f := hA.smooth
   exact LocallyOfFiniteType.isLocallyNoetherian f
 
 p2m_export "IsogenyFlat" "isLocallyNoetherian"
 
 theorem flat_stalkMap (hA : AbelianSchemePropertyBundle K f) (β : SchemeHomOver f f)
     [IsFinite β.1] (x : A) : (β.1.stalkMap x).hom.Flat := by
-  haveI : Smooth f := hA.smooth
-  haveI : IsIntegral A := AbelianSchemePropertyBundle.isIntegral_of_field hA
-  haveI : IsLocallyNoetherian A := isLocallyNoetherian hA
+  have : Smooth f := hA.smooth
+  have : IsIntegral A := AbelianSchemePropertyBundle.isIntegral_of_field hA
+  have : IsLocallyNoetherian A := isLocallyNoetherian hA
 
-  haveI hx : IsRegularLocalRing (A.presheaf.stalk x) := Smooth.isRegularLocalRing_stalk (f := f) x
-  haveI hy : IsRegularLocalRing (A.presheaf.stalk (β.1.base x)) :=
+  have hx : IsRegularLocalRing (A.presheaf.stalk x) := Smooth.isRegularLocalRing_stalk (f := f) x
+  have hy : IsRegularLocalRing (A.presheaf.stalk (β.1.base x)) :=
     Smooth.isRegularLocalRing_stalk (f := f) (β.1.base x)
 
-  letI alg : Algebra (A.presheaf.stalk (β.1.base x)) (A.presheaf.stalk x) :=
+  let alg : Algebra (A.presheaf.stalk (β.1.base x)) (A.presheaf.stalk x) :=
     (β.1.stalkMap x).hom.toAlgebra
-  haveI : IsLocalHom (algebraMap (A.presheaf.stalk (β.1.base x)) (A.presheaf.stalk x)) :=
+  have : IsLocalHom (algebraMap (A.presheaf.stalk (β.1.base x)) (A.presheaf.stalk x)) :=
     inferInstanceAs (IsLocalHom (β.1.stalkMap x).hom)
 
   have exists_place_above₆ : ringKrullDim ((A.presheaf.stalk x) ⧸

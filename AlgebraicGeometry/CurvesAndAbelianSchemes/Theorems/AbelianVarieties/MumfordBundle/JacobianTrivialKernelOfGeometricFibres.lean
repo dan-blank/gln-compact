@@ -1,10 +1,3 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationRosati
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackMonoidalBasic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.PullbackDualMonoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.MumfordBundle.JacobianKernelClosedSubscheme
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.MumfordBundle.SliceAtIdentityTrivialCommRing
 section
@@ -217,8 +210,8 @@ theorem solution
   have hx' : x' = L'.one t' := h T t' x' h3
 
   have hone : (L'.one t').1 ≫ g = (L.one (t' ≫ Spec.map (CommRingCat.ofHom φ))).1 := by
-    letI := L'.pointGroup t'
-    letI := L.pointGroup (t' ≫ Spec.map (CommRingCat.ofHom φ))
+    let := L'.pointGroup t'
+    let := L.pointGroup (t' ≫ Spec.map (CommRingCat.ofHom φ))
     let F : SchemeHomOver t' f' →* SchemeHomOver (t' ≫ Spec.map (CommRingCat.ofHom φ)) f :=
       MonoidHom.mk' (fun P => ⟨P.1 ≫ g, by rw [Category.assoc, hg.w, ← Category.assoc, P.2]⟩)
         (fun a b => Subtype.ext (hmul t' a b))
@@ -288,7 +281,7 @@ theorem IsoCrit.bijective_algebraMap_of_finite_of_retraction_of_forall_algHom_eq
 
   have key : ∀ (𝔪 : Ideal R), 𝔪.IsMaximal → (⊤ : Submodule R (C ⧸ N)) ≤ 𝔪 • ⊤ := by
     intro 𝔪 h𝔪
-    letI : Field (R ⧸ 𝔪) := Ideal.Quotient.field 𝔪
+    let : Field (R ⧸ 𝔪) := Ideal.Quotient.field 𝔪
     let kb : Type u := AlgebraicClosure (R ⧸ 𝔪)
     have hg := h kb (kb ⊗[R] C) Algebra.TensorProduct.includeRight ((Algebra.ofId R (kb ⊗[R] C)).comp σ)
     have h0 : (N.mkQ (1 : C)) = 0 := (Submodule.Quotient.mk_eq_zero N).mpr ⟨1, by simp⟩
@@ -329,7 +322,7 @@ theorem IsoCrit.bijective_algebraMap_of_finite_of_retraction_of_forall_algHom_eq
             rw [Algebra.smul_def, mul_one]; rfl
           rw [hr, ← _root_.TensorProduct.smul_tmul', h3, smul_zero]
       | add x y hx hy => rw [hx, hy, add_zero]
-    haveI := h4
+    have := h4
     have h5 : Subsingleton ((C ⧸ N) ⧸ (𝔪 • (⊤ : Submodule R (C ⧸ N)))) :=
       (_root_.TensorProduct.quotTensorEquivQuotSMul (C ⧸ N) 𝔪).symm.toEquiv.subsingleton
     exact (Submodule.Quotient.subsingleton_iff.mp h5).ge
@@ -362,11 +355,11 @@ theorem solution
   classical
 
   obtain ⟨hKaff, hfin⟩ := HasAffineProperty.iff_of_isAffine.mp ‹IsFinite p›
-  haveI : IsAffine K := hKaff
+  have : IsAffine K := hKaff
   let R₀ : Type u := Γ(Spec (CommRingCat.of R), ⊤)
   let C : Type u := Γ(K, ⊤)
-  letI : Algebra R₀ C := p.appTop.hom.toAlgebra
-  haveI : Module.Finite R₀ C := hfin
+  let : Algebra R₀ C := p.appTop.hom.toAlgebra
+  have : Module.Finite R₀ C := hfin
 
   let σ₀ : C →ₐ[R₀] R₀ :=
     { toRingHom := σ.appTop.hom
@@ -403,8 +396,8 @@ theorem solution
   have hbij : Function.Bijective (algebraMap R₀ C) :=
     bijective_algebraMap_of_finite_of_retraction_of_forall_algHom_eq_of_isAlgClosed C σ₀ huniq
 
-  haveI : IsIso ((forget CommRingCat).map p.appTop) := (isIso_iff_bijective _).mpr hbij
-  haveI : IsIso p.appTop := isIso_of_reflects_iso p.appTop (forget CommRingCat)
+  have : IsIso ((forget CommRingCat).map p.appTop) := (isIso_iff_bijective _).mpr hbij
+  have : IsIso p.appTop := isIso_of_reflects_iso p.appTop (forget CommRingCat)
   have hp : p = K.isoSpec.hom ≫ Spec.map p.appTop ≫ (Spec (CommRingCat.of R)).isoSpec.inv := by
     rw [Scheme.isoSpec_inv_naturality p, Iso.hom_inv_id_assoc]
   rw [hp]
@@ -454,7 +447,7 @@ theorem solution
   obtain ⟨K, ι, hι, hK⟩ :=
     GoodReductionJacobian.AbelianSchemePropertyBundle.exists_isClosedImmersion_forall_iff_locIsoOnBase_sliceAt_mumfordBundle_of_isNoetherianRing
       hA L M hM
-  haveI := hι
+  have := hι
 
   have hunit : ∀ (T : Type) [CommRing T] (t : Spec (CommRingCat.of T) ⟶ Spec (CommRingCat.of R)),
       ∃ k : Spec (CommRingCat.of T) ⟶ K, k ≫ ι = (L.one t).1 :=
@@ -481,20 +474,20 @@ theorem solution
     apply (cancel_mono ι).mp
     rw [key a ha, key b hb]
 
-  haveI : UniversallyInjective (ι ≫ f) :=
+  have : UniversallyInjective (ι ≫ f) :=
     AlgebraicGeometry.UniversallyInjective.of_forall_isAlgClosed_points_eq (ι ≫ f) fun k _ _ a b hab =>
       uniq k k (𝟙 _) (a ≫ ι ≫ f) a b (by rw [Category.id_comp])
         (by rw [Category.id_comp]; exact hab.symm)
-  haveI : IsProper f := hA.proper
-  haveI : IsProper (ι ≫ f) := inferInstance
-  haveI : LocallyQuasiFinite (ι ≫ f) := LocallyQuasiFinite.of_injective (ι ≫ f).injective
-  haveI : IsFinite (ι ≫ f) := IsFinite.of_isProper_of_locallyQuasiFinite _
+  have : IsProper f := hA.proper
+  have : IsProper (ι ≫ f) := inferInstance
+  have : LocallyQuasiFinite (ι ≫ f) := LocallyQuasiFinite.of_injective (ι ≫ f).injective
+  have : IsFinite (ι ≫ f) := IsFinite.of_isProper_of_locallyQuasiFinite _
 
   obtain ⟨σ, hσ⟩ := hunit R (𝟙 _)
   have hσp : σ ≫ ι ≫ f = 𝟙 _ := by
     rw [← Category.assoc, hσ]
     exact (L.one (𝟙 _)).2
-  haveI : IsIso (ι ≫ f) :=
+  have : IsIso (ι ≫ f) :=
     AlgebraicGeometry.isIso_of_isFinite_of_section_of_forall_isAlgClosed_hom_eq (ι ≫ f) σ hσp
       fun k _ _ T _ t' φ a b ha hb => uniq k T t' φ a b ha hb
 

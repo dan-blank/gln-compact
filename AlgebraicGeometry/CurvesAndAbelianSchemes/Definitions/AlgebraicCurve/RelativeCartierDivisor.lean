@@ -34,12 +34,12 @@ theorem IsInvertible.mul {I J : X.IdealSheafData} (hI : I.IsInvertible) (hJ : J.
   refine ⟨X.affineBasicOpen f, h, hxh, ((X.presheaf.map (homOfLE hW).op).hom g :
     Γ(X, X.affineBasicOpen h)) * (X.presheaf.map (homOfLE hW').op).hom g', mul_mem ?_ ?_, ?_⟩
   ·
-    letI := (X.affineBasicOpen f).2.isLocalization_basicOpen h
+    let := (X.affineBasicOpen f).2.isLocalization_basicOpen h
     exact IsLocalization.nonZeroDivisors_le_comap (M := .powers h)
       (S := Γ(X, X.basicOpen h)) hg
   ·
-    letI := (X.presheaf.map (homOfLE hW').op).hom.toAlgebra
-    haveI := (X.affineBasicOpen f').2.isLocalization_of_eq_basicOpen h' (homOfLE hW') hhh'
+    let := (X.presheaf.map (homOfLE hW').op).hom.toAlgebra
+    have := (X.affineBasicOpen f').2.isLocalization_of_eq_basicOpen h' (homOfLE hW') hhh'
     exact IsLocalization.nonZeroDivisors_le_comap (M := .powers h')
       (S := Γ(X, X.affineBasicOpen h)) hg'
   · rw [ideal_mul, Pi.mul_apply,

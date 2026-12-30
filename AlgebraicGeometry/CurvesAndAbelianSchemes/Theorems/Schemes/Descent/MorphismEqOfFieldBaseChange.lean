@@ -36,15 +36,15 @@ theorem eq_of_pullback_fst_comp_eq
     (g₁ g₂ : X ⟶ Y)
     (H : pullback.fst fX (Spec.map (CommRingCat.ofHom (algebraMap k K))) ≫ g₁ =
       pullback.fst fX (Spec.map (CommRingCat.ofHom (algebraMap k K))) ≫ g₂) : g₁ = g₂ := by
-  haveI := isSchemeTheoreticallyDominant_specMap_of_injective (algebraMap k K) (algebraMap k K).injective
-  haveI : IsSchemeTheoreticallyDominant (pullback.fst fX (Spec.map (CommRingCat.ofHom (algebraMap k K)))) :=
+  have := isSchemeTheoreticallyDominant_specMap_of_injective (algebraMap k K) (algebraMap k K).injective
+  have : IsSchemeTheoreticallyDominant (pullback.fst fX (Spec.map (CommRingCat.ofHom (algebraMap k K)))) :=
     inferInstance
 
-  haveI : Y.IsSeparated := by
+  have : Y.IsSeparated := by
     rw [Scheme.isSeparated_iff, ← terminal.comp_from fY]
     infer_instance
   let e := equalizer.ι g₁ g₂
-  haveI : IsClosedImmersion e := inferInstance
+  have : IsClosedImmersion e := inferInstance
 
   let l := equalizer.lift _ H
   have hl : l ≫ e = pullback.fst fX (Spec.map (CommRingCat.ofHom (algebraMap k K))) := equalizer.lift_ι _ _
@@ -53,7 +53,7 @@ theorem eq_of_pullback_fst_comp_eq
     have := Scheme.Hom.le_ker_comp l e
     rw [hl, Scheme.Hom.ker_eq_bot (pullback.fst fX (Spec.map (CommRingCat.ofHom (algebraMap k K))))] at this
     exact this
-  haveI : IsIso e := IsClosedImmersion.isIso_iff_ker_eq_bot.mpr hker
+  have : IsIso e := IsClosedImmersion.isIso_iff_ker_eq_bot.mpr hker
   exact eq_of_epi_equalizer
 
 end GaloisDescent

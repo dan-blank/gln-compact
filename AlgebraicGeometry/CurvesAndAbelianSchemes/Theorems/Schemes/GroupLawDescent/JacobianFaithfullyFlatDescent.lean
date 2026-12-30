@@ -1,7 +1,5 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Descent.FaithfullyFlatMorphismDescent
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_relativeGroupLaw_comp_eq_mul_of_isPullback_of_faithfullyFlat
 
@@ -113,8 +111,8 @@ theorem map_one_of_map_mul {R₁ R₂ : Type u} [CommRing R₁] [CommRing R₂] 
     (φ : SchemeHomOver t₁ f₁ → SchemeHomOver t₂ f₂)
     (hφ : ∀ x y, φ (G₁.mul t₁ x y) = G₂.mul t₂ (φ x) (φ y)) :
     φ (G₁.one t₁) = G₂.one t₂ := by
-  letI := G₁.pointGroup t₁
-  letI := G₂.pointGroup t₂
+  let := G₁.pointGroup t₁
+  let := G₂.pointGroup t₂
   exact map_one (MonoidHom.mk' φ hφ)
 
 theorem map_inv_of_map_mul {R₁ R₂ : Type u} [CommRing R₁] [CommRing R₂] {A₁ A₂ T₁ T₂ : Scheme.{u}}
@@ -124,8 +122,8 @@ theorem map_inv_of_map_mul {R₁ R₂ : Type u} [CommRing R₁] [CommRing R₂] 
     (φ : SchemeHomOver t₁ f₁ → SchemeHomOver t₂ f₂)
     (hφ : ∀ x y, φ (G₁.mul t₁ x y) = G₂.mul t₂ (φ x) (φ y)) (x : SchemeHomOver t₁ f₁) :
     φ (G₁.inv t₁ x) = G₂.inv t₂ (φ x) := by
-  letI := G₁.pointGroup t₁
-  letI := G₂.pointGroup t₂
+  let := G₁.pointGroup t₁
+  let := G₂.pointGroup t₂
   exact map_inv (MonoidHom.mk' φ hφ) x
 
 theorem inv_natural {R : Type u} [CommRing R] {A T T' : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)}

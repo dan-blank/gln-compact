@@ -3,7 +3,6 @@ import Mathlib.RingTheory.Noetherian.Basic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Hom
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.DifferentialSquareZero
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Modules.FiniteOfExact
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_cechFinite_of_affSES_mid
 
@@ -103,11 +102,11 @@ open _root_.AlgebraicGeometry _root_.FermatProofs.S_AlgebraicGeometry_OModulePre
 theorem solution {R : Type u} [CommRing R] [IsNoetherianRing R] {V : Scheme.{u}} {π : V ⟶ Spec (.of R)}
     [IsSeparated π] {F₁ F₂ F₃ : OModulePresheaf π} (S : OModulePresheaf.AffSES F₁ F₂ F₃) (K : V.OrderedAffineCover)
     (h₁ : F₁.CechFinite K) (h₃ : F₃.CechFinite K) : F₂.CechFinite K :=
-  ⟨by haveI := h₁.1; haveI := h₃.1
+  ⟨by have := h₁.1; have := h₃.1
       exact Module.Finite.of_ker_le_range_of_isNoetherianRing (S.inc.kerMap K 0) (S.proj.kerMap K 0)
         (LES.ker_kerMap_le_range K S 0),
     fun i => by
-      haveI := h₁.2 i; haveI := h₃.2 i
+      have := h₁.2 i; have := h₃.2 i
       exact Module.Finite.of_ker_le_range_of_isNoetherianRing (S.inc.HSuccMap K i) (S.proj.HSuccMap K i)
         (LES.ker_HSuccMap_le_range K S i)⟩
 end S_AlgebraicGeometry_OModulePresheaf_cechFinite_of_affSES_mid

@@ -1,4 +1,3 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Hom
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.TwistingSheaf
 
@@ -22,8 +21,8 @@ variable {A : Type u} [CommRing A] {r : ℕ} {P : Scheme.{u}}
 
 theorem sections_smul_comm (F : OModulePresheaf q) (U : P.Opens) (a : A) (f : Γ(P, U)) (x : F.obj U) :
     f • (a • x) = a • (f • x) := by
-  letI := Scheme.TwoAffineOpenCover.algebraOfHom q U
-  haveI : IsScalarTower A Γ(P, U) (F.obj U) := F.isScalarTower U
+  let := Scheme.TwoAffineOpenCover.algebraOfHom q U
+  have : IsScalarTower A Γ(P, U) (F.obj U) := F.isScalarTower U
   exact smul_algebra_smul_comm a f x
 
 section FramesCompatible
@@ -137,7 +136,7 @@ theorem IsHomogeneousElem.add {e : ℤ} {f g : FamilyFrames ι G} (hf : IsHomoge
   · exact (hf.2.2.1 he k).add (hg.2.2.1 he k)
   · refine (hf.2.2.2.union hg.2.2.2).subset fun k hk => ?_
     by_contra h
-    simp only [Set.mem_union, Set.mem_setOf_eq, not_or, not_not] at h
+    simp only [Set.mem_union, Set.mem_ofPred_eq, not_or, not_not] at h
     exact hk (show f e k + g e k = 0 by rw [h.1, h.2, add_zero])
 
 theorem IsHomogeneousElem.smul {e : ℤ} {f : FamilyFrames ι G} (hf : IsHomogeneousElem ι G e f) (a : A) :
@@ -186,12 +185,12 @@ variable {ι G}
 
 theorem FamilyFrames.single_apply_self (e : ℤ) (k : ℕ) (t : ∀ j : Fin (r + 1), (G k).obj (ProjSpace.pullbackChart ι j)) :
     FamilyFrames.single ι G e k t e k = t := by
-  simp only [FamilyFrames.single, if_true, Pi.single_eq_same]
+  simp only [FamilyFrames.single, ite_true, Pi.single_eq_same]
 
 theorem FamilyFrames.single_apply_of_ne_degree {e e' : ℤ} (h : e' ≠ e) (k : ℕ)
     (t : ∀ j : Fin (r + 1), (G k).obj (ProjSpace.pullbackChart ι j)) :
     FamilyFrames.single ι G e k t e' = 0 := by
-  simp only [FamilyFrames.single, h, if_false]
+  simp only [FamilyFrames.single, h, ite_false]
 
 theorem FamilyFrames.single_apply_of_ne_level (e e' : ℤ) {k k' : ℕ} (h : k' ≠ k)
     (t : ∀ j : Fin (r + 1), (G k).obj (ProjSpace.pullbackChart ι j)) :

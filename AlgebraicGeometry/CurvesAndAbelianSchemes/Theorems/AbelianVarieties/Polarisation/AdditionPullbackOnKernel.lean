@@ -1,22 +1,9 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisedAbelianScheme
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationRosati
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationPicZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.TensorPower
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackMonoidalBasic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.OrderedAffineCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.OfModules
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.EulerCharacteristic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.RigidifiedLineBundles.PicardTrivialFromPoints
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PolarisationKernel.MemIffMumfordSliceTrivial
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.Polarisation.MumfordBundleSymmetric
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.DualMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.PullbackDualMonoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.TensorMonoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.AbelianSchemes.JacobianGeometricallyIntegralOverField
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.AbelianSchemes.JacobianCommutativity
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_Polarisation_nonempty_pullback_sliceAt_addMor_iso_tensor_of_forall_comp_mem_kernelPts
 attribute [-instance] AlgebraicGeometry.OModulePresheaf.instSubsingletonObjZero AlgebraicGeometry.OModulePresheaf.Leray.relAltC_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltCechDifferential_modΓ AlgebraicGeometry.OModulePresheaf.Leray.relAltC_modΓ AlgebraicGeometry.OModulePresheaf.Leray.biC_abGrp AlgebraicGeometry.OModulePresheaf.Leray.relAltH_modΓ AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltCechDifferential_smul AlgebraicGeometry.OModulePresheaf.Leray.relAltH_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.relAltH_smul AlgebraicGeometry.OModulePresheaf.Leray.biC_module AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instDecidableEqIdx AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintype AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instLinearOrder AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintypeIdx DoubleComplex.instModuleE₂I DoubleComplex.Bounded.modR DoubleComplex.instModuleE₂II DoubleComplex.instAddCommGroupE₂II DoubleComplex.Bounded.abGrp DoubleComplex.instAddCommGroupE₂I ProjSpaceCech.GradedModule.H.module ProjSpaceCech.GradedModule.H.addCommGroup ProjSpaceCech.GradedModule.sec.instAdd ProjSpaceCech.GradedModule.sec.instNeg ProjSpaceCech.GradedModule.addCommGroup₂ ProjSpaceCech.GradedModule.Frac.setoid ProjSpaceCech.GradedModule.modR ProjSpaceCech.GradedModule.sec.instModule ProjSpaceCech.GradedModule.sec.instAddCommGroup ProjSpaceCech.GradedModule.sec.instZero ProjSpaceCech.GradedModule.Presentation.fJ ProjSpaceCech.GradedModule.sec.instSMul ProjSpaceCech.Twist.H.module ProjSpaceCech.Idx.instFintype ProjSpaceCech.Twist.H.addCommGroup ProjSpaceCech.Idx.instDecidableEq ProjSpaceCech.Twist.Mon.instDecidableEq ProjSpaceCech.Twist.cochain.instAddCommGroup ProjSpaceCech.Twist.cochain.instModule instTopologicallyFGOfFiniteType
@@ -65,7 +52,7 @@ theorem baseChangeSnd_comp_sliceAt {Y : Scheme.{0}} (fY : Y ⟶ Spec (CommRingCa
       sliceAt f (⟨τ.1 ≫ j, by rw [Category.assoc, hjf, τ.2]⟩ : SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) f) := by
   unfold baseChangeSnd sliceAt
   apply pullback.hom_ext
-  · simp only [Category.assoc, pullback.lift_fst, pullback.lift_fst_assoc, Category.comp_id]
+  · simp only [Category.assoc, pullback.lift_fst, Category.comp_id]
   · simp only [Category.assoc, pullback.lift_snd, pullback.lift_snd_assoc]
 
 theorem lift_id_comp_sliceAt (ε : SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) f) :
@@ -89,7 +76,7 @@ theorem rigSection_comp_sliceAt {Y : Scheme.{0}} (fY : Y ⟶ Spec (CommRingCat.o
       j ≫ pullback.lift (f ≫ ε.1) (𝟙 A) (by rw [Category.id_comp, Category.assoc, ε.2, Category.comp_id]) := by
   unfold rigSection sliceAt
   apply pullback.hom_ext
-  · simp only [Category.assoc, pullback.lift_fst, pullback.lift_fst_assoc]
+  · simp only [Category.assoc, pullback.lift_fst]
     rw [← Category.assoc, hjf]
   · simp only [Category.assoc, pullback.lift_snd, pullback.lift_snd_assoc, Category.id_comp, Category.comp_id]
 
@@ -108,14 +95,14 @@ theorem solution
       (Scheme.Modules.pullback (pullback.fst f fY)).obj 𝓛 ⊗
         (Scheme.Modules.pullback (pullback.snd f fY)).obj ((Scheme.Modules.pullback j).obj 𝓛)) := by
   have hc : L.IsCommutative := hA.isCommutative L
-  haveI : IsProper f := hA.proper
-  haveI : Smooth fY := hY.smooth
-  haveI : GeometricallyIntegral f := hA.geometricallyIntegral
-  haveI : Nonempty ↥A := ⟨(L.one (𝟙 _)).1.base (IsLocalRing.closedPoint k)⟩
-  haveI : IsIntegral A := GeometricallyIntegral.isIntegral_of_subsingleton f
-  haveI : GeometricallyIntegral fY := hY.geometricallyIntegral
-  haveI : Nonempty ↥Y := ⟨((hY.hasGroupLaw.some).one (𝟙 _)).1.base (IsLocalRing.closedPoint k)⟩
-  haveI : IsIntegral Y := GeometricallyIntegral.isIntegral_of_subsingleton fY
+  have : IsProper f := hA.proper
+  have : Smooth fY := hY.smooth
+  have : GeometricallyIntegral f := hA.geometricallyIntegral
+  have : Nonempty ↥A := ⟨(L.one (𝟙 _)).1.base (IsLocalRing.closedPoint k)⟩
+  have : IsIntegral A := GeometricallyIntegral.isIntegral_of_subsingleton f
+  have : GeometricallyIntegral fY := hY.geometricallyIntegral
+  have : Nonempty ↥Y := ⟨((hY.hasGroupLaw.some).one (𝟙 _)).1.base (IsLocalRing.closedPoint k)⟩
+  have : IsIntegral Y := GeometricallyIntegral.isIntegral_of_subsingleton fY
 
   let s : pullback f fY ⟶ pullback f f := sliceAt f (⟨j, hjf⟩ : SchemeHomOver fY f)
   let Λ := mumfordBundle f L 𝓛

@@ -15,7 +15,7 @@ theorem solution
     (U : X.Opens) (hU : IsAffineOpen U) :
     letI := Scheme.TwoAffineOpenCover.algebraOfHom c U
     Module.Flat R Γ(X, U) := by
-  letI := Scheme.TwoAffineOpenCover.algebraOfHom c U
+  let := Scheme.TwoAffineOpenCover.algebraOfHom c U
   have h1 : (c.appLE ⊤ U le_top).hom.Flat :=
     HasRingHomProperty.appLE @Flat c inferInstance ⟨⊤, isAffineOpen_top _⟩ ⟨U, hU⟩ le_top
   have hb : ((Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom).Flat :=

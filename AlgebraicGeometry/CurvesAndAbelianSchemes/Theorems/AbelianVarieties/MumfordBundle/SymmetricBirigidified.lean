@@ -1,14 +1,3 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RiemannForm
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationRosati
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.TensorPower
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.MonoidalLocalization
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackMonoidalBasic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.Polarisation.BirigidifiedAdditive
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.DualMonoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.MumfordBundle.SquareRootIsMumfordBundle
 section
 namespace FermatProofs.S_AlgebraicGeometry_Polarisation_nonempty_mumfordBundle_pullback_diagonal_iso_tensor_of_symmetric_of_birigidified
@@ -96,23 +85,23 @@ theorem solution
   let a₁ : pullback f f ⟶ pullback f f := pullback.lift (pullback.fst f f) (addMor f L) (by rw [addMor_over])
   let a₂ : pullback f f ⟶ pullback f f := pullback.lift (pullback.snd f f) (addMor f L) (by rw [addMor_over, pullback.condition])
   have U1 : u ≫ m13 = addMor f L ≫ Δ := by
-    apply pullback.hom_ext <;> simp [u, hm13, hΔ, pullback.lift_fst, pullback.lift_snd, pullback.lift_fst_assoc, pullback.lift_snd_assoc]
+    apply pullback.hom_ext <;> simp [u, hm13, hΔ, pullback.lift_fst, pullback.lift_snd, pullback.lift_fst_assoc]
   have U2 : u ≫ p13 = a₁ := by
-    apply pullback.hom_ext <;> simp [u, a₁, hp13, pullback.lift_fst, pullback.lift_snd, pullback.lift_fst_assoc, pullback.lift_snd_assoc]
+    apply pullback.hom_ext <;> simp [u, a₁, hp13, pullback.lift_fst, pullback.lift_snd, pullback.lift_fst_assoc]
   have U3 : u ≫ p23 = a₂ := by
-    apply pullback.hom_ext <;> simp [u, a₂, hp23, pullback.lift_fst, pullback.lift_snd, pullback.lift_fst_assoc, pullback.lift_snd_assoc]
+    apply pullback.hom_ext <;> simp [u, a₂, hp23, pullback.lift_fst, pullback.lift_snd, pullback.lift_fst_assoc]
   have V1m : v₁ ≫ m13 = a₁ ≫ (pullbackSymmetry f f).hom := by
-    apply pullback.hom_ext <;> simp [v₁, a₁, hm13, pullback.lift_fst, pullback.lift_snd, pullback.lift_fst_assoc, pullback.lift_snd_assoc]
+    apply pullback.hom_ext <;> simp [v₁, a₁, hm13, pullback.lift_fst, pullback.lift_snd, pullback.lift_fst_assoc]
   have V1p : v₁ ≫ p13 = pullback.fst f f ≫ Δ := by
-    apply pullback.hom_ext <;> simp [v₁, hp13, hΔ, pullback.lift_fst, pullback.lift_snd, pullback.lift_fst_assoc, pullback.lift_snd_assoc]
+    apply pullback.hom_ext <;> simp [v₁, hp13, hΔ, pullback.lift_fst, pullback.lift_snd, pullback.lift_fst_assoc]
   have V1q : v₁ ≫ p23 = (pullbackSymmetry f f).hom := by
-    apply pullback.hom_ext <;> simp [v₁, hp23, pullback.lift_fst, pullback.lift_snd, pullback.lift_fst_assoc, pullback.lift_snd_assoc]
+    apply pullback.hom_ext <;> simp [v₁, hp23, pullback.lift_fst, pullback.lift_snd, pullback.lift_fst_assoc]
   have V2m : v₂ ≫ m13 = a₂ ≫ (pullbackSymmetry f f).hom := by
-    apply pullback.hom_ext <;> simp [v₂, a₂, hm13, pullback.lift_fst, pullback.lift_snd, pullback.lift_fst_assoc, pullback.lift_snd_assoc]
+    apply pullback.hom_ext <;> simp [v₂, a₂, hm13, pullback.lift_fst, pullback.lift_snd, pullback.lift_fst_assoc]
   have V2p : v₂ ≫ p13 = 𝟙 _ := by
-    apply pullback.hom_ext <;> simp [v₂, hp13, pullback.lift_fst, pullback.lift_snd, pullback.lift_fst_assoc, pullback.lift_snd_assoc]
+    apply pullback.hom_ext <;> simp [v₂, hp13, pullback.lift_fst, pullback.lift_snd, pullback.lift_fst_assoc]
   have V2q : v₂ ≫ p23 = pullback.snd f f ≫ Δ := by
-    apply pullback.hom_ext <;> simp [v₂, hp23, hΔ, pullback.lift_fst, pullback.lift_snd, pullback.lift_fst_assoc, pullback.lift_snd_assoc]
+    apply pullback.hom_ext <;> simp [v₂, hp23, hΔ, pullback.lift_fst, pullback.lift_snd, pullback.lift_fst_assoc]
 
   obtain ⟨S1⟩ := SP1 v₁
   obtain ⟨S2⟩ := SP1 v₂

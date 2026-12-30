@@ -1,7 +1,4 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Grassmannian.AffineChart
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Basic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.ChartPointsAgree
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Grassmannian.ChartsCover
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.ChartAlgHom
@@ -97,7 +94,7 @@ theorem coordinateMatrix_update (N : Chart R x A) (i : Fin k) (m : M) :
   by_cases hb : b = i
   · subst hb
     simp
-  · rw [Function.update_of_ne hb, chartCoord_frame_eq_single, if_neg hb, Matrix.one_apply, Pi.single_apply]
+  · rw [Function.update_of_ne hb, chartCoord_frame_eq_single, ite_eq_right hb, Matrix.one_apply, Pi.single_apply]
 
 theorem plucker_update (N : Chart R x A) (i : Fin k) (m : M) :
     plucker x N (Function.update x i m) = (ptx R M k x A N).1 m i := by
@@ -576,7 +573,7 @@ variable (D : Rep R M k)
 theorem specMap_algebraMap_algOfHom {A : Type} [CommRing A] (h : Spec (CommRingCat.of A) ⟶ D.Gr) :
     letI := algOfHom D h
     Spec.map (CommRingCat.ofHom (algebraMap R A)) = h ≫ D.p := by
-  letI := algOfHom D h
+  let := algOfHom D h
   change Spec.map (CommRingCat.ofHom (Spec.preimage (h ≫ D.p)).hom) = _
   rw [CommRingCat.ofHom_hom, Spec.map_preimage]
 
@@ -589,7 +586,7 @@ noncomputable def ptOf {A : Type} [CommRing A] (h : Spec (CommRingCat.of A) ⟶ 
 theorem pt_ptOf {A : Type} [CommRing A] (h : Spec (CommRingCat.of A) ⟶ D.Gr) :
     letI := algOfHom D h
     (D.pt A (ptOf D h)).1 = h := by
-  letI := algOfHom D h
+  let := algOfHom D h
   change (D.pt A ((D.pt A).symm ⟨h, _⟩)).1 = h
   rw [Equiv.apply_symm_apply]
 
@@ -958,7 +955,7 @@ theorem localPluckerMap_agree_on_overlap (l₁ l₂ : Fin (mm k n + 1)) :
   let t₂ : Spec (CommRingCat.of B) ⟶ (D.V (τ g l₂) : Scheme.{0}) :=
     w ≫ pullback.snd ((𝒰 D g hg).f l₁) ((𝒰 D g hg).f l₂)
   let h : Spec (CommRingCat.of B) ⟶ D.Gr := t₁ ≫ (D.V (τ g l₁)).ι
-  letI : Algebra R B := algOfHom D h
+  let : Algebra R B := algOfHom D h
   let NB : Module.Grassmannian B (B ⊗[R] M) k := ptOf D h
   have hNB : (D.pt B NB).1 = h := pt_ptOf D h
   have h₂ : t₂ ≫ (D.V (τ g l₂)).ι = h := by
@@ -1027,7 +1024,7 @@ theorem preimage_basicOpen (l : Fin (mm k n + 1)) :
 include hg in
 
 theorem ψ_surjective (l : Fin (mm k n + 1)) : Function.Surjective (ψ D g l) := by
-  haveI : IsOpenImmersion (D.pt (S D (τ g l)) (NS D (τ g l))).1 := by rw [point_universalChartSubmodule]; infer_instance
+  have : IsOpenImmersion (D.pt (S D (τ g l)) (NS D (τ g l))).1 := by rw [point_universalChartSubmodule]; infer_instance
   have hgen := Module.Grassmannian.adjoin_eq_top_of_isOpenImmersion_of_opensRange_eq R M k D.Gr D.p D.pt D.hpt
     D.V D.open_chart_condition (Fin (n + 1)) g hg (τ g l) (S D (τ g l)) (NS D (τ g l))
     (TopologicalSpace.Opens.ext (by
@@ -1054,7 +1051,7 @@ theorem isClosedImmersion_ιmap : IsClosedImmersion (ιmap D g hg) := by
   have H' : ιmap D g hg ⁻¹ᵁ (awayιX (R := R) (k := k) (n := n) l).opensRange = (gS D (τ g l)).opensRange := by
     rw [Proj.opensRange_awayι, opensRange_chartMorphism, preimage_basicOpen]
   have hP := IsOpenImmersion.isPullback _ _ _ _ H H'
-  haveI : IsClosedImmersion (Spec.map (CommRingCat.ofHom (ψ D g l).toRingHom)) :=
+  have : IsClosedImmersion (Spec.map (CommRingCat.ofHom (ψ D g l).toRingHom)) :=
     IsClosedImmersion.spec_of_surjective _ (ψ_surjective D g hg l)
   change IsClosedImmersion (pullback.snd (ιmap D g hg) (awayιX (R := R) l))
   rw [← hP.flip.isoPullback_inv_snd]

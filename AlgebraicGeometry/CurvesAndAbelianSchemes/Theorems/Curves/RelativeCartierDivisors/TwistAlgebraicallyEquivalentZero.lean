@@ -1,31 +1,9 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.AlgebraicallyTrivial
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CartierDivisors.RelativeEffective
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CartierDivisors.TwistModule
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.AlgebraicallyTrivialSubgroup
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.AbelJacobiFamily
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CartierDivisors.SumOfPoints
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CartierDivisors.OfPoint
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.RigidifiedLineBundle
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.IdealSheafModuleMaps
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackMonoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.RelativeCartierDivisor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RelativeCartierDivisors.TwistBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RelativeCartierDivisors.SumOfPointsAlgebraicallyClosed
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RelativeCartierDivisors.IdealInvertible
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RelativeCartierDivisors.SumOfSections
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleIdealSheaves.InverseModuleProduct
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleIdealSheaves.ModuleProduct
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleIdealSheaves.Power
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleIdealSheaves.InverseModulePullback
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleIdealSheaves.PullbackComparison
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RelativePicard.PointsMinusBasepoint
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleIdealSheaves.ModuleInvertible
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleIdealSheaves.InverseModuleInvertible
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.Tensor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.Dual
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_RelEffCartierDiv_isAlgEquivZero_twistModule_fibre
 
@@ -42,7 +20,7 @@ p2m_open "AlgebraicGeometry"
 theorem K2Aux.ker_comap_fst_eq_ofPoint_I {A B : Scheme.{u}} (a : A ⟶ B) [IsSeparated a]
     (P : B ⟶ A) (hP : P ≫ a = 𝟙 B) :
     P.ker.comap (pullback.fst a (𝟙 B)) = (RelEffCartierDiv.ofPoint a P hP).I := by
-  haveI : IsClosedImmersion P := by
+  have : IsClosedImmersion P := by
     have : IsClosedImmersion (P ≫ a) := by rw [hP]; infer_instance
     exact .of_comp P a
   rw [RelEffCartierDiv.ofPoint_I, ← Scheme.IdealSheafData.ker_fst_of_isClosedImmersion]
@@ -85,7 +63,7 @@ theorem K2Aux.nonempty_pullback_point_iso (q : Spec (CommRingCat.of k) ⟶ C) (h
     Nonempty ((Scheme.Modules.pullback (pullback.fst (pullback.snd c x) (𝟙 _))).obj
         ((graphOver c q hq).ker.invModule ⊗ (RelPicard.sectionIdeal c ε x).module) ≅
       pointSubBasepointModule (a := pullback.snd c x) (K2Aux.fibrePt c x q hq) (K2Aux.fibreBasePt c ε x)) := by
-  haveI : SmoothOfRelativeDimension 1 (pullback.snd c x) :=
+  have : SmoothOfRelativeDimension 1 (pullback.snd c x) :=
     haveI := smoothOfRelativeDimension_isStableUnderBaseChange (n := 1)
     MorphismProperty.pullback_snd _ _ inferInstance
   set F := pullback.fst (pullback.snd c x) (𝟙 (Spec (CommRingCat.of k))) with hF
@@ -162,11 +140,11 @@ theorem K2Aux.isAlgEquivZero_twistModule_of_isAlgClosed
     {k : Type u} [Field k] [IsAlgClosed k] (x : Spec (CommRingCat.of k) ⟶ Spec (CommRingCat.of R))
     (D : RelEffCartierDiv c r x) :
     IsAlgEquivZero (pullback.snd c x) (D.twistModule c ε) := by
-  haveI : SmoothOfRelativeDimension 1 (pullback.snd c x) :=
+  have : SmoothOfRelativeDimension 1 (pullback.snd c x) :=
     haveI := smoothOfRelativeDimension_isStableUnderBaseChange (n := 1)
     MorphismProperty.pullback_snd _ _ inferInstance
-  haveI : LocallyOfFiniteType (pullback.snd c x) := by
-    haveI : Smooth (pullback.snd c x) := SmoothOfRelativeDimension.smooth 1 _
+  have : LocallyOfFiniteType (pullback.snd c x) := by
+    have : Smooth (pullback.snd c x) := SmoothOfRelativeDimension.smooth 1 _
     infer_instance
 
   obtain ⟨b, hb, hD⟩ := RelEffCartierDiv.exists_I_eq_prodKerGraph_of_isAlgClosed D

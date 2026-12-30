@@ -1,21 +1,5 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Modules.DualBasisBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.OrderedAffineCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Hom
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Constructions
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawKernel
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.OfModules
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.CoverComap
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Tensor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.PullbackTwistPushforwardEquiv
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.TorsionSubschemes.JacobianKernelRank
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.IndependenceOfCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.EquivOfIso
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CoherentSheaves.LocallyTrivialQuasicoherent
 section
 namespace FermatProofs.S_Module_Finite_exists_trace_end_eq_sum_dual_apply_of_projective
 
@@ -56,7 +40,7 @@ theorem exists_dual_family :
   refine ⟨n, fun i => π (Pi.single i 1), fun i => (LinearMap.proj i).comp s, fun m => ?_⟩
   have hsum : ∑ i, (s m i) • (Pi.single i (1 : A) : Fin n → A) = s m := by
     ext j
-    simp [Finset.sum_apply, Pi.single_apply, eq_comm]
+    simp [Finset.sum_apply, Pi.single_apply]
   calc ∑ i, ((LinearMap.proj i).comp s) m • π (Pi.single i 1)
         = π (∑ i, (s m i) • (Pi.single i (1 : A) : Fin n → A)) := by
           simp only [map_sum, map_smul, LinearMap.coe_comp, Function.comp_apply,
@@ -157,11 +141,11 @@ theorem solution
   obtain ⟨φ', h1, h2⟩ :=
     IsBaseChange.exists_dual_comp_eq_algebraMap_and_sum_smul_eq
       (LocalizedModule.mkLinearMap J.primeCompl M) hbc x φ hxφ
-  haveI : Module.Finite (Localization.AtPrime J) (LocalizedModule J.primeCompl M) :=
+  have : Module.Finite (Localization.AtPrime J) (LocalizedModule J.primeCompl M) :=
     DualFamilyTraceRank.finite_of_dualFamily _ φ' h2
-  haveI : Module.Projective (Localization.AtPrime J) (LocalizedModule J.primeCompl M) :=
+  have : Module.Projective (Localization.AtPrime J) (LocalizedModule J.primeCompl M) :=
     DualFamilyTraceRank.projective_of_dualFamily _ φ' h2
-  haveI : Module.Free (Localization.AtPrime J) (LocalizedModule J.primeCompl M) :=
+  have : Module.Free (Localization.AtPrime J) (LocalizedModule J.primeCompl M) :=
     Module.free_of_flat_of_isLocalRing
   have hrank : Module.finrank (Localization.AtPrime J) (LocalizedModule J.primeCompl M) = d := by
     have := hd ⟨J, hJ.isPrime⟩
@@ -296,24 +280,24 @@ theorem finitePresentation_sec (U : V.affineOpens) :
 theorem projective_sec (U : V.affineOpens) :
     letI := secAlg γ U.1
     Module.Projective Γ(V, U.1) Γ(W, γ ⁻¹ᵁ U.1) := by
-  letI := secAlg γ U.1
-  haveI := finite_sec γ U
-  haveI := flat_sec γ U
-  haveI := finitePresentation_sec γ U
-  haveI := Module.FinitePresentation.of_finite_of_finitePresentation Γ(V, U.1) Γ(W, γ ⁻¹ᵁ U.1)
+  let := secAlg γ U.1
+  have := finite_sec γ U
+  have := flat_sec γ U
+  have := finitePresentation_sec γ U
+  have := Module.FinitePresentation.of_finite_of_finitePresentation Γ(V, U.1) Γ(W, γ ⁻¹ᵁ U.1)
   exact Module.freeLocus_eq_univ_iff.mp Module.freeLocus_eq_univ
 
 theorem finrank_secHom (d : ℕ) (hd : ∀ x : V, γ.finrank x = d) (U : V.affineOpens) :
     ∀ q, (secHom γ U.1).finrank q = d := by
-  haveI : IsAffine U.1 := U.2
-  haveI : IsAffine (γ ⁻¹ᵁ U.1 : W.Opens) := U.2.preimage γ
+  have : IsAffine U.1 := U.2
+  have : IsAffine (γ ⁻¹ᵁ U.1 : W.Opens) := U.2.preimage γ
   have h1 : ∀ y, (γ ∣_ U.1).finrank y = d := fun y => by
     rw [Scheme.Hom.finrank_of_isPullback _ _ _ _ (isPullback_morphismRestrict γ U.1).flip]
     exact hd _
   have hfin : (γ ∣_ U.1).appTop.hom.Finite := (γ ∣_ U.1).finite_appTop
   have hflat : (γ ∣_ U.1).appTop.hom.Flat := (γ ∣_ U.1).flat_appTop
-  haveI : IsFinite (Spec.map (γ ∣_ U.1).appTop) := (IsFinite.SpecMap_iff _).mpr hfin
-  haveI : Flat (Spec.map (γ ∣_ U.1).appTop) := Flat.SpecMap_iff.mpr hflat
+  have : IsFinite (Spec.map (γ ∣_ U.1).appTop) := (IsFinite.SpecMap_iff _).mpr hfin
+  have : Flat (Spec.map (γ ∣_ U.1).appTop) := Flat.SpecMap_iff.mpr hflat
   have sq : IsPullback (γ ⁻¹ᵁ U.1).toScheme.isoSpec.hom (γ ∣_ U.1) (Spec.map (γ ∣_ U.1).appTop)
       (U.1 : V.Opens).toScheme.isoSpec.hom :=
     IsPullback.of_horiz_isIso ⟨Scheme.isoSpec_hom_naturality (γ ∣_ U.1)⟩
@@ -358,9 +342,9 @@ theorem exists_dualFamily (U : V.affineOpens) :
     ∃ (n : ℕ) (x : Fin n → Γ(W, γ ⁻¹ᵁ U.1))
       (φ : Fin n → (Γ(W, γ ⁻¹ᵁ U.1) →ₗ[Γ(V, U.1)] Γ(V, U.1))),
       ∀ m : Γ(W, γ ⁻¹ᵁ U.1), ∑ i, φ i m • x i = m := by
-  letI := secAlg γ U.1
-  haveI := finite_sec γ U
-  haveI := projective_sec γ U
+  let := secAlg γ U.1
+  have := finite_sec γ U
+  have := projective_sec γ U
   obtain ⟨n, f, g, -, -, hfg⟩ :=
     Module.Finite.exists_comp_eq_id_of_projective Γ(V, U.1) Γ(W, γ ⁻¹ᵁ U.1)
   refine ⟨n, fun i => f (Pi.basisFun Γ(V, U.1) (Fin n) i), fun i => (LinearMap.proj i).comp g,
@@ -387,9 +371,9 @@ theorem tr_eq_sum (U : V.affineOpens) :
       (φ : Fin n → (Γ(W, γ ⁻¹ᵁ U.1) →ₗ[Γ(V, U.1)] Γ(V, U.1))),
       (∀ m : Γ(W, γ ⁻¹ᵁ U.1), ∑ i, φ i m • x i = m) →
         ∀ b : Γ(W, γ ⁻¹ᵁ U.1), tr γ U b = ∑ i, φ i (b * x i) := by
-  letI := secAlg γ U.1
-  haveI := finite_sec γ U
-  haveI := projective_sec γ U
+  let := secAlg γ U.1
+  have := finite_sec γ U
+  have := projective_sec γ U
   intro n x φ hxφ b
   have := (Module.Finite.exists_trace_end_eq_sum_dual_apply_of_projective
       (A := Γ(V, U.1)) (M := Γ(W, γ ⁻¹ᵁ U.1))).choose_spec n x φ hxφ (LinearMap.mul Γ(V, U.1) Γ(W, γ ⁻¹ᵁ U.1) b)
@@ -397,13 +381,13 @@ theorem tr_eq_sum (U : V.affineOpens) :
 
 theorem tr_secHom_mul (U : V.affineOpens) (a : Γ(V, U.1)) (b : Γ(W, γ ⁻¹ᵁ U.1)) :
     tr γ U (secHom γ U.1 a * b) = a * tr γ U b := by
-  letI := secAlg γ U.1
+  let := secAlg γ U.1
   have : secHom γ U.1 a * b = a • b := rfl
   rw [this, map_smul, smul_eq_mul]
 
 theorem tr_one (d : ℕ) (hd : ∀ x : V, γ.finrank x = d) (U : V.affineOpens) :
     tr γ U 1 = (d : Γ(V, U.1)) := by
-  letI := secAlg γ U.1
+  let := secAlg γ U.1
   obtain ⟨n, x, φ, hxφ⟩ := exists_dualFamily γ U
   rw [tr_eq_sum γ U n x φ hxφ 1]
   simp only [one_mul]
@@ -421,14 +405,14 @@ theorem tr_res {U U' : V.affineOpens} (h : U.1 ≤ U'.1) (b : Γ(W, γ ⁻¹ᵁ 
 
     have := congrArg CommRingCat.Hom.hom this
     simpa only [CommRingCat.hom_comp] using this
-  letI algA'A : Algebra Γ(V, U'.1) Γ(V, U.1) := ρ.toAlgebra
-  letI algA'B' : Algebra Γ(V, U'.1) Γ(W, γ ⁻¹ᵁ U'.1) := secAlg γ U'.1
-  letI algAB : Algebra Γ(V, U.1) Γ(W, γ ⁻¹ᵁ U.1) := secAlg γ U.1
-  letI algB'B : Algebra Γ(W, γ ⁻¹ᵁ U'.1) Γ(W, γ ⁻¹ᵁ U.1) := σ.toAlgebra
-  letI algA'B : Algebra Γ(V, U'.1) Γ(W, γ ⁻¹ᵁ U.1) := ((secHom γ U.1).comp ρ).toAlgebra
-  haveI st1 : IsScalarTower Γ(V, U'.1) Γ(V, U.1) Γ(W, γ ⁻¹ᵁ U.1) :=
+  let algA'A : Algebra Γ(V, U'.1) Γ(V, U.1) := ρ.toAlgebra
+  let algA'B' : Algebra Γ(V, U'.1) Γ(W, γ ⁻¹ᵁ U'.1) := secAlg γ U'.1
+  let algAB : Algebra Γ(V, U.1) Γ(W, γ ⁻¹ᵁ U.1) := secAlg γ U.1
+  let algB'B : Algebra Γ(W, γ ⁻¹ᵁ U'.1) Γ(W, γ ⁻¹ᵁ U.1) := σ.toAlgebra
+  let algA'B : Algebra Γ(V, U'.1) Γ(W, γ ⁻¹ᵁ U.1) := ((secHom γ U.1).comp ρ).toAlgebra
+  have st1 : IsScalarTower Γ(V, U'.1) Γ(V, U.1) Γ(W, γ ⁻¹ᵁ U.1) :=
     IsScalarTower.of_algebraMap_eq' rfl
-  haveI st2 : IsScalarTower Γ(V, U'.1) Γ(W, γ ⁻¹ᵁ U'.1) Γ(W, γ ⁻¹ᵁ U.1) :=
+  have st2 : IsScalarTower Γ(V, U'.1) Γ(W, γ ⁻¹ᵁ U'.1) Γ(W, γ ⁻¹ᵁ U.1) :=
     IsScalarTower.of_algebraMap_eq' hcomm
   have hpo : Algebra.IsPushout Γ(V, U'.1) Γ(V, U.1) Γ(W, γ ⁻¹ᵁ U'.1) Γ(W, γ ⁻¹ᵁ U.1) :=
     CommRingCat.isPushout_iff_isPushout.mp
@@ -455,7 +439,7 @@ variable (π : V ⟶ Spec (.of R))
 include π
 
 theorem isUnit_natCast {d : ℕ} (hdu : IsUnit ((d : ℕ) : R)) (U : V.Opens) : IsUnit ((d : ℕ) : Γ(V, U)) := by
-  letI := Scheme.TwoAffineOpenCover.algebraOfHom π U
+  let := Scheme.TwoAffineOpenCover.algebraOfHom π U
   simpa only [map_natCast] using hdu.map (algebraMap R Γ(V, U))
 
 def dinv {d : ℕ} (hdu : IsUnit ((d : ℕ) : R)) (U : V.Opens) : Γ(V, U) :=
@@ -502,8 +486,8 @@ theorem sectionRetraction_algebraMap_mul (U : V.affineOpens) (r : R) (b : Γ(W, 
     letI := Scheme.TwoAffineOpenCover.algebraOfHom π U.1
     letI := Scheme.TwoAffineOpenCover.algebraOfHom (γ ≫ π) (γ ⁻¹ᵁ U.1)
     rfun π γ hdu U (algebraMap R Γ(W, γ ⁻¹ᵁ U.1) r * b) = algebraMap R Γ(V, U.1) r * rfun π γ hdu U b := by
-  letI := Scheme.TwoAffineOpenCover.algebraOfHom π U.1
-  letI := Scheme.TwoAffineOpenCover.algebraOfHom (γ ≫ π) (γ ⁻¹ᵁ U.1)
+  let := Scheme.TwoAffineOpenCover.algebraOfHom π U.1
+  let := Scheme.TwoAffineOpenCover.algebraOfHom (γ ≫ π) (γ ⁻¹ᵁ U.1)
   rw [← OModulePresheaf.appLE_algebraMap (π := π) γ U.1 r]
   exact sectionRetraction_secHom_mul π γ hdu U _ b
 
@@ -748,18 +732,18 @@ theorem solution
     (h : Subsingleton ((OModulePresheaf.ofModules f 𝓝).HSucc 𝒦' i)) :
     Subsingleton ((OModulePresheaf.ofModules f 𝓜).HSucc 𝒦 i) := by
   classical
-  haveI := hA.proper
-  haveI := hA.smooth
+  have := hA.proper
+  have := hA.smooth
   have hn0 : n ≠ 0 := by
     rintro rfl
     exact hn (by simp)
   obtain ⟨-, -, hfinγ, hflatγ, -, hrank⟩ :=
     GoodReductionJacobian.RelativeGroupLaw.isFinite_schemeKerStr_and_finrank_eq_pow_and_finrank_schemeNsmul_eq_pow
       K f L hc hA g n hn0
-  haveI := hfinγ
-  haveI := hflatγ
-  haveI : IsLocallyNoetherian A := LocallyOfFiniteType.isLocallyNoetherian f
-  haveI : LocallyOfFinitePresentation (L.schemeNsmul n) := inferInstance
+  have := hfinγ
+  have := hflatγ
+  have : IsLocallyNoetherian A := LocallyOfFiniteType.isLocallyNoetherian f
+  have : LocallyOfFinitePresentation (L.schemeNsmul n) := inferInstance
 
   have hdu : IsUnit (((n ^ (2 * g) : ℕ)) : K) := by
     rw [Nat.cast_pow]
@@ -776,8 +760,8 @@ theorem solution
     exact ⟨U, hx, ⟨(Scheme.Modules.pullback U.ι).mapIso e ≪≫ eU⟩⟩
 
   have hover : L.schemeNsmul n ≫ f = f := L.schemeNsmul_over n
-  haveI : IsSeparated (L.schemeNsmul n ≫ f) := by rw [hover]; infer_instance
-  haveI h1 : Subsingleton ((OModulePresheaf.ofModules (L.schemeNsmul n ≫ f) 𝓝).HSucc 𝒦' i) := by
+  have : IsSeparated (L.schemeNsmul n ≫ f) := by rw [hover]; infer_instance
+  have h1 : Subsingleton ((OModulePresheaf.ofModules (L.schemeNsmul n ≫ f) 𝓝).HSucc 𝒦' i) := by
     rw [hover]; exact h
   obtain ⟨-, hcov⟩ :=
     AlgebraicGeometry.OModulePresheaf.nonempty_cechEquiv_ofModules_of_isQuasicoherent_of_isSeparated
@@ -785,20 +769,20 @@ theorem solution
       (AlgebraicGeometry.OModulePresheaf.isQuasicoherent_ofModules_of_locallyTrivial _ 𝓝 h𝓝loc)
       (𝒦.comap (L.schemeNsmul n)) 𝒦'
   obtain ⟨ecov⟩ := hcov i
-  haveI h2 : Subsingleton ((OModulePresheaf.ofModules (L.schemeNsmul n ≫ f) 𝓝).HSucc (𝒦.comap (L.schemeNsmul n)) i) :=
+  have h2 : Subsingleton ((OModulePresheaf.ofModules (L.schemeNsmul n ≫ f) 𝓝).HSucc (𝒦.comap (L.schemeNsmul n)) i) :=
     ecov.injective.subsingleton
   obtain ⟨-, hiso, -⟩ :=
     AlgebraicGeometry.OModulePresheaf.nonempty_cechEquiv_ofModules_of_iso (L.schemeNsmul n ≫ f) e.symm
       (𝒦.comap (L.schemeNsmul n))
   obtain ⟨eiso⟩ := hiso i
-  haveI h3 : Subsingleton ((OModulePresheaf.ofModules (L.schemeNsmul n ≫ f)
+  have h3 : Subsingleton ((OModulePresheaf.ofModules (L.schemeNsmul n ≫ f)
       ((Scheme.Modules.pullback (L.schemeNsmul n)).obj 𝓜)).HSucc (𝒦.comap (L.schemeNsmul n)) i) :=
     eiso.injective.subsingleton
   obtain ⟨-, h764⟩ :=
     AlgebraicGeometry.OModulePresheaf.nonempty_cechEquiv_ofModules_pullback_comap_twist_pushforwardUnit
       f (L.schemeNsmul n) 𝒦 𝓜 h𝓜loc
   obtain ⟨obj72⟩ := h764 i
-  haveI h4 : Subsingleton (((OModulePresheaf.pushforwardUnit f (L.schemeNsmul n)).twist 𝓜).HSucc 𝒦 i) :=
+  have h4 : Subsingleton (((OModulePresheaf.pushforwardUnit f (L.schemeNsmul n)).twist 𝓜).HSucc 𝒦 i) :=
     obj72.symm.injective.subsingleton
 
   let u := CohomologyVanishingNsmulDescent.unitTwist f (L.schemeNsmul n) 𝓜

@@ -48,13 +48,13 @@ section KerCoker
 variable {F G : OModulePresheaf π} (φ : Hom F G)
 
 theorem isCoherent_ker [IsLocallyNoetherian V] (hF : F.IsCoherent) : (ker φ).IsCoherent := fun U => by
-  haveI := hF U
-  haveI : IsNoetherianRing Γ(V, U.1) := IsLocallyNoetherian.component_noetherian U
-  haveI : _root_.IsNoetherian Γ(V, U.1) (F.obj U.1) := isNoetherian_of_isNoetherianRing_of_finite _ _
+  have := hF U
+  have : IsNoetherianRing Γ(V, U.1) := IsLocallyNoetherian.component_noetherian U
+  have : _root_.IsNoetherian Γ(V, U.1) (F.obj U.1) := isNoetherian_of_isNoetherianRing_of_finite _ _
   exact Module.Finite.of_injective ((kerImSES φ).inc.appSections U.1) ((kerImSES φ).injective U.1)
 
 theorem isCoherent_coker (hG : G.IsCoherent) : (coker φ).IsCoherent := fun U => by
-  haveI := hG U
+  have := hG U
   exact Module.Finite.of_surjective ((imCokerSES φ).proj.appSections U.1) ((imCokerSES φ).surjective U.1)
 
 theorem isQuasicoherent_coker (hG : G.IsQuasicoherent) (hF : F.IsQuasicoherent) :
@@ -92,7 +92,7 @@ end KerCoker
 
 theorem isCoherent_prod {F G : OModulePresheaf π} (hF : F.IsCoherent) (hG : G.IsCoherent) :
     (F.prod G).IsCoherent :=
-  fun U => by haveI := hF U; haveI := hG U; exact Module.Finite.prod
+  fun U => by have := hF U; have := hG U; exact Module.Finite.prod
 
 theorem isQuasicoherent_prod {F G : OModulePresheaf π} (hF : F.IsQuasicoherent) (hG : G.IsQuasicoherent) :
     (F.prod G).IsQuasicoherent := fun U f => by
@@ -112,7 +112,7 @@ theorem isQuasicoherent_prod {F G : OModulePresheaf π} (hF : F.IsQuasicoherent)
         rw [pow_add, mul_smul, hn₂, smul_zero])⟩
 
 theorem isCoherent_pow {F : OModulePresheaf π} (n : ℕ) (hF : F.IsCoherent) : (F.pow n).IsCoherent :=
-  fun U => by haveI := hF U; exact Module.Finite.pi
+  fun U => by have := hF U; exact Module.Finite.pi
 
 theorem isQuasicoherent_pow {F : OModulePresheaf π} (n : ℕ) (hF : F.IsQuasicoherent) :
     (F.pow n).IsQuasicoherent := fun U f => by
@@ -175,10 +175,10 @@ theorem eq_zero_of_res_basicOpen_eq_zero {F : OModulePresheaf π} (hF : F.IsQuas
 
 theorem isNoetherian_of_isProper [IsNoetherianRing R] (π : V ⟶ Spec (.of R)) [IsProper π] :
     IsNoetherian V := by
-  haveI : LocallyOfFiniteType π := inferInstance
-  haveI : IsLocallyNoetherian (Spec (CommRingCat.of R)) := inferInstance
-  haveI : IsLocallyNoetherian V := LocallyOfFiniteType.isLocallyNoetherian π
-  haveI : CompactSpace V := QuasiCompact.compactSpace_of_compactSpace π
+  have : LocallyOfFiniteType π := inferInstance
+  have : IsLocallyNoetherian (Spec (CommRingCat.of R)) := inferInstance
+  have : IsLocallyNoetherian V := LocallyOfFiniteType.isLocallyNoetherian π
+  have : CompactSpace V := QuasiCompact.compactSpace_of_compactSpace π
   exact {}
 
 section PushUnit
@@ -188,14 +188,14 @@ variable {Z : Scheme.{u}} (i : Z ⟶ V) [IsClosedImmersion i]
 theorem isCoherent_pushforwardUnit : (pushforwardUnit π i).IsCoherent := fun U => by
   show @Module.Finite Γ(V, U.1) Γ(Z, i ⁻¹ᵁ U.1) _ _
     (Module.compHom _ (i.appLE U.1 (i ⁻¹ᵁ U.1) le_rfl).hom)
-  letI : Algebra Γ(V, U.1) Γ(Z, i ⁻¹ᵁ U.1) := (i.appLE U.1 (i ⁻¹ᵁ U.1) le_rfl).hom.toAlgebra
+  let : Algebra Γ(V, U.1) Γ(Z, i ⁻¹ᵁ U.1) := (i.appLE U.1 (i ⁻¹ᵁ U.1) le_rfl).hom.toAlgebra
   exact Module.Finite.of_surjective (Algebra.linearMap _ _) fun x =>
     (i.app_surjective U.1 U.2 x).imp fun a ha =>
       show (i.appLE U.1 _ le_rfl).hom a = x by rw [Scheme.Hom.appLE_eq_app]; exact ha
 
 theorem isQuasicoherent_unit (π : V ⟶ Spec (.of R)) : (unit π).IsQuasicoherent := by
   intro U f
-  haveI := U.2.isLocalization_basicOpen f
+  have := U.2.isLocalization_basicOpen f
   refine ⟨fun x₀ => ?_, fun y hy => ?_⟩
   · let x : Γ(V, V.basicOpen f) := x₀
     obtain ⟨⟨y, _, n, rfl⟩, hxy⟩ :=
@@ -268,8 +268,8 @@ theorem solution
   let iZ := (Scheme.IdealSheafData.vanishingIdeal Z₀).subschemeι
   let G : OModulePresheaf π := OModulePresheaf.pushforward π iZ H
   let O : OModulePresheaf π := OModulePresheaf.pushforwardUnit π iZ
-  haveI := hint
-  haveI : IsProper (iZ ≫ π) := inferInstance
+  have := hint
+  have : IsProper (iZ ≫ π) := inferInstance
   have hOq : O.IsQuasicoherent := GenericFreenessAux.isQuasicoherent_pushforwardUnit iZ
   have hZ₀_ne := hZ₀
   show ∃ (U₀ : V.affineOpens) (f : Γ(V, U₀.1)),
@@ -290,17 +290,17 @@ theorem solution
   refine ⟨⟨U₀o, hU₀mem⟩, ?_⟩
   set U₀ : V.affineOpens := ⟨U₀o, hU₀mem⟩
   have hZU₀aff : IsAffineOpen (iZ ⁻¹ᵁ U₀.1) := U₀.2.preimage iZ
-  haveI : Nonempty (iZ ⁻¹ᵁ U₀.1) :=
+  have : Nonempty (iZ ⁻¹ᵁ U₀.1) :=
     ⟨⟨z₀', show iZ.base z₀' ∈ U₀.1 from hz₀'.symm ▸ hz₀U₀⟩⟩
   let A := Γ(Z₀S, iZ ⁻¹ᵁ U₀.1)
   let M := H.obj (iZ ⁻¹ᵁ U₀.1)
-  haveI hAdom : IsDomain A := IsIntegral.component_integral _
-  haveI : IsNoetherian Z₀S := GenericFreenessAux.isNoetherian_of_isProper (iZ ≫ π)
-  haveI : IsLocallyNoetherian Z₀S := inferInstance
-  haveI hAnoeth : IsNoetherianRing A :=
+  have hAdom : IsDomain A := IsIntegral.component_integral _
+  have : IsNoetherian Z₀S := GenericFreenessAux.isNoetherian_of_isProper (iZ ≫ π)
+  have : IsLocallyNoetherian Z₀S := inferInstance
+  have hAnoeth : IsNoetherianRing A :=
     IsLocallyNoetherian.component_noetherian ⟨iZ ⁻¹ᵁ U₀.1, hZU₀aff⟩
-  letI : Module Γ(V, U₀.1) M := Module.compHom _ (iZ.appLE U₀.1 (iZ ⁻¹ᵁ U₀.1) le_rfl).hom
-  haveI hMfin : Module.Finite A M := by
+  let : Module Γ(V, U₀.1) M := Module.compHom _ (iZ.appLE U₀.1 (iZ ⁻¹ᵁ U₀.1) le_rfl).hom
+  have hMfin : Module.Finite A M := by
     obtain ⟨s, hs⟩ : (⊤ : Submodule Γ(V, U₀.1) M).FG := (hc U₀).fg_top
     refine ⟨⟨s, top_unique fun x _ => Submodule.span_induction
       (p := fun a _ => a ∈ Submodule.span A (↑s : Set M))
@@ -308,11 +308,11 @@ theorem solution
       (fun _ _ _ _ ha hb => Submodule.add_mem _ ha hb)
       (fun c a _ ha => Submodule.smul_mem _ ((iZ.appLE U₀.1 _ le_rfl).hom c) ha)
       (hs ▸ (Submodule.mem_top : x ∈ ⊤))⟩⟩
-  haveI : Module.FinitePresentation A M := Module.finitePresentation_of_finite _ _
-  haveI : Module.Finite (FractionRing A) (LocalizedModule (nonZeroDivisors A) M) :=
+  have : Module.FinitePresentation A M := Module.finitePresentation_of_finite _ _
+  have : Module.Finite (FractionRing A) (LocalizedModule (nonZeroDivisors A) M) :=
     Module.Finite.of_isLocalizedModule (Rₚ := FractionRing A)
       (nonZeroDivisors A) (LocalizedModule.mkLinearMap (nonZeroDivisors A) M)
-  haveI : Module.Free (FractionRing A) (LocalizedModule (nonZeroDivisors A) M) :=
+  have : Module.Free (FractionRing A) (LocalizedModule (nonZeroDivisors A) M) :=
     Module.free_of_finite_type_torsion_free'
   obtain ⟨g, hg_nzd, hfree, hrank⟩ :=
     Module.FinitePresentation.exists_free_localizedModule_powers
@@ -330,10 +330,10 @@ theorem solution
     rw [← hrange, ← Set.image_preimage_eq_inter_range]
     exact Set.image_nonempty.mpr
       (show (iZ ⁻¹ᵁ V.basicOpen f : Set Z₀S).Nonempty from hbo ▸ hgne)
-  haveI : Module.Finite (Localization (.powers g)) (LocalizedModule (.powers g) M) :=
+  have : Module.Finite (Localization (.powers g)) (LocalizedModule (.powers g) M) :=
     Module.Finite.of_isLocalizedModule (Rₚ := Localization (.powers g))
       (.powers g) (LocalizedModule.mkLinearMap _ M)
-  haveI : Nontrivial (Localization (.powers g)) :=
+  have : Nontrivial (Localization (.powers g)) :=
     (IsLocalization.injective (M := .powers g) (Localization (.powers g))
       (powers_le_nonZeroDivisors_of_noZeroDivisors hg_ne)).nontrivial
   let b' := Module.finBasisOfFinrankEq (Localization (.powers g))
@@ -386,10 +386,10 @@ theorem solution
           (∑ i, m i • H.res hWz (y i) : H.obj Wz)) from
       this _ _ ((congrArg (iZ ⁻¹ᵁ ·) (hDeq p)).trans hbo₀)
     rintro _ hWz rfl
-    haveI := hZU₀aff.isLocalization_basicOpen hp
-    letI : Module A (H.obj (Z₀S.basicOpen hp)) :=
+    have := hZU₀aff.isLocalization_basicOpen hp
+    let : Module A (H.obj (Z₀S.basicOpen hp)) :=
       Module.compHom _ (algebraMap A Γ(Z₀S, Z₀S.basicOpen hp))
-    haveI : IsScalarTower A Γ(Z₀S, Z₀S.basicOpen hp) (H.obj (Z₀S.basicOpen hp)) :=
+    have : IsScalarTower A Γ(Z₀S, Z₀S.basicOpen hp) (H.obj (Z₀S.basicOpen hp)) :=
       IsScalarTower.of_algebraMap_smul fun _ _ => rfl
     let Hres : M →ₗ[A] H.obj (Z₀S.basicOpen hp) :=
       { toFun := H.res hWz, map_add' := map_add _, map_smul' := H.res_smul hWz }
@@ -401,7 +401,7 @@ theorem solution
     have hle_ge : ∀ z, H.res hbo₀.le (H.res hbo₀.ge z) = z := fun z =>
       (LinearMap.congr_fun (H.res_comp hbo₀.le hbo₀.ge).symm z).trans
         (LinearMap.congr_fun (H.res_refl _) z)
-    haveI : IsLocalizedModule (.powers hp) Hres := by
+    have : IsLocalizedModule (.powers hp) Hres := by
       refine ⟨fun s => (IsLocalization.map_units (M := .powers hp)
           Γ(Z₀S, Z₀S.basicOpen hp) s).map (Algebra.lsmul A _ _), fun z => ?_, fun hz => ?_⟩
       · obtain ⟨n, w, hw⟩ := hGs (H.res hbo₀.le z)
@@ -421,7 +421,7 @@ theorem solution
         exact ⟨⟨hp ^ n, n, rfl⟩,
           sub_eq_zero.mp ((smul_sub _ _ _).symm.trans ((hpow n _).symm.trans hn))⟩
     have hgB : IsUnit (algebraMap A Γ(Z₀S, Z₀S.basicOpen hp) g) := by
-      haveI := hZU₀aff.isLocalization_basicOpen g
+      have := hZU₀aff.isLocalization_basicOpen g
       show IsUnit ((Z₀S.presheaf.map (homOfLE (Z₀S.basicOpen_le hp)).op).hom g)
       rw [show (homOfLE (Z₀S.basicOpen_le hp) : (Z₀S.basicOpen hp : Z₀S.Opens) ⟶ _)
           = homOfLE hle_g ≫ homOfLE (Z₀S.basicOpen_le g) from (homOfLE_comp _ _).symm,
@@ -500,7 +500,7 @@ theorem solution
             = algebraMap A (Z₀S.presheaf.obj (op (Z₀S.basicOpen hp))) ((d : A) * (c : A) * (s : A)) • z :=
         (Finset.sum_congr rfl fun j _ => (Hres.map_smul ((d : A) * a j) (y j)).symm).trans
           ((map_sum Hres _ _).symm.trans (by
-            rw [hSumEq, Hres.map_smul, ← hw, Submonoid.smul_def, smul_smul] <;> rfl))
+            rw [hSumEq, Hres.map_smul, ← hw, Submonoid.smul_def, smul_smul]; rfl))
       show (↑hu.unit⁻¹ : Γ(Z₀S, Z₀S.basicOpen hp)) • (∑ j, (algebraMap A _ ((d : A) * a j))
         • H.res hWz (y j)) = z
       rw [key, ← mul_smul, hu.val_inv_mul, one_smul]

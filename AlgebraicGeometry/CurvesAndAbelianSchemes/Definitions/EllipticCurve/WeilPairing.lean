@@ -12,10 +12,10 @@ open Classical in
 noncomputable def placeIdeal (P : (W⁄K).Point) : Ideal (W⁄K).CoordinateRing :=
   if hP : P = 0 then ⊤ else (placeOf W K P hP).asIdeal
 
-theorem placeIdeal_zero : placeIdeal W K 0 = ⊤ := dif_pos rfl
+theorem placeIdeal_zero : placeIdeal W K 0 = ⊤ := dite_eq_left rfl
 
 theorem placeIdeal_of_ne_zero {P : (W⁄K).Point} (hP : P ≠ 0) :
-    placeIdeal W K P = (placeOf W K P hP).asIdeal := dif_neg hP
+    placeIdeal W K P = (placeOf W K P hP).asIdeal := dite_eq_right hP
 
 def fibSet (n : ℤ) (Q : (W⁄K).Point) : Set (W⁄K).Point := {P | n • P = Q}
 
@@ -28,7 +28,7 @@ noncomputable def fibIdeal (n : ℤ) (Q : (W⁄K).Point) : Ideal (W⁄K).Coordin
 
 theorem fibIdeal_eq {n : ℤ} {Q : (W⁄K).Point} (h : (fibSet W K n Q).Finite) :
     fibIdeal W K n Q = ∏ P ∈ h.toFinset, placeIdeal W K P := by
-  rw [fibIdeal, dif_pos h]
+  rw [fibIdeal, dite_eq_left h]
 
 open Classical in
 
@@ -37,7 +37,7 @@ noncomputable def weilNum (n : ℤ) (T : (W⁄K).Point) : (W⁄K).CoordinateRing
 
 theorem span_weilNum {n : ℤ} {T : (W⁄K).Point} (h : (fibIdeal W K n T).IsPrincipal) :
     Ideal.span {weilNum W K n T} = fibIdeal W K n T := by
-  rw [weilNum, dif_pos h]
+  rw [weilNum, dite_eq_left h]
   exact @Ideal.span_singleton_generator _ _ _ h
 
 noncomputable def weilFun (n : ℤ) (T : (W⁄K).Point) : (W⁄K).FunctionField :=
@@ -55,14 +55,14 @@ theorem transEquiv_weilFun [IsAlgClosed K] [W.IsElliptic] {n : ℤ} {S T : (W⁄
       algebraMap K (W⁄K).FunctionField (c : K) * weilFun W K n T) :
     transEquiv W K S (weilFun W K n T) =
       algebraMap K (W⁄K).FunctionField (weilPairing0 W K n S T : K) * weilFun W K n T := by
-  rw [weilPairing0, dif_pos h]
+  rw [weilPairing0, dite_eq_left h]
   exact h.choose_spec
 
 theorem weilPairing0_of_not [IsAlgClosed K] [W.IsElliptic] {n : ℤ} {S T : (W⁄K).Point}
     (h : ¬ ∃ c : Kˣ, transEquiv W K S (weilFun W K n T) =
       algebraMap K (W⁄K).FunctionField (c : K) * weilFun W K n T) :
     weilPairing0 W K n S T = 1 := by
-  rw [weilPairing0, dif_neg h]
+  rw [weilPairing0, dite_eq_right h]
 
 end WeilPairingDefs
 

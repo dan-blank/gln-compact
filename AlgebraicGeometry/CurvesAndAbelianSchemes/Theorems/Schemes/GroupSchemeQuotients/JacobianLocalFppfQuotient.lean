@@ -1,4 +1,3 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawKernel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.EndomorphismExtension
@@ -211,7 +210,7 @@ theorem solution
           (((CategoryTheory.Limits.pullback (i ≫ f) f).isoOfEq hU).hom ≫ (L.action i ∣_ W)) p p := by
   classical
   intro x
-  haveI : JacobsonSpace G := LocallyOfFiniteType.jacobsonSpace f
+  have : JacobsonSpace G := LocallyOfFiniteType.jacobsonSpace f
 
   obtain ⟨z, hzcl, hzc⟩ := nonempty_inter_closedPoints (Z := closure {x}) ⟨x, subset_closure rfl⟩ isClosed_closure.isLocallyClosed
   rw [mem_closedPoints_iff] at hzc
@@ -235,7 +234,7 @@ theorem solution
     rw [pointOfClosedPoint_apply]; exact huU
   have hxW : x ∈ rt L a ⁻¹ᵁ U := (specializes_iff_mem_closure.mpr hzcl).mem_open (rt L a ⁻¹ᵁ U).isOpen hzW
   obtain ⟨Y, p, hco, hfl, hlfp, hqc, hsj, hpb⟩ := hloc
-  haveI := hfl; haveI := hlfp; haveI := hqc; haveI := hsj
+  have := hfl; have := hlfp; have := hqc; have := hsj
   exact ⟨rt L a ⁻¹ᵁ U, hW, hxW, Y, (rt L a ∣_ U) ≫ p, transport L i a U hU hW p hco hpb⟩
 end S_GoodReductionJacobian_RelativeGroupLaw_forall_exists_opens_saturated_fppf_quotient_of_isAlgClosed
 end FermatProofs

@@ -1,14 +1,6 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModel.TopFormOrder
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.TopFormOrder.NeronTopFormMapComposition
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.PresheafExteriorPower
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.Determinant
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.KaehlerModule
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Differentials.TopDifferentialsAffineSections
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModel.WeakNeronModel
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionsTensor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModel.MinimalComponentReadings
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.GenericFibreOpenImmersion
@@ -16,13 +8,9 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Differentials.
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Morphisms.AffinePreimagePushout
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.UniformizerPrimeInStalk
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmoothRelativeDimension.OfGenericFibre
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Differentials.KaehlerAffineSections
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.StalkNormal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.TopFormOrder.NeronOrderComparison
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.TopFormOrder.NeronIntegralTopForms
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.TopFormOrder.NeronBasisTopFormGenerates
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.NeronModels.StalkIndexOneExtension
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.StalkNormalDiscreteValuation
 section
 namespace FermatProofs.TopFormSpanLocalizationAway
 
@@ -38,7 +26,7 @@ theorem orderEmbedding_fin_eq_id {d : ℕ} (f : Fin d ↪o Fin d) : (f : Fin d �
   have hs : Function.Surjective f := Finite.surjective_of_injective f.injective
   have h1 : Set.range (f : Fin d → Fin d) = Set.range (id : Fin d → Fin d) := by
     rw [Set.range_id, Set.range_eq_univ.mpr hs]
-  exact (f.strictMono.range_inj strictMono_id).mp h1
+  exact (f.strictMono.range_inj_of_wellFoundedLT strictMono_id).mp h1
 
 theorem exists_smul_ιMulti_and_smul_injective {A M : Type u} [CommRing A] [AddCommGroup M] [Module A M]
     (d : ℕ) (b : Module.Basis (Fin d) A M) :
@@ -80,16 +68,16 @@ theorem solution
       ∀ σ : ⋀[B']^d (Ω[B'⁄K]), Submodule.span B' {σ} = ⊤ →
         ∃ u : B'ˣ, σ = (u : B') • topFormMap R K B B' d (exteriorPower.ιMulti B d β) := by
   classical
-  letI instB := moduleAlong B B' (⋀[B']^d (Ω[B'⁄K]))
+  let instB := moduleAlong B B' (⋀[B']^d (Ω[B'⁄K]))
 
   have hM : Algebra.algebraMapSubmonoid B (Submonoid.powers ϖ) = Submonoid.powers (algebraMap R B ϖ) :=
     Submonoid.map_powers _ _
-  haveI : IsLocalization (Algebra.algebraMapSubmonoid B (Submonoid.powers ϖ)) B' := by
+  have : IsLocalization (Algebra.algebraMapSubmonoid B (Submonoid.powers ϖ)) B' := by
     rw [hM]; infer_instance
 
-  haveI : IsLocalizedModule (Submonoid.powers ϖ) ((KaehlerDifferential.map R K B B').restrictScalars R) :=
+  have : IsLocalizedModule (Submonoid.powers ϖ) ((KaehlerDifferential.map R K B B').restrictScalars R) :=
     KaehlerDifferential.isLocalizedModule R K B B' (Submonoid.powers ϖ)
-  haveI : IsLocalizedModule (Algebra.algebraMapSubmonoid B (Submonoid.powers ϖ))
+  have : IsLocalizedModule (Algebra.algebraMapSubmonoid B (Submonoid.powers ϖ))
       (KaehlerDifferential.map R K B B') :=
     IsLocalizedModule.of_restrictScalars (Submonoid.powers ϖ) _
 
@@ -168,8 +156,8 @@ theorem solution
   have hc0 : c ≠ 0 := by
     intro h; rw [h, mul_zero] at hbc; exact pow_ne_zero _ hπ0 hbc.symm
 
-  obtain ⟨i, b₀, hb₀, rfl⟩ := WfDvdMonoid.max_power_factor' hb0 hprime.not_unit
-  obtain ⟨j, c₀, hc₀, rfl⟩ := WfDvdMonoid.max_power_factor' hc0 hprime.not_unit
+  obtain ⟨i, b₀, hb₀, rfl⟩ := WfDvdMonoid.max_power_factor' hb0 hprime.not_isUnit
+  obtain ⟨j, c₀, hc₀, rfl⟩ := WfDvdMonoid.max_power_factor' hc0 hprime.not_isUnit
 
   have hkey : π ^ (i + j) * (b₀ * c₀) = π ^ (m + m') := by
     rw [← hbc]; ring
@@ -188,7 +176,7 @@ theorem solution
       rcases Nat.eq_zero_or_pos d with hd0 | hdpos
       · rw [hd0, pow_zero, one_mul] at h1; exact h1
       · exfalso
-        apply hprime.not_unit
+        apply hprime.not_isUnit
         exact isUnit_of_dvd_one (Dvd.dvd.trans (dvd_pow_self π hdpos.ne') (Dvd.intro _ h1))
   refine ⟨(i : ℤ) - (m : ℤ), Units.mkOfMulEqOne b₀ c₀ hunit, ?_⟩
   rw [Units.val_mkOfMulEqOne]
@@ -254,7 +242,7 @@ theorem topFormMap_ιMulti (R' K' O F : Type u) [CommRing R'] [CommRing K'] [Alg
     [IsScalarTower R' O F] [IsScalarTower R' K' F] (n : ℕ) (v : Fin n → Ω[O⁄R']) :
     topFormMap R' K' O F n (exteriorPower.ιMulti O n v) =
       exteriorPower.ιMulti F n (fun i => KaehlerDifferential.map R' K' O F (v i)) := by
-  letI := moduleAlong O F (⋀[F]^n (Ω[F⁄K']))
+  let := moduleAlong O F (⋀[F]^n (Ω[F⁄K']))
   show exteriorPower.alternatingMapLinearEquiv (ιMultiAlong R' K' O F n) (exteriorPower.ιMulti O n v) = _
   rw [exteriorPower.alternatingMapLinearEquiv_apply_ιMulti]
   rfl
@@ -280,7 +268,7 @@ theorem solution
             topFormMap R K O F d (exteriorPower.ιMulti O d b') := by
   classical
 
-  haveI hloc : IsLocalizedModule M (KaehlerDifferential.map R R B O) :=
+  have hloc : IsLocalizedModule M (KaehlerDifferential.map R R B O) :=
     KaehlerDifferential.isLocalizedModule_map R B O M
   let b' : Module.Basis (Fin d) O (Ω[O⁄R]) := β.ofIsLocalizedModule O M (KaehlerDifferential.map R R B O)
   have hb' : ∀ i, b' i = KaehlerDifferential.map R R B O (β i) := fun i =>
@@ -340,9 +328,9 @@ theorem solution
   refine ⟨b', w, n, hb', ?_⟩
 
   intro F _ _ _ _ _ _ _ _ _ _ _ _
-  letI := moduleAlong B' F (⋀[F]^d (Ω[F⁄K]))
-  letI := moduleAlong O F (⋀[F]^d (Ω[F⁄K]))
-  letI := moduleAlong B B' (⋀[B']^d (Ω[B'⁄K]))
+  let := moduleAlong B' F (⋀[F]^d (Ω[F⁄K]))
+  let := moduleAlong O F (⋀[F]^d (Ω[F⁄K]))
+  let := moduleAlong B B' (⋀[B']^d (Ω[B'⁄K]))
 
   have hϖF : algebraMap O F (algebraMap R O ϖ) = algebraMap K F (algebraMap R K ϖ) := by
     rw [← IsScalarTower.algebraMap_apply, ← IsScalarTower.algebraMap_apply]
@@ -572,7 +560,7 @@ theorem topFormMap_ιMulti (R' K' O F : Type u) [CommRing R'] [CommRing K'] [Alg
     [IsScalarTower R' O F] [IsScalarTower R' K' F] (n : ℕ) (v : Fin n → Ω[O⁄R']) :
     NeronModelInfra.TopFormOrder.topFormMap R' K' O F n (exteriorPower.ιMulti O n v) =
       exteriorPower.ιMulti F n (fun i => KaehlerDifferential.map R' K' O F (v i)) := by
-  letI := NeronModelInfra.TopFormOrder.moduleAlong O F (⋀[F]^n (Ω[F⁄K']))
+  let := NeronModelInfra.TopFormOrder.moduleAlong O F (⋀[F]^n (Ω[F⁄K']))
   show exteriorPower.alternatingMapLinearEquiv (NeronModelInfra.TopFormOrder.ιMultiAlong R' K' O F n)
     (exteriorPower.ιMulti O n v) = _
   rw [exteriorPower.alternatingMapLinearEquiv_apply_ιMulti]
@@ -589,8 +577,8 @@ lemma pmap_eq_map :
       (w : Ω[(X.presheaf.obj (op W))⁄A]),
       pmap f h w = KaehlerDifferential.map A A (X.presheaf.obj (op W)) (X.presheaf.obj (op W')) w := by
   intro _ w
-  letI := f.sectionsAlgebra W; letI := f.sectionsAlgebra W'
-  letI : Algebra (X.presheaf.obj (op W)) (X.presheaf.obj (op W')) := (X.presheaf.map (homOfLE h).op).hom.toAlgebra
+  let := f.sectionsAlgebra W; let := f.sectionsAlgebra W'
+  let : Algebra (X.presheaf.obj (op W)) (X.presheaf.obj (op W')) := (X.presheaf.map (homOfLE h).op).hom.toAlgebra
   have hw : w ∈ Submodule.span (X.presheaf.obj (op W)) (Set.range (KaehlerDifferential.D A (X.presheaf.obj (op W)))) := by
     rw [KaehlerDifferential.span_range_derivation]; trivial
   induction hw using Submodule.span_induction with
@@ -616,9 +604,9 @@ lemma exteriorRes_eq_topFormMap :
       (s : ⋀[X.presheaf.obj (op W)]^d (f.kaehlerPresheaf.obj (op W))),
       emap f d h s = NeronModelInfra.TopFormOrder.topFormMap A A (X.presheaf.obj (op W)) (X.presheaf.obj (op W')) d s := by
   intro _ s
-  letI := f.sectionsAlgebra W; letI := f.sectionsAlgebra W'
-  letI : Algebra (X.presheaf.obj (op W)) (X.presheaf.obj (op W')) := (X.presheaf.map (homOfLE h).op).hom.toAlgebra
-  letI := NeronModelInfra.TopFormOrder.moduleAlong (X.presheaf.obj (op W)) (X.presheaf.obj (op W'))
+  let := f.sectionsAlgebra W; let := f.sectionsAlgebra W'
+  let : Algebra (X.presheaf.obj (op W)) (X.presheaf.obj (op W')) := (X.presheaf.map (homOfLE h).op).hom.toAlgebra
+  let := NeronModelInfra.TopFormOrder.moduleAlong (X.presheaf.obj (op W)) (X.presheaf.obj (op W'))
     (⋀[X.presheaf.obj (op W')]^d (Ω[(X.presheaf.obj (op W'))⁄A]))
   have hs : s ∈ Submodule.span (X.presheaf.obj (op W))
       (Set.range (exteriorPower.ιMulti (X.presheaf.obj (op W)) d (M := (f.kaehlerPresheaf.obj (op W) : Type u)))) := by
@@ -629,7 +617,6 @@ lemma exteriorRes_eq_topFormMap :
       rw [exteriorRes_exteriorProduct]
       erw [topFormMap_ιMulti]
       congr 1
-      all_goals (funext k; exact pmap_eq_map f h (m k))
   | zero =>
       have e0 : emap f d h 0 = 0 := map_zero ((preK f d).map (homOfLE h).op).hom
       rw [e0]
@@ -714,13 +701,13 @@ theorem isScalarTower_sections {A : Type u} [CommRing A] {X : Scheme.{u}} (f : X
     letI := f.sectionsAlgebra U; letI := f.sectionsAlgebra W
     letI : Algebra Γ(X, U) Γ(X, W) := (X.presheaf.map (homOfLE h).op).hom.toAlgebra
     IsScalarTower A Γ(X, U) Γ(X, W) := by
-  letI := f.sectionsAlgebra U; letI := f.sectionsAlgebra W
-  letI : Algebra Γ(X, U) Γ(X, W) := (X.presheaf.map (homOfLE h).op).hom.toAlgebra
+  let := f.sectionsAlgebra U; let := f.sectionsAlgebra W
+  let : Algebra Γ(X, U) Γ(X, W) := (X.presheaf.map (homOfLE h).op).hom.toAlgebra
   refine IsScalarTower.of_algebraMap_eq' ?_
   have hnat := f.constToPresheaf.naturality (homOfLE h).op
 
   have := congrArg (fun g => CommRingCat.Hom.hom g) hnat
-  simp only [Functor.const_obj_map, Category.id_comp, CommRingCat.hom_comp] at this
+  simp only [Functor.const_obj_map, CommRingCat.hom_comp] at this
   exact this
 
 end TopFormChartCompatibility
@@ -742,7 +729,7 @@ theorem solution
     letI := g.sectionsAlgebra U₁; letI := g.sectionsAlgebra U₂
     NeronModelInfra.TopFormOrder.topFormMap K K Γ(X, U₁) F d ω₁ =
       NeronModelInfra.TopFormOrder.topFormMap K K Γ(X, U₂) F d ω₂ := by
-  letI i₁ := g.sectionsAlgebra U₁; letI i₂ := g.sectionsAlgebra U₂
+  let i₁ := g.sectionsAlgebra U₁; let i₂ := g.sectionsAlgebra U₂
 
   set x : Spec (CommRingCat.of F) ⟶ X := Spec.map (CommRingCat.ofHom (algebraMap Γ(X, U₁) F)) ≫ hU₁.fromSpec
     with hxdef
@@ -772,15 +759,15 @@ theorem solution
     rw [← hx, ← hψ, CommRingCat.ofHom_comp, Spec.map_comp, Category.assoc, CommRingCat.ofHom_hom,
       hU₂.map_fromSpec hW]
 
-  letI iW := g.sectionsAlgebra W
-  letI a₁ : Algebra Γ(X, U₁) Γ(X, W) := (X.presheaf.map (homOfLE hW₁).op).hom.toAlgebra
-  letI a₂ : Algebra Γ(X, U₂) Γ(X, W) := (X.presheaf.map (homOfLE hW₂).op).hom.toAlgebra
-  letI aF : Algebra Γ(X, W) F := ψ.toAlgebra
-  haveI t₁ : IsScalarTower K Γ(X, U₁) Γ(X, W) := TopFormChartCompatibility.isScalarTower_sections g hW₁
-  haveI t₂ : IsScalarTower K Γ(X, U₂) Γ(X, W) := TopFormChartCompatibility.isScalarTower_sections g hW₂
-  haveI s₁ : IsScalarTower Γ(X, U₁) Γ(X, W) F := IsScalarTower.of_algebraMap_eq' hfac₁
-  haveI s₂ : IsScalarTower Γ(X, U₂) Γ(X, W) F := IsScalarTower.of_algebraMap_eq' hfac₂
-  haveI sK : IsScalarTower K Γ(X, W) F := IsScalarTower.of_algebraMap_eq' (by
+  let iW := g.sectionsAlgebra W
+  let a₁ : Algebra Γ(X, U₁) Γ(X, W) := (X.presheaf.map (homOfLE hW₁).op).hom.toAlgebra
+  let a₂ : Algebra Γ(X, U₂) Γ(X, W) := (X.presheaf.map (homOfLE hW₂).op).hom.toAlgebra
+  let aF : Algebra Γ(X, W) F := ψ.toAlgebra
+  have t₁ : IsScalarTower K Γ(X, U₁) Γ(X, W) := TopFormChartCompatibility.isScalarTower_sections g hW₁
+  have t₂ : IsScalarTower K Γ(X, U₂) Γ(X, W) := TopFormChartCompatibility.isScalarTower_sections g hW₂
+  have s₁ : IsScalarTower Γ(X, U₁) Γ(X, W) F := IsScalarTower.of_algebraMap_eq' hfac₁
+  have s₂ : IsScalarTower Γ(X, U₂) Γ(X, W) F := IsScalarTower.of_algebraMap_eq' hfac₂
+  have sK : IsScalarTower K Γ(X, W) F := IsScalarTower.of_algebraMap_eq' (by
     rw [IsScalarTower.algebraMap_eq K Γ(X, U₁) F, IsScalarTower.algebraMap_eq Γ(X, U₁) Γ(X, W) F,
       IsScalarTower.algebraMap_eq K Γ(X, U₁) Γ(X, W), RingHom.comp_assoc])
 
@@ -883,8 +870,8 @@ theorem smoothOfRelativeDimension_genericFibre_of_chart
 theorem isDomain_stalk_of_smooth {R : Type u} [CommRing R] [IsDomain R] [IsIntegrallyClosed R]
     {Y : Scheme.{u}} (f : Y ⟶ Spec (CommRingCat.of R)) [Smooth f] (y : Y) : IsDomain (Y.presheaf.stalk y) := by
   let e : Γ(Spec (CommRingCat.of R), ⊤) ≃+* R := (Scheme.ΓSpecIso (CommRingCat.of R)).commRingCatIsoToRingEquiv
-  haveI : IsDomain Γ(Spec (CommRingCat.of R), ⊤) := MulEquiv.isDomain R e.toMulEquiv
-  haveI : IsIntegrallyClosed Γ(Spec (CommRingCat.of R), ⊤) := IsIntegrallyClosed.of_equiv e.symm
+  have : IsDomain Γ(Spec (CommRingCat.of R), ⊤) := MulEquiv.isDomain R e.toMulEquiv
+  have : IsIntegrallyClosed Γ(Spec (CommRingCat.of R), ⊤) := IsIntegrallyClosed.of_equiv e.symm
   exact (AlgebraicGeometry.Smooth.isDomain_and_isIntegrallyClosed_stalk f y).1
 
 theorem exists_omegaU {K : Type u} [Field K] {XK : Scheme.{u}} (gK : XK ⟶ Spec (CommRingCat.of K)) (d : ℕ)
@@ -943,14 +930,14 @@ theorem solution
   classical
 
   have hirr : Irreducible ϖ := (IsDiscreteValuationRing.irreducible_iff_uniformizer ϖ).mpr hϖ
-  haveI : IsLocalization.Away ϖ K := NeronModelInfra.isLocalizationAway_of_irreducible K hirr
-  haveI : IsOpenImmersion T.e.1 := T.isOpenImmersion
-  haveI : Smooth T.f := T.smooth
-  haveI : LocallyOfFiniteType T.f := T.locallyOfFiniteType
-  haveI := smoothOfRelativeDimension_genericFibre_of_chart K gK d T.f T.e
-  haveI : SmoothOfRelativeDimension d T.f := AlgebraicGeometry.smoothOfRelativeDimension_of_smooth_of_genericFibre K T.f d
-  haveI : IsLocallyNoetherian T.Y := LocallyOfFiniteType.isLocallyNoetherian T.f
-  haveI : IsDomain (T.Y.presheaf.stalk y₁) := isDomain_stalk_of_smooth T.f y₁
+  have : IsLocalization.Away ϖ K := NeronModelInfra.isLocalizationAway_of_irreducible K hirr
+  have : IsOpenImmersion T.e.1 := T.isOpenImmersion
+  have : Smooth T.f := T.smooth
+  have : LocallyOfFiniteType T.f := T.locallyOfFiniteType
+  have := smoothOfRelativeDimension_genericFibre_of_chart K gK d T.f T.e
+  have : SmoothOfRelativeDimension d T.f := AlgebraicGeometry.smoothOfRelativeDimension_of_smooth_of_genericFibre K T.f d
+  have : IsLocallyNoetherian T.Y := LocallyOfFiniteType.isLocallyNoetherian T.f
+  have : IsDomain (T.Y.presheaf.stalk y₁) := isDomain_stalk_of_smooth T.f y₁
   obtain ⟨hϖ0, hϖp⟩ := AlgebraicGeometry.Smooth.algebraMap_stalk_ne_zero_and_isPrime_span_of_apply_eq_closedPoint
     ϖ hϖ T.f y₁ hy₁ halg₁
 
@@ -964,7 +951,7 @@ theorem solution
   have hβ₀ := hbasis W hWU₀ hW
   cases hβ₀ with
   | intro β₀ _ =>
-  letI algRW : Algebra R Γ(T.Y, W) := T.f.sectionsAlgebra W
+  let algRW : Algebra R Γ(T.Y, W) := T.f.sectionsAlgebra W
   let β : Module.Basis (Fin d) Γ(T.Y, W) (T.f.kaehlerPresheaf.obj (op W)) := basisKaehlerPresheaf T.f d hW β₀
 
   let fstT := pullback.fst T.f (specGenericFibreInclusion R K)
@@ -977,18 +964,18 @@ theorem solution
   let U₂ : XK.Opens := T.e.1 ''ᵁ WK
   have hU₂ : IsAffineOpen U₂ := hWK.image_of_isOpenImmersion T.e.1
 
-  letI algKB' : Algebra K Γ(XK, U₂) := gK.sectionsAlgebra U₂
+  let algKB' : Algebra K Γ(XK, U₂) := gK.sectionsAlgebra U₂
   let eApp : Γ(XK, U₂) ≅ Γ(pullback T.f (specGenericFibreInclusion R K), WK) := T.e.1.appIso WK
-  letI algBB' : Algebra Γ(T.Y, W) Γ(XK, U₂) := ((fstT.appLE W WK le_rfl) ≫ eApp.inv).hom.toAlgebra
-  letI algRB' : Algebra R Γ(XK, U₂) := ((algebraMap K Γ(XK, U₂)).comp (algebraMap R K)).toAlgebra
-  haveI towRKB' : IsScalarTower R K Γ(XK, U₂) := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  let algBB' : Algebra Γ(T.Y, W) Γ(XK, U₂) := ((fstT.appLE W WK le_rfl) ≫ eApp.inv).hom.toAlgebra
+  let algRB' : Algebra R Γ(XK, U₂) := ((algebraMap K Γ(XK, U₂)).comp (algebraMap R K)).toAlgebra
+  have towRKB' : IsScalarTower R K Γ(XK, U₂) := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
 
-  letI obj46 : Algebra K Γ(pullback T.f (specGenericFibreInclusion R K), WK) := sndT.sectionsAlgebra WK
-  letI obj44 : Algebra Γ(T.Y, W) Γ(pullback T.f (specGenericFibreInclusion R K), WK) :=
+  let obj46 : Algebra K Γ(pullback T.f (specGenericFibreInclusion R K), WK) := sndT.sectionsAlgebra WK
+  let obj44 : Algebra Γ(T.Y, W) Γ(pullback T.f (specGenericFibreInclusion R K), WK) :=
     (fstT.appLE W WK le_rfl).hom.toAlgebra
-  letI obj47 : Algebra R Γ(pullback T.f (specGenericFibreInclusion R K), WK) :=
+  let obj47 : Algebra R Γ(pullback T.f (specGenericFibreInclusion R K), WK) :=
     ((algebraMap K Γ(pullback T.f (specGenericFibreInclusion R K), WK)).comp (algebraMap R K)).toAlgebra
-  haveI towRKWK : IsScalarTower R K Γ(pullback T.f (specGenericFibreInclusion R K), WK) :=
+  have towRKWK : IsScalarTower R K Γ(pullback T.f (specGenericFibreInclusion R K), WK) :=
     IsScalarTower.of_algebraMap_eq (fun _ => rfl)
 
   have hRW : algebraMap R Γ(T.Y, W) = ((Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫ T.f.appLE ⊤ W le_top).hom := rfl
@@ -1009,7 +996,7 @@ theorem solution
     erw [Scheme.Hom.appLE_comp_appLE]
     congr 1
     exact pullback.condition
-  haveI towRBWK : IsScalarTower R Γ(T.Y, W) Γ(pullback T.f (specGenericFibreInclusion R K), WK) :=
+  have towRBWK : IsScalarTower R Γ(T.Y, W) Γ(pullback T.f (specGenericFibreInclusion R K), WK) :=
     IsScalarTower.of_algebraMap_eq' hcompWK.symm
 
   have hKU₂ : algebraMap K Γ(XK, U₂) = ((Scheme.ΓSpecIso (CommRingCat.of K)).inv ≫ gK.appLE ⊤ U₂ le_top).hom := rfl
@@ -1019,7 +1006,7 @@ theorem solution
     rw [Scheme.Hom.appIso_hom', Scheme.Hom.appLE_comp_appLE]
     have h2 : T.e.1 ≫ gK = sndT := T.e.2
     simp only [h2]
-  haveI towRBB' : IsScalarTower R Γ(T.Y, W) Γ(XK, U₂) := by
+  have towRBB' : IsScalarTower R Γ(T.Y, W) Γ(XK, U₂) := by
     refine IsScalarTower.of_algebraMap_eq' ?_
     change (algebraMap K Γ(XK, U₂)).comp (algebraMap R K) =
       (eApp.inv.hom.comp (algebraMap Γ(T.Y, W) Γ(pullback T.f (specGenericFibreInclusion R K), WK))).comp
@@ -1034,9 +1021,9 @@ theorem solution
     (Algebra.isLocalization_iff_isPushout (Submonoid.powers ϖ) K).mpr hpo.symm
   let eAlg : Γ(pullback T.f (specGenericFibreInclusion R K), WK) ≃ₐ[Γ(T.Y, W)] Γ(XK, U₂) :=
     AlgEquiv.ofRingEquiv (f := eApp.symm.commRingCatIsoToRingEquiv) (fun x => rfl)
-  haveI : IsLocalization (Algebra.algebraMapSubmonoid Γ(T.Y, W) (Submonoid.powers ϖ)) Γ(XK, U₂) :=
+  have : IsLocalization (Algebra.algebraMapSubmonoid Γ(T.Y, W) (Submonoid.powers ϖ)) Γ(XK, U₂) :=
     IsLocalization.isLocalization_of_algEquiv _ eAlg
-  haveI hAway : IsLocalization.Away (algebraMap R Γ(T.Y, W) ϖ) Γ(XK, U₂) := by
+  have hAway : IsLocalization.Away (algebraMap R Γ(T.Y, W) ϖ) Γ(XK, U₂) := by
     have hsub : Algebra.algebraMapSubmonoid Γ(T.Y, W) (Submonoid.powers ϖ) =
         Submonoid.powers (algebraMap R Γ(T.Y, W) ϖ) := Submonoid.map_powers _ _
     unfold IsLocalization.Away
@@ -1053,8 +1040,8 @@ theorem solution
     rw [Submodule.mem_span_singleton]
     exact ⟨g, hg⟩
 
-  letI algWO : Algebra Γ(T.Y, W) (T.Y.presheaf.stalk y₁) := (T.Y.presheaf.germ W y₁ hyW).hom.toAlgebra
-  haveI hlocO : IsLocalization.AtPrime (T.Y.presheaf.stalk y₁) (hW.primeIdealOf ⟨y₁, hyW⟩).asIdeal :=
+  let algWO : Algebra Γ(T.Y, W) (T.Y.presheaf.stalk y₁) := (T.Y.presheaf.germ W y₁ hyW).hom.toAlgebra
+  have hlocO : IsLocalization.AtPrime (T.Y.presheaf.stalk y₁) (hW.primeIdealOf ⟨y₁, hyW⟩).asIdeal :=
     hW.isLocalization_stalk ⟨y₁, hyW⟩
   have htowO : (algebraMap Γ(T.Y, W) (T.Y.presheaf.stalk y₁)).comp (algebraMap R Γ(T.Y, W)) =
       algebraMap R (T.Y.presheaf.stalk y₁) := by
@@ -1070,7 +1057,7 @@ theorem solution
         exact IsAffineOpen.SpecMap_appLE_fromSpec T.f (isAffineOpen_top _) hW le_top
       rw [h2, ← Category.assoc, specMap_germ_comp_fromSpec hW y₁ hyW]
     exact congrArg CommRingCat.Hom.hom (Spec.map_injective h1)
-  haveI : IsScalarTower R Γ(T.Y, W) (T.Y.presheaf.stalk y₁) := IsScalarTower.of_algebraMap_eq' htowO.symm
+  have : IsScalarTower R Γ(T.Y, W) (T.Y.presheaf.stalk y₁) := IsScalarTower.of_algebraMap_eq' htowO.symm
 
   have hcore := NeronModelInfra.TopFormOrder.exists_basis_units_int_forall_topFormMap_eq_mul_zpow_smul_of_span_singleton_eq_top
     R K Γ(T.Y, W) Γ(XK, U₂) (T.Y.presheaf.stalk y₁) ϖ d β ωU₂ hspan
@@ -1101,7 +1088,7 @@ theorem solution
   have hxU_fac : xU ≫ U₂.ι = pG.1 ≫ T.e.1 := IsOpenImmersion.lift_fac _ _ _
   let φ : Γ(XK, U₂) ⟶ CommRingCat.of F := Spec.homEquiv (xU ≫ hU₂.isoSpec.hom)
   have hφ : Spec.map φ = xU ≫ hU₂.isoSpec.hom := Spec.homEquiv.symm_apply_apply (xU ≫ hU₂.isoSpec.hom)
-  letI algB'F : Algebra Γ(XK, U₂) F := φ.hom.toAlgebra
+  let algB'F : Algebra Γ(XK, U₂) F := φ.hom.toAlgebra
   have hφ' : CommRingCat.ofHom (algebraMap Γ(XK, U₂) F) = φ := rfl
   have hx₂ : Spec.map (CommRingCat.ofHom (algebraMap Γ(XK, U₂) F)) ≫ hU₂.fromSpec = pG.1 ≫ T.e.1 := by
     rw [hφ', hφ, Category.assoc, ← IsAffineOpen.isoSpec_inv_ι, Iso.hom_inv_id_assoc, hxU_fac]
@@ -1120,12 +1107,12 @@ theorem solution
     rw [hKU₂]
     simp only [CommRingCat.hom_comp, CommRingCat.hom_ofHom] at h
     exact h
-  haveI towKB'F : IsScalarTower K Γ(XK, U₂) F := IsScalarTower.of_algebraMap_eq' ecompK.symm
+  have towKB'F : IsScalarTower K Γ(XK, U₂) F := IsScalarTower.of_algebraMap_eq' ecompK.symm
 
-  letI algWF : Algebra Γ(T.Y, W) F :=
+  let algWF : Algebra Γ(T.Y, W) F :=
     ((algebraMap (T.Y.presheaf.stalk y₁) F).comp (algebraMap Γ(T.Y, W) (T.Y.presheaf.stalk y₁))).toAlgebra
-  haveI : IsScalarTower Γ(T.Y, W) (T.Y.presheaf.stalk y₁) F := IsScalarTower.of_algebraMap_eq' rfl
-  haveI : IsScalarTower R Γ(T.Y, W) F := by
+  have : IsScalarTower Γ(T.Y, W) (T.Y.presheaf.stalk y₁) F := IsScalarTower.of_algebraMap_eq' rfl
+  have : IsScalarTower R Γ(T.Y, W) F := by
     refine IsScalarTower.of_algebraMap_eq' ?_
     change algebraMap R F = ((algebraMap (T.Y.presheaf.stalk y₁) F).comp
       (algebraMap Γ(T.Y, W) (T.Y.presheaf.stalk y₁))).comp (algebraMap R Γ(T.Y, W))
@@ -1149,7 +1136,7 @@ theorem solution
       rw [hSpecApp, ← hφ', hx₂]
     rw [← h3]
     simp only [Category.assoc]
-  haveI : IsScalarTower Γ(T.Y, W) Γ(XK, U₂) F := IsScalarTower.of_algebraMap_eq' keyW.symm
+  have : IsScalarTower Γ(T.Y, W) Γ(XK, U₂) F := IsScalarTower.of_algebraMap_eq' keyW.symm
 
   have hmain := hF F
   rw [← hmain]
@@ -1216,14 +1203,14 @@ theorem solution
     IsLocalization.AtPrime ↑(X.presheaf.stalk y)
       (Ideal.comap (X.presheaf.stalkSpecializes h).hom (IsLocalRing.maximalIdeal ↑(X.presheaf.stalk y))) := by
   classical
-  letI instA : Algebra ↑(X.presheaf.stalk x) ↑(X.presheaf.stalk y) := (X.presheaf.stalkSpecializes h).hom.toAlgebra
+  let instA : Algebra ↑(X.presheaf.stalk x) ↑(X.presheaf.stalk y) := (X.presheaf.stalkSpecializes h).hom.toAlgebra
   have halg : ∀ a, algebraMap ↑(X.presheaf.stalk x) ↑(X.presheaf.stalk y) a = (X.presheaf.stalkSpecializes h).hom a := fun a => rfl
 
   obtain ⟨_, ⟨U, hU, rfl⟩, hxU, -⟩ := X.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ x) isOpen_univ
   have hyU : y ∈ U := h.mem_open U.2 hxU
 
-  letI algX := TopCat.Presheaf.algebra_section_stalk X.presheaf (⟨x, hxU⟩ : U)
-  letI algY := TopCat.Presheaf.algebra_section_stalk X.presheaf (⟨y, hyU⟩ : U)
+  let algX := TopCat.Presheaf.algebra_section_stalk X.presheaf (⟨x, hxU⟩ : U)
+  let algY := TopCat.Presheaf.algebra_section_stalk X.presheaf (⟨y, hyU⟩ : U)
   have hLx := hU.isLocalization_stalk ⟨x, hxU⟩
   have halgX : ∀ r, algebraMap ↑(X.presheaf.obj (Opposite.op U)) ↑(X.presheaf.stalk x) r = (X.presheaf.germ U x hxU).hom r := fun r => rfl
   have halgY : ∀ r, algebraMap ↑(X.presheaf.obj (Opposite.op U)) ↑(X.presheaf.stalk y) r = (X.presheaf.germ U y hyU).hom r := fun r => rfl
@@ -1361,31 +1348,31 @@ theorem solution
     m = T.n := by
   classical
 
-  letI algRO : Algebra R (T.Y.presheaf.stalk T.y) := T.algebra
-  letI algKF : Algebra K (FractionRing (T.Y.presheaf.stalk T.y)) := T.algebraK
-  haveI towRKF : IsScalarTower R K (FractionRing (T.Y.presheaf.stalk T.y)) := T.isScalarTower
+  let algRO : Algebra R (T.Y.presheaf.stalk T.y) := T.algebra
+  let algKF : Algebra K (FractionRing (T.Y.presheaf.stalk T.y)) := T.algebraK
+  have towRKF : IsScalarTower R K (FractionRing (T.Y.presheaf.stalk T.y)) := T.isScalarTower
 
-  letI algO₁O : Algebra (T.Y.presheaf.stalk y₁) (T.Y.presheaf.stalk T.y) :=
+  let algO₁O : Algebra (T.Y.presheaf.stalk y₁) (T.Y.presheaf.stalk T.y) :=
     (T.Y.presheaf.stalkSpecializes hgen).hom.toAlgebra
   have hcomp := StalkSpecializesAlgebraMap.comp_algebraMap_eq_of_specializes T.f hgen halg₁ T.halg
-  haveI towRO₁O : IsScalarTower R (T.Y.presheaf.stalk y₁) (T.Y.presheaf.stalk T.y) :=
+  have towRO₁O : IsScalarTower R (T.Y.presheaf.stalk y₁) (T.Y.presheaf.stalk T.y) :=
     IsScalarTower.of_algebraMap_eq' hcomp.symm
 
-  haveI towO₁OF : IsScalarTower (T.Y.presheaf.stalk y₁) (T.Y.presheaf.stalk T.y)
+  have towO₁OF : IsScalarTower (T.Y.presheaf.stalk y₁) (T.Y.presheaf.stalk T.y)
       (FractionRing (T.Y.presheaf.stalk T.y)) := inferInstance
-  haveI towRO₁F : IsScalarTower R (T.Y.presheaf.stalk y₁) (FractionRing (T.Y.presheaf.stalk T.y)) := by
+  have towRO₁F : IsScalarTower R (T.Y.presheaf.stalk y₁) (FractionRing (T.Y.presheaf.stalk T.y)) := by
     refine IsScalarTower.of_algebraMap_eq fun r => ?_
     rw [IsScalarTower.algebraMap_apply (T.Y.presheaf.stalk y₁) (T.Y.presheaf.stalk T.y)
         (FractionRing (T.Y.presheaf.stalk T.y)),
       IsScalarTower.algebraMap_apply R (T.Y.presheaf.stalk T.y) (FractionRing (T.Y.presheaf.stalk T.y)),
       ← IsScalarTower.algebraMap_apply R (T.Y.presheaf.stalk y₁) (T.Y.presheaf.stalk T.y)]
 
-  haveI hdom₁ : IsDomain (T.Y.presheaf.stalk y₁) :=
+  have hdom₁ : IsDomain (T.Y.presheaf.stalk y₁) :=
     (AlgebraicGeometry.Smooth.isDomain_and_isIntegrallyClosed_stalk_of_isDiscreteValuationRing R T.f y₁).1
-  haveI hlocO := AlgebraicGeometry.Scheme.isLocalization_atPrime_stalk_of_specializes (X := T.Y) hgen
+  have hlocO := AlgebraicGeometry.Scheme.isLocalization_atPrime_stalk_of_specializes (X := T.Y) hgen
   let P : Ideal (T.Y.presheaf.stalk y₁) :=
     Ideal.comap (T.Y.presheaf.stalkSpecializes hgen).hom (IsLocalRing.maximalIdeal (T.Y.presheaf.stalk T.y))
-  haveI hfrac₁ : IsFractionRing (T.Y.presheaf.stalk y₁) (FractionRing (T.Y.presheaf.stalk T.y)) := by
+  have hfrac₁ : IsFractionRing (T.Y.presheaf.stalk y₁) (FractionRing (T.Y.presheaf.stalk T.y)) := by
     have h1 := IsLocalization.localization_localization_isLocalization_of_has_all_units
       (R := T.Y.presheaf.stalk y₁) P.primeCompl (S := T.Y.presheaf.stalk T.y)
       (nonZeroDivisors (T.Y.presheaf.stalk T.y)) (FractionRing (T.Y.presheaf.stalk T.y))
@@ -1417,9 +1404,9 @@ theorem solution
       congr 1
       exact Scheme.SpecMap_stalkSpecializes_fromSpecStalk hgen
     · rw [NeronModelInfra.pointGenericFibre_coe_comp_snd, NeronModelInfra.pointGenericFibre_coe_comp_snd]
-  letI algUF : Algebra Γ(XK, T.U) (FractionRing (T.Y.presheaf.stalk T.y)) := T.algebraU
-  letI algKU : Algebra K Γ(XK, T.U) := gK.sectionsAlgebra T.U
-  haveI towKUF : IsScalarTower K Γ(XK, T.U) (FractionRing (T.Y.presheaf.stalk T.y)) := T.isScalarTowerU
+  let algUF : Algebra Γ(XK, T.U) (FractionRing (T.Y.presheaf.stalk T.y)) := T.algebraU
+  let algKU : Algebra K Γ(XK, T.U) := gK.sectionsAlgebra T.U
+  have towKUF : IsScalarTower K Γ(XK, T.U) (FractionRing (T.Y.presheaf.stalk T.y)) := T.isScalarTowerU
   have hx₁ : Spec.map (CommRingCat.ofHom (algebraMap Γ(XK, T.U) (FractionRing (T.Y.presheaf.stalk T.y)))) ≫
       T.hU.fromSpec =
       (NeronModelInfra.schemeHomOverComp
@@ -1442,7 +1429,7 @@ theorem solution
       ϖ hϖ hidx.map_maximalIdeal d b' T.b m w _ hσ
 
   have hbij : Function.Bijective (KaehlerDifferential.mapBaseChange R (T.Y.presheaf.stalk y₁) (T.Y.presheaf.stalk T.y)) := by
-    haveI : IsLocalizedModule P.primeCompl
+    have : IsLocalizedModule P.primeCompl
         (KaehlerDifferential.map R R (T.Y.presheaf.stalk y₁) (T.Y.presheaf.stalk T.y)) :=
       KaehlerDifferential.isLocalizedModule_map R (T.Y.presheaf.stalk y₁) (T.Y.presheaf.stalk T.y) P.primeCompl
     have hbc := IsLocalizedModule.isBaseChange P.primeCompl (T.Y.presheaf.stalk T.y)

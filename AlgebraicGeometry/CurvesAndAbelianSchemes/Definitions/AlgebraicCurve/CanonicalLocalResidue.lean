@@ -1,7 +1,4 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.LocalResidue
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.IsCurveOver
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.DivisorPushforwardPullback
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.PlaceCompletion
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.WeilOfKaehler
 
@@ -242,8 +239,8 @@ theorem uniformizer_mem : v.uniformizer ∈ v.toValuationSubring :=
 def simplePoleSubmodule : Submodule K F where
   carrier := {f | v.uniformizer * f ∈ v.toValuationSubring}
   add_mem' {f g} hf hg := by
-    simpa only [Set.mem_setOf_eq, mul_add] using add_mem hf hg
-  zero_mem' := by simpa only [Set.mem_setOf_eq, mul_zero] using zero_mem _
+    simpa only [Set.mem_ofPred_eq, mul_add] using add_mem hf hg
+  zero_mem' := by simpa only [Set.mem_ofPred_eq, mul_zero] using zero_mem _
   smul_mem' c f hf := by
     show v.uniformizer * (c • f) ∈ v.toValuationSubring
     rw [Algebra.smul_def, mul_left_comm]
@@ -340,8 +337,8 @@ variable (v : Place K F)
 def poleSubmodule (n : ℕ) : Submodule K F where
   carrier := {f | v.uniformizer ^ n * f ∈ v.toValuationSubring}
   add_mem' {f g} hf hg := by
-    simpa only [Set.mem_setOf_eq, mul_add] using add_mem hf hg
-  zero_mem' := by simpa only [Set.mem_setOf_eq, mul_zero] using zero_mem _
+    simpa only [Set.mem_ofPred_eq, mul_add] using add_mem hf hg
+  zero_mem' := by simpa only [Set.mem_ofPred_eq, mul_zero] using zero_mem _
   smul_mem' c f hf := by
     show v.uniformizer ^ n * (c • f) ∈ v.toValuationSubring
     rw [Algebra.smul_def, mul_left_comm]
@@ -1029,7 +1026,7 @@ theorem t1_exists_completion_root_of_residue_root
     ∃ α : placeRingCompletion v,
       Polynomial.aeval α p = 0 ∧ completionResidueMap v α = rbar := by
   classical
-  haveI _htower : IsScalarTower K v.toValuationSubring (placeRingCompletion v) :=
+  have _htower : IsScalarTower K v.toValuationSubring (placeRingCompletion v) :=
     t1_isScalarTower v
 
   obtain ⟨a, ha⟩ := IsLocalRing.residue_surjective (R := v.toValuationSubring) rbar
@@ -1120,7 +1117,7 @@ variable {R : Type*} [CommRing R] (I : Ideal R)
 
 theorem t3_evalₐ_zero_depth (z : AdicCompletion I R) :
     AdicCompletion.evalₐ I 0 z = 0 := by
-  haveI : Subsingleton (R ⧸ (I ^ 0)) :=
+  have : Subsingleton (R ⧸ (I ^ 0)) :=
     Ideal.Quotient.subsingleton_iff.mpr (by rw [pow_zero, Ideal.one_eq_top])
   exact Subsingleton.elim _ _
 
@@ -1607,8 +1604,8 @@ theorem map_isMaximal (v : Place K F) :
 
 instance isLocalRing_completion (v : Place K F) :
     IsLocalRing (placeRingCompletion v) := by
-  haveI := map_isMaximal v
-  haveI := isAdicComplete_map v
+  have := map_isMaximal v
+  have := isAdicComplete_map v
   exact isLocalRing_of_isAdicComplete_maximal
     ((maximalIdeal v.toValuationSubring).map
       (algebraMap v.toValuationSubring (placeRingCompletion v)))
@@ -1623,7 +1620,7 @@ theorem hensel_unique (v : Place K F) {p : K[X]} (hsep : p.Separable)
     {α β : placeRingCompletion v}
     (hα : aeval α p = 0) (hβ : aeval β p = 0)
     (hres : completionResidueMap v α = completionResidueMap v β) : α = β := by
-  haveI := isLocalRing_completion v
+  have := isLocalRing_completion v
   set f := p.map (algebraMap K (placeRingCompletion v)) with hf
   have hevalα : f.eval α = 0 := by rw [hf, eval_map, ← aeval_def]; exact hα
   have hevalβ : f.eval β = 0 := by rw [hf, eval_map, ← aeval_def]; exact hβ
@@ -1678,7 +1675,7 @@ theorem section_unique (v : Place K F)
   refine AlgHom.ext (fun a => ?_)
   obtain ⟨b, rfl⟩ := (residueFieldAdjoinRootEquiv v hint htop).surjective a
   have hb := DFunLike.congr_fun hcomp b
-  simpa only [AlgHom.comp_apply, AlgEquiv.coe_algHom] using hb
+  simpa only [AlgHom.comp_apply, AlgEquiv.coe_toAlgHom] using hb
 
 noncomputable def aCoeff (v : Place K F) (S : CompletionResidueSection v)
     (n : ℕ) (x : placeRingCompletion v) : v.ResidueField :=
@@ -2158,8 +2155,8 @@ noncomputable instance instHasCanonicalLocalResidueKStar [IsCurveOver K F] [Perf
 theorem localResidue_eq_resStar [IsCurveOver K F] [PerfectField K] (v : Place K F)
     (S : CompletionResidueSection v) (f : F) :
     v.localResidue f = resStar v S f := by
-  haveI : FiniteDimensional K v.ResidueField := Place.FiniteResidue.finite
-  haveI : Algebra.IsSeparable K v.ResidueField :=
+  have : FiniteDimensional K v.ResidueField := Place.FiniteResidue.finite
+  have : Algebra.IsSeparable K v.ResidueField :=
     Algebra.IsAlgebraic.isSeparable_of_perfectField
   show resStar v (Classical.choice (completionSection_nonempty_generic v)) f = resStar v S f
   unfold resStar

@@ -16,7 +16,7 @@ namespace ChildB
 private theorem isNoetherianRing_of_essFiniteType (R S : Type*) [CommRing R] [CommRing S]
     [Algebra R S] [IsNoetherianRing R] [Algebra.EssFiniteType R S] :
     IsNoetherianRing S := by
-  haveI hN : IsNoetherianRing (Algebra.EssFiniteType.subalgebra R S) :=
+  have hN : IsNoetherianRing (Algebra.EssFiniteType.subalgebra R S) :=
     Algebra.FiniteType.isNoetherianRing R _
   exact IsLocalization.isNoetherianRing (Algebra.EssFiniteType.submonoid R S) S hN
 
@@ -27,18 +27,18 @@ theorem solution
     (q : Ideal B) [q.IsPrime]
     (hreg : IsRegularLocalRing (Localization.AtPrime (q.comap (algebraMap A B)))) :
     IsRegularLocalRing (Localization.AtPrime q) := by
-  haveI := hreg
-  haveI hlo : q.LiesOver (q.comap (algebraMap A B)) := ⟨rfl⟩
-  letI := Localization.AtPrime.algebraOfLiesOver (q.comap (algebraMap A B)) q
+  have := hreg
+  have hlo : q.LiesOver (q.comap (algebraMap A B)) := ⟨rfl⟩
+  let := Localization.AtPrime.algebraOfLiesOver (q.comap (algebraMap A B)) q
 
-  haveI : Algebra.FormallyUnramified A B := inferInstance
-  haveI hIU : Algebra.IsUnramifiedAt A q := by
+  have : Algebra.FormallyUnramified A B := inferInstance
+  have hIU : Algebra.IsUnramifiedAt A q := by
     unfold Algebra.IsUnramifiedAt
     infer_instance
-  haveI hyp144 : Algebra.EssFiniteType A (Localization.AtPrime q) := inferInstance
-  haveI hEFT : Algebra.EssFiniteType (Localization.AtPrime (q.comap (algebraMap A B)))
+  have hyp144 : Algebra.EssFiniteType A (Localization.AtPrime q) := inferInstance
+  have hEFT : Algebra.EssFiniteType (Localization.AtPrime (q.comap (algebraMap A B)))
       (Localization.AtPrime q) := Algebra.EssFiniteType.of_comp A _ _
-  haveI hNoeth : IsNoetherianRing (Localization.AtPrime q) :=
+  have hNoeth : IsNoetherianRing (Localization.AtPrime q) :=
     ChildB.isNoetherianRing_of_essFiniteType (Localization.AtPrime (q.comap (algebraMap A B))) _
 
   have hmap : (maximalIdeal (Localization.AtPrime (q.comap (algebraMap A B)))).map
@@ -50,11 +50,11 @@ theorem solution
     rw [← hmap]
     exact Ideal.spanFinrank_map_le_of_fg _ (IsNoetherian.noetherian _)
 
-  haveI : Module.Flat A B := inferInstance
-  haveI hflat : Module.Flat (Localization.AtPrime (q.comap (algebraMap A B)))
+  have : Module.Flat A B := inferInstance
+  have hflat : Module.Flat (Localization.AtPrime (q.comap (algebraMap A B)))
       (Localization.AtPrime q) := inferInstance
 
-  haveI hlom2 : (maximalIdeal (Localization.AtPrime q)).LiesOver
+  have hlom2 : (maximalIdeal (Localization.AtPrime q)).LiesOver
       (maximalIdeal (Localization.AtPrime (q.comap (algebraMap A B)))) := by
     constructor
     ext x

@@ -1,6 +1,4 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationRosati
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_Polarisation_exists_iso_hom_fst_eq_sliceAt_addMor
 
@@ -15,7 +13,7 @@ variable {k : Type} [Field k] {A : Scheme.{0}} {f : A ⟶ Spec (CommRingCat.of k
 theorem inv_natural {T T' : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of k)) (t' : T' ⟶ Spec (CommRingCat.of k))
     (ψ : T' ⟶ T) (hψ : ψ ≫ t = t') (x : SchemeHomOver t f) :
     schemeHomOverComp ψ hψ (L.inv t x) = L.inv t' (schemeHomOverComp ψ hψ x) := by
-  letI := L.pointGroup t'
+  let := L.pointGroup t'
   have h1 : L.mul t' (schemeHomOverComp ψ hψ (L.inv t x)) (schemeHomOverComp ψ hψ x) = L.one t' := by
     rw [← L.mul_natural t t' ψ hψ, L.inv_mul_cancel, L.one_natural]
 
@@ -37,7 +35,7 @@ theorem solution
   let tP : pullback f fY ⟶ Spec (CommRingCat.of k) := pullback.fst f fY ≫ f
   let a : SchemeHomOver tP f := ⟨pullback.fst f fY, rfl⟩
   let b : SchemeHomOver tP f := ⟨pullback.snd f fY ≫ j, by rw [Category.assoc, hjf]; exact pullback.condition.symm⟩
-  letI grp := L.pointGroup tP
+  let grp := L.pointGroup tP
 
   let μ : pullback f fY ⟶ A := (L.mul tP a b).1
   let μ' : pullback f fY ⟶ A := (L.mul tP a (L.inv tP b)).1

@@ -1,17 +1,7 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.Monoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.ProjectionMorphism
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.PresheafInternalHom
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.CategoryTheory.PresheavesOfModules.LocalIsomorphismsMonoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.TensorPowerBasic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionsTensor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModuleTensor.TensorHomTensorSections
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.PresheafPullbackMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackLocalSection
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModuleTensor.SheafifyTensorSections
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.BaseChangeHom
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.InternalHomSections
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModuleBaseChange.OpenImmersion
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModuleTensor.LeftUnitorSections
@@ -212,8 +202,8 @@ lemma sheafify_δ_app_shUnit_tmul (A B : X.PresheafOfModules) (W : X.Opens) (a :
 lemma e_hom_app_tensor_comp_δ (P Q : Y.PresheafOfModules) :
     (e f).hom.app (P ⊗ Q) ≫ δ (pullback₀ f ⋙ Modules.sheafify X) P Q =
       δ (Modules.sheafify Y ⋙ Modules.pullback f) P Q ≫ ((e f).hom.app P ⊗ₘ (e f).hom.app Q) := by
-  letI := SheafOfModules.presheafW_isMonoidal Y.sheaf.obj Y.ringCatSheaf.property
-  haveI hmon : NatTrans.IsMonoidal (F₁ := Modules.sheafify Y ⋙ Modules.pullback f)
+  let := SheafOfModules.presheafW_isMonoidal Y.sheaf.obj Y.ringCatSheaf.property
+  have hmon : NatTrans.IsMonoidal (F₁ := Modules.sheafify Y ⋙ Modules.pullback f)
       (F₂ := pullback₀ f ⋙ Modules.sheafify X) (e f).hom :=
     Localization.Monoidal.lifting_isMonoidal (Modules.sheafify Y)
       (SheafOfModules.presheafW (Opens.grothendieckTopology Y) Y.sheaf.obj)
@@ -381,7 +371,7 @@ set_option maxHeartbeats 3200000 in
 lemma pullback_ε_app_unitSection (V : Y.Opens) :
     Scheme.Modules.Hom.app (ε (Modules.pullback f)) (f ⁻¹ᵁ V) (Modules.unitSection (f ⁻¹ᵁ V))
       = pullbackLocalSection f (Modules.unitSection V) := by
-  letI := SheafOfModules.presheafW_isMonoidal Y.sheaf.obj Y.ringCatSheaf.property
+  let := SheafOfModules.presheafW_isMonoidal Y.sheaf.obj Y.ringCatSheaf.property
   have hε := Localization.Monoidal.functorMonoidalOfComp_ε (Modules.sheafify Y)
     (SheafOfModules.presheafW (Opens.grothendieckTopology Y) Y.sheaf.obj)
     (Modules.pullback f) (pullback₀ f ⋙ Modules.sheafify X)
@@ -430,7 +420,6 @@ theorem pullbackTensorUnitObjIso_hom_app_pullbackLocalSection' (V : Y.Opens) (g 
       pullbackTensorUnitObjIso_hom_app_pullbackLocalSection_unitSection]
     change f.app V (show Γ(Y, V) from g) * 1 = _
     rw [mul_one]
-    all_goals rfl
   rw [hg] at key
   exact key
 
@@ -582,7 +571,7 @@ theorem key_lhs (V : X.Opens) (a : Γ((Scheme.Modules.pushforward i).obj (𝟙_ 
         (pullbackLocalSection U.ι (tensorSections a s))
       = (nf i F U V a s : Γ((Scheme.Modules.pushforward (i ∣_ U)).obj
           ((Scheme.Modules.pullback (i ∣_ U)).obj ((Scheme.Modules.pullback U.ι).obj F)), U.ι ⁻¹ᵁ V)) := by
-  haveI := isIso_baseChangeHom_restrict i U ((Scheme.Modules.pullback i).obj F)
+  have := isIso_baseChangeHom_restrict i U ((Scheme.Modules.pullback i).obj F)
 
   change (τIso i F U).inv.app _ ((baseChangeHom (sq i U) ((Scheme.Modules.pullback i).obj F)).app _
     (((Scheme.Modules.pullback U.ι).map (projectionMorphism i F)).app _ (pullbackLocalSection U.ι (tensorSections a s)))) = _
@@ -608,7 +597,7 @@ theorem key_rhs (V : X.Opens) (a : Γ((Scheme.Modules.pushforward i).obj (𝟙_ 
         (pullbackLocalSection U.ι (tensorSections a s))
       = (nf i F U V a s : Γ((Scheme.Modules.pushforward (i ∣_ U)).obj
           ((Scheme.Modules.pullback (i ∣_ U)).obj ((Scheme.Modules.pullback U.ι).obj F)), U.ι ⁻¹ᵁ V)) := by
-  haveI := isIso_baseChangeHom_restrict i U (𝟙_ Z.Modules)
+  have := isIso_baseChangeHom_restrict i U (𝟙_ Z.Modules)
   change (projectionMorphism (i ∣_ U) ((Scheme.Modules.pullback U.ι).obj F)).app _
     (((unitBC i U).hom ▷ (Scheme.Modules.pullback U.ι).obj F).app _
       ((pullbackTensorObjIso U.ι ((Scheme.Modules.pushforward i).obj (𝟙_ Z.Modules)) F).hom.app _
@@ -625,7 +614,6 @@ theorem key_rhs (V : X.Opens) (a : Γ((Scheme.Modules.pushforward i).obj (𝟙_ 
     erw [baseChangeHom_app_pullbackLocalSection i U (𝟙_ Z.Modules) V a]
     rw [app_naturality]
     erw [pullbackTensorUnitObjIso_hom_app_pullbackLocalSection]
-    all_goals rfl
   rw [hu]
   erw [projectionMorphism_app_tensorSections]
   all_goals rfl

@@ -1,5 +1,3 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Flatness.FlatCokernelTensorInjective
 section
 namespace FermatProofs.S_AlgebraicGeometry_isIso_fiberToSpecResidueField_and_exists_isFinite_morphismRestrict_of_isIso_pullbackMap_fromSpecResidueField
@@ -17,7 +15,7 @@ theorem isIso_fiberToSpecResidueField {X Y Z : Scheme.{0}} (p : Z ⟶ Y) (q : X 
   set κy := Y.fromSpecResidueField (q.base x) with hκy
   set m := pullback.map p κy q κy h (𝟙 _) (𝟙 _) (by rw [Category.comp_id, w]) (by rw [Category.comp_id, Category.id_comp])
     with hm
-  haveI : IsIso m := hy
+  have : IsIso m := hy
   have hm₁ : m ≫ pullback.fst q κy = pullback.fst p κy ≫ h := pullback.lift_fst _ _ _
   have hm₂ : m ≫ pullback.snd q κy = pullback.snd p κy := by
     rw [hm, pullback.lift_snd, Category.comp_id]
@@ -60,13 +58,13 @@ theorem solution
     exact isIso_fiberToSpecResidueField p q h w x hy
   refine ⟨exists_place_above₆, ?_⟩
 
-  haveI : IsProper (h ≫ q) := by rw [w]; infer_instance
-  haveI : IsProper h := IsProper.of_comp h q
+  have : IsProper (h ≫ q) := by rw [w]; infer_instance
+  have : IsProper h := IsProper.of_comp h q
   have hqf : ∀ z : Z, p.base z = y → h.QuasiFiniteAt z := by
     intro z hz
     have hqz : q.base (h.base z) = y := by
       rw [← hz, ← w, Scheme.Hom.comp_base]; rfl
-    haveI := exists_place_above₆ (h.base z) hqz
+    have := exists_place_above₆ (h.base z) hqz
     have : Finite (h.fiber (h.base z)) :=
       Finite.of_equiv _ (Scheme.homeoOfIso (asIso (h.fiberToSpecResidueField (h.base z)))).symm.toEquiv
     exact Scheme.Hom.quasiFiniteAt_iff_isOpen_singleton_asFiber.mpr (isOpen_discrete _)
@@ -153,7 +151,7 @@ theorem surjective_algebraMap_fiber_of_isIso {A B : Type u} [CommRing A] [CommRi
       (algebraMap 𝔭.asIdeal.ResidueField (𝔭.asIdeal.Fiber B)))) :=
     ((MorphismProperty.isomorphisms Scheme).arrow_mk_iso_iff e).mp h
   have h2 : IsIso (CommRingCat.ofHom (algebraMap 𝔭.asIdeal.ResidueField (𝔭.asIdeal.Fiber B))).op := by
-    haveI : IsIso (Scheme.Spec.map (CommRingCat.ofHom
+    have : IsIso (Scheme.Spec.map (CommRingCat.ofHom
         (algebraMap 𝔭.asIdeal.ResidueField (𝔭.asIdeal.Fiber B))).op) := h1
     exact isIso_of_fully_faithful Scheme.Spec _
   have h3 : IsIso (CommRingCat.ofHom (algebraMap 𝔭.asIdeal.ResidueField (𝔭.asIdeal.Fiber B))) :=
@@ -179,8 +177,8 @@ theorem exists_isClosedImmersion_morphismRestrict {Z' X' : Scheme.{u}} (g : Z' �
   obtain ⟨𝔮, rfl⟩ : x ∈ Set.range hU'.fromSpec := by rw [hU'.range_fromSpec]; exact hxU
 
   let φ := g.app U
-  letI alg : Algebra Γ(X', U) Γ(Z', g ⁻¹ᵁ U) := φ.hom.toAlgebra
-  haveI : Module.Finite Γ(X', U) Γ(Z', g ⁻¹ᵁ U) := finite_app g U hU'
+  let alg : Algebra Γ(X', U) Γ(Z', g ⁻¹ᵁ U) := φ.hom.toAlgebra
+  have : Module.Finite Γ(X', U) Γ(Z', g ⁻¹ᵁ U) := finite_app g U hU'
 
   have H : hV.fromSpec ≫ g = Spec.map φ ≫ hU'.fromSpec := by
     have := IsAffineOpen.SpecMap_appLE_fromSpec g hU' hV (le_rfl : g ⁻¹ᵁ U ≤ g ⁻¹ᵁ U)
@@ -189,7 +187,7 @@ theorem exists_isClosedImmersion_morphismRestrict {Z' X' : Scheme.{u}} (g : Z' �
   have sq : IsPullback (Spec.map φ) hV.fromSpec hU'.fromSpec g :=
     IsOpenImmersion.isPullback _ _ _ _ H (by rw [hU'.opensRange_fromSpec, hV.opensRange_fromSpec])
   have fib := isPullback_fiberToSpecResidueField_of_isPullback sq.flip 𝔮
-  haveI := hx
+  have := hx
   obtain ⟨e, he⟩ : ∃ e : (Spec.map φ).fiber 𝔮 ≅ pullback (g.fiberToSpecResidueField (hU'.fromSpec 𝔮))
       (Spec.map (hU'.fromSpec.residueFieldMap 𝔮)),
       e.hom ≫ pullback.snd _ _ = (Spec.map φ).fiberToSpecResidueField 𝔮 :=
@@ -203,8 +201,8 @@ theorem exists_isClosedImmersion_morphismRestrict {Z' X' : Scheme.{u}} (g : Z' �
   · change 𝔮 ∈ hU'.fromSpec ⁻¹ᵁ X'.basicOpen s
     rw [hU'.fromSpec_preimage_basicOpen]
     exact (PrimeSpectrum.mem_basicOpen _ _).mpr hs𝔮
-  · haveI := hU'.isLocalization_basicOpen s
-    haveI := hV.isLocalization_basicOpen (g.app U s)
+  · have := hU'.isLocalization_basicOpen s
+    have := hV.isLocalization_basicOpen (g.app U s)
     have hmap : Function.Surjective (IsLocalization.Away.map Γ(X', X'.basicOpen s)
         Γ(Z', Z'.basicOpen (g.app U s)) (g.app U).hom s) := by
       intro z
@@ -227,8 +225,8 @@ theorem exists_isClosedImmersion_morphismRestrict {Z' X' : Scheme.{u}} (g : Z' �
     have hUs : IsAffineOpen (X'.basicOpen s) := hU'.basicOpen s
     have hVs : IsAffineOpen (g ⁻¹ᵁ X'.basicOpen s) := by
       rw [Scheme.preimage_basicOpen]; exact hV.basicOpen _
-    haveI : IsIso (X'.basicOpen s).toSpecΓ := by rw [← hUs.isoSpec_hom]; infer_instance
-    haveI : IsIso (g ⁻¹ᵁ X'.basicOpen s).toSpecΓ := by rw [← hVs.isoSpec_hom]; infer_instance
+    have : IsIso (X'.basicOpen s).toSpecΓ := by rw [← hUs.isoSpec_hom]; infer_instance
+    have : IsIso (g ⁻¹ᵁ X'.basicOpen s).toSpecΓ := by rw [← hVs.isoSpec_hom]; infer_instance
     have h3 : IsClosedImmersion (g.resLE (X'.basicOpen s) (g ⁻¹ᵁ X'.basicOpen s) le_rfl ≫
         (X'.basicOpen s).toSpecΓ) := by
       rw [← h2]; infer_instance
@@ -248,7 +246,7 @@ theorem solution
     ∃ V : Y.Opens, y ∈ V ∧
       IsClosedImmersion (pullback.map p V.ι q V.ι h (𝟙 _) (𝟙 _)
           (by rw [Category.comp_id, w]) (by rw [Category.comp_id, Category.id_comp])) := by
-  haveI := hfin
+  have := hfin
 
   have loc : ∀ x : X, q.base x = y → ∃ U : X.Opens, x ∈ U ∧ IsClosedImmersion (h ∣_ U) := by
     intro x hx
@@ -256,7 +254,7 @@ theorem solution
     have sqO := (isPullback_morphismRestrict h (q ⁻¹ᵁ V₀)).flip
     have fib := isPullback_fiberToSpecResidueField_of_isPullback sqO ⟨x, hxO⟩
     have hpt : q.base ((q ⁻¹ᵁ V₀).ι.base ⟨x, hxO⟩) = y := hx
-    haveI : IsIso (h.fiberToSpecResidueField ((q ⁻¹ᵁ V₀).ι.base ⟨x, hxO⟩)) := exists_place_above₆ _ hpt
+    have : IsIso (h.fiberToSpecResidueField ((q ⁻¹ᵁ V₀).ι.base ⟨x, hxO⟩)) := exists_place_above₆ _ hpt
     obtain ⟨e, he⟩ : ∃ e : (h ∣_ q ⁻¹ᵁ V₀).fiber ⟨x, hxO⟩ ≅
         pullback (h.fiberToSpecResidueField ((q ⁻¹ᵁ V₀).ι.base ⟨x, hxO⟩))
           (Spec.map ((q ⁻¹ᵁ V₀).ι.residueFieldMap ⟨x, hxO⟩)),
@@ -405,15 +403,15 @@ theorem exists_ne_zero_and_smul_eq_zero {D K N : Type u} [CommRing D] [IsDomain 
     (hinj : Function.Injective (algebraMap D K)) [AddCommGroup N] [Module D N]
     (h : Subsingleton (K ⊗[D] N)) (n : N) : ∃ d : D, d ≠ 0 ∧ d • n = 0 := by
   let F := FractionRing D
-  letI : Algebra F K := (IsFractionRing.lift (K := F) hinj).toAlgebra
-  haveI : IsScalarTower D F K := IsScalarTower.of_algebraMap_eq fun d => by
+  let : Algebra F K := (IsFractionRing.lift (K := F) hinj).toAlgebra
+  have : IsScalarTower D F K := IsScalarTower.of_algebraMap_eq fun d => by
     exact (IsFractionRing.lift_algebraMap hinj d).symm
 
-  haveI : Subsingleton (K ⊗[F] (F ⊗[D] N)) :=
+  have : Subsingleton (K ⊗[F] (F ⊗[D] N)) :=
     (TensorProduct.AlgebraTensorModule.cancelBaseChange D F K K N).toEquiv.subsingleton
-  haveI : Subsingleton (F ⊗[D] N) := Module.FaithfullyFlat.lTensor_reflects_triviality F K (F ⊗[D] N)
+  have : Subsingleton (F ⊗[D] N) := Module.FaithfullyFlat.lTensor_reflects_triviality F K (F ⊗[D] N)
 
-  haveI : IsLocalizedModule (nonZeroDivisors D) (TensorProduct.mk D F N 1) :=
+  have : IsLocalizedModule (nonZeroDivisors D) (TensorProduct.mk D F N 1) :=
     (isLocalizedModule_iff_isBaseChange (nonZeroDivisors D) F _).mpr (TensorProduct.isBaseChange D N F)
   have h0 : (TensorProduct.mk D F N 1) n = 0 := Subsingleton.elim _ _
   obtain ⟨s, hs⟩ := (IsLocalizedModule.eq_zero_iff (nonZeroDivisors D) (TensorProduct.mk D F N 1)).mp h0
@@ -430,7 +428,7 @@ theorem solution
   classical
 
   set 𝔮 : Ideal R := 𝔭.comap (algebraMap R A) with h𝔮
-  haveI h𝔮p : 𝔮.IsPrime := Ideal.IsPrime.comap _
+  have h𝔮p : 𝔮.IsPrime := Ideal.IsPrime.comap _
 
   let ι : J →ₗ[R] A := J.subtype.restrictScalars R
   let π : A →ₗ[R] A ⧸ J := (Ideal.Quotient.mkₐ R J).toLinearMap
@@ -456,12 +454,12 @@ theorem solution
 
   have hker : ∀ a ∈ 𝔮, algebraMap R K a = 0 := fun a ha => by
     rw [← RingHom.mem_ker, hK]; exact ha
-  letI algQK : Algebra (R ⧸ 𝔮) K := (Ideal.Quotient.lift 𝔮 (algebraMap R K) hker).toAlgebra
-  haveI : IsScalarTower R (R ⧸ 𝔮) K := IsScalarTower.of_algebraMap_eq fun r =>
+  let algQK : Algebra (R ⧸ 𝔮) K := (Ideal.Quotient.lift 𝔮 (algebraMap R K) hker).toAlgebra
+  have : IsScalarTower R (R ⧸ 𝔮) K := IsScalarTower.of_algebraMap_eq fun r =>
     (Ideal.Quotient.lift_mk 𝔮 (algebraMap R K) hker).symm
   have hφ : Function.Injective (algebraMap (R ⧸ 𝔮) K) :=
     (Ideal.injective_lift_iff hker).mpr hK
-  haveI : Subsingleton (K ⊗[R ⧸ 𝔮] ((R ⧸ 𝔮) ⊗[R] J)) :=
+  have : Subsingleton (K ⊗[R ⧸ 𝔮] ((R ⧸ 𝔮) ⊗[R] J)) :=
     (TensorProduct.AlgebraTensorModule.cancelBaseChange R (R ⧸ 𝔮) K K J).toEquiv.subsingleton
   have htor : ∀ j : J, ∃ r : R, r ∉ 𝔮 ∧ (r • j : J) ∈ (𝔮 • ⊤ : Submodule R J) := by
     intro j
@@ -572,9 +570,9 @@ theorem solution
           Γ(X, U) →ₐ[Γ(Y, W)] Γ(Z, h ⁻¹ᵁ U)).toLinearMap.rTensor (Y.residueField y)) := by
   classical
 
-  letI iRA : Algebra Γ(Y, W) Γ(X, U) := (q.appLE W U hUW).hom.toAlgebra
-  letI iRB : Algebra Γ(Y, W) Γ(Z, h ⁻¹ᵁ U) := (q.appLE W U hUW ≫ h.appLE U (h ⁻¹ᵁ U) le_rfl).hom.toAlgebra
-  letI iRκ : Algebra Γ(Y, W) (Y.residueField y) := (Y.evaluation W y hyW).hom.toAlgebra
+  let iRA : Algebra Γ(Y, W) Γ(X, U) := (q.appLE W U hUW).hom.toAlgebra
+  let iRB : Algebra Γ(Y, W) Γ(Z, h ⁻¹ᵁ U) := (q.appLE W U hUW ≫ h.appLE U (h ⁻¹ᵁ U) le_rfl).hom.toAlgebra
+  let iRκ : Algebra Γ(Y, W) (Y.residueField y) := (Y.evaluation W y hyW).hom.toAlgebra
   show Function.Bijective
       ((AlgHom.mk (h.appLE U (h ⁻¹ᵁ U) le_rfl).hom (fun _ => rfl) :
           Γ(X, U) →ₐ[Γ(Y, W)] Γ(Z, h ⁻¹ᵁ U)).toLinearMap.rTensor (Y.residueField y))
@@ -617,14 +615,14 @@ theorem solution
       rw [hAB, eb]
     · simp only [hg, hjA, hjB, hHy, Category.assoc, pullback.lift_snd, Category.comp_id]
 
-  haveI : IsIso Hy := hy
+  have : IsIso Hy := hy
   have hgopen : IsOpenImmersion g := by
-    haveI : IsOpenImmersion (g ≫ jA) := by rw [hsq]; infer_instance
+    have : IsOpenImmersion (g ≫ jA) := by rw [hsq]; infer_instance
     exact IsOpenImmersion.of_comp g jA
 
   have hgsurj : Function.Surjective g := by
     intro x
-    haveI : Surjective Hy := ((isIso_iff_isOpenImmersion_and_surjective Hy).1 hy).2
+    have : Surjective Hy := ((isIso_iff_isOpenImmersion_and_surjective Hy).1 hy).2
     obtain ⟨z, hz⟩ := Hy.surjective (jA x)
 
     have hxU : (pullback.fst q (Y.fromSpecResidueField y)) (jA x) ∈ (U : Set X) := by
@@ -673,8 +671,8 @@ theorem solution
     rw [this]; infer_instance
 
   have hTiso : IsIso (CommRingCat.ofHom T.toRingHom) := by
-    haveI : IsIso (Scheme.Spec.map (CommRingCat.ofHom T.toRingHom).op) := hSpecT
-    haveI := Spec.fullyFaithful.isIso_of_isIso_map (CommRingCat.ofHom T.toRingHom).op
+    have : IsIso (Scheme.Spec.map (CommRingCat.ofHom T.toRingHom).op) := hSpecT
+    have := Spec.fullyFaithful.isIso_of_isIso_map (CommRingCat.ofHom T.toRingHom).op
     exact isIso_unop (CommRingCat.ofHom T.toRingHom).op
   have hTbij : Function.Bijective T.toRingHom := by
     simpa using ConcreteCategory.bijective_of_isIso (CommRingCat.ofHom T.toRingHom)
@@ -790,17 +788,17 @@ theorem solution
 
   have hciD : ∀ D : X.Opens, D ≤ q ⁻¹ᵁ V₁ → IsClosedImmersion (h ∣_ D) :=
     ClosedImmersionRestrict.isClosedImmersion_morphismRestrict p q h w V₁ hci
-  haveI : IsClosedImmersion (h ∣_ U) := hciD U hUV₁
-  haveI : IsAffine (U : Scheme.{0}) := hUaff
+  have : IsClosedImmersion (h ∣_ U) := hciD U hUV₁
+  have : IsAffine (U : Scheme.{0}) := hUaff
   have hhU : IsAffineOpen (h ⁻¹ᵁ U) := isAffine_of_isAffineHom (h ∣_ U)
 
-  letI algA : Algebra Γ(Y, W) Γ(X, U) := (q.appLE W U hUW).hom.toAlgebra
-  letI algB : Algebra Γ(Y, W) Γ(Z, h ⁻¹ᵁ U) := (q.appLE W U hUW ≫ h.appLE U (h ⁻¹ᵁ U) le_rfl).hom.toAlgebra
-  letI algK : Algebra Γ(Y, W) (Y.residueField (q.base x)) := (Y.evaluation W (q.base x) hyW).hom.toAlgebra
+  let algA : Algebra Γ(Y, W) Γ(X, U) := (q.appLE W U hUW).hom.toAlgebra
+  let algB : Algebra Γ(Y, W) Γ(Z, h ⁻¹ᵁ U) := (q.appLE W U hUW ≫ h.appLE U (h ⁻¹ᵁ U) le_rfl).hom.toAlgebra
+  let algK : Algebra Γ(Y, W) (Y.residueField (q.base x)) := (Y.evaluation W (q.base x) hyW).hom.toAlgebra
   let φ : Γ(X, U) →ₐ[Γ(Y, W)] Γ(Z, h ⁻¹ᵁ U) := AlgHom.mk (h.appLE U (h ⁻¹ᵁ U) le_rfl).hom (fun _ => rfl)
 
   have hφsurj : Function.Surjective φ := by
-    haveI : IsAffine (U : Scheme.{0}) := hUaff
+    have : IsAffine (U : Scheme.{0}) := hUaff
     have h0 : Function.Surjective ((h ∣_ U).app ⊤).hom :=
       Scheme.Hom.app_surjective (h ∣_ U) ⊤ (isAffineOpen_top _)
     rw [morphismRestrict_app'] at h0
@@ -812,29 +810,29 @@ theorem solution
   have hbij := AlgebraicGeometry.bijective_rTensor_residueField_appLE_of_isIso_pullbackMap_fromSpecResidueField
     p q h w (q.base x) hy W hWaff hyW U hUaff hUW hhU
 
-  haveI : LocallyOfFinitePresentation (h ≫ q) := by rw [w]; infer_instance
-  haveI : Flat (h ≫ q) := by rw [w]; infer_instance
+  have : LocallyOfFinitePresentation (h ≫ q) := by rw [w]; infer_instance
+  have : Flat (h ≫ q) := by rw [w]; infer_instance
   have hUW' : h ⁻¹ᵁ U ≤ (h ≫ q) ⁻¹ᵁ W := by
     rw [Scheme.Hom.comp_preimage]; exact Scheme.Hom.preimage_mono h hUW
   have hcomp : q.appLE W U hUW ≫ h.appLE U (h ⁻¹ᵁ U) le_rfl = (h ≫ q).appLE W (h ⁻¹ᵁ U) hUW' :=
     Scheme.Hom.appLE_comp_appLE _ _ _ _ _ _ _
-  haveI : Algebra.FinitePresentation Γ(Y, W) Γ(X, U) :=
+  have : Algebra.FinitePresentation Γ(Y, W) Γ(X, U) :=
     HasRingHomProperty.appLE @LocallyOfFinitePresentation q inferInstance ⟨W, hWaff⟩ ⟨U, hUaff⟩ hUW
-  haveI : Algebra.FinitePresentation Γ(Y, W) Γ(Z, h ⁻¹ᵁ U) := by
+  have : Algebra.FinitePresentation Γ(Y, W) Γ(Z, h ⁻¹ᵁ U) := by
     have := HasRingHomProperty.appLE @LocallyOfFinitePresentation (h ≫ q) inferInstance ⟨W, hWaff⟩ ⟨h ⁻¹ᵁ U, hhU⟩ hUW'
     rw [← hcomp] at this
     exact this
-  haveI : Module.Flat Γ(Y, W) Γ(Z, h ⁻¹ᵁ U) := by
+  have : Module.Flat Γ(Y, W) Γ(Z, h ⁻¹ᵁ U) := by
     have := HasRingHomProperty.appLE @Flat (h ≫ q) inferInstance ⟨W, hWaff⟩ ⟨h ⁻¹ᵁ U, hhU⟩ hUW'
     rw [← hcomp] at this
     exact this
   let J : Ideal Γ(X, U) := RingHom.ker φ.toRingHom
   have hJ : J.FG := Algebra.FinitePresentation.ker_fG_of_surjective φ hφsurj
   let e : (Γ(X, U) ⧸ J) ≃ₐ[Γ(Y, W)] Γ(Z, h ⁻¹ᵁ U) := Ideal.quotientKerAlgEquivOfSurjective hφsurj
-  haveI : Module.Flat Γ(Y, W) (Γ(X, U) ⧸ J) := Module.Flat.of_linearEquiv e.toLinearEquiv
+  have : Module.Flat Γ(Y, W) (Γ(X, U) ⧸ J) := Module.Flat.of_linearEquiv e.toLinearEquiv
 
   let 𝔭 : Ideal Γ(X, U) := RingHom.ker (X.evaluation U x hxU).hom
-  haveI : 𝔭.IsPrime := RingHom.ker_isPrime _
+  have : 𝔭.IsPrime := RingHom.ker_isPrime _
   have hK : RingHom.ker (algebraMap Γ(Y, W) (Y.residueField (q.base x))) = 𝔭.comap (algebraMap Γ(Y, W) Γ(X, U)) := by
     ext r
     simp only [RingHom.mem_ker, Ideal.mem_comap]
@@ -861,8 +859,8 @@ theorem solution
 
   refine ⟨X.basicOpen s, ?_, ?_⟩
   · exact (X.evaluation_ne_zero_iff_mem_basicOpen x hxU s).mp hs𝔭
-  · haveI : IsClosedImmersion (h ∣_ X.basicOpen s) := hciD _ ((X.basicOpen_le s).trans hUV₁)
-    haveI : IsAffine (X.basicOpen s : Scheme.{0}) := hUaff.basicOpen s
+  · have : IsClosedImmersion (h ∣_ X.basicOpen s) := hciD _ ((X.basicOpen_le s).trans hUV₁)
+    have : IsAffine (X.basicOpen s : Scheme.{0}) := hUaff.basicOpen s
     apply IsClosedImmersion.isIso_of_injective_of_isAffine
 
     set t : Γ(Z, h ⁻¹ᵁ U) := (h.appLE U (h ⁻¹ᵁ U) le_rfl).hom s with ht
@@ -876,8 +874,8 @@ theorem solution
         (by rw [Scheme.Hom.preimage_top, Scheme.Opens.ι_image_top, hpre])
         (fun g => Function.Injective g.hom)).mp hψ
 
-    haveI hlocA : IsLocalization.Away s Γ(X, X.basicOpen s) := hUaff.isLocalization_basicOpen s
-    haveI hlocB : IsLocalization.Away t Γ(Z, Z.basicOpen t) := hhU.isLocalization_basicOpen t
+    have hlocA : IsLocalization.Away s Γ(X, X.basicOpen s) := hUaff.isLocalization_basicOpen s
+    have hlocB : IsLocalization.Away t Γ(Z, Z.basicOpen t) := hhU.isLocalization_basicOpen t
     set ψ := (h.appLE (X.basicOpen s) (Z.basicOpen t) hle).hom with hψdef
     have hnat : ∀ a : Γ(X, U), ψ (algebraMap Γ(X, U) Γ(X, X.basicOpen s) a) =
         algebraMap Γ(Z, h ⁻¹ᵁ U) Γ(Z, Z.basicOpen t) (φ a) := by
@@ -1024,7 +1022,7 @@ theorem solution
     · have hVfst : hV ≫ pullback.fst q V.ι = pullback.fst p V.ι ≫ h := by rw [hhV, pullback.lift_fst]
       rw [← cancel_mono (D x).ι, Category.assoc, morphismRestrict_ι, ← Category.assoc, hf', Category.assoc,
         Category.assoc, hu, ← Category.assoc (hV ∣_ E x), morphismRestrict_ι, Category.assoc, hVfst]
-  haveI := hDi x
+  have := hDi x
   exact MorphismProperty.of_isPullback (P := MorphismProperty.isomorphisms Scheme) sq
     ((MorphismProperty.isomorphisms.iff _).mpr inferInstance)
 end S_AlgebraicGeometry_exists_mem_and_isIso_pullbackMap_opens_of_forall_exists_isIso_morphismRestrict
@@ -1279,7 +1277,7 @@ theorem solution
   let mX : ∀ y : U, pullback q (V y).ι ⟶ pullback q U.ι := fun y =>
     pullback.map q (V y).ι q U.ι (𝟙 X) (Y.homOfLE (hVU y)) (𝟙 Y)
       (by rw [Category.comp_id, Category.id_comp]) (by rw [Category.comp_id, Scheme.homOfLE_ι])
-  haveI hmX : ∀ y : U, IsOpenImmersion (mX y) := fun y =>
+  have hmX : ∀ y : U, IsOpenImmersion (mX y) := fun y =>
     MorphismProperty.of_isPullback (P := @IsOpenImmersion)
       (PullbackMapOpensIso.isPullback_snd_map q U.ι (V y).ι (Y.homOfLE (hVU y)) (Scheme.homOfLE_ι _ _)) inferInstance
   have hcover : ⨆ y : U, (mX y).opensRange = ⊤ := by
@@ -1306,7 +1304,7 @@ theorem solution
         (by rw [Category.comp_id, w]) (by rw [Category.comp_id, Category.id_comp]) := by
     rw [Iso.eq_inv_comp]
     exact sq.isoPullback_hom_snd
-  haveI := hVi y
+  have := hVi y
   rw [e]
   infer_instance
 end S_AlgebraicGeometry_isIso_pullbackMap_opens_of_forall_exists_le_isIso_pullbackMap_opens

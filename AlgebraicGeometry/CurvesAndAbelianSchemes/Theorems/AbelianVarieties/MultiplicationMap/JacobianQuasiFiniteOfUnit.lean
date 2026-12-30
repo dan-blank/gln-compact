@@ -1,7 +1,4 @@
-import Mathlib
 import ForMathlib.Compatibility.Declarations
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawKernel
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.QuasiFinite.OfFormallyUnramified
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.MultiplicationMap.JacobianUnramifiedSquareZeroCriterion
 section
@@ -52,7 +49,7 @@ p2m_export "GoodReductionJacobian.RelativeGroupLaw" "one_coe_eq_comp_one"
 theorem pow_eq_nsmul₂ (G : RelativeGroupLaw R f) {T : Scheme.{u}}
     (t : T ⟶ Spec (CommRingCat.of R)) (n : ℕ) (x : SchemeHomOver t f) :
     (letI := G.pointGroup t; x ^ n) = G.nsmul t n x := by
-  letI := G.pointGroup t
+  let := G.pointGroup t
   induction n with
   | zero => rfl
   | succ n ih => rw [pow_succ, ih, G.nsmul_succ]; rfl
@@ -700,10 +697,10 @@ theorem sqZeroKerNTorsionFreeAt_of_isUnit (G : RelativeGroupLaw R f)
   let pt : (Spec (CommRingCat.of R) : Scheme.{u}) := (⊥ : PrimeSpectrum R)
   let j := A.affineCover.idx (G.groupLawUnitSection.base pt)
   let B₁ : CommRingCat.{u} := CommRingCat.of Γ(A.affineCover.X j, ⊤)
-  haveI : IsAffine (A.affineCover.X j) := inferInstance
+  have : IsAffine (A.affineCover.X j) := inferInstance
   let ι : Spec B₁ ⟶ A := (A.affineCover.X j).isoSpec.inv ≫ A.affineCover.f j
-  haveI : IsOpenImmersion ι := inferInstance
-  letI : Algebra R B₁ := (Spec.preimage (ι ≫ f)).hom.toAlgebra
+  have : IsOpenImmersion ι := inferInstance
+  let : Algebra R B₁ := (Spec.preimage (ι ≫ f)).hom.toAlgebra
   have hιf : ι ≫ f = Spec.map (CommRingCat.ofHom (algebraMap R B₁)) :=
     (Spec.map_preimage (ι ≫ f)).symm.trans (congrArg Spec.map (CommRingCat.hom_ext rfl))
   have hιe : Set.range G.groupLawUnitSection.base ⊆ Set.range ι.base := by
@@ -714,7 +711,7 @@ theorem sqZeroKerNTorsionFreeAt_of_isUnit (G : RelativeGroupLaw R f)
       show (((A.affineCover.X j).isoSpec.hom ≫ (A.affineCover.X j).isoSpec.inv)
         ≫ A.affineCover.f j).base q = _
       rw [Iso.hom_inv_id, Category.id_comp]; exact hq⟩
-  letI : Algebra R R' := (Spec.preimage t).hom.toAlgebra
+  let : Algebra R R' := (Spec.preimage t).hom.toAlgebra
   have htR' : (algebraMap R R' : R →+* R') = (Spec.preimage t).hom := rfl
 
   have hδ := kerAlg_nsmul_sub G B₁ ι hιf hιe φ hsurj hker t htR' k hk n
@@ -783,13 +780,13 @@ theorem solution
       G.mul t x y = G.mul t y x)
     (n : ℕ) (hn : IsUnit (n : R)) :
     LocallyQuasiFinite (G.schemeNsmul n) := by
-  haveI : FormallyUnramified (G.schemeNsmul n) :=
+  have : FormallyUnramified (G.schemeNsmul n) :=
     GoodReductionJacobian.RelativeGroupLaw.formallyUnramified_schemeNsmul_of_forall_sqZero G hcomm n
       (fun R' S' φ hφ hker t k hk hnk =>
         GoodReductionJacobian.RelativeGroupLaw.eq_one_of_sqZero_of_nsmul_eq_one_of_isUnit
           G n hn R' S' φ hφ hker t k hk hnk)
-  haveI : LocallyOfFiniteType (G.schemeNsmul n) := by
-    haveI h : LocallyOfFiniteType (G.schemeNsmul n ≫ f) := by
+  have : LocallyOfFiniteType (G.schemeNsmul n) := by
+    have h : LocallyOfFiniteType (G.schemeNsmul n ≫ f) := by
       rw [G.schemeNsmul_over]
       infer_instance
     exact AlgebraicGeometry.locallyOfFiniteType_of_comp (G.schemeNsmul n) f

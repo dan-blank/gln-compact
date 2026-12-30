@@ -1,11 +1,6 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.CanonicalMapToProj
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.ProjPresentation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SectionRing.Dehomogenization
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Proj.BasicOpenMul
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SheavesOfModules.SheafCondition
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SectionRing.BasicOpenPreimageAffine
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_GradedOAlgebra_IsCanonicalToProj_exists_smul_map_pow_eq_map_of_section
 
@@ -103,7 +98,7 @@ include hθ in
 
 theorem preimage_inf_eq_basicOpen {n : ℕ} (hn : 0 < n) (σ : 𝓡 n) :
     θ ⁻¹ᵁ Proj.basicOpen 𝓡 (τ : R) ⊓ θ ⁻¹ᵁ Proj.basicOpen 𝓡 (σ : R) = X.basicOpen (C.φ (σ : R)) := by
-  have hσ1 : (σ : R) ^ 1 ∈ 𝓡 (n • 1) := by simpa using σ.2
+  have hσ1 : (σ : R) ^ 1 ∈ 𝓡 (n • 1) := by simp
   have key : (θ.appLE (Proj.basicOpen 𝓡 (τ : R)) (θ ⁻¹ᵁ Proj.basicOpen 𝓡 (τ : R)) le_rfl
       (Proj.awayToSection 𝓡 (τ : R) (Away.mk 𝓡 τ.2 n ((σ : R) ^ 1) hσ1))) •
         resι L R 𝓡 ι (θ ⁻¹ᵁ Proj.basicOpen 𝓡 (τ : R)) (n • 1) ⟨(τ : R) ^ n, SetLike.pow_mem_graded n τ.2⟩ =

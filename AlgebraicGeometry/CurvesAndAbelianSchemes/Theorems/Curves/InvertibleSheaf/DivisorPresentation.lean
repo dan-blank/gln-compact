@@ -1,6 +1,3 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.DivisorClassGroup
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.CurveModel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.PlacesOfOpen
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.CechSectionsOfDivisor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
@@ -8,7 +5,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothCurves.Po
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.Places.ValuationSubringAdicValuation
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothCurves.AffineSectionsIntersection
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothCurves.OpenComplementFinite
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_divisor_range_eq_lSpaceOn
 attribute [-instance] AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation
@@ -282,14 +278,14 @@ theorem φ_sub (W : X.Opens) [Nonempty W] (m m' : Γ(M, W)) :
 
 theorem φ_smul (W : X.Opens) [Nonempty W] (a : Γ(X, W)) (m : Γ(M, W)) :
     φ M V₀ e₀ W (a • m) = alg W a * φ M V₀ e₀ W m := by
-  haveI := nonempty_inf W V₀
+  have := nonempty_inf W V₀
   simp only [φ_def]
   rw [rM_smul, ψ_smul, alg_mul, toFunctionField_structureRes]
 
 theorem functionFieldMap_restrict {W W' : X.Opens} [Nonempty W] [Nonempty W'] (h : W' ≤ W) (m : Γ(M, W)) :
     φ M V₀ e₀ W' (rM M h m) = φ M V₀ e₀ W m := by
-  haveI := nonempty_inf W V₀
-  haveI := nonempty_inf W' V₀
+  have := nonempty_inf W V₀
+  have := nonempty_inf W' V₀
   simp only [φ_def]
   have h' : W' ⊓ V₀ ≤ W ⊓ V₀ := inf_le_inf_right V₀ h
   have e1 : rM M (inf_le_left : W' ⊓ V₀ ≤ W') (rM M h m) = rM M h' (rM M (inf_le_left : W ⊓ V₀ ≤ W) m) := by
@@ -300,7 +296,7 @@ theorem functionFieldMap_restrict {W W' : X.Opens} [Nonempty W] [Nonempty W'] (h
       = ψ M V₀ e₀ (h'.trans inf_le_right) (rM M h' (rM M (inf_le_left : W ⊓ V₀ ≤ W) m)) from rfl, e2, toFunctionField_structureRes]
 
 theorem φ_frame_self : φ M V₀ e₀ V₀ (frame M V₀ e₀) = 1 := by
-  haveI := nonempty_inf V₀ V₀
+  have := nonempty_inf V₀ V₀
   simp only [φ_def]
   rw [show ψ M V₀ e₀ (inf_le_right : V₀ ⊓ V₀ ≤ V₀) (rM M (inf_le_left : V₀ ⊓ V₀ ≤ V₀) (frame M V₀ e₀))
       = ψ M V₀ e₀ (inf_le_left : V₀ ⊓ V₀ ≤ V₀) (rM M (inf_le_left : V₀ ⊓ V₀ ≤ V₀) (frame M V₀ e₀)) from rfl,
@@ -315,7 +311,7 @@ theorem φ_injective
   set n := m - m' with hn
   clear_value n
   clear hn m m'
-  haveI := nonempty_inf W V₀
+  have := nonempty_inf W V₀
 
   have ha : rM M (inf_le_left : W ⊓ V₀ ≤ W) n = 0 := by
     apply ψ_injective M V₀ e₀ inf_le_right
@@ -325,8 +321,8 @@ theorem φ_injective
   choose Vx ex hxV using htriv
   have hb : ∀ x : W, rM M (inf_le_left : W ⊓ Vx x ≤ W) n = 0 := by
     intro x
-    haveI : Nonempty (W ⊓ Vx x : X.Opens) := ⟨⟨x, x.2, hxV x⟩⟩
-    haveI := nonempty_inf (W ⊓ Vx x) V₀
+    have : Nonempty (W ⊓ Vx x : X.Opens) := ⟨⟨x, x.2, hxV x⟩⟩
+    have := nonempty_inf (W ⊓ Vx x) V₀
     apply ψ_injective M (Vx x) (ex x) inf_le_right
     rw [ψ_zero]
     apply structureRes_injective (inf_le_left : (W ⊓ Vx x) ⊓ V₀ ≤ W ⊓ Vx x)
@@ -374,12 +370,12 @@ theorem adicValuation_alg_le_one (W : X.Opens) (y : X) (hyW : y ∈ W) (hy : IsC
     letI := (baseToFunctionField x).toAlgebra
     haveI : Nonempty W := ⟨⟨y, hyW⟩⟩
     v.adicValuation (alg W a) ≤ 1 := by
-  letI := (baseToFunctionField x).toAlgebra
-  haveI : Nonempty W := ⟨⟨y, hyW⟩⟩
+  let := (baseToFunctionField x).toAlgebra
+  have : Nonempty W := ⟨⟨y, hyW⟩⟩
 
   obtain ⟨W', hW'aff, hyW', hW'W⟩ :=
     (Opens.isBasis_iff_nbhd.mp X.isBasis_affineOpens) hyW
-  haveI : Nonempty W' := ⟨⟨y, hyW'⟩⟩
+  have : Nonempty W' := ⟨⟨y, hyW'⟩⟩
   rw [← toFunctionField_structureRes hW'W a]
   apply (Place.mem_iff_adicValuation_le_one v).mp
   have hmem : alg W' (rO hW'W a) ∈ (algebraMap Γ(X, W') X.functionField).range := ⟨rO hW'W a, rfl⟩
@@ -414,10 +410,10 @@ theorem adicValuation_φ_le_of_isGeneratorAt (U U' : X.Opens) (s : Γ(M, U)) (s'
     haveI : Nonempty U := ⟨⟨y, hyU⟩⟩
     haveI : Nonempty U' := ⟨⟨y, hyU'⟩⟩
     v.adicValuation (φ M V₀ e₀ U s) ≤ v.adicValuation (φ M V₀ e₀ U' s') := by
-  letI := (baseToFunctionField x).toAlgebra
-  haveI : Nonempty U := ⟨⟨y, hyU⟩⟩
-  haveI : Nonempty U' := ⟨⟨y, hyU'⟩⟩
-  haveI : Nonempty (U ⊓ U' : X.Opens) := ⟨⟨y, hyU, hyU'⟩⟩
+  let := (baseToFunctionField x).toAlgebra
+  have : Nonempty U := ⟨⟨y, hyU⟩⟩
+  have : Nonempty U' := ⟨⟨y, hyU'⟩⟩
+  have : Nonempty (U ⊓ U' : X.Opens) := ⟨⟨y, hyU, hyU'⟩⟩
   obtain ⟨a, ha⟩ := hs' (U ⊓ U') inf_le_right ⟨hyU, hyU'⟩ (rM M inf_le_left s)
   rw [← functionFieldMap_restrict M V₀ e₀ (inf_le_left : U ⊓ U' ≤ U) s, ha, φ_smul, functionFieldMap_restrict, Valuation.map_mul]
   calc v.adicValuation (alg (U ⊓ U') a) * v.adicValuation (φ M V₀ e₀ U' s')
@@ -464,17 +460,17 @@ theorem exp_dAt_eq [IsSeparated x]
     letI := (baseToFunctionField x).toAlgebra
     haveI : Nonempty U := ⟨⟨y, hyU⟩⟩
     exp (dAt M x V₀ e₀ v) = v.adicValuation (φ M V₀ e₀ U s) := by
-  letI := (baseToFunctionField x).toAlgebra
-  haveI : Nonempty U := ⟨⟨y, hyU⟩⟩
+  let := (baseToFunctionField x).toAlgebra
+  have : Nonempty U := ⟨⟨y, hyU⟩⟩
   obtain ⟨V, e, hyV⟩ := htriv y
   have h : ∃ (y : X) (T : Triv M), y ∈ T.V ∧ IsClosed ({y} : Set X) ∧
       (algebraMap (X.presheaf.stalk y) X.functionField).range = v.toValuationSubring.toSubring :=
     ⟨y, ⟨V, e⟩, hyV, hy, hv⟩
-  rw [dAt, dif_pos h]
+  rw [dAt, dite_eq_left h]
   obtain ⟨hy'T, hy', hv'⟩ := h.choose_spec.choose_spec
   have hyy : h.choose = y := eq_of_range_stalk_eq x _ _ (hv'.trans hv.symm)
   set T := h.choose_spec.choose with hT
-  haveI : Nonempty T.V := ⟨⟨h.choose, hy'T⟩⟩
+  have : Nonempty T.V := ⟨⟨h.choose, hy'T⟩⟩
   rw [hyy] at hy'T
   have hne : φ M V₀ e₀ T.V (frame M T.V T.e) ≠ 0 := φ_frame_ne_zero M V₀ e₀ htriv T.V T.e
   rw [exp_log (Place.adicValuation_ne_zero _ hne)]
@@ -488,7 +484,7 @@ theorem dAt_eq_zero_of_mem [IsSeparated x]
     (hv : letI := (baseToFunctionField x).toAlgebra
       (algebraMap (X.presheaf.stalk y) X.functionField).range = v.toValuationSubring.toSubring) :
     dAt M x V₀ e₀ v = 0 := by
-  letI := (baseToFunctionField x).toAlgebra
+  let := (baseToFunctionField x).toAlgebra
   have h := exp_dAt_eq M x V₀ e₀ htriv V₀ (frame M V₀ e₀) y hyV₀ hy (isGeneratorAt_frame M V₀ e₀ y) v hv
   rw [φ_frame_self, Valuation.map_one, ← exp_zero] at h
   exact exp_injective h
@@ -500,15 +496,15 @@ theorem dAt_eq_zero_of_not (v : letI := (baseToFunctionField x).toAlgebra; Place
       ¬ ∃ y : X, IsClosed ({y} : Set X) ∧
         (algebraMap (X.presheaf.stalk y) X.functionField).range = v.toValuationSubring.toSubring) :
     dAt M x V₀ e₀ v = 0 := by
-  letI := (baseToFunctionField x).toAlgebra
-  rw [dAt, dif_neg]
+  let := (baseToFunctionField x).toAlgebra
+  rw [dAt, dite_eq_right]
   rintro ⟨y, T, -, hy, hvy⟩
   exact hv ⟨y, hy, hvy⟩
 
 theorem finite_support_dAt [IsSeparated x] [QuasiCompact x]
     (htriv : ∀ x : X, ∃ (V : X.Opens) (_ : M.restrict V.ι ≅ SheafOfModules.unit V.toScheme.ringCatSheaf), x ∈ V) :
     (Function.support (dAt M x V₀ e₀)).Finite := by
-  letI := (baseToFunctionField x).toAlgebra
+  let := (baseToFunctionField x).toAlgebra
   have hV₀ : ((V₀ : Set X)).Nonempty := by
     obtain ⟨⟨z, hz⟩⟩ := (inferInstance : Nonempty V₀)
     exact ⟨z, hz⟩
@@ -557,12 +553,12 @@ variable {K : Type u} [Field K] (x : X ⟶ Spec (CommRingCat.of K)) [IsIntegral 
 theorem φ_mem_lSpaceOn (U : X.Opens) [Nonempty U] (m : Γ(M, U)) :
     letI := (baseToFunctionField x).toAlgebra
     φ M V₀ e₀ U m ∈ lSpaceOn (placesOf x U) (divisor M x V₀ e₀ htriv) := by
-  letI := (baseToFunctionField x).toAlgebra
+  let := (baseToFunctionField x).toAlgebra
   intro v hv
   obtain ⟨y, hyU, hy, hvy⟩ := hv
   obtain ⟨V, e, hyV⟩ := htriv y
-  haveI : Nonempty (U ⊓ V : X.Opens) := ⟨⟨y, hyU, hyV⟩⟩
-  haveI : Nonempty V := ⟨⟨y, hyV⟩⟩
+  have : Nonempty (U ⊓ V : X.Opens) := ⟨⟨y, hyU, hyV⟩⟩
+  have : Nonempty V := ⟨⟨y, hyV⟩⟩
   rw [divisor_apply, exp_dAt_eq M x V₀ e₀ htriv V (frame M V e) y hyV hy (isGeneratorAt_frame M V e y) v hvy,
     ← functionFieldMap_restrict M V₀ e₀ (inf_le_left : U ⊓ V ≤ U) m,
     eq_smul_frame M V e (inf_le_right : U ⊓ V ≤ V) (rM M (inf_le_left : U ⊓ V ≤ U) m), φ_smul, functionFieldMap_restrict,
@@ -576,7 +572,7 @@ theorem exists_φ_eq (U : X.Opens) (hU : IsAffineOpen U) [hne : Nonempty U] (f :
     (hf : letI := (baseToFunctionField x).toAlgebra
       f ∈ lSpaceOn (placesOf x U) (divisor M x V₀ e₀ htriv)) :
     ∃ m : Γ(M, U), φ M V₀ e₀ U m = f := by
-  letI := (baseToFunctionField x).toAlgebra
+  let := (baseToFunctionField x).toAlgebra
 
   have htriv' := htriv
   choose Vt et hyt using htriv'
@@ -587,8 +583,8 @@ theorem exists_φ_eq (U : X.Opens) (hU : IsAffineOpen U) [hne : Nonempty U] (f :
   have hWU : ∀ y, W y ≤ U := fun y => (hgle y).trans inf_le_left
   have hWV : ∀ y, W y ≤ Vt y := fun y => (hgle y).trans inf_le_right
   have hWaff : ∀ y, IsAffineOpen (W y) := fun y => hU.basicOpen (g y)
-  haveI hWne : ∀ y, Nonempty (W y) := fun y => ⟨⟨y, hyg y⟩⟩
-  haveI hVne : ∀ y, Nonempty (Vt y) := fun y => ⟨⟨y, hyt y⟩⟩
+  have hWne : ∀ y, Nonempty (W y) := fun y => ⟨⟨y, hyg y⟩⟩
+  have hVne : ∀ y, Nonempty (Vt y) := fun y => ⟨⟨y, hyt y⟩⟩
 
   let c : U → X.functionField := fun y => φ M V₀ e₀ (Vt y) (frame M (Vt y) (et y))
   have hc : ∀ y, c y ≠ 0 := fun y => φ_frame_ne_zero M V₀ e₀ htriv (Vt y) (et y)
@@ -618,7 +614,7 @@ theorem exists_φ_eq (U : X.Opens) (hU : IsAffineOpen U) [hne : Nonempty U] (f :
   let F : TopCat.Sheaf Ab X := ⟨M.presheaf, M.isSheaf⟩
   have hcompat : TopCat.Presheaf.IsCompatible F.1 W ml := by
     intro i j
-    haveI := nonempty_inf (W i) (W j)
+    have := nonempty_inf (W i) (W j)
     have key : rM M (inf_le_left : W i ⊓ W j ≤ W i) (ml i) = rM M (inf_le_right : W i ⊓ W j ≤ W j) (ml j) := by
       apply φ_injective M V₀ e₀ htriv (W i ⊓ W j)
       rw [functionFieldMap_restrict, functionFieldMap_restrict, hml, hml]
@@ -637,7 +633,7 @@ theorem exists_φ_eq (U : X.Opens) (hU : IsAffineOpen U) [hne : Nonempty U] (f :
 theorem range_φ_eq (U : X.Opens) (hU : IsAffineOpen U) [Nonempty U] :
     letI := (baseToFunctionField x).toAlgebra
     Set.range (φ M V₀ e₀ U) = (lSpaceOn (placesOf x U) (divisor M x V₀ e₀ htriv) : Set X.functionField) := by
-  letI := (baseToFunctionField x).toAlgebra
+  let := (baseToFunctionField x).toAlgebra
   ext f
   constructor
   · rintro ⟨m, rfl⟩
@@ -672,7 +668,7 @@ theorem AlgebraicGeometry.Scheme.Modules.IsInvertible.exists_divisor_range_eq_lS
             (algebraMap (X.presheaf.stalk y) X.functionField).range = v.toValuationSubring.toSubring →
             WithZero.exp (D v) = v.adicValuation (φ U s)) := by
   classical
-  letI := (AlgebraicCurve.baseToFunctionField x).toAlgebra
+  let := (AlgebraicCurve.baseToFunctionField x).toAlgebra
 
   have htriv : ∀ z : X, ∃ (V : X.Opens) (_ : M.restrict V.ι ≅ SheafOfModules.unit V.toScheme.ringCatSheaf), z ∈ V := by
     intro z
@@ -680,7 +676,7 @@ theorem AlgebraicGeometry.Scheme.Modules.IsInvertible.exists_divisor_range_eq_lS
     exact ⟨V, (Scheme.Modules.restrictFunctorIsoPullback V.ι).app M ≪≫ e, hzV⟩
 
   obtain ⟨V₀, e₀, hηV₀⟩ := htriv (genericPoint X)
-  haveI : Nonempty V₀ := ⟨⟨genericPoint X, hηV₀⟩⟩
+  have : Nonempty V₀ := ⟨⟨genericPoint X, hηV₀⟩⟩
   let D := divisor M x V₀ e₀ htriv
   let φ' : ∀ U : X.Opens, Γ(M, U) →+ (X.functionField : Type u) := fun U =>
     if hU : Nonempty U then
@@ -690,12 +686,12 @@ theorem AlgebraicGeometry.Scheme.Modules.IsInvertible.exists_divisor_range_eq_lS
     else 0
   have hφ' : ∀ (U : X.Opens) [hU : Nonempty U] (m : Γ(M, U)), φ' U m = φ M V₀ e₀ U m := by
     intro U hU m
-    simp only [φ', dif_pos hU]
+    simp only [φ', dite_eq_left hU]
     rfl
   refine ⟨D, φ', ?_, ?_, ?_, ?_, ?_⟩
   · intro U V h hV m
-    haveI := hV
-    haveI : Nonempty U := let ⟨⟨z, hz⟩⟩ := hV; ⟨⟨z, h hz⟩⟩
+    have := hV
+    have : Nonempty U := let ⟨⟨z, hz⟩⟩ := hV; ⟨⟨z, h hz⟩⟩
     rw [hφ', hφ']
     exact functionFieldMap_restrict M V₀ e₀ h m
   · intro U hU a m
@@ -705,12 +701,12 @@ theorem AlgebraicGeometry.Scheme.Modules.IsInvertible.exists_divisor_range_eq_lS
     rw [hφ', hφ'] at h
     exact φ_injective M V₀ e₀ htriv U h
   · intro U hU hne
-    haveI := hne
+    have := hne
     have : (φ' U : Γ(M, U) → X.functionField) = φ M V₀ e₀ U := funext fun m => hφ' U m
     rw [this]
     exact range_φ_eq M x V₀ e₀ htriv U hU
   · intro U s y hyU hy hs v hv
-    haveI : Nonempty U := ⟨⟨y, hyU⟩⟩
+    have : Nonempty U := ⟨⟨y, hyU⟩⟩
     rw [hφ']
     simp only [D, divisor_apply]
     exact exp_dAt_eq M x V₀ e₀ htriv U s y hyU hy hs v hv

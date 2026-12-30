@@ -12,14 +12,9 @@ import Mathlib.RingTheory.LocalRing.Module
 import Mathlib.Algebra.Category.Ring.Constructions
 import Mathlib.LinearAlgebra.TensorProduct.RightExactness
 import Mathlib.RingTheory.IsTensorProduct
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.RelativeCartierDivisor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 import Mathlib.AlgebraicGeometry.Morphisms.Separated
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CartierDivisors.OfPoint
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleIdealSheaves.SectionKernelInvertible
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RelativeCartierDivisors.ResidualDivisor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CartierDivisors.RelativeEffective
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_IdealSheafData_isInvertible_of_isInvertible_comap
 
@@ -225,9 +220,9 @@ theorem Ideal.free_map_of_free_localizedModule (J : Ideal A) (r : A)
     [Module.Free (Localization (.powers r)) (LocalizedModule (.powers r) J)]
     (Aᵣ : Type*) [CommRing Aᵣ] [Algebra A Aᵣ] [IsLocalization.Away r Aᵣ] :
     Module.Free Aᵣ (J.map (algebraMap A Aᵣ) : Ideal Aᵣ) := by
-  letI := RingHomInvPair.of_ringEquiv
+  let := RingHomInvPair.of_ringEquiv
     (IsLocalization.algEquiv (.powers r) (Localization (.powers r)) Aᵣ).toRingEquiv
-  letI := RingHomInvPair.of_ringEquiv
+  let := RingHomInvPair.of_ringEquiv
     (IsLocalization.algEquiv (.powers r) (Localization (.powers r)) Aᵣ).toRingEquiv.symm
   set e := (IsLocalization.algEquiv (.powers r) (Localization (.powers r)) Aᵣ).toRingEquiv
   refine Module.Free.of_equiv (σ := (e : Localization (.powers r) →+* Aᵣ))
@@ -548,12 +543,12 @@ theorem chart {X Y : Scheme.{u}} (π : Y ⟶ X) [IsAffineHom π] [Flat π] [Surj
   set V : Y.affineOpens := ⟨π ⁻¹ᵁ U, U.2.preimage π⟩ with hVdef
   have hV : IsAffineOpen (V : Y.Opens) := V.2
 
-  letI alg : Algebra Γ(X, U) Γ(Y, V) := (π.appLE U V le_rfl).hom.toAlgebra
+  let alg : Algebra Γ(X, U) Γ(Y, V) := (π.appLE U V le_rfl).hom.toAlgebra
   have hφ : algebraMap Γ(X, U) Γ(Y, V) = (π.appLE U V le_rfl).hom := rfl
   have happ : (π.app U).hom = algebraMap Γ(X, U) Γ(Y, V) := by
     rw [hφ, Scheme.Hom.app_eq_appLE]
 
-  haveI : Module.Flat Γ(X, U) Γ(Y, V) :=
+  have : Module.Flat Γ(X, U) Γ(Y, V) :=
     Flat.flat_appLE π hU hV le_rfl
 
   have hsurj : Function.Surjective (PrimeSpectrum.comap (algebraMap Γ(X, U) Γ(Y, V))) := by
@@ -567,7 +562,7 @@ theorem chart {X Y : Scheme.{u}} (π : Y ⟶ X) [IsAffineHom π] [Flat π] [Surj
     rw [hφ, IsAffineOpen.comap_primeIdealOf_appLE (U : X.Opens) hU (V : Y.Opens) hV le_rfl hyV,
       IsAffineOpen.fromSpec_primeIdealOf]
     exact hy
-  haveI : Module.FaithfullyFlat Γ(X, U) Γ(Y, V) := Module.FaithfullyFlat.of_comap_surjective hsurj
+  have : Module.FaithfullyFlat Γ(X, U) Γ(Y, V) := Module.FaithfullyFlat.of_comap_surjective hsurj
 
   have hB : ∀ 𝔮 : PrimeSpectrum Γ(Y, V), ∃ u ∉ 𝔮.asIdeal,
       ∃ g ∈ nonZeroDivisors (Localization.Away u),
@@ -588,13 +583,13 @@ theorem chart {X Y : Scheme.{u}} (π : Y ⟶ X) [IsAffineHom π] [Flat π] [Surj
       have : 𝔮 ∈ hV.fromSpec ⁻¹ᵁ Y.basicOpen b := hyb
       rw [hV.fromSpec_preimage_basicOpen] at this
       exact (PrimeSpectrum.mem_basicOpen _ _).mp this
-    · haveI := hV.isLocalization_basicOpen b
+    · have := hV.isLocalization_basicOpen b
       refine Ideal.exists_nonZeroDivisor_map_eq_span_of_algEquiv
         (IsLocalization.algEquiv (.powers b) Γ(Y, Y.basicOpen b) (Localization.Away b)) _ ?_
       refine ⟨(Y.presheaf.map (homOfLE hWW').op).hom g', ?_, ?_⟩
       ·
-        letI := (Y.presheaf.map (homOfLE hWW').op).hom.toAlgebra
-        haveI := (Y.affineBasicOpen u').2.isLocalization_of_eq_basicOpen b' (homOfLE hWW') hbb'
+        let := (Y.presheaf.map (homOfLE hWW').op).hom.toAlgebra
+        have := (Y.affineBasicOpen u').2.isLocalization_of_eq_basicOpen b' (homOfLE hWW') hbb'
         exact IsLocalization.nonZeroDivisors_le_comap (M := .powers b')
           (S := Γ(Y, Y.affineBasicOpen (U := V) b)) hg'
       ·
@@ -612,7 +607,7 @@ theorem chart {X Y : Scheme.{u}} (π : Y ⟶ X) [IsAffineHom π] [Flat π] [Surj
 
   obtain ⟨s, hs, hloc⟩ := (I.ideal U).exists_span_singleton_nonZeroDivisor_of_faithfullyFlat' hB
     (hU.primeIdealOf ⟨x, hxU⟩)
-  haveI := hU.isLocalization_basicOpen s
+  have := hU.isLocalization_basicOpen s
   obtain ⟨j, hj, hgen⟩ := hloc Γ(X, X.basicOpen s)
   refine ⟨s, ?_, j, hj, ?_⟩
   · have : hU.primeIdealOf ⟨x, hxU⟩ ∈ hU.fromSpec ⁻¹ᵁ X.basicOpen s := by
@@ -697,7 +692,7 @@ theorem step (r : ℕ)
   have := D.locallyOfFinitePresentation
 
   let π : D.I.subscheme ⟶ T := D.I.subschemeι ≫ pullback.snd f g
-  haveI : Surjective π := by
+  have : Surjective π := by
     refine (Scheme.Hom.one_le_finrank_iff_surjective π).mp fun t => ?_
     show 1 ≤ (D.I.subschemeι ≫ pullback.snd f g).finrank t
     rw [D.finrank_eq t]
@@ -727,8 +722,8 @@ theorem step (r : ℕ)
   obtain ⟨E, hE⟩ := RelEffCartierDiv.exists_I_eq_ker_graphOver_mul D' a ha hle
 
   have hgr : (graphOver f a ha).ker.IsInvertible := by
-    haveI := smoothOfRelativeDimension_isStableUnderBaseChange (n := 1)
-    haveI : SmoothOfRelativeDimension 1 (pullback.snd f g') :=
+    have := smoothOfRelativeDimension_isStableUnderBaseChange (n := 1)
+    have : SmoothOfRelativeDimension 1 (pullback.snd f g') :=
       MorphismProperty.pullback_snd _ _ inferInstance
     exact Scheme.Hom.isInvertible_ker_of_comp_eq_id (graphOver f a ha) (graphOver_snd f a ha)
   have hD' : (D.I.comap (mapOnProdOver f π hπ)).IsInvertible := by
@@ -737,9 +732,9 @@ theorem step (r : ℕ)
     exact hgr.mul (ih E)
 
   have hbc := (isPullback_mapOnProdOver f π hπ).flip
-  haveI : IsFinite (mapOnProdOver f π hπ) := MorphismProperty.of_isPullback hbc inferInstance
-  haveI : Flat (mapOnProdOver f π hπ) := MorphismProperty.of_isPullback hbc inferInstance
-  haveI : Surjective (mapOnProdOver f π hπ) := MorphismProperty.of_isPullback hbc inferInstance
+  have : IsFinite (mapOnProdOver f π hπ) := MorphismProperty.of_isPullback hbc inferInstance
+  have : Flat (mapOnProdOver f π hπ) := MorphismProperty.of_isPullback hbc inferInstance
+  have : Surjective (mapOnProdOver f π hπ) := MorphismProperty.of_isPullback hbc inferInstance
   exact Scheme.IdealSheafData.isInvertible_of_isInvertible_comap (mapOnProdOver f π hπ) D.I hD'
 
 theorem isInvertible : ∀ (r : ℕ) {T : Scheme.{u}} {g : T ⟶ S} (D : RelEffCartierDiv f r g),

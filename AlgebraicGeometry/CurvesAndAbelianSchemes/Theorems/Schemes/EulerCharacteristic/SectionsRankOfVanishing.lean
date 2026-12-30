@@ -1,9 +1,5 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.OrderedAffineCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.OfModules
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.EulerCharacteristic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.GlobalSectionsEquivH0
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_finrank_sections_eq_eulerChar_of_iso_of_forall_subsingleton_HSucc
 
@@ -19,9 +15,9 @@ theorem solution
     (hvan : ∀ i : ℕ, Subsingleton ((OModulePresheaf.ofModules π 𝓟).HSucc 𝒦 i)) :
     letI := Scheme.TwoAffineOpenCover.moduleSectionsOfHom π 𝓝 ⊤
     ((Module.finrank R Γ(𝓝, ⊤) : ℕ) : ℤ) = (OModulePresheaf.ofModules π 𝓟).eulerChar 𝒦 := by
-  letI iA : Algebra R Γ(V, ⊤) := Scheme.TwoAffineOpenCover.algebraOfHom π ⊤
-  letI i𝓝 : Module R Γ(𝓝, ⊤) := Scheme.TwoAffineOpenCover.moduleSectionsOfHom π 𝓝 ⊤
-  letI i𝓟 : Module R Γ(𝓟, ⊤) := Scheme.TwoAffineOpenCover.moduleSectionsOfHom π 𝓟 ⊤
+  let iA : Algebra R Γ(V, ⊤) := Scheme.TwoAffineOpenCover.algebraOfHom π ⊤
+  let i𝓝 : Module R Γ(𝓝, ⊤) := Scheme.TwoAffineOpenCover.moduleSectionsOfHom π 𝓝 ⊤
+  let i𝓟 : Module R Γ(𝓟, ⊤) := Scheme.TwoAffineOpenCover.moduleSectionsOfHom π 𝓟 ⊤
 
   let eT : Γ(𝓝, ⊤) ≃ₗ[R] Γ(𝓟, ⊤) :=
     { toFun := fun x => e.hom.app ⊤ x
@@ -45,16 +41,16 @@ theorem solution
     rw [OModulePresheaf.cechFinrank_zero, h0]
   have hcs : ∀ i : ℕ, (OModulePresheaf.ofModules π 𝓟).cechFinrank 𝒦 (i + 1) = 0 := fun i => by
     rw [OModulePresheaf.cechFinrank_succ]
-    haveI := hvan i
+    have := hvan i
     exact Module.finrank_zero_of_subsingleton
   rw [OModulePresheaf.eulerChar_def]
   rcases Nat.eq_zero_or_pos (Fintype.card 𝒦.ι) with hz | hpos
   ·
-    haveI : IsEmpty 𝒦.ι := Fintype.card_eq_zero_iff.mp hz
-    haveI : IsEmpty (𝒦.Idx 0) := ⟨fun s => IsEmpty.false (s.1 0)⟩
-    haveI : Subsingleton ((OModulePresheaf.ofModules π 𝓟).cochain 𝒦 0) := by
+    have : IsEmpty 𝒦.ι := Fintype.card_eq_zero_iff.mp hz
+    have : IsEmpty (𝒦.Idx 0) := ⟨fun s => IsEmpty.false (s.1 0)⟩
+    have : Subsingleton ((OModulePresheaf.ofModules π 𝓟).cochain 𝒦 0) := by
       unfold OModulePresheaf.cochain; infer_instance
-    haveI : Subsingleton ((OModulePresheaf.ofModules π 𝓟).H0 𝒦) := inferInstance
+    have : Subsingleton ((OModulePresheaf.ofModules π 𝓟).H0 𝒦) := inferInstance
     rw [hz, Finset.range_zero, Finset.sum_empty, h0, Module.finrank_zero_of_subsingleton]
     rfl
   · obtain ⟨m, hm⟩ : ∃ m, Fintype.card 𝒦.ι = m + 1 := ⟨_, (Nat.succ_pred_eq_of_pos hpos).symm⟩

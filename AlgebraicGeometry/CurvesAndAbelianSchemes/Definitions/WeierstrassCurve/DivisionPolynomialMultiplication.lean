@@ -1,6 +1,3 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.WeierstrassCurve.AdditionFormula
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.EllipticCurve.NetPairing
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.TateCurve.SymmetricAdditionLaw
 
 set_option autoImplicit false
@@ -86,7 +83,7 @@ lemma preΨ'_five : W.preΨ' 5 = W.preΨ₄ * W.Ψ₂Sq ^ 2 - W.Ψ₃ ^ 3 := by
 
 lemma ΨSq_five : W.ΨSq 5 = (W.preΨ₄ * W.Ψ₂Sq ^ 2 - W.Ψ₃ ^ 3) ^ 2 := by
   rw [show (5 : ℤ) = ((5 : ℕ) : ℤ) by rfl, ΨSq_ofNat, preΨ'_five,
-    if_neg (by decide : ¬Even (5 : ℕ)), mul_one]
+    ite_eq_right (by decide : ¬Even (5 : ℕ)), mul_one]
 
 lemma X_mul_Ψ₂Sq_sub_Φ_two_eval (t : F) :
     t * (W.Ψ₂Sq).eval t - (W.Φ 2).eval t = (W.Ψ₃).eval t := by
@@ -187,13 +184,13 @@ lemma preΨ'_five_eq : W.preΨ' 5 = W.preΨ₄ * W.Ψ₂Sq ^ 2 - W.Ψ₃ ^ 3 := 
 lemma preΨ'_seven_eq :
     W.preΨ' 7 = (W.preΨ₄ * W.Ψ₂Sq ^ 2 - W.Ψ₃ ^ 3) * W.Ψ₃ ^ 3 - W.preΨ₄ ^ 3 * W.Ψ₂Sq ^ 2 := by
   rw [show (7 : ℕ) = 2 * (1 + 2) + 1 by rfl, preΨ'_odd]
-  simp only [Nat.reduceAdd, preΨ'_two, preΨ'_three, preΨ'_four, Nat.not_even_one, if_false,
+  simp only [Nat.reduceAdd, preΨ'_two, preΨ'_three, preΨ'_four, Nat.not_even_one, ite_false,
     mul_one, one_mul, preΨ'_five_eq]
 
 lemma ΨSq_seven_eq : W.ΨSq 7 =
     ((W.preΨ₄ * W.Ψ₂Sq ^ 2 - W.Ψ₃ ^ 3) * W.Ψ₃ ^ 3 - W.preΨ₄ ^ 3 * W.Ψ₂Sq ^ 2) ^ 2 := by
   rw [show (7 : ℤ) = ((7 : ℕ) : ℤ) by rfl, ΨSq_ofNat, preΨ'_seven_eq,
-    if_neg (by decide : ¬Even (7 : ℕ)), mul_one]
+    ite_eq_right (by decide : ¬Even (7 : ℕ)), mul_one]
 
 lemma eval_Φ_three (t : F) :
     (W.Φ 3).eval t = t * (W.Ψ₃).eval t ^ 2 - (W.preΨ₄).eval t * (W.Ψ₂Sq).eval t := by
@@ -218,30 +215,30 @@ section ParityResolved
 variable {m : ℤ}
 
 lemma ΨSq_of_even (h : Even m) : W.ΨSq m = W.preΨ m ^ 2 * W.Ψ₂Sq := by
-  rw [show W.ΨSq m = W.preΨ m ^ 2 * if Even m then W.Ψ₂Sq else 1 from rfl, if_pos h]
+  rw [show W.ΨSq m = W.preΨ m ^ 2 * if Even m then W.Ψ₂Sq else 1 from rfl, ite_eq_left h]
 
 lemma ΨSq_of_odd (h : ¬Even m) : W.ΨSq m = W.preΨ m ^ 2 := by
-  rw [show W.ΨSq m = W.preΨ m ^ 2 * if Even m then W.Ψ₂Sq else 1 from rfl, if_neg h, mul_one]
+  rw [show W.ΨSq m = W.preΨ m ^ 2 * if Even m then W.Ψ₂Sq else 1 from rfl, ite_eq_right h, mul_one]
 
 lemma Φ_of_even (h : Even m) :
     W.Φ m = X * W.ΨSq m - W.preΨ (m + 1) * W.preΨ (m - 1) := by
   rw [show W.Φ m = X * W.ΨSq m - W.preΨ (m + 1) * W.preΨ (m - 1) *
-      if Even m then 1 else W.Ψ₂Sq from rfl, if_pos h, mul_one]
+      if Even m then 1 else W.Ψ₂Sq from rfl, ite_eq_left h, mul_one]
 
 lemma Φ_of_odd (h : ¬Even m) :
     W.Φ m = X * W.ΨSq m - W.preΨ (m + 1) * W.preΨ (m - 1) * W.Ψ₂Sq := by
   rw [show W.Φ m = X * W.ΨSq m - W.preΨ (m + 1) * W.preΨ (m - 1) *
-      if Even m then 1 else W.Ψ₂Sq from rfl, if_neg h]
+      if Even m then 1 else W.Ψ₂Sq from rfl, ite_eq_right h]
 
 lemma preΨ_odd_of_even (h : Even m) :
     W.preΨ (2 * m + 1) =
       W.preΨ (m + 2) * W.preΨ m ^ 3 * W.Ψ₂Sq ^ 2 - W.preΨ (m - 1) * W.preΨ (m + 1) ^ 3 := by
-  rw [preΨ_odd, if_pos h, if_pos h, mul_one]
+  rw [preΨ_odd, ite_eq_left h, ite_eq_left h, mul_one]
 
 lemma preΨ_odd_of_odd (h : ¬Even m) :
     W.preΨ (2 * m + 1) =
       W.preΨ (m + 2) * W.preΨ m ^ 3 - W.preΨ (m - 1) * W.preΨ (m + 1) ^ 3 * W.Ψ₂Sq ^ 2 := by
-  rw [preΨ_odd, if_neg h, if_neg h, mul_one]
+  rw [preΨ_odd, ite_eq_right h, ite_eq_right h, mul_one]
 
 end ParityResolved
 
@@ -301,11 +298,11 @@ lemma X_mul_ΨSq_sub_Φ_sq :
   by_cases hm : Even m
   · have hm1 : ¬Even (m + 1) := fun h => (Int.even_add_one.mp h) hm
     have hm2 : ¬Even (m - 1) := fun h => (Int.even_sub_one.mp h) hm
-    rw [if_pos hm, W.ΨSq_of_odd hm1, W.ΨSq_of_odd hm2]
+    rw [ite_eq_left hm, W.ΨSq_of_odd hm1, W.ΨSq_of_odd hm2]
     ring
   · have hm1 : Even (m + 1) := Int.even_add_one.mpr hm
     have hm2 : Even (m - 1) := Int.even_sub_one.mpr hm
-    rw [if_neg hm, W.ΨSq_of_even hm1, W.ΨSq_of_even hm2]
+    rw [ite_eq_right hm, W.ΨSq_of_even hm1, W.ΨSq_of_even hm2]
     ring
 
 lemma Φ_succ_mul_ΨSq_sub_Φ_mul_ΨSq_succ :
@@ -354,14 +351,14 @@ lemma preΨ'_six_eq :
 
 lemma ΨSq_five_eq : W.ΨSq 5 = (W.preΨ₄ * W.Ψ₂Sq ^ 2 - W.Ψ₃ ^ 3) ^ 2 := by
   rw [show (5 : ℤ) = ((5 : ℕ) : ℤ) by rfl, ΨSq_ofNat, W.preΨ'_five_eq,
-    if_neg (by decide : ¬Even (5 : ℕ)), mul_one]
+    ite_eq_right (by decide : ¬Even (5 : ℕ)), mul_one]
 
 lemma Φ_five_eq :
     W.Φ 5 = X * (W.preΨ₄ * W.Ψ₂Sq ^ 2 - W.Ψ₃ ^ 3) ^ 2 -
       W.Ψ₃ * (W.preΨ₄ * W.Ψ₂Sq ^ 2 - W.Ψ₃ ^ 3 - W.preΨ₄ ^ 2) * W.preΨ₄ * W.Ψ₂Sq := by
   rw [show (5 : ℤ) = ((4 : ℕ) + 1 : ℤ) by rfl, Φ_ofNat, show (4 : ℕ) + 1 = 5 by rfl,
-    show (4 : ℕ) + 2 = 6 by rfl, if_pos (by decide : Even (4 : ℕ)),
-    if_pos (by decide : Even (4 : ℕ)), preΨ'_four, W.preΨ'_five_eq, W.preΨ'_six_eq]
+    show (4 : ℕ) + 2 = 6 by rfl, ite_eq_left (by decide : Even (4 : ℕ)),
+    ite_eq_left (by decide : Even (4 : ℕ)), preΨ'_four, W.preΨ'_five_eq, W.preΨ'_six_eq]
   ring
 
 end SmallIndex

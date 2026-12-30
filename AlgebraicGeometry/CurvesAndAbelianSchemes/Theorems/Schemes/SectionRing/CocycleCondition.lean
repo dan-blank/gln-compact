@@ -1,14 +1,10 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.SectionRing
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SectionRing.PullbackAlgHom
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SectionRing.FlatBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.GradedRings.TensorProductBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModulePullback.CompTensor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModulePullback.CompUnit
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModulePullback.TensorUnitIso
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModulePullback.AdjunctionUnitComposition
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.ProjPresentation
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SectionRing.Existence
 section
@@ -53,10 +49,10 @@ theorem solution
   have ha' : IsPullback a f'' f' (Spec.map (CommRingCat.ofHom (algebraMap S' (S' ⊗[S] B)))) := by
     rw [← hincl]; exact ha
 
-  letI : Algebra S' R'' := ((algebraMap (S' ⊗[S] B) R'').comp (algebraMap S' (S' ⊗[S] B))).toAlgebra
-  haveI : IsScalarTower S' (S' ⊗[S] B) R'' :=
+  let : Algebra S' R'' := ((algebraMap (S' ⊗[S] B) R'').comp (algebraMap S' (S' ⊗[S] B))).toAlgebra
+  have : IsScalarTower S' (S' ⊗[S] B) R'' :=
     IsScalarTower.of_algebraMap_eq (R := S') (S := S' ⊗[S] B) (A := R'') (fun _ => rfl)
-  haveI : IsScalarTower S S' R'' :=
+  have : IsScalarTower S S' R'' :=
     IsScalarTower.of_algebraMap_eq (R := S) (S := S') (A := R'') (fun s => by
       change algebraMap S R'' s = algebraMap (S' ⊗[S] B) R'' (algebraMap S' (S' ⊗[S] B) (algebraMap S S' s))
       rw [← IsScalarTower.algebraMap_apply S S' (S' ⊗[S] B) s, ← IsScalarTower.algebraMap_apply S (S' ⊗[S] B) R'' s])
@@ -568,7 +564,7 @@ lemma outL_map_assoc (D : (S' ⊗[S] R') →ₐ[S] R''') (ψ : (R' ⊗[S] S') �
       (D.comp (ψ.comp (includeRight : S' →ₐ[S] R' ⊗[S] S')))
       (fun _ _ => Commute.all _ _) := by
   refine AlgHom.toLinearMap_injective (TensorProduct.ext_threefold fun s r u => ?_)
-  simp [Algebra.TensorProduct.assoc_tmul, outL_tmul, Algebra.TensorProduct.lift_tmul]
+  simp [outL_tmul, Algebra.TensorProduct.lift_tmul]
   rw [mul_assoc, ← map_mul, ← map_mul, Algebra.TensorProduct.tmul_mul_tmul, mul_one, one_mul]
 
 lemma sigma_beta_eq_bT (σ : R'' →ₐ[S] R''') (ϑ₁ : R' →ₐ[S] R'') (ρ : R' →ₐ[S] R''')
@@ -713,16 +709,16 @@ theorem solution
     simp only [AlgHom.comp_apply]
     simp only [Algebra.TensorProduct.assoc_tmul, Algebra.TensorProduct.map_tmul,
       Algebra.TensorProduct.comm_tmul, Algebra.TensorProduct.assoc_symm_tmul,
-      AlgHom.id_apply, AlgEquiv.coe_algHom]
+      AlgHom.id_apply, AlgEquiv.coe_toAlgHom]
     have hpipe2 := AlgHom.congr_fun (K6.outL_map_assoc (K6.bS S' ((Algebra.TensorProduct.includeRight (R := S) (A := S') (B := S' ⊗[S] S')).comp (Algebra.TensorProduct.includeLeft : S' →ₐ[S] S' ⊗[S] S')) (σ₁₃.comp ϑ₂)) (Algebra.TensorProduct.comm S R' S').toAlgHom)
       ((φ.toAlgHom (r ⊗ₜ u)) ⊗ₜ t)
-    simp only [AlgHom.comp_apply, AlgEquiv.coe_algHom] at hpipe2
+    simp only [AlgHom.comp_apply, AlgEquiv.coe_toAlgHom] at hpipe2
     rw [hpipe2, Algebra.TensorProduct.lift_tmul]
     have hf2 : ((K6.bS S' ((Algebra.TensorProduct.includeRight (R := S) (A := S') (B := S' ⊗[S] S')).comp (Algebra.TensorProduct.includeLeft : S' →ₐ[S] S' ⊗[S] S')) (σ₁₃.comp ϑ₂)).comp ((Algebra.TensorProduct.comm S R' S').toAlgHom.comp
         (Algebra.TensorProduct.includeRight : S' →ₐ[S] R' ⊗[S] S'))) t =
         (IsScalarTower.toAlgHom S (S' ⊗[S] (S' ⊗[S] S')) R''') ((1:S') ⊗ₜ (t ⊗ₜ (1:S'))) := by
       simp only [AlgHom.comp_apply, Algebra.TensorProduct.includeRight_apply]
-      simp only [AlgEquiv.coe_algHom, Algebra.TensorProduct.comm_tmul, K6.bS_tmul_eq_mul, AlgHom.coe_comp,
+      simp only [AlgEquiv.coe_toAlgHom, Algebra.TensorProduct.comm_tmul, K6.bS_tmul_eq_mul, AlgHom.coe_comp,
         Function.comp_apply, Algebra.TensorProduct.includeLeft_apply, Algebra.TensorProduct.includeRight_apply,
         IsScalarTower.coe_toAlgHom', map_one, mul_one]
     have hg2 : ∀ z : S' ⊗[S] R', K6.outL S' ((K6.bS S' ((Algebra.TensorProduct.includeRight (R := S) (A := S') (B := S' ⊗[S] S')).comp (Algebra.TensorProduct.includeLeft : S' →ₐ[S] S' ⊗[S] S')) (σ₁₃.comp ϑ₂)).comp ((Algebra.TensorProduct.comm S R' S').toAlgHom.comp
@@ -736,7 +732,7 @@ theorem solution
       | tmul s r' =>
         have hr2 : (K6.bS S' ((Algebra.TensorProduct.includeRight (R := S) (A := S') (B := S' ⊗[S] S')).comp (Algebra.TensorProduct.includeLeft : S' →ₐ[S] S' ⊗[S] S')) (σ₁₃.comp ϑ₂)) ((Algebra.TensorProduct.comm S R' S').toAlgHom ((Algebra.TensorProduct.includeLeft :
             R' →ₐ[S] R' ⊗[S] S') r')) = σ₁₃ (ϑ₂ r') := by
-          simp only [Algebra.TensorProduct.includeLeft_apply, AlgEquiv.coe_algHom, Algebra.TensorProduct.comm_tmul,
+          simp only [Algebra.TensorProduct.includeLeft_apply, AlgEquiv.coe_toAlgHom, Algebra.TensorProduct.comm_tmul,
             K6.bS_tmul_eq_mul, AlgHom.coe_comp, Function.comp_apply, map_one, one_mul]
         rw [K6.outL_tmul, K6.bS_tmul_eq_mul, AlgHom.comp_apply, AlgHom.comp_apply, hr2]
         simp
@@ -754,10 +750,10 @@ theorem solution
     rw [h]
     simp [Algebra.TensorProduct.assoc_tmul, Algebra.TensorProduct.lift_tmul]
   have hbijGA : Function.Bijective ⇑((Algebra.TensorProduct.lift (σ₁₂.comp ϑ₁) ((IsScalarTower.toAlgHom S (S' ⊗[S] (S' ⊗[S] S')) R''').comp (Algebra.TensorProduct.includeRight (R := S) (A := S') (B := S' ⊗[S] S'))) (fun _ _ => Commute.all _ _)).comp (Algebra.TensorProduct.assoc S S S R' S' S').toAlgHom) := by
-    simp only [AlgHom.coe_comp, AlgEquiv.coe_algHom]
+    simp only [AlgHom.coe_comp, AlgEquiv.coe_toAlgHom]
     exact hbij.comp (Algebra.TensorProduct.assoc S S S R' S' S').bijective
   have hsurjR : Function.Surjective ⇑((Algebra.TensorProduct.map (AlgHom.id S S') (Algebra.TensorProduct.comm S R' S').toAlgHom).comp ((Algebra.TensorProduct.assoc S S S S' R' S').toAlgHom.comp ((Algebra.TensorProduct.map φ.toAlgHom (AlgHom.id S S')).comp ((Algebra.TensorProduct.assoc S S S R' S' S').symm.toAlgHom.comp ((Algebra.TensorProduct.map (AlgHom.id S R') (Algebra.TensorProduct.comm S S' S').toAlgHom).comp (Algebra.TensorProduct.assoc S S S R' S' S').toAlgHom))))) := by
-    simp only [AlgHom.coe_comp, AlgEquiv.coe_algHom]
+    simp only [AlgHom.coe_comp, AlgEquiv.coe_toAlgHom]
     refine Function.Surjective.comp ?_ (Function.Surjective.comp ?_
       (Function.Surjective.comp ?_ (Function.Surjective.comp ?_
         (Function.Surjective.comp ?_ ?_))))
@@ -919,7 +915,7 @@ attribute [local instance] MvPolynomial.gradedAlgebra
 private theorem exists_algebra_tower {S T A : Type u} [CommRing S] [CommRing T] [CommRing A] [Algebra S T]
     (iTA : Algebra T A) :
     ∃ (i : Algebra S A), @IsScalarTower S T A _ iTA.toSMul i.toSMul := by
-  letI : Algebra S A := Algebra.compHom A (algebraMap S T)
+  let : Algebra S A := Algebra.compHom A (algebraMap S T)
   exact ⟨this, IsScalarTower.of_algebraMap_eq fun _ => rfl⟩
 
 private theorem exists_coface_algebras {S S'' T A : Type u} [CommRing S] [CommRing S''] [CommRing T] [CommRing A]
@@ -928,8 +924,8 @@ private theorem exists_coface_algebras {S S'' T A : Type u} [CommRing S] [CommRi
     ∃ (i₁ : Algebra S'' T) (i₂ : Algebra S'' A),
       @IsScalarTower S'' T A i₁.toSMul iTA.toSMul i₂.toSMul ∧ @IsScalarTower S S'' A _ i₂.toSMul _ ∧
       (∀ u, @algebraMap S'' T _ _ i₁ u = g u) ∧ (∀ u, @algebraMap S'' A _ _ i₂ u = algebraMap T A (g u)) := by
-  letI i₁ : Algebra S'' T := g.toRingHom.toAlgebra
-  letI i₂ : Algebra S'' A := ((algebraMap T A).comp g.toRingHom).toAlgebra
+  let i₁ : Algebra S'' T := g.toRingHom.toAlgebra
+  let i₂ : Algebra S'' A := ((algebraMap T A).comp g.toRingHom).toAlgebra
   refine ⟨i₁, i₂, IsScalarTower.of_algebraMap_eq fun _ => rfl, ?_, fun _ => rfl, fun _ => rfl⟩
   exact IsScalarTower.of_algebraMap_eq fun s => by
     change algebraMap S A s = algebraMap T A (g (algebraMap S S'' s))
@@ -992,8 +988,8 @@ theorem solution
   classical
 
   obtain ⟨N, 𝔓, h𝔓⟩ := hva
-  haveI : IsClosedImmersion 𝔓.toProj := h𝔓
-  haveI : IsProper f' := by rw [← 𝔓.toProj_π]; infer_instance
+  have : IsClosedImmersion 𝔓.toProj := h𝔓
+  have : IsProper f' := by rw [← 𝔓.toProj_π]; infer_instance
 
   have hL''' : Scheme.Modules.IsInvertible ((Scheme.Modules.pullback b₁₂).obj ((Scheme.Modules.pullback a₁).obj L')) := (hL'.pullback a₁).pullback b₁₂
   obtain ⟨R''', _, iR3, 𝓡''', _, ι''', hR'''⟩ :=
@@ -1086,7 +1082,7 @@ theorem solution
       (Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeLeft : S' →ₐ[S] S' ⊗[S] (S' ⊗[S] S')).toRingHom)) := by
     have hp := hb₁₂.paste_horiz ha₁
     rw [← Spec.map_comp, ← CommRingCat.ofHom_comp] at hp
-    convert hp using 3 <;> try rfl
+    convert hp using 3; try rfl
   obtain ⟨ρ, hρdeg, hρ, -, -, hρbij⟩ :=
     AlgebraicGeometry.GradedOAlgebra.IsSectionRing.exists_algHom_bijective_lift_tensorProduct_of_isPullback S' (S' ⊗[S] S') f' f'''
       (b₁₂ ≫ a₁) hq L' hL' ((Scheme.Modules.pullback b₁₂).obj ((Scheme.Modules.pullback a₁).obj L')) (((Scheme.Modules.pullbackComp b₁₂ a₁).app L').symm ≪≫ (Scheme.Modules.pullback b₁₂).mapIso (Iso.refl ((Scheme.Modules.pullback a₁).obj L')) ≪≫ (Iso.refl ((Scheme.Modules.pullback b₁₂).obj ((Scheme.Modules.pullback a₁).obj L')))) R' 𝓡' ι' hR' R''' 𝓡''' ι''' hR'''

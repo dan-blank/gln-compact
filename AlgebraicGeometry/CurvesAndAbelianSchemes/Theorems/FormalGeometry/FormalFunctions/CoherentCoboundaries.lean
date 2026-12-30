@@ -1,10 +1,6 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.OrderedAffineCover
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.CoverComap
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Hom
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Gluing.ZariskiRelativeGluingFinite
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.FormalGeometry.FormalFunctions.StructureSheafCoboundaries
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_d_eq_d_of_forall_d_mem_pow_smul_of_isProper
 attribute [-instance] AlgebraicGeometry.OModulePresheaf.instSubsingletonObjZero AlgebraicGeometry.OModulePresheaf.Leray.relAltC_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltCechDifferential_modΓ AlgebraicGeometry.OModulePresheaf.Leray.relAltC_modΓ AlgebraicGeometry.OModulePresheaf.Leray.biC_abGrp AlgebraicGeometry.OModulePresheaf.Leray.relAltH_modΓ AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltCechDifferential_smul AlgebraicGeometry.OModulePresheaf.Leray.relAltH_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.relAltH_smul AlgebraicGeometry.OModulePresheaf.Leray.biC_module AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instDecidableEqIdx AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintype AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instLinearOrder AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintypeIdx DoubleComplex.instModuleE₂I DoubleComplex.Bounded.modR DoubleComplex.instModuleE₂II DoubleComplex.instAddCommGroupE₂II DoubleComplex.Bounded.abGrp DoubleComplex.instAddCommGroupE₂I AlgebraicGeometry.ChowDatum.hι_closed AlgebraicGeometry.ChowDatumProj.hιN_closed AlgebraicGeometry.ChowDatumProj.hp_proper AlgebraicGeometry.ChowDatum.hp_isoU AlgebraicGeometry.ChowDatum.hp_proper AlgebraicGeometry.ProjSpace.algebraAway AlgebraicGeometry.ProjSpace.instIsProperProdOverπ AlgebraicGeometry.ChowDatumProj.hp_isoU AlgebraicGeometry.ProjSpace.isProper_π AlgebraicGeometry.ProjSpace.finiteType_mvPolynomial ProjSpaceCech.GradedModule.H.module ProjSpaceCech.GradedModule.H.addCommGroup ProjSpaceCech.GradedModule.sec.instAdd ProjSpaceCech.GradedModule.sec.instNeg ProjSpaceCech.GradedModule.addCommGroup₂ ProjSpaceCech.GradedModule.Frac.setoid ProjSpaceCech.GradedModule.modR ProjSpaceCech.GradedModule.sec.instModule ProjSpaceCech.GradedModule.sec.instAddCommGroup ProjSpaceCech.GradedModule.sec.instZero
@@ -119,7 +115,7 @@ set_option backward.isDefEq.respectTransparency false in
 lemma coequifibered (hq : F.IsQuasicoherent) : (α F).Coequifibered := by
   refine coequifibered_iff_forall_isLocalizationAway.mpr fun U f ↦ ?_
   simp only [α_app, CommRingCat.hom_ofHom]
-  letI inst : Algebra (T F U.1) (T F (P.basicOpen f)) := (ρ F (P.basicOpen_le f)).toAlgebra
+  let inst : Algebra (T F U.1) (T F (P.basicOpen f)) := (ρ F (P.basicOpen_le f)).toAlgebra
   change IsLocalization.Away (algebraMap Γ(P, U.1) (T F U.1) f) (T F (P.basicOpen f))
   have hΓ : IsLocalization.Away f Γ(P, P.basicOpen f) := U.2.isLocalization_basicOpen f
   have halg : ∀ x : T F U.1, algebraMap (T F U.1) (T F (P.basicOpen f)) x = ρ F (P.basicOpen_le f) x :=
@@ -345,7 +341,7 @@ theorem isFinite_p (hc : F.IsCoherent) : IsFinite (p hq) := by
   refine AlgebraicGeometry.Scheme.AffineZariskiSite.isFinite_toBase_relativeGluingData (coequifibered hq) fun U => ?_
   change (algebraMap Γ(P, U.1) (T F U.1)).Finite
   rw [RingHom.finite_algebraMap]
-  haveI : Module.Finite Γ(P, U.1) (F.obj U.1) := hc ⟨U.1, U.2⟩
+  have : Module.Finite Γ(P, U.1) (F.obj U.1) := hc ⟨U.1, U.2⟩
   exact inferInstanceAs (Module.Finite Γ(P, U.1) (Γ(P, U.1) × F.obj U.1))
 
 end Sections
@@ -372,12 +368,12 @@ lemma σT_apply (a : A) : σT F U a = inl ((Scheme.TwoAffineOpenCover.algebraOfH
 
 lemma algebraMap_smul_eq (a : A) (m : F.obj U) :
     (Scheme.TwoAffineOpenCover.algebraOfHom q U).algebraMap a • m = a • m := by
-  letI := Scheme.TwoAffineOpenCover.algebraOfHom q U
+  let := Scheme.TwoAffineOpenCover.algebraOfHom q U
   exact algebraMap_smul Γ(P, U) a m
 
 lemma sections_smul_mem {m : F.obj U} (hm : m ∈ I' • (⊤ : Submodule A (F.obj U))) (r : Γ(P, U)) :
     r • m ∈ I' • (⊤ : Submodule A (F.obj U)) := by
-  letI := Scheme.TwoAffineOpenCover.algebraOfHom q U
+  let := Scheme.TwoAffineOpenCover.algebraOfHom q U
   refine Submodule.smul_induction_on hm (fun a ha n _ => ?_) (fun x y hx hy => ?_)
   · rw [smul_comm]
     exact Submodule.smul_mem_smul ha Submodule.mem_top
@@ -555,7 +551,7 @@ theorem main [IsNoetherianRing A] (I : Ideal A) [IsProper q] (hc : F.IsCoherent)
       ∃ w' : F.cochain K 0,
         (∀ s : K.Idx 0, w' s ∈ I ^ n • (⊤ : Submodule A (F.obj (K.inter s)))) ∧
         F.d K 0 w' = F.d K 0 w := by
-  haveI : IsFinite (p hq) := isFinite_p hq hc
+  have : IsFinite (p hq) := isFinite_p hq hc
   obtain ⟨c, hc'⟩ :=
     AlgebraicGeometry.OModulePresheaf.exists_d_eq_d_of_forall_d_mem_pow_of_isProper I (p hq ≫ q) (KY hq K) n
   refine ⟨c, fun w hw => ?_⟩

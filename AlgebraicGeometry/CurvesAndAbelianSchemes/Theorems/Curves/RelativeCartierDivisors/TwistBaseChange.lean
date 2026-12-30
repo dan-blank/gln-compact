@@ -1,21 +1,11 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.Rigidification
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackMonoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.PullbackDual
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CartierDivisors.TwistModule
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.RelativeCartierDivisor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.IdealSheafModuleMaps
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.Tensor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RelativeCartierDivisors.IdealInvertible
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RelativeCartierDivisors.PointDivisorPullback
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleIdealSheaves.SectionKernelInvertible
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleIdealSheaves.Power
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleIdealSheaves.ModuleInvertible
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleIdealSheaves.InverseModuleInvertible
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IdealSheaves.ComapProduct
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleIdealSheaves.PullbackComparison
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleIdealSheaves.InverseModulePullback
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_nonempty_pullback_rigidify_iso
@@ -127,10 +117,10 @@ theorem solution (c : C ⟶ Spec (CommRingCat.of R))
   let σ' := RelPicard.rigSection c t' ε
   let J := RelPicard.sectionIdeal c ε t
   let J' := RelPicard.sectionIdeal c ε t'
-  haveI := smoothOfRelativeDimension_isStableUnderBaseChange (n := 1)
-  haveI : SmoothOfRelativeDimension 1 (pullback.snd c t) :=
+  have := smoothOfRelativeDimension_isStableUnderBaseChange (n := 1)
+  have : SmoothOfRelativeDimension 1 (pullback.snd c t) :=
     MorphismProperty.pullback_snd (P := @SmoothOfRelativeDimension 1) _ _ inferInstance
-  haveI : SmoothOfRelativeDimension 1 (pullback.snd c t') :=
+  have : SmoothOfRelativeDimension 1 (pullback.snd c t') :=
     MorphismProperty.pullback_snd (P := @SmoothOfRelativeDimension 1) _ _ inferInstance
 
   have hσ : σ' ≫ Ψ = ψ.1 ≫ σ := RelPicard.rigSection_baseChangeSnd c ε ψ
@@ -161,7 +151,7 @@ theorem solution (c : C ⟶ Spec (CommRingCat.of R))
     rw [idealSheaf_comap_pow]
     exact congrArg (· ^ r) (sectionIdeal_comap_baseChangeSnd c ε ψ)
   have hJrc : ((J ^ r).comap Ψ).IsInvertible := hcomapJ ▸ hJ'.pow r
-  haveI := Scheme.IdealSheafData.IsInvertible.isIso_pullbackModuleComparison Ψ hJr hJrc
+  have := Scheme.IdealSheafData.IsInvertible.isIso_pullbackModuleComparison Ψ hJr hJrc
   let e₃ : (Scheme.Modules.pullback Ψ).obj ((J ^ r).module) ≅ (J' ^ r).module :=
     asIso ((J ^ r).pullbackModuleComparison Ψ) ≪≫ eqToIso (by rw [hcomapJ])
 

@@ -1,31 +1,7 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.AlgebraicallyTrivial
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.ThetaBundle
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoAffineOpenCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicGeometry.TwoChartCechSections
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.TwoAffineOpenCover.SectionsBaseChangeLocallyTrivial
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.HomologicalAlgebra.TwoChartCech.KernelRankFieldExtension
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.TwoAffineOpenCover.CohomologyOfIso
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.OfModules
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.HomologicalAlgebra.TwoChartCech.EulerCharacteristicLocallyConstant
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.TwoAffineOpenCover.SectionsFlat
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.LocallyFree.ProjectiveSections
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechFiniteness.LocallyTrivial
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechFiniteness.TwoAffineCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.SubfunctorRepresentability
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Subpresheaf
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.OverTotalPresheaf
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Schemes.SmoothProperCurveFiniteMap
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CartierDivisors.RelativeEffective
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.IdealSheafModule
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.Monoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RelativePicard.EulerAlgebraicEquivalenceCriterion
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RelativePicard.FibreCechRankResidueField
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Schemes.AffineLimit
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Schemes.FinitelyGeneratedSubalgebra
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.NoetherianApproximation.SpecLimitFinitelyGenerated
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RelativePicard.FibreCohomologyPullback
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RelativePicard.PicardPresheafLimitSurjective
@@ -294,22 +270,22 @@ theorem solution
       letI := Scheme.TwoAffineOpenCover.moduleSectionsOfHom c M U
       Module.Flat A Γ(M, U) := by
     intro U hU
-    letI := Scheme.TwoAffineOpenCover.algebraOfHom c U
-    letI := Scheme.TwoAffineOpenCover.moduleSectionsOfHom c M U
-    haveI := Scheme.TwoAffineOpenCover.isScalarTower_sections c M U
-    haveI : Module.Flat A Γ(C, U) := Scheme.TwoAffineOpenCover.flat_sections_of_flat c U hU
-    haveI : Module.Projective Γ(C, U) Γ(M, U) :=
+    let := Scheme.TwoAffineOpenCover.algebraOfHom c U
+    let := Scheme.TwoAffineOpenCover.moduleSectionsOfHom c M U
+    have := Scheme.TwoAffineOpenCover.isScalarTower_sections c M U
+    have : Module.Flat A Γ(C, U) := Scheme.TwoAffineOpenCover.flat_sections_of_flat c U hU
+    have : Module.Projective Γ(C, U) Γ(M, U) :=
       Scheme.Modules.projective_sections_of_locallyTrivial _ hM.1 ⟨U, hU⟩
     exact Module.Flat.trans A Γ(C, U) Γ(M, U)
-  haveI : Module.Flat A (𝒱.sectionsOf c M).M0 := flatOf _ 𝒱.isAffineOpen_U0
-  haveI : Module.Flat A (𝒱.sectionsOf c M).M1 := flatOf _ 𝒱.isAffineOpen_U1
-  haveI : Module.Flat A (𝒱.sectionsOf c M).M01 := flatOf _ 𝒱.isAffineOpen_inf
-  haveI : Module.Flat A ((𝒱.sectionsOf c M).M0 × (𝒱.sectionsOf c M).M1) := ChiLocallyConstant.flat_prod _ _
+  have : Module.Flat A (𝒱.sectionsOf c M).M0 := flatOf _ 𝒱.isAffineOpen_U0
+  have : Module.Flat A (𝒱.sectionsOf c M).M1 := flatOf _ 𝒱.isAffineOpen_U1
+  have : Module.Flat A (𝒱.sectionsOf c M).M01 := flatOf _ 𝒱.isAffineOpen_inf
+  have : Module.Flat A ((𝒱.sectionsOf c M).M0 × (𝒱.sectionsOf c M).M1) := ChiLocallyConstant.flat_prod _ _
 
   have hcf := OModulePresheaf.cechFinite_ofModules_of_locallyTrivial c M hM.1 𝒱.toOrderedAffineCover
   obtain ⟨hfin0, hfin1⟩ := (OModulePresheaf.cechFinite_toOrderedAffineCover_iff _ _).mp hcf
-  haveI : Module.Finite A (LinearMap.ker (𝒱.sectionsOf c M).cechDiff) := hfin0
-  haveI : Module.Finite A ((𝒱.sectionsOf c M).M01 ⧸ LinearMap.range (𝒱.sectionsOf c M).cechDiff) := hfin1
+  have : Module.Finite A (LinearMap.ker (𝒱.sectionsOf c M).cechDiff) := hfin0
+  have : Module.Finite A ((𝒱.sectionsOf c M).M01 ⧸ LinearMap.range (𝒱.sectionsOf c M).cechDiff) := hfin1
   exact TwoChartCech.isLocallyConstant_fibreEulerChar (𝒱.sectionsOf c M).cechDiff
 end S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_isLocallyConstant_finrank_ker_sub_finrank_coker_cechDiff_baseChange
 end FermatProofs
@@ -398,17 +374,17 @@ theorem Pic0Locus.main
       Set.range ⇑s ⊆ {x} → IsAlgEquivZero (fibreAt c t s) (fibreModule c t s L.L)} := by
   classical
   obtain ⟨𝔉, -⟩ := h𝔉 0
-  haveI : Smooth c := SmoothOfRelativeDimension.smooth (n := 1) (f := c)
-  haveI := smoothOfRelativeDimension_isStableUnderBaseChange (n := 1)
-  haveI : IsLocallyNoetherian T := LocallyOfFiniteType.isLocallyNoetherian t
+  have : Smooth c := SmoothOfRelativeDimension.smooth (n := 1) (f := c)
+  have := smoothOfRelativeDimension_isStableUnderBaseChange (n := 1)
+  have : IsLocallyNoetherian T := LocallyOfFiniteType.isLocallyNoetherian t
 
   have fibre_inst : ∀ {k : Type u} [Field k] [IsAlgClosed k] (s : Spec (CommRingCat.of k) ⟶ T),
       IsIntegral (pullback (pullback.snd c t) s) ∧ IsProper (fibreAt c t s) ∧
         SmoothOfRelativeDimension 1 (fibreAt c t s) := by
     intro k _ _ s
-    haveI : SmoothOfRelativeDimension 1 (pullback.snd c t) :=
+    have : SmoothOfRelativeDimension 1 (pullback.snd c t) :=
       MorphismProperty.pullback_snd (P := @SmoothOfRelativeDimension 1) _ _ inferInstance
-    haveI : IsProper (pullback.snd c t) := MorphismProperty.pullback_snd (P := @IsProper) _ _ inferInstance
+    have : IsProper (pullback.snd c t) := MorphismProperty.pullback_snd (P := @IsProper) _ _ inferInstance
     refine ⟨?_, ?_, ?_⟩
     · exact GeometricallyIntegral.geometrically_isIntegral (f := pullback.snd c t) s
         (pullback.fst (pullback.snd c t) s) (pullback.snd (pullback.snd c t) s) (IsPullback.of_hasPullback _ _)
@@ -429,8 +405,8 @@ theorem Pic0Locus.main
   intro x hx
 
   obtain ⟨W, hW, hxW, -⟩ := exists_isAffineOpen_mem_and_subset (x := x) (U := (⊤ : T.Opens)) trivial
-  haveI : IsNoetherianRing Γ(T, W) := IsLocallyNoetherian.component_noetherian ⟨W, hW⟩
-  letI : Algebra R Γ(T, W) := Scheme.TwoAffineOpenCover.algebraOfHom t W
+  have : IsNoetherianRing Γ(T, W) := IsLocallyNoetherian.component_noetherian ⟨W, hW⟩
+  let : Algebra R Γ(T, W) := Scheme.TwoAffineOpenCover.algebraOfHom t W
   set A : Type u := Γ(T, W) with hA
   set j : Spec (CommRingCat.of A) ⟶ T := hW.fromSpec with hjdef
   have hj : j ≫ t = Scheme.TwoAffineOpenCover.specMap R A := by
@@ -450,8 +426,8 @@ theorem Pic0Locus.main
     refine IsPullback.of_right ?_ hg'snd (IsPullback.of_hasPullback c t)
     rw [hg'fst, hj]
     exact IsPullback.of_hasPullback c (Scheme.TwoAffineOpenCover.specMap R A)
-  haveI : IsProper πA := MorphismProperty.pullback_snd (P := @IsProper) _ _ inferInstance
-  haveI : Flat πA := MorphismProperty.pullback_snd (P := @Flat) _ _ inferInstance
+  have : IsProper πA := MorphismProperty.pullback_snd (P := @IsProper) _ _ inferInstance
+  have : Flat πA := MorphismProperty.pullback_snd (P := @Flat) _ _ inferInstance
   let 𝒱 : CA.TwoAffineOpenCover := 𝔉.twoAffineOpenCover.pullback c A
 
   let d : (pullback c t).Modules → PrimeSpectrum A → ℤ := fun M 𝔭 =>
@@ -478,7 +454,7 @@ theorem Pic0Locus.main
         (IsAlgEquivZero (fibreAt c t s) (fibreModule c t s L.L) ↔ d L.L 𝔭 = d (𝟙_ (pullback c t).Modules) 𝔭) := by
     intro 𝔭 k _ _ s hs
     obtain ⟨hint, hprop, hsm⟩ := fibre_inst s
-    haveI := hint; haveI := hprop; haveI := hsm
+    have := hint; have := hprop; have := hsm
     obtain ⟨𝒲, h𝒲⟩ :=
       exists_twoAffineOpenCover_fibre_finrank_eq_finrank_cechDiff_baseChange_residueField c t j πA g' hcart 𝒱 𝔭 s hs
     obtain ⟨hL0, hL1⟩ := h𝒲 L.L L.isInvertible
@@ -654,7 +630,7 @@ theorem exists_algebra_eq_specMap_comp_specMap {A : Type u} [CommRing A] (𝔭 :
     simp only [Submonoid.mem_comap, IsUnit.mem_submonoid_iff, isUnit_iff_ne_zero]
     exact fun h0 => ha (show a ∈ 𝔭.asIdeal by rw [hker]; exact RingHom.mem_ker.mpr h0)
   let ψ : 𝔭.asIdeal.ResidueField →+* k := Ideal.ResidueField.lift 𝔭.asIdeal φ hker.le hunit
-  letI : Algebra 𝔭.asIdeal.ResidueField k := ψ.toAlgebra
+  let : Algebra 𝔭.asIdeal.ResidueField k := ψ.toAlgebra
   have hcomp : (algebraMap 𝔭.asIdeal.ResidueField k).comp (algebraMap A 𝔭.asIdeal.ResidueField) = φ := by
     ext a
     exact Ideal.ResidueField.lift_algebraMap 𝔭.asIdeal φ hker.le hunit a
@@ -721,7 +697,7 @@ theorem isAlgEquivZero_fibre_of_isAlgEquivZero_fibre [IsNoetherianRing R] [IsPro
   obtain ⟨_, rfl⟩ := exists_algebra_eq_specMap_comp_specMap (A := A₀) P s₂ (hs₂ ⟨_, rfl⟩)
 
   obtain ⟨𝔉, -⟩ := h𝔉 0
-  letI : Algebra R P.asIdeal.ResidueField := ((algebraMap A₀ P.asIdeal.ResidueField).comp (algebraMap R A₀)).toAlgebra
+  let : Algebra R P.asIdeal.ResidueField := ((algebraMap A₀ P.asIdeal.ResidueField).comp (algebraMap R A₀)).toAlgebra
   have hRκ : Scheme.TwoAffineOpenCover.specMap R P.asIdeal.ResidueField ≫ 𝟙 _ =
       Scheme.TwoAffineOpenCover.specMap A₀ P.asIdeal.ResidueField ≫ Spec.map (CommRingCat.ofHom (algebraMap R A₀)) := by
     rw [Category.comp_id, Scheme.TwoAffineOpenCover.specMap, Scheme.TwoAffineOpenCover.specMap, ← Spec.map_comp]
@@ -751,15 +727,15 @@ theorem isAlgEquivZero_fibre_of_isAlgEquivZero_fibre [IsNoetherianRing R] [IsPro
   obtain ⟨hL0₂, hL1₂⟩ := h𝒲₂ L.L L.isInvertible
   obtain ⟨hO0₂, hO1₂⟩ := h𝒲₂ (SheafOfModules.unit (pullback c (Spec.map (CommRingCat.ofHom (algebraMap R A₀)))).ringCatSheaf) (Scheme.Modules.isInvertible_unit _)
 
-  haveI := smoothOfRelativeDimension_isStableUnderBaseChange 1
-  haveI hsm : SmoothOfRelativeDimension 1 (pullback.snd c (Spec.map (CommRingCat.ofHom (algebraMap R A₀)))) :=
+  have := smoothOfRelativeDimension_isStableUnderBaseChange 1
+  have hsm : SmoothOfRelativeDimension 1 (pullback.snd c (Spec.map (CommRingCat.ofHom (algebraMap R A₀)))) :=
     MorphismProperty.pullback_snd (P := @SmoothOfRelativeDimension 1) _ _ inferInstance
   have inst : ∀ {k : Type u} [Field k] (s : Spec (CommRingCat.of k) ⟶ Spec (CommRingCat.of A₀)),
       IsProper (fibreAt c (Spec.map (CommRingCat.ofHom (algebraMap R A₀))) s) ∧
       SmoothOfRelativeDimension 1 (fibreAt c (Spec.map (CommRingCat.ofHom (algebraMap R A₀))) s) ∧
       IsIntegral (pullback (pullback.snd c (Spec.map (CommRingCat.ofHom (algebraMap R A₀)))) s) := by
     intro k _ s
-    haveI : GeometricallyIntegral (fibreAt c (Spec.map (CommRingCat.ofHom (algebraMap R A₀))) s) := by
+    have : GeometricallyIntegral (fibreAt c (Spec.map (CommRingCat.ofHom (algebraMap R A₀))) s) := by
       unfold fibreAt; infer_instance
     refine ⟨by unfold fibreAt; infer_instance,
       by unfold fibreAt; exact MorphismProperty.pullback_snd (P := @SmoothOfRelativeDimension 1) _ _ hsm, ?_⟩
@@ -808,10 +784,10 @@ theorem solution
 
   obtain ⟨A₀, hA₀, y₀, hy₀⟩ := isLocallyFinitePresentationSurj_relPicardPresheaf R 𝔉.twoAffineOpenCover c ε A x.1
   obtain ⟨L₀, rfl⟩ := Quotient.exists_rep y₀
-  haveI : Algebra.FiniteType R ↥A₀ := (Subalgebra.fg_iff_finiteType A₀).mp hA₀
-  haveI : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap R ↥A₀))) :=
+  have : Algebra.FiniteType R ↥A₀ := (Subalgebra.fg_iff_finiteType A₀).mp hA₀
+  have : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap R ↥A₀))) :=
     locallyOfFiniteType_Spec_algebraMap ↥A₀
-  haveI : LocallyOfFiniteType (unop (op (specOver R ↥A₀))).hom := locallyOfFiniteType_Spec_algebraMap ↥A₀
+  have : LocallyOfFiniteType (unop (op (specOver R ↥A₀))).hom := locallyOfFiniteType_Spec_algebraMap ↥A₀
 
   have hx2 : FibrewiseAlgEquivZero (L₀.pullbackAlong ⟨(specOverOfSubalgebra R A₀).left, Over.w _⟩) := by
     have h2 := x.2

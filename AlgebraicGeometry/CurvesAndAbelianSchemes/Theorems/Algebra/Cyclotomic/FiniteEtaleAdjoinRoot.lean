@@ -65,10 +65,10 @@ theorem solution
       (Nontrivial 𝒪 → Module.finrank 𝒪 (AdjoinRoot (cyclotomic m 𝒪)) = Nat.totient m) := by
   classical
   have hmon : (cyclotomic m 𝒪).Monic := cyclotomic.monic m 𝒪
-  haveI hfin : Module.Finite 𝒪 (AdjoinRoot (cyclotomic m 𝒪)) := hmon.finite_adjoinRoot
+  have hfin : Module.Finite 𝒪 (AdjoinRoot (cyclotomic m 𝒪)) := hmon.finite_adjoinRoot
   let B := AdjoinRoot.powerBasis' (R := 𝒪) hmon
-  haveI hfree : Module.Free 𝒪 (AdjoinRoot (cyclotomic m 𝒪)) := Module.Free.of_basis B.basis
-  haveI : Algebra.IsStandardEtale 𝒪 (AdjoinRoot (cyclotomic m 𝒪)) :=
+  have hfree : Module.Free 𝒪 (AdjoinRoot (cyclotomic m 𝒪)) := Module.Free.of_basis B.basis
+  have : Algebra.IsStandardEtale 𝒪 (AdjoinRoot (cyclotomic m 𝒪)) :=
     isStandardEtale_adjoinRoot _ hmon (separable_cyclotomic m hm)
   have het : Algebra.Etale 𝒪 (AdjoinRoot (cyclotomic m 𝒪)) := inferInstance
   have hdim : ∀ [Nontrivial 𝒪], B.dim = Nat.totient m := fun {_} => by
@@ -78,7 +78,7 @@ theorem solution
     · exact ⟨fun I hI => absurd (Subsingleton.elim I ⊤) hI.ne_top⟩
     · have hm0 : m ≠ 0 := by rintro rfl; simp at hm
       have hpos : 0 < B.dim := by rw [hdim]; exact Nat.totient_pos.mpr (Nat.pos_of_ne_zero hm0)
-      haveI : Nontrivial (AdjoinRoot (cyclotomic m 𝒪)) :=
+      have : Nontrivial (AdjoinRoot (cyclotomic m 𝒪)) :=
         nontrivial_of_ne (B.basis ⟨0, hpos⟩) 0 (B.basis.ne_zero _)
       exact inferInstance
   refine ⟨hfin, hfree, hff, het, fun h𝒪 => ?_⟩

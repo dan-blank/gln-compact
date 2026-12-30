@@ -1,6 +1,4 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.QuaternionAlgebra.SubmoduleLocalBox
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.QuaternionAlgebra.Order
 
 set_option autoImplicit false
 
@@ -55,8 +53,8 @@ theorem IsOrder.inf {Λ₁ Λ₂ : Submodule ℤ ℍ[ℚ, a, b]} (h₁ : IsOrder
     rw [this]
     exact Submodule.smul_mem _ _ (Submodule.subset_span hmem)
   fg := by
-    haveI : Module.Finite ℤ Λ₁ := Module.Finite.iff_fg.mpr h₁.fg
-    haveI : Module.Finite ℤ ↥(Λ₁ ⊓ Λ₂) :=
+    have : Module.Finite ℤ Λ₁ := Module.Finite.iff_fg.mpr h₁.fg
+    have : Module.Finite ℤ ↥(Λ₁ ⊓ Λ₂) :=
       Module.Finite.of_injective (Submodule.inclusion inf_le_left) (Submodule.inclusion_injective _)
     exact Module.Finite.iff_fg.mp inferInstance
 

@@ -1,4 +1,3 @@
-import Mathlib
 import ForMathlib.Compatibility.Declarations
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoChartCech
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
@@ -102,7 +101,7 @@ def Inv (i : ℕ) : Prop :=
 
 theorem inv_of_subsingleton [∀ i, Module.Flat R (C i)] (i : ℕ) (h : Subsingleton (C i)) :
     Inv C d i := by
-  haveI : Subsingleton (Z C d i) := ⟨fun a b => Subtype.ext (Subsingleton.elim _ _)⟩
+  have : Subsingleton (Z C d i) := ⟨fun a b => Subtype.ext (Subsingleton.elim _ _)⟩
   refine ⟨Module.Flat.of_linearEquiv (LinearEquiv.ofSubsingleton (Z C d i) (C i)), fun N _ _ => ?_⟩
   have hz : ∀ w : N ⊗[R] Z C d i, w = 0 := fun w => by
     induction w with
@@ -116,7 +115,7 @@ include hdd in
 theorem step [∀ i, Module.Flat R (C i)] (i : ℕ)
     (hex : LinearMap.ker (d (i + 1)) ≤ LinearMap.range (d i)) (h : Inv C d (i + 1)) :
     Inv C d i := by
-  haveI : Module.Flat R (Z C d (i + 1)) := h.1
+  have : Module.Flat R (Z C d (i + 1)) := h.1
   have hδ := δ_surjective C d hdd i hex
   have hexact := exact_subtype_δ C d hdd i
   have pure : ∀ (N : Type u) [AddCommGroup N] [Module R N],

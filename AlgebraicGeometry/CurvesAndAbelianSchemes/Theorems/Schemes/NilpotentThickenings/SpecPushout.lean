@@ -525,7 +525,7 @@ lemma hom_ext_thick {W : Scheme.{u}} (j : W ⟶ Spec (CommRingCat.of R)) [IsOpen
     (H₂ : ∀ ⦃W' : Scheme.{u}⦄ (g : W' ⟶ W) (h : W' ⟶ Spec (CommRingCat.of C')),
       g ≫ j = h ≫ P₂ π₂ → g ≫ w₁ = g ≫ w₂) :
     w₁ = w₂ := by
-  haveI := S.surjective_P₁
+  have := S.surjective_P₁
   apply Scheme.hom_ext_of_forall
   intro p
 

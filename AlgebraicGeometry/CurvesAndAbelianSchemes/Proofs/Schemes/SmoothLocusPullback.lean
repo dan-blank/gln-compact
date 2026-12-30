@@ -30,20 +30,20 @@ theorem comap_notMem_support_of_notMem_support_baseChange [Module.Flat S S']
     (q' : PrimeSpectrum S') (hq' : q' ∉ Module.support S' (S' ⊗[S] M)) :
     q'.comap (algebraMap S S') ∉ Module.support S M := by
   set q := q'.comap (algebraMap S S') with hq
-  haveI : q'.asIdeal.LiesOver q.asIdeal := ⟨rfl⟩
-  letI := Localization.AtPrime.algebraOfLiesOver q.asIdeal q'.asIdeal
-  haveI : IsLocalHom (algebraMap (Localization.AtPrime q.asIdeal) (Localization.AtPrime q'.asIdeal)) :=
+  have : q'.asIdeal.LiesOver q.asIdeal := ⟨rfl⟩
+  let := Localization.AtPrime.algebraOfLiesOver q.asIdeal q'.asIdeal
+  have : IsLocalHom (algebraMap (Localization.AtPrime q.asIdeal) (Localization.AtPrime q'.asIdeal)) :=
     Localization.isLocalHom_localRingHom q.asIdeal q'.asIdeal (algebraMap S S') Ideal.LiesOver.over
-  haveI : Module.FaithfullyFlat (Localization.AtPrime q.asIdeal) (Localization.AtPrime q'.asIdeal) :=
+  have : Module.FaithfullyFlat (Localization.AtPrime q.asIdeal) (Localization.AtPrime q'.asIdeal) :=
     Module.FaithfullyFlat.of_flat_of_isLocalHom
   rw [Module.notMem_support_iff] at hq' ⊢
 
   have e₁ := (LocalizedModule.equivTensorProduct q'.asIdeal.primeCompl (S' ⊗[S] M)).toEquiv
-  haveI : Subsingleton ((Localization.AtPrime q'.asIdeal) ⊗[S'] (S' ⊗[S] M)) := e₁.symm.subsingleton
-  haveI : Subsingleton ((Localization.AtPrime q'.asIdeal) ⊗[Localization.AtPrime q.asIdeal]
+  have : Subsingleton ((Localization.AtPrime q'.asIdeal) ⊗[S'] (S' ⊗[S] M)) := e₁.symm.subsingleton
+  have : Subsingleton ((Localization.AtPrime q'.asIdeal) ⊗[Localization.AtPrime q.asIdeal]
       ((Localization.AtPrime q.asIdeal) ⊗[S] M)) :=
     (locTensorBaseChangeEquiv M q').symm.toEquiv.subsingleton
-  haveI : Subsingleton ((Localization.AtPrime q.asIdeal) ⊗[S] M) :=
+  have : Subsingleton ((Localization.AtPrime q.asIdeal) ⊗[S] M) :=
     Module.FaithfullyFlat.lTensor_reflects_triviality (Localization.AtPrime q.asIdeal)
       (Localization.AtPrime q'.asIdeal) _
   exact (LocalizedModule.equivTensorProduct q.asIdeal.primeCompl M).toEquiv.subsingleton
@@ -53,20 +53,20 @@ theorem comap_mem_freeLocus_of_mem_freeLocus_baseChange [Module.Flat S S']
     (q' : PrimeSpectrum S') (hq' : q' ∈ Module.freeLocus S' (S' ⊗[S] N)) :
     q'.comap (algebraMap S S') ∈ Module.freeLocus S N := by
   set q := q'.comap (algebraMap S S') with hq
-  haveI : q'.asIdeal.LiesOver q.asIdeal := ⟨rfl⟩
-  letI := Localization.AtPrime.algebraOfLiesOver q.asIdeal q'.asIdeal
-  haveI : IsLocalHom (algebraMap (Localization.AtPrime q.asIdeal) (Localization.AtPrime q'.asIdeal)) :=
+  have : q'.asIdeal.LiesOver q.asIdeal := ⟨rfl⟩
+  let := Localization.AtPrime.algebraOfLiesOver q.asIdeal q'.asIdeal
+  have : IsLocalHom (algebraMap (Localization.AtPrime q.asIdeal) (Localization.AtPrime q'.asIdeal)) :=
     Localization.isLocalHom_localRingHom q.asIdeal q'.asIdeal (algebraMap S S') Ideal.LiesOver.over
-  haveI : Module.FaithfullyFlat (Localization.AtPrime q.asIdeal) (Localization.AtPrime q'.asIdeal) :=
+  have : Module.FaithfullyFlat (Localization.AtPrime q.asIdeal) (Localization.AtPrime q'.asIdeal) :=
     Module.FaithfullyFlat.of_flat_of_isLocalHom
   rw [Module.mem_freeLocus_iff_tensor _ (Localization.AtPrime q'.asIdeal)] at hq'
   rw [Module.mem_freeLocus_iff_tensor _ (Localization.AtPrime q.asIdeal)]
-  haveI := hq'
-  haveI : Module.Free (Localization.AtPrime q'.asIdeal)
+  have := hq'
+  have : Module.Free (Localization.AtPrime q'.asIdeal)
       ((Localization.AtPrime q'.asIdeal) ⊗[Localization.AtPrime q.asIdeal]
         ((Localization.AtPrime q.asIdeal) ⊗[S] N)) :=
     Module.Free.of_equiv (locTensorBaseChangeEquiv N q')
-  haveI : Module.Flat (Localization.AtPrime q.asIdeal) ((Localization.AtPrime q.asIdeal) ⊗[S] N) :=
+  have : Module.Flat (Localization.AtPrime q.asIdeal) ((Localization.AtPrime q.asIdeal) ⊗[S] N) :=
     Module.Flat.of_flat_tensorProduct (Localization.AtPrime q.asIdeal) _ (Localization.AtPrime q'.asIdeal)
   exact Module.free_of_flat_of_isLocalRing
 
@@ -83,7 +83,7 @@ theorem flat_right_baseChange {A B A' : Type u} [CommRing A] [CommRing B] [CommR
     [Module.Flat A A'] :
     letI : Algebra B (A' ⊗[A] B) := Algebra.TensorProduct.rightAlgebra
     Module.Flat B (A' ⊗[A] B) := by
-  letI : Algebra B (A' ⊗[A] B) := Algebra.TensorProduct.rightAlgebra
+  let : Algebra B (A' ⊗[A] B) := Algebra.TensorProduct.rightAlgebra
 
   let e₀ := (Algebra.TensorProduct.comm A A' B).toLinearEquiv.toAddEquiv
   have hsmul : ∀ (b : B) (z : A' ⊗[A] B), e₀ (b • z) = b • e₀ z := by
@@ -106,8 +106,8 @@ theorem isSmoothAt_comap_of_isSmoothAt_baseChange
     [Algebra.FinitePresentation A B] [Module.Flat A A']
     (q' : Ideal (A' ⊗[A] B)) [q'.IsPrime] (h : Algebra.IsSmoothAt A' q') :
     Algebra.IsSmoothAt A (q'.comap (Algebra.TensorProduct.includeRight : B →ₐ[A] A' ⊗[A] B).toRingHom) := by
-  letI algB : Algebra B (A' ⊗[A] B) := Algebra.TensorProduct.rightAlgebra
-  haveI : Module.Flat B (A' ⊗[A] B) := flat_right_baseChange
+  let algB : Algebra B (A' ⊗[A] B) := Algebra.TensorProduct.rightAlgebra
+  have : Module.Flat B (A' ⊗[A] B) := flat_right_baseChange
 
   let P' : PrimeSpectrum (A' ⊗[A] B) := ⟨q', inferInstance⟩
   have hP' : P' ∈ Algebra.smoothLocus A' (A' ⊗[A] B) := h
@@ -196,10 +196,10 @@ theorem formallySmooth_localRingHom_iff {A B : Type u} [CommRing A] [CommRing B]
     (q : Ideal B) [q.IsPrime] :
     (Localization.localRingHom (q.comap φ) q φ rfl).FormallySmooth ↔
       letI := φ.toAlgebra; Algebra.FormallySmooth A (Localization.AtPrime q) := by
-  letI := φ.toAlgebra
-  letI alg1 : Algebra (Localization.AtPrime (q.comap φ)) (Localization.AtPrime q) :=
+  let := φ.toAlgebra
+  let alg1 : Algebra (Localization.AtPrime (q.comap φ)) (Localization.AtPrime q) :=
     (Localization.localRingHom (q.comap φ) q φ rfl).toAlgebra
-  haveI : IsScalarTower A (Localization.AtPrime (q.comap φ)) (Localization.AtPrime q) := by
+  have : IsScalarTower A (Localization.AtPrime (q.comap φ)) (Localization.AtPrime q) := by
     apply IsScalarTower.of_algebraMap_eq
     intro a
     rw [RingHom.algebraMap_toAlgebra, IsScalarTower.algebraMap_apply A B (Localization.AtPrime q),
@@ -209,7 +209,7 @@ theorem formallySmooth_localRingHom_iff {A B : Type u} [CommRing A] [CommRing B]
     Algebra.FormallySmooth A (Localization.AtPrime q)
   constructor
   · intro h
-    haveI : Algebra.FormallySmooth A (Localization.AtPrime (q.comap φ)) :=
+    have : Algebra.FormallySmooth A (Localization.AtPrime (q.comap φ)) :=
       Algebra.FormallySmooth.of_isLocalization (q.comap φ).primeCompl
     exact Algebra.FormallySmooth.comp A (Localization.AtPrime (q.comap φ)) (Localization.AtPrime q)
   · intro h
@@ -218,7 +218,7 @@ theorem formallySmooth_localRingHom_iff {A B : Type u} [CommRing A] [CommRing B]
 theorem mem_smoothLocus_SpecMap_iff {A B : CommRingCat.{u}} (φ : A ⟶ B)
     [LocallyOfFinitePresentation (Spec.map φ)] (q : PrimeSpectrum B) :
     (q : ↥(Spec B)) ∈ (Spec.map φ).smoothLocus ↔ letI := φ.hom.toAlgebra; Algebra.IsSmoothAt A q.asIdeal := by
-  haveI : (RingHom.toMorphismProperty (fun f => RingHom.FormallySmooth f)).RespectsIso :=
+  have : (RingHom.toMorphismProperty (fun f => RingHom.FormallySmooth f)).RespectsIso :=
     RingHom.toMorphismProperty_respectsIso_iff.mp RingHom.FormallySmooth.respectsIso
   refine Scheme.Hom.mem_smoothLocus.trans ?_
   refine ((RingHom.toMorphismProperty (fun f => RingHom.FormallySmooth f)).arrow_mk_iso_iff
@@ -257,7 +257,7 @@ theorem isSmoothAt_comap_algEquiv {R A B : Type*} [CommRing R] [CommRing A] [Com
       simp only [re]
       rw [IsLocalization.ringEquivOfRingEquiv_eq]
       simp
-  haveI : Algebra.FormallySmooth R (Localization.AtPrime Q) := h
+  have : Algebra.FormallySmooth R (Localization.AtPrime Q) := h
   exact Algebra.FormallySmooth.of_equiv ae.symm
 
 theorem isSmoothAt_comap_of_isSmoothAt_of_isPushout
@@ -297,31 +297,31 @@ theorem smoothLocus_le_preimage_of_isPullback_of_isAffine
     (h : IsPullback g' f' f g) [LocallyOfFinitePresentation f] [LocallyOfFinitePresentation f'] [Flat g] :
     f'.smoothLocus ≤ g' ⁻¹ᵁ f.smoothLocus := by
   intro x' hx'
-  haveI : IsAffine X' := .of_isPullback h
+  have : IsAffine X' := .of_isPullback h
 
-  letI algB := (f.appLE ⊤ ⊤ le_top).hom.toAlgebra
-  letI algA' := (g.appLE ⊤ ⊤ le_top).hom.toAlgebra
-  letI algC := (f'.appLE ⊤ ⊤ le_top).hom.toAlgebra
-  letI algBC := (g'.appLE ⊤ ⊤ le_top).hom.toAlgebra
-  letI algAC : Algebra Γ(Y, ⊤) Γ(X', ⊤) := (f.appLE ⊤ ⊤ le_top ≫ g'.appLE ⊤ ⊤ le_top).hom.toAlgebra
-  haveI : IsScalarTower Γ(Y, ⊤) Γ(X, ⊤) Γ(X', ⊤) := IsScalarTower.of_algebraMap_eq' rfl
+  let algB := (f.appLE ⊤ ⊤ le_top).hom.toAlgebra
+  let algA' := (g.appLE ⊤ ⊤ le_top).hom.toAlgebra
+  let algC := (f'.appLE ⊤ ⊤ le_top).hom.toAlgebra
+  let algBC := (g'.appLE ⊤ ⊤ le_top).hom.toAlgebra
+  let algAC : Algebra Γ(Y, ⊤) Γ(X', ⊤) := (f.appLE ⊤ ⊤ le_top ≫ g'.appLE ⊤ ⊤ le_top).hom.toAlgebra
+  have : IsScalarTower Γ(Y, ⊤) Γ(X, ⊤) Γ(X', ⊤) := IsScalarTower.of_algebraMap_eq' rfl
   have hPO : IsPushout f.appTop g.appTop g'.appTop f'.appTop := isPushout_appTop_of_isPullback h
   have eT : ∀ {S T : Scheme.{u}} (k : S ⟶ T), k.appLE ⊤ ⊤ le_top = k.appTop :=
     fun k => (Scheme.Hom.app_eq_appLE k).symm
   have hw : f.appLE ⊤ ⊤ le_top ≫ g'.appLE ⊤ ⊤ le_top = g.appLE ⊤ ⊤ le_top ≫ f'.appLE ⊤ ⊤ le_top := by
     simp only [eT]; exact hPO.w
-  haveI : IsScalarTower Γ(Y, ⊤) Γ(Y', ⊤) Γ(X', ⊤) :=
+  have : IsScalarTower Γ(Y, ⊤) Γ(Y', ⊤) Γ(X', ⊤) :=
     IsScalarTower.of_algebraMap_eq' (by
       show (f.appLE ⊤ ⊤ le_top ≫ g'.appLE ⊤ ⊤ le_top).hom = _
       rw [hw]; rfl)
-  haveI : Algebra.IsPushout Γ(Y, ⊤) Γ(Y', ⊤) Γ(X, ⊤) Γ(X', ⊤) := by
+  have : Algebra.IsPushout Γ(Y, ⊤) Γ(Y', ⊤) Γ(X, ⊤) Γ(X', ⊤) := by
     refine Algebra.IsPushout.symm ?_
     refine CommRingCat.isPushout_iff_isPushout.mp ?_
     show IsPushout (f.appLE ⊤ ⊤ le_top) (g.appLE ⊤ ⊤ le_top) (g'.appLE ⊤ ⊤ le_top) (f'.appLE ⊤ ⊤ le_top)
     simpa only [eT] using hPO
-  haveI : Algebra.FinitePresentation Γ(Y, ⊤) Γ(X, ⊤) :=
+  have : Algebra.FinitePresentation Γ(Y, ⊤) Γ(X, ⊤) :=
     f.finitePresentation_appLE (isAffineOpen_top Y) (isAffineOpen_top X) le_top
-  haveI : Module.Flat Γ(Y, ⊤) Γ(Y', ⊤) := g.flat_appLE (isAffineOpen_top Y) (isAffineOpen_top Y') le_top
+  have : Module.Flat Γ(Y, ⊤) Γ(Y', ⊤) := g.flat_appLE (isAffineOpen_top Y) (isAffineOpen_top Y') le_top
 
   have hs := (formallySmooth_stalkMap_iff (f := f') ⊤ (isAffineOpen_top Y') ⊤ (isAffineOpen_top X') le_top
     (Set.mem_univ x')).mp hx'
@@ -354,9 +354,9 @@ private theorem _root_.AlgebraicGeometry.Scheme.Hom.smoothLocus_le_preimage_of_i
     Y'.isBasis_affineOpens.exists_subset_of_mem_open (show f'.base x' ∈ g ⁻¹ᵁ U from hy')
       (U.2.preimage g.continuous)
   have hsq := Scheme.Hom.isPullback_resLE h hU'U hVU (UY := g' ⁻¹ᵁ V ⊓ f' ⁻¹ᵁ U') rfl
-  haveI : IsAffine U := hU
-  haveI : IsAffine V := hV
-  haveI : IsAffine U' := hU'
+  have : IsAffine U := hU
+  have : IsAffine V := hV
+  have : IsAffine U' := hU'
   have hxW : x' ∈ g' ⁻¹ᵁ V ⊓ f' ⁻¹ᵁ U' := ⟨hxV, hxU'⟩
   have key := smoothLocus_le_preimage_of_isPullback_of_isAffine hsq
 

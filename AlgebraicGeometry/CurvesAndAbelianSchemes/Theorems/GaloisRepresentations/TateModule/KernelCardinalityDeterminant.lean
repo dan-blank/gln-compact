@@ -1,9 +1,7 @@
 import Mathlib.GroupTheory.Torsion
 import Mathlib.LinearAlgebra.Determinant
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.EllipticCurve.TateModule
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.LinearAlgebra.Determinants.PadicCokernelCardinality
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.GaloisRepresentations.TateModule.BasisOfTorsionCardinality
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_TateModule_natCard_primaryComponent_ker_eq_pow_valuation_det
 set_option autoImplicit false
@@ -63,8 +61,8 @@ theorem range_primePowEnd_eq (n : ℕ) :
 
 theorem det_primePowEnd_eq (b : Module.Basis (Fin r) ℤ_[p] (TateModule p M)) (n : ℕ) :
     LinearMap.det (primePowEnd (p := p) (M := M) n) = (p : ℤ_[p]) ^ (n * r) := by
-  haveI : Module.Free ℤ_[p] (TateModule p M) := Module.Free.of_basis b
-  haveI : Module.Finite ℤ_[p] (TateModule p M) := Module.Finite.of_basis b
+  have : Module.Free ℤ_[p] (TateModule p M) := Module.Free.of_basis b
+  have : Module.Finite ℤ_[p] (TateModule p M) := Module.Finite.of_basis b
   rw [primePowEnd, LinearMap.det_smul, show (1 : Module.End ℤ_[p] (TateModule p M)) = LinearMap.id from rfl,
     LinearMap.det_id, mul_one, Module.finrank_eq_card_basis b, Fintype.card_fin, ← pow_mul]
 
@@ -77,8 +75,8 @@ theorem natCard_tateModule_quotient_maximalIdeal_pow (b : Module.Basis (Fin r) �
     Nat.card (TateModule p M ⧸
       ((IsLocalRing.maximalIdeal ℤ_[p] ^ n) • (⊤ : Submodule ℤ_[p] (TateModule p M))))
       = (p ^ n) ^ r := by
-  haveI : Module.Free ℤ_[p] (TateModule p M) := Module.Free.of_basis b
-  haveI : Module.Finite ℤ_[p] (TateModule p M) := Module.Finite.of_basis b
+  have : Module.Free ℤ_[p] (TateModule p M) := Module.Free.of_basis b
+  have : Module.Finite ℤ_[p] (TateModule p M) := Module.Finite.of_basis b
   rw [← range_primePowEnd_eq,
     PadicInt.natCard_quotient_range_eq_pow_valuation_det p _ (det_primePowEnd_ne_zero b n),
     det_primePowEnd_eq b, PadicInt.valuation_pow, PadicInt.valuation_p, mul_one, ← pow_mul,
@@ -89,7 +87,7 @@ include hcard in
 theorem range_proj_eq_torsionBy (b : Module.Basis (Fin r) ℤ_[p] (TateModule p M)) (n : ℕ) :
     (proj p M n).range = (torsionBy ℤ M ((p ^ n : ℕ) : ℤ)).toAddSubgroup := by
 
-  haveI hFinLev := finite_torsionBy_of_card hcard (p := p) (M := M) n
+  have hFinLev := finite_torsionBy_of_card hcard (p := p) (M := M) n
   have hker : (proj p M n).ker =
       ((IsLocalRing.maximalIdeal ℤ_[p] ^ n) •
         (⊤ : Submodule ℤ_[p] (TateModule p M))).toAddSubgroup := by
@@ -105,7 +103,7 @@ theorem range_proj_eq_torsionBy (b : Module.Basis (Fin r) ℤ_[p] (TateModule p 
     rw [Nat.card_congr e2]
     exact natCard_tateModule_quotient_maximalIdeal_pow b n
 
-  haveI hFinRange : Finite ((proj p M n).range) :=
+  have hFinRange : Finite ((proj p M n).range) :=
     Nat.finite_of_card_ne_zero
       (hcard_range ▸ pow_ne_zero _ (pow_ne_zero _ (Fact.out : p.Prime).ne_zero))
   refine (SetLike.coe_set_eq (p := (proj p M n).range)
@@ -123,13 +121,13 @@ theorem pow_smul_mem_range
     (b : Module.Basis (Fin r) ℤ_[p] (TateModule p M))
     (f : Module.End ℤ_[p] (TateModule p M)) (hf : LinearMap.det f ≠ 0) (x : TateModule p M) :
     ((p : ℤ_[p]) ^ (LinearMap.det f).valuation) • x ∈ LinearMap.range f := by
-  haveI : Module.Free ℤ_[p] (TateModule p M) := Module.Free.of_basis b
-  haveI : Module.Finite ℤ_[p] (TateModule p M) := Module.Finite.of_basis b
+  have : Module.Free ℤ_[p] (TateModule p M) := Module.Free.of_basis b
+  have : Module.Finite ℤ_[p] (TateModule p M) := Module.Finite.of_basis b
   have hK2 : Nat.card (TateModule p M ⧸ LinearMap.range f) = p ^ (LinearMap.det f).valuation :=
     PadicInt.natCard_quotient_range_eq_pow_valuation_det p f hf
-  haveI hFin : Finite (TateModule p M ⧸ LinearMap.range f) :=
+  have hFin : Finite (TateModule p M ⧸ LinearMap.range f) :=
     Nat.finite_of_card_ne_zero (by rw [hK2]; exact pow_ne_zero _ (Fact.out : p.Prime).ne_zero)
-  haveI := Fintype.ofFinite (TateModule p M ⧸ LinearMap.range f)
+  have := Fintype.ofFinite (TateModule p M ⧸ LinearMap.range f)
   have hLag : Nat.card (TateModule p M ⧸ LinearMap.range f) •
       ((LinearMap.range f).mkQ x : TateModule p M ⧸ LinearMap.range f) = 0 := by
     rw [Nat.card_eq_fintype_card]; exact card_nsmul_eq_zero
@@ -180,8 +178,8 @@ theorem natCard_quotient_αRes_range_eq
     (hn : (LinearMap.det (TateModule.rep p M (Module.End ℤ M) α.toIntLinearMap)).valuation ≤ n) :
     Nat.card (torsionBy ℤ M ((p ^ n : ℕ) : ℤ) ⧸ (αRes α n).range) =
       p ^ (LinearMap.det (TateModule.rep p M (Module.End ℤ M) α.toIntLinearMap)).valuation := by
-  haveI : Module.Free ℤ_[p] (TateModule p M) := Module.Free.of_basis b
-  haveI : Module.Finite ℤ_[p] (TateModule p M) := Module.Finite.of_basis b
+  have : Module.Free ℤ_[p] (TateModule p M) := Module.Free.of_basis b
+  have : Module.Finite ℤ_[p] (TateModule p M) := Module.Finite.of_basis b
   have key : ∀ {T A : Type} [AddCommGroup T] [Module ℤ_[p] T] [AddCommGroup A]
       (g : T →ₗ[ℤ_[p]] T) (q : T →+ A) (a : A →+ A), Function.Surjective q →
       (∀ z, a (q z) = q (g z)) → (∀ x, q x = 0 → x ∈ LinearMap.range g) →
@@ -283,7 +281,7 @@ theorem natCard_ker_αRes_eq
     (hn : (LinearMap.det (TateModule.rep p M (Module.End ℤ M) α.toIntLinearMap)).valuation ≤ n) :
     Nat.card (αRes (p := p) α n).ker =
       p ^ (LinearMap.det (TateModule.rep p M (Module.End ℤ M) α.toIntLinearMap)).valuation := by
-  haveI := finite_torsionBy_of_card hcard (p := p) (M := M) n
+  have := finite_torsionBy_of_card hcard (p := p) (M := M) n
   rw [natCard_ker_eq_natCard_coker (αRes (p := p) α n)]
   exact natCard_quotient_αRes_range_eq hcard α b hdet n hn
 
@@ -305,10 +303,10 @@ theorem primComp_mem_torsionBy_v
   let xn : (αRes (p := p) α n).ker := ⟨⟨(x : M), hxn⟩, by
     rw [AddMonoidHom.mem_ker]; ext
     exact (AddMonoidHom.mem_ker.mp x.2 : α (x : M) = 0)⟩
-  haveI hFinN := finite_torsionBy_of_card hcard (p := p) (M := M) n
-  haveI hFinV := finite_torsionBy_of_card hcard (p := p) (M := M) v
-  haveI : Finite (αRes (p := p) α n).ker := Subtype.finite
-  haveI : Finite (αRes (p := p) α v).ker := Subtype.finite
+  have hFinN := finite_torsionBy_of_card hcard (p := p) (M := M) n
+  have hFinV := finite_torsionBy_of_card hcard (p := p) (M := M) v
+  have : Finite (αRes (p := p) α n).ker := Subtype.finite
+  have : Finite (αRes (p := p) α v).ker := Subtype.finite
 
   have hcardV := natCard_ker_αRes_eq hcard α b hdet v le_rfl
   have hcardN := natCard_ker_αRes_eq hcard α b hdet n (le_max_right _ _)
@@ -329,8 +327,8 @@ theorem natCard_primaryComponent_eq
       p ^ (LinearMap.det (TateModule.rep p M (Module.End ℤ M) α.toIntLinearMap)).valuation := by
   set v := (LinearMap.det (TateModule.rep p M (Module.End ℤ M) α.toIntLinearMap)).valuation
     with hvdef
-  haveI hFinV := finite_torsionBy_of_card hcard (p := p) (M := M) v
-  haveI : Finite (αRes (p := p) α v).ker := Subtype.finite
+  have hFinV := finite_torsionBy_of_card hcard (p := p) (M := M) v
+  have : Finite (αRes (p := p) α v).ker := Subtype.finite
 
   let toKer : AddCommGroup.primaryComponent α.ker p → (αRes (p := p) α v).ker := fun x =>
     ⟨⟨((x : α.ker) : M), primComp_mem_torsionBy_v hcard α b hdet x x.2⟩,

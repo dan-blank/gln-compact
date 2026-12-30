@@ -2,10 +2,6 @@ import Mathlib.AlgebraicGeometry.Morphisms.Separated
 import Mathlib.AlgebraicGeometry.Noetherian
 import Mathlib.RingTheory.Localization.Away.Basic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Constructions
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.StandardCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.LerayBicomplex
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Leray.ZerothDirectImageHom
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Leray.ChowDirectImageCoherent
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Leray.ChowDirectImageQuasicoherent
@@ -39,7 +35,7 @@ variable {F G : OModulePresheaf π} (φ : OModulePresheaf.Hom F G)
 
 theorem isCoherent_coker (hG : OModulePresheaf.IsCoherent G) :
     OModulePresheaf.IsCoherent (OModulePresheaf.coker φ) := fun U => by
-  haveI := hG U
+  have := hG U
   exact Module.Finite.of_surjective ((OModulePresheaf.imCokerSES φ).proj.appSections U.1)
     ((OModulePresheaf.imCokerSES φ).surjective U.1)
 
@@ -196,7 +192,7 @@ variable (π) in
 
 theorem isQuasicoherent_unit : (unit π).IsQuasicoherent := by
   intro U f
-  haveI := U.2.isLocalization_basicOpen f
+  have := U.2.isLocalization_basicOpen f
   refine ⟨fun x => ?_, fun y hy => ?_⟩
   ·
     have hcore : ∀ x' : Γ(V, V.basicOpen f), ∃ (n : ℕ) (y : Γ(V, U.1)),
@@ -282,9 +278,9 @@ theorem chow_restrict_isIso {W : Z.Opens} (hWU : W ≤ D.U) :
 theorem chow_appLE_bijective_of_le_U {W : Z.Opens} (hWU : W ≤ D.U) :
     Function.Bijective
       (D.p.appLE W ((⊤ : D.V'.Opens) ⊓ (Opens.map D.p.base).obj W) inf_le_right).hom := by
-  haveI := chow_restrict_isIso πZ D hWU
-  haveI happiso : IsIso ((D.p ∣_ W).app ⊤) := inferInstance
-  haveI : IsIso (D.p.appLE W ((⊤ : D.V'.Opens) ⊓ (Opens.map D.p.base).obj W) inf_le_right) := by
+  have := chow_restrict_isIso πZ D hWU
+  have happiso : IsIso ((D.p ∣_ W).app ⊤) := inferInstance
+  have : IsIso (D.p.appLE W ((⊤ : D.V'.Opens) ⊓ (Opens.map D.p.base).obj W) inf_le_right) := by
     refine (D.p.appLE_congr (image_morphismRestrict_preimage D.p W ⊤).le
         (Scheme.Opens.ι_image_top W)
         (show (D.p ⁻¹ᵁ W).ι ''ᵁ ((D.p ∣_ W) ⁻¹ᵁ ⊤)
@@ -315,7 +311,7 @@ theorem unitToPullOpen_injective_chow (U : Z.Opens) :
   rcases (U : Set Z).eq_empty_or_nonempty with hU | hU
   · obtain rfl : U = ⊥ := SetLike.ext' hU
     exact @Subsingleton.elim _ (inferInstance : Subsingleton Γ(Z, (⊥ : Z.Opens))) s 0
-  · haveI : Nonempty (U ⊓ D.U : Z.Opens) :=
+  · have : Nonempty (U ⊓ D.U : Z.Opens) :=
       (nonempty_preirreducible_inter U.isOpen D.U.isOpen hU D.open_dense.nonempty).to_subtype
     exact map_injective_of_isIntegral Z (homOfLE inf_le_left) (hsW.trans (map_zero _).symm)
 

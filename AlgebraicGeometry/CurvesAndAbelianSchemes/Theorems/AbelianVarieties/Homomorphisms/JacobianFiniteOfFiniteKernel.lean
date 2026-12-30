@@ -1,7 +1,4 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.EndomorphismExtension
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.EndomorphismDegree
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
@@ -51,7 +48,7 @@ theorem pull_inv {T T' : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of K)}
     (x : SchemeHomOver t f) :
     GoodReductionJacobian.schemeHomOverComp ψ hψ (L.inv t x) =
       L.inv t' (GoodReductionJacobian.schemeHomOverComp ψ hψ x) := by
-  letI := L.pointGroup t'
+  let := L.pointGroup t'
   have h1 : L.mul t' (GoodReductionJacobian.schemeHomOverComp ψ hψ (L.inv t x))
       (GoodReductionJacobian.schemeHomOverComp ψ hψ x) = L.one t' := by
     rw [← L.mul_natural t t' ψ hψ, L.inv_mul_cancel, pull_one]
@@ -65,7 +62,7 @@ include hβ
 
 theorem hom_one {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of K)) :
     (L.one t) ⊚ β = L.one t := by
-  letI := L.pointGroup t
+  let := L.pointGroup t
   have h : (L.one t) ⊚ β = L.mul t ((L.one t) ⊚ β) ((L.one t) ⊚ β) := by
     conv_lhs => rw [← L.one_mul t (L.one t)]
     exact hβ t _ _
@@ -74,7 +71,7 @@ theorem hom_one {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of K)) :
 
 theorem hom_inv {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of K)) (x : SchemeHomOver t f) :
     (L.inv t x) ⊚ β = L.inv t (x ⊚ β) := by
-  letI := L.pointGroup t
+  let := L.pointGroup t
   have h1 : L.mul t ((L.inv t x) ⊚ β) (x ⊚ β) = L.one t := by
     rw [← hβ, L.inv_mul_cancel, hom_one hβ]
   change ((L.inv t x) ⊚ β) * (x ⊚ β) = 1 at h1
@@ -196,7 +193,7 @@ theorem Ψ_Φ : Ψ L hβ t ξ ≫ Φ L hβ t ξ = 𝟙 _ := by
     have h' := congrArg Subtype.val h
     change Ψ L hβ t ξ ≫ (L.mul _ (k₀ L t) (x₀ L t ξ)).1 = _ at h'
     rw [h', Ψ_pull_k₀, Ψ_pull_x₀]
-    letI := L.pointGroup (t₁ t ξ (β := β))
+    let := L.pointGroup (t₁ t ξ (β := β))
     change ((q₁ t ξ (β := β)) * (x₁ t ξ (β := β))⁻¹ * (x₁ t ξ (β := β))).1 = _
     rw [inv_mul_cancel_right]
     rfl
@@ -233,7 +230,7 @@ theorem finite_P₀ [IsFinite (L.endKerStr β)] [Finite T] : Finite (P₀ L t (�
 
 theorem finite_preimage [IsFinite (L.endKerStr β)] [Finite T] :
     (β.1 ⁻¹' Set.range (ξ.1 ≫ β.1)).Finite := by
-  haveI := finite_P₀ L t (β := β)
+  have := finite_P₀ L t (β := β)
   rw [preimage_subset_range L hβ t ξ]
   exact Set.finite_range _
 
@@ -271,16 +268,16 @@ p2m_export "IsogenyFinite" "finite_preimage_singleton"
 
 theorem locallyQuasiFinite [LocallyOfFiniteType f] [IsFinite (L.endKerStr β)] :
     LocallyQuasiFinite β.1 := by
-  haveI : LocallyOfFiniteType β.1 := by
+  have : LocallyOfFiniteType β.1 := by
     have : LocallyOfFiniteType (β.1 ≫ f) := by rw [β.2]; infer_instance
     exact locallyOfFiniteType_of_comp β.1 f
   exact LocallyQuasiFinite.of_finite_preimage_singleton β.1 (finite_preimage_singleton L hβ)
 
 theorem isFinite [IsProper f] [IsFinite (L.endKerStr β)] : IsFinite β.1 := by
-  haveI : IsProper β.1 := by
+  have : IsProper β.1 := by
     have : IsProper (β.1 ≫ f) := by rw [β.2]; infer_instance
     exact IsProper.of_comp β.1 f
-  haveI := locallyQuasiFinite L hβ
+  have := locallyQuasiFinite L hβ
   exact IsFinite.of_isProper_of_locallyQuasiFinite β.1
 
 end IsogenyFinite

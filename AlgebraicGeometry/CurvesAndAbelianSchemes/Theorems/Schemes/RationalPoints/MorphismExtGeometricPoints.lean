@@ -20,7 +20,7 @@ theorem specMap_apply_eq_bot (ι : R →+* K) (hι : Function.Injective ι)
   apply PrimeSpectrum.ext
   change Ideal.comap ι s.asIdeal = ⊥
   have hs : s.asIdeal = ⊥ := by
-    haveI := s.isPrime
+    have := s.isPrime
     exact (Ideal.eq_bot_of_prime s.asIdeal)
   rw [hs]
   exact Ideal.comap_bot_of_injective ι hι
@@ -36,12 +36,12 @@ theorem exists_mem_and_apply_eq_bot {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCa
 
 theorem epi_specMap_of_field {κ : Type u} [Field κ] {L : Type u} [CommRing L] [Nontrivial L]
     (r : κ →+* L) : Epi (Spec.map (CommRingCat.ofHom r)) := by
-  haveI : Flat (Spec.map (CommRingCat.ofHom r)) := by
+  have : Flat (Spec.map (CommRingCat.ofHom r)) := by
     rw [HasRingHomProperty.Spec_iff (P := @Flat)]
-    letI := r.toAlgebra
+    let := r.toAlgebra
     show Module.Flat κ L
     infer_instance
-  haveI : Surjective (Spec.map (CommRingCat.ofHom r)) := by
+  have : Surjective (Spec.map (CommRingCat.ofHom r)) := by
     refine ⟨fun y => ?_⟩
     obtain ⟨x⟩ := (inferInstance : Nonempty (Spec (CommRingCat.of L)))
     exact ⟨x, Subsingleton.elim _ _⟩
@@ -65,8 +65,8 @@ theorem solution
     with hsK
   let pr : pullback f sK ⟶ X := pullback.fst f sK
   let fK : pullback f sK ⟶ Spec (CommRingCat.of K) := pullback.snd f sK
-  haveI : LocallyOfFiniteType fK := inferInstance
-  haveI := LocallyOfFiniteType.jacobsonSpace fK
+  have : LocallyOfFiniteType fK := inferInstance
+  have := LocallyOfFiniteType.jacobsonSpace fK
 
   let S : Set X := {x | ∃ q : Spec (CommRingCat.of K) ⟶ X, q ≫ f = sK ∧
     q (IsLocalRing.closedPoint K) = x}
@@ -90,7 +90,7 @@ theorem solution
   have e := Scheme.descResidueField_stalkClosedPointTo_fromSpecResidueField K X q
   have hqq := h q hq
   rw [← e, Category.assoc, Category.assoc] at hqq
-  haveI := epi_specMap_of_field
+  have := epi_specMap_of_field
     (Scheme.descResidueField (Scheme.stalkClosedPointTo q)).hom
   exact (cancel_epi (Spec.map (Scheme.descResidueField (Scheme.stalkClosedPointTo q)))).mp hqq
 end S_AlgebraicGeometry_ext_of_forall_geometricPoint_comp_eq_of_flat

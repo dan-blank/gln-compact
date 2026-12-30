@@ -248,13 +248,13 @@ theorem isCoprime_Φ_ΨSq [IsAlgClosed K] [W.IsElliptic] {n : ℕ} (hn : 0 < n) 
       exact eval_ne_of_isCoprime hA hb hΨ0
   ·
     by_cases hev : Even (n : ℤ)
-    · rw [if_pos hev] at hG
+    · rw [ite_eq_left hev] at hG
       exact one_ne_zero hG
-    · rw [if_neg hev] at hG
+    · rw [ite_eq_right hev] at hG
       have hnodd : ¬Even n := fun h => hev (by exact_mod_cast h)
       have hb : ((W.baseChange K).ΨSq ((n : ℤ) + 1)).eval x₀ = 0 := by
         have h2 : ((W.baseChange K).ΨSq ((n + 1 : ℕ) : ℤ)).eval x₀ = 0 := by
-          rw [ΨSq_ofNat, if_pos (Nat.even_add_one.mpr hnodd), eval_mul, hG, mul_zero]
+          rw [ΨSq_ofNat, ite_eq_left (Nat.even_add_one.mpr hnodd), eval_mul, hG, mul_zero]
         rwa [Nat.cast_add, Nat.cast_one] at h2
       exact eval_ne_of_isCoprime (isCoprime_ΨSq_succ W n) hΨ0 hb
 
@@ -268,7 +268,7 @@ omit [DecidableEq K] in
 
 theorem ΨSq_odd_eq_sq {n : ℕ} (hodd : Odd n) :
     (W.baseChange K).ΨSq n = ((W.baseChange K).preΨ' n) ^ 2 := by
-  rw [ΨSq_ofNat, if_neg (Nat.not_even_iff_odd.mpr hodd), mul_one]
+  rw [ΨSq_ofNat, ite_eq_right (Nat.not_even_iff_odd.mpr hodd), mul_one]
 
 theorem smul_eq_zero_iff_preΨ'_eval [W.IsElliptic] {n : ℕ} (hodd : Odd n)
     (hn : 0 < n) {x y : K} (h : (W.baseChange K).toAffine.Nonsingular x y) :
@@ -403,10 +403,10 @@ theorem finite_not_squarefree_fiber [IsAlgClosed K] [W.IsElliptic] {n : ℕ}
   set G := (W.baseChange K).ΨSq n with hGdef
   have hWr : derivative F' * G - F' * derivative G ≠ 0 := wronskian_Φ_ΨSq_ne_zero W hn
   have hroots : {x : K | (derivative F' * G - F' * derivative G).IsRoot x}.Finite :=
-    finite_setOf_isRoot hWr
+    finite_setOfPred_isRoot hWr
   refine Set.Finite.subset (hroots.image (fun x => F'.eval x / G.eval x)) ?_
   intro c hc
-  rw [Set.mem_setOf_eq] at hc
+  rw [Set.mem_ofPred_eq] at hc
   unfold Squarefree at hc
   push Not at hc
   obtain ⟨q, hq2, hqu⟩ := hc
@@ -626,7 +626,7 @@ theorem exists_double_fiber_card [W.IsElliptic] {n : ℕ} (hodd : Odd n)
   have hΨ₂ne : (W.baseChange K).Ψ₂Sq ≠ 0 := Ψ₂Sq_ne_zero_of_isElliptic W
   have hB' : ((fun x => F'.eval x / G.eval x) ''
       {x : K | (W.baseChange K).Ψ₂Sq.IsRoot x}).Finite :=
-    (finite_setOf_isRoot hΨ₂ne).image _
+    (finite_setOfPred_isRoot hΨ₂ne).image _
   obtain ⟨c, hc⟩ := (hB.union hB').infinite_compl.nonempty
   rw [Set.mem_compl_iff, Set.mem_union] at hc
   push Not at hc
@@ -882,17 +882,17 @@ theorem card_nTorsion_odd_fibers [W.IsElliptic] {n : ℕ} (hodd : Odd n)
     have e := subtypeOrEquiv (fun P : W.toAffine⟮K⟯ => n • P = Q)
       (fun P : W.toAffine⟮K⟯ => n • P = -Q) hdisj
     rw [Nat.card_congr e] at hQ
-    haveI hfinsum : Finite ({P : W.toAffine⟮K⟯ // n • P = Q} ⊕
+    have hfinsum : Finite ({P : W.toAffine⟮K⟯ // n • P = Q} ⊕
         {P : W.toAffine⟮K⟯ // n • P = -Q}) := by
       refine Nat.finite_of_card_ne_zero ?_
       rw [hQ]
       exact mul_ne_zero two_ne_zero (pow_ne_zero 2 hn0)
-    haveI : Finite {P : W.toAffine⟮K⟯ // n • P = Q} :=
+    have : Finite {P : W.toAffine⟮K⟯ // n • P = Q} :=
       Finite.of_injective
         (Sum.inl : {P : W.toAffine⟮K⟯ // n • P = Q} →
           {P : W.toAffine⟮K⟯ // n • P = Q} ⊕ {P : W.toAffine⟮K⟯ // n • P = -Q})
         Sum.inl_injective
-    haveI : Finite {P : W.toAffine⟮K⟯ // n • P = -Q} :=
+    have : Finite {P : W.toAffine⟮K⟯ // n • P = -Q} :=
       Finite.of_injective
         (Sum.inr : {P : W.toAffine⟮K⟯ // n • P = -Q} →
           {P : W.toAffine⟮K⟯ // n • P = Q} ⊕ {P : W.toAffine⟮K⟯ // n • P = -Q})
@@ -1176,10 +1176,10 @@ theorem card_nTorsion_prime_pow [W.IsElliptic] {p : ℕ} (hp : p.Prime)
       refine Nat.finite_of_card_ne_zero ?_
       rw [card_nTorsion_prime W hp hn]
       exact pow_ne_zero 2 hp.pos.ne'
-    haveI := Fintype.ofFinite (nTorsion W (K := K) p)
+    have := Fintype.ofFinite (nTorsion W (K := K) p)
     have exists_place_above₆ : ∀ Q : W.toAffine⟮K⟯, Nat.card {P : W.toAffine⟮K⟯ // p ^ k • P = Q} =
         Nat.card (nTorsion W (K := K) (p ^ k)) := fun Q => card_smul_fiber_all W hpk Q
-    haveI hfibfin : ∀ Q : nTorsion W (K := K) p,
+    have hfibfin : ∀ Q : nTorsion W (K := K) p,
         Finite {P : W.toAffine⟮K⟯ // p ^ k • P = (Q : W.toAffine⟮K⟯)} := by
       intro Q
       refine Nat.finite_of_card_ne_zero ?_

@@ -1,4 +1,3 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Basic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.HilbertFunctor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
@@ -126,8 +125,8 @@ theorem claim (𝓘 : (Proj 𝒜).IdealSheafData) (i j : Fin (n + 1)) (a : ℕ) 
     obtain ⟨w, hw, hwe⟩ := (Ideal.mem_map_iff_of_surjective φx hbijx.2).mp this
     rwa [← hbijx.1 hwe]
 
-  letI : Algebra (Away 𝒜 (X j : S)) (Away 𝒜 x) := ψj.toAlgebra
-  haveI := HomogeneousLocalization.Away.isLocalization_mul hXj hXi hx one_ne_zero
+  let : Algebra (Away 𝒜 (X j : S)) (Away 𝒜 x) := ψj.toAlgebra
+  have := HomogeneousLocalization.Away.isLocalization_mul hXj hXi hx one_ne_zero
   have h3' : ψi tI ∈ K.map (algebraMap (Away 𝒜 (X j : S)) (Away 𝒜 x)) := h3
   obtain ⟨⟨⟨y, hyK⟩, ⟨c, hc⟩⟩, heq⟩ :=
     (IsLocalization.mem_map_algebraMap_iff (Submonoid.powers (Away.isLocalizationElem hXj hXi)) (Away 𝒜 x)).mp h3'

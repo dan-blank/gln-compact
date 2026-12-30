@@ -1,8 +1,6 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.FramedPolarisedAbelianScheme
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionsTensorBasic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackLocalSection
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_forall_exists_eq_sum_smul_pullbackLocalSection_of_span_eq_top_of_linearEquiv_tensorProduct
 
@@ -34,10 +32,10 @@ theorem solution
       Module.compHom _ ((Scheme.ΓSpecIso (CommRingCat.of S')).inv ≫ f'.appLE ⊤ (g ⁻¹ᵁ ⊤) le_top).hom
     ∃ c : Fin n → S', t = ∑ i, c i • Scheme.Modules.pullbackLocalSection g (σ i) := by
   classical
-  letI mS : Module S Γ(M, ⊤) := Module.compHom _ ((Scheme.ΓSpecIso (CommRingCat.of S)).inv ≫ f.appTop).hom
-  letI mS' : Module S' Γ((Scheme.Modules.pullback g).obj M, g ⁻¹ᵁ ⊤) :=
+  let mS : Module S Γ(M, ⊤) := Module.compHom _ ((Scheme.ΓSpecIso (CommRingCat.of S)).inv ≫ f.appTop).hom
+  let mS' : Module S' Γ((Scheme.Modules.pullback g).obj M, g ⁻¹ᵁ ⊤) :=
     Module.compHom _ ((Scheme.ΓSpecIso (CommRingCat.of S')).inv ≫ f'.appLE ⊤ (g ⁻¹ᵁ ⊤) le_top).hom
-  letI : Algebra S S' := φ.toAlgebra
+  let : Algebra S S' := φ.toAlgebra
   show ∃ c : Fin n → S', t = ∑ i, c i • Scheme.Modules.pullbackLocalSection g (σ i)
   obtain ⟨e, he⟩ := hbc
   let N : Submodule S' Γ((Scheme.Modules.pullback g).obj M, g ⁻¹ᵁ ⊤) :=

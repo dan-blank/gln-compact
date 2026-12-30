@@ -2,14 +2,11 @@ import Mathlib.AlgebraicGeometry.Morphisms.Separated
 import Mathlib.AlgebraicGeometry.Morphisms.UniversallyClosed
 import Mathlib.AlgebraicGeometry.Morphisms.Immersion
 import Mathlib.AlgebraicGeometry.Morphisms.Proper
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import Mathlib.AlgebraicGeometry.Morphisms.Finite
 import Mathlib.AlgebraicGeometry.Morphisms.Flat
 import Mathlib.AlgebraicGeometry.Noetherian
 import Mathlib.RingTheory.Adjoin.Tower
 import Mathlib.AlgebraicGeometry.Morphisms.Smooth
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CartierDivisors.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CartierDivisors.SumOfPoints
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RelativeCartierDivisors.UniversalSumMap
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.CategoryTheory.MorphismProperty.WidePullbackBase
 section

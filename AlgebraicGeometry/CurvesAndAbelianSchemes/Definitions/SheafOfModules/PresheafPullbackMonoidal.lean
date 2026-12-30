@@ -1,4 +1,3 @@
-import Mathlib
 import ForMathlib.Compatibility.Statements
 
 set_option autoImplicit false
@@ -414,7 +413,7 @@ lemma keyR (U V : C) :
   change ModuleCat.freeMk ((F.map (𝟙 (U ⨯ V)) ≫ (PreservesLimitPair.iso F U V).hom) ≫ prod.fst)
       ⊗ₜ[R.obj (op (F.obj (U ⨯ V)))]
     ModuleCat.freeMk ((F.map (𝟙 (U ⨯ V)) ≫ (PreservesLimitPair.iso F U V).hom) ≫ prod.snd) = _
-  simp only [CategoryTheory.Functor.map_id, Category.id_comp, Category.assoc,
+  simp only [CategoryTheory.Functor.map_id, Category.id_comp,
     PreservesLimitPair.iso_hom, prodComparison_fst, prodComparison_snd]
 
 lemma key_δ (U V : C) :

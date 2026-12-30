@@ -1,18 +1,7 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.MappingProperty
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoAffineOpenCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.RigidifiedLineBundles.PicardCompatibleIsomorphismUnique
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.RigidifiedLineBundle
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafDescent.ModulesStackOpenCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.RigidifiedLineBundles.PicardCompatibleIsomorphismExists
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModulePullback.PasteSquares
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.AlgebraicallyTrivial
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.SubfunctorRepresentability
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Subpresheaf
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.RigidifiedLineBundles.PicardIsomorphismFromOpenCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Schemes.SmoothProperCurveFiniteMap
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothProperCurve.GlobalSectionsBaseChange
 section
 namespace FermatProofs.S_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_subsingleton_iso_map_pullback_rigSection_comp_eq
@@ -929,7 +918,7 @@ theorem main (hH0 : ∀ (A : Type u) [CommRing A] [Algebra R A],
     ∃ N : RigidifiedLineBundle c ε t, ∀ i, Nonempty ((N.pullbackAlong (f i)).L ≅ (M i).L) := by
   have hS := AlgebraicGeometry.Scheme.Modules.isStackFor_openCover (Limits.pullback c t) (coverBC c t u f hf)
   rw [Pseudofunctor.isStackFor_ofArrows_iff] at hS
-  haveI : (MOD.toDescentData (fF c f)).IsEquivalence := hS
+  have : (MOD.toDescentData (fF c f)).IsEquivalence := hS
   obtain ⟨L, eL⟩ := exists_iso_of_plainDescent (fF c f) (sqF c f) (sq₃F c f) (fun i => (M i).L)
     (fun i j => homIso c ε f M hM i j) (fun i => baseChangeSnd c (δ f i)) (δ_pr₁ c f) (δ_pr₂ c f)
     (fun i _ _ => pullHomIso_self c ε f M hM hH0 i) (fun i j k _ _ _ _ _ _ => pullHomIso_comp c ε f M hM i j k hH0)
@@ -1130,7 +1119,7 @@ theorem solution
     ((𝒰.X i).asOver (Spec (CommRingCat.of R))).hom
   let f : ∀ i, SchemeHomOver (u i) Y.hom := fun i =>
     ⟨((𝒰.f i).asOver (Spec (CommRingCat.of R))).left, Over.w ((𝒰.f i).asOver (Spec (CommRingCat.of R)))⟩
-  haveI hfo : ∀ i, IsOpenImmersion (f i).1 := fun i => 𝒰.map_prop i
+  have hfo : ∀ i, IsOpenImmersion (f i).1 := fun i => 𝒰.map_prop i
   have hf : ∀ y : Y.left, ∃ i, y ∈ Set.range (f i).1.base := fun y => by
     obtain ⟨i, z, hz⟩ := 𝒰.exists_eq y
     exact ⟨i, z, hz⟩

@@ -139,7 +139,7 @@ private theorem pDigits_linearIndependent {t : M} (htp : ∀ a : M, a ^ p ≠ t)
     haveI : ExpChar M p := ExpChar.prime hp.out
     LinearIndependent (frobeniusSubfield M p)
       (fun i : Fin p ↦ (t ^ (i : ℕ) : M)) := by
-  haveI : ExpChar M p := ExpChar.prime hp.out
+  have : ExpChar M p := ExpChar.prime hp.out
 
   have htp' : ∀ c : frobeniusSubfield M p, c ^ p ≠
       (⟨t ^ p, pow_mem_frobeniusSubfield p t⟩ : frobeniusSubfield M p) := by
@@ -229,7 +229,7 @@ private theorem adjoin_genT_over_frobeniusSubfield [PerfectField K] (t : M) :
       expChar_of_injective_algebraMap (algebraMap K _).injective p
     (IntermediateField.adjoin (↥(frobeniusSubfield (↥K⟮t⟯) p)) {genT t} :
         IntermediateField _ (↥K⟮t⟯)) = ⊤ := by
-  haveI : ExpChar (↥K⟮t⟯) p :=
+  have : ExpChar (↥K⟮t⟯) p :=
     expChar_of_injective_algebraMap (algebraMap K _).injective p
   rw [eq_top_iff]
   intro x _
@@ -272,9 +272,9 @@ private theorem finrank_frobeniusSubfield_adjoin_transcendental [PerfectField K]
     Module.finrank
       (frobeniusSubfield (↥(IntermediateField.adjoin K ({t} : Set M))) p)
       (↥(IntermediateField.adjoin K ({t} : Set M))) = p := by
-  haveI : ExpChar (↥K⟮t⟯) p :=
+  have : ExpChar (↥K⟮t⟯) p :=
     expChar_of_injective_algebraMap (algebraMap K _).injective p
-  haveI : CharP (↥K⟮t⟯) p :=
+  have : CharP (↥K⟮t⟯) p :=
     charP_of_injective_algebraMap (algebraMap K _).injective p
 
   let t' : ↥K⟮t⟯ := genT t
@@ -283,7 +283,7 @@ private theorem finrank_frobeniusSubfield_adjoin_transcendental [PerfectField K]
     refine ⟨X ^ p - C tp, monic_X_pow_sub_C _ hp.out.ne_zero, ?_⟩
     simp only [eval₂_sub, eval₂_X_pow, eval₂_C]
     exact sub_eq_zero.mpr rfl
-  haveI hfd : FiniteDimensional (↥(frobeniusSubfield (↥K⟮t⟯) p)) (↥K⟮t⟯) := by
+  have hfd : FiniteDimensional (↥(frobeniusSubfield (↥K⟮t⟯) p)) (↥K⟮t⟯) := by
     have h1 := adjoin_genT_over_frobeniusSubfield (K := K) (M := M) p t
     have h2 := IntermediateField.adjoin.finiteDimensional hint
     rw [show t' = genT t from rfl, h1] at h2
@@ -317,10 +317,10 @@ private theorem finrank_frobeniusSubfield_eq_of_transcendental {K M : Type*} [Fi
     [FiniteDimensional (IntermediateField.adjoin K ({t} : Set M)) M] :
     haveI : ExpChar M p := expChar_of_injective_algebraMap (algebraMap K M).injective p
     Module.finrank (frobeniusSubfield M p) M = p := by
-  haveI : ExpChar M p := expChar_of_injective_algebraMap (algebraMap K M).injective p
-  haveI : ExpChar (↥(IntermediateField.adjoin K ({t} : Set M))) p :=
+  have : ExpChar M p := expChar_of_injective_algebraMap (algebraMap K M).injective p
+  have : ExpChar (↥(IntermediateField.adjoin K ({t} : Set M))) p :=
     expChar_of_injective_algebraMap (algebraMap K _).injective p
-  haveI : FiniteDimensional
+  have : FiniteDimensional
       (frobeniusSubfield (↥(IntermediateField.adjoin K ({t} : Set M))) p)
       (↥(IntermediateField.adjoin K ({t} : Set M))) :=
     FiniteDimensional.of_finrank_pos (by
@@ -337,7 +337,7 @@ private theorem pDigits_exists_of_finrank_eq
       Module.finrank (frobeniusSubfield M p) M = p)
     {t : M} (htp : ∀ a : M, a ^ p ≠ t) (g : M) :
     ∃ a : Fin p → M, g = ∑ i : Fin p, a i ^ p * t ^ (i : ℕ) := by
-  haveI : ExpChar M p := ExpChar.prime hp.out
+  have : ExpChar M p := ExpChar.prime hp.out
   have hlin := pDigits_linearIndependent p htp
   let b : Module.Basis (Fin p) (frobeniusSubfield M p) M :=
     basisOfLinearIndependentOfCardEqFinrank hlin (by rw [hfr, Fintype.card_fin])
@@ -358,8 +358,8 @@ private theorem pDigits_existsUnique_of_transcendental {K M : Type*} [Field K] [
     [FiniteDimensional (IntermediateField.adjoin K ({t} : Set M)) M]
     (htp : ∀ a : M, a ^ p ≠ t) (g : M) :
     ∃! a : Fin p → M, g = ∑ i : Fin p, a i ^ p * t ^ (i : ℕ) := by
-  haveI : CharP M p := charP_of_injective_algebraMap (algebraMap K M).injective p
-  haveI : ExpChar M p := ExpChar.prime hp.out
+  have : CharP M p := charP_of_injective_algebraMap (algebraMap K M).injective p
+  have : ExpChar M p := ExpChar.prime hp.out
 
   have hlin := pDigits_linearIndependent p htp
   have hfr := finrank_frobeniusSubfield_eq_of_transcendental p t htr
@@ -428,7 +428,7 @@ theorem solution
     (y : E) (hy : algebraMap E F y ∉ (frobenius F p).fieldRange) :
     Algebra.IsSeparable E F := by
   set S : Subfield F := (frobenius F p).fieldRange with hS
-  haveI : IsSimpleOrder (IntermediateField S F) :=
+  have : IsSimpleOrder (IntermediateField S F) :=
     IntermediateField.isSimpleOrder_of_finrank_prime S F (by rw [hdeg]; exact Fact.out)
 
   set D := KaehlerDifferential.D E F with hD
@@ -442,18 +442,18 @@ theorem solution
     { carrier := {z | D z = 0}
       mul_mem' := by
         intro a b ha hb
-        simp only [Set.mem_setOf_eq] at ha hb ⊢
+        simp only [Set.mem_ofPred_eq] at ha hb ⊢
         rw [D.leibniz, ha, hb, smul_zero, smul_zero, add_zero]
       one_mem' := D.map_one_eq_zero
       add_mem' := by
         intro a b ha hb
-        simp only [Set.mem_setOf_eq] at ha hb ⊢
+        simp only [Set.mem_ofPred_eq] at ha hb ⊢
         rw [map_add, ha, hb, add_zero]
       zero_mem' := map_zero D
       algebraMap_mem' := fun s => hDS _ s.2
       inv_mem' := by
         intro z hz
-        simp only [Set.mem_setOf_eq] at hz ⊢
+        simp only [Set.mem_ofPred_eq] at hz ⊢
         rw [D.leibniz_inv, hz, smul_zero] }
   have hyZ : IntermediateField.adjoin S {algebraMap E F y} ≤ Z :=
     IntermediateField.adjoin_le_iff.mpr (Set.singleton_subset_iff.mpr hDy)
@@ -473,7 +473,7 @@ theorem solution
     have hz : z ∈ Z := hZ ▸ IntermediateField.mem_top
     exact hz
 
-  haveI : Subsingleton (KaehlerDifferential E F) := by
+  have : Subsingleton (KaehlerDifferential E F) := by
     refine subsingleton_of_forall_eq 0 fun ω => ?_
     have hω : ω ∈ Submodule.span F (Set.range D) := by
       rw [hD, KaehlerDifferential.span_range_derivation]
@@ -483,7 +483,7 @@ theorem solution
       rintro _ ⟨z, rfl⟩
       exact (Submodule.mem_bot F).mpr (hD0 z)
     exact (Submodule.mem_bot F).mp (hle hω)
-  haveI : Algebra.FormallyUnramified E F := ⟨inferInstance⟩
+  have : Algebra.FormallyUnramified E F := ⟨inferInstance⟩
   exact Algebra.FormallyUnramified.isSeparable E F
 end S_Algebra_IsSeparable_of_finrank_fieldRange_frobenius_eq
 end FermatProofs
@@ -513,7 +513,7 @@ theorem isTranscendenceBasis_of_transcendental {x : F} (hx : Transcendental K x)
     ext y
     simp [eq_comm]
   rw [hr, ← IntermediateField.isAlgebraic_adjoin_iff_top]
-  haveI := hfd
+  have := hfd
   exact Algebra.IsAlgebraic.of_finite K⟮x⟯ F
 
 theorem isAlgebraic_adjoin_of_transcendental {x : F} (hx : Transcendental K x)
@@ -536,7 +536,7 @@ theorem finiteDimensional_adjoin_of_transcendental {x : F} (hx : Transcendental 
     (hfd : FiniteDimensional K⟮x⟯ F) {t : F} (ht : Transcendental K t) :
     FiniteDimensional K⟮t⟯ F := by
   classical
-  haveI := hfd
+  have := hfd
   have halg : Algebra.IsAlgebraic K⟮t⟯ F := isAlgebraic_adjoin_of_transcendental hx hfd ht
 
   obtain ⟨s, hs⟩ := Module.finite_def.mp hfd
@@ -567,14 +567,14 @@ theorem finiteDimensional_adjoin_of_transcendental {x : F} (hx : Transcendental 
     intro y _
     exact hmem y
 
-  haveI : Finite ↥(insert x (↑s : Set F)) :=
+  have : Finite ↥(insert x (↑s : Set F)) :=
     Set.Finite.to_subtype ((s.finite_toSet).insert x)
   have hfdE : FiniteDimensional K⟮t⟯ ↥E := by
     rw [hE]
     exact IntermediateField.finiteDimensional_adjoin
       (fun z _ => (halg.isAlgebraic z).isIntegral)
   rw [htop] at hfdE
-  haveI := hfdE
+  have := hfdE
   exact LinearEquiv.finiteDimensional
     (IntermediateField.topEquiv (F := K⟮t⟯) (E := F)).toLinearEquiv
 
@@ -583,10 +583,10 @@ theorem transcendental_of_not_mem_fieldRange_frobenius [PerfectField K] (p : ℕ
     Transcendental K t := by
   intro halg
   apply ht
-  haveI : Algebra.IsAlgebraic K K⟮t⟯ :=
+  have : Algebra.IsAlgebraic K K⟮t⟯ :=
     IntermediateField.isAlgebraic_adjoin_simple halg.isIntegral
-  haveI : PerfectField K⟮t⟯ := Algebra.IsAlgebraic.perfectField (K := K)
-  haveI : CharP K⟮t⟯ p := charP_of_injective_algebraMap (algebraMap K K⟮t⟯).injective p
+  have : PerfectField K⟮t⟯ := Algebra.IsAlgebraic.perfectField (K := K)
+  have : CharP K⟮t⟯ p := charP_of_injective_algebraMap (algebraMap K K⟮t⟯).injective p
   obtain ⟨s, hs⟩ := surjective_frobenius K⟮t⟯ p ⟨t, mem_adjoin_simple_self K t⟩
   refine RingHom.mem_fieldRange.mpr ⟨(s : F), ?_⟩
   have h := congrArg (fun u : K⟮t⟯ => (u : F)) hs
@@ -596,16 +596,16 @@ theorem exists_separating [PerfectField K] {x : F} (hx : Transcendental K x)
     (hfd : FiniteDimensional K⟮x⟯ F) :
     ∃ t : F, Transcendental K t ∧ FiniteDimensional K⟮t⟯ F ∧ Algebra.IsSeparable K⟮t⟯ F := by
   classical
-  haveI := hfd
+  have := hfd
   obtain h0 | ⟨p, hp, hchar⟩ := CharP.exists' K
   ·
-    haveI : CharZero K⟮x⟯ := charZero_of_injective_algebraMap (algebraMap K K⟮x⟯).injective
-    haveI : Algebra.IsAlgebraic K⟮x⟯ F := Algebra.IsAlgebraic.of_finite K⟮x⟯ F
+    have : CharZero K⟮x⟯ := charZero_of_injective_algebraMap (algebraMap K K⟮x⟯).injective
+    have : Algebra.IsAlgebraic K⟮x⟯ F := Algebra.IsAlgebraic.of_finite K⟮x⟯ F
     exact ⟨x, hx, hfd, Algebra.IsAlgebraic.isSeparable_of_perfectField⟩
   ·
-    haveI := hp
-    haveI := hchar
-    haveI : CharP F p := charP_of_injective_algebraMap (algebraMap K F).injective p
+    have := hp
+    have := hchar
+    have : CharP F p := charP_of_injective_algebraMap (algebraMap K F).injective p
 
     have hdeg : Module.finrank (frobenius F p).fieldRange F = p :=
       AlgebraicCurve.finrank_frobeniusSubfield_eq_of_transcendental p x hx
@@ -621,7 +621,7 @@ theorem exists_separating [PerfectField K] {x : F} (hx : Transcendental K x)
     have httr : Transcendental K t := transcendental_of_not_mem_fieldRange_frobenius p ht
     have htfd : FiniteDimensional K⟮t⟯ F :=
       finiteDimensional_adjoin_of_transcendental hx hfd httr
-    haveI := htfd
+    have := htfd
     have hsep : Algebra.IsSeparable K⟮t⟯ F :=
       Algebra.IsSeparable.of_finrank_fieldRange_frobenius_eq p hdeg
         (⟨t, mem_adjoin_simple_self K t⟩ : K⟮t⟯) ht

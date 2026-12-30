@@ -1,4 +1,3 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
@@ -52,11 +51,9 @@ lemma pullbackComp_inv_app_pullbackUnitIso :
   intro U
   ext x
   simp only [Scheme.Modules.Hom.comp_app, Scheme.Modules.pushforward_map_app,
-    Scheme.Modules.pushforwardComp_hom_app_app, CategoryTheory.comp_apply, Category.comp_id]
+    Scheme.Modules.pushforwardComp_hom_app_app, CategoryTheory.comp_apply]
   first
     | rfl
-    | (change f.app _ (g.app _ x) = (f ≫ g).app _ x; rw [Scheme.comp_app]; rfl)
-    | done
 
 section coh
 
@@ -239,7 +236,6 @@ lemma mapIso_mapIso (lam : T' ⟶ T) (p : T ⟶ A') {N N' : A'.Modules} (τ : N 
   simp only [Functor.comp_map, Category.assoc]
   first
     | (rw [Iso.hom_inv_id_app, Category.comp_id])
-    | (erw [Iso.hom_inv_id_app]; erw [Category.comp_id])
 
 lemma mapIso_pullbackUnitIso (f : T' ⟶ T) (g : T ⟶ A') :
     (Scheme.Modules.pullback f).mapIso (pullbackUnitIso g) =
@@ -289,11 +285,9 @@ lemma core (N : A.Modules) (t : (Scheme.Modules.pullback e).obj N ≅ SheafOfMod
   simp only [Functor.comp_obj, triv, Functor.mapIso_trans, Functor.mapIso_symm, Iso.trans_symm, Iso.symm_symm_eq,
     Iso.trans_assoc,
     mapIso_pullbackComp_app, congr_app_comp hlam, mapIso_congr_app lam hp, congr_app_eqToIso hp₂,
-    mapIso_mapIso, mapIso_pullbackUnitIso, Iso.symm_self_id, Iso.self_symm_id, Iso.symm_self_id_assoc,
-    Iso.self_symm_id_assoc, Iso.refl_trans, Iso.trans_refl]
+    mapIso_mapIso, mapIso_pullbackUnitIso, Iso.symm_self_id, Iso.symm_self_id_assoc, Iso.trans_refl]
   ext : 1
-  simp only [Iso.trans_hom, Iso.symm_hom, eqToIso.hom, eqToIso.inv, eqToHom_trans, eqToHom_trans_assoc,
-    Category.assoc]
+  simp only [Iso.trans_hom, Iso.symm_hom, eqToIso.hom, eqToIso.inv, eqToHom_trans_assoc]
 
 end core
 
@@ -374,9 +368,9 @@ theorem solution
           ((Scheme.Modules.pullbackComp j ι).app M ≪≫ (Scheme.Modules.pullbackCongr rfl).app M)) =
       triv e ε₂ (j ≫ ι) (lam ≫ p) hp₂ L hLe ≪≫ (triv e ε₂ (j ≫ ι) (lam ≫ p) hp₂ M hMe).symm := by
     rw [← core e ι ε p hp ε₂ j lam hlam hp₂ L hLe, ← core e ι ε p hp ε₂ j lam hlam hp₂ M hMe]
-    simp only [congr_app_refl, Iso.trans_refl, Iso.refl_trans, Functor.comp_obj, Functor.mapIso_trans,
+    simp only [congr_app_refl, Iso.trans_refl, Functor.comp_obj, Functor.mapIso_trans,
       Functor.mapIso_symm, Iso.trans_symm, Iso.symm_symm_eq, Iso.trans_assoc, mapIso_mapIso,
-      mapIso_congr_nat hlam, hφ2, Iso.symm_self_id, Iso.self_symm_id, Iso.symm_self_id_assoc, Iso.self_symm_id_assoc]
+      mapIso_congr_nat hlam, hφ2, Iso.symm_self_id_assoc, Iso.self_symm_id_assoc]
   exact congrArg Iso.hom key
 end S_AlgebraicGeometry_Scheme_Modules_pullback_map_conj_eq_trivialization_of_pullback_map_eq_trivialization
 end FermatProofs

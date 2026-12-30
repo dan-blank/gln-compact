@@ -1,4 +1,3 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.MappingProperty
 
 set_option autoImplicit false
@@ -46,14 +45,14 @@ variable [Field K] [Algebra R K] [IsFractionRing R K]
 instance isOpenImmersion_specGenericFibreInclusion :
     IsOpenImmersion (specGenericFibreInclusion R K) := by
   obtain ⟨ϖ, hϖ⟩ := IsDiscreteValuationRing.exists_irreducible R
-  haveI : IsLocalization.Away ϖ K := isLocalizationAway_of_irreducible K hϖ
+  have : IsLocalization.Away ϖ K := isLocalizationAway_of_irreducible K hϖ
   rw [specGenericFibreInclusion_eq]
   exact AlgebraicGeometry.IsOpenImmersion.of_isLocalization ϖ
 
 theorem range_specGenericFibreInclusion_eq_basicOpen {ϖ : R} (hϖ : Irreducible ϖ) :
     Set.range (specGenericFibreInclusion R K).base =
       (PrimeSpectrum.basicOpen ϖ : Set (PrimeSpectrum R)) := by
-  haveI : IsLocalization.Away ϖ K := isLocalizationAway_of_irreducible K hϖ
+  have : IsLocalization.Away ϖ K := isLocalizationAway_of_irreducible K hϖ
   have h := PrimeSpectrum.localization_away_comap_range K ϖ
   rw [specGenericFibreInclusion_eq]
   exact h

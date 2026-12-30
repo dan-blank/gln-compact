@@ -1,4 +1,3 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.MappingProperty
 import Mathlib.AlgebraicGeometry.ZariskisMainTheorem
@@ -85,10 +84,10 @@ theorem solution
     IsFinite π := by
   classical
 
-  haveI : IsProper (π ≫ πX) := by rw [hπ]; infer_instance
-  haveI : IsProper π := IsProper.of_comp π πX
-  haveI : LocallyOfFiniteType π := inferInstance
-  haveI : JacobsonSpace ↥X := LocallyOfFiniteType.jacobsonSpace πX
+  have : IsProper (π ≫ πX) := by rw [hπ]; infer_instance
+  have : IsProper π := IsProper.of_comp π πX
+  have : LocallyOfFiniteType π := inferInstance
+  have : JacobsonSpace ↥X := LocallyOfFiniteType.jacobsonSpace πX
 
   have hfin : ∀ x : X, IsClosed ({x} : Set X) → (π ⁻¹' {x}).Finite := by
     intro x hx
@@ -101,7 +100,7 @@ theorem solution
     let Sec := {s : Spec (CommRingCat.of k) ⟶ pullback π xb // s ≫ g = 𝟙 _}
     let T := {y : SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) πY | y.1 ≫ π = xb}
     have hT : T.Finite := exists_place_above₆ ⟨xb, hxb⟩
-    haveI : Finite T := hT.to_subtype
+    have : Finite T := hT.to_subtype
     let ι : Sec → T := fun s =>
       ⟨⟨s.1 ≫ pullback.fst π xb, by
           rw [← hπ, Category.assoc, ← Category.assoc (pullback.fst π xb), pullback.condition,
@@ -115,20 +114,20 @@ theorem solution
       · have := congrArg (fun t : T => t.1.1) h
         simpa [ι] using this
       · rw [s₁.2, s₂.2]
-    haveI : Finite Sec := Finite.of_injective ι hι
+    have : Finite Sec := Finite.of_injective ι hι
 
     have hpts : {p : ↥(pullback π xb) | ∃ s : Spec (CommRingCat.of k) ⟶ pullback π xb,
         s ≫ g = 𝟙 _ ∧ s (IsLocalRing.closedPoint k) = p}.Finite := by
       refine (Set.finite_range (fun s : Sec => s.1 (IsLocalRing.closedPoint k))).subset ?_
       rintro p ⟨s, hs, rfl⟩
       exact ⟨⟨s, hs⟩, rfl⟩
-    haveI : IsFinite g :=
+    have : IsFinite g :=
       AlgebraicGeometry.isFinite_of_finite_setOf_exists_section_of_isAlgClosed g hpts
 
     have huniv : (Set.univ : Set ↥(pullback π xb)).Finite := by
       rw [← Set.preimage_univ (f := g)]
       exact Set.finite_univ.preimage' fun b _ => g.finite_preimage_singleton b
-    haveI : Finite ↥(pullback π xb) := Set.finite_univ_iff.mp huniv
+    have : Finite ↥(pullback π xb) := Set.finite_univ_iff.mp huniv
 
     have hrange : π ⁻¹' {x} = Set.range (pullback.fst π xb) := by
       rw [Scheme.Pullback.range_fst]

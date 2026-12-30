@@ -1,9 +1,5 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.GlobalFunctions.JacobianGlobalFunctionsSurjective
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisedAbelianScheme
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.EndomorphismExtension
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.EndomorphismDegree
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.Rigidity.JacobianEqualityOfGeometricPoints
 section
@@ -33,7 +29,7 @@ theorem exists_basicOpen_fst_comp_eq
       pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap R (Localization.Away r)))) ≫ τ =
         pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap R (Localization.Away r)))) ≫ f ≫ c := by
   classical
-  haveI := hA.proper
+  have := hA.proper
 
   let 𝒲 := Y.affineCover
   let i := 𝒲.idx (c.base s)
@@ -222,10 +218,10 @@ namespace EqualizerClosedLocus
 
 theorem epi_specMap_of_field {K L : Type} [Field K] [Field L] (φ : K →+* L) :
     Epi (Spec.map (CommRingCat.ofHom φ)) := by
-  letI : Algebra K L := φ.toAlgebra
-  haveI : Flat (Spec.map (CommRingCat.ofHom φ)) :=
+  let : Algebra K L := φ.toAlgebra
+  have : Flat (Spec.map (CommRingCat.ofHom φ)) :=
     Flat.SpecMap_iff.mpr (RingHom.flat_algebraMap_iff.mpr inferInstance)
-  haveI : Surjective (Spec.map (CommRingCat.ofHom φ)) :=
+  have : Surjective (Spec.map (CommRingCat.ofHom φ)) :=
     ⟨fun x => ⟨IsLocalRing.closedPoint L, Subsingleton.elim _ _⟩⟩
   exact Flat.epi_of_flat_of_surjective _
 
@@ -246,7 +242,7 @@ theorem comp_eq_iff_of_field {X Y : Scheme.{0}} (τ σ : X ⟶ Y) {K : Type} [Fi
   have hx := X.descResidueField_stalkClosedPointTo_fromSpecResidueField K x
   constructor
   · intro h
-    haveI := epi_specMap_of_field (Scheme.descResidueField (Scheme.stalkClosedPointTo x)).hom
+    have := epi_specMap_of_field (Scheme.descResidueField (Scheme.stalkClosedPointTo x)).hom
     rw [← cancel_epi (Spec.map (CommRingCat.ofHom (Scheme.descResidueField (Scheme.stalkClosedPointTo x)).hom)),
       CommRingCat.ofHom_hom, ← Category.assoc, ← Category.assoc, hx]
     exact h
@@ -265,16 +261,16 @@ theorem solution
       ∀ (K : Type) [Field K] [IsAlgClosed K] (x : Spec (CommRingCat.of K) ⟶ A),
         f.base (x.base (IsLocalRing.closedPoint K)) = s → x ≫ τ = x ≫ f ≫ c} := by
   classical
-  haveI := hA.smooth
+  have := hA.smooth
 
   let B := Spec (CommRingCat.of S)
   let X' : Over B := Over.mk f
   let Y' : Over B := Over.mk g
   let τ' : X' ⟶ Y' := Over.homMk τ hτ
   let σ' : X' ⟶ Y' := Over.homMk (f ≫ c) (by show f ≫ c ≫ g = f; rw [hc, Category.comp_id])
-  haveI : IsSeparated Y'.hom := ‹IsSeparated g›
+  have : IsSeparated Y'.hom := ‹IsSeparated g›
   let ι : (equalizer τ' σ').left ⟶ A := (equalizer.ι τ' σ').left
-  haveI : IsClosedImmersion ι := isClosedImmersion_equalizer_ι_left τ' σ'
+  have : IsClosedImmersion ι := isClosedImmersion_equalizer_ι_left τ' σ'
   let E : Set A := Set.range ι.base
   have hE : IsClosed E := ι.isClosedEmbedding.isClosed_range
   have hιc : ι ≫ τ = ι ≫ f ≫ c := by
@@ -305,7 +301,7 @@ theorem solution
   have L2 : ∀ a, a ∈ E → P a := by
     rintro _ ⟨b, rfl⟩
     have nat := ι.SpecMap_residueFieldMap_fromSpecResidueField b
-    haveI := epi_specMap_of_field (ι.residueFieldMap b).hom
+    have := epi_specMap_of_field (ι.residueFieldMap b).hom
     show A.fromSpecResidueField (ι.base b) ≫ τ = A.fromSpecResidueField (ι.base b) ≫ f ≫ c
     rw [← cancel_epi (Spec.map (CommRingCat.ofHom (ι.residueFieldMap b).hom)), CommRingCat.ofHom_hom,
       ← Category.assoc, nat, ← Category.assoc (Spec.map _), nat, Category.assoc, Category.assoc, hιc]
@@ -374,7 +370,7 @@ def reidx {T T' : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of R)) (t' : T' ⟶ S
 theorem inv_natural {T T' : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of R)) (t' : T' ⟶ Spec (CommRingCat.of R))
     (ψ : T' ⟶ T) (hψ : ψ ≫ t = t') (x : SchemeHomOver t f) :
     GoodReductionJacobian.schemeHomOverComp ψ hψ (L.inv t x) = L.inv t' (GoodReductionJacobian.schemeHomOverComp ψ hψ x) := by
-  letI := L.pointGroup t; letI := L.pointGroup t'
+  let := L.pointGroup t; let := L.pointGroup t'
   exact (reidx L t t' ψ hψ).map_inv x
 
 def tauPt (σ : SchemeHomOver f f) : SchemeHomOver f f := L.mul f σ (L.inv f (schemeHomOverId f))
@@ -384,7 +380,7 @@ def unitPt : SchemeHomOver (𝟙 (Spec (CommRingCat.of R))) f := L.one (𝟙 _)
 theorem fixed_iff {T : Scheme.{0}} (σ : SchemeHomOver f f) (x : T ⟶ A) :
     x ≫ σ.1 = x ↔ x ≫ (tauPt L σ).1 = x ≫ f ≫ (unitPt L).1 := by
   let t : T ⟶ Spec (CommRingCat.of R) := x ≫ f
-  letI := L.pointGroup f; letI := L.pointGroup t
+  let := L.pointGroup f; let := L.pointGroup t
   have hx : x ≫ f = t := rfl
 
   have h1 : GoodReductionJacobian.schemeHomOverComp x hx (tauPt L σ) =
@@ -424,7 +420,7 @@ theorem one_comp_eq_of_hom (σ : SchemeHomOver f f)
       NeronModelInfra.schemeHomOverComp (L.mul t x y) σ =
         L.mul t (NeronModelInfra.schemeHomOverComp x σ) (NeronModelInfra.schemeHomOverComp y σ)) :
     (unitPt L).1 ≫ σ.1 = (unitPt L).1 := by
-  letI := L.pointGroup (𝟙 (Spec (CommRingCat.of R)))
+  let := L.pointGroup (𝟙 (Spec (CommRingCat.of R)))
   have h := hσ (𝟙 _) 1 1
   change NeronModelInfra.schemeHomOverComp ((1 : SchemeHomOver (𝟙 _) f) * 1) σ =
     NeronModelInfra.schemeHomOverComp 1 σ * NeronModelInfra.schemeHomOverComp 1 σ at h
@@ -445,7 +441,7 @@ theorem main {R : Type} [CommRing R] [IsDomain R] [IsNoetherianRing R]
       NeronModelInfra.schemeHomOverComp x σ = x) :
     σ = NeronModelInfra.schemeHomOverId f := by
   classical
-  haveI : IsProper f := hA.proper
+  have : IsProper f := hA.proper
   let τ : A ⟶ A := (tauPt L σ).1
   let e₁ : Spec (CommRingCat.of R) ⟶ A := (unitPt L).1
   have hτ : τ ≫ f = f := (tauPt L σ).2

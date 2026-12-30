@@ -1,4 +1,3 @@
-import Mathlib
 import ForMathlib.Compatibility.Statements
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
@@ -27,7 +26,7 @@ theorem main
   set 𝔭 : PrimeSpectrum Γ(Y, U) := hU.primeIdealOf ⟨y, hyU⟩ with h𝔭def
   have h𝔭max : 𝔭.asIdeal.IsMaximal := hU.primeIdealOf_isMaximal_of_isClosed ⟨y, hyU⟩ hy
 
-  letI algA : Algebra Γ(Y, U) (Y.presheaf.stalk y) := Y.presheaf.algebra_section_stalk (⟨y, hyU⟩ : U)
+  let algA : Algebra Γ(Y, U) (Y.presheaf.stalk y) := Y.presheaf.algebra_section_stalk (⟨y, hyU⟩ : U)
   have hloc : IsLocalization.AtPrime (Y.presheaf.stalk y) 𝔭.asIdeal := hU.isLocalization_stalk ⟨y, hyU⟩
   have halgA : ∀ a : Γ(Y, U), algebraMap Γ(Y, U) (Y.presheaf.stalk y) a = Y.presheaf.germ U y hyU a := fun _ => rfl
 
@@ -102,9 +101,9 @@ theorem main
     refine RingHom.FiniteType.of_comp_finiteType (f := residue R) ?_
     rw [hgcomp]
     exact RingHom.FiniteType.comp (RingHom.FiniteType.of_surjective _ hθsurj) hf₀ft
-  letI : Algebra (ResidueField R) (ResidueField (Y.presheaf.stalk y)) := g.toAlgebra
-  haveI : Algebra.FiniteType (ResidueField R) (ResidueField (Y.presheaf.stalk y)) := hgft
-  haveI : Module.Finite (ResidueField R) (ResidueField (Y.presheaf.stalk y)) :=
+  let : Algebra (ResidueField R) (ResidueField (Y.presheaf.stalk y)) := g.toAlgebra
+  have : Algebra.FiniteType (ResidueField R) (ResidueField (Y.presheaf.stalk y)) := hgft
+  have : Module.Finite (ResidueField R) (ResidueField (Y.presheaf.stalk y)) :=
     finite_of_finite_type_of_isJacobsonRing (ResidueField R) (ResidueField (Y.presheaf.stalk y))
   exact Module.finite_of_finite (ResidueField R)
 

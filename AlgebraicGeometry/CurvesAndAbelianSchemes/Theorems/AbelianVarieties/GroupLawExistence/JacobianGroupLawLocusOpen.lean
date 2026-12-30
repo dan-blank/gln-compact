@@ -1,21 +1,9 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.FramedPolarisedAbelianScheme
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackLocalSection
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.EndomorphismExtension
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Basic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Schemes.AdicThickening
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.GroupLawLifting.JacobianNilpotentLiftLocalRing
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.RelativeGroupLaw.JacobianIdentityAtSection
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.Rigidity.JacobianGroupLawDeterminedByIdentity
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.AbelianSchemes.JacobianCommutativity
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GroupLawDescent.JacobianAbelianSchemeFaithfullyFlatDescent
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.GroupLawExistence.JacobianAlgebraizationOfGroupLaw
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.AdicCompletion.LocalAtMaximalIdeal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.BaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GroupLawDescent.JacobianGroupLawFinitelyGeneratedModel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Subalgebras.LiftToLocalizationAway
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Completion.AdicCompletionFaithfullyFlat
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.NoetherianApproximation.SmoothProjectiveModel
@@ -161,7 +149,7 @@ theorem univ_connected_of_iso {X Y : Scheme.{u}} (e : X ≅ Y) (hX : _root_.IsCo
   have hsurj : Function.Surjective e.hom.base := fun y =>
     ⟨e.inv.base y, by
       have := congr_arg (fun h : Y ⟶ Y => h.base y) e.inv_hom_id
-      simpa using this⟩
+      simp⟩
   rw [← hsurj.range_eq, ← Set.image_univ]
   exact hX.image _ e.hom.base.hom.continuous.continuousOn
 
@@ -180,7 +168,7 @@ theorem isConnected_fibre {R T k : Type u} [CommRing R] [CommRing T] [Field k] {
   have hsurj : Function.Surjective e.inv.base := fun y =>
     ⟨e.hom.base y, by
       have := congr_arg (fun h : pullback (pullback.snd f ι) g₀ ⟶ _ => h.base y) e.hom_inv_id
-      simpa using this⟩
+      simp⟩
   have hrange : Set.range (pullback.fst (pullback.snd f ι) g₀).base
       = (e.inv ≫ pullback.fst (pullback.snd f ι) g₀).base '' Set.univ := by
     rw [Set.image_univ]
@@ -291,7 +279,7 @@ theorem isProper_truncatedFamily (n : ℕ) : IsProper (fq n) :=
 
 theorem adicThickeningBase_apply (n : ℕ) (y : Spec (CommRingCat.of (Tq n))) :
     (adicThickeningBase 𝔪 n).base y = IsLocalRing.closedPoint O' := by
-  haveI : IsLocalHom (Ideal.Quotient.mk (𝔪 ^ (n + 1))) :=
+  have : IsLocalHom (Ideal.Quotient.mk (𝔪 ^ (n + 1))) :=
     IsLocalHom.of_surjective _ Ideal.Quotient.mk_surjective
   have hy : y = IsLocalRing.closedPoint (Tq n) := by
 
@@ -331,8 +319,8 @@ include hs hp hφ exists_place_above₆ in
 
 theorem exists_law_zero :
     ∃ L : RelativeGroupLaw (Tq 0) (fq 0), (L.one (𝟙 _)).1 = (eq_ f e O' φ 0).1 := by
-  haveI hmax : (𝔪 ^ (0 + 1)).IsMaximal := by rw [zero_add, pow_one]; infer_instance
-  letI instF : Field (Tq 0) := Ideal.Quotient.field _
+  have hmax : (𝔪 ^ (0 + 1)).IsMaximal := by rw [zero_add, pow_one]; infer_instance
+  let instF : Field (Tq 0) := Ideal.Quotient.field _
   let k : Type u := AlgebraicClosure (Tq 0)
 
   let sbar : Spec (CommRingCat.of k) ⟶ Spec (CommRingCat.of R) :=
@@ -373,7 +361,7 @@ theorem exists_law_zero :
     rw [this]
     exact IsPullback.of_hasPullback f sbar
 
-  haveI : Module.FaithfullyFlat (Tq 0) k := inferInstance
+  have : Module.FaithfullyFlat (Tq 0) k := inferInstance
   have he' : (L'.one (𝟙 (Spec (CommRingCat.of k)))).1 ≫ c =
       Spec.map (CommRingCat.ofHom (algebraMap (Tq 0) k)) ≫ (eq_ f e O' φ 0).1 := by
     rw [hL']
@@ -402,7 +390,7 @@ theorem abelianSchemePropertyBundle_fq : ∀ n : ℕ, AbelianSchemePropertyBundl
     have h₀ := abelianSchemePropertyBundle_fq n
     obtain ⟨L₀⟩ := h₀.hasGroupLaw
     have hcomm : L₀.IsCommutative := AbelianSchemePropertyBundle.isCommutative h₀ L₀
-    haveI := isArtinianRing_truncatedBase O' (n + 1)
+    have := isArtinianRing_truncatedBase O' (n + 1)
     obtain ⟨L, _, hA, _⟩ :=
       RelativeGroupLaw.exists_isCommutative_comp_eq_mul_of_isPullback_of_isNilpotent_ker_of_isLocalRing
         (Tq (n + 1)) (Tq n) (πq n) (πq_surjective O' n) (πq_ker_nilpotent O' n) (fq n) L₀ hcomm h₀ (fq (n + 1))
@@ -488,9 +476,9 @@ theorem solution
   obtain ⟨hnoeth, hloc, hmax, hcompl, hcomap, -⟩ :=
     AdicCompletion.isNoetherianRing_and_exists_isLocalRing_maximalIdeal_eq_map_of_isMaximal
       (C := O) (IsLocalRing.maximalIdeal O)
-  haveI := hnoeth
-  haveI := hloc
-  haveI := hcompl
+  have := hnoeth
+  have := hloc
+  have := hcompl
 
   have hφ : (Spec.map (CommRingCat.ofHom cmp)).base (IsLocalRing.closedPoint Oh) ∈ ({s} : Set _) := by
     have hpt : (Spec.map (CommRingCat.ofHom cmp)).base (IsLocalRing.closedPoint Oh) = s := by
@@ -507,14 +495,14 @@ theorem solution
       Set.range sg.base ⊆ ({s} : Set _) → AbelianSchemePropertyBundle k (pullback.snd f sg) := by
     intro k _ _ sg hsg
     obtain ⟨φx, rfl⟩ := Spec.map_surjective sg
-    let p₀ : PrimeSpectrum k := ⟨⊥, Ideal.bot_prime⟩
+    let p₀ : PrimeSpectrum k := ⟨⊥, Ideal.isPrime_bot⟩
     have hp₀ : (Spec.map φx).base p₀ = s := by
       have := hsg ⟨p₀, rfl⟩
       rwa [Set.mem_singleton_iff] at this
     have hker : RingHom.ker φx.hom = s.asIdeal := congrArg PrimeSpectrum.asIdeal hp₀
     have hsm' : Smooth (pullback.snd f (Spec.map φx)) := MorphismProperty.pullback_snd (P := @Smooth) _ _ hsm
     have hpr' : IsProper (pullback.snd f (Spec.map φx)) := MorphismProperty.pullback_snd (P := @IsProper) _ _ hpr
-    haveI hcs : ConnectedSpace ↥(pullback f (Spec.map φx)) := hconn k φx.hom
+    have hcs : ConnectedSpace ↥(pullback f (Spec.map φx)) := hconn k φx.hom
     obtain ⟨L⟩ := hs k φx.hom hker
     refine ⟨hsm', hpr', fun t => ?_, ⟨L⟩⟩
     have hsub : Subsingleton ↥(Spec (CommRingCat.of k)) := inferInstanceAs (Subsingleton (PrimeSpectrum k))
@@ -526,7 +514,7 @@ theorem solution
   obtain ⟨Lfam, hone, hcompat⟩ :=
     GoodReductionJacobian.TowerLaw.main f hsm hpr ε ({s} : Set _) exists_place_above₆ Oh cmp hφ
 
-  letI : Algebra S Oh := cmp.toAlgebra
+  let : Algebra S Oh := cmp.toAlgebra
   have sq := AlgebraicGeometry.ProjSpace.isPullback_map S Oh N
   have halg : algebraMap S Oh = cmp := rfl
   let ιh : pullback f (Spec.map (CommRingCat.ofHom cmp)) ⟶
@@ -687,8 +675,8 @@ theorem GoodReductionJacobian.GroupLawSpreadingOut.exists_away_relativeGroupLaw_
       Nonempty (RelativeGroupLaw (Localization.Away r)
         (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap S (Localization.Away r)))))) := by
 
-  haveI := hsm
-  haveI := hpr
+  have := hsm
+  have := hpr
   obtain ⟨T, hTfg, -, LT, -⟩ :=
     RelativeGroupLaw.exists_fg_subalgebra_relativeGroupLaw_pullback_snd_of_locallyOfFinitePresentation
       (A₀ := S) (A := Localization.AtPrime s.asIdeal) f Lp ∅
@@ -844,7 +832,7 @@ theorem isConnected_preimage_of_geomPoint {R T k : Type u} [CommRing R] [CommRin
   have hsurj : Function.Surjective e.inv.base := fun y =>
     ⟨e.hom.base y, by
       have := congr_arg (fun h : pullback (pullback.snd f ι) g₀ ⟶ _ => h.base y) e.hom_inv_id
-      simpa using this⟩
+      simp⟩
   have hrange : Set.range (pullback.fst (pullback.snd f ι) g₀).base
       = (e.inv ≫ pullback.fst (pullback.snd f ι) g₀).base '' Set.univ := by
     rw [Set.image_univ]
@@ -945,7 +933,7 @@ theorem GoodReductionJacobian.exists_relativeGroupLaw_baseChange_localizationAtP
     intro k _ _ g
     rw [← Spec.map_preimage g, ← CommRingCat.ofHom_hom (Spec.preimage g)]
     exact hconn k (Spec.preimage g).hom
-  haveI : Module.FaithfullyFlat (Localization.AtPrime s.asIdeal)
+  have : Module.FaithfullyFlat (Localization.AtPrime s.asIdeal)
       (AdicCompletion (IsLocalRing.maximalIdeal (Localization.AtPrime s.asIdeal)) (Localization.AtPrime s.asIdeal)) :=
     IsLocalRing.faithfullyFlat_adicCompletion_maximalIdeal _
   obtain ⟨L', hL'⟩ :=
@@ -1122,8 +1110,8 @@ theorem solution
 
   obtain ⟨S₀, hfg, Z₀, f₀, g, hpb, hsm₀, hpr₀, hproj₀, hconn₀, ε₀, hε⟩ :=
     AlgebraicGeometry.exists_fg_subalgebra_isPullback_smooth_isProper_of_isClosedImmersion_proj f hsm hpr hproj hconn ε
-  haveI : Algebra.FiniteType ℤ ↥S₀ := ⟨(Subalgebra.fg_top S₀).mpr hfg⟩
-  haveI : IsNoetherianRing ↥S₀ := Algebra.FiniteType.isNoetherianRing ℤ ↥S₀
+  have : Algebra.FiniteType ℤ ↥S₀ := ⟨(Subalgebra.fg_top S₀).mpr hfg⟩
+  have : IsNoetherianRing ↥S₀ := Algebra.FiniteType.isNoetherianRing ℤ ↥S₀
   have hΛ₀ := GoodReductionJacobian.AbelianSchemePropertyBundle.isOpen_setOf_nonempty_relativeGroupLaw_geometricFibre_of_isNoetherianRing
     f₀ hsm₀ hpr₀ hproj₀ hconn₀ ε₀
 
@@ -1149,7 +1137,7 @@ theorem solution
         RingHom.ker x₀ = s₀.asIdeal →
         Nonempty (RelativeGroupLaw k (pullback.snd f₀ (Spec.map (CommRingCat.ofHom x₀))))} := by
     ext s
-    simp only [Set.mem_setOf_eq, Set.mem_preimage]
+    simp only [Set.mem_ofPred_eq, Set.mem_preimage]
     constructor
     · intro hs k₀ _ _ x₀ hx₀
 

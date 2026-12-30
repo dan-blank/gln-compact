@@ -1,4 +1,3 @@
-import Mathlib
 import ForMathlib.Compatibility.Statements
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CommutativeAlgebra.MacaulayPower
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
@@ -560,7 +559,7 @@ abbrev HS (m : ℕ) : Submodule K (MvPolynomial (Fin M) K) := homogeneousSubmodu
 
 scoped instance finite_HS (m : ℕ) : Module.Finite K ↥(HS K M m) := by
   rw [HS, MvPolynomial.homogeneousSubmodule_eq_finsupp_supported]
-  haveI : Finite {x : Fin M →₀ ℕ | x.degree = m} :=
+  have : Finite {x : Fin M →₀ ℕ | x.degree = m} :=
     ((Finsupp.finite_of_degree_le m).subset fun x (hx : x.degree = m) => le_of_eq hx).to_subtype
   exact Module.Finite.of_basis (MvPolynomial.basisRestrictSupport K {x : Fin M →₀ ℕ | x.degree = m})
 
@@ -578,11 +577,11 @@ theorem coeff_lin_single (a : Fin M → K) (i : Fin M) : coeff (Finsupp.single i
   classical
   unfold lin MvPolynomial.coeff
   rw [coeff_sum]
-  simp only [coeff_C_mul, coeff_X', mul_ite, mul_one, mul_zero]
+  simp only [coeff_C_mul, coeff_X, mul_ite, mul_one, mul_zero]
   rw [Finset.sum_eq_single i]
   · simp
   · intro j _ hji
-    rw [if_neg]
+    rw [ite_eq_right]
     intro h
     exact hji (Finsupp.single_left_injective one_ne_zero h)
   · intro h; exact absurd (Finset.mem_univ i) h
@@ -718,7 +717,7 @@ theorem codim_eq_colon_add {m : ℕ} {V : Submodule K (MvPolynomial (Fin M) K)} 
     {ℓ : MvPolynomial (Fin M) K} (hℓ : ℓ ∈ HS K M 1) :
     codim K M (m + 1) V =
       codim K M m (HS K M m ⊓ V.comap (LinearMap.mulLeft K ℓ)) + codim K M (m + 1) (V ⊔ mulSub ℓ m) := by
-  haveI : Module.Finite K ↥V := Module.Finite.of_injective _ (Submodule.inclusion_injective hV)
+  have : Module.Finite K ↥V := Module.Finite.of_injective _ (Submodule.inclusion_injective hV)
   have h := finrank_sup_mulSub_add (m := m) V ℓ
   have h1 : Module.finrank K ↥(V ⊔ mulSub ℓ m) ≤ Module.finrank K ↥(HS K M (m + 1)) :=
     finrank_le_of_le (sup_le hV (mulSub_le hℓ m))
@@ -974,7 +973,7 @@ theorem φ_eq_zero_iff {a : Fin (N + 1) → K} (ha : a (Fin.last N) ≠ 0) {m : 
 theorem codim_map_φ (a : Fin (N + 1) → K) (ha : a (Fin.last N) ≠ 0) {m : ℕ}
     {U : Submodule K (MvPolynomial (Fin (N + 1)) K)} (h1 : mulSub (lin a) m ≤ U) (h2 : U ≤ HS K (N + 1) (m + 1)) :
     codim K N (m + 1) (U.map (φ a).toLinearMap) = codim K (N + 1) (m + 1) U := by
-  haveI : Module.Finite K ↥U := Module.Finite.of_injective _ (Submodule.inclusion_injective h2)
+  have : Module.Finite K ↥U := Module.Finite.of_injective _ (Submodule.inclusion_injective h2)
   have hU := finrank_map_add (φ a).toLinearMap U (mulSub (lin a) m) h1
     (fun x hx => φ_eq_zero_iff ha (h2 hx))
   rw [finrank_mulSub (lin_ne_zero ha)] at hU
@@ -1050,7 +1049,7 @@ theorem main : ∀ (M e : ℕ) (V : Submodule K (MvPolynomial (Fin M) K)), V ≤
       | zero =>
 
           intro V hV
-          haveI : Module.Finite K ↥V := Module.Finite.of_injective _ (Submodule.inclusion_injective hV)
+          have : Module.Finite K ↥V := Module.Finite.of_injective _ (Submodule.inclusion_injective hV)
           obtain ⟨G₀, hG₀, hmin⟩ := exists_generic_codim 0 V
           refine ⟨G₀, hG₀, fun a ha => ?_⟩
           have hle : ∀ b : Fin (N + 1) → K, V ⊔ mulSub (lin b) 0 ≤ HS K (N + 1) (0 + 1) := fun b =>
@@ -1087,7 +1086,7 @@ theorem main : ∀ (M e : ℕ) (V : Submodule K (MvPolynomial (Fin M) K)), V ≤
             omega
       | succ e ihe =>
           intro V hV
-          haveI : Module.Finite K ↥V := Module.Finite.of_injective _ (Submodule.inclusion_injective hV)
+          have : Module.Finite K ↥V := Module.Finite.of_injective _ (Submodule.inclusion_injective hV)
           obtain ⟨G₀, hG₀, hmin⟩ := exists_generic_codim (e + 1) V
           refine ⟨G₀, hG₀, fun a ha => ?_⟩
           have hle : ∀ b : Fin (N + 1) → K, V ⊔ mulSub (lin b) (e + 1) ≤ HS K (N + 1) (e + 1 + 1) := fun b =>
@@ -1147,7 +1146,7 @@ theorem main : ∀ (M e : ℕ) (V : Submodule K (MvPolynomial (Fin M) K)), V ≤
             have hcount := codim_eq_colon_add (m := e + 1) hV₂le hℓT
 
             have h5a : codim K N (e + 1) (HS K N (e + 1) ⊓ V₂.comap (LinearMap.mulLeft K (φ a'' (lin a')))) ≤ u := by
-              haveI : Module.Finite K ↥(HS K N (e + 1) ⊓ V₂.comap (LinearMap.mulLeft K (φ a'' (lin a')))) :=
+              have : Module.Finite K ↥(HS K N (e + 1) ⊓ V₂.comap (LinearMap.mulLeft K (φ a'' (lin a')))) :=
                 Module.Finite.of_injective _ (Submodule.inclusion_injective inf_le_left)
               have hfin : Module.finrank K ↥(W'.map (φ a'').toLinearMap) ≤
                   Module.finrank K ↥(HS K N (e + 1) ⊓ V₂.comap (LinearMap.mulLeft K (φ a'' (lin a')))) :=
@@ -1227,7 +1226,7 @@ theorem HS_inf_sup_span {J : Ideal (MvPolynomial (Fin (n + 1)) K)}
     obtain ⟨y, hy, z, hz, rfl⟩ := Submodule.mem_sup.mp hxJ
     obtain ⟨g, rfl⟩ := Ideal.mem_span_singleton'.mp hz
     have hx1 : y + g * lin a = homogeneousComponent (e + 1) (y + g * lin a) := by
-      rw [homogeneousComponent_of_mem hx, if_pos rfl]
+      rw [homogeneousComponent_of_mem hx, ite_eq_left rfl]
     have hgl : homogeneousComponent (e + 1) (g * lin a) = homogeneousComponent e g * lin a := by
       rw [Nat.add_comm e 1]; exact homogeneousComponent_mul_add (lin_isHomogeneous a) g e
     rw [hx1, map_add, hgl]

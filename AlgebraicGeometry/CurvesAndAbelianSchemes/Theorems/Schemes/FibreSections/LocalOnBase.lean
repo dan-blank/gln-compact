@@ -1,6 +1,4 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisedAbelianScheme
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.FibreSections.BaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_geomFibreH0Finrank_eq_of_forall_isPullback_away
@@ -27,7 +25,7 @@ theorem solution
 
   have hex : ∃ i, sK (r i) ≠ 0 := by
     by_contra hne
-    push_neg at hne
+    push Not at hne
     have h1 : (1 : S) ∈ Ideal.span (Set.range r) := by rw [hr]; trivial
     obtain ⟨c, hc⟩ := Ideal.mem_span_range_iff_exists_fun.mp h1
     have := congrArg sK hc

@@ -1,15 +1,8 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisedAbelianScheme
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Gluing.CocycleOverBasicOpens
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Gluing.SectionFromBasicOpens
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PolarisedDescent.LevelStructureLocal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveEmbeddings.ClosedImmersionLocalOnBase
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.FibreSections.LocalOnBase
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GroupLawDescent.JacobianGluingOverOpenCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PolarisedAbelianScheme.ExistsPullback
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PolarisedAbelianScheme.PullbackMapUnique
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheaf.IsoOfLocallyIsoRigidified
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.GlobalFunctions.JacobianGlobalFunctionsSurjective
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PolarisedAbelianScheme.PullbackUnique
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PolarisedDescent.ZariskiGluingCharts
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GroupLawDescent.JacobianCommutativeLawFromCharts
@@ -33,7 +26,7 @@ include hr in
 
 theorem exists_not_mem (x : PrimeSpectrum S) : ∃ i, r i ∉ x.asIdeal := by
   by_contra h
-  push_neg at h
+  push Not at h
   have hle : Ideal.span (Set.range r) ≤ x.asIdeal := Ideal.span_le.mpr (by rintro _ ⟨i, rfl⟩; exact h i)
   rw [hr, top_le_iff] at hle
   exact x.isPrime.ne_top hle
@@ -75,7 +68,7 @@ include r hr hg in
 
 theorem fibre_eq_image (i : Fin k) (s' : ↥(Spec (CommRingCat.of (B i)))) :
     f.base ⁻¹' {(Spec.map (CommRingCat.ofHom (algebraMap S (B i)))).base s'} = (g i).base '' ((f' i).base ⁻¹' {s'}) := by
-  haveI : IsOpenImmersion (Spec.map (CommRingCat.ofHom (algebraMap S (B i)))) := IsOpenImmersion.of_isLocalization (r i)
+  have : IsOpenImmersion (Spec.map (CommRingCat.ofHom (algebraMap S (B i)))) := IsOpenImmersion.of_isLocalization (r i)
   have hinj := (Spec.map (CommRingCat.ofHom (algebraMap S (B i)))).isOpenEmbedding.injective
   have hw : ∀ x, f.base ((g i).base x) = (Spec.map (CommRingCat.ofHom (algebraMap S (B i)))).base ((f' i).base x) := by
     intro x
@@ -106,7 +99,7 @@ include r hr hg in
 theorem topologicalKrullDim_fibre_eq (i : Fin k) (s' : ↥(Spec (CommRingCat.of (B i)))) :
     topologicalKrullDim ↥(f.base ⁻¹' {(Spec.map (CommRingCat.ofHom (algebraMap S (B i)))).base s'}) =
       topologicalKrullDim ↥((f' i).base ⁻¹' {s'}) := by
-  haveI := isOpenImmersion_g r hr B f f' g hg i
+  have := isOpenImmersion_g r hr B f f' g hg i
   have himg := fibre_eq_image r hr B f f' g hg i s'
   let φ : ↥((f' i).base ⁻¹' {s'}) → ↥(f.base ⁻¹' {(Spec.map (CommRingCat.ofHom (algebraMap S (B i)))).base s'}) :=
     fun x => ⟨(g i).base x.1, by rw [himg]; exact ⟨x.1, x.2, rfl⟩⟩
@@ -224,7 +217,7 @@ theorem solution
 
   obtain ⟨Y, f, ι, hιopen, hsq, hιsurj, hPagree, hLagree, hpolagree⟩ :=
     AlgebraicGeometry.PolarisedAbelianScheme.exists_charts_forall_locIso_of_forall_iso_localizationAway_of_three_le hn hn' r hr B u hover
-  haveI : ∀ i, IsOpenImmersion (ι i) := hιopen
+  have : ∀ i, IsOpenImmersion (ι i) := hιopen
 
   have hL : ∃ L : RelativeGroupLaw S f, L.IsCommutative ∧
       ∀ (i : Fin k) {T : Scheme.{0}} (t' : T ⟶ Spec (CommRingCat.of (B i))) (x y : SchemeHomOver t' (u i).f),
@@ -263,11 +256,11 @@ theorem solution
     have hone : ∀ (i : Fin k) {T : Scheme.{0}} (t' : T ⟶ Spec (CommRingCat.of (B i))),
         ((u i).L.one t').1 ≫ ι i = (L.one (t' ≫ Spec.map (CommRingCat.ofHom (algebraMap S (B i))))).1 := by
       intro i T t'
-      letI := L.pointGroup (t' ≫ Spec.map (CommRingCat.ofHom (algebraMap S (B i))))
+      let := L.pointGroup (t' ≫ Spec.map (CommRingCat.ofHom (algebraMap S (B i))))
       let Φ : SchemeHomOver t' (u i).f → SchemeHomOver (t' ≫ Spec.map (CommRingCat.ofHom (algebraMap S (B i)))) f :=
         fun x => ⟨x.1 ≫ ι i, by rw [Category.assoc, (hsq i).w, ← Category.assoc, x.2]⟩
       have hΦ : ∀ x y, Φ ((u i).L.mul t' x y) = L.mul _ (Φ x) (Φ y) := fun x y => Subtype.ext (hLmul i t' x y)
-      letI := (u i).L.pointGroup t'
+      let := (u i).L.pointGroup t'
       exact congrArg Subtype.val ((MonoidHom.mk' Φ hΦ).map_one)
     have heagree : ∀ (i j : Fin k) (C : Type) [CommRing C] [Algebra S C] [IsLocalization.Away (r i * r j) C]
         (ρ₁ : B i →ₐ[S] C) (ρ₂ : B j →ₐ[S] C),

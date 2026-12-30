@@ -18,7 +18,6 @@ import Mathlib.AlgebraicGeometry.EllipticCurve.Jacobian.Point
 import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Basic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.WeierstrassCurve.EllipticDivisibilitySequence
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import Mathlib
 section
 namespace FermatProofs.S_WeierstrassCurve_Affine_Point_smul_some_eq_zero_iff
 

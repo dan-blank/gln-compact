@@ -241,7 +241,7 @@ theorem restrictFunctorIsoPullback_conj_pullHom {Z' Z X₁ X₂ : Scheme.{u}} (e
       (restrictFunctorIsoPullback e).app ((pullback f₂).obj M₂) ≪≫ (pullbackComp e f₂).app M₂ :=
     Iso.ext (restrictFunctorIsoPullback_comp_hom_app e f₂ M₂)
   have D2 := congrArg Iso.inv D2'
-  simp only [Iso.trans_inv, Functor.mapIso_inv, Iso.app_inv, Iso.app_hom, Category.assoc] at D2
+  simp only [Iso.trans_inv, Functor.mapIso_inv, Iso.app_inv, Category.assoc] at D2
   rw [show (restrictFunctorIsoPullback (e ≫ f₁)).hom.app M₁ = _ from D1,
     show (restrictFunctorIsoPullback (e ≫ f₂)).inv.app M₂ = _ from D2]
 
@@ -305,7 +305,7 @@ theorem toRestrict_pullHom {Y : Scheme.{u}} (L₁ L₂ : Y.Modules) {X₀ X₁ :
       (restrictFunctorCongr hk.symm).hom.app L₁ ≫ (restrictFunctorComp h g).hom.app L₁ ≫
         (restrictFunctor h).map (toRestrict L₁ L₂ g θ) ≫
           (restrictFunctorComp h g).inv.app L₂ ≫ (restrictFunctorCongr hk).hom.app L₂ := by
-  simp only [toRestrict, Category.assoc]
+  simp only [toRestrict]
   exact restrictFunctorIsoPullback_conj_pullHom h g g k k hk hk L₁ L₂ θ
 
 end AlgebraicGeometry.Scheme.Modules.HomZar
@@ -405,10 +405,10 @@ theorem essSurj_iff_of_sieve_eq {ι' : Type v'} {V' : ι' → Scheme.{u}} (g' : 
   obtain ⟨e, ⟨iso⟩⟩ := Pseudofunctor.DescentData.exists_equivalence_of_sieve_eq MOD g g' h
   constructor
   · intro _
-    haveI : (MOD.toDescentData g ⋙ e.functor).EssSurj := Functor.essSurj_comp _ _
+    have : (MOD.toDescentData g ⋙ e.functor).EssSurj := Functor.essSurj_comp _ _
     exact Functor.essSurj_of_iso iso
   · intro _
-    haveI : (MOD.toDescentData g ⋙ e.functor).EssSurj := Functor.essSurj_of_iso iso.symm
+    have : (MOD.toDescentData g ⋙ e.functor).EssSurj := Functor.essSurj_of_iso iso.symm
     exact Functor.essSurj_of_comp_fully_faithful _ e.functor
 
 end WLOG
@@ -767,7 +767,6 @@ theorem image_comp_of_eq {X₀ X₁ X₂ : Scheme.{u}} (e : X₀ ⟶ X₁) (a : 
   apply TopologicalSpace.Opens.ext
   first
     | exact (Set.image_comp _ _ _).symm
-    | exact Set.image_image _ _ _
     | (ext x; constructor
        · rintro ⟨y, ⟨z, hz, rfl⟩, rfl⟩; exact ⟨z, hz, rfl⟩
        · rintro ⟨z, hz, rfl⟩; exact ⟨e.base z, ⟨z, hz, rfl⟩, rfl⟩)
@@ -822,8 +821,7 @@ theorem τ_hom_eq (i j : ι) (O : Y.Opens) (hi : O ≤ U i) (hj : O ≤ U j) : (
     (restrictFunctorIsoPullback (incO U i O hi)).hom.app (DescentObj U D i) ≫
       D.hom O.ι (incO U i O hi) (incO U j O hj) (Y.homOfLE_ι hi) (Y.homOfLE_ι hj) ≫
       (restrictFunctorIsoPullback (incO U j O hj)).inv.app (DescentObj U D j) := by
-  simp only [τ, Iso.trans_hom, Iso.app_hom, Iso.symm_hom, Iso.app_inv, Pseudofunctor.DescentData.iso_hom,
-    Category.assoc]
+  simp only [τ, Iso.trans_hom, Iso.app_hom, Iso.symm_hom, Iso.app_inv, Pseudofunctor.DescentData.iso_hom]
 
 theorem τ_locality (i j : ι) {O O' : Y.Opens} (hO' : O' ≤ O) (hi : O ≤ U i) (hj : O ≤ U j) :
     (restrictFunctorIsoPullback (incO U i O' (hO'.trans hi))).hom.app (D.obj i) ≫
@@ -988,7 +986,7 @@ theorem restrictGluedHom_app_surjective (k : ι) (V : ((U k : Y.Opens) : Scheme.
 
 theorem isIso_restrictGluedHom (k : ι) : IsIso (restrictGluedHom U D k) := by
   refine Hom.isIso_iff_isIso_app.mpr fun V => ?_
-  haveI : IsIso ((CategoryTheory.forget Ab).map ((restrictGluedHom U D k).app V)) :=
+  have : IsIso ((CategoryTheory.forget Ab).map ((restrictGluedHom U D k).app V)) :=
     (isIso_iff_bijective _).mpr ⟨restrictGluedHom_app_injective U D k V, restrictGluedHom_app_surjective U D k V⟩
   exact isIso_of_reflects_iso _ (CategoryTheory.forget Ab)
 
@@ -1098,9 +1096,8 @@ theorem commZ₀_formal {X₀ X₁ X₂ S : Scheme.{u}} (p₁ : X₀ ⟶ X₁) (
       ((Scheme.Modules.pullbackCongr w₁.symm).hom.app G ≫ (Scheme.Modules.pullbackComp p₁ ι₁).inv.app G))).mp ?_
   refine (cancel_mono ((restrictFunctorIsoPullback p₂).inv.app M₂)).mp ?_
   simp only [Functor.comp_obj, Functor.map_comp, pullback_map_eq,
-    Category.assoc, Iso.hom_inv_id_app_assoc, Iso.hom_inv_id_app, Iso.inv_hom_id_app_assoc, Iso.inv_hom_id_app,
-    Category.comp_id, Scheme.Modules.pullbackCongr, eqToIso.hom, eqToHom_app, eqToHom_trans_assoc, eqToHom_refl,
-    Category.id_comp, reassoc_of% c0] at cs ⊢
+    Category.assoc, Iso.hom_inv_id_app,
+    Category.comp_id, Scheme.Modules.pullbackCongr, eqToIso.hom, eqToHom_app, eqToHom_trans_assoc, reassoc_of% c0] at cs ⊢
   exact cs
 
 theorem gluedIso_hom (k : ι) : (gluedIso U D k).hom =

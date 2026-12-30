@@ -1,5 +1,4 @@
 import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.LocalHecke.LatticeTreeOrbital
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CerednikDrinfeld.BruhatTitsTree
 
 set_option autoImplicit false

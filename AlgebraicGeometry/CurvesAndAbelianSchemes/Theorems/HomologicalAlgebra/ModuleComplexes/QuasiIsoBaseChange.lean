@@ -1,6 +1,4 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.HomologicalAlgebra.ModuleComplexes.ExactnessBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_Module_quasiIso_baseChange_of_quasiIso_of_flat
 
@@ -50,7 +48,7 @@ theorem flat_cone [∀ i, Module.Flat S (K i)] [∀ i, Module.Flat S (C i)] :
     ∀ i, Module.Flat S (Cone K C i)
   | 0 => inferInstanceAs (Module.Flat S (K 0))
   | i + 1 => by
-      haveI := flat_prod (R := S) (K (i + 1)) (C i)
+      have := flat_prod (R := S) (K (i + 1)) (C i)
       exact inferInstanceAs (Module.Flat S (K (i + 1) × C i))
 
 omit [∀ i, AddCommGroup (K i)] [∀ i, AddCommGroup (C i)] [∀ i, Module S (K i)] [∀ i, Module S (C i)] in
@@ -58,7 +56,7 @@ theorem subsingleton_cone (n : ℕ) (hK : ∀ i, n < i → Subsingleton (K i))
     (hC : ∀ i, n < i → Subsingleton (C i)) : ∀ i, n + 2 ≤ i → Subsingleton (Cone K C i)
   | 0 => fun h => absurd h (by omega)
   | i + 1 => fun h => by
-      haveI := hK (i + 1) (by omega); haveI := hC i (by omega)
+      have := hK (i + 1) (by omega); have := hC i (by omega)
       exact inferInstanceAs (Subsingleton (K (i + 1) × C i))
 
 variable (δ : ∀ i, K i →ₗ[S] K (i + 1)) (d : ∀ i, C i →ₗ[S] C (i + 1)) (φ : ∀ i, K i →ₗ[S] C i)
@@ -277,7 +275,7 @@ theorem solution
       ∃ x : A ⊗[R] K (i + 1), (δ (i + 1)).baseChange A x = 0 ∧
         (φ (i + 1)).baseChange A x - y ∈ LinearMap.range ((d i).baseChange A)) := by
   obtain ⟨hR0, hR⟩ := cone_exact K C δ d φ hφ h0inj h0surj hinj hsurj
-  haveI hflat : ∀ i, Module.Flat R (Cone K C i) := flat_cone K C
+  have hflat : ∀ i, Module.Flat R (Cone K C i) := flat_cone K C
   obtain ⟨hA0, hA⟩ := Module.Flat.ker_baseChange_eq_bot_and_ker_le_range_of_flat_of_exact
     (Cone K C) (D K C δ d φ) (D_comp_D K C δ d φ hδδ hdd hφ) (n + 2)
     (subsingleton_cone K C n hKbdd hCbdd) hR0 hR A

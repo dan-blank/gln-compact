@@ -1,23 +1,9 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ThetaGroups.GroupLaw
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationType
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.ThetaGroup.GluingAlongIdempotents
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.ThetaGroup.BaseChangeHom
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Gluing.OrthogonalIdempotents
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.ThetaGroup.Extensionality
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.ThetaGroup.MulAction
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.ThetaGroup.ScalarAction
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.MumfordBundle.StabilizerIffSliceTrivialCommRing
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Idempotents.RootOfUnityIdempotents
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Cyclotomic.FiniteEtaleAdjoinRoot
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Cyclotomic.OneSubRootPowUnit
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.ThetaGroup.CommutatorPairing
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.ThetaGroup.CommutatorPairingNondegenerate
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.ThetaGroup.OneAction
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.ThetaGroup.LevelLiftsOfCommutatorPairing
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.ThetaGroup.SchrodingerFrameOfLevelLifts
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ThetaGroups.Action
 section
 namespace FermatProofs.S_AlgebraicGeometry_PolarisedAbelianScheme_exists_levelLifts_pi_of_forall_exists_levelLifts
 attribute [-simp] AlgebraicGeometry.Scheme.Modules.tensorPow_zero AlgebraicGeometry.Scheme.Modules.tensorPow_succ AlgebraicGeometry.Scheme.Modules.tensorSections_zero_right AlgebraicGeometry.Scheme.Modules.map_unitSection AlgebraicGeometry.Scheme.Modules.tensorSectionsBilin_apply AlgebraicGeometry.Scheme.Modules.tensorPowSection_zero AlgebraicGeometry.Scheme.Modules.tensorSections_zero_left
@@ -74,7 +60,7 @@ theorem hmul_id {T : Scheme.{0}} (t'' : T ⟶ Spec (CommRingCat.of S)) (x y : Sc
   have ht : t'' = t'' ≫ Spec.map (CommRingCat.ofHom (RingHom.id S)) := by
     rw [CommRingCat.ofHom_id, Spec.map_id, Category.comp_id]
   rw [Category.comp_id, mul_congr_base f L ht x y]
-  congr 2 <;> exact Subtype.ext (Category.comp_id _).symm
+  congr 2
 
 include hr in
 theorem hr' : Spec.map (CommRingCat.ofHom ψ) ≫ t = t' ≫ Spec.map (CommRingCat.ofHom (RingHom.id S)) := by
@@ -123,16 +109,16 @@ theorem stdIdem_mul_apply (p : P) (x : ∀ q, Rp q) (q : P) :
     (stdIdem Rp p * x) q = if q = p then x q else 0 := by
   rw [Pi.mul_apply]
   by_cases hq : q = p
-  · subst hq; rw [stdIdem_same, one_mul, if_pos rfl]
-  · rw [stdIdem_ne Rp hq, zero_mul, if_neg hq]
+  · subst hq; rw [stdIdem_same, one_mul, ite_eq_left rfl]
+  · rw [stdIdem_ne Rp hq, zero_mul, ite_eq_right hq]
 
 theorem isIdempotentElem_stdIdem (p : P) : IsIdempotentElem (stdIdem Rp p) := by
   change stdIdem Rp p * stdIdem Rp p = stdIdem Rp p
   funext q
   rw [stdIdem_mul_apply]
   by_cases hq : q = p
-  · rw [if_pos hq]
-  · rw [if_neg hq, stdIdem_ne Rp hq]
+  · rw [ite_eq_left hq]
+  · rw [ite_eq_right hq, stdIdem_ne Rp hq]
 
 theorem sum_stdIdem : ∑ p, stdIdem Rp p = 1 := by
   funext q
@@ -145,16 +131,16 @@ theorem stdIdem_mul_stdIdem (p p' : P) (h : p ≠ p') : stdIdem Rp p * stdIdem R
   funext q
   rw [stdIdem_mul_apply, Pi.zero_apply]
   by_cases hq : q = p
-  · rw [if_pos hq]; subst hq; exact stdIdem_ne Rp h
-  · rw [if_neg hq]
+  · rw [ite_eq_left hq]; subst hq; exact stdIdem_ne Rp h
+  · rw [ite_eq_right hq]
 
 theorem eval_stdIdem_pow (p : P) (x : ∀ q, Rp q) : (stdIdem Rp p * x) p = x p := by
-  rw [stdIdem_mul_apply, if_pos rfl]
+  rw [stdIdem_mul_apply, ite_eq_left rfl]
 
 theorem isLocalization_eval (p : P) :
     letI : Algebra (∀ q, Rp q) (Rp p) := (Pi.evalRingHom Rp p).toAlgebra
     IsLocalization.Away (stdIdem Rp p) (Rp p) := by
-  letI : Algebra (∀ q, Rp q) (Rp p) := (Pi.evalRingHom Rp p).toAlgebra
+  let : Algebra (∀ q, Rp q) (Rp p) := (Pi.evalRingHom Rp p).toAlgebra
   refine IsLocalization.away_of_isIdempotentElem_of_mul (isIdempotentElem_stdIdem Rp p) (fun x y => ?_)
     (fun y => ⟨Pi.single p y, by change (Pi.single p y : ∀ q, Rp q) p = y; simp⟩)
   change x p = y p ↔ stdIdem Rp p * x = stdIdem Rp p * y
@@ -163,8 +149,8 @@ theorem isLocalization_eval (p : P) :
     funext q
     rw [stdIdem_mul_apply, stdIdem_mul_apply]
     by_cases hq : q = p
-    · subst hq; rw [if_pos rfl, if_pos rfl, h]
-    · rw [if_neg hq, if_neg hq]
+    · subst hq; rw [ite_eq_left rfl, ite_eq_left rfl, h]
+    · rw [ite_eq_right hq, ite_eq_right hq]
   · intro h
     have := congrFun h p
     rwa [eval_stdIdem_pow, eval_stdIdem_pow] at this
@@ -174,8 +160,8 @@ end PiRing
 theorem exists_ringHom_factor_to_away {P : Type} [Fintype P] [DecidableEq P] (Rp : P → Type) [∀ p, CommRing (Rp p)] (p : P) :
     ∃ ψ : Rp p →+* Localization.Away (stdIdem Rp p),
       ∀ a : (∀ q, Rp q), ψ (a p) = algebraMap (∀ q, Rp q) (Localization.Away (stdIdem Rp p)) a := by
-  letI : Algebra (∀ q, Rp q) (Rp p) := (Pi.evalRingHom Rp p).toAlgebra
-  haveI := isLocalization_eval Rp p
+  let : Algebra (∀ q, Rp q) (Rp p) := (Pi.evalRingHom Rp p).toAlgebra
+  have := isLocalization_eval Rp p
   refine ⟨(IsLocalization.algEquiv (Submonoid.powers (stdIdem Rp p)) (Rp p) (Localization.Away (stdIdem Rp p))).toRingHom,
     fun a => ?_⟩
   have : a p = algebraMap (∀ q, Rp q) (Rp p) a := rfl
@@ -755,7 +741,7 @@ theorem hmul_id {T : Scheme.{0}} (t'' : T ⟶ Spec (CommRingCat.of S)) (x y : Sc
   have ht : t'' = t'' ≫ Spec.map (CommRingCat.ofHom (RingHom.id S)) := by
     rw [CommRingCat.ofHom_id, Spec.map_id, Category.comp_id]
   rw [Category.comp_id, mul_congr_base f L ht x y]
-  congr 2 <;> exact Subtype.ext (Category.comp_id _).symm
+  congr 2
 
 include hr in
 theorem hr' : Spec.map (CommRingCat.ofHom ψ) ≫ t = t' ≫ Spec.map (CommRingCat.ofHom (RingHom.id S)) := by
@@ -833,7 +819,7 @@ theorem exists_cyclotomic_typePoints (hδd : ∏ i, δ i = d)
       ∃ x : (((i : Fin g) → ZMod (δ i)) × ((i : Fin g) → ZMod (δ i))) → SchemeHomOver (Spec.map (CommRingCat.ofHom (algebraMap S S₁))) u.f,
         IsTypePoints δ u (algebraMap S S₁) x := by
   classical
-  haveI : NeZero d := ⟨fun h0 => by
+  have : NeZero d := ⟨fun h0 => by
     exact (Finset.prod_ne_zero_iff.mpr fun i _ => NeZero.ne (δ i)) (hδd.trans h0)⟩
   obtain ⟨-, hOT, -⟩ := hu
   obtain ⟨S', instS', algS', ffS', etS', x, hxhom, hxinj, hxker⟩ := hOT
@@ -850,8 +836,8 @@ theorem exists_cyclotomic_typePoints (hδd : ∏ i, δ i = d)
   have hζunit : IsUnit ζ₀ := IsUnit.of_pow_eq_one hζd (NeZero.ne d)
   let ζ : S₁ˣ := hζunit.unit
   have hζ : (ζ : S₁) = ζ₀ := hζunit.unit_spec
-  haveI : Module.FaithfullyFlat S S₁ := Module.FaithfullyFlat.trans S S' S₁
-  haveI : Algebra.Etale S S₁ := Algebra.Etale.comp S S' S₁
+  have : Module.FaithfullyFlat S S₁ := Module.FaithfullyFlat.trans S S' S₁
+  have : Algebra.Etale S S₁ := Algebra.Etale.comp S S' S₁
 
   let ψ : Spec (CommRingCat.of S₁) ⟶ Spec (CommRingCat.of S') := Spec.map (CommRingCat.ofHom (algebraMap S' S₁))
   have hψ : ψ ≫ Spec.map (CommRingCat.ofHom (algebraMap S S')) = Spec.map (CommRingCat.ofHom (algebraMap S S₁)) := by
@@ -877,7 +863,7 @@ theorem exists_cyclotomic_typePoints (hδd : ∏ i, δ i = d)
     simpa only [CommRingCat.ofHom_comp, Spec.map_comp, Category.assoc] using heq
   ·
     intro R'' _ _ y
-    letI algR : Algebra S' R'' := ((algebraMap S₁ R'').comp (algebraMap S' S₁)).toAlgebra
+    let algR : Algebra S' R'' := ((algebraMap S₁ R'').comp (algebraMap S' S₁)).toAlgebra
     have halg : (algebraMap S' R'') = (algebraMap S₁ R'').comp (algebraMap S' S₁) := rfl
     have hb : Spec.map (CommRingCat.ofHom ((algebraMap S₁ R'').comp (algebraMap S S₁))) =
         Spec.map (CommRingCat.ofHom ((algebraMap S' R'').comp (algebraMap S S'))) := by
@@ -934,7 +920,7 @@ theorem isTypePoints_of_comp
   · rw [hcomp, hcomp, hcomp, hmul, u.L.mul_natural]
   · apply hinj k' (sk.comp (algebraMap S₁ R)) h h'
     rw [CommRingCat.ofHom_comp, Spec.map_comp, Category.assoc, Category.assoc, ← hx' h, ← hx' h', hh]
-  · letI : Algebra S₁ R'' := ((algebraMap R R'').comp (algebraMap S₁ R)).toAlgebra
+  · let : Algebra S₁ R'' := ((algebraMap R R'').comp (algebraMap S₁ R)).toAlgebra
     have ht : Spec.map (CommRingCat.ofHom ((algebraMap R R'').comp ((algebraMap S₁ R).comp φ₁))) =
         Spec.map (CommRingCat.ofHom ((algebraMap S₁ R'').comp φ₁)) := by
       rw [← RingHom.comp_assoc]
@@ -1066,7 +1052,7 @@ theorem exists_pairing_idempotents [NeZero d] (hδd : ∏ i, δ i = d)
     CompleteOrthogonalIdempotents.exists_forall_mul_eq_mul_pow_val_of_pow_eq_one_of_isUnit_one_sub_pow
       hdR (ζ : R) hζ hζu e hed he₁ he₂ hee
 
-  letI : Algebra S R := φ.toAlgebra
+  let : Algebra S R := φ.toAlgebra
   have hnd := AlgebraicGeometry.PolarisedAbelianScheme.forall_eq_zero_of_commutatorPairing_of_rootedSymmetricOfType δ hδd hd u hu
     (ζ : R) hζ hζu x hx0 hxmul hxinj hxK θ₀ hθ₀ e he ε hε hεe
   exact ⟨e, ε, he, hε, hεe, fun B hB0 => ⟨(hB B hB0).1, (hB B hB0).2.1, (hB B hB0).2.2, hnd B hB0⟩⟩
@@ -1094,7 +1080,7 @@ theorem exists_faithfullyFlat_etale_hasLevelLifts_piece [NeZero d] (hδd : ∏ i
         ((algebraMap (Localization.Away ε₀) R').comp ((algebraMap R (Localization.Away ε₀)).comp φ))
         (Units.map ((algebraMap (Localization.Away ε₀) R').comp (algebraMap R (Localization.Away ε₀)) : R →* R') ζ) := by
   classical
-  letI algSR : Algebra S R := φ.toAlgebra
+  let algSR : Algebra S R := φ.toAlgebra
   have hφ : algebraMap S R = φ := rfl
 
   have hψε₀ : algebraMap R (Localization.Away ε₀) ε₀ = 1 := by
@@ -1188,7 +1174,7 @@ theorem comap_pi_tower_surjective {S₁ : Type} [CommRing S₁] {m : ℕ} (r : F
   intro q
   have hq : ∃ j, r j ∉ q.asIdeal := by
     by_contra h
-    push_neg at h
+    push Not at h
     have : Ideal.span (Set.range r) ≤ q.asIdeal := Ideal.span_le.mpr (by rintro _ ⟨j, rfl⟩; exact h j)
     rw [hr] at this
     exact q.isPrime.ne_top (top_le_iff.mp this)
@@ -1215,7 +1201,7 @@ theorem comap_pi_tower_surjective {S₁ : Type} [CommRing S₁] {m : ℕ} (r : F
     have := congrArg PrimeSpectrum.asIdeal hQ
     exact this
   rw [hQ']
-  have hunder := IsLocalization.comap_map_of_isPrime_disjoint (Submonoid.powers (r j)) (Localization.Away (r j))
+  have hunder := IsLocalization.under_map_of_isPrime_disjoint (Submonoid.powers (r j)) (Localization.Away (r j))
     q.isPrime hdisj
   rw [Ideal.under_def] at hunder
   rw [hunder]
@@ -1230,12 +1216,12 @@ theorem faithfullyFlat_and_etale_pi_tower
         ((algebraMap S₁ (Localization.Away (r j))).comp (algebraMap S S₁))).toAlgebra
     Module.FaithfullyFlat S (Π j, Rp j) ∧ Algebra.Etale S (Π j, Rp j) := by
 
-  letI algj : ∀ j, Algebra S (Rp j) := fun j =>
+  let algj : ∀ j, Algebra S (Rp j) := fun j =>
     ((algebraMap (Localization.Away (r j)) (Rp j)).comp ((algebraMap S₁ (Localization.Away (r j))).comp (algebraMap S S₁))).toAlgebra
-  haveI : ∀ j, IsScalarTower S (Localization.Away (r j)) (Rp j) := fun j =>
+  have : ∀ j, IsScalarTower S (Localization.Away (r j)) (Rp j) := fun j =>
     IsScalarTower.of_algebraMap_eq (fun x => rfl)
-  haveI : ∀ j, Algebra.Etale S (Rp j) := fun j => Algebra.Etale.comp S (Localization.Away (r j)) (Rp j)
-  haveI : ∀ j, Module.Flat S (Rp j) := fun j => Module.Flat.trans S (Localization.Away (r j)) (Rp j)
+  have : ∀ j, Algebra.Etale S (Rp j) := fun j => Algebra.Etale.comp S (Localization.Away (r j)) (Rp j)
+  have : ∀ j, Module.Flat S (Rp j) := fun j => Module.Flat.trans S (Localization.Away (r j)) (Rp j)
   have hE : Algebra.Etale S (Π j, Rp j) := inferInstance
   have hF : Module.Flat S (Π j, Rp j) := inferInstance
   have hsurj : Function.Surjective (PrimeSpectrum.comap (algebraMap S (Π j, Rp j))) := by
@@ -1289,10 +1275,10 @@ theorem exists_faithfullyFlat_etale_hasLevelLifts [NeZero d] (hδd : ∏ i, δ i
     (hε.idem _) (eP.symm j).1 (hεe _) (hnd _ (eP.symm j).2).1 (hnd _ (eP.symm j).2).2.1 (hnd _ (eP.symm j).2).2.2.1
     (hnd _ (eP.symm j).2).2.2.2
   choose Rp instR instA hff het hLL using HB
-  letI : ∀ j, CommRing (Rp j) := instR
-  letI : ∀ j, Algebra (Localization.Away (r j)) (Rp j) := instA
-  haveI : ∀ j, Module.FaithfullyFlat (Localization.Away (r j)) (Rp j) := hff
-  haveI : ∀ j, Algebra.Etale (Localization.Away (r j)) (Rp j) := het
+  let : ∀ j, CommRing (Rp j) := instR
+  let : ∀ j, Algebra (Localization.Away (r j)) (Rp j) := instA
+  have : ∀ j, Module.FaithfullyFlat (Localization.Away (r j)) (Rp j) := hff
+  have : ∀ j, Algebra.Etale (Localization.Away (r j)) (Rp j) := het
 
   have hLL' := hasLevelLifts_pi δ u Rp
     (fun j => (algebraMap (Localization.Away (r j)) (Rp j)).comp ((algebraMap R (Localization.Away (r j))).comp φ))
@@ -1303,7 +1289,7 @@ theorem exists_faithfullyFlat_etale_hasLevelLifts [NeZero d] (hδd : ∏ i, δ i
   refine ⟨((j : Fin (Fintype.card {B : (((i : Fin g) → ZMod (δ i)) × ((i : Fin g) → ZMod (δ i))) → (((i : Fin g) → ZMod (δ i)) × ((i : Fin g) → ZMod (δ i))) → ZMod d // ε B ≠ 0})) → Rp j), inferInstance,
     (RingHom.pi fun j => (algebraMap (Localization.Away (r j)) (Rp j)).comp
         ((algebraMap R (Localization.Away (r j))).comp (algebraMap R R))).toAlgebra, hffPi, hetPi, ?_⟩
-  convert hLL' using 2 <;> first | rfl | (ext; rfl)
+  convert hLL' using 2 <;> first | rfl
 
 end AlgebraicGeometry.PolarisedAbelianScheme.LevelLift
 
@@ -1323,7 +1309,7 @@ theorem solution
         (∀ (c : ((i : Fin g) → ZMod (δ i)) →+ ZMod d) (h : ((i : Fin g) → ZMod (δ i))),
           dualLift c * lift h = ThetaPt.ofScalar (ζ ^ (c h).val) * (lift h * dualLift c)) := by
   classical
-  haveI : NeZero d := ⟨fun h0 => by
+  have : NeZero d := ⟨fun h0 => by
     have h1 : ∀ i, δ i ≠ 0 := fun i => (NeZero.ne (δ i))
     exact (Finset.prod_ne_zero_iff.mpr fun i _ => h1 i) (hδd.trans h0)⟩
 
@@ -1347,12 +1333,12 @@ theorem solution
     (Units.map (algebraMap S₁ (Localization.Away (r j)) : S₁ →* Localization.Away (r j)) ζ) (hζj j) (hζuj j) (xj j) (hxj j) (θ₀ j) (hθ₀ j)
   choose Rp instR instA hffp hetp hLLp using hB3
 
-  letI : ∀ j, CommRing (Rp j) := instR
-  letI : ∀ j, Algebra (Localization.Away (r j)) (Rp j) := instA
-  haveI : ∀ j, Module.FaithfullyFlat (Localization.Away (r j)) (Rp j) := hffp
-  haveI : ∀ j, Algebra.Etale (Localization.Away (r j)) (Rp j) := hetp
-  haveI := hff₁
-  haveI := het₁
+  let : ∀ j, CommRing (Rp j) := instR
+  let : ∀ j, Algebra (Localization.Away (r j)) (Rp j) := instA
+  have : ∀ j, Module.FaithfullyFlat (Localization.Away (r j)) (Rp j) := hffp
+  have : ∀ j, Algebra.Etale (Localization.Away (r j)) (Rp j) := hetp
+  have := hff₁
+  have := het₁
   let φ : ∀ j, S →+* Rp j := fun j => (algebraMap (Localization.Away (r j)) (Rp j)).comp
     ((algebraMap S₁ (Localization.Away (r j))).comp (algebraMap S S₁))
   let ζp : ∀ j, (Rp j)ˣ := fun j =>
@@ -1369,7 +1355,7 @@ theorem solution
     rw [map_sub, map_one, map_pow] at this
     exact this
   obtain ⟨hzPi, hzPiu⟩ := strong_piUnits Rp d ζp hζp hζpu
-  letI algPi : Algebra S (Π j, Rp j) := (RingHom.pi φ).toAlgebra
+  let algPi : Algebra S (Π j, Rp j) := (RingHom.pi φ).toAlgebra
   refine ⟨((j : Fin m) → Rp j), inferInstance, algPi, hffPi, hetPi, MulEquiv.piUnits.symm ζp, hzPi, hzPiu, ?_⟩
 
   exact hLL
@@ -1751,7 +1737,7 @@ theorem nonempty_schrodingerFrame_of_isIdempotentElem_of_sum_eq_one
           (Spec.map (CommRingCat.ofHom (algebraMap R (Localization.Away (ε j)))) ≫ t))).obj 𝓛) :=
     ⟨chart f t ε, chart_fst f t ε, chart_snd f t ε, ⟨chartIsoFam f 𝓛 t ε⟩⟩
 
-  haveI hOI : ∀ j, IsOpenImmersion (B j) := fun j =>
+  have hOI : ∀ j, IsOpenImmersion (B j) := fun j =>
     isOpenImmersion_piece f t ε (B) (hB₁) (hB₂) j
   have hcov : ⨆ j, (B j).opensRange = ⊤ :=
     iSup_opensRange_piece_eq_top f t ε (B) (hB₁) (hB₂) hsum
@@ -1836,13 +1822,13 @@ theorem faithfullyFlat_and_etale_pi_away
     Module.FaithfullyFlat S (Π j, Localization.Away (r j)) ∧ Algebra.Etale S (Π j, Localization.Away (r j)) := by
   classical
 
-  haveI hE₁ : ∀ j, Algebra.Etale S₁ (Localization.Away (r j)) := fun j =>
+  have hE₁ : ∀ j, Algebra.Etale S₁ (Localization.Away (r j)) := fun j =>
     Algebra.Etale.of_isLocalizationAway (r j)
-  haveI hE : ∀ j, Algebra.Etale S (Localization.Away (r j)) := fun j => inferInstance
+  have hE : ∀ j, Algebra.Etale S (Localization.Away (r j)) := fun j => inferInstance
   have hEpi : Algebra.Etale S (Π j, Localization.Away (r j)) := inferInstance
   have hEpi₁ : Algebra.Etale S₁ (Π j, Localization.Away (r j)) := inferInstance
 
-  haveI : Module.Flat S₁ (Π j, Localization.Away (r j)) := inferInstance
+  have : Module.Flat S₁ (Π j, Localization.Away (r j)) := inferInstance
 
   have hsurj : Function.Surjective (PrimeSpectrum.comap (algebraMap S₁ (Π j, Localization.Away (r j)))) := by
     intro 𝔭
@@ -1871,7 +1857,7 @@ theorem isLocalizationAway_single_eval {m : ℕ} (A : Fin m → Type) [∀ i, Co
     letI := (Pi.evalRingHom A j).toAlgebra
     IsLocalization.Away (Pi.single (M := A) j 1) (A j) := by
   classical
-  letI := (Pi.evalRingHom A j).toAlgebra
+  let := (Pi.evalRingHom A j).toAlgebra
   refine IsLocalization.away_of_isIdempotentElem_of_mul ?_ ?_ ?_
   · show Pi.single (M := A) j 1 * Pi.single j 1 = Pi.single j 1
     rw [← Pi.single_mul, mul_one]
@@ -1882,7 +1868,7 @@ theorem isLocalizationAway_single_eval {m : ℕ} (A : Fin m → Type) [∀ i, Co
       funext i
       by_cases hij : i = j
       · subst hij; simp [h]
-      · simp [Pi.single_apply, hij]
+      · simp [hij]
     · intro h
       have := congrFun h j
       simpa using this
@@ -1897,9 +1883,9 @@ theorem exists_ringEquiv_away_comp_eq
             (Localization.Away (Pi.single (M := fun i => Localization.Away (r i)) j 1))).comp
           (algebraMap S (Π i, Localization.Away (r i))) := by
   classical
-  letI alg : Algebra (Π i, Localization.Away (r i)) (Localization.Away (r j)) :=
+  let alg : Algebra (Π i, Localization.Away (r i)) (Localization.Away (r j)) :=
     (Pi.evalRingHom (fun i => Localization.Away (r i)) j).toAlgebra
-  haveI : IsLocalization.Away (Pi.single (M := fun i => Localization.Away (r i)) j 1) (Localization.Away (r j)) :=
+  have : IsLocalization.Away (Pi.single (M := fun i => Localization.Away (r i)) j 1) (Localization.Away (r j)) :=
     isLocalizationAway_single_eval (fun i => Localization.Away (r i)) j
   let ψ : Localization.Away (r j) ≃ₐ[Π i, Localization.Away (r i)]
       Localization.Away (Pi.single (M := fun i => Localization.Away (r i)) j 1) :=
@@ -1981,7 +1967,7 @@ theorem hmul_id {T : Scheme.{0}} (t'' : T ⟶ Spec (CommRingCat.of S)) (x y : Sc
   have ht : t'' = t'' ≫ Spec.map (CommRingCat.ofHom (RingHom.id S)) := by
     rw [CommRingCat.ofHom_id, Spec.map_id, Category.comp_id]
   rw [Category.comp_id, mul_congr_base f L ht x y]
-  congr 2 <;> exact Subtype.ext (Category.comp_id _).symm
+  congr 2
 
 include hr in
 theorem hr' : Spec.map (CommRingCat.ofHom ψ) ≫ t = t' ≫ Spec.map (CommRingCat.ofHom (RingHom.id S)) := by
@@ -2253,7 +2239,7 @@ theorem solution
   have hd₁ : IsUnit ((d : ℕ) : S₁) := by simpa using hd.map (algebraMap S S₁)
   obtain ⟨m, r, hr, hF⟩ := AlgebraicGeometry.PolarisedAbelianScheme.exists_cover_schrodingerFrame_of_levelLifts δ hδd u S₁ hd₁ ζ hζ hζu lift dualLift hl0 hlm hd0 hdm hH
 
-  haveI := hff; haveI := het
+  have := hff; have := het
   exact AlgebraicGeometry.PolarisedAbelianScheme.exists_faithfullyFlat_etale_schrodingerFrame_of_cover δ u S₁ m r hr (fun j => (hF j).some)
 end S_AlgebraicGeometry_PolarisedAbelianScheme_exists_schrodingerFrame_of_rootedSymmetricOfType
 end FermatProofs

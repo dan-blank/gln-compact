@@ -163,7 +163,7 @@ def offChartIndicator (S : Set (Place K F)) : ↥(repartitions K F) :=
   ⟨fun v => if v ∈ S then 0 else 1, mem_repartitions_of_finite (by
     convert Set.finite_empty
     ext v
-    simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false, not_not]
+    simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false, not_not]
     split_ifs <;> simp)⟩
 
 open Classical in
@@ -194,12 +194,12 @@ theorem coe_extendOffChart_apply (S₀ : Set (Place K F)) (f : F) (v : Place K F
 theorem coe_extendOffChart_apply_of_mem {S₀ : Set (Place K F)} (f : F) {v : Place K F}
     (hv : v ∈ S₀) : (extendOffChart K S₀ f : Place K F → F) v = 0 := by
   classical
-  rw [coe_extendOffChart_apply, if_pos hv]
+  rw [coe_extendOffChart_apply, ite_eq_left hv]
 
 theorem coe_extendOffChart_apply_of_not_mem {S₀ : Set (Place K F)} (f : F) {v : Place K F}
     (hv : v ∉ S₀) : (extendOffChart K S₀ f : Place K F → F) v = f := by
   classical
-  rw [coe_extendOffChart_apply, if_neg hv]
+  rw [coe_extendOffChart_apply, ite_eq_right hv]
 
 theorem algebraMap_sub_extendOffChart_mem_repartitionsOf {S₀ : Set (Place K F)} {D : Divisor K F}
     {f : F} (hf : f ∈ lSpaceOn S₀ D) :

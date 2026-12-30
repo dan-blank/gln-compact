@@ -1,10 +1,7 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.EndomorphismExtension
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.GenericFibreOpenImmersion
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.DiscreteSpecialFibreGenericStalk
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.OpenImmersions.OfStalkIsomorphism
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.StalkNormalDiscreteValuation
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IntegralReduced.IrreducibleComponentOpen
 section
 namespace FermatProofs.S_Topology_IsConstructible_mem_of_mem_closure_of_forall_specializes
@@ -116,7 +113,7 @@ theorem solution
   classical
   obtain ⟨_, hsep₁, _, hqc₁⟩ := hf₁
   obtain ⟨_, hsep₂, _, hqc₂⟩ := hf₂
-  haveI := he₁; haveI := he₂
+  have := he₁; have := he₂
 
   have hc : pullback.fst e₁.1 e₂.1 ≫ pullback.fst f₁ (specGenericFibreInclusion R K) =
       δ ≫ pullback.fst f₁ f₂ := hδ₁.symm
@@ -408,7 +405,7 @@ theorem solution
   have hcov : ∀ U : P.affineOpens, IsReduced (f.ker.subschemeCover.openCover.X U) := by
     intro U
     have hq : _root_.IsReduced (Γ(P, (U : P.Opens)) ⧸ f.ker.ideal U) := by
-      haveI : _root_.IsReduced (Γ(P, (U : P.Opens)) ⧸ RingHom.ker (f.app U).hom) :=
+      have : _root_.IsReduced (Γ(P, (U : P.Opens)) ⧸ RingHom.ker (f.app U).hom) :=
         isReduced_of_injective (RingHom.kerLift (f.app U).hom) (RingHom.kerLift_injective _)
       exact isReduced_of_injective (Ideal.quotEquivOfEq (f.ker_apply U))
         (Ideal.quotEquivOfEq (f.ker_apply U)).injective
@@ -416,7 +413,7 @@ theorem solution
     infer_instance
   have hred : IsReduced f.image :=
     @IsReduced.of_openCover f.image f.ker.subschemeCover.openCover hcov
-  haveI : IsIntegral f.image := isIntegral_of_irreducibleSpace_of_isReduced f.image
+  have : IsIntegral f.image := isIntegral_of_irreducibleSpace_of_isReduced f.image
   exact ⟨this, genericPoint_eq_of_isOpenImmersion f.toImage, inferInstance⟩
 end S_AlgebraicGeometry_Scheme_Hom_isIntegral_image_and_isIso_stalkMap_toImage_genericPoint
 end FermatProofs
@@ -451,7 +448,7 @@ variable {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
 
 theorem isOpenImmersion_sι : IsOpenImmersion (specGenericFibreInclusion R K) := by
   obtain ⟨ϖ, hϖ⟩ := IsDiscreteValuationRing.exists_irreducible R
-  haveI : IsLocalization.Away ϖ K := by
+  have : IsLocalization.Away ϖ K := by
     refine (isLocalization_iff (Submonoid.powers ϖ) K).mpr ⟨?_, ?_, ?_⟩
     · rintro ⟨y, n, rfl⟩
       exact isUnit_iff_ne_zero.mpr
@@ -505,9 +502,9 @@ theorem solution
     IsIso ((δ.imageι ≫ pullback.fst f₁ f₂).stalkMap η) := by
   obtain ⟨hsm₁, hsep₁, hlft₁, hqc₁⟩ := hf₁
   obtain ⟨hsm₂, hsep₂, hlft₂, hqc₂⟩ := hf₂
-  haveI := he₁
-  haveI := he₂
-  haveI hI : IsOpenImmersion (specGenericFibreInclusion R K) := isOpenImmersion_sι K
+  have := he₁
+  have := he₂
+  have hI : IsOpenImmersion (specGenericFibreInclusion R K) := isOpenImmersion_sι K
 
   let p₁ := pullback.fst f₁ (specGenericFibreInclusion R K)
   let π := δ.imageι ≫ pullback.fst f₁ f₂
@@ -525,28 +522,28 @@ theorem solution
         ({IsLocalRing.closedPoint R} : Set _))
     have h3 := congrArg PrimeSpectrum.asIdeal (Set.mem_singleton_iff.mp h2)
     exact IsDiscreteValuationRing.not_a_field R h3.symm
-  haveI : Nonempty ↥(pullback f₁ (specGenericFibreInclusion R K)) := by
+  have : Nonempty ↥(pullback f₁ (specGenericFibreInclusion R K)) := by
     have : genericPoint Y₁ ∈ Set.range p₁.base := by
       rw [Scheme.Pullback.range_fst]
       exact mem_range_sι_of_ne_closedPoint K _ hgenpt
     obtain ⟨z, -⟩ := this
     exact ⟨z⟩
-  haveI : IsIntegral (pullback f₁ (specGenericFibreInclusion R K)) := isIntegral_of_isOpenImmersion p₁
-  haveI : Nonempty ↥(pullback e₁.1 e₂.1) :=
+  have : IsIntegral (pullback f₁ (specGenericFibreInclusion R K)) := isIntegral_of_isOpenImmersion p₁
+  have : Nonempty ↥(pullback e₁.1 e₂.1) :=
     ⟨(inv (pullback.fst e₁.1 e₂.1)).base (Classical.arbitrary _)⟩
-  haveI hEint : IsIntegral (pullback e₁.1 e₂.1) := isIntegral_of_isOpenImmersion (pullback.fst e₁.1 e₂.1)
+  have hEint : IsIntegral (pullback e₁.1 e₂.1) := isIntegral_of_isOpenImmersion (pullback.fst e₁.1 e₂.1)
 
-  haveI : IsLocallyNoetherian (pullback f₁ (specGenericFibreInclusion R K)) :=
+  have : IsLocallyNoetherian (pullback f₁ (specGenericFibreInclusion R K)) :=
     LocallyOfFiniteType.isLocallyNoetherian (pullback.snd f₁ (specGenericFibreInclusion R K))
-  haveI : CompactSpace ↥(pullback f₁ (specGenericFibreInclusion R K)) :=
+  have : CompactSpace ↥(pullback f₁ (specGenericFibreInclusion R K)) :=
     QuasiCompact.compactSpace_of_compactSpace (pullback.snd f₁ (specGenericFibreInclusion R K))
-  haveI : IsLocallyNoetherian (pullback e₁.1 e₂.1) :=
+  have : IsLocallyNoetherian (pullback e₁.1 e₂.1) :=
     LocallyOfFiniteType.isLocallyNoetherian (pullback.fst e₁.1 e₂.1)
-  haveI : CompactSpace ↥(pullback e₁.1 e₂.1) := QuasiCompact.compactSpace_of_compactSpace (pullback.fst e₁.1 e₂.1)
-  haveI : IsNoetherian (pullback e₁.1 e₂.1) := {}
-  haveI : IsLocallyNoetherian (pullback f₁ f₂) :=
+  have : CompactSpace ↥(pullback e₁.1 e₂.1) := QuasiCompact.compactSpace_of_compactSpace (pullback.fst e₁.1 e₂.1)
+  have : IsNoetherian (pullback e₁.1 e₂.1) := {}
+  have : IsLocallyNoetherian (pullback f₁ f₂) :=
     LocallyOfFiniteType.isLocallyNoetherian (pullback.fst f₁ f₂ ≫ f₁)
-  haveI : QuasiCompact δ := inferInstance
+  have : QuasiCompact δ := inferInstance
 
   have hcond : pullback.fst e₁.1 e₂.1 ≫ (p₁ ≫ f₁) =
       (pullback.snd e₁.1 e₂.1 ≫ pullback.fst f₂ (specGenericFibreInclusion R K)) ≫ f₂ := by
@@ -563,20 +560,20 @@ theorem solution
     · rw [Category.assoc, hδ₂]
       change δK ≫ pullback.map _ _ _ _ p₁ (𝟙 _) (𝟙 _) _ _ ≫ pullback.snd f₁ f₂ = _
       rw [pullback.lift_snd, ← Category.assoc, pullback.lift_snd, Category.comp_id]
-  haveI : IsClosedImmersion δK := by
-    haveI : IsClosedImmersion (δK ≫ pullback.fst (p₁ ≫ f₁) f₂) := by
+  have : IsClosedImmersion δK := by
+    have : IsClosedImmersion (δK ≫ pullback.fst (p₁ ≫ f₁) f₂) := by
       rw [pullback.lift_fst]; infer_instance
     exact IsClosedImmersion.of_comp δK (pullback.fst (p₁ ≫ f₁) f₂)
-  haveI : IsOpenImmersion u := by dsimp only [u]; infer_instance
-  haveI : IsImmersion δ := by rw [← hδKu]; infer_instance
+  have : IsOpenImmersion u := by dsimp only [u]; infer_instance
+  have : IsImmersion δ := by rw [← hδKu]; infer_instance
 
   obtain ⟨hDint, hτgen, hτiso⟩ :=
     AlgebraicGeometry.Scheme.Hom.isIntegral_image_and_isIso_stalkMap_toImage_genericPoint δ
-  haveI := hDint
+  have := hDint
 
   have hj : δ.toImage ≫ π = pullback.fst e₁.1 e₂.1 ≫ p₁ := by
     rw [← Category.assoc, Scheme.Hom.toImage_imageι, hδ₁]
-  haveI hjo : IsOpenImmersion (δ.toImage ≫ π) := by rw [hj]; infer_instance
+  have hjo : IsOpenImmersion (δ.toImage ≫ π) := by rw [hj]; infer_instance
   have hgen : π.base (genericPoint δ.image) = genericPoint Y₁ := by
     rw [← hτgen, ← Scheme.Hom.comp_apply]
 
@@ -591,9 +588,9 @@ theorem solution
     rw [← hτgen]
     have hso : IsIso ((δ.toImage ≫ π).stalkMap (genericPoint ↥(pullback e₁.1 e₂.1))) :=
       (IsOpenImmersion.iff_isIso_stalkMap.mp hjo).2 (genericPoint ↥(pullback e₁.1 e₂.1))
-    haveI := hτiso
+    have := hτiso
     have hc := Scheme.Hom.stalkMap_comp δ.toImage π (genericPoint ↥(pullback e₁.1 e₂.1))
-    haveI : IsIso (π.stalkMap (δ.toImage.base (genericPoint ↥(pullback e₁.1 e₂.1))) ≫
+    have : IsIso (π.stalkMap (δ.toImage.base (genericPoint ↥(pullback e₁.1 e₂.1))) ≫
         δ.toImage.stalkMap (genericPoint ↥(pullback e₁.1 e₂.1))) := by
       rw [← hc]; exact hso
     exact IsIso.of_isIso_comp_right (π.stalkMap (δ.toImage.base (genericPoint ↥(pullback e₁.1 e₂.1))))
@@ -613,7 +610,7 @@ theorem solution
       intro y hy hyk
       rw [hπη] at hy ⊢
       exact (hy.antisymm (hξ₁gen y hyk)).eq)
-  haveI := hdvr
+  have := hdvr
   exact AlgebraicGeometry.Scheme.Hom.isIso_stalkMap_of_isIso_stalkMap_genericPoint π hgen hbir η hηne
 end ImageStalkMapIso
 end FermatProofs
@@ -672,7 +669,7 @@ theorem isOpenImmersion_specGenericFibreInclusion {R : Type u} [CommRing R] [IsD
     [IsDiscreteValuationRing R] (K : Type u) [Field K] [Algebra R K] [IsFractionRing R K] :
     IsOpenImmersion (specGenericFibreInclusion R K) := by
   obtain ⟨ϖ, hϖ⟩ := IsDiscreteValuationRing.exists_irreducible R
-  haveI := isLocalizationAway_of_irreducible K hϖ
+  have := isLocalizationAway_of_irreducible K hϖ
   rw [specGenericFibreInclusion_eq]
   exact IsOpenImmersion.of_isLocalization ϖ
 
@@ -717,17 +714,17 @@ theorem solution
         (genericFibreRestrict R K f₁ (U.ι ≫ f₁) ⟨U.ι, rfl⟩).1 ≫ e₁.1 := by
   obtain ⟨_, _, hlft₁, _⟩ := hf₁
   obtain ⟨_, _, hlft₂, _⟩ := hf₂
-  haveI := hlft₁; haveI := hlft₂; haveI := hiso
-  haveI : IsOpenImmersion (specGenericFibreInclusion R K) := isOpenImmersion_specGenericFibreInclusion K
+  have := hlft₁; have := hlft₂; have := hiso
+  have : IsOpenImmersion (specGenericFibreInclusion R K) := isOpenImmersion_specGenericFibreInclusion K
   set p₁ := pullback.fst f₁ f₂ with hp₁
   set p₂ := pullback.snd f₁ f₂ with hp₂
   set F := δ.imageι ≫ p₁ with hF
-  haveI : IsLocallyNoetherian Y₁ := LocallyOfFiniteType.isLocallyNoetherian f₁
-  haveI : LocallyOfFiniteType F := by rw [hF]; infer_instance
+  have : IsLocallyNoetherian Y₁ := LocallyOfFiniteType.isLocallyNoetherian f₁
+  have : LocallyOfFiniteType F := by rw [hF]; infer_instance
 
   obtain ⟨W, hηW, hWimm⟩ :=
     AlgebraicGeometry.exists_isOpenImmersion_of_isIso_stalkMap_of_locallyOfFiniteType F η
-  haveI := hWimm
+  have := hWimm
   set j := W.ι ≫ F with hj
 
   have hover : (j.isoOpensRange.inv ≫ W.ι ≫ δ.imageι ≫ p₂) ≫ f₂ = j.opensRange.ι ≫ f₁ := by
@@ -851,13 +848,13 @@ theorem solution
   obtain ⟨hsm₁, hsep₁, hlft₁, hqc₁⟩ := hf₁
   obtain ⟨hsm₂, hsep₂, hlft₂, hqc₂⟩ := hf₂
 
-  haveI : IsLocallyNoetherian (pullback f₁ f₂) :=
+  have : IsLocallyNoetherian (pullback f₁ f₂) :=
     LocallyOfFiniteType.isLocallyNoetherian (pullback.fst f₁ f₂ ≫ f₁)
-  haveI : CompactSpace ↥(pullback f₁ f₂) :=
+  have : CompactSpace ↥(pullback f₁ f₂) :=
     QuasiCompact.compactSpace_of_compactSpace (pullback.fst f₁ f₂ ≫ f₁)
-  haveI : IsNoetherian (pullback f₁ f₂) := {}
-  haveI : IsLocallyNoetherian Y₁ := LocallyOfFiniteType.isLocallyNoetherian f₁
-  haveI : CompactSpace ↥Y₁ := QuasiCompact.compactSpace_of_compactSpace f₁
+  have : IsNoetherian (pullback f₁ f₂) := {}
+  have : IsLocallyNoetherian Y₁ := LocallyOfFiniteType.isLocallyNoetherian f₁
+  have : CompactSpace ↥Y₁ := QuasiCompact.compactSpace_of_compactSpace f₁
 
   set Z : Set ↥(pullback f₁ f₂) := closure (Set.range δ.base) ∩
     {q | f₁.base ((pullback.fst f₁ f₂).base q) = IsLocalRing.closedPoint R} with hZdef
@@ -981,27 +978,27 @@ theorem solution
         {q | f₁.base ((pullback.fst f₁ f₂).base q) = IsLocalRing.closedPoint R})) := by
   intro hmem
   obtain ⟨hsm₁, hsep₁, hlft₁, hqc₁⟩ := hf₁
-  haveI := he₁
-  haveI := he₂
+  have := he₁
+  have := he₂
 
-  haveI : IsLocallyNoetherian Y₁ := LocallyOfFiniteType.isLocallyNoetherian f₁
-  haveI : CompactSpace ↥Y₁ := QuasiCompact.compactSpace_of_compactSpace f₁
-  haveI : IsNoetherian Y₁ := {}
+  have : IsLocallyNoetherian Y₁ := LocallyOfFiniteType.isLocallyNoetherian f₁
+  have : CompactSpace ↥Y₁ := QuasiCompact.compactSpace_of_compactSpace f₁
+  have : IsNoetherian Y₁ := {}
   have hdom : ∀ x : ↥Y₁, IsDomain (Y₁.presheaf.stalk x) := fun x =>
     (AlgebraicGeometry.Smooth.isDomain_and_isIntegrallyClosed_stalk_of_isDiscreteValuationRing R f₁ x).1
   obtain ⟨hUopen, -⟩ := AlgebraicGeometry.isOpen_irreducibleComponent_of_isDomain_stalk hdom ξ₁
   let U₁ : Y₁.Opens := ⟨irreducibleComponent ξ₁, hUopen⟩
   have hξU : ξ₁ ∈ U₁ := mem_irreducibleComponent
-  haveI : IsReduced Y₁ := by
-    haveI : ∀ x : ↥Y₁, _root_.IsReduced (Y₁.presheaf.stalk x) := fun x => inferInstance
+  have : IsReduced Y₁ := by
+    have : ∀ x : ↥Y₁, _root_.IsReduced (Y₁.presheaf.stalk x) := fun x => inferInstance
     exact isReduced_of_isReduced_stalk Y₁
-  haveI : IrreducibleSpace ↥(U₁ : Scheme.{u}) :=
+  have : IrreducibleSpace ↥(U₁ : Scheme.{u}) :=
     Subtype.irreducibleSpace (isIrreducible_irreducibleComponent (x := ξ₁))
-  haveI : IsIntegral (U₁ : Scheme.{u}) := isIntegral_of_irreducibleSpace_of_isReduced _
+  have : IsIntegral (U₁ : Scheme.{u}) := isIntegral_of_irreducibleSpace_of_isReduced _
 
   let f₁' : (U₁ : Scheme.{u}) ⟶ Spec (CommRingCat.of R) := U₁.ι ≫ f₁
   have hf₁' : Smooth f₁' ∧ IsSeparated f₁' ∧ LocallyOfFiniteType f₁' ∧ QuasiCompact f₁' := by
-    haveI : TopologicalSpace.NoetherianSpace ↥(U₁ : Scheme.{u}) :=
+    have : TopologicalSpace.NoetherianSpace ↥(U₁ : Scheme.{u}) :=
       (inferInstance : TopologicalSpace.NoetherianSpace (U₁ : Set ↥Y₁))
     exact ⟨inferInstance, inferInstance, inferInstance, inferInstance⟩
   let ρ : SchemeHomOver f₁' f₁ := ⟨U₁.ι, rfl⟩
@@ -1009,10 +1006,10 @@ theorem solution
   have hr : r ≫ pullback.fst f₁ (specGenericFibreInclusion R K) =
       pullback.fst f₁' (specGenericFibreInclusion R K) ≫ U₁.ι :=
     genericFibreRestrict_coe_comp_fst f₁ f₁' ρ
-  haveI hI : IsOpenImmersion (specGenericFibreInclusion R K) := by
+  have hI : IsOpenImmersion (specGenericFibreInclusion R K) := by
 
     obtain ⟨ϖ, hϖ⟩ := IsDiscreteValuationRing.exists_irreducible R
-    haveI : IsLocalization.Away ϖ K := by
+    have : IsLocalization.Away ϖ K := by
       refine (isLocalization_iff (Submonoid.powers ϖ) K).mpr ⟨?_, ?_, ?_⟩
       · rintro ⟨y, n, rfl⟩
         exact isUnit_iff_ne_zero.mpr
@@ -1030,8 +1027,8 @@ theorem solution
         exact ⟨1, by rw [IsFractionRing.injective R K h]⟩
     rw [specGenericFibreInclusion_eq]
     exact IsOpenImmersion.of_isLocalization ϖ
-  haveI hro : IsOpenImmersion r := by
-    haveI : IsOpenImmersion (r ≫ pullback.fst f₁ (specGenericFibreInclusion R K)) := by
+  have hro : IsOpenImmersion r := by
+    have : IsOpenImmersion (r ≫ pullback.fst f₁ (specGenericFibreInclusion R K)) := by
       rw [hr]; infer_instance
     exact IsOpenImmersion.of_comp _ (pullback.fst f₁ (specGenericFibreInclusion R K))
   let e₁' : SchemeHomOver (pullback.snd f₁' (specGenericFibreInclusion R K)) gK :=
@@ -1116,7 +1113,7 @@ theorem solution
     K gK f₁' f₂ hf₁' hf₂ e₁' he₁' e₂ he₂ ξ₁' hξ₁' hξ₁gen' hne' δ' hδ'₁ hδ'₂
   apply key
 
-  haveI : IsOpenImmersion m := by dsimp only [m]; infer_instance
+  have : IsOpenImmersion m := by dsimp only [m]; infer_instance
   have hrm : Set.range m.base = (pullback.fst f₁ f₂).base ⁻¹' (U₁ : Set ↥Y₁) := by
     have := Scheme.Pullback.range_map f₁' f₂ f₁ f₂ U₁.ι (𝟙 Y₂) (𝟙 _) rfl
       (by rw [Category.comp_id, Category.id_comp])
@@ -1245,7 +1242,7 @@ variable {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
 
 theorem isOpenImmersion_sι : IsOpenImmersion (specGenericFibreInclusion R K) := by
   obtain ⟨ϖ, hϖ⟩ := IsDiscreteValuationRing.exists_irreducible R
-  haveI : IsLocalization.Away ϖ K := by
+  have : IsLocalization.Away ϖ K := by
     refine (isLocalization_iff (Submonoid.powers ϖ) K).mpr ⟨?_, ?_, ?_⟩
     · rintro ⟨y, n, rfl⟩
       exact isUnit_iff_ne_zero.mpr
@@ -1366,7 +1363,7 @@ theorem solution
             pullback.snd _ _ ≫ pullback.fst ((V j).ι ≫ f j) (specGenericFibreInclusion R K) →
           IsClosedImmersion δ := by
   classical
-  haveI hI : IsOpenImmersion (specGenericFibreInclusion R K) := isOpenImmersion_sι K
+  have hI : IsOpenImmersion (specGenericFibreInclusion R K) := isOpenImmersion_sι K
 
   let B : ∀ i j : ι, Set ↥(Y i) := fun i j =>
     closure ((pullback.fst (f i) (f j)).base ''
@@ -1397,9 +1394,9 @@ theorem solution
         pullback.fst (f i) (specGenericFibreInclusion R K) =
         pullback.fst ((V i).ι ≫ f i) (specGenericFibreInclusion R K) ≫ (V i).ι :=
       genericFibreRestrict_coe_comp_fst (f i) ((V i).ι ≫ f i) ⟨(V i).ι, rfl⟩
-    haveI : IsOpenImmersion ((genericFibreRestrict R K (f i) ((V i).ι ≫ f i) ⟨(V i).ι, rfl⟩).1 ≫
+    have : IsOpenImmersion ((genericFibreRestrict R K (f i) ((V i).ι ≫ f i) ⟨(V i).ι, rfl⟩).1 ≫
         pullback.fst (f i) (specGenericFibreInclusion R K)) := by rw [hr]; infer_instance
-    haveI : IsOpenImmersion (genericFibreRestrict R K (f i) ((V i).ι ≫ f i) ⟨(V i).ι, rfl⟩).1 :=
+    have : IsOpenImmersion (genericFibreRestrict R K (f i) ((V i).ι ≫ f i) ⟨(V i).ι, rfl⟩).1 :=
       IsOpenImmersion.of_comp _ (pullback.fst (f i) (specGenericFibreInclusion R K))
     apply isIso_of_isOpenImmersion_of_opensRange_eq_top
     refine eq_top_iff.mpr fun z _ => ?_
@@ -1421,11 +1418,11 @@ theorem solution
     rw [← Scheme.Hom.comp_apply, hr, Scheme.Hom.comp_apply, hz', hv]
   refine ⟨V, hξV, hgen, hiso, ?_⟩
   intro i j hij δ' h1 h2
-  haveI := hiso i
-  haveI := hiso j
-  haveI := he i
-  haveI := he j
-  haveI : IsSeparated (f j) := (hf j).2.1
+  have := hiso i
+  have := hiso j
+  have := he i
+  have := he j
+  have : IsSeparated (f j) := (hf j).2.1
 
   let s : pullback (schemeHomOverComp (genericFibreRestrict R K (f i) ((V i).ι ≫ f i) ⟨(V i).ι, rfl⟩) (e i)).1
       (schemeHomOverComp (genericFibreRestrict R K (f j) ((V j).ι ≫ f j) ⟨(V j).ι, rfl⟩) (e j)).1 ⟶
@@ -1448,15 +1445,15 @@ theorem solution
       rw [pullback.lift_snd, ← Category.assoc, h2, ← Category.assoc, pullback.lift_snd, Category.assoc,
         Category.assoc, genericFibreRestrict_coe_comp_fst]
 
-  haveI hδK : IsClosedImmersion (δK K gK Y f e i j) := by
-    haveI : IsClosedImmersion (δK K gK Y f e i j ≫
+  have hδK : IsClosedImmersion (δK K gK Y f e i j) := by
+    have : IsClosedImmersion (δK K gK Y f e i j ≫
         pullback.fst (pullback.fst (f i) (specGenericFibreInclusion R K) ≫ f i) (f j)) := by
       rw [δK, pullback.lift_fst]; infer_instance
     exact IsClosedImmersion.of_comp (δK K gK Y f e i j)
       (pullback.fst (pullback.fst (f i) (specGenericFibreInclusion R K) ≫ f i) (f j))
-  haveI hu : IsOpenImmersion (u K Y f i j) := by dsimp only [u]; infer_instance
+  have hu : IsOpenImmersion (u K Y f i j) := by dsimp only [u]; infer_instance
   have hpre : IsPreimmersion δ' := by
-    haveI : IsPreimmersion (δ' ≫ m) := by rw [hA, ← δK_u]; infer_instance
+    have : IsPreimmersion (δ' ≫ m) := by rw [hA, ← δK_u]; infer_instance
     exact IsPreimmersion.of_comp δ' m
 
   have hrange : Set.range δ'.base = m.base ⁻¹' Set.range (δ₀ K gK Y f e i j).base := by
@@ -1584,7 +1581,7 @@ theorem solution
   classical
 
   let F : WidePushoutShape ι ⥤ Scheme.{u} := WidePushoutShape.wideSpan W U f
-  haveI hF : ∀ {i j : WidePushoutShape ι} (a : i ⟶ j), IsOpenImmersion (F.map a) := by
+  have hF : ∀ {i j : WidePushoutShape ι} (a : i ⟶ j), IsOpenImmersion (F.map a) := by
     rintro i j ⟨⟩
     · exact inferInstanceAs (IsOpenImmersion (𝟙 _))
     · exact inferInstanceAs (IsOpenImmersion (f _))
@@ -1672,7 +1669,7 @@ variable {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
 
 theorem isOpenImmersion_specGenericFibreInclusion : IsOpenImmersion (specGenericFibreInclusion R K) := by
   obtain ⟨ϖ, hϖ⟩ := IsDiscreteValuationRing.exists_irreducible R
-  haveI : IsLocalization.Away ϖ K := by
+  have : IsLocalization.Away ϖ K := by
     refine (isLocalization_iff (Submonoid.powers ϖ) K).mpr ⟨?_, ?_, ?_⟩
     · rintro ⟨y, n, rfl⟩
       exact isUnit_iff_ne_zero.mpr
@@ -1709,20 +1706,20 @@ noncomputable def w (i : ι) : XK ⟶ Y i :=
 omit [IsDomain R] [IsDiscreteValuationRing R] [IsFractionRing R K] [Finite ι] [Nonempty ι] in
 include he in
 theorem e_w (i : ι) : (e i).1 ≫ w K gK Y f e he i = pullback.fst (f i) (specGenericFibreInclusion R K) := by
-  haveI := he i
+  have := he i
   rw [w, IsIso.hom_inv_id_assoc]
 
 omit [IsDomain R] [IsDiscreteValuationRing R] [IsFractionRing R K] [Finite ι] [Nonempty ι] in
 theorem w_f (i : ι) : w K gK Y f e he i ≫ f i = gK ≫ specGenericFibreInclusion R K := by
-  haveI := he i
+  have := he i
   rw [w, Category.assoc, pullback.condition, ← Category.assoc]
   congr 1
   rw [IsIso.inv_comp_eq]
   exact (e i).2.symm
 
 scoped instance isOpenImmersion_w (i : ι) : IsOpenImmersion (w K gK Y f e he i) := by
-  haveI := he i
-  haveI := isOpenImmersion_specGenericFibreInclusion (R := R) K
+  have := he i
+  have := isOpenImmersion_specGenericFibreInclusion (R := R) K
   dsimp only [w]
   infer_instance
 
@@ -1753,11 +1750,11 @@ theorem solution
       (∀ i, (genericFibreRestrict R K g (f i) (j i)).1 ≫ eX.1 = (e i).1) ∧
       (∀ x : ↥X, ∃ i, x ∈ Set.range (j i).1.base) := by
   classical
-  haveI hI : IsOpenImmersion (specGenericFibreInclusion R K) := isOpenImmersion_specGenericFibreInclusion K
+  have hI : IsOpenImmersion (specGenericFibreInclusion R K) := isOpenImmersion_specGenericFibreInclusion K
 
   obtain ⟨X, g', hopen, hglue, hcov, hinter, huniv⟩ :=
     AlgebraicGeometry.Scheme.exists_glue_forall_isOpenImmersion_of_forall_isOpenImmersion XK Y (w K gK Y f e he)
-  haveI := hopen
+  have := hopen
 
   obtain ⟨g, hg, -⟩ := huniv (Spec (CommRingCat.of R)) f (fun i i' => by rw [w_f, w_f])
 
@@ -1806,13 +1803,13 @@ theorem solution
     IsZariskiLocalAtSource.of_openCover (P := @LocallyOfFiniteType) 𝒰 fun i => by
       change LocallyOfFiniteType (g' i ≫ g); rw [hg]; exact (hf i).2.2.1
   have hqc : QuasiCompact g := by
-    haveI : CompactSpace ↥X := by
+    have : CompactSpace ↥X := by
       constructor
       rw [← hcov]
-      haveI := Fintype.ofFinite ι
+      have := Fintype.ofFinite ι
       refine isCompact_iUnion fun i => ?_
-      haveI := (hf i).2.2.2
-      haveI : CompactSpace ↥(Y i) := QuasiCompact.compactSpace_of_compactSpace (f i)
+      have := (hf i).2.2.2
+      have : CompactSpace ↥(Y i) := QuasiCompact.compactSpace_of_compactSpace (f i)
       exact isCompact_range (g' i).continuous
     exact (HasAffineProperty.iff_of_isAffine (P := @QuasiCompact)).mpr inferInstance
   have hsep : IsSeparated g := by
@@ -1869,8 +1866,8 @@ theorem solution
           IsClosedImmersion (pullback.lift (w K gK Y f e he a) (w K gK Y f e he b) hw : XK ⟶ pullback fa fb) := by
         intro fa fb ha hb hw
         subst ha hb
-        haveI := he a
-        haveI := he b
+        have := he a
+        have := he b
         let δ : pullback (e a).1 (e b).1 ⟶ pullback (f a) (f b) :=
           (pullback.fst (e a).1 (e b).1 ≫ (e a).1) ≫ pullback.lift (w K gK Y f e he a) (w K gK Y f e he b) hw
         have hδ : IsClosedImmersion δ := by
@@ -1980,17 +1977,17 @@ theorem solution
       LocallyOfFiniteType ((V i).ι ≫ f i) ∧ QuasiCompact ((V i).ι ≫ f i) := by
     intro i
     obtain ⟨h1, h2, h3, h4⟩ := hf i
-    haveI : IsLocallyNoetherian (Y i) := LocallyOfFiniteType.isLocallyNoetherian (f i)
-    haveI : CompactSpace ↥(Y i) := QuasiCompact.compactSpace_of_compactSpace (f i)
-    haveI : IsNoetherian (Y i) := {}
-    haveI : TopologicalSpace.NoetherianSpace ↥(V i : Scheme.{u}) :=
+    have : IsLocallyNoetherian (Y i) := LocallyOfFiniteType.isLocallyNoetherian (f i)
+    have : CompactSpace ↥(Y i) := QuasiCompact.compactSpace_of_compactSpace (f i)
+    have : IsNoetherian (Y i) := {}
+    have : TopologicalSpace.NoetherianSpace ↥(V i : Scheme.{u}) :=
       (inferInstance : TopologicalSpace.NoetherianSpace (V i : Set ↥(Y i)))
     exact ⟨inferInstance, inferInstance, inferInstance, inferInstance⟩
   have he' : ∀ i, IsIso (schemeHomOverComp
       (genericFibreRestrict R K (f i) ((V i).ι ≫ f i) ⟨(V i).ι, rfl⟩) (e i)).1 := by
     intro i
-    haveI := hiso i
-    haveI := he i
+    have := hiso i
+    have := he i
     show IsIso ((genericFibreRestrict R K (f i) ((V i).ι ≫ f i) ⟨(V i).ι, rfl⟩).1 ≫ (e i).1)
     infer_instance
   obtain ⟨X, g, eX, j, hsm, hsep, hlft, hqc, hiX, hopen, hcomp, hcov⟩ :=

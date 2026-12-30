@@ -1,27 +1,12 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.FramesGradedModule
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveTwists.FrameCompatibleExtension
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.MonoidalLocalization
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.TensorPower
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionsTensorBasic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.ProjPresentation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.OfModules
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Tensor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.TwistingSheaf
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SheavesOfModules.QuasicoherentTensorSectionsMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjPresentation.TensorPowerTwist
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.HomologicalAlgebra.ModuleComplexes.CohomologyOfIsomorphicComplexes
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CoherentSheaves.LocallyTrivialQuasicoherent
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.TensorPowerMonoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Hom
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Constructions
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.CechGradedModule
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveTwists.VanishingFromGradedModule
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpaceCech.SerreVanishingSaturated
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.IndependenceOfCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.TensorMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CoherentSheaves.LocallyTrivialCoherent
 section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_isFG_hom_injective_saturated_familyFramesGradedModule_of_isFinite
@@ -158,7 +143,7 @@ theorem proj_basicOpen_awayToSection_ratio (N : ℕ) (j i : Fin (N + 1)) :
       (ProjectiveSpectrum.Proj.awayToSection_germ 𝒜 (MvPolynomial.X j) x hxj)
     simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] at hgerm
     erw [hgerm]
-    haveI : IsLocalHom (Proj.stalkIso' 𝒜 x).toCommRingCatIso.inv.hom := isLocalHom_of_isIso _
+    have : IsLocalHom (Proj.stalkIso' 𝒜 x).toCommRingCatIso.inv.hom := isLocalHom_of_isIso _
     refine (isUnit_map_iff (Proj.stalkIso' 𝒜 x).toCommRingCatIso.inv.hom _).trans ?_
     rw [← HomogeneousLocalization.isUnit_iff_isUnit_val]
     have hval : (HomogeneousLocalization.mapId 𝒜 (Submonoid.powers_le.mpr hxj') z).val
@@ -714,8 +699,8 @@ theorem GoodAt.smul_const_uprod {z : (G k).obj (pullbackChart ι l)} (h : GoodAt
   · have h1 := (hs.monMul cc).smul (MvPolynomial.C a)
     rw [monMul_single, single_C_smul, ← Nat.cast_sum, ← Nat.cast_add] at h1
     exact h1
-  · letI := Scheme.TwoAffineOpenCover.algebraOfHom q (pullbackChart ι l)
-    haveI : IsScalarTower A Γ(P, pullbackChart ι l) ((G k).obj (pullbackChart ι l)) := (G k).isScalarTower _
+  · let := Scheme.TwoAffineOpenCover.algebraOfHom q (pullbackChart ι l)
+    have : IsScalarTower A Γ(P, pullbackChart ι l) ((G k).obj (pullbackChart ι l)) := (G k).isScalarTower _
     show a ⨳ (uprod ι l cc ⨳ g l) = _
     rw [hz, ← smul_assoc, Algebra.smul_def]
 
@@ -872,13 +857,13 @@ theorem nonempty_gens [IsFinite ι] (hc : (G 0).IsCoherent) (hq : (G 0).IsQuasic
         gf = ∑ t, (show Γ(P, pullbackChart ι l) from
           (ι.app (Proj.basicOpen (MvPolynomial.homogeneousSubmodule (Fin (r + 1)) A) (MvPolynomial.X l))).hom (c t)) * β t := by
     intro l
-    letI alg : Algebra
+    let alg : Algebra
         Γ(Proj (MvPolynomial.homogeneousSubmodule (Fin (r + 1)) A),
           Proj.basicOpen (MvPolynomial.homogeneousSubmodule (Fin (r + 1)) A) (MvPolynomial.X l : MvPolynomial (Fin (r + 1)) A))
         Γ(P, pullbackChart ι l) :=
       (ι.app (Proj.basicOpen (MvPolynomial.homogeneousSubmodule (Fin (r + 1)) A)
         (MvPolynomial.X l : MvPolynomial (Fin (r + 1)) A))).hom.toAlgebra
-    haveI hfin : Module.Finite
+    have hfin : Module.Finite
         Γ(Proj (MvPolynomial.homogeneousSubmodule (Fin (r + 1)) A),
           Proj.basicOpen (MvPolynomial.homogeneousSubmodule (Fin (r + 1)) A) (MvPolynomial.X l : MvPolynomial (Fin (r + 1)) A))
         Γ(P, pullbackChart ι l) :=
@@ -898,7 +883,7 @@ theorem nonempty_gens [IsFinite ι] (hc : (G 0).IsCoherent) (hq : (G 0).IsQuasic
   have hw : ∀ l : Fin (r + 1), ∃ (n : ℕ) (w : Fin n → (G 0).obj (pullbackChart ι l)),
       Submodule.span Γ(P, pullbackChart ι l) (Set.range w) = ⊤ := by
     intro l
-    haveI : Module.Finite Γ(P, pullbackChart ι l) ((G 0).obj (pullbackChart ι l)) := hc (framesChart ι l)
+    have : Module.Finite Γ(P, pullbackChart ι l) ((G 0).obj (pullbackChart ι l)) := hc (framesChart ι l)
     exact Module.Finite.exists_fin
   choose T β hβ using hβ
   choose n w hw using hw
@@ -1074,7 +1059,7 @@ def μ (W : X.Opens) : (Mid 𝓕 d (f := f) (𝓛 := 𝓛)).obj W →ₗ[A] (Sh 
   toFun t := TensorProduct.lift (Scheme.Modules.tensorSectionsBilin 𝓕 (𝓛.tensorPow d) W) t
   map_add' t t' := map_add _ t t'
   map_smul' r t := by
-    letI := Scheme.TwoAffineOpenCover.algebraOfHom f W
+    let := Scheme.TwoAffineOpenCover.algebraOfHom f W
     show TensorProduct.lift (Scheme.Modules.tensorSectionsBilin 𝓕 (𝓛.tensorPow d) W) (algebraMap A Γ(X, W) r • t)
       = algebraMap A Γ(X, W) r • TensorProduct.lift (Scheme.Modules.tensorSectionsBilin 𝓕 (𝓛.tensorPow d) W) t
     exact LinearMap.map_smul _ _ _
@@ -1129,7 +1114,7 @@ def ν (W : X.Opens) : (Mid 𝓕 d (f := f) (𝓛 := 𝓛)).obj W →ₗ[A] (Tw 
   toFun t := TensorProduct.map (LinearMap.id : Γ(𝓕, W) →ₗ[Γ(X, W)] Γ(𝓕, W)) (e 𝔓 d W) t
   map_add' t t' := map_add _ t t'
   map_smul' r t := by
-    letI := Scheme.TwoAffineOpenCover.algebraOfHom f W
+    let := Scheme.TwoAffineOpenCover.algebraOfHom f W
     show TensorProduct.map (LinearMap.id : Γ(𝓕, W) →ₗ[Γ(X, W)] Γ(𝓕, W)) (e 𝔓 d W) (algebraMap A Γ(X, W) r • t)
       = algebraMap A Γ(X, W) r • TensorProduct.map (LinearMap.id : Γ(𝓕, W) →ₗ[Γ(X, W)] Γ(𝓕, W)) (e 𝔓 d W) t
     exact LinearMap.map_smul _ _ _
@@ -1329,7 +1314,7 @@ theorem solution
     ∃ m₀ : ℕ, ∀ m : ℕ, m₀ ≤ m → ∀ (𝒲 : X.OrderedAffineCover) (i : ℕ),
       Subsingleton ((OModulePresheaf.ofModules f (𝓕 ⊗ 𝓛.tensorPow m)).HSucc 𝒲 i) := by
   classical
-  haveI := hfin
+  have := hfin
 
   obtain ⟨D, hD, h, hinj, hsat⟩ :=
     AlgebraicGeometry.OModulePresheaf.exists_isFG_hom_injective_saturated_familyFramesGradedModule_of_isFinite

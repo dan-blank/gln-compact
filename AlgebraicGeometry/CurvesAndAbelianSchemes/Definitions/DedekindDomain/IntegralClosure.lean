@@ -1,4 +1,3 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CommutativeAlgebra.LocalizationBaseChange
 
 section
@@ -53,7 +52,7 @@ lemma mk_count_factors_map
       rw [hw, Associates.factors_self this, Associates.count_some this]
       simp only [Multiset.nodup_singleton, Multiset.mem_singleton, Multiset.count_eq_one_of_mem,
         mul_one]
-      rw [count_associates_factors_eq hp_bot' w.2 w.3,
+      rw [Ideal.count_associates_factors_eq hp_bot' w.2 w.3,
         Ideal.IsDedekindDomain.ramificationIdx'_eq_normalizedFactors_count hp_bot' w.2 w.3]
     · have : (Associates.mk (under A w).asIdeal).count (Associates.mk p).factors = 0 :=
         Associates.count_eq_zero_of_ne (associates_irreducible _)
@@ -83,7 +82,7 @@ lemma intValuation_comap (hAB : Function.Injective (algebraMap A B))
   · simpa [hx]
   simp only [intValuation, Valuation.coe_mk, MonoidWithZeroHom.coe_mk, ZeroHom.coe_mk]
   change (ite _ _ _) ^ _ = ite _ _ _
-  rw [map_eq_zero_iff _ hAB, if_neg hx, if_neg hx, ← Set.image_singleton, ← Ideal.map_span,
+  rw [map_eq_zero_iff _ hAB, ite_eq_right hx, ite_eq_right hx, ← Set.image_singleton, ← Ideal.map_span,
     mk_count_factors_map _ _ hAB, mul_comm, WithZero.exp, WithZero.exp]
   simp
 
@@ -110,15 +109,15 @@ omit [IsIntegralClosure B A L] [IsFractionRing B L] in
 
 theorem Extension.finite (v : HeightOneSpectrum A) : Finite (v.Extension B) := by
   have := isTorsionFree A K L B
-  rw [Extension, ← Set.coe_setOf]
+  rw [Extension, ← Set.coe_ofPred]
   rw [@Set.finite_coe_iff]
   have := primesOver_finite v.asIdeal B
   refine Set.Finite.of_finite_image (f := HeightOneSpectrum.asIdeal) ?_ ?_
   · refine Set.Finite.subset this ?_
-    simp only [Set.subset_def, Set.mem_image, Set.mem_setOf_eq, forall_exists_index, and_imp,
+    simp only [Set.subset_def, Set.mem_image, Set.mem_ofPred_eq, forall_exists_index, and_imp,
       forall_apply_eq_imp_iff₂]
     rintro w rfl
-    simp only [Ideal.primesOver, Set.mem_setOf_eq, isPrime, true_and]
+    simp only [Ideal.primesOver, Set.mem_ofPred_eq, isPrime, true_and]
     constructor
     simp [Ideal.under_def, under]
   · intro x hx y hy hxy
@@ -203,7 +202,7 @@ lemma LinearEquivTensorProduct_symm_one_tmul (b : B) :
   have : (SemilinearEquivClass.semilinearEquiv (Localization.algEquiv (nonZeroDivisors A) K)).symm
       1 = 1 :=
     map_one (Localization.algEquiv (nonZeroDivisors A) K).symm
-  simp [LinearEquivTensorProduct, this]
+  simp [LinearEquivTensorProduct]
 
 lemma LinearEquivTensorProduct_symm_tmul (k : K) (b : B) :
     (LinearEquivTensorProduct A K L B).symm (k ⊗ₜ b) =

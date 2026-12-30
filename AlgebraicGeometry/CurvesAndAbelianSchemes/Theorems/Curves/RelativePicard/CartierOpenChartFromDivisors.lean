@@ -1,58 +1,11 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.AlgebraicallyTrivial
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.ThetaBundle
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Schemes.SmoothProperCurveFiniteMap
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoAffineOpenCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicGeometry.TwoChartCechSections
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CartierDivisors.RelativeEffective
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CartierDivisors.TwistModule
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.IdealSheafModule
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.Monoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.RigidifiedLineBundle
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackMonoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.IdealSheafModuleMaps
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.Rigidification
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RelativePicard.CartierDivisorUniqueness
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RelativePicard.FibreH0RankOne
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.TwoAffineOpenCover.CohomologyOfIso
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RelativePicard.SectionTwistBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleIdealSheaves.PullbackComparison
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleIdealSheaves.SectionKernelInvertible
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleIdealSheaves.Power
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleIdealSheaves.InverseModuleInvertible
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleIdealSheaves.ModuleInvertible
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RelativeCartierDivisors.IdealInvertible
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.Tensor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.Dual
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleIdealSheaves.InverseModuleProduct
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheaf.RigidifyPullbackTensor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RelativeCartierDivisors.TwistBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IdealSheaves.ComapProduct
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.PullbackDual
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.OfModules
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.TwoAffineOpenCover.CechBaseChangeLocallyTrivial
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechFiniteness.LocallyTrivial
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechFiniteness.TwoAffineCover
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Modules.ResidueSurjectiveLocusOpen
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RelativePicard.FibreCohomologyPullback
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.TwoAffineOpenCover.AffineOpenPullbackSquare
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.TwoAffineOpenCover.SectionsFiniteGeneration
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothProperCurve.FiniteMapBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RelativePicard.VanishingH1ResidueField
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.SubfunctorRepresentability
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Subpresheaf
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.OverTotalPresheaf
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RelativePicard.FibreCohomologyFieldExtension
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CartierDivisors.Functor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RelativeCartierDivisors.TwistAlgebraicallyEquivalentZero
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RelativePicard.CartierDivisorFromVanishingH1
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RelativeCartierDivisors.SumOfDivisors
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RelativeCartierDivisors.UniversalProper
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RelativeCartierDivisors.UniversalDivisorExists
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RelativeCartierDivisors.TwistInvertibleRigidified
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleIdealSheaves.Cancellation
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothProperCurve.FiniteSetInAffineOpen
 section
 
@@ -367,7 +320,7 @@ theorem divisor_eq_pullbackAlong_of_twist_iso
     rintro _ ⟨y, rfl⟩
     have key := hUmax (T'.residueField y) (T'.fromSpecResidueField y ≫ ψ1) (fun 𝒲 => by
       obtain ⟨𝒱, -, ⟨e1⟩⟩ := fibre_transport_to_t' R c ε (g + e) Dγ t ψ1 L (T'.fromSpecResidueField y) 𝒲
-      haveI := h1' _ (T'.fromSpecResidueField y) 𝒱
+      have := h1' _ (T'.fromSpecResidueField y) 𝒱
       exact e1.symm.toEquiv.subsingleton)
     refine key ⟨IsLocalRing.closedPoint (T'.residueField y), ?_⟩
     rw [Scheme.Hom.comp_apply, Scheme.fromSpecResidueField_apply]
@@ -569,7 +522,7 @@ theorem iff_pair (𝔭 : PrimeSpectrum A) :
     Scheme.TwoAffineOpenCover.exists_cech_sectionsOf_baseChange_equiv_of_locallyTrivial 𝒱 c M hM.1 𝔭.asIdeal.ResidueField
   have e1 : Subsingleton ((𝒱.pullback c 𝔭.asIdeal.ResidueField).sectionsOf (pullback.snd c (Scheme.TwoAffineOpenCover.specMap A 𝔭.asIdeal.ResidueField)) ((Scheme.Modules.pullback (pullback.fst c (Scheme.TwoAffineOpenCover.specMap A 𝔭.asIdeal.ResidueField))).obj M)).H1 ↔ Subsingleton (𝔭.asIdeal.ResidueField ⊗[A] (𝒱.sectionsOf c M).H1) :=
     eH1.toEquiv.subsingleton_congr
-  haveI := finite_H1 c 𝒱 M hM
+  have := finite_H1 c 𝒱 M hM
   refine ⟨e1.trans (surjective_baseChange_iff _ _).symm, e1.trans ?_⟩
   rw [Module.mem_support_iff_nontrivial_residueField_tensorProduct, not_nontrivial_iff_subsingleton]
 
@@ -577,7 +530,7 @@ include hM in
 theorem isOpen :
     IsOpen {𝔭 : PrimeSpectrum A | Subsingleton
       ((𝒱.pullback c 𝔭.asIdeal.ResidueField).sectionsOf (pullback.snd c (Scheme.TwoAffineOpenCover.specMap A 𝔭.asIdeal.ResidueField)) ((Scheme.Modules.pullback (pullback.fst c (Scheme.TwoAffineOpenCover.specMap A 𝔭.asIdeal.ResidueField))).obj M)).H1} := by
-  haveI := finite_H1 c 𝒱 M hM
+  have := finite_H1 c 𝒱 M hM
   have h : {𝔭 : PrimeSpectrum A | Subsingleton ((𝒱.pullback c 𝔭.asIdeal.ResidueField).sectionsOf (pullback.snd c (Scheme.TwoAffineOpenCover.specMap A 𝔭.asIdeal.ResidueField)) ((Scheme.Modules.pullback (pullback.fst c (Scheme.TwoAffineOpenCover.specMap A 𝔭.asIdeal.ResidueField))).obj M)).H1} =
       {𝔭 : PrimeSpectrum A | Function.Surjective ((𝒱.sectionsOf c M).cechDiff.baseChange 𝔭.asIdeal.ResidueField)} := by
     ext 𝔭
@@ -679,7 +632,7 @@ theorem toK4
   have hs : (s₀ ≫ j).base (IsLocalRing.closedPoint κ) = j.base 𝔭 := by
     change j.base (s₀.base (IsLocalRing.closedPoint κ)) = j.base 𝔭
     rw [specMap_residueField_base]
-  haveI := hU κ (s₀ ≫ j) hs 𝒲
+  have := hU κ (s₀ ≫ j) hs 𝒲
   exact e1.toEquiv.subsingleton
 
 theorem main
@@ -698,11 +651,11 @@ theorem main
 
   obtain ⟨W, hW, hxW, -⟩ := TopologicalSpace.Opens.isBasis_iff_nbhd.mp T.isBasis_affineOpens
     (show x ∈ (⊤ : T.Opens) from trivial)
-  letI := Scheme.TwoAffineOpenCover.algebraOfHom t W
-  haveI : Algebra.FiniteType R Γ(T, W) := Scheme.TwoAffineOpenCover.finiteType_algebraOfHom t W hW
-  haveI : IsNoetherianRing Γ(T, W) := Algebra.FiniteType.isNoetherianRing R _
+  let := Scheme.TwoAffineOpenCover.algebraOfHom t W
+  have : Algebra.FiniteType R Γ(T, W) := Scheme.TwoAffineOpenCover.finiteType_algebraOfHom t W hW
+  have : IsNoetherianRing Γ(T, W) := Algebra.FiniteType.isNoetherianRing R _
   obtain ⟨g', hcart, -⟩ := Scheme.TwoAffineOpenCover.exists_isPullback_snd_specMap_algebraOfHom c t W hW
-  haveI : IsOpenImmersion hW.fromSpec := hW.isOpenImmersion_fromSpec
+  have : IsOpenImmersion hW.fromSpec := hW.isOpenImmersion_fromSpec
 
   obtain ⟨𝔉, -⟩ := h𝔉 0
   obtain ⟨𝔉A, -, -, -, -⟩ := 𝔉.exists_baseChange Γ(T, W)
@@ -854,7 +807,7 @@ theorem chart_of_point
     rw [hφbar, Ideal.Quotient.lift_mk] at ha
     exact Ideal.Quotient.eq_zero_iff_mem.mpr (hker ▸ (RingHom.mem_ker.mpr ha))
   set ψ : K₀ →+* k := IsFractionRing.lift (A := A ⧸ 𝔭.asIdeal) (K := K₀) (g := φbar) hinj with hψ
-  letI : Algebra K₀ k := ψ.toAlgebra
+  let : Algebra K₀ k := ψ.toAlgebra
   have hφfac : φ = CommRingCat.ofHom ((algebraMap K₀ k).comp (algebraMap A K₀)) := by
     ext a
     show φ.hom a = ψ ((algebraMap A K₀) a)
@@ -868,7 +821,7 @@ theorem chart_of_point
       Subsingleton (𝒲.sectionsOf (fibreAt c t (Scheme.TwoAffineOpenCover.specMap K₀ k ≫ s₁))
         (fibreModule c t (Scheme.TwoAffineOpenCover.specMap K₀ k ≫ s₁) M)).H1 := by
     rw [← h]; exact hvan
-  haveI h₁ : Subsingleton (𝒲₁.sectionsOf (fibreAt c t s₁) (fibreModule c t s₁ M)).H1 := hiff.mp (hvan' 𝒲')
+  have h₁ : Subsingleton (𝒲₁.sectionsOf (fibreAt c t s₁) (fibreModule c t s₁ M)).H1 := hiff.mp (hvan' 𝒲')
   exact l₁.toEquiv.subsingleton
 
 theorem main
@@ -897,9 +850,9 @@ theorem main
 
     obtain ⟨W, hW, hxW, -⟩ := TopologicalSpace.Opens.isBasis_iff_nbhd.mp T.isBasis_affineOpens
       (show x ∈ (⊤ : T.Opens) from trivial)
-    letI := Scheme.TwoAffineOpenCover.algebraOfHom t W
+    let := Scheme.TwoAffineOpenCover.algebraOfHom t W
     obtain ⟨g', hcart, -⟩ := Scheme.TwoAffineOpenCover.exists_isPullback_snd_specMap_algebraOfHom c t W hW
-    haveI : IsOpenImmersion hW.fromSpec := hW.isOpenImmersion_fromSpec
+    have : IsOpenImmersion hW.fromSpec := hW.isOpenImmersion_fromSpec
 
     obtain ⟨𝔉, -⟩ := h𝔉 0
     obtain ⟨𝔉A, -, -, -, -⟩ := 𝔉.exists_baseChange Γ(T, W)
@@ -1137,7 +1090,7 @@ theorem forall_subsingleton_H1_pullbackAlong
     (𝒲 : (pullback (pullback.snd c t') s').TwoAffineOpenCover) :
     Subsingleton (𝒲.sectionsOf (fibreAt c t' s') (fibreModule c t' s' (Mγ R c ε n Dγ t' (L.pullbackAlong ψ)))).H1 := by
   obtain ⟨𝒱, ⟨e1⟩⟩ := fibre_transport_to_t R c ε n Dγ t t' ψ L s' 𝒲
-  haveI := h 𝒱
+  have := h 𝒱
   exact e1.symm.toEquiv.subsingleton
 
 theorem forall_subsingleton_H1_of_pullbackAlong
@@ -1146,7 +1099,7 @@ theorem forall_subsingleton_H1_of_pullbackAlong
     (𝒲 : (pullback (pullback.snd c t) (s' ≫ ψ.1)).TwoAffineOpenCover) :
     Subsingleton (𝒲.sectionsOf (fibreAt c t (s' ≫ ψ.1)) (fibreModule c t (s' ≫ ψ.1) (Mγ R c ε n Dγ t L))).H1 := by
   obtain ⟨𝒱, ⟨e1⟩⟩ := fibre_transport_to_t' R c ε n Dγ t t' ψ L s' 𝒲
-  haveI := h 𝒱
+  have := h 𝒱
   exact e1.symm.toEquiv.subsingleton
 
 end Transport
@@ -1164,7 +1117,7 @@ theorem forall_subsingleton_H1_of_iso {T : Scheme.{u}} (t : T ⟶ Spec (CommRing
     (Scheme.Modules.pullback _).mapIso i ≪≫ ((Scheme.Modules.pullbackId _).app _).symm
   obtain ⟨𝒱, -, -, -, ⟨h1⟩⟩ := Scheme.TwoAffineOpenCover.exists_linearEquiv_sectionsOf_of_iso
     (fibreAt c t s) (fibreAt c t s) (Iso.refl _) (Category.id_comp _) 𝒲 _ _ e
-  haveI := h 𝒱
+  have := h 𝒱
   exact h1.symm.toEquiv.subsingleton
 
 section Chart
@@ -1439,7 +1392,7 @@ theorem solution
 
   obtain ⟨𝔉, -⟩ := h𝔉 0
   obtain ⟨Y, y, 𝒟, hU⟩ := RelEffCartierDiv.exists_isUniversal c 𝔉.exists_isAffineOpen_le_preimage_of_finset g
-  haveI : IsProper y := hU.isProper
+  have : IsProper y := hU.isProper
 
   obtain ⟨DY, hDY⟩ := RelEffCartierDiv.exists_I_eq_mul 𝒟 (Dγ.pullbackAlong y (Category.comp_id y))
 
@@ -1459,7 +1412,7 @@ theorem solution
   obtain ⟨t, ⟨ξ, hξ⟩⟩ := a
   obtain ⟨L, rfl⟩ := Quotient.exists_rep ξ
   change FibrewiseAlgEquivZero L at hξ
-  haveI : LocallyOfFiniteType t := hx
+  have : LocallyOfFiniteType t := hx
   change ∃ (U : T.Opens) (φ : (↑U : Scheme.{u}) ⟶ UY), _ ∧
     uliftYoneda.{u + 1}.map φ ≫ _ = uliftYoneda.{u + 1}.map U.ι ≫ uliftYonedaEquiv.symm (pointElem R c ε t L hξ) ∧ _
 
@@ -1472,7 +1425,7 @@ theorem solution
     exact clause_i R c ε h𝔉 g e Dγ hχ y 𝒟 hU DY hDY UY hUY t L hξ U hUiff D D₀ hD hDL L' (Quotient.exact hL') k s
   · exact comp_chartMap_eq_comp_pointElem R c ε h𝔉 g e Dγ hχ y 𝒟 hU DY hDY UY hUY t L hξ U hUiff D D₀ hD hDL
   · intro T' ψ φ' hlft hφ'
-    haveI := hlft
+    have := hlft
     exact exists_factor_through_open_chart R c ε h𝔉 g e Dγ hχ y 𝒟 hU DY hDY UY hUY t L hξ U hUiff D D₀ hD hDL ψ φ' hφ'
 end
 end S_AlgebraicGeometry_RelPicard_exists_openChart_relSubPicPresheaf_algEquivZeroCut_of_relEffCartierDiv

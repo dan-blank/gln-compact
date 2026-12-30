@@ -1,4 +1,3 @@
-import Mathlib
 import ForMathlib.Compatibility.Declarations
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GroupScheme.HopfKernel
 
@@ -155,7 +154,7 @@ theorem map_antipode (π : A →ₐc[R] B) (a : A) : π (antipode R a) = antipod
   have hfh : f * h = 1 := by
     refine WithConv.ext (LinearMap.ext fun x => ?_)
     rw [(ℛ R x).convMul_apply, LinearMap.convOne_def]
-    simp only [f, h, WithConv.ofConv_toConv, LinearMap.comp_apply]
+    simp only [f, h, LinearMap.comp_apply]
     have : ∑ i ∈ (ℛ R x).index, (π : A →ₐc[R] B).toLinearMap (antipode R ((ℛ R x).left i))
           * (π : A →ₐc[R] B).toLinearMap ((ℛ R x).right i)
         = π (∑ i ∈ (ℛ R x).index, antipode R ((ℛ R x).left i) * (ℛ R x).right i) := by
@@ -165,7 +164,7 @@ theorem map_antipode (π : A →ₐc[R] B) (a : A) : π (antipode R a) = antipod
   have hhg : h * g = 1 := by
     refine WithConv.ext (LinearMap.ext fun x => ?_)
     rw [(ℛ R x).convMul_apply, LinearMap.convOne_def]
-    simp only [g, h, WithConv.ofConv_toConv, LinearMap.comp_apply]
+    simp only [g, h, LinearMap.comp_apply]
     have := sum_mul_antipode_eq_algebraMap_counit (reprMap π (ℛ R x))
     simp only [reprMap] at this
     have e : ∀ i, (π : A →ₐc[R] B).toLinearMap ((ℛ R x).left i) * antipode R ((π : A →ₐc[R] B).toLinearMap ((ℛ R x).right i))
@@ -174,7 +173,7 @@ theorem map_antipode (π : A →ₐc[R] B) (a : A) : π (antipode R a) = antipod
     rfl
   have := left_inv_eq_right_inv hfh hhg
   have := congr((WithConv.ofConv $this) a)
-  simp only [f, g, WithConv.ofConv_toConv, LinearMap.comp_apply] at this
+  simp only [f, g, LinearMap.comp_apply] at this
   exact this
 
 end MapAntipode

@@ -1,6 +1,3 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.OrderedAffineCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.InternalHom
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.QuasicoherentPresheaves.SeparatedOnBasicOpens
 section
@@ -417,7 +414,7 @@ theorem glueFun_smul (W : V.affineOpens) (a : Γ(V, W.1)) (x : F.obj W.1) :
 
 theorem glueFun_smul_base (W : V.affineOpens) (r : R) (x : F.obj W.1) :
     glueFun c hc hGq W (r • x) = r • glueFun c hc hGq W x := by
-  letI := Scheme.TwoAffineOpenCover.algebraOfHom π W.1
+  let := Scheme.TwoAffineOpenCover.algebraOfHom π W.1
   rw [← algebraMap_smul (A := Γ(V, W.1)) r x, glueFun_smul, algebraMap_smul]
 
 def glueLin (W : V.affineOpens) : F.obj W.1 →ₗ[R] G.obj W.1 where

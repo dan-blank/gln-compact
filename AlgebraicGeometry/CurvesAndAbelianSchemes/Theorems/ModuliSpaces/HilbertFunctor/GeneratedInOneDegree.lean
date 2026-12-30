@@ -1,7 +1,4 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.HilbertFunctor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.ModuliSpaces.HilbertFunctor.GradedPieceBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_HilbertFunctor_Point_I_eq_span_of_forall_finrank_piece_succ_le
 
@@ -41,7 +38,7 @@ theorem subsingleton_of_finrank_fiber_eq_zero (K : Type) [AddCommGroup K] [Modul
     intro 𝔪 h𝔪
     let p : PrimeSpectrum A := ⟨𝔪, h𝔪.isPrime⟩
     let κ := p.asIdeal.ResidueField
-    haveI : Module.Finite κ (κ ⊗[A] K) := Module.Finite.base_change A κ K
+    have : Module.Finite κ (κ ⊗[A] K) := Module.Finite.base_change A κ K
     have hsub : Subsingleton (κ ⊗[A] K) :=
       (subsingleton_iff_forall_eq 0).mpr (finrank_zero_iff_forall_zero.mp (hK p))
 
@@ -84,7 +81,7 @@ variable {n : ℕ}
 theorem finite_homogeneousSubmodule (R : Type) [CommRing R] (d : ℕ) :
     Module.Finite R ↥(homogeneousSubmodule (Fin (n + 1)) R d) := by
   rw [MvPolynomial.homogeneousSubmodule_eq_finsupp_supported]
-  haveI : Finite {x : Fin (n + 1) →₀ ℕ | x.degree = d} :=
+  have : Finite {x : Fin (n + 1) →₀ ℕ | x.degree = d} :=
     ((Finsupp.finite_of_degree_le d).subset fun x (hx : x.degree = d) => le_of_eq hx).to_subtype
   exact Module.Finite.of_basis (MvPolynomial.basisRestrictSupport R {x : Fin (n + 1) →₀ ℕ | x.degree = d})
 
@@ -95,7 +92,7 @@ theorem free_homogeneousSubmodule (R : Type) [CommRing R] (d : ℕ) :
 
 private theorem _root_.HilbertPointGeneratedInOneDegree.finite_piece (R : Type) [CommRing R] (J : Ideal (MvPolynomial (Fin (n + 1)) R)) (d : ℕ) :
     Module.Finite R (piece J d) := by
-  haveI := finite_homogeneousSubmodule (n := n) R d
+  have := finite_homogeneousSubmodule (n := n) R d
   exact Module.Finite.quotient R _
 
 p2m_export "HilbertPointGeneratedInOneDegree" "finite_piece"
@@ -113,7 +110,7 @@ theorem natCard_degree_eq (d : ℕ) : Nat.card {s : Fin (n + 1) →₀ ℕ // s.
         rw [Multiset.toFinsupp_toMultiset] at h1
         rw [Finsupp.degree_apply]
         have h2 : (t : Multiset (Fin (n + 1))).card = d := t.2
-        simpa [Finsupp.sum, h2] using h1.symm⟩
+        simp [Finsupp.sum, h2]⟩
       left_inv := fun s => by
         apply Subtype.ext
         simp
@@ -194,34 +191,34 @@ theorem finrank_fiber_Q₁_le (p : PrimeSpectrum A) :
   · rintro _ ⟨q, hq, rfl⟩
     exact hq.2.map _
   · rw [← e₀.finrank_eq]
-    haveI := P.finite_piece e
-    haveI := P.projective_piece e
-    haveI : Module.Finite A (piece (J' h P e) e) := Module.Finite.equiv (pieceJ'Equiv h P e).symm
-    haveI : Module.Projective A (piece (J' h P e) e) := Module.Projective.of_equiv (pieceJ'Equiv h P e).symm
+    have := P.finite_piece e
+    have := P.projective_piece e
+    have : Module.Finite A (piece (J' h P e) e) := Module.Finite.equiv (pieceJ'Equiv h P e).symm
+    have : Module.Projective A (piece (J' h P e) e) := Module.Projective.of_equiv (pieceJ'Equiv h P e).symm
     rw [← P.rankAtStalk_piece e p, ← congrFun (Module.rankAtStalk_eq_of_equiv (pieceJ'Equiv h P e)) p,
       Module.rankAtStalk_eq]
 
 include hm in
 
 theorem ker_π_eq_bot : LinearMap.ker (π h P e) = ⊥ := by
-  haveI := P.projective_piece (e + 1)
-  haveI := P.finite_piece (e + 1)
-  haveI : Module.Finite A (piece (J' h P e) (e + 1)) := finite_piece A _ _
+  have := P.projective_piece (e + 1)
+  have := P.finite_piece (e + 1)
+  have : Module.Finite A (piece (J' h P e) (e + 1)) := finite_piece A _ _
   obtain ⟨E, hE⟩ := exists_equiv_prod_ker (π h P e) (π_surjective h P e)
-  haveI : Module.Finite A (LinearMap.ker (π h P e)) :=
+  have : Module.Finite A (LinearMap.ker (π h P e)) :=
     Module.Finite.of_surjective ((LinearMap.snd A _ _).comp E.toLinearMap) fun k => ⟨E.symm (0, k), by simp⟩
   have exists_place_above₆ : ∀ p : PrimeSpectrum A,
       Module.finrank p.asIdeal.ResidueField (p.asIdeal.ResidueField ⊗[A] LinearMap.ker (π h P e)) = 0 := by
     intro p
-    haveI : Module.Finite p.asIdeal.ResidueField (p.asIdeal.ResidueField ⊗[A] piece (J' h P e) (e + 1)) :=
+    have : Module.Finite p.asIdeal.ResidueField (p.asIdeal.ResidueField ⊗[A] piece (J' h P e) (e + 1)) :=
       Module.Finite.base_change A _ _
-    haveI : Module.Finite p.asIdeal.ResidueField (p.asIdeal.ResidueField ⊗[A] piece P.I (e + 1)) :=
+    have : Module.Finite p.asIdeal.ResidueField (p.asIdeal.ResidueField ⊗[A] piece P.I (e + 1)) :=
       Module.Finite.base_change A _ _
-    haveI : Module.Finite p.asIdeal.ResidueField (p.asIdeal.ResidueField ⊗[A] LinearMap.ker (π h P e)) :=
+    have : Module.Finite p.asIdeal.ResidueField (p.asIdeal.ResidueField ⊗[A] LinearMap.ker (π h P e)) :=
       Module.Finite.base_change A _ _
-    haveI : Module.Free p.asIdeal.ResidueField (p.asIdeal.ResidueField ⊗[A] piece P.I (e + 1)) :=
+    have : Module.Free p.asIdeal.ResidueField (p.asIdeal.ResidueField ⊗[A] piece P.I (e + 1)) :=
       Module.Free.of_divisionRing _ _
-    haveI : Module.Free p.asIdeal.ResidueField (p.asIdeal.ResidueField ⊗[A] LinearMap.ker (π h P e)) :=
+    have : Module.Free p.asIdeal.ResidueField (p.asIdeal.ResidueField ⊗[A] LinearMap.ker (π h P e)) :=
       Module.Free.of_divisionRing _ _
     have hsum : Module.finrank p.asIdeal.ResidueField (p.asIdeal.ResidueField ⊗[A] piece (J' h P e) (e + 1)) =
         Module.finrank p.asIdeal.ResidueField (p.asIdeal.ResidueField ⊗[A] piece P.I (e + 1)) +
@@ -256,17 +253,17 @@ variable {A : Type} [CommRing A] [Nontrivial A] (h : ℕ → ℕ) (P : Point A n
 
 include hd in
 theorem eq_zero_of_mem_of_lt (q : MvPolynomial (Fin (n + 1)) A) (hqI : q ∈ P.I) (hq : q.IsHomogeneous d) : q = 0 := by
-  haveI := P.projective_piece d
-  haveI := P.finite_piece d
-  haveI := finite_homogeneousSubmodule (n := n) A d
-  haveI := free_homogeneousSubmodule (n := n) A d
+  have := P.projective_piece d
+  have := P.finite_piece d
+  have := finite_homogeneousSubmodule (n := n) A d
+  have := free_homogeneousSubmodule (n := n) A d
   let Kd : Submodule A ↥(homogeneousSubmodule (Fin (n + 1)) A d) :=
     Submodule.comap (homogeneousSubmodule (Fin (n + 1)) A d).subtype (P.I.restrictScalars A)
   obtain ⟨E, hE⟩ := exists_equiv_prod_ker (Kd.mkQ) (Submodule.mkQ_surjective _)
 
-  haveI : Module.Finite A (LinearMap.ker Kd.mkQ) :=
+  have : Module.Finite A (LinearMap.ker Kd.mkQ) :=
     Module.Finite.of_surjective ((LinearMap.snd A _ _).comp E.toLinearMap) fun k => ⟨E.symm (0, k), by simp⟩
-  haveI : Module.Projective A (LinearMap.ker Kd.mkQ) :=
+  have : Module.Projective A (LinearMap.ker Kd.mkQ) :=
     Module.Projective.of_split (E.symm.toLinearMap.comp (LinearMap.inr A _ _))
       ((LinearMap.snd A _ _).comp E.toLinearMap) (by ext x; simp)
   have hrank : Module.rankAtStalk (R := A) (LinearMap.ker Kd.mkQ) = 0 := by
@@ -302,7 +299,7 @@ theorem solution
     (A : Type) [CommRing A] (P : Point A n h) :
     P.I = Ideal.span {p | p ∈ P.I ∧ p.IsHomogeneous m} := by
   rcases subsingleton_or_nontrivial A with hA | hA
-  · haveI : Subsingleton (MvPolynomial (Fin (n + 1)) A) := inferInstance
+  · have : Subsingleton (MvPolynomial (Fin (n + 1)) A) := inferInstance
     exact Subsingleton.elim _ _
   apply le_antisymm _ (Ideal.span_le.mpr fun _ hp => hp.1)
 

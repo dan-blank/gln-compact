@@ -1,5 +1,3 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.TateCurve.QSeries
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.TateCurve.NormTwistParameter
 
 open TateCurve NNReal

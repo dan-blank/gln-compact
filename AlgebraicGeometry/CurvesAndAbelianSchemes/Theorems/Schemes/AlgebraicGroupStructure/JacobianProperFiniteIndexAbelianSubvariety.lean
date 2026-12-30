@@ -1,15 +1,8 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawKernel
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.EndomorphismExtension
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.GroupObject
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GeometricProperties.IntegralOverAlgebraicallyClosed
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IdealSheaves.ReducedInducedSubscheme
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.AlgebraicGroupStructure.JacobianIrreducibleComponentsDisjoint
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.RelativeGroupLaw.JacobianGroupObject
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.Rigidity.JacobianProperIntegralCommutative
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmoothRelativeDimension.OfIrreducible
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_abelianSchemePropertyBundle_isClosedImmersion_finiteIndex_of_isProper
 
@@ -61,7 +54,7 @@ theorem inv_natural {T T' : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k))
     (x : SchemeHomOver t gN) :
     GoodReductionJacobian.schemeHomOverComp ψ hψ (LN.inv t x) =
       LN.inv t' (GoodReductionJacobian.schemeHomOverComp ψ hψ x) := by
-  letI := LN.pointGroup t'
+  let := LN.pointGroup t'
   have h : GoodReductionJacobian.schemeHomOverComp ψ hψ (LN.inv t x) *
       GoodReductionJacobian.schemeHomOverComp ψ hψ x = 1 := by
     show LN.mul t' _ _ = LN.one t'
@@ -107,7 +100,7 @@ theorem transl_comp (s s' : SchemeHomOver pt gN) :
   exact h
 
 scoped instance isIso_transl (s : SchemeHomOver pt gN) : IsIso (transl LN s) := by
-  letI := LN.pointGroup pt
+  let := LN.pointGroup pt
   refine ⟨⟨transl LN (LN.inv pt s), ?_, ?_⟩⟩
   · rw [transl_comp, show LN.mul pt (LN.inv pt s) s = LN.one pt from LN.inv_mul_cancel pt s,
       transl_one]
@@ -188,12 +181,12 @@ theorem irreducibleSpace_redSub {Z : Closeds N} (hZ : IsIrreducible (Z : Set N))
   have h : IsIrreducible (Set.range (redι Z)) := by rwa [range_redι]
   have e : Set.range (redι Z) ≃ₜ redSub Z :=
     ((redι Z).isEmbedding.toHomeomorph).symm
-  haveI := Subtype.irreducibleSpace h
+  have := Subtype.irreducibleSpace h
   exact e.irreducibleSpace_iff.mp inferInstance
 
 theorem isIntegral_redSub {Z : Closeds N} (hZ : IsIrreducible (Z : Set N)) :
     IsIntegral (redSub Z) := by
-  haveI := irreducibleSpace_redSub hZ
+  have := irreducibleSpace_redSub hZ
   exact isIntegral_of_irreducibleSpace_of_isReduced (redSub Z)
 
 end Component
@@ -299,12 +292,12 @@ variable [IsAlgClosed k] [LocallyOfFiniteType gN]
 
 theorem isIrreducible_range_mulMap (C₁ C₂ : Closeds N) (h₁ : IsIrreducible (C₁ : Set N))
     (h₂ : IsIrreducible (C₂ : Set N)) : IsIrreducible (Set.range (mulMap LN C₁ C₂)) := by
-  haveI : IsIntegral (redSub C₁) := isIntegral_redSub h₁
-  haveI : IsIntegral (redSub C₂) := isIntegral_redSub h₂
-  haveI : GeometricallyIntegral (redι C₁ ≫ gN) :=
+  have : IsIntegral (redSub C₁) := isIntegral_redSub h₁
+  have : IsIntegral (redSub C₂) := isIntegral_redSub h₂
+  have : GeometricallyIntegral (redι C₁ ≫ gN) :=
     AlgebraicGeometry.geometricallyIntegral_of_isAlgClosed _
-  haveI : IsLocallyNoetherian (redSub C₂) := LocallyOfFiniteType.isLocallyNoetherian (redι C₂ ≫ gN)
-  haveI : IsIntegral (pullback (redι C₁ ≫ gN) (redι C₂ ≫ gN)) := inferInstance
+  have : IsLocallyNoetherian (redSub C₂) := LocallyOfFiniteType.isLocallyNoetherian (redι C₂ ≫ gN)
+  have : IsIntegral (pullback (redι C₁ ≫ gN) (redι C₂ ≫ gN)) := inferInstance
   rw [← Set.image_univ]
   exact (IrreducibleSpace.isIrreducible_univ _).image _ (mulMap LN C₁ C₂).continuous.continuousOn
 
@@ -386,7 +379,7 @@ theorem comp_invN {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of k)} (x : Sche
   exact congrArg Subtype.val h
 
 theorem invN_invN : invN LN ≫ invN LN = 𝟙 N := by
-  letI := LN.pointGroup gN
+  let := LN.pointGroup gN
   have h := comp_invN LN (LN.inv gN RelativeGroupLaw.idPoint)
   rw [show LN.inv gN (LN.inv gN RelativeGroupLaw.idPoint) = RelativeGroupLaw.idPoint from
     inv_inv (RelativeGroupLaw.idPoint : SchemeHomOver gN gN)] at h
@@ -404,7 +397,7 @@ theorem range_ι_invN_subset : Set.range (ιA LN ≫ invN LN) ⊆ (idComp LN : S
     image_mem_irreducibleComponents h (idComp_mem LN)
   have h2 : underlyingPoint₂ (LN.one pt) ∈ h '' (idComp LN : Set N) := by
     refine ⟨underlyingPoint₂ (LN.one pt), one_mem_idComp LN, ?_⟩
-    letI := LN.pointGroup pt
+    let := LN.pointGroup pt
     show invN LN (underlyingPoint₂ (LN.one pt)) = _
     rw [inversion_underlyingPoint, show LN.inv pt (LN.one pt) = LN.one pt from inv_one]
   have h3 := eq_idComp_of_one_mem LN h1 h2
@@ -530,7 +523,7 @@ local notation "pt" => 𝟙 (Spec (CommRingCat.of k))
 
 scoped instance smooth_subvarietyMap : Smooth (fA LN) := by
   obtain ⟨g, -⟩ := GoodReductionJacobian.RelativeGroupLaw.exists_grpObj_eq (identityComponentGroupLaw LN)
-  letI : GrpObj (Over.mk (fA LN)) := g
+  let : GrpObj (Over.mk (fA LN)) := g
   exact smooth_of_grpObj (fA LN)
 
 theorem exists_isStandardSmoothOfRelativeDimension {R S : Type u} [CommRing R] [CommRing S]
@@ -547,13 +540,13 @@ theorem exists_smoothOfRelativeDimension : ∃ d : ℕ, SmoothOfRelativeDimensio
   refine ⟨d, ?_⟩
 
   have key : SmoothOfRelativeDimension d ((fA LN).resLE U V e) := by
-    haveI : IsAffine U := hU
-    haveI : IsAffine V := hV
+    have : IsAffine U := hU
+    have : IsAffine V := hV
     have hf : RingHom.Locally (RingHom.IsStandardSmoothOfRelativeDimension d)
         ((fA LN).appLE U V e).hom :=
       RingHom.locally_of RingHom.isStandardSmoothOfRelativeDimension_respectsIso _ hd
     rw [HasRingHomProperty.iff_of_isAffine (P := @SmoothOfRelativeDimension d)]
-    haveI : (RingHom.toMorphismProperty
+    have : (RingHom.toMorphismProperty
         (RingHom.Locally (RingHom.IsStandardSmoothOfRelativeDimension d))).RespectsIso :=
       RingHom.toMorphismProperty_respectsIso_iff.mp <|
         (HasRingHomProperty.isLocal_ringHomProperty (@SmoothOfRelativeDimension d)).respectsIso
@@ -594,7 +587,7 @@ local notation "pt" => 𝟙 (Spec (CommRingCat.of k))
 
 theorem exists_closedPoint_mem_irreducibleComponent {Z : Set N} (hZ : Z ∈ irreducibleComponents N) :
     ∃ s : SchemeHomOver pt gN, underlyingPoint₂ s ∈ Z := by
-  haveI : JacobsonSpace N := LocallyOfFiniteType.jacobsonSpace gN
+  have : JacobsonSpace N := LocallyOfFiniteType.jacobsonSpace gN
   obtain ⟨z, hzZ, hz⟩ := nonempty_inter_closedPoints hZ.1.nonempty
     (isClosed_of_mem_irreducibleComponents _ hZ).isLocallyClosed
   refine ⟨(pointEquivClosedPoint gN).symm ⟨z, hz⟩, ?_⟩
@@ -606,9 +599,9 @@ theorem exists_closedPoint_mem_irreducibleComponent {Z : Set N} (hZ : Z ∈ irre
 include LN in
 
 private theorem _root_.ReducedIdentityComponentTheory.finite_irreducibleComponents : (irreducibleComponents N).Finite := by
-  haveI : CompactSpace N := QuasiCompact.compactSpace_of_compactSpace gN
-  haveI : IsLocallyNoetherian N := LocallyOfFiniteType.isLocallyNoetherian gN
-  haveI : IsNoetherian N := ⟨⟩
+  have : CompactSpace N := QuasiCompact.compactSpace_of_compactSpace gN
+  have : IsLocallyNoetherian N := LocallyOfFiniteType.isLocallyNoetherian gN
+  have : IsNoetherian N := ⟨⟩
   exact TopologicalSpace.NoetherianSpace.finite_irreducibleComponents
 
 p2m_export "ReducedIdentityComponentTheory" "finite_irreducibleComponents"
@@ -616,7 +609,7 @@ p2m_export "ReducedIdentityComponentTheory" "finite_irreducibleComponents"
 theorem underlyingPoint_mul_inv_mem_idComp (x s : SchemeHomOver pt gN) {Z : Set N}
     (hZ : Z ∈ irreducibleComponents N) (hx : underlyingPoint₂ x ∈ Z) (hs : underlyingPoint₂ s ∈ Z) :
     underlyingPoint₂ (LN.mul pt (LN.inv pt s) x) ∈ (idComp LN : Set N) := by
-  letI := LN.pointGroup pt
+  let := LN.pointGroup pt
   let h : N ≃ₜ N := (transl LN (LN.inv pt s)).homeomorph
   have h1 : h '' Z ∈ irreducibleComponents N := image_mem_irreducibleComponents h hZ
   have h2 : underlyingPoint₂ (LN.one pt) ∈ h '' Z := by
@@ -635,8 +628,8 @@ theorem exists_finite_cosets :
       ∀ x : SchemeHomOver pt gN, ∃ s ∈ S, ∃ a : SchemeHomOver pt (fA LN),
         x = LN.mul pt s (NeronModelInfra.schemeHomOverComp a (ιA' LN)) := by
   classical
-  letI := LN.pointGroup pt
-  haveI : Finite (irreducibleComponents N) := (finite_irreducibleComponents LN).to_subtype
+  let := LN.pointGroup pt
+  have : Finite (irreducibleComponents N) := (finite_irreducibleComponents LN).to_subtype
 
   choose rep hrep using fun Z : irreducibleComponents N => exists_closedPoint_mem_irreducibleComponent (gN := gN) Z.2
   refine ⟨Set.range rep, Set.finite_range rep, fun x => ?_⟩

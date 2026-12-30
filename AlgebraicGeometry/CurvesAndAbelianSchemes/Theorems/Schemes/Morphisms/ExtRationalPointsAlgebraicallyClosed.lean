@@ -1,7 +1,4 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.MappingProperty
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Morphisms.ExtGeometricPointsFlat
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_SchemeHomOver_ext_of_forall_point_of_isReduced_of_isAlgClosed
 
@@ -29,7 +26,7 @@ theorem solution
     (φ ψ : SchemeHomOver gX gY)
     (h : ∀ x : SchemeHomOver (𝟙 (Spec (CommRingCat.of κ))) gX, x.1 ≫ φ.1 = x.1 ≫ ψ.1) :
     φ = ψ := by
-  haveI : Flat gX := AlgebraicGeometry.flat_of_field κ gX
+  have : Flat gX := AlgebraicGeometry.flat_of_field κ gX
   apply SchemeHomOver.ext_of_forall_algebraicClosure_point_of_isReduced_of_flat (R := κ) κ κ
     (gY := gX) (gX := gY) φ ψ
   intro x

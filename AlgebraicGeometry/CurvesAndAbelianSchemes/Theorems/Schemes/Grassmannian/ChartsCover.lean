@@ -41,8 +41,8 @@ theorem cover (hg : Submodule.span R (Set.range g) = ⊤) (N : Module.Grassmanni
   rw [span_mkQ_tmul_eq_top g hg] at hsp
 
   let b : Module.Basis κ K ((K ⊗[R] M) ⧸ N.toSubmodule) := Module.Basis.mk hli (by rw [hsp])
-  haveI : Finite κ := Module.Finite.finite_basis b
-  letI : Fintype κ := Fintype.ofFinite κ
+  have : Finite κ := Module.Finite.finite_basis b
+  let : Fintype κ := Fintype.ofFinite κ
   have hcard : Fintype.card κ = k := by
     rw [← finrank_quotient_eq N, Module.finrank_eq_card_basis b]
   let e : κ ≃ Fin k := Fintype.equivFinOfCardEq hcard

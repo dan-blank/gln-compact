@@ -1,17 +1,7 @@
-import Mathlib
-import ForMathlib.Compatibility.MemLp
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Cyclotomic.OneSubRootPowUnit
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Cyclotomic.FiniteEtaleAdjoinRoot
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ThetaGroups.AdaptedFrame
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Basic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PolarisedAbelianScheme.ExistsPullbackUniverse
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisedAbelianScheme
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PolarisedDescent.FaithfullyFlatDescent
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Descent.FaithfullyFlatMorphismDescent
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PolarisedAbelianScheme.PullbackComposition
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PolarisedAbelianScheme.PullbackRespectsIso
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PolarisedAbelianScheme.PullbackIdentity
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PolarisedAbelianScheme.PullbackCancel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Quotients.GaloisDescentQuotient
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PolarisedDescent.EtaleLocalPropertyIsoInvariant
@@ -42,8 +32,8 @@ theorem natCast_ne_zero_S0 (m : ℕ) (hm : 0 < m) (n : ℕ) (hn : n ≠ 0) : ((n
   exact absurd hdeg (not_le.mpr (Nat.totient_pos.mpr hm))
 
 theorem isPrimitiveRoot_S0 (m : ℕ) (hm : 0 < m) : IsPrimitiveRoot (AdjoinRoot.root (cyclotomic m ℤ)) m := by
-  haveI := isDomain_S0 m hm
-  haveI : NeZero ((m : ℕ) : S0 m) := ⟨natCast_ne_zero_S0 m hm m hm.ne'⟩
+  have := isDomain_S0 m hm
+  have : NeZero ((m : ℕ) : S0 m) := ⟨natCast_ne_zero_S0 m hm m hm.ne'⟩
   refine (isRoot_cyclotomic_iff (R := S0 m)).mp ?_
   have := AdjoinRoot.isRoot_root (cyclotomic m ℤ)
   rwa [map_cyclotomic] at this
@@ -52,7 +42,7 @@ theorem cyclotomic_eq_prod_S0 (m : ℕ) [NeZero m] :
     cyclotomic m (S0 m) = ∏ a : (ZMod m)ˣ, (X - C (AdjoinRoot.root (cyclotomic m ℤ) ^ (a : ZMod m).val)) := by
   classical
   have hm : 0 < m := Nat.pos_of_ne_zero (NeZero.ne m)
-  haveI := isDomain_S0 m hm
+  have := isDomain_S0 m hm
   have hζ := isPrimitiveRoot_S0 m hm
   set ζ := AdjoinRoot.root (cyclotomic m ℤ) with hζdef
   rw [cyclotomic_eq_prod_X_sub_primitiveRoots hζ]
@@ -214,12 +204,12 @@ theorem Ψ_bijective (m : ℕ) [NeZero m] (hm : IsUnit ((m : ℕ) : 𝒪)) : Fun
   classical
   set 𝒪' := AdjoinRoot (cyclotomic m 𝒪) with h𝒪'
   rcases subsingleton_or_nontrivial 𝒪 with h𝒪 | h𝒪
-  · haveI : Subsingleton 𝒪' := (algebraMap 𝒪 𝒪').codomain_trivial
-    haveI : Subsingleton (𝒪' ⊗[𝒪] 𝒪') := by
+  · have : Subsingleton 𝒪' := (algebraMap 𝒪 𝒪').codomain_trivial
+    have : Subsingleton (𝒪' ⊗[𝒪] 𝒪') := by
       refine ⟨fun z w => ?_⟩
       rw [← one_smul 𝒪' z, ← one_smul 𝒪' w, Subsingleton.elim (1 : 𝒪') 0, zero_smul, zero_smul]
     exact ⟨fun _ _ _ => Subsingleton.elim _ _, fun y => ⟨0, Subsingleton.elim _ _⟩⟩
-  haveI : Nontrivial 𝒪' := by
+  have : Nontrivial 𝒪' := by
     have hmon := cyclotomic.monic m 𝒪
     let B := AdjoinRoot.powerBasis' (R := 𝒪) hmon
     have hpos : 0 < B.dim := by
@@ -269,16 +259,16 @@ theorem solution
   by_cases hm0 : m = 0
   ·
     subst hm0
-    haveI : Subsingleton 𝒪 := by
+    have : Subsingleton 𝒪 := by
       rw [Nat.cast_zero] at hm
       exact subsingleton_of_zero_eq_one (isUnit_zero_iff.mp hm)
-    haveI : Subsingleton (AdjoinRoot (cyclotomic 0 𝒪)) := (algebraMap 𝒪 (AdjoinRoot (cyclotomic 0 𝒪))).codomain_trivial
-    haveI : Subsingleton (AdjoinRoot (cyclotomic 0 𝒪) ⊗[𝒪] AdjoinRoot (cyclotomic 0 𝒪)) := by
+    have : Subsingleton (AdjoinRoot (cyclotomic 0 𝒪)) := (algebraMap 𝒪 (AdjoinRoot (cyclotomic 0 𝒪))).codomain_trivial
+    have : Subsingleton (AdjoinRoot (cyclotomic 0 𝒪) ⊗[𝒪] AdjoinRoot (cyclotomic 0 𝒪)) := by
       refine ⟨fun z w => ?_⟩
       rw [← one_smul (AdjoinRoot (cyclotomic 0 𝒪)) z, ← one_smul (AdjoinRoot (cyclotomic 0 𝒪)) w,
         Subsingleton.elim (1 : AdjoinRoot (cyclotomic 0 𝒪)) 0, zero_smul, zero_smul]
     exact ⟨1, fun a => Subsingleton.elim _ _, fun _ _ _ => Subsingleton.elim _ _, fun y => ⟨0, Subsingleton.elim _ _⟩⟩
-  haveI : NeZero m := ⟨hm0⟩
+  have : NeZero m := ⟨hm0⟩
   refine ⟨τHom m, fun a => by rw [τHom_apply, σ_root], ?_⟩
   have hfun : (fun x : AdjoinRoot (cyclotomic m 𝒪) ⊗[𝒪] AdjoinRoot (cyclotomic m 𝒪) => fun σ : (ZMod m)ˣ =>
         Algebra.TensorProduct.lmul' (S := AdjoinRoot (cyclotomic m 𝒪)) 𝒪
@@ -333,9 +323,9 @@ theorem solution
       (algebraMap S (Localization.Away (r i))).comp s₂ =
         (algebraMap S (Localization.Away (r i))).comp (s₁.comp ((τ σ : 𝒪' ≃ₐ[𝒪] 𝒪') : 𝒪' →+* 𝒪')) := by
   classical
-  haveI : Fintype G := Fintype.ofFinite G
+  have : Fintype G := Fintype.ofFinite G
 
-  letI algOS : Algebra 𝒪 S := (s₁.comp (algebraMap 𝒪 𝒪')).toAlgebra
+  let algOS : Algebra 𝒪 S := (s₁.comp (algebraMap 𝒪 𝒪')).toAlgebra
   have halgS : ∀ r : 𝒪, algebraMap 𝒪 S r = s₁ (algebraMap 𝒪 𝒪' r) := fun _ => rfl
   let s₁' : 𝒪' →ₐ[𝒪] S := { s₁ with commutes' := fun r => (halgS r).symm }
   have hc₂ : ∀ r : 𝒪, s₂ (algebraMap 𝒪 𝒪' r) = algebraMap 𝒪 S r := fun r => by
@@ -486,12 +476,12 @@ theorem solution
               Spec.map (CommRingCat.ofHom (algebraMap S (Localization.Away (r i)))) ≫ s₁ ≫
                 Spec.map (CommRingCat.ofHom ((τ σ : 𝒪' ≃ₐ[𝒪] 𝒪') : 𝒪' →+* 𝒪'))) := by
   classical
-  haveI : NeZero m := ⟨hm.ne'⟩
+  have : NeZero m := ⟨hm.ne'⟩
   obtain ⟨hfin, hfree, hff, het, -⟩ := AdjoinRoot.finite_free_faithfullyFlat_etale_cyclotomic_of_isUnit 𝒪 m hmu
   obtain ⟨τ, hτ, hbij⟩ := AdjoinRoot.exists_monoidHom_algEquiv_bijective_tensorProduct_cyclotomic_of_isUnit 𝒪 m hmu
-  haveI := hff
-  haveI := het
-  haveI := hfree
+  have := hff
+  have := het
+  have := hfree
   have hroot : AdjoinRoot.root (cyclotomic m 𝒪) ^ m = 1 := by
     have h : AdjoinRoot.mk (cyclotomic m 𝒪) (X ^ m - 1) = 0 :=
       AdjoinRoot.mk_eq_zero.mpr (cyclotomic.dvd_X_pow_sub_one m 𝒪)
@@ -523,7 +513,7 @@ theorem solution
   rw [← hs₁, ← hs₂, ← Spec.map_comp, ← Spec.map_comp, ← Spec.map_comp]
   congr 1
   apply CommRingCat.hom_ext
-  simp only [CommRingCat.hom_comp, CommRingCat.hom_ofHom, RingHom.comp_assoc]
+  simp only [CommRingCat.hom_comp, CommRingCat.hom_ofHom]
   exact hσ
 end S_Algebra_exists_cyclotomic_galois_cover_of_isUnit
 end FermatProofs
@@ -652,7 +642,7 @@ theorem solution
     refine 𝒱.openCover.hom_ext _ _ fun k => ?_
     change 𝒱.f k ≫ pullback.fst (𝒰.f i) (𝒰.f j) ≫ g i = 𝒱.f k ≫ pullback.snd (𝒰.f i) (𝒰.f j) ≫ g j
     obtain ⟨instk, hk⟩ := mkAlg (𝒱.X k) ((𝒱.f k ≫ pullback.fst (𝒰.f i) (𝒰.f j)) ≫ 𝒰.f i)
-    letI := instk
+    let := instk
     have hk' : ((𝒱.f k ≫ pullback.snd (𝒰.f i) (𝒰.f j)) ≫ 𝒰.f j) ≫ fZ =
         Spec.map (CommRingCat.ofHom (algebraMap R (𝒱.X k))) := by
       rw [← hk]; simp only [Category.assoc, pullback.condition_assoc]
@@ -840,7 +830,7 @@ theorem exists_twist (hM' : PolarisedAbelianScheme.Satisfying.IsFineModuli g d n
           (by rw [hrep, hrep]))
   refine ⟨u, hu_over, ?_, ?_⟩
   · intro S _ s X
-    letI : Algebra B S := (Spec.preimage (s ≫ t)).hom.toAlgebra
+    let : Algebra B S := (Spec.preimage (s ≫ t)).hom.toAlgebra
     have halg : Spec.map (CommRingCat.ofHom (algebraMap B S)) = s ≫ t := by
       show Spec.map (CommRingCat.ofHom (Spec.preimage (s ≫ t)).hom) = s ≫ t
       rw [CommRingCat.ofHom_hom, Spec.map_preimage]
@@ -1137,7 +1127,7 @@ theorem iso_of_isPullback_id {S : Type u} [CommRing S] (u u' : PolarisedAbelianS
     (h : PolarisedAbelianScheme.IsPullback (RingHom.id S) u u') : PolarisedAbelianScheme.Iso u u' := by
   obtain ⟨gA, hg, hmul, hP, ⟨epol⟩⟩ := h
   rw [specMap_id] at hg hP
-  haveI : IsIso gA := IsPullback.isIso_fst_of_isIso hg
+  have : IsIso gA := IsPullback.isIso_fst_of_isIso hg
   have hw : gA ≫ u.f = u'.f := by simpa using hg.w
   let e : u.A ≅ u'.A := (asIso gA).symm
   have he : e.hom ≫ u'.f = u.f := by
@@ -1510,7 +1500,7 @@ theorem exists_pt (H : Ctx g d n Q 𝒪 𝒪' M' πM' pt' M πM q)
       ∀ (X' : PolarisedAbelianScheme.Satisfying g d n Q (S ⊗[𝒪] 𝒪')),
         PolarisedAbelianScheme.IsPullback (algebraMap S (S ⊗[𝒪] 𝒪')) X.val X'.val →
         pL 𝒪 𝒪' S ≫ φ = (pt' (S ⊗[𝒪] 𝒪') (sR 𝒪 𝒪' S) X').1 ≫ q := by
-  letI : Algebra 𝒪 S := (Spec.preimage s).hom.toAlgebra
+  let : Algebra 𝒪 S := (Spec.preimage s).hom.toAlgebra
   have hs : Spec.map (CommRingCat.ofHom (algebraMap 𝒪 S)) = s := by
     change Spec.map (CommRingCat.ofHom (Spec.preimage s).hom) = s
     rw [CommRingCat.ofHom_hom, Spec.map_preimage]
@@ -1584,7 +1574,7 @@ theorem solution
   refine ⟨fun S _ s X => ⟨ptf S _ s X, hover S _ s X⟩, ?_, ?_, ?_, ?_⟩
   ·
     intro S _ s X Y hXY
-    letI : Algebra 𝒪 S := (Spec.preimage s).hom.toAlgebra
+    let : Algebra 𝒪 S := (Spec.preimage s).hom.toAlgebra
     apply Subtype.ext
     apply D3Aux.cancel_baseChangeProjection (𝒪 := 𝒪) (𝒪' := 𝒪') S
     obtain ⟨X', hX'⟩ := D3Aux.exists_isPullback property_baseChange (algebraMap S (S ⊗[𝒪] 𝒪')) X
@@ -1595,8 +1585,8 @@ theorem solution
     rw [hchar S _ s X X' hX', hchar S _ s Y Y' hY', hM'.pt_iso _ _ X' Y' hiso]
   ·
     intro S T _ _ φ s t hst X Y hXY
-    letI aS : Algebra 𝒪 S := (Spec.preimage s).hom.toAlgebra
-    letI aT : Algebra 𝒪 T := (Spec.preimage t).hom.toAlgebra
+    let aS : Algebra 𝒪 S := (Spec.preimage s).hom.toAlgebra
+    let aT : Algebra 𝒪 T := (Spec.preimage t).hom.toAlgebra
     have hφ : φ.comp (algebraMap 𝒪 S) = algebraMap 𝒪 T := by
       have h1 : Spec.map (CommRingCat.ofHom (φ.comp (algebraMap 𝒪 S))) =
           Spec.map (CommRingCat.ofHom (algebraMap 𝒪 T)) := by
@@ -1640,7 +1630,7 @@ theorem solution
     exact hind _ _ _ (by rw [hsR]) Y'
   ·
     intro S _ s x
-    letI : Algebra 𝒪 S := (Spec.preimage s).hom.toAlgebra
+    let : Algebra 𝒪 S := (Spec.preimage s).hom.toAlgebra
     have hs : Spec.map (CommRingCat.ofHom (algebraMap 𝒪 S)) = s := by
       change Spec.map (CommRingCat.ofHom (Spec.preimage s).hom) = s
       rw [CommRingCat.ofHom_hom, Spec.map_preimage]
@@ -1709,7 +1699,7 @@ theorem solution
     rw [hchar S _ s ⟨u, hQu⟩ ⟨v, hQv⟩ hv, hM'.pt_iso _ _ ⟨v, hQv⟩ Xp hvX, hXp1, hm'q]
   ·
     intro S _ s X Y heq
-    letI : Algebra 𝒪 S := (Spec.preimage s).hom.toAlgebra
+    let : Algebra 𝒪 S := (Spec.preimage s).hom.toAlgebra
     have hn'S : IsUnit ((n : ℕ) : S) := by simpa only [map_natCast] using hn'.map (algebraMap 𝒪 S)
     obtain ⟨X', hX'⟩ := D3Aux.exists_isPullback property_baseChange (algebraMap S (S ⊗[𝒪] 𝒪')) X
     obtain ⟨Y', hY'⟩ := D3Aux.exists_isPullback property_baseChange (algebraMap S (S ⊗[𝒪] 𝒪')) Y
@@ -1849,7 +1839,7 @@ theorem solution
       (fun S' _ _ _ _ u u' h' hq' => hQdesc S' u u' h' hq') u u' h hq
   obtain ⟨𝒪', _, _, hfin, hfree, hff, ⟨ζ, hζ, hζu⟩, hbc, G, _, _, τ, hgalB, hgalL⟩ :=
     Algebra.exists_cyclotomic_galois_cover_of_isUnit 𝒪 m hm hmu
-  haveI := hfin; haveI := hfree; haveI := hff
+  have := hfin; have := hfree; have := hff
   obtain ⟨M', πM', pt', hM', hsep, hqc, hfp, hAF, hQP⟩ := hloc 𝒪' ζ hζ hζu
   obtain ⟨ρ, hρ1, hρmul, hρπ, -, hind⟩ :=
     AlgebraicGeometry.PolarisedAbelianScheme.Satisfying.exists_aut_comp_pt_eq_and_comp_eq_of_isFineModuli_of_galois_of_isPullback
@@ -1862,7 +1852,7 @@ theorem solution
       PolarisedAbelianScheme.IsPullback (algebraMap S (S ⊗[𝒪] 𝒪')) u u' → Q (S ⊗[𝒪] 𝒪') u' → Q S u := by
     intro S _ _ u u' h hq'
     obtain ⟨hffS, hetS⟩ := hbc S
-    haveI := hffS; haveI := hetS
+    have := hffS; have := hetS
     exact hQdesc (S ⊗[𝒪] 𝒪') u u' h hq'
   obtain ⟨pt, hpt⟩ :=
     AlgebraicGeometry.PolarisedAbelianScheme.Satisfying.exists_isFineModuli_of_isFineModuli_of_isPullback_of_faithfullyFlat_of_iso

@@ -16,7 +16,6 @@ import Mathlib.LinearAlgebra.TensorProduct.Tower
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 import Mathlib.Algebra.Algebra.Bilinear
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import Mathlib.RingTheory.Noetherian.Basic
 import Mathlib.RingTheory.TensorProduct.Basic
 import Mathlib.FieldTheory.IsAlgClosed.Basic
@@ -32,66 +31,23 @@ import Mathlib.RingTheory.Localization.Basic
 import Mathlib.AlgebraicGeometry.Morphisms.UnderlyingMap
 import Mathlib.RingTheory.Flat.FaithfullyFlat.Algebra
 import Mathlib.LinearAlgebra.TensorProduct.RightExactness
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionZeroScheme
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.RelativeCartierDivisor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ZeroScheme.CoefficientIdeal
 import Mathlib.AlgebraicGeometry.Morphisms.Proper
 import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 import Mathlib.AlgebraicGeometry.Morphisms.FlatRank
 import Mathlib.AlgebraicGeometry.Morphisms.QuasiFinite
 import Mathlib.AlgebraicGeometry.ZariskisMainTheorem
 import Mathlib.AlgebraicGeometry.ResidueField
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.IdealSheafModule
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CartierDivisors.RelativeEffective
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ZeroScheme.InverseIdealModule
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RelativeCartierDivisors.IdealInvertible
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.Monoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackMonoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.Dual
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.AlgebraicallyTrivial
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.ThetaBundle
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Schemes.SmoothProperCurveFiniteMap
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoAffineOpenCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicGeometry.TwoChartCechSections
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.LocallyFreeOfRank
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RelativePicard.PushforwardLocallyFree
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.LocallyFree.RankOneIffInvertible
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.PullbackDual
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.Tensor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothProperCurve.FiniteMapBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RelativePicard.FibreCohomologyPullback
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RelativePicard.StructureSheafH0RankOne
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RelativeCartierDivisors.EulerZeroSchemeOfSection
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ZeroScheme.IdealPullback
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheaf.TrivialOverField
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.TwoAffineOpenCover.CohomologyOfIso
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.EvaluationUnitIso
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RelativePicard.CounitNonzeroOnFibres
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RelativePicard.CartierDivisorUniqueness
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Schemes.SmoothProperCurve
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.IdealSheafModuleMaps
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.AbelJacobiFamily
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.CurveModel
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.AdelicIndex
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RelativePicard.SectionTwistBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleIdealSheaves.PullbackComparison
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleIdealSheaves.ModuleInvertible
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleIdealSheaves.InverseModuleInvertible
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleIdealSheaves.Power
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleIdealSheaves.SectionKernelInvertible
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleIdealSheaves.SectionThickeningRank
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RelativeCartierDivisors.EulerCharacteristicTensor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleIdealSheaves.EulerCharacteristicTwist
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothProperCurve.RiemannRochGenusConstant
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.TwoAffineOpenCover.StructureSheafCohomologyRank
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CartierDivisors.TwistModule
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.RigidifiedLineBundle
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.Rigidification
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RelativePicard.FibreH0RankOne
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleIdealSheaves.InverseModuleProduct
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RelativeCartierDivisors.SumOfDivisors
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheaf.RigidifyPullbackTensor
 section
 namespace FermatProofs.S_Module_Flat_mem_nonZeroDivisors_and_flat_quotient_span_of_forall_isAlgClosed
@@ -112,8 +68,8 @@ theorem lTensor_injective_of_isTorsionBySet [IsLocalRing R] (u : N →ₗ[R] M)
     (V : Type*) [AddCommGroup V] [Module R V]
     (hV : Module.IsTorsionBySet R V (maximalIdeal R)) :
     Function.Injective (u.lTensor V) := by
-  letI : Module (ResidueField R) V := hV.module
-  haveI : IsScalarTower R (ResidueField R) V := hV.isScalarTower
+  let : Module (ResidueField R) V := hV.module
+  have : IsScalarTower R (ResidueField R) V := hV.isScalarTower
   have key := AlgebraTensorModule.lTensor_comp_cancelBaseChange R (ResidueField R)
     (ResidueField R) (M := V) u
   have hinner : Function.Injective
@@ -428,9 +384,9 @@ theorem localization_regular_and_flat {A : Type u} {B : Type v} [CommRing A] [Co
         Ideal.span {algebraMap B (Localization.AtPrime q) g}) := by
   by_cases hgq : g ∈ q
   · let p := q.under A
-    letI := Localization.AtPrime.algebraOfLiesOver p q
-    haveI : IsLocalHom (algebraMap (Localization.AtPrime p) (Localization.AtPrime q)) := by
-      rw [Localization.AtPrime.IsLiesOverAlgebra.algebraMap_eq (p := p) (P := q)]
+    let := Localization.AtPrime.algebraOfLiesOver p q
+    have : IsLocalHom (algebraMap (Localization.AtPrime p) (Localization.AtPrime q)) := by
+      rw [Localization.AtPrime.algebraMap_eq (p := p) (P := q)]
       infer_instance
     have exists_place_above₆ : Ideal.Quotient.mk ((maximalIdeal (Localization.AtPrime p)).map
         (algebraMap (Localization.AtPrime p) (Localization.AtPrime q)))
@@ -459,12 +415,12 @@ theorem localization_regular_and_flat {A : Type u} {B : Type v} [CommRing A] [Co
     obtain ⟨hreg, hflat⟩ := stacks00MF (R := Localization.AtPrime p) (S := Localization.AtPrime q)
       (algebraMap B (Localization.AtPrime q) g) exists_place_above₆
     refine ⟨hreg, ?_⟩
-    haveI : Module.Flat A (Localization.AtPrime p) := IsLocalization.flat _ p.primeCompl
-    haveI := hflat
+    have : Module.Flat A (Localization.AtPrime p) := IsLocalization.flat _ p.primeCompl
+    have := hflat
     exact Module.Flat.trans A (Localization.AtPrime p) _
   · have hu : IsUnit (algebraMap B (Localization.AtPrime q) g) := IsLocalization.map_units (Localization.AtPrime q) (⟨g, show g ∈ q.primeCompl from hgq⟩ : q.primeCompl)
     refine ⟨hu.mem_nonZeroDivisors, ?_⟩
-    haveI : Subsingleton (Localization.AtPrime q ⧸
+    have : Subsingleton (Localization.AtPrime q ⧸
         Ideal.span {algebraMap B (Localization.AtPrime q) g}) :=
       Ideal.Quotient.subsingleton_iff.mpr ((Ideal.span_singleton_eq_top).mpr hu)
     infer_instance
@@ -488,13 +444,13 @@ theorem mem_nonZeroDivisors_and_flat_quotient {A : Type u} {B : Type v} [CommRin
       Localization.AtPrime J ⧸ I.map (algebraMap B (Localization.AtPrime J))
     let f := fun (J : Ideal B) [J.IsMaximal] =>
       (IsScalarTower.toAlgHom B (B ⧸ I) (Mq J)).toLinearMap
-    haveI : ∀ (J : Ideal B) [J.IsMaximal], IsLocalizedModule.AtPrime J (f J) := fun J _ =>
+    have : ∀ (J : Ideal B) [J.IsMaximal], IsLocalizedModule.AtPrime J (f J) := fun J _ =>
       isLocalizedModule_iff_isLocalization.mpr inferInstance
     refine Module.flat_of_isLocalized_maximal B (B ⧸ I) Mq f fun J _ => ?_
     have hIJ : I.map (algebraMap B (Localization.AtPrime J)) =
         Ideal.span {algebraMap B (Localization.AtPrime J) g} := by
       rw [Ideal.map_span, Set.image_singleton]
-    haveI := (loc J inferInstance).2
+    have := (loc J inferInstance).2
     exact Module.Flat.of_linearEquiv
       (Ideal.quotientEquivAlgOfEq A hIJ).toLinearEquiv
 
@@ -698,8 +654,8 @@ theorem mem_nonZeroDivisors_of_ideal_eq_span {Y : Scheme.{u}} {J : Y.IdealSheafD
       rfl
     have hγ'' : (Y.presheaf.map (homOfLE hW2).op).hom γ' ∈
         nonZeroDivisors Γ(Y, Y.affineBasicOpen h) := by
-      letI := (Y.presheaf.map (homOfLE hW2).op).hom.toAlgebra
-      haveI := (Y.affineBasicOpen f').2.isLocalization_of_eq_basicOpen h' (homOfLE hW2) hhh'
+      let := (Y.presheaf.map (homOfLE hW2).op).hom.toAlgebra
+      have := (Y.affineBasicOpen f').2.isLocalization_of_eq_basicOpen h' (homOfLE hW2) hhh'
       exact IsLocalization.nonZeroDivisors_le_comap (M := .powers h')
         (S := Γ(Y, Y.affineBasicOpen h)) hγ'
     exact mem_nonZeroDivisors_of_span_eq_span (e1.symm.trans e2) hγ''
@@ -713,7 +669,7 @@ theorem mem_nonZeroDivisors_of_ideal_eq_span {Y : Scheme.{u}} {J : Y.IdealSheafD
   have hz0 : z ∈ (⊥ : Ideal Γ(Y, W)) := by
     refine Submodule.mem_of_span_eq_top_of_smul_pow_mem _ _ hspan z ?_
     rintro ⟨_, ⟨y, hy⟩, rfl⟩
-    haveI := W.2.isLocalization_basicOpen (hh y)
+    have := W.2.isLocalization_basicOpen (hh y)
     have h0 : algebraMap Γ(Y, W) Γ(Y, Y.basicOpen (hh y)) z = 0 := by
       apply (mem_nonZeroDivisors_iff_right.mp (hreg y hy))
       rw [RingHom.algebraMap_toAlgebra, ← map_mul, hz, map_zero]
@@ -729,7 +685,7 @@ theorem isInvertible_of_forall_exists {X : Scheme.{u}} (I : X.IdealSheafData)
   obtain ⟨U, g, hxU, hg, hIU⟩ := h x
   have hle : (X.affineBasicOpen (1 : Γ(X, U)) : X.Opens) ≤ U := X.basicOpen_le _
   refine ⟨U, 1, by simpa using hxU, (X.presheaf.map (homOfLE hle).op).hom g, ?_, ?_⟩
-  · haveI := U.2.isLocalization_basicOpen (1 : Γ(X, U))
+  · have := U.2.isLocalization_basicOpen (1 : Γ(X, U))
     exact IsLocalization.nonZeroDivisors_le_comap (M := .powers (1 : Γ(X, U)))
       (S := Γ(X, X.basicOpen (1 : Γ(X, U)))) hg
   · rw [← I.map_ideal hle, hIU, Ideal.map_span, Set.image_singleton]
@@ -854,8 +810,8 @@ theorem tmul_one_mem_nonZeroDivisors_of_isInvertible_comap
 
   have h1 := tmul_one_mem_nonZeroDivisors_of_isPushout hpo g hγ
 
-  letI := (q.appLE V U hUV).hom.toAlgebra
-  letI algC : Algebra Γ(T, V) Γ(Spec (CommRingCat.of K), ⊤) := (xbar.appLE V ⊤ hUST).hom.toAlgebra
+  let := (q.appLE V U hUV).hom.toAlgebra
+  let algC : Algebra Γ(T, V) Γ(Spec (CommRingCat.of K), ⊤) := (xbar.appLE V ⊤ hUST).hom.toAlgebra
   have hcompat := appLE_SpecMap_fromSpec_comp_ΓSpecIso V K hUST
   let θ : Γ(Spec (CommRingCat.of K), ⊤) ≃ₐ[Γ(T, V)] K :=
     AlgEquiv.ofRingEquiv (f := (Scheme.ΓSpecIso (CommRingCat.of K)).commRingCatIsoToRingEquiv)
@@ -885,7 +841,7 @@ theorem isInvertible_and_flat_of_locally_principal
     (exists_place_above₆ : ∀ (k : Type u) [Field k] [IsAlgClosed k] (x : Spec (CommRingCat.of k) ⟶ T),
       (Z.comap (pullback.fst q x)).IsInvertible) :
     Z.IsInvertible ∧ Flat (Z.subschemeι ≫ q) := by
-  haveI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian q
+  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian q
   have chart : ∀ x : X, ∃ (V : T.affineOpens) (U : X.affineOpens) (hUV : U.1 ≤ q ⁻¹ᵁ V.1)
       (g : Γ(X, U)), x ∈ U.1 ∧ Z.ideal U = Ideal.span {g} ∧ g ∈ nonZeroDivisors Γ(X, U) ∧
         ((Ideal.Quotient.mk (Ideal.span {g})).comp (q.appLE V U hUV).hom).Flat := by
@@ -896,9 +852,9 @@ theorem isInvertible_and_flat_of_locally_principal
     let V' : T.affineOpens := ⟨V, hV⟩
     let φ : Γ(T, V') →+* Γ(X, U) := (q.appLE V' U hUV).hom
     have hφ : φ.Flat := HasRingHomProperty.appLE (P := @Flat) (f := q) inferInstance V' U hUV
-    letI : Algebra Γ(T, V') Γ(X, U) := φ.toAlgebra
-    haveI : Module.Flat Γ(T, V') Γ(X, U) := hφ
-    haveI : IsNoetherianRing Γ(X, U) := IsLocallyNoetherian.component_noetherian U
+    let : Algebra Γ(T, V') Γ(X, U) := φ.toAlgebra
+    have : Module.Flat Γ(T, V') Γ(X, U) := hφ
+    have : IsNoetherianRing Γ(X, U) := IsLocallyNoetherian.component_noetherian U
     have hg : ∀ (K : Type u) [Field K] [IsAlgClosed K] [Algebra Γ(T, V') K],
         (g ⊗ₜ[Γ(T, V')] (1 : K)) ∈ nonZeroDivisors (Γ(X, U) ⊗[Γ(T, V')] K) :=
       fun K _ _ _ => tmul_one_mem_nonZeroDivisors_of_isInvertible_comap q Z V' U hUV g hZU K
@@ -990,7 +946,7 @@ theorem ker_algebraMap_eq_map_ker
       (RingHom.ker (algebraMap R C)).map
         (Algebra.TensorProduct.includeRight (R := R) (A := B) (B := R)).toRingHom := by
     have := Algebra.TensorProduct.lTensor_ker (A := B) g hC
-    first | simpa [g] using this | (simp [g] at this; exact this) | exact this
+    first | simpa [g] using this | (simp [g] at this; exact this)
   rw [h2, ← RingHom.comap_ker, h3]
 
   let r : B ⊗[R] R ≃ₐ[R] B := Algebra.TensorProduct.rid R R B
@@ -1179,7 +1135,7 @@ theorem solution
     ∃ D : RelEffCartierDiv f r g,
       D.I = Scheme.Modules.zeroSchemeIdeal s ∧
         ∃ e : M ≅ D.lineBundle, s ≫ e.hom = D.I.invModuleSection := by
-  haveI : Smooth f := SmoothOfRelativeDimension.smooth 1 f
+  have : Smooth f := SmoothOfRelativeDimension.smooth 1 f
 
   have geo : ∀ t : T, ∃ (k : Type u) (_ : Field k) (_ : IsAlgClosed k)
       (x : Spec (CommRingCat.of k) ⟶ T) (pt : Spec (CommRingCat.of k)), x.base pt = t := by
@@ -1201,11 +1157,11 @@ theorem solution
       (mapOnProdOver_fst f x rfl) (mapOnProdOver_snd f x rfl), Scheme.IdealSheafData.comap_comp]
     exact ZeroSchemeCartierDivisor.isInvertible_comap_of_isIso hinv _
   obtain ⟨hZinv, hZflat⟩ := hM.isInvertible_zeroSchemeIdeal_and_flat (pullback.snd f g) s hfib'
-  haveI := hZflat
+  have := hZflat
   set Z := Scheme.Modules.zeroSchemeIdeal s with hZdef
 
-  haveI : IsProper (Z.subschemeι ≫ pullback.snd f g) := inferInstance
-  haveI : LocallyQuasiFinite (Z.subschemeι ≫ pullback.snd f g) := by
+  have : IsProper (Z.subschemeι ≫ pullback.snd f g) := inferInstance
+  have : LocallyQuasiFinite (Z.subschemeι ≫ pullback.snd f g) := by
     rw [locallyQuasiFinite_iff_finite_preimage_singleton]
     intro t
     obtain ⟨k, _, _, x, pt, hpt⟩ := geo t
@@ -1214,13 +1170,13 @@ theorem solution
     subst hDx
     have h := ZeroSchemeCartierDivisor.isPullback_snd_comap f g x (mapOnProdOver f x rfl)
       (mapOnProdOver_fst f x rfl) (mapOnProdOver_snd f x rfl) Z
-    haveI : Finite (Z.comap (mapOnProdOver f x rfl)).subscheme := ZeroSchemeCartierDivisor.finite_of_isFinite
+    have : Finite (Z.comap (mapOnProdOver f x rfl)).subscheme := ZeroSchemeCartierDivisor.finite_of_isFinite
       ((Z.comap (mapOnProdOver f x rfl)).subschemeι ≫ pullback.snd f (x ≫ g))
-    haveI : Finite ↥(pullback (mapOnProdOver f x rfl) Z.subschemeι) :=
+    have : Finite ↥(pullback (mapOnProdOver f x rfl) Z.subschemeι) :=
       Finite.of_injective _ (Z.comapIso (mapOnProdOver f x rfl)).inv.injective
     exact ZeroSchemeCartierDivisor.finite_preimage_singleton_of_isPullback h ⟨pt, hpt⟩
-  haveI : IsFinite (Z.subschemeι ≫ pullback.snd f g) := IsFinite.of_isProper_of_locallyQuasiFinite _
-  haveI : LocallyOfFinitePresentation (Z.subschemeι ≫ pullback.snd f g) := inferInstance
+  have : IsFinite (Z.subschemeι ≫ pullback.snd f g) := IsFinite.of_isProper_of_locallyQuasiFinite _
+  have : LocallyOfFinitePresentation (Z.subschemeι ≫ pullback.snd f g) := inferInstance
 
   have hrank : ∀ t : T, (Z.subschemeι ≫ pullback.snd f g).finrank t = r := by
     intro t
@@ -1228,8 +1184,8 @@ theorem solution
     obtain ⟨⟨I, hfin, hflat, hlfp, hrk⟩, hDx⟩ := exists_place_above₆ k x
     dsimp only at hDx
     subst hDx
-    haveI := hfin
-    haveI := hflat
+    have := hfin
+    have := hflat
     have h := ZeroSchemeCartierDivisor.isPullback_snd_comap f g x (mapOnProdOver f x rfl)
       (mapOnProdOver_fst f x rfl) (mapOnProdOver_snd f x rfl) Z
     rw [← hpt, ← Scheme.Hom.finrank_of_isPullback _ _ _ _ h pt]
@@ -1312,17 +1268,17 @@ theorem isEquivalence_tensorRight {Z : Y.Modules} (hZ : Scheme.Modules.IsInverti
 
 theorem isIso_ev_app (X : Y.Modules) (hX : Scheme.Modules.IsInvertible X) (N : Y.Modules) :
     IsIso ((ihom.ev X).app N) := by
-  haveI := isEquivalence_tensorLeft hX
+  have := isEquivalence_tensorLeft hX
   let e : ihom X ≅ (tensorLeft X).inv :=
     (ihom.adjunction X).rightAdjointUniq (tensorLeft X).asEquivalence.toAdjunction
-  haveI : (ihom X).Full := Functor.Full.of_iso e.symm
-  haveI : (ihom X).Faithful := Functor.Faithful.of_iso e.symm
-  haveI : IsIso (ihom.adjunction X).counit := Adjunction.counit_isIso_of_R_fully_faithful _
+  have : (ihom X).Full := Functor.Full.of_iso e.symm
+  have : (ihom X).Faithful := Functor.Faithful.of_iso e.symm
+  have : IsIso (ihom.adjunction X).counit := Adjunction.counit_isIso_of_R_fully_faithful _
   exact NatIso.isIso_app_of_isIso (ihom.adjunction X).counit N
 
 theorem whiskerRight_eq_zero_iff {L M Z : Y.Modules} (hZ : Scheme.Modules.IsInvertible Z) (f : L ⟶ M) :
     f ▷ Z = 0 ↔ f = 0 := by
-  haveI := isEquivalence_tensorRight hZ
+  have := isEquivalence_tensorRight hZ
   constructor
   · intro h
     apply (tensorRight Z).map_injective
@@ -1466,7 +1422,7 @@ theorem solution
       ((Scheme.Modules.IsInvertible.pullbackSection_transposeSection_eq_zero_iff
         (mapOnProdOver c x rfl) hX φ s hs).mp h0)
 
-  haveI : IsLocallyNoetherian T := LocallyOfFiniteType.isLocallyNoetherian t
+  have : IsLocallyNoetherian T := LocallyOfFiniteType.isLocallyNoetherian t
   have hMX : Scheme.Modules.IsInvertible (M ⊗ Scheme.Modules.dual X) := hM.tensor hX.dual.1
   obtain ⟨ePd⟩ := Scheme.Modules.IsInvertible.pullback_dual q hP
   obtain ⟨D, hDI, ⟨eD, heD⟩⟩ := RelEffCartierDiv.exists_I_eq_zeroSchemeIdeal (f := c) (g := t) hMX s g (by
@@ -1476,7 +1432,7 @@ theorem solution
     have hcart : IsPullback (mapOnProdOver c x rfl) (pullback.snd c (x ≫ t)) q x :=
       isPullback_mapOnProdOver c x rfl
 
-    letI : Algebra R k := (Spec.preimage (x ≫ t)).hom.toAlgebra
+    let : Algebra R k := (Spec.preimage (x ≫ t)).hom.toAlgebra
     have hxt : Spec.map (CommRingCat.ofHom (algebraMap R k)) = x ≫ t := by
       show Spec.map (CommRingCat.ofHom (Spec.preimage (x ≫ t)).hom) = _
       rw [CommRingCat.ofHom_hom, Spec.map_preimage]
@@ -1504,7 +1460,7 @@ theorem solution
     obtain ⟨hW1, hW0⟩ := exists_place_above₆ k x 𝒲
     have hF1 : Module.finrank k (𝒱.sectionsOf (pullback.snd c (x ≫ t))
         ((Scheme.Modules.pullback g').obj (M ⊗ Scheme.Modules.dual X))).H1 = 0 := by
-      haveI := l1.toEquiv.subsingleton
+      have := l1.toEquiv.subsingleton
       exact Module.finrank_zero_of_subsingleton
     have hF0 : Module.finrank k (𝒱.sectionsOf (pullback.snd c (x ≫ t))
         ((Scheme.Modules.pullback g').obj (M ⊗ Scheme.Modules.dual X))).H0 = 1 := by
@@ -1840,7 +1796,7 @@ theorem finrank_H1_unit_fibre_eq_of_eulerChar_chart'
   have h2d' := eulerChar_congr (M := 𝟙_ _ ⊗ ((sectionIdeal c ε x) ^ r).invModule)
     (M' := sectionTwist c ε x r) (pullback.snd c x) 𝒱 (λ_ (sectionTwist c ε x r))
 
-  haveI : IsIntegral (pullback c x) :=
+  have : IsIntegral (pullback c x) :=
     GeometricallyIntegral.geometrically_isIntegral _ _ _ (.of_hasPullback c x)
   obtain ⟨G, hG⟩ := SmoothProperCurve.exists_genus_forall_geometricFibre_riemannRoch_imp_eq_of_twoAffineOpenCover
     k (pullback.snd c x) 𝒱
@@ -2078,7 +2034,7 @@ theorem fibre_condition_on_open
     rw [Scheme.Hom.comp_apply, Scheme.Opens.ι_apply]
     exact (s x).2
   have h1 : Subsingleton (𝒱.sectionsOf (fibreAt c t (s ≫ U.ι)) (fibreModule c t (s ≫ U.ι) Mt)).H1 := hU k (s ≫ U.ι) hrange 𝒱
-  haveI := h1
+  have := h1
   refine ⟨e1.symm.toEquiv.subsingleton, ?_⟩
   rw [← finrank_H0_fibre_eq_one_of_subsingleton_H1 R c ε r e Dγ hχ t L hL k (s ≫ U.ι) 𝒱 h1]
   exact e0.symm.finrank_eq

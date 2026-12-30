@@ -1,8 +1,6 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Deformations.SquareZeroDeformation
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Cotangent.LinearMapOfSquareZeroLift
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Cotangent.SquareZeroLiftUnique
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CerednikDrinfeld.FakeEllipticModuli
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_exists_tangentPoints_equiv_linearMap_cotangentSpace
@@ -235,10 +233,10 @@ theorem pointOf_surjective : Function.Surjective (pointOf halg hπ (V := V)) := 
   let ψ : X.presheaf.stalk (pt0 pt) →ₐ[K] TrivSqZeroExt K V := { f₀.hom with commutes' := hcomm }
   have hfst : ∀ r, (ψ r).fst = π pt r := by
 
-    haveI := hf₀
-    haveI : IsLocalHom (f₀ ≫ CommRingCat.ofHom (TrivSqZeroExt.fstHom K K V).toRingHom).hom := by
+    have := hf₀
+    have : IsLocalHom (f₀ ≫ CommRingCat.ofHom (TrivSqZeroExt.fstHom K K V).toRingHom).hom := by
       change IsLocalHom ((TrivSqZeroExt.fstHom K K V).toRingHom.comp f₀.hom)
-      haveI := isLocalHom_fstHom (K := K) (V := V)
+      have := isLocalHom_fstHom (K := K) (V := V)
       exact RingHom.isLocalHom_comp _ _
     have h1 : Λ₀ pt (f₀ ≫ CommRingCat.ofHom (TrivSqZeroExt.fstHom K K V).toRingHom) =
         Λ₀ pt (Scheme.stalkClosedPointTo pt) := by
@@ -285,7 +283,7 @@ theorem solution
         (W : Type u) [AddCommGroup W] [Module K W] [Module Kᵐᵒᵖ W] [IsCentralScalar K W]
         (φ : V →ₗ[K] W) (v : TangentPoints x pt V),
         γ W (v.map φ) = φ ∘ₗ γ V v := by
-  letI alg : Algebra K (X.presheaf.stalk (pt0 pt)) :=
+  let alg : Algebra K (X.presheaf.stalk (pt0 pt)) :=
     ((X.presheaf.germ ⊤ (pt0 pt) trivial).hom.comp
       (x.appTop.hom.comp (Scheme.ΓSpecIso (CommRingCat.of K)).inv.hom)).toAlgebra
   have halg : ∀ a : K, algebraMap K (X.presheaf.stalk (pt0 pt)) a =
@@ -599,7 +597,7 @@ theorem solution
       (∀ P, P ∈ Set.range τ ↔ IsTangentVector L k sk P) ∧
       (∀ v w, τ (v + w) = L.mul (tangentBase k sk) (τ v) (τ w)) ∧
       (∀ (c : k) (v : V), (τ (c • v)).1 = tangentScale k c ≫ (τ v).1) := by
-  letI alg : Algebra k ((Xk f k sk).presheaf.stalk ((pt L k sk).base (IsLocalRing.closedPoint k))) :=
+  let alg : Algebra k ((Xk f k sk).presheaf.stalk ((pt L k sk).base (IsLocalRing.closedPoint k))) :=
     (((Xk f k sk).presheaf.germ ⊤ ((pt L k sk).base (IsLocalRing.closedPoint k)) trivial).hom.comp
       ((xk f k sk).appTop.hom.comp (Scheme.ΓSpecIso (CommRingCat.of k)).inv.hom)).toAlgebra
   obtain ⟨γ, hγ⟩ :=

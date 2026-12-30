@@ -1,8 +1,4 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.DimensionTheory.KrullHeightDimensionFormula
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Dimension.KrullDimensionTranscendenceDegree
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Basic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.ChartAlgHom
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.KrullDimension.AffineOpenIntegral
 section
@@ -63,14 +59,14 @@ lemma g'_q : g' p q U g hg ≫ q = β p q U g hg ≫ p := by
 scoped instance isProper_β [IsProper q] : IsProper (β p q U g hg) := by unfold β; infer_instance
 
 scoped instance isReduced_P' [IsReduced P] [IsSeparated q] [QuasiCompact U.ι] : IsReduced (P' p q U g hg) := by
-  haveI : ∀ U' : (Yp p q).affineOpens,
+  have : ∀ U' : (Yp p q).affineOpens,
       _root_.IsReduced ((Γ(Yp p q, (U' : (Yp p q).Opens)) : Type u) ⧸ (Γ p q U g hg).ker.ideal U') :=
     fun U' => by
     rw [← Ideal.isRadical_iff_quotient_reduced, Scheme.Hom.ker_apply]
     intro x ⟨n, hn⟩
     rw [RingHom.mem_ker, map_pow] at hn
     exact RingHom.mem_ker.mpr (IsReduced.eq_zero _ ⟨n, hn⟩)
-  haveI : ∀ U' : (Yp p q).affineOpens, IsReduced ((Γ p q U g hg).ker.subschemeCover.openCover.X U') :=
+  have : ∀ U' : (Yp p q).affineOpens, IsReduced ((Γ p q U g hg).ker.subschemeCover.openCover.X U') :=
     fun U' => by
     show IsReduced (Spec (.of ((Γ(Yp p q, (U' : (Yp p q).Opens)) : Type u) ⧸ (Γ p q U g hg).ker.ideal U')))
     infer_instance
@@ -83,11 +79,11 @@ private lemma _root_.AlgebraicGeometry.GraphClosure.support_ker [IsSeparated q] 
 p2m_export "AlgebraicGeometry.GraphClosure" "support_ker"
 scoped instance irreducibleSpace_P' [IrreducibleSpace P] [IsSeparated q] [QuasiCompact U.ι]
     [Nonempty (U : Scheme.{u})] : IrreducibleSpace (P' p q U g hg) := by
-  haveI : IrreducibleSpace (U : Scheme.{u}) := by
+  have : IrreducibleSpace (U : Scheme.{u}) := by
     show IrreducibleSpace U
     have : IsPreirreducible ((U : Set P)) := (IrreducibleSpace.isIrreducible_univ P).2.open_subset U.2
       (Set.subset_univ _)
-    haveI : PreirreducibleSpace U := (isPreirreducible_iff_preirreducibleSpace).mp this
+    have : PreirreducibleSpace U := (isPreirreducible_iff_preirreducibleSpace).mp this
     exact ⟨inferInstance⟩
   have h : IsIrreducible ((Γ p q U g hg).ker.support : Set (Yp p q)) := by
     rw [support_ker, ← Set.image_univ]
@@ -170,7 +166,7 @@ theorem solution
     ∃ (P' : Scheme.{u}) (β : P' ⟶ P) (s : (U : Scheme.{u}) ⟶ P') (g' : P' ⟶ Y),
       IsIntegral P' ∧ IsProper β ∧ IsOpenImmersion s ∧ s ≫ β = U.ι ∧
       Set.range s.base = β.base ⁻¹' (U : Set P) ∧ s ≫ g' = g ∧ g' ≫ q = β ≫ p := by
-  haveI : Nonempty (U : Scheme.{u}) := by
+  have : Nonempty (U : Scheme.{u}) := by
     obtain ⟨x, hx⟩ := hU
     exact ⟨(⟨x, hx⟩ : U)⟩
   exact ⟨P' p q U g hg, β p q U g hg, s p q U g hg, g' p q U g hg, inferInstance, inferInstance,
@@ -262,13 +258,13 @@ theorem enat_eq_one_of_add_eq_of_le {h : ℕ∞} {x : WithBot ℕ∞} {d : ℕ}
     | top =>
       exfalso
       rw [add_top] at hsum'
-      exact ENat.top_ne_coe _ hsum'
+      exact ENat.top_ne_natCast _ hsum'
     | coe m =>
       induction h using ENat.recTopCoe with
       | top =>
         exfalso
         rw [top_add] at hsum'
-        exact ENat.top_ne_coe _ hsum'
+        exact ENat.top_ne_natCast _ hsum'
       | coe n =>
         have e1 : n + m = d + 1 := by exact_mod_cast hsum'
         have e2 : d ≤ m := by exact_mod_cast hle'
@@ -287,7 +283,7 @@ theorem solution
     (d : ℕ) (hd : ((d + 1 : ℕ) : WithBot ℕ∞) = ringKrullDim A)
     (f : Fin d → A) (hind : ∀ Q : MvPolynomial (Fin d) k, MvPolynomial.aeval f Q ∈ p → Q = 0) :
     p.height = 1 := by
-  haveI : IsDomain (A ⧸ p) := Ideal.Quotient.isDomain p
+  have : IsDomain (A ⧸ p) := Ideal.Quotient.isDomain p
 
   have hind' := algebraicIndependent_mk k p f hind
   have hle : ((d : ℕ) : WithBot ℕ∞) ≤ ringKrullDim (A ⧸ p) :=
@@ -467,7 +463,7 @@ def chartMor (U : P.Opens) (hU : IsAffineOpen U)
 lemma chartMor_comp_π (U : P.Opens) (hU : IsAffineOpen U)
     (φ : letI := algU p U; Ad k d →ₐ[k] Γ(P, U)) :
     chartMor p U hU φ ≫ πP k d = U.ι ≫ p := by
-  letI := algU p U
+  let := algU p U
   rw [chartMor, Category.assoc, Category.assoc, ProjSpace.awayι_comp_π, ← Spec.map_comp, ι_comp_eq p U hU]
   congr 2
   ext x
@@ -587,8 +583,8 @@ lemma ev_congr {u u' : Spec R ⟶ Z} (e : u = u') (V : Z.Opens) (h : (⊤ : (Spe
 theorem ringKrullDim_stalk_eq_height {X : Scheme.{u}} {U : X.Opens} (hU : IsAffineOpen U)
     (x : X) (hx : x ∈ U) :
     ringKrullDim (X.presheaf.stalk x) = (hU.primeIdealOf ⟨x, hx⟩).asIdeal.height := by
-  letI : Algebra Γ(X, U) (X.presheaf.stalk x) := (X.presheaf.germ U x hx).hom.toAlgebra
-  haveI := hU.isLocalization_stalk ⟨x, hx⟩
+  let : Algebra Γ(X, U) (X.presheaf.stalk x) := (X.presheaf.germ U x hx).hom.toAlgebra
+  have := hU.isLocalization_stalk ⟨x, hx⟩
   exact IsLocalization.AtPrime.ringKrullDim_eq_height (hU.primeIdealOf ⟨x, hx⟩).asIdeal
     (X.presheaf.stalk x)
 
@@ -639,15 +635,15 @@ theorem main :
   classical
 
   obtain ⟨U, hU, hη, g, hg⟩ := exists_affine_sections f
-  haveI : Nonempty U := ⟨⟨_, hη⟩⟩
+  have : Nonempty U := ⟨⟨_, hη⟩⟩
   have hUne : (U : Set P).Nonempty := ⟨_, hη⟩
 
-  letI algKU : Algebra k Γ(P, U) := algU p U
+  let algKU : Algebra k Γ(P, U) := algU p U
   let bU : Fin (d + 1) → Γ(P, U) := Fin.cons 1 g
   obtain ⟨φU, hφU⟩ := ProjSpace.exists_algHom_away_apply_ratio_eq k d 0 bU (by simp [bU])
   let gU : (U : Scheme.{u}) ⟶ PP k d := chartMor p U hU φU
   have hgU : gU ≫ πP k d = U.ι ≫ p := chartMor_comp_π p U hU φU
-  haveI : IsLocallyNoetherian P := LocallyOfFiniteType.isLocallyNoetherian p
+  have : IsLocallyNoetherian P := LocallyOfFiniteType.isLocallyNoetherian p
 
   obtain ⟨P', β, s, g', hP'int, hβ, hs, hsβ, hrange, hsg', hg'π⟩ :=
     AlgebraicGeometry.exists_isProper_isOpenImmersion_range_eq_preimage_comp_eq_of_isProper
@@ -666,7 +662,7 @@ theorem main :
   have hℓK : Spec.map ιOK ≫ ℓ = κ U hU hη ≫ s := lift.fac_left
   have hℓβ : ℓ ≫ β = ℓ₀ := lift.fac_right
 
-  letI algKO : Algebra k O := (θO p O f hind).toAlgebra
+  let algKO : Algebra k O := (θO p O f hind).toAlgebra
   let bO : Fin (d + 1) → O := Fin.cons 1 (fun i => ⟨f i, hf i⟩)
   obtain ⟨φO, hφO⟩ := ProjSpace.exists_algHom_away_apply_ratio_eq k d 0 bO (by simp [bO])
   let mO : Spec (CommRingCat.of O) ⟶ PP k d :=
@@ -674,7 +670,7 @@ theorem main :
 
   have hring : (algebraMap O P.functionField).comp φO.toRingHom =
       (P.presheaf.germ U (genericPoint P) hη).hom.comp φU.toRingHom := by
-    letI algKK : Algebra k P.functionField := (θ p).toAlgebra
+    let algKK : Algebra k P.functionField := (θ p).toAlgebra
     let F1 : Ad k d →ₐ[k] P.functionField :=
       { toRingHom := (algebraMap O P.functionField).comp φO.toRingHom
         commutes' := fun c => by
@@ -778,9 +774,9 @@ theorem main :
   let 𝔮 : PrimeSpectrum Γ(P', V) := hV.primeIdealOf ⟨y', hy'V⟩
   have h𝔮 : 𝔮.asIdeal = Ideal.comap χ (maximalIdeal O) := primeIdealOf_eq_comap_ev ℓ hV hVtop
   let p' : P' ⟶ Spec (CommRingCat.of k) := β ≫ p
-  letI algB : Algebra k Γ(P', V) := algU p' V
-  haveI : Algebra.FiniteType k Γ(P', V) := chart_finiteType p' hV
-  haveI : Nonempty V := ⟨⟨y', hy'V⟩⟩
+  let algB : Algebra k Γ(P', V) := algU p' V
+  have : Algebra.FiniteType k Γ(P', V) := chart_finiteType p' hV
+  have : Nonempty V := ⟨⟨y', hy'V⟩⟩
   have hχalg : ∀ c : k, χ (algebraMap k Γ(P', V) c) = θO p O f hind c := by
     intro c
     have e0 : χ (algebraMap k Γ(P', V) c) =
@@ -846,7 +842,7 @@ theorem main :
       rw [genericPoint_eq_bot_of_affine] at e2
       exact congrArg PrimeSpectrum.asIdeal e2
     apply hO
-    haveI := functionField_isFractionRing_of_isAffineOpen P U hU
+    have := functionField_isFractionRing_of_isAffineOpen P U hU
     rw [eq_top_iff]
     rintro z -
     obtain ⟨a, b, hbnz, rfl⟩ := IsFractionRing.div_surjective (A := Γ(P, U)) z
@@ -873,11 +869,11 @@ theorem main :
 
   have hdimU : topologicalKrullDim P = ringKrullDim Γ(P, U) :=
     topologicalKrullDim_eq_ringKrullDim_of_isAffineOpen_of_isIntegral p hU hUne
-  haveI : IsAffine (U : Scheme.{u}) := hU
+  have : IsAffine (U : Scheme.{u}) := hU
   have hsU : IsAffineOpen (s ''ᵁ ⊤) := (isAffineOpen_top (U : Scheme.{u})).image_of_isOpenImmersion s
   have hsUne : ((s ''ᵁ ⊤ : P'.Opens) : Set P').Nonempty :=
     ⟨s ⟨genericPoint P, hη⟩, ⟨⟨genericPoint P, hη⟩, trivial, rfl⟩⟩
-  haveI : LocallyOfFiniteType p' := inferInstance
+  have : LocallyOfFiniteType p' := inferInstance
   have hdimP'1 : topologicalKrullDim P' = ringKrullDim Γ(P', s ''ᵁ ⊤) :=
     topologicalKrullDim_eq_ringKrullDim_of_isAffineOpen_of_isIntegral p' hsU hsUne
   have hdimP'2 : topologicalKrullDim P' = ringKrullDim Γ(P', V) :=

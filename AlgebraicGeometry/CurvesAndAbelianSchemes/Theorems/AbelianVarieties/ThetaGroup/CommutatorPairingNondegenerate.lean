@@ -1,35 +1,17 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ThetaGroups.GroupLaw
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationType
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.ThetaGroup.BaseChangeHom
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.ThetaGroup.ScalarAction
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.ThetaGroup.MulAction
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.ThetaGroup.Extensionality
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.SubfunctorRepresentability
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.AlgebraicallyTrivial
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationRosati
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackMonoidalBasic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PolarisationKernel.TrivialBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.LocallyIsomorphicOnBase.BaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.LocallyIsomorphicOnBase.Equivalence
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Flatness.GeometricPointLift
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.RiemannForm.LevelPairingKernel
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RiemannForm
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ThetaGroups.ThetaGroup
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.ThetaGroup.ActionLinear
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PolarisationKernel.MemBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.AbelianSchemes.JacobianBaseChangeToField
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.KrullDimension.FibreSmoothPullback
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PolarisedAbelianScheme.SectionsFaithful
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.ThetaGroup.RiemannScalarOneTrivial
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.ThetaGroup.RiemannScalarElements
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.ThetaGroup.OneAction
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.ThetaGroup.RiemannCommutatorLevelPairingTensorPowers
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.LocallyIsomorphicOnBase.IffIsoOverField
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PolarisationKernel.MemIffTranslationIsoAlgClosed
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.Polarisation.KernelIffTorsion
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PolarisedAbelianScheme.PrincipalRootDegreeNeZero
@@ -67,7 +49,7 @@ theorem exists_isAlgClosed_ringHom_map_eq_one_of_isIdempotentElem
     intro J hJ
     exact h J hJ
   obtain ⟨𝔭, h𝔭, hε𝔭⟩ := this
-  haveI := h𝔭
+  have := h𝔭
   let k : Type := AlgebraicClosure (FractionRing (R ⧸ 𝔭))
   let g : R ⧸ 𝔭 →+* k := (algebraMap (FractionRing (R ⧸ 𝔭)) k).comp (algebraMap (R ⧸ 𝔭) (FractionRing (R ⧸ 𝔭)))
   have hg : Function.Injective g :=
@@ -139,7 +121,7 @@ theorem solution
     fun h => schemeHomOverComp (Spec.map (CommRingCat.ofHom φ)) hr (x h)
 
   have hid : Spec.map (CommRingCat.ofHom (RingHom.id S)) = 𝟙 _ := by rw [CommRingCat.ofHom_id, Spec.map_id]
-  haveI : IsIso (Spec.map (CommRingCat.ofHom (RingHom.id S))) := by rw [hid]; infer_instance
+  have : IsIso (Spec.map (CommRingCat.ofHom (RingHom.id S))) := by rw [hid]; infer_instance
   have hg : IsPullback (𝟙 u.A) u.f u.f (Spec.map (CommRingCat.ofHom (RingHom.id S))) :=
     IsPullback.of_horiz_isIso ⟨by rw [hid, Category.id_comp, Category.comp_id]⟩
   have hmul : ∀ {T : Scheme.{0}} (t'' : T ⟶ Spec (CommRingCat.of S)) (a b : SchemeHomOver t'' u.f),
@@ -192,7 +174,7 @@ theorem solution
     exact hxinj K φ h h' (congrArg Subtype.val hh)
   ·
     intro y hy
-    letI : Algebra R K := φ.toAlgebra
+    let : Algebra R K := φ.toAlgebra
     obtain ⟨m, r, hr1, hrj⟩ := (hxK K y).mp hy
 
     have hex : ∃ j, r j ≠ 0 := by
@@ -207,7 +189,7 @@ theorem solution
     refine ⟨h, Subtype.ext ?_⟩
 
     have hunit : IsUnit (r j) := isUnit_iff_ne_zero.mpr hj
-    haveI : IsIso (Spec.map (CommRingCat.ofHom (algebraMap K (Localization.Away (r j))))) := by
+    have : IsIso (Spec.map (CommRingCat.ofHom (algebraMap K (Localization.Away (r j))))) := by
       have hbij : Function.Bijective (algebraMap K (Localization.Away (r j))) :=
         IsLocalization.atUnits K (Submonoid.powers (r j))
           (by rintro _ ⟨n, rfl⟩; exact hunit.pow n) |>.bijective
@@ -297,7 +279,7 @@ variable {R : Type u} [CommRing R] {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat
 theorem inv_natural {T T' : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R))
     (t' : T' ⟶ Spec (CommRingCat.of R)) (ψ : T' ⟶ T) (hψ : ψ ≫ t = t') (x : SchemeHomOver t f) :
     schemeHomOverComp ψ hψ (G.inv t x) = G.inv t' (schemeHomOverComp ψ hψ x) := by
-  letI := G.pointGroup t'
+  let := G.pointGroup t'
   have h : schemeHomOverComp ψ hψ (G.inv t x) * schemeHomOverComp ψ hψ x = 1 := by
     show G.mul t' _ _ = G.one t'
     rw [← G.mul_natural t t' ψ hψ, G.inv_mul_cancel, G.one_natural t t' ψ hψ]
@@ -326,8 +308,8 @@ theorem solution
     ⟨P.1 ≫ v, by rw [Category.assoc, hv, ← Category.assoc, P.2]⟩
   have hmul : ∀ P Q, vmap (L₂.mul f₂ P Q) = L₁.mul t₁ (vmap P) (vmap Q) := fun P Q =>
     Subtype.ext (hom A₂ f₂ P Q)
-  letI G₂ := L₂.pointGroup f₂
-  letI G₁ := L₁.pointGroup t₁
+  let G₂ := L₂.pointGroup f₂
+  let G₁ := L₁.pointGroup t₁
   have hone : vmap (L₂.one f₂) = L₁.one t₁ := by
     have h : vmap (L₂.one f₂) * vmap (L₂.one f₂) = vmap (L₂.one f₂) := by
       show L₁.mul t₁ _ _ = _
@@ -567,19 +549,19 @@ theorem solution
     (k : Type u) [Field k] [IsAlgClosed k] (sk : S →+* k) :
     ∃ σ : S' →+* k, σ.comp (algebraMap S S') = sk := by
   classical
-  letI : Algebra S k := sk.toAlgebra
+  let : Algebra S k := sk.toAlgebra
   have hsk : algebraMap S k = sk := rfl
   let B := k ⊗[S] S'
-  haveI : Nontrivial B := Module.FaithfullyFlat.rTensor_nontrivial S S' k
+  have : Nontrivial B := Module.FaithfullyFlat.rTensor_nontrivial S S' k
   obtain ⟨𝔪, h𝔪⟩ := Ideal.exists_maximal B
-  letI : Field (B ⧸ 𝔪) := Ideal.Quotient.field 𝔪
-  haveI : Algebra.FiniteType k B := inferInstance
-  haveI : Algebra.FiniteType k (B ⧸ 𝔪) := inferInstance
-  haveI : Module.Finite k (B ⧸ 𝔪) := finite_of_finite_type_of_isJacobsonRing k (B ⧸ 𝔪)
-  haveI : Algebra.IsAlgebraic k (B ⧸ 𝔪) := inferInstance
-  haveI : Module.Free k (B ⧸ 𝔪) := Module.Free.of_divisionRing k (B ⧸ 𝔪)
-  haveI : Module.Flat k (B ⧸ 𝔪) := inferInstance
-  haveI : Module.IsTorsionFree k (B ⧸ 𝔪) := inferInstance
+  let : Field (B ⧸ 𝔪) := Ideal.Quotient.field 𝔪
+  have : Algebra.FiniteType k B := inferInstance
+  have : Algebra.FiniteType k (B ⧸ 𝔪) := inferInstance
+  have : Module.Finite k (B ⧸ 𝔪) := finite_of_finite_type_of_isJacobsonRing k (B ⧸ 𝔪)
+  have : Algebra.IsAlgebraic k (B ⧸ 𝔪) := inferInstance
+  have : Module.Free k (B ⧸ 𝔪) := Module.Free.of_divisionRing k (B ⧸ 𝔪)
+  have : Module.Flat k (B ⧸ 𝔪) := inferInstance
+  have : Module.IsTorsionFree k (B ⧸ 𝔪) := inferInstance
   let ψ : (B ⧸ 𝔪) →ₐ[k] k := IsAlgClosed.lift
   let σ : S' →+* k :=
     ψ.toRingHom.comp ((Ideal.Quotient.mk 𝔪).comp (Algebra.TensorProduct.includeRight (R := S) (A := k) (B := S')).toRingHom)
@@ -632,7 +614,7 @@ theorem solution
   classical
   obtain ⟨φ', rfl⟩ := Spec.map_surjective t
   obtain ⟨S', _, _, _, _, x', -, -, hmem⟩ := hu
-  haveI : Algebra.FiniteType S S' := inferInstance
+  have : Algebra.FiniteType S S' := inferInstance
   obtain ⟨sk, hsk⟩ := Module.FaithfullyFlat.exists_ringHom_comp_algebraMap_eq_of_finiteType_of_isAlgClosed S' K φ'.hom
 
   have transp : ∀ {R : Type} [CommRing R] {t₁ t₂ : Spec (CommRingCat.of R) ⟶ Spec (CommRingCat.of S)} (e : t₁ = t₂)
@@ -640,14 +622,14 @@ theorem solution
         Polarisation.MemKernel u.f u.L u.pol t₂ ⟨z.1, e ▸ z.2⟩ := by
     intro R _ t₁ t₂ e z hz; subst e; exact hz
 
-  letI algL : Algebra S' L := (ψ.comp sk).toAlgebra
+  let algL : Algebra S' L := (ψ.comp sk).toAlgebra
   have eL : Spec.map (CommRingCat.ofHom ψ) ≫ Spec.map φ' = Spec.map (CommRingCat.ofHom ((algebraMap S' L).comp (algebraMap S S'))) := by
     rw [RingHom.algebraMap_toAlgebra, RingHom.comp_assoc, hsk, ← Spec.map_comp]
     rfl
   obtain ⟨m, r, hr, hloc⟩ := (hmem L ⟨y.1, eL ▸ y.2⟩).mp (transp eL y hy)
   have hj : ∃ j, r j ≠ 0 := by
     by_contra h0
-    push_neg at h0
+    push Not at h0
     have hbot : Ideal.span (Set.range r) = ⊥ := Ideal.span_eq_bot.mpr (by rintro _ ⟨j, rfl⟩; exact h0 j)
     exact bot_ne_top (hbot.symm.trans hr)
   obtain ⟨j, hj⟩ := hj
@@ -661,7 +643,7 @@ theorem solution
     rw [← RingHom.comp_assoc, hgj, RingHom.id_comp] at this
     simpa using this
 
-  letI algK : Algebra S' K := sk.toAlgebra
+  let algK : Algebra S' K := sk.toAlgebra
   let z₁ : SchemeHomOver (Spec.map (CommRingCat.ofHom ((algebraMap S' K).comp (algebraMap S S')))) u.f :=
     ⟨Spec.map (CommRingCat.ofHom sk) ≫ (x' h).1, by
       rw [Category.assoc, (x' h).2, ← Spec.map_comp, ← CommRingCat.ofHom_comp]⟩
@@ -747,7 +729,7 @@ theorem transport_comm {g d n : ℕ} {ι : Type}
         θ'.act ((θL h).act s) = (θL h).act (θ'.act s)) := by
   classical
   have hid : Spec.map (CommRingCat.ofHom (RingHom.id S)) = 𝟙 _ := by rw [CommRingCat.ofHom_id, Spec.map_id]
-  haveI : IsIso (Spec.map (CommRingCat.ofHom (RingHom.id S))) := by rw [hid]; infer_instance
+  have : IsIso (Spec.map (CommRingCat.ofHom (RingHom.id S))) := by rw [hid]; infer_instance
   have hg : IsPullback (𝟙 u.A) u.f u.f (Spec.map (CommRingCat.ofHom (RingHom.id S))) :=
     IsPullback.of_horiz_isIso ⟨by rw [hid, Category.id_comp, Category.comp_id]⟩
   have hmul : ∀ {T : Scheme.{0}} (t'' : T ⟶ Spec (CommRingCat.of S)) (a b : SchemeHomOver t'' u.f),
@@ -785,7 +767,7 @@ theorem transport_comm {g d n : ℕ} {ι : Type}
 
 theorem epi_specMap_of_field {K L : Type} [Field K] [Field L] (ψ : K →+* L) : Epi (Spec.map (CommRingCat.ofHom ψ)) := by
   have hff : (CommRingCat.ofHom ψ).hom.FaithfullyFlat := by
-    letI : Algebra K L := ψ.toAlgebra
+    let : Algebra K L := ψ.toAlgebra
     change (algebraMap K L).FaithfullyFlat
     rw [RingHom.faithfullyFlat_algebraMap_iff]
     infer_instance
@@ -835,7 +817,7 @@ theorem solution
 
   obtain ⟨L, instL, instAlgClosed₂, ψ, σ, hσ⟩ :=
     Module.FaithfullyFlat.exists_ringHom_isAlgClosed_comp_algebraMap_eq S' K (Spec.preimage t).hom
-  haveI hepi : Epi (Spec.map (CommRingCat.ofHom ψ)) := ThetaPointFieldExtension.epi_specMap_of_field ψ
+  have hepi : Epi (Spec.map (CommRingCat.ofHom ψ)) := ThetaPointFieldExtension.epi_specMap_of_field ψ
 
   have htR : Spec.map (CommRingCat.ofHom σ) ≫ Spec.map (CommRingCat.ofHom (algebraMap S S')) =
       Spec.map (CommRingCat.ofHom ψ) ≫ t := by
@@ -1072,7 +1054,7 @@ theorem isSplitMono_of_comp_eq {C : Type*} [Category C] {X Y Z : C} (f : X ⟶ Y
 theorem isIso_of_comp_eq {C : Type*} [Category C] {X Y Z : C} (f : X ⟶ Y) (r : Y ⟶ Z) (i : X ⟶ Z) (hi : IsIso i) (hr : Mono r)
     (h : f ≫ r = i) : IsIso f := by
   have h1 : f ≫ (r ≫ inv i) = 𝟙 _ := by rw [← Category.assoc, h, IsIso.hom_inv_id]
-  haveI : Mono (r ≫ inv i) := mono_comp _ _
+  have : Mono (r ≫ inv i) := mono_comp _ _
   have h2 : (r ≫ inv i) ≫ f = 𝟙 _ := by
     rw [← cancel_mono (r ≫ inv i), Category.assoc, h1, Category.comp_id, Category.id_comp]
   exact ⟨⟨r ≫ inv i, h1, h2⟩⟩
@@ -1105,7 +1087,7 @@ theorem isIso_fiber {X Y : Pseudofunctor.CoGrothendieck Scheme.Modules.fibration
     IsIso g.hom.fiber := by
   have e1 := Hom.congr g.hom_inv_id
   simp only [categoryStruct_comp_fiber, categoryStruct_id_fiber] at e1
-  haveI : IsSplitMono g.inv.fiber := isSplitMono_fiber g.symm
+  have : IsSplitMono g.inv.fiber := isSplitMono_fiber g.symm
   have m1 : Mono ((Scheme.Modules.fibration.map g.hom.base.op.toLoc).toFunctor.map g.inv.fiber) := inferInstance
   have m2 : Mono ((Scheme.Modules.fibration.mapComp g.inv.base.op.toLoc g.hom.base.op.toLoc).inv.toNatTrans.app X.fiber) :=
     @IsIso.mono_of_iso _ _ _ _ _ (mono_mapComp_inv_app g.hom g.inv)
@@ -1580,13 +1562,13 @@ theorem isIso_fiber (g : RiemannForm.modulePair (A := A) M ≅ RiemannForm.modul
   have hsec' : g.inv.fiber ≫ (((Scheme.Modules.pullback g.inv.base).map g.hom.fiber ≫
       (Scheme.Modules.pullbackComp g.inv.base g.hom.base).hom.app M) ≫ inv Y') = 𝟙 M := by
     rw [← Category.assoc, e2, IsIso.hom_inv_id]
-  haveI : IsSplitMono g.inv.fiber := IsSplitMono.mk' ⟨_, hsec'⟩
-  haveI : IsSplitMono ((Scheme.Modules.pullback g.hom.base).map g.inv.fiber) :=
+  have : IsSplitMono g.inv.fiber := IsSplitMono.mk' ⟨_, hsec'⟩
+  have : IsSplitMono ((Scheme.Modules.pullback g.hom.base).map g.inv.fiber) :=
     IsSplitMono.mk' ⟨(Scheme.Modules.pullback g.hom.base).map (retraction g.inv.fiber), by
       rw [← CategoryTheory.Functor.map_comp, IsSplitMono.id, CategoryTheory.Functor.map_id]⟩
-  haveI : Mono ρ := by rw [hρ]; infer_instance
-  haveI : IsSplitEpi ρ := IsSplitEpi.mk' ⟨_, hsec⟩
-  haveI : IsIso ρ := isIso_of_mono_of_isSplitEpi ρ
+  have : Mono ρ := by rw [hρ]; infer_instance
+  have : IsSplitEpi ρ := IsSplitEpi.mk' ⟨_, hsec⟩
+  have : IsIso ρ := isIso_of_mono_of_isSplitEpi ρ
   rw [← IsIso.inv_eq_of_inv_hom_id hsec]
   infer_instance
 
@@ -1594,7 +1576,7 @@ theorem nonempty_iso_of_thetaGroup {k : Type} [Field k] (f : A ⟶ Spec (CommRin
     (hc : L.IsCommutative) (γ : RiemannForm.thetaGroup f L hc M) :
     Nonempty ((Scheme.Modules.pullback (RiemannForm.translation f L
       (RelativeGroupLaw.AlgPoints.toPoint (Multiplicative.toAdd (RiemannForm.thetaGroup.pt f L hc M γ))))).obj M ≅ M) := by
-  haveI := isIso_fiber γ.1.1
+  have := isIso_fiber γ.1.1
   refine ⟨(Scheme.Modules.pullbackCongr ?_).app M ≪≫ (asIso γ.1.1.hom.fiber).symm⟩
   rw [RiemannForm.thetaGroup.base_eq, RiemannForm.thetaGroup.pt_apply]
   rfl
@@ -1746,7 +1728,7 @@ theorem solution
   obtain ⟨h₀, hh₀⟩ := hθx
   rcases Nat.eq_zero_or_pos g with hg | hg
   ·
-    haveI : IsEmpty (Fin g) := by rw [hg]; infer_instance
+    have : IsEmpty (Fin g) := by rw [hg]; infer_instance
     rw [hh₀, Subsingleton.elim h₀ 0, hx0]
   have hm' : ((a + b : ℕ) : K) ≠ 0 := hm hg
 
@@ -1927,7 +1909,7 @@ theorem solution
       xL hxL0 hxLmul hxLinj hxLK θL hθL θ' hcommL
 
   apply Subtype.ext
-  haveI := hepi
+  have := hepi
   apply (cancel_epi (Spec.map (CommRingCat.ofHom ψ))).mp
   rw [← hθ', hptL]
 

@@ -1,25 +1,8 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Basic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.StandardCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.TwistingSheaf
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.CoverComap
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.TwistTrivialOnChart
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechFiniteness.Proper
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.TwistQuasicoherent
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.TwistCoherentFlat
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.HomologicalAlgebra.ModuleComplexes.ExactOfFibrewiseExact
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.HomologicalAlgebra.ModuleComplexes.FlatKernelBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoChartCech
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.HilbertFunctor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.TwistCochainBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.FormsToTwistSections
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.BaseChangePreimageBasicOpen
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Hom
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.ModuliSpaces.HilbertFunctor.TwistCohomologyVanishing
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.SpreadingOutFlatSubscheme
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.DifferentialSquareZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.ClosedSubschemeBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.HomologicalAlgebra.ModuleComplexes.ExactnessFieldExtension
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.BaseChangeComposition
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.HomologicalAlgebra.ModuleComplexes.KernelBaseChangeProjective
@@ -92,7 +75,7 @@ theorem flat_sections {A : Type u} [CommRing A] {Z : Scheme.{u}} (πZ : Z ⟶ Sp
     (U : Z.Opens) (hU : IsAffineOpen U) :
     letI := Scheme.TwoAffineOpenCover.algebraOfHom πZ U
     Module.Flat A Γ(Z, U) := by
-  haveI : IsAffine U.toScheme := hU
+  have : IsAffine U.toScheme := hU
 
   have hflat : ((U.ι ≫ πZ).appTop).hom.Flat := Scheme.Hom.flat_appTop (U.ι ≫ πZ)
 
@@ -114,16 +97,16 @@ theorem flat_cochain {A : Type u} [CommRing A] {n : ℕ} {Z : Scheme.{u}}
     (ι : Z ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) A)) [IsAffineHom ι]
     [Flat (ι ≫ ProjSpace.π A n)] (d i : ℕ) :
     Module.Flat A ((ProjSpace.twist (ι ≫ ProjSpace.π A n) ι d).cochain (ProjSpace.stdCoverPullback ι) i) := by
-  haveI : ∀ s : (ProjSpace.stdCoverPullback ι).Idx i,
+  have : ∀ s : (ProjSpace.stdCoverPullback ι).Idx i,
       Module.Flat A (ProjSpace.twistObj (ι ≫ ProjSpace.π A n) ι d ((ProjSpace.stdCoverPullback ι).inter s)) := by
     intro s
     obtain ⟨f, -, -⟩ := AlgebraicGeometry.ProjSpace.exists_linearEquiv_twistObj_of_le_pullbackChart (ι ≫ ProjSpace.π A n) ι d
       (inter_le_pullbackChart ι s 0)
-    letI := Scheme.TwoAffineOpenCover.algebraOfHom (ι ≫ ProjSpace.π A n) ((ProjSpace.stdCoverPullback ι).inter s)
-    haveI : IsScalarTower A Γ(Z, (ProjSpace.stdCoverPullback ι).inter s)
+    let := Scheme.TwoAffineOpenCover.algebraOfHom (ι ≫ ProjSpace.π A n) ((ProjSpace.stdCoverPullback ι).inter s)
+    have : IsScalarTower A Γ(Z, (ProjSpace.stdCoverPullback ι).inter s)
         (ProjSpace.twistObj (ι ≫ ProjSpace.π A n) ι d ((ProjSpace.stdCoverPullback ι).inter s)) :=
       (ProjSpace.twist (ι ≫ ProjSpace.π A n) ι d).isScalarTower _
-    haveI := flat_sections (ι ≫ ProjSpace.π A n) ((ProjSpace.stdCoverPullback ι).inter s) (isAffineOpen_inter ι s)
+    have := flat_sections (ι ≫ ProjSpace.π A n) ((ProjSpace.stdCoverPullback ι).inter s) (isAffineOpen_inter ι s)
     exact Module.Flat.of_linearEquiv (f.restrictScalars A)
   show Module.Flat A (∀ s : (ProjSpace.stdCoverPullback ι).Idx i,
     ProjSpace.twistObj (ι ≫ ProjSpace.π A n) ι d ((ProjSpace.stdCoverPullback ι).inter s))
@@ -135,7 +118,7 @@ theorem flat_cochain {A : Type u} [CommRing A] {n : ℕ} {Z : Scheme.{u}}
 theorem subsingleton_cochain {R : Type u} [CommRing R] {n : ℕ} {V : Scheme.{u}} {π : V ⟶ Spec (.of R)}
     (F : OModulePresheaf π) (φ : V ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R)) [IsAffineHom φ]
     (i : ℕ) (hi : n + 1 ≤ i) : Subsingleton (F.cochain (ProjSpace.stdCoverPullback φ) i) := by
-  haveI : IsEmpty ((ProjSpace.stdCoverPullback φ).Idx i) := ⟨fun s => by
+  have : IsEmpty ((ProjSpace.stdCoverPullback φ).Idx i) := ⟨fun s => by
     have := Fintype.card_le_of_injective _ s.2.injective
     have hc : Fintype.card (ProjSpace.stdCoverPullback φ).ι = n + 1 := by
       show Fintype.card (ULift (Fin (n + 1))) = n + 1
@@ -154,7 +137,7 @@ theorem solution
     (∀ i : ℕ, Module.Flat A ((ProjSpace.twist (ι ≫ ProjSpace.π A n) ι d).cochain (ProjSpace.stdCoverPullback ι) i)) ∧
     (∀ i : ℕ, n + 1 ≤ i →
       Subsingleton ((ProjSpace.twist (ι ≫ ProjSpace.π A n) ι d).cochain (ProjSpace.stdCoverPullback ι) i)) := by
-  haveI := hfl
+  have := hfl
   exact ⟨fun i => flat_cochain ι d i, fun i hi => subsingleton_cochain _ ι i hi⟩
 end S_AlgebraicGeometry_ProjSpace_flat_cochain_twist_and_subsingleton_cochain_of_flat
 end FermatProofs
@@ -197,8 +180,8 @@ theorem solution
     (ι : Z ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) A)) [IsClosedImmersion ι] (d : ℕ) :
     Module.Finite A ((ProjSpace.twist (ι ≫ ProjSpace.π A n) ι d).H0 (ProjSpace.stdCoverPullback ι)) ∧
     (∀ i : ℕ, Module.Finite A ((ProjSpace.twist (ι ≫ ProjSpace.π A n) ι d).HSucc (ProjSpace.stdCoverPullback ι) i)) := by
-  haveI : IsProper (ι ≫ ProjSpace.π A n) := inferInstance
-  haveI : IsSeparated (ι ≫ ProjSpace.π A n) := inferInstance
+  have : IsProper (ι ≫ ProjSpace.π A n) := inferInstance
+  have : IsSeparated (ι ≫ ProjSpace.π A n) := inferInstance
   exact AlgebraicGeometry.OModulePresheaf.cechFinite_of_isProper (ProjSpace.twist (ι ≫ ProjSpace.π A n) ι d)
     (AlgebraicGeometry.ProjSpace.isCoherent_twist_and_flat (ι ≫ ProjSpace.π A n) ι d).1
     (AlgebraicGeometry.ProjSpace.isQuasicoherent_twist (ι ≫ ProjSpace.π A n) ι d) (ProjSpace.stdCoverPullback ι)
@@ -353,7 +336,7 @@ theorem solution
         Module.Finite T (↥(LinearMap.ker (g.baseChange T)) ⧸
           (LinearMap.range (f.baseChange T)).comap (LinearMap.ker (g.baseChange T)).subtype)) := by
   classical
-  letI iK' : AddCommGroup ↥(LinearMap.ker (g.baseChange T)) :=
+  let iK' : AddCommGroup ↥(LinearMap.ker (g.baseChange T)) :=
     Submodule.addCommGroup (M := T ⊗[R] N) (LinearMap.ker (g.baseChange T))
 
   have hfK : ∀ m, f m ∈ LinearMap.ker g := fun m => by
@@ -411,7 +394,7 @@ theorem solution
   refine ⟨kerBaseChangeHom_bijective T g, ⟨e⟩, ?_, fun hfin => ?_⟩
   · constructor
     · intro hle
-      haveI : Subsingleton (↥(LinearMap.ker (g.baseChange T)) ⧸
+      have : Subsingleton (↥(LinearMap.ker (g.baseChange T)) ⧸
           (LinearMap.range (f.baseChange T)).comap (LinearMap.ker (g.baseChange T)).subtype) := by
         refine ⟨fun a b => ?_⟩
         obtain ⟨x, rfl⟩ := Submodule.mkQ_surjective _ a
@@ -420,15 +403,15 @@ theorem solution
         exact hle (x - y).2
       exact e.toEquiv.subsingleton
     · intro hs y hy
-      haveI := hs
-      haveI : Subsingleton (↥(LinearMap.ker (g.baseChange T)) ⧸
+      have := hs
+      have : Subsingleton (↥(LinearMap.ker (g.baseChange T)) ⧸
           (LinearMap.range (f.baseChange T)).comap (LinearMap.ker (g.baseChange T)).subtype) :=
         e.symm.toEquiv.subsingleton
       have h0 : ((LinearMap.range (f.baseChange T)).comap
           (LinearMap.ker (g.baseChange T)).subtype).mkQ ⟨y, hy⟩ = 0 := Subsingleton.elim _ _
       rw [Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero, Submodule.mem_comap] at h0
       exact h0
-  · haveI := hfin
+  · have := hfin
     exact Module.Finite.equiv e
 end S_Module_Flat_bijective_kerBaseChangeHom_and_nonempty_homology_baseChange_linearEquiv
 end FermatProofs
@@ -525,7 +508,7 @@ theorem solution
       show (d (i + 1)).baseChange S₀ ∘ₗ (d i).baseChange S₀ = 0
       rw [← LinearMap.baseChange_comp, hdd, LinearMap.baseChange_zero]
     · intro i hi
-      haveI := hbd i hi
+      have := hbd i hi
       exact subsingleton_tensor S₀ (C i)
     · intro i
       exact (Module.Flat.bijective_kerBaseChangeHom_and_nonempty_homology_baseChange_linearEquiv S₀ (d i)
@@ -544,8 +527,8 @@ theorem solution
   have ha : ∀ i : ℕ, ∃ a : R, a ∉ 𝔭.asIdeal ∧ Subsingleton (LocalizedModule.Away a
       (LinearMap.ker (d (i + 1)) ⧸ (LinearMap.range (d i)).comap (LinearMap.ker (d (i + 1))).subtype)) := by
     intro i
-    haveI := hfin i
-    haveI := hsub₀ i
+    have := hfin i
+    have := hsub₀ i
     obtain ⟨a, ha, hs⟩ := IsLocalizedModule.exists_subsingleton_away
       (TensorProduct.mk R S₀ (LinearMap.ker (d (i + 1)) ⧸
         (LinearMap.range (d i)).comap (LinearMap.ker (d (i + 1))).subtype) 1) 𝔭.asIdeal
@@ -556,7 +539,7 @@ theorem solution
       obtain ⟨i, -, hi⟩ := Ideal.IsPrime.prod_mem_iff.mp hmem
       exact ha i hi
   · intro S _ _ _ i
-    haveI : Module.Flat R S := IsLocalization.flat S (Submonoid.powers (∏ i ∈ Finset.range n, a i))
+    have : Module.Flat R S := IsLocalization.flat S (Submonoid.powers (∏ i ∈ Finset.range n, a i))
     refine (Module.Flat.bijective_kerBaseChangeHom_and_nonempty_homology_baseChange_linearEquiv S (d i)
         (d (i + 1)) (hdd i)).2.2.1.mpr ?_
     rw [IsLocalizedModule.subsingleton_iff (Submonoid.powers (∏ i ∈ Finset.range n, a i))
@@ -569,7 +552,7 @@ theorem solution
       refine ⟨(∏ i ∈ Finset.range n, a i) ^ k, ⟨k, rfl⟩, ?_⟩
       rw [hc, mul_pow, mul_comm, mul_smul, hr, smul_zero]
     · refine ⟨1, Submonoid.one_mem _, ?_⟩
-      haveI : Subsingleton (C (i + 1)) := hbd (i + 1) (by omega)
+      have : Subsingleton (C (i + 1)) := hbd (i + 1) (by omega)
       obtain ⟨x, rfl⟩ := Submodule.Quotient.mk_surjective _ m
       rw [one_smul, show x = 0 from Subtype.ext (Subsingleton.elim _ _), Submodule.Quotient.mk_zero]
 end S_Module_Flat_exists_forall_isUnit_ker_baseChange_le_range_of_ker_baseChange_residueField_le_range
@@ -746,18 +729,18 @@ theorem solution
       Function.Bijective (TwoChartCech.kerBaseChangeHom (d 0) A) := by
   classical
 
-  haveI : Module.Flat R S := IsLocalization.flat S (Submonoid.powers g)
-  haveI : IsNoetherianRing S :=
+  have : Module.Flat R S := IsLocalization.flat S (Submonoid.powers g)
+  have : IsNoetherianRing S :=
     IsLocalization.isNoetherianRing (Submonoid.powers g) S inferInstance
-  letI : Algebra S A := (IsLocalization.Away.lift g (g := algebraMap R A) hA).toAlgebra
-  haveI : IsScalarTower R S A :=
+  let : Algebra S A := (IsLocalization.Away.lift g (g := algebraMap R A) hA).toAlgebra
+  have : IsScalarTower R S A :=
     IsScalarTower.of_algebraMap_eq fun x =>
       (IsLocalization.Away.lift_eq g (g := algebraMap R A) hA x).symm
 
   have hdd' : ∀ i, (d (i + 1)).baseChange S ∘ₗ (d i).baseChange S = 0 := fun i => by
     rw [← LinearMap.baseChange_comp, hdd, LinearMap.baseChange_zero]
   have hbd' : ∀ i, n ≤ i → Subsingleton (S ⊗[R] C i) := fun i hi => by
-    haveI := hbd i hi
+    have := hbd i hi
     exact subsingleton_tensor S (C i)
   obtain ⟨hflat', hbij', hex'⟩ :=
     Module.Flat.flat_ker_and_bijective_kerBaseChangeHom_of_forall_ker_le_range (R := S)
@@ -800,22 +783,22 @@ theorem solution
       rw [TwoChartCech.kerBaseChangeHom_apply_coe, key R S A (d 0), hz]
 
   have hfinA : Module.Finite A (LinearMap.ker ((d 0).baseChange A)) := by
-    haveI := hfin0
+    have := hfin0
     exact Module.Finite.equiv (LinearEquiv.ofBijective (TwoChartCech.kerBaseChangeHom (d 0) A) hbijA)
   have hprojS : Module.Projective S (LinearMap.ker ((d 0).baseChange S)) := by
-    haveI : Module.Flat S (LinearMap.ker ((d 0).baseChange S)) := hflat'
-    haveI : Module.Finite S (S ⊗[R] LinearMap.ker (d 0)) := by
-      haveI := hfin0
+    have : Module.Flat S (LinearMap.ker ((d 0).baseChange S)) := hflat'
+    have : Module.Finite S (S ⊗[R] LinearMap.ker (d 0)) := by
+      have := hfin0
       infer_instance
-    haveI : Module.Finite S (LinearMap.ker ((d 0).baseChange S)) :=
+    have : Module.Finite S (LinearMap.ker ((d 0).baseChange S)) :=
       Module.Finite.of_surjective (TwoChartCech.kerBaseChangeHom (d 0) S)
         (kerBaseChangeHom_bijective S (d 0)).2
-    haveI := Module.finitePresentation_of_finite S (LinearMap.ker ((d 0).baseChange S))
+    have := Module.finitePresentation_of_finite S (LinearMap.ker ((d 0).baseChange S))
     exact Module.Flat.projective_of_finitePresentation (R := S)
       (M := LinearMap.ker ((d 0).baseChange S))
   have hprojA : Module.Projective A (LinearMap.ker ((d 0).baseChange A)) := by
-    haveI := hprojS
-    haveI : Module.Projective A (A ⊗[S] LinearMap.ker ((d 0).baseChange S)) :=
+    have := hprojS
+    have : Module.Projective A (A ⊗[S] LinearMap.ker ((d 0).baseChange S)) :=
       Module.Projective.tensorProduct
     exact Module.Projective.of_equiv
       (((LinearEquiv.baseChange S A _ _ (kerEquiv S (d 0))).symm.trans
@@ -870,11 +853,11 @@ theorem solution
   classical
 
   let S := Localization.Away g
-  haveI : IsNoetherianRing S := IsLocalization.isNoetherianRing (Submonoid.powers g) S inferInstance
-  haveI : Module.Projective S (S ⊗[R] M) := hproj S (IsLocalization.Away.algebraMap_isUnit g)
-  haveI : Module.Finite S (S ⊗[R] M) := inferInstance
-  haveI : Module.FinitePresentation S (S ⊗[R] M) := Module.finitePresentation_of_finite S _
-  haveI : Module.Flat S (S ⊗[R] M) := inferInstance
+  have : IsNoetherianRing S := IsLocalization.isNoetherianRing (Submonoid.powers g) S inferInstance
+  have : Module.Projective S (S ⊗[R] M) := hproj S (IsLocalization.Away.algebraMap_isUnit g)
+  have : Module.Finite S (S ⊗[R] M) := inferInstance
+  have : Module.FinitePresentation S (S ⊗[R] M) := Module.finitePresentation_of_finite S _
+  have : Module.Flat S (S ⊗[R] M) := inferInstance
   have hlc : IsLocallyConstant (Module.rankAtStalk (R := S) (S ⊗[R] M)) := Module.isLocallyConstant_rankAtStalk
 
   have hdisj : Disjoint (Submonoid.powers g : Set R) ↑𝔭.asIdeal :=
@@ -907,8 +890,8 @@ theorem solution
     rw [map_mul] at hu
     have hug : IsUnit (algebraMap R A g) := isUnit_of_mul_isUnit_left hu
     have hu₁ : IsUnit (algebraMap R A g₁) := isUnit_of_mul_isUnit_right hu
-    letI : Algebra S A := (IsLocalization.Away.lift g (g := algebraMap R A) hug).toAlgebra
-    haveI : IsScalarTower R S A :=
+    let : Algebra S A := (IsLocalization.Away.lift g (g := algebraMap R A) hug).toAlgebra
+    have : IsScalarTower R S A :=
       IsScalarTower.of_algebraMap_eq fun r => (IsLocalization.Away.lift_eq g hug r).symm
     have e : A ⊗[S] (S ⊗[R] M) ≃ₗ[A] A ⊗[R] M := TensorProduct.AlgebraTensorModule.cancelBaseChange R S A A M
     rw [← congrFun (Module.rankAtStalk_eq_of_equiv e) 𝔮, Module.rankAtStalk_baseChange]
@@ -1000,7 +983,7 @@ theorem solution
   have hB2 := fun (A : Type u) [CommRing A] [Algebra R A] (hA : IsUnit (algebraMap R A g)) =>
     Module.Flat.projective_ker_baseChange_of_isLocalizationAway_of_ker_baseChange_le_range
       C d hdd n hbd hfin0 g (Localization.Away g) (hexS (Localization.Away g)) A hA
-  haveI := hfin0
+  have := hfin0
   have hproj : ∀ (A : Type u) [CommRing A] [Algebra R A], IsUnit (algebraMap R A g) →
       Module.Projective A (A ⊗[R] LinearMap.ker (d 0)) := by
     intro A _ _ hA
@@ -1430,8 +1413,8 @@ theorem solution
     rw [eK.finrank_eq, ← (LinearEquiv.ofEq _ _ hrange).finrank_eq, ← cK.quotKerEquivRange.finrank_eq,
       ← (Submodule.quotEquivOfEq _ _ hker.symm).finrank_eq]
 
-    haveI := q.finite_piece d
-    haveI := q.projective_piece d
+    have := q.finite_piece d
+    have := q.projective_piece d
     have hr := q.rankAtStalk_piece d ⟨(⊥ : Ideal K), Ideal.isPrime_bot⟩
     rw [Module.rankAtStalk_eq_finrank_of_free] at hr
     exact hr
@@ -1518,7 +1501,7 @@ variable {A : Type u} [CommRing A] {n : ℕ}
 theorem finite_homogeneousSubmodule (d : ℕ) :
     Module.Finite A ↥(homogeneousSubmodule (Fin (n + 1)) A d) := by
   rw [MvPolynomial.homogeneousSubmodule_eq_finsupp_supported]
-  haveI : Finite {x : Fin (n + 1) →₀ ℕ | x.degree = d} :=
+  have : Finite {x : Fin (n + 1) →₀ ℕ | x.degree = d} :=
     ((Finsupp.finite_of_degree_le d).subset fun x (hx : x.degree = d) => le_of_eq hx).to_subtype
   exact Module.Finite.of_basis (MvPolynomial.basisRestrictSupport A {x : Fin (n + 1) →₀ ℕ | x.degree = d})
 
@@ -1540,7 +1523,7 @@ theorem natCard_degree_eq (d : ℕ) : Nat.card {s : Fin (n + 1) →₀ ℕ // s.
         rw [Multiset.toFinsupp_toMultiset] at h1
         rw [Finsupp.degree_apply]
         have h2 : (t : Multiset (Fin (n + 1))).card = d := t.2
-        simpa [Finsupp.sum, h2] using h1.symm⟩
+        simp [Finsupp.sum, h2]⟩
       left_inv := fun s => by
         apply Subtype.ext
         simp
@@ -1591,7 +1574,7 @@ theorem exists_finset_sum_mul_eq (J₀ : Set (MvPolynomial (Fin (n + 1)) A))
     obtain ⟨hGt, hGe⟩ := Finset.mem_filter.mp hG
     exact ⟨hGe, he G (ht hGt), homogeneousComponent_isHomogeneous _ _⟩
   · have hFd : homogeneousComponent d F = F := by
-      rw [homogeneousComponent_of_mem ((mem_homogeneousSubmodule d F).mpr hF), if_pos rfl]
+      rw [homogeneousComponent_of_mem ((mem_homogeneousSubmodule d F).mpr hF), ite_eq_left rfl]
     rw [Finset.sum_filter, ← hFd, ← hsum, map_sum]
     refine Finset.sum_congr rfl fun G hG => ?_
     rw [smul_eq_mul,
@@ -1711,23 +1694,23 @@ theorem solution
             rankAtStalk_piece := fun d 𝔮 => ?_ }, rfl⟩
   · rcases Nat.lt_or_ge d m with hd | hd
     · obtain ⟨e⟩ := e_lt d hd
-      haveI := finite_homogeneousSubmodule (A := A) (n := n) d
+      have := finite_homogeneousSubmodule (A := A) (n := n) d
       exact Module.Finite.equiv e.symm
     · obtain ⟨e⟩ := e_ge d hd
-      haveI := hfin d hd
+      have := hfin d hd
       exact Module.Finite.equiv e.symm
   · rcases Nat.lt_or_ge d m with hd | hd
     · obtain ⟨e⟩ := e_lt d hd
-      haveI := free_homogeneousSubmodule (A := A) (n := n) d
+      have := free_homogeneousSubmodule (A := A) (n := n) d
       exact Module.Projective.of_equiv e.symm
     · obtain ⟨e⟩ := e_ge d hd
-      haveI := hproj d hd
+      have := hproj d hd
       exact Module.Projective.of_equiv e.symm
   · rcases Nat.lt_or_ge d m with hd | hd
     · obtain ⟨e⟩ := e_lt d hd
-      haveI : Nontrivial A := ⟨⟨1, 0, fun h10 => 𝔮.2.ne_top
+      have : Nontrivial A := ⟨⟨1, 0, fun h10 => 𝔮.2.ne_top
         ((Ideal.eq_top_iff_one _).mpr (h10.symm ▸ 𝔮.1.zero_mem))⟩⟩
-      haveI := free_homogeneousSubmodule (A := A) (n := n) d
+      have := free_homogeneousSubmodule (A := A) (n := n) d
       rw [congrFun (Module.rankAtStalk_eq_of_equiv e) 𝔮,
         congrFun (Module.rankAtStalk_eq_finrank_of_free (R := A)
           (M := ↥(homogeneousSubmodule (Fin (n + 1)) A d))) 𝔮,
@@ -2155,11 +2138,11 @@ theorem local_data {A : Type} [CommRing A] {n : ℕ} {Z : Scheme.{0}}
           (LinearMap.ker (((ProjSpace.twist (ι₀ ≫ ProjSpace.π A₀ n) ι₀ d).d (ProjSpace.stdCoverPullback ι₀) 0).baseChange A')) 𝔮' = h d) ∧
         LinearMap.ker (((ProjSpace.twist (ι₀ ≫ ProjSpace.π A₀ n) ι₀ d).d (ProjSpace.stdCoverPullback ι₀) 0).baseChange A') ≤ LinearMap.range (Θ₀.baseChange A') := by
   classical
-  haveI := IsScalarTower.of_algebraMap_eq (R := A₀) (S := A) (A := kb) fun x => (hST x).symm
-  haveI := IsScalarTower.of_algebraMap_eq (R := A₀) (S := 𝔭₀.asIdeal.ResidueField) (A := kb) fun x => (hST' x).symm
+  have := IsScalarTower.of_algebraMap_eq (R := A₀) (S := A) (A := kb) fun x => (hST x).symm
+  have := IsScalarTower.of_algebraMap_eq (R := A₀) (S := 𝔭₀.asIdeal.ResidueField) (A := kb) fun x => (hST' x).symm
   have h8 := AlgebraicGeometry.ProjSpace.exists_isClosedImmersion_isPullback_comp_eq_map ι kb
   obtain ⟨Zk, ιk, hclk, e, hpb, hcomp⟩ := h8
-  haveI := hclk
+  have := hclk
   have hfq := exists_place_above₆ kb Zk ιk e hclk hpb hcomp
   obtain ⟨q, hq⟩ := hfq
   have hreg := hREG kb Zk ιk q hq d hd
@@ -2173,7 +2156,7 @@ theorem local_data {A : Type} [CommRing A] {n : ℕ} {Z : Scheme.{0}}
 
   have hA1 := AlgebraicGeometry.ProjSpace.flat_cochain_twist_and_subsingleton_cochain_of_flat ι₀ hfl₀ d
   have hA2 := AlgebraicGeometry.ProjSpace.finite_H0_twist_and_finite_HSucc_twist_of_isClosedImmersion ι₀ d
-  haveI : ∀ i : ℕ, Module.Flat A₀ ((ProjSpace.twist (ι₀ ≫ ProjSpace.π A₀ n) ι₀ d).cochain (ProjSpace.stdCoverPullback ι₀) i) := hA1.1
+  have : ∀ i : ℕ, Module.Flat A₀ ((ProjSpace.twist (ι₀ ≫ ProjSpace.π A₀ n) ι₀ d).cochain (ProjSpace.stdCoverPullback ι₀) i) := hA1.1
 
   have hB := Module.Flat.exists_forall_isUnit_projective_ker_baseChange_of_ker_baseChange_residueField_le_range
     (fun i => (ProjSpace.twist (ι₀ ≫ ProjSpace.π A₀ n) ι₀ d).cochain (ProjSpace.stdCoverPullback ι₀) i)
@@ -2196,7 +2179,7 @@ theorem local_data {A : Type} [CommRing A] {n : ℕ} {Z : Scheme.{0}}
     apply Subtype.ext
     rw [TwoChartCech.kerBaseChangeHom_apply_coe, TwoChartCech.kerBaseChangeHom_apply_coe,
       ← LinearMap.comp_apply, ← LinearMap.baseChange_comp, hΘ', hw, TwoChartCech.kerBaseChangeHom_apply_coe]
-  haveI : Module.Finite A₀ ↥(LinearMap.ker ((ProjSpace.twist (ι₀ ≫ ProjSpace.π A₀ n) ι₀ d).d (ProjSpace.stdCoverPullback ι₀) 0)) := hA2.1
+  have : Module.Finite A₀ ↥(LinearMap.ker ((ProjSpace.twist (ι₀ ≫ ProjSpace.π A₀ n) ι₀ d).d (ProjSpace.stdCoverPullback ι₀) 0)) := hA2.1
   have hF := Module.exists_forall_isUnit_surjective_baseChange_of_surjective_baseChange_residueField Θ' 𝔭₀ hsurjκ
   obtain ⟨g₂, hg₂, H₂⟩ := hF
 
@@ -2261,13 +2244,13 @@ theorem solution
   obtain ⟨D₀, hREG⟩ :=
     AlgebraicGeometry.HilbertFunctor.exists_forall_subsingleton_HSucc_twist_and_forall_H0_exists_of_point_hilbertFunctionOf n P hP
   refine ⟨D₀, fun m hm A _ Z ι hcl hfl hlfp exists_place_above₆ => ?_⟩
-  haveI := hcl
+  have := hcl
 
   obtain ⟨A₀, hA₀, Z₀, ι₀, g, hcl₀, hfl₀, hlfp₀, hpb₀, hcomp₀⟩ :=
     AlgebraicGeometry.ProjSpace.exists_fg_subalgebra_isClosedImmersion_flat_isPullback_comp_map_of_isClosedImmersion_of_flat_of_locallyOfFinitePresentation n Z ι hcl hfl hlfp
-  haveI := hcl₀
-  haveI : IsNoetherianRing ↥A₀ := by
-    haveI : Algebra.FiniteType ℤ ↥A₀ := ⟨(Subalgebra.fg_top A₀).mpr hA₀⟩
+  have := hcl₀
+  have : IsNoetherianRing ↥A₀ := by
+    have : Algebra.FiniteType ℤ ↥A₀ := ⟨(Subalgebra.fg_top A₀).mpr hA₀⟩
     exact Algebra.FiniteType.isNoetherianRing ℤ ↥A₀
 
   choose Θ₀ hΘ₀ hΘ₀ker using fun d => exists_theta (A := ↥A₀) ι₀ d
@@ -2282,7 +2265,7 @@ theorem solution
     intro d hd
     refine Module.finite_projective_ker_baseChange_of_forall_exists_isUnit A (((ProjSpace.twist (ι₀ ≫ ProjSpace.π ↥A₀ n) ι₀ d).d (ProjSpace.stdCoverPullback ι₀) 0)) (Θ₀ d) (hilbertFunctionOf n P m d) (fun 𝔮 => ?_)
 
-    letI algκ : Algebra (PrimeSpectrum.comap (algebraMap (↥A₀) A) 𝔮).asIdeal.ResidueField
+    let algκ : Algebra (PrimeSpectrum.comap (algebraMap (↥A₀) A) 𝔮).asIdeal.ResidueField
         (AlgebraicClosure 𝔮.asIdeal.ResidueField) :=
       ((algebraMap 𝔮.asIdeal.ResidueField (AlgebraicClosure 𝔮.asIdeal.ResidueField)).comp
         (Ideal.ResidueField.map (PrimeSpectrum.comap (algebraMap (↥A₀) A) 𝔮).asIdeal 𝔮.asIdeal
@@ -2318,7 +2301,7 @@ theorem solution
   rw [hp]
   congr 1
   ext F
-  simp only [Set.mem_setOf_eq]
+  simp only [Set.mem_ofPred_eq]
   refine exists_congr fun d => exists_congr fun hF => and_congr_right fun _ => ?_
   exact (Iff.intro (fun h => congrArg Subtype.val h) (fun h => Subtype.ext h)).trans
     (theta_eq_zero_iff ι d (Θ d) (hΘ d) F hF)

@@ -1,5 +1,3 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.NoetherianApproximation.FinitePresentationModel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Descent.SeparatedFiniteTypeModel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Descent.ProperFiniteTypeModel
@@ -9,7 +7,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.Fram
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackLocalSection
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.NoetherianApproximation.DescendFinitelyManyMorphisms
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Descent.ClosedImmersionQuasiCompactModel
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.BaseChange
 section
 namespace FermatProofs.S_AlgebraicGeometry_geometricallyConnected_of_forall_connectedSpace_pullback_of_isAlgClosed
 
@@ -32,7 +29,7 @@ theorem solution
   let b : Spec (CommRingCat.of K) ⟶ Spec (CommRingCat.of R) := Spec.map (CommRingCat.ofHom (algebraMap R K))
   have hx : Spec.map (CommRingCat.ofHom x) = a ≫ b := by
     simp only [x, a, b, CommRingCat.ofHom_comp, Spec.map_comp]
-  haveI hk : ConnectedSpace ↥(pullback f (Spec.map (CommRingCat.ofHom x))) := h k x
+  have hk : ConnectedSpace ↥(pullback f (Spec.map (CommRingCat.ofHom x))) := h k x
 
   let p : pullback f (Spec.map (CommRingCat.ofHom x)) ⟶ pullback f b :=
     pullback.lift (pullback.fst _ _) (pullback.snd _ _ ≫ a) (by rw [pullback.condition, hx, Category.assoc])
@@ -40,10 +37,10 @@ theorem solution
     refine IsPullback.of_right ?_ (pullback.lift_snd _ _ _) (IsPullback.of_hasPullback f b)
     rw [pullback.lift_fst, ← hx]
     exact IsPullback.of_hasPullback f _
-  haveI : Surjective a := by
-    haveI : Subsingleton ↥(Spec (CommRingCat.of K)) := inferInstanceAs (Subsingleton (PrimeSpectrum K))
+  have : Surjective a := by
+    have : Subsingleton ↥(Spec (CommRingCat.of K)) := inferInstanceAs (Subsingleton (PrimeSpectrum K))
     infer_instance
-  haveI : Surjective p := MorphismProperty.of_isPullback hp.flip inferInstance
+  have : Surjective p := MorphismProperty.of_isPullback hp.flip inferInstance
 
   rw [connectedSpace_iff_univ, ← Set.range_eq_univ.mpr p.surjective]
   exact isConnected_range p.continuous
@@ -129,7 +126,7 @@ theorem fg_restrictScalars {L : Type u} [CommRing L] (R₁ : Subalgebra ℤ L) (
   exact (Subalgebra.fg_iff_finiteType (T.restrictScalars ℤ)).2 i3
 
 theorem isNoetherianRing_of_fg {L : Type u} [CommRing L] (R : Subalgebra ℤ L) (hR : R.FG) : IsNoetherianRing ↥R := by
-  haveI : Algebra.FiniteType ℤ ↥R := (Subalgebra.fg_iff_finiteType _).1 hR
+  have : Algebra.FiniteType ℤ ↥R := (Subalgebra.fg_iff_finiteType _).1 hR
   exact Algebra.FiniteType.isNoetherianRing ℤ ↥R
 
 variable {S : Type u} [CommRing S] {Z : Scheme.{u}} (f : Z ⟶ Spec (CommRingCat.of S))
@@ -163,7 +160,7 @@ theorem stage_sep (R : Subalgebra ℤ S) (hR : R.FG) {X : Scheme.{u}} (f₁ : X 
     (hc : IsModel f R f₁ c) [QuasiCompact f₁] [QuasiSeparated f₁] [LocallyOfFinitePresentation f₁] [IsSeparated f] :
     ∃ (R' : Subalgebra ℤ S) (_ : R'.FG) (X' : Scheme.{u}) (f' : X' ⟶ Spec (CommRingCat.of ↥R')) (c' : Z ⟶ X'),
       IsModel f R' f' c' ∧ IsSeparated f' ∧ QuasiCompact f' ∧ LocallyOfFinitePresentation f' := by
-  haveI : IsSeparated (pullback.snd f₁ (Spec.map (CommRingCat.ofHom (algebraMap ↥R S)))) :=
+  have : IsSeparated (pullback.snd f₁ (Spec.map (CommRingCat.ofHom (algebraMap ↥R S)))) :=
     prop_snd_of_isPullback f @IsSeparated hc inferInstance
   obtain ⟨T, hT, -, hT'⟩ := AlgebraicGeometry.IsSeparated.exists_fg_subalgebra_of_isSeparated_pullback_snd (A := S) f₁ (∅ : Finset S)
   obtain ⟨c', hc'⟩ := step f R f₁ c hc T
@@ -175,8 +172,8 @@ theorem stage_proper (R : Subalgebra ℤ S) (hR : R.FG) {X : Scheme.{u}} (f₁ :
     (hc : IsModel f R f₁ c) [IsSeparated f₁] [QuasiCompact f₁] [LocallyOfFinitePresentation f₁] [IsProper f] :
     ∃ (R' : Subalgebra ℤ S) (_ : R'.FG) (X' : Scheme.{u}) (f' : X' ⟶ Spec (CommRingCat.of ↥R')) (c' : Z ⟶ X'),
       IsModel f R' f' c' ∧ IsProper f' ∧ LocallyOfFinitePresentation f' := by
-  haveI : IsNoetherianRing ↥R := isNoetherianRing_of_fg R hR
-  haveI : IsProper (pullback.snd f₁ (Spec.map (CommRingCat.ofHom (algebraMap ↥R S)))) :=
+  have : IsNoetherianRing ↥R := isNoetherianRing_of_fg R hR
+  have : IsProper (pullback.snd f₁ (Spec.map (CommRingCat.ofHom (algebraMap ↥R S)))) :=
     prop_snd_of_isPullback f @IsProper hc inferInstance
   obtain ⟨T, hT, -, hT'⟩ := AlgebraicGeometry.IsProper.exists_fg_subalgebra_of_isProper_pullback_snd (A := S) f₁ (∅ : Finset S)
   obtain ⟨c', hc'⟩ := step f R f₁ c hc T
@@ -187,7 +184,7 @@ theorem stage_smooth (R : Subalgebra ℤ S) (hR : R.FG) {X : Scheme.{u}} (f₁ :
     (hc : IsModel f R f₁ c) [IsProper f₁] [LocallyOfFinitePresentation f₁] [Smooth f] :
     ∃ (R' : Subalgebra ℤ S) (_ : R'.FG) (X' : Scheme.{u}) (f' : X' ⟶ Spec (CommRingCat.of ↥R')) (c' : Z ⟶ X'),
       IsModel f R' f' c' ∧ IsProper f' ∧ Smooth f' := by
-  haveI : Smooth (pullback.snd f₁ (Spec.map (CommRingCat.ofHom (algebraMap ↥R S)))) :=
+  have : Smooth (pullback.snd f₁ (Spec.map (CommRingCat.ofHom (algebraMap ↥R S)))) :=
     prop_snd_of_isPullback f @Smooth hc inferInstance
   obtain ⟨T, hT, -, hT'⟩ := AlgebraicGeometry.Smooth.exists_fg_subalgebra_of_smooth_pullback_snd (A := S) f₁ (∅ : Finset S)
   obtain ⟨c', hc'⟩ := step f R f₁ c hc T
@@ -198,8 +195,8 @@ theorem stage_gc (R : Subalgebra ℤ S) (hR : R.FG) {X : Scheme.{u}} (f₁ : X �
     (hc : IsModel f R f₁ c) [IsProper f₁] [Smooth f₁] [GeometricallyConnected f] :
     ∃ (R' : Subalgebra ℤ S) (_ : R'.FG) (X' : Scheme.{u}) (f' : X' ⟶ Spec (CommRingCat.of ↥R')) (c' : Z ⟶ X'),
       IsModel f R' f' c' ∧ IsProper f' ∧ Smooth f' ∧ GeometricallyConnected f' := by
-  haveI : IsNoetherianRing ↥R := isNoetherianRing_of_fg R hR
-  haveI : GeometricallyConnected (pullback.snd f₁ (Spec.map (CommRingCat.ofHom (algebraMap ↥R S)))) :=
+  have : IsNoetherianRing ↥R := isNoetherianRing_of_fg R hR
+  have : GeometricallyConnected (pullback.snd f₁ (Spec.map (CommRingCat.ofHom (algebraMap ↥R S)))) :=
     prop_snd_of_isPullback f @GeometricallyConnected hc inferInstance
   obtain ⟨T, hT, -, hT'⟩ := AlgebraicGeometry.GeometricallyConnected.exists_fg_subalgebra_of_geometricallyConnected_pullback_snd (A := S) f₁ (∅ : Finset S)
   obtain ⟨c', hc'⟩ := step f R f₁ c hc T
@@ -231,22 +228,22 @@ theorem solution
     ∃ (S₁ : Subalgebra ℤ S) (_ : S₁.FG) (Z₁ : Scheme.{u}) (f₁ : Z₁ ⟶ Spec (CommRingCat.of ↥S₁)) (g₁ : Z ⟶ Z₁),
       IsPullback g₁ f f₁ (Spec.map (CommRingCat.ofHom (algebraMap ↥S₁ S))) ∧
       Smooth f₁ ∧ IsProper f₁ ∧ GeometricallyConnected f₁ := by
-  haveI := hsm
-  haveI := hpr
-  haveI : GeometricallyConnected f :=
+  have := hsm
+  have := hpr
+  have : GeometricallyConnected f :=
     AlgebraicGeometry.geometricallyConnected_of_forall_connectedSpace_pullback_of_isAlgClosed f hconn
 
   obtain ⟨R₀, hR₀, X₀, f₀, c₀, hc₀, hqc₀, hqs₀, hlfp₀⟩ := stage0 f
-  haveI := hlfp₀; haveI := hqc₀; haveI := hqs₀
+  have := hlfp₀; have := hqc₀; have := hqs₀
 
   obtain ⟨R₁, hR₁, X₁, f₁, c₁, hc₁, hsep₁, hqc₁, hlfp₁⟩ := stage_sep f R₀ hR₀ f₀ c₀ hc₀
-  haveI := hsep₁; haveI := hqc₁; haveI := hlfp₁
+  have := hsep₁; have := hqc₁; have := hlfp₁
 
   obtain ⟨R₂, hR₂, X₂, f₂, c₂, hc₂, hpr₂, hlfp₂⟩ := stage_proper f R₁ hR₁ f₁ c₁ hc₁
-  haveI := hpr₂; haveI := hlfp₂
+  have := hpr₂; have := hlfp₂
 
   obtain ⟨R₃, hR₃, X₃, f₃, c₃, hc₃, hpr₃, hsm₃⟩ := stage_smooth f R₂ hR₂ f₂ c₂ hc₂
-  haveI := hpr₃; haveI := hsm₃
+  have := hpr₃; have := hsm₃
 
   obtain ⟨R₄, hR₄, X₄, f₄, c₄, hc₄, hpr₄, hsm₄, hgc₄⟩ := stage_gc f R₃ hR₃ f₃ c₃ hc₃
   exact ⟨R₄, hR₄, X₄, f₄, c₄, hc₄, hsm₄, hpr₄, hgc₄⟩
@@ -300,7 +297,7 @@ theorem locallyOfFinitePresentation_of_isNoetherianRing {R : CommRingCat.{u}} [I
   intro i
   have h : ((X.affineCover.f i ≫ f).appTop).hom.FiniteType :=
     (HasRingHomProperty.iff_of_source_openCover (P := @LocallyOfFiniteType) X.affineCover).1 inferInstance i
-  haveI : IsNoetherianRing ↑(Γ(Spec R, ⊤)) :=
+  have : IsNoetherianRing ↑(Γ(Spec R, ⊤)) :=
     isNoetherianRing_of_ringEquiv R (Scheme.ΓSpecIso R).symm.commRingCatIsoToRingEquiv
   exact RingHom.FinitePresentation.of_finiteType.1 h
 
@@ -355,8 +352,8 @@ theorem stage_frame
       (_ : IsPullback r f (pullback.snd f₁ _) (Spec.map (CommRingCat.ofHom (algebraMap ↥T A)))),
       ι ≫ ProjSpace.map A₀ A N = r ≫ m ≫ pullback.fst _ _ ∧ ε ≫ r = Spec.map (CommRingCat.ofHom (algebraMap ↥T A)) ≫ σ := by
   classical
-  haveI : LocallyOfFinitePresentation (ProjSpace.π A₀ N) := locallyOfFinitePresentation_of_isNoetherianRing _
-  haveI : LocallyOfFinitePresentation f₁ := locallyOfFinitePresentation_of_isNoetherianRing _
+  have : LocallyOfFinitePresentation (ProjSpace.π A₀ N) := locallyOfFinitePresentation_of_isNoetherianRing _
+  have : LocallyOfFinitePresentation f₁ := locallyOfFinitePresentation_of_isNoetherianRing _
   have hP := ProjSpace.isPullback_map A₀ A N
 
   let gT : pullback f₁ (Spec.map (CommRingCat.ofHom (algebraMap A₀ A))) ⟶
@@ -385,9 +382,9 @@ theorem stage_frame
   have iqs1 : QuasiSeparated (𝟙 (Spec (CommRingCat.of A₀))) := inferInstance
   have ilfpP : LocallyOfFinitePresentation (ProjSpace.π A₀ N) := inferInstance
   have ilfp1 : LocallyOfFinitePresentation f₁ := inferInstance
-  haveI : ∀ b, QuasiCompact (F₁ b) := fun b => match b with | true => iqc | false => iqc1
-  haveI : ∀ b, QuasiSeparated (F₁ b) := fun b => match b with | true => iqs | false => iqs1
-  haveI : ∀ b, LocallyOfFinitePresentation (F₂ b) := fun b => match b with | true => ilfpP | false => ilfp1
+  have : ∀ b, QuasiCompact (F₁ b) := fun b => match b with | true => iqc | false => iqc1
+  have : ∀ b, QuasiSeparated (F₁ b) := fun b => match b with | true => iqs | false => iqs1
+  have : ∀ b, LocallyOfFinitePresentation (F₂ b) := fun b => match b with | true => ilfpP | false => ilfp1
   have hG : ∀ b, G b ≫ pullback.snd (F₂ b) _ = pullback.snd (F₁ b) _ := fun b => by
     cases b
     · exact hgS
@@ -463,9 +460,9 @@ theorem stage_closed
   have hmv' : IsProper (m ≫ pullback.snd (ProjSpace.π A₀ N) (Spec.map (CommRingCat.ofHom (algebraMap A₀ B)))) := by rw [hm]; infer_instance
   have hmv'' : GeometricallyConnected (m ≫ pullback.snd (ProjSpace.π A₀ N) (Spec.map (CommRingCat.ofHom (algebraMap A₀ B)))) := by
     rw [hm]; infer_instance
-  haveI : QuasiCompact m := QuasiCompact.of_comp m (pullback.snd (ProjSpace.π A₀ N) (Spec.map (CommRingCat.ofHom (algebraMap A₀ B))))
-  haveI : QuasiSeparated m := QuasiSeparated.of_comp m (pullback.snd (ProjSpace.π A₀ N) (Spec.map (CommRingCat.ofHom (algebraMap A₀ B))))
-  haveI : LocallyOfFiniteType m := locallyOfFiniteType_of_comp m (pullback.snd (ProjSpace.π A₀ N) (Spec.map (CommRingCat.ofHom (algebraMap A₀ B))))
+  have : QuasiCompact m := QuasiCompact.of_comp m (pullback.snd (ProjSpace.π A₀ N) (Spec.map (CommRingCat.ofHom (algebraMap A₀ B))))
+  have : QuasiSeparated m := QuasiSeparated.of_comp m (pullback.snd (ProjSpace.π A₀ N) (Spec.map (CommRingCat.ofHom (algebraMap A₀ B))))
+  have : LocallyOfFiniteType m := locallyOfFiniteType_of_comp m (pullback.snd (ProjSpace.π A₀ N) (Spec.map (CommRingCat.ofHom (algebraMap A₀ B))))
   have hP := ProjSpace.isPullback_map A₀ A N
   have hjB : Spec.map (CommRingCat.ofHom (algebraMap B A)) ≫ Spec.map (CommRingCat.ofHom (algebraMap A₀ B)) =
       Spec.map (CommRingCat.ofHom (algebraMap A₀ A)) := specMap_algebraMap_comp_tower A₀ B A
@@ -572,16 +569,16 @@ theorem solution
         ε.1 ≫ g = Spec.map (CommRingCat.ofHom (algebraMap ↥S₀ S)) ≫ ε₀.1 := by
   classical
   obtain ⟨N, ι, hιci, hιπ⟩ := hproj
-  haveI := hsm₁
-  haveI := hpr₁
-  haveI := hgc₁
-  haveI := hιci
-  haveI : Algebra.FiniteType ℤ ↥S₁ := (Subalgebra.fg_iff_finiteType _).1 hS₁
-  haveI : IsNoetherianRing ↥S₁ := Algebra.FiniteType.isNoetherianRing ℤ ↥S₁
+  have := hsm₁
+  have := hpr₁
+  have := hgc₁
+  have := hιci
+  have : Algebra.FiniteType ℤ ↥S₁ := (Subalgebra.fg_iff_finiteType _).1 hS₁
+  have : IsNoetherianRing ↥S₁ := Algebra.FiniteType.isNoetherianRing ℤ ↥S₁
   obtain ⟨T₁, hT₁fg, m, hm, σ, hσ, r, hr, hcompat, hεσ⟩ :=
     SmoothProperProjectiveModel.stage_frame (A₀ := ↥S₁) f₁ N g₁ hg₁ ι hιπ ε.1 ε.2
-  haveI : IsScalarTower ↥S₁ ↥T₁ S := IsScalarTower.of_algebraMap_eq (fun x => rfl)
-  haveI : Algebra.FiniteType ↥S₁ ↥T₁ := (Subalgebra.fg_iff_finiteType _).1 hT₁fg
+  have : IsScalarTower ↥S₁ ↥T₁ S := IsScalarTower.of_algebraMap_eq (fun x => rfl)
+  have : Algebra.FiniteType ↥S₁ ↥T₁ := (Subalgebra.fg_iff_finiteType _).1 hT₁fg
   obtain ⟨T₂, hT₂fg, Z₀, f₀, g, hg, hsm₀, hpr₀, hgc₀, ⟨ι₀, hι₀ci, hι₀π⟩, ε₀, hε₀, hεc⟩ :=
     SmoothProperProjectiveModel.stage_closed (A₀ := ↥S₁) (B := ↥T₁) (A := S) N
       (pullback.snd f₁ (Spec.map (CommRingCat.ofHom (algebraMap ↥S₁ ↥T₁)))) m hm σ hσ r hr ι hιπ hcompat ε.1 ε.2 hεσ

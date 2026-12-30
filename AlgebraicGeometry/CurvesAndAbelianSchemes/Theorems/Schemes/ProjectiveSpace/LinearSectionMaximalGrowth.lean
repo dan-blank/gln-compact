@@ -1,21 +1,8 @@
-import Mathlib
-import ForMathlib.Compatibility.Statements
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Basic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.StandardCover
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.TwistingSheaf
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.HilbertFunctor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CommutativeAlgebra.MacaulayPower
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.IdealSheafClearDenominators
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.MacaulayGrowth.MacaulayPowerStrictMono
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.MacaulayGrowth.MacaulayBound
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.MacaulayGrowth.GotzmannPersistence
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.GradedRings.HomogeneousSpanDecomposition
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.ChartIdealMembership
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.IdealSheafOfHomogeneousIdeal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.IdealSheafEqKernel
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.MacaulayGrowth.GenericLinearFormRegular
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.MacaulayGrowth.GenericLinearFormHyperplaneSection
 section
 namespace FermatProofs.S_AlgebraicGeometry_ProjSpace_app_awayToSection_linearForm_mul_eq_zero_imp_of_forall_mul_mem_imp
 
@@ -266,7 +253,7 @@ theorem solution
         ((MvPolynomial.mem_homogeneousSubmodule _ _).2 ((MvPolynomial.homogeneousComponent_isHomogeneous e c).mul hℓhom))]
       by_cases he : e = m
       · subst he; simp
-      · rw [if_neg (by omega), if_neg he]
+      · rw [ite_eq_right (by omega), ite_eq_right he]
     simp only [hterm, Finset.sum_ite_eq', Finset.mem_range]
     split_ifs with hlt
     · rfl
@@ -277,7 +264,7 @@ theorem solution
     obtain ⟨j, hj, r, hr, rfl⟩ := Submodule.mem_sup.1 hmem
     obtain ⟨c, rfl⟩ := Ideal.mem_span_singleton'.1 hr
     have e := MvPolynomial.homogeneousComponent_of_mem (m := m + 1) ((MvPolynomial.mem_homogeneousSubmodule (m + 1) _).2 hF)
-    rw [if_pos rfl] at e
+    rw [ite_eq_left rfl] at e
     rw [← e, map_add, hcomp]
     exact Ideal.add_mem _ (hJ'comp j (hJle hj) (m + 1)) (hmonoℓ _ (MvPolynomial.homogeneousComponent_isHomogeneous m c))
 
@@ -622,7 +609,7 @@ theorem finrank_piece_eq_card (K : Type) [Field K] (J : Ideal (MvPolynomial (Fin
   let φ : ↥V →ₗ[K] (↥D → K) :=
     { toFun := fun p m => coeff m.1 p.1
       map_add' := fun p q => by ext m; simp
-      map_smul' := fun c p => by ext m; simp [coeff_smul] }
+      map_smul' := fun c p => by ext m; simp }
   have hφ : ∀ (p : ↥V) (m : ↥D), φ p m = coeff m.1 p.1 := fun _ _ => rfl
 
   have hker : LinearMap.ker φ = Submodule.comap V.subtype (J.restrictScalars K) := by
@@ -644,7 +631,7 @@ theorem finrank_piece_eq_card (K : Type) [Field K] (J : Ideal (MvPolynomial (Fin
     rw [Finset.sum_eq_single m']
     · simp
     · intro m _ hm
-      rw [if_neg]
+      rw [ite_eq_right]
       exact fun h => hm (Subtype.ext h)
     · intro h; exact absurd (Finset.mem_univ _) h
   have e₁ : piece J e ≃ₗ[K] (↥D → K) :=
@@ -729,7 +716,7 @@ theorem finrank_piece_le (K : Type) [Field K] (J : Ideal (MvPolynomial (Fin (n +
     rw [Submodule.restrictScalars_bot, Submodule.comap_bot, Submodule.ker_subtype]
   let e₀ : piece (⊥ : Ideal (MvPolynomial (Fin (n + 1)) K)) e ≃ₗ[K] ↥V := Submodule.quotEquivOfEqBot _ hbot
   have hV : Module.finrank K ↥V = (n + e).choose n := by rw [← e₀.finrank_eq, h0]
-  haveI : Module.Finite K ↥V :=
+  have : Module.Finite K ↥V :=
     Module.finite_of_finrank_pos (by rw [hV]; exact Nat.choose_pos (by omega))
   rw [← hV]
   exact Submodule.finrank_quotient_le _
@@ -834,12 +821,12 @@ theorem finite_homog (e : ℕ) : Module.Finite K ↥(𝒜 e) := by
 
 theorem finrank_piece_add (I : Ideal (MvPolynomial (Fin (n + 1)) K)) (e : ℕ) :
     Module.finrank K (piece I e) + Module.finrank K (IdealDegreePart n K I e) = Module.finrank K ↥(𝒜 e) := by
-  haveI := finite_homog n K e
+  have := finite_homog n K e
   exact Submodule.finrank_quotient_add_finrank _
 
 theorem finrank_piece_le_of_le {I I' : Ideal (MvPolynomial (Fin (n + 1)) K)} (h : I ≤ I') (e : ℕ) :
     Module.finrank K (piece I' e) ≤ Module.finrank K (piece I e) := by
-  haveI := finite_homog n K e
+  have := finite_homog n K e
   have h1 := finrank_piece_add n K I e
   have h2 := finrank_piece_add n K I' e
   have h3 : Module.finrank K (IdealDegreePart n K I e) ≤ Module.finrank K (IdealDegreePart n K I' e) :=
@@ -849,7 +836,7 @@ theorem finrank_piece_le_of_le {I I' : Ideal (MvPolynomial (Fin (n + 1)) K)} (h 
 theorem idealDegreePart_eq_of_le_of_finrank_eq {I I' : Ideal (MvPolynomial (Fin (n + 1)) K)} (h : I ≤ I') (e : ℕ)
     (he : Module.finrank K (piece I' e) = Module.finrank K (piece I e)) :
     IdealDegreePart n K I e = IdealDegreePart n K I' e := by
-  haveI := finite_homog n K e
+  have := finite_homog n K e
   have h1 := finrank_piece_add n K I e
   have h2 := finrank_piece_add n K I' e
   exact Submodule.eq_of_le_of_finrank_eq (fun x hx => h hx) (by omega)
@@ -914,7 +901,7 @@ theorem eventually_mem {J : Ideal (MvPolynomial (Fin (n + 1)) K)}
     have h1 : Nf t i ≤ N := (Finset.le_sup (f := fun i => Nf t i) (Finset.mem_univ i)).trans
       (Finset.le_sup (f := fun t => Finset.univ.sup fun i => Nf t i) ht)
     have h2 : X i ^ Nf t i * t ∈ J := by
-      simp only [Nf, dif_pos (hTsat t ht)]
+      simp only [Nf, dite_eq_left (hTsat t ht)]
       exact ((hTsat t ht) i).choose_spec
     exact pow_mul_mem_of_le n K h2 h1
   have hNc : ∀ t ∈ T, ∀ (j : ℕ) (i : Fin (n + 1)), X i ^ N * homogeneousComponent j t ∈ J := by
@@ -925,7 +912,7 @@ theorem eventually_mem {J : Ideal (MvPolynomial (Fin (n + 1)) K)}
   rw [← hT] at hGs
   obtain ⟨r, f, g, hsum⟩ := Submodule.mem_span_set'.1 hGs
   have hGe : homogeneousComponent e G = G := by
-    rw [homogeneousComponent_of_mem ((mem_homogeneousSubmodule e G).2 hG), if_pos rfl]
+    rw [homogeneousComponent_of_mem ((mem_homogeneousSubmodule e G).2 hG), ite_eq_left rfl]
   rw [← hGe, ← hsum, map_sum]
   refine J.sum_mem fun j _ => ?_
   rw [smul_eq_mul]
@@ -977,7 +964,7 @@ theorem solution
       hE (d + E) (by omega) x.1 ((mem_homogeneousSubmodule _ _).1 x.2) hx
     have h1 := finrank_piece_add n K J (d + E)
     have h2 := finrank_piece_add n K (sat n K J) (d + E)
-    haveI := finite_homog n K (d + E)
+    have := finite_homog n K (d + E)
     have h4 : Module.finrank K (IdealDegreePart n K (sat n K J) (d + E)) ≤ Module.finrank K (IdealDegreePart n K J (d + E)) :=
       Submodule.finrank_mono hsub
     omega
@@ -1093,17 +1080,17 @@ theorem homogeneousComponentFracHom_mul_of_mem (i : Fin (n + 1)) (d e : ℕ) (a 
     {g : MvPolynomial (Fin (n + 1)) A} (hg : g ∈ homogeneousSubmodule (Fin (n + 1)) A e) :
     homogeneousComponentFracHom (A := A) i d (a * g) = if e ≤ d then homogeneousComponentFracHom (A := A) i (d - e) a * frac i e ⟨g, hg⟩ else 0 := by
   rcases Nat.lt_or_ge d e with hde | hed
-  · rw [if_neg (not_le.mpr hde), homogeneousComponentFracHom_apply]
+  · rw [ite_eq_right (not_le.mpr hde), homogeneousComponentFracHom_apply]
     have h0 : comp d (a * g) = 0 := Subtype.ext (by
-      simp only [comp, homogeneousComponent_mul_of_mem_right a hg d, if_neg (not_le.mpr hde),
+      simp only [comp, homogeneousComponent_mul_of_mem_right a hg d, ite_eq_right (not_le.mpr hde),
         Submodule.coe_zero])
     rw [h0, frac_zero]
   · obtain ⟨d', rfl⟩ := Nat.exists_eq_add_of_le' hed
-    rw [if_pos hed, homogeneousComponentFracHom_apply, homogeneousComponentFracHom_apply, Nat.add_sub_cancel]
+    rw [ite_eq_left hed, homogeneousComponentFracHom_apply, homogeneousComponentFracHom_apply, Nat.add_sub_cancel]
     have h1 : comp (d' + e) (a * g) =
         ⟨(comp d' a : MvPolynomial (Fin (n + 1)) A) * ((⟨g, hg⟩ : ↥(𝒜 e)) : MvPolynomial (Fin (n + 1)) A),
           SetLike.mul_mem_graded (comp d' a).2 hg⟩ := Subtype.ext (by
-      simp only [comp, homogeneousComponent_mul_of_mem_right a hg (d' + e), if_pos hed,
+      simp only [comp, homogeneousComponent_mul_of_mem_right a hg (d' + e), ite_eq_left hed,
         Nat.add_sub_cancel])
     rw [h1, frac_mul]
 
@@ -1163,7 +1150,7 @@ theorem fg_span_chart (I : Ideal (MvPolynomial (Fin (n + 1)) A))
       rintro _ ⟨d, F, hF, hFI, rfl⟩
       have hmem := key d F hFI
       have hcF : comp d F = ⟨F, (MvPolynomial.mem_homogeneousSubmodule d F).mpr hF⟩ := by
-        rw [comp_of_mem ((MvPolynomial.mem_homogeneousSubmodule d F).mpr hF), dif_pos rfl]
+        rw [comp_of_mem ((MvPolynomial.mem_homogeneousSubmodule d F).mpr hF), dite_eq_left rfl]
       rw [homogeneousComponentFracHom_apply, hcF] at hmem
       have := Ideal.mem_map_of_mem aTS hmem
       rw [Ideal.map_span, ← Set.range_comp] at this
@@ -1357,7 +1344,7 @@ theorem solution
     have hFK : F ∈ Ideal.span s ⊔ Ideal.span {ℓ} := Ideal.span_le.mpr (fun f hf => hf.1) hFJ'
     obtain ⟨p, hp, q, hq, hpq⟩ := Submodule.mem_sup.mp hFK
     have hFeq : F = homogeneousComponent d p + homogeneousComponent d q := by
-      rw [← map_add, hpq, homogeneousComponent_of_mem ((mem_homogeneousSubmodule d F).mpr hF), if_pos rfl]
+      rw [← map_add, hpq, homogeneousComponent_of_mem ((mem_homogeneousSubmodule d F).mpr hF), ite_eq_left rfl]
     have hp' : homogeneousComponent d p ∈ Ideal.span s := hcomp_mem_of_homogeneousIdeal hJhom hp d
     have hq' : homogeneousComponent d q ∈ Ideal.span {ℓ} := hcomp_mem_of_homogeneousIdeal hLhom hq d
     have hsplit : (⟨F, (MvPolynomial.mem_homogeneousSubmodule d F).mpr hF⟩ :

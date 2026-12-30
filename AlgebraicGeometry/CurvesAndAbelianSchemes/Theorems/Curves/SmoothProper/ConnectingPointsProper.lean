@@ -1,9 +1,6 @@
-import Mathlib
 import ForMathlib.Compatibility.MemLp
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.CurveModel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.CurveModel.ExistenceOverPerfectField
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.FieldTheory.FiniteExtensions.AdjoinRangeFiniteDimensional
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.DimensionTheory.KrullCurveThroughTwoPoints
 section
 namespace FermatProofs.S_AlgebraicGeometry_exists_smoothProperCurve_hom_comp_eq_of_ringKrullDim_eq_one
@@ -57,7 +54,7 @@ theorem mem_domain_of_valuationRing (sX : X ⟶ S) (sY : Y ⟶ S) [IsIntegral X]
     [LocallyOfFiniteType sY] (hY : ValuativeCriterion.Existence sY) (f : X.PartialMap Y)
     (hf : f.hom ≫ sY = f.domain.ι ≫ sX) (x : X) (hx : ValuationRing (X.presheaf.stalk x)) :
     x ∈ f.toRationalMap.domain := by
-  haveI := hx
+  have := hx
   have hcomm : f.fromFunctionField ≫ sY =
       Spec.map (CommRingCat.ofHom (algebraMap (X.presheaf.stalk x) X.functionField)) ≫
         (X.fromSpecStalk x ≫ sX) := by
@@ -112,7 +109,7 @@ theorem valuationRing_localization_atPrime {R B : Type*} [CommRing R] [CommRing 
     [Algebra R B] [IsDomain B] [IsNoetherianRing B] [Algebra.EssFiniteType R B]
     (q : Ideal B) [q.IsPrime] [Algebra.IsUnramifiedAt R q] (hp : (q.under R).IsPrincipal) :
     ValuationRing (Localization.AtPrime q) := by
-  letI := Localization.AtPrime.algebraOfLiesOver (q.under R) q
+  let := Localization.AtPrime.algebraOfLiesOver (q.under R) q
   have hmap := ((Algebra.isUnramifiedAt_iff_map_eq R (q.under R) q).mp inferInstance).2
   have hprinc : (IsLocalRing.maximalIdeal (Localization.AtPrime q)).IsPrincipal := by
     rw [← hmap]
@@ -120,7 +117,7 @@ theorem valuationRing_localization_atPrime {R B : Type*} [CommRing R] [CommRing 
     refine ⟨⟨algebraMap R _ π, ?_⟩⟩
     rw [hπ, Ideal.submodule_span_eq, Ideal.map_span, Set.image_singleton,
       Ideal.submodule_span_eq]
-  haveI : IsNoetherianRing (Localization.AtPrime q) :=
+  have : IsNoetherianRing (Localization.AtPrime q) :=
     IsLocalization.isNoetherianRing q.primeCompl _ inferInstance
   exact ((tfae_of_isNoetherianRing_of_isLocalRing_of_isDomain
     (Localization.AtPrime q)).out 5 2).mp hprinc
@@ -136,7 +133,7 @@ theorem valuationRing_stalk {K : Type u} [Field K] {C : Scheme.{u}}
   obtain ⟨U, hU, V, hV, hxV, e, hstd⟩ :=
     SmoothOfRelativeDimension.exists_isStandardSmoothOfRelativeDimension (n := 1) (f := c) x
   have hU' : U = ⊤ := top_unique fun y _ => by
-    haveI : Subsingleton ↥(Spec (.of K)) := inferInstanceAs (Subsingleton (PrimeSpectrum K))
+    have : Subsingleton ↥(Spec (.of K)) := inferInstanceAs (Subsingleton (PrimeSpectrum K))
     rw [Subsingleton.elim y (c x)]
     exact e hxV
   subst hU'
@@ -145,18 +142,18 @@ theorem valuationRing_stalk {K : Type u} [Field K] {C : Scheme.{u}}
     simpa using hstd.comp (RingHom.IsStandardSmoothOfRelativeDimension.equiv ι)
   obtain ⟨g, -, hg⟩ := hφ.exists_etale_mvPolynomial
   algebraize [g]
-  haveI : Nonempty V := ⟨⟨x, hxV⟩⟩
-  haveI : IsDomain Γ(C, V) := IsIntegral.component_integral V
-  haveI : IsNoetherianRing Γ(C, V) :=
+  have : Nonempty V := ⟨⟨x, hxV⟩⟩
+  have : IsDomain Γ(C, V) := IsIntegral.component_integral V
+  have : IsNoetherianRing Γ(C, V) :=
     Algebra.FiniteType.isNoetherianRing (MvPolynomial (Fin 1) K) Γ(C, V)
-  haveI := isPrincipalIdealRing_mvPolynomial_fin_one K
+  have := isPrincipalIdealRing_mvPolynomial_fin_one K
   let q : Ideal Γ(C, V) := (hV.primeIdealOf ⟨x, hxV⟩).asIdeal
   have hq : ValuationRing (Localization.AtPrime q) :=
     valuationRing_localization_atPrime (R := MvPolynomial (Fin 1) K) q
       (IsPrincipalIdealRing.principal _)
   show ValuationRing (C.presheaf.stalk ((⟨x, hxV⟩ : V) : C))
-  letI := C.presheaf.algebra_section_stalk (⟨x, hxV⟩ : V)
-  haveI := hV.isLocalization_stalk ⟨x, hxV⟩
+  let := C.presheaf.algebra_section_stalk (⟨x, hxV⟩ : V)
+  have := hV.isLocalization_stalk ⟨x, hxV⟩
   let eqv := IsLocalization.algEquiv q.primeCompl (Localization.AtPrime q)
     (C.presheaf.stalk ((⟨x, hxV⟩ : V) : C))
   exact valuationRing_of_surjective eqv.toRingEquiv.toRingHom eqv.surjective
@@ -205,7 +202,7 @@ theorem exists_hom_of_generic {C Y : Scheme.{u}} (c : C ⟶ Spec (CommRingCat.of
     [IsProper y] (f : Spec C.functionField ⟶ Y)
     (hf : f ≫ y = C.fromSpecStalk (genericPoint C) ≫ c) :
     ∃ ψ : C ⟶ Y, ψ ≫ y = c ∧ C.fromSpecStalk (genericPoint C) ≫ ψ = f := by
-  haveI : Y.IsSeparated := isSeparated_of_over y
+  have : Y.IsSeparated := isSeparated_of_over y
 
   let f₀ : C.PartialMap Y := Scheme.PartialMap.ofFromSpecStalk c y f hf
   have hf₀ : f₀.hom ≫ y = f₀.domain.ι ≫ c := Scheme.PartialMap.ofFromSpecStalk_comp _ _ _ _
@@ -230,7 +227,7 @@ theorem exists_hom_of_generic {C Y : Scheme.{u}} (c : C ⟶ Spec (CommRingCat.of
     simp only [Category.assoc, Scheme.homOfLE_ι, Scheme.toIso_inv_ι, Category.comp_id]
   refine ⟨ψ, ?_, ?_⟩
   ·
-    haveI : IsDominant f₀.domain.ι :=
+    have : IsDominant f₀.domain.ι :=
       ⟨by rw [DenseRange, Scheme.Opens.range_ι]; exact f₀.dense_domain⟩
     refine ext_of_isDominant f₀.domain.ι ?_
     rw [reassoc_of% hι, hf₀]
@@ -246,7 +243,7 @@ theorem exists_ltSeries_comap_eq_last {R S : Type*} [CommRing R] [CommRing S]
     (l : LTSeries (PrimeSpectrum R)) :
     ∃ L : LTSeries (PrimeSpectrum S), L.length = l.length ∧
       PrimeSpectrum.comap (algebraMap R S) L.last = l.last := by
-  haveI : FaithfulSMul R S := (faithfulSMul_iff_algebraMap_injective R S).mpr hinj
+  have : FaithfulSMul R S := (faithfulSMul_iff_algebraMap_injective R S).mpr hinj
   induction l using RelSeries.inductionOn' with
   | singleton x =>
     obtain ⟨q, hq⟩ := Algebra.IsIntegral.comap_surjective R S x
@@ -284,7 +281,7 @@ theorem ringKrullDim_eq_of_isIntegral_of_injective {R S : Type*} [CommRing R] [C
     intro q1 q2 hlt
     rw [← PrimeSpectrum.asIdeal_lt_asIdeal]
     obtain ⟨y, hy2, hy1⟩ := SetLike.exists_of_lt ((PrimeSpectrum.asIdeal_lt_asIdeal _ _).mpr hlt)
-    exact Ideal.comap_lt_comap_of_integral_mem_sdiff
+    exact Ideal.under_lt_under_of_integral_mem_sdiff
       ((PrimeSpectrum.asIdeal_le_asIdeal _ _).mpr hlt.le) ⟨hy2, hy1⟩
       (Algebra.IsIntegral.isIntegral y)
 
@@ -331,8 +328,8 @@ theorem exists_transcendental_finiteDimensional (k : Type u) (A : Type v) [Field
   refine ⟨x, hx, ?_⟩
 
   set E := IntermediateField.adjoin k ({x} : Set L)
-  letI : Algebra R A := g.toRingHom.toAlgebra
-  haveI : Module.Finite R A := hfin
+  let : Algebra R A := g.toRingHom.toAlgebra
+  have : Module.Finite R A := hfin
   have hxE : x ∈ E := IntermediateField.mem_adjoin_simple_self k x
   have hgen : (IsScalarTower.toAlgHom k A L).comp g = MvPolynomial.aeval (fun _ : Fin 1 => x) := by
     apply MvPolynomial.algHom_ext
@@ -397,10 +394,10 @@ theorem main {k : Type u} [Field k] [IsAlgClosed k] {Y : Scheme.{u}}
 
   intro a ha
 
-  haveI : UniversallyClosed ψ := by
+  have : UniversallyClosed ψ := by
     have : UniversallyClosed (ψ ≫ y) := by rw [hψy]; infer_instance
     exact UniversallyClosed.of_comp_of_isSeparated ψ y
-  haveI : JacobsonSpace M.C := LocallyOfFiniteType.jacobsonSpace M.toBase
+  have : JacobsonSpace M.C := LocallyOfFiniteType.jacobsonSpace M.toBase
 
   let pt : Spec M.C.functionField := IsLocalRing.closedPoint M.C.functionField
   let ηA : Spec (CommRingCat.of A) := Spec.map (CommRingCat.ofHom ρ) pt
@@ -548,14 +545,14 @@ theorem link [IsProper y] [IsIntegral Y] (S : Set (Spec (CommRingCat.of k) ⟶ Y
   by_cases hpq : pt p = pt q
   · have : p = q := ext_of_apply_closedPoint_eq y hp hq hpq
     exact this ▸ hpS
-  letI : Algebra k Γ(Y, U) := algK y hU
-  haveI : Algebra.FiniteType k Γ(Y, U) := finiteType_algK y hU
-  haveI : Nonempty U := ⟨⟨pt p, hpU⟩⟩
+  let : Algebra k Γ(Y, U) := algK y hU
+  have : Algebra.FiniteType k Γ(Y, U) := finiteType_algK y hU
+  have : Nonempty U := ⟨⟨pt p, hpU⟩⟩
 
   set 𝔪p : Ideal Γ(Y, U) := (hU.primeIdealOf ⟨pt p, hpU⟩).asIdeal with h𝔪p
   set 𝔪q : Ideal Γ(Y, U) := (hU.primeIdealOf ⟨pt q, hqU⟩).asIdeal with h𝔪q
-  haveI hmp : 𝔪p.IsMaximal := hU.primeIdealOf_isMaximal_of_isClosed ⟨pt p, hpU⟩ (isClosed_pt y p hp)
-  haveI hmq : 𝔪q.IsMaximal := hU.primeIdealOf_isMaximal_of_isClosed ⟨pt q, hqU⟩ (isClosed_pt y q hq)
+  have hmp : 𝔪p.IsMaximal := hU.primeIdealOf_isMaximal_of_isClosed ⟨pt p, hpU⟩ (isClosed_pt y p hp)
+  have hmq : 𝔪q.IsMaximal := hU.primeIdealOf_isMaximal_of_isClosed ⟨pt q, hqU⟩ (isClosed_pt y q hq)
   have hne : 𝔪p ≠ 𝔪q := by
     intro h
     apply hpq
@@ -576,7 +573,7 @@ theorem link [IsProper y] [IsIntegral Y] (S : Set (Spec (CommRingCat.of k) ⟶ Y
     exact lt_of_le_of_ne bot_le hbot
   obtain ⟨P, hP, hP0, hP1, hdimP⟩ :=
     Ideal.exists_isPrime_le_and_le_and_ringKrullDim_quotient_eq_one k hdim 𝔪p 𝔪q
-  haveI := hP
+  have := hP
 
   set B : Type u := Γ(Y, U) ⧸ P with hB
   let mkHom : Γ(Y, U) ⟶ CommRingCat.of B := CommRingCat.ofHom (Ideal.Quotient.mk P)
@@ -588,7 +585,7 @@ theorem link [IsProper y] [IsIntegral Y] (S : Set (Spec (CommRingCat.of k) ⟶ Y
     simp only [φ, Category.assoc, spec_map_algHomK]
   obtain ⟨C, c, _, _, _, ψ, hψ, hpts⟩ :=
     exists_smoothProperCurve_hom_comp_eq_of_ringKrullDim_eq_one y B hdimP φ hφ
-  haveI : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap k B))) := by
+  have : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap k B))) := by
     rw [HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)]
     exact RingHom.finiteType_algebraMap.mpr inferInstance
 
@@ -598,7 +595,7 @@ theorem link [IsProper y] [IsIntegral Y] (S : Set (Spec (CommRingCat.of k) ⟶ Y
         a ≫ Spec.map (CommRingCat.ofHom (algebraMap k B)) = 𝟙 _ ∧ a ≫ φ = r := by
     intro r hr hrU hPr
     set 𝔪 : Ideal Γ(Y, U) := (hU.primeIdealOf ⟨pt r, hrU⟩).asIdeal with h𝔪
-    haveI hmr : 𝔪.IsMaximal :=
+    have hmr : 𝔪.IsMaximal :=
       hU.primeIdealOf_isMaximal_of_isClosed ⟨pt r, hrU⟩ (isClosed_pt y r hr)
     have hker : RingHom.ker (Ideal.Quotient.mk P) ≤ 𝔪 := by rw [Ideal.mk_ker]; exact hPr
     have hprime : (𝔪.map (Ideal.Quotient.mk P)).IsPrime :=
@@ -639,7 +636,7 @@ theorem main [IsProper y] [IsIntegral Y]
     (y₀ : Spec (CommRingCat.of k) ⟶ Y) (hy₀ : y₀ ≫ y = 𝟙 _) (h₀ : y₀ ∈ S)
     (hS : CurveStable y S)
     (y₁ : Spec (CommRingCat.of k) ⟶ Y) (hy₁ : y₁ ≫ y = 𝟙 _) : y₁ ∈ S := by
-  haveI : JacobsonSpace Y := LocallyOfFiniteType.jacobsonSpace y
+  have : JacobsonSpace Y := LocallyOfFiniteType.jacobsonSpace y
 
   obtain ⟨_, ⟨U₀, hU₀, rfl⟩, hx₀, -⟩ := Y.isBasis_affineOpens.exists_subset_of_mem_open
     (Set.mem_univ (pt y₀)) isOpen_univ

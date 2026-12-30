@@ -1,14 +1,11 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.EllipticCurve.FrobeniusEndomorphism
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.Multiplication.WeierstrassKernelCardinalityDegree
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.Multiplication.WeierstrassDegreeParallelogramLaw
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.FrobeniusEndomorphism.LinePencilCollisionSquare
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.DivisionPolynomials.WeierstrassMultipleAbscissa
 import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Degree
 import Mathlib.Algebra.Polynomial.Derivative
 import Mathlib.FieldTheory.RatFunc.Basic
 import Mathlib.FieldTheory.IsAlgClosed.Basic
 import Mathlib.Tactic.LinearCombination
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 namespace FermatProofs.S_FrobeniusEndo_kerDeg_frobEnd_line_one_pos_and_eq_of_torsion
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two
@@ -80,7 +77,7 @@ lemma finite_setOf_X_eq (x₀ : k) :
       simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
       exact Y_eq_of_X_eq hyns.left hb.left rfl
     · exact Set.Finite.subset Set.finite_empty (fun y hy => absurd ⟨y, hy⟩ hne)
-  haveI : Finite {y : k | W.toAffine.Nonsingular x₀ y} := hyfin.to_subtype
+  have : Finite {y : k | W.toAffine.Nonsingular x₀ y} := hyfin.to_subtype
   refine Set.Finite.subset (Set.finite_range
     (fun z : {y : k | W.toAffine.Nonsingular x₀ y} =>
       (Point.some x₀ z.1 z.2 : W.toAffine.Point))) ?_
@@ -285,10 +282,10 @@ def bad (n : ℤ) : Set k :=
 
 lemma not_mem_bad_iff {n : ℤ} {x : k} : x ∉ bad W q n ↔
     W.Ψ₂Sq.eval x ≠ 0 ∧ (n ≠ 0 → (W.ΨSq n).eval x ≠ 0 ∧ (W.Φ n - X ^ q * W.ΨSq n).eval x ≠ 0) := by
-  simp only [bad, Set.mem_setOf_eq, not_or, not_and, ne_eq]
+  simp only [bad, Set.mem_ofPred_eq, not_or, not_and, ne_eq]
 
 lemma finite_setOf_eval_eq_zero {p : k[X]} (hp : p ≠ 0) : {x : k | p.eval x = 0}.Finite :=
-  Polynomial.finite_setOf_isRoot hp
+  Polynomial.finite_setOfPred_isRoot hp
 
 lemma bad_finite [W.IsElliptic] (hq : q.Prime) (hcop : ∀ n : ℤ, IsCoprime (W.Φ n) (W.ΨSq n))
     (n : ℤ) : (bad W q n).Finite := by
@@ -446,7 +443,7 @@ theorem step (hF : (Fintype.card F).Prime)
   obtain ⟨-, -, hdeg, -⟩ := WeierstrassCurve.Affine.Point.natDegree_parallelogram_law (W⁄k) hSfin
     (hmem n).cop (hcop j) (hmem (n + j)).cop (hmem (n - j)).cop hu0 (hmem n).v_ne hΨj
     (hmem (n + j)).v_ne (hmem (n - j)).v_ne hvu hts (fun x hxS => by
-      simp only [hS, Set.mem_union, Set.mem_setOf_eq, not_or] at hxS
+      simp only [hS, Set.mem_union, Set.mem_ofPred_eq, not_or] at hxS
       obtain ⟨⟨⟨hxn, hxp⟩, hxm⟩, hΨjx⟩ := hxS
       obtain ⟨y, h⟩ := exists_nonsingular (W := W⁄k) x
 

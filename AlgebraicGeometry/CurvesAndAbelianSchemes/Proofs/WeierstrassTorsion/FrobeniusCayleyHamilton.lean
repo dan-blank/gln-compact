@@ -1,14 +1,7 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.FreyCurve.TorsionGaloisIrreducibility
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.FreyCurve.Ramification
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.EllipticCurve.FrobeniusTrace
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.EllipticCurve.IdentityComponent
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.EllipticCurve.FrobeniusEndomorphism
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.WeierstrassCurve.ReductionMap
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.WeierstrassCurve.TorsionIntegral
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.WeierstrassCurve.ReductionHom
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ValuationSubring.Reduction
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.FrobeniusEndomorphism.CharacteristicEquationOnPoints
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 namespace FermatProofs.S_WeierstrassCurve_frobenius_cayleyHamilton_on_torsion
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two WeierstrassCurve.Universal.halveCoefficients_zero WeierstrassCurve.Universal.specialize_X_one WeierstrassCurve.Universal.coeff_halve WeierstrassCurve.Universal.specialize_X_two WeierstrassCurve.Universal.halveCoeff_zero WeierstrassCurve.Universal.specialize_X_four WeierstrassCurve.Universal.coeff_halveCoefficients
@@ -119,9 +112,9 @@ private lemma exists_frobAlgEquiv {L : Type*} [Field L] [IsAlgClosed L]
     {A : ValuationSubring L} {ℓ : ℕ} (hℓ : ℓ.Prime) (hA : A.LiesOverPrime ℓ)
     [Algebra (ZMod ℓ) (ResidueField A)] :
     ∃ σ' : ResidueField A ≃ₐ[ZMod ℓ] ResidueField A, ∀ z : ResidueField A, σ' z = z ^ ℓ := by
-  haveI : NeZero ℓ := ⟨hℓ.ne_zero⟩
-  haveI : CharP (ResidueField A) ℓ := charP_residueField_of_liesOverPrime_def hℓ hA
-  haveI : Fact ℓ.Prime := ⟨hℓ⟩
+  have : NeZero ℓ := ⟨hℓ.ne_zero⟩
+  have : CharP (ResidueField A) ℓ := charP_residueField_of_liesOverPrime_def hℓ hA
+  have : Fact ℓ.Prime := ⟨hℓ⟩
   have hcoe : ⇑(frobenius (ResidueField A) ℓ) = fun z : ResidueField A => z ^ ℓ :=
     funext fun z => frobenius_def ℓ z
   have hbij : Function.Bijective (frobenius (ResidueField A) ℓ) := by
@@ -140,16 +133,16 @@ theorem solution
     σ • σ • y + (ℓ : ℤ) • y =
       ((ℓ : ℤ) + 1 - (Nat.card (W⁄(ZMod ℓ)).Point : ℤ)) • (σ • y) := by
   have _hn : 0 < n := hn
-  haveI : Fact ℓ.Prime := ⟨hℓ⟩
-  haveI : NeZero ℓ := ⟨hℓ.ne_zero⟩
-  haveI hDatumFieldCharP : CharP (ResidueField A) ℓ := charP_residueField_of_liesOverPrime_def hℓ hA
+  have : Fact ℓ.Prime := ⟨hℓ⟩
+  have : NeZero ℓ := ⟨hℓ.ne_zero⟩
+  have hDatumFieldCharP : CharP (ResidueField A) ℓ := charP_residueField_of_liesOverPrime_def hℓ hA
 
-  letI algZk : Algebra (ZMod ℓ) (ResidueField A) := ZMod.algebra _ ℓ
-  letI obj45 : Algebra ℤ (ZMod ℓ) := inferInstance
-  letI algIntK : Algebra ℤ (ResidueField A) := inferInstance
-  letI tower := IsScalarTower.of_algebraMap_eq' (R := ℤ) (S := ZMod ℓ)
+  let algZk : Algebra (ZMod ℓ) (ResidueField A) := ZMod.algebra _ ℓ
+  let obj45 : Algebra ℤ (ZMod ℓ) := inferInstance
+  let algIntK : Algebra ℤ (ResidueField A) := inferInstance
+  let tower := IsScalarTower.of_algebraMap_eq' (R := ℤ) (S := ZMod ℓ)
     (A := ResidueField A) (Subsingleton.elim _ _)
-  letI ddk : DecidableEq (ResidueField A) := Classical.decEq _
+  let ddk : DecidableEq (ResidueField A) := Classical.decEq _
 
   have hΔres : ((W.map (Int.castRingHom A)).map (residue A)).Δ ≠ 0 := by
     rw [map_Δ, map_Δ]
@@ -167,7 +160,7 @@ theorem solution
         = W.map (algebraMap ℤ (ResidueField A))
     congr 1
 
-  haveI : ((W⁄(ResidueField A)) : WeierstrassCurve (ResidueField A)).IsElliptic := by
+  have : ((W⁄(ResidueField A)) : WeierstrassCurve (ResidueField A)).IsElliptic := by
     refine ⟨isUnit_iff_ne_zero.mpr ?_⟩
     have h := hΔres
     rw [e₂] at h

@@ -1,8 +1,4 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.OrderedAffineCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.CoverComap
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.CochainPullback
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Deformations.CechPicardObstruction
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
@@ -76,13 +72,13 @@ theorem solution
       · obtain ⟨x₁⟩ := hne
         obtain ⟨V₁, -, ⟨τ₁⟩⟩ := htriv x₁
         exact ⟨TrivializingAffineCover.restrictTriv (show g ⁻¹ᵁ U ≤ V₁ from hbot ▸ bot_le) τ₁⟩
-      · haveI : IsEmpty ((g ⁻¹ᵁ U : X₀.Opens) : Scheme.{u}) := ⟨fun y => hne ⟨(g ⁻¹ᵁ U).ι.base y⟩⟩
+      · have : IsEmpty ((g ⁻¹ᵁ U : X₀.Opens) : Scheme.{u}) := ⟨fun y => hne ⟨(g ⁻¹ᵁ U).ι.base y⟩⟩
         exact TrivializingAffineCover.nonempty_iso_of_isEmpty _ _
   choose U hUaff hxU hτ using key
 
   obtain ⟨t, ht⟩ := isCompact_univ.elim_finite_subcover (fun x : X => (U x : Set X))
     (fun x => (U x).isOpen) (fun x _ => Set.mem_iUnion.mpr ⟨x, hxU x⟩)
-  letI : LinearOrder (↥t) := LinearOrder.lift' (Fintype.equivFin (↥t)) (Fintype.equivFin (↥t)).injective
+  let : LinearOrder (↥t) := LinearOrder.lift' (Fintype.equivFin (↥t)) (Fintype.equivFin (↥t)).injective
   refine ⟨{ ι := ↥t
             U := fun w => U w.1
             isAffineOpen := fun w => hUaff w.1

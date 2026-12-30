@@ -1,6 +1,5 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ThetaGroups.GroupLaw
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModulePullback.CompLocalSection
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_Polarisation_ThetaPt_exists_monoidHom_pt_comp_eq_act_eq_of_isPullback
 
@@ -124,7 +123,7 @@ theorem actOf_baseChangeInvarianceIso (a : X ⟶ X) (a' : X' ⟶ X') (H : a' ≫
     (φ : (Scheme.Modules.pullback a).obj M ≅ M) (s : Γ(M, ⊤)) :
     actOf M' a' (baseChangeInvarianceIso g M M' c a a' H φ) (secBC g M M' c s) = secBC g M M' c (actOf M a φ s) := by
   rw [actOf_eq, actOf_eq, secBC, secBC]
-  simp only [baseChangeInvarianceIso, Iso.trans_hom, Iso.app_hom, Iso.symm_hom, Iso.app_inv, Functor.mapIso_hom, Functor.mapIso_inv]
+  simp only [baseChangeInvarianceIso, Iso.trans_hom, Iso.app_hom, Iso.symm_hom, Iso.app_inv, Functor.mapIso_hom]
   change c.hom.app ⊤ (((Scheme.Modules.pullback g).map φ.hom).app ⊤ ((((pullbackComp g a).inv.app M).app ⊤
     ((((pullbackCongr H).hom.app M).app ⊤ ((((pullbackComp a' g).hom.app M).app ⊤
       ((((Scheme.Modules.pullback a').map c.inv).app ⊤
@@ -148,7 +147,7 @@ theorem modulePairBaseChangeHom_comp_autOfIso_hom (e : X ≅ X) (e' : X' ≅ X')
   simp only [Pseudofunctor.CoGrothendieck.categoryStruct_comp_fiber, Pseudofunctor.CoGrothendieck.categoryStruct_comp_base,
     modulePairBaseChangeHom_base, modulePairBaseChangeHom_fiber, autOfIso_hom_base, autOfIso_hom_fiber, RiemannForm.modulePair_fiber,
     RiemannForm.modulePair_base, fibration_map_toFunctor, mapComp_inv_app]
-  simp only [baseChangeInvarianceIso, Iso.trans_inv, Iso.symm_inv, Iso.app_inv, Iso.app_hom, Functor.mapIso_inv, Functor.mapIso_hom,
+  simp only [baseChangeInvarianceIso, Iso.trans_inv, Iso.symm_inv, Iso.app_inv, Iso.app_hom, Functor.mapIso_inv,
     Category.assoc, pullbackCongr_inv_app_eq_eqToHom]
   change c.inv ≫ (Scheme.Modules.pullback g).map φ.inv ≫ (pullbackComp g e.hom).hom.app M =
     ((c.inv ≫ (Scheme.Modules.pullback g).map φ.inv ≫ (pullbackComp g e.hom).hom.app M ≫ eqToHom _ ≫
@@ -176,7 +175,7 @@ theorem hom_eq_of_comp_modulePairBaseChangeHom_eq {u v : (RiemannForm.modulePair
   have hb2 : (Scheme.Modules.fibration.mapComp g.op.toLoc ub.op.toLoc).hom.toNatTrans.app M ≫
       (Scheme.Modules.fibration.mapComp g.op.toLoc ub.op.toLoc).inv.toNatTrans.app M = 𝟙 _ := by
     rw [← Cat.Hom₂.comp_app, Iso.hom_inv_id, Cat.Hom₂.id_app]
-  haveI : IsIso ((Scheme.Modules.fibration.mapComp g.op.toLoc ub.op.toLoc).inv.toNatTrans.app M) := ⟨⟨_, hb1, hb2⟩⟩
+  have : IsIso ((Scheme.Modules.fibration.mapComp g.op.toLoc ub.op.toLoc).inv.toNatTrans.app M) := ⟨⟨_, hb1, hb2⟩⟩
   have hf2 : (uf ≫ (Scheme.Modules.fibration.map ub.op.toLoc).toFunctor.map c.inv) ≫
         (Scheme.Modules.fibration.mapComp g.op.toLoc ub.op.toLoc).inv.toNatTrans.app M =
       (vf ≫ (Scheme.Modules.fibration.map ub.op.toLoc).toFunctor.map c.inv) ≫
@@ -235,8 +234,7 @@ theorem baseChangeInvarianceIso_refl_homothety (a : X ⟶ X) (a' : X' ⟶ X') (H
   rw [← mapIso_homothetyIso_conj g M M' c u]
   subst ha ha'
   ext : 1
-  simp only [baseChangeInvarianceIso, Iso.trans_hom, Iso.symm_hom, Iso.app_hom, Iso.app_inv, Functor.mapIso_hom,
-    Functor.mapIso_inv, pullbackCongr_hom_app_eq_eqToHom, eqToHom_refl, Category.id_comp]
+  simp only [baseChangeInvarianceIso, Iso.trans_hom, Iso.symm_hom, Iso.app_hom, Iso.app_inv, Functor.mapIso_hom, pullbackCongr_hom_app_eq_eqToHom, eqToHom_refl, Category.id_comp]
   have lu := congrArg (fun T => NatTrans.app T M) (pseudofunctor_left_unitality g)
   have ru := congrArg (fun T => NatTrans.app T M) (pseudofunctor_right_unitality g)
   simp only [NatTrans.comp_app, Functor.whiskerRight_app, Functor.whiskerLeft_app, Functor.leftUnitor_hom_app,
@@ -336,7 +334,7 @@ theorem liftPt_mul (x y : SchemeHomOver t f) :
 
 include hmul in
 theorem liftPt_one : liftPt φ gA hg t t' ψ hr (L.one t) = L'.one t' := by
-  letI := L'.pointGroup t'
+  let := L'.pointGroup t'
   have h : L'.mul t' (liftPt φ gA hg t t' ψ hr (L.one t)) (liftPt φ gA hg t t' ψ hr (L.one t)) =
       liftPt φ gA hg t t' ψ hr (L.one t) := by
     rw [← liftPt_mul φ L L' gA hg hmul t t' ψ hr, L.one_mul]
@@ -489,7 +487,7 @@ theorem ThetaPt.baseChange_ofScalar (u : Rˣ) :
   rw [ThetaPt.ofScalar_eq, ThetaPt.ofScalar_eq, ThetaPt.baseChange_ofUnit]
   congr 1
   ext
-  simp only [Units.coe_map, MonoidHom.coe_coe, baseScalarHom_apply]
+  simp only [Units.coe_map, MonoidHom.coe_coe]
   exact appTop_baseScalar t t' ψ b hb₂ (u : R)
 
 end BaseChange

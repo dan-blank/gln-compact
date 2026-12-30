@@ -1,4 +1,3 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawKernel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
@@ -57,7 +56,7 @@ def pushAlong {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of R')) (P : Scheme
 include hmul in
 theorem one_g {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of R')) :
     (L'.one t').1 ≫ g = (L.one (t' ≫ ι)).1 := by
-  letI := L.pointGroup (t' ≫ ι)
+  let := L.pointGroup (t' ≫ ι)
   let x : SchemeHomOver (t' ≫ ι) f := pushAlong ι g hg t' (L'.one t')
   have h := hmul t' (L'.one t') (L'.one t')
   rw [L'.one_mul] at h

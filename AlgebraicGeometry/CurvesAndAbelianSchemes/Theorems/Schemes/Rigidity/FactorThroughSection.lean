@@ -50,7 +50,7 @@ theorem main
 
   rw [← Scheme.Hom.resLE_comp_ι _ e₂, ← Scheme.Hom.resLE_comp_ι _ e₁]
   congr 1
-  haveI : IsAffine V := hV
+  have : IsAffine V := hV
   apply ext_of_isAffine
   simp only [Scheme.Hom.appTop, Scheme.Hom.resLE_app_top]
   congr 2

@@ -21,7 +21,7 @@ theorem schrodMat_eta (k : LevelGroupAuxType δ) :
   simp only [Heis.eta_h, Heis.eta_a, Heis.eta_k, add_zero, zero_add, EmbeddingLike.apply_eq_iff_eq]
   by_cases hij : i = j
   · subst hij; simp
-  · rw [if_neg hij, if_neg hij]
+  · rw [ite_eq_right hij, ite_eq_right hij]
 
 theorem schrodMat_theta (h : LevelGroupAuxType δ) (i j : Fin n) :
     schrodMat δ d B ω e (Heis.theta h) i j = if e i = e j + h then 1 else 0 := by
@@ -35,7 +35,7 @@ theorem mul_theta_apply (T : Matrix (Fin n) (Fin n) B) (h : LevelGroupAuxType δ
   rw [Finset.sum_eq_single (e.symm (e j + h))]
   · simp
   · intro l _ hl
-    rw [if_neg, mul_zero]
+    rw [ite_eq_right, mul_zero]
     intro hel
     exact hl (e.injective (by rw [hel, Equiv.apply_symm_apply]))
   · intro hh; exact absurd (Finset.mem_univ _) hh
@@ -47,7 +47,7 @@ theorem theta_mul_apply (T : Matrix (Fin n) (Fin n) B) (h : LevelGroupAuxType δ
   rw [Finset.sum_eq_single (e.symm (e i - h))]
   · simp
   · intro l _ hl
-    rw [if_neg, zero_mul]
+    rw [ite_eq_right, zero_mul]
     intro hel
     exact hl (e.injective (by rw [Equiv.apply_symm_apply, hel, add_sub_cancel_right]))
   · intro hh; exact absurd (Finset.mem_univ _) hh

@@ -1,11 +1,6 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.PresheafExteriorPower
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.Determinant
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.KaehlerModule
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackLocalSection
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModel.TopFormOrder
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Differentials.TopDifferentialsAffineSections
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Hom_eq_of_map_pullbackLocalSection_topToSections_eq
 
@@ -93,12 +88,12 @@ theorem solution
         X.isBasis_affineOpens.exists_subset_of_mem_open hx (φ ⁻¹ᵁ U).2
       exact ⟨⟨⟨W, hW⟩, hWU⟩, hxW⟩
     · rintro ⟨⟨W, hW⟩, hWU⟩
-      letI := gY.sectionsAlgebra U; letI := gX.sectionsAlgebra W
-      letI : Algebra Γ(Y, U) Γ(X, W) := (φ.appLE U W hWU).hom.toAlgebra
-      letI : Algebra A Γ(X, W) :=
+      let := gY.sectionsAlgebra U; let := gX.sectionsAlgebra W
+      let : Algebra Γ(Y, U) Γ(X, W) := (φ.appLE U W hWU).hom.toAlgebra
+      let : Algebra A Γ(X, W) :=
         ((algebraMap Γ(Y, U) Γ(X, W)).comp (algebraMap A Γ(Y, U))).toAlgebra
-      haveI : IsScalarTower A Γ(Y, U) Γ(X, W) := IsScalarTower.of_algebraMap_eq' rfl
-      haveI : IsScalarTower A B Γ(X, W) :=
+      have : IsScalarTower A Γ(Y, U) Γ(X, W) := IsScalarTower.of_algebraMap_eq' rfl
+      have : IsScalarTower A B Γ(X, W) :=
         IsScalarTower.of_algebraMap_eq' (RingHom.ext fun a => TopDifferentialsPullbackUnique.algebraMap_comm gY gX φ hφ U W hWU a)
       exact (hθ U hU W hW hWU η).trans (hθ' U hU W hW hWU η).symm
 

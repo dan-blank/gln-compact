@@ -1,19 +1,11 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModel.TopFormOrder
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModel.WeakNeronModel
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.PresheafExteriorPower
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.Determinant
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionsTensor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.KaehlerModule
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModel.MinimalComponentReadings
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.NeronModels.StalkIndexOneExtension
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmoothRelativeDimension.OfGenericFibre
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.TopFormOrder.NeronBasisTopFormGenerates
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Differentials.TopDifferentialsAffineSections
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Differentials.KaehlerLocalBasis
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Differentials.KaehlerAffineSections
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.Reduced
 section
 namespace FermatProofs.S_AlgebraicGeometry_SmoothOfRelativeDimension_nonempty_basis_kaehlerDifferential_stalk_of_fromSpecStalk_comp_eq
@@ -44,9 +36,9 @@ theorem solution
   have hyW : y ∈ W := hys
   have eW : W ≤ f ⁻¹ᵁ (⊤ : (Spec (CommRingCat.of R)).Opens) := fun x _ => by simp
 
-  letI algA : Algebra R Γ(Y, W) := ((Scheme.ΓSpecIso (.of R)).inv ≫ f.appLE ⊤ W eW).hom.toAlgebra
+  let algA : Algebra R Γ(Y, W) := ((Scheme.ΓSpecIso (.of R)).inv ≫ f.appLE ⊤ W eW).hom.toAlgebra
 
-  letI algAs : Algebra Γ(Y, W) (Y.presheaf.stalk y) := Y.presheaf.algebra_section_stalk ⟨y, hyW⟩
+  let algAs : Algebra Γ(Y, W) (Y.presheaf.stalk y) := Y.presheaf.algebra_section_stalk ⟨y, hyW⟩
   have hpin : CommRingCat.ofHom (algebraMap R (Y.presheaf.stalk y)) =
       (Scheme.ΓSpecIso (.of R)).inv ≫ f.appTop ≫ Y.presheaf.germ ⊤ y trivial := by
     have h := congrArg Scheme.Hom.appTop halg
@@ -56,7 +48,7 @@ theorem solution
     simp only [Category.assoc] at h'
     rw [← Scheme.ΓSpecIso_inv_naturality_assoc] at h'
     simpa using h'.symm
-  haveI : IsScalarTower R Γ(Y, W) (Y.presheaf.stalk y) := IsScalarTower.of_algebraMap_eq fun a => by
+  have : IsScalarTower R Γ(Y, W) (Y.presheaf.stalk y) := IsScalarTower.of_algebraMap_eq fun a => by
     show (CommRingCat.ofHom (algebraMap R (Y.presheaf.stalk y))).hom a =
       (Y.presheaf.germ W y hyW).hom (((Scheme.ΓSpecIso (.of R)).inv ≫ f.appLE ⊤ W eW).hom a)
     rw [hpin, ← CommRingCat.comp_apply, Category.assoc, Scheme.Hom.appLE, Category.assoc,
@@ -72,16 +64,16 @@ theorem solution
       (Scheme.ΓSpecIso (.of R)).inv (f.appLE ⊤ W eW)).mpr h₂
     rw [← CommRingCat.hom_comp] at h₃
     exact h₃
-  haveI := hstd
-  haveI : Algebra.IsStandardSmooth R Γ(Y, W) := Algebra.IsStandardSmoothOfRelativeDimension.isStandardSmooth n
-  haveI : Nontrivial Γ(Y, W) := (algebraMap Γ(Y, W) (Y.presheaf.stalk y)).domain_nontrivial
+  have := hstd
+  have : Algebra.IsStandardSmooth R Γ(Y, W) := Algebra.IsStandardSmoothOfRelativeDimension.isStandardSmooth n
+  have : Nontrivial Γ(Y, W) := (algebraMap Γ(Y, W) (Y.presheaf.stalk y)).domain_nontrivial
   have hrank : Module.rank Γ(Y, W) Ω[Γ(Y, W)⁄R] = n :=
     Algebra.IsStandardSmoothOfRelativeDimension.rank_kaehlerDifferential n
-  haveI : Module.Finite Γ(Y, W) Ω[Γ(Y, W)⁄R] := Module.finite_of_rank_eq_nat hrank
+  have : Module.Finite Γ(Y, W) Ω[Γ(Y, W)⁄R] := Module.finite_of_rank_eq_nat hrank
   let bA : Module.Basis (Fin n) Γ(Y, W) Ω[Γ(Y, W)⁄R] :=
     Module.finBasisOfFinrankEq _ _ (Module.finrank_eq_of_rank_eq hrank)
 
-  haveI := hWaff.isLocalization_stalk ⟨y, hyW⟩
+  have := hWaff.isLocalization_stalk ⟨y, hyW⟩
   exact ⟨bA.ofIsLocalizedModule (Y.presheaf.stalk y) (hWaff.primeIdealOf ⟨y, hyW⟩).asIdeal.primeCompl
     (KaehlerDifferential.map R R Γ(Y, W) (Y.presheaf.stalk y))⟩
 end S_AlgebraicGeometry_SmoothOfRelativeDimension_nonempty_basis_kaehlerDifferential_stalk_of_fromSpecStalk_comp_eq
@@ -117,7 +109,7 @@ theorem orderEmbedding_fin_eq_id {d : ℕ} (f : Fin d ↪o Fin d) : (f : Fin d �
   have hs : Function.Surjective f := Finite.surjective_of_injective f.injective
   have h1 : Set.range (f : Fin d → Fin d) = Set.range (id : Fin d → Fin d) := by
     rw [Set.range_id, Set.range_eq_univ.mpr hs]
-  exact (f.strictMono.range_inj strictMono_id).mp h1
+  exact (f.strictMono.range_inj_of_wellFoundedLT strictMono_id).mp h1
 
 theorem exists_smul_ιMulti_and_smul_injective {A M : Type u} [CommRing A] [AddCommGroup M] [Module A M]
     (d : ℕ) (b : Module.Basis (Fin d) A M) :
@@ -155,8 +147,8 @@ theorem main
     (ω : ⋀[A]^d (Ω[A⁄K])) (hω : Function.Bijective fun g : A => g • ω) :
     topFormMap K K A F d ω ≠ 0 := by
   classical
-  letI instA := moduleAlong A F (⋀[F]^d (Ω[F⁄K]))
-  haveI : IsScalarTower A F (⋀[F]^d (Ω[F⁄K])) := IsScalarTower.of_algebraMap_smul fun _ _ => rfl
+  let instA := moduleAlong A F (⋀[F]^d (Ω[F⁄K]))
+  have : IsScalarTower A F (⋀[F]^d (Ω[F⁄K])) := IsScalarTower.of_algebraMap_smul fun _ _ => rfl
 
   obtain ⟨hspan, hfree⟩ := exists_smul_ιMulti_and_smul_injective d b
   obtain ⟨c, hc⟩ := hspan ω
@@ -172,7 +164,7 @@ theorem main
     show exteriorPower.alternatingMapLinearEquiv (ιMultiAlong K K A F d) (exteriorPower.ιMulti A d b) = _
     rw [exteriorPower.alternatingMapLinearEquiv_apply_ιMulti]
     rfl
-  haveI : IsLocalizedModule M (KaehlerDifferential.map K K A F) :=
+  have : IsLocalizedModule M (KaehlerDifferential.map K K A F) :=
     KaehlerDifferential.isLocalizedModule_map K A F M
   let bF : Module.Basis (Fin d) F (Ω[F⁄K]) := b.ofIsLocalizedModule F M (KaehlerDifferential.map K K A F)
   have hbF : (bF : Fin d → Ω[F⁄K]) = v := by
@@ -247,7 +239,7 @@ theorem solution
     change algebraMap Γ(X, V) F s ∈ IsLocalRing.maximalIdeal F ↔ _
     rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff, isUnit_iff_ne_zero, not_not]
 
-  haveI : IsPreimmersion (Spec.map (CommRingCat.ofHom (algebraMap Γ(X, V) F)) ≫ hV.fromSpec) := by
+  have : IsPreimmersion (Spec.map (CommRingCat.ofHom (algebraMap Γ(X, V) F)) ≫ hV.fromSpec) := by
     rw [hφ]; infer_instance
   have hpre : IsPreimmersion (Spec.map (CommRingCat.ofHom (algebraMap Γ(X, V) F))) :=
     IsPreimmersion.of_comp _ hV.fromSpec
@@ -439,8 +431,8 @@ theorem exists_chart (U₀ : XK.Opens) (hxU₀ : xpt K gK f e y hy hmax halg ∈
       (_ : Spec.map (CommRingCat.ofHom (algebraMap Γ(XK, U) (FractionRing (Y.presheaf.stalk y)))) ≫ hU.fromSpec =
         (xF K gK f e y hy hmax halg).1),
       xpt K gK f e y hy hmax halg ∈ U ∧ U ≤ U₀ := by
-  letI algK' := algK K f y hy hmax halg
-  haveI := isScalarTower_base_fraction_functionField K f y hy hmax halg
+  let algK' := algK K f y hy hmax halg
+  have := isScalarTower_base_fraction_functionField K f y hy hmax halg
   obtain ⟨U'', hUmem, hxU, hUU₀⟩ := (TopologicalSpace.Opens.isBasis_iff_nbhd.mp XK.isBasis_affineOpens) hxU₀
   let U : XK.Opens := U''
   have hUaff : IsAffineOpen U := hUmem
@@ -457,13 +449,13 @@ theorem exists_chart (U₀ : XK.Opens) (hxU₀ : xpt K gK f e y hy hmax halg ∈
   have hxU_fac : xU ≫ U.ι = (xF K gK f e y hy hmax halg).1 := IsOpenImmersion.lift_fac U.ι _ hrange
   let φ : Γ(XK, U) ⟶ CommRingCat.of (FractionRing (Y.presheaf.stalk y)) := Spec.homEquiv (xU ≫ hUaff.isoSpec.hom)
   have hφ : Spec.map φ = xU ≫ hUaff.isoSpec.hom := Spec.homEquiv.symm_apply_apply (xU ≫ hUaff.isoSpec.hom)
-  letI algU : Algebra Γ(XK, U) (FractionRing (Y.presheaf.stalk y)) := φ.hom.toAlgebra
+  let algU : Algebra Γ(XK, U) (FractionRing (Y.presheaf.stalk y)) := φ.hom.toAlgebra
   have hφ' : CommRingCat.ofHom (algebraMap Γ(XK, U) (FractionRing (Y.presheaf.stalk y))) = φ := rfl
   have hxfac : Spec.map (CommRingCat.ofHom (algebraMap Γ(XK, U) (FractionRing (Y.presheaf.stalk y)))) ≫
       hUaff.fromSpec = (xF K gK f e y hy hmax halg).1 := by
     rw [hφ', hφ, Category.assoc, ← IsAffineOpen.isoSpec_inv_ι, Iso.hom_inv_id_assoc, hxU_fac]
 
-  letI algKU : Algebra K Γ(XK, U) := gK.sectionsAlgebra U
+  let algKU : Algebra K Γ(XK, U) := gK.sectionsAlgebra U
   have halgKU : algebraMap K Γ(XK, U) = ((Scheme.ΓSpecIso (CommRingCat.of K)).inv ≫ gK.appLE ⊤ U le_top).hom :=
     rfl
   have key : (Scheme.ΓSpecIso (CommRingCat.of K)).inv ≫ gK.appLE ⊤ U le_top ≫ φ =
@@ -478,7 +470,7 @@ theorem exists_chart (U₀ : XK.Opens) (hxU₀ : xpt K gK f e y hy hmax halg ∈
     have h := congrArg CommRingCat.Hom.hom key
     rw [halgKU]
     first | exact h | (simp only [CommRingCat.hom_comp, CommRingCat.hom_ofHom, RingHom.comp_assoc] at h ⊢; exact h)
-  haveI towKUF := IsScalarTower.of_algebraMap_eq' (R := K) (S := Γ(XK, U))
+  have towKUF := IsScalarTower.of_algebraMap_eq' (R := K) (S := Γ(XK, U))
     (A := FractionRing (Y.presheaf.stalk y)) ecomp.symm
   exact ⟨U, hUaff, algU, towKUF, hxfac, hxU, hUU₀⟩
 
@@ -544,11 +536,11 @@ theorem ComponentReadingExistence.topFormMap_ne_zero_of_isFrameOn
     letI := gK.sectionsAlgebra U
     TopFormOrder.topFormMap K K Γ(XK, U) (FractionRing (Y.presheaf.stalk y)) d ωU ≠ 0 := by
   classical
-  letI algKU : Algebra K Γ(XK, U) := gK.sectionsAlgebra U
-  haveI := hT
+  let algKU : Algebra K Γ(XK, U) := gK.sectionsAlgebra U
+  have := hT
 
-  haveI : Smooth gK := SmoothOfRelativeDimension.smooth (n := d) (f := gK)
-  haveI : IsReduced XK := AlgebraicGeometry.Smooth.isReduced_of_isReduced_of_isLocallyNoetherian gK
+  have : Smooth gK := SmoothOfRelativeDimension.smooth (n := d) (f := gK)
+  have : IsReduced XK := AlgebraicGeometry.Smooth.isReduced_of_isReduced_of_isLocallyNoetherian gK
 
   let y₀ : SchemeHomOver (Spec.map (CommRingCat.ofHom (algebraMap R (Y.presheaf.stalk y)))) f :=
     ⟨Y.fromSpecStalk y, halg⟩
@@ -567,19 +559,19 @@ theorem ComponentReadingExistence.topFormMap_ne_zero_of_isFrameOn
         (congrArg (fun h : Spec (CommRingCat.of (FractionRing (Y.presheaf.stalk y))) ⟶ XK => h.base pt) hx)
     rwa [IsAffineOpen.range_fromSpec] at this
 
-  haveI : IsPreimmersion (specGenericFibreInclusion R K) := by
+  have : IsPreimmersion (specGenericFibreInclusion R K) := by
     rw [specGenericFibreInclusion_eq]; exact IsPreimmersion.of_isLocalization (nonZeroDivisors R)
   have hpG : pG.1 ≫ pullback.fst f (specGenericFibreInclusion R K) =
       Spec.map (CommRingCat.ofHom (algebraMap (Y.presheaf.stalk y) (FractionRing (Y.presheaf.stalk y)))) ≫
         Y.fromSpecStalk y :=
     NeronModelInfra.pointGenericFibre_coe_comp_fst y₀
-  haveI : IsPreimmersion (Spec.map (CommRingCat.ofHom
+  have : IsPreimmersion (Spec.map (CommRingCat.ofHom
       (algebraMap (Y.presheaf.stalk y) (FractionRing (Y.presheaf.stalk y))))) :=
     IsPreimmersion.of_isLocalization (nonZeroDivisors (Y.presheaf.stalk y))
-  haveI : IsPreimmersion (pG.1 ≫ pullback.fst f (specGenericFibreInclusion R K)) := by
+  have : IsPreimmersion (pG.1 ≫ pullback.fst f (specGenericFibreInclusion R K)) := by
     rw [hpG]; infer_instance
-  haveI : IsPreimmersion pG.1 := IsPreimmersion.of_comp _ (pullback.fst f (specGenericFibreInclusion R K))
-  haveI : IsPreimmersion xF.1 := by rw [hxF]; infer_instance
+  have : IsPreimmersion pG.1 := IsPreimmersion.of_comp _ (pullback.fst f (specGenericFibreInclusion R K))
+  have : IsPreimmersion xF.1 := by rw [hxF]; infer_instance
 
   have hxmax : ∀ y' : XK, y' ⤳ x → y' = x := by
     intro y' hy'
@@ -622,7 +614,7 @@ theorem ComponentReadingExistence.topFormMap_ne_zero_of_isFrameOn
     have h3 : z' = pG.1.base pt := fst.isEmbedding.injective h2
     rw [h3]
 
-  haveI hloc := AlgebraicGeometry.IsAffineOpen.isLocalization_primeCompl_of_isPreimmersion_of_forall_specializes
+  have hloc := AlgebraicGeometry.IsAffineOpen.isLocalization_primeCompl_of_isPreimmersion_of_forall_specializes
     hU x hxU hxmax (FractionRing (Y.presheaf.stalk y)) xF.1 rfl hx
 
   have hbij := bijective_smul_of_isFrameOn gK d hU ω hω ωU hωU
@@ -665,24 +657,24 @@ theorem solution
             (exteriorPower.ιMulti (Y.presheaf.stalk y) d b)) ∧
       a ≠ 0 := by
   classical
-  letI algR : Algebra R (Y.presheaf.stalk y) := stalkAlgebra f y
+  let algR : Algebra R (Y.presheaf.stalk y) := stalkAlgebra f y
   have halg : Y.fromSpecStalk y ≫ f = Spec.map (CommRingCat.ofHom (algebraMap R (Y.presheaf.stalk y))) :=
     fromSpecStalk_comp_eq_specMap_algebraMap_stalkAlgebra f y
   obtain ⟨hdom, hdvr, hinj⟩ := stalk_facts f y hy hmax halg
 
-  haveI := smoothOfRelativeDimension_genericFibre_of_chart K gK d f e
-  haveI : SmoothOfRelativeDimension d f := AlgebraicGeometry.smoothOfRelativeDimension_of_smooth_of_genericFibre K f d
+  have := smoothOfRelativeDimension_genericFibre_of_chart K gK d f e
+  have : SmoothOfRelativeDimension d f := AlgebraicGeometry.smoothOfRelativeDimension_of_smooth_of_genericFibre K f d
   obtain ⟨b⟩ := AlgebraicGeometry.SmoothOfRelativeDimension.nonempty_basis_kaehlerDifferential_stalk_of_fromSpecStalk_comp_eq
     f d y halg
 
-  letI algK' := algK K f y hy hmax halg
-  haveI towRKF := isScalarTower_base_fraction_functionField K f y hy hmax halg
+  let algK' := algK K f y hy hmax halg
+  have towRKF := isScalarTower_base_fraction_functionField K f y hy hmax halg
 
   obtain ⟨U₀, hxU₀, eΩ, hbasis⟩ :=
     AlgebraicGeometry.Scheme.Hom.exists_basis_kaehler_of_isAffineOpen_of_smoothOfRelativeDimension gK d
       (xpt K gK f e y hy hmax halg)
   obtain ⟨U, hU, algU, towKUF, hx, hxU, hUU₀⟩ := exists_chart K gK f e y hy hmax halg U₀ hxU₀
-  letI := algU
+  let := algU
 
   have hω' := exists_omegaU gK d ω U hU
   cases hω' with

@@ -1,7 +1,5 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IntegralReduced.IntegrallyClosedSections
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IntegralReduced.IrreducibleComponentOpen
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_isOpenImmersion_of_locallyQuasiFinite_of_isIntegrallyClosed_stalk_of_denseRange
 
@@ -136,16 +134,16 @@ theorem surjective_sL [IsSeparated f] (hsd : DenseRange s.base) : Surjective (sL
   exact this
 
 theorem isIso_sL [IsSeparated f] [IsReduced X] (hsd : DenseRange s.base) : IsIso (sL f V s hs) := by
-  haveI := surjective_sL f V s hs hsd
+  have := surjective_sL f V s hs hsd
   exact isIso_of_isClosedImmersion_of_surjective _
 
 include hs in
 
 theorem isIso_app_s [IsSeparated f] [IsReduced X] (hsd : DenseRange s.base) (O : X.Opens)
     (hO : O ≤ f ⁻¹ᵁ V) : IsIso (s.app O) := by
-  haveI := isIso_sL f V s hs hsd
+  have := isIso_sL f V s hs hsd
   have hO' : O ≤ (f ⁻¹ᵁ V).ι.opensRange := by rwa [Scheme.Opens.opensRange_ι]
-  haveI : IsIso ((f ⁻¹ᵁ V).ι.app O) := Scheme.Hom.isIso_app _ O hO'
+  have : IsIso ((f ⁻¹ᵁ V).ι.app O) := Scheme.Hom.isIso_app _ O hO'
   rw [Scheme.Hom.congr_app (sL_ι f V s hs).symm O, Scheme.Hom.comp_app]
   have i1 : IsIso ((sL f V s hs).app ((f ⁻¹ᵁ V).ι ⁻¹ᵁ O)) := inferInstance
   have i2 : IsIso ((f ⁻¹ᵁ V).ι.app O ≫ (sL f V s hs).app ((f ⁻¹ᵁ V).ι ⁻¹ᵁ O)) :=
@@ -167,12 +165,12 @@ theorem exists_affine_integral_nbhd (y : Y) (O : Y.Opens) (hy : y ∈ O) :
     (show y ∈ irreducibleComponent y ∩ (O : Set Y) from ⟨mem_irreducibleComponent, hy⟩)
     (hopen.inter O.isOpen)
   refine ⟨W, hW, hyW, fun p hp => (hWsub hp).2, ?_⟩
-  haveI : ∀ p : Y, _root_.IsReduced (Y.presheaf.stalk p) := fun p => inferInstance
-  haveI : IsReduced Y := isReduced_of_isReduced_stalk Y
+  have : ∀ p : Y, _root_.IsReduced (Y.presheaf.stalk p) := fun p => inferInstance
+  have : IsReduced Y := isReduced_of_isReduced_stalk Y
   have hirr : IsIrreducible ((W : Set Y)) :=
     ⟨⟨y, hyW⟩, isIrreducible_irreducibleComponent.isPreirreducible.open_subset W.isOpen
       (fun p hp => (hWsub hp).1)⟩
-  haveI : IrreducibleSpace (W : Scheme.{u}) := isIrreducible_iff_irreducibleSpace.mp hirr
+  have : IrreducibleSpace (W : Scheme.{u}) := isIrreducible_iff_irreducibleSpace.mp hirr
   exact isIntegral_of_irreducibleSpace_of_isReduced _
 
 end IntegralNbhd
@@ -239,8 +237,8 @@ theorem phi_injective [IsSeparated f] [IsReduced X] (hsd : DenseRange s.base) (h
   have h2 : s.appLE (f ⁻¹ᵁ D) (V.ι ⁻¹ᵁ D) (by rw [← Scheme.Hom.comp_preimage, hs]) =
       s.app (f ⁻¹ᵁ D) ≫ (V : Scheme.{u}).presheaf.map (homOfLE (by rw [← Scheme.Hom.comp_preimage, hs])).op :=
     rfl
-  haveI : IsIso (s.app (f ⁻¹ᵁ D)) := isIso_app_s f V s hs hsd _ (f.preimage_mono hDV)
-  haveI : IsIso ((V : Scheme.{u}).presheaf.map
+  have : IsIso (s.app (f ⁻¹ᵁ D)) := isIso_app_s f V s hs hsd _ (f.preimage_mono hDV)
+  have : IsIso ((V : Scheme.{u}).presheaf.map
       (homOfLE (show V.ι ⁻¹ᵁ D ≤ s ⁻¹ᵁ f ⁻¹ᵁ D by rw [← Scheme.Hom.comp_preimage, hs])).op) := by
     have heq : V.ι ⁻¹ᵁ D = s ⁻¹ᵁ f ⁻¹ᵁ D := by rw [← Scheme.Hom.comp_preimage, hs]
     have : homOfLE (show V.ι ⁻¹ᵁ D ≤ s ⁻¹ᵁ f ⁻¹ᵁ D by rw [← Scheme.Hom.comp_preimage, hs]) = eqToHom heq :=
@@ -266,16 +264,16 @@ include hY hV hs hsd in
 
 theorem isIso_fromNormalization_app (W : Y.Opens) (hW : IsAffineOpen W) [IsIntegral (W : Scheme.{u})]
     (hWne : ((W : Set Y)).Nonempty) : IsIso (f.fromNormalization.app W) := by
-  haveI : IsAffine (W : Scheme.{u}) := hW
+  have : IsAffine (W : Scheme.{u}) := hW
 
   have hst : ∀ x : (W : Scheme.{u}), IsIntegrallyClosed ((W : Scheme.{u}).presheaf.stalk x) := fun x =>
     @IsIntegrallyClosed.of_equiv _ _ _ _ (asIso (W.ι.stalkMap x)).commRingCatIsoToRingEquiv (hY _).2
   have hIC0 : IsIntegrallyClosed Γ(↑W, ⊤) :=
     AlgebraicGeometry.IsIntegral.isIntegrallyClosed_sections_of_forall_isIntegrallyClosed_stalk hst ⊤
       (isAffineOpen_top _)
-  haveI hIC : IsIntegrallyClosed Γ(Y, W) :=
+  have hIC : IsIntegrallyClosed Γ(Y, W) :=
     @IsIntegrallyClosed.of_equiv _ _ _ _ W.topIso.commRingCatIsoToRingEquiv hIC0
-  haveI hdom : IsDomain Γ(Y, W) := MulEquiv.isDomain Γ(↑W, ⊤) W.topIso.symm.commRingCatIsoToRingEquiv.toMulEquiv
+  have hdom : IsDomain Γ(Y, W) := MulEquiv.isDomain Γ(↑W, ⊤) W.topIso.symm.commRingCatIsoToRingEquiv.toMulEquiv
 
   obtain ⟨y₀, hy₀W, hy₀V⟩ := hV.inter_open_nonempty _ W.isOpen hWne
   obtain ⟨a, haV, hy₀a⟩ := hW.exists_basicOpen_le ⟨y₀, hy₀V⟩ hy₀W
@@ -290,12 +288,12 @@ theorem isIso_fromNormalization_app (W : Y.Opens) (hW : IsAffineOpen W) [IsInteg
     isIrreducible_iff_irreducibleSpace.mpr (by exact (inferInstance : IrreducibleSpace (W : Scheme.{u})))
   have hd := preimage_subset_closure f V s W D hDW ⟨y₀, hy₀a⟩ hWirr hs hsd
 
-  letI := (f.app W).hom.toAlgebra
+  let := (f.app W).hom.toAlgebra
   have hφ := phi_injective f V s hs W D hDW hsd haV hd
-  haveI := hW.isLocalization_basicOpen a
+  have := hW.isLocalization_basicOpen a
   obtain ⟨ψ₀, hψ₀, hψ₀c⟩ := exists_injective_of_away (A := Γ(Y, W)) (K := FractionRing Γ(Y, W))
     (L := Γ(Y, Y.basicOpen a)) a ha
-  haveI hιD : IsIso (V.ι.app D) := isIso_ιapp V D haV
+  have hιD : IsIso (V.ι.app D) := isIso_ιapp V D haV
   let ψ : Γ(V, V.ι ⁻¹ᵁ D) →+* FractionRing Γ(Y, W) := ψ₀.comp (inv (V.ι.app D)).hom
   have hψ : Function.Injective ψ :=
     hψ₀.comp (asIso (inv (V.ι.app D))).commRingCatIsoToRingEquiv.injective
@@ -327,7 +325,7 @@ theorem isIso_fromNormalization [IsLocallyNoetherian Y] : IsIso f.fromNormalizat
   intro y
   refine ⟨IsAffineHom.isAffine_preimage (W y) (hW y), ?_⟩
   rw [morphismRestrict_appTop]
-  haveI := hWint y
+  have := hWint y
   have h1 : IsIso (f.fromNormalization.app ((W y).ι ''ᵁ ⊤)) := by
     rw [Scheme.Opens.ι_image_top]
     exact isIso_fromNormalization_app f hY V hV s hs hsd (W y) (hW y) ⟨y, hyW y⟩
@@ -340,7 +338,7 @@ include hY hV hs hsd in
 
 theorem isOpenImmersion [IsLocallyNoetherian Y] [LocallyQuasiFinite f] [LocallyOfFiniteType f] :
     IsOpenImmersion f := by
-  haveI := isIso_fromNormalization f hY V hV s hs hsd
+  have := isIso_fromNormalization f hY V hV s hs hsd
   rw [← f.toNormalization_fromNormalization]
   infer_instance
 

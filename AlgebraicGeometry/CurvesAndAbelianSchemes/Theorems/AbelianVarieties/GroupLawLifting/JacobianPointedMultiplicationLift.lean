@@ -1,8 +1,5 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.NilpotentThickenings.Isomorphism
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_mul_lift_comp_eq_of_exists_mul_lift
 
@@ -28,9 +25,9 @@ theorem solution
       pullback.lift (pullback.fst f₀ f₀ ≫ g) (pullback.snd f₀ f₀ ≫ g)
           (by rw [Category.assoc, Category.assoc, hg.w, ← Category.assoc, ← Category.assoc, pullback.condition]) ≫ m =
         (L₀.mul (pullback.fst f₀ f₀ ≫ f₀) ⟨pullback.fst f₀ f₀, rfl⟩ ⟨pullback.snd f₀ f₀, pullback.condition.symm⟩).1 ≫ g := by
-  haveI := hs
-  haveI : LocallyOfFinitePresentation f := inferInstance
-  haveI : Flat f := inferInstance
+  have := hs
+  have : LocallyOfFinitePresentation f := inferInstance
+  have : Flat f := inferInstance
   have hef : e.1 ≫ f = 𝟙 _ := e.2
   have he₀f : (L₀.one (𝟙 (Spec (CommRingCat.of T)))).1 ≫ f₀ = 𝟙 _ := (L₀.one (𝟙 (Spec (CommRingCat.of T)))).2
   have hlift : 𝟙 A ≫ f = (f ≫ e.1) ≫ f := by
@@ -69,7 +66,7 @@ theorem solution
     exact h3
   have hgρ : g ≫ ρ = g := by
     rw [hρ, ← Category.assoc, ← hsG, Category.assoc, hm'μ, ← Category.assoc, hsμ, Category.id_comp]
-  haveI : IsIso ρ :=
+  have : IsIso ρ :=
     AlgebraicGeometry.isIso_of_isPullback_of_isIso_of_isNilpotent_ker T' T π hπ hker f f ρ hρf f₀ f₀
       g hg g hg (𝟙 A₀) (by rw [Category.id_comp, hgρ]) (Category.id_comp _)
   refine ⟨m' ≫ inv ρ, ?_, ?_, ?_⟩

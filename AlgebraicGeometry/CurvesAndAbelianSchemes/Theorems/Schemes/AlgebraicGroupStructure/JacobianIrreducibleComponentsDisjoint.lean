@@ -1,10 +1,7 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawKernel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.EndomorphismExtension
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GeometricProperties.IntegralOverAlgebraicallyClosed
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IdealSheaves.ReducedInducedSubscheme
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
 section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_eq_of_mem_irreducibleComponents_of_apply_closedPoint_mem
 
@@ -55,7 +52,7 @@ theorem inv_natural {T T' : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k))
     (x : SchemeHomOver t gN) :
     GoodReductionJacobian.schemeHomOverComp ψ hψ (LN.inv t x) =
       LN.inv t' (GoodReductionJacobian.schemeHomOverComp ψ hψ x) := by
-  letI := LN.pointGroup t'
+  let := LN.pointGroup t'
   have h : GoodReductionJacobian.schemeHomOverComp ψ hψ (LN.inv t x) *
       GoodReductionJacobian.schemeHomOverComp ψ hψ x = 1 := by
     show LN.mul t' _ _ = LN.one t'
@@ -101,7 +98,7 @@ theorem transl_comp (s s' : SchemeHomOver pt gN) :
   exact h
 
 scoped instance isIso_transl (s : SchemeHomOver pt gN) : IsIso (transl LN s) := by
-  letI := LN.pointGroup pt
+  let := LN.pointGroup pt
   refine ⟨⟨transl LN (LN.inv pt s), ?_, ?_⟩⟩
   · rw [transl_comp, show LN.mul pt (LN.inv pt s) s = LN.one pt from LN.inv_mul_cancel pt s,
       transl_one]
@@ -182,12 +179,12 @@ theorem irreducibleSpace_redSub {Z : Closeds N} (hZ : IsIrreducible (Z : Set N))
   have h : IsIrreducible (Set.range (redι Z)) := by rwa [range_redι]
   have e : Set.range (redι Z) ≃ₜ redSub Z :=
     ((redι Z).isEmbedding.toHomeomorph).symm
-  haveI := Subtype.irreducibleSpace h
+  have := Subtype.irreducibleSpace h
   exact e.irreducibleSpace_iff.mp inferInstance
 
 theorem isIntegral_redSub {Z : Closeds N} (hZ : IsIrreducible (Z : Set N)) :
     IsIntegral (redSub Z) := by
-  haveI := irreducibleSpace_redSub hZ
+  have := irreducibleSpace_redSub hZ
   exact isIntegral_of_irreducibleSpace_of_isReduced (redSub Z)
 
 end Component
@@ -293,12 +290,12 @@ variable [IsAlgClosed k] [LocallyOfFiniteType gN]
 
 theorem isIrreducible_range_mulMap (C₁ C₂ : Closeds N) (h₁ : IsIrreducible (C₁ : Set N))
     (h₂ : IsIrreducible (C₂ : Set N)) : IsIrreducible (Set.range (mulMap LN C₁ C₂)) := by
-  haveI : IsIntegral (redSub C₁) := isIntegral_redSub h₁
-  haveI : IsIntegral (redSub C₂) := isIntegral_redSub h₂
-  haveI : GeometricallyIntegral (redι C₁ ≫ gN) :=
+  have : IsIntegral (redSub C₁) := isIntegral_redSub h₁
+  have : IsIntegral (redSub C₂) := isIntegral_redSub h₂
+  have : GeometricallyIntegral (redι C₁ ≫ gN) :=
     AlgebraicGeometry.geometricallyIntegral_of_isAlgClosed _
-  haveI : IsLocallyNoetherian (redSub C₂) := LocallyOfFiniteType.isLocallyNoetherian (redι C₂ ≫ gN)
-  haveI : IsIntegral (pullback (redι C₁ ≫ gN) (redι C₂ ≫ gN)) := inferInstance
+  have : IsLocallyNoetherian (redSub C₂) := LocallyOfFiniteType.isLocallyNoetherian (redι C₂ ≫ gN)
+  have : IsIntegral (pullback (redι C₁ ≫ gN) (redι C₂ ≫ gN)) := inferInstance
   rw [← Set.image_univ]
   exact (IrreducibleSpace.isIrreducible_univ _).image _ (mulMap LN C₁ C₂).continuous.continuousOn
 
@@ -320,7 +317,7 @@ include LN in
 theorem irreducibleComponent_eq_of_closedPoint_mem (x : SchemeHomOver pt gN) {Z Z' : Set N}
     (hZ : Z ∈ irreducibleComponents N) (hZ' : Z' ∈ irreducibleComponents N)
     (hx : underlyingPoint₂ x ∈ Z) (hx' : underlyingPoint₂ x ∈ Z') : Z = Z' := by
-  letI := LN.pointGroup pt
+  let := LN.pointGroup pt
 
   let s : SchemeHomOver pt gN := LN.inv pt x
   let h : N ≃ₜ N := (transl LN s).homeomorph

@@ -251,7 +251,7 @@ theorem htpy_apply (i : ℕ) (z : K.cochain (i + 1))
         (V.presheaf.map (homOfLE (ge_of_eq
           (altOpen_altInsert K i₀ hi₀ σ hσ))).op).hom
           (z (altInsert K σ i₀ hσ)) := by
-  letI := Scheme.OrderedAffineCoverOf.moduleSections π
+  let := Scheme.OrderedAffineCoverOf.moduleSections π
   simp only [htpy, LinearMap.pi_apply]
   split_ifs with h
   · rfl
@@ -344,19 +344,19 @@ theorem htpy_rel (i : ℕ) :
     K.d π i ∘ₗ htpy π K i₀ hi₀ i
       + htpy π K i₀ hi₀ (i + 1) ∘ₗ K.d π (i + 1)
       = LinearMap.id := by
-  letI := Scheme.OrderedAffineCoverOf.moduleSections π
+  let := Scheme.OrderedAffineCoverOf.moduleSections π
   refine LinearMap.ext fun z => funext fun σ => ?_
   simp only [LinearMap.add_apply, LinearMap.comp_apply, LinearMap.id_apply, Pi.add_apply]
   by_cases hσ : i₀ ∈ altImg K σ
   ·
-    rw [htpy_apply π K i₀ hi₀, dif_pos hσ, add_zero,
+    rw [htpy_apply π K i₀ hi₀, dite_eq_left hσ, add_zero,
       Scheme.OrderedAffineCoverOf.d_apply]
     set p₀ := altPos K σ i₀ hσ with hp₀
     have hjp₀ : i₀ ∉ altImg K (K.face σ p₀) := by
       rw [altImg_altFace, hp₀, altIdx_val_altPos]
       exact Finset.notMem_erase _ _
     rw [Finset.sum_eq_single p₀]
-    · rw [htpy_apply π K i₀ hi₀, dif_neg hjp₀,
+    · rw [htpy_apply π K i₀ hi₀, dite_eq_right hjp₀,
         altFace_altPos K σ i₀ hσ hjp₀, map_zsmul, smul_smul,
         ← pow_add, Even.neg_one_pow ⟨_, rfl⟩, one_smul,
         res_res,
@@ -370,10 +370,10 @@ theorem htpy_rel (i : ℕ) :
         have h1 : σ.1 j = σ.1 p₀ :=
           heq.symm.trans (altIdx_val_altPos K σ i₀ hσ).symm
         exact σ.2.injective h1
-      rw [htpy_apply π K i₀ hi₀, dif_pos hjmem, map_zero, smul_zero]
+      rw [htpy_apply π K i₀ hi₀, dite_eq_left hjmem, map_zero, smul_zero]
     · intro h; exact absurd (Finset.mem_univ _) h
   ·
-    rw [htpy_apply π K i₀ hi₀, dif_neg hσ,
+    rw [htpy_apply π K i₀ hi₀, dite_eq_right hσ,
       Scheme.OrderedAffineCoverOf.d_apply π K (i + 1) z,
       Fin.sum_univ_succAbove _ (insPos K σ i₀ hσ), map_add, smul_add,
       map_zsmul, smul_smul, ← pow_add, Even.neg_one_pow ⟨_, rfl⟩, one_smul,
@@ -385,7 +385,7 @@ theorem htpy_rel (i : ℕ) :
     refine Finset.sum_eq_zero fun p _ => ?_
     have hjp := notMem_altImg_altFace K i₀ σ hσ p
     obtain ⟨heq, hparity⟩ := sign_rel K i₀ σ hσ p
-    rw [htpy_apply π K i₀ hi₀, dif_neg hjp,
+    rw [htpy_apply π K i₀ hi₀, dite_eq_right hjp,
       map_zsmul, smul_smul, ← pow_add, res_res,
       map_zsmul, smul_smul, ← pow_add, res_res,
       altC_at_eq z heq _
@@ -414,7 +414,7 @@ theorem htpy_rel₀ :
     (htpy π K i₀ hi₀ 0 ∘ₗ K.d π 0
         + K.aug π ∘ₗ hAug π K i₀ hi₀ = LinearMap.id)
       ∧ hAug π K i₀ hi₀ ∘ₗ K.aug π = LinearMap.id := by
-  letI := Scheme.OrderedAffineCoverOf.moduleSections π
+  let := Scheme.OrderedAffineCoverOf.moduleSections π
   have hone : ∀ (a : Fin 2), (a : ℕ) + ((a.succAbove 0 : Fin 2) : ℕ) = 1 := by decide
   have hle_idx0 : ∀ (σ : K.Idx 0),
       K.inter σ ≤ K.inter (idx0 K i₀) :=
@@ -429,10 +429,10 @@ theorem htpy_rel₀ :
         obtain ⟨j, -, hj⟩ := Finset.mem_image.mp hσ; rwa [Fin.fin_one_eq_zero j] at hj
       have hσeq : σ = idx0 K i₀ :=
         Subtype.ext (funext fun j => by rw [Fin.fin_one_eq_zero j]; exact hσ0)
-      rw [htpy_apply, dif_pos hσ, zero_add,
+      rw [htpy_apply, dite_eq_left hσ, zero_add,
         altC_at_eq z hσeq.symm (hle_idx0 σ) le_rfl, res_refl]
     ·
-      rw [htpy_apply, dif_neg hσ, Scheme.OrderedAffineCoverOf.d_apply,
+      rw [htpy_apply, dite_eq_right hσ, Scheme.OrderedAffineCoverOf.d_apply,
         Fin.sum_univ_succAbove _ (insPos K σ i₀ hσ), Fin.sum_univ_one,
         map_add, smul_add, map_zsmul, smul_smul, ← pow_add, Even.neg_one_pow ⟨_, rfl⟩, one_smul,
         res_res,
@@ -453,7 +453,7 @@ theorem htpy_rel₀ :
         rw [altImg_altFace, altImg_altInsert, hval0,
           altImg_deg0, altImg_deg0,
           Finset.erase_insert_of_ne hne]
-        simp only [Finset.erase_singleton, if_pos rfl, Finset.insert_empty]
+        simp only [Finset.erase_singleton, ite_eq_left rfl, Finset.insert_empty]
         rfl
       rw [altC_at_eq z hface0 _ (hle_idx0 σ)]
       abel
@@ -465,7 +465,7 @@ theorem wholeSpace_exact (i : ℕ) :
     letI := Scheme.OrderedAffineCoverOf.moduleSections π
     LinearMap.ker (K.d π (i + 1))
       ≤ LinearMap.range (K.d π i) := by
-  letI := Scheme.OrderedAffineCoverOf.moduleSections π
+  let := Scheme.OrderedAffineCoverOf.moduleSections π
   intro z hz
   have key := htpy_rel π K i₀ hi₀ i
   have : z = K.d π i (htpy π K i₀ hi₀ i z) := by
@@ -478,7 +478,7 @@ theorem wholeSpace_exact (i : ℕ) :
 theorem wholeSpace_exact₀ :
     letI := Scheme.OrderedAffineCoverOf.moduleSections π
     LinearMap.ker (K.d π 0) = LinearMap.range (K.aug π) := by
-  letI := Scheme.OrderedAffineCoverOf.moduleSections π
+  let := Scheme.OrderedAffineCoverOf.moduleSections π
   obtain ⟨hrel, hid⟩ := htpy_rel₀ π K i₀ hi₀
   refine le_antisymm (fun z hz => ?_) ?_
   · have := LinearMap.congr_fun hrel z
@@ -540,7 +540,7 @@ theorem alternatingDifferential_smul_section (i : ℕ) (a : Γ(V, W)) (x : K.coc
     letI := moduleW_altC K (i + 1)
     letI := Scheme.OrderedAffineCoverOf.moduleSections π
     K.d π i (a • x) = a • K.d π i x := by
-  letI := Scheme.OrderedAffineCoverOf.moduleSections π
+  let := Scheme.OrderedAffineCoverOf.moduleSections π
   funext τ
   rw [Scheme.OrderedAffineCoverOf.d_apply, smulW_apply, Scheme.OrderedAffineCoverOf.d_apply,
     Finset.mul_sum]
@@ -606,7 +606,7 @@ theorem alternatingDifferential_resBasic (hW : IsAffineOpen W) (f : Γ(V, W)) (q
     Scheme.OrderedAffineCoverOf.d π (restrictBasic π K hW f) q
         (resBasic π K hW f q x)
       = resBasic π K hW f (q + 1) (K.d π q x) := by
-  letI := Scheme.OrderedAffineCoverOf.moduleSections π
+  let := Scheme.OrderedAffineCoverOf.moduleSections π
   funext τ
   rw [Scheme.OrderedAffineCoverOf.d_apply, resBasic_apply, Scheme.OrderedAffineCoverOf.d_apply,
     map_sum]
@@ -628,7 +628,7 @@ theorem away_surj (hW : IsAffineOpen W) (f : Γ(V, W))
     (V.presheaf.map (homOfLE (K.inter_le_base σ)).op).hom f
   have hDg : V.basicOpen g = Scheme.OrderedAffineCoverOf.inter (restrictBasic π K hW f) σ := by
     rw [Scheme.basicOpen_res, altOpen_restrictBasic]
-  haveI := (isAffineOpen_altOpen π K σ).isLocalization_basicOpen g
+  have := (isAffineOpen_altOpen π K σ).isLocalization_basicOpen g
   obtain ⟨n, a, ha⟩ := IsLocalization.Away.surj g ((V.presheaf.map (homOfLE hDg.le).op).hom y)
   refine ⟨n, a, ?_⟩
   have key := congrArg (V.presheaf.map (homOfLE hDg.ge).op).hom ha
@@ -650,7 +650,7 @@ theorem away_ker (hW : IsAffineOpen W) (f : Γ(V, W))
     (V.presheaf.map (homOfLE (K.inter_le_base σ)).op).hom f
   have hDg : V.basicOpen g = Scheme.OrderedAffineCoverOf.inter (restrictBasic π K hW f) σ := by
     rw [Scheme.basicOpen_res, altOpen_restrictBasic]
-  haveI := (isAffineOpen_altOpen π K σ).isLocalization_basicOpen g
+  have := (isAffineOpen_altOpen π K σ).isLocalization_basicOpen g
   have hx' : (algebraMap (V.presheaf.obj (Opposite.op (K.inter σ))) (V.presheaf.obj (Opposite.op (V.basicOpen g)))) x = 0 := by
     rw [show (algebraMap _ _ : _ →+* _)
           = (V.presheaf.map (homOfLE (V.basicOpen_le g)).op).hom from rfl,
@@ -686,9 +686,9 @@ theorem smul_pow_mem_range (hW : IsAffineOpen W)
           K.d π (p + 1) z = 0) :
     letI := moduleW_altC K (p + 1)
     ∃ N : ℕ, f ^ N • z ∈ rangeW π K p := by
-  letI := Scheme.OrderedAffineCoverOf.moduleSections π
-  letI := moduleW_altC K (p + 1)
-  letI := moduleW_altC K p
+  let := Scheme.OrderedAffineCoverOf.moduleSections π
+  let := moduleW_altC K (p + 1)
+  let := moduleW_altC K p
   set Kf := restrictBasic π K hW f with hKf
 
   have hi₀f : Kf.U i₀ = V.basicOpen f := inf_eq_right.mpr hfi
@@ -755,8 +755,8 @@ theorem affine_acyclic (hW : IsAffineOpen W) (p : ℕ) :
     letI := Scheme.OrderedAffineCoverOf.moduleSections π
     LinearMap.ker (K.d π (p + 1))
       ≤ LinearMap.range (K.d π p) := by
-  letI := Scheme.OrderedAffineCoverOf.moduleSections π
-  letI := moduleW_altC K (p + 1)
+  let := Scheme.OrderedAffineCoverOf.moduleSections π
+  let := moduleW_altC K (p + 1)
   intro z hz
   obtain ⟨s, ιs, hspan, hle⟩ := exists_refinement K hW
   have : z ∈ rangeW π K p :=

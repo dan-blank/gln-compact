@@ -143,12 +143,12 @@ theorem points_separate_of_etale {B : Type u} [CommRing B] [Algebra K B] [Algebr
     {x y : B} (h : ∀ χ : B →ₐ[K] Ω, χ x = χ y) : x = y := by
   obtain ⟨I, hfin, L, hfield, halg, e, hL⟩ :=
     (Algebra.Etale.iff_exists_algEquiv_prod K B).mp inferInstance
-  haveI := hfin
-  letI : ∀ i, Field (L i) := hfield
-  letI : ∀ i, Algebra K (L i) := halg
+  have := hfin
+  let : ∀ i, Field (L i) := hfield
+  let : ∀ i, Algebra K (L i) := halg
   apply e.injective
   funext i
-  haveI : Module.Finite K (L i) := (hL i).1
+  have : Module.Finite K (L i) := (hL i).1
   have hχ := h (((IsAlgClosed.lift (M := Ω)).comp (Pi.evalAlgHom K L i)).comp e.toAlgHom)
   exact (IsAlgClosed.lift (R := K) (S := L i) (M := Ω)).toRingHom.injective hχ
 
@@ -203,13 +203,13 @@ variable {K : Type*} [Field K] {Ω : Type*} [Field Ω] [Algebra K Ω]
 
 theorem exists_algEquiv_comp_eq {M : Type*} [Field M] [Algebra K M]
     (σ τ : M →ₐ[K] Ω) : ∃ γ : Ω ≃ₐ[K] Ω, γ.toAlgHom.comp σ = τ := by
-  letI : Algebra M Ω := σ.toRingHom.toAlgebra
-  haveI : IsScalarTower K M Ω :=
+  let : Algebra M Ω := σ.toRingHom.toAlgebra
+  have : IsScalarTower K M Ω :=
     IsScalarTower.of_algebraMap_eq fun x => (σ.commutes x).symm
-  haveI : Algebra.IsAlgebraic M Ω := Algebra.IsAlgebraic.tower_top (K := K) M
-  obtain ⟨φ, hφ⟩ := IsAlgClosed.surjective_restrictDomain_of_isAlgebraic
+  have : Algebra.IsAlgebraic M Ω := Algebra.IsAlgebraic.tower_top (K := K) M
+  obtain ⟨φ, hφ⟩ := IsAlgClosed.surjective_domRestrict_of_isAlgebraic
     (K := K) (L := M) (M := Ω) (E := Ω) τ
-  haveI : IsAlgClosure K Ω := ⟨inferInstance, inferInstance⟩
+  have : IsAlgClosure K Ω := ⟨inferInstance, inferInstance⟩
   refine ⟨AlgEquiv.ofBijective φ (AlgHom.normal_bijective K Ω Ω φ),
     AlgHom.ext fun m => ?_⟩
   exact DFunLike.congr_fun hφ m
@@ -316,13 +316,13 @@ theorem exists_algHom_realizing_equivariant_pointsMap_of_etale
     (Algebra.Etale.iff_exists_algEquiv_prod K B).mp inferInstance
   obtain ⟨J, hJfin, M, hMfield, hMalg, eC, hM⟩ :=
     (Algebra.Etale.iff_exists_algEquiv_prod K C).mp inferInstance
-  haveI := hIfin
-  haveI := hJfin
-  letI : ∀ i, Field (L i) := hImageGeneratedSubfield
-  letI : ∀ i, Algebra K (L i) := hLalg
-  letI : ∀ j, Field (M j) := hMfield
-  letI : ∀ j, Algebra K (M j) := hMalg
-  haveI : ∀ j, Module.Finite K (M j) := fun j => (hM j).1
+  have := hIfin
+  have := hJfin
+  let : ∀ i, Field (L i) := hImageGeneratedSubfield
+  let : ∀ i, Algebra K (L i) := hLalg
+  let : ∀ j, Field (M j) := hMfield
+  let : ∀ j, Algebra K (M j) := hMalg
+  have : ∀ j, Module.Finite K (M j) := fun j => (hM j).1
 
   have hΦ' : ∀ (γ : Ω ≃ₐ[K] Ω) (χ' : (Π j, M j) →ₐ[K] Ω),
       (Φ ((γ.toAlgHom.comp χ').comp eC.toAlgHom)).comp eB.symm.toAlgHom
@@ -372,7 +372,7 @@ theorem existsUnique_algHom_realizing_pointsMap_of_etale_absoluteGaloisGroup
     (hΦ : ∀ (γ : Field.absoluteGaloisGroup K) (χ : C →ₐ[K] AlgebraicClosure K),
       Φ ((AlgEquiv.toAlgHom γ).comp χ) = (AlgEquiv.toAlgHom γ).comp (Φ χ)) :
     ∃! ψ : B →ₐ[K] C, ∀ χ : C →ₐ[K] AlgebraicClosure K, χ.comp ψ = Φ χ := by
-  haveI : IsGalois K (AlgebraicClosure K) := ⟨⟩
+  have : IsGalois K (AlgebraicClosure K) := ⟨⟩
   exact existsUnique_algHom_realizing_equivariant_pointsMap_of_etale Φ
     (fun γ χ => hΦ γ χ)
 

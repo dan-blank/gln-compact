@@ -1,28 +1,13 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.PresheafExteriorPower
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.Determinant
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionsTensor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.KaehlerModule
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackLocalSection
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModel.TopFormOrder
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Differentials.TopDifferentialsPullbackExistence
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Differentials.TopDifferentialsBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.Pullback
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Differentials.TopDifferentialsAffineSections
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModulePullback.AdjunctionUnitComposition
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Differentials.TopDifferentialsPullbackUnique
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.TopFormOrder.NeronTopFormMapComposition
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Differentials.SmoothLocallyFree
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.LocallyFree.RankOneIffInvertible
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.ExistsFrame
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.LocallyFree.Pullback
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.Union
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Differentials.TopDifferentialsPullbackComposition
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SheavesOfModules.AffineSectionGluing
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.OpenRestriction
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SheavesOfModules.MorphismGluing
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SheavesOfModules.IsomorphismGluing
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Hom_bijective_smul_topFormMap_of_isFrameOn_of_isPullback
@@ -50,12 +35,12 @@ theorem solution
       Function.Bijective fun c : Γ(X, W) =>
         c • NeronModelInfra.TopFormOrder.topFormMap A B Γ(Y, U) Γ(X, W) d η := by
   intro iA iT₁ iT₂
-  letI := gY.sectionsAlgebra U; letI := gX.sectionsAlgebra W
-  letI : Algebra Γ(Y, U) Γ(X, W) := (φ.appLE U W hWU).hom.toAlgebra
+  let := gY.sectionsAlgebra U; let := gX.sectionsAlgebra W
+  let : Algebra Γ(Y, U) Γ(X, W) := (φ.appLE U W hWU).hom.toAlgebra
   subst hη
   obtain ⟨θ, hθ⟩ :=
     Scheme.Hom.exists_hom_pullback_topDifferentials_map_pullbackLocalSection_topToSections_eq gY gX φ hφ.w d
-  haveI : IsIso θ :=
+  have : IsIso θ :=
     Scheme.Hom.isIso_of_map_pullbackLocalSection_topToSections_eq_of_isPullback_of_smoothOfRelativeDimension
       gY gX φ hφ d θ hθ
 
@@ -432,7 +417,7 @@ lemma exists_θ [SmoothOfRelativeDimension d g] (φ : XV g V ⟶ G) (hφ : φ �
           ((toSpecSectionsOfOpen g V hV).topDifferentials d).presheaf.map (homOfLE hWU).op
               (θ.app (φ ⁻¹ᵁ U) (Scheme.Modules.pullbackLocalSection φ (g.topToSections d U η))) =
             (toSpecSectionsOfOpen g V hV).topToSections d W (NeronModelInfra.TopFormOrder.topFormMap K Γ(G, V) Γ(G, U) Γ((XV g V), W) d η) := by
-  letI := g.sectionsAlgebra V
+  let := g.sectionsAlgebra V
   obtain ⟨θ, hθ⟩ := AlgebraicGeometry.Scheme.Hom.exists_hom_pullback_topDifferentials_map_pullbackLocalSection_topToSections_eq
     g (toSpecSectionsOfOpen g V hV) φ hφ d
   exact ⟨θ, AlgebraicGeometry.Scheme.Hom.isIso_of_map_pullbackLocalSection_topToSections_eq_of_isPullback_of_smoothOfRelativeDimension
@@ -664,8 +649,8 @@ lemma isScalarTower_sectionsAlgebra (V' : G.Opens) (hle : V' ≤ V) :
     letI := g.sectionsAlgebra V; letI := g.sectionsAlgebra V'
     letI : Algebra Γ(G, V) Γ(G, V') := (G.presheaf.map (homOfLE hle).op).hom.toAlgebra
     IsScalarTower K Γ(G, V) Γ(G, V') := by
-  letI := g.sectionsAlgebra V; letI := g.sectionsAlgebra V'
-  letI : Algebra Γ(G, V) Γ(G, V') := (G.presheaf.map (homOfLE hle).op).hom.toAlgebra
+  let := g.sectionsAlgebra V; let := g.sectionsAlgebra V'
+  let : Algebra Γ(G, V) Γ(G, V') := (G.presheaf.map (homOfLE hle).op).hom.toAlgebra
   refine IsScalarTower.of_algebraMap_eq' ?_
   change (g.constToPresheaf.app (op V')).hom =
     (G.presheaf.map (homOfLE hle).op).hom.comp (g.constToPresheaf.app (op V)).hom
@@ -695,10 +680,10 @@ lemma localComparison_restrict_of_le (V' : G.Opens) (hV' : IsAffineOpen V') (hle
       ((Scheme.Modules.pullbackComp j (ιV g V)).app (L₂ g d) ≪≫
         (Scheme.Modules.pullbackCongr ((pullback g g).homOfLE_ι (fun _ hx => hle hx))).app (L₂ g d)).symm := by
   set j : XV g V' ⟶ XV g V := (pullback g g).homOfLE (fun _ hx => hle hx) with hj
-  letI aV := g.sectionsAlgebra V
-  letI aV' := g.sectionsAlgebra V'
-  letI aVV' : Algebra Γ(G, V) Γ(G, V') := (G.presheaf.map (homOfLE hle).op).hom.toAlgebra
-  haveI : IsScalarTower K Γ(G, V) Γ(G, V') := isScalarTower_sectionsAlgebra g V V' hle
+  let aV := g.sectionsAlgebra V
+  let aV' := g.sectionsAlgebra V'
+  let aVV' : Algebra Γ(G, V) Γ(G, V') := (G.presheaf.map (homOfLE hle).op).hom.toAlgebra
+  have : IsScalarTower K Γ(G, V) Γ(G, V') := isScalarTower_sectionsAlgebra g V V' hle
   have hφ : j ≫ toSpecSectionsOfOpen g V hV = toSpecSectionsOfOpen g V' hV' ≫
       Spec.map (CommRingCat.ofHom (algebraMap (G.presheaf.obj (op V)) (G.presheaf.obj (op V')))) := by
     rw [RingHom.algebraMap_toAlgebra, CommRingCat.ofHom_hom]
@@ -1254,7 +1239,7 @@ theorem topFormMap_smul (R' K' O F : Type u) [CommRing R'] [CommRing K'] [Algebr
     [CommRing O] [Algebra R' O] [CommRing F] [Algebra O F] [Algebra K' F] [Algebra R' F]
     [IsScalarTower R' O F] [IsScalarTower R' K' F] (d : ℕ) (c : O) (η : ⋀[O]^d (Ω[O⁄R'])) :
     topFormMap R' K' O F d (c • η) = algebraMap O F c • topFormMap R' K' O F d η := by
-  letI := moduleAlong O F (⋀[F]^d (Ω[F⁄K']))
+  let := moduleAlong O F (⋀[F]^d (Ω[F⁄K']))
   exact (topFormMap R' K' O F d).map_smul c η
 
 theorem ratio_transport
@@ -1405,7 +1390,7 @@ lemma isPullback_φ3 : IsPullback (φ3 g T) (toSpecSectionsOfProductOpen g T hT)
 lemma exists_θ3 [SmoothOfRelativeDimension d g] : letI := (selfProductStructureMap g).sectionsAlgebra T
     ∃ θ : (Scheme.Modules.pullback (φ3 g T)).obj (g.topDifferentials d) ⟶ (toSpecSectionsOfProductOpen g T hT).topDifferentials d,
     IsIso θ ∧ TopFormChart.ChartFormula g (toSpecSectionsOfProductOpen g T hT) (φ3 g T) d θ := by
-  letI := (selfProductStructureMap g).sectionsAlgebra T
+  let := (selfProductStructureMap g).sectionsAlgebra T
   obtain ⟨θ, hθ⟩ := AlgebraicGeometry.Scheme.Hom.exists_hom_pullback_topDifferentials_map_pullbackLocalSection_topToSections_eq
     g (toSpecSectionsOfProductOpen g T hT) (φ3 g T) (φ3_comm g T hT) d
   exact ⟨θ, AlgebraicGeometry.Scheme.Hom.isIso_of_map_pullbackLocalSection_topToSections_eq_of_isPullback_of_smoothOfRelativeDimension
@@ -1518,8 +1503,8 @@ theorem of_comp_eq {A : Type u} [CommRing A] {X Y : Scheme.{u}} (f : X ⟶ Y)
     letI := gY.sectionsAlgebra U; letI := h.sectionsAlgebra W
     letI : Algebra Γ(Y, U) Γ(X, W) := (f.appLE U W hWU).hom.toAlgebra
     IsScalarTower A Γ(Y, U) Γ(X, W) := by
-  letI := gY.sectionsAlgebra U; letI := h.sectionsAlgebra W
-  letI : Algebra Γ(Y, U) Γ(X, W) := (f.appLE U W hWU).hom.toAlgebra
+  let := gY.sectionsAlgebra U; let := h.sectionsAlgebra W
+  let : Algebra Γ(Y, U) Γ(X, W) := (f.appLE U W hWU).hom.toAlgebra
   have hc : gY.constToPresheaf.app (op U) ≫ f.appLE U W hWU = h.constToPresheaf.app (op W) := by
     subst hh
     change ((Scheme.ΓSpecIso (CommRingCat.of A)).inv ≫ gY.appLE ⊤ U le_top) ≫ f.appLE U W hWU =
@@ -1534,7 +1519,7 @@ theorem of_base {A B : Type u} [CommRing A] [CommRing B] [Algebra A B] {X : Sche
     (hh : h = gX ≫ Spec.map (CommRingCat.ofHom (algebraMap A B))) (W : X.Opens) :
     letI := gX.sectionsAlgebra W; letI := h.sectionsAlgebra W
     IsScalarTower A B Γ(X, W) := by
-  letI := gX.sectionsAlgebra W; letI := h.sectionsAlgebra W
+  let := gX.sectionsAlgebra W; let := h.sectionsAlgebra W
   have hc : CommRingCat.ofHom (algebraMap A B) ≫ gX.constToPresheaf.app (op W) = h.constToPresheaf.app (op W) := by
     subst hh
     change CommRingCat.ofHom (algebraMap A B) ≫ (Scheme.ΓSpecIso (CommRingCat.of B)).inv ≫ gX.appLE ⊤ W le_top =
@@ -1554,9 +1539,9 @@ theorem of_appLE {X Y Z : Scheme.{u}} (f : X ⟶ Y) (h' : Y ⟶ Z) (k : X ⟶ Z)
     letI : Algebra Γ(Y, V) Γ(X, W) := (f.appLE V W hWV).hom.toAlgebra
     letI : Algebra Γ(Z, U) Γ(X, W) := (k.appLE U W hWU).hom.toAlgebra
     IsScalarTower Γ(Z, U) Γ(Y, V) Γ(X, W) := by
-  letI : Algebra Γ(Z, U) Γ(Y, V) := (h'.appLE U V hVU).hom.toAlgebra
-  letI : Algebra Γ(Y, V) Γ(X, W) := (f.appLE V W hWV).hom.toAlgebra
-  letI : Algebra Γ(Z, U) Γ(X, W) := (k.appLE U W hWU).hom.toAlgebra
+  let : Algebra Γ(Z, U) Γ(Y, V) := (h'.appLE U V hVU).hom.toAlgebra
+  let : Algebra Γ(Y, V) Γ(X, W) := (f.appLE V W hWV).hom.toAlgebra
+  let : Algebra Γ(Z, U) Γ(X, W) := (k.appLE U W hWU).hom.toAlgebra
   have hc : h'.appLE U V hVU ≫ f.appLE V W hWV = k.appLE U W hWU := by
     subst hk
     rw [Scheme.Hom.appLE_comp_appLE]
@@ -1572,9 +1557,9 @@ theorem of_square {A B : Type u} [CommRing A] [CommRing B] [Algebra A B]
     letI : Algebra Γ(Y, U) Γ(X, W) := (φ.appLE U W hWU).hom.toAlgebra
     letI : Algebra A Γ(X, W) := ((φ.appLE U W hWU).hom.comp (algebraMap A Γ(Y, U))).toAlgebra
     IsScalarTower A B Γ(X, W) := by
-  letI := gY.sectionsAlgebra U; letI := gX.sectionsAlgebra W
-  letI : Algebra Γ(Y, U) Γ(X, W) := (φ.appLE U W hWU).hom.toAlgebra
-  letI : Algebra A Γ(X, W) := ((φ.appLE U W hWU).hom.comp (algebraMap A Γ(Y, U))).toAlgebra
+  let := gY.sectionsAlgebra U; let := gX.sectionsAlgebra W
+  let : Algebra Γ(Y, U) Γ(X, W) := (φ.appLE U W hWU).hom.toAlgebra
+  let : Algebra A Γ(X, W) := ((φ.appLE U W hWU).hom.comp (algebraMap A Γ(Y, U))).toAlgebra
   have hc' : ∀ {h₁ h₂ : X ⟶ Spec (CommRingCat.of A)} (_ : h₁ = h₂) (e₁ : W ≤ h₁ ⁻¹ᵁ ⊤)
       (e₂ : W ≤ h₂ ⁻¹ᵁ ⊤), h₁.appLE ⊤ W e₁ = h₂.appLE ⊤ W e₂ := by
     rintro _ _ rfl _ _; rfl
@@ -1685,10 +1670,10 @@ theorem chart_ratio (ω : Γ(g.topDifferentials d, ⊤)) (ρ : Γ(XV g V, ⊤))
         (XV g V).presheaf.map (homOfLE (le_top : W ≤ ⊤)).op ρ •
           TopFormOrder.topFormMap K Γ(G, V) Γ(G, U') Γ(XV g V, W) d η' := by
   intro _ _ _ _
-  letI := g.sectionsAlgebra V; letI := g.sectionsAlgebra U'; letI := g.sectionsAlgebra U''
-  letI := (toSpecSectionsOfOpen g V hV).sectionsAlgebra W
-  letI : Algebra Γ(G, U') Γ(XV g V, W) := ((φ₂ g V).appLE U' W hW').hom.toAlgebra
-  letI : Algebra Γ(G, U'') Γ(XV g V, W) := ((φm g LG V).appLE U'' W hW'').hom.toAlgebra
+  let := g.sectionsAlgebra V; let := g.sectionsAlgebra U'; let := g.sectionsAlgebra U''
+  let := (toSpecSectionsOfOpen g V hV).sectionsAlgebra W
+  let : Algebra Γ(G, U') Γ(XV g V, W) := ((φ₂ g V).appLE U' W hW').hom.toAlgebra
+  let : Algebra Γ(G, U'') Γ(XV g V, W) := ((φm g LG V).appLE U'' W hW'').hom.toAlgebra
   have e1 := TopFormChart.chart_formula_top g (toSpecSectionsOfOpen g V hV) (φm g LG V) d (θm g LG d V hV) (θm_formula g LG d V hV)
     ω U'' hU'' W hW hW'' η'' hη''
   have e2 := TopFormChart.chart_formula_top g (toSpecSectionsOfOpen g V hV) (φ₂ g V) d (θ₂ g d V hV) (θ₂_formula g d V hV)
@@ -1757,110 +1742,110 @@ theorem cocycle_chart
       (κ1 g LG T V hTV).appLE W₁ W hWW₁ ((XV g V).presheaf.map (homOfLE (le_top : W₁ ≤ ⊤)).op ρ₁) *
       (κ2 g T V₂ hTV₂).appLE W₂ W hWW₂ ((XV g V₂).presheaf.map (homOfLE (le_top : W₂ ≤ ⊤)).op ρ₂) := by
 
-  letI aKV := g.sectionsAlgebra V; letI aKV₂ := g.sectionsAlgebra V₂; letI aKV₃ := g.sectionsAlgebra V₃
-  letI aKU₂ := g.sectionsAlgebra U₂; letI aKU₃ := g.sectionsAlgebra U₃; letI aKUe := g.sectionsAlgebra Ue
-  letI aKT := (selfProductStructureMap g).sectionsAlgebra T
-  letI aVT : Algebra Γ(G, V) Γ(pullback g g, T) := ((pullback.fst g g).appLE V T hTV).hom.toAlgebra
-  letI aV₂T : Algebra Γ(G, V₂) Γ(pullback g g, T) := ((pullback.snd g g).appLE V₂ T hTV₂).hom.toAlgebra
-  letI aV₃T : Algebra Γ(G, V₃) Γ(pullback g g, T) := ((mulMap g LG).appLE V₃ T hTV₃).hom.toAlgebra
+  let aKV := g.sectionsAlgebra V; let aKV₂ := g.sectionsAlgebra V₂; let aKV₃ := g.sectionsAlgebra V₃
+  let aKU₂ := g.sectionsAlgebra U₂; let aKU₃ := g.sectionsAlgebra U₃; let aKUe := g.sectionsAlgebra Ue
+  let aKT := (selfProductStructureMap g).sectionsAlgebra T
+  let aVT : Algebra Γ(G, V) Γ(pullback g g, T) := ((pullback.fst g g).appLE V T hTV).hom.toAlgebra
+  let aV₂T : Algebra Γ(G, V₂) Γ(pullback g g, T) := ((pullback.snd g g).appLE V₂ T hTV₂).hom.toAlgebra
+  let aV₃T : Algebra Γ(G, V₃) Γ(pullback g g, T) := ((mulMap g LG).appLE V₃ T hTV₃).hom.toAlgebra
 
-  letI aVW₁ := (toSpecSectionsOfOpen g V hV).sectionsAlgebra W₁
-  letI aV₂W₂ := (toSpecSectionsOfOpen g V₂ hV₂).sectionsAlgebra W₂
-  letI aV₃W₃ := (toSpecSectionsOfOpen g V₃ hV₃).sectionsAlgebra W₃
-  letI aKW₁ := (openBaseChangeStructureMap g V).sectionsAlgebra W₁
-  letI aKW₂ := (openBaseChangeStructureMap g V₂).sectionsAlgebra W₂
-  letI aKW₃ := (openBaseChangeStructureMap g V₃).sectionsAlgebra W₃
-  letI aU₂W₁ : Algebra Γ(G, U₂) Γ(XV g V, W₁) := ((φ₂ g V).appLE U₂ W₁ hW₁a).hom.toAlgebra
-  letI aU₃W₁ : Algebra Γ(G, U₃) Γ(XV g V, W₁) := ((φm g LG V).appLE U₃ W₁ hW₁b).hom.toAlgebra
-  letI aUeW₂ : Algebra Γ(G, Ue) Γ(XV g V₂, W₂) := ((φ₂ g V₂).appLE Ue W₂ hW₂a).hom.toAlgebra
-  letI aU₂W₂ : Algebra Γ(G, U₂) Γ(XV g V₂, W₂) := ((φm g LG V₂).appLE U₂ W₂ hW₂b).hom.toAlgebra
-  letI aUeW₃ : Algebra Γ(G, Ue) Γ(XV g V₃, W₃) := ((φ₂ g V₃).appLE Ue W₃ hW₃a).hom.toAlgebra
-  letI aU₃W₃ : Algebra Γ(G, U₃) Γ(XV g V₃, W₃) := ((φm g LG V₃).appLE U₃ W₃ hW₃b).hom.toAlgebra
+  let aVW₁ := (toSpecSectionsOfOpen g V hV).sectionsAlgebra W₁
+  let aV₂W₂ := (toSpecSectionsOfOpen g V₂ hV₂).sectionsAlgebra W₂
+  let aV₃W₃ := (toSpecSectionsOfOpen g V₃ hV₃).sectionsAlgebra W₃
+  let aKW₁ := (openBaseChangeStructureMap g V).sectionsAlgebra W₁
+  let aKW₂ := (openBaseChangeStructureMap g V₂).sectionsAlgebra W₂
+  let aKW₃ := (openBaseChangeStructureMap g V₃).sectionsAlgebra W₃
+  let aU₂W₁ : Algebra Γ(G, U₂) Γ(XV g V, W₁) := ((φ₂ g V).appLE U₂ W₁ hW₁a).hom.toAlgebra
+  let aU₃W₁ : Algebra Γ(G, U₃) Γ(XV g V, W₁) := ((φm g LG V).appLE U₃ W₁ hW₁b).hom.toAlgebra
+  let aUeW₂ : Algebra Γ(G, Ue) Γ(XV g V₂, W₂) := ((φ₂ g V₂).appLE Ue W₂ hW₂a).hom.toAlgebra
+  let aU₂W₂ : Algebra Γ(G, U₂) Γ(XV g V₂, W₂) := ((φm g LG V₂).appLE U₂ W₂ hW₂b).hom.toAlgebra
+  let aUeW₃ : Algebra Γ(G, Ue) Γ(XV g V₃, W₃) := ((φ₂ g V₃).appLE Ue W₃ hW₃a).hom.toAlgebra
+  let aU₃W₃ : Algebra Γ(G, U₃) Γ(XV g V₃, W₃) := ((φm g LG V₃).appLE U₃ W₃ hW₃b).hom.toAlgebra
 
-  letI aTW := (toSpecSectionsOfProductOpen g T hT).sectionsAlgebra W
-  letI aKW := (ιT g T ≫ tripleProductStructureMap g).sectionsAlgebra W
-  letI aW₁W : Algebra Γ(XV g V, W₁) Γ(XT g T, W) := ((κ1 g LG T V hTV).appLE W₁ W hWW₁).hom.toAlgebra
-  letI aW₂W : Algebra Γ(XV g V₂, W₂) Γ(XT g T, W) := ((κ2 g T V₂ hTV₂).appLE W₂ W hWW₂).hom.toAlgebra
-  letI aW₃W : Algebra Γ(XV g V₃, W₃) Γ(XT g T, W) := ((κ3 g LG T V₃ hTV₃).appLE W₃ W hWW₃).hom.toAlgebra
-  letI aU₂W : Algebra Γ(G, U₂) Γ(XT g T, W) := ((ιT g T ≫ (Pby g LG).1).appLE U₂ W hWU₂).hom.toAlgebra
-  letI aU₃W : Algebra Γ(G, U₃) Γ(XT g T, W) := ((ιT g T ≫ (TripleProductMulPoint g LG).1).appLE U₃ W hWU₃).hom.toAlgebra
-  letI aUeW : Algebra Γ(G, Ue) Γ(XT g T, W) := ((φ3 g T).appLE Ue W hWUe).hom.toAlgebra
-  letI aVW : Algebra Γ(G, V) Γ(XT g T, W) :=
+  let aTW := (toSpecSectionsOfProductOpen g T hT).sectionsAlgebra W
+  let aKW := (ιT g T ≫ tripleProductStructureMap g).sectionsAlgebra W
+  let aW₁W : Algebra Γ(XV g V, W₁) Γ(XT g T, W) := ((κ1 g LG T V hTV).appLE W₁ W hWW₁).hom.toAlgebra
+  let aW₂W : Algebra Γ(XV g V₂, W₂) Γ(XT g T, W) := ((κ2 g T V₂ hTV₂).appLE W₂ W hWW₂).hom.toAlgebra
+  let aW₃W : Algebra Γ(XV g V₃, W₃) Γ(XT g T, W) := ((κ3 g LG T V₃ hTV₃).appLE W₃ W hWW₃).hom.toAlgebra
+  let aU₂W : Algebra Γ(G, U₂) Γ(XT g T, W) := ((ιT g T ≫ (Pby g LG).1).appLE U₂ W hWU₂).hom.toAlgebra
+  let aU₃W : Algebra Γ(G, U₃) Γ(XT g T, W) := ((ιT g T ≫ (TripleProductMulPoint g LG).1).appLE U₃ W hWU₃).hom.toAlgebra
+  let aUeW : Algebra Γ(G, Ue) Γ(XT g T, W) := ((φ3 g T).appLE Ue W hWUe).hom.toAlgebra
+  let aVW : Algebra Γ(G, V) Γ(XT g T, W) :=
     (((κ1 g LG T V hTV).appLE W₁ W hWW₁).hom.comp (algebraMap Γ(G, V) Γ(XV g V, W₁))).toAlgebra
-  letI aV₂W : Algebra Γ(G, V₂) Γ(XT g T, W) :=
+  let aV₂W : Algebra Γ(G, V₂) Γ(XT g T, W) :=
     (((κ2 g T V₂ hTV₂).appLE W₂ W hWW₂).hom.comp (algebraMap Γ(G, V₂) Γ(XV g V₂, W₂))).toAlgebra
-  letI aV₃W : Algebra Γ(G, V₃) Γ(XT g T, W) :=
+  let aV₃W : Algebra Γ(G, V₃) Γ(XT g T, W) :=
     (((κ3 g LG T V₃ hTV₃).appLE W₃ W hWW₃).hom.comp (algebraMap Γ(G, V₃) Γ(XV g V₃, W₃))).toAlgebra
 
-  haveI : IsScalarTower K Γ(G, V) Γ(pullback g g, T) :=
+  have : IsScalarTower K Γ(G, V) Γ(pullback g g, T) :=
     TopFormScalarTower.of_comp_eq (pullback.fst g g) g (selfProductStructureMap g) rfl V T hTV
-  haveI : IsScalarTower K Γ(G, V₂) Γ(pullback g g, T) :=
+  have : IsScalarTower K Γ(G, V₂) Γ(pullback g g, T) :=
     TopFormScalarTower.of_comp_eq (pullback.snd g g) g (selfProductStructureMap g) pullback.condition.symm V₂ T hTV₂
-  haveI : IsScalarTower K Γ(G, V₃) Γ(pullback g g, T) :=
+  have : IsScalarTower K Γ(G, V₃) Γ(pullback g g, T) :=
     TopFormScalarTower.of_comp_eq (mulMap g LG) g (selfProductStructureMap g) (mulMap_comp g LG) V₃ T hTV₃
 
-  haveI : IsScalarTower K Γ(G, U₂) Γ(XV g V, W₁) := TopFormScalarTower.of_comp_eq (φ₂ g V) g (openBaseChangeStructureMap g V) (φ₂_g g V) U₂ W₁ hW₁a
-  haveI : IsScalarTower K Γ(G, U₃) Γ(XV g V, W₁) :=
+  have : IsScalarTower K Γ(G, U₂) Γ(XV g V, W₁) := TopFormScalarTower.of_comp_eq (φ₂ g V) g (openBaseChangeStructureMap g V) (φ₂_g g V) U₂ W₁ hW₁a
+  have : IsScalarTower K Γ(G, U₃) Γ(XV g V, W₁) :=
     TopFormScalarTower.of_comp_eq (φm g LG V) g (openBaseChangeStructureMap g V) (φm_g g LG V) U₃ W₁ hW₁b
-  haveI : IsScalarTower K Γ(G, V) Γ(XV g V, W₁) := TopFormScalarTower.of_base (toSpecSectionsOfOpen g V hV) (openBaseChangeStructureMap g V) (openBaseChangeStructureMap_eq g V hV) W₁
+  have : IsScalarTower K Γ(G, V) Γ(XV g V, W₁) := TopFormScalarTower.of_base (toSpecSectionsOfOpen g V hV) (openBaseChangeStructureMap g V) (openBaseChangeStructureMap_eq g V hV) W₁
 
-  haveI : IsScalarTower K Γ(G, Ue) Γ(XV g V₂, W₂) :=
+  have : IsScalarTower K Γ(G, Ue) Γ(XV g V₂, W₂) :=
     TopFormScalarTower.of_comp_eq (φ₂ g V₂) g (openBaseChangeStructureMap g V₂) (φ₂_g g V₂) Ue W₂ hW₂a
-  haveI : IsScalarTower K Γ(G, U₂) Γ(XV g V₂, W₂) :=
+  have : IsScalarTower K Γ(G, U₂) Γ(XV g V₂, W₂) :=
     TopFormScalarTower.of_comp_eq (φm g LG V₂) g (openBaseChangeStructureMap g V₂) (φm_g g LG V₂) U₂ W₂ hW₂b
-  haveI : IsScalarTower K Γ(G, V₂) Γ(XV g V₂, W₂) :=
+  have : IsScalarTower K Γ(G, V₂) Γ(XV g V₂, W₂) :=
     TopFormScalarTower.of_base (toSpecSectionsOfOpen g V₂ hV₂) (openBaseChangeStructureMap g V₂) (openBaseChangeStructureMap_eq g V₂ hV₂) W₂
 
-  haveI : IsScalarTower K Γ(G, Ue) Γ(XV g V₃, W₃) :=
+  have : IsScalarTower K Γ(G, Ue) Γ(XV g V₃, W₃) :=
     TopFormScalarTower.of_comp_eq (φ₂ g V₃) g (openBaseChangeStructureMap g V₃) (φ₂_g g V₃) Ue W₃ hW₃a
-  haveI : IsScalarTower K Γ(G, U₃) Γ(XV g V₃, W₃) :=
+  have : IsScalarTower K Γ(G, U₃) Γ(XV g V₃, W₃) :=
     TopFormScalarTower.of_comp_eq (φm g LG V₃) g (openBaseChangeStructureMap g V₃) (φm_g g LG V₃) U₃ W₃ hW₃b
-  haveI : IsScalarTower K Γ(G, V₃) Γ(XV g V₃, W₃) :=
+  have : IsScalarTower K Γ(G, V₃) Γ(XV g V₃, W₃) :=
     TopFormScalarTower.of_base (toSpecSectionsOfOpen g V₃ hV₃) (openBaseChangeStructureMap g V₃) (openBaseChangeStructureMap_eq g V₃ hV₃) W₃
 
-  haveI : IsScalarTower K Γ(pullback g g, T) Γ(XT g T, W) :=
+  have : IsScalarTower K Γ(pullback g g, T) Γ(XT g T, W) :=
     TopFormScalarTower.of_base (toSpecSectionsOfProductOpen g T hT) (ιT g T ≫ tripleProductStructureMap g) (comp_tripleProductStructureMap_eq_toSpecSections g T hT) W
-  haveI : IsScalarTower K Γ(G, U₂) Γ(XT g T, W) :=
+  have : IsScalarTower K Γ(G, U₂) Γ(XT g T, W) :=
     TopFormScalarTower.of_comp_eq (ιT g T ≫ (Pby g LG).1) g (ιT g T ≫ tripleProductStructureMap g) (Pby_g g LG T) U₂ W hWU₂
-  haveI : IsScalarTower K Γ(G, U₃) Γ(XT g T, W) :=
+  have : IsScalarTower K Γ(G, U₃) Γ(XT g T, W) :=
     TopFormScalarTower.of_comp_eq (ιT g T ≫ (TripleProductMulPoint g LG).1) g (ιT g T ≫ tripleProductStructureMap g) (tripleProductMulPoint_comp_structureMap g LG T) U₃ W hWU₃
-  haveI : IsScalarTower K Γ(G, Ue) Γ(XT g T, W) :=
+  have : IsScalarTower K Γ(G, Ue) Γ(XT g T, W) :=
     TopFormScalarTower.of_comp_eq (φ3 g T) g (ιT g T ≫ tripleProductStructureMap g) (φ3_g g T) Ue W hWUe
 
-  haveI : IsScalarTower Γ(G, U₃) Γ(XV g V, W₁) Γ(XT g T, W) :=
+  have : IsScalarTower Γ(G, U₃) Γ(XV g V, W₁) Γ(XT g T, W) :=
     TopFormScalarTower.of_appLE (κ1 g LG T V hTV) (φm g LG V) (ιT g T ≫ (TripleProductMulPoint g LG).1) (κ1_φm g LG T V hTV) U₃ W₁ W hW₁b hWW₁ hWU₃
-  haveI : IsScalarTower Γ(G, U₂) Γ(XV g V, W₁) Γ(XT g T, W) :=
+  have : IsScalarTower Γ(G, U₂) Γ(XV g V, W₁) Γ(XT g T, W) :=
     TopFormScalarTower.of_appLE (κ1 g LG T V hTV) (φ₂ g V) (ιT g T ≫ (Pby g LG).1) (κ1_φ₂ g LG T V hTV) U₂ W₁ W hW₁a hWW₁ hWU₂
-  haveI : IsScalarTower Γ(G, U₂) Γ(XV g V₂, W₂) Γ(XT g T, W) :=
+  have : IsScalarTower Γ(G, U₂) Γ(XV g V₂, W₂) Γ(XT g T, W) :=
     TopFormScalarTower.of_appLE (κ2 g T V₂ hTV₂) (φm g LG V₂) (ιT g T ≫ (Pby g LG).1) (κ2_φm g LG T V₂ hTV₂) U₂ W₂ W hW₂b hWW₂ hWU₂
-  haveI : IsScalarTower Γ(G, Ue) Γ(XV g V₂, W₂) Γ(XT g T, W) :=
+  have : IsScalarTower Γ(G, Ue) Γ(XV g V₂, W₂) Γ(XT g T, W) :=
     TopFormScalarTower.of_appLE (κ2 g T V₂ hTV₂) (φ₂ g V₂) (φ3 g T) (κ2_φ₂ g T V₂ hTV₂) Ue W₂ W hW₂a hWW₂ hWUe
-  haveI : IsScalarTower Γ(G, U₃) Γ(XV g V₃, W₃) Γ(XT g T, W) :=
+  have : IsScalarTower Γ(G, U₃) Γ(XV g V₃, W₃) Γ(XT g T, W) :=
     TopFormScalarTower.of_appLE (κ3 g LG T V₃ hTV₃) (φm g LG V₃) (ιT g T ≫ (TripleProductMulPoint g LG).1) (κ3_φm g LG T V₃ hTV₃) U₃ W₃ W hW₃b hWW₃ hWU₃
-  haveI : IsScalarTower Γ(G, Ue) Γ(XV g V₃, W₃) Γ(XT g T, W) :=
+  have : IsScalarTower Γ(G, Ue) Γ(XV g V₃, W₃) Γ(XT g T, W) :=
     TopFormScalarTower.of_appLE (κ3 g LG T V₃ hTV₃) (φ₂ g V₃) (φ3 g T) (κ3_φ₂ g LG T V₃ hTV₃) Ue W₃ W hW₃a hWW₃ hWUe
 
-  haveI : IsScalarTower Γ(G, V) Γ(XV g V, W₁) Γ(XT g T, W) := IsScalarTower.of_algebraMap_eq' rfl
-  haveI : IsScalarTower Γ(G, V₂) Γ(XV g V₂, W₂) Γ(XT g T, W) := IsScalarTower.of_algebraMap_eq' rfl
-  haveI : IsScalarTower Γ(G, V₃) Γ(XV g V₃, W₃) Γ(XT g T, W) := IsScalarTower.of_algebraMap_eq' rfl
-  haveI : IsScalarTower Γ(G, V) Γ(pullback g g, T) Γ(XT g T, W) :=
+  have : IsScalarTower Γ(G, V) Γ(XV g V, W₁) Γ(XT g T, W) := IsScalarTower.of_algebraMap_eq' rfl
+  have : IsScalarTower Γ(G, V₂) Γ(XV g V₂, W₂) Γ(XT g T, W) := IsScalarTower.of_algebraMap_eq' rfl
+  have : IsScalarTower Γ(G, V₃) Γ(XV g V₃, W₃) Γ(XT g T, W) := IsScalarTower.of_algebraMap_eq' rfl
+  have : IsScalarTower Γ(G, V) Γ(pullback g g, T) Γ(XT g T, W) :=
     TopFormScalarTower.of_square (toSpecSectionsOfOpen g V hV) (toSpecSectionsOfProductOpen g T hT) (κ1 g LG T V hTV) (comp_toSpecSectionsOfOpen_eq_comp_specMap_appLE g T hT V _ _ _ hTV hV) W₁ W hWW₁
-  haveI : IsScalarTower Γ(G, V₂) Γ(pullback g g, T) Γ(XT g T, W) :=
+  have : IsScalarTower Γ(G, V₂) Γ(pullback g g, T) Γ(XT g T, W) :=
     TopFormScalarTower.of_square (toSpecSectionsOfOpen g V₂ hV₂) (toSpecSectionsOfProductOpen g T hT) (κ2 g T V₂ hTV₂) (comp_toSpecSectionsOfOpen_eq_comp_specMap_appLE g T hT V₂ _ _ _ hTV₂ hV₂) W₂ W hWW₂
-  haveI : IsScalarTower Γ(G, V₃) Γ(pullback g g, T) Γ(XT g T, W) :=
+  have : IsScalarTower Γ(G, V₃) Γ(pullback g g, T) Γ(XT g T, W) :=
     TopFormScalarTower.of_square (toSpecSectionsOfOpen g V₃ hV₃) (toSpecSectionsOfProductOpen g T hT) (κ3 g LG T V₃ hTV₃) (comp_toSpecSectionsOfOpen_eq_comp_specMap_appLE g T hT V₃ _ _ _ hTV₃ hV₃) W₃ W hWW₃
 
-  haveI : IsScalarTower K Γ(XV g V, W₁) Γ(XT g T, W) :=
+  have : IsScalarTower K Γ(XV g V, W₁) Γ(XT g T, W) :=
     TopFormScalarTower.of_comp_eq (κ1 g LG T V hTV) (openBaseChangeStructureMap g V) (ιT g T ≫ tripleProductStructureMap g) (comp_selfProductStructureMap_eq_tripleProductStructureMap g T V _ _ _ hTV rfl) W₁ W hWW₁
-  haveI : IsScalarTower K Γ(XV g V₂, W₂) Γ(XT g T, W) :=
+  have : IsScalarTower K Γ(XV g V₂, W₂) Γ(XT g T, W) :=
     TopFormScalarTower.of_comp_eq (κ2 g T V₂ hTV₂) (openBaseChangeStructureMap g V₂) (ιT g T ≫ tripleProductStructureMap g) (comp_selfProductStructureMap_eq_tripleProductStructureMap g T V₂ _ _ _ hTV₂ pullback.condition.symm)
       W₂ W hWW₂
-  haveI : IsScalarTower K Γ(XV g V₃, W₃) Γ(XT g T, W) :=
+  have : IsScalarTower K Γ(XV g V₃, W₃) Γ(XT g T, W) :=
     TopFormScalarTower.of_comp_eq (κ3 g LG T V₃ hTV₃) (openBaseChangeStructureMap g V₃) (ιT g T ≫ tripleProductStructureMap g) (comp_selfProductStructureMap_eq_tripleProductStructureMap g T V₃ _ _ _ hTV₃ (mulMap_comp g LG))
       W₃ W hWW₃
-  haveI : IsScalarTower K Γ(G, V) Γ(XT g T, W) := TopFormScalarTower.of_towers K Γ(G, V) Γ(XV g V, W₁) Γ(XT g T, W)
-  haveI : IsScalarTower K Γ(G, V₂) Γ(XT g T, W) := TopFormScalarTower.of_towers K Γ(G, V₂) Γ(XV g V₂, W₂) Γ(XT g T, W)
-  haveI : IsScalarTower K Γ(G, V₃) Γ(XT g T, W) := TopFormScalarTower.of_towers K Γ(G, V₃) Γ(XV g V₃, W₃) Γ(XT g T, W)
+  have : IsScalarTower K Γ(G, V) Γ(XT g T, W) := TopFormScalarTower.of_towers K Γ(G, V) Γ(XV g V, W₁) Γ(XT g T, W)
+  have : IsScalarTower K Γ(G, V₂) Γ(XT g T, W) := TopFormScalarTower.of_towers K Γ(G, V₂) Γ(XV g V₂, W₂) Γ(XT g T, W)
+  have : IsScalarTower K Γ(G, V₃) Γ(XT g T, W) := TopFormScalarTower.of_towers K Γ(G, V₃) Γ(XV g V₃, W₃) Γ(XT g T, W)
 
   have h₁ := chart_ratio g LG d V hV ω ρ₁ hρ₁ U₂ U₃ hU₂ hU₃ W₁ hW₁ hW₁a hW₁b η₂ η₃ hη₂ hη₃
   have t₁ := TopFormRatioCocycle.ratio_transport K Γ(G, V) Γ(pullback g g, T) Γ(G, U₃) Γ(G, U₂) Γ(XV g V, W₁) Γ(XT g T, W)
@@ -2265,8 +2250,8 @@ theorem step8_aux [Smooth g] [SmoothOfRelativeDimension d g]
       TopFormOrder.topFormMap K Γ(G, V) Γ(G, U'') Γ(XV g V, W) d ω'' =
         TopFormOrder.topFormMap K Γ(G, V) Γ(G, U') Γ(XV g V, W) d ω' := by
   subst h₁ h₂ h₃
-  letI := g.sectionsAlgebra V; letI := g.sectionsAlgebra U'; letI := g.sectionsAlgebra U''
-  letI := iK
+  let := g.sectionsAlgebra V; let := g.sectionsAlgebra U'; let := g.sectionsAlgebra U''
+  let := iK
   intro _ _ _ ω' ω'' hω' hω''
 
   have Hθ₂ := (exists_θ g d V hV (φ₂ g V) (φ₂_comm g V hV) (isPullback_φ₂ g V hV)).choose_spec.2
@@ -2365,14 +2350,14 @@ theorem keyLeft [Smooth g] [SmoothOfRelativeDimension d g] :
   have hW'U' : W' ≤ φ₂ g V ⁻¹ᵁ U' := fun x hx => hWU' ⟨x, hx, rfl⟩
   have hW'U'' : W' ≤ φm g LG V ⁻¹ᵁ U'' := fun x hx => hWU'' ⟨x, hx, rfl⟩
   intro instV instU' instU'' ω' ω'' hω' hω''
-  letI aK : Algebra K Γ(XV g V, W') := (pullback.fst g g ≫ g).sectionsAlgebra (ιV g V ''ᵁ W')
-  letI aV : Algebra Γ(G, V) Γ(XV g V, W') := ((pullback.fst g g).appLE V (ιV g V ''ᵁ W') hWV).hom.toAlgebra
-  letI aU' : Algebra Γ(G, U') Γ(XV g V, W') := ((pullback.snd g g).appLE U' (ιV g V ''ᵁ W') hWU').hom.toAlgebra
-  letI aU'' : Algebra Γ(G, U'') Γ(XV g V, W') := ((mulMap g LG).appLE U'' (ιV g V ''ᵁ W') hWU'').hom.toAlgebra
-  letI := g.sectionsAlgebra V; letI := g.sectionsAlgebra U'; letI := g.sectionsAlgebra U''
-  haveI : IsScalarTower K Γ(G, V) Γ(XV g V, W') := instV
-  haveI : IsScalarTower K Γ(G, U') Γ(XV g V, W') := instU'
-  haveI : IsScalarTower K Γ(G, U'') Γ(XV g V, W') := instU''
+  let aK : Algebra K Γ(XV g V, W') := (pullback.fst g g ≫ g).sectionsAlgebra (ιV g V ''ᵁ W')
+  let aV : Algebra Γ(G, V) Γ(XV g V, W') := ((pullback.fst g g).appLE V (ιV g V ''ᵁ W') hWV).hom.toAlgebra
+  let aU' : Algebra Γ(G, U') Γ(XV g V, W') := ((pullback.snd g g).appLE U' (ιV g V ''ᵁ W') hWU').hom.toAlgebra
+  let aU'' : Algebra Γ(G, U'') Γ(XV g V, W') := ((mulMap g LG).appLE U'' (ιV g V ''ᵁ W') hWU'').hom.toAlgebra
+  let := g.sectionsAlgebra V; let := g.sectionsAlgebra U'; let := g.sectionsAlgebra U''
+  have : IsScalarTower K Γ(G, V) Γ(XV g V, W') := instV
+  have : IsScalarTower K Γ(G, U') Γ(XV g V, W') := instU'
+  have : IsScalarTower K Γ(G, U'') Γ(XV g V, W') := instU''
   exact step8_aux g LG d V hV U' U'' hU' hU'' W' hW' hW'U' hW'U'' aK aV aU' aU''
     (congrArg (fun φ : Γ(G, V) ⟶ Γ(XV g V, W') => φ.hom.toAlgebra) (constToPresheaf_toSpecSectionsOfOpen_app g V hV W' hWV)).symm
     (congrArg (fun φ : Γ(G, U') ⟶ Γ(XV g V, W') => φ.hom.toAlgebra)

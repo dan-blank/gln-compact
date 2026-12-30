@@ -1,15 +1,8 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.NoetherianApproximation.DescendMorphismEquality
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisedAbelianScheme
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.EndomorphismExtension
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.EndomorphismDegree
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CerednikDrinfeld.FakeEllipticFineModuli
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GroupLawDescent.JacobianAbelianSchemeFinitelyGeneratedModel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.NoetherianApproximation.DescendFinitelyManyMorphisms
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Algebra.DirectLimit
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Descent.LineBundleDirectLimit
 section
 namespace FermatProofs.S_AlgebraicGeometry_exists_fg_subalgebra_forall_pullback_fst_comp_eq_of_locallyOfFiniteType
@@ -34,7 +27,7 @@ theorem solution
       ∀ i, pullback.fst (f₁ i) (Spec.map (CommRingCat.ofHom (algebraMap A₀ ↥T))) ≫ a i =
         pullback.fst (f₁ i) (Spec.map (CommRingCat.ofHom (algebraMap A₀ ↥T))) ≫ b i := by
   classical
-  haveI : Fintype ι := Fintype.ofFinite ι
+  have : Fintype ι := Fintype.ofFinite ι
   choose Tf hTfg hsT hEq using fun i =>
     AlgebraicGeometry.exists_fg_subalgebra_pullback_fst_comp_eq_of_locallyOfFiniteType
       (f₁ i) (f₂ i) (a i) (b i) (ha i) (hb i) (hab i) s
@@ -504,8 +497,8 @@ theorem bundle_baseChange {R : Type u} [CommRing R] {R' : Type u} [CommRing R'] 
     (f : A ⟶ Spec (CommRingCat.of R)) (G : RelativeGroupLaw R f) (hb : AbelianSchemePropertyBundle R f)
     [GeometricallyConnected f] (ι : Spec (CommRingCat.of R') ⟶ Spec (CommRingCat.of R)) :
     AbelianSchemePropertyBundle R' (pullback.snd f ι) ∧ GeometricallyConnected (pullback.snd f ι) := by
-  haveI : IsProper f := hb.proper
-  haveI : Smooth f := hb.smooth
+  have : IsProper f := hb.proper
+  have : Smooth f := hb.smooth
   exact ⟨⟨inferInstance, inferInstance, fun x => (pullback.snd f ι).isConnected_preimage_singleton x, ⟨G.baseChange ι⟩⟩,
     inferInstance⟩
 
@@ -1004,9 +997,9 @@ theorem stage_endos
   obtain ⟨R₁, hR₁fg, -, A₁, f₁, L₁, π, hπ, hb₁, hgc₁, hcomm₁, hmul₁⟩ :=
     GoodReductionJacobian.RelativeGroupLaw.exists_fg_subalgebra_abelianSchemePropertyBundle_isPullback_of_isNoetherianRing
       (A₀ := A₀) GX hX ∅
-  haveI : IsProper f₁ := hb₁.proper
-  haveI : Smooth f₁ := hb₁.smooth
-  haveI : GeometricallyConnected f₁ := hgc₁
+  have : IsProper f₁ := hb₁.proper
+  have : Smooth f₁ := hb₁.smooth
+  have : GeometricallyConnected f₁ := hgc₁
   have he_snd : hπ.isoPullback.hom ≫ pullback.snd f₁ (Spec.map (CommRingCat.ofHom (algebraMap ↥R₁ A))) = p :=
     hπ.isoPullback_hom_snd
   have he_inv_snd : hπ.isoPullback.inv ≫ p = pullback.snd f₁ (Spec.map (CommRingCat.ofHom (algebraMap ↥R₁ A))) := by
@@ -1097,10 +1090,10 @@ theorem stage_autoHom
   have hιp : inv σ ≫ p = p := by rw [IsIso.inv_comp_eq, hσp]
   obtain ⟨T₁, hT₁fg, A₁, f₁, L₁, hb₁, hgc₁, hc₁, φ₁, hφ₁, g₁, hg₁, hmc₁, hcompat₁⟩ :=
     stage_endos (A₀ := A₀) GX hX (fun b : Bool => cond b σ (inv σ)) (fun b => by cases b <;> assumption)
-  haveI : IsProper f₁ := hb₁.proper
-  haveI : Smooth f₁ := hb₁.smooth
-  haveI : LocallyOfFiniteType f₁ := inferInstance
-  haveI : GeometricallyConnected f₁ := hgc₁
+  have : IsProper f₁ := hb₁.proper
+  have : Smooth f₁ := hb₁.smooth
+  have : LocallyOfFiniteType f₁ := inferInstance
+  have : GeometricallyConnected f₁ := hgc₁
 
   let Φσ : Endo L₁ := Endo.mk L₁ ⟨φ₁ true, hφ₁ true⟩
   let Φι : Endo L₁ := Endo.mk L₁ ⟨φ₁ false, hφ₁ false⟩
@@ -1681,10 +1674,10 @@ theorem solution
 
   obtain ⟨R₁, hR₁, A₁, f₁, L₁, hb₁, hgc₁, σ₁, hσiso₁, hσ₁, gA₁, hg₁, hmulc₁, hσc₁⟩ :=
     AlgebraicGeometry.PolarisedAbelianScheme.exists_fg_subalgebra_abelianScheme_comp_eq_comp_of_isIso u σ hσiso hσ
-  haveI := hgc₁
-  haveI := hb₁.proper
-  haveI := hσiso₁
-  haveI : Nonempty (FinitelyGeneratedStages.Idx R₁) := FinitelyGeneratedStages.nonempty R₁ hR₁
+  have := hgc₁
+  have := hb₁.proper
+  have := hσiso₁
+  have : Nonempty (FinitelyGeneratedStages.Idx R₁) := FinitelyGeneratedStages.nonempty R₁ hR₁
 
   have h𝓛 := u.pol_isInvertible.pullback hg₁.isoPullback.inv
   obtain ⟨j, hij, 𝓛j, h𝓛j, hcmp⟩ :=

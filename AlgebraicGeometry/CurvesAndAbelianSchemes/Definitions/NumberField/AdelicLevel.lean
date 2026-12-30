@@ -20,13 +20,13 @@ section IdealBound
 
 variable {R}
 
-theorem idealBound_bot (v : HeightOneSpectrum R) : idealBound R ⊥ v = 0 := if_pos rfl
+theorem idealBound_bot (v : HeightOneSpectrum R) : idealBound R ⊥ v = 0 := ite_eq_left rfl
 
 theorem idealBound_of_ne_bot {N : Ideal R} (hN : N ≠ ⊥) (v : HeightOneSpectrum R) :
     idealBound R N v
       = WithZero.exp (-((Associates.mk v.asIdeal).count (Associates.mk N).factors : ℤ)) := by
   classical
-  exact if_neg hN
+  exact ite_eq_right hN
 
 theorem idealBound_ne_zero {N : Ideal R} (hN : N ≠ ⊥) (v : HeightOneSpectrum R) :
     idealBound R N v ≠ 0 := by
@@ -34,7 +34,7 @@ theorem idealBound_ne_zero {N : Ideal R} (hN : N ≠ ⊥) (v : HeightOneSpectrum
 
 theorem idealBound_le_one (N : Ideal R) (v : HeightOneSpectrum R) : idealBound R N v ≤ 1 := by
   by_cases hN : N = ⊥
-  · rw [hN, idealBound_bot]; exact zero_le'
+  · rw [hN, idealBound_bot]; exact zero_le
   · rw [idealBound_of_ne_bot hN, ← WithZero.exp_zero, WithZero.exp_le_exp]
     omega
 
@@ -81,7 +81,7 @@ theorem setOf_valued_le_eq_preimage (t : v.adicCompletion K) (ht : t ≠ 0) :
     {y : v.adicCompletion K | Valued.v y ≤ Valued.v t}
       = (fun y => y * t⁻¹) ⁻¹' (v.adicCompletionIntegers K : Set (v.adicCompletion K)) := by
   ext y
-  simp only [Set.mem_setOf_eq, Set.mem_preimage, SetLike.mem_coe,
+  simp only [Set.mem_ofPred_eq, Set.mem_preimage, SetLike.mem_coe,
     HeightOneSpectrum.mem_adicCompletionIntegers, map_mul, map_inv₀]
   rw [mul_inv_le_iff₀ (zero_lt_iff.mpr ((Valuation.ne_zero_iff _).mpr ht)), one_mul]
 
@@ -247,7 +247,7 @@ theorem idealBall_subset_integralFiniteAdeles (N : Ideal R) :
   (HeightOneSpectrum.mem_adicCompletionIntegers _ _ _).mpr ((hx v).trans (idealBound_le_one N v))
 
 theorem zero_mem_idealBall (N : Ideal R) : (0 : FiniteAdeleRing R K) ∈ idealBall R K N :=
-  fun v => by rw [coe_zero_apply, map_zero]; exact zero_le'
+  fun v => by rw [coe_zero_apply, map_zero]; exact zero_le
 
 variable (R K)
 
@@ -278,7 +278,7 @@ theorem isOpen_idealBall {N : Ideal R} (hN : N ≠ ⊥) : IsOpen (idealBall R K 
       ⋂ v ∈ {v : HeightOneSpectrum R | idealBound R N v ≠ 1},
         (fun x : FiniteAdeleRing R K => x v) ⁻¹' {y | Valued.v y ≤ idealBound R N v} := by
     ext x
-    simp only [Set.mem_inter_iff, Set.mem_iInter, Set.mem_preimage, Set.mem_setOf_eq]
+    simp only [Set.mem_inter_iff, Set.mem_iInter, Set.mem_preimage, Set.mem_ofPred_eq]
     refine ⟨fun hx => ⟨idealBall_subset_integralFiniteAdeles N hx, fun v _ => hx v⟩,
       fun ⟨hint, hT⟩ v => ?_⟩
     by_cases hv : idealBound R N v = 1
@@ -291,7 +291,7 @@ theorem isOpen_idealBall {N : Ideal R} (hN : N ≠ ⊥) : IsOpen (idealBall R K 
 variable [Module.Free ℤ R] [Module.Finite ℤ R]
 
 theorem isCompact_integralFiniteAdeles : IsCompact (integralFiniteAdeles R K) := by
-  haveI : ∀ v : HeightOneSpectrum R,
+  have : ∀ v : HeightOneSpectrum R,
       CompactSpace ((v.adicCompletionIntegers K : Set (v.adicCompletion K))) := fun v =>
     inferInstanceAs (CompactSpace (v.adicCompletionIntegers K))
   have h := isCompact_range (RestrictedProduct.isOpenEmbedding_structureMap
@@ -458,7 +458,7 @@ theorem isClosed_setOf_isLevelZeroMatrix :
       = (⋂ i, ⋂ j, (fun m => m i j) ⁻¹' integralFiniteAdeles R K)
         ∩ (fun m => m 1 0) ⁻¹' idealBall R K N := by
     ext m
-    simp only [Set.mem_setOf_eq, Set.mem_inter_iff, Set.mem_iInter, Set.mem_preimage]
+    simp only [Set.mem_ofPred_eq, Set.mem_inter_iff, Set.mem_iInter, Set.mem_preimage]
     exact ⟨fun h => ⟨h.integral, h.lowerLeft⟩, fun h => ⟨h.1, h.2⟩⟩
   rw [this]
   exact (isClosed_iInter fun i => isClosed_iInter fun j =>
@@ -470,7 +470,7 @@ theorem isClosed_setOf_isLevelOneMatrix :
   have : {m : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing R K) | IsLevelOneMatrix R K N m}
       = {m | IsLevelZeroMatrix R K N m} ∩ (fun m => m 1 1 - 1) ⁻¹' idealBall R K N := by
     ext m
-    simp only [Set.mem_setOf_eq, Set.mem_inter_iff, Set.mem_preimage]
+    simp only [Set.mem_ofPred_eq, Set.mem_inter_iff, Set.mem_preimage]
     exact ⟨fun h => ⟨h.toIsLevelZeroMatrix, h.lowerRight⟩, fun h => ⟨h.1, h.2⟩⟩
   rw [this]
   exact (isClosed_setOf_isLevelZeroMatrix R K N).inter
@@ -483,7 +483,7 @@ theorem isOpen_setOf_isLevelZeroMatrix (hN : N ≠ ⊥) :
       = (⋂ i, ⋂ j, (fun m => m i j) ⁻¹' integralFiniteAdeles R K)
         ∩ (fun m => m 1 0) ⁻¹' idealBall R K N := by
     ext m
-    simp only [Set.mem_setOf_eq, Set.mem_inter_iff, Set.mem_iInter, Set.mem_preimage]
+    simp only [Set.mem_ofPred_eq, Set.mem_inter_iff, Set.mem_iInter, Set.mem_preimage]
     exact ⟨fun h => ⟨h.integral, h.lowerLeft⟩, fun h => ⟨h.1, h.2⟩⟩
   rw [this]
   exact (isOpen_iInter_of_finite fun i => isOpen_iInter_of_finite fun j =>
@@ -496,7 +496,7 @@ theorem isOpen_setOf_isLevelOneMatrix (hN : N ≠ ⊥) :
   have : {m : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing R K) | IsLevelOneMatrix R K N m}
       = {m | IsLevelZeroMatrix R K N m} ∩ (fun m => m 1 1 - 1) ⁻¹' idealBall R K N := by
     ext m
-    simp only [Set.mem_setOf_eq, Set.mem_inter_iff, Set.mem_preimage]
+    simp only [Set.mem_ofPred_eq, Set.mem_inter_iff, Set.mem_preimage]
     exact ⟨fun h => ⟨h.toIsLevelZeroMatrix, h.lowerRight⟩, fun h => ⟨h.1, h.2⟩⟩
   rw [this]
   exact (isOpen_setOf_isLevelZeroMatrix R K hN).inter
@@ -555,7 +555,7 @@ theorem isCompact_setOf_integral :
       = (Units.embedProduct (Matrix (Fin 2) (Fin 2) (FiniteAdeleRing R K))) ⁻¹'
         (C ×ˢ (MulOpposite.op '' C)) := by
     ext g
-    simp only [Set.mem_setOf_eq, Set.mem_preimage, Units.embedProduct_apply, Set.mem_prod,
+    simp only [Set.mem_ofPred_eq, Set.mem_preimage, Units.embedProduct_apply, Set.mem_prod,
       Set.mem_image, hC_def]
     constructor
     · rintro ⟨h1, h2⟩; exact ⟨h1, _, h2, rfl⟩

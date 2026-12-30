@@ -43,7 +43,7 @@ theorem exists_valued_sub_algebraMap_lt (x t : v.adicCompletion K) (ht : t ≠ 0
     ∃ c : K, Valued.v (x - algebraMap K (v.adicCompletion K) c) < Valued.v t := by
   obtain ⟨_, hz, c, rfl⟩ := mem_closure_iff_nhds.mp
     (HeightOneSpectrum.denseRange_algebraMap (K := K) (v := v) x) _ (ball_mem_nhds R K v x t ht)
-  exact ⟨c, by rwa [Set.mem_setOf_eq, Valuation.map_sub_swap] at hz⟩
+  exact ⟨c, by rwa [Set.mem_ofPred_eq, Valuation.map_sub_swap] at hz⟩
 
 theorem exists_valued_algebraMap_sub_lt (x : v.adicCompletionIntegers K)
     (t : v.adicCompletion K) (ht : t ≠ 0) :
@@ -61,7 +61,7 @@ theorem exists_valued_algebraMap_sub_lt (x : v.adicCompletionIntegers K)
   have hyγ : Valued.v (algebraMap K (v.adicCompletion K) y - (x : v.adicCompletion K)) < γ := by
     rw [hγ, Units.val_mk0]; exact hzγ
   have hz1 : Valued.v (algebraMap K (v.adicCompletion K) y - (x : v.adicCompletion K)) < 1 := by
-    have := hz1; rwa [Set.mem_setOf_eq, Valuation.map_one] at this
+    have := hz1; rwa [Set.mem_ofPred_eq, Valuation.map_one] at this
   have hy1 : Valued.v (algebraMap K (v.adicCompletion K) y - (x : v.adicCompletion K)) < 1 := hz1
 
   have hyint : v.valuation K y ≤ 1 := by
@@ -350,16 +350,16 @@ open scoped Classical in
 
 theorem measurableSet_infiniteBox :
     MeasurableSet[borel (InfiniteAdeleRing K)] (infiniteBox K) := by
-  letI : MeasurableSpace (InfiniteAdeleRing K) := borel _
-  haveI : BorelSpace (InfiniteAdeleRing K) := ⟨rfl⟩
+  let : MeasurableSpace (InfiniteAdeleRing K) := borel _
+  have : BorelSpace (InfiniteAdeleRing K) := ⟨rfl⟩
   exact (ZSpan.fundamentalDomain_measurableSet _).preimage
     (continuous_ringEquiv_mixedSpace K).measurable
 
 theorem measurableSet_adelicBox : MeasurableSet (adelicBox K) := by
-  letI : MeasurableSpace (InfiniteAdeleRing K) := borel _
-  haveI : BorelSpace (InfiniteAdeleRing K) := ⟨rfl⟩
-  letI : MeasurableSpace (FiniteAdeleRing (𝓞 K) K) := borel _
-  haveI : BorelSpace (FiniteAdeleRing (𝓞 K) K) := ⟨rfl⟩
+  let : MeasurableSpace (InfiniteAdeleRing K) := borel _
+  have : BorelSpace (InfiniteAdeleRing K) := ⟨rfl⟩
+  let : MeasurableSpace (FiniteAdeleRing (𝓞 K) K) := borel _
+  have : BorelSpace (FiniteAdeleRing (𝓞 K) K) := ⟨rfl⟩
   have hc1 : Continuous fun x : AdeleRing (𝓞 K) K => x.1 := continuous_fst
   have hc2 : Continuous fun x : AdeleRing (𝓞 K) K => x.2 := continuous_snd
   have h1 : Measurable fun x : AdeleRing (𝓞 K) K => x.1 := hc1.measurable
@@ -388,11 +388,11 @@ omit [NumberField K] in
 
 theorem properSpace_completion (v : InfinitePlace K) : ProperSpace v.Completion := by
   by_cases hv : v.IsReal
-  · exact (InfinitePlace.Completion.isometryEquivRealOfIsReal hv).symm.isometry.antilipschitz.properSpace
+  · exact (InfinitePlace.Completion.isometryEquivRealOfIsReal hv).symm.isometry.antilipschitzWith.properSpace
       (InfinitePlace.Completion.isometryEquivRealOfIsReal hv).symm.continuous
       (InfinitePlace.Completion.isometryEquivRealOfIsReal hv).symm.surjective
   · have hc : v.IsComplex := InfinitePlace.not_isReal_iff_isComplex.mp hv
-    exact (InfinitePlace.Completion.isometryEquivComplexOfIsComplex hc).symm.isometry.antilipschitz.properSpace
+    exact (InfinitePlace.Completion.isometryEquivComplexOfIsComplex hc).symm.isometry.antilipschitzWith.properSpace
       (InfinitePlace.Completion.isometryEquivComplexOfIsComplex hc).symm.continuous
       (InfinitePlace.Completion.isometryEquivComplexOfIsComplex hc).symm.surjective
 
@@ -437,7 +437,7 @@ theorem exists_forall_norm_apply_le_of_mem_infiniteBox :
 theorem exists_isCompact_infiniteBox_subset :
     ∃ S : Set (InfiniteAdeleRing K), IsCompact S ∧ infiniteBox K ⊆ S := by
   obtain ⟨r, hr⟩ := exists_forall_norm_apply_le_of_mem_infiniteBox K
-  haveI : ∀ v : InfinitePlace K, ProperSpace v.Completion := fun v => properSpace_completion K v
+  have : ∀ v : InfinitePlace K, ProperSpace v.Completion := fun v => properSpace_completion K v
   refine ⟨{x | ∀ v, ‖x v‖ ≤ r}, ?_, fun x hx v => hr x hx v⟩
   have : {x : InfiniteAdeleRing K | ∀ v, ‖x v‖ ≤ r} =
       Set.pi Set.univ fun v : InfinitePlace K => Metric.closedBall (0 : v.Completion) r := by
@@ -448,7 +448,7 @@ theorem exists_isCompact_infiniteBox_subset :
   exact isCompact_univ_pi fun v => isCompact_closedBall (0 : v.Completion) r
 
 theorem isCompact_integralFiniteAdeles : IsCompact (integralFiniteAdeles (𝓞 K) K) := by
-  haveI : ∀ v : HeightOneSpectrum (𝓞 K),
+  have : ∀ v : HeightOneSpectrum (𝓞 K),
       CompactSpace ((v.adicCompletionIntegers K : Set (v.adicCompletion K))) := fun v =>
     inferInstanceAs (CompactSpace (v.adicCompletionIntegers K))
   have h := isCompact_range (RestrictedProduct.isOpenEmbedding_structureMap

@@ -33,16 +33,16 @@ variable {R : Type u} [CommRing R] {V : Scheme.{u}} (π : V ⟶ Spec (.of R))
 theorem isCoherent_idealPowQuot [IsLocallyNoetherian V] (I : V.IdealSheafData)
     (F : OModulePresheaf π) (k : ℕ) (hFc : OModulePresheaf.IsCoherent F) :
     OModulePresheaf.IsCoherent (idealPowQuot π I F k) := fun U => by
-  letI := (Scheme.TwoAffineOpenCover.algebraOfHom π U.1).toModule; haveI := F.isScalarTower U.1
-  haveI := IsLocallyNoetherian.component_noetherian U
-  haveI := hFc U
-  haveI : _root_.IsNoetherian (Γ(V, U.1)) (F.obj U.1) := isNoetherian_of_isNoetherianRing_of_finite _ _
+  let := (Scheme.TwoAffineOpenCover.algebraOfHom π U.1).toModule; have := F.isScalarTower U.1
+  have := IsLocallyNoetherian.component_noetherian U
+  have := hFc U
+  have : _root_.IsNoetherian (Γ(V, U.1)) (F.obj U.1) := isNoetherian_of_isNoetherianRing_of_finite _ _
   let mkΓ : (idealPow π I F k).obj U.1
       →ₗ[Γ(V, U.1)] (idealPowQuot π I F k).obj U.1 :=
     { toFun := (idealPowSuccSub π I F k U.1).mkQ
       map_add' := map_add _
       map_smul' := fun a y => (idealPowQuot_smul_mk π I F k U.1 a y).symm }
-  haveI : Module.Finite Γ(V, U.1) ((idealPow π I F k).obj U.1) :=
+  have : Module.Finite Γ(V, U.1) ((idealPow π I F k).obj U.1) :=
     Module.Finite.of_injective
       ({ toFun := (idealPowSub π I F k U.1).subtype
          map_add' := map_add _

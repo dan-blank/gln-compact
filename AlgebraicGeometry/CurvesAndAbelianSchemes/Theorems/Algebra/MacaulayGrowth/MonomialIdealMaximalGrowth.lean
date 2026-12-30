@@ -1,4 +1,3 @@
-import Mathlib
 import ForMathlib.Compatibility.Statements
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.HilbertFunctor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CommutativeAlgebra.MacaulayPower
@@ -267,7 +266,7 @@ theorem exists_sub_single_pos (u : Fin (n + 1) →₀ ℕ) (i : Fin (n + 1)) (hi
     obtain ⟨k, hk, hk0⟩ := Finset.exists_ne_zero_of_sum_ne_zero hne
     have hki : k ≠ i := Finset.ne_of_mem_erase hk
     refine ⟨k, by omega, ?_⟩
-    simp only [Finsupp.coe_tsub, Pi.sub_apply, Finsupp.single_apply, if_neg hki]; omega
+    simp only [Finsupp.coe_tsub, Pi.sub_apply, Finsupp.single_apply, ite_eq_right hki]; omega
 
 noncomputable def BW : ℕ → ℕ → Finset (Fin (n + 1) →₀ ℕ)
   | 0, a => if a = 0 then ∅ else {0}
@@ -435,7 +434,7 @@ theorem Bplus_union_shift (w j δ : ℕ) (hj : j < n + 1) (hjw : j + 1 ≤ w)
           · subst hlj
             simp only [Finsupp.coe_tsub, Pi.sub_apply, Finsupp.single_eq_same, var] at h0 hl
             omega
-          · simp only [Finsupp.coe_tsub, Pi.sub_apply, Finsupp.single_apply, if_neg hlj] at h0
+          · simp only [Finsupp.coe_tsub, Pi.sub_apply, Finsupp.single_apply, ite_eq_right hlj] at h0
             omega
         · have : u - var n j hj - Finsupp.single l 1 = u - Finsupp.single l 1 - var n j hj := by
             ext k
@@ -455,7 +454,7 @@ theorem Bplus_union_shift (w j δ : ℕ) (hj : j < n + 1) (hjw : j + 1 ≤ w)
       · have h0 := hsupp i (by omega)
         simp only [Finsupp.coe_tsub, Pi.sub_apply, var_apply] at h0
         have hij : (i : ℕ) ≠ j := by omega
-        simp only [hij, if_false] at h0
+        simp only [hij, ite_false] at h0
         omega
       · rw [Finset.mem_union, mem_shift_iff n hj]
         by_cases hij : i = ⟨j, hj⟩
@@ -480,10 +479,10 @@ theorem Bplus_union_shift (w j δ : ℕ) (hj : j < n + 1) (hjw : j + 1 ≤ w)
           have hii : 1 ≤ (u - var n j hj) i := by
             simp only [Finsupp.coe_tsub, Pi.sub_apply, var_apply]
             have : (i : ℕ) ≠ j := fun h => hij (Fin.ext h)
-            simp only [this, if_false]; omega
+            simp only [this, ite_false]; omega
           have hv := hdiv i hii
           refine ⟨?_, ?_⟩
-          · simp only [Finsupp.coe_tsub, Pi.sub_apply, Finsupp.single_apply, if_neg hij]; omega
+          · simp only [Finsupp.coe_tsub, Pi.sub_apply, Finsupp.single_apply, ite_eq_right hij]; omega
           · have : u - Finsupp.single i 1 - var n j hj = u - var n j hj - Finsupp.single i 1 := by
               ext k
               simp only [Finsupp.coe_tsub, Pi.sub_apply]
@@ -573,7 +572,7 @@ theorem finrank_piece_eq_card (K : Type) [Field K] (J : Ideal (MvPolynomial (Fin
   let φ : ↥V →ₗ[K] (↥D → K) :=
     { toFun := fun p m => coeff m.1 p.1
       map_add' := fun p q => by ext m; rfl
-      map_smul' := fun c p => by ext m; simp [coeff_smul] }
+      map_smul' := fun c p => by ext m; simp }
   have hφ : ∀ (p : ↥V) (m : ↥D), φ p m = coeff m.1 p.1 := fun _ _ => rfl
 
   have hker : LinearMap.ker φ = Submodule.comap V.subtype (J.restrictScalars K) := by
@@ -595,7 +594,7 @@ theorem finrank_piece_eq_card (K : Type) [Field K] (J : Ideal (MvPolynomial (Fin
     rw [Finset.sum_eq_single m']
     · simp
     · intro m _ hm
-      rw [if_neg]
+      rw [ite_eq_right]
       exact fun h => hm (Subtype.ext h)
     · intro h; exact absurd (Finset.mem_univ _) h
   have e₁ : piece J e ≃ₗ[K] (↥D → K) :=

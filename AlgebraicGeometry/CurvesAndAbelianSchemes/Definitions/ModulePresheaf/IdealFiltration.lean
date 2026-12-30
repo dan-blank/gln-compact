@@ -1,4 +1,3 @@
-import Mathlib
 
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Constructions
 import Mathlib.Algebra.Module.Submodule.RestrictScalars
@@ -61,8 +60,8 @@ theorem idealPowSub_res (I : V.IdealSheafData) (F : OModulePresheaf π) (k : ℕ
     {U U' : V.Opens} (h : U ≤ U') (x : F.obj U')
     (hx : x ∈ idealPowSub π I F k U') :
     F.res h x ∈ idealPowSub π I F k U := by
-  letI := (Scheme.TwoAffineOpenCover.algebraOfHom π U').toModule; haveI := F.isScalarTower U'
-  letI := (Scheme.TwoAffineOpenCover.algebraOfHom π U).toModule; haveI := F.isScalarTower U
+  let := (Scheme.TwoAffineOpenCover.algebraOfHom π U').toModule; have := F.isScalarTower U'
+  let := (Scheme.TwoAffineOpenCover.algebraOfHom π U).toModule; have := F.isScalarTower U
   rw [idealPowSub, Submodule.restrictScalars_mem] at hx ⊢
   refine Submodule.smul_induction_on hx ?_ ?_
   · intro a ha y _
@@ -80,15 +79,15 @@ def idealPow (I : V.IdealSheafData) (F : OModulePresheaf π) (k : ℕ) :
     inferInstanceAs (Module Γ(V, U)
       ((idealSections I U ^ k • (⊤ : Submodule _ _)).restrictScalars R))
   isScalarTower U := by
-    letI := (Scheme.TwoAffineOpenCover.algebraOfHom π U).toModule; haveI := F.isScalarTower U
+    let := (Scheme.TwoAffineOpenCover.algebraOfHom π U).toModule; have := F.isScalarTower U
     exact inferInstanceAs (IsScalarTower R Γ(V, U)
       ((idealSections I U ^ k • (⊤ : Submodule _ _)).restrictScalars R))
   res {U U'} h := LinearMap.codRestrict (idealPowSub π I F k U)
     ((F.res h).comp (idealPowSub π I F k U').subtype)
     (fun x => idealPowSub_res π I F k h x.1 x.2)
   res_smul {U U'} h a x := by
-    letI := (Scheme.TwoAffineOpenCover.algebraOfHom π U').toModule; haveI := F.isScalarTower U'
-    letI := (Scheme.TwoAffineOpenCover.algebraOfHom π U).toModule; haveI := F.isScalarTower U
+    let := (Scheme.TwoAffineOpenCover.algebraOfHom π U').toModule; have := F.isScalarTower U'
+    let := (Scheme.TwoAffineOpenCover.algebraOfHom π U).toModule; have := F.isScalarTower U
     exact Subtype.ext (F.res_smul h a x.1)
   res_refl U := LinearMap.ext fun x =>
     Subtype.ext (LinearMap.congr_fun (F.res_refl U) x.1)
@@ -100,7 +99,7 @@ theorem mem_idealPowSub_iff_of_affine (I : V.IdealSheafData) (F : OModulePreshea
     (⟨x, Submodule.mem_top⟩ : (⊤ : Submodule R (F.obj U.1))).1 ∈
         idealPowSub π I F k U.1
       ↔ x ∈ (I.ideal U ^ k • (⊤ : Submodule Γ(V, U.1) (F.obj U.1))) := by
-  letI := (Scheme.TwoAffineOpenCover.algebraOfHom π U.1).toModule; haveI := F.isScalarTower U.1
+  let := (Scheme.TwoAffineOpenCover.algebraOfHom π U.1).toModule; have := F.isScalarTower U.1
   rw [idealPowSub, Submodule.restrictScalars_mem,
     idealSections_eq_ideal]
 
@@ -113,7 +112,7 @@ variable {R : Type u} [CommRing R] {V : Scheme.{u}} (π : V ⟶ Spec (.of R))
 theorem idealPowSub_antitone (I : V.IdealSheafData) (F : OModulePresheaf π)
     {k k' : ℕ} (h : k ≤ k') (U : V.Opens) :
     idealPowSub π I F k' U ≤ idealPowSub π I F k U := by
-  letI := (Scheme.TwoAffineOpenCover.algebraOfHom π U).toModule; haveI := F.isScalarTower U
+  let := (Scheme.TwoAffineOpenCover.algebraOfHom π U).toModule; have := F.isScalarTower U
   exact fun x hx => Submodule.smul_mono (Ideal.pow_le_pow_right h) le_rfl hx
 
 def idealPowSuccSub (I : V.IdealSheafData) (F : OModulePresheaf π) (k : ℕ) (U : V.Opens) :
@@ -125,7 +124,7 @@ theorem idealPowSub_smul_mem (I : V.IdealSheafData) (F : OModulePresheaf π) (k 
     (U : V.Opens) (a : Γ(V, U)) (x : F.obj U)
     (hx : x ∈ idealPowSub π I F k U) :
     a • x ∈ idealPowSub π I F k U := by
-  letI := (Scheme.TwoAffineOpenCover.algebraOfHom π U).toModule; haveI := F.isScalarTower U
+  let := (Scheme.TwoAffineOpenCover.algebraOfHom π U).toModule; have := F.isScalarTower U
   rw [idealPowSub, Submodule.restrictScalars_mem] at hx ⊢
   exact Submodule.smul_mem _ a hx
 
@@ -133,7 +132,7 @@ theorem idealPowSuccSub_smul_mem (I : V.IdealSheafData) (F : OModulePresheaf π)
     (U : V.Opens) (a : Γ(V, U)) (x : (idealPow π I F k).obj U)
     (hx : x ∈ idealPowSuccSub π I F k U) :
     a • x ∈ idealPowSuccSub π I F k U := by
-  letI := (Scheme.TwoAffineOpenCover.algebraOfHom π U).toModule; haveI := F.isScalarTower U
+  let := (Scheme.TwoAffineOpenCover.algebraOfHom π U).toModule; have := F.isScalarTower U
   rw [idealPowSuccSub, Submodule.mem_comap, idealPowSub,
     Submodule.restrictScalars_mem] at hx ⊢
   exact Submodule.smul_mem _ a hx
@@ -178,7 +177,7 @@ def idealPowQuot (I : V.IdealSheafData) (F : OModulePresheaf π) (k : ℕ) :
   module U := inferInstance
   moduleSections U := idealPowQuotModuleSections π I F k U
   isScalarTower U := by
-    letI := (Scheme.TwoAffineOpenCover.algebraOfHom π U).toModule; letI := idealPowQuotModuleSections π I F k U
+    let := (Scheme.TwoAffineOpenCover.algebraOfHom π U).toModule; let := idealPowQuotModuleSections π I F k U
     refine ⟨fun r a x => ?_⟩
     obtain ⟨y, rfl⟩ := (idealPowSuccSub π I F k U).mkQ_surjective x
     rw [idealPowQuot_smul_mk, idealPowQuot_smul_mk, ← map_smul]
@@ -187,8 +186,8 @@ def idealPowQuot (I : V.IdealSheafData) (F : OModulePresheaf π) (k : ℕ) :
   res {U U'} h := Submodule.mapQ _ _ ((idealPow π I F k).res h)
     (fun x hx => idealPowSub_res π I F (k + 1) h _ hx)
   res_smul {U U'} h a x := by
-    letI := idealPowQuotModuleSections π I F k U'
-    letI := idealPowQuotModuleSections π I F k U
+    let := idealPowQuotModuleSections π I F k U'
+    let := idealPowQuotModuleSections π I F k U
     obtain ⟨y, rfl⟩ := (idealPowSuccSub π I F k U').mkQ_surjective x
     rw [idealPowQuot_smul_mk]
     show (idealPowSuccSub π I F k U).mkQ
@@ -241,7 +240,7 @@ def idealPowSES (I : V.IdealSheafData) (F : OModulePresheaf π) (k : ℕ) :
 theorem idealAnnihilates_idealPowQuot (I : V.IdealSheafData) (F : OModulePresheaf π) (k : ℕ) :
     IdealAnnihilates π I (idealPowQuot π I F k) := by
   intro U a ha x
-  letI := (Scheme.TwoAffineOpenCover.algebraOfHom π U.1).toModule; haveI := F.isScalarTower U.1
+  let := (Scheme.TwoAffineOpenCover.algebraOfHom π U.1).toModule; have := F.isScalarTower U.1
   obtain ⟨y, rfl⟩ := (idealPowSES π I F k).surjective U x
   rw [← (idealPowSES π I F k).proj.app_smul U a y]
   show (idealPowSuccSub π I F k U.1).mkQ (a • y) = 0
@@ -261,7 +260,7 @@ variable {R : Type u} [CommRing R] {V : Scheme.{u}} (π : V ⟶ Spec (.of R))
 
 theorem idealPowSub_zero (I : V.IdealSheafData) (F : OModulePresheaf π)
     (U : V.Opens) : idealPowSub π I F 0 U = ⊤ := by
-  letI := (Scheme.TwoAffineOpenCover.algebraOfHom π U).toModule; haveI := F.isScalarTower U
+  let := (Scheme.TwoAffineOpenCover.algebraOfHom π U).toModule; have := F.isScalarTower U
   simp [idealPowSub, pow_zero, Submodule.top_smul]
 
 def idealPowZeroSES (I : V.IdealSheafData) (F : OModulePresheaf π) :

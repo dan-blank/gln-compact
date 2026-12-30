@@ -1,18 +1,7 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.DivisorClassGroup
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.IsCurveOver
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.PlaceEvaluation
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RiemannSurface.LocalParameter
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RiemannSurface.FiniteLocalParameterCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModularCurve.CanonicalDivisor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.FunctionFields.SeparatingTranscendental
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.FunctionFields.CurveOfSeparableTranscendental
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CerednikDrinfeld.FakeEllipticModuli
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.CurveModel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothProperCurve.CurveModelFunctionField
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.CurveModel.SectionValueAtPlace
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothCurves.OpenComplementFinite
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IntegralReduced.SmoothPreconnected
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Morphisms.PullbackAffineSectionsTensor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.Homomorphisms.JacobianGenerationBySmoothCurves
@@ -200,8 +189,8 @@ section Places
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 
 theorem isRational_of_isAlgClosed [IsAlgClosed K] [IsCurveOver K F] (v : Place K F) : v.IsRational := by
-  haveI : Module.Finite K v.ResidueField := IsCurveOver.finite_residueField v
-  haveI : Algebra.IsIntegral K v.ResidueField := Algebra.IsIntegral.of_finite K v.ResidueField
+  have : Module.Finite K v.ResidueField := IsCurveOver.finite_residueField v
+  have : Algebra.IsIntegral K v.ResidueField := Algebra.IsIntegral.of_finite K v.ResidueField
   exact (IsAlgClosed.algebraMap_bijective_of_isIntegral (k := K) (K := v.ResidueField)).2
 
 theorem evalAt_eq_of_sub_algebraMap_mem_nonunits (v : Place K F) {f : F} (c : K)
@@ -256,13 +245,13 @@ theorem exists_mem_and_not_mem {v w : Place K F} (hne : v ≠ w) :
   · exfalso
     apply w.ne_top'
     rw [← hPw]
-    haveI : (⊥ : Ideal v.toValuationSubring).IsPrime := Ideal.isPrime_bot
+    have : (⊥ : Ideal v.toValuationSubring).IsPrime := Ideal.isPrime_bot
     have : v.toValuationSubring.ofPrime P = v.toValuationSubring.ofPrime ⊥ := by
       congr 1
     rw [this]
     exact ValuationSubring.ofPrime_bot _
   · have hmax : P = IsLocalRing.maximalIdeal v.toValuationSubring := by
-      haveI : P.IsMaximal := Ideal.IsPrime.isMaximal inferInstance hbot
+      have : P.IsMaximal := Ideal.IsPrime.isMaximal inferInstance hbot
       exact IsLocalRing.eq_maximalIdeal inferInstance
     rw [← hPw]
     have : v.toValuationSubring.ofPrime P =
@@ -286,7 +275,7 @@ theorem value_of_le {Y : Scheme.{u}} (q : Spec (CommRingCat.of K) ⟶ Y) (U : Y.
     value q U s = (Scheme.ΓSpecIso (CommRingCat.of K)).hom (q.appLE U ⊤ h s) := by
   classical
   unfold value
-  rw [dif_pos h]
+  rw [dite_eq_left h]
 
 theorem appLE_eq_of_eq {X Y : Scheme.{u}} {f g : X ⟶ Y} (h : f = g) (U : Y.Opens) (V : X.Opens)
     (e : V ≤ f ⁻¹ᵁ U) : f.appLE U V e = g.appLE U V (h ▸ e) := by
@@ -312,7 +301,7 @@ theorem main (Y : Scheme.{0}) (πY : Y ⟶ Spec (CommRingCat.of ℂ)) [IsIntegra
         (∀ᶠ n in atTop, ⊤ ≤ (σ (φ n)).1 ⁻¹ᵁ U) ∧
         ∀ s : Γ(Y, U), Tendsto (fun n => value (σ (φ n)).1 U s) atTop (𝓝 (value τ.1 U s)) := by
   classical
-  letI hAlg : Algebra ℂ Y.functionField := (baseToFunctionField πY).toAlgebra
+  let hAlg : Algebra ℂ Y.functionField := (baseToFunctionField πY).toAlgebra
   obtain ⟨hco, hess, M, e, he, hgerm⟩ :=
     AlgebraicGeometry.SmoothProperCurve.exists_curveModel_iso_germToFunctionField_eq_of_isAlgClosed ℂ Y πY
 
@@ -353,7 +342,7 @@ theorem main (Y : Scheme.{0}) (πY : Y ⟶ Spec (CommRingCat.of ℂ)) [IsIntegra
     rw [hzτ, Equiv.apply_symm_apply]
   refine ⟨τ, φ, hφ, fun U hU => ?_⟩
   have hτU : τ.1.base (IsLocalRing.closedPoint ℂ) ∈ U := (top_le_preimage_iff τ.1 U).mp hU
-  haveI hUne : Nonempty (Scheme.Opens.toScheme U) := ⟨⟨_, hτU⟩⟩
+  have hUne : Nonempty (Scheme.Opens.toScheme U) := ⟨⟨_, hτU⟩⟩
 
   have hV : ∀ (q : {q : Spec (CommRingCat.of ℂ) ⟶ Y // q ≫ πY = 𝟙 _}) (hq : ⊤ ≤ q.1 ⁻¹ᵁ U) (s : Γ(Y, U)),
       Y.germToFunctionField U s ∈ (pl q).toValuationSubring ∧
@@ -365,7 +354,7 @@ theorem main (Y : Scheme.{0}) (πY : Y ⟶ Spec (CommRingCat.of ℂ)) [IsIntegra
     have hq' : ⊤ ≤ (z q).1 ⁻¹ᵁ (e.hom ⁻¹ᵁ U) := by
       rw [top_le_preimage_iff]
       simpa using hqU
-    haveI : Nonempty (Scheme.Opens.toScheme (e.hom ⁻¹ᵁ U)) :=
+    have : Nonempty (Scheme.Opens.toScheme (e.hom ⁻¹ᵁ U)) :=
       ⟨⟨(z q).1.base (IsLocalRing.closedPoint ℂ), (top_le_preimage_iff _ _).mp hq'⟩⟩
     obtain ⟨hmem, hnon⟩ :=
       AlgebraicCurve.CurveModel.functionFieldEquiv_symm_germToFunctionField_mem_and_sub_algebraMap_appLE_mem_nonunits_pointEquivPlace
@@ -435,7 +424,7 @@ theorem value_comp {X Y : Scheme.{u}} (q : Spec (CommRingCat.of K) ⟶ X) (f : X
     rfl
   · have h' : ¬ ⊤ ≤ q ⁻¹ᵁ (f ⁻¹ᵁ U) := h
     unfold value
-    rw [dif_neg h, dif_neg h']
+    rw [dite_eq_right h, dite_eq_right h']
 
 end General
 
@@ -472,14 +461,14 @@ theorem main_general (Y : Scheme.{0}) (πY : Y ⟶ Spec (CommRingCat.of ℂ)) [I
         (∀ᶠ n in atTop, ⊤ ≤ (σ (φ n)).1 ⁻¹ᵁ U) ∧
         ∀ s : Γ(Y, U), Tendsto (fun n => value (σ (φ n)).1 U s) atTop (𝓝 (value τ.1 U s)) := by
   classical
-  haveI : Smooth πY := SmoothOfRelativeDimension.smooth 1 πY
-  haveI : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian πY
-  haveI : CompactSpace Y := QuasiCompact.compactSpace_of_compactSpace πY
-  haveI : IsNoetherian Y := {}
+  have : Smooth πY := SmoothOfRelativeDimension.smooth 1 πY
+  have : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian πY
+  have : CompactSpace Y := QuasiCompact.compactSpace_of_compactSpace πY
+  have : IsNoetherian Y := {}
   let g : {q : Spec (CommRingCat.of ℂ) ⟶ Y // q ≫ πY = 𝟙 _} → Y := fun q => q.1.base (IsLocalRing.closedPoint ℂ)
 
   have hfin := TopologicalSpace.NoetherianSpace.finite_irreducibleComponents (α := Y)
-  haveI := hfin.to_subtype
+  have := hfin.to_subtype
   have hcomp : ∀ n, ∃ Z ∈ irreducibleComponents Y, g (σ n) ∈ Z := fun n =>
     ⟨_, irreducibleComponent_mem_irreducibleComponents _, mem_irreducibleComponent⟩
   choose Zn hZn hgZn using hcomp
@@ -502,16 +491,16 @@ theorem main_general (Y : Scheme.{0}) (πY : Y ⟶ Spec (CommRingCat.of ℂ)) [I
   have hσC : ∀ n, g (σ (ψ n)) ∈ connectedComponent x₀ := fun n =>
     hZC (by rw [← hψZ n]; exact hgZn (ψ n))
   let U₀ : Y.Opens := ⟨connectedComponent x₀, hCopen⟩
-  haveI : Nonempty (Scheme.Opens.toScheme U₀) := ⟨⟨x₀, mem_connectedComponent⟩⟩
-  haveI : PreconnectedSpace (Scheme.Opens.toScheme U₀) :=
+  have : Nonempty (Scheme.Opens.toScheme U₀) := ⟨⟨x₀, mem_connectedComponent⟩⟩
+  have : PreconnectedSpace (Scheme.Opens.toScheme U₀) :=
     isPreconnected_iff_preconnectedSpace.mp isPreconnected_connectedComponent
-  haveI : Smooth (U₀.ι ≫ πY) := MorphismProperty.comp_mem _ _ _ inferInstance inferInstance
-  haveI hint : IsIntegral (Scheme.Opens.toScheme U₀) :=
+  have : Smooth (U₀.ι ≫ πY) := MorphismProperty.comp_mem _ _ _ inferInstance inferInstance
+  have hint : IsIntegral (Scheme.Opens.toScheme U₀) :=
     AlgebraicGeometry.isIntegral_of_smooth_of_preconnectedSpace (U₀.ι ≫ πY)
-  haveI : IsClosedImmersion U₀.ι :=
+  have : IsClosedImmersion U₀.ι :=
     IsClosedImmersion.of_isPreimmersion U₀.ι (by rw [Scheme.Opens.range_ι]; exact isClosed_connectedComponent)
-  haveI : IsProper (U₀.ι ≫ πY) := inferInstance
-  haveI : SmoothOfRelativeDimension 1 (U₀.ι ≫ πY) := by
+  have : IsProper (U₀.ι ≫ πY) := inferInstance
+  have : SmoothOfRelativeDimension 1 (U₀.ι ≫ πY) := by
     have h := AlgebraicGeometry.smoothOfRelativeDimension_comp (n := 0) (m := 1) (f := U₀.ι) πY
     simpa using h
 
@@ -555,7 +544,7 @@ theorem solution
                 (Scheme.ΓSpecIso (CommRingCat.of ℂ)).hom (((P (φ n)).1.appLE U ⊤ (hP n h)) f) else 0)
               atTop (𝓝 ((Scheme.ΓSpecIso (CommRingCat.of ℂ)).hom ((Q.1.appLE U ⊤ hQ) f))) := by
   classical
-  haveI := hsm
+  have := hsm
   obtain ⟨τ, φ, hφ, hmain⟩ := CompactValuesComplexCurve.main_general Y g P
   refine ⟨τ, φ, hφ, fun U _ hQ => ?_⟩
   obtain ⟨hmem, hval⟩ := hmain U hQ
@@ -565,7 +554,7 @@ theorem solution
   rw [CompactValuesComplexCurve.value_of_le τ.1 U f hQ] at h1
   refine h1.congr' ?_
   filter_upwards [Filter.eventually_ge_atTop n₀] with n hn
-  rw [dif_pos hn, CompactValuesComplexCurve.value_of_le _ U f (hn₀ n hn)]
+  rw [dite_eq_left hn, CompactValuesComplexCurve.value_of_le _ U f (hn₀ n hn)]
 end
 end S_AlgebraicGeometry_exists_tendsto_appLE_of_isProper_of_smoothOfRelativeDimension_one_complex
 end FermatProofs
@@ -646,8 +635,8 @@ theorem solution
       (Scheme.ΓSpecIso (CommRingCat.of ℂ)).hom (((P n).1.appLE (U : X.Opens) ⊤ (hPU n h)) (φ.appLE V U hUV' t)) else 0) := by
     funext n
     by_cases h : n₀ ≤ n
-    · rw [dif_pos h, dif_pos h, key n h]
-    · rw [dif_neg h, dif_neg h]
+    · rw [dite_eq_left h, dite_eq_left h, key n h]
+    · rw [dite_eq_right h, dite_eq_right h]
   rw [hfun, keyQ]
   exact hconv _
 end S_AlgebraicGeometry_tendsto_appLE_mapPt_complex
@@ -696,7 +685,7 @@ def val (p : Spec (CommRingCat.of ℂ) ⟶ Z) (U : Z.Opens) (s : Γ(Z, U)) : ℂ
 theorem val_of_le (p : Spec (CommRingCat.of ℂ) ⟶ Z) (U : Z.Opens) (s : Γ(Z, U)) (h : ⊤ ≤ p ⁻¹ᵁ U) :
     val p U s = (Scheme.ΓSpecIso (CommRingCat.of ℂ)).hom (p.appLE U ⊤ h s) := by
   classical
-  unfold val; rw [dif_pos h]
+  unfold val; rw [dite_eq_left h]
 
 theorem val_mul (p : Spec (CommRingCat.of ℂ) ⟶ Z) (U : Z.Opens) (s t : Γ(Z, U)) :
     val p U (s * t) = val p U s * val p U t := by
@@ -752,7 +741,7 @@ theorem tendsto_iff_val {p : ℕ → (Spec (CommRingCat.of ℂ) ⟶ Z)} {q : Spe
   rw [val_of_le _ _ _ hq]
   refine Filter.tendsto_congr' (eventually_atTop.2 ⟨n₀, fun n hn => ?_⟩)
   beta_reduce
-  rw [dif_pos hn, val_of_le]
+  rw [dite_eq_left hn, val_of_le]
 
 end SectionValueConvergenceLocal
 
@@ -791,7 +780,7 @@ theorem solution
   refine ⟨N, hPU, fun s => ?_⟩
   rw [tendsto_iff_val U N hPU hx s]
 
-  haveI := hU₀.isLocalization_basicOpen r
+  have := hU₀.isLocalization_basicOpen r
   let s' : Γ(X, X.basicOpen r) := X.presheaf.map (homOfLE hrU).op s
   obtain ⟨⟨a, ⟨b, hb⟩⟩, hsa⟩ := IsLocalization.surj (Submonoid.powers r) s'
   obtain ⟨m, rfl⟩ := hb
@@ -860,7 +849,7 @@ def val (p : Spec (CommRingCat.of ℂ) ⟶ Z) (U : Z.Opens) (s : Γ(Z, U)) : ℂ
 theorem val_of_le (p : Spec (CommRingCat.of ℂ) ⟶ Z) (U : Z.Opens) (s : Γ(Z, U)) (h : ⊤ ≤ p ⁻¹ᵁ U) :
     val p U s = (Scheme.ΓSpecIso (CommRingCat.of ℂ)).hom (p.appLE U ⊤ h s) := by
   classical
-  unfold val; rw [dif_pos h]
+  unfold val; rw [dite_eq_left h]
 
 theorem val_zero (p : Spec (CommRingCat.of ℂ) ⟶ Z) (U : Z.Opens) : val p U 0 = 0 := by
   classical
@@ -900,7 +889,7 @@ theorem tendsto_iff_val {p : ℕ → (Spec (CommRingCat.of ℂ) ⟶ Z)} {q : Spe
   rw [val_of_le _ _ _ hq]
   refine Filter.tendsto_congr' (eventually_atTop.2 ⟨n₀, fun n hn => ?_⟩)
   beta_reduce
-  rw [dif_pos hn, val_of_le]
+  rw [dite_eq_left hn, val_of_le]
 
 end SectionValueConvergenceProduct
 
@@ -955,9 +944,9 @@ theorem solution
   obtain ⟨n₂, hP₂, hs₂⟩ := hP' V hV hQ'V'
 
   let W₀ : (pullback f g).Opens := pullback.fst f g ⁻¹ᵁ U ⊓ pullback.snd f g ⁻¹ᵁ V
-  letI := Scheme.TwoAffineOpenCover.algebraOfHom f U
-  letI := Scheme.TwoAffineOpenCover.algebraOfHom g V
-  letI := Scheme.TwoAffineOpenCover.algebraOfHom (pullback.fst f g ≫ f)
+  let := Scheme.TwoAffineOpenCover.algebraOfHom f U
+  let := Scheme.TwoAffineOpenCover.algebraOfHom g V
+  let := Scheme.TwoAffineOpenCover.algebraOfHom (pullback.fst f g ≫ f)
     (pullback.fst f g ⁻¹ᵁ U ⊓ pullback.snd f g ⁻¹ᵁ V)
   obtain ⟨hW₀, e, he⟩ :=
     AlgebraicGeometry.Scheme.Pullback.isAffineOpen_and_exists_algEquiv_tensor_sections_fst_preimage_inf_snd_preimage
@@ -1077,7 +1066,7 @@ theorem conv_const {X : Scheme.{0}} {f : X ⟶ Spec (CommRingCat.of ℂ)} (Q : P
   intro U hU hQ
   refine ⟨0, fun n _ => hQ, fun s => ?_⟩
   have : (fun n : ℕ => if h : 0 ≤ n then (Scheme.ΓSpecIso (CommRingCat.of ℂ)).hom ((Q.1.appLE U ⊤ hQ) s) else 0) =
-      fun _ => (Scheme.ΓSpecIso (CommRingCat.of ℂ)).hom ((Q.1.appLE U ⊤ hQ) s) := funext fun n => dif_pos (Nat.zero_le n)
+      fun _ => (Scheme.ΓSpecIso (CommRingCat.of ℂ)).hom ((Q.1.appLE U ⊤ hQ) s) := funext fun n => dite_eq_left (Nat.zero_le n)
   rw [this]
   exact tendsto_const_nhds
 
@@ -1090,7 +1079,7 @@ theorem conv_subseq {X : Scheme.{0}} {f : X ⟶ Spec (CommRingCat.of ℂ)} {P : 
   rw [EventuallyEq, eventually_atTop]
   refine ⟨n₀, fun n hn => ?_⟩
   simp only [Function.comp_apply]
-  rw [dif_pos (le_trans hn (hψ.id_le n)), dif_pos hn]
+  rw [dite_eq_left (le_trans hn (hψ.id_le n)), dite_eq_left hn]
 
 section Mul
 
@@ -1172,7 +1161,7 @@ theorem solution
   obtain ⟨n, C, c, ν, hν, hC, hgen⟩ :=
     GoodReductionJacobian.AbelianSchemePropertyBundle.exists_smoothProperCurves_sum_surjective_of_isAlgClosed ℂ f L hA g hdim
   choose y hy using fun k => hgen (P k)
-  haveI : ∀ i, IsProper (c i) := fun i => (hC i).1
+  have : ∀ i, IsProper (c i) := fun i => (hC i).1
   obtain ⟨φ, hφ, hz⟩ := diag (fun i => (hC i).2.1) y Finset.univ
   choose z hzconv using fun i => hz i (Finset.mem_univ i)
   refine ⟨(List.ofFn (fun i : Fin n => mapPt (ν i) (hν i) (z i))).foldr

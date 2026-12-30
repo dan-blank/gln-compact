@@ -1,8 +1,6 @@
 import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.QuasiCoherent.BasicOpenLocalization
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.LineBundles.FiniteAffineSections
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Flatness.FinitePresentationOfConstantRank
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_projective_sections_of_locallyTrivial
 
@@ -189,8 +187,6 @@ theorem ψ_add {W : X.Opens} (hWV : W ≤ V) (m m' : Γ(M, W)) :
   first
     | rfl
     | (erw [AddMonoidHom.map_add, RingHom.map_add])
-    | (erw [map_add, map_add])
-    | (rw [AddMonoidHom.map_add]; erw [map_add])
 
 noncomputable def gψ : Γ(M, U.1) →ₗ[Γ(X, U.1)] Γ(X, X.basicOpen f) where
   toFun m := ψ M V e hfV (rM M (X.basicOpen_le f) m)
@@ -210,7 +206,7 @@ theorem isLocalizedModule_gψ
       Nonempty ((Scheme.Modules.pullback V.ι).obj M ≅ SheafOfModules.unit V.toScheme.ringCatSheaf)) :
     IsLocalizedModule (Submonoid.powers f) (gψ M U f V e hfV) where
   map_units s := by
-    haveI := U.2.isLocalization_basicOpen f
+    have := U.2.isLocalization_basicOpen f
     exact IsLocalizedModule.map_units (Algebra.linearMap Γ(X, U.1) Γ(X, X.basicOpen f)) s
   surj b := by
     obtain ⟨n, y, hy⟩ := (isLocalization_basicOpen_of_locallyTrivial M htriv U f).1 (ψinv M V e hfV b)
@@ -238,7 +234,7 @@ theorem projective_sections
     (U : X.affineOpens) :
     Module.Projective Γ(X, U.1) Γ(M, U.1) := by
   classical
-  haveI hfin : Module.Finite Γ(X, U.1) Γ(M, U.1) := finite_sections_of_locallyTrivial M htriv U
+  have hfin : Module.Finite Γ(X, U.1) Γ(M, U.1) := finite_sections_of_locallyTrivial M htriv U
 
   let s : Set Γ(X, U.1) := {f | ∃ (V : X.Opens) (_ : M.restrict V.ι ≅ SheafOfModules.unit V.toScheme.ringCatSheaf),
     X.basicOpen f ≤ V}
@@ -251,13 +247,13 @@ theorem projective_sections
   have hdata : ∀ r : s, ∃ (V : X.Opens) (_ : M.restrict V.ι ≅ SheafOfModules.unit V.toScheme.ringCatSheaf),
       X.basicOpen r.1 ≤ V := fun r => r.2
   choose V e hle using hdata
-  haveI hloc : ∀ r : s, IsLocalizedModule (Submonoid.powers r.1) (gψ M U r.1 (V r) (e r) (hle r)) :=
+  have hloc : ∀ r : s, IsLocalizedModule (Submonoid.powers r.1) (gψ M U r.1 (V r) (e r) (hle r)) :=
     fun r => isLocalizedModule_gψ M U r.1 (V r) (e r) (hle r) htriv
 
-  haveI hflat : Module.Flat Γ(X, U.1) Γ(M, U.1) :=
+  have hflat : Module.Flat Γ(X, U.1) Γ(M, U.1) :=
     Module.flat_of_isLocalized_span (R := Γ(X, U.1)) Γ(X, U.1) Γ(M, U.1) s hspan
       (fun r => Γ(X, X.basicOpen r.1)) (fun r => gψ M U r.1 (V r) (e r) (hle r)) fun r => by
-        haveI := U.2.isLocalization_basicOpen r.1
+        have := U.2.isLocalization_basicOpen r.1
         exact IsLocalization.flat Γ(X, X.basicOpen r.1) (Submonoid.powers r.1)
 
   have hrank : ∀ p : PrimeSpectrum Γ(X, U.1), Module.rankAtStalk Γ(M, U.1) p = 1 := by
@@ -265,20 +261,20 @@ theorem projective_sections
     have hns : ¬ (s ⊆ p.asIdeal) := fun hsub =>
       p.isPrime.ne_top (top_le_iff.mp (hspan ▸ Ideal.span_le.mpr hsub))
     obtain ⟨f, hfs, hfp⟩ := Set.not_subset.mp hns
-    haveI := U.2.isLocalization_basicOpen f
-    haveI := hloc ⟨f, hfs⟩
+    have := U.2.isLocalization_basicOpen f
+    have := hloc ⟨f, hfs⟩
     have hmem : p ∈ Set.range (PrimeSpectrum.comap (algebraMap Γ(X, U.1) Γ(X, X.basicOpen f))) := by
       rw [PrimeSpectrum.localization_away_comap_range Γ(X, X.basicOpen f) f]
       exact hfp
     obtain ⟨q, rfl⟩ := hmem
-    haveI : Nontrivial Γ(X, X.basicOpen f) := PrimeSpectrum.nontrivial q
+    have : Nontrivial Γ(X, X.basicOpen f) := PrimeSpectrum.nontrivial q
     rw [← Module.rankAtStalk_baseChange,
       Module.rankAtStalk_eq_of_equiv
         (IsLocalizedModule.isBaseChange (Submonoid.powers f) Γ(X, X.basicOpen f)
           (gψ M U f (V ⟨f, hfs⟩) (e ⟨f, hfs⟩) (hle ⟨f, hfs⟩))).equiv,
       Module.rankAtStalk_self]
     rfl
-  haveI := Module.finitePresentation_of_rankAtStalk_eq (R := Γ(X, U.1)) Γ(M, U.1) 1 hrank
+  have := Module.finitePresentation_of_rankAtStalk_eq (R := Γ(X, U.1)) Γ(M, U.1) 1 hrank
   exact Module.Flat.projective_of_finitePresentation
 
 end AlgebraicGeometry.Scheme.Modules.SectProj

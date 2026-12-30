@@ -72,7 +72,7 @@ theorem eq_of_mem_minimalPrimes_of_le_of_isDomain_localizationAtPrime
     {p : Ideal R} [hp : p.IsPrime] (hdom : IsDomain (Localization.AtPrime p))
     {q₁ q₂ : Ideal R} (h₁ : q₁ ∈ minimalPrimes R) (h₂ : q₂ ∈ minimalPrimes R)
     (hle₁ : q₁ ≤ p) (hle₂ : q₂ ≤ p) : q₁ = q₂ := by
-  haveI := hdom
+  have := hdom
   have hq₀p : (Ideal.comap (algebraMap R (Localization.AtPrime p))
       (⊥ : Ideal (Localization.AtPrime p))).IsPrime :=
     Ideal.IsPrime.comap (algebraMap R (Localization.AtPrime p))
@@ -84,7 +84,7 @@ theorem eq_of_mem_minimalPrimes_of_le_of_isDomain_localizationAtPrime
       Set.disjoint_left.mpr fun a ha haq => Ideal.mem_primeCompl_iff.mp ha (hqp haq)
     have hcm : Ideal.comap (algebraMap R (Localization.AtPrime p))
         (Ideal.map (algebraMap R (Localization.AtPrime p)) q) = q :=
-      IsLocalization.comap_map_of_isPrime_disjoint p.primeCompl (Localization.AtPrime p)
+      IsLocalization.under_map_of_isPrime_disjoint p.primeCompl (Localization.AtPrime p)
         hq hdisj
     exact le_of_le_of_eq (Ideal.comap_mono bot_le) hcm
   have e₁ : q₁ = Ideal.comap (algebraMap R (Localization.AtPrime p))
@@ -130,7 +130,7 @@ theorem isClopen_zeroLocus_of_mem_minimalPrimes [IsNoetherianRing R]
   refine ⟨PrimeSpectrum.isClosed_zeroLocus _, ?_⟩
   rw [← isClosed_compl_iff, compl_zeroLocus_eq_biUnion huniq hq₀]
   exact Set.Finite.isClosed_biUnion
-    (Set.Finite.subset (minimalPrimes.finite_of_isNoetherianRing R) Set.diff_subset)
+    (Set.Finite.subset (minimalPrimes.finite_of_isNoetherianRing R) Set.sdiff_subset)
     (fun q _ => PrimeSpectrum.isClosed_zeroLocus _)
 
 theorem exists_isClopen_isPreirreducible_mem_of_forall_isDomain_localizationAtPrime
@@ -141,7 +141,7 @@ theorem exists_isClopen_isPreirreducible_mem_of_forall_isDomain_localizationAtPr
   have huniq : ∀ q₁ q₂ : Ideal R, q₁ ∈ minimalPrimes R → q₂ ∈ minimalPrimes R →
       ∀ p : Ideal R, p.IsPrime → q₁ ≤ p → q₂ ≤ p → q₁ = q₂ := by
     intro q₁ q₂ h₁ h₂ p hp hle₁ hle₂
-    haveI := hp
+    have := hp
     exact eq_of_mem_minimalPrimes_of_le_of_isDomain_localizationAtPrime (hstalk p) h₁ h₂ hle₁ hle₂
   obtain ⟨q₀, hq₀, hxq₀⟩ := exists_mem_zeroLocus_minimalPrimes x
   refine ⟨PrimeSpectrum.zeroLocus (q₀ : Set R), isClopen_zeroLocus_of_mem_minimalPrimes huniq hq₀, hxq₀, ?_⟩
@@ -170,7 +170,6 @@ theorem exists_primeIdealOf_eq {X : Scheme.{u}} {U : X.Opens}
   rw [← Scheme.Hom.comp_apply, Iso.inv_hom_id]
   first
     | rfl
-    | simp [Scheme.id_base]
 
 theorem exists_isOpen_mem_isPreirreducible_of_forall_isDomain_stalk
     (X : Scheme.{u}) [IsLocallyNoetherian X]
@@ -178,13 +177,13 @@ theorem exists_isOpen_mem_isPreirreducible_of_forall_isDomain_stalk
     ∃ s : Set ↥X, IsOpen s ∧ x ∈ s ∧ IsPreirreducible s := by
   obtain ⟨U, hU, hxU, -⟩ :=
     exists_isAffineOpen_mem_and_subset (U := (⊤ : X.Opens)) (x := x) trivial
-  haveI hnoeth : IsNoetherianRing Γ(X, U) :=
+  have hnoeth : IsNoetherianRing Γ(X, U) :=
     IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
   have hloc : ∀ (p : Ideal Γ(X, U)) [p.IsPrime], IsDomain (Localization.AtPrime p) := by
     intro p hp
     obtain ⟨y, hy⟩ := exists_primeIdealOf_eq hU ⟨p, hp⟩
-    haveI hL := hU.isLocalization_stalk y
-    haveI hD := hstalk y.1
+    have hL := hU.isLocalization_stalk y
+    have hD := hstalk y.1
     have hdom : IsDomain (Localization.AtPrime (hU.primeIdealOf y).asIdeal) :=
       isDomain_localizationAtPrime_of_isLocalization
         (hU.primeIdealOf y).asIdeal (X.presheaf.stalk y.1)
@@ -216,9 +215,9 @@ theorem solution
   have hpre : IsPreirreducible (Set.univ : Set X) := by
     rw [← PreconnectedSpace.connectedComponent_eq_univ x]
     exact IntegralOfDomainStalks.isPreirreducible_connectedComponent_of_forall_isDomain_stalk X h x
-  haveI : IrreducibleSpace X := { isPreirreducible_univ := hpre, toNonempty := ⟨x⟩ }
-  haveI : ∀ y : X, _root_.IsReduced (X.presheaf.stalk y) := fun y => inferInstance
-  haveI : IsReduced X := isReduced_of_isReduced_stalk X
+  have : IrreducibleSpace X := { isPreirreducible_univ := hpre, toNonempty := ⟨x⟩ }
+  have : ∀ y : X, _root_.IsReduced (X.presheaf.stalk y) := fun y => inferInstance
+  have : IsReduced X := isReduced_of_isReduced_stalk X
   exact (isIntegral_iff_irreducibleSpace_and_isReduced X).mpr ⟨inferInstance, inferInstance⟩
 
 end S_AlgebraicGeometry_isIntegral_of_isLocallyNoetherian_of_connectedSpace_of_forall_isDomain_stalk

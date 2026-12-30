@@ -1,14 +1,7 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.OrderedAffineCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.CoverComap
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.CoverOfOpen
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Hom
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.LerayBicomplex
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.LerayDoubleComplex
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.OrderedAffineCover.CechExactOnAffine
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.OrderedAffineCover.CechExactDegreeZero
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.OrderedAffineCover.AugmentationInjective
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.OrderedAffineCover.ExistsOfCompact
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Morphisms.FibreProductAffineSections
 section
@@ -95,9 +88,9 @@ theorem solution
               ((TopologicalSpace.Opens.map p₂.base).monotone (𝒱.inter_le_inter_face ρ j)))).op).hom (e (𝒱.face ρ j)) = 0) := by
   classical
 
-  haveI : IsSeparated p₁ := isSeparated_fst fX fY p₁ p₂ hP
-  haveI hπ : IsSeparated (p₁ ≫ fX) := inferInstance
-  letI := Scheme.OrderedAffineCoverOf.moduleSections (p₁ ≫ fX)
+  have : IsSeparated p₁ := isSeparated_fst fX fY p₁ p₂ hP
+  have hπ : IsSeparated (p₁ ≫ fX) := inferInstance
+  let := Scheme.OrderedAffineCoverOf.moduleSections (p₁ ≫ fX)
 
   have hF : ∀ {a : ℕ} (σ : 𝒱.Idx a), IsAffineOpen (p₁ ⁻¹ᵁ U ⊓ p₂ ⁻¹ᵁ 𝒱.inter σ) :=
     fun σ => isAffineOpen_strip fX fY p₁ p₂ 𝒱 U hP hU σ
@@ -354,8 +347,8 @@ noncomputable def boxCover {n : ℕ} (t : 𝒲.Idx n) : P.OrderedAffineCoverOf (
   ι := 𝒱.ι
   U i := (𝒲.inter t ⊓ p₁ ⁻¹ᵁ U) ⊓ p₂ ⁻¹ᵁ 𝒱.U i
   isAffineOpen i := by
-    haveI : IsSeparated p₁ := MorphismProperty.of_isPullback hP.flip inferInstance
-    haveI : IsSeparated (p₁ ≫ fX) := inferInstance
+    have : IsSeparated p₁ := MorphismProperty.of_isPullback hP.flip inferInstance
+    have : IsSeparated (p₁ ≫ fX) := inferInstance
     have h1 : IsAffineOpen (𝒲.inter t) := Scheme.OrderedAffineCover.isAffineOpen_inter (p₁ ≫ fX) 𝒲 t
     have h2 : IsAffineOpen (𝒲.inter t ⊓ p₁ ⁻¹ᵁ U) :=
       Scheme.OrderedAffineCover.fiberAffineOpen p₁ fX h1 hU
@@ -427,9 +420,9 @@ theorem solution
                 (𝒲.inter_le_inter_face t j))).op).hom (β (𝒲.face t j)) := by
   classical
   obtain ⟨g, hg⟩ := he
-  haveI : IsSeparated p₁ := MorphismProperty.of_isPullback hP.flip inferInstance
-  haveI : IsSeparated (p₁ ≫ fX) := inferInstance
-  letI := Scheme.OrderedAffineCoverOf.moduleSections (p₁ ≫ fX)
+  have : IsSeparated p₁ := MorphismProperty.of_isPullback hP.flip inferInstance
+  have : IsSeparated (p₁ ≫ fX) := inferInstance
+  let := Scheme.OrderedAffineCoverOf.moduleSections (p₁ ≫ fX)
 
   let f : ∀ t : 𝒲.Idx 0, (boxCover fX fY p₁ p₂ hP 𝒲 𝒱 U hU t).cochain 0 := fun t s =>
     (P.presheaf.map (homOfLE (inter_le_box hP hU t s)).op).hom
@@ -630,9 +623,9 @@ theorem solution
             (P.presheaf.map (homOfLE (inf_le_inf_left (p₁ ⁻¹ᵁ U')
               ((TopologicalSpace.Opens.map p₂.base).monotone (𝒱.inter_le_inter_face σ j)))).op).hom (g (𝒱.face σ j)) := by
   classical
-  haveI : IsSeparated p₁ := isSeparated_fst fX fY p₁ p₂ hP
-  haveI hπ : IsSeparated (p₁ ≫ fX) := inferInstance
-  letI := Scheme.OrderedAffineCoverOf.moduleSections (p₁ ≫ fX)
+  have : IsSeparated p₁ := isSeparated_fst fX fY p₁ p₂ hP
+  have hπ : IsSeparated (p₁ ≫ fX) := inferInstance
+  let := Scheme.OrderedAffineCoverOf.moduleSections (p₁ ≫ fX)
 
   have hF : ∀ {a : ℕ} (σ : 𝒱.Idx a), IsAffineOpen (p₁ ⁻¹ᵁ U' ⊓ p₂ ⁻¹ᵁ 𝒱.inter σ) :=
     fun σ => isAffineOpen_strip fX fY p₁ p₂ 𝒱 U' hP hU' σ
@@ -992,9 +985,9 @@ theorem solution
     ∃ c : R, ∀ U : X.affineOpens,
       a U = (fX.appLE ⊤ U.1 le_top).hom ((Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom c) := by
   classical
-  haveI : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace fX
+  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace fX
   obtain ⟨𝒳⟩ := Scheme.OrderedAffineCover.nonempty_of_compactSpace X
-  letI := Scheme.OrderedAffineCoverOf.moduleSections fX
+  let := Scheme.OrderedAffineCoverOf.moduleSections fX
 
   have hKaff : ∀ {b : ℕ} (t : 𝒳.Idx b), IsAffineOpen (𝒳.toCoverOf.inter t) :=
     fun t => Scheme.OrderedAffineCover.isAffineOpen_inter fX 𝒳 t
@@ -1188,7 +1181,7 @@ theorem coord_tmul (A : Type u) [AddCommGroup A] [Module k A] (a : A) (h : H) (l
     TensorProduct.finsuppScalarRight_apply_tmul, Finsupp.sum_apply]
   rw [Finsupp.sum, Finset.sum_eq_single l]
   · simp
-  · intro b _ hb; rw [Finsupp.single_apply, if_neg hb]
+  · intro b _ hb; rw [Finsupp.single_apply, ite_eq_right hb]
   · intro hl; simp [Finsupp.notMem_support_iff.mp hl]
 
 theorem coord_map {A A' : Type u} [AddCommGroup A] [Module k A] [AddCommGroup A'] [Module k A']
@@ -1260,9 +1253,9 @@ noncomputable def strip (hw : p₁ ≫ fX = p₂ ≫ fY) (U : X.Opens) : OModule
   module V := (Scheme.TwoAffineOpenCover.algebraOfHom (p₁ ≫ fX) (p₁ ⁻¹ᵁ U ⊓ p₂ ⁻¹ᵁ V)).toModule
   moduleSections V := Module.compHom _ (p₂.appLE V (p₁ ⁻¹ᵁ U ⊓ p₂ ⁻¹ᵁ V) inf_le_right).hom
   isScalarTower V := by
-    letI := Scheme.TwoAffineOpenCover.algebraOfHom fY V
-    letI := Scheme.TwoAffineOpenCover.algebraOfHom (p₁ ≫ fX) (p₁ ⁻¹ᵁ U ⊓ p₂ ⁻¹ᵁ V)
-    letI : Module Γ(Y, V) Γ(P, p₁ ⁻¹ᵁ U ⊓ p₂ ⁻¹ᵁ V) :=
+    let := Scheme.TwoAffineOpenCover.algebraOfHom fY V
+    let := Scheme.TwoAffineOpenCover.algebraOfHom (p₁ ≫ fX) (p₁ ⁻¹ᵁ U ⊓ p₂ ⁻¹ᵁ V)
+    let : Module Γ(Y, V) Γ(P, p₁ ⁻¹ᵁ U ⊓ p₂ ⁻¹ᵁ V) :=
       Module.compHom _ (p₂.appLE V (p₁ ⁻¹ᵁ U ⊓ p₂ ⁻¹ᵁ V) inf_le_right).hom
     refine ⟨fun r a x => ?_⟩
     show (p₂.appLE V _ inf_le_right).hom
@@ -1566,8 +1559,8 @@ theorem c_eq_zero
   have hdd : (OModulePresheaf.unit fY).d 𝒱 1 ∘ₗ (OModulePresheaf.unit fY).d 𝒱 0 = 0 :=
     AlgebraicGeometry.OModulePresheaf.Leray.d_d _ 𝒱 0
 
-  haveI : Nontrivial Γ(Spec (CommRingCat.of k), x₀ ⁻¹ᵁ U₀.1) := by rw [hU₀]; infer_instance
-  haveI : Nontrivial Γ(X, U₀.1) := RingHom.domain_nontrivial (x₀.app U₀.1).hom
+  have : Nontrivial Γ(Spec (CommRingCat.of k), x₀ ⁻¹ᵁ U₀.1) := by rw [hU₀]; infer_instance
+  have : Nontrivial Γ(X, U₀.1) := RingHom.domain_nontrivial (x₀.app U₀.1).hom
   have hinj : Function.Injective
       ((Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ fX.appLE ⊤ U₀.1 le_top).hom :=
     RingHom.injective _

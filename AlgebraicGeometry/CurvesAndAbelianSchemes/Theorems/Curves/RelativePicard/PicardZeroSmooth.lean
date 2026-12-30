@@ -1,24 +1,9 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.AlgebraicallyTrivial
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoAffineOpenCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicGeometry.TwoChartCechSections
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.TwoAffineOpenCover.StageStructureSheafBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.StageHom
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.TwoAffineOpenCover.OverlapSectionsBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.TwoAffineOpenCover.InvertibleIsoOfSections
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.TwoAffineOpenCover.StageSectionsBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.TildePullback
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.QuasiCoherent.TildeOfLocallyTrivial
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.LocallyFree.ProjectiveSections
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.LineBundles.FiniteAffineSections
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.TwoAffineOpenCover.GluingInvertibleModule
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.TwoAffineOpenCover.InvertibleSectionsProjective
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.SubfunctorRepresentability
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Subpresheaf
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.ChartSections
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.OverTotalPresheaf
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Schemes.LocalRepresentability
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Schemes.SmoothProperCurveFiniteMap
@@ -40,10 +25,10 @@ theorem solution
       Module.Projective R P' ∧ Module.Finite R P' ∧
       Nonempty (((R ⧸ I) ⊗[R] P') ≃ₗ[R ⧸ I] P) := by
   classical
-  letI : Module R P := Module.compHom P (algebraMap R (R ⧸ I))
+  let : Module R P := Module.compHom P (algebraMap R (R ⧸ I))
   have hPsmul : ∀ (r : R) (p : P), r • p = (Ideal.Quotient.mk I r) • p := fun r p => by
     show (algebraMap R (R⧸I) r) • p = _; rw [Ideal.Quotient.algebraMap_eq]
-  letI : IsScalarTower R (R ⧸ I) P :=
+  let : IsScalarTower R (R ⧸ I) P :=
     ⟨fun r c p => by
       rw [hPsmul, ← smul_assoc, smul_eq_mul, ← Ideal.Quotient.algebraMap_eq, ← Algebra.smul_def]⟩
   have hII : ∀ a ∈ I, ∀ b ∈ I, a * b = 0 := fun a ha b hb => by
@@ -78,7 +63,7 @@ theorem solution
   have hbasis : ∀ (w : Fin n → R), w = ∑ j, (w j) • Pi.single j (1 : R) := fun w => by
     ext k; simp only [Finset.sum_apply, Pi.smul_apply, Pi.single_apply,
       smul_eq_mul, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq,
-      Finset.mem_univ, if_true]
+      Finset.mem_univ, ite_true]
   have hηη : η * η = 0 := LinearMap.ext fun v => funext fun i => by
     simp only [Module.End.mul_apply, LinearMap.zero_apply, Pi.zero_apply]
     conv_lhs => rw [hbasis (η v), map_sum]
@@ -480,10 +465,10 @@ theorem transportAndApply_exists (φR : R ≃+* R') (φS : S ≃+* S')
     letI : Module R M := Module.compHom M φR.toRingHom
     letI : Module S N := Module.compHom N φS.toRingHom
     ∃ ta : (S ⊗[R] M) ≃ₗ[S] N, ∀ m : M, ta ((1:S) ⊗ₜ[R] m) = e ((1:S') ⊗ₜ[R'] m) := by
-  letI : Algebra R S := ψ.toAlgebra
-  letI : Algebra R' S' := ρ.toAlgebra
-  letI : Module R M := Module.compHom M φR.toRingHom
-  letI : Module S N := Module.compHom N φS.toRingHom
+  let : Algebra R S := ψ.toAlgebra
+  let : Algebra R' S' := ρ.toAlgebra
+  let : Module R M := Module.compHom M φR.toRingHom
+  let : Module S N := Module.compHom N φS.toRingHom
   let e1 : S ≃ₛₗ[(φR : R →+* R')] S' :=
     { toFun := φS, map_add' := φS.map_add,
       map_smul' := fun r s => by
@@ -585,16 +570,16 @@ theorem solution
   intro 𝒱B cB 𝒱BI cBI A0B A1B A01B P0 P1 φ0 φ1 φ01 hφρ0 hφρ1
     P0' _ _ _ P1' _ _ _ iso0 iso1
 
-  letI instM0 : Module (A0B ⧸ J0) P0 := Module.compHom P0 φ0.toRingHom
-  letI instM1 : Module (A1B ⧸ J1) P1 := Module.compHom P1 φ1.toRingHom
-  letI instAlg0 : Algebra A0B A01B := (𝒱B.cover cB).ρ0.toRingHom.toAlgebra
-  letI instIsAlgebraicLatticeAt : Algebra A1B A01B := (𝒱B.cover cB).ρ1.toRingHom.toAlgebra
+  let instM0 : Module (A0B ⧸ J0) P0 := Module.compHom P0 φ0.toRingHom
+  let instM1 : Module (A1B ⧸ J1) P1 := Module.compHom P1 φ1.toRingHom
+  let instAlg0 : Algebra A0B A01B := (𝒱B.cover cB).ρ0.toRingHom.toAlgebra
+  let instIsAlgebraicLatticeAt : Algebra A1B A01B := (𝒱B.cover cB).ρ1.toRingHom.toAlgebra
 
   set Obj2 := (𝒱BI.cover cBI).A0
   set Obj3 := (𝒱BI.cover cBI).A1
   set Obj1 := (𝒱BI.cover cBI).A01
-  letI algρ0BI : Algebra Obj2 Obj1 := (𝒱BI.cover cBI).ρ0.toRingHom.toAlgebra
-  letI algρ1BI : Algebra Obj3 Obj1 := (𝒱BI.cover cBI).ρ1.toRingHom.toAlgebra
+  let algρ0BI : Algebra Obj2 Obj1 := (𝒱BI.cover cBI).ρ0.toRingHom.toAlgebra
+  let algρ1BI : Algebra Obj3 Obj1 := (𝒱BI.cover cBI).ρ1.toRingHom.toAlgebra
 
   obtain ⟨rbc0, rbc1, hrbc0, hrbc1⟩ :=
     𝒱BI.exists_sectionsOf_overlap_linearEquiv_baseChange_of_isInvertible cBI M hM
@@ -614,8 +599,8 @@ theorem solution
     intro x; obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective x
     exact hφρ0 a
 
-  letI algψ0 : Algebra (A0B ⧸ J0) (A01B ⧸ J01) := ψ0.toAlgebra
-  haveI istA0B_qt0_qt01 : IsScalarTower A0B (A0B ⧸ J0) (A01B ⧸ J01) :=
+  let algψ0 : Algebra (A0B ⧸ J0) (A01B ⧸ J01) := ψ0.toAlgebra
+  have istA0B_qt0_qt01 : IsScalarTower A0B (A0B ⧸ J0) (A01B ⧸ J01) :=
     IsScalarTower.of_algebraMap_eq (fun a => (Ideal.Quotient.lift_mk J0 _ _).symm)
 
   let e1₀ : (A01B ⧸ J01) ⊗[A01B] (A01B ⊗[A0B] P0') ≃ₗ[A01B ⧸ J01] (A01B ⧸ J01) ⊗[A0B] P0' :=
@@ -629,7 +614,7 @@ theorem solution
       (A01B ⧸ J01) ⊗[A0B ⧸ J0] P0 :=
     LinearEquiv.baseChange (A0B ⧸ J0) (A01B ⧸ J01) _ _ iso0
 
-  letI : Module (A01B ⧸ J01) (𝒱BI.sectionsOf cBI M).M01 :=
+  let : Module (A01B ⧸ J01) (𝒱BI.sectionsOf cBI M).M01 :=
     Module.compHom (𝒱BI.sectionsOf cBI M).M01 φ01.toRingHom
   let e4₀ : (A01B ⧸ J01) ⊗[A0B ⧸ J0] P0 ≃ₗ[A01B ⧸ J01] (𝒱BI.sectionsOf cBI M).M01 :=
     transportAndApply φ0 φ01 ψ0 (𝒱BI.cover cBI).ρ0.toRingHom hψ0 P0 _ rbc0
@@ -646,8 +631,8 @@ theorem solution
       intro a ha; simp only [RingHom.comp_apply]; exact hker1 a ha)
   have hψ1 : ∀ x, φ01 (ψ1 x) = (𝒱BI.cover cBI).ρ1 (φ1 x) := by
     intro x; obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective x; exact hφρ1 a
-  letI algψ1 : Algebra (A1B ⧸ J1) (A01B ⧸ J01) := ψ1.toAlgebra
-  haveI : IsScalarTower A1B (A1B ⧸ J1) (A01B ⧸ J01) :=
+  let algψ1 : Algebra (A1B ⧸ J1) (A01B ⧸ J01) := ψ1.toAlgebra
+  have : IsScalarTower A1B (A1B ⧸ J1) (A01B ⧸ J01) :=
     IsScalarTower.of_algebraMap_eq (fun a => (Ideal.Quotient.lift_mk J1 _ _).symm)
   let e1₁ : (A01B ⧸ J01) ⊗[A01B] (A01B ⊗[A1B] P1') ≃ₗ[A01B ⧸ J01] (A01B ⧸ J01) ⊗[A1B] P1' :=
     AlgebraTensorModule.cancelBaseChange A1B A01B (A01B ⧸ J01) (A01B ⧸ J01) P1'
@@ -814,9 +799,9 @@ theorem chartQuotEquiv_exists (hJI : J = I.map (algebraMap B A))
     (heSs : ∀ (s : A) (m : ML), eS ((1:B⧸I) ⊗ₜ[B] (s • m)) = φ (Ideal.Quotient.mk J s) • eS ((1:B⧸I) ⊗ₜ[B] m)) :
     letI := Module.compHom V φ.toRingHom
     ∃ cq : (A ⧸ J) ⊗[A] ML ≃ₗ[A ⧸ J] V, ∀ m : ML, cq ((1:A⧸J) ⊗ₜ[A] m) = eS ((1:B⧸I) ⊗ₜ[B] m) := by
-  letI := Module.compHom V φ.toRingHom
-  letI instAV : Module A V := Module.compHom V (φ.toRingHom.comp (Ideal.Quotient.mk J : A →+* A⧸J))
-  haveI : IsScalarTower A (A⧸J) V := IsScalarTower.of_algebraMap_smul (fun _ _ => rfl)
+  let := Module.compHom V φ.toRingHom
+  let instAV : Module A V := Module.compHom V (φ.toRingHom.comp (Ideal.Quotient.mk J : A →+* A⧸J))
+  have : IsScalarTower A (A⧸J) V := IsScalarTower.of_algebraMap_smul (fun _ _ => rfl)
 
   let u : ML →ₗ[A] V :=
     { toFun := fun m => eS ((1:B⧸I) ⊗ₜ[B] m),
@@ -897,7 +882,7 @@ theorem surjective_chartQuotEquiv_one_tmul (hJI : J = I.map (algebraMap B A))
     (eS : (B ⧸ I) ⊗[B] ML ≃ₗ[B ⧸ I] V)
     (heSs : ∀ (s : A) (m : ML), eS ((1:B⧸I) ⊗ₜ[B] (s • m)) = φ (Ideal.Quotient.mk J s) • eS ((1:B⧸I) ⊗ₜ[B] m)) :
     Function.Surjective (fun m : ML => eS ((1:B⧸I) ⊗ₜ[B] m)) := fun v => by
-  letI := Module.compHom V φ.toRingHom
+  let := Module.compHom V φ.toRingHom
   obtain ⟨x, hx⟩ := (chartQuotEquiv I φ hJI eS heSs).surjective v
   obtain ⟨q, hq⟩ := (quotTensorEquivQuotSMul ML J).symm.surjective x
   obtain ⟨m, hm⟩ := Submodule.Quotient.mk_surjective _ q
@@ -974,11 +959,11 @@ theorem solution
   intro 𝒱B cB 𝒱BI cBI σst A0B A1B A01B P0 P1 φ0 φ1 φ01 hφρ0 hφρ1 hψ0 hψ1 hψ01
     P0' _ _ P1' _ _ iso0 iso1 σ' iso01 hiso01_r0 hiso01_r1 L' hL' e0' e1' e01' he0' hσ'
 
-  letI : Algebra A0B A01B := (𝒱B.cover cB).ρ0.toRingHom.toAlgebra
-  letI : Algebra A1B A01B := (𝒱B.cover cB).ρ1.toRingHom.toAlgebra
-  letI : Module (A0B ⧸ J0) P0 := Module.compHom P0 φ0.toRingHom
-  letI : Module (A1B ⧸ J1) P1 := Module.compHom P1 φ1.toRingHom
-  letI : Module (A01B ⧸ J01) (𝒱BI.sectionsOf cBI M).M01 := Module.compHom _ φ01.toRingHom
+  let : Algebra A0B A01B := (𝒱B.cover cB).ρ0.toRingHom.toAlgebra
+  let : Algebra A1B A01B := (𝒱B.cover cB).ρ1.toRingHom.toAlgebra
+  let : Module (A0B ⧸ J0) P0 := Module.compHom P0 φ0.toRingHom
+  let : Module (A1B ⧸ J1) P1 := Module.compHom P1 φ1.toRingHom
+  let : Module (A01B ⧸ J01) (𝒱BI.sectionsOf cBI M).M01 := Module.compHom _ φ01.toRingHom
   have hιeq : ι = RelPicard.LocallyOfFinitePresentation₂.stageHom R (IsScalarTower.toAlgHom R B (B ⧸ I)) :=
     Subtype.ext (hι.trans (by rfl))
   rw [hιeq]
@@ -1024,11 +1009,11 @@ theorem solution
       φ01 (Ideal.Quotient.mk J01 s) • eS01 ((1:B⧸I) ⊗ₜ[B] m) :=
     fun s m => (hyp395 s m).trans (by rw [hψ01])
 
-  letI : Module (A0B ⧸ J0) (𝒱BI.sectionsOf cBI ((Scheme.Modules.pullback σbc).obj L')).M0 :=
+  let : Module (A0B ⧸ J0) (𝒱BI.sectionsOf cBI ((Scheme.Modules.pullback σbc).obj L')).M0 :=
     Module.compHom _ φ0.toRingHom
-  letI : Module (A1B ⧸ J1) (𝒱BI.sectionsOf cBI ((Scheme.Modules.pullback σbc).obj L')).M1 :=
+  let : Module (A1B ⧸ J1) (𝒱BI.sectionsOf cBI ((Scheme.Modules.pullback σbc).obj L')).M1 :=
     Module.compHom _ φ1.toRingHom
-  letI : Module (A01B ⧸ J01) (𝒱BI.sectionsOf cBI ((Scheme.Modules.pullback σbc).obj L')).M01 :=
+  let : Module (A01B ⧸ J01) (𝒱BI.sectionsOf cBI ((Scheme.Modules.pullback σbc).obj L')).M01 :=
     Module.compHom _ φ01.toRingHom
 
   let cq0 := chartQuotEquiv I φ0 hJ0I eS0 heSs0'
@@ -1190,7 +1175,7 @@ theorem solution
     rw [← Submodule.Quotient.mk_eq_zero]
     have h1 : (quotTensorEquivQuotSMul P I) ((1 : R⧸I) ⊗ₜ[R] p) = Submodule.Quotient.mk p := by
       have := quotTensorEquivQuotSMul_mk_tmul I (1 : R) p
-      simpa using this
+      simp
     rw [← h1, hp, map_zero]
   let q₁ : P₁ →ₗ[R] (R ⧸ I) ⊗[R] P₁ := (TensorProduct.mk R (R ⧸ I) P₁) 1
   let q₂ : P₂ →ₗ[R] (R ⧸ I) ⊗[R] P₂ := (TensorProduct.mk R (R ⧸ I) P₂) 1
@@ -1291,9 +1276,9 @@ private theorem proj_of_ringEquiv {R S : Type u} [CommRing R] [CommRing S] (e : 
     (M : Type u) [AddCommGroup M] [Module S M] [Module.Projective S M] :
     letI : Module R M := Module.compHom M e.toRingHom
     Module.Projective R M := by
-  letI : Module R M := Module.compHom M e.toRingHom
-  haveI : RingHomInvPair (e.symm : S →+* R) (e : R →+* S) := RingHomInvPair.of_ringEquiv e.symm
-  haveI : RingHomInvPair (e : R →+* S) (e.symm : S →+* R) := RingHomInvPair.of_ringEquiv e
+  let : Module R M := Module.compHom M e.toRingHom
+  have : RingHomInvPair (e.symm : S →+* R) (e : R →+* S) := RingHomInvPair.of_ringEquiv e.symm
+  have : RingHomInvPair (e : R →+* S) (e.symm : S →+* R) := RingHomInvPair.of_ringEquiv e
   have slEq : M ≃ₛₗ[(e.symm : S →+* R)] M :=
     { toFun := id, invFun := id, left_inv := fun _ => rfl, right_inv := fun _ => rfl,
       map_add' := fun _ _ => rfl,
@@ -1308,7 +1293,7 @@ private theorem fin_of_surj {R S : Type u} [CommRing R] [CommRing S] (f : R →+
     [Module.Finite S M] :
     letI : Module R M := Module.compHom M f
     Module.Finite R M := by
-  letI : Module R M := Module.compHom M f
+  let : Module R M := Module.compHom M f
   obtain ⟨s, hs⟩ := ‹Module.Finite S M›.1
   refine ⟨s, ?_⟩
   rw [eq_top_iff]; intro m _
@@ -1331,7 +1316,7 @@ theorem solution
           ≅ SheafOfModules.unit (Spec (CommRingCat.of (B ⧸ I))).ringCatSheaf)) :
     Nonempty (L ≅ SheafOfModules.unit (Spec (CommRingCat.of B)).ringCatSheaf) := by
 
-  haveI hIso := Scheme.Modules.isIso_fromTildeGamma_of_locallyTrivial
+  have hIso := Scheme.Modules.isIso_fromTildeGamma_of_locallyTrivial
     (R := CommRingCat.of B) L hL.exists_trivialization
 
   let eL := @asIso _ _ _ _ _ hIso
@@ -1342,11 +1327,11 @@ theorem solution
     hL.exists_trivialization ⟨⊤, isAffineOpen_top _⟩
   let gsi : B ≃+* ↑Γ(Spec (CommRingCat.of B), (⊤ : (Spec (.of B)).Opens)) :=
     (StructureSheaf.globalSectionsIso B).commRingCatIsoToRingEquiv
-  haveI hQproj : Module.Projective B
+  have hQproj : Module.Projective B
       ↑((moduleSpecΓFunctor (R := CommRingCat.of B)).obj L) := by
     have := proj_of_ringEquiv gsi (↑Γ(L, (⊤ : (Spec (.of B)).Opens)))
     exact this
-  haveI hQfin : Module.Finite B
+  have hQfin : Module.Finite B
       ↑((moduleSpecΓFunctor (R := CommRingCat.of B)).obj L) := by
     have := fin_of_surj gsi.toRingHom gsi.surjective (↑Γ(L, (⊤ : (Spec (.of B)).Opens)))
     exact this
@@ -1488,7 +1473,7 @@ theorem solution
     letI : Module (R ⧸ J) P := Module.compHom P φ.toRingHom
     ((R ⧸ J) ⊗[R] P' ≃ₗ[R ⧸ J] P) →
     ∀ (K : Type u) [Field K] [Algebra R K], Module.finrank K (K ⊗[R] P') = n := by
-  letI : Module (R ⧸ J) P := Module.compHom P φ.toRingHom
+  let : Module (R ⧸ J) P := Module.compHom P φ.toRingHom
   intro iso K _ _
   have hJK : ∀ x ∈ J, (algebraMap R K) x = 0 := fun x hx => by
     have h2 : (algebraMap R K x) ^ 2 = 0 := by
@@ -1497,8 +1482,8 @@ theorem solution
         have h := Ideal.pow_mem_pow hx 2; rw [hJ] at h; exact Ideal.mem_bot.mp h
       rw [this, map_zero]
     exact (pow_eq_zero_iff two_ne_zero).mp h2
-  letI : Algebra (R ⧸ J) K := (Ideal.Quotient.lift J (algebraMap R K) hJK).toAlgebra
-  haveI : IsScalarTower R (R ⧸ J) K := IsScalarTower.of_algebraMap_eq'
+  let : Algebra (R ⧸ J) K := (Ideal.Quotient.lift J (algebraMap R K) hJK).toAlgebra
+  have : IsScalarTower R (R ⧸ J) K := IsScalarTower.of_algebraMap_eq'
     (RingHom.ext fun a => (Ideal.Quotient.lift_mk J (algebraMap R K) hJK).symm)
 
   have e1 : K ⊗[R] P' ≃ₗ[K] K ⊗[R ⧸ J] P :=
@@ -1506,7 +1491,7 @@ theorem solution
       (LinearEquiv.baseChange (R ⧸ J) K ((R ⧸ J) ⊗[R] P') P iso)
   rw [e1.finrank_eq]
 
-  letI : Algebra S K := ((algebraMap (R ⧸ J) K).comp φ.symm.toRingHom).toAlgebra
+  let : Algebra S K := ((algebraMap (R ⧸ J) K).comp φ.symm.toRingHom).toAlgebra
   have keyeq : ∀ r : R ⧸ J, (algebraMap S K (φ r) : K) = algebraMap (R ⧸ J) K r := fun r => by
     show algebraMap (R ⧸ J) K (φ.symm (φ r)) = _; rw [φ.symm_apply_apply]
 
@@ -1622,35 +1607,35 @@ theorem solution
   obtain ⟨J0, J1, J01, hJ0, hJ1, hJ01, φ0, φ1, φ01, hφρ0, hφρ1, hψ0, hψ1, hψ01⟩ := hCQ 𝒱 c I hI
   obtain ⟨hproj0, hfin0, hrk0, hproj1, hfin1, hrk1, hproj01, hfin01, hrk01⟩ :=
     hSF 𝒱BI cBI M.L M.isInvertible
-  haveI := hproj0; haveI := hfin0; haveI := hproj1; haveI := hfin1
-  haveI := hproj01; haveI := hfin01
+  have := hproj0; have := hfin0; have := hproj1; have := hfin1
+  have := hproj01; have := hfin01
   set A0B := (𝒱B.cover cB).A0
   set A1B := (𝒱B.cover cB).A1
   set A01B := (𝒱B.cover cB).A01
   set P0 := (𝒱BI.sectionsOf cBI M.L).M0
   set P1 := (𝒱BI.sectionsOf cBI M.L).M1
 
-  letI : Module (A0B ⧸ J0) P0 := Module.compHom P0 φ0.toRingHom
-  letI : Module (A1B ⧸ J1) P1 := Module.compHom P1 φ1.toRingHom
-  haveI : RingHomInvPair (RingEquiv.toRingHom φ0.symm) (RingEquiv.toRingHom φ0) :=
+  let : Module (A0B ⧸ J0) P0 := Module.compHom P0 φ0.toRingHom
+  let : Module (A1B ⧸ J1) P1 := Module.compHom P1 φ1.toRingHom
+  have : RingHomInvPair (RingEquiv.toRingHom φ0.symm) (RingEquiv.toRingHom φ0) :=
     ⟨RingHom.ext φ0.apply_symm_apply, RingHom.ext φ0.symm_apply_apply⟩
-  haveI : RingHomInvPair (RingEquiv.toRingHom φ0) (RingEquiv.toRingHom φ0.symm) :=
+  have : RingHomInvPair (RingEquiv.toRingHom φ0) (RingEquiv.toRingHom φ0.symm) :=
     ⟨RingHom.ext φ0.symm_apply_apply, RingHom.ext φ0.apply_symm_apply⟩
-  haveI : RingHomInvPair (RingEquiv.toRingHom φ1.symm) (RingEquiv.toRingHom φ1) :=
+  have : RingHomInvPair (RingEquiv.toRingHom φ1.symm) (RingEquiv.toRingHom φ1) :=
     ⟨RingHom.ext φ1.apply_symm_apply, RingHom.ext φ1.symm_apply_apply⟩
-  haveI : RingHomInvPair (RingEquiv.toRingHom φ1) (RingEquiv.toRingHom φ1.symm) :=
+  have : RingHomInvPair (RingEquiv.toRingHom φ1) (RingEquiv.toRingHom φ1.symm) :=
     ⟨RingHom.ext φ1.symm_apply_apply, RingHom.ext φ1.apply_symm_apply⟩
-  haveI : Module.Projective (A0B ⧸ J0) P0 := Module.Projective.of_ringEquiv
+  have : Module.Projective (A0B ⧸ J0) P0 := Module.Projective.of_equiv
     ({ __ := AddEquiv.refl P0
        map_smul' := fun r p => by
          change r • p = φ0 (φ0.symm r) • p; rw [φ0.apply_symm_apply] } :
      P0 ≃ₛₗ[RingEquiv.toRingHom φ0.symm] P0)
-  haveI : Module.Projective (A1B ⧸ J1) P1 := Module.Projective.of_ringEquiv
+  have : Module.Projective (A1B ⧸ J1) P1 := Module.Projective.of_equiv
     ({ __ := AddEquiv.refl P1
        map_smul' := fun r p => by
          change r • p = φ1 (φ1.symm r) • p; rw [φ1.apply_symm_apply] } :
      P1 ≃ₛₗ[RingEquiv.toRingHom φ1.symm] P1)
-  haveI : Module.Finite (A0B ⧸ J0) P0 := by
+  have : Module.Finite (A0B ⧸ J0) P0 := by
     obtain ⟨S, hS⟩ := hfin0.1
     exact ⟨⟨S, Submodule.eq_top_iff'.mpr fun p => by
       have hp : p ∈ Submodule.span (𝒱BI.cover cBI).A0 (S : Set P0) := hS ▸ Submodule.mem_top
@@ -1662,7 +1647,7 @@ theorem solution
         have : (r • x : P0) = (φ0.symm r : A0B ⧸ J0) • x := by
           change r • x = φ0 (φ0.symm r) • x; rw [φ0.apply_symm_apply]
         exact this ▸ Submodule.smul_mem _ _ hx⟩⟩
-  haveI : Module.Finite (A1B ⧸ J1) P1 := by
+  have : Module.Finite (A1B ⧸ J1) P1 := by
     obtain ⟨S, hS⟩ := hfin1.1
     exact ⟨⟨S, Submodule.eq_top_iff'.mpr fun p => by
       have hp : p ∈ Submodule.span (𝒱BI.cover cBI).A1 (S : Set P1) := hS ▸ Submodule.mem_top
@@ -1677,20 +1662,20 @@ theorem solution
 
   obtain ⟨P0', _, _, hproj0', hfin0', ⟨iso0⟩⟩ := hPL (R := A0B) J0 hJ0 P0
   obtain ⟨P1', _, _, hproj1', hfin1', ⟨iso1⟩⟩ := hPL (R := A1B) J1 hJ1 P1
-  haveI := hproj0'; haveI := hfin0'; haveI := hproj1'; haveI := hfin1'
+  have := hproj0'; have := hfin0'; have := hproj1'; have := hfin1'
 
-  letI : Algebra A0B A01B := (𝒱B.cover cB).ρ0.toRingHom.toAlgebra
-  letI : Algebra A1B A01B := (𝒱B.cover cB).ρ1.toRingHom.toAlgebra
-  haveI : Module.Projective A01B (A01B ⊗[A0B] P0') := by
+  let : Algebra A0B A01B := (𝒱B.cover cB).ρ0.toRingHom.toAlgebra
+  let : Algebra A1B A01B := (𝒱B.cover cB).ρ1.toRingHom.toAlgebra
+  have : Module.Projective A01B (A01B ⊗[A0B] P0') := by
     infer_instance
-  haveI : Module.Finite A01B (A01B ⊗[A0B] P0') := by
+  have : Module.Finite A01B (A01B ⊗[A0B] P0') := by
     infer_instance
-  haveI : Module.Projective A01B (A01B ⊗[A1B] P1') := by
+  have : Module.Projective A01B (A01B ⊗[A1B] P1') := by
     infer_instance
-  haveI : Module.Finite A01B (A01B ⊗[A1B] P1') := by
+  have : Module.Finite A01B (A01B ⊗[A1B] P1') := by
     infer_instance
 
-  letI : Module (A01B ⧸ J01) (𝒱BI.sectionsOf cBI M.L).M01 := Module.compHom _ φ01.toRingHom
+  let : Module (A01B ⧸ J01) (𝒱BI.sectionsOf cBI M.L).M01 := Module.compHom _ φ01.toRingHom
   obtain ⟨iso01₀, iso01₁, hiso01₀_r0, hiso01₁_r1⟩ :=
     hN4 c 𝒱 I M.L M.isInvertible J0 J1 J01 φ0 φ1 φ01 hφρ0 hφρ1 P0' P1' iso0 iso1
 
@@ -1721,8 +1706,6 @@ theorem solution
     ((Scheme.Modules.pullback (baseChangeSnd c ι)).obj L') := by
     first
     | exact hL'inv.pullback (baseChangeSnd c ι)
-    | exact Scheme.Modules.IsInvertible.pullback (baseChangeSnd c ι) hL'inv
-    | exact hL'inv.pullback _
   obtain ⟨isoL⟩ : Nonempty
     (((Scheme.Modules.pullback (baseChangeSnd c ι)).obj L') ≅ M.L) :=
     hN5 c 𝒱 I ι hι M.L M.isInvertible J0 J1 J01 φ0 φ1 φ01 hφρ0 hφρ1 hψ0 hψ1 hψ01
@@ -1781,16 +1764,16 @@ theorem solution
     [LocallyOfFiniteType D.toBase] :
     Smooth D.toBase := by
   obtain ⟨𝔉, -⟩ := h𝔉 1
-  haveI : IsLocallyNoetherian (Spec (CommRingCat.of R)) := inferInstance
-  haveI hlfp : LocallyOfFinitePresentation D.toBase := inferInstance
-  haveI : IsAffine (Spec (CommRingCat.of R)) := inferInstance
+  have : IsLocallyNoetherian (Spec (CommRingCat.of R)) := inferInstance
+  have hlfp : LocallyOfFinitePresentation D.toBase := inferInstance
+  have : IsAffine (Spec (CommRingCat.of R)) := inferInstance
   refine HasRingHomProperty.of_source_openCover (P := @Smooth) D.P.affineCover ?_
   intro i
-  haveI : IsAffine (D.P.affineCover.X i) := inferInstance
-  haveI hlfp_i : LocallyOfFinitePresentation (D.P.affineCover.f i ≫ D.toBase) :=
+  have : IsAffine (D.P.affineCover.X i) := inferInstance
+  have hlfp_i : LocallyOfFinitePresentation (D.P.affineCover.f i ≫ D.toBase) :=
     MorphismProperty.IsStableUnderComposition.comp_mem _ _ inferInstance hlfp
   set φ := ((D.P.affineCover.f i ≫ D.toBase).appTop).hom with hφ
-  letI := φ.toAlgebra
+  let := φ.toAlgebra
   refine { formallySmooth := ?fsm, finitePresentation := ?fp }
   case fp =>
     exact (HasRingHomProperty.iff_of_isAffine (P := @LocallyOfFinitePresentation)).mp hlfp_i
@@ -1798,7 +1781,7 @@ theorem solution
     refine Algebra.FormallySmooth.of_comp_surjective ?_
     intro B _ _ I hI2 ψ
 
-    letI : Algebra R B := RingHom.toAlgebra
+    let : Algebra R B := RingHom.toAlgebra
       ((algebraMap (Γ(Spec (CommRingCat.of R), ⊤)) B).comp
         (Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom)
     have hI_nil : I ≤ _root_.nilradical B := fun a ha =>
@@ -1882,12 +1865,11 @@ theorem solution
         refine IsPullback.of_right ?_ hψ'.symm (IsPullback.of_hasPullback c _)
         simp only [baseChangeSnd, pullback.lift_fst, Category.comp_id]
         convert IsPullback.of_hasPullback c
-          (Spec.map (CommRingCat.ofHom (algebraMap R (B ⧸ I)))) using 2 <;>
-          (try exact ι.2)
+          (Spec.map (CommRingCat.ofHom (algebraMap R (B ⧸ I)))) using 2
       have hpaste : IsPullback (pullback.fst _ _ ≫ baseChangeSnd c ι) (pullback.snd _ s₀)
           (pullback.snd c _) (s₀ ≫ ι.1) :=
         (IsPullback.of_hasPullback _ s₀).paste_horiz hp
-      haveI : IsIso e := by
+      have : IsIso e := by
         have heq : e = hpaste.isoPullback.hom := by
           apply pullback.hom_ext
           · rw [hfst, IsPullback.isoPullback_hom_fst]
@@ -1942,7 +1924,7 @@ theorem solution
         IsOpenImmersion.lift_fac (D.P.affineCover.f i) g'.1 hrange⟩
 
     have hx₀_eq : x₀ = ι.1 ≫ w' := by
-      haveI : Mono (D.P.affineCover.f i) := inferInstance
+      have : Mono (D.P.affineCover.f i) := inferInstance
       rw [← cancel_mono (D.P.affineCover.f i)]
       simp only [Category.assoc, hw', ← hg₀_eq, hg₀_def]
     have hw'_over : w' ≫ (D.P.affineCover.f i ≫ D.toBase) =
@@ -1955,7 +1937,7 @@ theorem solution
       have happ : w'.appTop.hom (φ r) =
           (Spec.map (CommRingCat.ofHom (algebraMap R B))).appTop.hom r := by
         have := congrArg (fun f => (Scheme.Hom.appTop f).hom r) hw'_over
-        simp [Scheme.Hom.comp_appTop, CommRingCat.hom_comp, ← hφ] at this
+        simp [CommRingCat.hom_comp, ← hφ] at this
         exact this
       rw [happ]
       have hnat2 := congrArg (fun g => g.hom r)
@@ -1980,7 +1962,7 @@ theorem solution
 
       have hι_nat := congrArg (fun g => g.hom (w'.appTop.hom a))
         (Scheme.ΓSpecIso_naturality (CommRingCat.ofHom (Ideal.Quotient.mk I)))
-      simp only [hι_def, CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] at hι_nat
+      simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] at hι_nat
       rw [show (↑ι : _ ⟶ _) = Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)) from rfl] at hx₀_app
       rw [← hι_nat, ← hx₀_app]
 

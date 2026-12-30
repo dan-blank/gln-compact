@@ -1,10 +1,7 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.EllipticCurve.FrobeniusEndomorphism
 import Mathlib.LinearAlgebra.Determinant
 import Mathlib.LinearAlgebra.Dimension.Free
 import Mathlib.FieldTheory.Finiteness
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.FrobeniusEndomorphism.KernelDegreeDivisibility
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.FrobeniusEndomorphism.PencilDeterminantVanishingCriterion
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 namespace FermatProofs.S_FrobeniusEndo_trace_det_frob_of_line_of_isotropic
 
 p2m_open "WeierstrassCurve WeierstrassCurve.Affine WeierstrassCurve.Affine.Point FrobeniusEndo FermatProofs.S_FrobeniusEndo_trace_det_frob_of_line_of_isotropic.FrobeniusEndo"
@@ -43,7 +40,7 @@ section RankTwo
 variable {p : ℕ} [Fact p.Prime] {V : Type*} [AddCommGroup V] [Module (ZMod p) V]
 
 theorem finrank_eq_two_of_natCard (hV : Nat.card V = p ^ 2) : Module.finrank (ZMod p) V = 2 := by
-  haveI : Finite V := Nat.finite_of_card_ne_zero (by rw [hV]; exact pow_ne_zero 2 (Fact.out : p.Prime).ne_zero)
+  have : Finite V := Nat.finite_of_card_ne_zero (by rw [hV]; exact pow_ne_zero 2 (Fact.out : p.Prime).ne_zero)
   have h := Module.natCard_eq_pow_finrank (K := ZMod p) (V := V)
   rw [hV, Nat.card_zmod] at h
   exact (Nat.pow_right_injective (Fact.out : p.Prime).two_le h).symm

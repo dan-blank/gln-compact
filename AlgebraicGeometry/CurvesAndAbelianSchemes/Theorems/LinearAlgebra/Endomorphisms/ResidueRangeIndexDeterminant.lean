@@ -223,12 +223,12 @@ theorem main (f : M →ₗ[R] M) (hf : Function.Injective f)
         Matrix.diagonal_apply]
       by_cases h : j = i
       · subst h; simp
-      · rw [if_neg h, if_neg (Ne.symm h), smul_zero]
+      · rw [ite_eq_right h, ite_eq_right (Ne.symm h), smul_zero]
     have hcomp : LinearMap.toMatrix b b f = LinearMap.toMatrix b' b LinearMap.id * LinearMap.toMatrix b b' f := by
       rw [← LinearMap.toMatrix_comp b b' b LinearMap.id f, LinearMap.id_comp]
     have hunitP : IsUnit (LinearMap.toMatrix b' b (LinearMap.id : M →ₗ[R] M)).det := by
       rw [LinearMap.toMatrix_id_eq_basis_toMatrix]
-      haveI := Module.Basis.invertibleToMatrix b b'
+      have := Module.Basis.invertibleToMatrix b b'
       exact (Matrix.isUnit_det_of_invertible _)
     obtain ⟨u, hu⟩ := hunitP
     rw [← LinearMap.det_toMatrix b, hcomp, Matrix.det_mul, hdiag, Matrix.det_diagonal, ← hu]

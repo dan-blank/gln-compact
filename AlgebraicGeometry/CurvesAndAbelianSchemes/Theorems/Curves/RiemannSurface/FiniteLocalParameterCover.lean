@@ -1,5 +1,3 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.DivisorClassGroup
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.IsCurveOver
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.PlaceEvaluation
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
@@ -89,8 +87,8 @@ theorem residue_eq_zero_of_ord_pos (v : Place K F) {f : F} (hf : f ∈ v.toValua
 
 theorem isRational_of_isCurveOver [IsAlgClosed K] [IsCurveOver K F] (v : Place K F) :
     v.IsRational := by
-  haveI : Module.Finite K v.ResidueField := IsCurveOver.finiteResidue v
-  haveI : Algebra.IsIntegral K v.ResidueField := Algebra.IsIntegral.of_finite K v.ResidueField
+  have : Module.Finite K v.ResidueField := IsCurveOver.finiteResidue v
+  have : Algebra.IsIntegral K v.ResidueField := Algebra.IsIntegral.of_finite K v.ResidueField
   exact (IsAlgClosed.algebraMap_bijective_of_isIntegral (k := K) (K := v.ResidueField)).2
 
 theorem evalAt_algebraMap (v : Place K F) (c : K) : v.evalAt (algebraMap K F c) = c := by
@@ -357,7 +355,7 @@ theorem exists_finset_preimages_of_meromorphicOrderAt_eq {G : ℂ → ℂ} (hG :
   set B : Finset ℂ := (nthRoots e a).toFinset with hB_def
   have hBcard : B.card = e := by
     rw [hB_def, Multiset.toFinset_card_of_nodup (hζ.nthRoots_nodup ha0), hζ.card_nthRoots,
-      if_pos (IsAlgClosed.exists_pow_nat_eq a he)]
+      ite_eq_left (IsAlgClosed.exists_pow_nat_eq a he)]
   have hBmem : ∀ b ∈ B, b ^ e = a := by
     intro b hb
     rw [hB_def, Multiset.mem_toFinset, mem_nthRoots he] at hb
@@ -757,29 +755,29 @@ theorem exists_finset_cover :
     intro w x hx
     rcases Finset.mem_union.mp hx with hx | hx
     · by_cases hw : w ∈ Ti
-      · rw [if_pos hw, Finset.mem_singleton] at hx
+      · rw [ite_eq_left hw, Finset.mem_singleton] at hx
         rw [hx]; exact hδi w hw
-      · rw [if_neg hw] at hx; exact absurd hx (Finset.notMem_empty _)
+      · rw [ite_eq_right hw] at hx; exact absurd hx (Finset.notMem_empty _)
     · obtain ⟨c, hc, rfl⟩ := Finset.mem_image.mp hx
       exact hδ c w (Finset.mem_filter.mp hc).2
   set r : Place ℂ F → ℝ := fun w => if h : (A w).Nonempty then (A w).max' h else 0 with hr_def
   have hr_le : ∀ w x, x ∈ A w → x ≤ r w := by
     intro w x hx
     have hne : (A w).Nonempty := ⟨x, hx⟩
-    simp only [hr_def, dif_pos hne]
+    simp only [hr_def, dite_eq_left hne]
     exact Finset.le_max' _ _ hx
   have hr : ∀ v ∈ S, 0 ≤ r v ∧ r v < P.ρ v := by
     intro v _
     by_cases h : (A v).Nonempty
-    · simp only [hr_def, dif_pos h]
+    · simp only [hr_def, dite_eq_left h]
       have hm := hA v _ (Finset.max'_mem _ h)
       exact ⟨hm.1.le, hm.2⟩
-    · simp only [hr_def, dif_neg h]
+    · simp only [hr_def, dite_eq_right h]
       exact ⟨le_rfl, P.hρ v⟩
   have hAi : ∀ v ∈ Ti, δi v ∈ A v := by
     intro v hv
     simp only [hA_def]
-    exact Finset.mem_union_left _ (by rw [if_pos hv]; exact Finset.mem_singleton_self _)
+    exact Finset.mem_union_left _ (by rw [ite_eq_left hv]; exact Finset.mem_singleton_self _)
   have hAc : ∀ c ∈ C, ∀ v ∈ T c, δ c v ∈ A v := by
     intro c hc v hv
     simp only [hA_def]

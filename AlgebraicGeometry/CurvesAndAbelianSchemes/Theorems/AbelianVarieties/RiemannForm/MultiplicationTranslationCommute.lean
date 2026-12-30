@@ -1,4 +1,3 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RiemannForm
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
@@ -22,7 +21,7 @@ theorem constPt_eq (x : Pt f) : constPt f x = GoodReductionJacobian.schemeHomOve
 
 theorem nsmul_eq_pow {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of k)) (n : ℕ) (x : SchemeHomOver t f) :
     L.nsmul t n x = @HPow.hPow _ _ _ (@instHPow _ _ (L.pointGroup t).toMonoid.toPow) x n := by
-  letI := L.pointGroup t
+  let := L.pointGroup t
   induction n with
   | zero => rfl
   | succ n ih => rw [RelativeGroupLaw.nsmul_succ, ih, pow_succ]; rfl
@@ -41,9 +40,9 @@ theorem solution
     L.schemeNsmul (n * m) = L.schemeNsmul m ≫ L.schemeNsmul n ∧
     translation f L (RelativeGroupLaw.AlgPoints.toPoint P) ≫ L.schemeNsmul m =
       L.schemeNsmul m ≫ translation f L (RelativeGroupLaw.AlgPoints.toPoint (m • P)) := by
-  letI : Group (SchemeHomOver f f) := L.pointGroup f
+  let : Group (SchemeHomOver f f) := L.pointGroup f
   have hcomm : ∀ x y : SchemeHomOver f f, x * y = y * x := fun x y => hc.mul_comm f x y
-  letI : CommGroup (SchemeHomOver f f) := { (L.pointGroup f) with mul_comm := hcomm }
+  let : CommGroup (SchemeHomOver f f) := { (L.pointGroup f) with mul_comm := hcomm }
   have hpow : ∀ (j : ℕ) (x : SchemeHomOver f f), L.nsmul f j x = x ^ j := fun j x => nsmul_eq_pow f L f j x
   constructor
   ·

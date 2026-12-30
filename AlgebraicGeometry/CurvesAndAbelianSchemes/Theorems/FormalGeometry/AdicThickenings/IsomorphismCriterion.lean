@@ -31,8 +31,8 @@ theorem exists_away_map_bijective {R C D : Type u} [CommRing R] [CommRing C] [Co
     ∃ s : C, s ∉ 𝔮 ∧ ∀ (Cₛ Dₛ : Type u) [CommRing Cₛ] [CommRing Dₛ] [Algebra C Cₛ] [Algebra D Dₛ]
       [IsLocalization.Away s Cₛ] [IsLocalization.Away (φ s) Dₛ],
       Function.Bijective (IsLocalization.Away.map Cₛ Dₛ φ s) := by
-  letI : Algebra C D := φ.toAlgebra
-  haveI : Module.Finite C D := hφ
+  let : Algebra C D := φ.toAlgebra
+  have : Module.Finite C D := hφ
   have hφalg : algebraMap C D = φ := rfl
   set J : Ideal C := I.map (algebraMap R C) with hJ
 
@@ -426,7 +426,7 @@ theorem quotientMap_bijective_of_isIso_thickening (n : ℕ) [IsIso (ψn n)] (U :
   have hleW : (ψn n) ⁻¹ᵁ UX ≤ (adicThickeningι (ψ ≫ f) I n) ⁻¹ᵁ (ψ ⁻¹ᵁ U) := by rw [hW]; exact inf_le_left
   obtain ⟨hsΓ, hkΓ⟩ := AdicThickeningSections.thickening_appLE_surjective_and_ker I (ψ ≫ f) n (ψ ⁻¹ᵁ U) hV ((ψn n) ⁻¹ᵁ UX) hW hleW
 
-  haveI : IsIso ((ψn n).app UX) := Scheme.Hom.isIso_app (ψn n) UX (fun x _ =>
+  have : IsIso ((ψn n).app UX) := Scheme.Hom.isIso_app (ψn n) UX (fun x _ =>
     ⟨(inv (ψn n)) x, by rw [← Scheme.Hom.comp_apply, IsIso.inv_hom_id]; rfl⟩)
   have hβ : Function.Bijective ((ψn n).appLE UX ((ψn n) ⁻¹ᵁ UX) le_rfl).hom := by
     rw [← Scheme.Hom.app_eq_appLE]
@@ -529,11 +529,11 @@ theorem isIso_morphismRestrict_basicOpen {Γ X : Scheme.{u}} (ψ : Γ ⟶ X) (U 
       Function.Bijective (IsLocalization.Away.map Γ(X, X.basicOpen s)
         Γ(Γ, Γ.basicOpen (ψ.app U s)) (ψ.app U).hom s)) :
     IsIso (ψ ∣_ X.basicOpen s) := by
-  haveI := hU.isLocalization_basicOpen s
-  haveI := hV.isLocalization_basicOpen (ψ.app U s)
+  have := hU.isLocalization_basicOpen s
+  have := hV.isLocalization_basicOpen (ψ.app U s)
   have happ : IsIso (ψ.app (X.basicOpen s)) := by
     rw [IsAffineOpen.app_basicOpen_eq_away_map ψ hU hV s]
-    haveI : IsIso (CommRingCat.ofHom (IsLocalization.Away.map Γ(X, X.basicOpen s)
+    have : IsIso (CommRingCat.ofHom (IsLocalization.Away.map Γ(X, X.basicOpen s)
         Γ(Γ, Γ.basicOpen (ψ.app U s)) (ψ.app U).hom s)) :=
       (ConcreteCategory.isIso_iff_bijective _).mpr h
     refine IsIso.comp_isIso' inferInstance ?_
@@ -547,9 +547,9 @@ theorem isIso_morphismRestrict_basicOpen {Γ X : Scheme.{u}} (ψ : Γ ⟶ X) (U 
     rw [← Scheme.Hom.app_eq_appLE]
     infer_instance
   have h2 := Scheme.Opens.toSpecΓ_SpecMap_appLE ψ (X.basicOpen s) (ψ ⁻¹ᵁ X.basicOpen s) le_rfl
-  haveI : IsIso (X.basicOpen s).toSpecΓ := by
+  have : IsIso (X.basicOpen s).toSpecΓ := by
     rw [← hUs.isoSpec_hom]; infer_instance
-  haveI : IsIso (ψ ⁻¹ᵁ X.basicOpen s).toSpecΓ := by
+  have : IsIso (ψ ⁻¹ᵁ X.basicOpen s).toSpecΓ := by
     rw [← hVs.isoSpec_hom]; infer_instance
   have h3 : IsIso (ψ.resLE (X.basicOpen s) (ψ ⁻¹ᵁ X.basicOpen s) le_rfl ≫ (X.basicOpen s).toSpecΓ) := by
     rw [← h2]; infer_instance
@@ -580,15 +580,15 @@ theorem isIso_main
     (hψn' : ∀ n : ℕ, ψn n ≫ adicThickeningToBase f I n = adicThickeningToBase γ I n)
     (hiso : ∀ n : ℕ, IsIso (ψn n)) :
     IsIso ψ := by
-  haveI := hιΓ
-  haveI := hιX
-  haveI : IsProper γ := by rw [← hιΓγ]; infer_instance
-  haveI : IsProper f := by rw [← hιXf]; infer_instance
-  haveI : IsProper ψ := by
+  have := hιΓ
+  have := hιX
+  have : IsProper γ := by rw [← hιΓγ]; infer_instance
+  have : IsProper f := by rw [← hιXf]; infer_instance
+  have : IsProper ψ := by
     have : IsProper (ψ ≫ f) := by rw [hψ]; infer_instance
     exact IsProper.of_comp ψ f
-  haveI : ∀ n, IsIso (ψn n) := hiso
-  haveI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+  have : ∀ n, IsIso (ψn n) := hiso
+  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
 
   have hqf : LocallyQuasiFinite ψ := by
     rw [← Scheme.Hom.quasiFiniteLocus_eq_top_iff]
@@ -604,7 +604,7 @@ theorem isIso_main
       rw [hy'] at this
       exact (Set.mem_singleton_iff.mp this).symm
     exact quasiFiniteAt_of_preimage_singleton ψ y (hyy ▸ hy')
-  haveI : IsFinite ψ := IsFinite.of_isProper_of_locallyQuasiFinite ψ
+  have : IsFinite ψ := IsFinite.of_isProper_of_locallyQuasiFinite ψ
 
   have hloc : ∀ x : X, I ≤ (f.base x).asIdeal → ∃ V : X.Opens, x ∈ V ∧ IsIso (ψ ∣_ V) := by
     intro x hx
@@ -614,9 +614,9 @@ theorem isIso_main
     let ρ : CommRingCat.of R ⟶ Γ(X, U) := (Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫ f.appLE ⊤ U le_top
     let φ : Γ(X, U) ⟶ Γ(Γ, ψ ⁻¹ᵁ U) := ψ.app U
     have hφ : ψ.appLE U (ψ ⁻¹ᵁ U) le_rfl = φ := (Scheme.Hom.app_eq_appLE ψ).symm
-    letI : Algebra R Γ(X, U) := ρ.hom.toAlgebra
+    let : Algebra R Γ(X, U) := ρ.hom.toAlgebra
     have hρ : algebraMap R Γ(X, U) = ρ.hom := rfl
-    haveI : IsNoetherianRing Γ(X, U) := IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
+    have : IsNoetherianRing Γ(X, U) := IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
     have hbij : ∀ n : ℕ, Function.Bijective (Ideal.quotientMap (((I ^ (n + 1)).map ρ.hom).map φ.hom) φ.hom
         Ideal.le_comap_map) := fun n => by
       have := AdicThickeningIsoFibre.quotientMap_bijective_of_isIso_thickening I γ f ψ hψ ψn hψn hψn' n U hU hV
@@ -648,8 +648,8 @@ theorem isIso_main
       exists_away_map_bijective φ.hom (AdicThickeningIsoLocal.finite_app ψ U hU) I hinj hsurj 𝔮 h𝔮
     refine ⟨X.basicOpen s, (AdicThickeningIsoLocal.mem_basicOpen_iff_not_mem_primeIdealOf U hU x hxU s).mpr hs𝔮,
       AdicThickeningIsoLocal.isIso_morphismRestrict_basicOpen ψ U hU hV s ?_⟩
-    haveI := hU.isLocalization_basicOpen s
-    haveI := hV.isLocalization_basicOpen (ψ.app U s)
+    have := hU.isLocalization_basicOpen s
+    have := hV.isLocalization_basicOpen (ψ.app U s)
     exact hs Γ(X, X.basicOpen s) Γ(Γ, Γ.basicOpen (ψ.app U s))
 
   let W : X.Opens := ⨆ V : {V : X.Opens // IsIso (ψ ∣_ V)}, V.1

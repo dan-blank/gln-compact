@@ -1,6 +1,4 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Normalization.HartogsExtensionToAffine
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_RationalMap_exists_specializes_ringKrullDim_le_one_of_not_mem_domain
 set_option maxHeartbeats 1600000
@@ -19,7 +17,7 @@ namespace C4
 
 theorem ringKrullDim_stalk_eq_height {X : Scheme.{u}} {U : X.Opens} (hU : IsAffineOpen U) (a : U) :
     ringKrullDim (X.presheaf.stalk (a : X)) = (hU.primeIdealOf a).asIdeal.height := by
-  haveI := hU.isLocalization_stalk a
+  have := hU.isLocalization_stalk a
   exact IsLocalization.AtPrime.ringKrullDim_eq_height (hU.primeIdealOf a).asIdeal (X.presheaf.stalk (a : X))
 
 theorem ringKrullDim_stalk_le_of_specializes {X : Scheme.{u}} {U : X.Opens} (hU : IsAffineOpen U)
@@ -45,7 +43,7 @@ theorem main
   obtain ⟨U, hU, hxU, -⟩ := (TopologicalSpace.Opens.isBasis_iff_nbhd.mp X.isBasis_affineOpens)
     (show x ∈ (⊤ : X.Opens) from trivial)
   have hU' : IsAffineOpen U := hU
-  haveI : IsNoetherianRing Γ(X, U) := IsLocallyNoetherian.component_noetherian ⟨U, hU'⟩
+  have : IsNoetherianRing Γ(X, U) := IsLocallyNoetherian.component_noetherian ⟨U, hU'⟩
 
   set E' : Set (PrimeSpectrum Γ(X, U)) := ⇑hU'.fromSpec ⁻¹' ((u.domain : Set X)ᶜ) with hE'
   have hE'cl : IsClosed E' := (u.domain.isOpen.isClosed_compl).preimage hU'.fromSpec.continuous
@@ -77,7 +75,7 @@ theorem main
   by_contra hdim
 
   set S : Set (Ideal Γ(X, U)) := I.minimalPrimes \ {q} with hS
-  have hSfin : S.Finite := (Ideal.finite_minimalPrimes_of_isNoetherianRing Γ(X, U) I).subset Set.diff_subset
+  have hSfin : S.Finite := (Ideal.finite_minimalPrimes_of_isNoetherianRing Γ(X, U) I).subset Set.sdiff_subset
   set C : Set (PrimeSpectrum Γ(X, U)) := ⋃ q' ∈ S, PrimeSpectrum.zeroLocus (q' : Set Γ(X, U)) with hCdef
   have hC : IsClosed C := hSfin.isClosed_biUnion fun q' _ => PrimeSpectrum.isClosed_zeroLocus _
   set N' : (Spec Γ(X, U)).Opens := ⟨Cᶜ, hC.isOpen_compl⟩ with hN'
@@ -106,7 +104,7 @@ theorem main
 
   have hT : ∀ y : (N : Scheme.{u}), IsDomain ((N : Scheme.{u}).presheaf.stalk y) ∧
       IsIntegrallyClosed ((N : Scheme.{u}).presheaf.stalk y) := fun y => by
-    haveI := hX y.1
+    have := hX y.1
     exact ⟨(N.stalkIso y).commRingCatIsoToRingEquiv.toMulEquiv.isDomain,
       IsIntegrallyClosed.of_equiv (N.stalkIso y).commRingCatIsoToRingEquiv.symm⟩
   set V : (N : Scheme.{u}).Opens := N.ι ⁻¹ᵁ u.domain with hVdef

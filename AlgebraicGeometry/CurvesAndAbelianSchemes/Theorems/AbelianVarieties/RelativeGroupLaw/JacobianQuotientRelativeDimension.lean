@@ -1,6 +1,4 @@
-import Mathlib
 import ForMathlib.Compatibility.Declarations
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.DescentAlongSmoothSurjective
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawKernel
@@ -21,7 +19,7 @@ namespace RelDimSub
 theorem rank_baseChange_eq {A : Type u} (B : Type u) [CommRing A] [CommRing B] [Algebra A B]
     [Nontrivial B] (N : Type u) [AddCommGroup N] [Module A N] [Module.Free A N] :
     Module.rank B (B ⊗[A] N) = Module.rank A N := by
-  haveI : Nontrivial A := (algebraMap A B).domain_nontrivial
+  have : Nontrivial A := (algebraMap A B).domain_nontrivial
   let b := Module.Free.chooseBasis A N
   let b' := Algebra.TensorProduct.basis B b
   rw [← b.mk_eq_rank'', ← b'.mk_eq_rank'']
@@ -43,7 +41,7 @@ theorem exists_kaehler_equiv_prod (R S C : Type u) [CommRing R] [CommRing S] [Co
     rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
     intro x hx
     obtain ⟨y, rfl⟩ := (Algebra.H1Cotangent.exact_δ_mapBaseChange R S C x).mp hx
-    haveI : Subsingleton (Algebra.H1Cotangent S C) := Algebra.FormallySmooth.subsingleton_h1Cotangent
+    have : Subsingleton (Algebra.H1Cotangent S C) := Algebra.FormallySmooth.subsingleton_h1Cotangent
     rw [Subsingleton.elim y 0, map_zero]
   have hsurj : Function.Surjective (KaehlerDifferential.map R S C C) := KaehlerDifferential.map_surjective R S C
   obtain ⟨l, hl⟩ := Module.projective_lifting_property (KaehlerDifferential.map R S C C) LinearMap.id hsurj
@@ -78,19 +76,19 @@ theorem rank_kaehler_eq_sub {R S T : Type u} [CommRing R] [CommRing S] [CommRing
     have := hPa t' ht'
     rwa [← IsScalarTower.algebraMap_eq (R := R) (S := T) (A := Ta),
       RingHom.isStandardSmoothOfRelativeDimension_algebraMap] at this
-  haveI : Algebra.IsStandardSmooth S Tb := hTb.isStandardSmooth
-  haveI : Algebra.IsStandardSmooth R Ta := hTa.isStandardSmooth
+  have : Algebra.IsStandardSmooth S Tb := hTb.isStandardSmooth
+  have : Algebra.IsStandardSmooth R Ta := hTa.isStandardSmooth
 
   have hCt : IsUnit (algebraMap T C t) := IsLocalization.map_units C (⟨t, ht𝔪⟩ : 𝔪.primeCompl)
   have hCt' : IsUnit (algebraMap T C t') := IsLocalization.map_units C (⟨t', ht'𝔪⟩ : 𝔪.primeCompl)
-  letI : Algebra Tb C := (IsLocalization.Away.lift t hCt).toAlgebra
-  haveI : IsScalarTower T Tb C := IsScalarTower.of_algebraMap_eq fun x =>
+  let : Algebra Tb C := (IsLocalization.Away.lift t hCt).toAlgebra
+  have : IsScalarTower T Tb C := IsScalarTower.of_algebraMap_eq fun x =>
     (IsLocalization.Away.lift_eq t hCt x).symm
-  letI : Algebra Ta C := (IsLocalization.Away.lift t' hCt').toAlgebra
-  haveI : IsScalarTower T Ta C := IsScalarTower.of_algebraMap_eq fun x =>
+  let : Algebra Ta C := (IsLocalization.Away.lift t' hCt').toAlgebra
+  have : IsScalarTower T Ta C := IsScalarTower.of_algebraMap_eq fun x =>
     (IsLocalization.Away.lift_eq t' hCt' x).symm
-  haveI : Nontrivial Tb := (algebraMap Tb C).domain_nontrivial
-  haveI : Nontrivial Ta := (algebraMap Ta C).domain_nontrivial
+  have : Nontrivial Tb := (algebraMap Tb C).domain_nontrivial
+  have : Nontrivial Ta := (algebraMap Ta C).domain_nontrivial
 
   have hTS : Algebra.Smooth S T := by
     rw [← RingHom.smooth_algebraMap, RingHom.smooth_iff_locally_isStandardSmooth]
@@ -98,9 +96,9 @@ theorem rank_kaehler_eq_sub {R S T : Type u} [CommRing R] [CommRing S] [CommRing
       (fun {R' S' : Type u} [CommRing R'] [CommRing S'] (f : R' →+* S')
         (hf : RingHom.IsStandardSmoothOfRelativeDimension b f) =>
         RingHom.IsStandardSmoothOfRelativeDimension.isStandardSmooth b f hf) ⟨sb, hsb, hPb⟩
-  haveI : Algebra.FormallySmooth S T := hTS.formallySmooth
-  haveI : Algebra.FormallySmooth T C := Algebra.FormallySmooth.of_isLocalization 𝔪.primeCompl
-  haveI : Algebra.FormallySmooth S C := Algebra.FormallySmooth.comp S T C
+  have : Algebra.FormallySmooth S T := hTS.formallySmooth
+  have : Algebra.FormallySmooth T C := Algebra.FormallySmooth.of_isLocalization 𝔪.primeCompl
+  have : Algebra.FormallySmooth S C := Algebra.FormallySmooth.comp S T C
 
   have eb : Ω[C⁄S] ≃ₗ[C] C ⊗[Tb] Ω[Tb⁄S] :=
     omegaLocEquiv (R := S) C 𝔪.primeCompl
@@ -112,8 +110,8 @@ theorem rank_kaehler_eq_sub {R S T : Type u} [CommRing R] [CommRing S] [CommRing
       ≪≫ₗ (TensorProduct.AlgebraTensorModule.cancelBaseChange T Ta C C Ω[T⁄R]).symm
       ≪≫ₗ TensorProduct.AlgebraTensorModule.congr (LinearEquiv.refl C C)
             (omegaLocEquiv (R := R) Ta (Submonoid.powers t')).symm
-  haveI : Module.Free C Ω[C⁄S] := Module.Free.of_equiv eb.symm
-  haveI : Module.Projective C Ω[C⁄S] := Module.Projective.of_free
+  have : Module.Free C Ω[C⁄S] := Module.Free.of_equiv eb.symm
+  have : Module.Projective C Ω[C⁄S] := Module.Projective.of_free
   obtain ⟨e⟩ := exists_kaehler_equiv_prod R S C
 
   have hrb : Module.rank C Ω[C⁄S] = b := by
@@ -160,14 +158,14 @@ theorem solution
       rw [← CommRingCat.hom_comp, Scheme.Hom.appLE_comp_appLE]
       exact HasRingHomProperty.appLE (P := @SmoothOfRelativeDimension a) (f ≫ g) inferInstance ⟨U, hU⟩ ⟨W, hW⟩ _
 
-    haveI : Nontrivial Γ(X, W) := (X.presheaf.germ W x hxW).hom.domain_nontrivial
-    haveI : Nontrivial Γ(Y, V) := (Y.presheaf.germ V y hy).hom.domain_nontrivial
+    have : Nontrivial Γ(X, W) := (X.presheaf.germ W x hxW).hom.domain_nontrivial
+    have : Nontrivial Γ(Y, V) := (Y.presheaf.germ V y hy).hom.domain_nontrivial
 
-    letI algRS : Algebra Γ(Z, U) Γ(Y, V) := (g.appLE U V e).hom.toAlgebra
-    letI algST : Algebra Γ(Y, V) Γ(X, W) := (f.appLE V W hWV).hom.toAlgebra
-    letI algRT : Algebra Γ(Z, U) Γ(X, W) := ((f.appLE V W hWV).hom.comp (g.appLE U V e).hom).toAlgebra
-    haveI : IsScalarTower Γ(Z, U) Γ(Y, V) Γ(X, W) := IsScalarTower.of_algebraMap_eq fun _ => rfl
-    haveI : Algebra.IsStandardSmooth Γ(Z, U) Γ(Y, V) := hstd
+    let algRS : Algebra Γ(Z, U) Γ(Y, V) := (g.appLE U V e).hom.toAlgebra
+    let algST : Algebra Γ(Y, V) Γ(X, W) := (f.appLE V W hWV).hom.toAlgebra
+    let algRT : Algebra Γ(Z, U) Γ(X, W) := ((f.appLE V W hWV).hom.comp (g.appLE U V e).hom).toAlgebra
+    have : IsScalarTower Γ(Z, U) Γ(Y, V) Γ(X, W) := IsScalarTower.of_algebraMap_eq fun _ => rfl
+    have : Algebra.IsStandardSmooth Γ(Z, U) Γ(Y, V) := hstd
     obtain ⟨hr, hle⟩ := RelDimSub.rank_kaehler_eq_sub (R := Γ(Z, U)) (S := Γ(Y, V)) (T := Γ(X, W)) a b hb ha
     exact ⟨(Algebra.IsStandardSmoothOfRelativeDimension.iff_of_isStandardSmooth (a - b)).mpr hr, hle⟩
   obtain ⟨x₀⟩ := ‹Nonempty X›
@@ -206,9 +204,9 @@ theorem solution
     {k : Type u} [Field k] {G Q : Scheme.{u}} [Nonempty G] (fQ : Q ⟶ Spec (CommRingCat.of k)) (q : G ⟶ Q)
     (g h : ℕ) [SmoothOfRelativeDimension g (q ≫ fQ)] [SmoothOfRelativeDimension h q] [Surjective q]
     [QuasiCompact q] : SmoothOfRelativeDimension (g - h) fQ ∧ h ≤ g := by
-  haveI : Smooth q := SmoothOfRelativeDimension.smooth h q
-  haveI : Smooth (q ≫ fQ) := SmoothOfRelativeDimension.smooth g (q ≫ fQ)
-  haveI : Smooth fQ := AlgebraicGeometry.Smooth.of_comp_of_smooth_of_surjective q fQ
+  have : Smooth q := SmoothOfRelativeDimension.smooth h q
+  have : Smooth (q ≫ fQ) := SmoothOfRelativeDimension.smooth g (q ≫ fQ)
+  have : Smooth fQ := AlgebraicGeometry.Smooth.of_comp_of_smooth_of_surjective q fQ
   exact AlgebraicGeometry.SmoothOfRelativeDimension.of_comp_of_smoothOfRelativeDimension_of_surjective q fQ g h
 
 end S_AlgebraicGeometry_SmoothOfRelativeDimension_of_comp_of_surjective_of_field
@@ -245,17 +243,17 @@ theorem solution
     (hR : IsPullback (CategoryTheory.Limits.pullback.snd (i ≫ f) f) (L.action i) q q) :
     SmoothOfRelativeDimension h q ∧ SmoothOfRelativeDimension (g - h) fQ ∧ h ≤ g := by
 
-  haveI : MorphismProperty.IsStableUnderBaseChange (@SmoothOfRelativeDimension h) :=
+  have : MorphismProperty.IsStableUnderBaseChange (@SmoothOfRelativeDimension h) :=
     smoothOfRelativeDimension_isStableUnderBaseChange h
-  haveI h1 : SmoothOfRelativeDimension h (pullback.snd (i ≫ f) f) :=
+  have h1 : SmoothOfRelativeDimension h (pullback.snd (i ≫ f) f) :=
     MorphismProperty.pullback_snd (P := @SmoothOfRelativeDimension h) _ _ inferInstance
 
   have hq' : SmoothOfRelativeDimension h q :=
     AlgebraicGeometry.SmoothOfRelativeDimension.of_isPullback_of_flat_of_surjective h hR
 
-  haveI : Nonempty G := Nonempty.map i.base inferInstance
-  haveI : SmoothOfRelativeDimension g (q ≫ fQ) := by rw [hq]; infer_instance
-  haveI := hq'
+  have : Nonempty G := Nonempty.map i.base inferInstance
+  have : SmoothOfRelativeDimension g (q ≫ fQ) := by rw [hq]; infer_instance
+  have := hq'
   obtain ⟨hQ, hle⟩ := AlgebraicGeometry.SmoothOfRelativeDimension.of_comp_of_surjective_of_field fQ q g h
   exact ⟨hq', hQ, hle⟩
 

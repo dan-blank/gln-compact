@@ -303,9 +303,9 @@ theorem range_SpecMap_awayMap (i k : Fin (n + 1)) :
         (rfl : (X i * X k : MvPolynomial (Fin (n+1)) R) = X i * X k)))).base
       = (PrimeSpectrum.basicOpen (ProjSpace.ratio R n i k)
           : Set (PrimeSpectrum (Away 𝒜ˣ (X i)))) := by
-  letI := (HomogeneousLocalization.awayMap 𝒜ˣ (ProjSpace.X_mem_one R n k)
+  let := (HomogeneousLocalization.awayMap 𝒜ˣ (ProjSpace.X_mem_one R n k)
     (rfl : (X i * X k : MvPolynomial (Fin (n+1)) R) = X i * X k)).toAlgebra
-  letI := HomogeneousLocalization.Away.isLocalization_mul
+  let := HomogeneousLocalization.Away.isLocalization_mul
     (ProjSpace.X_mem_one R n i) (ProjSpace.X_mem_one R n k) rfl one_ne_zero
   rw [← isLocElem_ratio R n i k]
   exact PrimeSpectrum.localization_away_comap_range _ _
@@ -450,7 +450,7 @@ theorem chartMap_compatible_on_overlap (ij kl : Fin (n + 1) × Fin (p + 1)) :
       = (rfl : (_ : MvPolynomial (Fin (p+1)) R) = X j * X l).trans (mul_comm _ _) from rfl]
     rw [Category.assoc, Proj.pullbackAwayιIso_hom_SpecMap_awayMap_right, pullback.lift_snd]
 
-  haveI hoi : IsOpenImmersion (Spec.map (CommRingCat.ofHom (HomogeneousLocalization.awayMap 𝒜ᶻ
+  have hoi : IsOpenImmersion (Spec.map (CommRingCat.ofHom (HomogeneousLocalization.awayMap 𝒜ᶻ
       (ProjSpace.X_mem_one R N (idx n p (k, l)))
       (rfl : (X (idx n p (i, j)) * X (idx n p (k, l))
         : MvPolynomial (Fin (N+1)) R) = _)))) := by
@@ -801,8 +801,8 @@ theorem exists_isClosedImmersion_projSpace_pullback_of_isClosedImmersion
     (hιY : IsClosedImmersion ιY) (hιYg : ιY ≫ ProjSpace.π R M = g) :
     ∃ (K : ℕ) (ι : pullback f g ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (K + 1)) R)),
       K + 1 = (N + 1) * (M + 1) ∧ IsClosedImmersion ι ∧ ι ≫ ProjSpace.π R K = pullback.fst f g ≫ f := by
-  haveI := hιX
-  haveI := hιY
+  have := hιX
+  have := hιY
   have hm : IsClosedImmersion (pullback.map f g (ProjSpace.π R N) (ProjSpace.π R M) ιX ιY (𝟙 _)
       ((Category.comp_id _).trans hιXf.symm) ((Category.comp_id _).trans hιYg.symm)) :=
     MorphismProperty.pullbackMap (P := @IsClosedImmersion) hιX hιY hιXf.symm hιYg.symm

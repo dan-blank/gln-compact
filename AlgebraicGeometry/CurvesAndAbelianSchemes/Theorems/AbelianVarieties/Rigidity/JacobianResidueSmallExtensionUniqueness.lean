@@ -1,18 +1,9 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Deformations.SquareZeroDeformation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Deformations.SquareZeroRelativeTangent
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Deformations.SmallExtensionPairRing
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Deformations.TangentCoordinatesOfPair
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmallExtension.TangentOfPairUnique
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmallExtension.LiftWithGivenTangent
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmallExtension.TangentOfPairComp
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.NilpotentThickenings.SpecPushout
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.RelativeTangentPoints.ZeroSectionRigidity
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.LocalRings.SmallExtensionFibreProduct
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GlobalSections.ProperIntegralConstants02
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IntegralReduced.SmoothPreconnected
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GeometricProperties.ConnectedOfSectionArtinian
@@ -536,7 +527,7 @@ noncomputable def chE (U : Y.affineOpens) :
 
 theorem isPullback_affineThickeningChart (U : Y.affineOpens) :
     IsPullback (chZ V q ik f₀ hk q₁ q₂ hZ U) (chE V q U) (q₁ ≫ ik) U.1.ι := by
-  letI := algOfOpen q U.1
+  let := algOfOpen q U.1
   have h := isPullback_chartZ V q ik f₀ hk q₁ q₂ hZ Γ(Y, U.1) U.2.fromSpec (specOver q U.2)
   exact h.of_iso (Iso.refl _) (Iso.refl _) U.2.isoSpec.symm (Iso.refl _) (by simp [chZ]) (by simp [chE])
     (by simp) (by simp [IsAffineOpen.isoSpec_inv_ι])
@@ -570,8 +561,8 @@ theorem chField_res {U U' : Y.affineOpens} (h : U ≤ U') :
     Spec.map (CommRingCat.ofHom (thMap V (resAlg q h)).toRingHom) ≫
         chField I hI hsmall V ι hι hιI q i₀ q₀ h₀ pA u hu v hv huv U' =
       chField I hI hsmall V ι hι hιI q i₀ q₀ h₀ pA u hu v hv huv U := by
-  letI := algOfOpen q U.1; letI := algOfOpen q U'.1
-  haveI := flat_algOfOpen q U.2; haveI := flat_algOfOpen q U'.2
+  let := algOfOpen q U.1; let := algOfOpen q U'.1
+  have := flat_algOfOpen q U.2; have := flat_algOfOpen q U'.2
   exact (locField_nat I hI hsmall V ι hι hιI q i₀ q₀ h₀ pA u hu v hv huv Γ(Y, U'.1) U'.2.fromSpec
     (specOver q U'.2) Γ(Y, U.1) (resAlg q h) U.2.fromSpec (specOver q U.2)
     (spec_resAlg_fromSpec q U.2 U'.2 h)).symm
@@ -582,7 +573,7 @@ theorem affineThickeningChart_restrict {U U' : Y.affineOpens} (h : U ≤ U') :
     letI := algOfOpen q U.1; letI := algOfOpen q U'.1
     Spec.map (CommRingCat.ofHom (thMap V (resAlg q h)).toRingHom) ≫ chZ V q ik f₀ hk q₁ q₂ hZ U' =
       chZ V q ik f₀ hk q₁ q₂ hZ U := by
-  letI := algOfOpen q U.1; letI := algOfOpen q U'.1
+  let := algOfOpen q U.1; let := algOfOpen q U'.1
   exact (chartZ_naturality V (resAlg q h) q ik f₀ hk q₁ q₂ hZ U'.2.fromSpec (specOver q U'.2)
     U.2.fromSpec (specOver q U.2) (spec_resAlg_fromSpec q U.2 U'.2 h)).symm
 
@@ -607,7 +598,7 @@ theorem chIso_trans {U U' : Y.affineOpens} (h : U ≤ U') :
     letI := algOfOpen q U.1; letI := algOfOpen q U'.1
     (chIso V q ik f₀ hk q₁ q₂ hZ U).hom ≫ trV ik q₁ h =
       Spec.map (CommRingCat.ofHom (thMap V (resAlg q h)).toRingHom) ≫ (chIso V q ik f₀ hk q₁ q₂ hZ U').hom := by
-  letI := algOfOpen q U.1; letI := algOfOpen q U'.1
+  let := algOfOpen q U.1; let := algOfOpen q U'.1
   have hfst : ((chIso V q ik f₀ hk q₁ q₂ hZ U).hom ≫ trV ik q₁ h) ≫ pullback.fst (q₁ ≫ ik) U'.1.ι =
       (Spec.map (CommRingCat.ofHom (thMap V (resAlg q h)).toRingHom) ≫ (chIso V q ik f₀ hk q₁ q₂ hZ U').hom) ≫
         pullback.fst (q₁ ≫ ik) U'.1.ι := by
@@ -755,7 +746,7 @@ theorem isPullback_affineResidueChart (U : Y.affineOpens) :
     letI := algOfOpen q U.1
     IsPullback (chartK q ik f₀ hk Γ(Y, U.1) U.2.fromSpec (specOver q U.2))
       (Spec.map (CommRingCat.ofHom (toReduction T' Γ(Y, U.1))) ≫ U.2.isoSpec.inv) ik U.1.ι := by
-  letI := algOfOpen q U.1
+  let := algOfOpen q U.1
   have h := isPullback_chartK q ik f₀ hk Γ(Y, U.1) U.2.fromSpec (specOver q U.2)
   exact h.of_iso (Iso.refl _) (Iso.refl _) U.2.isoSpec.symm (Iso.refl _) (by simp) (by simp)
     (by simp) (by simp [IsAffineOpen.isoSpec_inv_ι])
@@ -782,8 +773,8 @@ theorem zeroSection_glued (v : Y ⟶ A) (hv : v ≫ pA = q) (huv : i₀ ≫ v = 
   apply Scheme.Cover.hom_ext (Y.directedAffineCover.pullback₁ ik)
   intro U
   change pullback.fst ik U.1.ι ≫ _ = pullback.fst ik U.1.ι ≫ _
-  letI := algOfOpen q U.1
-  haveI := flat_algOfOpen q U.2
+  let := algOfOpen q U.1
+  have := flat_algOfOpen q U.2
   have hK := isPullback_affineResidueChart q ik f₀ hk U
   rw [← cancel_epi hK.isoPullback.hom, hK.isoPullback_hom_fst_assoc, hK.isoPullback_hom_fst_assoc,
     chartK_zeroSection_assoc, residueChart_comp_inclusion_assoc]
@@ -796,8 +787,8 @@ theorem glued_self :
   apply Scheme.Cover.hom_ext (Y.directedAffineCover.pullback₁ (q₁ ≫ ik))
   intro U
   change pullback.fst (q₁ ≫ ik) U.1.ι ≫ _ = pullback.fst (q₁ ≫ ik) U.1.ι ≫ _
-  letI := algOfOpen q U.1
-  haveI := flat_algOfOpen q U.2
+  let := algOfOpen q U.1
+  have := flat_algOfOpen q U.2
   rw [fst_glued, gfam, ← chartIso_inv_comp_affineThickeningChart_assoc V q ik f₀ hk q₁ q₂ hZ U]
   congr 1
   change locField I hI hsmall V ι hι hιI q i₀ q₀ h₀ pA u hu u hu rfl Γ(Y, U.1) U.2.fromSpec (specOver q U.2) =
@@ -812,8 +803,8 @@ theorem glued_comp_target (v : Y ⟶ A) (hv : v ≫ pA = q) (huv : i₀ ≫ v = 
   apply Scheme.Cover.hom_ext (Y.directedAffineCover.pullback₁ (q₁ ≫ ik))
   intro U
   change pullback.fst (q₁ ≫ ik) U.1.ι ≫ _ = pullback.fst (q₁ ≫ ik) U.1.ι ≫ _
-  letI := algOfOpen q U.1
-  haveI := flat_algOfOpen q U.2
+  let := algOfOpen q U.1
+  have := flat_algOfOpen q U.2
   rw [fst_glued, gfam, ← Category.assoc, fst_glued, gfam, Category.assoc]
   congr 1
   exact locField_comp_target I hI hsmall V ι hι hιI q i₀ q₀ h₀ pA u hu Γ(Y, U.1) U.2.fromSpec (specOver q U.2)
@@ -827,8 +818,8 @@ theorem glued_injective (v₁ : Y ⟶ A) (hv₁ : v₁ ≫ pA = q) (huv₁ : i�
   apply Scheme.Cover.hom_ext Y.directedAffineCover
   intro U
   change U.1.ι ≫ v₁ = U.1.ι ≫ v₂
-  letI := algOfOpen q U.1
-  haveI := flat_algOfOpen q U.2
+  let := algOfOpen q U.1
+  have := flat_algOfOpen q U.2
   rw [← cancel_epi U.2.isoSpec.inv, IsAffineOpen.isoSpec_inv_ι_assoc, IsAffineOpen.isoSpec_inv_ι_assoc]
   have e : locField I hI hsmall V ι hι hιI q i₀ q₀ h₀ pA u hu v₁ hv₁ huv₁ Γ(Y, U.1) U.2.fromSpec (specOver q U.2) =
       locField I hI hsmall V ι hι hιI q i₀ q₀ h₀ pA u hu v₂ hv₂ huv₂ Γ(Y, U.1) U.2.fromSpec (specOver q U.2) := by
@@ -863,8 +854,8 @@ theorem glued_isTangentOfPair (v : Y ⟶ A) (hv : v ≫ pA = q) (huv : i₀ ≫ 
   have hrange : Set.range c.base ⊆ Set.range W.1.ι.base := by rwa [Scheme.Opens.range_ι]
   let c₁ : Spec (CommRingCat.of C) ⟶ (W.1 : Scheme.{u}) := IsOpenImmersion.lift W.1.ι c hrange
   have hc₁ : c₁ ≫ W.1.ι = c := IsOpenImmersion.lift_fac _ _ _
-  letI := algOfOpen q W.1
-  haveI := flat_algOfOpen q W.2
+  let := algOfOpen q W.1
+  have := flat_algOfOpen q W.2
   let χ : Γ(Y, W.1) ⟶ CommRingCat.of C := Spec.preimage (c₁ ≫ W.2.isoSpec.hom)
   have hχ : Spec.map χ = c₁ ≫ W.2.isoSpec.hom := Spec.map_preimage _
   have hχc : Spec.map χ ≫ W.2.fromSpec = c := by
@@ -1031,22 +1022,22 @@ theorem bijective_appTop_specialFibre_residueField
     {Yk : Scheme.{u}} (ik : Yk ⟶ Y) (fk : Yk ⟶ Spec (CommRingCat.of (ResidueField T')))
     (hk : IsPullback ik fk q (Spec.map (CommRingCat.ofHom (residue T')))) :
     Function.Bijective ((Scheme.ΓSpecIso (CommRingCat.of (ResidueField T'))).inv ≫ fk.appTop).hom := by
-  haveI : Smooth fk := MorphismProperty.of_isPullback (P := @Smooth) hk inferInstance
-  haveI : IsProper fk := MorphismProperty.of_isPullback (P := @IsProper) hk inferInstance
+  have : Smooth fk := MorphismProperty.of_isPullback (P := @Smooth) hk inferInstance
+  have : IsProper fk := MorphismProperty.of_isPullback (P := @IsProper) hk inferInstance
   have hgc : GeometricallyConnected q :=
     geometricallyConnected_of_isConnected_preimage_of_section_of_isArtinianRing T' q hconn s hs
-  haveI : GeometricallyConnected fk := MorphismProperty.of_isPullback (P := @GeometricallyConnected) hk hgc
+  have : GeometricallyConnected fk := MorphismProperty.of_isPullback (P := @GeometricallyConnected) hk hgc
 
   let K : Type u := AlgebraicClosure (ResidueField T')
   let g : Spec (CommRingCat.of K) ⟶ Spec (CommRingCat.of (ResidueField T')) :=
     Spec.map (CommRingCat.ofHom (algebraMap (ResidueField T') K))
-  haveI : ConnectedSpace ↥(pullback fk g) :=
+  have : ConnectedSpace ↥(pullback fk g) :=
     pullback_of_geometrically (GeometricallyConnected.geometrically_connectedSpace (f := fk)) K g
-  haveI : IsIntegral (pullback fk g) := isIntegral_of_smooth_of_preconnectedSpace (pullback.snd fk g)
+  have : IsIntegral (pullback fk g) := isIntegral_of_smooth_of_preconnectedSpace (pullback.snd fk g)
   have hK := bijective_algebraMap_appTop_of_isProper_of_isIntegral K (pullback.snd fk g)
-  haveI : CompactSpace ↥(pullback q (Spec.map (CommRingCat.ofHom (residue T')))) := inferInstance
-  haveI : CompactSpace ↥Yk := (Scheme.homeoOfIso hk.isoPullback).symm.compactSpace
-  haveI : QuasiSeparatedSpace ↥Yk := quasiSeparatedSpace_of_quasiSeparated fk
+  have : CompactSpace ↥(pullback q (Spec.map (CommRingCat.ofHom (residue T')))) := inferInstance
+  have : CompactSpace ↥Yk := (Scheme.homeoOfIso hk.isoPullback).symm.compactSpace
+  have : QuasiSeparatedSpace ↥Yk := quasiSeparatedSpace_of_quasiSeparated fk
   exact bijective_appTop_of_bijective_appTop_pullback_snd_of_faithfullyFlat fk K hK
 
 end K3Inf
@@ -1207,16 +1198,16 @@ theorem smallExtension_uniqueness_aux
   have hjw : w₀ ≫ jA = w := by
     rw [← Category.assoc, pullback.lift_fst, hw₀'g]
 
-  haveI : IsClosedImmersion (Spec.map (CommRingCat.ofHom π)) := IsClosedImmersion.spec_of_surjective _ hπ
-  haveI : IsClosedImmersion g := MorphismProperty.of_isPullback (P := @IsClosedImmersion) hg.flip inferInstance
+  have : IsClosedImmersion (Spec.map (CommRingCat.ofHom π)) := IsClosedImmersion.spec_of_surjective _ hπ
+  have : IsClosedImmersion g := MorphismProperty.of_isPullback (P := @IsClosedImmersion) hg.flip inferInstance
   have hrk_surj : Function.Surjective rk := by
     apply Function.Surjective.of_comp (g := π)
     show Function.Surjective (rk.comp π)
     rw [hrk]; exact Ideal.Quotient.mk_surjective
-  haveI : IsClosedImmersion ιk := IsClosedImmersion.spec_of_surjective _ hrk_surj
-  haveI : IsClosedImmersion (pullback.fst f₀ ιk) :=
+  have : IsClosedImmersion ιk := IsClosedImmersion.spec_of_surjective _ hrk_surj
+  have : IsClosedImmersion (pullback.fst f₀ ιk) :=
     MorphismProperty.of_isPullback (P := @IsClosedImmersion) (IsPullback.of_hasPullback f₀ ιk).flip inferInstance
-  haveI : Mono jA := mono_comp _ _
+  have : Mono jA := mono_comp _ _
 
   let sk : Spec (CommRingCat.of (ResidueField T')) ⟶ Yk :=
     hk.lift (Spec.map rT ≫ s.1) (𝟙 _) (by rw [Category.assoc, s.2, Category.comp_id, Category.id_comp])
@@ -1261,7 +1252,7 @@ theorem smallExtension_uniqueness_aux
     rintro _ ⟨p, rfl⟩
     have hp : p = closedPoint T' := by
       apply PrimeSpectrum.ext
-      haveI := p.2
+      have := p.2
       exact (IsLocalRing.eq_maximalIdeal (IsArtinianRing.isMaximal_of_isPrime p.1))
     rw [hp]; exact hxU
   have comp_eq_chart := hΦchart f u.1 u.2 vv T' s.1 hsq isAffineOpen_coverInter cZ (by rw [← Category.assoc, hcZ1, hcY1]) hcZ2
@@ -1352,9 +1343,9 @@ theorem smallExtension_uniqueness_aux
       _ = SquareZero.toBase (ResidueField T') V ≫ sk ≫ SquareZero.zeroSection V fk q₁ q₂ hZ ≫ w := by rw [hw0]
 
   have hH0 := K3Inf.bijective_appTop_specialFibre_residueField q hconn s.1 s.2 ik fk hk
-  haveI : IsProper fk := MorphismProperty.of_isPullback (P := @IsProper) hk inferInstance
-  haveI : CompactSpace ↥Yk := inferInstance
-  haveI : QuasiSeparatedSpace ↥Yk := quasiSeparatedSpace_of_quasiSeparated fk
+  have : IsProper fk := MorphismProperty.of_isPullback (P := @IsProper) hk inferInstance
+  have : CompactSpace ↥Yk := inferInstance
+  have : QuasiSeparatedSpace ↥Yk := quasiSeparatedSpace_of_quasiSeparated fk
   have hB := AlgebraicGeometry.RelTangentPoints.eq_comp_zeroSection_of_thickenedPoint_comp_eq xk Lk V fk hH0 q₁ q₂ hZ
     w₀ hw₀x sk yZ hyZ₁ hyZ₂ hconst
 
@@ -1378,8 +1369,8 @@ theorem solution
     (u v : SchemeHomOver q f) (hred : gY ≫ u.1 = gY ≫ v.1) (hsec : s.1 ≫ u.1 = s.1 ≫ v.1) :
     u = v := by
   classical
-  haveI := hq
-  haveI := hqp
+  have := hq
+  have := hqp
 
   have hItop : RingHom.ker π ≠ ⊤ := by
     intro h
@@ -1397,13 +1388,13 @@ theorem solution
     rw [hsmall, Ideal.mem_bot] at this
     rw [smul_eq_mul, mul_comm]
     exact this
-  letI instk : Module (ResidueField T') ↥(RingHom.ker π) := htors.module
-  letI instkop : Module (ResidueField T')ᵐᵒᵖ ↥(RingHom.ker π) :=
+  let instk : Module (ResidueField T') ↥(RingHom.ker π) := htors.module
+  let instkop : Module (ResidueField T')ᵐᵒᵖ ↥(RingHom.ker π) :=
     Module.compHom _ (RingHom.fromOpposite (RingHom.id (ResidueField T')) fun a b => Commute.all a b)
-  haveI : IsCentralScalar (ResidueField T') ↥(RingHom.ker π) := ⟨fun _ _ => rfl⟩
-  haveI : IsScalarTower T' (ResidueField T') ↥(RingHom.ker π) := htors.isScalarTower
-  haveI : Module.Finite T' ↥(RingHom.ker π) := inferInstance
-  haveI : Module.Finite (ResidueField T') ↥(RingHom.ker π) :=
+  have : IsCentralScalar (ResidueField T') ↥(RingHom.ker π) := ⟨fun _ _ => rfl⟩
+  have : IsScalarTower T' (ResidueField T') ↥(RingHom.ker π) := htors.isScalarTower
+  have : Module.Finite T' ↥(RingHom.ker π) := inferInstance
+  have : Module.Finite (ResidueField T') ↥(RingHom.ker π) :=
     Module.Finite.of_restrictScalars_finite T' (ResidueField T') _
   exact smallExtension_uniqueness_aux π hπ (RingHom.ker π) rfl hI hsmall ↥(RingHom.ker π) (RingHom.ker π).subtype
     (Submodule.injective_subtype _) (by rw [Submodule.range_subtype, Submodule.restrictScalars_self])

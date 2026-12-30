@@ -7,8 +7,6 @@ import Mathlib.AlgebraicGeometry.FunctionField
 import Mathlib.AlgebraicGeometry.AlgClosed.Basic
 import Mathlib.AlgebraicGeometry.Limits
 import Mathlib.FieldTheory.RatFunc.AsPolynomial
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.CurveModel
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.ChartAlgebra
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.CurveModelSmooth
 
 set_option autoImplicit false
@@ -62,7 +60,7 @@ theorem isUnit_inclInf_tInvChart (ht : t ≠ 0) : IsUnit (inclInf K t (tInvChart
 theorem isLocalization_away_incl₀ (ht : t ≠ 0) :
     letI := (incl₀ K t).toRingHom.toAlgebra
     IsLocalization.Away (tChart K t) (chartRing K ({t, t⁻¹} : Set L)) := by
-  letI := (incl₀ K t).toRingHom.toAlgebra
+  let := (incl₀ K t).toRingHom.toAlgebra
   refine (isLocalization_iff _ _).mpr ⟨?_, ?_, ?_⟩
   · rintro ⟨_, n, rfl⟩
     rw [RingHom.algebraMap_toAlgebra, map_pow]
@@ -84,7 +82,7 @@ theorem isLocalization_away_incl₀ (ht : t ≠ 0) :
 theorem isLocalization_away_inclInf (ht : t ≠ 0) :
     letI := (inclInf K t).toRingHom.toAlgebra
     IsLocalization.Away (tInvChart K t) (chartRing K ({t, t⁻¹} : Set L)) := by
-  letI := (inclInf K t).toRingHom.toAlgebra
+  let := (inclInf K t).toRingHom.toAlgebra
   refine (isLocalization_iff _ _).mpr ⟨?_, ?_, ?_⟩
   · rintro ⟨_, n, rfl⟩
     rw [RingHom.algebraMap_toAlgebra, map_pow]
@@ -117,13 +115,13 @@ abbrev fInf : XOverlap K t ⟶ ChartAtInfinity K t := Spec.map (CommRingCat.ofHo
 variable [Fact (t ≠ 0)]
 
 instance isOpenImmersion_f₀ : IsOpenImmersion (f₀ K t) := by
-  letI := (incl₀ K t).toRingHom.toAlgebra
-  haveI := isLocalization_away_incl₀ K t (Fact.out)
+  let := (incl₀ K t).toRingHom.toAlgebra
+  have := isLocalization_away_incl₀ K t (Fact.out)
   exact IsOpenImmersion.of_isLocalization (tChart K t)
 
 instance isOpenImmersion_fInf : IsOpenImmersion (fInf K t) := by
-  letI := (inclInf K t).toRingHom.toAlgebra
-  haveI := isLocalization_away_inclInf K t (Fact.out)
+  let := (inclInf K t).toRingHom.toAlgebra
+  have := isLocalization_away_inclInf K t (Fact.out)
   exact IsOpenImmersion.of_isLocalization (tInvChart K t)
 
 end Charts
@@ -194,7 +192,7 @@ theorem smoothOfRelativeDimension_one_gluedToBase_of_charts
       rw [← colimit.w (span (f₀ K t) (fInf K t)) WalkingSpan.Hom.fst]
       erw [Category.assoc]
     erw [key]
-    haveI := h₀'
+    have := h₀'
     exact inferInstanceAs
       (SmoothOfRelativeDimension (0 + 1) (f₀ K t ≫ (ι₀ K t ≫ gluedToBase K t)))
   · change SmoothOfRelativeDimension 1 (ι₀ K t ≫ gluedToBase K t)
@@ -233,12 +231,12 @@ omit [CharZero K] [FiniteDimensional K⟮t⟯ L] [FiniteDimensional K⟮t⁻¹�
 
 instance isIntegral_glued : IsIntegral (glued K t) := by
   let 𝒰 := Scheme.IsLocallyDirected.openCover (span (f₀ K t) (fInf K t))
-  haveI : ∀ i, IsReduced (𝒰.X i) := by
+  have : ∀ i, IsReduced (𝒰.X i) := by
     rintro (_ | _ | _)
     · change IsReduced (XOverlap K t); infer_instance
     · change IsReduced (X₀ K t); infer_instance
     · change IsReduced (ChartAtInfinity K t); infer_instance
-  haveI : IsReduced (glued K t) := IsReduced.of_openCover _ 𝒰
+  have : IsReduced (glued K t) := IsReduced.of_openCover _ 𝒰
   have hA : IsIrreducible (Set.range (ι₀ K t).base) := by
     rw [← Set.image_univ]
     exact (IrreducibleSpace.isIrreducible_univ (X₀ K t)).image _
@@ -254,7 +252,7 @@ instance isIntegral_glued : IsIntegral (glued K t) := by
   have huniv : closure (Set.range (ι₀ K t).base) = Set.univ :=
     Set.eq_univ_of_univ_subset fun x _ =>
       (mem_range_ι₀_or_mem_range_ιInf K t x).elim (fun h => subset_closure h) fun h => hBA h
-  haveI : IrreducibleSpace (glued K t) := by
+  have : IrreducibleSpace (glued K t) := by
     rw [irreducibleSpace_def, Set.top_eq_univ, ← huniv]
     exact hA.closure
   exact isIntegral_of_irreducibleSpace_of_isReduced _
@@ -399,7 +397,7 @@ instance locallyOfFiniteType_gluedToBase : LocallyOfFiniteType (gluedToBase K t)
       rw [← colimit.w (span (f₀ K t) (fInf K t)) WalkingSpan.Hom.fst]
       erw [Category.assoc]
     erw [key]
-    haveI := h₀'
+    have := h₀'
     exact inferInstanceAs (LocallyOfFiniteType (f₀ K t ≫ (ι₀ K t ≫ gluedToBase K t)))
   · change LocallyOfFiniteType (ι₀ K t ≫ gluedToBase K t)
     exact h₀'
@@ -445,8 +443,8 @@ theorem range_fInf : Set.range (fInf K t).base =
     ((PrimeSpectrum.basicOpen (tInvChart K t) :
         TopologicalSpace.Opens (PrimeSpectrum (chartRing K ({t⁻¹} : Set L)))) :
       Set (PrimeSpectrum (chartRing K ({t⁻¹} : Set L)))) := by
-  letI := (inclInf K t).toRingHom.toAlgebra
-  haveI := isLocalization_away_inclInf K t (Fact.out : t ≠ 0)
+  let := (inclInf K t).toRingHom.toAlgebra
+  have := isLocalization_away_inclInf K t (Fact.out : t ≠ 0)
   exact PrimeSpectrum.localization_away_comap_range (chartRing K ({t, t⁻¹} : Set L))
     (tInvChart K t)
 
@@ -454,8 +452,8 @@ theorem range_f₀ : Set.range (f₀ K t).base =
     ((PrimeSpectrum.basicOpen (tChart K t) :
         TopologicalSpace.Opens (PrimeSpectrum (chartRing K ({t} : Set L)))) :
       Set (PrimeSpectrum (chartRing K ({t} : Set L)))) := by
-  letI := (incl₀ K t).toRingHom.toAlgebra
-  haveI := isLocalization_away_incl₀ K t (Fact.out : t ≠ 0)
+  let := (incl₀ K t).toRingHom.toAlgebra
+  have := isLocalization_away_incl₀ K t (Fact.out : t ≠ 0)
   exact PrimeSpectrum.localization_away_comap_range (chartRing K ({t, t⁻¹} : Set L))
     (tChart K t)
 
@@ -666,7 +664,7 @@ theorem gluedPlaceOfPoint_ι₀ (ht : Transcendental K t) (x₀ : X₀ K t)
   have key : ∀ (y : X₀ K t) (hy) (_ : y = x₀), primeOfι₀ K t ht y hy = primeOfι₀ K t ht x₀ hx := by
     rintro y hy rfl; rfl
   unfold gluedPlaceOfPoint
-  rw [dif_pos h, key _ _ hc]
+  rw [dite_eq_left h, key _ _ hc]
 
 theorem gluedPlaceOfPoint_of_not_mem (ht : Transcendental K t) (x : closedPoints (glued K t))
     (h : x.1 ∉ Set.range (ι₀ K t).base) (xi : ChartAtInfinity K t) (hxi : (ιInf K t).base xi = x.1) :
@@ -679,7 +677,7 @@ theorem gluedPlaceOfPoint_of_not_mem (ht : Transcendental K t) (x : closedPoints
       primeOfιInf K t ht y hy = primeOfιInf K t ht xi (by rw [hxi]; exact x.2) := by
     rintro y hy rfl; rfl
   unfold gluedPlaceOfPoint
-  rw [dif_neg h, key _ _ hc]
+  rw [dite_eq_right h, key _ _ hc]
 
 theorem t_mem_of_ι₀ (ht : Transcendental K t) (x₀ : X₀ K t) (hx) :
     t ∈ (Place.ofHeightOneSpectrum (K := K) (primeOfι₀ K t ht x₀ hx)).toValuationSubring :=
@@ -857,9 +855,9 @@ instance isLocallyNoetherian_glued : IsLocallyNoetherian (glued K t) := by
     (Scheme.IsLocallyDirected.openCover (span (f₀ K t) (fInf K t)))).mpr ?_
   rintro (_ | _ | _)
   · change IsLocallyNoetherian (XOverlap K t)
-    haveI : IsNoetherianRing (chartRing K ({t, t⁻¹} : Set L)) := by
-      letI := (incl₀ K t).toRingHom.toAlgebra
-      haveI := isLocalization_away_incl₀ K t (Fact.out : t ≠ 0)
+    have : IsNoetherianRing (chartRing K ({t, t⁻¹} : Set L)) := by
+      let := (incl₀ K t).toRingHom.toAlgebra
+      have := isLocalization_away_incl₀ K t (Fact.out : t ≠ 0)
       exact IsLocalization.isNoetherianRing (Submonoid.powers (tChart K t)) _ inferInstance
     infer_instance
   · change IsLocallyNoetherian (X₀ K t)
@@ -899,7 +897,7 @@ section SpecLemmas
 
 theorem SpecMap_cancel {R F Y : CommRingCat.{u}} (j : R ⟶ F) (hj : Function.Injective j)
     (u v : Spec R ⟶ Spec Y) (h : Spec.map j ≫ u = Spec.map j ≫ v) : u = v := by
-  haveI : Mono j := ConcreteCategory.mono_of_injective j hj
+  have : Mono j := ConcreteCategory.mono_of_injective j hj
   rw [← Spec.map_preimage u, ← Spec.map_preimage v, ← Spec.map_comp, ← Spec.map_comp] at h
   have h' := Spec.map_injective h
   rw [cancel_mono] at h'
@@ -1150,9 +1148,9 @@ omit [FiniteDimensional K⟮t⟯ L] [FiniteDimensional K⟮t⁻¹⟯ L] in
 theorem gA_mem_range_algebraMap [Algebra.FiniteType K A] [IsLocalHom φ.hom]
     (h₁ : S.i₁ = Spec.map φ ≫ (glued K t).fromSpecStalk (ιA.base p)) (a : A) :
     gA K t A ιA S p φ a ∈ (algebraMap S.R S.K).range := by
-  letI := Ideal.Quotient.field p.asIdeal
-  haveI : Module.Finite K (A ⧸ p.asIdeal) := finite_of_finite_type_of_isJacobsonRing K _
-  haveI : IsIntegrallyClosed S.R := GCDMonoid.toIsIntegrallyClosed
+  let := Ideal.Quotient.field p.asIdeal
+  have : Module.Finite K (A ⧸ p.asIdeal) := finite_of_finite_type_of_isJacobsonRing K _
+  have : IsIntegrallyClosed S.R := GCDMonoid.toIsIntegrallyClosed
   let β : K →+* S.R := (Spec.preimage S.i₂).hom
   let gbar : A ⧸ p.asIdeal →+* S.K :=
     Ideal.Quotient.lift p.asIdeal (gA K t A ιA S p φ) (gA_eq_zero_of_mem_asIdeal K t A ιA S p φ)
@@ -1176,7 +1174,7 @@ omit [CharZero K] [FiniteDimensional K⟮t⟯ L] [FiniteDimensional K⟮t⁻¹�
 
 theorem exists_mul_eq_one_of_notMem_asIdeal [IsLocalHom φ.hom] (b : A) (hb : b ∉ p.asIdeal) :
     ∃ c : A, gA K t A ιA S p φ b * gA K t A ιA S p φ c = 1 := by
-  letI := Ideal.Quotient.field p.asIdeal
+  let := Ideal.Quotient.field p.asIdeal
   have hb0 : Ideal.Quotient.mk p.asIdeal b ≠ 0 := by
     rwa [Ne, Ideal.Quotient.eq_zero_iff_mem]
   obtain ⟨c, hc⟩ := Ideal.Quotient.mk_surjective (Ideal.Quotient.mk p.asIdeal b)⁻¹
@@ -1230,8 +1228,8 @@ theorem hasLift_closed (A : Subalgebra K L) [Algebra.FiniteType K A]
     (hp : S.i₁.base (closedPoint S.K) = ιA.base p) (hmax : p.asIdeal.IsMaximal) :
     S.commSq.HasLift := by
   obtain ⟨φ, hloc, h₁⟩ := exists_eq_SpecMap_comp_fromSpecStalk K t S.i₁ hp
-  haveI := hloc
-  haveI := hmax
+  have := hloc
+  have := hmax
   exact hasLift_of_range K t S (specializes_refl _) φ h₁ fun s =>
     φ_mem_range K t A ιA ιA_toBase S p φ h₁ _
 
@@ -1286,7 +1284,7 @@ theorem liftStruct_eq_of_mem_range {A : Type u} [CommRing A]
       Spec.map (CommRingCat.ofHom (algebraMap S.R S.K)) ≫ m₂ := by
     rw [← cancel_mono ιA, Category.assoc, Category.assoc, e₁, e₂, l₁.fac_left, l₂.fac_left]
 
-  haveI : Mono (CommRingCat.ofHom (algebraMap S.R S.K)) :=
+  have : Mono (CommRingCat.ofHom (algebraMap S.R S.K)) :=
     ConcreteCategory.mono_of_injective _ (IsFractionRing.injective S.R S.K)
   have hm : m₁ = m₂ := by
     rw [← Spec.map_preimage m₁, ← Spec.map_preimage m₂, ← Spec.map_comp, ← Spec.map_comp] at hF
@@ -1985,7 +1983,7 @@ theorem finset_subset_affineOpen_glued :
     have hb'' : t - algebraMap K L b = 0 := hb'
     rw [sub_eq_zero] at ha'' hb''
     rw [← ha'', ← hb'']
-  haveI : Infinite K := Infinite.of_injective _ Nat.cast_injective
+  have : Infinite K := Infinite.of_injective _ Nat.cast_injective
   obtain ⟨a, ha⟩ := hfin.exists_notMem
   refine ⟨GluedOpenA K t a, isAffineOpen_fibreComplement K t a (fun h => ha (Or.inr h)), fun x hx => ?_⟩
   by_contra h
@@ -2060,8 +2058,8 @@ theorem finiteDimensional_adjoin_towerGenerator [FiniteDimensional (RatFunc K) L
   have h₁ : FiniteDimensional K⟮towerGenerator K (L := L)⟯ L := by
     let e := RatFunc.algEquivOfTranscendental (towerGenerator K (L := L))
       (transcendental_towerGenerator K)
-    letI : Algebra (RatFunc K) K⟮towerGenerator K (L := L)⟯ := e.toAlgHom.toRingHom.toAlgebra
-    haveI : IsScalarTower (RatFunc K) K⟮towerGenerator K (L := L)⟯ L :=
+    let : Algebra (RatFunc K) K⟮towerGenerator K (L := L)⟯ := e.toAlgHom.toRingHom.toAlgebra
+    have : IsScalarTower (RatFunc K) K⟮towerGenerator K (L := L)⟯ L :=
       IsScalarTower.of_algebraMap_eq
         (fun u => (coe_algEquivOfTranscendental_towerGenerator K u).symm)
     exact Module.Finite.of_restrictScalars_finite (RatFunc K) _ L
@@ -2070,10 +2068,10 @@ theorem finiteDimensional_adjoin_towerGenerator [FiniteDimensional (RatFunc K) L
 theorem nonempty_body (K L : Type u) [Field K] [IsAlgClosed K] [CharZero K] [Field L]
     [Algebra K L] [Algebra (RatFunc K) L] [IsScalarTower K (RatFunc K) L]
     [FiniteDimensional (RatFunc K) L] : Nonempty (CurveModel K L) := by
-  haveI : Fact (towerGenerator K (L := L) ≠ 0) := ⟨towerGenerator_ne_zero K⟩
+  have : Fact (towerGenerator K (L := L) ≠ 0) := ⟨towerGenerator_ne_zero K⟩
   obtain ⟨h₁, h₂⟩ := finiteDimensional_adjoin_towerGenerator K (L := L)
-  haveI := h₁
-  haveI := h₂
+  have := h₁
+  have := h₂
   exact ⟨ofGenerator K (towerGenerator K (L := L)) (transcendental_towerGenerator K)⟩
 
 end TowerPack

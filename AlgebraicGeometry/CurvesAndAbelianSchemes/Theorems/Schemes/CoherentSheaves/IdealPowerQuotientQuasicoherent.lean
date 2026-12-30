@@ -33,11 +33,11 @@ variable {R : Type u} [CommRing R] {V : Scheme.{u}} (π : V ⟶ Spec (.of R))
 theorem isQuasicoherent_idealPow (I : V.IdealSheafData) (F : OModulePresheaf π) (k : ℕ)
     (hFq : OModulePresheaf.IsQuasicoherent F) :
     OModulePresheaf.IsQuasicoherent (idealPow π I F k) := fun U f => by
-  letI := (Scheme.TwoAffineOpenCover.algebraOfHom π U.1).toModule; haveI := F.isScalarTower U.1
-  letI := (Scheme.TwoAffineOpenCover.algebraOfHom π (V.basicOpen f)).toModule; haveI := F.isScalarTower (V.basicOpen f)
-  letI : Algebra Γ(V, U.1) Γ(V, V.basicOpen f) :=
+  let := (Scheme.TwoAffineOpenCover.algebraOfHom π U.1).toModule; have := F.isScalarTower U.1
+  let := (Scheme.TwoAffineOpenCover.algebraOfHom π (V.basicOpen f)).toModule; have := F.isScalarTower (V.basicOpen f)
+  let : Algebra Γ(V, U.1) Γ(V, V.basicOpen f) :=
     (V.presheaf.map (homOfLE (V.basicOpen_le f)).op).hom.toAlgebra
-  haveI := U.2.isLocalization_basicOpen f
+  have := U.2.isLocalization_basicOpen f
 
   have hmap : idealSections I (V.basicOpen f) ^ k
       = (I.ideal U ^ k).map (V.presheaf.map (homOfLE (V.basicOpen_le f)).op).hom := by
@@ -96,7 +96,7 @@ theorem isQuasicoherent_idealPow (I : V.IdealSheafData) (F : OModulePresheaf π)
 theorem isQuasicoherent_idealPowQuot (I : V.IdealSheafData) (F : OModulePresheaf π) (k : ℕ)
     (hFq : OModulePresheaf.IsQuasicoherent F) :
     OModulePresheaf.IsQuasicoherent (idealPowQuot π I F k) := fun U f => by
-  letI := (Scheme.TwoAffineOpenCover.algebraOfHom π U.1).toModule; haveI := F.isScalarTower U.1
+  let := (Scheme.TwoAffineOpenCover.algebraOfHom π U.1).toModule; have := F.isScalarTower U.1
   have hk := isQuasicoherent_idealPow π I F k hFq U f
   have hk1 := isQuasicoherent_idealPow π I F (k + 1) hFq U f
   set Df : V.affineOpens := ⟨V.basicOpen f, U.2.basicOpen f⟩

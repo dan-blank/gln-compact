@@ -43,15 +43,15 @@ theorem solution
       exact h2
 
     have hgreg : IsSMulRegular ((Spec (CommRingCat.of R)).presheaf.stalk (t.base x)) (g.hom ϖ) := by
-      letI : Algebra Γ(Spec (CommRingCat.of R), ⊤) ((Spec (CommRingCat.of R)).presheaf.stalk (t.base x)) :=
+      let : Algebra Γ(Spec (CommRingCat.of R), ⊤) ((Spec (CommRingCat.of R)).presheaf.stalk (t.base x)) :=
         ((Spec (CommRingCat.of R)).presheaf.germ ⊤ (t.base x) trivial).hom.toAlgebra
-      haveI := (isAffineOpen_top (Spec (CommRingCat.of R))).isLocalization_stalk ⟨t.base x, trivial⟩
-      haveI : IsDomain Γ(Spec (CommRingCat.of R), ⊤) :=
+      have := (isAffineOpen_top (Spec (CommRingCat.of R))).isLocalization_stalk ⟨t.base x, trivial⟩
+      have : IsDomain Γ(Spec (CommRingCat.of R), ⊤) :=
         Function.Injective.isDomain (Scheme.ΓSpecIso (CommRingCat.of R)).hom.hom
           (Scheme.ΓSpecIso (CommRingCat.of R)).commRingCatIsoToRingEquiv.injective
       have hle := ((isAffineOpen_top (Spec (CommRingCat.of R))).primeIdealOf
         ⟨t.base x, trivial⟩).asIdeal.primeCompl_le_nonZeroDivisors
-      haveI : IsDomain ((Spec (CommRingCat.of R)).presheaf.stalk (t.base x)) :=
+      have : IsDomain ((Spec (CommRingCat.of R)).presheaf.stalk (t.base x)) :=
         IsLocalization.isDomain_of_le_nonZeroDivisors _ hle
       have hne : g.hom ϖ ≠ 0 := by
         intro h0
@@ -64,10 +64,10 @@ theorem solution
         exact hϖ.ne_zero ((Scheme.ΓSpecIso (CommRingCat.of R)).symm.commRingCatIsoToRingEquiv.injective
           (by rw [map_zero]; exact this))
       exact (IsRegular.of_ne_zero hne).left.isSMulRegular
-    haveI hflat : (t.stalkMap x).hom.Flat := Flat.stalkMap t x
+    have hflat : (t.stalkMap x).hom.Flat := Flat.stalkMap t x
     have hreg : IsSMulRegular (T.presheaf.stalk x) (φ.hom ϖ) := by
-      letI := (t.stalkMap x).hom.toAlgebra
-      haveI : Module.Flat ((Spec (CommRingCat.of R)).presheaf.stalk (t.base x)) (T.presheaf.stalk x) := hflat
+      let := (t.stalkMap x).hom.toAlgebra
+      have : Module.Flat ((Spec (CommRingCat.of R)).presheaf.stalk (t.base x)) (T.presheaf.stalk x) := hflat
       exact hgreg.of_flat
     have hnzd : φ.hom ϖ ∈ nonZeroDivisors (T.presheaf.stalk x) := by
       rw [mem_nonZeroDivisors_iff]
@@ -77,7 +77,7 @@ theorem solution
 
     have hnotmin : 𝔮.asIdeal ∉ minimalPrimes (T.presheaf.stalk x) := fun hmin =>
       Set.disjoint_left.mp (Ideal.disjoint_nonZeroDivisors_of_mem_minimalPrimes hmin) hϖ𝔮 hnzd
-    haveI : Ring.KrullDimLE 1 (T.presheaf.stalk x) := (Ring.krullDimLE_iff).mpr hx
+    have : Ring.KrullDimLE 1 (T.presheaf.stalk x) := (Ring.krullDimLE_iff).mpr hx
     have hmax : 𝔮.asIdeal.IsMaximal :=
       ((Ring.krullDimLE_one_iff.mp inferInstance) 𝔮.asIdeal 𝔮.isPrime).resolve_left hnotmin
     have h𝔮 : 𝔮 = IsLocalRing.closedPoint (T.presheaf.stalk x) :=
@@ -87,7 +87,7 @@ theorem solution
   have hS : IsClosed {y : T | t.base y = IsLocalRing.closedPoint R} :=
     ((PrimeSpectrum.isClosed_singleton_iff_isMaximal _).mpr
       (IsLocalRing.maximalIdeal.isMaximal R)).preimage t.base.hom.continuous
-  haveI : QuasiSober {y : T // t.base y = IsLocalRing.closedPoint R} :=
+  have : QuasiSober {y : T // t.base y = IsLocalRing.closedPoint R} :=
     hS.isClosedEmbedding_subtypeVal.quasiSober
   let xs : {y : T // t.base y = IsLocalRing.closedPoint R} := ⟨x, hxs⟩
   have hZ : closure ({xs} : Set {y : T // t.base y = IsLocalRing.closedPoint R}) ∈

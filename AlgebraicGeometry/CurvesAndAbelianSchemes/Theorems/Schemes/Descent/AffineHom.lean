@@ -93,11 +93,11 @@ theorem isAffineHom_descendsAlong :
     exact ⟨hf.2, (MorphismProperty.le_def (P := @IsLocalIso) (Q := @Flat)).mp
       (IsLocalIso.le_of_isZariskiLocalAtSource @Flat) f hf.1⟩
   · intro R S Y φ g hφ h
-    haveI : Surjective (Spec.map φ) := hφ.1
-    haveI : Flat (Spec.map φ) := hφ.2
-    haveI : IsAffineHom (pullback.fst (Spec.map φ) g) := h
-    haveI : IsAffine (pullback (Spec.map φ) g) := isAffine_of_isAffineHom (pullback.fst (Spec.map φ) g)
-    haveI : IsAffine Y :=
+    have : Surjective (Spec.map φ) := hφ.1
+    have : Flat (Spec.map φ) := hφ.2
+    have : IsAffineHom (pullback.fst (Spec.map φ) g) := h
+    have : IsAffine (pullback (Spec.map φ) g) := isAffine_of_isAffineHom (pullback.fst (Spec.map φ) g)
+    have : IsAffine Y :=
       isAffine_of_isPullback φ g (pullback.fst _ _) (pullback.snd _ _) (IsPullback.of_hasPullback _ _)
     infer_instance
 

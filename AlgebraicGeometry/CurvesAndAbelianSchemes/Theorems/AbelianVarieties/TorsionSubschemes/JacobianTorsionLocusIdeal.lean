@@ -1,4 +1,3 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.FramedPolarisedAbelianScheme
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackLocalSection
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
@@ -20,7 +19,7 @@ theorem solution
           (schemeHomOverComp (Spec.map (CommRingCat.ofHom φ)) (Category.comp_id _) P) =
         L.one (Spec.map (CommRingCat.ofHom φ)) ↔ I ≤ RingHom.ker φ := by
   classical
-  haveI : IsProper f := hA.proper
+  have : IsProper f := hA.proper
   set Q : SchemeHomOver (𝟙 (Spec (CommRingCat.of S))) f := L.nsmul (𝟙 _) n P with hQ
   set E : SchemeHomOver (𝟙 (Spec (CommRingCat.of S))) f := L.one (𝟙 _) with hE
 
@@ -42,20 +41,20 @@ theorem solution
       ← L.one_natural (𝟙 _) (Spec.map (CommRingCat.ofHom φ)) (Spec.map (CommRingCat.ofHom φ)) (Category.comp_id _)]
     exact ⟨fun h => congrArg Subtype.val h, fun h => Subtype.ext h⟩
 
-  haveI hEci : IsClosedImmersion E.1 := by
-    haveI : IsIso (E.1 ≫ f) := by rw [E.2]; infer_instance
+  have hEci : IsClosedImmersion E.1 := by
+    have : IsIso (E.1 ≫ f) := by rw [E.2]; infer_instance
     have hfac : E.1 = pullback.lift (𝟙 _) E.1 (Category.id_comp (E.1 ≫ f)) ≫ pullback.snd (E.1 ≫ f) f :=
       (pullback.lift_snd _ _ _).symm
     rw [hfac]; infer_instance
 
-  haveI hp₁ : IsClosedImmersion (pullback.fst Q.1 E.1) := inferInstance
+  have hp₁ : IsClosedImmersion (pullback.fst Q.1 E.1) := inferInstance
   have hp12 : pullback.fst Q.1 E.1 = pullback.snd Q.1 E.1 := by
     have h1 := congrArg (fun k => k ≫ f) (pullback.condition (f := Q.1) (g := E.1))
     simp only [Category.assoc] at h1
     rw [Q.2, E.2, Category.comp_id, Category.comp_id] at h1
     exact h1
   obtain ⟨hZaff, hsurj⟩ := IsClosedImmersion.isAffine_surjective_of_isAffine (pullback.fst Q.1 E.1)
-  haveI := hZaff
+  have := hZaff
   let θ : S →+* Γ(pullback Q.1 E.1, ⊤) :=
     (pullback.fst Q.1 E.1).appTop.hom.comp (Scheme.ΓSpecIso (CommRingCat.of S)).inv.hom
   have hθsurj : Function.Surjective θ :=

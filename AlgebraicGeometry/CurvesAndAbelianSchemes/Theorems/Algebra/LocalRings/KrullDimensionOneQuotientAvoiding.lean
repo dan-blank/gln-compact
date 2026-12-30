@@ -62,7 +62,7 @@ theorem exists_isPrime_ne_bot_ne_maximalIdeal_not_mem
         have hlt : q < p := lt_of_le_of_ne hqp (fun h => hne (h ▸ le_rfl))
         have hqb : q ≠ ⊥ := fun h => hs (by
           have := hsq (Ideal.subset_span rfl); rw [h] at this; exact this)
-        haveI := hq
+        have := hq
         have h1 : (1 : ℕ∞) ≤ q.height := by
           rw [ENat.one_le_iff_ne_zero]
           exact fun h0 => hqb (eq_bot_of_height_eq_zero h0)
@@ -100,9 +100,9 @@ theorem solution
   have h0S : (⊥ : Ideal R) ∈ S := ⟨Ideal.isPrime_bot, by simpa [Ideal.mem_bot] using hs, hm0.symm⟩
   obtain ⟨q, ⟨hqP, hsq, hqm⟩, hqmax⟩ := set_has_maximal_iff_noetherian.mpr inferInstance S ⟨⊥, h0S⟩
   refine ⟨q, hqP, hsq, ?_⟩
-  haveI := hqP
-  haveI : Nontrivial (R ⧸ q) := Ideal.Quotient.nontrivial_iff.mpr hqP.ne_top
-  haveI : IsLocalRing (R ⧸ q) := IsLocalRing.of_surjective' (Ideal.Quotient.mk q) Ideal.Quotient.mk_surjective
+  have := hqP
+  have : Nontrivial (R ⧸ q) := Ideal.Quotient.nontrivial_iff.mpr hqP.ne_top
+  have : IsLocalRing (R ⧸ q) := IsLocalRing.of_surjective' (Ideal.Quotient.mk q) Ideal.Quotient.mk_surjective
 
   have hs' : Ideal.Quotient.mk q s ≠ 0 := fun h => hsq (Ideal.Quotient.eq_zero_iff_mem.mp h)
   have hle : (maximalIdeal (R ⧸ q)).height ≤ 1 := by

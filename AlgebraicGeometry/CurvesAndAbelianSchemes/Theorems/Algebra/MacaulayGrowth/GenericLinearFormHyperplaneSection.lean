@@ -1,9 +1,5 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.HilbertFunctor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CommutativeAlgebra.MacaulayPower
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.MacaulayGrowth.MacaulayBound
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.GradedRings.MacaulayHyperplaneRestriction
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_mem_of_mul_mem_and_finrank_piece_sup_eq_macaulayPow
 
@@ -43,7 +39,7 @@ theorem idealDegreePart_mono {I I' : Ideal (MvPolynomial (Fin (n + 1)) L)} (h : 
 scoped instance finite_homogeneousSubmodule (d : ℕ) :
     Module.Finite L ↥(homogeneousSubmodule (Fin (n + 1)) L d) := by
   rw [MvPolynomial.homogeneousSubmodule_eq_finsupp_supported]
-  haveI : Finite {x : Fin (n + 1) →₀ ℕ | x.degree = d} :=
+  have : Finite {x : Fin (n + 1) →₀ ℕ | x.degree = d} :=
     ((Finsupp.finite_of_degree_le d).subset fun x (hx : x.degree = d) => le_of_eq hx).to_subtype
   exact Module.Finite.of_basis (MvPolynomial.basisRestrictSupport L {x : Fin (n + 1) →₀ ℕ | x.degree = d})
 
@@ -125,7 +121,7 @@ theorem exists_eq_sum_X_mul (k : ℕ) (g : MvPolynomial (Fin (n + 1)) L) (hg : g
       · rw [Finset.sum_eq_single i (fun j _ hj => by rw [Pi.single_eq_of_ne hj, mul_zero])
           (fun h => (h (Finset.mem_univ i)).elim), Pi.single_eq_same]
         show (monomial μ (1 : L)) = monomial (Finsupp.single i 1) 1 * monomial (μ - Finsupp.single i 1) 1
-        rw [monomial_mul, one_mul, add_tsub_cancel_of_le hle]
+        rw [monomial_mul_monomial, one_mul, add_tsub_cancel_of_le hle]
   | zero => exact ⟨0, fun _ => isHomogeneous_zero _ _ _, by simp⟩
   | add x y _ _ hx hy =>
       obtain ⟨q₁, hq₁, rfl⟩ := hx
@@ -185,7 +181,7 @@ theorem finrank_piece_succ_add_eq (I : Ideal (MvPolynomial (Fin (n + 1)) L))
       obtain ⟨y, hy, z, hz, hyz⟩ := Submodule.mem_sup.mp hx
       obtain ⟨g, rfl⟩ := Ideal.mem_span_singleton'.mp hz
       have hx1 : (x : MvPolynomial (Fin (n + 1)) L) = homogeneousComponent (k + 1) x := by
-        rw [homogeneousComponent_of_mem x.2, if_pos rfl]
+        rw [homogeneousComponent_of_mem x.2, ite_eq_left rfl]
       have hgl : homogeneousComponent (k + 1) (g * ℓ) = homogeneousComponent k g * ℓ := by
         rw [Nat.add_comm k 1]; exact homogeneousComponent_mul_add hℓ g k
       have hyk : homogeneousComponent (k + 1) y ∈ homogeneousSubmodule (Fin (n + 1)) L (k + 1) :=

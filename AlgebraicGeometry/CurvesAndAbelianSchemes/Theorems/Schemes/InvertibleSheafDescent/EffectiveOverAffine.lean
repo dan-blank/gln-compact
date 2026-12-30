@@ -1,17 +1,9 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.MappingProperty
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.TildePullback
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Algebra.DescentCofaces
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModulePullback.TildePullbackComposition
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Flatness.FaithfullyFlatDescent
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.QuasiCoherent.TildeOfLocallyTrivial
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheaf.TildeProjectiveRankOne
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.LocallyFree.ProjectiveSections
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.LineBundles.FiniteAffineSections
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.LineBundles.FibreRankOne
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Modules.InvertibleOfRankOne
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_iso_toDescentData_of_isAffine_of_isAffineHom_of_flat_of_surjective
 
@@ -506,7 +498,7 @@ theorem cocycle_of_plain (N : ModuleCat.{u} (CommRingCat.of B))
   generalize tilde.pullbackSpecIso (i₂ A B ≫ c₂₃ A B) N = B₃
   intro hcoc
   simp only [Category.assoc, eqToHom_trans, eqToHom_trans_assoc] at hcoc
-  simp only [Category.assoc, eqToHom_trans, eqToHom_refl, Category.id_comp, Iso.inv_hom_id_assoc,
+  simp only [Category.assoc, eqToHom_refl, Category.id_comp, Iso.inv_hom_id_assoc,
     ← tilde.map_comp_assoc] at hcoc
   dsimp only [CommRingCat.hom_comp, Functor.comp_obj] at hcoc
   simp only [Category.comp_id] at hcoc
@@ -575,21 +567,21 @@ theorem comm_of_square (N : ModuleCat.{u} (CommRingCat.of B)) (M : ModuleCat.{u}
 
 theorem isInvertible_tilde_of_invertible (M : Type u) [AddCommGroup M] [Module A M] [Module.Invertible A M] :
     IsInvertible (tilde (ModuleCat.of (CommRingCat.of A) M)) := by
-  haveI : Module.Finite (CommRingCat.of A) (ModuleCat.of (CommRingCat.of A) M) :=
+  have : Module.Finite (CommRingCat.of A) (ModuleCat.of (CommRingCat.of A) M) :=
     inferInstanceAs (Module.Finite A M)
-  haveI : Module.Projective (CommRingCat.of A) (ModuleCat.of (CommRingCat.of A) M) :=
+  have : Module.Projective (CommRingCat.of A) (ModuleCat.of (CommRingCat.of A) M) :=
     inferInstanceAs (Module.Projective A M)
   refine isInvertible_tilde_of_projective_rankOne (R := CommRingCat.of A) (ModuleCat.of (CommRingCat.of A) M)
     (fun K _ _ => ?_)
-  haveI : Module.Invertible K (K ⊗[A] M) := inferInstance
+  have : Module.Invertible K (K ⊗[A] M) := inferInstance
   exact Module.Invertible.finrank_eq_one K (K ⊗[A] M)
 
 private theorem _root_.Module.Invertible.of_bijective_algebraMap {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
     (hRS : Function.Bijective (algebraMap R S)) (P : Type*) [AddCommGroup P] [Module R P] [Module S P]
     [IsScalarTower R S P] [Module.Invertible R P] : Module.Invertible S P := by
-  haveI : IsLocalization (IsUnit.submonoid R) S :=
+  have : IsLocalization (IsUnit.submonoid R) S :=
     IsLocalization.of_le_isUnit_of_bijective Algebra.algebraMapSubmonoid_isUnit_le hRS
-  haveI : IsLocalizedModule (IsUnit.submonoid R) (LinearMap.id : P →ₗ[R] P) :=
+  have : IsLocalizedModule (IsUnit.submonoid R) (LinearMap.id : P →ₗ[R] P) :=
     isLocalizedModule_id (IsUnit.submonoid R) P S
   exact Module.Invertible.of_isLocalization (IsUnit.submonoid R) (LinearMap.id : P →ₗ[R] P)
 
@@ -607,8 +599,8 @@ theorem moduleSpecΓFunctor_smul_eq (L : (Spec (CommRingCat.of B)).Modules) (b :
 theorem invertible_sections (L : (Spec (CommRingCat.of B)).Modules) (hL : IsInvertible L) :
     Module.Invertible B ((moduleSpecΓFunctor (R := CommRingCat.of B)).obj L) := by
 
-  haveI := projective_sections_of_locallyTrivial L hL.1 ⟨⊤, isAffineOpen_top _⟩
-  haveI := finite_sections_of_locallyTrivial L hL.1 ⟨⊤, isAffineOpen_top _⟩
+  have := projective_sections_of_locallyTrivial L hL.1 ⟨⊤, isAffineOpen_top _⟩
+  have := finite_sections_of_locallyTrivial L hL.1 ⟨⊤, isAffineOpen_top _⟩
   have hInv : Module.Invertible Γ(Spec (CommRingCat.of B), (⊤ : (Spec (CommRingCat.of B)).Opens)) Γ(L, ⊤) :=
     Module.Invertible.of_projective_of_forall_finrank_eq_one _
       (fun K _ _ => finrank_baseChange_sections_eq_one_of_locallyTrivial L hL.1 ⟨⊤, isAffineOpen_top _⟩ K)
@@ -618,14 +610,14 @@ theorem invertible_sections (L : (Spec (CommRingCat.of B)).Modules) (hL : IsInve
   have smul_eq : ∀ (b : B) (m : (moduleSpecΓFunctor (R := CommRingCat.of B)).obj L),
       b • m = (show Γ(L, ⊤) from e b • (show Γ(L, ⊤) from m)) := fun b m =>
     moduleSpecΓFunctor_smul_eq L b m
-  letI : Module Γ(Spec (CommRingCat.of B), (⊤ : (Spec (CommRingCat.of B)).Opens))
+  let : Module Γ(Spec (CommRingCat.of B), (⊤ : (Spec (CommRingCat.of B)).Opens))
       ((moduleSpecΓFunctor (R := CommRingCat.of B)).obj L) :=
     show Module Γ(Spec (CommRingCat.of B), (⊤ : (Spec (CommRingCat.of B)).Opens)) Γ(L, ⊤) from inferInstance
-  haveI : Module.Invertible Γ(Spec (CommRingCat.of B), (⊤ : (Spec (CommRingCat.of B)).Opens))
+  have : Module.Invertible Γ(Spec (CommRingCat.of B), (⊤ : (Spec (CommRingCat.of B)).Opens))
       ((moduleSpecΓFunctor (R := CommRingCat.of B)).obj L) := hInv
-  letI : Algebra Γ(Spec (CommRingCat.of B), (⊤ : (Spec (CommRingCat.of B)).Opens)) B :=
+  let : Algebra Γ(Spec (CommRingCat.of B), (⊤ : (Spec (CommRingCat.of B)).Opens)) B :=
     e.symm.toRingHom.toAlgebra
-  haveI : IsScalarTower Γ(Spec (CommRingCat.of B), (⊤ : (Spec (CommRingCat.of B)).Opens)) B
+  have : IsScalarTower Γ(Spec (CommRingCat.of B), (⊤ : (Spec (CommRingCat.of B)).Opens)) B
       ((moduleSpecΓFunctor (R := CommRingCat.of B)).obj L) := by
     refine ⟨fun r b m => ?_⟩
     rw [Algebra.smul_def, RingHom.algebraMap_toAlgebra, smul_eq, smul_eq, RingEquiv.toRingHom_eq_coe,
@@ -652,7 +644,7 @@ theorem core [Module.FaithfullyFlat A B]
       (pullback (Spec.map (i₂ A B))).obj (tilde (ModuleCat.of (CommRingCat.of B) N)) :=
     descentDataHom D' (Spec.map (alg A B ≫ i₁ A B)) (Spec.map (i₁ A B)) (Spec.map (i₂ A B))
       (spec_i₁_alg A B) (spec_i₂_alg A B)
-  haveI : IsIso χ := isIso_descentDataHom D' (Spec.map (alg A B ≫ i₁ A B)) (Spec.map (i₁ A B)) (Spec.map (i₂ A B))
+  have : IsIso χ := isIso_descentDataHom D' (Spec.map (alg A B ≫ i₁ A B)) (Spec.map (i₁ A B)) (Spec.map (i₂ A B))
     (spec_i₁_alg A B) (spec_i₂_alg A B)
   obtain ⟨φ', hψ⟩ : ∃ φ' : (ModuleCat.extendScalars (i₁ A B).hom).obj (ModuleCat.of (CommRingCat.of B) N) ≅
       (ModuleCat.extendScalars (i₂ A B).hom).obj (ModuleCat.of (CommRingCat.of B) N),
@@ -678,7 +670,7 @@ theorem core [Module.FaithfullyFlat A B]
 
   obtain ⟨M, -, -, ⟨θ, -, hsq⟩, hinv⟩ :=
     Module.FaithfullyFlat.exists_submodule_isBaseChange_of_cocycle N φ' hcoc
-  haveI : Module.Invertible A M := hinv hN
+  have : Module.Invertible A M := hinv hN
   refine ⟨tilde (ModuleCat.of (CommRingCat.of A) M), isInvertible_tilde_of_invertible (A := A) M, ?_⟩
 
   refine nonempty_toDescentData_iso' D' (M := tilde (ModuleCat.of (CommRingCat.of B) N)) rfl
@@ -694,9 +686,9 @@ p2m_reactivate "FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exi
 theorem affine_case {Y Y' : Scheme.{u}} [IsAffine Y] (q : Y' ⟶ Y) [IsAffineHom q] [Flat q] [Surjective q]
     (D : MOD.DescentData (fun _ : Unit => q)) (hD : ∀ i, IsInvertible (D.obj i)) :
     ∃ L : Y.Modules, IsInvertible L ∧ Nonempty ((MOD.toDescentData (fun _ : Unit => q)).obj L ≅ D) := by
-  haveI : IsAffine Y' := isAffine_of_isAffineHom q
-  letI : Algebra Γ(Y, ⊤) Γ(Y', ⊤) := q.appTop.hom.toAlgebra
-  haveI : Module.FaithfullyFlat Γ(Y, ⊤) Γ(Y', ⊤) :=
+  have : IsAffine Y' := isAffine_of_isAffineHom q
+  let : Algebra Γ(Y, ⊤) Γ(Y', ⊤) := q.appTop.hom.toAlgebra
+  have : Module.FaithfullyFlat Γ(Y, ⊤) Γ(Y', ⊤) :=
     (Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine q).mp ⟨inferInstance, inferInstance⟩
   refine Pseudofunctor.DescentData.exists_iso_toDescentData_of_arrow_iso (F := MOD)
     (fun _ M => IsInvertible M) (fun _ _ g M hM => hM.pullback g)
@@ -706,9 +698,9 @@ theorem affine_case {Y Y' : Scheme.{u}} [IsAffine Y] (q : Y' ⟶ Y) [IsAffineHom
 
   let L₀ : (Spec (CommRingCat.of Γ(Y', ⊤))).Modules := D₀.obj ()
   let N₀ := (moduleSpecΓFunctor (R := CommRingCat.of Γ(Y', ⊤))).obj L₀
-  haveI : IsIso L₀.fromTildeΓ := isIso_fromTildeGamma_of_locallyTrivial L₀ (hD₀ ()).1
-  letI : Module Γ(Y, ⊤) N₀ := Module.compHom N₀ (algebraMap Γ(Y, ⊤) Γ(Y', ⊤))
-  haveI : IsScalarTower Γ(Y, ⊤) Γ(Y', ⊤) N₀ := IsScalarTower.of_algebraMap_smul (fun _ _ => rfl)
+  have : IsIso L₀.fromTildeΓ := isIso_fromTildeGamma_of_locallyTrivial L₀ (hD₀ ()).1
+  let : Module Γ(Y, ⊤) N₀ := Module.compHom N₀ (algebraMap Γ(Y, ⊤) Γ(Y', ⊤))
+  have : IsScalarTower Γ(Y, ⊤) Γ(Y', ⊤) N₀ := IsScalarTower.of_algebraMap_smul (fun _ _ => rfl)
   exact AffineInvertibleDescent.core D₀ N₀ (asIso L₀.fromTildeΓ)
     (AffineInvertibleDescent.invertible_sections L₀ (hD₀ ()))
 

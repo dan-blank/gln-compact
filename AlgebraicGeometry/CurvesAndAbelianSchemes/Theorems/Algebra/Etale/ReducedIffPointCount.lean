@@ -8,16 +8,16 @@ namespace B9
 theorem natCard_algHom_eq_finrank (K B : Type*) [Field K] [IsAlgClosed K] [CommRing B] [Algebra K B]
     [Module.Finite K B] [IsReduced B] : Nat.card (B →ₐ[K] K) = Module.finrank K B := by
   classical
-  haveI : IsArtinianRing B := IsArtinianRing.of_finite K B
-  haveI : Fintype (MaximalSpectrum B) := Fintype.ofFinite _
+  have : IsArtinianRing B := IsArtinianRing.of_finite K B
+  have : Fintype (MaximalSpectrum B) := Fintype.ofFinite _
 
   have hquot : ∀ I : MaximalSpectrum B, Module.finrank K (B ⧸ I.asIdeal) = 1 := by
     intro I
-    letI : Field (B ⧸ I.asIdeal) := Ideal.Quotient.field I.asIdeal
-    haveI : Module.Finite K (B ⧸ I.asIdeal) :=
+    let : Field (B ⧸ I.asIdeal) := Ideal.Quotient.field I.asIdeal
+    have : Module.Finite K (B ⧸ I.asIdeal) :=
       Module.Finite.of_surjective (Ideal.Quotient.mkₐ K I.asIdeal).toLinearMap
         (Ideal.Quotient.mkₐ_surjective K I.asIdeal)
-    haveI : Algebra.IsAlgebraic K (B ⧸ I.asIdeal) := Algebra.IsAlgebraic.of_finite K _
+    have : Algebra.IsAlgebraic K (B ⧸ I.asIdeal) := Algebra.IsAlgebraic.of_finite K _
     have hbij : Function.Bijective (algebraMap K (B ⧸ I.asIdeal)) :=
       IsAlgClosed.algebraMap_bijective_of_isIntegral (k := K) (K := B ⧸ I.asIdeal)
     have e : K ≃ₗ[K] (B ⧸ I.asIdeal) :=
@@ -51,11 +51,11 @@ theorem natCard_algHom_eq_finrank (K B : Type*) [Field K] [IsAlgClosed K] [CommR
     linear_combination -this
   have hsurj : Function.Surjective kerMap := by
     intro I
-    letI : Field (B ⧸ I.asIdeal) := Ideal.Quotient.field I.asIdeal
-    haveI : Module.Finite K (B ⧸ I.asIdeal) :=
+    let : Field (B ⧸ I.asIdeal) := Ideal.Quotient.field I.asIdeal
+    have : Module.Finite K (B ⧸ I.asIdeal) :=
       Module.Finite.of_surjective (Ideal.Quotient.mkₐ K I.asIdeal).toLinearMap
         (Ideal.Quotient.mkₐ_surjective K I.asIdeal)
-    haveI : Algebra.IsAlgebraic K (B ⧸ I.asIdeal) := Algebra.IsAlgebraic.of_finite K _
+    have : Algebra.IsAlgebraic K (B ⧸ I.asIdeal) := Algebra.IsAlgebraic.of_finite K _
     have hbij : Function.Bijective (algebraMap K (B ⧸ I.asIdeal)) :=
       IsAlgClosed.algebraMap_bijective_of_isIntegral (k := K) (K := B ⧸ I.asIdeal)
 
@@ -68,7 +68,7 @@ theorem natCard_algHom_eq_finrank (K B : Type*) [Field K] [IsAlgClosed K] [CommR
     rw [RingHom.mem_ker]
     show eI.symm (Ideal.Quotient.mk I.asIdeal b) = 0 ↔ b ∈ I.asIdeal
     rw [← Ideal.Quotient.eq_zero_iff_mem, map_eq_zero_iff _ eI.symm.injective]
-  haveI : Fintype (B →ₐ[K] K) := Fintype.ofFinite _
+  have : Fintype (B →ₐ[K] K) := Fintype.ofFinite _
   rw [hfin, Nat.card_eq_fintype_card]
   exact Fintype.card_of_bijective ⟨hinj, hsurj⟩
 end B9
@@ -101,14 +101,14 @@ attribute [local instance] IsArtinianRing.fieldOfSubtypeIsMaximal in
 theorem formallyUnramified_of_isReduced (k : Type u) [Field k] [PerfectField k]
     (A : Type w) [CommRing A] [Algebra k A] [Module.Finite k A] [IsReduced A] :
     Algebra.FormallyUnramified k A := by
-  haveI : IsArtinianRing A := isArtinian_of_tower k (inferInstance : IsArtinian k A)
+  have : IsArtinianRing A := isArtinian_of_tower k (inferInstance : IsArtinian k A)
 
   let e : A ≃ₐ[k] ((I : MaximalSpectrum A) → A ⧸ I.asIdeal) := (IsArtinianRing.equivPi A).restrictScalars k
-  haveI : ∀ I : MaximalSpectrum A, Algebra.FormallyUnramified k (A ⧸ I.asIdeal) := by
+  have : ∀ I : MaximalSpectrum A, Algebra.FormallyUnramified k (A ⧸ I.asIdeal) := by
     intro I
-    haveI : Module.Finite k (A ⧸ I.asIdeal) := inferInstance
-    haveI : Algebra.IsAlgebraic k (A ⧸ I.asIdeal) := Algebra.IsAlgebraic.of_finite k _
-    haveI : Algebra.IsSeparable k (A ⧸ I.asIdeal) := inferInstance
+    have : Module.Finite k (A ⧸ I.asIdeal) := inferInstance
+    have : Algebra.IsAlgebraic k (A ⧸ I.asIdeal) := Algebra.IsAlgebraic.of_finite k _
+    have : Algebra.IsSeparable k (A ⧸ I.asIdeal) := inferInstance
     exact Algebra.FormallyUnramified.of_isSeparable k (A ⧸ I.asIdeal)
   exact Algebra.FormallyUnramified.of_equiv e.symm
 
@@ -116,16 +116,16 @@ theorem isReduced_baseChange (k : Type u) [Field k] [PerfectField k]
     (K : Type v) [Field K] [Algebra k K]
     (A : Type w) [CommRing A] [Algebra k A] [Module.Finite k A] [IsReduced A] :
     IsReduced (K ⊗[k] A) := by
-  haveI := formallyUnramified_of_isReduced k A
-  haveI : Algebra.FormallyUnramified K (K ⊗[k] A) := inferInstance
-  haveI : Algebra.EssFiniteType K (K ⊗[k] A) := inferInstance
+  have := formallyUnramified_of_isReduced k A
+  have : Algebra.FormallyUnramified K (K ⊗[k] A) := inferInstance
+  have : Algebra.EssFiniteType K (K ⊗[k] A) := inferInstance
   exact Algebra.FormallyUnramified.isReduced_of_field K (K ⊗[k] A)
 
 theorem natCard_eq_of_isReduced (k : Type u) [Field k] [PerfectField k]
     (K : Type v) [Field K] [Algebra k K] [IsAlgClosed K]
     (A : Type w) [CommRing A] [Algebra k A] [Module.Finite k A] [IsReduced A] :
     Nat.card (A →ₐ[k] K) = Module.finrank k A := by
-  haveI := isReduced_baseChange k K A
+  have := isReduced_baseChange k K A
   rw [Nat.card_congr (AlgHom.liftEquiv k K A K), AlgHom.natCard_eq_finrank_of_isReduced_of_isAlgClosed K (K ⊗[k] A),
     Module.finrank_baseChange]
 
@@ -156,7 +156,7 @@ theorem solution
     exact natCard_eq_of_isReduced k K A
   · intro hcount
 
-    haveI : IsReduced (A ⧸ nilradical A) := (Ideal.isRadical_iff_quotient_reduced _).1 (Ideal.radical_isRadical (⊥ : Ideal A))
+    have : IsReduced (A ⧸ nilradical A) := (Ideal.isRadical_iff_quotient_reduced _).1 (Ideal.radical_isRadical (⊥ : Ideal A))
     have h1 : Nat.card (A →ₐ[k] K) = Module.finrank k (A ⧸ nilradical A) := by
       rw [Nat.card_congr (liftRed k K A)]
       exact natCard_eq_of_isReduced k K (A ⧸ nilradical A)

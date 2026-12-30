@@ -18,7 +18,7 @@ theorem isFractionRing_of_localization_iso
     (he : ∀ r, e (algebraMap R R' r) = β (φ r)) :
     letI : Algebra R (FractionRing S) := ((algebraMap S (FractionRing S)).comp φ).toAlgebra
     IsFractionRing R (FractionRing S) := by
-  letI : Algebra R (FractionRing S) := ((algebraMap S (FractionRing S)).comp φ).toAlgebra
+  let : Algebra R (FractionRing S) := ((algebraMap S (FractionRing S)).comp φ).toAlgebra
 
   have hM0 : ∀ m : M, (m : R) ≠ 0 := by
     intro m hm
@@ -42,7 +42,7 @@ theorem isFractionRing_of_localization_iso
     refine ⟨r, m, hβ ?_⟩
     rw [map_mul, ← he, ← he, ← hrm, map_mul, RingEquiv.apply_symm_apply]
   have halg : ∀ r, algebraMap R (FractionRing S) r = algebraMap S (FractionRing S) (φ r) := fun _ => rfl
-  haveI : FaithfulSMul R (FractionRing S) := by
+  have : FaithfulSMul R (FractionRing S) := by
     rw [faithfulSMul_iff_algebraMap_injective]
     intro a b hab
     rw [halg, halg] at hab
@@ -71,13 +71,13 @@ theorem isFractionRing_of_localization_iso
 theorem exists_isLocalization_stalkSpecializes {X : Scheme.{u}} {x y : X} (h : x ⤳ y) :
     letI : Algebra (X.presheaf.stalk y) (X.presheaf.stalk x) := (X.presheaf.stalkSpecializes h).hom.toAlgebra
     ∃ M : Submonoid (X.presheaf.stalk y), IsLocalization M (X.presheaf.stalk x) := by
-  letI iyx : Algebra (X.presheaf.stalk y) (X.presheaf.stalk x) := (X.presheaf.stalkSpecializes h).hom.toAlgebra
+  let iyx : Algebra (X.presheaf.stalk y) (X.presheaf.stalk x) := (X.presheaf.stalkSpecializes h).hom.toAlgebra
   obtain ⟨V, hV, hyV⟩ : ∃ V : X.Opens, IsAffineOpen V ∧ y ∈ V :=
     ⟨(X.affineCover.f (X.affineCover.idx y)).opensRange, isAffineOpen_opensRange _, X.affineCover.covers y⟩
   have hxV : x ∈ V := h.mem_open V.2 hyV
-  letI ay : Algebra Γ(X, V) (X.presheaf.stalk y) := TopCat.Presheaf.algebra_section_stalk X.presheaf ⟨y, hyV⟩
-  letI ax : Algebra Γ(X, V) (X.presheaf.stalk x) := TopCat.Presheaf.algebra_section_stalk X.presheaf ⟨x, hxV⟩
-  haveI : IsScalarTower Γ(X, V) (X.presheaf.stalk y) (X.presheaf.stalk x) := by
+  let ay : Algebra Γ(X, V) (X.presheaf.stalk y) := TopCat.Presheaf.algebra_section_stalk X.presheaf ⟨y, hyV⟩
+  let ax : Algebra Γ(X, V) (X.presheaf.stalk x) := TopCat.Presheaf.algebra_section_stalk X.presheaf ⟨x, hxV⟩
+  have : IsScalarTower Γ(X, V) (X.presheaf.stalk y) (X.presheaf.stalk x) := by
     apply IsScalarTower.of_algebraMap_eq'
     show (X.presheaf.germ V x hxV).hom = (X.presheaf.stalkSpecializes h).hom.comp (X.presheaf.germ V y hyV).hom
     rw [← CommRingCat.hom_comp, TopCat.Presheaf.germ_stalkSpecializes]
@@ -106,24 +106,24 @@ theorem solution
     letI : Algebra (W.presheaf.stalk (v.base u)) (FractionRing (U.presheaf.stalk u)) :=
       ((algebraMap (U.presheaf.stalk u) (FractionRing (U.presheaf.stalk u))).comp (v.stalkMap u).hom).toAlgebra
     IsFractionRing (W.presheaf.stalk (v.base u)) (FractionRing (U.presheaf.stalk u)) := by
-  letI : Algebra (W.presheaf.stalk (v.base u)) (FractionRing (U.presheaf.stalk u)) :=
+  let : Algebra (W.presheaf.stalk (v.base u)) (FractionRing (U.presheaf.stalk u)) :=
     ((algebraMap (U.presheaf.stalk u) (FractionRing (U.presheaf.stalk u))).comp (v.stalkMap u).hom).toAlgebra
   obtain ⟨x, hx, hxu⟩ := hU'
   have hvxu : v.base x ⤳ v.base u := v.base.hom.map_specializes hxu
 
-  haveI : IsIso (v.stalkMap x) := by
+  have : IsIso (v.stalkMap x) := by
     have hc : (U'.ι ≫ v).stalkMap ⟨x, hx⟩ = v.stalkMap x ≫ U'.ι.stalkMap ⟨x, hx⟩ :=
       Scheme.Hom.stalkMap_comp U'.ι v ⟨x, hx⟩
-    haveI i1 : IsIso ((U'.ι ≫ v).stalkMap ⟨x, hx⟩) :=
+    have i1 : IsIso ((U'.ι ≫ v).stalkMap ⟨x, hx⟩) :=
       (IsOpenImmersion.iff_isIso_stalkMap.mp ‹IsOpenImmersion (U'.ι ≫ v)›).2 ⟨x, hx⟩
-    haveI i2 : IsIso (U'.ι.stalkMap ⟨x, hx⟩) :=
+    have i2 : IsIso (U'.ι.stalkMap ⟨x, hx⟩) :=
       (IsOpenImmersion.iff_isIso_stalkMap.mp (inferInstance : IsOpenImmersion U'.ι)).2 ⟨x, hx⟩
     have i3 : IsIso (v.stalkMap x ≫ U'.ι.stalkMap ⟨x, hx⟩) := by rw [← hc]; exact i1
     exact @IsIso.of_isIso_comp_right _ _ _ _ _ (v.stalkMap x) (U'.ι.stalkMap ⟨x, hx⟩) i2 i3
 
-  letI aW : Algebra (W.presheaf.stalk (v.base u)) (W.presheaf.stalk (v.base x)) :=
+  let aW : Algebra (W.presheaf.stalk (v.base u)) (W.presheaf.stalk (v.base x)) :=
     (W.presheaf.stalkSpecializes hvxu).hom.toAlgebra
-  letI aU : Algebra (U.presheaf.stalk u) (U.presheaf.stalk x) := (U.presheaf.stalkSpecializes hxu).hom.toAlgebra
+  let aU : Algebra (U.presheaf.stalk u) (U.presheaf.stalk x) := (U.presheaf.stalkSpecializes hxu).hom.toAlgebra
   obtain ⟨M, hM⟩ := exists_isLocalization_stalkSpecializes (X := W) hvxu
   obtain ⟨N, hN⟩ := exists_isLocalization_stalkSpecializes (X := U) hxu
 

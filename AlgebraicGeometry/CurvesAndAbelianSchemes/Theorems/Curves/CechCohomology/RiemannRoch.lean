@@ -1,17 +1,8 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.DivisorClassGroup
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.Repartitions
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.AdelicIndex
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.IsCurveOver
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RiemannRoch.IndexOfSpecialtyFormula
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.Repartitions.AdeleSpaceEqRepartitions
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoChartCech
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.CechSectionsOfDivisor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.Repartitions.RiemannStrongApproximation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RiemannRochSpace.FiniteDimensional
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.Repartitions.IndexOfSpecialtyCohomology
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RiemannRoch.RiemannGenusStable
 section
 namespace FermatProofs.S_AlgebraicCurve_mem_repartitionsOf_iff_coe_mem_adeleBdd
 
@@ -111,7 +102,7 @@ theorem finite_setOf_not_adicValuation_le_of_mem_adeleBdd {E : Divisor K F} {β 
     {v : Place K F | ¬ v.adicValuation (β v) ≤ WithZero.exp (D v)}.Finite := by
   refine ((E - D).support.finite_toSet).subset ?_
   intro v hv
-  simp only [Set.mem_setOf_eq, not_le] at hv
+  simp only [Set.mem_ofPred_eq, not_le] at hv
   have hE := (mem_adeleBdd.mp hβ) v
   have hlt : WithZero.exp (D v) < WithZero.exp (E v) := lt_of_lt_of_le hv hE
   rw [WithZero.exp_lt_exp] at hlt
@@ -196,16 +187,16 @@ theorem cechH1ToH1_surjective {K F : Type*} [Field K] [Field F] [Algebra K F] [I
       rfl
     refine (finite_setOf_not_adicValuation_le_of_mem_adeleSpace hA' D).subset ?_
     intro v hv
-    simp only [Set.mem_setOf_eq] at hv ⊢
+    simp only [Set.mem_ofPred_eq] at hv ⊢
     by_cases hvS : v ∈ S₀
-    · simp only [hα'', if_pos hvS] at hv; exact absurd (by simp) hv
-    · simp only [hα'', if_neg hvS] at hv; exact hv
+    · simp only [hα'', ite_eq_left hvS] at hv; exact absurd (by simp) hv
+    · simp only [hα'', ite_eq_right hvS] at hv; exact hv
   obtain ⟨g, hg⟩ := exists_forall_adicValuation_sub_le_of_riemannGenusReachedAt h S₁ hv₁ D α'' (hα''fin.subset fun v hv => hv.2)
 
   have hgL : g ∈ lSpaceOn (S₀ ∩ S₁) D := by
     intro v hv
     have := hg v hv.2
-    simp only [hα'', if_pos hv.1, zero_sub, Valuation.map_neg] at this
+    simp only [hα'', ite_eq_left hv.1, zero_sub, Valuation.map_neg] at this
     exact this
   refine ⟨Submodule.Quotient.mk ⟨g, hgL⟩, ?_⟩
   rw [cechH1ToH1_mk, Submodule.Quotient.eq]
@@ -222,7 +213,7 @@ theorem cechH1ToH1_surjective {K F : Type*} [Field K] [Field F] [Algebra K F] [I
         exact this.resolve_left hvS
       rw [coe_extendOffChart_apply_of_not_mem g hvS]
       have := hg v hv₁'
-      simp only [hα'', if_neg hvS] at this
+      simp only [hα'', ite_eq_right hvS] at this
       exact this
   have hprin := algebraMap_mem_principalRepartitions (K := K) (F := F) hf
   have hmem : α - extendOffChart K S₀ g ∈ repartitionsOf D ⊔ principalRepartitions K F := by
@@ -276,13 +267,13 @@ theorem solution {K F : Type*} [Field K] [Field F] [Algebra K F] [IsCurveOver K 
         = Divisor.degree D + 1 - γ ∧
       (D₀ ≤ D → Subsingleton (cechH1 S₀ S₁ D)) := by
   obtain ⟨v₀, hv₀⟩ := h₀
-  haveI : Nonempty (Place K F) := ⟨v₀⟩
-  haveI : FiniteDimensional K ↥(LSpace D) := finiteDimensional_lSpace (K := K) (F := F) D
-  haveI : Module.Finite K (H1 D) := finite_H1_of_genusReached h D
+  have : Nonempty (Place K F) := ⟨v₀⟩
+  have : FiniteDimensional K ↥(LSpace D) := finiteDimensional_lSpace (K := K) (F := F) D
+  have : Module.Finite K (H1 D) := finite_H1_of_genusReached h D
   let e0 := cechH0Equiv hcover D
   let e1 : cechH1 S₀ S₁ D ≃ₗ[K] H1 D :=
     LinearEquiv.ofBijective (cechH1ToH1 hcover D) (cechH1ToH1_bijective h hcover ⟨v₀, hv₀⟩ h₁ D)
-  haveI : Module.Finite K (cechH1 S₀ S₁ D) := Module.Finite.equiv e1.symm
+  have : Module.Finite K (cechH1 S₀ S₁ D) := Module.Finite.equiv e1.symm
   have h0 : Module.finrank K ↥(cechH0 S₀ S₁ D) = ell D := e0.finrank_eq
   have h1 : Module.finrank K (cechH1 S₀ S₁ D) = indexOfSpecialty D := by
     rw [e1.finrank_eq, indexOfSpecialty_eq_finrank_H1]

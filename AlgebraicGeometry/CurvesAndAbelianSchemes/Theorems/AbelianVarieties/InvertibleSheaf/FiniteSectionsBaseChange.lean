@@ -1,10 +1,6 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.OfModules
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechFiniteness.LocallyTrivial
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.AbelianSchemes.JacobianBaseChangeToField
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisedAbelianScheme
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationRosati
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_finite_sections_pullback_fst_of_abelianSchemePropertyBundle
 attribute [-instance] AlgebraicGeometry.OModulePresheaf.instSubsingletonObjZero AlgebraicGeometry.OModulePresheaf.Leray.relAltC_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltCechDifferential_modΓ AlgebraicGeometry.OModulePresheaf.Leray.relAltC_modΓ AlgebraicGeometry.OModulePresheaf.Leray.biC_abGrp AlgebraicGeometry.OModulePresheaf.Leray.relAltH_modΓ AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltCechDifferential_smul AlgebraicGeometry.OModulePresheaf.Leray.relAltH_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.relAltH_smul AlgebraicGeometry.OModulePresheaf.Leray.biC_module AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instDecidableEqIdx AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintype AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instLinearOrder AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintypeIdx DoubleComplex.instModuleE₂I DoubleComplex.Bounded.modR DoubleComplex.instModuleE₂II DoubleComplex.instAddCommGroupE₂II DoubleComplex.Bounded.abGrp DoubleComplex.instAddCommGroupE₂I ProjSpaceCech.GradedModule.H.module ProjSpaceCech.GradedModule.H.addCommGroup ProjSpaceCech.GradedModule.sec.instAdd ProjSpaceCech.GradedModule.sec.instNeg ProjSpaceCech.GradedModule.addCommGroup₂ ProjSpaceCech.GradedModule.Frac.setoid ProjSpaceCech.GradedModule.modR ProjSpaceCech.GradedModule.sec.instModule ProjSpaceCech.GradedModule.sec.instAddCommGroup ProjSpaceCech.GradedModule.sec.instZero ProjSpaceCech.GradedModule.Presentation.fJ ProjSpaceCech.GradedModule.sec.instSMul ProjSpaceCech.Twist.H.module ProjSpaceCech.Idx.instFintype ProjSpaceCech.Twist.H.addCommGroup ProjSpaceCech.Idx.instDecidableEq ProjSpaceCech.Twist.Mon.instDecidableEq ProjSpaceCech.Twist.cochain.instAddCommGroup ProjSpaceCech.Twist.cochain.instModule
@@ -31,8 +27,8 @@ theorem solution
   let p₁ : X ⟶ A := Limits.pullback.fst f g
   let M' : X.Modules := (Scheme.Modules.pullback p₁).obj M
   have hA' : AbelianSchemePropertyBundle k' π := hA.baseChange_of_field g
-  haveI : IsProper π := hA'.proper
-  haveI : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace π
+  have : IsProper π := hA'.proper
+  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace π
   have hM' : Scheme.Modules.IsInvertible M' := hM.pullback p₁
 
   let 𝒰 := X.affineCover.finiteSubcover
@@ -48,9 +44,9 @@ theorem solution
   let F := OModulePresheaf.ofModules π M'
   have hfin : F.CechFinite K :=
     OModulePresheaf.cechFinite_ofModules_of_locallyTrivial π M' hM'.exists_trivialization K
-  haveI hH0 : Module.Finite k' (F.H0 K) := hfin.1
+  have hH0 : Module.Finite k' (F.H0 K) := hfin.1
 
-  letI instK : ∀ U : X.Opens, Module k' Γ(M', U) := fun U => Scheme.TwoAffineOpenCover.moduleSectionsOfHom π M' U
+  let instK : ∀ U : X.Opens, Module k' Γ(M', U) := fun U => Scheme.TwoAffineOpenCover.moduleSectionsOfHom π M' U
   let ρ : Γ(M', ⊤) →ₗ[k'] F.cochain K 0 :=
     LinearMap.pi fun s => Scheme.TwoAffineOpenCover.restrictSections π M' (le_top : K.inter s ≤ ⊤)
   have hρ : ∀ m, ρ m ∈ F.H0 K := by

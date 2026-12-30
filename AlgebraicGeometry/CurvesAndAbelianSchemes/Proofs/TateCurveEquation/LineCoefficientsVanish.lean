@@ -1,10 +1,8 @@
-import Mathlib
 import Mathlib.NumberTheory.Padics.PadicNumbers
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.TateCurve.QShift
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCurve.DefectQExpansion
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCurve.XCoordinatePeriodic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCurve.YCoordinatePeriodic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 namespace FermatProofs.S_TateCurve_lineCoeff_eq_zero
 
 open scoped NNReal
@@ -137,6 +135,6 @@ private theorem four_mul_defectCoeff_eq_qshift' [CharZero K] {u : K} (hu : 1 < �
 end TateCurve
 
 theorem solution : ∀ N k : ℕ, 1 ≤ k → k ≤ N → lineCoeff N k = 0 := by
-  haveI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+  have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   exact lineCoeff_eq_zero_of_defectCoeff_eq_qShift (K := ℚ_[2])
     fun v hv M => TateCurve.four_mul_defectCoeff_eq_qshift' hv M

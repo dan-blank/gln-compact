@@ -15,9 +15,9 @@ theorem solution
     (hq : F.IsQuasicoherent) (U : V.affineOpens) (f : Γ(V, U.1)) :
     letI := F.moduleRestrict (V.basicOpen_le f)
     IsLocalizedModule (Submonoid.powers f) (F.resₗ (V.basicOpen_le f)) := by
-  letI := F.moduleRestrict (V.basicOpen_le f)
+  let := F.moduleRestrict (V.basicOpen_le f)
   obtain ⟨hsurj, hker⟩ := hq U f
-  haveI := U.2.isLocalization_basicOpen f
+  have := U.2.isLocalization_basicOpen f
   refine ⟨?_, ?_, ?_⟩
   · rintro ⟨_, n, rfl⟩
     obtain ⟨u, hu⟩ := IsLocalization.map_units (M := Submonoid.powers f) Γ(V, V.basicOpen f) ⟨f ^ n, n, rfl⟩

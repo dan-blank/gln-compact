@@ -1,5 +1,3 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.TateCurve.PointSeries
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.TateCurve.PointXNormalForm
 
 open TateCurve

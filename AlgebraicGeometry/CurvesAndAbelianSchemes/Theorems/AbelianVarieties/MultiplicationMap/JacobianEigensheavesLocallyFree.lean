@@ -1,16 +1,3 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawKernel
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawTranslation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.MultiplicationEigensections
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Constructions
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.OfModules
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.MonoidalLocalization
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.TensorPower
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionsTensorBasic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.TorsionSubschemes.JacobianKernelRank
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.AffineOpens.FiniteFlatPreimage
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.MultiplicationMap.JacobianLiftsDifferByTorsionTranslate
@@ -39,18 +26,18 @@ theorem solution
       (∀ s' : Γ(Y, b ⁻¹ᵁ U),
         τ (((pullback.snd a b).appLE (b ⁻¹ᵁ U) ((pullback.fst a b) ⁻¹ᵁ (a ⁻¹ᵁ U)) hle₂).hom s') = 1 ⊗ₜ s')
   := by
-  letI iA : Algebra Γ(Z, U) Γ(X, a ⁻¹ᵁ U) := (a.app U).hom.toAlgebra
-  letI iB : Algebra Γ(Z, U) Γ(Y, b ⁻¹ᵁ U) := (b.app U).hom.toAlgebra
+  let iA : Algebra Γ(Z, U) Γ(X, a ⁻¹ᵁ U) := (a.app U).hom.toAlgebra
+  let iB : Algebra Γ(Z, U) Γ(Y, b ⁻¹ᵁ U) := (b.app U).hom.toAlgebra
   have hUX : IsAffineOpen (a ⁻¹ᵁ U) := hU.preimage a
   have hUT : IsAffineOpen (b ⁻¹ᵁ U) := hU.preimage b
-  haveI : IsAffineHom (pullback.fst a b) := MorphismProperty.pullback_fst _ _ inferInstance
+  have : IsAffineHom (pullback.fst a b) := MorphismProperty.pullback_fst _ _ inferInstance
   have hW : IsAffineOpen ((pullback.fst a b) ⁻¹ᵁ (a ⁻¹ᵁ U)) := hUX.preimage _
   refine ⟨hW, ?_⟩
   have hsq := Scheme.Hom.isPullback_resLE (IsPullback.of_hasPullback a b) (US := U) (UT := b ⁻¹ᵁ U)
     (UX := a ⁻¹ᵁ U) le_rfl le_rfl (UY := (pullback.fst a b) ⁻¹ᵁ (a ⁻¹ᵁ U)) (inf_eq_left.mpr hle₂).symm
-  haveI : IsAffine (a ⁻¹ᵁ U) := hUX
-  haveI : IsAffine (b ⁻¹ᵁ U) := hUT
-  haveI : IsAffine U := hU
+  have : IsAffine (a ⁻¹ᵁ U) := hUX
+  have : IsAffine (b ⁻¹ᵁ U) := hUT
+  have : IsAffine U := hU
   have hpo := isPushout_appTop_of_isPullback hsq
   have key : ∀ {S T : Scheme.{u}} (φ : S ⟶ T) (O : T.Opens) (V : S.Opens) (e : V ≤ φ ⁻¹ᵁ O),
       (φ.resLE O V e).appTop ≫ V.topIso.hom = O.topIso.hom ≫ φ.appLE O V e := by
@@ -221,8 +208,8 @@ theorem solution
   obtain ⟨-, -, hNfin, hNflat, hNsurj, -⟩ :=
     GoodReductionJacobian.RelativeGroupLaw.isFinite_schemeKerStr_and_finrank_eq_pow_and_finrank_schemeNsmul_eq_pow
       K f L hc hA g n hn'
-  haveI := hNfin
-  haveI := hNflat
+  have := hNfin
+  have := hNflat
   obtain ⟨hUaff, hinj, hff⟩ :=
     AlgebraicGeometry.isAffineOpen_preimage_and_faithfullyFlat_of_isFinite_of_flat_of_surjective
       (L.schemeNsmul n) hNsurj U.1 U.2
@@ -232,8 +219,8 @@ theorem solution
     rw [val_smul, val_smul, val_eigenOne, mul_one, mul_one, phi_eq_app, phi_eq_app] at h1
     exact hinj h1
   · intro m
-    letI alg : Algebra Γ(A, U.1) Γ(A, (L.schemeNsmul n) ⁻¹ᵁ U.1) := ((L.schemeNsmul n).app U.1).hom.toAlgebra
-    haveI : Module.FaithfullyFlat Γ(A, U.1) Γ(A, (L.schemeNsmul n) ⁻¹ᵁ U.1) := hff
+    let alg : Algebra Γ(A, U.1) Γ(A, (L.schemeNsmul n) ⁻¹ᵁ U.1) := ((L.schemeNsmul n).app U.1).hom.toAlgebra
+    have : Module.FaithfullyFlat Γ(A, U.1) Γ(A, (L.schemeNsmul n) ⁻¹ᵁ U.1) := hff
     have heff := Algebra.IsEffective.of_faithfullyFlat Γ(A, U.1) Γ(A, (L.schemeNsmul n) ⁻¹ᵁ U.1)
     have hle₂ : (pullback.fst (L.schemeNsmul n) (L.schemeNsmul n)) ⁻¹ᵁ ((L.schemeNsmul n) ⁻¹ᵁ U.1) ≤
         (pullback.snd (L.schemeNsmul n) (L.schemeNsmul n)) ⁻¹ᵁ ((L.schemeNsmul n) ⁻¹ᵁ U.1) := by
@@ -401,12 +388,12 @@ theorem solution
     exact hn (by simp)
   have hcard : Nat.card ↥(L.torsionSubset (𝟙 (Spec (CommRingCat.of K))) n) = n ^ (2 * g) :=
     GoodReductionJacobian.RelativeGroupLaw.natCard_isTorsionPoint_eq_pow_of_natCast_ne_zero K f L hc hA g n hn
-  haveI hfin : Finite ↥(L.torsionSubset (𝟙 (Spec (CommRingCat.of K))) n) :=
+  have hfin : Finite ↥(L.torsionSubset (𝟙 (Spec (CommRingCat.of K))) n) :=
     Nat.finite_of_card_ne_zero (by rw [hcard]; exact pow_ne_zero _ hn')
-  letI : Fintype ↥(L.torsionSubset (𝟙 (Spec (CommRingCat.of K))) n) := Fintype.ofFinite _
+  let : Fintype ↥(L.torsionSubset (𝟙 (Spec (CommRingCat.of K))) n) := Fintype.ofFinite _
   refine ⟨inferInstance, fun U a => ?_⟩
 
-  letI grp : Group (SchemeHomOver (𝟙 (Spec (CommRingCat.of K))) f) := L.pointGroup (𝟙 (Spec (CommRingCat.of K)))
+  let grp : Group (SchemeHomOver (𝟙 (Spec (CommRingCat.of K))) f) := L.pointGroup (𝟙 (Spec (CommRingCat.of K)))
   have hmul : ∀ x y : SchemeHomOver (𝟙 (Spec (CommRingCat.of K))) f, x * y = L.mul _ x y := fun _ _ => rfl
 
   show L.IsEigensection n hG χ U _
@@ -531,10 +518,10 @@ theorem solution
         P ≠ L.one (𝟙 (Spec (CommRingCat.of K))) →
           x.1.base (IsLocalRing.closedPoint K) ∉ A.basicOpen ((L.deckApp n P (hG P hP) U.1).hom a) := by
   classical
-  haveI : IsProper f := hA.proper
+  have : IsProper f := hA.proper
 
   have hn0 : n ≠ 0 := by rintro rfl; exact hn (by simp)
-  haveI : IsFinite (L.schemeNsmul n) :=
+  have : IsFinite (L.schemeNsmul n) :=
     (RelativeGroupLaw.isFinite_schemeKerStr_and_finrank_eq_pow_and_finrank_schemeNsmul_eq_pow K f L hc hA g n hn0).2.2.1
   have hW : IsAffineOpen ((L.schemeNsmul n) ⁻¹ᵁ U.1) := U.2.preimage (L.schemeNsmul n)
 
@@ -560,8 +547,8 @@ theorem solution
 
   have hclosed : ∀ y : SchemeHomOver (𝟙 (Spec (CommRingCat.of K))) f, IsClosed ({y.1.base pt} : Set A) := by
     intro y
-    haveI : IsClosedImmersion (y.1 ≫ f) := by rw [y.2]; infer_instance
-    haveI : IsClosedImmersion y.1 := IsClosedImmersion.of_comp y.1 f
+    have : IsClosedImmersion (y.1 ≫ f) := by rw [y.2]; infer_instance
+    have : IsClosedImmersion y.1 := IsClosedImmersion.of_comp y.1 f
     have hr : Set.range y.1.base = {y.1.base pt} := by
       ext q
       simp only [Set.mem_range, Set.mem_singleton_iff]
@@ -579,7 +566,7 @@ theorem solution
     have h1 : (L.mul (𝟙 (Spec (CommRingCat.of K))) x P).1 = x.1 :=
       hinj _ _ (L.mul (𝟙 (Spec (CommRingCat.of K))) x P).2 x.2 heq
     have h2 : L.mul (𝟙 (Spec (CommRingCat.of K))) x P = x := Subtype.ext h1
-    letI := L.pointGroup (𝟙 (Spec (CommRingCat.of K)))
+    let := L.pointGroup (𝟙 (Spec (CommRingCat.of K)))
     have h3 : x * P = x * 1 := by
       change L.mul _ x P = L.mul _ x (L.one _)
       rw [h2, L.mul_one]
@@ -606,7 +593,7 @@ theorem solution
       (hW.primeIdealOf ⟨(L.translate P).base z, hT P hP⟩).asIdeal else ⊤
   have hm : ∀ (P : SchemeHomOver (𝟙 (Spec (CommRingCat.of K))) f)
       (hP : P ∈ L.torsionSubset (𝟙 (Spec (CommRingCat.of K))) n),
-      m P = (hW.primeIdealOf ⟨(L.translate P).base z, hT P hP⟩).asIdeal := fun P hP => dif_pos hP
+      m P = (hW.primeIdealOf ⟨(L.translate P).base z, hT P hP⟩).asIdeal := fun P hP => dite_eq_left hP
   let T : Finset (SchemeHomOver (𝟙 (Spec (CommRingCat.of K))) f) :=
     hfinT.toFinset.filter (· ≠ L.one (𝟙 (Spec (CommRingCat.of K))))
   have hTmem : ∀ P, P ∈ T ↔ P ∈ L.torsionSubset (𝟙 (Spec (CommRingCat.of K))) n ∧
@@ -813,8 +800,8 @@ namespace PointSpecializesClosedPoint
 theorem main (K : Type u) [Field K] [IsAlgClosed K] {A : Scheme.{u}} (f : A ⟶ Spec (CommRingCat.of K))
     (hA : AbelianSchemePropertyBundle K f) (z : A) :
     ∃ x : SchemeHomOver (𝟙 (Spec (CommRingCat.of K))) f, z ⤳ x.1.base (IsLocalRing.closedPoint K) := by
-  haveI := hA.proper
-  haveI : CompactSpace A := by
+  have := hA.proper
+  have : CompactSpace A := by
     constructor
     have h := QuasiCompact.isCompact_preimage (f := f) Set.univ isOpen_univ isCompact_univ
     simpa using h
@@ -902,7 +889,7 @@ theorem main
   obtain ⟨-, -, hfinN, -, hsurjN, -⟩ :=
     GoodReductionJacobian.RelativeGroupLaw.isFinite_schemeKerStr_and_finrank_eq_pow_and_finrank_schemeNsmul_eq_pow
       K f L hc hA g n hn0
-  haveI := hfinN
+  have := hfinN
 
   obtain ⟨z, hz0⟩ := hsurjN y
   have hz : (L.schemeNsmul n).base z = y := hz0
@@ -923,7 +910,7 @@ theorem main
   obtain ⟨instF, hres⟩ :=
     GoodReductionJacobian.AbelianSchemePropertyBundle.exists_fintype_torsionSubset_sum_deckApp_mem_eigenSubmodule
       K f L hc hA g n hn hG χ hχ
-  letI := instF
+  let := instF
   let s₀ : (L.eigenSubpresheaf n hG χ).obj U :=
     ⟨∑ P : ↥(L.torsionSubset (𝟙 (Spec (CommRingCat.of K))) n),
         L.nsmulConst n U (χ P.1)⁻¹ * (L.deckApp n P.1 (hG P.1 P.2) U).hom a, hres U a⟩
@@ -982,7 +969,7 @@ theorem main
     rw [s₀.2 P hP, Scheme.basicOpen_mul] at h1
     exact h1.2
 
-  haveI : UniversallyClosed (L.schemeNsmul n) := inferInstance
+  have : UniversallyClosed (L.schemeNsmul n) := inferInstance
   obtain ⟨V, hyV, hVU, hVs⟩ :=
     AlgebraicGeometry.exists_affineOpens_le_preimage_le_basicOpen_of_universallyClosed (L.schemeNsmul n) U y hyU
       (s₀.1 : Γ(A, (L.schemeNsmul n) ⁻¹ᵁ U)) exists_place_above₆

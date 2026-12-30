@@ -61,7 +61,7 @@ theorem relCover_le :
 theorem ker_relAltCechDifferential_zero :
     letI := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
     LinearMap.ker (relAltCechDifferential p πZ K' U 0) = LinearMap.range (relAug p πZ K' U) := by
-  letI := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
+  let := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
   refine le_antisymm (fun z hz => ?_) (fun _ ⟨w, hw⟩ => hw ▸ ?_)
   ·
     have hkey : ∀ (σ σ' : K'.Idx 0), σ' = σ → ∀ {O : V'.Opens}
@@ -149,7 +149,7 @@ theorem toRelH_apply (w : (pullOpen p πZ (⊤ : V'.Opens)).obj U) :
   rfl
 
 theorem toRelH_bijective : Function.Bijective (toRelH K' p πZ U) := by
-  letI := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
+  let := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
   have hbot : relAltCechCoboundaries p πZ K' U 0 = ⊥ := rfl
   constructor
   · intro w₁ w₂ h
@@ -164,7 +164,7 @@ theorem toRelH_bijective : Function.Bijective (toRelH K' p πZ U) := by
 
 theorem toRelH_smul (a : Γ(Z, U)) (w : (pullOpen p πZ (⊤ : V'.Opens)).obj U) :
     toRelH K' p πZ U (a • w) = a • toRelH K' p πZ U w := by
-  letI := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
+  let := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
   refine congrArg Submodule.Quotient.mk (Subtype.ext (funext fun τ => ?_))
   have hstep : ∀ (x : Γ(V', (⊤ : V'.Opens) ⊓ (Opens.map p.base).obj U)),
       (V'.presheaf.map (homOfLE (inf_le_inf_right ((Opens.map p.base).obj U)
@@ -179,7 +179,7 @@ theorem toRelH_smul (a : Γ(Z, U)) (w : (pullOpen p πZ (⊤ : V'.Opens)).obj U)
 theorem toRelH_res {U U' : Z.Opens} (h : U ≤ U') (w : (pullOpen p πZ (⊤ : V'.Opens)).obj U') :
     toRelH K' p πZ U ((pullOpen p πZ (⊤ : V'.Opens)).res h w)
       = (relHPresheaf p πZ K' 0).res h (toRelH K' p πZ U' w) := by
-  letI := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
+  let := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
   refine congrArg Submodule.Quotient.mk (Subtype.ext (funext fun τ => ?_))
   show (V'.presheaf.map _).hom ((V'.presheaf.map _).hom w)
     = (V'.presheaf.map _).hom ((V'.presheaf.map _).hom w)
@@ -220,7 +220,7 @@ theorem relAug_relHZeroHom_mk (U : Z.Opens)
       ↥(LinearMap.ker (relAltCechDifferential p πZ K' U 0))) :
     letI := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
     relAug p πZ K' U ((relHZeroHom K' p πZ).app U (Submodule.Quotient.mk x)) = x.1 := by
-  letI := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
+  let := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
   have hbot : relAltCechCoboundaries p πZ K' U 0 = ⊥ := rfl
   set w := (relHZeroHom K' p πZ).app U (Submodule.Quotient.mk x) with hw
   have h1 : toRelH K' p πZ U w = Submodule.Quotient.mk x := toRelH_relHEquiv K' p πZ U _

@@ -1,9 +1,5 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.GluingOfCocycle
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.ProjPresentation
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveEmbeddings.MorphismFromSections
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Basic
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_exists_forall_exists_eq_and_map_eq_pow_mul_map_of_basicOpen_eq_inf
 
@@ -40,9 +36,9 @@ theorem solution
         Z.presheaf.map (homOfLE (inf_le_left : V j ⊓ V i₀ ≤ V j)).op (w j i₀) ^ n *
           Z.presheaf.map (homOfLE (inf_le_right : V j ⊓ V i₀ ≤ V i₀)).op g := by
     intro j
-    letI : Algebra Γ(Z, V j) Γ(Z, V j ⊓ V i₀) :=
+    let : Algebra Γ(Z, V j) Γ(Z, V j ⊓ V i₀) :=
       (Z.presheaf.map (homOfLE (inf_le_left : V j ⊓ V i₀ ≤ V j)).op).hom.toAlgebra
-    haveI : IsLocalization.Away (w j i₀) Γ(Z, V j ⊓ V i₀) :=
+    have : IsLocalization.Away (w j i₀) Γ(Z, V j ⊓ V i₀) :=
       (hV j).isLocalization_of_eq_basicOpen (w j i₀) (homOfLE inf_le_left) (hW3 j i₀).symm
     obtain ⟨⟨a, ⟨s, ⟨n, rfl⟩⟩⟩, h⟩ := IsLocalization.surj (Submonoid.powers (w j i₀))
       (Z.presheaf.map (homOfLE (inf_le_right : V j ⊓ V i₀ ≤ V i₀)).op g)
@@ -86,9 +82,9 @@ theorem solution
     have hT : (V j ⊓ V m) ⊓ (V j ⊓ V i₀) =
         Z.basicOpen (Z.presheaf.map (homOfLE (inf_le_left : V j ⊓ V m ≤ V j)).op (w j i₀)) := by
       rw [Scheme.basicOpen_res, hW3]
-    letI : Algebra Γ(Z, V j ⊓ V m) Γ(Z, (V j ⊓ V m) ⊓ (V j ⊓ V i₀)) :=
+    let : Algebra Γ(Z, V j ⊓ V m) Γ(Z, (V j ⊓ V m) ⊓ (V j ⊓ V i₀)) :=
       (Z.presheaf.map (homOfLE (inf_le_left : (V j ⊓ V m) ⊓ (V j ⊓ V i₀) ≤ V j ⊓ V m)).op).hom.toAlgebra
-    haveI : IsLocalization.Away (Z.presheaf.map (homOfLE (inf_le_left : V j ⊓ V m ≤ V j)).op (w j i₀))
+    have : IsLocalization.Away (Z.presheaf.map (homOfLE (inf_le_left : V j ⊓ V m ≤ V j)).op (w j i₀))
         Γ(Z, (V j ⊓ V m) ⊓ (V j ⊓ V i₀)) :=
       hjm.isLocalization_of_eq_basicOpen _ (homOfLE inf_le_left) hT
 
@@ -231,15 +227,15 @@ theorem subsingleton_functions_bot : Subsingleton (Γ(Y, (⊥ : Y.Opens)) : Type
   refine ⟨fun a b => ?_⟩
   have h1 : ∀ x : Γ(Y, (⊥ : Y.Opens)), e.inv.hom (e.hom.hom x) = x := fun x => by
     have := congrArg (fun φ => (ConcreteCategory.hom φ) x) e.hom_inv_id
-    simpa using this
+    simp
   rw [← h1 a, ← h1 b, Subsingleton.elim (e.hom.hom a) (e.hom.hom b)]
 
 theorem bijective_smul_bot (M : Y.Modules) (s : Γ(M, ⊤)) (W : Y.Opens) (hW : W ≤ ⊥) :
     Function.Bijective fun g : Γ(Y, W) => g • (M.presheaf.map (homOfLE (le_top : W ≤ ⊤)).op s : Γ(M, W)) := by
   have hW' : W = ⊥ := le_bot_iff.1 hW
   subst hW'
-  haveI : Subsingleton (Γ(M, (⊥ : Y.Opens)) : Type _) := subsingleton_sections_bot M
-  haveI : Subsingleton (Γ(Y, (⊥ : Y.Opens)) : Type _) := subsingleton_functions_bot
+  have : Subsingleton (Γ(M, (⊥ : Y.Opens)) : Type _) := subsingleton_sections_bot M
+  have : Subsingleton (Γ(Y, (⊥ : Y.Opens)) : Type _) := subsingleton_functions_bot
   exact ⟨fun a b _ => Subsingleton.elim a b, fun m => ⟨0, Subsingleton.elim _ _⟩⟩
 
 theorem isUnit_of_frames {M : Y.Modules} {W : Y.Opens} (s t : Γ(M, W))
@@ -340,7 +336,7 @@ theorem solution
   have hU'e : ∀ i, U' (e i) = V i := by
     intro i
     have h : ∃ i', e i' = e i := ⟨i, rfl⟩
-    simp only [U', dif_pos h]
+    simp only [U', dite_eq_left h]
     rw [he h.choose_spec]
   have hU' : iSup U' = ⊤ := by
     apply top_le_iff.1
@@ -354,7 +350,7 @@ theorem solution
     · obtain ⟨i, rfl⟩ := h
       rw [hU'e] at hW
       exact bijective_smul_of_map_eq_glueFrame c (σ (e i)) i (hσe i) W hW
-    · have hbot : U' α = ⊥ := dif_neg h
+    · have hbot : U' α = ⊥ := dite_eq_right h
       rw [hbot] at hW
       exact bijective_smul_bot _ _ W hW
   obtain ⟨𝔓, h𝔓σ, h𝔓U⟩ :=
@@ -434,7 +430,7 @@ universe u
 
 theorem isImmersion_respectsRight_isOpenImmersion :
     MorphismProperty.RespectsRight @IsImmersion @IsOpenImmersion :=
-  ⟨fun i hi f hf => by haveI := hi; haveI := hf; infer_instance⟩
+  ⟨fun i hi f hf => by have := hi; have := hf; infer_instance⟩
 
 theorem surjective_app_of_eq {X Y : Scheme.{u}} (f : X ⟶ Y) (U V : Y.Opens) (e : V = U)
     (hs : Function.Surjective (f.app U)) : Function.Surjective (f.app V) := by
@@ -443,8 +439,8 @@ theorem surjective_app_of_eq {X Y : Scheme.{u}} (f : X ⟶ Y) (U V : Y.Opens) (e
 theorem isClosedImmersion_morphismRestrict_of_surjective {X Y : Scheme.{u}} (f : X ⟶ Y)
     (U : Y.Opens) (hU : IsAffineOpen U) (hfU : IsAffineOpen (f ⁻¹ᵁ U))
     (hs : Function.Surjective (f.app U)) : IsClosedImmersion (f ∣_ U) := by
-  haveI : IsAffine U := hU
-  haveI : IsAffine (f ⁻¹ᵁ U) := hfU
+  have : IsAffine U := hU
+  have : IsAffine (f ⁻¹ᵁ U) := hfU
   rw [HasAffineProperty.iff_of_isAffine (P := @IsClosedImmersion)]
   refine ⟨hfU, ?_⟩
   rw [morphismRestrict_appTop]
@@ -462,7 +458,7 @@ theorem isImmersion_of_affine_charts {Y P : Scheme.{u}} (φ : Y ⟶ P) {J : Type
     (hWaff : ∀ j, IsAffineOpen (W j)) (hYaff : ∀ j, IsAffineOpen (φ ⁻¹ᵁ W j))
     (hcov : ⨆ j, φ ⁻¹ᵁ W j = ⊤) (hsurj : ∀ j, Function.Surjective (φ.app (W j))) :
     IsImmersion φ := by
-  haveI := isImmersion_respectsRight_isOpenImmersion
+  have := isImmersion_respectsRight_isOpenImmersion
   have hrange : Set.range φ.base ⊆ ((⨆ j, W j : P.Opens) : Set P) := by
     rintro _ ⟨y, rfl⟩
     have hy : y ∈ (⨆ j, φ ⁻¹ᵁ W j : Y.Opens) := by rw [hcov]; trivial
@@ -472,7 +468,7 @@ theorem isImmersion_of_affine_charts {Y P : Scheme.{u}} (φ : Y ⟶ P) {J : Type
     exact ⟨j, hj⟩
   exact IsZariskiLocalAtTarget.of_range_subset_iSup (P := @IsImmersion) W hrange
     (fun j => by
-      haveI := isClosedImmersion_morphismRestrict_of_surjective φ (W j) (hWaff j) (hYaff j) (hsurj j)
+      have := isClosedImmersion_morphismRestrict_of_surjective φ (W j) (hWaff j) (hYaff j) (hsurj j)
       infer_instance)
 
 end ImmersionOfSurjectiveApp
@@ -513,7 +509,7 @@ namespace AmpleChartsAux
 theorem exists_finset_forall_surjective {B C : Type} [CommRing B] [CommRing C] (f : B →+* C) (hf : f.FiniteType) :
     ∃ s : Finset C, ∀ (D : Type) [CommRing D] (ψ : D →+* C) (θ : B →+* D), ψ.comp θ = f →
       (∀ x ∈ s, x ∈ Set.range ψ) → Function.Surjective ψ := by
-  letI : Algebra B C := f.toAlgebra
+  let : Algebra B C := f.toAlgebra
   obtain ⟨s, hs⟩ := hf
   refine ⟨s, fun D _ ψ θ hcomp hsub => ?_⟩
   let S : Subalgebra B C :=
@@ -548,7 +544,7 @@ lemma SpecMap_awayToSection_comp_awayι {n : ℕ} (i : Fin (n + 1)) :
       (ProjSpace.X_mem_one R n i) one_pos).fromSpec := by
   have hU := Proj.isAffineOpen_basicOpen (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) (MvPolynomial.X i)
       (ProjSpace.X_mem_one R n i) one_pos
-  haveI : IsAffine (Proj.basicOpen (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) (MvPolynomial.X i)) := hU
+  have : IsAffine (Proj.basicOpen (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) (MvPolynomial.X i)) := hU
   rw [Proj.awayι, IsAffineOpen.fromSpec, ← Category.assoc]
   congr 1
   rw [Iso.comp_inv_eq, Iso.eq_inv_comp, Proj.basicOpenIsoSpec_hom, IsAffineOpen.isoSpec_hom, Proj.basicOpenToSpec]
@@ -575,7 +571,7 @@ theorem solution
   choose s hs using hgen
 
   let I : Type := Σ i : Fin r, ↥(s i)
-  haveI : Fintype I := inferInstance
+  have : Fintype I := inferInstance
   have hC1 := fun x : I => AlgebraicGeometry.Scheme.exists_forall_exists_eq_and_map_eq_pow_mul_map_of_basicOpen_eq_inf
     V hVaff w hw1 hw2 hw3 x.1 (x.2 : Γ(Y, V x.1))
   choose k₀ hk₀ using hC1
@@ -595,11 +591,11 @@ theorem solution
   have he : Function.Injective e := by
     intro i j h; exact Fin.ext (by simpa [e] using congrArg Fin.val h)
   have hae : ∀ i j : Fin r, a (e i) j = w j i ^ k := by
-    intro i j; simp only [a, e, dif_pos i.isLt]
+    intro i j; simp only [a, e, dite_eq_left i.isLt]
   have a_ext : ∀ (x : I) (j : Fin r), a ⟨r + (eI x).val, by omega⟩ j = t x j := by
     intro x j
     simp only [a]
-    rw [dif_neg (by omega), dif_pos (by simp)]
+    rw [dite_eq_right (by omega), dite_eq_left (by simp)]
     congr 1
     have : (⟨r + (eI x).val - r, by omega⟩ : Fin M) = eI x := Fin.ext (by simp)
     rw [this, Equiv.symm_apply_apply]
@@ -609,12 +605,12 @@ theorem solution
           Y.presheaf.map (homOfLE (inf_le_right : V j ⊓ V m ≤ V m)).op (a α m) := by
     intro α j m
     by_cases h : α.val < r
-    · simp only [a, dif_pos h, map_pow]
+    · simp only [a, dite_eq_left h, map_pow]
       rw [hw2 j m ⟨α.val, h⟩, mul_pow]
     · by_cases h' : α.val - r < M
-      · simp only [a, dif_neg h, dif_pos h']
+      · simp only [a, dite_eq_right h, dite_eq_left h']
         exact ht₂ _ j m
-      · simp only [a, dif_neg h, dif_neg h', map_zero, mul_zero]
+      · simp only [a, dite_eq_right h, dite_eq_right h', map_zero, mul_zero]
 
   let c : Scheme.Modules.UnitCocycle V :=
     { u := fun i j => rO (inf_le_left : V i ⊓ V j ≤ V i) (w i j) ^ k

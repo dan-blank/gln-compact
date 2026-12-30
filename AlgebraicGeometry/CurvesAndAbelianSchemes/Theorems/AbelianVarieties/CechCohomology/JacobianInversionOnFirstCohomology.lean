@@ -1,16 +1,6 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.OrderedAffineCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.CoverComap
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.CochainPullback
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.CupProduct
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.PullbackDifferenceCoboundary
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.CoboundaryOfSliceCoboundaries
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.DifferentialUnitPullback
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.GlobalFunctions.JacobianGlobalFunctionsOfFibre
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Morphisms.PullbackAffineSectionsTensor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.PullbackComposition
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.RefinementEquivSeparated
 section
@@ -155,7 +145,7 @@ theorem solution
           OModulePresheaf.unitPullback (πX := pullback.fst f f ≫ f) (pullback.snd f f) 𝒲 𝒦 lam₂ h₂ 1 z := by
   classical
 
-  haveI : IsProper f := hA.proper
+  have : IsProper f := hA.proper
   let e : Spec (CommRingCat.of k) ⟶ A := (L.one (𝟙 _)).1
   have he : e ≫ f = 𝟙 _ := (L.one (𝟙 _)).2
   let p₁ := pullback.fst f f
@@ -176,10 +166,10 @@ theorem solution
   have hiX₂ : iX ≫ pullback.snd f f = f ≫ e := pullback.lift_snd _ _ _
   have hiY₁ : iY ≫ pullback.fst f f = f ≫ e := pullback.lift_fst _ _ _
   have hiY₂ : iY ≫ pullback.snd f f = 𝟙 A := pullback.lift_snd _ _ _
-  haveI : IsClosedImmersion iX := by
+  have : IsClosedImmersion iX := by
     have : IsClosedImmersion (iX ≫ pullback.fst f f) := by rw [hiX₁]; infer_instance
     exact IsClosedImmersion.of_comp iX (pullback.fst f f)
-  haveI : IsClosedImmersion iY := by
+  have : IsClosedImmersion iY := by
     have : IsClosedImmersion (iY ≫ pullback.snd f f) := by rw [hiY₂]; infer_instance
     exact IsClosedImmersion.of_comp iY (pullback.snd f f)
 
@@ -273,8 +263,8 @@ theorem solution
     rw [unitPullback_const_one, sub_zero] at hb₂
     exact ⟨b₁ - b₂, by rw [map_sub, hb₁, hb₂]⟩
 
-  haveI : IsAffineHom iX := inferInstance
-  haveI : IsAffineHom iY := inferInstance
+  have : IsAffineHom iX := inferInstance
+  have : IsAffineHom iY := inferInstance
   obtain ⟨b, hb⟩ := AlgebraicGeometry.OModulePresheaf.exists_d_eq_of_d_comap_slice_eq_of_bijective_algebraMap f f hX hX e he e he
     (pullback.fst f f) (pullback.snd f f) (IsPullback.of_hasPullback f f) iX hiX₁ hiX₂ iY hiY₁ hiY₂ 𝒲 c hc
     (by
@@ -346,7 +336,7 @@ theorem solution
       f f (𝒦.U i) (𝒦.isAffineOpen i) (𝒦.U j) (𝒦.isAffineOpen j)).1
 
   let γ : pullback f f ⟶ pullback (μ ≫ f) f := pullback.lift (𝟙 _) μ (Category.id_comp (μ ≫ f))
-  haveI : IsClosedImmersion γ := inferInstance
+  have : IsClosedImmersion γ := inferInstance
   have box3 : ∀ i j l : 𝒦.ι,
       IsAffineOpen (pullback.fst f f ⁻¹ᵁ 𝒦.U i ⊓ pullback.snd f f ⁻¹ᵁ 𝒦.U j ⊓ μ ⁻¹ᵁ 𝒦.U l) := by
     intro i j l
@@ -429,8 +419,8 @@ theorem solution
     by_cases hinj : Function.Injective (lam ∘ s.1)
     · rw [Pi.smul_apply, RingHom.id_apply, OModulePresheaf.unitPullback_apply_of_injective _ _ _ _ _ _ _ _ hinj,
         OModulePresheaf.unitPullback_apply_of_injective _ _ _ _ _ _ _ _ hinj]
-      letI i1 := Scheme.TwoAffineOpenCover.algebraOfHom πY (𝒦.inter (𝒲.sortIdx 𝒦 lam s hinj))
-      letI i2 := Scheme.TwoAffineOpenCover.algebraOfHom (h ≫ πY) (𝒲.inter s)
+      let i1 := Scheme.TwoAffineOpenCover.algebraOfHom πY (𝒦.inter (𝒲.sortIdx 𝒦 lam s hinj))
+      let i2 := Scheme.TwoAffineOpenCover.algebraOfHom (h ≫ πY) (𝒲.inter s)
       change (((Equiv.Perm.sign (Tuple.sort (lam ∘ s.1)) : ℤˣ) : ℤ)) • (X.presheaf.map (homOfLE (𝒲.inter_le_preimage_inter_sortIdx h 𝒦 lam hlam s hinj)).op).hom ((h.app (𝒦.inter (𝒲.sortIdx 𝒦 lam s hinj))).hom (algebraMap R Γ(Y, 𝒦.inter (𝒲.sortIdx 𝒦 lam s hinj)) r * (show Γ(Y, 𝒦.inter (𝒲.sortIdx 𝒦 lam s hinj)) from z (𝒲.sortIdx 𝒦 lam s hinj)))) =
         algebraMap R Γ(X, 𝒲.inter s) r * ((((Equiv.Perm.sign (Tuple.sort (lam ∘ s.1)) : ℤˣ) : ℤ)) • (X.presheaf.map (homOfLE (𝒲.inter_le_preimage_inter_sortIdx h 𝒦 lam hlam s hinj)).op).hom ((h.app (𝒦.inter (𝒲.sortIdx 𝒦 lam s hinj))).hom (show Γ(Y, 𝒦.inter (𝒲.sortIdx 𝒦 lam s hinj)) from z (𝒲.sortIdx 𝒦 lam s hinj))))
       rw [map_mul, map_mul, zsmul_eq_mul, zsmul_eq_mul, mul_left_comm]
@@ -505,8 +495,8 @@ theorem solution
         OModulePresheaf.unitPullback (πX := f) (L.inv f ⟨𝟙 A, Category.id_comp f⟩).1 𝒲 𝒦 lam₁ h₁ 1 z +
           OModulePresheaf.unitPullback (πX := f) (𝟙 A) 𝒲 𝒦 lam₂ h₂ 1 z := by
   classical
-  haveI : IsProper f := hA.proper
-  haveI : IsSeparated f := inferInstance
+  have : IsProper f := hA.proper
+  have : IsSeparated f := inferInstance
 
   let ι : A ⟶ A := (L.inv f ⟨𝟙 A, Category.id_comp f⟩).1
   have hι : ι ≫ f = f := (L.inv f ⟨𝟙 A, Category.id_comp f⟩).2
@@ -531,7 +521,7 @@ theorem solution
     rw [hx, hy, L.mul_inv_cancel, ← L.one_natural (𝟙 _) f f (Category.comp_id f)] at h
     exact h
   have hδf : δ ≫ (pullback.fst f f ≫ f) = f := by rw [← Category.assoc, hδ1, Category.id_comp]
-  haveI : IsAffineHom δ := by
+  have : IsAffineHom δ := by
     have : IsAffineHom (δ ≫ pullback.fst f f) := by rw [hδ1]; infer_instance
     exact IsAffineHom.of_comp δ (pullback.fst f f)
 
@@ -590,7 +580,7 @@ theorem solution
     rw [← 𝒲.iSup_eq_top, TopologicalSpace.Opens.mem_iSup] at hpt
     obtain ⟨i₀, hi₀⟩ := hpt
     let 𝒮 := Scheme.OrderedAffineCover.ofAffine (Spec (CommRingCat.of k))
-    haveI : Subsingleton 𝒮.ι := (inferInstance : Subsingleton PUnit)
+    have : Subsingleton 𝒮.ι := (inferInstance : Subsingleton PUnit)
     have hlamf : ∀ v, 𝒱.U v ≤ f ⁻¹ᵁ 𝒮.U ((fun _ => PUnit.unit) v) := fun v => le_top
     have hlame : ∀ s, 𝒮.U s ≤ e ⁻¹ᵁ 𝒲.U ((fun _ => i₀) s) := by
       intro s x _

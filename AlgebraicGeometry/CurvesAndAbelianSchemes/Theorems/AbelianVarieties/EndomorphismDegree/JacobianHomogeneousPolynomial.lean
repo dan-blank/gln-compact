@@ -1,17 +1,7 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawKernel
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.EndomorphismExtension
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.EndomorphismDegree
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.EndomorphismDegree.JacobianPolynomialInOneVariable
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.EndomorphismDegree.JacobianMultiplicationDegreeInvertible
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.MultiplicationMap.JacobianFiniteFlatOfUnit
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.Homomorphisms.JacobianFiniteOfFiniteKernel
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.Homomorphisms.JacobianFiniteEndomorphismFlat
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.EndomorphismDegree.JacobianMultiplicativeOfFiniteFlat
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.GroupTheory.AbelianGroups.PolynomialFunctionBoundedDegree
 section
 namespace FermatProofs.S_MvPolynomial_isHomogeneous_of_forall_eval_intCast_mul_eq_pow_mul
 
@@ -93,9 +83,9 @@ theorem isHomogeneous_of_forall_eval_intCast_mul [CommRing R] [IsDomain R] [Char
     have hcq : q.coeff k = eval (fun i => (c i : R)) (homogeneousComponent k P) := by
       rw [hq, Polynomial.finsetSum_coeff]
       simp only [Polynomial.coeff_C_mul_X_pow]
-      rw [Finset.sum_ite_eq, if_pos (Finset.mem_range.mpr (Nat.lt_succ_of_le hkN))]
+      rw [Finset.sum_ite_eq, ite_eq_left (Finset.mem_range.mpr (Nat.lt_succ_of_le hkN))]
     have hcr : r.coeff k = 0 := by
-      rw [hr, Polynomial.coeff_C_mul_X_pow, if_neg hkd]
+      rw [hr, Polynomial.coeff_C_mul_X_pow, ite_eq_right hkd]
     rw [← hcq, hqr, hcr]
 
   have hP : P = homogeneousComponent d P := by
@@ -197,7 +187,7 @@ def evalHom {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of K)} (z : SchemeHomO
 theorem compT_inv {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of K)} (z : SchemeHomOver t f)
     (β : SchemeHomOver f f) :
     letI := L.pointGroup f; letI := L.pointGroup t; z ⊚ β⁻¹ = (z ⊚ β)⁻¹ := by
-  letI := L.pointGroup f; letI := L.pointGroup t
+  let := L.pointGroup f; let := L.pointGroup t
   exact map_inv (evalHom L z) β
 
 theorem compT_inv' {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of K)} (z : SchemeHomOver t f)
@@ -208,18 +198,18 @@ theorem compT_inv' {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of K)} (z : Sch
 theorem compT_pow {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of K)} (z : SchemeHomOver t f)
     (β : SchemeHomOver f f) (n : ℕ) :
     letI := L.pointGroup f; letI := L.pointGroup t; z ⊚ (β ^ n) = (z ⊚ β) ^ n := by
-  letI := L.pointGroup f; letI := L.pointGroup t
+  let := L.pointGroup f; let := L.pointGroup t
   exact map_pow (evalHom L z) β n
 
 theorem compT_zpow {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of K)} (z : SchemeHomOver t f)
     (β : SchemeHomOver f f) (n : ℤ) :
     letI := L.pointGroup f; letI := L.pointGroup t; z ⊚ (β ^ n) = (z ⊚ β) ^ n := by
-  letI := L.pointGroup f; letI := L.pointGroup t
+  let := L.pointGroup f; let := L.pointGroup t
   exact map_zpow (evalHom L z) β n
 
 theorem pow_eq_nsmul {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of K)) (x : SchemeHomOver t f) (n : ℕ) :
     letI := L.pointGroup t; x ^ n = L.nsmul t n x := by
-  letI := L.pointGroup t
+  let := L.pointGroup t
   induction n with
   | zero => rfl
   | succ n ih => rw [pow_succ, ih]; rfl
@@ -230,20 +220,20 @@ theorem id_pow_eq (n : ℕ) :
 
 theorem pow_eq_comp_nsmul (γ : SchemeHomOver f f) (n : ℕ) :
     letI := L.pointGroup f; γ ^ n = γ ⊚ (L.nsmul f n RelativeGroupLaw.idPoint) := by
-  letI := L.pointGroup f
+  let := L.pointGroup f
   have h := compT_pow L γ (schemeHomOverId f) n
   rw [NeronModelInfra.schemeHomOverComp_id_right] at h
   rw [← h, ← id_pow_eq L n]
 
 theorem inv_eq_comp_inv (γ : SchemeHomOver f f) :
     letI := L.pointGroup f; γ⁻¹ = γ ⊚ (schemeHomOverId f)⁻¹ := by
-  letI := L.pointGroup f
+  let := L.pointGroup f
   have h := compT_inv L γ (schemeHomOverId f)
   rw [NeronModelInfra.schemeHomOverComp_id_right] at h
   exact h.symm
 
 theorem isIso_inv_id : letI := L.pointGroup f; IsIso ((schemeHomOverId f)⁻¹).1 := by
-  letI := L.pointGroup f
+  let := L.pointGroup f
   have h : ((schemeHomOverId f)⁻¹) ⊚ ((schemeHomOverId f)⁻¹) = schemeHomOverId f := by
     rw [← inv_eq_comp_inv L, inv_inv]
   have h1 : ((schemeHomOverId f)⁻¹).1 ≫ ((schemeHomOverId f)⁻¹).1 = 𝟙 A := congrArg Subtype.val h
@@ -261,8 +251,8 @@ theorem unit_comp_nsmul (n : ℕ) :
 theorem unit_comp_inv :
     letI := L.pointGroup f;
     (L.one (𝟙 _)).1 ≫ ((schemeHomOverId f)⁻¹).1 = (L.one (𝟙 (Spec (CommRingCat.of K)))).1 := by
-  letI := L.pointGroup f
-  letI := L.pointGroup (𝟙 (Spec (CommRingCat.of K)))
+  let := L.pointGroup f
+  let := L.pointGroup (𝟙 (Spec (CommRingCat.of K)))
   set e := L.one (𝟙 (Spec (CommRingCat.of K)))
   have h : e ⊚ (schemeHomOverId f)⁻¹ = e := by
     rw [compT_inv L e, NeronModelInfra.schemeHomOverComp_id_right]
@@ -285,7 +275,7 @@ def homSubgroup : letI := L.pointCommGroup hc f; Subgroup (SchemeHomOver f f) :=
       intro β γ hβ hγ T t x y
       change (L.mul t x y) ⊚ (L.mul f β γ) = L.mul t (x ⊚ L.mul f β γ) (y ⊚ L.mul f β γ)
       rw [compT_mul, compT_mul, compT_mul, hβ, hγ]
-      letI := L.pointCommGroup hc t
+      let := L.pointCommGroup hc t
       change (x ⊚ β * (y ⊚ β)) * (x ⊚ γ * (y ⊚ γ)) = (x ⊚ β * (x ⊚ γ)) * (y ⊚ β * (y ⊚ γ))
       exact mul_mul_mul_comm _ _ _ _
     one_mem' := by
@@ -295,7 +285,7 @@ def homSubgroup : letI := L.pointCommGroup hc f; Subgroup (SchemeHomOver f f) :=
     inv_mem' := by
       intro β hβ T t x y
       change (L.mul t x y) ⊚ (L.inv f β) = L.mul t (x ⊚ L.inv f β) (y ⊚ L.inv f β)
-      letI := L.pointCommGroup hc t
+      let := L.pointCommGroup hc t
       rw [compT_inv', compT_inv', compT_inv', hβ]
       change (x ⊚ β * (y ⊚ β))⁻¹ = (x ⊚ β)⁻¹ * (y ⊚ β)⁻¹
       rw [mul_inv] }
@@ -303,7 +293,7 @@ def homSubgroup : letI := L.pointCommGroup hc f; Subgroup (SchemeHomOver f f) :=
 include hc in
 theorem isHom_zpow {γ : SchemeHomOver f f} (hγ : IsHom L γ) (n : ℤ) :
     IsHom L (letI := L.pointCommGroup hc f; γ ^ n) := by
-  letI := L.pointCommGroup hc f
+  let := L.pointCommGroup hc f
   have hm : γ ^ n ∈ homSubgroup L hc :=
     Subgroup.zpow_mem (homSubgroup L hc) (show γ ∈ homSubgroup L hc from hγ) n
   exact fun {T} t x y => hm t x y
@@ -311,7 +301,7 @@ theorem isHom_zpow {γ : SchemeHomOver f f} (hγ : IsHom L γ) (n : ℤ) :
 include hc in
 theorem isHom_pow {γ : SchemeHomOver f f} (hγ : IsHom L γ) (n : ℕ) :
     IsHom L (letI := L.pointCommGroup hc f; γ ^ n) := by
-  letI := L.pointCommGroup hc f
+  let := L.pointCommGroup hc f
   have hm : γ ^ n ∈ homSubgroup L hc :=
     Subgroup.pow_mem (homSubgroup L hc) (show γ ∈ homSubgroup L hc from hγ) n
   exact fun {T} t x y => hm t x y
@@ -327,7 +317,7 @@ theorem isFinite_endKerStr_of_comp [IsSeparated f] (δ η : SchemeHomOver f f)
     [IsFinite (L.endKerStr (δ ⊚ η))] : IsFinite (L.endKerStr δ) := by
   set e := L.one (𝟙 (Spec (CommRingCat.of K))) with he
 
-  haveI : IsClosedImmersion e.1 := by
+  have : IsClosedImmersion e.1 := by
     have : IsClosedImmersion (e.1 ≫ f) := by rw [e.2]; infer_instance
     exact IsClosedImmersion.of_comp e.1 f
 
@@ -337,18 +327,18 @@ theorem isFinite_endKerStr_of_comp [IsSeparated f] (δ η : SchemeHomOver f f)
   let c : L.endKer δ ⟶ L.endKer (δ ⊚ η) := pullback.lift (L.endKerι δ) (L.endKerStr δ) w
   have hc1 : c ≫ L.endKerι (δ ⊚ η) = L.endKerι δ := pullback.lift_fst _ _ _
   have hc2 : c ≫ L.endKerStr (δ ⊚ η) = L.endKerStr δ := pullback.lift_snd _ _ _
-  haveI : IsClosedImmersion (L.endKerι (δ ⊚ η)) := by
+  have : IsClosedImmersion (L.endKerι (δ ⊚ η)) := by
     change IsClosedImmersion (pullback.fst _ _); infer_instance
-  haveI : IsClosedImmersion (c ≫ L.endKerι (δ ⊚ η)) := by
+  have : IsClosedImmersion (c ≫ L.endKerι (δ ⊚ η)) := by
     rw [hc1]; change IsClosedImmersion (pullback.fst _ _); infer_instance
-  haveI : IsClosedImmersion c := IsClosedImmersion.of_comp c (L.endKerι (δ ⊚ η))
+  have : IsClosedImmersion c := IsClosedImmersion.of_comp c (L.endKerι (δ ⊚ η))
   rw [← hc2]
   infer_instance
 
 theorem endDegree_of_isIso (η : SchemeHomOver f f) [IsIso η.1] : L.endDegree η = 1 := by
-  haveI : IsIso (L.endKerStr η) := by
+  have : IsIso (L.endKerStr η) := by
     change IsIso (pullback.snd η.1 (L.one (𝟙 (Spec (CommRingCat.of K)))).1); infer_instance
-  haveI : IsFinite (L.endKerStr η) := inferInstance
+  have : IsFinite (L.endKerStr η) := inferInstance
   rw [L.endDegree_of_isFinite]
   exact congrFun (Scheme.Hom.finrank_eq_one_of_isIso _) _
 
@@ -369,13 +359,13 @@ theorem endDegree_comp (hA : AbelianSchemePropertyBundle K f) (γ η : SchemeHom
     [IsFinite η.1] [Flat η.1]
     (hη : (L.one (𝟙 _)).1 ≫ η.1 = (L.one (𝟙 (Spec (CommRingCat.of K)))).1) :
     L.endDegree (γ ⊚ η) = L.endDegree γ * L.endDegree η := by
-  haveI := hA.proper
-  haveI := hA.smooth
-  haveI := connectedSpace hA
+  have := hA.proper
+  have := hA.smooth
+  have := connectedSpace hA
   by_cases hfin : IsFinite (L.endKerStr γ)
-  · haveI : IsFinite γ.1 :=
+  · have : IsFinite γ.1 :=
       GoodReductionJacobian.RelativeGroupLaw.isFinite_of_isFinite_endKerStr K f L γ hγ
-    haveI : Flat γ.1 := GoodReductionJacobian.AbelianSchemePropertyBundle.flat_of_isFinite K hA γ
+    have : Flat γ.1 := GoodReductionJacobian.AbelianSchemePropertyBundle.flat_of_isFinite K hA γ
     exact GoodReductionJacobian.RelativeGroupLaw.endDegree_schemeHomOverComp_of_isFinite_of_flat K f L γ η
   · have h1 : L.endDegree γ = 0 := L.endDegree_of_not_isFinite γ hfin
     have h2 : ¬ IsFinite (L.endKerStr (γ ⊚ η)) := fun h =>
@@ -389,12 +379,12 @@ include hA in
 
 theorem endDegree_pow (γ : SchemeHomOver f f) (hγ : IsHom L γ) (n : ℕ) (hn : (n : K) ≠ 0) :
     L.endDegree (letI := L.pointCommGroup hc f; γ ^ n) = L.endDegree γ * n ^ (2 * g) := by
-  letI := L.pointCommGroup hc f
+  let := L.pointCommGroup hc f
   have hpow : γ ^ n = γ ⊚ (L.nsmul f n RelativeGroupLaw.idPoint) := pow_eq_comp_nsmul L γ n
   obtain ⟨hF, hFl⟩ := GoodReductionJacobian.RelativeGroupLaw.isFinite_and_flat_schemeNsmul_of_isUnit L hA
     (fun t x y => hc t x y) n (Ne.isUnit hn)
-  haveI : IsFinite (L.nsmul f n RelativeGroupLaw.idPoint).1 := hF
-  haveI : Flat (L.nsmul f n RelativeGroupLaw.idPoint).1 := hFl
+  have : IsFinite (L.nsmul f n RelativeGroupLaw.idPoint).1 := hF
+  have : Flat (L.nsmul f n RelativeGroupLaw.idPoint).1 := hFl
   rw [hpow, endDegree_comp L hA γ _ hγ (unit_comp_nsmul L n),
     GoodReductionJacobian.RelativeGroupLaw.endDegree_nsmul_idPoint_eq_pow_of_natCast_ne_zero K f L hc hA g n hn]
 
@@ -403,8 +393,8 @@ omit [IsAlgClosed K] in
 
 theorem endDegree_inv (γ : SchemeHomOver f f) (hγ : IsHom L γ) :
     L.endDegree (letI := L.pointCommGroup hc f; γ⁻¹) = L.endDegree γ := by
-  letI := L.pointCommGroup hc f
-  haveI : IsIso ((schemeHomOverId f)⁻¹).1 := isIso_inv_id L
+  let := L.pointCommGroup hc f
+  have : IsIso ((schemeHomOverId f)⁻¹).1 := isIso_inv_id L
   rw [inv_eq_comp_inv L γ, endDegree_comp L hA γ _ hγ (unit_comp_inv L),
     endDegree_of_isIso L ((schemeHomOverId f)⁻¹), mul_one]
 
@@ -413,7 +403,7 @@ include hA in
 theorem endDegree_zpow (γ : SchemeHomOver f f) (hγ : IsHom L γ) (n : ℤ) (hn : (n : K) ≠ 0) :
     ((L.endDegree (letI := L.pointCommGroup hc f; γ ^ n) : ℕ) : ℚ) =
       (n : ℚ) ^ (2 * g) * (L.endDegree γ : ℚ) := by
-  letI := L.pointCommGroup hc f
+  let := L.pointCommGroup hc f
   obtain ⟨m, rfl | rfl⟩ := Int.eq_nat_or_neg n
   · have hm : (m : K) ≠ 0 := by exact_mod_cast hn
     rw [zpow_natCast, endDegree_pow L hc hA g γ hγ m hm]
@@ -491,7 +481,7 @@ theorem polyFun_of_oneParam (deg : SchemeHomOver f f → ℕ)
     ∃ P : MvPolynomial ι ℚ, P.IsHomogeneous (2 * g) ∧
       ∀ n : ι → ℤ, ((deg (letI := L.pointCommGroup hc f; ∏ i, α i ^ n i) : ℕ) : ℚ) =
         MvPolynomial.eval (fun i => (n i : ℚ)) P := by
-  letI := L.pointCommGroup hc f
+  let := L.pointCommGroup hc f
   let H := homSubgroup L hc
   let M := Additive H
   let F : M → ℚ := fun x => (deg ((Additive.toMul x : H) : SchemeHomOver f f) : ℚ)

@@ -1,15 +1,7 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.InternalHom
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.QuasicoherentPresheaves.SeparatedOnBasicOpens
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.OrderedAffineCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Constructions
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.InternalHomGluing
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.FormalGeometry.FormalFunctions.CoherentCoboundaries
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.FormalFunctions.ArtinReesGlobalSections
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechFiniteness.Proper
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Completion.FiniteModuleAdicComplete
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Hom
 section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_isCoherent_internalHom_and_existsUnique_eval_eq
 
@@ -148,7 +140,7 @@ theorem algebraMap_basicOpen_apply {U : V.Opens} (g : Γ(V, U)) (a : Γ(V, U)) :
 
 theorem isUnit_algebraMap_of_le (U : V.affineOpens) {g g₂ : Γ(V, U.1)}
     (hle : V.basicOpen g₂ ≤ V.basicOpen g) : IsUnit (algebraMap Γ(V, U.1) Γ(V, V.basicOpen g₂) g) := by
-  haveI : IsLocalization.Away g Γ(V, V.basicOpen g) := U.2.isLocalization_basicOpen g
+  have : IsLocalization.Away g Γ(V, V.basicOpen g) := U.2.isLocalization_basicOpen g
   have hu : IsUnit (algebraMap Γ(V, U.1) Γ(V, V.basicOpen g) g) := IsLocalization.Away.algebraMap_isUnit g
   have h := hu.map (V.presheaf.map (homOfLE hle).op).hom
   rwa [algebraMap_res_apply hle] at h
@@ -184,9 +176,9 @@ theorem restrictToBasicOpen_apply (U : V.Opens) (f : Γ(V, U)) (x : F.obj U) :
 theorem isLocalizedModule_restrictToBasicOpen (hF : F.IsQuasicoherent) (U : V.affineOpens) (f : Γ(V, U.1)) :
     letI := moduleOnBasicOpen F U.1 f
     IsLocalizedModule (Submonoid.powers f) (restrictToBasicOpen F U.1 f) := by
-  letI := moduleOnBasicOpen F U.1 f
-  haveI := isScalarTower_moduleOnBasicOpen F U.1 f
-  haveI : IsLocalization.Away f Γ(V, V.basicOpen f) := U.2.isLocalization_basicOpen f
+  let := moduleOnBasicOpen F U.1 f
+  have := isScalarTower_moduleOnBasicOpen F U.1 f
+  have : IsLocalization.Away f Γ(V, V.basicOpen f) := U.2.isLocalization_basicOpen f
   obtain ⟨h1, h2⟩ := hF U f
   refine ⟨?_, ?_, ?_⟩
   · rintro ⟨s, n, rfl⟩
@@ -211,7 +203,7 @@ theorem qcAt_of_isLocalizedModule (U : V.affineOpens) (f : Γ(V, U.1))
     (∀ x : F.obj (V.basicOpen f), ∃ (n : ℕ) (y : F.obj U.1),
         F.res (V.basicOpen_le f) y = (V.presheaf.map (homOfLE (V.basicOpen_le f)).op).hom (f ^ n) • x)
       ∧ (∀ y : F.obj U.1, F.res (V.basicOpen_le f) y = 0 → ∃ n : ℕ, (f ^ n : Γ(V, U.1)) • y = 0) := by
-  letI := moduleOnBasicOpen F U.1 f
+  let := moduleOnBasicOpen F U.1 f
   refine ⟨fun x => ?_, fun y hy => ?_⟩
   · obtain ⟨⟨y, ⟨s, n, rfl⟩⟩, hs⟩ := h.surj x
     exact ⟨n, y, hs.symm⟩
@@ -240,7 +232,7 @@ theorem map_units_of_le (U : V.affineOpens) {g g₂ : Γ(V, U.1)} (hle : V.basic
     letI := moduleOnBasicOpen F U.1 g₂
     ∀ s : Submonoid.powers g,
       IsUnit (algebraMap Γ(V, U.1) (Module.End Γ(V, U.1) (F.obj (V.basicOpen g₂))) s) := by
-  letI := moduleOnBasicOpen F U.1 g₂
+  let := moduleOnBasicOpen F U.1 g₂
   rintro ⟨s, n, rfl⟩
   rw [Module.End.isUnit_iff]
   have hu : IsUnit (algebraMap Γ(V, U.1) Γ(V, V.basicOpen g₂) (g ^ n)) := by
@@ -292,23 +284,23 @@ noncomputable def Phi (g : Γ(V, U.1)) :
 include hF hG in
 theorem Phi_res (g : Γ(V, U.1)) (x : F.obj U.1) :
     Phi F G hF hG U f₀ g (F.res (V.basicOpen_le g) x) = G.res (V.basicOpen_le g) (f₀ x) := by
-  letI := moduleOnBasicOpen F U.1 g; letI := moduleOnBasicOpen G U.1 g
-  haveI := isLocalizedModule_restrictToBasicOpen F hF U g
-  haveI := isLocalizedModule_restrictToBasicOpen G hG U g
+  let := moduleOnBasicOpen F U.1 g; let := moduleOnBasicOpen G U.1 g
+  have := isLocalizedModule_restrictToBasicOpen F hF U g
+  have := isLocalizedModule_restrictToBasicOpen G hG U g
   exact IsLocalizedModule.map_apply (Submonoid.powers g) (restrictToBasicOpen F U.1 g) (restrictToBasicOpen G U.1 g) f₀ x
 
 theorem Phi_smul (g : Γ(V, U.1)) (c : Γ(V, V.basicOpen g)) (x : F.obj (V.basicOpen g)) :
     Phi F G hF hG U f₀ g (c • x) = c • Phi F G hF hG U f₀ g x := by
-  letI := moduleOnBasicOpen F U.1 g; letI := moduleOnBasicOpen G U.1 g
-  haveI := isScalarTower_moduleOnBasicOpen F U.1 g; haveI := isScalarTower_moduleOnBasicOpen G U.1 g
-  haveI : IsLocalization (Submonoid.powers g) Γ(V, V.basicOpen g) := U.2.isLocalization_basicOpen g
+  let := moduleOnBasicOpen F U.1 g; let := moduleOnBasicOpen G U.1 g
+  have := isScalarTower_moduleOnBasicOpen F U.1 g; have := isScalarTower_moduleOnBasicOpen G U.1 g
+  have : IsLocalization (Submonoid.powers g) Γ(V, V.basicOpen g) := U.2.isLocalization_basicOpen g
   exact (IsLocalization.linearMap_compatibleSMul (Submonoid.powers g) Γ(V, V.basicOpen g)
     (F.obj (V.basicOpen g)) (G.obj (V.basicOpen g))).map_smul (Phi F G hF hG U f₀ g) c x
 
 theorem res_Phi {g g₂ : Γ(V, U.1)} (hle : V.basicOpen g₂ ≤ V.basicOpen g) (x : F.obj (V.basicOpen g)) :
     G.res hle (Phi F G hF hG U f₀ g x) = Phi F G hF hG U f₀ g₂ (F.res hle x) := by
-  letI := moduleOnBasicOpen F U.1 g; letI := moduleOnBasicOpen G U.1 g; letI := moduleOnBasicOpen F U.1 g₂; letI := moduleOnBasicOpen G U.1 g₂
-  haveI := isLocalizedModule_restrictToBasicOpen F hF U g
+  let := moduleOnBasicOpen F U.1 g; let := moduleOnBasicOpen G U.1 g; let := moduleOnBasicOpen F U.1 g₂; let := moduleOnBasicOpen G U.1 g₂
+  have := isLocalizedModule_restrictToBasicOpen F hF U g
   have key : (resL G U.1 hle) ∘ₗ (Phi F G hF hG U f₀ g) = (Phi F G hF hG U f₀ g₂) ∘ₗ (resL F U.1 hle) := by
     apply IsLocalizedModule.ext (Submonoid.powers g) (restrictToBasicOpen F U.1 g) (map_units_of_le G U hle)
     refine LinearMap.ext fun y => ?_
@@ -337,7 +329,7 @@ theorem apply_basicOpen_eq_zero (hF : F.IsQuasicoherent) (U : V.affineOpens)
   have h1 : φ.1 (basicOpenBelow U g) (F.res (V.basicOpen_le g) y) = 0 := by
     rw [φ.2.2 (basicOpenBelow U g) ⟨U, le_rfl⟩ (V.basicOpen_le g) y, h0, map_zero]
   rw [hy, φ.2.1] at h1
-  haveI : IsLocalization.Away g Γ(V, V.basicOpen g) := U.2.isLocalization_basicOpen g
+  have : IsLocalization.Away g Γ(V, V.basicOpen g) := U.2.isLocalization_basicOpen g
   have hu : IsUnit ((V.presheaf.map (homOfLE (V.basicOpen_le g)).op).hom (g ^ n)) := by
     rw [← algebraMap_basicOpen_apply, map_pow]
     exact (IsLocalization.Away.algebraMap_isUnit g).pow n
@@ -407,11 +399,11 @@ theorem exists_isGlued (W : AffBelow U.1) (x : F.obj W.1.1) :
   have hspanT : Ideal.span (Set.range fun i : ↥T₀ => (i : Γ(V, W.1.1))) = ⊤ := by
     rw [hrange, Ideal.eq_top_iff_one]; exact h1
 
-  letI instPl : ∀ i : ↥T₀, Module Γ(V, W.1.1) (G.obj (V.basicOpen (i : Γ(V, W.1.1)))) :=
+  let instPl : ∀ i : ↥T₀, Module Γ(V, W.1.1) (G.obj (V.basicOpen (i : Γ(V, W.1.1)))) :=
     fun i => moduleOnBasicOpen G W.1.1 (i : Γ(V, W.1.1))
-  letI instPll : ∀ i j : ↥T₀, Module Γ(V, W.1.1) (G.obj (V.basicOpen ((i : Γ(V, W.1.1)) * (j : Γ(V, W.1.1))))) :=
+  let instPll : ∀ i j : ↥T₀, Module Γ(V, W.1.1) (G.obj (V.basicOpen ((i : Γ(V, W.1.1)) * (j : Γ(V, W.1.1))))) :=
     fun i j => moduleOnBasicOpen G W.1.1 ((i : Γ(V, W.1.1)) * (j : Γ(V, W.1.1)))
-  haveI hρ : ∀ i : ↥T₀, IsLocalizedModule (Submonoid.powers (i : Γ(V, W.1.1)))
+  have hρ : ∀ i : ↥T₀, IsLocalizedModule (Submonoid.powers (i : Γ(V, W.1.1)))
       (restrictToBasicOpen G W.1.1 (i : Γ(V, W.1.1))) := fun i => isLocalizedModule_restrictToBasicOpen G hG W.1 i
 
   have e : ∀ i : ↥T₀, V.basicOpen (i : Γ(V, W.1.1)) ≤ V.basicOpen (sel i).1 := fun i =>
@@ -491,7 +483,7 @@ noncomputable def glueLin (W : AffBelow U.1) : F.obj W.1.1 →ₗ[R] G.obj W.1.1
     glueFun_eq hF hG U f₀ (isGlued_add hF hG U f₀ (isGlued_glueFun hF hG U f₀ W x)
       (isGlued_glueFun hF hG U f₀ W x'))
   map_smul' r x := by
-    letI := Scheme.TwoAffineOpenCover.algebraOfHom π W.1.1
+    let := Scheme.TwoAffineOpenCover.algebraOfHom π W.1.1
     have hx : r • x = algebraMap R Γ(V, W.1.1) r • x := (algebraMap_smul Γ(V, W.1.1) r x).symm
     have hz : r • glueFun hF hG U f₀ W x = algebraMap R Γ(V, W.1.1) r • glueFun hF hG U f₀ W x :=
       (algebraMap_smul Γ(V, W.1.1) r _).symm
@@ -586,9 +578,9 @@ theorem evalU_bijective (hFq : F.IsQuasicoherent) (hGq : G.IsQuasicoherent) (U :
 theorem isCoherent_internalHom [IsLocallyNoetherian V] (hFc : F.IsCoherent) (hFq : F.IsQuasicoherent)
     (hGc : G.IsCoherent) (hGq : G.IsQuasicoherent) : (internalHom F G).IsCoherent := by
   intro U
-  haveI : IsNoetherianRing Γ(V, U.1) := IsLocallyNoetherian.component_noetherian U
-  haveI := hFc U; haveI := hGc U
-  haveI := isNoetherian_linearMap Γ(V, U.1) (F.obj U.1) (G.obj U.1)
+  have : IsNoetherianRing Γ(V, U.1) := IsLocallyNoetherian.component_noetherian U
+  have := hFc U; have := hGc U
+  have := isNoetherian_linearMap Γ(V, U.1) (F.obj U.1) (G.obj U.1)
   exact Module.Finite.of_injective (evalU U) (evalU_injective hFq hGq U)
 
 section QC
@@ -621,9 +613,9 @@ include hFq hGq in
 theorem evalD_bijective :
     letI := moduleOnBasicOpen F U.1 f; letI := moduleOnBasicOpen G U.1 f; letI := moduleOnBasicOpen (internalHom F G) U.1 f
     Function.Bijective (evalD (F := F) (G := G) U f) := by
-  letI := moduleOnBasicOpen F U.1 f; letI := moduleOnBasicOpen G U.1 f; letI := moduleOnBasicOpen (internalHom F G) U.1 f
-  haveI := isScalarTower_moduleOnBasicOpen F U.1 f; haveI := isScalarTower_moduleOnBasicOpen G U.1 f
-  haveI : IsLocalization (Submonoid.powers f) Γ(V, V.basicOpen f) := U.2.isLocalization_basicOpen f
+  let := moduleOnBasicOpen F U.1 f; let := moduleOnBasicOpen G U.1 f; let := moduleOnBasicOpen (internalHom F G) U.1 f
+  have := isScalarTower_moduleOnBasicOpen F U.1 f; have := isScalarTower_moduleOnBasicOpen G U.1 f
+  have : IsLocalization (Submonoid.powers f) Γ(V, V.basicOpen f) := U.2.isLocalization_basicOpen f
   refine ⟨fun φ ψ h => ?_, fun h => ?_⟩
   · rw [← sub_eq_zero]
     refine eq_zero_of_eval_eq_zero hFq hGq (BasicAffineOpen U f) _ fun x => ?_
@@ -641,8 +633,8 @@ theorem evalD_res (φ : (internalHom F G).obj U.1) :
     haveI := isLocalizedModule_restrictToBasicOpen F hFq U f; haveI := isLocalizedModule_restrictToBasicOpen G hGq U f
     evalD U f ((internalHom F G).res (V.basicOpen_le f) φ) =
       IsLocalizedModule.map (Submonoid.powers f) (restrictToBasicOpen F U.1 f) (restrictToBasicOpen G U.1 f) (evalU U φ) := by
-  letI := moduleOnBasicOpen F U.1 f; letI := moduleOnBasicOpen G U.1 f; letI := moduleOnBasicOpen (internalHom F G) U.1 f
-  haveI := isLocalizedModule_restrictToBasicOpen F hFq U f; haveI := isLocalizedModule_restrictToBasicOpen G hGq U f
+  let := moduleOnBasicOpen F U.1 f; let := moduleOnBasicOpen G U.1 f; let := moduleOnBasicOpen (internalHom F G) U.1 f
+  have := isLocalizedModule_restrictToBasicOpen F hFq U f; have := isLocalizedModule_restrictToBasicOpen G hGq U f
   apply IsLocalizedModule.ext (Submonoid.powers f) (restrictToBasicOpen F U.1 f)
     (IsLocalizedModule.map_units (S := Submonoid.powers f) (restrictToBasicOpen G U.1 f))
   rw [IsLocalizedModule.map_comp]
@@ -655,11 +647,11 @@ include hFq hGq in
 theorem isLocalizedModule_res_internalHom [IsLocallyNoetherian V] (hFc : F.IsCoherent) :
     letI := moduleOnBasicOpen (internalHom F G) U.1 f
     IsLocalizedModule (Submonoid.powers f) (restrictToBasicOpen (internalHom F G) U.1 f) := by
-  letI := moduleOnBasicOpen F U.1 f; letI := moduleOnBasicOpen G U.1 f; letI := moduleOnBasicOpen (internalHom F G) U.1 f
-  haveI := isLocalizedModule_restrictToBasicOpen F hFq U f; haveI := isLocalizedModule_restrictToBasicOpen G hGq U f
-  haveI : IsNoetherianRing Γ(V, U.1) := IsLocallyNoetherian.component_noetherian U
-  haveI := hFc U
-  haveI : Module.FinitePresentation Γ(V, U.1) (F.obj U.1) := Module.finitePresentation_of_finite _ _
+  let := moduleOnBasicOpen F U.1 f; let := moduleOnBasicOpen G U.1 f; let := moduleOnBasicOpen (internalHom F G) U.1 f
+  have := isLocalizedModule_restrictToBasicOpen F hFq U f; have := isLocalizedModule_restrictToBasicOpen G hGq U f
+  have : IsNoetherianRing Γ(V, U.1) := IsLocallyNoetherian.component_noetherian U
+  have := hFc U
+  have : Module.FinitePresentation Γ(V, U.1) (F.obj U.1) := Module.finitePresentation_of_finite _ _
   let e₁ : (internalHom F G).obj U.1 ≃ₗ[Γ(V, U.1)] (F.obj U.1 →ₗ[Γ(V, U.1)] G.obj U.1) :=
     LinearEquiv.ofBijective (evalU U) (evalU_bijective hFq hGq U)
   let e₂ : (internalHom F G).obj (V.basicOpen f) ≃ₗ[Γ(V, U.1)]
@@ -1321,14 +1313,14 @@ theorem solution
   classical
   have hLN : IsLocallyNoetherian P := LocallyOfFiniteType.isLocallyNoetherian q
 
-  letI alg : ∀ U : P.Opens, Algebra A Γ(P, U) := fun U => Scheme.TwoAffineOpenCover.algebraOfHom q U
+  let alg : ∀ U : P.Opens, Algebra A Γ(P, U) := fun U => Scheme.TwoAffineOpenCover.algebraOfHom q U
 
   have step1 : ∀ s : K.Idx 0, ∃ r : Γ(P, K.inter s),
       r - 1 ∈ I.map (algebraMap A Γ(P, K.inter s)) ∧ r • z s = 0 := by
     intro s
     have hU := isAffineOpen_inter_zero K s
-    haveI : IsNoetherianRing Γ(P, K.inter s) := hLN.component_noetherian ⟨_, hU⟩
-    haveI : Module.Finite Γ(P, K.inter s) (F.obj (K.inter s)) := hc ⟨_, hU⟩
+    have : IsNoetherianRing Γ(P, K.inter s) := hLN.component_noetherian ⟨_, hU⟩
+    have : Module.Finite Γ(P, K.inter s) (F.obj (K.inter s)) := hc ⟨_, hU⟩
     set J : Ideal Γ(P, K.inter s) := I.map (algebraMap A Γ(P, K.inter s)) with hJ
     have hzJ : z s ∈ (⨅ i : ℕ, J ^ i • ⊤ : Submodule Γ(P, K.inter s) (F.obj (K.inter s))) := by
       refine (Submodule.mem_iInf _).mpr fun k => ?_
@@ -1589,7 +1581,7 @@ namespace Sys
 theorem isLocallyNoetherian_of_sys (S : Sys I f) : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
 
 theorem noeth (S : Sys I f) (U : X.affineOpens) : IsNoetherianRing (A U) := by
-  haveI := S.isLocallyNoetherian_of_sys
+  have := S.isLocallyNoetherian_of_sys
   exact IsLocallyNoetherian.component_noetherian U
 
 theorem compactSpace (S : Sys I f) : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
@@ -1610,7 +1602,7 @@ namespace Sys
 abbrev H : OModulePresheaf f := internalHom S.F S.G
 
 theorem H_coh_qc : S.H.IsCoherent ∧ S.H.IsQuasicoherent := by
-  haveI := S.isLocallyNoetherian_of_sys
+  have := S.isLocallyNoetherian_of_sys
   have h := AlgebraicGeometry.OModulePresheaf.isCoherent_internalHom_and_existsUnique_eval_eq f S.F S.G S.hFc S.hFq
     S.hGc S.hGq
   exact ⟨h.1, h.2.1⟩
@@ -1694,8 +1686,8 @@ variable (U : X.affineOpens)
 
 theorem mem_localIdeal_pow_smul_top_iff (M : OModulePresheaf f) (k : ℕ) (x : M.obj U.1) :
     x ∈ S.IU U ^ k • (⊤ : Submodule (A U) (M.obj U.1)) ↔ x ∈ I ^ k • (⊤ : Submodule R (M.obj U.1)) := by
-  letI := Scheme.TwoAffineOpenCover.algebraOfHom f U.1
-  haveI := M.isScalarTower U.1
+  let := Scheme.TwoAffineOpenCover.algebraOfHom f U.1
+  have := M.isScalarTower U.1
   have e : S.IU U = I.map (algebraMap R (A U)) := rfl
   rw [← Submodule.restrictScalars_mem R, e, ← Ideal.map_pow, Ideal.smul_restrictScalars,
     Submodule.restrictScalars_top]
@@ -1721,7 +1713,7 @@ def internalHomEvalLinear : S.H.obj U.1 →ₗ[A U] S.HomU U where
 theorem internalHomEvalLinear_apply (φ : S.H.obj U.1) (x : S.F.obj U.1) : S.internalHomEvalLinear U φ x = φ.1 ⟨U, le_rfl⟩ x := rfl
 
 theorem internalHomEvalLinear_bijective : Function.Bijective (S.internalHomEvalLinear U) := by
-  haveI := S.isLocallyNoetherian_of_sys
+  have := S.isLocallyNoetherian_of_sys
   constructor
   · intro φ ψ h
     exact AlgebraicGeometry.OModulePresheaf.internalHom_ext_of_apply_self_eq S.hFq S.hGq U φ ψ
@@ -1793,9 +1785,9 @@ theorem hal :
         (Φ (n + 1)) = Φ n) ∧
       (∀ (n : ℕ) (g : S.HomU U), Submodule.Quotient.mk g = Φ n →
         (Submodule.mkQ (S.IU U ^ (n + 1) • (⊤ : Submodule (A U) (S.G.obj U.1)))) ∘ₗ g = S.psiT U n) := by
-  haveI := S.noeth U
-  haveI : Module.Finite (A U) (S.F.obj U.1) := S.hFc U
-  haveI : Module.Finite (A U) (S.G.obj U.1) := S.hGc U
+  have := S.noeth U
+  have : Module.Finite (A U) (S.F.obj U.1) := S.hFc U
+  have : Module.Finite (A U) (S.G.obj U.1) := S.hGc U
   exact Module.Finite.existsUnique_forall_mkQ_comp_eq_of_forall_factor_comp_eq (S.IU U) (S.psiT U)
     (S.factor_psiT U)
 

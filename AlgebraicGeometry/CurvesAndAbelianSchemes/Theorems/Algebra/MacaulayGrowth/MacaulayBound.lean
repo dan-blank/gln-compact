@@ -1,4 +1,3 @@
-import Mathlib
 import ForMathlib.Compatibility.Statements
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CommutativeAlgebra.MacaulayPower
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
@@ -697,7 +696,7 @@ theorem sub_single_mem_comp {A D : Finset (Fin (n + 1) →₀ ℕ)}
     rw [e1]
     have hinj : ((J l c A (key l c u)).erase 0).card ≤ (J l c D (key l c (u - Finsupp.single l 1))).card := by
       refine Finset.card_le_card_of_injOn (fun x => x - 1) (fun x hx => ?_) ?_
-      · rw [Finset.coe_erase, Set.mem_diff, Finset.mem_coe, Set.mem_singleton_iff] at hx
+      · rw [Finset.coe_erase, Set.mem_sdiff, Finset.mem_coe, Set.mem_singleton_iff] at hx
         obtain ⟨hx, hx0⟩ := hx
         obtain ⟨hxle, hxA⟩ := hmem x hx
         rw [Finset.mem_coe, mem_J, key_apply_c hic, mv_key hic]
@@ -705,7 +704,7 @@ theorem sub_single_mem_comp {A D : Finset (Fin (n + 1) →₀ ℕ)}
         have := hAD _ hxA l (by rw [mv_apply_i]; omega)
         rwa [mv_sub_single_i hic u x (by omega) hl] at this
       · intro x hx y hy hxy
-        rw [Finset.coe_erase, Set.mem_diff, Finset.mem_coe, Set.mem_singleton_iff] at hx hy
+        rw [Finset.coe_erase, Set.mem_sdiff, Finset.mem_coe, Set.mem_singleton_iff] at hx hy
         simp only at hxy
         omega
     have := Finset.pred_card_le_card_erase (s := J l c A (key l c u)) (a := 0)
@@ -842,7 +841,7 @@ theorem mem_T_iff {k : ℕ} (hk : k ≤ e) (v : Fin (n + 1) →₀ ℕ) :
       · have hl' : w + 1 ≤ (l : ℕ) := by
           have : (l : ℕ) ≠ w := fun h => hlc (Fin.ext (h.trans hcw.symm)); omega
         have := hu.2 l hl'
-        rw [Finsupp.add_apply, Finsupp.single_apply, if_neg (Ne.symm hlc)] at this; omega
+        rw [Finsupp.add_apply, Finsupp.single_apply, ite_eq_right (Ne.symm hlc)] at this; omega
 
 theorem card_T {k : ℕ} (hk : k ≤ e) : (T n w c X e k).card = (X.filter fun u => u c = k).card := by
   refine Finset.card_bij' (fun v _ => v + Finsupp.single c k) (fun u _ => u - Finsupp.single c k)
@@ -922,7 +921,7 @@ theorem T_subset_Bplus
   rw [mem_T_iff hcw hX hk]
   refine ⟨by rw [Finsupp.tsub_apply, hv'.1, Nat.zero_sub], ?_⟩
   have := hstab _ hv'.2 l hlw
-    (by rw [Finsupp.add_apply, Finsupp.single_apply, if_neg (Ne.symm hlc)]; omega)
+    (by rw [Finsupp.add_apply, Finsupp.single_apply, ite_eq_right (Ne.symm hlc)]; omega)
   rwa [← sub_add_single_comm v hlc k] at this
 
 omit hcw hX in
@@ -1173,7 +1172,7 @@ theorem mem_W (J : Ideal (MvPolynomial (Fin (n + 1)) K)) (e : ℕ)
 scoped instance finite_homogeneousSubmodule (e : ℕ) :
     Module.Finite K ↥(homogeneousSubmodule (Fin (n + 1)) K e) := by
   rw [MvPolynomial.homogeneousSubmodule_eq_finsupp_supported]
-  haveI : Finite {x : Fin (n + 1) →₀ ℕ | x.degree = e} :=
+  have : Finite {x : Fin (n + 1) →₀ ℕ | x.degree = e} :=
     ((Finsupp.finite_of_degree_le e).subset fun x (hx : x.degree = e) => le_of_eq hx).to_subtype
   exact Module.Finite.of_basis (MvPolynomial.basisRestrictSupport K {x : Fin (n + 1) →₀ ℕ | x.degree = e})
 
@@ -1193,7 +1192,7 @@ theorem finrank_W_le (J : Ideal (MvPolynomial (Fin (n + 1)) K)) (e : ℕ) :
   let ψ : ↥(W n K J e) →ₗ[K] (↥(LM n K J e) → K) :=
     { toFun := fun p a => coeff a.1 (p.1 : MvPolynomial (Fin (n + 1)) K)
       map_add' := fun p q => by ext a; rfl
-      map_smul' := fun c p => by ext a; simp [coeff_smul] }
+      map_smul' := fun c p => by ext a; simp }
   have hker : LinearMap.ker ψ = ⊥ := by
     refine (Submodule.eq_bot_iff _).2 fun p hp => ?_
     rw [LinearMap.mem_ker] at hp

@@ -297,7 +297,7 @@ theorem solution
 
   set C : Subalgebra R (Module.End R M) := Algebra.adjoin R {y} with hC
   open scoped IsMulCommutative in
-  letI : CommRing C := inferInstance
+  let : CommRing C := inferInstance
   have hyC : y ∈ C := Algebra.self_mem_adjoin_singleton R y
   set y' : C := ⟨y, hyC⟩ with hy'
 

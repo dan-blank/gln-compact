@@ -1,8 +1,6 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.TateCurve.TateParameter
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.VariableChange.WeierstrassIsomorphismOfEqualJInvariantFactored
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCurve.NormTwistParameter
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 namespace FermatProofs.S_WeierstrassCurve_exists_variableChange_tateCurve_galois_signBehavior_of_stabilizer
 
 open scoped NNReal WeierstrassCurve.Affine
@@ -43,8 +41,8 @@ theorem solution
   have hnΔ : ‖E.Δ‖₊ < 1 := by
     rw [← NNReal.coe_lt_coe, NNReal.coe_one, coe_nnnorm, hEΔ]
     exact (Padic.norm_intCast_lt_one_iff (p := p)).mpr hpΔ
-  haveI : E.IsElliptic := ⟨isUnit_iff_ne_zero.mpr hEΔne⟩
-  haveI : E'.IsElliptic := TateCurve.isElliptic hqT0 hqT1
+  have : E.IsElliptic := ⟨isUnit_iff_ne_zero.mpr hEΔne⟩
+  have : E'.IsElliptic := TateCurve.isElliptic hqT0 hqT1
   have hE'Δne : E'.Δ ≠ 0 := TateCurve.Δ_ne_zero hqT0 hqT1
 
   have hjE : E.j * E.Δ = E.c₄ ^ 3 := by
@@ -71,7 +69,7 @@ theorem solution
     have hprod : ‖E.j‖₊ * ‖E.Δ‖₊ = 1 := by
       rw [← nnnorm_mul, hjE, nnnorm_pow, hnc₄, one_pow]
     by_contra hle
-    push_neg at hle
+    push Not at hle
     have : (1:ℝ≥0) * ‖E.Δ‖₊ < 1 := by
       calc (1:ℝ≥0) * ‖E.Δ‖₊ = ‖E.Δ‖₊ := one_mul _
         _ < 1 := hnΔ

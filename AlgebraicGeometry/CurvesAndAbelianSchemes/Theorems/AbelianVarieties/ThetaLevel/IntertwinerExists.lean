@@ -40,8 +40,8 @@ theorem toMatrix_schrod (hω2d : ω ^ (2 * d) = 1) {n : ℕ} (e : Fin n ≃ Leve
   rw [LinearMap.toMatrix_apply, bE_apply, schrod_single δ d B ω hω2d, reindexedPiBasis_repr, schrodMat_apply, Pi.smul_apply,
     smul_eq_mul]
   by_cases hij : e i = e j + z.h
-  · rw [if_pos hij, hij, Pi.single_eq_same, mul_one]
-  · rw [if_neg hij, Pi.single_eq_of_ne hij, mul_zero]
+  · rw [ite_eq_left hij, hij, Pi.single_eq_same, mul_one]
+  · rw [ite_eq_right hij, Pi.single_eq_of_ne hij, mul_zero]
 
 theorem schrod_cen (c : ZMod (2 * d)) (u : LevelGroupAuxType δ → B) : schrod δ d B ω (Heis.cen c) u = omegaPow d B ω c • u := by
   funext x
@@ -170,7 +170,7 @@ theorem pow_a_h_k {g : ℕ} {δ : Fin g → ℕ} {d : ℕ} (z : AlgebraicGeometr
 theorem exists_eq_two_mul_of_nsmul_eq_zero {d : ℕ} [NeZero d] (a : ZMod (2 * d)) (ha : d • a = 0) :
     ∃ j : ℕ, a = ((2 * j : ℕ) : ZMod (2 * d)) := by
   have hd0 : 0 < d := Nat.pos_of_ne_zero (NeZero.ne _)
-  haveI : NeZero (2 * d) := ⟨by omega⟩
+  have : NeZero (2 * d) := ⟨by omega⟩
   rw [nsmul_eq_mul, ← ZMod.natCast_zmod_val a, ← Nat.cast_mul, ZMod.natCast_eq_zero_iff] at ha
   obtain ⟨c, hc⟩ := ha
   have h2 : 2 ∣ a.val := ⟨c, by nlinarith [hc]⟩
@@ -214,7 +214,7 @@ theorem solution
     have : (γ (Heis.eta k')).h = 0 := hk'
     rw [this, pair_zero_right, add_zero]
   have hα0 : α 0 = 0 := by
-    have := hα_add 0 0; rw [add_zero] at this; exact left_eq_add.mp this |>.symm ▸ (by simpa using this)
+    have := hα_add 0 0; rw [add_zero] at this; exact left_eq_add.mp this |>.symm ▸ (by simp)
 
   let αHom : LevelGroupAuxType δ →+ LevelGroupAuxType δ := { toFun := α, map_zero' := hα0, map_add' := hα_add }
   let K₀ : AddSubgroup (LevelGroupAuxType δ) := αHom.ker
@@ -231,9 +231,9 @@ theorem solution
       simp only [thetaChar]
       by_cases hk : α k = 0
       · have hh : (γ (Heis.eta k)).h = 0 := hk
-        rw [if_pos hk, hh, sub_zero, Pi.single_eq_same, mul_one, ← omegaPow_add d B ω hω2d]
+        rw [ite_eq_left hk, hh, sub_zero, Pi.single_eq_same, mul_one, ← omegaPow_add d B ω hω2d]
       · have hh : (γ (Heis.eta k)).h ≠ 0 := hk
-        rw [if_neg hk, Pi.single_eq_of_ne (by intro h'; exact hh (by simpa [sub_eq_self] using h')), mul_zero, mul_zero]
+        rw [ite_eq_right hk, Pi.single_eq_of_ne (by intro h'; exact hh (by simpa [sub_eq_self] using h')), mul_zero, mul_zero]
     simp_rw [hterm]
     rw [← Finset.sum_filter]
     exact Finset.sum_subtype (p := fun k => k ∈ K₀) (Finset.univ.filter fun k => α k = 0) (fun k => by simp [K₀, αHom])
@@ -292,9 +292,9 @@ theorem solution
   have hinner : ∀ k' : LevelGroupAuxType δ, ∑ y : LevelGroupAuxType δ, omegaPow d B ω (pair δ d k' y) = if k' = 0 then (d : B) else 0 := by
     intro k'
     by_cases hk' : k' = 0
-    · rw [if_pos hk', hk']
+    · rw [ite_eq_left hk', hk']
       simp only [pair_zero_left, omegaPow_zero, Finset.sum_const, Finset.card_univ, nsmul_eq_mul, mul_one, hcardH]
-    · rw [if_neg hk']
+    · rw [ite_eq_right hk']
       obtain ⟨i, hi⟩ : ∃ i, k' i ≠ 0 := by
         by_contra h; push Not at h; exact hk' (funext h)
       refine SchrodingerSumIsUnit.sum_eq_zero_of_isUnit_one_sub (fun y => omegaPow d B ω (pair δ d k' y))
@@ -306,7 +306,7 @@ theorem solution
           Pi.single_eq_same, mul_one]
       rw [hp, hiota]
       intro h0
-      haveI : NeZero (2 * d) := ⟨by omega⟩
+      have : NeZero (2 * d) := ⟨by omega⟩
       rw [ZMod.natCast_eq_zero_iff] at h0
 
       have hx0 : 0 < (k' i).val := Nat.pos_of_ne_zero fun h => hi ((ZMod.val_eq_zero _).1 h)
@@ -338,7 +338,7 @@ theorem solution
     rw [Finset.sum_comm]
     simp_rw [omegaPow_add d B ω hω2d, ← Finset.mul_sum, hinner]
     rw [Fintype.sum_eq_single (⟨0, K₀.zero_mem⟩ : K₀) (fun k hk => by
-      rw [if_neg (fun hb => hk (Subtype.ext (hK₀β k hb))), mul_zero])]
+      rw [ite_eq_right (fun hb => hk (Subtype.ext (hK₀β k hb))), mul_zero])]
     have hq0 : q (0 : LevelGroupAuxType δ) = 0 := by
       simp only [hq]
       rw [show (Heis.eta (0 : LevelGroupAuxType δ) : Heis δ d) = 1 from rfl, map_one, Heis.one_a]
@@ -346,7 +346,7 @@ theorem solution
       simp only [hβ]
       rw [show (Heis.eta (0 : LevelGroupAuxType δ) : Heis δ d) = 1 from rfl, map_one, Heis.one_k]
     show omegaPow d B ω (q (0 : LevelGroupAuxType δ)) * (if β (0 : LevelGroupAuxType δ) = 0 then (d : B) else 0) = (d : B)
-    rw [hq0, hβ0, if_pos rfl, omegaPow_zero, one_mul]
+    rw [hq0, hβ0, ite_eq_left rfl, omegaPow_zero, one_mul]
 
   have hψ_add : ∀ (y : LevelGroupAuxType δ) (k k' : K₀),
       q ((k + k' : K₀) : LevelGroupAuxType δ) + pair δ d (β ((k + k' : K₀) : LevelGroupAuxType δ)) y =
@@ -377,7 +377,7 @@ theorem solution
       exact hEv_add _ _ (hEv_q k₁) (hEv_pair _ _)
     have hd0' : (d : B) = 0 := by rw [← htotal]; exact Finset.sum_eq_zero fun y _ => hS0 y
     rw [hd0'] at hd
-    haveI : Subsingleton B := subsingleton_of_zero_eq_one (isUnit_zero_iff.mp hd)
+    have : Subsingleton B := subsingleton_of_zero_eq_one (isUnit_zero_iff.mp hd)
     exact ⟨0, isUnit_of_subsingleton _⟩
 end S_AlgebraicGeometry_ThetaLevel_exists_isUnit_sum_schrod_eta_single_apply_of_mem_gam
 end FermatProofs
@@ -516,7 +516,7 @@ theorem sum_thetaChar (hδd : ∏ i, δ i = d) (ζ : B) (hζ : ζ ^ d = 1)
   by_cases hx : x = 0
   · subst hx
     simp [thetaChar_zero_right, card_indexGroup_eq δ d hδd]
-  · rw [if_neg hx]
+  · rw [ite_eq_right hx]
     obtain ⟨k₀, hk₀⟩ := exists_isUnit_thetaChar_sub δ d B ω hδd ζ hζ hζu hω hx
     rw [thetaChar_zero_right] at hk₀
     set S := ∑ k : LevelGroupAuxType δ, thetaChar δ d B ω k x with hS
@@ -605,7 +605,7 @@ theorem solution
     rw [← Finset.sum_mul, sum_thetaChar δ d B ω hδd ζ hζ hζu hω]
     by_cases hx : x = y₀
     · subst hx; simp
-    · rw [if_neg (fun h => hx (by rwa [← sub_eq_add_neg, sub_eq_zero] at h)), Pi.single_eq_of_ne hx, mul_zero,
+    · rw [ite_eq_right (fun h => hx (by rwa [← sub_eq_add_neg, sub_eq_zero] at h)), Pi.single_eq_of_ne hx, mul_zero,
         zero_mul]
   have hprojW : (((d : ℕ) : B) * v y₀) • (Pi.single y₀ 1 : LevelGroupAuxType δ → B) ∈ W := by
     rw [← hproj]

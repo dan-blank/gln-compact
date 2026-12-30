@@ -1,24 +1,6 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawKernel
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawTranslation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.EndomorphismExtension
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.EndomorphismDegree
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.MonoidalLocalization
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.TensorPower
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.EulerCharacteristic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.OfModules
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Hom
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Constructions
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.MultiplicationEigensections
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionsTensorBasic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.MultiplicationMap.JacobianCharacterEigenspaceDecomposition
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.MultiplicationMap.JacobianEigensheavesLocallyFree
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.LineBundles.JacobianEigensubsheafModule
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.AffineCriterion
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.RelativeGroupLaw.JacobianEigenSheafTensorIso
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.RelativeGroupLaw.JacobianTrivialEigenSheafIsoUnit
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CoherentSheaves.FiltrationByShortExactSequences
@@ -243,10 +225,10 @@ theorem solution
     fun j => if h : j < d then (e ⟨j, h⟩).1 else 1
   have hχ_X : ∀ j : ℕ, L.IsNsmulCharacter n (χ_ j) := fun j => by
     by_cases h : j < d
-    · simp only [χ_, dif_pos h]; exact (hXmem _).1 (e ⟨j, h⟩).2
-    · simp only [χ_, dif_neg h]; exact h1
+    · simp only [χ_, dite_eq_left h]; exact (hXmem _).1 (e ⟨j, h⟩).2
+    · simp only [χ_, dite_eq_right h]; exact h1
   have hχ_fin : ∀ j : Fin d, χ_ (j : ℕ) = (e j).1 := fun j => by
-    simp only [χ_, dif_pos j.2]
+    simp only [χ_, dite_eq_left j.2]
   let M : ℕ → A.Modules := fun j => N (χ_ j)
   let F : ℕ → OModulePresheaf f := fun j => OModulePresheaf.ofModules f (M j)
   let ι : ∀ j : ℕ, OModulePresheaf.Hom (F j) (OModulePresheaf.pushforwardUnit f (L.schemeNsmul n)) :=

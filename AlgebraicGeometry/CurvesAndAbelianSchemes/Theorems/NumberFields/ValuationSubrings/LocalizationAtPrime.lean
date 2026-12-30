@@ -1,6 +1,5 @@
 import Mathlib.NumberTheory.NumberField.Basic
 import Mathlib.RingTheory.Valuation.ValuationSubring
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.Valuations.ValuationSubringLocalization
 attribute [-instance] AlgebraicClosure.Rat.isGalois
 

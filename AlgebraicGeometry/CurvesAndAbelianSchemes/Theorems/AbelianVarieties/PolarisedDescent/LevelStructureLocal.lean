@@ -17,7 +17,7 @@ variable {S : Type u} [CommRing S] {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat
 theorem nsmul_eq_pow {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of S)) (n : ℕ) (x : SchemeHomOver t f) :
     letI := L.pointGroup t
     L.nsmul t n x = x ^ n := by
-  letI := L.pointGroup t
+  let := L.pointGroup t
   induction n with
   | zero => rfl
   | succ n ih => rw [RelativeGroupLaw.nsmul_succ, pow_succ, ih]; rfl
@@ -27,7 +27,7 @@ variable {S' : Type u} [CommRing S'] {A' : Scheme.{u}} {f' : A' ⟶ Spec (CommRi
 private theorem _root_.PolarisedDescentLevel.map_one {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of S)} {t' : T ⟶ Spec (CommRingCat.of S')}
     (Φ : SchemeHomOver t' f' → SchemeHomOver t f) (hΦ : ∀ x y, Φ (L'.mul t' x y) = L.mul t (Φ x) (Φ y)) :
     Φ (L'.one t') = L.one t := by
-  letI := L.pointGroup t; letI := L'.pointGroup t'
+  let := L.pointGroup t; let := L'.pointGroup t'
   exact (MonoidHom.mk' Φ hΦ).map_one
 
 p2m_export "PolarisedDescentLevel" "map_one"
@@ -36,7 +36,7 @@ theorem map_nsmul {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of S)} {t' : T �
     (Φ : SchemeHomOver t' f' → SchemeHomOver t f) (hΦ : ∀ x y, Φ (L'.mul t' x y) = L.mul t (Φ x) (Φ y))
     (n : ℕ) (x : SchemeHomOver t' f') :
     Φ (L'.nsmul t' n x) = L.nsmul t n (Φ x) := by
-  letI := L.pointGroup t; letI := L'.pointGroup t'
+  let := L.pointGroup t; let := L'.pointGroup t'
   rw [nsmul_eq_pow L' t' n x, nsmul_eq_pow L t n (Φ x)]
   exact (MonoidHom.mk' Φ hΦ).map_pow x n
 
@@ -44,7 +44,7 @@ theorem map_finComb {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of S)} {t' : T
     (Φ : SchemeHomOver t' f' → SchemeHomOver t f) (hΦ : ∀ x y, Φ (L'.mul t' x y) = L.mul t (Φ x) (Φ y))
     {m : ℕ} (x : Fin m → SchemeHomOver t' f') (c : Fin m → ℕ) :
     Φ (L'.finComb t' x c) = L.finComb t (fun i => Φ (x i)) c := by
-  letI := L.pointGroup t; letI := L'.pointGroup t'
+  let := L.pointGroup t; let := L'.pointGroup t'
   show (MonoidHom.mk' Φ hΦ) (List.ofFn fun i => x i ^ c i).prod = (List.ofFn fun i => Φ (x i) ^ c i).prod
   rw [map_list_prod, List.map_ofFn]
   congr 1
@@ -118,7 +118,7 @@ include hr in
 
 theorem exists_not_mem (x : PrimeSpectrum S) : ∃ i, r i ∉ x.asIdeal := by
   by_contra h
-  push_neg at h
+  push Not at h
   have hle : Ideal.span (Set.range r) ≤ x.asIdeal := Ideal.span_le.mpr (by rintro _ ⟨i, rfl⟩; exact h i)
   rw [hr, top_le_iff] at hle
   exact x.isPrime.ne_top hle
@@ -197,7 +197,7 @@ theorem solution
     intro K _ sK
     have hex : ∃ i, sK (r i) ≠ 0 := by
       by_contra hne
-      push_neg at hne
+      push Not at hne
       have h1 : (1 : S) ∈ Ideal.span (Set.range r) := by rw [hr]; trivial
       obtain ⟨c, hc⟩ := Ideal.mem_span_range_iff_exists_fun.mp h1
       have := congrArg sK hc

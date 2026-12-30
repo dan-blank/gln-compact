@@ -1,5 +1,3 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Algebra.AdicCompletionLocalRing
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.AdicCompletion.Noetherian
 section
@@ -1019,7 +1017,7 @@ lemma closedFibre_bijective
       rw [← Scheme.Hom.comp_appTop, ← Scheme.Hom.comp_appTop, hm2]
     have hb1 : Function.Bijective ((pullback.snd p (Spec.map qA)).appTop ≫ m.appTop) := by
       change Function.Bijective (m.appTop.hom ∘ (pullback.snd p (Spec.map qA)).appTop.hom)
-      haveI := hm
+      have := hm
       exact (appTop_bijective_of_isIso m).comp h
     rw [← e2] at hb1
     change Function.Bijective ((pullback.snd p (Spec.map qh ≫ jA (A := A))).appTop.hom ∘

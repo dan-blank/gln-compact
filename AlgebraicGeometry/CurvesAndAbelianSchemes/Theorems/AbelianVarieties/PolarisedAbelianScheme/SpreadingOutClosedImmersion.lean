@@ -1,18 +1,5 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisedAbelianScheme
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.EndomorphismExtension
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.EndomorphismDegree
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CerednikDrinfeld.FakeEllipticFineModuli
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Algebra.DirectLimit
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.ProjPresentation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Basic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PolarisedAbelianScheme.SpreadingOutProjPresentation
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Descent.ClosedImmersionQuasiCompactModel
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjPresentation.BaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.BaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_PolarisedAbelianScheme_exists_fg_subalgebra_abelianScheme_closedImmersionBySections_comp_eq_comp_of_isIso_of_pullback_pol_iso
 attribute [-instance] PresheafOfModules.instMonoidalClosed PresheafOfModules.InternalHom.instModuleCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies PresheafOfModules.InternalHom.instModuleCarrierObjOppositeRingCatCompCommRingCatForget₂RingHomCarrierCarrierAbPresheaf PresheafOfModules.InternalHom.instSMulCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies AlgebraicGeometry.Scheme.PresheafOfModules.symmetricCategory SheafOfModules.instFaithfulRingSheafPModToPMod SheafOfModules.symmetricCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalClosed SheafOfModules.instFullRingSheafPModToPMod SheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.Modules.symmetricCategory SheafOfModules.monoidalClosed SheafOfModules.instIsLocalizationPModRingSheafSheafifyFunctorPresheafW SheafOfModules.sheafifyFunctor_monoidal AlgebraicGeometry.Scheme.Modules.monoidalClosed AlgebraicGeometry.instMonoidalPresheafOfModulesModulesSheafify AlgebraicGeometry.Scheme.Modules.monoidalCategory AlgebraicGeometry.SubalgebraStages.compactSpace_pullback AlgebraicGeometry.SubalgebraStages.quasiSeparatedSpace_pullback AlgebraicGeometry.SubalgebraStages.compactSpace_obj AlgebraicGeometry.SubalgebraStages.quasiSeparatedSpace_obj AlgebraicGeometry.SubalgebraStages.quasiCompact_snd AlgebraicGeometry.SubalgebraStages.isAffineHom_leg AlgebraicGeometry.SubalgebraStages.isAffineHom_trans AlgebraicGeometry.SubalgebraStages.isAffineHom_diagram_map AlgebraicGeometry.SubalgebraStages.quasiSeparated_snd AlgebraicGeometry.SubalgebraStages.isCofiltered_op AlgebraicGeometry.OModulePresheaf.isScalarTower AlgebraicGeometry.Scheme.OrderedAffineCover.instLinearOrder AlgebraicGeometry.OModulePresheaf.module AlgebraicGeometry.Scheme.OrderedAffineCover.instFintype AlgebraicGeometry.Scheme.OrderedAffineCover.instFintypeIdx AlgebraicGeometry.OModulePresheaf.addCommGroup AlgebraicGeometry.Scheme.OrderedAffineCover.instDecidableEqIdx AlgebraicGeometry.OModulePresheaf.moduleSections TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra
@@ -533,8 +520,8 @@ theorem abelianSchemeData_of_isPullback (hb : AbelianSchemePropertyBundle R f₀
       Nonempty ((Scheme.Modules.pullback (baseChangeComparison ι p j j' hj gA hg)).obj
           ((Scheme.Modules.pullback (pullback.fst f₀ ι)).obj M₀) ≅ pol) ∧
       σX.1 ≫ baseChangeComparison ι p j j' hj gA hg = baseChangeComparison ι p j j' hj gA hg ≫ (baseChangeHomOver ι σ₀).1 := by
-  haveI := hgc
-  haveI := hσiso
+  have := hgc
+  have := hσiso
   obtain ⟨epol⟩ := hpoliso
   refine ⟨abelianSchemePropertyBundle_baseChange₃ ι hb (L₀.baseChange ι), geometricallyConnected_baseChangeStr ι,
     hM.pullback _, isIso_baseChangeEndo ι σ₀.1 σ₀.2, fun t x y => schemeHomOverComp_baseChangeHomOver_mul ι L₀ σ₀ hσ t x y,
@@ -575,10 +562,10 @@ theorem fg_restrictScalars' (L : Type) [CommRing L] (T : Subalgebra ℤ L) (T' :
 
 theorem quasiCompact_quasiSeparated_finiteType_of_comp_eq {W V B : Scheme.{u}} (m : W ⟶ V) (v : V ⟶ B) (w : W ⟶ B) (hw : m ≫ v = w)
     [IsProper w] [IsSeparated v] : QuasiCompact m ∧ QuasiSeparated m ∧ LocallyOfFiniteType m := by
-  haveI : IsProper (m ≫ v) := by rw [hw]; infer_instance
-  haveI : QuasiCompact (m ≫ v) := inferInstance
-  haveI : QuasiSeparated (m ≫ v) := inferInstance
-  haveI : LocallyOfFiniteType (m ≫ v) := inferInstance
+  have : IsProper (m ≫ v) := by rw [hw]; infer_instance
+  have : QuasiCompact (m ≫ v) := inferInstance
+  have : QuasiSeparated (m ≫ v) := inferInstance
+  have : LocallyOfFiniteType (m ≫ v) := inferInstance
   exact ⟨QuasiCompact.of_comp m v, QuasiSeparated.of_comp m v, locallyOfFiniteType_of_comp m v⟩
 
 theorem isClosedImmersion_toProj_of_forall {T T' : Type} [CommRing T] [CommRing T'] [Algebra T T']
@@ -637,20 +624,20 @@ theorem solution
   obtain ⟨R, hR, A₀, f₀, L₀, hb, hgc, M₀, hM, σ₀, hσiso, hσ, hpol₀, gA, hg, hmulc, hpoliso, hσc, T, hRT, hT, N, 𝔓, hA⟩ :=
     AlgebraicGeometry.PolarisedAbelianScheme.exists_fg_subalgebra_abelianScheme_projPresentation_pullback_isClosedImmersion_of_pullback_pol_iso
       u σ hσiso hσ polarization_condition
-  haveI := hgc
-  haveI := hb.proper
+  have := hgc
+  have := hb.proper
 
   have hjT : Spec.map (CommRingCat.ofHom T.val.toRingHom) ≫ Spec.map (CommRingCat.ofHom (Subalgebra.inclusion hRT).toRingHom) = Spec.map (CommRingCat.ofHom R.val.toRingHom) :=
     SpreadTop20.specMap_val_comp_inclusion k R T hRT
   obtain ⟨hbT, hgcT, hMT, hσisoT, hσT, hpolT, hgT, hmulcT, hpolisoT, hσcT⟩ :=
     SpreadingOutBaseChange.abelianSchemeData_of_isPullback (Spec.map (CommRingCat.ofHom (Subalgebra.inclusion hRT).toRingHom)) _ _ hjT L₀ u.L σ u.pol hb hgc M₀ hM σ₀ hσiso hσ hpol₀ gA hg hmulc hpoliso hσc
-  haveI := hgcT
-  haveI := hbT.proper
+  have := hgcT
+  have := hbT.proper
 
   obtain ⟨hqc, hqs, hloft⟩ := SpreadTop20.quasiCompact_quasiSeparated_finiteType_of_comp_eq 𝔓.toProj (ProjSpace.π ↥T N) _ 𝔓.toProj_π
-  haveI := hqc
-  haveI := hqs
-  haveI := hloft
+  have := hqc
+  have := hqs
+  have := hloft
 
   obtain ⟨T', hT', -, H'⟩ :=
     AlgebraicGeometry.IsClosedImmersion.exists_fg_subalgebra_of_isClosedImmersion_pullback_map_of_quasiCompact

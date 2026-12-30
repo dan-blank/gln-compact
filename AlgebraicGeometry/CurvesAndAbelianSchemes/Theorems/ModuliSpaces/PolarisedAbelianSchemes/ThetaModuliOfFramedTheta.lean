@@ -1,22 +1,13 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.FramedPolarisedAbelianScheme
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Basic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ThetaGroups.AdaptedFrame
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.FramedPolarised.ThetaAdaptedOfPullback
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.FramedPolarised.PullbackExists
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.FramedPolarised.ReframeExists
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisedAbelianScheme
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PolarisedDescent.ZariskiGluing
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PolarisedDescent.IsoOfLocalIso
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.ModuliSpaces.PolarisedAbelianSchemes.FineModuliFramedQuotient
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Quotients.FiniteQuotientQuasiProjective
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.ThetaGroup.LocalThetaStructureBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.ThetaGroup.LocalThetaStructureEtaleDescent
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.FramedPolarised.ThetaAdaptedOfIso
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PolarisedDescent.FaithfullyFlatDescent
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PolarisedAbelianScheme.ExistsPullback
 section
 namespace FermatProofs.S_AlgebraicGeometry_FramedPolarisedAbelianScheme_IsFineModuli_exists_pt_of_isClosedImmersion_of_iff_exists_comp_eq
 
@@ -63,11 +54,11 @@ theorem solution
       (∃ (qpn : ℕ) (qpι : HΘ ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (qpn + 1)) B)),
         IsImmersion qpι ∧ qpι ≫ ProjSpace.π B qpn = ι ≫ πH) := by
   classical
-  haveI := hι
-  haveI := hιfp
-  haveI := hsep
-  haveI := hqc
-  haveI := hfp
+  have := hι
+  have := hιfp
+  have := hsep
+  have := hqc
+  have := hfp
 
   let ptΘ : ∀ (S : Type) [CommRing S] (s : Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of B))
       (X : FramedPolarisedAbelianScheme g N n S), Θ S X → SchemeHomOver s (ι ≫ πH) :=
@@ -106,7 +97,7 @@ theorem solution
     exact hFU _ (Finset.mem_image_of_mem _ hx)
   ·
     obtain ⟨qpm, qpι, hqpι, hq⟩ := hQP
-    haveI := hqpι
+    have := hqpι
     exact ⟨qpm, ι ≫ qpι, inferInstance, by rw [Category.assoc, hq]⟩
 end S_AlgebraicGeometry_FramedPolarisedAbelianScheme_IsFineModuli_exists_pt_of_isClosedImmersion_of_iff_exists_comp_eq
 end FermatProofs
@@ -684,9 +675,9 @@ theorem solution
     AlgebraicGeometry.FramedPolarisedAbelianScheme.exists_isChangeOfFrame X (π.toPEquiv.toMatrix) hU
   refine ⟨P', h₁, h₂, fun i => ?_⟩
   rw [hσ i, Finset.sum_eq_single (π i)]
-  · rw [PEquiv.toMatrix_apply, if_pos (by simp), map_one, map_one, one_smul]
+  · rw [PEquiv.toMatrix_apply, ite_eq_left (by simp), map_one, map_one, one_smul]
   · intro j _ hj
-    rw [PEquiv.toMatrix_apply, if_neg (by simpa [eq_comm] using hj), map_zero, map_zero, zero_smul]
+    rw [PEquiv.toMatrix_apply, ite_eq_right (by simpa [eq_comm] using hj), map_zero, map_zero, zero_smul]
   · intro h
     exact absurd (Finset.mem_univ _) h
 end S_AlgebraicGeometry_FramedPolarisedAbelianScheme_reframe_perm
@@ -1014,7 +1005,7 @@ theorem solution
       Γ ρ hρ act hactΘ hact_val hact_pt hfree htrans
       (fun S _ s u hu => AlgebraicGeometry.PolarisedAbelianScheme.exists_faithfullyFlat_isThetaAdapted_isPullback_of_thetaTypeLocally δ hδd e B ζ hζ hζu S s u hu)
 
-  haveI : IsFinite q := hqfin
+  have : IsFinite q := hqfin
   obtain ⟨qpn, qpι', hqpι, hqpπ⟩ := AlgebraicGeometry.Scheme.exists_isImmersion_proj_of_isIntegralHom_of_quotient_of_finite_of_isImmersion_proj B Hθ M (ι ≫ πH) πM hQPΘ Γ ρ hρ q hq hqπ
     inferInstance inferInstance hqsurj hqfib hqinj hqrange hqdesc hsepM hqcM hfpM
   exact ⟨M, πM, pt, hFM, hsepM, hqcM, hfpM, hAFM, qpn, qpι', hqpι, hqpπ⟩

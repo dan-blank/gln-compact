@@ -94,7 +94,7 @@ theorem SmoothCuspRealizationAt.left_invariant {pins : CarrierPins F}
     {Φ : HeckeEigensystem F ℂ} (R : SmoothCuspRealizationAt F pins Φ)
     (γ : GL (Fin 2) F) (g : AdelicGL2 (𝓞 F) F) :
     R.toFun (globalPoints (𝓞 F) F γ * g) = R.toFun g := by
-  letI := pins.mS
+  let := pins.mS
   exact (((isL2WithCentralCharAt_iff (𝓞 F) F pins.μ pins.Z R.centralChar pins.D R.toFun).mp
     R.smoothCusp.1.1).1).left_invariant γ g
 
@@ -111,7 +111,7 @@ theorem not_isHeckeCosetEigenfunctionAt_top (gv : AdelicGL2 (𝓞 F) F)
     (v : HeightOneSpectrum (𝓞 F)) (φ : AdelicGL2 (𝓞 F) F → ℂ) (c : ℂ) :
     ¬ IsHeckeCosetEigenfunctionAt F ⊤ gv v φ c := by
   rintro ⟨reps, hsys, -⟩
-  haveI : Subsingleton (AdelicGL2 (𝓞 F) F ⧸ (⊤ : Subgroup (AdelicGL2 (𝓞 F) F))) :=
+  have : Subsingleton (AdelicGL2 (𝓞 F) F ⧸ (⊤ : Subgroup (AdelicGL2 (𝓞 F) F))) :=
     QuotientGroup.subsingleton_quotient_top
   have hN : Ideal.absNorm v.asIdeal ≠ 0 := Ideal.absNorm_eq_zero_iff.not.mpr v.ne_bot
   have h1 : 1 < Ideal.absNorm v.asIdeal + 1 := by omega
@@ -156,7 +156,7 @@ theorem SmoothCuspRealizationAt.centralChar_apply_eq {pins : CarrierPins F}
     (z : pins.Z) {g : AdelicGL2 (𝓞 F) F} (hg : R.toFun g ≠ 0) :
     ((R.centralChar z : ℂˣ) : ℂ) =
       R.toFun (centralScalar (𝓞 F) F (z : (AdeleRing (𝓞 F) F)ˣ) * g) / R.toFun g := by
-  letI := pins.mS
+  let := pins.mS
   have ht := (((isL2WithCentralCharAt_iff (𝓞 F) F pins.μ pins.Z R.centralChar pins.D R.toFun).mp
     R.smoothCusp.1.1).1).central_transform z g
   rw [ht, mul_div_assoc, div_self hg, mul_one]

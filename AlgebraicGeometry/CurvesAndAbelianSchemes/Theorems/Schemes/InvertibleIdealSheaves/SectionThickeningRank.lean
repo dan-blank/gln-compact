@@ -1,8 +1,5 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CartierDivisors.SumOfPoints
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RelativeCartierDivisors.SumOfSections
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IdealSheaves.ComapProduct
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Hom_isFinite_and_finrank_subschemeIota_ker_pow_of_comp_eq_id
 attribute [-instance] AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instNeg AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instSMulInt AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instAddCommGroup AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instAdd AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instSub AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instModuleCarrierObjOppositeOpensCarrierCarrierCommRingCatPresheafOpOpensTop AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instSMulCarrierObjOppositeOpensCarrierCarrierCommRingCatPresheafOpOpensTop AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instSMulNat AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instZero
@@ -30,8 +27,8 @@ lemma comap_pow {Y : Scheme.{u}} (J : Y.IdealSheafData) (f : X ⟶ Y) (n : ℕ) 
 
 lemma ker_graphOver_eq_comap {p : X ⟶ T} [IsSeparated p] (σ : T ⟶ X) (hσ : σ ≫ p = 𝟙 T) :
     (graphOver p σ hσ).ker = σ.ker.comap (pullback.fst p (𝟙 T)) := by
-  haveI : IsClosedImmersion (σ ≫ p) := by rw [hσ]; infer_instance
-  haveI : IsClosedImmersion σ := IsClosedImmersion.of_comp σ p
+  have : IsClosedImmersion (σ ≫ p) := by rw [hσ]; infer_instance
+  have : IsClosedImmersion σ := IsClosedImmersion.of_comp σ p
   rw [← Scheme.IdealSheafData.ker_fst_of_isClosedImmersion]
   have h : pullback.fst (pullback.fst p (𝟙 T)) σ =
       pullback.snd (pullback.fst p (𝟙 T)) σ ≫ graphOver p σ hσ := by
@@ -51,7 +48,7 @@ lemma transport {P : Scheme.{u}} (e : P ⟶ X) [IsIso e] (p : X ⟶ T) (J : X.Id
     ⟨(J.comapIso e).hom ≫ pullback.snd e J.subschemeι, inferInstance, by
       rw [Category.assoc, ← pullback.condition_assoc,
         Scheme.IdealSheafData.comapIso_hom_fst_assoc]⟩
-  haveI := hφiso
+  have := hφiso
   rw [← hφ] at hfin hflat hlfp hrk
   have h1 : IsFinite (J.subschemeι ≫ p) :=
     (MorphismProperty.cancel_left_of_respectsIso @IsFinite φ _).mp hfin

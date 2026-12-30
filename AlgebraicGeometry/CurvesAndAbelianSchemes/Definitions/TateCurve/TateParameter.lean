@@ -1,4 +1,3 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.TateCurve.QSeries
 
 set_option autoImplicit false
@@ -86,7 +85,7 @@ theorem nnnorm_c₄ (hq : ‖q‖₊ < 1) : ‖(curve q).c₄‖₊ = 1 := by
 theorem nnnorm_j (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1) :
     haveI := isElliptic hq0 hq
     ‖(curve q).j‖₊ = ‖q‖₊⁻¹ := by
-  letI := isElliptic hq0 hq
+  let := isElliptic hq0 hq
   rw [WeierstrassCurve.j, nnnorm_mul, nnnorm_pow, nnnorm_c₄ hq, one_pow, mul_one]
   rw [Units.val_inv_eq_inv_val, nnnorm_inv, WeierstrassCurve.coe_Δ', nnnorm_Δ hq0 hq]
 
@@ -205,10 +204,10 @@ theorem summable_term_ite (hq : ‖q₁‖₊ < 1) :
   refine squeeze_zero_norm (fun n => ?_)
     (tendsto_pow_atTop_nhds_zero_of_lt_one (norm_nonneg q₁) ?_)
   · rcases eq_or_ne n 1 with rfl | hn
-    · have hif : (if (1 : ℕ) = 1 then (0 : K) else term c q₁ 1) = 0 := if_pos rfl
+    · have hif : (if (1 : ℕ) = 1 then (0 : K) else term c q₁ 1) = 0 := ite_eq_left rfl
       rw [hif, norm_zero]
       positivity
-    · rw [if_neg hn]
+    · rw [ite_eq_right hn]
       exact_mod_cast nnnorm_term_le c hq n
   · exact_mod_cast hq
 
@@ -244,7 +243,7 @@ theorem nnnorm_coeffSum_sub_coeffSum_sub_le (hq₁ : ‖q₁‖₊ < 1) (hq₂ :
     refine nnnorm_tsum_le_of_forall_le fun n => ?_
     rcases eq_or_ne n 1 with rfl | hn
     · simp
-    rw [if_neg hn, if_neg hn]
+    rw [ite_eq_right hn, ite_eq_right hn]
     rcases Nat.eq_zero_or_pos n with rfl | hn0
     · simp
     have h2n : 2 ≤ n := by omega
@@ -515,11 +514,11 @@ theorem exists_tateParameter_c₄ (j₀ : K) (hj : 1 < ‖j₀‖₊) :
   have hmem : ∀ x : K, x ∈ B ↔ ‖x‖₊ ≤ ‖j₀‖₊⁻¹ := by
     intro x
     rw [hBdef, Metric.mem_closedBall, dist_zero_right, ← coe_nnnorm, NNReal.coe_le_coe]
-  haveI : CompleteSpace B := Metric.isClosed_closedBall.completeSpace_coe
+  have : CompleteSpace B := Metric.isClosed_closedBall.completeSpace_coe
   have h0B : (0 : K) ∈ B := by
     rw [hBdef]
     exact Metric.mem_closedBall_self (NNReal.coe_nonneg _)
-  haveI : Nonempty B := ⟨⟨0, h0B⟩⟩
+  have : Nonempty B := ⟨⟨0, h0B⟩⟩
 
   have hmaps : ∀ x : K, ‖x‖₊ ≤ ‖j₀‖₊⁻¹ → ‖jInversionStep j₀ x‖₊ ≤ ‖j₀‖₊⁻¹ := fun x hx =>
     le_of_eq (nnnorm_jInversionStep hj hx)
@@ -594,7 +593,7 @@ theorem curve_j_eq {q j₀ : K} (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1)
     (h : (curve q).c₄ ^ 3 = j₀ * (curve q).Δ) :
     haveI := isElliptic hq0 hq
     (curve q).j = j₀ := by
-  letI := isElliptic hq0 hq
+  let := isElliptic hq0 hq
   have hΔ0 : (curve q).Δ ≠ 0 := Δ_ne_zero hq0 hq
   rw [WeierstrassCurve.j, Units.val_inv_eq_inv_val, WeierstrassCurve.coe_Δ', h,
     mul_comm j₀ ((curve q).Δ), ← mul_assoc, inv_mul_cancel₀ hΔ0, one_mul]
@@ -602,7 +601,7 @@ theorem curve_j_eq {q j₀ : K} (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1)
 theorem c₄_pow_eq_of_curve_j_eq {q j₀ : K} (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1)
     (h : (haveI := isElliptic hq0 hq; (curve q).j) = j₀) :
     (curve q).c₄ ^ 3 = j₀ * (curve q).Δ := by
-  letI := isElliptic hq0 hq
+  let := isElliptic hq0 hq
   have hΔ0 : (curve q).Δ ≠ 0 := Δ_ne_zero hq0 hq
   rw [WeierstrassCurve.j, Units.val_inv_eq_inv_val, WeierstrassCurve.coe_Δ'] at h
   calc (curve q).c₄ ^ 3 = ((curve q).Δ * (curve q).Δ⁻¹) * (curve q).c₄ ^ 3 := by

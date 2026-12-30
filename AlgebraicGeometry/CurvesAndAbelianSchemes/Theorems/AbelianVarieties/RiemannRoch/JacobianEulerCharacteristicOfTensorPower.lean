@@ -1,42 +1,6 @@
-import Mathlib
-import ForMathlib.Compatibility.MemLp
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawKernel
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.EndomorphismExtension
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.EndomorphismDegree
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.MonoidalLocalization
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.TensorPower
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.EulerCharacteristic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.OfModules
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Hom
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Constructions
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Tensor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.OrderedAffineCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.CoverComap
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionsTensorBasic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.MultiplicationMap.JacobianPushforwardFiltration
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.PullbackTwistPushforwardEquiv
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.EulerCharacteristic.Additivity
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.EulerCharacteristic.TorsionTwist
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.QuasicoherentPresheaves.ExactSequenceTensorFlat
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.LocallyFree.ProjectiveSections
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechFiniteness.ShortExactMiddle
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechFiniteness.LocallyTrivial
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SheavesOfModules.QuasicoherentTensorSectionsMonoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.BijectiveHomEquiv
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CoherentSheaves.LocallyTrivialQuasicoherent
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CoherentSheaves.LocallyTrivialCoherent
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.IndependenceOfCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.EquivOfIso
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.EulerCharacteristic.VanishingAboveCoverSize
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.TensorMonoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmoothRelativeDimension.KrullDimensionUpperBound
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.TorsionSubschemes.JacobianKernelRank
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.EulerCharacteristic.SnapperMultivariatePolynomial
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackMonoidalBasic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.RelativeGroupLaw.JacobianMultiplicationPullbackLineBundle
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModulePullback.TensorPowerMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.TensorPowerMonoidal
@@ -111,8 +75,8 @@ theorem cechFinite_of_bijective (φ : AffHom F G) (hφ : ∀ U : V.affineOpens, 
     (hG : G.CechFinite K) : F.CechFinite K := by
   obtain ⟨⟨e0⟩, hS⟩ := AffHom.nonempty_H0_equiv_and_HSucc_equiv_of_bijective φ hφ K
   refine ⟨?_, fun i => ?_⟩
-  · haveI := hG.1; exact Module.Finite.equiv e0.symm
-  · haveI := hG.2 i; obtain ⟨e⟩ := hS i; exact Module.Finite.equiv e.symm
+  · have := hG.1; exact Module.Finite.equiv e0.symm
+  · have := hG.2 i; obtain ⟨e⟩ := hS i; exact Module.Finite.equiv e.symm
 
 end Transport
 
@@ -234,7 +198,7 @@ theorem supportedIn_top : (ofModules π M).SupportedIn ⊤ := by
   intro U hU
   have hU' : ((U : V.Opens) : Set V) = ∅ := by simpa using hU
   have hbot : (U : V.Opens) = ⊥ := TopologicalSpace.Opens.ext (by simpa using hU')
-  haveI : Subsingleton Γ(V, (U : V.Opens)) := by rw [hbot]; infer_instance
+  have : Subsingleton Γ(V, (U : V.Opens)) := by rw [hbot]; infer_instance
   exact Module.subsingleton Γ(V, (U : V.Opens)) _
 
 theorem flat_obj_ofModules
@@ -242,7 +206,7 @@ theorem flat_obj_ofModules
       Nonempty ((Scheme.Modules.pullback U.ι).obj M ≅ SheafOfModules.unit U.toScheme.ringCatSheaf))
     (U : V.affineOpens) : Module.Flat Γ(V, U.1) ((ofModules π M).obj U.1) := by
   show Module.Flat Γ(V, U.1) Γ(M, U.1)
-  haveI := Scheme.Modules.projective_sections_of_locallyTrivial M htriv U
+  have := Scheme.Modules.projective_sections_of_locallyTrivial M htriv U
   exact Module.Flat.of_projective
 
 end OfModules
@@ -257,7 +221,7 @@ theorem main
     (𝒦 𝒦' : A.OrderedAffineCover) :
     (OModulePresheaf.ofModules f 𝓕').eulerChar 𝒦' = (n : ℤ) ^ (2 * g) * (OModulePresheaf.ofModules f 𝓕).eulerChar 𝒦 := by
   classical
-  haveI := hA.proper
+  have := hA.proper
   have hn0 : n ≠ 0 := by
     rintro rfl
     exact hn (by simp)
@@ -265,9 +229,9 @@ theorem main
   obtain ⟨-, -, hfinγ, -, -, -⟩ :=
     GoodReductionJacobian.RelativeGroupLaw.isFinite_schemeKerStr_and_finrank_eq_pow_and_finrank_schemeNsmul_eq_pow
       K f L hc hA g n hn0
-  haveI := hfinγ
+  have := hfinγ
   have hover : L.schemeNsmul n ≫ f = f := L.schemeNsmul_over n
-  haveI : IsSeparated (L.schemeNsmul n ≫ f) := by rw [hover]; infer_instance
+  have : IsSeparated (L.schemeNsmul n ≫ f) := by rw [hover]; infer_instance
 
   have h𝓕loc := h𝓕.1
   have h𝓕'loc : ∀ x : A, ∃ (U : A.Opens), x ∈ U ∧
@@ -476,7 +440,7 @@ theorem main (g n : ℕ) (hn : 2 ≤ n) (α β : ℕ) (hαβ : α + β = n ^ 2) 
     subst hx'
     have hpt : (fun i => eval ![(a : ℚ), (b : ℚ)] (φ i)) =
         ![((α * a + β * b : ℕ) : ℚ), ((β * a + α * b : ℕ) : ℚ)] := by
-      funext i; fin_cases i <;> simp [φ] <;> push_cast <;> ring
+      funext i; fin_cases i <;> simp [φ] <;> push_cast
     rw [map_mul, eval_C, ← h a b, eval_bind₁, hpt]
 
   have h2 : C (1 / 2 : ℚ) * 2 = (1 : MvPolynomial (Fin 2) ℚ) := by
@@ -488,11 +452,11 @@ theorem main (g n : ℕ) (hn : 2 ≤ n) (α β : ℕ) (hαβ : α + β = n ^ 2) 
     rw [← map_add, ← Nat.cast_add, ← hα]
   have hτσ : (fun i => bind₁ τ (σ i)) = X := by
     funext i; fin_cases i
-    · simp only [σ, τ, Fin.zero_eta, Fin.mk_one, Matrix.cons_val_zero, map_mul, bind₁_C_right, map_add, bind₁_X_right,
-        Matrix.cons_val_one, Matrix.head_cons]
+    · simp only [σ, τ, Fin.zero_eta, Matrix.cons_val_zero, map_mul, bind₁_C_right, map_add, bind₁_X_right,
+        Matrix.cons_val_one]
       linear_combination (X 0 : MvPolynomial (Fin 2) ℚ) * h2
-    · simp only [σ, τ, Fin.zero_eta, Fin.mk_one, Matrix.cons_val_zero, map_mul, bind₁_C_right, map_sub, bind₁_X_right,
-        Matrix.cons_val_one, Matrix.head_cons]
+    · simp only [σ, τ, Fin.mk_one, Matrix.cons_val_zero, map_mul, bind₁_C_right, map_sub, bind₁_X_right,
+        Matrix.cons_val_one]
       linear_combination (X 1 : MvPolynomial (Fin 2) ℚ) * h2
   have hPQ : P = bind₁ τ Q := by
     show P = bind₁ τ (bind₁ σ P)
@@ -500,11 +464,11 @@ theorem main (g n : ℕ) (hn : 2 ≤ n) (α β : ℕ) (hαβ : α + β = n ^ 2) 
     rfl
   have hρ : (fun i => bind₁ ψ (σ i)) = fun i => bind₁ σ (φ i) := by
     funext i; fin_cases i
-    · simp only [σ, φ, ψ, Fin.zero_eta, Fin.mk_one, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, map_mul, map_add,
+    · simp only [σ, φ, ψ, Fin.zero_eta, Matrix.cons_val_zero, Matrix.cons_val_one, map_mul, map_add,
         bind₁_C_right, bind₁_X_right]
       linear_combination (-(C (1 / 2 : ℚ) * X 0 : MvPolynomial (Fin 2) ℚ)) * hαβ' +
         (-(C (1 / 2 : ℚ) * X 1 : MvPolynomial (Fin 2) ℚ)) * hα'
-    · simp only [σ, φ, ψ, Fin.zero_eta, Fin.mk_one, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, map_mul, map_add,
+    · simp only [σ, φ, ψ, Fin.mk_one, Matrix.cons_val_zero, Matrix.cons_val_one, map_mul, map_add,
         map_sub, bind₁_C_right, bind₁_X_right]
       linear_combination (-(C (1 / 2 : ℚ) * X 0 : MvPolynomial (Fin 2) ℚ)) * hαβ' +
         (C (1 / 2 : ℚ) * X 1 : MvPolynomial (Fin 2) ℚ) * hα'
@@ -520,7 +484,7 @@ theorem main (g n : ℕ) (hn : 2 ≤ n) (α β : ℕ) (hαβ : α + β = n ^ 2) 
       refine (totalDegree_mul _ _).trans ?_
       rw [totalDegree_C, zero_add]
       refine (totalDegree_add _ _).trans (max_le ?_ ?_) <;> exact (totalDegree_X _).le
-    · simp only [σ, Fin.mk_one, Matrix.cons_val_one, Matrix.head_cons]
+    · simp only [σ, Fin.mk_one, Matrix.cons_val_one]
       refine (totalDegree_mul _ _).trans ?_
       rw [totalDegree_C, zero_add]
       refine (totalDegree_sub _ _).trans (max_le ?_ ?_) <;> exact (totalDegree_X _).le
@@ -533,7 +497,7 @@ theorem main (g n : ℕ) (hn : 2 ≤ n) (α β : ℕ) (hαβ : α + β = n ^ 2) 
     have hsc := congrArg (coeff m) h3
     rw [show ψ = fun i => C (![((n : ℚ) ^ 2), (n : ℚ)] i) * X i from rfl, coeff_bind₁_C_mul_X,
       CompatibilityTheory.MvPolynomial.coeff_C_mul, Finsupp.prod_pow, Fin.prod_univ_two] at hsc
-    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons] at hsc
+    simp only [Matrix.cons_val_zero, Matrix.cons_val_one] at hsc
     rw [← pow_mul, ← pow_add] at hsc
     have hexp : (n : ℚ) ^ (2 * m 0 + m 1) = (n : ℚ) ^ (2 * g) := mul_right_cancel₀ hm hsc
     have hexp' : 2 * m 0 + m 1 = 2 * g := by
@@ -632,7 +596,7 @@ theorem solution
       ∀ a b : ℕ, (((OModulePresheaf.ofModules f (M₀.tensorPow a ⊗ M₁.tensorPow b)).eulerChar 𝒦 : ℤ) : ℚ) =
         MvPolynomial.eval ![(a : ℚ), (b : ℚ)] P := by
   classical
-  haveI : IsProper f := hA.proper
+  have : IsProper f := hA.proper
 
   have htriv : ∀ x : A, ∃ (U : A.Opens), x ∈ U ∧
       Nonempty ((Scheme.Modules.pullback U.ι).obj (𝟙_ A.Modules) ≅ SheafOfModules.unit U.toScheme.ringCatSheaf) :=
@@ -763,7 +727,7 @@ theorem solution
   set iM : A.Modules := (Scheme.Modules.pullback i).obj M with hiM
 
   have hii : i ≫ i = 𝟙 A := by
-    letI := L.pointGroup f
+    let := L.pointGroup f
     have hinvnat : ∀ (x : SchemeHomOver f f) (ψ : A ⟶ A) (hψ : ψ ≫ f = f),
         GoodReductionJacobian.schemeHomOverComp ψ hψ (L.inv f x) =
           L.inv f (GoodReductionJacobian.schemeHomOverComp ψ hψ x) := by

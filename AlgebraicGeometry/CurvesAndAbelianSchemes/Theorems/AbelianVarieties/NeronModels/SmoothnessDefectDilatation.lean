@@ -1,12 +1,7 @@
-import Mathlib
 import ForMathlib.Compatibility.Declarations
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModel.WeakNeronModel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Etale.OfUnramifiedStandardSmooth
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.CommutativeRings.PolynomialRingStandardSmooth
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModel.AffineDilatation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.AffineDilatation.UniversalProperty
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.AffineDilatation.RegularGenerator
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModel.SmoothnessDefect
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.AffineDilatation.Localization
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Smooth.LocalPresentationKaehlerBasis
@@ -249,7 +244,7 @@ theorem main [IsDiscreteValuationRing R]
     (⊤ : Submodule R (Fin r → R)).prod ((Ideal.span {π} : Ideal R) • (⊤ : Submodule R (Fin n → R))) with hF
   have hπ0 : π ≠ 0 := hπ.ne_zero
   have hπ2 : π ^ 2 ≠ 0 := pow_ne_zero 2 hπ0
-  haveI : NoZeroSMulDivisors R ((Fin r → R) × (Fin n → R)) := ⟨fun {c x} h => by
+  have : NoZeroSMulDivisors R ((Fin r → R) × (Fin n → R)) := ⟨fun {c x} h => by
     by_cases hc : c = 0
     · exact Or.inl hc
     · right
@@ -327,9 +322,9 @@ theorem main [IsDiscreteValuationRing R]
     exact (Submodule.Quotient.mk_eq_zero _).mpr
       ((Submodule.mem_smul_pointwise_iff_exists _ _ _).mpr ⟨z, hz, hzx'⟩)
 
-  haveI : IsNoetherianRing R := inferInstance
-  haveI : Module.Finite R ↥L' := Module.Finite.of_injective L'.subtype L'.injective_subtype
-  haveI : Module.Free R ↥L' := Module.free_of_finite_type_torsion_free'
+  have : IsNoetherianRing R := inferInstance
+  have : Module.Finite R ↥L' := Module.Finite.of_injective L'.subtype L'.injective_subtype
+  have : Module.Free R ↥L' := Module.free_of_finite_type_torsion_free'
   have hmax : (Ideal.span {π} : Ideal R).IsMaximal := by
     rw [← (IsDiscreteValuationRing.irreducible_iff_uniformizer π).mp hπ]
     exact IsLocalRing.maximalIdeal.isMaximal R
@@ -679,14 +674,14 @@ theorem solution
   rcases subsingleton_or_nontrivial S with hS | hS
   · infer_instance
 
-  haveI : Algebra.IsStandardSmooth R S :=
+  have : Algebra.IsStandardSmooth R S :=
     Algebra.IsStandardSmooth.of_basis_kaehlerDifferential b (by
       rintro _ ⟨i, rfl⟩; exact ⟨x i, (hb i).symm⟩)
-  haveI hSn : Algebra.IsStandardSmoothOfRelativeDimension (Nat.card ι) R S := by
+  have hSn : Algebra.IsStandardSmoothOfRelativeDimension (Nat.card ι) R S := by
     rw [Algebra.IsStandardSmoothOfRelativeDimension.iff_of_isStandardSmooth]
-    haveI : Fintype ι := Fintype.ofFinite ι
+    have : Fintype ι := Fintype.ofFinite ι
     rw [rank_eq_card_basis b, Nat.card_eq_fintype_card]
-  haveI hAn : Algebra.IsStandardSmoothOfRelativeDimension (Nat.card ι) R A :=
+  have hAn : Algebra.IsStandardSmoothOfRelativeDimension (Nat.card ι) R A :=
     MvPolynomial.isStandardSmoothOfRelativeDimension_natCard R ι
 
   have hrange : LinearMap.range (KaehlerDifferential.mapBaseChange R A S) = ⊤ := by
@@ -694,7 +689,7 @@ theorem solution
     rintro _ ⟨i, rfl⟩
     refine ⟨(1 : S) ⊗ₜ KaehlerDifferential.D R A (MvPolynomial.X i), ?_⟩
     rw [KaehlerDifferential.mapBaseChange_tmul, one_smul, KaehlerDifferential.map_D, hx, hb]
-  haveI : Algebra.FormallyUnramified A S := by
+  have : Algebra.FormallyUnramified A S := by
     refine ⟨⟨fun ω₁ ω₂ => ?_⟩⟩
     have hzero : ∀ ω : Ω[S⁄A], ω = 0 := by
       intro ω
@@ -1085,7 +1080,7 @@ theorem exists_algebra_formallyEtale
   have hθ : ∀ (p' : P') (c : C), θ (p' ⊗ₜ c) = e (c ⊗ₜ p') := fun p' c => by
     show (e.restrictScalars P) ((Algebra.TensorProduct.comm P P' C) (p' ⊗ₜ c)) = e (c ⊗ₜ p')
     rw [Algebra.TensorProduct.comm_tmul, AlgEquiv.restrictScalars_apply]
-  letI alg : Algebra P' C' := (θ.toAlgHom.toRingHom.comp
+  let alg : Algebra P' C' := (θ.toAlgHom.toRingHom.comp
     (Algebra.TensorProduct.includeLeftRingHom : P' →+* P' ⊗[P] C)).toAlgebra
   have hψ : ∀ p' : P', algebraMap P' C' p' = θ (p' ⊗ₜ (1 : C)) := fun _ => rfl
   have hPP'C' : ∀ p : P, algebraMap P' C' (algebraMap P P' p) = algebraMap P C' p := by
@@ -1093,10 +1088,10 @@ theorem exists_algebra_formallyEtale
     rw [hψ, hθ, Algebra.algebraMap_eq_smul_one, tmul_smul, ← Algebra.TensorProduct.one_def,
       ← Algebra.algebraMap_eq_smul_one, IsScalarTower.algebraMap_apply P C (C ⊗[P] P') p, AlgEquiv.commutes,
       ← IsScalarTower.algebraMap_apply]
-  haveI hT : IsScalarTower P P' C' := IsScalarTower.of_algebraMap_eq fun p => (hPP'C' p).symm
+  have hT : IsScalarTower P P' C' := IsScalarTower.of_algebraMap_eq fun p => (hPP'C' p).symm
   let θ' : P' ⊗[P] C ≃ₐ[P'] C' := AlgEquiv.ofRingEquiv (f := θ.toRingEquiv) fun p' => by
     rw [Algebra.TensorProduct.algebraMap_apply, Algebra.algebraMap_self, RingHom.id_apply, hψ]; rfl
-  haveI : Algebra.FormallyEtale P' C' := Algebra.FormallyEtale.of_equiv θ'
+  have : Algebra.FormallyEtale P' C' := Algebra.FormallyEtale.of_equiv θ'
   exact ⟨alg, hT, inferInstance, fun p' => by rw [hψ, hθ]⟩
 
 theorem smul_D_eq {R A : Type u} [CommRing R] [CommRing A] [Algebra R A] (r : R) (t : A) :
@@ -1124,13 +1119,13 @@ theorem exists_basis_of_algEquiv
     {R A Q : Type u} [CommRing R] [CommRing A] [CommRing Q] [Algebra R A] [Algebra R Q]
     (e : A ≃ₐ[R] Q) {ι : Type v} (q : ι → Q) (b : Module.Basis ι Q Ω[Q⁄R]) (hb : ∀ k, b k = D R Q (q k)) :
     ∃ b' : Module.Basis ι A Ω[A⁄R], ∀ k, b' k = D R A (e.symm (q k)) := by
-  letI : Algebra Q A := e.symm.toRingHom.toAlgebra
-  haveI : IsScalarTower R Q A := IsScalarTower.of_algebraMap_eq fun r => by
+  let : Algebra Q A := e.symm.toRingHom.toAlgebra
+  have : IsScalarTower R Q A := IsScalarTower.of_algebraMap_eq fun r => by
     change algebraMap R A r = e.symm (algebraMap R Q r)
     rw [AlgEquiv.commutes]
   let e' : Q ≃ₐ[Q] A := AlgEquiv.ofRingEquiv (f := e.symm.toRingEquiv) fun c => rfl
-  haveI : Algebra.FormallyEtale Q Q := Algebra.FormallyEtale.of_formallyUnramified_and_formallySmooth
-  haveI : Algebra.FormallyEtale Q A := Algebra.FormallyEtale.of_equiv e'
+  have : Algebra.FormallyEtale Q Q := Algebra.FormallyEtale.of_formallyUnramified_and_formallySmooth
+  have : Algebra.FormallyEtale Q A := Algebra.FormallyEtale.of_equiv e'
   exact exists_basis_of_formallyEtale (S := Q) (T := A) q b hb
 
 end DilatationKaehlerBasis
@@ -1149,14 +1144,14 @@ theorem exists_basis_assemble
     {ι : Type v} (q : ι → Q) (bQ : Module.Basis ι Q Ω[Q⁄R]) (hbQ : ∀ k, bQ k = D R Q (q k)) :
     ∃ bC' : Module.Basis ι C' Ω[C'⁄R], ∀ k, bC' k = D R C' (e₂ ((1 : C) ⊗ₜ e₃.symm (q k))) := by
   obtain ⟨algP'C', hT1, hEt, hψ⟩ := exists_algebra_formallyEtale e₂
-  letI := algP'C'
-  haveI := hT1
-  haveI := hEt
+  let := algP'C'
+  have := hT1
+  have := hEt
   have h1P : ∀ p : P, ((1 : C) ⊗ₜ[P] algebraMap P P' p : C ⊗[P] P') = algebraMap P (C ⊗[P] P') p := by
     intro p
     rw [Algebra.TensorProduct.algebraMap_apply, Algebra.algebraMap_eq_smul_one, Algebra.algebraMap_eq_smul_one,
       tmul_smul, smul_tmul']
-  haveI : IsScalarTower R P' C' := IsScalarTower.of_algebraMap_eq fun s => by
+  have : IsScalarTower R P' C' := IsScalarTower.of_algebraMap_eq fun s => by
     symm
     rw [hψ, IsScalarTower.algebraMap_apply R P P' s, h1P, IsScalarTower.algebraMap_apply P C (C ⊗[P] P'),
       AlgEquiv.commutes, ← IsScalarTower.algebraMap_apply R P C s, ← IsScalarTower.algebraMap_apply R C C' s]
@@ -1196,13 +1191,13 @@ theorem solution
     · exact hby i
     · exact hbz j
 
-  letI algPC : Algebra P C := (MvPolynomial.aeval x : P →ₐ[R] C).toRingHom.toAlgebra
+  let algPC : Algebra P C := (MvPolynomial.aeval x : P →ₐ[R] C).toRingHom.toAlgebra
   have hφ : ∀ p : P, algebraMap P C p = MvPolynomial.aeval x p := fun _ => rfl
-  haveI : IsScalarTower R P C := IsScalarTower.of_algebraMap_eq fun s => by
+  have : IsScalarTower R P C := IsScalarTower.of_algebraMap_eq fun s => by
     rw [hφ, MvPolynomial.algebraMap_eq, MvPolynomial.aeval_C]
   have hx : ∀ k, algebraMap P C (MvPolynomial.X k) = x k := fun k => by rw [hφ, MvPolynomial.aeval_X]
-  haveI : Algebra.Etale P C := Algebra.Etale.of_basis_eq_D x b hbx hx
-  haveI : Module.Flat P C := inferInstance
+  have : Algebra.Etale P C := Algebra.Etale.of_basis_eq_D x b hbx hx
+  have : Module.Flat P C := inferInstance
 
   let IP : Ideal P := Ideal.span (insert (MvPolynomial.C π) (Set.range fun j : Fin n => (MvPolynomial.X (Sum.inr j) : P)))
   have hCπ : (MvPolynomial.C π : P) ∈ IP := Ideal.subset_span (Set.mem_insert _ _)
@@ -1511,21 +1506,21 @@ theorem smoothnessDefect_eq_length_torsion_global [IsAffine X] :
   rw [smoothnessDefect_def]
 
   set x : X := a (IsLocalRing.closedPoint R') with hx
-  letI iRA : Algebra R Γ(X, ⊤) := globalAlgebra f
-  letI iAR' : Algebra Γ(X, ⊤) R' := globalPointAlgebra a
-  letI iRO : Algebra R (X.presheaf.stalk x) := stalkAlgebra f x
-  letI iOR' : Algebra (X.presheaf.stalk x) R' := pointAlgebra a
-  letI iAO : Algebra Γ(X, ⊤) (X.presheaf.stalk x) :=
+  let iRA : Algebra R Γ(X, ⊤) := globalAlgebra f
+  let iAR' : Algebra Γ(X, ⊤) R' := globalPointAlgebra a
+  let iRO : Algebra R (X.presheaf.stalk x) := stalkAlgebra f x
+  let iOR' : Algebra (X.presheaf.stalk x) R' := pointAlgebra a
+  let iAO : Algebra Γ(X, ⊤) (X.presheaf.stalk x) :=
     TopCat.Presheaf.algebra_section_stalk X.presheaf (⟨x, trivial⟩ : (⊤ : X.Opens))
-  haveI : IsScalarTower R Γ(X, ⊤) (X.presheaf.stalk x) :=
+  have : IsScalarTower R Γ(X, ⊤) (X.presheaf.stalk x) :=
     IsScalarTower.of_algebraMap_eq' rfl
-  haveI : IsScalarTower Γ(X, ⊤) (X.presheaf.stalk x) R' :=
+  have : IsScalarTower Γ(X, ⊤) (X.presheaf.stalk x) R' :=
     IsScalarTower.of_algebraMap_eq' rfl
 
-  haveI : IsLocalization.AtPrime (X.presheaf.stalk x)
+  have : IsLocalization.AtPrime (X.presheaf.stalk x)
       ((isAffineOpen_top X).primeIdealOf (⟨x, trivial⟩ : (⊤ : X.Opens))).asIdeal :=
     (isAffineOpen_top X).isLocalization_stalk ⟨x, trivial⟩
-  haveI : Algebra.FormallyEtale Γ(X, ⊤) (X.presheaf.stalk x) :=
+  have : Algebra.FormallyEtale Γ(X, ⊤) (X.presheaf.stalk x) :=
     Algebra.FormallyEtale.of_isLocalization
       (((isAffineOpen_top X).primeIdealOf (⟨x, trivial⟩ : (⊤ : X.Opens))).asIdeal.primeCompl)
 
@@ -1565,8 +1560,8 @@ theorem algebraMap_globalPointAlgebra_globalAlgebra [Algebra R R']
     (letI : Algebra R Γ(X, ⊤) := globalAlgebra f
      letI : Algebra Γ(X, ⊤) R' := globalPointAlgebra a
      algebraMap Γ(X, ⊤) R' (algebraMap R Γ(X, ⊤) r)) = algebraMap R R' r := by
-  letI iRA : Algebra R Γ(X, ⊤) := globalAlgebra f
-  letI iAR' : Algebra Γ(X, ⊤) R' := globalPointAlgebra a
+  let iRA : Algebra R Γ(X, ⊤) := globalAlgebra f
+  let iAR' : Algebra Γ(X, ⊤) R' := globalPointAlgebra a
   change (Scheme.stalkClosedPointTo a).hom ((X.presheaf.germ ⊤ (a (IsLocalRing.closedPoint R')) trivial).hom
     (f.appTop.hom ((Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom r))) = algebraMap R R' r
 
@@ -1587,7 +1582,7 @@ theorem algebraMap_globalPointAlgebra_globalAlgebra [Algebra R R']
     have h3 := Scheme.germ_stalkClosedPointTo_Spec (CommRingCat.ofHom (algebraMap R R'))
     have := congrArg (fun φ : (Spec (CommRingCat.of R)).presheaf.obj (Opposite.op ⊤) ⟶ CommRingCat.of R' =>
       φ.hom s) h3
-    simp only [CommRingCat.comp_apply, CommRingCat.hom_ofHom] at this
+    simp only [] at this
     exact this
   refine (key (a ≫ f) ha _).trans ?_
   rw [← CommRingCat.comp_apply, Iso.inv_hom_id, CommRingCat.id_apply]
@@ -1599,12 +1594,12 @@ theorem smoothnessDefect_Spec_eq {R : Type u} [CommRing R] {A : Type u} [CommRin
        Module.length R' (Submodule.torsion R' (R' ⊗[A] Ω[A⁄R]))) := by
   rw [smoothnessDefect_eq_length_torsion_global]
   set Γ' : Type u := Γ(Spec (CommRingCat.of A), ⊤) with hΓ
-  letI iRΓ : Algebra R Γ(Spec (CommRingCat.of A), ⊤) :=
+  let iRΓ : Algebra R Γ(Spec (CommRingCat.of A), ⊤) :=
     globalAlgebra (Spec.map (CommRingCat.ofHom (algebraMap R A)))
-  letI iΓR' : Algebra Γ(Spec (CommRingCat.of A), ⊤) R' := globalPointAlgebra (Spec.map (CommRingCat.ofHom φ))
-  letI iAR' : Algebra A R' := φ.toAlgebra
-  letI iΓA : Algebra Γ(Spec (CommRingCat.of A), ⊤) A := (Scheme.ΓSpecIso (CommRingCat.of A)).hom.hom.toAlgebra
-  haveI : IsScalarTower R Γ(Spec (CommRingCat.of A), ⊤) A := IsScalarTower.of_algebraMap_eq' (by
+  let iΓR' : Algebra Γ(Spec (CommRingCat.of A), ⊤) R' := globalPointAlgebra (Spec.map (CommRingCat.ofHom φ))
+  let iAR' : Algebra A R' := φ.toAlgebra
+  let iΓA : Algebra Γ(Spec (CommRingCat.of A), ⊤) A := (Scheme.ΓSpecIso (CommRingCat.of A)).hom.hom.toAlgebra
+  have : IsScalarTower R Γ(Spec (CommRingCat.of A), ⊤) A := IsScalarTower.of_algebraMap_eq' (by
     apply RingHom.ext; intro r
     change algebraMap R A r = (Scheme.ΓSpecIso (CommRingCat.of A)).hom.hom
       ((Spec.map (CommRingCat.ofHom (algebraMap R A))).appTop.hom
@@ -1612,16 +1607,16 @@ theorem smoothnessDefect_Spec_eq {R : Type u} [CommRing R] {A : Type u} [CommRin
     rw [← CommRingCat.comp_apply, Scheme.ΓSpecIso_naturality, CommRingCat.comp_apply,
       ← CommRingCat.comp_apply (Scheme.ΓSpecIso (CommRingCat.of R)).inv, Iso.inv_hom_id]
     rfl)
-  haveI : IsScalarTower Γ(Spec (CommRingCat.of A), ⊤) A R' := IsScalarTower.of_algebraMap_eq' (by
+  have : IsScalarTower Γ(Spec (CommRingCat.of A), ⊤) A R' := IsScalarTower.of_algebraMap_eq' (by
     change ((Scheme.stalkClosedPointTo (Spec.map (CommRingCat.ofHom φ))).hom.comp
       ((Spec (CommRingCat.of A)).presheaf.germ ⊤ _ trivial).hom) =
       φ.comp (Scheme.ΓSpecIso (CommRingCat.of A)).hom.hom
     rw [← CommRingCat.hom_comp, Scheme.germ_stalkClosedPointTo_Spec]
     rfl)
-  haveI : IsLocalization.Away (1 : Γ(Spec (CommRingCat.of A), ⊤)) A :=
+  have : IsLocalization.Away (1 : Γ(Spec (CommRingCat.of A), ⊤)) A :=
     IsLocalization.away_of_isUnit_of_bijective _ isUnit_one
       (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso (CommRingCat.of A)).hom)
-  haveI : Algebra.FormallyEtale Γ(Spec (CommRingCat.of A), ⊤) A :=
+  have : Algebra.FormallyEtale Γ(Spec (CommRingCat.of A), ⊤) A :=
     Algebra.FormallyEtale.of_isLocalization (Submonoid.powers (1 : Γ(Spec (CommRingCat.of A), ⊤)))
   let e₁ : A ⊗[Γ(Spec (CommRingCat.of A), ⊤)] Ω[Γ(Spec (CommRingCat.of A), ⊤)⁄R] ≃ₗ[A] Ω[A⁄R] :=
     KaehlerDifferential.tensorKaehlerEquivOfFormallyEtale R Γ(Spec (CommRingCat.of A), ⊤) A
@@ -1665,7 +1660,7 @@ theorem length_torsion_quotient_mono_of_forall_exists_smul_mem
     (q.restrict fun x hx => by
       obtain ⟨a, ha⟩ := (Submodule.mem_torsion_iff _).mp hx
       exact (Submodule.mem_torsion_iff _).mpr ⟨a, by
-        change (a : S) • q x = 0; rw [← map_smul]; change q ((a : S) • x) = 0
+        change (a : S) • q x = 0; rw [← map_smul]
         rw [show (a : S) • (x : M ⧸ N₁) = 0 from ha, map_zero]⟩)
   have hq' : Function.Surjective q' := by
     rintro ⟨y, hy⟩
@@ -1713,13 +1708,13 @@ theorem solution
   classical
 
   let 𝔭 : Ideal A := (IsLocalRing.maximalIdeal R').comap φ.toRingHom
-  haveI : 𝔭.IsPrime := Ideal.comap_isPrime _ _
+  have : 𝔭.IsPrime := Ideal.comap_isPrime _ _
   have h𝔮' : 𝔮.comap (Ideal.Quotient.mk J) = 𝔭 := h𝔮
 
   obtain ⟨g, hg, r, n, C, iC, iRC, iCAg, iT, hCsm, hθ, y, z, b, hby, hbz, hJC, hlin⟩ :=
     Algebra.exists_smooth_surjective_localizationAway_basis_kaehlerDifferential_comap_eq_span
       π hπ J hπJ 𝔭 𝔮 h𝔮' hsmooth hfree
-  letI := iC; letI := iRC; letI := iCAg; haveI := iT
+  let := iC; let := iRC; let := iCAg; have := iT
   set Ag : Type u := Localization.Away g with hAg
 
   have hgunit : IsUnit (φ g) := IsLocalRing.notMem_maximalIdeal.mp hg
@@ -1816,9 +1811,9 @@ theorem solution
   let B : Type u := AffineDilatation.Ring (J.map (algebraMap A Ag)) (algebraMap A Ag (algebraMap R A π))
   let C' : Type u := AffineDilatation.Ring JC (algebraMap R C π)
 
-  letI iA'B : Algebra A' B := lam.toRingHom.toAlgebra
-  haveI hlam' : IsLocalization (Algebra.algebraMapSubmonoid A' (Submonoid.powers g)) B := hlam
-  haveI : Algebra.FormallyEtale A' B := Algebra.FormallyEtale.of_isLocalization
+  let iA'B : Algebra A' B := lam.toRingHom.toAlgebra
+  have hlam' : IsLocalization (Algebra.algebraMapSubmonoid A' (Submonoid.powers g)) B := hlam
+  have : Algebra.FormallyEtale A' B := Algebra.FormallyEtale.of_isLocalization
     (Algebra.algebraMapSubmonoid A' (Submonoid.powers g))
   have hunits : ∀ s : Algebra.algebraMapSubmonoid A' (Submonoid.powers g), IsUnit (φ'.toRingHom s) := by
     rintro ⟨_, ⟨s, ⟨k, rfl⟩, rfl⟩⟩
@@ -1828,24 +1823,24 @@ theorem solution
   have hφB : ∀ a' : A', φB (algebraMap A' B a') = φ' a' :=
     fun a' => IsLocalization.lift_eq (M := Algebra.algebraMapSubmonoid A' (Submonoid.powers g)) hunits a'
 
-  letI iAgR' : Algebra Ag R' := φg.toAlgebra
-  letI iAR' : Algebra A R' := φ.toRingHom.toAlgebra
-  haveI : IsScalarTower A Ag R' := IsScalarTower.of_algebraMap_eq' (RingHom.ext fun a => (hφg a).symm)
-  letI iCR' : Algebra C R' := (φg.comp (algebraMap C Ag)).toAlgebra
-  haveI : IsScalarTower C Ag R' := IsScalarTower.of_algebraMap_eq' rfl
+  let iAgR' : Algebra Ag R' := φg.toAlgebra
+  let iAR' : Algebra A R' := φ.toRingHom.toAlgebra
+  have : IsScalarTower A Ag R' := IsScalarTower.of_algebraMap_eq' (RingHom.ext fun a => (hφg a).symm)
+  let iCR' : Algebra C R' := (φg.comp (algebraMap C Ag)).toAlgebra
+  have : IsScalarTower C Ag R' := IsScalarTower.of_algebraMap_eq' rfl
   have hδφ : smoothnessDefect (Spec.map (CommRingCat.ofHom (algebraMap R A)))
       (Spec.map (CommRingCat.ofHom φ.toRingHom)) =
       Module.length R' (Submodule.torsion R' (R' ⊗[Ag] Ω[Ag⁄R])) := by
     rw [smoothnessDefect_Spec_eq]
-    haveI : Algebra.FormallyEtale A Ag := Algebra.FormallyEtale.of_isLocalization (Submonoid.powers g)
+    have : Algebra.FormallyEtale A Ag := Algebra.FormallyEtale.of_isLocalization (Submonoid.powers g)
     exact (length_torsion_baseChange_kaehler_eq_of_formallyEtale R A Ag R').symm
 
-  letI iC'B : Algebra C' B := θ'.toRingHom.toAlgebra
-  haveI : IsScalarTower C C' B := IsScalarTower.of_algebraMap_eq' (θ'.comp_algebraMap).symm
-  haveI : IsScalarTower R C' B := IsScalarTower.of_algebraMap_eq' (by
+  let iC'B : Algebra C' B := θ'.toRingHom.toAlgebra
+  have : IsScalarTower C C' B := IsScalarTower.of_algebraMap_eq' (θ'.comp_algebraMap).symm
+  have : IsScalarTower R C' B := IsScalarTower.of_algebraMap_eq' (by
     rw [IsScalarTower.algebraMap_eq R C C', ← RingHom.comp_assoc, ← IsScalarTower.algebraMap_eq C C' B,
       IsScalarTower.algebraMap_eq R C B])
-  haveI : IsScalarTower R A' B := IsScalarTower.of_algebraMap_eq' (by
+  have : IsScalarTower R A' B := IsScalarTower.of_algebraMap_eq' (by
     rw [IsScalarTower.algebraMap_eq R A A', ← RingHom.comp_assoc]
     have hl : (algebraMap A' B).comp (algebraMap A A') = algebraMap A B := lam.comp_algebraMap
     rw [hl, ← IsScalarTower.algebraMap_eq R A B])
@@ -1855,11 +1850,11 @@ theorem solution
     ext a
     simp only [RingHom.comp_apply]
     rw [hφg, ← IsScalarTower.algebraMap_apply A Ag B, IsScalarTower.algebraMap_apply A A' B, hφB, hφ']
-  letI iBR' : Algebra B R' := φB.toAlgebra
-  letI iA'R' : Algebra A' R' := φ'.toRingHom.toAlgebra
-  haveI : IsScalarTower A' B R' := IsScalarTower.of_algebraMap_eq' (RingHom.ext fun a' => (hφB a').symm)
-  letI iC'R' : Algebra C' R' := (φB.comp θ'.toRingHom).toAlgebra
-  haveI : IsScalarTower C' B R' := IsScalarTower.of_algebraMap_eq' rfl
+  let iBR' : Algebra B R' := φB.toAlgebra
+  let iA'R' : Algebra A' R' := φ'.toRingHom.toAlgebra
+  have : IsScalarTower A' B R' := IsScalarTower.of_algebraMap_eq' (RingHom.ext fun a' => (hφB a').symm)
+  let iC'R' : Algebra C' R' := (φB.comp θ'.toRingHom).toAlgebra
+  have : IsScalarTower C' B R' := IsScalarTower.of_algebraMap_eq' rfl
   have hδφ' : smoothnessDefect (Spec.map (CommRingCat.ofHom (algebraMap R A')))
       (Spec.map (CommRingCat.ofHom φ'.toRingHom)) =
       Module.length R' (Submodule.torsion R' (R' ⊗[B] Ω[B⁄R])) := by
@@ -1984,7 +1979,7 @@ theorem solution
       Module.length R' (Submodule.torsion R' ((R' ⊗[C'] Ω[C'⁄R]) ⧸ N'')) :=
     length_torsion_quotient_mono_of_forall_exists_smul_mem N'' N'full hN''le htors
 
-  haveI : IsScalarTower C C' R' := IsScalarTower.of_algebraMap_eq' (RingHom.ext fun c => (hψ c).symm)
+  have : IsScalarTower C C' R' := IsScalarTower.of_algebraMap_eq' (RingHom.ext fun c => (hψ c).symm)
   let bF := Algebra.TensorProduct.basis R' b
   let bF' := Algebra.TensorProduct.basis R' b'
   let e0 : (Fin r ⊕ Fin n → R') ≃ₗ[R'] ((Fin r → R') × (Fin n → R')) := LinearEquiv.sumArrowLequivProdArrow (Fin r) (Fin n) R' R'
@@ -2023,7 +2018,7 @@ theorem solution
       · simp only [Module.Basis.equivFun_apply, Module.Basis.repr_self, he0, hDmap]
         try simp [Finsupp.single_apply, Prod.smul_mk, Pi.smul_apply, smul_ite]
       · simp only [Module.Basis.equivFun_apply, Module.Basis.repr_self, he0, hDmap]
-        try simp [Finsupp.single_apply, Prod.smul_mk, Pi.smul_apply, smul_ite]
+        try simp [Pi.smul_apply]
     · simp only [LinearMap.comp_apply, LinearEquiv.coe_coe]
       have h1 : Φ (bF (Sum.inr j)) = π' • bF' (Sum.inr j) := by
         rw [Algebra.TensorProduct.basis_apply, hΦ, hmap_z, htmul, hψπ, (Algebra.TensorProduct.basis_apply b' _).symm]
@@ -2032,9 +2027,9 @@ theorem solution
       change π' • e0 (bF'.equivFun (bF' (Sum.inr j))) = Dm (e0 (bF.equivFun (bF (Sum.inr j))))
       refine Prod.ext (funext fun i' => ?_) (funext fun j' => ?_)
       · simp only [Module.Basis.equivFun_apply, Module.Basis.repr_self, he0, hDmap]
-        try simp [Finsupp.single_apply, Prod.smul_mk, Pi.smul_apply, smul_ite]
+        try simp [Finsupp.single_apply, Prod.smul_mk, Pi.smul_apply]
       · simp only [Module.Basis.equivFun_apply, Module.Basis.repr_self, he0, hDmap]
-        try simp [Finsupp.single_apply, Prod.smul_mk, Pi.smul_apply, smul_ite]
+        try simp [Finsupp.single_apply, Prod.smul_mk, Pi.smul_apply]
   have hKC' : ∀ x, κ' (Φ x) = Dm (κ x) := fun x => congrArg (fun L => L x) hKC |> fun h => by
     simpa only [LinearMap.comp_apply, LinearEquiv.coe_coe] using h
 

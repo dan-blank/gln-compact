@@ -1,4 +1,3 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.MappingProperty
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawKernel
 section
@@ -29,7 +28,7 @@ theorem solution
     have h := hE H T φ (AlgHom.id R H)
     rwa [AlgHom.comp_id] at h
 
-  letI : Algebra R Γ(Y, ⊤) := ((Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫ y.appTop).hom.toAlgebra
+  let : Algebra R Γ(Y, ⊤) := ((Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫ y.appTop).hom.toAlgebra
   have hρ : Spec.map (CommRingCat.ofHom (algebraMap R Γ(Y, ⊤))) = Y.isoSpec.inv ≫ y := by
     change Spec.map (CommRingCat.ofHom ((Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫ y.appTop).hom) = _
     rw [CommRingCat.ofHom_hom, Spec.map_comp, ← Scheme.isoSpec_Spec_inv,
@@ -214,7 +213,7 @@ theorem solution
         ((e T φ).val : SchemeHomOver _ f).1 =
           Spec.map (CommRingCat.ofHom φ.ofConv.toRingHom) ≫ i.hom ≫
             pullback.fst (L.schemeNsmul n) (L.one (𝟙 (Spec (CommRingCat.of R)))).1 := by
-  haveI : IsAffine (L.schemeKer n) := isAffine_of_isAffineHom (L.schemeKerStr n)
+  have : IsAffine (L.schemeKer n) := isAffine_of_isAffineHom (L.schemeKerStr n)
   let E : ∀ (T : Type u) [CommRing T] [Algebra R T],
       (H →ₐ[R] T) ≃ SchemeHomOver (Spec.map (CommRingCat.ofHom (algebraMap R T))) (L.schemeKerStr n) :=
     fun T _ _ => ((WithConv.equiv (H →ₐ[R] T)).symm.trans (e T)).trans

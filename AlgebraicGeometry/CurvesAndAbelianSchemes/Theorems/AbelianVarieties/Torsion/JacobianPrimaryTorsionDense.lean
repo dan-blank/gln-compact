@@ -1,14 +1,8 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RiemannForm
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.EndomorphismExtension
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.AlgebraicGroupStructure.JacobianReducedClosedSubgroup
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.AlgebraicGroupStructure.JacobianSmoothIdentityComponentPerfectField
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Topology.KrullDimension.ProperClosedSubset
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.RelativeGroupLaw.JacobianKrullTorsionPointsCardinality
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IntegralReduced.SmoothPreconnected
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_GoodReductionJacobian_AbelianSchemePropertyBundle_forall_mem_of_isClosed_of_forall_torsion_mem
 attribute [-instance] AlgebraicGeometry.Scheme.PresheafOfModules.symmetricCategory SheafOfModules.instFaithfulRingSheafPModToPMod SheafOfModules.symmetricCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalClosed SheafOfModules.instFullRingSheafPModToPMod SheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.Modules.symmetricCategory SheafOfModules.monoidalClosed SheafOfModules.instIsLocalizationPModRingSheafSheafifyFunctorPresheafW SheafOfModules.sheafifyFunctor_monoidal AlgebraicGeometry.Scheme.Modules.monoidalClosed AlgebraicGeometry.instMonoidalPresheafOfModulesModulesSheafify AlgebraicGeometry.Scheme.Modules.monoidalCategory PresheafOfModules.instMonoidalClosed PresheafOfModules.InternalHom.instModuleCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies PresheafOfModules.InternalHom.instModuleCarrierObjOppositeRingCatCompCommRingCatForget₂RingHomCarrierCarrierAbPresheaf PresheafOfModules.InternalHom.instSMulCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies AlgebraicGeometry.OModulePresheaf.isScalarTower AlgebraicGeometry.Scheme.OrderedAffineCover.instLinearOrder AlgebraicGeometry.OModulePresheaf.module AlgebraicGeometry.Scheme.OrderedAffineCover.instFintype AlgebraicGeometry.Scheme.OrderedAffineCover.instFintypeIdx AlgebraicGeometry.OModulePresheaf.addCommGroup AlgebraicGeometry.Scheme.OrderedAffineCover.instDecidableEqIdx AlgebraicGeometry.OModulePresheaf.moduleSections TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module
@@ -46,7 +40,7 @@ theorem card_le_of_cosets {GA GB : Type} [AddCommGroup GA] [AddCommGroup GB] (φ
     [Finite (Submodule.torsionBy ℤ GB (n : ℤ))] :
     T.Finite ∧ Nat.card T ≤ Nat.card S * Nat.card (Submodule.torsionBy ℤ GB (n : ℤ)) := by
   classical
-  haveI : Finite S := hS.to_subtype
+  have : Finite S := hS.to_subtype
 
   have hch : ∀ x : T, ∃ sb : S × GB, (x : GA) = sb.1 + φ sb.2 := fun x => by
     obtain ⟨s, hs, b, hb⟩ := hcos x x.2; exact ⟨(⟨s, hs⟩, b), hb⟩
@@ -76,7 +70,7 @@ theorem card_le_of_cosets {GA GB : Type} [AddCommGroup GA] [AddCommGroup GB] (φ
     rw [h1, sub_left_inj] at h2
     apply Subtype.ext
     rw [hsb x, hsb y, h1, h2]
-  haveI : Finite T := Finite.of_injective ψ hψ
+  have : Finite T := Finite.of_injective ψ hψ
   refine ⟨Set.toFinite T, ?_⟩
   calc Nat.card T ≤ Nat.card (S × Submodule.torsionBy ℤ GB (n : ℤ)) := Nat.card_le_card_of_injective ψ hψ
     _ = Nat.card S * Nat.card (Submodule.torsionBy ℤ GB (n : ℤ)) := Nat.card_prod _ _
@@ -154,8 +148,8 @@ theorem solution
     (Q : L.AlgPoints hc k) : Q ∈ H := by
   classical
   by_contra hQ
-  haveI : IsProper f := hA.proper
-  haveI : Smooth f := hA.smooth
+  have : IsProper f := hA.proper
+  have : Smooth f := hA.smooth
   let pt := IsLocalRing.closedPoint k
   have hk1 : Spec.map (CommRingCat.ofHom (algebraMap k k)) = 𝟙 (Spec (CommRingCat.of k)) := specMap_algebraMap_self
 
@@ -180,8 +174,8 @@ theorem solution
   obtain ⟨Hs, i, LH, hci, hred, hrange, hcompat⟩ :=
     GoodReductionJacobian.RelativeGroupLaw.exists_isClosedImmersion_isReduced_range_eq_of_isClosed_of_mul_mem
       k f L Z hZ hone hmul
-  haveI : IsClosedImmersion i := hci
-  haveI : IsReduced Hs := hred
+  have : IsClosedImmersion i := hci
+  have : IsReduced Hs := hred
 
   have hval : ∀ {T : Scheme.{0}} {t : T ⟶ Spec (CommRingCat.of k)} (x : SchemeHomOver t (i ≫ f)),
       (NeronModelInfra.schemeHomOverComp x (⟨i, rfl⟩ : SchemeHomOver (i ≫ f) f)).1 = x.1 ≫ i := fun x => rfl
@@ -198,9 +192,9 @@ theorem solution
     GoodReductionJacobian.RelativeGroupLaw.exists_isClosedImmersion_smoothOfRelativeDimension_range_eq_connectedComponent_of_perfectField
       k LH
   have hcB : LB.IsCommutative := hcommB hcH
-  haveI : IsClosedImmersion j := hcj
-  haveI : IrreducibleSpace B := hirr
-  haveI : SmoothOfRelativeDimension n (j ≫ i ≫ f) := hsm
+  have : IsClosedImmersion j := hcj
+  have : IrreducibleSpace B := hirr
+  have : SmoothOfRelativeDimension n (j ≫ i ≫ f) := hsm
 
   let fB : B ⟶ Spec (CommRingCat.of k) := j ≫ i ≫ f
   have hfibB : ∀ s : ↥(Spec (CommRingCat.of k)), fB.base ⁻¹' {s} = Set.univ := fun s =>
@@ -272,7 +266,7 @@ theorem solution
 
   have hcount : ∀ r : ℕ, (ℓ ^ r) ^ (2 * g) ≤ Nat.card S' * (ℓ ^ r) ^ (2 * n) := by
     intro r
-    haveI : Finite (Submodule.torsionBy ℤ (LB.AlgPoints hcB k) ((ℓ ^ r : ℕ) : ℤ)) :=
+    have : Finite (Submodule.torsionBy ℤ (LB.AlgPoints hcB k) ((ℓ ^ r : ℕ) : ℤ)) :=
       Nat.finite_of_card_ne_zero (by rw [hcardB]; exact pow_ne_zero _ (pow_ne_zero _ (Fact.out : ℓ.Prime).ne_zero))
     have hc' := card_le_of_cosets φ hφinj S' hS'
       (Submodule.torsionBy ℤ (L.AlgPoints hc k) ((ℓ ^ r : ℕ) : ℤ) : Set (L.AlgPoints hc k)) (ℓ ^ r)
@@ -285,9 +279,9 @@ theorem solution
 
   have hng : n < g := by
     have hfibA : f.base ⁻¹' {pt} = Set.univ := Set.eq_univ_of_forall fun a => Subsingleton.elim _ _
-    haveI : ConnectedSpace A := by
+    have : ConnectedSpace A := by
       rw [connectedSpace_iff_univ, ← hfibA]; exact hA.connectedFibres pt
-    haveI : IsIntegral A := AlgebraicGeometry.isIntegral_of_smooth_of_preconnectedSpace f
+    have : IsIntegral A := AlgebraicGeometry.isIntegral_of_smooth_of_preconnectedSpace f
     have hY : IsClosed (Set.range (j ≫ i).base) := (j ≫ i).isClosedEmbedding.isClosed_range
     have hYne : Set.range (j ≫ i).base ≠ Set.univ := by
       intro hY'

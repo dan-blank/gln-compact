@@ -1,7 +1,4 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.GradedRings.HomogeneousPrimeAvoidance
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Basic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Proj.BasicOpenCocycle
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Morphisms.CocyclePullback
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Immersions.QuasiProjectiveFromCocycle
@@ -69,7 +66,7 @@ theorem A1ChartFin.isAffineOpen_ι_preimage_of_le {Y : Scheme.{u}} {U V : Y.Open
   have himg : IsAffineOpen (U.ι ''ᵁ (U.ι ⁻¹ᵁ V)) := by
     rw [Scheme.Hom.image_preimage_eq_opensRange_inf, Scheme.Opens.opensRange_ι, inf_eq_right.mpr h]
     exact hV
-  haveI : IsAffine (U.ι ''ᵁ U.ι ⁻¹ᵁ V) := himg
+  have : IsAffine (U.ι ''ᵁ U.ι ⁻¹ᵁ V) := himg
   exact IsAffine.of_isIso (U.ι.isoImage (U.ι ⁻¹ᵁ V)).hom
 
 theorem A1ChartFin.isClosedImmersion_morphismRestrict_of_le_coborderRange {X Y : Scheme.{u}} (ι : X ⟶ Y) [IsImmersion ι]
@@ -206,7 +203,7 @@ theorem solution
       (∀ i j : Fin r, X.basicOpen (w' i j) = U' i ⊓ U' j) ∧
       (∀ (γ : Γ) (i j : Fin r), (ρ γ).hom.appLE (U' i) (U' i) (le_of_eq (hinv γ i).symm) (w' i j) = w' i j)  := by
   classical
-  letI : Fintype Γ := Fintype.ofFinite Γ
+  let : Fintype Γ := Fintype.ofFinite Γ
 
   let U' : Fin r → X.Opens := fun i => Finset.univ.inf fun γ : Γ => (ρ γ).hom ⁻¹ᵁ U i
   have hle : ∀ (γ : Γ) (i : Fin r), U' i ≤ (ρ γ).hom ⁻¹ᵁ U i := fun γ i => Finset.inf_le (Finset.mem_univ γ)
@@ -305,7 +302,7 @@ namespace A2Asm
 
 theorem isAffineOpen_inf_of_isSeparated {R : Type} [CommRing R] {X : Scheme.{0}} (π : X ⟶ Spec (.of R)) [IsSeparated π]
     {U W : X.Opens} (hU : IsAffineOpen U) (hW : IsAffineOpen W) : IsAffineOpen (U ⊓ W) := by
-  haveI : IsAffineHom (pullback.diagonal π) := inferInstance
+  have : IsAffineHom (pullback.diagonal π) := inferInstance
   exact isAffineHom_diagonal_iff.mp this ⊤ (isAffineOpen_top _) U (by simp) W (by simp) hU hW
 
 theorem mem_finset_inf {X : Scheme.{0}} {ι : Type} (V : ι → X.Opens) (s : Finset ι) (y : X) :
@@ -395,10 +392,10 @@ theorem solution
       (∀ i j : Fin r, X.basicOpen (w i j) = U i ⊓ U j) ∧
       (∀ (γ : Γ) (i j : Fin r), (ρ γ).hom.appLE (U i) (U i) (le_of_eq (hinv γ i).symm) (w i j) = w i j) := by
   classical
-  haveI : Fintype Γ := Fintype.ofFinite Γ
+  have : Fintype Γ := Fintype.ofFinite Γ
   obtain ⟨m, ι, hι, hιπ⟩ := hQP
-  haveI := hι
-  haveI : IsSeparated πX := isSeparated_of_isImmersion_proj B πX m ι hιπ
+  have := hι
+  have : IsSeparated πX := isSeparated_of_isImmersion_proj B πX m ι hιπ
 
   have hA1 : ∀ x : X, ∃ (d : ℕ) (F : MvPolynomial (Fin (m + 1)) B),
       F ∈ MvPolynomial.homogeneousSubmodule (Fin (m + 1)) B d ∧ 0 < d ∧
@@ -685,11 +682,11 @@ theorem solution
     (hsepY : IsSeparated πY) (hqcY : QuasiCompact πY) (hfpY : LocallyOfFinitePresentation πY) :
     ∃ (qpn : ℕ) (qpι : Y ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (qpn + 1)) B)),
       IsImmersion qpι ∧ qpι ≫ ProjSpace.π B qpn = πY := by
-  haveI : IsAffineHom q := isAffineOpen_coverInter
-  haveI : QuasiCompact πY := hqcY
-  haveI : CompactSpace ↥Y := QuasiCompact.compactSpace_of_compactSpace πY
-  haveI : CompactSpace ↥X := QuasiCompact.compactSpace_of_compactSpace q
-  haveI : LocallyOfFinitePresentation πY := hfpY
+  have : IsAffineHom q := isAffineOpen_coverInter
+  have : QuasiCompact πY := hqcY
+  have : CompactSpace ↥Y := QuasiCompact.compactSpace_of_compactSpace πY
+  have : CompactSpace ↥X := QuasiCompact.compactSpace_of_compactSpace q
+  have : LocallyOfFinitePresentation πY := hfpY
   obtain ⟨r, U, hinv, w, hUaff, hcov, hw1, hw2, hw3, hw4⟩ :=
     AlgebraicGeometry.Scheme.exists_invariant_affineCover_cocycle_basicOpen_eq_of_finite_of_isImmersion_proj
       B X πX hQP Γ ρ hρ

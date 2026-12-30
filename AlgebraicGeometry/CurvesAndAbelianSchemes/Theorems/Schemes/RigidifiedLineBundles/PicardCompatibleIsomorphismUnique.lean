@@ -1,5 +1,3 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.MappingProperty
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoAffineOpenCover
@@ -602,8 +600,8 @@ lemma isIso_of_bijective {A B : CommRingCat.{u}} (f : A ⟶ B) (hf : Function.Bi
 lemma isIso_of_isIso_app_basis {X : TopCat.{u}} {ι : Type u} {B : ι → Opens X} (hB : Opens.IsBasis (Set.range B))
     (F G : TopCat.Sheaf CommRingCat.{u} X) (φ : F.1 ⟶ G.1) (h : ∀ i, IsIso (φ.app (op (B i)))) : IsIso φ := by
   let φB : (inducedFunctor B).op ⋙ F.1 ⟶ (inducedFunctor B).op ⋙ G.1 := Functor.whiskerLeft (inducedFunctor B).op φ
-  haveI : ∀ i : ιᵒᵖ, IsIso (φB.app i) := fun i => h i.unop
-  haveI : IsIso φB := NatIso.isIso_of_isIso_app φB
+  have : ∀ i : ιᵒᵖ, IsIso (φB.app i) := fun i => h i.unop
+  have : IsIso φB := NatIso.isIso_of_isIso_app φB
   let ψ : G.1 ⟶ F.1 := TopCat.Sheaf.restrictHomEquivHom G.1 F hB (inv φB)
   refine ⟨ψ, ?_, ?_⟩
   · apply TopCat.Sheaf.hom_ext F.1 F hB
@@ -629,8 +627,8 @@ lemma bijective_appTop_snd_of_iso {T₁ T₂ : Scheme.{u}} (t₁ : T₁ ⟶ Spec
   have hk : k ≫ pullback.snd c t₁ = pullback.snd c (e.hom ≫ t₁) ≫ e.hom := pullback.lift_snd _ _ _
   have hsq : (pullback.snd c t₁).appTop ≫ k.appTop = e.hom.appTop ≫ (pullback.snd c (e.hom ≫ t₁)).appTop := by
     rw [← Scheme.Hom.comp_appTop, ← Scheme.Hom.comp_appTop, hk]
-  haveI := isIso_appTop k
-  haveI := isIso_appTop e.hom
+  have := isIso_appTop k
+  have := isIso_appTop e.hom
   exact bijective_of_square _ _ hsq h
 
 lemma bijective_app_of_bijective_appTop_restrict {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (U : T.Opens)
@@ -642,7 +640,7 @@ lemma bijective_app_of_bijective_appTop_restrict {T : Scheme.{u}} (t : T ⟶ Spe
     have hsq : (pullback.snd c (U.ι ≫ t)).appTop ≫ (pullbackLeftPullbackSndIso c t U.ι).hom.appTop =
         𝟙 _ ≫ (pullback.snd p U.ι).appTop := by
       rw [← Scheme.Hom.comp_appTop, pullbackLeftPullbackSndIso_hom_snd, Category.id_comp]
-    haveI := isIso_appTop (pullbackLeftPullbackSndIso c t U.ι).hom
+    have := isIso_appTop (pullbackLeftPullbackSndIso c t U.ι).hom
     exact bijective_of_square _ _ hsq h
 
   have h2 : Function.Bijective (p ∣_ U).appTop := by
@@ -650,7 +648,7 @@ lemma bijective_app_of_bijective_appTop_restrict {T : Scheme.{u}} (t : T ⟶ Spe
         𝟙 _ ≫ (p ∣_ U).appTop := by
       rw [← Scheme.Hom.comp_appTop, Category.id_comp, ← pullbackRestrictIsoRestrict_hom_morphismRestrict,
         Iso.inv_hom_id_assoc]
-    haveI := isIso_appTop (pullbackRestrictIsoRestrict p U).inv
+    have := isIso_appTop (pullbackRestrictIsoRestrict p U).inv
     exact bijective_of_square _ _ hsq h1
 
   have h3 : Function.Bijective (p.app (U.ι ''ᵁ ⊤)) := by
@@ -670,7 +668,7 @@ lemma bijective_appTop_restrict_of_affine {T : Scheme.{u}} (t : T ⟶ Spec (Comm
         (Limits.pullback.snd c (Scheme.TwoAffineOpenCover.specMap R A)) ⊤
       Function.Bijective (algebraMap A Γ(Limits.pullback c (Scheme.TwoAffineOpenCover.specMap R A), ⊤))) :
     Function.Bijective (pullback.snd c (U.ι ≫ t)).appTop := by
-  letI := Scheme.TwoAffineOpenCover.algebraOfHom t U
+  let := Scheme.TwoAffineOpenCover.algebraOfHom t U
 
   have h0 := hH0 Γ(T, U)
   set sA := Scheme.TwoAffineOpenCover.specMap R Γ(T, U) with hsA
@@ -712,7 +710,7 @@ theorem solution
     refine isIso_of_isIso_app_basis hB T.sheaf ((TopCat.Sheaf.pushforward _ p.base).obj (pullback c t).sheaf) p.c
       (fun U => isIso_of_bijective _ ?_)
     exact bijective_app_of_bijective_appTop_restrict c t U.1 (bijective_appTop_restrict_of_affine c t U.1 U.2 hH0)
-  haveI : IsIso (p.c.app (op ⊤)) := @NatIso.isIso_app_of_isIso _ _ _ _ _ _ p.c hiso (op ⊤)
+  have : IsIso (p.c.app (op ⊤)) := @NatIso.isIso_app_of_isIso _ _ _ _ _ _ p.c hiso (op ⊤)
   exact ConcreteCategory.bijective_of_isIso (p.c.app (op ⊤))
 end S_AlgebraicGeometry_bijective_appTop_pullback_snd_of_forall_bijective_algebraMap_sections
 end FermatProofs

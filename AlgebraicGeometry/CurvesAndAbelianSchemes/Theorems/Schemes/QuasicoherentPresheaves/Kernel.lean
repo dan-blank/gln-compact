@@ -1,4 +1,3 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Hom
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
@@ -92,9 +91,9 @@ theorem range_ι (U : P.affineOpens) : LinearMap.range ((ι θ).app U) = LinearM
 
 theorem isCoherent_K [IsLocallyNoetherian P] (hGc : G.IsCoherent) : (K θ).IsCoherent := by
   intro U
-  haveI := hGc U
-  haveI : IsNoetherianRing Γ(P, U.1) := IsLocallyNoetherian.component_noetherian U
-  haveI : IsNoetherian Γ(P, U.1) (G.obj U.1) := isNoetherian_of_isNoetherianRing_of_finite _ _
+  have := hGc U
+  have : IsNoetherianRing Γ(P, U.1) := IsLocallyNoetherian.component_noetherian U
+  have : IsNoetherian Γ(P, U.1) (G.obj U.1) := isNoetherian_of_isNoetherianRing_of_finite _ _
   let f : (K θ).obj U.1 →ₗ[Γ(P, U.1)] G.obj U.1 :=
     { toFun := Subtype.val
       map_add' := fun _ _ => rfl

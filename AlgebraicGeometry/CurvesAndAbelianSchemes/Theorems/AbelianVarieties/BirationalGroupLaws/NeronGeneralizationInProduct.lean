@@ -16,7 +16,7 @@ namespace SliceGoingDown
 theorem flat_SpecMap_of_field {k L : Type u} [Field k] [Field L] (φ : CommRingCat.of k ⟶ CommRingCat.of L) :
     Flat (Spec.map φ) := by
   rw [Flat.SpecMap_iff]
-  letI := φ.hom.toAlgebra
+  let := φ.hom.toAlgebra
   change Module.Flat k L
   infer_instance
 
@@ -35,12 +35,12 @@ theorem main
     (Spec (CommRingCat.of R)).fromSpecResidueField s
   let r := f.residueFieldMap a
   have hr : Spec.map r ≫ ιs = ιa ≫ f := f.SpecMap_residueFieldMap_fromSpecResidueField a
-  haveI : Flat (Spec.map r) := flat_SpecMap_of_field r
+  have : Flat (Spec.map r) := flat_SpecMap_of_field r
 
   let jXs : pullback ιs f ⟶ X := pullback.snd ιs f
   let E := pullback (Spec.map r) (pullback.fst ιs f)
   let g₂ : E ⟶ pullback ιs f := pullback.snd (Spec.map r) (pullback.fst ιs f)
-  haveI : Flat g₂ := inferInstance
+  have : Flat g₂ := inferInstance
   let iso : E ≅ pullback (Spec.map r ≫ ιs) f := pullbackRightPullbackFstIso ιs f (Spec.map r)
   let ψ₀ : pullback (Spec.map r ≫ ιs) f ⟶ pullback f f :=
     pullback.map (Spec.map r ≫ ιs) f f f ιa (𝟙 X) (𝟙 _) (by rw [hr, Category.comp_id])
@@ -56,7 +56,7 @@ theorem main
       (by rw [hr, Category.comp_id]) (by rw [Category.comp_id, Category.id_comp])
     rw [h]
     ext q
-    simp only [Set.mem_inter_iff, Set.mem_preimage, Set.mem_setOf_eq, ιa, Scheme.range_fromSpecResidueField,
+    simp only [Set.mem_inter_iff, Set.mem_preimage, Set.mem_ofPred_eq, ιa, Scheme.range_fromSpecResidueField,
       Set.mem_singleton_iff]
     constructor
     · exact fun h => h.1
@@ -75,7 +75,7 @@ theorem main
     change Set.range (pullback.snd ιs f).base = _
     rw [Scheme.Pullback.range_snd]
     ext x
-    simp only [ιs, Set.mem_preimage, Scheme.range_fromSpecResidueField, Set.mem_singleton_iff, Set.mem_setOf_eq]
+    simp only [ιs, Set.mem_preimage, Scheme.range_fromSpecResidueField, Set.mem_singleton_iff, Set.mem_ofPred_eq]
   have hys' : f.base y = s := by rw [hys]; exact hθ.symm
   obtain ⟨y₁, rfl⟩ : y ∈ Set.range jXs.base := by rw [hrange_jXs]; exact hys'
 

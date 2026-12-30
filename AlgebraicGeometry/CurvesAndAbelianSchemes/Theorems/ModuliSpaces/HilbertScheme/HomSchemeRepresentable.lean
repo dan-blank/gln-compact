@@ -1,38 +1,15 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Basic
-import ForMathlib.Compatibility.ShortNames
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.HilbertFunctor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.IdealSheafOfHomogeneousIdeal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.ModuliSpaces.HilbertFunctor.PointFlat
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.ClosedSubschemeFinitePresentation
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.IdealSheafBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.ModuliSpaces.HilbertFunctor.Saturation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.ChartIdealMembership
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.IdealSheafEqKernel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.BaseChangeUnique
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.ModuliSpaces.HilbertFunctor.PointOfFlatSubscheme
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.BaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.ModuliSpaces.HilbertFunctor.GeneratedInOneDegree
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.MacaulayGrowth.HilbertFunctionPolynomialBound
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.ProjPresentation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisedAbelianScheme
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.MonoidalLocalization
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.ModuliSpaces.HilbertFunctor.Representability
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.ModuliSpaces.HilbertFunctor.UniformCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.ModuliSpaces.HilbertScheme.GeometricFibreHilbertFunction
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.ModuliSpaces.HilbertFunctor.ContainmentLocusClosedFactors
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.ModuliSpaces.HilbertScheme.CoproductOverHilbertPolynomials
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.ModuliSpaces.HilbertScheme.HilbertPolynomialPieces
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackMonoidalBasic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationRosati
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.FibreSections.LocalIsomorphismInvariance
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.TensorMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveEmbeddings.ClosedImmersionProduct
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Flatness.FibrewiseIsomorphismLocusOpen
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Flatness.FibrewiseIsomorphismLocusQuasiCompact
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.ModuliSpaces.HilbertScheme.FlatClosedSubschemeGluing
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Morphisms.IsomorphismLocusFibres
@@ -204,7 +181,7 @@ theorem solution
   have hcast : ∀ e : ℕ, m ≤ e → ((hilbertFunctionOf n P m e : ℕ) : ℚ) = P.eval (e : ℚ) := by
     intro e he
     have hPe := hd₁ e (le_trans hm₁ he)
-    simp only [hilbertFunctionOf, if_neg (not_lt.mpr he)]
+    simp only [hilbertFunctionOf, ite_eq_right (not_lt.mpr he)]
     rw [← hPe, Int.floor_natCast, Int.toNat_natCast]
 
   have hgen : ∀ (A : Type) [CommRing A] (p : Point A n (hilbertFunctionOf n P m)),
@@ -260,12 +237,12 @@ theorem solution
             refine Submodule.mem_map.mpr ⟨f, ?_, ?_⟩
             · rw [MvPolynomial.mem_restrictTotalDegree]
               exact ((MvPolynomial.mem_homogeneousSubmodule m f).mp (hSm ▸ hf)).totalDegree_le
-            · rw [homogeneousComponent_of_mem (hSm ▸ hf), if_pos rfl]
+            · rw [homogeneousComponent_of_mem (hSm ▸ hf), ite_eq_left rfl]
           · rintro f ⟨g, -, rfl⟩
             rw [hSm]; exact homogeneousComponent_mem m g
         rw [h2]; exact h1.map _
-      haveI : Module.Finite A Sm := Module.Finite.iff_fg.mpr hSmfg
-      haveI : Module.Projective A (Sm ⧸ Km) := by rw [hKm, hSm]; exact p.projective_piece m
+      have : Module.Finite A Sm := Module.Finite.iff_fg.mpr hSmfg
+      have : Module.Projective A (Sm ⧸ Km) := by rw [hKm, hSm]; exact p.projective_piece m
 
       have hKmfg : Km.FG := by
         obtain ⟨s, hs⟩ := Module.projective_lifting_property Km.mkQ LinearMap.id (Submodule.mkQ_surjective Km)
@@ -380,7 +357,7 @@ theorem solution
         rw [h0, map_zero]
       · intro h0
         rw [h0, map_zero])
-    haveI : IsClosedImmersion ι := hι
+    have : IsClosedImmersion ι := hι
     have h𝓘 := sheafOf_spec n A p.I
     have hK5 : sheafOf n A p.I = ι.ker := by
       refine AlgebraicGeometry.ProjSpace.eq_ker_of_ideal_basicOpen_eq_span_of_isClosedImmersion n A Z ι hι m (sheafOf n A p.I) ?_
@@ -388,7 +365,7 @@ theorem solution
       rw [h𝓘 i, hp]
     have hle : ι.ker ≤ (Phi n _ A p).2.ker := by
       dsimp [Phi]; rw [Scheme.IdealSheafData.ker_subschemeι, hK5]
-    haveI : IsIso (IsClosedImmersion.lift ι (Phi n _ A p).2 hle) :=
+    have : IsIso (IsClosedImmersion.lift ι (Phi n _ A p).2 hle) :=
       IsClosedImmersion.isIso_lift ι (Phi n _ A p).2 (by dsimp [Phi]; rw [Scheme.IdealSheafData.ker_subschemeι, hK5])
     exact ⟨p, asIso (IsClosedImmersion.lift ι (Phi n _ A p).2 hle), IsClosedImmersion.lift_fac _ _ _⟩
   ·
@@ -512,7 +489,7 @@ theorem exists_finite_subset_image {α β : Type*} (f : α → β) (s : Set α) 
   classical
   have hc : ∀ t : ↥T, ∃ a ∈ s, f a = t := fun t => h t.2
   choose g hgS hgf using hc
-  haveI := hT.to_subtype
+  have := hT.to_subtype
   exact ⟨Set.range g, Set.range_subset_iff.mpr hgS, Set.finite_range g,
     fun t ht => ⟨g ⟨t, ht⟩, ⟨⟨t, ht⟩, rfl⟩, hgf ⟨t, ht⟩⟩⟩
 
@@ -537,7 +514,7 @@ theorem homogeneousComponent_mul_left {σ : Type} {R : Type} [CommRing R] [Decid
         have := congrArg Finsupp.degree hx
         rw [map_add, h1, hμ] at this
         omega
-      rw [if_pos h2]
+      rw [ite_eq_left h2]
   · rw [CompatibilityTheory.MvPolynomial.coeff_zero, CompatibilityTheory.MvPolynomial.coeff_mul]
     refine Finset.sum_eq_zero fun x hx => ?_
     rw [Finset.HasAntidiagonal.mem_antidiagonal] at hx
@@ -590,8 +567,8 @@ theorem ker_ideal_fg_of_finitePresentation_app {Z Y : Scheme.{0}} (ι : Z ⟶ Y)
     (U : Y.affineOpens) (h : (ι.app U.1).hom.FinitePresentation) : (ι.ker.ideal U).FG := by
   rw [Scheme.Hom.ker_apply]
   have h2 : Function.Surjective (ι.app U.1).hom := ι.app_surjective U.1 U.2
-  letI alg : Algebra Γ(Y, U.1) Γ(Z, ι ⁻¹ᵁ U.1) := (ι.app U.1).hom.toAlgebra
-  haveI : Algebra.FinitePresentation Γ(Y, U.1) Γ(Z, ι ⁻¹ᵁ U.1) := h
+  let alg : Algebra Γ(Y, U.1) Γ(Z, ι ⁻¹ᵁ U.1) := (ι.app U.1).hom.toAlgebra
+  have : Algebra.FinitePresentation Γ(Y, U.1) Γ(Z, ι ⁻¹ᵁ U.1) := h
   exact Algebra.FinitePresentation.ker_fG_of_surjective (Algebra.ofId Γ(Y, U.1) Γ(Z, ι ⁻¹ᵁ U.1)) h2
 
 theorem finitePresentation_app_of_comp {Z Y B : Scheme.{0}} (ι : Z ⟶ Y) (π : Y ⟶ B) [IsAffine B]
@@ -630,7 +607,7 @@ theorem solution
                       den_mem := ⟨d, rfl⟩ })} := by
   classical
 
-  haveI hπ : LocallyOfFiniteType (ProjSpace.π A n) := by
+  have hπ : LocallyOfFiniteType (ProjSpace.π A n) := by
     have h1 : LocallyOfFiniteType (Proj.toSpecZero (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) A)) :=
       inferInstance
     have h2 : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (ProjSpace.grad0Equiv A n).toRingHom)) := by
@@ -786,18 +763,18 @@ def emb : pullback f s ⟶ PPn S' n :=
   (ProjSpace.isPullback_map S S' n).lift (pullback.fst f s ≫ 𝔓.toProj) (pullback.snd f s) (comm_emb 𝔓 S' s ψ hs)
 
 theorem emb_π : emb 𝔓 S' s ψ hs ≫ ProjSpace.π S' n = pullback.snd f s := by
-  letI : Algebra S S' := ψ.toAlgebra
+  let : Algebra S S' := ψ.toAlgebra
   exact (ProjSpace.isPullback_map S S' n).lift_snd _ _ _
 
 theorem emb_map :
     (letI : Algebra S S' := ψ.toAlgebra; emb 𝔓 S' s ψ hs ≫ ProjSpace.map S S' n) = pullback.fst f s ≫ 𝔓.toProj := by
-  letI : Algebra S S' := ψ.toAlgebra
+  let : Algebra S S' := ψ.toAlgebra
   exact (ProjSpace.isPullback_map S S' n).lift_fst _ _ _
 
 theorem isPullback_emb :
     letI : Algebra S S' := ψ.toAlgebra
     IsPullback (pullback.fst f s) (emb 𝔓 S' s ψ hs) 𝔓.toProj (ProjSpace.map S S' n) := by
-  letI : Algebra S S' := ψ.toAlgebra
+  let : Algebra S S' := ψ.toAlgebra
   have e : Spec.map (CommRingCat.ofHom (algebraMap S S')) = s := hs.symm
   have sq : IsPullback (pullback.fst f s) (emb 𝔓 S' s ψ hs ≫ ProjSpace.π S' n)
       (𝔓.toProj ≫ ProjSpace.π S n) (Spec.map (CommRingCat.ofHom (algebraMap S S'))) := by
@@ -832,8 +809,8 @@ theorem ker_emb_ideal (hci : IsClosedImmersion 𝔓.toProj)
                   num := ⟨F, (MvPolynomial.mem_homogeneousSubmodule d F).mpr hF⟩
                   den := ⟨MvPolynomial.X i ^ d, (MvPolynomial.mem_homogeneousSubmodule d _).mpr (MvPolynomial.isHomogeneous_X_pow i d)⟩
                   den_mem := ⟨d, rfl⟩ }) } := by
-  letI : Algebra S S' := ψ.toAlgebra
-  haveI : IsClosedImmersion 𝔓.toProj := hci
+  let : Algebra S S' := ψ.toAlgebra
+  have : IsClosedImmersion 𝔓.toProj := hci
   obtain ⟨𝓙, h𝓙⟩ := AlgebraicGeometry.ProjSpace.exists_idealSheafData_ideal_basicOpen_eq_span n S'
     (I₀.map (MvPolynomial.map (algebraMap S S')))
   have h1 : 𝓙 = (Scheme.Hom.ker 𝔓.toProj).comap (ProjSpace.map S S' n) :=
@@ -867,7 +844,7 @@ theorem app_emb_eq_zero (hci : IsClosedImmersion 𝔓.toProj)
             num := ⟨F, (MvPolynomial.mem_homogeneousSubmodule d F).mpr hF⟩
             den := ⟨MvPolynomial.X i ^ d, (MvPolynomial.mem_homogeneousSubmodule d _).mpr (MvPolynomial.isHomogeneous_X_pow i d)⟩
             den_mem := ⟨d, rfl⟩ })) = 0 := by
-  haveI : IsClosedImmersion (emb 𝔓 S' s ψ hs) := isClosedImmersion_emb 𝔓 S' s ψ hs hci
+  have : IsClosedImmersion (emb 𝔓 S' s ψ hs) := isClosedImmersion_emb 𝔓 S' s ψ hs hci
   have hk := Scheme.Hom.ker_apply (emb 𝔓 S' s ψ hs)
     ⟨Proj.basicOpen (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) S') (MvPolynomial.X i),
       Proj.isAffineOpen_basicOpen (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) S') (MvPolynomial.X i) (ProjSpace.X_mem_one S' n i) one_pos⟩
@@ -958,7 +935,7 @@ theorem cast_hilbertFunctionOf (n : ℕ) (P : Polynomial ℚ) {K : Type} [Field 
     (m e : ℕ) (hm : m ≤ e) (h1 : d₁ ≤ e) :
     ((hilbertFunctionOf n P m e : ℕ) : ℚ) = P.eval (e : ℚ) := by
   have hPe := hd₁ e h1
-  simp only [hilbertFunctionOf, if_neg (not_lt.mpr hm)]
+  simp only [hilbertFunctionOf, ite_eq_right (not_lt.mpr hm)]
   rw [← hPe, Int.floor_natCast, Int.toNat_natCast]
 
 theorem poly_eq_of_eval_eq (P Q : Polynomial ℚ) (N : ℕ)
@@ -1092,7 +1069,7 @@ theorem main
       IsProper πC ∧ LocallyOfFinitePresentation πC := by
   classical
   obtain ⟨n, 𝔓, hci⟩ := hX₂
-  haveI := hci
+  have := hci
 
   obtain ⟨D4, hD4⟩ :=
     AlgebraicGeometry.HilbertFunctor.exists_uniform_cover_forall_geomFibre_ideal_eq_point_of_isClosedImmersion_of_flat_of_locallyOfFinitePresentation n
@@ -1113,7 +1090,7 @@ theorem main
     obtain ⟨Φ, hΦ1, hΦ2, hΦ3, hΦ4, hΦ5, hΦ6⟩ := hD2 m hm2
     have hK4 := hD3 m hm3
 
-    haveI : LocallyOfFinitePresentation (𝔓.toProj ≫ ProjSpace.π S n) := by rw [𝔓.toProj_π]; infer_instance
+    have : LocallyOfFinitePresentation (𝔓.toProj ≫ ProjSpace.π S n) := by rw [𝔓.toProj_π]; infer_instance
     obtain ⟨I₀, hfg, hI₀, hker⟩ :=
       AlgebraicGeometry.ProjSpace.exists_ideal_fg_forall_ker_ideal_basicOpen_eq_span_of_isClosedImmersion S n X 𝔓.toProj
 
@@ -1121,10 +1098,10 @@ theorem main
       AlgebraicGeometry.HilbertFunctor.exists_isClosedImmersion_locallyOfFinitePresentation_forall_factors_iff_forall_mem_of_isHomogeneous_of_le_of_fg
         S n (hilbertFunctionOf n P m) hbcH (HS H pH S) (πHS H pH S) (hilbertSchemePointEquiv H pH ptH hoverH S)
         (hilbertSchemePointEquiv_naturality H pH ptH hoverH S hnatH) I₀ hI₀ hfg m
-    haveI := hCci
-    haveI := hClfp
-    haveI : IsProper pH := hpropH
-    haveI : LocallyOfFinitePresentation pH := hlfpH
+    have := hCci
+    have := hClfp
+    have : IsProper pH := hpropH
+    have : LocallyOfFinitePresentation pH := hlfpH
 
     have KEY : ∀ (S' : Type) [CommRing S'] (s : Spec (CommRingCat.of S') ⟶ Spec (CommRingCat.of S))
         (Z : Scheme.{0}) (ι : Z ⟶ pullback f s), IsClosedImmersion ι → Flat (ι ≫ pullback.snd f s) →
@@ -1139,10 +1116,10 @@ theorem main
           (∃ φ : (Φ S' p).1 ≅ Z, φ.hom ≫ ι ≫ emb 𝔓 S' s (Spec.preimage s).hom (preimage_spec s) = (Φ S' p).2) := by
       intro S' _ s Z ι hι hfl hfp hHP
       have hs := preimage_spec s
-      letI algS' : Algebra S S' := (Spec.preimage s).hom.toAlgebra
-      haveI hj : IsClosedImmersion (emb 𝔓 S' s (Spec.preimage s).hom hs) :=
+      let algS' : Algebra S S' := (Spec.preimage s).hom.toAlgebra
+      have hj : IsClosedImmersion (emb 𝔓 S' s (Spec.preimage s).hom hs) :=
         isClosedImmersion_emb 𝔓 S' s (Spec.preimage s).hom hs hci
-      haveI hιZ : IsClosedImmersion (ι ≫ emb 𝔓 S' s (Spec.preimage s).hom hs) := inferInstance
+      have hιZ : IsClosedImmersion (ι ≫ emb 𝔓 S' s (Spec.preimage s).hom hs) := inferInstance
       have hπ : (ι ≫ emb 𝔓 S' s (Spec.preimage s).hom hs) ≫ ProjSpace.π S' n = ι ≫ pullback.snd f s := by
         rw [Category.assoc, emb_π]
       have hflZ : Flat ((ι ≫ emb 𝔓 S' s (Spec.preimage s).hom hs) ≫ ProjSpace.π S' n) := by rw [hπ]; exact hfl
@@ -1208,11 +1185,11 @@ theorem main
           rw [h0, map_zero]
       obtain ⟨p, hp⟩ := hK4 S' Z (ι ≫ emb 𝔓 S' s (Spec.preimage s).hom hs) hιZ hflZ hfpZ fib
 
-      haveI := (hΦ1 S' p).1
+      have := (hΦ1 S' p).1
       have hK5 : Scheme.Hom.ker (Φ S' p).2 = Scheme.Hom.ker (ι ≫ emb 𝔓 S' s (Spec.preimage s).hom hs) :=
         AlgebraicGeometry.ProjSpace.eq_ker_of_ideal_basicOpen_eq_span_of_isClosedImmersion n S' Z _ hιZ m _
           (fun i => by rw [hΦ6 S' p i, hp])
-      haveI := IsClosedImmersion.isIso_lift (ι ≫ emb 𝔓 S' s (Spec.preimage s).hom hs) (Φ S' p).2 hK5.symm
+      have := IsClosedImmersion.isIso_lift (ι ≫ emb 𝔓 S' s (Spec.preimage s).hom hs) (Φ S' p).2 hK5.symm
       refine ⟨p, ?_, ⟨asIso (IsClosedImmersion.lift (ι ≫ emb 𝔓 S' s (Spec.preimage s).hom hs) (Φ S' p).2 hK5.symm.le), ?_⟩⟩
       ·
         refine (hC S' (Spec.preimage s).hom p).mpr ?_
@@ -1244,19 +1221,19 @@ theorem main
       have hs := preimage_spec s
       have hs'' := preimage_spec s''
 
-      letI algS' : Algebra S S' := (Spec.preimage s).hom.toAlgebra
-      letI alg'' : Algebra S' S'' := ψ'.toAlgebra
-      letI algS'' : Algebra S S'' := (Spec.preimage s'').hom.toAlgebra
+      let algS' : Algebra S S' := (Spec.preimage s).hom.toAlgebra
+      let alg'' : Algebra S' S'' := ψ'.toAlgebra
+      let algS'' : Algebra S S'' := (Spec.preimage s'').hom.toAlgebra
       have hψeq : (Spec.preimage s'').hom = ψ'.comp (Spec.preimage s).hom := by
         apply ringHom_eq_of_specMap_eq₂
         rw [CommRingCat.ofHom_comp, Spec.map_comp, ← hs, hs']
         exact hs''.symm
-      haveI : IsScalarTower S S' S'' := IsScalarTower.of_algebraMap_eq (fun x => by
+      have : IsScalarTower S S' S'' := IsScalarTower.of_algebraMap_eq (fun x => by
         change (Spec.preimage s'').hom x = ψ' ((Spec.preimage s).hom x)
         rw [hψeq]; rfl)
-      haveI hj : IsClosedImmersion (emb 𝔓 S' s (Spec.preimage s).hom hs) :=
+      have hj : IsClosedImmersion (emb 𝔓 S' s (Spec.preimage s).hom hs) :=
         isClosedImmersion_emb 𝔓 S' s (Spec.preimage s).hom hs hci
-      haveI hj'' : IsClosedImmersion (emb 𝔓 S'' s'' (Spec.preimage s'').hom hs'') :=
+      have hj'' : IsClosedImmersion (emb 𝔓 S'' s'' (Spec.preimage s'').hom hs'') :=
         isClosedImmersion_emb 𝔓 S'' s'' (Spec.preimage s'').hom hs'' hci
 
       have hembc : pullback.map f s'' f s (𝟙 X) (Spec.map (CommRingCat.ofHom ψ')) (𝟙 _)
@@ -1275,7 +1252,7 @@ theorem main
       have hsp'' := (KEY S'' s'' Z'' ι'' hι'' hfl'' hfp'' hHP'').choose_spec
       obtain ⟨φ, hφ⟩ := hsp.2
       obtain ⟨φ'', hφ''⟩ := hsp''.2
-      haveI := (hΦ1 S' (KEY S' s Z ι hι hfl hfp hHP).choose).1
+      have := (hΦ1 S' (KEY S' s Z ι hι hfl hfp hHP).choose).1
       obtain ⟨q, hq⟩ := hbcH S' S'' ψ' (KEY S' s Z ι hι hfl hfp hHP).choose
       obtain ⟨eq, hpbq, hcommq⟩ := hΦ3 S' S'' (KEY S' s Z ι hι hfl hfp hHP).choose q hq
 
@@ -1310,7 +1287,7 @@ theorem main
     ·
       intro S' _ s x
       have hs := preimage_spec s
-      letI algS' : Algebra S S' := (Spec.preimage s).hom.toAlgebra
+      let algS' : Algebra S S' := (Spec.preimage s).hom.toAlgebra
 
       let v : SchemeHomOver (Spec.map (CommRingCat.ofHom (Spec.preimage s).hom)) (πHS H pH S) :=
         ⟨x.1 ≫ ιC, by rw [Category.assoc]; exact x.2.trans hs⟩
@@ -1319,8 +1296,8 @@ theorem main
         change (hilbertSchemePointEquiv H pH ptH hoverH S S' (Spec.preimage s).hom ((hilbertSchemePointEquiv H pH ptH hoverH S S' _).symm v)).1 = _
         rw [Equiv.apply_symm_apply]
       have hcond := (hC S' (Spec.preimage s).hom p).mp ⟨x.1, hpv.symm⟩
-      haveI := (hΦ1 S' p).1
-      haveI hj : IsClosedImmersion (emb 𝔓 S' s (Spec.preimage s).hom hs) :=
+      have := (hΦ1 S' p).1
+      have hj : IsClosedImmersion (emb 𝔓 S' s (Spec.preimage s).hom hs) :=
         isClosedImmersion_emb 𝔓 S' s (Spec.preimage s).hom hs hci
 
       have hle : Scheme.Hom.ker (emb 𝔓 S' s (Spec.preimage s).hom hs) ≤ Scheme.Hom.ker (Φ S' p).2 := by
@@ -1350,7 +1327,7 @@ theorem main
       let ι : (Φ S' p).1 ⟶ pullback f s := IsClosedImmersion.lift (emb 𝔓 S' s (Spec.preimage s).hom hs) (Φ S' p).2 hle
       have hιfac : ι ≫ emb 𝔓 S' s (Spec.preimage s).hom hs = (Φ S' p).2 := IsClosedImmersion.lift_fac _ _ _
       have hιci : IsClosedImmersion ι := by
-        haveI : IsClosedImmersion (ι ≫ emb 𝔓 S' s (Spec.preimage s).hom hs) := by rw [hιfac]; infer_instance
+        have : IsClosedImmersion (ι ≫ emb 𝔓 S' s (Spec.preimage s).hom hs) := by rw [hιfac]; infer_instance
         exact IsClosedImmersion.of_comp ι (emb 𝔓 S' s (Spec.preimage s).hom hs)
       have hsnd : ι ≫ pullback.snd f s = (Φ S' p).2 ≫ ProjSpace.π S' n := by
         rw [← emb_π 𝔓 S' s (Spec.preimage s).hom hs, ← Category.assoc, hιfac]
@@ -1362,7 +1339,7 @@ theorem main
                 (fun _ M => M ⊗ (Scheme.Modules.pullback (ι ≫ pullback.fst f s)).obj 𝓛X) d) k sk : ℕ) : ℚ) =
               P.eval (d : ℚ)) := by
         intro k _ _ sk
-        letI : Algebra S' k := sk.toAlgebra
+        let : Algebra S' k := sk.toAlgebra
         obtain ⟨q, hq⟩ := hbcH S' k sk p
         obtain ⟨eq, hpbq, hcommq⟩ := hΦ3 S' k p q hq
         obtain ⟨d₀, hd₀⟩ :=
@@ -1387,7 +1364,7 @@ theorem main
     ·
       intro S' _ s Z Z' ι ι' hι hι' hfl hfl' hfp hfp' hHP hHP' heq
       have hs := preimage_spec s
-      haveI hj : IsClosedImmersion (emb 𝔓 S' s (Spec.preimage s).hom hs) :=
+      have hj : IsClosedImmersion (emb 𝔓 S' s (Spec.preimage s).hom hs) :=
         isClosedImmersion_emb 𝔓 S' s (Spec.preimage s).hom hs hci
       have hsp := (KEY S' s Z ι hι hfl hfp hHP).choose_spec
       have hsp' := (KEY S' s Z' ι' hι' hfl' hfp' hHP').choose_spec
@@ -1409,9 +1386,9 @@ theorem main
             Scheme.Hom.ker (ι' ≫ emb 𝔓 S' s (Spec.preimage s).hom hs) := by
           rw [← hφ', Scheme.Hom.ker_comp_of_isIso]
         rw [← e1, ← e2, hpp]
-      haveI : IsClosedImmersion (ι ≫ emb 𝔓 S' s (Spec.preimage s).hom hs) := inferInstance
-      haveI : IsClosedImmersion (ι' ≫ emb 𝔓 S' s (Spec.preimage s).hom hs) := inferInstance
-      haveI := IsClosedImmersion.isIso_lift (ι' ≫ emb 𝔓 S' s (Spec.preimage s).hom hs)
+      have : IsClosedImmersion (ι ≫ emb 𝔓 S' s (Spec.preimage s).hom hs) := inferInstance
+      have : IsClosedImmersion (ι' ≫ emb 𝔓 S' s (Spec.preimage s).hom hs) := inferInstance
+      have := IsClosedImmersion.isIso_lift (ι' ≫ emb 𝔓 S' s (Spec.preimage s).hom hs)
         (ι ≫ emb 𝔓 S' s (Spec.preimage s).hom hs) hk.symm
       refine ⟨asIso (IsClosedImmersion.lift (ι' ≫ emb 𝔓 S' s (Spec.preimage s).hom hs)
         (ι ≫ emb 𝔓 S' s (Spec.preimage s).hom hs) hk.symm.le), ?_⟩
@@ -1436,14 +1413,14 @@ theorem main
       apply hPn
 
       let k : Type := AlgebraicClosure (FractionRing (S' ⧸ x.asIdeal))
-      letI : Algebra S' k :=
+      let : Algebra S' k :=
         ((algebraMap (FractionRing (S' ⧸ x.asIdeal)) k).comp
           ((algebraMap (S' ⧸ x.asIdeal) (FractionRing (S' ⧸ x.asIdeal))).comp (Ideal.Quotient.mk x.asIdeal))).toAlgebra
       have hs := preimage_spec s
-      letI algS' : Algebra S S' := (Spec.preimage s).hom.toAlgebra
-      haveI hj : IsClosedImmersion (emb 𝔓 S' s (Spec.preimage s).hom hs) :=
+      let algS' : Algebra S S' := (Spec.preimage s).hom.toAlgebra
+      have hj : IsClosedImmersion (emb 𝔓 S' s (Spec.preimage s).hom hs) :=
         isClosedImmersion_emb 𝔓 S' s (Spec.preimage s).hom hs hci
-      haveI hιZ : IsClosedImmersion (ι ≫ emb 𝔓 S' s (Spec.preimage s).hom hs) := inferInstance
+      have hιZ : IsClosedImmersion (ι ≫ emb 𝔓 S' s (Spec.preimage s).hom hs) := inferInstance
       have hπ : (ι ≫ emb 𝔓 S' s (Spec.preimage s).hom hs) ≫ ProjSpace.π S' n = ι ≫ pullback.snd f s := by
         rw [Category.assoc, emb_π]
       have hflZ : Flat ((ι ≫ emb 𝔓 S' s (Spec.preimage s).hom hs) ≫ ProjSpace.π S' n) := by rw [hπ]; exact hfl
@@ -1476,11 +1453,11 @@ theorem main
         ⟨(isInitialOfIsEmpty (X := Spec (CommRingCat.of S'))).to ∅, isInitialOfIsEmpty.hom_ext _ _⟩,
       ?_, ?_, ?_, inferInstance, inferInstance⟩
     · intro S' S'' _ _ ψ' s s'' hs' Z ι hι hfl hfp hHP Z'' ι'' hι'' hfl'' hfp'' hHP'' e hpb hcomm
-      haveI := hno S'' s'' Z'' ι'' hι'' hfl'' hfp'' hHP''
+      have := hno S'' s'' Z'' ι'' hι'' hfl'' hfp'' hHP''
       exact isInitialOfIsEmpty.hom_ext _ _
     · intro S' _ s x
-      haveI hE : IsEmpty ↥(Spec (CommRingCat.of S')) := x.1.base.hom.1.isEmpty
-      haveI : IsEmpty ↥(pullback f s) := (pullback.snd f s).base.hom.1.isEmpty
+      have hE : IsEmpty ↥(Spec (CommRingCat.of S')) := x.1.base.hom.1.isEmpty
+      have : IsEmpty ↥(pullback f s) := (pullback.snd f s).base.hom.1.isEmpty
       refine ⟨pullback f s, 𝟙 _, inferInstance, ?_, ?_, ?_, ?_⟩
       · rw [Category.id_comp]; infer_instance
       · rw [Category.id_comp]; infer_instance
@@ -1488,9 +1465,9 @@ theorem main
         exact (hE.false (⟨RingHom.ker sk, RingHom.ker_isPrime sk⟩ : ↥(Spec (CommRingCat.of S')))).elim
       · exact Subtype.ext (isInitialOfIsEmpty.hom_ext _ _)
     · intro S' _ s Z Z' ι ι' hι hι' hfl hfl' hfp hfp' hHP hHP' heq
-      haveI := hno S' s Z ι hι hfl hfp hHP
-      haveI : IsEmpty ↥Z := (ι ≫ pullback.snd f s).base.hom.1.isEmpty
-      haveI : IsEmpty ↥Z' := (ι' ≫ pullback.snd f s).base.hom.1.isEmpty
+      have := hno S' s Z ι hι hfl hfp hHP
+      have : IsEmpty ↥Z := (ι ≫ pullback.snd f s).base.hom.1.isEmpty
+      have : IsEmpty ↥Z' := (ι' ≫ pullback.snd f s).base.hom.1.isEmpty
       exact ⟨(isInitialOfIsEmpty (X := Z)).uniqueUpToIso (isInitialOfIsEmpty (X := Z')),
         isInitialOfIsEmpty.hom_ext _ _⟩
 
@@ -1841,7 +1818,7 @@ def graph : pullback f s ⟶ pullback (fW f g) s :=
   · rw [Category.assoc, sourceProj_snd, graph_snd, Category.id_comp]
 
 theorem isClosedImmersion_graph [IsSeparated g] : IsClosedImmersion (graph f g s φ hφ) := by
-  haveI : IsClosedImmersion (graph f g s φ hφ ≫ prX f g s) := by rw [graph_sourceProj]; infer_instance
+  have : IsClosedImmersion (graph f g s φ hφ ≫ prX f g s) := by rw [graph_sourceProj]; infer_instance
   exact IsClosedImmersion.of_comp (graph f g s φ hφ) (prX f g s)
 
 theorem flat_graph [Flat f] : Flat (graph f g s φ hφ ≫ pullback.snd (fW f g) s) := by
@@ -2064,7 +2041,7 @@ theorem surjM (hnat : NatH f g πH ptH) (hsurj : IsPointMapSurjective f g πH pt
   obtain ⟨Z, ι, hι, hfl, hfp, hpt⟩ := hsurj S' s ⟨x.1 ≫ U.ι, by rw [Category.assoc]; exact x.2⟩
   obtain ⟨e, hpb, hcompat⟩ := huniv S' s Z ι hι hfl hfp
 
-  haveI : IsIso (ι ≫ prX f g s) := by
+  have : IsIso (ι ≫ prX f g s) := by
     refine (hUL (ptH S' s Z ι hι hfl hfp).1 _ e hpb (pullback.snd f s) (mX f πH (ptH S' s Z ι hι hfl hfp))
       (isPullback_sourcePointMap f πH _) (ι ≫ prX f g s) ?_ ?_).mp ?_
     · rw [Category.assoc, sourceProj_snd]
@@ -2191,7 +2168,7 @@ theorem piecesM [QuasiCompact U.ι]
                   (fun _ M => M ⊗ ((Scheme.Modules.pullback (pullback.fst f s)).obj 𝓛X ⊗ (Scheme.Modules.pullback φ).obj 𝓛Y)) d) k sk : ℕ) : ℚ) = Pℚ.eval (d : ℚ)) := by
   obtain ⟨P, hPc, hPqc, hP⟩ := hpieces Pℚ
   refine ⟨U.ι ⁻¹ᵁ P, hPc.preimage U.ι.continuous, ?_, ?_⟩
-  · haveI := hPqc
+  · have := hPqc
     rw [← Category.assoc, ← morphismRestrict_ι, Category.assoc]
     infer_instance
   · intro S' _ s φ hφ
@@ -2256,7 +2233,7 @@ theorem solution
                 (Nat.rec (motive := fun _ => (pullback f s).Modules) (𝟙_ (pullback f s).Modules)
                   (fun _ M => M ⊗ ((Scheme.Modules.pullback (pullback.fst f s)).obj 𝓛X ⊗ (Scheme.Modules.pullback φ).obj 𝓛Y)) d) k sk : ℕ) : ℚ) = Pℚ.eval (d : ℚ))) := by
 
-  haveI : IsProper g := by
+  have : IsProper g := by
     obtain ⟨N, 𝔓, hci⟩ := hY₂
     rw [← 𝔓.toProj_π]
     infer_instance
@@ -2272,11 +2249,11 @@ theorem solution
   obtain ⟨𝒵, ι𝒵, hZci, hZfl, hZlfp, huniv⟩ :=
     AlgebraicGeometry.exists_closedSubscheme_pullback_flat_forall_isPullback_of_forall_spec_point
       S (fW f g) πH ptH hnat hsurj hinj
-  haveI := hZci
-  haveI := hZfl
-  haveI := hZlfp
-  haveI := hsep
-  haveI := hlfp
+  have := hZci
+  have := hZfl
+  have := hZlfp
+  have := hsep
+  have := hlfp
 
   have w : (ι𝒵 ≫ prX f g πH) ≫ pullback.snd f πH = ι𝒵 ≫ pullback.snd (fW f g) πH := by rw [Category.assoc, sourceProj_snd]
   obtain ⟨U, hU, hUiso⟩ :=
@@ -2286,7 +2263,7 @@ theorem solution
     AlgebraicGeometry.exists_isOpen_quasiCompact_inclusion_mem_iff_isIso_fibre_of_isProper_of_flat
       (ι𝒵 ≫ pullback.snd (fW f g) πH) (pullback.snd f πH) (ι𝒵 ≫ prX f g πH) w
   have hUU' : U = U' := TopologicalSpace.Opens.ext (Set.ext fun y => (hU y).trans (hU' y).symm)
-  haveI : QuasiCompact U.ι := by rw [hUU']; exact hU'qc
+  have : QuasiCompact U.ι := by rw [hUU']; exact hU'qc
   have hUL : ULocus f g πH ι𝒵 U := fun t pZ eZ h1 qX eX h2 φ h3 h4 =>
     AlgebraicGeometry.range_subset_iff_isIso_of_isPullback_of_forall_mem_iff_isIso_fibre
       (ι𝒵 ≫ pullback.snd (fW f g) πH) (pullback.snd f πH) (ι𝒵 ≫ prX f g πH) w U hU hUiso t pZ eZ h1 qX eX h2 φ h3 h4

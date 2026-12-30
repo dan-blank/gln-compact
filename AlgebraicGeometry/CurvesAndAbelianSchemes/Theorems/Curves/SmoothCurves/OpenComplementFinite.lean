@@ -1,6 +1,4 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothCurves.NongenericPointClosed
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicCurve_finite_compl_of_isOpen
 
@@ -15,11 +13,11 @@ theorem solution
     ((U : Set C)ᶜ).Finite := by
   classical
 
-  haveI : CompactSpace C :=
+  have : CompactSpace C :=
     (HasAffineProperty.iff_of_isAffine (P := @QuasiCompact) (f := c)).mp inferInstance
-  haveI : Smooth c := SmoothOfRelativeDimension.smooth 1 c
-  haveI : IsLocallyNoetherian C := LocallyOfFiniteType.isLocallyNoetherian c
-  haveI : IsNoetherian C := ⟨⟩
+  have : Smooth c := SmoothOfRelativeDimension.smooth 1 c
+  have : IsLocallyNoetherian C := LocallyOfFiniteType.isLocallyNoetherian c
+  have : IsNoetherian C := ⟨⟩
 
   have hη : genericPoint C ∈ U :=
     ((genericPoint_spec C).mem_open_set_iff U.isOpen).mpr (by simpa using hU)

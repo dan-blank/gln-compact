@@ -1,6 +1,4 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.GradedRings.HomogeneousLocalizationFlat
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Basic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.HilbertFunctor
 section
@@ -108,7 +106,7 @@ theorem δ_mk (hI : ∀ a ∈ I, ∀ k : ℕ, (DirectSum.decompose 𝒜 a k : A)
 
 theorem flat_piece (hflat : ∀ k : ℕ, Module.Flat S (↥(𝒜 k) ⧸ Submodule.comap (𝒜 k).subtype (I.restrictScalars S)))
     (k : ℕ) : Module.Flat S (𝓑 𝒜 I k) := by
-  haveI := hflat k
+  have := hflat k
   have hker : LinearMap.ker (g 𝒜 I k) = Submodule.comap (𝒜 k).subtype (I.restrictScalars S) := by
     ext a
     rw [LinearMap.mem_ker, Submodule.mem_comap, Submodule.restrictScalars_mem, Submodule.subtype_apply,
@@ -230,7 +228,7 @@ theorem solution
           ∃ y : NumDenSameDeg 𝒜 (Submonoid.powers f), (y.num : A) ∈ I ∧ HomogeneousLocalization.mk y = x})).comp
       ((HomogeneousLocalization.fromZeroRingHom 𝒜 (Submonoid.powers f)).comp
         ((GradedRing.projZeroRingHom' 𝒜).comp (algebraMap S A)))).Flat := by
-  letI := gradedAlgebra 𝒜 I hI
+  let := gradedAlgebra 𝒜 I hI
 
   have hB := HomogeneousLocalization.Away.flat_fromZeroRingHom_comp_algebraMap_of_forall_flat (𝓑 𝒜 I) (flat_piece 𝒜 I hflat) (θ 𝒜 I f) ((θ 𝒜 I).map_mem hf)
   rw [← Φ_comp_φ 𝒜 I] at hB
@@ -380,7 +378,7 @@ theorem solution
       obtain ⟨m, ⟨a, ha⟩, ⟨b, hb⟩, hb'⟩ := y
       obtain ⟨k, rfl⟩ := (Submonoid.mem_powers_iff _ _).1 hb'
       by_cases h0 : (X i : MvPolynomial (Fin (n + 1)) A) ^ k = 0
-      · haveI := HomogeneousLocalization.subsingleton (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) A)
+      · have := HomogeneousLocalization.subsingleton (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) A)
           (x := Submonoid.powers (X i)) ⟨k, h0⟩
         rw [Subsingleton.elim (HomogeneousLocalization.mk _) 0, map_zero]
         exact Submodule.zero_mem _
@@ -392,7 +390,7 @@ theorem solution
   have hflat := HomogeneousLocalization.Away.flat_quotientMk_comp_of_forall_flat_piece
     (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) A) p.I
     (fun a ha k => by rw [decompose_eq]; exact p.homogeneous a ha k)
-    (fun k => by haveI := p.projective_piece k; infer_instance) (X i) (hX i)
+    (fun k => by have := p.projective_piece k; infer_instance) (X i) (hX i)
 
   let eJ := Ideal.quotientEquiv (Ideal.span G) (𝓘.ideal U) e hJ
   have key : ((CommRingCat.ofHom (algebraMap A (HomogeneousLocalization.Away (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) A) (X i))) ≫

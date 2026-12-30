@@ -31,7 +31,7 @@ def kerToK0 : LinearMap.ker d →ₗ[R] K0 d :=
       exact hx)
 
 def kerEquiv : LinearMap.ker (dK d) ≃ₗ[R] LinearMap.ker d := by
-  refine LinearEquiv.ofLinear
+  refine LinearEquiv.ofLinearMap
     (LinearMap.codRestrict (LinearMap.ker d) ((ι0 d).comp (LinearMap.ker (dK d)).subtype) ?_)
     (LinearMap.codRestrict (LinearMap.ker (dK d)) (kerToK0 d) (fun x => by
       simp only [LinearMap.mem_ker, dK_apply]; rfl))
@@ -56,9 +56,9 @@ theorem solution
     {C0 : Type v} {C1 : Type w} [AddCommGroup C0] [Module R C0] [AddCommGroup C1] [Module R C1]
     (d : C0 →ₗ[R] C1) [Module.Finite R (LinearMap.ker d)] [Module.Finite R (C1 ⧸ LinearMap.range d)] :
     Module.Finite R (TwoChartCech.Mumford.K0 d) := by
-  haveI hker : Module.Finite R (LinearMap.ker (dK d)) := Module.Finite.equiv (kerEquiv d).symm
-  haveI hquot : Module.Finite R (K0 d ⧸ LinearMap.ker (dK d)) := by
-    haveI : Module.Finite R (LinearMap.range (dK d)) := inferInstance
+  have hker : Module.Finite R (LinearMap.ker (dK d)) := Module.Finite.equiv (kerEquiv d).symm
+  have hquot : Module.Finite R (K0 d ⧸ LinearMap.ker (dK d)) := by
+    have : Module.Finite R (LinearMap.range (dK d)) := inferInstance
     exact Module.Finite.equiv (dK d).quotKerEquivRange.symm
   exact Module.Finite.of_submodule_quotient (LinearMap.ker (dK d))
 

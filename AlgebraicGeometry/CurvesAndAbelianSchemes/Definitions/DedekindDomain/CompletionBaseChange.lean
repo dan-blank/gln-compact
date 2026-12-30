@@ -277,7 +277,7 @@ theorem closureAlgebraMapIntegers_eq_prodIntegers {ι : Type*}
     · rw [RingHom.coe_range]
       exact Set.mem_range_self a
     · refine hts fun w hw ↦ hg' w ?_
-      rw [Set.mem_setOf_eq, ← (valueGroup₀_equiv_withZeroMulInt_strictMono _).lt_iff_lt,
+      rw [Set.mem_ofPred_eq, ← (valueGroup₀_equiv_withZeroMulInt_strictMono _).lt_iff_lt,
         valueGroup₀_equiv_withZeroMulInt_restrict_apply_of_surjective
           (valuedAdicCompletion_surjective K (v w))]
       exact ha w hw
@@ -386,7 +386,7 @@ lemma adicValued.continuous_algebraMap
   let γK := σK.symm (σv.symm (exp (m.log / e)))
   have hγK : γK ≠ 0 := by simp [γK]
   use .mk0 _ hγK
-  simp only [Units.val_mk0, Set.mem_setOf_eq, true_and]
+  simp only [Units.val_mk0, Set.mem_ofPred_eq, true_and]
   intro x hx
   rcases eq_or_ne x 0 with rfl | hx₀; · simp
   rw [σK.lt_symm_apply] at hx
@@ -427,19 +427,19 @@ noncomputable def adicCompletionSemialgHom :
   toFun x := .ofCompletion (adicCompletionSemialgHomCompletion K L w x.toCompletion)
   map_add' x y := by
     apply adicCompletion.ext
-    simp only [adicCompletion.toCompletion_add, map_add, adicCompletion.toCompletion_ofCompletion]
+    simp only [adicCompletion.toCompletion_add, map_add]
   map_smul' k x := by
     apply adicCompletion.ext
     exact (adicCompletionSemialgHomCompletion K L w).map_smul k x.toCompletion
   map_zero' := by
     apply adicCompletion.ext
-    simp only [adicCompletion.toCompletion_zero, map_zero, adicCompletion.toCompletion_ofCompletion]
+    simp only [adicCompletion.toCompletion_zero, map_zero]
   map_one' := by
     apply adicCompletion.ext
-    simp only [adicCompletion.toCompletion_one, map_one, adicCompletion.toCompletion_ofCompletion]
+    simp only [adicCompletion.toCompletion_one, map_one]
   map_mul' x y := by
     apply adicCompletion.ext
-    simp only [adicCompletion.toCompletion_mul, map_mul, adicCompletion.toCompletion_ofCompletion]
+    simp only [adicCompletion.toCompletion_mul, map_mul]
 
 lemma adicCompletionSemialgHom_apply (x : v.adicCompletion K) :
     w.adicCompletionSemialgHom K L x =
@@ -956,7 +956,7 @@ lemma _root_.WithZero.ofAdd_neg_ofNat_pow (n : ℕ) :
 theorem ramificationIdx_eq_ramificationIdx :
     (v.completionIdeal K).ramificationIdx' (w.1.completionIdeal L) =
       v.asIdeal.ramificationIdx' w.1.asIdeal := by
-  apply Ideal.ramificationIdx_spec
+  apply Ideal.ramificationIdx'_spec
   · rw [Ideal.map_le_iff_le_comap]
     intro x hx
     rw [mem_completionIdeal_iff'] at hx
@@ -1003,10 +1003,10 @@ theorem inertiaDeg_eq_inertiaDeg :
   }
   calc v.asIdeal.inertiaDeg' w.1.asIdeal
       = v.asIdeal.inertiaDeg' (w.1.completionIdeal L) := by
-        rw [Ideal.inertiaDeg_algebra_tower v.asIdeal w.1.asIdeal (w.1.completionIdeal L),
+        rw [Ideal.inertiaDeg'_algebra_tower v.asIdeal w.1.asIdeal (w.1.completionIdeal L),
           inertiaDeg_asIdeal_completionIdeal, mul_one]
     _ = (v.completionIdeal K).inertiaDeg' (w.1.completionIdeal L) := by
-        rw [Ideal.inertiaDeg_algebra_tower v.asIdeal (v.completionIdeal K) (w.1.completionIdeal L),
+        rw [Ideal.inertiaDeg'_algebra_tower v.asIdeal (v.completionIdeal K) (w.1.completionIdeal L),
           inertiaDeg_asIdeal_completionIdeal, one_mul]
 
 noncomputable local instance instMulActionSubtypeMemValuationSubringAdicCompletionIntegers : MulAction (v.adicCompletionIntegers K) (v.adicCompletion K) :=

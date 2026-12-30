@@ -1,16 +1,8 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GeometricProperties.SmoothIrreducibleFibresOpen
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GeometricProperties.KrullFibreConnectedDimension
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Basic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.NoetherianApproximation.SmoothProjectiveModel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.GroupLawExistence.JacobianAbelianFibreLocusOpen
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.ClosedSubschemeBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.GroupLawExistence.JacobianGroupLawOfSmoothProjective
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GroupLawDescent.JacobianPullbackGroupLaw
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.Rigidity.JacobianGroupLawDeterminedByIdentity
 section
 namespace FermatProofs.S_Subalgebra_exists_fg_le_forall_comap_inclusion_mem_of_isOpen
 
@@ -218,9 +210,9 @@ theorem solution
   obtain ⟨S₀, hS₀fg, Z₀, f₀, gg, hpb, hsm₀, hpr₀, ⟨N₀, ι₀, hι₀, hι₀f⟩, -, ε₀, hε₀⟩ :=
     AlgebraicGeometry.exists_fg_subalgebra_isPullback_smooth_isProper_of_isClosedImmersion_proj f hsm inferInstance hproj
       (fun k _ _ x => hgeoR k x) ε
-  haveI : Smooth f₀ := hsm₀
-  haveI : IsProper f₀ := hpr₀
-  haveI : IsClosedImmersion ι₀ := hι₀
+  have : Smooth f₀ := hsm₀
+  have : IsProper f₀ := hpr₀
+  have : IsClosedImmersion ι₀ := hι₀
 
   obtain ⟨hU₀, hU₀bc⟩ :=
     GoodReductionJacobian.AbelianSchemePropertyBundle.isOpen_setOf_abelian_geometricFibre_and_preimage_eq_of_isPullback
@@ -231,22 +223,22 @@ theorem solution
     Subalgebra.exists_fg_le_forall_comap_inclusion_mem_of_isOpen S₀ hS₀fg _ hU₀ (fun p => by
       have hp := (Set.ext_iff.mp hlocR p).mp (hab p)
       exact hp)
-  letI alg01 : Algebra ↥S₀ ↥S₁ := (Subalgebra.inclusion h01).toRingHom.toAlgebra
+  let alg01 : Algebra ↥S₀ ↥S₁ := (Subalgebra.inclusion h01).toRingHom.toAlgebra
   have halg01 : algebraMap ↥S₀ ↥S₁ = (Subalgebra.inclusion h01).toRingHom := rfl
   have hcomp : (algebraMap ↥S₁ R).comp (algebraMap ↥S₀ ↥S₁) = algebraMap ↥S₀ R := RingHom.ext fun _ => rfl
   have hbb : Spec.map (CommRingCat.ofHom (algebraMap ↥S₀ R)) =
       Spec.map (CommRingCat.ofHom (algebraMap ↥S₁ R)) ≫ Spec.map (CommRingCat.ofHom (algebraMap ↥S₀ ↥S₁)) := by
     rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, hcomp]
-  haveI : Algebra.FiniteType ℤ ↥S₁ := (Subalgebra.fg_iff_finiteType S₁).mp hS₁fg
-  haveI : IsNoetherianRing ↥S₁ := Algebra.FiniteType.isNoetherianRing ℤ ↥S₁
+  have : Algebra.FiniteType ℤ ↥S₁ := (Subalgebra.fg_iff_finiteType S₁).mp hS₁fg
+  have : IsNoetherianRing ↥S₁ := Algebra.FiniteType.isNoetherianRing ℤ ↥S₁
 
   obtain ⟨Z₁, ι₁, hι₁, e₁, hpb₁, he₁⟩ :=
     AlgebraicGeometry.ProjSpace.exists_isClosedImmersion_isPullback_comp_eq_map ι₀ ↥S₁
   rw [hι₀f] at hpb₁
   set f₁ : Z₁ ⟶ Spec (CommRingCat.of ↥S₁) := ι₁ ≫ ProjSpace.π ↥S₁ N₀ with hf₁
-  haveI : IsClosedImmersion ι₁ := hι₁
-  haveI : IsProper f₁ := MorphismProperty.of_isPullback hpb₁ hpr₀
-  haveI : Smooth f₁ := MorphismProperty.of_isPullback hpb₁ hsm₀
+  have : IsClosedImmersion ι₁ := hι₁
+  have : IsProper f₁ := MorphismProperty.of_isPullback hpb₁ hpr₀
+  have : Smooth f₁ := MorphismProperty.of_isPullback hpb₁ hsm₀
   have hloc₁ := hU₀bc ↥S₁ (algebraMap ↥S₀ ↥S₁) Z₁ f₁ e₁ hpb₁
   have hab₁ : ∀ (s : ↥(Spec (CommRingCat.of ↥S₁))) (k : Type) [Field k] [IsAlgClosed k] (x : ↥S₁ →+* k),
         RingHom.ker x = s.asIdeal →

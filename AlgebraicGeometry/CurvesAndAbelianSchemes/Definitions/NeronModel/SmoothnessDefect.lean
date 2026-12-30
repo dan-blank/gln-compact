@@ -70,9 +70,9 @@ theorem smoothnessDefect_id {R' : Type u} [CommRing R'] [IsLocalRing R']
     smoothnessDefect (𝟙 (Spec (CommRingCat.of R))) a = 0 := by
   rw [smoothnessDefect_def]
   set p : PrimeSpectrum R := a (IsLocalRing.closedPoint R') with hp
-  letI iRB : Algebra R ((Spec (CommRingCat.of R)).presheaf.stalk p) :=
+  let iRB : Algebra R ((Spec (CommRingCat.of R)).presheaf.stalk p) :=
     stalkAlgebra (𝟙 (Spec (CommRingCat.of R))) p
-  letI : Algebra ((Spec (CommRingCat.of R)).presheaf.stalk p) R' := pointAlgebra a
+  let : Algebra ((Spec (CommRingCat.of R)).presheaf.stalk p) R' := pointAlgebra a
   have hAlg : iRB = StructureSheaf.stalkAlgebra R p := by
     refine Algebra.algebra_ext _ _ fun r => ?_
     change stalkAlgebraMap (𝟙 (Spec (CommRingCat.of R))) p r = _
@@ -82,9 +82,9 @@ theorem smoothnessDefect_id {R' : Type u} [CommRing R'] [IsLocalRing R']
     rw [hAlg]
     exact @Algebra.FormallyUnramified.of_isLocalization _ _ _ _ p.asIdeal.primeCompl _
       (StructureSheaf.IsLocalization.to_stalk R p)
-  haveI : Subsingleton Ω[(Spec (CommRingCat.of R)).presheaf.stalk p⁄R] :=
+  have : Subsingleton Ω[(Spec (CommRingCat.of R)).presheaf.stalk p⁄R] :=
     Algebra.FormallyUnramified.subsingleton_kaehlerDifferential
-  haveI : Subsingleton
+  have : Subsingleton
       (R' ⊗[(Spec (CommRingCat.of R)).presheaf.stalk p] Ω[(Spec (CommRingCat.of R)).presheaf.stalk p⁄R]) :=
     inferInstance
   exact Module.length_eq_zero

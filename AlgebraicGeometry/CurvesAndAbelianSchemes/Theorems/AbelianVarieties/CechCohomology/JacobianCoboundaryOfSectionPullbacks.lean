@@ -1,15 +1,7 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.OrderedAffineCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.CoverComap
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.CochainPullback
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.CoboundaryOfSliceCoboundaries
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.PullbackComposition
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.DifferentialUnitPullback
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.RefinementEquivSeparated
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.GlobalFunctions.JacobianGlobalFunctionsOfPullback
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
 section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_unitPullback_comap_id_apply
 
@@ -115,12 +107,12 @@ theorem solution
     (h₂ : OModulePresheaf.unitPullback (πX := f) s₂ 𝒱₂ 𝒲 lam₂ hl₂ 1 Z ∈ LinearMap.range ((OModulePresheaf.unit f).d 𝒱₂ 0)) :
     Z ∈ LinearMap.range ((OModulePresheaf.unit (pullback.fst f f ≫ f)).d 𝒲 0) := by
   classical
-  haveI : IsProper f := hA.proper
+  have : IsProper f := hA.proper
 
-  haveI hcl₁ : IsClosedImmersion s₁ := by
+  have hcl₁ : IsClosedImmersion s₁ := by
     have : IsClosedImmersion (s₁ ≫ pullback.fst f f) := by rw [hs₁]; infer_instance
     exact IsClosedImmersion.of_comp s₁ (pullback.fst f f)
-  haveI hcl₂ : IsClosedImmersion s₂ := by
+  have hcl₂ : IsClosedImmersion s₂ := by
     have : IsClosedImmersion (s₂ ≫ pullback.snd f f) := by rw [hs₂']; infer_instance
     exact IsClosedImmersion.of_comp s₂ (pullback.snd f f)
 

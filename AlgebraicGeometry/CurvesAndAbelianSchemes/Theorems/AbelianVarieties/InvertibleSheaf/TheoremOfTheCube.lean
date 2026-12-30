@@ -1,14 +1,5 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.MonoidalLocalization
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.MappingProperty
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.SubfunctorRepresentability
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.AlgebraicallyTrivial
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RelativePicard.RepresentabilityAlgebraicallyClosed
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Rigidity.RigidityLemmaFactorization
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GeometricProperties.IntegralOverAlgebraicallyClosed
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.RigidifiedLineBundles.PicardTrivialFromPoints
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothProper.ConnectingPointsProper
 section
@@ -259,14 +250,14 @@ theorem main : Nonempty (L ≅ 𝟙_ _) := by
   let ε : SchemeHomOver (𝟙 Sk) c := ⟨c₀.left, Over.w c₀⟩
   let M : RigidifiedLineBundle c ε T.hom := ⟨L, hL, h₁⟩
 
-  haveI : LocallyOfFiniteType T.hom := by
+  have : LocallyOfFiniteType T.hom := by
     change LocallyOfFiniteType (pullback.fst Y.hom Z.hom ≫ Y.hom); infer_instance
-  haveI : IsIntegral T.left := by
+  have : IsIntegral T.left := by
     have : GeometricallyIntegral Y.hom := geometricallyIntegral_of_isAlgClosed Y.hom
     have : IsLocallyNoetherian Z.left := LocallyOfFiniteType.isLocallyNoetherian Z.hom
     have : LocallyOfFinitePresentation Y.hom := inferInstance
     change IsIntegral (pullback Y.hom Z.hom); infer_instance
-  haveI : GeometricallyIntegral T.hom := geometricallyIntegral_of_isAlgClosed T.hom
+  have : GeometricallyIntegral T.hom := geometricallyIntegral_of_isAlgClosed T.hom
 
   let τ₀ : 𝟙_ (Over Sk) ⟶ T := lift y₀ z₀
   have hτ₀ : Triv (C ◁ τ₀).left L := by
@@ -277,7 +268,7 @@ theorem main : Nonempty (L ≅ 𝟙_ _) := by
     fibrewiseAlgEquivZero_of_pullbackAlong_point M ⟨τ₀.left, Over.w τ₀⟩ hτ₀
 
   obtain ⟨D, ⟨hrep⟩, -, hDpr, -⟩ := exists_representsRelSubPic_algEquivZeroCut_of_isAlgClosed k c ε
-  haveI : IsProper D.toBase := hDpr
+  have : IsProper D.toBase := hDpr
   let κ : SchemeHomOver T.hom D.toBase := hrep.classify T.hom M hcut
 
   have hY : (Y ◁ z₀).left ≫ κ.1 = (Y ⊗ 𝟙_ (Over Sk)).hom ≫ D.zeroSection := by
@@ -291,7 +282,7 @@ theorem main : Nonempty (L ≅ 𝟙_ _) := by
     rw [whiskerLeft_slice₁]
     exact h₂
 
-  haveI : IsReduced (pullback Y.hom Z.hom) := by
+  have : IsReduced (pullback Y.hom Z.hom) := by
     change IsReduced T.left; infer_instance
   have hcontr : (lift (𝟙 Y) (toUnit Y ≫ z₀) : Y ⟶ Y ⊗ Z).left ≫ κ.1 = Y.hom ≫ D.zeroSection := by
     rw [lift_toUnit_eq, Over.comp_left, Category.assoc, hY, ← Category.assoc]
@@ -530,9 +521,9 @@ theorem stepA (x : 𝟙_ (Over (Spec (CommRingCat.of k))) ⟶ X) : Triv (slice�
   let q' : 𝟙_ (Over Sk) ⟶ C' := Over.homMk q hq
   let Φ : C' ⊗ Y ⊗ Z ⟶ X ⊗ Y ⊗ Z := ψ' ▷ (Y ⊗ Z)
   let L' : (C' ⊗ Y ⊗ Z).left.Modules := (Scheme.Modules.pullback Φ.left).obj L
-  haveI : IsProper C'.hom := ‹IsProper c›
-  haveI : SmoothOfRelativeDimension 1 C'.hom := ‹SmoothOfRelativeDimension 1 c›
-  haveI : IsIntegral C'.left := ‹IsIntegral C›
+  have : IsProper C'.hom := ‹IsProper c›
+  have : SmoothOfRelativeDimension 1 C'.hom := ‹SmoothOfRelativeDimension 1 c›
+  have : IsIntegral C'.left := ‹IsIntegral C›
 
   have h₁' : Triv (slice₁ C' (Y ⊗ Z) p').left L' := by
     show Triv _ ((Scheme.Modules.pullback Φ.left).obj L)
@@ -572,9 +563,9 @@ theorem main : Nonempty (L ≅ 𝟙_ _) := by
     exact (triv_comp_iff _ _ _).mp ((triv_congr e L).mpr h₂)
   let M : RigidifiedLineBundle Y.hom ε (X ⊗ Z).hom := ⟨Lt, hL.pullback _, hrig⟩
 
-  haveI : LocallyOfFiniteType (X ⊗ Z).hom := by
+  have : LocallyOfFiniteType (X ⊗ Z).hom := by
     change LocallyOfFiniteType (pullback.fst X.hom Z.hom ≫ X.hom); infer_instance
-  haveI : IsReduced (X ⊗ Z).left := by
+  have : IsReduced (X ⊗ Z).left := by
     have : GeometricallyIntegral X.hom := geometricallyIntegral_of_isAlgClosed X.hom
     have : IsLocallyNoetherian Z.left := LocallyOfFiniteType.isLocallyNoetherian Z.hom
     have : LocallyOfFinitePresentation X.hom := inferInstance

@@ -1,5 +1,3 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.MumfordTruncation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoChartCech
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.HomologicalAlgebra.TwoChartCech.MumfordComplexFinite
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.HomologicalAlgebra.TwoChartCech.MumfordComplexFlat
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.HomologicalAlgebra.TwoChartCech.MumfordKernelBaseChange
@@ -10,7 +8,6 @@ import Mathlib.RingTheory.Noetherian.Basic
 import Mathlib.Algebra.Module.FinitePresentation
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.RingTheory.TensorProduct.Finite
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_TwoChartCech_isLocallyConstant_fibreEulerChar
 
@@ -51,7 +48,7 @@ theorem fibreEulerChar_eq_of_bijective [Module.Flat R C0] [Module.Flat R C1] [Is
       - Module.finrank 𝔭.asIdeal.ResidueField
           ((𝔭.asIdeal.ResidueField ⊗[R] C1) ⧸ LinearMap.range (d.baseChange 𝔭.asIdeal.ResidueField))
     = (Module.rankAtStalk (K0 d) 𝔭 : ℤ) - Module.rankAtStalk (Fin (rank d) → R) 𝔭 := by
-  haveI := finite_K0 d; haveI := flat_K0 d
+  have := finite_K0 d; have := flat_K0 d
   rw [← (LinearEquiv.ofBijective _ hker).finrank_eq, ← (LinearEquiv.ofBijective _ hcoker).finrank_eq,
     finrank_ker_sub_finrank_coker, Module.rankAtStalk_eq, Module.rankAtStalk_eq]
 
@@ -68,8 +65,8 @@ theorem solution
           (LinearMap.ker (d.baseChange 𝔭.asIdeal.ResidueField)) : ℤ)
         - Module.finrank 𝔭.asIdeal.ResidueField
             ((𝔭.asIdeal.ResidueField ⊗[R] C1) ⧸ LinearMap.range (d.baseChange 𝔭.asIdeal.ResidueField)) := by
-  haveI := Mumford.finite_K0 d; haveI := Mumford.flat_K0 d
-  haveI : Module.FinitePresentation R (Mumford.K0 d) := Module.finitePresentation_of_finite R _
+  have := Mumford.finite_K0 d; have := Mumford.flat_K0 d
+  have : Module.FinitePresentation R (Mumford.K0 d) := Module.finitePresentation_of_finite R _
   have h0 : IsLocallyConstant (Module.rankAtStalk (R := R) (Mumford.K0 d)) :=
     Module.isLocallyConstant_rankAtStalk
   have h1 : IsLocallyConstant (Module.rankAtStalk (R := R) (Fin (Mumford.rank d) → R)) :=

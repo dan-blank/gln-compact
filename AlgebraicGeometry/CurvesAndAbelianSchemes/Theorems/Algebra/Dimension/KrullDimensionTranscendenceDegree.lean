@@ -1,4 +1,3 @@
-import Mathlib
 import ForMathlib.Compatibility.Declarations
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
@@ -20,7 +19,7 @@ theorem exists_ltSeries_comap_eq_last {R S : Type*} [CommRing R] [CommRing S]
     (l : LTSeries (PrimeSpectrum R)) :
     ∃ L : LTSeries (PrimeSpectrum S), L.length = l.length ∧
       PrimeSpectrum.comap (algebraMap R S) L.last = l.last := by
-  haveI : FaithfulSMul R S := (faithfulSMul_iff_algebraMap_injective R S).mpr hinj
+  have : FaithfulSMul R S := (faithfulSMul_iff_algebraMap_injective R S).mpr hinj
   induction l using RelSeries.inductionOn' with
   | singleton x =>
     obtain ⟨q, hq⟩ := Algebra.IsIntegral.comap_surjective R S x
@@ -58,7 +57,7 @@ theorem ringKrullDim_eq_of_isIntegral_of_injective {R S : Type*} [CommRing R] [C
     intro q1 q2 hlt
     rw [← PrimeSpectrum.asIdeal_lt_asIdeal]
     obtain ⟨y, hy2, hy1⟩ := SetLike.exists_of_lt ((PrimeSpectrum.asIdeal_lt_asIdeal _ _).mpr hlt)
-    exact Ideal.comap_lt_comap_of_integral_mem_sdiff
+    exact Ideal.under_lt_under_of_integral_mem_sdiff
       ((PrimeSpectrum.asIdeal_le_asIdeal _ _).mpr hlt.le) ⟨hy2, hy1⟩
       (Algebra.IsIntegral.isIntegral y)
 
@@ -89,7 +88,7 @@ theorem isTranscendenceBasis_of_injective_of_isIntegral (k : Type u) (A : Type v
     rw [this, ← AlgHom.map_adjoin, MvPolynomial.adjoin_range_X, Algebra.map_top]
   rw [hrange]
 
-  haveI : Algebra.IsIntegral g.range A := by
+  have : Algebra.IsIntegral g.range A := by
     constructor
     intro a
     obtain ⟨p, hp, hpa⟩ := hint a
@@ -107,8 +106,8 @@ theorem main (k : Type u) (A : Type v) [Field k] [CommRing A] [IsDomain A] [Alge
   obtain ⟨s, g, hinj, hint⟩ := exists_integral_inj_algHom_of_fg k A
 
   have hdim : ringKrullDim A = s := by
-    letI : Algebra (MvPolynomial (Fin s) k) A := g.toRingHom.toAlgebra
-    haveI : Algebra.IsIntegral (MvPolynomial (Fin s) k) A := ⟨fun a => hint a⟩
+    let : Algebra (MvPolynomial (Fin s) k) A := g.toRingHom.toAlgebra
+    have : Algebra.IsIntegral (MvPolynomial (Fin s) k) A := ⟨fun a => hint a⟩
     have h := ringKrullDim_eq_of_isIntegral_of_injective (R := MvPolynomial (Fin s) k) (S := A)
       (by exact hinj)
     rw [← h, ringKrullDim_mvPolynomial_fin]

@@ -1,19 +1,7 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawFibre
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Schemes.FibreEndomorphism
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.MultiplicationMap.JacobianFibreCompatibility
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawKernel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.FormalGroupAlongSection
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.MultiplicationMap.JacobianFiniteFlat
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.RelativeGroupLaw.JacobianMultiplicationSurjectiveOfFlat
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.MultiplicationMap.JacobianFlatOfQuasiFinite
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.AbelianSchemes.JacobianIntegralOverField
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.MultiplicationMap.JacobianQuasiFiniteOverField
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.AbelianSchemes.JacobianFibre
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.TorsionSubschemes.JacobianKernelBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.AbelianSchemes.JacobianPullback
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.TorsionSubschemes.JacobianKernelRank
@@ -162,7 +150,7 @@ theorem schemeNsmul_props {B : Type} [CommRing B] [IsNoetherianRing B] {A : Sche
       Surjective (L.schemeNsmul n) := by
   have hn' : 0 < n := Nat.pos_of_ne_zero hn
   obtain ⟨hfin, hflat⟩ := RelativeGroupLaw.isFinite_and_flat_schemeNsmul L hA (fun t x y => hc t x y) n hn'
-  haveI : Smooth f := hA.smooth
+  have : Smooth f := hA.smooth
   have hlfp : LocallyOfFinitePresentation (L.schemeNsmul n) :=
     LocallyOfFinitePresentation.locallyOfFinitePresentation_of_comp_eq _ f f (L.schemeNsmul_over n)
   have hsurj : Surjective (L.schemeNsmul n) := by
@@ -170,11 +158,11 @@ theorem schemeNsmul_props {B : Type} [CommRing B] [IsNoetherianRing B] {A : Sche
     have hAs := abelianSchemePropertyBundle_fibreStr hA s
     have hcs : (L.fibre s).IsCommutative := fun t' x y => by
       rw [RelativeGroupLaw.fibre_mul, RelativeGroupLaw.fibre_mul, hc.mul_comm]
-    haveI : IsIntegral (RelativeGroupLaw.fibreScheme f s) := hAs.isIntegral_of_field
-    haveI : Smooth (RelativeGroupLaw.fibreStr f s) := hAs.smooth
-    haveI : LocallyQuasiFinite ((L.fibre s).schemeNsmul n) :=
+    have : IsIntegral (RelativeGroupLaw.fibreScheme f s) := hAs.isIntegral_of_field
+    have : Smooth (RelativeGroupLaw.fibreStr f s) := hAs.smooth
+    have : LocallyQuasiFinite ((L.fibre s).schemeNsmul n) :=
       RelativeGroupLaw.locallyQuasiFinite_schemeNsmul_of_field (L.fibre s) hAs (fun t' x y => hcs t' x y) n hn'
-    haveI : Flat ((L.fibre s).schemeNsmul n) :=
+    have : Flat ((L.fibre s).schemeNsmul n) :=
       RelativeGroupLaw.flat_schemeNsmul_of_locallyQuasiFinite_of_field (L.fibre s) n
     exact RelativeGroupLaw.surjective_schemeNsmul_of_flat_of_field (L.fibre s) hcs n
   exact ⟨hfin, hflat, hlfp, hsurj⟩
@@ -212,12 +200,12 @@ theorem finrank_schemeKerStr {B : Type} [CommRing B] {A : Scheme.{0}}
     rfl
   obtain ⟨π, hsq, -⟩ :=
     RelativeGroupLaw.exists_isPullback_schemeKerStr_of_isPullback φ L (L.baseChange ι) (pullback.fst f ι) hg hmul n
-  haveI : Flat (L.schemeKerStr n) := inferInstance
-  haveI : IsFinite (L.schemeKerStr n) := inferInstance
+  have : Flat (L.schemeKerStr n) := inferInstance
+  have : IsFinite (L.schemeKerStr n) := inferInstance
   have h1 := Scheme.Hom.finrank_of_isPullback π ((L.baseChange ι).schemeKerStr n) (L.schemeKerStr n) ι hsq
     (IsLocalRing.closedPoint K)
-  haveI := AlgebraicGeometry.smoothOfRelativeDimension_isStableUnderBaseChange (n := g)
-  haveI : SmoothOfRelativeDimension g (pullback.snd f ι) :=
+  have := AlgebraicGeometry.smoothOfRelativeDimension_isStableUnderBaseChange (n := g)
+  have : SmoothOfRelativeDimension g (pullback.snd f ι) :=
     MorphismProperty.pullback_snd (P := @SmoothOfRelativeDimension g) f ι inferInstance
   have h2 := (RelativeGroupLaw.isFinite_schemeKerStr_and_finrank_eq_pow_and_finrank_schemeNsmul_eq_pow K
     (pullback.snd f ι) (L.baseChange ι) (hc.baseChange ι) hA' g n hn).2.1
@@ -237,7 +225,7 @@ theorem solution
       IsFinite (L.schemeNsmul n) ∧ Flat (L.schemeNsmul n) ∧ LocallyOfFinitePresentation (L.schemeNsmul n) ∧
       Surjective (L.schemeNsmul n) := by
   obtain ⟨h1, h2, h3, h4⟩ := NsmulKernelFiniteFlat.schemeNsmul_props L hc hA n hn
-  haveI := h1; haveI := h2; haveI := h3
+  have := h1; have := h2; have := h3
   exact ⟨inferInstance, inferInstance, inferInstance, fun s => NsmulKernelFiniteFlat.finrank_schemeKerStr L hc hA g n hn s,
     h1, h2, h3, h4⟩
 end S_GoodReductionJacobian_RelativeGroupLaw_isFinite_flat_schemeKerStr_and_schemeNsmul_of_abelianSchemePropertyBundle

@@ -1,15 +1,6 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.ProjPresentation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisedAbelianScheme
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.MonoidalLocalization
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Basic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.HilbertFunctor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.ModuliSpaces.HilbertScheme.GeometricFibreHilbertFunction
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjPresentation.BaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.ModuliSpaces.HilbertFunctor.UniformCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_exists_cover_forall_geomFibreH0Finrank_tensorPow_eq_eval_of_isClosedImmersion_of_flat_of_locallyOfFinitePresentation
 attribute [-instance] PresheafOfModules.PullbackMonoidal.pullback_monoidal PresheafOfModules.PullbackMonoidal.isIso_δ PresheafOfModules.pushforward_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_η PresheafOfModules.free_monoidal PresheafOfModules.restrictScalars_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_pullback_oplax_tensorator PresheafOfModules.pullback_oplaxMonoidal PresheafOfModules.PullbackMonoidal.instPreservesColimitsOfSizeCompOppositeCommRingCatRingCatForget₂RingHomCarrierCarrierPb PresheafOfModules.pullback_monoidal' AlgebraicGeometry.Scheme.Modules.preservesBinaryProducts_opensMap AlgebraicGeometry.Scheme.Modules.pullback_monoidal AlgebraicGeometry.Scheme.Modules.sheafify_isLocalization' AlgebraicGeometry.Scheme.Modules.preservesTerminal_opensMap AlgebraicGeometry.Scheme.Modules.pullback₀_monoidal AlgebraicGeometry.Scheme.Modules.preservesFiniteProducts_opensMap AlgebraicGeometry.Scheme.Modules.instLiftingPresheafOfModulesSheafifyPresheafWOpensCarrierCarrierCommRingCatGrothendieckTopologyObjFunctorOppositeIsSheafSheafCompPullback₀Pullback AlgebraicGeometry.OModulePresheaf.isScalarTower AlgebraicGeometry.Scheme.OrderedAffineCover.instLinearOrder AlgebraicGeometry.OModulePresheaf.module AlgebraicGeometry.Scheme.OrderedAffineCover.instFintype AlgebraicGeometry.Scheme.OrderedAffineCover.instFintypeIdx AlgebraicGeometry.OModulePresheaf.addCommGroup AlgebraicGeometry.Scheme.OrderedAffineCover.instDecidableEqIdx AlgebraicGeometry.OModulePresheaf.moduleSections TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA
@@ -35,7 +26,7 @@ theorem AlgebraicGeometry.HilbertFunctor.cast_hilbertFunctionOf_eq_eval (n : ℕ
   obtain ⟨K, _, I, -, d₁, hd₁⟩ := hw
   refine ⟨d₁, fun d hd hm => ?_⟩
   have hlt : ¬ d < m := Nat.not_lt.mpr hm
-  simp only [hilbertFunctionOf, hlt, if_false]
+  simp only [hilbertFunctionOf, hlt, ite_false]
   rw [← hd₁ d hd, Int.floor_natCast, Int.toNat_natCast]
 
 theorem solution
@@ -55,15 +46,15 @@ theorem solution
   classical
 
   obtain ⟨n, 𝔓, h𝔓⟩ := hX₂
-  letI : Algebra S S' := ψ.toAlgebra
+  let : Algebra S S' := ψ.toAlgebra
   have sq : IsPullback (pullback.fst f s) (pullback.snd f s) f (Spec.map (CommRingCat.ofHom (algebraMap S S'))) := by
     rw [RingHom.algebraMap_toAlgebra, ← hs]
     exact IsPullback.of_hasPullback f s
   obtain ⟨𝔓', -, h₂, h₃⟩ := AlgebraicGeometry.Scheme.Modules.ProjPresentation.exists_baseChange_of_isPullback sq 𝔓
-  haveI hj : IsClosedImmersion 𝔓'.toProj := MorphismProperty.of_isPullback h₃ h𝔓
+  have hj : IsClosedImmersion 𝔓'.toProj := MorphismProperty.of_isPullback h₃ h𝔓
   have hj₁ : 𝔓'.toProj ≫ ProjSpace.π S' n = pullback.snd f s := 𝔓'.toProj_π
 
-  haveI := hι
+  have := hι
   have hc : IsClosedImmersion (ι ≫ 𝔓'.toProj) := inferInstance
   have hfl' : Flat ((ι ≫ 𝔓'.toProj) ≫ ProjSpace.π S' n) := by rw [Category.assoc, hj₁]; exact hfl
   have hfp' : LocallyOfFinitePresentation ((ι ≫ 𝔓'.toProj) ≫ ProjSpace.π S' n) := by rw [Category.assoc, hj₁]; exact hfp
@@ -73,7 +64,7 @@ theorem solution
   obtain ⟨J, hJ, r, hspan, hcov⟩ := hD S' Z (ι ≫ 𝔓'.toProj) hc hfl' hfp'
   choose Pj hw hrest using hcov
   refine ⟨J, hJ, r, hspan, Pj, fun j k _ _ sk hu => ?_⟩
-  letI : Algebra S' k := sk.toAlgebra
+  let : Algebra S' k := sk.toAlgebra
   obtain ⟨q, Zk, ιk, e, hιk, he₁, he₂, hZk⟩ := hrest j (D₀ (Pj j)) le_rfl k (by rwa [RingHom.algebraMap_toAlgebra])
 
   have he₁' : IsPullback e (ιk ≫ ProjSpace.π k n) (ι ≫ pullback.snd f s) (Spec.map (CommRingCat.ofHom sk)) := by

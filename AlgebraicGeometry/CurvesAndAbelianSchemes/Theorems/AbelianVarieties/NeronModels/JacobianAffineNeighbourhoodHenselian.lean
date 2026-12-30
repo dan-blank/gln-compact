@@ -1,9 +1,4 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.StalkNormalDiscreteValuation
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IntegralReduced.IrreducibleComponentOpen
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.DiscreteSpecialFibreGenericStalk
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.NeronModels.JacobianAffineNeighbourhoodOfFibreDenseOpen
 section
 namespace FermatProofs.S_ValuationSubring_exists_forall_mem_and_sub_mem_nonunits
@@ -91,10 +86,10 @@ theorem exists_mul_mem_forall [Fintype ι] (R : ι → ValuationSubring K) (x : 
       IsLocalRing.residue (R j) ⟨x, ((R j).valuation_le_one_iff x).mp h.le⟩ else 1
   have hu : ∀ j, u j ≠ 0 := fun j => by
     by_cases h : (R j).valuation x = 1
-    · simp only [u, dif_pos h]
+    · simp only [u, dite_eq_left h]
       rw [ne_eq, residue_eq_zero_iff, valuation_lt_one_iff]
       exact fun hlt => hlt.ne h
-    · simp only [u, dif_neg h]; exact one_ne_zero
+    · simp only [u, dite_eq_right h]; exact one_ne_zero
   obtain ⟨m, hm2, hm⟩ := exists_exponent (fun j => ResidueField (R j)) u hu
   set P : K := 1 - x + x ^ m with hP
 
@@ -103,7 +98,7 @@ theorem exists_mul_mem_forall [Fintype ι] (R : ι → ValuationSubring K) (x : 
     rcases lt_or_eq_of_le (((R j).valuation_le_one_iff x).mpr hxj) with hlt | heq
     · have h1 : (R j).valuation (x ^ m - x) < 1 := by
         apply Valuation.map_sub_lt
-        · rw [map_pow]; exact pow_lt_one₀ zero_le' hlt (by omega)
+        · rw [map_pow]; exact pow_lt_one₀ zero_le hlt (by omega)
         · exact hlt
       have : P = 1 + (x ^ m - x) := by rw [hP]; ring
       rw [this]
@@ -114,7 +109,7 @@ theorem exists_mul_mem_forall [Fintype ι] (R : ι → ValuationSubring K) (x : 
       apply ((R j).valuation_eq_one_iff _).mp
       rw [← residue_ne_zero_iff_isUnit]
       have hres : IsLocalRing.residue (R j) xj = u j := by
-        simp only [u, dif_pos heq]
+        simp only [u, dite_eq_left heq]
         rfl
       rw [map_add, map_sub, map_one, map_pow, hres]
       exact hm j
@@ -135,8 +130,8 @@ theorem exists_mul_mem_forall [Fintype ι] (R : ι → ValuationSubring K) (x : 
     have hQv : (R j).valuation Q = 1 := by
       apply Valuation.map_one_add_of_lt
       apply Valuation.map_sub_lt
-      · rw [map_pow]; exact pow_lt_one₀ zero_le' hylt (by omega)
-      · rw [map_pow]; exact pow_lt_one₀ zero_le' hylt (by omega)
+      · rw [map_pow]; exact pow_lt_one₀ zero_le hylt (by omega)
+      · rw [map_pow]; exact pow_lt_one₀ zero_le hylt (by omega)
     have h1 : x ^ (n + 2) * x⁻¹ ^ (n + 2) = 1 := by
       rw [← mul_pow, mul_inv_cancel₀ hx0, one_pow]
     have h2 : x ^ (n + 2) * x⁻¹ ^ (n + 1) = x := by
@@ -153,9 +148,9 @@ theorem exists_mul_mem_forall [Fintype ι] (R : ι → ValuationSubring K) (x : 
       rw [ht, mul_right_comm, h3]
     refine ⟨?_, ?_⟩
     · rw [ht, map_mul, map_inv₀, hQv, inv_one, mul_one, map_pow]
-      exact pow_lt_one₀ zero_le' hylt (by omega)
+      exact pow_lt_one₀ zero_le hylt (by omega)
     · rw [htx, map_mul, map_inv₀, hQv, inv_one, mul_one, map_pow]
-      exact pow_lt_one₀ zero_le' hylt (by omega)
+      exact pow_lt_one₀ zero_le hylt (by omega)
   refine ⟨P⁻¹, fun j => ?_, fun j => ?_, fun j hxj => ?_⟩
   · by_cases hxj : x ∈ R j
     · rw [← (R j).valuation_le_one_iff, map_inv₀, hA j hxj, inv_one]
@@ -449,8 +444,8 @@ include hU
 lemma exists_eq_of_mem_O {p : X} (hp : p ∈ U) {z : X.functionField} (hz : z ∈ O p) :
     ∃ a b : Γ(X, U), IsUnit (X.presheaf.germ U p hp b) ∧ z * toK U hp b = toK U hp a := by
   obtain ⟨w, rfl⟩ := hz
-  letI := TopCat.Presheaf.algebra_section_stalk X.presheaf (⟨p, hp⟩ : U)
-  haveI := hU.isLocalization_stalk ⟨p, hp⟩
+  let := TopCat.Presheaf.algebra_section_stalk X.presheaf (⟨p, hp⟩ : U)
+  have := hU.isLocalization_stalk ⟨p, hp⟩
   obtain ⟨⟨a, b⟩, hab⟩ :=
     IsLocalization.surj (hU.primeIdealOf ⟨p, hp⟩).asIdeal.primeCompl w
   have hbunit : IsUnit (X.presheaf.germ U p hp b) :=
@@ -478,7 +473,7 @@ lemma mem_range_toFunctionField_basicOpen_iff (τ : Γ(X, U)) {p : X} (hp : p �
     k ∈ (toK (X.basicOpen τ) ((X.mem_basicOpen τ p hp).mpr hτ)).range ↔
       ∃ m : ℕ, k * toK U hp τ ^ m ∈ (toK U hp).range := by
   have hpb : p ∈ X.basicOpen τ := (X.mem_basicOpen τ p hp).mpr hτ
-  haveI := hU.isLocalization_basicOpen τ
+  have := hU.isLocalization_basicOpen τ
   have hle : X.basicOpen τ ≤ U := X.basicOpen_le τ
   have hres : ∀ s : Γ(X, U), toK (X.basicOpen τ) hpb (algebraMap Γ(X, U) Γ(X, X.basicOpen τ) s)
       = toK U hp s := fun s => toFunctionField_restrict hle hpb s
@@ -548,7 +543,7 @@ lemma eq_of_O_eq {p p' : X} (h : O p = O p') : p = p' := by
     simp only [j, g₂]
     rw [← Category.assoc, ← Spec.map_comp, hφj, Scheme.SpecMap_stalkSpecializes_fromSpecStalk]
 
-  haveI : IsDominant j := by
+  have : IsDominant j := by
     refine ⟨?_⟩
     have : DenseRange (PrimeSpectrum.comap jhom.hom) := by
       rw [PrimeSpectrum.denseRange_comap_iff_ker_le_nilRadical]
@@ -563,7 +558,7 @@ lemma eq_of_O_eq {p p' : X} (h : O p = O p') : p = p' := by
   have h1 : g₁ (IsLocalRing.closedPoint (X.presheaf.stalk p)) = p := Scheme.fromSpecStalk_closedPoint
   have h2 : g₂ (IsLocalRing.closedPoint (X.presheaf.stalk p)) = p' := by
     simp only [g₂, Scheme.Hom.comp_apply]
-    haveI : IsLocalHom φ.hom := ⟨fun a ha => (isLocalHom_equiv e).map_nonunit a ha⟩
+    have : IsLocalHom φ.hom := ⟨fun a ha => (isLocalHom_equiv e).map_nonunit a ha⟩
     rw [Spec_closedPoint, Scheme.fromSpecStalk_closedPoint]
   rw [← h1, ← h2, hg]
 
@@ -772,7 +767,7 @@ lemma mem_chart_of_unitAt (C : Subring X.functionField)
 
   let ψ := toStalkOfLE hxW hDx'
   let 𝔮 : Ideal Γ(X, W) := Ideal.comap ψ (IsLocalRing.maximalIdeal (X.presheaf.stalk p))
-  haveI : 𝔮.IsPrime := Ideal.comap_isPrime ψ _
+  have : 𝔮.IsPrime := Ideal.comap_isPrime ψ _
   obtain ⟨p', hp', hunits⟩ := exists_point_of_prime hW 𝔮
 
   have star : ∀ t : Γ(X, W), IsUnit (X.presheaf.germ W p' hp' t) ↔ UnitAt p (toK W hxW t) := by
@@ -973,8 +968,8 @@ lemma exists_unit_mul_mem (S : Finset X) (hS : ∀ x ∈ S, IsDiscreteValuationR
     {x : X} (hx : x ∈ S) {z : X.functionField} (hz : z ∈ O x) :
     ∃ s : X.functionField, UnitAt x s ∧ (∀ y ∈ S, s ∈ O y) ∧ ∀ y ∈ S, s * z ∈ O y := by
   classical
-  haveI hS' : ∀ y : S, IsDiscreteValuationRing (X.presheaf.stalk (y : X)) := fun y => hS y y.2
-  haveI hxI : IsDiscreteValuationRing (X.presheaf.stalk x) := hS x hx
+  have hS' : ∀ y : S, IsDiscreteValuationRing (X.presheaf.stalk (y : X)) := fun y => hS y y.2
+  have hxI : IsDiscreteValuationRing (X.presheaf.stalk x) := hS x hx
   let V : S → ValuationSubring X.functionField := fun y => Ov (y : X)
   have hV : ∀ i j : S, V i ≤ V j → i = j := by
     intro i j hij
@@ -987,8 +982,8 @@ lemma exists_unit_mul_mem (S : Finset X) (hS : ∀ x ∈ S, IsDiscreteValuationR
   have ha : ∀ i, a i ∈ V i := by
     intro i
     by_cases h : (i : X) = x
-    · simp only [a, if_pos h]; exact (V i).one_mem
-    · simp only [a, if_neg h]; exact (V i).zero_mem
+    · simp only [a, ite_eq_left h]; exact (V i).one_mem
+    · simp only [a, ite_eq_right h]; exact (V i).zero_mem
   obtain ⟨s₀, hs₀⟩ := ValuationSubring.exists_forall_mem_and_sub_mem_nonunits V hV a ha
   have hs₀O : ∀ y ∈ S, s₀ ∈ O y := fun y hy => (hs₀ ⟨y, hy⟩).1
 
@@ -1006,7 +1001,7 @@ lemma exists_unit_mul_mem (S : Finset X) (hS : ∀ x ∈ S, IsDiscreteValuationR
 
   have harch : ∀ y ∈ S, ∃ N : ℕ, ∀ n, N ≤ n → s₀ ^ n * z ∈ O y := by
     intro y hy
-    haveI := hS y hy
+    have := hS y hy
     by_cases hyx : y = x
     · subst hyx
       exact ⟨0, fun n _ => (O y).mul_mem ((O y).pow_mem (hs₀O y hy) n) hz⟩
@@ -1041,7 +1036,7 @@ lemma exists_finset_gen {U : X.Opens} (hU : IsAffineOpen U) {x : X} (hx : x ∈ 
   have e : U ≤ f ⁻¹ᵁ ⊤ := fun _ _ => trivial
   have hft : (f.appLE ⊤ U e).hom.FiniteType :=
     HasRingHomProperty.appLE @LocallyOfFiniteType f inferInstance ⟨⊤, isAffineOpen_top _⟩ ⟨U, hU⟩ e
-  letI alg : Algebra Γ(Spec (CommRingCat.of R), ⊤) Γ(X, U) := (f.appLE ⊤ U e).hom.toAlgebra
+  let alg : Algebra Γ(Spec (CommRingCat.of R), ⊤) Γ(X, U) := (f.appLE ⊤ U e).hom.toAlgebra
   have hfg : (⊤ : Subalgebra Γ(Spec (CommRingCat.of R), ⊤) Γ(X, U)).FG := hft.out
   obtain ⟨t, ht⟩ := hfg
   refine ⟨t.image (toK U hx), ?_, ?_⟩
@@ -1153,7 +1148,7 @@ theorem main (S : Finset X) (hS : ∀ x ∈ S, IsDiscreteValuationRing (X.preshe
     exact Finset.prod_induction _ IsUnit (fun a b ha hb => ha.mul hb) isUnit_one
       (fun k hk => hab_unit x hx k hk)
   let t : X → X.functionField := fun x => if hx : x ∈ S then toK (U x) (hxU x hx) (τ x) else 0
-  have ht : ∀ x (hx : x ∈ S), t x = toK (U x) (hxU x hx) (τ x) := fun x hx => dif_pos hx
+  have ht : ∀ x (hx : x ∈ S), t x = toK (U x) (hxU x hx) (τ x) := fun x hx => dite_eq_left hx
   have htu : ∀ x ∈ S, UnitAt x (t x) := fun x hx =>
     (ht x hx) ▸ UnitAt.of_isUnit_germ (hxU x hx) (hτu x hx)
   have ht0 : ∀ x ∈ S, t x ≠ 0 := fun x hx => (htu x hx).ne_zero
@@ -1264,14 +1259,14 @@ theorem main (S : Finset X) (hS : ∀ x ∈ S, IsDiscreteValuationRing (X.preshe
   have hc0 : c ≠ 0 := (hcu x₀ hx₀).ne_zero
   let α : X → X.functionField := fun x => if hx : x ∈ S then (αf ⟨x, hx⟩ : X.functionField) else 0
   have hαC : ∀ x ∈ S, α x ∈ C := by
-    intro x hx; simp only [α, dif_pos hx]; exact (αf ⟨x, hx⟩).2
+    intro x hx; simp only [α, dite_eq_left hx]; exact (αf ⟨x, hx⟩).2
   have hsum : ∑ x ∈ S, α x * e x = c := by
     rw [← Finset.sum_coe_sort S (fun x => α x * e x)]
     have h1 : (C.subtype (∑ i : S, αf i * v i)) = c := by rw [hαf]; rfl
     rw [map_sum] at h1
     rw [← h1]
     refine Finset.sum_congr rfl (fun i _ => ?_)
-    have : α i = (αf i : X.functionField) := by simp only [α, dif_pos i.2]
+    have : α i = (αf i : X.functionField) := by simp only [α, dite_eq_left i.2]
     rw [this, map_mul]
     rfl
 
@@ -1372,8 +1367,8 @@ lemma compactSpace : CompactSpace X :=
   QuasiCompact.compactSpace_of_compactSpace f
 
 lemma isNoetherian : IsNoetherian X := by
-  haveI := isLocallyNoetherian f
-  haveI := compactSpace f
+  have := isLocallyNoetherian f
+  have := compactSpace f
   exact {}
 
 lemma isDomain_stalk (x : X) : IsDomain (X.presheaf.stalk x) :=
@@ -1381,7 +1376,7 @@ lemma isDomain_stalk (x : X) : IsDomain (X.presheaf.stalk x) :=
     R f x).1
 
 lemma isReduced : IsReduced X := by
-  haveI : ∀ x : X, _root_.IsReduced (X.presheaf.stalk x) := fun x =>
+  have : ∀ x : X, _root_.IsReduced (X.presheaf.stalk x) := fun x =>
     haveI := isDomain_stalk f x
     inferInstance
   exact isReduced_of_isReduced_stalk X
@@ -1389,7 +1384,7 @@ lemma isReduced : IsReduced X := by
 lemma isOpen_irreducibleComponent (x : X) :
     IsOpen (irreducibleComponent x) ∧
       ∀ Z ∈ irreducibleComponents X, x ∈ Z → Z = irreducibleComponent x := by
-  haveI := isLocallyNoetherian f
+  have := isLocallyNoetherian f
   exact AlgebraicGeometry.isOpen_irreducibleComponent_of_isDomain_stalk (isDomain_stalk f) x
 
 lemma isOpen_of_mem_irreducibleComponents {Z : Set X} (hZ : Z ∈ irreducibleComponents X) :
@@ -1405,7 +1400,7 @@ lemma eq_of_mem_irreducibleComponents_of_mem {Z Z' : Set X} (hZ : Z ∈ irreduci
 lemma finite_setOf_fibreMax_closed :
     {x : X | FibreMax f x ∧ f.base x = IsLocalRing.closedPoint R}.Finite := by
   classical
-  haveI := isNoetherian f
+  have := isNoetherian f
 
   let Xs : Closeds X := ⟨f.base ⁻¹' {IsLocalRing.closedPoint R},
     (IsLocalRing.isClosed_singleton_closedPoint R).preimage f.base.hom.continuous⟩
@@ -1434,14 +1429,14 @@ lemma finite_setOf_fibreMax_closed :
 lemma component_case {Z : Set X} (hZ : Z ∈ irreducibleComponents X) :
     ∃ U : X.Opens, IsAffineOpen U ∧ (U : Set X) ⊆ Z ∧ ∀ x ∈ Z, FibreMax f x → x ∈ U := by
   classical
-  haveI := isNoetherian f
-  haveI := isReduced f
+  have := isNoetherian f
+  have := isReduced f
   let V : X.Opens := ⟨Z, isOpen_of_mem_irreducibleComponents f hZ⟩
-  haveI hirr : IrreducibleSpace V := (isIrreducible_iff_irreducibleSpace (s := Z)).mp hZ.1
-  haveI : IsIntegral V := isIntegral_of_irreducibleSpace_of_isReduced _
+  have hirr : IrreducibleSpace V := (isIrreducible_iff_irreducibleSpace (s := Z)).mp hZ.1
+  have : IsIntegral V := isIntegral_of_irreducibleSpace_of_isReduced _
   let g : (V : Scheme.{u}) ⟶ Spec (CommRingCat.of R) := V.ι ≫ f
-  haveI : LocallyOfFiniteType g := inferInstance
-  haveI : IsSeparated g := inferInstance
+  have : LocallyOfFiniteType g := inferInstance
+  have : IsSeparated g := inferInstance
 
   have hTfin := finite_setOf_fibreMax_closed f
   let T : Set V :=
@@ -1492,7 +1487,7 @@ lemma component_case {Z : Set X} (hZ : Z ∈ irreducibleComponents X) :
 
 theorem main : ∃ U : X.Opens, IsAffineOpen U ∧ ∀ x : X, FibreMax f x → x ∈ U := by
   classical
-  haveI := isNoetherian f
+  have := isNoetherian f
   have hfin : (irreducibleComponents X).Finite := NoetherianSpace.finite_irreducibleComponents
   have key : ∀ Z ∈ irreducibleComponents X, ∃ U : X.Opens, IsAffineOpen U ∧ (U : Set X) ⊆ Z ∧
       ∀ x ∈ Z, FibreMax f x → x ∈ U := fun Z hZ => component_case f hZ

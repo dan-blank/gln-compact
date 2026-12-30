@@ -1,6 +1,4 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.HenselianRings.FiniteAlgebraLocalDecomposition
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_HenselianLocalRing_of_moduleFinite_of_isLocalRing
 
@@ -18,8 +16,8 @@ theorem main (R : Type u) [CommRing R] [HenselianLocalRing R]
     (h₂ : IsUnit (f.derivative.eval a₀)) : ∃ a : S, f.IsRoot a ∧ a - a₀ ∈ maximalIdeal S := by
   classical
 
-  haveI : Module.Finite S (AdjoinRoot f) := Module.Finite.of_basis (AdjoinRoot.powerBasis' hf).basis
-  haveI : Module.Finite R (AdjoinRoot f) := Module.Finite.trans S (AdjoinRoot f)
+  have : Module.Finite S (AdjoinRoot f) := Module.Finite.of_basis (AdjoinRoot.powerBasis' hf).basis
+  have : Module.Finite R (AdjoinRoot f) := Module.Finite.trans S (AdjoinRoot f)
 
   have hroot : f.eval₂ (residue S) (residue S a₀) = 0 := by
     rw [Polynomial.eval₂_at_apply]
@@ -31,7 +29,7 @@ theorem main (R : Type u) [CommRing R] [HenselianLocalRing R]
   have hφsurj : Function.Surjective φ := fun x => by
     obtain ⟨s, rfl⟩ := Ideal.Quotient.mk_surjective x
     exact ⟨AdjoinRoot.of f s, hφof s⟩
-  haveI hm₀max : (RingHom.ker φ).IsMaximal := RingHom.ker_isMaximal_of_surjective φ hφsurj
+  have hm₀max : (RingHom.ker φ).IsMaximal := RingHom.ker_isMaximal_of_surjective φ hφsurj
   set m₀ : MaximalSpectrum (AdjoinRoot f) := ⟨RingHom.ker φ, hm₀max⟩ with hm₀
 
   obtain ⟨hfin, e, hce, hnot, -, hloc⟩ :=
@@ -40,7 +38,7 @@ theorem main (R : Type u) [CommRing R] [HenselianLocalRing R]
   set e₀ : AdjoinRoot f := e m₀ with he₀
   have he₀idem : e₀ * e₀ = e₀ := (hce.idem m₀).eq
   have he₀not : e₀ ∉ RingHom.ker φ := hnot m₀
-  haveI hC₀loc : IsLocalRing (AdjoinRoot f ⧸ Ideal.span {1 - e₀}) := hloc m₀
+  have hC₀loc : IsLocalRing (AdjoinRoot f ⧸ Ideal.span {1 - e₀}) := hloc m₀
 
   set J : Ideal (AdjoinRoot f) := Ideal.span {1 - e₀} with hJ
   set π : AdjoinRoot f →+* AdjoinRoot f ⧸ J := Ideal.Quotient.mk J with hπ
@@ -106,7 +104,7 @@ theorem main (R : Type u) [CommRing R] [HenselianLocalRing R]
     calc x₀ - ι a₀ = (x₀ - ι a₀) * ↑u * ↑u⁻¹ := by rw [Units.mul_inv_cancel_right]
       _ = ι (f.eval a₀) * (-(↑u⁻¹ : AdjoinRoot f ⧸ J)) := by rw [this]; ring
 
-  haveI : Module.Finite S (AdjoinRoot f ⧸ J) :=
+  have : Module.Finite S (AdjoinRoot f ⧸ J) :=
     Module.Finite.of_surjective (Ideal.Quotient.mkₐ S J).toLinearMap (Ideal.Quotient.mkₐ_surjective S J)
   have hsurj : Function.Surjective ι := by
     set N : Submodule S (AdjoinRoot f ⧸ J) := LinearMap.range (Algebra.linearMap S (AdjoinRoot f ⧸ J)) with hN

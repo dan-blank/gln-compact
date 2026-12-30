@@ -1,12 +1,8 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawKernel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Flatness.KrullMiracleFlatness
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.StalkRegular
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.QuasiFinite.KrullFiniteFibreStalkDimension
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Dimension.KrullStalkDimensionFiniteEndomorphism
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.AbelianSchemes.JacobianIntegralOverField
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_flat_schemeNsmul_of_isFinite_of_field
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
@@ -20,20 +16,20 @@ theorem solution
     (L : RelativeGroupLaw k f) (hJ : AbelianSchemePropertyBundle k f)
     (n : ℕ) (hn : 0 < n) (hfin : IsFinite (L.schemeNsmul n)) :
     Flat (L.schemeNsmul n) := by
-  haveI := hJ.smooth
-  haveI : LocallyOfFiniteType f := inferInstance
-  haveI : IsLocallyNoetherian (Spec (CommRingCat.of k)) := inferInstance
-  haveI hnoeth : IsLocallyNoetherian J := LocallyOfFiniteType.isLocallyNoetherian f
-  haveI hint : IsIntegral J := hJ.isIntegral_of_field
+  have := hJ.smooth
+  have : LocallyOfFiniteType f := inferInstance
+  have : IsLocallyNoetherian (Spec (CommRingCat.of k)) := inferInstance
+  have hnoeth : IsLocallyNoetherian J := LocallyOfFiniteType.isLocallyNoetherian f
+  have hint : IsIntegral J := hJ.isIntegral_of_field
   rw [AlgebraicGeometry.Flat.iff_flat_stalkMap]
   intro x
   algebraize [((L.schemeNsmul n).stalkMap x).hom]
-  haveI : IsRegularLocalRing (J.presheaf.stalk x) :=
+  have : IsRegularLocalRing (J.presheaf.stalk x) :=
     AlgebraicGeometry.Smooth.isRegularLocalRing_stalk (f := f) x
-  haveI : IsRegularLocalRing (J.presheaf.stalk ((L.schemeNsmul n).base x)) :=
+  have : IsRegularLocalRing (J.presheaf.stalk ((L.schemeNsmul n).base x)) :=
     AlgebraicGeometry.Smooth.isRegularLocalRing_stalk (f := f) ((L.schemeNsmul n).base x)
-  haveI : IsNoetherianRing (J.presheaf.stalk x) := inferInstance
-  haveI : IsLocalHom (algebraMap
+  have : IsNoetherianRing (J.presheaf.stalk x) := inferInstance
+  have : IsLocalHom (algebraMap
       ↑(J.presheaf.stalk ((L.schemeNsmul n).base x)) ↑(J.presheaf.stalk x)) :=
     inferInstanceAs (IsLocalHom ((L.schemeNsmul n).stalkMap x).hom)
 

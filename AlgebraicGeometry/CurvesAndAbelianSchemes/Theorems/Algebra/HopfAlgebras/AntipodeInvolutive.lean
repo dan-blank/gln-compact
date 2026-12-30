@@ -38,7 +38,7 @@ private theorem sum_antipode_antipode_mul_antipode' {a : A} {ι𝓡 : Type*} (�
   calc ∑ i ∈ 𝓡.index, antipode R (antipode R (𝓡.left i)) * antipode R (𝓡.right i)
       = ∑ i ∈ 𝓡.index, antipode R (antipode R (𝓡.left i) * 𝓡.right i) := by
         refine Finset.sum_congr rfl fun i _ => ?_
-        rw [antipode_mul (antipode R (𝓡.left i)) (𝓡.right i)]
+        rw [antipode_mul_antidistrib (antipode R (𝓡.left i)) (𝓡.right i)]
         exact mul_comm _ _
     _ = antipode R (∑ i ∈ 𝓡.index, antipode R (𝓡.left i) * 𝓡.right i) := by
         rw [map_sum]

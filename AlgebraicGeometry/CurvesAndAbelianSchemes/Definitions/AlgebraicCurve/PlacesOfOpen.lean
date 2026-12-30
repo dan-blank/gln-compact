@@ -1,5 +1,4 @@
 import Mathlib.AlgebraicGeometry.FunctionField
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.DivisorClassGroup
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.CurveModel
 
 set_option autoImplicit false
@@ -36,7 +35,7 @@ theorem placesOf_mono {U V : C.Opens} (h : U ≤ V) :
 theorem placesOf_sup (U V : C.Opens) :
     letI := (baseToFunctionField c).toAlgebra
     placesOf c (U ⊔ V) = placesOf c U ∪ placesOf c V := by
-  letI := (baseToFunctionField c).toAlgebra
+  let := (baseToFunctionField c).toAlgebra
   apply Set.Subset.antisymm
   · rintro v ⟨x, hxUV, hx, hv⟩
     rcases (show x ∈ (U : Set C) ∪ (V : Set C) from hxUV) with h | h
@@ -49,7 +48,7 @@ theorem placesOf_sup (U V : C.Opens) :
 theorem placesOf_bot :
     letI := (baseToFunctionField c).toAlgebra
     placesOf c (⊥ : C.Opens) = ∅ := by
-  letI := (baseToFunctionField c).toAlgebra
+  let := (baseToFunctionField c).toAlgebra
   ext v
   simp only [Set.mem_empty_iff_false, iff_false]
   rintro ⟨x, hx, -, -⟩

@@ -1,12 +1,8 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.FramedPolarisedAbelianScheme
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Basic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.HilbertFunctor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.FramedPolarised.PullbackExists
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.FramedPolarised.GeometricFibreHilbertFunction
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.ModuliSpaces.HilbertFunctor.IdealOfClosedSubscheme
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.ModuliSpaces.HilbertFunctor.PointOfTruncatedIdeal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.ModuliSpaces.HilbertFunctor.GeometricFibreSections
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_FramedPolarisedAbelianScheme_isEmpty_of_not_exists_hilbertPolynomial
 attribute [-instance] AlgebraicGeometry.OModulePresheaf.isScalarTower AlgebraicGeometry.Scheme.OrderedAffineCover.instLinearOrder AlgebraicGeometry.OModulePresheaf.module AlgebraicGeometry.Scheme.OrderedAffineCover.instFintype AlgebraicGeometry.Scheme.OrderedAffineCover.instFintypeIdx AlgebraicGeometry.OModulePresheaf.addCommGroup AlgebraicGeometry.Scheme.OrderedAffineCover.instDecidableEqIdx AlgebraicGeometry.OModulePresheaf.moduleSections TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free IsDirectLimit.Module.instDirectLimitCoeLinearMapIdOfOfNonempty AlgebraicGeometry.SubalgebraStages.compactSpace_pullback AlgebraicGeometry.SubalgebraStages.quasiSeparatedSpace_pullback AlgebraicGeometry.SubalgebraStages.compactSpace_obj AlgebraicGeometry.SubalgebraStages.quasiSeparatedSpace_obj AlgebraicGeometry.SubalgebraStages.quasiCompact_snd
@@ -57,14 +53,14 @@ theorem solution
   refine ⟨fun X => absurd ?_ hP⟩
 
   obtain ⟨𝔪, h𝔪⟩ := Ideal.exists_maximal R
-  letI : Field (R ⧸ 𝔪) := Ideal.Quotient.field 𝔪
+  let : Field (R ⧸ 𝔪) := Ideal.Quotient.field 𝔪
   let k : Type := AlgebraicClosure (R ⧸ 𝔪)
-  letI : Algebra R k := ((algebraMap (R ⧸ 𝔪) k).comp (Ideal.Quotient.mk 𝔪)).toAlgebra
+  let : Algebra R k := ((algebraMap (R ⧸ 𝔪) k).comp (Ideal.Quotient.mk 𝔪)).toAlgebra
 
   obtain ⟨X', gA, hg, -, -, -, hframe⟩ :=
     AlgebraicGeometry.FramedPolarisedAbelianScheme.exists_framedPolarised_isPullback (algebraMap R k) X
 
-  haveI hι : IsClosedImmersion X'.frame.toProj := X'.frame_isClosedImmersion
+  have hι : IsClosedImmersion X'.frame.toProj := X'.frame_isClosedImmersion
   obtain ⟨I, hIhom, hIchar, P₀, D₀, hP₀⟩ :=
     AlgebraicGeometry.HilbertFunctor.exists_ideal_forall_mem_iff_app_awayToSection_eq_zero_and_polynomial N k X'.A X'.frame.toProj hι
 
@@ -94,10 +90,10 @@ theorem solution
 
   have e4 : AlgebraicGeometry.HilbertFunctor.hilbertFunctionOf N P₀ D₀ d = Module.finrank k (AlgebraicGeometry.HilbertFunctor.piece I d) := by
     unfold AlgebraicGeometry.HilbertFunctor.hilbertFunctionOf
-    rw [if_neg (not_lt.mpr hD₀'), ← e3, Int.floor_natCast, Int.toNat_natCast]
+    rw [ite_eq_right (not_lt.mpr hD₀'), ← e3, Int.floor_natCast, Int.toNat_natCast]
   rw [← e4, ← e1, e2]
   push_cast
-  simp [Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_pow, Polynomial.eval_X]
+  simp [Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.eval_X]
 end S_AlgebraicGeometry_FramedPolarisedAbelianScheme_isEmpty_of_not_exists_hilbertPolynomial
 end FermatProofs
 end

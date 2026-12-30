@@ -1,9 +1,6 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.OrderedAffineCover
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.CoverComap
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Hom
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Morphisms.PullbackAffineSectionsTensor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_OrderedAffineCover_exists_ringEquiv_tensor_sections_baseChange_inter
 
@@ -18,7 +15,7 @@ namespace ChartFibre
 theorem isAffineHom_diagonal_of_isSeparated {R : Type u} [CommRing R] {X : Scheme.{u}}
     (π : X ⟶ Spec (CommRingCat.of R)) [IsSeparated π] : IsAffineHom (pullback.diagonal (terminal.from X)) := by
   have h : terminal.from X = π ≫ terminal.from _ := terminal.hom_ext _ _
-  haveI : IsSeparated (terminal.from X) := by rw [h]; infer_instance
+  have : IsSeparated (terminal.from X) := by rw [h]; infer_instance
   infer_instance
 
 noncomputable def eA (R A : Type u) [CommRing R] [CommRing A] [Algebra R A] :
@@ -54,16 +51,16 @@ theorem solution
             (((pullback.fst π (specMap R A)).app (𝒰.inter s)).hom x)) ∧
       (∀ a : A, σ (a ⊗ₜ[R] (1 : Γ(X, 𝒰.inter s))) = algebraMap A Γ(pullback π (specMap R A), (𝒰.baseChange π A).inter s) a) := by
   classical
-  letI iU := algebraOfHom π (𝒰.inter s)
-  letI iW := algebraOfHom (pullback.snd π (specMap R A)) ((𝒰.baseChange π A).inter s)
-  letI iT := algebraOfHom (specMap R A) ⊤
+  let iU := algebraOfHom π (𝒰.inter s)
+  let iW := algebraOfHom (pullback.snd π (specMap R A)) ((𝒰.baseChange π A).inter s)
+  let iT := algebraOfHom (specMap R A) ⊤
 
-  haveI := isAffineHom_diagonal_of_isSeparated π
+  have := isAffineHom_diagonal_of_isSeparated π
   have hU : IsAffineOpen (𝒰.inter s) := IsAffineOpen.iInf fun j => 𝒰.isAffineOpen (s.1 j)
 
   set p := pullback.fst π (specMap R A) with hp
   set p₂ := pullback.snd π (specMap R A) with hp₂
-  letI iW' := algebraOfHom (p ≫ π) (p ⁻¹ᵁ 𝒰.inter s ⊓ p₂ ⁻¹ᵁ ⊤)
+  let iW' := algebraOfHom (p ≫ π) (p ⁻¹ᵁ 𝒰.inter s ⊓ p₂ ⁻¹ᵁ ⊤)
   obtain ⟨hW', e, he⟩ :=
     AlgebraicGeometry.Scheme.Pullback.isAffineOpen_and_exists_algEquiv_tensor_sections_fst_preimage_inf_snd_preimage
       π (specMap R A) (𝒰.inter s) hU ⊤ (isAffineOpen_top _)

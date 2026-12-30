@@ -23,7 +23,7 @@ theorem solution
     · subst hij
       rw [fst_eq_snd_of_mono_eq]
     ·
-      haveI : IsEmpty ↥(pullback (𝒰.f i) (𝒰.f j)) := by
+      have : IsEmpty ↥(pullback (𝒰.f i) (𝒰.f j)) := by
         refine ⟨fun x => ?_⟩
         have hx : (pullback.fst (𝒰.f i) (𝒰.f j)).base x ∈ Set.range (pullback.fst (𝒰.f i) (𝒰.f j)).base := ⟨x, rfl⟩
         rw [Scheme.Pullback.range_fst] at hx

@@ -1,8 +1,4 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Algebra.DirectLimit
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Schemes.SubalgebraStages
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Morphisms.SubalgebraStagesLimit
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.NoetherianApproximation.DescendMorphism
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.NoetherianApproximation.DescendMorphismEquality
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Subalgebras.FinitelyGeneratedRestrictScalars
@@ -63,9 +59,9 @@ theorem solution
 
   obtain ⟨i, hi⟩ := exists_subset_range_of_finite f hR (s := P.coeffs) Algebra.Presentation.finite_coeffs
 
-  letI : Algebra (G i) A := ((algebraMap R A).comp (algebraMap (G i) R)).toAlgebra
-  haveI : IsScalarTower (G i) R A := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  haveI : P.HasCoeffs (G i) := ⟨hi⟩
+  let : Algebra (G i) A := ((algebraMap R A).comp (algebraMap (G i) R)).toAlgebra
+  have : IsScalarTower (G i) R A := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  have : P.HasCoeffs (G i) := ⟨hi⟩
   exact ⟨i, P.ModelOfHasCoeffs (G i), inferInstance, inferInstance, inferInstance,
     ⟨P.tensorModelOfHasCoeffsEquiv (G i)⟩⟩
 end S_Algebra_exists_finitePresentation_tensorProduct_algEquiv_of_isDirectLimit
@@ -165,7 +161,7 @@ theorem m1_main
     apply Finset.mem_coe.mpr
     apply Finset.mem_union_right
     exact Finset.mem_image_of_mem _ hx
-  haveI : Nonempty (Idx (A₀ := A₀) (R := R) s) :=
+  have : Nonempty (Idx (A₀ := A₀) (R := R) s) :=
     ⟨⟨Algebra.adjoin A₀ (↑t₀ : Set A), Subalgebra.fg_adjoin_finset t₀,
       fun x hx => Algebra.subset_adjoin (Finset.mem_coe.mpr (Finset.mem_union_left _ hx)), hrange⟩⟩
 
@@ -176,8 +172,8 @@ theorem m1_main
       (HasRingHomProperty.iff_of_isAffine (P := @LocallyOfFinitePresentation)).mp inferInstance
     exact RingHom.finitePresentation_respectsIso.2 g.appTop.hom
       (Scheme.ΓSpecIso (CommRingCat.of A)).symm.commRingCatIsoToRingEquiv h1
-  letI algB : Algebra A B := φ.toAlgebra
-  haveI : Algebra.FinitePresentation A B := hφ
+  let algB : Algebra A B := φ.toAlgebra
+  have : Algebra.FinitePresentation A B := hφ
   have hg : g = X.isoSpec.hom ≫ Spec.map (CommRingCat.ofHom φ) := by
     have h1 := Scheme.isoSpec_hom_naturality g
     rw [Scheme.isoSpec_Spec_hom] at h1
@@ -282,8 +278,8 @@ theorem solution
           q ⁻¹ᵁ W₀ = W := by
   classical
   let ι : Type u := {T : Subalgebra A₀ A // T.FG ∧ (↑s : Set A) ⊆ T}
-  haveI : Nonempty ι := ⟨⟨Algebra.adjoin A₀ ↑s, Subalgebra.fg_adjoin_finset s, Algebra.subset_adjoin⟩⟩
-  haveI : IsDirected ι (· ≤ ·) := ⟨fun T₁ T₂ =>
+  have : Nonempty ι := ⟨⟨Algebra.adjoin A₀ ↑s, Subalgebra.fg_adjoin_finset s, Algebra.subset_adjoin⟩⟩
+  have : IsDirected ι (· ≤ ·) := ⟨fun T₁ T₂ =>
     ⟨⟨T₁.1 ⊔ T₂.1, T₁.2.1.sup T₂.2.1, T₁.2.2.trans (SetLike.coe_subset_coe.mpr le_sup_left)⟩,
       (le_sup_left : T₁.1 ≤ T₁.1 ⊔ T₂.1), (le_sup_right : T₂.1 ≤ T₁.1 ⊔ T₂.1)⟩⟩
   let S : ι →o Subalgebra A₀ A := ⟨fun T => T.1, fun _ _ h => h⟩
@@ -674,7 +670,6 @@ theorem cover (x : ↥(X₀ ia ib)) :
   · left
     refine ⟨ia.base y, ?_⟩
     rw [← Scheme.Hom.comp_apply]
-    change (ia ≫ iU ia ib).base y = x
     rw [left_comp_gluingInclusion_eq]; exact hy
   · right; exact ⟨y, hy⟩
   · left; exact ⟨y, hy⟩
@@ -700,7 +695,6 @@ theorem preimage_inr_opensRange_inl : iV ia ib ⁻¹ᵁ (iU ia ib).opensRange = 
     · exact nomatch fj
   · rintro ⟨w, rfl⟩
     refine ⟨ia.base w, ?_⟩
-    change (iU ia ib).base (ia.base w) = (iV ia ib).base (ib.base w)
     rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, gluingInclusions_comm]
 
 theorem isPullback_charts : IsPullback ia ib (iU ia ib) (iV ia ib) :=
@@ -725,9 +719,9 @@ theorem lfp : LocallyOfFinitePresentation (f₀ u₀ v₀ ia ib hab) := by
     rw [leftInclusion_comp_gluedStructureMap]; infer_instance
 
 theorem qc : QuasiCompact (f₀ u₀ v₀ ia ib hab) := by
-  haveI : CompactSpace ↥U₀ := QuasiCompact.compactSpace_of_compactSpace u₀
-  haveI : CompactSpace ↥V₀ := QuasiCompact.compactSpace_of_compactSpace v₀
-  haveI : CompactSpace ↥(X₀ ia ib) := by
+  have : CompactSpace ↥U₀ := QuasiCompact.compactSpace_of_compactSpace u₀
+  have : CompactSpace ↥V₀ := QuasiCompact.compactSpace_of_compactSpace v₀
+  have : CompactSpace ↥(X₀ ia ib) := by
     constructor
     rw [← range_union ia ib]
     exact (isCompact_range (iU ia ib).base.hom.continuous).union
@@ -746,13 +740,13 @@ noncomputable abbrev δ {P Q : Scheme.{u}} (jP : P ⟶ Y') (jQ : Q ⟶ Y') :
 
 theorem quasiCompact_δ_self {P : Scheme.{u}} (j : P ⟶ Y') [Mono j] [QuasiSeparated (j ≫ f')] :
     QuasiCompact (δ f' j j) := by
-  haveI : IsIso (pullback.diagonal j) := inferInstance
+  have : IsIso (pullback.diagonal j) := inferInstance
   have h : δ f' j j = inv (pullback.diagonal j) ≫ pullback.diagonal (j ≫ f') := by
     rw [IsIso.eq_inv_comp]
     apply pullback.hom_ext
-    · simp only [δ, Category.assoc, pullback.lift_fst, pullback.diagonal_fst, pullback.diagonal_fst_assoc,
+    · simp only [δ, Category.assoc, pullback.lift_fst, pullback.diagonal_fst,
         Category.comp_id]
-    · simp only [δ, Category.assoc, pullback.lift_snd, pullback.diagonal_snd, pullback.diagonal_snd_assoc,
+    · simp only [δ, Category.assoc, pullback.lift_snd, pullback.diagonal_snd,
         Category.comp_id]
   rw [h]; infer_instance
 
@@ -776,9 +770,9 @@ theorem quasiCompact_δ_symm {P Q : Scheme.{u}} (jA : P ⟶ Y') (jB : Q ⟶ Y')
   have h : δ f' jB jA = (pullbackSymmetry jB jA).hom ≫ δ f' jA jB ≫ (pullbackSymmetry (jA ≫ f') (jB ≫ f')).hom := by
     apply pullback.hom_ext
     · simp only [δ, Category.assoc, pullback.lift_fst, pullback.lift_snd, Category.comp_id,
-        pullbackSymmetry_hom_comp_fst, pullbackSymmetry_hom_comp_snd, pullbackSymmetry_hom_comp_snd_assoc]
+        pullbackSymmetry_hom_comp_fst, pullbackSymmetry_hom_comp_snd]
     · simp only [δ, Category.assoc, pullback.lift_fst, pullback.lift_snd, Category.comp_id,
-        pullbackSymmetry_hom_comp_fst, pullbackSymmetry_hom_comp_snd, pullbackSymmetry_hom_comp_fst_assoc]
+        pullbackSymmetry_hom_comp_fst, pullbackSymmetry_hom_comp_snd]
   rw [h]; infer_instance
 
 theorem quasiSeparated_glue {P Q U : Scheme.{u}}
@@ -809,7 +803,7 @@ theorem quasiSeparated_glue {P Q U : Scheme.{u}}
     cases s <;> cases t
     · show QuasiCompact (δ f' jB jB); exact quasiCompact_δ_self f' jB
     · show QuasiCompact (δ f' jB jA)
-      haveI := quasiCompact_δ_of_isPullback f' jA jB uA uB hsq hΓ
+      have := quasiCompact_δ_of_isPullback f' jA jB uA uB hsq hΓ
       exact quasiCompact_δ_symm f' jA jB
     · show QuasiCompact (δ f' jA jB); exact quasiCompact_δ_of_isPullback f' jA jB uA uB hsq hΓ
     · show QuasiCompact (δ f' jA jA); exact quasiCompact_δ_self f' jA
@@ -828,14 +822,14 @@ variable [QuasiCompact u₀] [QuasiSeparated u₀] [LocallyOfFinitePresentation 
   [QuasiCompact v₀] [QuasiSeparated v₀] [LocallyOfFinitePresentation v₀] [QuasiCompact (ia ≫ u₀)]
 
 theorem qs : QuasiSeparated (f₀ u₀ v₀ ia ib hab) := by
-  haveI hU : QuasiSeparated (iU ia ib ≫ f₀ u₀ v₀ ia ib hab) := by rw [leftInclusion_comp_gluedStructureMap]; infer_instance
-  haveI hV : QuasiSeparated (iV ia ib ≫ f₀ u₀ v₀ ia ib hab) := by rw [rightInclusion_comp_gluedStructureMap]; infer_instance
+  have hU : QuasiSeparated (iU ia ib ≫ f₀ u₀ v₀ ia ib hab) := by rw [leftInclusion_comp_gluedStructureMap]; infer_instance
+  have hV : QuasiSeparated (iV ia ib ≫ f₀ u₀ v₀ ia ib hab) := by rw [rightInclusion_comp_gluedStructureMap]; infer_instance
   apply QuasiSeparatedGluing.quasiSeparated_glue (f₀ u₀ v₀ ia ib hab) (iU ia ib) (iV ia ib) (range_union ia ib)
     ia ib (isPullback_charts ia ib)
 
-  haveI : QuasiSeparated (pullback.fst (iU ia ib ≫ f₀ u₀ v₀ ia ib hab) (iV ia ib ≫ f₀ u₀ v₀ ia ib hab) ≫
+  have : QuasiSeparated (pullback.fst (iU ia ib ≫ f₀ u₀ v₀ ia ib hab) (iV ia ib ≫ f₀ u₀ v₀ ia ib hab) ≫
       (iU ia ib ≫ f₀ u₀ v₀ ia ib hab)) := inferInstance
-  haveI : QuasiCompact (pullback.lift ia ib
+  have : QuasiCompact (pullback.lift ia ib
       (by rw [← Category.assoc, (isPullback_charts ia ib).w, Category.assoc]) ≫
       pullback.fst (iU ia ib ≫ f₀ u₀ v₀ ia ib hab) (iV ia ib ≫ f₀ u₀ v₀ ia ib hab) ≫
       (iU ia ib ≫ f₀ u₀ v₀ ia ib hab)) := by
@@ -1189,9 +1183,9 @@ theorem map_π_preimage (W₀ : M.X₀.Opens) :
 theorem isCompact_fst_preimage (W₀ : M.X₀.Opens) (hc : IsCompact (W₀ : Set ↥M.X₀)) :
     IsCompact (((pullback.fst M.f₀ (Spec.map (CommRingCat.ofHom φ))) ⁻¹ᵁ W₀ : (M.map B' φ hφ).X₀.Opens) :
       Set ↥(M.map B' φ hφ).X₀) := by
-  haveI : QuasiCompact (Spec.map (CommRingCat.ofHom φ)) :=
+  have : QuasiCompact (Spec.map (CommRingCat.ofHom φ)) :=
     (HasAffineProperty.iff_of_isAffine (P := @QuasiCompact)).mpr (inferInstance : CompactSpace _)
-  haveI : QuasiCompact (pullback.fst M.f₀ (Spec.map (CommRingCat.ofHom φ))) :=
+  have : QuasiCompact (pullback.fst M.f₀ (Spec.map (CommRingCat.ofHom φ))) :=
     MorphismProperty.pullback_fst _ _ ‹_›
   exact QuasiCompact.isCompact_preimage _ W₀.2 hc
 
@@ -1217,7 +1211,7 @@ noncomputable def restrictOpen : Model B gW where
   π := IsOpenImmersion.lift W₀.ι (k ≫ M.π) (M.range_subset W₀ k h)
   lfp := inferInstance
   qc := by
-    haveI : CompactSpace ↥W₀ := isCompact_iff_compactSpace.mp hc
+    have : CompactSpace ↥W₀ := isCompact_iff_compactSpace.mp hc
     exact (HasAffineProperty.iff_of_isAffine (P := @QuasiCompact)).mpr ‹_›
   qs := inferInstance
   sq := by
@@ -1360,7 +1354,7 @@ theorem solution
           LocallyOfFinitePresentation f₀ ∧ QuasiCompact f₀ ∧ QuasiSeparated f₀ ∧
           IsPullback π g f₀ (Spec.map (CommRingCat.ofHom (algebraMap ↥T A))) := by
   classical
-  haveI : QuasiSeparatedSpace ↥X := (HasAffineProperty.iff_of_isAffine (P := @QuasiSeparated) (f := g)).mp inferInstance
+  have : QuasiSeparatedSpace ↥X := (HasAffineProperty.iff_of_isAffine (P := @QuasiSeparated) (f := g)).mp inferInstance
 
   obtain ⟨T₁, hT₁, hSS₁, hR₁, X₁, f₁, π₁, l₁, c₁, s₁, sq₁⟩ := hU SS
   obtain ⟨t₁, ht₁⟩ := hT₁
@@ -1431,7 +1425,7 @@ theorem solution
   have hab : incU ≫ MU₅.f₀ = (e₀.hom ≫ incV) ≫ MV₅.f₀ := by
     rw [Category.assoc, e1, e2]
     exact he₀f.symm
-  haveI : QuasiCompact (incU ≫ MU₅.f₀) := by rw [e1]; exact MWU₅.qc
+  have : QuasiCompact (incU ≫ MU₅.f₀) := by rw [e1]; exact MWU₅.qc
   have hcov : Set.range U.ι.base ∪ Set.range V.ι.base = Set.univ := by
     rw [Scheme.Opens.range_ι, Scheme.Opens.range_ι, ← TopologicalSpace.Opens.coe_sup, hUV]; rfl
   have hWU₅ : IsPullback kU MWU₅.π MU₅.π incU := MU₄.sq_inc W₀U₄ hW₀U₄ kU hkU gW rfl ↥T₅' _ _
@@ -1529,8 +1523,8 @@ theorem hasModels_of_sup {Z : Scheme.{u}} (gZ : Z ⟶ Spec (CommRingCat.of A))
 theorem isCompact_preimage_ι {X : Scheme.{u}} {S V : X.Opens} (hSV : S ≤ V)
     (hS : IsCompact (S : Set X)) :
     IsCompact ((V.ι ⁻¹ᵁ S : V.toScheme.Opens) : Set V) := by
-  haveI : CompactSpace S := isCompact_iff_compactSpace.mp hS
-  haveI : CompactSpace ↥(V.ι ⁻¹ᵁ S) :=
+  have : CompactSpace S := isCompact_iff_compactSpace.mp hS
+  have : CompactSpace ↥(V.ι ⁻¹ᵁ S) :=
     QuasiCompact.compactSpace_of_compactSpace (Scheme.Opens.isoOfLE hSV).hom
   exact isCompact_iff_compactSpace.mpr ‹_›
 
@@ -1539,15 +1533,15 @@ theorem main {X : Scheme.{u}} (g : X ⟶ Spec (CommRingCat.of A)) [QuasiCompact 
   have key : ∀ S : X.Opens, IsCompact (S : Set X) → HasModels A₀ (S.ι ≫ g) := by
     intro S hS
     refine compact_open_induction_on (P := fun S : X.Opens => HasModels A₀ (S.ι ≫ g)) S hS ?_ ?_
-    · haveI : IsAffine ((⊥ : X.Opens) : Scheme.{u}) := isAffineOpen_bot X
+    · have : IsAffine ((⊥ : X.Opens) : Scheme.{u}) := isAffineOpen_bot X
       exact hasModels_of_isAffine _
     · intro S hS U hPS
       have hS' : IsCompact (S : Set X) := hS
       have hPS' : HasModels A₀ (S.ι ≫ g) := hPS
       show HasModels A₀ ((S ⊔ ↑U).ι ≫ g)
-      haveI : CompactSpace ↥((S ⊔ ↑U : X.Opens) : Scheme.{u}) :=
+      have : CompactSpace ↥((S ⊔ ↑U : X.Opens) : Scheme.{u}) :=
         isCompact_iff_compactSpace.mp (hS'.union U.2.isCompact)
-      haveI : IsAffine ((U : X.Opens) : Scheme.{u}) := U.2
+      have : IsAffine ((U : X.Opens) : Scheme.{u}) := U.2
       refine hasModels_of_sup ((S ⊔ ↑U).ι ≫ g) ((S ⊔ ↑U).ι ⁻¹ᵁ S) ((S ⊔ ↑U).ι ⁻¹ᵁ ↑U)
         (by rw [← Scheme.Hom.preimage_sup, Scheme.Opens.ι_preimage_self])
         (isCompact_preimage_ι le_sup_left hS') (isCompact_preimage_ι le_sup_right U.2.isCompact)
@@ -1557,7 +1551,7 @@ theorem main {X : Scheme.{u}} (g : X ⟶ Spec (CommRingCat.of A)) [QuasiCompact 
       · exact hasModels_of_iso (hasModels_of_isAffine ((U : X.Opens).ι ≫ g))
           (Scheme.Opens.isoOfLE (le_sup_right : (U : X.Opens) ≤ S ⊔ ↑U))
           (by rw [← Category.assoc, Scheme.Opens.isoOfLE_hom_ι, Category.assoc])
-  haveI : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace g
+  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace g
   have htop : HasModels A₀ ((⊤ : X.Opens).ι ≫ g) :=
     key ⊤ (by rw [TopologicalSpace.Opens.coe_top]; exact isCompact_univ)
   exact hasModels_of_iso htop X.topIso.symm

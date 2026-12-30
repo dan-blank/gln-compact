@@ -63,7 +63,7 @@ theorem homogeneousComponent_finsuppProd_pow [DecidableEq σ] {c : σ → MvPowe
       by_cases hd : d = 0
       · subst hd
         simp
-      · rw [if_neg (fun hcon => hd ((Finsupp.degree_eq_zero_iff d).mp hcon)), if_neg hd]
+      · rw [ite_eq_right (fun hcon => hd ((Finsupp.degree_eq_zero_iff d).mp hcon)), ite_eq_right hd]
     · have he0 : e ≠ 0 := by
         intro hcon
         subst hcon
@@ -104,14 +104,14 @@ theorem homogeneousComponent_finsuppProd_pow [DecidableEq σ] {c : σ → MvPowe
             have hmem : d ∈ {d' : σ →₀ ℕ | d'.degree = 1} := hd
             rw [← Finsupp.range_single_one] at hmem
             exact hmem
-          rw [if_pos hd, hc1 j a]
+          rw [ite_eq_left hd, hc1 j a]
           by_cases hja : j = a
           · subst hja
             simp
-          · rw [if_neg hja, if_neg]
+          · rw [ite_eq_right hja, ite_eq_right]
             intro hcon
             exact hja (Finsupp.single_left_injective one_ne_zero hcon).symm
-        · rw [if_neg hd, if_neg]
+        · rw [ite_eq_right hd, ite_eq_right]
           intro hcon
           subst hcon
           exact hd (Finsupp.degree_single j 1)
@@ -125,7 +125,7 @@ theorem coeff_finsuppProd_pow_of_degree_eq [DecidableEq σ] {c : σ → MvPowerS
     coeff d (e.prod fun j n => (c j) ^ n) = if d = e then 1 else 0 := by
   classical
   have h1 := congrArg (coeff d) (homogeneousComponent_finsuppProd_pow hc0 hc1 e)
-  rwa [coeff_homogeneousComponent, if_pos hde, coeff_monomial] at h1
+  rwa [coeff_homogeneousComponent, ite_eq_left hde, coeff_monomial] at h1
 
 theorem eq_zero_of_subst_eq_zero [Finite σ] [DecidableEq σ] {c : σ → MvPowerSeries σ R}
     (hc0 : ∀ j, (c j).constantCoeff = 0)
@@ -141,12 +141,12 @@ theorem eq_zero_of_subst_eq_zero [Finite σ] [DecidableEq σ] {c : σ → MvPowe
       have h0 : coeff d (subst c p) = 0 := by rw [hp, map_zero]
       rw [coeff_subst hsc] at h0
       rw [finsum_eq_single _ d (fun e hne => ?_)] at h0
-      · rwa [coeff_finsuppProd_pow_of_degree_eq hc0 hc1 rfl, if_pos rfl, smul_eq_mul,
+      · rwa [coeff_finsuppProd_pow_of_degree_eq hc0 hc1 rfl, ite_eq_left rfl, smul_eq_mul,
           mul_one] at h0
       · rcases lt_trichotomy e.degree n with hlt | heq | hgt
         · rw [IH e.degree hlt e rfl, zero_smul]
         · rw [coeff_finsuppProd_pow_of_degree_eq hc0 hc1 (by rw [hd, heq]),
-            if_neg (fun hcon => hne hcon.symm), smul_zero]
+            ite_eq_right (fun hcon => hne hcon.symm), smul_zero]
         · have horder : ((Finsupp.degree d : ℕ) : ℕ∞)
               < (e.prod fun s' n' => (c s') ^ n').order := by
             refine lt_of_lt_of_le ?_ (le_order_finsuppProd_pow hc0 e)
@@ -192,7 +192,7 @@ theorem coeff_single_subst {σ' : Type*} [Fintype σ'] {c : σ' → MvPowerSerie
     · have he0 : e = 0 := (Finsupp.degree_eq_zero_iff e).mp (by omega)
       subst he0
       rw [Finsupp.prod_zero_index, coeff_one,
-        if_neg (Finsupp.single_ne_zero.mpr one_ne_zero), smul_zero]
+        ite_eq_right (Finsupp.single_ne_zero.mpr one_ne_zero), smul_zero]
     · obtain ⟨a, rfl⟩ : ∃ a, Finsupp.single a 1 = e := by
         have hmem' : e ∈ {d' : σ' →₀ ℕ | d'.degree = 1} := heq
         rw [← Finsupp.range_single_one] at hmem'
@@ -227,8 +227,8 @@ theorem linearPart_X :
   by_cases hij : i = j
   · subst hij
     simp
-  · rw [if_neg (fun hcon => hij (Finsupp.single_left_injective one_ne_zero hcon).symm),
-      if_neg hij]
+  · rw [ite_eq_right (fun hcon => hij (Finsupp.single_left_injective one_ne_zero hcon).symm),
+      ite_eq_right hij]
 
 theorem linearPart_subst {m n : ℕ} {b : Fin m → MvPowerSeries (Fin n) R}
     (hb : ∀ s, (b s).constantCoeff = 0) (a : Fin h → MvPowerSeries (Fin m) R) :

@@ -3,12 +3,6 @@ import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 import Mathlib.CategoryTheory.Adjunction.Unique
 import Mathlib.CategoryTheory.Yoneda
 import Mathlib.Tactic.CategoryTheory.Monoidal.Basic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.PresheafInternalHom
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.CategoryTheory.PresheavesOfModules.LocalIsomorphismsMonoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.Monoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.ExistsInverse
 section
 namespace FermatProofs.S_CategoryTheory_MonoidalClosed_isIso_ev_app_and_isIso_curry_braiding_ev_of_tensor_iso_unit
@@ -80,7 +74,7 @@ theorem isIso_ev_app {M N : C} (e : M ⊗ N ≅ 𝟙_ C) (X : C) : IsIso ((ihom.
         (tensorLeftAdj e).counit.app X := by
     rw [h]; rfl
   rw [h']
-  haveI h1 : IsIso (((ihom.adjunction M).rightAdjointUniq (tensorLeftAdj e)).hom.app X) := inferInstance
+  have h1 : IsIso (((ihom.adjunction M).rightAdjointUniq (tensorLeftAdj e)).hom.app X) := inferInstance
   have h2 : IsIso ((tensorLeft M).map (((ihom.adjunction M).rightAdjointUniq (tensorLeftAdj e)).hom.app X)) :=
     Functor.map_isIso _ _
   exact IsIso.comp_isIso' h2 (isIso_tensorLeftAdj_counit_app e X)

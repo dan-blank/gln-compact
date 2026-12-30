@@ -1,11 +1,7 @@
 import Mathlib.AlgebraicGeometry.Morphisms.Separated
 import Mathlib.LinearAlgebra.Quotient.Basic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.OrderedAffineCover
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.QuasicoherentExactness
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.OfModules
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Hom
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.DifferentialSquareZero
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.HomologicalAlgebra.ModuleComplexes.QuasiIsoOfAcyclicKernel
 section
@@ -93,9 +89,9 @@ def restrictOpen : OModulePresheaf (U.ι ≫ π) where
   module W := inferInstance
   moduleSections W := Module.compHom (F.obj (U.ι ''ᵁ W)) (U.ι.appIso W).inv.hom
   isScalarTower W := by
-    letI : Module Γ(↑U, W) (F.obj (U.ι ''ᵁ W)) := Module.compHom (F.obj (U.ι ''ᵁ W)) (U.ι.appIso W).inv.hom
-    letI := Scheme.TwoAffineOpenCover.algebraOfHom (U.ι ≫ π) W
-    letI := Scheme.TwoAffineOpenCover.algebraOfHom π (U.ι ''ᵁ W)
+    let : Module Γ(↑U, W) (F.obj (U.ι ''ᵁ W)) := Module.compHom (F.obj (U.ι ''ᵁ W)) (U.ι.appIso W).inv.hom
+    let := Scheme.TwoAffineOpenCover.algebraOfHom (U.ι ≫ π) W
+    let := Scheme.TwoAffineOpenCover.algebraOfHom π (U.ι ''ᵁ W)
     refine IsScalarTower.of_algebraMap_smul fun r x => ?_
     show (U.ι.appIso W).inv.hom (algebraMap R Γ(↑U, W) r) • x = r • x
     rw [appIso_inv_algebraMap, algebraMap_smul]
@@ -210,8 +206,8 @@ variable {R : Type u} [CommRing R] {V : Scheme.{u}} (π : V ⟶ Spec (.of R)) [I
 include hUa in
 theorem subsingleton_HSucc_restrictOpen (hF : F.IsQuasicoherent) (n : ℕ) :
     Subsingleton ((restrictOpen F U).HSucc (coverOn π K U hUa) n) := by
-  haveI : IsAffine (U : Scheme.{u}) := hUa
-  haveI : IsSeparated (U.ι ≫ π) := inferInstance
+  have : IsAffine (U : Scheme.{u}) := hUa
+  have : IsSeparated (U.ι ≫ π) := inferInstance
   exact OModulePresheaf.subsingleton_HSucc_of_isQuasicoherent (restrictOpen F U)
     (isQuasicoherent_restrictOpen F U hF) (coverOn π K U hUa) n
 
@@ -239,7 +235,7 @@ theorem snoc'_last (f : Fin (n + 1) → α) (a : α) : snoc' f a (Fin.last _) = 
   Fin.snoc_last (α := fun _ => α) a f
 
 theorem fin_one_eq (a b : Fin (0 + 1)) : a = b := by
-  haveI : Subsingleton (Fin (0 + 1)) := inferInstanceAs (Subsingleton (Fin 1))
+  have : Subsingleton (Fin (0 + 1)) := inferInstanceAs (Subsingleton (Fin 1))
   exact Subsingleton.elim a b
 
 end Snoc
@@ -450,7 +446,7 @@ theorem fMap_surjective (n : ℕ) : Function.Surjective (fMap π M K K' e hU n) 
   have h : ∃ s', idxE K K' e n s = idxE K K' e n s' := ⟨s, rfl⟩
   have hc : c (idxE K K' e n s) =
       (𝓕).res (le_of_eq ((congrArg K'.inter h.choose_spec).trans (inter_idxE K K' e hU _))) (c' h.choose) :=
-    dif_pos h
+    dite_eq_left h
   rw [hc, (𝓕).res_res]
   have hs : h.choose = s := (idxE_injective K K' e n h.choose_spec).symm
   rw [cochain_congr π M c' hs _ le_rfl, (𝓕).res_refl_apply]
@@ -589,7 +585,7 @@ theorem exists_primitive_mem_ker_fMap_degree_zero (x : (𝓕).cochain K' 1) (hf 
 
   let y : (𝓕).cochain K' 0 := fun t =>
     if h : t = vtx K' j₀ then (𝓕).res (le_of_eq (congrArg K'.inter h)) y₀ else 0
-  have hyE : ∀ s : K.Idx 0, y (idxE K K' e 0 s) = 0 := fun s => dif_neg (idxE_ne_vertex K K' e j₀ hlt s)
+  have hyE : ∀ s : K.Idx 0, y (idxE K K' e 0 s) = 0 := fun s => dite_eq_right (idxE_ne_vertex K K' e j₀ hlt s)
   refine ⟨y, funext fun s => ?_, funext fun t => ?_⟩
   · rw [fMap_apply, hyE, map_zero]; rfl
   · rcases idx_cases K K' e j₀ hj₀ hlt t with ⟨s, rfl⟩ | ⟨s, rfl⟩
@@ -604,7 +600,7 @@ theorem exists_primitive_mem_ker_fMap_degree_zero (x : (𝓕).cochain K' 1) (hf 
         rw [face_snocIdx_one]; exact hyE _
       have h0 : y (K'.face (snocIdx K K' e j₀ hlt 0 (sing K i)) 0) =
           (𝓕).res (le_of_eq (congrArg K'.inter (face_snocIdx_zero K K' e j₀ hlt (sing K i)))) y₀ :=
-        dif_pos (face_snocIdx_zero K K' e j₀ hlt (sing K i))
+        dite_eq_left (face_snocIdx_zero K K' e j₀ hlt (sing K i))
       rw [h1, map_zero, neg_zero, add_zero, h0, (𝓕).res_res]
       exact hy₀ i
 
@@ -655,7 +651,7 @@ theorem exists_primitive_mem_ker_fMap_degree_succ (x : (𝓕).cochain K' (m + 2)
     rw [(𝓕).res_res]
     rfl
 
-  haveI := subsingleton_HSucc_restrictOpen π (𝓕) K (U₀ K' j₀) (K'.isAffineOpen j₀) hq m
+  have := subsingleton_HSucc_restrictOpen π (𝓕) K (U₀ K' j₀) (K'.isAffineOpen j₀) hq m
   obtain ⟨yt, hyt⟩ := exists_d_eq_of_subsingleton_HSucc (G π M K' j₀) (KU π K K' j₀) m xt hxt
 
   let y : (𝓕).cochain K' (m + 1) := fun t =>
@@ -664,7 +660,7 @@ theorem exists_primitive_mem_ker_fMap_degree_succ (x : (𝓕).cochain K' (m + 2)
         (yt h.choose)
     else 0
   have hyE : ∀ s : K.Idx (m + 1), y (idxE K K' e (m + 1) s) = 0 := fun s =>
-    dif_neg fun ⟨s', hs'⟩ => idxE_ne_snocIdx K K' e j₀ hlt s s' hs'
+    dite_eq_right fun ⟨s', hs'⟩ => idxE_ne_snocIdx K K' e j₀ hlt s s' hs'
   have hyS : ∀ (s : K.Idx m) (A : V.Opens) (h : A ≤ K'.inter (snocIdx K K' e j₀ hlt m s))
       (h' : A ≤ (U₀ K' j₀).ι ''ᵁ ((KU π K K' j₀).inter s)),
       (𝓕).res h (y (snocIdx K K' e j₀ hlt m s)) = (𝓕).res h' (yt s) := by
@@ -673,7 +669,7 @@ theorem exists_primitive_mem_ker_fMap_degree_succ (x : (𝓕).cochain K' (m + 2)
     have hs : hex.choose = s := (snocIdx_injective K K' e j₀ hlt m hex.choose_spec).symm
     have hy : y (snocIdx K K' e j₀ hlt m s) =
         (𝓕).res (le_of_eq ((congrArg K'.inter hex.choose_spec).trans (eqA π K K' e hU j₀ hlt hex.choose).symm))
-          (yt hex.choose) := dif_pos hex
+          (yt hex.choose) := dite_eq_left hex
     rw [hy, (𝓕).res_res]
     exact res_apply_congr_index π M (fun s => (U₀ K' j₀).ι ''ᵁ ((KU π K K' j₀).inter s)) yt hs _ _
   refine ⟨y, funext fun s => ?_, funext fun t => ?_⟩

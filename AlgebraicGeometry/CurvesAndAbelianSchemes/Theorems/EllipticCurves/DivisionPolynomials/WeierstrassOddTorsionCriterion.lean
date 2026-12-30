@@ -1,7 +1,5 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.DivisionPolynomials.WeierstrassTorsionCriterion
 import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Basic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import Mathlib
 section
 namespace FermatProofs.S_WeierstrassCurve_Affine_Point_nsmul_some_eq_zero_iff_eval_prePsi
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
@@ -22,7 +20,7 @@ theorem solution {F : Type*} [Field F] [DecidableEq F] (W : WeierstrassCurve F) 
   have h0 : (W.toAffine.polynomial).evalEval x y = 0 := h.1
   have h1 := congrArg (evalEval x y) hp
   rw [evalEval_sub, evalEval_mul, h0, zero_mul, sub_eq_zero] at h1
-  rw [h1, Ψ_ofNat, if_neg (Nat.not_even_iff_odd.mpr hn), mul_one, evalEval_C]
+  rw [h1, Ψ_ofNat, ite_eq_right (Nat.not_even_iff_odd.mpr hn), mul_one, evalEval_C]
 end S_WeierstrassCurve_Affine_Point_nsmul_some_eq_zero_iff_eval_prePsi
 end FermatProofs
 end

@@ -7,10 +7,7 @@ import Mathlib.RingTheory.Localization.Integral
 import Mathlib.RingTheory.Ideal.Pointwise
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Valuations.ValuationExtensions.MaximalIdealsIntegralClosure
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Valuations.ValuationExtensions.LocalizationOfIntegralClosure
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import Mathlib.RingTheory.Valuation.ValuationSubring
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.FreyCurve.Ramification
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.EllipticCurve.FrobeniusTrace
 import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Valuations.DecompositionInertia.ValuationBoundOfInertia
@@ -481,7 +478,7 @@ theorem exists_geom_sum_ne_zero {ι : Type*} [Fintype ι] (κ : ι → Type*) [�
   · have hdM : d i ∣ M := by
       have h : (if d i = 0 then 1 else d i) ∣ M :=
         Finset.dvd_prod_of_mem (fun i => if d i = 0 then 1 else d i) (Finset.mem_univ i)
-      rwa [if_neg h0] at h
+      rwa [ite_eq_right h0] at h
     have h1 : d i ∣ 1 := (Nat.dvd_add_right hdM).mp hdvd
     exact badMod_ne_one (a i) (Nat.dvd_one.mp h1)
 
@@ -533,7 +530,7 @@ theorem exists_lift {ι : Type*} [Fintype ι] (O' : ι → ValuationSubring F)
     refine ⟨geom_mem _ hz m, valuation_eq_one_of_residue_ne_zero _ (geom_mem _ hz m) ?_⟩
     rw [residue_geom _ hz m]
     have := hgood (l, i)
-    simp only [a, dif_pos hz] at this
+    simp only [a, dite_eq_left hz] at this
     exact this
 
   have hF2 : ∀ l i, t l * y ∉ O' i → u l ≠ 0 ∧ (O' i).valuation (t l * y) ≤
@@ -587,7 +584,7 @@ theorem exists_lift {ι : Type*} [Fintype ι] (O' : ι → ValuationSubring F)
     have hi : i ∈ Finset.univ.erase j := Finset.mem_erase.mpr ⟨hij, Finset.mem_univ i⟩
     rw [map_mul, map_prod, ← Finset.mul_prod_erase _ _ hi, ← mul_assoc]
     have hrest : ∏ l ∈ (Finset.univ.erase j).erase i, (O' i).valuation (u l)⁻¹ ≤ 1 :=
-      Finset.prod_le_one' fun l _ => ((O' i).valuation_le_one_iff _).mpr (hF3 l i)
+      Finset.prod_le_one fun l _ => ((O' i).valuation_le_one_iff _).mpr (hF3 l i)
     calc (O' i).valuation y * (O' i).valuation (u i)⁻¹ *
           ∏ l ∈ (Finset.univ.erase j).erase i, (O' i).valuation (u l)⁻¹
         ≤ (O' i).valuation y * (O' i).valuation (u i)⁻¹ * 1 := by gcongr
@@ -689,7 +686,7 @@ theorem eq_of_le_of_over [Algebra.IsAlgebraic E F] (O : ValuationSubring E)
       rw [map_div₀, map_div₀, div_eq_iff hcb', h']
     have hvc1 : v (algebraMap E F (p.coeff a / p.coeff b)) < 1 := by
       rw [hvc, map_pow]
-      exact pow_lt_one₀ zero_le' hvy (Nat.sub_ne_zero_of_lt hab)
+      exact pow_lt_one₀ zero_le hvy (Nat.sub_ne_zero_of_lt hab)
 
     have hcinv : (p.coeff a / p.coeff b)⁻¹ ∉ O := by
       intro hmem
@@ -755,7 +752,7 @@ theorem finite_and_finrank_le [FiniteDimensional E F] (O : ValuationSubring E)
           _ = 1 := inv_mul_cancel₀ hv0
       let c : V → O := fun v => if h : v ∈ s then ⟨(g i₀)⁻¹ * g ⟨v, h⟩, hmem ⟨v, h⟩⟩ else 0
       have hc : ∀ i : s, c i = ⟨(g i₀)⁻¹ * g i, hmem i⟩ := fun i => by
-        simp only [c, dif_pos i.2, Subtype.coe_eta]
+        simp only [c, dite_eq_left i.2, Subtype.coe_eta]
       have hsum : ∑ v ∈ s, algebraMap E F (c v) * y v = 0 := by
         rw [← Finset.sum_coe_sort]
         have : ∀ i : s, algebraMap E F (c i) * y i = algebraMap E F (g i₀)⁻¹ * (g i • y i) := by
@@ -803,7 +800,7 @@ theorem result {E F : Type*} [Field E] [Field F] [Algebra E F] [FiniteDimensiona
   let ψ : F → ∀ j, ResidueField (O' j) := fun x j =>
     if h : x ∈ O' j then residue (O' j) ⟨x, h⟩ else 0
   have hψ_mem : ∀ (x : F) (j : ι) (h : x ∈ O' j), ψ x j = residue (O' j) ⟨x, h⟩ :=
-    fun x j h => dif_pos h
+    fun x j h => dite_eq_left h
   let S : Set F := {x | ∀ j, x ∈ O' j}
   have hS : ∀ x, x ∈ S ↔ ∀ j, x ∈ O' j := fun x => Iff.rfl
 
@@ -853,13 +850,13 @@ theorem result {E F : Type*} [Field E] [Field F] [Algebra E F] [FiniteDimensiona
       rw [← hψ_mem (r j) i (hrmem j i)]; exact hri j i (Ne.symm hji)
     · intro h; exact (h (Finset.mem_univ i)).elim
   obtain ⟨hfin, hle⟩ := finite_and_finrank_le O S ψ hψ hsurj
-  haveI := hfin
+  have := hfin
   have hfinj : ∀ j, FiniteDimensional (ResidueField O) (ResidueField (O' j)) := fun j =>
     Module.Finite.of_surjective
       (LinearMap.proj (R := ResidueField O) (φ := fun j => ResidueField (O' j)) j)
       (LinearMap.proj_surjective j)
   refine ⟨hfinj, ?_⟩
-  haveI : ∀ j, Module.Finite (ResidueField O) (ResidueField (O' j)) := hfinj
+  have : ∀ j, Module.Finite (ResidueField O) (ResidueField (O' j)) := hfinj
   rw [← Module.finrank_pi_fintype (ResidueField O) (M := fun j => ResidueField (O' j))]
   exact hle
 
@@ -1012,12 +1009,12 @@ theorem exists_algEquiv_apply_eq_pow_natCard (k κ : Type*) [Field k] [Finite k]
     [Algebra k κ] [Algebra.IsAlgebraic k κ] :
     ∃ τ : κ ≃ₐ[k] κ, ∀ x : κ, τ x = x ^ Nat.card k := by
   classical
-  letI : Fintype k := Fintype.ofFinite k
+  let : Fintype k := Fintype.ofFinite k
   obtain ⟨p, hchar, n, hp, hcard⟩ := FiniteField.card' k
-  haveI := hchar
-  haveI : Fact p.Prime := ⟨hp⟩
-  haveI : CharP κ p := charP_of_injective_algebraMap (algebraMap k κ).injective p
-  haveI : PerfectField κ := Algebra.IsAlgebraic.perfectField (K := k)
+  have := hchar
+  have : Fact p.Prime := ⟨hp⟩
+  have : CharP κ p := charP_of_injective_algebraMap (algebraMap k κ).injective p
+  have : PerfectField κ := Algebra.IsAlgebraic.perfectField (K := k)
   have hq : Nat.card k = p ^ (n : ℕ) := by rw [Nat.card_eq_fintype_card, hcard]
   let e : κ ≃+* κ := iterateFrobeniusEquiv κ p n
   have he : ∀ x : κ, e x = x ^ Nat.card k := fun x => by
@@ -1080,11 +1077,11 @@ theorem good_nonempty [Normal E L] [Finite (ResidueField O)]
   have hWM : ∀ x : E, algebraMap E M x ∈ WM ↔ x ∈ O := fun x => by
     rw [hWMdef, ValuationSubring.mem_comap, ← IsScalarTower.algebraMap_apply]
     exact hW x
-  letI := resAlg O WM hWM
+  let := resAlg O WM hWM
   obtain ⟨-, hnormal, hlift⟩ :=
     ValuationSubring.normal_residueField_and_forall_algEquiv_exists_smul_eq_of_isGalois
       (E := E) (F := M) O WM hWM (fun a => resAlg_algebraMap_residue O WM hWM a)
-  haveI := hnormal
+  have := hnormal
   obtain ⟨τ, hτ⟩ := exists_algEquiv_apply_eq_pow_natCard (ResidueField O) (ResidueField WM)
   obtain ⟨σM, hσM⟩ := hlift τ
   set g : M ≃ₐ[E] M := (σM : M ≃ₐ[E] M) with hgdef
@@ -1166,7 +1163,7 @@ theorem mem_nonunits_comap_iff {F' : Type*} [Field F'] (A : ValuationSubring Ω)
 theorem exists_pow_sub_mem_maximalIdeal (O : ValuationSubring F) [Finite (ResidueField O)]
     (p : ℕ) [ExpChar F p] (n : ℕ) (z : O) :
     ∃ s : O, s ^ p ^ n - z ∈ maximalIdeal O := by
-  haveI : ExpChar O p := RingHom.expChar (O.subtype) Subtype.coe_injective p
+  have : ExpChar O p := RingHom.expChar (O.subtype) Subtype.coe_injective p
 
   let f : ResidueField O → ResidueField O := fun t => t ^ p ^ n
   have hf : Function.Injective f := by
@@ -1199,11 +1196,11 @@ theorem exists_sub_inclHom_mem_maximalIdeal_perfectClosure [Finite (ResidueField
       w - inclHom (traceOn F A) (traceOn (perfectClosure F Ω) A) (lies_over_perfectClosure A) a ∈
         maximalIdeal (traceOn (perfectClosure F Ω) A) := by
   set p := ringExpChar F with hpdef
-  haveI : ExpChar Ω p := expChar_of_injective_ringHom (algebraMap F Ω).injective p
-  haveI : ExpChar (perfectClosure F Ω) p :=
+  have : ExpChar Ω p := expChar_of_injective_ringHom (algebraMap F Ω).injective p
+  have : ExpChar (perfectClosure F Ω) p :=
     RingHom.expChar (algebraMap (perfectClosure F Ω) Ω)
       (algebraMap (perfectClosure F Ω) Ω).injective p
-  haveI : ExpChar (traceOn (perfectClosure F Ω) A) p :=
+  have : ExpChar (traceOn (perfectClosure F Ω) A) p :=
     RingHom.expChar ((traceOn (perfectClosure F Ω) A).subtype) Subtype.coe_injective p
 
   obtain ⟨n, z, hz⟩ := (mem_perfectClosure_iff.mp (w : perfectClosure F Ω).2)
@@ -1365,7 +1362,7 @@ theorem isLocalHom_baseHom [Algebra.IsAlgebraic K Ω] (A : ValuationSubring Ω)
 theorem finite_residueField_traceOn_base [Algebra.IsAlgebraic K Ω] [Finite (ResidueField R)]
     (A : ValuationSubring Ω) (hA : ∀ r : R, algebraMap K Ω (algebraMap R K r) ∈ A)
     (hAtop : A ≠ ⊤) : Finite (ResidueField (traceOn K A)) := by
-  haveI := isLocalHom_baseHom A hA hAtop
+  have := isLocalHom_baseHom A hA hAtop
   refine Finite.of_surjective (ResidueField.map (baseHom A hA)) fun y => ?_
   obtain ⟨w, rfl⟩ := residue_surjective y
   obtain ⟨r, rfl⟩ := baseHom_surjective A hA hAtop w
@@ -1376,11 +1373,11 @@ theorem finite_residueField_traceOn_intermediateField [Algebra.IsAlgebraic K Ω]
     (A : ValuationSubring Ω) (hA : ∀ r : R, algebraMap K Ω (algebraMap R K r) ∈ A)
     (hAtop : A ≠ ⊤) (F : IntermediateField K Ω) [FiniteDimensional K F] :
     Finite (ResidueField (traceOn F A)) := by
-  haveI := finite_residueField_traceOn_base A hA hAtop
+  have := finite_residueField_traceOn_base A hA hAtop
   have hOF : ∀ x : K, algebraMap K F x ∈ traceOn F A ↔ x ∈ traceOn K A := fun x => by
     rw [ValuationSubring.mem_comap, ValuationSubring.mem_comap, ← IsScalarTower.algebraMap_apply]
-  letI := resAlg (traceOn K A) (traceOn F A) hOF
-  haveI : FiniteDimensional (ResidueField (traceOn K A)) (ResidueField (traceOn F A)) :=
+  let := resAlg (traceOn K A) (traceOn F A) hOF
+  have : FiniteDimensional (ResidueField (traceOn K A)) (ResidueField (traceOn F A)) :=
     (ValuationSubring.sum_finrank_residueField_le_finrank_of_forall_mem_iff (E := K) (F := F)
       (traceOn K A) (ι := Unit) (fun _ => traceOn F A) (fun _ _ _ => Subsingleton.elim _ _)
       (fun _ x => hOF x) (fun _ a => resAlg_algebraMap_residue (traceOn K A) (traceOn F A) hOF a)).1
@@ -1432,21 +1429,21 @@ theorem solution
     (F : IntermediateField K Ω) [FiniteDimensional K ↥F] :
     ∃ (d : ℕ) (φ : Ω ≃ₐ[K] Ω), 0 < d ∧ (∀ z ∈ F, φ z = z) ∧ A.IsFrobeniusAt φ (p ^ d) := by
   classical
-  haveI : Algebra.IsAlgebraic K Ω := IsAlgClosure.isAlgebraic
-  haveI : IsAlgClosed Ω := IsAlgClosure.isAlgClosed K
+  have : Algebra.IsAlgebraic K Ω := IsAlgClosure.isAlgebraic
+  have : IsAlgClosed Ω := IsAlgClosure.isAlgClosed K
 
   set F' : IntermediateField F Ω := perfectClosure F Ω with hF'def
-  haveI : Algebra.IsAlgebraic F' Ω := Algebra.IsAlgebraic.tower_top (K := F) F'
-  haveI : Algebra.IsSeparable F' Ω := Algebra.IsAlgebraic.isSeparable_of_perfectField
-  haveI : Normal F' Ω := inferInstance
-  haveI : IsGalois F' Ω := ⟨⟩
+  have : Algebra.IsAlgebraic F' Ω := Algebra.IsAlgebraic.tower_top (K := F) F'
+  have : Algebra.IsSeparable F' Ω := Algebra.IsAlgebraic.isSeparable_of_perfectField
+  have : Normal F' Ω := inferInstance
+  have : IsGalois F' Ω := ⟨⟩
 
   set O : ValuationSubring F' := traceOn F' A with hOdef
-  haveI : Finite (ResidueField (traceOn F A)) :=
+  have : Finite (ResidueField (traceOn F A)) :=
     finite_residueField_traceOn_intermediateField A hA hAtop F
-  haveI : Finite (ResidueField O) := finite_residueField_traceOn_perfectClosure A
-  haveI : CharP (ResidueField O) p := charP_residueField_traceOn A hA hAtop p hp F'
-  letI : Fintype (ResidueField O) := Fintype.ofFinite _
+  have : Finite (ResidueField O) := finite_residueField_traceOn_perfectClosure A
+  have : CharP (ResidueField O) p := charP_residueField_traceOn A hA hAtop p hp F'
+  let : Fintype (ResidueField O) := Fintype.ofFinite _
   obtain ⟨d, -, hcard⟩ := FiniteField.card (ResidueField O) p
   have hq : Nat.card (ResidueField O) = p ^ (d : ℕ) := by rw [Nat.card_eq_fintype_card, hcard]
 
@@ -1622,7 +1619,7 @@ theorem exists_pos_pow_apply_eq [Algebra.IsAlgebraic K L] (ρ : L ≃ₐ[K] L) (
     refine ⟨hf, ?_⟩
     change (Polynomial.aeval (((ρ ^ n : L ≃ₐ[K] L) : L →ₐ[K] L) z)) (minpoly K z) = 0
     rw [Polynomial.aeval_algHom_apply ((ρ ^ n : L ≃ₐ[K] L) : L →ₐ[K] L) z, minpoly.aeval, map_zero]
-  haveI : Finite ((minpoly K z).rootSet L) := (Polynomial.rootSet_finite (minpoly K z) L).to_subtype
+  have : Finite ((minpoly K z).rootSet L) := (Polynomial.rootSet_finite (minpoly K z) L).to_subtype
   obtain ⟨i, j, hij, heq⟩ := Finite.exists_ne_map_eq_of_infinite
     (fun n : ℕ => (⟨(ρ ^ n) z, hroot n⟩ : (minpoly K z).rootSet L))
   simp only [Subtype.mk.injEq] at heq
@@ -2189,7 +2186,7 @@ theorem solution
         (∀ z : Ω, z ≠ 0 → (φ * τ * φ⁻¹ * (τ ^ (p ^ d))⁻¹) z * z⁻¹ - 1 ∈ A.nonunits) ∧
         ∀ (F' : IntermediateField K Ω) [FiniteDimensional K ↥F'] [Normal K ↥F'],
           ∃ a : ℕ, ∀ x ∈ F', ((φ * τ * φ⁻¹ * (τ ^ (p ^ d))⁻¹) ^ (p ^ a)) x = x := by
-  haveI : Algebra.IsAlgebraic K Ω := IsAlgClosure.isAlgebraic
+  have : Algebra.IsAlgebraic K Ω := IsAlgClosure.isAlgebraic
   obtain ⟨d, φ, hd, hfix, hφ⟩ :=
     ValuationSubring.exists_isFrobeniusAt_pow_of_isDiscreteValuationRing p hp A hA hAtop F
   refine ⟨d, φ, hd, hfix, hφ, fun τ hτ => ?_⟩

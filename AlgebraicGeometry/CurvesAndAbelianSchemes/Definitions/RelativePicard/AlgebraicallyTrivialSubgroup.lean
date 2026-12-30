@@ -1,12 +1,5 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.SubfunctorRepresentability
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.AlgebraicallyTrivial
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.SubfunctorGroup
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.Monoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackMonoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.Tensor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.ExistsInverse
 
 set_option autoImplicit false
 
@@ -26,11 +19,11 @@ theorem GeometricallyIntegral.fst_comp_of_field {k : Type u} [Field k] {T₁ T�
   constructor
   intro K _ y Z fst' snd' hP
 
-  haveI : AlgebraicGeometry.IsIntegral (Limits.pullback h₁ y) :=
+  have : AlgebraicGeometry.IsIntegral (Limits.pullback h₁ y) :=
     GeometricallyIntegral.geometrically_isIntegral (f := h₁) y (pullback.fst h₁ y) (pullback.snd h₁ y)
       (IsPullback.of_hasPullback h₁ y)
 
-  haveI : AlgebraicGeometry.IsIntegral (Limits.pullback (pullback.fst h₁ h₂) (pullback.fst h₁ y)) := inferInstance
+  have : AlgebraicGeometry.IsIntegral (Limits.pullback (pullback.fst h₁ h₂) (pullback.fst h₁ y)) := inferInstance
 
   exact AlgebraicGeometry.IsIntegral.of_isIso
     (pullbackRightPullbackFstIso h₁ y (pullback.fst h₁ h₂) ≪≫ hP.isoPullback.symm).hom
@@ -46,8 +39,8 @@ theorem IsAlgEquivZero.tensor {k : Type u} [Field k] {A : Scheme.{u}} {a : A ⟶
 
   let T := Limits.pullback h₁ h₂
   let h : T ⟶ Spec (CommRingCat.of k) := pullback.fst h₁ h₂ ≫ h₁
-  haveI : LocallyOfFiniteType h := inferInstance
-  haveI : GeometricallyIntegral h := GeometricallyIntegral.fst_comp_of_field h₁ h₂
+  have : LocallyOfFiniteType h := inferInstance
+  have : GeometricallyIntegral h := GeometricallyIntegral.fst_comp_of_field h₁ h₂
 
   let p₁ : Limits.pullback a h ⟶ Limits.pullback a h₁ :=
     pullback.map a h a h₁ (𝟙 A) (pullback.fst h₁ h₂) (𝟙 _) (by simp) (by simp [h])

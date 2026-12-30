@@ -1,21 +1,12 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationRosati
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawProduct
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Algebra.DirectLimit
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GroupLawDescent.JacobianAbelianSchemeFinitelyGeneratedModel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GroupLawDescent.JacobianIntermediateBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.AbelianSchemes.JacobianCommutativity
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Morphisms.PullbackMapIsPullback
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Descent.RigidifiedLineBundleDirectLimit
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackMonoidalBasic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.LocallyIsomorphicOnBase.PullbackOfCommSquare
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.LocallyIsomorphicOnBase.Equivalence
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Descent.IsomorphismDirectLimit
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.AbelianSchemes.JacobianPullback
 section
 namespace FermatProofs.S_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_exists_fg_subalgebra_isPullback_prodStr_model
 attribute [-instance] AlgebraicGeometry.SubalgebraStages.compactSpace_pullback AlgebraicGeometry.SubalgebraStages.quasiSeparatedSpace_pullback AlgebraicGeometry.SubalgebraStages.compactSpace_obj AlgebraicGeometry.SubalgebraStages.quasiSeparatedSpace_obj AlgebraicGeometry.SubalgebraStages.quasiCompact_snd AlgebraicGeometry.SubalgebraStages.isAffineHom_leg AlgebraicGeometry.SubalgebraStages.isAffineHom_trans AlgebraicGeometry.SubalgebraStages.isAffineHom_diagram_map AlgebraicGeometry.SubalgebraStages.quasiSeparated_snd AlgebraicGeometry.SubalgebraStages.isCofiltered_op AlgebraicGeometry.OModulePresheaf.isScalarTower AlgebraicGeometry.Scheme.OrderedAffineCover.instLinearOrder AlgebraicGeometry.OModulePresheaf.module AlgebraicGeometry.Scheme.OrderedAffineCover.instFintype AlgebraicGeometry.Scheme.OrderedAffineCover.instFintypeIdx AlgebraicGeometry.OModulePresheaf.addCommGroup AlgebraicGeometry.Scheme.OrderedAffineCover.instDecidableEqIdx AlgebraicGeometry.OModulePresheaf.moduleSections TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup
@@ -72,7 +63,7 @@ theorem isDirectLimit (hB : B.FG) : IsDirectLimit (fun i j h => ⇑(φ B i j h))
 theorem g_comp_φ (i j : Idx B) (h : i ≤ j) : (g B j).comp (φ B i j h) = g B i := RingHom.ext fun _ => rfl
 
 private theorem _root_.CubeDescentAux.FGStages.isNoetherianRing [IsNoetherianRing A₀] (i : Idx B) : IsNoetherianRing (G B i) := by
-  haveI := (Subalgebra.fg_iff_finiteType i.1).mp i.2.1
+  have := (Subalgebra.fg_iff_finiteType i.1).mp i.2.1
   exact Algebra.FiniteType.isNoetherianRing A₀ ↥i.1
 
 p2m_export "CubeDescentAux.FGStages" "isNoetherianRing"
@@ -276,16 +267,16 @@ theorem solution
   obtain ⟨T, hT, -, A₁, f₁, L₁, a₁, ha₁, hA₁, -, -, hLa₁⟩ :=
     GoodReductionJacobian.RelativeGroupLaw.exists_fg_subalgebra_abelianSchemePropertyBundle_isPullback_of_isNoetherianRing
       (A₀ := ℤ) L hA ∅
-  haveI := hA₁.proper
-  haveI : Nonempty (FGStages.Idx T) := FGStages.nonempty T hT
+  have := hA₁.proper
+  have : Nonempty (FGStages.Idx T) := FGStages.nonempty T hT
 
   have hLa₁' : ∀ (T' : Scheme.{0}) (t : T' ⟶ Spec (CommRingCat.of S)) (P Q : SchemeHomOver t f),
       (L.mul t P Q).1 ≫ a₁ = (L₁.mul (t ≫ Spec.map (CommRingCat.ofHom (algebraMap ↥T S)))
         ⟨P.1 ≫ a₁, by rw [Category.assoc, ha₁.w, ← Category.assoc, P.2]⟩
         ⟨Q.1 ≫ a₁, by rw [Category.assoc, ha₁.w, ← Category.assoc, Q.2]⟩).1 := fun T' t P Q => hLa₁ t P Q
 
-  haveI hqc : QuasiCompact (pullback.fst (prodStr f₁ f₁) f₁ ≫ prodStr f₁ f₁) := inferInstance
-  haveI hqs : QuasiSeparated (pullback.fst (prodStr f₁ f₁) f₁ ≫ prodStr f₁ f₁) := inferInstance
+  have hqc : QuasiCompact (pullback.fst (prodStr f₁ f₁) f₁ ≫ prodStr f₁ f₁) := inferInstance
+  have hqs : QuasiSeparated (pullback.fst (prodStr f₁ f₁) f₁ ≫ prodStr f₁ f₁) := inferInstance
 
   have hs₁ : rigSection (prodStr f₁ f₁) f₁ ((L₁.prod L₁).one (𝟙 _)) ≫ (pullback.fst (prodStr f₁ f₁) f₁ ≫ prodStr f₁ f₁) = f₁ :=
     rigSection_fst_comp _ _ _
@@ -1124,9 +1115,9 @@ theorem exists_stage_lifts (i : ι) (s : Finset R) :
     intro r hr
     dsimp only
     rcases Finset.mem_insert.mp hr with rfl | hr
-    · rw [if_pos rfl, hR.compatibility]; exact hm
+    · rw [ite_eq_left rfl, hR.compatibility]; exact hm
     · have hne : r ≠ a := fun h => ha (h ▸ hr)
-      rw [if_neg hne, hR.compatibility]; exact hr' r hr
+      rw [ite_eq_right hne, hR.compatibility]; exact hr' r hr
 
 include hR in
 
@@ -1237,9 +1228,9 @@ theorem piece [QuasiCompact fX] [QuasiSeparated fX] (hN : Scheme.Modules.IsInver
   let fV : (V : Scheme.{u}) ⟶ Spec (CommRingCat.of (G j)) := V.ι ≫ pullback.snd fX _
   have hVc : IsCompact (V : Set Xj) :=
     (pullback.snd fX (Spec.map (CommRingCat.ofHom (φ i j hij)))).isCompact_preimage (PrimeSpectrum.isCompact_basicOpen r')
-  haveI : CompactSpace (V : Scheme.{u}) := isCompact_iff_compactSpace.mp hVc
-  haveI : QuasiCompact fV := HasAffineProperty.iff_of_isAffine.mpr ‹CompactSpace (V : Scheme.{u})›
-  haveI : QuasiSeparated fV := inferInstance
+  have : CompactSpace (V : Scheme.{u}) := isCompact_iff_compactSpace.mp hVc
+  have : QuasiCompact fV := HasAffineProperty.iff_of_isAffine.mpr ‹CompactSpace (V : Scheme.{u})›
+  have : QuasiSeparated fV := inferInstance
 
   let a : (V : Scheme.{u}) ⟶ X := V.ι ≫ pullback.fst fX _
   let 𝓛₁ : (V : Scheme.{u}).Modules := (Scheme.Modules.pullback a).obj N
@@ -1347,7 +1338,7 @@ theorem main [QuasiCompact fX] [QuasiSeparated fX] (hN : Scheme.Modules.IsInvert
   have hk₂k : k₂ ≤ k := hk k₂ (Finset.mem_insert_self _ _)
   have hKk : ∀ r (hr : r ∈ s), k₀ r hr ≤ k := fun r hr => by
     have h1 := hk (K r) (Finset.mem_insert_of_mem (Finset.mem_image_of_mem K hr))
-    have h2 : K r = k₀ r hr := dif_pos hr
+    have h2 : K r = k₀ r hr := dite_eq_left hr
     rw [h2] at h1
     exact h1
   refine ⟨k, (hij.trans hjk₂).trans hk₂k, ?_⟩
@@ -1553,11 +1544,11 @@ theorem solution
         Nonempty (M.L ≅ (RigidifiedLineBundle.unit (c := prodStr f f) (ε := (L.prod L).one (𝟙 (Spec (CommRingCat.of S)))) f).L)) := by
   classical
   obtain ⟨eM⟩ := hM
-  haveI : IsProper f₁ := hA₁.proper
-  haveI : QuasiCompact (prodStr f₁ f₁) := inferInstance
-  haveI : QuasiSeparated (prodStr f₁ f₁) := inferInstance
+  have : IsProper f₁ := hA₁.proper
+  have : QuasiCompact (prodStr f₁ f₁) := inferInstance
+  have : QuasiSeparated (prodStr f₁ f₁) := inferInstance
 
-  haveI hne : Nonempty (Idx S₁) := nonempty S₁ hS₁
+  have hne : Nonempty (Idx S₁) := nonempty S₁ hS₁
   have hDL := isDirectLimit S₁ hS₁
   let i₀ : Idx S₁ := ⟨S₁, hS₁, le_rfl⟩
 
@@ -1585,8 +1576,8 @@ theorem solution
   have r₃ := rebase (prodStr f₁ f₁) (φ S₁ i₀ k₃ hk₃) (φ S₁ i₀ k hk) (φ S₁ k₃ k h₃') rfl _ e₃
 
   let S₀ : Type := G S₁ k
-  haveI : IsNoetherianRing S₀ := by
-    haveI : Algebra.FiniteType ℤ ↥k.1 := (Subalgebra.fg_iff_finiteType _).mp k.2.1
+  have : IsNoetherianRing S₀ := by
+    have : Algebra.FiniteType ℤ ↥k.1 := (Subalgebra.fg_iff_finiteType _).mp k.2.1
     exact Algebra.FiniteType.isNoetherianRing ℤ ↥k.1
   let σ : Spec (CommRingCat.of S₀) ⟶ Spec (CommRingCat.of ↥S₁) := Spec.map (CommRingCat.ofHom (φ S₁ i₀ k hk))
   let f₀ : pullback f₁ σ ⟶ Spec (CommRingCat.of S₀) := pullback.snd f₁ σ

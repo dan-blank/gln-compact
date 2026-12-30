@@ -1,4 +1,3 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.MappingProperty
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
@@ -19,8 +18,8 @@ theorem finite_schemeHomOver_of_isFinite
 
   let F := pullback p t
   let q : F ⟶ Spec (CommRingCat.of k) := pullback.snd p t
-  haveI : IsFinite q := inferInstance
-  haveI : IsAffine F := isAffine_of_isAffineHom q
+  have : IsFinite q := inferInstance
+  have : IsAffine F := isAffine_of_isAffineHom q
 
   let Sec := {s : Spec (CommRingCat.of k) ⟶ F // s ≫ q = 𝟙 _}
 
@@ -48,11 +47,11 @@ theorem finite_schemeHomOver_of_isFinite
     have := congrArg (fun m => m ≫ (Scheme.ΓSpecIso (CommRingCat.of k)).inv) h
     simpa [β] using this
 
-  haveI : IsArtinianRing A := by
+  have : IsArtinianRing A := by
 
     have hfin : q.appTop.hom.Finite := q.finite_appTop
-    letI : Algebra k A := ι.hom.toAlgebra
-    haveI : Module.Finite k A := by
+    let : Algebra k A := ι.hom.toAlgebra
+    have : Module.Finite k A := by
       have : ι.hom.Finite := by
         have e : ι.hom = q.appTop.hom.comp (Scheme.ΓSpecIso (CommRingCat.of k)).inv.hom := by
           simp [ι, CommRingCat.hom_comp]
@@ -78,7 +77,7 @@ theorem finite_schemeHomOver_of_isFinite
       rw [RingHom.mem_ker, map_sub, hβι', sub_self]
     rw [hk, RingHom.mem_ker, map_sub, sub_eq_zero, hβι'] at h1
     exact h1.symm
-  haveI : Finite Sec := Finite.of_injective κ hκ
+  have : Finite Sec := Finite.of_injective κ hκ
   exact Finite.of_injective toSec htoSec
 
 end GroupSchemeHomPoints

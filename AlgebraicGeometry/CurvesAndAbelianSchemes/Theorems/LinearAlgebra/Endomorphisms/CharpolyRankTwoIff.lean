@@ -1,7 +1,6 @@
 import Mathlib.LinearAlgebra.Charpoly.Basic
 import Mathlib.LinearAlgebra.Trace
 import Mathlib.LinearAlgebra.Determinant
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.Algebra.CharpolyRankTwoIff
 
 open Polynomial

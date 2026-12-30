@@ -1,7 +1,4 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.EndomorphismExtension
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.EndomorphismDegree
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
@@ -23,14 +20,14 @@ theorem endDegree_eq_finrank_unit (L : RelativeGroupLaw K f) (β : SchemeHomOver
     [IsFinite β.1] [Flat β.1] :
     L.endDegree β =
       β.1.finrank ((L.one (𝟙 (Spec (CommRingCat.of K)))).1 (IsLocalRing.closedPoint K)) := by
-  haveI : IsFinite (L.endKerStr β) := inferInstance
+  have : IsFinite (L.endKerStr β) := inferInstance
   rw [RelativeGroupLaw.endDegree_of_isFinite]
   exact Scheme.Hom.finrank_pullback_snd β.1 _ _
 
 theorem finrank_eq_finrank [LocallyOfFiniteType f] (β : SchemeHomOver f f) [IsFinite β.1] [Flat β.1]
     [PreconnectedSpace A] (x y : A) : β.1.finrank x = β.1.finrank y := by
-  haveI : IsLocallyNoetherian A := LocallyOfFiniteType.isLocallyNoetherian f
-  haveI : LocallyOfFinitePresentation β.1 := inferInstance
+  have : IsLocallyNoetherian A := LocallyOfFiniteType.isLocallyNoetherian f
+  have : LocallyOfFinitePresentation β.1 := inferInstance
   have h := Scheme.Hom.isLocallyConstant_finrank β.1
   exact h.apply_eq_of_preconnectedSpace x y
 

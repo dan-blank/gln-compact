@@ -1,5 +1,3 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Basic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.ProjPresentation
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
@@ -129,7 +127,7 @@ theorem main (i : Fin (N + 1)) (x : X) :
         (𝔓.toProj.app (Proj.basicOpen 𝒜 (MvPolynomial.X j))
           (Proj.awayToSection 𝒜 (MvPolynomial.X j) (ProjSpace.ratio R N j i)))) := hgerm
     rw [← Scheme.Hom.germ_stalkMap_apply] at hgerm'
-    haveI : IsLocalHom (ConcreteCategory.hom (𝔓.toProj.stalkMap x)) :=
+    have : IsLocalHom (ConcreteCategory.hom (𝔓.toProj.stalkMap x)) :=
       inferInstanceAs (IsLocalHom (𝔓.toProj.stalkMap x).hom)
     rw [isUnit_map_iff] at hgerm'
     exact (isUnit_germ_ratio_iff R N i j _ hj).mp hgerm'

@@ -1,9 +1,3 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawKernel
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.EndomorphismExtension
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawAction
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GroupSchemeQuotients.JacobianSliceRelationSwap
 section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_etale_isSeparated_quasiCompact_pullback_snd_action_slice
@@ -34,7 +28,7 @@ theorem solution
           ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i) j) ∧
     QuasiCompact (CategoryTheory.Limits.pullback.snd (CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
           ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i) j) := by
-  haveI := hEt
+  have := hEt
 
   have haf : (CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
           ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i) ≫ f =
@@ -206,7 +200,7 @@ variable (hi : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k)) (x y : S
 
 include hi in
 theorem inclusionPoint_one {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k)) : auxiliaryPoint i (LN.one t) = L.one t := by
-  letI := L.pointGroup t
+  let := L.pointGroup t
   have h := inclusionPoint_mul L i LN hi t (LN.one t) (LN.one t)
   rw [LN.one_mul] at h
 
@@ -216,7 +210,7 @@ theorem inclusionPoint_one {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k)) 
 include hi in
 theorem inclusionPoint_inv {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k)) (m : SchemeHomOver t (i ≫ f)) :
     auxiliaryPoint i (LN.inv t m) = L.inv t (auxiliaryPoint i m) := by
-  letI := L.pointGroup t
+  let := L.pointGroup t
   have h := inclusionPoint_mul L i LN hi t (LN.inv t m) m
   rw [LN.inv_mul_cancel, inclusionPoint_one L i LN hi] at h
 
@@ -386,8 +380,8 @@ include hi in
 theorem isFinite_restrict_preimage_trans (Q : SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) (i ≫ f))
     (W : G.Opens) (hW : IsFinite (amap L i j ∣_ W)) :
     IsFinite (amap L i j ∣_ (trans L (auxiliaryPoint i Q) ⁻¹ᵁ W)) := by
-  haveI := hW
-  haveI : IsFinite (transNS i LN j Q) := MorphismProperty.of_isIso @IsFinite _
+  have := hW
+  have : IsFinite (transNS i LN j Q) := MorphismProperty.of_isIso @IsFinite _
   have h1 : IsFinite ((transNS i LN j Q ≫ amap L i j) ∣_ W) := by
     rw [morphismRestrict_comp]
     exact MorphismProperty.comp_mem @IsFinite _ _ (IsZariskiLocalAtTarget.restrict (P := @IsFinite) ‹IsFinite (transNS i LN j Q)› _) hW
@@ -438,7 +432,7 @@ theorem solution
       rw [hs]
       exact Scheme.Opens.ι_preimage_self _
     · rintro ⟨W, hW⟩
-      haveI := hW
+      have := hW
       have hle : W ≤ sSup {W : G.Opens | IsFinite (amap L i j ∣_ W)} := le_sSup hW
       have heq : (sSup {W : G.Opens | IsFinite (amap L i j ∣_ W)}).ι ''ᵁ
           ((sSup {W : G.Opens | IsFinite (amap L i j ∣_ W)}).ι ⁻¹ᵁ W) = W := by
@@ -623,9 +617,9 @@ theorem preimage_fst_snd_eq_preimage_snd [IsAlgClosed k] {N S : Scheme.{u}} (i :
         ⟨𝟙 G, Category.id_comp _⟩).1 ⁻¹ᵁ U = U) :
     (pullback.fst (amap L i j) j ≫ pullback.snd (i ≫ f) (j ≫ f)) ⁻¹ᵁ (j ⁻¹ᵁ U) =
       (pullback.snd (amap L i j) j) ⁻¹ᵁ (j ⁻¹ᵁ U) := by
-  haveI := hEt
-  haveI : LocallyOfFiniteType (amap L i j) := inferInstance
-  haveI : JacobsonSpace ↥(pullback (amap L i j) j) :=
+  have := hEt
+  have : LocallyOfFiniteType (amap L i j) := inferInstance
+  have : JacobsonSpace ↥(pullback (amap L i j) j) :=
     LocallyOfFiniteType.jacobsonSpace (pullback.snd (amap L i j) j ≫ j ≫ f)
   apply opens_eq_of_forall_isClosed_iff
   intro z hz
@@ -764,7 +758,7 @@ theorem isIntegral_of_isLocalRing_of_forall_isNilpotent
       (Ideal.bijective_algebraMap_quotient_residueField (IsLocalRing.maximalIdeal R))) .refl).trans <|
     (Algebra.TensorProduct.comm _ _ _).trans
     ((Algebra.TensorProduct.quotIdealMapEquivTensorQuot S (IsLocalRing.maximalIdeal R)).symm.restrictScalars R)
-  haveI : Module.Finite R (S ⧸ I) :=
+  have : Module.Finite R (S ⧸ I) :=
     haveI : Module.Finite R ((IsLocalRing.maximalIdeal R).Fiber S) :=
       .trans (IsLocalRing.maximalIdeal R).ResidueField _
     .of_surjective e.toLinearMap e.surjective
@@ -786,7 +780,7 @@ theorem exists_not_mem_isIntegral_smul
     (p : Ideal R) (hp : p ∈ minimalPrimes R) (a : A) :
     ∃ t : R, t ∉ p ∧ IsIntegral R (t • a) := by
   classical
-  haveI hpI : p.IsPrime := hp.1.1
+  have hpI : p.IsPrime := hp.1.1
   let Rp := Localization.AtPrime p
   let S := Rp ⊗[R] A
 
@@ -797,7 +791,7 @@ theorem exists_not_mem_isIntegral_smul
       Ideal.mem_radical_iff] at hx
     obtain ⟨n, hn⟩ := hx
     exact ⟨n, by simpa using hn⟩
-  haveI : Algebra.IsIntegral Rp S := isIntegral_of_isLocalRing_of_forall_isNilpotent hnil
+  have : Algebra.IsIntegral Rp S := isIntegral_of_isLocalRing_of_forall_isNilpotent hnil
   obtain ⟨m, hm⟩ := IsIntegral.exists_multiple_integral_of_isLocalization p.primeCompl
     (Rₘ := Rp) ((1 : Rp) ⊗ₜ[R] a : S) (Algebra.IsIntegral.isIntegral _)
   obtain ⟨G, hGm, hG⟩ := hm
@@ -825,11 +819,11 @@ theorem finite_awayMap_of_forall_isIntegral_smul
   let Rr := Localization.Away r
   let Ar := Localization.Away (algebraMap R A r)
   let φ : Rr →+* Ar := Localization.awayMap (algebraMap R A) r
-  letI : Algebra Rr Ar := φ.toAlgebra
-  haveI : IsScalarTower R Rr Ar := IsScalarTower.of_algebraMap_eq fun x => by
+  let : Algebra Rr Ar := φ.toAlgebra
+  have : IsScalarTower R Rr Ar := IsScalarTower.of_algebraMap_eq fun x => by
     rw [RingHom.algebraMap_toAlgebra, IsScalarTower.algebraMap_apply R A Ar]
     exact (IsLocalization.map_eq _ x).symm
-  haveI : Algebra.FiniteType R A := ⟨⟨gens, hgens⟩⟩
+  have : Algebra.FiniteType R A := ⟨⟨gens, hgens⟩⟩
   have hft : φ.FiniteType :=
     RingHom.localization_away_map_finiteType R A Rr Ar (algebraMap R A) r
       (RingHom.finiteType_algebraMap.mpr inferInstance)
@@ -890,7 +884,7 @@ theorem solution
     (p : Ideal R) (hp : p ∈ minimalPrimes R) :
     ∃ r : R, r ∉ p ∧ (Localization.awayMap (algebraMap R A) r).Finite := by
   classical
-  haveI hpI : p.IsPrime := hp.1.1
+  have hpI : p.IsPrime := hp.1.1
   obtain ⟨gens, hgens⟩ := ‹Algebra.FiniteType R A›
   choose t ht hti using fun a : A => QuasiFiniteGenericFiniteness.exists_not_mem_isIntegral_smul p hp a
   refine ⟨∏ a ∈ gens, t a, ?_, QuasiFiniteGenericFiniteness.finite_awayMap_of_forall_isIntegral_smul gens hgens t
@@ -927,7 +921,7 @@ p2m_export "AlgebraicGeometry" "IsZariskiLocalAtTarget.restrict Surjective morph
 p2m_open "AlgebraicGeometry"
 
 theorem isFinite_ι_of_isClosed {X : Scheme.{u}} (W : X.Opens) (hW : IsClosed (W : Set X)) : IsFinite W.ι := by
-  haveI : IsClosedImmersion W.ι := IsClosedImmersion.of_isPreimmersion W.ι (by rw [Scheme.Opens.range_ι]; exact hW)
+  have : IsClosedImmersion W.ι := IsClosedImmersion.of_isPreimmersion W.ι (by rw [Scheme.Opens.range_ι]; exact hW)
   infer_instance
 
 namespace IsFinite p2m_export "AlgebraicGeometry.IsFinite" "of_comp SpecMap_iff" end IsFinite
@@ -938,7 +932,7 @@ theorem IsFinite.of_forall_isClosed_of_iSup_eq_top {X Y : Scheme.{u}} (f : X ⟶
     IsFinite f := by
   induction n generalizing X with
   | zero =>
-    haveI : IsEmpty X := ⟨fun x => by
+    have : IsEmpty X := ⟨fun x => by
       have hx : x ∈ (⊤ : X.Opens) := trivial
       rw [← hU, TopologicalSpace.Opens.mem_iSup] at hx
       obtain ⟨i, -⟩ := hx
@@ -962,9 +956,9 @@ theorem IsFinite.of_forall_isClosed_of_iSup_eq_top {X Y : Scheme.{u}} (f : X ⟶
         exact Set.union_compl_self _
     obtain ⟨hc⟩ := nonempty_isColimit_binaryCofanMk_of_isCompl V.ι W.ι hVW
 
-    haveI hV : IsFinite (V.ι ≫ f) := hfin 0
-    haveI hW : IsFinite (W.ι ≫ f) := by
-      haveI : IsFinite W.ι := isFinite_ι_of_isClosed W hWcl
+    have hV : IsFinite (V.ι ≫ f) := hfin 0
+    have hW : IsFinite (W.ι ≫ f) := by
+      have : IsFinite W.ι := isFinite_ι_of_isClosed W hWcl
       refine ih (W.ι ≫ f) (fun i => W.ι ⁻¹ᵁ U i.succ) ?_ ?_ ?_
       ·
         refine top_le_iff.mp fun w _ => ?_
@@ -980,7 +974,7 @@ theorem IsFinite.of_forall_isClosed_of_iSup_eq_top {X Y : Scheme.{u}} (f : X ⟶
         exact (hcl i.succ).preimage W.ι.continuous
       · intro i
         rw [← Category.assoc, ← morphismRestrict_ι, Category.assoc]
-        haveI := hfin i.succ
+        have := hfin i.succ
         infer_instance
 
     let e := hc.coconePointUniqueUpToIso (coprodIsCoprod (V : Scheme.{u}) (W : Scheme.{u}))
@@ -1040,7 +1034,7 @@ theorem main {R : Type u} [CommRing R] {X : Scheme.{u}} (f : X ⟶ Spec (CommRin
     (p : Ideal R) (hp : p ∈ minimalPrimes R) :
     ∃ r : R, r ∉ p ∧ IsFinite (f ∣_ PrimeSpectrum.basicOpen r) := by
   classical
-  haveI : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
+  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
   let 𝒰 := X.affineCover.finiteSubcover
   have hA : ∀ i : 𝒰.I₀, IsAffine (𝒰.X i) := fun i => by
     show IsAffine (X.affineCover.X _); infer_instance
@@ -1169,7 +1163,7 @@ theorem solution
       rw [e.inv_hom_id]; rfl
     rw [h3, ← PrimeSpectrum.le_iff_specializes] at h2
     exact h2
-  haveI : IsSeparated g := inferInstance
+  have : IsSeparated g := inferInstance
   obtain ⟨r, hrp, hfin⟩ :=
     AlgebraicGeometry.LocallyQuasiFinite.exists_not_mem_isFinite_morphismRestrict_basicOpen_of_mem_minimalPrimes
       g p.asIdeal hpmin
@@ -1216,7 +1210,7 @@ namespace SliceNonempty29
 
 theorem ringHom_quasiFinite_of_etale {R S : Type u} [CommRing R] [CommRing S] {φ : R →+* S}
     (h : φ.Etale) : φ.QuasiFinite := by
-  letI := φ.toAlgebra
+  let := φ.toAlgebra
   have : Algebra.Etale R S := h
   exact (inferInstance : Algebra.QuasiFinite R S)
 
@@ -1232,7 +1226,7 @@ theorem locallyQuasiFinite_of_etale {X Y : Scheme.{u}} (a : X ⟶ Y) [Etale a] :
 theorem exists_isOpen_irreducible_subset {α : Type u} [TopologicalSpace α] [TopologicalSpace.NoetherianSpace α]
     {O : Set α} (hO : IsOpen O) (hne : O.Nonempty) :
     ∃ W : Set α, IsOpen W ∧ W.Nonempty ∧ IsIrreducible W ∧ W ⊆ O := by
-  haveI : Nonempty O := hne.to_subtype
+  have : Nonempty O := hne.to_subtype
   obtain ⟨o, ho, hone, hoZ⟩ :=
     TopologicalSpace.NoetherianSpace.exists_isOpen_nonempty_subset_irreducibleComponent
       (irreducibleComponent (Classical.arbitrary O)) (irreducibleComponent_mem_irreducibleComponents _)
@@ -1323,26 +1317,26 @@ theorem solution
     (hHeckePieceStable : ∀ (n : Spec (CommRingCat.of k) ⟶ N) (hn : n ≫ i ≫ f = 𝟙 _),
       (L.mul f ⟨f ≫ n ≫ i, by rw [Category.assoc, Category.assoc, hn, Category.comp_id]⟩ ⟨𝟙 G, Category.id_comp _⟩).1 ⁻¹ᵁ U = U) :
     ∃ s : S, j.base s ∈ U := by
-  haveI := hEt
-  haveI : Smooth f := SmoothOfRelativeDimension.smooth g f
+  have := hEt
+  have : Smooth f := SmoothOfRelativeDimension.smooth g f
 
   have haf : (CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
           ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i) ≫ f =
       CategoryTheory.Limits.pullback.snd (i ≫ f) (j ≫ f) ≫ j ≫ f := by
     rw [Category.assoc, L.action_over, RelativeGroupLaw.actionSource, ← Category.assoc,
       CategoryTheory.Limits.pullback.lift_snd, Category.assoc]
-  haveI : LocallyOfFiniteType (CategoryTheory.Limits.pullback.snd (i ≫ f) (j ≫ f) ≫ j ≫ f) := inferInstance
-  haveI hsep : IsSeparated (CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
+  have : LocallyOfFiniteType (CategoryTheory.Limits.pullback.snd (i ≫ f) (j ≫ f) ≫ j ≫ f) := inferInstance
+  have hsep : IsSeparated (CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
           ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i) := by
     have : IsSeparated ((CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
           ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i) ≫ f) := by rw [haf]; infer_instance
     exact IsSeparated.of_comp _ f
-  haveI hqc : QuasiCompact (CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
+  have hqc : QuasiCompact (CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
           ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i) := by
     have : QuasiCompact ((CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
           ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i) ≫ f) := by rw [haf]; infer_instance
     exact QuasiCompact.of_comp _ f
-  haveI hlqf : LocallyQuasiFinite (CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
+  have hlqf : LocallyQuasiFinite (CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
           ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i) := locallyQuasiFinite_of_etale _
 
   have key : ∀ z : ↥(CategoryTheory.Limits.pullback (i ≫ f) (j ≫ f)), IsClosed {z} →
@@ -1382,19 +1376,19 @@ theorem solution
   have hopen : IsOpenMap ((CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
           ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i)).base := Scheme.Hom.isOpenMap _
   obtain ⟨e⟩ : Nonempty (Spec (CommRingCat.of k) ⟶ N) := ⟨(LN.one (𝟙 _)).1⟩
-  haveI hNS : Nonempty ↥(CategoryTheory.Limits.pullback (i ≫ f) (j ≫ f)) := by
+  have hNS : Nonempty ↥(CategoryTheory.Limits.pullback (i ≫ f) (j ≫ f)) := by
     obtain ⟨z, -, -⟩ := Scheme.Pullback.exists_preimage_pullback (f := i ≫ f) (g := j ≫ f)
       (e.base (IsLocalRing.closedPoint k)) (Classical.arbitrary S) (Subsingleton.elim _ _)
     exact ⟨z⟩
-  haveI : IsLocallyNoetherian G := LocallyOfFiniteType.isLocallyNoetherian f
-  haveI : CompactSpace G := QuasiCompact.compactSpace_of_compactSpace f
-  haveI : IsNoetherian G := {}
-  haveI : TopologicalSpace.NoetherianSpace G := inferInstance
+  have : IsLocallyNoetherian G := LocallyOfFiniteType.isLocallyNoetherian f
+  have : CompactSpace G := QuasiCompact.compactSpace_of_compactSpace f
+  have : IsNoetherian G := {}
+  have : TopologicalSpace.NoetherianSpace G := inferInstance
   obtain ⟨W, hWo, hWne, hWirr, hWIm⟩ := exists_isOpen_irreducible_subset (α := G)
     hopen.isOpen_range (Set.range_nonempty _)
 
   let Y₁ : G.Opens := ⟨W, hWo⟩
-  haveI : IrreducibleSpace Y₁.toScheme := isIrreducible_iff_irreducibleSpace.mp hWirr
+  have : IrreducibleSpace Y₁.toScheme := isIrreducible_iff_irreducibleSpace.mp hWirr
   obtain ⟨U₁, hU₁ne, hU₁fin⟩ :=
     AlgebraicGeometry.LocallyQuasiFinite.exists_isFinite_morphismRestrict_of_irreducibleSpace
       ((CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
@@ -1407,7 +1401,7 @@ theorem solution
   obtain ⟨u₁, hu₁⟩ := hU₁ne
   obtain ⟨z₀, hz₀⟩ : ∃ z₀, ((CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
           ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i)).base z₀ = Y₁.ι.base u₁ := hWIm u₁.2
-  haveI : JacobsonSpace ↥(CategoryTheory.Limits.pullback (i ≫ f) (j ≫ f)) :=
+  have : JacobsonSpace ↥(CategoryTheory.Limits.pullback (i ≫ f) (j ≫ f)) :=
     LocallyOfFiniteType.jacobsonSpace (CategoryTheory.Limits.pullback.snd (i ≫ f) (j ≫ f) ≫ j ≫ f)
   have hz₀mem : z₀ ∈ (((CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
           ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i)) ⁻¹ᵁ (Y₁.ι ''ᵁ U₁) : Set _) := by
@@ -1586,7 +1580,7 @@ variable (hi : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k)) (x y : S
 
 include hi in
 theorem inclusionPoint_one {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k)) : auxiliaryPoint i (LN.one t) = L.one t := by
-  letI := L.pointGroup t
+  let := L.pointGroup t
   have h := inclusionPoint_mul L i LN hi t (LN.one t) (LN.one t)
   rw [LN.one_mul] at h
 
@@ -1596,7 +1590,7 @@ theorem inclusionPoint_one {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k)) 
 include hi in
 theorem inclusionPoint_inv {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k)) (m : SchemeHomOver t (i ≫ f)) :
     auxiliaryPoint i (LN.inv t m) = L.inv t (auxiliaryPoint i m) := by
-  letI := L.pointGroup t
+  let := L.pointGroup t
   have h := inclusionPoint_mul L i LN hi t (LN.inv t m) m
   rw [LN.inv_mul_cancel, inclusionPoint_one L i LN hi] at h
 
@@ -1733,7 +1727,7 @@ theorem mono {T : Scheme.{u}} (x y : T ⟶ (q₁ L i j ⁻¹ᵁ V).toScheme)
   have ht' : (y ≫ (q₁ L i j ∣_ V)) ≫ V.ι ≫ j ≫ f = t := by rw [← h₁]; exact ht
   obtain ⟨nx, hnx, relx⟩ := rel_of_point L i LN hi j V hV x t ht
   obtain ⟨ny, hny, rely⟩ := rel_of_point L i LN hi j V hV y t ht'
-  letI := L.pointGroup t
+  let := L.pointGroup t
   have hj : (⟨(x ≫ (q₁ L i j ∣_ V)) ≫ V.ι ≫ j, by rw [Category.assoc, Category.assoc]; simpa only [Category.assoc] using ht⟩ : SchemeHomOver t f) =
       ⟨(y ≫ (q₁ L i j ∣_ V)) ≫ V.ι ≫ j, by rw [Category.assoc, Category.assoc]; simpa only [Category.assoc] using ht'⟩ :=
     Subtype.ext (by show (x ≫ (q₁ L i j ∣_ V)) ≫ V.ι ≫ j = (y ≫ (q₁ L i j ∣_ V)) ≫ V.ι ≫ j; rw [h₁])
@@ -1774,7 +1768,7 @@ theorem equivalence (T : Scheme.{u}) :
     have ht' : ((φ ≫ r₂ L i j V hV) ≫ V.ι) ≫ j ≫ f = t := by
       rw [Category.assoc, ← legs_over L i j V hV φ]; simpa only [Category.assoc] using ht
     refine exists_point L i LN hi j V hV t (LN.inv t n) _ _ ht' ?_
-    letI := L.pointGroup t
+    let := L.pointGroup t
     rw [inclusionPoint_inv L i LN hi]
     have e : (⟨(φ ≫ r₂ L i j V hV) ≫ V.ι ≫ j, by rw [Category.assoc] at ht'; rw [Category.assoc, Category.assoc]; simpa only [Category.assoc] using ht'⟩ : SchemeHomOver t f) =
         L.mul t (auxiliaryPoint i n) ⟨(φ ≫ (q₁ L i j ∣_ V)) ≫ V.ι ≫ j, by rw [Category.assoc, Category.assoc]; simpa only [Category.assoc] using ht⟩ :=
@@ -1798,7 +1792,7 @@ theorem equivalence (T : Scheme.{u}) :
       rw [hψ, ← legs_over L i j V hV φ]; simpa only [Category.assoc] using ht
     obtain ⟨n', -, rel'⟩ := rel_of_point L i LN hi j V hV ψ t htψ
     refine exists_point L i LN hi j V hV t (LN.mul t n' n) _ _ (by simpa only [Category.assoc] using ht) ?_
-    letI := L.pointGroup t
+    let := L.pointGroup t
     rw [inclusionPoint_mul L i LN hi, L.mul_assoc]
     have e1 : L.mul t (auxiliaryPoint i n) ⟨(φ ≫ (q₁ L i j ∣_ V)) ≫ V.ι ≫ j, by rw [Category.assoc, Category.assoc]; simpa only [Category.assoc] using ht⟩ =
         ⟨(ψ ≫ (q₁ L i j ∣_ V)) ≫ V.ι ≫ j, by rw [Category.assoc, Category.assoc]; simpa only [Category.assoc] using htψ⟩ := by
@@ -2011,7 +2005,7 @@ theorem solution
           ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i) j) ∣_ V)) ∧ LocallyOfFinitePresentation (((CategoryTheory.Limits.pullback (CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
           ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i) j).isoOfEq hV).hom ≫ ((CategoryTheory.Limits.pullback.snd (CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
           ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i) j) ∣_ V)) := by
-  haveI := hEt
+  have := hEt
 
   obtain ⟨σ, hσ₁, hσ₂⟩ :=
     GoodReductionJacobian.RelativeGroupLaw.exists_iso_pullback_action_slice_swap k f L g i LN h hi S j hEt
@@ -2167,7 +2161,7 @@ theorem solution
   refine ⟨j ⁻¹ᵁ U, hV, ⟨⟨s, hs⟩⟩, h₁, h₂, h₃, h₄, h₅, h₆, hmono, hequiv, ?_⟩
 
   intro x
-  haveI := h₁
+  have := h₁
   obtain ⟨W, hW, hFW⟩ :=
     AlgebraicGeometry.exists_isAffineOpen_subset_of_finite_of_isAffine (X := S) (j ⁻¹ᵁ U)
       ((fun r => (((CategoryTheory.Limits.pullback (CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)

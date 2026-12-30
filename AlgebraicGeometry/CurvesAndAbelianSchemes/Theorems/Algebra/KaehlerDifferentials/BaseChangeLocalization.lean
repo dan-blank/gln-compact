@@ -22,14 +22,14 @@ theorem solution
       ((KaehlerDifferential.map R A' C C).restrictScalars C ∘ₗ KaehlerDifferential.mapBaseChange R B C) := by
   classical
   set P := A ⊗[R] B with hP
-  letI : Algebra B P := Algebra.TensorProduct.rightAlgebra
+  let : Algebra B P := Algebra.TensorProduct.rightAlgebra
   have hBP : ∀ b : B, algebraMap B P b = (1 : A) ⊗ₜ[R] b := fun b => rfl
-  haveI : IsScalarTower B P C := IsScalarTower.of_algebraMap_eq fun b => by
+  have : IsScalarTower B P C := IsScalarTower.of_algebraMap_eq fun b => by
     rw [hBP]
     exact (congrArg (fun f : B →+* C => f b) hB).symm
-  haveI : SMulCommClass A' B C := ⟨fun a b c => by
+  have : SMulCommClass A' B C := ⟨fun a b c => by
     rw [Algebra.smul_def, Algebra.smul_def, Algebra.smul_def, Algebra.smul_def, mul_left_comm]⟩
-  haveI : SMulCommClass A B C := ⟨fun a b c => by
+  have : SMulCommClass A B C := ⟨fun a b c => by
     rw [Algebra.smul_def, Algebra.smul_def, Algebra.smul_def, Algebra.smul_def, mul_left_comm]⟩
 
   let e1 : C ⊗[B] Ω[B⁄R] ≃ₗ[C] C ⊗[P] (P ⊗[B] Ω[B⁄R]) :=
@@ -39,7 +39,7 @@ theorem solution
   have hbc : IsBaseChange C (KaehlerDifferential.map A A P C) :=
     (isLocalizedModule_iff_isBaseChange N C _).mp inferInstance
   let e3 : C ⊗[P] Ω[P⁄A] ≃ₗ[C] Ω[C⁄A] := hbc.equiv
-  haveI : Algebra.FormallyUnramified A A' := Algebra.FormallyUnramified.of_isLocalization M
+  have : Algebra.FormallyUnramified A A' := Algebra.FormallyUnramified.of_isLocalization M
   have hinj4 : Function.Injective (KaehlerDifferential.map A A' C C) := by
     have hex := KaehlerDifferential.exact_mapBaseChange_map A A' C
     rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']

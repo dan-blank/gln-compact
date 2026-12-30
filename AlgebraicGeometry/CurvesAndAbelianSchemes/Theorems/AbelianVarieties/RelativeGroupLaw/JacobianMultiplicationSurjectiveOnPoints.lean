@@ -1,7 +1,4 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawKernel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.MultiplicationMap.JacobianUnramifiedOfUnit
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_nsmul_surjective_of_isAlgClosed_of_connectedSpace
 
@@ -39,8 +36,8 @@ theorem subsingleton_kaehler_of_surjective
 theorem formallyEtale_of_formallySmooth_of_bijective [Algebra.FormallySmooth R T]
     (h : Function.Bijective (KaehlerDifferential.mapBaseChange R S T)) :
     Algebra.FormallyEtale S T := by
-  haveI hΩ : Subsingleton Ω[T⁄S] := subsingleton_kaehler_of_surjective h.2
-  haveI : Algebra.FormallyUnramified S T := ⟨hΩ⟩
+  have hΩ : Subsingleton Ω[T⁄S] := subsingleton_kaehler_of_surjective h.2
+  have : Algebra.FormallyUnramified S T := ⟨hΩ⟩
 
   have hδ : ∀ x, Algebra.H1Cotangent.δ R S T x = 0 := by
     intro x
@@ -51,7 +48,7 @@ theorem formallyEtale_of_formallySmooth_of_bijective [Algebra.FormallySmooth R T
       exact hex.apply_apply_eq_zero x
     rwa [LinearMap.ker_eq_bot.mpr h.1, Submodule.mem_bot] at hmem
 
-  haveI hH1 : Subsingleton (Algebra.H1Cotangent S T) := by
+  have hH1 : Subsingleton (Algebra.H1Cotangent S T) := by
     refine ⟨fun a b => ?_⟩
     have hex := Algebra.H1Cotangent.exact_map_δ R S T
     have ha : a ∈ Set.range (Algebra.H1Cotangent.map R S T T) := (hex a).mp (hδ a)
@@ -59,8 +56,8 @@ theorem formallyEtale_of_formallySmooth_of_bijective [Algebra.FormallySmooth R T
     obtain ⟨a', rfl⟩ := ha
     obtain ⟨b', rfl⟩ := hb
     rw [Subsingleton.elim a' b']
-  haveI : Module.Projective T Ω[T⁄S] := Module.Projective.of_free
-  haveI : Algebra.FormallySmooth S T := ⟨inferInstance, hH1⟩
+  have : Module.Projective T Ω[T⁄S] := Module.Projective.of_free
+  have : Algebra.FormallySmooth S T := ⟨inferInstance, hH1⟩
   exact Algebra.FormallyEtale.of_formallyUnramified_and_formallySmooth
 
 theorem mapBaseChange_surjective_of_formallyUnramified [Algebra.FormallyUnramified S T] :
@@ -83,9 +80,9 @@ theorem formallyEtale_of_formallyUnramified_of_isStandardSmoothOfRelativeDimensi
     [Algebra.IsStandardSmoothOfRelativeDimension n R T]
     [Algebra.FormallyUnramified S T] :
     Algebra.FormallyEtale S T := by
-  haveI : Algebra.IsStandardSmooth R S :=
+  have : Algebra.IsStandardSmooth R S :=
     Algebra.IsStandardSmoothOfRelativeDimension.isStandardSmooth n
-  haveI : Algebra.IsStandardSmooth R T :=
+  have : Algebra.IsStandardSmooth R T :=
     Algebra.IsStandardSmoothOfRelativeDimension.isStandardSmooth n
   refine formallyEtale_of_formallySmooth_of_bijective (R := R) ?_
   have hsurj := mapBaseChange_surjective_of_formallyUnramified (R := R) (S := S) (T := T)
@@ -93,7 +90,7 @@ theorem formallyEtale_of_formallyUnramified_of_isStandardSmoothOfRelativeDimensi
   | inl hT =>
       exact ⟨fun a b _ => Subsingleton.elim _ _, hsurj⟩
   | inr hT =>
-      haveI : Nontrivial S := (algebraMap S T).domain_nontrivial
+      have : Nontrivial S := (algebraMap S T).domain_nontrivial
       have hS : Module.rank S Ω[S⁄R] = n :=
         Algebra.IsStandardSmoothOfRelativeDimension.rank_kaehlerDifferential n
       have hTr : Module.rank T Ω[T⁄R] = n :=
@@ -108,13 +105,13 @@ theorem etale_of_formallyUnramified_of_isStandardSmoothOfRelativeDimension (n : 
     [Algebra.IsStandardSmoothOfRelativeDimension n R T]
     [Algebra.FormallyUnramified S T] :
     Algebra.Etale S T := by
-  haveI := formallyEtale_of_formallyUnramified_of_isStandardSmoothOfRelativeDimension
+  have := formallyEtale_of_formallyUnramified_of_isStandardSmoothOfRelativeDimension
     (R := R) (S := S) (T := T) n
-  haveI : Algebra.IsStandardSmooth R S :=
+  have : Algebra.IsStandardSmooth R S :=
     Algebra.IsStandardSmoothOfRelativeDimension.isStandardSmooth n
-  haveI : Algebra.IsStandardSmooth R T :=
+  have : Algebra.IsStandardSmooth R T :=
     Algebra.IsStandardSmoothOfRelativeDimension.isStandardSmooth n
-  haveI : Algebra.FinitePresentation S T :=
+  have : Algebra.FinitePresentation S T :=
     Algebra.FinitePresentation.of_restrict_scalars_finitePresentation R S T
   exact Algebra.Etale.mk
 
@@ -148,7 +145,7 @@ theorem ringHom_etale_of_formallyUnramified_of_locally_isStandardSmoothOfRelativ
       have := congrArg (Ideal.map ψ) hsS
       rwa [Ideal.map_span, Ideal.map_top] at this
     have h2 : Ideal.span sT * Ideal.span (ψ '' sS) = Ideal.span (Set.range g) := by
-      rw [Ideal.span_mul_span']
+      rw [Ideal.span_mul_span]
       congr 1
       ext x
       simp only [Set.mem_mul, Set.mem_image, Set.mem_range, g, ι, Prod.exists, Subtype.exists,
@@ -293,9 +290,9 @@ theorem appLE_basicOpen_basicOpen
     (e' : X.basicOpen s ≤ f ⁻¹ᵁ Y.basicOpen r) :
     P (f.appLE (Y.basicOpen r) (X.basicOpen s) e').hom := by
   have ha : IsAffineOpen (X.basicOpen (f.appLE U V e r)) := V.2.basicOpen _
-  haveI := V.2.isLocalization_basicOpen (f.appLE U V e r)
-  haveI := U.2.isLocalization_basicOpen r
-  haveI := ha.isLocalization_basicOpen s
+  have := V.2.isLocalization_basicOpen (f.appLE U V e r)
+  have := U.2.isLocalization_basicOpen r
+  have := ha.isLocalization_basicOpen s
   have heq : f.appLE (Y.basicOpen r) (X.basicOpen s) e' =
       f.appLE (Y.basicOpen r) (X.basicOpen (f.appLE U V e r)) (by simp [Scheme.Hom.appLE]) ≫
         CommRingCat.ofHom (algebraMap _ _) := by
@@ -348,8 +345,8 @@ theorem eq_of_isStandardSmoothOfRelativeDimension_appLE {X Y : Scheme.{u}} (f : 
       ers₂).hom.IsStandardSmoothOfRelativeDimension n :=
     (f.appLE_congr ers₂' rfl hBs₂ (fun g => g.hom.IsStandardSmoothOfRelativeDimension n)).mp hC
 
-  haveI : Nonempty (X.basicOpen s₂) := ⟨⟨x, hxs₂⟩⟩
-  haveI : Nontrivial Γ(X, X.basicOpen s₂) := inferInstance
+  have : Nonempty (X.basicOpen s₂) := ⟨⟨x, hxs₂⟩⟩
+  have : Nontrivial Γ(X, X.basicOpen s₂) := inferInstance
   algebraize [(f.appLE (Y.basicOpen r₂) (X.basicOpen s₂) ers₂).hom]
   have h1 : Module.rank Γ(X, X.basicOpen s₂) Ω[Γ(X, X.basicOpen s₂)⁄Γ(Y, Y.basicOpen r₂)] = n :=
     Algebra.IsStandardSmoothOfRelativeDimension.rank_kaehlerDifferential n
@@ -486,7 +483,7 @@ theorem nsmul_eq_pow (G : RelativeGroupLaw R f) {T : Scheme.{u}} (t : T ⟶ Spec
     (n : ℕ) (x : SchemeHomOver t f) :
     letI := G.pointGroup t
     G.nsmul t n x = x ^ n := by
-  letI := G.pointGroup t
+  let := G.pointGroup t
   induction n with
   | zero => rfl
   | succ n ih => rw [G.nsmul_succ, pow_succ, ih]; rfl
@@ -499,14 +496,14 @@ theorem nsmul_surjective {K : Type u} [Field K] [IsAlgClosed K] {A : Scheme.{u}}
     (n : ℕ) (hn : IsUnit (n : K)) :
     Function.Surjective (G.nsmul (𝟙 (Spec (CommRingCat.of K))) n) := by
   classical
-  haveI : JacobsonSpace A := LocallyOfFiniteType.jacobsonSpace f
+  have : JacobsonSpace A := LocallyOfFiniteType.jacobsonSpace f
 
   obtain ⟨d, hd⟩ := NeronStandardSmoothChart.exists_smoothOfRelativeDimension_of_preconnectedSpace f
-  haveI := hd
-  haveI : Etale (G.schemeNsmul n) := NeronEtaleOfBijectiveDifferential.groupLaw_etale_schemeNsmul G hcomm d n hn
+  have := hd
+  have : Etale (G.schemeNsmul n) := NeronEtaleOfBijectiveDifferential.groupLaw_etale_schemeNsmul G hcomm d n hn
   have hopenφ : IsOpenMap (G.schemeNsmul n) := (G.schemeNsmul n).isOpenMap
 
-  letI grp : CommGroup (SchemeHomOver (𝟙 (Spec (CommRingCat.of K))) f) :=
+  let grp : CommGroup (SchemeHomOver (𝟙 (Spec (CommRingCat.of K))) f) :=
     { G.pointGroup _ with mul_comm := fun a b => hcomm _ a b }
   have hpow : ∀ y : SchemeHomOver (𝟙 (Spec (CommRingCat.of K))) f, G.nsmul _ n y = y ^ n :=
     fun y => nsmul_eq_pow G _ n y

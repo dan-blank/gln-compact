@@ -87,13 +87,13 @@ variable (R : Type*) [CommRing R] [IsNoetherianRing R]
 theorem isNoetherianRing_fin : ∀ n : ℕ, IsNoetherianRing (MvPowerSeries (Fin n) R)
   | 0 => isNoetherianRing_of_surjective R _ MvPowerSeries.C MvPowerSeries.C_surjective
   | n + 1 => by
-    haveI := isNoetherianRing_fin n
+    have := isNoetherianRing_fin n
     exact isNoetherianRing_of_ringEquiv (PowerSeries (MvPowerSeries (Fin n) R))
       (optRingEquiv.symm.trans (MvPowerSeries.renameEquiv R (finSuccEquiv n).symm).toRingEquiv)
 
 theorem isNoetherianRing_of_finite (σ : Type*) [Finite σ] : IsNoetherianRing (MvPowerSeries σ R) := by
   obtain ⟨n, ⟨e⟩⟩ := Finite.exists_equiv_fin σ
-  haveI := isNoetherianRing_fin R n
+  have := isNoetherianRing_fin R n
   exact isNoetherianRing_of_ringEquiv (MvPowerSeries (Fin n) R)
     (MvPowerSeries.renameEquiv R e.symm).toRingEquiv
 

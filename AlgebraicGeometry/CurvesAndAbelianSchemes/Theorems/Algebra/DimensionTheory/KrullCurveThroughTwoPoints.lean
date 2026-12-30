@@ -1,6 +1,3 @@
-import Mathlib
-import ForMathlib.Compatibility.Statements
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Ideals.GenericFibreIrreducible
 section
 namespace FermatProofs.S_IntermediateField_mem_adjoin_sum_mul_of_isSeparable_of_algebraicIndependent
@@ -297,7 +294,7 @@ theorem mem_adjoin_simple_of_isSeparable_of_transcendental [Infinite F]
     have hfin : {a : F | Res.eval a = 0}.Finite := by
       have : {a : F | Res.eval a = 0} ⊆ ↑Res.roots.toFinset := by
         intro a ha
-        simp only [Set.mem_setOf_eq] at ha
+        simp only [Set.mem_ofPred_eq] at ha
         simp [mem_roots hRes0, ha]
       exact (Finset.finite_toSet _).subset this
     have hinf : {a : F | Res.eval a ≠ 0}.Infinite := by
@@ -348,7 +345,7 @@ theorem SepClosedIn.adjoin_transcendental [Infinite k] {F M : IntermediateField 
     (hFM : F ≤ M) (h : SepClosedIn F M) {t : L} (ht : Transcendental M t) :
     SepClosedIn ((adjoin F {t}).restrictScalars k) ((adjoin M {t}).restrictScalars k) := by
   intro y hy hsep
-  haveI : Infinite F := Infinite.of_injective (algebraMap k F) (algebraMap k F).injective
+  have : Infinite F := Infinite.of_injective (algebraMap k F) (algebraMap k F).injective
   let φ : F →+* M := (IntermediateField.inclusion hFM).toRingHom
   have hφ : ∀ a, algebraMap M L (φ a) = algebraMap F L a := fun a => rfl
   have hsc : ∀ m : M, IsSeparable F (algebraMap M L m) → ∃ a, φ a = m := by
@@ -440,8 +437,8 @@ theorem linearIndependent_powerBasis_over_adjoin {ι : Type*} {x : ι → E}
   classical
   set A : IntermediateField F E := F⟮α⟯
   set pb := adjoin.powerBasis hα
-  haveI : FiniteDimensional F A := adjoin.finiteDimensional hα
-  haveI : Algebra.IsAlgebraic F A := Algebra.IsAlgebraic.of_finite F A
+  have : FiniteDimensional F A := adjoin.finiteDimensional hα
+  have : Algebra.IsAlgebraic F A := Algebra.IsAlgebraic.of_finite F A
   have hxA : AlgebraicIndependent A x := hx.extendScalars A
 
   rw [← LinearIndependent.iff_fractionRing (Algebra.adjoin F (Set.range x))
@@ -491,15 +488,15 @@ theorem exists_bound_finrank_adjoin_of_fg (hfg : (⊤ : IntermediateField F E).F
   classical
   obtain ⟨T, hT⟩ := exists_isTranscendenceBasis F E
   set FT : IntermediateField F E := adjoin F (Set.range (Subtype.val : T → E)) with hFT
-  haveI halg : Algebra.IsAlgebraic FT E := hT.isAlgebraic_field
+  have halg : Algebra.IsAlgebraic FT E := hT.isAlgebraic_field
 
   obtain ⟨G, hG⟩ := hfg
-  haveI hfin : FiniteDimensional FT E := by
+  have hfin : FiniteDimensional FT E := by
     have h1 : adjoin FT (G : Set E) = ⊤ := by
       apply restrictScalars_injective F
       rw [restrictScalars_top, eq_top_iff, ← hG, restrictScalars_adjoin]
       exact adjoin.mono F _ _ Set.subset_union_right
-    haveI : FiniteDimensional FT (adjoin FT (G : Set E)) :=
+    have : FiniteDimensional FT (adjoin FT (G : Set E)) :=
       finiteDimensional_adjoin fun z _ => (Algebra.IsAlgebraic.isAlgebraic (R := FT) z).isIntegral
     rw [h1] at this
     exact topEquiv.toLinearEquiv.finiteDimensional
@@ -523,8 +520,8 @@ theorem exists_isSeparable_forall_mem_adjoin_of_fg (hfg : (⊤ : IntermediateFie
   obtain ⟨γ, hγsep, hγdeg⟩ := hPm
   refine ⟨γ, hγsep, fun θ hθ => ?_⟩
 
-  haveI : Algebra.IsSeparable F F⟮γ, θ⟯ := isSeparable_adjoin_pair_of_isSeparable F E hγsep hθ
-  haveI : FiniteDimensional F F⟮γ, θ⟯ := by
+  have : Algebra.IsSeparable F F⟮γ, θ⟯ := isSeparable_adjoin_pair_of_isSeparable F E hγsep hθ
+  have : FiniteDimensional F F⟮γ, θ⟯ := by
     apply finiteDimensional_adjoin
     rintro z (rfl | rfl)
     exacts [hγsep.isIntegral, hθ.isIntegral]
@@ -540,7 +537,7 @@ theorem exists_isSeparable_forall_mem_adjoin_of_fg (hfg : (⊤ : IntermediateFie
     exact Nat.le_findGreatest hle ⟨β, hβsep, le_rfl⟩
   have hγle : F⟮γ⟯ ≤ F⟮(β : E)⟯ := by
     rw [hβE]; apply adjoin.mono; simp
-  haveI : FiniteDimensional F F⟮(β : E)⟯ := adjoin.finiteDimensional hβsep.isIntegral
+  have : FiniteDimensional F F⟮(β : E)⟯ := adjoin.finiteDimensional hβsep.isIntegral
   have heq : F⟮γ⟯ = F⟮(β : E)⟯ :=
     eq_of_le_of_finrank_le hγle (hβdeg.trans hγdeg)
   rw [heq, hβE]
@@ -553,9 +550,9 @@ theorem exists_ne_adjoin_simple_eq {α : Type*} [Infinite α]
   obtain ⟨γ, hγsep, hγall⟩ := exists_isSeparable_forall_mem_adjoin_of_fg hfg
   set S₀ : IntermediateField F E := F⟮γ⟯ with hS₀
   have hθmem : ∀ a, θ a ∈ S₀ := fun a => hγall _ (hθ a)
-  haveI : FiniteDimensional F S₀ := adjoin.finiteDimensional hγsep.isIntegral
-  haveI : Algebra.IsAlgebraic F S₀ := Algebra.IsAlgebraic.of_finite _ _
-  haveI : Finite (IntermediateField F S₀) := by
+  have : FiniteDimensional F S₀ := adjoin.finiteDimensional hγsep.isIntegral
+  have : Algebra.IsAlgebraic F S₀ := Algebra.IsAlgebraic.of_finite _ _
+  have : Finite (IntermediateField F S₀) := by
     apply Field.finite_intermediateField_of_exists_primitive_element
     refine ⟨⟨γ, mem_adjoin_simple_self F γ⟩, ?_⟩
     apply lift_injective
@@ -806,8 +803,8 @@ theorem transcendental_restrictScalars_adjoin {L : Type*} [Field L] [Algebra k L
     (ht : Transcendental E t) : Transcendental ((adjoin E {θ}).restrictScalars k) t := by
   change Transcendental (adjoin E {θ}) t
   intro halg
-  haveI : FiniteDimensional E (adjoin E {θ}) := adjoin.finiteDimensional hθ
-  haveI : Algebra.IsIntegral E (adjoin E {θ}) := Algebra.IsIntegral.of_finite _ _
+  have : FiniteDimensional E (adjoin E {θ}) := adjoin.finiteDimensional hθ
+  have : Algebra.IsIntegral E (adjoin E {θ}) := Algebra.IsIntegral.of_finite _ _
   have hint : IsIntegral E t := isIntegral_trans (R := E) _ halg.isIntegral
   exact ht hint.isAlgebraic
 
@@ -1036,10 +1033,10 @@ theorem mem_span_X_sub_C_of_aeval_eq_zero {R : Type*} [CommRing R] {σ : Type*} 
 theorem exists_sub_algebraMap_mem (k : Type u) [Field k] [IsAlgClosed k] {A : Type v} [CommRing A]
     [Algebra k A] [Algebra.FiniteType k A] (m : Ideal A) [hm : m.IsMaximal] (t : A) :
     ∃ c : k, t - algebraMap k A c ∈ m := by
-  letI : Field (A ⧸ m) := Ideal.Quotient.field m
-  haveI : Algebra.FiniteType k (A ⧸ m) := inferInstance
-  haveI : Module.Finite k (A ⧸ m) := finite_of_finite_type_of_isJacobsonRing k (A ⧸ m)
-  haveI : Algebra.IsIntegral k (A ⧸ m) := Algebra.IsIntegral.of_finite k (A ⧸ m)
+  let : Field (A ⧸ m) := Ideal.Quotient.field m
+  have : Algebra.FiniteType k (A ⧸ m) := inferInstance
+  have : Module.Finite k (A ⧸ m) := finite_of_finite_type_of_isJacobsonRing k (A ⧸ m)
+  have : Algebra.IsIntegral k (A ⧸ m) := Algebra.IsIntegral.of_finite k (A ⧸ m)
   obtain ⟨c, hc⟩ := (IsAlgClosed.algebraMap_bijective_of_isIntegral (k := k) (K := A ⧸ m)).2
     (Ideal.Quotient.mk m t)
   refine ⟨c, ?_⟩
@@ -1118,8 +1115,8 @@ theorem two_le_height_of_mem_of_mem (k : Type u) [Field k] {σ : Type*} [Decidab
   have hφ₂X : ∀ l, φ₂ (X l) = v₂ l := fun l => by simp [φ₂]
   let P₁ : Ideal (MvPolynomial σ k) := RingHom.ker φ₁.toRingHom
   let P₂ : Ideal (MvPolynomial σ k) := RingHom.ker φ₂.toRingHom
-  haveI hP₁ : P₁.IsPrime := RingHom.ker_isPrime _
-  haveI hP₂ : P₂.IsPrime := RingHom.ker_isPrime _
+  have hP₁ : P₁.IsPrime := RingHom.ker_isPrime _
+  have hP₂ : P₂.IsPrime := RingHom.ker_isPrime _
 
   have hcomp : φ₂.comp φ₁ = φ₂ := by
     apply MvPolynomial.algHom_ext
@@ -1155,7 +1152,7 @@ theorem two_le_height_of_mem_of_mem (k : Type u) [Field k] {σ : Type*} [Decidab
     intro h
     change φ₁ (X j - C b) = 0 at h
     rw [map_sub, hφ₁X] at h
-    simp only [v₁, if_neg hij.symm] at h
+    simp only [v₁, ite_eq_right hij.symm] at h
     have hne : (X j - C b : MvPolynomial σ k) ≠ 0 := by
       intro h'
       have := congrArg (MvPolynomial.eval fun _ => b + 1) h'
@@ -1177,7 +1174,7 @@ theorem two_le_height_of_mem_of_mem (k : Type u) [Field k] {σ : Type*} [Decidab
     · subst h2; exact hj
     · simp
 
-  haveI : (⊥ : Ideal (MvPolynomial σ k)).IsPrime := Ideal.isPrime_bot
+  have : (⊥ : Ideal (MvPolynomial σ k)).IsPrime := Ideal.isPrime_bot
   have h1 : (⊥ : Ideal (MvPolynomial σ k)).height + 1 ≤ P₁.height :=
     Ideal.height_add_one_le_of_lt_of_isPrime hbot
   have h2 : P₁.height + 1 ≤ P₂.height := Ideal.height_add_one_le_of_lt_of_isPrime hlt
@@ -1195,7 +1192,7 @@ theorem ringKrullDim_le_of_isIntegral {R S : Type*} [CommRing R] [CommRing S]
   intro q1 q2 hlt
   rw [← PrimeSpectrum.asIdeal_lt_asIdeal]
   obtain ⟨y, hy2, hy1⟩ := SetLike.exists_of_lt ((PrimeSpectrum.asIdeal_lt_asIdeal _ _).mpr hlt)
-  exact Ideal.comap_lt_comap_of_integral_mem_sdiff
+  exact Ideal.under_lt_under_of_integral_mem_sdiff
     ((PrimeSpectrum.asIdeal_le_asIdeal _ _).mpr hlt.le) ⟨hy2, hy1⟩
     (Algebra.IsIntegral.isIntegral y)
 
@@ -1209,8 +1206,8 @@ theorem exists_noether_two_le (k : Type u) [Field k] {A : Type v} [CommRing A] [
     ∃ s : ℕ, ∃ g : MvPolynomial (Fin s) k →ₐ[k] A, Function.Injective g ∧ g.Finite ∧ 2 ≤ s := by
   obtain ⟨s, g, hinj, hfin⟩ := exists_finite_inj_algHom_of_fg k A
   refine ⟨s, g, hinj, hfin, ?_⟩
-  letI : Algebra (MvPolynomial (Fin s) k) A := g.toRingHom.toAlgebra
-  haveI : Algebra.IsIntegral (MvPolynomial (Fin s) k) A := ⟨RingHom.Finite.to_isIntegral hfin⟩
+  let : Algebra (MvPolynomial (Fin s) k) A := g.toRingHom.toAlgebra
+  have : Algebra.IsIntegral (MvPolynomial (Fin s) k) A := ⟨RingHom.Finite.to_isIntegral hfin⟩
   have h1 : ringKrullDim A ≤ s := by
     rw [← ringKrullDim_mvPolynomial_fin k s]
     exact ringKrullDim_le_of_isIntegral (R := MvPolynomial (Fin s) k) (S := A)
@@ -1228,15 +1225,15 @@ theorem not_mem_of_mem_minimalPrimes {s : ℕ} (g : MvPolynomial (Fin s) k →�
     (hQ : Q ∈ (Ideal.span {(g (X i) - algebraMap k A a) * (g (X i) - algebraMap k A a')}).minimalPrimes) :
     (g (X j) - algebraMap k A b) * (g (X j) - algebraMap k A b') ∉ Q := by
   classical
-  haveI hQp : Q.IsPrime := hQ.1.1
+  have hQp : Q.IsPrime := hQ.1.1
   intro hmem
 
-  haveI : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing k A
+  have : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing k A
   have hQh : Q.height ≤ 1 := Ideal.height_le_one_of_isPrincipal_of_mem_minimalPrimes _ Q hQ
 
-  letI : Algebra (MvPolynomial (Fin s) k) A := g.toRingHom.toAlgebra
-  haveI : Algebra.IsIntegral (MvPolynomial (Fin s) k) A := ⟨RingHom.Finite.to_isIntegral hfin⟩
-  haveI : FaithfulSMul (MvPolynomial (Fin s) k) A :=
+  let : Algebra (MvPolynomial (Fin s) k) A := g.toRingHom.toAlgebra
+  have : Algebra.IsIntegral (MvPolynomial (Fin s) k) A := ⟨RingHom.Finite.to_isIntegral hfin⟩
+  have : FaithfulSMul (MvPolynomial (Fin s) k) A :=
     (faithfulSMul_iff_algebraMap_injective _ _).mpr hg
   let q : Ideal (MvPolynomial (Fin s) k) := Q.under (MvPolynomial (Fin s) k)
   have hqh : q.height ≤ 1 := by
@@ -1408,11 +1405,11 @@ theorem exists_ne_zero_forall_fibre
     fin_cases i <;> simp [ι', hb₃0, hb₃1, hξ']
   have hρ_inj : Function.Injective (rho k A' u w) := hρv
 
-  letI : Algebra R3 C2 := (rho k A' u w).toRingHom.toAlgebra
-  haveI : IsScalarTower k R3 C2 :=
+  let : Algebra R3 C2 := (rho k A' u w).toRingHom.toAlgebra
+  have : IsScalarTower k R3 C2 :=
     IsScalarTower.of_algebraMap_eq fun c => ((rho k A' u w).commutes c).symm
-  haveI : FaithfulSMul R3 C2 := (faithfulSMul_iff_algebraMap_injective R3 C2).mpr hρ_inj
-  haveI : Algebra.FiniteType R3 C2 := Algebra.FiniteType.of_restrictScalars_finiteType k R3 C2
+  have : FaithfulSMul R3 C2 := (faithfulSMul_iff_algebraMap_injective R3 C2).mpr hρ_inj
+  have : Algebra.FiniteType R3 C2 := Algebra.FiniteType.of_restrictScalars_finiteType k R3 C2
 
   have hfg : (⊤ : IntermediateField k Kf).FG := fg_top_fractionRing k A'
   have hsc : ∀ θ : Kf, IsSeparable k θ → θ ∈ (⊥ : IntermediateField k Kf) :=
@@ -1567,7 +1564,7 @@ theorem radical_span_isPrime_of_away {A : Type v} [CommRing A] (f₀ F : A)
     rw [Set.not_disjoint_iff] at hnd
     obtain ⟨x, ⟨n, rfl⟩, hxI⟩ := hnd
     obtain ⟨P, hP⟩ := hex
-    haveI := hP.1.1
+    have := hP.1.1
     exact havoid P hP (hP.1.1.mem_of_pow_mem n (hP.1.2 hxI))
   · set 𝔓 := (I.map φ).radical with h𝔓
     have heq : I.radical = 𝔓.comap φ := by
@@ -1576,12 +1573,12 @@ theorem radical_span_isPrime_of_away {A : Type v} [CommRing A] (f₀ F : A)
         exact Ideal.radical_mono Ideal.le_comap_map
       · rw [← Ideal.sInf_minimalPrimes]
         refine le_sInf fun P hP => ?_
-        haveI hPp : P.IsPrime := hP.1.1
+        have hPp : P.IsPrime := hP.1.1
         have hdisj : Disjoint ((Submonoid.powers f₀ : Submonoid A) : Set A) (P : Set A) := by
           rw [Set.disjoint_left]
           rintro _ ⟨n, rfl⟩ hn
           exact havoid P hP (hPp.mem_of_pow_mem n hn)
-        haveI : (P.map φ).IsPrime :=
+        have : (P.map φ).IsPrime :=
           IsLocalization.isPrime_of_isPrime_disjoint (Submonoid.powers f₀) A' P hPp hdisj
         have hunder : (P.map φ).comap φ = P := by
           have := IsLocalization.under_map_of_isPrime_disjoint (Submonoid.powers f₀) A' hPp hdisj
@@ -1599,7 +1596,7 @@ theorem irredHyp
     (m₀ m₁ : Ideal A) [m₀.IsMaximal] [m₁.IsMaximal] (_hne : m₀ ≠ m₁) :
     ∃ f : A, f ∈ m₀ ∧ f ∈ m₁ ∧ f ≠ 0 ∧ (Ideal.span {f}).radical.IsPrime := by
   classical
-  haveI : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing k A
+  have : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing k A
 
   obtain ⟨s, g, hg, hfin, hs⟩ := exists_noether_two_le k hA
   let i₀ : Fin s := ⟨0, by omega⟩
@@ -1640,7 +1637,7 @@ theorem irredHyp
     not_mem_of_mem_minimalPrimes k g hg hfin hi α₁ β₁ α₂ β₂ Q hQ
 
   let A' : Type v := Localization.Away f₀
-  haveI : IsDomain A' :=
+  have : IsDomain A' :=
     IsLocalization.isDomain_localization (powers_le_nonZeroDivisors_of_noZeroDivisors hf₀ne)
   have hinjA' : Function.Injective (algebraMap A A') :=
     IsLocalization.injective A' (powers_le_nonZeroDivisors_of_noZeroDivisors hf₀ne)
@@ -1679,7 +1676,7 @@ theorem irredHyp
   have har : MvPolynomial.eval a r ≠ 0 := right_ne_zero_of_mul ha
 
   let n : Ideal (MvPolynomial (Fin 3) k) := RingHom.ker (MvPolynomial.eval a)
-  haveI hn : n.IsMaximal :=
+  have hn : n.IsMaximal :=
     RingHom.ker_isMaximal_of_surjective _ fun c => ⟨C c, MvPolynomial.eval_C c⟩
   have hrn : r ∉ n := har
   have exists_place_above₆ := hr n hn hrn
@@ -1695,7 +1692,7 @@ theorem irredHyp
 
   have havoidF : ∀ Q ∈ (Ideal.span {f₀}).minimalPrimes, F ∉ Q := by
     intro Q hQ hFQ
-    haveI hQp : Q.IsPrime := hQ.1.1
+    have hQp : Q.IsPrime := hQ.1.1
     have hf₀Q : f₀ ∈ Q := hQ.1.2 (Ideal.subset_span (Set.mem_singleton _))
     have h1 : algebraMap k A (a 2) * f₂ ∈ Q := by
       have : algebraMap k A (a 2) * f₂ =
@@ -1714,11 +1711,11 @@ theorem irredHyp
 
   have havoid : ∀ P ∈ (Ideal.span {F}).minimalPrimes, f₀ ∉ P := by
     intro P hP hf₀P
-    haveI hPp : P.IsPrime := hP.1.1
+    have hPp : P.IsPrime := hP.1.1
     have hPh : P.height ≤ 1 := Ideal.height_le_one_of_isPrincipal_of_mem_minimalPrimes _ P hP
     obtain ⟨Q, hQ, hQP⟩ := Ideal.exists_minimalPrimes_le (I := Ideal.span {f₀}) (J := P)
       ((Ideal.span_singleton_le_iff_mem _).mpr hf₀P)
-    haveI hQp : Q.IsPrime := hQ.1.1
+    have hQp : Q.IsPrime := hQ.1.1
     have hFP : F ∈ P := hP.1.2 (Ideal.subset_span (Set.mem_singleton _))
     have hQne : Q ≠ P := fun h => havoidF Q hQ (h ▸ hFP)
     have hlt : Q < P := lt_of_le_of_ne hQP hQne
@@ -1726,7 +1723,7 @@ theorem irredHyp
       refine bot_lt_iff_ne_bot.mpr fun h => hf₀ne ?_
       have := hQ.1.2 (Ideal.subset_span (Set.mem_singleton f₀))
       simpa [h] using this
-    haveI : (⊥ : Ideal A).IsPrime := Ideal.isPrime_bot
+    have : (⊥ : Ideal A).IsPrime := Ideal.isPrime_bot
     have h1 := Ideal.height_add_one_le_of_lt_of_isPrime hbot
     have h2 := Ideal.height_add_one_le_of_lt_of_isPrime hlt
     rw [Ideal.height_bot, zero_add] at h1
@@ -1827,7 +1824,7 @@ theorem irredHyp
     · left
       rw [show J = ⊤ from htop, Ideal.map_top]
     · right
-      haveI : J.radical.IsPrime := hprime
+      have : J.radical.IsPrime := hprime
       rw [← Ideal.map_radical_of_surjective hψ hkerJ]
       exact Ideal.map_isPrime_of_surjective hψ (I := J.radical) (hkerJ.trans Ideal.le_radical)
   exact ⟨F, hFm₀, hFm₁, hFne, radical_span_isPrime_of_away f₀ F A' ⟨P₀, hP₀⟩ havoid hA'⟩
@@ -1871,7 +1868,7 @@ private lemma exists_ltSeries_comap_eq_last {R S : Type*} [CommRing R] [CommRing
     (l : LTSeries (PrimeSpectrum R)) :
     ∃ L : LTSeries (PrimeSpectrum S), L.length = l.length ∧
       PrimeSpectrum.comap (algebraMap R S) L.last = l.last := by
-  haveI : FaithfulSMul R S := (faithfulSMul_iff_algebraMap_injective R S).mpr hinj
+  have : FaithfulSMul R S := (faithfulSMul_iff_algebraMap_injective R S).mpr hinj
   induction l using RelSeries.inductionOn' with
   | singleton x =>
     obtain ⟨q, hq⟩ := Algebra.IsIntegral.comap_surjective R S x
@@ -1909,7 +1906,7 @@ theorem ringKrullDim_eq_of_isIntegral_of_injective {R S : Type*} [CommRing R] [C
     intro q1 q2 hlt
     rw [← PrimeSpectrum.asIdeal_lt_asIdeal]
     obtain ⟨y, hy2, hy1⟩ := SetLike.exists_of_lt ((PrimeSpectrum.asIdeal_lt_asIdeal _ _).mpr hlt)
-    exact Ideal.comap_lt_comap_of_integral_mem_sdiff
+    exact Ideal.under_lt_under_of_integral_mem_sdiff
       ((PrimeSpectrum.asIdeal_le_asIdeal _ _).mpr hlt.le) ⟨hy2, hy1⟩
       (Algebra.IsIntegral.isIntegral y)
 
@@ -1931,13 +1928,13 @@ theorem height_eq_of_isMaximal_mvPolynomial (k : Type u) [Field k] :
     simpa using this
   | succ n ih =>
     intro M hM
-    haveI := hM
+    have := hM
     let e : MvPolynomial (Fin (n + 1)) k ≃+* (MvPolynomial (Fin n) k)[X] :=
       (MvPolynomial.finSuccEquiv k n).toRingEquiv
     let M' : Ideal (MvPolynomial (Fin n) k)[X] := M.map e
-    haveI hM' : M'.IsMaximal := Ideal.map_isMaximal_of_equiv e
+    have hM' : M'.IsMaximal := Ideal.map_isMaximal_of_equiv e
     let p : Ideal (MvPolynomial (Fin n) k) := M'.under (MvPolynomial (Fin n) k)
-    haveI : M'.LiesOver p := ⟨rfl⟩
+    have : M'.LiesOver p := ⟨rfl⟩
     have hp : p.IsMaximal := by
       have : p = M'.comap (C : MvPolynomial (Fin n) k →+* (MvPolynomial (Fin n) k)[X]) := by
         simp only [p, Ideal.under_def, Polynomial.algebraMap_eq]
@@ -1953,12 +1950,12 @@ theorem height_eq_ringKrullDim_of_isMaximal (k : Type u) {A : Type v} [Field k] 
     [IsDomain A] [Algebra k A] [Algebra.FiniteType k A] (m : Ideal A) [hm : m.IsMaximal] :
     (m.height : WithBot ℕ∞) = ringKrullDim A := by
   obtain ⟨s, g, hinj, hfin⟩ := exists_finite_inj_algHom_of_fg k A
-  letI : Algebra (MvPolynomial (Fin s) k) A := g.toRingHom.toAlgebra
+  let : Algebra (MvPolynomial (Fin s) k) A := g.toRingHom.toAlgebra
   have hint : g.toRingHom.IsIntegral := RingHom.Finite.to_isIntegral hfin
-  haveI : Algebra.IsIntegral (MvPolynomial (Fin s) k) A := ⟨hint⟩
-  haveI : FaithfulSMul (MvPolynomial (Fin s) k) A :=
+  have : Algebra.IsIntegral (MvPolynomial (Fin s) k) A := ⟨hint⟩
+  have : FaithfulSMul (MvPolynomial (Fin s) k) A :=
     (faithfulSMul_iff_algebraMap_injective _ _).mpr hinj
-  haveI : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing k A
+  have : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing k A
   have hdim : ringKrullDim A = s := by
     rw [← ringKrullDim_mvPolynomial_fin k s]
     exact (ringKrullDim_eq_of_isIntegral_of_injective (R := MvPolynomial (Fin s) k) hinj).symm
@@ -1979,7 +1976,7 @@ theorem ringKrullDim_quotient_radical_span_add_one (k : Type u) {A : Type v} [Fi
     [IsDomain A] [Algebra k A] [Algebra.FiniteType k A] (m : Ideal A) [m.IsMaximal]
     {f : A} (hf : f ≠ 0) (hfm : f ∈ m) :
     ringKrullDim (A ⧸ (Ideal.span {f}).radical) + 1 = ringKrullDim A := by
-  haveI : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing k A
+  have : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing k A
   rw [ringKrullDim_quotient_radical]
   exact Module.ringKrullDim_quotient_add_one_of_mem_nonZeroDivisors
     (mem_nonZeroDivisors_of_ne_zero hf) (height_eq_ringKrullDim_of_isMaximal k m) hfm
@@ -1987,8 +1984,8 @@ theorem ringKrullDim_quotient_radical_span_add_one (k : Type u) {A : Type v} [Fi
 theorem exists_ringKrullDim_eq_natCast (k : Type u) (A : Type v) [Field k] [CommRing A]
     [Nontrivial A] [Algebra k A] [Algebra.FiniteType k A] : ∃ n : ℕ, ringKrullDim A = n := by
   obtain ⟨s, g, hinj, hfin⟩ := exists_finite_inj_algHom_of_fg k A
-  letI : Algebra (MvPolynomial (Fin s) k) A := g.toRingHom.toAlgebra
-  haveI : Algebra.IsIntegral (MvPolynomial (Fin s) k) A := ⟨RingHom.Finite.to_isIntegral hfin⟩
+  let : Algebra (MvPolynomial (Fin s) k) A := g.toRingHom.toAlgebra
+  have : Algebra.IsIntegral (MvPolynomial (Fin s) k) A := ⟨RingHom.Finite.to_isIntegral hfin⟩
   refine ⟨s, ?_⟩
   rw [← ringKrullDim_mvPolynomial_fin k s]
   exact (ringKrullDim_eq_of_isIntegral_of_injective (R := MvPolynomial (Fin s) k) hinj).symm
@@ -1997,7 +1994,7 @@ theorem exists_isMaximal_ne (k : Type u) {A : Type v} [Field k] [CommRing A] [Is
     [Algebra.FiniteType k A] (hA : 1 ≤ ringKrullDim A) (m : Ideal A) [hm : m.IsMaximal] :
     ∃ m' : Ideal A, m'.IsMaximal ∧ m' ≠ m := by
   by_contra! h
-  haveI : IsJacobsonRing A := isJacobsonRing_of_finiteType (A := k) (B := A)
+  have : IsJacobsonRing A := isJacobsonRing_of_finiteType (A := k) (B := A)
   have hjac : (⊥ : Ideal A).jacobson = ⊥ :=
     IsJacobsonRing.out ‹_› Ideal.isRadical_bot_of_noZeroDivisors
   have hle : m ≤ (⊥ : Ideal A).jacobson :=
@@ -2068,7 +2065,7 @@ theorem main : ∀ (n : ℕ) {A : Type v} [CommRing A] [IsDomain A] [Algebra k A
       ∃ P : Ideal A, P.IsPrime ∧ P ≤ n₀ ∧ P ≤ n₁ ∧ ringKrullDim (A ⧸ P) = 1 := by
     intro n₀ n₁ _ _ hne
     obtain ⟨P', hP', h0, h1', hdimP'⟩ := step k hA2 n₀ n₁ hne
-    haveI := hP'
+    have := hP'
 
     have hq : ringKrullDim (A ⧸ P') = (n - 1 : ℕ) := by
       obtain ⟨d, hd⟩ := exists_ringKrullDim_eq_natCast k (A ⧸ P')
@@ -2077,22 +2074,22 @@ theorem main : ∀ (n : ℕ) {A : Type v} [CommRing A] [IsDomain A] [Algebra k A
       rw [hd]
       have : d = n - 1 := by omega
       rw [this]
-    haveI hM0 : (n₀.map (Ideal.Quotient.mk P')).IsMaximal :=
+    have hM0 : (n₀.map (Ideal.Quotient.mk P')).IsMaximal :=
       Ideal.IsMaximal.map_of_surjective_of_ker_le Ideal.Quotient.mk_surjective
         (by rw [Ideal.mk_ker]; exact h0)
-    haveI hM1 : (n₁.map (Ideal.Quotient.mk P')).IsMaximal :=
+    have hM1 : (n₁.map (Ideal.Quotient.mk P')).IsMaximal :=
       Ideal.IsMaximal.map_of_surjective_of_ker_le Ideal.Quotient.mk_surjective
         (by rw [Ideal.mk_ker]; exact h1')
     obtain ⟨Q, hQ, hQ0, hQ1, hQdim⟩ := ih (n - 1) (by omega) hq (by omega)
       (n₀.map (Ideal.Quotient.mk P')) (n₁.map (Ideal.Quotient.mk P'))
-    haveI := hQ
+    have := hQ
     refine ⟨Q.comap (Ideal.Quotient.mk P'), Ideal.comap_isPrime _ Q, comap_mk_le h0 hQ0,
       comap_mk_le h1' hQ1, ?_⟩
     rw [ringKrullDim_quotient_comap_mk, hQdim]
   by_cases heq : m₀ = m₁
   · subst heq
     obtain ⟨m₂, hm₂, hne⟩ := exists_isMaximal_ne k hA1 m₀
-    haveI := hm₂
+    have := hm₂
     obtain ⟨P, hP, hP0, -, hd⟩ := key m₀ m₂ hne.symm
     exact ⟨P, hP, hP0, hP0, hd⟩
   · exact key m₀ m₁ heq

@@ -1,6 +1,4 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.DoubleComplex
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.HomologicalAlgebra.ModuleComplexes.CohomologyOfIsomorphicComplexes
 section
 namespace FermatProofs.TotalCohomologyExactRows₂
@@ -71,7 +69,7 @@ theorem dV_comp_aug_eq_aug_comp_columnCohomologyDiff (b : ℕ) :
 
 theorem exists_horizontalDiff_eq_of_cocycle (hex : ∀ p q : ℕ, Subsingleton (colH (transpose D) q (p + 1))) (P Q : ℕ)
     (x : D.C (P + 1) Q) (hx : D.dH (P + 1) Q x = 0) : ∃ b : D.C P Q, D.dH P Q b = x := by
-  haveI := hex P Q
+  have := hex P Q
   have hz : (⟨x, LinearMap.mem_ker.mpr hx⟩ : LinearMap.ker ((transpose D).dV Q (P + 1))) ∈
       colB (transpose D) Q (P + 1) :=
     (Submodule.Quotient.mk_eq_zero _).mp (Subsingleton.elim _ _)

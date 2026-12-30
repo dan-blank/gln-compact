@@ -1,8 +1,3 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Modules.ResidueSurjectiveLocusOpen
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.FramedPolarisedAbelianScheme
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackLocalSection
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.LineBundles.JacobianSectionsBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.LineBundles.JacobianSectionsFiniteProjective
 section
@@ -95,9 +90,9 @@ theorem injective_of_surjective_of_rankAtStalk_eq {B : Type*} [CommRing B] {F N 
   have hret : ∀ x : LinearMap.ker g, (e ((LinearMap.ker g).subtype x)).1 = x := fun x => by
     have hx : (LinearMap.ker g).subtype x = e.symm (LinearMap.inl B _ _ x) := by rw [he₁]; rfl
     rw [hx, LinearEquiv.apply_symm_apply]; rfl
-  haveI : Module.Finite B (LinearMap.ker g) :=
+  have : Module.Finite B (LinearMap.ker g) :=
     Module.Finite.of_surjective ((LinearMap.fst B _ _).comp e.toLinearMap) fun x => ⟨(LinearMap.ker g).subtype x, hret x⟩
-  haveI : Module.Flat B (LinearMap.ker g) :=
+  have : Module.Flat B (LinearMap.ker g) :=
     Module.Flat.of_retract (LinearMap.ker g).subtype ((LinearMap.fst B _ _).comp e.toLinearMap) (LinearMap.ext fun x => hret x)
   have hrk' := Module.rankAtStalk_eq_of_equiv e
   rw [Module.rankAtStalk_prod, hrk] at hrk'
@@ -119,14 +114,14 @@ variable {A : Type u} [CommRing A] {M : Type v} [AddCommGroup M] [Module A M] [M
 theorem bijective_fibre_iff (p : PrimeSpectrum A) :
     Function.Bijective (u.baseChange p.asIdeal.ResidueField) ↔
       Function.Surjective (u.baseChange p.asIdeal.ResidueField) ∧ Module.rankAtStalk M p = m := by
-  haveI : Nontrivial A := p.nontrivial
+  have : Nontrivial A := p.nontrivial
   rw [bijective_iff_surjective_and_finrank_eq, Module.rankAtStalk_eq p,
     (TensorProduct.piScalarRight A p.asIdeal.ResidueField p.asIdeal.ResidueField (Fin m)).finrank_eq, Module.finrank_fin_fun]
   exact and_congr_right fun _ => eq_comm
 
 theorem isOpen_setOf_bijective :
     IsOpen {𝔭 : PrimeSpectrum A | Function.Bijective (u.baseChange 𝔭.asIdeal.ResidueField)} := by
-  haveI : Module.FinitePresentation A M := Module.finitePresentation_of_projective A M
+  have : Module.FinitePresentation A M := Module.finitePresentation_of_projective A M
   have hU : {𝔭 : PrimeSpectrum A | Function.Bijective (u.baseChange 𝔭.asIdeal.ResidueField)} =
       {𝔭 : PrimeSpectrum A | Function.Surjective (u.baseChange 𝔭.asIdeal.ResidueField)} ∩
         {𝔭 : PrimeSpectrum A | Module.rankAtStalk M 𝔭 = m} := by
@@ -144,8 +139,8 @@ theorem fibre_comap_iff (B : Type u) [CommRing B] [Algebra A B] (q : PrimeSpectr
         Function.Surjective (u.baseChange (PrimeSpectrum.comap (algebraMap A B) q).asIdeal.ResidueField)) := by
   let φ : (PrimeSpectrum.comap (algebraMap A B) q).asIdeal.ResidueField →ₐ[A] q.asIdeal.ResidueField :=
     Ideal.ResidueField.mapₐ _ _ (Algebra.ofId A B) rfl
-  letI : Algebra (PrimeSpectrum.comap (algebraMap A B) q).asIdeal.ResidueField q.asIdeal.ResidueField := φ.toRingHom.toAlgebra
-  haveI : IsScalarTower A (PrimeSpectrum.comap (algebraMap A B) q).asIdeal.ResidueField q.asIdeal.ResidueField :=
+  let : Algebra (PrimeSpectrum.comap (algebraMap A B) q).asIdeal.ResidueField q.asIdeal.ResidueField := φ.toRingHom.toAlgebra
+  have : IsScalarTower A (PrimeSpectrum.comap (algebraMap A B) q).asIdeal.ResidueField q.asIdeal.ResidueField :=
     IsScalarTower.of_algebraMap_eq fun a => (φ.commutes a).symm
   constructor
   · rw [← bijective_baseChange_baseChange_iff (PrimeSpectrum.comap (algebraMap A B) q).asIdeal.ResidueField q.asIdeal.ResidueField u,
@@ -192,7 +187,7 @@ theorem solution
     have hrkN : ∀ q : PrimeSpectrum B, Module.rankAtStalk (B ⊗[A] M) q = m := fun q => by
       rw [Module.rankAtStalk_baseChange]; exact ((bijective_fibre_iff u _).mp (hq q)).2
     have hrkF : ∀ q : PrimeSpectrum B, Module.rankAtStalk (B ⊗[A] (Fin m → A)) q = m := fun q => by
-      haveI : Nontrivial A := (PrimeSpectrum.comap (algebraMap A B) q).nontrivial
+      have : Nontrivial A := (PrimeSpectrum.comap (algebraMap A B) q).nontrivial
       rw [Module.rankAtStalk_baseChange, Module.rankAtStalk_eq_finrank_of_free, Module.finrank_fin_fun]; rfl
     exact injective_of_surjective_of_rankAtStalk_eq (u.baseChange B) hsurj (funext fun q => (hrkF q).trans (hrkN q).symm)
 end
@@ -260,19 +255,19 @@ theorem solution
             (fun i => Scheme.Modules.pullbackLocalSection gA (τ i)) ↔
           Set.range (PrimeSpectrum.comap φ) ⊆ U) := by
   classical
-  letI modM : Module S Γ(𝓛, ⊤) := Module.compHom _ ((Scheme.ΓSpecIso (CommRingCat.of S)).inv ≫ f.appTop).hom
+  let modM : Module S Γ(𝓛, ⊤) := Module.compHom _ ((Scheme.ΓSpecIso (CommRingCat.of S)).inv ≫ f.appTop).hom
   obtain ⟨hfinM, hprojM⟩ := GoodReductionJacobian.AbelianSchemePropertyBundle.finite_projective_sections_of_closedImmersion_universe_zero L hA 𝓛 hinv hva
-  haveI := hfinM; haveI := hprojM
+  have := hfinM; have := hprojM
   let u : (Fin m → S) →ₗ[S] Γ(𝓛, ⊤) := Fintype.linearCombination S τ
   obtain ⟨hUopen, hiff⟩ :=
     LinearMap.isOpen_setOf_bijective_baseChange_residueField_and_forall_bijective_baseChange_iff u
   refine ⟨{𝔭 : PrimeSpectrum S | Function.Bijective (u.baseChange 𝔭.asIdeal.ResidueField)}, hUopen, ?_⟩
   intro S' _ φ A' f' gA hg
-  letI algS' : Algebra S S' := φ.toAlgebra
+  let algS' : Algebra S S' := φ.toAlgebra
   rw [show PrimeSpectrum.comap φ = PrimeSpectrum.comap (algebraMap S S') from rfl]
   refine Iff.trans ?_ (hiff S')
 
-  letI modN : Module S' Γ((Scheme.Modules.pullback gA).obj 𝓛, gA ⁻¹ᵁ ⊤) :=
+  let modN : Module S' Γ((Scheme.Modules.pullback gA).obj 𝓛, gA ⁻¹ᵁ ⊤) :=
     Module.compHom _ ((Scheme.ΓSpecIso (CommRingCat.of S')).inv ≫ f'.appLE ⊤ (gA ⁻¹ᵁ ⊤) le_top).hom
   obtain ⟨e, he⟩ := GoodReductionJacobian.AbelianSchemePropertyBundle.exists_linearEquiv_tensor_sections_pullback_universe_zero L hA 𝓛 hinv hva S' φ A' f' gA hg
 

@@ -13,9 +13,9 @@ theorem solution
     {X Y S : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (h : X ⟶ Y) (w : h ≫ g = f)
     [LocallyOfFiniteType f] [LocallyOfFiniteType g] [IsLocallyNoetherian S] :
     LocallyOfFinitePresentation h := by
-  haveI : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian g
-  haveI : LocallyOfFiniteType (h ≫ g) := by rw [w]; infer_instance
-  haveI : LocallyOfFiniteType h := locallyOfFiniteType_of_comp h g
+  have : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian g
+  have : LocallyOfFiniteType (h ≫ g) := by rw [w]; infer_instance
+  have : LocallyOfFiniteType h := locallyOfFiniteType_of_comp h g
   infer_instance
 end S_AlgebraicGeometry_locallyOfFinitePresentation_of_comp_eq_of_isLocallyNoetherian
 end FermatProofs

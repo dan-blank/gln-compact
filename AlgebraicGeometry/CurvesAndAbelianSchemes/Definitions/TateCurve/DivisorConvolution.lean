@@ -365,7 +365,6 @@ theorem two_mul_sum_Ico_id (M : ℕ) :
     · subst hM; simp
     · rw [Finset.sum_Ico_succ_top hM]
       push_cast
-      push_cast at ih
       linear_combination ih
 
 theorem six_mul_sum_Ico_sq (M : ℕ) :
@@ -377,7 +376,6 @@ theorem six_mul_sum_Ico_sq (M : ℕ) :
     · subst hM; simp
     · rw [Finset.sum_Ico_succ_top hM]
       push_cast
-      push_cast at ih
       linear_combination ih
 
 theorem six_mul_sum_Ico_mul_rev (M : ℕ) :
@@ -719,7 +717,6 @@ theorem four_mul_sum_Ico_cube (M : ℕ) :
     · subst hM; simp
     · rw [Finset.sum_Ico_succ_top hM]
       push_cast
-      push_cast at ih
       linear_combination ih
 
 theorem thirty_mul_sum_Ico_pow_four (M : ℕ) :
@@ -732,7 +729,6 @@ theorem thirty_mul_sum_Ico_pow_four (M : ℕ) :
     · subst hM; simp
     · rw [Finset.sum_Ico_succ_top hM]
       push_cast
-      push_cast at ih
       linear_combination ih
 
 theorem sixty_mul_sum_Ico_mul_cube_rev (M : ℕ) :

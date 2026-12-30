@@ -1,10 +1,5 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.Monoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionZeroScheme
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.Dual
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_isIso_ev_app_tensorUnit
 
@@ -50,17 +45,17 @@ theorem isEquivalence_tensorRight {Z : Y.Modules} (hZ : Scheme.Modules.IsInverti
 
 theorem isIso_ev_app (X : Y.Modules) (hX : Scheme.Modules.IsInvertible X) (N : Y.Modules) :
     IsIso ((ihom.ev X).app N) := by
-  haveI := isEquivalence_tensorLeft hX
+  have := isEquivalence_tensorLeft hX
   let e : ihom X ≅ (tensorLeft X).inv :=
     (ihom.adjunction X).rightAdjointUniq (tensorLeft X).asEquivalence.toAdjunction
-  haveI : (ihom X).Full := Functor.Full.of_iso e.symm
-  haveI : (ihom X).Faithful := Functor.Faithful.of_iso e.symm
-  haveI : IsIso (ihom.adjunction X).counit := Adjunction.counit_isIso_of_R_fully_faithful _
+  have : (ihom X).Full := Functor.Full.of_iso e.symm
+  have : (ihom X).Faithful := Functor.Faithful.of_iso e.symm
+  have : IsIso (ihom.adjunction X).counit := Adjunction.counit_isIso_of_R_fully_faithful _
   exact NatIso.isIso_app_of_isIso (ihom.adjunction X).counit N
 
 theorem whiskerRight_eq_zero_iff {L M Z : Y.Modules} (hZ : Scheme.Modules.IsInvertible Z) (f : L ⟶ M) :
     f ▷ Z = 0 ↔ f = 0 := by
-  haveI := isEquivalence_tensorRight hZ
+  have := isEquivalence_tensorRight hZ
   constructor
   · intro h
     apply (tensorRight Z).map_injective

@@ -1,6 +1,4 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.WeierstrassCurve.DivisionPolynomialMultiplication
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 namespace FermatProofs.S_WeierstrassCurve_finite_p_torsion_of_natCast_ne_zero
 
 set_option autoImplicit false
@@ -25,7 +23,7 @@ omit [DecidableEq F] in
 private lemma eval_ΨSq_eq_zero_iff_preΨ'_specialFibre (hp : p.Prime) (hp5 : 5 ≤ p) {x : F} :
     (W.ΨSq (p : ℤ)).eval x = 0 ↔ (W.preΨ' p).eval x = 0 := by
   have hodd : ¬ Even p := Nat.not_even_iff_odd.mpr (hp.odd_of_ne_two (by omega))
-  rw [ΨSq_ofNat, if_neg hodd, mul_one, eval_pow, pow_eq_zero_iff two_ne_zero]
+  rw [ΨSq_ofNat, ite_eq_right hodd, mul_one, eval_pow, pow_eq_zero_iff two_ne_zero]
 
 omit [DecidableEq F] in
 
@@ -33,7 +31,7 @@ lemma preΨ'_p_ne_zero_of_natCast_ne_zero (hp : p.Prime) (hp5 : 5 ≤ p) (hpF : 
     W.preΨ' p ≠ 0 := by
   have hodd : ¬ Even p := Nat.not_even_iff_odd.mpr (hp.odd_of_ne_two (by omega))
   have hdeg : (W.preΨ' p).natDegree = (p ^ 2 - 1) / 2 := by
-    rw [W.natDegree_preΨ' hpF, if_neg hodd]
+    rw [W.natDegree_preΨ' hpF, ite_eq_right hodd]
   intro h
   rw [h, natDegree_zero] at hdeg
   have h25 : 5 ^ 2 ≤ p ^ 2 := Nat.pow_le_pow_left hp5 2
@@ -109,8 +107,8 @@ theorem finite_n_torsionGen_of_natCast_ne_zero [W.IsElliptic] (hp : p.Prime) (hp
     (Equiv.refl F).subtypeEquiv fun x => by
       rw [Multiset.mem_toFinset, mem_roots hne, IsRoot]
       exact Iff.rfl
-  haveI : Finite {x : F // (W.preΨ' p).eval x = 0} := Finite.of_equiv _ hequiv.symm
-  haveI hfibFin : ∀ x : {x : F // (W.preΨ' p).eval x = 0},
+  have : Finite {x : F // (W.preΨ' p).eval x = 0} := Finite.of_equiv _ hequiv.symm
+  have hfibFin : ∀ x : {x : F // (W.preΨ' p).eval x = 0},
       Finite {y : F // W.toAffine.Equation x.1 y} := fun x => finite_equation_fiber x.1
   let toPoint : Option ((x : {x : F // (W.preΨ' p).eval x = 0}) ×
       {y : F // W.toAffine.Equation x.1 y}) → W.toAffine.Point :=
@@ -145,9 +143,9 @@ theorem card_p_torsion_le_of_natCast_ne_zero [W.IsElliptic] (hp : p.Prime) (hp5 
     (Equiv.refl F).subtypeEquiv fun x => by
       rw [Multiset.mem_toFinset, mem_roots hne, IsRoot]
       exact Iff.rfl
-  haveI : Finite {x : F // (W.preΨ' p).eval x = 0} := Finite.of_equiv _ hequiv.symm
-  haveI : Fintype {x : F // (W.preΨ' p).eval x = 0} := Fintype.ofFinite _
-  haveI hfibFin : ∀ x : {x : F // (W.preΨ' p).eval x = 0},
+  have : Finite {x : F // (W.preΨ' p).eval x = 0} := Finite.of_equiv _ hequiv.symm
+  have : Fintype {x : F // (W.preΨ' p).eval x = 0} := Fintype.ofFinite _
+  have hfibFin : ∀ x : {x : F // (W.preΨ' p).eval x = 0},
       Finite {y : F // W.toAffine.Equation x.1 y} := fun x => finite_equation_fiber x.1
 
   let toPoint : Option ((x : {x : F // (W.preΨ' p).eval x = 0}) ×
@@ -193,7 +191,7 @@ theorem card_p_torsion_le_of_natCast_ne_zero [W.IsElliptic] (hp : p.Prime) (hp5 
 
   have hodd : ¬ Even p := Nat.not_even_iff_odd.mpr (hp.odd_of_ne_two (by omega))
   have hdeg : (W.preΨ' p).natDegree = (p ^ 2 - 1) / 2 := by
-    rw [W.natDegree_preΨ' hpF, if_neg hodd]
+    rw [W.natDegree_preΨ' hpF, ite_eq_right hodd]
   have hroots : (W.preΨ' p).roots.toFinset.card ≤ (p ^ 2 - 1) / 2 := by
     calc (W.preΨ' p).roots.toFinset.card
         ≤ Multiset.card (W.preΨ' p).roots := Multiset.toFinset_card_le _

@@ -1,9 +1,4 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationPicZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationRosati
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackMonoidalBasic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.Polarisation.MumfordBundleSlice
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.DualMonoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.RigidifiedLineBundles.PicardTrivialFromPoints
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.TensorMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IntegralReduced.SmoothPreconnected
@@ -109,15 +104,15 @@ theorem main (hc : L.IsCommutative) (hA : AbelianSchemePropertyBundle k f) [IsAl
   intro hP
   have hsl := hslice.mp hP
 
-  haveI : IsProper f := hA.proper
-  haveI : Smooth f := hA.smooth
-  haveI : ConnectedSpace ↥A := by
+  have : IsProper f := hA.proper
+  have : Smooth f := hA.smooth
+  have : ConnectedSpace ↥A := by
     have h := hA.connectedFibres default
     have huniv : f.base ⁻¹' {default} = Set.univ := by
       ext a; simp [Subsingleton.elim (f.base a) default]
     rw [huniv] at h
     exact connectedSpace_iff_univ.mpr h
-  haveI : IsIntegral A := AlgebraicGeometry.isIntegral_of_smooth_of_preconnectedSpace f
+  have : IsIntegral A := AlgebraicGeometry.isIntegral_of_smooth_of_preconnectedSpace f
 
   let e₀ : SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) f := L.one (𝟙 (Spec (CommRingCat.of k)))
   let Mv := Scheme.Modules.dual M

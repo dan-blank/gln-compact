@@ -1,4 +1,3 @@
-import Mathlib
 import ForMathlib.Compatibility.Declarations
 
 section
@@ -172,7 +171,7 @@ variable (R A B M : Type*) [CommRing R]
     [AddCommGroup M] [Module R M]
 
 scoped instance instIsTopologicalAddGroup_algebraicGeometry [TopologicalSpace A] [Module.Finite R M] :
-    IsTopologicalAddGroup (M ⊗[R] A) := IsModuleTopology.topologicalAddGroup A (M ⊗[R] A)
+    IsTopologicalAddGroup (M ⊗[R] A) := IsModuleTopology.isTopologicalAddGroup A (M ⊗[R] A)
 
 end ring
 

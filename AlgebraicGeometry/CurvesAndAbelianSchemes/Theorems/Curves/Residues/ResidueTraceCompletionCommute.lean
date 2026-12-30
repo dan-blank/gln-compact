@@ -1,20 +1,4 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.DivisorClassGroup
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.RatFuncPlaces
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.IsCurveOver
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModularCurve.CanonicalDivisor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModularCurve.CanonicalDivisorUniformizer
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.Repartitions
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.AdelicIndex
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.CanonicalDivisor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.LocalResidue
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.DivisorPushforwardPullback
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.DedekindDomain.CompletionResidueField
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.PlaceCompletion
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.TateResidue
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.PlacesOverDVR
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.ResidueOrderAtPlace
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.Residues.TateResidueTraceCompatibility
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.Residues.TateResidueAgreement
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.Residues.TateResidueChainRule
@@ -514,10 +498,10 @@ def poleWindowKSubmod (πh : u.adicCompletionIntegers) (M : ℕ) :
     Submodule K u.adicCompletion where
   carrier := {x | (πh : u.adicCompletion)^M * x ∈ u.adicCompletionIntegers}
   add_mem' {a b} ha hb := by
-    simp only [Set.mem_setOf_eq, mul_add] at ha hb ⊢; exact add_mem ha hb
-  zero_mem' := by simp only [Set.mem_setOf_eq, mul_zero]; exact zero_mem _
+    simp only [Set.mem_ofPred_eq, mul_add] at ha hb ⊢; exact add_mem ha hb
+  zero_mem' := by simp only [Set.mem_ofPred_eq, mul_zero]; exact zero_mem _
   smul_mem' c x hx := by
-    simp only [Set.mem_setOf_eq] at hx ⊢
+    simp only [Set.mem_ofPred_eq] at hx ⊢
     rw [Algebra.smul_def, IsScalarTower.algebraMap_apply K L u.adicCompletion, mul_left_comm]
     exact mul_mem ((algebraMap_mem_adicCompletionIntegers_iff u _).mpr
       (u.algebraMap_mem' c)) hx
@@ -598,7 +582,7 @@ theorem finiteDimensional_ker_inf_poleWindow [u.FiniteResidue]
     (πh : u.adicCompletionIntegers) (hπh : Irreducible πh) (M : ℕ) :
     FiniteDimensional K
       ((LinearMap.ker (tateProj u) ⊓ poleWindowKSubmod u πh M : Submodule K _)) := by
-  haveI := hPW u πh hπh M
+  have := hPW u πh hπh M
   set A := adicIntegersKSubmod u
   set P := poleWindowKSubmod u πh M
   let A' : Submodule K P := A.comap P.subtype
@@ -626,7 +610,7 @@ theorem finiteDimensional_principalPart_range [u.FiniteResidue]
         ((LinearMap.id - tateProj u) ∘ₗ completionMulLeft u fh ∘ₗ (adicIntegersKSubmod u).subtype)) := by
   obtain ⟨πh, hπh⟩ := IsDiscreteValuationRing.exists_irreducible u.adicCompletionIntegers
   obtain ⟨M, hM⟩ := hCP u πh hπh fh
-  haveI := finiteDimensional_ker_inf_poleWindow u hPW πh hπh M
+  have := finiteDimensional_ker_inf_poleWindow u hPW πh hπh M
   refine Submodule.finiteDimensional_of_le
     (S₂ := LinearMap.ker (tateProj u) ⊓ poleWindowKSubmod u πh M) ?_
   rintro y ⟨⟨a, ha⟩, rfl⟩
@@ -652,8 +636,8 @@ theorem commFinite_of_clearPole_of_poleWindowFinite
     ext x
     show fh * (gh * x) = gh * (fh * x)
     ring
-  haveI hRf := finiteDimensional_principalPart_range u hCP hPW fh
-  haveI hRg := finiteDimensional_principalPart_range u hCP hPW gh
+  have hRf := finiteDimensional_principalPart_range u hCP hPW fh
+  have hRg := finiteDimensional_principalPart_range u hCP hPW gh
   set pA := tateProj u
   set A := adicIntegersKSubmod u
   set Rf := LinearMap.range ((LinearMap.id - pA) ∘ₗ completionMulLeft u fh ∘ₗ A.subtype)
@@ -661,13 +645,13 @@ theorem commFinite_of_clearPole_of_poleWindowFinite
   set S : Submodule K u.adicCompletion :=
     Submodule.map (pA ∘ₗ completionMulLeft u gh) Rf ⊔ Submodule.map (pA ∘ₗ completionMulLeft u fh) Rg
 
-  haveI : FiniteDimensional K (Submodule.map (pA ∘ₗ completionMulLeft u gh) Rf) := Module.Finite.map _ _
-  haveI : FiniteDimensional K (Submodule.map (pA ∘ₗ completionMulLeft u fh) Rg) := Module.Finite.map _ _
-  haveI hSfin : FiniteDimensional K S := Submodule.finiteDimensional_sup _ _
+  have : FiniteDimensional K (Submodule.map (pA ∘ₗ completionMulLeft u gh) Rf) := Module.Finite.map _ _
+  have : FiniteDimensional K (Submodule.map (pA ∘ₗ completionMulLeft u fh) Rg) := Module.Finite.map _ _
+  have hSfin : FiniteDimensional K S := Submodule.finiteDimensional_sup _ _
 
   have hSle : S ≤ LinearMap.range pA :=
     tateComm_target_le_range u pA (completionMulLeft u fh) (completionMulLeft u gh) Rf Rg
-  haveI : FiniteDimensional K (S.comap (LinearMap.range pA).subtype) := by
+  have : FiniteDimensional K (S.comap (LinearMap.range pA).subtype) := by
     have e := Submodule.comapSubtypeEquivOfLe hSle
     exact FiniteDimensional.of_injective e.toLinearMap e.injective
 
@@ -730,7 +714,7 @@ theorem isOpen_setOf_valued_le {γ : ℤᵐ⁰} (hγ : γ ≠ 0) :
   have hset : {y : v.adicCompletion K | Valued.v y ≤ γ}
       = {y : v.adicCompletion K | (vK).restrict y ≤ (vK).restrict z} := by
     ext y
-    simp only [Set.mem_setOf_eq, Valuation.restrict_le_iff, hz]
+    simp only [Set.mem_ofPred_eq, Valuation.restrict_le_iff, hz]
   rw [hset]
   exact Valued.isOpen_closedBall _ hr0
 
@@ -809,7 +793,7 @@ theorem exists_sub_mem_completionIdeal_pow (n : ℕ) (y : O_W) :
       WithZero.exp_ne_zero).preimage (continuous_sub_right y.val)
   have hy_mem : y.val ∈ {z : w.adicCompletion |
       Valued.v (z - y.val) ≤ WithZero.exp (-(n : ℤ))} := by
-    simp only [Set.mem_setOf_eq, sub_self, _root_.map_zero]; exact WithZero.zero_le _
+    simp only [Set.mem_ofPred_eq, sub_self, _root_.map_zero]; exact WithZero.zero_le _
   have hmeet := mem_closure_iff.mp
     ((denseRange_algebraMap F w.heightOneSpectrum) y.val) _ hball_open hy_mem
 
@@ -982,7 +966,7 @@ theorem poleWindowFinite_of_DVRQuotPowKFinite
     (hDVR : DVRQuotientPowFinite K L) :
     TateBoundedPoleQuotientFinite K L := by
   intro u _ πh hπh M
-  haveI := hDVR u πh hπh M
+  have := hDVR u πh hπh M
 
   have e := (poleWindowShiftEquiv u πh hπh M).toLinearMap
   let e' := Submodule.Quotient.equiv
@@ -1089,14 +1073,14 @@ theorem finiteDimensional_restrictScalarsQuot_pow [u.FiniteResidue]
       (Submodule.restrictScalars K (Ideal.span {πh^M} : Ideal u.adicCompletionIntegers)).map
         (Submodule.restrictScalars K (Ideal.span {πh^(M+1)} : Ideal _)).mkQ with hN_def
 
-    haveI hquot : FiniteDimensional K
+    have hquot : FiniteDimensional K
         ((u.adicCompletionIntegers ⧸
           (Ideal.span {πh^(M+1)} : Ideal _).restrictScalars K) ⧸ N) := by
-      haveI := ih
+      have := ih
       exact Module.Finite.equiv
         (Submodule.quotientQuotientEquivQuotient _ _ hle').symm
 
-    haveI hN : FiniteDimensional K N := by
+    have hN : FiniteDimensional K N := by
       set φ : u.adicCompletionIntegers →ₗ[K] (u.adicCompletionIntegers ⧸
           (Ideal.span {πh^(M+1)} : Ideal u.adicCompletionIntegers).restrictScalars K) :=
         (Submodule.restrictScalars K
@@ -1124,9 +1108,9 @@ theorem finiteDimensional_restrictScalarsQuot_pow [u.FiniteResidue]
       let e₂ : (u.adicCompletionIntegers ⧸ LinearMap.ker φ) ≃ₗ[K] LinearMap.range φ :=
         φ.quotKerEquivRange
       let e₃ : (LinearMap.range φ : Submodule K _) ≃ₗ[K] N := LinearEquiv.ofEq _ _ hrange
-      haveI hCK : FiniteDimensional K (u.adicCompletionIntegers ⧸
+      have hCK : FiniteDimensional K (u.adicCompletionIntegers ⧸
           (Ideal.span {πh} : Ideal u.adicCompletionIntegers).restrictScalars K) := by
-        haveI := hCot u πh hπh
+        have := hCot u πh hπh
         exact Module.Finite.equiv
           (Submodule.Quotient.restrictScalarsEquiv K
             (Ideal.span {πh} : Ideal u.adicCompletionIntegers)).symm
@@ -1138,14 +1122,14 @@ theorem finiteDimensional_idealQuot_pow [u.FiniteResidue]
     (πh : u.adicCompletionIntegers) (hπh : Irreducible πh) (M : ℕ) :
     FiniteDimensional K
       (u.adicCompletionIntegers ⧸ (Ideal.span {πh^M} : Ideal u.adicCompletionIntegers)) := by
-  haveI := finiteDimensional_restrictScalarsQuot_pow u hCot πh hπh M
+  have := finiteDimensional_restrictScalarsQuot_pow u hCot πh hπh M
   exact Module.Finite.equiv (Submodule.Quotient.restrictScalarsEquiv K _)
 
 theorem DVRQuotPowKFinite_of_cotangent
     (hCot : DVRCotangentFinite K L) :
     DVRQuotientPowFinite K L := by
   intro u _ πh hπh M
-  haveI := finiteDimensional_idealQuot_pow u hCot πh hπh M
+  have := finiteDimensional_idealQuot_pow u hCot πh hπh M
   exact Module.Finite.equiv (quotPiPowEquivIdealQuot u πh M).symm
 
 theorem commFinite_of_cotangent [∀ u : Place K L, u.FiniteResidue]
@@ -1233,7 +1217,7 @@ def quotSpanIrreducibleEquivResidueField (πh : u.adicCompletionIntegers) (hπh 
 
 theorem tateResidue_DVRCotangentKFinite : DVRCotangentFinite K L := by
   intro u _ πh hπh
-  haveI : Module.Finite K u.ResidueField := FiniteResidue.finite
+  have : Module.Finite K u.ResidueField := FiniteResidue.finite
   exact Module.Finite.equiv (quotSpanIrreducibleEquivResidueField u πh hπh).symm
 
 theorem tateCommutatorFinite_of_finiteResidue [∀ u : Place K L, u.FiniteResidue] :
@@ -1576,9 +1560,9 @@ private theorem _root_.AlgebraicCurve.Place.comap_algebraMap_ne_top [Algebra.IsI
     ValuationSubring.mem_comap.mp (htop ▸ ValuationSubring.mem_top f)
 
   refine SetLike.ext fun x => ⟨fun _ => ValuationSubring.mem_top x, fun _ => ?_⟩
-  letI : Algebra F w.toValuationSubring :=
+  let : Algebra F w.toValuationSubring :=
     ((algebraMap F F').codRestrict w.toValuationSubring.toSubring hF).toAlgebra
-  letI : IsScalarTower F w.toValuationSubring F' :=
+  let : IsScalarTower F w.toValuationSubring F' :=
     IsScalarTower.of_algebraMap_eq fun f => rfl
   have hx : _root_.IsIntegral w.toValuationSubring x :=
     (Algebra.IsIntegral.isIntegral (R := F) x).tower_top
@@ -2321,18 +2305,18 @@ theorem residueTraceCompletionCommute_of_tate
   rw [← localResidueOnCompletion_algebraMap w
     (g * w.differentialCoeff (kaehlerPullback K F E v.dCoord))]
 
-  haveI := hfinF w (algebraMap F w.adicCompletion
+  have := hfinF w (algebraMap F w.adicCompletion
     (g * w.differentialCoeff (kaehlerPullback K F E v.dCoord)))
     (algebraMap F w.adicCompletion w.uniformizer)
   rw [← hAF w (algebraMap F w.adicCompletion
     (g * w.differentialCoeff (kaehlerPullback K F E v.dCoord)))]
 
   rw [map_mul]
-  haveI := hfinF w (algebraMap F w.adicCompletion g)
+  have := hfinF w (algebraMap F w.adicCompletion g)
     (algebraMap F w.adicCompletion (algebraMap E F v.uniformizer))
   rw [← hC v w hw (algebraMap F w.adicCompletion g)]
 
-  haveI := hfinE v (completionTraceAtPlace v w hw g)
+  have := hfinE v (completionTraceAtPlace v w hw g)
     (algebraMap E v.adicCompletion v.uniformizer)
   rw [hT v w hw g]
 

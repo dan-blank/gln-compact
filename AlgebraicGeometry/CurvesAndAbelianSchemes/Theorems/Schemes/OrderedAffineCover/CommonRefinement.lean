@@ -38,7 +38,7 @@ theorem solution
   obtain ⟨t, ht⟩ := isCompact_univ.elim_finite_subcover (fun y : Y => (W y : Set Y))
     (fun y => (W y).isOpen) (fun y _ => Set.mem_iUnion.mpr ⟨y, hyW y⟩)
 
-  letI : LinearOrder (↥t) := LinearOrder.lift' (Fintype.equivFin (↥t)) (Fintype.equivFin (↥t)).injective
+  let : LinearOrder (↥t) := LinearOrder.lift' (Fintype.equivFin (↥t)) (Fintype.equivFin (↥t)).injective
   refine ⟨{ ι := ↥t
             U := fun w => W w.1
             isAffineOpen := fun w => hWaff w.1

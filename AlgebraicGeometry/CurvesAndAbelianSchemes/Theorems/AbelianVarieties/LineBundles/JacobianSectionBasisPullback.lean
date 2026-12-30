@@ -1,7 +1,3 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.FramedPolarisedAbelianScheme
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackLocalSection
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.LineBundles.JacobianSectionsFiniteProjective
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.LineBundles.JacobianSectionsBaseChange
 section
@@ -31,18 +27,18 @@ theorem solution
     (Localization.AtPrime p.asIdeal)
   refine ⟨r, hr, fun S' _ _ _ => ?_⟩
   let A := Localization (Submonoid.powers r)
-  haveI : Module.Free A (A ⊗[S] P) :=
+  have : Module.Free A (A ⊗[S] P) :=
     Module.Free.of_equiv (IsLocalizedModule.isBaseChange (Submonoid.powers r) A
       (LocalizedModule.mkLinearMap (Submonoid.powers r) P)).equiv.symm
   let e : A ≃ₐ[S] S' := Localization.algEquiv (Submonoid.powers r) S'
-  letI : Algebra A S' := (e : A →+* S').toAlgebra
-  haveI : IsScalarTower S A S' :=
+  let : Algebra A S' := (e : A →+* S').toAlgebra
+  have : IsScalarTower S A S' :=
     IsScalarTower.of_algebraMap_eq fun s => (e.commutes s).symm
-  haveI : Module.Free S' (S' ⊗[A] (A ⊗[S] P)) := inferInstance
-  haveI : Module.Free S' (S' ⊗[S] P) :=
+  have : Module.Free S' (S' ⊗[A] (A ⊗[S] P)) := inferInstance
+  have : Module.Free S' (S' ⊗[S] P) :=
     Module.Free.of_equiv (TensorProduct.AlgebraTensorModule.cancelBaseChange S A S' S' P)
   rcases subsingleton_or_nontrivial S' with h | h
-  · haveI : Subsingleton (S' ⊗[S] P) := Module.subsingleton S' _
+  · have : Subsingleton (S' ⊗[S] P) := Module.subsingleton S' _
     exact ⟨0, ⟨Module.Basis.empty _⟩⟩
   · exact ⟨_, ⟨Module.finBasis S' (S' ⊗[S] P)⟩⟩
 end S_Module_exists_away_forall_nonempty_basis_tensorProduct_of_projective_of_finite
@@ -101,7 +97,7 @@ variable {S : Type} [CommRing S] {X : Scheme} (f : X ⟶ Spec (CommRingCat.of S)
 theorem isSectionBasisOn_iff_bijective_linearCombination (M : X.Modules) (V : X.Opens) {m : ℕ} (σ : Fin m → Γ(M, V)) :
     letI : Module S Γ(M, V) := Module.compHom _ ((Scheme.ΓSpecIso (CommRingCat.of S)).inv ≫ f.appLE ⊤ V le_top).hom
     Scheme.Modules.IsSectionBasisOn f M V σ ↔ Function.Bijective (Fintype.linearCombination S σ) := by
-  letI : Module S Γ(M, V) := Module.compHom _ ((Scheme.ΓSpecIso (CommRingCat.of S)).inv ≫ f.appLE ⊤ V le_top).hom
+  let : Module S Γ(M, V) := Module.compHom _ ((Scheme.ΓSpecIso (CommRingCat.of S)).inv ≫ f.appLE ⊤ V le_top).hom
   unfold Scheme.Modules.IsSectionBasisOn
   have : (fun c : Fin m → S => ∑ i, ((f.appLE ⊤ V le_top).hom ((Scheme.ΓSpecIso (CommRingCat.of S)).inv.hom (c i))) • σ i) =
       ⇑(Fintype.linearCombination S σ) := by
@@ -114,7 +110,7 @@ theorem appLE_top_eq_appTop : f.appLE ⊤ ⊤ le_top = f.appTop := by
 theorem isSectionBasis_iff_bijective_linearCombination (M : X.Modules) {m : ℕ} (σ : Fin m → Γ(M, ⊤)) :
     letI : Module S Γ(M, ⊤) := Module.compHom _ ((Scheme.ΓSpecIso (CommRingCat.of S)).inv ≫ f.appTop).hom
     Scheme.Modules.IsSectionBasis f M σ ↔ Function.Bijective (Fintype.linearCombination S σ) := by
-  letI : Module S Γ(M, ⊤) := Module.compHom _ ((Scheme.ΓSpecIso (CommRingCat.of S)).inv ≫ f.appTop).hom
+  let : Module S Γ(M, ⊤) := Module.compHom _ ((Scheme.ΓSpecIso (CommRingCat.of S)).inv ≫ f.appTop).hom
   unfold Scheme.Modules.IsSectionBasis Scheme.Modules.IsSectionBasisOn
   have : (fun c : Fin m → S => ∑ i, ((f.appLE ⊤ ⊤ le_top).hom ((Scheme.ΓSpecIso (CommRingCat.of S)).inv.hom (c i))) • σ i) =
       ⇑(Fintype.linearCombination S σ) := by
@@ -164,9 +160,9 @@ theorem solution
           (fun i => Scheme.Modules.pullbackLocalSection gA (σ i)) := by
       intro m σ hσ S' _ φ A' f' gA hg
       classical
-      letI : Algebra S S' := φ.toAlgebra
-      letI instM : Module S Γ(𝓛, ⊤) := Module.compHom _ ((Scheme.ΓSpecIso (CommRingCat.of S)).inv ≫ f.appTop).hom
-      letI instM' : Module S' Γ((Scheme.Modules.pullback gA).obj 𝓛, gA ⁻¹ᵁ ⊤) :=
+      let : Algebra S S' := φ.toAlgebra
+      let instM : Module S Γ(𝓛, ⊤) := Module.compHom _ ((Scheme.ΓSpecIso (CommRingCat.of S)).inv ≫ f.appTop).hom
+      let instM' : Module S' Γ((Scheme.Modules.pullback gA).obj 𝓛, gA ⁻¹ᵁ ⊤) :=
         Module.compHom _ ((Scheme.ΓSpecIso (CommRingCat.of S')).inv ≫ f'.appLE ⊤ (gA ⁻¹ᵁ ⊤) le_top).hom
       obtain ⟨e, he⟩ := hbc S' φ A' f' gA hg
       have hσ' : Function.Bijective (Fintype.linearCombination S σ) :=
@@ -197,13 +193,13 @@ theorem solution
   refine ⟨hfp, ?_, partC, ?_⟩
   ·
     intro s
-    letI instM : Module S Γ(𝓛, ⊤) := Module.compHom _ ((Scheme.ΓSpecIso (CommRingCat.of S)).inv ≫ f.appTop).hom
-    haveI : Module.Finite S Γ(𝓛, ⊤) := hfp.1
-    haveI : Module.Projective S Γ(𝓛, ⊤) := hfp.2
+    let instM : Module S Γ(𝓛, ⊤) := Module.compHom _ ((Scheme.ΓSpecIso (CommRingCat.of S)).inv ≫ f.appTop).hom
+    have : Module.Finite S Γ(𝓛, ⊤) := hfp.1
+    have : Module.Projective S Γ(𝓛, ⊤) := hfp.2
     obtain ⟨r, hr, hfree⟩ := Module.exists_away_forall_nonempty_basis_tensorProduct_of_projective_of_finite Γ(𝓛, ⊤) s
     refine ⟨r, hr, fun S' _ _ _ A' f' gA hg => ?_⟩
     classical
-    letI instM' : Module S' Γ((Scheme.Modules.pullback gA).obj 𝓛, gA ⁻¹ᵁ ⊤) :=
+    let instM' : Module S' Γ((Scheme.Modules.pullback gA).obj 𝓛, gA ⁻¹ᵁ ⊤) :=
       Module.compHom _ ((Scheme.ΓSpecIso (CommRingCat.of S')).inv ≫ f'.appLE ⊤ (gA ⁻¹ᵁ ⊤) le_top).hom
     obtain ⟨m, ⟨b⟩⟩ := hfree S'
     have hbc' := hbc S' (algebraMap S S') A' f' gA hg
@@ -225,7 +221,7 @@ theorem solution
     have h := partC σ hσ k sk (pullback f (Spec.map (CommRingCat.ofHom sk))) (pullback.snd _ _) (pullback.fst _ _)
       (IsPullback.of_hasPullback _ _)
     rw [SectionBasisBaseChange.isSectionBasisOn_iff_bijective_linearCombination] at h
-    letI instK : Module k Γ((Scheme.Modules.pullback (pullback.fst f (Spec.map (CommRingCat.ofHom sk)))).obj 𝓛,
+    let instK : Module k Γ((Scheme.Modules.pullback (pullback.fst f (Spec.map (CommRingCat.ofHom sk)))).obj 𝓛,
         (pullback.fst f (Spec.map (CommRingCat.ofHom sk))) ⁻¹ᵁ ⊤) :=
       Module.compHom _ ((Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫
         (pullback.snd f (Spec.map (CommRingCat.ofHom sk))).appLE ⊤ ((pullback.fst f (Spec.map (CommRingCat.ofHom sk))) ⁻¹ᵁ ⊤) le_top).hom

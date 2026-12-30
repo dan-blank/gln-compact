@@ -1,4 +1,3 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisedAbelianScheme
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
@@ -46,10 +45,10 @@ theorem h0_eq_of_iso {X X₀ : Scheme.{u}} (g : X ⟶ Spec (CommRingCat.of k)) (
     (e : X₀ ≅ X) (he : e.hom ≫ g = g₀) (N : X.Modules) (N₀ : X₀.Modules)
     (ι : (Scheme.Modules.pullback e.hom).obj N ≅ N₀) : h0 g N = h0 g₀ N₀ := by
   subst he
-  letI iX : Algebra k Γ(X, ⊤) := (toΓ g).hom.toAlgebra
-  letI mX : Module k Γ(N, ⊤) := Module.compHom _ (algebraMap k Γ(X, ⊤))
-  letI iX₀ : Algebra k Γ(X₀, ⊤) := (toΓ (e.hom ≫ g)).hom.toAlgebra
-  letI mX₀ : Module k Γ(N₀, ⊤) := Module.compHom _ (algebraMap k Γ(X₀, ⊤))
+  let iX : Algebra k Γ(X, ⊤) := (toΓ g).hom.toAlgebra
+  let mX : Module k Γ(N, ⊤) := Module.compHom _ (algebraMap k Γ(X, ⊤))
+  let iX₀ : Algebra k Γ(X₀, ⊤) := (toΓ (e.hom ≫ g)).hom.toAlgebra
+  let mX₀ : Module k Γ(N₀, ⊤) := Module.compHom _ (algebraMap k Γ(X₀, ⊤))
   show Module.finrank k Γ(N, ⊤) = Module.finrank k Γ(N₀, ⊤)
   have htop : e.hom ''ᵁ ⊤ = ⊤ := by
     rw [Scheme.Hom.image_top_eq_opensRange, Scheme.Hom.opensRange_of_isIso]

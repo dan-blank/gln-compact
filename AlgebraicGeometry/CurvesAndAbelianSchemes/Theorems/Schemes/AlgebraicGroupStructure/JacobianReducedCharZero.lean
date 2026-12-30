@@ -1,9 +1,6 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.AlgebraicGroupStructure.JacobianIdentityStalkReducedCharZero
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.AlgebraicGroupStructure.JacobianReducedOfIdentityStalk
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_isReduced_of_charZero
 attribute [-simp] GoodReductionJacobian.relativeGroupLawOfGrpObj_inv GoodReductionJacobian.relativeGroupLawOfGrpObj_mul GoodReductionJacobian.overHomEquivSchemeHomOver_apply_coe GoodReductionJacobian.relativeGroupLawOfGrpObj_one GoodReductionJacobian.overHomEquivSchemeHomOver_symm_apply_left
@@ -19,20 +16,20 @@ theorem solution
   let K : Type := AlgebraicClosure k
   let ι : Spec (CommRingCat.of K) ⟶ Spec (CommRingCat.of k) := Spec.map (CommRingCat.ofHom (algebraMap k K))
   let L' : RelativeGroupLaw K (RelativeGroupLaw.baseChangeStr ι g) := L.baseChange ι
-  haveI : LocallyOfFiniteType (RelativeGroupLaw.baseChangeStr ι g) := by
+  have : LocallyOfFiniteType (RelativeGroupLaw.baseChangeStr ι g) := by
     dsimp only [RelativeGroupLaw.baseChangeStr]; infer_instance
   have he := GoodReductionJacobian.RelativeGroupLaw.isReduced_stalk_one_of_charZero K (RelativeGroupLaw.baseChangeStr ι g) L'
-  haveI hred : IsReduced (RelativeGroupLaw.baseChangeScheme ι g) :=
+  have hred : IsReduced (RelativeGroupLaw.baseChangeScheme ι g) :=
     GoodReductionJacobian.RelativeGroupLaw.isReduced_of_isReduced_stalk_one_of_isAlgClosed K (RelativeGroupLaw.baseChangeStr ι g) L' he
 
-  haveI : Flat g := inferInstance
-  haveI : QuasiCompact ι := inferInstance
-  haveI : IsSchemeTheoreticallyDominant ι := by
+  have : Flat g := inferInstance
+  have : QuasiCompact ι := inferInstance
+  have : IsSchemeTheoreticallyDominant ι := by
     rw [isSchemeTheoreticallyDominant_iff_isDominant]
     infer_instance
-  haveI : IsSchemeTheoreticallyDominant (pullback.fst g ι) := inferInstance
-  haveI : QuasiCompact (pullback.fst g ι) := inferInstance
-  haveI : IsReduced (pullback g ι) := hred
+  have : IsSchemeTheoreticallyDominant (pullback.fst g ι) := inferInstance
+  have : QuasiCompact (pullback.fst g ι) := inferInstance
+  have : IsReduced (pullback g ι) := hred
   exact IsSchemeTheoreticallyDominant.isReduced (pullback.fst g ι)
 end S_GoodReductionJacobian_RelativeGroupLaw_isReduced_of_charZero
 end FermatProofs

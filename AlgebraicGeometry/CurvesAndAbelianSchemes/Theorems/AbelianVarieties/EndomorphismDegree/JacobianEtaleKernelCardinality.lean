@@ -1,7 +1,4 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.EndomorphismExtension
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.EndomorphismDegree
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
@@ -35,19 +32,19 @@ theorem isClosedImmersion_one (L : RelativeGroupLaw K f) [IsSeparated f] :
 
 theorem isClosedImmersion_endKerι (L : RelativeGroupLaw K f) [IsSeparated f] (β : SchemeHomOver f f) :
     IsClosedImmersion (L.endKerι β) := by
-  haveI := isClosedImmersion_one L
+  have := isClosedImmersion_one L
   exact MorphismProperty.pullback_fst _ _ inferInstance
 
 theorem isProper_endKerStr (L : RelativeGroupLaw K f) [IsProper f] (β : SchemeHomOver f f) :
     IsProper (L.endKerStr β) := by
-  haveI := isClosedImmersion_endKerι L β
+  have := isClosedImmersion_endKerι L β
   rw [← RelativeGroupLaw.endKerι_comp_base]
   infer_instance
 
 theorem isFinite_endKerStr (L : RelativeGroupLaw K f) [IsProper f] (β : SchemeHomOver f f)
     [Etale (L.endKerStr β)] : IsFinite (L.endKerStr β) := by
-  haveI := isProper_endKerStr L β
-  haveI := locallyQuasiFinite_of_etale (L.endKerStr β)
+  have := isProper_endKerStr L β
+  have := locallyQuasiFinite_of_etale (L.endKerStr β)
   exact IsFinite.of_isProper_of_locallyQuasiFinite _
 
 abbrev KerPts (L : RelativeGroupLaw K f) (β : SchemeHomOver f f) : Type u :=
@@ -92,7 +89,7 @@ theorem evalAlgHom_bijective (I : Type u) [Fintype I] [DecidableEq I] :
   · intro i j hij
     by_contra hne
     have h := congrArg (fun ψ : (I → K) →ₐ[K] K => ψ (e i)) hij
-    simp only [Pi.evalAlgHom_apply, he, if_neg (Ne.symm hne)] at h
+    simp only [Pi.evalAlgHom_apply, he, ite_eq_right (Ne.symm hne)] at h
     exact one_ne_zero h
   · intro ψ
     have hmul : ∀ i j, e i * e j = if i = j then e i else 0 := fun i j => by
@@ -102,8 +99,8 @@ theorem evalAlgHom_bijective (I : Type u) [Fintype I] [DecidableEq I] :
     have hsum1 : ∑ i, e i = 1 := by
       funext k
       rw [Finset.sum_apply, Pi.one_apply, Finset.sum_eq_single k]
-      · rw [he, if_pos rfl]
-      · intro i _ hik; rw [he, if_neg (Ne.symm hik)]
+      · rw [he, ite_eq_left rfl]
+      · intro i _ hik; rw [he, ite_eq_right (Ne.symm hik)]
       · intro h; exact absurd (Finset.mem_univ k) h
     have hsum : ∑ i, ψ (e i) = 1 := by rw [← map_sum, hsum1, map_one]
 
@@ -113,10 +110,10 @@ theorem evalAlgHom_bijective (I : Type u) [Fintype I] [DecidableEq I] :
       rw [Finset.sum_eq_zero (fun i _ => hall i)] at hsum
       exact zero_ne_one hsum
     have h1 : ψ (e i₀) = 1 := by
-      have h : ψ (e i₀) * ψ (e i₀) = ψ (e i₀) * 1 := by rw [← map_mul, hmul, if_pos rfl, mul_one]
+      have h : ψ (e i₀) * ψ (e i₀) = ψ (e i₀) * 1 := by rw [← map_mul, hmul, ite_eq_left rfl, mul_one]
       exact mul_left_cancel₀ hi₀ h
     have h0 : ∀ i, i ≠ i₀ → ψ (e i) = 0 := fun i hi => by
-      have h : ψ (e i) * ψ (e i₀) = 0 := by rw [← map_mul, hmul, if_neg hi, map_zero]
+      have h : ψ (e i) * ψ (e i₀) = 0 := by rw [← map_mul, hmul, ite_eq_right hi, map_zero]
       rwa [h1, mul_one] at h
     refine ⟨i₀, ?_⟩
     apply AlgHom.ext
@@ -124,8 +121,8 @@ theorem evalAlgHom_bijective (I : Type u) [Fintype I] [DecidableEq I] :
     have hv : v = ∑ i, v i • e i := by
       funext k
       rw [Finset.sum_apply, Finset.sum_eq_single k]
-      · rw [Pi.smul_apply, he, if_pos rfl, smul_eq_mul, mul_one]
-      · intro i _ hik; rw [Pi.smul_apply, he, if_neg (Ne.symm hik), smul_zero]
+      · rw [Pi.smul_apply, he, ite_eq_left rfl, smul_eq_mul, mul_one]
+      · intro i _ hik; rw [Pi.smul_apply, he, ite_eq_right (Ne.symm hik), smul_zero]
       · intro h; exact absurd (Finset.mem_univ k) h
     change v i₀ = ψ v
     conv_rhs => rw [hv]
@@ -143,12 +140,12 @@ theorem finite_and_natCard_algHom_eq_finrank (B : Type u) [CommRing B] [Algebra 
   obtain ⟨I, hI, Ai, _, _, e, hsep⟩ := (Algebra.FormallyEtale.iff_exists_algEquiv_prod K B).mp inferInstance
 
   have hAi : ∀ i, Function.Bijective (algebraMap K (Ai i)) := fun i => by
-    haveI := hsep i
-    haveI : Algebra.IsIntegral K (Ai i) := ⟨Algebra.IsSeparable.isIntegral K⟩
+    have := hsep i
+    have : Algebra.IsIntegral K (Ai i) := ⟨Algebra.IsSeparable.isIntegral K⟩
     exact IsAlgClosed.algebraMap_bijective_of_isIntegral
   let ei : ∀ i, K ≃ₐ[K] Ai i := fun i => AlgEquiv.ofBijective (Algebra.ofId K (Ai i)) (hAi i)
   let e' : B ≃ₐ[K] (I → K) := e.trans (AlgEquiv.piCongrRight fun i => (ei i).symm)
-  haveI := Fintype.ofFinite I
+  have := Fintype.ofFinite I
   let E : (B →ₐ[K] K) ≃ I :=
     (AlgEquiv.arrowCongr e' (AlgEquiv.refl : K ≃ₐ[K] K)).trans
       (Equiv.ofBijective _ (evalAlgHom_bijective K I)).symm
@@ -166,22 +163,22 @@ theorem finite_and_natCard_schemeHomOver_eq_finrank [IsAlgClosed K] {Z : Scheme.
     (g : Z ⟶ Spec (CommRingCat.of K)) [IsFinite g] [Etale g] :
     Finite (SchemeHomOver (𝟙 (Spec (CommRingCat.of K))) g) ∧
       Nat.card (SchemeHomOver (𝟙 (Spec (CommRingCat.of K))) g) = g.finrank (IsLocalRing.closedPoint K) := by
-  haveI : IsAffine Z := isAffine_of_isAffineHom g
+  have : IsAffine Z := isAffine_of_isAffineHom g
 
   set ψ : CommRingCat.of K ⟶ Γ(Z, ⊤) := (Scheme.ΓSpecIso (CommRingCat.of K)).inv ≫ g.appTop with hψ
   have hg : g = Z.isoSpec.hom ≫ Spec.map ψ := by
     rw [hψ, Spec.map_comp, Scheme.isoSpec_hom_naturality_assoc, Scheme.isoSpec_Spec_hom,
       ← Spec.map_comp, Iso.inv_hom_id, Spec.map_id, Category.comp_id]
   have hSpec : Spec.map ψ = Z.isoSpec.inv ≫ g := by rw [hg, Iso.inv_hom_id_assoc]
-  haveI : IsFinite (Spec.map ψ) := by rw [hSpec]; infer_instance
-  haveI : Etale (Spec.map ψ) := by rw [hSpec]; infer_instance
+  have : IsFinite (Spec.map ψ) := by rw [hSpec]; infer_instance
+  have : Etale (Spec.map ψ) := by rw [hSpec]; infer_instance
   have hfin : ψ.hom.Finite := (IsFinite.SpecMap_iff ψ).mp inferInstance
   have het : ψ.hom.Etale := (HasRingHomProperty.Spec_iff (P := @Etale)).mp inferInstance
   have hflat : ψ.hom.Flat := Flat.SpecMap_iff.mp inferInstance
 
-  letI alg : Algebra K Γ(Z, ⊤) := ψ.hom.toAlgebra
-  haveI : Algebra.Etale K Γ(Z, ⊤) := het
-  haveI : Module.Finite K Γ(Z, ⊤) := hfin
+  let alg : Algebra K Γ(Z, ⊤) := ψ.hom.toAlgebra
+  have : Algebra.Etale K Γ(Z, ⊤) := het
+  have : Module.Finite K Γ(Z, ⊤) := hfin
 
   have hrank : g.finrank (IsLocalRing.closedPoint K) = Module.finrank K Γ(Z, ⊤) := by
     have h1 : g.finrank = (Spec.map ψ).finrank := by
@@ -228,7 +225,7 @@ variable {K : Type u} [Field K] {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of
 theorem main [IsAlgClosed K] [IsProper f] (L : RelativeGroupLaw K f) (β : SchemeHomOver f f)
     [Etale (L.endKerStr β)] :
     IsFinite (L.endKerStr β) ∧ Finite (KerPts L β) ∧ Nat.card (KerPts L β) = L.endDegree β := by
-  haveI := isFinite_endKerStr L β
+  have := isFinite_endKerStr L β
   obtain ⟨hF, hcard⟩ := finite_and_natCard_schemeHomOver_eq_finrank (L.endKerStr β)
   refine ⟨inferInstance, Finite.of_equiv _ (kerPtsEquiv L β), ?_⟩
   rw [← Nat.card_congr (kerPtsEquiv L β), hcard, RelativeGroupLaw.endDegree_of_isFinite]

@@ -7,10 +7,6 @@ import Mathlib.RingTheory.Flat.Localization
 import Mathlib.RingTheory.Flat.EquationalCriterion
 import Mathlib.RingTheory.Ideal.Colon
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RelativeCartierDivisors.IdealInvertible
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Modules.RankAtStalkLocallyIsomorphic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Flatness.FinitePresentationOfConstantRank
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CartierDivisors.RelativeEffective
 section
 namespace FermatProofs.S_AlgebraicGeometry_RelEffCartierDiv_exists_I_eq_mul
 attribute [-instance] AlgebraicGeometry.RelEffCartierDiv.isIso_subschemeIota_snd_of_degree_one AlgebraicGeometry.isIso_ker_graphOver_subschemeIota_snd AlgebraicGeometry.isClosedImmersion_graphOver
@@ -119,7 +115,7 @@ theorem nonempty_linearEquiv_ker_prod [Module.Projective R P] (f : M →ₗ[R] P
   have hfs : ∀ b, f (s b) = b := fun b => LinearMap.congr_fun hs b
   have hmem : ∀ a : M, a - s (f a) ∈ LinearMap.ker f := fun a => by
     simp [LinearMap.mem_ker, hfs]
-  refine ⟨LinearEquiv.ofLinear
+  refine ⟨LinearEquiv.ofLinearMap
     (LinearMap.prod ((LinearMap.id - s ∘ₗ f).codRestrict _ hmem) f)
     ((LinearMap.ker f).subtype ∘ₗ LinearMap.fst R _ P + s ∘ₗ LinearMap.snd R _ P) ?_ ?_⟩
   · apply LinearMap.ext
@@ -141,21 +137,21 @@ theorem projective_of_projective_ker [Module.Projective R P] (f : M →ₗ[R] P)
 theorem flat_ker [Module.Projective R P] [Module.Flat R M] (f : M →ₗ[R] P)
     (hf : Function.Surjective f) : Module.Flat R (LinearMap.ker f) := by
   obtain ⟨e⟩ := nonempty_linearEquiv_ker_prod f hf
-  haveI : Module.Flat R (LinearMap.ker f × P) := Module.Flat.of_linearEquiv e.symm
+  have : Module.Flat R (LinearMap.ker f × P) := Module.Flat.of_linearEquiv e.symm
   exact Module.Flat.of_retract (LinearMap.inl R _ P) (LinearMap.fst R _ P) (by ext; simp)
 
 theorem finite_ker [Module.Projective R P] [Module.Finite R M] (f : M →ₗ[R] P)
     (hf : Function.Surjective f) : Module.Finite R (LinearMap.ker f) := by
   obtain ⟨e⟩ := nonempty_linearEquiv_ker_prod f hf
-  haveI : Module.Finite R (LinearMap.ker f × P) := Module.Finite.equiv e
+  have : Module.Finite R (LinearMap.ker f × P) := Module.Finite.equiv e
   exact Module.Finite.of_surjective (LinearMap.fst R _ P) Prod.fst_surjective
 
 theorem rankAtStalk_eq_ker_add [Module.Projective R P] [Module.Finite R M] [Module.Flat R M]
     [Module.Finite R P] (f : M →ₗ[R] P) (hf : Function.Surjective f) :
     Module.rankAtStalk (R := R) M = Module.rankAtStalk (LinearMap.ker f) + Module.rankAtStalk P := by
   obtain ⟨e⟩ := nonempty_linearEquiv_ker_prod f hf
-  haveI := finite_ker f hf
-  haveI := flat_ker f hf
+  have := finite_ker f hf
+  have := flat_ker f hf
   rw [Module.rankAtStalk_eq_of_equiv e, Module.rankAtStalk_prod]
 
 end split
@@ -175,7 +171,7 @@ p2m_open "AlgebraicGeometry.Scheme"
 
 theorem isClosedImmersion_inclusion {X : Scheme.{u}} {I J : X.IdealSheafData} (h : I ≤ J) :
     IsClosedImmersion (Scheme.IdealSheafData.inclusion h) := by
-  haveI : IsClosedImmersion (Scheme.IdealSheafData.inclusion h ≫ I.subschemeι) := by
+  have : IsClosedImmersion (Scheme.IdealSheafData.inclusion h ≫ I.subschemeι) := by
     rw [Scheme.IdealSheafData.inclusion_subschemeι]; infer_instance
   exact IsClosedImmersion.of_comp_isClosedImmersion _ I.subschemeι
 
@@ -274,8 +270,8 @@ theorem forall_finrank_eq_iff_of_isAffine {X Y : Scheme.{u}} [IsAffine X] [IsAff
       ∀ x : PrimeSpectrum Γ(Y, ⊤), g.appTop.hom.finrank x = n := by
   have hfl : g.appTop.hom.Flat := g.flat_appTop
   have hfi : g.appTop.hom.Finite := g.finite_appTop
-  haveI : Flat (Spec.map g.appTop) := (HasRingHomProperty.Spec_iff (P := @Flat)).mpr hfl
-  haveI : IsFinite (Spec.map g.appTop) := (IsFinite.SpecMap_iff _).mpr hfi
+  have : Flat (Spec.map g.appTop) := (HasRingHomProperty.Spec_iff (P := @Flat)).mpr hfl
+  have : IsFinite (Spec.map g.appTop) := (IsFinite.SpecMap_iff _).mpr hfi
   have H : IsPullback X.isoSpec.hom g (Spec.map g.appTop) Y.isoSpec.hom :=
     IsPullback.of_horiz_isIso ⟨Scheme.isoSpec_hom_naturality g⟩
   have key : ∀ y, g.finrank y = g.appTop.hom.finrank (Y.isoSpec.hom y) := fun y => by
@@ -289,10 +285,10 @@ theorem forall_mem_finrank_eq_iff {Z Y : Scheme.{u}} (q : Z ⟶ Y) [Flat q] [IsF
     (U : Y.affineOpens) (n : ℕ) :
     (∀ s ∈ U.1, q.finrank s = n) ↔
       ∀ x : PrimeSpectrum Γ(Y, U.1), (q.appLE U.1 (q ⁻¹ᵁ U.1) le_rfl).hom.finrank x = n := by
-  haveI : IsAffine (U.1 : Y.Opens) := U.2
-  haveI : IsAffine (q ⁻¹ᵁ U.1) := U.2.preimage q
-  haveI : Flat (q ∣_ U.1) := IsZariskiLocalAtTarget.restrict ‹Flat q› U.1
-  haveI : IsFinite (q ∣_ U.1) := IsZariskiLocalAtTarget.restrict ‹IsFinite q› U.1
+  have : IsAffine (U.1 : Y.Opens) := U.2
+  have : IsAffine (q ⁻¹ᵁ U.1) := U.2.preimage q
+  have : Flat (q ∣_ U.1) := IsZariskiLocalAtTarget.restrict ‹Flat q› U.1
+  have : IsFinite (q ∣_ U.1) := IsZariskiLocalAtTarget.restrict ‹IsFinite q› U.1
   have h1 : (∀ s ∈ U.1, q.finrank s = n) ↔ ∀ y : U.1, (q ∣_ U.1).finrank y = n := by
     rw [Subtype.forall]
     refine forall₂_congr fun s hs => ?_
@@ -314,7 +310,7 @@ theorem map_mem_nonZeroDivisors_basicOpen {X : Scheme.{u}} (V : X.affineOpens) (
     {g : Γ(X, V.1)} (hg : g ∈ nonZeroDivisors Γ(X, V.1)) :
     (X.presheaf.map (homOfLE (X.basicOpen_le f)).op).hom g ∈
       nonZeroDivisors Γ(X, X.basicOpen f) := by
-  haveI := V.2.isLocalization_basicOpen f
+  have := V.2.isLocalization_basicOpen f
   exact IsLocalization.nonZeroDivisors_le_comap (M := .powers f) (S := Γ(X, X.basicOpen f)) hg
 
 end generic
@@ -341,9 +337,9 @@ theorem exists_affineOpen_le_span_nonZeroDivisor {r : ℕ} (D : RelEffCartierDiv
         D.I.ideal W = Ideal.span {g} := by
   obtain ⟨V, hxV, g, hgnzd, hg⟩ := exists_affineOpen_eq_span_nonZeroDivisor D x
   obtain ⟨f, hle, hxf⟩ := V.2.exists_basicOpen_le (V := V₀ ⊓ V.1) ⟨x, hx, hxV⟩ hxV
-  letI := ((pullback c t).presheaf.map
+  let := ((pullback c t).presheaf.map
     (homOfLE <| (pullback c t).basicOpen_le f).op).hom.toAlgebra
-  haveI hloc : IsLocalization.Away f Γ(pullback c t, (pullback c t).basicOpen f) :=
+  have hloc : IsLocalization.Away f Γ(pullback c t, (pullback c t).basicOpen f) :=
     V.2.isLocalization_basicOpen f
   refine ⟨(pullback c t).affineBasicOpen f, hxf, hle.trans inf_le_left,
     algebraMap Γ(pullback c t, V.1) Γ(pullback c t, (pullback c t).basicOpen f) g, ?_, ?_⟩
@@ -374,14 +370,14 @@ theorem exists_affineOpen_le_span_nonZeroDivisor {r : ℕ} (D : RelEffCartierDiv
 
 theorem isFinite_mul {r s : ℕ} (D : RelEffCartierDiv c r t) (E : RelEffCartierDiv c s t) :
     IsFinite ((D.I * E.I).subschemeι ≫ pullback.snd c t) := by
-  haveI := D.isFinite
-  haveI := E.isFinite
-  haveI := smoothOfRelativeDimension_isStableUnderBaseChange (n := 1)
-  haveI : SmoothOfRelativeDimension 1 (pullback.snd c t) :=
+  have := D.isFinite
+  have := E.isFinite
+  have := smoothOfRelativeDimension_isStableUnderBaseChange (n := 1)
+  have : SmoothOfRelativeDimension 1 (pullback.snd c t) :=
     MorphismProperty.pullback_snd _ _ inferInstance
-  haveI : Smooth (pullback.snd c t) :=
+  have : Smooth (pullback.snd c t) :=
     SmoothOfRelativeDimension.smooth (n := 1) (f := pullback.snd c t)
-  haveI : LocallyOfFiniteType (pullback.snd c t) := inferInstance
+  have : LocallyOfFiniteType (pullback.snd c t) := inferInstance
   let pK := (D.I * E.I).subschemeι ≫ pullback.snd c t
 
   let cov : (D.I.subscheme ⨿ E.I.subscheme) ⟶ (D.I * E.I).subscheme :=
@@ -390,8 +386,8 @@ theorem isFinite_mul {r s : ℕ} (D : RelEffCartierDiv c r t) (E : RelEffCartier
   have hcov : cov ≫ pK =
       coprod.desc (D.I.subschemeι ≫ pullback.snd c t) (E.I.subschemeι ≫ pullback.snd c t) := by
     ext1 <;> simp [cov, pK]
-  haveI : IsFinite (cov ≫ pK) := by rw [hcov]; infer_instance
-  haveI : Surjective cov := ⟨fun z => by
+  have : IsFinite (cov ≫ pK) := by rw [hcov]; infer_instance
+  have : Surjective cov := ⟨fun z => by
     have hz : (D.I * E.I).subschemeι z ∈ ((D.I * E.I).support : Set ↥(pullback c t)) := by
       rw [← Scheme.IdealSheafData.range_subschemeι]
       exact ⟨z, rfl⟩
@@ -417,11 +413,11 @@ theorem isFinite_mul {r s : ℕ} (D : RelEffCartierDiv c r t) (E : RelEffCartier
       have key' := congrArg (fun φ : E.I.subscheme ⟶ pullback c t => φ w) key
       simp only [Scheme.Hom.comp_apply] at key'
       exact key'.trans hw⟩
-  haveI : UniversallyClosed pK := UniversallyClosed.of_comp_surjective cov pK
-  haveI : IsSeparated pK := inferInstance
-  haveI : LocallyOfFiniteType pK := inferInstance
-  haveI : IsProper pK := {}
-  haveI : LocallyQuasiFinite pK := by
+  have : UniversallyClosed pK := UniversallyClosed.of_comp_surjective cov pK
+  have : IsSeparated pK := inferInstance
+  have : LocallyOfFiniteType pK := inferInstance
+  have : IsProper pK := {}
+  have : LocallyQuasiFinite pK := by
     rw [locallyQuasiFinite_iff_finite_preimage_singleton]
     intro x
     refine (((cov ≫ pK).finite_preimage_singleton x).image cov).subset ?_
@@ -479,8 +475,8 @@ noncomputable scoped instance algebra_base_quotient_left : Algebra Rᵤ AIᵤ :=
     ((D.I * E.I).subschemeι ≫ pullback.snd c t)).app U.1).hom.toAlgebra
 
 theorem finite_A : Module.Finite Rᵤ Aᵤ := by
-  haveI : IsAffine (U.1 : T.Opens) := U.2
-  haveI : IsAffine (((D.I * E.I).subschemeι ≫ pullback.snd c t) ⁻¹ᵁ (U.1 : T.Opens)) := U.2.preimage _
+  have : IsAffine (U.1 : T.Opens) := U.2
+  have : IsAffine (((D.I * E.I).subschemeι ≫ pullback.snd c t) ⁻¹ᵁ (U.1 : T.Opens)) := U.2.preimage _
   exact (property_morphismRestrict_appTop_iff_appLE ((D.I * E.I).subschemeι ≫ pullback.snd c t) U.1
     (fun {R S} g => (CommRingCat.Hom.hom g).Finite)).mp
     ((HasAffineProperty.iff_of_isAffine (P := @IsFinite)).mp
@@ -502,8 +498,8 @@ scoped instance flat_inclusion_comp_J :
   exact E.flat
 
 theorem finite_divisorAlgebra_right : Module.Finite Rᵤ AJᵤ := by
-  haveI : IsAffine (U.1 : T.Opens) := U.2
-  haveI : IsAffine ((Scheme.IdealSheafData.inclusion (mul_le_snd D.I E.I) ≫
+  have : IsAffine (U.1 : T.Opens) := U.2
+  have : IsAffine ((Scheme.IdealSheafData.inclusion (mul_le_snd D.I E.I) ≫
       ((D.I * E.I).subschemeι ≫ pullback.snd c t)) ⁻¹ᵁ (U.1 : T.Opens)) :=
     U.2.preimage _
   have h := (property_morphismRestrict_appTop_iff_appLE (Scheme.IdealSheafData.inclusion (mul_le_snd D.I E.I) ≫
@@ -515,8 +511,8 @@ theorem finite_divisorAlgebra_right : Module.Finite Rᵤ AJᵤ := by
   exact h
 
 theorem flat_divisorAlgebra_right : Module.Flat Rᵤ AJᵤ := by
-  haveI : IsAffine (U.1 : T.Opens) := U.2
-  haveI : IsAffine ((Scheme.IdealSheafData.inclusion (mul_le_snd D.I E.I) ≫
+  have : IsAffine (U.1 : T.Opens) := U.2
+  have : IsAffine ((Scheme.IdealSheafData.inclusion (mul_le_snd D.I E.I) ≫
       ((D.I * E.I).subschemeι ≫ pullback.snd c t)) ⁻¹ᵁ (U.1 : T.Opens)) :=
     U.2.preimage _
   have h := (property_morphismRestrict_appTop_iff_appLE (Scheme.IdealSheafData.inclusion (mul_le_snd D.I E.I) ≫
@@ -550,8 +546,8 @@ scoped instance flat_inclusion_comp_I :
   exact D.flat
 
 theorem finite_divisorAlgebra_left : Module.Finite Rᵤ AIᵤ := by
-  haveI : IsAffine (U.1 : T.Opens) := U.2
-  haveI : IsAffine ((Scheme.IdealSheafData.inclusion (mul_le_fst D.I E.I) ≫
+  have : IsAffine (U.1 : T.Opens) := U.2
+  have : IsAffine ((Scheme.IdealSheafData.inclusion (mul_le_fst D.I E.I) ≫
       ((D.I * E.I).subschemeι ≫ pullback.snd c t)) ⁻¹ᵁ (U.1 : T.Opens)) :=
     U.2.preimage _
   have h := (property_morphismRestrict_appTop_iff_appLE (Scheme.IdealSheafData.inclusion (mul_le_fst D.I E.I) ≫
@@ -563,8 +559,8 @@ theorem finite_divisorAlgebra_left : Module.Finite Rᵤ AIᵤ := by
   exact h
 
 theorem flat_divisorAlgebra_left : Module.Flat Rᵤ AIᵤ := by
-  haveI : IsAffine (U.1 : T.Opens) := U.2
-  haveI : IsAffine ((Scheme.IdealSheafData.inclusion (mul_le_fst D.I E.I) ≫
+  have : IsAffine (U.1 : T.Opens) := U.2
+  have : IsAffine ((Scheme.IdealSheafData.inclusion (mul_le_fst D.I E.I) ≫
       ((D.I * E.I).subschemeι ≫ pullback.snd c t)) ⁻¹ᵁ (U.1 : T.Opens)) :=
     U.2.preimage _
   have h := (property_morphismRestrict_appTop_iff_appLE (Scheme.IdealSheafData.inclusion (mul_le_fst D.I E.I) ≫
@@ -635,10 +631,10 @@ theorem exists_basicOpen_localizedModule_equiv (z : (D.I * E.I).subscheme)
     ∃ h : Aᵤ, z ∈ (D.I * E.I).subscheme.basicOpen h ∧
       Nonempty (LocalizedModule (Submonoid.powers h) AJᵤ ≃ₗ[Aᵤ]
         LocalizedModule (Submonoid.powers h) (RingHom.ker (πI D E U).toRingHom)) := by
-  haveI hCIE : IsClosedImmersion
+  have hCIE : IsClosedImmersion
       (Scheme.IdealSheafData.inclusion (mul_le_snd D.I E.I)) :=
     isClosedImmersion_inclusion _
-  haveI hCI𝔞 : IsClosedImmersion (Scheme.IdealSheafData.inclusion (mul_le_fst D.I E.I)) :=
+  have hCI𝔞 : IsClosedImmersion (Scheme.IdealSheafData.inclusion (mul_le_fst D.I E.I)) :=
     isClosedImmersion_inclusion (mul_le_fst D.I E.I)
 
   have hx : ((D.I * E.I).subschemeι.base z : ↥(pullback c t)) ∈
@@ -656,7 +652,7 @@ theorem exists_basicOpen_localizedModule_equiv (z : (D.I * E.I).subscheme)
         ((D.I * E.I).subschemeι ≫ pullback.snd c t) ⁻¹ᵁ U.1)]
       LocalizedModule (Submonoid.powers h) (RingHom.ker (πI D E U).toRingHom)) := by
 
-    letI : Algebra
+    let : Algebra
         Γ(E.I.subscheme,
           (Scheme.IdealSheafData.inclusion (mul_le_snd D.I E.I) ≫
             ((D.I * E.I).subschemeι ≫ pullback.snd c t)) ⁻¹ᵁ U.1)
@@ -668,7 +664,7 @@ theorem exists_basicOpen_localizedModule_equiv (z : (D.I * E.I).subscheme)
                   ((D.I * E.I).subschemeι ≫ pullback.snd c t)) ⁻¹ᵁ U.1) h)) :=
       ((E.I.subscheme.presheaf.map (homOfLE
         (E.I.subscheme.basicOpen_le _)).op).hom).toAlgebra
-    haveI hBloc : IsLocalization.Away
+    have hBloc : IsLocalization.Away
         (algebraMap Γ((D.I * E.I).subscheme, ((D.I * E.I).subschemeι ≫ pullback.snd c t) ⁻¹ᵁ U.1)
           Γ(E.I.subscheme,
             (Scheme.IdealSheafData.inclusion (mul_le_snd D.I E.I) ≫
@@ -682,14 +678,14 @@ theorem exists_basicOpen_localizedModule_equiv (z : (D.I * E.I).subscheme)
       (U.2.preimage (Scheme.IdealSheafData.inclusion (mul_le_snd D.I E.I) ≫
         ((D.I * E.I).subschemeι ≫ pullback.snd c t))).isLocalization_basicOpen _
 
-    letI : Algebra Γ((D.I * E.I).subscheme, ((D.I * E.I).subschemeι ≫ pullback.snd c t) ⁻¹ᵁ U.1)
+    let : Algebra Γ((D.I * E.I).subscheme, ((D.I * E.I).subschemeι ≫ pullback.snd c t) ⁻¹ᵁ U.1)
         Γ((D.I * E.I).subscheme, (D.I * E.I).subscheme.basicOpen h) :=
       (((D.I * E.I).subscheme.presheaf.map (homOfLE
         ((D.I * E.I).subscheme.basicOpen_le h)).op).hom).toAlgebra
-    haveI hLocalExponentialFactor : IsLocalization.Away h Γ((D.I * E.I).subscheme, (D.I * E.I).subscheme.basicOpen h) :=
+    have hLocalExponentialFactor : IsLocalization.Away h Γ((D.I * E.I).subscheme, (D.I * E.I).subscheme.basicOpen h) :=
       (U.2.preimage ((D.I * E.I).subschemeι ≫ pullback.snd c t)).isLocalization_basicOpen h
 
-    letI : Algebra Γ((D.I * E.I).subscheme, ((D.I * E.I).subschemeι ≫ pullback.snd c t) ⁻¹ᵁ U.1)
+    let : Algebra Γ((D.I * E.I).subscheme, ((D.I * E.I).subschemeι ≫ pullback.snd c t) ⁻¹ᵁ U.1)
         Γ(E.I.subscheme,
           E.I.subscheme.basicOpen
             (algebraMap Γ((D.I * E.I).subscheme, ((D.I * E.I).subschemeι ≫ pullback.snd c t) ⁻¹ᵁ U.1)
@@ -709,7 +705,7 @@ theorem exists_basicOpen_localizedModule_equiv (z : (D.I * E.I).subscheme)
           Γ(E.I.subscheme,
           (Scheme.IdealSheafData.inclusion (mul_le_snd D.I E.I) ≫
             ((D.I * E.I).subschemeι ≫ pullback.snd c t)) ⁻¹ᵁ U.1))).toAlgebra
-    haveI htower2 : IsScalarTower Γ((D.I * E.I).subscheme, ((D.I * E.I).subschemeι ≫ pullback.snd c t) ⁻¹ᵁ U.1)
+    have htower2 : IsScalarTower Γ((D.I * E.I).subscheme, ((D.I * E.I).subschemeι ≫ pullback.snd c t) ⁻¹ᵁ U.1)
         Γ(E.I.subscheme,
           (Scheme.IdealSheafData.inclusion (mul_le_snd D.I E.I) ≫
             ((D.I * E.I).subschemeι ≫ pullback.snd c t)) ⁻¹ᵁ U.1)
@@ -720,7 +716,7 @@ theorem exists_basicOpen_localizedModule_equiv (z : (D.I * E.I).subscheme)
                 (Scheme.IdealSheafData.inclusion (mul_le_snd D.I E.I) ≫
                   ((D.I * E.I).subschemeι ≫ pullback.snd c t)) ⁻¹ᵁ U.1) h)) :=
       IsScalarTower.of_algebraMap_eq' rfl
-    haveI hBloc' : IsLocalization
+    have hBloc' : IsLocalization
         (Algebra.algebraMapSubmonoid Γ(E.I.subscheme,
           (Scheme.IdealSheafData.inclusion (mul_le_snd D.I E.I) ≫
             ((D.I * E.I).subschemeι ≫ pullback.snd c t)) ⁻¹ᵁ U.1)
@@ -740,7 +736,7 @@ theorem exists_basicOpen_localizedModule_equiv (z : (D.I * E.I).subscheme)
             ((D.I * E.I).subschemeι ≫ pullback.snd c t)) ⁻¹ᵁ U.1) h) :=
         Submonoid.map_powers _ _
       exact heq ▸ hBloc
-    haveI hBmod : IsLocalizedModule (Submonoid.powers h)
+    have hBmod : IsLocalizedModule (Submonoid.powers h)
         (IsScalarTower.toAlgHom Γ((D.I * E.I).subscheme, ((D.I * E.I).subschemeι ≫ pullback.snd c t) ⁻¹ᵁ U.1)
           Γ(E.I.subscheme,
           (Scheme.IdealSheafData.inclusion (mul_le_snd D.I E.I) ≫
@@ -1015,11 +1011,11 @@ theorem flat_kerπI : Module.Flat Rᵤ (RingHom.ker (πI D E U).toRingHom) :=
 
 theorem rankAtStalk_kerπI (x : PrimeSpectrum Rᵤ) :
     Module.rankAtStalk (R := Rᵤ) (RingHom.ker (πI D E U).toRingHom) x = s := by
-  haveI := finite_A D E U
-  haveI := finite_divisorAlgebra_right D E U
-  haveI := flat_divisorAlgebra_right D E U
-  haveI := flat_kerπI D E U
-  haveI := finite_kerπI D E U
+  have := finite_A D E U
+  have := finite_divisorAlgebra_right D E U
+  have := flat_divisorAlgebra_right D E U
+  have := flat_kerπI D E U
+  have := finite_kerπI D E U
   rw [← Module.rankAtStalk_eq_of_forall_localizedModule_equiv (R := Rᵤ) (A := Aᵤ) AJᵤ
     (RingHom.ker (πI D E U).toRingHom) _
     (span_setOf_localizedModule_equiv_eq_top D E U) (fun h hh => hh)]
@@ -1037,9 +1033,9 @@ theorem projective_kerπI : Module.Projective Rᵤ (RingHom.ker (πI D E U).toRi
   Module.Flat.projective_of_finitePresentation
 
 theorem projective_A : Module.Projective Rᵤ Aᵤ := by
-  haveI := projective_divisorAlgebra_left D E U
-  haveI := projective_kerπI D E U
-  haveI : Module.Projective Rᵤ ↥(LinearMap.ker (πI D E U).toLinearMap) :=
+  have := projective_divisorAlgebra_left D E U
+  have := projective_kerπI D E U
+  have : Module.Projective Rᵤ ↥(LinearMap.ker (πI D E U).toLinearMap) :=
     Module.Projective.of_equiv (kerπIEquiv D E U)
   exact projective_of_projective_ker (πI D E U).toLinearMap (πI_surjective D E U)
 
@@ -1048,10 +1044,10 @@ theorem flat_A : Module.Flat Rᵤ Aᵤ :=
   inferInstance
 
 theorem rankAtStalk_A (x : PrimeSpectrum Rᵤ) : Module.rankAtStalk (R := Rᵤ) Aᵤ x = r + s := by
-  haveI := finite_A D E U
-  haveI := flat_A D E U
-  haveI := projective_divisorAlgebra_left D E U
-  haveI := finite_divisorAlgebra_left D E U
+  have := finite_A D E U
+  have := flat_A D E U
+  have := projective_divisorAlgebra_left D E U
+  have := finite_divisorAlgebra_left D E U
   have h := congrFun (rankAtStalk_eq_ker_add (πI D E U).toLinearMap (πI_surjective D E U)) x
   rw [Pi.add_apply, ← Module.rankAtStalk_eq_of_equiv (kerπIEquiv D E U), rankAtStalk_kerπI,
     rankAtStalk_divisorAlgebra_left] at h
@@ -1068,8 +1064,8 @@ theorem flat_mul {r s : ℕ} (D : RelEffCartierDiv c r t) (E : RelEffCartierDiv 
     Flat ((D.I * E.I).subschemeι ≫ pullback.snd c t) := by
   rw [IsZariskiLocalAtTarget.iff_of_iSup_eq_top (P := @Flat) _ (iSup_affineOpens_eq_top T)]
   intro U
-  haveI hU : IsAffine (U.1 : T.Opens) := U.2
-  haveI hV : IsAffine (((D.I * E.I).subschemeι ≫ pullback.snd c t) ⁻¹ᵁ U.1) := U.2.preimage _
+  have hU : IsAffine (U.1 : T.Opens) := U.2
+  have hV : IsAffine (((D.I * E.I).subschemeι ≫ pullback.snd c t) ⁻¹ᵁ U.1) := U.2.preimage _
   rw [HasRingHomProperty.iff_of_isAffine (P := @Flat)]
   refine (property_morphismRestrict_appTop_iff_appLE _ _ (fun {R S} g => (CommRingCat.Hom.hom g).Flat)).mpr ?_
   exact flat_A D E U
@@ -1080,18 +1076,18 @@ theorem locallyOfFinitePresentation_mul {r s : ℕ} (D : RelEffCartierDiv c r t)
   rw [IsZariskiLocalAtTarget.iff_of_iSup_eq_top (P := @LocallyOfFinitePresentation) _
     (iSup_affineOpens_eq_top T)]
   intro U
-  haveI hU : IsAffine (U.1 : T.Opens) := U.2
-  haveI hV : IsAffine (((D.I * E.I).subschemeι ≫ pullback.snd c t) ⁻¹ᵁ U.1) := U.2.preimage _
+  have hU : IsAffine (U.1 : T.Opens) := U.2
+  have hV : IsAffine (((D.I * E.I).subschemeι ≫ pullback.snd c t) ⁻¹ᵁ U.1) := U.2.preimage _
   rw [HasRingHomProperty.iff_of_isAffine (P := @LocallyOfFinitePresentation)]
   refine (property_morphismRestrict_appTop_iff_appLE _ _
     (fun {R S} g => (CommRingCat.Hom.hom g).FinitePresentation)).mpr ?_
-  haveI := finitePresentation_A D E U
+  have := finitePresentation_A D E U
   exact (Algebra.FinitePresentation.of_finitePresentation _ _ :
     Algebra.FinitePresentation Γ(T, U.1) Γ((D.I * E.I).subscheme, ((D.I * E.I).subschemeι ≫ pullback.snd c t) ⁻¹ᵁ U.1))
 
 theorem finrank_mul {r s : ℕ} (D : RelEffCartierDiv c r t) (E : RelEffCartierDiv c s t) (y : T) :
     ((D.I * E.I).subschemeι ≫ pullback.snd c t).finrank y = r + s := by
-  haveI : Flat ((D.I * E.I).subschemeι ≫ pullback.snd c t) := flat_mul D E
+  have : Flat ((D.I * E.I).subschemeι ≫ pullback.snd c t) := flat_mul D E
   obtain ⟨U, hyU⟩ : ∃ U : T.affineOpens, y ∈ U.1 := by
     have hy : y ∈ (⊤ : T.Opens) := trivial
     rw [← iSup_affineOpens_eq_top T] at hy

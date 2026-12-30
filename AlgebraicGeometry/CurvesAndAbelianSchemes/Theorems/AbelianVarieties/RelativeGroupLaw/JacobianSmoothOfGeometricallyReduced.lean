@@ -1,6 +1,5 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.GroupObject
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
 section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_smooth_of_geometricallyReduced_of_locallyOfFiniteType
 
@@ -12,7 +11,7 @@ theorem solution
     {K : Type u} [Field K] {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of K)}
     [GeometricallyReduced f] [LocallyOfFiniteType f] (G : RelativeGroupLaw K f) :
     Smooth f := by
-  letI := G.grpObjOverMk
+  let := G.grpObjOverMk
   exact smooth_of_grpObj f
 end S_GoodReductionJacobian_RelativeGroupLaw_smooth_of_geometricallyReduced_of_locallyOfFiniteType
 end FermatProofs

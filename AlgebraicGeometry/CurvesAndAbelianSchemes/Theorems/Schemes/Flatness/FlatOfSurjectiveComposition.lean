@@ -142,11 +142,11 @@ namespace EAlpha
 
 theorem surjective_specMap_stalkMap {X U : Scheme.{u}} (c : X ⟶ U) [Flat c] (x : ↥X) :
     Surjective (Spec.map (c.stalkMap x)) := by
-  letI : Algebra (U.presheaf.stalk (c.base x)) (X.presheaf.stalk x) := (c.stalkMap x).hom.toAlgebra
-  haveI : Module.Flat (U.presheaf.stalk (c.base x)) (X.presheaf.stalk x) := Flat.stalkMap c x
-  haveI : IsLocalHom (algebraMap (U.presheaf.stalk (c.base x)) (X.presheaf.stalk x)) :=
+  let : Algebra (U.presheaf.stalk (c.base x)) (X.presheaf.stalk x) := (c.stalkMap x).hom.toAlgebra
+  have : Module.Flat (U.presheaf.stalk (c.base x)) (X.presheaf.stalk x) := Flat.stalkMap c x
+  have : IsLocalHom (algebraMap (U.presheaf.stalk (c.base x)) (X.presheaf.stalk x)) :=
     inferInstanceAs (IsLocalHom (c.stalkMap x).hom)
-  haveI : Module.FaithfullyFlat (U.presheaf.stalk (c.base x)) (X.presheaf.stalk x) :=
+  have : Module.FaithfullyFlat (U.presheaf.stalk (c.base x)) (X.presheaf.stalk x) :=
     Module.FaithfullyFlat.of_flat_of_isLocalHom
   exact (surjective_iff (Spec.map (c.stalkMap x))).mpr PrimeSpectrum.comap_surjective_of_faithfullyFlat
 
@@ -156,9 +156,9 @@ theorem main {X U Y : Scheme.{u}} (c : X ⟶ U) [Flat c] [Surjective c] (p : U �
   obtain ⟨x, rfl⟩ := c.surjective u
   have hcomp : ((c ≫ p).stalkMap x).hom.Flat := Flat.stalkMap (c ≫ p) x
   rw [Scheme.Hom.stalkMap_comp] at hcomp
-  haveI h1 : Flat (Spec.map (c.stalkMap x)) := Flat.SpecMap_iff.2 (Flat.stalkMap c x)
-  haveI h2 : Surjective (Spec.map (c.stalkMap x)) := surjective_specMap_stalkMap c x
-  haveI h3 : Flat (Spec.map (c.stalkMap x) ≫ Spec.map (p.stalkMap (c.base x))) := by
+  have h1 : Flat (Spec.map (c.stalkMap x)) := Flat.SpecMap_iff.2 (Flat.stalkMap c x)
+  have h2 : Surjective (Spec.map (c.stalkMap x)) := surjective_specMap_stalkMap c x
+  have h3 : Flat (Spec.map (c.stalkMap x) ≫ Spec.map (p.stalkMap (c.base x))) := by
     rw [← Spec.map_comp]; exact Flat.SpecMap_iff.2 hcomp
   exact Flat.SpecMap_iff.1
     (AlgebraicGeometry.Flat.of_comp_of_isAffineHom_of_flat_of_surjective (Spec.map (c.stalkMap x))

@@ -19,7 +19,7 @@ variable {S : Type u} [CommRing S] {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat
 theorem nsmul_eq_pow {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of S)) (n : ℕ) (x : SchemeHomOver t f) :
     letI := L.pointGroup t
     L.nsmul t n x = x ^ n := by
-  letI := L.pointGroup t
+  let := L.pointGroup t
   induction n with
   | zero => rfl
   | succ n ih => rw [RelativeGroupLaw.nsmul_succ, pow_succ, ih]; rfl
@@ -29,7 +29,7 @@ variable {S' : Type u} [CommRing S'] {A' : Scheme.{u}} {f' : A' ⟶ Spec (CommRi
 private theorem _root_.GroupLawLevelStructure.map_one {T T' : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of S)} {t' : T' ⟶ Spec (CommRingCat.of S')}
     (Φ : SchemeHomOver t' f' → SchemeHomOver t f) (hΦ : ∀ x y, Φ (L'.mul t' x y) = L.mul t (Φ x) (Φ y)) :
     Φ (L'.one t') = L.one t := by
-  letI := L.pointGroup t; letI := L'.pointGroup t'
+  let := L.pointGroup t; let := L'.pointGroup t'
   exact (MonoidHom.mk' Φ hΦ).map_one
 
 p2m_export "GroupLawLevelStructure" "map_one"
@@ -38,7 +38,7 @@ theorem map_nsmul {T T' : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of S)} {t' : 
     (Φ : SchemeHomOver t' f' → SchemeHomOver t f) (hΦ : ∀ x y, Φ (L'.mul t' x y) = L.mul t (Φ x) (Φ y))
     (n : ℕ) (x : SchemeHomOver t' f') :
     Φ (L'.nsmul t' n x) = L.nsmul t n (Φ x) := by
-  letI := L.pointGroup t; letI := L'.pointGroup t'
+  let := L.pointGroup t; let := L'.pointGroup t'
   rw [nsmul_eq_pow L' t' n x, nsmul_eq_pow L t n (Φ x)]
   exact (MonoidHom.mk' Φ hΦ).map_pow x n
 
@@ -46,7 +46,7 @@ theorem map_finComb {T T' : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of S)} {t' 
     (Φ : SchemeHomOver t' f' → SchemeHomOver t f) (hΦ : ∀ x y, Φ (L'.mul t' x y) = L.mul t (Φ x) (Φ y))
     {m : ℕ} (x : Fin m → SchemeHomOver t' f') (c : Fin m → ℕ) :
     Φ (L'.finComb t' x c) = L.finComb t (fun i => Φ (x i)) c := by
-  letI := L.pointGroup t; letI := L'.pointGroup t'
+  let := L.pointGroup t; let := L'.pointGroup t'
   show (MonoidHom.mk' Φ hΦ) (List.ofFn fun i => x i ^ c i).prod = (List.ofFn fun i => Φ (x i) ^ c i).prod
   rw [map_list_prod, List.map_ofFn]
   congr 1
@@ -207,7 +207,7 @@ theorem isTorsionBasisAtPoint_iff_baseChange
 theorem epi_specMap_of_field (k K : Type) [Field k] [Field K] (ι : k →+* K) :
     Epi (Spec.map (CommRingCat.ofHom ι)) := by
   have hff : (CommRingCat.ofHom ι).hom.FaithfullyFlat := by
-    letI : Algebra k K := ι.toAlgebra
+    let : Algebra k K := ι.toAlgebra
     show Module.FaithfullyFlat k K
     infer_instance
   obtain ⟨hfl, hsurj⟩ := (AlgebraicGeometry.flat_and_surjective_SpecMap_iff _).mpr hff
@@ -223,7 +223,7 @@ theorem isTorsionBasisAtPoint_of_comp
   let Φ : SchemeHomOver (Spec.map (CommRingCat.ofHom sk)) f → SchemeHomOver (Spec.map (CommRingCat.ofHom (ι.comp sk))) f :=
     fun Q => schemeHomOverComp (Spec.map (CommRingCat.ofHom ι)) hψ Q
   have hΦ : ∀ x y, Φ (L.mul _ x y) = L.mul _ (Φ x) (Φ y) := fun x y => L.mul_natural _ _ _ hψ x y
-  haveI := epi_specMap_of_field k K ι
+  have := epi_specMap_of_field k K ι
   have hΦinj : Function.Injective Φ := by
     intro x y hxy
     apply Subtype.ext
@@ -339,7 +339,7 @@ theorem solution
             L.finComb (Spec.map (CommRingCat.ofHom sk))
               (fun i => schemeHomOverComp (Spec.map (CommRingCat.ofHom sk)) (Category.comp_id _) (P i)) (fun i => (c i : ℕ)) = Q)} := by
   ext s'
-  simp only [Set.mem_setOf_eq, Set.mem_preimage]
+  simp only [Set.mem_ofPred_eq, Set.mem_preimage]
   constructor
   · intro hL k _ _ sk hsk
     rw [specMap_base_asIdeal] at hsk

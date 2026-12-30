@@ -1,11 +1,8 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RiemannForm
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.TorsionSubschemes.JacobianFiniteEtaleOfUnit
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.RelativeGroupLaw.JacobianKrullRelativeDimensionOfFibreDimension
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Etale.FiniteEtalePointsOpen
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 
 namespace FermatProofs.S_GoodReductionJacobian_AbelianSchemePropertyBundle_exists_iSup_eq_top_iota_comp_eq_iota_comp_comp_translation_of_comp_schemeNsmul_eq
@@ -72,7 +69,7 @@ theorem solution
     rw [ht, ← hnf, ← Category.assoc, ← h, Category.assoc, hnf]
   let G₁ : SchemeHomOver t f := ⟨g₁, rfl⟩
   let G₂ : SchemeHomOver t f := ⟨g₂, hg₂⟩
-  letI : CommGroup (SchemeHomOver t f) := L.pointCommGroup hc t
+  let : CommGroup (SchemeHomOver t f) := L.pointCommGroup hc t
 
   have hmul : ∀ P Q : SchemeHomOver t f, P * Q = L.mul t P Q := fun _ _ => rfl
   have hone : (1 : SchemeHomOver t f) = L.one t := rfl
@@ -103,14 +100,14 @@ theorem solution
     rw [hnf] at h1
     rw [h1, (L.one (𝟙 (Spec (CommRingCat.of k)))).2, Category.comp_id]
 
-  haveI : Smooth f := hA.smooth
-  haveI : SmoothOfRelativeDimension g f :=
+  have : Smooth f := hA.smooth
+  have : SmoothOfRelativeDimension g f :=
     GoodReductionJacobian.RelativeGroupLaw.smoothOfRelativeDimension_of_forall_topologicalKrullDim_eq L g hdim
   have hunit : IsUnit (n : k) := isUnit_iff_ne_zero.2 hn
   obtain ⟨hfin, -, het, -⟩ :=
     GoodReductionJacobian.RelativeGroupLaw.isFinite_flat_etale_schemeKerStr_of_isUnit L hA hc g n hunit
-  haveI := hfin
-  haveI := het
+  have := hfin
+  have := het
 
   have hsplit := fun x : ↥(L.schemeKer n) =>
     AlgebraicGeometry.exists_opens_coe_eq_singleton_and_isIso_iota_comp_of_isFinite_of_etale (L.schemeKerStr n) x

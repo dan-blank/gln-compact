@@ -1,7 +1,5 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.TateCurve.PointSeries
 import ForMathlib.Compatibility.Lemmas
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCurve.XFunctionSeries
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 namespace FermatProofs.TateDivisorSeries
 p2m_open "TateCurve FermatProofs.TateDivisorSeries.TateCurve IsUltrametricDist Filter"
 open scoped NNReal
@@ -33,7 +31,7 @@ private theorem nnnorm_sigmaTerm_le (p : ℕ × ℕ) :
 private theorem summable_sigmaTerm (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1) :
     Summable (sigmaTerm q (K := K)) := by
   apply NonarchimedeanAddGroup.summable_of_tendsto_cofinite_zero
-  rw [NormedAddCommGroup.tendsto_nhds_zero]
+  rw [NormedAddGroup.tendsto_nhds_zero]
   intro ε hε
   rw [Filter.eventually_cofinite]
   have hq' : ‖q‖ < 1 := hq
@@ -41,11 +39,11 @@ private theorem summable_sigmaTerm (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1) :
   obtain ⟨N, hN⟩ := exists_pow_lt_of_lt_one hε hq'
   apply Set.Finite.subset ((Set.finite_Iio N).prod (Set.finite_Iio N))
   rintro ⟨n, m⟩ hp
-  simp only [Set.mem_setOf_eq, not_lt] at hp
+  simp only [Set.mem_ofPred_eq, not_lt] at hp
   have hbound : ‖sigmaTerm q (n, m)‖ ≤ ‖q‖ ^ ((n + 1) * (m + 1)) := by
     exact_mod_cast nnnorm_sigmaTerm_le (q := q) (n, m)
   have hexp : (n + 1) * (m + 1) < N := by
-    by_contra hge; push_neg at hge
+    by_contra hge; push Not at hge
     have : ‖q‖ ^ ((n + 1) * (m + 1)) ≤ ‖q‖ ^ N :=
       pow_le_pow_of_le_one (norm_nonneg q) hq'.le hge
     exact absurd (lt_of_le_of_lt (hbound.trans this) hN) (not_lt.mpr hp)

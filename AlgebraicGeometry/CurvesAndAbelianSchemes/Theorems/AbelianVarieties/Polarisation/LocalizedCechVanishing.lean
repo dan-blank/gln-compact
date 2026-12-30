@@ -1,30 +1,11 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.EndomorphismExtension
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.EndomorphismDegree
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.MonoidalLocalization
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.TensorPower
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.EulerCharacteristic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.OfModules
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawTranslation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationRosati
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationPicZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackMonoidalBasic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.CoverComap
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.Polarisation.MumfordBundleSlice
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PicZero.TranslateTensorDual
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.MumfordBundle.StabilizerIffSliceTrivial
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PicZero.CohomologyVanishing
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.VanishingUnderIsomorphism
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.LocallyIsomorphicOnBase.IffIsoOverField
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.Polarisation.CechSliceBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CohomologyBaseChange.CechProjectiveComplex
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CohomologyBaseChange.CechBaseChangeEquiv
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.TensorMonoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.DualMonoidal
 section
 namespace FermatProofs.S_AlgebraicGeometry_Polarisation_cechH0_eq_bot_and_subsingleton_HSucc_sliceAt_mumfordBundle_of_not_exists_comp_eq
 attribute [-instance] AlgebraicGeometry.SmoothOfRelativeDimension.fiberToSpecResidueField AlgebraicGeometry.SmoothOfRelativeDimension.pullback_snd AlgebraicGeometry.SmoothOfRelativeDimension.pullback_fst AlgebraicGeometry.SmoothOfRelativeDimension.smooth_one AlgebraicGeometry.SmoothProperCurve.isIntegral_pullback_Spec_field AlgebraicGeometry.IsProper.fiberToSpecResidueField AlgebraicCurve.CurveModel.isProper AlgebraicCurve.CurveModel.isIntegral AlgebraicCurve.CurveModel.smooth AlgebraicCurve.Place.instIsScalarTowerSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Divisor.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instSMulAlgEquiv AlgebraicCurve.Place.instIsPrincipalIdealRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instIsDiscreteValuationRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Pic0.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instAlgebraSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instMulActionAlgEquiv AlgebraicCurve.Pic0.instSMulAlgEquiv AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicGeometry.Scheme.LocalRepresentabilityULift.instIsLocallyInjectiveFunUliftYonedaGluedToSheaf AlgebraicGeometry.Scheme.LocalRepresentabilityULift.instIsLocallySurjectiveFunUliftYonedaGluedToSheafOfIsLocallySurjectiveZariskiTopologyDescFunctorOppositeType AlgebraicGeometry.Scheme.LocalRepresentabilityULift.instIsOpenImmersionToGlued AlgebraicGeometry.Scheme.LocalRepresentabilityULift.instIsIsoSheafZariskiTopologyTypeUliftYonedaGluedToSheaf AlgebraicGeometry.RelPicard.instIsOpenImmersionToGlued AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor
@@ -65,7 +46,7 @@ theorem solution
           ((Scheme.Modules.pullback (sliceAt f y)).obj
             (mumfordBundle f L M ⊗ (Scheme.Modules.pullback (pullback.snd f f)).obj N))).HSucc 𝔘 i) := by
   classical
-  haveI : IsProper f := hA.proper
+  have : IsProper f := hA.proper
 
   have trivK : Nonempty ((Scheme.Modules.pullback y.1).obj N ≅
       SheafOfModules.unit (Spec (CommRingCat.of K)).ringCatSheaf) := by
@@ -206,7 +187,7 @@ theorem free_coker (K : ℕ → Type u) [∀ i, AddCommGroup (K i)] [∀ i, Modu
   | succ i ih =>
     have hle : LinearMap.range (δ i) ≤ LinearMap.ker (δ (i + 1)) :=
       LinearMap.range_le_ker_iff.mpr (hdd i)
-    haveI := ih
+    have := ih
     refine Module.free_of_lTensor_residueField_injective
       ((LinearMap.range (δ i)).liftQ (δ (i + 1)) hle) (LinearMap.range (δ (i + 1))).mkQ
       (Submodule.mkQ_surjective _) ?_ (lTensor_liftQ_injective (δ i) (δ (i + 1)) hle (hS i))
@@ -231,7 +212,7 @@ theorem main (K : ℕ → Type u) [∀ i, AddCommGroup (K i)] [∀ i, Module R (
   · intro i z hz
     have hle : LinearMap.range (δ i) ≤ LinearMap.ker (δ (i + 1)) :=
       LinearMap.range_le_ker_iff.mpr (hdd i)
-    haveI := free_coker K δ hdd h0 hS i
+    have := free_coker K δ hdd h0 hS i
     obtain ⟨l', hl'⟩ :=
       (IsLocalRing.split_injective_iff_lTensor_residueField_injective
         ((LinearMap.range (δ i)).liftQ (δ (i + 1)) hle)).mpr
@@ -354,9 +335,9 @@ theorem solution
           z ∈ LinearMap.range ((δ i).baseChange (Localization.AtPrime 𝔪)) := by
   classical
   set R := Localization.AtPrime 𝔪 with hR
-  letI κ := R ⧸ IsLocalRing.maximalIdeal R
+  let κ := R ⧸ IsLocalRing.maximalIdeal R
 
-  haveI : Nontrivial B := inferInstance
+  have : Nontrivial B := inferInstance
   have hkerB : RingHom.ker (algebraMap S B) = 𝔪 :=
     (Ideal.IsMaximal.eq_of_le inferInstance (RingHom.ker_ne_top _) h𝔪).symm
   have hκsurj : Function.Surjective (algebraMap S κ) := Ideal.algebraMap_residueField_surjective 𝔪
@@ -372,10 +353,10 @@ theorem solution
   let eκB : κ ≃ₗ[S] B :=
     (qκ.symm.trans ((Ideal.quotientEquivAlgOfEq S (hkerκ.trans hkerB.symm)).trans qB)).toLinearEquiv
 
-  haveI hfinR : ∀ i, Module.Finite R (R ⊗[S] K i) := fun i => inferInstance
-  haveI hfreeR : ∀ i, Module.Free R (R ⊗[S] K i) := fun i => Module.free_of_flat_of_isLocalRing
+  have hfinR : ∀ i, Module.Finite R (R ⊗[S] K i) := fun i => inferInstance
+  have hfreeR : ∀ i, Module.Free R (R ⊗[S] K i) := fun i => Module.free_of_flat_of_isLocalRing
   have hbddR : ∀ i, n < i → Subsingleton (R ⊗[S] K i) := fun i hi => by
-    haveI := hbdd i hi; exact subsingleton_tensor R (K i)
+    have := hbdd i hi; exact subsingleton_tensor R (K i)
   have hddR : ∀ i, (δ (i + 1)).baseChange R ∘ₗ (δ i).baseChange R = 0 := fun i => by
     rw [← LinearMap.baseChange_comp, hdd, LinearMap.baseChange_zero]
 
@@ -531,8 +512,8 @@ end OffKappaAux
 theorem OffKappaGeo.isNoetherianRing_sections
     (K : Type) [Field K] {A : Scheme.{0}} (f : A ⟶ Spec (CommRingCat.of K)) [LocallyOfFiniteType f]
     (V : A.Opens) (hV : IsAffineOpen V) : IsNoetherianRing Γ(A, V) := by
-  letI algK : Algebra K Γ(A, V) := ((Scheme.ΓSpecIso (CommRingCat.of K)).inv ≫ f.appLE ⊤ V le_top).hom.toAlgebra
-  haveI hFT : Algebra.FiniteType K Γ(A, V) := by
+  let algK : Algebra K Γ(A, V) := ((Scheme.ΓSpecIso (CommRingCat.of K)).inv ≫ f.appLE ⊤ V le_top).hom.toAlgebra
+  have hFT : Algebra.FiniteType K Γ(A, V) := by
     have h1 : RingHom.FiniteType (f.appLE ⊤ V le_top).hom :=
       HasRingHomProperty.appLE (P := @LocallyOfFiniteType) f inferInstance ⟨⊤, isAffineOpen_top _⟩ ⟨V, hV⟩ le_top
     have hbij : Function.Bijective (Scheme.ΓSpecIso (CommRingCat.of K)).inv.hom :=
@@ -560,7 +541,7 @@ theorem OffKappaGeo.kpoint
       Function.Surjective ψ ∧ 𝔪.asIdeal ≤ RingHom.ker ψ ∧
       y.1 = Spec.map (CommRingCat.ofHom ψ) ≫ hV.fromSpec := by
   classical
-  haveI : JacobsonSpace A := LocallyOfFiniteType.jacobsonSpace f
+  have : JacobsonSpace A := LocallyOfFiniteType.jacobsonSpace f
   have hyp522 : IsClosed ({hV.fromSpec.base 𝔪.toPrimeSpectrum} : Set A) := by
     have h1 : 𝔪.toPrimeSpectrum ∈ closedPoints (Spec Γ(A, V)) :=
       (PrimeSpectrum.isClosed_singleton_iff_isMaximal 𝔪.toPrimeSpectrum).mpr 𝔪.isMaximal
@@ -636,9 +617,9 @@ theorem OffKappaGeo.baseChange_mumfordBundle_tensor_acyclic
     (∀ c, GK.d (𝒰.baseChange π K) 0 c = 0 → c = 0) ∧
       ∀ (i : ℕ) c, GK.d (𝒰.baseChange π K) (i + 1) c = 0 → c ∈ LinearMap.range (GK.d (𝒰.baseChange π K) i) := by
   classical
-  letI algψ : Algebra Γ(A, V) K := ψ.toAlgebra
-  haveI : IsAffineHom (pullback.fst f (hV.fromSpec ≫ f)) := MorphismProperty.pullback_fst _ _ inferInstance
-  haveI : IsAffineHom (pullback.fst f (𝟙 (Spec (CommRingCat.of K)))) := MorphismProperty.pullback_fst _ _ inferInstance
+  let algψ : Algebra Γ(A, V) K := ψ.toAlgebra
+  have : IsAffineHom (pullback.fst f (hV.fromSpec ≫ f)) := MorphismProperty.pullback_fst _ _ inferInstance
+  have : IsAffineHom (pullback.fst f (𝟙 (Spec (CommRingCat.of K)))) := MorphismProperty.pullback_fst _ _ inferInstance
   have hx' : y.1 = Scheme.TwoAffineOpenCover.specMap Γ(A, V) K ≫ hV.fromSpec := hx
   have hL1 := @AlgebraicGeometry.Polarisation.nonempty_cechEquiv_sliceAt_comap_baseChange_of_isAffineOpen
     K _ A f inferInstance (mumfordBundle f L M ⊗ (Scheme.Modules.pullback (pullback.snd f f)).obj N) hF 𝒦 V hV
@@ -651,14 +632,14 @@ theorem OffKappaGeo.baseChange_mumfordBundle_tensor_acyclic
   have hyp170 := hSA.1
   have hHSsub := hSA.2
   refine ⟨fun c hc => cocycle_zero_eq_zero _ _ ?_ c hc, fun i c hc => cocycle_mem_range _ _ i ?_ c hc⟩
-  · haveI : Subsingleton ((OModulePresheaf.ofModules (pullback.snd f (𝟙 (Spec (CommRingCat.of K))))
+  · have : Subsingleton ((OModulePresheaf.ofModules (pullback.snd f (𝟙 (Spec (CommRingCat.of K))))
         ((Scheme.Modules.pullback (sliceAt f y)).obj (mumfordBundle f L M ⊗ (Scheme.Modules.pullback (pullback.snd f f)).obj N))).H0
           (𝒦.comap (pullback.fst f (𝟙 (Spec (CommRingCat.of K)))))) := by
       rw [hyp170]; infer_instance
     exact e0K.symm.toEquiv.subsingleton
   · have eSKi := eSK i
     obtain ⟨ei⟩ := eSKi
-    haveI := hHSsub i
+    have := hHSsub i
     exact ei.symm.toEquiv.subsingleton
 
 open OffKappaAux in
@@ -682,7 +663,7 @@ theorem OffKappaGeo.subsingleton_localizedModule_of_acyclic
     Subsingleton (LocalizedModule 𝔪.asIdeal.primeCompl (GV.H0 𝒰)) ∧
       ∀ i : ℕ, Subsingleton (LocalizedModule 𝔪.asIdeal.primeCompl (GV.HSucc 𝒰 i)) := by
   intro h0 hS
-  haveI : IsAffineHom (pullback.fst f (hV.fromSpec ≫ f)) := MorphismProperty.pullback_fst _ _ inferInstance
+  have : IsAffineHom (pullback.fst f (hV.fromSpec ≫ f)) := MorphismProperty.pullback_fst _ _ inferInstance
   have htrivV := (hF.pullback (sliceAt f (⟨hV.fromSpec, rfl⟩ : SchemeHomOver (hV.fromSpec ≫ f) f))).exists_trivialization
   have hR0 := subsingleton_H0 _ _ h0
   have hEE := @AlgebraicGeometry.OModulePresheaf.nonempty_cech_baseChange_equiv_of_locallyTrivial
@@ -694,15 +675,15 @@ theorem OffKappaGeo.subsingleton_localizedModule_of_acyclic
   obtain ⟨b0⟩ := hflat1
   have bS := hflat.2
   refine ⟨?_, fun i => ?_⟩
-  · haveI := hR0
-    haveI := b0.symm.toEquiv.subsingleton
+  · have := hR0
+    have := b0.symm.toEquiv.subsingleton
     exact (IsLocalizedModule.isBaseChange 𝔪.asIdeal.primeCompl (Localization.AtPrime 𝔪.asIdeal)
       (LocalizedModule.mkLinearMap 𝔪.asIdeal.primeCompl _)).equiv.symm.toEquiv.subsingleton
   · have hRSi := subsingleton_HSucc _ _ i (hS i)
     have bSi := bS i
     obtain ⟨bi⟩ := bSi
-    haveI := hRSi
-    haveI := bi.symm.toEquiv.subsingleton
+    have := hRSi
+    have := bi.symm.toEquiv.subsingleton
     exact (IsLocalizedModule.isBaseChange 𝔪.asIdeal.primeCompl (Localization.AtPrime 𝔪.asIdeal)
       (LocalizedModule.mkLinearMap 𝔪.asIdeal.primeCompl _)).equiv.symm.toEquiv.subsingleton
 
@@ -730,14 +711,14 @@ theorem solution
         ∀ i : ℕ, Subsingleton (LocalizedModule 𝔪.asIdeal.primeCompl (GV.HSucc 𝒰 i)) := by
   classical
   intro 𝔪 h𝔪
-  haveI : IsProper f := hA.proper
-  haveI : Smooth f := hA.smooth
-  haveI : IsAffineHom (pullback.fst f (hV.fromSpec ≫ f)) := MorphismProperty.pullback_fst _ _ inferInstance
-  haveI h𝔪max : 𝔪.asIdeal.IsMaximal := 𝔪.isMaximal
+  have : IsProper f := hA.proper
+  have : Smooth f := hA.smooth
+  have : IsAffineHom (pullback.fst f (hV.fromSpec ≫ f)) := MorphismProperty.pullback_fst _ _ inferInstance
+  have h𝔪max : 𝔪.asIdeal.IsMaximal := 𝔪.isMaximal
 
   have hF := OffKappaGeo.isInvertible_mumfordBundle_tensor K f L M hM N hN
   have htrivV := (hF.pullback (sliceAt f (⟨hV.fromSpec, rfl⟩ : SchemeHomOver (hV.fromSpec ≫ f) f))).exists_trivialization
-  haveI : IsNoetherianRing Γ(A, V) := OffKappaGeo.isNoetherianRing_sections K f V hV
+  have : IsNoetherianRing Γ(A, V) := OffKappaGeo.isNoetherianRing_sections K f V hV
 
   have hkp := OffKappaGeo.kpoint K f V hV 𝔪
   obtain ⟨y, hkp1⟩ := hkp
@@ -752,7 +733,7 @@ theorem solution
     refine ⟨y₀.base (IsLocalRing.closedPoint K), ?_⟩
     rw [← hy0, ← hy₀]
     rfl
-  letI algψ : Algebra Γ(A, V) K := ψ.toAlgebra
+  let algψ : Algebra Γ(A, V) K := ψ.toAlgebra
 
   have hδ := OffKappaGeo.baseChange_mumfordBundle_tensor_acyclic K f L hc hA M hM κ hκ hfin hK N hN 𝒦 V hV hF y hy ψ hx
 

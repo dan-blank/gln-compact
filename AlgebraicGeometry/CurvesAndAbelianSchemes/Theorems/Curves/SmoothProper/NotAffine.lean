@@ -1,6 +1,4 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmoothRelativeDimension.ClosedPointStalkDiscreteValuation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_not_isAffine_of_isProper_of_smoothOfRelativeDimension_one
 
@@ -13,8 +11,8 @@ universe u
 theorem solution {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of k))
     [IsIntegral X] [IsProper f] [SmoothOfRelativeDimension 1 f] : ¬ IsAffine X := by
   intro hX
-  haveI : IsAffineHom f := isAffineHom_of_isAffine f
-  haveI hfin : IsFinite f := IsFinite.iff_isProper_and_isAffineHom.mpr ⟨inferInstance, inferInstance⟩
+  have : IsAffineHom f := isAffineHom_of_isAffine f
+  have hfin : IsFinite f := IsFinite.iff_isProper_and_isAffineHom.mpr ⟨inferInstance, inferInstance⟩
 
   have hΓ : (f.appTop).hom.Finite := IsFinite.finite_app f ⊤ (isAffineOpen_top _)
 
@@ -23,14 +21,14 @@ theorem solution {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (CommRi
     RingHom.Finite.comp hΓ (RingHom.Finite.of_surjective _
       (Scheme.ΓSpecIso (.of k)).symm.commRingCatIsoToRingEquiv.surjective)
   have hfield : IsField Γ(X, ⊤) := by
-    letI := φ.toAlgebra
-    haveI : Module.Finite k Γ(X, ⊤) := hφfin
-    haveI : Algebra.IsIntegral k Γ(X, ⊤) := Algebra.IsIntegral.of_finite k _
+    let := φ.toAlgebra
+    have : Module.Finite k Γ(X, ⊤) := hφfin
+    have : Algebra.IsIntegral k Γ(X, ⊤) := Algebra.IsIntegral.of_finite k _
     exact (Algebra.IsIntegral.isField_iff_isField (R := k) (S := Γ(X, ⊤)) φ.injective).mp
       (Field.toIsField k)
 
   have hsub : Subsingleton (PrimeSpectrum Γ(X, ⊤)) := by
-    haveI := Ring.isField_iff_isSimpleOrder_ideal.mp hfield
+    have := Ring.isField_iff_isSimpleOrder_ideal.mp hfield
     refine ⟨fun p q => PrimeSpectrum.ext ?_⟩
     rcases IsSimpleOrder.eq_bot_or_eq_top p.asIdeal with hp | hp
     · rcases IsSimpleOrder.eq_bot_or_eq_top q.asIdeal with hq | hq
@@ -38,7 +36,7 @@ theorem solution {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (CommRi
       · exact absurd hq q.isPrime.ne_top
     · exact absurd hp p.isPrime.ne_top
   have hsubX : Subsingleton X := by
-    haveI : Subsingleton (Spec Γ(X, ⊤)) := hsub
+    have : Subsingleton (Spec Γ(X, ⊤)) := hsub
     exact (Scheme.homeoOfIso X.isoSpec).toEquiv.subsingleton
   have hclosed : IsClosed ({genericPoint X} : Set X) := by
     have : ({genericPoint X} : Set X) = Set.univ :=

@@ -1,5 +1,3 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.CechTwist
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.CechGradedModule
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
@@ -133,7 +131,7 @@ theorem GradedModule.freeGrade_smul_mem_grade {a e : ℤ} {c : S}
           simp [GradedModule.freeGrade, not_le.mpr he]
         exact (hbot ▸ hmk : m k ∈ (⊥ : Submodule R S))
       rw [hsmul, hmk0, smul_zero]; exact Submodule.zero_mem _
-  · simp only [GradedModule.freeGrade, not_le.mpr ha, if_false, Submodule.mem_bot] at hc
+  · simp only [GradedModule.freeGrade, not_le.mpr ha, ite_false, Submodule.mem_bot] at hc
     rw [hc, zero_smul]; exact Submodule.zero_mem _
 
 p2m_open_scoped "ProjSpaceCech.GradedModule" in
@@ -144,14 +142,14 @@ def GradedModule.FreeDegreeProjection (d : ℤ) : σ.F.M →ₗ[R] σ.F.M where
       (GradedModule.FD R n (σ.d₀ k)).M) else 0
   map_add' m₁ m₂ := funext fun k => by
     by_cases h : 0 ≤ d + σ.d₀ k
-    · exact (if_pos h).trans ((map_add _ _ _).trans
-        (congrArg₂ (· + ·) (if_pos h).symm (if_pos h).symm))
-    · exact (if_neg h).trans
-        ((zero_add 0).symm.trans (congrArg₂ (· + ·) (if_neg h).symm (if_neg h).symm))
+    · exact (ite_eq_left h).trans ((map_add _ _ _).trans
+        (congrArg₂ (· + ·) (ite_eq_left h).symm (ite_eq_left h).symm))
+    · exact (ite_eq_right h).trans
+        ((zero_add 0).symm.trans (congrArg₂ (· + ·) (ite_eq_right h).symm (ite_eq_right h).symm))
   map_smul' r m := funext fun k => by
     by_cases h : 0 ≤ d + σ.d₀ k
-    · exact (if_pos h).trans ((map_smul _ _ _).trans (congrArg (r • ·) (if_pos h).symm))
-    · exact (if_neg h).trans ((smul_zero r).symm.trans (congrArg (r • ·) (if_neg h).symm))
+    · exact (ite_eq_left h).trans ((map_smul _ _ _).trans (congrArg (r • ·) (ite_eq_left h).symm))
+    · exact (ite_eq_right h).trans ((smul_zero r).symm.trans (congrArg (r • ·) (ite_eq_right h).symm))
 
 p2m_open_scoped "ProjSpaceCech.GradedModule" in
 theorem GradedModule.freeDegreeProjection_apply (d : ℤ) (m : σ.F.M) (k : σ.J) :
@@ -170,25 +168,25 @@ theorem GradedModule.freeDegreeProjection_apply_of_mem_grade (d e : ℤ) {m : σ
   rw [GradedModule.freeDegreeProjection_apply]
   have hmk := (GradedModule.mem_F_grade σ e m).mp hm k
   by_cases hd : 0 ≤ d + σ.d₀ k
-  · rw [if_pos hd]
+  · rw [ite_eq_left hd]
     by_cases he : 0 ≤ e + σ.d₀ k
     · rw [GradedModule.freeGrade_of_nonneg R n he] at hmk
       rw [homogeneousComponent_of_mem hmk]
       by_cases hde : d = e
-      · rw [if_pos (show (d + σ.d₀ k).toNat = (e + σ.d₀ k).toNat from by omega), if_pos hde]
-      · rw [if_neg (show (d + σ.d₀ k).toNat ≠ (e + σ.d₀ k).toNat from fun h => hde (by omega)),
-          if_neg hde]; rfl
+      · rw [ite_eq_left (show (d + σ.d₀ k).toNat = (e + σ.d₀ k).toNat from by omega), ite_eq_left hde]
+      · rw [ite_eq_right (show (d + σ.d₀ k).toNat ≠ (e + σ.d₀ k).toNat from fun h => hde (by omega)),
+          ite_eq_right hde]; rfl
     · have hmk0 : m k = 0 := by
         simp [GradedModule.freeGrade, he] at hmk
         exact hmk
-      rw [hmk0, if_neg (show d ≠ e from fun h => he (h ▸ hd))]
+      rw [hmk0, ite_eq_right (show d ≠ e from fun h => he (h ▸ hd))]
       exact map_zero _
-  · rw [if_neg hd]
+  · rw [ite_eq_right hd]
     by_cases hde : d = e
     · subst hde
       have hmk0 : m k = 0 := by simp [GradedModule.freeGrade, hd] at hmk; exact hmk
-      rw [if_pos rfl]; exact hmk0.symm
-    · rw [if_neg hde]; rfl
+      rw [ite_eq_left rfl]; exact hmk0.symm
+    · rw [ite_eq_right hde]; rfl
 
 namespace GradedModule p2m_export "ProjSpaceCech.GradedModule" "d freeGrade freeGrade_of_nonneg free pi FD Presentation IsFinitelyGeneratedGradedModule Presentation.K_xMul_stable M xMul_mem_grade xMul grade xMul_comm" namespace Presentation p2m_export "ProjSpaceCech.GradedModule.Presentation" "F K K_xMul_stable ker d₀ surj fJ J hom" end GradedModule.Presentation
 p2m_open_scoped "ProjSpaceCech.GradedModule ProjSpaceCech.GradedModule.Presentation" in
@@ -196,8 +194,8 @@ p2m_open_scoped "ProjSpaceCech.GradedModule ProjSpaceCech.GradedModule.Presentat
 theorem GradedModule.Presentation.ker_isFG' [IsNoetherianRing R] : GradedModule.IsFinitelyGeneratedGradedModule σ.ker := by
   classical
 
-  haveI : IsNoetherianRing S := MvPolynomial.isNoetherianRing
-  haveI : IsNoetherian S σ.F.M := inferInstanceAs (IsNoetherian S (σ.J → S))
+  have : IsNoetherianRing S := MvPolynomial.isNoetherianRing
+  have : IsNoetherian S σ.F.M := inferInstanceAs (IsNoetherian S (σ.J → S))
 
   obtain ⟨N, gen, hgen⟩ :=
     Submodule.fg_iff_exists_fin_generating_family.mp
@@ -295,7 +293,7 @@ theorem GradedModule.Presentation.ker_isFG' [IsNoetherianRing R] : GradedModule.
 
     have hproj : m = ∑ t : T,
         (if 0 ≤ d - de t then homogeneousComponent (d - de t).toNat (c t.1) else 0) • pv t := by
-      have h1 := (GradedModule.freeDegreeProjection_apply_of_mem_grade σ d d hm.1).trans (if_pos rfl)
+      have h1 := (GradedModule.freeDegreeProjection_apply_of_mem_grade σ d d hm.1).trans (ite_eq_left rfl)
       rw [← h1, hmT', map_sum]
       refine Finset.sum_congr rfl fun t _ => ?_
       rw [map_sum]
@@ -310,19 +308,19 @@ theorem GradedModule.Presentation.ker_isFG' [IsNoetherianRing R] : GradedModule.
         exact homogeneousComponent_isHomogeneous a (c t.1)
       simp only [hstep]
       rcases le_or_gt 0 (d - de t) with hdt | hdt
-      · rw [if_pos hdt]
+      · rw [ite_eq_left hdt]
         rcases lt_or_ge (d - de t).toNat ((c t.1).totalDegree + 1) with hlt | hge
         · rw [Finset.sum_eq_single (d - de t).toNat
-            (fun a _ ha => if_neg (fun h => ha (by omega)))
+            (fun a _ ha => ite_eq_right (fun h => ha (by omega)))
             (fun hnm => absurd (Finset.mem_range.mpr hlt) hnm),
-            if_pos (by omega)]
+            ite_eq_left (by omega)]
         · have hzero : homogeneousComponent (d - de t).toNat (c t.1) = 0 :=
             homogeneousComponent_eq_zero _ _ hge
           rw [hzero, zero_smul,
-            Finset.sum_eq_zero fun a ha => if_neg (fun h => by
+            Finset.sum_eq_zero fun a ha => ite_eq_right (fun h => by
               have := Finset.mem_range.mp ha; omega)]
-      · rw [if_neg (not_le.mpr hdt), zero_smul,
-          Finset.sum_eq_zero fun a _ => if_neg (fun h => by omega)]
+      · rw [ite_eq_right (not_le.mpr hdt), zero_smul,
+          Finset.sum_eq_zero fun a _ => ite_eq_right (fun h => by omega)]
 
     have hwit : ∀ t : T, (if 0 ≤ d - de t then homogeneousComponent (d - de t).toNat (c t.1) else 0)
         ∈ GradedModule.freeGrade R n (d - de t) := by

@@ -1,13 +1,5 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.NilpotentLiftAffine
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.NilpotentThickenings.Homeomorphism
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.GroupLawLifting.JacobianLiftAlongSmallExtension
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.Rigidity.JacobianResidueSmallExtensionUniqueness
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.NilpotentThickenings.Isomorphism
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GeometricProperties.ConnectedOfSectionArtinian
 section
 namespace FermatProofs.S_AlgebraicGeometry_Smooth_exists_section_comp_eq_of_isPullback_of_isNilpotent_ker
 
@@ -53,9 +45,9 @@ theorem exists_lift_of_local {T' T : Type u} [CommRing T'] [IsLocalRing T'] [Com
     (hx₀' : x₀' ≫ f = Spec.map (CommRingCat.ofHom π)) :
     ∃ x : Spec (CommRingCat.of T') ⟶ A,
       x ≫ f = 𝟙 _ ∧ Spec.map (CommRingCat.ofHom π) ≫ x = x₀' := by
-  haveI : IsLocalRing T := isLocalRing_of_surjective_of_isNilpotent_ker π hπ hker
+  have : IsLocalRing T := isLocalRing_of_surjective_of_isNilpotent_ker π hπ hker
   obtain ⟨U, hU, hrange⟩ := exists_affineOpens_range_subset x₀'
-  haveI : IsAffine U := hU
+  have : IsAffine U := hU
 
   have hrange' : Set.range x₀' ⊆ Set.range U.ι := by rwa [Scheme.Opens.range_ι]
   set y₀ : Spec (CommRingCat.of T) ⟶ U := IsOpenImmersion.lift U.ι x₀' hrange' with hy₀def
@@ -91,7 +83,7 @@ theorem solution
     (e₀ : SchemeHomOver (𝟙 (Spec (CommRingCat.of T))) f₀) :
     ∃ e : SchemeHomOver (𝟙 (Spec (CommRingCat.of T'))) f,
       Spec.map (CommRingCat.ofHom π) ≫ e.1 = e₀.1 ≫ g := by
-  haveI := hs
+  have := hs
   have hx₀' : (e₀.1 ≫ g) ≫ f = Spec.map (CommRingCat.ofHom π) := by
     rw [Category.assoc, hg.w, ← Category.assoc, e₀.2, Category.id_comp]
   have h := SmoothSectionNilpotentLift.exists_lift_of_local π hπ hker f (e₀.1 ≫ g) hx₀'
@@ -235,13 +227,13 @@ variable [IsClosedImmersion i] [Surjective i]
 
 theorem universallyClosed_of_isPullback (hg : IsPullback g f₀ f i) [UniversallyClosed f₀] :
     UniversallyClosed f := by
-  haveI : Surjective g := surjective_of_isPullback i hg
-  haveI : UniversallyClosed (g ≫ f) := by rw [hg.w]; infer_instance
+  have : Surjective g := surjective_of_isPullback i hg
+  have : UniversallyClosed (g ≫ f) := by rw [hg.w]; infer_instance
   exact UniversallyClosed.of_comp_surjective g f
 
 theorem isSeparated_of_isPullback (hg : IsPullback g f₀ f i) [IsSeparated f₀] : IsSeparated f := by
-  haveI : Surjective g := surjective_of_isPullback i hg
-  haveI : IsClosedImmersion g := isClosedImmersion_of_isPullback i hg
+  have : Surjective g := surjective_of_isPullback i hg
+  have : IsClosedImmersion g := isClosedImmersion_of_isPullback i hg
 
   have e₁ : f₀ ≫ i = g ≫ f := hg.w.symm
   let k : pullback (f₀ ≫ i) (f₀ ≫ i) ⟶ pullback f f :=
@@ -275,8 +267,8 @@ theorem isSeparated_of_isPullback (hg : IsPullback g f₀ f i) [IsSeparated f₀
 
 theorem isProper_of_isPullback (hg : IsPullback g f₀ f i) [IsProper f₀] [LocallyOfFiniteType f] :
     IsProper f := by
-  haveI := isSeparated_of_isPullback i hg
-  haveI := universallyClosed_of_isPullback i hg
+  have := isSeparated_of_isPullback i hg
+  have := universallyClosed_of_isPullback i hg
   exact (isProper_iff f).mpr ⟨‹_›, ‹_›, ‹_›⟩
 
 end ThickeningTransferBody
@@ -374,8 +366,8 @@ theorem solution
             ⟨P.1 ≫ g, by rw [Category.assoc, hg.w, ← Category.assoc, P.2]⟩
             ⟨Q.1 ≫ g, by rw [Category.assoc, hg.w, ← Category.assoc, Q.2]⟩).1 := by
   classical
-  haveI := hs
-  haveI := hp
+  have := hs
+  have := hp
 
   obtain ⟨e, he⟩ := AlgebraicGeometry.Smooth.exists_section_comp_eq_of_isPullback_of_isNilpotent_ker T' T π hπ hker f₀ f hs g hg
     (L₀.one (𝟙 (Spec (CommRingCat.of T))))
@@ -480,8 +472,8 @@ theorem solution
   have hsub₀ : ∀ x y : PrimeSpectrum T, x = y := by
     intro x y
     exact PrimeSpectrum.comap_injective_of_surjective π hπ (hsub _ _)
-  haveI : IsClosedImmersion (Spec.map (CommRingCat.ofHom π)) := IsClosedImmersion.spec_of_surjective _ hπ
-  haveI hsurjπ : Surjective (Spec.map (CommRingCat.ofHom π)) := by
+  have : IsClosedImmersion (Spec.map (CommRingCat.ofHom π)) := IsClosedImmersion.spec_of_surjective _ hπ
+  have hsurjπ : Surjective (Spec.map (CommRingCat.ofHom π)) := by
     refine ⟨fun x => ?_⟩
     have h1 : (1 : T') ∉ x.asIdeal := fun h => x.isPrime.ne_top ((Ideal.eq_top_iff_one _).2 h)
     have hT : Nontrivial T := by
@@ -501,7 +493,7 @@ theorem solution
       rw [← Set.image_univ_of_surjective hgsurj.surj]
       exact hA₀.image _ g.base.hom.continuous.continuousOn
     rwa [show f.base ⁻¹' {x} = Set.univ from Set.eq_univ_of_forall fun a => hsub _ _]
-  haveI hGC : GeometricallyConnected f :=
+  have hGC : GeometricallyConnected f :=
     AlgebraicGeometry.geometricallyConnected_of_isConnected_preimage_of_section_of_isArtinianRing T' f hconn_f e.1 e.2
 
   have hgfe : g ≫ f ≫ e.1 = (f₀ ≫ (L₀.one (𝟙 _)).1) ≫ g := by
@@ -547,7 +539,7 @@ theorem solution
         rw [← Category.assoc, this, hme, Category.comp_id])
     exact congrArg Subtype.val key
 
-  haveI : GeometricallyConnected (pullback.fst f f ≫ f) := GeometricallyConnected.comp _ _
+  have : GeometricallyConnected (pullback.fst f f ≫ f) := GeometricallyConnected.comp _ _
   have hconn2 : ∀ x : ↥(Spec (CommRingCat.of T')), _root_.IsConnected ((pullback.fst f f ≫ f).base ⁻¹' {x}) :=
     fun x => (pullback.fst f f ≫ f).isConnected_preimage_singleton x
   have hswap₀ : pullback.lift (pullback.snd f₀ f₀) (pullback.fst f₀ f₀) pullback.condition.symm ≫ μ₀ = μ₀ := by
@@ -580,7 +572,7 @@ theorem solution
         rw [← Category.assoc, this])
     exact congrArg Subtype.val key
 
-  haveI : GeometricallyConnected (pullback.fst (pullback.fst f f ≫ f) f ≫ (pullback.fst f f ≫ f)) := GeometricallyConnected.comp _ _
+  have : GeometricallyConnected (pullback.fst (pullback.fst f f ≫ f) f ≫ (pullback.fst f f ≫ f)) := GeometricallyConnected.comp _ _
   have hconn3 : ∀ x : ↥(Spec (CommRingCat.of T')),
       _root_.IsConnected ((pullback.fst (pullback.fst f f ≫ f) f ≫ (pullback.fst f f ≫ f)).base ⁻¹' {x}) :=
     fun x => (pullback.fst (pullback.fst f f ≫ f) f ≫ (pullback.fst f f ≫ f)).isConnected_preimage_singleton x
@@ -745,7 +737,7 @@ theorem solution
     obtain ⟨sh₀, hsh₀def⟩ : ∃ sh₀ : pullback f₀ f₀ ⟶ pullback f₀ f₀, sh₀ = pullback.lift (pullback.fst f₀ f₀) μ₀ hμf := ⟨_, rfl⟩
     have hsh₀1 : sh₀ ≫ pullback.fst f₀ f₀ = pullback.fst f₀ f₀ := by rw [hsh₀def, pullback.lift_fst]
     have hsh₀2 : sh₀ ≫ pullback.snd f₀ f₀ = μ₀ := by rw [hsh₀def, pullback.lift_snd]
-    haveI : IsIso sh₀ := by
+    have : IsIso sh₀ := by
       set t₀ := pullback.fst f₀ f₀ ≫ f₀ with ht₀
       set X : SchemeHomOver t₀ f₀ := ⟨pullback.fst f₀ f₀, rfl⟩ with hX
       set Y : SchemeHomOver t₀ f₀ := ⟨pullback.snd f₀ f₀, pullback.condition.symm⟩ with hY
@@ -987,9 +979,9 @@ theorem aux (k : ℕ) : ∀ (T' T : Type u) [CommRing T'] [IsLocalRing T'] [IsAr
       exact (top_ne_bot hn)
     have hJle : RingHom.ker π * maximalIdeal T' ^ k ≤ RingHom.ker π := Ideal.mul_le_left
     have hJm : RingHom.ker π * maximalIdeal T' ^ k ≤ maximalIdeal T' := hJle.trans (IsLocalRing.le_maximalIdeal hkertop)
-    haveI hnt : Nontrivial (T' ⧸ (RingHom.ker π * maximalIdeal T' ^ k)) :=
+    have hnt : Nontrivial (T' ⧸ (RingHom.ker π * maximalIdeal T' ^ k)) :=
       Ideal.Quotient.nontrivial_iff.mpr (fun h => (maximalIdeal.isMaximal T').ne_top (top_le_iff.mp (h ▸ hJm)))
-    haveI hloc : IsLocalRing (T' ⧸ (RingHom.ker π * maximalIdeal T' ^ k)) :=
+    have hloc : IsLocalRing (T' ⧸ (RingHom.ker π * maximalIdeal T' ^ k)) :=
       IsLocalRing.of_surjective' (Ideal.Quotient.mk _) Ideal.Quotient.mk_surjective
 
     have hπJ : ∀ a ∈ RingHom.ker π * maximalIdeal T' ^ k, π a = 0 := fun a ha => hJle ha
@@ -1015,9 +1007,9 @@ theorem aux (k : ℕ) : ∀ (T' T : Type u) [CommRing T'] [IsLocalRing T'] [IsAr
     have hSpecπ : Spec.map (CommRingCat.ofHom π) =
         Spec.map (CommRingCat.ofHom (Ideal.Quotient.lift _ π hπJ)) ≫ Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (RingHom.ker π * maximalIdeal T' ^ k))) := by
       rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, hfac]
-    haveI : Smooth (Limits.pullback.snd f (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (RingHom.ker π * maximalIdeal T' ^ k))))) :=
+    have : Smooth (Limits.pullback.snd f (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (RingHom.ker π * maximalIdeal T' ^ k))))) :=
       MorphismProperty.pullback_snd _ _ hs
-    haveI : IsProper (Limits.pullback.snd f (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (RingHom.ker π * maximalIdeal T' ^ k))))) :=
+    have : IsProper (Limits.pullback.snd f (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (RingHom.ker π * maximalIdeal T' ^ k))))) :=
       MorphismProperty.pullback_snd _ _ hp
     have hw : g ≫ f = (f₀ ≫ Spec.map (CommRingCat.ofHom (Ideal.Quotient.lift _ π hπJ))) ≫
         Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (RingHom.ker π * maximalIdeal T' ^ k))) := by

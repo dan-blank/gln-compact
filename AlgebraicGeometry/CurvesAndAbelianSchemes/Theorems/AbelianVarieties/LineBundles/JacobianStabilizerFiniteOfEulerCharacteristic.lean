@@ -1,34 +1,10 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisedAbelianScheme
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationRosati
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationPicZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.TensorPower
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackMonoidalBasic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.OrderedAffineCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.OfModules
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.EulerCharacteristic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.EndomorphismExtension
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.LineBundles.JacobianStabilizerClosedSubscheme
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.QuasiFinite.FiniteOfProperFiniteFibres
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Topology.KrullDimension.ProperClosedSubset
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.RationalPoints.ClosedPointsCorrespondence
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.MumfordBundle.JacobianKernelSubgroupScheme
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.AlgebraicGroupStructure.JacobianSmoothIdentityComponentPerfectField
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.AbelianSchemes.JacobianGeometricallyIntegral
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.GlobalFunctions.JacobianGlobalFunctionsOfBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.AbelianSchemes.JacobianCommutativity
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PolarisationKernel.MemIffMumfordSliceTrivial
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PolarisationKernel.MemIffTranslateIso
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.LocallyIsomorphicOnBase.IffIsoOverField
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.EulerCharacteristic.TorsionTwist
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CoherentSheaves.LocallyTrivialCoherent
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CoherentSheaves.LocallyTrivialQuasicoherent
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.TensorMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.LineBundleCohomology.CechVanishingOfNontrivialOnKernel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PicZero.TorsionNontrivialOnSubvariety
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawTranslation
 section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_isClosedImmersion_isFinite_forall_iff_isInStabilizer_of_eulerChar_ne_zero
 attribute [-instance] AlgebraicGeometry.OModulePresheaf.instSubsingletonObjZero AlgebraicGeometry.OModulePresheaf.Leray.relAltC_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltCechDifferential_modΓ AlgebraicGeometry.OModulePresheaf.Leray.relAltC_modΓ AlgebraicGeometry.OModulePresheaf.Leray.biC_abGrp AlgebraicGeometry.OModulePresheaf.Leray.relAltH_modΓ AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltCechDifferential_smul AlgebraicGeometry.OModulePresheaf.Leray.relAltH_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.relAltH_smul AlgebraicGeometry.OModulePresheaf.Leray.biC_module AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instDecidableEqIdx AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintype AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instLinearOrder AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintypeIdx DoubleComplex.instModuleE₂I DoubleComplex.Bounded.modR DoubleComplex.instModuleE₂II DoubleComplex.instAddCommGroupE₂II DoubleComplex.Bounded.abGrp DoubleComplex.instAddCommGroupE₂I ProjSpaceCech.GradedModule.H.module ProjSpaceCech.GradedModule.H.addCommGroup ProjSpaceCech.GradedModule.sec.instAdd ProjSpaceCech.GradedModule.sec.instNeg ProjSpaceCech.GradedModule.addCommGroup₂ ProjSpaceCech.GradedModule.Frac.setoid ProjSpaceCech.GradedModule.modR ProjSpaceCech.GradedModule.sec.instModule ProjSpaceCech.GradedModule.sec.instAddCommGroup ProjSpaceCech.GradedModule.sec.instZero ProjSpaceCech.GradedModule.Presentation.fJ ProjSpaceCech.GradedModule.sec.instSMul ProjSpaceCech.Twist.H.module ProjSpaceCech.Idx.instFintype ProjSpaceCech.Twist.H.addCommGroup ProjSpaceCech.Idx.instDecidableEq ProjSpaceCech.Twist.Mon.instDecidableEq ProjSpaceCech.Twist.cochain.instAddCommGroup ProjSpaceCech.Twist.cochain.instModule AlgebraicGeometry.SubalgebraStages.compactSpace_pullback
@@ -75,15 +51,15 @@ theorem kernelPts_finite_of_eulerChar_ne_zero
     (𝓛 : A.Modules) (h𝓛 : Scheme.Modules.IsInvertible 𝓛)
     (𝒦 : A.OrderedAffineCover) (hχ : (OModulePresheaf.ofModules f 𝓛).eulerChar 𝒦 ≠ 0) :
     (kernelPts f L 𝓛).Finite := by
-  haveI : IsProper f := hA.proper
-  haveI : Smooth f := hA.smooth
+  have : IsProper f := hA.proper
+  have : Smooth f := hA.smooth
   have hc : L.IsCommutative := hA.isCommutative L
   by_contra hinf
 
   obtain ⟨K', ι', hι', LK, hhom, hrep⟩ :=
     AbelianSchemePropertyBundle.exists_isClosedImmersion_relativeGroupLaw_forall_iff_locIsoOnBase_sliceAt_mumfordBundle_of_isAlgClosed
       k f hA L hc 𝓛 h𝓛
-  haveI := hι'
+  have := hι'
 
   have hpts : ∀ x : SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) f,
       (∃ κ : Spec (CommRingCat.of k) ⟶ K', κ ≫ ι' = x.1) ↔ x ∈ kernelPts f L 𝓛 := by
@@ -94,8 +70,8 @@ theorem kernelPts_finite_of_eulerChar_ne_zero
   obtain ⟨Y, i, LY, n, hi, hirr, hsm, hgi, hopen, hrange, hdimY, hhomY, hcommY, S, hS, hcoset⟩ :=
     RelativeGroupLaw.exists_isClosedImmersion_smoothOfRelativeDimension_range_eq_connectedComponent_of_perfectField
       k (f := ι' ≫ f) LK
-  haveI := hi
-  haveI := hsm
+  have := hi
+  have := hsm
 
   have hn : 1 ≤ n := by
     by_contra hn0
@@ -114,8 +90,8 @@ theorem kernelPts_finite_of_eulerChar_ne_zero
     have hYinf : Infinite (SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) (i ≫ ι' ≫ f)) := by
       by_contra hfinY
       rw [not_infinite_iff_finite] at hfinY
-      haveI : Finite ↥S := hS.to_subtype
-      haveI : Finite (SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) (ι' ≫ f)) := by
+      have : Finite ↥S := hS.to_subtype
+      have : Finite (SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) (ι' ≫ f)) := by
         refine Finite.of_surjective (fun p : ↥S × SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) (i ≫ ι' ≫ f) =>
           LK.mul (𝟙 _) p.1.1 (NeronModelInfra.schemeHomOverComp p.2 (⟨i, rfl⟩ : SchemeHomOver (i ≫ ι' ≫ f) (ι' ≫ f)))) ?_
         intro x
@@ -157,10 +133,10 @@ theorem kernelPts_finite_of_eulerChar_ne_zero
 
   let j : Y ⟶ A := i ≫ ι'
   have hjf : j ≫ f = i ≫ ι' ≫ f := Category.assoc _ _ _
-  haveI : IsClosedImmersion j := inferInstance
+  have : IsClosedImmersion j := inferInstance
   have hY : AbelianSchemePropertyBundle k (i ≫ ι' ≫ f) := by
-    haveI : Smooth (i ≫ ι' ≫ f) := SmoothOfRelativeDimension.smooth n _
-    haveI : ConnectedSpace ↥Y := inferInstance
+    have : Smooth (i ≫ ι' ≫ f) := SmoothOfRelativeDimension.smooth n _
+    have : ConnectedSpace ↥Y := inferInstance
     exact
       { smooth := inferInstance
         proper := inferInstance
@@ -177,7 +153,7 @@ theorem kernelPts_finite_of_eulerChar_ne_zero
     have h2 := hhom t (NeronModelInfra.schemeHomOverComp P (⟨i, rfl⟩ : SchemeHomOver (i ≫ ι' ≫ f) (ι' ≫ f)))
       (NeronModelInfra.schemeHomOverComp Q (⟨i, rfl⟩ : SchemeHomOver (i ≫ ι' ≫ f) (ι' ≫ f)))
     rw [show (LY.mul t P Q).1 ≫ j = ((LY.mul t P Q).1 ≫ i) ≫ ι' from (Category.assoc _ _ _).symm, h1, h2]
-    congr 2 <;> exact Subtype.ext (Category.assoc _ _ _)
+    congr 2
   have hstab : ∀ y : SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) (i ≫ ι' ≫ f),
       (⟨y.1 ≫ j, by rw [Category.assoc, hjf, y.2]⟩ : SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) f) ∈
         kernelPts f L 𝓛 := by
@@ -214,8 +190,8 @@ theorem kernelPts_finite_of_eulerChar_ne_zero
       obtain ⟨A₀, i₀, -, d, hi₀, -, -, -, -, hrange₀, hdim₀, -⟩ :=
         RelativeGroupLaw.exists_isClosedImmersion_smoothOfRelativeDimension_range_eq_connectedComponent_of_perfectField
           k (f := f) L
-      haveI := hi₀
-      haveI : ConnectedSpace ↥A := by
+      have := hi₀
+      have : ConnectedSpace ↥A := by
         rw [connectedSpace_iff_univ]
         have h := hA.connectedFibres (IsLocalRing.closedPoint k)
         convert h using 1
@@ -235,7 +211,7 @@ theorem kernelPts_finite_of_eulerChar_ne_zero
           have : x ∈ ((U : Set ↥A) ∩ ((⊤ : TopologicalSpace.Closeds ↥A) : Set ↥A)) := ⟨hx, trivial⟩
           rw [hU] at this; exact this.elim
         subst hU'
-        haveI : Subsingleton Γ(A, (⊥ : A.Opens)) := CommRingCat.subsingleton_of_isTerminal A.sheaf.isTerminalOfEmpty
+        have : Subsingleton Γ(A, (⊥ : A.Opens)) := CommRingCat.subsingleton_of_isTerminal A.sheaf.isTerminalOfEmpty
         exact Module.subsingleton Γ(A, (⊥ : A.Opens)) _
       exact OModulePresheaf.eulerChar_ofModules_tensor_eq_of_tensorPow_iso_unit f 𝒦 𝓛
         (OModulePresheaf.isCoherent_ofModules_of_locallyTrivial f 𝓛 h𝓛.exists_trivialization)
@@ -252,10 +228,10 @@ theorem solution
     ∃ (KL : Scheme.{0}) (ι : KL ⟶ A), IsClosedImmersion ι ∧ IsFinite (ι ≫ f) ∧
       ∀ {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of K)) (x : SchemeHomOver t f),
         (∃ κ : T ⟶ KL, κ ≫ ι = x.1) ↔ L.IsInStabilizer 𝓛 t x := by
-  haveI : IsProper f := hA.proper
-  haveI : Smooth f := hA.smooth
-  haveI : Flat f := inferInstance
-  haveI : GeometricallyIntegral f := hA.geometricallyIntegral_of_commRing
+  have : IsProper f := hA.proper
+  have : Smooth f := hA.smooth
+  have : Flat f := inferInstance
+  have : GeometricallyIntegral f := hA.geometricallyIntegral_of_commRing
   have hH0 : ∀ (B : Type) [CommRing B] [Algebra K B],
       Function.Bijective (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap K B)))).appTop := by
     intro B _ _
@@ -277,7 +253,7 @@ theorem solution
     exact happ
   obtain ⟨KL, ι, hι, hrep⟩ := RelativeGroupLaw.exists_isClosedImmersion_forall_iff_isInStabilizer L hH0 𝓛 h𝓛
   refine ⟨KL, ι, hι, ?_, fun t x => hrep t x⟩
-  haveI := hι
+  have := hι
   have hfin := kernelPts_finite_of_eulerChar_ne_zero K L hA 𝓛 h𝓛 𝒦 hχ
   refine isFinite_of_isProper_of_finite_setOf_comp_eq (𝟙 (Spec (CommRingCat.of K))) (ι ≫ f) (ι ≫ f)
     (Category.comp_id _) fun x => ?_

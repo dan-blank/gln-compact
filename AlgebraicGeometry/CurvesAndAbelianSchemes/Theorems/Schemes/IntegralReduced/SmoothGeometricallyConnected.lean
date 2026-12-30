@@ -1,8 +1,5 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IntegralReduced.IntegralOfDomainStalks
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.StalkRegular
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.RegularRings.IsDomain
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_isIntegral_of_smooth_of_geometricallyConnected
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
@@ -18,15 +15,15 @@ theorem solution
     (hsm : Smooth t) (hgc : GeometricallyConnected t)
     (e : Spec (CommRingCat.of k) ⟶ X) (he : e ≫ t = 𝟙 _) :
     IsIntegral X := by
-  haveI := hsm
-  haveI := hgc
-  haveI : LocallyOfFiniteType t := inferInstance
-  haveI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian t
-  haveI : ConnectedSpace X := by
+  have := hsm
+  have := hgc
+  have : LocallyOfFiniteType t := inferInstance
+  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian t
+  have : ConnectedSpace X := by
     exact GeometricallyConnected.connectedSpace_of_subsingleton t
   exact AlgebraicGeometry.isIntegral_of_isLocallyNoetherian_of_connectedSpace_of_forall_isDomain_stalk X
     fun x => by
-      haveI := AlgebraicGeometry.Smooth.isRegularLocalRing_stalk (f := t) x
+      have := AlgebraicGeometry.Smooth.isRegularLocalRing_stalk (f := t) x
       exact IsRegularLocalRing.isDomain _
 end S_AlgebraicGeometry_isIntegral_of_smooth_of_geometricallyConnected
 end FermatProofs

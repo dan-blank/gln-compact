@@ -1,7 +1,4 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ThetaGroups.AdaptedFrame
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Basic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.Schemes.ProjectiveImmersionFiniteFree
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Quotients.FiniteGroupQuotient
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Descent.QuasiCompactSeparatedFaithfullyFlat
@@ -24,7 +21,7 @@ theorem mem_iInf_iff {X : Scheme.{u}} {ι : Type v} [Finite ι] (U : ι → X.Op
   constructor
   · intro h i; exact (iInf_le U i) h
   · intro h
-    haveI := Fintype.ofFinite ι
+    have := Fintype.ofFinite ι
     rw [← Finset.inf_univ_eq_iInf]
     simp only [← SetLike.mem_coe, Opens.coe_finset_inf, Finset.inf_set_eq_iInter]
     simpa using h
@@ -38,9 +35,9 @@ theorem solution
     ∀ x : X, ∃ U : X.Opens, IsAffineOpen U ∧ x ∈ U ∧ ∀ g : G, (ρ g).hom ⁻¹ᵁ U = U := by
   classical
   intro x
-  haveI : Fintype G := Fintype.ofFinite G
+  have : Fintype G := Fintype.ofFinite G
 
-  haveI : X.IsSeparated := by
+  have : X.IsSeparated := by
     have : IsSeparated (πX ≫ Limits.terminal.from _) := inferInstance
     rw [Limits.terminal.comp_from] at this
     exact ⟨this⟩
@@ -141,7 +138,7 @@ theorem solution
     Function.Bijective (Algebra.TensorProduct.lift (ι : C →ₐ[𝒪] A) (IsScalarTower.toAlgHom 𝒪 𝒪' A)
       (fun c l => Commute.all _ _) : C ⊗[𝒪] 𝒪' →ₐ[𝒪] A) := by
   classical
-  letI : Fintype G := Fintype.ofFinite G
+  let : Fintype G := Fintype.ofFinite G
 
   have hgal' : Function.Bijective (galLin τ) := by
     have : (⇑(galLin τ) : 𝒪' ⊗[𝒪] 𝒪' → G → 𝒪') = fun x σ =>
@@ -348,7 +345,7 @@ theorem solution
         (by rw [← Scheme.Hom.comp_preimage, hq σ]) t = t}) :
     CategoryTheory.IsPullback q πM' πM (Spec.map (CommRingCat.ofHom (algebraMap 𝒪 𝒪'))) := by
   classical
-  haveI := isAffineOpen_coverInter
+  have := isAffineOpen_coverInter
 
   let 𝒰 : M.OpenCover := Scheme.Cover.mkOfCovers M.affineOpens (fun V => Spec Γ(M, V.1)) (fun V => V.2.fromSpec)
     (fun x => by
@@ -360,10 +357,10 @@ theorem solution
 
   have hU' : IsAffineOpen (q ⁻¹ᵁ V.1) := V.2.preimage q
   let U' : M'.affineOpens := ⟨q ⁻¹ᵁ V.1, hU'⟩
-  letI algC : Algebra 𝒪 Γ(M, V.1) := (φ πM V).hom.toAlgebra
-  letI algBA : Algebra 𝒪' Γ(M', q ⁻¹ᵁ V.1) := (φ πM' U').hom.toAlgebra
-  letI algA : Algebra 𝒪 Γ(M', q ⁻¹ᵁ V.1) := ((φ πM' U').hom.comp (algebraMap 𝒪 𝒪')).toAlgebra
-  haveI : IsScalarTower 𝒪 𝒪' Γ(M', q ⁻¹ᵁ V.1) := IsScalarTower.of_algebraMap_eq fun _ => rfl
+  let algC : Algebra 𝒪 Γ(M, V.1) := (φ πM V).hom.toAlgebra
+  let algBA : Algebra 𝒪' Γ(M', q ⁻¹ᵁ V.1) := (φ πM' U').hom.toAlgebra
+  let algA : Algebra 𝒪 Γ(M', q ⁻¹ᵁ V.1) := ((φ πM' U').hom.comp (algebraMap 𝒪 𝒪')).toAlgebra
+  have : IsScalarTower 𝒪 𝒪' Γ(M', q ⁻¹ᵁ V.1) := IsScalarTower.of_algebraMap_eq fun _ => rfl
   have algC_def : ∀ r : 𝒪, algebraMap 𝒪 Γ(M, V.1) r = (φ πM V).hom r := fun _ => rfl
   have algBA_def : ∀ b : 𝒪', algebraMap 𝒪' Γ(M', q ⁻¹ᵁ V.1) b = (φ πM' U').hom b := fun _ => rfl
   have algA_def : ∀ r : 𝒪, algebraMap 𝒪 Γ(M', q ⁻¹ᵁ V.1) r = (φ πM' U').hom (algebraMap 𝒪 𝒪' r) := fun _ => rfl
@@ -530,10 +527,10 @@ theorem solution
     {G : Type} [Group G] [Finite G] (ρ : G →* Aut X) (F : Finset X) :
     ∃ U : X.Opens, IsAffineOpen U ∧ (∀ x ∈ F, x ∈ U) ∧ ∀ g : G, (ρ g).hom ⁻¹ᵁ U = U  := by
   classical
-  letI : Fintype G := Fintype.ofFinite G
-  haveI : IsSeparated πX := hsep
-  haveI : IsSeparated (terminal.from X) := by rw [← terminal.comp_from πX]; infer_instance
-  haveI : X.IsSeparated := ⟨inferInstance⟩
+  let : Fintype G := Fintype.ofFinite G
+  have : IsSeparated πX := hsep
+  have : IsSeparated (terminal.from X) := by rw [← terminal.comp_from πX]; infer_instance
+  have : X.IsSeparated := ⟨inferInstance⟩
 
   obtain ⟨W, hW, hFW⟩ := hAF (Finset.univ.biUnion fun g : G => F.image fun x => (ρ g).hom.base x)
   refine ⟨Finset.univ.inf fun g : G => (ρ g).hom ⁻¹ᵁ W, ?_, ?_, ?_⟩
@@ -637,7 +634,7 @@ theorem solution
       (∃ (qpn : ℕ) (qpι : M ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (qpn + 1)) 𝒪)),
         IsImmersion qpι ∧ qpι ≫ ProjSpace.π 𝒪 qpn = πM)  := by
   classical
-  letI : Fintype G := Fintype.ofFinite G
+  let : Fintype G := Fintype.ofFinite G
   let s : Spec (CommRingCat.of 𝒪') ⟶ Spec (CommRingCat.of 𝒪) := Spec.map (CommRingCat.ofHom (algebraMap 𝒪 𝒪'))
 
   let ρ' : G →* Aut M' :=
@@ -670,7 +667,7 @@ theorem solution
     intro V
     rw [hrange V]
     ext t
-    simp only [Set.mem_setOf_eq]
+    simp only [Set.mem_ofPred_eq]
     constructor
     · intro h σ
       have e : (ρ' σ⁻¹ : M' ≅ M') = ρ σ := by change ρ (σ⁻¹)⁻¹ = ρ σ; rw [inv_inv]
@@ -683,8 +680,8 @@ theorem solution
     AlgebraicGeometry.Scheme.isPullback_of_quotient_of_galois_of_finite_action 𝒪 𝒪' G τ hgal M' πM' ρ hρ1 hρmul hρπ
       M πM q hq hqπ isAffineOpen_coverInter hinj hrange'
 
-  haveI : QuasiCompact πM' := hqc
-  haveI : IsSeparated πM' := hsep
+  have : QuasiCompact πM' := hqc
+  have : IsSeparated πM' := hsep
   obtain ⟨hqcM, hsepM⟩ := AlgebraicGeometry.quasiCompact_and_isSeparated_of_isPullback_of_faithfullyFlat 𝒪' πM πM' q hcart
 
   have hfpM : LocallyOfFinitePresentation πM := by

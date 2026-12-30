@@ -40,12 +40,12 @@ theorem _root_.FermatProofs.S_WeierstrassCurve_exists_variableChange_map_of_j_eq
     ∃ (A B : VariableChange K) (hs0 : s ≠ 0),
       ((A.map f) * (⟨Units.mk0 s hs0, 0, 0, 0⟩ : VariableChange L) * (B.map f)) • E.map f
         = E'.map f := by
-  letI : Invertible (2 : K) := invertibleOfNonzero h2
-  letI : Invertible (3 : K) := invertibleOfNonzero h3
+  let : Invertible (2 : K) := invertibleOfNonzero h2
+  let : Invertible (3 : K) := invertibleOfNonzero h3
   have h2L : (2 : L) ≠ 0 := by rw [← map_ofNat f 2]; exact (map_ne_zero f).mpr h2
   have h3L : (3 : L) ≠ 0 := by rw [← map_ofNat f 3]; exact (map_ne_zero f).mpr h3
-  letI : Invertible (2 : L) := invertibleOfNonzero h2L
-  letI : Invertible (3 : L) := invertibleOfNonzero h3L
+  let : Invertible (2 : L) := invertibleOfNonzero h2L
+  let : Invertible (3 : L) := invertibleOfNonzero h3L
 
   have hj0' : E'.j ≠ 0 := heq ▸ hj0
   have hyp429 : E'.j ≠ 1728 := heq ▸ hyp428
@@ -64,8 +64,8 @@ theorem _root_.FermatProofs.S_WeierstrassCurve_exists_variableChange_map_of_j_eq
 
   set ES := E.toShortNF • E with hES
   set ES' := E'.toShortNF • E' with hES'
-  haveI : ES.IsShortNF := E.toShortNF_spec
-  haveI : ES'.IsShortNF := E'.toShortNF_spec
+  have : ES.IsShortNF := E.toShortNF_spec
+  have : ES'.IsShortNF := E'.toShortNF_spec
 
   have hu : E.toShortNF.u = 1 := toShortNF_u' E
   have hu' : E'.toShortNF.u = 1 := toShortNF_u' E'
@@ -87,8 +87,8 @@ theorem _root_.FermatProofs.S_WeierstrassCurve_exists_variableChange_map_of_j_eq
   have ha₄s' : ES'.a₄ ≠ 0 := fun h => hc₄' (by rw [e₃, h, mul_zero])
   have ha₆s' : ES'.a₆ ≠ 0 := fun h => hc₆' (by rw [e₄, h, mul_zero])
 
-  haveI : ES.IsElliptic := by rw [hES]; infer_instance
-  haveI : ES'.IsElliptic := by rw [hES']; infer_instance
+  have : ES.IsElliptic := by rw [hES]; infer_instance
+  have : ES'.IsElliptic := by rw [hES']; infer_instance
   have heq_s : ES.j = ES'.j := by
     simp only [hES, hES', variableChange_j]; exact heq
   have hkey := c₄_pow_three_mul_Δ_eq_of_j_eq' ES ES' heq_s
@@ -138,12 +138,12 @@ theorem _root_.FermatProofs.S_WeierstrassCurve_exists_variableChange_map_of_j_eq
       ring
     · simp only [variableChange_a₄, map_a₄, map_a₃, map_a₂, map_a₁, ES.a₃_of_isShortNF,
         ES.a₂_of_isShortNF, ES.a₁_of_isShortNF, map_zero, Units.val_inv_eq_inv_val,
-        Units.val_mk0, mul_zero, zero_mul, sub_zero, add_zero, zero_add]
+        Units.val_mk0, mul_zero, sub_zero, add_zero]
       ring_nf
       rw [← hu4, ← mul_assoc, ← mul_pow, inv_mul_cancel₀ hs0, one_pow, one_mul]
     · simp only [variableChange_a₆, map_a₆, map_a₄, map_a₃, map_a₂, map_a₁, ES.a₃_of_isShortNF,
         ES.a₂_of_isShortNF, ES.a₁_of_isShortNF, map_zero, Units.val_inv_eq_inv_val,
-        Units.val_mk0, mul_zero, zero_mul, sub_zero, add_zero, zero_add]
+        Units.val_mk0, mul_zero, zero_mul, sub_zero, add_zero]
       ring_nf
       rw [← hu6, ← mul_assoc, ← mul_pow, inv_mul_cancel₀ hs0, one_pow, one_mul]
 

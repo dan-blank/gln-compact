@@ -390,7 +390,7 @@ def ee (j : ℕ) : K (n + 1 - (j + 1)) →ₗ[R] K (n + 1 - j) :=
 theorem reversedDifferential_of_le {j : ℕ} (hj : j ≤ n) : ee R K δ n j =
     (kc R K (show n - j + 1 = n + 1 - j by omega)).toLinearMap ∘ₗ δ (n - j) ∘ₗ
       (kc R K (show n + 1 - (j + 1) = n - j by omega)).toLinearMap := by
-  rw [ee, dif_pos hj]
+  rw [ee, dite_eq_left hj]
 
 theorem reversedDifferential_apply_of_le {j : ℕ} (hj : j ≤ n) (x : K (n + 1 - (j + 1))) : ee R K δ n j x =
     kc R K (show n - j + 1 = n + 1 - j by omega) (δ (n - j) (kc R K (show n + 1 - (j + 1) = n - j by omega) x)) := by
@@ -398,10 +398,10 @@ theorem reversedDifferential_apply_of_le {j : ℕ} (hj : j ≤ n) (x : K (n + 1 
 
 theorem reversedDifferential_of_gt_even {j : ℕ} (hj : n < j) (hp : (j - n) % 2 = 0) : ee R K δ n j =
     (kc R K (show n + 1 - (j + 1) = n + 1 - j by omega)).toLinearMap := by
-  rw [ee, dif_neg (by omega), if_pos hp]
+  rw [ee, dite_eq_right (by omega), ite_eq_left hp]
 
 theorem reversedDifferential_of_gt_odd {j : ℕ} (hj : n < j) (hp : (j - n) % 2 = 1) : ee R K δ n j = 0 := by
-  rw [ee, dif_neg (by omega), if_neg (by omega)]
+  rw [ee, dite_eq_right (by omega), ite_eq_right (by omega)]
 
 variable (hdd : ∀ i, δ (i + 1) ∘ₗ δ i = 0)
 
@@ -815,7 +815,7 @@ theorem extConnectingMap_bijective (hx : IsSMulRegular M x) (hN : x ∈ Module.a
   intro e he
   rw [LinearMap.mem_ker] at he
   obtain ⟨e', rfl⟩ := (exact_extMap_connectingMap N M x hx n e).mp he
-  haveI := h0
+  have := h0
   rw [Subsingleton.elim e' 0, map_zero]
 
 end Rees
@@ -893,11 +893,11 @@ theorem good_zero {g : ℕ} {X : ModuleCat.{u} R} (h : Subsingleton X) : Good R 
   have hall : ∀ i : ℕ, Subsingleton (Ext X (R₀ R) i) := fun i =>
     HasProjectiveDimensionLT.subsingleton X 0 i (Nat.zero_le i) (R₀ R)
   refine ⟨fun i _ => hall i, ?_⟩
-  haveI := hall g
+  have := hall g
   rw [Module.length_eq_zero, Module.length_eq_zero]
 
 theorem length_κ : Module.length R (R ⧸ maximalIdeal R) = 1 := by
-  haveI : IsSimpleModule R (R ⧸ maximalIdeal R) :=
+  have : IsSimpleModule R (R ⧸ maximalIdeal R) :=
     isSimpleModule_iff_quot_maximal.mpr ⟨maximalIdeal R, maximalIdeal.isMaximal R, ⟨LinearEquiv.refl R _⟩⟩
   exact Module.length_eq_one R _
 
@@ -970,7 +970,7 @@ theorem good_X₂ {g : ℕ} {S : ShortComplex (ModuleCat.{u} R)} (hS : S.ShortEx
     rw [ShortComplex.ab_exact_iff_function_exact] at this
     exact this
   have ha0 : Function.Injective (a 0) := by
-    haveI := hS.epi_g
+    have := hS.epi_g
     exact Ext.precomp_mk₀_injective_of_epi (R₀ R) S.g
 
   have hainj : ∀ i, (∀ j, j + 1 = i → Subsingleton (Ext S.X₁ (R₀ R) j)) → Function.Injective (a i) := by
@@ -981,7 +981,7 @@ theorem good_X₂ {g : ℕ} {S : ShortComplex (ModuleCat.{u} R)} (hS : S.ShortEx
       rw [← LinearMap.ker_eq_bot, Submodule.eq_bot_iff]
       intro e he
       obtain ⟨e', rfl⟩ := (hca j e).mp he
-      haveI := hi j rfl
+      have := hi j rfl
       rw [Subsingleton.elim e' 0, map_zero]
 
   have hbsurj : ∀ i, Subsingleton (Ext S.X₃ (R₀ R) (i + 1)) → Function.Surjective (b i) := by
@@ -989,8 +989,8 @@ theorem good_X₂ {g : ℕ} {S : ShortComplex (ModuleCat.{u} R)} (hS : S.ShortEx
     exact (hbc i e).mp (Subsingleton.elim _ _)
   refine ⟨fun i hi => ?_, ?_⟩
   ·
-    haveI := h1.1 i hi
-    haveI := h3.1 i hi
+    have := h1.1 i hi
+    have := h3.1 i hi
     refine ⟨fun e e' => ?_⟩
     obtain ⟨f, rfl⟩ := (hab i e).mp (Subsingleton.elim _ _)
     obtain ⟨f', rfl⟩ := (hab i e').mp (Subsingleton.elim _ _)
@@ -1016,18 +1016,18 @@ theorem isFiniteLength_of_tors (N : Type u) [AddCommGroup N] [Module R N] [Modul
   have hmin : maximalIdeal R ∈ (maximalIdeal R ^ (k + 1)).minimalPrimes := by
     refine ⟨⟨(maximalIdeal.isMaximal R).isPrime, Ideal.pow_le_self (Nat.succ_ne_zero k)⟩, ?_⟩
     rintro q ⟨hq, hkq⟩ -
-    haveI := hq
+    have := hq
     exact Ideal.IsPrime.le_of_pow_le hkq
-  haveI hI : IsArtinianRing (R ⧸ maximalIdeal R ^ (k + 1)) :=
+  have hI : IsArtinianRing (R ⧸ maximalIdeal R ^ (k + 1)) :=
     IsLocalRing.quotient_artinian_of_mem_minimalPrimes_of_isLocalRing _ hmin
   have hT : Module.IsTorsionBySet R N (↑(maximalIdeal R ^ (k + 1)) : Set R) := by
     rintro z ⟨a, ha⟩
     exact hk' a ha z
-  letI : Module (R ⧸ maximalIdeal R ^ (k + 1)) N := hT.module
-  haveI : IsScalarTower R (R ⧸ maximalIdeal R ^ (k + 1)) N := hT.isScalarTower
-  haveI : Module.Finite (R ⧸ maximalIdeal R ^ (k + 1)) N :=
+  let : Module (R ⧸ maximalIdeal R ^ (k + 1)) N := hT.module
+  have : IsScalarTower R (R ⧸ maximalIdeal R ^ (k + 1)) N := hT.isScalarTower
+  have : Module.Finite (R ⧸ maximalIdeal R ^ (k + 1)) N :=
     Module.Finite.of_restrictScalars_finite R (R ⧸ maximalIdeal R ^ (k + 1)) N
-  haveI : IsArtinian (R ⧸ maximalIdeal R ^ (k + 1)) N := isArtinian_of_fg_of_artinian'
+  have : IsArtinian (R ⧸ maximalIdeal R ^ (k + 1)) N := isArtinian_of_fg_of_artinian'
   have hlen : Module.length R N = Module.length (R ⧸ maximalIdeal R ^ (k + 1)) N :=
     Module.length_eq_of_surjective (M := N) Ideal.Quotient.mk_surjective
   rw [← Module.length_ne_top_iff, hlen]
@@ -1187,7 +1187,7 @@ noncomputable def Φ (B : Type u) [AddCommGroup B] [Module R B] :
 
 theorem Φ_tmul (B : Type u) [AddCommGroup B] [Module R B] (b : B) (x : K) (φ : Module.Dual R K) :
     Φ B (b ⊗ₜ[R] x) φ = φ x • b := by
-  simp [Φ, dualTensorHomEquivOfBasis_apply, dualTensorHom_apply]
+  simp [Φ]
 
 theorem Φ_apply_eq_rid_lTensor (B : Type u) [AddCommGroup B] [Module R B] (s : B ⊗[R] K) (φ : Module.Dual R K) :
     Φ B s φ = TensorProduct.rid R B (φ.lTensor B s) := by
@@ -1344,7 +1344,7 @@ theorem span_singleton_eq_top [Module.Finite R E] (ψ₀ : E →ₗ[R] R ⧸ �
     (hU : ∀ ψ : E →ₗ[R] R ⧸ 𝔪, ∃ r : R, ψ = r • ψ₀) (e : E) (he : ψ₀ e ≠ 0) :
     Submodule.span R {e} = ⊤ := by
   classical
-  letI : Field (R ⧸ 𝔪) := Ideal.Quotient.field 𝔪
+  let : Field (R ⧸ 𝔪) := Ideal.Quotient.field 𝔪
 
   set N : Submodule R E := Submodule.span R {e} ⊔ 𝔪 • ⊤ with hN
   suffices hN' : N = ⊤ by
@@ -1358,8 +1358,8 @@ theorem span_singleton_eq_top [Module.Finite R E] (ψ₀ : E →ₗ[R] R ⧸ �
     obtain ⟨x, rfl⟩ := Submodule.Quotient.mk_surjective N q
     rw [← Submodule.Quotient.mk_smul, Submodule.Quotient.mk_eq_zero, hN]
     exact Submodule.mem_sup_right (Submodule.smul_mem_smul hr Submodule.mem_top)
-  letI : Module (R ⧸ 𝔪) (E ⧸ N) := htors.module
-  haveI : IsScalarTower R (R ⧸ 𝔪) (E ⧸ N) := htors.isScalarTower
+  let : Module (R ⧸ 𝔪) (E ⧸ N) := htors.module
+  have : IsScalarTower R (R ⧸ 𝔪) (E ⧸ N) := htors.isScalarTower
   have hq : ∃ q : E ⧸ N, q ≠ 0 := by
     by_contra h
     push Not at h
@@ -1514,8 +1514,8 @@ theorem solution
   set E := Module.Dual R K₀ ⧸ LinearMap.range d.dualMap with hE
 
   obtain ⟨ψ₀, hψ₀, hU'⟩ : ∃ ψ₀ : E →ₗ[R] R ⧸ 𝔪, ψ₀ ≠ 0 ∧ ∀ ψ : E →ₗ[R] R ⧸ 𝔪, ∃ r : R, ψ = r • ψ₀ := by
-    letI : Field (R ⧸ 𝔪) := Ideal.Quotient.field 𝔪
-    haveI := Module.Free.of_divisionRing (R ⧸ 𝔪) (LinearMap.ker (d.baseChange (R ⧸ 𝔪)))
+    let : Field (R ⧸ 𝔪) := Ideal.Quotient.field 𝔪
+    have := Module.Free.of_divisionRing (R ⧸ 𝔪) (LinearMap.ker (d.baseChange (R ⧸ 𝔪)))
     obtain ⟨v, hv0, hv⟩ := (finrank_eq_one_iff' (K := R ⧸ 𝔪) (V := LinearMap.ker (d.baseChange (R ⧸ 𝔪)))).mp
       (by convert hU)
     have hvk : (v : (R ⧸ 𝔪) ⊗[R] K₀) ∈ LinearMap.ker (d.lTensor (R ⧸ 𝔪)) := by
@@ -1653,7 +1653,7 @@ theorem solution
 
   have hkertop : ∀ m : ℕ, g < m + 1 → LinearMap.ker (δ m) = ⊤ := by
     intro m hm
-    haveI := hbdd (m + 1) hm
+    have := hbdd (m + 1) hm
     exact eq_top_iff.mpr fun x _ => LinearMap.mem_ker.mpr (Subsingleton.elim _ _)
   cases g with
   | zero =>
@@ -1661,7 +1661,7 @@ theorem solution
     simp only [Finset.range_zero, Finset.sum_empty, add_zero, pow_zero, one_mul]
     congr 2
     have h0 : LinearMap.ker (δ 0) = ⊤ := hkertop 0 (Nat.zero_lt_succ 0)
-    haveI : Subsingleton (K 1) := hbdd 1 Nat.one_pos
+    have : Subsingleton (K 1) := hbdd 1 Nat.one_pos
     have hr : LinearMap.range (δ 0).dualMap = ⊥ := by
       rw [eq_bot_iff]
       rintro φ ⟨ψ, rfl⟩
@@ -1669,7 +1669,7 @@ theorem solution
       rw [this, map_zero]
       exact Submodule.zero_mem _
     obtain ⟨⟨ι, b⟩⟩ := (inferInstance : Module.Free R (K 0))
-    haveI : Finite ι := Module.Finite.finite_basis b
+    have : Finite ι := Module.Finite.finite_basis b
     calc Module.length R (LinearMap.ker (δ 0))
         = Module.length R (K 0) := (LinearEquiv.ofTop _ h0).length_eq
       _ = Module.length R (Module.Dual R (K 0)) := b.toDualEquiv.length_eq

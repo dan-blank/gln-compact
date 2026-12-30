@@ -93,13 +93,13 @@ theorem main [Algebra.FinitePresentation R S]
   have Xgrad_X_inl : ∀ i, Xgrad (X (Sum.inl i)) = 0 := by
     intro i; funext b
     simp only [Xgrad, pderiv_X, Pi.single_apply, Pi.zero_apply]
-    rw [if_neg (by simp)]; simp
+    rw [ite_eq_right (by simp)]; simp
   have Xgrad_X_inr : ∀ b, Xgrad (X (Sum.inr b)) = Pi.single b 1 := by
     intro b; funext b'
     simp only [Xgrad, pderiv_X, Pi.single_apply, Sum.inr.injEq]
     by_cases hb : b = b'
     · subst hb; simp
-    · rw [if_neg hb, if_neg (fun h => hb h.symm), map_zero, map_zero]
+    · rw [ite_eq_right hb, ite_eq_right (fun h => hb h.symm), map_zero, map_zero]
 
   let t : Set (Fin m → κ) := Set.range fun p : ↥(RingHom.ker f.toRingHom) => Xgrad p.1
   have hspan : Submodule.span κ t = ⊤ := by
@@ -148,9 +148,9 @@ theorem main [Algebra.FinitePresentation R S]
 
   obtain ⟨bs, hbt, hbspan, hli⟩ := exists_linearIndependent κ t
   rw [hspan] at hbspan
-  let B : Module.Basis bs κ (Fin m → κ) := Module.Basis.mk hli (by rw [Subtype.range_coe_subtype, Set.setOf_mem_eq, hbspan])
-  haveI : Finite bs := Module.Finite.finite_basis B
-  haveI : Fintype bs := Fintype.ofFinite bs
+  let B : Module.Basis bs κ (Fin m → κ) := Module.Basis.mk hli (by rw [Subtype.range_coe_subtype, Set.ofPred_mem_eq, hbspan])
+  have : Finite bs := Module.Finite.finite_basis B
+  have : Fintype bs := Fintype.ofFinite bs
   have hcard : Fintype.card bs = m := by
     have := Module.finrank_eq_card_basis B
     rw [Module.finrank_fintype_fun_eq_card, Fintype.card_fin] at this
@@ -510,8 +510,8 @@ theorem main
     rw [hψ]
     exact IsLocalization.Away.algebraMap_isUnit (S := Sg) g
   obtain ⟨χ, hχ⟩ := huniv Sg ψ hψh hψΔ
-  letI : Algebra C Sg := χ.toRingHom.toAlgebra
-  haveI : IsScalarTower R C Sg := IsScalarTower.of_algebraMap_eq fun r => (χ.commutes r).symm
+  let : Algebra C Sg := χ.toRingHom.toAlgebra
+  have : IsScalarTower R C Sg := IsScalarTower.of_algebraMap_eq fun r => (χ.commutes r).symm
   refine ⟨g, hdet, C, inferInstance, inferInstance, inferInstance, inferInstance, hsm, ?_,
     fun i => φ (MvPolynomial.X (Sum.inl i)), b, ?_, hb⟩
   ·
@@ -591,7 +591,7 @@ theorem solution
       Module.finrank (IsLocalRing.ResidueField S) (IsLocalRing.ResidueField S ⊗[S] Ω[S⁄k])) :
     RingHom.ker (algebraMap P S) = ⊥ := by
   classical
-  letI _addCommGroup₂ : AddCommGroup (S ⊗[P] Ω[P⁄k]) := inferInstance
+  let _addCommGroup₂ : AddCommGroup (S ⊗[P] Ω[P⁄k]) := inferInstance
   set ι := KaehlerDifferential.kerCotangentToTensor k P S with hι
   set g := KaehlerDifferential.mapBaseChange k P S with hg
   have hex : Function.Exact ι g := KaehlerDifferential.exact_kerCotangentToTensor_mapBaseChange k P S hPS
@@ -621,9 +621,9 @@ theorem solution
     rw [hlι]
   have hrincl : r ∘ₗ N.subtype = LinearMap.id := by ext n; exact congrArg Subtype.val (hr n) ▸ rfl
 
-  haveI : IsNoetherianRing S := isNoetherianRing_of_surjective P S (algebraMap P S) hPS
-  haveI : Module.Finite S (S ⊗[P] Ω[P⁄k]) := inferInstance
-  haveI : Module.Finite (IsLocalRing.ResidueField S) ((IsLocalRing.ResidueField S) ⊗[S] (S ⊗[P] Ω[P⁄k])) := inferInstance
+  have : IsNoetherianRing S := isNoetherianRing_of_surjective P S (algebraMap P S) hPS
+  have : Module.Finite S (S ⊗[P] Ω[P⁄k]) := inferInstance
+  have : Module.Finite (IsLocalRing.ResidueField S) ((IsLocalRing.ResidueField S) ⊗[S] (S ⊗[P] Ω[P⁄k])) := inferInstance
 
   set gK := g.baseChange (IsLocalRing.ResidueField S) with hgK
   set iK := N.subtype.baseChange (IsLocalRing.ResidueField S) with hiK
@@ -725,17 +725,17 @@ theorem solution
       Module.finrank v'.ResidueField (v'.ResidueField ⊗[B'] Ω[B'⁄k])) :
     ∃ t : B, t ∉ v ∧ (RingHom.ker ψ.toRingHom).map (algebraMap B (Localization.Away t)) = ⊥ := by
   classical
-  haveI : IsNoetherianRing B := Algebra.FiniteType.isNoetherianRing k B
-  letI algBB' : Algebra B B' := ψ.toRingHom.toAlgebra
-  haveI : IsScalarTower k B B' := IsScalarTower.of_algebraMap_eq fun c => (ψ.commutes c).symm
+  have : IsNoetherianRing B := Algebra.FiniteType.isNoetherianRing k B
+  let algBB' : Algebra B B' := ψ.toRingHom.toAlgebra
+  have : IsScalarTower k B B' := IsScalarTower.of_algebraMap_eq fun c => (ψ.commutes c).symm
 
   set P := Localization.AtPrime v with hP
   set S := Localization.AtPrime v' with hS
-  haveI : v'.LiesOver v := ⟨by rw [Ideal.under_def, ← hv']; rfl⟩
-  letI := Localization.AtPrime.algebraOfLiesOver v v'
-  haveI : Algebra.FormallySmooth k S := hsm
+  have : v'.LiesOver v := ⟨by rw [Ideal.under_def, ← hv']; rfl⟩
+  let := Localization.AtPrime.algebraOfLiesOver v v'
+  have : Algebra.FormallySmooth k S := hsm
   have halgPS : ∀ x : B, algebraMap P S (algebraMap B P x) = algebraMap B' S (ψ x) := fun x => by
-    rw [Localization.AtPrime.IsLiesOverAlgebra.algebraMap_eq (p := v) (P := v'), Localization.localRingHom_to_map]
+    rw [Localization.AtPrime.algebraMap_eq (p := v) (P := v'), Localization.localRingHom_to_map]
     rfl
   have hPS : Function.Surjective (algebraMap P S) := by
     intro y
@@ -745,20 +745,20 @@ theorem solution
     have hsv : s ∉ v := by
       intro h; apply sb.2; rw [← hs]; rw [← hv'] at h; exact h
     refine ⟨IsLocalization.mk' P x (⟨s, hsv⟩ : v.primeCompl), ?_⟩
-    rw [Localization.AtPrime.IsLiesOverAlgebra.algebraMap_eq (p := v) (P := v'), Localization.localRingHom_mk']
+    rw [Localization.AtPrime.algebraMap_eq (p := v) (P := v'), Localization.localRingHom_mk']
     congr 1
     exact Subtype.ext hs
 
   set κ := IsLocalRing.ResidueField S with hκ
-  haveI : IsScalarTower P S κ := inferInstance
-  haveI : IsScalarTower B P κ := IsScalarTower.of_algebraMap_eq fun b => by
+  have : IsScalarTower P S κ := inferInstance
+  have : IsScalarTower B P κ := IsScalarTower.of_algebraMap_eq fun b => by
     rw [IsScalarTower.algebraMap_apply B S κ, IsScalarTower.algebraMap_apply P S κ, ← IsScalarTower.algebraMap_apply B P S]
-  haveI : IsScalarTower B v.ResidueField κ := IsScalarTower.of_algebraMap_eq fun b => by
+  have : IsScalarTower B v.ResidueField κ := IsScalarTower.of_algebraMap_eq fun b => by
     rw [IsScalarTower.algebraMap_apply B P v.ResidueField, IsScalarTower.algebraMap_apply B P κ,
       ← IsScalarTower.algebraMap_apply P v.ResidueField κ]
 
-  haveI : Algebra.FormallyEtale B P := Algebra.FormallyEtale.of_isLocalization (Rₘ := P) v.primeCompl
-  haveI : Algebra.FormallyEtale B' S := Algebra.FormallyEtale.of_isLocalization (Rₘ := S) v'.primeCompl
+  have : Algebra.FormallyEtale B P := Algebra.FormallyEtale.of_isLocalization (Rₘ := P) v.primeCompl
+  have : Algebra.FormallyEtale B' S := Algebra.FormallyEtale.of_isLocalization (Rₘ := S) v'.primeCompl
   let eP : P ⊗[B] Ω[B⁄k] ≃ₗ[P] Ω[P⁄k] := KaehlerDifferential.tensorKaehlerEquivOfFormallyEtale k B P
   let eS : S ⊗[B'] Ω[B'⁄k] ≃ₗ[S] Ω[S⁄k] := KaehlerDifferential.tensorKaehlerEquivOfFormallyEtale k B' S
   have hL : Module.finrank κ (κ ⊗[S] (S ⊗[P] Ω[P⁄k])) = Module.finrank v.ResidueField (v.ResidueField ⊗[B] Ω[B⁄k]) := by
@@ -842,8 +842,8 @@ theorem solution
   set Mp := LocalizedModule p.primeCompl M with hMp
   set fM : M →ₗ[T] Mp := LocalizedModule.mkLinearMap p.primeCompl M with hfM
 
-  haveI : Module.Free R Mp := Module.mem_freeLocus.mp hfree
-  haveI : Module.FinitePresentation R Mp := inferInstance
+  have : Module.Free R Mp := Module.mem_freeLocus.mp hfree
+  have : Module.FinitePresentation R Mp := inferInstance
 
   let κ := p.ResidueField
   have hbc : IsBaseChange R fM := IsLocalizedModule.isBaseChange p.primeCompl R fM
@@ -863,9 +863,9 @@ theorem solution
     (by rw [← hfun]; exact bp.linearIndependent) (by rw [← hfun]; exact bp.span_eq)
     (Module.Flat.rTensor_preserves_injective_linearMap _ Subtype.val_injective)
 
-  haveI : Fintype ι := Fintype.ofFinite ι
-  haveI : Module.FinitePresentation T (ι →₀ T) := Module.finitePresentation_of_projective _ _
-  haveI : Module.Finite T (ι →₀ T) := inferInstance
+  have : Fintype ι := Fintype.ofFinite ι
+  have : Module.FinitePresentation T (ι →₀ T) := Module.finitePresentation_of_projective _ _
+  have : Module.Finite T (ι →₀ T) := inferInstance
   set L : (ι →₀ T) →ₗ[T] M := Finsupp.linearCombination T m with hL
   set fF : (ι →₀ T) →ₗ[T] (ι →₀ R) := Finsupp.mapRange.linearMap (α := ι) (Algebra.linearMap T R) with hfF
   let ψ : (ι →₀ R) ≃ₗ[R] Mp := (Finsupp.basisSingleOne : Module.Basis ι R (ι →₀ R)).equiv B (Equiv.refl ι)
@@ -973,12 +973,12 @@ theorem exists_b0 {R : Type u} [CommRing R] {A : Type u} [CommRing A] [Algebra R
     rw [hr, ← span_one_tmul_D_eq_top (R := R) (A := A) (κ := κ), Submodule.span_le, ← Set.image_univ]
     exact hspan
   let B₀ : Module.Basis b κ (κ ⊗[A] Ω[A⁄R]) := Module.Basis.mk hbli htop
-  haveI : Module.Finite κ (κ ⊗[A] Ω[A⁄R]) := inferInstance
-  haveI : Finite b := Module.Finite.finite_basis B₀
-  haveI : Finite (↥(b \ bJ) : Type u) := Finite.Set.subset b Set.diff_subset
-  haveI : Finite (↥bJ : Type u) := Finite.Set.subset b hbJb
-  letI : Fintype (↥(b \ bJ) : Type u) := Fintype.ofFinite _
-  letI : Fintype (↥bJ : Type u) := Fintype.ofFinite _
+  have : Module.Finite κ (κ ⊗[A] Ω[A⁄R]) := inferInstance
+  have : Finite b := Module.Finite.finite_basis B₀
+  have : Finite (↥(b \ bJ) : Type u) := Finite.Set.subset b Set.sdiff_subset
+  have : Finite (↥bJ : Type u) := Finite.Set.subset b hbJb
+  let : Fintype (↥(b \ bJ) : Type u) := Fintype.ofFinite _
+  let : Fintype (↥bJ : Type u) := Fintype.ofFinite _
   set r := Fintype.card (↥(b \ bJ) : Type u) with hr
   set n := Fintype.card (↥bJ : Type u) with hn
   let eR : (↥(b \ bJ) : Type u) ≃ Fin r := Fintype.equivFin _
@@ -1037,7 +1037,7 @@ noncomputable def kaehlerEquivOfSurjective {R : Type u} [CommRing R] (k : Type u
     (hk : Function.Surjective (algebraMap R k)) (B : Type u) [CommRing B] [Algebra R B] [Algebra k B] [IsScalarTower R k B] :
     Ω[B⁄R] ≃ₗ[B] Ω[B⁄k] :=
   LinearEquiv.ofBijective (KaehlerDifferential.map R k B B) ⟨by
-    haveI : Subsingleton Ω[k⁄R] := subsingleton_of_surjective R k hk
+    have : Subsingleton Ω[k⁄R] := subsingleton_of_surjective R k hk
     rw [injective_iff_map_eq_zero]
     intro x hx
     obtain ⟨y, rfl⟩ := (exact_mapBaseChange_map R k B x).mp hx
@@ -1060,8 +1060,8 @@ private theorem _root_.SmoothAlgebraFirstStep.fibreBasis
         ∀ i, b₁ i = (1 : 𝔮.ResidueField) ⊗ₜ[A ⧸ J] ((1 : A ⧸ J) ⊗ₜ[A] D R A (Sum.elim yb zb i))) ∧
       Module.finrank 𝔮.ResidueField (𝔮.ResidueField ⊗[A ⧸ J] Ω[(A ⧸ J)⁄k]) = r := by
   classical
-  haveI : 𝔮.LiesOver 𝔭 := ⟨by rw [Ideal.under_def, ← h𝔮]; rfl⟩
-  letI := Localization.AtPrime.algebraOfLiesOver 𝔭 𝔮
+  have : 𝔮.LiesOver 𝔭 := ⟨by rw [Ideal.under_def, ← h𝔮]; rfl⟩
+  let := Localization.AtPrime.algebraOfLiesOver 𝔭 𝔮
   obtain ⟨r, n, yb, zb, hzb, ⟨b₀, hb₀⟩, hJ⟩ := exists_b0 (R := R) J 𝔭
 
   let e1 : 𝔮.ResidueField ⊗[𝔭.ResidueField] (𝔭.ResidueField ⊗[A] Ω[A⁄R]) ≃ₗ[𝔮.ResidueField] 𝔮.ResidueField ⊗[A] Ω[A⁄R] := TensorProduct.AlgebraTensorModule.cancelBaseChange A 𝔭.ResidueField 𝔮.ResidueField 𝔮.ResidueField Ω[A⁄R]
@@ -1110,7 +1110,7 @@ private theorem _root_.SmoothAlgebraFirstStep.fibreBasis
     rw [hK, finrank_span_eq_card (b₁.linearIndependent.comp Sum.inr Sum.inr_injective), Fintype.card_fin]
   have hfinW : Module.finrank 𝔮.ResidueField (𝔮.ResidueField ⊗[(A ⧸ J)] ((A ⧸ J) ⊗[A] Ω[A⁄R])) = r + n := by
     rw [Module.finrank_eq_card_basis b₁, Fintype.card_sum, Fintype.card_fin, Fintype.card_fin]
-  haveI : Module.Finite 𝔮.ResidueField (𝔮.ResidueField ⊗[(A ⧸ J)] ((A ⧸ J) ⊗[A] Ω[A⁄R])) := Module.Finite.of_basis b₁
+  have : Module.Finite 𝔮.ResidueField (𝔮.ResidueField ⊗[(A ⧸ J)] ((A ⧸ J) ⊗[A] Ω[A⁄R])) := Module.Finite.of_basis b₁
   have hrn := LinearMap.finrank_range_add_finrank_ker G
   rw [LinearMap.range_eq_top.mpr hGs, finrank_top, hfinK, hfinW] at hrn
 
@@ -1137,13 +1137,13 @@ private theorem _root_.SmoothAlgebraSecondStep.linIndep_of_basis_localizedModule
     LinearIndependent (S ⧸ J.map (algebraMap A S))
       fun i : ι => (1 : S ⧸ J.map (algebraMap A S)) ⊗ₜ[S] D R S (algebraMap A S (w i)) := by
 
-  letI algLS' : Algebra (Localization.Away t) (S ⧸ J.map (algebraMap A S)) :=
+  let algLS' : Algebra (Localization.Away t) (S ⧸ J.map (algebraMap A S)) :=
     (Localization.awayLift (algebraMap (A ⧸ J) (S ⧸ J.map (algebraMap A S))) t ht).toAlgebra
-  haveI : IsScalarTower (A ⧸ J) (Localization.Away t) (S ⧸ J.map (algebraMap A S)) :=
+  have : IsScalarTower (A ⧸ J) (Localization.Away t) (S ⧸ J.map (algebraMap A S)) :=
     IsScalarTower.of_algebraMap_eq fun b =>
       (IsLocalization.Away.lift_eq t ht b).symm
 
-  haveI : Algebra.FormallyEtale A S := Algebra.FormallyEtale.of_isLocalization (Rₘ := S) M
+  have : Algebra.FormallyEtale A S := Algebra.FormallyEtale.of_isLocalization (Rₘ := S) M
   have hbc := IsLocalizedModule.isBaseChange (Submonoid.powers t) (Localization.Away t)
     (LocalizedModule.mkLinearMap (Submonoid.powers t) ((A ⧸ J) ⊗[A] Ω[A⁄R]))
 
@@ -1190,7 +1190,7 @@ private theorem _root_.SmoothAlgebraFourthStep.centre_localized_smooth_and_rank
   have hdisj : Disjoint (Submonoid.powers t : Set T) ↑𝔮 :=
     (Ideal.disjoint_powers_iff_notMem_of_isPrime t).mpr ht
   let 𝔮' : Ideal L := 𝔮.map (algebraMap T L)
-  haveI h𝔮' : 𝔮'.IsPrime := IsLocalization.isPrime_of_isPrime_disjoint (Submonoid.powers t) L 𝔮 inferInstance hdisj
+  have h𝔮' : 𝔮'.IsPrime := IsLocalization.isPrime_of_isPrime_disjoint (Submonoid.powers t) L 𝔮 inferInstance hdisj
   have hcomap : 𝔮'.comap (algebraMap T L) = 𝔮 :=
     IsLocalization.under_map_of_isPrime_disjoint (Submonoid.powers t) L inferInstance hdisj
   refine ⟨𝔮', h𝔮', hcomap, ?_, ?_⟩
@@ -1202,7 +1202,7 @@ private theorem _root_.SmoothAlgebraFourthStep.centre_localized_smooth_and_rank
       exact hsmooth
     exact hmem
   ·
-    haveI : Algebra.FormallyEtale T L := Algebra.FormallyEtale.of_isLocalization (Rₘ := L) (M := Submonoid.powers t)
+    have : Algebra.FormallyEtale T L := Algebra.FormallyEtale.of_isLocalization (Rₘ := L) (M := Submonoid.powers t)
     let κ := 𝔮.ResidueField
     let κ' := 𝔮'.ResidueField
 
@@ -1210,8 +1210,8 @@ private theorem _root_.SmoothAlgebraFourthStep.centre_localized_smooth_and_rank
       Ideal.ResidueField.mapₐ 𝔮 𝔮' (IsScalarTower.toAlgHom T T L) (by
         change 𝔮 = 𝔮'.comap (algebraMap T L)
         exact hcomap.symm)
-    letI : Algebra κ κ' := j.toRingHom.toAlgebra
-    haveI : IsScalarTower T κ κ' := IsScalarTower.of_algebraMap_eq fun x => (j.commutes x).symm
+    let : Algebra κ κ' := j.toRingHom.toAlgebra
+    have : IsScalarTower T κ κ' := IsScalarTower.of_algebraMap_eq fun x => (j.commutes x).symm
 
     let eΩ : L ⊗[T] Ω[T⁄k] ≃ₗ[L] Ω[L⁄k] := KaehlerDifferential.tensorKaehlerEquivOfFormallyEtale k T L
     let e1 : κ' ⊗[L] Ω[L⁄k] ≃ₗ[κ'] κ' ⊗[L] (L ⊗[T] Ω[T⁄k]) :=
@@ -1315,22 +1315,22 @@ theorem quot_smooth
     Algebra.FiniteType (IsLocalRing.ResidueField R) (C ⧸ JC) ∧
     Algebra.Smooth (IsLocalRing.ResidueField R) (C ⧸ JC) := by
   classical
-  haveI : Algebra.IsStandardSmooth R C := hC
-  haveI : Algebra.Smooth R C := inferInstance
+  have : Algebra.IsStandardSmooth R C := hC
+  have : Algebra.Smooth R C := inferInstance
   set I : Ideal C := Ideal.span (Set.range (W ∘ Sum.inr)) with hI
   have hIJ : I ≤ JC := by
     rw [hJC]; exact Ideal.span_mono (Set.subset_insert _ _)
 
-  haveI : Algebra.FormallySmooth R (C ⧸ I) := FormallySmoothQuotientSpan.formallySmooth_quotient_span_of_basis W b hb
-  haveI : Algebra.FinitePresentation R (C ⧸ I) :=
+  have : Algebra.FormallySmooth R (C ⧸ I) := FormallySmoothQuotientSpan.formallySmooth_quotient_span_of_basis W b hb
+  have : Algebra.FinitePresentation R (C ⧸ I) :=
     Algebra.FinitePresentation.quotient (Submodule.fg_span (Set.finite_range _))
-  haveI : Algebra.Smooth R (C ⧸ I) := ⟨‹_›, ‹_›⟩
+  have : Algebra.Smooth R (C ⧸ I) := ⟨‹_›, ‹_›⟩
 
   have hk_surj : Function.Surjective (algebraMap R (IsLocalRing.ResidueField R)) := Ideal.Quotient.mk_surjective
   have hpizero : algebraMap R (IsLocalRing.ResidueField R) π = 0 := by
     rw [IsLocalRing.ResidueField.algebraMap_eq, IsLocalRing.residue_eq_zero_iff, hπ]
     exact Ideal.subset_span rfl
-  haveI : Algebra.Smooth (IsLocalRing.ResidueField R) ((IsLocalRing.ResidueField R) ⊗[R] (C ⧸ I)) := inferInstance
+  have : Algebra.Smooth (IsLocalRing.ResidueField R) ((IsLocalRing.ResidueField R) ⊗[R] (C ⧸ I)) := inferInstance
 
   let g : C ⧸ I →ₐ[R] C ⧸ JC := Ideal.Quotient.liftₐ I (Ideal.Quotient.mkₐ R JC) (fun a ha =>
     Ideal.Quotient.eq_zero_iff_mem.mpr (hIJ ha))
@@ -1384,8 +1384,8 @@ theorem quot_smooth
   have hto_inj : Function.Injective toF := fun x y hxy => by
     rw [← hinv_to x, ← hinv_to y, hxy]
   let e : (IsLocalRing.ResidueField R) ⊗[R] (C ⧸ I) ≃ₐ[(IsLocalRing.ResidueField R)] C ⧸ JC := AlgEquiv.ofBijective toF ⟨hto_inj, hto_surj⟩
-  haveI : Algebra.FormallySmooth (IsLocalRing.ResidueField R) (C ⧸ JC) := Algebra.FormallySmooth.of_equiv e
-  haveI : Algebra.FinitePresentation (IsLocalRing.ResidueField R) (C ⧸ JC) := Algebra.FinitePresentation.equiv e
+  have : Algebra.FormallySmooth (IsLocalRing.ResidueField R) (C ⧸ JC) := Algebra.FormallySmooth.of_equiv e
+  have : Algebra.FinitePresentation (IsLocalRing.ResidueField R) (C ⧸ JC) := Algebra.FinitePresentation.equiv e
   exact ⟨inferInstance, ⟨‹_›, ‹_›⟩⟩
 
 end SmoothQuotientByBasis
@@ -1578,7 +1578,7 @@ theorem finalTransport
   classical
 
   let θ : C →ₐ[R] (Localization.Away g₁) := ⟨algebraMap C (Localization.Away g₁), fun r' => (IsScalarTower.algebraMap_apply R C (Localization.Away g₁) r').symm⟩
-  haveI hAwayθc : IsLocalization.Away (θ c) (Localization.Away (algebraMap A (Localization.Away g₁) a)) := by
+  have hAwayθc : IsLocalization.Away (θ c) (Localization.Away (algebraMap A (Localization.Away g₁) a)) := by
     change IsLocalization.Away (algebraMap C (Localization.Away g₁) c) (Localization.Away (algebraMap A (Localization.Away g₁) a)); rw [hca]; infer_instance
   let φT : (Localization.Away c) →ₐ[R] (Localization.Away (algebraMap A (Localization.Away g₁) a)) := IsLocalization.Away.mapₐ (Localization.Away c) (Localization.Away (algebraMap A (Localization.Away g₁) a)) θ c
   have hφT_surj : Function.Surjective φT := IsLocalization.Away.mapₐ_surjective_of_surjective c hθ
@@ -1590,7 +1590,7 @@ theorem finalTransport
   let e : (Localization.Away (algebraMap A (Localization.Away g₁) a)) ≃ₐ[A] (Localization.Away (g₁ * a)) := IsLocalization.algEquiv (Submonoid.powers (g₁ * a)) (Localization.Away (algebraMap A (Localization.Away g₁) a)) (Localization.Away (g₁ * a))
 
   let φ : (Localization.Away c) →+* (Localization.Away (g₁ * a)) := (e : (Localization.Away (algebraMap A (Localization.Away g₁) a)) →+* (Localization.Away (g₁ * a))).comp φT.toRingHom
-  letI iCSg : Algebra (Localization.Away c) (Localization.Away (g₁ * a)) := φ.toAlgebra
+  let iCSg : Algebra (Localization.Away c) (Localization.Away (g₁ * a)) := φ.toAlgebra
   have hφ_alg : ∀ x : (Localization.Away c), algebraMap (Localization.Away c) (Localization.Away (g₁ * a)) x = e (φT x) := fun _ => rfl
   have hφC : ∀ x : C, algebraMap (Localization.Away c) (Localization.Away (g₁ * a)) (algebraMap C (Localization.Away c) x) = e (algebraMap (Localization.Away g₁) (Localization.Away (algebraMap A (Localization.Away g₁) a)) (algebraMap C (Localization.Away g₁) x)) := by
     intro x; rw [hφ_alg, hφT_apply]
@@ -1598,15 +1598,15 @@ theorem finalTransport
     intro y
     rw [← IsScalarTower.algebraMap_apply A (Localization.Away g₁) (Localization.Away (algebraMap A (Localization.Away g₁) a))]
     exact e.commutes y
-  haveI : IsScalarTower R (Localization.Away c) (Localization.Away (g₁ * a)) := IsScalarTower.of_algebraMap_eq' (by
+  have : IsScalarTower R (Localization.Away c) (Localization.Away (g₁ * a)) := IsScalarTower.of_algebraMap_eq' (by
     ext r'
     rw [RingHom.comp_apply, IsScalarTower.algebraMap_apply R C (Localization.Away c), hφC,
       ← IsScalarTower.algebraMap_apply R C (Localization.Away g₁), IsScalarTower.algebraMap_apply R A (Localization.Away g₁), heA₁,
       IsScalarTower.algebraMap_apply R A (Localization.Away (g₁ * a))])
 
-  haveI : Algebra.IsStandardSmooth R C := hCstd
-  haveI : Algebra.IsStandardSmooth C (Localization.Away c) := Algebra.IsStandardSmooth.localization_away c
-  haveI : Algebra.IsStandardSmooth R (Localization.Away c) := Algebra.IsStandardSmooth.trans R C (Localization.Away c)
+  have : Algebra.IsStandardSmooth R C := hCstd
+  have : Algebra.IsStandardSmooth C (Localization.Away c) := Algebra.IsStandardSmooth.localization_away c
+  have : Algebra.IsStandardSmooth R (Localization.Away c) := Algebra.IsStandardSmooth.trans R C (Localization.Away c)
   have hCsm : Algebra.Smooth R (Localization.Away c) := inferInstance
 
   have hsurj : Function.Surjective (algebraMap (Localization.Away c) (Localization.Away (g₁ * a))) := by
@@ -1701,7 +1701,7 @@ theorem finalTransport
         rfl)
     have hjt : ∀ (x : ((Localization.Away c) ⧸ Ideal.span (insert (algebraMap R (Localization.Away c) π) (Set.range z')))) (ω : Ω[(Localization.Away (g₁ * a))⁄R]), j (x ⊗ₜ ω) = σ x ⊗ₜ ω := fun x ω => by
       change j0 x ω = _; rw [hj0]
-    letI instMQ : Module ((Localization.Away c) ⧸ Ideal.span (insert (algebraMap R (Localization.Away c) π) (Set.range z'))) (((Localization.Away c) ⧸ Ideal.span (insert (algebraMap R (Localization.Away c) π) (Set.range z'))) ⊗[(Localization.Away c)] Ω[(Localization.Away (g₁ * a))⁄R]) := TensorProduct.leftModule
+    let instMQ : Module ((Localization.Away c) ⧸ Ideal.span (insert (algebraMap R (Localization.Away c) π) (Set.range z'))) (((Localization.Away c) ⧸ Ideal.span (insert (algebraMap R (Localization.Away c) π) (Set.range z'))) ⊗[(Localization.Away c)] Ω[(Localization.Away (g₁ * a))⁄R]) := TensorProduct.leftModule
     have hj : ∀ (r' : ((Localization.Away c) ⧸ Ideal.span (insert (algebraMap R (Localization.Away c) π) (Set.range z')))) (m : ((Localization.Away c) ⧸ Ideal.span (insert (algebraMap R (Localization.Away c) π) (Set.range z'))) ⊗[(Localization.Away c)] Ω[(Localization.Away (g₁ * a))⁄R]), j (r' • m) = σ r' • j m := by
       intro r' m
       induction m using TensorProduct.induction_on with
@@ -1745,8 +1745,8 @@ theorem solution
             D R (Localization.Away g) (algebraMap C (Localization.Away g) (z j)) := by
   classical
   set k : Type u := IsLocalRing.ResidueField R with hkdef
-  haveI : IsNoetherianRing R := inferInstance
-  haveI hAfp : Algebra.FinitePresentation R A := Algebra.FinitePresentation.of_finiteType.mp inferInstance
+  have : IsNoetherianRing R := inferInstance
+  have hAfp : Algebra.FinitePresentation R A := Algebra.FinitePresentation.of_finiteType.mp inferInstance
   have hk : Function.Surjective (algebraMap R k) := Ideal.Quotient.mk_surjective
   have hJ𝔭 : J ≤ 𝔭 := by
     intro x hx; rw [← h𝔮, Ideal.mem_comap]; rw [Ideal.Quotient.eq_zero_iff_mem.mpr hx]; exact Ideal.zero_mem _
@@ -1757,7 +1757,7 @@ theorem solution
     Algebra.exists_isStandardSmooth_surjective_localizationAway_basis_kaehlerDifferential_of_basis_residueField
       𝔭 (Sum.elim yb zb) b₀ hb₀
 
-  haveI : Module.FinitePresentation (A ⧸ J) ((A ⧸ J) ⊗[A] Ω[A⁄R]) := inferInstance
+  have : Module.FinitePresentation (A ⧸ J) ((A ⧸ J) ⊗[A] Ω[A⁄R]) := inferInstance
   obtain ⟨t, ht, bM, hbM⟩ :=
     Module.FinitePresentation.exists_notMem_basis_localizedModule_of_basis_residueField_tensor
       𝔮 hfree (fun i => (1 : A ⧸ J) ⊗ₜ[A] D R A (Sum.elim yb zb i)) b₁ hb₁
@@ -1784,16 +1784,16 @@ theorem solution
     obtain ⟨y, rfl⟩ := hx
     rw [map_mul, IsScalarTower.algebraMap_apply R C B, Ideal.Quotient.algebraMap_eq,
       Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.subset_span (Set.mem_insert _ _)), zero_mul]
-  letI iKB : Algebra k B := (Ideal.Quotient.lift (IsLocalRing.maximalIdeal R) (algebraMap R B) hπB).toAlgebra
-  haveI : IsScalarTower R k B := IsScalarTower.of_algebraMap_eq' (by
+  let iKB : Algebra k B := (Ideal.Quotient.lift (IsLocalRing.maximalIdeal R) (algebraMap R B) hπB).toAlgebra
+  have : IsScalarTower R k B := IsScalarTower.of_algebraMap_eq' (by
     ext x; change algebraMap R B x = Ideal.Quotient.lift _ _ hπB (Ideal.Quotient.mk _ x); simp)
   obtain ⟨hBft, hBsm, hBrank⟩ := SmoothLocalPresentation.quot_smooth_and_rank π hπ hCstd W b hb JC hJCdef
 
   set gb₁ : A ⧸ J := Ideal.Quotient.mk J g₁ with hgb₁
   have hgb₁𝔮 : gb₁ ∉ 𝔮 := by rw [← h𝔮, Ideal.mem_comap] at hg₁; exact hg₁
   set L : Type u := Localization.Away gb₁ with hL
-  haveI : Algebra.FiniteType R (A ⧸ J) := inferInstance
-  haveI : Algebra.FiniteType k (A ⧸ J) := Algebra.FiniteType.of_restrictScalars_finiteType R k (A ⧸ J)
+  have : Algebra.FiniteType R (A ⧸ J) := inferInstance
+  have : Algebra.FiniteType k (A ⧸ J) := Algebra.FiniteType.of_restrictScalars_finiteType R k (A ⧸ J)
   obtain ⟨𝔮', i𝔮', h𝔮', hsm', hrank'⟩ :=
     SmoothLocalPresentation.centre_localized_smooth_and_rank k (A ⧸ J) 𝔮 hsmooth r hrank gb₁ hgb₁𝔮 L
 
@@ -1847,9 +1847,9 @@ theorem solution
     change ψ₁ (Ideal.Quotient.mk JC c) = zL
     rw [hψ₁, Ideal.Quotient.lift_mk, hψ₀, RingHom.comp_apply, hy]
   set v : Ideal B := 𝔮'.comap ψ.toRingHom with hv
-  haveI : v.IsPrime := Ideal.comap_isPrime _ _
+  have : v.IsPrime := Ideal.comap_isPrime _ _
 
-  haveI := hBft; haveI := hBsm
+  have := hBft; have := hBsm
   obtain ⟨t₃, ht₃, hker⟩ :=
     Algebra.exists_notMem_map_ker_eq_bot_of_surjective_of_isSmoothAt_of_finrank_le
       ψ hψ 𝔮' v rfl hsm' ((hBrank v).trans hrank'.symm.le)

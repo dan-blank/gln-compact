@@ -19,7 +19,7 @@ variable {R : Type u} [CommRing R] {X Y : Scheme.{u}}
 theorem fromSpec_comp_eq :
     letI := Scheme.TwoAffineOpenCover.algebraOfHom f U
     hU.fromSpec ≫ f = Spec.map (CommRingCat.ofHom (algebraMap R Γ(X, U))) := by
-  letI := Scheme.TwoAffineOpenCover.algebraOfHom f U
+  let := Scheme.TwoAffineOpenCover.algebraOfHom f U
   have h1 : CommRingCat.ofHom (algebraMap R Γ(X, U))
       = (Scheme.ΓSpecIso (.of R)).inv ≫ f.appLE ⊤ U le_top := rfl
   rw [h1, Spec.map_comp, ← Scheme.isoSpec_Spec_inv, ← IsAffineOpen.fromSpec_top,
@@ -44,8 +44,8 @@ theorem chart_fst :
     letI := Scheme.TwoAffineOpenCover.algebraOfHom g V
     chart f g U hU V hV ≫ pullback.fst f g =
       Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeLeftRingHom)) ≫ hU.fromSpec := by
-  letI := Scheme.TwoAffineOpenCover.algebraOfHom f U
-  letI := Scheme.TwoAffineOpenCover.algebraOfHom g V
+  let := Scheme.TwoAffineOpenCover.algebraOfHom f U
+  let := Scheme.TwoAffineOpenCover.algebraOfHom g V
   simp only [chart, Category.assoc, pullback.lift_fst]
   rw [pullbackSpecIso_inv_fst_assoc]
 
@@ -57,15 +57,15 @@ theorem chart_snd :
         (RingHomClass.toRingHom
           (Algebra.TensorProduct.includeRight : Γ(Y, V) →ₐ[R] Γ(X, U) ⊗[R] Γ(Y, V)))) ≫
         hV.fromSpec := by
-  letI := Scheme.TwoAffineOpenCover.algebraOfHom f U
-  letI := Scheme.TwoAffineOpenCover.algebraOfHom g V
+  let := Scheme.TwoAffineOpenCover.algebraOfHom f U
+  let := Scheme.TwoAffineOpenCover.algebraOfHom g V
   simp only [chart, Category.assoc, pullback.lift_snd]
   rw [pullbackSpecIso_inv_snd_assoc]
 
 theorem opensRange_chart :
     (chart f g U hU V hV).opensRange = pullback.fst f g ⁻¹ᵁ U ⊓ pullback.snd f g ⁻¹ᵁ V := by
-  letI := Scheme.TwoAffineOpenCover.algebraOfHom f U
-  letI := Scheme.TwoAffineOpenCover.algebraOfHom g V
+  let := Scheme.TwoAffineOpenCover.algebraOfHom f U
+  let := Scheme.TwoAffineOpenCover.algebraOfHom g V
   unfold chart
   rw [Scheme.Hom.opensRange_comp_of_isIso]
   ext1
@@ -97,8 +97,8 @@ theorem appLE_congr_hom {P Q : Scheme.{u}} {φ ψ : P ⟶ Q} (h : φ = ψ) (U' :
   subst h; rfl
 
 scoped instance isIso_toTensor : IsIso (toTensor f g U hU V hV) := by
-  letI := Scheme.TwoAffineOpenCover.algebraOfHom f U
-  letI := Scheme.TwoAffineOpenCover.algebraOfHom g V
+  let := Scheme.TwoAffineOpenCover.algebraOfHom f U
+  let := Scheme.TwoAffineOpenCover.algebraOfHom g V
   have hW : chart f g U hU V hV ''ᵁ ⊤ = pullback.fst f g ⁻¹ᵁ U ⊓ pullback.snd f g ⁻¹ᵁ V := by
     rw [Scheme.Hom.image_top_eq_opensRange, opensRange_chart]
   have key : (chart f g U hU V hV).appLE _ ⊤ (top_le_preimage f g U hU V hV)
@@ -142,8 +142,8 @@ theorem toTensor_fst (a : Γ(X, U)) :
     letI := Scheme.TwoAffineOpenCover.algebraOfHom f U
     letI := Scheme.TwoAffineOpenCover.algebraOfHom g V
     (toTensor f g U hU V hV).hom ((pullback.fst f g).appLE U _ inf_le_left a) = a ⊗ₜ[R] (1 : Γ(Y, V)) := by
-  letI := Scheme.TwoAffineOpenCover.algebraOfHom f U
-  letI := Scheme.TwoAffineOpenCover.algebraOfHom g V
+  let := Scheme.TwoAffineOpenCover.algebraOfHom f U
+  let := Scheme.TwoAffineOpenCover.algebraOfHom g V
   unfold toTensor
   rw [← CommRingCat.comp_apply, ← Category.assoc, Scheme.Hom.appLE_comp_appLE,
     appLE_congr_hom (chart_fst f g U hU V hV), ← Scheme.Hom.appLE_comp_appLE _ _ U ⊤ ⊤
@@ -156,8 +156,8 @@ theorem toTensor_snd (b : Γ(Y, V)) :
     letI := Scheme.TwoAffineOpenCover.algebraOfHom f U
     letI := Scheme.TwoAffineOpenCover.algebraOfHom g V
     (toTensor f g U hU V hV).hom ((pullback.snd f g).appLE V _ inf_le_right b) = (1 : Γ(X, U)) ⊗ₜ[R] b := by
-  letI := Scheme.TwoAffineOpenCover.algebraOfHom f U
-  letI := Scheme.TwoAffineOpenCover.algebraOfHom g V
+  let := Scheme.TwoAffineOpenCover.algebraOfHom f U
+  let := Scheme.TwoAffineOpenCover.algebraOfHom g V
   unfold toTensor
   rw [← CommRingCat.comp_apply, ← Category.assoc, Scheme.Hom.appLE_comp_appLE,
     appLE_congr_hom (chart_snd f g U hU V hV), ← Scheme.Hom.appLE_comp_appLE _ _ V ⊤ ⊤
@@ -210,8 +210,8 @@ theorem tensorAlgEquiv_tmul (a : Γ(X, U)) (b : Γ(Y, V)) :
       (pullback.fst f g ⁻¹ᵁ U ⊓ pullback.snd f g ⁻¹ᵁ V)
     tensorAlgEquiv f g U hU V hV (a ⊗ₜ[R] b) =
       (pullback.fst f g).appLE U _ inf_le_left a * (pullback.snd f g).appLE V _ inf_le_right b := by
-  letI := Scheme.TwoAffineOpenCover.algebraOfHom f U
-  letI := Scheme.TwoAffineOpenCover.algebraOfHom g V
+  let := Scheme.TwoAffineOpenCover.algebraOfHom f U
+  let := Scheme.TwoAffineOpenCover.algebraOfHom g V
   have h : a ⊗ₜ[R] b = (a ⊗ₜ[R] (1 : Γ(Y, V))) * ((1 : Γ(X, U)) ⊗ₜ[R] b) := by
     rw [Algebra.TensorProduct.tmul_mul_tmul, mul_one, one_mul]
   show (toTensorEquiv f g U hU V hV).symm (a ⊗ₜ[R] b) = _

@@ -1,10 +1,6 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.DivisorClassGroup
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.CurveModel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.AffineOpens.SectionsAsStalkIntersection
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothCurves.NongenericPointClosed
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothCurves.PlaceOfClosedPoint
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicCurve_range_algebraMap_functionField_eq_iInf_of_isAffineOpen
 
@@ -26,7 +22,7 @@ theorem solution
           (algebraMap (C.presheaf.stalk x) C.functionField).range =
             v.toValuationSubring.toSubring),
         v.toValuationSubring.toSubring := by
-  letI := (AlgebraicCurve.baseToFunctionField c).toAlgebra
+  let := (AlgebraicCurve.baseToFunctionField c).toAlgebra
   rw [hU.range_algebraMap_functionField_eq_iInf]
   apply le_antisymm
   ·

@@ -1,6 +1,4 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.SectionRing
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackLocalSection
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModulePullback.TensorLocalSection
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModuleTensor.TensorHomTensorSectionsMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModulePullback.TensorUnitIsoUnitSectionMonoidal
@@ -71,7 +69,7 @@ theorem main (m n : ℕ) :
     simp only [Category.assoc]
     rw [← Functor.LaxMonoidal.μ_natural_left_assoc, Functor.Monoidal.μ_δ_assoc]
     have ih' := congrArg (fun φ => φ ▷ (Scheme.Modules.pullback c).obj L) ih
-    simp only [pullbackTensorObjIso_hom, MonoidalCategory.comp_whiskerRight, Category.assoc] at ih'
+    simp only [pullbackTensorObjIso_hom, MonoidalCategory.comp_whiskerRight] at ih'
     simp only [MonoidalCategory.tensorHom_def, MonoidalCategory.comp_whiskerRight, MonoidalCategory.whiskerLeft_comp, Category.assoc]
     rw [reassoc_of% ih']
     simp only [Functor.Monoidal.whiskerRight_μ_δ_assoc]
@@ -82,7 +80,7 @@ theorem main (m n : ℕ) :
     rw [← MonoidalCategory.tensorHom_id (Pm ≫ Tm ⊗ₘ Pn ≫ Tn) ((Scheme.Modules.pullback c).obj L),
       ← MonoidalCategory.associator_inv_naturality_assoc]
     simp only [MonoidalCategory.tensorHom_def, MonoidalCategory.comp_whiskerRight, MonoidalCategory.whiskerLeft_comp,
-      MonoidalCategory.whiskerLeft_id, Category.assoc, Category.comp_id, Category.id_comp]
+      MonoidalCategory.whiskerLeft_id, Category.assoc, Category.comp_id]
 
 end AlgebraicGeometry.MulMor
 p2m_reactivate "FermatProofs.S_AlgebraicGeometry_Scheme_Modules_map_tensorPowAdd_hom_comp_pullbackTensorPowIso_tensorPowMapIso_hom.AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_Scheme_Modules_map_tensorPowAdd_hom_comp_pullbackTensorPowIso_tensorPowMapIso_hom.AlgebraicGeometry.MulMor"
@@ -201,7 +199,7 @@ theorem solution
       = Scheme.Modules.unitSection ⊤ := by
   have h := AlgebraicGeometry.Scheme.Modules.pullbackTensorUnitObjIso_hom_app_pullbackLocalSection_unitSection_monoidalV2 c (⊤ : X.Opens)
   rw [Scheme.Modules.pullbackLocalSection_def] at h
-  simp only [Iso.trans_hom, Scheme.Modules.pullbackTensorPowIso, Scheme.Modules.tensorPowMapIso, Iso.refl_hom, Category.comp_id]
+  simp only [Iso.trans_hom, Scheme.Modules.pullbackTensorPowIso, Scheme.Modules.tensorPowMapIso, Iso.refl_hom]
   exact h
 end S_AlgebraicGeometry_Scheme_Modules_app_pullbackTensorPowIso_tensorPowMapIso_unitSection
 end FermatProofs

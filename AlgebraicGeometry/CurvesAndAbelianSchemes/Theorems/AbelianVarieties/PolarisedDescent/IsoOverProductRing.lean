@@ -91,9 +91,9 @@ theorem exists_glued {Z : Scheme.{0}} (φ : ∀ i, V i ⟶ Z) : ∃ m : W ⟶ Z,
     change pullback.fst (c i) (c j) ≫ φ i = pullback.snd (c i) (c j) ≫ φ j
     by_cases hij : i = j
     · subst hij
-      haveI := isOpenImmersion_c R fW fV c hc i
+      have := isOpenImmersion_c R fW fV c hc i
       rw [fst_eq_snd_of_mono_eq]
-    · haveI := isEmpty_pullback R fW fV c hc hij
+    · have := isEmpty_pullback R fW fV c hc hij
       exact Limits.IsInitial.hom_ext isInitialOfIsEmpty _ _
   exact ⟨(cov R fW fV c hc).glueMorphisms φ hcompat, fun i => (cov R fW fV c hc).ι_glueMorphisms φ hcompat i⟩
 

@@ -1,12 +1,9 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IntegralReduced.IntegralOfDomainStalks
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.StalkRegular
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.RegularRings.IsDomain
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GeometricProperties.IntegralOverAlgebraicallyClosed
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GeometricProperties.ConnectedOfIrreducible
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GeometricProperties.ConnectedDescendsSurjective
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_GoodReductionJacobian_AbelianSchemePropertyBundle_geometricallyIntegral
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
@@ -21,11 +18,11 @@ namespace AbelianSchemeGeometricallyIntegral
 
 theorem isIntegral_of_smooth_of_connectedSpace {K : Type u} [Field K] {X : Scheme.{u}}
     (t : X ⟶ Spec (CommRingCat.of K)) [Smooth t] [ConnectedSpace X] : IsIntegral X := by
-  haveI : LocallyOfFiniteType t := inferInstance
-  haveI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian t
+  have : LocallyOfFiniteType t := inferInstance
+  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian t
   exact AlgebraicGeometry.isIntegral_of_isLocallyNoetherian_of_connectedSpace_of_forall_isDomain_stalk
     X fun x => by
-      haveI := AlgebraicGeometry.Smooth.isRegularLocalRing_stalk (f := t) x
+      have := AlgebraicGeometry.Smooth.isRegularLocalRing_stalk (f := t) x
       exact IsRegularLocalRing.isDomain _
 
 scoped instance subsingleton_spec_field (K : Type u) [Field K] :
@@ -59,10 +56,10 @@ theorem subsingleton_pullback_section :
   let i₁ : pullback e (pullback.fst f (bc k K)) ≅ pullback (e ≫ f) (bc k K) :=
     pullbackRightPullbackFstIso f (bc k K) e
   let i₂ : pullback (e ≫ f) (bc k K) ≅ pullback (𝟙 _) (bc k K) := pullback.congrHom he rfl
-  haveI : IsIso (pullback.snd (𝟙 (Spec (CommRingCat.of k))) (bc k K)) := inferInstance
+  have : IsIso (pullback.snd (𝟙 (Spec (CommRingCat.of k))) (bc k K)) := inferInstance
   let j : pullback e (pullback.fst f (bc k K)) ⟶ Spec (CommRingCat.of K) :=
     i₁.hom ≫ i₂.hom ≫ pullback.snd (𝟙 _) (bc k K)
-  haveI : IsIso j := by unfold j; infer_instance
+  have : IsIso j := by unfold j; infer_instance
   exact (Scheme.Hom.homeomorph j).subsingleton
 
 theorem eq_pt'_of_fst_eq (v : ↥(pullback f (bc k K)))
@@ -78,7 +75,7 @@ theorem eq_pt'_of_fst_eq (v : ↥(pullback f (bc k K)))
     exact ⟨_, rfl⟩
   obtain ⟨z, rfl⟩ := hv'
   obtain ⟨z', hz'⟩ := hp'
-  haveI := subsingleton_pullback_section f e he (K := K)
+  have := subsingleton_pullback_section f e he (K := K)
   rw [← hz', Subsingleton.elim z z']
 
 include he in
@@ -86,13 +83,13 @@ include he in
 theorem connectedSpace_pullback [Algebra.IsAlgebraic k K] [ConnectedSpace A] :
     ConnectedSpace ↥(pullback f (bc k K)) := by
 
-  haveI : UniversallyOpen (bc k K) := inferInstance
+  have : UniversallyOpen (bc k K) := inferInstance
   have hopen : IsOpenMap (pullback.fst f (bc k K)) := (pullback.fst f (bc k K)).isOpenMap
 
-  haveI : IsIntegralHom (bc k K) := by
+  have : IsIntegralHom (bc k K) := by
     rw [IsIntegralHom.SpecMap_iff, CommRingCat.hom_ofHom, algebraMap_isIntegral_iff]
     exact Algebra.isAlgebraic_iff_isIntegral.mp inferInstance
-  haveI : UniversallyClosed (pullback.fst f (bc k K)) :=
+  have : UniversallyClosed (pullback.fst f (bc k K)) :=
     MorphismProperty.pullback_fst (P := @UniversallyClosed) _ _ inferInstance
   have hclosed : IsClosedMap (pullback.fst f (bc k K)) := (pullback.fst f (bc k K)).isClosedMap
 
@@ -127,41 +124,41 @@ open AbelianSchemeGeometricallyIntegral in
 theorem solution
     {k : Type u} [Field k] {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of k)}
     (hA : AbelianSchemePropertyBundle k f) : GeometricallyIntegral f := by
-  haveI : Smooth f := hA.smooth
+  have : Smooth f := hA.smooth
   obtain ⟨L⟩ := hA.hasGroupLaw
 
   let e : Spec (CommRingCat.of k) ⟶ A := (L.one (𝟙 _)).1
   have he : e ≫ f = 𝟙 _ := (L.one (𝟙 _)).2
 
-  haveI : ConnectedSpace ↥A := by
+  have : ConnectedSpace ↥A := by
     rw [connectedSpace_iff_univ]
     convert hA.connectedFibres (IsLocalRing.closedPoint k) using 1
     exact (Set.eq_univ_of_forall fun a =>
       Set.mem_preimage.mpr (Set.mem_singleton_iff.mpr (Subsingleton.elim _ _))).symm
 
   let K := AlgebraicClosure k
-  haveI : ConnectedSpace ↥(pullback f (bc k K)) := connectedSpace_pullback f e he
-  haveI : Smooth (pullback.snd f (bc k K)) := MorphismProperty.pullback_snd (P := @Smooth) _ _ hA.smooth
-  haveI : IsIntegral (pullback f (bc k K)) :=
+  have : ConnectedSpace ↥(pullback f (bc k K)) := connectedSpace_pullback f e he
+  have : Smooth (pullback.snd f (bc k K)) := MorphismProperty.pullback_snd (P := @Smooth) _ _ hA.smooth
+  have : IsIntegral (pullback f (bc k K)) :=
     isIntegral_of_smooth_of_connectedSpace (pullback.snd f (bc k K))
-  haveI : LocallyOfFiniteType (pullback.snd f (bc k K)) := inferInstance
-  haveI : GeometricallyIntegral (pullback.snd f (bc k K)) :=
+  have : LocallyOfFiniteType (pullback.snd f (bc k K)) := inferInstance
+  have : GeometricallyIntegral (pullback.snd f (bc k K)) :=
     AlgebraicGeometry.geometricallyIntegral_of_isAlgClosed _
-  haveI : GeometricallyConnected (pullback.snd f (bc k K)) :=
+  have : GeometricallyConnected (pullback.snd f (bc k K)) :=
     AlgebraicGeometry.GeometricallyIrreducible.geometricallyConnected _
-  haveI : MorphismProperty.DescendsAlong (@GeometricallyConnected : MorphismProperty Scheme.{u})
+  have : MorphismProperty.DescendsAlong (@GeometricallyConnected : MorphismProperty Scheme.{u})
       @Surjective :=
     AlgebraicGeometry.GeometricallyConnected.descendsAlong_surjective
   have hsurj : Surjective (bc k K) := ⟨Function.surjective_to_subsingleton _⟩
-  haveI : GeometricallyConnected f :=
+  have : GeometricallyConnected f :=
     MorphismProperty.of_pullback_snd_of_descendsAlong (P := @GeometricallyConnected)
       (Q := @Surjective) hsurj ‹_›
 
   refine ⟨fun K' _ y Z fst snd h => ?_⟩
-  haveI : Smooth (pullback.snd f y) := MorphismProperty.pullback_snd (P := @Smooth) _ _ hA.smooth
-  haveI : ConnectedSpace ↥(pullback f y) :=
+  have : Smooth (pullback.snd f y) := MorphismProperty.pullback_snd (P := @Smooth) _ _ hA.smooth
+  have : ConnectedSpace ↥(pullback f y) :=
     GeometricallyConnected.connectedSpace_of_subsingleton (pullback.snd f y)
-  haveI : IsIntegral (pullback f y) := isIntegral_of_smooth_of_connectedSpace (pullback.snd f y)
+  have : IsIntegral (pullback f y) := isIntegral_of_smooth_of_connectedSpace (pullback.snd f y)
   exact IsIntegral.of_isIso h.isoPullback.inv
 end S_GoodReductionJacobian_AbelianSchemePropertyBundle_geometricallyIntegral
 end FermatProofs

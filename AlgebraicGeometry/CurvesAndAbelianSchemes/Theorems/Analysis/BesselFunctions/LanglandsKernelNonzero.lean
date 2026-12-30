@@ -293,7 +293,7 @@ theorem norm_G (ν s : ℂ) {t y : ℝ} (ht : 0 < t) (hy : 0 < y) :
     show ((t : ℂ) ^ 2).im = 0 by rw [← Complex.ofReal_pow]; exact Complex.ofReal_im _]
   congr 2
   · congr 1
-    simp only [Complex.re_ofNat, Complex.im_ofNat, Complex.add_re, Complex.div_ofNat_im, zero_mul, sub_zero]
+    simp only [Complex.re_ofNat, Complex.im_ofNat, Complex.div_ofNat_im, zero_mul, sub_zero]
 
 theorem integrable_G (ν s : ℂ) (hs : |ν.re| < s.re) :
     Integrable (G ν s) ((volume.restrict (Ioi (0 : ℝ))).prod (volume.restrict (Ioi (0 : ℝ)))) := by

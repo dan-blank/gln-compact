@@ -1,7 +1,4 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.EllipticCurve.WeilPairing
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.WeilPairing.WeierstrassWeilNumeratorDivisor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.WeilPairing.WeierstrassWeilNumeratorNonzero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.Multiplication.WeierstrassFiberFinite
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.Multiplication.WeierstrassFiberCardinality
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.DedekindDomains.ValuationEqCount
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.FunctionField.WeierstrassNormDegreeDivisorCount
@@ -10,7 +7,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.Functio
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.FunctionField.WeierstrassTranslationValuationBound
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.FunctionField.WeierstrassTranslationValuationDoubling
 import Mathlib.Data.Set.Card.Arithmetic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 namespace FermatProofs.S_WeierstrassCurve_Affine_valuation_transEquiv_weilFun
 attribute [-instance] instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two
@@ -104,10 +100,10 @@ theorem natDegree_norm_weilNum {n : ℕ} (hn : (n : K) ≠ 0) {T : (W⁄K).Point
       subst this; exact hQT
   have hAeq : A = fibSet W K n T \ {0} := by
     ext P
-    simp only [hA, Set.mem_setOf_eq, Set.mem_diff, mem_fibSet, Set.mem_singleton_iff]
+    simp only [hA, Set.mem_ofPred_eq, Set.mem_sdiff, mem_fibSet, Set.mem_singleton_iff]
     tauto
-  have hAfin : A.Finite := by rw [hAeq]; exact (fibSet_finite W hn T).diff
-  haveI : Finite A := hAfin.to_subtype
+  have hAfin : A.Finite := by rw [hAeq]; exact (fibSet_finite W hn T).sdiff
+  have : Finite A := hAfin.to_subtype
   have hVfin : V.Finite := Set.finite_univ.image _
   have hinj : Function.Injective (fun x : A => placeOf W K x.1 x.2.1) := by
     intro x y hxy; exact Subtype.ext (placeOf_injective W K x.2.1 y.2.1 hxy)
@@ -120,13 +116,13 @@ theorem natDegree_norm_weilNum {n : ℕ} (hn : (n : K) ≠ 0) {T : (W⁄K).Point
   by_cases hT0 : T = 0
   · subst hT0
     have h0 : (0 : (W⁄K).Point) ∈ fibSet W K n 0 := by rw [mem_fibSet, smul_zero]
-    rw [Set.ncard_diff_singleton_of_mem h0, ncard_fibSet W hn 0, if_pos rfl]
+    rw [Set.ncard_sdiff_singleton_of_mem h0, ncard_fibSet W hn 0, ite_eq_left rfl]
     have : 1 ≤ n ^ 2 := by
       have := Set.ncard_ne_zero_of_mem h0 (fibSet_finite W hn 0); rw [ncard_fibSet W hn 0] at this; omega
     push_cast [Nat.cast_sub this]
     ring
   · have h0 : (0 : (W⁄K).Point) ∉ fibSet W K n T := by rw [mem_fibSet, smul_zero]; exact Ne.symm hT0
-    rw [Set.diff_singleton_eq_self h0, ncard_fibSet W hn T, if_neg hT0]
+    rw [Set.sdiff_singleton_eq_self h0, ncard_fibSet W hn T, ite_eq_right hT0]
     push_cast; ring
 
 theorem valuation_weilFun' {n : ℕ} (hn : (n : K) ≠ 0) {T : (W⁄K).Point} (hT : (n : ℤ) • T = 0)
@@ -148,10 +144,10 @@ theorem solution {F : Type*} {K : Type*} [Field F] [Field K] [Algebra F K] [Deci
       valuation_placeOf_neg_transEquiv_algebraMap W S hS (weilNum_ne_zero W hn hT),
       valuation_placeOf_neg_transEquiv_algebraMap W S hS (weilNum_ne_zero W hn (smul_zero _)),
       natDegree_norm_weilNum W hn hT, natDegree_norm_weilNum W hn (smul_zero _)]
-    simp only [if_true, ← exp_sub]
+    simp only [ite_true, ← exp_sub]
     by_cases hT0 : T = 0
     · subst hT0; simp
-    · rw [if_neg hT0, if_neg (Ne.symm hT0)]
+    · rw [ite_eq_right hT0, ite_eq_right (Ne.symm hT0)]
       ring_nf
       rw [one_div, ← exp_neg, neg_neg]
   · rw [valuation_transEquiv_eq W hP hPS, valuation_weilFun' W hn hT]

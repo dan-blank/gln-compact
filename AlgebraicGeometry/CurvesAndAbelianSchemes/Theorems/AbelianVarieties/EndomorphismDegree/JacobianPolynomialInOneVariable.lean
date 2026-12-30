@@ -1,37 +1,8 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.Monoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.TensorPowerBasic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.EulerCharacteristic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.OfModules
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Tensor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Hom
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionsTensor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.EulerCharacteristic.TensorPowerPolynomial
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SheavesOfModules.QuasicoherentTensorSections
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CoherentSheaves.TensorCoherent
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CoherentSheaves.LocallyTrivialQuasicoherent
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CoherentSheaves.LocallyTrivialCoherent
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.EquivOfIso
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.ExistsInverse
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.Tensor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.GroupTheory.AbelianGroups.PolynomialFunctionBoundedDegree
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.EndomorphismExtension
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.EndomorphismDegree
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.ProjPresentation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.LineBundles.JacobianExistenceOfFiniteBySections
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CoherentCohomology.EulerHilbertPolynomial
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmoothRelativeDimension.KrullDimensionUpperBound
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmoothRelativeDimension.KrullDimensionLowerBound
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.AbelianSchemes.JacobianIntegralOverField
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.GroupObject
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.InvertibleSheaf.CubePullbackFormula
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.GroupTheory.AbelianGroups.CubicalFunctionMultiples
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GeometricProperties.IrreducibleOverAlgClosed
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GeometricProperties.ConnectedOfIrreducible
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.EndomorphismDegree.JacobianEulerCharacteristicLeadingCoefficient
 section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_mvPolynomial_totalDegree_le_forall_eulerChar_tensor_eq
@@ -63,7 +34,7 @@ theorem exists_poly_of_forall_sub {F : ℤ → ℚ} {d : ℕ}
   have hcomp : P = P₀.comp (X - C (b : ℚ)) := by
     apply Polynomial.eq_of_infinite_eval_eq P (P₀.comp (X - C (b : ℚ))) (Set.infinite_of_injective_forall_mem
       (f := fun k : ℕ => ((k + b : ℕ) : ℚ)) (fun x y hxy => by simpa using hxy) (fun k => ?_))
-    simp only [Set.mem_setOf_eq, eval_comp, eval_sub, eval_X, eval_C]
+    simp only [Set.mem_ofPred_eq, eval_comp, eval_sub, eval_X, eval_C]
     rw [← hP (k + b)]
     have e1 : ((k + b : ℕ) : ℤ) - (b : ℤ) = ((k : ℕ) : ℤ) - ((0 : ℕ) : ℤ) := by push_cast; ring
     have e2 : ((k + b : ℕ) : ℚ) - (b : ℚ) = (k : ℚ) := by push_cast; ring
@@ -134,14 +105,14 @@ include hφ
 
 theorem isCoherent_of_bijective (hF : F.IsCoherent) : G.IsCoherent := by
   intro U
-  haveI := hF U
+  have := hF U
   let e : F.obj U.1 →ₗ[Γ(V, U.1)] G.obj U.1 :=
     { toFun := φ.app U, map_add' := (φ.app U).map_add, map_smul' := φ.app_smul U }
   exact Module.Finite.of_surjective e (hφ U).2
 
 theorem supportedIn_of_bijective (Y : TopologicalSpace.Closeds V) (hF : F.SupportedIn Y) : G.SupportedIn Y := by
   intro U hU
-  haveI := hF U hU
+  have := hF U hU
   exact (hφ U).2.subsingleton
 
 theorem isQuasicoherent_of_bijective (hF : F.IsQuasicoherent) : G.IsQuasicoherent := by
@@ -393,7 +364,7 @@ theorem solution
     ∃ 𝓛 : A.Modules, Scheme.Modules.IsInvertible 𝓛 ∧ ∃ q : Polynomial ℚ, 0 < q.coeff g ∧
       ∀ m : ℕ, ((OModulePresheaf.ofModules f (𝓛.tensorPow m)).eulerChar 𝒦 : ℚ) = q.eval (m : ℚ) := by
 
-  haveI : IsIntegral A := hA.isIntegral_of_field
+  have : IsIntegral A := hA.isIntegral_of_field
 
   have hdim : topologicalKrullDim A = g :=
     le_antisymm (SmoothOfRelativeDimension.topologicalKrullDim_le f g)
@@ -508,7 +479,7 @@ def evalHom {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of K)} (z : SchemeHomO
 theorem compT_inv' {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of K)} (z : SchemeHomOver t f)
     (β : SchemeHomOver f f) :
     z ⊚ (L.inv f β) = L.inv t (z ⊚ β) := by
-  letI := L.pointGroup f; letI := L.pointGroup t
+  let := L.pointGroup f; let := L.pointGroup t
   exact map_inv (evalHom L z) β
 
 end Points
@@ -526,7 +497,7 @@ def homSubgroup : letI := L.pointCommGroup hc f; Subgroup (SchemeHomOver f f) :=
       intro β δ hβ hδ T t x y
       change (L.mul t x y) ⊚ (L.mul f β δ) = L.mul t (x ⊚ L.mul f β δ) (y ⊚ L.mul f β δ)
       rw [compT_mul, compT_mul, compT_mul, hβ, hδ]
-      letI := L.pointCommGroup hc t
+      let := L.pointCommGroup hc t
       change (x ⊚ β * (y ⊚ β)) * (x ⊚ δ * (y ⊚ δ)) = (x ⊚ β * (x ⊚ δ)) * (y ⊚ β * (y ⊚ δ))
       exact mul_mul_mul_comm _ _ _ _
     one_mem' := by
@@ -536,14 +507,14 @@ def homSubgroup : letI := L.pointCommGroup hc f; Subgroup (SchemeHomOver f f) :=
     inv_mem' := by
       intro β hβ T t x y
       change (L.mul t x y) ⊚ (L.inv f β) = L.mul t (x ⊚ L.inv f β) (y ⊚ L.inv f β)
-      letI := L.pointCommGroup hc t
+      let := L.pointCommGroup hc t
       rw [compT_inv', compT_inv', compT_inv', hβ]
       change (x ⊚ β * (y ⊚ β))⁻¹ = (x ⊚ β)⁻¹ * (y ⊚ β)⁻¹
       rw [mul_inv] }
 
 theorem isHom_zpow_mul {α β : SchemeHomOver f f} (hα : IsHom L α) (hβ : IsHom L β) (n : ℤ) :
     letI := L.pointCommGroup hc f; IsHom L (α ^ n * β) := by
-  letI := L.pointCommGroup hc f
+  let := L.pointCommGroup hc f
   have h1 : α ^ n ∈ homSubgroup L hc := Subgroup.zpow_mem (homSubgroup L hc) (show α ∈ homSubgroup L hc from hα) n
   have h2 : β ∈ homSubgroup L hc := hβ
   have hm : α ^ n * β ∈ homSubgroup L hc := Subgroup.mul_mem (homSubgroup L hc) h1 h2
@@ -557,9 +528,9 @@ theorem isCommMonObj (L : RelativeGroupLaw K f) (hc : L.IsCommutative) :
 
 private theorem _root_.OneParameterDegree.geometricallyConnected [IsAlgClosed K] (hA : AbelianSchemePropertyBundle K f) :
     GeometricallyConnected f := by
-  haveI : IsIntegral A := GoodReductionJacobian.AbelianSchemePropertyBundle.isIntegral_of_field hA
-  haveI : IrreducibleSpace A := inferInstance
-  haveI : GeometricallyIrreducible f := GeometricallyIrreducible.of_irreducibleSpace_of_isAlgClosed f
+  have : IsIntegral A := GoodReductionJacobian.AbelianSchemePropertyBundle.isIntegral_of_field hA
+  have : IrreducibleSpace A := inferInstance
+  have : GeometricallyIrreducible f := GeometricallyIrreducible.of_irreducibleSpace_of_isAlgClosed f
   exact GeometricallyIrreducible.geometricallyConnected f
 
 p2m_export "OneParameterDegree" "geometricallyConnected"
@@ -575,7 +546,7 @@ def unbundleHom (L : RelativeGroupLaw K f) (hc : L.IsCommutative) :
 theorem unbundle_zpow_mul (L : RelativeGroupLaw K f) (hc : L.IsCommutative) (α β : SchemeHomOver f f) (n : ℤ) :
     letI := L.grpObjOverMk; letI := L.pointCommGroup hc f;
     overHomToSchemeHomOver ((schemeHomOverToOverHom α) ^ n * schemeHomOverToOverHom β) = α ^ n * β := by
-  letI := L.grpObjOverMk; letI := L.pointCommGroup hc f
+  let := L.grpObjOverMk; let := L.pointCommGroup hc f
   have h := map_mul (unbundleHom L hc) ((schemeHomOverToOverHom α) ^ n) (schemeHomOverToOverHom β)
   rw [map_zpow] at h
   change overHomToSchemeHomOver _ = (overHomToSchemeHomOver (schemeHomOverToOverHom α)) ^ n *
@@ -590,7 +561,7 @@ theorem unbundle_mul (L : RelativeGroupLaw K f) (hc : L.IsCommutative) (α β : 
 theorem unbundle_inv (L : RelativeGroupLaw K f) (hc : L.IsCommutative) (α : SchemeHomOver f f) :
     letI := L.grpObjOverMk; letI := L.pointCommGroup hc f;
     overHomToSchemeHomOver (schemeHomOverToOverHom α)⁻¹ = α⁻¹ := by
-  letI := L.grpObjOverMk; letI := L.pointCommGroup hc f
+  let := L.grpObjOverMk; let := L.pointCommGroup hc f
   have h := map_inv (unbundleHom L hc) (schemeHomOverToOverHom α)
   change overHomToSchemeHomOver _ = (overHomToSchemeHomOver (schemeHomOverToOverHom α))⁻¹ at h
   rwa [overHomToSchemeHomOver_schemeHomOverToOverHom] at h
@@ -759,16 +730,16 @@ theorem U_line_toNat (hsm : Smooth t) (hpr : IsProper t) (hgc : GeometricallyCon
 end Cube
 
 theorem exists_orderedAffineCover (hf : IsProper f) : Nonempty A.OrderedAffineCover := by
-  haveI : QuasiCompact f := inferInstance
-  haveI : CompactSpace (Spec (CommRingCat.of K)) := inferInstanceAs (CompactSpace (PrimeSpectrum K))
-  haveI : CompactSpace A := QuasiCompact.compactSpace_of_compactSpace f
+  have : QuasiCompact f := inferInstance
+  have : CompactSpace (Spec (CommRingCat.of K)) := inferInstanceAs (CompactSpace (PrimeSpectrum K))
+  have : CompactSpace A := QuasiCompact.compactSpace_of_compactSpace f
   obtain ⟨s, hs⟩ := isCompact_univ.elim_finite_subcover (fun V : A.affineOpens => ((V : A.Opens) : Set A))
     (fun V => (V : A.Opens).isOpen) (by
       intro x _
       have hx : x ∈ ((⊤ : A.Opens) : Set A) := trivial
       rw [← iSup_affineOpens_eq_top A, TopologicalSpace.Opens.coe_iSup] at hx
       exact hx)
-  letI : LinearOrder (s : Set A.affineOpens) :=
+  let : LinearOrder (s : Set A.affineOpens) :=
     LinearOrder.lift' (fun i => Fintype.equivFin (s : Set A.affineOpens) i) (Equiv.injective _)
   refine ⟨⟨(s : Set A.affineOpens), fun i => (i.1 : A.Opens), fun i => i.1.2, ?_⟩⟩
   apply le_antisymm le_top
@@ -798,7 +769,7 @@ theorem supportedIn_top (M : A.Modules) : (OModulePresheaf.ofModules f M).Suppor
   intro V hV
   have hV' : ((V : A.Opens) : Set A) = ∅ := by simpa using hV
   have hbot : (V : A.Opens) = ⊥ := TopologicalSpace.Opens.ext (by simpa using hV')
-  haveI : Subsingleton Γ(A, (V : A.Opens)) := by rw [hbot]; infer_instance
+  have : Subsingleton Γ(A, (V : A.Opens)) := by rw [hbot]; infer_instance
   exact Module.subsingleton Γ(A, (V : A.Opens)) _
 
 theorem krullDim_top_le (g : ℕ) [SmoothOfRelativeDimension g f] :
@@ -890,9 +861,9 @@ theorem line_A (n : ℤ) :
       uai.val = toSkeleton ((Scheme.Modules.pullback (α⁻¹).1).obj 𝓛) ∧
       uγ.val = toSkeleton ((Scheme.Modules.pullback (α ^ n * β).1).obj 𝓛) ∧
       uγ * (uab * u0⁻¹) ^ (-n).toNat = u0 * (uab * u0⁻¹) ^ n.toNat * (ua * uai) ^ (c2 n) := by
-  letI := L.pointCommGroup hc f
-  letI := L.grpObjOverMk
-  haveI := isCommMonObj L hc
+  let := L.pointCommGroup hc f
+  let := L.grpObjOverMk
+  have := isCommMonObj L hc
   let a : Over.mk f ⟶ Over.mk f := schemeHomOverToOverHom α
   let b : Over.mk f ⟶ Over.mk f := schemeHomOverToOverHom β
   refine ⟨U (k := K) (t := f) (L := 𝓛) h𝓛 b, U (k := K) (t := f) (L := 𝓛) h𝓛 (a * b),
@@ -918,7 +889,7 @@ include hc hA hα hβ
 theorem main :
     ∃ p : Polynomial ℚ, p.natDegree ≤ 2 * g ∧
       ∀ n : ℤ, ((L.endDegree (letI := L.pointCommGroup hc f; α ^ n * β) : ℕ) : ℚ) = p.eval (n : ℚ) := by
-  letI := L.pointCommGroup hc f
+  let := L.pointCommGroup hc f
 
   obtain ⟨𝒦⟩ := exists_orderedAffineCover (f := f) hA.proper
   obtain ⟨𝓛, h𝓛, q, hq0, hq⟩ :=
@@ -953,7 +924,7 @@ theorem main :
     rw [cls_tensor, hua, huai]
 
   have hunit := Scheme.Modules.isInvertible_unit A
-  haveI : IsProper f := hA.proper
+  have : IsProper f := hA.proper
   obtain ⟨P, hPdeg, hP⟩ :=
     OModulePresheaf.exists_mvPolynomial_totalDegree_le_forall_eulerChar_tensor_eq f 𝒦 (𝟙_ A.Modules)
       (OModulePresheaf.isCoherent_ofModules_of_locallyTrivial f _ hunit.1)
@@ -993,8 +964,7 @@ theorem main :
         rw [← Int.cast_sub, Int.toNat_sub_toNat_neg]
       rw [Int.cast_natCast, Int.cast_natCast] at h1
       rw [← h1]; ring
-    · simp only [ea, eb, Fin.reduceFinMk, Matrix.cons_val_two, Matrix.tail_cons, Matrix.head_cons,
-        Matrix.cons_val, Nat.cast_mul, Nat.cast_zero, sub_zero]
+    · simp only [ea, eb, Fin.reduceFinMk, Matrix.cons_val_two, Matrix.tail_cons, Matrix.head_cons, Nat.cast_mul, Nat.cast_zero, sub_zero]
       have h2 : ((c2 n : ℕ) : ℚ) = ((n * (n - 1) / 2 : ℤ) : ℚ) := by
         rw [← c2_cast n, Int.cast_natCast]
       rw [h2]

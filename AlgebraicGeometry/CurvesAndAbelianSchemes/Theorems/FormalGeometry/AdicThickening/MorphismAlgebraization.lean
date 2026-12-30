@@ -1,13 +1,5 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Constructions
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Hom
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Schemes.AdicThickening
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Basic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.FormalFunctions.UniqueLiftOfHomomorphism
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.FormalFunctions.GrothendieckExistenceProjective
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Projective.SegreEmbedding
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.FormalGeometry.AdicThickenings.IsomorphismCriterion
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.FormalGeometry.AdicThickening.MorphismUniqueness
 section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_isCoherent_pushforwardUnit_and_exists_affHom_of_forall_isFinite_isPullback
@@ -142,7 +134,7 @@ theorem loc_core [IsAffineHom ι] (U : V.affineOpens) (g : Γ(Z, ι ⁻¹ᵁ U.1
       (∀ y : Γ(Z, ι ⁻¹ᵁ U.1), Z.presheaf.map (homOfLE hle).op y = 0 → ∃ n : ℕ, g ^ n * y = 0) := by
   subst hW'
   have hW : IsAffineOpen (ι ⁻¹ᵁ U.1) := U.2.preimage ι
-  haveI : IsLocalization.Away g Γ(Z, Z.basicOpen g) := hW.isLocalization_basicOpen g
+  have : IsLocalization.Away g Γ(Z, Z.basicOpen g) := hW.isLocalization_basicOpen g
   have halg : ∀ y : Γ(Z, ι ⁻¹ᵁ U.1),
       algebraMap Γ(Z, ι ⁻¹ᵁ U.1) Γ(Z, Z.basicOpen g) y = Z.presheaf.map (homOfLE hle).op y := fun y => by
     rw [Subsingleton.elim (homOfLE hle) (homOfLE (Z.basicOpen_le g))]; rfl
@@ -395,9 +387,9 @@ theorem surjective_and_ker_appLE_core (W₁ : Z₁.Opens) (hW₁ : IsAffineOpen 
         ((RingHom.ker φ).map (Scheme.ΓSpecIso (.of A')).inv.hom).map (p₁.appLE ⊤ W₁ le_top).hom := by
   set UY : Z₀.Opens := y ⁻¹ᵁ W₁ ⊓ p₀ ⁻¹ᵁ ⊤ with hUY
   have Hres := Scheme.Hom.isPullback_resLE H (US := ⊤) (UT := ⊤) (UX := W₁) le_top le_top (UY := UY) hUY
-  haveI : IsAffine W₁ := hW₁
-  haveI : IsAffine (⊤ : (Spec (CommRingCat.of A')).Opens) := isAffineOpen_top _
-  haveI : IsAffine (⊤ : (Spec (CommRingCat.of A)).Opens) := isAffineOpen_top _
+  have : IsAffine W₁ := hW₁
+  have : IsAffine (⊤ : (Spec (CommRingCat.of A')).Opens) := isAffineOpen_top _
+  have : IsAffine (⊤ : (Spec (CommRingCat.of A)).Opens) := isAffineOpen_top _
   have hpo := isPushout_appTop_of_isPullback Hres
 
   have hg' : Function.Surjective ((Spec.map (CommRingCat.ofHom φ)).resLE ⊤ ⊤ le_top).appTop.hom := by
@@ -453,7 +445,7 @@ theorem surjective_and_ker_tau_app [IsAffineHom ι₁] (J : Ideal R)
     obtain ⟨x, hx⟩ := (surjective_comp_iff_of_isIso_right _
       (Z₀.presheaf.map (eqToHom (preimage_eq_inf ι₁ ι₀ y hy p₀ U.1)).op)).mpr hs z
     exact ⟨x, (hfun x).trans hx⟩
-  · letI := Scheme.TwoAffineOpenCover.algebraOfHom (ι₁ ≫ π) (ι₁ ⁻¹ᵁ U.1)
+  · let := Scheme.TwoAffineOpenCover.algebraOfHom (ι₁ ≫ π) (ι₁ ⁻¹ᵁ U.1)
     have halg : algebraMap R Γ(Z₁, ι₁ ⁻¹ᵁ U.1) =
         ((p₁.appLE ⊤ (ι₁ ⁻¹ᵁ U.1) le_top).hom.comp (Scheme.ΓSpecIso (.of A')).inv.hom).comp (algebraMap R A') :=
       RingHom.ext fun r => algebraMap_eq_of_fac π ι₁ p₁ hp₁ (ι₁ ⁻¹ᵁ U.1) r
@@ -509,7 +501,7 @@ theorem isFinite_sR (n : ℕ) : IsFinite (sR n) := by
 
 include hsR htR in
 theorem tR_eq (n : ℕ) : tR n = Spec.map (CommRingCat.ofHom (q R I n)) := by
-  haveI : IsClosedImmersion (sR (n + 1)) := by
+  have : IsClosedImmersion (sR (n + 1)) := by
     rw [hsR (n + 1)]
     exact IsClosedImmersion.spec_of_surjective _ (by
       show Function.Surjective (algebraMap R (R ⧸ I ^ (n + 1 + 1)))
@@ -568,10 +560,10 @@ theorem main [IsNoetherianRing R] [IsAdicComplete I R] [IsProper f] [∀ n : ℕ
           I ^ (n + 1) • (⊤ : Submodule R
             ((OModulePresheaf.pushforwardUnit f (g (n + 1) ≫ pullback.fst f (sR (n + 1)))).obj U.1))) := by
   have hfin : ∀ n : ℕ, IsFinite (g n ≫ pullback.fst f (sR n)) := fun n => by
-    haveI := isFinite_sR R I sR hsR n
+    have := isFinite_sR R I sR hsR n
     infer_instance
   refine ⟨fun n => ?_, fun n U => ?_, ?_⟩
-  · haveI := hfin n
+  · have := hfin n
     exact ⟨isCoherent_pushforwardUnit f _, isQuasicoherent_pushforwardUnit f _⟩
   · refine smul_top_eq_bot_of_fac f _ (g n ≫ pullback.snd f (sR n)) (fac R I X f sR hsR Y g n) (I ^ (n + 1))
       (fun r hr => ?_) U
@@ -579,11 +571,11 @@ theorem main [IsNoetherianRing R] [IsAdicComplete I R] [IsProper f] [∀ n : ℕ
     exact Ideal.Quotient.eq_zero_iff_mem.mpr hr
   · refine ⟨fun n => tau f (g (n + 1) ≫ pullback.fst f (sR (n + 1))) (g n ≫ pullback.fst f (sR n)) (yn n)
       (comm R I X f sR xn transition_comp_pullback_fst Y g yn hY n), fun n U x => rfl, fun n U => ?_, fun n U => ?_⟩
-    · haveI := hfin (n + 1)
+    · have := hfin (n + 1)
       exact (surjective_and_ker_tau_app f _ _ (yn n) (comm R I X f sR xn transition_comp_pullback_fst Y g yn hY n) (q R I n)
         (q_surjective R I n) _ _ (isPullback_yn R I X f sR hsR tR htR xn transition_comp_pullback_fst transition_comp_pullback_snd Y g yn hY n)
         (fac R I X f sR hsR Y g (n + 1)) (I ^ (n + 1)) (ker_q R I n) U).1
-    · haveI := hfin (n + 1)
+    · have := hfin (n + 1)
       exact (surjective_and_ker_tau_app f _ _ (yn n) (comm R I X f sR xn transition_comp_pullback_fst Y g yn hY n) (q R I n)
         (q_surjective R I n) _ _ (isPullback_yn R I X f sR hsR tR htR xn transition_comp_pullback_fst transition_comp_pullback_snd Y g yn hY n)
         (fac R I X f sR hsR Y g (n + 1)) (I ^ (n + 1)) (ker_q R I n) U).2
@@ -729,7 +721,7 @@ theorem opens_eq_top (I : Ideal R) (hI : I ≤ (⊥ : Ideal R).jacobson) [Univer
 theorem mem_basicOpen_of_sub_one_mem (I : Ideal R) (W : X.affineOpens) (s : A W)
     (hs : letI := Scheme.TwoAffineOpenCover.algebraOfHom f W.1; s - 1 ∈ I.map (algebraMap R (A W)))
     (x : X) (hxW : x ∈ W.1) (hx : I ≤ (f.base x).asIdeal) : x ∈ X.basicOpen s := by
-  letI := Scheme.TwoAffineOpenCover.algebraOfHom f W.1
+  let := Scheme.TwoAffineOpenCover.algebraOfHom f W.1
   rw [Scheme.mem_basicOpen (hx := hxW)]
 
   have key : ∀ a ∈ I.map (algebraMap R (A W)),
@@ -781,8 +773,8 @@ theorem exists_sub_one_mem (I : Ideal R) (W : X.affineOpens) [Module.Finite (A W
     (h : LinearMap.range (φ.app W) ⊔ I • (⊤ : Submodule R (G.obj W.1)) = ⊤) :
     letI := Scheme.TwoAffineOpenCover.algebraOfHom f W.1
     ∃ s : A W, s - 1 ∈ I.map (algebraMap R (A W)) ∧ ∀ g : G.obj W.1, ∃ x, φ.app W x = s • g := by
-  letI := Scheme.TwoAffineOpenCover.algebraOfHom f W.1
-  haveI := G.isScalarTower W.1
+  let := Scheme.TwoAffineOpenCover.algebraOfHom f W.1
+  have := G.isScalarTower W.1
   set I' : Ideal (A W) := I.map (algebraMap R (A W)) with hI'
 
   have hle : (⊤ : Submodule (A W) (G.obj W.1 ⧸ N φ W)) ≤ I' • ⊤ := by
@@ -814,7 +806,7 @@ theorem algebraMap_basicOpen (U : X.affineOpens) (t : A U) :
 theorem surj_basicOpen_of_smul_mem (hGq : G.IsQuasicoherent) (W : X.affineOpens) (s : A W)
     (hs : ∀ g : G.obj W.1, ∃ x, φ.app W x = s • g) :
     Function.Surjective (φ.app (X.affineBasicOpen s)) := by
-  haveI := W.2.isLocalization_basicOpen s
+  have := W.2.isLocalization_basicOpen s
   have hD : (X.affineBasicOpen s).1 ≤ W.1 := X.basicOpen_le s
   let ρ : A W →+* A (X.affineBasicOpen s) := (X.presheaf.map (homOfLE hD).op).hom
   intro g
@@ -898,7 +890,7 @@ theorem solution
   have hnak : ∀ W : X.affineOpens,
       letI := Scheme.TwoAffineOpenCover.algebraOfHom f W.1
       ∃ s : A W, s - 1 ∈ I.map (algebraMap R (A W)) ∧ ∀ g : G.obj W.1, ∃ x, φ.app W x = s • g := fun W => by
-    haveI : Module.Finite (A W) (G.obj W.1) := hGc W
+    have : Module.Finite (A W) (G.obj W.1) := hGc W
     exact exists_sub_one_mem φ I W (h W)
   choose s hs1 hs2 using hnak
 
@@ -968,9 +960,9 @@ def linR (U : X.affineOpens) (g : M.obj U.1 →ₗ[A U] N.obj U.1) : M.obj U.1 �
   toFun := g
   map_add' := g.map_add
   map_smul' r x := by
-    letI := Scheme.TwoAffineOpenCover.algebraOfHom f U.1
-    haveI := M.isScalarTower U.1
-    haveI := N.isScalarTower U.1
+    let := Scheme.TwoAffineOpenCover.algebraOfHom f U.1
+    have := M.isScalarTower U.1
+    have := N.isScalarTower U.1
     change g (r • x) = r • g x
     rw [← algebraMap_smul (A := A U) r x, g.map_smul, algebraMap_smul]
 
@@ -1000,7 +992,7 @@ theorem unit_isCoherent : (unit f).IsCoherent := fun U => Module.Finite.self (A 
 
 theorem unit_isQuasicoherent : (unit f).IsQuasicoherent := by
   intro U r
-  haveI := U.2.isLocalization_basicOpen r
+  have := U.2.isLocalization_basicOpen r
   refine ⟨fun x => ?_, fun y hy => ?_⟩
   · obtain ⟨⟨y, s⟩, hs⟩ := IsLocalization.surj (Submonoid.powers r) (show Γ(X, X.basicOpen r) from x)
     obtain ⟨n, hn⟩ := s.2
@@ -1189,7 +1181,7 @@ theorem solution
     (Jn : ∀ n : ℕ, (adicThickening p I n).IdealSheafData)
     (hJn : ∀ n : ℕ, (Jn (n + 1)).comap (adicThickeningTransition p I n) = Jn n) :
     ∃ J : P.IdealSheafData, ∀ n : ℕ, J.comap (adicThickeningι p I n) = Jn n := by
-  haveI : IsProper p := by rw [← hιPp]; infer_instance
+  have : IsProper p := by rw [← hιPp]; infer_instance
 
   have Hle : ∀ n : ℕ, Jn (n + 1) ≤ (Jn n).map (adicThickeningTransition p I n) := fun n =>
     le_map_iff_comap_le.mpr (hJn n).le
@@ -1211,7 +1203,7 @@ theorem solution
         (adicThickeningTransition p I n) (by rw [subschemeMap_subschemeι])
         (by rw [ker_subschemeι, ker_subschemeι, hJn])).flip }
 
-  haveI := hιP
+  have := hιP
   obtain ⟨G, ψ, hGc, hGq, hψs, hψk, hψc⟩ :=
     AlgebraicGeometry.OModulePresheaf.exists_isCoherent_forall_ker_eq_pow_smul_top_of_isClosedImmersion_proj_of_isAdicComplete
       I ιP hιPp S.B S.B_coh S.B_qc S.τ S.τ_surj S.τ_ker
@@ -1223,7 +1215,7 @@ theorem solution
   obtain ⟨η, hη, -⟩ := S.k42 G hGc hGq ψ hψs hψk hτψ (unit p) unit_isCoherent unit_isQuasicoherent S.u S.hτu
 
   have hbapp : ∀ (n : ℕ) (U : P.affineOpens), Function.Surjective (S.structureApp n U.1) := fun n U => by
-    haveI : IsClosedImmersion (S.h n) :=
+    have : IsClosedImmersion (S.h n) :=
       (inferInstance : IsClosedImmersion ((Jn n).subschemeι ≫ adicThickeningι p I n))
     have e : (S.h n).app U.1 = (S.h n).appLE U.1 _ le_rfl := Scheme.Hom.app_eq_appLE _
     have := (S.h n).app_surjective U.1 U.2
@@ -1261,18 +1253,18 @@ theorem solution
         change η.app U (show (unit p).obj U.1 from a + b) = 0
         rw [show (show (unit p).obj U.1 from a + b) = (show (unit p).obj U.1 from a) + (show (unit p).obj U.1 from b)
           from rfl, map_add]
-        rw [Set.mem_setOf_eq] at ha hb
+        rw [Set.mem_ofPred_eq] at ha hb
         rw [ha, hb, add_zero]
       zero_mem' := map_zero (η.app U)
       smul_mem' := fun a b hb => by
-        rw [Set.mem_setOf_eq] at hb ⊢
+        rw [Set.mem_ofPred_eq] at hb ⊢
         rw [smul_eq_mul, hmul, hb, smul_zero] }
   have hJmem : ∀ (U : P.affineOpens) (a : Γ(P, U.1)),
       a ∈ Jideal U ↔ η.app U (show (unit p).obj U.1 from a) = 0 := fun U a => Iff.rfl
   have hJbasic : ∀ (U : P.affineOpens) (r : Γ(P, U.1)),
       (Jideal U).map (P.presheaf.map (homOfLE <| P.basicOpen_le r).op).hom = Jideal (P.affineBasicOpen r) := by
     intro U r
-    haveI := U.2.isLocalization_basicOpen r
+    have := U.2.isLocalization_basicOpen r
     have eρ : algebraMap Γ(P, U.1) Γ(P, P.basicOpen r) = (P.presheaf.map (homOfLE (P.basicOpen_le r)).op).hom := rfl
     apply le_antisymm
     · refine Ideal.map_le_iff_le_comap.mpr fun a ha => ?_
@@ -1310,7 +1302,7 @@ theorem solution
   have hJideal : ∀ U : P.affineOpens, J.ideal U = Jideal U := fun U => rfl
   refine ⟨J, fun n => ?_⟩
 
-  haveI : IsClosedImmersion (S.h n) :=
+  have : IsClosedImmersion (S.h n) :=
     (inferInstance : IsClosedImmersion ((Jn n).subschemeι ≫ adicThickeningι p I n))
   have step3 : J ⊔ (adicThickeningι p I n).ker = (Jn n).map (adicThickeningι p I n) := by
     refine Scheme.IdealSheafData.ext (funext fun U => ?_)
@@ -1358,8 +1350,8 @@ theorem solution
       have hbker : (show Γ(P, U.1) from b) ∈ RingHom.ker ((adicThickeningι p I n).app U.1).hom := by
         refine Submodule.smul_induction_on hb (fun r hr c _ => ?_) (fun x y hx hy => ?_)
         · rw [RingHom.mem_ker]
-          letI := Scheme.TwoAffineOpenCover.algebraOfHom p U.1
-          letI := Scheme.TwoAffineOpenCover.algebraOfHom (adicThickeningι p I n ≫ p) ((adicThickeningι p I n) ⁻¹ᵁ U.1)
+          let := Scheme.TwoAffineOpenCover.algebraOfHom p U.1
+          let := Scheme.TwoAffineOpenCover.algebraOfHom (adicThickeningι p I n ≫ p) ((adicThickeningι p I n) ⁻¹ᵁ U.1)
           change ((adicThickeningι p I n).app U.1).hom (algebraMap R Γ(P, U.1) r * (show Γ(P, U.1) from c)) = 0
           rw [map_mul, Scheme.Hom.app_eq_appLE, appLE_algebraMap]
           rw [Scheme.TwoAffineOpenCover.algebraMap_algebraOfHom,
@@ -1426,7 +1418,7 @@ theorem solution
     (hζ : ζ ≫ adicThickeningι f I n = adicThickeningι (J.subschemeι ≫ pullback.fst f g ≫ f) I n ≫ J.subschemeι ≫ pullback.fst f g) :
     IsIso ζ ∧ adicThickeningι (J.subschemeι ≫ pullback.fst f g ≫ f) I n ≫ J.subschemeι =
       ζ ≫ γ n ≫ adicThickeningι (pullback.fst f g ≫ f) I n := by
-  haveI := hγ n
+  have := hγ n
 
   have hw : (adicThickeningι (J.subschemeι ≫ pullback.fst f g ≫ f) I n ≫ J.subschemeι) ≫ (pullback.fst f g ≫ f) =
       adicThickeningToBase (J.subschemeι ≫ pullback.fst f g ≫ f) I n ≫ adicThickeningBase I n := by
@@ -1641,10 +1633,10 @@ theorem solution
   have hci : ∀ m : ℕ, IsClosedImmersion (γ m) := by
     intro m
     have hsq := AlgebraicGeometry.isPullback_adicThickening_pullback I f g m (prX m) (prX₁ m) (prX₂ m) (prY m) (prY₁ m) (prY₂ m)
-    haveI : IsSeparated (adicThickeningToBase g I m) := by
+    have : IsSeparated (adicThickeningToBase g I m) := by
       rw [adicThickeningToBase_def]; exact MorphismProperty.pullback_snd _ _ inferInstance
-    haveI : IsSeparated (prX m) := MorphismProperty.of_isPullback hsq.flip inferInstance
-    haveI : IsClosedImmersion (γ m ≫ prX m) := by rw [hsec]; infer_instance
+    have : IsSeparated (prX m) := MorphismProperty.of_isPullback hsq.flip inferInstance
+    have : IsClosedImmersion (γ m ≫ prX m) := by rw [hsec]; infer_instance
     exact IsClosedImmersion.of_comp (γ m) (prX m)
   refine ⟨hci n, ?_⟩
 
@@ -1662,7 +1654,7 @@ theorem solution
     rw [hγb n, hγb (n + 1)]
     exact isPullback_transition I f n
 
-  haveI := hci (n + 1)
+  have := hci (n + 1)
   rw [← Scheme.IdealSheafData.ker_fst_of_isClosedImmersion (γ (n + 1)) (adicThickeningTransition p I n),
     ← hcart.isoPullback_hom_fst, Scheme.Hom.ker_comp_of_isIso]
 end S_AlgebraicGeometry_isClosedImmersion_and_comap_ker_eq_ker_of_adicThickening_graph
@@ -1717,8 +1709,8 @@ theorem solution
     (hφ : ∀ n : ℕ, φ n ≫ adicThickeningToBase g I n = adicThickeningToBase f I n)
     (hφt : ∀ n : ℕ, adicThickeningTransition f I n ≫ φ (n + 1) = φ n ≫ adicThickeningTransition g I n) :
     ∃! ψ : X ⟶ Y, ψ ≫ g = f ∧ ∀ n : ℕ, adicThickeningι f I n ≫ ψ = φ n ≫ adicThickeningι g I n := by
-  haveI := hιX; haveI := hιY
-  haveI : IsSeparated g := by rw [← hιYg]; infer_instance
+  have := hιX; have := hιY
+  have : IsSeparated g := by rw [← hιYg]; infer_instance
 
   obtain ⟨K, ιP, -, hιP, hιPp⟩ :=
     AlgebraicGeometry.exists_isClosedImmersion_projSpace_pullback_of_isClosedImmersion f g N ιX hιX hιXf N' ιY hιY hιYg
@@ -1771,7 +1763,7 @@ theorem solution
   refine ⟨inv (J.subschemeι ≫ pullback.fst f g) ≫ J.subschemeι ≫ pullback.snd f g, ⟨?_, ?_⟩, ?_⟩
   · rw [Category.assoc, Category.assoc, ← pullback.condition, ← Category.assoc (J.subschemeι), IsIso.inv_hom_id_assoc]
   · intro n
-    haveI := (hGT n).1
+    have := (hGT n).1
     have e1 : adicThickeningι f I n = inv (ζ n) ≫ adicThickeningι (J.subschemeι ≫ pullback.fst f g ≫ f) I n ≫
         (J.subschemeι ≫ pullback.fst f g) := by
       rw [IsIso.eq_inv_comp, hζ n]
@@ -1781,7 +1773,7 @@ theorem solution
     apply AlgebraicGeometry.eq_of_forall_adicThickening_comp_eq_of_isAdicComplete_of_isClosedImmersion_proj I f g N ιX hιX hιXf N' ιY hιY hιYg ψ' _ hψ'g
     · rw [Category.assoc, Category.assoc, ← pullback.condition, ← Category.assoc (J.subschemeι), IsIso.inv_hom_id_assoc]
     · intro n
-      haveI := (hGT n).1
+      have := (hGT n).1
       have e1 : adicThickeningι f I n = inv (ζ n) ≫ adicThickeningι (J.subschemeι ≫ pullback.fst f g ≫ f) I n ≫
           (J.subschemeι ≫ pullback.fst f g) := by
         rw [IsIso.eq_inv_comp, hζ n]

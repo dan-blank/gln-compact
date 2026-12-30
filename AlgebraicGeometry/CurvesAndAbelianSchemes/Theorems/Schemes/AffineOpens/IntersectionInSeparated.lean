@@ -45,12 +45,12 @@ theorem main {X Y : Scheme.{u}} (f : X ⟶ Y) [IsSeparated f] [IsAffine Y]
   set A : CommRingCat.{u} := Γ(X, U) with hA
   set B : CommRingCat.{u} := Γ(X, V) with hB
   set f' : X ⟶ Spec R := f ≫ Y.isoSpec.hom with hf'
-  haveI : IsSeparated f' := inferInstance
+  have : IsSeparated f' := inferInstance
 
   obtain ⟨θU, hθU⟩ := exists_eq_specMap (hU.fromSpec ≫ f')
   obtain ⟨θV, hθV⟩ := exists_eq_specMap (hV.fromSpec ≫ f')
-  letI algA : Algebra R A := θU.hom.toAlgebra
-  letI algB : Algebra R B := θV.hom.toAlgebra
+  let algA : Algebra R A := θU.hom.toAlgebra
+  let algB : Algebra R B := θV.hom.toAlgebra
   have eU : hU.fromSpec ≫ f' = Spec.map (CommRingCat.ofHom (algebraMap R A)) := by
     rw [← hθU]; rfl
   have eV : hV.fromSpec ≫ f' = Spec.map (CommRingCat.ofHom (algebraMap R B)) := by
@@ -62,10 +62,10 @@ theorem main {X Y : Scheme.{u}} (f : X ⟶ Y) [IsSeparated f] [IsAffine Y]
       (by simp) (by simp) (by simp [IsAffineOpen.isoSpec_hom]) (by simp [IsAffineOpen.isoSpec_hom])
 
   set ψ := pullback.mapDesc hU.fromSpec hV.fromSpec f' with hψ
-  haveI : IsClosedImmersion ψ := inferInstance
+  have : IsClosedImmersion ψ := inferInstance
   set F : ↑(U ⊓ V) ⟶ Spec (.of (A ⊗[R] B)) :=
     hP.isoPullback.hom ≫ ψ ≫ (pullback.congrHom eU eV).hom ≫ (pullbackSpecIso R A B).hom with hF
-  haveI hFci : IsClosedImmersion F := inferInstance
+  have hFci : IsClosedImmersion F := inferInstance
   obtain ⟨hAff, hsurj⟩ := IsClosedImmersion.isAffine_surjective_of_isAffine F
   refine ⟨hAff, ?_⟩
 
@@ -73,12 +73,12 @@ theorem main {X Y : Scheme.{u}} (f : X ⟶ Y) [IsSeparated f] [IsAffine Y]
       X.homOfLE inf_le_left ≫ hU.isoSpec.hom := by
     rw [hF, hψ]
     simp only [Category.assoc, pullbackSpecIso_hom_fst, pullback.congrHom_hom,
-      pullback.lift_fst, pullback.lift_fst_assoc, Category.comp_id, IsPullback.isoPullback_hom_fst]
+      pullback.lift_fst, Category.comp_id, IsPullback.isoPullback_hom_fst]
   have hF2 : F ≫ Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeRight (R := R) (A := A) (B := B) : B →+* A ⊗[R] B)) =
       X.homOfLE inf_le_right ≫ hV.isoSpec.hom := by
     rw [hF, hψ]
     simp only [Category.assoc, pullbackSpecIso_hom_snd, pullback.congrHom_hom,
-      pullback.lift_snd, pullback.lift_snd_assoc, Category.comp_id, IsPullback.isoPullback_hom_snd]
+      pullback.lift_snd, Category.comp_id, IsPullback.isoPullback_hom_snd]
 
   set Φ : A ⊗[R] B →+* Γ(X, U ⊓ V) :=
     ((Scheme.ΓSpecIso (.of (A ⊗[R] B))).inv ≫ F.appTop ≫ (U ⊓ V).topIso.hom).hom with hΦ

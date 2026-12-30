@@ -1,10 +1,7 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionZeroScheme
 import Mathlib.AlgebraicGeometry.Cover.Open
 import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
 import Mathlib.RingTheory.LocalProperties.Submodule
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ZeroScheme.CoefficientIdeal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IdealSheaves.ComapAffineIdeal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_comap_zeroSchemeIdeal
 
@@ -252,7 +249,7 @@ theorem mem_ideal_of_forall_exists_basicOpen {Y : Scheme.{u}} (I : Y.IdealSheafD
     obtain ⟨g, hyg, hg⟩ := h y hy
     exact TopologicalSpace.Opens.mem_iSup.mpr ⟨⟨g, hg⟩, hyg⟩
   have hspan : Ideal.span S = ⊤ := Ω.2.self_le_iSup_basicOpen_iff.mp hcov
-  haveI : ∀ g : S, IsLocalization.Away g.1 Γ(Y, Y.basicOpen g.1) :=
+  have : ∀ g : S, IsLocalization.Away g.1 Γ(Y, Y.basicOpen g.1) :=
     fun g => Ω.2.isLocalization_basicOpen g.1
   refine Submodule.mem_of_isLocalized_span S hspan
     (fun g : S => Γ(Y, Y.basicOpen g.1))

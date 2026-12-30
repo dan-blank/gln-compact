@@ -202,13 +202,13 @@ theorem lfp (hfg : ∀ (R : Type u) [CommRing R] (s : Spec (CommRingCat.of R) �
   intro U
   rw [Scheme.AffineOpenCover.openCover_f]
   erw [Scheme.IdealSheafData.subschemeCover_map_subschemeι, Scheme.IdealSheafData.glueDataObjι_ι]
-  haveI : LocallyOfFinitePresentation
+  have : LocallyOfFinitePresentation
       (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk ((J E I hI).ideal U)))) := by
     rw [LocallyOfFinitePresentation.SpecMap_iff, CommRingCat.hom_ofHom]
     refine RingHom.FinitePresentation.of_surjective _ Ideal.Quotient.mk_surjective ?_
     rw [Ideal.mk_ker]
     exact hfg _ _
-  haveI : LocallyOfFinitePresentation (IsAffineOpen.fromSpec U.2) := inferInstance
+  have : LocallyOfFinitePresentation (IsAffineOpen.fromSpec U.2) := inferInstance
   exact MorphismProperty.comp_mem _ _ _ ‹LocallyOfFinitePresentation (Spec.map _)› this
 
 end G0

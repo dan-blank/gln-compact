@@ -1,4 +1,3 @@
-import Mathlib
 import ForMathlib.Compatibility.Statements
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
@@ -31,20 +30,20 @@ theorem eq_zero_of_forall_algHom {k : Type u} [Field k] [IsAlgClosed k]
     simp only [TopologicalSpace.Opens.coe_bot, Set.mem_empty_iff_false, iff_false]
     exact fun hx => hne ⟨x, hx⟩
   obtain ⟨x, hxa, hxU⟩ := hU.inter_open_nonempty _ (PrimeSpectrum.basicOpen a).isOpen hD
-  haveI : IsJacobsonRing A := isJacobsonRing_of_finiteType (A := k) (B := A)
+  have : IsJacobsonRing A := isJacobsonRing_of_finiteType (A := k) (B := A)
   obtain ⟨m, ⟨hma, hmU⟩, hmc⟩ := (jacobsonSpace_iff_locallyClosed.mp inferInstance)
     (((PrimeSpectrum.basicOpen a : TopologicalSpace.Opens (PrimeSpectrum A)) : Set (PrimeSpectrum A)) ∩ U)
     ⟨x, hxa, hxU⟩ (((PrimeSpectrum.basicOpen a).isOpen.inter hUo).isLocallyClosed)
   rw [mem_closedPoints_iff, PrimeSpectrum.isClosed_singleton_iff_isMaximal] at hmc
-  letI := Ideal.Quotient.field m.asIdeal
-  haveI : Module.Finite k (A ⧸ m.asIdeal) := finite_of_finite_type_of_isJacobsonRing k _
+  let := Ideal.Quotient.field m.asIdeal
+  have : Module.Finite k (A ⧸ m.asIdeal) := finite_of_finite_type_of_isJacobsonRing k _
   have hbij := IsAlgClosed.algebraMap_bijective_of_isIntegral (k := k) (K := A ⧸ m.asIdeal)
   let e : k ≃ₐ[k] (A ⧸ m.asIdeal) := AlgEquiv.ofBijective (Algebra.ofId k _) hbij
   let y : A →ₐ[k] k := (e.symm : (A ⧸ m.asIdeal) →ₐ[k] k).comp (Ideal.Quotient.mkₐ k m.asIdeal)
   have hy : RingHom.ker (y : A →+* k) = m.asIdeal := by
     ext b
     simp only [RingHom.mem_ker, AlgHom.coe_toRingHom, AlgHom.coe_comp, Function.comp_apply,
-      Ideal.Quotient.mkₐ_eq_mk, y, AlgEquiv.coe_algHom, map_eq_zero_iff _ e.symm.injective,
+      Ideal.Quotient.mkₐ_eq_mk, y, AlgEquiv.coe_toAlgHom, map_eq_zero_iff _ e.symm.injective,
       Ideal.Quotient.eq_zero_iff_mem]
   have h1 := ha m hmU y hy
   apply (PrimeSpectrum.mem_basicOpen _ _).mp hma
@@ -210,9 +209,9 @@ theorem main
   let Y' : Over S := Over.mk i
   let F' : X' ⟶ Y' := Over.homMk F rfl
   let G' : X' ⟶ Y' := Over.homMk G (by exact hFG.symm)
-  haveI : IsSeparated Y'.hom := ‹IsSeparated i›
+  have : IsSeparated Y'.hom := ‹IsSeparated i›
   let ι : (equalizer F' G').left ⟶ pullback f _ := (equalizer.ι F' G').left
-  haveI hιc : IsClosedImmersion ι := AlgebraicGeometry.isClosedImmersion_equalizer_ι_left F' G'
+  have hιc : IsClosedImmersion ι := AlgebraicGeometry.isClosedImmersion_equalizer_ι_left F' G'
   suffices IsIso ι by
     have hc := congr($(equalizer.condition F' G').left)
     simp only [Over.comp_left, Over.homMk_left, F', G'] at hc
@@ -225,14 +224,14 @@ theorem main
     intro W T hT
     let W' : Over S := Over.mk (T ≫ F ≫ i)
     let T' : W' ⟶ X' := Over.homMk T rfl
-    have hT' : T' ≫ F' = T' ≫ G' := by ext; (simp [Over.comp_left, Over.homMk_left] at hT ⊢; exact hT)
+    have hT' : T' ≫ F' = T' ≫ G' := by ext; (simp [Over.comp_left] at hT ⊢; exact hT)
     refine ⟨(equalizer.lift T' hT').left, ?_⟩
     have := congr($(equalizer.lift_ι T' hT').left)
-    simp only [Over.comp_left, Over.homMk_left] at this
+    simp only [Over.comp_left] at this
     exact this
 
   let 𝒰 := X.affineOpenCover
-  letI inst : ∀ j : 𝒰.I₀, Algebra k (𝒰.X j) := fun j => (Spec.preimage (𝒰.f j ≫ f)).hom.toAlgebra
+  let inst : ∀ j : 𝒰.I₀, Algebra k (𝒰.X j) := fun j => (Spec.preimage (𝒰.f j ≫ f)).hom.toAlgebra
   have hspec : ∀ j, 𝒰.f j ≫ f = Spec.map (CommRingCat.ofHom (algebraMap k (𝒰.X j))) := fun j => by
     rw [RingHom.algebraMap_toAlgebra, CommRingCat.ofHom_hom, Spec.map_preimage]
   let 𝒱₀ := Scheme.Pullback.openCoverOfLeft 𝒰.openCover f
@@ -279,9 +278,9 @@ theorem main
     rw [Category.assoc]
     erw [hf2 j]
     erw [he2 j]
-  haveI hVaff : ∀ j, IsAffine (𝒱.X j) := fun j =>
+  have hVaff : ∀ j, IsAffine (𝒱.X j) := fun j =>
     (inferInstance : IsAffine (Spec (CommRingCat.of ((𝒰.X j) ⊗[k] k[ε]))))
-  haveI hVopen : ∀ j, IsOpenImmersion ((e₂ j).hom ≫ 𝒱₀.f j) := fun j =>
+  have hVopen : ∀ j, IsOpenImmersion ((e₂ j).hom ≫ 𝒱₀.f j) := fun j =>
     (inferInstance : IsOpenImmersion (𝒱.f j))
   refine Scheme.IdealSheafData.ext_of_iSup_eq_top
     (fun j => ⟨𝒱.f j ''ᵁ ⊤, (isAffineOpen_top (𝒱.X j)).image_of_isOpenImmersion (𝒱.f j)⟩) ?_ ?_
@@ -290,10 +289,10 @@ theorem main
     exact 𝒱.iSup_opensRange
   intro j
   rw [Scheme.IdealSheafData.ideal_bot, Pi.bot_apply]
-  haveI : IsReduced (𝒰.X j) := by
+  have : IsReduced (𝒰.X j) := by
     have : IsReduced (Spec (𝒰.X j)) := isReduced_of_isOpenImmersion (𝒰.f j)
     exact (affine_isReduced_iff (𝒰.X j)).mp this
-  haveI : Algebra.FiniteType k (𝒰.X j) := by
+  have : Algebra.FiniteType k (𝒰.X j) := by
     have : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap k (𝒰.X j)))) := by
       rw [← hspec j]; infer_instance
     rw [HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)] at this

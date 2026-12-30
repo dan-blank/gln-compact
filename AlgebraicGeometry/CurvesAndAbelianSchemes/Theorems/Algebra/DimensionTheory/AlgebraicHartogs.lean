@@ -191,7 +191,7 @@ theorem isDiscreteValuationRing_localization_of_mem_associatedPrimes
   classical
   set Bp := Localization.AtPrime P
   have hle := P.primeCompl_le_nonZeroDivisors
-  haveI : IsIntegrallyClosed Bp := isIntegrallyClosed_of_isLocalization Bp P.primeCompl hle
+  have : IsIntegrallyClosed Bp := isIntegrallyClosed_of_isLocalization Bp P.primeCompl hle
   have hinj : Function.Injective (algebraMap B Bp) := IsLocalization.injective Bp hle
 
   have hP' : IsAssociatedPrime P (B ⧸ Ideal.span {x}) := hP
@@ -270,7 +270,7 @@ set_option autoImplicit false
 
 theorem solution {R : Type*} [CommRing R] [IsDomain R] (p : Ideal R) [p.IsPrime]
     (h : IsDiscreteValuationRing (Localization.AtPrime p)) : p.height = 1 := by
-  haveI := h
+  have := h
   have hnf : ¬ IsField (Localization.AtPrime p) := fun hF =>
     IsDiscreteValuationRing.not_a_field (R := Localization.AtPrime p)
       ((IsLocalRing.isField_iff_maximalIdeal_eq).mp hF)
@@ -328,7 +328,7 @@ theorem solution
   have ha : Ideal.Quotient.mk (Ideal.span {b}) a ≠ 0 := by
     rwa [Ne, Ideal.Quotient.eq_zero_iff_mem, Ideal.mem_span_singleton]
   obtain ⟨p, hp, hle⟩ := exists_le_isAssociatedPrime_of_isNoetherianRing R _ ha
-  haveI := hp.isPrime
+  have := hp.isPrime
 
   have h1 : p.height = 1 := IsIntegrallyClosed.height_eq_one_of_mem_associatedPrimes hb0 p hp
   obtain ⟨r, s, hs, hrs⟩ := hx p h1

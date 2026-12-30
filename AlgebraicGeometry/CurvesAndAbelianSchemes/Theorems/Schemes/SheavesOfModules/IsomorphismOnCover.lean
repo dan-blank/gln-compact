@@ -20,7 +20,7 @@ theorem solution {X : Scheme.{u}} {M N : X.Modules} (φ : M ⟶ N) {ι : Type v}
   let F : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u} := ⟨M.presheaf, M.isSheaf⟩
   let G : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u} := ⟨N.presheaf, N.isSheaf⟩
   let ψ : F ⟶ G := ⟨φ.mapPresheaf⟩
-  haveI : (Opens.grothendieckTopology X).HasSheafCompose (forget AddCommGrpCat.{u}) :=
+  have : (Opens.grothendieckTopology X).HasSheafCompose (forget AddCommGrpCat.{u}) :=
     inferInstance
   have hψ : IsIso ψ := by
     refine (Sheaf.isLocallyBijective_iff_isIso ψ).mp ⟨?_, ?_⟩

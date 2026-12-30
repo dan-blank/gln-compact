@@ -1,4 +1,3 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.TildePullback
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
@@ -32,7 +31,7 @@ theorem solution {R S : CommRingCat.{u}} (φ : R ⟶ S)
   rw [Adjunction.comp_unit_app (ModuleCat.extendRestrictScalarsAdj φ.hom)] at h
   have h2 := congrArg (· ≫ (Scheme.Modules.pushforwardSpecCompΓIso φ).hom.app
     ((ModuleCat.extendScalars φ.hom ⋙ tilde.functor S).obj M)) h
-  simp only [Category.assoc, Iso.inv_hom_id_app, Category.comp_id] at h2
+  simp only [Category.assoc, Iso.inv_hom_id_app] at h2
   exact h2
 
 end S_AlgebraicGeometry_tilde_pullbackSpecIso_unit

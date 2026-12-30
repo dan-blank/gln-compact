@@ -1,12 +1,3 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.SubfunctorRepresentability
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.AlgebraicallyTrivial
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Subpresheaf
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Schemes.SmoothProperCurveFiniteMap
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Schemes.AffineLimit
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RelativePicard.PicardZeroLimitSurjective
 section
 namespace FermatProofs.S_AlgebraicGeometry_AffineLimit_locallyOfFiniteType_of_forall_exists_fg_factor
@@ -40,12 +31,12 @@ theorem solution {R : Type u} [CommRing R] {X : Scheme.{u}}
     refine ⟨Γ(X, V), hV.isoSpec.inv ≫ V.ι, inferInstance, hV.isoSpec.hom ⟨p, hpV⟩, ?_⟩
     rw [Scheme.Hom.comp_apply]
     simp
-  letI : Algebra R B := (Spec.preimage (ι ≫ ξ)).hom.toAlgebra
+  let : Algebra R B := (Spec.preimage (ι ≫ ξ)).hom.toAlgebra
   have hιξ : ι ≫ ξ = Spec.map (CommRingCat.ofHom (algebraMap R B)) := by
     rw [RingHom.algebraMap_toAlgebra, CommRingCat.ofHom_hom, Spec.map_preimage]
 
   obtain ⟨B₀, hB₀, φ₀, hφ₀, hfac⟩ := h B ι hιξ
-  haveI : Algebra.FiniteType R ↥B₀ := (Subalgebra.fg_iff_finiteType B₀).mp hB₀
+  have : Algebra.FiniteType R ↥B₀ := (Subalgebra.fg_iff_finiteType B₀).mp hB₀
 
   have hq : (Spec.map (CommRingCat.ofHom B₀.val.toRingHom)) y ∈ φ₀ ⁻¹ᵁ ι.opensRange := by
     show φ₀ (Spec.map (CommRingCat.ofHom B₀.val.toRingHom) y) ∈ ι.opensRange
@@ -97,7 +88,7 @@ theorem solution {R : Type u} [CommRing R] {X : Scheme.{u}}
       rfl
     show g (_ * _) = IsLocalization.mk' (Localization.Away f) b (⟨f ^ n, n, rfl⟩ : Submonoid.powers f)
     rw [map_mul, e1, e2, ← IsLocalization.mk'_eq_mul_mk'_one]
-  letI : Algebra R (Localization.Away f₀) := inferInstance
+  let : Algebra R (Localization.Away f₀) := inferInstance
   have hgR : ∀ r : R, g (algebraMap R (Localization.Away f₀) r) = algebraMap R (Localization.Away f) r := by
     intro r
     rw [IsScalarTower.algebraMap_apply R ↥B₀ (Localization.Away f₀), IsScalarTower.algebraMap_apply R B (Localization.Away f)]
@@ -105,7 +96,7 @@ theorem solution {R : Type u} [CommRing R] {X : Scheme.{u}}
     rw [IsLocalization.map_comp hpow]
     rfl
   let gₐ : Localization.Away f₀ →ₐ[R] Localization.Away f := { g with commutes' := hgR }
-  haveI : Algebra.FiniteType R (Localization.Away f) := Algebra.FiniteType.of_surjective gₐ hsurj
+  have : Algebra.FiniteType R (Localization.Away f) := Algebra.FiniteType.of_surjective gₐ hsurj
 
   refine ⟨Spec (CommRingCat.of (Localization.Away f)), jB ≫ ι, inferInstance, ?_, ?_⟩
   ·

@@ -19,7 +19,7 @@ theorem solution
   let Xs : Scheme.{u} := pullback f ι
   let π : Xs ⟶ X := pullback.fst f ι
   let hs : Xs ⟶ Xs := schemeFibreEndo f h hcomm s
-  haveI : LocallyQuasiFinite hs := exists_place_above₆ s
+  have : LocallyQuasiFinite hs := exists_place_above₆ s
 
   have hsq : IsPullback π hs h π := by
     refine IsPullback.of_isLimit' ⟨(schemeFibreEndo_fst f h hcomm s).symm⟩ ?_

@@ -1,17 +1,9 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModel.MinimalComponentReadings
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.OpenImmersions.DiscreteOfFormallySmoothStalk
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.UniformizerPrimeInStalk
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.DiscreteSpecialFibreGenericStalk
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModel.WeakNeronModel
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.PresheafExteriorPower
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.Determinant
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionsTensor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.KaehlerModule
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModel.TopFormOrder
 section
 namespace FermatProofs.S_AlgebraicGeometry_Smooth_snd_apply_eq_and_exists_isOpenImmersion_homOfLE_comp_of_formallySmooth_stalk
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
@@ -60,23 +52,23 @@ theorem solution
   obtain ⟨_, hdvr⟩ :=
     AlgebraicGeometry.Smooth.isDiscreteValuationRing_stalk_of_forall_specializes R (U₀.ι ≫ pullback.fst z f ≫ z)
       x hxs hxmax
-  haveI := hdom
-  haveI := hdvr
+  have := hdom
+  have := hdvr
 
   obtain ⟨ϖ, hϖirr⟩ := IsDiscreteValuationRing.exists_irreducible R
   have hϖ : IsLocalRing.maximalIdeal R = Ideal.span {ϖ} := (IsDiscreteValuationRing.irreducible_iff_uniformizer ϖ).mp hϖirr
   have hvxs : (pullback.fst z g ≫ z).base (v.base x) = IsLocalRing.closedPoint R := by
     rw [← Scheme.Hom.comp_apply, hQ]; exact hxs
-  letI algQ : Algebra R ((pullback z g).presheaf.stalk (v.base x)) := NeronModelInfra.stalkAlgebra (pullback.fst z g ≫ z) (v.base x)
+  let algQ : Algebra R ((pullback z g).presheaf.stalk (v.base x)) := NeronModelInfra.stalkAlgebra (pullback.fst z g ≫ z) (v.base x)
   obtain ⟨hπ0, hπ⟩ :=
     AlgebraicGeometry.Smooth.algebraMap_stalk_ne_zero_and_isPrime_span_of_apply_eq_closedPoint ϖ hϖ
       (pullback.fst z g ≫ z) (v.base x) hvxs
       (NeronModelInfra.fromSpecStalk_comp_eq_specMap_algebraMap_stalkAlgebra (pullback.fst z g ≫ z) (v.base x))
 
-  haveI : LocallyOfFiniteType (v ≫ pullback.fst z g ≫ z) := by rw [hQ]; infer_instance
-  haveI : LocallyOfFiniteType v := locallyOfFiniteType_of_comp v (pullback.fst z g ≫ z)
-  haveI : IsLocallyNoetherian (pullback z g) := LocallyOfFiniteType.isLocallyNoetherian (pullback.fst z g ≫ z)
-  haveI := hdom'
+  have : LocallyOfFiniteType (v ≫ pullback.fst z g ≫ z) := by rw [hQ]; infer_instance
+  have : LocallyOfFiniteType v := locallyOfFiniteType_of_comp v (pullback.fst z g ≫ z)
+  have : IsLocallyNoetherian (pullback z g) := LocallyOfFiniteType.isLocallyNoetherian (pullback.fst z g ≫ z)
+  have := hdom'
   obtain ⟨V₁, hxV₁, hV₁⟩ :=
     AlgebraicGeometry.exists_isOpenImmersion_of_formallySmooth_stalk_of_isFractionRing_of_isDiscreteValuationRing
       v x (algebraMap R _ ϖ) hπ0 hπ hfrac hfs
@@ -86,7 +78,7 @@ theorem solution
   have hηU₁ : η ∈ U₁ := ⟨x, hxV₁, rfl⟩
   have hhom : (pullback z f).homOfLE h₁ = (U₀.ι.isoImage V₁).inv ≫ V₁.ι := by
     rw [← cancel_mono U₀.ι, Scheme.homOfLE_ι, Category.assoc, Scheme.Hom.isoImage_inv_ι]
-  haveI hv : IsOpenImmersion ((pullback z f).homOfLE h₁ ≫ v) := by
+  have hv : IsOpenImmersion ((pullback z f).homOfLE h₁ ≫ v) := by
     rw [hhom, Category.assoc]; infer_instance
   refine ⟨?_, U₁, hηU₁, h₁, hv⟩
 
@@ -284,9 +276,9 @@ theorem solution
     Subtype.ext ht₄
   refine ⟨U, hηU', τ, ?_, ?_⟩
   ·
-    haveI := hjopen c
-    haveI := hε
-    haveI := hv
+    have := hjopen c
+    have := hε
+    have := hv
     have ht₁def : t₁ = (pullback z f).homOfLE hUU₀ ≫ τ₀.1 := rfl
     obtain ⟨mW, hmW⟩ : ∃ m : pullback z (W.ι ≫ T.f) ⟶ pullback z T.f,
         m = pullback.map z (W.ι ≫ T.f) z T.f (𝟙 Z) W.ι (𝟙 _) (by simp) (by simp) := ⟨_, rfl⟩
@@ -298,10 +290,10 @@ theorem solution
     obtain ⟨mj, hmj⟩ : ∃ m : pullback z ((V c).ι ≫ (D.C c).f) ⟶ pullback z f,
         m = pullback.map z ((V c).ι ≫ (D.C c).f) z f (𝟙 Z) (j c).1 (𝟙 _) (by simp)
           (by rw [Category.comp_id, (j c).2]) := ⟨_, rfl⟩
-    haveI : IsOpenImmersion mW := by rw [hmW]; infer_instance
-    haveI : IsOpenImmersion mε := by rw [hmε]; infer_instance
-    haveI : IsOpenImmersion mV := by rw [hmV]; infer_instance
-    haveI : IsOpenImmersion mj := by rw [hmj]; infer_instance
+    have : IsOpenImmersion mW := by rw [hmW]; infer_instance
+    have : IsOpenImmersion mε := by rw [hmε]; infer_instance
+    have : IsOpenImmersion mV := by rw [hmV]; infer_instance
+    have : IsOpenImmersion mj := by rw [hmj]; infer_instance
 
     obtain ⟨M₁, hM₁⟩ : ∃ m : (U : Scheme.{u}) ⟶ pullback z (W.ι ≫ T.f),
         m = pullback.lift (U.ι ≫ pullback.fst z f) t₂ (by rw [Category.assoc]; exact b.2.symm) := ⟨_, rfl⟩
@@ -311,8 +303,8 @@ theorem solution
       · simp only [Category.assoc, pullback.lift_fst, Category.comp_id, hv₁, Scheme.homOfLE_ι_assoc]
       · simp only [Category.assoc, pullback.lift_snd, pullback.lift_snd_assoc, hv₂, Scheme.homOfLE_homOfLE_assoc,
           ht₂, ht₁def]
-    haveI : IsOpenImmersion (M₁ ≫ mW) := by rw [hM₁v]; infer_instance
-    haveI : IsOpenImmersion M₁ := IsOpenImmersion.of_comp M₁ mW
+    have : IsOpenImmersion (M₁ ≫ mW) := by rw [hM₁v]; infer_instance
+    have : IsOpenImmersion M₁ := IsOpenImmersion.of_comp M₁ mW
 
     obtain ⟨M₃, hM₃⟩ : ∃ m : (U : Scheme.{u}) ⟶ pullback z ((V c).ι ≫ (D.C c).f),
         m = pullback.lift (U.ι ≫ pullback.fst z f) t₄ (by rw [Category.assoc]; exact dd.2.symm) := ⟨_, rfl⟩
@@ -321,8 +313,8 @@ theorem solution
       apply pullback.hom_ext
       · simp only [Category.assoc, pullback.lift_fst, Category.comp_id]
       · simp only [Category.assoc, pullback.lift_snd, pullback.lift_snd_assoc, ht₄]
-    haveI : IsOpenImmersion (M₃ ≫ mV) := by rw [hM₃M₁]; infer_instance
-    haveI : IsOpenImmersion M₃ := IsOpenImmersion.of_comp M₃ mV
+    have : IsOpenImmersion (M₃ ≫ mV) := by rw [hM₃M₁]; infer_instance
+    have : IsOpenImmersion M₃ := IsOpenImmersion.of_comp M₃ mV
 
     have hL : pullback.lift (f := z) (g := f) (U.ι ≫ pullback.fst z f) τ.1
         ((Category.assoc _ _ _).trans τ.2.symm) = M₃ ≫ mj := by
@@ -351,7 +343,7 @@ theorem solution
       apply pullback.hom_ext
       · simp only [NeronModelInfra.genericFibreRestrict, ha1, Category.assoc, pullback.lift_fst,
           pullback.lift_fst_assoc, Scheme.homOfLE_ι]
-      · simp only [NeronModelInfra.genericFibreRestrict, Category.assoc, pullback.lift_snd, pullback.lift_snd_assoc,
+      · simp only [NeronModelInfra.genericFibreRestrict, Category.assoc, pullback.lift_snd,
           Category.comp_id]
     rw [NeronModelInfra.schemeHomOverComp_coe]
     change (genericFibreRestrict R K f _ (NeronModelInfra.schemeHomOverComp dd (j c))).1 ≫ e.1 = _

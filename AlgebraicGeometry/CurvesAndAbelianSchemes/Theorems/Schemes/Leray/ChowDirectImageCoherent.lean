@@ -1,11 +1,7 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.StandardCover
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.LerayDoubleComplex
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechFiniteness.StructureSheafProjective
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.BaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.BaseChangePreimageBasicOpen
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.LerayBicomplex
 section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_Leray_isCoherent_relHPresheaf_chow
 attribute [-instance] ProjSpaceCech.GradedModule.H.module ProjSpaceCech.GradedModule.H.addCommGroup ProjSpaceCech.GradedModule.sec.instAdd ProjSpaceCech.GradedModule.sec.instNeg ProjSpaceCech.GradedModule.addCommGroup₂ ProjSpaceCech.GradedModule.Frac.setoid ProjSpaceCech.GradedModule.modR ProjSpaceCech.GradedModule.sec.instModule ProjSpaceCech.GradedModule.sec.instAddCommGroup ProjSpaceCech.GradedModule.sec.instZero ProjSpaceCech.GradedModule.Presentation.fJ ProjSpaceCech.GradedModule.sec.instSMul ProjSpaceCech.Twist.H.module ProjSpaceCech.Idx.instFintype ProjSpaceCech.Twist.H.addCommGroup ProjSpaceCech.Idx.instDecidableEq ProjSpaceCech.Twist.Mon.instDecidableEq ProjSpaceCech.Twist.cochain.instAddCommGroup ProjSpaceCech.Twist.cochain.instModule
@@ -58,7 +54,7 @@ theorem specMap_algebraMap_eq_fromSpec_comp {X : Scheme.{u}} (f : X ⟶ Spec (Co
     {U : X.Opens} (hU : IsAffineOpen U) :
     letI := Scheme.TwoAffineOpenCover.algebraOfHom f U
     Spec.map (CommRingCat.ofHom (algebraMap R Γ(X, U))) = hU.fromSpec ≫ f := by
-  letI := Scheme.TwoAffineOpenCover.algebraOfHom f U
+  let := Scheme.TwoAffineOpenCover.algebraOfHom f U
   have halg : CommRingCat.ofHom (algebraMap R Γ(X, U))
       = (Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫ f.appLE ⊤ U (le_top : U ≤ f ⁻¹ᵁ ⊤) := rfl
   rw [halg, Spec.map_comp, ← Scheme.isoSpec_Spec_inv, ← IsAffineOpen.fromSpec_top,
@@ -67,10 +63,10 @@ theorem specMap_algebraMap_eq_fromSpec_comp {X : Scheme.{u}} (f : X ⟶ Spec (Co
 
 theorem isNoeth_of_proper [IsNoetherianRing R] {V : Scheme.{u}}
     (π : V ⟶ Spec (CommRingCat.of R)) [IsProper π] : IsNoetherian V := by
-  haveI : LocallyOfFiniteType π := inferInstance
-  haveI : IsLocallyNoetherian (Spec (CommRingCat.of R)) := inferInstance
-  haveI : IsLocallyNoetherian V := LocallyOfFiniteType.isLocallyNoetherian π
-  haveI : CompactSpace V := QuasiCompact.compactSpace_of_compactSpace π
+  have : LocallyOfFiniteType π := inferInstance
+  have : IsLocallyNoetherian (Spec (CommRingCat.of R)) := inferInstance
+  have : IsLocallyNoetherian V := LocallyOfFiniteType.isLocallyNoetherian π
+  have : CompactSpace V := QuasiCompact.compactSpace_of_compactSpace π
   exact {}
 
 end Local
@@ -82,9 +78,9 @@ variable (πZ : Z ⟶ Spec (CommRingCat.of R)) (D : ChowDatumProj πZ)
 
 theorem isClosedImmersion_pullback_lift_of_isSeparated [IsSeparated πZ] :
     IsClosedImmersion (Limits.pullback.lift D.ιN D.p D.hoverN) := by
-  haveI : IsSeparated (Limits.pullback.fst (ProjSpace.π R D.Nd) πZ) :=
+  have : IsSeparated (Limits.pullback.fst (ProjSpace.π R D.Nd) πZ) :=
     MorphismProperty.pullback_fst _ _ inferInstance
-  haveI : IsClosedImmersion (Limits.pullback.lift D.ιN D.p D.hoverN
+  have : IsClosedImmersion (Limits.pullback.lift D.ιN D.p D.hoverN
       ≫ Limits.pullback.fst (ProjSpace.π R D.Nd) πZ) := by
     rw [Limits.pullback.lift_fst]; exact D.hιN_closed
   exact IsClosedImmersion.of_comp _ (Limits.pullback.fst (ProjSpace.π R D.Nd) πZ)
@@ -95,12 +91,12 @@ theorem finite_relHPresheaf_obj_chow [IsNoetherianRing R] [IsProper πZ]
     {W : Z.Opens} (hW : IsAffineOpen W) (b : ℕ) :
     Module.Finite Γ(Z, W) ((relHPresheaf D.p πZ
       (ProjSpace.stdCoverPullback D.ιN) b).obj W) := by
-  haveI : IsSeparated (D.p ≫ πZ) := inferInstance
-  haveI := isClosedImmersion_pullback_lift_of_isSeparated πZ D
+  have : IsSeparated (D.p ≫ πZ) := inferInstance
+  have := isClosedImmersion_pullback_lift_of_isSeparated πZ D
 
-  letI : Algebra R Γ(Z, W) := Scheme.TwoAffineOpenCover.algebraOfHom πZ W
-  haveI : IsNoetherian Z := isNoeth_of_proper πZ
-  haveI hNoeth : IsNoetherianRing Γ(Z, W) := IsLocallyNoetherian.component_noetherian ⟨W, hW⟩
+  let : Algebra R Γ(Z, W) := Scheme.TwoAffineOpenCover.algebraOfHom πZ W
+  have : IsNoetherian Z := isNoeth_of_proper πZ
+  have hNoeth : IsNoetherianRing Γ(Z, W) := IsLocallyNoetherian.component_noetherian ⟨W, hW⟩
   set K' := ProjSpace.stdCoverPullback D.ιN
   set pW : D.V'.Opens := (Opens.map D.p.base).obj W
 
@@ -121,13 +117,13 @@ theorem finite_relHPresheaf_obj_chow [IsNoetherianRing R] [IsProper πZ]
   have hιW_fst := (ProjSpace.isPullback_map R Γ(Z, W) D.Nd).lift_fst _ _ hsq
   have hιW_snd := (ProjSpace.isPullback_map R Γ(Z, W) D.Nd).lift_snd _ _ hsq
 
-  haveI hιW_cl : IsClosedImmersion ιW := by
+  have hιW_cl : IsClosedImmersion ιW := by
 
-    haveI : IsProper (ιW ≫ ProjSpace.π Γ(Z, W) D.Nd) := hιW_snd ▸ inferInstance
-    haveI hprop : IsProper ιW := IsProper.of_comp ιW (ProjSpace.π Γ(Z, W) D.Nd)
+    have : IsProper (ιW ≫ ProjSpace.π Γ(Z, W) D.Nd) := hιW_snd ▸ inferInstance
+    have hprop : IsProper ιW := IsProper.of_comp ιW (ProjSpace.π Γ(Z, W) D.Nd)
 
-    haveI : Mono (pW.ι ≫ D.ιN) := mono_comp _ _
-    haveI hmono : Mono ιW := mono_of_mono_fac hιW_fst
+    have : Mono (pW.ι ≫ D.ιN) := mono_comp _ _
+    have hmono : Mono ιW := mono_of_mono_fac hιW_fst
 
     exact (IsClosedImmersion.iff_isProper_and_mono ιW).mpr ⟨hprop, hmono⟩
 
@@ -149,7 +145,7 @@ theorem finite_relHPresheaf_obj_chow [IsNoetherianRing R] [IsProper πZ]
         (iInf_congr fun j => comp_eq_chart (τ.1 j)).trans (map_iInf_fin pW.ι _).symm,
       Scheme.Hom.image_preimage_eq_opensRange_inf, Scheme.Opens.opensRange_ι, inf_comm]
 
-  letI instMR : ∀ O : (pW : Scheme.{u}).Opens, Module Γ(Z, W) Γ((pW : Scheme.{u}), O) :=
+  let instMR : ∀ O : (pW : Scheme.{u}).Opens, Module Γ(Z, W) Γ((pW : Scheme.{u}), O) :=
     fun O => (OModulePresheaf.unit (ιW ≫ ProjSpace.π Γ(Z, W) D.Nd)).module O
 
   have hact : ∀ (O : (pW : Scheme.{u}).Opens),
@@ -227,10 +223,10 @@ theorem finite_relHPresheaf_obj_chow [IsNoetherianRing R] [IsProper πZ]
       congrArg Submodule.Quotient.mk (Subtype.ext ((φC q).apply_symm_apply y.1))⟩
 
   rcases b with _ | b'
-  · haveI := hiva.1; exact Module.Finite.of_surjective (Φker 0) (hΦsurj 0)
+  · have := hiva.1; exact Module.Finite.of_surjective (Φker 0) (hΦsurj 0)
   ·
 
-    haveI := hiva.2 b'
+    have := hiva.2 b'
     exact Module.Finite.of_surjective
       (((LinearMap.range ((OModulePresheaf.unit (ιW ≫ ProjSpace.π Γ(Z, W) D.Nd)).d
           (ProjSpace.stdCoverPullback ιW) b')).comap

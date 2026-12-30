@@ -1,26 +1,10 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.MonoidalLocalization
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.TensorPower
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.ProjPresentation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.EulerCharacteristic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.OfModules
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionsTensorBasic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Basic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.TwistingSheaf
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.TensorSectionsMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.ZeroCocyclesGlobalSections
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechFiniteness.LocallyTrivial
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.TensorMonoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.StandardCover
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.EulerCharacteristic.TensorPowerPolynomialMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.SerreVanishing
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjPresentation.TensorPowerTwist
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.IndependenceOfCover
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.EquivOfIso
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CoherentSheaves.LocallyTrivialCoherent
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CoherentSheaves.LocallyTrivialQuasicoherent
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_ProjPresentation_exists_forall_mul_pow_le_cechFinrank_zero_tensorPow_monoidalV2
 attribute [-instance] AlgebraicGeometry.OModulePresheaf.instSubsingletonObjZero AlgebraicGeometry.OModulePresheaf.Leray.relAltC_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltCechDifferential_modΓ AlgebraicGeometry.OModulePresheaf.Leray.relAltC_modΓ AlgebraicGeometry.OModulePresheaf.Leray.biC_abGrp AlgebraicGeometry.OModulePresheaf.Leray.relAltH_modΓ AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltCechDifferential_smul AlgebraicGeometry.OModulePresheaf.Leray.relAltH_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.relAltH_smul AlgebraicGeometry.OModulePresheaf.Leray.biC_module AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instDecidableEqIdx AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintype AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instLinearOrder AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintypeIdx DoubleComplex.instModuleE₂I DoubleComplex.Bounded.modR DoubleComplex.instModuleE₂II DoubleComplex.instAddCommGroupE₂II DoubleComplex.Bounded.abGrp DoubleComplex.instAddCommGroupE₂I PresheafOfModules.PullbackMonoidal.pullback_monoidal PresheafOfModules.PullbackMonoidal.isIso_δ PresheafOfModules.pushforward_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_η PresheafOfModules.free_monoidal PresheafOfModules.restrictScalars_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_pullback_oplax_tensorator PresheafOfModules.pullback_oplaxMonoidal PresheafOfModules.PullbackMonoidal.instPreservesColimitsOfSizeCompOppositeCommRingCatRingCatForget₂RingHomCarrierCarrierPb PresheafOfModules.pullback_monoidal' AlgebraicGeometry.Scheme.Modules.preservesBinaryProducts_opensMap AlgebraicGeometry.Scheme.Modules.pullback_monoidal AlgebraicGeometry.Scheme.Modules.sheafify_isLocalization' AlgebraicGeometry.Scheme.Modules.preservesTerminal_opensMap AlgebraicGeometry.Scheme.Modules.pullback₀_monoidal AlgebraicGeometry.Scheme.Modules.preservesFiniteProducts_opensMap AlgebraicGeometry.Scheme.Modules.instLiftingPresheafOfModulesSheafifyPresheafWOpensCarrierCarrierCommRingCatGrothendieckTopologyObjFunctorOppositeIsSheafSheafCompPullback₀Pullback
@@ -158,7 +142,7 @@ theorem exists_algebraicIndependent_aeval (ψ : R →ₐ[k] A) (hψ : ψ.toRingH
   classical
   set B : Subalgebra k A := ψ.range with hB
 
-  haveI : Algebra.IsIntegral B A := by
+  have : Algebra.IsIntegral B A := by
     refine ⟨fun a => ?_⟩
     have hint : ψ.toRingHom.IsIntegral := RingHom.IsIntegral.of_finite hψ
     obtain ⟨p, hp, hpa⟩ := hint a
@@ -175,11 +159,11 @@ theorem exists_algebraicIndependent_aeval (ψ : R →ₐ[k] A) (hψ : ψ.toRingH
   have hc : StrictMono c := by
     intro q q' hqq'
     change (c q).asIdeal < (c q').asIdeal
-    exact Ideal.IsIntegral.comap_lt_comap hqq'
+    exact Ideal.IsIntegral.under_lt_under hqq'
   let l' : LTSeries (PrimeSpectrum B) := l.map c hc
   have hl' : l'.length = d := hl
 
-  haveI : Nontrivial (B ⧸ l'.last.asIdeal) := Ideal.Quotient.nontrivial_iff.mpr l'.last.2.ne_top
+  have : Nontrivial (B ⧸ l'.last.asIdeal) := Ideal.Quotient.nontrivial_iff.mpr l'.last.2.ne_top
   have hinj : Function.Injective (algebraMap k (B ⧸ l'.last.asIdeal)) := (algebraMap k _).injective
   obtain ⟨y, hy⟩ := exists_algebraicIndependent_of_ltSeries l' hinj
   refine ⟨fun t => (y (Fin.cast hl'.symm t) : A), ?_, fun t => ?_⟩
@@ -406,9 +390,9 @@ theorem π_appLE_eq (i : Fin (N + 1)) :
     rw [← Iso.inv_comp_eq] at h3
     rw [← Category.assoc, ← h3, Category.assoc, ← Scheme.Hom.comp_appTop, e.inv_hom_id,
       Scheme.Hom.id_appTop, Category.comp_id]
-  haveI : IsIso e.inv.appTop := by
+  have : IsIso e.inv.appTop := by
     change IsIso (e.inv.app ⊤); infer_instance
-  haveI : IsIso ((e.inv ≫ (DD k N i).ι).appLE (DD k N i) ⊤ hpre) := by
+  have : IsIso ((e.inv ≫ (DD k N i).ι).appLE (DD k N i) ⊤ hpre) := by
     rw [hιapp]; infer_instance
   rw [← cancel_mono ((e.inv ≫ (DD k N i).ι).appLE (DD k N i) ⊤ hpre), Category.assoc, key, Category.assoc, key2]
 
@@ -426,8 +410,6 @@ theorem algebraMap_chart_eq (f : X ⟶ Spec (.of k)) (hφ : φ ≫ ProjSpace.π 
   first
     | simpa using h2
     | (have h' := h2; simp at h' ⊢; exact h')
-    | (have h' := h2; simp at h'; exact h')
-    | exact h2
 
 def chartAlgHom (f : X ⟶ Spec (.of k)) (hφ : φ ≫ ProjSpace.π k N = f) (i : Fin (N + 1)) :
     letI := Scheme.TwoAffineOpenCover.algebraOfHom f (ProjSpace.pullbackChart φ i)
@@ -584,14 +566,14 @@ theorem finrank_wordSpan_le (𝔓 : 𝓛.ProjPresentation f N) [IsFinite 𝔓.to
     letI := Scheme.TwoAffineOpenCover.algebraOfHom f (chart 𝔓 i)
     Module.finrank k (wordSpan (k := k) (uChart 𝔓 i) n) ≤
       Module.finrank k ((OModulePresheaf.ofModules f (𝓛.tensorPow n)).H0 𝒦) := by
-  letI alg := Scheme.TwoAffineOpenCover.algebraOfHom f (chart 𝔓 i)
-  haveI : IsProper f := by rw [← 𝔓.toProj_π]; infer_instance
+  let alg := Scheme.TwoAffineOpenCover.algebraOfHom f (chart 𝔓 i)
+  have : IsProper f := by rw [← 𝔓.toProj_π]; infer_instance
   set F := OModulePresheaf.ofModules f (𝓛.tensorPow n) with hF
-  haveI : Module.Finite k (F.H0 𝒦) := finite_H0 f _ 𝒦 (isInvertible_tensorPow h𝓛 n)
-  haveI : Module.Finite k (F.obj ⊤) := Module.Finite.of_injective (toH0 f _ 𝒦) (toH0_injective f _ 𝒦)
+  have : Module.Finite k (F.H0 𝒦) := finite_H0 f _ 𝒦 (isInvertible_tensorPow h𝓛 n)
+  have : Module.Finite k (F.obj ⊤) := Module.Finite.of_injective (toH0 f _ 𝒦) (toH0_injective f _ 𝒦)
 
   let ρ : F.obj ⊤ →ₗ[k] F.obj (chart 𝔓 i) := F.res le_top
-  haveI := F.isScalarTower (chart 𝔓 i)
+  have := F.isScalarTower (chart 𝔓 i)
   let fr : (Γ(X, chart 𝔓 i) : Type u) →ₗ[k] F.obj (chart 𝔓 i) :=
     { toFun := fun g => (show F.obj (chart 𝔓 i) from g • frameN 𝔓 i n)
       map_add' := fun g g' => add_smul g g' (frameN 𝔓 i n)
@@ -600,7 +582,7 @@ theorem finrank_wordSpan_le (𝔓 : 𝓛.ProjPresentation f N) [IsFinite 𝔓.to
         exact smul_assoc c g (show F.obj (chart 𝔓 i) from frameN 𝔓 i n) }
   have hfr : Function.Injective fr := smul_frameN_injective 𝔓 i n
   let V : Submodule k (F.obj ⊤) := Submodule.span k (Set.range fun w => (show F.obj ⊤ from tw 𝔓 n w))
-  haveI : Module.Finite k V := Module.Finite.span_of_finite k (Set.finite_range _)
+  have : Module.Finite k V := Module.Finite.span_of_finite k (Set.finite_range _)
   have hVρ : V.map ρ = (wordSpan (k := k) (uChart 𝔓 i) n).map fr := by
     have hfun : (⇑ρ ∘ fun w => (show F.obj ⊤ from tw 𝔓 n w)) = (⇑fr ∘ wordProd (uChart 𝔓 i) n) :=
       funext fun w => map_tw 𝔓 i n w
@@ -618,10 +600,10 @@ theorem main (d : ℕ) (hd : (d : WithBot ℕ∞) ≤ topologicalKrullDim X)
     (h𝓛 : Scheme.Modules.IsInvertible 𝓛) (𝔓 : 𝓛.ProjPresentation f N) (hfin : IsFinite 𝔓.toProj) :
     ∃ c : ℚ, 0 < c ∧ ∀ (n : ℕ) (𝒦 : X.OrderedAffineCover),
       c * (n : ℚ) ^ d ≤ ((OModulePresheaf.ofModules f (𝓛.tensorPow n)).cechFinrank 𝒦 0 : ℚ) := by
-  haveI := hfin
+  have := hfin
 
   obtain ⟨i, hi⟩ := exists_le_ringKrullDim_chart 𝔓.toProj d hd
-  letI alg := Scheme.TwoAffineOpenCover.algebraOfHom f (chart 𝔓 i)
+  let alg := Scheme.TwoAffineOpenCover.algebraOfHom f (chart 𝔓 i)
 
   obtain ⟨z, hz, hP⟩ := exists_algebraicIndependent_aeval (chartAlgHom 𝔓.toProj f 𝔓.toProj_π i)
     (chartMap_finite 𝔓.toProj i) (ProjSpace.ratio k N i) (ProjSpace.adjoin_range_ratio k N i) d hi
@@ -789,7 +771,7 @@ theorem supportedIn_top (M : X.Modules) : (OModulePresheaf.ofModules f M).Suppor
   intro V hV
   have hV' : ((V : X.Opens) : Set X) = ∅ := by simpa using hV
   have hbot : (V : X.Opens) = ⊥ := TopologicalSpace.Opens.ext (by simpa using hV')
-  haveI : Subsingleton Γ(X, (V : X.Opens)) := by rw [hbot]; infer_instance
+  have : Subsingleton Γ(X, (V : X.Opens)) := by rw [hbot]; infer_instance
   exact Module.subsingleton Γ(X, (V : X.Opens)) _
 
 theorem isInvertible_tensorPow {𝓛 : X.Modules} (h𝓛 : Scheme.Modules.IsInvertible 𝓛) :
@@ -855,7 +837,7 @@ theorem exists_forall_subsingleton_HSucc_std (𝓛 : X.Modules) {N : ℕ} (𝔓 
       Subsingleton ((OModulePresheaf.ofModules f (𝓛.tensorPow m)).HSucc (ProjSpace.stdCoverPullback 𝔓.toProj) i) := by
   obtain ⟨m₀, hm₀⟩ := ProjSpace.exists_forall_subsingleton_HSucc_twist 𝔓.toProj f 𝔓.toProj_π
   refine ⟨m₀, fun m hm i => ?_⟩
-  haveI := hm₀ m hm i
+  have := hm₀ m hm i
   obtain ⟨e, -, hnat, hbij⟩ := Scheme.Modules.ProjPresentation.exists_linearMap_sections_tensorPow_twistObj_monoidalV2 𝔓 m
   refine subsingleton_HSucc_of_bijective (OModulePresheaf.ofModules f (𝓛.tensorPow m))
     (ProjSpace.twist f 𝔓.toProj m) (ProjSpace.stdCoverPullback 𝔓.toProj)
@@ -867,10 +849,10 @@ theorem exists_forall_subsingleton_HSucc [IsIntegral X] (𝓛 : X.Modules) (h�
     {N : ℕ} (𝔓 : 𝓛.ProjPresentation f N) [IsFinite 𝔓.toProj] (𝒦 : X.OrderedAffineCover) :
     ∃ m₀ : ℕ, ∀ m : ℕ, m₀ ≤ m → ∀ i : ℕ,
       Subsingleton ((OModulePresheaf.ofModules f (𝓛.tensorPow m)).HSucc 𝒦 i) := by
-  haveI : IsProper f := isProper f 𝔓
+  have : IsProper f := isProper f 𝔓
   obtain ⟨m₀, hm₀⟩ := exists_forall_subsingleton_HSucc_std f 𝓛 𝔓
   refine ⟨m₀, fun m hm i => ?_⟩
-  haveI := hm₀ m hm i
+  have := hm₀ m hm i
   obtain ⟨-, hS⟩ := OModulePresheaf.nonempty_cechEquiv_ofModules_of_isQuasicoherent_of_isSeparated f (𝓛.tensorPow m)
     (OModulePresheaf.isQuasicoherent_ofModules_of_locallyTrivial f _ (isInvertible_tensorPow h𝓛 m).1)
     𝒦 (ProjSpace.stdCoverPullback 𝔓.toProj)
@@ -886,7 +868,7 @@ theorem exists_forall_eulerChar_eq_cechFinrank_zero [IsIntegral X] (𝓛 : X.Mod
   obtain ⟨m₀, hm₀⟩ := exists_forall_subsingleton_HSucc f 𝓛 h𝓛 𝔓 𝒦
   refine ⟨m₀, fun m hm => ?_⟩
   have hvan : ∀ i, (OModulePresheaf.ofModules f (𝓛.tensorPow m)).cechFinrank 𝒦 (i + 1) = 0 := fun i => by
-    haveI := hm₀ m hm i
+    have := hm₀ m hm i
     rw [OModulePresheaf.cechFinrank_succ]
     exact Module.finrank_zero_of_subsingleton
   rw [OModulePresheaf.eulerChar_def]
@@ -909,7 +891,7 @@ theorem main [IsIntegral X] (d : ℕ) (hd : topologicalKrullDim X = d)
     [hfin : IsFinite 𝔓.toProj] (𝒦 : X.OrderedAffineCover) :
     ∃ q : Polynomial ℚ, 0 < q.coeff d ∧
       ∀ m : ℕ, ((OModulePresheaf.ofModules f (𝓛.tensorPow m)).eulerChar 𝒦 : ℚ) = q.eval (m : ℚ) := by
-  haveI : IsProper f := isProper f 𝔓
+  have : IsProper f := isProper f 𝔓
 
   have hunit := Scheme.Modules.isInvertible_unit X
   obtain ⟨q, hqdeg, hq⟩ :=
@@ -942,7 +924,7 @@ theorem solution
     ∃ q : Polynomial ℚ, 0 < q.coeff d ∧
       ∀ m : ℕ, ((OModulePresheaf.ofModules f (𝓛.tensorPow m)).eulerChar 𝒦 : ℚ) = q.eval (m : ℚ) := by
   obtain ⟨N, 𝔓, hfin⟩ := hfs
-  haveI := hfin
+  have := hfin
   exact EulerCharPolynomialPositive.main f d hd 𝓛 h𝓛 𝔓 𝒦
 end
 end S_AlgebraicGeometry_Scheme_Modules_FiniteBySections_exists_polynomial_coeff_pos_forall_eulerChar_tensorPow_eq_monoidalV2

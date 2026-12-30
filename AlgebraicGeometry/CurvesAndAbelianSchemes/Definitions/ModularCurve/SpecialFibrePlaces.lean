@@ -1,8 +1,5 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModularCurve.QAdicPlaceReduction
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModularCurve.FrobeniusGeometricSpecialFibre
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModularCurve.ModuliSpecialization
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.PlaceEvaluation
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.PlaceEvaluation.Congruence
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.PlaceEvaluation.NonzeroOfOrderZero
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.PlaceEvaluation.Constants
@@ -294,7 +291,7 @@ theorem frobeniusGeomLevel_jGeomGen_sub_pow (a : K) :
     frobeniusGeomLevel K N data hKr
         (jGeomGen K N - algebraMap K (modularFunctionFieldC K N) (a ^ ℓ))
       = (jGeomGen K N - algebraMap K (modularFunctionFieldC K N) a) ^ ℓ := by
-  haveI : CharP (LaurentSeries K) ℓ := charP_laurentSeries K
+  have : CharP (LaurentSeries K) ℓ := charP_laurentSeries K
   have hj : frobeniusGeomLevel K N data hKr (jGeomGen K N) = jGeomGen K N ^ ℓ :=
     frobeniusGeomLevel_jExpansionOverField K N data hKr
   rw [map_sub, AlgHom.commutes, hj, map_pow]
@@ -306,7 +303,7 @@ theorem frobeniusGeomLevel_jNGeomGen_sub_pow (b : K) :
     frobeniusGeomLevel K N data hKr
         (jNGeomGen K N - algebraMap K (modularFunctionFieldC K N) (b ^ ℓ))
       = (jNGeomGen K N - algebraMap K (modularFunctionFieldC K N) b) ^ ℓ := by
-  haveI : CharP (LaurentSeries K) ℓ := charP_laurentSeries K
+  have : CharP (LaurentSeries K) ℓ := charP_laurentSeries K
   have hj : frobeniusGeomLevel K N data hKr (jNGeomGen K N) = jNGeomGen K N ^ ℓ :=
     frobeniusGeomLevel_jExpansionPowOverField K N data hKr
   rw [map_sub, AlgHom.commutes, hj, map_pow]

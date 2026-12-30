@@ -1,8 +1,5 @@
 import Mathlib.RingTheory.DedekindDomain.IntegralClosure
-import ForMathlib.Compatibility.Declarations
 import Mathlib.RingTheory.Ideal.GoingUp
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.DivisorClassGroup
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 import Mathlib.RingTheory.Algebraic.Basic
 import Mathlib.FieldTheory.RatFunc.Degree
@@ -30,15 +27,15 @@ theorem rowMain (v : Place K F) :
   classical
 
   let A : Type _ := v.toValuationSubring
-  letI : Algebra A F' := ((algebraMap F F').comp (algebraMap A F)).toAlgebra
-  haveI : IsScalarTower A F F' := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  let : Algebra A F' := ((algebraMap F F').comp (algebraMap A F)).toAlgebra
+  have : IsScalarTower A F F' := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
 
   let C : Type _ := integralClosure A F'
-  haveI : IsDedekindDomain C := integralClosure.isDedekindDomain A F F'
-  haveI : IsFractionRing C F' := integralClosure.isFractionRing_of_finite_extension F F'
-  letI : Algebra K C := ((algebraMap A C).comp (algebraMap K A)).toAlgebra
+  have : IsDedekindDomain C := integralClosure.isDedekindDomain A F F'
+  have : IsFractionRing C F' := integralClosure.isFractionRing_of_finite_extension F F'
+  let : Algebra K C := ((algebraMap A C).comp (algebraMap K A)).toAlgebra
   have hAC : ∀ a : A, algebraMap C F' (algebraMap A C a) = algebraMap F F' (a : F) := fun a => rfl
-  haveI : IsScalarTower K C F' := IsScalarTower.of_algebraMap_eq (fun a => by
+  have : IsScalarTower K C F' := IsScalarTower.of_algebraMap_eq (fun a => by
     show algebraMap K F' a = algebraMap C F' (algebraMap A C (algebraMap K A a))
     rw [hAC, Place.coe_algebraMap, ← IsScalarTower.algebraMap_apply])
 
@@ -274,13 +271,13 @@ theorem solution {K F : Type*} [Field K] [CharZero K] [Field F] [Algebra K F] (x
   have hψX : ψ RatFunc.X = x := by
     rw [hψ_def, RatFunc.liftAlgHom_apply, RatFunc.num_X, RatFunc.denom_X, Polynomial.aeval_X,
       map_one, div_one]
-  letI : Algebra (RatFunc K) F := ψ.toRingHom.toAlgebra
-  haveI : IsScalarTower K (RatFunc K) F :=
+  let : Algebra (RatFunc K) F := ψ.toRingHom.toAlgebra
+  have : IsScalarTower K (RatFunc K) F :=
     IsScalarTower.of_algebraMap_eq fun c => (ψ.commutes c).symm
 
   have le_preimage_slice_box : IntermediateField.adjoin K ({x} : Set F) ≤ ψ.fieldRange :=
     IntermediateField.adjoin_le_iff.mpr (Set.singleton_subset_iff.mpr ⟨RatFunc.X, hψX⟩)
-  haveI : Module.Finite (RatFunc K) F := by
+  have : Module.Finite (RatFunc K) F := by
     obtain ⟨s, hs⟩ := Module.finite_def.mp
       (inferInstance : Module.Finite (IntermediateField.adjoin K ({x} : Set F)) F)
     refine Module.finite_def.mpr ⟨s, ?_⟩
@@ -301,10 +298,10 @@ theorem solution {K F : Type*} [Field K] [CharZero K] [Field F] [Algebra K F] (x
       rw [hsm]
       exact Submodule.smul_mem _ r hg
 
-  haveI : CharZero (RatFunc K) :=
+  have : CharZero (RatFunc K) :=
     charZero_of_injective_algebraMap (algebraMap K (RatFunc K)).injective
-  haveI : Algebra.IsAlgebraic (RatFunc K) F := Algebra.IsAlgebraic.of_finite (RatFunc K) F
-  haveI : Algebra.IsSeparable (RatFunc K) F := Algebra.IsAlgebraic.isSeparable_of_perfectField
+  have : Algebra.IsAlgebraic (RatFunc K) F := Algebra.IsAlgebraic.of_finite (RatFunc K) F
+  have : Algebra.IsSeparable (RatFunc K) F := Algebra.IsAlgebraic.isSeparable_of_perfectField
 
   obtain ⟨vinf, hvinf⟩ :=
     AlgebraicCurve.RationalFunctionField.exists_forall_ne_ofHeightOneSpectrum (K := K)

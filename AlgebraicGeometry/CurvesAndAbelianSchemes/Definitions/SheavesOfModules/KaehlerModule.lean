@@ -1,5 +1,3 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.PresheafExteriorPower
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.Determinant
 
 set_option autoImplicit false
@@ -66,9 +64,9 @@ theorem kaehlerPresheaf_nontrivial_polynomial (A : Type u) [CommRing A] [Nontriv
     Spec.map (CommRingCat.ofHom (algebraMap A (Polynomial A))) with hf
 
   let Γ' : Type u := Γ(Spec (CommRingCat.of (Polynomial A)), ⊤)
-  letI algA : Algebra A Γ' := f.sectionsAlgebra ⊤
+  let algA : Algebra A Γ' := f.sectionsAlgebra ⊤
   let e : Γ' ≃+* Polynomial A := (Scheme.ΓSpecIso (CommRingCat.of (Polynomial A))).commRingCatIsoToRingEquiv
-  letI : Algebra Γ' (Polynomial A) := e.toRingHom.toAlgebra
+  let : Algebra Γ' (Polynomial A) := e.toRingHom.toAlgebra
 
   have hcomp : (algebraMap Γ' (Polynomial A)).comp (algebraMap A Γ') = algebraMap A (Polynomial A) := by
     refine RingHom.ext fun a => ?_
@@ -85,10 +83,10 @@ theorem kaehlerPresheaf_nontrivial_polynomial (A : Type u) [CommRing A] [Nontriv
     change algebraMap A (Polynomial A) (((Scheme.ΓSpecIso (CommRingCat.of A)).inv ≫
       (Scheme.ΓSpecIso (CommRingCat.of A)).hom).hom a) = _
     rw [Iso.inv_hom_id]; rfl
-  haveI : IsScalarTower A Γ' (Polynomial A) := IsScalarTower.of_algebraMap_eq' hcomp.symm
+  have : IsScalarTower A Γ' (Polynomial A) := IsScalarTower.of_algebraMap_eq' hcomp.symm
   have hsurj : Function.Surjective (KaehlerDifferential.map A A Γ' (Polynomial A)) :=
     KaehlerDifferential.map_surjective_of_surjective A A (h := e.surjective)
-  haveI : Nontrivial (Ω[Polynomial A⁄A]) :=
+  have : Nontrivial (Ω[Polynomial A⁄A]) :=
     (KaehlerDifferential.polynomialEquiv A).toEquiv.nontrivial
   exact hsurj.nontrivial
 

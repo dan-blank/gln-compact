@@ -24,8 +24,8 @@ theorem solution
     obtain ⟨a, s, hs, rfl⟩ : ∃ (a s : R) (_ : s ∈ v.asIdeal.primeCompl), k = algebraMap R K a * (algebraMap R K s)⁻¹ := hkmem
     have hs' : s ∉ v.asIdeal := hs
 
-    haveI := v.isMaximal
-    letI := Ideal.Quotient.field v.asIdeal
+    have := v.isMaximal
+    let := Ideal.Quotient.field v.asIdeal
     obtain ⟨t, ht⟩ : ∃ t : R, s * t - 1 ∈ v.asIdeal := by
       have hs0 : (Ideal.Quotient.mk v.asIdeal s) ≠ 0 := by
         rwa [ne_eq, Ideal.Quotient.eq_zero_iff_mem]
@@ -63,7 +63,7 @@ theorem solution
       refine ⟨1, fun z hz => ?_⟩
       have hz' : Valued.v (z - y) < 1 := by
         have h := hz
-        simp only [Set.mem_setOf_eq, Units.val_one] at h
+        simp only [Set.mem_ofPred_eq, Units.val_one] at h
         exact (Valuation.restrict_lt_one_iff Valued.v).1 h
       show Valued.v (z - x) < 1
       calc Valued.v (z - x) = Valued.v (z - y + (y - x)) := by rw [sub_add_sub_cancel]
@@ -103,7 +103,7 @@ theorem solution
       _ ≤ max (Valued.v (algebraMap K (v.adicCompletion K) (algebraMap R K r) - algebraMap K (v.adicCompletion K) k))
             (Valued.v (algebraMap K (v.adicCompletion K) k - x)) := Valuation.map_add _ _ _
       _ < 1 := max_lt hrk hk'
-  haveI : Finite (R ⧸ v.asIdeal) := inferInstance
+  have : Finite (R ⧸ v.asIdeal) := inferInstance
 
   have hker : ∀ r ∈ v.asIdeal, ψ r = 0 := by
     intro r hr

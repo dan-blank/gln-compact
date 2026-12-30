@@ -1,9 +1,7 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SheavesOfModules.OpenImmersionUnit
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.GeneratorPullback
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModulePullback.AdjunctionUnitComposition
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_exists_frame_of_frame_pullback
 
@@ -129,7 +127,7 @@ theorem IsFrame.of_openImmersion {Y : Scheme.{u}} (j : Y ⟶ X) [IsOpenImmersion
     IsFrame M m (j ''ᵁ U') := by
   intro V hV
   have hVr : V ≤ j.opensRange := hV.trans (j.image_le_opensRange U')
-  haveI : IsIso (j.app V) := j.isIso_app V hVr
+  have : IsIso (j.app V) := j.isIso_app V hVr
   have ha : Function.Bijective (j.app V) := ConcreteCategory.bijective_of_isIso (j.app V)
   have hb : Function.Bijective (((Scheme.Modules.pullbackPushforwardAdjunction j).unit.app M).app V) :=
     Scheme.Modules.bijective_unit_app_of_le_opensRange j M V hVr
@@ -231,7 +229,7 @@ theorem main {X' : Scheme.{u}} (p : X' ⟶ X) (M : X.Modules) (hM : Scheme.Modul
     rfl
 
   obtain ⟨V, hzV, hV⟩ := exists_isFrame_smul_of_isUnit_germ hτ hf (z := pU z') (U := ⊤) trivial
-    (by simp [res_top] at h6 ⊢; exact h6)
+    (by simp at h6 ⊢; exact h6)
   rw [← hmU] at hV
 
   refine ⟨j ''ᵁ V, ?_, IsFrame.of_openImmersion j M m hV⟩

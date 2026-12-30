@@ -1,6 +1,5 @@
 import Mathlib.LinearAlgebra.Trace
 import Mathlib.RingTheory.Valuation.RamificationGroup
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.FreyCurve.TorsionGaloisIrreducibility
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.FreyCurve.Ramification
 
 noncomputable section

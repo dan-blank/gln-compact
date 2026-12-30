@@ -1,10 +1,8 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CommutativeAlgebra.CohenMacaulayOfDimension
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Depth.KrullAssociatedPrimeBound
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Depth.RegularElementQuotient
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Depth.QuotientRing
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.DimensionTheory.HeightQuotientPrincipal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_IsLocalRing_IsCohenMacaulayOfDim_ringKrullDim_quotient_add_height
 
@@ -27,7 +25,7 @@ theorem ringKrullDim_quotient_add_height_le {R : Type u} [CommRing R] (p : Ideal
       rfl
     rw [this]
   have h2 : p.height = Order.height P := PrimeSpectrum.height_eq_orderHeight P
-  haveI : Nonempty (PrimeSpectrum R) := ⟨P⟩
+  have : Nonempty (PrimeSpectrum R) := ⟨P⟩
   rw [h1, h2, ringKrullDim, Order.krullDim_eq_iSup_height_add_coheight_of_nonempty, ← WithBot.coe_add,
     WithBot.coe_le_coe, add_comm]
   exact le_iSup (fun a => Order.height a + Order.coheight a) P
@@ -71,7 +69,7 @@ theorem le_ringKrullDim_quotient_add (n : ℕ) :
 
     have hAss0 : ∀ q ∈ associatedPrimes R R, q.height = 0 := by
       intro q hq
-      haveI : q.IsPrime := hq.1
+      have : q.IsPrime := hq.1
       have h1 := Module.depth_le_ringKrullDim_quotient_of_mem_associatedPrimes R hq
       have h2 := ringKrullDim_quotient_add_height_le q
       rw [h.2] at h1
@@ -114,9 +112,9 @@ theorem le_ringKrullDim_quotient_add (n : ℕ) :
     set J : Ideal R := Ideal.span {x} with hJ
     have hJp : J ≤ p := by rw [hJ, Ideal.span_singleton_le_iff_mem]; exact hxp
     have hJtop : J ≠ ⊤ := fun hh => Ideal.IsPrime.ne_top ‹_› (top_le_iff.mp (hh ▸ hJp))
-    haveI : Nontrivial (R ⧸ J) :=
+    have : Nontrivial (R ⧸ J) :=
       ⟨⟨0, 1, fun h01 => hJtop (Ideal.Quotient.zero_eq_one_iff.mp h01)⟩⟩
-    haveI : IsLocalRing (R ⧸ J) := IsLocalRing.of_surjective' (Ideal.Quotient.mk J) Ideal.Quotient.mk_surjective
+    have : IsLocalRing (R ⧸ J) := IsLocalRing.of_surjective' (Ideal.Quotient.mk J) Ideal.Quotient.mk_surjective
 
     have hd : 1 ≤ d := by
       have := Ideal.height_le_ringKrullDim_of_isPrime (I := p)
@@ -153,7 +151,7 @@ theorem le_ringKrullDim_quotient_add (n : ℕ) :
       have := Ideal.height_map_quotientMk_span_singleton_add_one p hxp hxmin
       rw [hp] at this
       exact enat_eq_of_add_one_eq this
-    haveI : (p.map (Ideal.Quotient.mk J)).IsPrime :=
+    have : (p.map (Ideal.Quotient.mk J)).IsPrime :=
       Ideal.map_isPrime_of_surjective Ideal.Quotient.mk_surjective (by rw [Ideal.mk_ker]; exact hJp)
     have IH := ih h' (p.map (Ideal.Quotient.mk J)) hht
     rw [ringKrullDim_eq_of_ringEquiv (DoubleQuot.quotQuotEquivQuotOfLE hJp)] at IH

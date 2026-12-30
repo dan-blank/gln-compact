@@ -1,15 +1,6 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.KaehlerModule
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.Determinant
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionsTensor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.PresheafExteriorPower
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Differentials.KaehlerAffineSections
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SheavesOfModules.BasisFromAffineOpens
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackLocalSection
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModel.TopFormOrder
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.Pullback
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.IsoOfFrames
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Differentials.KaehlerLocalBasis
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Morphisms.AffinePreimagePushout
 section
@@ -29,8 +20,8 @@ theorem solution
     ∀ [IsScalarTower B Γ(X, W) Γ(X, W')] (b : Module.Basis ι Γ(X, W) (Ω[Γ(X, W)⁄B])),
       ∃ b' : Module.Basis ι Γ(X, W') (Ω[Γ(X, W')⁄B]),
         ∀ i, b' i = KaehlerDifferential.map B B Γ(X, W) Γ(X, W') (b i) := by
-  letI := gX.sectionsAlgebra W; letI := gX.sectionsAlgebra W'
-  letI : Algebra Γ(X, W) Γ(X, W') := (X.presheaf.map (homOfLE hle).op).hom.toAlgebra
+  let := gX.sectionsAlgebra W; let := gX.sectionsAlgebra W'
+  let : Algebra Γ(X, W) Γ(X, W') := (X.presheaf.map (homOfLE hle).op).hom.toAlgebra
   intro _inst b
 
   have hEt : RingHom.Etale (X.presheaf.map (homOfLE hle).op).hom := by
@@ -38,7 +29,7 @@ theorem solution
       ⟨W, hW⟩ ⟨W', hW'⟩ (by simpa using hle)
     simp [Scheme.Hom.appLE] at h
     exact h
-  haveI : Algebra.FormallyEtale Γ(X, W) Γ(X, W') := hEt.formallyEtale
+  have : Algebra.FormallyEtale Γ(X, W) Γ(X, W') := hEt.formallyEtale
   let e := KaehlerDifferential.tensorKaehlerEquivOfFormallyEtale B Γ(X, W) Γ(X, W')
   refine ⟨(Algebra.TensorProduct.basis Γ(X, W') b).map e, fun i => ?_⟩
   rw [Module.Basis.map_apply, Algebra.TensorProduct.basis_apply,
@@ -96,7 +87,7 @@ variable {A : Type*} [CommRing A] {M : Type*} [AddCommGroup M] [Module A M] {n :
 
 lemma exists_basis_exteriorPower_top (b : Module.Basis (Fin n) A M) :
     ∃ B : Module.Basis (Set.powersetCard (Fin n) n) A (⋀[A]^n M), ∀ s, B s = exteriorPower.ιMulti A n b := by
-  letI := uniquePowersetCardFin n
+  let := uniquePowersetCardFin n
   let φ : Fin n ↪o Fin n := ofFinEmbEquiv.symm (default : Set.powersetCard (Fin n) n)
   let σ : Equiv.Perm (Fin n) := Equiv.ofBijective φ (Finite.injective_iff_bijective.1 φ.injective)
   refine ⟨(b.reindex σ).exteriorPower n, fun s => ?_⟩
@@ -108,7 +99,7 @@ lemma exists_basis_exteriorPower_top (b : Module.Basis (Fin n) A M) :
 
 lemma exists_eq_smul_ιMulti (b : Module.Basis (Fin n) A M) (x : ⋀[A]^n M) :
     ∃ r : A, x = r • exteriorPower.ιMulti A n b := by
-  letI := uniquePowersetCardFin n
+  let := uniquePowersetCardFin n
   obtain ⟨B, hB⟩ := exists_basis_exteriorPower_top b
   refine ⟨B.repr x default, ?_⟩
   conv_lhs => rw [← B.sum_repr x]
@@ -116,7 +107,7 @@ lemma exists_eq_smul_ιMulti (b : Module.Basis (Fin n) A M) (x : ⋀[A]^n M) :
 
 lemma smul_ιMulti_injective (b : Module.Basis (Fin n) A M) :
     Function.Injective fun r : A => r • exteriorPower.ιMulti A n b := by
-  letI := uniquePowersetCardFin n
+  let := uniquePowersetCardFin n
   obtain ⟨B, hB⟩ := exists_basis_exteriorPower_top b
   intro r r' h
   have h' := congrArg (fun y => B.repr y default) h
@@ -406,7 +397,7 @@ theorem solution
           ∃ b : Module.Basis (Fin d) Γ(X, W) (Ω[Γ(X, W)⁄A]),
             ∀ i, b i = KaehlerDifferential.map A A Γ(X, U) Γ(X, W) (η i)) →
       Scheme.Modules.IsFrameOn (f.topToSections d U (exteriorPower.ιMulti Γ(X, U) d η)) U := by
-  letI algU := f.sectionsAlgebra U
+  let algU := f.sectionsAlgebra U
   intro η hη
   classical
 
@@ -417,9 +408,9 @@ theorem solution
       ∃ b : Module.Basis (Fin d) Γ(X, W) Γ(f.kaehler, W),
         ∀ i, b i = f.kaehler.presheaf.map (homOfLE hW).op (e i) := by
     intro W hW hWaff
-    letI algW : Algebra A Γ(X, W) := f.sectionsAlgebra W
-    letI algUW : Algebra Γ(X, U) Γ(X, W) := (X.presheaf.map (homOfLE hW).op).hom.toAlgebra
-    haveI : IsScalarTower A Γ(X, U) Γ(X, W) :=
+    let algW : Algebra A Γ(X, W) := f.sectionsAlgebra W
+    let algUW : Algebra Γ(X, U) Γ(X, W) := (X.presheaf.map (homOfLE hW).op).hom.toAlgebra
+    have : IsScalarTower A Γ(X, U) Γ(X, W) :=
       IsScalarTower.of_algebraMap_eq fun a => algebraMap_sections_eq f hW a
     obtain ⟨b, hb⟩ := hη W hW hWaff
     have hbij := AlgebraicGeometry.Scheme.Hom.kaehlerToSections_bijective_of_isAffineOpen f hWaff
@@ -490,8 +481,8 @@ theorem isScalarTower_sectionsAlgebra_map {A : Type u} [CommRing A] {X : Scheme.
     letI := f.sectionsAlgebra U; letI := f.sectionsAlgebra W
     letI : Algebra Γ(X, U) Γ(X, W) := (X.presheaf.map (homOfLE hW).op).hom.toAlgebra
     IsScalarTower A Γ(X, U) Γ(X, W) := by
-  letI := f.sectionsAlgebra U; letI := f.sectionsAlgebra W
-  letI : Algebra Γ(X, U) Γ(X, W) := (X.presheaf.map (homOfLE hW).op).hom.toAlgebra
+  let := f.sectionsAlgebra U; let := f.sectionsAlgebra W
+  let : Algebra Γ(X, U) Γ(X, W) := (X.presheaf.map (homOfLE hW).op).hom.toAlgebra
   refine IsScalarTower.of_algebraMap_eq fun a => ?_
   change ((Scheme.ΓSpecIso (CommRingCat.of A)).inv ≫ f.appLE ⊤ W le_top).hom a =
     (X.presheaf.map (homOfLE hW).op).hom (((Scheme.ΓSpecIso (CommRingCat.of A)).inv ≫ f.appLE ⊤ U le_top).hom a)
@@ -552,7 +543,7 @@ theorem solution
     obtain ⟨U₀, hyU₀, e, he⟩ :=
       AlgebraicGeometry.Scheme.Hom.exists_basis_kaehler_of_isAffineOpen_of_smoothOfRelativeDimension gY d (φ.base x)
     obtain ⟨U, hU, hyU, hUU₀⟩ := exists_affineOpen_le U₀ (φ.base x) hyU₀
-    letI algAU : Algebra A Γ(Y, U) := gY.sectionsAlgebra U
+    let algAU : Algebra A Γ(Y, U) := gY.sectionsAlgebra U
     obtain ⟨bU, hbU⟩ := he U hUU₀ hU
     have hbij : Function.Bijective (gY.kaehlerToSectionsₗ U) :=
       AlgebraicGeometry.Scheme.Hom.kaehlerToSections_bijective_of_isAffineOpen gY hU
@@ -566,11 +557,11 @@ theorem solution
     have hp := AlgebraicGeometry.Scheme.Modules.IsFrameOn.pullbackLocalSection φ hs
 
     obtain ⟨hW₀, hPO⟩ := AlgebraicGeometry.Scheme.Hom.isAffineOpen_preimage_and_isPushout_of_isPullback gY gX φ hφ U hU
-    letI algBW : Algebra B Γ(X, φ ⁻¹ᵁ U) := gX.sectionsAlgebra (φ ⁻¹ᵁ U)
-    letI algUW : Algebra Γ(Y, U) Γ(X, φ ⁻¹ᵁ U) := (φ.appLE U (φ ⁻¹ᵁ U) le_rfl).hom.toAlgebra
-    letI algAW : Algebra A Γ(X, φ ⁻¹ᵁ U) := ((algebraMap B Γ(X, φ ⁻¹ᵁ U)).comp (algebraMap A B)).toAlgebra
-    haveI : IsScalarTower A B Γ(X, φ ⁻¹ᵁ U) := IsScalarTower.of_algebraMap_eq fun _ => rfl
-    haveI : IsScalarTower A Γ(Y, U) Γ(X, φ ⁻¹ᵁ U) := by
+    let algBW : Algebra B Γ(X, φ ⁻¹ᵁ U) := gX.sectionsAlgebra (φ ⁻¹ᵁ U)
+    let algUW : Algebra Γ(Y, U) Γ(X, φ ⁻¹ᵁ U) := (φ.appLE U (φ ⁻¹ᵁ U) le_rfl).hom.toAlgebra
+    let algAW : Algebra A Γ(X, φ ⁻¹ᵁ U) := ((algebraMap B Γ(X, φ ⁻¹ᵁ U)).comp (algebraMap A B)).toAlgebra
+    have : IsScalarTower A B Γ(X, φ ⁻¹ᵁ U) := IsScalarTower.of_algebraMap_eq fun _ => rfl
+    have : IsScalarTower A Γ(Y, U) Γ(X, φ ⁻¹ᵁ U) := by
       refine IsScalarTower.of_algebraMap_eq fun a => ?_
       change (CommRingCat.ofHom (algebraMap A B) ≫ (Scheme.ΓSpecIso (CommRingCat.of B)).inv ≫
           gX.appLE ⊤ (φ ⁻¹ᵁ U) le_top).hom a =
@@ -580,7 +571,7 @@ theorem solution
         Scheme.Hom.comp_appLE, ← Category.assoc (CommRingCat.ofHom _), Scheme.ΓSpecIso_inv_naturality,
         Category.assoc]
       rfl
-    haveI : Algebra.IsPushout A B Γ(Y, U) Γ(X, φ ⁻¹ᵁ U) := hPO
+    have : Algebra.IsPushout A B Γ(Y, U) Γ(X, φ ⁻¹ᵁ U) := hPO
 
     let η₀' : Fin d → Ω[Γ(X, φ ⁻¹ᵁ U)⁄B] := fun i => KaehlerDifferential.map A B Γ(Y, U) Γ(X, φ ⁻¹ᵁ U) (η i)
     let η₀ : Module.Basis (Fin d) Γ(X, φ ⁻¹ᵁ U) (Ω[Γ(X, φ ⁻¹ᵁ U)⁄B]) :=

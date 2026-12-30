@@ -1,29 +1,10 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RiemannForm
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawTranslation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisedAbelianScheme
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationRosati
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationPicZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.TensorPower
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackMonoidalBasic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.ProjPresentation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.OrderedAffineCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.OfModules
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.EulerCharacteristic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.LineBundles.JacobianExistenceOfFiniteBySections
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PicZero.TranslateTensorDual
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.Polarisation.TheoremOfTheSquare
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.Torsion.JacobianPrimaryTorsionDense
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.RiemannForm.TranslationStabilizerClosed
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveEmbeddings.FinitePullback
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.Polarisation.PicZeroNoSections
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CoherentCohomology.EulerHilbertPolynomialMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.RelativeGroupLaw.JacobianTranslationMul
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.DualMonoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.PullbackDualMonoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.EquivOfIso
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.AbelianSchemes.JacobianGeometricallyIntegralOverField
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.AbelianSchemes.JacobianCommutativity
 section
 namespace FermatProofs.S_AlgebraicGeometry_RiemannForm_translation_eq_translate_toUnitPt_and_translate_eq_translation_ofUnitPt
@@ -119,13 +100,13 @@ theorem exists_σ_ne_zero {R : Type u} [CommRing R] {X : Scheme.{u}} {M : X.Modu
   have hbij := 𝔓.frame i V le_rfl
   have hres : M.presheaf.map (homOfLE (le_top : V ≤ ⊤)).op (𝔓.σ i) = 0 := by rw [h0, map_zero]
   have hsub : Subsingleton Γ(X, V) := ⟨fun a b => hbij.1 (by simp only [hres, smul_zero])⟩
-  haveI : Nontrivial Γ(X, V) := (X.presheaf.germ V x hxV).hom.domain_nontrivial
+  have : Nontrivial Γ(X, V) := (X.presheaf.germ V x hxV).hom.domain_nontrivial
   exact false_of_nontrivial_of_subsingleton Γ(X, V)
 
 theorem nonempty_orderedAffineCover (X : Scheme.{u}) [CompactSpace X] : Nonempty X.OrderedAffineCover := by
   classical
   let 𝒱 := X.affineCover.finiteSubcover
-  letI : LinearOrder 𝒱.I₀ := LinearOrder.lift' (Fintype.equivFin 𝒱.I₀) (Fintype.equivFin 𝒱.I₀).injective
+  let : LinearOrder 𝒱.I₀ := LinearOrder.lift' (Fintype.equivFin 𝒱.I₀) (Fintype.equivFin 𝒱.I₀).injective
   exact ⟨Scheme.OrderedAffineCover.mk (ι := 𝒱.I₀) (U := fun j => (𝒱.f j).opensRange)
     (isAffineOpen := fun j => isAffineOpen_opensRange (𝒱.f j)) (iSup_eq_top := 𝒱.iSup_opensRange)⟩
 
@@ -312,11 +293,11 @@ theorem solution
       ¬ Nonempty ((Scheme.Modules.pullback j).obj Q ≅ 𝟙_ Y.Modules) := by
   have hc : L.IsCommutative := hA.isCommutative L
   have hcY : LY.IsCommutative := hY.isCommutative LY
-  haveI : IsProper fY := hY.proper
-  haveI : CompactSpace ↥Y := QuasiCompact.compactSpace_of_compactSpace fY
-  haveI : Nonempty ↥Y := ⟨(LY.one (𝟙 _)).1.base (IsLocalRing.closedPoint k)⟩
-  haveI : GeometricallyIntegral fY := hY.geometricallyIntegral
-  haveI : IsIntegral Y := GeometricallyIntegral.isIntegral_of_subsingleton fY
+  have : IsProper fY := hY.proper
+  have : CompactSpace ↥Y := QuasiCompact.compactSpace_of_compactSpace fY
+  have : Nonempty ↥Y := ⟨(LY.one (𝟙 _)).1.base (IsLocalRing.closedPoint k)⟩
+  have : GeometricallyIntegral fY := hY.geometricallyIntegral
+  have : IsIntegral Y := GeometricallyIntegral.isIntegral_of_subsingleton fY
   by_contra H
   push Not at H
 
@@ -336,7 +317,7 @@ theorem solution
       rw [show ((3 : ℕ) : k) = ((2 : ℕ) : k) + 1 by push_cast; norm_num, h2, zero_add]
       exact one_ne_zero
     · exact ⟨2, Nat.prime_two, h2⟩
-  haveI : Fact ℓ.Prime := ⟨hℓp⟩
+  have : Fact ℓ.Prime := ⟨hℓp⟩
   obtain ⟨Z, hZ, hZiff⟩ := exists_isClosed_mem_iff_nonempty_pullback_translation_iso k fY LY hcY hY _ hNY
   have hstab : ∀ P : LY.AlgPoints hcY k, P ∈ stabSub fY LY hcY ((Scheme.Modules.pullback j).obj N) := by
     intro P
@@ -377,8 +358,8 @@ theorem solution
   have hqC : q = Polynomial.C (q.eval ((0 : ℕ) : ℚ)) := by
     apply Polynomial.eq_of_infinite_eval_eq
     have hinf : Set.Infinite (Set.range (fun m : ℕ => (m : ℚ))) := Set.infinite_range_of_injective Nat.cast_injective
-    exact hinf.mono (by rintro _ ⟨m, rfl⟩; simp only [Set.mem_setOf_eq, Polynomial.eval_C]; exact hconst m)
-  rw [hqC, Polynomial.coeff_C, if_neg (by omega)] at hq
+    exact hinf.mono (by rintro _ ⟨m, rfl⟩; simp only [Set.mem_ofPred_eq, Polynomial.eval_C]; exact hconst m)
+  rw [hqC, Polynomial.coeff_C, ite_eq_right (by omega)] at hq
   exact lt_irrefl _ hq
 end S_AlgebraicGeometry_Polarisation_exists_inPicZero_tensorPow_iso_unit_not_nonempty_pullback_iso_unit_of_isClosedImmersion
 end FermatProofs

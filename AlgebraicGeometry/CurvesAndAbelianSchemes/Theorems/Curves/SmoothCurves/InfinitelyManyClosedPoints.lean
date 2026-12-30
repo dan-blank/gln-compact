@@ -1,7 +1,4 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Smooth.DiscreteValuationLocalization
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothCurves.NongenericPointClosed
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicCurve_infinite_setOf_isClosed_singleton
 
@@ -24,7 +21,7 @@ theorem isField_of_isMaximal_bot (A : Type*) [CommRing A] [Nontrivial A]
 theorem isField_of_finite_maximalSpectrum (A : Type*) [CommRing A] [IsDomain A] [IsJacobsonRing A]
     [Finite (MaximalSpectrum A)] : IsField A := by
   classical
-  haveI := Fintype.ofFinite (MaximalSpectrum A)
+  have := Fintype.ofFinite (MaximalSpectrum A)
   have hjac : (⊥ : Ideal A).jacobson = ⊥ := IsJacobsonRing.out ‹_› Ideal.isRadical_bot
   have hprod : (Finset.univ : Finset (MaximalSpectrum A)).prod (fun m => m.asIdeal) ≤ ⊥ := by
     rw [← hjac]
@@ -55,26 +52,26 @@ theorem solution
   let ψ : k →+* Γ(C, V) := (c.appLE ⊤ V hle).hom.comp e.toRingHom
   have hψ : ψ.IsStandardSmoothOfRelativeDimension 1 :=
     RingHom.isStandardSmoothOfRelativeDimension_respectsIso.2 _ e hstd
-  letI : Algebra k Γ(C, V) := ψ.toAlgebra
-  haveI : Algebra.IsStandardSmoothOfRelativeDimension 1 k Γ(C, V) :=
+  let : Algebra k Γ(C, V) := ψ.toAlgebra
+  have : Algebra.IsStandardSmoothOfRelativeDimension 1 k Γ(C, V) :=
     (RingHom.isStandardSmoothOfRelativeDimension_algebraMap 1).mp hψ
-  haveI : Nonempty V := ⟨⟨_, hηV⟩⟩
+  have : Nonempty V := ⟨⟨_, hηV⟩⟩
 
-  haveI : Algebra.FiniteType k Γ(C, V) := by
+  have : Algebra.FiniteType k Γ(C, V) := by
     obtain ⟨g, hg⟩ :=
       Algebra.IsStandardSmoothOfRelativeDimension.exists_etale_mvPolynomial 1 k Γ(C, V)
-    letI : Algebra (MvPolynomial (Fin 1) k) Γ(C, V) := g.toRingHom.toAlgebra
-    haveI : Algebra.Etale (MvPolynomial (Fin 1) k) Γ(C, V) := hg
-    haveI : IsScalarTower k (MvPolynomial (Fin 1) k) Γ(C, V) :=
+    let : Algebra (MvPolynomial (Fin 1) k) Γ(C, V) := g.toRingHom.toAlgebra
+    have : Algebra.Etale (MvPolynomial (Fin 1) k) Γ(C, V) := hg
+    have : IsScalarTower k (MvPolynomial (Fin 1) k) Γ(C, V) :=
       IsScalarTower.of_algebraMap_eq fun a => (g.commutes a).symm
     exact (inferInstance : Algebra.FiniteType k (MvPolynomial (Fin 1) k)).trans
       (inferInstance : Algebra.FiniteType (MvPolynomial (Fin 1) k) Γ(C, V))
-  haveI : IsJacobsonRing Γ(C, V) := isJacobsonRing_of_finiteType (A := k)
+  have : IsJacobsonRing Γ(C, V) := isJacobsonRing_of_finiteType (A := k)
 
   have hnf : ¬ IsField Γ(C, V) := by
     intro hF
     obtain ⟨m, hm⟩ := Ideal.exists_maximal Γ(C, V)
-    haveI := hm
+    have := hm
     obtain ⟨_, hdvr⟩ :=
       Algebra.IsStandardSmoothOfRelativeDimension.isDiscreteValuationRing_localization_atPrime
         (k := k) m
@@ -101,8 +98,8 @@ theorem solution
     intro m m' h
     have h' := hV.fromSpec.isOpenEmbedding.injective h
     exact MaximalSpectrum.ext (congrArg PrimeSpectrum.asIdeal h')
-  haveI : Finite (MaximalSpectrum Γ(C, V)) := by
-    haveI := hfin.to_subtype
+  have : Finite (MaximalSpectrum Γ(C, V)) := by
+    have := hfin.to_subtype
     refine Finite.of_injective
       (fun m => (⟨g m, hg_closed m⟩ : {x : C | IsClosed ({x} : Set C)})) ?_
     intro m m' h

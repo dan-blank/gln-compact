@@ -1,8 +1,5 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Basic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.ProjPresentation
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.GeneratorPullback
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_FiniteBySections_pullback_of_isFinite
 
@@ -117,7 +114,7 @@ theorem solution
     Scheme.Modules.FiniteBySections ((Scheme.Modules.pullback p).obj M) (p ≫ f) :=
   by
   obtain ⟨N, 𝔓, h𝔓⟩ := hM
-  haveI := h𝔓
+  have := h𝔓
   exact ⟨N, AlgebraicGeometry.Scheme.Modules.PresPre.precomp p 𝔓, inferInstanceAs (IsFinite (p ≫ 𝔓.toProj))⟩
 end S_AlgebraicGeometry_Scheme_Modules_FiniteBySections_pullback_of_isFinite
 end FermatProofs

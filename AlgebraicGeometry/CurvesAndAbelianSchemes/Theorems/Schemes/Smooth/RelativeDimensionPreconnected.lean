@@ -23,9 +23,9 @@ theorem appLE_basicOpen_basicOpen
     (e' : X.basicOpen s ≤ f ⁻¹ᵁ Y.basicOpen r) :
     P (f.appLE (Y.basicOpen r) (X.basicOpen s) e').hom := by
   have ha : IsAffineOpen (X.basicOpen (f.appLE U V e r)) := V.2.basicOpen _
-  haveI := V.2.isLocalization_basicOpen (f.appLE U V e r)
-  haveI := U.2.isLocalization_basicOpen r
-  haveI := ha.isLocalization_basicOpen s
+  have := V.2.isLocalization_basicOpen (f.appLE U V e r)
+  have := U.2.isLocalization_basicOpen r
+  have := ha.isLocalization_basicOpen s
   have heq : f.appLE (Y.basicOpen r) (X.basicOpen s) e' =
       f.appLE (Y.basicOpen r) (X.basicOpen (f.appLE U V e r)) (by simp [Scheme.Hom.appLE]) ≫
         CommRingCat.ofHom (algebraMap _ _) := by
@@ -78,8 +78,8 @@ theorem eq_of_isStandardSmoothOfRelativeDimension_appLE {X Y : Scheme.{u}} (f : 
       ers₂).hom.IsStandardSmoothOfRelativeDimension n :=
     (f.appLE_congr ers₂' rfl hBs₂ (fun g => g.hom.IsStandardSmoothOfRelativeDimension n)).mp hC
 
-  haveI : Nonempty (X.basicOpen s₂) := ⟨⟨x, hxs₂⟩⟩
-  haveI : Nontrivial Γ(X, X.basicOpen s₂) := inferInstance
+  have : Nonempty (X.basicOpen s₂) := ⟨⟨x, hxs₂⟩⟩
+  have : Nontrivial Γ(X, X.basicOpen s₂) := inferInstance
   algebraize [(f.appLE (Y.basicOpen r₂) (X.basicOpen s₂) ers₂).hom]
   have h1 : Module.rank Γ(X, X.basicOpen s₂) Ω[Γ(X, X.basicOpen s₂)⁄Γ(Y, Y.basicOpen r₂)] = n :=
     Algebra.IsStandardSmoothOfRelativeDimension.rank_kaehlerDifferential n

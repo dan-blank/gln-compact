@@ -33,13 +33,13 @@ theorem main
   let ιL := Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeLeftRingHom : S' →+* S' ⊗[S] S'))
   let ιR := Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeRight : S' →ₐ[S] S' ⊗[S] S').toRingHom)
 
-  haveI : Flat ι := flat_specMap
-  haveI : Surjective ι := ⟨PrimeSpectrum.comap_surjective_of_faithfullyFlat⟩
-  haveI : QuasiCompact ι := inferInstance
-  haveI : Flat p := MorphismProperty.of_isPullback hp.flip inferInstance
-  haveI : Surjective p := MorphismProperty.of_isPullback hp.flip inferInstance
-  haveI : QuasiCompact p := MorphismProperty.of_isPullback hp.flip inferInstance
-  haveI : EffectiveEpi p := inferInstance
+  have : Flat ι := flat_specMap
+  have : Surjective ι := ⟨PrimeSpectrum.comap_surjective_of_faithfullyFlat⟩
+  have : QuasiCompact ι := inferInstance
+  have : Flat p := MorphismProperty.of_isPullback hp.flip inferInstance
+  have : Surjective p := MorphismProperty.of_isPullback hp.flip inferInstance
+  have : QuasiCompact p := MorphismProperty.of_isPullback hp.flip inferInstance
+  have : EffectiveEpi p := inferInstance
 
   have hSpec : IsPullback ιL ιR ι ι :=
     isPullback_SpecMap_of_isPushout _ _ _ _ (CommRingCat.isPushout_tensorProduct S S' S')

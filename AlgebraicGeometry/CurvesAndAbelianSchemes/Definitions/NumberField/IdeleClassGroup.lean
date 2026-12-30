@@ -77,7 +77,7 @@ def ideleClassNorm [Finite (F ≃ₐ[E] F)] (D : IdeleGaloisDescent R E F) :
     ∏ τ : F ≃ₐ[E] F, D.classAct τ c
   map_one' := by simp
   map_mul' x y := by
-    letI := Fintype.ofFinite (F ≃ₐ[E] F)
+    let := Fintype.ofFinite (F ≃ₐ[E] F)
     simp only [map_mul]; exact Finset.prod_mul_distrib
 
 set_option maxSynthPendingDepth 3 in

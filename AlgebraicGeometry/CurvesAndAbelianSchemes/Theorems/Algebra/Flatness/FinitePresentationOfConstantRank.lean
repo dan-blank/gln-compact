@@ -63,14 +63,14 @@ theorem injective_of_surjective_of_rankAtStalk_eq
     (h : ∀ p : PrimeSpectrum A, rankAtStalk P p = n)
     (ψ : (Fin n → A) →ₗ[A] P) (hψ : Function.Surjective ψ) : Function.Injective ψ := by
   rcases subsingleton_or_nontrivial A with hA | hA
-  · haveI : Subsingleton (Fin n → A) := inferInstance
+  · have : Subsingleton (Fin n → A) := inferInstance
     exact Function.injective_of_subsingleton ψ
   apply injective_of_localized_maximal
   intro J hJ
-  haveI : Module.Free (Localization.AtPrime J)
+  have : Module.Free (Localization.AtPrime J)
       (LocalizedModule J.primeCompl (Fin n → A)) :=
     free_of_flat_of_isLocalRing
-  haveI : Module.Free (Localization.AtPrime J) (LocalizedModule J.primeCompl P) :=
+  have : Module.Free (Localization.AtPrime J) (LocalizedModule J.primeCompl P) :=
     free_of_flat_of_isLocalRing
   have h1 : finrank (Localization.AtPrime J) (LocalizedModule J.primeCompl (Fin n → A)) = n := by
     have := congrFun (rankAtStalk_eq_finrank_of_free (R := A) (M := Fin n → A)) ⟨J, hJ.isPrime⟩
@@ -89,7 +89,7 @@ theorem injective_of_surjective_of_rankAtStalk_eq
 theorem finitePresentation_of_surjective_of_rankAtStalk_eq
     (h : ∀ p : PrimeSpectrum A, rankAtStalk P p = n)
     (ψ : (Fin n → A) →ₗ[A] P) (hψ : Function.Surjective ψ) : Module.FinitePresentation A P := by
-  haveI : Module.FinitePresentation A (Fin n → A) :=
+  have : Module.FinitePresentation A (Fin n → A) :=
     Module.finitePresentation_of_projective _ _
   exact Module.FinitePresentation.of_equiv
     (LinearEquiv.ofBijective ψ ⟨injective_of_surjective_of_rankAtStalk_eq h ψ hψ, hψ⟩)
@@ -116,7 +116,7 @@ theorem finitePresentation_of_localizationSpan (s : Set R) (hs : Ideal.span s = 
   rw [LinearMap.localized'_ker_eq_ker_localizedMap (Localization.Away (r : R))
     (Submonoid.powers (r : R)) (LocalizedModule.mkLinearMap (Submonoid.powers (r : R)) (Fin k → R))
     (LocalizedModule.mkLinearMap (Submonoid.powers (r : R)) M) π]
-  haveI := H r
+  have := H r
   exact Module.FinitePresentation.fg_ker _
     (IsLocalizedModule.map_surjective (Submonoid.powers (r : R)) _ _ π hπ)
 
@@ -135,7 +135,7 @@ theorem exists_finitePresentation_away (h : ∀ p : PrimeSpectrum R, rankAtStalk
   let S := p.asIdeal.primeCompl
   let Rₚ := Localization.AtPrime p.asIdeal
   let f : M →ₗ[R] LocalizedModule S M := LocalizedModule.mkLinearMap S M
-  haveI : Module.Free Rₚ (LocalizedModule S M) := free_of_flat_of_isLocalRing
+  have : Module.Free Rₚ (LocalizedModule S M) := free_of_flat_of_isLocalRing
   let b : Basis (Fin n) Rₚ (LocalizedModule S M) := Module.finBasisOfFinrankEq Rₚ _ (h p)
 
   choose ms hms using fun i ↦ IsLocalizedModule.surj S f (b i)

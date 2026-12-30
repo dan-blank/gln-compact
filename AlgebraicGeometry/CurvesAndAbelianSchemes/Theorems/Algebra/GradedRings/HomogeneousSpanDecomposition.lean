@@ -51,7 +51,7 @@ theorem solution
     exact ⟨hGe, he G (ht hGt), homogeneousComponent_isHomogeneous _ _⟩
   ·
     have hFd : homogeneousComponent d F = F := by
-      rw [homogeneousComponent_of_mem ((mem_homogeneousSubmodule d F).mpr hF), if_pos rfl]
+      rw [homogeneousComponent_of_mem ((mem_homogeneousSubmodule d F).mpr hF), ite_eq_left rfl]
     rw [Finset.sum_filter, ← hFd, ← hsum, map_sum]
     refine Finset.sum_congr rfl fun G hG => ?_
     rw [smul_eq_mul,

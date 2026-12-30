@@ -76,13 +76,13 @@ theorem length_ne_top_of_isTorsionBy {M : Type*} [AddCommGroup M] [Module A M] [
     rw [Module.isTorsionBySet_span_singleton_iff]
     intro m
     exact hM m
-  letI : Module (A ⧸ Ideal.span {d}) M := hI.module
-  haveI : IsScalarTower A (A ⧸ Ideal.span {d}) M :=
+  let : Module (A ⧸ Ideal.span {d}) M := hI.module
+  have : IsScalarTower A (A ⧸ Ideal.span {d}) M :=
     hI.isScalarTower (S := A)
-  haveI := isArtinianRing_quotient_span_singleton hd
-  haveI : Module.Finite (A ⧸ Ideal.span {d}) M := Module.Finite.of_restrictScalars_finite A _ _
-  haveI : IsArtinian (A ⧸ Ideal.span {d}) M := inferInstance
-  haveI : IsNoetherian (A ⧸ Ideal.span {d}) M := inferInstance
+  have := isArtinianRing_quotient_span_singleton hd
+  have : Module.Finite (A ⧸ Ideal.span {d}) M := Module.Finite.of_restrictScalars_finite A _ _
+  have : IsArtinian (A ⧸ Ideal.span {d}) M := inferInstance
+  have : IsNoetherian (A ⧸ Ideal.span {d}) M := inferInstance
   rw [Module.length_eq_of_surjective (S := A) (R := A ⧸ Ideal.span {d}) Ideal.Quotient.mk_surjective]
   exact Module.length_ne_top
 
@@ -246,7 +246,7 @@ theorem length_quot_le_of_fg {P : Type*} [AddCommGroup P] [Module A P]
   set E' : Submodule A M₁ := E.comap M₁.subtype
   have eE : E' ≃ₗ[A] E := Submodule.comapSubtypeEquivOfLe hEM₁
 
-  haveI : Module.Finite A M₁ := Module.Finite.iff_fg.mpr hM₁
+  have : Module.Finite A M₁ := Module.Finite.iff_fg.mpr hM₁
   obtain ⟨s, hs⟩ := hM₁
   have hgen : ∀ g : P, ∃ d : A, d ≠ 0 ∧ d • g ∈ E := hEd
   choose dg hdg0 hdgE using hgen
@@ -274,7 +274,7 @@ theorem length_quot_le_of_fg {P : Type*} [AddCommGroup P] [Module A P]
       rw [map_smul]
       exact hdmem _ m.2
 
-  haveI : Module.Finite A E := Module.Finite.of_injective eE.symm.toLinearMap eE.symm.injective
+  have : Module.Finite A E := Module.Finite.of_injective eE.symm.toLinearMap eE.symm.injective
   have hy : Module.length A (E ⧸ smulRange a E) ≠ ⊤ := by
     apply length_ne_top_of_isTorsionBy ha
     intro x
@@ -356,7 +356,7 @@ theorem length_ne_top_of_forall_fg_le {Q : Type*} [AddCommGroup Q] [Module A Q] 
     refine ⟨y.toNat, ?_⟩
     rintro n ⟨N, hN, hn⟩
     have h1 : (n : ℕ∞) ≤ y := hn ▸ h N hN
-    rw [← ENat.coe_toNat hy] at h1
+    rw [← ENat.natCast_toNat hy] at h1
     exact_mod_cast h1
   obtain ⟨N₀, hN₀fg, hN₀⟩ := Nat.sSup_mem hSne hbdd
   set m : ℕ := sSup S
@@ -364,9 +364,9 @@ theorem length_ne_top_of_forall_fg_le {Q : Type*} [AddCommGroup Q] [Module A Q] 
   have hmax : ∀ N : Submodule A Q, N.FG → Module.length A N ≤ m := by
     intro N hN
     have hne : Module.length A N ≠ ⊤ := ne_top_of_le_ne_top hy (h N hN)
-    have hmem : (Module.length A N).toNat ∈ S := ⟨N, hN, (ENat.coe_toNat hne).symm⟩
+    have hmem : (Module.length A N).toNat ∈ S := ⟨N, hN, (ENat.natCast_toNat hne).symm⟩
     have := le_csSup hbdd hmem
-    rw [← ENat.coe_toNat hne]
+    rw [← ENat.natCast_toNat hne]
     exact_mod_cast this
 
   have htop : N₀ = ⊤ := by
@@ -382,7 +382,7 @@ theorem length_ne_top_of_forall_fg_le {Q : Type*} [AddCommGroup Q] [Module A Q] 
       exact Module.length_le_of_injective (Submodule.inclusion h01) (Submodule.inclusion_injective h01)
     have hfl : IsFiniteLength A N₁ := by
       rw [← Module.length_ne_top_iff, hlen1]
-      exact ENat.coe_ne_top m
+      exact ENat.natCast_ne_top m
     obtain ⟨hnoeth, hart⟩ := isFiniteLength_iff_isNoetherian_isArtinian.mp hfl
     set N₀' : Submodule A N₁ := N₀.comap N₁.subtype
     have hne : N₀' ≠ ⊤ := by
@@ -394,14 +394,14 @@ theorem length_ne_top_of_forall_fg_le {Q : Type*} [AddCommGroup Q] [Module A Q] 
     rw [(Submodule.comapSubtypeEquivOfLe h01).length_eq, hN₀, hlen1] at hlt
     exact lt_irrefl _ hlt
   rw [← Submodule.topEquiv.length_eq, ← htop, hN₀]
-  exact ENat.coe_ne_top m
+  exact ENat.natCast_ne_top m
 
 theorem core {P : Type*} [AddCommGroup P] [Module A P]
     (htf : ∀ a : A, a ≠ 0 → ∀ p : P, a • p = 0 → p = 0)
     (E : Submodule A P) (hE : E.FG) (hEd : ∀ p : P, ∃ d : A, d ≠ 0 ∧ d • p ∈ E)
     {a : A} (ha : a ≠ 0) :
     Module.length A (P ⧸ smulRange a P) ≠ ⊤ := by
-  haveI : Module.Finite A E := Module.Finite.iff_fg.mpr hE
+  have : Module.Finite A E := Module.Finite.iff_fg.mpr hE
   have hy : Module.length A (E ⧸ smulRange a E) ≠ ⊤ := by
     apply length_ne_top_of_isTorsionBy ha
     intro x
@@ -499,7 +499,7 @@ theorem main {A K L : Type*} [CommRing A] [IsDomain A] [IsNoetherianRing A] [Rin
     IsNoetherianRing B ∧ Ring.DimensionLEOne B ∧
       ∀ J : Ideal B, J ≠ ⊥ → IsFiniteLength A (B ⧸ J) := by
   classical
-  haveI : Ring.DimensionLEOne A :=
+  have : Ring.DimensionLEOne A :=
     ⟨fun {p} hp hP => Ring.krullDimLE_one_iff_of_noZeroDivisors.mp inferInstance p hp hP⟩
   have hAK : Function.Injective (algebraMap A K) := IsFractionRing.injective A K
   have hAL : Function.Injective (algebraMap A L) := by
@@ -522,15 +522,15 @@ theorem main {A K L : Type*} [CommRing A] [IsDomain A] [IsNoetherianRing A] [Rin
     fun a ha => core htf E hEfg hEd ha
 
   have halgL : Algebra.IsAlgebraic A L := by
-    haveI : Algebra.IsAlgebraic A K := IsLocalization.isAlgebraic K (nonZeroDivisors A)
-    haveI : Algebra.IsAlgebraic K L := Algebra.IsAlgebraic.of_finite K L
+    have : Algebra.IsAlgebraic A K := IsLocalization.isAlgebraic K (nonZeroDivisors A)
+    have : Algebra.IsAlgebraic K L := Algebra.IsAlgebraic.of_finite K L
     exact Algebra.IsAlgebraic.trans A K L
   have hJ : ∀ J : Ideal B, J ≠ ⊥ → ∃ a : A, a ≠ 0 ∧ algebraMap A B a ∈ J := by
     intro J hJne
     obtain ⟨b, hbJ, hb0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hJne
     have hb : IsAlgebraic A b :=
       (isAlgebraic_algHom_iff B.val (fun x y h => Subtype.ext h)).mp (halgL.isAlgebraic (b : L))
-    have hne := Ideal.comap_ne_bot_of_algebraic_mem hb0 hbJ hb
+    have hne := Ideal.under_ne_bot_of_algebraic_mem hb0 hbJ hb
     obtain ⟨a, haJ, ha0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hne
     exact ⟨a, ha0, haJ⟩
 
@@ -567,8 +567,8 @@ theorem main {A K L : Type*} [CommRing A] [IsDomain A] [IsNoetherianRing A] [Rin
     have hIJ : I ≤ J := by
       rw [Ideal.span_le, Set.singleton_subset_iff]
       exact haJ
-    haveI : IsNoetherian A (B ⧸ I) := (isFiniteLength_iff_isNoetherian_isArtinian.mp (h3 I (hI ha))).1
-    haveI : IsNoetherian B (B ⧸ I) := isNoetherian_of_tower A inferInstance
+    have : IsNoetherian A (B ⧸ I) := (isFiniteLength_iff_isNoetherian_isArtinian.mp (h3 I (hI ha))).1
+    have : IsNoetherian B (B ⧸ I) := isNoetherian_of_tower A inferInstance
     apply Submodule.fg_of_fg_map_of_fg_inf_ker I.mkQ
     · exact IsNoetherian.noetherian _
     · rw [Submodule.ker_mkQ, inf_eq_right.mpr hIJ]
@@ -580,12 +580,12 @@ theorem main {A K L : Type*} [CommRing A] [IsDomain A] [IsNoetherianRing A] [Rin
     have hIp : I ≤ p := by
       rw [Ideal.span_le, Set.singleton_subset_iff]
       exact hap
-    haveI : IsArtinian A (B ⧸ I) := (isFiniteLength_iff_isNoetherian_isArtinian.mp (h3 I (hI ha))).2
-    haveI : IsArtinianRing (B ⧸ I) := isArtinian_of_tower A inferInstance
+    have : IsArtinian A (B ⧸ I) := (isFiniteLength_iff_isNoetherian_isArtinian.mp (h3 I (hI ha))).2
+    have : IsArtinianRing (B ⧸ I) := isArtinian_of_tower A inferInstance
     have hker : RingHom.ker (Ideal.Quotient.mk I) ≤ p := by
       rw [Ideal.mk_ker]
       exact hIp
-    haveI hp' : (p.map (Ideal.Quotient.mk I)).IsPrime :=
+    have hp' : (p.map (Ideal.Quotient.mk I)).IsPrime :=
       Ideal.map_isPrime_of_surjective Ideal.Quotient.mk_surjective hker
     have hmax : (p.map (Ideal.Quotient.mk I)).IsMaximal := IsArtinianRing.isMaximal_of_isPrime _
     have hcomap := Ideal.comap_isMaximal_of_surjective (Ideal.Quotient.mk I) Ideal.Quotient.mk_surjective

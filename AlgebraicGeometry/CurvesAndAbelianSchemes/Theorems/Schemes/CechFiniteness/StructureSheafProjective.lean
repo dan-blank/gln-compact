@@ -1,8 +1,4 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.CechTwist
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.CechGradedModule
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpaceCech.DifferentialSquareZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpaceCech.TwistCohomologyComparison
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpaceCech.TwistCohomologyFinite
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpaceCech.CohomologyOfProduct
@@ -218,11 +214,11 @@ theorem GradedModule.Presentation.finite_H_of_shortExact_aux [IsNoetherianRing R
 
   have hrange_α : (LinearMap.range (GradedModule.Hom.HMap σ.hom i)).FG := by
     rw [LinearMap.range_eq_map]; exact (Module.finite_def.mp hF).map _
-  haveI hNα : IsNoetherian R
+  have hNα : IsNoetherian R
       ↥(LinearMap.range (GradedModule.Hom.HMap σ.hom i)) :=
     isNoetherian_of_fg_of_noetherian _ hrange_α
-  haveI hNK : IsNoetherian R (GradedModule.H σ.ker (i + 1)) := by
-    haveI := hK; exact isNoetherian_of_isNoetherianRing_of_finite R _
+  have hNK : IsNoetherian R (GradedModule.H σ.ker (i + 1)) := by
+    have := hK; exact isNoetherian_of_isNoetherianRing_of_finite R _
 
   have hker_δ_le : ∀ (δ : GradedModule.H D i →ₗ[R] GradedModule.H σ.ker (i + 1))
       (_ : LinearMap.ker δ ≤ LinearMap.range (GradedModule.Hom.HMap σ.hom i)),
@@ -297,7 +293,7 @@ theorem solution (R : Type u) [CommRing R] (n : ℕ) (d₀ : ℤ) (i : ℕ) :
     Module.Finite R (ProjSpaceCech.GradedModule.H (ProjSpaceCech.GradedModule.FD R n d₀) i) :=
   by
   obtain ⟨e⟩ := ProjSpaceCech.GradedModule.nonempty_HEquiv_FD R n d₀ i
-  haveI := ProjSpaceCech.Twist.finite_cohomology R n d₀ i
+  have := ProjSpaceCech.Twist.finite_cohomology R n d₀ i
   exact Module.Finite.equiv e
 
 end
@@ -332,7 +328,7 @@ open Finset Function MvPolynomial
 theorem solution (R : Type u) [CommRing R] (n : ℕ) {ι : Type} [Fintype ι] (d₀ : ι → ℤ) (i : ℕ) :
     Module.Finite R (ProjSpaceCech.GradedModule.H (ProjSpaceCech.GradedModule.pi (fun k => ProjSpaceCech.GradedModule.FD R n (d₀ k))) i) :=
   by
-  haveI : ∀ k, Module.Finite R (ProjSpaceCech.GradedModule.H (ProjSpaceCech.GradedModule.FD R n (d₀ k)) i) :=
+  have : ∀ k, Module.Finite R (ProjSpaceCech.GradedModule.H (ProjSpaceCech.GradedModule.FD R n (d₀ k)) i) :=
     fun k => ProjSpaceCech.GradedModule.finite_cohomology_FD R n (d₀ k) i
   obtain ⟨e⟩ := ProjSpaceCech.GradedModule.nonempty_HEquiv_pi (fun k => ProjSpaceCech.GradedModule.FD R n (d₀ k)) i
   exact Module.Finite.equiv e.symm
@@ -387,7 +383,7 @@ theorem GradedModule.finite_cohomology_of_isFG' [IsNoetherianRing R] (D : Graded
   induction i using Nat.strong_decreasing_induction with
   | base =>
     refine ⟨n, fun m hm D' _ => ?_⟩
-    haveI := GradedModule.subsingleton_cohomology_of_lt D' hm
+    have := GradedModule.subsingleton_cohomology_of_lt D' hm
     infer_instance
   | step i IH =>
     intro D' ⟨σ⟩
@@ -521,14 +517,14 @@ def testAt (d : ℕ) (j : Fin (n + 1)) (m : 𝒜 d) :
   (ι.app (AlgebraicGeometry.Proj.basicOpen 𝒜 (X j))).hom
     ((AlgebraicGeometry.Proj.awayToSection 𝒜 (X j)).hom
       (HomogeneousLocalization.Away.mk 𝒜 (ProjSpace.X_mem_one A n j) d m.1
-        (by simpa using m.2)))
+        (by simp)))
 
 theorem testAt_mul (d e : ℕ) (j : Fin (n + 1)) (m : 𝒜 d) (z : 𝒜 e)
     (hzm : z.1 * m.1 ∈ 𝒜 (e + d)) :
     testAt ι (e + d) j ⟨z.1 * m.1, hzm⟩
       = (ι.app _).hom ((AlgebraicGeometry.Proj.awayToSection 𝒜 (X j)).hom
           (HomogeneousLocalization.Away.mk 𝒜 (ProjSpace.X_mem_one A n j) e z.1
-            (by simpa using z.2)))
+            (by simp)))
         * testAt ι d j m := by
   unfold testAt
   rw [← map_mul, ← map_mul]
@@ -558,7 +554,7 @@ def J : Submodule A (ProjSpaceCech.GradedModule.free A n).M :=
         unfold testAt
         simp only [ZeroMemClass.coe_zero]
         rw [show HomogeneousLocalization.Away.mk 𝒜 (ProjSpace.X_mem_one A n j) d 0
-              (by simpa using (0 : 𝒜 d).2) = 0 from
+              (by simp) = 0 from
           HomogeneousLocalization.val_injective _ (by
             simp [HomogeneousLocalization.Away.val_mk, HomogeneousLocalization.val_zero,
               Localization.mk_zero])]
@@ -640,7 +636,7 @@ theorem mem_J_homogeneous {d : ℕ} {p : MvPolynomial (Fin (n + 1)) A}
   have htest0 : ∀ (e : ℕ) (k : Fin (n + 1)), testAt ι e k (0 : 𝒜 e) = 0 := by
     intro e k; unfold testAt; simp only [ZeroMemClass.coe_zero]
     rw [show HomogeneousLocalization.Away.mk 𝒜 (ProjSpace.X_mem_one A n k) e 0
-          (by simpa using (0 : 𝒜 e).2) = 0 from HomogeneousLocalization.val_injective _ (by
+          (by simp) = 0 from HomogeneousLocalization.val_injective _ (by
         simp [HomogeneousLocalization.Away.val_mk, HomogeneousLocalization.val_zero,
           Localization.mk_zero]),
       map_zero, map_zero]
@@ -718,8 +714,8 @@ theorem eq_monMul (I : Finset (Fin (n + 1))) (e : ℕ)
           (fun j => if j ∈ I then e else 0) p := by
   rw [ProjSpaceCech.GradedModule.free_monMul_apply]
   refine congrArg (· * p) ((Finset.prod_subset (Finset.subset_univ I)
-    (fun j _ hj => by rw [if_neg hj, pow_zero])).symm.trans
-    ((Finset.prod_congr rfl (fun j hj => by rw [if_pos hj])).trans
+    (fun j _ hj => by rw [ite_eq_right hj, pow_zero])).symm.trans
+    ((Finset.prod_congr rfl (fun j hj => by rw [ite_eq_left hj])).trans
       (Finset.prod_pow _ _ _))).symm
 
 def pad (I : Finset (Fin (n + 1))) (a : Fin (n + 1) → ℕ) :
@@ -733,7 +729,7 @@ theorem pad_add_supp (I : Finset (Fin (n + 1))) (a : Fin (n + 1) → ℕ)
   by_cases hj : j ∈ I
   · have hle : a j ≤ ∑ k, a k :=
       Finset.single_le_sum (fun _ _ => Nat.zero_le _) (Finset.mem_univ j)
-    simp only [hj, if_true]; omega
+    simp only [hj, ite_true]; omega
   · simp [hj, ha j hj]
 
 theorem sum_pad (I : Finset (Fin (n + 1))) (a : Fin (n + 1) → ℕ)
@@ -785,7 +781,7 @@ theorem secAux_enlarge (I : Finset (Fin (n + 1)))
     (ProjSpaceCech.GradedModule.monMul_congr (b := pad I (e + z.denExp) + e) _ (fun j => by
       simp only [pad, Pi.add_apply, Finset.sum_add_distrib]
       by_cases hj : j ∈ I
-      · simp only [hj, if_true]; have h1 := hle e j; have h2 := hle z.denExp j; omega
+      · simp only [hj, ite_true]; have h1 := hle e j; have h2 := hle z.denExp j; omega
       · simp [hj, heI j hj, z.hden j hj]) z.num)
   have hmem := prod_X_pow_mul_mem_grading (A := A) I (∑ k, e k)
     (secAuxNum_mem I z)
@@ -926,7 +922,7 @@ theorem secAux_smul (I : Finset (Fin (n + 1))) (hI : I.Nonempty) (r : A)
         (∏ j ∈ I, (X j : MvPolynomial (Fin (n + 1)) A)))
     secAux ι I ⟨x.denExp, x.hden, r • x.num, Submodule.smul_mem _ r x.hnum⟩
       = r • secAux ι I x := by
-  letI := canonicalAlg (ι ≫ ProjSpace.π A n)
+  let := canonicalAlg (ι ≫ ProjSpace.π A n)
     (ι ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜
       (∏ j ∈ I, (X j : MvPolynomial (Fin (n + 1)) A)))
 
@@ -1030,7 +1026,7 @@ theorem proj_basicOpen_awayMk (j : Fin (n + 1)) {d : ℕ}
       (ProjectiveSpectrum.Proj.awayToSection_germ 𝒜 (X j) x hxj)
     simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] at hgerm
     erw [hgerm]
-    haveI : IsLocalHom (AlgebraicGeometry.Proj.stalkIso' 𝒜 x).toCommRingCatIso.inv.hom :=
+    have : IsLocalHom (AlgebraicGeometry.Proj.stalkIso' 𝒜 x).toCommRingCatIso.inv.hom :=
       isLocalHom_of_isIso _
     refine (isUnit_map_iff (AlgebraicGeometry.Proj.stalkIso' 𝒜 x).toCommRingCatIso.inv.hom
       _).trans ?_
@@ -1059,7 +1055,7 @@ theorem freeSec_ker_le (I : Finset (Fin (n + 1))) (hI : I.Nonempty) :
         (∏ j ∈ I, (X j : MvPolynomial (Fin (n + 1)) A)))
     LinearMap.ker (freeSec ι I hI)
       ≤ LinearMap.ker (ProjSpaceCech.GradedModule.Hom.secMap (mkQHom ι) I) := by
-  letI := moduleΓ (ι ≫ ProjSpace.π A n)
+  let := moduleΓ (ι ≫ ProjSpace.π A n)
     (ι ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜
       (∏ j ∈ I, (X j : MvPolynomial (Fin (n + 1)) A)))
   rintro z hz
@@ -1099,7 +1095,7 @@ theorem freeSec_ker_le (I : Finset (Fin (n + 1))) (hI : I.Nonempty) :
         ← Scheme.preimage_basicOpen ι,
         proj_basicOpen_awayMk j (prod_X_mem_grading_card I)]
 
-    haveI := hVj.isLocalization_basicOpen r_j
+    have := hVj.isLocalization_basicOpen r_j
 
     have hres0 : algebraMap Γ(W, ι ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 (X j))
         Γ(W, W.basicOpen r_j) (testAt ι (sa * I.card) j ⟨m', hm'mem⟩) = 0 := by
@@ -1246,8 +1242,8 @@ theorem freeSec_ker_le (I : Finset (Fin (n + 1))) (hI : I.Nonempty) :
     show (∏ j, (X j : MvPolynomial (Fin (n + 1)) A) ^ if j ∈ I then Nmax else 0)
         = (∏ j ∈ I, (X j : MvPolynomial (Fin (n + 1)) A)) ^ Nmax from
       (Finset.prod_subset (Finset.subset_univ I)
-        (fun j _ hj => by rw [if_neg hj, pow_zero])).symm.trans
-        ((Finset.prod_congr rfl (fun j hj => by rw [if_pos hj])).trans
+        (fun j _ hj => by rw [ite_eq_right hj, pow_zero])).symm.trans
+        ((Finset.prod_congr rfl (fun j hj => by rw [ite_eq_left hj])).trans
           (Finset.prod_pow _ _ _))]
   exact hp_J
 
@@ -1344,7 +1340,7 @@ theorem freeSec_ker_ge (I : Finset (Fin (n + 1))) (hI : I.Nonempty) :
         (∏ j ∈ I, (X j : MvPolynomial (Fin (n + 1)) A)))
     LinearMap.ker (ProjSpaceCech.GradedModule.Hom.secMap (mkQHom ι) I)
       ≤ LinearMap.ker (freeSec ι I hI) := by
-  letI := moduleΓ (ι ≫ ProjSpace.π A n)
+  let := moduleΓ (ι ≫ ProjSpace.π A n)
     (ι ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜
       (∏ j ∈ I, (X j : MvPolynomial (Fin (n + 1)) A)))
   rintro z hz; obtain ⟨x⟩ := z
@@ -1392,7 +1388,7 @@ theorem quotSecEquiv_gradSecMap (I : Finset (Fin (n + 1))) (hI : I.Nonempty) :
     (quotSecEquiv ι I hI).toLinearMap
         ∘ₗ ProjSpaceCech.GradedModule.Hom.secMap (mkQHom ι) I
       = freeSec ι I hI := by
-  letI : ∀ U : W.Opens, Module A Γ(W, U) := moduleΓ (ι ≫ ProjSpace.π A n)
+  let : ∀ U : W.Opens, Module A Γ(W, U) := moduleΓ (ι ≫ ProjSpace.π A n)
   refine LinearMap.ext fun z => ?_
   obtain ⟨y⟩ := z
   show (quotSecEquiv ι I hI)
@@ -1453,9 +1449,9 @@ theorem secAux_face {I I' : Finset (Fin (n + 1))} (hII' : I ⊆ I')
     rw [← Finset.prod_pow, show (∏ j ∈ I' \ I, (X j : MvPolynomial (Fin (n + 1)) A)
           ^ (∑ k, y.denExp k)) = ∏ j, (X j : MvPolynomial (Fin (n + 1)) A)
           ^ if j ∈ I' \ I then ∑ k, y.denExp k else 0 from
-        (Finset.prod_congr rfl fun j hj => by rw [if_pos hj]).trans
+        (Finset.prod_congr rfl fun j hj => by rw [ite_eq_left hj]).trans
           (Finset.prod_subset (I' \ I).subset_univ fun j _ hj => by
-            rw [if_neg hj, pow_zero]),
+            rw [ite_eq_right hj, pow_zero]),
       ← Finset.prod_mul_distrib]
     exact Finset.prod_congr rfl fun j _ => by
       rw [← pow_add]; refine congrArg (X j ^ ·) ?_
@@ -1480,7 +1476,7 @@ theorem quotSecEquiv_face {I I' : Finset (Fin (n + 1))}
               ← finsetInf_basicOpen ι]
             exact biInf_mono hII'))
         ∘ₗ (quotSecEquiv ι I hI).toLinearMap := by
-  letI : ∀ U : W.Opens, Module A Γ(W, U) := moduleΓ (ι ≫ ProjSpace.π A n)
+  let : ∀ U : W.Opens, Module A Γ(W, U) := moduleΓ (ι ≫ ProjSpace.π A n)
 
   rw [← LinearMap.cancel_right (gradSecMap_mkQ_surj ι I),
     LinearMap.comp_assoc, LinearMap.comp_assoc,
@@ -1562,7 +1558,7 @@ def chainEquiv (i : ℕ) :
     ProjSpaceCech.GradedModule.cochain (Dι ι) i
       ≃ₗ[A] (OModulePresheaf.unit (ι ≫ ProjSpace.π A n)).cochain (ProjSpace.stdCoverPullback ι) i := by
   letI : ∀ U : W.Opens, Module A Γ(W, U) := moduleΓ (ι ≫ ProjSpace.π A n)
-  refine LinearEquiv.ofLinear (chainFwd ι i) (chainMapBackward ι i)
+  refine LinearEquiv.ofLinearMap (chainFwd ι i) (chainMapBackward ι i)
     ?_ ?_
   · refine LinearMap.ext fun g => funext fun s' => ?_
     rw [LinearMap.comp_apply, chainFwd_apply, chainMapBackward_apply,
@@ -1609,7 +1605,7 @@ theorem chainEquiv_comm (i : ℕ) :
         ∘ₗ ProjSpaceCech.GradedModule.d (Dι ι) i
       = (OModulePresheaf.unit (ι ≫ ProjSpace.π A n)).d (ProjSpace.stdCoverPullback ι) i
         ∘ₗ (chainEquiv ι i).toLinearMap := by
-  letI : ∀ U : W.Opens, Module A Γ(W, U) := moduleΓ (ι ≫ ProjSpace.π A n)
+  let : ∀ U : W.Opens, Module A Γ(W, U) := moduleΓ (ι ≫ ProjSpace.π A n)
   refine LinearMap.ext fun f => funext fun s' => ?_
   simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     chainEquiv_apply, ProjSpaceCech.GradedModule.d_apply,
@@ -1646,7 +1642,7 @@ def chainEquivKer (i : ℕ) :
 
 theorem finite_HSucc_unit_stdCoverPullback [IsNoetherianRing A] (i : ℕ) :
     Module.Finite A ((OModulePresheaf.unit (ι ≫ ProjSpace.π A n)).HSucc (ProjSpace.stdCoverPullback ι) i) := by
-  haveI hfin := ProjSpaceCech.GradedModule.finite_cohomology_of_isFG (Dι ι) (Dι_isFG ι) (i + 1)
+  have hfin := ProjSpaceCech.GradedModule.finite_cohomology_of_isFG (Dι ι) (Dι_isFG ι) (i + 1)
   refine Module.Finite.equiv (R := A) (M := ProjSpaceCech.GradedModule.H (Dι ι) (i + 1))
     (Submodule.Quotient.equiv _ _ (chainEquivKer ι (i + 1)) ?_)
 
@@ -1684,7 +1680,7 @@ variable [IsNoetherianRing A]
 
 theorem cechFinite_unit_stdCoverPullback :
     (OModulePresheaf.unit (ι ≫ ProjSpace.π A n)).CechFinite (ProjSpace.stdCoverPullback ι) := by
-  haveI : Module.Finite A (↥(LinearMap.ker (ProjSpaceCech.GradedModule.d (Dι ι) 0))) :=
+  have : Module.Finite A (↥(LinearMap.ker (ProjSpaceCech.GradedModule.d (Dι ι) 0))) :=
     ProjSpaceCech.GradedModule.finite_cohomology_of_isFG (Dι ι) (Dι_isFG ι) 0
   exact ⟨Module.Finite.equiv (chainEquivKer ι 0),
     finite_HSucc_unit_stdCoverPullback ι⟩

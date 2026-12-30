@@ -1,16 +1,9 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.OrderedAffineCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.CoverComap
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.CochainPullback
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Deformations.CechPicardObstruction
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModulePullback.UnitIsoConjugateGlobalOne
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModuleTensor.UnitAutomorphismSectionMultiplicative
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.NilpotentThickenings.PullbackSectionsKernel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.AffineOpens.IntersectionInSeparated
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmallExtension.FibreReadingOperations
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmallExtension.FibreReadingUnique
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_SmallExtension_sub_mem_range_d_of_isPicDeformationCocycle_of_isPicDeformationCocycle
 
@@ -190,8 +183,8 @@ theorem map_res_mem {T' : Type u} [CommRing T'] {Z : Scheme.{u}} (p : Z ⟶ Spec
     (hx : letI := algebraOfHom p U; x ∈ J.map (algebraMap T' Γ(Z, U))) :
     letI := algebraOfHom p U'
     (Z.presheaf.map (homOfLE h).op).hom x ∈ J.map (algebraMap T' Γ(Z, U')) := by
-  letI := algebraOfHom p U
-  letI := algebraOfHom p U'
+  let := algebraOfHom p U
+  let := algebraOfHom p U'
   have hc : (algebraMap T' Γ(Z, U')) = (restrictAlgHom p h).toRingHom.comp (algebraMap T' Γ(Z, U)) :=
     RingHom.ext fun r => ((restrictAlgHom p h).commutes r).symm
   rw [hc, ← Ideal.map_map]
@@ -206,7 +199,7 @@ theorem mem_map_of_isFibreReading {B₁ : Type u} [CommRing B₁] {k : Type u} [
     (h : IsFibreReading V ι f fk i U W hW δ w) :
     letI := algebraOfHom f U
     δ ∈ Ideal.map (algebraMap B₁ Γ(X, U)) (LinearMap.range ι) := by
-  letI := algebraOfHom f U
+  let := algebraOfHom f U
   obtain ⟨n, v, s, hs, -⟩ := h
   rw [← hs]
   refine Ideal.sum_mem _ fun j _ => Ideal.mul_mem_right _ _ (Ideal.mem_map_of_mem _ ⟨v j, rfl⟩)
@@ -313,11 +306,11 @@ theorem solution
   have hcJ' : ∀ a : 𝒰.ι, letI := algebraOfHom f (𝒰.U a)
       c a ∈ Ideal.map (algebraMap B₁ Γ(X, 𝒰.U a)) (LinearMap.range ι) := by
     intro a
-    letI := algebraOfHom f (𝒰.U a)
+    let := algebraOfHom f (𝒰.U a)
     rw [hJι]; exact hcJ a
   have hJJ' : (LinearMap.range ι : Ideal B₁) * LinearMap.range ι = ⊥ := by rw [hJι]; exact hJJ
   have hcc : ∀ a : 𝒰.ι, c a * c a = 0 := fun a => by
-    letI := algebraOfHom f (𝒰.U a)
+    let := algebraOfHom f (𝒰.U a)
     exact mul_eq_zero_of_mem_map (LinearMap.range ι) hJJ' (hcJ' a) (hcJ' a)
   have hf1 : ∀ a : 𝒰.ι, f1 a = l' a * e a * (1 + c a) := fun a => by
     rw [hc]
@@ -335,7 +328,7 @@ theorem solution
           (X.presheaf.map (homOfLE (𝒰.inter_le s 1)).op).hom (c (s.1 1)) +
           -(X.presheaf.map (homOfLE (𝒰.inter_le s 0)).op).hom (c (s.1 0)) := by
     intro s
-    letI := algebraOfHom f (𝒰.inter s)
+    let := algebraOfHom f (𝒰.inter s)
     have hA : (X.presheaf.map (homOfLE (𝒰.inter_le s 0)).op).hom (l (s.1 0)) *
         (X.presheaf.map (homOfLE (𝒰.inter_le s 0)).op).hom (l' (s.1 0)) = 1 := by
       rw [← map_mul, hll', map_one]

@@ -27,10 +27,10 @@ theorem solution
     rintro ⟨t, ht⟩
     by_cases hJ : J = ⊤
     · rw [hJ]; exact le_top
-    haveI : Nontrivial ((A.presheaf.stalk (κ.base y')) ⧸ J) := Ideal.Quotient.nontrivial_iff.mpr hJ
-    haveI : IsLocalRing ((A.presheaf.stalk (κ.base y')) ⧸ J) :=
+    have : Nontrivial ((A.presheaf.stalk (κ.base y')) ⧸ J) := Ideal.Quotient.nontrivial_iff.mpr hJ
+    have : IsLocalRing ((A.presheaf.stalk (κ.base y')) ⧸ J) :=
       IsLocalRing.of_surjective' (Ideal.Quotient.mk J) Ideal.Quotient.mk_surjective
-    haveI : IsLocalHom (CommRingCat.ofHom (Ideal.Quotient.mk J)).hom := P2Factor.isLocalHom_mk J
+    have : IsLocalHom (CommRingCat.ofHom (Ideal.Quotient.mk J)).hom := P2Factor.isLocalHom_mk J
     set cp := IsLocalRing.closedPoint ((A.presheaf.stalk (κ.base y')) ⧸ J) with hcp
 
     have h1 : κ.base (t.base cp) = κ.base y' := by

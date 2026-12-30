@@ -1,10 +1,6 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationRosati
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackMonoidalBasic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.PullbackDualMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.LocallyIsomorphicOnBase.PullbackOfCommSquare
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.LocallyIsomorphicOnBase.Equivalence
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_Polarisation_kernelTrivial_pullback_fst_of_kernelTrivial
 
@@ -70,8 +66,8 @@ include hom in
 
 theorem one_val_comp {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of S')) :
     (L'.one t').1 ≫ u = (L.one (t' ≫ ψ)).1 := by
-  letI := L'.pointGroup t'
-  letI := L.pointGroup (t' ≫ ψ)
+  let := L'.pointGroup t'
+  let := L.pointGroup (t' ≫ ψ)
   have h : pushAlong ψ u hu t' (L'.one t') = L.one (t' ≫ ψ) := map_one (pushHom L L' ψ u hu hom t')
   exact congrArg Subtype.val h
 

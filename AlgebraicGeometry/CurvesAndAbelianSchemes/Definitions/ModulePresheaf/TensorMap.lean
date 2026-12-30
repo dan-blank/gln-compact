@@ -1,4 +1,3 @@
-import Mathlib
 
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Hom
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Tensor
@@ -36,8 +35,8 @@ def tensorMap (φ : Hom F F') (ψ : Hom G G') : Hom (F.tensor G) (F'.tensor G') 
         exact LinearMap.map_smul _ _ _ }
   app_smul U a t := LinearMap.map_smul (tensorMapApp φ ψ U) a t
   naturality {U U'} h := by
-    letI := F.tensorObjModule G U; letI := F.tensorObjModule G U'
-    letI := F'.tensorObjModule G' U; letI := F'.tensorObjModule G' U'
+    let := F.tensorObjModule G U; let := F.tensorObjModule G U'
+    let := F'.tensorObjModule G' U; let := F'.tensorObjModule G' U'
     refine LinearMap.ext fun t => ?_
     show tensorMapApp φ ψ U (F.tensorResₛₗ G h t) = F'.tensorResₛₗ G' h (tensorMapApp φ ψ U' t)
     induction t using TensorProduct.induction_on with
@@ -63,7 +62,7 @@ theorem ext_app {φ ψ : Hom F G} (h : ∀ U, φ.app U = ψ.app U) : φ = ψ := 
 
 theorem tensorMap_id_id : tensorMap (Hom.id F) (Hom.id G) = Hom.id (F.tensor G) := by
   refine ext_app fun U => ?_
-  letI := F.tensorObjModule G U
+  let := F.tensorObjModule G U
   refine LinearMap.ext fun t => ?_
   show TensorProduct.map ((Hom.id F).appSections U) ((Hom.id G).appSections U) t = t
   induction t using TensorProduct.induction_on with
@@ -74,7 +73,7 @@ theorem tensorMap_id_id : tensorMap (Hom.id F) (Hom.id G) = Hom.id (F.tensor G) 
 theorem tensorMap_comp (φ' : Hom F' F'') (φ : Hom F F') (ψ' : Hom G' G'') (ψ : Hom G G') :
     tensorMap (φ'.comp φ) (ψ'.comp ψ) = (tensorMap φ' ψ').comp (tensorMap φ ψ) := by
   refine ext_app fun U => ?_
-  letI := F.tensorObjModule G U; letI := F''.tensorObjModule G'' U
+  let := F.tensorObjModule G U; let := F''.tensorObjModule G'' U
   refine LinearMap.ext fun t => ?_
   show TensorProduct.map ((φ'.comp φ).appSections U) ((ψ'.comp ψ).appSections U) t
     = TensorProduct.map (φ'.appSections U) (ψ'.appSections U) (TensorProduct.map (φ.appSections U) (ψ.appSections U) t)
@@ -105,8 +104,8 @@ def tensorMap (φ : AffHom F F') (ψ : AffHom G G') : AffHom (F.tensor G) (F'.te
         exact LinearMap.map_smul _ _ _ }
   app_smul U a t := LinearMap.map_smul (tensorMapApp φ ψ U) a t
   naturality {U U'} h := by
-    letI := F.tensorObjModule G U.1; letI := F.tensorObjModule G U'.1
-    letI := F'.tensorObjModule G' U.1; letI := F'.tensorObjModule G' U'.1
+    let := F.tensorObjModule G U.1; let := F.tensorObjModule G U'.1
+    let := F'.tensorObjModule G' U.1; let := F'.tensorObjModule G' U'.1
     refine LinearMap.ext fun t => ?_
     show tensorMapApp φ ψ U (F.tensorResₛₗ G h t) = F'.tensorResₛₗ G' h (tensorMapApp φ ψ U' t)
     induction t using TensorProduct.induction_on with
@@ -133,7 +132,7 @@ theorem ext_app {φ ψ : AffHom F G} (h : ∀ U, φ.app U = ψ.app U) : φ = ψ 
 
 theorem tensorMap_id_id : tensorMap (AffHom.id F) (AffHom.id G) = AffHom.id (F.tensor G) := by
   refine ext_app fun U => ?_
-  letI := F.tensorObjModule G U.1
+  let := F.tensorObjModule G U.1
   refine LinearMap.ext fun t => ?_
   show TensorProduct.map ((AffHom.id F).appSections U) ((AffHom.id G).appSections U) t = t
   induction t using TensorProduct.induction_on with
@@ -144,7 +143,7 @@ theorem tensorMap_id_id : tensorMap (AffHom.id F) (AffHom.id G) = AffHom.id (F.t
 theorem tensorMap_comp (φ' : AffHom F' F'') (φ : AffHom F F') (ψ' : AffHom G' G'') (ψ : AffHom G G') :
     tensorMap (φ'.comp φ) (ψ'.comp ψ) = (tensorMap φ' ψ').comp (tensorMap φ ψ) := by
   refine ext_app fun U => ?_
-  letI := F.tensorObjModule G U.1; letI := F''.tensorObjModule G'' U.1
+  let := F.tensorObjModule G U.1; let := F''.tensorObjModule G'' U.1
   refine LinearMap.ext fun t => ?_
   show TensorProduct.map ((φ'.comp φ).appSections U) ((ψ'.comp ψ).appSections U) t
     = TensorProduct.map (φ'.appSections U) (ψ'.appSections U) (TensorProduct.map (φ.appSections U) (ψ.appSections U) t)

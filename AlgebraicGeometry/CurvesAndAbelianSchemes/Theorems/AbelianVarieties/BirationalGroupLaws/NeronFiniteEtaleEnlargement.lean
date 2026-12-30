@@ -1,10 +1,4 @@
-import Mathlib
-import ForMathlib.Compatibility.Declarations
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.Reduced
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.BirationalGroupLaws.NeronGluingTranslateBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.FiniteEtalePointHenselian
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.BirationalGroupLaws.NeronDomainFromTranslations
 section
 namespace FermatProofs.NeronDenseFibreGroupLawRestriction
@@ -60,7 +54,7 @@ theorem dense_fibre_transfer {W A B : Type*} [TopologicalSpace W] {φ : W → P}
   rw [← denseIn_setOf_iff] at hd ⊢
   have hF : φ ⁻¹' {q | pP q = g a} = {z | pW z = a} := by
     ext z
-    simp only [Set.mem_preimage, Set.mem_setOf_eq, hcomm, hg.eq_iff]
+    simp only [Set.mem_preimage, Set.mem_ofPred_eq, hcomm, hg.eq_iff]
   have hr : DenseIn (Set.range φ) {q | pP q = g a} := hd.mono hS
   have hSe : φ '' (φ ⁻¹' S) = S := Set.image_preimage_eq_of_subset hS
   rw [← hF, hSW]
@@ -92,7 +86,7 @@ theorem isLocalization_away {ϖ : R} (hϖ : Irreducible ϖ) : IsLocalization.Awa
 
 scoped instance isOpenImmersion_specGenericFibreInclusion : IsOpenImmersion (specGenericFibreInclusion R K) := by
   obtain ⟨ϖ, hϖ⟩ := IsDiscreteValuationRing.exists_irreducible R
-  haveI := isLocalization_away R K hϖ
+  have := isLocalization_away R K hϖ
   exact IsOpenImmersion.of_isLocalization ϖ
 
 theorem range_specGenericFibreInclusion :
@@ -317,7 +311,7 @@ def w₀ : (UY f X' U : Scheme.{u}) ⟶ (U : Scheme.{u}) :=
 theorem w₀_ι : w₀ f X' U ≫ U.ι = (UY f X' U).ι ≫ jj f X' := IsOpenImmersion.lift_fac _ _ _
 
 scoped instance isOpenImmersion_w₀ : IsOpenImmersion (w₀ f X' U) := by
-  haveI : IsOpenImmersion (w₀ f X' U ≫ U.ι) := by rw [w₀_ι]; infer_instance
+  have : IsOpenImmersion (w₀ f X' U ≫ U.ι) := by rw [w₀_ι]; infer_instance
   exact IsOpenImmersion.of_comp _ U.ι
 
 def θ : (UY f X' U : Scheme.{u}) ⟶ (W : Scheme.{u}) := w₀ f X' U ≫ (pullback f f).homOfLE hUW
@@ -443,11 +437,11 @@ theorem restrictedRightShear_squareInclusion : RestrictedRightShear f W m X' U h
   · rw [Category.assoc, jj_comp_pullback_snd, restrictedRightShear_snd_assoc, Category.assoc, Psi_snd, θ_ι_assoc, jj_comp_pullback_snd]
 
 theorem isOpenImmersion_restrictedLeftShear (hΦ : IsOpenImmersion (Phi f W m)) : IsOpenImmersion (RestrictedLeftShear f W m X' U hUW hU₂) := by
-  haveI : IsOpenImmersion (RestrictedLeftShear f W m X' U hUW hU₂ ≫ jj f X') := by rw [restrictedLeftShear_squareInclusion]; infer_instance
+  have : IsOpenImmersion (RestrictedLeftShear f W m X' U hUW hU₂ ≫ jj f X') := by rw [restrictedLeftShear_squareInclusion]; infer_instance
   exact IsOpenImmersion.of_comp _ (jj f X')
 
 theorem isOpenImmersion_restrictedRightShear (hΨ : IsOpenImmersion (Psi f W m)) : IsOpenImmersion (RestrictedRightShear f W m X' U hUW hU₂) := by
-  haveI : IsOpenImmersion (RestrictedRightShear f W m X' U hUW hU₂ ≫ jj f X') := by rw [restrictedRightShear_squareInclusion]; infer_instance
+  have : IsOpenImmersion (RestrictedRightShear f W m X' U hUW hU₂ ≫ jj f X') := by rw [restrictedRightShear_squareInclusion]; infer_instance
   exact IsOpenImmersion.of_comp _ (jj f X')
 
 theorem range_comp_base {A B C : Scheme.{u}} (φ : A ⟶ B) (ψ : B ⟶ C) :
@@ -758,10 +752,10 @@ include hmK in
 
 theorem firstAuxMap_eq_secondAuxMap :
     FF (X'.ι ≫ f) (UY f X' U) (mY f W m X' U hUW hU₂) = GG (X'.ι ≫ f) (UY f X' U) (mY f W m X' U hUW hU₂) := by
-  haveI : IsReduced (A (X'.ι ≫ f) (UY f X' U) (mY f W m X' U hUW hU₂) : Scheme.{u}) :=
+  have : IsReduced (A (X'.ι ≫ f) (UY f X' U) (mY f W m X' U hUW hU₂) : Scheme.{u}) :=
     AlgebraicGeometry.Smooth.isReduced_of_isReduced_of_isLocallyNoetherian
       (tA (X'.ι ≫ f) (UY f X' U) (mY f W m X' U hUW hU₂))
-  haveI : IsDominant (pullback.fst (tA (X'.ι ≫ f) (UY f X' U) (mY f W m X' U hUW hU₂))
+  have : IsDominant (pullback.fst (tA (X'.ι ≫ f) (UY f X' U) (mY f W m X' U hUW hU₂))
       (specGenericFibreInclusion R K)) :=
     isDominant_fst_specGenericFibreInclusion _
   refine ext_of_isDominant_of_isSeparated (X'.ι ≫ f) ?_
@@ -1080,7 +1074,7 @@ theorem specMap_apply_ne_closedPoint {A B : Type u} [CommRing A] [IsLocalRing A]
   intro h
   have h' : (PrimeSpectrum.comap f p).asIdeal = IsLocalRing.maximalIdeal A := by
     have := congrArg PrimeSpectrum.asIdeal h
-    first | exact this | simpa [IsLocalRing.closedPoint] using this
+    first | exact this
   rw [PrimeSpectrum.comap_asIdeal, hbot, Ideal.comap_bot_of_injective f hf] at h'
   exact hA h'.symm
 
@@ -1090,7 +1084,7 @@ theorem exists_ringHom_comp_eq {A B K : Type u} [CommRing A] [IsLocalRing A] [Co
     ∃ ψ : B →+* K, ψ.comp (algebraMap A B) = φ ∧ ∀ x ∈ IsLocalRing.maximalIdeal B, ψ x = 0 := by
   classical
 
-  haveI : IsLocalHom (algebraMap A B) := by
+  have : IsLocalHom (algebraMap A B) := by
     refine ⟨fun x hx => ?_⟩
     by_contra hxu
     have hxm : x ∈ IsLocalRing.maximalIdeal A := (IsLocalRing.mem_maximalIdeal x).mpr hxu
@@ -1101,15 +1095,15 @@ theorem exists_ringHom_comp_eq {A B K : Type u} [CommRing A] [IsLocalRing A] [Co
       rw [← Ideal.mem_comap, heq]; exact hxm
     exact (IsLocalRing.mem_maximalIdeal _).mp this hx
 
-  haveI : IsLocalHom φ := by
+  have : IsLocalHom φ := by
     refine ⟨fun x hx => ?_⟩
     by_contra hxu
     have := hφ x ((IsLocalRing.mem_maximalIdeal x).mpr hxu)
     rw [this] at hx
     exact not_isUnit_zero hx
   let φ' : IsLocalRing.ResidueField A →+* K := IsLocalRing.ResidueField.lift φ
-  letI : Algebra (IsLocalRing.ResidueField A) K := φ'.toAlgebra
-  haveI : Algebra.IsAlgebraic (IsLocalRing.ResidueField A) (IsLocalRing.ResidueField B) :=
+  let : Algebra (IsLocalRing.ResidueField A) K := φ'.toAlgebra
+  have : Algebra.IsAlgebraic (IsLocalRing.ResidueField A) (IsLocalRing.ResidueField B) :=
     Algebra.IsAlgebraic.of_finite _ _
   let ψ' : IsLocalRing.ResidueField B →ₐ[IsLocalRing.ResidueField A] K := IsAlgClosed.lift
   refine ⟨ψ'.toRingHom.comp (IsLocalRing.residue B), ?_, ?_⟩
@@ -1327,7 +1321,7 @@ theorem UX_le_D_of_strict (hS : Strict y U m) : E.UX ≤ E.D hS := (E.pm hS).le_
 
 theorem homOfLE_M (hS : Strict y U m) : E.X.homOfLE (E.UX_le_D_of_strict hS) ≫ E.M hS = E.hom := by
   have h := (E.pm hS).toPartialMap_toRationalMap_restrict
-  first | exact h | simpa [Scheme.PartialMap.restrict_hom] using h
+  first | exact h
 
 theorem le_D_of_hom (hS : Strict y U m) (V : E.X.Opens) (hUV : E.UX ≤ V) (g : (V : Scheme.{u}) ⟶ E.Y')
     (hg : E.X.homOfLE hUV ≫ g = E.hom) : V ≤ E.D hS := by
@@ -1343,7 +1337,7 @@ scoped instance isReduced_D (hS : Strict y U m) : IsReduced ((E.D hS : E.X.Opens
 
 theorem M_comp_y' (hS : Strict y U m) :
     E.M hS ≫ E.y' = (E.D hS).ι ≫ pullback.snd (pullback.fst y y ≫ y) E.s := by
-  haveI : IsDominant (E.X.homOfLE (E.UX_le_D_of_strict hS)) := Opens.isDominant_homOfLE (E.dense_baseChangedDomain hS) _
+  have : IsDominant (E.X.homOfLE (E.UX_le_D_of_strict hS)) := Opens.isDominant_homOfLE (E.dense_baseChangedDomain hS) _
   apply ext_of_isDominant (E.X.homOfLE (E.UX_le_D_of_strict hS))
   rw [← Category.assoc, E.homOfLE_M, hom_comp_y', ← Category.assoc, Scheme.homOfLE_ι]
 
@@ -1658,7 +1652,7 @@ theorem exists_next (hS : Strict y U m)
     rw [← hP₂π, Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply _ E.prX, hπ₁]
     exact E₂.mem_baseChangedDomain_of_ne_closedPoint hS _ hne
 
-  haveI : IsLocalHom (CommRingCat.ofHom ψ).hom := by
+  have : IsLocalHom (CommRingCat.ofHom ψ).hom := by
     refine ⟨fun x hx => ?_⟩
     by_contra hxu
     have := hψm x ((IsLocalRing.mem_maximalIdeal x).mpr hxu)
@@ -1833,23 +1827,23 @@ theorem main
   obtain ⟨R₁, _, _, _, _, _, _, _, _, _, a₁, -, ha₁, -⟩ :=
     AlgebraicGeometry.Smooth.exists_etale_discreteValuationRing_point_mem_of_henselian
       y ⊤ x₀ hx₀ trivial
-  letI : Algebra (base (K := K) hS hφ₀m).R' R₁ := ‹Algebra R R₁›
-  haveI : Module.Finite (base (K := K) hS hφ₀m).R' R₁ := ‹Module.Finite R R₁›
-  haveI : Algebra.Etale (base (K := K) hS hφ₀m).R' R₁ := ‹Algebra.Etale R R₁›
-  haveI : Module.FaithfullyFlat (base (K := K) hS hφ₀m).R' R₁ := ‹Module.FaithfullyFlat R R₁›
-  haveI : IsScalarTower R (base (K := K) hS hφ₀m).R' R₁ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  let : Algebra (base (K := K) hS hφ₀m).R' R₁ := ‹Algebra R R₁›
+  have : Module.Finite (base (K := K) hS hφ₀m).R' R₁ := ‹Module.Finite R R₁›
+  have : Algebra.Etale (base (K := K) hS hφ₀m).R' R₁ := ‹Algebra.Etale R R₁›
+  have : Module.FaithfullyFlat (base (K := K) hS hφ₀m).R' R₁ := ‹Module.FaithfullyFlat R R₁›
+  have : IsScalarTower R (base (K := K) hS hφ₀m).R' R₁ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   obtain ⟨E₁, hE₁sec, -, -⟩ := (base (K := K) hS hφ₀m).exists_next hS
     ((base (K := K) hS hφ₀m).t R₁ ≫ (base (K := K) hS hφ₀m).s) rfl a₁ (ha₁.trans (base (K := K) hS hφ₀m).s₂_eq)
 
-  haveI : LocallyOfFiniteType (pullback.snd (pullback.fst y y ≫ y) (Spec.map (CommRingCat.ofHom φ₀))) :=
+  have : LocallyOfFiniteType (pullback.snd (pullback.fst y y ≫ y) (Spec.map (CommRingCat.ofHom φ₀))) :=
     MorphismProperty.pullback_snd (P := @LocallyOfFiniteType) _ _ inferInstance
-  haveI : QuasiCompact (pullback.snd (pullback.fst y y ≫ y) (Spec.map (CommRingCat.ofHom φ₀))) :=
+  have : QuasiCompact (pullback.snd (pullback.fst y y ≫ y) (Spec.map (CommRingCat.ofHom φ₀))) :=
     MorphismProperty.pullback_snd (P := @QuasiCompact) _ _ inferInstance
-  haveI : IsLocallyNoetherian (Level.Ω y φ₀) :=
+  have : IsLocallyNoetherian (Level.Ω y φ₀) :=
     LocallyOfFiniteType.isLocallyNoetherian (pullback.snd (pullback.fst y y ≫ y) (Spec.map (CommRingCat.ofHom φ₀)))
-  haveI : CompactSpace ↥(Level.Ω y φ₀) :=
+  have : CompactSpace ↥(Level.Ω y φ₀) :=
     QuasiCompact.compactSpace_of_compactSpace (pullback.snd (pullback.fst y y ≫ y) (Spec.map (CommRingCat.ofHom φ₀)))
-  haveI : IsNoetherian (Level.Ω y φ₀) := {}
+  have : IsNoetherian (Level.Ω y φ₀) := {}
 
   obtain ⟨C, ⟨E, hEsec, rfl⟩, hmin⟩ := WellFounded.has_min (wellFounded_lt (α := TopologicalSpace.Closeds ↥(Level.Ω y φ₀)))
     {C | ∃ E : Level y U m K φ₀, E.HasSec ∧ (⟨E.Z hS, E.isClosed_Z hS⟩ : TopologicalSpace.Closeds ↥(Level.Ω y φ₀)) = C}
@@ -1860,11 +1854,11 @@ theorem main
     E.level_mul_assoc, E.hext, hEsec, ?_⟩
   intro R'' _ _ _ _ _ _ _ a ha
   by_contra hn
-  letI : Algebra R R'' := ((algebraMap E.R' R'').comp (algebraMap R E.R')).toAlgebra
-  haveI : IsScalarTower R E.R' R'' := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  haveI : Module.Finite R R'' := Module.Finite.trans E.R' R''
-  haveI : Algebra.Etale R R'' := Algebra.Etale.comp R E.R' R''
-  haveI : Module.FaithfullyFlat R R'' := Module.FaithfullyFlat.trans R E.R' R''
+  let : Algebra R R'' := ((algebraMap E.R' R'').comp (algebraMap R E.R')).toAlgebra
+  have : IsScalarTower R E.R' R'' := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  have : Module.Finite R R'' := Module.Finite.trans E.R' R''
+  have : Algebra.Etale R R'' := Algebra.Etale.comp R E.R' R''
+  have : Module.FaithfullyFlat R R'' := Module.FaithfullyFlat.trans R E.R' R''
   obtain ⟨b, hb⟩ := E.exists_not_mem_D hS (E.t R'' ≫ E.s) rfl a ha hn
   obtain ⟨E₂, hE₂sec, hsub, hne⟩ := E.exists_next hS (E.t R'' ≫ E.s) rfl a ha
   refine hmin ⟨E₂.Z hS, E₂.isClosed_Z hS⟩ ⟨E₂, hE₂sec, rfl⟩ (lt_of_le_of_ne hsub ?_)
@@ -2104,7 +2098,7 @@ namespace MaximalGeneralizationInClosed
 
 theorem exists_maximal_specializes {X : Scheme.{u}} (S : Set X) (hS : IsClosed S) (x : X) (hx : x ∈ S) :
     ∃ η ∈ S, η ⤳ x ∧ ∀ y ∈ S, y ⤳ η → y = η := by
-  haveI : QuasiSober S := hS.isClosedEmbedding_subtypeVal.quasiSober
+  have : QuasiSober S := hS.isClosedEmbedding_subtypeVal.quasiSober
   set Z : Set S := irreducibleComponent (⟨x, hx⟩ : S) with hZ
   have hZirr : IsIrreducible Z := isIrreducible_irreducibleComponent
   have hZcl : IsClosed Z :=
@@ -2247,16 +2241,16 @@ theorem solution
     NeronModelInfra.exists_forall_dense_preimage_fibre_comp_eq_comp_of_forall_dense_preimage_fibre_of_relativeGroupLaw
       K LXK f e W m hmK hΦ hΨ X' U hUW hU₁ hU₂ hU₃
 
-  haveI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  haveI : CompactSpace ↥X := QuasiCompact.compactSpace_of_compactSpace f
-  haveI : IsNoetherian X := {}
-  haveI : CompactSpace ↥(X' : Scheme.{u}) :=
+  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+  have : CompactSpace ↥X := QuasiCompact.compactSpace_of_compactSpace f
+  have : IsNoetherian X := {}
+  have : CompactSpace ↥(X' : Scheme.{u}) :=
     isCompact_iff_compactSpace.mp (TopologicalSpace.NoetherianSpace.isCompact (X' : Set X))
-  haveI : IsNoetherian (X' : Scheme.{u}) := {}
-  haveI : QuasiCompact (X'.ι ≫ f) := inferInstance
-  haveI : Smooth (X'.ι ≫ f) := inferInstance
-  haveI : IsSeparated (X'.ι ≫ f) := inferInstance
-  haveI : LocallyOfFiniteType (X'.ι ≫ f) := inferInstance
+  have : IsNoetherian (X' : Scheme.{u}) := {}
+  have : QuasiCompact (X'.ι ≫ f) := inferInstance
+  have : Smooth (X'.ι ≫ f) := inferInstance
+  have : IsSeparated (X'.ι ≫ f) := inferInstance
+  have : LocallyOfFiniteType (X'.ι ≫ f) := inferInstance
 
   have hYk : ∃ x : ↥(X' : Scheme.{u}), (X'.ι ≫ f).base x = IsLocalRing.closedPoint R := by
     obtain ⟨x₀, hx₀⟩ := hXk
@@ -2273,11 +2267,11 @@ theorem solution
       hext, hsec, hstat⟩ :=
     NeronModelInfra.exists_finite_etale_isOpenImmersion_forall_exists_translation_of_forall_dense_preimage_fibre_of_henselianLocalRing
       (X'.ι ≫ f) UY mY hY₁ hY₂ hYΦ hYΦ₁ hYΦ₂ hYΨ hYΨ₁ hYΨ₂ (fun t u v p q => restricted_mul_assoc t u v p q) hYk hgenY
-  haveI : Smooth y' := hsm
-  haveI : IsSeparated y' := hsep
-  haveI : LocallyOfFiniteType y' := hloft
-  haveI : QuasiCompact y' := hqc
-  haveI : IsOpenImmersion ι.1 := hιo
+  have : Smooth y' := hsm
+  have : IsSeparated y' := hsep
+  have : LocallyOfFiniteType y' := hloft
+  have : QuasiCompact y' := hqc
+  have : IsOpenImmersion ι.1 := hιo
 
   obtain ⟨U'', hle, m'', hm''m', hU''₁, hU''₂, hΦ'', hΦ''₁, hΦ''₂, hΨ'', hΨ''₁, hΨ''₂, hassoc'', hsq⟩ :=
     NeronModelInfra.exists_opens_forall_mem_of_mem_range_of_forall_exists_translation_of_henselianLocalRing

@@ -1,4 +1,3 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.CurveModel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
@@ -59,7 +58,7 @@ theorem theta_mem_nonunits (M : CurveModel K L) (x : closedPoints M.C)
     have ha : (a : L) ∈ (theta M x.1).range := by rw [hrange]; exact a.2
     obtain ⟨t, ht⟩ := ha
     exact ⟨t, Subtype.ext ht⟩
-  haveI : IsLocalHom θ' := IsLocalHom.of_surjective θ' hsurj
+  have : IsLocalHom θ' := IsLocalHom.of_surjective θ' hsurj
   have hnu : ¬ IsUnit (θ' g) := fun h => hg (isUnit_of_map_unit θ' g h)
   rw [ValuationSubring.mem_nonunits_iff_exists_mem_maximalIdeal]
   exact ⟨hmem g, (IsLocalRing.mem_maximalIdeal _).mpr hnu⟩

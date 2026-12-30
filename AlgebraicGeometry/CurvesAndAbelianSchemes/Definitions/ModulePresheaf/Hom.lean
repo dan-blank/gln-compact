@@ -21,7 +21,7 @@ variable (π : V ⟶ Spec (.of R)) (K : V.OrderedAffineCover)
 
 theorem isAffineOpen_inf_of_isSeparated [IsSeparated π] {U W : V.Opens} (hU : IsAffineOpen U)
     (hW : IsAffineOpen W) : IsAffineOpen (U ⊓ W) := by
-  haveI : IsAffineHom (pullback.diagonal π) := inferInstance
+  have : IsAffineHom (pullback.diagonal π) := inferInstance
   exact isAffineHom_diagonal_iff.mp this ⊤ (isAffineOpen_top _) U (by simp) W (by simp) hU hW
 
 theorem isAffineOpen_inter [IsSeparated π] {i : ℕ} (s : K.Idx i) : IsAffineOpen (K.inter s) := by

@@ -1,7 +1,5 @@
-import Mathlib
 import ForMathlib.Compatibility.Statements
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Smooth.NormalLocalization
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModel.SmoothnessDefect
 section
 namespace FermatProofs.S_Algebra_isSmoothAt_of_le_of_finrank_tensorProduct_kaehlerDifferential_eq
@@ -61,7 +59,7 @@ include hg in
 
 theorem localRingHom_surjective : Function.Surjective (Localization.localRingHom I p g hI) := by
   subst hI
-  haveI : IsLocalization (Submonoid.map g (Ideal.comap g p).primeCompl) (Localization.AtPrime p) := by
+  have : IsLocalization (Submonoid.map g (Ideal.comap g p).primeCompl) (Localization.AtPrime p) := by
     rw [map_primeCompl_comap_eq g hg p]; infer_instance
   exact IsLocalization.map_surjective_of_surjective (Ideal.comap g p).primeCompl
     (Localization.AtPrime (Ideal.comap g p)) (Localization.AtPrime p) hg
@@ -157,7 +155,7 @@ theorem eq_bot_of_finrank_tensor_eq_zero
     (k : Type u) [Field k] [Algebra T k]
     [Algebra (IsLocalRing.ResidueField T) k] [IsScalarTower T (IsLocalRing.ResidueField T) k]
     (h : Module.finrank k (k ⊗[T] K) = 0) : K = ⊥ := by
-  haveI : Module.Finite T K := Module.Finite.iff_fg.mpr hK
+  have : Module.Finite T K := Module.Finite.iff_fg.mpr hK
   have e : k ⊗[T] K ≃ₗ[k] k ⊗[IsLocalRing.ResidueField T] (IsLocalRing.ResidueField T ⊗[T] K) :=
     (AlgebraTensorModule.cancelBaseChange T (IsLocalRing.ResidueField T) k k K).symm
   have h0 : Module.finrank (IsLocalRing.ResidueField T) (IsLocalRing.ResidueField T ⊗[T] K) = 0 := by
@@ -172,7 +170,7 @@ theorem finrank_residueField_tensor_kaehler_localization
     Module.finrank p.ResidueField
         (p.ResidueField ⊗[Localization.AtPrime p] Ω[Localization.AtPrime p⁄R]) =
       Module.finrank p.ResidueField (p.ResidueField ⊗[A] Ω[A⁄R]) := by
-  haveI : Algebra.FormallyEtale A (Localization.AtPrime p) :=
+  have : Algebra.FormallyEtale A (Localization.AtPrime p) :=
     Algebra.FormallyEtale.of_isLocalization (M := p.primeCompl)
   have eΩ := KaehlerDifferential.tensorKaehlerEquivOfFormallyEtale R A (Localization.AtPrime p)
   exact ((eΩ.symm.baseChange (Localization.AtPrime p) p.ResidueField _ _) ≪≫ₗ
@@ -189,12 +187,12 @@ theorem isDomain_localization_of_isSmoothAt
     rw [Set.disjoint_left]
     rintro _ ⟨n, rfl⟩ hn
     exact hf (‹P.IsPrime›.mem_of_pow_mem n hn)
-  haveI hP' : (P.map (algebraMap C (Localization.Away f))).IsPrime :=
+  have hP' : (P.map (algebraMap C (Localization.Away f))).IsPrime :=
     IsLocalization.isPrime_of_isPrime_disjoint (Submonoid.powers f) _ P ‹_› hdisj
   have hcomap : (P.map (algebraMap C (Localization.Away f))).comap
       (algebraMap C (Localization.Away f)) = P :=
     IsLocalization.under_map_of_isPrime_disjoint (Submonoid.powers f) _ ‹_› hdisj
-  haveI : IsDomain (Localization.AtPrime (P.map (algebraMap C (Localization.Away f)))) :=
+  have : IsDomain (Localization.AtPrime (P.map (algebraMap C (Localization.Away f)))) :=
     (Algebra.Smooth.isDomain_and_isIntegrallyClosed_of_isLocalization_atPrime R (Localization.Away f)
       (P.map (algebraMap C (Localization.Away f))) _).1
   have hloc : IsLocalization.AtPrime (Localization.AtPrime (P.map (algebraMap C (Localization.Away f))))
@@ -242,7 +240,7 @@ theorem isSmoothAt_of_relations (g : B →ₐ[R] A) (hg : Function.Surjective g)
     rw [hJ₀, Ideal.span_le]
     rintro _ ⟨i, rfl⟩
     exact hz i
-  haveI : Algebra.FinitePresentation R (B ⧸ J₀) :=
+  have : Algebra.FinitePresentation R (B ⧸ J₀) :=
     Algebra.FinitePresentation.quotient ⟨(Set.finite_range z).toFinset, by simp [hJ₀]⟩
   set π : B ⧸ J₀ →ₐ[R] A := Ideal.Quotient.liftₐ J₀ g hJ₀le with hπdef
   have hπmk : ∀ b : B, π (Ideal.Quotient.mk J₀ b) = g b := fun b => rfl
@@ -284,48 +282,48 @@ theorem isSmoothAt_of_relations (g : B →ₐ[R] A) (hg : Function.Surjective g)
       Localization.localRingHom_to_map]
     rfl
 
-  letI iPS : Algebra (Localization.AtPrime 𝔓) (Localization.AtPrime p) := φ.toAlgebra
-  letI iPS' : Algebra (Localization.AtPrime 𝔓) (Localization.AtPrime 𝔓C) := χ.toAlgebra
-  letI iS'S : Algebra (Localization.AtPrime 𝔓C) (Localization.AtPrime p) := φ'.toAlgebra
-  letI iTU : Algebra (Localization.AtPrime 𝔮C) (Localization.AtPrime q) := φq.toAlgebra
-  haveI : IsScalarTower R (Localization.AtPrime 𝔓) (Localization.AtPrime p) :=
+  let iPS : Algebra (Localization.AtPrime 𝔓) (Localization.AtPrime p) := φ.toAlgebra
+  let iPS' : Algebra (Localization.AtPrime 𝔓) (Localization.AtPrime 𝔓C) := χ.toAlgebra
+  let iS'S : Algebra (Localization.AtPrime 𝔓C) (Localization.AtPrime p) := φ'.toAlgebra
+  let iTU : Algebra (Localization.AtPrime 𝔮C) (Localization.AtPrime q) := φq.toAlgebra
+  have : IsScalarTower R (Localization.AtPrime 𝔓) (Localization.AtPrime p) :=
     IsScalarTower.of_algebraMap_eq fun r => (localRingHom_algebraMap g p 𝔓 rfl r).symm
-  haveI : IsScalarTower R (Localization.AtPrime 𝔓C) (Localization.AtPrime p) :=
+  have : IsScalarTower R (Localization.AtPrime 𝔓C) (Localization.AtPrime p) :=
     IsScalarTower.of_algebraMap_eq fun r => (localRingHom_algebraMap π p 𝔓C rfl r).symm
-  haveI : IsScalarTower R (Localization.AtPrime 𝔮C) (Localization.AtPrime q) :=
+  have : IsScalarTower R (Localization.AtPrime 𝔮C) (Localization.AtPrime q) :=
     IsScalarTower.of_algebraMap_eq fun r => (localRingHom_algebraMap π q 𝔮C rfl r).symm
-  haveI : IsScalarTower R (Localization.AtPrime 𝔓) (Localization.AtPrime 𝔓C) :=
+  have : IsScalarTower R (Localization.AtPrime 𝔓) (Localization.AtPrime 𝔓C) :=
     IsScalarTower.of_algebraMap_eq fun r => by
       change _ = χ _
       rw [hχ, IsScalarTower.algebraMap_apply R B (Localization.AtPrime 𝔓),
         Localization.localRingHom_to_map,
         IsScalarTower.algebraMap_apply R (B ⧸ J₀) (Localization.AtPrime 𝔓C)]
       rfl
-  haveI : IsScalarTower (Localization.AtPrime 𝔓) (Localization.AtPrime 𝔓C) (Localization.AtPrime p) :=
+  have : IsScalarTower (Localization.AtPrime 𝔓) (Localization.AtPrime 𝔓C) (Localization.AtPrime p) :=
     IsScalarTower.of_algebraMap_eq fun x => (RingHom.congr_fun hφ'χ x).symm
 
-  letI iPκ : Algebra (Localization.AtPrime 𝔓) p.ResidueField :=
+  let iPκ : Algebra (Localization.AtPrime 𝔓) p.ResidueField :=
     ((algebraMap (Localization.AtPrime p) p.ResidueField).comp φ).toAlgebra
-  haveI : IsScalarTower (Localization.AtPrime 𝔓) (Localization.AtPrime p) p.ResidueField :=
+  have : IsScalarTower (Localization.AtPrime 𝔓) (Localization.AtPrime p) p.ResidueField :=
     IsScalarTower.of_algebraMap_eq fun _ => rfl
-  letI iPκ' : Algebra (Localization.AtPrime 𝔓) 𝔓C.ResidueField :=
+  let iPκ' : Algebra (Localization.AtPrime 𝔓) 𝔓C.ResidueField :=
     ((algebraMap (Localization.AtPrime 𝔓C) 𝔓C.ResidueField).comp χ).toAlgebra
-  haveI : IsScalarTower (Localization.AtPrime 𝔓) (Localization.AtPrime 𝔓C) 𝔓C.ResidueField :=
+  have : IsScalarTower (Localization.AtPrime 𝔓) (Localization.AtPrime 𝔓C) 𝔓C.ResidueField :=
     IsScalarTower.of_algebraMap_eq fun _ => rfl
-  letI iTκU : Algebra (Localization.AtPrime 𝔮C) q.ResidueField :=
+  let iTκU : Algebra (Localization.AtPrime 𝔮C) q.ResidueField :=
     ((algebraMap (Localization.AtPrime q) q.ResidueField).comp φq).toAlgebra
-  haveI : IsScalarTower (Localization.AtPrime 𝔮C) (Localization.AtPrime q) q.ResidueField :=
+  have : IsScalarTower (Localization.AtPrime 𝔮C) (Localization.AtPrime q) q.ResidueField :=
     IsScalarTower.of_algebraMap_eq fun _ => rfl
 
-  haveI : Algebra.FormallyEtale B (Localization.AtPrime 𝔓) :=
+  have : Algebra.FormallyEtale B (Localization.AtPrime 𝔓) :=
     Algebra.FormallyEtale.of_isLocalization (M := 𝔓.primeCompl)
-  haveI : Algebra.FormallySmooth R (Localization.AtPrime 𝔓) :=
+  have : Algebra.FormallySmooth R (Localization.AtPrime 𝔓) :=
     Algebra.FormallySmooth.comp R B (Localization.AtPrime 𝔓)
   have eΩP : Localization.AtPrime 𝔓 ⊗[B] Ω[B⁄R] ≃ₗ[Localization.AtPrime 𝔓]
       Ω[Localization.AtPrime 𝔓⁄R] :=
     KaehlerDifferential.tensorKaehlerEquivOfFormallyEtale R B (Localization.AtPrime 𝔓)
-  haveI : Module.Free (Localization.AtPrime 𝔓) Ω[Localization.AtPrime 𝔓⁄R] := Module.Free.of_equiv eΩP
-  haveI : Module.Finite (Localization.AtPrime 𝔓) Ω[Localization.AtPrime 𝔓⁄R] :=
+  have : Module.Free (Localization.AtPrime 𝔓) Ω[Localization.AtPrime 𝔓⁄R] := Module.Free.of_equiv eΩP
+  have : Module.Finite (Localization.AtPrime 𝔓) Ω[Localization.AtPrime 𝔓⁄R] :=
     Module.Finite.equiv eΩP
   have hrankP : Module.finrank (Localization.AtPrime 𝔓) Ω[Localization.AtPrime 𝔓⁄R] =
       Module.finrank B Ω[B⁄R] := by
@@ -342,7 +340,7 @@ theorem isSmoothAt_of_relations (g : B →ₐ[R] A) (hg : Function.Surjective g)
   have hli' : LinearIndependent 𝔓C.ResidueField (fun i => (1 : 𝔓C.ResidueField)
       ⊗ₜ[Localization.AtPrime 𝔓] D R (Localization.AtPrime 𝔓)
         (algebraMap B (Localization.AtPrime 𝔓) (z i))) := by
-    haveI : IsLocalHom φ' := Localization.isLocalHom_localRingHom 𝔓C p π.toRingHom rfl
+    have : IsLocalHom φ' := Localization.isLocalHom_localRingHom 𝔓C p π.toRingHom rfl
     refine linearIndependent_one_tmul_of_map (IsLocalRing.ResidueField.map φ') ?_ _ hli
     refine RingHom.ext fun x => ?_
     change IsLocalRing.ResidueField.map φ' (IsLocalRing.residue _ (χ x)) =
@@ -358,13 +356,13 @@ theorem isSmoothAt_of_relations (g : B →ₐ[R] A) (hg : Function.Surjective g)
       (exists_sum_smul_one_tmul 𝔓C.ResidueField _ _ hkerspan) ?_
     convert hli' using 2 with i
     rw [cotangentComplexBaseChange_tmul, one_smul, kerToTensor_apply]
-  haveI hS'sm : Algebra.IsSmoothAt R 𝔓C :=
+  have hS'sm : Algebra.IsSmoothAt R 𝔓C :=
     (Algebra.FormallySmooth.iff_injective_cotangentComplexBaseChange_residueField (R := R)
       (S := Localization.AtPrime 𝔓C) (Localization.AtPrime 𝔓) hχsurj
         (IsNoetherian.noetherian _)).mpr hinj'
 
-  haveI : Module.Finite (Localization.AtPrime 𝔓C) Ω[Localization.AtPrime 𝔓C⁄R] := inferInstance
-  haveI : Module.Free (Localization.AtPrime 𝔓C) Ω[Localization.AtPrime 𝔓C⁄R] :=
+  have : Module.Finite (Localization.AtPrime 𝔓C) Ω[Localization.AtPrime 𝔓C⁄R] := inferInstance
+  have : Module.Free (Localization.AtPrime 𝔓C) Ω[Localization.AtPrime 𝔓C⁄R] :=
     Module.free_of_flat_of_isLocalRing
   have hcountS' := finrank_tensor_kaehler_eq_finrank_range_add (R := R) hχsurj 𝔓C.ResidueField
   have hrange' : Module.finrank 𝔓C.ResidueField (LinearMap.range (cotangentComplexBaseChange R
@@ -383,7 +381,7 @@ theorem isSmoothAt_of_relations (g : B →ₐ[R] A) (hg : Function.Surjective g)
       rw [← finrank_top, ← hspan]
       exact finrank_range_le_card _
     ·
-      haveI : Module.Finite (Localization.AtPrime 𝔓)
+      have : Module.Finite (Localization.AtPrime 𝔓)
           (RingHom.ker (algebraMap (Localization.AtPrime 𝔓) (Localization.AtPrime 𝔓C))) :=
         Module.Finite.iff_fg.mpr (IsNoetherian.noetherian _)
       refine LinearIndependent.fintype_card_le_finrank (b := fun i => (1 : 𝔓C.ResidueField)
@@ -401,39 +399,39 @@ theorem isSmoothAt_of_relations (g : B →ₐ[R] A) (hg : Function.Surjective g)
     rw [hrange', Module.finrank_baseChange, hrankP, hcount] at hcountS'
     omega
 
-  haveI : IsDomain (Localization.AtPrime 𝔓C) := isDomain_localization_of_isSmoothAt (R := R) 𝔓C
+  have : IsDomain (Localization.AtPrime 𝔓C) := isDomain_localization_of_isSmoothAt (R := R) 𝔓C
 
-  haveI hTsm : Algebra.IsSmoothAt R 𝔮C := by
+  have hTsm : Algebra.IsSmoothAt R 𝔮C := by
     have hmem : (⟨𝔓C, inferInstance⟩ : PrimeSpectrum (B ⧸ J₀)) ∈ Algebra.smoothLocus R (B ⧸ J₀) :=
       hS'sm
     have hspec : (⟨𝔮C, inferInstance⟩ : PrimeSpectrum (B ⧸ J₀)) ⤳ ⟨𝔓C, inferInstance⟩ :=
       (PrimeSpectrum.le_iff_specializes _ _).mp h𝔮𝔓
     exact hspec.mem_open Algebra.isOpen_smoothLocus hmem
 
-  letI iS'T : Algebra (Localization.AtPrime 𝔓C) (Localization.AtPrime 𝔮C) :=
+  let iS'T : Algebra (Localization.AtPrime 𝔓C) (Localization.AtPrime 𝔮C) :=
     IsLocalization.localizationAlgebraOfSubmonoidLe (Localization.AtPrime 𝔓C)
       (Localization.AtPrime 𝔮C) 𝔓C.primeCompl 𝔮C.primeCompl
       (fun x hx h => hx (h𝔮𝔓 h))
-  haveI : IsScalarTower (B ⧸ J₀) (Localization.AtPrime 𝔓C) (Localization.AtPrime 𝔮C) :=
+  have : IsScalarTower (B ⧸ J₀) (Localization.AtPrime 𝔓C) (Localization.AtPrime 𝔮C) :=
     IsLocalization.localization_isScalarTower_of_submonoid_le _ _ _ _ _
-  haveI : IsScalarTower R (Localization.AtPrime 𝔓C) (Localization.AtPrime 𝔮C) :=
+  have : IsScalarTower R (Localization.AtPrime 𝔓C) (Localization.AtPrime 𝔮C) :=
     IsScalarTower.of_algebraMap_eq fun r => by
       rw [IsScalarTower.algebraMap_apply R (B ⧸ J₀) (Localization.AtPrime 𝔮C),
         IsScalarTower.algebraMap_apply R (B ⧸ J₀) (Localization.AtPrime 𝔓C),
         ← IsScalarTower.algebraMap_apply (B ⧸ J₀)]
-  haveI : IsLocalization (𝔮C.primeCompl.map (algebraMap (B ⧸ J₀) (Localization.AtPrime 𝔓C)))
+  have : IsLocalization (𝔮C.primeCompl.map (algebraMap (B ⧸ J₀) (Localization.AtPrime 𝔓C)))
       (Localization.AtPrime 𝔮C) :=
     IsLocalization.isLocalization_of_submonoid_le _ _ 𝔓C.primeCompl 𝔮C.primeCompl
       (fun x hx h => hx (h𝔮𝔓 h))
-  haveI : Algebra.FormallyEtale (Localization.AtPrime 𝔓C) (Localization.AtPrime 𝔮C) :=
+  have : Algebra.FormallyEtale (Localization.AtPrime 𝔓C) (Localization.AtPrime 𝔮C) :=
     Algebra.FormallyEtale.of_isLocalization
       (M := 𝔮C.primeCompl.map (algebraMap (B ⧸ J₀) (Localization.AtPrime 𝔓C)))
   have eΩT : Localization.AtPrime 𝔮C ⊗[Localization.AtPrime 𝔓C] Ω[Localization.AtPrime 𝔓C⁄R]
       ≃ₗ[Localization.AtPrime 𝔮C] Ω[Localization.AtPrime 𝔮C⁄R] :=
     KaehlerDifferential.tensorKaehlerEquivOfFormallyEtale R _ _
-  haveI : Module.Free (Localization.AtPrime 𝔮C) Ω[Localization.AtPrime 𝔮C⁄R] :=
+  have : Module.Free (Localization.AtPrime 𝔮C) Ω[Localization.AtPrime 𝔮C⁄R] :=
     Module.Free.of_equiv eΩT
-  haveI : Module.Finite (Localization.AtPrime 𝔮C) Ω[Localization.AtPrime 𝔮C⁄R] :=
+  have : Module.Finite (Localization.AtPrime 𝔮C) Ω[Localization.AtPrime 𝔮C⁄R] :=
     Module.Finite.equiv eΩT
   have hrankT : Module.finrank (Localization.AtPrime 𝔮C) Ω[Localization.AtPrime 𝔮C⁄R] =
       Module.finrank q.ResidueField (q.ResidueField ⊗[A] Ω[A⁄R]) := by
@@ -448,10 +446,10 @@ theorem isSmoothAt_of_relations (g : B →ₐ[R] A) (hg : Function.Surjective g)
   rw [Module.finrank_baseChange, hrankT, finrank_residueField_tensor_kaehler_localization,
     LinearMap.finrank_range_of_inj hinjU] at hcountU
   have hkerU : RingHom.ker φq = ⊥ := by
-    haveI : IsLocalHom φq := Localization.isLocalHom_localRingHom 𝔮C q π.toRingHom rfl
-    letI : Algebra (IsLocalRing.ResidueField (Localization.AtPrime 𝔮C)) q.ResidueField :=
+    have : IsLocalHom φq := Localization.isLocalHom_localRingHom 𝔮C q π.toRingHom rfl
+    let : Algebra (IsLocalRing.ResidueField (Localization.AtPrime 𝔮C)) q.ResidueField :=
       (IsLocalRing.ResidueField.map φq).toAlgebra
-    haveI : IsScalarTower (Localization.AtPrime 𝔮C)
+    have : IsScalarTower (Localization.AtPrime 𝔮C)
         (IsLocalRing.ResidueField (Localization.AtPrime 𝔮C)) q.ResidueField :=
       IsScalarTower.of_algebraMap_eq fun x => by
         change IsLocalRing.residue _ (φq x) = IsLocalRing.ResidueField.map φq (IsLocalRing.residue _ x)
@@ -510,22 +508,22 @@ theorem solution
   set φ : Localization.AtPrime 𝔓 →+* Localization.AtPrime p :=
     Localization.localRingHom 𝔓 p g.toRingHom rfl with hφ
   have hφsurj : Function.Surjective φ := localRingHom_surjective g.toRingHom hg p 𝔓 rfl
-  letI iPS : Algebra (Localization.AtPrime 𝔓) (Localization.AtPrime p) := φ.toAlgebra
-  haveI : IsScalarTower R (Localization.AtPrime 𝔓) (Localization.AtPrime p) :=
+  let iPS : Algebra (Localization.AtPrime 𝔓) (Localization.AtPrime p) := φ.toAlgebra
+  have : IsScalarTower R (Localization.AtPrime 𝔓) (Localization.AtPrime p) :=
     IsScalarTower.of_algebraMap_eq fun r => (localRingHom_algebraMap g p 𝔓 rfl r).symm
-  letI iPκ : Algebra (Localization.AtPrime 𝔓) p.ResidueField :=
+  let iPκ : Algebra (Localization.AtPrime 𝔓) p.ResidueField :=
     ((algebraMap (Localization.AtPrime p) p.ResidueField).comp
       (Localization.localRingHom (Ideal.comap g.toRingHom p) p g.toRingHom rfl)).toAlgebra
-  haveI : IsScalarTower (Localization.AtPrime 𝔓) (Localization.AtPrime p) p.ResidueField :=
+  have : IsScalarTower (Localization.AtPrime 𝔓) (Localization.AtPrime p) p.ResidueField :=
     IsScalarTower.of_algebraMap_eq fun _ => rfl
 
-  haveI : Algebra.FormallyEtale (MvPolynomial (Fin n) R) (Localization.AtPrime 𝔓) :=
+  have : Algebra.FormallyEtale (MvPolynomial (Fin n) R) (Localization.AtPrime 𝔓) :=
     Algebra.FormallyEtale.of_isLocalization (M := 𝔓.primeCompl)
   have eΩP : Localization.AtPrime 𝔓 ⊗[MvPolynomial (Fin n) R] Ω[MvPolynomial (Fin n) R⁄R]
       ≃ₗ[Localization.AtPrime 𝔓] Ω[Localization.AtPrime 𝔓⁄R] :=
     KaehlerDifferential.tensorKaehlerEquivOfFormallyEtale R (MvPolynomial (Fin n) R) _
-  haveI : Module.Free (Localization.AtPrime 𝔓) Ω[Localization.AtPrime 𝔓⁄R] := Module.Free.of_equiv eΩP
-  haveI : Module.Finite (Localization.AtPrime 𝔓) Ω[Localization.AtPrime 𝔓⁄R] :=
+  have : Module.Free (Localization.AtPrime 𝔓) Ω[Localization.AtPrime 𝔓⁄R] := Module.Free.of_equiv eΩP
+  have : Module.Finite (Localization.AtPrime 𝔓) Ω[Localization.AtPrime 𝔓⁄R] :=
     Module.Finite.equiv eΩP
   have hrankP : Module.finrank (Localization.AtPrime 𝔓) Ω[Localization.AtPrime 𝔓⁄R] =
       Module.finrank (MvPolynomial (Fin n) R) Ω[MvPolynomial (Fin n) R⁄R] := by
@@ -568,8 +566,8 @@ theorem solution
       exact ⟨u j, rfl⟩
 
   obtain ⟨ι, a, hainj, hspan, hli⟩ := exists_linearIndependent' (K := p.ResidueField) v
-  haveI : Finite ι := Finite.of_injective a hainj
-  letI : Fintype ι := Fintype.ofFinite ι
+  have : Finite ι := Finite.of_injective a hainj
+  let : Fintype ι := Fintype.ofFinite ι
   have hcard : Fintype.card ι = Module.finrank p.ResidueField (LinearMap.range
       (cotangentComplexBaseChange R (Localization.AtPrime p) (Localization.AtPrime 𝔓)
         p.ResidueField)) := by
@@ -635,16 +633,16 @@ theorem mem_smoothLocus_iff [LocallyOfFinitePresentation f] (x : X) :
     x ∈ f.smoothLocus ↔
       @Algebra.FormallySmooth R (X.presheaf.stalk x) _ _ (stalkAlgebra f x) := by
   rw [Scheme.Hom.mem_smoothLocus]
-  letI : Algebra R (X.presheaf.stalk x) := stalkAlgebra f x
-  letI iRL : Algebra R ((Spec (CommRingCat.of R)).presheaf.stalk (f x)) :=
+  let : Algebra R (X.presheaf.stalk x) := stalkAlgebra f x
+  let iRL : Algebra R ((Spec (CommRingCat.of R)).presheaf.stalk (f x)) :=
     StructureSheaf.stalkAlgebra R (f x)
-  haveI : IsLocalization.AtPrime ((Spec (CommRingCat.of R)).presheaf.stalk (f x)) (f x).asIdeal :=
+  have : IsLocalization.AtPrime ((Spec (CommRingCat.of R)).presheaf.stalk (f x)) (f x).asIdeal :=
     StructureSheaf.IsLocalization.to_stalk R (f x)
-  letI : Algebra ((Spec (CommRingCat.of R)).presheaf.stalk (f x)) (X.presheaf.stalk x) :=
+  let : Algebra ((Spec (CommRingCat.of R)).presheaf.stalk (f x)) (X.presheaf.stalk x) :=
     (f.stalkMap x).hom.toAlgebra
-  haveI : IsScalarTower R ((Spec (CommRingCat.of R)).presheaf.stalk (f x)) (X.presheaf.stalk x) :=
+  have : IsScalarTower R ((Spec (CommRingCat.of R)).presheaf.stalk (f x)) (X.presheaf.stalk x) :=
     IsScalarTower.of_algebraMap_eq fun r => (stalkMap_toStalk f x r).symm
-  haveI : Algebra.FormallyEtale R ((Spec (CommRingCat.of R)).presheaf.stalk (f x)) :=
+  have : Algebra.FormallyEtale R ((Spec (CommRingCat.of R)).presheaf.stalk (f x)) :=
     Algebra.FormallyEtale.of_isLocalization (M := (f x).asIdeal.primeCompl)
   change Algebra.FormallySmooth ((Spec (CommRingCat.of R)).presheaf.stalk (f x))
     (X.presheaf.stalk x) ↔ _
@@ -659,9 +657,9 @@ theorem sectionsAlgebra_isScalarTower (V : X.Opens) (x : X) (hxV : x ∈ V) :
     letI := stalkAlgebra f x
     letI := X.presheaf.algebra_section_stalk (⟨x, hxV⟩ : V)
     IsScalarTower R Γ(X, V) (X.presheaf.stalk x) := by
-  letI := sectionsAlgebra f V
-  letI := stalkAlgebra f x
-  letI := X.presheaf.algebra_section_stalk (⟨x, hxV⟩ : V)
+  let := sectionsAlgebra f V
+  let := stalkAlgebra f x
+  let := X.presheaf.algebra_section_stalk (⟨x, hxV⟩ : V)
   refine IsScalarTower.of_algebraMap_eq fun r => ?_
   change stalkAlgebraMap f x r = (X.presheaf.germ V x hxV).hom
     ((f.appLE ⊤ V le_top).hom ((Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom r))
@@ -723,8 +721,8 @@ theorem finrank_tensor_eq_finrank_residueField_tensor
     rw [Ideal.Quotient.lift_mk] at ha
     exact Ideal.Quotient.eq_zero_iff_mem.mpr (hker ▸ ha)
   let g : p.ResidueField →+* F := IsFractionRing.lift (K := p.ResidueField) hinj
-  letI : Algebra p.ResidueField F := g.toAlgebra
-  haveI : IsScalarTower A p.ResidueField F := IsScalarTower.of_algebraMap_eq fun a => by
+  let : Algebra p.ResidueField F := g.toAlgebra
+  have : IsScalarTower A p.ResidueField F := IsScalarTower.of_algebraMap_eq fun a => by
     change algebraMap A F a = g (algebraMap A p.ResidueField a)
     rw [← Ideal.algebraMap_quotient_residueField_mk (I := p)]
     change _ = IsFractionRing.lift hinj _
@@ -765,8 +763,8 @@ theorem solution
     smoothnessDefect f a = 0 ↔ a (IsLocalRing.closedPoint R') ∈ f.smoothLocus := by
 
   set x : X := a (IsLocalRing.closedPoint R') with hx
-  letI iRS : Algebra R (X.presheaf.stalk x) := stalkAlgebra f x
-  letI iSR' : Algebra (X.presheaf.stalk x) R' := pointAlgebra a
+  let iRS : Algebra R (X.presheaf.stalk x) := stalkAlgebra f x
+  let iSR' : Algebra (X.presheaf.stalk x) R' := pointAlgebra a
   rw [smoothnessDefect_def, Module.length_eq_zero_iff, mem_smoothLocus_iff]
   change Subsingleton (Submodule.torsion R' (R' ⊗[X.presheaf.stalk x] Ω[X.presheaf.stalk x⁄R])) ↔
     Algebra.FormallySmooth R (X.presheaf.stalk x)
@@ -774,8 +772,8 @@ theorem solution
   swap
   ·
     intro hsm
-    haveI : Module.Flat R' (R' ⊗[X.presheaf.stalk x] Ω[X.presheaf.stalk x⁄R]) := inferInstance
-    haveI : Module.IsTorsionFree R' (R' ⊗[X.presheaf.stalk x] Ω[X.presheaf.stalk x⁄R]) :=
+    have : Module.Flat R' (R' ⊗[X.presheaf.stalk x] Ω[X.presheaf.stalk x⁄R]) := inferInstance
+    have : Module.IsTorsionFree R' (R' ⊗[X.presheaf.stalk x] Ω[X.presheaf.stalk x⁄R]) :=
       inferInstance
     rw [(Submodule.isTorsionFree_iff_torsion_eq_bot).mp this]
     infer_instance
@@ -788,13 +786,13 @@ theorem solution
       ((PrimeSpectrum.le_iff_specializes ⊥ (IsLocalRing.closedPoint R')).mp bot_le).map a.continuous
     have hyV : y ∈ V := hyx.mem_open V.2 hxV
 
-    letI iRA : Algebra R Γ(X, V) := sectionsAlgebra f V
-    letI iAS : Algebra Γ(X, V) (X.presheaf.stalk x) := X.presheaf.algebra_section_stalk (⟨x, hxV⟩ : V)
-    haveI : IsScalarTower R Γ(X, V) (X.presheaf.stalk x) := sectionsAlgebra_isScalarTower f V x hxV
-    haveI : Algebra.FiniteType R Γ(X, V) := finiteType_sectionsAlgebra f V hV
-    letI iAR' : Algebra Γ(X, V) R' :=
+    let iRA : Algebra R Γ(X, V) := sectionsAlgebra f V
+    let iAS : Algebra Γ(X, V) (X.presheaf.stalk x) := X.presheaf.algebra_section_stalk (⟨x, hxV⟩ : V)
+    have : IsScalarTower R Γ(X, V) (X.presheaf.stalk x) := sectionsAlgebra_isScalarTower f V x hxV
+    have : Algebra.FiniteType R Γ(X, V) := finiteType_sectionsAlgebra f V hV
+    let iAR' : Algebra Γ(X, V) R' :=
       ((algebraMap (X.presheaf.stalk x) R').comp (algebraMap Γ(X, V) (X.presheaf.stalk x))).toAlgebra
-    haveI : IsScalarTower Γ(X, V) (X.presheaf.stalk x) R' := IsScalarTower.of_algebraMap_eq fun _ => rfl
+    have : IsScalarTower Γ(X, V) (X.presheaf.stalk x) R' := IsScalarTower.of_algebraMap_eq fun _ => rfl
     have hψ : algebraMap Γ(X, V) R' = pointHom a hxV := rfl
 
     set p : Ideal Γ(X, V) := (hV.primeIdealOf ⟨x, hxV⟩).asIdeal with hp
@@ -810,42 +808,42 @@ theorem solution
       exact fun b hb => by
         rw [RingHom.mem_ker] at hb
         simp [Ideal.mem_comap, hb]
-    haveI : IsLocalization.AtPrime (X.presheaf.stalk x) p := hV.isLocalization_stalk ⟨x, hxV⟩
-    haveI : Algebra.FormallyEtale Γ(X, V) (X.presheaf.stalk x) :=
+    have : IsLocalization.AtPrime (X.presheaf.stalk x) p := hV.isLocalization_stalk ⟨x, hxV⟩
+    have : Algebra.FormallyEtale Γ(X, V) (X.presheaf.stalk x) :=
       Algebra.FormallyEtale.of_isLocalization (M := p.primeCompl)
 
-    haveI : Algebra.IsSmoothAt R q := by
-      letI iRSy : Algebra R (X.presheaf.stalk y) := stalkAlgebra f y
-      letI iASy : Algebra Γ(X, V) (X.presheaf.stalk y) :=
+    have : Algebra.IsSmoothAt R q := by
+      let iRSy : Algebra R (X.presheaf.stalk y) := stalkAlgebra f y
+      let iASy : Algebra Γ(X, V) (X.presheaf.stalk y) :=
         X.presheaf.algebra_section_stalk (⟨y, hyV⟩ : V)
-      haveI : IsScalarTower R Γ(X, V) (X.presheaf.stalk y) := sectionsAlgebra_isScalarTower f V y hyV
-      haveI : IsLocalization.AtPrime (X.presheaf.stalk y) q := hV.isLocalization_stalk ⟨y, hyV⟩
+      have : IsScalarTower R Γ(X, V) (X.presheaf.stalk y) := sectionsAlgebra_isScalarTower f V y hyV
+      have : IsLocalization.AtPrime (X.presheaf.stalk y) q := hV.isLocalization_stalk ⟨y, hyV⟩
       have hsm : Algebra.FormallySmooth R (X.presheaf.stalk y) := (mem_smoothLocus_iff f y).mp hgen
       exact Algebra.FormallySmooth.of_equiv
         ((IsLocalization.algEquiv q.primeCompl (X.presheaf.stalk y)
           (Localization.AtPrime q)).restrictScalars R)
 
-    haveI : Module.Finite (X.presheaf.stalk x) Ω[X.presheaf.stalk x⁄R] :=
+    have : Module.Finite (X.presheaf.stalk x) Ω[X.presheaf.stalk x⁄R] :=
       Module.Finite.equiv (KaehlerDifferential.tensorKaehlerEquivOfFormallyEtale R Γ(X, V) _)
-    haveI : Module.IsTorsionFree R' (R' ⊗[X.presheaf.stalk x] Ω[X.presheaf.stalk x⁄R]) := by
+    have : Module.IsTorsionFree R' (R' ⊗[X.presheaf.stalk x] Ω[X.presheaf.stalk x⁄R]) := by
       rw [Submodule.isTorsionFree_iff_torsion_eq_bot, ← Submodule.subsingleton_iff_eq_bot]
       exact hδ
-    haveI : Module.Free R' (R' ⊗[X.presheaf.stalk x] Ω[X.presheaf.stalk x⁄R]) :=
+    have : Module.Free R' (R' ⊗[X.presheaf.stalk x] Ω[X.presheaf.stalk x⁄R]) :=
       Module.free_of_finite_type_torsion_free'
     have hrank : ∀ (F : Type u) [Field F] [Algebra R' F],
         Module.finrank F (letI := ((algebraMap R' F).comp (algebraMap Γ(X, V) R')).toAlgebra
           F ⊗[Γ(X, V)] Ω[Γ(X, V)⁄R]) =
         Module.finrank R' (R' ⊗[X.presheaf.stalk x] Ω[X.presheaf.stalk x⁄R]) := by
       intro F _ _
-      letI : Algebra (X.presheaf.stalk x) F :=
+      let : Algebra (X.presheaf.stalk x) F :=
         ((algebraMap R' F).comp (algebraMap (X.presheaf.stalk x) R')).toAlgebra
-      letI : Algebra Γ(X, V) F := ((algebraMap R' F).comp (algebraMap Γ(X, V) R')).toAlgebra
-      haveI : IsScalarTower (X.presheaf.stalk x) R' F := IsScalarTower.of_algebraMap_eq fun _ => rfl
-      haveI : IsScalarTower Γ(X, V) (X.presheaf.stalk x) F := IsScalarTower.of_algebraMap_eq fun _ => rfl
+      let : Algebra Γ(X, V) F := ((algebraMap R' F).comp (algebraMap Γ(X, V) R')).toAlgebra
+      have : IsScalarTower (X.presheaf.stalk x) R' F := IsScalarTower.of_algebraMap_eq fun _ => rfl
+      have : IsScalarTower Γ(X, V) (X.presheaf.stalk x) F := IsScalarTower.of_algebraMap_eq fun _ => rfl
       exact finrank_tensor_kaehler_eq_of_free F
     have h₁ : Module.finrank p.ResidueField (p.ResidueField ⊗[Γ(X, V)] Ω[Γ(X, V)⁄R]) =
         Module.finrank R' (R' ⊗[X.presheaf.stalk x] Ω[X.presheaf.stalk x⁄R]) := by
-      letI : Algebra Γ(X, V) (IsLocalRing.ResidueField R') :=
+      let : Algebra Γ(X, V) (IsLocalRing.ResidueField R') :=
         ((algebraMap R' (IsLocalRing.ResidueField R')).comp (algebraMap Γ(X, V) R')).toAlgebra
       have hker : RingHom.ker (algebraMap Γ(X, V) (IsLocalRing.ResidueField R')) = p := by
         have hres : RingHom.ker (algebraMap R' (IsLocalRing.ResidueField R')) =
@@ -856,7 +854,7 @@ theorem solution
       exact hrank (IsLocalRing.ResidueField R')
     have h₂ : Module.finrank q.ResidueField (q.ResidueField ⊗[Γ(X, V)] Ω[Γ(X, V)⁄R]) =
         Module.finrank R' (R' ⊗[X.presheaf.stalk x] Ω[X.presheaf.stalk x⁄R]) := by
-      letI : Algebra Γ(X, V) (FractionRing R') :=
+      let : Algebra Γ(X, V) (FractionRing R') :=
         ((algebraMap R' (FractionRing R')).comp (algebraMap Γ(X, V) R')).toAlgebra
       have hker : RingHom.ker (algebraMap Γ(X, V) (FractionRing R')) = q := by
         rw [RingHom.algebraMap_toAlgebra, hq', ← RingHom.comap_ker,
@@ -865,7 +863,7 @@ theorem solution
       rw [← finrank_tensor_eq_finrank_residueField_tensor Ω[Γ(X, V)⁄R] q (FractionRing R') hker]
       exact hrank (FractionRing R')
 
-    haveI : Algebra.IsSmoothAt R p :=
+    have : Algebra.IsSmoothAt R p :=
       Algebra.isSmoothAt_of_le_of_finrank_tensorProduct_kaehlerDifferential_eq p q hqp (h₁.trans h₂.symm)
     exact Algebra.FormallySmooth.of_equiv
       ((IsLocalization.algEquiv p.primeCompl (Localization.AtPrime p) (X.presheaf.stalk x)).restrictScalars R)

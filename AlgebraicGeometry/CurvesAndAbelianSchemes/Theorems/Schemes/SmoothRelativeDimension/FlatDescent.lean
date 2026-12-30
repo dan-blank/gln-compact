@@ -14,7 +14,7 @@ namespace RelDimDescent
 theorem rank_baseChange_eq {A : Type u} (B : Type u) [CommRing A] [CommRing B] [Algebra A B]
     [Nontrivial B] (N : Type u) [AddCommGroup N] [Module A N] [Module.Free A N] :
     Module.rank B (B ⊗[A] N) = Module.rank A N := by
-  haveI : Nontrivial A := (algebraMap A B).domain_nontrivial
+  have : Nontrivial A := (algebraMap A B).domain_nontrivial
   let b := Module.Free.chooseBasis A N
   let b' := Algebra.TensorProduct.basis B b
   rw [← b.mk_eq_rank'', ← b'.mk_eq_rank'']
@@ -45,15 +45,15 @@ theorem isStandardSmoothOfRelativeDimension_of_faithfullyFlat
   classical
   rw [Algebra.IsStandardSmoothOfRelativeDimension.iff_of_isStandardSmooth]
 
-  letI : Algebra T (S ⊗[R] T) := Algebra.TensorProduct.rightAlgebra
+  let : Algebra T (S ⊗[R] T) := Algebra.TensorProduct.rightAlgebra
 
-  haveI : Nontrivial (S ⊗[R] Tt) := by
+  have : Nontrivial (S ⊗[R] Tt) := by
     rw [Module.FaithfullyFlat.nontrivial_tensorProduct_iff_right]; infer_instance
   obtain ⟨𝔪, h𝔪⟩ := Ideal.exists_maximal (S ⊗[R] Tt)
   let φ : S ⊗[R] T →ₐ[S] S ⊗[R] Tt :=
     Algebra.TensorProduct.map (AlgHom.id S S) (IsScalarTower.toAlgHom R T Tt)
   let 𝔮 : Ideal (S ⊗[R] T) := 𝔪.comap φ
-  haveI h𝔮 : 𝔮.IsPrime := Ideal.comap_isPrime φ 𝔪
+  have h𝔮 : 𝔮.IsPrime := Ideal.comap_isPrime φ 𝔪
 
   have ha : ((1 : S) ⊗ₜ[R] t : S ⊗[R] T) ∉ 𝔮 := by
     intro h
@@ -78,27 +78,27 @@ theorem isStandardSmoothOfRelativeDimension_of_faithfullyFlat
     have := hP u hu
     rwa [← IsScalarTower.algebraMap_eq (R := S) (S := S ⊗[R] T) (A := Au),
       RingHom.isStandardSmoothOfRelativeDimension_algebraMap] at this
-  haveI : Algebra.IsStandardSmooth S Au := hAu.isStandardSmooth
+  have : Algebra.IsStandardSmooth S Au := hAu.isStandardSmooth
 
   have hCt : IsUnit (algebraMap T C t) := by
     rw [IsScalarTower.algebraMap_apply T (S ⊗[R] T) C]
     exact IsLocalization.map_units C (⟨(1 : S) ⊗ₜ[R] t, ha⟩ : 𝔮.primeCompl)
   have hCu : IsUnit (algebraMap (S ⊗[R] T) C u) := IsLocalization.map_units C (⟨u, hu𝔮⟩ : 𝔮.primeCompl)
-  letI algTtC : Algebra Tt C := (IsLocalization.Away.lift t hCt).toAlgebra
-  haveI : IsScalarTower T Tt C := IsScalarTower.of_algebraMap_eq fun x =>
+  let algTtC : Algebra Tt C := (IsLocalization.Away.lift t hCt).toAlgebra
+  have : IsScalarTower T Tt C := IsScalarTower.of_algebraMap_eq fun x =>
     (IsLocalization.Away.lift_eq t hCt x).symm
-  letI algAuC : Algebra Au C := (IsLocalization.Away.lift u hCu).toAlgebra
-  haveI : IsScalarTower (S ⊗[R] T) Au C := IsScalarTower.of_algebraMap_eq fun x =>
+  let algAuC : Algebra Au C := (IsLocalization.Away.lift u hCu).toAlgebra
+  have : IsScalarTower (S ⊗[R] T) Au C := IsScalarTower.of_algebraMap_eq fun x =>
     (IsLocalization.Away.lift_eq u hCu x).symm
-  haveI : IsScalarTower T Au C := IsScalarTower.of_algebraMap_eq fun x => by
+  have : IsScalarTower T Au C := IsScalarTower.of_algebraMap_eq fun x => by
     rw [IsScalarTower.algebraMap_apply T (S ⊗[R] T) Au, IsScalarTower.algebraMap_apply T (S ⊗[R] T) C,
       ← IsScalarTower.algebraMap_apply (S ⊗[R] T) Au C]
-  haveI : Nontrivial Au := (algebraMap Au C).domain_nontrivial
+  have : Nontrivial Au := (algebraMap Au C).domain_nontrivial
 
   have eT : Ω[Tt⁄R] ≃ₗ[Tt] Tt ⊗[T] Ω[T⁄R] := omegaLocEquiv (R := R) Tt (Submonoid.powers t)
   have eA : Ω[(S ⊗[R] T)⁄S] ≃ₗ[S ⊗[R] T] (S ⊗[R] T) ⊗[T] Ω[T⁄R] :=
     (KaehlerDifferential.tensorKaehlerEquiv R S T (S ⊗[R] T)).symm
-  haveI : Algebra.FormallyEtale (S ⊗[R] T) Au := Algebra.FormallyEtale.of_isLocalization (Submonoid.powers u)
+  have : Algebra.FormallyEtale (S ⊗[R] T) Au := Algebra.FormallyEtale.of_isLocalization (Submonoid.powers u)
   have eAu : Ω[Au⁄S] ≃ₗ[Au] Au ⊗[T] Ω[T⁄R] :=
     (KaehlerDifferential.tensorKaehlerEquivOfFormallyEtale S (S ⊗[R] T) Au).symm
       ≪≫ₗ TensorProduct.AlgebraTensorModule.congr (LinearEquiv.refl Au Au) eA
@@ -144,7 +144,7 @@ theorem codescendsAlong (n : ℕ) :
   refine RingHom.CodescendsAlong.mk _
     (RingHom.locally_respectsIso RingHom.isStandardSmoothOfRelativeDimension_respectsIso) ?_
   intro R S T _ _ _ _ _ h h'
-  haveI : Module.FaithfullyFlat R S := (RingHom.faithfullyFlat_algebraMap_iff).mp h
+  have : Module.FaithfullyFlat R S := (RingHom.faithfullyFlat_algebraMap_iff).mp h
 
   have hsm : Algebra.Smooth R T := by
     have hST : (algebraMap S (S ⊗[R] T)).Smooth := by
@@ -161,11 +161,11 @@ theorem codescendsAlong (n : ℕ) :
   obtain ⟨s, hs, hstd⟩ := hls
   refine ⟨{t ∈ s | ¬ IsNilpotent t}, span_not_isNilpotent_eq_top hs, ?_⟩
   intro t ht
-  haveI : Nontrivial (Localization.Away t) := nontrivial_localization_away ht.2
+  have : Nontrivial (Localization.Away t) := nontrivial_localization_away ht.2
   have h1 := hstd t ht.1
   rw [← IsScalarTower.algebraMap_eq (R := R) (S := T) (A := Localization.Away t)] at h1 ⊢
   rw [RingHom.isStandardSmoothOfRelativeDimension_algebraMap]
-  haveI : Algebra.IsStandardSmooth R (Localization.Away t) := (RingHom.isStandardSmooth_algebraMap).mp h1
+  have : Algebra.IsStandardSmooth R (Localization.Away t) := (RingHom.isStandardSmooth_algebraMap).mp h1
   exact isStandardSmoothOfRelativeDimension_of_faithfullyFlat n h' (Localization.Away t) t
 
 end RelDimDescent
@@ -176,9 +176,9 @@ theorem solution (n : ℕ)
     {P X Y Z : Scheme.{u}} {fst : P ⟶ X} {snd : P ⟶ Y} {f : X ⟶ Z} {g : Y ⟶ Z}
     (H : IsPullback fst snd f g) [Flat f] [Surjective f] [QuasiCompact f]
     [SmoothOfRelativeDimension n fst] : SmoothOfRelativeDimension n g := by
-  haveI : MorphismProperty.IsStableUnderBaseChange (@SmoothOfRelativeDimension n) :=
+  have : MorphismProperty.IsStableUnderBaseChange (@SmoothOfRelativeDimension n) :=
     smoothOfRelativeDimension_isStableUnderBaseChange n
-  haveI : MorphismProperty.DescendsAlong (@SmoothOfRelativeDimension n) (@Surjective ⊓ @Flat ⊓ @QuasiCompact) :=
+  have : MorphismProperty.DescendsAlong (@SmoothOfRelativeDimension n) (@Surjective ⊓ @Flat ⊓ @QuasiCompact) :=
     HasRingHomProperty.descendsAlong_flat (RelDimDescent.codescendsAlong n)
   exact MorphismProperty.of_isPullback_of_descendsAlong (P := @SmoothOfRelativeDimension n)
     (Q := @Surjective ⊓ @Flat ⊓ @QuasiCompact) H ⟨⟨‹_›, ‹_›⟩, ‹_›⟩ ‹_›

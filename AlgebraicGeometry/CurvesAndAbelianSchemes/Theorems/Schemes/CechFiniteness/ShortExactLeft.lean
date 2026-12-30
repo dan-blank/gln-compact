@@ -1,10 +1,7 @@
 import Mathlib.AlgebraicGeometry.Morphisms.Separated
 import Mathlib.RingTheory.Noetherian.Basic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Hom
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.DifferentialSquareZero
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Modules.FiniteOfExact
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.ConnectingHom
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_cechFinite_of_affSES_left
 
@@ -67,13 +64,13 @@ theorem solution {R : Type u} [CommRing R] [IsNoetherianRing R] {V : Scheme.{u}}
     (h₂ : F₂.CechFinite K) (h₃ : F₃.CechFinite K) : F₁.CechFinite K := by
   obtain ⟨δ₀, δ, -, -, h0, hS⟩ := S.exists_connectingHom K
   refine ⟨?_, fun i => ?_⟩
-  · haveI : IsNoetherian R (F₂.H0 K) := haveI := h₂.1; isNoetherian_of_isNoetherianRing_of_finite R _
+  · have : IsNoetherian R (F₂.H0 K) := haveI := h₂.1; isNoetherian_of_isNoetherianRing_of_finite R _
     exact Module.Finite.of_injective (S.inc.kerMap K 0)
       fun x y h => Subtype.ext ((LES.cochain_shortExact K S 0).1 (congrArg Subtype.val h))
   · rcases i with _ | j
-    · haveI := h₃.1; haveI := h₂.2 0
+    · have := h₃.1; have := h₂.2 0
       exact Module.Finite.of_ker_le_range_of_isNoetherianRing δ₀ (S.inc.HSuccMap K 0) h0
-    · haveI := h₃.2 j; haveI := h₂.2 (j + 1)
+    · have := h₃.2 j; have := h₂.2 (j + 1)
       exact Module.Finite.of_ker_le_range_of_isNoetherianRing (δ j) (S.inc.HSuccMap K (j + 1)) (hS j)
 end S_AlgebraicGeometry_OModulePresheaf_cechFinite_of_affSES_left
 end FermatProofs

@@ -75,9 +75,9 @@ theorem isLocalizedModule_restrictToBasicOpen (F : OModulePresheaf π) (hF : F.I
     (f : Γ(V, U.1)) :
     letI := moduleOnBasicOpen F U.1 f
     IsLocalizedModule (Submonoid.powers f) (restrictToBasicOpen F U.1 f) := by
-  letI := moduleOnBasicOpen F U.1 f
-  haveI := isScalarTower_moduleOnBasicOpen F U.1 f
-  haveI : IsLocalization.Away f Γ(V, V.basicOpen f) := U.2.isLocalization_basicOpen f
+  let := moduleOnBasicOpen F U.1 f
+  have := isScalarTower_moduleOnBasicOpen F U.1 f
+  have : IsLocalization.Away f Γ(V, V.basicOpen f) := U.2.isLocalization_basicOpen f
   obtain ⟨h1, h2⟩ := hF U f
   refine ⟨?_, ?_, ?_⟩
   · rintro ⟨s, n, rfl⟩
@@ -102,7 +102,7 @@ theorem qcAt_of_isLocalizedModule (F : OModulePresheaf π) (U : V.affineOpens) (
     (∀ x : F.obj (V.basicOpen f), ∃ (n : ℕ) (y : F.obj U.1),
         F.res (V.basicOpen_le f) y = (V.presheaf.map (homOfLE (V.basicOpen_le f)).op).hom (f ^ n) • x)
       ∧ (∀ y : F.obj U.1, F.res (V.basicOpen_le f) y = 0 → ∃ n : ℕ, (f ^ n : Γ(V, U.1)) • y = 0) := by
-  letI := moduleOnBasicOpen F U.1 f
+  let := moduleOnBasicOpen F U.1 f
   refine ⟨fun x => ?_, fun y hy => ?_⟩
   · obtain ⟨⟨y, ⟨s, n, rfl⟩⟩, hs⟩ := h.surj x
     exact ⟨n, y, hs.symm⟩
@@ -121,14 +121,14 @@ theorem isQuasicoherent_tensor (hF : F.IsQuasicoherent) (hG : G.IsQuasicoherent)
     (F.tensor G).IsQuasicoherent := by
   intro U f
 
-  letI := moduleOnBasicOpen F U.1 f; letI := moduleOnBasicOpen G U.1 f
-  haveI := isScalarTower_moduleOnBasicOpen F U.1 f; haveI := isScalarTower_moduleOnBasicOpen G U.1 f
-  haveI : IsLocalization.Away f Γ(V, V.basicOpen f) := U.2.isLocalization_basicOpen f
-  haveI := isLocalizedModule_restrictToBasicOpen F hF U f
-  haveI := isLocalizedModule_restrictToBasicOpen G hG U f
+  let := moduleOnBasicOpen F U.1 f; let := moduleOnBasicOpen G U.1 f
+  have := isScalarTower_moduleOnBasicOpen F U.1 f; have := isScalarTower_moduleOnBasicOpen G U.1 f
+  have : IsLocalization.Away f Γ(V, V.basicOpen f) := U.2.isLocalization_basicOpen f
+  have := isLocalizedModule_restrictToBasicOpen F hF U f
+  have := isLocalizedModule_restrictToBasicOpen G hG U f
   have hdiag := isLocalizedModule_diag (Submonoid.powers f) Γ(V, V.basicOpen f) (restrictToBasicOpen F U.1 f) (restrictToBasicOpen G U.1 f)
 
-  letI := moduleOnBasicOpen (F.tensor G) U.1 f
+  let := moduleOnBasicOpen (F.tensor G) U.1 f
   have key : IsLocalizedModule (Submonoid.powers f) (restrictToBasicOpen (F.tensor G) U.1 f) := by
     have hfun : ∀ t, restrictToBasicOpen (F.tensor G) U.1 f t
         = diag Γ(V, V.basicOpen f) (restrictToBasicOpen F U.1 f) (restrictToBasicOpen G U.1 f) t := fun t => rfl
@@ -144,7 +144,7 @@ theorem isQuasicoherent_tensor (hF : F.IsQuasicoherent) (hG : G.IsQuasicoherent)
 
 theorem isCoherent_tensor (hF : F.IsCoherent) (hG : G.IsCoherent) : (F.tensor G).IsCoherent := by
   intro U
-  haveI := hF U; haveI := hG U
+  have := hF U; have := hG U
   show Module.Finite Γ(V, U.1) (F.obj U.1 ⊗[Γ(V, U.1)] G.obj U.1)
   infer_instance
 
@@ -153,8 +153,8 @@ theorem supportedIn_tensor (Y : TopologicalSpace.Closeds V) (h : F.SupportedIn Y
   intro U hU
   show Subsingleton (F.obj U.1 ⊗[Γ(V, U.1)] G.obj U.1)
   rcases h with h | h
-  · haveI := h U hU; infer_instance
-  · haveI := h U hU; infer_instance
+  · have := h U hU; infer_instance
+  · have := h U hU; infer_instance
 
 theorem main :
     (F.IsQuasicoherent → G.IsQuasicoherent → (F.tensor G).IsQuasicoherent) ∧

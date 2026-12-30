@@ -1,12 +1,5 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RiemannForm
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModuleDescent.OpenCoverFullyFaithful
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.MultiplicationMap.JacobianLiftsDifferByTorsionPoint
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.RiemannForm.TorsionTranslationMultiplication
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.MultiplicationMap.JacobianFiniteFlatOfUnit
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.RelativeGroupLaw.JacobianMultiplicationSurjectiveOfFlat
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IntegralReduced.SmoothPreconnected
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafDescent.FullyFaithful
@@ -125,7 +118,7 @@ theorem L2core' {A : Scheme.{0}} (nn T : A ⟶ A) (fg : (LocallyDiscrete.mk (Opp
       eqToHom (by subst h; rfl) ≫ (Scheme.Modules.pullbackComp T nn).inv.app M := by
   subst h
   rw [Pseudofunctor.mapComp'_eq_mapComp, Pseudofunctor.comp_mapComp]
-  simp only [eqToHom_refl, Category.id_comp, Iso.trans_hom]
+  simp only [Iso.trans_hom]
   simp [Bicategory.Adj.forget₁, Scheme.Modules.pseudofunctor_mapComp_hom_τl]
   rfl
 
@@ -365,20 +358,20 @@ theorem solution
   have hunit : IsUnit (n : k) := isUnit_iff_ne_zero.2 hn
   obtain ⟨hfin, hflat⟩ :=
     GoodReductionJacobian.RelativeGroupLaw.isFinite_and_flat_schemeNsmul_of_isUnit L hA (fun t x y => hc t x y) n hunit
-  haveI := hfin
-  haveI := hflat
-  haveI : Smooth f := hA.smooth
+  have := hfin
+  have := hflat
+  have : Smooth f := hA.smooth
   let s₀ : ↥(Spec (CommRingCat.of k)) := IsLocalRing.closedPoint k
   have exists_place_above₆ : f.base ⁻¹' {s₀} = Set.univ := by
     refine Set.eq_univ_of_forall fun a => ?_
     show f.base a = s₀
     exact Subsingleton.elim _ _
-  haveI : PreconnectedSpace ↥A := ⟨by rw [← exists_place_above₆]; exact (hA.connectedFibres s₀).isPreconnected⟩
-  haveI : Nonempty ↥A := by
+  have : PreconnectedSpace ↥A := ⟨by rw [← exists_place_above₆]; exact (hA.connectedFibres s₀).isPreconnected⟩
+  have : Nonempty ↥A := by
     obtain ⟨a, -⟩ := (hA.connectedFibres s₀).nonempty
     exact ⟨a⟩
-  haveI : IsIntegral A := AlgebraicGeometry.isIntegral_of_smooth_of_preconnectedSpace f
-  haveI : Surjective (L.schemeNsmul n) :=
+  have : IsIntegral A := AlgebraicGeometry.isIntegral_of_smooth_of_preconnectedSpace f
+  have : Surjective (L.schemeNsmul n) :=
     GoodReductionJacobian.RelativeGroupLaw.surjective_schemeNsmul_of_flat_of_field L hc n
   have HSQ : ∀ (P : L.AlgPoints hc k), n • P = 0 →
       ∀ (hx : translation f L (RelativeGroupLaw.AlgPoints.toPoint P) ≫ L.schemeNsmul n = L.schemeNsmul n),

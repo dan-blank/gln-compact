@@ -14,10 +14,10 @@ p2m_open_scoped "Algebra Algebra.Etale" in
 private theorem _root_.Algebra.Etale.isReduced_of_field
     {K B : Type*} [Field K] [CommRing B] [Algebra K B] [Algebra.Etale K B] :
     IsReduced B := by
-  haveI : Algebra.FormallyUnramified K B :=
+  have : Algebra.FormallyUnramified K B :=
     ((Algebra.FormallyEtale.iff_formallyUnramified_and_formallySmooth).mp
       Algebra.Etale.formallyEtale).1
-  haveI : Algebra.EssFiniteType K B := inferInstance
+  have : Algebra.EssFiniteType K B := inferInstance
   exact Algebra.FormallyUnramified.isReduced_of_field K B
 
 end Algebra.Etale
@@ -27,8 +27,8 @@ theorem Algebra.Etale.isReduced_of_isDomain
     {R B : Type*} [CommRing R] [IsDomain R] [CommRing B] [Algebra R B] [Algebra.Etale R B] :
     IsReduced B := by
   let K := FractionRing R
-  haveI : Algebra.Etale K (TensorProduct R K B) := inferInstance
-  haveI : IsReduced (TensorProduct R K B) := Algebra.Etale.isReduced_of_field (K := K)
+  have : Algebra.Etale K (TensorProduct R K B) := inferInstance
+  have : IsReduced (TensorProduct R K B) := Algebra.Etale.isReduced_of_field (K := K)
   have hinj : Function.Injective
       (Algebra.TensorProduct.includeRight : B →ₐ[R] TensorProduct R K B) := by
     have hRK : Function.Injective (Algebra.linearMap R K) := IsFractionRing.injective R K
@@ -51,7 +51,7 @@ p2m_open_scoped "Algebra Algebra.Smooth" in
 private theorem _root_.Algebra.Smooth.isReduced_of_field
     {K A : Type*} [Field K] [CommRing A] [Algebra K A] [Algebra.Smooth K A] :
     IsReduced A := by
-  haveI hfp : Algebra.FinitePresentation K A := Algebra.Smooth.finitePresentation
+  have hfp : Algebra.FinitePresentation K A := Algebra.Smooth.finitePresentation
   constructor
   intro a ha
 
@@ -62,16 +62,16 @@ private theorem _root_.Algebra.Smooth.isReduced_of_field
   by_contra h1
   have hJne : J ≠ ⊤ := fun h => h1 (h ▸ Submodule.mem_top)
   obtain ⟨m, hm, hsub⟩ := Ideal.exists_le_maximal J hJne
-  haveI : m.IsPrime := hm.isPrime
+  have : m.IsPrime := hm.isPrime
   have hsa : Algebra.IsSmoothAt K m := by
     have : (⟨m, hm.isPrime⟩ : PrimeSpectrum A) ∈ Algebra.smoothLocus K A := by
       rw [(Algebra.smoothLocus_eq_univ_iff).mpr Algebra.Smooth.formallySmooth]; trivial
     exact this
-  haveI := hsa
+  have := hsa
   obtain ⟨f, hfm, n, _, hST, hse⟩ :=
     Algebra.IsSmoothAt.exists_isStandardEtale_mvPolynomial (R := K) (S := A) (p := m)
-  haveI : Algebra.Etale (MvPolynomial (Fin n) K) (Localization.Away f) := inferInstance
-  haveI hAf : IsReduced (Localization.Away f) :=
+  have : Algebra.Etale (MvPolynomial (Fin n) K) (Localization.Away f) := inferInstance
+  have hAf : IsReduced (Localization.Away f) :=
     Algebra.Etale.isReduced_of_isDomain (R := MvPolynomial (Fin n) K)
   have hzero : algebraMap A (Localization.Away f) a = 0 :=
     (ha.map (algebraMap A (Localization.Away f))).eq_zero
@@ -101,16 +101,16 @@ p2m_open_scoped "AlgebraicGeometry" in
 theorem AlgebraicGeometry.isReduced_of_smooth_of_field
     {K : Type u} [Field K] {X : Scheme.{u}} (sX : X ⟶ Spec (.of K)) [Smooth sX] :
     IsReduced X := by
-  haveI : ∀ i, IsReduced (X.affineCover.X i) := fun i => by
+  have : ∀ i, IsReduced (X.affineCover.X i) := fun i => by
     let U := X.affineCover.X i
     let g : U ⟶ Spec (CommRingCat.of K) := X.affineCover.f i ≫ sX
-    haveI : IsAffine U := inferInstance
-    haveI : Smooth g := inferInstance
+    have : IsAffine U := inferInstance
+    have : Smooth g := inferInstance
     have hψ := ringHomSmooth_appTop g
-    letI : Algebra K Γ(U, ⊤) :=
+    let : Algebra K Γ(U, ⊤) :=
       ((g.appTop).hom.comp ((Scheme.ΓSpecIso (CommRingCat.of K)).inv.hom)).toAlgebra
-    haveI hsm : Algebra.Smooth K Γ(U, ⊤) := hψ
-    haveI : _root_.IsReduced ↑Γ(U, ⊤) := Algebra.Smooth.isReduced_of_field (K := K)
+    have hsm : Algebra.Smooth K Γ(U, ⊤) := hψ
+    have : _root_.IsReduced ↑Γ(U, ⊤) := Algebra.Smooth.isReduced_of_field (K := K)
     exact isReduced_of_isAffine_isReduced U
   exact IsReduced.of_openCover X X.affineCover
 

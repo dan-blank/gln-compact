@@ -1,8 +1,6 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.TateCurve.QSeries
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCurve.WeierstrassTwistParameterNorm
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCurve.NormC4
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCurve.NormDiscriminant
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 namespace FermatProofs.S_TateCurve_nnnorm_twistParam_curve_eq_one
 
 open scoped NNReal

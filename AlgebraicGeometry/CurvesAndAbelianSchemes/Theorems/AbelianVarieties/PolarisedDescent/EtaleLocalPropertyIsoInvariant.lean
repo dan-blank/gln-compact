@@ -1,9 +1,6 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackMonoidalBasic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SheavesOfModules.DisjointMorphismGluing
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationRosati
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisedAbelianScheme
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PolarisedAbelianScheme.ExistsPullbackUniverse
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PolarisedAbelianScheme.IsoEquivalence
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Flatness.LocalizationCoverFaithfullyFlat
@@ -23,7 +20,7 @@ variable {k : ℕ} (C : Fin k → Type u) [∀ i, CommRing (C i)]
 def idem (i : Fin k) : (∀ j, C j) := Function.update 0 i 1
 
 theorem idem_mul_idem_of_ne {i j : Fin k} (h : i ≠ j) : idem C i * idem C j = 0 := by
-  ext l; simp only [idem, Pi.mul_apply, Pi.zero_apply, Function.update_apply]
+  ext l; simp only [idem, Pi.mul_apply, Pi.zero_apply]
   by_cases hl : l = i
   · subst hl; simp [h]
   · simp [hl]
@@ -43,7 +40,7 @@ theorem isLocalizationAway (i : Fin k) :
     letI := (Pi.evalRingHom C i).toAlgebra
     IsLocalization.Away (idem C i) (C i) := by
   classical
-  letI := (Pi.evalRingHom C i).toAlgebra
+  let := (Pi.evalRingHom C i).toAlgebra
   apply IsLocalization.away_of_isIdempotentElem_of_mul
   · ext j; by_cases h : j = i <;> aesop (add simp idem)
   · intro x y
@@ -55,8 +52,8 @@ theorem isLocalizationAway (i : Fin k) :
 theorem opensRange_specMap_eval (i : Fin k) :
     (Spec.map (CommRingCat.ofHom (Pi.evalRingHom C i))).opensRange =
       (PrimeSpectrum.basicOpen (idem C i) : (Spec (CommRingCat.of (∀ j, C j))).Opens) := by
-  letI := (Pi.evalRingHom C i).toAlgebra
-  haveI := isLocalizationAway C i
+  let := (Pi.evalRingHom C i).toAlgebra
+  have := isLocalizationAway C i
   exact TopologicalSpace.Opens.ext (PrimeSpectrum.localization_away_comap_range (C i) (idem C i))
 
 variable {X : Scheme.{u}} (g : X ⟶ Spec (CommRingCat.of (∀ i, C i)))
@@ -180,8 +177,8 @@ theorem nonempty_pullback_iso_of_isPullback (r : S) {𝓛 𝓜 : X.Modules}
     (hw : IsPullback w fY f (Spec.map (CommRingCat.ofHom (algebraMap S (Localization.Away r))))) :
     Nonempty ((Scheme.Modules.pullback w).obj 𝓛 ≅ (Scheme.Modules.pullback w).obj 𝓜) := by
   set ι := Spec.map (CommRingCat.ofHom (algebraMap S (Localization.Away r))) with hι
-  haveI : IsOpenImmersion ι := IsOpenImmersion.of_isLocalization r
-  haveI : IsOpenImmersion w := MorphismProperty.of_isPullback hw.flip inferInstance
+  have : IsOpenImmersion ι := IsOpenImmersion.of_isLocalization r
+  have : IsOpenImmersion w := MorphismProperty.of_isPullback hw.flip inferInstance
   have hop : ι.opensRange = (PrimeSpectrum.basicOpen r : (Spec (CommRingCat.of S)).Opens) :=
     TopologicalSpace.Opens.ext (PrimeSpectrum.localization_away_comap_range (Localization.Away r) r)
   have hr1 : Set.range (pullback.fst f ι) = Set.range (f ⁻¹ᵁ (PrimeSpectrum.basicOpen r)).ι := by
@@ -300,7 +297,7 @@ theorem solution
     Algebra.FinitePresentation.trans S (Localization.Away (g i)) (C i)
   refine ⟨?_, inferInstance⟩
 
-  haveI : Module.Flat S (∀ i, C i) :=
+  have : Module.Flat S (∀ i, C i) :=
     Module.Flat.of_linearEquiv (DirectSum.linearEquivFunOnFintype S ι C).symm
   refine ⟨fun 𝔪 h𝔪 htop => ?_⟩
 
@@ -379,14 +376,14 @@ theorem solution
     AlgebraicGeometry.Polarisation.LocIsoOnBase.exists_forall_nonempty_pullback_iso_of_isPullback_pi_localizationAway
       b.f ((Scheme.Modules.pullback e.hom).obj a.pol) b.pol hloc
 
-  haveI hff : Module.FaithfullyFlat S (∀ i : Fin k, Localization.Away (r i)) :=
+  have hff : Module.FaithfullyFlat S (∀ i : Fin k, Localization.Away (r i)) :=
     Module.faithfullyFlat_pi_localizationAway_of_span_eq_top r hr
-  haveI : ∀ i : Fin k, Algebra.Etale S (Localization.Away (r i)) := fun i =>
+  have : ∀ i : Fin k, Algebra.Etale S (Localization.Away (r i)) := fun i =>
     Algebra.Etale.of_isLocalizationAway (r i)
   have hfp : Algebra.FinitePresentation S (∀ i : Fin k, Localization.Away (r i)) :=
     (Module.FaithfullyFlat.pi_and_finitePresentation_pi_of_span_eq_top r hr
       (fun i => Localization.Away (r i)) (fun _ => inferInstance) (fun _ => inferInstance)).2
-  haveI : Algebra.Etale S (∀ i : Fin k, Localization.Away (r i)) := ⟨inferInstance, hfp⟩
+  have : Algebra.Etale S (∀ i : Fin k, Localization.Away (r i)) := ⟨inferInstance, hfp⟩
 
   obtain ⟨v, hv⟩ := AlgebraicGeometry.PolarisedAbelianScheme.exists_isPullback_univ
     (algebraMap S (∀ i : Fin k, Localization.Away (r i))) b

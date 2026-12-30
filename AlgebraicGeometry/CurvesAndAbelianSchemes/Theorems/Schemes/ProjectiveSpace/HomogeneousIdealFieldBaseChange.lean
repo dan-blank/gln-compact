@@ -1,12 +1,7 @@
-import Mathlib
 import ForMathlib.Compatibility.Declarations
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Basic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.StandardCover
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.TwistingSheaf
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.CoverComap
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Morphisms.FibreProductAffineSections
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.BaseChangePreimageBasicOpen
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_ProjSpace_mem_map_iff_forall_app_awayToSection_eq_zero_of_baseChange_field
 
@@ -534,11 +529,11 @@ theorem solution
   ·
     intro hvan
 
-    letI instZ : ∀ U : Z.Opens, Algebra k Γ(Z, U) :=
+    let instZ : ∀ U : Z.Opens, Algebra k Γ(Z, U) :=
       fun U => Scheme.TwoAffineOpenCover.algebraOfHom (ι ≫ ProjSpace.π k n) U
-    letI instS : ∀ V : (Spec (CommRingCat.of K)).Opens, Algebra k Γ(Spec (CommRingCat.of K), V) :=
+    let instS : ∀ V : (Spec (CommRingCat.of K)).Opens, Algebra k Γ(Spec (CommRingCat.of K), V) :=
       fun V => Scheme.TwoAffineOpenCover.algebraOfHom (Spec.map (CommRingCat.ofHom (algebraMap k K))) V
-    letI instZ' : ∀ W : Z'.Opens, Algebra k Γ(Z', W) :=
+    let instZ' : ∀ W : Z'.Opens, Algebra k Γ(Z', W) :=
       fun W => Scheme.TwoAffineOpenCover.algebraOfHom (e ≫ (ι ≫ ProjSpace.π k n)) W
 
     let U : Fin (n + 1) → Z.Opens := fun i => ProjSpace.pullbackChart ι i

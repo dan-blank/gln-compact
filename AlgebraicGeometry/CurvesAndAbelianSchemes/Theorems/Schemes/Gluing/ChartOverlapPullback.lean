@@ -30,15 +30,15 @@ theorem solution
 
   let L₁ := Localization.Away (algebraMap S (B i) (r j))
   let L₂ := Localization.Away (algebraMap S (B j) (r i))
-  haveI : IsLocalization.Away (r i * r j) L₁ := inferInstance
-  haveI : IsLocalization.Away (r i * r j) L₂ := inferInstance
+  have : IsLocalization.Away (r i * r j) L₁ := inferInstance
+  have : IsLocalization.Away (r i * r j) L₂ := inferInstance
   let e₁ : L₁ ≃ₐ[S] Localization.Away (r i * r j) := IsLocalization.algEquiv (Submonoid.powers (r i * r j)) L₁ _
   let e₂ : L₂ ≃ₐ[S] Localization.Away (r i * r j) := IsLocalization.algEquiv (Submonoid.powers (r i * r j)) L₂ _
   let ρ₁ : B i →ₐ[S] Localization.Away (r i * r j) := e₁.toAlgHom.comp (IsScalarTower.toAlgHom S (B i) L₁)
   let ρ₂ : B j →ₐ[S] Localization.Away (r i * r j) := e₂.toAlgHom.comp (IsScalarTower.toAlgHom S (B j) L₂)
 
-  letI algI : Algebra (B i) (Localization.Away (r i * r j)) := ρ₁.toRingHom.toAlgebra
-  letI algJ : Algebra (B j) (Localization.Away (r i * r j)) := ρ₂.toRingHom.toAlgebra
+  let algI : Algebra (B i) (Localization.Away (r i * r j)) := ρ₁.toRingHom.toAlgebra
+  let algJ : Algebra (B j) (Localization.Away (r i * r j)) := ρ₂.toRingHom.toAlgebra
   have hawayI : IsLocalization.Away (algebraMap S (B i) (r j)) (Localization.Away (r i * r j)) := by
     let h₁ : L₁ ≃ₐ[B i] Localization.Away (r i * r j) := AlgEquiv.ofRingEquiv (f := e₁.toRingEquiv) (fun x => rfl)
     exact IsLocalization.isLocalization_of_algEquiv (Submonoid.powers (algebraMap S (B i) (r j))) h₁
@@ -48,7 +48,7 @@ theorem solution
 
   have hpo : IsPushout (CommRingCat.ofHom (algebraMap S (B j))) (CommRingCat.ofHom (algebraMap S (B i)))
       (CommRingCat.ofHom (algebraMap (B j) (Localization.Away (r i * r j)))) (CommRingCat.ofHom ρ₁.toRingHom) := by
-    haveI := hawayJ
+    have := hawayJ
     refine CommRingCat.isPushout_of_isLocalization (algebraMap S (B j)) ρ₁.toRingHom ?_ (Submonoid.powers (r i))
     exact RingHom.ext fun s => (ρ₁.commutes s).trans (ρ₂.commutes s).symm
   have hbot : IsPullback (Spec.map (CommRingCat.ofHom ρ₁.toRingHom)) (Spec.map (CommRingCat.ofHom ρ₂.toRingHom))

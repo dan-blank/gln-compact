@@ -1,12 +1,8 @@
 import Mathlib.AlgebraicGeometry.Morphisms.FlatDescent
 import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 import Mathlib.RingTheory.Etale.Descent
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicGeometry.TwoChartCechSections
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Morphisms.UniversallyClosedTubeLemma
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModulePullback.Unit
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoAffineOpenCover
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GeometricProperties.ResidueIrreducibleFibreCriterion
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GeometricProperties.IrreducibleIffGlobalSections
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GlobalSections.FiniteOfProper
@@ -14,7 +10,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.FibreSections.
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.NoetherianApproximation.ProperFlatModel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Morphisms.FinitePresentationOverNoetherian
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.FinitelyGeneratedSubalgebraDescent
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GeometricProperties.IrreducibleOfBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmoothRelativeDimension.OfIrreducible
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmoothRelativeDimension.KrullDimensionLowerBound
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmoothRelativeDimension.KrullDimensionUpperBound
@@ -107,7 +102,7 @@ theorem solution
   let Rp := Localization.AtPrime p
   let Sp := Localization (Algebra.algebraMapSubmonoid S p.primeCompl)
   let Sq := Localization.AtPrime q
-  letI instRpSq : Algebra Rp Sq := Localization.AtPrime.algebraOfLiesOver p q
+  let instRpSq : Algebra Rp Sq := Localization.AtPrime.algebraOfLiesOver p q
   have hle : Algebra.algebraMapSubmonoid S p.primeCompl ≤ q.primeCompl := by
     rintro _ ⟨x, hx, rfl⟩ h
     apply hx
@@ -115,18 +110,18 @@ theorem solution
     rwa [← Ideal.over_def q p] at this
   let f : Sp →ₐ[S] Sq := IsLocalization.liftAlgHom (M := Algebra.algebraMapSubmonoid S p.primeCompl)
     (f := Algebra.ofId S Sq) (fun y => IsLocalization.map_units Sq ⟨y.1, hle y.2⟩)
-  letI instSpSq : Algebra Sp Sq := f.toRingHom.toAlgebra
-  haveI : IsScalarTower S Sp Sq := IsScalarTower.of_algebraMap_eq fun s => (f.commutes s).symm
-  haveI : IsScalarTower R Sp Sq := IsScalarTower.to₁₃₄ R S Sp Sq
-  haveI : IsLocalization (Algebra.algebraMapSubmonoid Sp q.primeCompl) Sq :=
+  let instSpSq : Algebra Sp Sq := f.toRingHom.toAlgebra
+  have : IsScalarTower S Sp Sq := IsScalarTower.of_algebraMap_eq fun s => (f.commutes s).symm
+  have : IsScalarTower R Sp Sq := IsScalarTower.to₁₃₄ R S Sp Sq
+  have : IsLocalization (Algebra.algebraMapSubmonoid Sp q.primeCompl) Sq :=
     IsLocalization.isLocalization_of_submonoid_le Sp Sq (Algebra.algebraMapSubmonoid S p.primeCompl) q.primeCompl hle
-  haveI : Algebra.IsPushout R Rp S Sp := (Algebra.isPushout_of_isLocalization p.primeCompl Rp S Sp).symm
-  haveI : Algebra.FinitePresentation Rp Sp := Algebra.FinitePresentation.equiv (Algebra.IsPushout.equiv R Rp S Sp)
+  have : Algebra.IsPushout R Rp S Sp := (Algebra.isPushout_of_isLocalization p.primeCompl Rp S Sp).symm
+  have : Algebra.FinitePresentation Rp Sp := Algebra.FinitePresentation.equiv (Algebra.IsPushout.equiv R Rp S Sp)
 
-  letI instSMulLaurentSectionFamily : Algebra S (p.Fiber S) := Algebra.TensorProduct.rightAlgebra
+  let instSMulLaurentSectionFamily : Algebra S (p.Fiber S) := Algebra.TensorProduct.rightAlgebra
   let T : Type u := (p.Fiber S) ⊗[S] Sq
   let M : Submonoid (p.Fiber S) := Algebra.algebraMapSubmonoid (p.Fiber S) q.primeCompl
-  haveI : IsLocalization M T := IsLocalization.tensor Sq q.primeCompl
+  have : IsLocalization M T := IsLocalization.tensor Sq q.primeCompl
   have halg : ∀ s : S, algebraMap S (p.Fiber S) s = (Algebra.TensorProduct.includeRight : S →ₐ[R] p.Fiber S) s :=
     fun _ => rfl
   have hMQ : Disjoint (M : Set (p.Fiber S)) (Q : Set (p.Fiber S)) := by
@@ -135,8 +130,8 @@ theorem solution
     apply hs
     rw [← hQ]
     exact hsQ
-  haveI hQT : (Q.map (algebraMap (p.Fiber S) T)).IsPrime := IsLocalization.isPrime_of_isPrime_disjoint M T Q ‹_› hMQ
-  haveI : Nontrivial T := nontrivial_of_ne 0 1 fun h =>
+  have hQT : (Q.map (algebraMap (p.Fiber S) T)).IsPrime := IsLocalization.isPrime_of_isPrime_disjoint M T Q ‹_› hMQ
+  have : Nontrivial T := nontrivial_of_ne 0 1 fun h =>
     hQT.ne_top ((Ideal.eq_top_iff_one _).mpr (by rw [← h]; exact Ideal.zero_mem _))
 
   let κ := p.ResidueField
@@ -149,13 +144,13 @@ theorem solution
   let e₅ : κ ⊗[R] Sq ≃ₐ[R] κ ⊗[Rp] Sq := Algebra.TensorProduct.equivOfCompatibleSMul Rp R R κ Sq
   let e' : T ≃ₐ[R] κ ⊗[Rp] Sq :=
     (((e₁.trans e₂).trans e₃).restrictScalars R).trans (e₄.trans e₅)
-  haveI : IsLocalRing T := by
+  have : IsLocalRing T := by
     refine IsLocalRing.of_surjective' (e'.symm.toRingEquiv.toRingHom.comp
       (Algebra.TensorProduct.includeRight (R := Rp) (A := κ) (B := Sq)).toRingHom) ?_
     exact e'.symm.surjective.comp (includeRight_surjective_of_residueField Rp Sq)
 
   let P : Ideal (p.Fiber S) := (IsLocalRing.maximalIdeal T).comap (algebraMap (p.Fiber S) T)
-  haveI hP : P.IsPrime := Ideal.comap_isPrime _ _
+  have hP : P.IsPrime := Ideal.comap_isPrime _ _
   have hQP : Q ≤ P := le_trans Ideal.le_comap_map (Ideal.comap_mono (IsLocalRing.le_maximalIdeal hQT.ne_top))
   have hMP : Disjoint (M : Set (p.Fiber S)) (P : Set (p.Fiber S)) := by
     rw [Set.disjoint_left]
@@ -173,7 +168,7 @@ theorem solution
       (a₁ := ⟨P, hP⟩) (a₂ := ⟨Q, ‹_›⟩) (Subtype.ext (PrimeSpectrum.ext (hPq.trans hQ.symm)))
     exact congrArg PrimeSpectrum.asIdeal h
 
-  haveI : IsLocalization.AtPrime T Q := by
+  have : IsLocalization.AtPrime T Q := by
     refine IsLocalization.of_le M Q.primeCompl (fun y hy hyQ => Set.disjoint_left.mp hMQ hy hyQ) ?_
     intro y hy
     by_contra h
@@ -181,11 +176,11 @@ theorem solution
     rw [← hPQ]
     exact (IsLocalRing.mem_maximalIdeal _).mpr h
 
-  haveI : IsScalarTower κ (p.Fiber S) T := inferInstance
+  have : IsScalarTower κ (p.Fiber S) T := inferInstance
   let eQ : Localization.AtPrime Q ≃ₐ[p.Fiber S] T :=
     IsLocalization.algEquiv Q.primeCompl (Localization.AtPrime Q) T
   have hsm : Algebra.FormallySmooth κ (Localization.AtPrime Q) := ‹Algebra.IsSmoothAt κ Q›
-  haveI : Algebra.FormallySmooth κ T :=
+  have : Algebra.FormallySmooth κ T :=
     @Algebra.FormallySmooth.of_equiv κ _ (Localization.AtPrime Q) T _ _ _ _ hsm (eQ.restrictScalars κ)
 
   have hcomm : ((e' : T →ₐ[R] κ ⊗[Rp] Sq).comp (IsScalarTower.toAlgHom R κ T)).comp (IsScalarTower.toAlgHom R R κ) =
@@ -195,13 +190,13 @@ theorem solution
     Ideal.ResidueField.algHom_ext hcomm
   let e'' : T ≃ₐ[κ] κ ⊗[Rp] Sq :=
     AlgEquiv.ofRingEquiv (f := e'.toRingEquiv) (fun c => congrArg (fun g => g c) hcomm')
-  haveI : Algebra.FormallySmooth (IsLocalRing.ResidueField Rp) (IsLocalRing.ResidueField Rp ⊗[Rp] Sq) :=
+  have : Algebra.FormallySmooth (IsLocalRing.ResidueField Rp) (IsLocalRing.ResidueField Rp ⊗[Rp] Sq) :=
     @Algebra.FormallySmooth.of_equiv κ _ T (κ ⊗[Rp] Sq) _ _ _ _ ‹Algebra.FormallySmooth κ T› e''
 
-  haveI : IsScalarTower Rp Sp Sq := IsScalarTower.of_algebraMap_eq' (IsLocalization.ringHom_ext p.primeCompl (by
+  have : IsScalarTower Rp Sp Sq := IsScalarTower.of_algebraMap_eq' (IsLocalization.ringHom_ext p.primeCompl (by
     rw [RingHom.comp_assoc, ← IsScalarTower.algebraMap_eq R Rp Sp, ← IsScalarTower.algebraMap_eq R Sp Sq,
       ← IsScalarTower.algebraMap_eq R Rp Sq]))
-  haveI : Algebra.FormallySmooth Rp Sq :=
+  have : Algebra.FormallySmooth Rp Sq :=
     Algebra.FormallySmooth.of_formallySmooth_residueField_tensor (Algebra.algebraMapSubmonoid Sp q.primeCompl)
   exact Algebra.FormallySmooth.comp R Rp Sq
 end S_Algebra_isSmoothAt_of_isSmoothAt_fiber
@@ -260,7 +255,7 @@ variable (U : X.Opens) (hU : IsAffineOpen U)
 theorem specMap_algebraMap_eq :
     letI := algebraOfHom c U
     Spec.map (CommRingCat.ofHom (algebraMap R Γ(X, U))) = hU.fromSpec ≫ c := by
-  letI := algebraOfHom c U
+  let := algebraOfHom c U
   have halg : (algebraMap R Γ(X, U)) = ((Scheme.ΓSpecIso (.of R)).inv ≫ c.appLE ⊤ U le_top).hom := rfl
   rw [halg, CommRingCat.ofHom_hom, Spec.map_comp, ← Scheme.isoSpec_Spec_inv, ← IsAffineOpen.fromSpec_top,
     IsAffineOpen.SpecMap_appLE_fromSpec c (isAffineOpen_top (Spec (.of R))) hU (le_top : U ≤ c ⁻¹ᵁ ⊤)]
@@ -298,7 +293,7 @@ theorem iso_hom_comp_sndLeg :
     ((fst c A) ⁻¹ᵁ U).ι ≫ snd c A
       = (pullbackAffineOpenIsoSpecTensor c A U hU).hom
         ≫ Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeRight : A →ₐ[R] Γ(X, U) ⊗[R] A)) := by
-  letI := algebraOfHom c U
+  let := algebraOfHom c U
   rw [pullbackAffineOpenIsoSpecTensor, ← pullbackSpecIso_inv_snd R Γ(X, U) A]
   simp only [Iso.trans_hom, Iso.symm_hom, asIso_hom, Category.assoc, Iso.hom_inv_id_assoc,
     pullback.lift_snd, Category.comp_id, pullbackRightPullbackFstIso_hom_snd,
@@ -309,7 +304,7 @@ theorem iso_hom_comp_fstLeg :
     (pullbackAffineOpenIsoSpecTensor c A U hU).hom
         ≫ Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeLeftRingHom : Γ(X, U) →+* Γ(X, U) ⊗[R] A))
       = ((fst c A) ∣_ U) ≫ hU.isoSpec.hom := by
-  letI := algebraOfHom c U
+  let := algebraOfHom c U
   rw [pullbackAffineOpenIsoSpecTensor, ← pullbackSpecIso_inv_fst R Γ(X, U) A]
   simp only [Iso.trans_hom, Iso.symm_hom, asIso_hom, Category.assoc, Iso.hom_inv_id_assoc,
     pullback.lift_fst, pullbackRightPullbackFstIso_hom_fst_assoc, pullbackSymmetry_hom_comp_fst_assoc]
@@ -331,7 +326,7 @@ theorem topIso_morphismRestrict_appTop_topIso {Y Z : Scheme.{u}} (g : Y ⟶ Z) (
 theorem sigma_tmul_one (s : Γ(X, U)) :
     letI := algebraOfHom c U
     sigma c A U hU (s ⊗ₜ[R] (1 : A)) = ((fst c A).app U).hom s := by
-  letI := algebraOfHom c U
+  let := algebraOfHom c U
   rw [sigma_apply]
   have hiL : s ⊗ₜ[R] (1 : A)
       = (CommRingCat.ofHom (Algebra.TensorProduct.includeLeftRingHom : Γ(X, U) →+* Γ(X, U) ⊗[R] A)).hom s := rfl
@@ -348,7 +343,7 @@ theorem sigma_one_tmul (a : A) :
     sigma c A U hU ((1 : Γ(X, U)) ⊗ₜ[R] a)
       = ((XA c A).presheaf.map (homOfLE (le_top : (fst c A) ⁻¹ᵁ U ≤ ⊤)).op).hom
           (((Scheme.ΓSpecIso (.of A)).inv ≫ (snd c A).appTop).hom a) := by
-  letI := algebraOfHom c U
+  let := algebraOfHom c U
   rw [sigma_apply]
   have hiR : (1 : Γ(X, U)) ⊗ₜ[R] a
       = (CommRingCat.ofHom (R := A) (S := Γ(X, U) ⊗[R] A)
@@ -379,7 +374,7 @@ def algEquiv :
 theorem algEquiv_one_tmul (s : Γ(X, U)) :
     letI := algebraOfHom c U; letI := algebraOfHom (snd c A) ((fst c A) ⁻¹ᵁ U)
     algEquiv c A U hU ((1 : A) ⊗ₜ[R] s) = ((fst c A).app U).hom s := by
-  letI := algebraOfHom c U; letI := algebraOfHom (snd c A) ((fst c A) ⁻¹ᵁ U)
+  let := algebraOfHom c U; let := algebraOfHom (snd c A) ((fst c A) ⁻¹ᵁ U)
   show sigma c A U hU ((Algebra.TensorProduct.comm R A Γ(X, U)) ((1 : A) ⊗ₜ[R] s)) = _
   rw [Algebra.TensorProduct.comm_tmul, sigma_tmul_one]
 
@@ -406,8 +401,8 @@ theorem isAffineOpen_preimage_fst (U : X.Opens) (hU : IsAffineOpen U) : IsAffine
 theorem smooth_tensor_of_smooth_snd (U : X.Opens) (hU : IsAffineOpen U) (hsm : Smooth (snd c k)) :
     letI := algebraOfHom c U
     Algebra.Smooth k (k ⊗[R] Γ(X, U)) := by
-  letI := algebraOfHom c U
-  letI := algebraOfHom (snd c k) ((fst c k) ⁻¹ᵁ U)
+  let := algebraOfHom c U
+  let := algebraOfHom (snd c k) ((fst c k) ⁻¹ᵁ U)
 
   have h1 : (Scheme.Hom.appLE (snd c k) ⊤ ((fst c k) ⁻¹ᵁ U) le_top).hom.Smooth :=
     Smooth.smooth_appLE (snd c k) (isAffineOpen_top _) (isAffineOpen_preimage_fst c k U hU) le_top
@@ -429,24 +424,24 @@ theorem Algebra.isSmoothAt_of_smooth_tensorProduct_field
     [Field k] [Algebra R k] [Algebra.Smooth k (k ⊗[R] S)]
     (q : Ideal S) [q.IsPrime] (hq : q.under R = RingHom.ker (algebraMap R k)) : Algebra.IsSmoothAt R q := by
   set p : Ideal R := RingHom.ker (algebraMap R k) with hp
-  haveI : p.IsPrime := RingHom.ker_isPrime _
-  haveI : q.LiesOver p := ⟨hq.symm⟩
+  have : p.IsPrime := RingHom.ker_isPrime _
+  have : q.LiesOver p := ⟨hq.symm⟩
 
   let ψ : p.ResidueField →+* k := Ideal.ResidueField.lift p (algebraMap R k) le_rfl (by
     intro r hr
     change IsUnit (algebraMap R k r)
     have : algebraMap R k r ≠ 0 := fun h => hr (show r ∈ RingHom.ker (algebraMap R k) from h)
     exact isUnit_iff_ne_zero.mpr this)
-  letI : Algebra p.ResidueField k := ψ.toAlgebra
-  haveI : IsScalarTower R p.ResidueField k := IsScalarTower.of_algebraMap_eq (fun r => by
+  let : Algebra p.ResidueField k := ψ.toAlgebra
+  have : IsScalarTower R p.ResidueField k := IsScalarTower.of_algebraMap_eq (fun r => by
     change algebraMap R k r = ψ (algebraMap R p.ResidueField r)
     rw [Ideal.ResidueField.lift_algebraMap])
-  haveI : Module.FaithfullyFlat p.ResidueField k := inferInstance
+  have : Module.FaithfullyFlat p.ResidueField k := inferInstance
 
   let e : k ⊗[p.ResidueField] (p.ResidueField ⊗[R] S) ≃ₐ[k] k ⊗[R] S :=
     Algebra.TensorProduct.cancelBaseChange R p.ResidueField k k S
-  haveI : Algebra.Smooth k (k ⊗[p.ResidueField] (p.Fiber S)) := Algebra.Smooth.of_equiv e.symm
-  haveI : Algebra.Smooth p.ResidueField (p.Fiber S) := Algebra.Smooth.of_smooth_tensorProduct_of_faithfullyFlat k
+  have : Algebra.Smooth k (k ⊗[p.ResidueField] (p.Fiber S)) := Algebra.Smooth.of_equiv e.symm
+  have : Algebra.Smooth p.ResidueField (p.Fiber S) := Algebra.Smooth.of_smooth_tensorProduct_of_faithfullyFlat k
   exact Algebra.IsSmoothAt.of_formallySmooth_fiber p q
 
 namespace AlgebraicGeometry
@@ -526,18 +521,18 @@ theorem mem_smoothLocus_of_mem_smoothLocus_snd_residueField (p : Ideal R) [p.IsP
   obtain ⟨V, hV, hxV, -⟩ := exists_isAffineOpen_mem_and_subset
     (show (fst c p.ResidueField).base z ∈ (⊤ : X.Opens) from trivial)
   rw [Scheme.Hom.mem_smoothLocus, formallySmooth_stalkMap_iff ⊤ (isAffineOpen_top _) V hV le_top hxV]
-  letI instR' : Algebra Γ(Spec (.of R), ⊤) Γ(X, V) := (c.appLE ⊤ V le_top).hom.toAlgebra
+  let instR' : Algebra Γ(Spec (.of R), ⊤) Γ(X, V) := (c.appLE ⊤ V le_top).hom.toAlgebra
   change Algebra.IsSmoothAt Γ(Spec (.of R), ⊤) (hV.primeIdealOf ⟨_, hxV⟩).asIdeal
 
-  letI := algebraOfHom c V
+  let := algebraOfHom c V
   have hbij : Function.Bijective (Scheme.ΓSpecIso (.of R)).inv.hom :=
     (Scheme.ΓSpecIso (.of R)).commRingCatIsoToRingEquiv.symm.bijective
-  haveI : Module.Flat R Γ(X, V) := by
+  have : Module.Flat R Γ(X, V) := by
     have h : ((Scheme.ΓSpecIso (.of R)).inv ≫ c.appLE ⊤ V le_top).hom.Flat := by
       rw [CommRingCat.hom_comp]
       exact RingHom.Flat.comp (RingHom.Flat.of_bijective hbij) (Flat.flat_appLE c (isAffineOpen_top _) hV le_top)
     exact h
-  haveI : Algebra.FinitePresentation R Γ(X, V) := by
+  have : Algebra.FinitePresentation R Γ(X, V) := by
     have h : ((Scheme.ΓSpecIso (.of R)).inv ≫ c.appLE ⊤ V le_top).hom.FinitePresentation := by
       rw [CommRingCat.hom_comp]
       exact RingHom.FinitePresentation.comp
@@ -550,35 +545,35 @@ theorem mem_smoothLocus_of_mem_smoothLocus_snd_residueField (p : Ideal R) [p.IsP
       from by rw [← CommRingCat.hom_comp]; rfl, ← Ideal.comap_comap, ← PrimeSpectrum.comap_asIdeal,
       IsAffineOpen.comap_primeIdealOf_appLE ⊤ (isAffineOpen_top _) V hV le_top hxV,
       comap_ΓSpecIso_inv_primeIdealOf_top, base_fst_asIdeal, Ideal.ker_algebraMap_residueField]
-  haveI : (hV.primeIdealOf ⟨_, hxV⟩).asIdeal.LiesOver p := ⟨hq.symm⟩
+  have : (hV.primeIdealOf ⟨_, hxV⟩).asIdeal.LiesOver p := ⟨hq.symm⟩
 
   have hV' : IsAffineOpen ((fst c p.ResidueField) ⁻¹ᵁ V) := isAffineOpen_preimage_fst c p.ResidueField V hV
   have hzV' : z ∈ (fst c p.ResidueField) ⁻¹ᵁ V := hxV
-  letI := algebraOfHom (snd c p.ResidueField) ((fst c p.ResidueField) ⁻¹ᵁ V)
+  let := algebraOfHom (snd c p.ResidueField) ((fst c p.ResidueField) ⁻¹ᵁ V)
 
   have hQ₀ : Algebra.IsSmoothAt p.ResidueField (hV'.primeIdealOf ⟨z, hzV'⟩).asIdeal := by
     have h := hz
     rw [Scheme.Hom.mem_smoothLocus, formallySmooth_stalkMap_iff ⊤ (isAffineOpen_top _) _ hV' le_top hzV'] at h
-    letI instk' : Algebra Γ(Spec (.of p.ResidueField), ⊤) Γ(XA c p.ResidueField, (fst c p.ResidueField) ⁻¹ᵁ V) :=
+    let instk' : Algebra Γ(Spec (.of p.ResidueField), ⊤) Γ(XA c p.ResidueField, (fst c p.ResidueField) ⁻¹ᵁ V) :=
       ((snd c p.ResidueField).appLE ⊤ _ le_top).hom.toAlgebra
     change Algebra.IsSmoothAt Γ(Spec (.of p.ResidueField), ⊤) (hV'.primeIdealOf ⟨z, hzV'⟩).asIdeal at h
-    letI : Algebra p.ResidueField Γ(Spec (.of p.ResidueField), ⊤) :=
+    let : Algebra p.ResidueField Γ(Spec (.of p.ResidueField), ⊤) :=
       (Scheme.ΓSpecIso (.of p.ResidueField)).inv.hom.toAlgebra
-    haveI : IsScalarTower p.ResidueField Γ(Spec (.of p.ResidueField), ⊤)
+    have : IsScalarTower p.ResidueField Γ(Spec (.of p.ResidueField), ⊤)
         Γ(XA c p.ResidueField, (fst c p.ResidueField) ⁻¹ᵁ V) :=
       IsScalarTower.of_algebraMap_eq (fun r => rfl)
     have hbijk : Function.Bijective (Scheme.ΓSpecIso (.of p.ResidueField)).inv.hom :=
       (Scheme.ΓSpecIso (.of p.ResidueField)).commRingCatIsoToRingEquiv.symm.bijective
-    haveI : Algebra.FormallySmooth p.ResidueField Γ(Spec (.of p.ResidueField), ⊤) :=
+    have : Algebra.FormallySmooth p.ResidueField Γ(Spec (.of p.ResidueField), ⊤) :=
       Algebra.FormallySmooth.of_equiv (AlgEquiv.ofBijective (Algebra.ofId p.ResidueField _) hbijk)
-    haveI := h
+    have := h
     exact Algebra.FormallySmooth.comp p.ResidueField Γ(Spec (.of p.ResidueField), ⊤)
       (Localization.AtPrime (hV'.primeIdealOf ⟨z, hzV'⟩).asIdeal)
 
   let e := algEquiv c p.ResidueField V hV
   let Q : Ideal (p.Fiber Γ(X, V)) := (hV'.primeIdealOf ⟨z, hzV'⟩).asIdeal.comap e.toRingHom
-  haveI : Q.IsPrime := Ideal.comap_isPrime _ _
-  haveI hQsm : Algebra.IsSmoothAt p.ResidueField Q := Algebra.IsSmoothAt.comap_algEquiv e _
+  have : Q.IsPrime := Ideal.comap_isPrime _ _
+  have hQsm : Algebra.IsSmoothAt p.ResidueField Q := Algebra.IsSmoothAt.comap_algEquiv e _
   have hQ : Q.comap (Algebra.TensorProduct.includeRight : Γ(X, V) →ₐ[R] p.Fiber Γ(X, V)).toRingHom
       = (hV.primeIdealOf ⟨_, hxV⟩).asIdeal := by
     have hcomp : e.toRingHom.comp (Algebra.TensorProduct.includeRight : Γ(X, V) →ₐ[R] p.Fiber Γ(X, V)).toRingHom
@@ -593,9 +588,9 @@ theorem mem_smoothLocus_of_mem_smoothLocus_snd_residueField (p : Ideal R) [p.IsP
   have hR : Algebra.IsSmoothAt R (hV.primeIdealOf ⟨_, hxV⟩).asIdeal :=
     Algebra.isSmoothAt_of_isSmoothAt_fiber p _ Q hQ
 
-  letI : Algebra R Γ(Spec (.of R), ⊤) := (Scheme.ΓSpecIso (.of R)).inv.hom.toAlgebra
-  haveI : IsScalarTower R Γ(Spec (.of R), ⊤) Γ(X, V) := IsScalarTower.of_algebraMap_eq (fun r => rfl)
-  haveI : Algebra.FormallyUnramified R Γ(Spec (.of R), ⊤) :=
+  let : Algebra R Γ(Spec (.of R), ⊤) := (Scheme.ΓSpecIso (.of R)).inv.hom.toAlgebra
+  have : IsScalarTower R Γ(Spec (.of R), ⊤) Γ(X, V) := IsScalarTower.of_algebraMap_eq (fun r => rfl)
+  have : Algebra.FormallyUnramified R Γ(Spec (.of R), ⊤) :=
     Algebra.FormallyUnramified.of_surjective (Algebra.ofId R Γ(Spec (.of R), ⊤)) hbij.2
   exact Algebra.FormallySmooth.of_restrictScalars R Γ(Spec (.of R), ⊤)
     (Localization.AtPrime (hV.primeIdealOf ⟨_, hxV⟩).asIdeal)
@@ -630,8 +625,8 @@ theorem H1_affine {R : Type u} [CommRing R] {X : Scheme.{u}} (c : X ⟶ Spec (Co
   let m : c.fiber y ⟶ XA c y.asIdeal.ResidueField :=
     pullback.map c ((Spec (CommRingCat.of R)).fromSpecResidueField y) c (specMap R y.asIdeal.ResidueField) (𝟙 X) ι (𝟙 _)
       (by rw [Category.comp_id, Category.id_comp]) (by rw [Category.comp_id, hι])
-  haveI : IsIso ι := by simp only [ι]; infer_instance
-  haveI : IsIso m := pullback.map_isIso c ((Spec (CommRingCat.of R)).fromSpecResidueField y) c
+  have : IsIso ι := by simp only [ι]; infer_instance
+  have : IsIso m := pullback.map_isIso c ((Spec (CommRingCat.of R)).fromSpecResidueField y) c
     (specMap R y.asIdeal.ResidueField) (𝟙 X) ι (𝟙 _) _ _
   have jFst_mem_Hom : m ≫ fst c y.asIdeal.ResidueField = c.fiberι y := by
     simp only [m, pullback.map, Category.comp_id]
@@ -691,19 +686,19 @@ private theorem _root_.FibreSmoothLocus.fiberInclusion_mem_smoothLocus_general
 
   obtain ⟨U, hU, hyU, -⟩ := TopologicalSpace.Opens.isBasis_iff_nbhd.mp Y.isBasis_affineOpens
     (show y ∈ (⊤ : Y.Opens) from trivial)
-  haveI : IsOpenImmersion hU.fromSpec := hU.isOpenImmersion_fromSpec
+  have : IsOpenImmersion hU.fromSpec := hU.isOpenImmersion_fromSpec
   have hyr : y ∈ Set.range ⇑hU.fromSpec := by rw [hU.range_fromSpec]; exact hyU
   obtain ⟨y', rfl⟩ := hyr
 
   set f' := pullback.snd f hU.fromSpec with hf'
-  haveI : LocallyOfFinitePresentation f' := MorphismProperty.pullback_snd (P := @LocallyOfFinitePresentation) _ _ inferInstance
-  haveI : LocallyOfFinitePresentation (f'.fiberToSpecResidueField y') :=
+  have : LocallyOfFinitePresentation f' := MorphismProperty.pullback_snd (P := @LocallyOfFinitePresentation) _ _ inferInstance
+  have : LocallyOfFinitePresentation (f'.fiberToSpecResidueField y') :=
     MorphismProperty.pullback_snd (P := @LocallyOfFinitePresentation) _ _ inferInstance
 
   have hsq := isPullback_fiberToSpecResidueField_of_isPullback (IsPullback.of_hasPullback f hU.fromSpec) y'
   set m := pullback.map f' ((Spec Γ(Y, U)).fromSpecResidueField y') f (Y.fromSpecResidueField (hU.fromSpec y'))
     (pullback.fst f hU.fromSpec) (Spec.map (hU.fromSpec.residueFieldMap y')) hU.fromSpec (IsPullback.of_hasPullback f hU.fromSpec).w.symm (by simp) with hm
-  haveI : IsIso m := hsq.isIso_fst_of_isIso
+  have : IsIso m := hsq.isIso_fst_of_isIso
 
   set z' : ↥(f'.fiber y') := (inv m).base z with hz'
   have hmz' : m.base z' = z := by
@@ -875,7 +870,7 @@ theorem mem_smoothLocus_of_smooth_geometricFibre [LocallyOfFinitePresentation f]
   have hsq : IsPullback t (pullback.snd f h₀) (f.fiberToSpecResidueField s) h := by
     refine IsPullback.of_right (by rw [ht]; exact houter) ?_ (IsPullback.of_hasPullback f ((Spec (CommRingCat.of S)).fromSpecResidueField s))
     exact pullback.lift_snd _ _ _
-  haveI : Smooth (f.fiberToSpecResidueField s) :=
+  have : Smooth (f.fiberToSpecResidueField s) :=
     MorphismProperty.of_isPullback_of_descendsAlong (P := @Smooth) (Q := @Surjective ⊓ @Flat ⊓ @QuasiCompact) hsq.flip hQ hsm
 
   have hz : (f.fiberι s).base (f.asFiber z) = z := f.fiberι_asFiber z
@@ -904,7 +899,7 @@ theorem main {S : Type u} [CommRing S] {Z : Scheme.{u}} (f : Z ⟶ Spec (CommRin
     · intro hs k _ _ x hx
 
       let W : (Spec (CommRingCat.of S)).Opens := ⟨{s | ∀ z : Z, f.base z = s → z ∈ f.smoothLocus}, hopen⟩
-      haveI : Smooth (f ∣_ W) := smooth_morphismRestrict_of_forall_mem_smoothLocus f W (fun z hz => hz z rfl)
+      have : Smooth (f ∣_ W) := smooth_morphismRestrict_of_forall_mem_smoothLocus f W (fun z hz => hz z rfl)
       refine smooth_pullback_snd_of_smooth_morphismRestrict f W x ?_
       have : (⟨RingHom.ker x, RingHom.ker_isPrime x⟩ : PrimeSpectrum S) = s := PrimeSpectrum.ext hx
       rw [this]; exact hs
@@ -970,9 +965,9 @@ theorem solution
     Module.finrank A Γ((Scheme.Modules.pullback (Limits.pullback.fst f (Scheme.TwoAffineOpenCover.specMap R A))).obj
         (SheafOfModules.unit X.ringCatSheaf), ⊤)
       = Module.finrank A Γ(Limits.pullback f (Scheme.TwoAffineOpenCover.specMap R A), ⊤) := by
-  letI iA : Algebra A Γ(Limits.pullback f (Scheme.TwoAffineOpenCover.specMap R A), ⊤) :=
+  let iA : Algebra A Γ(Limits.pullback f (Scheme.TwoAffineOpenCover.specMap R A), ⊤) :=
     Scheme.TwoAffineOpenCover.algebraOfHom (Limits.pullback.snd f (Scheme.TwoAffineOpenCover.specMap R A)) ⊤
-  letI iM := Scheme.TwoAffineOpenCover.moduleSectionsOfHom
+  let iM := Scheme.TwoAffineOpenCover.moduleSectionsOfHom
       (Limits.pullback.snd f (Scheme.TwoAffineOpenCover.specMap R A))
       ((Scheme.Modules.pullback (Limits.pullback.fst f (Scheme.TwoAffineOpenCover.specMap R A))).obj
         (SheafOfModules.unit X.ringCatSheaf)) ⊤
@@ -1123,11 +1118,11 @@ theorem mem_iff_finrank_le_one
   let κ := 𝔭.asIdeal.ResidueField
   let y := Scheme.TwoAffineOpenCover.specMap S κ
   let fκ := pullback.snd f y
-  letI instA := Scheme.TwoAffineOpenCover.algebraOfHom fκ ⊤
+  let instA := Scheme.TwoAffineOpenCover.algebraOfHom fκ ⊤
   rw [AlgebraicGeometry.forall_irreducibleSpace_pullback_iff_geometricallyIrreducible_fiberToSpecResidueField f 𝔭,
     geometricallyIrreducible_fiber_iff f 𝔭]
 
-  haveI : Module.Finite κ Γ(pullback f y, ⊤) := by
+  have : Module.Finite κ Γ(pullback f y, ⊤) := by
     have h0 := AlgebraicGeometry.finite_appTop_of_isProper_of_isNoetherianRing fκ
     dsimp only [Scheme.Hom.appTop] at h0
     rw [Scheme.Hom.app_eq_appLE] at h0
@@ -1145,17 +1140,17 @@ theorem mem_iff_finrank_le_one
     exact h
   constructor
   · intro h
-    haveI := h
-    haveI : Nonempty ↥(pullback f y) := by
+    have := h
+    have : Nonempty ↥(pullback f y) := by
       obtain ⟨z, -⟩ := (inferInstance : Surjective fκ).1 (IsLocalRing.closedPoint κ)
       exact ⟨z⟩
-    haveI : Nontrivial Γ(pullback f y, ⊤) :=
+    have : Nontrivial Γ(pullback f y, ⊤) :=
       ((pullback f y).presheaf.germ ⊤ (Classical.arbitrary _) trivial).hom.domain_nontrivial
     refine ⟨(nonempty_pullback_iff f 𝔭).mp inferInstance, ?_⟩
     exact (bijective_algebraMap_iff_finrank_le_one).mp (hN1.mp h)
   · rintro ⟨hmem, hle⟩
-    haveI : Nonempty ↥(pullback f y) := (nonempty_pullback_iff f 𝔭).mpr hmem
-    haveI : Nontrivial Γ(pullback f y, ⊤) :=
+    have : Nonempty ↥(pullback f y) := (nonempty_pullback_iff f 𝔭).mpr hmem
+    have : Nontrivial Γ(pullback f y, ⊤) :=
       ((pullback f y).presheaf.germ ⊤ (Classical.arbitrary _) trivial).hom.domain_nontrivial
     exact hN1.mpr ((bijective_algebraMap_iff_finrank_le_one).mpr hle)
 
@@ -1196,7 +1191,7 @@ theorem isClosed_setOf_two_le_finrank
       2 ≤ Module.finrank 𝔭.asIdeal.ResidueField
         Γ((Scheme.Modules.pullback (pullback.fst f (Scheme.TwoAffineOpenCover.specMap S 𝔭.asIdeal.ResidueField))).obj
           (SheafOfModules.unit Z.ringCatSheaf), ⊤)} := by
-    ext 𝔭; simp only [Set.mem_setOf_eq]; rw [hB 𝔭]
+    ext 𝔭; simp only [Set.mem_ofPred_eq]; rw [hB 𝔭]
   rw [hset]; exact h
 
 theorem main
@@ -1211,7 +1206,7 @@ theorem main
           2 ≤ Module.finrank 𝔭.asIdeal.ResidueField
             Γ(pullback f (Scheme.TwoAffineOpenCover.specMap S 𝔭.asIdeal.ResidueField), ⊤)}ᶜ := by
     ext 𝔭
-    rw [Set.mem_setOf_eq, mem_iff_finrank_le_one f 𝔭, Set.mem_inter_iff, Set.mem_compl_iff, Set.mem_setOf_eq, not_le,
+    rw [Set.mem_ofPred_eq, mem_iff_finrank_le_one f 𝔭, Set.mem_inter_iff, Set.mem_compl_iff, Set.mem_ofPred_eq, not_le,
       Nat.lt_succ_iff]
   rw [hEq]
   exact f.isOpenMap.isOpen_range.inter (isClosed_setOf_two_le_finrank f).isOpen_compl
@@ -1268,25 +1263,25 @@ theorem exists_noetherian_model
       IsPullback g₁ f f₁ (Spec.map (CommRingCat.ofHom (algebraMap T S))) := by
 
   let A₀ : Type u := ULift.{u} ℤ
-  haveI : IsNoetherianRing A₀ := isNoetherianRing_of_ringEquiv ℤ ULift.ringEquiv.symm
-  letI : Algebra A₀ S := ((Int.castRingHom S).comp (ULift.ringEquiv : ULift.{u} ℤ ≃+* ℤ).toRingHom).toAlgebra
+  have : IsNoetherianRing A₀ := isNoetherianRing_of_ringEquiv ℤ ULift.ringEquiv.symm
+  let : Algebra A₀ S := ((Int.castRingHom S).comp (ULift.ringEquiv : ULift.{u} ℤ ≃+* ℤ).toRingHom).toAlgebra
 
   obtain ⟨T₀, hT₀fg, -, X₀, f₀, π, hp₀, hfl₀, hsq₀⟩ :=
     AlgebraicGeometry.exists_fg_subalgebra_isProper_flat_isPullback_of_isProper_of_flat_of_locallyOfFinitePresentation
       (A₀ := A₀) f ∅
-  haveI := hp₀; haveI := hfl₀
-  haveI : Algebra.FiniteType A₀ T₀ := ⟨(Subalgebra.fg_top T₀).mpr hT₀fg⟩
-  haveI : IsNoetherianRing T₀ := Algebra.FiniteType.isNoetherianRing A₀ T₀
-  haveI : LocallyOfFinitePresentation f₀ :=
+  have := hp₀; have := hfl₀
+  have : Algebra.FiniteType A₀ T₀ := ⟨(Subalgebra.fg_top T₀).mpr hT₀fg⟩
+  have : IsNoetherianRing T₀ := Algebra.FiniteType.isNoetherianRing A₀ T₀
+  have : LocallyOfFinitePresentation f₀ :=
     AlgebraicGeometry.locallyOfFinitePresentation_of_comp_eq_of_isLocallyNoetherian f₀ (𝟙 _) f₀ (Category.comp_id _)
 
-  haveI : Smooth (pullback.snd f₀ (Spec.map (CommRingCat.ofHom (algebraMap T₀ S)))) := by
+  have : Smooth (pullback.snd f₀ (Spec.map (CommRingCat.ofHom (algebraMap T₀ S)))) := by
     rw [← hsq₀.isoPullback_inv_snd]
     infer_instance
 
   obtain ⟨T, hTfg, -, hsmooth⟩ := AlgebraicGeometry.Smooth.exists_fg_subalgebra_of_smooth_pullback_snd (A := S) f₀ ∅
-  haveI : Algebra.FiniteType T₀ T := ⟨(Subalgebra.fg_top T).mpr hTfg⟩
-  haveI : IsNoetherianRing T := Algebra.FiniteType.isNoetherianRing T₀ T
+  have : Algebra.FiniteType T₀ T := ⟨(Subalgebra.fg_top T).mpr hTfg⟩
+  have : IsNoetherianRing T := Algebra.FiniteType.isNoetherianRing T₀ T
   let locT : Spec (CommRingCat.of T) ⟶ Spec (CommRingCat.of T₀) := Spec.map (CommRingCat.ofHom (algebraMap T₀ T))
   let locS : Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of T) := Spec.map (CommRingCat.ofHom (algebraMap T S))
   have hcomp : locS ≫ locT = Spec.map (CommRingCat.ofHom (algebraMap T₀ S)) := by
@@ -1312,7 +1307,7 @@ theorem geometricallyIrreducible_fiber_of_isPullback
   let inst : Algebra ↑((Spec (CommRingCat.of T)).residueField ((Spec.map (CommRingCat.ofHom φ)).base s)) k :=
     ((algebraMap ↑((Spec (CommRingCat.of S)).residueField s) k).comp
       ((Spec.map (CommRingCat.ofHom φ)).residueFieldMap s).hom).toAlgebra
-  letI := inst
+  let := inst
   have hab : Spec.map (CommRingCat.ofHom (algebraMap ↑((Spec (CommRingCat.of T)).residueField ((Spec.map (CommRingCat.ofHom φ)).base s)) k))
       = Spec.map (CommRingCat.ofHom (algebraMap ↑((Spec (CommRingCat.of S)).residueField s) k)) ≫
         Spec.map ((Spec.map (CommRingCat.ofHom φ)).residueFieldMap s) := by
@@ -1356,7 +1351,7 @@ theorem main
         {t : ↥(Spec (CommRingCat.of T)) | ∀ (k : Type u) [Field k] [IsAlgClosed k] (x : T →+* k),
           RingHom.ker x = t.asIdeal → IrreducibleSpace ↥(pullback f₁ (Spec.map (CommRingCat.ofHom x)))} := by
     ext s
-    simp only [Set.mem_setOf_eq, Set.mem_preimage]
+    simp only [Set.mem_ofPred_eq, Set.mem_preimage]
     rw [AlgebraicGeometry.forall_irreducibleSpace_pullback_iff_geometricallyIrreducible_fiberToSpecResidueField f s,
       AlgebraicGeometry.forall_irreducibleSpace_pullback_iff_geometricallyIrreducible_fiberToSpecResidueField f₁ _]
     exact ⟨fun _ => geometricallyIrreducible_fiber_of_isPullback (algebraMap T S) f f₁ g₁ hsq s,
@@ -1429,8 +1424,8 @@ theorem exists_smoothOfRelativeDimension_nhd [Smooth f] (z : Z) :
   have hn : (f.appLE U V e).hom.IsStandardSmoothOfRelativeDimension P.dimension :=
     P.isStandardSmoothOfRelativeDimension rfl
   have h1 : SmoothOfRelativeDimension P.dimension (f.resLE U V e) := by
-    haveI : IsAffine (↑V) := hV
-    haveI : IsAffine (↑U) := hU
+    have : IsAffine (↑V) := hV
+    have : IsAffine (↑U) := hU
     rw [HasRingHomProperty.iff_of_isAffine (P := @SmoothOfRelativeDimension P.dimension)]
     refine RingHom.locally_of (RingHom.isStandardSmoothOfRelativeDimension_respectsIso) _ ?_
     exact ((RingHom.isStandardSmoothOfRelativeDimension_respectsIso).arrow_mk_iso_iff
@@ -1449,14 +1444,14 @@ theorem topologicalKrullDim_pullback_eq [Smooth f] {k : Type u} [Field k] (x : S
       (V.ι ≫ f) (Spec.map (CommRingCat.ofHom x)) :=
     (isPullback_morphismRestrict (pullback.fst f (Spec.map (CommRingCat.ofHom x))) V).paste_vert
       (IsPullback.of_hasPullback f (Spec.map (CommRingCat.ofHom x)))
-  haveI := smoothOfRelativeDimension_isStableUnderBaseChange n
-  haveI : SmoothOfRelativeDimension n
+  have := smoothOfRelativeDimension_isStableUnderBaseChange n
+  have : SmoothOfRelativeDimension n
       ((pullback.fst f (Spec.map (CommRingCat.ofHom x)) ⁻¹ᵁ V).ι ≫ pullback.snd f (Spec.map (CommRingCat.ofHom x))) :=
     MorphismProperty.of_isPullback (P := @SmoothOfRelativeDimension n) hsq (inferInstance : SmoothOfRelativeDimension n (V.ι ≫ f))
-  haveI : SmoothOfRelativeDimension n (pullback.snd f (Spec.map (CommRingCat.ofHom x))) :=
+  have : SmoothOfRelativeDimension n (pullback.snd f (Spec.map (CommRingCat.ofHom x))) :=
     AlgebraicGeometry.smoothOfRelativeDimension_of_irreducibleSpace n (f := pullback.snd f (Spec.map (CommRingCat.ofHom x)))
       (V := (pullback.fst f (Spec.map (CommRingCat.ofHom x))) ⁻¹ᵁ V) ⟨w, hw⟩
-  haveI : Nonempty ↥(pullback f (Spec.map (CommRingCat.ofHom x))) := ⟨w⟩
+  have : Nonempty ↥(pullback f (Spec.map (CommRingCat.ofHom x))) := ⟨w⟩
   exact le_antisymm
     (AlgebraicGeometry.SmoothOfRelativeDimension.topologicalKrullDim_le (pullback.snd f (Spec.map (CommRingCat.ofHom x))) n)
     (AlgebraicGeometry.SmoothOfRelativeDimension.le_topologicalKrullDim (pullback.snd f (Spec.map (CommRingCat.ofHom x))) n)
@@ -1484,7 +1479,7 @@ theorem main [IsProper f] [Smooth f]
     constructor
     · intro hs
       obtain ⟨k, _, _, x, hx⟩ := exists_geomPoint s
-      haveI := hirr k x
+      have := hirr k x
       obtain ⟨w⟩ := (inferInstance : Nonempty ↥(pullback f (Spec.map (CommRingCat.ofHom x))))
       let z := (pullback.fst f (Spec.map (CommRingCat.ofHom x))).base w
       have hfz : f.base z = s := by
@@ -1501,7 +1496,7 @@ theorem main [IsProper f] [Smooth f]
       subst hng
       exact ⟨z, ⟨V, hzV, hV⟩, hfz⟩
     · rintro ⟨z, ⟨V, hzV, hV⟩, rfl⟩ k _ _ x hx
-      haveI := hirr k x
+      have := hirr k x
       obtain ⟨w, hw⟩ := exists_fst_eq f x z hx
       exact topologicalKrullDim_pullback_eq f x g V w (by rw [hw]; exact hzV)
   rw [key]
@@ -1633,7 +1628,7 @@ theorem main [IsProper f] [Flat f] [LocallyOfFinitePresentation f] (g : ℕ) :
   have hPU₁ : {s : ↥(Spec (CommRingCat.of S)) | P f g s} ⊆ (U₁ : Set _) :=
     fun s hs k _ _ x hx => (hs k x hx).1
   refine ⟨?_, fun V hV => hU₁smooth V (hV.trans hPU₁)⟩
-  haveI : Smooth (f ∣_ U₁) := hU₁smooth U₁ le_rfl
+  have : Smooth (f ∣_ U₁) := hU₁smooth U₁ le_rfl
   rw [isOpen_iff_forall_mem_open]
   intro s hs
 
@@ -1645,7 +1640,7 @@ theorem main [IsProper f] [Flat f] [LocallyOfFinitePresentation f] (g : ℕ) :
     show Set.range (PrimeSpectrum.comap (algebraMap S S₁)) = _
     exact PrimeSpectrum.localization_away_comap_range S₁ r
   let f₁ := pullback.snd f loc₁
-  haveI : Smooth f₁ := smooth_pullback_snd_of_range_subset f U₁ loc₁ (hrange₁ ▸ hrU₁)
+  have : Smooth f₁ := smooth_pullback_snd_of_range_subset f U₁ loc₁ (hrange₁ ▸ hrU₁)
 
   have hU₂open := AlgebraicGeometry.isOpen_setOf_forall_irreducibleSpace_pullback_of_isProper_of_smooth f₁
 
@@ -1685,7 +1680,7 @@ theorem main [IsProper f] [Flat f] [LocallyOfFinitePresentation f] (g : ℕ) :
   have hU₂U₁ : U₂ ⊆ (U₁ : Set _) := by
     rintro _ ⟨t₁, -, rfl⟩; apply hrU₁; beta_reduce; rw [← hrange₁]; exact ⟨t₁, rfl⟩
   let f₂ := pullback.snd f loc₂
-  haveI : Smooth f₂ := smooth_pullback_snd_of_range_subset f U₁ loc₂ (hrange₂ ▸ (hr₂U₂.trans hU₂U₁))
+  have : Smooth f₂ := smooth_pullback_snd_of_range_subset f U₁ loc₂ (hrange₂ ▸ (hr₂U₂.trans hU₂U₁))
   have hirr₂ : ∀ (k : Type u) [Field k] [IsAlgClosed k] (x : S₂ →+* k),
       IrreducibleSpace ↥(pullback f₂ (Spec.map (CommRingCat.ofHom x))) := by
     intro k _ _ x'

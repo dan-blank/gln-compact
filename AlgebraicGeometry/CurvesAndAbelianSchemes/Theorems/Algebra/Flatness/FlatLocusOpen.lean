@@ -1,7 +1,5 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Flatness.GenericFlatness
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Flatness.LocalCriterion
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_Module_Flat_isOpen_setOf_flat_localization_atPrime
 
@@ -30,11 +28,11 @@ lemma mem_K (k : B ⊗[A] Y') : k ∈ K f ↔ LinearMap.lTensor B f k = 0 := by
 theorem injective_lTensor_iff :
     Function.Injective (LinearMap.lTensor Bs f) ↔ ∀ k ∈ K (B := B) f, ∃ s ∈ S, s • k = 0 := by
   let g : B →ₗ[B] Bs := Algebra.linearMap B Bs
-  haveI : IsLocalizedModule S g := inferInstance
+  have : IsLocalizedModule S g := inferInstance
   let GX := AlgebraTensorModule.rTensor A Y' g
   let GY := AlgebraTensorModule.rTensor A Y g
-  haveI hX : IsLocalizedModule S GX := inferInstance
-  haveI hY : IsLocalizedModule S GY := inferInstance
+  have hX : IsLocalizedModule S GX := inferInstance
+  have hY : IsLocalizedModule S GY := inferInstance
   have hmap : IsLocalizedModule.map S GX GY (AlgebraTensorModule.lTensor B B f) =
       AlgebraTensorModule.lTensor B Bs f := IsLocalizedModule.map_lTensor B S f g
   constructor
@@ -358,22 +356,22 @@ theorem fibre_step (Q : PrimeSpectrum B) [Module.Flat A (Localization.AtPrime Q.
     ∃ g : B, g ∉ Q.asIdeal ∧ ∀ Q' : PrimeSpectrum B, Q.asIdeal ≤ Q'.asIdeal → g ∉ Q'.asIdeal →
       Module.Flat A (Localization.AtPrime Q'.asIdeal) := by
   classical
-  haveI : IsNoetherianRing B := Algebra.FiniteType.isNoetherianRing A B
+  have : IsNoetherianRing B := Algebra.FiniteType.isNoetherianRing A B
   set p : Ideal A := Q.asIdeal.comap (algebraMap A B) with hpdef
-  haveI hp : p.IsPrime := Ideal.comap_isPrime _ _
+  have hp : p.IsPrime := Ideal.comap_isPrime _ _
 
   have htors : Tors (A := A) (Y' := ↥p) (Y := A) Q p.subtype :=
     tors_of_flat (Y' := ↥p) (Y := A) Q p.subtype p.injective_subtype
   have hKfg : (K (B := B) (p.subtype)).FG := IsNoetherian.noetherian _
   obtain ⟨b, hbQ, hb⟩ := exists_uniform_killer Q.asIdeal.primeCompl (K (B := B) p.subtype) hKfg htors
 
-  haveI : IsDomain (A ⧸ p) := Ideal.Quotient.isDomain p
+  have : IsDomain (A ⧸ p) := Ideal.Quotient.isDomain p
   obtain ⟨abar, habar, hflat⟩ := Module.Flat.exists_ne_zero_flat_localization_tensorProduct
     (A := A ⧸ p) (B := (A ⧸ p) ⊗[A] B) (M := (A ⧸ p) ⊗[A] B)
   obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective abar
   have hap : a ∉ p := fun h => habar (Ideal.Quotient.eq_zero_iff_mem.mpr h)
   have haQ : algebraMap A B a ∉ Q.asIdeal := hap
-  haveI hF : Module.Flat (A ⧸ p) ((A ⧸ p) ⊗[A] Localization.Away (algebraMap A B a)) := by
+  have hF : Module.Flat (A ⧸ p) ((A ⧸ p) ⊗[A] Localization.Away (algebraMap A B a)) := by
     refine flat_fibre_away p a ?_
     exact Module.Flat.of_linearEquiv
       ((TensorProduct.rid ((A ⧸ p) ⊗[A] B) (Localization (Submonoid.powers
@@ -443,11 +441,11 @@ end Fibre
 theorem isOpen_flatLocus {A B : Type*} [CommRing A] [CommRing B] [Algebra A B] [IsNoetherianRing A]
     [Algebra.FiniteType A B] :
     IsOpen {Q : PrimeSpectrum B | Module.Flat A (Localization.AtPrime Q.asIdeal)} := by
-  haveI : IsNoetherianRing B := Algebra.FiniteType.isNoetherianRing A B
+  have : IsNoetherianRing B := Algebra.FiniteType.isNoetherianRing A B
   refine isOpen_of_nagata _ (fun Q Q' h hQ => ?_) (fun Q hQ => ?_)
-  · haveI : Module.Flat A (Localization.AtPrime Q.asIdeal) := hQ
+  · have : Module.Flat A (Localization.AtPrime Q.asIdeal) := hQ
     exact flat_of_le h
-  · haveI : Module.Flat A (Localization.AtPrime Q.asIdeal) := hQ
+  · have : Module.Flat A (Localization.AtPrime Q.asIdeal) := hQ
     exact fibre_step Q
 
 end OpenFlatLocus

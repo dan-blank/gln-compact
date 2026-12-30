@@ -1,4 +1,3 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.MappingProperty
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
@@ -29,9 +28,9 @@ theorem appLE_basicOpen_of_appLE
   have hBss' : X.basicOpen s = X.basicOpen s' := by
     rw [hs', Scheme.basicOpen_res]
     exact (inf_eq_right.mpr hle).symm
-  haveI := V.2.isLocalization_basicOpen (f.appLE U V e r)
-  haveI := U.2.isLocalization_basicOpen r
-  haveI := ha.isLocalization_basicOpen s'
+  have := V.2.isLocalization_basicOpen (f.appLE U V e r)
+  have := U.2.isLocalization_basicOpen r
+  have := ha.isLocalization_basicOpen s'
   have heq : f.appLE (Y.basicOpen r) (X.basicOpen s') (hBss' ▸ e') =
       f.appLE (Y.basicOpen r) (X.basicOpen (f.appLE U V e r)) (by simp [Scheme.Hom.appLE]) ≫
         CommRingCat.ofHom (algebraMap _ _) := by
@@ -75,10 +74,10 @@ theorem solution
     SmoothOfRelativeDimension d f := by
 
   obtain ⟨ϖ, hϖ⟩ := IsDiscreteValuationRing.exists_irreducible R
-  haveI : IsLocalization.Away ϖ K := isLocalizationAway_of_irreducible K hϖ
-  haveI : IsOpenImmersion (specGenericFibreInclusion R K) := by
+  have : IsLocalization.Away ϖ K := isLocalizationAway_of_irreducible K hϖ
+  have : IsOpenImmersion (specGenericFibreInclusion R K) := by
     rw [specGenericFibreInclusion_eq]; exact IsOpenImmersion.of_isLocalization ϖ
-  haveI hι : SmoothOfRelativeDimension 0 (specGenericFibreInclusion R K) := by
+  have hι : SmoothOfRelativeDimension 0 (specGenericFibreInclusion R K) := by
     rw [specGenericFibreInclusion_eq, HasRingHomProperty.Spec_iff (P := @SmoothOfRelativeDimension 0)]
     apply RingHom.locally_of (RingHom.isStandardSmoothOfRelativeDimension_respectsIso (n := 0))
     show (algebraMap R K).IsStandardSmoothOfRelativeDimension 0
@@ -98,7 +97,7 @@ theorem solution
 
   obtain ⟨U₂, hU₂, V₂, hV₂, hxV₂, e₂, h₂⟩ := Smooth.exists_isStandardSmooth f x
   obtain ⟨m, hm⟩ : ∃ m, (f.appLE U₂ V₂ e₂).hom.IsStandardSmoothOfRelativeDimension m := by
-    letI := (f.appLE U₂ V₂ e₂).hom.toAlgebra
+    let := (f.appLE U₂ V₂ e₂).hom.toAlgebra
     obtain ⟨_, _, _, _, ⟨P⟩⟩ := (h₂ : Algebra.IsStandardSmooth _ _)
     exact ⟨P.dimension, P.isStandardSmoothOfRelativeDimension rfl⟩
 
@@ -115,7 +114,7 @@ theorem solution
   obtain ⟨U₃, hU₃, V₃, hV₃, hy'V₃, e₃, h₃⟩ :=
     ho.exists_isStandardSmoothOfRelativeDimension y'
   set o := pullback.fst f (specGenericFibreInclusion R K) with hodef
-  haveI : IsOpenImmersion o := by rw [hodef]; infer_instance
+  have : IsOpenImmersion o := by rw [hodef]; infer_instance
   have hW : IsAffineOpen (o ''ᵁ V₃) := hV₃.image_of_isOpenImmersion o
   have hyW : y ∈ o ''ᵁ V₃ := ⟨y', hy'V₃, hy'1⟩
   have eW : o ''ᵁ V₃ ≤ f ⁻¹ᵁ U₃ := by
@@ -137,9 +136,9 @@ theorem solution
   have hm' : (f.appLE (Scheme.basicOpen _ r) (Y.basicOpen s) ers).hom.IsStandardSmoothOfRelativeDimension m :=
     appLE_basicOpen_of_appLE (hPa m) (hPl m) f ⟨U₂, hU₂⟩ ⟨V₂, hV₂⟩ e₂ hm r s ers
 
-  haveI : Nontrivial Γ(Y, Y.basicOpen s) := (Y.presheaf.germ (Y.basicOpen s) y hys).hom.domain_nontrivial
+  have : Nontrivial Γ(Y, Y.basicOpen s) := (Y.presheaf.germ (Y.basicOpen s) y hys).hom.domain_nontrivial
   have hmd : m = d := by
-    letI alg := (f.appLE (Scheme.basicOpen _ r) (Y.basicOpen s) ers).hom.toAlgebra
+    let alg := (f.appLE (Scheme.basicOpen _ r) (Y.basicOpen s) ers).hom.toAlgebra
     have h1 := @Algebra.IsStandardSmoothOfRelativeDimension.rank_kaehlerDifferential _ _ _ _ alg _ m hm'
     have h2 := @Algebra.IsStandardSmoothOfRelativeDimension.rank_kaehlerDifferential _ _ _ _ alg _ d hd
     exact_mod_cast h1.symm.trans h2

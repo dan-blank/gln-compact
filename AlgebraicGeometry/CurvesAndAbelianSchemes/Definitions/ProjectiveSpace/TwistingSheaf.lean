@@ -1,4 +1,3 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.StandardCover
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.CechGradedModule
 
@@ -155,8 +154,8 @@ theorem restrictFun_algebraMap (π : X ⟶ Spec (.of A)) {U U' : X.Opens} (h : U
     letI := Scheme.TwoAffineOpenCover.algebraOfHom π U
     letI := Scheme.TwoAffineOpenCover.algebraOfHom π U'
     restrictFun h (algebraMap A (Γ(X, U') : Type u) r) = algebraMap A (Γ(X, U) : Type u) r := by
-  letI := Scheme.TwoAffineOpenCover.algebraOfHom π U
-  letI := Scheme.TwoAffineOpenCover.algebraOfHom π U'
+  let := Scheme.TwoAffineOpenCover.algebraOfHom π U
+  let := Scheme.TwoAffineOpenCover.algebraOfHom π U'
   exact (Scheme.TwoAffineOpenCover.restrictAlgHom π h).commutes r
 
 theorem restrictFun_algebraMap' (π : X ⟶ Spec (.of A)) {U U' : X.Opens} (h : U ≤ U') (r : A) :
@@ -442,7 +441,7 @@ def twistXMul (π : X ⟶ Spec (.of A)) (j : Fin (N + 1)) : twistFam π φ →�
     rw [mul_add]
   map_smul' r f := by
     funext d i
-    letI := Scheme.TwoAffineOpenCover.algebraOfHom π ((⊤ : X.Opens) ⊓ pullbackChart φ i)
+    let := Scheme.TwoAffineOpenCover.algebraOfHom π ((⊤ : X.Opens) ⊓ pullbackChart φ i)
     show restrictFun _ (frameUnit φ i j) * (algebraMap A (Γ(X, (⊤ : X.Opens) ⊓ pullbackChart φ i) : Type u) r * f (d - 1) i)
       = algebraMap A (Γ(X, (⊤ : X.Opens) ⊓ pullbackChart φ i) : Type u) r * (restrictFun _ (frameUnit φ i j) * f (d - 1) i)
     ring
@@ -524,7 +523,7 @@ def objToTwistFam (π : X ⟶ Spec (.of A)) (m : ℕ) (g : twistObj π φ m ⊤)
 theorem objToTwistFam_mem (π : X ⟶ Spec (.of A)) (m : ℕ) (g : twistObj π φ m ⊤) : objToTwistFam φ π m g ∈ twistGrade φ π m := by
   refine ⟨fun d' hd' => ?_, fun hd => absurd hd (by omega), fun _ => ?_⟩
   · simp [objToTwistFam, hd']
-  · simpa only [objToTwistFam, Int.toNat_natCast, if_true] using g.compat
+  · simpa only [objToTwistFam, Int.toNat_natCast, ite_true] using g.compat
 
 end AlgebraicGeometry.ProjSpace
 
@@ -580,7 +579,7 @@ def twistGradeEquiv (π : X ⟶ Spec (.of A)) {d : ℤ} (hd : 0 ≤ d) :
   right_inv g := by
     refine twistObj.ext ?_
     show (if d = ((d.toNat : ℕ) : ℤ) then g.val else 0) = g.val
-    rw [Int.toNat_of_nonneg hd, if_pos rfl]
+    rw [Int.toNat_of_nonneg hd, ite_eq_left rfl]
 
 @[simp] theorem twistGradeEquiv_apply_val (π : X ⟶ Spec (.of A)) {d : ℤ} (hd : 0 ≤ d) (f : twistGrade φ π d) :
     (twistGradeEquiv φ π hd f).val = f.1 d := rfl

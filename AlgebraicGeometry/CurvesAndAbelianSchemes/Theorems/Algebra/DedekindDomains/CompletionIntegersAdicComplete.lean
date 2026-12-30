@@ -19,7 +19,7 @@ theorem solution
   obtain ⟨ϖ, hϖ⟩ := IsDiscreteValuationRing.exists_irreducible (v.adicCompletionIntegers K)
   have hball : ∀ n : ℕ, ((IsLocalRing.maximalIdeal (v.adicCompletionIntegers K) ^ n : Ideal (v.adicCompletionIntegers K)) :
       Set (v.adicCompletionIntegers K)) = {y : v.adicCompletionIntegers K | Valued.v (y : v.adicCompletion K) ≤ Valued.v (ϖ : v.adicCompletion K) ^ n} :=
-    fun n => hv.maximalIdeal_pow_eq_setOf_le_v_algebraMap_pow hϖ n
+    fun n => hv.maximalIdeal_pow_eq_setOfPred_le_v_algebraMap_pow hϖ n
   have hmem : ∀ (n : ℕ) (y : v.adicCompletionIntegers K), y ∈ IsLocalRing.maximalIdeal (v.adicCompletionIntegers K) ^ n ↔
       Valued.v (y : v.adicCompletion K) ≤ Valued.v (ϖ : v.adicCompletion K) ^ n := fun n y => by
     rw [← SetLike.mem_coe, hball n]; rfl
@@ -86,12 +86,12 @@ theorem solution
       intro c a
       rw [← isOpen_compl_iff, isOpen_iff_mem_nhds]
       intro y hy
-      simp only [Set.mem_compl_iff, Set.mem_setOf_eq, not_le] at hy
+      simp only [Set.mem_compl_iff, Set.mem_ofPred_eq, not_le] at hy
       rw [Valued.mem_nhds]
-      have hy0 : Valued.v (a - y) ≠ 0 := ne_of_gt (lt_of_le_of_lt zero_le' hy)
+      have hy0 : Valued.v (a - y) ≠ 0 := ne_of_gt (lt_of_le_of_lt zero_le hy)
       refine ⟨Units.mk0 (Valued.v.restrict (a - y)) (fun h => hy0 ((Valuation.restrict_eq_zero_iff Valued.v).1 h)), fun z hz => ?_⟩
-      simp only [Set.mem_setOf_eq, Units.val_mk0, Valuation.restrict_lt_iff] at hz
-      simp only [Set.mem_compl_iff, Set.mem_setOf_eq, not_le]
+      simp only [Set.mem_ofPred_eq, Units.val_mk0, Valuation.restrict_lt_iff] at hz
+      simp only [Set.mem_compl_iff, Set.mem_ofPred_eq, not_le]
       have : Valued.v (a - z) = Valued.v (a - y) := by
         have h := Valuation.map_add_eq_of_lt_left Valued.v (x := a - y) (y := -(z - y)) (by rwa [Valuation.map_neg])
         rwa [← sub_eq_add_neg, sub_sub_sub_cancel_right] at h

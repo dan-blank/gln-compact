@@ -1,8 +1,4 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.FramedPolarisedAbelianScheme
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionZeroSchemeBasic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjPresentation.SectionVanishingLinearForm
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_ProjPresentation_eq_of_comp_toProj_eq_of_isSectionBasis_of_forall_exists_pullbackSection_of_comp_eq_id
 attribute [-instance] PresheafOfModules.PullbackMonoidal.pullback_monoidal PresheafOfModules.PullbackMonoidal.isIso_δ PresheafOfModules.pushforward_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_η PresheafOfModules.free_monoidal PresheafOfModules.restrictScalars_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_pullback_oplax_tensorator PresheafOfModules.pullback_oplaxMonoidal PresheafOfModules.PullbackMonoidal.instPreservesColimitsOfSizeCompOppositeCommRingCatRingCatForget₂RingHomCarrierCarrierPb PresheafOfModules.pullback_monoidal' AlgebraicGeometry.Scheme.Modules.preservesBinaryProducts_opensMap AlgebraicGeometry.Scheme.Modules.pullback_monoidal AlgebraicGeometry.Scheme.Modules.sheafify_isLocalization' AlgebraicGeometry.Scheme.Modules.preservesTerminal_opensMap AlgebraicGeometry.Scheme.Modules.pullback₀_monoidal AlgebraicGeometry.Scheme.Modules.preservesFiniteProducts_opensMap AlgebraicGeometry.Scheme.Modules.instLiftingPresheafOfModulesSheafifyPresheafWOpensCarrierCarrierCommRingCatGrothendieckTopologyObjFunctorOppositeIsSheafSheafCompPullback₀Pullback
@@ -304,7 +300,7 @@ theorem snd_ΓSpecIso_appLE_basicOpen {k : Type u} [Field k] {X : Scheme.{u}} {U
     (g' : Γ(X, X.basicOpen r)) :
     ((Scheme.ΓSpecIso (CommRingCat.of (DualNumber k))).hom.hom ((D.appLE (X.basicOpen r) ⊤ hDV).hom g')).snd =
       ((Scheme.ΓSpecIso (CommRingCat.of (DualNumber k))).hom.hom ((P.appLE (X.basicOpen r) ⊤ hPV).hom g')).snd - ((Scheme.ΓSpecIso (CommRingCat.of (DualNumber k))).hom.hom ((Q.appLE (X.basicOpen r) ⊤ hQV).hom g')).snd := by
-  haveI : IsLocalization.Away r Γ(X, X.basicOpen r) := hU₀.isLocalization_basicOpen r
+  have : IsLocalization.Away r Γ(X, X.basicOpen r) := hU₀.isLocalization_basicOpen r
   have hρ : ((Scheme.ΓSpecIso (CommRingCat.of (DualNumber k))).hom.hom).comp (D.appLE (X.basicOpen r) ⊤ hDV).hom =
       diffHom (((Scheme.ΓSpecIso (CommRingCat.of (DualNumber k))).hom.hom).comp (P.appLE (X.basicOpen r) ⊤ hPV).hom) (((Scheme.ΓSpecIso (CommRingCat.of (DualNumber k))).hom.hom).comp (Q.appLE (X.basicOpen r) ⊤ hQV).hom) hfstV := by
     apply IsLocalization.ringHom_ext (Submonoid.powers r)

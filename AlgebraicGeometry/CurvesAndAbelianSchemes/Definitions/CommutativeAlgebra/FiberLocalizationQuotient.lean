@@ -193,7 +193,7 @@ theorem isLocalization_fiberEval
       (Bq ⧸ (p.map (algebraMap A B)).map (algebraMap B Bq)) _
       (fiberToLocalizedFiber p q Bq).toAlgebra := by
   have hQp : Q.IsPrime := inferInstance
-  letI : Algebra (p.Fiber B)
+  let : Algebra (p.Fiber B)
       (Bq ⧸ (p.map (algebraMap A B)).map (algebraMap B Bq)) :=
     (fiberToLocalizedFiber p q Bq).toAlgebra
   rw [isLocalization_iff]
@@ -303,20 +303,20 @@ theorem isRegularLocalRing_localizationQuotient_iff
       (R := A) (A := p.ResidueField) (B := B)).toRingHom = q) :
     IsRegularLocalRing (Localization.AtPrime Q) ↔
       IsRegularLocalRing (Bq ⧸ (p.map (algebraMap A B)).map (algebraMap B Bq)) := by
-  letI : Algebra (p.Fiber B)
+  let : Algebra (p.Fiber B)
       (Bq ⧸ (p.map (algebraMap A B)).map (algebraMap B Bq)) :=
     (fiberToLocalizedFiber p q Bq).toAlgebra
-  haveI := isLocalization_fiberEval p q Q Bq hQq
+  have := isLocalization_fiberEval p q Q Bq hQq
   constructor
   · intro h
-    haveI := h
+    have := h
     exact IsRegularLocalRing.of_ringEquiv
       (R := Localization.AtPrime Q)
       (R' := Bq ⧸ (p.map (algebraMap A B)).map (algebraMap B Bq))
       ((IsLocalization.algEquiv Q.primeCompl (Localization.AtPrime Q)
         (Bq ⧸ (p.map (algebraMap A B)).map (algebraMap B Bq))).toRingEquiv)
   · intro h
-    haveI := h
+    have := h
     exact IsRegularLocalRing.of_ringEquiv
       (R := Bq ⧸ (p.map (algebraMap A B)).map (algebraMap B Bq))
       (R' := Localization.AtPrime Q)
@@ -377,9 +377,9 @@ theorem fiber_localization_identityChart (p : Ideal A) [p.IsPrime] :
     Nonempty (Localization.AtPrime (⊥ : Ideal (p.Fiber A)) ≃+*
       Localization.AtPrime p ⧸
         (p.map (algebraMap A A)).map (algebraMap A (Localization.AtPrime p))) := by
-  haveI : IsDomain (p.Fiber A) := identityChart_isDomain p
-  haveI : (⊥ : Ideal (p.Fiber A)).IsPrime := Ideal.isPrime_bot
-  haveI : p.LiesOver p := ⟨by rw [Ideal.under_def, Algebra.algebraMap_self, Ideal.comap_id]⟩
+  have : IsDomain (p.Fiber A) := identityChart_isDomain p
+  have : (⊥ : Ideal (p.Fiber A)).IsPrime := Ideal.isPrime_bot
+  have : p.LiesOver p := ⟨by rw [Ideal.under_def, Algebra.algebraMap_self, Ideal.comap_id]⟩
   exact ⟨fiberLocalizationAtPrimeQuotientEquiv p p ⊥
     (Localization.AtPrime p) (identityChart_comap p)⟩
 

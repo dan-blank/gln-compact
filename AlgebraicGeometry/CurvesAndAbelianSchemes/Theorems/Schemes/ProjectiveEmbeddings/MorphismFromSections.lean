@@ -1,4 +1,3 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.ProjPresentation
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
@@ -654,7 +653,7 @@ theorem appLE_awayToSection_of_fac {A τ : Type u} [CommRing A] [SetLike τ A] [
     rw [Spec.map_comp, reassoc_of% h2]
     try simp only [Category.assoc]
     rw [e, Iso.inv_hom_id, Category.comp_id]
-  haveI : IsIso V.toSpecΓ := by rw [← hV.isoSpec_hom]; infer_instance
+  have : IsIso V.toSpecΓ := by rw [← hV.isoSpec_hom]; infer_instance
   rw [cancel_epi] at h3
   have h4 := Spec.map_inj.mp h3
   have := congr_arg (fun t => t.hom z) h4

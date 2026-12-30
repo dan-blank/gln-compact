@@ -1,13 +1,9 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GlobalSections.ProperFlatNoetherianLocal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GlobalSections.BijectiveOfResidueFibre
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GlobalSections.BijectiveOfMaximalLocalizations
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GlobalSections.BijectiveOfAffineOpens
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GlobalSections.BijectiveOfRestriction
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GlobalSections.UniversallyClosedReducedConnected
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Morphisms.UniversallyClosedTubeLemma
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.AbelianSchemes.JacobianBaseChangeToField
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.AbelianSchemes.JacobianIntegralOverField
@@ -26,7 +22,7 @@ namespace H0Aux
 theorem bijective_appTop_of_iso {P P' Y : Scheme.{u}} (e : P ≅ P') (s : P ⟶ Y) (s' : P' ⟶ Y) (w : e.hom ≫ s' = s)
     (h : Function.Bijective s'.appTop) : Function.Bijective s.appTop := by
   rw [← w, Scheme.Hom.comp_appTop]
-  haveI : IsIso e.hom.appTop := ⟨⟨e.inv.appTop, by rw [← Scheme.Hom.comp_appTop, e.inv_hom_id]; simp,
+  have : IsIso e.hom.appTop := ⟨⟨e.inv.appTop, by rw [← Scheme.Hom.comp_appTop, e.inv_hom_id]; simp,
     by rw [← Scheme.Hom.comp_appTop, e.hom_inv_id]; simp⟩⟩
   have he : Function.Bijective e.hom.appTop := (ConcreteCategory.isIso_iff_bijective _).mp inferInstance
   show Function.Bijective (e.hom.appTop.hom ∘ s'.appTop.hom)
@@ -36,22 +32,22 @@ theorem bijective_appTop_of_isNoetherianRing {X : Scheme.{u}} {R : CommRingCat.{
     (q : X ⟶ Spec R) [IsProper q] [Flat q]
     (h : ∀ {K : Type u} [Field K] (k : Spec (CommRingCat.of K) ⟶ Spec R), Function.Bijective (pullback.snd q k).appTop) :
     Function.Bijective q.appTop := by
-  haveI : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace q
-  haveI : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated q
+  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace q
+  have : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated q
   apply AlgebraicGeometry.bijective_appTop_of_forall_isMaximal q
   intro P _
   let A : Type u := Localization.AtPrime P
   let ιA : Spec (CommRingCat.of A) ⟶ Spec R := Spec.map (CommRingCat.ofHom (algebraMap (↑R) A))
   let qA := pullback.snd q ιA
-  haveI : IsProper qA := MorphismProperty.pullback_snd _ _ inferInstance
-  haveI : Flat qA := MorphismProperty.pullback_snd _ _ inferInstance
-  haveI : IsNoetherianRing (CommRingCat.of A) := (inferInstance : IsNoetherianRing A)
-  haveI : IsLocalRing (CommRingCat.of A) := (inferInstance : IsLocalRing A)
+  have : IsProper qA := MorphismProperty.pullback_snd _ _ inferInstance
+  have : Flat qA := MorphismProperty.pullback_snd _ _ inferInstance
+  have : IsNoetherianRing (CommRingCat.of A) := (inferInstance : IsNoetherianRing A)
+  have : IsLocalRing (CommRingCat.of A) := (inferInstance : IsLocalRing A)
   apply AlgebraicGeometry.bijective_appTop_of_isProper_of_flat_of_isNoetherianRing_of_isLocalRing qA
 
   let mk : Spec (CommRingCat.of (A ⧸ IsLocalRing.maximalIdeal A)) ⟶ Spec (CommRingCat.of A) :=
     Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (IsLocalRing.maximalIdeal A)))
-  letI : Field (A ⧸ IsLocalRing.maximalIdeal A) := Ideal.Quotient.field _
+  let : Field (A ⧸ IsLocalRing.maximalIdeal A) := Ideal.Quotient.field _
   have hk := h (mk ≫ ιA)
   exact bijective_appTop_of_iso (pullbackLeftPullbackSndIso q ιA mk) _ _ (pullbackLeftPullbackSndIso_hom_snd q ιA mk) hk
 
@@ -64,8 +60,8 @@ theorem solution
   apply AlgebraicGeometry.bijective_app_of_forall_isAffineOpen p ?_ U
   intro V hV
   apply AlgebraicGeometry.bijective_app_of_bijective_appTop_morphismRestrict p V
-  haveI : IsAffine (↑V : Scheme.{u}) := hV
-  haveI : IsNoetherianRing Γ(B, V) := IsLocallyNoetherian.component_noetherian ⟨V, hV⟩
+  have : IsAffine (↑V : Scheme.{u}) := hV
+  have : IsNoetherianRing Γ(B, V) := IsLocallyNoetherian.component_noetherian ⟨V, hV⟩
   let e : (↑V : Scheme.{u}) ≅ Spec Γ(B, V) := hV.isoSpec
   let q : (↑(p ⁻¹ᵁ V) : Scheme.{u}) ⟶ Spec Γ(B, V) := (p ∣_ V) ≫ e.hom
   have hq : Function.Bijective q.appTop := by
@@ -87,7 +83,7 @@ theorem solution
     exact H0Aux.bijective_appTop_of_iso big.isoPullback _ _ (big.isoPullback_hom_snd) hP1
 
   rw [show q = (p ∣_ V) ≫ e.hom from rfl, Scheme.Hom.comp_appTop] at hq
-  haveI : IsIso e.hom.appTop := ⟨⟨e.inv.appTop, by rw [← Scheme.Hom.comp_appTop, e.inv_hom_id]; simp,
+  have : IsIso e.hom.appTop := ⟨⟨e.inv.appTop, by rw [← Scheme.Hom.comp_appTop, e.inv_hom_id]; simp,
     by rw [← Scheme.Hom.comp_appTop, e.hom_inv_id]; simp⟩⟩
   have he : Function.Bijective e.hom.appTop := (ConcreteCategory.isIso_iff_bijective _).mp inferInstance
   have : Function.Bijective ((p ∣_ V).appTop.hom ∘ e.hom.appTop.hom) := hq
@@ -123,10 +119,10 @@ theorem solution
     Function.Bijective (p.app U) := by
   refine AlgebraicGeometry.bijective_app_of_isProper_of_flat_of_forall_bijective_appTop_fiberToSpecResidueField_of_isLocallyNoetherian
     p (fun b => ?_) U
-  haveI : UniversallyClosed (pullback.snd p (B.fromSpecResidueField b)) :=
+  have : UniversallyClosed (pullback.snd p (B.fromSpecResidueField b)) :=
     MorphismProperty.pullback_snd _ _ inferInstance
-  haveI : GeometricallyReduced (pullback.snd p (B.fromSpecResidueField b)) := inferInstance
-  haveI : GeometricallyConnected (pullback.snd p (B.fromSpecResidueField b)) := inferInstance
+  have : GeometricallyReduced (pullback.snd p (B.fromSpecResidueField b)) := inferInstance
+  have : GeometricallyConnected (pullback.snd p (B.fromSpecResidueField b)) := inferInstance
   exact AlgebraicGeometry.bijective_appTop_of_universallyClosed_of_geometricallyReduced_of_geometricallyConnected
     (K := B.residueField b) (pullback.snd p (B.fromSpecResidueField b))
 end S_AlgebraicGeometry_bijective_app_of_isProper_of_flat_of_geometricallyReduced_of_geometricallyConnected_of_isLocallyNoetherian
@@ -186,12 +182,12 @@ theorem geometricallyReduced_and_geometricallyConnected (hA : AbelianSchemePrope
   have key : ∀ ⦃K : Type u⦄ [Field K] (y : Spec (CommRingCat.of K) ⟶ Spec (CommRingCat.of R)) ⦃Z : Scheme.{u}⦄
       (fst : Z ⟶ A) (snd : Z ⟶ Spec (CommRingCat.of K)), IsPullback fst snd f y → IsIntegral Z := by
     intro K _ y Z fst snd hpb
-    haveI : IsIntegral (pullback f y) :=
+    have : IsIntegral (pullback f y) :=
       (GoodReductionJacobian.AbelianSchemePropertyBundle.baseChange_of_field hA y).isIntegral_of_field
     exact IsIntegral.of_isIso hpb.isoPullback.inv
   constructor
-  · exact ⟨fun K _ y Z fst snd hpb => by haveI := key y fst snd hpb; infer_instance⟩
-  · exact ⟨fun K _ y Z fst snd hpb => by haveI := key y fst snd hpb; infer_instance⟩
+  · exact ⟨fun K _ y Z fst snd hpb => by have := key y fst snd hpb; infer_instance⟩
+  · exact ⟨fun K _ y Z fst snd hpb => by have := key y fst snd hpb; infer_instance⟩
 
 theorem hom_one {A' : Scheme.{u}} {f' : A' ⟶ Spec (CommRingCat.of R)}
     (L : RelativeGroupLaw R f) (L' : RelativeGroupLaw R f') (φ : A ⟶ A') (hφ : φ ≫ f' = f)
@@ -234,11 +230,11 @@ theorem solution
       (P : SchemeHomOver (t ≫ Spec.map (CommRingCat.ofHom π)) f), P.1 ≫ φ = P.1 ≫ ψ) :
     φ = ψ := by
   classical
-  haveI : Smooth f := hA.smooth
-  haveI : IsProper f := hA.proper
-  haveI : IsProper f' := hA'.proper
-  haveI : GeometricallyReduced f := (AbelianSchemeNilpotentRigidity.geometricallyReduced_and_geometricallyConnected hA).1
-  haveI : GeometricallyConnected f := (AbelianSchemeNilpotentRigidity.geometricallyReduced_and_geometricallyConnected hA).2
+  have : Smooth f := hA.smooth
+  have : IsProper f := hA.proper
+  have : IsProper f' := hA'.proper
+  have : GeometricallyReduced f := (AbelianSchemeNilpotentRigidity.geometricallyReduced_and_geometricallyConnected hA).1
+  have : GeometricallyConnected f := (AbelianSchemeNilpotentRigidity.geometricallyReduced_and_geometricallyConnected hA).2
 
   let Φ : SchemeHomOver f f' := ⟨φ, hφ⟩
   let Ψ : SchemeHomOver f f' := ⟨ψ, hψ⟩
@@ -332,9 +328,9 @@ theorem solution
     have hχW : χW ≫ U'.ι = (f ⁻¹ᵁ U).ι ≫ χ.1 := Scheme.Hom.resLE_comp_ι _ _
 
     have hbij := AlgebraicGeometry.bijective_app_of_isProper_of_flat_of_geometricallyReduced_of_geometricallyConnected_of_isLocallyNoetherian f U
-    haveI : IsIso (f.app U) := (ConcreteCategory.isIso_iff_bijective (f.app U)).mpr hbij
-    haveI : IsAffine (↑U : Scheme.{u}) := hUaff
-    haveI : IsAffine (↑U' : Scheme.{u}) := hU'aff
+    have : IsIso (f.app U) := (ConcreteCategory.isIso_iff_bijective (f.app U)).mpr hbij
+    have : IsAffine (↑U : Scheme.{u}) := hUaff
+    have : IsAffine (↑U' : Scheme.{u}) := hU'aff
     have hfac : (f ⁻¹ᵁ U).toSpecΓ = (f ∣_ U) ≫ U.toSpecΓ ≫ inv (Spec.map (f.app U)) := by
       rw [← Category.assoc, ← Scheme.Opens.toSpecΓ_naturality, Category.assoc, IsIso.hom_inv_id, Category.comp_id]
     have hχW' : χW = (↑(f ⁻¹ᵁ U) : Scheme.{u}).toSpecΓ ≫ Spec.map χW.appTop ≫ (↑U' : Scheme.{u}).isoSpec.inv := by

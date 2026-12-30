@@ -1,33 +1,8 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.EndomorphismExtension
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.EndomorphismDegree
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.MonoidalLocalization
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.TensorPower
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.EulerCharacteristic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.OfModules
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawTranslation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationRosati
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationPicZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackMonoidalBasic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.MumfordBundle.ShearIsIso
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.DualMonoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.EulerCharacteristic.FieldBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.Kunneth
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.EulerCharacteristic.VanishingAboveCoverSize
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.EquivOfIso
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.OrderedAffineCover.ExistsOfCompactSmall
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.TensorMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.LineBundleCohomology.MumfordBundleEulerCharacteristic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.EulerCharacteristic.IsoInvariance
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.RiemannRoch.JacobianEulerCharacteristicOfTensorPower
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.EulerCharacteristic.SnapperMultivariatePolynomial
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmoothRelativeDimension.KrullDimensionUpperBound
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CoherentSheaves.LocallyTrivialCoherent
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CoherentSheaves.LocallyTrivialQuasicoherent
 section
 namespace FermatProofs.S_AlgebraicGeometry_Polarisation_exists_iso_mumfordBundle_tensor_pullback_snd_iso_pullback
 
@@ -44,7 +19,7 @@ theorem solution
         (Scheme.Modules.pullback σ.hom).obj
           ((Scheme.Modules.pullback (pullback.fst f f)).obj (Scheme.Modules.dual M) ⊗
             (Scheme.Modules.pullback (pullback.snd f f)).obj M)) := by
-  haveI := Polarisation.isIso_lift_fst_addMor f L
+  have := Polarisation.isIso_lift_fst_addMor f L
   let σ : pullback f f ≅ pullback f f :=
     asIso (pullback.lift (pullback.fst f f) (addMor f L) (addMor_over f L).symm)
   have hσ1 : σ.hom ≫ pullback.fst f f = pullback.fst f f := pullback.lift_fst _ _ _
@@ -278,9 +253,9 @@ theorem solution
       (∃ x₀ : Spec (CommRingCat.of R) ⟶ KM, x₀ ≫ κ = x.1) ↔ L.IsInStabilizer M t x) :
     (OModulePresheaf.ofModules f M).eulerChar 𝒦 * (OModulePresheaf.ofModules f (Scheme.Modules.dual M)).eulerChar 𝒦 =
       (-1) ^ g * ((κ ≫ f).finrank (IsLocalRing.closedPoint K) : ℤ) := by
-  haveI : IsProper f := hA.proper
-  haveI : IsProper (pullback.fst f f ≫ f) := inferInstance
-  haveI : CompactSpace ↥(pullback f f) := QuasiCompact.compactSpace_of_compactSpace (pullback.fst f f ≫ f)
+  have : IsProper f := hA.proper
+  have : IsProper (pullback.fst f f ≫ f) := inferInstance
+  have : CompactSpace ↥(pullback f f) := QuasiCompact.compactSpace_of_compactSpace (pullback.fst f f ≫ f)
   obtain ⟨𝔚⟩ := Scheme.nonempty_orderedAffineCover_of_compactSpace (pullback f f)
   obtain ⟨σ, hσ1, -, ⟨eΛ⟩⟩ := AlgebraicGeometry.Polarisation.exists_iso_mumfordBundle_tensor_pullback_snd_iso_pullback f L M hM
   have hdinv : Scheme.Modules.IsInvertible (Scheme.Modules.dual M) := (Scheme.Modules.IsInvertible.dual_monoidalV2 hM).1
@@ -412,7 +387,7 @@ theorem solution
     (OModulePresheaf.ofModules f (Scheme.Modules.dual M)).eulerChar 𝒦 =
       (-1) ^ g * (OModulePresheaf.ofModules f M).eulerChar 𝒦 := by
   classical
-  haveI : IsProper f := hA.proper
+  have : IsProper f := hA.proper
 
   obtain ⟨χ₁, hχ⟩ := AbelianSchemePropertyBundle.exists_forall_eulerChar_tensorPow_eq_mul_pow K f L hc hA g 𝒦 M hM
   have hχM : (OModulePresheaf.ofModules f M).eulerChar 𝒦 = χ₁ := by

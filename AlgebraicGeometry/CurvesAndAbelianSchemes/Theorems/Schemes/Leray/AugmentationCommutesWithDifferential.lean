@@ -46,14 +46,14 @@ theorem pullOpen_d_apply' (W : V'.Opens) (a : ℕ) (f : (pullOpen p πZ W).cocha
       = ∑ j : Fin (a + 2), ((-1 : ℤ) ^ (j : ℕ)) •
           (V'.presheaf.map (homOfLE (inf_le_inf_left W
             ((Opens.map p.base).monotone (K.inter_le_inter_face σ j)))).op).hom (f (K.face σ j)) := by
-  letI := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
+  let := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
   simp only [OModulePresheaf.d, LinearMap.pi_apply, LinearMap.sum_apply]
   exact Finset.sum_congr rfl fun _ _ => rfl
 
 theorem leray_dV_comp_biAug_aux (b : ℕ) :
     (LerayDoubleComplex p πZ K K').dV 0 b ∘ₗ biAug p πZ K K' b
       = biAug p πZ K K' (b + 1) ∘ₗ (OModulePresheaf.unit (p ≫ πZ)).d K' b := by
-  letI := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
+  let := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
   refine LinearMap.ext fun y => funext fun στ => ?_
   show dV p πZ K K' 0 b (biAug p πZ K K' b y) στ
     = (V'.presheaf.map (homOfLE (inf_le_left : biOpen p K K' 0 (b + 1) στ.1 στ.2 ≤ K'.inter στ.2)).op).hom

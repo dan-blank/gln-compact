@@ -15,7 +15,7 @@ p2m_open_scoped "RingHom RingHom.IsStandardSmooth" in
 theorem RingHom.IsStandardSmooth.exists_isStandardSmoothOfRelativeDimension₂
     {R S : Type u} [CommRing R] [CommRing S] {φ : R →+* S} (h : φ.IsStandardSmooth) :
     ∃ n : ℕ, φ.IsStandardSmoothOfRelativeDimension n := by
-  letI := φ.toAlgebra
+  let := φ.toAlgebra
   obtain ⟨ι, σ, _, _, ⟨P⟩⟩ := h.out
   exact ⟨P.dimension, P.isStandardSmoothOfRelativeDimension rfl⟩
 
@@ -27,8 +27,8 @@ theorem solution
   refine ⟨V, d, hx, ?_⟩
 
   have hres : SmoothOfRelativeDimension d (f.resLE U V e) := by
-    haveI : IsAffine V := hV
-    haveI : IsAffine U := hU
+    have : IsAffine V := hV
+    have : IsAffine U := hU
     rw [HasRingHomProperty.iff_of_isAffine (P := @SmoothOfRelativeDimension d)]
     have := (RingHom.toMorphismProperty_respectsIso_iff.mp
       (RingHom.locally_respectsIso (RingHom.isStandardSmoothOfRelativeDimension_respectsIso (n := d))))

@@ -1,10 +1,6 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.MappingProperty
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoAffineOpenCover
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Schemes.SmoothProperCurveFiniteMap
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GeometricProperties.TensorSectionsIsDomain
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmoothRelativeDimension.SectionStalkDiscreteValuation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_SmoothProperCurve_injective_aeval_tensor_of_twoChartPoleDatum
 
@@ -24,7 +20,7 @@ theorem zero_or_isUnit_of_not_injective {K D : Type u} [Field K] [CommRing D] [I
   right
   have : ∃ P : K[X], P ≠ 0 ∧ Polynomial.aeval a P = 0 := by
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     apply h
     rw [injective_iff_map_eq_zero]
     intro P hP
@@ -53,7 +49,7 @@ noncomputable def iU : Γ(C, U) →+* Γ(CK c K, UK c U K) := ((π c K).app U).h
 theorem compat (r : R) :
     letI := Scheme.TwoAffineOpenCover.algebraOfHom c U
     iK c U K (algebraMap R K r) = iU c U K (algebraMap R Γ(C, U) r) := by
-  letI := Scheme.TwoAffineOpenCover.algebraOfHom c U
+  let := Scheme.TwoAffineOpenCover.algebraOfHom c U
   have key : CommRingCat.ofHom (algebraMap R K) ≫ (Scheme.ΓSpecIso (CommRingCat.of K)).inv ≫
         (σ c K).appLE ⊤ (UK c U K) le_top =
       ((Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫ c.appLE ⊤ U le_top) ≫ (π c K).app U := by
@@ -83,7 +79,7 @@ noncomputable def Φ :
 theorem Φ_tmul (k : K) (a : Γ(C, U)) :
     letI := Scheme.TwoAffineOpenCover.algebraOfHom c U
     Φ c U K (k ⊗ₜ[R] a) = iK c U K k * iU c U K a := by
-  letI := Scheme.TwoAffineOpenCover.algebraOfHom c U
+  let := Scheme.TwoAffineOpenCover.algebraOfHom c U
   simp [Φ, Algebra.TensorProduct.lift_tmul]
   try rfl
 
@@ -106,7 +102,7 @@ variable {R : Type u} [CommRing R] {C : Scheme.{u}} (c : C ⟶ Spec (CommRingCat
 theorem sK_apply (t : Spec (CommRingCat.of K)) :
     ((sK (R := R) K).base t).asIdeal = RingHom.ker (algebraMap R K) := by
   have ht : t.asIdeal = ⊥ := by
-    haveI : t.asIdeal.IsPrime := t.isPrime
+    have : t.asIdeal.IsPrime := t.isPrime
     exact (Ideal.eq_bot_of_prime t.asIdeal)
   show (PrimeSpectrum.comap (algebraMap R K) t).asIdeal = _
   rw [PrimeSpectrum.comap_asIdeal, ht, ← RingHom.ker_eq_comap_bot]
@@ -114,11 +110,11 @@ theorem sK_apply (t : Spec (CommRingCat.of K)) :
 theorem exists_mem_over {U : C.Opens} (hU : IsAffineOpen U)
     (hne : letI := Scheme.TwoAffineOpenCover.algebraOfHom c U; Nontrivial (K ⊗[R] Γ(C, U))) :
     ∃ u : C, u ∈ U ∧ (c.base u).asIdeal = RingHom.ker (algebraMap R K) := by
-  letI := Scheme.TwoAffineOpenCover.algebraOfHom c U
-  haveI := hne
+  let := Scheme.TwoAffineOpenCover.algebraOfHom c U
+  have := hne
   obtain ⟨Q, hQ⟩ := Ideal.exists_maximal (K ⊗[R] Γ(C, U))
   let L := K ⊗[R] Γ(C, U) ⧸ Q
-  letI : Field L := Ideal.Quotient.field Q
+  let : Field L := Ideal.Quotient.field Q
   let φK : K →+* L := (Ideal.Quotient.mk Q).comp Algebra.TensorProduct.includeLeftRingHom
   let φU : Γ(C, U) →+* L := (Ideal.Quotient.mk Q).comp
     (Algebra.TensorProduct.includeRight (R := R) (A := K) (B := Γ(C, U))).toRingHom
@@ -128,7 +124,7 @@ theorem exists_mem_over {U : C.Opens} (hU : IsAffineOpen U)
       Ideal.Quotient.mk Q ((1 : K) ⊗ₜ[R] algebraMap R Γ(C, U) r)
     rw [Algebra.algebraMap_eq_smul_one, Algebra.algebraMap_eq_smul_one, TensorProduct.smul_tmul]
 
-  haveI : (RingHom.ker φU).IsPrime := RingHom.ker_isPrime _
+  have : (RingHom.ker φU).IsPrime := RingHom.ker_isPrime _
   let q : Spec Γ(C, U) := ⟨RingHom.ker φU, inferInstance⟩
   let u : C := hU.fromSpec.base q
   have hu : u ∈ U := by
@@ -176,15 +172,15 @@ theorem main
     Function.Injective
       (Polynomial.aeval ((1 : K) ⊗ₜ[R] f) :
         Polynomial K →ₐ[K] K ⊗[R] Γ(C, U)) := by
-  letI := Scheme.TwoAffineOpenCover.algebraOfHom c U
-  haveI := hne
-  haveI : IsDomain (K ⊗[R] Γ(C, U)) :=
+  let := Scheme.TwoAffineOpenCover.algebraOfHom c U
+  have := hne
+  have : IsDomain (K ⊗[R] Γ(C, U)) :=
     AlgebraicGeometry.isDomain_tensorProduct_sections_of_geometricallyIntegral c U hU K hne
   by_contra hinj
 
   let t : Spec (CommRingCat.of K) := IsLocalRing.closedPoint K
   have hst : ((sK (R := R) K).base t).asIdeal = RingHom.ker (algebraMap R K) := sK_apply (R := R) K t
-  haveI : IsIntegral (CK c K) :=
+  have : IsIntegral (CK c K) :=
     pullback_of_geometrically (GeometricallyIntegral.geometrically_isIntegral (f := c)) K (sK (R := R) K)
   have hUVK : (UK c U K) ⊓ ((π c K) ⁻¹ᵁ V) = (CK c K).basicOpen (((π c K).app U).hom f) := by
     rw [← Scheme.preimage_basicOpen, ← hf]
@@ -245,31 +241,31 @@ theorem main
       rw [← hcov]
       exact sup_le hle le_rfl
 
-    haveI := Scheme.TwoAffineOpenCover.isAffineHom_fst c K
+    have := Scheme.TwoAffineOpenCover.isAffineHom_fst c K
     have hVK : IsAffineOpen ((π c K) ⁻¹ᵁ V) := hV.preimage _
     rw [htop] at hVK
-    haveI : IsAffine (⊤ : (CK c K).Opens) := hVK
-    haveI : IsAffine (CK c K) := IsAffine.of_isIso (Scheme.topIso (CK c K)).inv
+    have : IsAffine (⊤ : (CK c K).Opens) := hVK
+    have : IsAffine (CK c K) := IsAffine.of_isIso (Scheme.topIso (CK c K)).inv
 
-    haveI : IsFinite (σ c K) := IsFinite.iff_isProper_and_isAffineHom.mpr ⟨inferInstance, inferInstance⟩
+    have : IsFinite (σ c K) := IsFinite.iff_isProper_and_isAffineHom.mpr ⟨inferInstance, inferInstance⟩
     have hfin : RingHom.Finite ((σ c K).appTop).hom :=
       ((HasAffineProperty.iff_of_isAffine (P := @IsFinite)).mp inferInstance).2
-    letI algKΓ : Algebra K Γ(CK c K, ⊤) :=
+    let algKΓ : Algebra K Γ(CK c K, ⊤) :=
       (((σ c K).appTop).hom.comp (Scheme.ΓSpecIso (CommRingCat.of K)).inv.hom).toAlgebra
-    haveI : Module.Finite K Γ(CK c K, ⊤) := by
+    have : Module.Finite K Γ(CK c K, ⊤) := by
       have : (((σ c K).appTop).hom.comp (Scheme.ΓSpecIso (CommRingCat.of K)).inv.hom).Finite :=
         RingHom.Finite.comp hfin
           (RingHom.Finite.of_surjective _ (Scheme.ΓSpecIso (CommRingCat.of K)).symm.commRingCatIsoToRingEquiv.surjective)
       exact this
-    haveI : IsArtinianRing Γ(CK c K, ⊤) := IsArtinianRing.of_finite K _
+    have : IsArtinianRing Γ(CK c K, ⊤) := IsArtinianRing.of_finite K _
 
     let εK : Spec (CommRingCat.of K) ⟶ CK c K :=
       pullback.lift (sK (R := R) K ≫ ε.1) (𝟙 _) (by rw [Category.assoc, ε.2, Category.comp_id, Category.id_comp])
     have hp : εK ≫ σ c K = 𝟙 _ := pullback.lift_snd _ _ _
     let x₀ : CK c K := εK.base (IsLocalRing.closedPoint K)
-    haveI := smoothOfRelativeDimension_isStableUnderBaseChange 1
-    haveI hsrd : SmoothOfRelativeDimension 1 (σ c K) := MorphismProperty.pullback_snd _ _ inferInstance
-    haveI hdvr : IsDiscreteValuationRing ((CK c K).presheaf.stalk x₀) :=
+    have := smoothOfRelativeDimension_isStableUnderBaseChange 1
+    have hsrd : SmoothOfRelativeDimension 1 (σ c K) := MorphismProperty.pullback_snd _ _ inferInstance
+    have hdvr : IsDiscreteValuationRing ((CK c K).presheaf.stalk x₀) :=
       @AlgebraicGeometry.SmoothOfRelativeDimension.isDiscreteValuationRing_stalk_of_section K _ (CK c K) (σ c K)
         inferInstance hsrd εK hp
     let S := (CK c K).presheaf.stalk x₀

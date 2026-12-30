@@ -189,15 +189,15 @@ private theorem _root_.AlgebraicGeometry.OModulePresheaf.cochainZeroOf_cochainZe
 p2m_export "AlgebraicGeometry.OModulePresheaf" "cochainZeroOf_cochainZeroTo"
 
 private def _root_.AlgebraicGeometry.OModulePresheaf.cochainZeroEquiv : F.cochain K 0 ≃ₗ[R] F.obj 𝒱.U0 × F.obj 𝒱.U1 :=
-  LinearEquiv.ofLinear (F.cochainZeroTo 𝒱) (F.cochainZeroOf 𝒱)
+  LinearEquiv.ofLinearMap (F.cochainZeroTo 𝒱) (F.cochainZeroOf 𝒱)
     (LinearMap.ext (F.cochainZeroTo_cochainZeroOf 𝒱)) (LinearMap.ext (F.cochainZeroOf_cochainZeroTo 𝒱))
 
 p2m_export "AlgebraicGeometry.OModulePresheaf" "cochainZeroEquiv"
 
 private theorem _root_.AlgebraicGeometry.OModulePresheaf.finite_HSucc_succ (i : ℕ) : Module.Finite R (F.HSucc K (i + 1)) := by
-  haveI := 𝒱.isEmpty_Idx_add_two i
-  haveI : Subsingleton (F.cochain K (i + 1 + 1)) := inferInstance
-  haveI : Subsingleton (F.HSucc K (i + 1)) := Quot.Subsingleton
+  have := 𝒱.isEmpty_Idx_add_two i
+  have : Subsingleton (F.cochain K (i + 1 + 1)) := inferInstance
+  have : Subsingleton (F.HSucc K (i + 1)) := Quot.Subsingleton
   exact Module.Finite.of_finite
 
 p2m_export "AlgebraicGeometry.OModulePresheaf" "finite_HSucc_succ"
@@ -343,7 +343,7 @@ private theorem _root_.AlgebraicGeometry.OModulePresheaf.cochainOneOf_cochainOne
 p2m_export "AlgebraicGeometry.OModulePresheaf" "cochainOneOf_cochainOneTo"
 
 private def _root_.AlgebraicGeometry.OModulePresheaf.cochainOneEquiv : F.cochain K 1 ≃ₗ[R] F.obj (𝒱.U0 ⊓ 𝒱.U1) :=
-  LinearEquiv.ofLinear (F.cochainOneTo 𝒱) (F.cochainOneOf 𝒱)
+  LinearEquiv.ofLinearMap (F.cochainOneTo 𝒱) (F.cochainOneOf 𝒱)
     (LinearMap.ext (F.cochainOneTo_cochainOneOf 𝒱)) (LinearMap.ext (F.cochainOneOf_cochainOneTo 𝒱))
 
 p2m_export "AlgebraicGeometry.OModulePresheaf" "cochainOneEquiv"
@@ -383,7 +383,7 @@ private def _root_.AlgebraicGeometry.OModulePresheaf.H0Equiv : F.H0 K ≃ₗ[R] 
 
 p2m_export "AlgebraicGeometry.OModulePresheaf" "H0Equiv"
 private theorem _root_.AlgebraicGeometry.OModulePresheaf.d_one_eq_zero : F.d K 1 = 0 := by
-  haveI := 𝒱.isEmpty_Idx_add_two 0
+  have := 𝒱.isEmpty_Idx_add_two 0
   apply LinearMap.ext
   intro co
   exact Subsingleton.elim _ _
@@ -419,7 +419,7 @@ theorem cechFinite_toOrderedAffineCover_iff' :
   constructor
   · rintro ⟨h0, hS⟩
     exact ⟨Module.Finite.equiv (F.H0Equiv 𝒱), by
-      haveI := hS 0; exact Module.Finite.equiv (F.HSuccZeroEquiv 𝒱)⟩
+      have := hS 0; exact Module.Finite.equiv (F.HSuccZeroEquiv 𝒱)⟩
   · rintro ⟨h0, h1⟩
     refine ⟨Module.Finite.equiv (F.H0Equiv 𝒱).symm, fun i => ?_⟩
     cases i with

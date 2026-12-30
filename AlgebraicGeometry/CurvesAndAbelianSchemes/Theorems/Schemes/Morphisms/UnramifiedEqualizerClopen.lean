@@ -15,8 +15,8 @@ theorem solution
     IsClopen ((pullback.lift σ τ (hσ.trans hτ.symm) ⁻¹ᵁ (pullback.diagonal p).opensRange : S.Opens) : Set S) ∧
     ∀ {T : Scheme.{u}} (g : T ⟶ S),
       Set.range g ⊆ (pullback.lift σ τ (hσ.trans hτ.symm) ⁻¹ᵁ (pullback.diagonal p).opensRange : Set S) ↔ g ≫ σ = g ≫ τ := by
-  haveI : IsOpenImmersion (pullback.diagonal p) := inferInstance
-  haveI : IsClosedImmersion (pullback.diagonal p) := inferInstance
+  have : IsOpenImmersion (pullback.diagonal p) := inferInstance
+  have : IsClosedImmersion (pullback.diagonal p) := inferInstance
   refine ⟨⟨?_, (pullback.lift σ τ (hσ.trans hτ.symm) ⁻¹ᵁ (pullback.diagonal p).opensRange).2⟩, ?_⟩
   ·
     show IsClosed ((pullback.lift σ τ (hσ.trans hτ.symm)) ⁻¹' Set.range (pullback.diagonal p))

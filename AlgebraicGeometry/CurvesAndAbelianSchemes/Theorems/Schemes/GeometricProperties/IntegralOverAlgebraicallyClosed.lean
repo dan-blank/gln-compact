@@ -15,7 +15,7 @@ variable {K : Type u} [Field K]
 theorem algebraMap_quotient_bijective_of_isAlgClosed [IsAlgClosed K] {A : Type*} [CommRing A]
     [Algebra K A] [Algebra.FiniteType K A] (m : Ideal A) [m.IsMaximal] :
     Function.Bijective (algebraMap K (A ⧸ m)) := by
-  letI : Field (A ⧸ m) := Ideal.Quotient.field m
+  let : Field (A ⧸ m) := Ideal.Quotient.field m
   have : Module.Finite K (A ⧸ m) := finite_of_finite_type_of_isJacobsonRing K (A ⧸ m)
   have : Algebra.IsIntegral K (A ⧸ m) := inferInstance
   exact IsAlgClosed.algebraMap_bijective_of_isIntegral
@@ -43,7 +43,7 @@ theorem isDomain_tensorProduct_of_isAlgClosed [IsAlgClosed K] (A B : Type u) [Co
     [Algebra K A] [Algebra.FiniteType K A] [IsDomain A] [CommRing B] [Algebra K B] [IsDomain B] :
     IsDomain (A ⊗[K] B) := by
   classical
-  haveI : Nontrivial (A ⊗[K] B) :=
+  have : Nontrivial (A ⊗[K] B) :=
     Algebra.TensorProduct.nontrivial_of_algebraMap_injective_of_isDomain K A B
       (algebraMap K A).injective (algebraMap K B).injective
 
@@ -85,10 +85,10 @@ theorem isDomain_tensorProduct_of_isAlgClosed [IsAlgClosed K] (A B : Type u) [Co
     · exact Or.inl (hker x h)
     · exact Or.inr (hker y h)
 
-  haveI : IsJacobsonRing A := isJacobsonRing_of_finiteType (A := K) (B := A)
+  have : IsJacobsonRing A := isJacobsonRing_of_finiteType (A := K) (B := A)
   refine @NoZeroDivisors.to_isDomain _ _ _ ⟨fun {x y} hxy => ?_⟩
   have hle : I x * I y ≤ (⊥ : Ideal A) := by
-    rw [← Ideal.radical_bot_of_noZeroDivisors, Ideal.radical_eq_jacobson]
+    rw [← Ideal.radical_bot_of_isReduced, Ideal.radical_eq_jacobson]
     refine le_sInf ?_
     rintro J ⟨-, hJ⟩
     rcases hpt x y hxy J with h | h
@@ -124,7 +124,7 @@ theorem solution
   intro K' _ _ Y fst snd h
   let i : Spec (.of K') ⟶ Spec (.of K) := Spec.map (CommRingCat.ofHom (algebraMap K K'))
   suffices hP : IsIntegral ↑(pullback f i) by
-    haveI := hP
+    have := hP
     exact IsIntegral.of_isIso h.isoPullback.inv
   let 𝒰 := X.affineCover
   let 𝒱 := Scheme.Pullback.openCoverOfLeft 𝒰 f i
@@ -137,7 +137,7 @@ theorem solution
     obtain ⟨φ, hφ⟩ := Spec.map_surjective (𝒰.f j ≫ f)
     have hP := @isIntegral_pullback_SpecMap_of_isAlgClosed K _ _ _ φ hI (hφ ▸ hlft) K' _ _
     let e : pullback (Spec.map φ) i ≅ pullback (𝒰.f j ≫ f) i := pullback.congrHom hφ rfl
-    haveI := hP
+    have := hP
     exact IsIntegral.of_isIso e.hom
 
   have hred : ∀ j, IsReduced (𝒱.X j) := by
@@ -146,13 +146,13 @@ theorem solution
     · have : IsEmpty ↑(pullback (𝒰.f j ≫ f) i) := Function.isEmpty (pullback.fst (𝒰.f j ≫ f) i)
       have : IsReduced (𝒰.X j) := isReduced_of_isOpenImmersion (𝒰.f j)
       exact isReduced_of_isOpenImmersion (pullback.fst (𝒰.f j ≫ f) i)
-    · haveI := hint j hj
+    · have := hint j hj
       infer_instance
-  haveI : IsReduced ↑(pullback f i) := IsReduced.of_openCover _ 𝒱
+  have : IsReduced ↑(pullback f i) := IsReduced.of_openCover _ 𝒱
 
   obtain ⟨x₀⟩ := (inferInstance : Nonempty X)
-  haveI hj₀ : Nonempty (𝒰.X (𝒰.idx x₀)) := let ⟨y, _⟩ := 𝒰.covers x₀; ⟨y⟩
-  haveI := hint _ hj₀
+  have hj₀ : Nonempty (𝒰.X (𝒰.idx x₀)) := let ⟨y, _⟩ := 𝒰.covers x₀; ⟨y⟩
+  have := hint _ hj₀
   have hrange : Set.range (𝒱.f (𝒰.idx x₀)) =
       pullback.fst f i ⁻¹' Set.range (𝒰.f (𝒰.idx x₀)) := by
     have hid : Set.range (𝟙 (Spec (.of K')) : Spec (.of K') ⟶ _) = Set.univ :=
@@ -172,7 +172,7 @@ theorem solution
     have := (IrreducibleSpace.isIrreducible_univ (X := 𝒱.X (𝒰.idx x₀))).image _
       (𝒱.f (𝒰.idx x₀)).continuous.continuousOn
     rwa [Set.image_univ] at this
-  haveI : IrreducibleSpace ↑(pullback f i) := by
+  have : IrreducibleSpace ↑(pullback f i) := by
     rw [irreducibleSpace_def, Set.top_eq_univ, ← hdense.closure_eq]
     exact hirr.closure
   exact isIntegral_of_irreducibleSpace_of_isReduced _

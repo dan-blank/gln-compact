@@ -1,4 +1,3 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModel.TopFormOrder
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
@@ -23,7 +22,7 @@ variable {A : Type*} [CommRing A] {M : Type*} [AddCommGroup M] [Module A M] {n :
 
 lemma exists_basis_exteriorPower_top (b : Module.Basis (Fin n) A M) :
     ∃ B : Module.Basis (Set.powersetCard (Fin n) n) A (⋀[A]^n M), ∀ s, B s = exteriorPower.ιMulti A n b := by
-  letI := uniquePowersetCardFin n
+  let := uniquePowersetCardFin n
   let φ : Fin n ↪o Fin n := ofFinEmbEquiv.symm (default : Set.powersetCard (Fin n) n)
   let σ : Equiv.Perm (Fin n) := Equiv.ofBijective φ (Finite.injective_iff_bijective.1 φ.injective)
   refine ⟨(b.reindex σ).exteriorPower n, fun s => ?_⟩
@@ -35,7 +34,7 @@ lemma exists_basis_exteriorPower_top (b : Module.Basis (Fin n) A M) :
 
 lemma exists_eq_smul_ιMulti (b : Module.Basis (Fin n) A M) (x : ⋀[A]^n M) :
     ∃ r : A, x = r • exteriorPower.ιMulti A n b := by
-  letI := uniquePowersetCardFin n
+  let := uniquePowersetCardFin n
   obtain ⟨B, hB⟩ := exists_basis_exteriorPower_top b
   refine ⟨B.repr x default, ?_⟩
   conv_lhs => rw [← B.sum_repr x]
@@ -52,7 +51,7 @@ variable (O : Type u) [CommRing O] [IsDomain O] [IsDiscreteValuationRing O]
 lemma addOrd_of_ne_zero {a : L} (ha : a ≠ 0) :
     addOrd O L a = -(Multiplicative.toAdd (WithZero.unzero
       (((maximalSpectrum O).valuation L).ne_zero_iff.mpr ha))) := by
-  unfold addOrd; rw [dif_neg ha]
+  unfold addOrd; rw [dite_eq_right ha]
 
 lemma addOrd_mul {a b : L} (ha : a ≠ 0) (hb : b ≠ 0) :
     addOrd O L (a * b) = addOrd O L a + addOrd O L b := by
@@ -115,7 +114,7 @@ theorem solution
       ∀ a : F, a ≠ 0 → topFormMap R' K' O F d (exteriorPower.ιMulti O d b) ≠ 0 →
         ord R' K' O d F (a • topFormMap R' K' O F d (exteriorPower.ιMulti O d b)) = addOrd O F a := by
   classical
-  letI inst := moduleAlong O F (⋀[F]^d (Ω[F⁄K']))
+  let inst := moduleAlong O F (⋀[F]^d (Ω[F⁄K']))
 
   have h1 : integralTopForms R' K' O F d =
       Submodule.span O {topFormMap R' K' O F d (exteriorPower.ιMulti O d b)} := by
@@ -136,7 +135,7 @@ theorem solution
 
   show (if h : ∃ ρ' : ⋀[F]^d (Ω[F⁄K']), integralTopForms R' K' O F d = Submodule.span O {ρ'} ∧
       ∃ a' : F, a • ρ = a' • ρ' then addOrd O F h.choose_spec.2.choose else 0) = addOrd O F a
-  rw [dif_pos hex]
+  rw [dite_eq_left hex]
 
   have hΛ₁ : integralTopForms R' K' O F d = Submodule.span O {hex.choose} := hex.choose_spec.1
   have hω₁ : a • ρ = hex.choose_spec.2.choose • hex.choose := hex.choose_spec.2.choose_spec

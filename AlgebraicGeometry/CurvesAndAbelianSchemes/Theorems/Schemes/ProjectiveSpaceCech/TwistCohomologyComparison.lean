@@ -1,6 +1,4 @@
-import Mathlib
 import ForMathlib.Compatibility.Statements
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.CechTwist
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.CechGradedModule
 section
@@ -367,12 +365,12 @@ theorem GradedModule.twistToGradSec_injective (I : Finset (Fin (n + 1))) :
     rw [Finset.sum_eq_single (⟨b₀, hb₀⟩ : {x // x ∈ f.support})] at hkey
     · simpa using hkey
     · rintro ⟨b, hb⟩ _ hne
-      rw [if_neg, mul_zero]
+      rw [ite_eq_right, mul_zero]
       intro heq
       refine hne (Subtype.ext (Subtype.ext (funext fun j => ?_)))
       have hj := Finsupp.ext_iff.mp heq j
       simp only [Finsupp.finsetSum_apply, Finsupp.single_apply, Finset.sum_ite_eq',
-        Finset.mem_univ, if_true] at hj
+        Finset.mem_univ, ite_true] at hj
       have hnn := ha₀b_nn b hb j; have hnn₀ := ha₀b_nn b₀ hb₀ j
       show b.1 j = b₀.1 j
       omega
@@ -437,7 +435,7 @@ theorem GradedModule.twistToGradSec_surjective (I : Finset (Fin (n + 1))) :
     have hm0 : m = 0 := by
       have : (GradedModule.FD R n d₀).grade (∑ j, (a j : ℤ)) = ⊥ := by
         show GradedModule.freeGrade R n _ = ⊥
-        rw [GradedModule.freeGrade, if_neg hsign]
+        rw [GradedModule.freeGrade, ite_eq_right hsign]
       rw [this] at hm; exact hm
     rw [show (⟨m, hm⟩ : (GradedModule.FD R n d₀).grade _) = 0 from Subtype.ext hm0, map_zero]
     exact Submodule.zero_mem _

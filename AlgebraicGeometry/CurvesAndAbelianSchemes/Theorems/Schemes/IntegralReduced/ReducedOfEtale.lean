@@ -1,6 +1,4 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.Reduced
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_Algebra_Smooth_isReduced_of_isReduced_of_isNoetherianRing
 
@@ -52,7 +50,7 @@ theorem isReduced_subscheme_vanishingIdeal {X : Scheme.{u}} (Z : Closeds X) :
       apply Closeds.ext
       rw [hI, Scheme.IdealSheafData.coe_support_vanishingIdeal]
     rw [hsupp]
-  haveI : ∀ U : I.subschemeCover.I₀, IsReduced (I.subschemeCover.openCover.X U) := by
+  have : ∀ U : I.subschemeCover.I₀, IsReduced (I.subschemeCover.openCover.X U) := by
     intro U
     show IsReduced (Spec _)
     rw [affine_isReduced_iff]
@@ -65,7 +63,7 @@ theorem isReduced_subscheme_vanishingIdeal {X : Scheme.{u}} (Z : Closeds X) :
 theorem isReduced_of_etale {X Y : Scheme.{u}} (f : X ⟶ Y) [Etale f] [IsReduced Y] [IsLocallyNoetherian Y] : IsReduced X := by
 
   suffices h : ∀ x : X, _root_.IsReduced (X.presheaf.stalk x) by
-    haveI := h; exact isReduced_of_isReduced_stalk X
+    have := h; exact isReduced_of_isReduced_stalk X
   intro x
   obtain ⟨U, hU, hxU, -⟩ := Y.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ (f.base x)) isOpen_univ
   obtain ⟨U', hU'aff, rfl⟩ := hU
@@ -74,16 +72,16 @@ theorem isReduced_of_etale {X Y : Scheme.{u}} (f : X ⟶ Y) [Etale f] [IsReduced
   obtain ⟨V', hV'aff, rfl⟩ := hV
 
   have het : (f.appLE U' V' hVU).hom.Etale := Etale.etale_appLE f hU'aff hV'aff hVU
-  letI := (f.appLE U' V' hVU).hom.toAlgebra
-  haveI : Algebra.Etale Γ(Y, U') Γ(X, V') := het
-  haveI : IsNoetherianRing Γ(Y, U') := IsLocallyNoetherian.component_noetherian ⟨U', hU'aff⟩
-  haveI : _root_.IsReduced Γ(Y, U') := IsReduced.component_reduced _
+  let := (f.appLE U' V' hVU).hom.toAlgebra
+  have : Algebra.Etale Γ(Y, U') Γ(X, V') := het
+  have : IsNoetherianRing Γ(Y, U') := IsLocallyNoetherian.component_noetherian ⟨U', hU'aff⟩
+  have : _root_.IsReduced Γ(Y, U') := IsReduced.component_reduced _
   have hredV : _root_.IsReduced Γ(X, V') := Algebra.Smooth.isReduced_of_isReduced_of_isNoetherianRing Γ(Y, U') Γ(X, V')
 
-  haveI : IsAffine (V' : Scheme.{u}) := hV'aff
+  have : IsAffine (V' : Scheme.{u}) := hV'aff
 
-  letI : Algebra Γ(X, V') (X.presheaf.stalk ((⟨x, hxV⟩ : V') : X)) := TopCat.Presheaf.algebra_section_stalk X.presheaf (⟨x, hxV⟩ : V')
-  haveI := hV'aff.isLocalization_stalk ⟨x, hxV⟩
+  let : Algebra Γ(X, V') (X.presheaf.stalk ((⟨x, hxV⟩ : V') : X)) := TopCat.Presheaf.algebra_section_stalk X.presheaf (⟨x, hxV⟩ : V')
+  have := hV'aff.isLocalization_stalk ⟨x, hxV⟩
   exact isReduced_localizationPreserves (hV'aff.primeIdealOf ⟨x, hxV⟩).asIdeal.primeCompl
     (X.presheaf.stalk ((⟨x, hxV⟩ : V') : X)) hredV
 

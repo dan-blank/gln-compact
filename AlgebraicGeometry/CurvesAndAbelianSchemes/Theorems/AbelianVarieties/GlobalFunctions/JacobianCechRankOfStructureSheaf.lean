@@ -1,11 +1,6 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.EulerCharacteristic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.AbelianSchemes.JacobianGeometricallyIntegralOverField
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GlobalSections.UniversallyClosedReducedConnected
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.StructureSheafRankOne
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_GoodReductionJacobian_AbelianSchemePropertyBundle_cechFinrank_unit_zero_eq_one
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
@@ -26,13 +21,13 @@ theorem geometricallyConnected_of_geometricallyIrreducible [GeometricallyIrreduc
   have h := (GeometricallyIrreducible.eq_geometrically ▸ ‹GeometricallyIrreducible f› :
     geometrically (fun X => IrreducibleSpace X) f)
   intro L _ y Y p q hpq
-  haveI : IrreducibleSpace Y := h y p q hpq
+  have : IrreducibleSpace Y := h y p q hpq
   infer_instance
 
 theorem bijective_algebraMap_of_bijective_appTop (h : Function.Bijective f.appTop) :
     letI := Scheme.TwoAffineOpenCover.algebraOfHom f ⊤
     Function.Bijective (algebraMap K Γ(A, ⊤)) := by
-  letI := Scheme.TwoAffineOpenCover.algebraOfHom f ⊤
+  let := Scheme.TwoAffineOpenCover.algebraOfHom f ⊤
   have e : (algebraMap K Γ(A, ⊤) : K → Γ(A, ⊤)) =
       (A.presheaf.map (homOfLE (le_top : (⊤ : A.Opens) ≤ f ⁻¹ᵁ ⊤)).op).hom ∘ f.appTop.hom ∘
         (Scheme.ΓSpecIso (.of K)).inv.hom := by
@@ -47,9 +42,9 @@ theorem bijective_algebraMap_of_bijective_appTop (h : Function.Bijective f.appTo
 
 theorem main (hA : GoodReductionJacobian.AbelianSchemePropertyBundle K f) (𝒦 : A.OrderedAffineCover) :
     (OModulePresheaf.unit f).cechFinrank 𝒦 0 = 1 := by
-  haveI : IsProper f := hA.proper
-  haveI : GeometricallyIntegral f := hA.geometricallyIntegral
-  haveI : GeometricallyConnected f := geometricallyConnected_of_geometricallyIrreducible f
+  have : IsProper f := hA.proper
+  have : GeometricallyIntegral f := hA.geometricallyIntegral
+  have : GeometricallyConnected f := geometricallyConnected_of_geometricallyIrreducible f
   have hΓ := AlgebraicGeometry.bijective_appTop_of_universallyClosed_of_geometricallyReduced_of_geometricallyConnected f
   exact AlgebraicGeometry.OModulePresheaf.cechFinrank_unit_zero_eq_one_of_bijective f
     (bijective_algebraMap_of_bijective_appTop f hΓ) 𝒦

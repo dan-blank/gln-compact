@@ -26,56 +26,55 @@ theorem exists_retraction_residue_comp_eq
     (χ : B →+* ResidueField ↥O) (hχ : χ.comp φ = residue ↥O) :
     ∃ s : B →+* ↥O, s.comp φ = RingHom.id ↥O ∧ (residue ↥O).comp s = χ := by
   classical
-  letI : Algebra ↥O B := φ.toAlgebra
-  haveI : Module.Finite ↥O B := hfin
-  haveI : Module.Flat ↥O B := hflat
+  let : Algebra ↥O B := φ.toAlgebra
+  have : Module.Finite ↥O B := hfin
+  have : Module.Flat ↥O B := hflat
   have hφ : ∀ a, φ a = algebraMap ↥O B a := fun _ => rfl
 
-  haveI : Nontrivial B := ⟨⟨0, 1, fun h => zero_ne_one (by rw [← map_zero χ, ← map_one χ, h])⟩⟩
+  have : Nontrivial B := ⟨⟨0, 1, fun h => zero_ne_one (by rw [← map_zero χ, ← map_one χ, h])⟩⟩
 
   set 𝔪 : Ideal B := RingHom.ker χ with h𝔪
   have hχsurj : Function.Surjective χ := fun x => by
     obtain ⟨a, rfl⟩ := IsLocalRing.residue_surjective x
     exact ⟨φ a, by rw [← RingHom.comp_apply, hχ]⟩
-  haveI h𝔪max : 𝔪.IsMaximal := RingHom.ker_isMaximal_of_surjective χ hχsurj
+  have h𝔪max : 𝔪.IsMaximal := RingHom.ker_isMaximal_of_surjective χ hχsurj
   obtain ⟨𝔭, h𝔭min, h𝔭𝔪⟩ := Ideal.exists_minimalPrimes_le (bot_le : (⊥ : Ideal B) ≤ 𝔪)
-  haveI h𝔭 : 𝔭.IsPrime := h𝔭min.1.1
+  have h𝔭 : 𝔭.IsPrime := h𝔭min.1.1
 
-  haveI : Algebra.HasGoingDown ↥O B := Algebra.HasGoingDown.of_flat
+  have : Algebra.HasGoingDown ↥O B := Algebra.HasGoingDown.of_flat
   have h𝔭O : 𝔭.comap (algebraMap ↥O B) = ⊥ := by
     by_contra hne
-    haveI : (𝔭.comap (algebraMap ↥O B)).IsPrime := Ideal.comap_isPrime _ 𝔭
-    haveI : 𝔭.LiesOver (𝔭.comap (algebraMap ↥O B)) := ⟨rfl⟩
+    have : (𝔭.comap (algebraMap ↥O B)).IsPrime := Ideal.comap_isPrime _ 𝔭
+    have : 𝔭.LiesOver (𝔭.comap (algebraMap ↥O B)) := ⟨rfl⟩
     have hlt : (⊥ : Ideal ↥O) < 𝔭.comap (algebraMap ↥O B) := bot_lt_iff_ne_bot.2 hne
     obtain ⟨P, hP𝔭, hP, -⟩ := Ideal.exists_ideal_lt_liesOver_of_lt 𝔭 hlt
     exact absurd (h𝔭min.2 ⟨hP, bot_le⟩ hP𝔭.le) (not_le_of_gt hP𝔭)
 
-  haveI : IsDomain (B ⧸ 𝔭) := Ideal.Quotient.isDomain 𝔭
+  have : IsDomain (B ⧸ 𝔭) := Ideal.Quotient.isDomain 𝔭
   have hinjS : Function.Injective (algebraMap ↥O (B ⧸ 𝔭)) := by
     rw [RingHom.injective_iff_ker_eq_bot, RingHom.ker_eq_comap_bot, IsScalarTower.algebraMap_eq ↥O B (B ⧸ 𝔭),
       ← Ideal.comap_comap, Ideal.Quotient.algebraMap_eq, ← RingHom.ker_eq_comap_bot, Ideal.mk_ker]
     exact h𝔭O
-  haveI : NoZeroSMulDivisors ↥O (B ⧸ 𝔭) := ⟨fun {c x} h => by
+  have : NoZeroSMulDivisors ↥O (B ⧸ 𝔭) := ⟨fun {c x} h => by
     rw [Algebra.smul_def, mul_eq_zero] at h
     exact h.imp (fun h0 => hinjS (by rw [h0, map_zero])) id⟩
-  haveI : Module.IsTorsionFree ↥O (B ⧸ 𝔭) := inferInstance
-  haveI : Module.Finite ↥O (B ⧸ 𝔭) := inferInstance
-  haveI : Algebra.IsIntegral ↥O (B ⧸ 𝔭) := inferInstance
-  haveI : Algebra.IsAlgebraic ↥O (B ⧸ 𝔭) := inferInstance
-  haveI : Module.IsTorsionFree ↥O L := inferInstance
+  have : Module.IsTorsionFree ↥O (B ⧸ 𝔭) := inferInstance
+  have : Module.Finite ↥O (B ⧸ 𝔭) := inferInstance
+  have : Algebra.IsIntegral ↥O (B ⧸ 𝔭) := inferInstance
+  have : Algebra.IsAlgebraic ↥O (B ⧸ 𝔭) := inferInstance
+  have : Module.IsTorsionFree ↥O L := inferInstance
 
   let ψ : (B ⧸ 𝔭) →ₐ[↥O] L := IsAlgClosed.lift
   have hψO : ∀ x : B ⧸ 𝔭, ψ x ∈ O := fun x =>
     mem_of_isIntegral O ((Algebra.IsIntegral.isIntegral (R := ↥O) x).map ψ)
   have hψinj : Function.Injective ψ := by
     rw [RingHom.injective_iff_ker_eq_bot]
-    apply Ideal.eq_bot_of_comap_eq_bot (R := ↥O)
+    apply Ideal.eq_bot_of_under_eq_bot (R := ↥O)
     refine eq_bot_iff.2 fun a ha => ?_
     rw [Ideal.mem_comap, RingHom.mem_ker] at ha
     have : algebraMap ↥O L a = 0 := by
       first
         | rwa [ψ.commutes] at ha
-        | (rw [AlgHom.coe_toRingHom, ψ.commutes] at ha; exact ha)
     have hinjOL : Function.Injective (algebraMap ↥O L) := Subtype.coe_injective
     exact (Ideal.mem_bot).2 (hinjOL (by rw [this, map_zero]))
   let s₀ : (B ⧸ 𝔭) →+* ↥O := ψ.toRingHom.codRestrict O hψO
@@ -114,7 +113,7 @@ theorem solution
     ∃ z : Spec (CommRingCat.of ↥O) ⟶ Z, z ≫ f = 𝟙 _ ∧
       Spec.map (CommRingCat.ofHom (IsLocalRing.residue ↥O)) ≫ z = zbar := by
   classical
-  haveI : IsAffine Z := isAffine_of_isAffineHom f
+  have : IsAffine Z := isAffine_of_isAffineHom f
 
   let B := Γ(Z, ⊤)
   let ιO := Scheme.ΓSpecIso (CommRingCat.of ↥O)

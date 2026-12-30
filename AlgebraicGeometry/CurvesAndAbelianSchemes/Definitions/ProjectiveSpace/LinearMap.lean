@@ -73,8 +73,8 @@ theorem irrelevant_le_map_linSubst (M : Matrix (Fin (n + 1)) (Fin (n + 1)) R) (h
     change X j = linSubst R n M (linForm R n M' j)
     rw [linSubst_linForm, hM', linForm]
     simp only [Matrix.one_apply]
-    rw [Fintype.sum_eq_single j (fun k hk => by rw [if_neg (Ne.symm hk), C_0, zero_mul])]
-    rw [if_pos rfl, C_1, one_mul]
+    rw [Fintype.sum_eq_single j (fun k hk => by rw [ite_eq_right (Ne.symm hk), C_0, zero_mul])]
+    rw [ite_eq_left rfl, C_1, one_mul]
   rw [hX]
   exact Ideal.mem_map_of_mem _ ((HomogeneousIdeal.mem_irrelevant_iff _ _).mpr (by
     rw [GradedRing.proj_apply, DirectSum.decompose_of_mem_ne _ (linForm_mem R n M' j) one_ne_zero]))

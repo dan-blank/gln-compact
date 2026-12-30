@@ -1,5 +1,3 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.TateCurve.QSeries
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.TateCurve.TateParameter
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 namespace FermatProofs.S_WeierstrassCurve_exists_tateParameter_of_prime_dvd_discr

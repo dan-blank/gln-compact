@@ -1,6 +1,4 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.ProjPresentation
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjPresentation.BaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_ClosedImmersionBySections_pullback_of_isPullback
 
@@ -16,7 +14,7 @@ theorem solution
     (hg : IsPullback g f' f (Spec.map (CommRingCat.ofHom φ)))
     {M : X.Modules} (hM : Scheme.Modules.ClosedImmersionBySections M f) :
     Scheme.Modules.ClosedImmersionBySections ((Scheme.Modules.pullback g).obj M) f' := by
-  letI : Algebra R R' := φ.toAlgebra
+  let : Algebra R R' := φ.toAlgebra
   obtain ⟨N, 𝔓, h𝔓⟩ := hM
   have sq : IsPullback g f' f (Spec.map (CommRingCat.ofHom (algebraMap R R'))) := hg
   obtain ⟨𝔓', -, -, hsq⟩ :=

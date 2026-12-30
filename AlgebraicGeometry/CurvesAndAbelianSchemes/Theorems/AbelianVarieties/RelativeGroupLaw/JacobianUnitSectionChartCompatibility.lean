@@ -1,4 +1,3 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
@@ -36,7 +35,7 @@ theorem solution
   have hidem : L₂.mul t₂ e' e' = e' := Subtype.ext ((cancel_mono ι₂).mp hmul.symm)
 
   have hone : e' = L₂.one t₂ := by
-    letI := L₂.pointGroup t₂
+    let := L₂.pointGroup t₂
     have : e' * e' = e' := hidem
     exact mul_eq_left.mp this
   rw [he', hone]

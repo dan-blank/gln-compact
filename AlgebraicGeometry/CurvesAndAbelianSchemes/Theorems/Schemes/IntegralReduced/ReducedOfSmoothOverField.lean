@@ -20,17 +20,17 @@ namespace IsReducedOfSmoothFieldAux
 
 theorem etale_isReduced (K A : Type*) [Field K] [CommRing A] [Algebra K A]
     [Algebra.Etale K A] : IsReduced A := by
-  haveI : Algebra.FormallyUnramified K A := inferInstance
-  haveI : Algebra.EssFiniteType K A := inferInstance
+  have : Algebra.FormallyUnramified K A := inferInstance
+  have : Algebra.EssFiniteType K A := inferInstance
   exact Algebra.FormallyUnramified.isReduced_of_field K A
 
 theorem isStandardSmooth_isReduced_of_isDomain
     {R A : Type u} [CommRing R] [CommRing A] [IsDomain R] {φ : R →+* A}
     (hφ : φ.IsStandardSmooth) : IsReduced A := by
   obtain ⟨n, g, -, hg⟩ := hφ.exists_etale_mvPolynomial
-  letI : Algebra (MvPolynomial (Fin n) R) A := g.toAlgebra
-  haveI : Algebra.Etale (MvPolynomial (Fin n) R) A := hg.toAlgebra
-  haveI : IsReduced
+  let : Algebra (MvPolynomial (Fin n) R) A := g.toAlgebra
+  have : Algebra.Etale (MvPolynomial (Fin n) R) A := hg.toAlgebra
+  have : IsReduced
       (FractionRing (MvPolynomial (Fin n) R) ⊗[MvPolynomial (Fin n) R] A) :=
     IsReducedOfSmoothFieldAux.etale_isReduced (FractionRing (MvPolynomial (Fin n) R)) _
   exact isReduced_of_injective
@@ -51,7 +51,7 @@ theorem smooth_isReduced_of_isDomain
   apply Localization.algebraMap_injective_of_span_eq_top s hs
   rw [map_zero]
   funext a
-  haveI : IsReduced (Localization.Away a.1) :=
+  have : IsReduced (Localization.Away a.1) :=
     IsReducedOfSmoothFieldAux.isStandardSmooth_isReduced_of_isDomain (H a.1 a.2)
   simpa using IsReduced.eq_zero _ (hx.map (algebraMap A (Localization.Away a.1)))
 
@@ -63,13 +63,13 @@ open AlgebraicGeometry CategoryTheory
 
 theorem solution {k : Type u} [Field k]
     {Z : Scheme.{u}} {g : Z ⟶ Spec (.of k)} (hg : Smooth g) : IsReduced Z := by
-  haveI := hg
-  haveI : ∀ i, IsReduced (Z.affineCover.X i) := by
+  have := hg
+  have : ∀ i, IsReduced (Z.affineCover.X i) := by
     intro i
-    haveI : IsDomain Γ(Spec (CommRingCat.of k), ⊤) :=
+    have : IsDomain Γ(Spec (CommRingCat.of k), ⊤) :=
       Function.Injective.isDomain _
         (Scheme.ΓSpecIso (CommRingCat.of k)).commRingCatIsoToRingEquiv.injective
-    haveI : _root_.IsReduced ↑Γ(Z.affineCover.X i, ⊤) :=
+    have : _root_.IsReduced ↑Γ(Z.affineCover.X i, ⊤) :=
       IsReducedOfSmoothFieldAux.smooth_isReduced_of_isDomain
         ((HasRingHomProperty.iff_of_isAffine (P := @Smooth)).mp
           (inferInstance : Smooth (Z.affineCover.f i ≫ g)))

@@ -1,4 +1,3 @@
-import Mathlib
 
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Hom
 import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
@@ -81,7 +80,7 @@ def zero : OModulePresheaf π where
   module _ := inferInstance
   moduleSections _ := inferInstance
   isScalarTower U := by
-    letI := Scheme.TwoAffineOpenCover.algebraOfHom π U
+    let := Scheme.TwoAffineOpenCover.algebraOfHom π U
     exact ⟨fun _ _ _ => Subsingleton.elim _ _⟩
   res _ := 0
   res_smul _ _ _ := Subsingleton.elim _ _
@@ -95,9 +94,9 @@ def restrOpen (F : OModulePresheaf π) (W₀ : V.Opens) : OModulePresheaf π whe
   module U := inferInstance
   moduleSections U := Module.compHom _ (V.presheaf.map (homOfLE (inf_le_left : U ⊓ W₀ ≤ U)).op).hom
   isScalarTower U := by
-    letI := Scheme.TwoAffineOpenCover.algebraOfHom π U
-    letI := Scheme.TwoAffineOpenCover.algebraOfHom π (U ⊓ W₀)
-    letI : Module Γ(V, U) (F.obj (U ⊓ W₀)) :=
+    let := Scheme.TwoAffineOpenCover.algebraOfHom π U
+    let := Scheme.TwoAffineOpenCover.algebraOfHom π (U ⊓ W₀)
+    let : Module Γ(V, U) (F.obj (U ⊓ W₀)) :=
       Module.compHom _ (V.presheaf.map (homOfLE (inf_le_left : U ⊓ W₀ ≤ U)).op).hom
     refine ⟨fun r a x => ?_⟩
     show (V.presheaf.map (homOfLE (inf_le_left : U ⊓ W₀ ≤ U)).op).hom (r • a) • x
@@ -157,8 +156,8 @@ def im : OModulePresheaf π where
   module U := inferInstance
   moduleSections U := submoduleSections U _ (range_smul_mem φ U)
   isScalarTower U := by
-    letI := Scheme.TwoAffineOpenCover.algebraOfHom π U
-    letI := submoduleSections U _ (range_smul_mem φ U)
+    let := Scheme.TwoAffineOpenCover.algebraOfHom π U
+    let := submoduleSections U _ (range_smul_mem φ U)
     exact ⟨fun r a x => Subtype.ext (smul_assoc r a x.1)⟩
   res h := (G.res h).restrict fun x ⟨s, hs⟩ => ⟨F.res h s, hs ▸ φ.naturality_apply h s⟩
   res_smul h a x := Subtype.ext (G.res_smul h a x.1)
@@ -177,8 +176,8 @@ def coker : OModulePresheaf π where
   module U := inferInstance
   moduleSections U := cokerModuleSections φ U
   isScalarTower U := by
-    letI := Scheme.TwoAffineOpenCover.algebraOfHom π U
-    letI := cokerModuleSections φ U
+    let := Scheme.TwoAffineOpenCover.algebraOfHom π U
+    let := cokerModuleSections φ U
     exact ⟨fun r a => Quotient.ind' fun x => congrArg Submodule.Quotient.mk (smul_assoc r a x)⟩
   res {U U'} h := Submodule.mapQ _ _ (G.res h) fun x ⟨s, hs⟩ => ⟨F.res h s, hs ▸ φ.naturality_apply h s⟩
   res_smul {U U'} h a z := z.inductionOn' fun x => congrArg Submodule.Quotient.mk (G.res_smul h a x)
@@ -240,9 +239,9 @@ def pushforward (H : OModulePresheaf (i ≫ π)) : OModulePresheaf π where
   module U := inferInstance
   moduleSections U := Module.compHom _ (i.appLE U (i ⁻¹ᵁ U) le_rfl).hom
   isScalarTower U := by
-    letI := Scheme.TwoAffineOpenCover.algebraOfHom π U
-    letI := Scheme.TwoAffineOpenCover.algebraOfHom (i ≫ π) (i ⁻¹ᵁ U)
-    letI : Module Γ(V, U) (H.obj (i ⁻¹ᵁ U)) := Module.compHom _ (i.appLE U (i ⁻¹ᵁ U) le_rfl).hom
+    let := Scheme.TwoAffineOpenCover.algebraOfHom π U
+    let := Scheme.TwoAffineOpenCover.algebraOfHom (i ≫ π) (i ⁻¹ᵁ U)
+    let : Module Γ(V, U) (H.obj (i ⁻¹ᵁ U)) := Module.compHom _ (i.appLE U (i ⁻¹ᵁ U) le_rfl).hom
     refine ⟨fun r a x => ?_⟩
     show (i.appLE U (i ⁻¹ᵁ U) le_rfl).hom (r • a) • x = r • ((i.appLE U (i ⁻¹ᵁ U) le_rfl).hom a • x)
     rw [Algebra.smul_def, map_mul, mul_smul, appLE_algebraMap, algebraMap_smul]

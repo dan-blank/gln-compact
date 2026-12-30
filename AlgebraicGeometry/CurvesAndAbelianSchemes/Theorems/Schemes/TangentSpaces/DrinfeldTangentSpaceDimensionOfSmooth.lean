@@ -1,8 +1,6 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CerednikDrinfeld.FakeEllipticModuli
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Cotangent.LinearMapOfSquareZeroLift
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Cotangent.SquareZeroLiftUnique
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.CerednikDrinfeldTangentDimension
 
@@ -381,10 +379,10 @@ theorem pointOf_surjective : Function.Surjective (pointOf (L := L) (k := k) (sk 
     apply_algebraMap_of_Λ₀_comp_eq φ₀ _ (by rw [← ht']; exact tangentLiftToFibre_structureMap t)
   let ψ : (J f k sk).presheaf.stalk (aux_term_four L k sk) →ₐ[k] TrivSqZeroExt k M := { φ₀.hom with commutes' := hcomm }
   have hfst : ∀ r, (ψ r).fst = π L k sk r := by
-    haveI := hφ₀
-    haveI : IsLocalHom (φ₀ ≫ CommRingCat.ofHom (TrivSqZeroExt.fstHom k k M).toRingHom).hom := by
+    have := hφ₀
+    have : IsLocalHom (φ₀ ≫ CommRingCat.ofHom (TrivSqZeroExt.fstHom k k M).toRingHom).hom := by
       change IsLocalHom ((TrivSqZeroExt.fstHom k k M).toRingHom.comp φ₀.hom)
-      haveI := isLocalHom_fstHom (k := k) (M := M)
+      have := isLocalHom_fstHom (k := k) (M := M)
       exact RingHom.isLocalHom_comp _ _
     have h1 : Λ₀ L k sk (φ₀ ≫ CommRingCat.ofHom (TrivSqZeroExt.fstHom k k M).toRingHom) =
         Λ₀ L k sk (Scheme.stalkClosedPointTo (eJ L k sk)) := by
@@ -453,8 +451,8 @@ theorem fibreMap_base_eq_closedPoint : (fJ f k sk).base (aux_term_four L k sk) =
 variable (L k sk) in
 
 theorem nonempty_ωJ_equiv (n : ℕ) [SmoothOfRelativeDimension n f] : Nonempty (ωJ L k sk ≃ₗ[k] (Fin n → k)) := by
-  haveI : SmoothOfRelativeDimension n (fJ f k sk) := by
-    haveI := smoothOfRelativeDimension_isStableUnderBaseChange n
+  have : SmoothOfRelativeDimension n (fJ f k sk) := by
+    have := smoothOfRelativeDimension_isStableUnderBaseChange n
     exact MorphismProperty.pullback_snd (P := @SmoothOfRelativeDimension n) _ _ inferInstance
   obtain ⟨U, hU, V, hV, hjV, hle, hsm⟩ :=
     SmoothOfRelativeDimension.exists_isStandardSmoothOfRelativeDimension (n := n) (f := fJ f k sk) (aux_term_four L k sk)
@@ -465,18 +463,18 @@ theorem nonempty_ωJ_equiv (n : ℕ) [SmoothOfRelativeDimension n f] : Nonempty 
   let O := (J f k sk).presheaf.stalk (aux_term_four L k sk)
   let B := Γ(J f k sk, V)
   let ρ : k →+* B := ((fJ f k sk).appLE ⊤ V hle).hom.comp (Scheme.ΓSpecIso (CommRingCat.of k)).inv.hom
-  letI baseAlgebraSecondSections : Algebra k B := ρ.toAlgebra
-  haveI hB : Algebra.IsStandardSmoothOfRelativeDimension n k B :=
+  let baseAlgebraSecondSections : Algebra k B := ρ.toAlgebra
+  have hB : Algebra.IsStandardSmoothOfRelativeDimension n k B :=
     RingHom.isStandardSmoothOfRelativeDimension_respectsIso.2 ((fJ f k sk).appLE ⊤ V hle).hom
       (Scheme.ΓSpecIso (CommRingCat.of k)).symm.commRingCatIsoToRingEquiv hsm
-  haveI : Algebra.IsStandardSmooth k B := Algebra.IsStandardSmoothOfRelativeDimension.isStandardSmooth n
+  have : Algebra.IsStandardSmooth k B := Algebra.IsStandardSmoothOfRelativeDimension.isStandardSmooth n
 
-  letI algBO : Algebra B O := TopCat.Presheaf.algebra_section_stalk (J f k sk).presheaf ⟨aux_term_four L k sk, hjV⟩
-  haveI : IsLocalization.AtPrime O (hV.primeIdealOf ⟨aux_term_four L k sk, hjV⟩).asIdeal :=
+  let algBO : Algebra B O := TopCat.Presheaf.algebra_section_stalk (J f k sk).presheaf ⟨aux_term_four L k sk, hjV⟩
+  have : IsLocalization.AtPrime O (hV.primeIdealOf ⟨aux_term_four L k sk, hjV⟩).asIdeal :=
     hV.isLocalization_stalk ⟨aux_term_four L k sk, hjV⟩
-  haveI : Algebra.FormallyEtale B O :=
+  have : Algebra.FormallyEtale B O :=
     Algebra.FormallyEtale.of_isLocalization (hV.primeIdealOf ⟨aux_term_four L k sk, hjV⟩).asIdeal.primeCompl
-  haveI : IsScalarTower k B O := by
+  have : IsScalarTower k B O := by
     refine IsScalarTower.of_algebraMap_eq fun r => ?_
     change ((J f k sk).presheaf.germ ⊤ (aux_term_four L k sk) trivial).hom ((fJ f k sk).appTop.hom _) =
       ((J f k sk).presheaf.germ V (aux_term_four L k sk) hjV).hom
@@ -484,20 +482,20 @@ theorem nonempty_ωJ_equiv (n : ℕ) [SmoothOfRelativeDimension n f] : Nonempty 
     rw [CommRingCat.comp_apply, ← CommRingCat.comp_apply _ ((J f k sk).presheaf.germ V (aux_term_four L k sk) hjV),
       TopCat.Presheaf.germ_res]
     rfl
-  haveI : Nontrivial B := (algebraMap B O).domain_nontrivial
+  have : Nontrivial B := (algebraMap B O).domain_nontrivial
 
   let EΩ : O ⊗[B] Ω[B⁄k] ≃ₗ[O] Ω[O⁄k] := KaehlerDifferential.tensorKaehlerEquivOfFormallyEtale k B O
-  haveI : Module.Free O Ω[O⁄k] := Module.Free.of_equiv EΩ
+  have : Module.Free O Ω[O⁄k] := Module.Free.of_equiv EΩ
   have hrkB : Module.rank B Ω[B⁄k] = n := Algebra.IsStandardSmoothOfRelativeDimension.rank_kaehlerDifferential n
   have hrkO : Module.rank O Ω[O⁄k] = n := by
     rw [← EΩ.rank_eq, Module.rank_baseChange, hrkB]
     simp
 
-  letI algebraViaPowerSeriesRing : Algebra O k := (πₐ L k sk).toRingHom.toAlgebra
-  haveI : IsScalarTower k O k := IsScalarTower.of_algebraMap_eq' (πₐ L k sk).comp_algebraMap.symm
+  let algebraViaPowerSeriesRing : Algebra O k := (πₐ L k sk).toRingHom.toAlgebra
+  have : IsScalarTower k O k := IsScalarTower.of_algebraMap_eq' (πₐ L k sk).comp_algebraMap.symm
   have hsurj : Function.Surjective (algebraMap O k) := fun r => ⟨algebraMap k O r, π_algebraMap r⟩
   have hexact := KaehlerDifferential.exact_kerCotangentToTensor_mapBaseChange k O k hsurj
-  haveI : Subsingleton Ω[k⁄k] := KaehlerDifferential.subsingleton_of_surjective k k Function.surjective_id
+  have : Subsingleton Ω[k⁄k] := KaehlerDifferential.subsingleton_of_surjective k k Function.surjective_id
   obtain ⟨l, hl⟩ := (retractionKerCotangentToTensorEquivSection (R := k) (P := O) (S := k) hsurj).symm
     ⟨Algebra.ofId k _, Subsingleton.elim _ _⟩
   have hbij : Function.Bijective (kerCotangentToTensor k O k) := by

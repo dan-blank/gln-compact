@@ -1,5 +1,4 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AutomorphicForm.SiegelCoordinates
-import ForMathlib.Compatibility.Statements
 
 open NumberField IsDedekindDomain Matrix
 

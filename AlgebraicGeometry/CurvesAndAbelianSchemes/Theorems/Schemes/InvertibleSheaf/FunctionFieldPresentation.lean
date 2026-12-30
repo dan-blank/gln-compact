@@ -1,4 +1,3 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
@@ -149,7 +148,7 @@ theorem pres_apply {U : X.Opens} (hU : genericPoint X ∈ U) (m : Γ(M, U)) :
     pres M W₀ hξ E₀ U m = (X.presheaf.germ (inW W₀ U) (genericPoint X) (mem_inW W₀ hξ hU)).hom
       (coord M W₀ E₀ (W₀.ι ⁻¹ᵁ U) (resIn M W₀ U m)) := by
   classical
-  simp only [pres, dif_pos hU]
+  simp only [pres, dite_eq_left hU]
   rfl
 
 theorem pres_natural (U V : X.Opens) (h : V ≤ U) (hV : Nonempty V) (m : Γ(M, U)) :
@@ -244,7 +243,7 @@ theorem main [IsIntegral X] (hM : Scheme.Modules.IsInvertible M) :
     fun U _ a m => pres_smul M W₀ hξ E₀ U a m, fun U hU => ?_⟩
   rw [injective_iff_map_eq_zero]
   intro m hm
-  haveI := hU
+  have := hU
   have hUξ : genericPoint X ∈ U := genericPoint_mem U
   rw [pres_apply M W₀ hξ E₀ hUξ] at hm
   have h1 : coord M W₀ E₀ (W₀.ι ⁻¹ᵁ U) (resIn M W₀ U m) = 0 := by

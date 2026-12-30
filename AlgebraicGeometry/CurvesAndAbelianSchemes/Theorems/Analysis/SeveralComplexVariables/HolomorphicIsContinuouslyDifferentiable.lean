@@ -93,7 +93,7 @@ theorem continuousOn_fderiv_apply_ev (hU : IsOpen U) (hf : DifferentiableOn ℂ 
     exact this.const_smul _
   have hcont : ContinuousOn (fun z : Fin n → ℂ =>
       (2 * Real.pi * I)⁻¹ • ∮ ζ in C(0, r), (1 / (ζ - 0) ^ 2) • f (z + ζ • ev n i)) (ball z₀ r) := by
-    rw [continuousOn_iff_continuous_restrict]
+    rw [continuousOn_iff_continuous_domRestrict]
     exact hI
   have heq : EqOn (fun z => fderiv ℂ f z (ev n i))
       (fun z : Fin n → ℂ => (2 * Real.pi * I)⁻¹ • ∮ ζ in C(0, r), (1 / (ζ - 0) ^ 2) • f (z + ζ • ev n i)) (ball z₀ r) :=
@@ -104,7 +104,7 @@ theorem fderiv_eq_sum (z : Fin n → ℂ) :
     fderiv ℂ f z = ∑ i, ContinuousLinearMap.smulRightL ℂ (Fin n → ℂ) E (ContinuousLinearMap.proj i)
       (fderiv ℂ f z (ev n i)) := by
   ext v
-  rw [ContinuousLinearMap.sum_apply]
+  rw [sum_apply]
   conv_lhs => rw [pi_eq_sum_univ' v]
   rw [map_sum]
   refine Finset.sum_congr rfl fun i _ => ?_

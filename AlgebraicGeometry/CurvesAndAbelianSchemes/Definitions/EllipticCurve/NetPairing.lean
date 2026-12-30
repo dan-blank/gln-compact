@@ -70,14 +70,14 @@ noncomputable def netPairing (p : ℕ) (P Q : W.Point) : F :=
 
 @[simp] lemma netPairing_zero_left (p : ℕ) (Q : W.Point) :
     netPairing p (0 : W.Point) Q = 1 := by
-  unfold netPairing; rw [if_neg]; simp
+  unfold netPairing; rw [ite_eq_right]; simp
 
 @[simp] lemma netPairing_zero_right (p : ℕ) (P : W.Point) :
     netPairing p P (0 : W.Point) = 1 := by
   unfold netPairing
   by_cases hP : P = 0
-  · rw [if_neg]; simp [hP]
-  · rw [if_neg]; rintro ⟨_, h⟩; exact h 0 (by rw [zero_zsmul])
+  · rw [ite_eq_right]; simp [hP]
+  · rw [ite_eq_right]; rintro ⟨_, h⟩; exact h 0 (by rw [zero_zsmul])
 
 variable (W) in
 

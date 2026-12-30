@@ -1,21 +1,10 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawKernel
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawTranslation
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.MultiplicationEigensections
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Constructions
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.OfModules
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.MonoidalLocalization
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.TensorPower
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionsTensorBasic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.Torsion.JacobianTorsionHopfAlgebra
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.TorsionSubschemes.JacobianFiniteEtaleOfUnit
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GroupSchemeHopfAlgebras.JacobianSpecIsoTorsionKernel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Etale.ReducedIffPointCount
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IntegralReduced.ReducedOfEtale
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 
 namespace FermatProofs.S_GoodReductionJacobian_AbelianSchemePropertyBundle_finite_isNsmulCharacter_and_ncard_eq_pow_and_bijective_sum_eigenInclusion
@@ -69,7 +58,7 @@ theorem sum_eq_zero_of_mul_eq {S c : K} (h : c * S = S) (hc : c ≠ 1) : S = 0 :
 
 theorem sum_char_eq_zero (φ : G →* Kˣ) (hφ : φ ≠ 1) : ∑ x : G, ((φ x : Kˣ) : K) = 0 := by
   obtain ⟨y, hy⟩ : ∃ y, φ y ≠ 1 := by
-    by_contra h; push_neg at h; exact hφ (MonoidHom.ext h)
+    by_contra h; push Not at h; exact hφ (MonoidHom.ext h)
   refine sum_eq_zero_of_mul_eq ?_ (fun h => hy (Units.ext h))
   rw [Finset.mul_sum]
   refine Fintype.sum_bijective (fun x => y * x) (Group.mulLeft_bijective y) _ _ fun x => ?_
@@ -133,7 +122,7 @@ theorem sum_proj [HasEnoughRootsOfUnity K (Monoid.exponent G)] (v : V) : ∑ φ 
     intro x
     rw [← Finset.sum_smul, sum_dual_inv_apply]
     split_ifs <;> simp
-  simp only [this, Finset.sum_ite_eq', Finset.mem_univ, if_true, hρ1, LinearMap.id_apply, smul_smul,
+  simp only [this, Finset.sum_ite_eq', Finset.mem_univ, ite_true, hρ1, LinearMap.id_apply, smul_smul,
     inv_mul_cancel₀ hcard, one_smul]
 
 include hcard in
@@ -146,13 +135,13 @@ theorem proj_of_mem [HasEnoughRootsOfUnity K (Monoid.exponent G)]
   · subst h
     have : ∀ x : G, (((φ x)⁻¹ : Kˣ) : K) • ρ x v = v := by
       intro x; rw [hv x, smul_smul, ← Units.val_mul, inv_mul_cancel, Units.val_one, one_smul]
-    simp only [this, Finset.sum_const, Finset.card_univ, if_true]
+    simp only [this, Finset.sum_const, Finset.card_univ, ite_true]
     rw [← Nat.cast_smul_eq_nsmul K, smul_smul, inv_mul_cancel₀ hcard, one_smul]
   · have : ∀ x : G, (((φ x)⁻¹ : Kˣ) : K) • ρ x v = (((φ⁻¹ * ψ) x : Kˣ) : K) • v := by
       intro x; rw [hv x, smul_smul, MonoidHom.mul_apply, MonoidHom.inv_apply, Units.val_mul]
     simp only [this, ← Finset.sum_smul, smul_smul]
     have hne : φ⁻¹ * ψ ≠ 1 := fun h' => h (inv_mul_eq_one.1 h')
-    rw [sum_char_eq_zero (φ⁻¹ * ψ) hne, mul_zero, zero_smul, if_neg h]
+    rw [sum_char_eq_zero (φ⁻¹ * ψ) hne, mul_zero, zero_smul, ite_eq_right h]
 
 include hρ1 hρmul hcard in
 
@@ -163,7 +152,7 @@ theorem bijective_sum_eig [HasEnoughRootsOfUnity K (Monoid.exponent G)] :
     intro v ψ
     rw [map_sum]
     have : ∀ φ, proj ρ ψ (v φ).1 = if ψ = φ then (v φ).1 else 0 := fun φ => proj_of_mem ρ hcard ψ φ _ (v φ).2
-    simp only [this, Finset.sum_ite_eq, Finset.mem_univ, if_true]
+    simp only [this, Finset.sum_ite_eq, Finset.mem_univ, ite_true]
   constructor
   · intro v w hvw
     funext ψ
@@ -191,14 +180,14 @@ noncomputable def commGroupPt : CommGroup (SchemeHomOver (𝟙 (Spec (CommRingCa
 
 theorem pow_eq_nsmul (x : SchemeHomOver (𝟙 (Spec (CommRingCat.of R))) f) (k : ℕ) :
     letI := commGroupPt L hc; x ^ k = L.nsmul (𝟙 _) k x := by
-  letI := commGroupPt L hc
+  let := commGroupPt L hc
   induction k with
   | zero => rfl
   | succ k ih => rw [pow_succ, ih]; rfl
 
 theorem mem_torsionSubset_iff_pow (n : ℕ) (x : SchemeHomOver (𝟙 (Spec (CommRingCat.of R))) f) :
     letI := commGroupPt L hc; x ∈ L.torsionSubset (𝟙 _) n ↔ x ^ n = 1 := by
-  letI := commGroupPt L hc
+  let := commGroupPt L hc
   rw [pow_eq_nsmul L hc]; exact Iff.rfl
 
 noncomputable def torsionSubgroup (n : ℕ) : letI := commGroupPt L hc; Subgroup (SchemeHomOver (𝟙 (Spec (CommRingCat.of R))) f) :=
@@ -285,7 +274,7 @@ theorem rho_apply (U : A.Opens) (x : letI := commGroupPt L hc; ↥(torsionSubgro
     rho L hc n hG U x s = (L.deckApp n x.1 (hG x.1 x.2) U).hom s := rfl
 
 theorem rho_one (U : A.Opens) : letI := commGroupPt L hc; rho L hc n hG U 1 = LinearMap.id := by
-  letI := commGroupPt L hc
+  let := commGroupPt L hc
   refine LinearMap.ext fun s => ?_
   rw [rho_apply]
   have h1 : ((1 : ↥(torsionSubgroup L hc n)) : SchemeHomOver (𝟙 (Spec (CommRingCat.of R))) f) = L.one (𝟙 _) := rfl
@@ -295,7 +284,7 @@ theorem rho_one (U : A.Opens) : letI := commGroupPt L hc; rho L hc n hG U 1 = Li
 
 theorem rho_mul (U : A.Opens) (x y : letI := commGroupPt L hc; ↥(torsionSubgroup L hc n)) :
     letI := commGroupPt L hc; rho L hc n hG U (x * y) = (rho L hc n hG U x).comp (rho L hc n hG U y) := by
-  letI := commGroupPt L hc
+  let := commGroupPt L hc
   refine LinearMap.ext fun s => ?_
   rw [LinearMap.comp_apply, rho_apply, rho_apply, rho_apply]
   have hxy : (x * y).1 = L.mul (𝟙 _) x.1 y.1 := rfl
@@ -325,16 +314,16 @@ theorem natCard_torsionSubset :
   obtain ⟨H, instR, instH, hfin, hcoc, hdim, -, e, he_mul, he_nat⟩ :=
     GoodReductionJacobian.AbelianSchemePropertyBundle.exists_hopfAlgebra_torsion_finrank_eq_pow_and_nsmulAlgHom_eq
       K f L hc hA g n hn0
-  haveI := hfin
+  have := hfin
 
   obtain ⟨hfinK, -, hEt, -⟩ := L.isFinite_flat_etale_schemeKerStr_of_isUnit hA hc g n (isUnit_iff_ne_zero.2 hn)
-  haveI := hfinK
-  haveI := hEt
-  haveI : IsReduced (L.schemeKer n) := AlgebraicGeometry.isReduced_of_etale (L.schemeKerStr n)
-  haveI : IsAffineHom (L.schemeKerStr n) := inferInstance
+  have := hfinK
+  have := hEt
+  have : IsReduced (L.schemeKer n) := AlgebraicGeometry.isReduced_of_etale (L.schemeKerStr n)
+  have : IsAffineHom (L.schemeKerStr n) := inferInstance
   obtain ⟨i, -, -⟩ := L.exists_iso_spec_schemeKer_of_forall_equiv_torsionSubset n H e he_nat
-  haveI : IsReduced (Spec (CommRingCat.of H)) := isReduced_of_isOpenImmersion i.hom
-  haveI hred : _root_.IsReduced H := (affine_isReduced_iff (CommRingCat.of H)).1 inferInstance
+  have : IsReduced (Spec (CommRingCat.of H)) := isReduced_of_isOpenImmersion i.hom
+  have hred : _root_.IsReduced H := (affine_isReduced_iff (CommRingCat.of H)).1 inferInstance
   have hcardH : Nat.card (H →ₐ[K] K) = n ^ (2 * g) := by
     rw [← hdim]; exact (Algebra.isReduced_iff_natCard_algHom_eq_finrank_of_isAlgClosed K K H).1 hred
   have hid : Spec.map (CommRingCat.ofHom (algebraMap K K)) = 𝟙 (Spec (CommRingCat.of K)) := by
@@ -368,36 +357,36 @@ theorem solution
           ∑ χ : ↥X, (L.eigenInclusion n hG (χ : SchemeHomOver (𝟙 (Spec (CommRingCat.of K))) f → K)).app U (s χ)) := by
   classical
   have hn0 : n ≠ 0 := by rintro rfl; exact hn (by simp)
-  letI grp : CommGroup (SchemeHomOver (𝟙 (Spec (CommRingCat.of K))) f) := commGroupPt L hc
+  let grp : CommGroup (SchemeHomOver (𝟙 (Spec (CommRingCat.of K))) f) := commGroupPt L hc
   let Gs : Subgroup (SchemeHomOver (𝟙 (Spec (CommRingCat.of K))) f) := torsionSubgroup L hc n
   have hGs : ∀ x, x ∈ Gs ↔ x ∈ L.torsionSubset (𝟙 (Spec (CommRingCat.of K))) n := fun x => Iff.rfl
 
   have hcardG : Nat.card ↥Gs = n ^ (2 * g) := by
     change Nat.card ↥(L.torsionSubset (𝟙 (Spec (CommRingCat.of K))) n) = n ^ (2 * g)
     exact natCard_torsionSubset K f L hc hA g n hn
-  haveI : Finite ↥Gs := Nat.finite_of_card_ne_zero (by rw [hcardG]; positivity)
-  letI : Fintype ↥Gs := Fintype.ofFinite _
+  have : Finite ↥Gs := Nat.finite_of_card_ne_zero (by rw [hcardG]; positivity)
+  let : Fintype ↥Gs := Fintype.ofFinite _
   have hcardK : (Fintype.card ↥Gs : K) ≠ 0 := by
     rw [← Nat.card_eq_fintype_card, hcardG, Nat.cast_pow]; exact pow_ne_zero _ hn
 
-  haveI : NeZero (n : K) := ⟨hn⟩
-  haveI : NeZero n := ⟨hn0⟩
+  have : NeZero (n : K) := ⟨hn⟩
+  have : NeZero n := ⟨hn0⟩
   have hexp : Monoid.exponent ↥Gs ∣ n := Monoid.exponent_dvd_of_forall_pow_eq_one fun x => by
     apply Subtype.ext
     rw [Subgroup.coe_pow, Subgroup.coe_one]
     exact (mem_torsionSubset_iff_pow L hc n x.1).1 x.2
-  haveI hroots : HasEnoughRootsOfUnity K (Monoid.exponent ↥Gs) := HasEnoughRootsOfUnity.of_dvd K hexp
-  haveI : Finite (↥Gs →* Kˣ) := by
+  have hroots : HasEnoughRootsOfUnity K (Monoid.exponent ↥Gs) := HasEnoughRootsOfUnity.of_dvd K hexp
+  have : Finite (↥Gs →* Kˣ) := by
     obtain ⟨e⟩ := CommGroup.monoidHom_mulEquiv_of_hasEnoughRootsOfUnity ↥Gs K
     exact Finite.of_equiv _ e.toEquiv.symm
-  letI : Fintype (↥Gs →* Kˣ) := Fintype.ofFinite _
+  let : Fintype (↥Gs →* Kˣ) := Fintype.ofFinite _
 
   let toF : (↥Gs →* Kˣ) → (SchemeHomOver (𝟙 (Spec (CommRingCat.of K))) f → K) := fun φ x =>
     if hx : x ∈ L.torsionSubset (𝟙 (Spec (CommRingCat.of K))) n then ((φ ⟨x, hx⟩ : Kˣ) : K) else 1
   have toF_mem : ∀ φ x (hx : x ∈ L.torsionSubset (𝟙 (Spec (CommRingCat.of K))) n), toF φ x = ((φ ⟨x, hx⟩ : Kˣ) : K) :=
-    fun φ x hx => dif_pos hx
+    fun φ x hx => dite_eq_left hx
   have toF_not : ∀ φ x, x ∉ L.torsionSubset (𝟙 (Spec (CommRingCat.of K))) n → toF φ x = 1 :=
-    fun φ x hx => dif_neg hx
+    fun φ x hx => dite_eq_right hx
   have one_mem : L.one (𝟙 (Spec (CommRingCat.of K))) ∈ L.torsionSubset (𝟙 (Spec (CommRingCat.of K))) n := Gs.one_mem
   have toF_char : ∀ φ, L.IsNsmulCharacter n (toF φ) := by
     intro φ

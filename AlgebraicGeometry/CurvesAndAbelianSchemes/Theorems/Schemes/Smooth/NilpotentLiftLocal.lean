@@ -1,6 +1,4 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.NilpotentLiftAffine
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_Smooth_exists_span_eq_top_and_forall_exists_lift_away_of_isNilpotent
 
@@ -74,7 +72,7 @@ theorem solution
   have hJ' : IsNilpotent J' := isNilpotent_map φ hJ
   let qm : C ⧸ J →+* A ⧸ J' := Ideal.quotientMap J' φ Ideal.le_comap_map
   let x₀' : Spec (CommRingCat.of (A ⧸ J')) ⟶ X := Spec.map (CommRingCat.ofHom qm) ≫ x₀
-  haveI : IsAffine (U p) := hUaff p
+  have : IsAffine (U p) := hUaff p
 
   have hrange : Set.range x₀'.base ⊆ Set.range (U p).ι.base := by
     rw [Scheme.Opens.range_ι]

@@ -1,9 +1,6 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoChartCech
 import ForMathlib.Compatibility.Declarations
 import Mathlib.RingTheory.Noetherian.Basic
 import Mathlib.RingTheory.Finiteness.Basic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.HomologicalAlgebra.TwoChartCech.FiniteH1
 import Mathlib.RingTheory.Adjoin.Basic
 import Mathlib.RingTheory.Finiteness.Defs
@@ -224,7 +221,7 @@ theorem toLaurent_apply_natCast (p : R[X]) (k : ℕ) :
 theorem toLaurent_apply_of_neg (p : R[X]) {n : ℤ} (hn : n < 0) :
     (Polynomial.toLaurent p : R[T;T⁻¹]).coeff n = 0 := by
   rw [LaurentPolynomial.coeff_toLaurent]
-  apply Finsupp.mapDomain_notin_range
+  apply Finsupp.mapDomain_of_notMem_range
   rintro ⟨k, rfl⟩
   exact (not_le.mpr hn) (Int.natCast_nonneg k)
 
@@ -330,7 +327,7 @@ theorem evalUnit_invert_toLaurent {w : A} (hw : u * w = 1) (p : R[X]) :
   have key : ((evalUnitAlg u hu).comp ((LaurentPolynomial.invert (R := R)).toAlgHom.comp
       Polynomial.toLaurentAlg)) = Polynomial.aeval w := by
     apply Polynomial.algHom_ext
-    simp only [AlgHom.comp_apply, AlgEquiv.coe_algHom,
+    simp only [AlgHom.comp_apply, AlgEquiv.coe_toAlgHom,
       Polynomial.toLaurentAlg_apply, Polynomial.toLaurent_X, LaurentPolynomial.invert_T,
       Polynomial.aeval_X, evalUnitAlg_apply]
 
@@ -339,7 +336,7 @@ theorem evalUnit_invert_toLaurent {w : A} (hw : u * w = 1) (p : R[X]) :
       _ = (evalUnit u hu (T (-1) : R[T;T⁻¹]) * u) * w := by ring
       _ = w := by rw [h1, one_mul]
   have := congrArg (fun F : R[X] →ₐ[R] A => F p) key
-  simpa only [AlgHom.comp_apply, AlgEquiv.coe_algHom,
+  simpa only [AlgHom.comp_apply, AlgEquiv.coe_toAlgHom,
     Polynomial.toLaurentAlg_apply, evalUnitAlg_apply] using this
 
 end evalUnit
@@ -378,31 +375,31 @@ variable {S : TwoChartCech.Sections.{u, u, u} 𝒰} {f : 𝒰.A0} {g : 𝒰.A1} 
 noncomputable def K0 : Submodule R[X] (Fin D.m → R[X]) where
   carrier := {v | D.π0 v = 0}
   add_mem' {v w} hv hw := by
-    simp only [Set.mem_setOf_eq] at hv hw ⊢
+    simp only [Set.mem_ofPred_eq] at hv hw ⊢
     rw [map_add, hv, hw, add_zero]
-  zero_mem' := by simp only [Set.mem_setOf_eq, map_zero]
+  zero_mem' := by simp only [Set.mem_ofPred_eq, map_zero]
   smul_mem' p v hv := by
-    simp only [Set.mem_setOf_eq] at hv ⊢
+    simp only [Set.mem_ofPred_eq] at hv ⊢
     rw [D.π0_smul, hv, smul_zero]
 
 noncomputable def K1 : Submodule R[X] (Fin D.m → R[X]) where
   carrier := {v | D.π1 v = 0}
   add_mem' {v w} hv hw := by
-    simp only [Set.mem_setOf_eq] at hv hw ⊢
+    simp only [Set.mem_ofPred_eq] at hv hw ⊢
     rw [map_add, hv, hw, add_zero]
-  zero_mem' := by simp only [Set.mem_setOf_eq, map_zero]
+  zero_mem' := by simp only [Set.mem_ofPred_eq, map_zero]
   smul_mem' p v hv := by
-    simp only [Set.mem_setOf_eq] at hv ⊢
+    simp only [Set.mem_ofPred_eq] at hv ⊢
     rw [D.π1_smul, hv, smul_zero]
 
 noncomputable def K01 : Submodule R[T;T⁻¹] (Fin D.m → R[T;T⁻¹]) where
   carrier := {w | D.π01 w = 0}
   add_mem' {v w} hv hw := by
-    simp only [Set.mem_setOf_eq] at hv hw ⊢
+    simp only [Set.mem_ofPred_eq] at hv hw ⊢
     rw [map_add, hv, hw, add_zero]
-  zero_mem' := by simp only [Set.mem_setOf_eq, map_zero]
+  zero_mem' := by simp only [Set.mem_ofPred_eq, map_zero]
   smul_mem' p v hv := by
-    simp only [Set.mem_setOf_eq] at hv ⊢
+    simp only [Set.mem_ofPred_eq] at hv ⊢
     rw [D.π01_smul, hv, smul_zero]
 
 theorem mem_K0_iff (v) : v ∈ D.K0 ↔ D.π0 v = 0 := Iff.rfl
@@ -669,8 +666,8 @@ variable {S : TwoChartCech.Sections.{u, u, u} 𝒰} {f : 𝒰.A0} {g : 𝒰.A1} 
 theorem finite_kerSections_chart0 [IsNoetherianRing R] :
     Module.Finite (Algebra.adjoin R ({X} : Set (P1Cover R).A0)) D.kerSections.M0 := by
   have hKfg : D.K0.FG := IsNoetherian.noetherian D.K0
-  haveI : Module.Finite R[X] ↥D.K0 := Module.Finite.iff_fg.mpr hKfg
-  haveI : Module.Finite (Algebra.adjoin R ({X} : Set R[X])) R[X] := by
+  have : Module.Finite R[X] ↥D.K0 := Module.Finite.iff_fg.mpr hKfg
+  have : Module.Finite (Algebra.adjoin R ({X} : Set R[X])) R[X] := by
     refine ⟨⟨{1}, ?_⟩⟩
     rw [Finset.coe_singleton, eq_top_iff]
     rintro p -
@@ -781,7 +778,7 @@ theorem finite_H0 [IsNoetherianRing R] (D : SerreData S f g) (hfg : 𝒰.ρ0 f *
     (htors1 : ∀ y : S.M1, S.r1 y = 0 → ∃ n : ℕ, g ^ n • y = 0) :
     Module.Finite R S.H0 := by
 
-  haveI hK1 : Module.Finite R D.kerSections.H1 :=
+  have hK1 : Module.Finite R D.kerSections.H1 :=
     TwoChartCech.Sections.finite_H1_of_chartFinite D.kerSections X X projectiveLineCover_restrict_X_mul_eq_one
       D.finite_kerSections_chart0 (D.kerSections_pow_smul_mem_range_restrict0 htors0) (D.kerSections_pow_smul_mem_range_restrict1 hfg htors1)
 

@@ -20,7 +20,7 @@ theorem solution (V : Scheme.{u}) [CompactSpace V] : Nonempty V.OrderedAffineCov
   obtain ⟨S, hS⟩ := isCompact_univ.elim_finite_subcover (fun W : V.affineOpens => (W.1 : Set V))
     (fun W => W.1.2) hcov_all
 
-  letI _lo : LinearOrder V.affineOpens := IsWellOrder.linearOrder WellOrderingRel
+  let _lo : LinearOrder V.affineOpens := IsWellOrder.linearOrder WellOrderingRel
   refine ⟨{ ι := S, U := fun i => i.1.1, isAffineOpen := fun i => i.1.2, iSup_eq_top := ?_ }⟩
   refine le_antisymm le_top (fun x _ => ?_)
   rcases Set.mem_iUnion₂.mp (hS (Set.mem_univ x)) with ⟨W, hWS, hxW⟩

@@ -1,7 +1,4 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.RelativeGroupLaw.JacobianUnitSectionChartCompatibility
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_inv_comp_eq_inv_comp_of_charts
 
@@ -36,7 +33,7 @@ theorem solution
     GoodReductionJacobian.RelativeGroupLaw.one_comp_eq_one_comp_of_charts f f₁ ι₁ h₁ f₂ ι₂ h₂ L₁ L₂ hagree t₁ t₂ ht] at hmul
   have hprod : L₂.mul t₂ y' x' = L₂.one t₂ := Subtype.ext ((cancel_mono ι₂).mp hmul.symm)
   have hinv : y' = L₂.inv t₂ x' := by
-    letI := L₂.pointGroup t₂
+    let := L₂.pointGroup t₂
     have : y' * x' = 1 := hprod
     exact eq_inv_of_mul_eq_one_left this
   rw [hy', hinv]

@@ -1,6 +1,4 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationRosati
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_Polarisation_isIso_lift_fst_addMor
 
@@ -23,7 +21,7 @@ theorem solution
       (ψ : T' ⟶ T) (hψ : ψ ≫ s = s') (x : NeronModelInfra.SchemeHomOver s f),
       schemeHomOverComp ψ hψ (L.inv s x) = L.inv s' (schemeHomOverComp ψ hψ x) := by
     intro T T' s s' ψ hψ x
-    letI := L.pointGroup s'
+    let := L.pointGroup s'
     have h : L.mul s' (schemeHomOverComp ψ hψ (L.inv s x)) (schemeHomOverComp ψ hψ x) = L.one s' := by
       rw [← L.mul_natural s s' ψ hψ, L.inv_mul_cancel, L.one_natural s s' ψ hψ]
     exact eq_inv_of_mul_eq_one_left h

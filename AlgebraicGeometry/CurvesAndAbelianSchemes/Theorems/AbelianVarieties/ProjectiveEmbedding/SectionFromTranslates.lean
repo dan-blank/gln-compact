@@ -1,27 +1,15 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationPicZero
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisedAbelianScheme
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.MonoidalLocalization
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.TensorPower
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionsTensorBasic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionZeroSchemeBasic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackMonoidalBasic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.GroupObject
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.LineBundles.TheoremOfTheSquare
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.AbelianSchemes.JacobianGeometricallyIntegralOverField
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ZeroScheme.VanishingIffSupportMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ZeroScheme.IdealTensorProduct
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ZeroScheme.IdealPullbackMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModuleTensor.ZeroSchemeIdealIsoMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ZeroScheme.FrameOffSupportMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.IsoOfFramesMonoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.DualMonoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.TensorMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.TensorPowerMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModulePullback.TensorPowerMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.CommutativeRings.TrivialSquareZeroExtensionLocal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_Polarisation_exists_hom_forall_pullbackSection_eq_zero_iff_and_forall_dualNumber_of_finComb_eq_one
 attribute [-instance] AlgebraicGeometry.SmoothOfRelativeDimension.fiberToSpecResidueField AlgebraicGeometry.SmoothOfRelativeDimension.pullback_snd AlgebraicGeometry.SmoothOfRelativeDimension.pullback_fst AlgebraicGeometry.SmoothOfRelativeDimension.smooth_one AlgebraicGeometry.SmoothProperCurve.isIntegral_pullback_Spec_field AlgebraicGeometry.IsProper.fiberToSpecResidueField AlgebraicCurve.CurveModel.isProper AlgebraicCurve.CurveModel.isIntegral AlgebraicCurve.CurveModel.smooth AlgebraicCurve.Place.instIsScalarTowerSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Divisor.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instSMulAlgEquiv AlgebraicCurve.Place.instIsPrincipalIdealRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instIsDiscreteValuationRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Pic0.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instAlgebraSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instMulActionAlgEquiv AlgebraicCurve.Pic0.instSMulAlgEquiv TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup
@@ -119,8 +107,8 @@ theorem support_zeroSchemeIdeal_eq_empty_of_isIso {M : X.Modules} (hM : Scheme.M
       convert hx using 2
       exact Scheme.fromSpecResidueField_apply x _)
   rw [Scheme.Modules.pullbackSection_def] at hz
-  haveI : IsIso ((Scheme.Modules.pullback (X.fromSpecResidueField x)).map s) := Functor.map_isIso _ _
-  haveI : IsIso ((Scheme.Modules.pullbackUnitIso (X.fromSpecResidueField x)).inv ≫
+  have : IsIso ((Scheme.Modules.pullback (X.fromSpecResidueField x)).map s) := Functor.map_isIso _ _
+  have : IsIso ((Scheme.Modules.pullbackUnitIso (X.fromSpecResidueField x)).inv ≫
       (Scheme.Modules.pullback (X.fromSpecResidueField x)).map s) := IsIso.comp_isIso
   exact hom_ne_zero_of_isIso _ hz
 
@@ -218,7 +206,7 @@ noncomputable abbrev D (𝓜 : A.Modules) (x : Pt f) : A.Modules := Tm L 𝓜 x 
 theorem left_translation_eq_translate (x : Pt f) :
     letI := L.grpObjOverMk
     (𝟙 (Over.mk f) * (CartesianMonoidalCategory.toUnit (Over.mk f) ≫ schemeHomOverToOverHom x)).left = L.translate x := by
-  letI := L.grpObjOverMk
+  let := L.grpObjOverMk
   have h := L.overHomEquivSchemeHomOver_mul (Over.mk f) (𝟙 (Over.mk f))
     (CartesianMonoidalCategory.toUnit (Over.mk f) ≫ schemeHomOverToOverHom x)
   have h1 := congrArg Subtype.val h
@@ -231,8 +219,8 @@ theorem schemeHomOverToOverHom_mul (x y : Pt f) :
     letI := L.grpObjOverMk
     letI := L.pointGroup (𝟙 (Spec (CommRingCat.of k)))
     schemeHomOverToOverHom (x * y) = schemeHomOverToOverHom x * schemeHomOverToOverHom y := by
-  letI := L.grpObjOverMk
-  letI := L.pointGroup (𝟙 (Spec (CommRingCat.of k)))
+  let := L.grpObjOverMk
+  let := L.pointGroup (𝟙 (Spec (CommRingCat.of k)))
   apply overHomToSchemeHomOver_injective
   rw [L.overHomToSchemeHomOver_mul, overHomToSchemeHomOver_schemeHomOverToOverHom,
     overHomToSchemeHomOver_schemeHomOverToOverHom, overHomToSchemeHomOver_schemeHomOverToOverHom]
@@ -242,15 +230,15 @@ theorem nonempty_square (hc : L.IsCommutative) (hA : AbelianSchemePropertyBundle
     (𝓜 : A.Modules) (h𝓜 : Scheme.Modules.IsInvertible 𝓜) (x y : Pt f) :
     letI := L.pointGroup (𝟙 (Spec (CommRingCat.of k)))
     Nonempty (Tm L 𝓜 x ⊗ Tm L 𝓜 y ≅ Tm L 𝓜 (x * y) ⊗ 𝓜) := by
-  letI := L.pointGroup (𝟙 (Spec (CommRingCat.of k)))
-  letI := L.grpObjOverMk
-  haveI : IsCommMonObj (Over.mk f) := L.isCommMonObj_grpObjOverMk_iff_mul_comm.mpr (fun t a b => hc t a b)
-  haveI : GeometricallyIntegral f := hA.geometricallyIntegral
+  let := L.pointGroup (𝟙 (Spec (CommRingCat.of k)))
+  let := L.grpObjOverMk
+  have : IsCommMonObj (Over.mk f) := L.isCommMonObj_grpObjOverMk_iff_mul_comm.mpr (fun t a b => hc t a b)
+  have : GeometricallyIntegral f := hA.geometricallyIntegral
   have hgc : GeometricallyConnected f := by
     have h : geometrically (IrreducibleSpace ·) f := by
       rw [← GeometricallyIrreducible.eq_geometrically]; infer_instance
     refine ⟨fun K _ y Z fst snd hp => ?_⟩
-    haveI : IrreducibleSpace Z := h y fst snd hp
+    have : IrreducibleSpace Z := h y fst snd hp
     infer_instance
   obtain ⟨e⟩ := AlgebraicGeometry.Scheme.Modules.forall_nonempty_pullback_translate_tensor_iso_monoidalV2 k f
     hA.smooth hA.proper hgc 𝓜 h𝓜 (schemeHomOverToOverHom x) (schemeHomOverToOverHom y)
@@ -278,7 +266,7 @@ include h𝓜 in
 theorem nonempty_D_mul (hc : L.IsCommutative) (hA : AbelianSchemePropertyBundle k f) (x y : Pt f) :
     letI := L.pointGroup (𝟙 (Spec (CommRingCat.of k)))
     Nonempty (D L 𝓜 x ⊗ D L 𝓜 y ≅ D L 𝓜 (x * y)) := by
-  letI := L.pointGroup (𝟙 (Spec (CommRingCat.of k)))
+  let := L.pointGroup (𝟙 (Spec (CommRingCat.of k)))
   obtain ⟨sq⟩ := nonempty_square L hc hA 𝓜 h𝓜 x y
   obtain ⟨-, ⟨e⟩⟩ := h𝓜.dual_monoidalV2
   exact ⟨shuffle _ _ _ _ ≪≫ whiskerRightIso sq _ ≪≫ α_ _ _ _ ≪≫
@@ -294,13 +282,13 @@ theorem nonempty_translateModule_tensorPow (hc : L.IsCommutative) (hA : AbelianS
     ∀ c : ℕ, letI := L.pointGroup (𝟙 (Spec (CommRingCat.of k)))
       Nonempty (Tm L (𝓜.tensorPow c) x ≅ D L 𝓜 (x ^ c) ⊗ 𝓜.tensorPow c)
   | 0 => by
-    letI := L.pointGroup (𝟙 (Spec (CommRingCat.of k)))
+    let := L.pointGroup (𝟙 (Spec (CommRingCat.of k)))
     obtain ⟨e1⟩ := nonempty_D_one L 𝓜 h𝓜
     refine ⟨Scheme.Modules.pullbackTensorUnitObjIso _ ≪≫ (λ_ _).symm ≪≫ whiskerRightIso ?_ _⟩
     rw [pow_zero]
     exact e1.symm
   | c + 1 => by
-    letI := L.pointGroup (𝟙 (Spec (CommRingCat.of k)))
+    let := L.pointGroup (𝟙 (Spec (CommRingCat.of k)))
     obtain ⟨ec⟩ := nonempty_translateModule_tensorPow hc hA x c
     obtain ⟨e1⟩ := nonempty_translateModule_iso L 𝓜 h𝓜 x
     obtain ⟨em⟩ := nonempty_D_mul L 𝓜 h𝓜 hc hA (x ^ c) x
@@ -339,7 +327,7 @@ theorem nonempty_translateTensorProduct_iso (hc : L.IsCommutative) (hA : Abelian
     rw [h0]
     exact e1.symm
   | m + 1, c, p => by
-    letI := L.pointGroup (𝟙 (Spec (CommRingCat.of k)))
+    let := L.pointGroup (𝟙 (Spec (CommRingCat.of k)))
     obtain ⟨et⟩ := nonempty_translateTensorProduct_iso hc hA m (fun i => c i.succ) (fun i => p i.succ)
     obtain ⟨eh⟩ := nonempty_translateModule_tensorPow L 𝓜 h𝓜 hc hA (p 0) (c 0)
     obtain ⟨em⟩ := nonempty_D_mul L 𝓜 h𝓜 hc hA ((p 0) ^ (c 0)) (L.finComb (𝟙 _) (fun i => p i.succ) (fun i => c i.succ))
@@ -398,7 +386,7 @@ theorem dualNumber_Sprod : ∀ (m : ℕ) (c : Fin m → ℕ) (p : Fin m → Pt f
         apply hunit j.succ (Fin.succ_ne_zero j)
         rw [(h𝓜.tensorPow_monoidalV2 _).pullbackSection_eq_zero_iff_mem_support_monoidalV2]
         simpa [Scheme.Hom.comp_base] using hj
-      haveI : IsIso (Scheme.Modules.pullbackSection T
+      have : IsIso (Scheme.Modules.pullbackSection T
           (Sprod L 𝓜 m (fun i => c i.succ) (fun i => p i.succ) (fun i => θ i.succ))) := by
         apply isIso_of_pullbackSection_oPt_ne_zero ((isInvertible_translateTensorProduct L 𝓜 h𝓜 m _ _).pullback T)
         rwa [Ne, pullbackSection_pullbackSection_eq_zero_iff]
@@ -409,7 +397,7 @@ theorem dualNumber_Sprod : ∀ (m : ℕ) (c : Fin m → ℕ) (p : Fin m → Pt f
           (Scheme.Modules.pullbackSection T (Scheme.Modules.pullbackSection (L.translate (p 0)) (θ 0))) ≠ 0 := by
         rw [Ne, pullbackSection_pullbackSection_eq_zero_iff, pullbackSection_pullbackSection_eq_zero_iff]
         exact hunit 0 (Fin.succ_ne_zero j).symm
-      haveI : IsIso (Scheme.Modules.pullbackSection T (Scheme.Modules.pullbackSection (L.translate (p 0)) (θ 0))) :=
+      have : IsIso (Scheme.Modules.pullbackSection T (Scheme.Modules.pullbackSection (L.translate (p 0)) (θ 0))) :=
         isIso_of_pullbackSection_oPt_ne_zero (((h𝓜.tensorPow_monoidalV2 (c 0)).pullback _).pullback T) _ hhead
       rw [tensorHom_eq_zero_iff_right]
       exact ih j (fun i hi => hunit i.succ (fun h => hi (Fin.succ_injective _ h)))

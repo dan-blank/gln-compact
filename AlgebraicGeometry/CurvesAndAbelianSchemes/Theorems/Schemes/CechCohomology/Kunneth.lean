@@ -1,29 +1,11 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackLocalSection
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafSections.AffineBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModulePullback.CompLocalSection
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.OrderedAffineCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.OfModules
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.MonoidalLocalization
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionsTensorBasic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.AffineSectionsTensorMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Morphisms.FibreProductAffineSections
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.CoverComap
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Hom
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.DoubleComplex
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.CechBicomplex
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.BoundedCochainTensor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.DifferentialSquareZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.HomologicalAlgebra.DoubleComplex.TotalCohomologyOfLevelwiseEquivalence
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.Algebra.DoubleComplexTotalCohomologyProduct
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.DoubleComplexProductCover
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.FinrankIsoPullback
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CoherentSheaves.LocallyTrivialQuasicoherent
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechFiniteness.LocallyTrivial
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.TensorMonoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.EulerCharacteristic
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_baseChange_sections_linearEquiv_pullback_of_le
 attribute [-instance] PresheafOfModules.instMonoidalClosed PresheafOfModules.InternalHom.instModuleCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies PresheafOfModules.InternalHom.instModuleCarrierObjOppositeRingCatCompCommRingCatForget₂RingHomCarrierCarrierAbPresheaf PresheafOfModules.InternalHom.instSMulCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies AlgebraicGeometry.Scheme.PresheafOfModules.symmetricCategory SheafOfModules.instFaithfulRingSheafPModToPMod SheafOfModules.symmetricCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalClosed SheafOfModules.instFullRingSheafPModToPMod SheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.Modules.symmetricCategory SheafOfModules.monoidalClosed SheafOfModules.instIsLocalizationPModRingSheafSheafifyFunctorPresheafW SheafOfModules.sheafifyFunctor_monoidal AlgebraicGeometry.Scheme.Modules.monoidalClosed AlgebraicGeometry.instMonoidalPresheafOfModulesModulesSheafify AlgebraicGeometry.Scheme.Modules.monoidalCategory AlgebraicGeometry.OModulePresheaf.isScalarTower AlgebraicGeometry.Scheme.OrderedAffineCover.instLinearOrder AlgebraicGeometry.OModulePresheaf.module AlgebraicGeometry.Scheme.OrderedAffineCover.instFintype AlgebraicGeometry.Scheme.OrderedAffineCover.instFintypeIdx AlgebraicGeometry.OModulePresheaf.addCommGroup AlgebraicGeometry.Scheme.OrderedAffineCover.instDecidableEqIdx AlgebraicGeometry.OModulePresheaf.moduleSections TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module
@@ -107,8 +89,8 @@ theorem solution
       ∀ s : Γ(L, U), β (1 ⊗ₜ s) =
         ((Scheme.Modules.pullback p).obj L).presheaf.map (homOfLE hWU).op (Scheme.Modules.pullbackLocalSection p s) := by
   classical
-  letI algZW : Algebra Γ(X, U) Γ(Z, W) := (p.appLE U W hWU).hom.toAlgebra
-  haveI : IsAffine (W : Scheme.{u}) := hW
+  let algZW : Algebra Γ(X, U) Γ(Z, W) := (p.appLE U W hWU).hom.toAlgebra
+  have : IsAffine (W : Scheme.{u}) := hW
 
   have hmemW : ∀ x : (W : Scheme.{u}), W.ι.base x ∈ (W : Set Z) := by
     intro x
@@ -126,7 +108,7 @@ theorem solution
 
   obtain ⟨β₀, hβ₀⟩ :=
     AlgebraicGeometry.Scheme.Modules.IsInvertible.exists_baseChange_sections_linearEquiv_pullback (W.ι ≫ p) hL U hU hpU'
-  letI algB₀ : Algebra Γ(X, U) Γ(↑W, (W.ι ≫ p) ⁻¹ᵁ U) := ((W.ι ≫ p).app U).hom.toAlgebra
+  let algB₀ : Algebra Γ(X, U) Γ(↑W, (W.ι ≫ p) ⁻¹ᵁ U) := ((W.ι ≫ p).app U).hom.toAlgebra
 
   have hleV : (W.ι ≫ p) ⁻¹ᵁ U ≤ W.ι ⁻¹ᵁ W := by rw [Scheme.Opens.ι_preimage_self]; exact le_top
   let ρh : Γ(Z, W) ⟶ Γ(↑W, (W.ι ≫ p) ⁻¹ᵁ U) := W.ι.appLE W ((W.ι ≫ p) ⁻¹ᵁ U) hleV
@@ -134,7 +116,7 @@ theorem solution
     rw [Scheme.Hom.appIso_hom', Scheme.Hom.map_appLE]
   have hρbij : Function.Bijective ρh := by
     rw [← hρh]
-    haveI : IsIso (Z.presheaf.map (homOfLE hV.le).op) := by
+    have : IsIso (Z.presheaf.map (homOfLE hV.le).op) := by
       have : homOfLE hV.le = eqToHom hV := Subsingleton.elim _ _
       rw [this, eqToHom_op]; infer_instance
     exact ConcreteCategory.bijective_of_isIso _
@@ -163,7 +145,7 @@ theorem solution
 
   have hTbij : Function.Bijective T := by
     refine Function.Bijective.comp ?_ (Function.Bijective.comp ?_ ?_)
-    · haveI : IsIso (N.presheaf.map (homOfLE hV.ge).op) := by
+    · have : IsIso (N.presheaf.map (homOfLE hV.ge).op) := by
         have : homOfLE hV.ge = eqToHom hV.symm := Subsingleton.elim _ _
         rw [this, eqToHom_op]; infer_instance
       exact ConcreteCategory.bijective_of_isIso _
@@ -201,8 +183,8 @@ theorem solution
     erw [OpenImmersionPullbackSections.map_map_apply]
     congr 2
 
-  letI modN : Module Γ(X, U) Γ(N, W) := Module.compHom _ (p.appLE U W hWU).hom
-  haveI : IsScalarTower Γ(X, U) Γ(Z, W) Γ(N, W) := IsScalarTower.of_algebraMap_smul (fun _ _ => rfl)
+  let modN : Module Γ(X, U) Γ(N, W) := Module.compHom _ (p.appLE U W hWU).hom
+  have : IsScalarTower Γ(X, U) Γ(Z, W) Γ(N, W) := IsScalarTower.of_algebraMap_smul (fun _ _ => rfl)
   let f : Γ(L, U) →ₗ[Γ(X, U)] Γ(N, W) :=
     { toFun := fun s => N.presheaf.map (homOfLE hWU).op (Scheme.Modules.pullbackLocalSection p s)
       map_add' := fun s s' => by rw [Scheme.Modules.pullbackLocalSection_add, map_add]
@@ -618,16 +600,16 @@ theorem fwd_bijective [IsSeparated πX] [IsSeparated πY] (hF : Scheme.Modules.I
   obtain ⟨hW, Φ, hΦ⟩ := Scheme.isAffineOpen_and_exists_linearEquiv_tensor_sections_of_isPullback πX πY
     (pullback.fst πX πY) (pullback.snd πX πY) (IsPullback.of_hasPullback πX πY) U.1 U.2 V.1 V.2
   let W : (pullback πX πY).affineOpens := ⟨box πX πY U.1 V.1, hW⟩
-  letI iA : Algebra Γ(X, U.1) Γ(pullback πX πY, box πX πY U.1 V.1) :=
+  let iA : Algebra Γ(X, U.1) Γ(pullback πX πY, box πX πY U.1 V.1) :=
     ((pullback.fst πX πY).appLE U.1 (box πX πY U.1 V.1) (box_le_fst πX πY U.1 V.1)).hom.toAlgebra
-  letI iB : Algebra Γ(Y, V.1) Γ(pullback πX πY, box πX πY U.1 V.1) :=
+  let iB : Algebra Γ(Y, V.1) Γ(pullback πX πY, box πX πY U.1 V.1) :=
     ((pullback.snd πX πY).appLE V.1 (box πX πY U.1 V.1) (box_le_snd πX πY U.1 V.1)).hom.toAlgebra
-  letI := algebraOfHom πX U.1
-  letI := algebraOfHom πY V.1
-  letI := algebraOfHom (pullback.fst πX πY ≫ πX) (box πX πY U.1 V.1)
-  haveI : IsScalarTower k Γ(X, U.1) Γ(pullback πX πY, box πX πY U.1 V.1) :=
+  let := algebraOfHom πX U.1
+  let := algebraOfHom πY V.1
+  let := algebraOfHom (pullback.fst πX πY ≫ πX) (box πX πY U.1 V.1)
+  have : IsScalarTower k Γ(X, U.1) Γ(pullback πX πY, box πX πY U.1 V.1) :=
     IsScalarTower.of_algebraMap_eq (fun r => (appLE_fst_algebraMap πX πY U.1 V.1 r).symm)
-  haveI : IsScalarTower k Γ(Y, V.1) Γ(pullback πX πY, box πX πY U.1 V.1) :=
+  have : IsScalarTower k Γ(Y, V.1) Γ(pullback πX πY, box πX πY U.1 V.1) :=
     IsScalarTower.of_algebraMap_eq (fun r => (appLE_snd_algebraMap πX πY U.1 V.1 r).symm)
 
   obtain ⟨β₁, hβ₁⟩ := Scheme.Modules.IsInvertible.exists_baseChange_sections_linearEquiv_pullback_of_le
@@ -1445,7 +1427,7 @@ def zeroDifferentialComplex (V : ℕ → Type u) [∀ n, AddCommGroup (V n)] [�
   hBound := hV
 
 theorem subsingleton_H (C : ModuleCochainComplex.Bounded k) (n : ℕ) (hn : C.N ≤ n) : Subsingleton (C.H n) := by
-  haveI := C.hBound n hn
+  have := C.hBound n hn
   refine subsingleton_of_forall_eq 0 fun x => ?_
   obtain ⟨y, rfl⟩ := Submodule.Quotient.mk_surjective _ x
   rw [show y = 0 from Subsingleton.elim _ _, Submodule.Quotient.mk_zero]
@@ -1565,7 +1547,7 @@ theorem main (C D : ModuleCochainComplex.Bounded k)
   have hidE' : σ' 0 ∘ₗ E'.d 0 = LinearMap.id := LinearMap.ext hσ0'
   have hsumE : ∀ p, σ (p + 1) ∘ₗ E.d (p + 1) + E.d p ∘ₗ σ p = LinearMap.id := fun p => LinearMap.ext (hσ p)
   have hsumE' : ∀ p, σ' (p + 1) ∘ₗ E'.d (p + 1) + E'.d p ∘ₗ σ' p = LinearMap.id := fun p => LinearMap.ext (hσ' p)
-  haveI hHE : Subsingleton (TotalComplexCohomology HE n) := by
+  have hHE : Subsingleton (TotalComplexCohomology HE n) := by
     refine DoubleComplex.subsingleton_HTot_of_colContraction HE (fun p q => (σ' q).lTensor (C.H p)) ?_ ?_ ?_ n
     · intro p x
       change (σ' 0).lTensor (C.H p) ((E'.d 0).lTensor (C.H p) x) = x
@@ -1578,7 +1560,7 @@ theorem main (C D : ModuleCochainComplex.Bounded k)
       change (σ' q).lTensor (C.H (p + 1)) ((0 : C.H p →ₗ[k] C.H (p + 1)).rTensor _ x) =
         (0 : C.H p →ₗ[k] C.H (p + 1)).rTensor _ ((σ' q).lTensor (C.H p) x)
       rw [LinearMap.rTensor_zero, LinearMap.rTensor_zero, LinearMap.zero_apply, LinearMap.zero_apply, map_zero]
-  haveI hEH : Subsingleton (TotalComplexCohomology EH n) := by
+  have hEH : Subsingleton (TotalComplexCohomology EH n) := by
     refine DoubleComplex.subsingleton_HTot_of_rowContraction EH (fun p q => (σ p).rTensor (D.H q)) ?_ ?_ ?_ n
     · intro q x
       change (σ 0).rTensor (D.H q) ((E.d 0).rTensor (D.H q) x) = x
@@ -1591,7 +1573,7 @@ theorem main (C D : ModuleCochainComplex.Bounded k)
       change (σ p).rTensor (D.H (q + 1)) ((0 : D.H q →ₗ[k] D.H (q + 1)).lTensor _ x) =
         (0 : D.H q →ₗ[k] D.H (q + 1)).lTensor _ ((σ p).rTensor (D.H q) x)
       rw [LinearMap.lTensor_zero, LinearMap.lTensor_zero, LinearMap.zero_apply, LinearMap.zero_apply, map_zero]
-  haveI hEE : Subsingleton (TotalComplexCohomology EE n) := by
+  have hEE : Subsingleton (TotalComplexCohomology EE n) := by
     refine DoubleComplex.subsingleton_HTot_of_rowContraction EE (fun p q => (σ p).rTensor (E'.X q)) ?_ ?_ ?_ n
     · intro q x
       change (σ 0).rTensor (E'.X q) ((E.d 0).rTensor (E'.X q) x) = x
@@ -1603,14 +1585,14 @@ theorem main (C D : ModuleCochainComplex.Bounded k)
     · intro p q x
       change (σ p).rTensor (E'.X (q + 1)) ((E'.d q).lTensor _ x) = (E'.d q).lTensor _ ((σ p).rTensor (E'.X q) x)
       rw [← LinearMap.comp_apply, ← LinearMap.comp_apply, LinearMap.rTensor_comp_lTensor, ← LinearMap.lTensor_comp_rTensor]
-  haveI hR2 : Subsingleton (TotalComplexCohomology R2 n) := E3.toEquiv.subsingleton_congr.mpr inferInstance
-  haveI hR1 : Subsingleton (TotalComplexCohomology R1 n) := E2.toEquiv.subsingleton_congr.mpr inferInstance
+  have hR2 : Subsingleton (TotalComplexCohomology R2 n) := E3.toEquiv.subsingleton_congr.mpr inferInstance
+  have hR1 : Subsingleton (TotalComplexCohomology R1 n) := E2.toEquiv.subsingleton_congr.mpr inferInstance
 
   obtain ⟨E4⟩ := nonempty_HTot_tensor_equiv_Tot_of_d_eq_zero HC HD (fun _ => rfl) (fun _ => rfl) n
-  haveI : ∀ i : Diag n, Module.Finite k (HH.C i.1.1 i.1.2) := fun i => by
+  have : ∀ i : Diag n, Module.Finite k (HH.C i.1.1 i.1.2) := fun i => by
     change Module.Finite k (C.H i.1.1 ⊗[k] D.H i.1.2); infer_instance
-  haveI hfinTot : Module.Finite k (Tot HH n) := Module.Finite.pi
-  haveI hfinHH : Module.Finite k (TotalComplexCohomology HH n) := Module.Finite.equiv E4.symm
+  have hfinTot : Module.Finite k (Tot HH n) := Module.Finite.pi
+  have hfinHH : Module.Finite k (TotalComplexCohomology HH n) := Module.Finite.equiv E4.symm
   have hrkTot : Module.finrank k (Tot HH n) = ∑ i ∈ Finset.range (n + 1), C.cohomologyFinrank i * D.cohomologyFinrank (n - i) := by
     change Module.finrank k (∀ i : Diag n, C.H i.1.1 ⊗[k] D.H i.1.2) = _
     rw [Module.finrank_pi_fintype]
@@ -1629,7 +1611,7 @@ theorem main (C D : ModuleCochainComplex.Bounded k)
         subst this
         rfl))
 
-  haveI : Module.Finite k (TotalComplexCohomology HH n × TotalComplexCohomology R1 n) := inferInstance
+  have : Module.Finite k (TotalComplexCohomology HH n × TotalComplexCohomology R1 n) := inferInstance
   refine ⟨Module.Finite.equiv E1.symm, ?_⟩
   rw [E1.finrank_eq, Module.finrank_prod, Module.finrank_zero_of_subsingleton (M := TotalComplexCohomology R1 n), add_zero,
     E4.finrank_eq, hrkTot]
@@ -1699,7 +1681,7 @@ theorem main
   let N : (pullback πX πY).Modules := (Scheme.Modules.pullback p1).obj F ⊗ (Scheme.Modules.pullback p2).obj G
   have hN : Scheme.Modules.IsInvertible N :=
     AlgebraicGeometry.Scheme.Modules.IsInvertible.tensor_monoidalV2 (hF.pullback p1) (hG.pullback p2)
-  haveI : IsSeparated π := inferInstance
+  have : IsSeparated π := inferInstance
 
   let 𝔄 := 𝔘.preimageFamily p1
   let 𝔅 := 𝔙.preimageFamily p2
@@ -1740,14 +1722,14 @@ theorem main
     intro p
     cases p with
     | zero =>
-      haveI : Module.Finite k (LinearMap.ker (CF.d 0)) := hfinF.1
+      have : Module.Finite k (LinearMap.ker (CF.d 0)) := hfinF.1
       exact inferInstance
     | succ i => exact hfinF.2 i
   have hCG : ∀ q, Module.Finite k (CG.H q) := by
     intro q
     cases q with
     | zero =>
-      haveI : Module.Finite k (LinearMap.ker (CG.d 0)) := hfinG.1
+      have : Module.Finite k (LinearMap.ker (CG.d 0)) := hfinG.1
       exact inferInstance
     | succ i => exact hfinG.2 i
 

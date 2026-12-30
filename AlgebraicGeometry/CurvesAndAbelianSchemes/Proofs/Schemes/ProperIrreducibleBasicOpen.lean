@@ -14,7 +14,7 @@ theorem isIntegral_subscheme_vanishingIdeal {X : Scheme.{u}} (Z : Set X) (hZ : I
     IsIntegral (Scheme.IdealSheafData.vanishingIdeal ⟨Z, hZ⟩).subscheme := by
   set I := Scheme.IdealSheafData.vanishingIdeal (X := X) ⟨Z, hZ⟩ with hI
 
-  haveI : IrreducibleSpace I.subscheme := by
+  have : IrreducibleSpace I.subscheme := by
     have h : IsIrreducible ((I.support : TopologicalSpace.Closeds X) : Set X) := by
       rw [hI, Scheme.IdealSheafData.coe_support_vanishingIdeal]; exact hZ'
     exact Subtype.irreducibleSpace h
@@ -22,10 +22,10 @@ theorem isIntegral_subscheme_vanishingIdeal {X : Scheme.{u}} (Z : Set X) (hZ : I
   have hred : ∀ U : X.affineOpens, _root_.IsReduced (Γ(X, U.1) ⧸ I.ideal U) := fun U => by
     rw [← Ideal.isRadical_iff_quotient_reduced, hI, Scheme.IdealSheafData.vanishingIdeal_ideal]
     exact PrimeSpectrum.isRadical_vanishingIdeal _
-  haveI : ∀ U, IsReduced (I.subschemeCover.openCover.X U) := fun U => by
-    haveI := hred U
+  have : ∀ U, IsReduced (I.subschemeCover.openCover.X U) := fun U => by
+    have := hred U
     exact inferInstanceAs (IsReduced (Spec (.of (Γ(X, U.1) ⧸ I.ideal U))))
-  haveI : IsReduced I.subscheme := IsReduced.of_openCover (X := I.subscheme) I.subschemeCover.openCover
+  have : IsReduced I.subscheme := IsReduced.of_openCover (X := I.subscheme) I.subschemeCover.openCover
   exact isIntegral_of_irreducibleSpace_of_isReduced _
 
 theorem _root_.FermatProofs.S_AlgebraicGeometry_Scheme_subset_basicOpen_or_disjoint_of_isProper_of_isIrreducible.solution
@@ -33,14 +33,13 @@ theorem _root_.FermatProofs.S_AlgebraicGeometry_Scheme_subset_basicOpen_or_disjo
     (Z : Set X) (hZ : IsClosed Z) (hZ' : IsIrreducible Z) (U : X.Opens) (hZU : Z ⊆ U) (g : Γ(X, U)) :
     Z ⊆ X.basicOpen g ∨ Disjoint Z (X.basicOpen g) := by
   set I := Scheme.IdealSheafData.vanishingIdeal (X := X) ⟨Z, hZ⟩ with hI
-  haveI : IsIntegral I.subscheme := isIntegral_subscheme_vanishingIdeal Z hZ hZ'
+  have : IsIntegral I.subscheme := isIntegral_subscheme_vanishingIdeal Z hZ hZ'
 
   have hrange : Set.range I.subschemeι.base = Z := by
-    change Set.range I.subschemeι = Z
     rw [Scheme.IdealSheafData.range_subschemeι, hI, Scheme.IdealSheafData.coe_support_vanishingIdeal]
     rfl
 
-  haveI : UniversallyClosed (I.subschemeι ≫ t) := inferInstance
+  have : UniversallyClosed (I.subschemeι ≫ t) := inferInstance
   have hF : IsField Γ(I.subscheme, ⊤) := isField_of_universallyClosed k (I.subschemeι ≫ t)
 
   have hpre : I.subschemeι ⁻¹ᵁ U = ⊤ := by
@@ -48,7 +47,7 @@ theorem _root_.FermatProofs.S_AlgebraicGeometry_Scheme_subset_basicOpen_or_disjo
     show I.subschemeι.base z ∈ U
     exact hZU (hrange ▸ Set.mem_range_self z)
   have hF' : IsField Γ(I.subscheme, I.subschemeι ⁻¹ᵁ U) := by rw [hpre]; exact hF
-  letI := hF'.toField
+  let := hF'.toField
 
   have key : I.subschemeι ⁻¹ᵁ X.basicOpen g = I.subscheme.basicOpen (I.subschemeι.app U g) :=
     Scheme.preimage_basicOpen I.subschemeι g

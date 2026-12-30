@@ -38,7 +38,7 @@ theorem isIso_of_isIso_of_isPullback_of_flat_of_surjective
     exact sqA.flip
   have hQ : (@Surjective ⊓ @Flat ⊓ @QuasiCompact : MorphismProperty Scheme.{u}) gB :=
     MorphismProperty.of_isPullback sqB.flip ⟨⟨inferInstance, inferInstance⟩, inferInstance⟩
-  haveI := hiso
+  have := hiso
   exact (MorphismProperty.isomorphisms Scheme.{u}).of_isPullback_of_descendsAlong sq hQ
     (MorphismProperty.isomorphisms.infer_property φ')
 
@@ -134,7 +134,7 @@ theorem solution
     obtain ⟨ψ, hψ, hψ₁, hψ₂⟩ : ∃ ψ : pullback p U.ι ⟶ pullback q U.ι, IsIso ψ ∧
         ψ ≫ pullback.fst q U.ι = pullback.fst p U.ι ≫ h ∧ ψ ≫ pullback.snd q U.ι = pullback.snd p U.ι :=
       ⟨_, hUiso, by rw [pullback.map, pullback.lift_fst], by rw [pullback.map, pullback.lift_snd, Category.comp_id]⟩
-    haveI := hψ
+    have := hψ
     refine isIso_of_isIso_of_isPullback t' (pullback.snd p U.ι) (pullback.snd q U.ι) ψ hψ₂ pZ qX φ hφ₁ _ _ sqZ sqX ?_
     apply pullback.hom_ext
     · rw [Category.assoc, pullback.lift_fst, hφ₂, Category.assoc, hψ₁, ← Category.assoc, pullback.lift_fst]
@@ -143,7 +143,7 @@ theorem solution
     intro hiso
     rintro _ ⟨y', rfl⟩
     rw [hU]
-    haveI := hiso
+    have := hiso
     exact (isIso_fibre_iff_isIso_fibre_of_isPullback_of_isPullback p q h w pZ qX φ hφ₁ t eZ eX hZ hX hφ₂ y').mp
       inferInstance
 end S_AlgebraicGeometry_range_subset_iff_isIso_of_isPullback_of_forall_mem_iff_isIso_fibre

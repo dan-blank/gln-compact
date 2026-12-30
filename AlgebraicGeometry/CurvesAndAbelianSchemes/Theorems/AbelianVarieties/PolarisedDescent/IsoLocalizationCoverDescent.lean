@@ -1,7 +1,3 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisedAbelianScheme
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PolarisedAbelianScheme.ExistsPullback
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PolarisedAbelianScheme.PullbackMapUnique
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Descent.FaithfullyFlatMorphismDescent
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Descent.FaithfullyFlatAffinePoints
@@ -46,7 +42,7 @@ theorem solution
     change Spec.map _ ≫ Spec.map _ = Spec.map _
     rw [← Spec.map_comp, ← CommRingCat.ofHom_comp]
     exact congrArg (fun φ => Spec.map (CommRingCat.ofHom φ)) (RingHom.ext fun x => rfl)
-  haveI : IsOpenImmersion ℓ := inferInstance
+  have : IsOpenImmersion ℓ := inferInstance
 
   obtain ⟨s', hs'⟩ : s ∈ Set.range ℓ.base := by
     change s ∈ Set.range (PrimeSpectrum.comap (algebraMap S Sᵢ))
@@ -379,7 +375,7 @@ def pushAlong {T : Scheme.{0}} (t' : T ⟶ Spec (CommRingCat.of R')) (P : Scheme
 include hmul in
 theorem one_g {T : Scheme.{0}} (t' : T ⟶ Spec (CommRingCat.of R')) :
     (L'.one t').1 ≫ g = (L.one (t' ≫ ι)).1 := by
-  letI := L.pointGroup (t' ≫ ι)
+  let := L.pointGroup (t' ≫ ι)
   let x : SchemeHomOver (t' ≫ ι) f := pushAlong ι g hg t' (L'.one t')
   have h := hmul t' (L'.one t') (L'.one t')
   rw [L'.one_mul] at h
@@ -467,7 +463,6 @@ theorem includeLeftRingHom_comp_algebraMap :
   have h2 := (Algebra.TensorProduct.includeRight : S' →ₐ[S] S' ⊗[S] S').commutes r
   first
     | exact h1.trans h2.symm
-    | (simp only [RingHom.coe_comp, Function.comp_apply]; exact h1.trans h2.symm)
     | simp [Algebra.TensorProduct.includeLeftRingHom_apply, Algebra.TensorProduct.includeRight_apply,
         Algebra.TensorProduct.algebraMap_apply, Algebra.algebraMap_eq_smul_one, TensorProduct.smul_tmul,
         Algebra.TensorProduct.one_def]

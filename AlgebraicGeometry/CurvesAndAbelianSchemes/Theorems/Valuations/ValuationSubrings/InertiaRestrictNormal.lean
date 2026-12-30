@@ -1,5 +1,4 @@
 import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.Valuations.InertiaRestriction
 
 theorem ValuationSubring.exists_inertiaSubgroup_restrictNormal_eq

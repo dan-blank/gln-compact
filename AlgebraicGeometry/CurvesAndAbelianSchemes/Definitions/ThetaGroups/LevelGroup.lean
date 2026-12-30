@@ -24,7 +24,7 @@ noncomputable def iota (i : Fin g) : ZMod (δ i) →+ ZMod (2 * d) :=
 
 theorem iota_natCast (i : Fin g) (hdiv : δ i ∣ 2 * d) (x : ℕ) :
     iota δ d i (x : ZMod (δ i)) = ((2 * d / δ i : ℕ) : ZMod (2 * d)) * (x : ZMod (2 * d)) := by
-  rw [iota, dif_pos hdiv]
+  rw [iota, dite_eq_left hdiv]
   have hx : ((x : ℤ) : ZMod (δ i)) = (x : ZMod (δ i)) := Int.cast_natCast x
   rw [← hx, ZMod.lift_coe]
   change ((2 * d / δ i : ℕ) : ZMod (2 * d)) * ((x : ℤ) : ZMod (2 * d)) = _
@@ -255,13 +255,13 @@ def inter (γ : MulAut (Heis δ d)) : Matrix (Fin n) (Fin n) B := by
 theorem isIntertwiner_inter (γ : MulAut (Heis δ d)) (hU : ∃ U : Matrix (Fin n) (Fin n) B, IsIntertwiner δ d B ω e γ U) :
     IsIntertwiner δ d B ω e γ (inter δ d B ω e γ) := by
   classical
-  rw [inter, dif_pos hU]
+  rw [inter, dite_eq_left hU]
   exact hU.choose_spec
 
 theorem inter_of_not_exists (γ : MulAut (Heis δ d)) (hU : ¬ ∃ U : Matrix (Fin n) (Fin n) B, IsIntertwiner δ d B ω e γ U) :
     inter δ d B ω e γ = 1 := by
   classical
-  rw [inter, dif_neg hU]
+  rw [inter, dite_eq_right hU]
 
 end Matrices
 

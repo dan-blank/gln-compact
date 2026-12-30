@@ -26,11 +26,11 @@ theorem finrank_eq_mul_of_rankAtStalk_eq (K B C : Type u) [Field K] [CommRing B]
   · have : Subsingleton C := Module.subsingleton B C
     simp [Module.finrank_zero_of_subsingleton]
 
-  haveI : IsArtinianRing B := IsArtinianRing.of_finite K B
+  have : IsArtinianRing B := IsArtinianRing.of_finite K B
   have hfree : Module.Free B C := by
     refine Module.free_of_flat_of_finrank_eq (R := B) (M := C) m fun P => ?_
-    haveI := P.2
-    letI := Ideal.Quotient.field P.1
+    have := P.2
+    let := Ideal.Quotient.field P.1
 
     have e := (TensorProduct.AlgebraTensorModule.cancelBaseChange B (B ⧸ P.1) P.1.ResidueField
       P.1.ResidueField C)
@@ -60,13 +60,13 @@ theorem finrank_comp_SpecMap {K : Type u} [Field K] {B C : CommRingCat.{u}} (ψ 
     Scheme.Hom.finrank_SpecMap_eq_finrank hψ₁ hψ₂]
   simp_rw [Scheme.Hom.finrank_SpecMap_eq_finrank hφ₁ hφ₂] at hf
 
-  letI : Algebra K B := ψ.hom.toAlgebra
-  letI : Algebra B C := φ.hom.toAlgebra
-  letI : Algebra K C := (ψ ≫ φ).hom.toAlgebra
-  haveI : IsScalarTower K B C := IsScalarTower.of_algebraMap_eq fun x => rfl
-  haveI : Module.Finite K B := hψ₁
-  haveI : Module.Finite B C := hφ₁
-  haveI : Module.Flat B C := hφ₂
+  let : Algebra K B := ψ.hom.toAlgebra
+  let : Algebra B C := φ.hom.toAlgebra
+  let : Algebra K C := (ψ ≫ φ).hom.toAlgebra
+  have : IsScalarTower K B C := IsScalarTower.of_algebraMap_eq fun x => rfl
+  have : Module.Finite K B := hψ₁
+  have : Module.Finite B C := hφ₁
+  have : Module.Flat B C := hφ₂
   change Module.rankAtStalk (R := K) C z = m * Module.rankAtStalk (R := K) B z
   have hf' : ∀ y : PrimeSpectrum B, Module.rankAtStalk (R := B) C y = m := hf
   rw [Module.rankAtStalk_eq_finrank_of_free, Module.rankAtStalk_eq_finrank_of_free]
@@ -84,8 +84,8 @@ theorem finrank_comp_of_field {X Y : Scheme.{u}} (K : Type u) [Field K] (f : X �
     (g : Y ⟶ Spec (CommRingCat.of K)) [IsFinite f] [Flat f] [IsFinite g] [Flat g]
     (m : ℕ) (hf : ∀ y, f.finrank y = m) (z : Spec (CommRingCat.of K)) :
     (f ≫ g).finrank z = m * g.finrank z := by
-  haveI : IsAffine Y := isAffine_of_isAffineHom g
-  haveI : IsAffine X := isAffine_of_isAffineHom f
+  have : IsAffine Y := isAffine_of_isAffineHom g
+  have : IsAffine X := isAffine_of_isAffineHom f
 
   let ψ : CommRingCat.of K ⟶ Γ(Y, ⊤) := Spec.preimage (Y.isoSpec.inv ≫ g)
   let φ : Γ(Y, ⊤) ⟶ Γ(X, ⊤) := Spec.preimage (X.isoSpec.inv ≫ f ≫ Y.isoSpec.hom)
@@ -93,14 +93,14 @@ theorem finrank_comp_of_field {X Y : Scheme.{u}} (K : Type u) [Field K] (f : X �
   have hφ : X.isoSpec.inv ≫ f ≫ Y.isoSpec.hom = Spec.map φ := by simp [φ]
   have hfg : f ≫ g = X.isoSpec.hom ≫ (Spec.map φ ≫ Spec.map ψ) := by
     rw [← hφ]; simp [hg]
-  haveI : IsFinite (Spec.map ψ) := by
+  have : IsFinite (Spec.map ψ) := by
     have : Spec.map ψ = Y.isoSpec.inv ≫ g := by simp [ψ]
     rw [this]; infer_instance
-  haveI : Flat (Spec.map ψ) := by
+  have : Flat (Spec.map ψ) := by
     have : Spec.map ψ = Y.isoSpec.inv ≫ g := by simp [ψ]
     rw [this]; infer_instance
-  haveI : IsFinite (Spec.map φ) := by rw [← hφ]; infer_instance
-  haveI : Flat (Spec.map φ) := by rw [← hφ]; infer_instance
+  have : IsFinite (Spec.map φ) := by rw [← hφ]; infer_instance
+  have : Flat (Spec.map φ) := by rw [← hφ]; infer_instance
   have hf' : ∀ y, (Spec.map φ).finrank y = m := by
     intro y
     rw [← hφ, Scheme.Hom.finrank_comp_left_of_isIso]

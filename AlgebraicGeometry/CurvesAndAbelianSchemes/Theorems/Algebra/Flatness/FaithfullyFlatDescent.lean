@@ -1,4 +1,3 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Algebra.DescentCofaces
 section
@@ -96,14 +95,14 @@ omit [Module.FaithfullyFlat R S] in
 theorem bijective_of_lTensor_bijective [Module.FaithfullyFlat R S] {N P : Type*} [AddCommMonoid N]
     [Module R N] [AddCommMonoid P] [Module R P] (f : N →ₗ[R] P)
     (h : Function.Bijective (f.lTensor S)) : Function.Bijective f := by
-  letI : AddCommGroup N := Module.addCommMonoidToAddCommGroup R
-  letI : AddCommGroup P := Module.addCommMonoidToAddCommGroup R
+  let : AddCommGroup N := Module.addCommMonoidToAddCommGroup R
+  let : AddCommGroup P := Module.addCommMonoidToAddCommGroup R
   exact (Module.FaithfullyFlat.lTensor_bijective_iff_bijective R S f).mp h
 
 theorem finitePresentation_of_faithfullyFlat [Module.FinitePresentation S (S ⊗[R] M)] :
     Module.FinitePresentation R M := by
   classical
-  haveI : Module.Finite R M := Module.Finite.of_finite_tensorProduct_of_faithfullyFlat S
+  have : Module.Finite R M := Module.Finite.of_finite_tensorProduct_of_faithfullyFlat S
   obtain ⟨n, f, hf⟩ := Module.Finite.exists_fin' R M
   refine Module.finitePresentation_of_surjective f hf ?_
   let F := TensorProduct.AlgebraTensorModule.lTensor S S f
@@ -117,25 +116,25 @@ theorem finitePresentation_of_faithfullyFlat [Module.FinitePresentation S (S ⊗
     rw [hFf]
     exact LinearMap.lTensor_surjective S hf
   have hK : (LinearMap.ker F).FG := Module.FinitePresentation.fg_ker F hF
-  haveI : Module.Finite S (LinearMap.ker F) := Module.Finite.iff_fg.mpr hK
-  haveI : Module.Finite S (S ⊗[R] LinearMap.ker f) :=
+  have : Module.Finite S (LinearMap.ker F) := Module.Finite.iff_fg.mpr hK
+  have : Module.Finite S (S ⊗[R] LinearMap.ker f) :=
     Module.Finite.equiv (LinearMap.tensorKerEquiv S S f).symm
-  haveI : Module.Finite R (LinearMap.ker f) :=
+  have : Module.Finite R (LinearMap.ker f) :=
     Module.Finite.of_finite_tensorProduct_of_faithfullyFlat S
   exact Module.Finite.iff_fg.mp inferInstance
 
 theorem projective_of_faithfullyFlat [Module.Finite S (S ⊗[R] M)]
     [Module.Projective S (S ⊗[R] M)] : Module.Projective R M := by
-  haveI : Module.FinitePresentation S (S ⊗[R] M) :=
+  have : Module.FinitePresentation S (S ⊗[R] M) :=
     Module.finitePresentation_of_projective S (S ⊗[R] M)
-  haveI : Module.FinitePresentation R M := finitePresentation_of_faithfullyFlat S
-  haveI : Module.Flat R M := Module.Flat.of_flat_tensorProduct R M S
+  have : Module.FinitePresentation R M := finitePresentation_of_faithfullyFlat S
+  have : Module.Flat R M := Module.Flat.of_flat_tensorProduct R M S
   exact Module.Flat.projective_of_finitePresentation
 
 theorem invertible_of_faithfullyFlat [Module.Invertible S (S ⊗[R] M)] :
     Module.Invertible R M := by
-  haveI : Module.Projective R M := projective_of_faithfullyFlat S
-  haveI : Module.Finite R M := Module.Finite.of_finite_tensorProduct_of_faithfullyFlat S
+  have : Module.Projective R M := projective_of_faithfullyFlat S
+  have : Module.Finite R M := Module.Finite.of_finite_tensorProduct_of_faithfullyFlat S
   have hθ := dualBC_bijective_of_projective (R := R) S M
   let θ : S ⊗[R] Module.Dual R M ≃ₗ[S] Module.Dual S (S ⊗[R] M) := LinearEquiv.ofBijective _ hθ
 
@@ -218,7 +217,7 @@ theorem inv_one_tmul_tmul (x : S) (m : M) :
       ((1 : T) ⊗ₜ[S] ((x ⊗ₜ[R] m : (ModuleCat.extendScalars f).obj M)) :
         (ModuleCat.extendScalars g).obj ((ModuleCat.extendScalars f).obj M)) =
       ((g x) ⊗ₜ[R] m : (ModuleCat.extendScalars (g.comp f)).obj M) := by
-  letI := f.toAlgebra; letI := g.toAlgebra; letI := (g.comp f).toAlgebra
+  let := f.toAlgebra; let := g.toAlgebra; let := (g.comp f).toAlgebra
   have hx : (x ⊗ₜ[R] m : (ModuleCat.extendScalars f).obj M) =
       x • ((1 : S) ⊗ₜ[R] m : (ModuleCat.extendScalars f).obj M) := by
     rw [ModuleCat.ExtendScalars.smul_tmul, mul_one]
@@ -253,7 +252,7 @@ theorem extendScalarsComp_hom_tmul (s : T) (m : M) :
     (ModuleCat.extendScalarsComp f g).hom.app M ((s ⊗ₜ[R] m : (ModuleCat.extendScalars (g.comp f)).obj M)) =
       s • ((1 : T) ⊗ₜ[S] ((1 : S) ⊗ₜ[R] m : (ModuleCat.extendScalars f).obj M) :
         (ModuleCat.extendScalars g).obj ((ModuleCat.extendScalars f).obj M)) := by
-  letI := f.toAlgebra; letI := g.toAlgebra; letI := (g.comp f).toAlgebra
+  let := f.toAlgebra; let := g.toAlgebra; let := (g.comp f).toAlgebra
   have hs : (s ⊗ₜ[R] m : (ModuleCat.extendScalars (g.comp f)).obj M) =
       s • ((1 : T) ⊗ₜ[R] m : (ModuleCat.extendScalars (g.comp f)).obj M) := by
     rw [ModuleCat.ExtendScalars.smul_tmul, mul_one]
@@ -407,7 +406,7 @@ theorem v₂_tmul (n : N) (b : B) :
     v₂ (A := A) N (n ⊗ₜ b) = (((b ⊗ₜ[A] (1 : B) : B ⊗[A] B) ⊗ₜ[B] n : X₂ A B ⊗[B] N)) := rfl
 
 theorem v₂_u₂ (e : X₂ A B ⊗[B] N) : v₂ (A := A) N (u₂ (A := A) N e) = e := by
-  letI : Algebra B (B ⊗[A] B) := (i₂ A B).hom.toAlgebra
+  let : Algebra B (B ⊗[A] B) := (i₂ A B).hom.toAlgebra
   induction e using TensorProduct.induction_on with
   | zero => simp
   | add x y hx hy => simp only [map_add, hx, hy]
@@ -528,7 +527,7 @@ theorem inv_one_tmul (c : R₂ A B ⟶ R₃ A B) (e : E₂ (A := A) N) :
     (ModuleCat.extendScalarsComp (i₂ A B).hom c.hom).inv.app (Nc N)
       ((1 : B ⊗[A] (B ⊗[A] B)) ⊗ₜ[B ⊗[A] B] e :
         (ModuleCat.extendScalars c.hom).obj (E₂ (A := A) N)) = push (A := A) N c e := by
-  letI := c.hom.toAlgebra
+  let := c.hom.toAlgebra
   induction e using TensorProduct.induction_on with
   | zero => rw [TensorProduct.tmul_zero, map_zero, map_zero]
   | add x y hx hy => rw [TensorProduct.tmul_add, map_add, map_add, hx, hy]
@@ -540,7 +539,7 @@ theorem T_one_tmul (c : R₂ A B ⟶ R₃ A B) (φ' : E₁ (A := A) N ⟶ E₂ (
     T (Nc N) c φ' ((1 : B ⊗[A] (B ⊗[A] B)) ⊗ₜ[B] n :
         (ModuleCat.extendScalars (i₁ A B ≫ c).hom).obj (Nc N)) =
       push (A := A) N c (φ' ((1 : B ⊗[A] B) ⊗ₜ[B] n : E₁ (A := A) N)) := by
-  letI := c.hom.toAlgebra
+  let := c.hom.toAlgebra
   change (ModuleCat.extendScalarsComp (i₂ A B).hom c.hom).inv.app (Nc N)
     ((ModuleCat.extendScalars c.hom).map φ'
       ((ModuleCat.extendScalarsComp (i₁ A B).hom c.hom).hom.app (Nc N) _)) = _
@@ -1116,11 +1115,11 @@ theorem solution
     intro x y h
     have := congrArg φ'.inv h
     simpa using this
-  haveI := isIso_θh N φ'.hom hφ hcocycle
+  have := isIso_θh N φ'.hom hφ hcocycle
   refine ⟨Msub N φ'.hom, mem_descentSubmodule_iff N φ'.hom, isBaseChange_descentSubmodule N φ'.hom hφ hcocycle,
     ⟨asIso (θh (B := B) N (Msub N φ'.hom)), fun b m => θh_tmul N (Msub N φ'.hom) b m,
       square N φ'.hom (Msub N φ'.hom) fun m hm => hm⟩, fun _ => ?_⟩
-  haveI : Module.Invertible B (B ⊗[A] (Msub N φ'.hom)) :=
+  have : Module.Invertible B (B ⊗[A] (Msub N φ'.hom)) :=
     Module.Invertible.congr (isBaseChange_descentSubmodule N φ'.hom hφ hcocycle).equiv.symm
   exact Module.Invertible.of_invertible_tensorProduct_of_faithfullyFlat (R := A) B (M := Msub N φ'.hom)
 end S_Module_FaithfullyFlat_exists_submodule_isBaseChange_of_cocycle

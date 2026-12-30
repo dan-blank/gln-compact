@@ -1,19 +1,6 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationPicZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationRosati
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackMonoidalBasic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.TensorMonoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.DualMonoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.PullbackDualMonoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.GroupObject
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.LocallyIsomorphicOnBase.Equivalence
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.LocallyIsomorphicOnBase.Tensor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.Polarisation.TheoremOfTheCube
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.MumfordBundle.SliceMultiplicativeCommRing
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.MumfordBundle.SliceAtIdentityTrivialCommRing
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationType
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
 section
 namespace FermatProofs.S_AlgebraicGeometry_Polarisation_nonempty_pullback_sliceAt_mumfordBundle_tensor_iso_of_commRing
 
@@ -96,7 +83,7 @@ theorem inv_natural {R₀ : Type} [CommRing R₀] {A : Scheme.{0}} {f : A ⟶ Sp
     (G : RelativeGroupLaw R₀ f) {T T' : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of R₀)) (t' : T' ⟶ Spec (CommRingCat.of R₀))
     (ψ : T' ⟶ T) (hψ : ψ ≫ t = t') (x : SchemeHomOver t f) :
     GoodReductionJacobian.schemeHomOverComp ψ hψ (G.inv t x) = G.inv t' (GoodReductionJacobian.schemeHomOverComp ψ hψ x) := by
-  letI := G.pointGroup t'
+  let := G.pointGroup t'
   have h : GoodReductionJacobian.schemeHomOverComp ψ hψ (G.inv t x) * GoodReductionJacobian.schemeHomOverComp ψ hψ x = 1 := by
     show G.mul t' (GoodReductionJacobian.schemeHomOverComp ψ hψ (G.inv t x)) (GoodReductionJacobian.schemeHomOverComp ψ hψ x) = G.one t'
     rw [← G.mul_natural t t' ψ hψ, G.inv_mul_cancel, G.one_natural t t' ψ hψ]
@@ -160,7 +147,7 @@ theorem solution
     have h2 := MumfordSliceNegPullback.inv_natural L f (p₁ ≫ f) μ hμ (idPt f)
     rw [hμpt] at h2
 
-    letI := L.pointGroup (p₁ ≫ f)
+    let := L.pointGroup (p₁ ≫ f)
     have hgrp : L.inv (p₁ ≫ f) (L.mul (p₁ ≫ f) P₁ P₂) = L.mul (p₁ ≫ f) (L.inv _ P₁) (L.inv _ P₂) := by
       show (P₁ * P₂)⁻¹ = P₁⁻¹ * P₂⁻¹
       rw [mul_inv_rev]
@@ -284,8 +271,8 @@ theorem comp_addMor {T : Scheme.{0}} {t' : T ⟶ Spec (CommRingCat.of S)} (ψ : 
 theorem inv_comp {T T' : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S)) (t' : T' ⟶ Spec (CommRingCat.of S))
     (ψ : T' ⟶ T) (hψ : ψ ≫ t = t') (x : SchemeHomOver t f) :
     schemeHomOverComp ψ hψ (L.inv t x) = L.inv t' (schemeHomOverComp ψ hψ x) := by
-  letI := L.pointGroup t
-  letI := L.pointGroup t'
+  let := L.pointGroup t
+  let := L.pointGroup t'
   exact map_inv (MonoidHom.mk' (schemeHomOverComp ψ hψ) (L.mul_natural t t' ψ hψ)) x
 
 variable (𝓛 : A.Modules)
@@ -344,7 +331,7 @@ theorem main
     simpa using h.symm
 
   have hg_abc : L.mul tT (L.mul tT a b) c = b := by
-    letI := L.pointGroup tT
+    let := L.pointGroup tT
     show a * b * a⁻¹ = b
     rw [show a * b = b * a from hc tT a b]
     exact mul_inv_cancel_right b a
@@ -386,8 +373,8 @@ theorem main
   have εb : Lb ⊗ Db ≅ 𝟙_ _ := pairIso 𝓛 _ e𝓛
   have εc : Lc ⊗ Dc ≅ 𝟙_ _ := pairIso 𝓛 _ e𝓛
 
-  letI : GrpObj (Over.mk f) := L.grpObjOverMk
-  haveI : IsCommMonObj (Over.mk f) := L.isCommMonObj_grpObjOverMk_iff_mul_comm.mpr (fun t x y => hc t x y)
+  let : GrpObj (Over.mk f) := L.grpObjOverMk
+  have : IsCommMonObj (Over.mk f) := L.isCommMonObj_grpObjOverMk_iff_mul_comm.mpr (fun t x y => hc t x y)
   let a' : Over.mk tT ⟶ Over.mk f := schemeHomOverToOverHom a
   let b' : Over.mk tT ⟶ Over.mk f := schemeHomOverToOverHom b
   let c' : Over.mk tT ⟶ Over.mk f := schemeHomOverToOverHom c

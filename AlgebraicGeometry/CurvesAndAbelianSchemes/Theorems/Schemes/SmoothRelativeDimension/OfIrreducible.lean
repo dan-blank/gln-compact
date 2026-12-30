@@ -56,8 +56,8 @@ theorem solution (n : ℕ) {X Y : Scheme.{u}} (f : X ⟶ Y) [IrreducibleSpace X]
   obtain ⟨a, haV, hwa⟩ := hV₁.exists_basicOpen_le ⟨w, hwV⟩ hwV₁
   have hV₂ : IsAffineOpen (X.basicOpen a) := hV₁.basicOpen a
   have e₂ : X.basicOpen a ≤ f ⁻¹ᵁ U₁ := (X.basicOpen_le a).trans e₁
-  haveI : Nonempty ↥(X.basicOpen a) := ⟨⟨w, hwa⟩⟩
-  haveI := hV₁.isLocalization_basicOpen a
+  have : Nonempty ↥(X.basicOpen a) := ⟨⟨w, hwa⟩⟩
+  have := hV₁.isLocalization_basicOpen a
 
   have hm₂ : (f.appLE U₁ (X.basicOpen a) e₂).hom.IsStandardSmoothOfRelativeDimension (0 + m) := by
     have heq : (f.appLE U₁ (X.basicOpen a) e₂).hom =
@@ -80,13 +80,13 @@ theorem solution (n : ℕ) {X Y : Scheme.{u}} (f : X ⟶ Y) [IrreducibleSpace X]
         f.appLE U₁ (X.basicOpen a) e₂ ≫ V.ι.app (X.basicOpen a) := by
       rw [Scheme.Hom.app_eq_appLE, Scheme.Hom.appLE_comp_appLE]
     rw [key] at HL
-    haveI := V.ι.isIso_app (X.basicOpen a) hle
+    have := V.ι.isIso_app (X.basicOpen a) hle
     exact (RingHom.RespectsIso.cancel_right_isIso (RingHom.locally_respectsIso
       RingHom.isStandardSmoothOfRelativeDimension_respectsIso) _ _).mp HL
 
   obtain ⟨s, hs, hQ⟩ := hn₂
   obtain ⟨t, hts, ht⟩ := exists_not_isNilpotent hs
-  haveI := nontrivial_localization_away ht
+  have := nontrivial_localization_away ht
   have hψn := hQ t hts
   have hψm := (RingHom.IsStandardSmoothOfRelativeDimension.algebraMap_isLocalizationAway
     (Rᵣ := Localization.Away t) t).comp hm₂

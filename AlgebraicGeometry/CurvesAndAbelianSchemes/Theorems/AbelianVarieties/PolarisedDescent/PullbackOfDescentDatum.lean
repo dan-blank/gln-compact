@@ -1,21 +1,14 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Descent.Separated
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
 import Mathlib.AlgebraicGeometry.Morphisms.FlatDescent
 import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 import Mathlib.RingTheory.Etale.Descent
 import Mathlib.RingTheory.Smooth.StandardSmoothCotangent
 import Mathlib.RingTheory.Localization.BaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisedAbelianScheme
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Flatness.GeometricPointLift
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Descent.FaithfullyFlatAffinePoints
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GroupLawDescent.JacobianFaithfullyFlatDescent
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.RelativeGroupLaw.JacobianKrullRelativeDimensionOfFibreDimension
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmoothRelativeDimension.KrullFibreDimension
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.FibreSections.FieldExtension
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.FibreSections.BaseChange
 section
 namespace FermatProofs.S_AlgebraicGeometry_LocallyOfFiniteType_descendsAlong_surjective_inf_flat_inf_quasiCompact
 
@@ -95,16 +88,16 @@ theorem solution
     intro x
     obtain ⟨y, hy⟩ := PrimeSpectrum.comap_surjective_of_faithfullyFlat (A := S) (B := S') x
     exact ⟨y, hy⟩
-  haveI hsurj : Surjective ι := ⟨hsurjfun⟩
-  haveI hflat : Flat ι := by
+  have hsurj : Surjective ι := ⟨hsurjfun⟩
+  have hflat : Flat ι := by
     rw [hι, HasRingHomProperty.Spec_iff (P := @Flat)]
     change (algebraMap S S').Flat
     rw [RingHom.flat_algebraMap_iff]
     infer_instance
   have hQ : (@Surjective ⊓ @Flat ⊓ @QuasiCompact : MorphismProperty Scheme.{u}) ι := ⟨⟨hsurj, hflat⟩, inferInstance⟩
-  haveI := AlgebraicGeometry.IsProper.descendsAlong_surjective_inf_flat_inf_quasiCompact.{u}
-  haveI : Smooth f' := hA'.smooth
-  haveI : IsProper f' := hA'.proper
+  have := AlgebraicGeometry.IsProper.descendsAlong_surjective_inf_flat_inf_quasiCompact.{u}
+  have : Smooth f' := hA'.smooth
+  have : IsProper f' := hA'.proper
   refine ⟨?_, ?_, ?_, ⟨L⟩⟩
   · exact MorphismProperty.of_isPullback_of_descendsAlong (P := @Smooth) (Q := @Surjective ⊓ @Flat ⊓ @QuasiCompact)
       hc.flip hQ hA'.smooth
@@ -194,31 +187,31 @@ theorem dsrd_key (n : ℕ) {R S T : Type u} [CommRing R] [CommRing S] [CommRing 
     (hST : Locally (IsStandardSmoothOfRelativeDimension n) (algebraMap S (S ⊗[R] T))) :
     Algebra.IsStandardSmoothOfRelativeDimension n R T := by
   obtain ⟨ι, σ, _, _, ⟨P⟩⟩ := ‹Algebra.IsStandardSmooth R T›
-  haveI hmT : Algebra.IsStandardSmoothOfRelativeDimension P.dimension R T :=
+  have hmT : Algebra.IsStandardSmoothOfRelativeDimension P.dimension R T :=
     P.isStandardSmoothOfRelativeDimension rfl
 
   rw [Algebra.IsStandardSmoothOfRelativeDimension.iff_of_isStandardSmooth,
     Algebra.IsStandardSmoothOfRelativeDimension.rank_kaehlerDifferential P.dimension]
 
-  haveI : Nontrivial (S ⊗[R] T) := inferInstance
-  haveI hmA : Algebra.IsStandardSmoothOfRelativeDimension P.dimension S (S ⊗[R] T) := inferInstance
+  have : Nontrivial (S ⊗[R] T) := inferInstance
+  have hmA : Algebra.IsStandardSmoothOfRelativeDimension P.dimension S (S ⊗[R] T) := inferInstance
 
   obtain ⟨s, hs1, hs⟩ := hST
   obtain ⟨h, hh, hnil⟩ := exists_mem_not_isNilpotent hs1
-  haveI : Nontrivial (Localization.Away h) := nontrivial_localizationAway hnil
+  have : Nontrivial (Localization.Away h) := nontrivial_localizationAway hnil
 
   have hn : Algebra.IsStandardSmoothOfRelativeDimension n S (Localization.Away h) := by
     have := hs h hh
     rwa [← IsScalarTower.algebraMap_eq, isStandardSmoothOfRelativeDimension_algebraMap] at this
 
   have hm : Algebra.IsStandardSmoothOfRelativeDimension (0 + P.dimension) S (Localization.Away h) := by
-    haveI : Algebra.IsStandardSmoothOfRelativeDimension 0 (S ⊗[R] T) (Localization.Away h) :=
+    have : Algebra.IsStandardSmoothOfRelativeDimension 0 (S ⊗[R] T) (Localization.Away h) :=
       Algebra.IsStandardSmoothOfRelativeDimension.localization_away h
     exact Algebra.IsStandardSmoothOfRelativeDimension.trans (P.dimension) 0 S (S ⊗[R] T)
       (Localization.Away h)
 
-  haveI : Algebra.IsStandardSmooth S (Localization.Away h) := by
-    haveI := hn
+  have : Algebra.IsStandardSmooth S (Localization.Away h) := by
+    have := hn
     exact Algebra.IsStandardSmoothOfRelativeDimension.isStandardSmooth n
   have h1 := (Algebra.IsStandardSmoothOfRelativeDimension.iff_of_isStandardSmooth n).mp hn
   have h2 := (Algebra.IsStandardSmoothOfRelativeDimension.iff_of_isStandardSmooth
@@ -231,13 +224,13 @@ theorem locally_baseChange_localizationAway (n : ℕ) {R S T : Type u} [CommRing
     (hST : Locally (IsStandardSmoothOfRelativeDimension n) (algebraMap S (S ⊗[R] T))) :
     Locally (IsStandardSmoothOfRelativeDimension n)
       (algebraMap S (S ⊗[R] Localization.Away g)) := by
-  letI alg : Algebra (S ⊗[R] T) (S ⊗[R] Localization.Away g) :=
+  let alg : Algebra (S ⊗[R] T) (S ⊗[R] Localization.Away g) :=
     (Algebra.TensorProduct.map (AlgHom.id S S)
       (IsScalarTower.toAlgHom R T (Localization.Away g))).toRingHom.toAlgebra
   have halg : algebraMap (S ⊗[R] T) (S ⊗[R] Localization.Away g) =
       (Algebra.TensorProduct.map (AlgHom.id S S)
         (IsScalarTower.toAlgHom R T (Localization.Away g))).toRingHom := rfl
-  haveI : IsScalarTower S (S ⊗[R] T) (S ⊗[R] Localization.Away g) :=
+  have : IsScalarTower S (S ⊗[R] T) (S ⊗[R] Localization.Away g) :=
     IsScalarTower.of_algebraMap_eq fun x => by
       show algebraMap S (S ⊗[R] Localization.Away g) x =
         (Algebra.TensorProduct.map (AlgHom.id S S)
@@ -251,7 +244,7 @@ theorem locally_baseChange_localizationAway (n : ℕ) {R S T : Type u} [CommRing
   have hloc := IsLocalization.tensorProduct_tensorProduct_right R S (Submonoid.powers g)
     (Localization.Away g) H
   rw [Submonoid.map_powers] at hloc
-  haveI : IsLocalization.Away ((Algebra.TensorProduct.includeRight (R := R) (A := S)) g)
+  have : IsLocalization.Away ((Algebra.TensorProduct.includeRight (R := R) (A := S)) g)
       (S ⊗[R] Localization.Away g) := hloc
   have key := locally_stableUnderCompositionWithLocalizationAwayTarget
     (isStandardSmoothOfRelativeDimension_stableUnderCompositionWithLocalizationAway (n := n)).2
@@ -263,13 +256,13 @@ theorem locally_isStandardSmoothOfRelativeDimension_codescendsAlong (n : ℕ) :
     CodescendsAlong (Locally (IsStandardSmoothOfRelativeDimension n)) FaithfullyFlat := by
   refine CodescendsAlong.mk _ (locally_respectsIso isStandardSmoothOfRelativeDimension_respectsIso)
     fun R S T _ _ _ _ _ hS hST => ?_
-  haveI : Module.FaithfullyFlat R S := (faithfullyFlat_algebraMap_iff).mp hS
+  have : Module.FaithfullyFlat R S := (faithfullyFlat_algebraMap_iff).mp hS
 
   have hsmST : (algebraMap S (S ⊗[R] T)).Smooth :=
     smooth_iff_locally_isStandardSmooth.mpr
       (locally_of_locally
         (fun {_ _} _ _ {f} hf => IsStandardSmoothOfRelativeDimension.isStandardSmooth n f hf) hST)
-  haveI : Algebra.Smooth R T :=
+  have : Algebra.Smooth R T :=
     smooth_algebraMap.mp
       (CodescendsAlong.algebraMap_tensorProduct (hPQ := Smooth.codescendsAlong_faithfullyFlat)
         (h := hS) (H := hsmST))
@@ -284,8 +277,8 @@ theorem locally_isStandardSmoothOfRelativeDimension_codescendsAlong (n : ℕ) :
     exact hg ⟨m, hm.isPrime⟩ (hle (Ideal.subset_span ⟨⟨m, hm.isPrime⟩, rfl⟩))
   ·
     rw [← IsScalarTower.algebraMap_eq, isStandardSmoothOfRelativeDimension_algebraMap]
-    haveI := hgsm q
-    haveI : Nontrivial (Localization.Away (g q)) := by
+    have := hgsm q
+    have : Nontrivial (Localization.Away (g q)) := by
       refine nontrivial_localizationAway fun ⟨k, hk⟩ => hg q ?_
       exact q.isPrime.mem_of_pow_mem k (hk ▸ q.asIdeal.zero_mem)
     exact dsrd_key n (locally_baseChange_localizationAway n (g q) hST)
@@ -299,7 +292,7 @@ p2m_open "AlgebraicGeometry"
 theorem smoothOfRelativeDimension_descendsAlong (n : ℕ) :
     DescendsAlong (@SmoothOfRelativeDimension n : MorphismProperty Scheme.{u})
       (@Surjective ⊓ @Flat ⊓ @QuasiCompact) := by
-  haveI : MorphismProperty.IsStableUnderBaseChange (@SmoothOfRelativeDimension n) :=
+  have : MorphismProperty.IsStableUnderBaseChange (@SmoothOfRelativeDimension n) :=
     smoothOfRelativeDimension_isStableUnderBaseChange n
   refine HasRingHomProperty.descendsAlong (P := @SmoothOfRelativeDimension n)
     (P' := @Surjective ⊓ @Flat)
@@ -361,7 +354,7 @@ variable {R₁ R₂ : Type u} [CommRing R₁] [CommRing R₂] {A₁ A₂ T₁ T�
 include hmul
 
 lemma map_one : φ (L₁.one t₁) = L₂.one t₂ := by
-  letI := L₂.pointGroup t₂
+  let := L₂.pointGroup t₂
   have h : φ (L₁.one t₁) * φ (L₁.one t₁) = φ (L₁.one t₁) := by
     change L₂.mul t₂ _ _ = _
     rw [← hmul, L₁.one_mul]
@@ -376,8 +369,8 @@ lemma map_nsmul (n : ℕ) (x : SchemeHomOver t₁ f₁) : φ (L₁.nsmul t₁ n 
 
 lemma map_finComb {m : ℕ} (x : Fin m → SchemeHomOver t₁ f₁) (e : Fin m → ℕ) :
     φ (L₁.finComb t₁ x e) = L₂.finComb t₂ (fun i => φ (x i)) e := by
-  letI i₁ := L₁.pointGroup t₁
-  letI i₂ := L₂.pointGroup t₂
+  let i₁ := L₁.pointGroup t₁
+  let i₂ := L₂.pointGroup t₂
   let Φ : SchemeHomOver t₁ f₁ →* SchemeHomOver t₂ f₂ := MonoidHom.mk' φ hmul
   change Φ (List.ofFn fun i => x i ^ e i).prod = (List.ofFn fun i => φ (x i) ^ e i).prod
   rw [map_list_prod, List.map_ofFn]
@@ -440,8 +433,8 @@ theorem solution
       exact congrArg (fun r : S →+* K => Spec.map (CommRingCat.ofHom r)) hsK.symm
     ·
       intro q₁ q₂ h
-      letI : Algebra k K := j.toAlgebra
-      haveI : Module.FaithfullyFlat k K := inferInstance
+      let : Algebra k K := j.toAlgebra
+      have : Module.FaithfullyFlat k K := inferInstance
       have hcof : Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeLeftRingHom : K →+* K ⊗[k] K)) ≫
             Spec.map (CommRingCat.ofHom j) =
           Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeRight : K →ₐ[k] K ⊗[k] K).toRingHom) ≫
@@ -613,7 +606,7 @@ lemma one_comp (c : A' ⟶ X) (hc : CategoryTheory.IsPullback c f' f (Spec.map (
           ⟨y.1 ≫ c, by rw [Category.assoc, hc.w, ← Category.assoc, y.2]⟩).1)
     {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of S')) :
     (L'.one t').1 ≫ c = (L.one (t' ≫ Spec.map (CommRingCat.ofHom (algebraMap S S')))).1 := by
-  letI := L.pointGroup (t' ≫ Spec.map (CommRingCat.ofHom (algebraMap S S')))
+  let := L.pointGroup (t' ≫ Spec.map (CommRingCat.ofHom (algebraMap S S')))
   let e : SchemeHomOver (t' ≫ Spec.map (CommRingCat.ofHom (algebraMap S S'))) f :=
     ⟨(L'.one t').1 ≫ c, by rw [Category.assoc, hc.w, ← Category.assoc, (L'.one t').2]⟩
   have h : e * e = e := by
@@ -683,8 +676,8 @@ theorem solution
     intro x
     obtain ⟨y, hy⟩ := PrimeSpectrum.comap_surjective_of_faithfullyFlat (A := S) (B := S') x
     exact ⟨y, hy⟩
-  haveI hsurj : Surjective ι := ⟨hsurjfun⟩
-  haveI hflat : Flat ι := by
+  have hsurj : Surjective ι := ⟨hsurjfun⟩
+  have hflat : Flat ι := by
     rw [hι, HasRingHomProperty.Spec_iff (P := @Flat)]
     change (algebraMap S S').Flat
     rw [RingHom.flat_algebraMap_iff]
@@ -707,10 +700,10 @@ theorem solution
   have hbundle : AbelianSchemePropertyBundle S f :=
     GoodReductionJacobian.AbelianSchemePropertyBundle.of_isPullback_of_faithfullyFlat S' c hc u'.bundle LX
 
-  haveI : Smooth u'.f := u'.bundle.smooth
+  have : Smooth u'.f := u'.bundle.smooth
   have hrel' : SmoothOfRelativeDimension g u'.f :=
     GoodReductionJacobian.RelativeGroupLaw.smoothOfRelativeDimension_of_forall_topologicalKrullDim_eq u'.L g u'.dim_fibre
-  haveI := AlgebraicGeometry.SmoothOfRelativeDimension.descendsAlong_surjective_inf_flat_inf_quasiCompact.{0} g
+  have := AlgebraicGeometry.SmoothOfRelativeDimension.descendsAlong_surjective_inf_flat_inf_quasiCompact.{0} g
   have hrel : SmoothOfRelativeDimension g f :=
     MorphismProperty.of_isPullback_of_descendsAlong (P := @SmoothOfRelativeDimension g)
       (Q := @Surjective ⊓ @Flat ⊓ @QuasiCompact) hc.flip hQ hrel'
@@ -763,7 +756,7 @@ theorem solution
     GoodReductionJacobian.RelativeGroupLaw.level_indep_and_span_of_isPullback_of_faithfullyFlat
       S' LX u'.L c hc hcmul n P u'.P hPc u'.P_indep u'.P_span
 
-  haveI : IsProper f := hbundle.proper
+  have : IsProper f := hbundle.proper
   have polarization_condition : ∀ (k : Type) [Field k] [IsAlgClosed k] (sk : S →+* k), Scheme.Modules.geomFibreH0Finrank f L k sk = d := by
     intro k _ _ sk
     obtain ⟨K, _, _, j, sK, hsK⟩ := Module.FaithfullyFlat.exists_ringHom_isAlgClosed_comp_algebraMap_eq S' k sk

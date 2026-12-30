@@ -32,7 +32,7 @@ theorem solution
     (m : ∀ i, Mi i) (hm : ∀ i j, ρ i j (m i) = ρ' i j (m j)) :
     ∃! x : M, ∀ i, fi i x = m i := by
   classical
-  letI : Fintype ι := Fintype.ofFinite ι
+  let : Fintype ι := Fintype.ofFinite ι
 
   have huniq : ∀ x : M, (∀ i, fi i x = 0) → x = 0 := by
     intro x hx

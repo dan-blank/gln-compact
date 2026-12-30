@@ -1,4 +1,3 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.TwistingSheaf
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Hom
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
@@ -34,7 +33,7 @@ theorem basicOpen_restrictFun {V W : X.Opens} (h : V ≤ W) (f : Γ(X, W)) :
 
 theorem exists_pow_mul_eq_zero {V : X.Opens} (hV : IsAffineOpen V) (s x : Γ(X, V))
     (hx : restrictFun (X.basicOpen_le s) x = 0) : ∃ n : ℕ, s ^ n * x = 0 := by
-  haveI := hV.isLocalization_basicOpen s
+  have := hV.isLocalization_basicOpen s
   have h0 : algebraMap Γ(X, V) Γ(X, X.basicOpen s) x = 0 := hx
   obtain ⟨⟨_, n, rfl⟩, h⟩ := (IsLocalization.map_eq_zero_iff (Submonoid.powers s) _ _).mp h0
   exact ⟨n, h⟩
@@ -42,7 +41,7 @@ theorem exists_pow_mul_eq_zero {V : X.Opens} (hV : IsAffineOpen V) (s x : Γ(X, 
 theorem exists_restrictFun_eq_mul_pow {V : X.Opens} (hV : IsAffineOpen V) (s : Γ(X, V)) (z : Γ(X, X.basicOpen s)) :
     ∃ (n : ℕ) (a : Γ(X, V)),
       restrictFun (X.basicOpen_le s) a = z * restrictFun (X.basicOpen_le s) (s ^ n) := by
-  haveI := hV.isLocalization_basicOpen s
+  have := hV.isLocalization_basicOpen s
   obtain ⟨⟨a, ⟨_, n, rfl⟩⟩, h⟩ := IsLocalization.surj (Submonoid.powers s) z
   exact ⟨n, a, h.symm⟩
 
@@ -110,7 +109,7 @@ theorem torsion [IsSeparated π] [IsAffineHom φ] (y : (twist π φ m).obj U.1) 
     intro j
     have h1 : restrictFun (inf_le_inf_right (pullbackChart φ j) (X.basicOpen_le f)) ((y : twistObj π φ m U.1).val j) = 0 := by
       have := congrArg (fun g : twistObj π φ m (X.basicOpen f) => g.val j) hy
-      simp only [twist_res_val, twistObj.zero_val, Pi.zero_apply] at this
+      simp only [twist_res_val] at this
       exact this
     have h2 := congrArg (restrictFun (basicOpen_chartRestrict_le_inf φ U f j)) h1
     rw [restrictFun_restrictFun, map_zero] at h2

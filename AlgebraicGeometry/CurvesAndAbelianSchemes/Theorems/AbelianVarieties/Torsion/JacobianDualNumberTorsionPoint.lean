@@ -1,9 +1,4 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CerednikDrinfeld.FakeEllipticModuli
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawKernel
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ThetaGroups.GroupLaw
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationType
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.CerednikDrinfeld.QuaternionicMultiplicationTangentVectors
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.TangentSpaces.DrinfeldTangentSpaceDimensionOfSmooth
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.RelativeDimensionPreconnected
@@ -24,7 +19,7 @@ theorem solution
     (n : ℕ) (w : W) :
     L.nsmul (tangentBase k sk) n (τ w) = τ ((n : k) • w) ∧
       ((n : k) = 0 → L.nsmul (tangentBase k sk) n (τ w) = L.one (tangentBase k sk)) := by
-  letI := L.pointGroup (tangentBase k sk)
+  let := L.pointGroup (tangentBase k sk)
   have h0 : τ 0 = L.one (tangentBase k sk) := by
     have h := hadd 0 0
     rw [add_zero] at h
@@ -80,13 +75,13 @@ theorem solution
       Spec.map (CommRingCat.ofHom (TrivSqZeroExt.fstHom K K K).toRingHom) ≫ y.1 = (L.one (𝟙 (Spec (CommRingCat.of K)))).1 ∧
       y ≠ L.one _ := by
   classical
-  haveI : Smooth f := hA.smooth
+  have : Smooth f := hA.smooth
 
   let s₀ : ↥(Spec (CommRingCat.of K)) := default
   have huniv : f.base ⁻¹' {s₀} = Set.univ := Set.eq_univ_of_forall (fun a => Subsingleton.elim _ _)
-  haveI : ConnectedSpace ↥A := connectedSpace_iff_univ.mpr (huniv ▸ hA.connectedFibres s₀)
+  have : ConnectedSpace ↥A := connectedSpace_iff_univ.mpr (huniv ▸ hA.connectedFibres s₀)
   obtain ⟨m, hm⟩ := AlgebraicGeometry.Smooth.exists_smoothOfRelativeDimension_of_preconnectedSpace f
-  haveI := hm
+  have := hm
   have hmg : m = g := by
     have h1 := AlgebraicGeometry.SmoothOfRelativeDimension.topologicalKrullDim_preimage_singleton_eq f m s₀ (hA.connectedFibres s₀).nonempty
     have h2 := hdim s₀
@@ -99,12 +94,12 @@ theorem solution
     finrank_eq_of_range_iff_isTangentVector_of_smoothOfRelativeDimension L m K (RingHom.id K) V τ hinj hrange hadd hsmul
   obtain ⟨w, hw⟩ : ∃ w : V, w ≠ 0 := by
     by_contra h
-    push_neg at h
-    haveI : Subsingleton V := ⟨fun a b => by rw [h a, h b]⟩
+    push Not at h
+    have : Subsingleton V := ⟨fun a b => by rw [h a, h b]⟩
     have : Module.finrank K V = 0 := Module.finrank_zero_of_subsingleton
     omega
 
-  letI := L.pointGroup (tangentBase K (RingHom.id K))
+  let := L.pointGroup (tangentBase K (RingHom.id K))
   have h0 : τ 0 = L.one (tangentBase K (RingHom.id K)) := by
     have h := hadd 0 0
     rw [add_zero] at h

@@ -1,5 +1,4 @@
 import Mathlib.AlgebraicGeometry.EllipticCurve.NormalForms
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.TateUniformization.WeierstrassVariableChangeOfJInvariantFactored
 
 namespace WeierstrassCurve

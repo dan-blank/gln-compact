@@ -1,4 +1,3 @@
-import Mathlib
 import ForMathlib.Compatibility.Statements
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
@@ -93,7 +92,7 @@ theorem coe_decompose (a : A) (n : ℕ) :
     letI := gradedAlgebra S' A' 𝒜' A hhom
     (((DirectSum.decompose (𝒜 S' A' 𝒜' A) a n : A) : A') = (DirectSum.decompose 𝒜' (a : A') n : A')) := by
   classical
-  letI := gradedAlgebra S' A' 𝒜' A hhom
+  let := gradedAlgebra S' A' 𝒜' A hhom
 
   have h := DirectSum.sum_support_decompose (𝒜 S' A' 𝒜' A) a
   have h' : (a : A') = ∑ i ∈ (DirectSum.decompose (𝒜 S' A' 𝒜' A) a).support,
@@ -149,7 +148,7 @@ theorem exists_retraction (n : ℕ) :
     ∃ r : A →ₗ[S] ↥(𝒜 S' A' 𝒜' A n), (∀ x : ↥(𝒜 S' A' 𝒜' A n), r x = x) ∧
       ∀ a : A, ((r a : A) : A') = (DirectSum.decompose 𝒜' (a : A') n : A') := by
   classical
-  letI := gradedAlgebra S' A' 𝒜' A hhom
+  let := gradedAlgebra S' A' 𝒜' A hhom
   refine ⟨(DirectSum.component S ℕ (fun i => ↥(𝒜 S' A' 𝒜' A i)) n) ∘ₗ
     (DirectSum.decomposeLinearEquiv (𝒜 S' A' 𝒜' A)).toLinearMap, fun x => ?_, fun a => ?_⟩
   · simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, DirectSum.decomposeLinearEquiv_apply]
@@ -220,7 +219,7 @@ theorem solution
   classical
   refine ⟨GradedDescent.𝒜 S' A' 𝒜' A, gradedAlgebra S' A' 𝒜' A hhom, GradedDescent.h𝒜 S' A' 𝒜' A, fun n a ha => ha,
     fun n => isBaseChange S' A' 𝒜' A hhom hbij n, ?_⟩
-  letI := gradedAlgebra S' A' 𝒜' A hhom
+  let := gradedAlgebra S' A' 𝒜' A hhom
   intro x hx
   rw [HomogeneousIdeal.mem_irrelevant_iff, GradedRing.proj_apply] at hx
   rw [← HomogeneousIdeal.mem_iff, HomogeneousIdeal.toIdeal_map]

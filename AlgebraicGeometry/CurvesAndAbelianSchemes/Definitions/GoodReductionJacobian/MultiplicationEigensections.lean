@@ -1,4 +1,3 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawTranslation
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Constructions
 
@@ -154,8 +153,8 @@ def eigenSubpresheaf : OModulePresheaf f where
   module U := inferInstance
   moduleSections U := OModulePresheaf.submoduleSections U _ (L.sections_smul_mem_eigenSubmodule n hG χ U)
   isScalarTower U := by
-    letI := Scheme.TwoAffineOpenCover.algebraOfHom f U
-    letI := OModulePresheaf.submoduleSections U _ (L.sections_smul_mem_eigenSubmodule n hG χ U)
+    let := Scheme.TwoAffineOpenCover.algebraOfHom f U
+    let := OModulePresheaf.submoduleSections U _ (L.sections_smul_mem_eigenSubmodule n hG χ U)
     exact ⟨fun r a s => Subtype.ext (smul_assoc r a s.1)⟩
   res h := ((OModulePresheaf.pushforwardUnit f (L.schemeNsmul n)).res h).restrict
     fun s hs => L.res_mem_eigenSubmodule n hG χ h s hs
@@ -189,7 +188,7 @@ theorem eigenInclusion_injective (U : A.Opens) : Function.Injective ((L.eigenInc
 theorem IsEigensection.mul {χ ψ : SchemeHomOver (𝟙 (Spec (CommRingCat.of R))) f → R} {U : A.Opens}
     {s t : Γ(A, (L.schemeNsmul n) ⁻¹ᵁ U)} (hs : L.IsEigensection n hG χ U s) (ht : L.IsEigensection n hG ψ U t) :
     L.IsEigensection n hG (χ * ψ) U (s * t) := fun x hx => by
-  letI := Scheme.TwoAffineOpenCover.algebraOfHom (L.schemeNsmul n ≫ f) ((L.schemeNsmul n) ⁻¹ᵁ U)
+  let := Scheme.TwoAffineOpenCover.algebraOfHom (L.schemeNsmul n ≫ f) ((L.schemeNsmul n) ⁻¹ᵁ U)
   rw [map_mul, hs x hx, ht x hx, Pi.mul_apply]
   change _ = algebraMap R _ (χ x * ψ x) * (s * t)
   rw [map_mul]
@@ -198,7 +197,7 @@ theorem IsEigensection.mul {χ ψ : SchemeHomOver (𝟙 (Spec (CommRingCat.of R)
 
 theorem isEigensection_one_appLE (U : A.Opens) (a : Γ(A, U)) :
     L.IsEigensection n hG 1 U (((L.schemeNsmul n).appLE U ((L.schemeNsmul n) ⁻¹ᵁ U) le_rfl).hom a) := fun x hx => by
-  letI := Scheme.TwoAffineOpenCover.algebraOfHom (L.schemeNsmul n ≫ f) ((L.schemeNsmul n) ⁻¹ᵁ U)
+  let := Scheme.TwoAffineOpenCover.algebraOfHom (L.schemeNsmul n ≫ f) ((L.schemeNsmul n) ⁻¹ᵁ U)
   rw [deckApp_appLE, Pi.one_apply]
   change _ = algebraMap R _ 1 * _
   rw [map_one, _root_.one_mul]

@@ -16,7 +16,7 @@ variable {X : Type u} [TopologicalSpace X] {Y Z : Set X}
 def topIrreducibleClosed (hZ : IsIrreducible Z) : IrreducibleCloseds Z where
   carrier := univ
   isIrreducible' := by
-    haveI : IrreducibleSpace Z := Subtype.irreducibleSpace hZ
+    have : IrreducibleSpace Z := Subtype.irreducibleSpace hZ
     exact IrreducibleSpace.isIrreducible_univ Z
   isClosed' := isClosed_univ
 

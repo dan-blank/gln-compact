@@ -1,12 +1,7 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.AlgebraicallyTrivial
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.ThetaBundle
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoAffineOpenCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicGeometry.TwoChartCechSections
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.TwoAffineOpenCover.CohomologyOfIso
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.TwoAffineOpenCover.CechBaseChangeLocallyTrivial
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_RelPicard_exists_twoAffineOpenCover_fibre_finrank_eq_finrank_cechDiff_baseChange_residueField
 attribute [-simp] AlgebraicGeometry.tilde.functorCompPullbackSpecIso_app
@@ -187,7 +182,7 @@ theorem solution
     exact ⟨𝔭, rfl⟩
   subst hs'
 
-  letI : Algebra A k := (Spec.preimage s').hom.toAlgebra
+  let : Algebra A k := (Spec.preimage s').hom.toAlgebra
   have hsp : Scheme.TwoAffineOpenCover.specMap A k = s' := by
     have h1 : CommRingCat.ofHom (algebraMap A k) = Spec.preimage s' := by ext a; rfl
     rw [Scheme.TwoAffineOpenCover.specMap, h1, Spec.map_preimage]
@@ -211,9 +206,9 @@ theorem solution
     rw [Submonoid.mem_comap, IsUnit.mem_submonoid_iff, isUnit_iff_ne_zero]
     intro h0
     exact hx (hker ▸ (RingHom.mem_ker.mpr h0))
-  letI : Algebra 𝔭.asIdeal.ResidueField k :=
+  let : Algebra 𝔭.asIdeal.ResidueField k :=
     (Ideal.ResidueField.lift 𝔭.asIdeal (algebraMap A k) hle hunit).toAlgebra
-  haveI : IsScalarTower A 𝔭.asIdeal.ResidueField k := IsScalarTower.of_algebraMap_eq fun b =>
+  have : IsScalarTower A 𝔭.asIdeal.ResidueField k := IsScalarTower.of_algebraMap_eq fun b =>
     (Ideal.ResidueField.lift_algebraMap 𝔭.asIdeal (algebraMap A k) hle hunit b).symm
 
   set sp := Scheme.TwoAffineOpenCover.specMap A k with hspdef

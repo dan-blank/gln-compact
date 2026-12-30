@@ -1,7 +1,6 @@
 import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
 import Mathlib.Algebra.Polynomial.Derivative
 import Mathlib.FieldTheory.IsAlgClosed.Basic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.EllipticTorsion.WeierstrassKernelCardDegree
 
 open WeierstrassCurve WeierstrassCurve.Affine WeierstrassCurve.Affine.Point

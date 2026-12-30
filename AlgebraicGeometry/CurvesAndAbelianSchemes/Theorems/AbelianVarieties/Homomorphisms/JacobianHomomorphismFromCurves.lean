@@ -1,15 +1,8 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.EndomorphismExtension
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GeometricProperties.IntegralOverAlgebraicallyClosed
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GeometricProperties.ReducedPerfectField
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CerednikDrinfeld.FakeEllipticModuli
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawProduct
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.AlgebraicGroupStructure.JacobianBijectiveHomomorphismCharZero
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.AbelianSchemes.JacobianProductOverField
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.Rigidity.JacobianProperIntegralCommutative
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.AbelianSchemes.JacobianGeometricallyIntegralOverField
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.AbelianSchemes.JacobianIntegralOverField
 section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_isProper_isIntegral_forall_schemeHomOverComp_eq_foldr_of_isAlgClosed
@@ -111,8 +104,8 @@ scoped instance : IsProper (stepStr c₀ x') := inferInstanceAs (IsProper (pullb
 variable [IsAlgClosed k]
 
 scoped instance isIntegral_pullback_step : IsIntegral (pullback c₀ x') := by
-  haveI : GeometricallyIntegral x' := geometricallyIntegral_of_isAlgClosed x'
-  haveI : IsLocallyNoetherian C₀ := LocallyOfFiniteType.isLocallyNoetherian c₀
+  have : GeometricallyIntegral x' := geometricallyIntegral_of_isAlgClosed x'
+  have : IsLocallyNoetherian C₀ := LocallyOfFiniteType.isLocallyNoetherian c₀
   infer_instance
 
 end Instances
@@ -330,7 +323,7 @@ theorem inv_natural {T T' : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (t' 
     (ψ : T' ⟶ T) (hψ : ψ ≫ t = t') (x : SchemeHomOver t f) :
     GoodReductionJacobian.schemeHomOverComp ψ hψ (L.inv t x) =
       L.inv t' (GoodReductionJacobian.schemeHomOverComp ψ hψ x) := by
-  letI := L.pointGroup t'
+  let := L.pointGroup t'
   have h : GoodReductionJacobian.schemeHomOverComp ψ hψ (L.inv t x) *
       GoodReductionJacobian.schemeHomOverComp ψ hψ x = 1 := by
     show L.mul t' _ _ = L.one t'
@@ -347,7 +340,7 @@ theorem range_subset_of_forall_section {Y G : Scheme.{u}} (y : Y ⟶ Spec (CommR
     (φ : Y ⟶ G) {W : Set G} (hW : IsClosed W)
     (H : ∀ s : Spec (CommRingCat.of k) ⟶ Y, s ≫ y = 𝟙 _ → (s ≫ φ) (IsLocalRing.closedPoint k) ∈ W) :
     Set.range φ ⊆ W := by
-  haveI : JacobsonSpace Y := LocallyOfFiniteType.jacobsonSpace (Y := Spec (CommRingCat.of k)) y
+  have : JacobsonSpace Y := LocallyOfFiniteType.jacobsonSpace (Y := Spec (CommRingCat.of k)) y
 
   have hopen : IsOpen (φ ⁻¹' W)ᶜ := (hW.preimage φ.continuous).isOpen_compl
   by_contra hne
@@ -434,9 +427,9 @@ omit [IsReduced Z] in
 include hmul in
 
 theorem range_restrictedMul_subset_range : Set.range (mulG L ι) ⊆ Set.range ι.1 := by
-  haveI : LocallyOfFiniteType (ι.1 ≫ g) := inferInstance
-  haveI : LocallyOfFiniteType z := ι.2 ▸ this
-  haveI : LocallyOfFiniteType (zz (z := z)) := inferInstanceAs (LocallyOfFiniteType (pullback.fst z z ≫ z))
+  have : LocallyOfFiniteType (ι.1 ≫ g) := inferInstance
+  have : LocallyOfFiniteType z := ι.2 ▸ this
+  have : LocallyOfFiniteType (zz (z := z)) := inferInstanceAs (LocallyOfFiniteType (pullback.fst z z ≫ z))
   refine range_subset_of_forall_section zz (mulG L ι) ι.1.isClosedMap.isClosed_range ?_
   intro s hs
 
@@ -455,8 +448,8 @@ omit [IsReduced Z] in
 include hinv in
 
 theorem range_restrictedInv_subset_range : Set.range (invG L ι) ⊆ Set.range ι.1 := by
-  haveI : LocallyOfFiniteType (ι.1 ≫ g) := inferInstance
-  haveI : LocallyOfFiniteType z := ι.2 ▸ this
+  have : LocallyOfFiniteType (ι.1 ≫ g) := inferInstance
+  have : LocallyOfFiniteType z := ι.2 ▸ this
   refine range_subset_of_forall_section z (invG L ι) ι.1.isClosedMap.isClosed_range ?_
   intro s hs
   obtain ⟨w, hw⟩ := hinv ⟨s, hs⟩
@@ -476,11 +469,11 @@ theorem ker_le_of_range_subset {Y : Scheme.{u}} [IsReduced Y] (φ : Y ⟶ G) (h 
 include hmul in
 
 theorem exists_mulZ : ∃ mZ : pullback z z ⟶ Z, mZ ≫ ι.1 = mulG L ι := by
-  haveI : LocallyOfFiniteType (ι.1 ≫ g) := inferInstance
-  haveI : LocallyOfFiniteType z := ι.2 ▸ this
-  haveI : GeometricallyReduced z := GeometricallyReduced.of_isReduced_of_perfectField z
-  haveI : IsLocallyNoetherian Z := LocallyOfFiniteType.isLocallyNoetherian z
-  haveI : IsReduced (pullback z z) := inferInstance
+  have : LocallyOfFiniteType (ι.1 ≫ g) := inferInstance
+  have : LocallyOfFiniteType z := ι.2 ▸ this
+  have : GeometricallyReduced z := GeometricallyReduced.of_isReduced_of_perfectField z
+  have : IsLocallyNoetherian Z := LocallyOfFiniteType.isLocallyNoetherian z
+  have : IsReduced (pullback z z) := inferInstance
   exact ⟨IsClosedImmersion.lift ι.1 (mulG L ι) (ker_le_of_range_subset ι _ (range_restrictedMul_subset_range L ι hmul)),
     IsClosedImmersion.lift_fac _ _ _⟩
 
@@ -662,7 +655,7 @@ theorem map_one_of_map_mul {A A' : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of k
     (h : SchemeHomOver t f → SchemeHomOver t f')
     (hh : ∀ P Q, h (L.mul t P Q) = L'.mul t (h P) (h Q)) :
     h (L.one t) = L'.one t := by
-  letI := L'.pointGroup t
+  let := L'.pointGroup t
   have e : h (L.one t) * h (L.one t) = h (L.one t) := by
     show L'.mul t _ _ = _
     rw [← hh, L.one_mul]
@@ -674,7 +667,7 @@ theorem map_inv_of_map_mul {A A' : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of k
     (h : SchemeHomOver t f → SchemeHomOver t f')
     (hh : ∀ P Q, h (L.mul t P Q) = L'.mul t (h P) (h Q)) (P : SchemeHomOver t f) :
     h (L.inv t P) = L'.inv t (h P) := by
-  letI := L'.pointGroup t
+  let := L'.pointGroup t
   have e : h (L.inv t P) * h P = 1 := by
     show L'.mul t _ _ = L'.one t
     rw [← hh, L.inv_mul_cancel, map_one_of_map_mul L L' t h hh]
@@ -707,7 +700,7 @@ universe v
 theorem isReduced_image {X Y : Scheme.{v}} (σ : X ⟶ Y) [QuasiCompact σ] [IsReduced X] :
     IsReduced σ.image := by
   suffices H : ∀ x : σ.image, _root_.IsReduced (σ.image.presheaf.stalk x) by
-    haveI := H
+    have := H
     exact isReduced_of_isReduced_stalk _
   intro x
 
@@ -716,11 +709,11 @@ theorem isReduced_image {X Y : Scheme.{v}} (σ : X ⟶ Y) [QuasiCompact σ] [IsR
   have hV : IsAffineOpen (σ.imageι ⁻¹ᵁ U) := hU.preimage σ.imageι
   have hxV : x ∈ σ.imageι ⁻¹ᵁ U := hxU
 
-  haveI hred : _root_.IsReduced Γ(σ.image, σ.imageι ⁻¹ᵁ U) :=
+  have hred : _root_.IsReduced Γ(σ.image, σ.imageι ⁻¹ᵁ U) :=
     isReduced_of_injective _ (σ.toImage_app_injective ⟨U, hU⟩)
 
-  letI := σ.image.presheaf.algebra_section_stalk (⟨x, hxV⟩ : (σ.imageι ⁻¹ᵁ U : σ.image.Opens))
-  haveI := hV.isLocalization_stalk ⟨x, hxV⟩
+  let := σ.image.presheaf.algebra_section_stalk (⟨x, hxV⟩ : (σ.imageι ⁻¹ᵁ U : σ.image.Opens))
+  have := hV.isLocalization_stalk ⟨x, hxV⟩
   exact isReduced_localizationPreserves (hV.primeIdealOf ⟨x, hxV⟩).asIdeal.primeCompl _ hred
 
 theorem range_imageι_eq {X Y : Scheme.{v}} (σ : X ⟶ Y) [QuasiCompact σ] (hσ : IsClosed (Set.range σ)) :
@@ -736,7 +729,7 @@ variable {k : Type u} [Field k] [IsAlgClosed k]
 theorem exists_section_of_nonempty {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k))
     [LocallyOfFiniteType t] [Nonempty T] :
     ∃ s : Spec (CommRingCat.of k) ⟶ T, s ≫ t = 𝟙 _ := by
-  haveI : JacobsonSpace T := LocallyOfFiniteType.jacobsonSpace (Y := Spec (CommRingCat.of k)) t
+  have : JacobsonSpace T := LocallyOfFiniteType.jacobsonSpace (Y := Spec (CommRingCat.of k)) t
   obtain ⟨x, -, hx⟩ := nonempty_inter_closedPoints (Set.univ_nonempty : (Set.univ : Set T).Nonempty)
     isOpen_univ.isLocallyClosed
   exact ⟨pointOfClosedPoint t x hx, pointOfClosedPoint_comp t x hx⟩
@@ -773,25 +766,25 @@ theorem main :
       ∀ P : SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) f, mapPt u hu P = h P := by
   classical
 
-  haveI : IsProper f := hA.proper
-  haveI : IsProper f' := hA'.proper
+  have : IsProper f := hA.proper
+  have : IsProper f' := hA'.proper
   have hB : AbelianSchemePropertyBundle k (prodStr f f') := abelianSchemePropertyBundle_prodStr hA hA'
-  haveI : IsProper (prodStr f f') := hB.proper
-  haveI : GeometricallyIntegral (prodStr f f') := hB.geometricallyIntegral
+  have : IsProper (prodStr f f') := hB.proper
+  have : GeometricallyIntegral (prodStr f f') := hB.geometricallyIntegral
   have hcB : (L.prod L').IsCommutative :=
     RelativeGroupLaw.isCommutative_of_isProper_of_geometricallyIntegral (L.prod L')
-  haveI : IsIntegral A := hA.isIntegral_of_field
+  have : IsIntegral A := hA.isIntegral_of_field
 
   have hh1 : h (L.one (𝟙 S)) = L'.one (𝟙 S) := map_one_of_map_mul L L' (𝟙 S) h hh
   have hhinv : ∀ P, h (L.inv (𝟙 S) P) = L'.inv (𝟙 S) (h P) := map_inv_of_map_mul L L' (𝟙 S) h hh
 
   let νw : ∀ i : Fin n, SchemeHomOver (c i) (prodStr f f') := fun i => prodPairPt ⟨ν i, hν i⟩ ⟨w i, hw i⟩
-  haveI : ∀ i : Fin n, IsProper (c i) := fun i => (hC i).1
-  haveI : ∀ i : Fin n, IsIntegral (C i) := fun i => (hC i).2.2
+  have : ∀ i : Fin n, IsProper (c i) := fun i => (hC i).1
+  have : ∀ i : Fin n, IsIntegral (C i) := fun i => (hC i).2.2
   obtain ⟨X, x, hxP, hXint, V, hVa, hVb⟩ :=
     RelativeGroupLaw.exists_isProper_isIntegral_forall_schemeHomOverComp_eq_foldr_of_isAlgClosed (L.prod L') c νw
-  haveI : IsProper x := hxP
-  haveI : IsIntegral X := hXint
+  have : IsProper x := hxP
+  have : IsIntegral X := hXint
 
   let foldA : (∀ i : Fin n, SchemeHomOver (𝟙 S) (c i)) → SchemeHomOver (𝟙 S) f := fun y =>
     (List.ofFn (fun i : Fin n => mapPt (ν i) (hν i) (y i))).foldr (fun Q R => L.mul (𝟙 S) Q R) (L.one (𝟙 S))
@@ -844,15 +837,15 @@ theorem main :
 
   let σ : X ⟶ pullback f f' := V.1
   have hσ : σ ≫ prodStr f f' = x := V.2
-  haveI : IsProper (σ ≫ prodStr f f') := by rw [hσ]; infer_instance
-  haveI : IsProper σ := IsProper.of_comp σ (prodStr f f')
+  have : IsProper (σ ≫ prodStr f f') := by rw [hσ]; infer_instance
+  have : IsProper σ := IsProper.of_comp σ (prodStr f f')
   let Z : Scheme.{0} := σ.image
   let ιZ : Z ⟶ pullback f f' := σ.imageι
   let z : Z ⟶ S := ιZ ≫ prodStr f f'
   let ι : SchemeHomOver z (prodStr f f') := ⟨ιZ, rfl⟩
-  haveI : IsClosedImmersion ι.1 := inferInstanceAs (IsClosedImmersion σ.imageι)
-  haveI : IsReduced Z := isReduced_image σ
-  haveI : LocallyOfFiniteType z := inferInstanceAs (LocallyOfFiniteType (ιZ ≫ prodStr f f'))
+  have : IsClosedImmersion ι.1 := inferInstanceAs (IsClosedImmersion σ.imageι)
+  have : IsReduced Z := isReduced_image σ
+  have : LocallyOfFiniteType z := inferInstanceAs (LocallyOfFiniteType (ιZ ≫ prodStr f f'))
   have hrange : Set.range ιZ = Set.range σ := range_imageι_eq σ σ.isClosedMap.isClosed_range
 
   have ι_inj : ∀ {T : Scheme.{0}} (t : T ⟶ S),
@@ -868,9 +861,9 @@ theorem main :
     obtain ⟨ξ, hξ⟩ : ιZ (ζ.1 (IsLocalRing.closedPoint k)) ∈ Set.range σ := hrange ▸ Set.mem_range_self _
     obtain ⟨z₀, -, -⟩ := Scheme.Pullback.exists_preimage_pullback (f := ζ.1 ≫ ιZ) (g := σ)
       (IsLocalRing.closedPoint k) ξ (by rw [Scheme.Hom.comp_apply, hξ])
-    haveI : Nonempty ↥(pullback (ζ.1 ≫ ιZ) σ) := ⟨z₀⟩
-    haveI : LocallyOfFiniteType (σ ≫ prodStr f f') := by rw [hσ]; infer_instance
-    haveI : LocallyOfFiniteType σ := locallyOfFiniteType_of_comp σ (prodStr f f')
+    have : Nonempty ↥(pullback (ζ.1 ≫ ιZ) σ) := ⟨z₀⟩
+    have : LocallyOfFiniteType (σ ≫ prodStr f f') := by rw [hσ]; infer_instance
+    have : LocallyOfFiniteType σ := locallyOfFiniteType_of_comp σ (prodStr f f')
     obtain ⟨s, hs⟩ := exists_section_of_nonempty (pullback.fst (ζ.1 ≫ ιZ) σ)
     refine ⟨⟨s ≫ pullback.snd (ζ.1 ≫ ιZ) σ, ?_⟩, ?_⟩
     · rw [Category.assoc, ← hσ, ← Category.assoc (pullback.snd _ _), ← pullback.condition, Category.assoc,
@@ -949,7 +942,7 @@ theorem main :
         L.mul t (NeronModelInfra.schemeHomOverComp a p) (NeronModelInfra.schemeHomOverComp b p) := by
     intro T t a b
     rw [hp_fst, hp_fst, hp_fst, hLZ, RelativeGroupLaw.prod_mul, prodFstPt_prodPairPt]
-  haveI : IsProper p.1 := inferInstanceAs (IsProper (ιZ ≫ pullback.fst f f'))
+  have : IsProper p.1 := inferInstanceAs (IsProper (ιZ ≫ pullback.fst f f'))
   have hbij : Function.Bijective fun a : SchemeHomOver (𝟙 S) z => NeronModelInfra.schemeHomOverComp a p := by
     constructor
     · intro a b e
@@ -959,7 +952,7 @@ theorem main :
     · intro Q
       obtain ⟨ζ, hζ⟩ := key5 Q
       exact ⟨ζ, (hp_fst _ ζ).trans hζ⟩
-  haveI hiso : IsIso p.1 :=
+  have hiso : IsIso p.1 :=
     RelativeGroupLaw.isIso_of_isProper_of_bijective_schemeHomOverComp_of_charZero LZ hcZ L p hp hbij
 
   have hu : (inv p.1 ≫ ιZ ≫ pullback.snd f f') ≫ f' = f := by

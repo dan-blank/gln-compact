@@ -1,5 +1,4 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.IdealSheafModule
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_IdealSheafData_range_moduleIota_app_and_injective
 
@@ -22,8 +21,8 @@ theorem solution {X : Scheme.{u}} (I : X.IdealSheafData) (U : X.affineOpens) :
 
   let G : SheafOfModules R ⥤ ModuleCat (R.obj.obj (op (U : X.Opens))) :=
     SheafOfModules.forget R ⋙ PresheafOfModules.evaluation R.obj (op (U : X.Opens))
-  haveI : G.Additive := inferInstance
-  haveI : PreservesLimit (parallelPair F 0) G := inferInstance
+  have : G.Additive := inferInstance
+  have : PreservesLimit (parallelPair F 0) G := inferInstance
   let e₁ : G.obj (kernel F) ≅ kernel (G.map F) := PreservesKernel.iso G F
   let e₂ : kernel (G.map F) ≅ ModuleCat.of _ (LinearMap.ker (G.map F).hom) :=
     ModuleCat.kernelIsoKer (G.map F)

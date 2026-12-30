@@ -1,13 +1,7 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.MacaulayGrowth.MacaulayBound
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.MacaulayGrowth.MacaulayPowerStrictMono
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Basic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.HilbertFunctor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CommutativeAlgebra.MacaulayPower
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.MacaulayGrowth.EventualMaximalGrowth
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.MacaulayGrowth.GotzmannPersistence
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.MacaulayGrowth.GenericLinearFormRegular
 section
 namespace FermatProofs.S_MvPolynomial_le_finrank_piece_of_forall_succ_eq_macaulayPow_of_eventually_eq
 
@@ -161,7 +155,7 @@ theorem solution
 
       have hGhom : (G : MvPolynomial (Fin (n + 1)) K).IsHomogeneous (d + 1) := (MvPolynomial.mem_homogeneousSubmodule _ _).mp G.2
       have hGeq : MvPolynomial.homogeneousComponent (d + 1) (G : MvPolynomial (Fin (n + 1)) K) = G := by
-        rw [MvPolynomial.homogeneousComponent_of_mem G.2, if_pos rfl]
+        rw [MvPolynomial.homogeneousComponent_of_mem G.2, ite_eq_left rfl]
       have hdec : (G : MvPolynomial (Fin (n + 1)) K) =
           MvPolynomial.homogeneousComponent (d + 1) j + MvPolynomial.homogeneousComponent d h * ℓ := by
         rw [← hGeq, ← hGjs, map_add, homogeneousComponent_mul_linear ℓ hℓ h d]
@@ -325,7 +319,7 @@ theorem homogeneousComponent_mem_of_span (d : ℕ)
 theorem finite_homog (e : ℕ) : Module.Finite K ↥(𝒜 e) := by
   have hfin : Set.Finite {d : Fin (n + 1) →₀ ℕ | d.degree = e} :=
     (Finsupp.finite_of_degree_le (σ := Fin (n + 1)) e).subset fun d hd => le_of_eq hd
-  haveI : Finite ↥{d : Fin (n + 1) →₀ ℕ | d.degree = e} := hfin.to_subtype
+  have : Finite ↥{d : Fin (n + 1) →₀ ℕ | d.degree = e} := hfin.to_subtype
   rw [homogeneousSubmodule_eq_finsupp_supported]
   exact Module.Finite.equiv (AddMonoidAlgebra.supportedEquivFinsupp _).symm
 
@@ -337,12 +331,12 @@ theorem mem_idealDegreePart {I : Ideal (MvPolynomial (Fin (n + 1)) K)} {e : ℕ}
 
 theorem finrank_piece_add (I : Ideal (MvPolynomial (Fin (n + 1)) K)) (e : ℕ) :
     Module.finrank K (piece I e) + Module.finrank K (IdealDegreePart n K I e) = Module.finrank K ↥(𝒜 e) := by
-  haveI := finite_homog n K e
+  have := finite_homog n K e
   exact Submodule.finrank_quotient_add_finrank _
 
 theorem finrank_piece_le_of_le {I I' : Ideal (MvPolynomial (Fin (n + 1)) K)} (h : I ≤ I') (e : ℕ) :
     Module.finrank K (piece I' e) ≤ Module.finrank K (piece I e) := by
-  haveI := finite_homog n K e
+  have := finite_homog n K e
   have h1 := finrank_piece_add n K I e
   have h2 := finrank_piece_add n K I' e
   have h3 : Module.finrank K (IdealDegreePart n K I e) ≤ Module.finrank K (IdealDegreePart n K I' e) :=
@@ -352,7 +346,7 @@ theorem finrank_piece_le_of_le {I I' : Ideal (MvPolynomial (Fin (n + 1)) K)} (h 
 theorem idealDegreePart_eq_of_le_of_finrank_eq {I I' : Ideal (MvPolynomial (Fin (n + 1)) K)} (h : I ≤ I') (e : ℕ)
     (he : Module.finrank K (piece I' e) = Module.finrank K (piece I e)) :
     IdealDegreePart n K I e = IdealDegreePart n K I' e := by
-  haveI := finite_homog n K e
+  have := finite_homog n K e
   have h1 := finrank_piece_add n K I e
   have h2 := finrank_piece_add n K I' e
   exact Submodule.eq_of_le_of_finrank_eq (fun x hx => h hx) (by omega)
@@ -507,7 +501,7 @@ def gotzmannNumber (n : ℕ) (P : Polynomial ℚ) : ℕ :=
 
 theorem gotzmannNumber_eq (n : ℕ) (P : Polynomial ℚ) (h : IsHilbPoly n P) : gotzmannNumber n P = (exists_gotzmann_bound n P h).choose := by
   unfold gotzmannNumber
-  rw [dif_pos h]
+  rw [dite_eq_left h]
 
 variable {n : ℕ}
 
@@ -584,7 +578,7 @@ theorem solution
     fun e F hF hs =>
       AlgebraicGeometry.HilbertFunctor.mem_of_forall_exists_X_pow_mul_mem_of_forall_mem_iff_app_awayToSection_eq_zero
         n k Zk ιk I hZ e F hF hs
-  haveI : Infinite k := IsAlgClosed.instInfinite
+  have : Infinite k := IsAlgClosed.instInfinite
   obtain ⟨a, hcolon⟩ :=
     MvPolynomial.exists_forall_sum_C_mul_X_mul_mem_imp_of_forall_exists_X_pow_mul_mem n k I hhom hsat
   set ℓ : MvPolynomial (Fin (n + 1)) k := ∑ i : Fin (n + 1), MvPolynomial.C (a i) * MvPolynomial.X i with hℓ

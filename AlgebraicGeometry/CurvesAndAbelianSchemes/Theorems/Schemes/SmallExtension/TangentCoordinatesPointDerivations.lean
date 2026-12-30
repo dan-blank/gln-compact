@@ -1,10 +1,4 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoAffineOpenCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Deformations.SquareZeroDeformation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Deformations.SquareZeroRelativeTangent
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Deformations.SmallExtensionPairRing
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Deformations.TangentCoordinatesOfPair
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Deformations.SmallExtensionTangentCoordinates
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Deformations.TangentCoordinatesInChart
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Algebra.PointDerivations
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
@@ -270,7 +264,7 @@ theorem chart_algebraMap_of_over {R : Type u} [CommRing R] (g : Spec (CommRingCa
     letI := algebraOfHom xk Ue
     (Ue.topIso.inv ≫ g.appTop ≫ (Scheme.ΓSpecIso (CommRingCat.of R)).hom).hom (algebraMap (ResidueField T') Γ(Ak, Ue) r) =
       F r := by
-  letI := algebraOfHom xk Ue
+  let := algebraOfHom xk Ue
   rw [algebraMap_algebraOfHom]
   show ((xk.appLE ⊤ Ue le_top ≫ Ue.topIso.inv) ≫ g.appTop ≫ (Scheme.ΓSpecIso (CommRingCat.of R)).hom).hom
       ((Scheme.ΓSpecIso (CommRingCat.of (ResidueField T'))).inv.hom r) = F r
@@ -288,7 +282,7 @@ theorem over_of_chart_algebraMap {R : Type u} [CommRing R] (g : Spec (CommRingCa
       ∀ r : ResidueField T', (Ue.topIso.inv ≫ g.appTop ≫ (Scheme.ΓSpecIso (CommRingCat.of R)).hom).hom
         (algebraMap (ResidueField T') Γ(Ak, Ue) r) = F r) :
     (g ≫ Ue.ι) ≫ xk = Spec.map (CommRingCat.ofHom F) := by
-  letI := algebraOfHom xk Ue
+  let := algebraOfHom xk Ue
   apply ext_to_Spec'
   rw [← Scheme.ΓSpecIso_inv_naturality_assoc, Iso.inv_hom_id, Category.comp_id]
   refine CommRingCat.hom_ext (RingHom.ext fun r => ?_)
@@ -303,7 +297,7 @@ theorem ev_comp_algebraMap (pt : Spec (CommRingCat.of (ResidueField T')) ⟶ Ak)
     letI := algebraOfHom xk Ue
     (Ue.topIso.inv ≫ e₁.appTop ≫ (Scheme.ΓSpecIso (CommRingCat.of (ResidueField T'))).hom).hom.comp
       (algebraMap (ResidueField T') Γ(Ak, Ue)) = RingHom.id _ := by
-  letI := algebraOfHom xk Ue
+  let := algebraOfHom xk Ue
   apply RingHom.ext
   intro r
   have h : (e₁ ≫ Ue.ι) ≫ xk = Spec.map (CommRingCat.ofHom (RingHom.id (ResidueField T'))) := by
@@ -313,12 +307,12 @@ theorem ev_comp_algebraMap (pt : Spec (CommRingCat.of (ResidueField T')) ⟶ Ak)
 theorem chart_inj (hUe : IsAffineOpen Ue) {R : CommRingCat.{u}} (g g' : Spec R ⟶ (Ue : Scheme.{u}))
     (h : Ue.topIso.inv ≫ g.appTop ≫ (Scheme.ΓSpecIso R).hom = Ue.topIso.inv ≫ g'.appTop ≫ (Scheme.ΓSpecIso R).hom) :
     g = g' := by
-  haveI : IsIso Ue.toSpecΓ := by rw [← hUe.isoSpec_hom]; infer_instance
+  have : IsIso Ue.toSpecΓ := by rw [← hUe.isoSpec_hom]; infer_instance
   rw [← cancel_mono Ue.toSpecΓ, comp_toSpecΓ, comp_toSpecΓ, h]
 
 theorem chart_surj (hUe : IsAffineOpen Ue) {R : CommRingCat.{u}} (φ : Γ(Ak, Ue) ⟶ R) :
     ∃ g : Spec R ⟶ (Ue : Scheme.{u}), Ue.topIso.inv ≫ g.appTop ≫ (Scheme.ΓSpecIso R).hom = φ := by
-  haveI : IsIso Ue.toSpecΓ := by rw [← hUe.isoSpec_hom]; infer_instance
+  have : IsIso Ue.toSpecΓ := by rw [← hUe.isoSpec_hom]; infer_instance
   refine ⟨Spec.map φ ≫ inv Ue.toSpecΓ, ?_⟩
   have h1 := comp_toSpecΓ Ue (Spec.map φ ≫ inv Ue.toSpecΓ)
   rw [Category.assoc, IsIso.inv_hom_id, Category.comp_id] at h1
@@ -400,7 +394,7 @@ theorem solution
           SquareZero.zeroSection V (reductionBase T' C) (thickeningFst T' V C) (thickeningSnd T' V C) (thickening_isPullback V C)
               ≫ w₁ ≫ Ue.ι = reductionBase T' C ≫ pt ∧
           ∀ a, D.1 a = tangentCoords T' V C (chartRingHom V C Ue w₁) a) := by
-  letI instA : Algebra (ResidueField T') Γ(Ak, Ue) := algebraOfHom xk Ue
+  let instA : Algebra (ResidueField T') Γ(Ak, Ue) := algebraOfHom xk Ue
   classical
 
   have hB0 : ((Ue.topIso.inv ≫ e₁.appTop ≫ (Scheme.ΓSpecIso (CommRingCat.of (ResidueField T'))).hom).hom).comp (algebraMap (ResidueField T') Γ(Ak, Ue)) = RingHom.id _ :=

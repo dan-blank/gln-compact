@@ -1,6 +1,4 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.RegularRings.IsDomain
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_IsRegularLocalRing_spanFinrank_ker_add_ringKrullDim_eq
 
@@ -220,7 +218,7 @@ theorem finrank_quotient_cotImage_le :
     rw [← map_maximalIdeal_of_surjective g hg]; exact Ideal.FG.map (IsNoetherian.noetherian (maximalIdeal A)) g
   obtain ⟨s, hs, hspan⟩ := Submodule.FG.exists_span_set_encard_eq_spanFinrank hfgC
   have hsfin : s.Finite := Set.finite_of_encard_eq_coe hs
-  haveI := hsfin.fintype
+  have := hsfin.fintype
   have hcard : Fintype.card s = (maximalIdeal C).spanFinrank := by
     have := Set.encard_eq_coe_toFinset_card s
     rw [hs] at this
@@ -340,8 +338,8 @@ theorem main {A B : Type*} [CommRing A] [CommRing B] [IsRegularLocalRing A] [IsR
       exact toCotangent_mem_cotImage _ (Ideal.subset_span ⟨i, rfl⟩)
     exact hmap (Submodule.mem_map_of_mem hmem)
 
-  haveI : Nontrivial (A ⧸ J) := Ideal.Quotient.nontrivial_iff.mpr hJtop
-  haveI : IsLocalRing (A ⧸ J) := IsLocalRing.of_surjective' (Ideal.Quotient.mk J) Ideal.Quotient.mk_surjective
+  have : Nontrivial (A ⧸ J) := Ideal.Quotient.nontrivial_iff.mpr hJtop
+  have : IsLocalRing (A ⧸ J) := IsLocalRing.of_surjective' (Ideal.Quotient.mk J) Ideal.Quotient.mk_surjective
   have hμJ : (maximalIdeal (A ⧸ J)).spanFinrank = b := by
     rw [spanFinrank_maximalIdeal_eq_finrank_quotient_cotImage (Ideal.Quotient.mk J) Ideal.Quotient.mk_surjective,
       Ideal.mk_ker, hWJ, ← hL1]
@@ -367,9 +365,9 @@ theorem main {A B : Type*} [CommRing A] [CommRing B] [IsRegularLocalRing A] [IsR
     | top => simp at hhJle
     | coe m => norm_cast at h1' hhJle ⊢; omega
   have hdimJ : ringKrullDim (A ⧸ J) = b := (ringKrullDim_eq_natCast_iff b).mpr hhJ
-  haveI : IsRegularLocalRing (A ⧸ J) :=
+  have : IsRegularLocalRing (A ⧸ J) :=
     IsRegularLocalRing.of_spanFinrank_maximalIdeal_le _ (by rw [hμJ, hdimJ])
-  haveI : IsDomain (A ⧸ J) := IsRegularLocalRing.isDomain _
+  have : IsDomain (A ⧸ J) := IsRegularLocalRing.isDomain _
 
   let gbar : A ⧸ J →+* B := Ideal.Quotient.lift J f (fun y hy => hJI hy)
   have hgbar_mk : ∀ y : A, gbar (Ideal.Quotient.mk J y) = f y := fun y => Ideal.Quotient.lift_mk _ _ _
@@ -397,8 +395,8 @@ theorem main {A B : Type*} [CommRing A] [CommRing B] [IsRegularLocalRing A] [IsR
 
     have hytop : Ideal.span {y} ≠ ⊤ := fun h => (maximalIdeal.isMaximal _).ne_top
       (top_le_iff.mp (h ▸ (Ideal.span_le.mpr (Set.singleton_subset_iff.mpr hy𝔪))))
-    haveI : Nontrivial ((A ⧸ J) ⧸ Ideal.span {y}) := Ideal.Quotient.nontrivial_iff.mpr hytop
-    haveI : IsLocalRing ((A ⧸ J) ⧸ Ideal.span {y}) :=
+    have : Nontrivial ((A ⧸ J) ⧸ Ideal.span {y}) := Ideal.Quotient.nontrivial_iff.mpr hytop
+    have : IsLocalRing ((A ⧸ J) ⧸ Ideal.span {y}) :=
       IsLocalRing.of_surjective' (Ideal.Quotient.mk _) Ideal.Quotient.mk_surjective
     rw [hdimJ, ← maximalIdeal_height_eq_ringKrullDim] at hdrop
     rw [← maximalIdeal_height_eq_ringKrullDim] at hle

@@ -1,9 +1,4 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicGeometry.TwoChartCechSections
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.LocallyFreeOfRank
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.TildePullback
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.LocallyFree.RankOneIffInvertible
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SheavesOfModules.OpenImmersionUnit
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModulePullback.TildePullbackGlobalSection
@@ -26,7 +21,7 @@ theorem solution
     (hπ : ∀ U : X.Opens, U ≤ f.opensRange → Function.Bijective (π.app U)) :
     Nonempty ((Scheme.Modules.pullback f).obj L ≅ M) := by
   have happ : ∀ U : Y.Opens, ((restrictFunctor f).map π).app U = π.app (f ''ᵁ U) := fun U => rfl
-  haveI : IsIso ((restrictFunctor f).map π) := by
+  have : IsIso ((restrictFunctor f).map π) := by
     rw [Hom.isIso_iff_isIso_app]
     intro U
     rw [happ, ConcreteCategory.isIso_iff_bijective]
@@ -286,7 +281,7 @@ def β1 : (Scheme.Modules.pullback (g1 U0 U1)).obj (M1 U1 P1) ⟶ T0 U0 U1 P0 :=
 
 scoped instance : IsIso (β1 U0 U1 P0 P1 σ) := by
   unfold β1
-  haveI : IsIso (tilde.map (σinv U0 U1 P0 P1 σ)) :=
+  have : IsIso (tilde.map (σinv U0 U1 P0 P1 σ)) :=
     (inferInstance : IsIso ((tilde.functor _).map (σinv U0 U1 P0 P1 σ)))
   infer_instance
 
@@ -321,7 +316,7 @@ theorem b_app_apply (W : X.Opens) (s : Γ(N1 U1 hU1 P1, W)) :
 include hU01 in
 theorem bijective_a_app {W : X.Opens} (hW : W ≤ U1) :
     Function.Bijective ((a U0 U1 hU0 P0).app W) := by
-  haveI := isOpenImmersion_g0 U0 U1 hU0 hU01
+  have := isOpenImmersion_g0 U0 U1 hU0 hU01
   refine bijective_app_comp _ _ W ?_
     (bijective_app_of_iso ((pushforwardComp (g0 U0 U1) hU0.fromSpec).app (T0 U0 U1 P0)) W)
   rw [pushforward_map_app]
@@ -332,7 +327,7 @@ theorem bijective_a_app {W : X.Opens} (hW : W ≤ U1) :
 
 theorem bijective_b_app {W : X.Opens} (hW : W ≤ U0) :
     Function.Bijective ((b U0 U1 hU0 hU1 hU01 P0 P1 σ).app W) := by
-  haveI := isOpenImmersion_g1 U0 U1 hU1 hU01
+  have := isOpenImmersion_g1 U0 U1 hU1 hU01
   refine bijective_app_comp _ _ W ?_ (bijective_app_comp _ _ W
     (bijective_app_of_iso ((pushforwardComp (g1 U0 U1) hU1.fromSpec).app (T0 U0 U1 P0)) W)
     (bijective_app_of_iso ((pushforwardCongr (g1_f1_eq_g0_f0 U0 U1 hU0 hU1 hU01)).app
@@ -886,12 +881,12 @@ theorem solution
           ((𝒱.cover c).A01 ⊗[(𝒱.cover c).A0] P0)),
         (∀ m, e01 ((𝒱.sectionsOf c L).r0 m) = (1 : (𝒱.cover c).A01) ⊗ₜ[(𝒱.cover c).A0] e0 m) ∧
         (∀ m, σ (e01 ((𝒱.sectionsOf c L).r1 m)) = (1 : (𝒱.cover c).A01) ⊗ₜ[(𝒱.cover c).A1] e1 m) := by
-  letI i0 : Module (X.presheaf.obj (op 𝒱.U0)) P0 := ‹Module (𝒱.cover c).A0 P0›
-  letI i1 : Module (X.presheaf.obj (op 𝒱.U1)) P1 := ‹Module (𝒱.cover c).A1 P1›
-  haveI : Module.Finite (X.presheaf.obj (op 𝒱.U0)) P0 := ‹Module.Finite (𝒱.cover c).A0 P0›
-  haveI : Module.Projective (X.presheaf.obj (op 𝒱.U0)) P0 := ‹Module.Projective (𝒱.cover c).A0 P0›
-  haveI : Module.Finite (X.presheaf.obj (op 𝒱.U1)) P1 := ‹Module.Finite (𝒱.cover c).A1 P1›
-  haveI : Module.Projective (X.presheaf.obj (op 𝒱.U1)) P1 := ‹Module.Projective (𝒱.cover c).A1 P1›
+  let i0 : Module (X.presheaf.obj (op 𝒱.U0)) P0 := ‹Module (𝒱.cover c).A0 P0›
+  let i1 : Module (X.presheaf.obj (op 𝒱.U1)) P1 := ‹Module (𝒱.cover c).A1 P1›
+  have : Module.Finite (X.presheaf.obj (op 𝒱.U0)) P0 := ‹Module.Finite (𝒱.cover c).A0 P0›
+  have : Module.Projective (X.presheaf.obj (op 𝒱.U0)) P0 := ‹Module.Projective (𝒱.cover c).A0 P0›
+  have : Module.Finite (X.presheaf.obj (op 𝒱.U1)) P1 := ‹Module.Finite (𝒱.cover c).A1 P1›
+  have : Module.Projective (X.presheaf.obj (op 𝒱.U1)) P1 := ‹Module.Projective (𝒱.cover c).A1 P1›
   obtain ⟨L, hL, e0, e1, e01, h0, h1⟩ :=
     AlgebraicGeometry.Scheme.TwoAffineOpenCover.GlueInvertible.exists_isInvertible_of_projective
       𝒱.U0 𝒱.U1 𝒱.isAffineOpen_U0 𝒱.isAffineOpen_U1 𝒱.isAffineOpen_inf P0 P1 σ 𝒱.sup_eq_top hrk0 hrk1

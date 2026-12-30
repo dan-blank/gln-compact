@@ -1,7 +1,4 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModuleDescent.OpenCoverFullyFaithful
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SheavesOfModules.DisjointMorphismGluing
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Descent.CocycleDescentData
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_exists_iso_pullback_forall_mapIso_eq_of_free_of_split
@@ -747,7 +744,7 @@ theorem map_hom_eq_of_mapIso_eq {X'' W : Scheme.{u}} (a₁ a₂ : X'' ⟶ X) (T 
       (Scheme.Modules.pullbackComp w a₁).hom.app M ≫ Loc.loc M (w ≫ a₁) (w ≫ a₂) T ψ hw ≫
         (Scheme.Modules.pullbackComp w a₂).inv.app M := by
   have := congrArg Iso.hom hΨ
-  simp only [Functor.mapIso_hom, Iso.trans_hom, Iso.app_hom, Iso.symm_hom, Iso.app_inv, Category.assoc] at this
+  simp only [Functor.mapIso_hom, Iso.trans_hom, Iso.app_hom, Iso.symm_hom, Iso.app_inv] at this
   rw [this, Loc.loc_def]
   simp only [Category.assoc]
 

@@ -1,4 +1,3 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
@@ -41,10 +40,10 @@ theorem GoodReductionJacobian.RelativeGroupLaw.exists_bialgHom_of_schemeHomOver_
           (e T (.toConv (φ'.ofConv.comp (ψ : H →ₐ[R] H')))).1 = (e' T φ').1 ≫ u.1) ∧
         (IsClosedImmersion u.1 → Function.Surjective ψ) := by
   intro iso iso' e e' he he' hmul hmul'
-  letI : Algebra R Γ(A, ⊤) := ((Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫ g.appTop).hom.toAlgebra
-  letI : Algebra R Γ(A', ⊤) := ((Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫ g'.appTop).hom.toAlgebra
-  haveI : IsAffine A := isAffine_of_isAffineHom g
-  haveI : IsAffine A' := isAffine_of_isAffineHom g'
+  let : Algebra R Γ(A, ⊤) := ((Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫ g.appTop).hom.toAlgebra
+  let : Algebra R Γ(A', ⊤) := ((Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫ g'.appTop).hom.toAlgebra
+  have : IsAffine A := isAffine_of_isAffineHom g
+  have : IsAffine A' := isAffine_of_isAffineHom g'
 
   have hΓ : g.appTop ≫ u.1.appTop = g'.appTop := by
     have h2 : (u.1 ≫ g).appTop = g'.appTop := congrArg Scheme.Hom.appTop u.2
@@ -76,13 +75,13 @@ theorem GoodReductionJacobian.RelativeGroupLaw.exists_bialgHom_of_schemeHomOver_
 
   have hone : ∀ (T : Type u) [CommRing T] [Algebra R T], e T 1 = L.one _ := by
     intro T _ _
-    letI := L.pointGroup (Spec.map (CommRingCat.ofHom (algebraMap R T)))
+    let := L.pointGroup (Spec.map (CommRingCat.ofHom (algebraMap R T)))
     have h := hmul T 1 1
     rw [_root_.mul_one] at h
     exact mul_eq_right.mp (h.symm : (e T 1 * e T 1 : SchemeHomOver _ g) = e T 1)
   have hone' : ∀ (T : Type u) [CommRing T] [Algebra R T], e' T 1 = L'.one _ := by
     intro T _ _
-    letI := L'.pointGroup (Spec.map (CommRingCat.ofHom (algebraMap R T)))
+    let := L'.pointGroup (Spec.map (CommRingCat.ofHom (algebraMap R T)))
     have h := hmul' T 1 1
     rw [_root_.mul_one] at h
     exact mul_eq_right.mp (h.symm : (e' T 1 * e' T 1 : SchemeHomOver _ g') = e' T 1)
@@ -90,7 +89,7 @@ theorem GoodReductionJacobian.RelativeGroupLaw.exists_bialgHom_of_schemeHomOver_
   have huone : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)),
       (⟨(L'.one t).1 ≫ u.1, by rw [Category.assoc, u.2, (L'.one t).2]⟩ : SchemeHomOver t g) = L.one t := by
     intro T t
-    letI := L.pointGroup t
+    let := L.pointGroup t
     have h := hu t (L'.one t) (L'.one t)
     simp only [L'.one_mul] at h
     exact mul_eq_right.mp (h.symm : (_ * _ : SchemeHomOver t g) = _)

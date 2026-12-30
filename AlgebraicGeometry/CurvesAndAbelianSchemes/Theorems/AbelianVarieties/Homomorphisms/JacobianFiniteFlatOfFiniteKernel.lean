@@ -1,15 +1,8 @@
-import Mathlib
-import ForMathlib.Compatibility.Declarations
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.EndomorphismExtension
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.Homomorphisms.JacobianQuasiFiniteOfFiniteKernel
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.StalkRegular
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.AbelianSchemes.JacobianIntegralOverField
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.QuasiFinite.KrullFiniteFibreStalkDimension
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Flatness.KrullMiracleFlatness
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.DimensionTheory.KrullHeightDimensionFormula
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_isFinite_and_flat_of_surjective_of_isFinite_pullback_snd
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
@@ -33,7 +26,7 @@ variable {K : Type u} [Field K]
 theorem finite_schemeHomOver_of_isFinite {H : Scheme.{u}} (g : H ⟶ Spec (CommRingCat.of K))
     [IsFinite g] (Ω : Type u) [Field Ω] (t : Spec (CommRingCat.of Ω) ⟶ Spec (CommRingCat.of K)) :
     Finite (SchemeHomOver t g) := by
-  haveI : IsAffine H := isAffine_of_isAffineHom g
+  have : IsAffine H := isAffine_of_isAffineHom g
   have hfin : RingHom.Finite (g.appTop).hom :=
     ((HasAffineProperty.iff_of_isAffine (P := @IsFinite)).mp inferInstance).2
 
@@ -41,9 +34,9 @@ theorem finite_schemeHomOver_of_isFinite {H : Scheme.{u}} (g : H ⟶ Spec (CommR
   let iΩ : Γ(Spec (CommRingCat.of Ω), ⊤) →+* Ω := (Scheme.ΓSpecIso (CommRingCat.of Ω)).hom.hom
   have hiK : Function.Surjective iK :=
     (Scheme.ΓSpecIso (CommRingCat.of K)).symm.commRingCatIsoToRingEquiv.surjective
-  letI algH : Algebra K Γ(H, ⊤) := ((g.appTop).hom.comp iK).toAlgebra
-  letI algΩ : Algebra K Ω := (iΩ.comp ((t.appTop).hom.comp iK)).toAlgebra
-  haveI : Module.Finite K Γ(H, ⊤) := by
+  let algH : Algebra K Γ(H, ⊤) := ((g.appTop).hom.comp iK).toAlgebra
+  let algΩ : Algebra K Ω := (iΩ.comp ((t.appTop).hom.comp iK)).toAlgebra
+  have : Module.Finite K Γ(H, ⊤) := by
     have h : ((g.appTop).hom.comp iK).Finite := hfin.comp (RingHom.Finite.of_surjective iK hiK)
     exact h
 
@@ -66,7 +59,7 @@ theorem finite_schemeHomOver_of_isFinite {H : Scheme.{u}} (g : H ⟶ Spec (CommR
     have h3 : z.1.appTop = w.1.appTop := CommRingCat.hom_ext h2
     apply Subtype.ext
     rw [← cancel_mono H.toSpecΓ, Scheme.toSpecΓ_naturality, Scheme.toSpecΓ_naturality, h3]
-  haveI : Finite (Γ(H, ⊤) →ₐ[K] Ω) := inferInstance
+  have : Finite (Γ(H, ⊤) →ₐ[K] Ω) := inferInstance
   exact Finite.of_injective Φ hΦ
 
 end FinitePoints
@@ -98,7 +91,7 @@ theorem finite_kernelPoints (LY : RelativeGroupLaw R fY) (u : SchemeHomOver fX f
     have h1 := congrArg (fun z : SchemeHomOver t (pullback.snd u.1 e) => z.1 ≫ pullback.fst u.1 e) h
     simp only [Φ, pullback.lift_fst] at h1
     exact Subtype.ext (Subtype.ext h1)
-  haveI := hfin
+  have := hfin
   exact Finite.of_injective Φ hΦ
 
 end KernelPoints
@@ -114,20 +107,20 @@ theorem isFinite (LX : RelativeGroupLaw K fX) (hX : AbelianSchemePropertyBundle 
       (LX.mul t x y) ⊚ u = LY.mul t (x ⊚ u) (y ⊚ u))
     (hker : IsFinite (pullback.snd u.1 (LY.one (𝟙 (Spec (CommRingCat.of K)))).1)) :
     IsFinite u.1 := by
-  haveI : Smooth fX := hX.smooth
-  haveI : IsProper fX := hX.proper
-  haveI : IsProper fY := hY.proper
-  haveI : LocallyOfFiniteType fX := inferInstance
-  haveI := hker
+  have : Smooth fX := hX.smooth
+  have : IsProper fX := hX.proper
+  have : IsProper fY := hY.proper
+  have : LocallyOfFiniteType fX := inferInstance
+  have := hker
 
-  haveI : LocallyQuasiFinite u.1 := by
+  have : LocallyQuasiFinite u.1 := by
     refine LX.locallyQuasiFinite_of_finite_setOf_schemeHomOverComp_eq_one LY u
       (fun t x y => hu t x y) ?_
     intro Ω _ _ t
     exact finite_kernelPoints LY u t (finite_schemeHomOver_of_isFinite _ Ω t)
 
-  haveI : IsProper (u.1 ≫ fY) := by rw [u.2]; infer_instance
-  haveI : IsProper u.1 := IsProper.of_comp u.1 fY
+  have : IsProper (u.1 ≫ fY) := by rw [u.2]; infer_instance
+  have : IsProper u.1 := IsProper.of_comp u.1 fY
   exact IsFinite.of_isProper_of_locallyQuasiFinite u.1
 
 end Finite
@@ -139,7 +132,7 @@ private lemma exists_ltSeries_comap_eq_last {R S : Type*} [CommRing R] [CommRing
     (l : LTSeries (PrimeSpectrum R)) :
     ∃ L : LTSeries (PrimeSpectrum S), L.length = l.length ∧
       PrimeSpectrum.comap (algebraMap R S) L.last = l.last := by
-  haveI : FaithfulSMul R S := (faithfulSMul_iff_algebraMap_injective R S).mpr hinj
+  have : FaithfulSMul R S := (faithfulSMul_iff_algebraMap_injective R S).mpr hinj
   induction l using RelSeries.inductionOn' with
   | singleton x =>
     obtain ⟨q, hq⟩ := Algebra.IsIntegral.comap_surjective R S x
@@ -177,7 +170,7 @@ theorem ringKrullDim_eq_of_isIntegral_of_injective {R S : Type*} [CommRing R] [C
     intro q1 q2 hlt
     rw [← PrimeSpectrum.asIdeal_lt_asIdeal]
     obtain ⟨y, hy2, hy1⟩ := SetLike.exists_of_lt ((PrimeSpectrum.asIdeal_lt_asIdeal _ _).mpr hlt)
-    exact Ideal.comap_lt_comap_of_integral_mem_sdiff
+    exact Ideal.under_lt_under_of_integral_mem_sdiff
       ((PrimeSpectrum.asIdeal_le_asIdeal _ _).mpr hlt.le) ⟨hy2, hy1⟩
       (Algebra.IsIntegral.isIntegral y)
 
@@ -189,8 +182,8 @@ theorem ringKrullDim_mvPolynomial_fin (k : Type u) [Field k] (s : ℕ) :
 theorem exists_ringKrullDim_eq_natCast (k : Type u) (A : Type*) [Field k] [CommRing A]
     [Nontrivial A] [Algebra k A] [Algebra.FiniteType k A] : ∃ n : ℕ, ringKrullDim A = n := by
   obtain ⟨s, g, hinj, hfin⟩ := exists_finite_inj_algHom_of_fg k A
-  letI : Algebra (MvPolynomial (Fin s) k) A := g.toRingHom.toAlgebra
-  haveI : Algebra.IsIntegral (MvPolynomial (Fin s) k) A := ⟨RingHom.Finite.to_isIntegral hfin⟩
+  let : Algebra (MvPolynomial (Fin s) k) A := g.toRingHom.toAlgebra
+  have : Algebra.IsIntegral (MvPolynomial (Fin s) k) A := ⟨RingHom.Finite.to_isIntegral hfin⟩
   refine ⟨s, ?_⟩
   rw [← ringKrullDim_mvPolynomial_fin k s]
   exact (ringKrullDim_eq_of_isIntegral_of_injective (R := MvPolynomial (Fin s) k) hinj).symm
@@ -199,21 +192,21 @@ theorem height_comap_eq (k : Type u) [Field k] {A B : Type*} [CommRing A] [CommR
     [IsDomain A] [IsDomain B] [Algebra k A] [Algebra k B] [Algebra.FiniteType k A]
     [Algebra.FiniteType k B] (φ : B →+* A) (hint : φ.IsIntegral) (hinj : Function.Injective φ)
     (P : Ideal A) [hP : P.IsPrime] : (P.comap φ).height = P.height := by
-  letI : Algebra B A := φ.toAlgebra
-  haveI : Algebra.IsIntegral B A := ⟨hint⟩
+  let : Algebra B A := φ.toAlgebra
+  have : Algebra.IsIntegral B A := ⟨hint⟩
   have hφ : algebraMap B A = φ := rfl
 
   obtain ⟨n, hn⟩ := exists_ringKrullDim_eq_natCast k A
   have hB : ringKrullDim B = n :=
     (ringKrullDim_eq_of_isIntegral_of_injective (R := B) (S := A) hinj).trans hn
 
-  haveI : Nontrivial (A ⧸ P) := Ideal.Quotient.nontrivial_iff.mpr hP.ne_top
-  haveI : Algebra.FiniteType k (A ⧸ P) :=
+  have : Nontrivial (A ⧸ P) := Ideal.Quotient.nontrivial_iff.mpr hP.ne_top
+  have : Algebra.FiniteType k (A ⧸ P) :=
     Algebra.FiniteType.of_surjective (Ideal.Quotient.mkₐ k P) Ideal.Quotient.mk_surjective
   obtain ⟨m, hm⟩ := exists_ringKrullDim_eq_natCast k (A ⧸ P)
   have hBq : ringKrullDim (B ⧸ P.comap φ) = m := by
     rw [← hφ]
-    haveI : Algebra.IsIntegral (B ⧸ P.comap (algebraMap B A)) (A ⧸ P) :=
+    have : Algebra.IsIntegral (B ⧸ P.comap (algebraMap B A)) (A ⧸ P) :=
       Algebra.IsIntegral.quotient
     exact (ringKrullDim_eq_of_isIntegral_of_injective (R := B ⧸ P.comap (algebraMap B A))
       (S := A ⧸ P) Ideal.algebraMap_quotient_injective).trans hm
@@ -223,7 +216,7 @@ theorem height_comap_eq (k : Type u) [Field k] {A B : Type*} [CommRing A] [CommR
   rw [hm, hn] at h1
   rw [hBq, hB] at h2
   rw [← WithBot.coe_natCast, ← WithBot.coe_natCast, ← WithBot.coe_add, WithBot.coe_inj] at h1 h2
-  have hm' : (m : ℕ∞) ≠ ⊤ := ENat.coe_ne_top m
+  have hm' : (m : ℕ∞) ≠ ⊤ := ENat.natCast_ne_top m
   exact WithTop.add_right_cancel hm' (h2.trans h1.symm)
 
 end RingTheory
@@ -253,8 +246,8 @@ theorem ringKrullDim_stalk_eq {X Y : Scheme.{u}} (fX : X ⟶ Spec (CommRingCat.o
   obtain ⟨V, hV, hyV, -⟩ := exists_isAffineOpen_mem_and_subset (X := Y) (x := h.base x) (U := ⊤) trivial
   have hU : IsAffineOpen (h ⁻¹ᵁ V) := hV.preimage h
   have hxU : x ∈ h ⁻¹ᵁ V := hyV
-  haveI : Nonempty (h ⁻¹ᵁ V) := ⟨⟨x, hxU⟩⟩
-  haveI : Nonempty V := ⟨⟨h.base x, hyV⟩⟩
+  have : Nonempty (h ⁻¹ᵁ V) := ⟨⟨x, hxU⟩⟩
+  have : Nonempty V := ⟨⟨h.base x, hyV⟩⟩
 
   set φ : Γ(Y, V) ⟶ Γ(X, h ⁻¹ᵁ V) := h.appLE V (h ⁻¹ᵁ V) le_rfl with hφ
   have hφapp : φ = h.app V := (Scheme.Hom.appLE_eq_app _).symm ▸ rfl
@@ -285,18 +278,18 @@ theorem ringKrullDim_stalk_eq {X Y : Scheme.{u}} (fX : X ⟶ Spec (CommRingCat.o
     have h2 := congrArg PrimeSpectrum.asIdeal h1
     exact h2
 
-  letI := X.presheaf.algebra_section_stalk (⟨x, hxU⟩ : h ⁻¹ᵁ V)
-  letI := Y.presheaf.algebra_section_stalk (⟨h.base x, hyV⟩ : V)
-  haveI : IsLocalization.AtPrime (X.presheaf.stalk x) px.asIdeal := hU.isLocalization_stalk ⟨x, hxU⟩
-  haveI : IsLocalization.AtPrime (Y.presheaf.stalk (h.base x)) py.asIdeal :=
+  let := X.presheaf.algebra_section_stalk (⟨x, hxU⟩ : h ⁻¹ᵁ V)
+  let := Y.presheaf.algebra_section_stalk (⟨h.base x, hyV⟩ : V)
+  have : IsLocalization.AtPrime (X.presheaf.stalk x) px.asIdeal := hU.isLocalization_stalk ⟨x, hxU⟩
+  have : IsLocalization.AtPrime (Y.presheaf.stalk (h.base x)) py.asIdeal :=
     hV.isLocalization_stalk ⟨h.base x, hyV⟩
   rw [IsLocalization.AtPrime.ringKrullDim_eq_height px.asIdeal (X.presheaf.stalk x),
     IsLocalization.AtPrime.ringKrullDim_eq_height py.asIdeal (Y.presheaf.stalk (h.base x))]
 
   obtain ⟨algA, hftA⟩ := exists_algebra_finiteType fX (h ⁻¹ᵁ V) hU
   obtain ⟨algB, hftB⟩ := exists_algebra_finiteType fY V hV
-  letI := algA
-  letI := algB
+  let := algA
+  let := algB
   have key := height_comap_eq K φ.hom hint hinj px.asIdeal
   rw [hcomap] at key
   rw [key]
@@ -310,20 +303,20 @@ variable {K : Type u} [Field K] {X Y : Scheme.{u}}
 
 theorem flat_stalkMap (hX : AbelianSchemePropertyBundle K fX) (hY : AbelianSchemePropertyBundle K fY)
     (u : SchemeHomOver fX fY) [IsFinite u.1] [Surjective u.1] (x : X) : (u.1.stalkMap x).hom.Flat := by
-  haveI : Smooth fX := hX.smooth
-  haveI : Smooth fY := hY.smooth
-  haveI : IsIntegral X := AbelianSchemePropertyBundle.isIntegral_of_field hX
-  haveI : IsIntegral Y := AbelianSchemePropertyBundle.isIntegral_of_field hY
-  haveI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian fX
-  haveI : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian fY
+  have : Smooth fX := hX.smooth
+  have : Smooth fY := hY.smooth
+  have : IsIntegral X := AbelianSchemePropertyBundle.isIntegral_of_field hX
+  have : IsIntegral Y := AbelianSchemePropertyBundle.isIntegral_of_field hY
+  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian fX
+  have : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian fY
 
-  haveI hx : IsRegularLocalRing (X.presheaf.stalk x) := Smooth.isRegularLocalRing_stalk (f := fX) x
-  haveI hy : IsRegularLocalRing (Y.presheaf.stalk (u.1.base x)) :=
+  have hx : IsRegularLocalRing (X.presheaf.stalk x) := Smooth.isRegularLocalRing_stalk (f := fX) x
+  have hy : IsRegularLocalRing (Y.presheaf.stalk (u.1.base x)) :=
     Smooth.isRegularLocalRing_stalk (f := fY) (u.1.base x)
 
-  letI alg : Algebra (Y.presheaf.stalk (u.1.base x)) (X.presheaf.stalk x) :=
+  let alg : Algebra (Y.presheaf.stalk (u.1.base x)) (X.presheaf.stalk x) :=
     (u.1.stalkMap x).hom.toAlgebra
-  haveI : IsLocalHom (algebraMap (Y.presheaf.stalk (u.1.base x)) (X.presheaf.stalk x)) :=
+  have : IsLocalHom (algebraMap (Y.presheaf.stalk (u.1.base x)) (X.presheaf.stalk x)) :=
     inferInstanceAs (IsLocalHom (u.1.stalkMap x).hom)
 
   have exists_place_above₆ : ringKrullDim ((X.presheaf.stalk x) ⧸
@@ -346,8 +339,8 @@ theorem main (LX : RelativeGroupLaw K fX) (hX : AbelianSchemePropertyBundle K fX
     (hsurj : Surjective u.1)
     (hker : IsFinite (pullback.snd u.1 (LY.one (𝟙 (Spec (CommRingCat.of K)))).1)) :
     IsFinite u.1 ∧ Flat u.1 := by
-  haveI : IsFinite u.1 := isFinite LX hX LY hY u (fun t x y => hu t x y) hker
-  haveI := hsurj
+  have : IsFinite u.1 := isFinite LX hX LY hY u (fun t x y => hu t x y) hker
+  have := hsurj
   exact ⟨inferInstance, Flat.of_stalkMap u.1 (flat_stalkMap hX hY u)⟩
 
 end Flatness

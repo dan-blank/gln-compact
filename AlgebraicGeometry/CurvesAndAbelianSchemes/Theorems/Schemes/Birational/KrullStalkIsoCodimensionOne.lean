@@ -1,4 +1,3 @@
-import Mathlib
 import ForMathlib.Compatibility.Declarations
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
@@ -20,18 +19,18 @@ theorem solution
   classical
 
   have hLN : IsLocallyNoetherian P := LocallyOfFiniteType.isLocallyNoetherian p
-  haveI hDom : IsDomain (P.presheaf.stalk w) := inferInstance
-  haveI hFR : IsFractionRing (P.presheaf.stalk w) P.functionField := inferInstance
+  have hDom : IsDomain (P.presheaf.stalk w) := inferInstance
+  have hFR : IsFractionRing (P.presheaf.stalk w) P.functionField := inferInstance
   have hK1 : Ring.KrullDimLE 1 (P.presheaf.stalk w) := Ring.krullDimLE_iff.mpr (by simp [hw₁])
   have h4 : IsIntegrallyClosed (P.presheaf.stalk w) ∧ ∀ Q : Ideal (P.presheaf.stalk w), Q ≠ ⊥ →
       Q.IsPrime → Q = IsLocalRing.maximalIdeal (P.presheaf.stalk w) :=
     ⟨hwn, fun Q hQ hQ' => IsLocalRing.eq_maximalIdeal
       ((Ring.krullDimLE_one_iff_of_noZeroDivisors.mp hK1) Q hQ hQ')⟩
-  haveI hVal : ValuationRing (P.presheaf.stalk w) :=
+  have hVal : ValuationRing (P.presheaf.stalk w) :=
     ((tfae_of_isNoetherianRing_of_isLocalRing_of_isDomain (P.presheaf.stalk w)).out 4 2).mp h4
 
   obtain ⟨x, hx⟩ := hW
-  haveI hVne : Nonempty (π ⁻¹ᵁ W) := ⟨(inv (π ∣_ W)).base ⟨x, hx⟩⟩
+  have hVne : Nonempty (π ⁻¹ᵁ W) := ⟨(inv (π ∣_ W)).base ⟨x, hx⟩⟩
   let η : ↥(π ⁻¹ᵁ W) := genericPoint (π ⁻¹ᵁ W)
   have hη : (π ⁻¹ᵁ W).ι.base η = genericPoint P' := genericPoint_eq_of_isOpenImmersion _
   have hg : (π ⁻¹ᵁ W).ι ≫ π = (π ∣_ W) ≫ W.ι := (morphismRestrict_ι π W).symm

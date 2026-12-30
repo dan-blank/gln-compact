@@ -1,9 +1,6 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.OrderedAffineCover
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.OfModules
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.TwoAffineOpenCover.SectionsFlat
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.LocallyFree.ProjectiveSections
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_flat_cochain_ofModules_of_locallyTrivial
 
@@ -50,17 +47,17 @@ theorem solution
     (K : V.OrderedAffineCover) (i : ℕ) :
     Module.Flat R ((OModulePresheaf.ofModules π M).cochain K i) := by
   classical
-  haveI : V.IsSeparated := by
+  have : V.IsSeparated := by
     constructor
     rw [show terminal.from V = π ≫ terminal.from _ from terminal.hom_ext _ _]
     infer_instance
-  haveI : ∀ s : K.Idx i, Module.Flat R ((OModulePresheaf.ofModules π M).obj (K.inter s)) := fun s => by
+  have : ∀ s : K.Idx i, Module.Flat R ((OModulePresheaf.ofModules π M).obj (K.inter s)) := fun s => by
     have isAffineOpen_coverInter : IsAffineOpen (K.inter s) := CechFlatSol.isAffineOpen_inter K i s
-    letI := Scheme.TwoAffineOpenCover.algebraOfHom π (K.inter s)
-    haveI : Module.Flat R Γ(V, K.inter s) := Scheme.TwoAffineOpenCover.flat_sections_of_flat π _ isAffineOpen_coverInter
-    haveI : Module.Projective Γ(V, K.inter s) ((OModulePresheaf.ofModules π M).obj (K.inter s)) :=
+    let := Scheme.TwoAffineOpenCover.algebraOfHom π (K.inter s)
+    have : Module.Flat R Γ(V, K.inter s) := Scheme.TwoAffineOpenCover.flat_sections_of_flat π _ isAffineOpen_coverInter
+    have : Module.Projective Γ(V, K.inter s) ((OModulePresheaf.ofModules π M).obj (K.inter s)) :=
       Scheme.Modules.projective_sections_of_locallyTrivial M htriv ⟨K.inter s, isAffineOpen_coverInter⟩
-    haveI : Module.Flat Γ(V, K.inter s) ((OModulePresheaf.ofModules π M).obj (K.inter s)) :=
+    have : Module.Flat Γ(V, K.inter s) ((OModulePresheaf.ofModules π M).obj (K.inter s)) :=
       Module.Flat.of_projective
     exact Module.Flat.trans R Γ(V, K.inter s) ((OModulePresheaf.ofModules π M).obj (K.inter s))
   exact Module.Flat.of_linearEquiv

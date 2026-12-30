@@ -1,6 +1,4 @@
-import Mathlib
 import ForMathlib.Compatibility.Declarations
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Rigidity.RigidityLemma
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Proper.ExtensionFromLaurent
@@ -191,13 +189,13 @@ theorem val_b₀_X_pow (n : ℕ) : (b₀ S (Polynomial.X ^ n)).val =
     Localization.mk (X1 S ^ n) (⟨X0 S ^ n, n, rfl⟩ : Submonoid.powers (X0 S)) := by
   rw [map_pow, b₀_X, val_pow, val_t₀, Localization.mk_pow]
   congr 1
-  exact Subtype.ext (by simp [SubmonoidClass.coe_pow])
+  exact Subtype.ext (by simp)
 
 theorem val_b₁_X_pow (n : ℕ) : (b₁ S (Polynomial.X ^ n)).val =
     Localization.mk (X0 S ^ n) (⟨X1 S ^ n, n, rfl⟩ : Submonoid.powers (X1 S)) := by
   rw [map_pow, b₁_X, val_pow, val_t₁, Localization.mk_pow]
   congr 1
-  exact Subtype.ext (by simp [SubmonoidClass.coe_pow])
+  exact Subtype.ext (by simp)
 
 theorem b₀_surjective : Function.Surjective (b₀ S) := by
   refine surjective_of_gens S (X_mem S 0) (b₀ S) (b₀_C S) fun a ai hai => ⟨Polynomial.X ^ ai 1, ?_⟩
@@ -269,8 +267,8 @@ def B₀₁ : LaurentPolynomial S ≃+* Away (𝒜 S) (X01 S) :=
     (by rw [Submonoid.map_powers]; simp)
 
 theorem B₀₁_toLaurent (p : Polynomial S) : B₀₁ S (Polynomial.toLaurent p) = m₀ S (B₀ S p) := by
-  letI := (m₀ S).toAlgebra
-  haveI := isLocalization_m₀ S
+  let := (m₀ S).toAlgebra
+  have := isLocalization_m₀ S
   rw [← LaurentPolynomial.algebraMap_eq_toLaurent]
   exact IsLocalization.ringEquivOfRingEquiv_eq _ p
 
@@ -472,7 +470,7 @@ scoped instance isOpenImmersion_toLaurentInv :
     IsOpenImmersion (Spec.map (CommRingCat.ofHom (((LaurentPolynomial.invert (R := S)).toRingEquiv.toRingHom).comp
       (Polynomial.toLaurent : Polynomial S →+* LaurentPolynomial S)))) := by
   rw [CommRingCat.ofHom_comp, Spec.map_comp]
-  haveI : IsIso (Spec.map (CommRingCat.ofHom (LaurentPolynomial.invert (R := S)).toRingEquiv.toRingHom)) := by
+  have : IsIso (Spec.map (CommRingCat.ofHom (LaurentPolynomial.invert (R := S)).toRingEquiv.toRingHom)) := by
     change IsIso (specIso (LaurentPolynomial.invert (R := S)).toRingEquiv).hom
     infer_instance
   infer_instance
@@ -494,12 +492,12 @@ theorem isIntegral [IsDomain S] : IsIntegral (Proj (𝒜 S)) := by
         rcases (Set.eq_univ_iff_forall.mp (cover S) x) with ⟨y, hy⟩ | ⟨y, hy⟩
         · exact ⟨false, y, hy⟩
         · exact ⟨true, y, hy⟩)
-  haveI : ∀ b, IsReduced (𝒰.X b) := fun b => inferInstanceAs (IsReduced (Spec (CommRingCat.of (Polynomial S))))
+  have : ∀ b, IsReduced (𝒰.X b) := fun b => inferInstanceAs (IsReduced (Spec (CommRingCat.of (Polynomial S))))
   have hred : IsReduced (Proj (𝒜 S)) := IsReduced.of_openCover _ 𝒰
 
-  haveI : IrreducibleSpace ↥(Spec (CommRingCat.of (Polynomial S))) :=
+  have : IrreducibleSpace ↥(Spec (CommRingCat.of (Polynomial S))) :=
     inferInstanceAs (IrreducibleSpace (PrimeSpectrum (Polynomial S)))
-  haveI : IrreducibleSpace ↥(Spec (CommRingCat.of (LaurentPolynomial S))) :=
+  have : IrreducibleSpace ↥(Spec (CommRingCat.of (LaurentPolynomial S))) :=
     inferInstanceAs (IrreducibleSpace (PrimeSpectrum (LaurentPolynomial S)))
   have h0 : IsIrreducible (Set.range (i₀ S).base) := by
     rw [← Set.image_univ]
@@ -669,7 +667,7 @@ theorem f₀_comp_algebraMap_eq :
       f₁ S ≫ Spec.map (CommRingCat.ofHom (algebraMap S S[X])) := by
   simp only [← Spec.map_comp, ← CommRingCat.ofHom_comp]
   congr 2
-  ext a <;> simp
+  ext a; simp
 
 def toSpec : ProjectiveLine S ⟶ Spec (CommRingCat.of S) :=
   pushout.desc (Spec.map (CommRingCat.ofHom (algebraMap S S[X])))
@@ -762,15 +760,15 @@ theorem range_ι₁_inter_range_ι₀_nonempty [Nontrivial S] :
 
 scoped instance isIntegral [IsDomain S] : IsIntegral (ProjectiveLine S) := by
   let 𝒰 := Scheme.IsLocallyDirected.openCover (span (f₀ S) (f₁ S))
-  haveI : IsDomain S[T;T⁻¹] :=
+  have : IsDomain S[T;T⁻¹] :=
     IsLocalization.isDomain_of_le_nonZeroDivisors (M := Submonoid.powers (X : S[X])) S[T;T⁻¹]
       (powers_le_nonZeroDivisors_of_noZeroDivisors Polynomial.X_ne_zero)
-  haveI : ∀ i, IsReduced (𝒰.X i) := by
+  have : ∀ i, IsReduced (𝒰.X i) := by
     rintro (_ | _ | _)
     · change IsReduced (Gm S); infer_instance
     · change IsReduced (A1 S); infer_instance
     · change IsReduced (A1 S); infer_instance
-  haveI : IsReduced (ProjectiveLine S) := IsReduced.of_openCover _ 𝒰
+  have : IsReduced (ProjectiveLine S) := IsReduced.of_openCover _ 𝒰
   have hA : IsIrreducible (Set.range (ι₀ S).base) := by
     rw [← Set.image_univ]
     exact (IrreducibleSpace.isIrreducible_univ (A1 S)).image _
@@ -786,7 +784,7 @@ scoped instance isIntegral [IsDomain S] : IsIntegral (ProjectiveLine S) := by
   have huniv : closure (Set.range (ι₀ S).base) = Set.univ :=
     Set.eq_univ_of_univ_subset fun x _ =>
       (mem_range_ι₀_or_mem_range_ι₁ S x).elim (fun h => subset_closure h) fun h => hBA h
-  haveI : IrreducibleSpace (ProjectiveLine S) := by
+  have : IrreducibleSpace (ProjectiveLine S) := by
     rw [irreducibleSpace_def, Set.top_eq_univ, ← huniv]
     exact hA.closure
   exact isIntegral_of_irreducibleSpace_of_isReduced _
@@ -897,9 +895,9 @@ theorem ι₁_map : ι₁ S' ≫ map φ = Spec.map (CommRingCat.ofHom (Polynomia
 theorem map_toSpec : map φ ≫ toSpec S = toSpec S' ≫ Spec.map (CommRingCat.ofHom φ) := by
   apply hom_ext
   · rw [ι₀_map_assoc, ι₀_toSpec, ι₀_toSpec_assoc, ← Spec.map_comp, ← Spec.map_comp]
-    congr 1; ext x <;> simp
+    congr 1; ext x; simp
   · rw [ι₁_map_assoc, ι₁_toSpec, ι₁_toSpec_assoc, ← Spec.map_comp, ← Spec.map_comp]
-    congr 1; ext x <;> simp
+    congr 1; ext x; simp
 
 @[reassoc]
 theorem pt_map (s : S) : pt S' (φ s) ≫ map φ = Spec.map (CommRingCat.ofHom φ) ≫ pt S s := by
@@ -959,7 +957,7 @@ theorem isPullback_chart :
     IsPullback (Spec.map (CommRingCat.ofHom (Polynomial.mapRingHom φ)))
       (Spec.map (CommRingCat.ofHom (algebraMap S' S'[X])))
       (Spec.map (CommRingCat.ofHom (algebraMap S S[X]))) (Spec.map (CommRingCat.ofHom φ)) := by
-  letI := φ.toAlgebra
+  let := φ.toAlgebra
   have h := CommRingCat.isPushout_of_isPushout S S' S[X] S'[X]
 
   have := isPullback_SpecMap_of_isPushout _ _ _ _ h
@@ -1201,7 +1199,7 @@ theorem laurentScalingCoaction_comp_invert :
         (polynomialToLaurentCoeffPolynomial k) := by
   refine Polynomial.ringHom_ext (fun a => ?_) ?_
   · simp [Polynomial.toLaurent_C, laurentScalingCoaction_C, actA'_C]
-  · simp [Polynomial.toLaurent_C, Polynomial.toLaurent_X, laurentScalingCoaction_T_neg_one, actA'_X]
+  · simp [Polynomial.toLaurent_X, laurentScalingCoaction_T_neg_one, actA'_X]
 
 def act : ProjectiveLine k[T;T⁻¹] ⟶ ProjectiveLine k :=
   homOfRingHoms (actA k) (polynomialToLaurentCoeffPolynomial k) (actB k) (IsLocalization.Away.lift_comp (x := (X : k[X])) _)
@@ -1216,10 +1214,10 @@ theorem act_toSpec : act k ≫ toSpec k =
   apply ProjectiveLine.hom_ext
   · rw [act, ι₀_homOfRingHoms_assoc, ι₀_toSpec,
       ι₀_toSpec_assoc, ← Spec.map_comp, ← Spec.map_comp]
-    congr 1; ext x <;> simp
+    congr 1; ext x; simp
   · rw [act, ι₁_homOfRingHoms_assoc, ι₁_toSpec,
       ι₁_toSpec_assoc, ← Spec.map_comp, ← Spec.map_comp]
-    congr 1; ext x <;> simp
+    congr 1; ext x; simp
 
 theorem σ_act : σ k ≫ act k = 𝟙 _ := by
   apply ProjectiveLine.hom_ext
@@ -1256,7 +1254,7 @@ theorem pt_zero_act : pt k[T;T⁻¹] 0 ≫ act k =
   apply CommRingCat.hom_ext
   refine Polynomial.ringHom_ext (fun a => ?_) ?_
   · simp
-  · simp <;> try rfl
+  · simp
 
 theorem pt_zero_π : pt k[T;T⁻¹] 0 ≫ π k =
     Spec.map (CommRingCat.ofHom (algebraMap k k[T;T⁻¹])) ≫ pt k 0 := by
@@ -1269,7 +1267,7 @@ theorem pt_one_act : pt k[T;T⁻¹] 1 ≫ act k = f₀ k ≫ ι₀ k := by
   apply CommRingCat.hom_ext
   refine Polynomial.ringHom_ext (fun a => ?_) ?_
   · simp [Polynomial.toLaurent_C]
-  · simp [Polynomial.toLaurent_C, Polynomial.toLaurent_X]
+  · simp [Polynomial.toLaurent_X]
 
 theorem pt_one_π : pt k[T;T⁻¹] 1 ≫ π k =
     Spec.map (CommRingCat.ofHom (algebraMap k k[T;T⁻¹])) ≫ pt k 1 := by
@@ -1277,7 +1275,7 @@ theorem pt_one_π : pt k[T;T⁻¹] 1 ≫ π k =
   rwa [map_one] at this
 
 theorem connectedSpace_Gm : ConnectedSpace (Spec (CommRingCat.of k[T;T⁻¹])) := by
-  haveI : IsDomain k[T;T⁻¹] :=
+  have : IsDomain k[T;T⁻¹] :=
     IsLocalization.isDomain_of_le_nonZeroDivisors (M := Submonoid.powers (X : k[X])) k[T;T⁻¹]
       (powers_le_nonZeroDivisors_of_noZeroDivisors Polynomial.X_ne_zero)
   infer_instance
@@ -1340,7 +1338,7 @@ theorem f₀_ι₀_comp_eq [IsProper (toSpec k)] (hA : AbelianSchemePropertyBund
     (ψ : ProjectiveLine k ⟶ A) (hψ : ψ ≫ f = toSpec k) :
     f₀ k ≫ ι₀ k ≫ ψ = Spec.map (CommRingCat.ofHom (algebraMap k k[T;T⁻¹])) ≫ pt k 1 ≫ ψ := by
   obtain ⟨G⟩ := hA.hasGroupLaw
-  haveI := hA.proper
+  have := hA.proper
 
   let fY : Spec (CommRingCat.of k[T;T⁻¹]) ⟶ Spec (CommRingCat.of k) :=
     Spec.map (CommRingCat.ofHom (algebraMap k k[T;T⁻¹]))
@@ -1418,8 +1416,8 @@ theorem exists_eq_comp_of_hom_spec_polynomial (hA : AbelianSchemePropertyBundle 
     (hψ₀ : ψ₀ ≫ f = Spec.map (CommRingCat.ofHom (algebraMap k (Polynomial k)))) :
     ∃ a : Spec (CommRingCat.of k) ⟶ A, a ≫ f = 𝟙 _ ∧
       ψ₀ = Spec.map (CommRingCat.ofHom (algebraMap k (Polynomial k))) ≫ a := by
-  haveI := hA.proper
-  haveI := isProper_toSpec k
+  have := hA.proper
+  have := isProper_toSpec k
 
   let inv : k[T;T⁻¹] →+* k[T;T⁻¹] := (LaurentPolynomial.invert (R := k)).toRingEquiv.toRingHom
   obtain ⟨ψ₁, hψ₁, hψ₁f⟩ := AlgebraicGeometry.exists_toLaurent_comp_eq_of_isProper f
@@ -1445,7 +1443,7 @@ theorem exists_eq_comp_of_hom_spec_polynomial (hA : AbelianSchemePropertyBundle 
   have core := f₀_ι₀_comp_eq hA ψ hψ
   rw [hι₀ψ] at core
 
-  haveI := isDominant_f₀ (k := k)
+  have := isDominant_f₀ (k := k)
   refine ⟨pt k 1 ≫ ψ, by rw [Category.assoc, hψ, pt_toSpec], ?_⟩
   refine ext_of_isDominant_of_isSeparated f
     (by rw [Category.assoc, Category.assoc, hψ, pt_toSpec, Category.comp_id, hψ₀]) (f₀ k) ?_
@@ -1461,7 +1459,7 @@ theorem exists_point_eq_of_hom_torus_abelianVariety
     (hφ : φ ≫ f = Spec.map (CommRingCat.ofHom (algebraMap k (LaurentPolynomial k)))) :
     ∃ a : Spec (CommRingCat.of k) ⟶ A, a ≫ f = 𝟙 _ ∧
       φ = Spec.map (CommRingCat.ofHom (algebraMap k (LaurentPolynomial k))) ≫ a := by
-  haveI := hA.proper
+  have := hA.proper
   obtain ⟨ψ₀, hψ₀, hψ₀f⟩ := AlgebraicGeometry.exists_toLaurent_comp_eq_of_isProper f φ hφ
   obtain ⟨a, ha, h0⟩ := exists_eq_comp_of_hom_spec_polynomial hA ψ₀ hψ₀f
   refine ⟨a, ha, ?_⟩

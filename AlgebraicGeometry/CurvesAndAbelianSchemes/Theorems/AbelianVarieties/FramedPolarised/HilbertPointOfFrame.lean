@@ -1,17 +1,9 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Basic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.HilbertFunctor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisedAbelianScheme
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.MonoidalLocalization
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.ModuliSpaces.HilbertFunctor.IdealOfClosedSubscheme
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.ModuliSpaces.HilbertFunctor.PointOfTruncatedIdeal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.ModuliSpaces.HilbertFunctor.GeometricFibreSections
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.ModuliSpaces.HilbertFunctor.UniformHilbertPolynomialBound
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.ModuliSpaces.HilbertFunctor.PointOfFlatSubscheme
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.LineBundleOfMorphism
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.FramedPolarised.GeometricFibreHilbertFunction
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.FramedPolarisedAbelianScheme
 section
 namespace FermatProofs.S_AlgebraicGeometry_HilbertFunctor_exists_point_forall_mem_iff_of_isClosedImmersion_of_forall_geomFibreH0Finrank_eq_eval
 attribute [-instance] AlgebraicGeometry.OModulePresheaf.isScalarTower AlgebraicGeometry.Scheme.OrderedAffineCover.instLinearOrder AlgebraicGeometry.OModulePresheaf.module AlgebraicGeometry.Scheme.OrderedAffineCover.instFintype AlgebraicGeometry.Scheme.OrderedAffineCover.instFintypeIdx AlgebraicGeometry.OModulePresheaf.addCommGroup AlgebraicGeometry.Scheme.OrderedAffineCover.instDecidableEqIdx AlgebraicGeometry.OModulePresheaf.moduleSections TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free AlgebraicGeometry.ProjSpace.twistObj.addCommGroup AlgebraicGeometry.ProjSpace.twistFam.module AlgebraicGeometry.ProjSpace.twistObj.module AlgebraicGeometry.ProjSpace.twistObj.moduleSections AlgebraicGeometry.ProjSpace.twistFam.addCommGroup ProjSpaceCech.GradedModule.H.module
@@ -84,7 +76,7 @@ theorem solution
     have h3 := hP' d hD1
     have h4 : hilbertFunctionOf n P' D₁ d = Module.finrank k (piece I d) := by
       have : ¬ d < D₁ := Nat.not_lt.mpr hD1
-      simp only [hilbertFunctionOf, this, if_false]
+      simp only [hilbertFunctionOf, this, ite_false]
       rw [← h3, Int.floor_natCast]
       exact Int.toNat_natCast _
     have h5 : ((hilbertFunctionOf n P' D₁ d : ℕ) : ℚ) = P.eval (d : ℚ) := by
@@ -281,7 +273,7 @@ theorem allVanish_mul_X (k : Fin (n + 1)) {f : MvPolynomial (Fin (n + 1)) A} (hf
   cases d with
   | zero =>
     have h0 : homogeneousComponent 0 (X k * f) = 0 := by
-      rw [homogeneousComponent_zero, coeff_X_mul', if_neg (by simp), C_0]
+      rw [homogeneousComponent_zero, coeff_X_mul', ite_eq_right (by simp), C_0]
     rw [vanishes_congr ι _ (Submodule.zero_mem _) h0]
     exact vanishes_zero ι 0
   | succ j =>
@@ -317,15 +309,15 @@ theorem vanishes_of_mem_span (m d : ℕ) (F : MvPolynomial (Fin (n + 1)) A) (hF 
     have hc := homogeneousComponent_of_mem (m := d') ((MvPolynomial.mem_homogeneousSubmodule dG G).mpr hG)
     by_cases hdd : d' = dG
     · subst hdd
-      rw [if_pos rfl] at hc
+      rw [ite_eq_left rfl] at hc
       rw [vanishes_congr ι _ ((MvPolynomial.mem_homogeneousSubmodule _ G).mpr hG) hc]
       exact vG
-    · rw [if_neg hdd] at hc
+    · rw [ite_eq_right hdd] at hc
       rw [vanishes_congr ι _ (Submodule.zero_mem _) hc]
       exact vanishes_zero ι d'
   have h := hall d
   have hc := homogeneousComponent_of_mem (m := d) ((MvPolynomial.mem_homogeneousSubmodule d F).mpr hF)
-  rw [if_pos rfl] at hc
+  rw [ite_eq_left rfl] at hc
   exact (vanishes_congr ι _ ((MvPolynomial.mem_homogeneousSubmodule d F).mpr hF) hc).mp h
 
 end FramedHilbPoint
@@ -356,7 +348,7 @@ theorem solution
   obtain ⟨D₂, hFD⟩ :=
     AlgebraicGeometry.HilbertFunctor.exists_point_forall_mem_iff_of_isClosedImmersion_of_forall_geomFibreH0Finrank_eq_eval N _ hP
   refine ⟨max D₀ D₂, fun m hm R _ Xf => ?_⟩
-  haveI : Smooth Xf.f := Xf.bundle.smooth
+  have : Smooth Xf.f := Xf.bundle.smooth
   have hflat : Flat (Xf.frame.toProj ≫ ProjSpace.π R N) := by rw [Xf.frame.toProj_π]; infer_instance
   have hlfp : LocallyOfFinitePresentation (Xf.frame.toProj ≫ ProjSpace.π R N) := by rw [Xf.frame.toProj_π]; infer_instance
   obtain ⟨p, hp⟩ := h17 m (le_trans (le_max_left _ _) hm) R Xf.A Xf.frame.toProj Xf.frame_isClosedImmersion hflat hlfp (by
@@ -366,7 +358,7 @@ theorem solution
     refine hFD m (le_trans (le_max_right _ _) hm) k Zk ιk hιk 𝓛 h𝓛 𝔓 h𝔓 ⟨1, fun d hd => ?_⟩
     rw [AlgebraicGeometry.FramedPolarisedAbelianScheme.geomFibreH0Finrank_natRec_tensor_eq_of_realisation g N n R Xf k Zk ιk e hιk he hcomp 𝓛 h𝓛 𝔓 h𝔓 d hd]
     push_cast
-    simp [Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.eval_C, Polynomial.eval_X])
+    simp [Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.eval_X])
   refine ⟨p, fun d hd F hF => ?_⟩
   constructor
   · intro hFI

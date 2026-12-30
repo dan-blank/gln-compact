@@ -1,17 +1,9 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ThetaGroups.AdaptedFrame
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Basic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjPresentation.BaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjPresentation.TransportIso
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjPresentation.Pullback
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModulePullback.CompLocalSection
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.BaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjPresentation.UniqueUpToBaseUnit
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.GlobalFunctions.JacobianGlobalFunctionsOfBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoAffineOpenCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ThetaGroups.GroupLaw
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.FramedPolarised.FrameBasis
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.ThetaGroup.BaseChangeHom
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.ThetaGroup.ActionByAdditiveCharacter
 section
 namespace FermatProofs.S_AlgebraicGeometry_Polarisation_SchrodingerFrame_exists_sigma_eq_baseScalar_smul_of_isUnit
@@ -153,9 +145,9 @@ theorem solution
           Γ((Scheme.Modules.pullback b).obj ((Scheme.Modules.pullback (pullback.fst X.f (𝟙 _))).obj X.pol), ⊤)) =
         Polarisation.baseScalar X'.f (𝟙 (Spec (CommRingCat.of S'))) u • τ' i := by
   classical
-  letI algφ : Algebra S S' := φ.toAlgebra
+  let algφ : Algebra S S' := φ.toAlgebra
   have hφ : (algebraMap S S' : S →+* S') = φ := rfl
-  haveI : IsIso (pullback.fst X'.f (𝟙 (Spec (CommRingCat.of S')))) := inferInstance
+  have : IsIso (pullback.fst X'.f (𝟙 (Spec (CommRingCat.of S')))) := inferInstance
   have hsnd' : (pullback.fst X'.f (𝟙 (Spec (CommRingCat.of S')))) ≫ X'.f = (pullback.snd X'.f (𝟙 (Spec (CommRingCat.of S')))) := by rw [pullback.condition, Category.comp_id]
 
   have sq : IsPullback (b ≫ (pullback.fst X.f (𝟙 (Spec (CommRingCat.of S))))) (pullback.snd X'.f (𝟙 (Spec (CommRingCat.of S')))) X.f (Spec.map (CommRingCat.ofHom (algebraMap S S'))) := by

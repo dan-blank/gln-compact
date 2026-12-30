@@ -1,7 +1,5 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Descent.DescendToFiniteSubextension
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Descent.MorphismEqOfFieldBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Descent.FiniteGaloisDescentMorphisms
 section
 namespace FermatProofs.S_AlgebraicGeometry_exists_intermediateField_isGalois_galois_twist_comp_pullback_map_eq
@@ -63,7 +61,7 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 theorem eq_of_comp_eq_of_isSchemeTheoreticallyDominant {X' X Y : Scheme.{0}} (m : X' ⟶ X)
     [IsSchemeTheoreticallyDominant m] [Y.IsSeparated] (g₁ g₂ : X ⟶ Y) (h : m ≫ g₁ = m ≫ g₂) : g₁ = g₂ := by
   let e := equalizer.ι g₁ g₂
-  haveI : IsClosedImmersion e := inferInstance
+  have : IsClosedImmersion e := inferInstance
   let l := equalizer.lift _ h
   have hl : l ≫ e = m := equalizer.lift_ι _ _
   have hker : e.ker = ⊥ := by
@@ -71,7 +69,7 @@ theorem eq_of_comp_eq_of_isSchemeTheoreticallyDominant {X' X Y : Scheme.{0}} (m 
     have := Scheme.Hom.le_ker_comp l e
     rw [hl, Scheme.Hom.ker_eq_bot m] at this
     exact this
-  haveI : IsIso e := IsClosedImmersion.isIso_iff_ker_eq_bot.mpr hker
+  have : IsIso e := IsClosedImmersion.isIso_iff_ker_eq_bot.mpr hker
   exact eq_of_epi_equalizer
 
 theorem isSchemeTheoreticallyDominant_specMap_of_injective'
@@ -105,9 +103,9 @@ theorem isSchemeTheoreticallyDominant_levelMap
   set ι := Spec.map (CommRingCat.ofHom (algebraMap L K)) with hιdef
   set gL := Spec.map (CommRingCat.ofHom (algebraMap k L)) with hgL
   set gK := Spec.map (CommRingCat.ofHom (algebraMap k K)) with hgK
-  haveI : IsSchemeTheoreticallyDominant ι :=
+  have : IsSchemeTheoreticallyDominant ι :=
     isSchemeTheoreticallyDominant_specMap_of_injective' (algebraMap L K) (algebraMap L K).injective
-  haveI : IsSchemeTheoreticallyDominant (pullback.fst (pullback.snd fX gL) ι) := inferInstance
+  have : IsSchemeTheoreticallyDominant (pullback.fst (pullback.snd fX gL) ι) := inferInstance
 
   let Φ : pullback (pullback.snd fX gL) ι ≅ pullback fX gK :=
     pullbackLeftPullbackSndIso fX gL ι ≪≫ pullback.congrHom rfl hι
@@ -197,8 +195,8 @@ theorem twist_comm
     · simp only [Category.assoc, map_fst', Category.comp_id]
     · simp only [Category.assoc, map_snd', map_snd'_assoc, hσι]
 
-  haveI := isSchemeTheoreticallyDominant_levelMap fX L hι
-  haveI : (pullback fY (Spec.map (CommRingCat.ofHom (algebraMap k L)))).IsSeparated := by
+  have := isSchemeTheoreticallyDominant_levelMap fX L hι
+  have : (pullback fY (Spec.map (CommRingCat.ofHom (algebraMap k L)))).IsSeparated := by
     rw [Scheme.isSeparated_iff, ← terminal.comp_from (pullback.snd fY (Spec.map (CommRingCat.ofHom (algebraMap k L))))]
     infer_instance
   apply eq_of_comp_eq_of_isSchemeTheoreticallyDominant
@@ -257,13 +255,13 @@ theorem solution
 
   obtain ⟨L₀, hL₀fin, g₀, hι₀, hg₀L, hsq₀⟩ :=
     AlgebraicGeometry.exists_intermediateField_finiteDimensional_comp_pullback_map_eq_of_isAlgebraic k K X Y fX fY f hf
-  haveI := hL₀fin
+  have := hL₀fin
 
   let L : IntermediateField k K := IntermediateField.normalClosure k L₀ K
   have hL₀L : L₀ ≤ L := IntermediateField.le_normalClosure L₀
-  haveI : FiniteDimensional k L := normalClosure.is_finiteDimensional k L₀ K
-  haveI : Normal k L := normalClosure.normal k L₀ K
-  haveI : IsGalois k L := IsGalois.mk
+  have : FiniteDimensional k L := normalClosure.is_finiteDimensional k L₀ K
+  have : Normal k L := normalClosure.normal k L₀ K
+  have : IsGalois k L := IsGalois.mk
 
   have hι : Spec.map (CommRingCat.ofHom (algebraMap L K)) ≫ Spec.map (CommRingCat.ofHom (algebraMap k L)) =
       Spec.map (CommRingCat.ofHom (algebraMap k K)) := by
@@ -403,8 +401,8 @@ theorem solution
 
   obtain ⟨L, hIsLocallyFiniteVector, hLgal, gL, hι, hgL, hgalL, hsq⟩ :=
     AlgebraicGeometry.exists_intermediateField_isGalois_galois_twist_comp_pullback_map_eq k K X Y fX fY f hf hgal
-  haveI := hIsLocallyFiniteVector
-  haveI := hLgal
+  have := hIsLocallyFiniteVector
+  have := hLgal
 
   obtain ⟨g, hg, hgeq, _huniqL⟩ := AlgebraicGeometry.exists_unique_eq_pullback_map_of_forall_galois_twist_comp_eq_of_finiteDimensional k L X Y fX fY gL hgL hgalL
   refine ⟨g, hg, ?_, ?_⟩

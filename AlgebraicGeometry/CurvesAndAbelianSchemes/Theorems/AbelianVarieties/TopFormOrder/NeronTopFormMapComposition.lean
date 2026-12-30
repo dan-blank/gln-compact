@@ -1,4 +1,3 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModel.TopFormOrder
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
@@ -43,7 +42,7 @@ theorem topFormMap_ιMulti (R' K' O F : Type u) [CommRing R'] [CommRing K'] [Alg
     [IsScalarTower R' O F] [IsScalarTower R' K' F] (d : ℕ) (v : Fin d → Ω[O⁄R']) :
     topFormMap R' K' O F d (exteriorPower.ιMulti O d v) =
       exteriorPower.ιMulti F d (fun i => KaehlerDifferential.map R' K' O F (v i)) := by
-  letI := moduleAlong O F (⋀[F]^d (Ω[F⁄K']))
+  let := moduleAlong O F (⋀[F]^d (Ω[F⁄K']))
   show exteriorPower.alternatingMapLinearEquiv (ιMultiAlong R' K' O F d) (exteriorPower.ιMulti O d v) = _
   rw [exteriorPower.alternatingMapLinearEquiv_apply_ιMulti]
   rfl
@@ -61,9 +60,9 @@ theorem solution
     [Algebra R₁ O₃] [IsScalarTower R₁ O₁ O₃] [IsScalarTower R₁ R₃ O₃]
     (d : ℕ) (η : ⋀[O₁]^d (Ω[O₁⁄R₁])) :
     topFormMap R₂ R₃ O₂ O₃ d (topFormMap R₁ R₂ O₁ O₂ d η) = topFormMap R₁ R₃ O₁ O₃ d η := by
-  letI i₁₂ := moduleAlong O₁ O₂ (⋀[O₂]^d (Ω[O₂⁄R₂]))
-  letI i₂₃ := moduleAlong O₂ O₃ (⋀[O₃]^d (Ω[O₃⁄R₃]))
-  letI i₁₃ := moduleAlong O₁ O₃ (⋀[O₃]^d (Ω[O₃⁄R₃]))
+  let i₁₂ := moduleAlong O₁ O₂ (⋀[O₂]^d (Ω[O₂⁄R₂]))
+  let i₂₃ := moduleAlong O₂ O₃ (⋀[O₃]^d (Ω[O₃⁄R₃]))
+  let i₁₃ := moduleAlong O₁ O₃ (⋀[O₃]^d (Ω[O₃⁄R₃]))
   have hη : η ∈ Submodule.span O₁ (Set.range (exteriorPower.ιMulti O₁ d (M := Ω[O₁⁄R₁]))) := by
     rw [exteriorPower.ιMulti_span]; trivial
   induction hη using Submodule.span_induction with

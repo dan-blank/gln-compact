@@ -1,13 +1,6 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicGeometry.TwoChartCechSections
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.CoverComap
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.OfModules
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.CoherentBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoChartCech
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CohomologyBaseChange.TwoTermComplex
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CohomologyBaseChange.CechBaseChangeEquiv
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.ZeroCocyclesGlobalSections
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_isClosed_setOf_le_finrank_sections_pullback_residueField
 attribute [-instance] AlgebraicGeometry.OModulePresheaf.instSubsingletonObjZero AlgebraicGeometry.OModulePresheaf.Leray.relAltC_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltCechDifferential_modΓ AlgebraicGeometry.OModulePresheaf.Leray.relAltC_modΓ AlgebraicGeometry.OModulePresheaf.Leray.biC_abGrp AlgebraicGeometry.OModulePresheaf.Leray.relAltH_modΓ AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltCechDifferential_smul AlgebraicGeometry.OModulePresheaf.Leray.relAltH_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.relAltH_smul AlgebraicGeometry.OModulePresheaf.Leray.biC_module AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instDecidableEqIdx AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintype AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instLinearOrder AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintypeIdx DoubleComplex.instModuleE₂I DoubleComplex.Bounded.modR DoubleComplex.instModuleE₂II DoubleComplex.instAddCommGroupE₂II DoubleComplex.Bounded.abGrp DoubleComplex.instAddCommGroupE₂I AlgebraicGeometry.ChowDatum.hι_closed AlgebraicGeometry.ChowDatumProj.hιN_closed AlgebraicGeometry.ChowDatumProj.hp_proper AlgebraicGeometry.ChowDatum.hp_isoU AlgebraicGeometry.ChowDatum.hp_proper AlgebraicGeometry.ProjSpace.algebraAway AlgebraicGeometry.ProjSpace.instIsProperProdOverπ AlgebraicGeometry.ChowDatumProj.hp_isoU AlgebraicGeometry.ProjSpace.isProper_π AlgebraicGeometry.ProjSpace.finiteType_mvPolynomial ProjSpaceCech.GradedModule.H.module ProjSpaceCech.GradedModule.H.addCommGroup ProjSpaceCech.GradedModule.sec.instAdd ProjSpaceCech.GradedModule.sec.instNeg ProjSpaceCech.GradedModule.addCommGroup₂ ProjSpaceCech.GradedModule.Frac.setoid ProjSpaceCech.GradedModule.modR ProjSpaceCech.GradedModule.sec.instModule ProjSpaceCech.GradedModule.sec.instAddCommGroup ProjSpaceCech.GradedModule.sec.instZero
@@ -49,7 +42,7 @@ noncomputable def baseChangeCokerEquiv {P : Type u} [AddCommGroup P] [Module R P
 theorem fibreDim_le_card {ι : Type u} [Fintype ι] (φ : (ι → R) →ₗ[R] Q) (𝔮 : PrimeSpectrum R)
     (h : Subsingleton (𝔮.asIdeal.ResidueField ⊗[R] (Q ⧸ LinearMap.range φ))) :
     fibreDim Q 𝔮 ≤ Fintype.card ι := by
-  haveI : Nontrivial R := ⟨⟨0, 1, fun h => 𝔮.isPrime.ne_top
+  have : Nontrivial R := ⟨⟨0, 1, fun h => 𝔮.isPrime.ne_top
     ((Ideal.eq_top_iff_one _).mpr (h ▸ 𝔮.asIdeal.zero_mem))⟩⟩
   set K := 𝔮.asIdeal.ResidueField
   have hrange : LinearMap.range (φ.baseChange K) = ⊤ := by
@@ -75,8 +68,8 @@ theorem exists_family_card_eq (𝔭 : PrimeSpectrum R) [Module.Finite R Q] :
   obtain ⟨ι, a, -, hspan', hli⟩ := exists_linearIndependent' (K := K) (TensorProduct.mk R K Q 1)
   rw [hspan] at hspan'
   let b : Module.Basis ι K (K ⊗[R] Q) := Module.Basis.mk hli hspan'.ge
-  haveI : IsNoetherian K (K ⊗[R] Q) := IsNoetherian.iff_fg.2 inferInstance
-  letI : Fintype ι := FiniteDimensional.fintypeBasisIndex b
+  have : IsNoetherian K (K ⊗[R] Q) := IsNoetherian.iff_fg.2 inferInstance
+  let : Fintype ι := FiniteDimensional.fintypeBasisIndex b
   refine ⟨ι, inferInstance, a, (Module.finrank_eq_card_basis b).symm, ?_⟩
   classical
   set φ : (ι → R) →ₗ[R] Q := Fintype.linearCombination R a
@@ -87,7 +80,7 @@ theorem exists_family_card_eq (𝔭 : PrimeSpectrum R) [Module.Finite R Q] :
     rw [LinearMap.baseChange_tmul, Module.Basis.coe_mk]
     change (1 : K) ⊗ₜ[R] φ (Pi.single i 1) = (1 : K) ⊗ₜ[R] a i
     rw [Fintype.linearCombination_apply_single, one_smul]
-  haveI : Subsingleton ((K ⊗[R] Q) ⧸ LinearMap.range (φ.baseChange K)) :=
+  have : Subsingleton ((K ⊗[R] Q) ⧸ LinearMap.range (φ.baseChange K)) :=
     Submodule.Quotient.subsingleton_iff.mpr hrange
   exact (baseChangeCokerEquiv φ K).symm.toEquiv.subsingleton
 
@@ -95,7 +88,7 @@ theorem isClosed_setOf_le_fibreDim [Module.Finite R Q] (m : ℕ) :
     IsClosed {𝔭 : PrimeSpectrum R | m ≤ fibreDim Q 𝔭} := by
   rw [← isOpen_compl_iff]
   have hset : {𝔭 : PrimeSpectrum R | m ≤ fibreDim Q 𝔭}ᶜ = {𝔭 | fibreDim Q 𝔭 < m} := by
-    ext 𝔭; simp only [Set.mem_compl_iff, Set.mem_setOf_eq, not_le]
+    ext 𝔭; simp only [Set.mem_compl_iff, Set.mem_ofPred_eq, not_le]
   rw [hset, isOpen_iff_forall_mem_open]
   intro 𝔭 h𝔭
   obtain ⟨ι, _, q, hcard, hsub⟩ := exists_family_card_eq (Q := Q) 𝔭
@@ -123,7 +116,7 @@ variable {R : Type u} [CommRing R] (G : CoherentBaseChange.TwoTermComplex.{u, u}
 theorem fibreH0_add_finrank (𝔭 : PrimeSpectrum R) :
     G.fibreH0 𝔭 + Module.finrank R G.C1 =
       Module.finrank R G.C0 + fibreDim (G.C1 ⧸ LinearMap.range G.d) 𝔭 := by
-  haveI : Nontrivial R := ⟨⟨0, 1, fun h => 𝔭.isPrime.ne_top
+  have : Nontrivial R := ⟨⟨0, 1, fun h => 𝔭.isPrime.ne_top
     ((Ideal.eq_top_iff_one _).mpr (h ▸ 𝔭.asIdeal.zero_mem))⟩⟩
   set K := 𝔭.asIdeal.ResidueField
   set dK := G.d.baseChange K
@@ -145,7 +138,7 @@ theorem isClosed_setOf_le_fibreH0 (n : ℕ) :
       {𝔭 | n + Module.finrank R G.C1 - Module.finrank R G.C0 ≤
         fibreDim (G.C1 ⧸ LinearMap.range G.d) 𝔭} := by
     ext 𝔭
-    simp only [Set.mem_setOf_eq]
+    simp only [Set.mem_ofPred_eq]
     have := fibreH0_add_finrank G 𝔭
     omega
   rw [hset]
@@ -234,7 +227,7 @@ theorem main
       n ≤ Module.finrank 𝔭.asIdeal.ResidueField
         Γ((Scheme.Modules.pullback
           (Limits.pullback.fst f (Scheme.TwoAffineOpenCover.specMap R 𝔭.asIdeal.ResidueField))).obj M, ⊤)} := by
-  haveI : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
+  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
   let 𝒰 := coverOfCompact X
   obtain ⟨G, ι0, ι1, comm, hbij⟩ :=
     OModulePresheaf.exists_twoTermComplex_kerMapBaseChange_bijective_ofModules f M htriv 𝒰
@@ -250,7 +243,7 @@ theorem main
     let K := 𝔭.asIdeal.ResidueField
     let p₁ := Limits.pullback.fst f (specMap R K)
     let p₂ := Limits.pullback.snd f (specMap R K)
-    letI := Scheme.TwoAffineOpenCover.moduleSectionsOfHom p₂ ((Scheme.Modules.pullback p₁).obj M) ⊤
+    let := Scheme.TwoAffineOpenCover.moduleSectionsOfHom p₂ ((Scheme.Modules.pullback p₁).obj M) ⊤
     obtain ⟨⟨⟨e1⟩, -⟩, -⟩ := OModulePresheaf.nonempty_cech_baseChange_equiv_of_locallyTrivial f 𝒰 M htriv K
     let e2 := H0Equiv p₂ ((Scheme.Modules.pullback p₁).obj M) (𝒰.baseChange f K)
     let e3 := LinearEquiv.ofBijective
@@ -264,7 +257,7 @@ theorem main
         Γ((Scheme.Modules.pullback (Limits.pullback.fst f (specMap R 𝔭.asIdeal.ResidueField))).obj M, ⊤)}
       = {𝔭 | n ≤ G.fibreH0 𝔭} := by
     ext 𝔭
-    simp only [Set.mem_setOf_eq]
+    simp only [Set.mem_ofPred_eq]
     rw [← key 𝔭]
   rw [hset]
   exact isClosed_setOf_le_fibreH0 G n

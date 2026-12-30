@@ -4,7 +4,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModularCurve.Unifor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.BaseChangeGalois
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.IsCurveOver
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CerednikDrinfeld.TwoPlaceTorsionDatum
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Algebra.PermutationRepresentationInertia
 
 set_option autoImplicit false
 
@@ -191,7 +190,7 @@ theorem heckeJ_mem_adjoin (M : ShimuraCurveModel R ι 𝒮) (x : HeckeAlg) :
   (M.heckeJAux x).2
 
 theorem heckeJ_heckeGen (M : ShimuraCurveModel R ι 𝒮) (ℓ : Nat.Primes) : M.heckeJ (heckeGen ℓ) = M.heckeGenJ ℓ := by
-  letI : CommSemiring ↥(Algebra.adjoin ℤ (Set.range M.heckeGenJ)) := M.commRingAdjoinJ.toCommSemiring
+  let : CommSemiring ↥(Algebra.adjoin ℤ (Set.range M.heckeGenJ)) := M.commRingAdjoinJ.toCommSemiring
   show ((M.heckeJAux (heckeGen ℓ) : Module.End ℤ M.J)) = _
   rw [heckeJAux, heckeGen, MvPolynomial.aeval_X]
 

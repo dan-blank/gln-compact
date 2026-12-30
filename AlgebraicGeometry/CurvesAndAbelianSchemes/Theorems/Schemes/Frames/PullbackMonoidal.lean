@@ -1,10 +1,5 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionsTensorBasic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackLocalSection
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.IsoOfFramesMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModulePullback.TensorUnitIsoUnitSectionMonoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackMonoidalBasic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsFrameOn_pullbackLocalSection_monoidalV2
 
@@ -53,7 +48,7 @@ theorem pullbackComp_hom_app_app_pullbackLocalSection (f : X ⟶ Y) (g : Y ⟶ Z
   have h' := congrArg (fun k => Scheme.Modules.Hom.app k U s) h
   simp only [Scheme.Modules.Hom.comp_app, CategoryTheory.comp_apply, Adjunction.comp_unit_app,
     Scheme.Modules.pushforward_map_app, Functor.comp_obj,
-    Scheme.Modules.pushforwardComp_hom_app_app, Scheme.Modules.Hom.id_app, CategoryTheory.id_apply] at h'
+    Scheme.Modules.pushforwardComp_hom_app_app] at h'
   have key : Scheme.Modules.pullbackLocalSection f (Scheme.Modules.pullbackLocalSection g s) =
       ((Scheme.Modules.pullbackComp f g).inv.app L).app _ (Scheme.Modules.pullbackLocalSection (f ≫ g) s) := by
     rw [Scheme.Modules.pullbackLocalSection_def, Scheme.Modules.pullbackLocalSection_def,
@@ -222,7 +217,7 @@ theorem exists_iso_of_isFrameOn_self (hs : Scheme.Modules.IsFrameOn s U) :
     rw [hμdef]
     exact h1.symm
 
-  haveI : IsIso μ := Scheme.Modules.isIso_of_isFrameOn_of_iSup_eq_top μ (fun _ : Unit => ⊤) (iSup_const)
+  have : IsIso μ := Scheme.Modules.isIso_of_isFrameOn_of_iSup_eq_top μ (fun _ : Unit => ⊤) (iSup_const)
     (fun _ => Scheme.Modules.unitSection ⊤)
     (fun _ => ((Scheme.Modules.pullback U.ι).obj L).presheaf.map (homOfLE (hle ⊤)).op
       (Scheme.Modules.pullbackLocalSection U.ι s))

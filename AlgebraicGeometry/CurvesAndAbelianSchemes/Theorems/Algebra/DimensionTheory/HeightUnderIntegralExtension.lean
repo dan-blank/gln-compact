@@ -15,7 +15,7 @@ theorem eq_of_le_of_under_eq {P B : Type*} [CommRing P] [CommRing B] [Algebra P 
   by_contra hne
   have hlt : Q < q := lt_of_le_of_ne hle hne
   obtain ⟨x, hxq, hxQ⟩ := Set.exists_of_ssubset hlt
-  have := Ideal.comap_lt_comap_of_integral_mem_sdiff hle ⟨hxq, hxQ⟩
+  have := Ideal.under_lt_under_of_integral_mem_sdiff hle ⟨hxq, hxQ⟩
     (Algebra.IsIntegral.isIntegral (R := P) x)
   exact absurd (lt_of_lt_of_le this hu) (lt_irrefl _)
 
@@ -27,13 +27,13 @@ theorem height_eq_height_under (P B : Type*) [CommRing P] [IsDomain P] [IsNoethe
   set I := Ideal.map (algebraMap P B) p with hI
   have hIq : I ≤ q := Ideal.map_comap_le
   have hker : RingHom.ker (Ideal.Quotient.mk I) ≤ q := by rw [Ideal.mk_ker]; exact hIq
-  haveI hQbar : (Ideal.map (Ideal.Quotient.mk I) q).IsPrime :=
+  have hQbar : (Ideal.map (Ideal.Quotient.mk I) q).IsPrime :=
     Ideal.map_isPrime_of_surjective Ideal.Quotient.mk_surjective hker
   have key := Ideal.height_eq_height_add_of_liesOver_of_hasGoingDown p q
   suffices h0 : (Ideal.map (Ideal.Quotient.mk I) q).height = 0 by
     rw [key, ← hI, h0, add_zero]
   refine nonpos_iff_eq_zero.mp ?_
-  rw [← ENat.coe_zero, Ideal.height_le_iff]
+  rw [← ENat.natCast_zero, Ideal.height_le_iff]
   intro Q' hQ' hQ'lt
   exfalso
 
@@ -85,19 +85,19 @@ theorem solution
     [Algebra A B] [IsScalarTower k A B] [FaithfulSMul A B] [Algebra.IsIntegral A B]
     (q : Ideal B) [q.IsPrime] :
     q.height = (q.under A).height := by
-  haveI : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing k A
-  haveI : IsNoetherianRing B := Algebra.FiniteType.isNoetherianRing k B
+  have : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing k A
+  have : IsNoetherianRing B := Algebra.FiniteType.isNoetherianRing k B
   obtain ⟨d, g, hinj, hint⟩ := exists_integral_inj_algHom_of_fg k A
-  letI : Algebra (MvPolynomial (Fin d) k) A := g.toRingHom.toAlgebra
-  letI : Algebra (MvPolynomial (Fin d) k) B := ((algebraMap A B).comp g.toRingHom).toAlgebra
-  haveI : IsScalarTower (MvPolynomial (Fin d) k) A B := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  haveI : FaithfulSMul (MvPolynomial (Fin d) k) A :=
+  let : Algebra (MvPolynomial (Fin d) k) A := g.toRingHom.toAlgebra
+  let : Algebra (MvPolynomial (Fin d) k) B := ((algebraMap A B).comp g.toRingHom).toAlgebra
+  have : IsScalarTower (MvPolynomial (Fin d) k) A B := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  have : FaithfulSMul (MvPolynomial (Fin d) k) A :=
     (faithfulSMul_iff_algebraMap_injective _ A).mpr hinj
-  haveI : FaithfulSMul (MvPolynomial (Fin d) k) B :=
+  have : FaithfulSMul (MvPolynomial (Fin d) k) B :=
     (faithfulSMul_iff_algebraMap_injective _ B).mpr
       ((FaithfulSMul.algebraMap_injective A B).comp hinj)
-  haveI : Algebra.IsIntegral (MvPolynomial (Fin d) k) A := ⟨hint⟩
-  haveI : Algebra.IsIntegral (MvPolynomial (Fin d) k) B := Algebra.IsIntegral.trans A
+  have : Algebra.IsIntegral (MvPolynomial (Fin d) k) A := ⟨hint⟩
+  have : Algebra.IsIntegral (MvPolynomial (Fin d) k) B := Algebra.IsIntegral.trans A
   rw [Ideal.height_eq_height_under_of_isIntegrallyClosed_of_isIntegral (MvPolynomial (Fin d) k) B q,
     Ideal.height_eq_height_under_of_isIntegrallyClosed_of_isIntegral (MvPolynomial (Fin d) k) A
       (q.under A), Ideal.under_under]

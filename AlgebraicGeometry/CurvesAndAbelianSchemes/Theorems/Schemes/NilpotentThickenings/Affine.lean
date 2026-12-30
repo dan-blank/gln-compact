@@ -609,7 +609,7 @@ theorem ker_lift_ideal_pow_eq_bot {X₀ X : Scheme.{u}} (i : X₀ ⟶ X) [IsClos
     (i'.ker.ideal ⟨J.subschemeι ⁻¹ᵁ U, U.2.preimage _⟩) ^ n = ⊥ := by
   set i' := IsClosedImmersion.lift J.subschemeι i (by rwa [ker_subschemeι]) with hi'
   have hfac : i' ≫ J.subschemeι = i := IsClosedImmersion.lift_fac _ _ _
-  haveI : IsClosedImmersion i' := by
+  have : IsClosedImmersion i' := by
     have : IsClosedImmersion (i' ≫ J.subschemeι) := by rw [hfac]; infer_instance
     exact IsClosedImmersion.of_comp_isClosedImmersion i' J.subschemeι
   set φ := (J.subschemeι.app U).hom with hφ
@@ -643,14 +643,14 @@ theorem p_all : ∀ n : ℕ, P.{u} n := by
   | zero =>
     intro X₀ X i _ _ h
     rw [pow_zero, Scheme.IdealSheafData.one_eq_top] at h
-    haveI := isEmpty_of_top_eq_bot X h
+    have := isEmpty_of_top_eq_bot X h
     exact isAffine_of_isEmpty
   | succ n ih =>
     intro X₀ X i _ _ h
     rcases Nat.eq_zero_or_pos n with hn | hn
     · subst hn
       rw [zero_add, pow_one] at h
-      haveI : IsIso i := IsClosedImmersion.isIso_iff_ker_eq_bot.mpr h
+      have : IsIso i := IsClosedImmersion.isIso_iff_ker_eq_bot.mpr h
       exact IsAffine.of_isIso (inv i)
     ·
       set J := i.ker ^ n with hJdef
@@ -664,7 +664,7 @@ theorem p_all : ∀ n : ℕ, P.{u} n := by
 
       let i' := IsClosedImmersion.lift J.subschemeι i (by rwa [ker_subschemeι])
       have hfac : i' ≫ J.subschemeι = i := IsClosedImmersion.lift_fac _ _ _
-      haveI : IsClosedImmersion i' := by
+      have : IsClosedImmersion i' := by
         have : IsClosedImmersion (i' ≫ J.subschemeι) := by rw [hfac]; infer_instance
         exact IsClosedImmersion.of_comp_isClosedImmersion i' J.subschemeι
 
@@ -676,7 +676,7 @@ theorem p_all : ∀ n : ℕ, P.{u} n := by
           rfl
         · rw [Scheme.IdealSheafData.ideal_pow, Scheme.IdealSheafData.ideal_bot]
           exact ker_lift_ideal_pow_eq_bot i J n le_rfl hJle U
-      haveI : IsAffine J.subscheme := ih i' inferInstance inferInstance hker'
+      have : IsAffine J.subscheme := ih i' inferInstance inferInstance hker'
       have hsq : J.subschemeι.ker * J.subschemeι.ker = ⊥ := by rwa [ker_subschemeι]
       exact AlgebraicGeometry.isAffine_of_isClosedImmersion_of_ker_mul_ker_eq_bot J.subschemeι hsq
 

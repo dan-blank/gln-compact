@@ -36,13 +36,13 @@ theorem isLocalizedModule_id_of_forall_isUnit (hT : ∀ s : S, IsUnit (algebraMa
 noncomputable def tensorLocalizedModuleEquiv (hT : ∀ s : S, IsUnit (algebraMap A T s)) :
     T ⊗[A] X ≃ₗ[T] T ⊗[A] LocalizedModule S X :=
   LinearEquiv.ofBijective ((LocalizedModule.mkLinearMap S X).baseChange T) (by
-    haveI := isLocalizedModule_id_of_forall_isUnit S T X hT
+    have := isLocalizedModule_id_of_forall_isUnit S T X hT
 
     let g : T ⊗[A] X →ₗ[A] T ⊗[A] LocalizedModule S X :=
       (TensorProduct.comm A (LocalizedModule S X) T).toLinearMap ∘ₗ
         (AlgebraTensorModule.rTensor A T (LocalizedModule.mkLinearMap S X)) ∘ₗ
         (TensorProduct.comm A T X).toLinearMap
-    haveI : IsLocalizedModule S g := inferInstance
+    have : IsLocalizedModule S g := inferInstance
     have hg' : (LocalizedModule.mkLinearMap S X).lTensor T = g :=
       TensorProduct.ext' fun t x => by simp [g]
 
@@ -71,7 +71,7 @@ theorem finrank_eq_sum_finrank_localization [Fintype (PrimeSpectrum B)] :
       LinearEquiv.rTensor V (PrimeSpectrum.toPiLocalizationEquiv B).toLinearEquiv ≪≫ₗ
       TensorProduct.piLeft B V (fun q : PrimeSpectrum B => Localization.AtPrime q.asIdeal)
 
-  haveI : ∀ q : PrimeSpectrum B, Module.Finite k (Localization.AtPrime q.asIdeal ⊗[B] V) :=
+  have : ∀ q : PrimeSpectrum B, Module.Finite k (Localization.AtPrime q.asIdeal ⊗[B] V) :=
     fun q => Module.Finite.of_surjective
       ((TensorProduct.mk B (Localization.AtPrime q.asIdeal) V 1).restrictScalars k)
       (TensorProduct.mk_surjective B V _
@@ -84,7 +84,7 @@ theorem finrank_eq_of_forall_localization_equiv (W : Type*) [AddCommGroup W] [Mo
       (Localization.AtPrime q.asIdeal ⊗[B] V ≃ₗ[k] Localization.AtPrime q.asIdeal ⊗[B] W)) :
     Module.finrank k V = Module.finrank k W := by
   classical
-  haveI := Fintype.ofFinite (PrimeSpectrum B)
+  have := Fintype.ofFinite (PrimeSpectrum B)
   rw [finrank_eq_sum_finrank_localization k B V, finrank_eq_sum_finrank_localization k B W]
   exact Finset.sum_congr rfl fun q _ => (H q).some.finrank_eq
 
@@ -108,13 +108,13 @@ theorem solution
 
   let k := p.asIdeal.ResidueField
   let B := k ⊗[R] A
-  letI : Algebra A B := Algebra.TensorProduct.rightAlgebra
-  haveI : IsArtinianRing B := IsArtinianRing.of_finite k B
+  let : Algebra A B := Algebra.TensorProduct.rightAlgebra
+  have : IsArtinianRing B := IsArtinianRing.of_finite k B
 
   let eM : B ⊗[A] M ≃ₗ[k] k ⊗[R] M := Algebra.IsPushout.cancelBaseChange R k A B M
   let eN : B ⊗[A] N ≃ₗ[k] k ⊗[R] N := Algebra.IsPushout.cancelBaseChange R k A B N
-  haveI : Module.Finite k (B ⊗[A] M) := Module.Finite.equiv eM.symm
-  haveI : Module.Finite k (B ⊗[A] N) := Module.Finite.equiv eN.symm
+  have : Module.Finite k (B ⊗[A] M) := Module.Finite.equiv eM.symm
+  have : Module.Finite k (B ⊗[A] N) := Module.Finite.equiv eN.symm
   change Module.finrank k (k ⊗[R] M) = Module.finrank k (k ⊗[R] N)
   rw [← eM.finrank_eq, ← eN.finrank_eq]
   refine finrank_eq_of_forall_localization_equiv k B (B ⊗[A] M) (B ⊗[A] N) fun q => ?_

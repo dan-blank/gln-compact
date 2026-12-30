@@ -1,4 +1,3 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.OrderedAffineCover
 import Mathlib.RingTheory.Finiteness.Basic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Constructions
@@ -71,10 +70,10 @@ include he in
 theorem cechFinite_iff_of_cochainEquiv : F.CechFinite K ↔ G.CechFinite K' := by
   rw [OModulePresheaf.cechFinite_iff, OModulePresheaf.cechFinite_iff]
   refine ⟨fun ⟨h0, h⟩ => ⟨?_, fun q => ?_⟩, fun ⟨h0, h⟩ => ⟨?_, fun q => ?_⟩⟩
-  · haveI := h0; exact Module.Finite.equiv (kerEquiv F G K K' e he 0)
-  · haveI := h q; exact Module.Finite.equiv (hSuccEquiv F G K K' e he q)
-  · haveI := h0; exact Module.Finite.equiv (kerEquiv F G K K' e he 0).symm
-  · haveI := h q; exact Module.Finite.equiv (hSuccEquiv F G K K' e he q).symm
+  · have := h0; exact Module.Finite.equiv (kerEquiv F G K K' e he 0)
+  · have := h q; exact Module.Finite.equiv (hSuccEquiv F G K K' e he q)
+  · have := h0; exact Module.Finite.equiv (kerEquiv F G K K' e he 0).symm
+  · have := h q; exact Module.Finite.equiv (hSuccEquiv F G K K' e he q).symm
 
 end CochainEquiv
 

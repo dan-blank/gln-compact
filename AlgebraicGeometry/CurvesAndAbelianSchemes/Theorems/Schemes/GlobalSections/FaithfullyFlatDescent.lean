@@ -1,6 +1,4 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Morphisms.GlobalSectionsFlatBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_bijective_appTop_of_bijective_appTop_pullback_snd_of_faithfullyFlat
 
@@ -17,9 +15,9 @@ theorem solution
     (hA : Function.Bijective ((Scheme.ΓSpecIso (CommRingCat.of A)).inv ≫
       (pullback.snd fX (Spec.map (CommRingCat.ofHom (algebraMap k A)))).appTop).hom) :
     Function.Bijective ((Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ fX.appTop).hom := by
-  haveI : Module.Flat k A := inferInstance
+  have : Module.Flat k A := inferInstance
 
-  letI alg : Algebra k Γ(X, ⊤) := ((Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ fX.appTop).hom.toAlgebra
+  let alg : Algebra k Γ(X, ⊤) := ((Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ fX.appTop).hom.toAlgebra
   have hφ : CommRingCat.ofHom (algebraMap k Γ(X, ⊤)) = (Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ fX.appTop :=
     CommRingCat.ofHom_hom _
 
@@ -40,7 +38,7 @@ theorem solution
           ((Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom a)) := by
       intro a
       have := congrArg (fun f => (CommRingCat.Hom.hom f) a) hinl
-      simp only [CommRingCat.hom_comp, CommRingCat.hom_ofHom, RingHom.coe_comp, Function.comp_apply] at this
+      simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply] at this
       exact this.symm
     have hfun : (Algebra.TensorProduct.includeLeftRingHom (R := k) (A := A) (B := Γ(X, ⊤)) : A → A ⊗[k] Γ(X, ⊤)) =
         e.hom.hom ∘ (fun a => ((pullback.snd fX (Spec.map (CommRingCat.ofHom (algebraMap k A)))).appTop).hom

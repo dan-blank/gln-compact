@@ -1,10 +1,5 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationRosati
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.CoverComap
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.OfModules
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.EquivOfPullbackIso
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_Polarisation_nonempty_cechEquiv_sliceAt_comap_baseChange_of_isAffineOpen
 attribute [-instance] AlgebraicGeometry.OModulePresheaf.instSubsingletonObjZero AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instDecidableEqIdx AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintype AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instLinearOrder AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintypeIdx
@@ -38,15 +33,15 @@ theorem solution
   subst hx1
   simp only at hx
   subst hx
-  haveI : IsAffineHom (pullback.fst f (hV.fromSpec ≫ f)) := MorphismProperty.pullback_fst _ _ inferInstance
-  haveI : IsAffineHom (pullback.fst f (((Scheme.TwoAffineOpenCover.specMap Γ(A, V) B) ≫ hV.fromSpec) ≫ f)) := MorphismProperty.pullback_fst _ _ inferInstance
+  have : IsAffineHom (pullback.fst f (hV.fromSpec ≫ f)) := MorphismProperty.pullback_fst _ _ inferInstance
+  have : IsAffineHom (pullback.fst f (((Scheme.TwoAffineOpenCover.specMap Γ(A, V) B) ≫ hV.fromSpec) ≫ f)) := MorphismProperty.pullback_fst _ _ inferInstance
 
   let e1 : pullback f (((Scheme.TwoAffineOpenCover.specMap Γ(A, V) B) ≫ hV.fromSpec) ≫ f) ≅ pullback f ((Scheme.TwoAffineOpenCover.specMap Γ(A, V) B) ≫ (hV.fromSpec ≫ f)) :=
     pullback.congrHom rfl (Category.assoc _ _ _)
   let e2 : pullback (pullback.snd f (hV.fromSpec ≫ f)) (Scheme.TwoAffineOpenCover.specMap Γ(A, V) B) ≅ pullback f ((Scheme.TwoAffineOpenCover.specMap Γ(A, V) B) ≫ (hV.fromSpec ≫ f)) :=
     pullbackLeftPullbackSndIso f (hV.fromSpec ≫ f) (Scheme.TwoAffineOpenCover.specMap Γ(A, V) B)
   let Φ : pullback f (((Scheme.TwoAffineOpenCover.specMap Γ(A, V) B) ≫ hV.fromSpec) ≫ f) ⟶ pullback (pullback.snd f (hV.fromSpec ≫ f)) (Scheme.TwoAffineOpenCover.specMap Γ(A, V) B) := e1.hom ≫ e2.inv
-  haveI : IsIso Φ := inferInstance
+  have : IsIso Φ := inferInstance
   have hΦsnd : Φ ≫ pullback.snd (pullback.snd f (hV.fromSpec ≫ f)) (Scheme.TwoAffineOpenCover.specMap Γ(A, V) B) = pullback.snd f (((Scheme.TwoAffineOpenCover.specMap Γ(A, V) B) ≫ hV.fromSpec) ≫ f) := by
     simp [Φ, e1, e2, pullback.congrHom, pullback.map]
     exact pullback.lift_snd _ _ _

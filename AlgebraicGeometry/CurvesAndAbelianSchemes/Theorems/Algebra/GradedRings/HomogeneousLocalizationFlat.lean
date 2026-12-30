@@ -137,13 +137,13 @@ theorem solution
     {d : ℕ} (f : A) (hf : f ∈ 𝒜 d) :
     ((HomogeneousLocalization.fromZeroRingHom 𝒜 (Submonoid.powers f)).comp
         ((GradedRing.projZeroRingHom' 𝒜).comp (algebraMap S A))).Flat := by
-  letI alg : Algebra S (Away 𝒜 f) := (φ 𝒜 f).toAlgebra
+  let alg : Algebra S (Away 𝒜 f) := (φ 𝒜 f).toAlgebra
   show Module.Flat S (Away 𝒜 f)
   have halg : algebraMap S (Away 𝒜 f) = φ 𝒜 f := RingHom.algebraMap_toAlgebra _
 
-  haveI : ∀ n, Module.Flat S (𝒜 n) := hflat
-  haveI : Module.Flat S A := Module.Flat.of_linearEquiv (DirectSum.decomposeLinearEquiv 𝒜)
-  haveI : Module.Flat S (Localization (Submonoid.powers f)) := inferInstance
+  have : ∀ n, Module.Flat S (𝒜 n) := hflat
+  have : Module.Flat S A := Module.Flat.of_linearEquiv (DirectSum.decomposeLinearEquiv 𝒜)
+  have : Module.Flat S (Localization (Submonoid.powers f)) := inferInstance
 
   let i : Away 𝒜 f →ₗ[S] Localization (Submonoid.powers f) :=
     { toFun := HomogeneousLocalization.val

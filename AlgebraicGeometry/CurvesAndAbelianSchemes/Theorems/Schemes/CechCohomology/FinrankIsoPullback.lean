@@ -1,16 +1,6 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.OrderedAffineCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.OfModules
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.EulerCharacteristic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.CoverComap
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Tensor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Constructions
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Hom
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.IndependenceOfCover
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.PullbackTwistPushforwardEquiv
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CoherentSheaves.LocallyTrivialQuasicoherent
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_cechFinrank_ofModules_pullback_eq_of_isIso
 attribute [-instance] AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instDecidableEqIdx AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintype AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instLinearOrder AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintypeIdx PresheafOfModules.instMonoidalClosed PresheafOfModules.InternalHom.instModuleCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies PresheafOfModules.InternalHom.instModuleCarrierObjOppositeRingCatCompCommRingCatForget₂RingHomCarrierCarrierAbPresheaf PresheafOfModules.InternalHom.instSMulCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies AlgebraicGeometry.Scheme.PresheafOfModules.symmetricCategory SheafOfModules.instFaithfulRingSheafPModToPMod SheafOfModules.symmetricCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalClosed SheafOfModules.instFullRingSheafPModToPMod SheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.Modules.symmetricCategory SheafOfModules.monoidalClosed SheafOfModules.instIsLocalizationPModRingSheafSheafifyFunctorPresheafW SheafOfModules.sheafifyFunctor_monoidal AlgebraicGeometry.Scheme.Modules.monoidalClosed AlgebraicGeometry.instMonoidalPresheafOfModulesModulesSheafify AlgebraicGeometry.Scheme.Modules.monoidalCategory
@@ -39,7 +29,7 @@ theorem cechEquiv_of_affHom_inverse
     intro i f; funext s; simp only [AffHom.cochainMap_apply, h₁]
   have hc₂ : ∀ (i : ℕ) (g : G.cochain K i), φ.cochainMap K i (ψ.cochainMap K i g) = g := by
     intro i g; funext s; simp only [AffHom.cochainMap_apply, h₂]
-  refine ⟨⟨LinearEquiv.ofLinear (φ.H0Map K) (ψ.H0Map K) ?_ ?_⟩, fun i => ⟨LinearEquiv.ofLinear (φ.HSuccMap K i) (ψ.HSuccMap K i) ?_ ?_⟩⟩
+  refine ⟨⟨LinearEquiv.ofLinearMap (φ.H0Map K) (ψ.H0Map K) ?_ ?_⟩, fun i => ⟨LinearEquiv.ofLinearMap (φ.HSuccMap K i) (ψ.HSuccMap K i) ?_ ?_⟩⟩
   · refine LinearMap.ext fun x => Subtype.ext ?_
     show φ.cochainMap K 0 (ψ.cochainMap K 0 x.1) = x.1
     exact hc₂ 0 x.1
@@ -218,7 +208,7 @@ theorem solution
   have htrivP : ∀ x : P, ∃ U : P.Opens, x ∈ U ∧
       Nonempty ((Scheme.Modules.pullback U.ι).obj ((Scheme.Modules.pullback Φ).obj N) ≅
         SheafOfModules.unit U.toScheme.ringCatSheaf) := (hN.pullback Φ).exists_trivialization
-  haveI : IsSeparated (Φ ≫ π') := inferInstance
+  have : IsSeparated (Φ ≫ π') := inferInstance
 
   have hq := OModulePresheaf.isQuasicoherent_ofModules_of_locallyTrivial (Φ ≫ π') ((Scheme.Modules.pullback Φ).obj N) htrivP
   obtain ⟨⟨e0⟩, eS⟩ := OModulePresheaf.nonempty_cechEquiv_ofModules_of_isQuasicoherent_of_isSeparated (Φ ≫ π')

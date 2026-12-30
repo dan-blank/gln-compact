@@ -1,14 +1,5 @@
-import Mathlib
-import ForMathlib.Compatibility.Statements
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.MonoidalLocalization
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.TensorPower
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionsTensorBasic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.PresheafInternalHom
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.CategoryTheory.PresheavesOfModules.LocalIsomorphismsMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModuleTensor.TensorHomTensorSectionsMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.SectionRing
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.ExistsFrameMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.TensorPowerMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SheavesOfModules.SheafCondition
@@ -64,7 +55,6 @@ lemma tensorUnitIso_hom_comp_rightUnitor_hom :
       (Modules.sheafify X).map (ρ_ ((ι X).obj N)).hom ≫ (adj X).counit.app N := by
   dsimp only [tensorUnitIso, Iso.trans_hom, Iso.symm_hom, Iso.app_hom, asIso_hom,
     MonoidalCategory.tensorIso_hom, Iso.symm_inv]
-  (try (rw [MonoidalCategory.tensorIso_hom, Iso.app_hom, asIso_hom, Iso.symm_hom]))
   rw [Functor.Monoidal.μIso_inv, Functor.Monoidal.εIso_inv, Functor.Monoidal.map_rightUnitor,
     MonoidalCategory.tensorHom_def']
   simp only [Category.assoc]
@@ -86,7 +76,7 @@ theorem rightUnitor_hom_app_tensorSections {U : X.Opens} (n : Γ(N, U)) (g : Γ(
       (((adj X).unit.app ((ι X).obj N ⊗ 𝟙_ X.PresheafOfModules)).app (op U)
         ((n : N.val.obj (op U)) ⊗ₜ[Γ(X, U)] (g : (𝟙_ X.PresheafOfModules).obj (op U))))) = g • n
   rw [h']
-  letI : CommRing ((X.ringCatSheaf.obj).obj (op U)) := inferInstanceAs (CommRing Γ(X, U))
+  let : CommRing ((X.ringCatSheaf.obj).obj (op U)) := inferInstanceAs (CommRing Γ(X, U))
 
   exact (congrArg (((adj X).counit.app N).val.app (op U))
       (sheafify_map_val_app_unit (ρ_ ((ι X).obj N)).hom (op U) _)).trans
@@ -810,7 +800,7 @@ theorem solution
     (hL : Scheme.Modules.IsInvertible L) :
     ∃ (R : Type u) (_ : CommRing R) (_ : Algebra S R) (𝓡 : ℕ → Submodule S R) (_ : GradedAlgebra 𝓡)
       (ι : ∀ n : ℕ, 𝓡 n → Γ(L.tensorPow n, ⊤)), AlgebraicGeometry.GradedOAlgebra.IsSectionRing f L R 𝓡 ι := by
-  haveI : Fact (Scheme.Modules.IsInvertible L) := ⟨hL⟩
+  have : Fact (Scheme.Modules.IsInvertible L) := ⟨hL⟩
   exact ⟨⨁ n, SectionRingConstruction.Sec f L n, inferInstance, inferInstance, SectionRingConstruction.𝓡 f L, inferInstance,
     SectionRingConstruction.ι f L, SectionRingConstruction.isSectionRing f L⟩
 end S_AlgebraicGeometry_GradedOAlgebra_exists_isSectionRing

@@ -26,7 +26,7 @@ theorem map_ne_zero (φ : ∀ U : X.Opens, Γ(M, U) →+ (X.functionField : Type
     (hinj : ∀ U : X.Opens, Nonempty U → Function.Injective (φ U))
     {U V : X.Opens} (h : V ≤ U) [hV : Nonempty V] {m : Γ(M, U)} (hm : m ≠ 0) :
     M.presheaf.map (homOfLE h).op m ≠ 0 := by
-  haveI : Nonempty U := let ⟨⟨z, hz⟩⟩ := hV; ⟨⟨z, h hz⟩⟩
+  have : Nonempty U := let ⟨⟨z, hz⟩⟩ := hV; ⟨⟨z, h hz⟩⟩
   intro h0
   apply hm
   apply hinj U inferInstance
@@ -40,7 +40,7 @@ theorem ratio_eq_of_affine (φ φ' : ∀ U : X.Opens, Γ(M, U) →+ (X.functionF
     (hinj : ∀ U : X.Opens, Nonempty U → Function.Injective (φ U))
     (U : X.Opens) (hU : IsAffineOpen U) [Nonempty U] (m₁ m₂ : Γ(M, U)) (h₁ : m₁ ≠ 0) (h₂ : m₂ ≠ 0) :
     φ' U m₁ / φ U m₁ = φ' U m₂ / φ U m₂ := by
-  haveI := functionField_isFractionRing_of_isAffineOpen X U hU
+  have := functionField_isFractionRing_of_isAffineOpen X U hU
   have hφ₁ : φ U m₁ ≠ 0 := fun h => h₁ (hinj U inferInstance (h.trans (map_zero _).symm))
   have hφ₂ : φ U m₂ ≠ 0 := fun h => h₂ (hinj U inferInstance (h.trans (map_zero _).symm))
 
@@ -101,7 +101,7 @@ theorem ratio_eq (U₁ U₂ : X.Opens) [Nonempty U₁] [Nonempty U₂] (m₁ : �
   obtain ⟨z, hz⟩ := nonempty_preirreducible_inter U₁.isOpen U₂.isOpen ⟨u, hu⟩ ⟨w, hw⟩
   obtain ⟨W, hWaff, hzW, hW⟩ :=
     (Opens.isBasis_iff_nbhd.mp X.isBasis_affineOpens) (show z ∈ U₁ ⊓ U₂ from hz)
-  haveI : Nonempty W := ⟨⟨z, hzW⟩⟩
+  have : Nonempty W := ⟨⟨z, hzW⟩⟩
   have hW₁ : W ≤ U₁ := hW.trans inf_le_left
   have hW₂ : W ≤ U₂ := hW.trans inf_le_right
   have hr₁ := map_ne_zero M φ hnat hinj hW₁ h₁

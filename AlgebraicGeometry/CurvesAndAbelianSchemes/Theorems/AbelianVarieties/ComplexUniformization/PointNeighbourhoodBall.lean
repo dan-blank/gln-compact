@@ -1,8 +1,6 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CerednikDrinfeld.FakeEllipticModuli
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.AffineOpens.IntersectionInSeparated
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.AffineOpens.RationalPoints
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_exists_sum_appLE_mul_appLE_ne_zero_and_forall_eq_zero_of_ne_of_isSeparated
 
@@ -86,7 +84,7 @@ theorem solution
 
   have key : ∃ t : Γ(G, U) ⊗[ℤ] Γ(G, V), δ t = 0 ∧ μ t ≠ 0 := by
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
 
     have hker : RingHom.ker δ.toRingHom ≤ RingHom.ker μ.toRingHom := fun t ht => hcon t ht
     let ν : Γ(G, U ⊓ V) →+* ℂ :=
@@ -194,7 +192,7 @@ theorem solution
   have hne' : ∑ i : Fin n, α i * β i ≠ 0 := hne
 
   have hcont : ContinuousAt (fun p : (Fin n → ℂ) × (Fin n → ℂ) => ∑ i : Fin n, p.1 i * p.2 i) (α, β) :=
-    (continuous_finset_sum _ fun i _ => ((continuous_apply i).comp continuous_fst).mul ((continuous_apply i).comp continuous_snd)).continuousAt
+    (continuous_finsetSum _ fun i _ => ((continuous_apply i).comp continuous_fst).mul ((continuous_apply i).comp continuous_snd)).continuousAt
   have hopen : IsOpen {z : ℂ | z ≠ 0} := isOpen_ne
   have hmem : (fun p : (Fin n → ℂ) × (Fin n → ℂ) => ∑ i : Fin n, p.1 i * p.2 i) (α, β) ∈ {z : ℂ | z ≠ 0} := hne'
   obtain ⟨ε, hε, hball⟩ := Metric.mem_nhds_iff.1 (hcont.preimage_mem_nhds (hopen.mem_nhds hmem))
@@ -208,7 +206,7 @@ theorem solution
     · rw [dist_pi_lt_iff hε]; intro i; rw [dist_eq_norm]; exact hU (a i) (Finset.mem_image_of_mem _ (Finset.mem_univ i))
     · rw [dist_pi_lt_iff hε]; intro i; rw [dist_eq_norm]; exact hV (b i) (Finset.mem_image_of_mem _ (Finset.mem_univ i))
   have h := hball hst
-  simp only [Set.mem_preimage, Set.mem_setOf_eq] at h
+  simp only [Set.mem_preimage, Set.mem_ofPred_eq] at h
   exact h (hzero P hPU hPV)
 end S_AlgebraicGeometry_exists_finset_forall_norm_appLE_sub_lt_imp_false_of_ne_of_isSeparated
 end FermatProofs
@@ -298,7 +296,7 @@ theorem solution
   set 𝒮 : Set (Set (SchemeHomOver (𝟙 (Spec (CommRingCat.of ℂ))) f)) :=
     {S | ∃ (U : G.Opens) (φ : Γ(G, U)) (c : ℂ) (ε : ℝ),
       S = {P : SchemeHomOver (𝟙 (Spec (CommRingCat.of ℂ))) f | ∃ h : ⊤ ≤ P.1 ⁻¹ᵁ U, ‖val P.1 U h φ - c‖ < ε}} with h𝒮
-  letI τ : TopologicalSpace (SchemeHomOver (𝟙 (Spec (CommRingCat.of ℂ))) f) := TopologicalSpace.generateFrom 𝒮
+  let τ : TopologicalSpace (SchemeHomOver (𝟙 (Spec (CommRingCat.of ℂ))) f) := TopologicalSpace.generateFrom 𝒮
   have hbasic : ∀ (U : G.Opens) (φ : Γ(G, U)) (c : ℂ) (ε : ℝ),
       IsOpen {P : SchemeHomOver (𝟙 (Spec (CommRingCat.of ℂ))) f | ∃ h : ⊤ ≤ P.1 ⁻¹ᵁ U, ‖val P.1 U h φ - c‖ < ε} :=
     fun U φ c ε => TopologicalSpace.GenerateOpen.basic _ ⟨U, φ, c, ε, rfl⟩
@@ -310,7 +308,7 @@ theorem solution
     have hset : π ⁻¹' {P : SchemeHomOver (𝟙 (Spec (CommRingCat.of ℂ))) f | ∃ h : ⊤ ≤ P.1 ⁻¹ᵁ U, ‖val P.1 U h φ - c‖ < ε} =
         {v : Fin g → ℂ | ⊤ ≤ (e.symm (v : (Fin g → ℂ) ⧸ Λ.toAddSubgroup)).1 ⁻¹ᵁ U} ∩ F ⁻¹' Metric.ball c ε := by
       ext v
-      simp only [Set.mem_preimage, Set.mem_setOf_eq, Set.mem_inter_iff, Metric.mem_ball, dist_eq_norm, hπ]
+      simp only [Set.mem_preimage, Set.mem_ofPred_eq, Set.mem_inter_iff, Metric.mem_ball, dist_eq_norm, hπ]
       constructor
       · rintro ⟨h, hlt⟩
         refine ⟨h, ?_⟩
@@ -326,7 +324,7 @@ theorem solution
     exact hπc
 
   obtain ⟨b₀, hb₀⟩ := hL1
-  haveI : CompactSpace ((Fin g → ℂ) ⧸ Λ.toAddSubgroup) := by
+  have : CompactSpace ((Fin g → ℂ) ⧸ Λ.toAddSubgroup) := by
     have hbdd : Bornology.IsBounded (ZSpan.fundamentalDomain b₀) := ZSpan.fundamentalDomain_isBounded b₀
     have hK : IsCompact (closure (ZSpan.fundamentalDomain b₀)) := hbdd.isCompact_closure
     have himg : IsCompact ((QuotientAddGroup.mk : (Fin g → ℂ) → ((Fin g → ℂ) ⧸ Λ.toAddSubgroup)) '' closure (ZSpan.fundamentalDomain b₀)) :=
@@ -346,7 +344,7 @@ theorem solution
       rw [hb₀]
       exact (ZSpan.floor b₀ v).2
 
-  haveI : T2Space (SchemeHomOver (𝟙 (Spec (CommRingCat.of ℂ))) f) := by
+  have : T2Space (SchemeHomOver (𝟙 (Spec (CommRingCat.of ℂ))) f) := by
     refine ⟨fun x y hxy => ?_⟩
     obtain ⟨U, V, hx, hy, fsU, fsV, ε, hε, hsep⟩ := AlgebraicGeometry.exists_finset_forall_norm_appLE_sub_lt_imp_false_of_ne_of_isSeparated x y hxy
     set Ox : Set (SchemeHomOver (𝟙 (Spec (CommRingCat.of ℂ))) f) :=
@@ -360,7 +358,7 @@ theorem solution
           {P : SchemeHomOver (𝟙 (Spec (CommRingCat.of ℂ))) f | ∃ h : ⊤ ≤ P.1 ⁻¹ᵁ W, ‖val P.1 W h 0 - 0‖ < 1} ∩
             ⋂ φ ∈ fs, {P : SchemeHomOver (𝟙 (Spec (CommRingCat.of ℂ))) f | ∃ h : ⊤ ≤ P.1 ⁻¹ᵁ W, ‖val P.1 W h φ - cf φ‖ < ε} := by
         ext P
-        simp only [Set.mem_setOf_eq, Set.mem_inter_iff, Set.mem_iInter]
+        simp only [Set.mem_ofPred_eq, Set.mem_inter_iff, Set.mem_iInter]
         constructor
         · rintro ⟨h, hall⟩
           exact ⟨⟨h, by rw [val_zero, sub_zero, norm_zero]; exact one_pos⟩, fun φ hφ => ⟨h, hall φ hφ⟩⟩
@@ -385,7 +383,7 @@ theorem solution
 
   have hbasis := TopologicalSpace.isTopologicalBasis_of_subbasis (t := τ) (s := 𝒮) rfl
   obtain ⟨Wb, ⟨Fam, ⟨hFfin, hFsub⟩, rfl⟩, hx0, hWb⟩ := hbasis.exists_subset_of_mem_open hx0W hWopen
-  haveI : Fintype ↑Fam := hFfin.fintype
+  have : Fintype ↑Fam := hFfin.fintype
   have hdata : ∀ S : ↑Fam, ∃ (U : G.Opens) (φ : Γ(G, U)) (c : ℂ) (ε : ℝ),
       (S.1 : Set (SchemeHomOver (𝟙 (Spec (CommRingCat.of ℂ))) f)) = {P : SchemeHomOver (𝟙 (Spec (CommRingCat.of ℂ))) f | ∃ h : ⊤ ≤ P.1 ⁻¹ᵁ U, ‖val P.1 U h φ - c‖ < ε} := fun S => hFsub S.2
   choose Uo φo co εo hSo using hdata

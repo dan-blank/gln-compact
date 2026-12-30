@@ -37,7 +37,7 @@ theorem proj_basicOpen_awayToSection_ratio (j i : Fin (n + 1)) :
       (ProjectiveSpectrum.Proj.awayToSection_germ 𝒜 (MvPolynomial.X j) x hxj)
     simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] at hgerm
     erw [hgerm]
-    haveI : IsLocalHom (Proj.stalkIso' 𝒜 x).toCommRingCatIso.inv.hom := isLocalHom_of_isIso _
+    have : IsLocalHom (Proj.stalkIso' 𝒜 x).toCommRingCatIso.inv.hom := isLocalHom_of_isIso _
     refine (isUnit_map_iff (Proj.stalkIso' 𝒜 x).toCommRingCatIso.inv.hom _).trans ?_
     rw [← HomogeneousLocalization.isUnit_iff_isUnit_val]
     have hval : (HomogeneousLocalization.mapId 𝒜 (Submonoid.powers_le.mpr hxj') z).val
@@ -175,7 +175,7 @@ theorem exists_pow_mul_eq_zero [IsClosedImmersion ι] (i : Fin (n + 1)) (k : ℕ
 
   have hUaff : IsAffineOpen (ι ⁻¹ᵁ U) :=
     (Proj.isAffineOpen_basicOpen 𝒜 (X j) (ProjSpace.X_mem_one A n j) one_pos).preimage ι
-  haveI := hUaff.isLocalization_basicOpen σ
+  have := hUaff.isLocalization_basicOpen σ
   have hz : algebraMap Γ(Z, ι ⁻¹ᵁ U) Γ(Z, Z.basicOpen σ) T = 0 := by
     have key : ∀ (W : Z.Opens) (hW : W ≤ ι ⁻¹ᵁ U), W = ι ⁻¹ᵁ V →
         (Z.presheaf.map (homOfLE hW).op).hom T = 0 := by
@@ -365,7 +365,7 @@ theorem solution
     rw [Scheme.Hom.ker_apply, Scheme.Hom.ker_apply]
     exact le_antisymm (ker_le ι ι' m (fun d hd F hF hv => (h d hd F hF).mp hv) i)
       (ker_le ι' ι m (fun d hd F hF hv => (h d hd F hF).mpr hv) i)
-  haveI := IsClosedImmersion.isIso_lift ι' ι hker.symm
+  have := IsClosedImmersion.isIso_lift ι' ι hker.symm
   exact ⟨asIso (IsClosedImmersion.lift ι' ι hker.symm.le), IsClosedImmersion.lift_fac _ _ _⟩
 end S_AlgebraicGeometry_ProjSpace_exists_iso_comp_eq_of_isClosedImmersion_of_forall_app_awayToSection_eq_zero_iff
 end FermatProofs

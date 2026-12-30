@@ -1,5 +1,4 @@
 import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.WeierstrassReduction.GoodReductionBaseChange
 
 theorem WeierstrassCurve.hasGoodReduction_baseChange_of_valuation_lt_one

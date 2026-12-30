@@ -1,7 +1,5 @@
-import Mathlib
 import ForMathlib.Compatibility.Declarations
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.DimensionTheory.KrullAkizuki
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_ValuationSubring_exists_isDiscreteValuationRing_dominates_of_finiteDimensional
 
@@ -20,7 +18,7 @@ theorem dimensionLEOne_of_ringKrullDim_le_one (C : Type v) [CommRing C] [IsDomai
   by_contra hnot
   have hlt : p < m := lt_of_le_of_ne hpm (fun h => hnot (h ▸ hm))
   have hbot : (⊥ : Ideal C) < p := bot_lt_iff_ne_bot.mpr hp0
-  haveI := hm.isPrime
+  have := hm.isPrime
   have h1 : (⊥ : Ideal C).height + 1 ≤ p.height := Ideal.height_add_one_le_of_lt_of_isPrime hbot
   have h2 : p.height + 1 ≤ m.height := Ideal.height_add_one_le_of_lt_of_isPrime hlt
   have h3 : (m.height : WithBot ℕ∞) ≤ ringKrullDim C := Ideal.height_le_ringKrullDim_of_ne_top hm.ne_top
@@ -40,10 +38,10 @@ theorem main
       (∀ x : F, x ∈ W → algebraMap F E x ∈ V) ∧
       (∀ x : ↥W, x ∈ maximalIdeal ↥W → algebraMap F E (x : F) ∈ V.nonunits) := by
   classical
-  haveI := hW
+  have := hW
 
-  letI : Algebra ↥W E := ((algebraMap F E).comp (algebraMap ↥W F)).toAlgebra
-  haveI : IsScalarTower ↥W F E := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  let : Algebra ↥W E := ((algebraMap F E).comp (algebraMap ↥W F)).toAlgebra
+  have : IsScalarTower ↥W F E := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   have hWE : ∀ x : ↥W, algebraMap ↥W E x = algebraMap F E (x : F) := fun _ => rfl
   have hinjWE : Function.Injective (algebraMap ↥W E) := by
     intro a b hab
@@ -54,13 +52,13 @@ theorem main
 
   set C : Subalgebra (↥W) E := integralClosure (↥W) E with hC
   obtain ⟨hCnoeth, hCdim⟩ := IsNoetherianRing.of_ringKrullDim_le_one_of_finiteDimensional_subalgebra hdim F E C
-  haveI : IsNoetherianRing ↥C := hCnoeth
-  haveI : IsFractionRing (↥C) E := integralClosure.isFractionRing_of_finite_extension F E
-  haveI : Ring.DimensionLEOne ↥C := dimensionLEOne_of_ringKrullDim_le_one (↥C) hCdim
-  haveI : IsIntegrallyClosedIn (↥C) E := IsIntegrallyClosedIn.of_isIntegralClosure (↥W)
-  haveI : IsIntegrallyClosed ↥C := (isIntegrallyClosed_iff_isIntegrallyClosedIn E).mpr inferInstance
-  haveI : IsDedekindRing ↥C := IsDedekindRing.mk
-  haveI : IsDedekindDomain ↥C := IsDedekindDomain.mk
+  have : IsNoetherianRing ↥C := hCnoeth
+  have : IsFractionRing (↥C) E := integralClosure.isFractionRing_of_finite_extension F E
+  have : Ring.DimensionLEOne ↥C := dimensionLEOne_of_ringKrullDim_le_one (↥C) hCdim
+  have : IsIntegrallyClosedIn (↥C) E := IsIntegrallyClosedIn.of_isIntegralClosure (↥W)
+  have : IsIntegrallyClosed ↥C := (isIntegrallyClosed_iff_isIntegrallyClosedIn E).mpr inferInstance
+  have : IsDedekindRing ↥C := IsDedekindRing.mk
+  have : IsDedekindDomain ↥C := IsDedekindDomain.mk
   have hinjWC : Function.Injective (algebraMap (↥W) (↥C)) := by
     intro a b hab
     apply hinjWE
@@ -78,10 +76,10 @@ theorem main
     ext x
     simp only [Ideal.mem_comap, Ideal.mem_bot]
     exact ⟨fun hx => hinjWC (hx.trans (map_zero _).symm), fun hx => by rw [hx, map_zero]⟩
-  haveI : Q.IsPrime := hQmax.isPrime
+  have : Q.IsPrime := hQmax.isPrime
   let w : IsDedekindDomain.HeightOneSpectrum ↥C := ⟨Q, hQmax.isPrime, hQ0⟩
   set V := w.valuationSubringAtPrime E with hV
-  haveI hlocV : IsLocalization.AtPrime (↥V) w.asIdeal :=
+  have hlocV : IsLocalization.AtPrime (↥V) w.asIdeal :=
     IsDedekindDomain.HeightOneSpectrum.instIsLocalizationPrimeComplAsIdealSubtypeMemValuationSubringValuationSubringAtPrime w
   have k1 : ∀ c : ↥C, ((algebraMap (↥C) (↥V) c : ↥V) : E) = (c : E) := fun c =>
     (IsScalarTower.algebraMap_apply (↥C) (↥V) E c).symm

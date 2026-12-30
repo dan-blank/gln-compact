@@ -1,11 +1,6 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.OrderedAffineCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.CoverComap
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.LerayDoubleComplex
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Leray.RowsExact
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Leray.AugmentationCommutesWithDifferential
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Leray.ZerothDirectImageHom
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.SliceCocycleOnAffineOpen
 section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_d_eq_of_d_comap_section_eq_of_forall_preimage_chart
@@ -40,7 +35,7 @@ theorem res_app {X : Scheme.{u}} (s : X ⟶ P) {U V : P.Opens} (h : V ≤ U) (x 
     (s.app V).hom ((P.presheaf.map (homOfLE h).op).hom x)
       = (X.presheaf.map (homOfLE (s.preimage_mono h)).op).hom ((s.app U).hom x) := by
   have := congrArg (fun φ => φ.hom x) (s.naturality (homOfLE h).op)
-  simpa using this
+  simp
 
 theorem res_appLE {X : Scheme.{u}} (p : P ⟶ X) {U : X.Opens} {V W : P.Opens} (e : V ≤ p ⁻¹ᵁ U)
     (h : W ≤ V) (y : Γ(X, U)) :
@@ -549,8 +544,8 @@ namespace C2KunnethH0Aux
 
 theorem flat_of_field {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of k)) :
     Flat f := by
-  haveI : Subsingleton ↥(Spec (CommRingCat.of k)) := (inferInstance : Subsingleton (PrimeSpectrum k))
-  haveI : IsIntegral (Spec (CommRingCat.of k)) := inferInstance
+  have : Subsingleton ↥(Spec (CommRingCat.of k)) := (inferInstance : Subsingleton (PrimeSpectrum k))
+  have : IsIntegral (Spec (CommRingCat.of k)) := inferInstance
   infer_instance
 
 theorem bijective_appLE_top_iff {X Y : Scheme.{u}} (f : X ⟶ Y) (e : (⊤ : X.Opens) ≤ f ⁻¹ᵁ ⊤) :
@@ -570,20 +565,20 @@ theorem solution
     (p₁ : P ⟶ X) (p₂ : P ⟶ Y) (hP : IsPullback p₁ p₂ fX fY)
     (U : X.Opens) (hU : IsAffineOpen U) :
     Function.Bijective (p₁.app U).hom := by
-  haveI : Flat fX := flat_of_field fX
-  haveI : CompactSpace Y := QuasiCompact.compactSpace_of_compactSpace fY
-  haveI : QuasiSeparatedSpace Y := quasiSeparatedSpace_of_quasiSeparated fY
+  have : Flat fX := flat_of_field fX
+  have : CompactSpace Y := QuasiCompact.compactSpace_of_compactSpace fY
+  have : QuasiSeparatedSpace Y := quasiSeparatedSpace_of_quasiSeparated fY
 
-  haveI : IsIso ((Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ fY.appTop) :=
+  have : IsIso ((Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ fY.appTop) :=
     (ConcreteCategory.isIso_iff_bijective _).mpr hY
-  haveI hfY : IsIso fY.appTop := IsIso.of_isIso_comp_left (Scheme.ΓSpecIso (CommRingCat.of k)).inv _
+  have hfY : IsIso fY.appTop := IsIso.of_isIso_comp_left (Scheme.ΓSpecIso (CommRingCat.of k)).inv _
   have hUSX : U ≤ fX ⁻¹ᵁ ⊤ := le_top
   have hUST : (⊤ : Y.Opens) ≤ fY ⁻¹ᵁ ⊤ := by simp
   have hUY : p₁ ⁻¹ᵁ U = p₁ ⁻¹ᵁ U ⊓ p₂ ⁻¹ᵁ ⊤ := by simp
-  haveI : IsIso (fY.appLE ⊤ ⊤ hUST) :=
+  have : IsIso (fY.appLE ⊤ ⊤ hUST) :=
     (ConcreteCategory.isIso_iff_bijective _).mpr
       ((bijective_appLE_top_iff fY hUST).mpr (ConcreteCategory.bijective_of_isIso fY.appTop))
-  haveI hps := isIso_pushoutSection_of_isQuasiSeparated_of_flat_left hP hUST hUSX hUY
+  have hps := isIso_pushoutSection_of_isQuasiSeparated_of_flat_left hP hUST hUSX hUY
     (isAffineOpen_top _) hU
     (by rw [TopologicalSpace.Opens.coe_top]; exact isCompact_univ)
     (by rw [TopologicalSpace.Opens.coe_top]; exact isQuasiSeparated_univ)
@@ -647,8 +642,8 @@ theorem solution
       (OModulePresheaf.unit fY).d (𝒲.comap iY) 0 b = fun s =>
         (Y.presheaf.map (homOfLE (𝒲.comap_inter_le iY s)).op).hom ((iY.app (𝒲.inter s)).hom (c s))) :
     ∃ b : (OModulePresheaf.unit (p₁ ≫ fX)).cochain 𝒲 0, (OModulePresheaf.unit (p₁ ≫ fX)).d 𝒲 0 b = c := by
-  haveI : IsSeparated p₁ := MorphismProperty.of_isPullback hP.flip (inferInstance : IsSeparated fY)
-  haveI : IsSeparated (p₁ ≫ fX) := inferInstance
+  have : IsSeparated p₁ := MorphismProperty.of_isPullback hP.flip (inferInstance : IsSeparated fY)
+  have : IsSeparated (p₁ ≫ fX) := inferInstance
   exact AlgebraicGeometry.OModulePresheaf.exists_d_eq_of_d_comap_section_eq_of_forall_preimage_chart
     fX p₁ iX hiX₁
     (fun U hU => (AlgebraicGeometry.Scheme.Hom.bijective_app_of_isPullback_of_bijective_of_isAffineOpen

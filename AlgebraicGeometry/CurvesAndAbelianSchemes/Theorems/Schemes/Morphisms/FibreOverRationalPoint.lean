@@ -105,7 +105,7 @@ theorem solution
       show (pullback.fst ϖ σ ≫ pullback.fst f (i ≫ f)) ≫ f ≫ Spec.map _ = _
       rw [Category.assoc, ← Category.assoc (pullback.fst f (i ≫ f)), ← Category.assoc, hstr, Category.assoc,
         ← Spec.map_comp, ← CommRingCat.ofHom_comp, halgχ', CommRingCat.ofHom_id, Spec.map_id, Category.comp_id]
-  haveI : IsIso Φ := ⟨⟨Ψ, by rw [show Φ ≫ Ψ = Φ ≫ pullback.fst ϖ σ ≫ pullback.fst f (i ≫ f) from rfl, e1], hΨΦ⟩⟩
+  have : IsIso Φ := ⟨⟨Ψ, by rw [show Φ ≫ Ψ = Φ ≫ pullback.fst ϖ σ ≫ pullback.fst f (i ≫ f) from rfl, e1], hΨΦ⟩⟩
   refine ⟨Φ, inferInstance, e1, e2, e3, fun N => ?_⟩
 
   have hs : (Φ ≫ pullback.fst ϖ σ) ≫ pullback.lift (pullback.fst f (i ≫ f)) (pullback.snd f (i ≫ f) ≫ i)
@@ -115,8 +115,8 @@ theorem solution
               show χ.toRingHom.comp (algebraMap k B) = RingHom.id k from RingHom.ext fun x => χ.commutes x,
               CommRingCat.ofHom_id, Spec.map_id, Category.comp_id]) := by
     apply pullback.hom_ext
-    · simp only [Φ, Φ₁, Category.assoc, pullback.lift_fst, pullback.lift_fst_assoc, Category.comp_id]
-    · simp only [Φ, Φ₁, Category.assoc, pullback.lift_fst, pullback.lift_snd, pullback.lift_fst_assoc, pullback.lift_snd_assoc]
+    · simp only [Φ, Φ₁, Category.assoc, pullback.lift_fst]
+    · simp only [Φ, Φ₁, Category.assoc, pullback.lift_fst, pullback.lift_snd, pullback.lift_snd_assoc]
   exact ⟨(Scheme.Modules.pullbackComp Φ (pullback.fst ϖ σ)).app _ ≪≫
     (Scheme.Modules.pullbackComp (Φ ≫ pullback.fst ϖ σ) _).app N ≪≫ (Scheme.Modules.pullbackCongr hs).app N⟩
 end S_AlgebraicGeometry_Scheme_exists_iso_pullback_snd_specMap_quotient_comp_fst_fst_eq_id

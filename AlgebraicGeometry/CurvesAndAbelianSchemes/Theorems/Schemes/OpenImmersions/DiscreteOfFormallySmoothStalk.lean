@@ -1,6 +1,4 @@
-import Mathlib
 import ForMathlib.Compatibility.Declarations
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.OpenImmersions.OfStalkIsomorphism
 section
 namespace FermatProofs.S_IsDiscreteValuationRing_bijective_algebraMap_of_flat_of_isLocalHom_of_isFractionRing
@@ -19,8 +17,8 @@ theorem solution
     (π : O') (hπ0 : π ≠ 0) (hπ : (Ideal.span {π}).IsPrime) :
     Function.Bijective (algebraMap O' O) := by
   classical
-  haveI : IsDomain O' := Function.Injective.isDomain (algebraMap O' O) hinj
-  haveI := hπ
+  have : IsDomain O' := Function.Injective.isDomain (algebraMap O' O) hinj
+  have := hπ
 
   have hπu : ¬ IsUnit π := by
     intro hu
@@ -39,7 +37,7 @@ theorem solution
     ext x
     rw [Ideal.under_def, Ideal.mem_comap, mem_maximalIdeal, mem_maximalIdeal, mem_nonunits_iff, mem_nonunits_iff,
       isUnit_map_iff]
-  haveI : (maximalIdeal O).LiesOver (maximalIdeal O') := ⟨hunder.symm⟩
+  have : (maximalIdeal O).LiesOver (maximalIdeal O') := ⟨hunder.symm⟩
 
   have hle : Ideal.span {π} ≤ maximalIdeal O' := (Ideal.span_singleton_le_iff_mem _).mpr hπm
   obtain ⟨P, hPle, hPprime, hPover⟩ := Ideal.exists_ideal_le_liesOver_of_le (maximalIdeal O) hle
@@ -49,13 +47,13 @@ theorem solution
     rw [hP, Ideal.under_def, ← RingHom.ker_eq_comap_bot, (RingHom.injective_iff_ker_eq_bot _).mp hinj] at h1
     exact hπ0 (Ideal.span_singleton_eq_bot.mp h1.symm)
   have hPmax : P = maximalIdeal O := by
-    haveI := hPprime
+    have := hPprime
     exact IsLocalRing.eq_maximalIdeal (Ideal.IsPrime.isMaximal hPprime hPne)
   have hmax : maximalIdeal O' = Ideal.span {π} := by
     rw [← hunder, ← hPmax]; exact hPover.over.symm
 
   have hprinc : (maximalIdeal O').IsPrincipal := ⟨⟨π, by rw [hmax]⟩⟩
-  haveI : ValuationRing O' := ((IsDiscreteValuationRing.TFAE O' hnf).out 5 2).mp hprinc
+  have : ValuationRing O' := ((IsDiscreteValuationRing.TFAE O' hnf).out 5 2).mp hprinc
 
   refine ⟨hinj, fun x => ?_⟩
   by_cases hx : x = 0
@@ -125,11 +123,11 @@ theorem main
   let O' := W.presheaf.stalk (v.base x)
   let F := FractionRing O
   let φ : O' →+* O := (v.stalkMap x).hom
-  letI instOO : Algebra O' O := φ.toAlgebra
-  letI instOF : Algebra O' F := ((algebraMap O F).comp φ).toAlgebra
-  haveI instT : @IsScalarTower O' O F instOO.toSMul Algebra.toSMul instOF.toSMul :=
+  let instOO : Algebra O' O := φ.toAlgebra
+  let instOF : Algebra O' F := ((algebraMap O F).comp φ).toAlgebra
+  have instT : @IsScalarTower O' O F instOO.toSMul Algebra.toSMul instOF.toSMul :=
     IsScalarTower.of_algebraMap_eq fun _ => rfl
-  haveI : IsFractionRing O' F := hfrac
+  have : IsFractionRing O' F := hfrac
   have hφF : Function.Injective (algebraMap O' F) := IsFractionRing.injective O' F
   have hinj : Function.Injective (algebraMap O' O) := by
     intro a b hab
@@ -144,28 +142,28 @@ theorem main
   have e : V₀ ≤ v ⁻¹ᵁ U₀ := hle
   let A := Γ(W, U₀)
   let B := Γ(U, V₀)
-  letI instAB : Algebra A B := (v.appLE U₀ V₀ e).hom.toAlgebra
-  haveI : IsNoetherianRing A := IsLocallyNoetherian.component_noetherian ⟨U₀, hU₀⟩
+  let instAB : Algebra A B := (v.appLE U₀ V₀ e).hom.toAlgebra
+  have : IsNoetherianRing A := IsLocallyNoetherian.component_noetherian ⟨U₀, hU₀⟩
   have hft : (v.appLE U₀ V₀ e).hom.FiniteType :=
     HasRingHomProperty.appLE (P := @LocallyOfFiniteType) v inferInstance ⟨U₀, hU₀⟩ ⟨V₀, hV₀⟩ e
-  haveI : Algebra.FiniteType A B := hft
-  haveI : Algebra.FinitePresentation A B := (Algebra.FinitePresentation.of_finiteType).mp inferInstance
+  have : Algebra.FiniteType A B := hft
+  have : Algebra.FinitePresentation A B := (Algebra.FinitePresentation.of_finiteType).mp inferInstance
 
   let 𝔓 := hV₀.primeIdealOf ⟨x, hxV₀⟩
   have hsmooth : 𝔓 ∈ Algebra.smoothLocus A B := by
     rw [← formallySmooth_stalkMap_iff U₀ hU₀ V₀ hV₀ e hxV₀]
     exact hfs
-  haveI : Algebra.IsSmoothAt A 𝔓.asIdeal := hsmooth
+  have : Algebra.IsSmoothAt A 𝔓.asIdeal := hsmooth
   obtain ⟨s, hs𝔓, hsm⟩ := Algebra.IsSmoothAt.exists_notMem_smooth A 𝔓.asIdeal
-  haveI := hsm
+  have := hsm
 
-  letI instBO : Algebra B O := TopCat.Presheaf.algebra_section_stalk U.presheaf (⟨x, hxV₀⟩ : V₀)
-  haveI hlocO : IsLocalization.AtPrime O 𝔓.asIdeal := hV₀.isLocalization_stalk ⟨x, hxV₀⟩
+  let instBO : Algebra B O := TopCat.Presheaf.algebra_section_stalk U.presheaf (⟨x, hxV₀⟩ : V₀)
+  have hlocO : IsLocalization.AtPrime O 𝔓.asIdeal := hV₀.isLocalization_stalk ⟨x, hxV₀⟩
 
-  letI instAlgebraBaseCoefficients : Algebra A O := ((algebraMap B O).comp (algebraMap A B)).toAlgebra
-  haveI : IsScalarTower A B O := IsScalarTower.of_algebraMap_eq fun _ => rfl
-  letI instAO' : Algebra A O' := TopCat.Presheaf.algebra_section_stalk W.presheaf (⟨v.base x, hxU₀⟩ : U₀)
-  haveI hlocO' : IsLocalization.AtPrime O' (hU₀.primeIdealOf ⟨v.base x, hxU₀⟩).asIdeal :=
+  let instAlgebraBaseCoefficients : Algebra A O := ((algebraMap B O).comp (algebraMap A B)).toAlgebra
+  have : IsScalarTower A B O := IsScalarTower.of_algebraMap_eq fun _ => rfl
+  let instAO' : Algebra A O' := TopCat.Presheaf.algebra_section_stalk W.presheaf (⟨v.base x, hxU₀⟩ : U₀)
+  have hlocO' : IsLocalization.AtPrime O' (hU₀.primeIdealOf ⟨v.base x, hxU₀⟩).asIdeal :=
     hU₀.isLocalization_stalk ⟨v.base x, hxU₀⟩
   have htower : ∀ a : A, algebraMap O' O (algebraMap A O' a) = algebraMap A O a := by
     intro a
@@ -173,35 +171,35 @@ theorem main
       (U.presheaf.germ V₀ x hxV₀).hom ((v.appLE U₀ V₀ e).hom a)
     rw [← CommRingCat.comp_apply, Scheme.Hom.germ_stalkMap v U₀ x hxU₀, ← CommRingCat.comp_apply,
       Scheme.Hom.appLE, Category.assoc, U.presheaf.germ_res (homOfLE e) x hxV₀]
-  haveI : IsScalarTower A O' O := IsScalarTower.of_algebraMap_eq fun a => (htower a).symm
+  have : IsScalarTower A O' O := IsScalarTower.of_algebraMap_eq fun a => (htower a).symm
 
   let Bs := Localization.Away s
   let 𝔓s : Ideal Bs := Ideal.map (algebraMap B Bs) 𝔓.asIdeal
   have hdisj : Disjoint (Submonoid.powers s : Set B) ↑𝔓.asIdeal :=
     (Ideal.disjoint_powers_iff_notMem_of_isPrime s).mpr hs𝔓
-  haveI h𝔓s : 𝔓s.IsPrime := IsLocalization.isPrime_of_isPrime_disjoint (Submonoid.powers s) Bs _ inferInstance hdisj
+  have h𝔓s : 𝔓s.IsPrime := IsLocalization.isPrime_of_isPrime_disjoint (Submonoid.powers s) Bs _ inferInstance hdisj
   have hcomap : 𝔓s.comap (algebraMap B Bs) = 𝔓.asIdeal :=
     IsLocalization.under_map_of_isPrime_disjoint (Submonoid.powers s) Bs inferInstance hdisj
   let O₂ := Localization.AtPrime 𝔓s
-  haveI : IsLocalization.AtPrime O₂ 𝔓.asIdeal := by
+  have : IsLocalization.AtPrime O₂ 𝔓.asIdeal := by
     have h := IsLocalization.isLocalization_isLocalization_atPrime_isLocalization (Submonoid.powers s) O₂ 𝔓s
     convert h using 2
     exact hcomap.symm
-  haveI : Module.Flat A Bs := inferInstance
-  haveI : Module.Flat Bs O₂ := IsLocalization.flat O₂ 𝔓s.primeCompl
-  haveI : Module.Flat A O₂ := Module.Flat.trans A Bs O₂
+  have : Module.Flat A Bs := inferInstance
+  have : Module.Flat Bs O₂ := IsLocalization.flat O₂ 𝔓s.primeCompl
+  have : Module.Flat A O₂ := Module.Flat.trans A Bs O₂
   let eO : O₂ ≃ₐ[B] O := IsLocalization.algEquiv 𝔓.asIdeal.primeCompl O₂ O
-  haveI : Module.Flat A O :=
+  have : Module.Flat A O :=
     Module.Flat.of_linearEquiv ((eO.restrictScalars A).toLinearEquiv).symm
 
-  haveI : Module.Flat O' O :=
+  have : Module.Flat O' O :=
     (Module.flat_iff_of_isLocalization O' (hU₀.primeIdealOf ⟨v.base x, hxU₀⟩).asIdeal.primeCompl O).mpr inferInstance
 
-  haveI : IsLocalHom (algebraMap O' O) := inferInstanceAs (IsLocalHom (v.stalkMap x).hom)
+  have : IsLocalHom (algebraMap O' O) := inferInstanceAs (IsLocalHom (v.stalkMap x).hom)
   have hbij : Function.Bijective (algebraMap O' O) :=
     IsDiscreteValuationRing.bijective_algebraMap_of_flat_of_isLocalHom_of_isFractionRing
       (O' := O') (O := O) (F := F) hinj π hπ0 hπ
-  haveI : IsIso (v.stalkMap x) := by
+  have : IsIso (v.stalkMap x) := by
     have : v.stalkMap x = (RingEquiv.ofBijective φ hbij).toCommRingCatIso.hom := by
       ext a; rfl
     rw [this]

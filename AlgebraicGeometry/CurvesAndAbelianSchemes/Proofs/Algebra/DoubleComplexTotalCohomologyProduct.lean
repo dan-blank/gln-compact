@@ -1,7 +1,4 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.DoubleComplex
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.HomologicalAlgebra.DoubleComplex.TotalCohomologyOfLevelwiseEquivalence
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 namespace FermatProofs.S_DoubleComplex_nonempty_HTot_equiv_prod_of_levelwise_equiv_prod
 
 set_option autoImplicit false
@@ -28,8 +25,8 @@ def prodDoubleComplex : Bounded R where
     rw [LinearMap.prodMap_comp, LinearMap.prodMap_comp, A.dHV_comm, B.dHV_comm]
   N := max A.N B.N
   hBound p q h := by
-    haveI := A.hBound p q (h.imp (le_trans (le_max_left _ _)) (le_trans (le_max_left _ _)))
-    haveI := B.hBound p q (h.imp (le_trans (le_max_right _ _)) (le_trans (le_max_right _ _)))
+    have := A.hBound p q (h.imp (le_trans (le_max_left _ _)) (le_trans (le_max_left _ _)))
+    have := B.hBound p q (h.imp (le_trans (le_max_right _ _)) (le_trans (le_max_right _ _)))
     infer_instance
 
 def fstT (m : ℕ) : Tot (prodDoubleComplex A B) m →ₗ[R] Tot A m :=

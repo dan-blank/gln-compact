@@ -1,6 +1,4 @@
-import Mathlib
 import ForMathlib.Compatibility.Statements
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Immersions.ClosedVanishingLocus
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Basic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.HilbertFunctor
@@ -322,7 +320,6 @@ theorem solution
       rwa [specMap_ofHom_comp, Category.assoc] at this
     ·
       intro x A' _ χ
-      beta_reduce
       rw [specMap_ofHom_comp, Category.assoc, ← hψ x, ← Category.assoc, ← specMap_ofHom_comp, hJ x, Ideal.map_map]
 
   choose I hI using cut
@@ -518,7 +515,7 @@ theorem solution
   obtain ⟨g, hg⟩ := Module.projective_lifting_property p (LinearMap.id : M →ₗ[B] M) hp
   refine ⟨Ideal.span (Set.range fun i : Fin n => g x i), Submodule.fg_span (Set.finite_range _), ?_⟩
   intro A _ φ
-  letI : Algebra B A := φ.toAlgebra
+  let : Algebra B A := φ.toAlgebra
   have hφ : ∀ b : B, algebraMap B A b = φ b := fun b => rfl
 
   have hJ : Ideal.map φ (Ideal.span (Set.range fun i : Fin n => g x i)) = ⊥ ↔ ∀ i, φ (g x i) = 0 := by
@@ -611,7 +608,7 @@ theorem homogeneousComponent_mul_left [DecidableEq σ] {p : MvPolynomial σ R} {
         have := congrArg Finsupp.degree hx
         rw [map_add, h1, hμ] at this
         omega
-      rw [if_pos h2]
+      rw [ite_eq_left h2]
   · rw [AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply, coeff_mul]
     refine Finset.sum_eq_zero fun x hx => ?_
     rw [Finset.HasAntidiagonal.mem_antidiagonal] at hx
@@ -649,7 +646,7 @@ theorem solution
        ((1 : A) ⊗ₜ[B] (Submodule.Quotient.mk ⟨F, (mem_homogeneousSubmodule d F).mpr hF⟩ : piece P.I d) :
           A ⊗[B] piece P.I d) = 0) := by
   classical
-  letI : Algebra B A := φ.toAlgebra
+  let : Algebra B A := φ.toAlgebra
   have hφ : algebraMap B A = φ := RingHom.algebraMap_toAlgebra φ
 
   let ψ : MvPolynomial (Fin (n + 1)) B →ₗ[B] MvPolynomial (Fin (n + 1)) A :=
@@ -718,7 +715,7 @@ theorem solution
       exact hSgen e _ (P.homogeneous G hG e) (homogeneousComponent_isHomogeneous e G)
     have hFS : MvPolynomial.map φ F ∈ S d := by
       have h1 : homogeneousComponent d (MvPolynomial.map φ F) ∈ S d := hQT hmem d
-      rwa [homogeneousComponent_of_mem ((mem_homogeneousSubmodule d _).2 (hF.map φ)), if_pos rfl] at h1
+      rwa [homogeneousComponent_of_mem ((mem_homogeneousSubmodule d _).2 (hF.map φ)), ite_eq_left rfl] at h1
 
     let π : MvPolynomial (Fin (n + 1)) B →ₗ[B] ↥Md :=
       LinearMap.codRestrict Md (homogeneousComponent d) fun p =>
@@ -726,7 +723,7 @@ theorem solution
     have hπ : ∀ (G : MvPolynomial (Fin (n + 1)) B) (hG : G ∈ Md), π G = ⟨G, hG⟩ := fun G hG => by
       apply Subtype.ext
       show homogeneousComponent d G = G
-      rw [homogeneousComponent_of_mem hG, if_pos rfl]
+      rw [homogeneousComponent_of_mem hG, ite_eq_left rfl]
     let eA := MvPolynomial.algebraTensorAlgEquiv (σ := Fin (n + 1)) B A
     let ρ : MvPolynomial (Fin (n + 1)) A →ₗ[A] A ⊗[B] ↥Md :=
       (π.baseChange A) ∘ₗ (eA.symm : MvPolynomial (Fin (n + 1)) A →ₐ[A] A ⊗[B] MvPolynomial (Fin (n + 1)) B).toLinearMap
@@ -812,7 +809,7 @@ theorem exists_pow_C_mul_mem {σ : Type} {A : Type} [CommRing A] (a : A)
         Ideal.map (MvPolynomial.map (algebraMap A (Localization.Away a))) I) :
     ∃ n : ℕ, (C a : MvPolynomial σ A) ^ n * f ∈ I := by
   set M : Submonoid (MvPolynomial σ A) := (Submonoid.powers a).map (C (σ := σ)) with hM
-  haveI : IsLocalization M (MvPolynomial σ (Localization.Away a)) :=
+  have : IsLocalization M (MvPolynomial σ (Localization.Away a)) :=
     MvPolynomial.isLocalization (Submonoid.powers a) (Localization.Away a)
   rw [← MvPolynomial.algebraMap_def] at h
   obtain ⟨⟨⟨g, hg⟩, ⟨s, hs⟩⟩, hgs⟩ := (IsLocalization.mem_map_algebraMap_iff M _).mp h
@@ -919,7 +916,7 @@ theorem homogeneousComponent_mul_left [DecidableEq σ] {p : MvPolynomial σ R} {
         have := congrArg Finsupp.degree hx
         rw [map_add, h1, hμ] at this
         omega
-      rw [if_pos h2]
+      rw [ite_eq_left h2]
   · rw [AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply, coeff_mul]
     refine Finset.sum_eq_zero fun x hx => ?_
     rw [Finset.HasAntidiagonal.mem_antidiagonal] at hx
@@ -974,7 +971,7 @@ theorem forall_mem_iff_of_span
     rw [hmapI] at hF
     obtain ⟨c, hc⟩ := (Finsupp.mem_span_range_iff_exists_finsupp).mp hF
     have hFeq : F = homogeneousComponent d F := by
-      rw [homogeneousComponent_of_mem ((mem_homogeneousSubmodule d F).2 hFd), if_pos rfl]
+      rw [homogeneousComponent_of_mem ((mem_homogeneousSubmodule d F).2 hFd), ite_eq_left rfl]
     rw [hFeq, ← hc, Finsupp.sum, map_sum]
     refine Ideal.sum_mem _ fun j _ => ?_
     rw [smul_eq_mul, mul_comm, P2Aux.homogeneousComponent_mul_left ((hgen j).map _)]
@@ -985,7 +982,7 @@ theorem forall_mem_iff_of_span
       have hr : max m (deg j) - deg j ≤ Finsupp.degree μ := by rw [hμ.2]; omega
       obtain ⟨ν, hνμ, hν⟩ := P2Aux.exists_le_degree_eq μ _ hr
       have hmono : monomial μ (coeff μ (c j)) = C (coeff μ (c j)) * monomial (μ - ν) (1 : A) * monomial ν 1 := by
-        rw [mul_assoc, monomial_mul, tsub_add_cancel_of_le hνμ, one_mul, C_mul_monomial, mul_one]
+        rw [mul_assoc, monomial_mul_monomial, tsub_add_cancel_of_le hνμ, one_mul, C_mul_monomial, mul_one]
       have key := h j ν hν
       have : MvPolynomial.map ψ (gen j) * monomial μ (coeff μ (c j)) =
           (C (coeff μ (c j)) * monomial (μ - ν) (1 : A)) * (monomial ν 1 * MvPolynomial.map ψ (gen j)) := by
@@ -1046,10 +1043,10 @@ theorem solution
       exact Ideal.subset_span ⟨⟨⟨g, hg⟩, ⟨i, Finset.mem_range.1 hi⟩⟩, rfl⟩
 
   let K : Type := Σ (j : J), {μ : Fin (n + 1) →₀ ℕ // Finsupp.degree μ = max m (deg j) - deg j}
-  haveI : ∀ j : J, Finite {μ : Fin (n + 1) →₀ ℕ // Finsupp.degree μ = max m (deg j) - deg j} := fun j =>
+  have : ∀ j : J, Finite {μ : Fin (n + 1) →₀ ℕ // Finsupp.degree μ = max m (deg j) - deg j} := fun j =>
     ((Finsupp.finite_of_degree_le (σ := Fin (n + 1)) (max m (deg j) - deg j)).subset
       fun μ (hμ : μ ∈ {μ : Fin (n + 1) →₀ ℕ | Finsupp.degree μ = max m (deg j) - deg j}) => le_of_eq hμ).to_subtype
-  haveI : Finite K := inferInstance
+  have : Finite K := inferInstance
   let test : ∀ (A : Type) [CommRing A], (R →+* A) → K → MvPolynomial (Fin (n + 1)) A :=
     fun A _ ψ k => monomial k.2.1 (1 : A) * MvPolynomial.map ψ (gen k.1)
 
@@ -1152,8 +1149,8 @@ theorem solution
           (letI : Algebra B A := φ.toAlgebra
            ((1 : A) ⊗ₜ[B] (Submodule.Quotient.mk ⟨G k, (mem_homogeneousSubmodule (D k) (G k)).mpr (hG k)⟩ :
               piece PB.I (D k)) : A ⊗[B] piece PB.I (D k)) = 0) ↔ Ideal.map φ Jk = ⊥ := fun k => by
-        haveI := PB.finite_piece (D k)
-        haveI := PB.projective_piece (D k)
+        have := PB.finite_piece (D k)
+        have := PB.projective_piece (D k)
         exact Module.Projective.exists_ideal_fg_forall_tmul_eq_zero_iff_map_eq_bot B (piece PB.I (D k)) _
       choose Jf hJf' using hx
       have hJf : ∀ (k : K) (A : Type) [CommRing A] (φ : B →+* A), _ := fun k => (hJf' k).2

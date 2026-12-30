@@ -1,5 +1,4 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NumberField.AdelicVolume
-import ForMathlib.Compatibility.Statements
 
 open MeasureTheory Set IsDedekindDomain NumberField Metric
 
@@ -105,7 +104,7 @@ theorem measurableSet_centreCutSiegelSet {mS : MeasurableSpace (AdelicGL2 (𝓞 
        ((⋂ w : InfinitePlace F, {g | xWindowSq (archComponent F w (glArch (𝓞 F) F g)) ≤ u ^ 2}) ∩
         (⋂ w : InfinitePlace F, {g | archDetNorm w g ∈ Icc d₁ d₂}))) := by
     ext g
-    simp only [mem_centreCutSiegelSet_iff, mem_inter_iff, mem_setOf_eq, mem_iInter]
+    simp only [mem_centreCutSiegelSet_iff, mem_inter_iff, mem_ofPred_eq, mem_iInter]
   rw [this]
   exact hK.measurableSet.inter
     (((isClosed_iInter hfloor).measurableSet).inter
@@ -391,7 +390,7 @@ theorem isCompact_archBlock (w : InfinitePlace F) {c u d₁ d₂ : ℝ} (hc : 0 
     IsCompact {g : GL (Fin 2) w.Completion |
       (c ≤ localHeight g ∧ localHeight g ≤ 4 * c) ∧ xWindowSq g ≤ u ^ 2 ∧
       ‖((g : Matrix (Fin 2) (Fin 2) w.Completion)).det‖ ∈ Icc d₁ d₂} := by
-  haveI := properSpace_completion w
+  have := properSpace_completion w
   exact isCompact_glBlock hc hd₁
 
 end PerPlace
@@ -459,7 +458,7 @@ theorem isClosed_centreCutSiegelSet (c u d₁ d₂ : ℝ) :
         {g : AdelicGL2 (𝓞 F) F | ∀ w : InfinitePlace F,
           archDetNorm w g ∈ Icc d₁ d₂})) := by
     ext g
-    simp only [mem_centreCutSiegelSet_iff, Set.mem_inter_iff, Set.mem_setOf_eq]
+    simp only [mem_centreCutSiegelSet_iff, Set.mem_inter_iff, Set.mem_ofPred_eq]
   rw [hdecomp]
   exact hK.inter (hfloor.inter (hwin.inter hdet))
 
@@ -490,12 +489,12 @@ theorem isCompact_boundedSiegelBlock {c u d₁ d₂ : ℝ} (hc : 0 < c) (hd₁ :
   have hApi : IsCompact A := by
     refine IsCompact.prod (isCompact_univ_pi fun w => ?_)
       (isCompact_integralFiniteAdeles (𝓞 F) F)
-    haveI := properSpace_completion (F := F) w
+    have := properSpace_completion (F := F) w
     exact isCompact_closedBall _ _
   have hA'pi : IsCompact A' := by
     refine IsCompact.prod (isCompact_univ_pi fun w => ?_)
       (isCompact_integralFiniteAdeles (𝓞 F) F)
-    haveI := properSpace_completion (F := F) w
+    have := properSpace_completion (F := F) w
     exact isCompact_closedBall _ _
   set C : Set (Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F)) :=
     Set.pi Set.univ fun _ : Fin 2 => Set.pi Set.univ fun _ : Fin 2 => A with hC_def

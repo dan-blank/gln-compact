@@ -1,7 +1,4 @@
-import Mathlib
-import ForMathlib.Compatibility.Declarations
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.DimensionTheory.KrullHeightDimensionFormula
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_SmoothOfRelativeDimension_le_topologicalKrullDim
 
@@ -27,7 +24,7 @@ theorem height_eq_of_isMaximal_mvPolynomial (L : Type u) [Field L] (n : ℕ)
 theorem le_ringKrullDim_of_isStandardSmoothOfRelativeDimension {L R : Type u} [CommRing L] (hL : IsField L)
     [CommRing R] [Nontrivial R] (φ : L →+* R) (n : ℕ) (hφ : φ.IsStandardSmoothOfRelativeDimension n) :
     (n : WithBot ℕ∞) ≤ ringKrullDim R := by
-  letI : Field L := hL.toField
+  let : Field L := hL.toField
   obtain ⟨g, -, hg⟩ := hφ.exists_etale_mvPolynomial
 
   algebraize [g]
@@ -35,13 +32,13 @@ theorem le_ringKrullDim_of_isStandardSmoothOfRelativeDimension {L R : Type u} [C
   obtain ⟨𝔪, h𝔪⟩ := Ideal.exists_maximal R
   let 𝔭 : Ideal (MvPolynomial (Fin n) L) := 𝔪.comap g
 
-  haveI : 𝔭.IsMaximal := by
-    letI : Field (R ⧸ 𝔪) := Ideal.Quotient.field 𝔪
-    haveI : Algebra.FiniteType (MvPolynomial (Fin n) L) (R ⧸ 𝔪) :=
+  have : 𝔭.IsMaximal := by
+    let : Field (R ⧸ 𝔪) := Ideal.Quotient.field 𝔪
+    have : Algebra.FiniteType (MvPolynomial (Fin n) L) (R ⧸ 𝔪) :=
       Algebra.FiniteType.trans (S := R) inferInstance inferInstance
-    haveI : Module.Finite (MvPolynomial (Fin n) L) (R ⧸ 𝔪) :=
+    have : Module.Finite (MvPolynomial (Fin n) L) (R ⧸ 𝔪) :=
       finite_of_finite_type_of_isJacobsonRing (MvPolynomial (Fin n) L) (R ⧸ 𝔪)
-    haveI : Algebra.IsIntegral (MvPolynomial (Fin n) L) (R ⧸ 𝔪) := inferInstance
+    have : Algebra.IsIntegral (MvPolynomial (Fin n) L) (R ⧸ 𝔪) := inferInstance
     have hbot : (⊥ : Ideal (R ⧸ 𝔪)).IsMaximal := Ideal.bot_isMaximal
     have hcomap : ((⊥ : Ideal (R ⧸ 𝔪)).comap (algebraMap (MvPolynomial (Fin n) L) (R ⧸ 𝔪))).IsMaximal :=
       CompatibilityTheory.Ideal.isMaximal_comap_of_isIntegral_of_isMaximal ⊥
@@ -56,7 +53,7 @@ theorem le_ringKrullDim_of_isStandardSmoothOfRelativeDimension {L R : Type u} [C
     rw [← PrimeSpectrum.height_eq_orderHeight, hht]
   obtain ⟨l, hlast, hlen⟩ := Order.exists_series_of_le_height _ hle
 
-  haveI : 𝔪.LiesOver l.last.asIdeal := ⟨by rw [hlast]; rfl⟩
+  have : 𝔪.LiesOver l.last.asIdeal := ⟨by rw [hlast]; rfl⟩
   obtain ⟨l', hl'len, -, -⟩ := Ideal.exists_ltSeries_of_hasGoingDown l 𝔪
   calc (n : WithBot ℕ∞) = (l'.length : WithBot ℕ∞) := by rw [hl'len, hlen]
     _ ≤ ringKrullDim R := Order.LTSeries.length_le_krullDim l'
@@ -69,7 +66,7 @@ theorem le_topologicalKrullDim {K : Type u} [Field K] {X : Scheme.{u}}
     SmoothOfRelativeDimension.exists_isStandardSmoothOfRelativeDimension (n := n) (f := f) x
 
   have hU' : U = ⊤ := by
-    haveI : Subsingleton (Spec (CommRingCat.of K)) :=
+    have : Subsingleton (Spec (CommRingCat.of K)) :=
       inferInstanceAs (Subsingleton (PrimeSpectrum K))
     ext y
     simp only [Opens.coe_top, Set.mem_univ, iff_true]
@@ -81,7 +78,7 @@ theorem le_topologicalKrullDim {K : Type u} [Field K] {X : Scheme.{u}}
       (Scheme.ΓSpecIso (CommRingCat.of K)).commRingCatIsoToRingEquiv.toMulEquiv
 
   have hne : Nonempty (PrimeSpectrum Γ(X, V)) := ⟨(hV.isoSpec.hom.base ⟨x, hxV⟩ : PrimeSpectrum Γ(X, V))⟩
-  haveI : Nontrivial Γ(X, V) := PrimeSpectrum.nonempty_iff_nontrivial.mp hne
+  have : Nontrivial Γ(X, V) := PrimeSpectrum.nonempty_iff_nontrivial.mp hne
 
   have hring : (n : WithBot ℕ∞) ≤ ringKrullDim Γ(X, V) :=
     le_ringKrullDim_of_isStandardSmoothOfRelativeDimension hK _ n hf

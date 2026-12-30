@@ -1,15 +1,4 @@
-import Mathlib
-import ForMathlib.Compatibility.Statements
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Basic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.StandardCover
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.TwistingSheaf
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.CechTwist
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.CechGradedModule
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpaceCech.DifferentialSquareZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpaceCech.SectionMapInjective
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpaceCech.SerreVanishing
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpaceCech.PresentationKernelFinite
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.FormsToTwistSections
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.TwistModuleFinitelyGenerated
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpaceCech.CohomologyOfSaturatedMap
@@ -447,7 +436,7 @@ theorem pi_monMul_apply {ι : Type} [Fintype ι] (Dk : ι → GradedModule R n) 
     intro hc hc'
     rw [Finset.noncommProd_insert_of_notMem _ _ _ _ hj, Finset.noncommProd_insert_of_notMem _ _ _ _ hj,
       Module.End.mul_apply, Module.End.mul_apply, hpow,
-      ih (hc.mono (by simp [Finset.subset_insert])) (hc'.mono (by simp [Finset.subset_insert]))]
+      ih (hc.mono (by simp)) (hc'.mono (by simp))]
 
 theorem shift_monMul (D : GradedModule R n) (d₀ : ℤ) (v : Fin (n + 1) → ℕ) (m : D.M) :
     GradedModule.monMul (GradedModule.shift D d₀) v m = GradedModule.monMul D v m := rfl
@@ -481,11 +470,11 @@ theorem coeff_monomial_one_mul (u m : Fin (n + 1) →₀ ℕ) (q : MvPolynomial 
 theorem le_add_of_monomial_mul_eq {u u' : Fin (n + 1) →₀ ℕ} {q q' : MvPolynomial (Fin (n + 1)) R}
     (h : monomial u 1 * q = monomial u' 1 * q') {m : Fin (n + 1) →₀ ℕ} (hm : m ∈ q.support) : u' ≤ u + m := by
   have h1 : coeff (u + m) (monomial u 1 * q) = coeff m q := by
-    rw [coeff_monomial_one_mul, if_pos le_self_add, add_tsub_cancel_left]
+    rw [coeff_monomial_one_mul, ite_eq_left le_self_add, add_tsub_cancel_left]
   have h2 := congrArg (coeff (u + m)) h
   rw [h1, coeff_monomial_one_mul] at h2
   by_contra hle
-  rw [if_neg hle] at h2
+  rw [ite_eq_right hle] at h2
   exact (mem_support_iff.1 hm) h2
 
 def divM (q : MvPolynomial (Fin (n + 1)) R) (u : Fin (n + 1) →₀ ℕ) : MvPolynomial (Fin (n + 1)) R :=
@@ -496,7 +485,7 @@ theorem monomial_mul_divMonomial_of_le {q : MvPolynomial (Fin (n + 1)) R} {u : F
   rw [divM, Finset.mul_sum]
   conv_rhs => rw [as_sum q]
   refine Finset.sum_congr rfl fun m hm => ?_
-  rw [monomial_mul, one_mul, add_tsub_cancel_of_le (h m hm)]
+  rw [monomial_mul_monomial, one_mul, add_tsub_cancel_of_le (h m hm)]
 
 theorem isHomogeneous_divMonomial_of_le {q : MvPolynomial (Fin (n + 1)) R} {u : Fin (n + 1) →₀ ℕ} {N : ℕ}
     (hq : q.IsHomogeneous N) (h : ∀ m ∈ q.support, u ≤ m) : (divM q u).IsHomogeneous (N - u.degree) := by
@@ -504,7 +493,7 @@ theorem isHomogeneous_divMonomial_of_le {q : MvPolynomial (Fin (n + 1)) R} {u : 
   refine IsHomogeneous.sum _ _ _ fun m hm => isHomogeneous_monomial _ ?_
   have hmN : m.degree = N := by
     have := hq (mem_support_iff.1 hm)
-    simp [Finsupp.weight_apply, Finsupp.degree_apply] at this
+    simp [Finsupp.weight_apply] at this
     exact this
   have : (m - u) + u = m := tsub_add_cancel_of_le (h m hm)
   have hdeg := congrArg Finsupp.degree this
@@ -576,7 +565,7 @@ theorem solution
     rw [toF_apply, Finsupp.single_apply]
     by_cases h : s.1 0 = j
     · subst h; simp
-    · rw [if_neg h, hsupp s j (Ne.symm h)]
+    · rw [ite_eq_right h, hsupp s j (Ne.symm h)]
 
   have hnum : ∀ (s : Idx n 0) (k : ι), 0 ≤ (∑ j, ((x s).denExp j : ℤ)) + d + e k ∧
       ((x s).num k).IsHomogeneous ((∑ j, ((x s).denExp j : ℤ)) + d + e k).toNat := by
@@ -635,7 +624,7 @@ theorem solution
       obtain ⟨hnn, hhom⟩ := hnum s k
       have hdeg : m.degree = ((∑ j, ((x s).denExp j : ℤ)) + d + e k).toNat := by
         have := hhom (mem_support_iff.1 hm)
-        simp [Finsupp.weight_apply, Finsupp.degree_apply] at this
+        simp [Finsupp.weight_apply] at this
         exact this
       have huniv : (Finset.univ : Finset (Fin (n + 1))) = {s.1 0} :=
         Finset.eq_singleton_iff_unique_mem.2 ⟨Finset.mem_univ _, fun j _ => hex j⟩
@@ -995,7 +984,7 @@ theorem exists_pow_mul_eq_zero [IsClosedImmersion ι] (i j : Fin (n + 1)) (δ : 
     ∃ N : ℕ, ProjSpace.frameUnit ι i j ^ N * δ = 0 := by
   have hU : IsAffineOpen (ProjSpace.pullbackChart ι i) := ProjSpace.isAffineOpen_pullbackChart ι i
   set u := ProjSpace.frameUnit ι i j with hu
-  haveI := hU.isLocalization_basicOpen u
+  have := hU.isLocalization_basicOpen u
   have hle : Z.basicOpen u ≤ ProjSpace.pullbackOverlap ι i j := by
     rw [ProjSpace.pullbackOverlap_eq_inf]
     exact le_inf (Z.basicOpen_le u) (basicOpen_frameUnit_le ι i j)
@@ -1480,7 +1469,7 @@ theorem exists_pow_mul_eq_zero [IsClosedImmersion ι] (i j : Fin (n + 1)) (δ : 
     ∃ N : ℕ, ProjSpace.frameUnit ι i j ^ N * δ = 0 := by
   have hU : IsAffineOpen (ProjSpace.pullbackChart ι i) := ProjSpace.isAffineOpen_pullbackChart ι i
   set u := ProjSpace.frameUnit ι i j with hu
-  haveI := hU.isLocalization_basicOpen u
+  have := hU.isLocalization_basicOpen u
   have hle : Z.basicOpen u ≤ ProjSpace.pullbackOverlap ι i j := by
     rw [ProjSpace.pullbackOverlap_eq_inf]
     exact le_inf (Z.basicOpen_le u) (basicOpen_frameUnit_le ι i j)
@@ -1534,12 +1523,12 @@ theorem unitFam_apply_self (d : ℕ) (p : ↥(𝒜 d)) (i : Fin (n + 1)) :
     unitFam φ d p (d : ℤ) i = ProjSpace.restrictFun (inf_le_right : (⊤ : Z.Opens) ⊓ ProjSpace.pullbackChart φ i ≤ ProjSpace.pullbackChart φ i)
       (pullAway φ i (frac d p i)) := by
   have h := (AlgebraicGeometry.ProjSpace.exists_linearMap_homogeneousSubmodule_twistObj_top_val_eq φ d).choose_spec.1 p.1 ((MvPolynomial.mem_homogeneousSubmodule d p.1).mp p.2) i
-  simp only [unitFam, ProjSpace.objToTwistFam, if_pos]
+  simp only [unitFam, ProjSpace.objToTwistFam, ite_eq_left]
   exact h
 
 theorem unitFam_apply_ne (d : ℕ) (p : ↥(𝒜 d)) (d' : ℤ) (hd : d' ≠ d) (i : Fin (n + 1)) :
     unitFam φ d p d' i = 0 := by
-  simp only [unitFam, ProjSpace.objToTwistFam, if_neg hd]
+  simp only [unitFam, ProjSpace.objToTwistFam, ite_eq_right hd]
   rfl
 
 theorem unitFam_add (d : ℕ) (p q : ↥(𝒜 d)) : unitFam φ d (p + q) = unitFam φ d p + unitFam φ d q := by
@@ -1633,7 +1622,7 @@ theorem monMul_unitFam (a : Fin (n + 1) → ℕ) (d : ℕ) (p : ↥(𝒜 d)) :
     have hsum : ∑ l, a' l = N := by
       have h1 : ∑ l, a l = ∑ l, a' l + ∑ l, (Pi.single j 1 : Fin (n + 1) → ℕ) l := by
         rw [← Finset.sum_add_distrib]; exact Finset.sum_congr rfl fun l _ => by rw [haa]; rfl
-      rw [Finset.sum_pi_single' j 1, if_pos (Finset.mem_univ j)] at h1
+      rw [Finset.sum_pi_single' j 1, ite_eq_left (Finset.mem_univ j)] at h1
       omega
     rw [haa, ProjSpaceCech.GradedModule.monMul_add_apply, ProjSpaceCech.GradedModule.monMul_single, pow_one,
       xMul_unitFam, ih a' hsum]
@@ -1702,11 +1691,11 @@ theorem absorb (K : ℕ) {D' : ProjSpaceCech.GradedModule A n} (σ : ProjSpaceCe
   have hfk : f k ∈ ProjSpaceCech.GradedModule.freeGrade A n ((d : ℤ) + σ.d₀ k) := hf k (Set.mem_univ k)
   by_cases hneg : (d : ℤ) + σ.d₀ k < 0
   · have : f k = 0 := by
-      simp only [ProjSpaceCech.GradedModule.freeGrade, not_le.mpr hneg, if_false] at hfk
+      simp only [ProjSpaceCech.GradedModule.freeGrade, not_le.mpr hneg, ite_false] at hfk
       exact hfk
     rw [this, map_zero, map_zero, map_zero]
     exact zero_mem _
-  push_neg at hneg
+  push Not at hneg
   rw [ProjSpaceCech.GradedModule.freeGrade_of_nonneg A n hneg] at hfk
   replace hfk : (f k : MvPolynomial (Fin (n + 1)) A).IsHomogeneous (((d : ℤ) + σ.d₀ k).toNat) :=
     (MvPolynomial.mem_homogeneousSubmodule _ _).mp hfk
@@ -1737,7 +1726,7 @@ theorem absorb (K : ℕ) {D' : ProjSpaceCech.GradedModule A n} (σ : ProjSpaceCe
     exact_mod_cast h3
   obtain ⟨j, hj⟩ : ∃ j, K ≤ α j := by
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     have : ∑ j, α j < ∑ j : Fin (n + 1), K := Finset.sum_lt_sum_of_nonempty Finset.univ_nonempty (fun j _ => hcon j)
     simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul] at this
     omega
@@ -2159,7 +2148,7 @@ theorem solution
     (ProjSpace.objToTwistFam_mem ι (ι ≫ ProjSpace.π A n) d g)
   refine ⟨F, hF, fun s j => ?_⟩
   have hj := hxF j
-  simp only [ProjSpace.objToTwistFam, if_pos] at hj
+  simp only [ProjSpace.objToTwistFam, ite_eq_left] at hj
   rw [← hg s]
   change ProjSpace.restrictFun _ (g.val j) = _
   rw [hj, ProjSpace.restrictFun_restrictFun]

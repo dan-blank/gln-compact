@@ -80,11 +80,11 @@ theorem etale_residueSection_exists_of_henselianLocalRing
     (S : Type u) [CommRing S] [Algebra R S] [Algebra.Etale R S]
     (φ : S →ₐ[R] ResidueField R) :
     ∃ ret : S →ₐ[R] R, ∀ s : S, algebraMap R (ResidueField R) (ret s) = φ s := by
-  haveI : (RingHom.ker φ.toRingHom).IsPrime := RingHom.ker_isPrime φ.toRingHom
-  haveI : Algebra.IsEtaleAt R (RingHom.ker φ.toRingHom) := inferInstance
+  have : (RingHom.ker φ.toRingHom).IsPrime := RingHom.ker_isPrime φ.toRingHom
+  have : Algebra.IsEtaleAt R (RingHom.ker φ.toRingHom) := inferInstance
   obtain ⟨g, hg, hSE⟩ :=
     Algebra.IsEtaleAt.exists_isStandardEtale (R := R) (S := S) (RingHom.ker φ.toRingHom)
-  letI := hSE
+  let := hSE
   have hu : IsUnit (φ.toRingHom g) :=
     isUnit_iff_ne_zero.mpr fun h0 => hg (RingHom.mem_ker.mpr h0)
   have hlift : ∀ s : S,

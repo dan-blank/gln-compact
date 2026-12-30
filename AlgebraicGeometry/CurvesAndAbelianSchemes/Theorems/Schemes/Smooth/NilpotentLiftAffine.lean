@@ -16,9 +16,9 @@ theorem ring_lift {R A : CommRingCat.{u}} (φ : R ⟶ A) (hφ : φ.hom.FormallyS
     (τ : R ⟶ CommRingCat.of C) (ξ₀ : A ⟶ CommRingCat.of (C ⧸ J))
     (h : φ ≫ ξ₀ = τ ≫ CommRingCat.ofHom (Ideal.Quotient.mk J)) :
     ∃ ψ : A ⟶ CommRingCat.of C, φ ≫ ψ = τ ∧ ψ ≫ CommRingCat.ofHom (Ideal.Quotient.mk J) = ξ₀ := by
-  letI : Algebra R A := φ.hom.toAlgebra
-  letI : Algebra R C := τ.hom.toAlgebra
-  haveI : Algebra.FormallySmooth R A := hφ
+  let : Algebra R A := φ.hom.toAlgebra
+  let : Algebra R C := τ.hom.toAlgebra
+  have : Algebra.FormallySmooth R A := hφ
   let g : C →ₐ[R] C ⧸ J := Ideal.Quotient.mkₐ R J
   have hg : Function.Surjective g := Ideal.Quotient.mkₐ_surjective R J
   have hg' : IsNilpotent (RingHom.ker (g : C →+* C ⧸ J)) := by

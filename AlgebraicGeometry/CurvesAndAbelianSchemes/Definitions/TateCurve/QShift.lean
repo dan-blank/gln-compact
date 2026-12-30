@@ -1,4 +1,3 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.TateCurve.WeierstrassDefectCoefficients
 
 set_option autoImplicit false
@@ -176,23 +175,23 @@ lemma summable_qShiftBeta_term (hu : 1 < ‖u‖) (M : ℕ) :
     summable_geometric_of_lt_one (norm_nonneg _) (norm_inv_lt_one_of_one_lt_norm hu)
   refine Summable.of_nonneg_of_le (fun k => norm_nonneg _) (fun k => ?_) hgeom
   by_cases hk : 1 ≤ k
-  · rw [if_pos hk, norm_mul, norm_pow]
+  · rw [ite_eq_left hk, norm_mul, norm_pow]
     have h1 : ‖((lineCoeff (M + k) k : ℤ) : K)‖ ≤ 1 := norm_intCast_le_one K _
     have h2 : (0 : ℝ) ≤ ‖u⁻¹‖ ^ k := pow_nonneg (norm_nonneg _) k
     nlinarith
-  · rw [if_neg hk]
+  · rw [ite_eq_right hk]
     simp only [norm_zero]
     exact pow_nonneg (norm_nonneg _) k
 
 lemma norm_qShiftBeta_le_one (hu : 1 < ‖u‖) (M : ℕ) : ‖qShiftBeta u M‖ ≤ 1 := by
   refine norm_tsum_le_of_forall_le_of_nonneg zero_le_one fun k => ?_
   by_cases hk : 1 ≤ k
-  · rw [if_pos hk, norm_mul, norm_pow]
+  · rw [ite_eq_left hk, norm_mul, norm_pow]
     have h1 : ‖((lineCoeff (M + k) k : ℤ) : K)‖ ≤ 1 := norm_intCast_le_one K _
     have h2 : ‖u⁻¹‖ ^ k ≤ 1 :=
       pow_le_one₀ (norm_nonneg _) (norm_inv_le_one_of_one_lt_norm hu)
     nlinarith [norm_nonneg ((lineCoeff (M + k) k : ℤ) : K), pow_nonneg (norm_nonneg u⁻¹) k]
-  · rw [if_neg hk, norm_zero]
+  · rw [ite_eq_right hk, norm_zero]
     exact zero_le_one
 
 lemma norm_qShiftAlpha_le (hu : 1 < ‖u‖) (M : ℕ) :
@@ -324,7 +323,7 @@ private lemma lineCoeff_eq_zero_of_diamond {M k₀ : ℕ} (hk₀1 : 1 ≤ k₀) 
         ring
       rcases lt_trichotomy k k₀ with hlt | heq | hgt
       ·
-        rw [if_neg (Nat.ne_of_lt hlt)]
+        rw [ite_eq_right (Nat.ne_of_lt hlt)]
         have hw : ‖x ^ k * (x ^ k₀)⁻¹‖ < 1 := by
           rw [norm_mul, norm_inv, norm_pow, norm_pow, ← div_eq_mul_inv]
           rw [div_lt_one (pow_pos (lt_trans one_pos hx) k₀)]
@@ -346,7 +345,7 @@ private lemma lineCoeff_eq_zero_of_diamond {M k₀ : ℕ} (hk₀1 : 1 ≤ k₀) 
         refine Tendsto.congr (fun t => (hpt t).symm) hlim
       ·
         subst heq
-        rw [if_pos rfl]
+        rw [ite_eq_left rfl]
         have hw1 : x ^ k * (x ^ k)⁻¹ = 1 := mul_inv_cancel₀ (pow_ne_zero _ hx0)
         have hz : ‖(x ^ (k + k))⁻¹‖ < 1 := by
           rw [norm_inv, inv_lt_one_iff₀]
@@ -365,7 +364,7 @@ private lemma lineCoeff_eq_zero_of_diamond {M k₀ : ℕ} (hk₀1 : 1 ≤ k₀) 
         rw [add_zero, mul_one] at hlim
         refine Tendsto.congr (fun t => (hpt t).symm) hlim
       ·
-        rw [if_neg (by omega)]
+        rw [ite_eq_right (by omega)]
         have hzero : lineCoeff M k = 0 := norms_le_uniformBound k hgt hkM
         have hconst : ∀ t, ((lineCoeff M k : ℤ) : K) * ((v t) ^ k + (v t)⁻¹ ^ k) * (v t)⁻¹ ^ k₀
             = 0 := by
@@ -382,7 +381,7 @@ private lemma lineCoeff_eq_zero_of_diamond {M k₀ : ℕ} (hk₀1 : 1 ≤ k₀) 
     have hcollapse : (∑ k ∈ Finset.Icc 1 M,
         if k = k₀ then ((lineCoeff M k₀ : ℤ) : K) else 0) = ((lineCoeff M k₀ : ℤ) : K) := by
       rw [Finset.sum_ite_eq' (Finset.Icc 1 M) k₀ (fun _ => ((lineCoeff M k₀ : ℤ) : K))]
-      rw [if_pos (Finset.mem_Icc.mpr ⟨hk₀1, hk₀M⟩)]
+      rw [ite_eq_left (Finset.mem_Icc.mpr ⟨hk₀1, hk₀M⟩)]
     rw [hcollapse] at hsum
     exact Tendsto.congr (fun t => (hfeq t).symm) hsum
 
@@ -695,7 +694,7 @@ lemma qShiftDoubleSeriesTerm_eq (hq0 : q ≠ 0) (hu0 : u ≠ 0) (p : ℕ × ℕ)
     qShiftDoubleSeriesTerm u q p = alphaTerm u q p + betaTerm u q p + gammaTerm q p := by
   simp only [qShiftDoubleSeriesTerm, alphaTerm, betaTerm, gammaTerm]
   by_cases hg : 1 ≤ p.2 ∧ p.2 ≤ p.1
-  · rw [if_pos hg, if_pos hg, if_pos hg, if_pos hg]
+  · rw [ite_eq_left hg, ite_eq_left hg, ite_eq_left hg, ite_eq_left hg]
     obtain ⟨j, hj⟩ : ∃ j, p.1 = j + p.2 := ⟨p.1 - p.2, by omega⟩
     rw [Fz_natCast, hj]
     have hqp : q ^ p.2 ≠ 0 := pow_ne_zero _ hq0
@@ -704,7 +703,7 @@ lemma qShiftDoubleSeriesTerm_eq (hq0 : q ≠ 0) (hu0 : u ≠ 0) (p : ℕ × ℕ)
     rw [h1, mul_pow, pow_add, pow_add, inv_pow, inv_pow]
     field_simp
     ring
-  · rw [if_neg hg, if_neg hg, if_neg hg, if_neg hg]
+  · rw [ite_eq_right hg, ite_eq_right hg, ite_eq_right hg, ite_eq_right hg]
     ring
 
 lemma summable_of_shift_bound {f : ℕ × ℕ → K} {s ρ : ℝ}
@@ -732,11 +731,11 @@ lemma summable_alphaTerm (hu : 1 < ‖u‖) (hqu : ‖q‖ * ‖u‖ < 1) :
     (mul_nonneg (norm_nonneg q) (norm_nonneg u)) hqu ?_ ?_
   · intro p hp
     simp only [alphaTerm]
-    exact if_neg fun hg => hp hg.2
+    exact ite_eq_right fun hg => hp hg.2
   · intro p
     simp only [alphaTerm, shiftPair]
     by_cases hg : 1 ≤ p.2
-    · rw [if_pos ⟨hg, by omega⟩]
+    · rw [ite_eq_left ⟨hg, by omega⟩]
       rw [norm_mul, norm_mul, norm_pow, norm_pow]
       have h1 : ‖((lineCoeff (p.1 + p.2) p.2 : ℤ) : K)‖ ≤ 1 := norm_intCast_le_one K _
       have h2 : ‖q‖ ^ (p.1 + p.2 + p.2) = ‖q‖ ^ p.1 * ‖q‖ ^ p.2 * ‖q‖ ^ p.2 := by
@@ -751,7 +750,7 @@ lemma summable_alphaTerm (hu : 1 < ‖u‖) (hqu : ‖q‖ * ‖u‖ < 1) :
             refine mul_le_mul h1 ?_ (by positivity) zero_le_one
             exact mul_le_mul_of_nonneg_left h3 (by positivity)
         _ = ‖q‖ ^ p.1 * (‖q‖ * ‖u‖) ^ p.2 := by ring
-    · rw [if_neg fun hcon => hg hcon.1, norm_zero]
+    · rw [ite_eq_right fun hcon => hg hcon.1, norm_zero]
       positivity
 
 set_option maxHeartbeats 1000000 in
@@ -762,11 +761,11 @@ lemma summable_betaTerm (hu : 1 < ‖u‖) (hqu : ‖q‖ * ‖u‖ < 1) :
   refine summable_of_shift_bound (norm_nonneg q) hq1 (norm_nonneg u⁻¹) hρ ?_ ?_
   · intro p hp
     simp only [betaTerm]
-    exact if_neg fun hg => hp hg.2
+    exact ite_eq_right fun hg => hp hg.2
   · intro p
     simp only [betaTerm, shiftPair]
     by_cases hg : 1 ≤ p.2
-    · rw [if_pos ⟨hg, by omega⟩]
+    · rw [ite_eq_left ⟨hg, by omega⟩]
       have h0 : p.1 + p.2 - p.2 = p.1 := by omega
       rw [h0, norm_mul, norm_mul, norm_pow, norm_pow]
       have h1 : ‖((lineCoeff (p.1 + p.2) p.2 : ℤ) : K)‖ ≤ 1 := norm_intCast_le_one K _
@@ -775,7 +774,7 @@ lemma summable_betaTerm (hu : 1 < ‖u‖) (hqu : ‖q‖ * ‖u‖ < 1) :
             refine mul_le_mul_of_nonneg_right ?_ (by positivity)
             exact mul_le_mul_of_nonneg_right h1 (by positivity)
         _ = ‖q‖ ^ p.1 * ‖u⁻¹‖ ^ p.2 := by ring
-    · rw [if_neg fun hcon => hg hcon.1, norm_zero]
+    · rw [ite_eq_right fun hcon => hg hcon.1, norm_zero]
       positivity
 
 set_option maxHeartbeats 1000000 in
@@ -785,11 +784,11 @@ lemma summable_gammaTerm (hu : 1 < ‖u‖) (hqu : ‖q‖ * ‖u‖ < 1) :
   refine summable_of_shift_bound (norm_nonneg q) hq1 (norm_nonneg q) hq1 ?_ ?_
   · intro p hp
     simp only [gammaTerm]
-    exact if_neg fun hg => hp hg.2
+    exact ite_eq_right fun hg => hp hg.2
   · intro p
     simp only [gammaTerm, shiftPair]
     by_cases hg : 1 ≤ p.2
-    · rw [if_pos ⟨hg, by omega⟩]
+    · rw [ite_eq_left ⟨hg, by omega⟩]
       rw [norm_mul, norm_mul, norm_pow]
       have h1 : ‖((lineCoeff (p.1 + p.2) p.2 : ℤ) : K)‖ ≤ 1 := norm_intCast_le_one K _
       have h2 : ‖(-2 : K)‖ ≤ 1 := by
@@ -802,7 +801,7 @@ lemma summable_gammaTerm (hu : 1 < ‖u‖) (hqu : ‖q‖ * ‖u‖ < 1) :
             refine mul_le_mul_of_nonneg_right ?_ (by positivity)
             exact mul_le_mul h2 h1 (norm_nonneg _) zero_le_one
         _ = ‖q‖ ^ p.1 * ‖q‖ ^ p.2 := by rw [one_mul, one_mul, ← pow_add]
-    · rw [if_neg fun hcon => hg hcon.1, norm_zero]
+    · rw [ite_eq_right fun hcon => hg hcon.1, norm_zero]
       positivity
 
 set_option maxHeartbeats 1000000 in
@@ -829,8 +828,8 @@ lemma tsum_alphaTerm (hu : 1 < ‖u‖) (hqu : ‖q‖ * ‖u‖ < 1) :
   have hpM : p.1 + p.2 = M := Finset.HasAntidiagonal.mem_antidiagonal.mp hp
   simp only [alphaTerm]
   by_cases hg : 1 ≤ p.2 ∧ p.2 ≤ p.1
-  · rw [if_pos hg, if_pos hg, hpM]
-  · rw [if_neg hg, if_neg hg, zero_mul]
+  · rw [ite_eq_left hg, ite_eq_left hg, hpM]
+  · rw [ite_eq_right hg, ite_eq_right hg, zero_mul]
 
 set_option maxHeartbeats 1000000 in
 lemma tsum_betaTerm (hu : 1 < ‖u‖) (hqu : ‖q‖ * ‖u‖ < 1) :
@@ -840,7 +839,7 @@ lemma tsum_betaTerm (hu : 1 < ‖u‖) (hqu : ‖q‖ * ‖u‖ < 1) :
     by_contra hcon
     refine hp ?_
     simp only [betaTerm]
-    refine if_neg fun hg => hcon (mem_range_shiftPair hg.2)
+    refine ite_eq_right fun hg => hcon (mem_range_shiftPair hg.2)
   rw [← shiftPair_injective.tsum_eq hsupport]
   have hcomp : Summable fun p : ℕ × ℕ => betaTerm u q (shiftPair p) :=
     (summable_betaTerm hu hqu).comp_injective shiftPair_injective
@@ -851,10 +850,10 @@ lemma tsum_betaTerm (hu : 1 < ‖u‖) (hqu : ‖q‖ * ‖u‖ < 1) :
   refine tsum_congr fun k => ?_
   simp only [betaTerm, shiftPair]
   by_cases hk : 1 ≤ k
-  · rw [if_pos ⟨hk, by omega⟩, if_pos hk]
+  · rw [ite_eq_left ⟨hk, by omega⟩, ite_eq_left hk]
     have h0 : M + k - k = M := by omega
     rw [h0]
-  · rw [if_neg fun hcon => hk hcon.1, if_neg hk, zero_mul]
+  · rw [ite_eq_right fun hcon => hk hcon.1, ite_eq_right hk, zero_mul]
 
 set_option maxHeartbeats 1000000 in
 lemma tsum_gammaTerm (hu : 1 < ‖u‖) (hqu : ‖q‖ * ‖u‖ < 1) :
@@ -864,14 +863,14 @@ lemma tsum_gammaTerm (hu : 1 < ‖u‖) (hqu : ‖q‖ * ‖u‖ < 1) :
   have hvanish : ∀ k ∉ Finset.Icc 1 N, gammaTerm q (N, k) = 0 := by
     intro k hk
     simp only [gammaTerm]
-    refine if_neg fun hg => hk (Finset.mem_Icc.mpr ⟨hg.1, hg.2⟩)
+    refine ite_eq_right fun hg => hk (Finset.mem_Icc.mpr ⟨hg.1, hg.2⟩)
   rw [tsum_eq_sum hvanish]
   simp only [qShiftGamma]
   rw [Finset.sum_mul]
   refine Finset.sum_congr rfl fun k hk => ?_
   have hk' := Finset.mem_Icc.mp hk
   simp only [gammaTerm]
-  rw [if_pos ⟨hk'.1, hk'.2⟩]
+  rw [ite_eq_left ⟨hk'.1, hk'.2⟩]
 
 set_option maxHeartbeats 1000000 in
 lemma tsum_qShiftDoubleSeriesTerm [CharZero K] (hu : 1 < ‖u‖) (hq0 : q ≠ 0) (hqu : ‖q‖ * ‖u‖ < 1) :
@@ -886,7 +885,7 @@ lemma tsum_qShiftDoubleSeriesTerm [CharZero K] (hu : 1 < ‖u‖) (hq0 : q ≠ 0
   have hvanish : ∀ k ∉ Finset.Icc 1 N, qShiftDoubleSeriesTerm u q (N, k) = 0 := by
     intro k hk
     simp only [qShiftDoubleSeriesTerm]
-    refine if_neg fun hg => hk (Finset.mem_Icc.mpr ⟨hg.1, hg.2⟩)
+    refine ite_eq_right fun hg => hk (Finset.mem_Icc.mpr ⟨hg.1, hg.2⟩)
   rw [tsum_eq_sum hvanish]
   rcases Nat.eq_zero_or_pos N with hN | hN
   · subst hN
@@ -897,7 +896,7 @@ lemma tsum_qShiftDoubleSeriesTerm [CharZero K] (hu : 1 < ‖u‖) (hq0 : q ≠ 0
     refine Finset.sum_congr rfl fun k hk => ?_
     have hk' := Finset.mem_Icc.mp hk
     simp only [qShiftDoubleSeriesTerm]
-    rw [if_pos ⟨hk'.1, hk'.2⟩]
+    rw [ite_eq_left ⟨hk'.1, hk'.2⟩]
 
 end Regroup
 

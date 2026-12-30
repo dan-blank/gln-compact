@@ -1,4 +1,3 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
@@ -82,7 +81,7 @@ theorem solution
     have hb0 : Fa b v₀ ≠ 0 := by
       rw [hFaval b v₀ hv₀B]
       exact (top_le_preimage_basicOpen_iff _ (hψU v₀ hv₀B) b).1 ((top_le_preimage_iff _ _).2 hx₀b)
-    haveI := hU.isLocalization_basicOpen b
+    have := hU.isLocalization_basicOpen b
     obtain ⟨⟨a, ⟨bk, k, rfl⟩⟩, hak⟩ := IsLocalization.surj (Submonoid.powers b) (X.presheaf.map (homOfLE hbV).op φ)
     refine ⟨b, a, k, hbV, hb0, fun v hvB hvb => ?_⟩
     have hvb' : ⊤ ≤ (ψ v).1 ⁻¹ᵁ (X.basicOpen b) := by
@@ -116,7 +115,7 @@ theorem solution
         filter_upwards [hnb] with v hv
         obtain ⟨hvB, hvb⟩ := hv
         obtain ⟨hvV, hv'⟩ := hval v hvB hvb
-        rw [dif_pos ⟨hvB, hvV⟩, eq_div_iff (pow_ne_zero _ hvb)]
+        rw [dite_eq_left ⟨hvB, hvV⟩, eq_div_iff (pow_ne_zero _ hvb)]
         exact hv'
       have hdiff : DifferentiableAt ℂ (fun v => Fa a v / Fa b v ^ k) v₀ := by
         have hBn : B ∈ 𝓝 v₀ := hB.mem_nhds hv₀.1
@@ -130,7 +129,7 @@ theorem solution
       exact (hdiff.congr_of_eventuallyEq heq).differentiableWithinAt
     · intro v h hvB
       beta_reduce
-      rw [dif_pos ⟨hvB, h⟩]
+      rw [dite_eq_left ⟨hvB, h⟩]
 end S_AlgebraicGeometry_IsAffineOpen_isOpen_and_exists_differentiableOn_appLE_of_forall_section
 end FermatProofs
 end

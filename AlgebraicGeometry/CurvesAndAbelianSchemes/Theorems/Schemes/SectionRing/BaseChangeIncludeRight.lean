@@ -1,9 +1,6 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.SectionRing
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SectionRing.PullbackAlgHom
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SectionRing.FlatBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.GradedRings.TensorProductBaseChange
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_GradedOAlgebra_IsSectionRing_exists_algHom_bijective_lift_of_isPullback_includeRight
 attribute [-instance] AlgebraicGeometry.OModulePresheaf.isScalarTower AlgebraicGeometry.Scheme.OrderedAffineCover.instLinearOrder AlgebraicGeometry.OModulePresheaf.module AlgebraicGeometry.Scheme.OrderedAffineCover.instFintype AlgebraicGeometry.Scheme.OrderedAffineCover.instFintypeIdx AlgebraicGeometry.OModulePresheaf.addCommGroup AlgebraicGeometry.Scheme.OrderedAffineCover.instDecidableEqIdx AlgebraicGeometry.OModulePresheaf.moduleSections TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free PresheafOfModules.ExteriorPower.instModulePresheafAb
@@ -34,7 +31,7 @@ private theorem coface_second_transport
       (Algebra.TensorProduct.lift
         ((IsScalarTower.toAlgHom S (S' ⊗[S] T) R'').comp (Algebra.TensorProduct.includeLeft : S' →ₐ[S] S' ⊗[S] T))
         (θ.restrictScalars S) (fun _ _ => Commute.all _ _) : S' ⊗[S] R' →ₐ[S] R'') := by
-  letI instR := Algebra.TensorProduct.rightAlgebra (R := S) (A := S') (B := T)
+  let instR := Algebra.TensorProduct.rightAlgebra (R := S) (A := S') (B := T)
   have hbij := GradedAlgebra.bijective_tensorProduct_lift_of_forall_isBaseChange (S' ⊗[S] T) R' 𝓡' R'' 𝓡'' θ hθdeg hbc
 
   let eR : (S' ⊗[S] T) ≃ₗ[T] (T ⊗[S] S') :=
@@ -99,18 +96,18 @@ theorem solution
           (fun _ _ => Commute.all _ _) : S' ⊗[S] R' →ₐ[S] R'') := by
   classical
 
-  letI instR : Algebra S' (S' ⊗[S] S') := Algebra.TensorProduct.rightAlgebra
+  let instR : Algebra S' (S' ⊗[S] S') := Algebra.TensorProduct.rightAlgebra
 
   have hflat' : (algebraMap S' (S' ⊗[S] S')).Flat :=
     @RingHom.Flat.isStableUnderBaseChange S S' S' (S' ⊗[S] S') _ _ _ _ _ _ _
       Algebra.TensorProduct.leftAlgebra instR _ Algebra.TensorProduct.right_isScalarTower
       TensorProduct.isPushout (RingHom.flat_algebraMap_iff.mpr inferInstance)
-  haveI hflat := RingHom.flat_algebraMap_iff.mp hflat'
+  have hflat := RingHom.flat_algebraMap_iff.mp hflat'
 
-  letI : Algebra S' R'' :=
+  let : Algebra S' R'' :=
     ((algebraMap (S' ⊗[S] S') R'').comp (Algebra.TensorProduct.includeRight : S' →ₐ[S] S' ⊗[S] S').toRingHom).toAlgebra
-  haveI hst := IsScalarTower.of_algebraMap_eq (R := S') (S := S' ⊗[S] S') (A := R'') (fun _ => rfl)
-  haveI : IsScalarTower S S' R'' :=
+  have hst := IsScalarTower.of_algebraMap_eq (R := S') (S := S' ⊗[S] S') (A := R'') (fun _ => rfl)
+  have : IsScalarTower S S' R'' :=
     IsScalarTower.of_algebraMap_eq (R := S) (S := S') (A := R'') (fun s => by
       change algebraMap S R'' s = algebraMap (S' ⊗[S] S') R'' ((1 : S') ⊗ₜ[S] algebraMap S S' s)
       rw [IsScalarTower.algebraMap_apply S (S' ⊗[S] S') R'' s]

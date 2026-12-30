@@ -146,7 +146,7 @@ theorem solution
   refine ⟨r, hr, ψ, ?_⟩
   intro π' x
   obtain ⟨p, rfl⟩ := hF x
-  haveI : Subsingleton (Localization.Away (u : R) →ₐ[R] Localization.AtPrime 𝔭) :=
+  have : Subsingleton (Localization.Away (u : R) →ₐ[R] Localization.AtPrime 𝔭) :=
     IsLocalization.algHom_subsingleton (Submonoid.powers (u : R))
   have hππ : π'.comp ρ = π := Subsingleton.elim _ _
   rw [hψ, ← AlgHom.comp_apply, hππ]

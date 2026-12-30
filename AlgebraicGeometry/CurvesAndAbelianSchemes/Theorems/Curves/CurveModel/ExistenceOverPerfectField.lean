@@ -1,7 +1,5 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.CurveModelConstruction
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.CurveModel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.RatFuncPlaces
 section
 namespace FermatProofs.S_AlgebraicCurve_CurveModel_isProper_smooth_places_affineCover_glued
@@ -80,7 +78,7 @@ private theorem locallyOfFiniteType_gluedToBase_of_isSeparable [FiniteDimensiona
       rw [← Limits.colimit.w (Limits.span (f₀ K t) (fInf K t)) Limits.WalkingSpan.Hom.fst]
       erw [Category.assoc]
     erw [key]
-    haveI := h₀'
+    have := h₀'
     exact inferInstanceAs (LocallyOfFiniteType (f₀ K t ≫ (ι₀ K t ≫ gluedToBase K t)))
   · change LocallyOfFiniteType (ι₀ K t ≫ gluedToBase K t)
     exact h₀'
@@ -93,9 +91,9 @@ private theorem isLocallyNoetherian_glued_of_isSeparable [FiniteDimensional K⟮
     (Scheme.IsLocallyDirected.openCover (Limits.span (f₀ K t) (fInf K t)))).mpr ?_
   rintro (_ | _ | _)
   · change IsLocallyNoetherian (XOverlap K t)
-    haveI : IsNoetherianRing (chartRing K ({t, t⁻¹} : Set L)) := by
-      letI := (incl₀ K t).toRingHom.toAlgebra
-      haveI := isLocalization_away_incl₀ K t (Fact.out : t ≠ 0)
+    have : IsNoetherianRing (chartRing K ({t, t⁻¹} : Set L)) := by
+      let := (incl₀ K t).toRingHom.toAlgebra
+      have := isLocalization_away_incl₀ K t (Fact.out : t ≠ 0)
       exact IsLocalization.isNoetherianRing (Submonoid.powers (tChart K t)) _ inferInstance
     infer_instance
   · change IsLocallyNoetherian (X₀ K t)
@@ -166,9 +164,9 @@ private theorem gA_mem_range_algebraMap_of_isMaximal [Algebra.FiniteType K A] [I
     [p.asIdeal.IsMaximal]
     (h₁ : S.i₁ = Spec.map φ ≫ (glued K t).fromSpecStalk (ιA.base p)) (a : A) :
     gA K t A ιA S p φ a ∈ (algebraMap S.R S.K).range := by
-  letI := Ideal.Quotient.field p.asIdeal
-  haveI : Module.Finite K (A ⧸ p.asIdeal) := finite_of_finite_type_of_isJacobsonRing K _
-  haveI : IsIntegrallyClosed S.R := GCDMonoid.toIsIntegrallyClosed
+  let := Ideal.Quotient.field p.asIdeal
+  have : Module.Finite K (A ⧸ p.asIdeal) := finite_of_finite_type_of_isJacobsonRing K _
+  have : IsIntegrallyClosed S.R := GCDMonoid.toIsIntegrallyClosed
   let β : K →+* S.R := (Spec.preimage S.i₂).hom
   let gbar : A ⧸ p.asIdeal →+* S.K :=
     Ideal.Quotient.lift p.asIdeal (gA K t A ιA S p φ) (gA_eq_zero_of_mem_asIdeal K t A ιA S p φ)
@@ -224,8 +222,8 @@ private theorem hasLift_closed_of_isMaximal (A : Subalgebra K L) [Algebra.Finite
     (hp : S.i₁.base (IsLocalRing.closedPoint S.K) = ιA.base p) (hmax : p.asIdeal.IsMaximal) :
     S.commSq.HasLift := by
   obtain ⟨φ, hloc, h₁⟩ := exists_eq_SpecMap_comp_fromSpecStalk K t S.i₁ hp
-  haveI := hloc
-  haveI := hmax
+  have := hloc
+  have := hmax
   exact hasLift_of_range K t S (specializes_refl _) φ h₁ fun _ =>
     mem_range_of_isMaximal K t A ιA ιA_toBase S p φ h₁ _
 
@@ -297,52 +295,52 @@ attribute [local instance] Ideal.Quotient.field
 private theorem formallySmooth_chartRing_localization_closed' [PerfectField K]
     (𝔪 : Ideal ↥(chartRing K ({s} : Set L))) [𝔪.IsPrime] (h𝔪 : 𝔪 ≠ ⊥) :
     FormallySmooth K (Localization.AtPrime 𝔪) := by
-  haveI h𝔪max : 𝔪.IsMaximal := Ideal.IsPrime.isMaximal inferInstance h𝔪
+  have h𝔪max : 𝔪.IsMaximal := Ideal.IsPrime.isMaximal inferInstance h𝔪
   obtain ⟨u, hu𝔪, hu0, hspan⟩ := exists_mem_and_maximalIdeal_eq_span 𝔪 h𝔪
   have hu : Transcendental K u := transcendental_of_mem K h𝔪max.ne_top hu𝔪 hu0
 
-  letI alg : Algebra K[X] (chartRing K ({s} : Set L)) :=
+  let alg : Algebra K[X] (chartRing K ({s} : Set L)) :=
     (Polynomial.aeval u : K[X] →ₐ[K] chartRing K ({s} : Set L)).toRingHom.toAlgebra
   have halg : ∀ f : K[X], algebraMap K[X] (chartRing K ({s} : Set L)) f = Polynomial.aeval u f :=
     fun _ => rfl
-  haveI : IsScalarTower K K[X] (chartRing K ({s} : Set L)) :=
+  have : IsScalarTower K K[X] (chartRing K ({s} : Set L)) :=
     IsScalarTower.of_algebraMap_eq fun k => ((Polynomial.aeval u).commutes k).symm
-  haveI : IsScalarTower K K[X] (Localization.AtPrime 𝔪) :=
+  have : IsScalarTower K K[X] (Localization.AtPrime 𝔪) :=
     IsScalarTower.of_algebraMap_eq fun k => by
       rw [IsScalarTower.algebraMap_apply K (chartRing K ({s} : Set L)) (Localization.AtPrime 𝔪),
         IsScalarTower.algebraMap_apply K[X] (chartRing K ({s} : Set L)) (Localization.AtPrime 𝔪),
         IsScalarTower.algebraMap_apply K K[X] (chartRing K ({s} : Set L))]
 
-  haveI : Module.IsTorsionFree K[X] (chartRing K ({s} : Set L)) :=
+  have : Module.IsTorsionFree K[X] (chartRing K ({s} : Set L)) :=
     Module.isTorsionFree_iff_algebraMap_injective.mpr (transcendental_iff_injective.mp hu)
-  haveI : Module.Flat K[X] (chartRing K ({s} : Set L)) := inferInstance
+  have : Module.Flat K[X] (chartRing K ({s} : Set L)) := inferInstance
 
-  haveI : Algebra.FiniteType K[X] (chartRing K ({s} : Set L)) :=
+  have : Algebra.FiniteType K[X] (chartRing K ({s} : Set L)) :=
     Algebra.FiniteType.of_restrictScalars_finiteType K K[X] (chartRing K ({s} : Set L))
-  haveI : Algebra.FinitePresentation K[X] (chartRing K ({s} : Set L)) :=
+  have : Algebra.FinitePresentation K[X] (chartRing K ({s} : Set L)) :=
     (Algebra.FinitePresentation.of_finiteType).mp ‹_›
 
   have hXp : (X : K[X]) ∈ 𝔪.under K[X] := by
     change algebraMap K[X] (chartRing K ({s} : Set L)) X ∈ 𝔪
     rwa [halg, Polynomial.aeval_X]
-  haveI : (𝔪.under K[X]).IsMaximal :=
+  have : (𝔪.under K[X]).IsMaximal :=
     Ideal.IsPrime.isMaximal inferInstance fun h =>
       Polynomial.X_ne_zero ((Submodule.eq_bot_iff _).mp h X hXp)
-  letI := Localization.AtPrime.algebraOfLiesOver (𝔪.under K[X]) 𝔪
+  let := Localization.AtPrime.algebraOfLiesOver (𝔪.under K[X]) 𝔪
 
-  haveI : Module.Finite K (K[X] ⧸ 𝔪.under K[X]) :=
+  have : Module.Finite K (K[X] ⧸ 𝔪.under K[X]) :=
     finite_of_finite_type_of_isJacobsonRing K _
-  haveI : Algebra.IsAlgebraic K (K[X] ⧸ 𝔪.under K[X]) := Algebra.IsAlgebraic.of_finite K _
-  haveI : PerfectField (K[X] ⧸ 𝔪.under K[X]) := Algebra.IsAlgebraic.perfectField (K := K)
-  haveI : Module.Finite K (chartRing K ({s} : Set L) ⧸ 𝔪) :=
+  have : Algebra.IsAlgebraic K (K[X] ⧸ 𝔪.under K[X]) := Algebra.IsAlgebraic.of_finite K _
+  have : PerfectField (K[X] ⧸ 𝔪.under K[X]) := Algebra.IsAlgebraic.perfectField (K := K)
+  have : Module.Finite K (chartRing K ({s} : Set L) ⧸ 𝔪) :=
     finite_of_finite_type_of_isJacobsonRing K _
-  haveI : Module.Finite (K[X] ⧸ 𝔪.under K[X]) (chartRing K ({s} : Set L) ⧸ 𝔪) :=
+  have : Module.Finite (K[X] ⧸ 𝔪.under K[X]) (chartRing K ({s} : Set L) ⧸ 𝔪) :=
     Module.Finite.of_restrictScalars_finite K _ _
-  haveI : Algebra.IsAlgebraic (K[X] ⧸ 𝔪.under K[X]) (chartRing K ({s} : Set L) ⧸ 𝔪) :=
+  have : Algebra.IsAlgebraic (K[X] ⧸ 𝔪.under K[X]) (chartRing K ({s} : Set L) ⧸ 𝔪) :=
     Algebra.IsAlgebraic.of_finite _ _
-  haveI : Algebra.IsSeparable (K[X] ⧸ 𝔪.under K[X]) (chartRing K ({s} : Set L) ⧸ 𝔪) :=
+  have : Algebra.IsSeparable (K[X] ⧸ 𝔪.under K[X]) (chartRing K ({s} : Set L) ⧸ 𝔪) :=
     Algebra.IsAlgebraic.isSeparable_of_perfectField
-  haveI : Algebra.IsUnramifiedAt K[X] 𝔪 := by
+  have : Algebra.IsUnramifiedAt K[X] 𝔪 := by
     rw [Algebra.isUnramifiedAt_iff_map_eq (p := 𝔪.under K[X])]
     refine ⟨inferInstance, le_antisymm ?_ ?_⟩
     · refine Ideal.map_le_iff_le_comap.mpr fun f hf => ?_
@@ -356,8 +354,8 @@ private theorem formallySmooth_chartRing_localization_closed' [PerfectField K]
           (Localization.AtPrime 𝔪), halg, Polynomial.aeval_X]
       rw [SetLike.mem_coe, this]
       exact Ideal.mem_map_of_mem _ hXp
-  haveI : Algebra.IsEtaleAt K[X] 𝔪 := Algebra.IsEtaleAt.of_isUnramifiedAt_of_flat 𝔪
-  haveI : Algebra.FormallySmooth K[X] (Localization.AtPrime 𝔪) := inferInstance
+  have : Algebra.IsEtaleAt K[X] 𝔪 := Algebra.IsEtaleAt.of_isUnramifiedAt_of_flat 𝔪
+  have : Algebra.FormallySmooth K[X] (Localization.AtPrime 𝔪) := inferInstance
   exact Algebra.FormallySmooth.comp K K[X] (Localization.AtPrime 𝔪)
 
 private theorem formallySmooth_chartRing_localization_bot' [PerfectField K] :
@@ -365,13 +363,13 @@ private theorem formallySmooth_chartRing_localization_bot' [PerfectField K] :
   let A := chartRing K ({s} : Set L)
   have heq : (⊥ : Ideal A).primeCompl = nonZeroDivisors A := by
     ext x; simp [Ideal.primeCompl, mem_nonZeroDivisors_iff_ne_zero]
-  haveI : IsLocalization (⊥ : Ideal A).primeCompl L :=
+  have : IsLocalization (⊥ : Ideal A).primeCompl L :=
     heq.symm ▸ (inferInstance : IsFractionRing A L)
   let e : L ≃ₐ[K] Localization.AtPrime (⊥ : Ideal A) :=
     (IsLocalization.algEquiv (⊥ : Ideal A).primeCompl L _).restrictScalars K
-  haveI : EssFiniteType (↥A) L :=
+  have : EssFiniteType (↥A) L :=
     EssFiniteType.of_isLocalization (S := L) (nonZeroDivisors (A : Type u))
-  haveI : EssFiniteType K L := EssFiniteType.comp K (↥A) L
+  have : EssFiniteType K L := EssFiniteType.comp K (↥A) L
   exact FormallySmooth.of_equiv e
 
 private theorem chartRing_isSmoothAt' [PerfectField K] (𝔭 : Ideal ↥(chartRing K ({s} : Set L)))
@@ -384,7 +382,7 @@ omit [FiniteDimensional ↥K⟮s⟯ L] in
 
 private theorem rank_kaehler_eq_one_of_finite_adjoin' (hs : Transcendental K s) :
     Module.rank L Ω[L⁄K] = 1 := by
-  haveI : FormallyEtale (↥K⟮s⟯) L := FormallyEtale.of_isSeparable (↥K⟮s⟯) L
+  have : FormallyEtale (↥K⟮s⟯) L := FormallyEtale.of_isSeparable (↥K⟮s⟯) L
   have e := (KaehlerDifferential.tensorKaehlerEquivOfFormallyEtale K (↥K⟮s⟯) L).symm
   rw [e.rank_eq, Module.rank_baseChange, rank_kaehler_intermediateField_adjoin_single K s hs]
   simp
@@ -393,21 +391,21 @@ private theorem rank_kaehler_chartRing_localization_away_eq_one' (hs : Transcend
     (t : chartRing K ({s} : Set L)) (ht : t ≠ 0) :
     Module.rank (Localization.Away t) Ω[(Localization.Away t)⁄K] = 1 := by
   have htnzd := powers_le_nonZeroDivisors_of_noZeroDivisors ht
-  haveI : IsDomain (Localization.Away t) :=
+  have : IsDomain (Localization.Away t) :=
     IsLocalization.isDomain_of_le_nonZeroDivisors (Localization.Away t) htnzd
-  letI : Algebra (Localization.Away t) L :=
+  let : Algebra (Localization.Away t) L :=
     IsLocalization.localizationAlgebraOfSubmonoidLe (Localization.Away t) L
       (Submonoid.powers t) (nonZeroDivisors _) htnzd
-  haveI : IsScalarTower (chartRing K ({s} : Set L)) (Localization.Away t) L :=
+  have : IsScalarTower (chartRing K ({s} : Set L)) (Localization.Away t) L :=
     IsLocalization.localization_isScalarTower_of_submonoid_le (Localization.Away t) L
       (Submonoid.powers t) (nonZeroDivisors _) htnzd
-  haveI : IsScalarTower K (Localization.Away t) L :=
+  have : IsScalarTower K (Localization.Away t) L :=
     IsScalarTower.of_algebraMap_eq fun a =>
       (IsScalarTower.algebraMap_apply K (↥(chartRing K ({s} : Set L))) L a).trans
         ((IsScalarTower.algebraMap_apply (↥(chartRing K ({s} : Set L))) (Localization.Away t) L
           _).trans (congrArg _ (IsScalarTower.algebraMap_apply K (↥(chartRing K ({s} : Set L)))
             (Localization.Away t) a).symm))
-  haveI : IsFractionRing (Localization.Away t) L :=
+  have : IsFractionRing (Localization.Away t) L :=
     IsFractionRing.isFractionRing_of_isDomain_of_isLocalization
       (Submonoid.powers t) (Localization.Away t) L
   rw [rank_kaehler_eq_of_formallyEtale K (Localization.Away t) L (nonZeroDivisors _) le_rfl]
@@ -422,7 +420,7 @@ private theorem locally_isStandardSmoothOfRelativeDimension_one_chartRing' [Perf
     (hs : Transcendental K s) :
     RingHom.Locally (RingHom.IsStandardSmoothOfRelativeDimension 1)
       (algebraMap K ↥(chartRing K ({s} : Set L))) := by
-  haveI : Algebra.Smooth K (chartRing K ({s} : Set L)) :=
+  have : Algebra.Smooth K (chartRing K ({s} : Set L)) :=
     { formallySmooth := formallySmooth_chartRing' K s
       finitePresentation := chartRing_finitePresentation' K s }
   obtain ⟨σ, hσ, hstd⟩ :=
@@ -432,8 +430,8 @@ private theorem locally_isStandardSmoothOfRelativeDimension_one_chartRing' [Perf
   show RingHom.IsStandardSmoothOfRelativeDimension 1
     ((algebraMap _ (Localization.Away t)).comp (algebraMap K (chartRing K ({s} : Set L))))
   rw [← IsScalarTower.algebraMap_eq, RingHom.isStandardSmoothOfRelativeDimension_algebraMap]
-  haveI := hstd t htσ
-  haveI : IsDomain (Localization.Away t) := IsLocalization.isDomain_of_le_nonZeroDivisors
+  have := hstd t htσ
+  have : IsDomain (Localization.Away t) := IsLocalization.isDomain_of_le_nonZeroDivisors
     (Localization.Away t) (powers_le_nonZeroDivisors_of_noZeroDivisors ht0)
   exact (IsStandardSmoothOfRelativeDimension.iff_of_isStandardSmooth 1).mpr
     (rank_kaehler_chartRing_localization_away_eq_one' K s hs t ht0)
@@ -574,7 +572,7 @@ private scoped instance locallyOfFiniteType_gluedToBase' : LocallyOfFiniteType (
       rw [← colimit.w (span (CurveModel.f₀ K t) (CurveModel.fInf K t)) WalkingSpan.Hom.fst]
       erw [Category.assoc]
     erw [key]
-    haveI := h₀'
+    have := h₀'
     exact inferInstanceAs
       (LocallyOfFiniteType (CurveModel.f₀ K t ≫ (CurveModel.ι₀ K t ≫ CurveModel.gluedToBase K t)))
   · change LocallyOfFiniteType (CurveModel.ι₀ K t ≫ CurveModel.gluedToBase K t)
@@ -631,7 +629,7 @@ private theorem gluedPlaceOfPoint'_ι₀ (ht : Transcendental K t) (x₀ : Curve
       primeOfι₀' K t ht y hy = primeOfι₀' K t ht x₀ hx := by
     rintro y hy rfl; rfl
   unfold gluedPlaceOfPoint'
-  rw [dif_pos h, key _ _ hc]
+  rw [dite_eq_left h, key _ _ hc]
 
 private theorem gluedPlaceOfPoint'_of_not_mem (ht : Transcendental K t) (x : closedPoints (CurveModel.glued K t))
     (h : x.1 ∉ Set.range (CurveModel.ι₀ K t).base) (xi : CurveModel.ChartAtInfinity K t)
@@ -645,7 +643,7 @@ private theorem gluedPlaceOfPoint'_of_not_mem (ht : Transcendental K t) (x : clo
       primeOfιInf' K t ht y hy = primeOfιInf' K t ht xi (by rw [hxi]; exact x.2) := by
     rintro y hy rfl; rfl
   unfold gluedPlaceOfPoint'
-  rw [dif_neg h, key _ _ hc]
+  rw [dite_eq_right h, key _ _ hc]
 
 private theorem t_mem_of_ι₀' (ht : Transcendental K t) (x₀ : CurveModel.X₀ K t) (hx) :
     t ∈ (Place.ofHeightOneSpectrum (K := K) (primeOfι₀' K t ht x₀ hx)).toValuationSubring :=
@@ -892,8 +890,8 @@ theorem nonempty_of_separatingGenerator (K : Type u) [Field K] [PerfectField K] 
     {L : Type u} [Field L] [Algebra K L] (t : L) [Fact (t ≠ 0)] (ht : Transcendental K t)
     [FiniteDimensional K⟮t⟯ L] [Algebra.IsSeparable K⟮t⟯ L] : Nonempty (CurveModel K L) := by
   obtain ⟨hpr, hsm, ⟨P, hPb, hPr⟩, isAffineOpen_coverInter⟩ := CurveModel.isProper_smooth_places_affineCover_glued K t ht
-  haveI := hpr
-  haveI := hsm
+  have := hpr
+  have := hsm
   exact ⟨{ C := CurveModel.glued K t
            toBase := CurveModel.gluedToBase K t
            functionFieldEquiv := CurveModel.gluedFunctionFieldEquiv K t
@@ -910,9 +908,9 @@ variable {K : Type*} {L : Type*} [Field K] [Field L] [Algebra K L]
 theorem essFiniteType_of_exists_transcendental
     (hfg : ∃ x : L, Transcendental K x ∧ FiniteDimensional K⟮x⟯ L) : Algebra.EssFiniteType K L := by
   obtain ⟨x, -, hfin⟩ := hfg
-  haveI : Algebra.EssFiniteType K K⟮x⟯ :=
+  have : Algebra.EssFiniteType K K⟮x⟯ :=
     IntermediateField.essFiniteType_iff.mpr ⟨{x}, by simp⟩
-  haveI : Algebra.EssFiniteType K⟮x⟯ L := inferInstance
+  have : Algebra.EssFiniteType K⟮x⟯ L := inferInstance
   exact Algebra.EssFiniteType.comp K K⟮x⟯ L
 
 open scoped _root_.IntermediateField.algebraAdjoinAdjoin in
@@ -924,7 +922,7 @@ theorem isTranscendenceBasis_of_finiteDimensional_adjoin {x : L} (hx : Transcend
   have hr : Set.range ![x] = {x} := by
     ext y; simp
   rw [hr]
-  haveI : Algebra.IsAlgebraic K⟮x⟯ L := Algebra.IsAlgebraic.of_finite K⟮x⟯ L
+  have : Algebra.IsAlgebraic K⟮x⟯ L := Algebra.IsAlgebraic.of_finite K⟮x⟯ L
   exact Algebra.IsAlgebraic.trans (Algebra.adjoin K ({x} : Set L)) K⟮x⟯ L
 
 end Separating
@@ -932,7 +930,7 @@ end Separating
 theorem nonempty_same_universe (K : Type u) [Field K] [PerfectField K] [Infinite K]
     (L : Type u) [Field L] [Algebra K L]
     (hfg : ∃ x : L, Transcendental K x ∧ FiniteDimensional K⟮x⟯ L) : Nonempty (CurveModel K L) := by
-  haveI hess := essFiniteType_of_exists_transcendental hfg
+  have hess := essFiniteType_of_exists_transcendental hfg
   obtain ⟨x, hx, hfin⟩ := hfg
   obtain ⟨s, hs, hsep⟩ := exists_isTranscendenceBasis_and_isSeparable_of_perfectField K L
 
@@ -944,19 +942,19 @@ theorem nonempty_same_universe (K : Type u) [Field K] [PerfectField K] [Infinite
     exact_mod_cast h.symm
   obtain ⟨t, rfl⟩ := Finset.card_eq_one.mp hcard
   have ht : Transcendental K t := hs.1.transcendental ⟨t, Finset.mem_singleton_self t⟩
-  haveI : Fact (t ≠ 0) := ⟨fun h0 => ht (h0 ▸ isAlgebraic_zero)⟩
+  have : Fact (t ≠ 0) := ⟨fun h0 => ht (h0 ▸ isAlgebraic_zero)⟩
   have hcoe : ((({t} : Finset L) : Set L)) = {t} := Finset.coe_singleton t
-  haveI hsep' : Algebra.IsSeparable K⟮t⟯ L := by
+  have hsep' : Algebra.IsSeparable K⟮t⟯ L := by
     rw [hcoe] at hsep
     exact hsep
-  haveI : Algebra.IsAlgebraic K⟮t⟯ L := by
+  have : Algebra.IsAlgebraic K⟮t⟯ L := by
     have h := hs.isAlgebraic_field
     have hr : Set.range ((↑) : (({t} : Finset L)) → L) = {t} := by
       ext y; simp
     rw [hr] at h
     exact h
-  haveI : Algebra.EssFiniteType K⟮t⟯ L := Algebra.EssFiniteType.of_comp K K⟮t⟯ L
-  haveI : FiniteDimensional K⟮t⟯ L := Algebra.finite_of_essFiniteType_of_isAlgebraic
+  have : Algebra.EssFiniteType K⟮t⟯ L := Algebra.EssFiniteType.of_comp K K⟮t⟯ L
+  have : FiniteDimensional K⟮t⟯ L := Algebra.finite_of_essFiniteType_of_isAlgebraic
   exact nonempty_of_separatingGenerator K t ht
 
 def congr {K : Type u} [Field K] {L : Type v} {L' : Type w} [Field L] [Field L'] [Algebra K L]
@@ -988,7 +986,7 @@ theorem small_of_exists_transcendental {K : Type u} [Field K] {L : Type v} [Fiel
     (hfg : ∃ x : L, Transcendental K x ∧ FiniteDimensional K⟮x⟯ L) : Small.{u} L := by
   obtain ⟨x, hx, hfin⟩ := hfg
   have e1 : K⟮x⟯ ≃ₐ[K] RatFunc K := (RatFunc.algEquivOfTranscendental x hx).symm
-  haveI : Small.{u} K⟮x⟯ := small_of_injective e1.injective
+  have : Small.{u} K⟮x⟯ := small_of_injective e1.injective
   let b := Module.finBasis K⟮x⟯ L
   exact small_of_injective b.equivFun.injective
 
@@ -1016,7 +1014,7 @@ theorem finiteDimensional_algEquiv {K : Type u} [Field K] {L : Type v} {L' : Typ
 theorem main (K : Type u) (L : Type v) [Field K] [PerfectField K] [Infinite K] [Field L] [Algebra K L]
     (hfg : ∃ x : L, Transcendental K x ∧ FiniteDimensional K⟮x⟯ L) :
     Nonempty (CurveModel K L) := by
-  haveI := small_of_exists_transcendental hfg
+  have := small_of_exists_transcendental hfg
   let e : Shrink.{u} L ≃ₐ[K] L := Shrink.algEquiv K L
   have hfg' : ∃ x : Shrink.{u} L, Transcendental K x ∧ FiniteDimensional K⟮x⟯ (Shrink.{u} L) := by
     obtain ⟨x, hx, hfin⟩ := hfg

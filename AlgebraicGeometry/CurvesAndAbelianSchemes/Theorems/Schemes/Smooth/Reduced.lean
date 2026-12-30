@@ -1,6 +1,4 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IntegralReduced.ReducedOfSmooth
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_Smooth_isReduced_of_isReduced_of_isLocallyNoetherian
 
@@ -14,7 +12,7 @@ namespace SmoothGeometricallyReduced
 
 theorem geometricallyReduced_of_smooth {X Y : Scheme.{u}} (f : X ⟶ Y) [Smooth f] : GeometricallyReduced f := by
   refine ⟨fun K _ y Z fst snd h => ?_⟩
-  haveI : Smooth snd := MorphismProperty.of_isPullback (P := @Smooth) h inferInstance
+  have : Smooth snd := MorphismProperty.of_isPullback (P := @Smooth) h inferInstance
   exact AlgebraicGeometry.isReduced_of_smooth_of_field snd
 
 end SmoothGeometricallyReduced
@@ -22,7 +20,7 @@ end SmoothGeometricallyReduced
 theorem solution
     {X Y : Scheme.{u}} (f : X ⟶ Y) [Smooth f] [IsReduced Y] [IsLocallyNoetherian Y] :
     IsReduced X := by
-  haveI := SmoothGeometricallyReduced.geometricallyReduced_of_smooth f
+  have := SmoothGeometricallyReduced.geometricallyReduced_of_smooth f
   exact GeometricallyReduced.isReduced_of_flat_of_isLocallyNoetherian f
 end S_AlgebraicGeometry_Smooth_isReduced_of_isReduced_of_isLocallyNoetherian
 end FermatProofs

@@ -1,4 +1,3 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawFibre
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Schemes.FibreEndomorphism
@@ -14,8 +13,8 @@ theorem solution
     {R : Type u} [CommRing R] {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)}
     (hA : AbelianSchemePropertyBundle R f) (s : (Spec (CommRingCat.of R) : Scheme.{u})) :
     AbelianSchemePropertyBundle (RelativeGroupLaw.baseResidueField s) (RelativeGroupLaw.fibreStr f s) := by
-  haveI : Smooth f := hA.smooth
-  haveI : IsProper f := hA.proper
+  have : Smooth f := hA.smooth
+  have : IsProper f := hA.proper
   refine ⟨inferInstance, inferInstance, ?_, ⟨(Classical.choice hA.hasGroupLaw).fibre s⟩⟩
   intro s'
 
@@ -26,7 +25,7 @@ theorem solution
   rw [huniv]
 
   have hconn : _root_.IsConnected (f.base ⁻¹' {s}) := hA.connectedFibres s
-  haveI : ConnectedSpace (f.base ⁻¹' {s}) := isConnected_iff_connectedSpace.mp hconn
+  have : ConnectedSpace (f.base ⁻¹' {s}) := isConnected_iff_connectedSpace.mp hconn
   have h1 : _root_.IsConnected (Set.univ : Set (f.fiber s)) := by
     have h := (isConnected_univ (α := f.base ⁻¹' {s})).image _ (f.fiberHomeo s).symm.continuous.continuousOn
     rwa [Set.image_univ_of_surjective (f.fiberHomeo s).symm.surjective] at h

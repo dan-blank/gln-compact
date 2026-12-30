@@ -1,12 +1,3 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RiemannForm
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationRosati
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.TensorPower
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackMonoidalBasic
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.DualMonoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.GlobalFunctions.JacobianGlobalFunctionsOfBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.RigidifiedLineBundles.PicardCompatibleIsomorphismUnique
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.RigidifiedLineBundles.PicardCompatibleIsomorphismExists
@@ -14,15 +5,12 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModulePullback
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.RiemannForm.TranslationAdditive
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModulePullback.CompUnit
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ThetaGroups.ThetaGroup
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.MultiplicationMap.JacobianFiniteFlatOfUnit
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.RelativeGroupLaw.JacobianMultiplicationSurjectiveOfFlat
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IntegralReduced.SmoothPreconnected
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafDescent.EffectiveFlatAffineHom
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.MultiplicationMap.JacobianLiftsDifferByTorsionPoint
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Descent.FreeActionDescentData
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.RiemannForm.TranslationFixedPointFree
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawKernel
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.TensorMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.Polarisation.MumfordBundleZeroSlice
 section
 namespace FermatProofs.S_AlgebraicGeometry_RiemannForm_nonempty_pullback_oneProdTranslation_mumfordBundle_iso_of_nonempty_pullback_translation_iso
@@ -361,7 +349,6 @@ lemma mapIso_mapIso (lam : T' ⟶ T) (p : T ⟶ A') {N N' : A'.Modules} (τ : N 
   simp only [Functor.comp_map, Category.assoc]
   first
     | (rw [Iso.hom_inv_id_app, Category.comp_id])
-    | (erw [Iso.hom_inv_id_app]; erw [Category.comp_id])
 
 lemma mapIso_pullbackUnitIso (f : T' ⟶ T) (g : T ⟶ A') :
     (Scheme.Modules.pullback f).mapIso (pullbackUnitIso g) =
@@ -411,11 +398,9 @@ lemma core (N : A.Modules) (t : (Scheme.Modules.pullback e).obj N ≅ SheafOfMod
   simp only [Functor.comp_obj, triv, Functor.mapIso_trans, Functor.mapIso_symm, Iso.trans_symm, Iso.symm_symm_eq,
     Iso.trans_assoc,
     mapIso_pullbackComp_app, congr_app_comp hlam, mapIso_congr_app lam hp, congr_app_eqToIso hp₂,
-    mapIso_mapIso, mapIso_pullbackUnitIso, Iso.symm_self_id, Iso.self_symm_id, Iso.symm_self_id_assoc,
-    Iso.self_symm_id_assoc, Iso.refl_trans, Iso.trans_refl]
+    mapIso_mapIso, mapIso_pullbackUnitIso, Iso.symm_self_id, Iso.symm_self_id_assoc, Iso.trans_refl]
   ext : 1
-  simp only [Iso.trans_hom, Iso.symm_hom, eqToIso.hom, eqToIso.inv, eqToHom_trans, eqToHom_trans_assoc,
-    Category.assoc]
+  simp only [Iso.trans_hom, Iso.symm_hom, eqToIso.hom, eqToIso.inv, eqToHom_trans_assoc]
 
 end core
 
@@ -482,11 +467,10 @@ theorem mapIso_pullbackComp_app_trans_τ (σ₁ σ₂ : X ⟶ X) (u₁ u₂ : B 
       triv rig rig σ₁ u₁ h₁ ((Scheme.Modules.pullback σ₂).obj 𝓠) (τ rig 𝓠 α₀ σ₂ u₂ h₂) := by
   simp only [τ, triv, Functor.comp_obj, Functor.mapIso_trans, Functor.mapIso_symm, Iso.trans_symm, Iso.symm_symm_eq,
     Iso.trans_assoc, mapIso_pullbackComp_app, congr_app_comp h₁, mapIso_congr_app u₁ h₂, congr_app_eqToIso h₁₂,
-    mapIso_mapIso, mapIso_pullbackUnitIso, Iso.symm_self_id, Iso.self_symm_id, Iso.symm_self_id_assoc,
-    Iso.self_symm_id_assoc, Iso.refl_trans, Iso.trans_refl]
+    mapIso_mapIso, mapIso_pullbackUnitIso, Iso.symm_self_id, Iso.symm_self_id_assoc, Iso.trans_refl]
   ext : 1
-  simp only [Iso.trans_hom, Iso.symm_hom, Iso.trans_inv, Iso.symm_inv, eqToIso.hom, eqToIso.inv, eqToHom_trans,
-    eqToHom_trans_assoc, Category.assoc, Iso.app_hom, Iso.app_inv, Iso.inv_hom_id_app_assoc, Iso.hom_inv_id_app_assoc]
+  simp only [Iso.trans_hom, Iso.symm_hom, eqToIso.hom, eqToIso.inv,
+    eqToHom_trans_assoc, Iso.app_hom, Iso.app_inv]
 
 theorem normalised_trans (σ₁ σ₂ : X ⟶ X) (u₁ u₂ : B ⟶ B)
     (h₁ : rig ≫ σ₁ = u₁ ≫ rig) (h₂ : rig ≫ σ₂ = u₂ ≫ rig) (h₁₂ : rig ≫ (σ₁ ≫ σ₂) = (u₁ ≫ u₂) ≫ rig)
@@ -505,8 +489,7 @@ theorem map_pullbackId_hom_app {Y Z : Scheme.{u}} (f : Y ⟶ Z) (M : Z.Modules) 
     (Scheme.Modules.pullback f).map ((pullbackId Z).hom.app M) =
       (pullbackComp f (𝟙 Z)).hom.app M ≫ eqToHom (by rw [Category.comp_id]; rfl) := by
   have h := NatTrans.congr_app (Scheme.Modules.pseudofunctor_left_unitality f) M
-  simp only [NatTrans.comp_app, Functor.whiskerRight_app, Functor.leftUnitor_hom_app, eqToHom_app,
-    Category.comp_id] at h
+  simp only [NatTrans.comp_app, Functor.whiskerRight_app, Functor.leftUnitor_hom_app, eqToHom_app] at h
   have h' := congrArg (fun t => (pullbackComp f (𝟙 Z)).hom.app M ≫ t) h
   simp only [Iso.hom_inv_id_app_assoc] at h'
   erw [Category.comp_id] at h'
@@ -529,8 +512,7 @@ theorem pullbackComp_id_inv_app_comp {Y Z : Scheme.{u}} (f : Y ⟶ Z) (M : Z.Mod
     (pullbackComp (𝟙 Y) f).inv.app M ≫ (pullbackId Y).hom.app ((Scheme.Modules.pullback f).obj M) =
       eqToHom (by rw [Category.id_comp]; rfl) := by
   have h := NatTrans.congr_app (Scheme.Modules.pseudofunctor_right_unitality f) M
-  simp only [NatTrans.comp_app, Functor.whiskerLeft_app, Functor.rightUnitor_hom_app, eqToHom_app,
-    Category.comp_id] at h
+  simp only [NatTrans.comp_app, Functor.whiskerLeft_app, Functor.rightUnitor_hom_app, eqToHom_app] at h
   exact h
 
 @[reassoc]
@@ -547,7 +529,7 @@ theorem pullbackUnitIso_hom_congr {Y Z : Scheme.{u}} {f g : Y ⟶ Z} (h : f = g)
 
 theorem pullbackUnitIso_id_hom (Y : Scheme.{u}) :
     (pullbackUnitIso (𝟙 Y)).hom = (pullbackId Y).hom.app (SheafOfModules.unit Y.ringCatSheaf) := by
-  haveI : (Scheme.Modules.pullback (𝟙 Y)).Faithful := Functor.Faithful.of_iso (pullbackId Y).symm
+  have : (Scheme.Modules.pullback (𝟙 Y)).Faithful := Functor.Faithful.of_iso (pullbackId Y).symm
   apply (Scheme.Modules.pullback (𝟙 Y)).map_injective
   have h1 := pullbackComp_inv_app_pullbackUnitIso (𝟙 Y) (𝟙 Y)
   have h1' := congrArg (fun t => (pullbackComp (𝟙 Y) (𝟙 Y)).hom.app _ ≫ t) h1
@@ -568,8 +550,7 @@ theorem normalised_id (h : rig ≫ 𝟙 X = 𝟙 B ≫ rig) :
     Normalised rig 𝓠 α₀ (𝟙 X) (𝟙 B) h ((pullbackId X).app 𝓠).symm := by
   unfold Normalised
   ext : 1
-  simp only [τ, triv, Iso.trans_hom, Iso.symm_hom, Functor.mapIso_hom, Functor.mapIso_inv, Iso.app_hom, Iso.app_inv,
-    Category.assoc]
+  simp only [τ, triv, Iso.trans_hom, Iso.symm_hom, Functor.mapIso_hom, Iso.app_hom, Iso.app_inv]
   erw [pullbackCongr_hom_app_eq h 𝓠]
   erw [map_comp_pullbackUnitIso_id α₀.hom]
   erw [pullbackComp_id_inv_app_comp_assoc rig 𝓠]
@@ -633,10 +614,10 @@ theorem rig_eq_comp_sliceAt_zero :
     rig f L hc = jA f ≫ (sliceAt f (RelativeGroupLaw.AlgPoints.toPoint (0 : L.AlgPoints hc k)) ≫ (pullbackSymmetry f f).hom) := by
   apply pullback.hom_ext
   · simp only [rig, rigSection, jA, sliceAt, Category.assoc, pullbackSymmetry_hom_comp_fst, pullback.lift_fst,
-      pullback.lift_snd, pullback.lift_fst_assoc, pullback.lift_snd_assoc]
+      pullback.lift_snd, pullback.lift_snd_assoc]
     rfl
   · simp only [rig, rigSection, jA, sliceAt, Category.assoc, pullbackSymmetry_hom_comp_snd, pullback.lift_fst,
-      pullback.lift_snd, pullback.lift_fst_assoc, pullback.lift_snd_assoc]
+      pullback.lift_snd]
 
 noncomputable def α₀Of (𝓠 : (pullback f f).Modules)
     (ι₀ : (Scheme.Modules.pullback (sliceAt f (RelativeGroupLaw.AlgPoints.toPoint (0 : L.AlgPoints hc k)))).obj
@@ -834,20 +815,20 @@ theorem solution
   have hunit : IsUnit (ℓ : k) := isUnit_iff_ne_zero.2 hℓ
   obtain ⟨hfin, hflat⟩ :=
     GoodReductionJacobian.RelativeGroupLaw.isFinite_and_flat_schemeNsmul_of_isUnit L hA (fun t x y => hc t x y) ℓ hunit
-  haveI := hfin
-  haveI := hflat
-  haveI : Smooth f := hA.smooth
+  have := hfin
+  have := hflat
+  have : Smooth f := hA.smooth
   let s₀ : ↥(Spec (CommRingCat.of k)) := IsLocalRing.closedPoint k
   have exists_place_above₆ : f.base ⁻¹' {s₀} = Set.univ := by
     refine Set.eq_univ_of_forall fun a => ?_
     show f.base a = s₀
     exact Subsingleton.elim _ _
-  haveI : PreconnectedSpace ↥A := ⟨by rw [← exists_place_above₆]; exact (hA.connectedFibres s₀).isPreconnected⟩
-  haveI : Nonempty ↥A := by
+  have : PreconnectedSpace ↥A := ⟨by rw [← exists_place_above₆]; exact (hA.connectedFibres s₀).isPreconnected⟩
+  have : Nonempty ↥A := by
     obtain ⟨a, -⟩ := (hA.connectedFibres s₀).nonempty
     exact ⟨a⟩
-  haveI : IsIntegral A := AlgebraicGeometry.isIntegral_of_smooth_of_preconnectedSpace f
-  haveI : Surjective (L.schemeNsmul ℓ) :=
+  have : IsIntegral A := AlgebraicGeometry.isIntegral_of_smooth_of_preconnectedSpace f
+  have : Surjective (L.schemeNsmul ℓ) :=
     GoodReductionJacobian.RelativeGroupLaw.surjective_schemeNsmul_of_flat_of_field L hc ℓ
 
   set q : pullback f f ⟶ pullback f f := pullback.lift (pullback.fst f f) (pullback.snd f f ≫ L.schemeNsmul ℓ)
@@ -858,20 +839,20 @@ theorem solution
     refine IsPullback.of_right ?_ hq_snd (IsPullback.of_hasPullback f f)
     rw [hq_fst, RelativeGroupLaw.schemeNsmul_over]
     exact IsPullback.of_hasPullback f f
-  haveI : IsFinite q := MorphismProperty.of_isPullback sq.flip hfin
-  haveI : Flat q := MorphismProperty.of_isPullback sq.flip hflat
-  haveI : Surjective q := MorphismProperty.of_isPullback sq.flip inferInstance
+  have : IsFinite q := MorphismProperty.of_isPullback sq.flip hfin
+  have : Flat q := MorphismProperty.of_isPullback sq.flip hflat
+  have : Surjective q := MorphismProperty.of_isPullback sq.flip inferInstance
 
   let Hn : AddSubgroup (L.AlgPoints hc k) :=
     { carrier := {P | ℓ • P = 0}
       add_mem' := by
         intro a b ha hb
-        simp only [Set.mem_setOf_eq] at ha hb ⊢
+        simp only [Set.mem_ofPred_eq] at ha hb ⊢
         rw [smul_add, ha, hb, add_zero]
       zero_mem' := by simp
       neg_mem' := by
         intro a ha
-        simp only [Set.mem_setOf_eq] at ha ⊢
+        simp only [Set.mem_ofPred_eq] at ha ⊢
         rw [smul_neg, ha, neg_zero] }
   let σ : ↥Hn → (pullback f f ⟶ pullback f f) := fun P =>
     pullback.lift (pullback.fst f f) (pullback.snd f f ≫ translation f L (RelativeGroupLaw.AlgPoints.toPoint (P : L.AlgPoints hc k)))
@@ -1050,7 +1031,7 @@ theorem solution
   have hzf : z ≫ f = t := z₀.2
   have ht : t = 𝟙 _ := specMap_algebraMap_self
   have htc : ∀ {X : Scheme.{0}} (g : X ⟶ Spec (CommRingCat.of k)), g ≫ t = g := fun g => by rw [ht, Category.comp_id]
-  haveI : IsIso t := by rw [ht]; infer_instance
+  have : IsIso t := by rw [ht]; infer_instance
   let π : pullback f f ⟶ pullback f f := pullback.lift (pullback.fst f f) (pullback.snd f f ≫ L.schemeNsmul ℓ)
     (by rw [Category.assoc, RelativeGroupLaw.schemeNsmul_over]; exact pullback.condition)
   let σ₀ : pullback f t ⟶ pullback f f := sliceAt f z₀

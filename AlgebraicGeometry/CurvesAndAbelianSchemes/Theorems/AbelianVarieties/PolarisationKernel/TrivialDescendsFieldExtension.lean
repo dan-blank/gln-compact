@@ -1,10 +1,6 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawTranslation
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationRosati
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackMonoidalBasic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.PullbackDualMonoidal
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import Mathlib
 section
 namespace FermatProofs.S_AlgebraicGeometry_Polarisation_kernelTrivial_of_kernelTrivial_pullback_of_isPullback_of_field
 
@@ -90,14 +86,14 @@ theorem solution
   intro R _ t x hloc
 
   obtain ⟨φ₀, hφ₀⟩ := Spec.map_surjective t
-  letI : Algebra k R := φ₀.hom.toAlgebra
+  let : Algebra k R := φ₀.hom.toAlgebra
 
   obtain ⟨π, hπ⟩ : ∃ π : Spec (CommRingCat.of (R ⊗[k] k')) ⟶ Spec (CommRingCat.of R),
       π = Spec.map (CommRingCat.ofHom (algebraMap R (R ⊗[k] k'))) := ⟨_, rfl⟩
   obtain ⟨t', ht'⟩ : ∃ t' : Spec (CommRingCat.of (R ⊗[k] k')) ⟶ Spec (CommRingCat.of k'),
       t' = Spec.map (CommRingCat.ofHom
         (Algebra.TensorProduct.includeRight (R := k) (A := R) (B := k')).toRingHom) := ⟨_, rfl⟩
-  haveI : Epi π := hπ ▸ epi_SpecMap_baseChange k k' R
+  have : Epi π := hπ ▸ epi_SpecMap_baseChange k k' R
   have hsq : π ≫ t = t' ≫ Spec.map (CommRingCat.ofHom (algebraMap k k')) := by
     rw [hπ, ht', ← hφ₀, ← Spec.map_comp, ← Spec.map_comp]
     congr 1
@@ -167,8 +163,8 @@ theorem solution
 
   have hxe' : x' = L'.one t' := h (R ⊗[k] k') t' x' h2
   have hone : (L'.one t').1 ≫ g = (L.one (t' ≫ Spec.map (CommRingCat.ofHom (algebraMap k k')))).1 := by
-    letI := L'.pointGroup t'
-    letI := L.pointGroup (t' ≫ Spec.map (CommRingCat.ofHom (algebraMap k k')))
+    let := L'.pointGroup t'
+    let := L.pointGroup (t' ≫ Spec.map (CommRingCat.ofHom (algebraMap k k')))
     let F : SchemeHomOver t' f' →* SchemeHomOver (t' ≫ Spec.map (CommRingCat.ofHom (algebraMap k k'))) f :=
       MonoidHom.mk' (fun P => ⟨P.1 ≫ g, by rw [Category.assoc, hg.w, ← Category.assoc, P.2]⟩)
         (fun a b => Subtype.ext (hg_mul t' a b))

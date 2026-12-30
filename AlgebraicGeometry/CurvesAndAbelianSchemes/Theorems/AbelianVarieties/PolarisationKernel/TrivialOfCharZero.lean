@@ -1,11 +1,5 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IntegralReduced.ReducedOfSmooth
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisedAbelianScheme
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationRosati
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationPicZero
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PolarisationKernel.MemIffMumfordSliceTrivial
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.LocallyIsomorphicOnBase.IffIsoOverField
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.RelativeGroupLaw.JacobianSmoothOfCharZero
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.MumfordBundle.JacobianKernelSubgroupScheme
 section
@@ -124,10 +118,10 @@ theorem solution
   obtain ⟨K, ι, hι, LK, -, hrep⟩ :=
     GoodReductionJacobian.AbelianSchemePropertyBundle.exists_isClosedImmersion_relativeGroupLaw_forall_iff_locIsoOnBase_sliceAt_mumfordBundle_of_isAlgClosed
       k f hA L hc 𝓛 h𝓛
-  haveI := hι
-  haveI : IsProper f := hA.proper
-  haveI : LocallyOfFiniteType (ι ≫ f) := inferInstance
-  haveI : Smooth (ι ≫ f) := GoodReductionJacobian.RelativeGroupLaw.smooth_of_charZero k (ι ≫ f) LK
+  have := hι
+  have : IsProper f := hA.proper
+  have : LocallyOfFiniteType (ι ≫ f) := inferInstance
+  have : Smooth (ι ≫ f) := GoodReductionJacobian.RelativeGroupLaw.smooth_of_charZero k (ι ≫ f) LK
 
   have hlink : ∀ x : SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) f,
       (∃ κ : Spec (CommRingCat.of k) ⟶ K, κ ≫ ι = x.1) ↔ x ∈ kernelPts f L 𝓛 := by
@@ -143,7 +137,7 @@ theorem solution
       (hlink _).mp ⟨s', rfl⟩
     have h1 : s' ≫ ι = s₀ ≫ ι := by rw [hs₀]; exact congrArg Subtype.val (hK _ hmem)
     exact (cancel_mono ι).mp h1
-  haveI : IsIso (ι ≫ f) := AlgebraicGeometry.isIso_of_smooth_of_subsingleton_of_isAlgClosed k (ι ≫ f) s₀ hs₀f huniq
+  have : IsIso (ι ≫ f) := AlgebraicGeometry.isIso_of_smooth_of_subsingleton_of_isAlgClosed k (ι ≫ f) s₀ hs₀f huniq
 
   intro R _ t x hx
   obtain ⟨κ, hκ⟩ := (hrep R t x).mpr hx

@@ -1,8 +1,5 @@
-import Mathlib
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisedAbelianScheme
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.FibreSections.BaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CoherentCohomology.TwoTermComplex
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_geomFibreH0Finrank_comp_eq
 attribute [-instance] AlgebraicGeometry.OModulePresheaf.isScalarTower AlgebraicGeometry.Scheme.OrderedAffineCover.instLinearOrder AlgebraicGeometry.OModulePresheaf.module AlgebraicGeometry.Scheme.OrderedAffineCover.instFintype AlgebraicGeometry.Scheme.OrderedAffineCover.instFintypeIdx AlgebraicGeometry.OModulePresheaf.addCommGroup AlgebraicGeometry.Scheme.OrderedAffineCover.instDecidableEqIdx AlgebraicGeometry.OModulePresheaf.moduleSections AlgebraicGeometry.OModulePresheaf.instSubsingletonObjZero AlgebraicGeometry.OModulePresheaf.Leray.relAltC_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltCechDifferential_modΓ AlgebraicGeometry.OModulePresheaf.Leray.relAltC_modΓ AlgebraicGeometry.OModulePresheaf.Leray.biC_abGrp AlgebraicGeometry.OModulePresheaf.Leray.relAltH_modΓ AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltCechDifferential_smul AlgebraicGeometry.OModulePresheaf.Leray.relAltH_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.relAltH_smul AlgebraicGeometry.OModulePresheaf.Leray.biC_module AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instDecidableEqIdx AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintype AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instLinearOrder AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintypeIdx DoubleComplex.instModuleE₂I DoubleComplex.Bounded.modR DoubleComplex.instModuleE₂II DoubleComplex.instAddCommGroupE₂II DoubleComplex.Bounded.abGrp DoubleComplex.instAddCommGroupE₂I ProjSpaceCech.GradedModule.H.module ProjSpaceCech.GradedModule.H.addCommGroup ProjSpaceCech.GradedModule.sec.instAdd ProjSpaceCech.GradedModule.sec.instNeg ProjSpaceCech.GradedModule.addCommGroup₂ ProjSpaceCech.GradedModule.Frac.setoid ProjSpaceCech.GradedModule.modR ProjSpaceCech.GradedModule.sec.instModule ProjSpaceCech.GradedModule.sec.instAddCommGroup ProjSpaceCech.GradedModule.sec.instZero ProjSpaceCech.GradedModule.Presentation.fJ ProjSpaceCech.GradedModule.sec.instSMul
@@ -49,13 +46,13 @@ theorem geomFibreH0Finrank_field {k : Type u} [Field k] {X : Scheme.{u}}
     (N : X.Modules) (hN : Scheme.Modules.IsInvertible N) (K : Type u) [Field K] (j : k →+* K) :
     Scheme.Modules.geomFibreH0Finrank g N K j =
       Scheme.Modules.geomFibreH0Finrank g N k (RingHom.id k) := by
-  letI : Algebra k K := j.toAlgebra
+  let : Algebra k K := j.toAlgebra
   obtain ⟨G, ε₀, ε, -⟩ :=
     Scheme.Modules.exists_twoTermComplex_sectionsEquiv_forall_baseChange g N hN.exists_trivialization
-  letI instK := Scheme.TwoAffineOpenCover.moduleSectionsOfHom
+  let instK := Scheme.TwoAffineOpenCover.moduleSectionsOfHom
     (pullback.snd g (Scheme.TwoAffineOpenCover.specMap k K))
     ((Scheme.Modules.pullback (pullback.fst g (Scheme.TwoAffineOpenCover.specMap k K))).obj N) ⊤
-  letI instk := Scheme.TwoAffineOpenCover.moduleSectionsOfHom
+  let instk := Scheme.TwoAffineOpenCover.moduleSectionsOfHom
     (pullback.snd g (Scheme.TwoAffineOpenCover.specMap k k))
     ((Scheme.Modules.pullback (pullback.fst g (Scheme.TwoAffineOpenCover.specMap k k))).obj N) ⊤
   have eK : Γ((Scheme.Modules.pullback (pullback.fst g (Scheme.TwoAffineOpenCover.specMap k K))).obj N, ⊤)

@@ -1,6 +1,4 @@
-import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.CommutativeRings.FiniteEquivalenceRelationQuotient
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_exists_affine_quotient_of_finiteLocallyFree_equivalenceRelation
 
@@ -45,7 +43,7 @@ theorem range_sup_range_eq_top {X R : Scheme.{u}} [IsAffine X] [IsAffine R] (s t
   have hnat : ∀ f : R ⟶ X, R.isoSpec.inv ≫ f = Spec.map f.appTop ≫ X.isoSpec.inv := fun f => by
     rw [Iso.inv_comp_eq, ← Category.assoc, Iso.eq_comp_inv]
     exact (Scheme.isoSpec_hom_naturality f).symm
-  haveI : Epi incl := by
+  have : Epi incl := by
     constructor
     intro T φ ψ h
     have key : Spec.map φ ≫ R.isoSpec.inv = Spec.map ψ ≫ R.isoSpec.inv := by
@@ -119,7 +117,7 @@ theorem main {X R : Scheme.{u}} [IsAffine X] (s t : R ⟶ X)
     ∃ (Y : Scheme.{u}) (_ : IsAffine Y) (p : X ⟶ Y) (w : s ≫ p = t ≫ p),
       IsFinite p ∧ Flat p ∧ LocallyOfFinitePresentation p ∧ Surjective p ∧
       IsPullback s t p p ∧ Nonempty (IsColimit (Cofork.ofπ p w)) := by
-  haveI : IsAffine R := isAffine_of_isAffineHom s
+  have : IsAffine R := isAffine_of_isAffineHom s
 
   set A : Type u := Γ(X, ⊤) with hA
   set B : Type u := Γ(R, ⊤) with hB
@@ -151,18 +149,18 @@ theorem main {X R : Scheme.{u}} [IsAffine X] (s t : R ⟶ X)
 
   have hι_fin : RingHom.Finite ι.hom := RingHom.finite_algebraMap.mpr hfin
   have hι_ff : ι.hom.FaithfullyFlat := RingHom.faithfullyFlat_algebraMap_iff.mpr hff
-  haveI : Module.FinitePresentation C A := Module.finitePresentation_of_projective C A
+  have : Module.FinitePresentation C A := Module.finitePresentation_of_projective C A
   have hι_fp : RingHom.FinitePresentation ι.hom :=
     RingHom.finitePresentation_algebraMap.mpr inferInstance
-  haveI : IsFinite (Spec.map ι) := (IsFinite.SpecMap_iff ι).mpr hι_fin
-  haveI : Flat (Spec.map ι) := ((flat_and_surjective_SpecMap_iff ι).mpr hι_ff).1
-  haveI : Surjective (Spec.map ι) := ((flat_and_surjective_SpecMap_iff ι).mpr hι_ff).2
-  haveI : LocallyOfFinitePresentation (Spec.map ι) :=
+  have : IsFinite (Spec.map ι) := (IsFinite.SpecMap_iff ι).mpr hι_fin
+  have : Flat (Spec.map ι) := ((flat_and_surjective_SpecMap_iff ι).mpr hι_ff).1
+  have : Surjective (Spec.map ι) := ((flat_and_surjective_SpecMap_iff ι).mpr hι_ff).2
+  have : LocallyOfFinitePresentation (Spec.map ι) :=
     (HasRingHomProperty.Spec_iff (P := @LocallyOfFinitePresentation)).mpr hι_fp
-  haveI : IsFinite p := inferInstance
-  haveI : Flat p := inferInstance
-  haveI : Surjective p := inferInstance
-  haveI : LocallyOfFinitePresentation p := inferInstance
+  have : IsFinite p := inferInstance
+  have : Flat p := inferInstance
+  have : Surjective p := inferInstance
+  have : LocallyOfFinitePresentation p := inferInstance
 
   have hpb : IsPullback (Spec.map s.appTop) (Spec.map t.appTop) (Spec.map ι) (Spec.map ι) :=
     isPullback_SpecMap_of_isPushout ι ι s.appTop t.appTop hpo
