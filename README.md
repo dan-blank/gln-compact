@@ -12,73 +12,84 @@ Parts of this repository correspond to earlier published work, among it Anthropi
 
 ## Progress
 
-| Folder | Code lines before | now (percentage) | Theorems before | now (percentage) | Compiled | Steps done |
-|:--|--:|--:|--:|--:|:--|:--|
-| **all** | 16,369,609 | 16,361,629 (-0.05%) | 1,199,619 | 1,199,619 |  |  |
-| AbcConjecture | 615,215 | 615,215 | 45,644 | 45,644 |  |  |
-| AbelianVarieties | 355,115 | 354,702 (-0.1%) | 25,262 | 25,262 |  |  |
-| &nbsp;&nbsp;└ IsogenyEstimate | 43,350 | 42,937 (-1.0%) | 2,469 | 2,469 | 4.34.1 | clear fixes |
-| &nbsp;&nbsp;└ the rest | 311,765 | 311,765 | 22,793 | 22,793 |  |  |
-| AlgebraicGeometry | 880,912 | 873,309 (-0.9%) | 49,292 | 49,292 |  |  |
-| &nbsp;&nbsp;└ CurvesAndAbelianSchemes | 736,644 | 729,041 (-1.0%) | 41,493 | 41,493 | 4.34.1 | clear fixes |
-| &nbsp;&nbsp;└ the rest | 144,268 | 144,268 | 7,799 | 7,799 |  |  |
-| AnabelianGeometry | 3,822,743 | 3,822,822 (+0.002%) | 207,082 | 207,082 |  |  |
-| &nbsp;&nbsp;└ HilbertianFields | 6,364 | 6,443 (+1.2%) | 430 | 430 | 4.34.1 | clear fixes, `simp only` |
-| &nbsp;&nbsp;└ the rest | 3,816,379 | 3,816,379 | 206,652 | 206,652 |  |  |
-| ArtinConjecture | 2,528,959 | 2,528,959 | 185,133 | 185,133 |  |  |
-| AutomorphicForms | 598,537 | 598,537 | 46,149 | 46,149 |  |  |
-| ForMathlib | 88,863 | 88,863 | 9,424 | 9,424 |  |  |
-| &nbsp;&nbsp;└ Compatibility | 3,461 | 3,461 | 1,409 | 1,409 |  | clear fixes (in part) |
-| &nbsp;&nbsp;└ the rest | 85,402 | 85,402 | 8,015 | 8,015 |  |  |
-| Functoriality | 2,455,518 | 2,455,518 | 173,567 | 173,567 |  |  |
-| GaussianModel | 2,914,985 | 2,914,942 (-0.001%) | 305,730 | 305,730 |  | clear fixes (in part) |
-| Motives | 154,375 | 154,375 | 12,631 | 12,631 |  |  |
-| PCurvature | 60,797 | 60,797 | 5,987 | 5,987 |  |  |
-| PadicHodgeTheory | 31,398 | 31,398 | 2,499 | 2,499 |  |  |
-| Reciprocity | 1,509,894 | 1,509,894 | 109,144 | 109,144 |  |  |
-| Results | 167,509 | 167,509 | 12,750 | 12,750 |  |  |
-| ZilberPink | 158,620 | 158,620 | 8,877 | 8,877 |  |  |
-| Challenge.lean | 26,169 | 26,169 | 448 | 448 |  |  |
+So far 7,980 code lines fewer $`\color{green}{\text{(−0.05\%)}}`$ than in the original, and the same number of theorems. Worked on: 5 of 15 folders.
 
-Code lines: lines with more on them than spaces and comments. Left out: comment lines (7, in the original 1) and blank lines (1,832,537, in the original 1,832,537). Theorems: declarations that start with `theorem` or `lemma`, private ones too; no `example`.
-
-Compiled: the version of Lean with which all files of the folder compile after the changes. Empty: not recorded for the folder as a whole; steps there are marked "in part".
-
-Steps: clear fixes (deprecated names, unused `simp` arguments, tactics without effect, imports not needed, and the like); `simp only` (`simp` calls name the lemmas they use).
+| Folder | Code lines<br>before | <br>now (%) | Theorems<br>before | <br>now (%) |
+|:--|--:|--:|--:|--:|
+| **All** | 16,369,609 | 16,361,629 $`\color{green}{\text{(−0.05\%)}}`$ | 1,199,619 | 1,199,619 |
+| [AbelianVarieties](https://github.com/dan-blank/gln-compact/tree/main/AbelianVarieties) | 355,115 | 354,702 $`\color{green}{\text{(−0.1\%)}}`$ | 25,262 | same |
+| &nbsp;&nbsp;└&nbsp;[IsogenyEstimate](https://github.com/dan-blank/gln-compact/tree/main/AbelianVarieties/IsogenyEstimate)&nbsp;✓ | 43,350 | 42,937 $`\color{green}{\text{(−1.0\%)}}`$ | 2,469 | same |
+| &nbsp;&nbsp;└&nbsp;the&nbsp;rest | 311,765 | same | 22,793 | same |
+| [AlgebraicGeometry](https://github.com/dan-blank/gln-compact/tree/main/AlgebraicGeometry) | 880,912 | 873,309 $`\color{green}{\text{(−0.9\%)}}`$ | 49,292 | same |
+| &nbsp;&nbsp;└&nbsp;[CurvesAndAbelianSchemes](https://github.com/dan-blank/gln-compact/tree/main/AlgebraicGeometry/CurvesAndAbelianSchemes)&nbsp;✓ | 736,644 | 729,041 $`\color{green}{\text{(−1.0\%)}}`$ | 41,493 | same |
+| &nbsp;&nbsp;└&nbsp;the&nbsp;rest | 144,268 | same | 7,799 | same |
+| [AnabelianGeometry](https://github.com/dan-blank/gln-compact/tree/main/AnabelianGeometry) | 3,822,743 | 3,822,822 $`\color{orange}{\text{(+0.002\%)}}`$ | 207,082 | same |
+| &nbsp;&nbsp;└&nbsp;[HilbertianFields](https://github.com/dan-blank/gln-compact/tree/main/AnabelianGeometry/HilbertianFields)&nbsp;✓ | 6,364 | 6,443 $`\color{orange}{\text{(+1.2\%)}}`$ | 430 | same |
+| &nbsp;&nbsp;└&nbsp;the&nbsp;rest | 3,816,379 | same | 206,652 | same |
+| [ForMathlib](https://github.com/dan-blank/gln-compact/tree/main/ForMathlib) | 88,863 | same | 9,424 | same |
+| &nbsp;&nbsp;└&nbsp;[Compatibility](https://github.com/dan-blank/gln-compact/tree/main/ForMathlib/Compatibility) | 3,461 | same | 1,409 | same |
+| &nbsp;&nbsp;└&nbsp;the&nbsp;rest | 85,402 | same | 8,015 | same |
+| [GaussianModel](https://github.com/dan-blank/gln-compact/tree/main/GaussianModel) | 2,914,985 | 2,914,942 $`\color{green}{\text{(−0.001\%)}}`$ | 305,730 | same |
+| all others, unchanged | 8,306,991 | same | 602,829 | same |
 
 <details>
-<summary>History of each block</summary>
+<summary>The others, unchanged: 10 folders and Challenge.lean</summary>
+
+| Folder | Code lines | Theorems |
+|:--|--:|--:|
+| [AbcConjecture](https://github.com/dan-blank/gln-compact/tree/main/AbcConjecture) | 615,215 | 45,644 |
+| [ArtinConjecture](https://github.com/dan-blank/gln-compact/tree/main/ArtinConjecture) | 2,528,959 | 185,133 |
+| [AutomorphicForms](https://github.com/dan-blank/gln-compact/tree/main/AutomorphicForms) | 598,537 | 46,149 |
+| [Functoriality](https://github.com/dan-blank/gln-compact/tree/main/Functoriality) | 2,455,518 | 173,567 |
+| [Motives](https://github.com/dan-blank/gln-compact/tree/main/Motives) | 154,375 | 12,631 |
+| [PCurvature](https://github.com/dan-blank/gln-compact/tree/main/PCurvature) | 60,797 | 5,987 |
+| [PadicHodgeTheory](https://github.com/dan-blank/gln-compact/tree/main/PadicHodgeTheory) | 31,398 | 2,499 |
+| [Reciprocity](https://github.com/dan-blank/gln-compact/tree/main/Reciprocity) | 1,509,894 | 109,144 |
+| [Results](https://github.com/dan-blank/gln-compact/tree/main/Results) | 167,509 | 12,750 |
+| [ZilberPink](https://github.com/dan-blank/gln-compact/tree/main/ZilberPink) | 158,620 | 8,877 |
+| Challenge.lean | 26,169 | 448 |
+
+</details>
+
+Code lines: without blank lines (1,832,537) and comment lines (7, in the original 1). Theorems: `theorem` and `lemma`, private ones too.
+
+✓: after the changes all files of the folder compile with Lean 4.34.1. Without it: no compile of the whole folder is on record.
+
+<details>
+<summary>History, folder by folder</summary>
+
+Steps: clear fixes (deprecated names, unused `simp` arguments, tactics without effect, imports not needed, and the like); `simp only` (`simp` calls name the lemmas they use).
 
 **[AbelianVarieties/IsogenyEstimate](https://github.com/dan-blank/gln-compact/commits/main/AbelianVarieties/IsogenyEstimate)**
 
 | Date | Step | Code lines | Theorems |
 |:--|:--|:--|:--|
-| 2026-12-30 | clear fixes, 865 edits | 43,350 → 42,937 (-1.0%) | 2,469 → 2,469 |
+| 2026-12-30 | clear fixes, 865 edits | 43,350 → 42,937 $`\color{green}{\text{(−1.0\%)}}`$ | 2,469 |
 
 **[AlgebraicGeometry/CurvesAndAbelianSchemes](https://github.com/dan-blank/gln-compact/commits/main/AlgebraicGeometry/CurvesAndAbelianSchemes)**
 
 | Date | Step | Code lines | Theorems |
 |:--|:--|:--|:--|
-| 2026-12-30 | clear fixes, 25,627 edits | 736,644 → 729,041 (-1.0%) | 41,493 → 41,493 |
+| 2026-12-30 | clear fixes, 25,627 edits | 736,644 → 729,041 $`\color{green}{\text{(−1.0\%)}}`$ | 41,493 |
 
 **[AnabelianGeometry/HilbertianFields](https://github.com/dan-blank/gln-compact/commits/main/AnabelianGeometry/HilbertianFields)**
 
 | Date | Step | Code lines | Theorems |
 |:--|:--|:--|:--|
-| 2026-12-30 | clear fixes, 35 edits | 6,364 → 6,360 (-0.1%) | 430 → 430 |
-| 2026-12-30 | `simp only`, 176 calls | 6,360 → 6,443 (+1.3%) | 430 → 430 |
+| 2026-12-30 | clear fixes, 35 edits | 6,364 → 6,360 $`\color{green}{\text{(−0.1\%)}}`$ | 430 |
+| 2026-12-30 | `simp only`, 176 calls | 6,360 → 6,443 $`\color{orange}{\text{(+1.3\%)}}`$ | 430 |
 
 **[ForMathlib/Compatibility](https://github.com/dan-blank/gln-compact/commits/main/ForMathlib/Compatibility)**
 
 | Date | Step | Code lines | Theorems |
 |:--|:--|:--|:--|
-| 2026-12-30 | clear fixes, 295 edits | 3,461 → 3,461 | 1,409 → 1,409 |
+| 2026-12-30 | clear fixes, 295 edits | 3,461 | 1,409 |
 
 **[GaussianModel](https://github.com/dan-blank/gln-compact/commits/main/GaussianModel)**
 
 | Date | Step | Code lines | Theorems |
 |:--|:--|:--|:--|
-| 2026-12-30 | clear fixes, 43 edits | 2,914,985 → 2,914,942 (-0.001%) | 305,730 → 305,730 |
+| 2026-12-30 | clear fixes, 43 edits | 2,914,985 → 2,914,942 $`\color{green}{\text{(−0.001\%)}}`$ | 305,730 |
 
 The `simp only` steps make the text longer on purpose, by 83 lines so far: a call that names its lemmas is more stable when a library changes, and shows what the step rests on.
 
