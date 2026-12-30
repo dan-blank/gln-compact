@@ -23,10 +23,6 @@ abbrev gp : Submodule ℝ (CoordVector D.n ℝ) := Submodule.span ℝ D.X
 variable (D) in
 def CentralisesDomain (v : CoordVector D.n ℝ) : Prop := ∀ y ∈ D.X, ad D.L ℝ y *ᵥ v = 0
 theorem y0X : D.y₀ ∈ D.X := mem_connectedComponentIn D.mem
-theorem keep {g g' : SquareMatrix₁₁ D.n ℝ} (a : PreservesBracket₂ D.L g) (i : g * g' = 1) (h : u ∈ D.X) (k : g *ᵥ u ∈ D.X) (hv : v ∈ D.X) : g *ᵥ v ∈ D.X :=
-  (c_dom k).le ((isPreconnected_connectedComponentIn.image (g *ᵥ ·)
-    (continuous_const.matrix_mulVec continuous_id).continuousOn).subset_connectedComponentIn ⟨u, h, rfl⟩
-      (by rintro _ ⟨w, m, rfl⟩; exact a.pts i (c_pts m)) ⟨v, hv, rfl⟩)
 theorem ideal (Z : CoordVector D.n ℝ) (h : v ∈ gp D) : ad D.L ℝ Z *ᵥ v ∈ gp D :=
   (Submodule.span_le (p := (gp D).comap (ad D.L ℝ Z).mulVecLin)).2 (fun y hy =>
     (Subspace.forall_mem_dualAnnihilator_apply_eq_zero_iff (gp D) _).1 fun l hl => (dx _ y l).unique
@@ -45,19 +41,6 @@ theorem CentralisesDomain.zero (h : CentralisesDomain D v) (k : v ⬝ᵥ killing
 theorem dis (h : CentralisesDomain D v) (k : v ∈ gp D) : v = 0 := h.zero (by
   rw [killingMatrix_eq_trace_ad_mul_ad, show ad D.L ℝ v * ad D.L ℝ v = 0 from mulVec_injective (funext fun z => by
     rw [← mulVec_mulVec, h.gp (ideal' z k), zero_mulVec]), trace_zero])
-theorem ex (D : LieLatticeDatum) : ∃ e, IsSpanProjector D e := by
-  have o : ∀ w ∈ (toBilin' (killingFormMatrix D.L ℝ)).orthogonal (gp D), CentralisesDomain D w := fun w h y hy =>
-    eq_zero_of_mulVec_eq_zero (killingMatrix_det_ne_zero D.mem) (dotProduct_eq_zero_iff.1 fun z => by
-      rw [dotProduct_comm, ← neg_eq_zero, ← killingForm_invariant, ← toBilin'_apply']
-      exact h _ (ideal' z (Submodule.subset_span hy)))
-  have c := (LinearMap.BilinForm.isCompl_orthogonal_iff_disjoint (B := toBilin' (killingFormMatrix D.L ℝ)) (W := gp D) fun a b h => by
-    rwa [toBilin'_apply', killingMatrix_dotProduct_comm, ← toBilin'_apply']).2 (Submodule.disjoint_def.2 fun v a b => dis (o v b) a)
-  refine ⟨LinearMap.toMatrix' (LinearMap.ofIsCompl c (gp D).subtype 0), fun y hy => (LinearMap.toMatrix'_mulVec _ _).trans
-    (LinearMap.ofIsCompl_apply_left c ⟨y, Submodule.subset_span hy⟩), fun v => ?_⟩
-  obtain ⟨a, p, b, q, rfl⟩ := Submodule.mem_sup.1 (c.codisjoint.eq_top.ge (Submodule.mem_top (x := v)))
-  rw [LinearMap.toMatrix'_mulVec, map_add, LinearMap.ofIsCompl_apply_left c ⟨a, p⟩, LinearMap.ofIsCompl_apply_right c ⟨b, q⟩]
-  simpa using ⟨p, o b q⟩
-
 section
 variable {R : Type} [Field R] [CharZero R] {S T : SquareMatrix₁₁ D.n R}
 variable (D) in
@@ -98,47 +81,6 @@ theorem comm {T : SquareMatrix₁₁ D.n ℝ} (a : ∀ u ∈ gp D, T *ᵥ u ∈ 
 theorem ce : IsInCentroid D e := fun Z => comm h (fun _ => ideal Z) fun _ k => k.br Z
 theorem sq : e * e = e := mulVec_injective (funext fun v => (mulVec_mulVec v e e).symm.trans
   (val h (h.2 v).1 fun y _ => by rw [sub_self, mulVec_zero]))
-theorem alg (nr' : AlgebraicOfEventuallyFixed) (i j : Fin D.n) : IsAlgebraic ℚ (e i j) := by
-  have t : Tendsto (fun σ : ℂ ≃+* ℂ => e.map (σ.toRingHom.comp ofRealHom)) nr (𝓝 (e.map ofRealHom)) :=
-    tendsto_pi_nhds.2 fun p => tendsto_pi_nhds.2 fun q => tendsto_inf_right (tendsto_iInf' (e p q : ℂ) tendsto_comap)
-  refine (isAlgebraic_algebraMap_iff (algebraMap ℝ ℂ).injective).1 (nr' _ (((((continuous_const (y := 1)).sub
-    ((continuous_id.sub (continuous_const (y := e.map ofRealHom))).pow 2)).matrix_det.tendsto _).comp t).eventually_ne
-      (show _ ≠ (0 : ℂ) by simp) |>.mono fun σ d => ?_))
-  have s : ∀ φ : ℝ →+* ℂ, e.map φ * e.map φ = e.map φ := fun φ => by rw [← Matrix.map_mul, sq h]
-  have c := ((ce h).map (σ.toRingHom.comp ofRealHom)).comm ((ce h).map ofRealHom)
-  have hA := s (σ.toRingHom.comp ofRealHom)
-  have hE := s ofRealHom
-  refine congrFun (congrFun (sub_eq_zero.1 (((isUnit_iff_isUnit_det _).2 (Ne.isUnit d)).mul_right_eq_zero.1
-    (show (1 - (e.map (σ.toRingHom.comp ofRealHom) - e.map ofRealHom) ^ 2) *
-      (e.map (σ.toRingHom.comp ofRealHom) - e.map ofRealHom) = 0 from ?_))) i) j
-  generalize e.map (σ.toRingHom.comp ofRealHom) = A at c hA ⊢
-  generalize e.map ofRealHom = E at c hE ⊢
-  linear_combination (norm := noncomm_ring) c - hA * A - hA + hA * E + hA * E - A * c - A * hE + E * hA - hE * A - hE * A -
-    E * c + hE * E + hE
-theorem ra {g : SquareMatrix₁₁ D.n ℝ} (a : Analysis₂.IsRealDomainAutomorphism D g) : g * e = e * g := by
-  have i := mul_nonsing_inv g a.1.1
-  refine comm h (fun u k => (Submodule.span_le (p := (gp D).comap g.mulVecLin)).2
-    (fun y hy => Submodule.subset_span (a.2 y hy)) k) fun v k y hy => ?_
-  have := PreservesBracket₂.br a.1.2 (g⁻¹ *ᵥ y) v
-  rwa [k _ (keep (PreservesBracket₂.inv a.1.2 i) (mul_eq_one_comm.1 i) (a.2 _ hy) (by
-    rwa [mulVec_mulVec, mul_eq_one_comm.1 i, one_mulVec]) hy), mulVec_zero, mulVec_mulVec y, i, one_mulVec, eq_comm] at this
-theorem tight {U : RationalSubspace₃ D.n} (t : D.Tight U D.y₀) {x : CoordVector D.n ℚ} (m : x ∈ U) (z : e *ᵥ cq x = 0) : x = 0 := by
-  have k : ∀ c, killingFormMatrix D.L ℝ *ᵥ cq c = cq (killingFormMatrix D.L ℚ *ᵥ c) := fun c => funext fun i => by simp [cq, killingFormMatrix, mulVec, dotProduct]
-  have cx : CentralisesDomain D (cq x) := fun y hy => by simpa only [z, sub_zero] using (h.2 (cq x)).2 y hy
-  let V : RationalSubspace₃ D.n :=
-    { carrier := {a | ∀ c, CentralisesDomain D (cq c) → a ⬝ᵥ killingFormMatrix D.L ℚ *ᵥ c = 0}
-      add_mem' := fun a b c p => by rw [add_dotProduct, a c p, b c p, add_zero]
-      zero_mem' := fun c _ => zero_dotProduct _
-      smul_mem' := fun r a b c p => by rw [smul_dotProduct, b c p, smul_zero] }
-  have := t.2 V (fun a _ b q c p => by rw [killingForm_invariant, q _ (by rw [← ad_cq_mulVec_cq]; exact p.br _), neg_zero]) (by
-    rintro _ ⟨-, w, rfl⟩
-    refine mem_realSpan_iff.2 fun φ c p => ?_
-    have := congrArg φ (killingForm_invariant (L := D.L) D.y₀ w (cq c))
-    rw [p _ y0X, mulVec_zero, dotProduct_zero, neg_zero, map_zero, k, dotProduct, map_sum] at this
-    exact (Finset.sum_congr rfl fun i _ => by
-      rw [cq, mul_comm _ (_ : ℝ), ← Rat.smul_def, map_smul, smul_eq_mul, mul_comm]; rfl).trans this) m x cx
-  exact funext fun i => Rat.cast_eq_zero.1 (congrFun (cx.zero (by
-    rw [k]; simpa [cq, dotProduct] using congrArg (Rat.cast : ℚ → ℝ) this)) i)
 theorem nd {a : SquareMatrix₁₁ D.n ℝ} (m : a ∈ Algebra.adjoin ℝ (ad D.L ℝ '' D.X))
     (t : ∀ b ∈ Algebra.adjoin ℝ (ad D.L ℝ '' D.X), (e * a * b).trace = 0) : e * a = 0 := by
   obtain ⟨b, p, q⟩ : ∃ b ∈ Algebra.adjoin ℝ (ad D.L ℝ '' D.X), aᵀ * qf D.L D.y₀ = qf D.L D.y₀ * b := by
@@ -161,7 +103,4 @@ theorem nd {a : SquareMatrix₁₁ D.n ℝ} (m : a ∈ Algebra.adjoin ℝ (ad D.
       mul_assoc, tht, mul_add, add_mul, mul_one, one_mul, mul_smul_comm, smul_mul_assoc, (Commute.pow_left (ce h _) 2).eq]
   · rw [← mul_assoc, trace_mul_comm, ← mul_assoc, ← mul_assoc, sq h, t b p]
 omit h
-theorem ep (nr' : AlgebraicOfEventuallyFixed) : ExistsSpanProjector := fun D => (ex D).imp fun _ h =>
-  ⟨h, alg h nr', fun _ => ra h, fun _ t _ => ⟨fun _ => tight h t, fun _ => nd h⟩⟩
-
 end ShimuraZilberPink.CanonicalModels.DomainSpanProjector

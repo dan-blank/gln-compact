@@ -24,10 +24,6 @@ theorem st (j : ℕ) (k : ℕ) (h : k ≤ 99 := by omega) : pw^[k] (s.lv j) ≤ 
   (iterate_pw_mono h _).trans ((s.le _ (s.bg j)).trans (s.succ j).ge)
 theorem up (h : i ≤ j := by omega) : s.lv i ≤ s.lv j := monotone_nat_of_le_succ (s.st · 0) h
 end Sc
-theorem A_le {F : ℕ → ℕ} (g : IsGrowthScale F) {j n : ℕ} (h : j ≤ 9 * n) (R : ℕ) : A j R ≤ F^[n] R :=
-  (Function.monotone_iterate_of_id_le (fun x => (lt_ack_right 6 x).le) h R).trans ((congrFun (Function.iterate_mul _ 9 n) R).trans_le
-    (g.mono.le_iterate_of_le g.le n R))
-
 class NatSizeBound (s : Sc) (n : ℕ) (j : outParam ℕ) : Prop where le : n ≤ s.lv j
 variable {s : Sc} {i j k l m n : ℕ} {K α β γ σ τ υ ι E : Type}
 theorem nb (s : Sc) (n k : ℕ) {j : ℕ} [h : NatSizeBound s n j] (l : j ≤ k := by first | decide | omega) : n ≤ s.lv k := h.le.trans (s.up l)
@@ -80,10 +76,6 @@ end NatSizeBound
 
 variable [Field K] [FiniteCoordinates₂ K α] [FiniteCoordinates₂ K β] [FiniteCoordinates₂ K γ] [FiniteCoordinates₂ K E]
 class PolynomialMapSize (K : Type) [Field K] (s : Sc) {β : Type} [FiniteCoordinates₂ K β] (b : β) (j : outParam ℕ) : Prop where al : Als K (s.lv j) b
-class PolynomialMapSizeBound (K : Type) [Field K] (s : Sc) {α β : Type} [FiniteCoordinates₂ K α] [FiniteCoordinates₂ K β] (f : α → β) (j : outParam ℕ) : Prop where
-  c : cd K α ≤ s.lv j
-  h : Pol K (s.lv j) f
-class PolynomialMapSizeBoundExtended (K : Type) [Field K] (s : Sc) {α β : Type} [FiniteCoordinates₂ K α] [FiniteCoordinates₂ K β] (f : α → β) (j : outParam ℕ) : Prop where p : PolynomialMapSizeBound K s f j
 variable (K β) in
 class Lin [AddCommGroup β] : Prop where add : ∀ x y : β, FiniteCoordinates₂.e (K := K) (x + y) = FiniteCoordinates₂.e x + FiniteCoordinates₂.e y
 variable (K E) in

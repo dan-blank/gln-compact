@@ -330,9 +330,6 @@ theorem expTwoPiI_sum₃ {ι : Type} (s : Finset ι) (f : ι → ℂ) : ee (∑ 
 theorem mono_eq {ι : Type} [Fintype ι] (v : ι → ℂ) (α : ι →₀ ℕ) : mono v α = ∏ i, v i ^ α i :=
   Finsupp.prod_fintype _ _ (fun _ => pow_zero _)
 
-theorem mono_add {ι : Type} (v : ι → ℂ) (a b : ι →₀ ℕ) : mono v (a + b) = mono v a * mono v b :=
-  Finsupp.prod_add_index' (fun _ => pow_zero _) (fun _ _ _ => pow_add _ _ _)
-
 theorem mono_ne {ι : Type} [Fintype ι] {v : ι → ℂ} (hv : ∀ i, v i ≠ 0) (α : ι →₀ ℕ) :
     mono v α ≠ 0 := by
   rw [mono_eq]; exact Finset.prod_ne_zero_iff.mpr fun i _ => pow_ne_zero _ (hv i)
@@ -416,9 +413,6 @@ def addLam {ℓ : ℕ} (π : Par ℓ) (k : ℕ) (μ : ℕ → Fin k → ℂ) (h�
   c_ne := π.c_ne
   lam_tendsto := tendsto_append _ _ π.lam_tendsto hμ
 
-theorem addLam_nu {ℓ : ℕ} (π : Par ℓ) (k : ℕ) (μ : ℕ → Fin k → ℂ) (hμ : Tendsto μ Hy (𝓝 0)) :
-    (addLam π k μ hμ).nu = π.nu := rfl
-
 theorem adm_addLam {N ℓ : ℕ} {T : ℕ → ℝ} {S : Seq N ℓ} {π : Par ℓ} (k : ℕ) (μ : ℕ → Fin k → ℂ)
     (hμ : Tendsto μ Hy (𝓝 0)) (h : Adm T π S) : Adm T (addLam π k μ hμ) S := h
 
@@ -477,8 +471,6 @@ theorem tail_zeroInitialCoords (s : ℕ) {N : ℕ} (u : Fin N → ℂ) : tl s (z
   funext k; simp [tl, zeroInitialCoords]
 
 theorem tailCoords_smul (s : ℕ) {N : ℕ} (a : ℂ) (u : Fin N → ℂ) : tl s (a • u) = a • tl s u := rfl
-
-theorem tailCoords_zero (s : ℕ) {N : ℕ} : tl s (0 : Fin N → ℂ) = 0 := rfl
 
 def tlL (s : ℕ) {N : ℕ} : (Fin N → ℂ) →ₗ[ℂ] (Fin (N - s) → ℂ) where
   toFun := tl s

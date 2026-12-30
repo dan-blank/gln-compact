@@ -112,9 +112,6 @@ theorem projectionSurjective_of_I3 (h3b : I3b) (h3c : I3c) (h3d : I3d) {n : ℕ}
   have h2 := he2.ne'
   ext j; fin_cases j <;> simp [br] <;> field_simp
 
-theorem projectionSurjective_of_lieSubalgebra (h3b : I3b) (h3c : I3c) (h3d : I3d) : I3e :=
-  fun _ X => projectionSurjective_of_I3 h3b h3c h3d X
-
 theorem axSchanuel_of_parts (h3b : I3b) (h3c : I3c) (h3d : I3d) (h4b : I4b) (h4c : I4c) (h5a : I5a)
     (h5b : I5b) (h6 : I6) : AxSchanuelForPieces := by
   intro n C α0 S0 hov hne hsub
@@ -143,16 +140,6 @@ theorem axSchanuel_of_parts (h3b : I3b) (h3c : I3c) (h3d : I3d) (h4b : I4b) (h4c
     intro h; have := congrFun h 2; simp at this) e2 he2 _ t2
   obtain ⟨g, hg⟩ := rel_of h5a h5b θ _ _ _ _ _ _ hθbr hl hm h1 h2
   exact ⟨g, fun u hu => hg _ _ (h6 n X i hi k hk hik θ hθbr hθ u hu)⟩
-
-theorem independence_of_parts (h3b : I3b) (h3c : I3c) (h3d : I3d) (h4b : I4b) (h4c : I4c) (h5a : I5a)
-    (h5b : I5b) (h6 : I6) : I7 :=
-  axSchanuel_of_parts h3b h3c h3d h4b h4c h5a h5b h6
-
-theorem BlockI_of_parts (h1a : I1a) (h1b : I1b) (h1c : I1c) (h1d : I1d) (h1e : I1e) (h2 : I2)
-    (h3a : I3a) (h3b : I3b) (h3c : I3c) (h3d : I3d) (h4a : I4a) (h4b : I4b) (h4c : I4c)
-    (h5a : I5a) (h5b : I5b) (h5c : I5c) (h5d : I5d) (h5e : I5e) (h6 : I6) : BlockI :=
-  ⟨⟨h1a, h1b, h1c, h1d, h1e⟩, h2, ⟨h3a, h3b, h3c, h3d, projectionSurjective_of_lieSubalgebra h3b h3c h3d⟩, ⟨h4a, h4b, h4c⟩,
-    ⟨h5a, h5b, h5c, h5d, h5e⟩, h6, independence_of_parts h3b h3c h3d h4b h4c h5a h5b h6⟩
 
 end
 

@@ -168,27 +168,9 @@ def H7b : Prop :=
         ({u | u ∈ R ∧ C * X < u.im ∧ ∃ g : Matrix (Fin 2) (Fin 2) ℤ,
             MobiusRel g (P.β u i) (P.β u k) ∧ (g.det : ℝ) ≤ X ∧ (i = k → NotScalar g)}.ncard : ℝ) ≤ C
 
-def H8 : Prop :=
-  ∀ (n : ℕ) (P : Piece n) (S : Finset (Fin n)) (i k i' k' v1 v2 : Fin n),
-    (∀ k₀, k₀ ∉ S → ∃ w : ℂ, ∀ u ∈ UpperHalfPlaneSet₅, P.β u k₀ = w) → Indep P (S0 S i k i' k') →
-    v1 ∈ S → (v1 = i ∨ v1 = k) → v1 ≠ i' → v1 ≠ k' → v2 ∈ S → (v2 = i' ∨ v2 = k') →
-    ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, ∀ X : ℝ, 1 ≤ X →
-      (PieceRelationSet P i k i' k' X).Finite ∧ ((PieceRelationSet P i k i' k' X).ncard : ℝ) ≤ C * X ^ ε
-
 theorem class_iff {ι : Type} [Fintype ι] {κ : ι → Type} [∀ a, Fintype (κ a)]
     (c : (a : ι) → ℂ → κ a → ℂ) (r η : ℝ) (U : Set ℂ) :
     Class c r η U ↔ ∃ t ch, ClassWith c r η U t ch := Iff.rfl
-
-theorem state_empty (z δ : ℕ) (x : ℂ → Fin 8 → ℤ) : State z δ ∅ x := by
-  intro J hJ
-  have hne : J.Nonempty := by
-    rw [← Finset.card_pos, hJ]; omega
-  obtain ⟨j, hj⟩ := hne
-  refine ⟨MvPolynomial.X j ^ δ, ?_, ?_, ?_, ?_⟩
-  · exact pow_ne_zero _ (MvPolynomial.X_ne_zero j)
-  · simpa using (MvPolynomial.isHomogeneous_X ℂ j).pow δ
-  · exact Subalgebra.pow_mem _ (MvPolynomial.X_mem_supported.2 (by simpa using hj)) _
-  · intro u hu; exact absurd hu (Set.notMem_empty u)
 
 theorem state_top (z δ : ℕ) (hz : 8 ≤ z) (U : Set ℂ) (x : ℂ → Fin 8 → ℤ) : State z δ U x := by
   intro J hJ

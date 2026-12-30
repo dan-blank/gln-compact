@@ -78,14 +78,6 @@ theorem deg_leg : ZilberPinkModularCurves.G.LegendreParameterDegree := by
     exact Nat.mul_le_mul_right _ hfr
 
 
-theorem leg_map {R S : Type} [Field R] [Field S] (φ : R →+* S) (l : R) :
-    (IsogenyEstimate.Leg l).map φ = IsogenyEstimate.Leg (φ l) := by
-  simp only [IsogenyEstimate.Leg, IsogenyEstimate.a2, WeierstrassCurve.map, map_zero, map_neg, map_add, map_one]
-
-theorem legendre_j_map {R S : Type} [Field R] [Field S] (φ : R →+* S) (l : R) :
-    (IsogenyEstimate.Leg (φ l)).c₄ ^ 3 / (IsogenyEstimate.Leg (φ l)).Δ = φ ((IsogenyEstimate.Leg l).c₄ ^ 3 / (IsogenyEstimate.Leg l).Δ) := by
-  rw [← leg_map, WeierstrassCurve.map_c₄, WeierstrassCurve.map_Δ, map_div₀, map_pow]
-
 end
 
 end ZilberPinkModularCurves.G.LegendreParameterAndFactorials

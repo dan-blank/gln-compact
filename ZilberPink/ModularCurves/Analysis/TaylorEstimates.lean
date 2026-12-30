@@ -137,7 +137,4 @@ theorem A0b_holds : ZilberPinkModularCurves.A.A0b := fun f ζ ρ M hρ hf hM n t
 theorem A0c_holds : ZilberPinkModularCurves.A.A0c := fun μ κ ρ f ζ hρ hTD t ht =>
   TaylorAndDominanceEstimates.taylor_remainder_le_of_taylorDomination μ κ ρ f ζ hρ hTD t ht
 
-theorem A0d_holds : ZilberPinkModularCurves.A.A0d := fun f hf ⟨p, hp, hfp⟩ =>
-  TaylorAndDominanceEstimates.zeros_countable_hc f hf p hp hfp
-
 end ZilberPinkModularCurves.A

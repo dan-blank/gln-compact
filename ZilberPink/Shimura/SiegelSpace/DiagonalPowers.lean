@@ -28,12 +28,6 @@ theorem diagonalPower_map (f : R → R') (h : f 0 = 0) (A : Matrix ι ι R) : (d
   ext i j; simp only [map_apply, diagonalPower_apply]; split_ifs <;> simp [h]
 theorem diagonalPower_transpose (A : Matrix ι ι R) : (dl e R A)ᵀ = dl e R Aᵀ := by
   ext i j; simp only [transpose_apply, diagonalPower_apply, eq_comm]
-theorem trace_diagonalPower (A : Matrix ι ι R) : (dl e R A).trace = Fintype.card κ * A.trace := by
-  refine (Equiv.sum_comp e fun p => (A ⊗ₖ (1 : Matrix κ κ R)) p p).trans ((trace_kronecker _ _).trans ?_)
-  rw [trace_one, mul_comm]
-theorem diagonalPower_injective (k : ι → κ) : Function.Injective (dl e R) := fun A B h => by
-  ext i j
-  simpa [diagonalPower_apply] using congrFun (congrFun h (e.symm (i, k i))) (e.symm (j, k i))
 theorem diagonalPower_inv {A : Matrix ι ι R} (h : IsUnit A.det) : (dl e R A)⁻¹ = dl e R A⁻¹ :=
   inv_eq_right_inv (by rw [← map_mul, mul_nonsing_inv _ h, map_one])
 def cl {X : Type} (y : μ → X) (k : κ) : ι → X := fun j => y (e.symm (j, k))
@@ -116,40 +110,5 @@ theorem mark_pow (l1 : L1) {σ : ℂ ≃+* ℂ} {τ τ' : Pt g} {u : ℕ → Mat
   refine mark_iff.2 ⟨(pow_pt ε h.src).1, (pow_pt ε h.tgt).1, ?_⟩
   rw [← diagonalPower_symplecticJ ε]
   exact marking_diagonalPower (ee ε) (mark_iff.1 h).2.2 (exists_prod_theta_eq_mul_theta_diagonalPower ε l1 h.src) (exists_prod_theta_eq_mul_theta_diagonalPower ε l1 h.tgt)
-
-theorem ratCast_diagonalPower (A : Mat g ℚ) : toR (dl (ee ε) ℚ A) = dl (ee ε) ℝ (toR A) := diagonalPower_map _ _ Rat.cast_zero A
-theorem intCast_rat_diagonalPower (A : Mat g ℤ) : toQ (dl (ee ε) ℤ A) = dl (ee ε) ℚ (toQ A) := diagonalPower_map _ _ Int.cast_zero A
-abbrev dL : Mat g ℚ →ₗ⁅ℚ⁆ Mat G ℚ := (dl (ee ε) ℚ).toLieHom
-theorem realSpan_map_diagonalPower (𝔩 : Lie g) : rs (𝔩.map (dL ε)) = (rs 𝔩).map (dl (ee ε) ℝ).toLinearMap := by
-  rw [rs, rs, realSpan, realSpan, Submodule.map_span, Set.image_image]
-  congr 1; ext Y
-  exact ⟨fun ⟨_, ⟨A, a, b⟩, c⟩ => ⟨A, a, by rw [← c, ← b]; exact (ratCast_diagonalPower ε A).symm⟩,
-    fun ⟨A, a, b⟩ => ⟨_, ⟨A, a, rfl⟩, (ratCast_diagonalPower ε A).trans b⟩⟩
-theorem mem_realSpan_comap_diagonalPower (l4 : L4) (k : SymplecticIndex g → κ) (𝔥 : Lie G) {Y : Mat g ℝ} (h : dl (ee ε) ℝ Y ∈ rs 𝔥) :
-    Y ∈ rs (𝔥.comap (dL ε)) := by
-  have t : rs (⊤ : Lie g) = ⊤ := by simpa using (l4 g).1 ∅
-  have i := (l4 G).1 {𝔥, (⊤ : Lie g).map (dL ε)}
-  have j : 𝔥 ⊓ (⊤ : Lie g).map (dL ε) = (𝔥.comap (dL ε)).map (dL ε) := by
-    ext A
-    exact ⟨fun ⟨a, B, _, b⟩ => ⟨B, by subst b; exact a, b⟩, fun ⟨B, a, b⟩ => ⟨by subst b; exact a, B, trivial, b⟩⟩
-  rw [sInf_pair, iInf_pair, j, realSpan_map_diagonalPower, realSpan_map_diagonalPower, t] at i
-  obtain ⟨Y', a, b⟩ := i.ge ⟨h, Y, trivial, rfl⟩
-  rwa [← diagonalPower_injective (ee ε) k b]
-theorem tight_pow (l4 : L4) (k : SymplecticIndex g → κ) {τ : Pt g} {𝔩 : Lie g} (h : Tight 𝔩 τ) :
-    Tight (𝔩.map (dL ε)) (dl ε ℂ τ) ∧ (𝔩 ≤ mt τ → 𝔩.map (dL ε) ≤ mt (dl ε ℂ τ)) := by
-  obtain ⟨p1, p2⟩ := pow_pt ε h.1.1
-  refine ⟨⟨⟨p1, ?_, ?_⟩, fun 𝔩' b => LieSubalgebra.map_le_iff_le_comap.2 (h.2 _ fun Y y => mem_realSpan_comap_diagonalPower ε l4 k _ (b ⟨?_, ?_⟩))⟩,
-    fun a => LieSubalgebra.map_le_iff_le_comap.2 (a.trans (((l4 g).2.2.2.2 τ h.1.1).2 _ (mem_realSpan_comap_diagonalPower ε l4 k _ ?_)))⟩
-  · rintro _ ⟨A, a, rfl⟩
-    change (dl (ee ε) ℚ A)ᵀ * _ + _ * dl (ee ε) ℚ A = 0
-    rw [diagonalPower_transpose, ← diagonalPower_symplecticJ ε, ← map_mul, ← map_mul, ← map_add, h.1.2.1 A a, map_zero]
-  · rintro _ ⟨A, a, rfl⟩
-    change _ * toR (dl (ee ε) ℚ A) - toR (dl (ee ε) ℚ A) * _ ∈ _
-    rw [realSpan_map_diagonalPower, ratCast_diagonalPower, p2, ← map_mul, ← map_mul, ← map_sub]
-    exact ⟨_, h.1.2.2 A a, rfl⟩
-  · rw [realSpan_map_diagonalPower]; exact ⟨Y, y.1, rfl⟩
-  · change cx _ * dl (ee ε) ℝ Y + dl (ee ε) ℝ Y * cx _ = 0
-    rw [p2, ← map_mul, ← map_mul, ← map_add, show cx τ * Y + Y * cx τ = 0 from y.2, map_zero]
-  · rw [← p2]; exact ((l4 G).2.2.2.2 _ p1).1.2.2
 
 end ShimuraZilberPink.PS

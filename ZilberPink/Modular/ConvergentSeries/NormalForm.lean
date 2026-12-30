@@ -43,11 +43,6 @@ theorem monoidMonomial_add_complex {σ : Type} [Fintype σ] (x : σ → ℂ) (a 
     ZilberPinkModular.B.monoidMonomial x (a + b) = ZilberPinkModular.B.monoidMonomial x a * ZilberPinkModular.B.monoidMonomial x b := by
   simp [ZilberPinkModular.B.monoidMonomial, pow_add, Finset.prod_mul_distrib]
 
-theorem kap_add {Nu : Type} {ℓ : ℕ} (κ : Nu → Fin ℓ → ℚ) (a b : Nu →₀ ℕ) :
-    ZilberPinkModular.F.kap κ (a + b) = ZilberPinkModular.F.kap κ a + ZilberPinkModular.F.kap κ b := by
-  unfold ZilberPinkModular.F.kap
-  exact Finsupp.sum_add_index' (fun _ => by simp) (fun _ m n => by simp [add_smul])
-
 theorem wf_of_monomial {Nu : Type} [Finite Nu] (lt : (Nu →₀ ℕ) → (Nu →₀ ℕ) → Prop)
     [IsStrictTotalOrder (Nu →₀ ℕ) lt] (hadd : ∀ a b c, lt a b → lt (a + c) (b + c))
     (h0 : ∀ b, b ≠ 0 → lt 0 b) : WellFounded lt := by

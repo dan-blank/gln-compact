@@ -1,4 +1,6 @@
-import ZilberPink.ShimuraEffective.Defs
+import ZilberPink.ShimuraEffective.Statement
+import ZilberPink.Shimura.CanonicalModels.Statements
+import ZilberPink.UniversalFamilyEffective.ComponentsDegreeBounds
 import ZilberPink.ShimuraEffective.SizeBounds.SizeCalculus
 import ZilberPink.Shimura.GaloisOrbits.RationalSubspaceSize
 import ZilberPink.SiegelEffective.EffectiveComplexity.RationalMatrixSpaces

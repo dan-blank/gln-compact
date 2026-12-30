@@ -1,5 +1,8 @@
 import Mathlib
-import ZilberPink.Modular.MainTheorems.ModularTorusPointCount
+import ZilberPink.Modular.MainTheorems.Tower
+import ZilberPink.Modular.ModularTorusCounting.DescentLemmas
+import ZilberPink.Modular.ModularTorusCounting.LowerDescent
+import ZilberPink.Modular.ModularTorusCounting.CountingLemmas
 import ZilberPink.EllipticPowers.Defs
 
 set_option autoImplicit false
@@ -206,51 +209,6 @@ theorem pilaWilkie_box_count_holds : PWa := by
     · rw [max_eq_left h]
       exact (Real.rpow_le_rpow_of_exponent_le (hT m) (min_le_left _ _)).trans
         (le_mul_of_one_le_left (by linarith) hm1)
-
-theorem c1_holds : ∀ E, C1 E := by
-  intro E n Gs p
-  let Mer : ((Fin n → ℂ) → ℂ) → Prop := fun g => ∃ w : (Fin n → ℂ) → ℂ, AnalyticAt ℂ w p ∧
-    AnalyticAt ℂ (fun ζ => w ζ * g ζ) p ∧ ∀ ζ, (∀ i, ζ i ∉ E.L.lattice) → w ζ ≠ 0
-  have hp : ∀ i, AnalyticAt ℂ (fun ζ : Fin n → ℂ => ζ i) p := fun i =>
-    (ContinuousLinearMap.proj (R := ℂ) (φ := fun _ => ℂ) i).analyticAt p
-  have h1 : ∀ (f : ℂ → ℂ) (i : Fin n), Meromorphic f → AnalyticOnNhd ℂ f E.L.latticeᶜ → Mer fun ζ => f (ζ i) := by
-    intro f i h h'
-    by_cases hi : p i ∈ E.L.lattice
-    · obtain ⟨k, hk⟩ := h (p i)
-      exact ⟨fun ζ => (ζ i - p i) ^ k, ((hp i).sub analyticAt_const).pow k, hk.comp_of_eq (hp i) rfl,
-        fun ζ hζ => pow_ne_zero _ (sub_ne_zero.mpr fun e => hζ i (e ▸ hi))⟩
-    · exact ⟨fun _ => 1, analyticAt_const, analyticAt_const.mul ((h' _ hi).comp_of_eq (hp i) rfl),
-        fun _ _ => one_ne_zero⟩
-  have h2 : ∀ G : MvPolynomial (Fin n ⊕ Fin n) ℚ,
-      Mer fun ζ => MvPolynomial.aeval (Sum.elim (fun i => legendreX E (ζ i)) fun i => legendreY E (ζ i)) G := by
-    intro G
-    induction G using MvPolynomial.induction_on with
-    | C a => exact ⟨fun _ => 1, analyticAt_const, by simpa using analyticAt_const, fun _ _ => one_ne_zero⟩
-    | add G H hG hH =>
-      obtain ⟨w, a1, a2, a3⟩ := hG
-      obtain ⟨v, b1, b2, b3⟩ := hH
-      refine ⟨w * v, a1.mul b1, ((a2.mul b1).add (a1.mul b2)).congr (.of_forall fun ζ => ?_),
-        fun ζ h => mul_ne_zero (a3 ζ h) (b3 ζ h)⟩
-      simp only [Pi.add_apply, Pi.mul_apply, map_add]; ring
-    | mul_X G i hG =>
-      obtain ⟨w, a1, a2, a3⟩ := hG
-      obtain ⟨v, b1, b2, b3⟩ : Mer fun ζ => Sum.elim (fun i => legendreX E (ζ i)) (fun i => legendreY E (ζ i)) i := by
-        rcases i with i | i
-        · exact h1 (legendreX E) i (fun z => (E.L.meromorphic_weierstrassP z).add (.const _ _))
-            (E.L.analyticOnNhd_weierstrassP.add analyticOnNhd_const)
-        · exact h1 (legendreY E) i (fun z => (E.L.meromorphic_derivWeierstrassP z).div (.const _ _))
-            E.L.analyticOnNhd_derivWeierstrassP.div_const
-      refine ⟨w * v, a1.mul b1, (a2.mul b2).congr (.of_forall fun ζ => ?_),
-        fun ζ h => mul_ne_zero (a3 ζ h) (b3 ζ h)⟩
-      simp only [Pi.mul_apply, map_mul, MvPolynomial.aeval_X]; ring
-  choose w _ h3 h4 using h2
-  refine ⟨_, _, fun i => h3 (Gs.equivFin.symm i), .of_forall fun ζ hζ =>
-    ⟨fun i => mul_eq_zero_of_right _ (hζ.2 _ (Gs.equivFin.symm i).2), ?_⟩⟩
-  refine (eventually_all.mpr fun i => (continuous_apply i).continuousAt.eventually
-    (E.L.isClosed_lattice.isOpen_compl.mem_nhds (hζ.1 i))).mono fun ζ' h5 h6 => ⟨h5, fun G hG => ?_⟩
-  have h7 := h6 (Gs.equivFin ⟨G, hG⟩)
-  rw [Equiv.symm_apply_apply] at h7
-  exact (mul_eq_zero.mp h7).resolve_left (h4 G ζ' h5)
 
 end
 

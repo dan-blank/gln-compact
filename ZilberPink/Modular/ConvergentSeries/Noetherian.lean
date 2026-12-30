@@ -15,9 +15,6 @@ section Norms
 
 variable {σ : Type} [Fintype σ]
 
-theorem coeff_fun (F : (σ →₀ ℕ) → ℂ) (n : σ →₀ ℕ) :
-    MvPowerSeries.coeff n (F : MvPowerSeries σ ℂ) = F n := rfl
-
 theorem wt_zero' (ρ : σ → ℝ≥0) : wt ρ 0 = 1 := by simp [wt]
 
 theorem wt_add' (ρ : σ → ℝ≥0) (a b : σ →₀ ℕ) : wt ρ (a + b) = wt ρ a * wt ρ b := by
@@ -36,10 +33,6 @@ theorem wt_coe (ρ : σ → ℝ≥0) (a : σ →₀ ℕ) :
     wt ρ a = ((∏ i, ρ i ^ a i : ℝ≥0) : ℝ≥0∞) := by
   simp [wt]
 
-theorem coeff_le_wnorm (ρ : σ → ℝ≥0) (f : MvPowerSeries σ ℂ) (α : σ →₀ ℕ) :
-    (‖MvPowerSeries.coeff α f‖₊ : ℝ≥0∞) * wt ρ α ≤ wnorm ρ f :=
-  ENNReal.le_tsum (f := fun α => (‖MvPowerSeries.coeff α f‖₊ : ℝ≥0∞) * wt ρ α) α
-
 theorem lt_top_of_mul_le {x w y : ℝ≥0∞} (hw : w ≠ 0) (h : x * w ≤ y) (hy : y < ⊤) : x < ⊤ := by
   by_contra hx
   rw [not_lt, top_le_iff] at hx
@@ -51,11 +44,6 @@ theorem wnorm_neg' (ha : B1a) (ρ : σ → ℝ≥0) (f : MvPowerSeries σ ℂ) :
   have := (ha σ ρ f 0 (-1)).2.1
   rw [neg_one_smul] at this
   simpa using this
-
-theorem wnorm_sub_le' (ha : B1a) (ρ : σ → ℝ≥0) (f g : MvPowerSeries σ ℂ) :
-    wnorm ρ (f - g) ≤ wnorm ρ f + wnorm ρ g := by
-  rw [sub_eq_add_neg, ← wnorm_neg' ha ρ g]
-  exact (ha σ ρ f (-g) 0).1
 
 theorem wnorm_sum_le' (ha : B1a) {ι : Type} (ρ : σ → ℝ≥0) (s : Finset ι)
     (F : ι → MvPowerSeries σ ℂ) : wnorm ρ (∑ i ∈ s, F i) ≤ ∑ i ∈ s, wnorm ρ (F i) := by
@@ -913,9 +901,6 @@ theorem B7_of (ha : B1a) (hb : B1b) (hc : B1c) (h3b : B3b) (h6a : B6a) (h6b : B6
       rw [this, zero_mul]
 
 end B7
-
-theorem B7_of_B4 (ha : B1a) (hb : B1b) (hc : B1c) (h3b : B3b) (h4 : B4) : B7 :=
-  B7_of ha hb hc h3b (B6a_of ha hb hc h4) (B6b_of ha hb hc h4)
 
 end
 

@@ -63,10 +63,6 @@ def lcIn {n : ℕ} (j : Ent n) (G : MvPolynomial (Ent n) ℂ) : MvPolynomial (En
   ∑ μ ∈ G.support.filter (fun μ => μ j = G.degreeOf j),
     MvPolynomial.monomial (Finsupp.update μ j 0) (G.coeff μ)
 
-def Start0 : Prop :=
-  (∀ (D : Dat) (T : ℕ → ℝ) (N : ℕ → Fin D.n → ℕ) (S : Seq D.n 0) (g : Chc D.n),
-    TT T → Run D T N S g → Big T S → False) → ZilberPinkModular.PilaWilkieCount
-
 def T0 (D : Dat) : Finset (Fin D.n) := Finset.univ.filter (fun i => D.a i = i ∧ i ∉ D.Cm)
 
 def G1a : Prop :=
@@ -228,23 +224,6 @@ def G3cell : Prop :=
     Big T S → ∃ (S' : SeqOf α) (x0 : ℕ → α) (η' : ℝ), IsSubsequenceOfSets S' S ∧ Big T S' ∧ 0 < η' ∧
       (∀ᶠ m in Hy, x0 m ∈ S' m) ∧ ∀ i, EventuallyForAllInSeq S' (fun m x => ‖φ i m x - φ i m (x0 m)‖ ≤ T m ^ (-η'))
 
-def G3q : Prop :=
-  ∀ (N ℓ : ℕ) (T : ℕ → ℝ), TT T → ∀ S : Seq N ℓ, Base T S →
-    ∀ (ζ0 : ℕ → ℂ) (L : (Fin N → ℂ) →ₗ[ℂ] ℂ) (κ' : Fin ℓ → ℚ) (φ : ℂ → ℂ),
-      AnalyticOnNhd ℂ φ (Metric.ball 0 1) →
-      ((κ' = 0 ∧ ∀ᶠ m in Hy, ‖ee (ζ0 m)‖ ≤ 1 / 2) ∨
-        EventuallyForAllInSeq S (fun m x => LogSquaredSeq T m < (ζ0 m + L x.1 + ∑ i, ((κ' i : ℚ) : ℂ) * x.2 i).im)) →
-      InF T S (fun m x => φ (ee (ζ0 m + L x.1 + ∑ i, ((κ' i : ℚ) : ℂ) * x.2 i)))
-
-def G3lin : Prop :=
-  ∀ (n ℓ : ℕ) (T : ℕ → ℝ), TT T → ∀ (ε : ℕ → Fin n → Fin ℓ → ℚ) (d0 : ℕ), 1 ≤ d0 →
-    (∀ m i l, ∃ z : ℤ, (d0 : ℚ) * ε m i l = z) →
-    ∀ C : ℝ, (∀ᶠ m in Hy, ∀ i l, |((ε m i l : ℚ) : ℝ)| ≤ C * T m) →
-    ∃ (ℓ1 : ℕ) (I1 : Fin ℓ1 → Fin n) (ρ : ℕ → Fin n → Fin ℓ1 → ℚ), ℓ1 ≤ ℓ ∧
-      (∀ᶠ m in Hy, ∀ i, ε m i = ∑ k, ρ m i k • ε m (I1 k)) ∧
-      (ℓ1 = ℓ → ∃ C' : ℝ, ∀ᶠ m in Hy, ∀ E : Fin ℓ → ℂ,
-        ‖E‖ ≤ T m ^ C' * ‖fun k => ∑ l, ((ε m (I1 k) l : ℚ) : ℂ) * E l‖)
-
 def SubspaceBasisComplement : Prop :=
   ∀ (n : ℕ) (Λ : Submodule ℚ (Fin n → ℚ)),
     ∃ (s' ℓ : ℕ) (μ : Fin s' → Fin n → ℚ) (μ' : Fin ℓ → Fin n → ℚ) (κ : Fin n → Fin s' → ℚ)
@@ -255,9 +234,6 @@ def SubspaceBasisComplement : Prop :=
       (∀ x : Fin ℓ → ℚ, (∑ i, x i • μ' i) ∈ Λ → x = 0) ∧
       ∀ u : Fin s' → ℂ, Function.Injective fun τE : (Fin s' → ℂ) × (Fin ℓ → ℂ) =>
         fun j => ∑ i, ((κ j i : ℚ) : ℂ) * (u i + τE.1 i) + ∑ i, ((κ' j i : ℚ) : ℂ) * τE.2 i
-
-def G3_of : Prop :=
-  G3cell → G3q → G3lin → SubspaceBasisComplement → ZilberPinkModular.F.F1a → ZilberPinkModular.F.F1b → ZilberPinkModular.F.F1c → ZilberPinkModular.F.F1e → ZilberPinkModular.F.F1f → G3
 
 def G3p : Prop :=
   ∀ (D : Dat) (T : ℕ → ℝ) (N : ℕ → Fin D.n → ℕ) (S : Seq D.n 0) (g : Chc D.n)
@@ -302,28 +278,6 @@ def G4 : Prop :=
         MvPolynomial.eval ![entM (Fr.gOf m (y s)) e, entM (Fr.gOf m (y s)) e'] H = 0) →
       Arc D.Gs D.a D.Cm x.1
 
-def G4b : Prop :=
-  ∀ (D : Dat) (T : ℕ → ℝ) (N : ℕ → Fin D.n → ℕ) (S : Seq D.n 0) (g : Chc D.n)
-    (Λ : Submodule ℚ (Fin D.n → ℚ)) (Pm : Ent D.n → ℕ → MvPolynomial (Ent D.n) ℂ) (Fr : Frm D),
-    Fr.Spec T N S g Λ Pm →
-    ∀ᶠ m in Hy, ∀ x ∈ S m, ∀ y : ℂ → X Fr.Nt Fr.ℓ, ContinuousAt y 0 → y 0 = Fr.emb m x →
-      (∀ᶠ s in 𝓝 (0 : ℂ), (∀ i, Fr.f i m (y s) = 0) ∧ Fr.h m (y s) = Fr.h m (Fr.emb m x) ∧
-        Fr.gOf m (y s) = Fr.gOf m (Fr.emb m x) ∧ Fr.zeta m (y s) = Fr.zeta m (Fr.emb m x)) →
-      ∀ᶠ s in 𝓝 (0 : ℂ), y s = Fr.emb m x
-
-theorem g4b_holds : G4b := by
-  intro D T N S g Λ Pm Fr hF
-  filter_upwards [hF.rigid] with m hm
-  intro x hx y hy hy0 hev
-  have hx' : Fr.emb m x ∈ Fr.FrameCoordinatePoints S m := by
-    unfold Frm.FrameCoordinatePoints
-    exact Finset.mem_image_of_mem _ hx
-  have ht : Tendsto y (𝓝 0) (𝓝 (Fr.emb m x)) := by
-    rw [← hy0]
-    exact hy.tendsto
-  filter_upwards [ht.eventually (hm _ hx'), hev] with s hs1 hs2
-  exact hs1 hs2.1 hs2.2.1 hs2.2.2.1 hs2.2.2.2
-
 def G5d : Prop :=
   ∀ (n : ℕ) (J0 : Finset (Ent n)) (δ : ℕ), 1 ≤ δ → ∀ G : Ent n → MvPolynomial (Ent n) ℂ,
     (∀ j, j ∉ J0 → G j ≠ 0 ∧ (G j).vars ⊆ insert j J0 ∧ (G j).totalDegree ≤ δ) →
@@ -331,32 +285,6 @@ def G5d : Prop :=
       (∀ P ∈ Ps, P.IsPrime ∧ (∀ j, j ∉ J0 → G j ∈ P) ∧
         ∀ F : MvPolynomial (Ent n) ℂ, F.vars ⊆ J0 → F ∈ P → F = 0) →
       Ps.card ≤ δ ^ (4 * n)
-
-theorem g5d_of_common (hC : ZilberPinkModular.B.CommonPrimesBound) : G5d := by
-  intro n J0 δ hδ G hG Ps hPs
-  have hG' : ∀ j, j ∉ J0 → G j ≠ 0 ∧
-      G j ∈ MvPolynomial.supported ℂ (insert j (↑J0 : Set (Ent n))) ∧
-      MvPolynomial.degreeOf j (G j) ≤ δ := by
-    intro j hj
-    obtain ⟨h1, h2, h3⟩ := hG j hj
-    refine ⟨h1, ?_, (MvPolynomial.degreeOf_le_totalDegree (G j) j).trans h3⟩
-    rw [MvPolynomial.mem_supported, ← Finset.coe_insert]
-    exact Finset.coe_subset.mpr h2
-  obtain ⟨hfin, hcard⟩ := hC (Ent n) J0 δ G hG'
-  have hsub : (↑Ps : Set (Ideal (MvPolynomial (Ent n) ℂ))) ⊆ ZilberPinkModular.B.commonPrimes J0 G := by
-    intro P hP
-    obtain ⟨h1, h2, h3⟩ := hPs P hP
-    simp only [ZilberPinkModular.B.commonPrimes, Set.mem_ofPred_eq]
-    refine ⟨h1, h2, fun f hf hfP => h3 f ?_ hfP⟩
-    rw [MvPolynomial.mem_supported] at hf
-    exact Finset.coe_subset.mp hf
-  have hc : Fintype.card (Ent n) = 4 * n := by
-    simp only [Ent, Fintype.card_prod, Fintype.card_fin]
-    ring
-  calc Ps.card = (↑Ps : Set (Ideal (MvPolynomial (Ent n) ℂ))).ncard := (Set.ncard_coe_finset Ps).symm
-    _ ≤ (ZilberPinkModular.B.commonPrimes J0 G).ncard := Set.ncard_le_ncard hsub hfin
-    _ ≤ δ ^ (Fintype.card (Ent n) - J0.card) := hcard
-    _ ≤ δ ^ (4 * n) := Nat.pow_le_pow_right hδ (by rw [hc]; exact Nat.sub_le _ _)
 
 def LeadingCoeffCondition {n : ℕ} (S : Seq n 0) (g : Chc n) (Pm : Ent n → ℕ → MvPolynomial (Ent n) ℂ)
     (J0 : Finset (Ent n)) : Prop :=
@@ -448,14 +376,6 @@ theorem constState0_holds : ConstState0 := by
 def L4 : Prop :=
   RelationOrConstantChoice → ∀ (D : Dat) (T : ℕ → ℝ) (N : ℕ → Fin D.n → ℕ) (S : Seq D.n 0) (g : Chc D.n),
     TT T → Run D T N S g → Big T S → False
-
-def PointCountOfTower : Prop :=
-  ZilberPinkModular.F.TowerConstruction → G5d → PigeonholeFinite → PigeonholeCover → Start0 → G1a → G1b → G1c → G1d → BigHasMaximalBigSubset → MaximalHasLargeImaginaryPartSubset → G3 →
-    G3p → G3w → G4 → ConstantOnArc → L1b → L1c → L2u → L3u → RelationOrConstantChoiceOfTower → L4 → ZilberPinkModular.PilaWilkieCount
-
-theorem wire_pointCountingAssembly_holds : ZilberPinkModular.GL.PointCountOfTower := by
-  intro tw g5 pf pc st g1a g1b g1c g1d n1 n3 g3 g3p g3w g4 l1a l1b l1c l2u l3u li l4
-  exact st (l4 (li tw g5 pf pc g1a g1b g1c g1d n1 n3 g3 g3p g3w g4 l1a l1b l1c l2u l3u))
 
 end
 

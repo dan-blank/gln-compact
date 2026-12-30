@@ -7,7 +7,6 @@ import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.LatticeOfPoint
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.Uniformisation.Part01
 import AbelianVarieties.IsogenyEstimate.GeneralLemmas.HeightFieldIndependence
 import ZilberPink.ModularCurves.GaloisOrbits.ModularRelationTransport
-import ZilberPink.ModularCurves.GaloisOrbits.InvariantsAlgebraic
 import ZilberPink.ModularCurves.GaloisOrbits.LegendreParameter
 import ZilberPink.Modular.ModularTorusHeights.Statement
 import ZilberPink.Modular.ModularTorusHeights.HeightLemmas

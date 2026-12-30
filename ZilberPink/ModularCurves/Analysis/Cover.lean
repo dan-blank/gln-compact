@@ -15,6 +15,4 @@ theorem discCover_holds : DiscCover := discCover_of_localCover taylorDominationC
 
 theorem halfStripCover_holds : HalfStripCover := halfStripCover_of_localCover localCover_holds taylorDominationHalfStrip_holds
 
-theorem halfStripCoverStatement_holds : HalfStripCoverStatement := halfStripCover_holds
-
 end ZilberPinkModularCurves.A

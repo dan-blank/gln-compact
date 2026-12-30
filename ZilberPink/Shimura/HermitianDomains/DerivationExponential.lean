@@ -52,7 +52,4 @@ theorem exp_dom {J₀ y : Fin n → ℝ} (Z : Fin n → ℝ) (hy : y ∈ dom L J
   rw [dom, connectedComponentIn_eq hy]
   exact this ⟨1, by simp⟩
 
-theorem exp_holds (D : LieLatticeDatum) (Z : CoordVector D.n ℝ) : N.Aut D (exp (ad D.L ℝ Z)) ∧ ∀ y ∈ D.X, exp (ad D.L ℝ Z) *ᵥ y ∈ D.X :=
-  ⟨⟨isUnit_det_of_right_inverse (exp_inv _), exp_ad Z⟩, fun _ => exp_dom Z⟩
-
 end ShimuraZilberPink.L

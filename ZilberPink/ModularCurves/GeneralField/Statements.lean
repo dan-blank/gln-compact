@@ -44,22 +44,6 @@ def C3 : Prop :=
 def ModularRelAlgebraic : Prop :=
   ∀ (N : ℕ) (x y : ℂ), ModRel N x y → IsAlgebraic ℚ x → IsAlgebraic ℚ y
 
-def C4 : Prop :=
-  ∀ (r : ℕ) (t : Fin r → ℂ), AlgebraicIndependent ℚ t →
-    ∀ (m : ℕ) (x y : ℂ), IsAlgebraic (RationalAdjoinTuple t) x → IsAlgebraic (RationalAdjoinTuple t) y →
-      (minpoly (RationalAdjoinTuple t) x).natDegree ≤ m → (minpoly (RationalAdjoinTuple t) y).natDegree ≤ m →
-        ∀ b : Polynomial ℚ, aeval x b ≠ 0 →
-          ∃ (a : Fin r → ℚ) (x' y' : Qb), aeval (x' : ℂ) b ≠ 0 ∧
-            (minpoly ℚ (x' : ℂ)).natDegree ≤ m ∧ (minpoly ℚ (y' : ℂ)).natDegree ≤ m ∧
-              ∀ P : MvPolynomial (Fin r ⊕ Fin 2) Qb,
-                MvPolynomial.aeval (Sum.elim t ![x, y]) P = 0 →
-                  MvPolynomial.aeval (Sum.elim (fun i => ((a i : ℚ) : ℂ)) ![(x' : ℂ), (y' : ℂ)]) P = 0
-
-def AlgebraicDegreeSpecialisation : Prop :=
-  ∀ (r : ℕ) (t : Fin r → ℂ), AlgebraicIndependent ℚ t →
-    ∀ (m : ℕ) (x : ℂ), x ∈ algebraicClosure ℚ ℂ → (minpoly (RationalAdjoinTuple t) x).natDegree ≤ m →
-      (minpoly ℚ x).natDegree ≤ m
-
 def G0a : Prop :=
   ∀ (K F : Type) [Field K] [Field F] [Algebra K F] [Algebra.IsAlgebraic K F] [Algebra K ℂ]
     (ι ι' : F →ₐ[K] ℂ), ∃ σ : ℂ →ₐ[K] ℂ, σ.comp ι = ι'
@@ -69,8 +53,6 @@ def G0b : Prop :=
     (∀ σ : ℂ →ₐ[K] ℂ, σ y = y) → y ∈ Set.range (algebraMap K ℂ)
 
 def G0 : Prop := G0a ∧ G0b
-
-def BlockC1 : Prop := C1 ∧ CoefficientSpanDescent ∧ ModularPolynomialDecomposition ∧ ModularRelAlgebraic ∧ C4 ∧ G0
 
 theorem evalEval_mapBivariatePolynomial (k : Type) [Field k] [Algebra k ℂ] (x y : k)
     (p : Polynomial (Polynomial k)) :
@@ -107,19 +89,6 @@ theorem c3_of_dec (hJ : ZilberPinkModularCurves.J.J4b) (hD : CoefficientSpanDesc
 theorem mem_algebraicClosure_of_modRel (h : ModularRelAlgebraic) (N : ℕ) (x y : ℂ) (hxy : ModRel N x y)
     (hx : x ∈ algebraicClosure ℚ ℂ) : y ∈ algebraicClosure ℚ ℂ :=
   mem_algebraicClosure_iff.2 (h N x y hxy (mem_algebraicClosure_iff.1 hx))
-
-theorem algebraicDegreeSpecialisation_of_specialisation (h : C4) : AlgebraicDegreeSpecialisation := by
-  intro r t ht m x hx hdeg
-  have halg : IsAlgebraic (RationalAdjoinTuple t) x :=
-    (mem_algebraicClosure_iff.1 hx).extendScalars (algebraMap ℚ (RationalAdjoinTuple t)).injective
-  obtain ⟨a, x', y', -, hx', -, hP⟩ := h r t ht m x x halg halg hdeg hdeg 1 (by simp)
-  have key := hP (MvPolynomial.X (Sum.inr 0) - MvPolynomial.C (⟨x, hx⟩ : Qb)) (by simp)
-  have hxx : (x' : ℂ) = x := by
-    have := key
-    simp at this
-    exact sub_eq_zero.1 this
-  rw [← hxx]
-  exact hx'
 
 end
 

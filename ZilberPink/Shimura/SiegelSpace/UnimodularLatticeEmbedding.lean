@@ -78,67 +78,6 @@ theorem eight (s : ℕ) : ∃ p₁ p₂ q₁ q₂ : Matrix K8 K8 ℚ, (IsIntegra
   · rw [fromBlocks_transpose, fromBlocks_multiply, fromBlocks_smul, i1]; simp [add_smul, add_comm]
   · rw [fromBlocks_transpose, fromBlocks_multiply, fromBlocks_smul, transpose_neg, neg_mul_neg, i2]; simp [add_smul]
 
-theorem zarhin_trick_integral_matrices (S S' : Matrix ι ι ℚ) (z : IsIntegralRatMatrix S) (h : Sᵀ = -S) (hi : S' * S = 1) :
-    ∃ (G : ℕ) (Q : Matrix (ι × K8) (Fin G ⊕ Fin G) ℚ) (Q' : Matrix (Fin G ⊕ Fin G) (ι × K8) ℚ),
-      Q * Q' = 1 ∧ Q' * Q = 1 ∧ Qᵀ * (S ⊗ₖ (1 : Matrix K8 K8 ℚ)) * Q = J (Fin G) ℚ ∧
-      (∀ x : Matrix ι ι ℚ, IsIntegralRatMatrix x → IsIntegralRatMatrix (S * x * S') → IsIntegralRatMatrix (Q' * (x ⊗ₖ (1 : Matrix K8 K8 ℚ)) * Q)) ∧
-      ∃ (p : Matrix ι (Fin G ⊕ Fin G) ℚ) (i : Matrix (Fin G ⊕ Fin G) ι ℚ), IsIntegralRatMatrix p ∧ IsIntegralRatMatrix i ∧
-        (∀ x : Matrix ι ι ℚ, p * (Q' * (x ⊗ₖ (1 : Matrix K8 K8 ℚ)) * Q) * i = x) ∧
-        ∃ (R : Matrix (ι × K8) (Fin G ⊕ Fin G) ℚ) (R' : Matrix (Fin G ⊕ Fin G) (ι × K8) ℚ) (q₁ p₂ : Matrix K8 K8 ℚ),
-          (IsIntegralRatMatrix R ∧ IsIntegralRatMatrix R' ∧ IsIntegralRatMatrix q₁ ∧ IsIntegralRatMatrix p₂) ∧ ∀ x : Matrix ι ι ℚ,
-            Q' * (x ⊗ₖ (1 : Matrix K8 K8 ℚ)) * Q = R' * ((S * x * S') ⊗ₖ q₁ + x ⊗ₖ p₂) * R := by
-  obtain ⟨n, hn, zn⟩ := exists_isIntegralMatrix_nat_smul S'
-  obtain ⟨s, rfl⟩ : ∃ s, n = s + 1 := ⟨n - 1, by omega⟩
-  obtain ⟨p₁, p₂, q₁, q₂, ⟨z1, z2, z3, z4⟩, t1, t2, t3, t4, t5, t6, t7, t8, t9⟩ := eight s
-  generalize ((s + 1 : ℕ) : ℚ) = n at zn t6 t7
-  have hi' : S * S' = 1 := mul_eq_one_comm.1 hi
-  have a2 : S'ᵀ * S = -1 := by
-    rw [← neg_eq_iff_eq_neg, ← mul_neg, ← h, ← transpose_mul, hi', transpose_one]
-  have a3 : S' * Sᵀ = -1 := by rw [h, mul_neg, hi]
-  obtain ⟨P, hP⟩ : ∃ P, P = S' ⊗ₖ p₁ + (1 : Matrix ι ι ℚ) ⊗ₖ p₂ := ⟨_, rfl⟩
-  obtain ⟨P', hP'⟩ : ∃ P', P' = S ⊗ₖ q₁ + (1 : Matrix ι ι ℚ) ⊗ₖ q₂ := ⟨_, rfl⟩
-  have d : ∀ x : Matrix ι ι ℚ, P' * (x ⊗ₖ (1 : Matrix K8 K8 ℚ)) * P = (S * x * S') ⊗ₖ q₁ + x ⊗ₖ p₂ := fun x => by
-    simp only [hP, hP', add_mul, mul_add, ← mul_kronecker_mul, mul_one, one_mul, t1, t2, t3, t4, kronecker_zero,
-      add_zero, zero_add]
-  have d1 : P' * P = 1 := by
-    have := d 1
-    rwa [one_kronecker_one, mul_one, mul_one, hi', ← kronecker_add, t5, one_kronecker_one] at this
-  have d2 : P * P' = 1 := mul_eq_one_comm.1 d1
-  have e1 : Pᵀ * (S ⊗ₖ (1 : Matrix K8 K8 ℚ)) * P = (-1 * (n • S')) ⊗ₖ q₁ + (-1 : Matrix ι ι ℚ) ⊗ₖ (p₁ᵀ * p₂) +
-      (1 : Matrix ι ι ℚ) ⊗ₖ (p₂ᵀ * p₁) + S ⊗ₖ (p₂ᵀ * p₂) := by
-    simp only [hP, transpose_add, kronecker_transpose_eq, transpose_one, add_mul, mul_add, ← mul_kronecker_mul, mul_one, one_mul, a2, hi', t6,
-      kronecker_smul, smul_kronecker, mul_smul_comm]
-    abel
-  have e2 : P' * (S' ⊗ₖ (1 : Matrix K8 K8 ℚ)) * P'ᵀ = Sᵀ ⊗ₖ (q₁ * q₁ᵀ) + (1 : Matrix ι ι ℚ) ⊗ₖ (q₁ * q₂ᵀ) +
-      (-1 : Matrix ι ι ℚ) ⊗ₖ (q₂ * q₁ᵀ) + (n • S') ⊗ₖ p₂ := by
-    simp only [hP', transpose_add, kronecker_transpose_eq, transpose_one, add_mul, mul_add, ← mul_kronecker_mul, mul_one, one_mul, a3, hi', t7,
-      kronecker_smul, smul_kronecker]
-    abel
-  obtain ⟨G, R, R', r1, r2, r3, r4, r5⟩ := exists_integral_symplectic_basis (Pᵀ * (S ⊗ₖ (1 : Matrix K8 K8 ℚ)) * P)
-    (P' * (S' ⊗ₖ (1 : Matrix K8 K8 ℚ)) * P'ᵀ)
-    (by rw [e1]; exact ((((isIntegralMatrix_one.neg.mul zn).kr z3).add (isIntegralMatrix_one.neg.kr (z1.tr.mul z2))).add
-      (isIntegralMatrix_one.kr (z2.tr.mul z1))).add (z.kr (z2.tr.mul z2)))
-    (by rw [e2]; exact (((z.tr.kr (z3.mul z3.tr)).add (isIntegralMatrix_one.kr (z3.mul z4.tr))).add
-      (isIntegralMatrix_one.neg.kr (z4.mul z3.tr))).add (zn.kr z2))
-    (by
-      have : (-S) ⊗ₖ (1 : Matrix K8 K8 ℚ) = -(S ⊗ₖ (1 : Matrix K8 K8 ℚ)) := by ext i j; simp
-      rw [transpose_mul, transpose_mul, transpose_transpose, kronecker_transpose_eq, h, transpose_one, this, neg_mul, mul_neg, mul_assoc])
-    (by
-      rw [mul_assoc _ P'ᵀ, mul_assoc Pᵀ, ← mul_assoc P'ᵀ, ← transpose_mul, d2, transpose_one, one_mul, mul_assoc P',
-        ← mul_assoc (S' ⊗ₖ _), ← mul_kronecker_mul, hi, mul_one, one_kronecker_one, one_mul, d1])
-  have f : ∀ x : Matrix ι ι ℚ, R' * P' * (x ⊗ₖ (1 : Matrix K8 K8 ℚ)) * (P * R) = R' * ((S * x * S') ⊗ₖ q₁ + x ⊗ₖ p₂) * R := fun x => by
-    rw [← d]; simp only [Matrix.mul_assoc]
-  refine ⟨G, P * R, R' * P', ?_, ?_, ?_, fun x x1 x2 => ?_, R.submatrix (·, .inr 0) id, R'.submatrix id (·, .inr 0),
-    r1.sm _ _, r2.sm _ _, fun x => ?_, R, R', q₁, p₂, ⟨r1, r2, z3, z2⟩, f⟩
-  · rw [Matrix.mul_assoc, ← Matrix.mul_assoc R, r3, one_mul, d2]
-  · rw [Matrix.mul_assoc, ← Matrix.mul_assoc P', d1, Matrix.one_mul, r4]
-  · rw [← r5, transpose_mul]; simp only [Matrix.mul_assoc]
-  · rw [f]; exact (r2.mul ((x2.kr z3).add (x1.kr z2))).mul r1
-  · rw [f]
-    change (R * (R' * ((S * x * S') ⊗ₖ q₁ + x ⊗ₖ p₂) * R) * R').submatrix (·, Sum.inr 0) (·, Sum.inr 0) = x
-    rw [← Matrix.mul_assoc R, ← Matrix.mul_assoc R, r3, one_mul, Matrix.mul_assoc, r3, mul_one]
-    ext i j; simp [t8, t9]
-
 theorem lat (O : Submodule ℤ (ι → ℤ)) (N : ℕ) (h : ∀ x, N • x ∈ O) : ∃ (n : ℕ) (B : Matrix ι (Fin n) ℤ)
     (C : Matrix (Fin n) ι ℤ), B * C = N • 1 ∧ C * B = N • 1 ∧ ∀ x, x ∈ O ↔ ∃ y, B *ᵥ y = x := by
   obtain ⟨n, ⟨b⟩⟩ := Submodule.nonempty_basis_of_pid (Pi.basisFun ℤ ι) O

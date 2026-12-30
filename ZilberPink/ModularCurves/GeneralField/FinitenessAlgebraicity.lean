@@ -75,24 +75,6 @@ theorem modularRelSelfAlgebraic_of_finite_of_stable (hfin : ModularRelSelfFinite
     simpa using h
   exact Set.infinite_of_injective_forall_mem hinj hmem (hfin N hN)
 
-theorem boundedDegreeCMValuesFinite_of_largeGaloisOrbits (hfin : ModularRelSelfFinite) (hLO : LargeGaloisOrbits) : BoundedDegreeCMValuesFinite := by
-  intro A B hA hU m
-  obtain ⟨κ, hκ, hrest⟩ := hLO B
-  obtain ⟨c, hc, hF⟩ := hrest A hA hU
-  refine (Set.Finite.biUnion (Set.finite_Icc 2 ⌊c * (m : ℝ) ^ κ⌋₊)
-    fun N hN => hfin N hN.1).subset ?_
-  rintro x ⟨hcm, hq, hdeg⟩
-  have hint : IsIntegral ℚ x := (mem_algebraicClosure_iff.1 hq).isIntegral
-  have : FiniteDimensional ℚ (IntermediateField.adjoin ℚ {x}) :=
-    IntermediateField.adjoin.finiteDimensional hint
-  obtain ⟨N, hN2, hNle, hrel⟩ := (hF (IntermediateField.adjoin ℚ {x}) inferInstance).2 x
-    (IntermediateField.mem_adjoin_simple_self ℚ x) hcm
-  rw [IntermediateField.adjoin.finrank hint] at hNle
-  have hle : (N : ℝ) ≤ c * (m : ℝ) ^ κ := hNle.trans
-    (mul_le_mul_of_nonneg_left (Real.rpow_le_rpow (Nat.cast_nonneg _) (by exact_mod_cast hdeg)
-      (by linarith)) (by linarith))
-  exact Set.mem_biUnion ⟨hN2, Nat.le_floor hle⟩ hrel
-
 end
 
 end ZilberPinkModularCurves.C.CMPointsAlgebraic₂
@@ -104,13 +86,5 @@ theorem modularRelSelfFinite_holds : ModularRelSelfFinite := CMPointsAlgebraic�
 theorem modularRelSelfAlgebraic_of_stable (h : C2stab) : ModularRelSelfAlgebraic := CMPointsAlgebraic₂.modularRelSelfAlgebraic_of_finite_of_stable modularRelSelfFinite_holds C1_holds h
 
 theorem modularRelSelfAlgebraic_of_transport (h : ZilberPinkModularCurves.G.G1b) : ModularRelSelfAlgebraic := modularRelSelfAlgebraic_of_stable (modularRelSelfStable_of_transport h)
-
-theorem C2_given_holds : C2_given := fun hJ4 hJ5 hG1 hC1 =>
-  ⟨CMPointsAlgebraic₂.modularRelSelfFinite_of_modularPolynomial hJ4 hJ5,
-    CMPointsAlgebraic₂.modularRelSelfAlgebraic_of_finite_of_stable (CMPointsAlgebraic₂.modularRelSelfFinite_of_modularPolynomial hJ4 hJ5) hC1 (modularRelSelfStable_of_transport hG1)⟩
-
-theorem Bm_of_largeOrbit (h : LargeGaloisOrbits) : BoundedDegreeCMValuesFinite := CMPointsAlgebraic₂.boundedDegreeCMValuesFinite_of_largeGaloisOrbits modularRelSelfFinite_holds h
-
-theorem conditionalBm_holds : BoundedDegreeCMFiniteOfLargeOrbits := fun hfin hLO => CMPointsAlgebraic₂.boundedDegreeCMValuesFinite_of_largeGaloisOrbits hfin hLO
 
 end ZilberPinkModularCurves.C

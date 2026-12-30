@@ -119,12 +119,6 @@ theorem det_q (g : SL(2, ℤ)) : (g 0 0 : ℚ) * (g 1 1 : ℚ) - (g 0 1 : ℚ) *
   push_cast at h'
   exact h'
 
-theorem push_mul (g h : SL(2, ℤ)) (p : Fin 3 → ℚ) : push (g * h) p = push g (push h p) := by
-  ext j; fin_cases j <;> simp [push, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
-
-theorem push_one (p : Fin 3 → ℚ) : push 1 p = p := by
-  ext j; fin_cases j <;> simp [push]
-
 theorem push_xi {n : ℕ} (γ' γ : Fin n → SL(2, ℤ)) (P : Piece n) (S0 : Finset (Fin n)) (k : S0) :
     push (γ' k) (xiArc γ P S0 k) = xiArc (γ' * γ) P S0 k := by
   ext j; fin_cases j <;> simp [push, xiArc, sq, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
@@ -134,10 +128,5 @@ end LieBracketBasis
 theorem I5b_holds : I5b := by
   intro θ lam mu a c a' c' hbr hl _ h1 h2 z w
   exact LieBracketBasis.five_b θ lam mu a c a' c' hbr hl h1 h2 z w
-
-theorem I5c_holds : I5c := by
-  refine ⟨fun g p r => ?_, LieBracketBasis.push_mul, LieBracketBasis.push_one,
-    fun n γ' γ P S0 k => LieBracketBasis.push_xi γ' γ P S0 k⟩
-  rw [LieBracketBasis.bracket_push_eq_det_smul, LieBracketBasis.det_q, one_smul]
 
 end ZilberPinkModularCurves.I

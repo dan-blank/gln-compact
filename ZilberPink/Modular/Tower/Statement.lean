@@ -78,13 +78,6 @@ theorem pigeonholeFinite_points (h : PigeonholeFinite) (N ℓ : ℕ) (T : ℕ �
     ∃ (i : ι) (S' : Seq N ℓ), IsSubsequenceOfSets S' S ∧ Big T S' ∧ IsSubsequenceOfSets S' (F i) :=
   h (X N ℓ) T hT S ι F hS hF
 
-theorem pigeonholeCover_points (h : PigeonholeCover) (N ℓ : ℕ) (T : ℕ → ℝ) (hT : Tendsto T Hy atTop) (S : Seq N ℓ)
-    (η : ℝ) (hη : 0 < η) (hS : ∀ᶠ m in Hy, T m ^ η ≤ ((S m).card : ℝ))
-    (cov : ℕ → Finset (Finset (X N ℓ)))
-    (hc : ∀ᶠ m in Hy, ((cov m).card : ℝ) ≤ T m ^ (η / 2) ∧ ∀ x ∈ S m, ∃ B ∈ cov m, x ∈ B) :
-    ∃ S' : Seq N ℓ, IsSubsequenceOfSets S' S ∧ Big T S' ∧ ∀ᶠ m in Hy, ∃ B ∈ cov m, S' m ⊆ B :=
-  h (X N ℓ) T hT S η hη hS cov hc
-
 def F0a : Prop :=
   ∀ (N ℓ : ℕ) (T : ℕ → ℝ), Tendsto T Hy atTop → ∀ (S : Seq N ℓ) (π : Par ℓ) (Q : π.W N → Prop),
     Base T S → Adm T π S → (∀ᶠ w in 𝓝 (0 : π.W N), Q w) →

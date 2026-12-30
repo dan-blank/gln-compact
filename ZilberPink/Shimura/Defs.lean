@@ -24,9 +24,6 @@ def cc (y : CoordVector n ℝ) : CoordVector n ℂ := fun i => y i
 def rs (U : RationalSubspace₃ n) : Submodule ℝ (CoordVector n ℝ) := Submodule.span ℝ (cq '' (U : Set (CoordVector n ℚ)))
 def MatrixCongruentMod₂ (N : ℕ) (A B : Matrix (Fin n') (Fin n) ℤ) : Prop := ∀ i j, (N : ℤ) ∣ (A - B) i j
 def orb (Γ : Subgroup (IntegralGL₃ n)) (S : Set (CoordVector n ℝ)) : Set (CoordVector n ℝ) := {y | ∃ γ ∈ Γ, ∃ y' ∈ S, y = act γ y'}
-def Link (u₁ : ℕ → SquareMatrix₁₁ n ℤ) (u₂ : ℕ → SquareMatrix₁₁ n' ℤ) (α β : Matrix (Fin n') (Fin n) ℚ) : Prop :=
-  ∃ (d : ℕ) (A B : Matrix (Fin n') (Fin n) ℤ), 0 < d ∧ A.map (Int.cast : ℤ → ℚ) = (d : ℚ) • α ∧
-    B.map (Int.cast : ℤ → ℚ) = (d : ℚ) • β ∧ ∀ N, 0 < N → MatrixCongruentMod₂ N (u₂ N * A) (B * u₁ N)
 def Carry (u : ℕ → SquareMatrix₁₁ n ℤ) (U U' : RationalSubspace₃ n) : Prop :=
   ∀ N : ℕ, 0 < N → ∀ a, cz a ∈ U → ∃ b, cz b ∈ U' ∧ ∀ i, (N : ℤ) ∣ (u N *ᵥ a - b) i
 end
@@ -59,15 +56,10 @@ def Hol (f : CoordVector D.n ℝ → ℂ) : Prop :=
   ∃ φ : CoordVector D.n ℂ → ℂ, DifferentiableOn ℂ φ (D.co D.y₀ '' D.X) ∧ ∀ y ∈ D.X, f y = φ (D.co D.y₀ y)
 def Arc (y : ℂ → CoordVector D.n ℝ) : Prop := SiegelZilberPink.Hol (fun t => D.co D.y₀ (y t)) ∧ (∀ t ∈ Metric.ball (0 : ℂ) 1, y t ∈ D.X) ∧
   ∃ t ∈ Metric.ball (0 : ℂ) 1, y t ≠ y 0
-def Keeps (v : SquareMatrix₁₁ D.n ℂ) (y : CoordVector D.n ℝ) : Prop := D.pm y * v * (1 - D.pm y) = 0 ∧ (1 - D.pl y) * v * D.pl y = 0
 def mods : Set (CoordVector D.n ℝ → ℂ) := {f | D.Hol f ∧ ∃ (C : ℝ) (k : ℕ), ∀ y ∈ D.X, ‖f y‖ ≤ C * (1 + ‖y‖) ^ k}
 def canonicalAutomorphyFactor (g : SquareMatrix₁₁ D.n ℂ) (y : CoordVector D.n ℝ) : ℂ := (D.pl D.y₀ * g * D.e2 (D.co D.y₀ y) * D.pl D.y₀ + (1 - D.pl D.y₀)).det
 def IsAutomorphicFormOfLevel (M k : ℕ) (f : CoordVector D.n ℝ → ℂ) : Prop := f ∈ D.mods ∧
   ∀ γ ∈ D.lev M, ∀ y ∈ D.X, f (act γ y) = D.canonicalAutomorphyFactor (γ.1.map (Int.cast : ℤ → ℂ)) y ^ k * f y
-def Hom (D' : LieLatticeDatum) (α : Matrix (Fin D'.n) (Fin D.n) ℚ) : Prop :=
-  (∀ x, α * ad D.L ℚ x = ad D'.L ℚ (α *ᵥ x) * α) ∧ ∀ y ∈ D.X, α.map (Rat.cast : ℚ → ℝ) *ᵥ y ∈ D'.X
-def Iso (D' : LieLatticeDatum) (α : Matrix (Fin D'.n) (Fin D.n) ℚ) : Prop := α.rank = D.n ∧ D.n = D'.n ∧ D.Hom D' α
-
 structure Cusp where
   m : ℕ
   N : Fin m → CoordVector D.n ℤ

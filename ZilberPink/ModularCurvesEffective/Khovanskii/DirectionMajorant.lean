@@ -45,99 +45,6 @@ theorem isChainPolynomialMap_prod {X V V' : Type} [NormedAddCommGroup V] [Normed
   simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.inl_apply,
     ContinuousLinearMap.inr_apply, ← map_add, Prod.mk_add_mk, add_zero, zero_add]
 
-theorem avoid {ι : Type} (E : Finset ι) (a b : ι → ℝ) (h : ∀ y ∈ E, a y ≠ 0 ∨ b y ≠ 0) (δ : ℝ)
-    (hδ : 0 < δ) : ∃ l, 0 < l ∧ l < δ ∧ ∀ y ∈ E, a y + l * b y ≠ 0 := by
-  classical
-  obtain ⟨l, hl, hn⟩ := (Ioo_infinite hδ).exists_notMem_finset (E.image fun y => -a y / b y)
-  refine ⟨l, hl.1, hl.2, fun y hy h0 => ?_⟩
-  by_cases hb : b y = 0
-  · rcases h y hy with h1 | h1
-    · apply h1; rw [hb] at h0; linarith
-    · exact h1 hb
-  · apply hn
-    refine Finset.mem_image.2 ⟨y, hy, ?_⟩
-    field_simp
-    linarith
-
-theorem major (a a' K B η : ℝ) (f f' : ℝ → ℝ) (hη : 0 ≤ η)
-    (h : ∀ t ∈ Ioo a a', HasDerivAt f (f' t) t ∧ f' t ≠ η ∧ |f t| ≤ K ∧ |t| ≤ B) :
-    ∃ Φ Φ' : ℝ → ℝ, ∀ t ∈ Ioo a a', HasDerivAt Φ (Φ' t) t ∧ |f' t| ≤ Φ' t ∧ |Φ t| ≤ K + 2 * η * B := by
-  rcases hasDerivWithinAt_forall_lt_or_forall_gt_of_forall_ne (convex_Ioo a a')
-    (fun t ht => (h t ht).1.hasDerivWithinAt) (fun t ht => (h t ht).2.1) with h1 | h1
-  · refine ⟨fun t => 2 * η * t - f t, fun t => 2 * η - f' t, fun t ht => ⟨?_, ?_, ?_⟩⟩
-    · exact (((hasDerivAt_id t).const_mul (2 * η)).sub (h t ht).1).congr_deriv (by simp)
-    · have := h1 t ht
-      rw [abs_le]; constructor <;> linarith
-    · obtain ⟨-, -, h2, h3⟩ := h t ht
-      have h4 : |2 * η * t| ≤ 2 * η * B := by
-        rw [abs_mul, abs_of_nonneg (by linarith : 0 ≤ 2 * η)]
-        exact mul_le_mul_of_nonneg_left h3 (by linarith)
-      have := abs_sub (2 * η * t) (f t)
-      linarith
-  · refine ⟨f, f', fun t ht => ⟨(h t ht).1, ?_, ?_⟩⟩
-    · have := h1 t ht
-      rw [abs_of_nonneg (by linarith)]
-    · obtain ⟨-, -, h2, h3⟩ := h t ht
-      have : 0 ≤ 2 * η * B := mul_nonneg (by linarith) (le_trans (abs_nonneg _) h3)
-      linarith
-
-theorem majorant (a a' K B η : ℝ) (k : ℕ) (m m' al al' : ℝ → ℂ) (q q' : ℝ → ℝ) (w : ℂ)
-    (g g' : Fin k → ℝ → ℝ) (hη : 0 ≤ η) (hw : w ≠ 0) (hηB : 2 * η * B * (k + 1) ≤ 1)
-    (h : ∀ t ∈ Ioo a a', HasDerivAt m (m' t) t ∧ HasDerivAt al (al' t) t ∧ HasDerivAt q (q' t) t ∧
-      m t ≠ 0 ∧ (al t).re ≠ 0 ∧ q t ≠ 0 ∧ |(m' t / m t).im| ≤ ∑ i, |g' i t| ∧
-      (al' t / al t).im ≠ η ∧ |t| ≤ B ∧ ∀ i, HasDerivAt (g i) (g' i t) t ∧ g' i t ≠ η ∧ |g i t| ≤ K) :
-    ∃ (κ'' : ℝ → ℂ) (Φ Φ' : ℝ → ℝ), ∀ t ∈ Ioo a a',
-      HasDerivAt (fun s => w * m s * al s / (q s : ℂ)) (κ'' t) t ∧ w * m t * al t / (q t : ℂ) ≠ 0 ∧
-      HasDerivAt Φ (Φ' t) t ∧ |(κ'' t / (w * m t * al t / (q t : ℂ))).im| ≤ Φ' t ∧
-      |Φ t| ≤ k * K + 3 := by
-  choose Φ Φ' hΦ using fun i => major a a' K B η (g i) (g' i) hη fun t ht =>
-    ⟨((h t ht).2.2.2.2.2.2.2.2.2 i).1, ((h t ht).2.2.2.2.2.2.2.2.2 i).2.1,
-      ((h t ht).2.2.2.2.2.2.2.2.2 i).2.2, (h t ht).2.2.2.2.2.2.2.2.1⟩
-  obtain ⟨Ψ, Ψ', hΨ⟩ := major a a' 2 B η (fun s => Real.arctan ((al s).im / (al s).re))
-    (fun s => (al' s / al s).im) hη fun t ht => by
-      obtain ⟨-, h2, -, -, h5, -, -, h8, h9, -⟩ := h t ht
-      refine ⟨?_, h8, ?_, h9⟩
-      · have hre : HasDerivAt (fun s => (al s).re) (al' t).re t :=
-          Complex.reCLM.hasFDerivAt.comp_hasDerivAt t h2
-        have him : HasDerivAt (fun s => (al s).im) (al' t).im t :=
-          Complex.imCLM.hasFDerivAt.comp_hasDerivAt t h2
-        refine ((him.div hre h5).arctan).congr_deriv ?_
-        have hn : (al t).re * (al t).re + (al t).im * (al t).im ≠ 0 := by
-          have := mul_self_pos.2 h5
-          have := mul_self_nonneg (al t).im
-          linarith
-        have hn' : (al t).re ^ 2 + (al t).im ^ 2 ≠ 0 := by rw [sq, sq]; exact hn
-        simp only [Complex.div_im, Complex.normSq_apply, Pi.div_apply]
-        field_simp
-      · have h1 := Real.arctan_lt_pi_div_two ((al t).im / (al t).re)
-        have h2 := Real.neg_pi_div_two_lt_arctan ((al t).im / (al t).re)
-        have := Real.pi_le_four
-        rw [abs_le]; constructor <;> linarith
-  refine ⟨fun t => (m' t / m t + al' t / al t - ((q' t / q t : ℝ) : ℂ)) * (w * m t * al t / (q t : ℂ)),
-    fun s => ∑ i, Φ i s + Ψ s, fun s => ∑ i, Φ' i s + Ψ' s, fun t ht => ?_⟩
-  obtain ⟨h1, h2, h3, h4, h5, h6, h7, -, -, -⟩ := h t ht
-  have hal : al t ≠ 0 := fun e => h5 (by rw [e]; rfl)
-  have hq : (q t : ℂ) ≠ 0 := by exact_mod_cast h6
-  have hne : w * m t * al t / (q t : ℂ) ≠ 0 := div_ne_zero (mul_ne_zero (mul_ne_zero hw h4) hal) hq
-  refine ⟨?_, hne, ?_, ?_, ?_⟩
-  · refine (((h1.const_mul w).mul h2).div h3.ofReal_comp hq).congr_deriv ?_
-    simp only [Pi.mul_apply]
-    push_cast
-    field_simp
-  · exact (HasDerivAt.fun_sum fun i _ => (hΦ i t ht).1).add (hΨ t ht).1
-  · rw [mul_div_assoc, div_self hne, mul_one, Complex.sub_im, Complex.add_im, Complex.ofReal_im,
-      sub_zero]
-    exact le_trans (abs_add_le _ _) (add_le_add (le_trans h7
-      (Finset.sum_le_sum fun i _ => (hΦ i t ht).2.1)) (hΨ t ht).2.1)
-  · have e1 : |∑ i, Φ i t| ≤ k * (K + 2 * η * B) := by
-      calc _ ≤ ∑ i, |Φ i t| := Finset.abs_sum_le_sum_abs _ _
-        _ ≤ ∑ _i : Fin k, (K + 2 * η * B) := Finset.sum_le_sum fun i _ => (hΦ i t ht).2.2
-        _ = _ := by simp [mul_add]
-    have e2 := (hΨ t ht).2.2
-    have e3 := abs_add_le (∑ i, Φ i t) (Ψ t)
-    show |∑ i, Φ i t + Ψ t| ≤ _
-    nlinarith
-
 section
 variable {X V : Type} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
   [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
@@ -184,9 +91,6 @@ theorem isChainPolynomialMap_differentiableAt (h1 : K1) {C : KhovanskiiChain X} 
     (hx : x ∈ C.U) : DifferentiableAt ℝ F x :=
   (((h1 X C).1 hC V d F hF).differentiableOn one_ne_zero).differentiableAt (hC.1.mem_nhds hx)
 
-theorem toV (h1 : K1) {C : KhovanskiiChain X} {d : ℕ} {f : X → ℝ} (hf : Pol C d f) : IsChainPolynomialMap C d f :=
-  ((h1 X C).2.2.2.2.1 d f).2 hf
-
 theorem isChainPolynomialMap_fderiv (h1 : K1) {C : KhovanskiiChain X} {α d : ℕ} {ξ : X → X →L[ℝ] X} (hC : Nice C α ξ) {F : X → V}
     (hF : IsChainPolynomialMap C d F) (e : X) : IsChainPolynomialMap C (d + α) (fun x => fderiv ℝ F x (ξ x e)) := by
   intro l
@@ -194,34 +98,6 @@ theorem isChainPolynomialMap_fderiv (h1 : K1) {C : KhovanskiiChain X} {α d : �
   have := (l.hasFDerivAt.comp x (isChainPolynomialMap_differentiableAt h1 hC.smooth hF hx).hasFDerivAt).fderiv
   show _ = fderiv ℝ (l ∘ F) x (ξ x e)
   rw [this]; rfl
-
-theorem isChainPolynomialMap_fderiv_apply_field (h1 : K1) {C : KhovanskiiChain X} {α d e : ℕ} {ξ : X → X →L[ℝ] X} (hC : Nice C α ξ) {F : X → V}
-    (hF : IsChainPolynomialMap C d F) {t : X → X} (ht : IsChainPolynomialMap C e t) :
-    IsChainPolynomialMap C (d + α + e) (fun x => fderiv ℝ F x (ξ x (t x))) :=
-  (h1 X C).2.2.2.2.2.1 V (d + α) e (fun x => (fderiv ℝ F x).comp (ξ x)) t
-    (fun v => isChainPolynomialMap_fderiv h1 hC hF v) ht
-
-theorem exists_u (h1 : K1) {C : KhovanskiiChain X} {α : ℕ} {ξ : X → X →L[ℝ] X} (hC : Nice C α ξ) (ζ : X → X)
-    (E : Finset X) (hE : ∀ x ∈ E, x ∈ C.U ∧ ζ x ≠ 0) :
-    ∃ u, Pol C 1 u ∧ ∀ x ∈ E, fderiv ℝ u x (ζ x) ≠ 0 := by
-  classical
-  induction E using Finset.induction_on with
-  | empty => exact ⟨fun _ => 0, .mono (by omega) (.const 0), by simp⟩
-  | insert x E _ ih =>
-    obtain ⟨u, hu, hu'⟩ := ih fun y hy => hE y (Finset.mem_insert_of_mem hy)
-    obtain ⟨hxU, hx0⟩ := hE x (Finset.mem_insert_self _ _)
-    obtain ⟨g, hg, hg'⟩ := hC.sep x hxU _ hx0
-    obtain ⟨l, -, -, hl⟩ := avoid (insert x E) (fun y => fderiv ℝ u y (ζ y))
-      (fun y => fderiv ℝ g y (ζ y)) (fun y hy => by
-        rcases Finset.mem_insert.1 hy with rfl | hy
-        · exact Or.inr hg'
-        · exact Or.inl (hu' y hy)) 1 one_pos
-    refine ⟨fun y => u y + l * g y, pol_lin hu (.gen hg) l, fun y hy => ?_⟩
-    have d1 := (isChainPolynomialMap_differentiableAt h1 hC.smooth (toV h1 hu) (hE y hy).1).hasFDerivAt
-    have d2 := (isChainPolynomialMap_differentiableAt h1 hC.smooth (toV h1 (.gen hg)) (hE y hy).1).hasFDerivAt
-    have : fderiv ℝ (fun y => u y + l * g y) y = _ := (d1.add (d2.const_mul l)).fderiv
-    rw [this]
-    simpa using hl y hy
 
 end
 

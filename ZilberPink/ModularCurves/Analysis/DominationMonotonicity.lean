@@ -22,8 +22,6 @@ theorem taylorDominationMono_holds : TaylorDominationMono := by
   calc ‖f t‖ ≤ κ * ‖aC l f ζ‖ * ρ ^ l := hb t ht
     _ ≤ κ' * ‖aC l f ζ‖ * ρ ^ l := by gcongr
 
-theorem one_le_of_taylorDomination {μ : ℕ} {κ ρ : ℝ} {f : ℂ → ℂ} {ζ : ℂ} (h : TaylorDomination μ κ ρ f ζ) : 1 ≤ κ := h.1
-
 def spanCoefficientFun {N δ : ℕ} (g : Fin N → ℂ → ℂ) (w : Fin (δ + 1) → Fin N → ℂ) (i : Fin (δ + 1)) (q : ℂ) :
     ℂ :=
   ∑ j, w i j * g j q
@@ -54,22 +52,6 @@ theorem qParamOne_natCast_mul (k : ℕ) (u : ℂ) : ee ((k : ℂ) * u) = ee u ^ 
   rw [← Complex.exp_nat_mul]
   congr 1
   ring
-
-theorem taylorCoeffTupleAtZero_zero {N δ : ℕ} (K : ℕ) (g : Fin N → ℂ → ℂ) :
-    taylorCoeffTupleAtZero K g (0 : Fin (δ + 1) → Fin N → ℂ) = 0 := by
-  funext k i
-  have h0 : spanCoefficientFun g (0 : Fin (δ + 1) → Fin N → ℂ) i = 0 := by
-    funext q
-    simp [spanCoefficientFun]
-  simp only [taylorCoeffTupleAtZero, h0, aC, Pi.zero_apply]
-  rw [iteratedDeriv_eq_iteratedFDeriv]
-  simp
-
-theorem taylorCoeffTupleAtZero_const_ne :
-    taylorCoeffTupleAtZero 0 (fun _ : Fin 1 => fun _ : ℂ => (1 : ℂ)) (fun _ _ => (1 : ℂ)) ≠ (0 : Fin 1 → Fin 1 → ℂ) := by
-  intro h
-  have h0 := congrFun (congrFun h 0) 0
-  simp [taylorCoeffTupleAtZero, spanCoefficientFun, aC] at h0
 
 end
 

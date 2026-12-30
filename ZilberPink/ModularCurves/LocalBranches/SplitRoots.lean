@@ -180,10 +180,6 @@ end
 
 end SplitRootGerms
 
-theorem monic_splits_after_ramification : P2b := fun F hF => SplitRootGerms.exists_ram_map_eq_prod_of_natDegree _ F hF rfl
-
 theorem roots_after_ramification_finite : P2c := SplitRootGerms.roots_after_ramification_finite_aux
-
-theorem P2_holds : P2 := ⟨root_lifts_after_ramification, monic_splits_after_ramification, roots_after_ramification_finite⟩
 
 end ZilberPinkModularCurves.P

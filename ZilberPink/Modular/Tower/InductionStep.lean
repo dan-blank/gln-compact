@@ -26,9 +26,6 @@ def concatParameters {ℓ : ℕ} (π πf : Par ℓ) : Par ℓ where
     | left i => simpa using (tendsto_pi_nhds.1 π.lam_tendsto i)
     | right i => simpa using (tendsto_pi_nhds.1 πf.lam_tendsto i)
 
-theorem lam_cat {ℓ : ℕ} (π πf : Par ℓ) (m : ℕ) :
-    (concatParameters π πf).lam m = Fin.append (π.lam m) (πf.lam m) := rfl
-
 theorem nu_cat {ℓ : ℕ} (π πf : Par ℓ) (m : ℕ) (E : Fin ℓ → ℂ) :
     (concatParameters π πf).nu m E = Fin.append (π.nu m E) (πf.nu m E) := by
   funext j
@@ -63,10 +60,6 @@ def pr2 (r1 r2 p1 p2 N : ℕ) :
 theorem pr1_apply (r1 r2 p1 p2 N : ℕ) (w : (Fin (r1 + r2) → ℂ) × (Fin (p1 + p2) → ℂ) × (Fin N → ℂ)) :
     pr1 r1 r2 p1 p2 N w =
       (fun i => w.1 (Fin.castAdd r2 i), fun j => w.2.1 (Fin.castAdd p2 j), w.2.2) := rfl
-
-theorem pr2_apply (r1 r2 p1 p2 N : ℕ) (w : (Fin (r1 + r2) → ℂ) × (Fin (p1 + p2) → ℂ) × (Fin N → ℂ)) :
-    pr2 r1 r2 p1 p2 N w =
-      (fun i => w.1 (Fin.natAdd r1 i), fun j => w.2.1 (Fin.natAdd p1 j), w.2.2) := rfl
 
 theorem pr1_arg_concatParameters {N ℓ : ℕ} (π πf : Par ℓ) (m : ℕ) (y : X N ℓ) :
     pr1 π.r πf.r π.p πf.p N ((concatParameters π πf).arg m y) = π.arg m y := by

@@ -378,6 +378,4 @@ theorem E1b_holds : E1b := by
   obtain ⟨a, -, hca⟩ := hnS k hk
   exact ⟨a, hca⟩
 
-theorem E1_holds : E1 := ⟨E1a_holds, E1b_holds⟩
-
 end ZilberPinkModularCurves.E

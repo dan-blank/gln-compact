@@ -3,7 +3,6 @@ import ZilberPink.Modular.Reduction.Statement
 import ZilberPink.ModularCurves.AxSchanuel.Main
 import ZilberPink.ModularCurves.LocalBranches.Main
 import ZilberPink.ModularCurves.JInvariant.Lemmas
-import ZilberPink.ModularCurves.JInvariant.Main
 import ZilberPink.ModularCurves.JInvariant.Surjectivity
 import ZilberPink.ModularCurves.JInvariant.LatticeJInvariant
 import ZilberPink.ModularCurves.GeneralField.FinitenessAlgebraicity

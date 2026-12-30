@@ -435,21 +435,6 @@ def E2 : Prop :=
   ∀ (n : ℕ) (P : ℕ → Fin n → TT E) (Er : ℕ → ℝ), Bad P → (∀ m, 1 ≤ Er m) → HeightBoundAlongSequence P Er →
     (∀ ε : ℝ, 0 < ε → ∀ᶠ m in hyp, Er m ≤ ε * hN (P m) ^ 2) → False
 
-theorem core_of {s : ℕ} {κ : Fin s → ℂ} (m1 : M1 E) (c3 : C3 E κ) (c4 : C4 E κ) (e1 : E1 E κ)
-    (w1 : W1 E κ) (e2 : E2 E) (h : LegendreCurveHypothesis) (n : ℕ) : CoreAt E n := by
-  induction n using Nat.strong_induction_on with
-  | _ n ih =>
-    intro P hP h0
-    by_contra hc
-    have hb : Bad P := m1 n P ih hP h0
-      ((Ultrafilter.eventually_not.2 hc).mono fun m hm => Nat.lt_of_not_le hm)
-    by_cases hs : ∃ j : ℕ, ∀ᶠ m in hyp, hN (P m) ≤ (EllipticDegreeScale κ P m : ℝ) ^ j
-    · exact c4 n P hb (c3 n P hb hs)
-    · have hl : Large κ P := fun j =>
-        (Ultrafilter.eventually_not.2 fun hj => hs ⟨j, hj⟩).mono fun m hm => lt_of_not_ge hm
-      obtain ⟨Er, h1, h2, h3⟩ := w1 h n P hl (e1 n P hb hl)
-      exact e2 n P Er hb h1 h2 h3
-
 def AlgebraicEllipticRankBound : Prop :=
   ∀ (ι : Type) [Fintype ι] (P : ℕ → ι → TT E), (∀ m i, Alg (P m i)) →
     ∀ᶠ m in hyp, rkR (Lam (P m)) ≤ rkR (EventualEllipticRelations P) + trdegPointSequence P
@@ -534,25 +519,6 @@ structure Leaves : Prop where
   o1 : ∀ E {s} (κ : Fin s → ℂ), Base E κ → G1 E → ComplexEllipticRankBound E → O1 E
   zpa : (LegendreCurveHypothesis → ∀ E, O1 E) → ZilberPinkAtypicalInEllipticPowers
   opt : ZilberPinkAtypicalInEllipticPowers → FiniteOptimalInEllipticPowers
-
-theorem zilberPink_ellipticPowers_of_leaves (l : Leaves) : ZilberPinkAtypicalInEllipticPowers ∧ FiniteOptimalInEllipticPowers ∧ LegendreLatticeExists := by
-  have hO : LegendreCurveHypothesis → ∀ E, O1 E := fun h E => by
-    obtain ⟨s, κ, hk⟩ := l.rho E (l.q0 E) (l.q1 E)
-    have ha := l.act E κ hk (l.q0 E) (l.q1 E) l.aut
-    have hc := l.con E κ hk (l.q0 E) (l.q1 E)
-    have b : Base E κ := ⟨hk, l.q0 E, l.q1 E, l.aut, ha, hc, l.hat E κ hk (l.q0 E) l.aut hc,
-      l.om E κ hk (l.q0 E), l.ht E κ hk (l.q0 E) (l.q1 E) ha, l.b2 E (l.q1 E)⟩
-    have hres := l.res E κ b (l.end0 E (l.q0 E))
-    have hax := l.ax E κ b hres
-    have hwz := l.wz E κ b hax
-    have hm2 := l.m2 E κ b
-    have hred := l.red E (l.q0 E)
-    have hr8 := l.r8 E κ b (l.r7 E κ b (l.r6 E κ b hm2 hwz (l.r4m E κ b l.r4q))) (l.fin E κ b hres)
-    exact l.o1 E κ b (l.g1 E κ b hred (l.t2 E κ b)) (l.kc E κ b (l.t2 E κ b) (l.t3 E κ b) (l.k0 E κ b
-      (core_of E (l.m1 E κ b) (l.c3 E κ b (l.masserHeightLowerBound₂ E κ b) l.pilaWilkie (l.c1 E) (l.c2 E κ b hax))
-        (l.c4 E κ b hm2 hwz) (l.e1 E κ b hm2 (l.p1 E κ b) (l.p6 E κ b l.p5a (l.p3 E κ b hred))
-          (l.p7 E κ b) hr8) (l.w1 E κ b) (l.e2 E κ b (l.w2 E κ b l.w0 (l.w2a E κ b hres))) h)))
-  exact ⟨l.zpa hO, l.opt (l.zpa hO), l.ex⟩
 
 end
 

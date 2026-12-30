@@ -143,7 +143,6 @@ theorem ideal (h : D.Adm U y) (l : D.md U y ≤ D.sd y) : ∀ x ∈ U, ∀ z ∈
     mem_realSpan_iff.2 fun φ => ⟨mem_realSpan_iff.1 m.2.2 φ, mem_lieTransporter.2 fun x u => by
       rw [ad_alt, ← phi_ad]; exact neg_mem (mem_realSpan_iff.1 (e.ge ⟨(normalises_of_isAdmissible h).2.2 x u, _, rfl⟩).1 φ)⟩⟩
   exact fun x u z k => mem_lieTransporter.1 (this k).2 x u
-theorem kq (a b : CoordVector D.n ℚ) : cq a ⬝ᵥ killingFormMatrix D.L ℝ *ᵥ cq b = (a ⬝ᵥ killingFormMatrix D.L ℚ *ᵥ b : ℚ) := by simp [cq, killingFormMatrix, mulVec, dotProduct]
 theorem ad_intCast_map_ofReal (a : CoordVector D.n ℤ) : (ad D.L ℝ (cq (cz a))).map Complex.ofReal = (ad D.L ℤ a).map (algebraMap ℤ ℂ) := by
   rw [ad_ratCast_eq, ad_intCast]; ext; simp [qr, zq]
 

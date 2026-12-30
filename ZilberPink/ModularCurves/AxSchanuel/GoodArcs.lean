@@ -172,8 +172,6 @@ theorem I1a_holds : I1a := by
     fun F hF => ⟨vanish_transfer hα' hI F hF, vanish_transfer hα hI' F hF⟩
   exact ⟨fun h F hF => (key F hF).symm.trans (h F hF), fun h F hF => (key F hF).trans (h F hF)⟩
 
-theorem I1b_holds : I1b := fun _ _ _ hα hS z => fibre_countable hα hS z
-
 theorem I1c_holds : I1c := by
   intro n C α0 α hS hα hg ι _ A hA W O pick hW hO hpick
   have hT : ∀ m ∈ {m : ι | ¬ Good α0 (A m)}, {u | u ∈ UpperHalfPlaneSet₅ ∧ α u ∈ A m '' UpperHalfPlaneSet₅}.Countable := by

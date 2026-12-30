@@ -38,10 +38,6 @@ theorem iterate_ack_le_ack_succ (m : ℕ) {k R : ℕ} (h : 2 * k ≤ R) : (ack (
 theorem iterate_pw_le_iterate_ack_three (k R : ℕ) : pw^[k] R ≤ (ack 3)^[2 * k] R :=
   (pw_mono.iterate_le_of_le (g := (ack 3)^[2]) pw_le_ackermann_three k R).trans (congrFun (Function.iterate_mul _ 2 k) R).ge
 theorem iterate_pw_le_ack_four {k R : ℕ} (h : 4 * k ≤ R) : pw^[k] R ≤ ack 4 R := (iterate_pw_le_iterate_ack_three k R).trans (iterate_ack_le_ack_succ 2 (by omega))
-theorem loop_le (m k R : ℕ) : (ack m)^[k] R ≤ ack (m + 1) (R + k) :=
-  ((ack_mono_right m).iterate k (lt_ack_right _ R).le).trans (ack_succ_add_eq_iterate m R k).ge
-theorem iterate_pw_le_ack_four_add (k R : ℕ) : pw^[k] R ≤ ack 4 (R + 2 * k) := (iterate_pw_le_iterate_ack_three k R).trans (loop_le 3 _ R)
-
 def SmallElementCondition {K : Type} [CommRing K] (R : ℕ) (z : K) : Prop :=
   ∃ P : Polynomial ℤ, P ≠ 0 ∧ P.natDegree ≤ R ∧ (∀ i, |P.coeff i| ≤ R) ∧ Polynomial.aeval z P = 0
 def SmallMvPolynomialCondition {σ K : Type} [CommRing K] (R : ℕ) (P : MvPolynomial σ K) : Prop := P.totalDegree ≤ R ∧ ∀ m, SmallElementCondition R (P.coeff m)
@@ -179,20 +175,6 @@ theorem SmallElementCondition.add (h : SmallElementCondition R x) (h' : SmallEle
   simpa using smallAlgebraic_sum (s := univ) (f := ![x, y]) l fun a _ => by fin_cases a <;> assumption
 theorem SmallElementCondition.mul (h : SmallElementCondition R x) (h' : SmallElementCondition R y) (l : 2 ≤ R) : SmallElementCondition (pw^[4] R) (x * y) := by
   simpa using smallAlgebraic_prod (s := univ) (f := ![x, y]) l fun a _ => by fin_cases a <;> assumption
-theorem smallAlgebraic_of_monic_relation {n : ℕ} {c : Fin (n + 1) → K} (l : n + 1 ≤ R) (h : ∀ i, SmallElementCondition R (c i)) (e : z ^ (n + 1) = -∑ i, c i * z ^ i.1) :
-    SmallElementCondition (pw^[4] R) z := by
-  let w : (Fin (n + 1) → Fin (R + 1)) × Fin (n + 1) → K := fun a => z ^ a.2.1 * exponentIndexedValue R c a.1
-  have l' := l.trans (self_le_pw R)
-  refine SmallAlgebraicClosureOps.sm (B := pw (pw R)) (v := w) (i₀ := 0) (fun ⟨a, j⟩ => ?_) (by simp [w, jv0]) R.factorial_pos
-    ((fac_le R).trans (self_le_pw _)) ((Fintype.card_prod _ _).trans_le (mul_le (card_fun_fin_succ_le (by simpa using l)) (by simpa using l')))
-  show L w _ (_ * (_ * _))
-  rw [mul_assoc, ← mul_assoc z, ← pow_succ']
-  rcases (Nat.lt_succ_iff.1 j.2).lt_or_eq with k | k
-  · simpa using ((L.base (v := w) (a, ⟨j + 1, by omega⟩)).small_bound_int_mul R !).mono (by simpa using (fac_le R).trans (self_le_pw _))
-  · convert ((L.sum fun i (_ : i ∈ univ) => (joint (h i) a).app (z := z ^ i.1) fun b => L.base (v := w) (b, i)).small_bound_int_mul (-1)).mono
-      (B' := pw (pw R)) (by simpa using mul_le l' le_rfl) using 1
-    simp only [k, e, Int.cast_neg, Int.cast_one, neg_mul, one_mul, mul_neg, sum_mul, mul_sum, ← sum_neg_distrib]
-    exact sum_congr rfl fun i _ => by ring
 end
 
 section
@@ -205,17 +187,6 @@ theorem SmallElementCondition.inv (h : SmallElementCondition R z) : SmallElement
   let _ := invertibleOfNonzero z0
   exact ⟨P.reverse, mt reverse_eq_zero.1 a, P.reverse_natDegree_le.trans b, fun i => (coeff_reverse P i).symm ▸ c _,
     (eval₂_reverse_eq_zero_iff _ z P).2 d⟩
-theorem smallAlgebraic_of_root {p : K[X]} (l : 2 ≤ R) (p0 : p ≠ 0) (d : p.natDegree ≤ R) (h : ∀ i, SmallElementCondition R (p.coeff i)) (e : p.eval z = 0) :
-    SmallElementCondition (pw^[8] R) z := by
-  have lc : p.coeff p.natDegree ≠ 0 := leadingCoeff_ne_zero.2 p0
-  rw [eval_eq_sum_range, sum_range_succ] at e
-  generalize p.natDegree = n at *
-  rcases n with _ | n
-  · simp [lc] at e
-  refine smallAlgebraic_of_monic_relation (R := pw^[4] R) (c := fun i => (p.coeff (n + 1))⁻¹ * p.coeff i) (d.trans (self_le_iterate_pw _ _))
-    (fun i => (h _).inv.mul (h _) l) ?_
-  simp only [mul_assoc, ← mul_sum]
-  rw [← sum_range fun i => p.coeff i * z ^ i, eq_neg_of_add_eq_zero_left e, mul_neg, neg_neg, inv_mul_cancel_left₀ lc]
 end
 
 section

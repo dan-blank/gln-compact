@@ -5,26 +5,15 @@ noncomputable section
 namespace ShimuraEffective
 open ShimuraZilberPink MvPolynomial
 
-def exponentialTowerBaseTwo : ℕ → ℕ → ℕ
-  | 0, x => x
-  | k + 1, x => 2 ^ exponentialTowerBaseTwo k x
-
 variable {n : ℕ} (L : LieLat n) (J₀ : Fin n → ℝ) (Γ : Subgroup (GL (Fin n) ℤ))
 
 def Small (s : ℕ) : Prop := n ≤ s ∧ ∀ i j k, |L.c i j k| ≤ s
-
-def Index (s : ℕ) : Prop := (∀ γ ∈ Γ, IsAut L J₀ γ) ∧
-  ∃ T : Finset (GL (Fin n) ℤ), T.card ≤ s ∧ ∀ γ, IsAut L J₀ γ → ∃ t ∈ T, t⁻¹ * γ ∈ Γ
 
 def IsIrreducibleComponentOf (W Z : Set (Fin n → ℝ)) : Prop := Maximal (fun Y => Subvariety L J₀ Γ Y ∧ Y ⊆ Z) W
 
 def Cut (δ : ℕ) (V : Set (Fin n → ℝ)) : Prop :=
   ∃ T : Set (Fr L J₀ → ℂ), (∀ f ∈ T, ∃ k ≤ δ, IsForm L J₀ Γ k f) ∧
     V = {J ∈ dom L J₀ | ∀ f ∈ T, ∀ B, IsFrame L J₀ J B → f B = 0}
-
-def OptimalSubvarietyBound (C : ℕ → ℕ) : Prop := ∀ V, Closed L J₀ Γ V → (∃ δ, Cut L J₀ Γ δ V) ∧ ∀ δ, Cut L J₀ Γ δ V →
-  {W | Optimal L J₀ Γ V W}.Finite ∧ {W | Optimal L J₀ Γ V W}.ncard ≤ C δ ∧
-    ∀ W, Optimal L J₀ Γ V W → ∃ Z, Cut L J₀ Γ (C δ) Z ∧ IsIrreducibleComponentOf L J₀ Γ W Z
 
 def lev (M : ℕ) : Subgroup (GL (Fin n) ℤ) :=
   Subgroup.closure {γ | IsAut L J₀ γ ∧ ∀ i j, (M : ℤ) ∣ (γ.1 - 1) i j}
@@ -74,30 +63,9 @@ def Bound (M : ℕ) (ζ : ℂ) (C : ℕ → ℕ → ℕ) (κ : ℕ) : Prop :=
       OptimalSubvarietiesBounded₂ L J₀ Γ θ K (C δ e * (D : ℝ) ^ (1 / (e : ℝ))) ((C δ 1 * D : ℝ) ^ κ) V
 
 def kap (s : ℕ) : ℕ := ack 20 (s + 9)
-def TowerBound₂ (n κ δ e : ℕ) : ℕ := exponentialTowerBaseTwo (n ^ 2 + 99) (δ + e + κ)
-
 def All (P : ∀ {n : ℕ} (_ : LieLat n) (_ : Fin n → ℝ) (_ _ : ℕ), Prop) : Prop :=
   ∀ (n : ℕ) (L : LieLat n) (J₀ : Fin n → ℝ) (M s : ℕ), J₀ ∈ pts L → Small L s → 0 < M → 3 ∣ M → M ≤ s → P L J₀ M s
 
 def Uniform : Prop := All fun L J₀ M _ => ∃ (R r : ℕ) (θ : Fin r → Fr L J₀ → ℂ), ∃ ζ C κ,
   Model L J₀ θ M R ζ ∧ Bound L J₀ θ M ζ C κ
-def Written : Prop := All fun {n} L J₀ M _ => ∃ (κ r : ℕ) (θ : Fin r → Fr L J₀ → ℂ), ∃ ζ,
-  Model L J₀ θ M κ ζ ∧ Bound L J₀ θ M ζ (TowerBound₂ n κ) κ
-def Relative : Prop := All fun {n} L J₀ M s => ∀ (r : ℕ) (θ : Fin r → Fr L J₀ → ℂ) ζ,
-  Model L J₀ θ M s ζ → Bound L J₀ θ M ζ (TowerBound₂ n (kap s)) (kap s)
-def Models : Prop := All fun L J₀ M s => ∃ (r : ℕ) (θ : Fin r → Fr L J₀ → ℂ), ∃ ζ, Model L J₀ θ M (kap s) ζ
-def Effective : Prop := All fun {n} L J₀ M s => ∃ (r : ℕ) (θ : Fin r → Fr L J₀ → ℂ), ∃ ζ,
-  Model L J₀ θ M (kap s) ζ ∧ Bound L J₀ θ M ζ (TowerBound₂ n (kap (kap s))) (kap (kap s))
-def EffectiveOptimalBound : Prop := ∀ (n : ℕ) (L : LieLat n) (J₀ : Fin n → ℝ) (Γ : Subgroup (GL (Fin n) ℤ)) (s : ℕ),
-  J₀ ∈ pts L → Small L s → Index L J₀ Γ s → OptimalSubvarietyBound L J₀ Γ fun δ => ack 22 (δ + s + 1)
-def UniformOptimalBound : Prop := ∀ (n : ℕ) (L : LieLat n) (J₀ : Fin n → ℝ) (Γ : Subgroup (GL (Fin n) ℤ)),
-  J₀ ∈ pts L → Arithmetic L J₀ Γ → ∃ C, OptimalSubvarietyBound L J₀ Γ C
-
-theorem le_kap (s : ℕ) : s ≤ kap s := (Nat.le_add_right s 9).trans (lt_ack_right 20 _).le
-
-theorem effective_of (a : Relative) (b : Models) : Effective := fun n L J₀ M s h₀ h₁ h₂ h₃ h₄ => by
-  obtain ⟨r, θ, ζ, h⟩ := b n L J₀ M s h₀ h₁ h₂ h₃ h₄
-  exact ⟨r, θ, ζ, h, a n L J₀ M (kap s) h₀ ⟨h₁.1.trans (le_kap s), fun i j k => (h₁.2 i j k).trans (by exact_mod_cast le_kap s)⟩
-    h₂ h₃ (h₄.trans (le_kap s)) r θ ζ h⟩
-
 end ShimuraEffective

@@ -10,9 +10,6 @@ def A (k R : ℕ) : ℕ := (ack 6)^[k] R
 structure IsGrowthScale (F : ℕ → ℕ) : Prop where
   mono : Monotone F
   le : ∀ R, A 9 R ≤ F R
-def nx (F : ℕ → ℕ) : ℕ → ℕ := F^[99]
-def lp (F : ℕ → ℕ) (R : ℕ) : ℕ := F^[F R] R
-
 def IsSmallAlgebraicNumber {K : Type} [CommRing K] (R : ℕ) (z : K) : Prop :=
   ∃ P : Polynomial ℤ, P ≠ 0 ∧ P.natDegree ≤ R ∧ (∀ i, |P.coeff i| ≤ R) ∧ Polynomial.aeval z P = 0
 def IsSmallPolynomial {σ K : Type} [CommRing K] (R : ℕ) (P : MvPolynomial σ K) : Prop := P.totalDegree ≤ R ∧ ∀ m, IsSmallAlgebraicNumber R (P.coeff m)
@@ -35,10 +32,6 @@ def cd (K α : Type) [FiniteCoordinates₂ K α] : ℕ := Fintype.card (FiniteCo
 structure FieldRelationFamily (K : Type) where
   W : Type
   r : W → K → K → Prop
-def thC : FieldRelationFamily ℂ := ⟨Unit, fun _ x y => x = y⟩
-def thR : FieldRelationFamily ℝ := ⟨Unit, fun _ x y => x ≤ y⟩
-def complexValuationTheory : FieldRelationFamily ℂ := ⟨{O : ValuationSubring ℂ // O ≠ ⊤}, fun O x y => O.1.valuation x ≤ O.1.valuation y⟩
-
 section
 variable {K : Type} [Field K] (T : FieldRelationFamily K) {α β : Type} [FiniteCoordinates₂ K α] [FiniteCoordinates₂ K β] (R : ℕ)
 def ev (a : α) (P : MvPolynomial (FiniteCoordinates₂.ι K α) K) : K := eval (FiniteCoordinates₂.e a) P
@@ -48,15 +41,5 @@ def Dfn (S : T.W → α → Prop) : Prop := ∀ w a w' a', Eqv T R w a w' a' →
 variable (K)
 def Pol (f : α → β) : Prop := ∀ j, ∃ P, IsSmallPolynomial R P ∧ ∀ a, FiniteCoordinates₂.e (K := K) (f a) j = ev a P
 def Als (b : β) : Prop := ∀ j, IsSmallAlgebraicNumber R (FiniteCoordinates₂.e (K := K) b j)
-def IsRootOfSmallPolynomials (a : α) (b : β) : Prop := ∀ j, ∃ P : MvPolynomial (FiniteCoordinates₂.ι K (α × K)) K, IsSmallPolynomial R P ∧
-  ev (a, FiniteCoordinates₂.e (K := K) b j) P = 0 ∧ ∃ t : K, ev (a, t) P ≠ 0
 end
-abbrev DefinableComplex {α : Type} [FiniteCoordinates₂ ℂ α] (R : ℕ) (S : α → Prop) : Prop := Dfn thC R fun _ => S
-abbrev DefinableReal {α : Type} [FiniteCoordinates₂ ℝ α] (R : ℕ) (S : α → Prop) : Prop := Dfn thR R fun _ => S
-abbrev DefinableValued {α : Type} [FiniteCoordinates₂ ℂ α] (R : ℕ) (S : ValuationSubring ℂ → α → Prop) : Prop := Dfn complexValuationTheory R fun O => S O.1
-def HoldsAtPlacesAbove (b : ℕ) (P : ℕ → ValuationSubring ℂ → Prop) : Prop :=
-  ∀ p : ℕ, p.Prime → b < p → ∀ V : ValuationSubring ℂ, V.valuation p < 1 → P p V
-def InFieldWithHouseBound {σ : Type} (k : IntermediateField ℚ ℂ) (η : ℝ) (x : σ → ℂ) : Prop := FiniteDimensional ℚ k ∧ 0 ≤ η ∧ ∃ s : ℂ, s ≠ 0 ∧
-  ∀ i : Option σ, s * i.elim 1 x ∈ k ∧ IsIntegral ℤ (s * i.elim 1 x) ∧ ∀ τ : ℂ ≃+* ℂ, ‖τ (s * i.elim 1 x)‖ ≤ Real.exp η
-
 end ShimuraEffective

@@ -66,8 +66,6 @@ theorem fn_spec (f : O) : ∃ g : ℂ → ℂ, AnalyticAt ℂ g 0 ∧ fn f =ᶠ[
 def evaluationAux (F : Polynomial O) (s : ℂ) : Polynomial ℂ :=
   ∑ j ∈ Finset.range (F.natDegree + 1), Polynomial.C (fn (F.coeff j) s) * Polynomial.X ^ j
 
-theorem ev_const (c : ℂ) : ev (O.const c) = c := rfl
-
 theorem ev_coordinateGerm : ev tG = 0 := rfl
 
 theorem ev_ram (e : ℕ+) (f : O) : ev (ram e f) = ev f := by
@@ -81,10 +79,6 @@ theorem ramify_coordinateGerm (e : ℕ+) : ram e tG = tG ^ (e : ℕ) := by
     ((fun t : ℂ => t : ℂ → ℂ) : G0) ^ (e : ℕ)
   rw [← Germ.coe_pow]
   rfl
-
-theorem act_one {n : ℕ} (z : Fin n → ℂ) : act (fun _ => 1) z = z := by
-  funext k
-  simp [act, moebiusActionComplex]
 
 theorem localParameter_ne_zero : tG ≠ 0 := by
   intro h
@@ -187,10 +181,6 @@ def P5 : Prop :=
   ∀ (n : ℕ) (V : Curve n), V.S.Nonempty →
     ∃ 𝓑 : Set (Piece n), 𝓑.Finite ∧ (∀ β ∈ 𝓑, Over β V) ∧
       ∃ V0 : Set (Fin n → ℂ), V0.Finite ∧ V.V ⊆ V0 ∪ ⋃ β ∈ 𝓑, modularJTuple₂ '' (β.β '' R)
-
-def BlockP : Prop := P0 ∧ P1 ∧ P2 ∧ P3 ∧ P4 ∧ P5
-
-def BlockP_given_J : Prop := J1 → J2 → J3 → BlockP
 
 end
 

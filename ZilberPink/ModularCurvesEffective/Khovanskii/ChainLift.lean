@@ -128,23 +128,6 @@ theorem hasKhovanskiiBound_of_subset {C D : KhovanskiiChain X} {b : ℕ → ℕ}
   · exact Or.inl ⟨g, hG hg, rfl⟩
   · exact Or.inr ⟨l, rfl⟩
 
-omit [FiniteDimensional ℝ X] in
-theorem hasKhovanskiiBound_of_cover {C : KhovanskiiChain X} {b : ℕ → ℕ} (n : ℕ) (O : Fin n → Set X) (hO : C.U ⊆ ⋃ i, O i)
-    (h : ∀ i, HasKhovanskiiBound ⟨C.U ∩ O i, C.G⟩ b) : HasKhovanskiiBound C (fun M => n * b M) := by
-  classical
-  intro M W _ _ _ hM V _ _ _ F hF Z hZ
-  have hsub : Z ⊆ Finset.univ.biUnion fun i => Z.filter fun p => p.1 ∈ O i := by
-    intro p hp
-    obtain ⟨i, hi⟩ := mem_iUnion.1 (hO (hZ p hp).1.1)
-    exact Finset.mem_biUnion.2 ⟨i, Finset.mem_univ _, Finset.mem_filter.2 ⟨hp, hi⟩⟩
-  refine (Finset.card_le_card hsub).trans (Finset.card_biUnion_le.trans ?_)
-  calc _ ≤ ∑ _i : Fin n, b M := Finset.sum_le_sum fun i _ =>
-        h i M W hM V F (fun l => pol_le (C := C.ext W) (C' := (⟨C.U ∩ O i, C.G⟩ : KhovanskiiChain X).ext W)
-          (fun p hp => ⟨hp.1.1, hp.2⟩) (fun _ hg => hg) (hF l)) _ fun p hp =>
-          ⟨⟨⟨(hZ p (Finset.mem_filter.1 hp).1).1.1, (Finset.mem_filter.1 hp).2⟩, mem_univ _⟩,
-            (hZ p (Finset.mem_filter.1 hp).1).2⟩
-    _ = _ := by simp
-
 theorem subst {X V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V] {C : KhovanskiiChain X}
     (r : X → ℂ) {e : ℕ} {F : X → V} (hF : IsChainPolynomialMap (C.adj r) e F) :
     ∃ F' : X × ℂ → V, IsChainPolynomialMap (C.ext ℂ) e F' ∧ ∀ x ∈ C.U, F x = F' (x, r x) := by
@@ -256,16 +239,3 @@ theorem hasKhovanskiiBound_loc {C : KhovanskiiChain X} {b : ℕ → ℕ} {e : �
   · exact Or.inr (Or.inr hf)
 
 end ModularCurvesEffective.K.ChainPolynomialLift
-
-namespace ModularCurvesEffective.K
-
-open ChainPolynomialLift
-
-theorem K2a_holds : K2a := fun _ _ _ _ _ _ _ _ _ _ _ =>
-  ⟨fun φ e he hC hD hm hi hφ hG h => hasKhovanskiiBound_pullback φ e he hC hD hm hi hφ hG h, hasKhovanskiiBound_ext, cnt_of_hasKhovanskiiBound, hasKhovanskiiBound_of_cover⟩
-
-theorem K2b_holds : K2b := fun _ _ _ _ _ _ _ hC =>
-  ⟨fun r p hr hp hpr h => hasKhovanskiiBound_adj hC r p hr hp hpr h, fun _ hg h => hasKhovanskiiBound_loc hC hg h,
-    fun r _ _ _ _ _ hF => subst r hF⟩
-
-end ModularCurvesEffective.K

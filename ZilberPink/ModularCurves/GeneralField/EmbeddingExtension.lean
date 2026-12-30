@@ -156,8 +156,6 @@ namespace ZilberPinkModularCurves.C
 
 theorem C1_holds : ZilberPinkModularCurves.C.C1 := ZilberPinkModularCurves.C.ComplexFieldTransport.c1_main
 
-theorem embeddingExtension_holds : ZilberPinkModularCurves.C.G0a := ZilberPinkModularCurves.C.ComplexFieldTransport.embeddingExtension_aux
-
 theorem G0b_holds : ZilberPinkModularCurves.C.G0b := ZilberPinkModularCurves.C.ComplexFieldTransport.g0b_of ZilberPinkModularCurves.C.ComplexFieldTransport.embeddingExtension_aux
 
 theorem G0_holds : ZilberPinkModularCurves.C.G0 := ZilberPinkModularCurves.C.ComplexFieldTransport.g0_main

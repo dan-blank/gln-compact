@@ -1,9 +1,12 @@
 import Mathlib
 import ZilberPink.Khovanskii.Main
-import ZilberPink.ModularCurvesEffective.Pieces.Basic
-import ZilberPink.ModularCurvesEffective.Orbits.OrbitBound
-import ZilberPink.ModularCurvesEffective.Counting.PointCount
-import ZilberPink.ModularCurvesEffective.Khovanskii.Main
+import ZilberPink.ModularCurvesEffective.Khovanskii.PolynomialChains
+import ZilberPink.ModularCurvesEffective.Khovanskii.ChainBound.Part01
+import ZilberPink.ModularCurvesEffective.Khovanskii.ChainBound.Part02
+import ZilberPink.ModularCurvesEffective.Khovanskii.ChainBound.Part03
+import ZilberPink.ModularCurvesEffective.Khovanskii.PullbackEstimate
+import ZilberPink.ModularCurvesEffective.Khovanskii.ModularCount
+import ZilberPink.ModularCurvesEffective.Khovanskii.CuspSizes
 import ZilberPink.ModularEffective.Relations.LowCase
 import ZilberPink.ModularEffective.Relations.Tree
 import ZilberPink.ModularEffective.Germs.Rational

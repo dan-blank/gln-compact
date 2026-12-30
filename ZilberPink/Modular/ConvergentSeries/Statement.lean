@@ -53,8 +53,6 @@ def lowPart {σ : Type} [Fintype σ] (S : Finset σ) (n : ℕ) (f : MvPowerSerie
     MvPowerSeries σ ℂ :=
   fun α => if (∑ i ∈ S, α i) < n ∧ ∀ i, i ∉ S → α i = 0 then MvPowerSeries.coeff α f else 0
 
-def optPt {Y : Type} (s : ℂ) (y : Y → ℂ) : Option Y → ℂ := fun o => Option.elim o s y
-
 def nuPart {Y R Nu : Type} (γ : Y ⊕ (R ⊕ Nu) →₀ ℕ) : Nu →₀ ℕ :=
   (Finsupp.sumFinsuppEquivProdFinsupp (Finsupp.sumFinsuppEquivProdFinsupp γ).2).2
 
@@ -160,10 +158,6 @@ def B5b : Prop :=
     ∀ f ∈ ConvergentSeries (Option Y), ∃ h ∈ ConvergentSeries (Option Y),
       ∀ α : Option Y →₀ ℕ, μ ≤ α none → MvPowerSeries.coeff α (f - h * P) = 0
 
-def B5c : Prop :=
-  ∀ (Y : Type) [Fintype Y] (f : (Option Y → ℂ) → ℂ), AnalyticAt ℂ f 0 → ¬ (f =ᶠ[𝓝 0] 0) →
-    ∃ c : Y → ℤ, ¬ ((fun s : ℂ => f (optPt s (fun i => s * (c i : ℂ)))) =ᶠ[𝓝 0] 0)
-
 def B6a : Prop :=
   ∀ (σ K : Type) [Fintype σ] [Fintype K] (J : K → Type) [∀ k, Fintype (J k)]
     (a : ∀ k, J k → MvPowerSeries σ ℂ), (∀ k j, a k j ∈ ConvergentSeries σ) →
@@ -221,20 +215,6 @@ def ConvergentSeriesImplications : Prop :=
 
 theorem wnorm_zero {σ : Type} [Fintype σ] (ρ : σ → ℝ≥0) : wnorm ρ 0 = 0 := by
   simp [wnorm]
-
-theorem common_hypothesis_satisfiable_univ (V : Type) [Fintype V] (δ : ℕ) (G : V → MvPolynomial V ℂ) :
-    ∀ j, j ∉ (Finset.univ : Finset V) → G j ≠ 0 ∧
-      G j ∈ MvPolynomial.supported ℂ (insert j (↑(Finset.univ : Finset V) : Set V)) ∧
-      MvPolynomial.degreeOf j (G j) ≤ δ :=
-  fun j hj => absurd (Finset.mem_univ j) hj
-
-theorem order_hypotheses_satisfiable_empty :
-    IsStrictTotalOrder (Empty →₀ ℕ) (fun _ _ => False) ∧
-      (∀ a b c : Empty →₀ ℕ, False → (fun _ _ => False) (a + c) (b + c)) ∧
-      ∀ b : Empty →₀ ℕ, b ≠ 0 → False :=
-  ⟨{ trichotomous := fun a b _ _ => Subsingleton.elim a b,
-     irrefl := fun _ h => h, trans := fun _ _ _ h _ => h },
-   fun _ _ _ h => h, fun _ hb => hb (Subsingleton.elim _ _)⟩
 
 end
 

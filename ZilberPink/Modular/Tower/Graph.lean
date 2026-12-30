@@ -161,9 +161,6 @@ def baseCoordinatesLinearMap {N ℓ : ℕ} (A : (Fin N → ℂ) ≃ₗ[ℂ] (Fin
   map_add' z z' := by funext i; cases i <;> simp [baseCoordinates]
   map_smul' c z := by funext i; cases i <;> simp [baseCoordinates]
 
-theorem baseCoordinatesLinearMap_apply {N ℓ : ℕ} (A : (Fin N → ℂ) ≃ₗ[ℂ] (Fin N → ℂ)) (s : ℕ) (z : X N ℓ) :
-    baseCoordinatesLinearMap A s z = baseCoordinates A s z := rfl
-
 theorem baseCoordinates_sub {N ℓ : ℕ} (A : (Fin N → ℂ) ≃ₗ[ℂ] (Fin N → ℂ)) (s : ℕ) (z z' : X N ℓ) :
     baseCoordinates A s (z - z') = baseCoordinates A s z - baseCoordinates A s z' :=
   map_sub (baseCoordinatesLinearMap A s) z z'

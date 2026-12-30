@@ -24,15 +24,9 @@ def dg (N : ℤ) : Matrix (Fin 2) (Fin 2) ℤ := !![N, 0; 0, 1]
 
 def cmMat (a b c κ : ℤ) : Matrix (Fin 2) (Fin 2) ℤ := !![κ, -c; a, κ + b]
 
-def J4a : Prop :=
-  ∀ (m : ℕ) (f : ModularForm 𝒮ℒ ((12 * m : ℕ) : ℤ)), ∃ P : Polynomial ℂ, P.natDegree ≤ m ∧
-    ∀ τ : ℍ, f τ = discriminant τ ^ m * P.eval (modularJ τ)
-
 def J4b : Prop :=
   ∀ N : ℕ, 1 ≤ N → ∃ Φ : Polynomial (Polynomial ℂ), Φ ≠ 0 ∧
     ∀ x y : ℂ, Polynomial.evalEval x y Φ = 0 ↔ ModRel N x y
-
-def J4 : Prop := J4a ∧ J4b
 
 def J5a : Prop :=
   ∀ g : Matrix (Fin 2) (Fin 2) ℤ, Prim g → 0 < g.det →
@@ -76,29 +70,11 @@ def J5d : Prop := QuadraticPointFixingMatrix ∧ IsCMIffModularRelSelf ∧ IsCMI
 
 def J5 : Prop := J5a ∧ J5b ∧ J5c ∧ J5d
 
-def BlockJ : Prop := ZilberPinkModularCurves.P.J1 ∧ ZilberPinkModularCurves.P.J2 ∧ ZilberPinkModularCurves.P.J3 ∧ J4 ∧ J5
-
-theorem prim_one : Prim (1 : Matrix (Fin 2) (Fin 2) ℤ) := fun d h =>
-  isUnit_of_dvd_one (by simpa using h 0 0)
-
-theorem cont_one : cont (1 : Matrix (Fin 2) (Fin 2) ℤ) = 1 := by
-  simp [cont]
-
 theorem det_levelDiagonal (N : ℤ) : (dg N).det = N := by
   simp [dg, Matrix.det_fin_two_of]
 
 theorem det_cmMat (a b c κ : ℤ) : (cmMat a b c κ).det = κ * (κ + b) + a * c := by
   simp [cmMat, Matrix.det_fin_two_of]
-  ring
-
-theorem det_cmMat_I : (cmMat 1 0 1 1).det = 2 := by
-  rw [det_cmMat]; norm_num
-
-theorem mRel_cmMat_I : MobiusRel (cmMat 1 0 1 1) Complex.I Complex.I := by
-  refine ⟨by rw [det_cmMat_I]; norm_num, ?_⟩
-  simp [cmMat]
-  ring_nf
-  simp [Complex.I_sq]
   ring
 
 end

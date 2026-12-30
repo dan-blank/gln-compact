@@ -34,11 +34,6 @@ theorem hasEntryRelationOfDegreeLe_mono {n δ δ' : ℕ} {S : Seq n 0} {g : Chc 
     (h : HasEntryRelationOfDegreeLe δ S g J) (hd : δ ≤ δ') : HasEntryRelationOfDegreeLe δ' S g J :=
   h.mono fun _ ⟨G, h1, h2, h3, h4⟩ => ⟨G, h1, h2, h3.trans hd, h4⟩
 
-theorem hasEntryRelation_of_subsequence {n : ℕ} {S S' : Seq n 0} {g : Chc n} {J : Finset (Ent n)}
-    (h : HasEntryRelation S g J) (hs : IsSubsequenceOfSets S' S) : HasEntryRelation S' g J := by
-  obtain ⟨δ, hδ⟩ := h
-  exact ⟨δ, hasEntryRelationOfDegreeLe_of_subsequence hδ hs⟩
-
 theorem stateK_sub {n k : ℕ} {S S' : Seq n 0} {g : Chc n} (h : StateK S g k)
     (hs : IsSubsequenceOfSets S' S) : StateK S' g k := by
   obtain ⟨δ, hδ, hJ⟩ := h
@@ -158,8 +153,6 @@ theorem relationOrConstantChoiceOfTower_holds : ZilberPinkModular.GL.RelationOrC
     obtain ⟨S'', g', hs'', hB'', hR'', hC''⟩ := l1b g5 g4 pf D T N S6 g (Loc T S5) Pm Fr J0.card
       J0e δ hk1 hJi hT hR6 hF hlc6 hδ hdeg S' hs' hB' h5
     exact ⟨S'', subS_trans' hs'' hpS, hB'', hk1, Or.inr ⟨g', hR'', hC''⟩⟩
-
-theorem relationOrConstantChoice_of : ZilberPinkModular.GL.RelationOrConstantChoiceOfTower := relationOrConstantChoiceOfTower_holds
 
 theorem L4_holds : ZilberPinkModular.GL.L4 := by
   intro hL D T N S g hT hR hB

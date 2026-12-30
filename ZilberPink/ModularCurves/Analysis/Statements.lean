@@ -40,9 +40,6 @@ def A0c : Prop :=
     ∃ l ≤ μ, ‖f t - ∑ j ∈ Finset.range (μ + 1), aC j f ζ * (t - ζ) ^ j‖ ≤
       2 * κ * (‖t - ζ‖ / ρ) * (‖aC l f ζ‖ * ‖t - ζ‖ ^ l)
 
-def A0d : Prop :=
-  ∀ f : ℂ → ℂ, DifferentiableOn ℂ f UpperHalfPlaneSet₅ → (∃ u ∈ UpperHalfPlaneSet₅, f u ≠ 0) → {u | u ∈ UpperHalfPlaneSet₅ ∧ f u = 0}.Countable
-
 def TaylorDominationCompact : Prop :=
   ∀ (N : ℕ) (g : Fin N → ℂ → ℂ) (Ω K : Set ℂ) (ρ : ℝ), IsOpen Ω → IsConnected Ω →
     (∀ j, DifferentiableOn ℂ (g j) Ω) → IsCompact K → 0 < ρ → ρ ≤ 1 →
@@ -125,28 +122,6 @@ def HalfStripCover : Prop :=
       (∀ a, ∃ α, ∃ u ∈ UpperHalfPlaneSet₅, c a u α ≠ 0) →
       0 < r → r ≤ 1 / 4 → 0 < η → η ≤ 1 / 4 → 2 ≤ Y →
       Cov c r η (R ∩ {u | u.im ≤ Y}) (C * r⁻¹ ^ 2 * Real.log (Y / η) ^ 2)
-
-abbrev HalfStripCoverStatement : Prop := HalfStripCover
-
-theorem taylorDomination_const_one : TaylorDomination 0 1 1 (fun _ => (1 : ℂ)) 0 := by
-  refine ⟨le_rfl, differentiableOn_const _, 0, le_rfl, ?_, ?_⟩
-  · simp [aC]
-  · intro t _
-    simp [aC]
-
-theorem not_taylorDomination_zero (μ : ℕ) (κ ρ : ℝ) (ζ : ℂ) : ¬ TaylorDomination μ κ ρ (fun _ => (0 : ℂ)) ζ := by
-  rintro ⟨-, -, l, -, hl, -⟩
-  apply hl
-  simp [aC]
-
-theorem good_unique (b : Unit → ℝ) (N : Unit → ℤ) (L s : ℝ) : Good b N L s :=
-  ⟨(), fun l hl => absurd (Subsingleton.elim l ()) hl⟩
-
-theorem not_good_example :
-    ¬ Good (fun _ : Bool => (1 : ℝ)) (fun i => if i then 1 else 0) 2 0 := by
-  rintro ⟨k, hk⟩
-  have h := hk (!k) (by cases k <;> simp)
-  norm_num at h
 
 theorem theta_pos (μ : ℕ) (κ : ℝ) (hκ : 1 ≤ κ) : 0 < theta μ κ := by
   unfold theta

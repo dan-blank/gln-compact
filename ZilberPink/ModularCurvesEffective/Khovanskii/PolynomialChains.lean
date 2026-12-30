@@ -184,18 +184,4 @@ theorem cnt {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensi
 
 end K3
 
-theorem K3_of : K3 := by
-  intro M W _ _ _ hM V _ _ _ F hF Z hZ
-  have h := K3.cnt ((⟨univ, ∅⟩ : KhovanskiiChain (Fin 0 → ℂ)).ext W) (fun x => ⟨mem_univ _, mem_univ _⟩)
-    (by
-      rintro g (⟨g', hg', -⟩ | ⟨l, rfl⟩)
-      · exact absurd hg' (notMem_empty _)
-      · exact ⟨l.comp (ContinuousLinearMap.snd ℝ _ _), rfl⟩) M _ finrank_prod V F hF Z hZ
-  generalize finrank ℝ (Fin 0 → ℂ) + finrank ℝ W = n at hM h
-  refine h.trans ?_
-  calc ((n * M + 2) ^ n) ^ n ≤ (((M + 2) ^ 2) ^ n) ^ n :=
-        Nat.pow_le_pow_left (Nat.pow_le_pow_left (by nlinarith) n) n
-    _ = (M + 2) ^ (2 * n * n) := by rw [← pow_mul, ← pow_mul, mul_assoc]
-    _ ≤ (M + 2) ^ (4 * (M + 1) ^ 2) := Nat.pow_le_pow_right (by omega) (by nlinarith)
-
 end ModularCurvesEffective.K

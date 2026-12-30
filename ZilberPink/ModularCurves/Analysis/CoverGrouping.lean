@@ -112,10 +112,6 @@ theorem Cov_mono_holds : ZilberPinkModularCurves.Cov_mono := by
   · exact Or.inl (Class_mono_holds ι κ c r r' η η' (W j) (W j) hr hη le_rfl h)
   · exact Or.inr h
 
-theorem Cov_union_holds : ZilberPinkModularCurves.Cov_union := by
-  intro ι _ κ _ c r η U U' N N' h1 h2
-  exact cov_union_two c r η h1 h2
-
 theorem Cov_iUnion_holds : ZilberPinkModularCurves.Cov_iUnion := by
   intro ι _ κ _ c r η m U N h
   choose mm W hm hc hW using h

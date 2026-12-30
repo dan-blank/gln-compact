@@ -74,26 +74,6 @@ def K1 : Prop :=
     (∀ (V : Type) [NormedAddCommGroup V] [NormedSpace ℝ V] (d e : ℕ) (L : X → X →L[ℝ] V) (t : X → X),
       (∀ v, IsChainPolynomialMap C d (fun x => L x v)) → IsChainPolynomialMap C e t → IsChainPolynomialMap C (d + e) (fun x => L x (t x))) ∧
     ∀ d e (f g : X → ℂ), IsChainPolynomialMap C d f → IsChainPolynomialMap C e g → IsChainPolynomialMap C (d + e) (fun x => f x * g x)
-def K2a : Prop :=
-  ∀ (X Y : Type) [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
-    [NormedAddCommGroup Y] [NormedSpace ℝ Y] [FiniteDimensional ℝ Y] (C : KhovanskiiChain X) (D : KhovanskiiChain Y) (b : ℕ → ℕ),
-    (∀ (φ : Y → X) (e : ℕ), 1 ≤ e → Smooth C → IsOpen D.U → MapsTo φ D.U C.U → InjOn φ D.U →
-      (∀ y ∈ D.U, DifferentiableAt ℝ φ y ∧ Function.Bijective (fderiv ℝ φ y)) →
-      (∀ h ∈ D.G, ∃ f, Pol C e f ∧ ∀ y ∈ D.U, h y = f (φ y)) → HasKhovanskiiBound C b → HasKhovanskiiBound D (fun M => b (e * M))) ∧
-    (Smooth C → HasKhovanskiiBound C b → HasKhovanskiiBound (C.ext Y) b) ∧
-    (Smooth C → HasKhovanskiiBound C b → ∀ M, finrank ℝ X ≤ M → Cnt C M (b M)) ∧
-    ∀ (n : ℕ) (O : Fin n → Set X), C.U ⊆ ⋃ i, O i → (∀ i, HasKhovanskiiBound ⟨C.U ∩ O i, C.G⟩ b) →
-      HasKhovanskiiBound C (fun M => n * b M)
-def K2b : Prop :=
-  ∀ (X : Type) [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X] (C : KhovanskiiChain X)
-    (b : ℕ → ℕ) (e : ℕ), Smooth C →
-    (∀ (r : X → ℂ) (p : X × ℂ → ℂ), ContDiffOn ℝ 1 r C.U → IsChainPolynomialMap (C.ext ℂ) e p →
-      (∀ x ∈ C.U, p (x, r x) = 0 ∧ Function.Bijective (fderiv ℝ (fun y => p (x, y)) (r x))) →
-      HasKhovanskiiBound C b → HasKhovanskiiBound (C.adj r) (fun M => b (M + e + 2))) ∧
-    (∀ g, Pol C e g → HasKhovanskiiBound C b → HasKhovanskiiBound (C.loc g) (fun M => b (M + e + 3))) ∧
-    ∀ (r : X → ℂ) (V : Type) [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
-      (F : X → V), IsChainPolynomialMap (C.adj r) e F →
-      ∃ F' : X × ℂ → V, IsChainPolynomialMap (C.ext ℂ) e F' ∧ ∀ x ∈ C.U, F x = F' (x, r x)
 def K2c : Prop :=
   ∀ (X Y : Type) [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
     [NormedAddCommGroup Y] [NormedSpace ℝ Y] [FiniteDimensional ℝ Y] (C : KhovanskiiChain X) (α : ℕ)
@@ -137,19 +117,6 @@ def K5 : Prop :=
       ∃ (n : ℕ) (a a' : Fin n → ℝ) (σ : Fin n → ℝ → X), n ≤ b ∧
         (∀ j, Lift C.U (fun x => (F x, u x)) (0, 0) (0, 1) (a j) (a' j) (σ j)) ∧
         ∀ x ∈ E, ∃ j, ∃ t ∈ Ioo (a j) (a' j), σ j t = x
-def K6 : Prop :=
-  ∀ (a b V B ε : ℝ) (G : ℕ) (κ κ' κ'' : ℝ → ℂ) (Φ Φ' : ℝ → ℝ) (E : Fin G → Finset ℝ), 0 < ε → 0 ≤ V →
-    0 ≤ B → (∀ t ∈ Ioo a b, HasDerivAt κ (κ' t) t ∧ HasDerivAt κ' (κ'' t) t ∧ κ' t ≠ 0 ∧
-      HasDerivAt Φ (Φ' t) t ∧ |(κ'' t / κ' t).im| ≤ Φ' t ∧ |Φ t| ≤ V ∧ ‖κ t‖ ≤ B) →
-    (∀ g, ∀ t ∈ E g, t ∈ Ioo a b ∧ (κ t * Complex.exp (-((g : ℝ) / G : ℝ) * Complex.I)).im = 0) →
-    (∀ g, ∀ t ∈ E g, ∀ t' ∈ E g, t < t' → ∃ s ∈ Icc t t', ε ≤ ‖κ s - κ t‖) →
-      (∑ g, ((E g).card : ℝ)) ≤ (16 * V + 4) * (2 * G + 16 * B / ε + 8)
-def K7 : Prop :=
-  ∀ (X V : Type) [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
-    [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V] (C : KhovanskiiChain X) (M K : ℕ) (b : ℕ → ℕ)
-    (ξ : X → X →L[ℝ] X) (c : X → ℂ) (F : X → V) (Z : Finset X), 10 ≤ M → 1 ≤ K → finrank ℝ X ≤ M →
-    Monotone b → HasKhovanskiiBound C b → Nice C M ξ → IsFirstIntegral C M ξ K c → IsChainPolynomialMap C M F →
-    (∀ x ∈ Z, IsRegularZero C.U (fun y => (F y, c y)) x) → Z.card ≤ K * M ^ 4 * b (M ^ 10)
 def K8 : Prop :=
   ∀ (X : Type) [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X] (C : KhovanskiiChain X) (D : KhovanskiiChain ℂ)
     (K : ℕ) (b : ℕ → ℕ) (ξ : X → X →L[ℝ] X) (η : ℂ × ℂ → ℂ × ℂ →L[ℝ] ℂ × ℂ) (r : ℂ → ℂ)

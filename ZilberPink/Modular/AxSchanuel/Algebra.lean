@@ -210,9 +210,6 @@ def omL (h3f : S3f) (t l s r : ι → K) : Derivation C K K →ₗ[K] (ι → Fi
     have e := h3f C K (t i) (l i) (s i) (r i) f δ 0
     simpa [omegaT, omega_zero h3f] using e
 
-theorem omegaLinear_apply (h3f : S3f) (t l s r : ι → K) (δ : Derivation C K K) :
-    omL h3f t l s r δ = omegaT t l s r δ := rfl
-
 theorem U_eq (h3f : S3f) (t l s r : ι → K) :
     DerivationFormSpan C t l s r = LinearMap.range (omL (C := C) h3f t l s r) := by
   unfold DerivationFormSpan

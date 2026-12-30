@@ -52,43 +52,12 @@ theorem killingMatrix_eq_trace_ad_mul_ad (x y : Fin n → R) : x ⬝ᵥ killingF
   simp only [mulVec, dotProduct, mul_sum, e, smul_eq_mul]
   exact sum_congr rfl fun i _ => sum_congr rfl fun j _ => by ring
 
-theorem killingMatrix_transpose : (killingFormMatrix L R)ᵀ = killingFormMatrix L R := Matrix.ext fun i j => congrArg Int.cast (trace_mul_comm _ _)
-
 theorem killingMatrix_ad_invariant (x : Fin n → R) : (ad L R x)ᵀ * killingFormMatrix L R + killingFormMatrix L R * ad L R x = 0 := ext2 fun u v => by
   rw [add_mulVec, dotProduct_add, ← mulVec_mulVec, ← mulVec_mulVec, dotProduct_mulVec u, vecMul_transpose, killingMatrix_eq_trace_ad_mul_ad, killingMatrix_eq_trace_ad_mul_ad,
     ad_bracket_eq_commutator, ad_bracket_eq_commutator, zero_mulVec, dotProduct_zero, sub_mul, mul_sub, trace_sub, trace_sub, mul_assoc, trace_mul_comm (ad L R x),
     mul_assoc, mul_assoc]
   ring
 
-variable (R) in
-abbrev gm (γ : GL (Fin n) ℤ) : Matrix (Fin n) (Fin n) R := γ.1.map (Int.cast : ℤ → R)
-theorem gm_mul (γ δ : GL (Fin n) ℤ) : gm R (γ * δ) = gm R γ * gm R δ := Matrix.map_mul (f := Int.castRingHom R)
-theorem gm_one : gm R (1 : GL (Fin n) ℤ) = 1 := Matrix.map_one _ Int.cast_zero Int.cast_one
-theorem gm_inv (γ : GL (Fin n) ℤ) : gm R γ * gm R γ⁻¹ = 1 ∧ gm R γ⁻¹ * gm R γ = 1 :=
-  ⟨by rw [← gm_mul, mul_inv_cancel, gm_one], by rw [← gm_mul, inv_mul_cancel, gm_one]⟩
-
-theorem aut_ad {γ : GL (Fin n) ℤ} (h : IsAut L J₀ γ) (x : Fin n → R) :
-    gm R γ * ad L R x = ad L R (gm R γ *ᵥ x) * gm R γ := by
-  have mp : ∀ y : Fin n → ℤ, (ad L ℤ y).map (Int.cast : ℤ → R) = ad L R fun i => y i := fun y => by
-    ext p q
-    simp only [ad, Matrix.sum_apply, Matrix.smul_apply, map_apply, smul_eq_mul, Int.cast_sum, Int.cast_mul, Int.cast_id]
-  have e : ∀ i, gm R γ * adL L R (Pi.single i 1) = adL L R (gm R γ *ᵥ Pi.single i 1) * gm R γ := fun i => by
-    have := congrArg (Int.castRingHom R).mapMatrix (h.1 (Pi.single i 1))
-    rw [map_mul, map_mul] at this
-    refine (congrArg _ ((congrArg _ (funext fun k => ?_)).trans (mp _).symm)).trans
-      (this.trans (congrArg (· * gm R γ) ((mp _).trans (congrArg _ (funext fun k => ?_)))))
-    · simp [Pi.single_apply]
-    · simp
-  rw [ad_eq_adLinearMap, ad_eq_adLinearMap, pi_eq_sum_univ' x]
-  simp only [map_sum, map_smul, mulVec_sum, mulVec_smul, Matrix.mul_sum, Matrix.sum_mul, Matrix.mul_smul, Matrix.smul_mul, e]
-
-theorem aut_ad' {γ : GL (Fin n) ℤ} (h : IsAut L J₀ γ) (x : Fin n → R) :
-    ad L R (gm R γ *ᵥ x) = gm R γ * ad L R x * gm R γ⁻¹ := by rw [aut_ad h, mul_assoc, (gm_inv γ).1, mul_one]
-
-theorem killingMatrix_aut_invariant {γ : GL (Fin n) ℤ} (h : IsAut L J₀ γ) : (gm R γ)ᵀ * killingFormMatrix L R * gm R γ = killingFormMatrix L R := ext2 fun u v => by
-  rw [← mulVec_mulVec, ← mulVec_mulVec, dotProduct_mulVec u, vecMul_transpose, killingMatrix_eq_trace_ad_mul_ad, killingMatrix_eq_trace_ad_mul_ad, aut_ad' h u, mul_assoc,
-    aut_ad' h v, ← mul_assoc (gm R γ⁻¹), ← mul_assoc (gm R γ⁻¹), (gm_inv γ).2, one_mul, ← mul_assoc, trace_mul_comm,
-    ← mul_assoc, ← mul_assoc, (gm_inv γ).2, one_mul]
 end
 
 variable {R : Type} [Field R] [CharZero R]
@@ -106,20 +75,6 @@ theorem ad_zero (h : J₀ ∈ pts L) {x : Fin n → R} (e : ad L R x = 0) : x = 
     rwa [e, mul_zero, trace_zero, single_dotProduct, one_mul] at this)
 
 theorem ad_inj (h : J₀ ∈ pts L) : Function.Injective (ad L R) := (injective_iff_map_eq_zero (adL L R)).2 fun _ => ad_zero h
-theorem der_inner (h : J₀ ∈ pts L) {δ : Matrix (Fin n) (Fin n) R} (d : ∀ x, ad L R (δ *ᵥ x) = δ * ad L R x - ad L R x * δ) :
-    ∃ y, δ = ad L R y := by
-  have u := (killingMatrix_det_ne_zero (R := R) h).isUnit
-  let φ : (Fin n → R) →ₗ[R] R := traceLinearMap _ R R ∘ₗ LinearMap.mulRight R δ ∘ₗ adL L R
-  obtain ⟨y, e⟩ : ∃ y, ∀ x, x ⬝ᵥ killingFormMatrix L R *ᵥ y = (ad L R x * δ).trace := ⟨(killingFormMatrix L R)⁻¹ *ᵥ fun i => φ (Pi.single i 1), fun x => by
-    rw [mulVec_mulVec, mul_nonsing_inv _ u, one_mulVec]
-    exact ((congrArg φ (pi_eq_sum_univ' x)).trans (by simp only [map_sum, map_smul]; rfl)).symm⟩
-  refine ⟨y, ((isUnit_iff_isUnit_det _).2 u).mul_left_cancel (ext2 fun a b => ?_)⟩
-  have := e (ad L R b *ᵥ a)
-  rw [killingMatrix_eq_trace_ad_mul_ad, ad_bracket_eq_commutator] at this
-  rw [← mulVec_mulVec, ← mulVec_mulVec, killingMatrix_eq_trace_ad_mul_ad, killingMatrix_eq_trace_ad_mul_ad, d, ad_bracket_eq_commutator]
-  simp only [mul_sub, sub_mul, trace_sub, ← mul_assoc, trace_mul_cycle (ad L R a) _ (ad L R b)] at this ⊢
-  exact this.symm
-
 section
 variable {R : Type} [CommRing R]
 theorem ad_add (x y : Fin n → R) : ad L R (x + y) = ad L R x + ad L R y := (adL L R).map_add x y
@@ -180,9 +135,6 @@ include h
 theorem involution_mul_involution_eq_one : tht L y * tht L y = 1 := by
   simp only [tht, two_smul]
   linear_combination (norm := noncomm_ring) 4 * (ad L R y * h)
-theorem involution_mul_ad_eq_neg : tht L y * ad L R y = -ad L R y := by
-  simp only [tht, two_smul]
-  linear_combination (norm := noncomm_ring) 2 * h
 theorem ad_mul_involution_eq_neg : ad L R y * tht L y = -ad L R y := by
   simp only [tht, two_smul]
   linear_combination (norm := noncomm_ring) 2 * h
@@ -194,9 +146,6 @@ theorem Hm_involution : PreservesBracket₂ L (tht L y) := fun x => by
 end
 theorem ad_cc (x : Fin n → ℝ) : ad L ℂ (cc x) = (ad L ℝ x).map ofReal := by
   ext p q; simp [ad, cc, Matrix.sum_apply]
-theorem cc_mul {m : ℕ} (A : Matrix (Fin m) (Fin n) ℝ) (x : Fin n → ℝ) : cc (A *ᵥ x) = A.map ofReal *ᵥ cc x := by
-  ext i; simp [cc, mulVec, dotProduct]
-theorem killingMatrix_complex_eq_map_ofReal : killingFormMatrix L ℂ = (killingFormMatrix L ℝ).map ofReal := by ext i j; simp [killingFormMatrix]
 theorem cube_c {y : Fin n → ℝ} (h : y ∈ pts L) : ad L ℂ (cc y) ^ 3 = -ad L ℂ (cc y) := by
   have := congrArg ofRealHom.mapMatrix h.1
   rw [map_pow, map_neg] at this

@@ -105,93 +105,7 @@ def N2 : Prop :=
     (∀ i k, EventuallyModularRelated x i k → (∃ c, IsCMValue c ∧ ∀ᶠ m in hyp, x m i = c) → ∃ c, IsCMValue c ∧ ∀ᶠ m in hyp, x m k = c) ∧
     (∀ᶠ m in hyp, SequenceModularLattice x ≤ ModularDependenceLattice (x m)) ∧ ∀ᶠ m in hyp, ModularRelationLatticeStar x ≤ ModularRelationLattice (x m)
 
-def SmallModularPolynomials : Prop :=
-  ∃ (c : ℕ) (Φ : ℕ → MvPolynomial (Fin 2) ℤ), ∀ N, 1 ≤ N → IsogenyEstimate.G.HasDegreeAndNormLe (Φ N) ((N + 1) ^ c) ∧
-    (∀ x y : ℂ, MvPolynomial.aeval ![x, y] (Φ N) = 0 ↔ ModRel N x y) ∧
-    ∀ (E : Type) [Field E] [CharZero E] (u v : E), MvPolynomial.aeval ![u, v] (Φ N) = 0 →
-      IsAlgebraic (IntermediateField.adjoin ℚ {u}) v
-
-def N3 : Prop :=
-  (∀ (C E ι κ π : Type) [Field C] [Field E] [CharZero C] [CharZero E] [Algebra C E] [Fintype ι]
-    [Fintype κ] [Fintype π] (p : π → E) (P : ι → E) (c : κ → E),
-    (∀ l, c l ∈ IntermediateField.adjoin ℚ (Set.range P)) →
-    (∀ l, IsAlgebraic (IntermediateField.adjoin C (Set.range p)) (c l)) →
-      td C (Sum.elim p P) + td ℚ c ≤ td C p + td ℚ P) ∧
-  ∀ (E E' α ι τ κ : Type) [Field E] [Field E'] [CharZero E] [CharZero E'] [Fintype α] [Fintype ι]
-    [Fintype τ] [Fintype κ] (x : α → E) (y : ι → E) (x' : α → E') (y' : ι → E') (f : τ → α)
-    (b : κ → ι → ℤ), HasNonzeroCoords y → HasNonzeroCoords y' → (∀ G : MvPolynomial (α ⊕ ι) ℤ,
-      MvPolynomial.aeval (Sum.elim x y) G = 0 ↔ MvPolynomial.aeval (Sum.elim x' y') G = 0) →
-      td ℚ (Sum.elim (x ∘ f) (pw b y)) = td ℚ (Sum.elim (x' ∘ f) (pw b y')) ∧
-        td ℚ (Sum.elim x y) = td ℚ (Sum.elim x' y')
-
-def N4 : Prop :=
-  (LOx → ∃ j : ℕ, ∀ (ι : Type) [Fintype ι] (P : ι → Qb) (i k : ι),
-    (∀ N, ¬ IsCMValue (P i) → ModRel N (P i) (P k) → N ≤ (dg P + 2) ^ j) ∧
-    (IsCMValue (P i) → hgt (P i) ≤ ((dg P : ℝ) + 2) ^ j ∧ ∃ N, 2 ≤ N ∧ N ≤ (dg P + 2) ^ j ∧ ModRel N (P i) (P i))) ∧
-  ∀ (F : Type) [Field F] [CharZero F] [Algebra.IsAlgebraic ℚ F] (l : F), l ≠ 0 → l ≠ 1 →
-    hgt (ZilberPinkModular.S.jl l) ≤ 20 * (hgt l + 1) ∧ hgt l ≤ 100 * (hgt (ZilberPinkModular.S.jl l) + 1)
-
-def U0 : Prop := TermsRel → LOx
-
-def FirstModularImplication : Prop := Base → N3
-def FourthModularImplication : Prop := Base → N2 → SmallModularPolynomials → N4
-def ModularAuxiliaryImplication : Prop := Base → U0
-
-def MixedAxSchanuel : Prop :=
-  ∀ (C F : Type) [Field C] [Field F] [Algebra C F] [IsAlgClosed C] [CharZero C]
-    (D : Derivation C F F), (∀ f : F, D f = 0 → ∃ c : C, algebraMap C F c = f) →
-    ∀ (τ ι L : Type) [Fintype τ] [Fintype ι] [Fintype L] (t P Q R : τ → F) (η : ι → F) (c : L → ι → C)
-      (w : L → F), (∀ i, D (t i) ≠ 0) → (∀ i, Q i ^ 3 ≠ R i ^ 2) →
-      (∀ i, D (P i) = D (t i) * (P i ^ 2 - Q i) ∧ D (Q i) = D (t i) * (4 * (P i * Q i - R i)) ∧
-        D (R i) = D (t i) * (6 * (P i * R i - Q i ^ 2))) → HasNonzeroCoords η →
-      (∀ lam : L → C, (∑ l, lam l • c l) ∈ latticeSpanOverField C (RelationLatticeModConstants C η) → lam = 0) →
-      (∀ l, D (w l) = ∑ i, c l i • (D (η i) / η i)) → (Nonempty τ ∨ ∃ i, D (η i) ≠ 0) →
-      Fintype.card τ + Fintype.card L + 1 ≤ td C (Sum.elim t w) + td C (Sum.elim (ZilberPinkModular.jInvariantOfEisenstein Q R) η) ∨
-        ∃ i k : τ, i ≠ k ∧ ZilberPinkModular.rk C ({t i, t k} : Set F) ≤ 1 ∧
-          ZilberPinkModular.rk C ({ZilberPinkModular.jInvariantOfEisenstein Q R i, ZilberPinkModular.jInvariantOfEisenstein Q R k} : Set F) ≤ 1
-
 instance isDomain_analytic : IsDomain AnalyticOnUnitIntervalAlgebra := ZilberPinkModular.Z.UltrafilterGermLemmas.R3a_holds
-
-abbrev MM : Type := FractionRing AnalyticOnUnitIntervalAlgebra
-
-def toM {κ : Type} (f : κ → AnalyticOnUnitIntervalAlgebra) : κ → MM := fun i => algebraMap AnalyticOnUnitIntervalAlgebra MM (f i)
-
-def IsConstOnUnitInterval (f : AnalyticOnUnitIntervalAlgebra) : Prop := ∃ c : ℂ, ∀ s : OpenUnitInterval, (f : OpenUnitInterval → ℂ) s = c
-
-def Unif {α ι : Type} (z x : α → AnalyticOnUnitIntervalAlgebra) (w η : ι → AnalyticOnUnitIntervalAlgebra) : Prop :=
-  (∀ i (s : OpenUnitInterval), 0 < ((z i : OpenUnitInterval → ℂ) s).im ∧ (x i : OpenUnitInterval → ℂ) s = ZilberPinkModular.modularJComplex ((z i : OpenUnitInterval → ℂ) s)) ∧
-    ∀ j (s : OpenUnitInterval), (η j : OpenUnitInterval → ℂ) s = ZilberPinkModular.F.ee ((w j : OpenUnitInterval → ℂ) s)
-
-def AxSchanuelOnArcs : Prop :=
-  ∀ (τ ι L : Type) [Fintype τ] [Fintype ι] [Fintype L] (z x : ℕ → τ → AnalyticOnUnitIntervalAlgebra) (w η : ℕ → ι → AnalyticOnUnitIntervalAlgebra)
-    (c : L → ι → ℤ), (∀ᶠ m in hyp, Unif (z m) (x m) (w m) (η m) ∧ ∀ i, ¬ IsConstOnUnitInterval (z m i)) →
-    (∀ i k N, i ≠ k → ¬ ∀ᶠ m in hyp, ∀ s : OpenUnitInterval, ModRel N ((x m i : OpenUnitInterval → ℂ) s) ((x m k : OpenUnitInterval → ℂ) s)) →
-    (∀ lam : L → ℤ, (∀ᶠ m in hyp, IsConstOnUnitInterval (∑ j, (∑ l, lam l * c l j) • w m j)) → lam = 0) →
-    (Nonempty τ ∨ ∃ j, ∀ᶠ m in hyp, ¬ IsConstOnUnitInterval (w m j)) →
-      Fintype.card τ + Fintype.card L + 1 ≤
-        tdS ℂ (fun m => toM (Sum.elim (z m) fun l => ∑ j, c l j • w m j)) +
-          tdS ℂ (fun m => toM (Sum.elim (x m) (η m)))
-
-def MixedArcExistence : Prop :=
-  ∀ (α ι : Type) [Fintype α] [Fintype ι] (ξ : α → ℂ) (y : ι → ℂ) (I : Finset (α ⊕ ι)), HasNonzeroCoords y →
-    AlgebraicIndependent Qb (fun i : I => Sum.elim ξ y i) →
-    (∀ i, IsAlgebraic (IntermediateField.adjoin Qb (Set.range fun i : I => Sum.elim ξ y i))
-      (Sum.elim ξ y i)) →
-    ∃ (z x : α → AnalyticOnUnitIntervalAlgebra) (w η : ι → AnalyticOnUnitIntervalAlgebra), Unif z x w η ∧
-      (∀ G : MvPolynomial (α ⊕ ι) Qb, (∀ s : OpenUnitInterval, MvPolynomial.aeval
-        (fun i => ((Sum.elim x η i : AnalyticOnUnitIntervalAlgebra) : OpenUnitInterval → ℂ) s) G = 0) ↔ MvPolynomial.aeval (Sum.elim ξ y) G = 0) ∧
-      (∀ i ∈ I, ∃ u v : ℂ, ∀ s : OpenUnitInterval, ((Sum.elim z w i : AnalyticOnUnitIntervalAlgebra) : OpenUnitInterval → ℂ) s = u + v * ((s : ℝ) : ℂ)) ∧
-      (∀ i, IsConstOnUnitInterval (z i) ↔ IsAlgebraic ℚ (ξ i)) ∧ ∀ b : ι → ℤ, IsConstOnUnitInterval (∑ j, b j • w j) ↔ b ∈ RelationLatticeModConstants Qb y
-
-def MixedWeakZilberPink : Prop :=
-  ∀ (α ι : Type) [Fintype α] [Fintype ι] (ξ : ℕ → α → ℂ) (η : ℕ → ι → ℂ), (∀ m, HasNonzeroCoords (η m)) →
-    ∀ᶠ m in hyp, rkZ (ModularRelationLattice (ξ m)) + rkZ (RelationLatticeModConstants Qb (η m)) + td Qb (pr ξ η m) ≤
-      rkZ (ModularRelationLatticeStar ξ) + rkZ (EventualRelationLatticeModConstants Qb η) + tdS Qb (pr ξ η)
-
-def MixedAxSchanuelImplication : Prop := Base → MixedAxSchanuel
-def AxSchanuelOnArcsImplication : Prop := Base → MixedAxSchanuel → AxSchanuelOnArcs
-def ArcExistenceImplication : Prop := Base → MixedArcExistence
-def MixedWeakZilberPinkImplication : Prop := Base → N1 → N2 → SmallModularPolynomials → AxSchanuelOnArcs → MixedArcExistence → MixedWeakZilberPink
 
 def M1 : Prop :=
   ∀ (a n : ℕ) (x : ℕ → Fin a → Qb) (y : ℕ → Fin n → Qb), (∀ a' n', a' + n' < a + n → Core2At a' n') →
@@ -204,19 +118,6 @@ def M2 : Prop :=
     (∀ L : ℕ, ∀ᶠ m in hyp, NoSmallOrthogonalExponent (y m) L) ∧
     (∀ᶠ m in hyp, ∀ l, IsCMValue (x m l) ∨ ∃ l', l' ≠ l ∧ ∃ N, ModRel N (x m l) (x m l')) ∧
     ∀ N0 : ℕ, ∀ᶠ m in hyp, ∀ l l' N, ZilberPinkModularCurves.Rel N (cx (x m)) l l' → N0 < N
-
-def M3 : Prop :=
-  ∀ (a n : ℕ) (x : ℕ → Fin a → Qb) (y : ℕ → Fin n → Qb), IsBadModularTorusSequence x y →
-    ∀ B : Submodule ℤ (Fin n → ℤ), rkZ B < n →
-    ∃ (k N : ℕ) (b : Fin k → Fin n → ℤ) (α : Fin (N + 1) → Fin n → ℤ)
-      (g : Fin (N + 1) → MvPolynomial (Fin a ⊕ Fin k) ℤ), (∀ l, b l ∈ B) ∧
-      (∀ i j, i ≠ j → α i - α j ∉ B) ∧
-      ∀ᶠ m in hyp, (∀ i, MvPolynomial.aeval (Sum.elim (x m) (pw b (y m))) (g i) ≠ 0) ∧
-        ∑ i, MvPolynomial.aeval (Sum.elim (x m) (pw b (y m))) (g i) * mn (α i) (y m) = 0
-
-def FirstMixedPreliminaryImplication : Prop := Base → N1 → N2 → M1
-def SecondMixedPreliminaryImplication : Prop := Base → N1 → N2 → N3 → M2
-def ThirdMixedPreliminaryImplication : Prop := Base → N1 → N3 → M3
 
 def Pairs {a c : ℕ} (pp : Fin c → Fin a × Fin a) (T : Finset (Fin a)) (x : Fin a → ℂ) : Prop :=
   (∀ i ∈ T, ¬ IsCMValue (x i)) ∧ (∀ i ∈ T, ∀ k ∈ T, (∃ N, ModRel N (x i) (x k)) → i = k) ∧
@@ -260,11 +161,6 @@ def C3 : Prop :=
 
 def C4 : Prop := ∀ (a n : ℕ) (x : ℕ → Fin a → Qb) (y : ℕ → Fin n → Qb), IsBadModularTorusSequence x y → HasModularTorusArcs x y → False
 
-def FirstMixedCountingImplication : Prop := Base → N2 → C1
-def SecondMixedCountingImplication : Prop := Base → N1 → N2 → SmallModularPolynomials → AxSchanuelOnArcs → C2
-def ThirdMixedCountingImplication : Prop := Base → N1 → N2 → N4 → M2 → C1 → C2 → ZilberPinkModular.MixedModularTorusCount.PWg → C3
-def FourthMixedCountingImplication : Prop := Base → N1 → N2 → N3 → SmallModularPolynomials → M2 → MixedWeakZilberPink → C4
-
 def R4m : Prop :=
   ∀ (α ι : Type) [Fintype α] [Fintype ι] (x : ℕ → α → Qb) (y : ℕ → ι → Qb) (X : ℕ → ℕ), (∀ m, 2 ≤ X m) →
     (∀ m, HasNonzeroCoords (y m)) → ∃ (ξ : ℕ → α → ℂ) (η : ℕ → ι → ℂ), (∀ m, HasNonzeroCoords (η m)) ∧
@@ -299,31 +195,6 @@ def R8 : Prop :=
   LOx → ∀ (a n : ℕ) (x : ℕ → Fin a → Qb) (y : ℕ → Fin n → Qb) (A : ℕ → Fin n → Fin n → ℤ), IsBadModularTorusSequence x y →
     Proj y (X2 x y) A → ∃ μ j0 : ℕ, ∀ᶠ m in hyp, ∀ Y : ℝ, (X2 x y m : ℝ) ^ j0 ≤ Y →
       (ModularTorusGaloisOrbit (x m) (y m) (pw (A m) (y m)) Y).ncard ≤ μ
-
-def FourthReductionVariantImplication : Prop := Base → N2 → SmallModularPolynomials → R4m
-def SixthMixedReductionImplication : Prop := Base → N1 → N2 → N3 → N4 → SmallModularPolynomials → MixedWeakZilberPink → M2 → R4m → R6
-def SeventhMixedReductionImplication : Prop := Base → N2 → R6 → R7
-def EighthMixedReductionImplication : Prop := Base → M3 → R7 → R8
-
-def J1 : Prop :=
-  ∀ Kk : ℕ, 1024 ≤ Kk → ∃ M : ℕ, ∀ (lam x' : Qb) (N : ℕ), lam ≠ 0 → lam ≠ 1 →
-    ¬ IsCMValue (ZilberPinkModular.S.jl lam : Qb) → ModRel N (ZilberPinkModular.S.jl lam : Qb) x' → (M : ℝ) < hgt lam → M < N →
-    ∃ Zs : Finset Qb, ∀ (Om : Type) [Field Om] [NumberField Om] [IsGalois ℚ Om] (φ : Om →+* Qb)
-      (K : IntermediateField ℚ Om) (l l' : K) (μ : ℕ) (H : Subgroup (Om ≃ₐ[ℚ] Om)),
-      (∀ z ∈ Zs, z ∈ Set.range φ) → φ l = lam → φ l' = x' → K.fixingSubgroup ≤ H →
-      K.fixingSubgroup.relIndex H ≤ μ → ∀ T : Finset (HeightOneSpectrum (𝓞 K)),
-        (∀ v ∈ T, v.valuation K l = 1 ∧ v.valuation K (1 - l) = 1 ∧
-          (∃ p : ℕ, p.Prime ∧ M < p ∧ ¬ p ∣ 6 * N ∧ (p : 𝓞 K) ∈ v.asIdeal) ∧
-          ∃ w : HeightOneSpectrum (𝓞 Om), w.asIdeal.LiesOver v.asIdeal ∧
-            ∃ σ ∈ H, σ ∈ Ideal.inertia (Om ≃ₐ[ℚ] Om) w.asIdeal ∧ σ (l : Om) ≠ (l : Om)) →
-        ∑ v ∈ T, Real.log (Ideal.absNorm v.asIdeal : ℝ) ≤ (Module.finrank ℚ K : ℝ) * (μ : ℝ) ^ 2 *
-          ((10 * (hgt lam + 1) + 50 * Real.log (6 * N)) / Kk + M)
-
-def J2 : Prop :=
-  ∀ (K : Type) [Field K] [NumberField K] (φ : K →+* ℂ) (l l' : K) (N : ℕ), l ≠ 0 → l ≠ 1 →
-    ¬ IsCMValue (φ (ZilberPinkModular.S.jl l)) → ModRel N (φ (ZilberPinkModular.S.jl l)) (φ l') →
-      NuLe K ![l, 1 - l] (Real.log (2 * N) +
-        24 * (N : ℝ) ^ (-(1 / 6 : ℝ)) * (2 * (hgt l + 1) + 20 * Real.log (2 * N)))
 
 def P5a : Prop :=
   ∀ (Om : Type) [Field Om] [NumberField Om] [IsGalois ℚ Om] (K : IntermediateField ℚ Om) (μ : ℕ)
@@ -368,35 +239,6 @@ def E1 : Prop :=
 def E2 : Prop :=
   TermsRel → ∀ (a n : ℕ) (x : ℕ → Fin a → Qb) (y : ℕ → Fin n → Qb), IsBadModularTorusSequence x y → Large2 x y → IsThinModularTorusSequence x y → False
 
-def SixthMixedIntermediateImplication : Prop := Base → N2 → N4 → J1 → J2 → P5a → P6
-def FirstMixedConcludingImplication : Prop := Base → N4 → M2 → P6 → R8 → E1
-def SecondMixedConcludingImplication : Prop := Base → N4 → M3 → E2
-
-theorem core_of (u0 : U0) (m1 : M1) (c3 : C3) (c4 : C4) (e1 : E1) (e2 : E2) (h : TermsRel) (s : ℕ) :
-    ∀ a n, a + n = s → Core2At a n := by
-  induction s using Nat.strong_induction_on with
-  | _ s ih =>
-    intro a n hs x y hy h0 h1
-    by_contra hc
-    have hb : IsBadModularTorusSequence x y := m1 a n x y (fun a' n' hlt => ih _ (hs ▸ hlt) a' n' rfl) hy h0 h1
-      ((Ultrafilter.eventually_not.2 hc).mono fun m hm => Nat.lt_of_not_le hm)
-    by_cases hsm : ∃ j : ℕ, ∀ᶠ m in hyp, h2 x y m ≤ (X2 x y m : ℝ) ^ j
-    · exact c4 a n x y hb (c3 (u0 h) a n x y hb hsm)
-    · have hl : Large2 x y := fun j =>
-        (Ultrafilter.eventually_not.2 fun hj => hsm ⟨j, hj⟩).mono fun m hm => lt_of_not_ge hm
-      exact e2 h a n x y hb hl (e1 (u0 h) a n x y hb hl)
-
-def Core02 : Prop :=
-  ∀ (α ι : Type) [Fintype α] [Fintype ι] (x : ℕ → α → Qb) (y : ℕ → ι → Qb), (∀ m, HasNonzeroCoords (y m)) →
-    ∀ᶠ m in hyp, rkZ (ModularDependenceLattice (cx (x m))) + rkZ (Lam (y m)) ≤
-      rkZ (SequenceModularLattice fun m => cx (x m)) + rkZ (EventualRelationLattice y) + td ℚ (st (pr x y))
-
-def CoreC2 : Prop :=
-  ∀ (α ι κ : Type) [Fintype α] [Fintype ι] [Fintype κ] (x : ℕ → α → ℂ) (y : ℕ → ι → ℂ) (T : ℕ → κ → ℂ),
-    (∀ m, HasNonzeroCoords (y m)) → (∀ᶠ m in hyp, AlgebraicIndependent ℚ (T m)) → ∀ᶠ m in hyp,
-      rkZ (ModularDependenceLattice (x m)) + rkZ (Lam (y m)) + Fintype.card κ ≤
-        rkZ (SequenceModularLattice x) + rkZ (EventualRelationLattice y) + td ℚ (Sum.elim (st (pr x y)) (st T))
-
 def G1 : Prop :=
   ∀ (a n : ℕ) (q : Ideal (MvPolynomial (Fin (a + n)) ℂ)), Sub a n q → ∀ P ∈ ComplexZeroSet q,
     (∀ F : MvPolynomial (Fin (a + n)) Qb, MvPolynomial.aeval P F = 0 →
@@ -407,30 +249,6 @@ def O1 : Prop :=
   ∀ (a n : ℕ) (p : Ideal (MvPolynomial (Fin (a + n)) ℂ)), Sub a n p →
     ∃ S : Finset (MvPolynomial (Fin (a + n)) ℂ), (∀ F ∈ S, F ∉ p) ∧
       ∀ q, Sub a n q → p ≤ q → defect a n q < defect a n p → ∃ F ∈ S, F ∈ q
-
-def Core02Of : Prop := Base → N1 → N2 → (∀ a n, Core2At a n) → Core02
-def ModularTorusCoreImplication : Prop := Base → N1 → N2 → SmallModularPolynomials → Core02 → CoreC2
-def MixedAuxiliaryImplication : Prop := Base → N1 → N2 → SmallModularPolynomials → G1
-def MixedComplexCaseImplication : Prop := Base → N1 → N2 → SmallModularPolynomials → G1 → CoreC2 → O1
-def ZilberPinkAtypicalImplication : Prop := (TermsRel → O1) → ZilberPinkAtypicalInModularTori
-def OptimalityImplication : Prop := ZilberPinkAtypicalInModularTori → FiniteOptimalInModularTori
-
-theorem zilberPink_modularTori_of_implications (b : Base) (n1 : N1) (n2 : N2) (phi : SmallModularPolynomials) (n3 : FirstModularImplication) (n4 : FourthModularImplication) (u0 : ModularAuxiliaryImplication)
-    (as2 : MixedAxSchanuelImplication) (asa : AxSchanuelOnArcsImplication) (arc : ArcExistenceImplication) (wz : MixedWeakZilberPinkImplication) (m1 : FirstMixedPreliminaryImplication) (m2 : SecondMixedPreliminaryImplication) (m3 : ThirdMixedPreliminaryImplication)
-    (c1 : FirstMixedCountingImplication) (c2 : SecondMixedCountingImplication) (c3 : ThirdMixedCountingImplication) (c4 : FourthMixedCountingImplication) (pwg : ZilberPinkModular.MixedModularTorusCount.PWg) (r4m : FourthReductionVariantImplication) (r6 : SixthMixedReductionImplication)
-    (r7 : SeventhMixedReductionImplication) (r8 : EighthMixedReductionImplication) (j1 : J1) (j2 : J2) (p5 : P5a) (p6 : SixthMixedIntermediateImplication) (e1 : FirstMixedConcludingImplication) (e2 : SecondMixedConcludingImplication)
-    (k0 : Core02Of) (kc : ModularTorusCoreImplication) (g1 : MixedAuxiliaryImplication) (o1 : MixedComplexCaseImplication) (zpa : ZilberPinkAtypicalImplication) (opt : OptimalityImplication) : ZilberPinkAtypicalInModularTori ∧ FiniteOptimalInModularTori := by
-  have hN3 := n3 b
-  have hN4 := n4 b n2 phi
-  have hASA := asa b (as2 b)
-  have hWZ := wz b n1 n2 phi hASA (arc b)
-  have hM2 := m2 b n1 n2 hN3
-  have hM3 := m3 b n1 hN3
-  have hR8 := r8 b hM3 (r7 b n2 (r6 b n1 n2 hN3 hN4 phi hWZ hM2 (r4m b n2 phi)))
-  have hO : TermsRel → O1 := fun h => o1 b n1 n2 phi (g1 b n1 n2 phi) (kc b n1 n2 phi (k0 b n1 n2
-    fun a n => core_of (u0 b) (m1 b n1 n2) (c3 b n1 n2 hN4 hM2 (c1 b n2) (c2 b n1 n2 phi hASA) pwg)
-      (c4 b n1 n2 hN3 phi hM2 hWZ) (e1 b hN4 hM2 (p6 b n2 hN4 j1 j2 p5) hR8) (e2 b hN4 hM3) h _ a n rfl))
-  exact ⟨zpa hO, opt (zpa hO)⟩
 
 end
 

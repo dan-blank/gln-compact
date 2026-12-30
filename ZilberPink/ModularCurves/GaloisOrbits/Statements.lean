@@ -71,9 +71,6 @@ def IsLatticeAdjoin (L L' : PeriodPair) (w : ℂ) : Prop :=
 def X1 (A : ℝ) (B d : ℕ) : ℝ :=
   6 * IsogenyEstimate.isogenyEstimateConstant ^ 2 * (2 * IsogenyEstimate.kIE * (IsogenyEstimate.IsogenyBoundConstant A B (6 * d) : ℝ) ^ (IsogenyEstimate.k1 + 2)) ^ (2 * IsogenyEstimate.kIE)
 
-def X2 (A : ℝ) (B d : ℕ) (C : ℝ) : ℝ :=
-  (8 * (72 * (d : ℝ)) * (IsogenyEstimate.IsogenyBoundConstant A B (72 * d) : ℝ) ^ IsogenyEstimate.k1 + C) ^ 4
-
 def G1a : Prop :=
   ∀ (σ : ℂ →+* ℂ) (l : ℂ) (L Ls : PeriodPair),
     IsogenyEstimate.TranscendenceArgument.shiftedWeierstrassCubic L (IsogenyEstimate.a2 l) = IsogenyEstimate.f l → IsogenyEstimate.TranscendenceArgument.shiftedWeierstrassCubic Ls (IsogenyEstimate.a2 (σ l)) = IsogenyEstimate.f (σ l) →
@@ -106,64 +103,11 @@ def LegendreParameterDegree : Prop :=
       ∃ F' : IntermediateField ℚ ℂ, F ≤ F' ∧ l ∈ F' ∧ FiniteDimensional ℚ F' ∧
         Module.finrank ℚ F' ≤ 6 * Module.finrank ℚ F
 
-def G3stab : Prop :=
-  ∀ (F : IntermediateField ℚ ℂ) (l : ℂ) (hl : l ∈ F) (L : PeriodPair),
-    IsogenyEstimate.TranscendenceArgument.shiftedWeierstrassCubic L (IsogenyEstimate.a2 l) = IsogenyEstimate.f l →
-    (∀ β : ℂ, (∀ z ∈ L.lattice, β * z ∈ L.lattice) → ∃ n : ℤ, β = n) →
-    ∀ (w : ℂ) (N : ℕ), 0 < N → (N : ℂ) * w ∈ L.lattice → ∀ L' : PeriodPair, IsLatticeAdjoin L L' w →
-      ZilberPinkModularCurves.P.latticeJInvariant L' ∈ F →
-        ∀ (σ : ℂ →+* ℂ) (hF : ∀ z ∈ F, σ z = z),
-          mapFix σ l (hF l hl) (psiL L l w) ∈ AddSubgroup.zmultiples (psiL L l w)
-
 def G3 : Prop :=
   ∀ (A : ℝ) (B : ℕ), 1 ≤ A → IsogenyEstimate.AbcPoly A B →
     ∀ F : IntermediateField ℚ ℂ, FiniteDimensional ℚ F →
       ∀ (x y : ℂ) (N : ℕ), x ∈ F → y ∈ F → ¬ IsCMValue x → ModRel N x y →
         (N : ℝ) ≤ X1 A B (Module.finrank ℚ F)
-
-def QuadraticPointRationality : Prop :=
-  ∀ F : IntermediateField ℚ ℂ, FiniteDimensional ℚ F → ∀ (τ : ℂ) (a b c : ℤ), τ ∈ UpperHalfPlaneSet₅ → 0 < a →
-    (∀ e : ℤ, e ∣ a → e ∣ b → e ∣ c → IsUnit e) →
-    (a : ℂ) * τ ^ 2 + (b : ℂ) * τ + (c : ℂ) = 0 → modularJComplex₂ τ ∈ F →
-      ∃ F' : IntermediateField ℚ ℂ, F ≤ F' ∧ FiniteDimensional ℚ F' ∧
-        Module.finrank ℚ F' ≤ 12 * Module.finrank ℚ F ∧ modularJComplex₂ ((a : ℂ) * τ) ∈ F' ∧
-          ∃ r ∈ F', r ^ 2 = ((b ^ 2 - 4 * a * c : ℤ) : ℂ)
-
-def CMCyclicSubgroupStable : Prop :=
-  ∀ (F : IntermediateField ℚ ℂ) (l β : ℂ) (hl : l ∈ F), β ∈ F → β ≠ 0 →
-    ∀ L : PeriodPair, IsogenyEstimate.TranscendenceArgument.shiftedWeierstrassCubic L (IsogenyEstimate.a2 l) = IsogenyEstimate.f l →
-    (∀ z ∈ L.lattice, β * z ∈ L.lattice) →
-    ∀ w : ℂ, (∀ z : ℂ, β * z ∈ L.lattice ↔ ∃ k : ℤ, z - (k : ℂ) * w ∈ L.lattice) →
-      ∀ (σ : ℂ →+* ℂ) (hF : ∀ z ∈ F, σ z = z),
-        mapFix σ l (hF l hl) (psiL L l w) ∈ AddSubgroup.zmultiples (psiL L l w)
-
-def QuadraticPointHeightBound : Prop :=
-  ∃ C : ℝ, 0 ≤ C ∧ ∀ (A : ℝ) (B : ℕ), 1 ≤ A → IsogenyEstimate.AbcPoly A B →
-    ∀ F0 : IntermediateField ℚ ℂ, FiniteDimensional ℚ F0 → ∀ (τ0 : ℂ) (b c : ℤ), τ0 ∈ UpperHalfPlaneSet₅ →
-      τ0 ^ 2 + (b : ℂ) * τ0 + (c : ℂ) = 0 → modularJComplex₂ τ0 ∈ F0 →
-      (∃ r ∈ F0, r ^ 2 = ((b ^ 2 - 4 * c : ℤ) : ℂ)) →
-        ((|b ^ 2 - 4 * c| : ℤ) : ℝ) ≤
-          (8 * (6 * (Module.finrank ℚ F0 : ℝ)) *
-            (IsogenyEstimate.IsogenyBoundConstant A B (6 * Module.finrank ℚ F0) : ℝ) ^ IsogenyEstimate.k1 + C) ^ 4
-
-def G4 : Prop :=
-  ∃ C : ℝ, 0 ≤ C ∧ ∀ (A : ℝ) (B : ℕ), 1 ≤ A → IsogenyEstimate.AbcPoly A B →
-    ∀ F : IntermediateField ℚ ℂ, FiniteDimensional ℚ F → ∀ x : ℂ, x ∈ F → IsCMValue x →
-      ∃ N : ℕ, 2 ≤ N ∧ (N : ℝ) ≤ X2 A B (Module.finrank ℚ F) C ∧ ModRel N x x
-
-def LargeOrbitImplication : Prop := G3 → G4 → ZilberPinkModularCurves.LargeGaloisOrbits
-
-theorem isLatticeAdjoin_zero (L : PeriodPair) : IsLatticeAdjoin L L 0 := fun z =>
-  ⟨fun h => ⟨0, by simpa using h⟩, fun ⟨k, hk⟩ => by simpa using hk⟩
-
-theorem modRel_ringHomId (N : ℕ) (x y : ℂ) (h : ModRel N x y) :
-    ModRel N ((RingHom.id ℂ) x) ((RingHom.id ℂ) y) := h
-
-theorem legendrePointMap_zero (σ : ℂ →+* ℂ) (l : ℂ) : legendrePointMap₃ σ l 0 = 0 := map_zero _
-
-theorem X2_nonneg (A : ℝ) (B d : ℕ) (C : ℝ) : 0 ≤ X2 A B d C := by
-  unfold X2
-  positivity
 
 end
 

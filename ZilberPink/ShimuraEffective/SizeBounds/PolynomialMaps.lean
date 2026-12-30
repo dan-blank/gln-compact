@@ -12,10 +12,7 @@ variable {K α β γ ι : Type} [Field K] [FiniteCoordinates₂ K α] [FiniteCoo
 theorem mono (h : Pol K R f) (l : R ≤ R') : Pol K R' f := fun j => (h j).imp fun _ k => ⟨ps_mono k.1 l, k.2⟩
 theorem e_mono {w w'} {a a' : α} (h : Eqv T R' w a w' a') (l : R ≤ R') : Eqv T R w a w' a' :=
   fun P Q p q => h P Q (ps_mono p l) (ps_mono q l)
-theorem e_symm {w w'} {a a' : α} (h : Eqv T R w a w' a') : Eqv T R w' a' w a := fun P Q p q => (h P Q p q).symm
 theorem d_mono {S : T.W → α → Prop} (h : Dfn T R S) (l : R ≤ R') : Dfn T R' S := fun _ _ _ _ e => h _ _ _ _ (e_mono e l)
-theorem co (h : Pol K R f) (j) : Pol K R fun a => FiniteCoordinates₂.e (K := K) (f a) j := fun _ => h j
-theorem of_co (h : ∀ j, Pol K R fun a => FiniteCoordinates₂.e (K := K) (f a) j) : Pol K R f := fun j => h j ()
 theorem pol_id₂ (l : 1 ≤ R) : Pol K R fun a : α => a := fun j => ⟨X j, ps_X l j, fun _ => (eval_X _).symm⟩
 theorem cst {b : β} (h : Als K R b) : Pol K R fun _ : α => b := fun j => ⟨C _, ps_C (h j), fun _ => (eval_C _).symm⟩
 theorem rel {f g : α → K} (h : Pol K R f) (k : Pol K R g) : Dfn T R fun w a => T.r w (f a) (g a) := fun w a w' a' e r => by
@@ -116,57 +113,6 @@ instance : CR (σ → α) := ⟨fun j b => (u.a j.2 b).elim fun k e => ⟨(j.1, 
 instance : CR (Matrix σ τ α) := inferInstanceAs (CR (σ → τ → α))
 variable (b : Big R) (n' : cd ℂ α ≤ R) (n : cd ℝ α ≤ R)
 include b n n'
-theorem evR {P : MvPolynomial (FiniteCoordinates₂.ι ℂ α) ℂ} (h : IsSmallPolynomial R P) : Pol ℝ (pw^[48] R) fun a : α => ev a P := by
-  choose Q q e using fun j => toC b n (f := fun a : α => FiniteCoordinates₂.e (K := ℂ) a j) fun c => (u.a j c).elim fun k e =>
-    ⟨X k, ps_X (two b) k, fun a => (e a).trans (eval_X _).symm⟩
-  have l := self_le_iterate_pw 12 R
-  exact (congrArg _ (_root_.funext fun a => (congrArg (eval · P) (_root_.funext (e · a))).trans (eval₂Hom_bind₁ _ _ _ _).symm)).mpr
-    (ofC (b.trans (l.trans (self_le_iterate_pw 28 _))) (ps_bind (n.trans l) (n'.trans l) ((two b).trans l) q (ps_mono h l)))
-theorem cr [FiniteCoordinates₂ ℂ β] [FiniteCoordinates₂ ℝ β] [v : CR β] {f : α → β} (h : Pol ℂ R f) : Pol ℝ (pw^[48] R) f := fun k =>
-  let ⟨j, c, e⟩ := v.b k; let ⟨_, p, q⟩ := h j
-  (evR b n' n p c).imp fun _ r => ⟨r.1, fun a => ((e _).symm.trans (congrArg (FiniteCoordinates₂.e (K := ℝ) · c) (q a))).trans (r.2 a)⟩
-theorem definableReal_of_definableComplex {S : α → Prop} (h : DefinableComplex R S) : DefinableReal (pw^[48] R) S := fun _ a _ a' e => h () a () a' fun P Q p q => by
-  have k : ∀ {a a' : α}, Eqv thR (pw^[48] R) () a () a' → ev a P = ev a Q → ev a' P = ev a' Q := fun e r => (FiniteCoordinates₂.e (K := ℝ)).injective
-    (_root_.funext fun c => le_antisymm (rel (T := thR) (co (evR b n' n p) c) (co (evR b n' n q) c) _ _ _ _ e (congrArg (FiniteCoordinates₂.e · c) r).le)
-      (rel (T := thR) (co (evR b n' n q) c) (co (evR b n' n p) c) _ _ _ _ e (congrArg (FiniteCoordinates₂.e · c) r).ge))
-  exact ⟨k e, k (e_symm e)⟩
 end
-theorem definableValued_of_definableComplex {α : Type} [FiniteCoordinates₂ ℂ α] {R : ℕ} (b : Big R) (n' : cd ℂ α ≤ R) {S : α → Prop} (h : DefinableComplex R S) : DefinableValued (pw^[12] R) fun _ => S := fun O a O' a' e => h () a () a' fun P Q p q => by
-  have l := self_le_iterate_pw 8 R
-  have k : IsSmallPolynomial (pw^[4] (pw^[8] R)) (∑ i, cond i P (C ((-1 : ℤ) : ℂ) * Q)) := ps_sum ((two b (k := 2)).trans l)
-    fun | true, _ => ps_mono p l | false, _ => ps_mul n' (ps_C (algebraicSize_intCast (by simpa using two b (k := 1)) (two b))) q (two b)
-  have := e _ _ k (ps_C (algebraicSize_zero ((two b).trans (self_le_iterate_pw 12 R))))
-  simpa [complexValuationTheory, thC, ev, add_neg_eq_zero] using this
-theorem lft : DefinabilityTransfer := fun σ _ R S b n h => by
-  have n' : cd ℂ (σ → ℂ) ≤ R := (Fintype.card_prod σ Unit).trans_le (by simpa using n)
-  refine ⟨d_mono (definableReal_of_definableComplex (b.trans (self_le_pw R)) (n'.trans (self_le_pw R)) ((Fintype.card_prod σ (Fin 2)).trans_le (mul_le n (two b (k := 2))))
-    (d_mono h (self_le_pw R))) (big_A (k := 49) b), d_mono (definableValued_of_definableComplex b n' h) (big_A b), fun τ f x => h () x () _ fun P Q p q => ?_⟩
-  have k : ∀ P, IsSmallPolynomial R P → ev (τ ∘ x) P = τ (ev x P) := fun P p => by
-    simp only [ev, eval_eq, map_sum, map_mul, map_prod, map_pow, f _ (p.2 _)]; rfl
-  rw [k P p, k Q q]
-  exact τ.injective.eq_iff.symm
 theorem le_A (k R : ℕ) : R ≤ A k R := Function.id_le_iterate_of_id_le (fun x => (lt_ack_right 6 x).le) k R
-theorem definableSubspaceSmallBasis_of_witness_of_roots (wit : SmallWitnessComplex) (rt : SmallRootsBound) : DefinableSubspaceSmallBasis := fun σ _ R U b n h => by
-  classical
-  have n' : cd ℂ (σ → ℂ) ≤ R := (Fintype.card_prod σ Unit).trans_le (by simpa using n)
-  have sn : Pol ℂ R (Prod.snd : Unit × (σ → ℂ) → _) := fun j => pol_id₂ (K := ℂ) (α := Unit × (σ → ℂ)) (two b) (Sum.inr j)
-  have at' : ∀ i (c : ℤ), |c| ≤ 1 → DefinableComplex (A 1 R) fun p : Unit × (σ → ℂ) => p.2 i = c := fun i c u => d_mono (rel (T := thC) (co sn (i, ()))
-    (cst fun _ => algebraicSize_intCast (u.trans (by exact_mod_cast two b (k := 1))) (two b))) (le_A 1 R)
-  refine le_antisymm (fun x m => ?_) (Submodule.span_le.2 fun _ k => k.1)
-  induction hs : (univ.filter (x · ≠ 0)) using Finset.strongInduction generalizing x with | _ s ih
-  obtain rfl | z := em (x = 0)
-  · exact zero_mem _
-  obtain ⟨i, z⟩ := Function.ne_iff.1 z
-  obtain ⟨y, ⟨u, v, w⟩, r⟩ := (wit Unit (σ → ℂ) _ (b.trans (le_A 1 R)) (Nat.zero_le _) (n'.trans (le_A 1 R))
-    (fun _ p => p.2 ∈ U ∧ p.2 i = (1 : ℤ) ∧ ∀ j, x j = 0 → p.2 j = (0 : ℤ)) (fun _ _ _ _ e k => ⟨d_mono (d_comp
-      ((Fintype.card_sum (α := Empty)).trans_le ((zero_add _).trans_le n')) n' (two b) sn h) (big_A b) _ _ _ _ e k.1,
-      at' i 1 le_rfl _ _ _ _ e k.2.1, fun j o => at' j 0 zero_le_one _ _ _ _ e (k.2.2 j o)⟩) () () ((x i)⁻¹ • x)
-        ⟨U.smul_mem _ m, by simpa using inv_mul_cancel₀ z, fun j o => by simp [o]⟩).1
-  have l := (le_A 1 R).trans (le_A 2 _)
-  rw [← sub_add_cancel x (x i • y)]
-  refine add_mem (ih _ (hs ▸ (ssubset_iff_of_subset fun j o => ?_).2 ⟨i, by simpa using z, by simp [show y i = _ from v]⟩) _
-    (sub_mem m (U.smul_mem _ u)) rfl) (Submodule.smul_mem _ _ (Submodule.subset_span ⟨u, fun j => algebraicSize_mono
-      (rt.1 Unit _ _ (b.trans l) (Nat.zero_le _) (n'.trans l) () y (·.elim) r j) (le_A 1 _)⟩))
-  exact mem_filter.2 ⟨mem_univ j, fun k => (mem_filter.1 o).2 (by simp [k, show y j = _ from w j k])⟩
-
 end ShimuraEffective.K.P

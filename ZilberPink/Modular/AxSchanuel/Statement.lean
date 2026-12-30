@@ -258,13 +258,6 @@ def AxSchanuelJOfLemmas : Prop :=
     S2a → S2b → S2c → S2d → S2e → S3a → S3b → S3c → S3d → S3e → S3f →
       S4a → S4b → S4c → S4d → S5 → S6 → S7 → ZilberPinkModular.AxSchanuelModularJ
 
-theorem bracket_eq_modularCurves_bracket (p q : Fin 3 → ℚ) : br p q = ZilberPinkModularCurves.I.br p q := rfl
-
-theorem bracket_basis_relations : br (![1, 0, 0] : Fin 3 → ℚ) ![0, 1, 0] = ![1, 0, 0] ∧
-    br (![1, 0, 0] : Fin 3 → ℚ) ![0, 0, 1] = ![0, 2, 0] ∧
-    br (![0, 1, 0] : Fin 3 → ℚ) ![0, 0, 1] = ![0, 0, 1] := by
-  refine ⟨?_, ?_, ?_⟩ <;> ext j <;> fin_cases j <;> simp [br]
-
 example : Prop := IsogenyEstimate.M.M2 ∧ IsogenyEstimate.M.M3 ∧ IsogenyEstimate.G.G1i ∧ IsogenyEstimate.G.DerivationExtendsUniquely
 
 end

@@ -542,89 +542,6 @@ theorem isCMIffModularRelSelf_of_jFibres (h3c : ZilberPinkModularCurves.P.J3c) :
       rcases Int.isUnit_iff.mp hu with h | h <;> rw [h] at hdet <;> omega
     · exact ⟨hm 1 0, hm 1 1 - hm 0 0, -hm 0 1, hc, by push_cast; linear_combination -e⟩
 
-theorem indep_one {τ : ℂ} (hτ : 0 < τ.im) : LinearIndependent ℝ ![(1 : ℂ), τ] := by
-  rw [LinearIndependent.pair_iff]
-  intro s t hst
-  have i := congrArg Complex.im hst
-  simp at i
-  have ht : t = 0 := by
-    rcases i with i | i
-    · exact i
-    · linarith
-  subst ht; simp at hst; exact ⟨hst, rfl⟩
-
-theorem latticeJInvariant_congr {L L' : PeriodPair} (h : L.lattice = L'.lattice) : ZilberPinkModularCurves.P.latticeJInvariant L = ZilberPinkModularCurves.P.latticeJInvariant L' := by
-  have hG : L.G = L'.G := by funext n; unfold PeriodPair.G; rw [h]
-  unfold ZilberPinkModularCurves.P.latticeJInvariant PeriodPair.g₂ PeriodPair.g₃; rw [hG]
-
-theorem swap_pair (L : PeriodPair) :
-    ∃ L' : PeriodPair, L'.ω₁ = L.ω₂ ∧ L'.ω₂ = L.ω₁ ∧ L'.lattice = L.lattice := by
-  refine ⟨⟨L.ω₂, L.ω₁, ?_⟩, rfl, rfl, ?_⟩
-  · rw [LinearIndependent.pair_iff]
-    intro s t h
-    have := LinearIndependent.pair_iff.mp L.indep t s (by rw [add_comm]; exact h)
-    exact ⟨this.2, this.1⟩
-  · show Submodule.span ℤ {L.ω₂, L.ω₁} = Submodule.span ℤ {L.ω₁, L.ω₂}
-    rw [Set.pair_comm]
-
-theorem omega_one_ne_zero₂ (L : PeriodPair) : L.ω₁ ≠ 0 := by
-  have := L.indep.ne_zero 0; simpa using this
-
-theorem im_ne (L : PeriodPair) : (L.ω₂ / L.ω₁).im ≠ 0 := by
-  intro h
-  have hz : ((L.ω₂ / L.ω₁).re : ℂ) = L.ω₂ / L.ω₁ := Complex.ext (by simp) (by simp [h])
-  have := LinearIndependent.pair_iff.mp L.indep (L.ω₂ / L.ω₁).re (-1) (by
-    rw [Complex.real_smul, hz, div_mul_cancel₀ _ (omega_one_ne_zero₂ L)]; simp)
-  norm_num at this
-
-theorem isCMIffLatticeEndomorphism_conditional (h3b : ZilberPinkModularCurves.P.J3b) : ZilberPinkModularCurves.J.IsCMIffLatticeEndomorphism := by
-  intro x
-  constructor
-  · rintro ⟨τ, a, b, c, ha, hq, hx⟩
-    obtain ⟨L, h1, h2⟩ : ∃ L : PeriodPair, L.ω₁ = 1 ∧ L.ω₂ = τ :=
-      ⟨⟨1, τ, indep_one τ.im_pos⟩, rfl, rfl⟩
-    refine ⟨L, ?_, (a : ℂ) * τ, ?_, ?_⟩
-    · rw [h3b.1 L (by rw [h1, h2, div_one]; exact τ.im_pos), h1, h2, div_one, jC_coe_eq_jF, hx]
-    · rintro ⟨n, hn⟩
-      have i1 := congrArg Complex.im hn
-      rw [Complex.intCast_im, Complex.mul_im, Complex.intCast_re, Complex.intCast_im, zero_mul,
-        add_zero] at i1
-      rcases mul_eq_zero.mp i1.symm with h | h
-      · exact ha (by exact_mod_cast h)
-      · exact τ.im_pos.ne' h
-    · intro ω hω
-      obtain ⟨m, n, rfl⟩ := PeriodPair.mem_lattice.mp hω
-      refine PeriodPair.mem_lattice.mpr ⟨-n * c, a * m - n * b, ?_⟩
-      rw [h1, h2]; push_cast; linear_combination (-(n : ℂ)) * hq
-  · rintro ⟨L, hL, β, hβ, hmul⟩
-    obtain ⟨L', hlat, hj, hpos⟩ : ∃ L' : PeriodPair, L'.lattice = L.lattice ∧
-        ZilberPinkModularCurves.P.latticeJInvariant L' = ZilberPinkModularCurves.P.latticeJInvariant L ∧ 0 < (L'.ω₂ / L'.ω₁).im := by
-      rcases lt_trichotomy (L.ω₂ / L.ω₁).im 0 with h | h | h
-      · obtain ⟨L', e1, e2, e3⟩ := swap_pair L
-        refine ⟨L', e3, latticeJInvariant_congr e3, ?_⟩
-        rw [e1, e2, ← inv_div, Complex.inv_im]
-        have : L.ω₂ / L.ω₁ ≠ 0 := fun h0 => im_ne L (by rw [h0]; simp)
-        exact div_pos (neg_pos.mpr h) (Complex.normSq_pos.mpr this)
-      · exact absurd h (im_ne L)
-      · exact ⟨L, rfl, rfl, h⟩
-    have hω := omega_one_ne_zero₂ L'
-    have hω2 : L'.ω₂ = L'.ω₂ / L'.ω₁ * L'.ω₁ := by rw [div_mul_cancel₀ _ hω]
-    have m1 := hmul _ (hlat ▸ L'.ω₁_mem_lattice); rw [← hlat] at m1
-    have m2 := hmul _ (hlat ▸ L'.ω₂_mem_lattice); rw [← hlat] at m2
-    obtain ⟨m, n, e1⟩ := PeriodPair.mem_lattice.mp m1
-    obtain ⟨p, q, e2⟩ := PeriodPair.mem_lattice.mp m2
-    set τ := L'.ω₂ / L'.ω₁
-    rw [hω2] at e1 e2
-    have hb1 : β = m + n * τ := mul_right_cancel₀ hω (by linear_combination (-1 : ℂ) * e1)
-    have hb2 : β * τ = p + q * τ := mul_right_cancel₀ hω (by linear_combination (-1 : ℂ) * e2)
-    have hn : n ≠ 0 := by
-      rintro rfl; exact hβ ⟨m, by rw [hb1]; simp⟩
-    have hτ : ((UpperHalfPlane.ofComplex τ : ℍ) : ℂ) = τ := by
-      rw [UpperHalfPlane.ofComplex_apply_of_im_pos hpos]
-    refine ⟨UpperHalfPlane.ofComplex τ, n, m - q, -p, hn, ?_, ?_⟩
-    · rw [hτ]; push_cast; linear_combination (-τ) * hb1 + hb2
-    · rw [← hL, ← hj, h3b.1 L' hpos]; rfl
-
 end ZilberPinkModularCurves.J.MatrixRelationBasics
 
 namespace ZilberPinkModularCurves.J
@@ -636,11 +553,5 @@ theorem J5b_holds : J5b := ⟨modularRelOfMatrix_holds₂, matrixOfModularRel_ho
 theorem modularRelSymm_holds₂ : ModularRelSymm := MatrixRelationBasics.modularRelSymm_holds
 theorem modularRelTrans_holds : ModularRelTrans := MatrixRelationBasics.modularRelTrans_of_jFibres J3c_holds
 theorem modularRelPreservesCM_holds : ModularRelPreservesCM := MatrixRelationBasics.modularRelPreservesCM_of_jFibres J3c_holds
-theorem J5c_holds : J5c := ⟨modularRelSymm_holds₂, modularRelTrans_holds, modularRelPreservesCM_holds⟩
-theorem quadraticPointFixingMatrix_holds₂ : QuadraticPointFixingMatrix := MatrixRelationBasics.quadraticPointFixingMatrix_holds
 theorem isCMIffModularRelSelf_holds : IsCMIffModularRelSelf := MatrixRelationBasics.isCMIffModularRelSelf_of_jFibres J3c_holds
-theorem isCMIffLatticeEndomorphism_holds : IsCMIffLatticeEndomorphism := MatrixRelationBasics.isCMIffLatticeEndomorphism_conditional latticeJInvariant_holds
-theorem J5d_holds : J5d := ⟨quadraticPointFixingMatrix_holds₂, isCMIffModularRelSelf_holds, isCMIffLatticeEndomorphism_holds⟩
-theorem J5_holds : J5 := ⟨J5a_holds, J5b_holds, J5c_holds, J5d_holds⟩
-
 end ZilberPinkModularCurves.J

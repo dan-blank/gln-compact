@@ -28,9 +28,6 @@ theorem pb (p : Polynomial ℕ) : ∃ c, ∀ x, p.eval x ≤ (x + 2) ^ c := by
 
 theorem mono (h : Spn U X) (l : X ≤ Y) : Spn U Y := le_trans h (Submodule.span_mono
   fun _ ⟨m, a, e, b⟩ => ⟨m, a, e, fun i => (b i).trans (Int.ofNat_le.2 l)⟩)
-theorem sup (h : Spn U X) (k : Spn V X) : Spn (U ⊔ V) X :=
-  sup_le (le_trans h (Submodule.span_mono fun _ m => ⟨Submodule.mem_sup_left m.1, m.2⟩))
-    (le_trans k (Submodule.span_mono fun _ m => ⟨Submodule.mem_sup_right m.1, m.2⟩))
 theorem ind (h : Spn U X) (k : ∀ a, cz a ∈ U → (∀ i, |a i| ≤ X) → cz a ∈ W) : U ≤ W :=
   le_trans h (Submodule.span_le.2 (by rintro _ ⟨m, a, rfl, b⟩; exact k a m b))
 theorem bd {f g : Fin n → ℤ} {a b : ℕ} (hf : ∀ i, |f i| ≤ a) (hg : ∀ i, |g i| ≤ b) : |∑ i, f i * g i| ≤ (n * (a * b) : ℕ) := by

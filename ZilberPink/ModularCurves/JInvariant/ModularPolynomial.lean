@@ -311,10 +311,6 @@ end ZilberPinkModularCurves.J.ModularPolynomial
 
 namespace ZilberPinkModularCurves.J
 
-theorem modularFormPolynomialInJ_holds : ZilberPinkModularCurves.J.J4a := ModularPolynomial.exists_eq_discriminant_pow_mul_eval_modularJ
-
 theorem modularPolynomialExists_holds : ZilberPinkModularCurves.J.J4b := ModularPolynomial.modularPolynomialExists_aux
-
-theorem modularPolynomial_holds : ZilberPinkModularCurves.J.J4 := ⟨modularFormPolynomialInJ_holds, modularPolynomialExists_holds⟩
 
 end ZilberPinkModularCurves.J

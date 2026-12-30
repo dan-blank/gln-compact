@@ -66,23 +66,6 @@ theorem contDiff_zT (k : ℕ) : ContDiff ℝ k (fun p : ℝ × ℝ => zT p.1 p.2
   exact (Complex.ofRealCLM.contDiff.comp (h1.comp contDiff_fst)).add
     ((contDiff_const.add (Complex.ofRealCLM.contDiff.comp (h2.comp contDiff_snd))).mul contDiff_const)
 
-theorem range_zT_eq_halfStrip : range (fun p : ℝ × ℝ => zT p.1 p.2) = {z | |z.re| < 1 ∧ 3 / 4 < z.im} := by
-  ext z
-  refine ⟨by rintro ⟨p, rfl⟩; exact abs_re_zT_lt_one_and_lt_im _ _, fun ⟨h1, h2⟩ => ?_⟩
-  have hx : 0 < 1 - z.re ^ 2 := by linarith [(sq_lt_one_iff_abs_lt_one _).2 h1]
-  have hy : 0 < z.im - 3 / 4 := by linarith
-  refine ⟨(z.re / (1 - z.re ^ 2), (z.im - 3 / 4) - 1 / (z.im - 3 / 4)), Complex.ext ?_ ?_⟩
-  · show (zT _ _).re = _
-    rw [zT_re_eq_xT, realToOpenInterval, show 1 + 4 * (z.re / (1 - z.re ^ 2)) ^ 2 = ((1 + z.re ^ 2) / (1 - z.re ^ 2)) ^ 2 by
-      field_simp; ring, Real.sqrt_sq (by positivity),
-      show 1 + (1 + z.re ^ 2) / (1 - z.re ^ 2) = 2 / (1 - z.re ^ 2) by field_simp; ring]
-    field_simp
-  · show (zT _ _).im = _
-    rw [zT_im_eq_add_yT, yT]
-    generalize hY : z.im - 3 / 4 = Y at hy
-    rw [show (Y - 1 / Y) ^ 2 + 4 = (Y + 1 / Y) ^ 2 by field_simp; ring, Real.sqrt_sq (by positivity)]
-    linarith
-
 noncomputable def HolomorphicGenerators : List (ℂ → ℂ) := [id, eP, eQ, eR, fun z => (dC z)⁻¹]
 noncomputable def h1 (z : ℂ) : ℝ := (1 + z.re * z.re)⁻¹
 noncomputable def h2 (z : ℂ) : ℝ := (1 + (z.im - 3 / 4) * (z.im - 3 / 4))⁻¹
@@ -126,72 +109,5 @@ theorem contDiffOn_of_mem_realGenerators (j0 : J0) {h : ℂ → ℝ} (hh : h ∈
       have := mul_self_nonneg (z.im - 3 / 4); positivity).contDiffOn
   · exact c1.comp_contDiffOn (contDiffOn_of_mem_FL j0 hf k)
   · exact c2.comp_contDiffOn (contDiffOn_of_mem_FL j0 hf k)
-
-def D1 : KhovanskiiChain ℂ := ⟨ZilberPinkModularCurves.UpperHalfPlaneSet₅, {h | h ∈ RealGenerators}⟩
-
-theorem polV_one_of_mem_FL {f : ℂ → ℂ} (hf : f ∈ HolomorphicGenerators) : IsChainPolynomialMap D1 1 f :=
-  (isChainPolynomialMap_iff_pol_re_im _ _).2 ⟨.gen (mem_GL.2 (Or.inr (Or.inr (Or.inl ⟨f, hf, rfl⟩)))),
-    .gen (mem_GL.2 (Or.inr (Or.inr (Or.inr ⟨f, hf, rfl⟩))))⟩
-
-theorem isChainPolynomialMap_mul {d e : ℕ} {f g : ℂ → ℂ} (hf : IsChainPolynomialMap D1 d f) (hg : IsChainPolynomialMap D1 e g) :
-    IsChainPolynomialMap D1 (d + e) (fun z => f z * g z) := (K1_holds ℂ D1).2.2.2.2.2.2 d e f g hf hg
-
-theorem isChainPolynomialMap_three_of_linear_comb {f g h : ℂ → ℂ} (hf : IsChainPolynomialMap D1 2 f) (hg : IsChainPolynomialMap D1 2 g) (a b : ℂ)
-    (e : ∀ z ∈ ZilberPinkModularCurves.UpperHalfPlaneSet₅, h z = a * f z + b * g z) : IsChainPolynomialMap D1 3 h := fun l =>
-  .congr (fun z hz => by rw [e z hz, map_add]) (.mono (by omega)
-    (.add (isChainPolynomialMap_mul (d := 0) (f := fun _ => a) (fun _ => .const _) hf l)
-      (isChainPolynomialMap_mul (d := 0) (f := fun _ => b) (fun _ => .const _) hg l)))
-
-theorem polV_three_fderiv_of_mem_FL (j0 : J0) {f : ℂ → ℂ} (hf : f ∈ HolomorphicGenerators) (e : ℂ) : IsChainPolynomialMap D1 3 (fun z => fderiv ℝ f z e) := by
-  have fd : ∀ {f : ℂ → ℂ} {w z : ℂ}, HasDerivAt f w z → fderiv ℝ f z e = e * w := fun h => by
-    rw [(h.hasFDerivAt.restrictScalars ℝ).fderiv]; simp
-  have P := polV_one_of_mem_FL (mem_holomorphicGenerators.2 (Or.inr (Or.inl rfl)))
-  have Q := polV_one_of_mem_FL (mem_holomorphicGenerators.2 (Or.inr (Or.inr (Or.inl rfl))))
-  have R := polV_one_of_mem_FL (mem_holomorphicGenerators.2 (Or.inr (Or.inr (Or.inr (Or.inl rfl)))))
-  have I := polV_one_of_mem_FL (mem_holomorphicGenerators.2 (Or.inr (Or.inr (Or.inr (Or.inr rfl)))))
-  rcases mem_holomorphicGenerators.1 hf with rfl | rfl | rfl | rfl | rfl
-  · exact fun l => .congr (fun z _ => congrArg l (DFunLike.congr_fun fderiv_id e)) (.mono (Nat.zero_le _) (.const (l e)))
-  · exact isChainPolynomialMap_three_of_linear_comb (isChainPolynomialMap_mul P P) (polV_mono Q (by omega)) (e * twoPiI₂ / 12) (-(e * twoPiI₂ / 12)) fun z hz => by
-      rw [fd (j0.1 z hz).2.2.2.2.2.2.2.2.1]; ring
-  · exact isChainPolynomialMap_three_of_linear_comb (isChainPolynomialMap_mul P Q) (polV_mono R (by omega)) (e * twoPiI₂ / 3) (-(e * twoPiI₂ / 3)) fun z hz => by
-      rw [fd (j0.1 z hz).2.2.2.2.2.2.2.2.2.1]; ring
-  · exact isChainPolynomialMap_three_of_linear_comb (isChainPolynomialMap_mul P R) (isChainPolynomialMap_mul Q Q) (e * twoPiI₂ / 2) (-(e * twoPiI₂ / 2)) fun z hz => by
-      rw [fd (j0.1 z hz).2.2.2.2.2.2.2.2.2.2]; ring
-  · exact isChainPolynomialMap_three_of_linear_comb (isChainPolynomialMap_mul P I) (isChainPolynomialMap_mul P I) (-(e * twoPiI₂)) 0 fun z hz => by rw [fd (dinv j0 hz)]; ring
-
-theorem pre : Pol D1 1 (fun z => z.re) := ((isChainPolynomialMap_iff_pol_re_im _ _).1 (polV_one_of_mem_FL (mem_holomorphicGenerators.2 (Or.inl rfl)))).1
-theorem pol_im_sub_three_quarters : Pol D1 1 (fun z => z.im - 3 / 4) := .congr (fun z _ => sub_eq_add_neg _ _)
-  (.add ((isChainPolynomialMap_iff_pol_re_im _ _).1 (polV_one_of_mem_FL (mem_holomorphicGenerators.2 (Or.inl rfl)))).2 (.mono (by omega) (.const (-(3 / 4)))))
-theorem ph1 : Pol D1 1 h1 := .gen (mem_GL.2 (Or.inl rfl))
-theorem ph2 : Pol D1 1 h2 := .gen (mem_GL.2 (Or.inr (Or.inl rfl)))
-
-theorem GL_der (j0 : J0) {h : ℂ → ℝ} (hh : h ∈ RealGenerators) (e : ℂ) : Pol D1 3 (fun z => fderiv ℝ h z e) := by
-  have key : ∀ (a : ℂ → ℝ) (l : ℂ →L[ℝ] ℝ) (z : ℂ), HasFDerivAt a l z →
-      fderiv ℝ (fun z => (1 + a z * a z)⁻¹) z e =
-        (-2 * l e) * (a z * (1 + a z * a z)⁻¹ * (1 + a z * a z)⁻¹) := by
-    intro a l z ha
-    have hne : 1 + a z * a z ≠ 0 := by have := mul_self_nonneg (a z); positivity
-    have := ((hasDerivAt_inv hne).comp_hasFDerivAt z ((ha.fun_mul ha).const_add 1)).fderiv
-    show fderiv ℝ ((fun y => y⁻¹) ∘ fun z => 1 + a z * a z) z e = _
-    rw [this]
-    simp only [ContinuousLinearMap.smul_apply, ContinuousLinearMap.add_apply, smul_eq_mul, sq, mul_inv]
-    ring
-  have hl : ∀ f ∈ HolomorphicGenerators, ∀ l : ℂ →L[ℝ] ℝ, Pol D1 3 fun z => fderiv ℝ (fun z => l (f z)) z e :=
-    fun f hf l => .congr (fun z hz => DFunLike.congr_fun (l.hasFDerivAt.comp z
-      (((contDiffOn_of_mem_FL j0 hf 1).differentiableOn (by simp)).differentiableAt
-        (hc_open.mem_nhds hz)).hasFDerivAt).fderiv _) (polV_three_fderiv_of_mem_FL j0 hf e l)
-  rcases mem_GL.1 hh with rfl | rfl | ⟨f, hf, rfl⟩ | ⟨f, hf, rfl⟩
-  · exact .congr (fun z _ => key _ _ z Complex.reCLM.hasFDerivAt) (chainPolynomial_const_mul (.mul (.mul pre ph1) ph1) _)
-  · exact .congr (fun z _ => key _ _ z (Complex.imCLM.hasFDerivAt.sub_const (3 / 4)))
-      (chainPolynomial_const_mul (.mul (.mul pol_im_sub_three_quarters ph2) ph2) _)
-  · exact hl f hf Complex.reCLM
-  · exact hl f hf Complex.imCLM
-
-theorem j_pol (j0 : J0) : IsChainPolynomialMap D1 4 ZilberPinkModularCurves.modularJComplex₂ := by
-  have Q := polV_one_of_mem_FL (mem_holomorphicGenerators.2 (Or.inr (Or.inr (Or.inl rfl))))
-  have I := polV_one_of_mem_FL (mem_holomorphicGenerators.2 (Or.inr (Or.inr (Or.inr (Or.inr rfl)))))
-  refine fun l => .congr (fun z hz => congrArg l ?_) (isChainPolynomialMap_mul (isChainPolynomialMap_mul (isChainPolynomialMap_mul Q Q) Q) I l)
-  obtain ⟨a1, a2, -, a4, -⟩ := j0.1 z hz
-  rw [a4, ← a2, g2]; field_simp
 
 end ModularCurvesEffective.K.KhovanskiiModularChain

@@ -48,37 +48,6 @@ def Arc {n : ℕ} (Gs : Finset (MvPolynomial (Fin n) ℂ)) (a : Fin n → Fin n)
     ∀ (i i' : Fin n) (r s r' s' : Fin 2), ∃ H : MvPolynomial (Fin 2) ℂ, H ≠ 0 ∧
       ∀ w ∈ Metric.ball (0 : ℂ) 2, MvPolynomial.eval ![g w i r s, g w i' r' s'] H = 0
 
-def PilaWilkieCount : Prop :=
-  ∀ (n : ℕ) (Gs : Finset (MvPolynomial (Fin n) ℂ)) (a : Fin n → Fin n) (Cm : Finset (Fin n)),
-    (∀ i, a (a i) = a i) → (∀ i, a i ∈ Cm → i ∈ Cm) → ∀ ε : ℝ, 0 < ε →
-    ∃ c : ℝ, ∀ T : ℝ, 1 ≤ T → ∀ (N : Fin n → ℕ) (Sg : Finset (Fin n → ℂ)),
-      (∀ z ∈ Sg, ∃ g : Fin n → Matrix (Fin 2) (Fin 2) ℝ,
-        (∀ (i : Fin n) (r s : Fin 2), (∃ m : ℤ, g i r s = m) ∧ |g i r s| ≤ T) ∧
-          (∀ i, (g i).det = N i) ∧ MemModularRelationSet Gs a Cm g z) →
-      c * T ^ ε < (Sg.card : ℝ) → ∃ p ∈ Sg, Arc Gs a Cm p
-
-def AbcImpliesZilberPinkAtypicalFinite : Prop :=
-  ∀ (A : ℝ) (B : ℕ), 1 ≤ A → IsogenyEstimate.AbcPoly A B →
-    ∀ (n : ℕ) (p : Ideal (MvPolynomial (Fin n) ℂ)), p.IsPrime → ∀ e : ℤ,
-      ∃ Qs : Finset (Ideal (MvPolynomial (Fin n) ℂ)),
-        (∀ q ∈ Qs, q.IsPrime ∧ p ≤ q ∧ defect q < e) ∧
-          ∀ q : Ideal (MvPolynomial (Fin n) ℂ), q.IsPrime → p ≤ q → defect q < e →
-            ∃ q' ∈ Qs, q' ≤ q
-
-def AbcImpliesOptimalSubvarietiesFinite : Prop :=
-  ∀ (A : ℝ) (B : ℕ), 1 ≤ A → IsogenyEstimate.AbcPoly A B →
-    ∀ (n : ℕ) (p : Ideal (MvPolynomial (Fin n) ℂ)), p.IsPrime →
-      {q : Ideal (MvPolynomial (Fin n) ℂ) | q.IsPrime ∧ p ≤ q ∧
-        ∀ q' : Ideal (MvPolynomial (Fin n) ℂ), q'.IsPrime → p ≤ q' → q' < q →
-          defect q < defect q'}.Finite
-
-def AndreOortModularCurves : Prop :=
-  ∀ (A : ℝ) (B : ℕ), 1 ≤ A → IsogenyEstimate.AbcPoly A B →
-    ∀ (n : ℕ) (p : Ideal (MvPolynomial (Fin n) ℂ)), p.IsPrime →
-      ∃ Qs : Finset (Ideal (MvPolynomial (Fin n) ℂ)),
-        (∀ q ∈ Qs, q.IsPrime ∧ p ≤ q ∧ defect q ≤ 0) ∧
-          ∀ x ∈ ZilberPinkModularCurves.ComplexZeroSet p, (∀ i : Fin n, ZilberPinkModularCurves.IsCMValue (x i)) → ∃ q ∈ Qs, x ∈ ZilberPinkModularCurves.ComplexZeroSet q
-
 def rk (C : Type) {F : Type} [Field C] [Field F] [Algebra C F] (s : Set F) : ℕ∞ :=
   (AlgebraicIndependent.matroid C F).eRk s
 

@@ -84,11 +84,6 @@ theorem zOf_hc {ν : Type} (e₁ e₂ : ν → ι) (x : ι → ℝ) (n : ν) : z
 def IsGeneratorList {ν : Type} (e₁ e₂ : ν → ι) (L : List (Fn ι)) : Prop :=
   ∀ φ, φ ∈ L ↔ ∃ n, ∃ h ∈ RealGenerators, φ = fun x => h (zOf e₁ e₂ x n)
 
-theorem upP {ν : Type} {e₁ e₂ : ν → ι} {L : List (Fn ι)} (hL : IsGeneratorList e₁ e₂ L) (n : ν) {d : ℕ} {f : ℂ → ℝ}
-    (h : Pol D1 d f) : Pol (DL L) d (fun x => f (zOf e₁ e₂ x n)) :=
-  pol_pull (C := D1) (D := DL L) (fun x => zOf e₁ e₂ x n) (fun x _ => zOf_hc e₁ e₂ x n)
-    (fun g hg => Or.inr ((hL _).2 ⟨n, g, hg, rfl⟩)) h
-
 variable [Fintype ι] [DecidableEq ι]
 
 omit [DecidableEq ι] in
@@ -100,36 +95,6 @@ theorem sm (j0 : J0) {ν : Type} {e₁ e₂ : ν → ι} {L : List (Fn ι)} (hL 
     (hφ : φ ∈ L) (k : ℕ) : ContDiff ℝ k φ := by
   obtain ⟨n, h, hh, rfl⟩ := (hL φ).1 hφ
   exact (contDiffOn_of_mem_realGenerators j0 hh k).comp_contDiff (contDiff_zOf e₁ e₂ n k) fun x => zOf_hc e₁ e₂ x n
-
-theorem noe (j0 : J0) {ν : Type} {e₁ e₂ : ν → ι} {L : List (Fn ι)} (hL : IsGeneratorList e₁ e₂ L) {S : ℕ}
-    (hS : 16 ≤ S) : Noe S L := by
-  intro φ hφ
-  refine ⟨sm j0 hL hφ, fun j => ?_⟩
-  obtain ⟨n, h, hh, rfl⟩ := (hL φ).1 hφ
-  have q1 : Pol D1 2 (fun z => 1 + (-1) * (z.re * z.re)) :=
-    pol_lin (.mono (by omega) (.const 1)) (.mul pre pre) _
-  refine W_mono L (d := 8) (by omega) (W_of_pol (.congr (fun x _ => ?_) (upP hL n (.add
-    (chainPolynomial_const_mul (.mul (.mul (.mul q1 q1) ph1) (GL_der j0 hh 1)) ((Pi.single j 1 : ι → ℝ) (e₁ n)))
-    (chainPolynomial_const_mul (.mono (by omega) (.mul (.mul (.mul pol_im_sub_three_quarters pol_im_sub_three_quarters) ph2) (GL_der j0 hh Complex.I)))
-      ((Pi.single j 1 : ι → ℝ) (e₂ n)))))))
-  have d1 := Complex.ofRealCLM.hasFDerivAt.comp x ((xT_sq_lt_one_and_inverse_and_hasDerivAt (x (e₁ n))).2.2.comp_hasFDerivAt x
-    (hasFDerivAt_apply (𝕜 := ℝ) (e₁ n) x))
-  have d2 := Complex.ofRealCLM.hasFDerivAt.comp x ((yT_pos_and_inverse_and_hasDerivAt (x (e₂ n))).2.2.comp_hasFDerivAt x
-    (hasFDerivAt_apply (𝕜 := ℝ) (e₂ n) x))
-  have d3 : HasFDerivAt (fun x => zOf e₁ e₂ x n) _ x := d1.add ((d2.const_add (3 / 4)).mul_const Complex.I)
-  have d4 := ((((contDiffOn_of_mem_realGenerators j0 hh 1).differentiableOn (by simp)).differentiableAt
-    (hc_open.mem_nhds (zOf_hc e₁ e₂ x n))).hasFDerivAt.comp x d3).fderiv
-  show fderiv ℝ (h ∘ fun x => zOf e₁ e₂ x n) x _ = _
-  rw [d4]
-  have lin : ∀ (l : ℂ →L[ℝ] ℝ) (a b : ℝ), l ((a : ℂ) + Complex.I * b) = a * l 1 + b * l Complex.I := by
-    intro l a b
-    rw [show (a : ℂ) + Complex.I * b = a • (1 : ℂ) + b • Complex.I by simp [mul_comm], map_add,
-      map_smul, map_smul]; rfl
-  refine (lin _ (_ * (Pi.single j 1 : ι → ℝ) (e₁ n)) (_ * (Pi.single j 1 : ι → ℝ) (e₂ n))).trans ?_
-  have r1 : (zOf e₁ e₂ x n).re = realToOpenInterval (x (e₁ n)) := zT_re_eq_xT _ _
-  have r2 : (zOf e₁ e₂ x n).im - 3 / 4 = yT (x (e₂ n)) := by rw [zOf, zT_im_eq_add_yT]; ring
-  simp only [h1, h2, r1, r2]
-  ring
 
 theorem tw_eq (k x : ℕ) : KhovanskiiBound.tw k x = ModularCurvesEffective.exponentialTower k x := by
   induction k with
@@ -249,62 +214,3 @@ theorem cnt (j0 : J0) (hJ : KhovanskiiBoundEisenstein) {ν : Type} [Fintype ν] 
     nlinarith
 
 end ModularCurvesEffective.K.KhovanskiiModularChain
-
-namespace ModularCurvesEffective.K
-
-open Set KhovanskiiArcs ChainPolynomialAlgebra KhovanskiiModularChain KhovanskiiBound
-
-theorem J5_of (j0 : J0) (hJ : KhovanskiiBoundEisenstein) : J5 := by
-  refine ⟨⟨⟨fun {ι} _ _ S L => 16 ≤ S ∧ Fintype.card ι ≤ S ∧ ∃ (ν : Type) (_ : Fintype ν) (e₁ e₂ : ν → ι),
-    Function.Injective (Sum.elim e₁ e₂) ∧ IsGeneratorList e₁ e₂ L, by norm_num, ?_⟩, ?_⟩, (contDiff_zT 0).continuous,
-    fun p q h => ?_, range_zT_eq_halfStrip⟩
-  · rintro ι _ _ S L ⟨h1, h2, ν, iν, e₁, e₂, he, hL⟩
-    refine ⟨h1, h2, noe j0 hL h1, fun S' h => ⟨by omega, by omega, ν, iν, e₁, e₂, he, hL⟩,
-      ⟨by omega, by simp only [Fintype.card_option, Fintype.card_sum]; omega, ν ⊕ ν, inferInstance,
-        some ∘ Sum.map e₁ e₁, some ∘ Sum.map e₂ e₂, ?_, fun φ => ?_⟩, fun H P hH hP => ?_⟩
-    · have a1 : ∀ a b, e₁ a = e₁ b → a = b := fun a b h => Sum.inl.inj (@he (.inl a) (.inl b) h)
-      have a2 : ∀ a b, e₂ a = e₂ b → a = b := fun a b h => Sum.inr.inj (@he (.inr a) (.inr b) h)
-      have a3 : ∀ a b, e₁ a ≠ e₂ b := fun a b h => Sum.inl_ne_inr (@he (.inl a) (.inr b) h)
-      rintro ((a | a) | (a | a)) ((b | b) | (b | b)) h <;> simp at h ⊢ <;>
-        first | exact a1 _ _ h | exact a2 _ _ h | exact a3 _ _ h | exact a3 _ _ h.symm
-    · rw [List.mem_append, List.mem_map, List.mem_map]
-      constructor
-      · rintro (⟨ψ, hψ, rfl⟩ | ⟨ψ, hψ, rfl⟩) <;> obtain ⟨n, h, hh, rfl⟩ := (hL ψ).1 hψ
-        exacts [⟨.inl n, h, hh, rfl⟩, ⟨.inr n, h, hh, rfl⟩]
-      · rintro ⟨n | n, h, hh, rfl⟩
-        exacts [Or.inl ⟨_, (hL _).2 ⟨n, h, hh, rfl⟩, rfl⟩, Or.inr ⟨_, (hL _).2 ⟨n, h, hh, rfl⟩, rfl⟩]
-    · rw [tw_eq]
-      have hS : Smooth (DL L) := ⟨isOpen_univ, by
-        rintro g (⟨i, rfl⟩ | hg)
-        exacts [(contDiff_apply ℝ ℝ i).contDiffOn, (sm j0 hL hg 1).contDiffOn]⟩
-      refine cnt j0 hJ he hL h1 h2 (ι → ℝ) (fun x i => H i x) (fun l => .congr (fun x _ => ?_)
-        (pol_sum Finset.univ fun i => chainPolynomial_const_mul (pol_of_W S _ (hH i)) (l (Pi.single i 1)))) P
-        fun p hp => ⟨mem_univ _, funext (hP p hp).1, ?_⟩
-      · show l (fun i => H i x) = _
-        rw [pi_eq_sum_univ' (fun i => H i x), map_sum]
-        exact Finset.sum_congr rfl fun i _ => by rw [map_smul, smul_eq_mul, mul_comm]
-      · have hinj : Function.Injective (fderiv ℝ (fun x i => H i x) p) := by
-          rw [fderiv_pi fun i => pol_differentiableAt hS (pol_of_W S _ (hH i)) (mem_univ p), injective_iff_map_eq_zero]
-          exact fun ζ hζ => (hP p hp).2 ζ fun i => congrFun hζ i
-        exact ⟨hinj, (LinearMap.injective_iff_surjective
-          (f := (fderiv ℝ (fun x i => H i x) p).toLinearMap)).1 hinj⟩
-  · intro ι ν _ _ iν e₁ e₂ S he h1 h2
-    have hL : IsGeneratorList e₁ e₂ ((Finset.univ : Finset ν).toList.flatMap fun n =>
-        RealGenerators.map fun h x => h (zOf e₁ e₂ x n)) := fun φ => by
-      simp only [List.mem_flatMap, List.mem_map, Finset.mem_toList, Finset.mem_univ, true_and, eq_comm]
-    refine ⟨_, ⟨h1, h2, ν, iν, e₁, e₂, he, hL⟩, fun n => ?_⟩
-    obtain ⟨a1, a2⟩ := (isChainPolynomialMap_iff_pol_re_im _ _).1 (polV_one_of_mem_FL (mem_holomorphicGenerators.2 (Or.inl rfl)))
-    obtain ⟨b1, b2⟩ := (isChainPolynomialMap_iff_pol_re_im _ _).1 (j_pol j0)
-    have c1 := W_of_pol (upP hL n a1)
-    have c2 := W_of_pol (upP hL n a2)
-    rw [pow_one] at c1 c2
-    exact ⟨c1, c2, W_of_pol (upP hL n b1), W_of_pol (upP hL n b2)⟩
-  · have a1 : realToOpenInterval p.1 = realToOpenInterval q.1 := by rw [← zT_re_eq_xT p.1 p.2, ← zT_re_eq_xT q.1 q.2]; exact congrArg _ h
-    have a2 : yT p.2 = yT q.2 := by
-      have := congrArg Complex.im h
-      simp only [zT_im_eq_add_yT] at this
-      linarith
-    exact Prod.ext ((xT_sq_lt_one_and_inverse_and_hasDerivAt p.1).2.1.trans (by rw [a1]; exact (xT_sq_lt_one_and_inverse_and_hasDerivAt q.1).2.1.symm))
-      ((yT_pos_and_inverse_and_hasDerivAt p.2).2.1.trans (by rw [a2]; exact (yT_pos_and_inverse_and_hasDerivAt q.2).2.1.symm))
-
-end ModularCurvesEffective.K

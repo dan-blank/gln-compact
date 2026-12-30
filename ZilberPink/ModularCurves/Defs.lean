@@ -87,11 +87,6 @@ def Cov_mono : Prop :=
     (r r' η η' : ℝ) (U U' : Set ℂ) (N N' : ℝ), r ≤ r' → η ≤ η' → U' ⊆ U → N ≤ N' →
       Cov c r η U N → Cov c r' η' U' N'
 
-def Cov_union : Prop :=
-  ∀ (ι : Type) [Fintype ι] (κ : ι → Type) [∀ a, Fintype (κ a)] (c : (a : ι) → ℂ → κ a → ℂ)
-    (r η : ℝ) (U U' : Set ℂ) (N N' : ℝ), Cov c r η U N → Cov c r η U' N' →
-      Cov c r η (U ∪ U') (N + N')
-
 def Cov_iUnion : Prop :=
   ∀ (ι : Type) [Fintype ι] (κ : ι → Type) [∀ a, Fintype (κ a)] (c : (a : ι) → ℂ → κ a → ℂ)
     (r η : ℝ) (m : ℕ) (U : Fin m → Set ℂ) (N : Fin m → ℝ), (∀ j, Cov c r η (U j) (N j)) →
@@ -123,14 +118,6 @@ def CurvePointCount : Prop :=
         ∃ C : ℝ, ∀ X : ℝ, 1 ≤ X →
           (CountSet p i k i' k' X).Finite ∧ ((CountSet p i k i' k' X).ncard : ℝ) ≤ C * X ^ ε
 
-def LargeGaloisOrbits : Prop :=
-  ∀ B : ℕ, ∃ κ : ℝ, 1 ≤ κ ∧ ∀ A : ℝ, 1 ≤ A → IsogenyEstimate.AbcPoly A B → ∃ c : ℝ, 1 ≤ c ∧
-    ∀ F : IntermediateField ℚ ℂ, FiniteDimensional ℚ F →
-      (∀ (x y : ℂ) (N : ℕ), x ∈ F → y ∈ F → ¬ IsCMValue x → ModRel N x y →
-          (N : ℝ) ≤ c * (Module.finrank ℚ F : ℝ) ^ κ) ∧
-        ∀ x : ℂ, x ∈ F → IsCMValue x →
-          ∃ N : ℕ, 2 ≤ N ∧ (N : ℝ) ≤ c * (Module.finrank ℚ F : ℝ) ^ κ ∧ ModRel N x x
-
 theorem norm_expTwoPiI₄ (u : ℂ) : ‖ee u‖ = Real.exp (-2 * Real.pi * u.im) := by
   unfold ee
   rw [Complex.norm_exp]
@@ -147,9 +134,6 @@ theorem ee_eq_qParam_one (u : ℂ) : ee u = Function.Periodic.qParam 1 u := by
   push_cast
   ring
 
-theorem I_mem_R : Complex.I ∈ R := by
-  simp [R]
-
 theorem R_subset_Hc : R ⊆ UpperHalfPlaneSet₅ := fun u hu => by
   have h : 1 ≤ u.im := hu.2.2
   show 0 < u.im
@@ -158,10 +142,6 @@ theorem R_subset_Hc : R ⊆ UpperHalfPlaneSet₅ := fun u hu => by
 theorem jC_coe_eq_jF (τ : ℍ) : modularJComplex₂ (τ : ℂ) = modularJ τ := by
   unfold modularJComplex₂
   rw [UpperHalfPlane.ofComplex_apply]
-
-theorem supNorm_le_iff {ι : Type} [Fintype ι] (v : ι → ℂ) {C : ℝ} (hC : 0 ≤ C) :
-    ‖v‖ ≤ C ↔ ∀ k, ‖v k‖ ≤ C :=
-  pi_norm_le_iff_of_nonneg hC
 
 theorem Piece.β_add_one {n : ℕ} (P : Piece n) (u : ℂ) (k : Fin n) :
     P.β (u + 1) k = P.β u k + P.e k := by
@@ -180,32 +160,9 @@ def Piece.constI (n : ℕ) : Piece n where
 
 instance (n : ℕ) : Inhabited (Piece n) := ⟨Piece.constI n⟩
 
-theorem mRel_one (z : ℂ) : MobiusRel 1 z z := by
-  refine ⟨by simp, ?_⟩
-  simp
-
-theorem Rel.one_le {n : ℕ} {N : ℕ} {x : Fin n → ℂ} {i k : Fin n} (h : Rel N x i k) : 1 ≤ N := by
-  rcases Nat.eq_zero_or_pos N with h0 | h0
-  · subst h0
-    exact absurd h.1 (not_modRel_zero _ _)
-  · exact h0
-
-theorem cov_subsingleton {ι : Type} [Fintype ι] {κ : ι → Type} [∀ a, Fintype (κ a)]
-    (c : (a : ι) → ℂ → κ a → ℂ) (r η : ℝ) {U : Set ℂ} (hU : U.Subsingleton) : Cov c r η U 1 :=
-  ⟨1, fun _ => U, by simp, fun u hu => Set.mem_iUnion.2 ⟨0, hu⟩, fun _ => Or.inr hU⟩
-
 theorem cov_empty {ι : Type} [Fintype ι] {κ : ι → Type} [∀ a, Fintype (κ a)]
     (c : (a : ι) → ℂ → κ a → ℂ) (r η : ℝ) : Cov c r η ∅ 0 :=
   ⟨0, Fin.elim0, by simp, Set.empty_subset _, fun j => Fin.elim0 j⟩
-
-theorem subset_VC {K : Type} [Field K] [Algebra K ℂ] {n : ℕ} (p : Ideal (MvPolynomial (Fin n) K))
-    (x : Fin n → K) (hx : x ∈ ZeroLocusPoints p) : (fun k => algebraMap K ℂ (x k)) ∈ ComplexZeroSet p := by
-  intro F hF
-  have h := hx F hF
-  have : MvPolynomial.aeval (fun k => algebraMap K ℂ (x k)) F = algebraMap K ℂ (MvPolynomial.eval x F) := by
-    rw [MvPolynomial.aeval_def, MvPolynomial.eval, MvPolynomial.coe_eval₂Hom, MvPolynomial.eval₂_comp_left]
-    rfl
-  rw [this, h, map_zero]
 
 end
 

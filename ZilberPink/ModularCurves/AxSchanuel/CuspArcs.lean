@@ -204,7 +204,4 @@ theorem cuspArcs_of_density (hJ1 : ZilberPinkModularCurves.P.J1) (hP4b : ZilberP
     ext j
     fin_cases j <;> simp [ZilberPinkModularCurves.I.sq, Matrix.mul_apply, Fin.sum_univ_two]
 
-theorem projectionSurjective_of_cuspArcs (h3d : ZilberPinkModularCurves.I.I3d) : ZilberPinkModularCurves.I.I3e :=
-  ZilberPinkModularCurves.I.projectionSurjective_of_lieSubalgebra ZilberPinkModularCurves.I.lieSubalgebra_holds ZilberPinkModularCurves.I.arcVectorField_mem_holds h3d
-
 end ZilberPinkModularCurves.I

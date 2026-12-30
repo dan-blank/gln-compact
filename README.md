@@ -14,11 +14,11 @@ The changes in this repo are produced using static analysis and LLMs.
 
 ## Progress
 
-So far 155,811 code lines fewer $`\color{green}{\text{(−1.0\%)}}`$ than in the original, and 10,169 theorems fewer $`\color{green}{\text{(−0.8\%)}}`$. Worked on: 7 of 15 folders.
+So far 176,058 code lines fewer $`\color{green}{\text{(−1.1\%)}}`$ than in the original, and 11,185 theorems fewer $`\color{green}{\text{(−0.9\%)}}`$. Worked on: 7 of 15 folders.
 
 | Folder | Code lines<br>before | <br>now (%) | Theorems<br>before | <br>now (%) |
 |:--|--:|--:|--:|--:|
-| **All** | 16,369,609 | 16,213,798 $`\color{green}{\text{(−1.0\%)}}`$ | 1,199,619 | 1,189,450 $`\color{green}{\text{(−0.8\%)}}`$ |
+| **All** | 16,369,609 | 16,193,551 $`\color{green}{\text{(−1.1\%)}}`$ | 1,199,619 | 1,188,434 $`\color{green}{\text{(−0.9\%)}}`$ |
 | [AbcConjecture](https://github.com/dan-blank/gln-compact/tree/main/AbcConjecture) | 615,215 | 560,802 $`\color{green}{\text{(−8.8\%)}}`$ | 45,644 | 43,107 $`\color{green}{\text{(−5.6\%)}}`$ |
 | &nbsp;&nbsp;└&nbsp;[NumberFields](https://github.com/dan-blank/gln-compact/tree/main/AbcConjecture/NumberFields) | 378,702 | 324,289 $`\color{green}{\text{(−14.4\%)}}`$ | 20,000 | 17,463 $`\color{green}{\text{(−12.7\%)}}`$ |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└&nbsp;[ThetaHeights](https://github.com/dan-blank/gln-compact/tree/main/AbcConjecture/NumberFields/ThetaHeights)&nbsp;✓ | 88,421 | 34,008 $`\color{green}{\text{(−61.5\%)}}`$ | 4,196 | 1,659 $`\color{green}{\text{(−60.5\%)}}`$ |
@@ -40,7 +40,7 @@ So far 155,811 code lines fewer $`\color{green}{\text{(−1.0\%)}}`$ than in the
 | &nbsp;&nbsp;└&nbsp;[Compatibility](https://github.com/dan-blank/gln-compact/tree/main/ForMathlib/Compatibility) | 3,461 | same | 1,409 | same |
 | &nbsp;&nbsp;└&nbsp;the&nbsp;rest | 85,402 | same | 8,015 | same |
 | [GaussianModel](https://github.com/dan-blank/gln-compact/tree/main/GaussianModel) | 2,914,985 | 2,914,942 $`\color{green}{\text{(−0.001\%)}}`$ | 305,730 | same |
-| [ZilberPink](https://github.com/dan-blank/gln-compact/tree/main/ZilberPink) | 158,620 | 157,856 $`\color{green}{\text{(−0.5\%)}}`$ | 8,877 | 8,844 $`\color{green}{\text{(−0.4\%)}}`$ |
+| [ZilberPink](https://github.com/dan-blank/gln-compact/tree/main/ZilberPink) | 158,620 | 137,609 $`\color{green}{\text{(−13.2\%)}}`$ | 8,877 | 7,828 $`\color{green}{\text{(−11.8\%)}}`$ |
 | all others, unchanged | 7,533,156 | same | 548,308 | same |
 
 <details>
@@ -60,7 +60,7 @@ So far 155,811 code lines fewer $`\color{green}{\text{(−1.0\%)}}`$ than in the
 
 </details>
 
-Code lines: without blank lines (1,812,738, in the original 1,832,537) and comment lines (7, in the original 1). Theorems: `theorem` and `lemma`, private ones too.
+Code lines: without blank lines (1,811,138, in the original 1,832,537) and comment lines (7, in the original 1). Theorems: `theorem` and `lemma`, private ones too.
 
 ✓: after the changes all files of the folder compile with Lean 4.34.1. Without it: no compile of the whole folder is on record.
 
@@ -115,6 +115,14 @@ Steps: clear fixes (deprecated names, unused `simp` arguments, tactics without e
 | Date | Step | Code lines | Theorems |
 |:--|:--|:--|:--|
 | 2026-12-30 | clear fixes, 43 edits | 2,914,985 → 2,914,942 $`\color{green}{\text{(−0.001\%)}}`$ | 305,730 |
+
+**[ZilberPink](https://github.com/dan-blank/gln-compact/commits/main/ZilberPink)**
+
+| Date | Step | Code lines | Theorems |
+|:--|:--|:--|:--|
+| 2026-12-30 | unused, 2,103 declarations (AbelianVarieties/IsogenyEstimate) | 158,620 → 157,828 $`\color{green}{\text{(−0.5\%)}}`$ | 8,877 → 8,844 $`\color{green}{\text{(−0.4\%)}}`$ |
+| 2026-12-30 | unused, 3,786 declarations (AbcConjecture/NumberFields/ThetaHeights) | 157,828 → 157,856 $`\color{orange}{\text{(+0.02\%)}}`$ | 8,844 |
+| 2026-12-30 | unused, 2,317 declarations | 157,856 → 137,609 $`\color{green}{\text{(−12.8\%)}}`$ | 8,844 → 7,828 $`\color{green}{\text{(−11.5\%)}}`$ |
 
 The `simp only` steps make the text longer on purpose, by 83 lines so far: a call that names its lemmas is more stable when a library changes, and shows what the step rests on.
 

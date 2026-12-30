@@ -61,16 +61,7 @@ theorem ideal_all (P : (Fin 3 → ℚ) → Prop) (hadd : ∀ p q, P p → P q �
     rw [← bracket_basis_two_one]; exact hsmul _ _ (hbr _ _ he1)
   exact all_of_basis P hadd hsmul he0 he1 he2
 
-theorem four_a : I4a := by
-  intro J hJ hne
-  obtain ⟨p, hp, hp0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hne
-  rw [eq_top_iff]
-  intro q _
-  exact ideal_all (· ∈ J) (fun _ _ => J.add_mem) (fun t _ h => J.smul_mem t h) hJ p hp hp0 q
-
 end LieBracketBasis
-
-theorem I4a_holds : I4a := LieBracketBasis.four_a
 
 end ZilberPinkModularCurves.I
 

@@ -147,21 +147,6 @@ theorem inv_fun (h g : ℂ → ℂ) (hh : AnalyticAt ℂ h 0) (hg : AnalyticAt �
 
 end JInvariantLift
 
-theorem germ_local_inverse : P3a := by
-  intro h y hne hev yev
-  obtain ⟨h', hh', hfh, hh0⟩ := JInvariantLift.exists_rep h
-  obtain ⟨y', hy', hfy, hy0⟩ := JInvariantLift.exists_rep y
-  obtain ⟨m, ψ, hψ, hψ0, hcomp⟩ := JInvariantLift.inv_fun h' y' hh' hy' (hh0.trans hev)
-    (hy0.trans yev) (JInvariantLift.not_eventually_zero h hne h' hfh)
-  refine ⟨m, JInvariantLift.mkO ψ hψ, (JInvariantLift.ev_mkO_eq_apply_zero ψ hψ).trans hψ0, ?_⟩
-  have hfψ := JInvariantLift.fn_mkO_eventuallyEq ψ hψ
-  have hT : Tendsto (fn (JInvariantLift.mkO ψ hψ)) (𝓝 0) (𝓝 0) := by
-    have h1 := Tendsto.congr' hfψ.symm hψ.continuousAt.tendsto
-    rwa [hψ0] at h1
-  filter_upwards [hT.eventually hfh, hfψ, hcomp, JInvariantLift.fn_ram m y,
-    (JInvariantLift.tendsto_pow_nhds_zero_complex (m : ℕ) (PNat.ne_zero m)).eventually hfy] with s a b c d e
-  rw [a, b, c, d, e]
-
 end
 
 end ZilberPinkModularCurves.P

@@ -15,8 +15,6 @@ noncomputable section
 
 def mn {F ι : Type} [Field F] [Fintype ι] (a : ι → ℤ) (x : ι → F) : F := ∏ i, x i ^ a i
 
-theorem monomial_eq_monomial {F : Type} [Field F] {n : ℕ} (a : Fin n → ℤ) (x : Fin n → F) : mon a x = mn a x := rfl
-
 def pw {F ι κ : Type} [Field F] [Fintype ι] (b : κ → ι → ℤ) (x : ι → F) : κ → F := fun l => mn (b l) x
 
 def HasNonzeroCoords {F ι : Type} [Field F] (x : ι → F) : Prop := ∀ i, x i ≠ 0
@@ -169,15 +167,6 @@ def TorusAxTheorem : Prop :=
     (∀ k, D k ∈ Δ) → (∀ k k', D k (η (ix k')) = 0 ↔ k ≠ k') →
       Fintype.card L + Fintype.card Z ≤ td C (Sum.elim η w)
 
-def WeakZilberPinkForTori : Prop :=
-  ∀ (C F ι : Type) [Field C] [Field F] [CharZero C] [IsAlgClosed C] [Algebra C F] [Fintype ι]
-    (η : ℕ → ι → F), (∀ m, HasNonzeroCoords (η m)) →
-      ∀ᶠ m in hyp, rkZ (RelationLatticeModConstants C (η m)) + td C (η m) ≤ rkZ (EventualRelationLatticeModConstants C η) + tdS C η
-
-def ResidueImplication : Prop := B1 → B4 → DerivationExtension → TorusResidueLemma
-def AxImplication : Prop := B4 → TorusResidueLemma → TorusAxTheorem
-def WeakZilberImplication : Prop := B1 → B2 → B4 → DerivationExtension → TorusAxTheorem → WeakZilberPinkForTori
-
 def Bad {n : ℕ} (x : ℕ → Fin n → Qb) : Prop := 0 < n ∧ (∀ m, HasNonzeroCoords (x m)) ∧ EventualRelationLattice x = ⊥ ∧ IsMinimalTorusSequence x
 
 def M1 : Prop :=
@@ -187,17 +176,6 @@ def M1 : Prop :=
 def M2 : Prop :=
   ∀ (n : ℕ) (x : ℕ → Fin n → Qb), Bad x → (∀ σ : ℕ → Gam, Bad fun m => cj (σ m) (x m)) ∧
     ∀ L : ℕ, ∀ᶠ m in hyp, NoSmallOrthogonalExponent (x m) L
-
-def M3 : Prop :=
-  ∀ (n : ℕ) (x : ℕ → Fin n → Qb), Bad x → ∀ B : Submodule ℤ (Fin n → ℤ), rkZ B < n →
-    ∃ (k N : ℕ) (b : Fin k → Fin n → ℤ) (α : Fin (N + 1) → Fin n → ℤ)
-      (g : Fin (N + 1) → MvPolynomial (Fin k) ℤ), (∀ l, b l ∈ B) ∧ (∀ i j, i ≠ j → α i - α j ∉ B) ∧
-      ∀ᶠ m in hyp, (∀ i, MvPolynomial.aeval (pw b (x m)) (g i) ≠ 0) ∧
-        ∑ i, MvPolynomial.aeval (pw b (x m)) (g i) * mn (α i) (x m) = 0
-
-def FirstPreliminaryImplication : Prop := B1 → B2 → M1
-def SecondPreliminaryImplication : Prop := B1 → B2 → B4 → B7 → M2
-def ThirdPreliminaryImplication : Prop := B1 → B2 → B4 → M3
 
 abbrev ComplexLaurentField : Type := FractionRing (PowerSeries ℂ)
 
@@ -236,10 +214,6 @@ def C3 : Prop :=
   ∀ (n : ℕ) (x : ℕ → Fin n → Qb), Bad x → (∃ j : ℕ, ∀ᶠ m in hyp, hS (x m) ≤ (TorusDegreeScale x m : ℝ) ^ j) → Arcs x
 
 def C4 : Prop := ∀ (n : ℕ) (x : ℕ → Fin n → Qb), Bad x → Arcs x → False
-
-def SecondCountingImplication : Prop := B1 → B2 → B4 → TorusAxTheorem → C2
-def ThirdCountingImplication : Prop := B1 → B5 → B6 → B7 → C1 → C2 → ZilberPinkModular.MixedModularTorusCount.PWg → C3
-def FourthCountingImplication : Prop := B1 → B2 → B4 → B7 → WeakZilberPinkForTori → C4
 
 def NuLe (F : Type) [Field F] [NumberField F] {ι : Type} (y : ι → F) (θ : ℝ) : Prop :=
   ∀ T : Finset (HeightOneSpectrum (𝓞 F)), (∀ v ∈ T, ∃ i, v.valuation F (y i) ≠ 1) →
@@ -318,14 +292,6 @@ def P7 : Prop :=
   ∀ (n : ℕ) (x : ℕ → Fin n → Qb) (X : ℕ → ℕ), (∀ m, HasNonzeroCoords (x m)) → (∀ m, 2 ≤ X m) →
     ∃ A : ℕ → Fin n → Fin n → ℤ, Proj x X A ∧ ∀ j : ℕ, ∀ᶠ m in hyp, NoSmallOrthogonalExponent (pw (A m) (x m)) (X m ^ j)
 
-def FirstIntermediateImplication : Prop := B1 → B2 → B5 → B6 → P1
-def SecondIntermediateImplication : Prop := B1 → P2
-def ThirdIntermediateImplication : Prop := B1 → B5 → P2 → P3
-def FourthIntermediateImplication : Prop := P3 → P4
-def FifthIntermediateImplication : Prop := P3 → P5
-def SixthIntermediateImplication : Prop := B1 → B5 → B7 → P1 → P2 → P4 → P5 → P6
-def SeventhIntermediateImplication : Prop := B1 → P7
-
 def CxP {I : Type} (m : Polynomial (MvPolynomial I ℤ)) (δ : ℕ) : Prop :=
   m.natDegree ≤ δ ∧ ∀ i, IsogenyEstimate.G.HasDegreeAndNormLe (m.coeff i) δ
 
@@ -342,12 +308,6 @@ def R2 : Prop :=
   ∀ (A B L : Type) [CommRing A] [CommRing B] [IsDomain B] [Field L] [IsAlgClosed L] [Algebra A B]
     [Algebra.IsIntegral A B], Function.Injective (algebraMap A B) →
       ∀ φ : A →+* L, ∃ ψ : B →+* L, ∀ a, ψ (algebraMap A B a) = φ a
-
-def R3 : Prop :=
-  ∀ (I ι : Type) [Fintype ι] (t z : I → ℂ) (y : ι → ℂ) (m : ι → Polynomial (MvPolynomial I ℤ)),
-    AlgebraicIndependent ℚ t → (∀ j, MvPolynomial.aeval z (m j).leadingCoeff ≠ 0 ∧ evP z (y j) (m j) = 0) →
-      ∃ η : ι → ℂ, (∀ j, evP t (η j) (m j) = 0) ∧ ∀ G : MvPolynomial (I ⊕ ι) ℤ,
-        MvPolynomial.aeval (Sum.elim t η) G = 0 → MvPolynomial.aeval (Sum.elim z y) G = 0
 
 def R4 : Prop :=
   ∀ (ι : Type) [Fintype ι] (y : ℕ → ι → ℂ) (X : ℕ → ℕ), (∀ m, 2 ≤ X m) →
@@ -392,13 +352,6 @@ def R8 : Prop :=
   ∀ (n : ℕ) (x : ℕ → Fin n → Qb) (X : ℕ → ℕ) (A : ℕ → Fin n → Fin n → ℤ), Bad x → (∀ m, 2 ≤ X m) →
     Proj x X A → ∃ μ j : ℕ, ∀ᶠ m in hyp, (Orb (x m) (pw (A m) (x m)) ((X m : ℝ) ^ j)).ncard ≤ μ
 
-def FirstReductionImplication : Prop := R2 → R3
-def FourthReductionImplication : Prop := R1 → R3 → R4
-def FourthReductionVariantImplication : Prop := B1 → R4 → R4m
-def SixthReductionImplication : Prop := B1 → B2 → B4 → B7 → WeakZilberPinkForTori → M2 → R4m → R5 → R6
-def SeventhReductionImplication : Prop := B1 → B3 → B5 → R6 → R7
-def EighthReductionImplication : Prop := B1 → B2 → B7 → M3 → R7 → R8
-
 def Large {n : ℕ} (x : ℕ → Fin n → Qb) : Prop := ∀ j : ℕ, ∀ᶠ m in hyp, (TorusDegreeScale x m : ℝ) ^ j < hS (x m)
 
 def Thin {n : ℕ} (x : ℕ → Fin n → Qb) : Prop :=
@@ -407,26 +360,6 @@ def Thin {n : ℕ} (x : ℕ → Fin n → Qb) : Prop :=
 
 def E1 : Prop := ∀ (n : ℕ) (x : ℕ → Fin n → Qb), Bad x → Large x → Thin x
 def E2 : Prop := TermsRel → ∀ (n : ℕ) (x : ℕ → Fin n → Qb), Bad x → Large x → Thin x → False
-def FirstConcludingImplication : Prop := B5 → B7 → M2 → P6 → P7 → R8 → E1
-def SecondConcludingImplication : Prop := B1 → B2 → B5 → B7 → M3 → P2 → E2
-
-theorem core_of (m1 : M1) (c3 : C3) (c4 : C4) (e1 : E1) (e2 : E2) (h : TermsRel) (n : ℕ) : CoreAt n := by
-  induction n using Nat.strong_induction_on with
-  | _ n ih =>
-    intro x hx h0
-    by_contra hc
-    have hb : Bad x := m1 n x ih hx h0
-      ((Ultrafilter.eventually_not.2 hc).mono fun m hm => Nat.lt_of_not_le hm)
-    by_cases hs : ∃ j : ℕ, ∀ᶠ m in hyp, hS (x m) ≤ (TorusDegreeScale x m : ℝ) ^ j
-    · exact c4 n x hb (c3 n x hb hs)
-    · have hl : Large x := fun j =>
-        (Ultrafilter.eventually_not.2 fun hj => hs ⟨j, hj⟩).mono fun m hm => lt_of_not_ge hm
-      exact e2 h n x hb hl (e1 n x hb hl)
-
-def AlgebraicTorusRankBound : Prop :=
-  ∀ (ι : Type) [Fintype ι] (x : ℕ → ι → Qb), (∀ m, HasNonzeroCoords (x m)) →
-    ∀ᶠ m in hyp, rkZ (Lam (x m)) ≤ rkZ (EventualRelationLattice x) + td ℚ (st x)
-
 def T2 : Prop :=
   ∀ (ι κ : Type) [Fintype ι] [Fintype κ] (x : ι → ℂ) (t : κ → ℂ) (f : MvPolynomial (ι ⊕ κ) ℤ),
     AlgebraicIndependent ℚ t → MvPolynomial.aeval (Sum.elim x t) f ≠ 0 →
@@ -438,45 +371,10 @@ def T3 : Prop :=
     AlgebraicIndependent ℚ T → ∃ k : ℕ, ∀ (a : ι → ℤ) (c : κ → ℤ),
       mn a x * mn c (fun i => T i + (k : E)) = 1 → c = 0
 
-def ComplexTorusRankBound : Prop :=
-  ∀ (ι κ : Type) [Fintype ι] [Fintype κ] (x : ℕ → ι → ℂ) (T : ℕ → κ → ℂ), (∀ m, HasNonzeroCoords (x m)) →
-    (∀ᶠ m in hyp, AlgebraicIndependent ℚ (T m)) → ∀ᶠ m in hyp,
-      rkZ (Lam (x m)) + Fintype.card κ ≤ rkZ (EventualRelationLattice x) + td ℚ (Sum.elim (st x) (st T))
-
 def O1 : Prop :=
   ∀ (n : ℕ) (p : Ideal (MvPolynomial (Fin n) ℂ)), Tor p → ∃ S : Finset (Fin n → ℤ),
     (∀ a ∈ S, ∃ x ∈ TorusZeroLocus p, mon a x ≠ 1) ∧ ∀ q, Tor q → p ≤ q → defect q < defect p →
       ∃ a ∈ S, ∀ x ∈ TorusZeroLocus q, mon a x = 1
-
-def Core0Of : Prop := B1 → B2 → B4 → (∀ n, CoreAt n) → AlgebraicTorusRankBound
-def SecondTransferImplication : Prop := B4 → R2 → T2
-def ThirdTransferImplication : Prop := B1 → T3
-def CoreCOf : Prop := B1 → B2 → B4 → T2 → T3 → AlgebraicTorusRankBound → ComplexTorusRankBound
-def ComplexCaseImplication : Prop := B1 → B2 → B4 → ComplexTorusRankBound → O1
-def ZilberPinkAtypicalImplication : Prop := B1 → (TermsRel → O1) → ZilberPinkAtypicalInTori
-def OptimalityImplication : Prop := ZilberPinkAtypicalInTori → FiniteOptimalInTori
-def TorusIntersectionImplication : Prop := B1 → B2 → (TermsRel → O1) → IntersectionsWithTori
-def RelOf : Prop := P2 → RelativeOfNondegenerateSumInequality ∧ RelOfAbs
-
-theorem zilberPink_tori_of_implications (b1 : B1) (b2 : B2) (b3 : B3) (b4 : B4) (b5 : B5) (b6 : B6) (b7 : B7) (ext : DerivationExtension)
-    (res : ResidueImplication) (ax : AxImplication) (wz : WeakZilberImplication) (m1 : FirstPreliminaryImplication) (m2 : SecondPreliminaryImplication) (m3 : ThirdPreliminaryImplication) (c1 : C1) (c2 : SecondCountingImplication)
-    (c3 : ThirdCountingImplication) (c4 : FourthCountingImplication) (pwg : ZilberPinkModular.MixedModularTorusCount.PWg) (p1 : FirstIntermediateImplication) (p2 : SecondIntermediateImplication) (p3 : ThirdIntermediateImplication) (p4 : FourthIntermediateImplication)
-    (p5 : FifthIntermediateImplication) (p6 : SixthIntermediateImplication) (p7 : SeventhIntermediateImplication) (r1 : R1) (r2 : R2) (r3 : FirstReductionImplication) (r4 : FourthReductionImplication) (r4m : FourthReductionVariantImplication)
-    (r5 : R5) (r6 : SixthReductionImplication) (r7 : SeventhReductionImplication) (r8 : EighthReductionImplication) (e1 : FirstConcludingImplication) (e2 : SecondConcludingImplication) (k0 : Core0Of) (t2 : SecondTransferImplication)
-    (t3 : ThirdTransferImplication) (kc : CoreCOf) (o1 : ComplexCaseImplication) (zpa : ZilberPinkAtypicalImplication) (opt : OptimalityImplication) (cit : TorusIntersectionImplication) (rel : RelOf) :
-    IntersectionsWithTori ∧ ZilberPinkAtypicalInTori ∧ FiniteOptimalInTori ∧ RelativeOfNondegenerateSumInequality ∧ RelOfAbs := by
-  have hAX := ax b4 (res b1 b4 ext)
-  have hWZ := wz b1 b2 b4 ext hAX
-  have hM2 := m2 b1 b2 b4 b7
-  have hM3 := m3 b1 b2 b4
-  have hP2 := p2 b1
-  have hP3 := p3 b1 b5 hP2
-  have hP6 := p6 b1 b5 b7 (p1 b1 b2 b5 b6) hP2 (p4 hP3) (p5 hP3)
-  have hR8 := r8 b1 b2 b7 hM3 (r7 b1 b3 b5 (r6 b1 b2 b4 b7 hWZ hM2 (r4m b1 (r4 r1 (r3 r2))) r5))
-  have hO : TermsRel → O1 := fun h => o1 b1 b2 b4 (kc b1 b2 b4 (t2 b4 r2) (t3 b1) (k0 b1 b2 b4
-    (core_of (m1 b1 b2) (c3 b1 b5 b6 b7 c1 (c2 b1 b2 b4 hAX) pwg) (c4 b1 b2 b4 b7 hWZ)
-      (e1 b5 b7 hM2 hP6 (p7 b1) hR8) (e2 b1 b2 b5 b7 hM3 hP2) h)))
-  exact ⟨cit b1 b2 hO, zpa b1 hO, opt (zpa b1 hO), rel hP2⟩
 
 end
 

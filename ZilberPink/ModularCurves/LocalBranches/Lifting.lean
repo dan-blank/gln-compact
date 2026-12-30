@@ -283,11 +283,7 @@ end JInvariantLift
 
 theorem local_branch_lifting_of (hJ1 : J1) (hJ2 : J2) : P3b := JInvariantLift.lift_of_J hJ1 hJ2
 
-theorem P3_of_J (hJ1 : J1) (hJ2 : J2) : P3 := ⟨germ_local_inverse, local_branch_lifting_of hJ1 hJ2⟩
-
 theorem local_branch_lifting : P3b := local_branch_lifting_of ZilberPinkModularCurves.J.J1_holds ZilberPinkModularCurves.J.J2_holds
-
-theorem P3_holds : P3 := P3_of_J ZilberPinkModularCurves.J.J1_holds ZilberPinkModularCurves.J.J2_holds
 
 end
 

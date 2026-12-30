@@ -63,9 +63,6 @@ def lcIn {ι : Type} [DecidableEq ι] (j : ι) (G : MvPolynomial ι ℂ) : MvPol
   ∑ μ ∈ G.support.filter (fun μ => μ j = G.degreeOf j),
     MvPolynomial.monomial (Finsupp.update μ j 0) (G.coeff μ)
 
-theorem lcIn_ent {n : ℕ} (j : ZilberPinkModular.GL.Ent n) (G : MvPolynomial (ZilberPinkModular.GL.Ent n) ℂ) :
-    ZilberPinkModular.GL.lcIn j G = lcIn j G := rfl
-
 def ModelLeadingCoeffCondition {M : Model} (S : Seq M.K 0) (g : Chc M) (Pm : M.ι → ℕ → MvPolynomial M.ι ℂ)
     (J0 : Finset M.ι) : Prop :=
   ∀ j, j ∉ J0 → ∀ᶠ m in Hy, (Pm j m).vars ⊆ insert j J0 ∧
@@ -274,12 +271,6 @@ def HasModularTorusAnalyticArc {n k c c' : ℕ} (pr : Fin c → Fin n × Fin n) 
     ∀ e e' : Dta c c', ∃ H : MvPolynomial (Fin 2) ℂ, H ≠ 0 ∧
       ∀ᶠ s in 𝓝 (0 : ℂ), MvPolynomial.eval ![d s e, d s e'] H = 0
 
-def PWg : Prop :=
-  ∀ (n k c c' : ℕ) (pr : Fin c → Fin n × Fin n) (Gs : Finset (MvPolynomial (Kap n k) ℂ))
-    (ε : ℝ), 0 < ε → ∃ c0 : ℝ, ∀ T : ℝ, 1 ≤ T → ∀ (a : Fin c' → Fin k → ℤ)
-      (Sg : Finset (Kap n k → ℂ)), (∀ ζ ∈ Sg, ∃ d : Dta c c' → ℤ, GdG pr Gs T a d ζ) →
-      c0 * T ^ ε < (Sg.card : ℝ) → ∃ p ∈ Sg, HasModularTorusAnalyticArc pr Gs a p
-
 def zOf {n k : ℕ} (x : Fin (n + k) → ℂ) : Kap n k → ℂ := fun v => x (finSumFinEquiv v)
 
 def ModularTorusRelations {n k c c' : ℕ} (pr : Fin c → Fin n × Fin n) (a : Fin c' → Fin k → ℤ)
@@ -300,90 +291,6 @@ def modelG {n k c c' : ℕ} (pr : Fin c → Fin n × Fin n) (Gs : Finset (MvPoly
   Rl m d x := RlG pr Gs (a m) d (zOf x)
   Gd m d x := GdG pr Gs (T m) (a m) d (zOf x)
   R l m x := ModularTorusRelations pr (a m) (zOf x) l
-
-def RelationsDegreeLeOne : Prop :=
-  ∀ (n k c c' : ℕ) (pr : Fin c → Fin n × Fin n) (a : Fin c' → Fin k → ℤ) (ζ : Kap n k → ℂ)
-    (l : Fin c ⊕ Fin c'), (ModularTorusRelations pr a ζ l).totalDegree ≤ 1
-
-def RelationsVanish : Prop :=
-  ∀ (n k c c' : ℕ) (pr : Fin c → Fin n × Fin n) (Gs : Finset (MvPolynomial (Kap n k) ℂ))
-    (a : Fin c' → Fin k → ℤ) (d : Dta c c' → ℂ) (ζ : Kap n k → ℂ), RlG pr Gs a d ζ →
-    ∀ l, MvPolynomial.eval d (ModularTorusRelations pr a ζ l) = 0
-
-def GoodDatumExchange : Prop :=
-  ∀ (n k c c' : ℕ) (pr : Fin c → Fin n × Fin n) (Gs : Finset (MvPolynomial (Kap n k) ℂ))
-    (T : ℝ) (a : Fin c' → Fin k → ℤ) (d d' : Dta c c' → ℤ) (ζ ζ' : Kap n k → ℂ),
-    GdG pr Gs T a d ζ → GdG pr Gs T a d' ζ' → (∀ l, MvPolynomial.eval (cZ d') (ModularTorusRelations pr a ζ l) = 0) →
-    GdG pr Gs T a d' ζ
-
-theorem modelG_isModel (h1 : RelationsDegreeLeOne) (h2 : RelationsVanish) (h3 : GoodDatumExchange) {n k c c' : ℕ}
-    (pr : Fin c → Fin n × Fin n) (Gs : Finset (MvPolynomial (Kap n k) ℂ)) (T : ℕ → ℝ)
-    (a : ℕ → Fin c' → Fin k → ℤ) : (modelG pr Gs T a).Ok :=
-  ⟨fun l m x => h1 n k c c' pr (a m) (zOf x) l,
-    fun m d x hR l => h2 n k c c' pr Gs (a m) d (zOf x) hR l,
-    fun m d d' x x' h h' hr => h3 n k c c' pr Gs (T m) (a m) d d' (zOf x) (zOf x') h h' hr⟩
-
-def StartG : Prop :=
-  (∀ (n k c c' : ℕ) (pr : Fin c → Fin n × Fin n) (Gs : Finset (MvPolynomial (Kap n k) ℂ))
-    (T : ℕ → ℝ) (a : ℕ → Fin c' → Fin k → ℤ) (S : Seq (n + k) 0) (g : Chc (modelG pr Gs T a)),
-    ZilberPinkModular.GL.TT T → Run (modelG pr Gs T a) S g → Big T S → False) → PWg
-
-def MaximalHasSignedLargeImaginaryPart : Prop :=
-  PigeonholeFinite → ∀ (n k c c' : ℕ) (pr : Fin c → Fin n × Fin n) (Gs : Finset (MvPolynomial (Kap n k) ℂ))
-    (T : ℕ → ℝ) (a : ℕ → Fin c' → Fin k → ℤ) (S : Seq (n + k) 0) (g : Chc (modelG pr Gs T a)),
-    ZilberPinkModular.GL.TT T → Run (modelG pr Gs T a) S g → Big T S → ZilberPinkModular.GL.HasStableLocalForms T S →
-    ∃ (S' : Seq (n + k) 0) (σ : Fin (n + k) → ℝ), IsSubsequenceOfSets S' S ∧ Big T S' ∧
-      (∀ j, σ j = 1 ∨ σ j = -1) ∧ (∀ i : Fin n, σ (Fin.castAdd k i) = 1) ∧
-      ∀ j : Fin (n + k), (Pi.single j (1 : ℚ) : Fin (n + k) → ℚ) ∉ ZilberPinkModular.GL.Loc T S →
-        EventuallyForAllInSeq S' (fun m x => LogSquaredSeq T m < σ j * (x.1 j).im)
-
-def Frm.FrameLinearRelation {M : Model} (Fr : Frm M) (T : ℕ → ℝ) : Prop :=
-  ∃ (hl : Fr.ℓ1 = Fr.ℓ) (sI : Fin Fr.ℓ → Fin Fr.Nt), ∀ (m : ℕ) (x : X Fr.Nt Fr.ℓ) (l : Fin Fr.ℓ),
-    Fr.h m x (Fin.cast hl.symm l) = x.2 l - ((T m : ℝ) : ℂ) * x.1 (sI l)
-
-def G3g : Prop :=
-  PigeonholeFinite → PigeonholeCover → ∀ (n k c c' : ℕ) (pr : Fin c → Fin n × Fin n)
-    (Gs : Finset (MvPolynomial (Kap n k) ℂ)) (T : ℕ → ℝ) (a : ℕ → Fin c' → Fin k → ℤ)
-    (S : Seq (n + k) 0) (g : Chc (modelG pr Gs T a)) (σ : Fin (n + k) → ℝ),
-    ZilberPinkModular.GL.TT T → Run (modelG pr Gs T a) S g → Big T S →
-    (∀ j, σ j = 1 ∨ σ j = -1) → (∀ i : Fin n, σ (Fin.castAdd k i) = 1) →
-    (∀ j : Fin (n + k), (Pi.single j (1 : ℚ) : Fin (n + k) → ℚ) ∉ ZilberPinkModular.GL.Loc T S →
-      EventuallyForAllInSeq S (fun m x => LogSquaredSeq T m < σ j * (x.1 j).im)) →
-    ∀ (Pm : Dta c c' → ℕ → MvPolynomial (Dta c c') ℂ) (δ : ℕ),
-      (∀ e m, (Pm e m).totalDegree ≤ δ) →
-      (∀ e, EventuallyForAllInSeq S (fun m x => MvPolynomial.eval (cZ (g m x)) (Pm e m) = 0)) →
-      ∃ (S' : Seq (n + k) 0) (Fr : Frm (modelG pr Gs T a)), IsSubsequenceOfSets S' S ∧ Big T S' ∧
-        Fr.Spec T S' g (ZilberPinkModular.GL.Loc T S) Pm ∧ Fr.FrameLinearRelation T
-
-def G3g_of : Prop :=
-  ZilberPinkModular.GL.G3cell → ZilberPinkModular.GL.G3q → ZilberPinkModular.GL.SubspaceBasisComplement → ZilberPinkModular.F.F1a → ZilberPinkModular.F.F1b → ZilberPinkModular.F.F1c → ZilberPinkModular.F.F1e →
-    ZilberPinkModular.F.F1f → G3g
-
-theorem frameG_of (n3 : MaximalHasSignedLargeImaginaryPart) (g3 : G3g) (pf : PigeonholeFinite) (pc : PigeonholeCover) {n k c c' : ℕ}
-    (pr : Fin c → Fin n × Fin n) (Gs : Finset (MvPolynomial (Kap n k) ℂ)) (T : ℕ → ℝ)
-    (a : ℕ → Fin c' → Fin k → ℤ) : ModelFrameStatement (modelG pr Gs T a) T := by
-  intro S g hT hR hB hM Pm δ hdeg hvan
-  obtain ⟨S1, σ, hs1, hB1, hσ, hσz, hL⟩ := n3 pf n k c c' pr Gs T a S g hT hR hB hM
-  have hEq : ZilberPinkModular.GL.Loc T S1 = ZilberPinkModular.GL.Loc T S := hM S1 hs1 hB1
-  obtain ⟨S2, Fr, hs2, hB2, hF, -⟩ := g3 pf pc n k c c' pr Gs T a S1 g σ hT (on_sub hR hs1) hB1
-    hσ hσz (fun j hj => hL j (by rwa [hEq] at hj)) Pm δ hdeg (fun e => on_sub (hvan e) hs1)
-  refine ⟨S2, Fr, fun m => (hs2 m).trans (hs1 m), hB2, ?_⟩
-  rw [← hEq]
-  exact hF
-
-theorem pilaWilkie_modularTorus_count_of_descent (tw : ZilberPinkModular.F.TowerConstruction) (com : ZilberPinkModular.B.CommonPrimesBound) (pf : PigeonholeFinite) (pc : PigeonholeCover) (desc : AbstractDescent₂)
-    (st : StartG) (h1 : RelationsDegreeLeOne) (h2 : RelationsVanish) (h3 : GoodDatumExchange) (n3 : MaximalHasSignedLargeImaginaryPart) (g3 : G3g) : PWg :=
-  st fun _ _ _ _ pr Gs T a S g hT hR hB =>
-    desc (modelG pr Gs T a) T (modelG_isModel h1 h2 h3 pr Gs T a) tw com pf pc
-      (frameG_of n3 g3 pf pc pr Gs T a) S g hT hR hB
-
-def PilaWilkieModularTorusOfDescent : Prop :=
-  ZilberPinkModular.F.TowerConstruction → ZilberPinkModular.B.CommonPrimesBound → PigeonholeFinite → PigeonholeCover → ZilberPinkModular.GL.BigHasMaximalBigSubset → G3p → G3w → G4 → ModelConstantOnArc → L1b →
-    L1c → L2u → L3u → RelationOrConstantChoiceOfTower → L4 → StartG → RelationsDegreeLeOne → RelationsVanish → GoodDatumExchange → MaximalHasSignedLargeImaginaryPart → G3g → PWg
-
-theorem wire_modularTorusCountingAssembly_holds : PilaWilkieModularTorusOfDescent := by
-  intro tw com pf pc n1 g3p g3w g4 l1a l1b l1c l2u l3u li l4 st h1 h2 h3 n3 g3
-  exact pilaWilkie_modularTorus_count_of_descent tw com pf pc (DescentImplication n1 g3p g3w g4 l1a l1b l1c l2u l3u li l4) st h1 h2 h3 n3 g3
 
 end
 

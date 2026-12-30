@@ -104,27 +104,5 @@ theorem ext' {M N : Matrix (Fin n) (Fin n) ℝ} (h : ∀ a ∈ c.s, ∀ v, T *�
 theorem tw {Q' T' M : Matrix (Fin n) (Fin n) ℝ} (c' : SymmetricFunctionalCalculus Q' T') {φ : ℝ → ℝ}
     (h : ∀ a ∈ c.s, ∀ v, T *ᵥ v = a • v → T' *ᵥ M *ᵥ v = φ a • M *ᵥ v) (f : ℝ → ℝ) : c'.F f * M = M * c.F (f ∘ φ) :=
   c.ext' fun a m v e => by rw [← mulVec_mulVec, ← mulVec_mulVec, c'.app (h a m v e), c.app e, mulVec_smul]; rfl
-theorem stab {U : Submodule ℝ (Fin n → ℝ)} (h : ∀ x ∈ U, T *ᵥ x ∈ U) (f : ℝ → ℝ) : ∀ x ∈ U, c.F f *ᵥ x ∈ U := by
-  rw [c.ext f (Polynomial.aeval (_root_.id : ℝ → ℝ) (Lagrange.interpolate c.s _root_.id f)) fun a m => by
-    rw [Polynomial.aeval_fn_apply, Polynomial.coe_aeval_eq_eval, Lagrange.eval_interpolate_at_node _ (Set.injOn_id _) m],
-    ← Polynomial.aeval_algHom_apply, c.id]
-  refine Polynomial.induction_on (motive := fun p => ∀ x ∈ U, Polynomial.aeval T p *ᵥ x ∈ U) _ (fun a x m => ?_)
-    (fun p q a b x m => ?_) fun k a b x m => ?_
-  · rw [Polynomial.aeval_C, Algebra.algebraMap_eq_smul_one, smul_mulVec, one_mulVec]; exact U.smul_mem _ m
-  · rw [map_add, add_mulVec]; exact add_mem (a x m) (b x m)
-  · rw [pow_succ, ← mul_assoc, map_mul, Polynomial.aeval_X, ← mulVec_mulVec]; exact b _ (h x m)
 end SymmetricFunctionalCalculus
-theorem eig_pos {a : ℝ} {v : Fin n → ℝ} (h : Q.PosDef) (h' : (Q * T).PosDef) (e : T *ᵥ v = a • v) (z : v ≠ 0) : 0 < a := by
-  have := h'.dotProduct_mulVec_pos z
-  rw [← mulVec_mulVec, e, mulVec_smul, dotProduct_smul] at this
-  exact (pos_iff_pos_of_mul_pos this).2 (h.dotProduct_mulVec_pos z)
-theorem cpt (h : Q.PosDef) (R : ℝ) {S : Set (Fin n → ℝ)} (c : IsClosed S) (b : ∀ x ∈ S, x ⬝ᵥ Q *ᵥ x ≤ R) : IsCompact S := by
-  obtain ⟨P, P', -, e, rfl, -⟩ := diag_ex h (T := 1) (by simp)
-  refine ((isCompact_closedBall (0 : Fin n → ℝ) √R).image (f := P.mulVec) (by fun_prop)).of_isClosed_subset c fun x m =>
-    ⟨P' *ᵥ x, mem_closedBall_zero_iff.2 ((pi_norm_le_iff_of_nonneg (Real.sqrt_nonneg R)).2 fun i => Real.abs_le_sqrt ?_),
-      by rw [mulVec_mulVec, e, one_mulVec]⟩
-  have := b x m
-  rw [← mulVec_mulVec, dotProduct_mulVec, vecMul_transpose] at this
-  exact ((sq _).trans_le (single_le_sum (f := fun i => (P' *ᵥ x) i * (P' *ᵥ x) i) (fun i _ => mul_self_nonneg _) (mem_univ i))).trans this
-
 end ShimuraZilberPink.L

@@ -112,12 +112,6 @@ theorem T3b_holds : ZilberPinkModular.Z.T3b := by
     (fun p q h => algebraicIndependent_iff_injective_aeval.1 ht h)
   exact ⟨⟨φ, hφ⟩, hb'⟩
 
-theorem T3c_holds : ZilberPinkModular.Z.T3c := by
-  intro K L hL ι
-  obtain ⟨σ, hσ⟩ := exists_ext (F := L) ι.toRingHom
-  obtain ⟨σ', hσ'⟩ := exists_inv (F := L) ι.toRingHom
-  exact ⟨σ, σ', fun y => hσ y, fun y => hσ' y⟩
-
 theorem modRel_reflect (σ : ℂ →+* ℂ) (N : ℕ) (x y : ℂ) (h : ModRel N (σ x) (σ y)) :
     ModRel N x y := by
   have _ : Countable (Subfield.closure ({x, y} : Set ℂ)) := by
@@ -140,55 +134,6 @@ theorem T3d_holds : ZilberPinkModular.Z.T3d := by
   refine ⟨hM, fun x => ?_⟩
   rw [ZilberPinkModularCurves.J.isCMIffModularRelSelf_holds (σ x), ZilberPinkModularCurves.J.isCMIffModularRelSelf_holds x]
   simp only [hM]
-
-theorem rk_le_map (K0 : IntermediateField ℚ ℂ) (σ : ℂ →ₐ[K0] ℂ) (s : Set ℂ) :
-    ZilberPinkModular.rk K0 s ≤ ZilberPinkModular.rk K0 (σ '' s) := by
-  have hinj : Function.Injective σ := σ.toRingHom.injective
-  unfold ZilberPinkModular.rk
-  obtain ⟨I, hIs, hI, hIc⟩ :=
-    Matroid.le_eRk_iff.1 (le_refl ((AlgebraicIndependent.matroid K0 ℂ).eRk s))
-  refine Matroid.le_eRk_iff.2 ⟨σ '' I, Set.image_mono hIs, ?_, by rw [hinj.encard_image, hIc]⟩
-  rw [AlgebraicIndependent.matroid_indep_iff] at hI ⊢
-  have h1 : AlgebraicIndependent K0 (fun x : I => σ (x : ℂ)) := hI.map' hinj
-  exact (algebraicIndependent_image hinj.injOn).1 h1
-
-theorem pointSpecialDimLe_map {n : ℕ} (σ : ℂ →+* ℂ) (v : Fin n → ℂ) (r : ℕ) (h : PointSpecialDimLe v r) :
-    PointSpecialDimLe (fun i => σ (v i)) r := by
-  unfold PointSpecialDimLe ZilberPinkModular.LiesInSpecialDimLe at h ⊢
-  obtain ⟨T, hT, hi⟩ := h
-  refine ⟨T, hT, fun i => ?_⟩
-  rcases hi i with ⟨c, hc, hcv⟩ | ⟨a, ha, N, hN⟩
-  · left
-    refine ⟨σ c, ((T3d_holds σ).2 c).2 hc, fun x' hx' => ?_⟩
-    rw [Set.mem_singleton_iff.1 hx']
-    exact congrArg σ (hcv v (Set.mem_singleton v))
-  · right
-    refine ⟨a, ha, N, fun x' hx' => ?_⟩
-    rw [Set.mem_singleton_iff.1 hx']
-    exact ((T3d_holds σ).1 N _ _).2 (hN v (Set.mem_singleton v))
-
-theorem T3e_holds : ZilberPinkModular.Z.T3e := by
-  intro n K0 x r w σ
-  have hinj : ∀ m, Function.Injective (σ m) := fun m => (σ m).toRingHom.injective
-  refine ⟨fun h => ?_, ?_⟩
-  · unfold CoreHyp at h ⊢
-    refine ⟨?_, ?_⟩
-    · filter_upwards [h.1] with m hm
-      refine ⟨pointSpecialDimLe_map (σ m).toRingHom (x m) r hm.1, hm.2.trans ?_⟩
-      have hr : Set.range (fun i => σ m (x m i)) = σ m '' Set.range (x m) := Set.range_comp _ _
-      rw [hr]
-      exact rk_le_map K0 (σ m) _
-    · intro N i k hik
-      filter_upwards [h.2 N i k hik] with m hm
-      intro h'
-      exact hm (((T3d_holds (σ m).toRingHom).1 N _ _).1 h')
-  · ext F
-    simp only [idealStar, Set.mem_setOf_eq]
-    apply Filter.eventually_congr
-    refine Filter.Eventually.of_forall fun m => ?_
-    rw [show MvPolynomial.aeval (fun i => σ m (x m i)) F = σ m (MvPolynomial.aeval (x m) F) from
-      (MvPolynomial.comp_aeval_apply (x m) (σ m) F).symm]
-    exact map_eq_zero_iff (σ m) (hinj m)
 
 theorem T6_holds : ZilberPinkModular.Z.T6 := by
   intro N x y hxy

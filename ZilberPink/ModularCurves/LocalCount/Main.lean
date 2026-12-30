@@ -202,11 +202,3 @@ theorem main {P : Piece n} {S : Finset (Fin n)} {i k i' k' v1 v2 : Fin n}
 end
 
 end ZilberPinkModularCurves.H.RelationClassCover
-
-namespace ZilberPinkModularCurves.H
-
-theorem H8_holds : H8 := by
-  intro n P S i k i' k' v1 v2 hc hI hv1S hv1 hv1i hv1k hv2S hv2 ε hε
-  exact RelationClassCover.main ⟨hc, hI, hv1S, hv1, hv1i, hv1k, hv2S, hv2⟩ ε hε
-
-end ZilberPinkModularCurves.H

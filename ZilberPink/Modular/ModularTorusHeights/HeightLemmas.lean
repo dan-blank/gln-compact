@@ -86,17 +86,6 @@ theorem height_mul_le_add (u v : ℂ) (hu : IsAlgebraic ℚ u) (hv : IsAlgebraic
   rw [h1, h2, h3, ← add_div]
   exact div_le_div_of_nonneg_right (Height.logHeight₁_mul_le u' v') (finrank_pos_real F).le
 
-theorem height_inv_eq (u : ℂ) (hu : IsAlgebraic ℚ u) : IsogenyEstimate.hgt u⁻¹ = IsogenyEstimate.hgt u := by
-  obtain ⟨F, hF, hm⟩ := exists_nf {u} (by simpa using hu)
-  have : NumberField F := {}
-  let u' : F := ⟨u, hm u (by simp)⟩
-  have h1 : IsogenyEstimate.hgt u = Height.logHeight₁ u' / (Module.finrank ℚ F : ℝ) := height_algebraMap_eq_logHeight_div_finrank F u'
-  have h2 : IsogenyEstimate.hgt u⁻¹ = Height.logHeight₁ u'⁻¹ / (Module.finrank ℚ F : ℝ) := by
-    have e : algebraMap F ℂ u'⁻¹ = u⁻¹ := by rw [map_inv₀]; rfl
-    rw [← e]
-    exact height_algebraMap_eq_logHeight_div_finrank F u'⁻¹
-  rw [h1, h2, Height.logHeight₁_inv]
-
 theorem height_zpow_eq_abs_mul (u : ℂ) (m : ℤ) (hu : IsAlgebraic ℚ u) :
     IsogenyEstimate.hgt (u ^ m) = |(m : ℝ)| * IsogenyEstimate.hgt u := by
   obtain ⟨F, hF, hm⟩ := exists_nf {u} (by simpa using hu)
@@ -128,45 +117,6 @@ theorem heightAddLe_holds : ZilberPinkModular.MixedModularTorusHeights.HeightAdd
 
 theorem heightZpowEq_holds : ZilberPinkModular.MixedModularTorusHeights.HeightZpowEq :=
   fun u m hu => ZilberPinkModular.MixedModularTorusHeights.H0Rest.height_zpow_eq_abs_mul u m hu
-
-theorem H0conj_holds : ZilberPinkModular.MixedModularTorusHeights.H0conj := by
-  intro u hu u' hu'
-  have hi : IsIntegral ℚ u := hu.isIntegral
-  have : FiniteDimensional ℚ ℚ⟮u⟯ := adjoin.finiteDimensional hi
-  have : NumberField ℚ⟮u⟯ := {}
-  have hmem : u' ∈ (minpoly ℚ u).aroots ℂ := mem_aroots.mpr ⟨minpoly.ne_zero hi, hu'⟩
-  let φ : ℚ⟮u⟯ →ₐ[ℚ] ℂ := (algHomAdjoinIntegralEquiv ℚ hi).symm ⟨u', hmem⟩
-  have hφ : φ (AdjoinSimple.gen ℚ u) = u' := algHomAdjoinIntegralEquiv_symm_apply_gen ℚ hi _
-  have hd : (0 : ℝ) < (Module.finrank ℚ ℚ⟮u⟯ : ℝ) := by exact_mod_cast Module.finrank_pos
-  have h1 : IsogenyEstimate.hgt u = Height.logHeight₁ (AdjoinSimple.gen ℚ u) /
-      (Module.finrank ℚ ℚ⟮u⟯ : ℝ) := by
-    have := IsogenyEstimate.G.HeightsAndIsogenyEstimateStep.logHeight_map_eq_div_finrank (algebraMap ℚ⟮u⟯ ℂ) (AdjoinSimple.gen ℚ u)
-    rwa [AdjoinSimple.algebraMap_gen] at this
-  have hdeg : ((minpoly ℚ u).natDegree : ℝ) = (Module.finrank ℚ ℚ⟮u⟯ : ℝ) := by
-    rw [adjoin.finrank hi]
-  have hloc : Real.log ‖u'‖ ≤ Height.logHeight₁ (AdjoinSimple.gen ℚ u) := by
-    rw [NumberField.logHeight₁_eq]
-    let w := NumberField.InfinitePlace.mk (φ : ℚ⟮u⟯ →+* ℂ)
-    have hw : w (AdjoinSimple.gen ℚ u) = ‖u'‖ := by
-      rw [NumberField.InfinitePlace.apply]
-      exact congrArg (fun z => ‖z‖) hφ
-    have t1 : Real.log ‖u'‖ ≤ Real.posLog (w (AdjoinSimple.gen ℚ u)) := by
-      rw [hw, Real.posLog_apply]
-      exact le_max_right _ _
-    have t2 : Real.posLog (w (AdjoinSimple.gen ℚ u)) ≤
-        (w.mult : ℝ) * Real.posLog (w (AdjoinSimple.gen ℚ u)) :=
-      le_mul_of_one_le_left Real.posLog_nonneg NumberField.InfinitePlace.one_le_mult
-    have t3 : (w.mult : ℝ) * Real.posLog (w (AdjoinSimple.gen ℚ u)) ≤
-        ∑ v : NumberField.InfinitePlace ℚ⟮u⟯, (v.mult : ℝ) * Real.posLog (v (AdjoinSimple.gen ℚ u)) :=
-      Finset.single_le_sum
-        (f := fun v : NumberField.InfinitePlace ℚ⟮u⟯ =>
-          (v.mult : ℝ) * Real.posLog (v (AdjoinSimple.gen ℚ u)))
-        (fun v _ => mul_nonneg (Nat.cast_nonneg _) Real.posLog_nonneg) (Finset.mem_univ w)
-    have t4 : 0 ≤ ∑ᶠ v : NumberField.FinitePlace ℚ⟮u⟯, Real.posLog (v (AdjoinSimple.gen ℚ u)) :=
-      finsum_nonneg fun v => Real.posLog_nonneg
-    linarith
-  rw [hdeg, h1, mul_div_cancel₀ _ hd.ne']
-  exact hloc
 
 end ZilberPinkModular.MixedModularTorusHeights
 
@@ -524,9 +474,6 @@ namespace ZilberPinkModular.MixedModularTorusHeights
 
 open IntermediateField Polynomial
 
-theorem H0root_holds : ZilberPinkModular.MixedModularTorusHeights.H0root :=
-  fun f hf hc α hα => ZilberPinkModular.MixedModularTorusHeights.H0Rest.height_root_le_sum_coeff f hf hc α hα
-
 theorem lagrangeInterpolationHeightBound_holds : ZilberPinkModular.MixedModularTorusHeights.LagrangeInterpolationHeightBound := by
   refine ⟨3, by norm_num, ?_⟩
   intro e R B hR hv i
@@ -587,11 +534,5 @@ theorem lagrangeInterpolationHeightBound_holds : ZilberPinkModular.MixedModularT
       ((e : ℝ) + 1) ^ 2 * Real.log ((e : ℝ) + 2) :=
     mul_le_mul_of_nonneg_left hLL (by positivity)
   nlinarith
-
-theorem H0_of (h : ZilberPinkModular.MixedModularTorusHeights.HeightMulLe) : ZilberPinkModular.MixedModularTorusHeights.H0 :=
-  ⟨h, heightAddLe_holds, heightZpowEq_holds, H0conj_holds, H0root_holds, lagrangeInterpolationHeightBound_holds⟩
-
-theorem H0_holds : ZilberPinkModular.MixedModularTorusHeights.H0 :=
-  H0_of fun u v hu hv => ZilberPinkModular.MixedModularTorusHeights.H0Rest.height_mul_le_add u v hu hv
 
 end ZilberPinkModular.MixedModularTorusHeights
