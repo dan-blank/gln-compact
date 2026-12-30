@@ -98,7 +98,7 @@ theorem AddCommGroup.modEq_iff_int_modEq {a b z : ℤ} : a ≡ b [PMOD z] ↔ a 
   apply _root_.AddCommGroup.modEq_iff_intModEq <;> assumption
 
 protected theorem AddLeftCancelMonoid.add_eq_zero.{u} {α : Type u} [AddLeftCancelMonoid α] [Subsingleton (AddUnits α)] {a b : α} : a + b = (0 : α) ↔ a = (0 : α) ∧ b = (0 : α) := by
-  intros; simpa using _root_.CharTwo.add_eq_zero ..
+  intros; simp
 
 protected theorem AddLeftCancelMonoid.add_ne_zero.{u} {α : Type u} [AddLeftCancelMonoid α] [Subsingleton (AddUnits α)] {a b : α} : a + b ≠ (0 : α) ↔ a ≠ (0 : α) ∨ b ≠ (0 : α) := by
   apply _root_.add_ne_zero <;> assumption
@@ -113,7 +113,7 @@ theorem AddLeftCancelMonoid.to_faithfulVAdd_addOpposite.{u_3} {α : Type u_3} [A
   infer_instance
 
 protected theorem AddRightCancelMonoid.add_eq_zero.{u} {α : Type u} [AddRightCancelMonoid α] [Subsingleton (AddUnits α)] {a b : α} : a + b = (0 : α) ↔ a = (0 : α) ∧ b = (0 : α) := by
-  intros; simpa using _root_.CharTwo.add_eq_zero ..
+  intros; simp
 
 protected theorem AddRightCancelMonoid.add_ne_zero.{u} {α : Type u} [AddRightCancelMonoid α] [Subsingleton (AddUnits α)] {a b : α} : a + b ≠ (0 : α) ↔ a ≠ (0 : α) ∨ b ≠ (0 : α) := by
   apply _root_.add_ne_zero <;> assumption
@@ -413,7 +413,7 @@ theorem CategoryTheory.CosimplicialObject.Truncated.whiskering_obj_map_app.{v, u
   intros; rfl
 
 theorem CategoryTheory.CosimplicialObject.id_app.{v, u} (C : Type u) [CategoryTheory.Category.{v, u} C] (F : CategoryTheory.Functor SimplexCategory C) (X : SimplexCategory) : CategoryTheory.NatTrans.app (CategoryTheory.CategoryStruct.id F) X = CategoryTheory.CategoryStruct.id (CategoryTheory.Functor.obj F X) := by
-  intros; simpa using _root_.AlgebraicGeometry.Scheme.Hom.id_app ..
+  intros; simp
 
 theorem CategoryTheory.CosimplicialObject.whiskering_map_app_app.{v, u, v_1, u_1} (C : Type u) [CategoryTheory.Category.{v, u} C] (D : Type u_1) [CategoryTheory.Category.{v_1, u_1} D] {X__ Y__ : CategoryTheory.Functor C D} (τ : X__ ⟶ Y__) (F : CategoryTheory.Functor SimplexCategory C) (c : SimplexCategory) : CategoryTheory.NatTrans.app (CategoryTheory.NatTrans.app (CategoryTheory.Functor.map (CategoryTheory.CosimplicialObject.whiskering C D) τ) F) c = CategoryTheory.NatTrans.app τ (CategoryTheory.Functor.obj F c) := by
   intros; rfl
@@ -437,7 +437,7 @@ protected theorem CategoryTheory.FunctorToTypes.eqToHom_map_comp_apply.{v, w, u}
   apply _root_.CategoryTheory.eqToHom_map_comp_apply <;> assumption
 
 theorem CategoryTheory.FunctorToTypes.hcomp.{v, w, u, u'} {C : Type u} [CategoryTheory.Category.{v, u} C] (F G : CategoryTheory.Functor C (Type w)) (σ : F ⟶ G) {D : Type u'} [𝒟 : CategoryTheory.Category.{u', u'} D] (I J : CategoryTheory.Functor D C) (ρ : I ⟶ J) {W : D} (x : CategoryTheory.Functor.obj (CategoryTheory.Functor.comp I F) W) : (CategoryTheory.ConcreteCategory.hom (CategoryTheory.NatTrans.app (ρ ◫ σ) W) : (fun (X : Type w) => X) (CategoryTheory.Functor.obj (CategoryTheory.Functor.comp I F) W) → (fun (X : Type w) => X) (CategoryTheory.Functor.obj (CategoryTheory.Functor.comp J G) W)) x = (CategoryTheory.ConcreteCategory.hom (CategoryTheory.Functor.map G (CategoryTheory.NatTrans.app ρ W)) : (fun (X : Type w) => X) (CategoryTheory.Functor.obj G (CategoryTheory.Functor.obj I W)) → (fun (X : Type w) => X) (CategoryTheory.Functor.obj G (CategoryTheory.Functor.obj J W))) ((CategoryTheory.ConcreteCategory.hom (CategoryTheory.NatTrans.app σ (CategoryTheory.Functor.obj I W)) : (fun (X : Type w) => X) (CategoryTheory.Functor.obj F (CategoryTheory.Functor.obj I W)) → (fun (X : Type w) => X) (CategoryTheory.Functor.obj G (CategoryTheory.Functor.obj I W))) x) := by
-  intros; simpa using _root_.CategoryTheory.Bicategory.leftAdjointSquare.hcomp ..
+  intros; simp
 
 theorem CategoryTheory.FunctorToTypes.hom_inv_id_app_apply.{uF, w, v₁, v₂, u₁, u₂} {C : Type u₁} [CategoryTheory.Category.{v₁, u₁} C] {D : Type u₂} [CategoryTheory.Category.{v₂, u₂} D] {F G : CategoryTheory.Functor C D} (α : F ≅ G) (X : C) {F__ : D → D → Type uF} {carrier : D → Type w} {instFunLike : (X Y : D) → FunLike (F__ X Y) (carrier X) (carrier Y)} [inst : CategoryTheory.ConcreteCategory D F__] (x : carrier (CategoryTheory.Functor.obj F X)) : (CategoryTheory.ConcreteCategory.hom (CategoryTheory.NatTrans.app (CategoryTheory.Iso.inv α) X) : carrier (CategoryTheory.Functor.obj G X) → carrier (CategoryTheory.Functor.obj F X)) ((CategoryTheory.ConcreteCategory.hom (CategoryTheory.NatTrans.app (CategoryTheory.Iso.hom α) X) : carrier (CategoryTheory.Functor.obj F X) → carrier (CategoryTheory.Functor.obj G X)) x) = x := by
   apply _root_.CategoryTheory.Iso.hom_inv_id_app_apply <;> assumption
@@ -1148,7 +1148,7 @@ theorem GrpCat.forget_map.{w, v_1, u_1, u_2} {C : Type u_1} [CategoryTheory.Cate
   apply _root_.CategoryTheory.ConcreteCategory.forget_map_eq_ofHom <;> assumption
 
 theorem HahnSeries.BddBelow_zero.{u_1, u_3} {Γ : Type u_1} {R : Type u_3} [Zero R] [LinearOrder Γ] [Nonempty Γ] : BddBelow (Function.support (0 : Γ → R)) := by
-  intros; simpa using _root_.bddBelow_empty ..
+  intros; simp
 
 theorem HahnSeries.leadingCoeff_mul_of_nonzero.{u_1, u_3} {Γ : Type u_1} {R : Type u_3} [AddCommMonoid Γ] [LinearOrder Γ] [IsOrderedCancelAddMonoid Γ] [NonUnitalNonAssocSemiring R] {x y : HahnSeries Γ R} (h : HahnSeries.leadingCoeff x * HahnSeries.leadingCoeff y ≠ (0 : R)) : HahnSeries.leadingCoeff (x * y) = HahnSeries.leadingCoeff x * HahnSeries.leadingCoeff y := by
   apply _root_.HahnSeries.leadingCoeff_mul_of_ne_zero <;> assumption
@@ -1754,7 +1754,7 @@ theorem Ordinal.cof_eq_one_iff_is_succ.{u_1} {o : Ordinal.{u_1}} : Ordinal.cof o
   apply _root_.Ordinal.cof_eq_one_iff <;> assumption
 
 theorem Ordinal.cof_ne_zero.{u_1} {o : Ordinal.{u_1}} : Ordinal.cof o ≠ (0 : Cardinal.{u_1}) ↔ o ≠ (0 : Ordinal.{u_1}) := by
-  intros; simpa using _root_.Ordinal.cof_eq_zero ..
+  intros; simp
 
 theorem Ordinal.cof_type_le.{u} {α : Type u} [Preorder α] {s : Set α} (h : IsCofinal s) : Order.cof α ≤ Cardinal.mk (↑s : Type u) := by
   apply _root_.Order.cof_le <;> assumption
@@ -1811,13 +1811,13 @@ theorem Ordinal.lt_gamma0.{u} {o : Ordinal.{u}} : o < Ordinal.gamma (0 : Ordinal
   apply _root_.Ordinal.lt_gamma_zero <;> assumption
 
 theorem Ordinal.natCast_opow.{u_1} (m n : ℕ) : (↑(m ^ n) : Ordinal.{u_1}) = (↑m : Ordinal.{u_1}) ^ (↑n : Ordinal.{u_1}) := by
-  intros; simpa using _root_.Ordinal.natCast_pow ..
+  intros; simp
 
 theorem Ordinal.nhds_eq_pure.{u} {a : Ordinal.{u}} : nhds a = Pure.pure a ↔ ¬Order.IsSuccLimit a := by
   apply _root_.SuccOrder.nhds_eq_pure <;> assumption
 
 theorem Ordinal.succ_ne_zero.{u_1} (o : Ordinal.{u_1}) : Order.succ o ≠ (0 : Ordinal.{u_1}) := by
-  intros; simpa using _root_.add_pos_of_right ..
+  intros; simp
 
 theorem Ordinal.succ_one.{u_1} : Order.succ (1 : Ordinal.{u_1}) = (2 : Ordinal.{u_1}) := by
   apply _root_.one_add_one_eq_two <;> assumption

@@ -45,7 +45,7 @@ theorem CompatibilityTheory.Finset.one_le_prod.{u_1, u_2} {ι : Type u_1} {R : T
   apply _root_.Finset.one_le_prod₀ <;> assumption
 
 theorem CompatibilityTheory.MvPolynomial.ringKrullDim_of_isNoetherianRing.{u_1, u_2} {R : Type u_1} [CommRing R] [IsNoetherianRing R] {ι : Type u_2} [Finite ι] : ringKrullDim (MvPolynomial ι R) = ringKrullDim R + (↑(Nat.card ι) : WithBot ℕ∞) := by
-  intros; simpa using _root_.MvPolynomial.ringKrullDim_of_isNoetherianRing ..
+  intros; simp
 
 protected theorem CompatibilityTheory.MeasurableSet.cond.{u_1} {α : Type u_1} {m : MeasurableSpace α} {s₁ s₂ : Set α} (h₁ : MeasurableSet s₁) (h₂ : MeasurableSet s₂) {i : Bool} : MeasurableSet (bif i then s₁ else s₂) := by
   intros; simp_all [_root_.MeasurableSet.cond]
@@ -69,7 +69,7 @@ theorem CompatibilityTheory.CategoryTheory.Limits.colimitIsoSwapCompColim_hom_ap
   intros; ext; simp_all
 
 theorem CompatibilityTheory.CategoryTheory.Functor.LeftExtension.IsPointwiseLeftKanExtensionAt.ι_isoColimit_inv_assoc.{v_1, u_1, v_2, u_2, v_4, u_4} {C : Type u_1} {D : Type u_2} {H : Type u_4} [CategoryTheory.Category.{v_1, u_1} C] [CategoryTheory.Category.{v_2, u_2} D] [CategoryTheory.Category.{v_4, u_4} H] {L : CategoryTheory.Functor C D} {F : CategoryTheory.Functor C H} {E : CategoryTheory.Functor.LeftExtension L F} {Y : D} (h : CategoryTheory.Functor.LeftExtension.IsPointwiseLeftKanExtensionAt E Y) [CategoryTheory.Limits.HasColimit (CategoryTheory.Functor.comp (CategoryTheory.CostructuredArrow.proj L Y) F)] (g : CategoryTheory.CostructuredArrow L Y) {Z : H} (h__ : CategoryTheory.Functor.obj (CategoryTheory.StructuredArrow.right E) Y ⟶ Z) : CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.colimit.ι (CategoryTheory.Functor.comp (CategoryTheory.CostructuredArrow.proj L Y) F) g) (CategoryTheory.CategoryStruct.comp (CategoryTheory.Iso.inv (CategoryTheory.Functor.LeftExtension.IsPointwiseLeftKanExtensionAt.isoColimit h)) h__) = CategoryTheory.CategoryStruct.comp (CategoryTheory.CategoryStruct.comp (CategoryTheory.NatTrans.app (CategoryTheory.StructuredArrow.hom E) (CategoryTheory.CostructuredArrow.left g)) (CategoryTheory.Functor.map (CategoryTheory.StructuredArrow.right E) (CategoryTheory.CostructuredArrow.hom g))) h__ := by
-  intros; simpa using _root_.CategoryTheory.Functor.LeftExtension.IsPointwiseLeftKanExtensionAt.ι_isoColimit_inv_assoc ..
+  intros; simp
 
 theorem CompatibilityTheory.SkewMonoidAlgebra.sum_single.{u_1, u_2} {k : Type u_1} {G : Type u_2} [AddCommMonoid k] (f : SkewMonoidAlgebra k G) : SkewMonoidAlgebra.sum f SkewMonoidAlgebra.single = f := by
   apply _root_.SkewMonoidAlgebra.sum_single <;> assumption
@@ -99,13 +99,13 @@ theorem CompatibilityTheory.CategoryTheory.Limits.colimit.pre_eq.{v₁, u₁, v�
   intros; simpa using _root_.CategoryTheory.Limits.colimit.pre_eq ..
 
 theorem CompatibilityTheory.CategoryTheory.Limits.HasColimit.isoOfEquivalence_inv_π.{v₁, u₁, v₂, u₂, v, u} {J : Type u₁} [CategoryTheory.Category.{v₁, u₁} J] {K : Type u₂} [CategoryTheory.Category.{v₂, u₂} K] {C : Type u} [CategoryTheory.Category.{v, u} C] {F : CategoryTheory.Functor J C} [CategoryTheory.Limits.HasColimit F] {G : CategoryTheory.Functor K C} [CategoryTheory.Limits.HasColimit G] (e : J ≌ K) (w : CategoryTheory.Functor.comp (CategoryTheory.Equivalence.functor e) G ≅ F) (k : K) : CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.colimit.ι G k) (CategoryTheory.Iso.inv (CategoryTheory.Limits.HasColimit.isoOfEquivalence e w)) = CategoryTheory.CategoryStruct.comp (CategoryTheory.Functor.map G (CategoryTheory.NatTrans.app (CategoryTheory.Equivalence.counitInv e) k)) (CategoryTheory.CategoryStruct.comp (CategoryTheory.NatTrans.app (CategoryTheory.Iso.hom w) (CategoryTheory.Functor.obj (CategoryTheory.Equivalence.inverse e) k)) (CategoryTheory.Limits.colimit.ι F (CategoryTheory.Functor.obj (CategoryTheory.Equivalence.inverse e) k))) := by
-  intros; simpa using _root_.CategoryTheory.Limits.HasColimit.isoOfEquivalence_inv_π ..
+  intros; simp
 
 theorem CompatibilityTheory.CategoryTheory.Limits.limIsoFlipCompWhiskerLim_inv_app_app.{v₁, v₂, u₁, u₂, v, u} {C : Type u} [CategoryTheory.Category.{v, u} C] {J : Type u₁} [CategoryTheory.Category.{v₁, u₁} J] {K : Type u₂} [CategoryTheory.Category.{v₂, u₂} K] [CategoryTheory.Limits.HasLimitsOfShape J C] (X : CategoryTheory.Functor J (CategoryTheory.Functor K C)) (X__ : K) : CategoryTheory.NatTrans.app (CategoryTheory.NatTrans.app (CategoryTheory.Iso.inv CategoryTheory.Limits.limIsoFlipCompWhiskerLim) X) X__ = CategoryTheory.Iso.inv (CategoryTheory.Limits.limitObjIsoLimitCompEvaluation X X__) := by
   intros; aesop
 
 theorem CompatibilityTheory.CategoryTheory.Functor.RightExtension.IsPointwiseRightKanExtensionAt.isoLimit_hom_π_assoc.{v_1, u_1, v_2, u_2, v_4, u_4} {C : Type u_1} {D : Type u_2} {H : Type u_4} [CategoryTheory.Category.{v_1, u_1} C] [CategoryTheory.Category.{v_2, u_2} D] [CategoryTheory.Category.{v_4, u_4} H] {L : CategoryTheory.Functor C D} {F : CategoryTheory.Functor C H} {E : CategoryTheory.Functor.RightExtension L F} {Y : D} (h : CategoryTheory.Functor.RightExtension.IsPointwiseRightKanExtensionAt E Y) [CategoryTheory.Limits.HasLimit (CategoryTheory.Functor.comp (CategoryTheory.StructuredArrow.proj Y L) F)] (g : CategoryTheory.StructuredArrow Y L) {Z : H} (h__ : CategoryTheory.Functor.obj F (CategoryTheory.Functor.obj (CategoryTheory.StructuredArrow.proj Y L) g) ⟶ Z) : CategoryTheory.CategoryStruct.comp (CategoryTheory.Iso.hom (CategoryTheory.Functor.RightExtension.IsPointwiseRightKanExtensionAt.isoLimit h)) (CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.limit.π (CategoryTheory.Functor.comp (CategoryTheory.StructuredArrow.proj Y L) F) g) h__) = CategoryTheory.CategoryStruct.comp (CategoryTheory.CategoryStruct.comp (CategoryTheory.Functor.map (CategoryTheory.CostructuredArrow.left E) (CategoryTheory.StructuredArrow.hom g)) (CategoryTheory.NatTrans.app (CategoryTheory.CostructuredArrow.hom E) (CategoryTheory.StructuredArrow.right g))) h__ := by
-  intros; simpa using _root_.CategoryTheory.Functor.RightExtension.IsPointwiseRightKanExtensionAt.isoLimit_hom_π_assoc ..
+  intros; simp
 
 theorem CompatibilityTheory.SkewMonoidAlgebra.coeff_sum'.{u_1, u_2, u_3, u_4} {k : Type u_1} {G : Type u_2} [AddCommMonoid k] {k' : Type u_3} {G' : Type u_4} [AddCommMonoid k'] (f : SkewMonoidAlgebra k G) (g : G → k → SkewMonoidAlgebra k' G') : SkewMonoidAlgebra.coeff (SkewMonoidAlgebra.sum f g) = Finsupp.sum (SkewMonoidAlgebra.coeff f) fun (x1 : G) (x2 : k) => SkewMonoidAlgebra.coeff (g x1 x2) := by
   apply _root_.SkewMonoidAlgebra.coeff_sum' <;> assumption
@@ -114,7 +114,7 @@ theorem CompatibilityTheory.List.eraseP_cons.{u_1} {α : Type u_1} {p : α → B
   intros; simpa using _root_.List.eraseP_cons ..
 
 theorem CompatibilityTheory.CompleteSublattice.subtype_apply.{u_1} {α : Type u_1} [CompleteLattice α] (L : Sublattice α) (a : ↥L) : (Sublattice.subtype L : ↥L → α) a = (↑a : α) := by
-  intros; simpa using _root_.CompleteSublattice.subtype_apply ..
+  intros; simp
 
 theorem CompatibilityTheory.MeasureTheory.eLpNorm_indicator_const.{u_1, u_7} {α : Type u_1} {m0 : MeasurableSpace α} {p : ENNReal} {μ : MeasureTheory.Measure α} {ε : Type u_7} [TopologicalSpace ε] [ESeminormedAddMonoid ε] {c : ε} {s : Set α} (hs : MeasurableSet s) (hp : p ≠ (0 : ENNReal)) (hp_top : p ≠ ⊤) : MeasureTheory.eLpNorm (Set.indicator s fun (x : α) => c) p μ = ‖c‖ₑ * (μ : Set α → ENNReal) s ^ ((1 : ℝ) / ENNReal.toReal p) := by
   intros; apply _root_.MeasureTheory.eLpNorm_indicator_const <;> (first | assumption | infer_instance | simp_all)
@@ -141,13 +141,13 @@ theorem CompatibilityTheory.NonUnitalAlgHom.map_adjoin_singleton.{u, v, w, u_1} 
   apply _root_.NonUnitalAlgHom.map_adjoin_singleton <;> assumption
 
 theorem CompatibilityTheory.CategoryTheory.Limits.HasColimit.ι_isoOfEquivalence_hom_assoc.{v₁, u₁, v₂, u₂, v, u} {J : Type u₁} [CategoryTheory.Category.{v₁, u₁} J] {K : Type u₂} [CategoryTheory.Category.{v₂, u₂} K] {C : Type u} [CategoryTheory.Category.{v, u} C] {F : CategoryTheory.Functor J C} [CategoryTheory.Limits.HasColimit F] {G : CategoryTheory.Functor K C} [CategoryTheory.Limits.HasColimit G] (e : J ≌ K) (w : CategoryTheory.Functor.comp (CategoryTheory.Equivalence.functor e) G ≅ F) (j : J) {Z : C} (h : CategoryTheory.Limits.colimit G ⟶ Z) : CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.colimit.ι F j) (CategoryTheory.CategoryStruct.comp (CategoryTheory.Iso.hom (CategoryTheory.Limits.HasColimit.isoOfEquivalence e w)) h) = CategoryTheory.CategoryStruct.comp (CategoryTheory.Functor.map F (CategoryTheory.NatTrans.app (CategoryTheory.Equivalence.unit e) j)) (CategoryTheory.CategoryStruct.comp (CategoryTheory.NatTrans.app (CategoryTheory.Iso.inv w) (CategoryTheory.Functor.obj (CategoryTheory.Equivalence.inverse e) (CategoryTheory.Functor.obj (CategoryTheory.Equivalence.functor e) j))) (CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.colimit.ι G (CategoryTheory.Functor.obj (CategoryTheory.Equivalence.functor e) (CategoryTheory.Functor.obj (CategoryTheory.Equivalence.inverse e) (CategoryTheory.Functor.obj (CategoryTheory.Equivalence.functor e) j)))) h)) := by
-  intros; simpa using _root_.CategoryTheory.Limits.HasColimit.ι_isoOfEquivalence_hom_assoc ..
+  intros; simp
 
 theorem CompatibilityTheory.CategoryTheory.Limits.HasColimit.ι_isoOfEquivalence_inv.{v₁, u₁, v₂, u₂, v, u} {J : Type u₁} [CategoryTheory.Category.{v₁, u₁} J] {K : Type u₂} [CategoryTheory.Category.{v₂, u₂} K] {C : Type u} [CategoryTheory.Category.{v, u} C] {F : CategoryTheory.Functor J C} [CategoryTheory.Limits.HasColimit F] {G : CategoryTheory.Functor K C} [CategoryTheory.Limits.HasColimit G] (e : J ≌ K) (w : CategoryTheory.Functor.comp (CategoryTheory.Equivalence.functor e) G ≅ F) (k : K) : CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.colimit.ι G k) (CategoryTheory.Iso.inv (CategoryTheory.Limits.HasColimit.isoOfEquivalence e w)) = CategoryTheory.CategoryStruct.comp (CategoryTheory.Functor.map G (CategoryTheory.NatTrans.app (CategoryTheory.Equivalence.counitInv e) k)) (CategoryTheory.CategoryStruct.comp (CategoryTheory.NatTrans.app (CategoryTheory.Iso.hom w) (CategoryTheory.Functor.obj (CategoryTheory.Equivalence.inverse e) k)) (CategoryTheory.Limits.colimit.ι F (CategoryTheory.Functor.obj (CategoryTheory.Equivalence.inverse e) k))) := by
-  intros; simpa using _root_.CategoryTheory.Limits.HasColimit.ι_isoOfEquivalence_inv ..
+  intros; simp
 
 theorem CompatibilityTheory.CategoryTheory.Limits.HasColimit.ι_isoOfEquivalence_hom.{v₁, u₁, v₂, u₂, v, u} {J : Type u₁} [CategoryTheory.Category.{v₁, u₁} J] {K : Type u₂} [CategoryTheory.Category.{v₂, u₂} K] {C : Type u} [CategoryTheory.Category.{v, u} C] {F : CategoryTheory.Functor J C} [CategoryTheory.Limits.HasColimit F] {G : CategoryTheory.Functor K C} [CategoryTheory.Limits.HasColimit G] (e : J ≌ K) (w : CategoryTheory.Functor.comp (CategoryTheory.Equivalence.functor e) G ≅ F) (j : J) : CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.colimit.ι F j) (CategoryTheory.Iso.hom (CategoryTheory.Limits.HasColimit.isoOfEquivalence e w)) = CategoryTheory.CategoryStruct.comp (CategoryTheory.Functor.map F (CategoryTheory.NatTrans.app (CategoryTheory.Equivalence.unit e) j)) (CategoryTheory.CategoryStruct.comp (CategoryTheory.NatTrans.app (CategoryTheory.Iso.inv w) (CategoryTheory.Functor.obj (CategoryTheory.Functor.comp (CategoryTheory.Equivalence.functor e) (CategoryTheory.Equivalence.inverse e)) j)) (CategoryTheory.Limits.colimit.ι G (CategoryTheory.Functor.obj (CategoryTheory.Equivalence.functor e) (CategoryTheory.Functor.obj (CategoryTheory.Functor.comp (CategoryTheory.Equivalence.functor e) (CategoryTheory.Equivalence.inverse e)) j)))) := by
-  intros; simpa using _root_.CategoryTheory.Limits.HasColimit.ι_isoOfEquivalence_hom ..
+  intros; simp
 
 theorem CompatibilityTheory.CategoryTheory.Limits.limitIsoSwapCompLim_hom_app.{v₁, v₂, u₁, u₂, v, u} {C : Type u} [CategoryTheory.Category.{v, u} C] {J : Type u₁} [CategoryTheory.Category.{v₁, u₁} J] {K : Type u₂} [CategoryTheory.Category.{v₂, u₂} K] [CategoryTheory.Limits.HasLimitsOfShape J C] (G : CategoryTheory.Functor J (CategoryTheory.Functor K C)) (X : K) : CategoryTheory.NatTrans.app (CategoryTheory.Iso.hom (CategoryTheory.Limits.limitIsoSwapCompLim G)) X = CategoryTheory.CategoryStruct.comp (CategoryTheory.Iso.hom (CategoryTheory.Limits.limitObjIsoLimitCompEvaluation G X)) (CategoryTheory.Limits.limMap (CategoryTheory.NatTrans.app (CategoryTheory.Iso.hom (CategoryTheory.Functor.flipIsoCurrySwapUncurry G)) X)) := by
   intros; aesop
@@ -168,7 +168,7 @@ theorem CompatibilityTheory.Fintype.univ_Prop : Finset.univ = {True, False} := b
   apply _root_.Fintype.univ_Prop <;> assumption
 
 theorem CompatibilityTheory.CategoryTheory.Functor.isLimitWeightedLimCone_fac_assoc.{w, v, u, v', u'} {J : Type u} [CategoryTheory.Category.{v, u} J] {C : Type u'} [CategoryTheory.Category.{v', u'} C] (W : CategoryTheory.Functor J (Type w)) (F : CategoryTheory.Functor J C) [CategoryTheory.Limits.HasWeightedLimit W F] {Z : C} (π : ⦃j : J⦄ → CategoryTheory.Functor.obj W j → (Z ⟶ CategoryTheory.Functor.obj F j)) (hπ : ∀ ⦃j₁ j₂ : J⦄ (x : CategoryTheory.Functor.obj W j₁) (f : j₁ ⟶ j₂), CategoryTheory.CategoryStruct.comp (π x) (CategoryTheory.Functor.map F f) = π ((CategoryTheory.ConcreteCategory.hom (CategoryTheory.Functor.map W f) : (fun (X : Type w) => X) (CategoryTheory.Functor.obj W j₁) → (fun (X : Type w) => X) (CategoryTheory.Functor.obj W j₂)) x)) ⦃j : J⦄ (x : CategoryTheory.Functor.obj W j) {Z__ : C} (h : CategoryTheory.Functor.obj F j ⟶ Z__) : CategoryTheory.CategoryStruct.comp (CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.WeightedCone.IsLimit.lift (CategoryTheory.Functor.isLimitWeightedLimCone W F) π hπ) (CategoryTheory.Functor.weightedLimObjObjπ W F x)) h = CategoryTheory.CategoryStruct.comp (π x) h := by
-  intros; simpa using _root_.CategoryTheory.Functor.isLimitWeightedLimCone_fac_assoc ..
+  intros; simp
 
 theorem CompatibilityTheory.MeasureTheory.MemLp.eLpNorm_indicator_norm_ge_pos_le.{u_1, u_2} {α : Type u_1} {β : Type u_2} {m : MeasurableSpace α} {μ : MeasureTheory.Measure α} [NormedAddCommGroup β] {p : ENNReal} {f : α → β} (hf : MeasureTheory.MemLp f p μ) (hmeas : MeasureTheory.StronglyMeasurable f) {ε : ℝ} (hε : (0 : ℝ) < ε) : ∃ (M : ℝ), (0 : ℝ) < M ∧ MeasureTheory.eLpNorm (Set.indicator {x : α | M ≤ (↑‖f x‖₊ : ℝ)} f) p μ ≤ ENNReal.ofReal ε := by
   intros; apply _root_.MeasureTheory.MemLp.eLpNorm_indicator_norm_ge_pos_le <;> (first | assumption | infer_instance | simp_all)
@@ -177,19 +177,19 @@ theorem CompatibilityTheory.NonUnitalRingHom.map_sclosure.{u, v, u_1} {R : Type 
   apply _root_.NonUnitalRingHom.map_sclosure <;> assumption
 
 theorem CompatibilityTheory.CategoryTheory.Limits.HasColimit.isoOfEquivalence_hom_π.{v₁, u₁, v₂, u₂, v, u} {J : Type u₁} [CategoryTheory.Category.{v₁, u₁} J] {K : Type u₂} [CategoryTheory.Category.{v₂, u₂} K] {C : Type u} [CategoryTheory.Category.{v, u} C] {F : CategoryTheory.Functor J C} [CategoryTheory.Limits.HasColimit F] {G : CategoryTheory.Functor K C} [CategoryTheory.Limits.HasColimit G] (e : J ≌ K) (w : CategoryTheory.Functor.comp (CategoryTheory.Equivalence.functor e) G ≅ F) (j : J) : CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.colimit.ι F j) (CategoryTheory.Iso.hom (CategoryTheory.Limits.HasColimit.isoOfEquivalence e w)) = CategoryTheory.CategoryStruct.comp (CategoryTheory.Functor.map F (CategoryTheory.NatTrans.app (CategoryTheory.Equivalence.unit e) j)) (CategoryTheory.CategoryStruct.comp (CategoryTheory.NatTrans.app (CategoryTheory.Iso.inv w) (CategoryTheory.Functor.obj (CategoryTheory.Functor.comp (CategoryTheory.Equivalence.functor e) (CategoryTheory.Equivalence.inverse e)) j)) (CategoryTheory.Limits.colimit.ι G (CategoryTheory.Functor.obj (CategoryTheory.Equivalence.functor e) (CategoryTheory.Functor.obj (CategoryTheory.Functor.comp (CategoryTheory.Equivalence.functor e) (CategoryTheory.Equivalence.inverse e)) j)))) := by
-  intros; simpa using _root_.CategoryTheory.Limits.HasColimit.isoOfEquivalence_hom_π ..
+  intros; simp
 
 theorem CompatibilityTheory.CategoryTheory.Limits.colimitIsoFlipCompColim_hom_app.{v₁, v₂, u₁, u₂, v, u} {C : Type u} [CategoryTheory.Category.{v, u} C] {J : Type u₁} [CategoryTheory.Category.{v₁, u₁} J] {K : Type u₂} [CategoryTheory.Category.{v₂, u₂} K] [CategoryTheory.Limits.HasColimitsOfShape J C] (F : CategoryTheory.Functor J (CategoryTheory.Functor K C)) (X : K) : CategoryTheory.NatTrans.app (CategoryTheory.Iso.hom (CategoryTheory.Limits.colimitIsoFlipCompColim F)) X = CategoryTheory.Iso.hom (CategoryTheory.Limits.colimitObjIsoColimitCompEvaluation F X) := by
   intros; aesop
 
 theorem CompatibilityTheory.WithBot.not_covBy_bot.{u_1} {α : Type u_1} [Preorder α] [NoMinOrder α] {a : WithBot α} : ¬⊥ ⋖ a := by
-  intros; simpa using _root_.WithBot.not_covBy_bot ..
+  intros; simp
 
 theorem CompatibilityTheory.Finset.prod_mono_set_of_one_le.{u_1, u_2} {ι : Type u_1} {R : Type u_2} [CommMonoidWithZero R] [Preorder R] [ZeroLEOneClass R] [PosMulMono R] {f : ι → R} (hf : ∀ (x : ι), (1 : R) ≤ f x) : Monotone fun (s : Finset ι) => ∏ x ∈ s, f x := by
   apply _root_.Finset.prod_mono_set_of_one_le₀ <;> assumption
 
 theorem CompatibilityTheory.Polynomial.coeff_ofFinsupp.{u} {R : Type u} [Semiring R] (p : AddMonoidAlgebra R ℕ) : _root_.Polynomial.coeff { toFinsupp := p : Polynomial R } = (⇑(AddMonoidAlgebra.coeff p) : ℕ → R) := by
-  intros; simpa using _root_.Polynomial.coeff_ofFinsupp ..
+  intros; simp
 
 theorem CompatibilityTheory.MeromorphicOn.fun_sum.{u_1, u_3, u_5} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_3} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {U : Set 𝕜} {ι : Type u_5} {s : Finset ι} {f : ι → 𝕜 → E} (h : ∀ (σ : ι), MeromorphicOn (f σ) U) : MeromorphicOn (fun (z : 𝕜) => ∑ n ∈ s, f n z) U := by
   intros; apply _root_.MeromorphicOn.fun_sum <;> (first | assumption | infer_instance | simp_all)
@@ -288,13 +288,13 @@ theorem CompatibilityTheory.IsLocalization.isMaximal_of_isMaximal_disjoint.{u_1,
   exact _root_.IsLocalization.isMaximal_of_isMaximal_disjoint (Submonoid.powers y) S I ((Ideal.disjoint_powers_iff_notMem y hI.isPrime.isRadical).2 hy)
 
 theorem CompatibilityTheory.Ideal.ncard_primesOver_mul_card_inertia_mul_finrank.{u_1, u_2, u_3} {R : Type u_1} {S : Type u_2} {G : Type u_3} [CommRing R] [CommRing S] [Algebra R S] [Group G] [MulSemiringAction G S] [IsGaloisGroup G R S] [Finite G] (p : Ideal R) [Ideal.IsPrime p] (P : Ideal S) [Ideal.LiesOver P p] [Ideal.IsPrime P] [PerfectField (Ideal.ResidueField p)] : Set.ncard (Ideal.primesOver p S) * Nat.card ↥(Ideal.inertia G P) * Ideal.inertiaDeg P R = Nat.card G := by
-  haveI := IsGaloisGroup.isInvariant (G := G) (A := R) (B := S); haveI : Algebra.IsIntegral R S := Algebra.IsInvariant.isIntegral R S G; exact _root_.Ideal.ncard_primesOver_mul_card_inertia_mul_finrank p P
+  have := IsGaloisGroup.isInvariant (G := G) (A := R) (B := S); have : Algebra.IsIntegral R S := Algebra.IsInvariant.isIntegral R S G; exact _root_.Ideal.ncard_primesOver_mul_card_inertia_mul_finrank p P
 
 theorem CompatibilityTheory.Set.centralizer_centralizer_comm_of_comm.{u_1} {M : Type u_1} {S : Set M} [Mul M] (h_comm : ∀ x ∈ S, ∀ y ∈ S, x * y = y * x) (x : M) : x ∈ Set.centralizer (Set.centralizer S) → ∀ y ∈ Set.centralizer (Set.centralizer S), x * y = y * x := by
   exact _root_.Set.centralizer_centralizer_comm_of_comm (fun x hx y hy _ => h_comm x hx y hy) x
 
 theorem CompatibilityTheory.isDedekindDomainDvr.of_formallyUnramified.{u_1, u_2} (A : Type u_1) (B : Type u_2) [CommRing A] [CommRing B] [Algebra A B] [Module.Finite A B] [IsDedekindDomain A] [IsDomain B] [Algebra.FormallyUnramified A B] : IsDedekindDomainDvr B := by
-  haveI := IsDedekindDomain.of_formallyUnramified A B; infer_instance
+  have := IsDedekindDomain.of_formallyUnramified A B; infer_instance
 
 theorem CompatibilityTheory.Subgroup.isMulCommutative_closure.{u_1} {G : Type u_1} [Group G] {k : Set G} (hcomm : ∀ x ∈ k, ∀ y ∈ k, x * y = y * x) : IsMulCommutative ↥(Subgroup.closure k) := by
   exact _root_.Subgroup.isMulCommutative_closure  (fun x hx y hy _ => hcomm x hx y hy)

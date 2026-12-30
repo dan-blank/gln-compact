@@ -661,16 +661,16 @@ theorem CompatibilityTheory.Finset.prod_le_one.{u_1, u_2} {ι : Type u_1} {R : T
   apply _root_.Finset.prod_le_one₀ <;> assumption
 
 theorem CompatibilityTheory.dite_true.{u} {α : Sort u} {t : True → α} {e : ¬True → α} : dite True t e = t True.intro := by
-  apply _root_.dite_true <;> assumption
+  apply _root_.dite_true
 
 theorem CompatibilityTheory.lt_add_of_pos_right.{u_1} {α : Type u_1} [AddZeroClass α] [LT α] [AddLeftStrictMono α] (a : α) {b : α} (h : (0 : α) < b) : a < a + b := by
-  apply _root_.lt_add_of_pos_right <;> assumption
+  apply _root_.lt_add_of_pos_right; assumption
 
 theorem CompatibilityTheory.dite_false.{u} {α : Sort u} {t : False → α} {e : ¬False → α} : dite False t e = e not_false := by
-  apply _root_.dite_false <;> assumption
+  apply _root_.dite_false
 
 theorem CompatibilityTheory.Finsupp.mapDomain_apply.{u_1, u_2, u_5} {α : Type u_1} {β : Type u_2} {M : Type u_5} [AddCommMonoid M] {f : α → β} (hf : Function.Injective f) (x : α →₀ M) (a : α) : (Finsupp.mapDomain f x : β → M) (f a) = (x : α → M) a := by
-  intros; simp_all [_root_.Finsupp.mapDomain_apply]
+  simp_all
 
 theorem CompatibilityTheory.add_pos.{u_1} {α : Type u_1} [AddZeroClass α] [Preorder α] [AddLeftStrictMono α] {a b : α} (ha : (0 : α) < a) (hb : (0 : α) < b) : (0 : α) < a + b := by
   apply _root_.add_pos <;> assumption
@@ -682,19 +682,19 @@ theorem CompatibilityTheory.add_pos_of_pos_of_nonneg.{u_1} {α : Type u_1} [AddZ
   apply _root_.add_pos_of_pos_of_nonneg <;> assumption
 
 theorem CompatibilityTheory.ite_true.{u_1} {α : Sort u_1} (a b : α) : (if True then a else b) = a := by
-  apply _root_.ite_true <;> assumption
+  apply _root_.ite_true
 
 @[simp 1100] theorem CompatibilityTheory.MvPolynomial.coeff_zero.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (m : σ →₀ ℕ) : MvPolynomial.coeff m (0 : MvPolynomial σ R) = (0 : R) := by
-  intros; rfl
+  rfl
 
 theorem CompatibilityTheory.add_pos_of_nonneg_of_pos.{u_1} {α : Type u_1} [AddZeroClass α] [Preorder α] [AddLeftStrictMono α] {a b : α} (ha : (0 : α) ≤ a) (hb : (0 : α) < b) : (0 : α) < a + b := by
   apply _root_.add_pos_of_nonneg_of_pos <;> assumption
 
 theorem CompatibilityTheory.ite_false.{u_1} {α : Sort u_1} (a b : α) : (if False then a else b) = b := by
-  apply _root_.ite_false <;> assumption
+  apply _root_.ite_false
 
 theorem CompatibilityTheory.add_le_add_iff_right.{u_1} {α : Type u_1} [Add α] [LE α] [AddRightMono α] [AddRightReflectLE α] (a : α) {b c : α} : b + a ≤ c + a ↔ b ≤ c := by
-  apply _root_.add_le_add_iff_right <;> assumption
+  apply _root_.add_le_add_iff_right
 
 theorem CompatibilityTheory.Finset.prod_le_prod_of_subset_of_one_le.{u_1, u_2} {ι : Type u_1} {R : Type u_2} [CommMonoidWithZero R] [Preorder R] [ZeroLEOneClass R] [PosMulMono R] {f : ι → R} {s t : Finset ι} (h : s ⊆ t) (hf0 : ∀ i ∈ s, (0 : R) ≤ f i) (hf : ∀ i ∈ t, i ∉ s → (1 : R) ≤ f i) : ∏ i ∈ s, f i ≤ ∏ i ∈ t, f i := by
   apply _root_.Finset.prod_le_prod_of_subset_of_one_le₀ <;> assumption
@@ -706,64 +706,64 @@ theorem CompatibilityTheory.add_nonpos.{u_1} {α : Type u_1} [AddZeroClass α] [
   apply _root_.add_nonpos <;> assumption
 
 theorem CompatibilityTheory.MeasureTheory.Measure.sum_apply.{u_1, u_5} {α : Type u_1} {ι : Type u_5} {m0 : MeasurableSpace α} (f : ι → MeasureTheory.Measure α) {s : Set α} (hs : MeasurableSet s) : (MeasureTheory.Measure.sum f : Set α → ENNReal) s = ∑' (i : ι), (f i : Set α → ENNReal) s := by
-  apply _root_.MeasureTheory.Measure.sum_apply <;> assumption
+  apply _root_.MeasureTheory.Measure.sum_apply; assumption
 
 theorem CompatibilityTheory.Finset.prod_lt_prod_of_nonempty.{u_1, u_2} {ι : Type u_1} {R : Type u_2} [CommMonoidWithZero R] [PartialOrder R] [ZeroLEOneClass R] [PosMulStrictMono R] [Nontrivial R] {f g : ι → R} {s : Finset ι} (hf : ∀ i ∈ s, (0 : R) < f i) (hfg : ∀ i ∈ s, f i < g i) (h_ne : Finset.Nonempty s) : ∏ i ∈ s, f i < ∏ i ∈ s, g i := by
   apply _root_.Finset.prod_lt_prod_of_nonempty₀ <;> assumption
 
 theorem CompatibilityTheory.le_add_iff_nonneg_right.{u_1} {α : Type u_1} [AddZeroClass α] [LE α] [AddLeftMono α] [AddLeftReflectLE α] (a : α) {b : α} : a ≤ a + b ↔ (0 : α) ≤ b := by
-  apply _root_.le_add_iff_nonneg_right <;> assumption
+  apply _root_.le_add_iff_nonneg_right
 
 theorem CompatibilityTheory.Finset.prod_lt_prod.{u_1, u_2} {ι : Type u_1} {R : Type u_2} [CommMonoidWithZero R] [PartialOrder R] [ZeroLEOneClass R] [PosMulStrictMono R] [Nontrivial R] {f g : ι → R} {s : Finset ι} (hf : ∀ i ∈ s, (0 : R) < f i) (hfg : ∀ i ∈ s, f i ≤ g i) (hlt : ∃ i ∈ s, f i < g i) : ∏ i ∈ s, f i < ∏ i ∈ s, g i := by
   apply _root_.Finset.prod_lt_prod₀ <;> assumption
 
 theorem CompatibilityTheory.add_lt_add_iff_left.{u_1} {α : Type u_1} [Add α] [LT α] [AddLeftStrictMono α] [AddLeftReflectLT α] (a : α) {b c : α} : a + b < a + c ↔ b < c := by
-  apply _root_.add_lt_add_iff_left <;> assumption
+  apply _root_.add_lt_add_iff_left
 
 theorem CompatibilityTheory.MeasureTheory.eLpNorm_sum_le.{u_1, u_4, u_5} {α : Type u_1} {ε' : Type u_4} {m : MeasurableSpace α} [TopologicalSpace ε'] [ESeminormedAddCommMonoid ε'] {p : ENNReal} {μ : MeasureTheory.Measure α} [ContinuousAdd ε'] {ι : Type u_5} {f : ι → α → ε'} {s : Finset ι} (hfs : ∀ i ∈ s, MeasureTheory.AEStronglyMeasurable (f i) μ) (hp1 : (1 : ENNReal) ≤ p) : MeasureTheory.eLpNorm (∑ i ∈ s, f i) p μ ≤ ∑ i ∈ s, MeasureTheory.eLpNorm (f i) p μ := by
-  apply _root_.MeasureTheory.eLpNorm_sum_le <;> assumption
+  apply _root_.MeasureTheory.eLpNorm_sum_le; assumption
 
 theorem CompatibilityTheory.add_lt_add_iff_right.{u_1} {α : Type u_1} [Add α] [LT α] [AddRightStrictMono α] [AddRightReflectLT α] (a : α) {b c : α} : b + a < c + a ↔ b < c := by
-  apply _root_.add_lt_add_iff_right <;> assumption
+  apply _root_.add_lt_add_iff_right
 
 theorem CompatibilityTheory.lt_add_of_pos_left.{u_1} {α : Type u_1} [AddZeroClass α] [LT α] [AddRightStrictMono α] (a : α) {b : α} (h : (0 : α) < b) : a < b + a := by
-  apply _root_.lt_add_of_pos_left <;> assumption
+  apply _root_.lt_add_of_pos_left; assumption
 
 theorem CompatibilityTheory.Finset.prod_le_prod_of_subset_of_le_one.{u_1, u_2} {ι : Type u_1} {R : Type u_2} [CommMonoidWithZero R] [Preorder R] [ZeroLEOneClass R] [PosMulMono R] {f : ι → R} {s t : Finset ι} (h : s ⊆ t) (hf0 : ∀ i ∈ t, (0 : R) ≤ f i) (hf : ∀ i ∈ t, i ∉ s → f i ≤ (1 : R)) : ∏ i ∈ t, f i ≤ ∏ i ∈ s, f i := by
   apply _root_.Finset.prod_le_prod_of_subset_of_le_one₀ <;> assumption
 
 theorem CompatibilityTheory.IsRightUniformAddGroup.completeSpace_of_weaklyLocallyCompactSpace.{u_3} {G : Type u_3} [AddGroup G] [UniformSpace G] [IsRightUniformAddGroup G] [WeaklyLocallyCompactSpace G] : CompleteSpace G := by
-  apply _root_.IsRightUniformAddGroup.completeSpace_of_weaklyLocallyCompactSpace <;> assumption
+  apply _root_.IsRightUniformAddGroup.completeSpace_of_weaklyLocallyCompactSpace
 
 theorem CompatibilityTheory.MeasureTheory.eLpNorm_sub_le.{u_1, u_2} {α : Type u_1} {E : Type u_2} {m : MeasurableSpace α} [NormedAddCommGroup E] {p : ENNReal} {μ : MeasureTheory.Measure α} {f g : α → E} (hf : MeasureTheory.AEStronglyMeasurable f μ) (hg : MeasureTheory.AEStronglyMeasurable g μ) (hp : (1 : ENNReal) ≤ p) : MeasureTheory.eLpNorm (f - g) p μ ≤ MeasureTheory.eLpNorm f p μ + MeasureTheory.eLpNorm g p μ := by
-  apply _root_.MeasureTheory.eLpNorm_sub_le <;> assumption
+  apply _root_.MeasureTheory.eLpNorm_sub_le; assumption
 
 theorem CompatibilityTheory.rescale_to_shell.{u_3, u_10} {𝕜 : Type u_3} {F : Type u_10} [NormedField 𝕜] [NormedAddCommGroup F] [NormedSpace 𝕜 F] {c : 𝕜} (hc : (1 : ℝ) < ‖c‖) {ε : ℝ} (εpos : (0 : ℝ) < ε) {x : F} (hx : x ≠ (0 : F)) : ∃ (d : 𝕜), d ≠ (0 : 𝕜) ∧ ‖d • x‖ < ε ∧ ε / ‖c‖ ≤ ‖d • x‖ ∧ ‖d‖⁻¹ ≤ ε⁻¹ * ‖c‖ * ‖x‖ := by
   apply _root_.rescale_to_shell <;> assumption
 
 theorem CompatibilityTheory.le_add_iff_nonneg_left.{u_1} {α : Type u_1} [AddZeroClass α] [LE α] [AddRightMono α] [AddRightReflectLE α] (a : α) {b : α} : a ≤ b + a ↔ (0 : α) ≤ b := by
-  apply _root_.le_add_iff_nonneg_left <;> assumption
+  apply _root_.le_add_iff_nonneg_left
 
 theorem CompatibilityTheory.MeasureTheory.eLpNorm_eq_zero_iff.{u_1, u_7} {α : Type u_1} {m0 : MeasurableSpace α} {p : ENNReal} {μ : MeasureTheory.Measure α} {ε : Type u_7} [TopologicalSpace ε] [ENormedAddMonoid ε] {f : α → ε} (hf : MeasureTheory.AEStronglyMeasurable f μ) (h0 : p ≠ (0 : ENNReal)) : MeasureTheory.eLpNorm f p μ = (0 : ENNReal) ↔ f =ᵐ[μ] (0 : α → ε) := by
-  apply _root_.MeasureTheory.eLpNorm_eq_zero_iff <;> assumption
+  apply _root_.MeasureTheory.eLpNorm_eq_zero_iff; assumption
 
 theorem CompatibilityTheory.ContinuousLinearMap.nonneg_iff_isPositive.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] (f : E →L[𝕜] E) : (0 : E →L[𝕜] E) ≤ f ↔ ContinuousLinearMap.IsPositive f := by
-  apply _root_.ContinuousLinearMap.nonneg_iff_isPositive <;> assumption
+  apply _root_.ContinuousLinearMap.nonneg_iff_isPositive
 
 theorem CompatibilityTheory.Right.mul_lt_one_of_le_of_lt.{u_1} {α : Type u_1} [MulOneClass α] [Preorder α] [MulRightMono α] {a b : α} (ha : a ≤ (1 : α)) (hb : b < (1 : α)) : a * b < (1 : α) := by
   apply _root_.Right.mul_lt_one_of_le_of_lt <;> assumption
 
 theorem CompatibilityTheory.Localization.AtPrime.IsLiesOverAlgebra.algebraMap_eq.{u_4, u_5} {A : Type u_4} {B : Type u_5} {inst__ : CommSemiring A} {inst_1_ : CommSemiring B} {inst_2_ : Algebra A B} {p : Ideal A} {inst_3_ : Ideal.IsPrime p} {P : Ideal B} {inst_4_ : Ideal.IsPrime P} {inst_5_ : Ideal.LiesOver P p} {inst_6_ : Algebra (Localization.AtPrime p) (Localization.AtPrime P)} [self : Localization.AtPrime.IsLiesOverAlgebra p P] : Algebra.algebraMap (Localization.AtPrime p) (Localization.AtPrime P) = Localization.localRingHom p P (Algebra.algebraMap A B) Ideal.LiesOver.over := by
-  apply _root_.Localization.AtPrime.IsLiesOverAlgebra.algebraMap_eq <;> assumption
+  apply _root_.Localization.AtPrime.IsLiesOverAlgebra.algebraMap_eq
 
 theorem CompatibilityTheory.MeasureTheory.eLpNorm_le_eLpNorm_of_exponent_le.{u_1, u_2} {α : Type u_1} {ε : Type u_2} {m : MeasurableSpace α} {μ : MeasureTheory.Measure α} {f : α → ε} [TopologicalSpace ε] [ContinuousENorm ε] {p q : ENNReal} (hpq : p ≤ q) [MeasureTheory.IsProbabilityMeasure μ] (hf : MeasureTheory.AEStronglyMeasurable f μ) : MeasureTheory.eLpNorm f p μ ≤ MeasureTheory.eLpNorm f q μ := by
-  apply _root_.MeasureTheory.eLpNorm_le_eLpNorm_of_exponent_le <;> assumption
+  apply _root_.MeasureTheory.eLpNorm_le_eLpNorm_of_exponent_le; assumption
 
 theorem CompatibilityTheory.lt_add_iff_pos_right.{u_1} {α : Type u_1} [AddZeroClass α] [LT α] [AddLeftStrictMono α] [AddLeftReflectLT α] (a : α) {b : α} : a < a + b ↔ (0 : α) < b := by
-  apply _root_.lt_add_iff_pos_right <;> assumption
+  apply _root_.lt_add_iff_pos_right
 
 theorem CompatibilityTheory.LE.le.eventuallyLE.{u_1} {α : Type u_1} {l : Filter α} {s t : Set α} (h : s ⊆ t) : s ≤ᶠ[l] t := by
-  apply _root_.LE.le.eventuallyLE <;> assumption
+  apply _root_.LE.le.eventuallyLE; assumption
 
 theorem CompatibilityTheory.MeasureTheory.tendstoInMeasure_of_tendsto_eLpNorm.{u_1, u_2, u_4} {α : Type u_1} {ι : Type u_2} {E : Type u_4} {m : MeasurableSpace α} {μ : MeasureTheory.Measure α} {p : ENNReal} {f : ι → α → E} {g : α → E} [NormedAddCommGroup E] {l : Filter ι} (hp_ne_zero : p ≠ (0 : ENNReal)) (hf : ∀ (n : ι), MeasureTheory.AEStronglyMeasurable (f n) μ) (hg : MeasureTheory.AEStronglyMeasurable g μ) (hfg : Filter.Tendsto (fun (n : ι) => MeasureTheory.eLpNorm (f n - g) p μ) l (nhds (0 : ENNReal))) : MeasureTheory.TendstoInMeasure μ f l g := by
   apply _root_.MeasureTheory.tendstoInMeasure_of_tendsto_eLpNorm <;> assumption
@@ -772,40 +772,40 @@ theorem CompatibilityTheory.MeasureTheory.eLpNorm_smul_le_mul_eLpNorm.{u_1, u_2,
   apply _root_.MeasureTheory.eLpNorm_smul_le_mul_eLpNorm <;> assumption
 
 theorem CompatibilityTheory.IsNonarchimedean.add_eq_left_of_lt.{u_1, u_2, u_3} {R : Type u_1} [Semiring R] [LinearOrder R] {F : Type u_2} {α : Type u_3} [AddGroup α] [FunLike F α R] [AddGroupSeminormClass F α R] {f : F} (hna : IsNonarchimedean (⇑f : α → R)) {x y : α} (h_lt : (f : α → R) y < (f : α → R) x) : (f : α → R) (x + y) = (f : α → R) x := by
-  intros; apply _root_.IsNonarchimedean.add_eq_left_of_lt <;> (first | assumption | infer_instance | simp_all)
+  apply _root_.IsNonarchimedean.add_eq_left_of_lt <;> (first | assumption | infer_instance | simp_all)
 
 theorem CompatibilityTheory.add_le_iff_nonpos_right.{u_1} {α : Type u_1} [AddZeroClass α] [LE α] [AddLeftMono α] [AddLeftReflectLE α] (a : α) {b : α} : a + b ≤ a ↔ b ≤ (0 : α) := by
-  apply _root_.add_le_iff_nonpos_right <;> assumption
+  apply _root_.add_le_iff_nonpos_right
 
 theorem CompatibilityTheory.add_neg.{u_1} {α : Type u_1} [AddZeroClass α] [Preorder α] [AddLeftStrictMono α] {a b : α} (ha : a < (0 : α)) (hb : b < (0 : α)) : a + b < (0 : α) := by
   apply _root_.add_neg <;> assumption
 
 theorem CompatibilityTheory.IsNonarchimedean.apply_intCast_le_one.{u_1, u_2, u_3} {R : Type u_1} [Semiring R] [LinearOrder R] [IsStrictOrderedRing R] {F : Type u_2} {α : Type u_3} [AddGroupWithOne α] [FunLike F α R] [AddGroupSeminormClass F α R] [OneHomClass F α R] {f : F} (hna : IsNonarchimedean (⇑f : α → R)) {n : ℤ} : (f : α → R) (↑n : α) ≤ (1 : R) := by
-  intros; apply _root_.IsNonarchimedean.apply_intCast_le_one <;> (first | assumption | infer_instance | simp_all)
+  apply _root_.IsNonarchimedean.apply_intCast_le_one <;> (first | assumption | infer_instance | simp_all)
 
 theorem CompatibilityTheory.aemeasurable_pi_lambda.{u_1, u_6, u_7} {α : Type u_1} {m : MeasurableSpace α} {μ : MeasureTheory.Measure α} {δ : Type u_6} {X : δ → Type u_7} {mX : (a : δ) → MeasurableSpace (X a)} [Countable δ] (f : α → (a : δ) → X a) (hf : ∀ (a : δ), AEMeasurable (fun (c : α) => f c a) μ) : AEMeasurable f μ := by
-  apply _root_.aemeasurable_pi_lambda <;> assumption
+  apply _root_.aemeasurable_pi_lambda; assumption
 
 theorem CompatibilityTheory.MeasureTheory.Measure.ae_smul_measure_iff.{u_1, u_8} {α : Type u_1} {m0 : MeasurableSpace α} {R : Type u_8} [Semiring R] [IsDomain R] [Module R ENNReal] [IsScalarTower R ENNReal ENNReal] [Module.IsTorsionFree R ENNReal] {c : R} {p : α → Prop} (hc : c ≠ (0 : R)) {μ : MeasureTheory.Measure α} : (∀ᵐ (x : α) ∂c • μ, p x) ↔ ∀ᵐ (x : α) ∂μ, p x := by
-  apply _root_.MeasureTheory.Measure.ae_smul_measure_iff <;> assumption
+  apply _root_.MeasureTheory.Measure.ae_smul_measure_iff; assumption
 
 theorem CompatibilityTheory.birkhoffSum_succ'.{u_1, u_2} {α : Type u_1} {M : Type u_2} [AddCommMonoid M] (f : α → α) (g : α → M) (n : ℕ) (x : α) : birkhoffSum f g (n + (1 : ℕ)) x = g x + birkhoffSum f g n (f x) := by
-  intros; rw [_root_.birkhoffSum_succ'] <;> first | assumption | rfl
+  rw [_root_.birkhoffSum_succ']; first | assumption | rfl
 
 theorem CompatibilityTheory.birkhoffSum_succ.{u_1, u_2} {α : Type u_1} {M : Type u_2} [AddCommMonoid M] (f : α → α) (g : α → M) (n : ℕ) (x : α) : birkhoffSum f g (n + (1 : ℕ)) x = birkhoffSum f g n x + g (f^[n] x) := by
-  intros; rw [_root_.birkhoffSum_succ] <;> first | assumption | rfl
+  rw [_root_.birkhoffSum_succ]; first | assumption | rfl
 
 theorem CompatibilityTheory.add_lt_of_neg_right.{u_1} {α : Type u_1} [AddZeroClass α] [LT α] [AddLeftStrictMono α] (a : α) {b : α} (h : b < (0 : α)) : a + b < a := by
-  apply _root_.add_lt_of_neg_right <;> assumption
+  apply _root_.add_lt_of_neg_right; assumption
 
 theorem CompatibilityTheory.multiplicity_of_one_right.{u_1} {α : Type u_1} [CommMonoid α] {a : α} (ha : ¬IsUnit a) : multiplicity a (1 : α) = (0 : ℕ) := by
-  apply _root_.multiplicity_of_one_right <;> assumption
+  apply _root_.multiplicity_of_one_right
 
 theorem CompatibilityTheory.one_lt_mul_of_lt_of_le'.{u_1} {α : Type u_1} [MulOneClass α] [Preorder α] [MulLeftMono α] {a b : α} (ha : (1 : α) < a) (hb : (1 : α) ≤ b) : (1 : α) < a * b := by
   apply _root_.one_lt_mul_of_lt_of_le' <;> assumption
 
 theorem CompatibilityTheory.add_lt_iff_neg_left.{u_1} {α : Type u_1} [AddZeroClass α] [LT α] [AddLeftStrictMono α] [AddLeftReflectLT α] {a b : α} : a + b < a ↔ b < (0 : α) := by
-  apply _root_.add_lt_iff_neg_left <;> assumption
+  apply _root_.add_lt_iff_neg_left
 
 theorem CompatibilityTheory.mul_lt_one'.{u_1} {α : Type u_1} [MulOneClass α] [Preorder α] [MulLeftMono α] {a b : α} (ha : a < (1 : α)) (hb : b < (1 : α)) : a * b < (1 : α) := by
   apply _root_.mul_lt_one' <;> assumption
@@ -817,10 +817,10 @@ theorem CompatibilityTheory.rescale_to_shell_zpow.{u_3, u_10} {𝕜 : Type u_3} 
   apply _root_.rescale_to_shell_zpow <;> assumption
 
 theorem CompatibilityTheory.Pi.Lex.wellFounded.{u_1, u_2} {ι : Type u_1} {α : ι → Type u_2} (r : ι → ι → Prop) {s : (i : ι) → α i → α i → Prop} [IsStrictTotalOrder ι r] [Finite ι] (hs : ∀ (i : ι), WellFounded (s i)) : WellFounded (Pi.Lex r fun {i : ι} => s i) := by
-  apply _root_.Pi.Lex.wellFounded <;> assumption
+  apply _root_.Pi.Lex.wellFounded
 
 theorem CompatibilityTheory.IsNonarchimedean.add_eq_right_of_lt.{u_1, u_2, u_3} {R : Type u_1} [Semiring R] [LinearOrder R] {F : Type u_2} {α : Type u_3} [AddGroup α] [FunLike F α R] [AddGroupSeminormClass F α R] {f : F} (hna : IsNonarchimedean (⇑f : α → R)) {x y : α} (h_lt : (f : α → R) x < (f : α → R) y) : (f : α → R) (x + y) = (f : α → R) y := by
-  intros; apply _root_.IsNonarchimedean.add_eq_right_of_lt <;> (first | assumption | infer_instance | simp_all)
+  apply _root_.IsNonarchimedean.add_eq_right_of_lt <;> (first | assumption | infer_instance | simp_all)
 
 theorem CompatibilityTheory.seminormFromConst_isNonarchimedean.{u_1} {R : Type u_1} [CommRing R] {c : R} {f : RingSeminorm R} (hf1 : (f : R → ℝ) (1 : R) ≤ (1 : ℝ)) (hc : (f : R → ℝ) c ≠ (0 : ℝ)) (hpm : IsPowMul (⇑f : R → ℝ)) (hna : IsNonarchimedean (⇑f : R → ℝ)) : IsNonarchimedean (seminormFromConst' c f) := by
   apply _root_.seminormFromConst_isNonarchimedean <;> assumption
@@ -838,55 +838,55 @@ theorem CompatibilityTheory.MeasureTheory.ae_eq_comp.{u_2, u_3, u_4} {α : Type 
   apply _root_.MeasureTheory.ae_eq_comp <;> assumption
 
 theorem CompatibilityTheory.AddEquiv.linearEquiv_apply.{u_2, u_3, u_4} {α : Type u_2} {β : Type u_3} (A : Type u_4) [Semiring A] [AddCommMonoid α] [AddCommMonoid β] [Module A β] (e : α ≃+ β) (a__ : α) : (AddEquiv.linearEquiv A e : α → β) a__ = Equiv.toFun (AddEquiv.toEquiv e) a__ := by
-  apply _root_.AddEquiv.linearEquiv_apply <;> assumption
+  apply _root_.AddEquiv.linearEquiv_apply
 
 theorem CompatibilityTheory.AddEquiv.linearEquiv_symm_apply.{u_2, u_3, u_4} {α : Type u_2} {β : Type u_3} (A : Type u_4) [Semiring A] [AddCommMonoid α] [AddCommMonoid β] [Module A β] (e : α ≃+ β) (a__ : β) : (LinearEquiv.symm (AddEquiv.linearEquiv A e) : β → α) a__ = Equiv.invFun (AddEquiv.toEquiv e) a__ := by
-  apply _root_.AddEquiv.linearEquiv_symm_apply <;> assumption
+  apply _root_.AddEquiv.linearEquiv_symm_apply
 
 theorem CompatibilityTheory.multiplicity_of_isUnit_right.{u_1} {α : Type u_1} [CommMonoid α] {a b : α} (ha : ¬IsUnit a) (hb : IsUnit b) : multiplicity a b = (0 : ℕ) := by
-  apply _root_.multiplicity_of_isUnit_right <;> assumption
+  apply _root_.multiplicity_of_isUnit_right; assumption
 
 theorem CompatibilityTheory.multiplicity_of_unit_right.{u_1} {α : Type u_1} [CommMonoid α] {a : α} (ha : ¬IsUnit a) (u : αˣ) : multiplicity a (↑u : α) = (0 : ℕ) := by
-  apply _root_.multiplicity_of_unit_right <;> assumption
+  apply _root_.multiplicity_of_unit_right
 
 theorem CompatibilityTheory.FiniteMultiplicity.one_right.{u_1} {α : Type u_1} [Monoid α] {a : α} (ha : FiniteMultiplicity a (1 : α)) : multiplicity a (1 : α) = (0 : ℕ) := by
-  apply _root_.FiniteMultiplicity.one_right <;> assumption
+  apply _root_.FiniteMultiplicity.one_right
 
 theorem CompatibilityTheory.multiplicity_zero_eq_zero_of_ne_zero.{u_1} {α : Type u_1} [MonoidWithZero α] (a : α) (ha : a ≠ (0 : α)) : multiplicity (0 : α) a = (0 : ℕ) := by
-  apply _root_.multiplicity_zero_eq_zero_of_ne_zero <;> assumption
+  apply _root_.multiplicity_zero_eq_zero_of_ne_zero
 
 theorem CompatibilityTheory.lTensorHomEquivHomLTensor_toLinearMap.{u_2, u_3, u_5, u_6} (R : Type u_2) (M : Type u_3) (P : Type u_5) (Q : Type u_6) [CommSemiring R] [AddCommMonoid M] [AddCommMonoid P] [AddCommMonoid Q] [Module R M] [Module R P] [Module R Q] [Module.Projective R M] [Module.Finite R M] : (↑(lTensorHomEquivHomLTensor R M P Q) : TensorProduct R P (M →ₗ[R] Q) →ₗ[R] M →ₗ[R] TensorProduct R P Q) = TensorProduct.lTensorHomToHomLTensor (RingHom.id R) M P Q := by
-  apply _root_.lTensorHomEquivHomLTensor_toLinearMap <;> assumption
+  apply _root_.lTensorHomEquivHomLTensor_toLinearMap
 
 theorem CompatibilityTheory.homTensorHomEquiv_toLinearMap.{u_2, u_3, u_4, u_5, u_6} (R : Type u_2) (M : Type u_3) (N : Type u_4) (P : Type u_5) (Q : Type u_6) [CommSemiring R] [AddCommMonoid M] [AddCommMonoid N] [AddCommMonoid P] [AddCommMonoid Q] [Module R M] [Module R N] [Module R P] [Module R Q] [Module.Projective R M] [Module.Finite R M] [Module.Projective R N] [Module.Finite R N] : (↑(homTensorHomEquiv R M N P Q) : TensorProduct R (M →ₗ[R] P) (N →ₗ[R] Q) →ₗ[R] TensorProduct R M N →ₗ[R] TensorProduct R P Q) = TensorProduct.homTensorHomMap (RingHom.id R) M N P Q := by
-  apply _root_.homTensorHomEquiv_toLinearMap <;> assumption
+  apply _root_.homTensorHomEquiv_toLinearMap
 
 theorem CompatibilityTheory.rTensorHomEquivHomRTensor_toLinearMap.{u_2, u_3, u_5, u_6} (R : Type u_2) (M : Type u_3) (P : Type u_5) (Q : Type u_6) [CommSemiring R] [AddCommMonoid M] [AddCommMonoid P] [AddCommMonoid Q] [Module R M] [Module R P] [Module R Q] [Module.Projective R M] [Module.Finite R M] : (↑(rTensorHomEquivHomRTensor R M P Q) : TensorProduct R (M →ₗ[R] P) Q →ₗ[R] M →ₗ[R] TensorProduct R P Q) = TensorProduct.rTensorHomToHomRTensor (RingHom.id R) M P Q := by
-  apply _root_.rTensorHomEquivHomRTensor_toLinearMap <;> assumption
+  apply _root_.rTensorHomEquivHomRTensor_toLinearMap
 
 theorem CompatibilityTheory.CompleteSpace.mulOpposite.{u} {α : Type u} [uniformSpace : UniformSpace α] [CompleteSpace α] : CompleteSpace αᵐᵒᵖ := by
-  apply _root_.CompleteSpace.mulOpposite <;> assumption
+  apply _root_.CompleteSpace.mulOpposite
 
 theorem CompatibilityTheory.CompleteSpace.addOpposite.{u} {α : Type u} [uniformSpace : UniformSpace α] [CompleteSpace α] : CompleteSpace αᵃᵒᵖ := by
-  apply _root_.CompleteSpace.addOpposite <;> assumption
+  apply _root_.CompleteSpace.addOpposite
 
 theorem CompatibilityTheory.CategoryTheory.Functor.homologySequenceδ_naturality.{v_1, u_1, v_3, u_3} {C : Type u_1} {A : Type u_3} [CategoryTheory.Category.{v_1, u_1} C] [CategoryTheory.HasShift C ℤ] [CategoryTheory.Category.{v_3, u_3} A] (F : CategoryTheory.Functor C A) [CategoryTheory.Functor.ShiftSequence F ℤ] (T T' : CategoryTheory.Pretriangulated.Triangle C) (φ : T ⟶ T') (n₀ n₁ : ℤ) (h : n₀ + (1 : ℤ) = n₁) : CategoryTheory.CategoryStruct.comp (CategoryTheory.Functor.map (CategoryTheory.Functor.shift F n₀) (CategoryTheory.Pretriangulated.TriangleMorphism.hom₃ φ)) (CategoryTheory.Functor.homologySequenceδ F T' n₀ n₁ h) = CategoryTheory.CategoryStruct.comp (CategoryTheory.Functor.homologySequenceδ F T n₀ n₁ h) (CategoryTheory.Functor.map (CategoryTheory.Functor.shift F n₁) (CategoryTheory.Pretriangulated.TriangleMorphism.hom₁ φ)) := by
-  apply _root_.CategoryTheory.Functor.homologySequenceδ_naturality <;> assumption
+  apply _root_.CategoryTheory.Functor.homologySequenceδ_naturality
 
 theorem CompatibilityTheory.CategoryTheory.Functor.homologySequenceδ_naturality_assoc.{v_1, u_1, v_3, u_3} {C : Type u_1} {A : Type u_3} [CategoryTheory.Category.{v_1, u_1} C] [CategoryTheory.HasShift C ℤ] [CategoryTheory.Category.{v_3, u_3} A] (F : CategoryTheory.Functor C A) [CategoryTheory.Functor.ShiftSequence F ℤ] (T T' : CategoryTheory.Pretriangulated.Triangle C) (φ : T ⟶ T') (n₀ n₁ : ℤ) (h : n₀ + (1 : ℤ) = n₁) {Z : A} (h__ : CategoryTheory.Functor.obj (CategoryTheory.Functor.shift F n₁) (CategoryTheory.Pretriangulated.Triangle.obj₁ T') ⟶ Z) : CategoryTheory.CategoryStruct.comp (CategoryTheory.Functor.map (CategoryTheory.Functor.shift F n₀) (CategoryTheory.Pretriangulated.TriangleMorphism.hom₃ φ)) (CategoryTheory.CategoryStruct.comp (CategoryTheory.Functor.homologySequenceδ F T' n₀ n₁ h) h__) = CategoryTheory.CategoryStruct.comp (CategoryTheory.Functor.homologySequenceδ F T n₀ n₁ h) (CategoryTheory.CategoryStruct.comp (CategoryTheory.Functor.map (CategoryTheory.Functor.shift F n₁) (CategoryTheory.Pretriangulated.TriangleMorphism.hom₁ φ)) h__) := by
-  apply _root_.CategoryTheory.Functor.homologySequenceδ_naturality_assoc <;> assumption
+  apply _root_.CategoryTheory.Functor.homologySequenceδ_naturality_assoc
 
 theorem CompatibilityTheory.CategoryTheory.Functor.IsAccessible.exists_cardinal.{w, v₁, v₂, u₁, u₂} {C : Type u₁} {inst__ : CategoryTheory.Category.{v₁, u₁} C} {D : Type u₂} {inst_1_ : CategoryTheory.Category.{v₂, u₂} D} {F : CategoryTheory.Functor C D} [self : CategoryTheory.Functor.IsAccessible.{w, v₁, v₂, u₁, u₂} F] : ∃ (κ : Cardinal.{w}) (x : Fact (Cardinal.IsRegular κ)), CategoryTheory.Functor.IsCardinalAccessible F κ := by
-  apply _root_.CategoryTheory.Functor.IsAccessible.exists_cardinal <;> assumption
+  apply _root_.CategoryTheory.Functor.IsAccessible.exists_cardinal
 
 theorem CompatibilityTheory.LinearMap.index_comp.{u_1, u_2, u_3, u_4} {M : Type u_1} {N : Type u_2} [AddCommGroup M] [AddCommGroup N] {k : Type u_3} [DivisionRing k] [Module k M] [Module k N] {f : M →ₗ[k] N} {P : Type u_4} [AddCommGroup P] [Module k P] (g : N →ₗ[k] P) [FiniteDimensional k ↥(LinearMap.ker f)] [FiniteDimensional k ↥(LinearMap.ker g)] [FiniteDimensional k (N ⧸ LinearMap.range f)] [FiniteDimensional k (P ⧸ LinearMap.range g)] : LinearMap.index (g ∘ₗ f) = LinearMap.index g + LinearMap.index f := by
-  apply _root_.LinearMap.index_comp <;> assumption
+  apply _root_.LinearMap.index_comp
 
 theorem CompatibilityTheory.LinearGrowth.linearGrowthInf_monotone {u v : ℕ → EReal} (h : u ≤ v) : LinearGrowth.linearGrowthInf u ≤ LinearGrowth.linearGrowthInf v := by
-  apply _root_.LinearGrowth.linearGrowthInf_monotone <;> assumption
+  apply _root_.LinearGrowth.linearGrowthInf_monotone; assumption
 
 theorem CompatibilityTheory.LinearGrowth.linearGrowthSup_monotone {u v : ℕ → EReal} (h : u ≤ v) : LinearGrowth.linearGrowthSup u ≤ LinearGrowth.linearGrowthSup v := by
-  apply _root_.LinearGrowth.linearGrowthSup_monotone <;> assumption
+  apply _root_.LinearGrowth.linearGrowthSup_monotone; assumption
 
 theorem CompatibilityTheory.BoundedVariationOn.tendsto_eVariationOn_Icc_zero_right.{u_1, u_2} {α : Type u_1} [LinearOrder α] {E : Type u_2} [PseudoEMetricSpace E] [TopologicalSpace α] [OrderTopology α] {f : α → E} {s : Set α} (hf : BoundedVariationOn f s) (x : α) (h : ContinuousWithinAt f (s ∩ Set.Ici x) x) : Filter.Tendsto (fun (y : α) => eVariationOn f (s ∩ Set.Icc x y)) (nhdsWithin x s) (nhds (0 : ENNReal)) := by
   apply _root_.BoundedVariationOn.tendsto_eVariationOn_Icc_zero_right <;> assumption
@@ -904,7 +904,7 @@ theorem CompatibilityTheory.seminormFromConst_apply_of_isMul.{u_1} {R : Type u_1
   apply _root_.seminormFromConst_apply_of_isMul <;> assumption
 
 theorem CompatibilityTheory.seminormFromConst_def.{u_1} {R : Type u_1} [CommRing R] {c : R} {f : RingSeminorm R} (hf1 : (f : R → ℝ) (1 : R) ≤ (1 : ℝ)) (hc : (f : R → ℝ) c ≠ (0 : ℝ)) (hpm : IsPowMul (⇑f : R → ℝ)) (x : R) : (seminormFromConst hf1 hc hpm : R → ℝ) x = seminormFromConst' c f x := by
-  apply _root_.seminormFromConst_def <;> assumption
+  apply _root_.seminormFromConst_def
 
 theorem CompatibilityTheory.seminormFromConst_apply_c.{u_1} {R : Type u_1} [CommRing R] {c : R} {f : RingSeminorm R} (hf1 : (f : R → ℝ) (1 : R) ≤ (1 : ℝ)) (hc : (f : R → ℝ) c ≠ (0 : ℝ)) (hpm : IsPowMul (⇑f : R → ℝ)) : seminormFromConst' c f c = (f : R → ℝ) c := by
   apply _root_.seminormFromConst_apply_c <;> assumption
@@ -916,13 +916,13 @@ theorem CompatibilityTheory.tendsto_seminormFromConst_seq_atTop.{u_1} {R : Type 
   apply _root_.tendsto_seminormFromConst_seq_atTop <;> assumption
 
 theorem CompatibilityTheory.SimpleGraph.map_le_iff_le_comap.{u_1, u_2} {V : Type u_1} {W : Type u_2} (f : V ↪ W) (G : SimpleGraph V) (G' : SimpleGraph W) : SimpleGraph.map (⇑f : V → W) G ≤ G' ↔ G ≤ SimpleGraph.comap (⇑f : V → W) G' := by
-  apply _root_.SimpleGraph.map_le_iff_le_comap <;> assumption
+  apply _root_.SimpleGraph.map_le_iff_le_comap
 
 theorem CompatibilityTheory.SimpleGraph.det_lapMatrix_eq_zero.{u_1} {V : Type u_1} [Fintype V] (G : SimpleGraph V) [DecidableRel (SimpleGraph.Adj G)] [DecidableEq V] [h : Nonempty V] : Matrix.det (SimpleGraph.lapMatrix ℝ G) = (0 : ℝ) := by
-  apply _root_.SimpleGraph.det_lapMatrix_eq_zero <;> assumption
+  apply _root_.SimpleGraph.det_lapMatrix_eq_zero
 
 theorem CompatibilityTheory.SimpleGraph.lapMatrix_toLinearMap₂'_apply'_eq_zero_iff_forall_reachable.{u_1} {V : Type u_1} [Fintype V] (G : SimpleGraph V) [DecidableRel (SimpleGraph.Adj G)] [DecidableEq V] (x : V → ℝ) : (((Matrix.toLinearMap₂' ℝ : Matrix V V ℝ → (V → ℝ) →ₗ[ℝ] (V → ℝ) →ₗ[ℝ] ℝ) (SimpleGraph.lapMatrix ℝ G) : (V → ℝ) → (V → ℝ) →ₗ[ℝ] ℝ) x : (V → ℝ) → ℝ) x = (0 : ℝ) ↔ ∀ (i j : V), SimpleGraph.Reachable G i j → x i = x j := by
-  apply _root_.SimpleGraph.lapMatrix_toLinearMap₂'_apply'_eq_zero_iff_forall_reachable <;> assumption
+  apply _root_.SimpleGraph.lapMatrix_toLinearMap₂'_apply'_eq_zero_iff_forall_reachable
 
 theorem CompatibilityTheory.Affine.Simplex.dist_circumcenter_sq_eq_sq_sub_circumradius.{u_1, u_2} {V : Type u_1} {P : Type u_2} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [MetricSpace P] [NormedAddTorsor V P] {n : ℕ} {r : ℝ} (s : Affine.Simplex ℝ P n) {p₁ : P} (h₁ : ∀ (i : Fin (n + (1 : ℕ))), Dist.dist (Affine.Simplex.points s i) p₁ = r) (h₁' : (↑((Affine.Simplex.orthogonalProjectionSpan s : P → ↥(affineSpan ℝ (Set.range (Affine.Simplex.points s)))) p₁) : P) = Affine.Simplex.circumcenter s) (h : Affine.Simplex.points s (0 : Fin (n + (1 : ℕ))) ∈ affineSpan ℝ (Set.range (Affine.Simplex.points s))) : Dist.dist p₁ (Affine.Simplex.circumcenter s) * Dist.dist p₁ (Affine.Simplex.circumcenter s) = r * r - Affine.Simplex.circumradius s * Affine.Simplex.circumradius s := by
   apply _root_.Affine.Simplex.dist_circumcenter_sq_eq_sq_sub_circumradius <;> assumption
@@ -931,7 +931,7 @@ theorem CompatibilityTheory.MeasureTheory.summable_norm_of_tsum_eLpNorm_ne_top.{
   apply _root_.MeasureTheory.summable_norm_of_tsum_eLpNorm_ne_top <;> assumption
 
 theorem CompatibilityTheory.WellFounded.cutExpand.{u_1} {α : Type u_1} {r : α → α → Prop} (hr : WellFounded r) : WellFounded (Relation.CutExpand r) := by
-  apply _root_.WellFounded.cutExpand <;> assumption
+  apply _root_.WellFounded.cutExpand
 
 protected theorem CompatibilityTheory.MeasureTheory.UnifTight.sub.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2} {ι : Type u_3} {m : MeasurableSpace α} {μ : MeasureTheory.Measure α} [NormedAddCommGroup β] {f g : ι → α → β} {p : ENNReal} (hf : MeasureTheory.UnifTight f p μ) (hg : MeasureTheory.UnifTight g p μ) (hf_meas : ∀ (i : ι), MeasureTheory.AEStronglyMeasurable (f i) μ) (hg_meas : ∀ (i : ι), MeasureTheory.AEStronglyMeasurable (g i) μ) : MeasureTheory.UnifTight (f - g) p μ := by
   apply _root_.MeasureTheory.UnifTight.sub <;> assumption
@@ -940,61 +940,61 @@ protected theorem CompatibilityTheory.MeasureTheory.UnifTight.add.{u_1, u_2, u_3
   apply _root_.MeasureTheory.UnifTight.add <;> assumption
 
 theorem CompatibilityTheory.MeasureTheory.AEStronglyMeasurable.comp_snd_map_prod_id.{u_1, u_2} {Ω : Type u_1} {F : Type u_2} {m mΩ : MeasurableSpace Ω} {μ : MeasureTheory.Measure Ω} {f : Ω → F} [TopologicalSpace F] (hf : MeasureTheory.AEStronglyMeasurable f μ) : MeasureTheory.AEStronglyMeasurable (fun (x : Ω × Ω) => f (Prod.snd x)) (MeasureTheory.Measure.map Function.diag μ) := by
-  intros; apply _root_.MeasureTheory.AEStronglyMeasurable.comp_snd_map_prod_id <;> (first | assumption | infer_instance | simp_all)
+  apply _root_.MeasureTheory.AEStronglyMeasurable.comp_snd_map_prod_id <;> (first | assumption | infer_instance | simp_all)
 
 theorem CompatibilityTheory.MeasureTheory.Integrable.comp_snd_map_prod_id.{u_1, u_2} {Ω : Type u_1} {F : Type u_2} {m mΩ : MeasurableSpace Ω} {μ : MeasureTheory.Measure Ω} {f : Ω → F} [NormedAddCommGroup F] (hf : MeasureTheory.Integrable f μ) : MeasureTheory.Integrable (fun (x : Ω × Ω) => f (Prod.snd x)) (MeasureTheory.Measure.map Function.diag μ) := by
-  intros; apply _root_.MeasureTheory.Integrable.comp_snd_map_prod_id <;> (first | assumption | infer_instance | simp_all)
+  apply _root_.MeasureTheory.Integrable.comp_snd_map_prod_id <;> (first | assumption | infer_instance | simp_all)
 
 theorem CompatibilityTheory.Float.Model.UnpackedFloat.unpack_eq_notANumber_iff_of_valid {spec : Float.Model.Format} {b : BitVec (Float.Model.Format.numBits spec)} (hvalid : Float.Model.Format.Valid spec b) (hspec : (2 : ℕ) ≤ Float.Model.Format.exponentBits spec := by decide) : Float.Model.UnpackedFloat.unpack spec b = Float.Model.UnpackedFloat.notANumber ↔ b = Float.Model.UnpackedFloat.packedNaN spec := by
-  apply _root_.Float.Model.UnpackedFloat.unpack_eq_notANumber_iff_of_valid <;> assumption
+  apply _root_.Float.Model.UnpackedFloat.unpack_eq_notANumber_iff_of_valid; assumption
 
 theorem CompatibilityTheory.Float.Model.UnpackedFloat.unpack_eq_zero_iff_of_valid {spec : Float.Model.Format} {sign : Float.Model.UnpackedFloat.Sign} {b : BitVec (Float.Model.Format.numBits spec)} (hvalid : Float.Model.Format.Valid spec b) (hspec : (2 : ℕ) ≤ Float.Model.Format.exponentBits spec := by decide) : Float.Model.UnpackedFloat.unpack spec b = Float.Model.UnpackedFloat.zero sign ↔ b = Float.Model.UnpackedFloat.packedZero spec sign := by
-  apply _root_.Float.Model.UnpackedFloat.unpack_eq_zero_iff_of_valid <;> assumption
+  apply _root_.Float.Model.UnpackedFloat.unpack_eq_zero_iff_of_valid; assumption
 
 theorem CompatibilityTheory.Float.Model.UnpackedFloat.pack_unpack {spec : Float.Model.Format} (b : BitVec (Float.Model.Format.numBits spec)) (hspec : (2 : ℕ) ≤ Float.Model.Format.exponentBits spec := by decide) : Float.Model.UnpackedFloat.pack spec (Float.Model.UnpackedFloat.unpack spec b) = if Float.Model.UnpackedFloat.isNaNBits b = Bool.true then Float.Model.UnpackedFloat.packedNaN spec else b := by
-  apply _root_.Float.Model.UnpackedFloat.pack_unpack <;> assumption
+  apply _root_.Float.Model.UnpackedFloat.pack_unpack
 
 theorem CompatibilityTheory.Float.Model.UnpackedFloat.unpack_inj_of_valid {spec : Float.Model.Format} {b b' : BitVec (Float.Model.Format.numBits spec)} (hb : Float.Model.Format.Valid spec b) (hb' : Float.Model.Format.Valid spec b') (hspec : (2 : ℕ) ≤ Float.Model.Format.exponentBits spec := by decide) : Float.Model.UnpackedFloat.unpack spec b = Float.Model.UnpackedFloat.unpack spec b' ↔ b = b' := by
   apply _root_.Float.Model.UnpackedFloat.unpack_inj_of_valid <;> assumption
 
 theorem CompatibilityTheory.Float.Model.UnpackedFloat.isNaN_unpack_iff_of_valid {spec : Float.Model.Format} {b : BitVec (Float.Model.Format.numBits spec)} (hvalid : Float.Model.Format.Valid spec b) (hspec : (2 : ℕ) ≤ Float.Model.Format.exponentBits spec := by decide) : Float.Model.UnpackedFloat.isNaN (Float.Model.UnpackedFloat.unpack spec b) = Bool.true ↔ b = Float.Model.UnpackedFloat.packedNaN spec := by
-  apply _root_.Float.Model.UnpackedFloat.isNaN_unpack_iff_of_valid <;> assumption
+  apply _root_.Float.Model.UnpackedFloat.isNaN_unpack_iff_of_valid; assumption
 
 theorem CompatibilityTheory.Float.Model.UnpackedFloat.unpack_beq_unpack_iff {spec : Float.Model.Format} {b b' : BitVec (Float.Model.Format.numBits spec)} (hb : Float.Model.Format.Valid spec b) (hb' : Float.Model.Format.Valid spec b') (hspec : (2 : ℕ) ≤ Float.Model.Format.exponentBits spec := by decide) : Float.Model.UnpackedFloat.beq (Float.Model.UnpackedFloat.unpack spec b) (Float.Model.UnpackedFloat.unpack spec b') = Bool.true ↔ b ≠ Float.Model.UnpackedFloat.packedNaN spec ∧ b' ≠ Float.Model.UnpackedFloat.packedNaN spec ∧ (b = b' ∨ b = Float.Model.UnpackedFloat.packedZero spec Float.Model.UnpackedFloat.Sign.positive ∧ b' = Float.Model.UnpackedFloat.packedZero spec Float.Model.UnpackedFloat.Sign.negative ∨ b = Float.Model.UnpackedFloat.packedZero spec Float.Model.UnpackedFloat.Sign.negative ∧ b' = Float.Model.UnpackedFloat.packedZero spec Float.Model.UnpackedFloat.Sign.positive) := by
   apply _root_.Float.Model.UnpackedFloat.unpack_beq_unpack_iff <;> assumption
 
 theorem CompatibilityTheory.Float.Model.UnpackedFloat.pack_unpack_of_valid {spec : Float.Model.Format} {b : BitVec (Float.Model.Format.numBits spec)} (hvalid : Float.Model.Format.Valid spec b) (hspec : (2 : ℕ) ≤ Float.Model.Format.exponentBits spec := by decide) : Float.Model.UnpackedFloat.pack spec (Float.Model.UnpackedFloat.unpack spec b) = b := by
-  apply _root_.Float.Model.UnpackedFloat.pack_unpack_of_valid <;> assumption
+  apply _root_.Float.Model.UnpackedFloat.pack_unpack_of_valid; assumption
 
 theorem CompatibilityTheory.List.tfae_of_forall (b : Prop) (l : List Prop) (h : ∀ a ∈ l, a ↔ b) : List.TFAE l := by
   apply _root_.List.tfae_of_forall <;> assumption
 
 theorem CompatibilityTheory.mul_lt_iff_lt_one_left'.{u_1} {α : Type u_1} [MulOneClass α] [LT α] [MulLeftStrictMono α] [MulLeftReflectLT α] {a b : α} : a * b < a ↔ b < (1 : α) := by
-  apply _root_.mul_lt_iff_lt_one_left' <;> assumption
+  apply _root_.mul_lt_iff_lt_one_left'
 
 theorem CompatibilityTheory.Finset.prod_anti_set_of_le_one.{u_1, u_2} {ι : Type u_1} {R : Type u_2} [CommMonoidWithZero R] [Preorder R] [ZeroLEOneClass R] [PosMulMono R] {f : ι → R} (hf0 : ∀ (x : ι), (0 : R) ≤ f x) (hf : ∀ (x : ι), f x ≤ (1 : R)) : Antitone fun (s : Finset ι) => ∏ x ∈ s, f x := by
   apply _root_.Finset.prod_anti_set_of_le_one₀ <;> assumption
 
 theorem CompatibilityTheory.MvPolynomial.constantCoeff_eq.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] : (⇑MvPolynomial.constantCoeff : MvPolynomial σ R → R) = MvPolynomial.coeff (0 : σ →₀ ℕ) := by
-  intros; ext; apply _root_.MvPolynomial.constantCoeff_eq <;> assumption
+  ext; apply _root_.MvPolynomial.constantCoeff_eq
 
 theorem CompatibilityTheory.padicValNat.maxPowDiv_eq_multiplicity {p n : ℕ} (hp : p ≠ (1 : ℕ)) (hn : n ≠ (0 : ℕ)) : padicValNat p n = multiplicity p n := by
-  apply _root_.padicValNat.maxPowDiv_eq_multiplicity <;> assumption
+  apply _root_.padicValNat.maxPowDiv_eq_multiplicity
 
 theorem CompatibilityTheory.padicValNat_def' {p n : ℕ} (hp : p ≠ (1 : ℕ)) (hn : n ≠ (0 : ℕ)) : padicValNat p n = multiplicity p n := by
-  apply _root_.padicValNat_def' <;> assumption
+  apply _root_.padicValNat_def'
 
 theorem CompatibilityTheory.IsRightUniformGroup.completeSpace_of_weaklyLocallyCompactSpace.{u_3} {G : Type u_3} [Group G] [UniformSpace G] [IsRightUniformGroup G] [WeaklyLocallyCompactSpace G] : CompleteSpace G := by
-  apply _root_.IsRightUniformGroup.completeSpace_of_weaklyLocallyCompactSpace <;> assumption
+  apply _root_.IsRightUniformGroup.completeSpace_of_weaklyLocallyCompactSpace
 
 theorem CompatibilityTheory.exteriorPower.finrank_eq.{u_1, u_3} (R : Type u_1) {M : Type u_3} (n : ℕ) [CommRing R] [AddCommGroup M] [Module R M] [Nontrivial R] [Module.Free R M] [Module.Finite R M] : Module.finrank R ↥(⋀[R]^n M) = Nat.choose (Module.finrank R M) n := by
-  apply _root_.exteriorPower.finrank_eq <;> assumption
+  apply _root_.exteriorPower.finrank_eq
 
 theorem CompatibilityTheory.MeasureTheory.Lp.memLp_of_cauchy_tendsto.{u_1, u_3} {α : Type u_1} {m : MeasurableSpace α} {p : ENNReal} {μ : MeasureTheory.Measure α} {E : Type u_3} [NormedAddCommGroup E] (hp : (1 : ENNReal) ≤ p) {f : ℕ → α → E} (hf : ∀ (n : ℕ), MeasureTheory.MemLp (f n) p μ) (f_lim : α → E) (h_lim_meas : MeasureTheory.AEStronglyMeasurable f_lim μ) (h_tendsto : Filter.Tendsto (fun (n : ℕ) => MeasureTheory.eLpNorm (f n - f_lim) p μ) Filter.atTop (nhds (0 : ENNReal))) : MeasureTheory.MemLp f_lim p μ := by
   apply _root_.MeasureTheory.Lp.memLp_of_cauchy_tendsto <;> assumption
 
 theorem CompatibilityTheory.DFinsupp.Lex.wellFounded_of_finite.{u_1, u_2} {ι : Type u_1} {α : ι → Type u_2} (r : ι → ι → Prop) {s : (i : ι) → α i → α i → Prop} [IsStrictTotalOrder ι r] [Finite ι] [(i : ι) → Zero (α i)] (hs : ∀ (i : ι), WellFounded (s i)) : WellFounded (DFinsupp.Lex r s) := by
-  apply _root_.DFinsupp.Lex.wellFounded_of_finite <;> assumption
+  apply _root_.DFinsupp.Lex.wellFounded_of_finite
 
 theorem CompatibilityTheory.DFinsupp.Lex.wellFounded'.{u_1, u_2} {ι : Type u_1} {α : ι → Type u_2} [(i : ι) → Zero (α i)] {r : ι → ι → Prop} {s : (i : ι) → α i → α i → Prop} (hbot : ∀ ⦃i : ι⦄ ⦃a : α i⦄, ¬s i a (0 : α i)) (hs : ∀ (i : ι), WellFounded (s i)) [Std.Trichotomous r] (hr : WellFounded (Function.swap r)) : WellFounded (DFinsupp.Lex r s) := by
   apply _root_.DFinsupp.Lex.wellFounded' <;> assumption
@@ -1009,94 +1009,94 @@ theorem CompatibilityTheory.DFinsupp.Lex.acc.{u_1, u_2} {ι : Type u_1} {α : ι
   apply _root_.DFinsupp.Lex.acc <;> assumption
 
 protected theorem CompatibilityTheory.MeromorphicOn.logDeriv.{u_1, u_2} {𝕜 : Type u_1} {𝕜' : Type u_2} [NontriviallyNormedField 𝕜] [NontriviallyNormedField 𝕜'] [NormedAlgebra 𝕜 𝕜'] {U : Set 𝕜} [CompleteSpace 𝕜'] {f : 𝕜 → 𝕜'} {hf : MeromorphicOn f U} : MeromorphicOn (logDeriv f) U := by
-  apply _root_.MeromorphicOn.logDeriv <;> assumption
+  apply _root_.MeromorphicOn.logDeriv; assumption
 
 theorem CompatibilityTheory.CStarAlgebra.nnnorm_mem_spectrum_of_nonneg.{u_1} {A : Type u_1} [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A] [Nontrivial A] {a : A} (ha : (0 : A) ≤ a := by cfc_tac) : ‖a‖₊ ∈ spectrum NNReal a := by
-  apply _root_.CStarAlgebra.nnnorm_mem_spectrum_of_nonneg <;> assumption
+  apply _root_.CStarAlgebra.nnnorm_mem_spectrum_of_nonneg; assumption
 
 theorem CompatibilityTheory.Unitization.sqrt_inr.{u_1} {A : Type u_1} [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRing A] {a : A} : CFC.sqrt (↑a : Unitization ℂ A) = (↑(CFC.sqrt a) : Unitization ℂ A) := by
-  apply _root_.Unitization.sqrt_inr <;> assumption
+  apply _root_.Unitization.sqrt_inr
 
 theorem CompatibilityTheory.Unitization.inr_le_iff.{u_1} {A : Type u_1} [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRing A] (a b : A) (ha : IsSelfAdjoint a := by cfc_tac) (hb : IsSelfAdjoint b := by cfc_tac) : (↑a : Unitization ℂ A) ≤ (↑b : Unitization ℂ A) ↔ a ≤ b := by
-  apply _root_.Unitization.inr_le_iff <;> assumption
+  apply _root_.Unitization.inr_le_iff
 
 theorem CompatibilityTheory.CStarAlgebra.star_right_conjugate_le_norm_smul.{u_1} {A : Type u_1} [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRing A] {a b : A} (hb : IsSelfAdjoint b := by cfc_tac) : a * b * Star.star a ≤ ‖b‖ • (a * Star.star a) := by
-  apply _root_.CStarAlgebra.star_right_conjugate_le_norm_smul <;> assumption
+  apply _root_.CStarAlgebra.star_right_conjugate_le_norm_smul; assumption
 
 theorem CompatibilityTheory.CStarAlgebra.mul_star_le_algebraMap_norm_sq.{u_1} {A : Type u_1} [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A] {a : A} : a * Star.star a ≤ (Algebra.algebraMap ℝ A : ℝ → A) (‖a‖ ^ (2 : ℕ)) := by
-  apply _root_.CStarAlgebra.mul_star_le_algebraMap_norm_sq <;> assumption
+  apply _root_.CStarAlgebra.mul_star_le_algebraMap_norm_sq
 
 theorem CompatibilityTheory.CFC.exists_pos_algebraMap_le_iff.{u_1} {A : Type u_1} [TopologicalSpace A] [Ring A] [StarRing A] [PartialOrder A] [StarOrderedRing A] [Algebra ℝ A] [NonnegSpectrumClass ℝ A] [Nontrivial A] [ContinuousFunctionalCalculus ℝ A IsSelfAdjoint] {a : A} (ha : IsSelfAdjoint a := by cfc_tac) : (∃ r > (0 : ℝ), (Algebra.algebraMap ℝ A : ℝ → A) r ≤ a) ↔ ∀ x ∈ spectrum ℝ a, (0 : ℝ) < x := by
-  apply _root_.CFC.exists_pos_algebraMap_le_iff <;> assumption
+  apply _root_.CFC.exists_pos_algebraMap_le_iff; assumption
 
 theorem CompatibilityTheory.IsSelfAdjoint.le_algebraMap_norm_self.{u_1} {A : Type u_1} [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A] {a : A} (ha : IsSelfAdjoint a := by cfc_tac) : a ≤ (Algebra.algebraMap ℝ A : ℝ → A) ‖a‖ := by
-  apply _root_.IsSelfAdjoint.le_algebraMap_norm_self <;> assumption
+  apply _root_.IsSelfAdjoint.le_algebraMap_norm_self; assumption
 
 theorem CompatibilityTheory.IsSelfAdjoint.neg_algebraMap_norm_le_self.{u_1} {A : Type u_1} [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A] {a : A} (ha : IsSelfAdjoint a := by cfc_tac) : -(Algebra.algebraMap ℝ A : ℝ → A) ‖a‖ ≤ a := by
-  apply _root_.IsSelfAdjoint.neg_algebraMap_norm_le_self <;> assumption
+  apply _root_.IsSelfAdjoint.neg_algebraMap_norm_le_self; assumption
 
 theorem CompatibilityTheory.CStarAlgebra.norm_mem_spectrum_of_nonneg.{u_1} {A : Type u_1} [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A] [Nontrivial A] {a : A} (ha : (0 : A) ≤ a := by cfc_tac) : ‖a‖ ∈ spectrum ℝ a := by
-  apply _root_.CStarAlgebra.norm_mem_spectrum_of_nonneg <;> assumption
+  apply _root_.CStarAlgebra.norm_mem_spectrum_of_nonneg; assumption
 
 theorem CompatibilityTheory.CStarAlgebra.star_left_conjugate_le_norm_smul.{u_1} {A : Type u_1} [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRing A] {a b : A} (hb : IsSelfAdjoint b := by cfc_tac) : Star.star a * b * a ≤ ‖b‖ • (Star.star a * a) := by
-  apply _root_.CStarAlgebra.star_left_conjugate_le_norm_smul <;> assumption
+  apply _root_.CStarAlgebra.star_left_conjugate_le_norm_smul; assumption
 
 theorem CompatibilityTheory.le_iff_norm_sqrt_mul_sqrt_inv.{u_1} {A : Type u_1} [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A] {a : A} {b : Aˣ} (ha : (0 : A) ≤ a) (hb : (0 : A) ≤ (↑b : A)) : a ≤ (↑b : A) ↔ ‖CFC.sqrt a * CFC.sqrt (↑b⁻¹ : A)‖ ≤ (1 : ℝ) := by
   apply _root_.le_iff_norm_sqrt_mul_sqrt_inv <;> assumption
 
 theorem CompatibilityTheory.CStarAlgebra.pow_nonneg.{u_1} {A : Type u_1} [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A] {a : A} (ha : (0 : A) ≤ a := by cfc_tac) (n : ℕ) : (0 : A) ≤ a ^ n := by
-  apply _root_.CStarAlgebra.pow_nonneg <;> assumption
+  apply _root_.CStarAlgebra.pow_nonneg; assumption
 
 theorem CompatibilityTheory.IsSelfAdjoint.toReal_spectralRadius_eq_norm.{u_1} {A : Type u_1} [CStarAlgebra A] {a : A} (ha : IsSelfAdjoint a) : ENNReal.toReal (spectralRadius ℝ a) = ‖a‖ := by
-  apply _root_.IsSelfAdjoint.toReal_spectralRadius_eq_norm <;> assumption
+  apply _root_.IsSelfAdjoint.toReal_spectralRadius_eq_norm; assumption
 
 theorem CompatibilityTheory.CStarAlgebra.star_mul_le_algebraMap_norm_sq.{u_1} {A : Type u_1} [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A] {a : A} : Star.star a * a ≤ (Algebra.algebraMap ℝ A : ℝ → A) (‖a‖ ^ (2 : ℕ)) := by
-  apply _root_.CStarAlgebra.star_mul_le_algebraMap_norm_sq <;> assumption
+  apply _root_.CStarAlgebra.star_mul_le_algebraMap_norm_sq
 
 theorem CompatibilityTheory.CStarAlgebra.norm_or_neg_norm_mem_spectrum.{u_1} {A : Type u_1} [CStarAlgebra A] [Nontrivial A] {a : A} (ha : IsSelfAdjoint a := by cfc_tac) : ‖a‖ ∈ spectrum ℝ a ∨ -‖a‖ ∈ spectrum ℝ a := by
-  apply _root_.CStarAlgebra.norm_or_neg_norm_mem_spectrum <;> assumption
+  apply _root_.CStarAlgebra.norm_or_neg_norm_mem_spectrum; assumption
 
 theorem CompatibilityTheory.ContinuousLinearMap.le_def.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] (f g : E →L[𝕜] E) : f ≤ g ↔ ContinuousLinearMap.IsPositive (g - f) := by
-  apply _root_.ContinuousLinearMap.le_def <;> assumption
+  apply _root_.ContinuousLinearMap.le_def
 
 theorem CompatibilityTheory.LinearMap.nonneg_iff_isPositive.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] (f : E →ₗ[𝕜] E) : (0 : E →ₗ[𝕜] E) ≤ f ↔ LinearMap.IsPositive f := by
-  apply _root_.LinearMap.nonneg_iff_isPositive <;> assumption
+  apply _root_.LinearMap.nonneg_iff_isPositive
 
 theorem CompatibilityTheory.ContinuousLinearMap.coe_le_coe_iff.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] (f g : E →L[𝕜] E) : (↑f : E →ₗ[𝕜] E) ≤ (↑g : E →ₗ[𝕜] E) ↔ f ≤ g := by
-  apply _root_.ContinuousLinearMap.coe_le_coe_iff <;> assumption
+  apply _root_.ContinuousLinearMap.coe_le_coe_iff
 
 theorem CompatibilityTheory.LinearMap.le_def.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] (f g : E →ₗ[𝕜] E) : f ≤ g ↔ LinearMap.IsPositive (g - f) := by
-  apply _root_.LinearMap.le_def <;> assumption
+  apply _root_.LinearMap.le_def
 
 theorem CompatibilityTheory.SimpleGraph.mem_incidenceFinset.{u_1} {V : Type u_1} (G : SimpleGraph V) (v : V) [Fintype (↑(SimpleGraph.neighborSet G v) : Type u_1)] [DecidableEq V] (e : Sym2 V) : e ∈ SimpleGraph.incidenceFinset G v ↔ e ∈ SimpleGraph.incidenceSet G v := by
-  apply _root_.SimpleGraph.mem_incidenceFinset <;> assumption
+  apply _root_.SimpleGraph.mem_incidenceFinset
 
 theorem CompatibilityTheory.SimpleGraph.Walk.bypass_eq_self_of_length_le_length_bypass.{u} {V : Type u} {G : SimpleGraph V} {u v : V} [DecidableEq V] (p : SimpleGraph.Walk G u v) (h : SimpleGraph.Walk.length p ≤ SimpleGraph.Walk.length (SimpleGraph.Walk.bypass p)) : SimpleGraph.Walk.bypass p = p := by
-  intros; simp_all [_root_.SimpleGraph.Walk.bypass_eq_self_of_length_le_length_bypass]
+  simp_all
 
 theorem CompatibilityTheory.SimpleGraph.Walk.bypass_eq_self_of_length_le.{u} {V : Type u} {G : SimpleGraph V} {u v : V} [DecidableEq V] (p : SimpleGraph.Walk G u v) (h : SimpleGraph.Walk.length p ≤ SimpleGraph.Walk.length (SimpleGraph.Walk.bypass p)) : SimpleGraph.Walk.bypass p = p := by
-  intros; simp_all [_root_.SimpleGraph.Walk.bypass_eq_self_of_length_le]
+  simp_all
 
 theorem CompatibilityTheory.IsNoetherian.wellFoundedGT.{u_1, u_2} {R : Type u_1} {M : Type u_2} [Semiring R] [AddCommMonoid M] [Module R M] : IsNoetherian R M → WellFoundedGT (Submodule R M) := by
-  apply _root_.IsNoetherian.wellFoundedGT <;> assumption
+  apply _root_.IsNoetherian.wellFoundedGT
 
 theorem CompatibilityTheory.Nat.multiplicity_eq_factorization {n p : ℕ} (pp : Nat.Prime p) (hn : n ≠ (0 : ℕ)) : multiplicity p n = (Nat.factorization n : ℕ → ℕ) p := by
-  apply _root_.Nat.multiplicity_eq_factorization <;> assumption
+  apply _root_.Nat.multiplicity_eq_factorization; assumption
 
 theorem CompatibilityTheory.CategoryTheory.Limits.zero_app.{v, v', u, u'} {C : Type u} [CategoryTheory.Category.{v, u} C] (D : Type u') [CategoryTheory.Category.{v', u'} D] [CategoryTheory.Limits.HasZeroMorphisms D] (F G : CategoryTheory.Functor C D) (j : C) : CategoryTheory.NatTrans.app (0 : F ⟶ G) j = (0 : CategoryTheory.Functor.obj F j ⟶ CategoryTheory.Functor.obj G j) := by
-  apply _root_.CategoryTheory.Limits.zero_app <;> assumption
+  apply _root_.CategoryTheory.Limits.zero_app
 
 theorem CompatibilityTheory.IsScalarTower.continuousConstSMul.{u_6, u_7} {R : Type u_6} {A : Type u_7} [Monoid A] [SMul R A] [IsScalarTower R A A] [TopologicalSpace A] [SeparatelyContinuousMul A] : ContinuousConstSMul R A := by
-  apply _root_.IsScalarTower.continuousConstSMul' <;> assumption
+  apply _root_.IsScalarTower.continuousConstSMul'
 
 theorem CompatibilityTheory.VAddAssocClass.continuousConstVAdd.{u_6, u_7} {R : Type u_6} {A : Type u_7} [AddMonoid A] [VAdd R A] [VAddAssocClass R A A] [TopologicalSpace A] [SeparatelyContinuousAdd A] : ContinuousConstVAdd R A := by
-  apply _root_.VAddAssocClass.continuousConstVAdd' <;> assumption
+  apply _root_.VAddAssocClass.continuousConstVAdd'
 
 theorem CompatibilityTheory.ContinuousLinearMap.coprod_comp_prodComm.{u_1, u_2, u_3, u_4} {R : Type u_1} {M : Type u_2} {M₂ : Type u_3} {M₃ : Type u_4} [TopologicalSpace M] [TopologicalSpace M₂] [TopologicalSpace M₃] [Semiring R] [AddCommMonoid M] [Module R M] [AddCommMonoid M₂] [Module R M₂] [AddCommMonoid M₃] [Module R M₃] [ContinuousAdd M] (f : M₂ →L[R] M) (g : M₃ →L[R] M) : ContinuousLinearMap.coprod f g ∘SL (↑(ContinuousLinearEquiv.prodComm R M₃ M₂) : M₃ × M₂ →L[R] M₂ × M₃) = ContinuousLinearMap.coprod g f := by
-  apply _root_.ContinuousLinearMap.coprod_comp_prodComm <;> assumption
+  apply _root_.ContinuousLinearMap.coprod_comp_prodComm
 
 theorem CompatibilityTheory.SSet.yonedaEquiv_symm_app.{u_1} {S : SSet} (n : SimplexCategory) (x : CategoryTheory.Functor.obj S (Opposite.op n)) (α : CategoryTheory.Functor.obj (CategoryTheory.Functor.obj SSet.stdSimplex n) (Opposite.op n)) : (CategoryTheory.ConcreteCategory.hom (CategoryTheory.NatTrans.app ((Equiv.symm SSet.yonedaEquiv : CategoryTheory.Functor.obj S (Opposite.op n) → (CategoryTheory.Functor.obj SSet.stdSimplex n ⟶ S)) x) (Opposite.op n)) : (fun (X : Type u_1) => X) (CategoryTheory.Functor.obj (CategoryTheory.Functor.obj SSet.stdSimplex n) (Opposite.op n)) → (fun (X : Type u_1) => X) (CategoryTheory.Functor.obj S (Opposite.op n))) α = (CategoryTheory.ConcreteCategory.hom (CategoryTheory.Functor.map S (Quiver.Hom.op ((SSet.stdSimplex.objEquiv : CategoryTheory.Functor.obj (CategoryTheory.Functor.obj SSet.stdSimplex n) (Opposite.op n) → (Opposite.unop (Opposite.op n) ⟶ n)) α))) : (fun (X : Type u_1) => X) (CategoryTheory.Functor.obj S (Opposite.op n)) → (fun (X : Type u_1) => X) (CategoryTheory.Functor.obj S (Opposite.op (Opposite.unop (Opposite.op n))))) x := by
-  apply _root_.SSet.yonedaEquiv_symm_app <;> assumption
+  apply _root_.SSet.yonedaEquiv_symm_app
 
 theorem CompatibilityTheory.MeasureTheory.ae_bdd_liminf_atTop_of_eLpNorm_bdd.{u_1, u_4} {α : Type u_1} {E : Type u_4} {m0 : MeasurableSpace α} {μ : MeasureTheory.Measure α} [NormedAddCommGroup E] [MeasurableSpace E] [OpensMeasurableSpace E] {R : NNReal} {p : ENNReal} (hp : p ≠ (0 : ENNReal)) {f : ℕ → α → E} (hfmeas : ∀ (n : ℕ), Measurable (f n)) (hbdd : ∀ (n : ℕ), MeasureTheory.eLpNorm (f n) p μ ≤ (↑R : ENNReal)) : ∀ᵐ (x : α) ∂μ, Filter.liminf (fun (n : ℕ) => ‖f n x‖ₑ) Filter.atTop < ⊤ := by
   apply _root_.MeasureTheory.ae_bdd_liminf_atTop_of_eLpNorm_bdd <;> assumption
@@ -1114,31 +1114,31 @@ theorem CompatibilityTheory.MeasureTheory.MemLp.induction_dense.{u_1, u_4} {α :
   apply _root_.MeasureTheory.MemLp.induction_dense <;> assumption
 
 theorem CompatibilityTheory.Complex.isIntegral_rat_I : IsIntegral ℚ Complex.I := by
-  apply _root_.Complex.isIntegral_rat_I <;> assumption
+  apply _root_.Complex.isIntegral_rat_I
 
 theorem CompatibilityTheory.Complex.isIntegral_int_I : IsIntegral ℤ Complex.I := by
-  apply _root_.Complex.isIntegral_int_I <;> assumption
+  apply _root_.Complex.isIntegral_int_I
 
 theorem CompatibilityTheory.birkhoffSum_zero.{u_1, u_2} {α : Type u_1} {M : Type u_2} [AddCommMonoid M] (f : α → α) (g : α → M) (x : α) : birkhoffSum f g (0 : ℕ) x = (0 : M) := by
-  intros; rw [_root_.birkhoffSum_zero] <;> first | assumption | rfl
+  rw [_root_.birkhoffSum_zero]; first | assumption | rfl
 
 theorem CompatibilityTheory.birkhoffSum_sub.{u_1, u_2} {α : Type u_1} {G : Type u_2} [AddCommGroup G] (f : α → α) (g g' : α → G) (n : ℕ) (x : α) : birkhoffSum f (g - g') n x = birkhoffSum f g n x - birkhoffSum f g' n x := by
-  intros; rw [_root_.birkhoffSum_sub] <;> first | assumption | rfl
+  rw [_root_.birkhoffSum_sub]; first | assumption | rfl
 
 theorem CompatibilityTheory.birkhoffSum_neg.{u_1, u_2} {α : Type u_1} {G : Type u_2} [AddCommGroup G] (f : α → α) (g : α → G) (n : ℕ) (x : α) : birkhoffSum f (-g) n x = -birkhoffSum f g n x := by
-  intros; rw [_root_.birkhoffSum_neg] <;> first | assumption | rfl
+  rw [_root_.birkhoffSum_neg]; first | assumption | rfl
 
 theorem CompatibilityTheory.MulRingNorm.mulRingNormEquivAbsoluteValue_symm_apply.{u_2} {R : Type u_2} [Ring R] [Nontrivial R] (v : AbsoluteValue R ℝ) (x : R) : ((Equiv.symm MulRingNorm.mulRingNormEquivAbsoluteValue : AbsoluteValue R ℝ → MulRingNorm R) v : R → ℝ) x = (v : R → ℝ) x := by
-  intros; rw [_root_.MulRingNorm.mulRingNormEquivAbsoluteValue_symm_apply] <;> first | assumption | rfl
+  rw [_root_.MulRingNorm.mulRingNormEquivAbsoluteValue_symm_apply]; first | assumption | rfl
 
 theorem CompatibilityTheory.MulRingNorm.mulRingNormEquivAbsoluteValue_apply.{u_2} {R : Type u_2} [Ring R] [Nontrivial R] (N : MulRingNorm R) (x : R) : ((MulRingNorm.mulRingNormEquivAbsoluteValue : MulRingNorm R → AbsoluteValue R ℝ) N : R → ℝ) x = (N : R → ℝ) x := by
-  intros; rw [_root_.MulRingNorm.mulRingNormEquivAbsoluteValue_apply] <;> first | assumption | rfl
+  rw [_root_.MulRingNorm.mulRingNormEquivAbsoluteValue_apply]; first | assumption | rfl
 
 theorem CompatibilityTheory.CategoryTheory.Functor.isLeftDerivedFunctor_iff_of_iso.{v_1, v_3, v_5, u_1, u_2, u_3} {C : Type u_1} {D : Type u_3} {H : Type u_2} [CategoryTheory.Category.{v_1, u_1} C] [CategoryTheory.Category.{v_3, u_3} D] [CategoryTheory.Category.{v_5, u_2} H] (LF' LF : CategoryTheory.Functor D H) {F : CategoryTheory.Functor C H} {L : CategoryTheory.Functor C D} (α : CategoryTheory.Functor.comp L LF ⟶ F) (α' : CategoryTheory.Functor.comp L LF' ⟶ F) (W : CategoryTheory.MorphismProperty C) [CategoryTheory.Functor.IsLocalization L W] (e : LF ≅ LF') (comm : CategoryTheory.CategoryStruct.comp (CategoryTheory.Functor.whiskerLeft L (CategoryTheory.Iso.hom e)) α' = α) : CategoryTheory.Functor.IsLeftDerivedFunctor LF α W ↔ CategoryTheory.Functor.IsLeftDerivedFunctor LF' α' W := by
   apply _root_.CategoryTheory.Functor.isLeftDerivedFunctor_iff_of_iso <;> assumption
 
 theorem CompatibilityTheory.SimpleGraph.IsClique.card_le_cliqueNum.{u_3} {α : Type u_3} {G : SimpleGraph α} [Finite α] {t : Finset α} {tc : SimpleGraph.IsClique G (↑t : Set α)} : Finset.card t ≤ SimpleGraph.cliqueNum G := by
-  apply _root_.SimpleGraph.IsClique.card_le_cliqueNum <;> assumption
+  apply _root_.SimpleGraph.IsClique.card_le_cliqueNum; assumption
 
 protected theorem CompatibilityTheory.MeasureTheory.UnifIntegrable.sub.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2} {ι : Type u_3} {m : MeasurableSpace α} {μ : MeasureTheory.Measure α} [NormedAddCommGroup β] {f g : ι → α → β} {p : ENNReal} (hf : MeasureTheory.UnifIntegrable f p μ) (hg : MeasureTheory.UnifIntegrable g p μ) (hp : (1 : ENNReal) ≤ p) (hf_meas : ∀ (i : ι), MeasureTheory.AEStronglyMeasurable (f i) μ) (hg_meas : ∀ (i : ι), MeasureTheory.AEStronglyMeasurable (g i) μ) : MeasureTheory.UnifIntegrable (f - g) p μ := by
   apply _root_.MeasureTheory.UnifIntegrable.sub <;> assumption
@@ -1147,7 +1147,7 @@ protected theorem CompatibilityTheory.MeasureTheory.UnifIntegrable.add.{u_1, u_2
   apply _root_.MeasureTheory.UnifIntegrable.add <;> assumption
 
 theorem CompatibilityTheory.MeasureTheory.toReal_eLpNorm.{u_1, u_2} {α : Type u_1} {E : Type u_2} {m : MeasurableSpace α} {p : ENNReal} {μ : MeasureTheory.Measure α} [NormedAddCommGroup E] {f : α → E} (hf : MeasureTheory.AEStronglyMeasurable f μ) : ENNReal.toReal (MeasureTheory.eLpNorm f p μ) = MeasureTheory.lpNorm f p μ := by
-  apply _root_.MeasureTheory.toReal_eLpNorm <;> assumption
+  apply _root_.MeasureTheory.toReal_eLpNorm
 
 theorem CompatibilityTheory.MeasureTheory.pdf.IsUniform.measure_preimage.{u_1, u_2} {E : Type u_1} [MeasurableSpace E] {μ : MeasureTheory.Measure E} {Ω : Type u_2} {x__ : MeasurableSpace Ω} {ℙ : MeasureTheory.Measure Ω} {X : Ω → E} {s : Set E} (hns : (μ : Set E → ENNReal) s ≠ (0 : ENNReal)) (hnt : (μ : Set E → ENNReal) s ≠ ⊤) (hu : MeasureTheory.pdf.IsUniform X s ℙ μ) {A : Set E} (hA : MeasurableSet A) : (ℙ : Set Ω → ENNReal) (X ⁻¹' A) = (μ : Set E → ENNReal) (s ∩ A) / (μ : Set E → ENNReal) s := by
   apply _root_.MeasureTheory.pdf.IsUniform.measure_preimage <;> assumption
@@ -1162,40 +1162,40 @@ protected theorem CompatibilityTheory.Nat.div_lt_div_right {a b c : ℕ} (ha : a
   intros; apply _root_.Nat.div_lt_div_right <;> assumption
 
 theorem CompatibilityTheory.Relation.onFun_map_onFun_eq_onFun.{u_1, u_2} {α : Type u_1} {β : Type u_2} {r : β → β → Prop} (f : α → β) : Function.onFun (Relation.Map (Function.onFun r f) f f) f = Function.onFun r f := by
-  apply _root_.Relation.onFun_map_onFun_eq_onFun <;> assumption
+  apply _root_.Relation.onFun_map_onFun_eq_onFun
 
 theorem CompatibilityTheory.Relation.map_onFun_map_eq_map.{u_1, u_2} {α : Type u_1} {β : Type u_2} {r : α → α → Prop} (f : α → β) : Relation.Map (Function.onFun (Relation.Map r f f) f) f f = Relation.Map r f f := by
-  apply _root_.Relation.map_onFun_map_eq_map <;> assumption
+  apply _root_.Relation.map_onFun_map_eq_map
 
 theorem CompatibilityTheory.Relation.onFun_map_eq_of_injective.{u_1, u_2} {α : Type u_1} {β : Type u_2} {r : α → α → Prop} {f : α → β} (hinj : Function.Injective f) : Function.onFun (Relation.Map r f f) f = r := by
-  apply _root_.Relation.onFun_map_eq_of_injective <;> assumption
+  apply _root_.Relation.onFun_map_eq_of_injective; assumption
 
 theorem CompatibilityTheory.Relation.map_onFun_eq_of_surjective.{u_1, u_2} {α : Type u_1} {β : Type u_2} {r : β → β → Prop} {f : α → β} (hsurj : Function.Surjective f) : Relation.Map (Function.onFun r f) f f = r := by
-  apply _root_.Relation.map_onFun_eq_of_surjective <;> assumption
+  apply _root_.Relation.map_onFun_eq_of_surjective; assumption
 
 theorem CompatibilityTheory.Relation.onFun_map_onFun_iff_onFun.{u_1, u_2} {α : Type u_1} {β : Type u_2} {r : β → β → Prop} (f : α → β) (a₁ a₂ : α) : Relation.Map (Function.onFun r f) f f (f a₁) (f a₂) ↔ r (f a₁) (f a₂) := by
-  apply _root_.Relation.onFun_map_onFun_iff_onFun <;> assumption
+  apply _root_.Relation.onFun_map_onFun_iff_onFun
 
 theorem CompatibilityTheory.WellFounded.asymmetric₃.{u_1} {α : Sort u_1} {r : α → α → Prop} (h : WellFounded r) (a b c : α) : r a b → r b c → ¬r c a := by
-  apply _root_.WellFounded.asymmetric₃ <;> assumption
+  apply _root_.WellFounded.asymmetric₃
 
 theorem CompatibilityTheory.WellFounded.asymmetric.{u_1} {α : Sort u_1} {r : α → α → Prop} (h : WellFounded r) (a b : α) : r a b → ¬r b a := by
-  apply _root_.WellFounded.asymmetric <;> assumption
+  apply _root_.WellFounded.asymmetric
 
 theorem CompatibilityTheory.WellFounded.list_chain'.{u_1} {α : Type u_1} {r : α → α → Prop} (hwf : WellFounded r) : WellFounded (List.lex_chains r) := by
-  apply _root_.WellFounded.list_chain' <;> assumption
+  apply _root_.WellFounded.list_chain'
 
 theorem CompatibilityTheory.HomotopyCategory.Plus.instIsLocalizationPlusCompQuotientQuasiIsoOfQuasiIso.{v_1, u_1, v_2, u_2} {C : Type u_1} {H : Type u_2} [CategoryTheory.Category.{v_1, u_1} C] [CategoryTheory.Abelian C] [CategoryTheory.Category.{v_2, u_2} H] (L : CategoryTheory.Functor (HomotopyCategory.Plus C) H) [CategoryTheory.Functor.IsLocalization L (HomotopyCategory.Plus.quasiIso C)] : CategoryTheory.Functor.IsLocalization (CategoryTheory.Functor.comp (HomotopyCategory.Plus.quotient C) L) (CochainComplex.Plus.quasiIso C) := by
-  apply _root_.HomotopyCategory.Plus.instIsLocalizationPlusCompQuotientQuasiIsoOfQuasiIso <;> assumption
+  apply _root_.HomotopyCategory.Plus.instIsLocalizationPlusCompQuotientQuasiIsoOfQuasiIso
 
 theorem CompatibilityTheory.DirectSum.decompose_symm_bracket.{u_1, u_3, u_4} {ι : Type u_1} {R : Type u_3} {L : Type u_4} [DecidableEq ι] [AddCommMonoid ι] [CommRing R] [LieRing L] [LieAlgebra R L] (ℒ : ι → Submodule R L) [GradedLieAlgebra ℒ] (x y : DirectSum ι fun (i : ι) => ↥(ℒ i)) : (Equiv.symm (DirectSum.decompose ℒ) : (DirectSum ι fun (i : ι) => ↥(ℒ i)) → L) ⁅x, y⁆ = ⁅(Equiv.symm (DirectSum.decompose ℒ) : (DirectSum ι fun (i : ι) => ↥(ℒ i)) → L) x, (Equiv.symm (DirectSum.decompose ℒ) : (DirectSum ι fun (i : ι) => ↥(ℒ i)) → L) y⁆ := by
-  apply _root_.DirectSum.decompose_symm_bracket <;> assumption
+  apply _root_.DirectSum.decompose_symm_bracket
 
 theorem CompatibilityTheory.DirectSum.bracket_apply_apply.{u_1, u_3, u_4} {ι : Type u_1} {R : Type u_3} {L : Type u_4} [DecidableEq ι] [AddCommMonoid ι] [CommRing R] [LieRing L] [LieAlgebra R L] (ℒ : ι → Submodule R L) [GradedLieAlgebra ℒ] (x y : DirectSum ι fun (i : ι) => ↥(ℒ i)) : ⁅x, y⁆ = (DirectSum.decomposeLinearEquiv ℒ : L → DirectSum ι fun (i : ι) => ↥(ℒ i)) ⁅(LinearEquiv.symm (DirectSum.decomposeLinearEquiv ℒ) : (DirectSum ι fun (i : ι) => ↥(ℒ i)) → L) x, (LinearEquiv.symm (DirectSum.decomposeLinearEquiv ℒ) : (DirectSum ι fun (i : ι) => ↥(ℒ i)) → L) y⁆ := by
-  apply _root_.DirectSum.bracket_apply_apply <;> assumption
+  apply _root_.DirectSum.bracket_apply_apply
 
 theorem CompatibilityTheory.DirectSum.decompose_bracket.{u_1, u_3, u_4} {ι : Type u_1} {R : Type u_3} {L : Type u_4} [DecidableEq ι] [AddCommMonoid ι] [CommRing R] [LieRing L] [LieAlgebra R L] (ℒ : ι → Submodule R L) [GradedLieAlgebra ℒ] (x y : L) : (DirectSum.decompose ℒ : L → DirectSum ι fun (i : ι) => ↥(ℒ i)) ⁅x, y⁆ = ⁅(DirectSum.decompose ℒ : L → DirectSum ι fun (i : ι) => ↥(ℒ i)) x, (DirectSum.decompose ℒ : L → DirectSum ι fun (i : ι) => ↥(ℒ i)) y⁆ := by
-  apply _root_.DirectSum.decompose_bracket <;> assumption
+  apply _root_.DirectSum.decompose_bracket
 
 theorem CompatibilityTheory.MeasureTheory.pow_mul_meas_ge_le_eLpNorm.{u_1, u_3} {α : Type u_1} {ε' : Type u_3} {m0 : MeasurableSpace α} [TopologicalSpace ε'] [ContinuousENorm ε'] {p : ENNReal} (μ : MeasureTheory.Measure α) (hp_ne_zero : p ≠ (0 : ENNReal)) (hp_ne_top : p ≠ ⊤) {f : α → ε'} (hf : MeasureTheory.AEStronglyMeasurable f μ) (ε : ENNReal) : (ε * (μ : Set α → ENNReal) {x : α | ε ≤ ‖f x‖ₑ ^ ENNReal.toReal p}) ^ ((1 : ℝ) / ENNReal.toReal p) ≤ MeasureTheory.eLpNorm f p μ := by
   apply _root_.MeasureTheory.pow_mul_meas_ge_le_eLpNorm <;> assumption
@@ -1210,7 +1210,7 @@ theorem CompatibilityTheory.MeasureTheory.meas_ge_le_mul_pow_eLpNorm_enorm.{u_1,
   apply _root_.MeasureTheory.meas_ge_le_mul_pow_eLpNorm_enorm <;> assumption
 
 theorem CompatibilityTheory.MeasureTheory.eLpNorm_sub_le'.{u_1, u_2} {α : Type u_1} {E : Type u_2} {m : MeasurableSpace α} [NormedAddCommGroup E] {μ : MeasureTheory.Measure α} {f g : α → E} (hf : MeasureTheory.AEStronglyMeasurable f μ) (hg : MeasureTheory.AEStronglyMeasurable g μ) (p : ENNReal) : MeasureTheory.eLpNorm (f - g) p μ ≤ ENNReal.LpAddConst p * (MeasureTheory.eLpNorm f p μ + MeasureTheory.eLpNorm g p μ) := by
-  apply _root_.MeasureTheory.eLpNorm_sub_le' <;> assumption
+  apply _root_.MeasureTheory.eLpNorm_sub_le'
 
 theorem CompatibilityTheory.MeasureTheory.tendsto_integral_of_L1'.{u_1, u_5, u_6} {α : Type u_1} {G : Type u_5} [NormedAddCommGroup G] [NormedSpace ℝ G] {m : MeasurableSpace α} {μ : MeasureTheory.Measure α} {ι : Type u_6} (f : α → G) (hfi : MeasureTheory.AEStronglyMeasurable f μ) {F : ι → α → G} {l : Filter ι} (hFi : ∀ᶠ (i : ι) in l, MeasureTheory.Integrable (F i) μ) (hF : Filter.Tendsto (fun (i : ι) => MeasureTheory.eLpNorm (F i - f) (1 : ENNReal) μ) l (nhds (0 : ENNReal))) : Filter.Tendsto (fun (i : ι) => ∫ (x : α), F i x ∂μ) l (nhds (∫ (x : α), f x ∂μ)) := by
   apply _root_.MeasureTheory.tendsto_integral_of_L1' <;> assumption
@@ -1219,115 +1219,115 @@ theorem CompatibilityTheory.MeasureTheory.tendsto_setIntegral_of_L1'.{u_1, u_5, 
   apply _root_.MeasureTheory.tendsto_setIntegral_of_L1' <;> assumption
 
 theorem CompatibilityTheory.IsNonarchimedean.apply_intCast_le_one_of_isNonarchimedean.{u_1, u_2, u_3} {R : Type u_1} [Semiring R] [LinearOrder R] [IsStrictOrderedRing R] {F : Type u_2} {α : Type u_3} [AddGroupWithOne α] [FunLike F α R] [AddGroupSeminormClass F α R] [OneHomClass F α R] {f : F} (hna : IsNonarchimedean (⇑f : α → R)) {n : ℤ} : (f : α → R) (↑n : α) ≤ (1 : R) := by
-  intros; apply _root_.IsNonarchimedean.apply_intCast_le_one_of_isNonarchimedean <;> (first | assumption | infer_instance | simp_all)
+  apply _root_.IsNonarchimedean.apply_intCast_le_one_of_isNonarchimedean <;> (first | assumption | infer_instance | simp_all)
 
 theorem CompatibilityTheory.IsNonarchimedean.finset_powerset_image_add.{u_1, u_2, u_3, u_4} {R : Type u_1} [Semiring R] [LinearOrder R] [IsStrictOrderedRing R] {F : Type u_2} {α : Type u_3} {β : Type u_4} [CommRing α] [FunLike F α R] [AddGroupSeminormClass F α R] {f : F} (hf_na : IsNonarchimedean (⇑f : α → R)) (s : Finset β) (b : β → α) (m : ℕ) : ∃ (u : ↥(Finset.powersetCard (Finset.card s - m) s)), (f : α → R) (∑ t ∈ Finset.powersetCard (Finset.card s - m) s, ∏ i ∈ t, -b i) ≤ (f : α → R) (∏ i ∈ (↑u : Finset β), -b i) := by
-  apply _root_.IsNonarchimedean.finset_powerset_image_add <;> assumption
+  apply _root_.IsNonarchimedean.finset_powerset_image_add; assumption
 
 theorem CompatibilityTheory.IsNonarchimedean.add_eq_max_of_ne.{u_1, u_2, u_3} {R : Type u_1} [Semiring R] [LinearOrder R] {F : Type u_2} {α : Type u_3} [AddGroup α] [FunLike F α R] [AddGroupSeminormClass F α R] {f : F} (hna : IsNonarchimedean (⇑f : α → R)) {x y : α} (hne : (f : α → R) x ≠ (f : α → R) y) : (f : α → R) (x + y) = Max.max ((f : α → R) x) ((f : α → R) y) := by
-  intros; apply _root_.IsNonarchimedean.add_eq_max_of_ne <;> (first | assumption | infer_instance | simp_all)
+  apply _root_.IsNonarchimedean.add_eq_max_of_ne <;> (first | assumption | infer_instance | simp_all)
 
 theorem CompatibilityTheory.IsNonarchimedean.finset_image_add.{u_1, u_2, u_3} {R : Type u_1} [Semiring R] [LinearOrder R] {α : Type u_2} {β : Type u_3} [AddCommMonoid α] [Nonempty β] {f : α → R} (f_zero : f (0 : α) = (0 : R)) (f_nonneg : ∀ (x : α), (0 : R) ≤ f x) (hna : IsNonarchimedean f) (g : β → α) (t : Finset β) : ∃ (i : β), (Finset.Nonempty t → i ∈ t) ∧ f (Finset.sum t g) ≤ f (g i) := by
-  intros; apply _root_.IsNonarchimedean.finset_image_add <;> (first | assumption | infer_instance | simp_all)
+  apply _root_.IsNonarchimedean.finset_image_add <;> (first | assumption | infer_instance | simp_all)
 
 theorem CompatibilityTheory.IsNonarchimedean.nsmul_le.{u_1, u_2, u_3} {R : Type u_1} [Semiring R] [LinearOrder R] {F : Type u_2} {α : Type u_3} [AddMonoid α] [FunLike F α R] [ZeroHomClass F α R] [NonnegHomClass F α R] {f : F} (hna : IsNonarchimedean (⇑f : α → R)) {n : ℕ} {a : α} : (f : α → R) (n • a) ≤ (f : α → R) a := by
-  intros; apply _root_.IsNonarchimedean.nsmul_le <;> (first | assumption | infer_instance | simp_all)
+  apply _root_.IsNonarchimedean.nsmul_le <;> (first | assumption | infer_instance | simp_all)
 
 theorem CompatibilityTheory.IsNonarchimedean.nmul_le.{u_1, u_2, u_3} {R : Type u_1} [Semiring R] [LinearOrder R] {F : Type u_2} {α : Type u_3} [NonAssocSemiring α] [FunLike F α R] [ZeroHomClass F α R] [NonnegHomClass F α R] {f : F} (hna : IsNonarchimedean (⇑f : α → R)) {n : ℕ} {a : α} : (f : α → R) ((↑n : α) * a) ≤ (f : α → R) a := by
-  intros; apply _root_.IsNonarchimedean.nmul_le <;> (first | assumption | infer_instance | simp_all)
+  apply _root_.IsNonarchimedean.nmul_le <;> (first | assumption | infer_instance | simp_all)
 
 theorem CompatibilityTheory.IsNonarchimedean.multiset_image_add.{u_1, u_2, u_3, u_4} {R : Type u_1} [Semiring R] [LinearOrder R] {F : Type u_2} {α : Type u_3} {β : Type u_4} [AddCommMonoid α] [FunLike F α R] [ZeroHomClass F α R] [NonnegHomClass F α R] [Nonempty β] {f : F} (hna : IsNonarchimedean (⇑f : α → R)) (g : β → α) (s : Multiset β) : ∃ (b : β), (s ≠ (0 : Multiset β) → b ∈ s) ∧ (f : α → R) (Multiset.sum (Multiset.map g s)) ≤ (f : α → R) (g b) := by
-  intros; apply _root_.IsNonarchimedean.multiset_image_add <;> (first | assumption | infer_instance | simp_all)
+  apply _root_.IsNonarchimedean.multiset_image_add <;> (first | assumption | infer_instance | simp_all)
 
 theorem CompatibilityTheory.padicValRat.of_int_multiplicity {p : ℕ} {z : ℤ} (hp : p ≠ (1 : ℕ)) (hz : z ≠ (0 : ℤ)) : padicValRat p (↑z : ℚ) = (↑(multiplicity (↑p : ℤ) z) : ℤ) := by
-  apply _root_.padicValRat.of_int_multiplicity <;> assumption
+  apply _root_.padicValRat.of_int_multiplicity
 
 theorem CompatibilityTheory.padicValRat.multiplicity_sub_multiplicity {p : ℕ} {q : ℚ} (hp : p ≠ (1 : ℕ)) (hq : q ≠ (0 : ℚ)) : padicValRat p q = (↑(multiplicity (↑p : ℤ) (Rat.num q)) : ℤ) - (↑(multiplicity p (Rat.den q)) : ℤ) := by
-  apply _root_.padicValRat.multiplicity_sub_multiplicity <;> assumption
+  apply _root_.padicValRat.multiplicity_sub_multiplicity
 
 theorem CompatibilityTheory.padicValInt.of_ne_one_ne_zero {p : ℕ} {z : ℤ} (hp : p ≠ (1 : ℕ)) (hz : z ≠ (0 : ℤ)) : padicValInt p z = multiplicity (↑p : ℤ) z := by
-  apply _root_.padicValInt.of_ne_one_ne_zero <;> assumption
+  apply _root_.padicValInt.of_ne_one_ne_zero
 
 theorem CompatibilityTheory.AlgebraicTopology.DoldKan.natTransPInfty_f_app.{v_1, u_1} (C : Type u_1) [CategoryTheory.Category.{v_1, u_1} C] [CategoryTheory.Preadditive C] (n : ℕ) (X : CategoryTheory.SimplicialObject C) : CategoryTheory.NatTrans.app (AlgebraicTopology.DoldKan.natTransPInfty_f C n) X = HomologicalComplex.Hom.f AlgebraicTopology.DoldKan.PInfty n := by
-  apply _root_.AlgebraicTopology.DoldKan.natTransPInfty_f_app <;> assumption
+  apply _root_.AlgebraicTopology.DoldKan.natTransPInfty_f_app
 
 theorem CompatibilityTheory.birkhoffAverage_zero.{u_1, u_2, u_3} (R : Type u_1) {α : Type u_2} {M : Type u_3} [DivisionSemiring R] [AddCommMonoid M] [Module R M] (f : α → α) (g : α → M) (x : α) : birkhoffAverage R f g (0 : ℕ) x = (0 : M) := by
-  intros; rw [_root_.birkhoffAverage_zero] <;> first | assumption | rfl
+  rw [_root_.birkhoffAverage_zero]; first | assumption | rfl
 
 theorem CompatibilityTheory.Valued.integer.finite_quotient_maximalIdeal_pow_of_finite_residueField.{u_1, u_2} {K : Type u_1} {Γ₀ : Type u_2} [Field K] [LinearOrderedCommGroupWithZero Γ₀] [Valued K Γ₀] [IsDiscreteValuationRing ↥(Valued.integer K)] (h : Finite (Valued.ResidueField K)) (n : ℕ) : Finite (↥(Valued.integer K) ⧸ Valued.maximalIdeal K ^ n) := by
-  apply _root_.Valued.integer.finite_quotient_maximalIdeal_pow_of_finite_residueField <;> assumption
+  apply _root_.Valued.integer.finite_quotient_maximalIdeal_pow_of_finite_residueField
 
 theorem CompatibilityTheory.MvPolynomial.aeval_eq_zero.{u, w, u_1} {R : Type u} {S₂ : Type w} {σ : Type u_1} [CommSemiring R] [CommSemiring S₂] [Algebra R S₂] (f : σ → S₂) (φ : MvPolynomial σ R) (h : ∀ (d : σ →₀ ℕ), MvPolynomial.coeff d φ ≠ (0 : R) → ∃ i ∈ Finsupp.support d, f i = (0 : S₂)) : (MvPolynomial.aeval f : MvPolynomial σ R → S₂) φ = (0 : S₂) := by
-  apply _root_.MvPolynomial.aeval_eq_zero <;> assumption
+  apply _root_.MvPolynomial.aeval_eq_zero; assumption
 
 @[simp 1100] theorem CompatibilityTheory.MvPolynomial.coeff_add_single_C.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] {n : ℕ} [NeZero n] {m : σ →₀ ℕ} (a : R) (i : σ) : MvPolynomial.coeff (m + fun₀ | i => n) ((MvPolynomial.C : R → MvPolynomial σ R) a) = (0 : R) := by
-  apply _root_.MvPolynomial.coeff_add_single_C <;> assumption
+  apply _root_.MvPolynomial.coeff_add_single_C
 
 theorem CompatibilityTheory.MvPolynomial.coeff_C_of_ne_zero.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] {m : σ →₀ ℕ} (h : m ≠ (0 : σ →₀ ℕ)) (a : R) : MvPolynomial.coeff m ((MvPolynomial.C : R → MvPolynomial σ R) a) = (0 : R) := by
-  apply _root_.MvPolynomial.coeff_C_of_ne_zero <;> assumption
+  apply _root_.MvPolynomial.coeff_C_of_ne_zero; assumption
 
 @[simp 1100] theorem CompatibilityTheory.MvPolynomial.coeff_expand_smul.{u_1, u_3} {σ : Type u_1} {R : Type u_3} [CommSemiring R] (p : ℕ) (hp : p ≠ (0 : ℕ)) (φ : MvPolynomial σ R) (m : σ →₀ ℕ) : MvPolynomial.coeff (p • m) ((MvPolynomial.expand p : MvPolynomial σ R → MvPolynomial σ R) φ) = MvPolynomial.coeff m φ := by
-  apply _root_.MvPolynomial.coeff_expand_smul <;> assumption
+  apply _root_.MvPolynomial.coeff_expand_smul; assumption
 
 theorem CompatibilityTheory.MvPolynomial.coeff_linearCombination_X_pow_of_fintype.{u_1, u_2} {R : Type u_1} {σ : Type u_2} [CommSemiring R] [Fintype σ] (a : σ → R) (s : σ →₀ ℕ) (n : ℕ) : MvPolynomial.coeff s ((∑ i : σ, a i • MvPolynomial.X i) ^ n) = if (Finsupp.sum s fun (x : σ) (m : ℕ) => m) = n then (↑(Finsupp.multinomial s) : R) * Finsupp.prod s fun (r : σ) (m : ℕ) => a r ^ m else (0 : R) := by
-  apply _root_.MvPolynomial.coeff_linearCombination_X_pow_of_fintype <;> assumption
+  apply _root_.MvPolynomial.coeff_linearCombination_X_pow_of_fintype
 
 @[simp 1100] theorem CompatibilityTheory.MvPolynomial.coeff_modMonomial_of_not_le.{u_1, u_2} {σ : Type u_1} {R : Type u_2} [CommSemiring R] {s' s : σ →₀ ℕ} (x : MvPolynomial σ R) (h : ¬s ≤ s') : MvPolynomial.coeff s' (MvPolynomial.modMonomial x s) = MvPolynomial.coeff s' x := by
-  apply _root_.MvPolynomial.coeff_modMonomial_of_not_le <;> assumption
+  apply _root_.MvPolynomial.coeff_modMonomial_of_not_le; assumption
 
 @[simp 1100] theorem CompatibilityTheory.MvPolynomial.coeff_mul_monomial.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (m s : σ →₀ ℕ) (r : R) (p : MvPolynomial σ R) : MvPolynomial.coeff (m + s) (p * (MvPolynomial.monomial s : R → MvPolynomial σ R) r) = MvPolynomial.coeff m p * r := by
-  apply _root_.MvPolynomial.coeff_mul_monomial <;> assumption
+  apply _root_.MvPolynomial.coeff_mul_monomial
 
 theorem CompatibilityTheory.MvPolynomial.coeff_one.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] [DecidableEq σ] (m : σ →₀ ℕ) : MvPolynomial.coeff m (1 : MvPolynomial σ R) = if (0 : σ →₀ ℕ) = m then (1 : R) else (0 : R) := by
-  apply _root_.MvPolynomial.coeff_one <;> assumption
+  apply _root_.MvPolynomial.coeff_one
 
 @[simp 1100] theorem CompatibilityTheory.MvPolynomial.coeff_rename_mapDomain.{u_1, u_2, u_4} {σ : Type u_1} {τ : Type u_2} {R : Type u_4} [CommSemiring R] (f : σ → τ) (hf : Function.Injective f) (φ : MvPolynomial σ R) (d : σ →₀ ℕ) : MvPolynomial.coeff (Finsupp.mapDomain f d) ((MvPolynomial.rename f : MvPolynomial σ R → MvPolynomial τ R) φ) = MvPolynomial.coeff d φ := by
-  apply _root_.MvPolynomial.coeff_rename_mapDomain <;> assumption
+  apply _root_.MvPolynomial.coeff_rename_mapDomain; assumption
 
 theorem CompatibilityTheory.MvPolynomial.coeff_single_X_pow.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] [DecidableEq σ] (s s' : σ) (n n' : ℕ) : MvPolynomial.coeff (fun₀ | s' => n') (MvPolynomial.X s ^ n) = if s = s' ∧ n = n' ∨ n = (0 : ℕ) ∧ n' = (0 : ℕ) then (1 : R) else (0 : R) := by
-  apply _root_.MvPolynomial.coeff_single_X_pow <;> assumption
+  apply _root_.MvPolynomial.coeff_single_X_pow
 
 theorem CompatibilityTheory.MvPolynomial.coeff_sumSMulX.{u_1, u_2} {n : Type u_1} {R : Type u_2} [CommRing R] (c : n →₀ R) (i : n) : MvPolynomial.coeff (fun₀ | i => (1 : ℕ)) ((MvPolynomial.sumSMulX : (n →₀ R) → MvPolynomial n R) c) = (c : n → R) i := by
-  apply _root_.MvPolynomial.coeff_sumSMulX <;> assumption
+  apply _root_.MvPolynomial.coeff_sumSMulX
 
 theorem CompatibilityTheory.MvPolynomial.coeff_weightedHomogeneousComponent.{u_1, u_2, u_3} {R : Type u_1} {M : Type u_2} [CommSemiring R] {σ : Type u_3} [AddCommMonoid M] {w : σ → M} (n : M) (φ : MvPolynomial σ R) [DecidableEq M] (d : σ →₀ ℕ) : MvPolynomial.coeff d ((MvPolynomial.weightedHomogeneousComponent w n : MvPolynomial σ R → MvPolynomial σ R) φ) = if (Finsupp.weight w : (σ →₀ ℕ) → M) d = n then MvPolynomial.coeff d φ else (0 : R) := by
-  apply _root_.MvPolynomial.coeff_weightedHomogeneousComponent <;> assumption
+  apply _root_.MvPolynomial.coeff_weightedHomogeneousComponent
 
 theorem CompatibilityTheory.MvPolynomial.coeff_X_pow.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] [DecidableEq σ] (i : σ) (m : σ →₀ ℕ) (k : ℕ) : MvPolynomial.coeff m (MvPolynomial.X i ^ k) = if (fun₀ | i => k) = m then (1 : R) else (0 : R) := by
-  apply _root_.MvPolynomial.coeff_X_pow <;> assumption
+  apply _root_.MvPolynomial.coeff_X_pow
 
 @[simp 1100] theorem CompatibilityTheory.MvPolynomial.coeff_zero_X.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (i : σ) : MvPolynomial.coeff (0 : σ →₀ ℕ) (MvPolynomial.X i) = (0 : R) := by
-  apply _root_.MvPolynomial.coeff_zero_X <;> assumption
+  apply _root_.MvPolynomial.coeff_zero_X
 
 theorem CompatibilityTheory.MvPolynomial.eq_C_of_isEmpty.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] [IsEmpty σ] (p : MvPolynomial σ R) : p = (MvPolynomial.C : R → MvPolynomial σ R) (MvPolynomial.coeff (0 : σ →₀ ℕ) p) := by
-  apply _root_.MvPolynomial.eq_C_of_isEmpty <;> assumption
+  apply _root_.MvPolynomial.eq_C_of_isEmpty
 
 theorem CompatibilityTheory.MvPolynomial.eval₂_eq'.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁] [Fintype σ] (g : R →+* S₁) (X : σ → S₁) (f : MvPolynomial σ R) : MvPolynomial.eval₂ g X f = ∑ d ∈ MvPolynomial.support f, (g : R → S₁) (MvPolynomial.coeff d f) * ∏ i : σ, X i ^ (d : σ → ℕ) i := by
-  apply _root_.MvPolynomial.eval₂_eq' <;> assumption
+  apply _root_.MvPolynomial.eval₂_eq'
 
 theorem CompatibilityTheory.MvPolynomial.eval_mem.{u_1, u_2, u_3} {σ : Type u_1} {S : Type u_2} {subS : Type u_3} [CommSemiring S] [SetLike subS S] [SubsemiringClass subS S] {p : MvPolynomial σ S} {s : subS} (hs : ∀ i ∈ MvPolynomial.support p, MvPolynomial.coeff i p ∈ s) {v : σ → S} (hv : ∀ (i : σ), v i ∈ s) : (MvPolynomial.eval v : MvPolynomial σ S → S) p ∈ s := by
   apply _root_.MvPolynomial.eval_mem <;> assumption
 
 theorem CompatibilityTheory.MvPolynomial.homogeneousComponent_apply.{u_1, u_3} {σ : Type u_1} {R : Type u_3} [CommSemiring R] (n : ℕ) (φ : MvPolynomial σ R) : (MvPolynomial.homogeneousComponent n : MvPolynomial σ R → MvPolynomial σ R) φ = ∑ d ∈ MvPolynomial.support φ with (Finsupp.degree : (σ →₀ ℕ) → ℕ) d = n, (MvPolynomial.monomial d : R → MvPolynomial σ R) (MvPolynomial.coeff d φ) := by
-  apply _root_.MvPolynomial.homogeneousComponent_apply <;> assumption
+  apply _root_.MvPolynomial.homogeneousComponent_apply
 
 theorem CompatibilityTheory.MvPolynomial.irreducible_of_totalDegree_eq_one.{u_1, u_2} {n : Type u_1} {R : Type u_2} [CommRing R] [IsDomain R] {p : MvPolynomial n R} (hp : MvPolynomial.totalDegree p = (1 : ℕ)) (hp' : ∀ (x : R), (∀ (i : n →₀ ℕ), x ∣ MvPolynomial.coeff i p) → IsUnit x) : Irreducible p := by
   apply _root_.MvPolynomial.irreducible_of_totalDegree_eq_one <;> assumption
 
 theorem CompatibilityTheory.MvPolynomial.mem_coeffsIn.{u_2, u_3, u_4} {R : Type u_2} {S : Type u_3} {σ : Type u_4} [CommSemiring R] [CommSemiring S] [Module R S] {M : Submodule R S} {p : MvPolynomial σ S} : p ∈ MvPolynomial.coeffsIn σ M ↔ ∀ (i : σ →₀ ℕ), MvPolynomial.coeff i p ∈ M := by
-  apply _root_.MvPolynomial.mem_coeffsIn <;> assumption
+  apply _root_.MvPolynomial.mem_coeffsIn
 
 @[simp 1100] theorem CompatibilityTheory.MvPolynomial.mem_support_iff.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] {p : MvPolynomial σ R} {m : σ →₀ ℕ} : m ∈ MvPolynomial.support p ↔ MvPolynomial.coeff m p ≠ (0 : R) := by
-  apply _root_.MvPolynomial.mem_support_iff <;> assumption
+  apply _root_.MvPolynomial.mem_support_iff
 
 theorem CompatibilityTheory.MvPolynomial.optionEquivLeft_coeff_some_coeff_none.{u, v} (R : Type u) (S₁ : Type v) [CommSemiring R] (n : Option S₁ →₀ ℕ) (f : MvPolynomial (Option S₁) R) : MvPolynomial.coeff (Finsupp.some n) (Polynomial.coeff ((MvPolynomial.optionEquivLeft R S₁ : MvPolynomial (Option S₁) R → Polynomial (MvPolynomial S₁ R)) f) ((n : Option S₁ → ℕ) Option.none)) = MvPolynomial.coeff n f := by
-  apply _root_.MvPolynomial.optionEquivLeft_coeff_some_coeff_none <;> assumption
+  apply _root_.MvPolynomial.optionEquivLeft_coeff_some_coeff_none
 
 @[simp 1100] theorem CompatibilityTheory.MvPolynomial.support_sum_monomial_coeff.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (p : MvPolynomial σ R) : ∑ v ∈ MvPolynomial.support p, (MvPolynomial.monomial v : R → MvPolynomial σ R) (MvPolynomial.coeff v p) = p := by
-  apply _root_.MvPolynomial.support_sum_monomial_coeff <;> assumption
+  apply _root_.MvPolynomial.support_sum_monomial_coeff
 
 theorem CompatibilityTheory.MvPolynomial.vars_eq_empty_iff_eq_C.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] {p : MvPolynomial σ R} : MvPolynomial.vars p = ∅ ↔ p = (MvPolynomial.C : R → MvPolynomial σ R) (MvPolynomial.coeff (0 : σ →₀ ℕ) p) := by
-  apply _root_.MvPolynomial.vars_eq_empty_iff_eq_C <;> assumption
+  apply _root_.MvPolynomial.vars_eq_empty_iff_eq_C
 
 theorem CompatibilityTheory.MvPowerSeries.coeff_truncFinset_mul_truncFinset_eq_coeff_mul.{u_1, u_2} {σ : Type u_1} {R : Type u_2} [CommSemiring R] {s : Finset (σ →₀ ℕ)} (hs : IsLowerSet (↑s : Set (σ →₀ ℕ))) {x : σ →₀ ℕ} (f g : MvPowerSeries σ R) (hx : x ∈ s) : MvPolynomial.coeff x ((MvPowerSeries.truncFinset R s : MvPowerSeries σ R → MvPolynomial σ R) f * (MvPowerSeries.truncFinset R s : MvPowerSeries σ R → MvPolynomial σ R) g) = (MvPowerSeries.coeff x : MvPowerSeries σ R → R) (f * g) := by
   apply _root_.MvPowerSeries.coeff_truncFinset_mul_truncFinset_eq_coeff_mul <;> assumption
@@ -1336,94 +1336,94 @@ theorem CompatibilityTheory.MvPowerSeries.coeff_trunc'_mul_trunc'_eq_coeff_mul�
   apply _root_.MvPowerSeries.coeff_trunc'_mul_trunc'_eq_coeff_mul₂ <;> assumption
 
 theorem CompatibilityTheory.MvPowerSeries.coeff_truncTotal_mul_truncTotal_eq_coeff_mul.{u_1, u_2} {σ : Type u_1} {R : Type u_2} {n : ℕ} [Finite σ] [CommSemiring R] (p q : MvPowerSeries σ R) {x : σ →₀ ℕ} (hx : (Finsupp.degree : (σ →₀ ℕ) → ℕ) x < n) : MvPolynomial.coeff x ((MvPowerSeries.truncTotal n : MvPowerSeries σ R → MvPolynomial σ R) p * (MvPowerSeries.truncTotal n : MvPowerSeries σ R → MvPolynomial σ R) q) = (MvPowerSeries.coeff x : MvPowerSeries σ R → R) (p * q) := by
-  apply _root_.MvPowerSeries.coeff_truncTotal_mul_truncTotal_eq_coeff_mul <;> assumption
+  apply _root_.MvPowerSeries.coeff_truncTotal_mul_truncTotal_eq_coeff_mul; assumption
 
 @[simp 1100] theorem CompatibilityTheory.FirstOrder.Ring.MvPolynomialSupportLEEquiv_symm_apply_coeff.{u_1, u_2, u_3} {ι : Type u_1} {κ : Type u_2} {R : Type u_3} [DecidableEq κ] [CommRing R] [DecidableEq R] (p : ι → MvPolynomial κ R) : ((Equiv.symm (FirstOrder.Ring.mvPolynomialSupportLEEquiv fun (i : ι) => MvPolynomial.support (p i)) : ((i : ι) × ↥(MvPolynomial.support (p i)) → R) → { p_1 : ι → MvPolynomial κ R // ∀ (i : ι), MvPolynomial.support (p_1 i) ⊆ MvPolynomial.support (p i) }) fun (i : (i : ι) × ↥(MvPolynomial.support (p i))) => MvPolynomial.coeff (↑(Sigma.snd i) : κ →₀ ℕ) (p (Sigma.fst i))) = (⟨p, fun (x : ι) => Finset.Subset.refl (MvPolynomial.support (p x))⟩ : { p_1 : ι → MvPolynomial κ R // ∀ (i : ι), MvPolynomial.support (p_1 i) ⊆ MvPolynomial.support (p i) }) := by
-  apply _root_.FirstOrder.Ring.MvPolynomialSupportLEEquiv_symm_apply_coeff <;> assumption
+  apply _root_.FirstOrder.Ring.MvPolynomialSupportLEEquiv_symm_apply_coeff
 
 theorem CompatibilityTheory.IsNonarchimedean.eval_mvPolynomial_le.{u_4, u_5} {K : Type u_4} [Field K] {ι : Type u_5} [Finite ι] {v : AbsoluteValue K ℝ} (hv : IsNonarchimedean (⇑v : K → ℝ)) {p : MvPolynomial ι K} {N : ℕ} (hp : MvPolynomial.IsHomogeneous p N) (x : ι → K) : (v : K → ℝ) ((MvPolynomial.eval x : MvPolynomial ι K → K) p) ≤ (⨆ (s : ↥(MvPolynomial.support p)), (v : K → ℝ) (MvPolynomial.coeff (↑s : ι →₀ ℕ) p)) * (⨆ (i : ι), (v : K → ℝ) (x i)) ^ N := by
   apply _root_.IsNonarchimedean.eval_mvPolynomial_le <;> assumption
 
 theorem CompatibilityTheory.MvPolynomial.as_sum.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (p : MvPolynomial σ R) : p = ∑ v ∈ MvPolynomial.support p, (MvPolynomial.monomial v : R → MvPolynomial σ R) (MvPolynomial.coeff v p) := by
-  apply _root_.MvPolynomial.as_sum <;> assumption
+  apply _root_.MvPolynomial.as_sum
 
 @[simp 1100] theorem CompatibilityTheory.MvPolynomial.coeff_add.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (m : σ →₀ ℕ) (p q : MvPolynomial σ R) : MvPolynomial.coeff m (p + q) = MvPolynomial.coeff m p + MvPolynomial.coeff m q := by
-  apply _root_.MvPolynomial.coeff_add <;> assumption
+  apply _root_.MvPolynomial.coeff_add
 
 @[simp 1100] theorem CompatibilityTheory.MvPolynomial.coeff_C.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] [DecidableEq σ] (m : σ →₀ ℕ) (a : R) : MvPolynomial.coeff m ((MvPolynomial.C : R → MvPolynomial σ R) a) = if (0 : σ →₀ ℕ) = m then a else (0 : R) := by
-  apply _root_.MvPolynomial.coeff_C <;> assumption
+  apply _root_.MvPolynomial.coeff_C
 
 @[simp 1100] theorem CompatibilityTheory.MvPolynomial.coeff_divMonomial.{u_1, u_2} {σ : Type u_1} {R : Type u_2} [CommSemiring R] (s : σ →₀ ℕ) (x : MvPolynomial σ R) (s' : σ →₀ ℕ) : MvPolynomial.coeff s' (MvPolynomial.divMonomial x s) = MvPolynomial.coeff (s + s') x := by
-  apply _root_.MvPolynomial.coeff_divMonomial <;> assumption
+  apply _root_.MvPolynomial.coeff_divMonomial
 
 @[simp 1100] theorem CompatibilityTheory.MvPolynomial.coeff_expand_zero.{u_1, u_3} {σ : Type u_1} {R : Type u_3} [CommSemiring R] (p : ℕ) (hp : p ≠ (0 : ℕ)) (φ : MvPolynomial σ R) : MvPolynomial.coeff (0 : σ →₀ ℕ) ((MvPolynomial.expand p : MvPolynomial σ R → MvPolynomial σ R) φ) = MvPolynomial.coeff (0 : σ →₀ ℕ) φ := by
-  apply _root_.MvPolynomial.coeff_expand_zero <;> assumption
+  apply _root_.MvPolynomial.coeff_expand_zero; assumption
 
 theorem CompatibilityTheory.MvPolynomial.coeff_map.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁] (f : R →+* S₁) (p : MvPolynomial σ R) (m : σ →₀ ℕ) : MvPolynomial.coeff m ((MvPolynomial.map f : MvPolynomial σ R → MvPolynomial σ S₁) p) = (f : R → S₁) (MvPolynomial.coeff m p) := by
-  apply _root_.MvPolynomial.coeff_map <;> assumption
+  apply _root_.MvPolynomial.coeff_map
 
 @[simp 1100] theorem CompatibilityTheory.MvPolynomial.coeff_monomial.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] [DecidableEq σ] (m n : σ →₀ ℕ) (a : R) : MvPolynomial.coeff m ((MvPolynomial.monomial n : R → MvPolynomial σ R) a) = if n = m then a else (0 : R) := by
-  apply _root_.MvPolynomial.coeff_monomial <;> assumption
+  apply _root_.MvPolynomial.coeff_monomial
 
 theorem CompatibilityTheory.MvPolynomial.coeff_mul_monomial'.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (m s : σ →₀ ℕ) (r : R) (p : MvPolynomial σ R) : MvPolynomial.coeff m (p * (MvPolynomial.monomial s : R → MvPolynomial σ R) r) = if s ≤ m then MvPolynomial.coeff (m - s) p * r else (0 : R) := by
-  apply _root_.MvPolynomial.coeff_mul_monomial' <;> assumption
+  apply _root_.MvPolynomial.coeff_mul_monomial'
 
 theorem CompatibilityTheory.MvPolynomial.coeff_pderiv.{u, v} {R : Type u} {σ : Type v} [CommSemiring R] {i : σ} (p : MvPolynomial σ R) (m : σ →₀ ℕ) : MvPolynomial.coeff m ((MvPolynomial.pderiv i : MvPolynomial σ R → MvPolynomial σ R) p) = MvPolynomial.coeff (m + fun₀ | i => (1 : ℕ)) p * ((↑((m : σ → ℕ) i) : R) + (1 : R)) := by
-  apply _root_.MvPolynomial.coeff_pderiv <;> assumption
+  apply _root_.MvPolynomial.coeff_pderiv
 
 theorem CompatibilityTheory.MvPolynomial.coeff_rename_ne_zero.{u_1, u_2, u_4} {σ : Type u_1} {τ : Type u_2} {R : Type u_4} [CommSemiring R] (f : σ → τ) (φ : MvPolynomial σ R) (d : τ →₀ ℕ) (h : MvPolynomial.coeff d ((MvPolynomial.rename f : MvPolynomial σ R → MvPolynomial τ R) φ) ≠ (0 : R)) : ∃ (u : σ →₀ ℕ), Finsupp.mapDomain f u = d ∧ MvPolynomial.coeff u φ ≠ (0 : R) := by
-  apply _root_.MvPolynomial.coeff_rename_ne_zero <;> assumption
+  apply _root_.MvPolynomial.coeff_rename_ne_zero; assumption
 
 @[simp 1100] theorem CompatibilityTheory.MvPolynomial.coeff_smul.{u, u_1, u_2} {R : Type u} {σ : Type u_1} [CommSemiring R] {S₁ : Type u_2} [SMulZeroClass S₁ R] (m : σ →₀ ℕ) (C : S₁) (p : MvPolynomial σ R) : MvPolynomial.coeff m (C • p) = C • MvPolynomial.coeff m p := by
-  apply _root_.MvPolynomial.coeff_smul <;> assumption
+  apply _root_.MvPolynomial.coeff_smul
 
 theorem CompatibilityTheory.MvPolynomial.coeff_sum_X_pow_of_fintype.{u_1, u_2} {R : Type u_1} {σ : Type u_2} [CommSemiring R] [Fintype σ] (d : σ →₀ ℕ) (n : ℕ) : MvPolynomial.coeff d ((∑ i : σ, MvPolynomial.X i) ^ n) = (↑(if (Finsupp.sum d fun (x : σ) (m : ℕ) => m) = n then Finsupp.multinomial d else (0 : ℕ)) : R) := by
-  apply _root_.MvPolynomial.coeff_sum_X_pow_of_fintype <;> assumption
+  apply _root_.MvPolynomial.coeff_sum_X_pow_of_fintype
 
 theorem CompatibilityTheory.MvPolynomial.coeff_X.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] [DecidableEq σ] (i : σ) (m : σ →₀ ℕ) : MvPolynomial.coeff m (MvPolynomial.X i) = if (fun₀ | i => (1 : ℕ)) = m then (1 : R) else (0 : R) := by
-  apply _root_.MvPolynomial.coeff_X <;> assumption
+  apply _root_.MvPolynomial.coeff_X
 
 @[simp 1100] theorem CompatibilityTheory.MvPolynomial.coeff_X_same.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (i : σ) : MvPolynomial.coeff (fun₀ | i => (1 : ℕ)) (MvPolynomial.X i) = (1 : R) := by
-  apply _root_.MvPolynomial.coeff_X_same <;> assumption
+  apply _root_.MvPolynomial.coeff_X_same
 
 theorem CompatibilityTheory.MvPolynomial.combinatorial_nullstellensatz_exists_eval_nonzero.{u_1, u_2} {R : Type u_1} [CommRing R] {σ : Type u_2} [Finite σ] [IsDomain R] (f : MvPolynomial σ R) (t : σ →₀ ℕ) (ht : MvPolynomial.coeff t f ≠ (0 : R)) (ht' : MvPolynomial.totalDegree f = (Finsupp.degree : (σ →₀ ℕ) → ℕ) t) (S : σ → Finset R) (htS : ∀ (i : σ), (t : σ → ℕ) i < Finset.card (S i)) : ∃ (s : σ → R), (∀ (i : σ), s i ∈ S i) ∧ (MvPolynomial.eval s : MvPolynomial σ R → R) f ≠ (0 : R) := by
   apply _root_.MvPolynomial.combinatorial_nullstellensatz_exists_eval_nonzero <;> assumption
 
 theorem CompatibilityTheory.MvPolynomial.eq_monomial_of_support_subset_singleton.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] {φ : MvPolynomial σ R} {d₀ : σ →₀ ℕ} (h : ∀ d ∈ MvPolynomial.support φ, d = d₀) : φ = (MvPolynomial.monomial d₀ : R → MvPolynomial σ R) (MvPolynomial.coeff d₀ φ) := by
-  apply _root_.MvPolynomial.eq_monomial_of_support_subset_singleton <;> assumption
+  apply _root_.MvPolynomial.eq_monomial_of_support_subset_singleton; assumption
 
 theorem CompatibilityTheory.MvPolynomial.eval₂Hom_eq_zero.{u, w, u_1} {R : Type u} {S₂ : Type w} {σ : Type u_1} [CommSemiring R] [CommSemiring S₂] (f : R →+* S₂) (g : σ → S₂) (φ : MvPolynomial σ R) (h : ∀ (d : σ →₀ ℕ), MvPolynomial.coeff d φ ≠ (0 : R) → ∃ i ∈ Finsupp.support d, g i = (0 : S₂)) : (MvPolynomial.eval₂Hom f g : MvPolynomial σ R → S₂) φ = (0 : S₂) := by
-  apply _root_.MvPolynomial.eval₂Hom_eq_zero <;> assumption
+  apply _root_.MvPolynomial.eval₂Hom_eq_zero; assumption
 
 theorem CompatibilityTheory.MvPolynomial.exists_coeff_ne_zero.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] {p : MvPolynomial σ R} (h : p ≠ (0 : MvPolynomial σ R)) : ∃ (d : σ →₀ ℕ), MvPolynomial.coeff d p ≠ (0 : R) := by
-  apply _root_.MvPolynomial.exists_coeff_ne_zero <;> assumption
+  apply _root_.MvPolynomial.exists_coeff_ne_zero; assumption
 
 @[simp 1100] theorem CompatibilityTheory.MvPolynomial.homogeneousComponent_zero.{u_1, u_3} {σ : Type u_1} {R : Type u_3} [CommSemiring R] (φ : MvPolynomial σ R) : (MvPolynomial.homogeneousComponent (0 : ℕ) : MvPolynomial σ R → MvPolynomial σ R) φ = (MvPolynomial.C : R → MvPolynomial σ R) (MvPolynomial.coeff (0 : σ →₀ ℕ) φ) := by
-  apply _root_.MvPolynomial.homogeneousComponent_zero <;> assumption
+  apply _root_.MvPolynomial.homogeneousComponent_zero
 
 theorem CompatibilityTheory.MvPolynomial.isEmptyRingEquiv_eq_coeff_zero.{u, u_1} (R : Type u) {σ : Type u_1} [CommSemiring R] [IsEmpty σ] {x : MvPolynomial σ R} : (MvPolynomial.isEmptyRingEquiv R σ : MvPolynomial σ R → R) x = MvPolynomial.coeff (0 : σ →₀ ℕ) x := by
-  apply _root_.MvPolynomial.isEmptyRingEquiv_eq_coeff_zero <;> assumption
+  apply _root_.MvPolynomial.isEmptyRingEquiv_eq_coeff_zero
 
 theorem CompatibilityTheory.MvPolynomial.isNilpotent_iff.{u_1, u_2} {σ : Type u_1} {R : Type u_2} [CommRing R] {P : MvPolynomial σ R} : IsNilpotent P ↔ ∀ (i : σ →₀ ℕ), IsNilpotent (MvPolynomial.coeff i P) := by
-  apply _root_.MvPolynomial.isNilpotent_iff <;> assumption
+  apply _root_.MvPolynomial.isNilpotent_iff
 
 @[simp 1100] theorem CompatibilityTheory.MvPolynomial.lcoeff_apply.{u, u_1} (R : Type u) {σ : Type u_1} [CommSemiring R] (m : σ →₀ ℕ) (p : MvPolynomial σ R) : (MvPolynomial.lcoeff R m : MvPolynomial σ R → R) p = MvPolynomial.coeff m p := by
-  apply _root_.MvPolynomial.lcoeff_apply <;> assumption
+  apply _root_.MvPolynomial.lcoeff_apply
 
 theorem CompatibilityTheory.MvPolynomial.mem_degrees.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] {p : MvPolynomial σ R} {i : σ} : i ∈ MvPolynomial.degrees p ↔ ∃ (d : σ →₀ ℕ), MvPolynomial.coeff d p ≠ (0 : R) ∧ i ∈ Finsupp.support d := by
-  apply _root_.MvPolynomial.mem_degrees <;> assumption
+  apply _root_.MvPolynomial.mem_degrees
 
 theorem CompatibilityTheory.MvPolynomial.mem_map_C_iff.{u, v} {R : Type u} {σ : Type v} [CommRing R] {I : Ideal R} {f : MvPolynomial σ R} : f ∈ Ideal.map MvPolynomial.C I ↔ ∀ (m : σ →₀ ℕ), MvPolynomial.coeff m f ∈ I := by
-  apply _root_.MvPolynomial.mem_map_C_iff <;> assumption
+  apply _root_.MvPolynomial.mem_map_C_iff
 
 theorem CompatibilityTheory.MvPolynomial.ne_zero_iff.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] {p : MvPolynomial σ R} : p ≠ (0 : MvPolynomial σ R) ↔ ∃ (d : σ →₀ ℕ), MvPolynomial.coeff d p ≠ (0 : R) := by
-  apply _root_.MvPolynomial.ne_zero_iff <;> assumption
+  apply _root_.MvPolynomial.ne_zero_iff
 
 theorem CompatibilityTheory.MvPolynomial.weightedHomogeneousComponent_apply.{u_1, u_2, u_3} {R : Type u_1} {M : Type u_2} [CommSemiring R] {σ : Type u_3} [AddCommMonoid M] {w : σ → M} (n : M) (φ : MvPolynomial σ R) [DecidableEq M] : (MvPolynomial.weightedHomogeneousComponent w n : MvPolynomial σ R → MvPolynomial σ R) φ = ∑ d ∈ MvPolynomial.support φ with (Finsupp.weight w : (σ →₀ ℕ) → M) d = n, (MvPolynomial.monomial d : R → MvPolynomial σ R) (MvPolynomial.coeff d φ) := by
-  apply _root_.MvPolynomial.weightedHomogeneousComponent_apply <;> assumption
+  apply _root_.MvPolynomial.weightedHomogeneousComponent_apply
 
 theorem CompatibilityTheory.MvPowerSeries.coeff_trunc.{u_1, u_2} {σ : Type u_1} {R : Type u_2} [DecidableEq σ] [CommSemiring R] (m n : σ →₀ ℕ) (φ : MvPowerSeries σ R) : MvPolynomial.coeff m ((MvPowerSeries.trunc R n : MvPowerSeries σ R → MvPolynomial σ R) φ) = if m < n then (MvPowerSeries.coeff m : MvPowerSeries σ R → R) φ else (0 : R) := by
-  apply _root_.MvPowerSeries.coeff_trunc <;> assumption
+  apply _root_.MvPowerSeries.coeff_trunc
 
 theorem CompatibilityTheory.MvPowerSeries.coeff_truncFinset_mul_truncFinset_eq_coeff_mul₂.{u_1, u_2} {σ : Type u_1} {R : Type u_2} [CommSemiring R] {s t : Finset (σ →₀ ℕ)} (hs : IsLowerSet (↑s : Set (σ →₀ ℕ))) (ht : IsLowerSet (↑t : Set (σ →₀ ℕ))) {x : σ →₀ ℕ} (f g : MvPowerSeries σ R) (hxs : x ∈ s) (hxt : x ∈ t) : MvPolynomial.coeff x ((MvPowerSeries.truncFinset R s : MvPowerSeries σ R → MvPolynomial σ R) f * (MvPowerSeries.truncFinset R t : MvPowerSeries σ R → MvPolynomial σ R) g) = (MvPowerSeries.coeff x : MvPowerSeries σ R → R) (f * g) := by
   apply _root_.MvPowerSeries.coeff_truncFinset_mul_truncFinset_eq_coeff_mul₂ <;> assumption
@@ -1432,250 +1432,250 @@ theorem CompatibilityTheory.MvPowerSeries.coeff_trunc_mul_trunc_eq_coeff_mul₂.
   apply _root_.MvPowerSeries.coeff_trunc_mul_trunc_eq_coeff_mul₂ <;> assumption
 
 theorem CompatibilityTheory.MvPowerSeries.coeff_truncTotal_pow.{u_1, u_2} {σ : Type u_1} {R : Type u_2} {n m : ℕ} [Finite σ] [CommSemiring R] (p : MvPowerSeries σ R) {x : σ →₀ ℕ} (h : (Finsupp.degree : (σ →₀ ℕ) → ℕ) x < n) : MvPolynomial.coeff x ((MvPowerSeries.truncTotal n : MvPowerSeries σ R → MvPolynomial σ R) p ^ m) = (MvPowerSeries.coeff x : MvPowerSeries σ R → R) (p ^ m) := by
-  apply _root_.MvPowerSeries.coeff_truncTotal_pow <;> assumption
+  apply _root_.MvPowerSeries.coeff_truncTotal_pow; assumption
 
 theorem CompatibilityTheory.PowerSeries.derivative_inv'.{u_1} {R : Type u_1} [Field R] (f : PowerSeries R) : (PowerSeries.derivative R : PowerSeries R → PowerSeries R) f⁻¹ = -f⁻¹ ^ (2 : ℕ) * (PowerSeries.derivative R : PowerSeries R → PowerSeries R) f := by
-  apply _root_.PowerSeries.derivative_inv' <;> assumption
+  apply _root_.PowerSeries.derivative_inv'
 
 theorem CompatibilityTheory.FirstOrder.Ring.mvPolynomial_zeroLocus_definable.{u_1, u_2} {ι : Type u_1} {K : Type u_2} [Field K] [FirstOrder.Ring.CompatibleRing K] (S : Finset (MvPolynomial ι K)) : Set.Definable (⋃ p ∈ S, (fun (m : ι →₀ ℕ) => MvPolynomial.coeff m p) '' (↑(MvPolynomial.support p) : Set (ι →₀ ℕ))) FirstOrder.Language.ring (MvPolynomial.zeroLocus K (Ideal.span (↑S : Set (MvPolynomial ι K)))) := by
-  apply _root_.FirstOrder.Ring.mvPolynomial_zeroLocus_definable <;> assumption
+  apply _root_.FirstOrder.Ring.mvPolynomial_zeroLocus_definable
 
 theorem CompatibilityTheory.MvPolynomial.C_dvd_iff_dvd_coeff.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (r : R) (φ : MvPolynomial σ R) : (MvPolynomial.C : R → MvPolynomial σ R) r ∣ φ ↔ ∀ (i : σ →₀ ℕ), r ∣ MvPolynomial.coeff i φ := by
-  apply _root_.MvPolynomial.C_dvd_iff_dvd_coeff <;> assumption
+  apply _root_.MvPolynomial.C_dvd_iff_dvd_coeff
 
 @[simp 1100] theorem CompatibilityTheory.MvPolynomial.coeff_addMonoidAlgebraMap.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁] (g : S₁ →+ R) (φ : MvPolynomial σ S₁) (m : σ →₀ ℕ) : MvPolynomial.coeff m (AddMonoidAlgebra.map g φ) = (g : S₁ → R) (MvPolynomial.coeff m φ) := by
-  apply _root_.MvPolynomial.coeff_addMonoidAlgebraMap <;> assumption
+  apply _root_.MvPolynomial.coeff_addMonoidAlgebraMap
 
 @[simp 1100] theorem CompatibilityTheory.MvPolynomial.coeff_C_mul.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (m : σ →₀ ℕ) (a : R) (p : MvPolynomial σ R) : MvPolynomial.coeff m ((MvPolynomial.C : R → MvPolynomial σ R) a * p) = a * MvPolynomial.coeff m p := by
-  apply _root_.MvPolynomial.coeff_C_mul <;> assumption
+  apply _root_.MvPolynomial.coeff_C_mul
 
 theorem CompatibilityTheory.MvPolynomial.coeff_eq_zero_of_totalDegree_lt.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] {f : MvPolynomial σ R} {d : σ →₀ ℕ} (h : MvPolynomial.totalDegree f < ∑ i ∈ Finsupp.support d, (d : σ → ℕ) i) : MvPolynomial.coeff d f = (0 : R) := by
-  apply _root_.MvPolynomial.coeff_eq_zero_of_totalDegree_lt <;> assumption
+  apply _root_.MvPolynomial.coeff_eq_zero_of_totalDegree_lt; assumption
 
 theorem CompatibilityTheory.MvPolynomial.coeff_homogeneousComponent.{u_1, u_3} {σ : Type u_1} {R : Type u_3} [CommSemiring R] (n : ℕ) (φ : MvPolynomial σ R) (d : σ →₀ ℕ) : MvPolynomial.coeff d ((MvPolynomial.homogeneousComponent n : MvPolynomial σ R → MvPolynomial σ R) φ) = if (Finsupp.degree : (σ →₀ ℕ) → ℕ) d = n then MvPolynomial.coeff d φ else (0 : R) := by
-  apply _root_.MvPolynomial.coeff_homogeneousComponent <;> assumption
+  apply _root_.MvPolynomial.coeff_homogeneousComponent
 
 theorem CompatibilityTheory.MvPolynomial.coeff_mapRange.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁] (g : S₁ →+ R) (φ : MvPolynomial σ S₁) (m : σ →₀ ℕ) : MvPolynomial.coeff m (AddMonoidAlgebra.map g φ) = (g : S₁ → R) (MvPolynomial.coeff m φ) := by
-  apply _root_.MvPolynomial.coeff_mapRange <;> assumption
+  apply _root_.MvPolynomial.coeff_mapRange
 
 @[simp 1100] theorem CompatibilityTheory.MvPolynomial.coeff_monomial_mul.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (m s : σ →₀ ℕ) (r : R) (p : MvPolynomial σ R) : MvPolynomial.coeff (s + m) ((MvPolynomial.monomial s : R → MvPolynomial σ R) r * p) = r * MvPolynomial.coeff m p := by
-  apply _root_.MvPolynomial.coeff_monomial_mul <;> assumption
+  apply _root_.MvPolynomial.coeff_monomial_mul
 
 @[simp 1100] theorem CompatibilityTheory.MvPolynomial.coeff_mul_X.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (m : σ →₀ ℕ) (s : σ) (p : MvPolynomial σ R) : MvPolynomial.coeff (m + fun₀ | s => (1 : ℕ)) (p * MvPolynomial.X s) = MvPolynomial.coeff m p := by
-  apply _root_.MvPolynomial.coeff_mul_X <;> assumption
+  apply _root_.MvPolynomial.coeff_mul_X
 
 theorem CompatibilityTheory.MvPolynomial.coeff_prod_X_pow.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] [DecidableEq σ] (d : σ →₀ ℕ) (x : σ → ℕ) (s : Finset σ) : MvPolynomial.coeff d (∏ y ∈ s, MvPolynomial.X y ^ x y) = if d = Finsupp.indicator s fun (i : σ) (x_1 : i ∈ s) => x i then (1 : R) else (0 : R) := by
-  apply _root_.MvPolynomial.coeff_prod_X_pow <;> assumption
+  apply _root_.MvPolynomial.coeff_prod_X_pow
 
 theorem CompatibilityTheory.MvPolynomial.coeff_rTensorAlgEquiv_monomial_tmul.{u, v, u_1, u_3} {R : Type u} {N : Type v} [CommSemiring R] {σ : Type u_1} {S : Type u_3} [CommSemiring S] [Algebra R S] [CommSemiring N] [Algebra R N] [DecidableEq σ] (e : σ →₀ ℕ) (s : S) (n : N) (d : σ →₀ ℕ) : MvPolynomial.coeff d ((MvPolynomial.rTensorAlgEquiv : TensorProduct R S (MvPolynomial σ N) → MvPolynomial σ (TensorProduct R S N)) (s ⊗ₜ[R] (MvPolynomial.monomial e : N → MvPolynomial σ N) n)) = if e = d then s ⊗ₜ[R] n else (0 : TensorProduct R S N) := by
-  apply _root_.MvPolynomial.coeff_rTensorAlgEquiv_monomial_tmul <;> assumption
+  apply _root_.MvPolynomial.coeff_rTensorAlgEquiv_monomial_tmul
 
 @[simp 1100] theorem CompatibilityTheory.MvPolynomial.coeff_sub.{u, u_1} {R : Type u} (σ : Type u_1) [CommRing R] (m : σ →₀ ℕ) (p q : MvPolynomial σ R) : MvPolynomial.coeff m (p - q) = MvPolynomial.coeff m p - MvPolynomial.coeff m q := by
-  apply _root_.MvPolynomial.coeff_sub <;> assumption
+  apply _root_.MvPolynomial.coeff_sub
 
 theorem CompatibilityTheory.MvPolynomial.coeff_X'.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] [DecidableEq σ] (i : σ) (m : σ →₀ ℕ) : MvPolynomial.coeff m (MvPolynomial.X i) = if (fun₀ | i => (1 : ℕ)) = m then (1 : R) else (0 : R) := by
-  apply _root_.MvPolynomial.coeff_X' <;> assumption
+  apply _root_.MvPolynomial.coeff_X'
 
 theorem CompatibilityTheory.MvPolynomial.eq_zero_iff.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] {p : MvPolynomial σ R} : p = (0 : MvPolynomial σ R) ↔ ∀ (d : σ →₀ ℕ), MvPolynomial.coeff d p = (0 : R) := by
-  apply _root_.MvPolynomial.eq_zero_iff <;> assumption
+  apply _root_.MvPolynomial.eq_zero_iff
 
 theorem CompatibilityTheory.MvPolynomial.eval₂_mem.{u, u_1, u_2, u_3} {R : Type u} {σ : Type u_1} [CommSemiring R] {S : Type u_2} {subS : Type u_3} [CommSemiring S] [SetLike subS S] [SubsemiringClass subS S] {f : R →+* S} {p : MvPolynomial σ R} {s : subS} (hs : ∀ i ∈ MvPolynomial.support p, (f : R → S) (MvPolynomial.coeff i p) ∈ s) {v : σ → S} (hv : ∀ (i : σ), v i ∈ s) : MvPolynomial.eval₂ f v p ∈ s := by
   apply _root_.MvPolynomial.eval₂_mem <;> assumption
 
 theorem CompatibilityTheory.MvPolynomial.ext.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (p q : MvPolynomial σ R) : (∀ (m : σ →₀ ℕ), MvPolynomial.coeff m p = MvPolynomial.coeff m q) → p = q := by
-  apply _root_.MvPolynomial.ext <;> assumption
+  apply _root_.MvPolynomial.ext
 
 theorem CompatibilityTheory.MvPolynomial.image_comap_C_basicOpen.{u_1, u_2} {R : Type u_2} [CommRing R] {σ : Type u_1} (f : MvPolynomial σ R) : PrimeSpectrum.comap MvPolynomial.C '' (↑(PrimeSpectrum.basicOpen f) : Set (PrimeSpectrum (MvPolynomial σ R))) = (PrimeSpectrum.zeroLocus (Set.range fun (m : σ →₀ ℕ) => MvPolynomial.coeff m f))ᶜ := by
-  apply _root_.MvPolynomial.image_comap_C_basicOpen <;> assumption
+  apply _root_.MvPolynomial.image_comap_C_basicOpen
 
 theorem CompatibilityTheory.MvPolynomial.IsHomogeneous.coeff_eq_zero.{u_1, u_3} {σ : Type u_1} {R : Type u_3} [CommSemiring R] {φ : MvPolynomial σ R} {n : ℕ} (hφ : MvPolynomial.IsHomogeneous φ n) {d : σ →₀ ℕ} (hd : (Finsupp.degree : (σ →₀ ℕ) → ℕ) d ≠ n) : MvPolynomial.coeff d φ = (0 : R) := by
   apply _root_.MvPolynomial.IsHomogeneous.coeff_eq_zero <;> assumption
 
 theorem CompatibilityTheory.MvPolynomial.isUnit_iff.{u_1, u_2} {σ : Type u_1} {R : Type u_2} [CommRing R] {P : MvPolynomial σ R} : IsUnit P ↔ IsUnit (MvPolynomial.coeff (0 : σ →₀ ℕ) P) ∧ ∀ (i : σ →₀ ℕ), i ≠ (0 : σ →₀ ℕ) → IsNilpotent (MvPolynomial.coeff i P) := by
-  apply _root_.MvPolynomial.isUnit_iff <;> assumption
+  apply _root_.MvPolynomial.isUnit_iff
 
 theorem CompatibilityTheory.MvPolynomial.leadingCoeff_toLex.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] {p : MvPolynomial σ R} [LinearOrder σ] : AddMonoidAlgebra.leadingCoeff (⇑toLex : (σ →₀ ℕ) → Lex (σ →₀ ℕ)) p = MvPolynomial.coeff ((ofLex : Lex (σ →₀ ℕ) → σ →₀ ℕ) (AddMonoidAlgebra.supDegree (⇑toLex : (σ →₀ ℕ) → Lex (σ →₀ ℕ)) p)) p := by
-  apply _root_.MvPolynomial.leadingCoeff_toLex <;> assumption
+  apply _root_.MvPolynomial.leadingCoeff_toLex
 
 theorem CompatibilityTheory.MvPolynomial.mem_ideal_of_coeff_mem_ideal.{u, v} {R : Type u} {σ : Type v} [CommRing R] (I : Ideal (MvPolynomial σ R)) (p : MvPolynomial σ R) (hcoe : ∀ (m : σ →₀ ℕ), MvPolynomial.coeff m p ∈ Ideal.comap MvPolynomial.C I) : p ∈ I := by
-  apply _root_.MvPolynomial.mem_ideal_of_coeff_mem_ideal <;> assumption
+  apply _root_.MvPolynomial.mem_ideal_of_coeff_mem_ideal; assumption
 
 theorem CompatibilityTheory.MvPolynomial.mem_pow_idealOfVars_iff'.{u_1, u_2} {σ : Type u_1} {R : Type u_2} [CommSemiring R] (n : ℕ) (p : MvPolynomial σ R) : p ∈ MvPolynomial.idealOfVars σ R ^ n ↔ ∀ (x : σ →₀ ℕ), (Finsupp.degree : (σ →₀ ℕ) → ℕ) x < n → MvPolynomial.coeff x p = (0 : R) := by
-  apply _root_.MvPolynomial.mem_pow_idealOfVars_iff' <;> assumption
+  apply _root_.MvPolynomial.mem_pow_idealOfVars_iff'
 
 theorem CompatibilityTheory.MvPolynomial.notMem_support_iff.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] {p : MvPolynomial σ R} {m : σ →₀ ℕ} : m ∉ MvPolynomial.support p ↔ MvPolynomial.coeff m p = (0 : R) := by
-  apply _root_.MvPolynomial.notMem_support_iff <;> assumption
+  apply _root_.MvPolynomial.notMem_support_iff
 
 @[simp 1100] theorem CompatibilityTheory.MvPolynomial.weightedHomogeneousComponent_zero.{u_1, u_2, u_3} {R : Type u_1} {M : Type u_2} [CommSemiring R] {σ : Type u_3} [AddCommMonoid M] [PartialOrder M] {w : σ → M} (φ : MvPolynomial σ R) [CanonicallyOrderedAdd M] [IsAddTorsionFree M] (hw : ∀ (i : σ), w i ≠ (0 : M)) : (MvPolynomial.weightedHomogeneousComponent w (0 : M) : MvPolynomial σ R → MvPolynomial σ R) φ = (MvPolynomial.C : R → MvPolynomial σ R) (MvPolynomial.coeff (0 : σ →₀ ℕ) φ) := by
-  apply _root_.MvPolynomial.weightedHomogeneousComponent_zero <;> assumption
+  apply _root_.MvPolynomial.weightedHomogeneousComponent_zero; assumption
 
 theorem CompatibilityTheory.MvPowerSeries.coeff_trunc'.{u_1, u_2} {σ : Type u_1} {R : Type u_2} [DecidableEq σ] [CommSemiring R] (m n : σ →₀ ℕ) (φ : MvPowerSeries σ R) : MvPolynomial.coeff m ((MvPowerSeries.trunc' R n : MvPowerSeries σ R → MvPolynomial σ R) φ) = if m ≤ n then (MvPowerSeries.coeff m : MvPowerSeries σ R → R) φ else (0 : R) := by
-  apply _root_.MvPowerSeries.coeff_trunc' <;> assumption
+  apply _root_.MvPowerSeries.coeff_trunc'
 
 theorem CompatibilityTheory.MvPowerSeries.coeff_truncFinset_of_mem.{u_1, u_2} {σ : Type u_1} {R : Type u_2} [CommSemiring R] {s : Finset (σ →₀ ℕ)} {x : σ →₀ ℕ} (p : MvPowerSeries σ R) (h : x ∈ s) : MvPolynomial.coeff x ((MvPowerSeries.truncFinset R s : MvPowerSeries σ R → MvPolynomial σ R) p) = (MvPowerSeries.coeff x : MvPowerSeries σ R → R) p := by
-  apply _root_.MvPowerSeries.coeff_truncFinset_of_mem <;> assumption
+  apply _root_.MvPowerSeries.coeff_truncFinset_of_mem; assumption
 
 theorem CompatibilityTheory.MvPowerSeries.coeff_truncTotal.{u_1, u_2} {σ : Type u_1} {R : Type u_2} {n : ℕ} [Finite σ] [CommSemiring R] (p : MvPowerSeries σ R) {x : σ →₀ ℕ} (h : (Finsupp.degree : (σ →₀ ℕ) → ℕ) x < n) : MvPolynomial.coeff x ((MvPowerSeries.truncTotal n : MvPowerSeries σ R → MvPolynomial σ R) p) = (MvPowerSeries.coeff x : MvPowerSeries σ R → R) p := by
-  apply _root_.MvPowerSeries.coeff_truncTotal <;> assumption
+  apply _root_.MvPowerSeries.coeff_truncTotal; assumption
 
 theorem CompatibilityTheory.PowerSeries.deriv_log.{u_1} {A : Type u_1} [CommRing A] [Algebra ℚ A] : (PowerSeries.derivative A : PowerSeries A → PowerSeries A) (PowerSeries.log A) = PowerSeries.mk fun (n : ℕ) => (Algebra.algebraMap ℚ A : ℚ → A) ((-1 : ℚ) ^ n) := by
-  intros; simpa using _root_.PowerSeries.deriv_log ..
+  simpa using _root_.PowerSeries.deriv_log ..
 
 @[simp 1100] theorem CompatibilityTheory.MvPolynomial.coe_coeffsIn.{u_2, u_3, u_4} {R : Type u_2} {S : Type u_3} (σ : Type u_4) [CommSemiring R] [CommSemiring S] [Module R S] (M : Submodule R S) : (↑(MvPolynomial.coeffsIn σ M) : Set (MvPolynomial σ S)) = {p : MvPolynomial σ S | ∀ (i : σ →₀ ℕ), MvPolynomial.coeff i p ∈ M} := by
-  apply _root_.MvPolynomial.coe_coeffsIn <;> assumption
+  apply _root_.MvPolynomial.coe_coeffsIn
 
 @[simp 1100] theorem CompatibilityTheory.MvPolynomial.coeffAddMonoidHom_apply.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (m : σ →₀ ℕ) (p : MvPolynomial σ R) : (MvPolynomial.coeffAddMonoidHom m : MvPolynomial σ R → R) p = MvPolynomial.coeff m p := by
-  apply _root_.MvPolynomial.coeffAddMonoidHom_apply <;> assumption
+  apply _root_.MvPolynomial.coeffAddMonoidHom_apply
 
 @[simp 1100] theorem CompatibilityTheory.MvPolynomial.coeff_coe.{u_1, u_2} {σ : Type u_1} {R : Type u_2} [CommSemiring R] (φ : MvPolynomial σ R) (n : σ →₀ ℕ) : (MvPowerSeries.coeff n : MvPowerSeries σ R → R) (↑φ : MvPowerSeries σ R) = MvPolynomial.coeff n φ := by
-  apply _root_.MvPolynomial.coeff_coe <;> assumption
+  apply _root_.MvPolynomial.coeff_coe
 
 theorem CompatibilityTheory.MvPolynomial.coeff_killCompl.{u_1, u_2, u_4} {σ : Type u_1} {τ : Type u_2} {R : Type u_4} [CommSemiring R] {f : σ → τ} (hf : Function.Injective f) {p : MvPolynomial τ R} {s : σ →₀ ℕ} : MvPolynomial.coeff s ((MvPolynomial.killCompl hf : MvPolynomial τ R → MvPolynomial σ R) p) = MvPolynomial.coeff (Finsupp.mapDomain f s) p := by
-  apply _root_.MvPolynomial.coeff_killCompl <;> assumption
+  apply _root_.MvPolynomial.coeff_killCompl
 
 theorem CompatibilityTheory.MvPolynomial.coeff_mem_coeffs.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] {p : MvPolynomial σ R} (m : σ →₀ ℕ) (h : MvPolynomial.coeff m p ≠ (0 : R)) : MvPolynomial.coeff m p ∈ MvPolynomial.coeffs p := by
-  apply _root_.MvPolynomial.coeff_mem_coeffs <;> assumption
+  apply _root_.MvPolynomial.coeff_mem_coeffs; assumption
 
 theorem CompatibilityTheory.MvPolynomial.coeff_monomial_mul'.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (m s : σ →₀ ℕ) (r : R) (p : MvPolynomial σ R) : MvPolynomial.coeff m ((MvPolynomial.monomial s : R → MvPolynomial σ R) r * p) = if s ≤ m then r * MvPolynomial.coeff (m - s) p else (0 : R) := by
-  apply _root_.MvPolynomial.coeff_monomial_mul' <;> assumption
+  apply _root_.MvPolynomial.coeff_monomial_mul'
 
 theorem CompatibilityTheory.MvPolynomial.coeff_mul_X'.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] [DecidableEq σ] (m : σ →₀ ℕ) (s : σ) (p : MvPolynomial σ R) : MvPolynomial.coeff m (p * MvPolynomial.X s) = if s ∈ Finsupp.support m then MvPolynomial.coeff (m - fun₀ | s => (1 : ℕ)) p else (0 : R) := by
-  apply _root_.MvPolynomial.coeff_mul_X' <;> assumption
+  apply _root_.MvPolynomial.coeff_mul_X'
 
 @[simp 1100] theorem CompatibilityTheory.MvPolynomial.coeff_rename_embDomain.{u_1, u_2, u_4} {σ : Type u_1} {τ : Type u_2} {R : Type u_4} [CommSemiring R] (f : σ ↪ τ) (φ : MvPolynomial σ R) (d : σ →₀ ℕ) : MvPolynomial.coeff (Finsupp.embDomain f d) ((MvPolynomial.rename (⇑f : σ → τ) : MvPolynomial σ R → MvPolynomial τ R) φ) = MvPolynomial.coeff d φ := by
-  apply _root_.MvPolynomial.coeff_rename_embDomain <;> assumption
+  apply _root_.MvPolynomial.coeff_rename_embDomain
 
 @[simp 1100] theorem CompatibilityTheory.MvPolynomial.coeff_rTensorAlgEquiv_tmul.{u, v, u_1, u_3} {R : Type u} {N : Type v} [CommSemiring R] {σ : Type u_1} {S : Type u_3} [CommSemiring S] [Algebra R S] [CommSemiring N] [Algebra R N] (s : S) (p : MvPolynomial σ N) (d : σ →₀ ℕ) : MvPolynomial.coeff d ((MvPolynomial.rTensorAlgEquiv : TensorProduct R S (MvPolynomial σ N) → MvPolynomial σ (TensorProduct R S N)) (s ⊗ₜ[R] p)) = s ⊗ₜ[R] MvPolynomial.coeff d p := by
-  apply _root_.MvPolynomial.coeff_rTensorAlgEquiv_tmul <;> assumption
+  apply _root_.MvPolynomial.coeff_rTensorAlgEquiv_tmul
 
 theorem CompatibilityTheory.MvPolynomial.coeff_sum.{u, u_1, u_2} {R : Type u} {σ : Type u_1} [CommSemiring R] {X : Type u_2} (s : Finset X) (f : X → MvPolynomial σ R) (m : σ →₀ ℕ) : MvPolynomial.coeff m (∑ x ∈ s, f x) = ∑ x ∈ s, MvPolynomial.coeff m (f x) := by
-  apply _root_.MvPolynomial.coeff_sum <;> assumption
+  apply _root_.MvPolynomial.coeff_sum
 
 theorem CompatibilityTheory.MvPolynomial.coeff_uniqueAlgEquiv.{u, u_1} (R : Type u) {σ : Type u_1} [CommSemiring R] [Unique σ] (P : MvPolynomial σ R) (n : ℕ) : Polynomial.coeff ((MvPolynomial.uniqueAlgEquiv R σ : MvPolynomial σ R → Polynomial R) P) n = MvPolynomial.coeff (fun₀ | Inhabited.default => n) P := by
-  apply _root_.MvPolynomial.coeff_uniqueAlgEquiv <;> assumption
+  apply _root_.MvPolynomial.coeff_uniqueAlgEquiv
 
 @[simp 1100] theorem CompatibilityTheory.MvPolynomial.coeff_X_mul.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (m : σ →₀ ℕ) (s : σ) (p : MvPolynomial σ R) : MvPolynomial.coeff ((fun₀ | s => (1 : ℕ)) + m) (MvPolynomial.X s * p) = MvPolynomial.coeff m p := by
-  apply _root_.MvPolynomial.coeff_X_mul <;> assumption
+  apply _root_.MvPolynomial.coeff_X_mul
 
 @[simp 1100] theorem CompatibilityTheory.MvPolynomial.coeff_zero_C.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (a : R) : MvPolynomial.coeff (0 : σ →₀ ℕ) ((MvPolynomial.C : R → MvPolynomial σ R) a) = a := by
-  apply _root_.MvPolynomial.coeff_zero_C <;> assumption
+  apply _root_.MvPolynomial.coeff_zero_C
 
 theorem CompatibilityTheory.MvPolynomial.eval₂_congr.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁] {p : MvPolynomial σ R} (f : R →+* S₁) (g₁ g₂ : σ → S₁) (h : ∀ {i : σ} {c : σ →₀ ℕ}, i ∈ Finsupp.support c → MvPolynomial.coeff c p ≠ (0 : R) → g₁ i = g₂ i) : MvPolynomial.eval₂ f g₁ p = MvPolynomial.eval₂ f g₂ p := by
-  apply _root_.MvPolynomial.eval₂_congr <;> assumption
+  apply _root_.MvPolynomial.eval₂_congr; assumption
 
 theorem CompatibilityTheory.MvPolynomial.eval_eq.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (X : σ → R) (f : MvPolynomial σ R) : (MvPolynomial.eval X : MvPolynomial σ R → R) f = ∑ d ∈ MvPolynomial.support f, MvPolynomial.coeff d f * ∏ i ∈ Finsupp.support d, X i ^ (d : σ → ℕ) i := by
-  apply _root_.MvPolynomial.eval_eq <;> assumption
+  apply _root_.MvPolynomial.eval_eq
 
 protected theorem CompatibilityTheory.MvPolynomial.ext_iff.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] {p q : MvPolynomial σ R} : p = q ↔ ∀ (m : σ →₀ ℕ), MvPolynomial.coeff m p = MvPolynomial.coeff m q := by
-  apply _root_.MvPolynomial.ext_iff <;> assumption
+  apply _root_.MvPolynomial.ext_iff
 
 theorem CompatibilityTheory.MvPolynomial.isUnit_iff_totalDegree_of_isReduced.{u_1, u_2} {σ : Type u_1} {R : Type u_2} [CommRing R] {P : MvPolynomial σ R} [IsReduced R] : IsUnit P ↔ IsUnit (MvPolynomial.coeff (0 : σ →₀ ℕ) P) ∧ MvPolynomial.totalDegree P = (0 : ℕ) := by
-  apply _root_.MvPolynomial.isUnit_iff_totalDegree_of_isReduced <;> assumption
+  apply _root_.MvPolynomial.isUnit_iff_totalDegree_of_isReduced
 
 theorem CompatibilityTheory.MvPolynomial.map_mapRange_eq_iff.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁] (f : R →+* S₁) (g : S₁ → R) (hg : g (0 : S₁) = (0 : R)) (φ : MvPolynomial σ S₁) : (MvPolynomial.map f : MvPolynomial σ R → MvPolynomial σ S₁) (AddMonoidAlgebra.ofCoeff (Finsupp.mapRange g hg (AddMonoidAlgebra.coeff φ))) = φ ↔ ∀ (d : σ →₀ ℕ), (f : R → S₁) (g (MvPolynomial.coeff d φ)) = MvPolynomial.coeff d φ := by
-  apply _root_.MvPolynomial.map_mapRange_eq_iff <;> assumption
+  apply _root_.MvPolynomial.map_mapRange_eq_iff
 
 theorem CompatibilityTheory.MvPolynomial.mem_ideal_span_monomial_image_iff_dvd.{u_1, u_2} {σ : Type u_1} {R : Type u_2} [CommSemiring R] {x : MvPolynomial σ R} {s : Set (σ →₀ ℕ)} : x ∈ Ideal.span ((fun (s : σ →₀ ℕ) => (MvPolynomial.monomial s : R → MvPolynomial σ R) (1 : R)) '' s) ↔ ∀ xi ∈ MvPolynomial.support x, ∃ si ∈ s, (MvPolynomial.monomial si : R → MvPolynomial σ R) (1 : R) ∣ (MvPolynomial.monomial xi : R → MvPolynomial σ R) (MvPolynomial.coeff xi x) := by
-  apply _root_.MvPolynomial.mem_ideal_span_monomial_image_iff_dvd <;> assumption
+  apply _root_.MvPolynomial.mem_ideal_span_monomial_image_iff_dvd
 
 theorem CompatibilityTheory.MvPolynomial.notMem_support_sub_monomial_sub_monomial.{u, u_1} {R : Type u} {σ : Type u_1} [CommRing R] (p : MvPolynomial σ R) (d d' : σ →₀ ℕ) (c : R) (hdd' : d ≠ d') (hc : MvPolynomial.coeff d p = c) : d ∉ MvPolynomial.support (p - ((MvPolynomial.monomial d : R → MvPolynomial σ R) c - (MvPolynomial.monomial d' : R → MvPolynomial σ R) c)) := by
   apply _root_.MvPolynomial.notMem_support_sub_monomial_sub_monomial <;> assumption
 
 theorem CompatibilityTheory.MvPolynomial.sum_def.{u, u_1, u_2} {R : Type u} {σ : Type u_1} [CommSemiring R] {A : Type u_2} [AddCommMonoid A] {p : MvPolynomial σ R} {b : (σ →₀ ℕ) → R → A} : Finsupp.sum (AddMonoidAlgebra.coeff p) b = ∑ m ∈ MvPolynomial.support p, b m (MvPolynomial.coeff m p) := by
-  apply _root_.MvPolynomial.sum_def <;> assumption
+  apply _root_.MvPolynomial.sum_def
 
 theorem MvPowerSeries.coeff_mul_eq_coeff_trunc'_mul_trunc'.{u_1, u_2} {σ : Type u_1} {R : Type u_2} [DecidableEq σ] [CommSemiring R] (n : σ →₀ ℕ) (f g : MvPowerSeries σ R) {m : σ →₀ ℕ} (h : m ≤ n) : (MvPowerSeries.coeff m : MvPowerSeries σ R → R) (f * g) = MvPolynomial.coeff m ((MvPowerSeries.trunc' R n : MvPowerSeries σ R → MvPolynomial σ R) f * (MvPowerSeries.trunc' R n : MvPowerSeries σ R → MvPolynomial σ R) g) := by
-  intros; simp_all [_root_.MvPowerSeries.coeff_trunc'_mul_trunc'_eq_coeff_mul]
+  simp_all [_root_.MvPowerSeries.coeff_trunc'_mul_trunc'_eq_coeff_mul]
 
 theorem CompatibilityTheory.MvPowerSeries.coeff_truncFinset.{u_1, u_2} {σ : Type u_1} {R : Type u_2} [CommSemiring R] {s : Finset (σ →₀ ℕ)} [DecidableEq σ] {x : σ →₀ ℕ} (p : MvPowerSeries σ R) : MvPolynomial.coeff x ((MvPowerSeries.truncFinset R s : MvPowerSeries σ R → MvPolynomial σ R) p) = if x ∈ s then (MvPowerSeries.coeff x : MvPowerSeries σ R → R) p else (0 : R) := by
-  apply _root_.MvPowerSeries.coeff_truncFinset <;> assumption
+  apply _root_.MvPowerSeries.coeff_truncFinset
 
 theorem CompatibilityTheory.MvPowerSeries.coeff_trunc'_mul_trunc'_eq_coeff_mul.{u_1, u_2} {σ : Type u_1} {R : Type u_2} [DecidableEq σ] [CommSemiring R] (n : σ →₀ ℕ) (f g : MvPowerSeries σ R) {m : σ →₀ ℕ} (h : m ≤ n) : MvPolynomial.coeff m ((MvPowerSeries.trunc' R n : MvPowerSeries σ R → MvPolynomial σ R) f * (MvPowerSeries.trunc' R n : MvPowerSeries σ R → MvPolynomial σ R) g) = (MvPowerSeries.coeff m : MvPowerSeries σ R → R) (f * g) := by
-  apply _root_.MvPowerSeries.coeff_trunc'_mul_trunc'_eq_coeff_mul <;> assumption
+  apply _root_.MvPowerSeries.coeff_trunc'_mul_trunc'_eq_coeff_mul; assumption
 
 theorem CompatibilityTheory.MvPowerSeries.coeff_truncTotal_eq_ite.{u_1, u_2} {σ : Type u_1} {R : Type u_2} {n : ℕ} [Finite σ] [CommSemiring R] (p : MvPowerSeries σ R) {x : σ →₀ ℕ} : MvPolynomial.coeff x ((MvPowerSeries.truncTotal n : MvPowerSeries σ R → MvPolynomial σ R) p) = if (Finsupp.degree : (σ →₀ ℕ) → ℕ) x < n then (MvPowerSeries.coeff x : MvPowerSeries σ R → R) p else (0 : R) := by
-  apply _root_.MvPowerSeries.coeff_truncTotal_eq_ite <;> assumption
+  apply _root_.MvPowerSeries.coeff_truncTotal_eq_ite
 
 theorem CompatibilityTheory.Polynomial.coeff_homogenize.{u_1} {R : Type u_1} [CommSemiring R] (p : Polynomial R) (n : ℕ) (m : Fin (2 : ℕ) →₀ ℕ) : MvPolynomial.coeff m (Polynomial.homogenize p n) = if (m : Fin (2 : ℕ) → ℕ) (0 : Fin (2 : ℕ)) + (m : Fin (2 : ℕ) → ℕ) (1 : Fin (2 : ℕ)) = n then Polynomial.coeff p ((m : Fin (2 : ℕ) → ℕ) (0 : Fin (2 : ℕ))) else (0 : R) := by
-  apply _root_.Polynomial.coeff_homogenize <;> assumption
+  apply _root_.Polynomial.coeff_homogenize
 
 theorem CompatibilityTheory.MvPolynomial.coe_def.{u_1, u_2} {σ : Type u_1} {R : Type u_2} [CommSemiring R] (φ : MvPolynomial σ R) : (↑φ : MvPowerSeries σ R) = fun (n : σ →₀ ℕ) => MvPolynomial.coeff n φ := by
-  apply _root_.MvPolynomial.coe_def <;> assumption
+  apply _root_.MvPolynomial.coe_def
 
 theorem CompatibilityTheory.MvPolynomial.coeff_add_pow.{u_1} {R : Type u_1} [CommSemiring R] (d : Fin (2 : ℕ) →₀ ℕ) (n : ℕ) : MvPolynomial.coeff d ((MvPolynomial.X (0 : Fin (2 : ℕ)) + MvPolynomial.X (1 : Fin (2 : ℕ))) ^ n) = (↑(if ((d : Fin (2 : ℕ) → ℕ) (0 : Fin (2 : ℕ)), (d : Fin (2 : ℕ) → ℕ) (1 : Fin (2 : ℕ))) ∈ Finset.HasAntidiagonal.antidiagonal n then Nat.choose n ((d : Fin (2 : ℕ) → ℕ) (0 : Fin (2 : ℕ))) else (0 : ℕ)) : R) := by
-  apply _root_.MvPolynomial.coeff_add_pow <;> assumption
+  apply _root_.MvPolynomial.coeff_add_pow
 
 theorem CompatibilityTheory.MvPolynomial.coeff_expand_of_not_dvd.{u_1, u_3} {σ : Type u_1} {R : Type u_3} [CommSemiring R] {p : ℕ} (φ : MvPolynomial σ R) {m : σ →₀ ℕ} {i : σ} (h : ¬p ∣ (m : σ → ℕ) i) : MvPolynomial.coeff m ((MvPolynomial.expand p : MvPolynomial σ R → MvPolynomial σ R) φ) = (0 : R) := by
   apply _root_.MvPolynomial.coeff_expand_of_not_dvd <;> assumption
 
 theorem CompatibilityTheory.MvPolynomial.coeff_linearCombination_X_pow.{u_1, u_2} {R : Type u_1} {σ : Type u_2} [CommSemiring R] (a : σ →₀ R) (s : σ →₀ ℕ) (n : ℕ) : MvPolynomial.coeff s ((Finsupp.linearCombination R MvPolynomial.X : (σ →₀ R) → MvPolynomial σ R) a ^ n) = if (Finsupp.sum s fun (x : σ) (m : ℕ) => m) = n then (↑(Finsupp.multinomial s) : R) * Finsupp.prod s fun (r : σ) (m : ℕ) => (a : σ → R) r ^ m else (0 : R) := by
-  apply _root_.MvPolynomial.coeff_linearCombination_X_pow <;> assumption
+  apply _root_.MvPolynomial.coeff_linearCombination_X_pow
 
 @[simp 1100] theorem CompatibilityTheory.MvPolynomial.coeff_modMonomial_of_le.{u_1, u_2} {σ : Type u_1} {R : Type u_2} [CommSemiring R] {s' s : σ →₀ ℕ} (x : MvPolynomial σ R) (h : s ≤ s') : MvPolynomial.coeff s' (MvPolynomial.modMonomial x s) = (0 : R) := by
-  apply _root_.MvPolynomial.coeff_modMonomial_of_le <;> assumption
+  apply _root_.MvPolynomial.coeff_modMonomial_of_le; assumption
 
 theorem CompatibilityTheory.MvPolynomial.coeff_mul.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] [DecidableEq σ] (p q : MvPolynomial σ R) (n : σ →₀ ℕ) : MvPolynomial.coeff n (p * q) = ∑ x ∈ Finset.HasAntidiagonal.antidiagonal n, MvPolynomial.coeff (Prod.fst x) p * MvPolynomial.coeff (Prod.snd x) q := by
-  apply _root_.MvPolynomial.coeff_mul <;> assumption
+  apply _root_.MvPolynomial.coeff_mul
 
 @[simp 1100] theorem CompatibilityTheory.MvPolynomial.coeff_neg.{u, u_1} {R : Type u} (σ : Type u_1) [CommRing R] (m : σ →₀ ℕ) (p : MvPolynomial σ R) : MvPolynomial.coeff m (-p) = -MvPolynomial.coeff m p := by
-  apply _root_.MvPolynomial.coeff_neg <;> assumption
+  apply _root_.MvPolynomial.coeff_neg
 
 theorem CompatibilityTheory.MvPolynomial.coeff_rename_eq_zero.{u_1, u_2, u_4} {σ : Type u_1} {τ : Type u_2} {R : Type u_4} [CommSemiring R] (f : σ → τ) (φ : MvPolynomial σ R) (d : τ →₀ ℕ) (h : ∀ (u : σ →₀ ℕ), Finsupp.mapDomain f u = d → MvPolynomial.coeff u φ = (0 : R)) : MvPolynomial.coeff d ((MvPolynomial.rename f : MvPolynomial σ R → MvPolynomial τ R) φ) = (0 : R) := by
-  apply _root_.MvPolynomial.coeff_rename_eq_zero <;> assumption
+  apply _root_.MvPolynomial.coeff_rename_eq_zero; assumption
 
 @[simp 1100] theorem CompatibilityTheory.MvPolynomial.coeff_single_X.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] [DecidableEq σ] (s s' : σ) (n : ℕ) : MvPolynomial.coeff (fun₀ | s' => n) (MvPolynomial.X s) = if n = (1 : ℕ) ∧ s = s' then (1 : R) else (0 : R) := by
-  apply _root_.MvPolynomial.coeff_single_X <;> assumption
+  apply _root_.MvPolynomial.coeff_single_X
 
 theorem CompatibilityTheory.MvPolynomial.coeff_uniqueAlgEquiv_symm.{u, u_1} (R : Type u) {σ : Type u_1} [CommSemiring R] [Unique σ] (P : Polynomial R) (d : σ →₀ ℕ) : MvPolynomial.coeff d ((AlgEquiv.symm (MvPolynomial.uniqueAlgEquiv R σ) : Polynomial R → MvPolynomial σ R) P) = Polynomial.coeff P ((d : σ → ℕ) Inhabited.default) := by
-  apply _root_.MvPolynomial.coeff_uniqueAlgEquiv_symm <;> assumption
+  apply _root_.MvPolynomial.coeff_uniqueAlgEquiv_symm
 
 theorem CompatibilityTheory.MvPolynomial.coeff_X_mul'.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] [DecidableEq σ] (m : σ →₀ ℕ) (s : σ) (p : MvPolynomial σ R) : MvPolynomial.coeff m (MvPolynomial.X s * p) = if s ∈ Finsupp.support m then MvPolynomial.coeff (m - fun₀ | s => (1 : ℕ)) p else (0 : R) := by
-  apply _root_.MvPolynomial.coeff_X_mul' <;> assumption
+  apply _root_.MvPolynomial.coeff_X_mul'
 
 @[simp 1100] theorem CompatibilityTheory.MvPolynomial.coeff_zero_one.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] : MvPolynomial.coeff (0 : σ →₀ ℕ) (1 : MvPolynomial σ R) = (1 : R) := by
-  apply _root_.MvPolynomial.coeff_zero_one <;> assumption
+  apply _root_.MvPolynomial.coeff_zero_one
 
 theorem CompatibilityTheory.MvPolynomial.degreeOf_sub_lt.{u, u_1} {R : Type u} {σ : Type u_1} [CommRing R] {x : σ} {f g : MvPolynomial σ R} {k : ℕ} (h : (0 : ℕ) < k) (hf : ∀ m ∈ MvPolynomial.support f, k ≤ (m : σ → ℕ) x → MvPolynomial.coeff m f = MvPolynomial.coeff m g) (hg : ∀ m ∈ MvPolynomial.support g, k ≤ (m : σ → ℕ) x → MvPolynomial.coeff m f = MvPolynomial.coeff m g) : MvPolynomial.degreeOf x (f - g) < k := by
   apply _root_.MvPolynomial.degreeOf_sub_lt <;> assumption
 
 theorem CompatibilityTheory.MvPolynomial.eval₂_eq.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁] (g : R →+* S₁) (X : σ → S₁) (f : MvPolynomial σ R) : MvPolynomial.eval₂ g X f = ∑ d ∈ MvPolynomial.support f, (g : R → S₁) (MvPolynomial.coeff d f) * ∏ i ∈ Finsupp.support d, X i ^ (d : σ → ℕ) i := by
-  apply _root_.MvPolynomial.eval₂_eq <;> assumption
+  apply _root_.MvPolynomial.eval₂_eq
 
 theorem CompatibilityTheory.MvPolynomial.eval_eq'.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] [Fintype σ] (X : σ → R) (f : MvPolynomial σ R) : (MvPolynomial.eval X : MvPolynomial σ R → R) f = ∑ d ∈ MvPolynomial.support f, MvPolynomial.coeff d f * ∏ i : σ, X i ^ (d : σ → ℕ) i := by
-  apply _root_.MvPolynomial.eval_eq' <;> assumption
+  apply _root_.MvPolynomial.eval_eq'
 
 theorem CompatibilityTheory.MvPolynomial.finSuccEquiv_coeff_coeff.{u} {R : Type u} [CommSemiring R] {n : ℕ} (m : Fin n →₀ ℕ) (f : MvPolynomial (Fin (n + (1 : ℕ))) R) (i : ℕ) : MvPolynomial.coeff m (Polynomial.coeff ((MvPolynomial.finSuccEquiv R n : MvPolynomial (Fin (n + (1 : ℕ))) R → Polynomial (MvPolynomial (Fin n) R)) f) i) = MvPolynomial.coeff (Finsupp.cons i m) f := by
-  apply _root_.MvPolynomial.finSuccEquiv_coeff_coeff <;> assumption
+  apply _root_.MvPolynomial.finSuccEquiv_coeff_coeff
 
 theorem CompatibilityTheory.MvPolynomial.irreducible_of_disjoint_support.{u_1, u_2} {n : Type u_1} {R : Type u_2} [CommRing R] [IsDomain R] {f : MvPolynomial n R} (nontrivial : Finset.Nontrivial (MvPolynomial.support f)) {d : n →₀ ℕ} (hd : d ∈ MvPolynomial.support f) {i : n} (hdi : (d : n → ℕ) i = (1 : ℕ)) (disjoint : Set.PairwiseDisjoint (↑(MvPolynomial.support f) : Set (n →₀ ℕ)) Finsupp.support) (isPrimitive : ∀ (r : R), (∀ (d : n →₀ ℕ), r ∣ MvPolynomial.coeff d f) → IsUnit r) : Irreducible f := by
   apply _root_.MvPolynomial.irreducible_of_disjoint_support <;> assumption
 
 theorem CompatibilityTheory.MvPolynomial.mem_coeffs_iff.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] {p : MvPolynomial σ R} {c : R} : c ∈ MvPolynomial.coeffs p ↔ ∃ n ∈ MvPolynomial.support p, c = MvPolynomial.coeff n p := by
-  apply _root_.MvPolynomial.mem_coeffs_iff <;> assumption
+  apply _root_.MvPolynomial.mem_coeffs_iff
 
 theorem CompatibilityTheory.MvPolynomial.mem_image_comap_C_basicOpen.{u_1, u_2} {R : Type u_2} [CommRing R] {σ : Type u_1} (f : MvPolynomial σ R) (x : PrimeSpectrum R) : x ∈ PrimeSpectrum.comap MvPolynomial.C '' (↑(PrimeSpectrum.basicOpen f) : Set (PrimeSpectrum (MvPolynomial σ R))) ↔ ∃ (i : σ →₀ ℕ), MvPolynomial.coeff i f ∉ PrimeSpectrum.asIdeal x := by
-  apply _root_.MvPolynomial.mem_image_comap_C_basicOpen <;> assumption
+  apply _root_.MvPolynomial.mem_image_comap_C_basicOpen
 
 theorem CompatibilityTheory.MvPolynomial.optionEquivLeft_coeff_coeff.{u, u_1} (R : Type u) {σ : Type u_1} [CommSemiring R] (p : MvPolynomial (Option σ) R) (m : ℕ) (d : σ →₀ ℕ) : MvPolynomial.coeff d (Polynomial.coeff ((MvPolynomial.optionEquivLeft R σ : MvPolynomial (Option σ) R → Polynomial (MvPolynomial σ R)) p) m) = MvPolynomial.coeff (Finsupp.optionElim m d) p := by
-  apply _root_.MvPolynomial.optionEquivLeft_coeff_coeff <;> assumption
+  apply _root_.MvPolynomial.optionEquivLeft_coeff_coeff
 
 theorem CompatibilityTheory.MvPolynomial.support_sub_monomial_sub_monomial_subset.{u, u_1} {R : Type u} {σ : Type u_1} [CommRing R] (p : MvPolynomial σ R) [DecidableEq σ] (d d' : σ →₀ ℕ) (c : R) (hdd' : d ≠ d') (hc : MvPolynomial.coeff d p = c) : MvPolynomial.support (p - ((MvPolynomial.monomial d : R → MvPolynomial σ R) c - (MvPolynomial.monomial d' : R → MvPolynomial σ R) c)) ⊆ Finset.erase (MvPolynomial.support p) d ∪ {d'} := by
   apply _root_.MvPolynomial.support_sub_monomial_sub_monomial_subset <;> assumption
 
 theorem CompatibilityTheory.MvPolynomial.totalDegree_eq_zero_iff_eq_C.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] {p : MvPolynomial σ R} : MvPolynomial.totalDegree p = (0 : ℕ) ↔ p = (MvPolynomial.C : R → MvPolynomial σ R) (MvPolynomial.coeff (0 : σ →₀ ℕ) p) := by
-  apply _root_.MvPolynomial.totalDegree_eq_zero_iff_eq_C <;> assumption
+  apply _root_.MvPolynomial.totalDegree_eq_zero_iff_eq_C
 
 theorem CompatibilityTheory.MvPowerSeries.coeff_truncFinset_eq_zero.{u_1, u_2} {σ : Type u_1} {R : Type u_2} [CommSemiring R] {s : Finset (σ →₀ ℕ)} {x : σ →₀ ℕ} (p : MvPowerSeries σ R) (h : x ∉ s) : MvPolynomial.coeff x ((MvPowerSeries.truncFinset R s : MvPowerSeries σ R → MvPolynomial σ R) p) = (0 : R) := by
-  apply _root_.MvPowerSeries.coeff_truncFinset_eq_zero <;> assumption
+  apply _root_.MvPowerSeries.coeff_truncFinset_eq_zero; assumption
 
 theorem CompatibilityTheory.MvPowerSeries.coeff_trunc_mul_trunc_eq_coeff_mul.{u_1, u_2} {σ : Type u_1} {R : Type u_2} [DecidableEq σ] [CommSemiring R] (n : σ →₀ ℕ) (f g : MvPowerSeries σ R) {m : σ →₀ ℕ} (h : m < n) : MvPolynomial.coeff m ((MvPowerSeries.trunc R n : MvPowerSeries σ R → MvPolynomial σ R) f * (MvPowerSeries.trunc R n : MvPowerSeries σ R → MvPolynomial σ R) g) = (MvPowerSeries.coeff m : MvPowerSeries σ R → R) (f * g) := by
-  apply _root_.MvPowerSeries.coeff_trunc_mul_trunc_eq_coeff_mul <;> assumption
+  apply _root_.MvPowerSeries.coeff_trunc_mul_trunc_eq_coeff_mul; assumption
 
 theorem CompatibilityTheory.MvPowerSeries.coeff_truncTotal_eq_zero.{u_1, u_2} {σ : Type u_1} {R : Type u_2} {n : ℕ} [Finite σ] [CommSemiring R] (p : MvPowerSeries σ R) {x : σ →₀ ℕ} (h : n ≤ (Finsupp.degree : (σ →₀ ℕ) → ℕ) x) : MvPolynomial.coeff x ((MvPowerSeries.truncTotal n : MvPowerSeries σ R → MvPolynomial σ R) p) = (0 : R) := by
-  apply _root_.MvPowerSeries.coeff_truncTotal_eq_zero <;> assumption
+  apply _root_.MvPowerSeries.coeff_truncTotal_eq_zero; assumption
 
 theorem CompatibilityTheory.MvPowerSeries.pderiv_inv'.{u_1, u_2} {σ : Type u_1} {R : Type u_2} {i : σ} [Field R] (f : MvPowerSeries σ R) : (MvPowerSeries.pderiv R i : MvPowerSeries σ R → MvPowerSeries σ R) f⁻¹ = -f⁻¹ ^ (2 : ℕ) * (MvPowerSeries.pderiv R i : MvPowerSeries σ R → MvPowerSeries σ R) f := by
-  apply _root_.MvPowerSeries.pderiv_inv' <;> assumption
+  apply _root_.MvPowerSeries.pderiv_inv'
 
 end
 
