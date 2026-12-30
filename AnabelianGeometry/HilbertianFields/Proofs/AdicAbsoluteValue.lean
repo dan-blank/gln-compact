@@ -15,10 +15,12 @@ theorem finiteMultiplicity_of_ne_zero {x : R} (h : ∀ z : R, (∀ n, x ^ n ∣ 
   exact hz (h z (FiniteMultiplicity.not_iff_forall.1 hf))
 
 omit [IsDomain R] in
-theorem halfPowMultiplicity_zero (x : R) : halfPowMultiplicity x 0 = 0 := by simp [halfPowMultiplicity]
+theorem halfPowMultiplicity_zero (x : R) : halfPowMultiplicity x 0 = 0 := by simp only [halfPowMultiplicity,
+    ↓reduceIte]
 
 omit [IsDomain R] in
-theorem halfPowMultiplicity_of_ne_zero (x : R) {z : R} (hz : z ≠ 0) : halfPowMultiplicity x z = (1 / 2) ^ multiplicity x z := by simp [halfPowMultiplicity, hz]
+theorem halfPowMultiplicity_of_ne_zero (x : R) {z : R} (hz : z ≠ 0) : halfPowMultiplicity x z = (1 / 2) ^ multiplicity x z := by simp only [halfPowMultiplicity,
+    hz, ↓reduceIte, one_div, inv_pow]
 
 omit [IsDomain R] in
 theorem halfPowMultiplicity_nonneg (x z : R) : 0 ≤ halfPowMultiplicity x z := by

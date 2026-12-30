@@ -20,7 +20,8 @@ theorem mem_lifts_of_monic_dvd_separable {F Ω : Type} [Field F] [Field Ω] [Alg
         rw [hu, map_mul, aeval_def a g, ← eval_map, (isRoot_of_mem_roots ha).eq_zero, zero_mul]
       rwa [aeval_map_algebraMap] at e
     have sa : IsSeparable F a := hs.of_dvd (minpoly.dvd F a hr)
-    exact ⟨X - C ⟨a, mem_separableClosure_iff.2 sa⟩, by simp⟩
+    exact ⟨X - C ⟨a, mem_separableClosure_iff.2 sa⟩, by simp only [coe_mapRingHom,
+        Polynomial.map_sub, map_X, map_C, IntermediateField.algebraMap_apply]⟩
   rw [← lifts_iff_liftsRing, lifts_iff_coeff_lifts] at h1
   refine (lifts_iff_coeff_lifts _).2 fun n => ?_
   obtain ⟨⟨y, hy⟩, e⟩ := h1 n

@@ -25,7 +25,7 @@ theorem exists_abelian_normal_of_commute_conjugates {G : Type} [Group G] (y : G)
     rintro _ ⟨u, rfl⟩
     exact h u
   have hy' : ∀ z ∈ Subgroup.centralizer (Set.range fun g : G => g * y * g⁻¹), z * y = y * z := fun z hz =>
-    (Subgroup.mem_centralizer_iff.1 hz y ⟨1, by simp⟩).symm
+    (Subgroup.mem_centralizer_iff.1 hz y ⟨1, by simp only [one_mul, inv_one, mul_one]⟩).symm
   generalize Subgroup.centralizer (Set.range fun g : G => g * y * g⁻¹) = Z at hZ hy hy'
   refine ⟨Z ⊓ Subgroup.centralizer (Z : Set G), ⟨fun n hn g => ⟨hZ.conj_mem n hn.1 g, ?_⟩⟩,
     ⟨hy, Subgroup.mem_centralizer_iff.2 hy'⟩, fun a ha b hb => Subgroup.mem_centralizer_iff.1 hb.2 a ha.1⟩

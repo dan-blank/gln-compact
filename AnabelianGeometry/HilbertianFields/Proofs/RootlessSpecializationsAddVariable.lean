@@ -21,11 +21,12 @@ theorem ext (hD : HilbertianFields.MonicRootDegreeBound) : HilbertianFields.Root
       Eventually.choice (ex.mono fun φ h => by simpa only [not_forall, not_not] using h)
     obtain ⟨D, hDg⟩ : ∃ D, ∀ i, (h.coeff i).natDegree ≤ D := ⟨h.support.sup fun i => (h.coeff i).natDegree, fun i => by
       by_cases c : h.coeff i = 0
-      · simp [c]
+      · simp only [c, natDegree_zero, zero_le]
       · exact Finset.le_sup (f := fun i => (h.coeff i).natDegree) (mem_support_iff.2 c)⟩
     have fin : {c : K | d.eval (algebraMap K R c) = 0}.Finite :=
       (d.roots.toFinset.finite_toSet.preimage (algebraMap K R).injective.injOn).subset fun c hc => by
-        simpa [d0] using hc
+        simpa only [Set.mem_preimage, SetLike.mem_coe, Multiset.mem_toFinset, mem_roots', ne_eq, d0,
+            not_false_eq_true, IsRoot.def, true_and, Set.mem_ofPred_eq] using hc
     obtain ⟨s, hs, sc⟩ := fin.infinite_compl.exists_subset_card_eq (D + 1)
     have val : ∀ c ∈ s, ∃ r : R, ∀ᶠ φ : R →ₐ[K] K in U, φ r = (ξ φ).eval c := fun c hc => by
       refine G.2 (h.map (evalRingHom (algebraMap K R c))) _ (mo.map _)
@@ -37,9 +38,12 @@ theorem ext (hD : HilbertianFields.MonicRootDegreeBound) : HilbertianFields.Root
         have h2 : (evalRingHom c).comp (mapAlgHom φ).toRingHom = φ.toRingHom.comp (evalRingHom (algebraMap K R c)) := by
           refine Polynomial.ringHom_ext (fun x => ?_) ?_
           · rw [RingHom.comp_apply, hm]
-            simp
+            simp only [AlgHom.toRingHom_eq_coe, map_C, RingHom.coe_coe, coe_evalRingHom, eval_C,
+                RingHom.coe_comp, Function.comp_apply]
           · rw [RingHom.comp_apply, hm]
-            simp
+            simp only [AlgHom.toRingHom_eq_coe, map_X, coe_evalRingHom, eval_X, RingHom.coe_comp,
+                RingHom.coe_coe, Function.comp_apply, AlgHom.commutes, Algebra.algebraMap_self,
+                RingHom.id_apply]
         rw [Polynomial.map_map, h2, ← Polynomial.map_map] at h1
         exact h1
     choose! r hr using val

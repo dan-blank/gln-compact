@@ -22,8 +22,8 @@ theorem compactSpace_galoisGroup : CompactSpace Gal(E/K) := ⟨isCompact_iff_ult
     rw [← a, σ.commutes]
   let f : E →ₐ[K] E :=
     { toFun := t
-      map_one' := by simpa using cm 1
-      map_zero' := by simpa using cm 0
+      map_one' := by simpa only [map_one] using cm 1
+      map_zero' := by simpa only [map_zero] using cm 0
       map_mul' := fun x y => by
         obtain ⟨σ, a, b, c⟩ := three x y (x * y)
         rw [← a, ← b, ← c, map_mul]
@@ -42,6 +42,6 @@ theorem compactSpace_galoisGroup : CompactSpace Gal(E/K) := ⟨isCompact_iff_ult
   have m : τ⁻¹ * σ ∈ F.fixingSubgroup := (IntermediateField.mem_fixingSubgroup_iff _ _).2 fun x hx => by
     rw [AlgEquiv.mul_apply, e ⟨x, hx⟩]
     exact τ.symm_apply_apply x
-  simpa using hF m⟩
+  simpa only [Set.mem_preimage, mul_inv_cancel_left] using hF m⟩
 
 end HilbertianFields.HilbertianProofs.GaloisOrbitsAndCompactnessLemmas

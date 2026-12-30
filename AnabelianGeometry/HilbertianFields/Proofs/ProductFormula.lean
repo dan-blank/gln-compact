@@ -15,8 +15,10 @@ theorem log_add_sum_nonneg_of_productFormula_key {K V : Type} [Field K] (v : V �
     have : v p x ≠ 1 := by
       intro h
       apply hp
-      simp [h]
-    simp [hW, this]
+      simp only [h, Real.one_rpow]
+    simp only [hW, ne_eq, Finset.coe_insert, Finset.coe_union, Set.Finite.coe_toFinset,
+        Set.mem_insert_iff, Set.mem_union, Set.mem_ofPred_eq, this, not_false_eq_true,
+        SetLike.mem_coe, true_or, or_true]
   rw [finprod_eq_prod_of_mulSupport_subset _ hsub] at hprod
   have hpos : ∀ p, 0 < v p x := fun p => (v p).pos hx
   have hlog : ∑ p ∈ W, β p * Real.log (v p x) = 0 := by
@@ -25,14 +27,16 @@ theorem log_add_sum_nonneg_of_productFormula_key {K V : Type} [Field K] (v : V �
     · rw [← h]
       exact Finset.sum_congr rfl fun p _ => (Real.log_rpow (hpos p) _).symm
     · exact fun p _ => (Real.rpow_pos_of_pos (hpos p) _).ne'
-  have hp0 : p0 ∈ W := by simp [hW]
+  have hp0 : p0 ∈ W := by simp only [hW, ne_eq, Finset.mem_insert, Finset.mem_union,
+      Set.Finite.mem_toFinset, Set.mem_ofPred_eq, true_or]
   rw [← Finset.add_sum_erase W _ hp0] at hlog
   have h1 : ∑ p ∈ W.erase p0, β p * Real.log (v p x) ≤ ∑ p ∈ W.erase p0, u p :=
     Finset.sum_le_sum fun p _ => hle p
   have h2 : ∑ p ∈ W.erase p0, u p ≤ ∑ p ∈ W, u p :=
     Finset.sum_le_sum_of_subset_of_nonneg (Finset.erase_subset _ _) fun p _ _ => hu0 p
   have h3 : ∑ p ∈ T, u p = ∑ p ∈ W, u p :=
-    Finset.sum_subset (by intro p hp; simp [hW, hp]) fun p _ hp => huT p hp
+    Finset.sum_subset (by intro p hp; simp only [hW, ne_eq, Finset.mem_insert, Finset.mem_union,
+        Set.Finite.mem_toFinset, Set.mem_ofPred_eq, hp, or_true]) fun p _ hp => huT p hp
   linarith
 
 theorem hilbertianProductFormula_of_liouvilleBound (h1 : HilbertianFields.HilbertianOfRootlessHilbertian) (h2 : HilbertianFields.RootlessHilbertianOfLiouvilleBound) (h3 : HilbertianFields.RootSpanAbsoluteValueBound) : HilbertianFields.HilbertianProductFormula := by
@@ -46,7 +50,7 @@ theorem hilbertianProductFormula_of_liouvilleBound (h1 : HilbertianFields.Hilber
   refine h2 ℕ K Unit (hyperfilter ℕ) (fun j => a ^ j) (fun _ => v p0) (fun j => pow_ne_zero _ ha0) ?_ ?_
   · intro _
     have := (tendsto_pow_atTop_nhds_zero_of_lt_one (hapos p0).le ha1).mono_left hU
-    simpa [map_pow] using this
+    simpa only [map_pow] using this
   intro g
   obtain ⟨Ta, hTa⟩ : ∃ Ta : Finset V, Ta = (hpf a ha0).1.toFinset := ⟨_, rfl⟩
   obtain ⟨s, hs⟩ : ∃ s : V → ℝ, s = fun p => β p * Real.log (max 1 (v p a)) := ⟨_, rfl⟩
@@ -54,8 +58,9 @@ theorem hilbertianProductFormula_of_liouvilleBound (h1 : HilbertianFields.Hilber
     rw [hs]
     exact mul_nonneg (hβ p).le (Real.log_nonneg (le_max_left _ _))
   have hsT : ∀ p, p ∉ Ta → s p = 0 := fun p hp => by
-    have : v p a = 1 := by simpa [hTa] using hp
-    simp [hs, this]
+    have : v p a = 1 := by simpa only [hTa, ne_eq, Set.Finite.mem_toFinset, Set.mem_ofPred_eq,
+        Decidable.not_not] using hp
+    simp only [hs, this, max_self, Real.log_one, mul_zero]
   have hL : 0 < - Real.log (v p0 a) := by
     have := Real.log_neg (hapos p0) ha1
     linarith
@@ -68,7 +73,8 @@ theorem hilbertianProductFormula_of_liouvilleBound (h1 : HilbertianFields.Hilber
     h3 ℕ K V (hyperfilter ℕ) (fun j => a ^ j) g v (fun x hx => (hpf x hx).1) Δ hΔ
   obtain ⟨T, hT⟩ : ∃ T : Finset V, T = hBf.toFinset ∪ Ta := ⟨_, rfl⟩
   have hST : ∑ p ∈ Ta, s p = ∑ p ∈ T, s p :=
-    Finset.sum_subset (by intro p hp; simp [hT, hp]) fun p _ hp => hsT p hp
+    Finset.sum_subset (by intro p hp; simp only [hT, ne_eq, Finset.mem_union,
+        Set.Finite.mem_toFinset, Set.mem_ofPred_eq, hp, or_true]) fun p _ hp => hsT p hp
   have hev : ∀ᶠ j : ℕ in (hyperfilter ℕ : Filter ℕ),
       β p0 * Real.log B0 + ∑ p ∈ T, β p * Real.log (B p) < (j : ℝ) :=
     (tendsto_natCast_atTop_atTop.eventually_gt_atTop _).filter_mono hU
@@ -80,9 +86,11 @@ theorem hilbertianProductFormula_of_liouvilleBound (h1 : HilbertianFields.Hilber
     (fun p => add_nonneg (mul_nonneg (hβ p).le (Real.log_nonneg (hB1 p)))
       (mul_nonneg (by positivity) (hs0 p)))
     (fun p hp => by
-      have hp' : p ∉ hBf.toFinset ∧ p ∉ Ta := by simpa [hT, not_or] using hp
-      have hb : B p = 1 := by simpa using hp'.1
-      simp [hb, hsT p hp'.2])
+      have hp' : p ∉ hBf.toFinset ∧ p ∉ Ta := by simpa only [ne_eq, Set.Finite.mem_toFinset,
+          Set.mem_ofPred_eq, Decidable.not_not, hT, Finset.mem_union, not_or] using hp
+      have hb : B p = 1 := by simpa only [ne_eq, Set.Finite.mem_toFinset, Set.mem_ofPred_eq,
+          Decidable.not_not] using hp'.1
+      simp only [hb, Real.log_one, mul_zero, hsT p hp'.2, add_zero])
     (fun p => by
       have hm : (0 : ℝ) < max 1 (v p a) := lt_of_lt_of_le one_pos (le_max_left _ _)
       have hb : 0 < B p := lt_of_lt_of_le one_pos (hB1 p)
@@ -99,7 +107,7 @@ theorem hilbertianProductFormula_of_liouvilleBound (h1 : HilbertianFields.Hilber
       simp only [hs]
       linarith)
   rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← hST] at key
-  have j0' : v p0 (Δ j) ≤ B0 * (v p0 a ^ j) ^ N := by simpa [map_pow] using j0
+  have j0' : v p0 (Δ j) ≤ B0 * (v p0 a ^ j) ^ N := by simpa only [map_pow] using j0
   have hw : 0 < (v p0 a ^ j) ^ N := pow_pos (pow_pos (hapos p0) _) _
   have hB0pos : 0 < B0 := (pos_iff_pos_of_mul_pos (lt_of_lt_of_le (hpos p0) j0')).2 hw
   have e3 := Real.log_le_log (hpos p0) j0'

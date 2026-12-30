@@ -9,7 +9,8 @@ theorem aevalAeval_algHom_apply {E A B : Type} [Field E] [CommRing A] [CommRing 
   | add p q hp hq => simp only [map_add, hp, hq]
   | monomial n a =>
     rw [← C_mul_X_pow_eq_monomial]
-    simp [aeval_algHom_apply]
+    simp only [aevalAevalEquiv_apply_apply, map_mul, aeval_C, algebraMap_def, coe_mapRingHom,
+        map_pow, aeval_X, eval_mul, eval_map_algebraMap, aeval_algHom_apply, eval_pow, eval_C]
 
 theorem aevalAeval_eq_eval_aeval {E A : Type} [Field E] [CommRing A] [Algebra E A] (x y : A)
     (h : E[X][X]) : aevalAeval x y h = eval₂ (aeval x : E[X] →ₐ[E] A).toRingHom y h := by
@@ -17,7 +18,9 @@ theorem aevalAeval_eq_eval_aeval {E A : Type} [Field E] [CommRing A] [Algebra E 
   | add p q hp hq => simp only [map_add, eval₂_add, hp, hq]
   | monomial n a =>
     rw [eval₂_monomial, ← C_mul_X_pow_eq_monomial]
-    simp
+    simp only [aevalAevalEquiv_apply_apply, map_mul, aeval_C, algebraMap_def, coe_mapRingHom,
+        map_pow, aeval_X, eval_mul, eval_map_algebraMap, eval_pow, eval_C, AlgHom.toRingHom_eq_coe,
+        RingHom.coe_coe]
 
 variable {I : Type} (U : Ultrafilter I)
 
@@ -35,7 +38,8 @@ theorem aevalAeval_ultrapower {E : Type} [Field E] (t x : I → E) (h : E[X][X])
 theorem aeval_ultrapower {E : Type} [Field E] (t : I → E) (g : E[X]) :
     aeval (ultrapowerMk₂ U t) g = ultrapowerMk₂ U fun i => g.eval (t i) := by
   have := aevalAeval_ultrapower U t t (C g)
-  simpa [evalEval_C] using this
+  simpa only [aevalAevalEquiv_apply_apply, aeval_C, algebraMap_def, coe_mapRingHom,
+      eval_map_algebraMap, evalEval_C] using this
 
 theorem ultrapower_eq_zero_iff {E : Type} [Field E] (x : I → E) : ultrapowerMk₂ U x = 0 ↔ ∀ᶠ i in U, x i = 0 := by
   rw [← map_zero (ultrapowerMk₂ U), ultrapower_eq_iff]; rfl
@@ -55,12 +59,12 @@ theorem exists_algEquiv_ultrapower_termwise (F : IntermediateField K (FieldUltra
     ∃ τ : Gal(FieldUltrapower₂ U E/F), ∀ z : I → E, τ (ultrapowerMk₂ U z) = ultrapowerMk₂ U fun i => a i (z i) := by
   have hb : Function.Bijective (ultrapowerGaloisHom U a) := ⟨(ultrapowerGaloisHom U a).injective, fun z => by
     obtain ⟨w, rfl⟩ := Ideal.Quotient.mk_surjective z
-    exact ⟨ultrapowerMk₂ U fun i => (a i).symm (w i), by rw [ultrapowerGaloisHom_apply]; simp⟩⟩
+    exact ⟨ultrapowerMk₂ U fun i => (a i).symm (w i), by rw [ultrapowerGaloisHom_apply]; simp only [AlgEquiv.apply_symm_apply]⟩⟩
   refine ⟨AlgEquiv.ofRingEquiv (f := RingEquiv.ofBijective _ hb) fun x => ?_, fun z => rfl⟩
   obtain ⟨w, hw⟩ := hF x x.2
   change ultrapowerGaloisHom U a x = x
   rw [hw, ultrapowerGaloisHom_apply]
-  simp
+  simp only [AlgEquiv.commutes]
 
 def termwiseGaloisSubgroup (F : IntermediateField K (FieldUltrapower₂ U E)) : Subgroup Gal(FieldUltrapower₂ U E/F) where
   carrier := {τ | ∃ a : I → Gal(E/K), ∀ z : I → E, τ (ultrapowerMk₂ U z) = ultrapowerMk₂ U fun i => a i (z i)}
@@ -69,7 +73,7 @@ def termwiseGaloisSubgroup (F : IntermediateField K (FieldUltrapower₂ U E)) : 
   inv_mem' := fun {τ} ⟨a, ha⟩ => ⟨a⁻¹, fun z => by
     apply τ.injective
     rw [ha, ← AlgEquiv.mul_apply, mul_inv_cancel]
-    simp [AlgEquiv.aut_inv]⟩
+    simp only [AlgEquiv.one_apply, Pi.inv_apply, AlgEquiv.aut_inv, AlgEquiv.apply_symm_apply]⟩
 
 theorem fixed [IsGalois K E] (F : IntermediateField K (FieldUltrapower₂ U E))
     (hF : ∀ z ∈ F, ∃ w : I → K, z = ultrapowerMk₂ U fun i => algebraMap K E (w i)) (z : FieldUltrapower₂ U E) (hz : ∀ τ ∈ termwiseGaloisSubgroup U F, τ z = z) :

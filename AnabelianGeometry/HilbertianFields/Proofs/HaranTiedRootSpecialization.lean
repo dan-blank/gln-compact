@@ -8,7 +8,8 @@ theorem UltrapowerGaloisAction.mem_of_isSeparable_generic_ultrapower (hL : Monic
     (hι : ∀ r, ι r = ultrapowerMk₂ U fun φ => algebraMap K E (φ r)) (hi : Function.Injective ι) (F : IntermediateField K (FieldUltrapower₂ U E))
     (hF : ∀ z, z ∈ F ↔ ∃ a b, z = ι a / ι b) (w : (R →ₐ[K] K) → K) (z : FieldUltrapower₂ U E)
     (hz : z = ultrapowerMk₂ U fun φ => algebraMap K E (w φ)) (hs : IsSeparable F z) : z ∈ F := by
-  let ι' : R →+* F := ι.toRingHom.codRestrict F fun r => (hF _).2 ⟨r, 1, by simp⟩
+  let ι' : R →+* F := ι.toRingHom.codRestrict F fun r => (hF _).2 ⟨r, 1, by simp only [AlgHom.toRingHom_eq_coe,
+      RingHom.coe_coe, map_one, div_one]⟩
   obtain ⟨h, d, d0, hm, hsep, he⟩ := hL R F (FieldUltrapower₂ U E) ι' z (fun p q e => hi (congrArg Subtype.val e))
     (fun y => by
       obtain ⟨a, b, e⟩ := (hF y).1 y.2
@@ -23,7 +24,7 @@ theorem UltrapowerGaloisAction.mem_of_isSeparable_generic_ultrapower (hL : Monic
     rw [hz, hι, ← map_mul]
     congr 1
     funext φ
-    simp
+    simp only [Pi.mul_apply, map_mul]
   rw [e1, e2, ← hom_eval₂, ultrapower_eq_zero_iff] at h0
   obtain ⟨r, hr⟩ := hU.2 h (fun φ => φ d * w φ) hm hsep (h0.mono fun φ e => by
     apply (algebraMap K E).injective
@@ -52,7 +53,8 @@ theorem haranTiedRootSpecialization_of_genericUltrafilter (hS : HilbertianFields
     obtain ⟨φ, h1, h2⟩ := (e.and (hU.1 r r0)).exists
     exact h2 ((map_eq_zero _).1 h1)
   let s : Fin n → FieldUltrapower₂ U E := fun i => ι (MvPolynomial.X i)
-  have es : MvPolynomial.aeval s = ι := MvPolynomial.algHom_ext fun i => by simp [s]
+  have es : MvPolynomial.aeval s = ι := MvPolynomial.algHom_ext fun i => by simp only [MvPolynomial.aeval_X,
+      s]
   have hs : AlgebraicIndependent K s := by
     rw [algebraicIndependent_iff_injective_aeval, es]; exact hi
   let F := adjoin K (Set.range s)
@@ -61,7 +63,8 @@ theorem haranTiedRootSpecialization_of_genericUltrafilter (hS : HilbertianFields
   have hF' : ∀ z ∈ F, ∃ w : _ → K, z = ultrapowerMk₂ U fun i => algebraMap K E (w i) := fun z hz => by
     obtain ⟨p, q, rfl⟩ := (hF z).1 hz
     by_cases q0 : q = 0
-    · exact ⟨0, by rw [q0, map_zero, div_zero, eq_comm, ultrapower_eq_zero_iff]; simp⟩
+    · exact ⟨0, by rw [q0, map_zero, div_zero, eq_comm, ultrapower_eq_zero_iff]; simp only [Pi.zero_apply,
+        map_zero, eventually_true]⟩
     refine ⟨fun φ => φ p / φ q, ?_⟩
     rw [div_eq_iff (fun e => q0 (hi (e.trans (map_zero ι).symm))), hι, hι, ← map_mul, ultrapower_eq_iff]
     exact (hU.1 q q0).mono fun φ e => by
@@ -73,7 +76,8 @@ theorem haranTiedRootSpecialization_of_genericUltrafilter (hS : HilbertianFields
     have : (fun φ => σ (t φ)) = ∑ i, σ (b i) • fun φ : MvPolynomial (Fin n) K →ₐ[K] K =>
         algebraMap K E (φ (MvPolynomial.X i)) := by
       funext φ
-      simp [t, Algebra.smul_def, mul_comm]
+      simp only [Algebra.smul_def, mul_comm, map_sum, map_mul, AlgHom.commutes, Finset.sum_apply,
+          Pi.mul_apply, Pi.algebraMap_apply, Algebra.algebraMap_self, RingHom.id_apply, t]
     rw [this, map_sum]
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [show s i = _ from hι _]

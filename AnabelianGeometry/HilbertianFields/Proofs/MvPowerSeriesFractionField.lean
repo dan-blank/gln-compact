@@ -5,15 +5,16 @@ namespace HilbertianFields.HilbertianProofs.HilbertianMvPowerSeries
 
 noncomputable def halfPowENat (n : ℕ∞) : NNReal := if n = ⊤ then 0 else (1 / 2) ^ n.toNat
 
-theorem halfPowENat_top : halfPowENat ⊤ = 0 := by simp [halfPowENat]
-theorem halfPowENat_coe (n : ℕ) : halfPowENat n = (1 / 2) ^ n := by simp [halfPowENat]
+theorem halfPowENat_top : halfPowENat ⊤ = 0 := by simp only [halfPowENat, ↓reduceIte]
+theorem halfPowENat_coe (n : ℕ) : halfPowENat n = (1 / 2) ^ n := by simp only [halfPowENat,
+    ENat.natCast_ne_top, ↓reduceIte, one_div, ENat.toNat_natCast, inv_pow]
 
 theorem halfPowENat_add (a b : ℕ∞) : halfPowENat (a + b) = halfPowENat a * halfPowENat b := by
   induction a using ENat.recTopCoe with
-  | top => simp [halfPowENat_top]
+  | top => simp only [top_add, halfPowENat_top, zero_mul]
   | coe a =>
     induction b using ENat.recTopCoe with
-    | top => simp [halfPowENat_top]
+    | top => simp only [add_top, halfPowENat_top, mul_zero]
     | coe b => rw [← Nat.cast_add, halfPowENat_coe, halfPowENat_coe, halfPowENat_coe, pow_add]
 
 theorem nnreal_half_lt_one : (1 / 2 : NNReal) < 1 := one_half_lt_one
@@ -23,20 +24,20 @@ theorem halfPowENat_antitone {a b : ℕ∞} (h : a ≤ b) : halfPowENat b ≤ ha
   | top => rw [halfPowENat_top]; exact bot_le
   | coe b =>
     induction a using ENat.recTopCoe with
-    | top => exact absurd h (by simp)
+    | top => exact absurd h (by simp only [top_le_iff, ENat.natCast_ne_top, not_false_eq_true])
     | coe a =>
       rw [halfPowENat_coe, halfPowENat_coe]
       exact pow_le_pow_of_le_one bot_le nnreal_half_lt_one.le (by exact_mod_cast h)
 
 theorem halfPowENat_zero : halfPowENat 0 = 1 := by simpa using halfPowENat_coe 0
-theorem halfPowENat_one : halfPowENat 1 = 1 / 2 := by simpa using halfPowENat_coe 1
+theorem halfPowENat_one : halfPowENat 1 = 1 / 2 := by simpa only [one_div, Nat.cast_one, pow_one] using halfPowENat_coe 1
 
 theorem exists_nontrivial_valuation_mvPowerSeries (A τ : Type) [CommRing A] [IsDomain A] (s : τ) : ∃ v : Valuation (MvPowerSeries τ A) NNReal,
     (∀ a, v a ≤ 1) ∧ (∀ a ≠ 0, v a ≠ 0) ∧ ∃ a ≠ 0, v a ≠ 1 := by
   have h1 : (1 : MvPowerSeries τ A).order = 0 := by
     by_contra h
     have := MvPowerSeries.order_ne_zero_iff_constCoeff_eq_zero.1 h
-    simp at this
+    simp only [MvPowerSeries.constantCoeff_one, one_ne_zero] at this
   refine ⟨{ toFun := fun f => halfPowENat f.order
             map_zero' := by rw [MvPowerSeries.order_zero, halfPowENat_top]
             map_one' := by rw [h1, halfPowENat_zero]
@@ -58,10 +59,10 @@ theorem exists_nontrivial_valuation_mvPowerSeries (A τ : Type) [CommRing A] [Is
   · intro h
     have := congrArg (MvPowerSeries.coeff (Finsupp.single s 1)) h
     classical
-    simp [MvPowerSeries.coeff_X] at this
+    simp only [MvPowerSeries.coeff_X, ↓reduceIte, MvPowerSeries.coeff_zero, one_ne_zero] at this
   · show halfPowENat (MvPowerSeries.X s : MvPowerSeries τ A).order ≠ 1
     have h : 1 ≤ (MvPowerSeries.X s : MvPowerSeries τ A).order :=
-      MvPowerSeries.one_le_order_iff_constCoeff_eq_zero.2 (by simp)
+      MvPowerSeries.one_le_order_iff_constCoeff_eq_zero.2 (by simp only [MvPowerSeries.constantCoeff_X])
     have h2 := halfPowENat_antitone h
     rw [halfPowENat_one] at h2
     exact (h2.trans_lt nnreal_half_lt_one).ne

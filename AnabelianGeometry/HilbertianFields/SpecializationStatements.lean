@@ -21,24 +21,27 @@ def IsGenericUltrafilter (K R : Type) [Field K] [CommRing R] [Algebra K R] (U : 
 
 def ultrafilterNullIdeal₈ {I : Type} (U : Ultrafilter I) (E : Type) [Field E] : Ideal (I → E) where
   carrier := {x | ∀ᶠ i in U, x i = 0}
-  add_mem' := fun {a b} ha hb => (Eventually.and ha hb).mono fun i h => by simp [h.1, h.2]
+  add_mem' := fun {a b} ha hb => (Eventually.and ha hb).mono fun i h => by simp only [Pi.add_apply,
+      h.1, h.2, add_zero]
   zero_mem' := Eventually.of_forall fun _ => rfl
-  smul_mem' := fun c x hx => Eventually.mono hx fun i h => by simp [h]
+  smul_mem' := fun c x hx => Eventually.mono hx fun i h => by simp only [Pi.smul_apply', h,
+      smul_eq_mul, mul_zero]
 
 instance isMaximal_nul_ultrafilter {I : Type} (U : Ultrafilter I) (E : Type) [Field E] : (ultrafilterNullIdeal₈ U E).IsMaximal := by
   refine Ideal.isMaximal_iff.2 ⟨fun h => ?_, fun J x hJ hx hxJ => ?_⟩
   · obtain ⟨i, hi⟩ := Eventually.exists (f := (U : Filter I)) h
-    simp at hi
+    simp only [Pi.one_apply, one_ne_zero] at hi
   · have h1 : ∀ᶠ i in U, x i ≠ 0 := Ultrafilter.eventually_not.2 hx
-    have h2 : (1 - (fun i => (x i)⁻¹) * x) ∈ ultrafilterNullIdeal₈ U E := h1.mono fun i h => by simp [h]
-    simpa using J.add_mem (hJ h2) (J.mul_mem_left (fun i => (x i)⁻¹) hxJ)
+    have h2 : (1 - (fun i => (x i)⁻¹) * x) ∈ ultrafilterNullIdeal₈ U E := h1.mono fun i h => by simp only [Pi.sub_apply,
+        Pi.one_apply, Pi.mul_apply, ne_eq, h, not_false_eq_true, inv_mul_cancel₀, sub_self]
+    simpa only [sub_add_cancel] using J.add_mem (hJ h2) (J.mul_mem_left (fun i => (x i)⁻¹) hxJ)
 
 abbrev FieldUltrapower₂ {I : Type} (U : Ultrafilter I) (E : Type) [Field E] : Type := (I → E) ⧸ ultrafilterNullIdeal₈ U E
 noncomputable instance instFieldUltrapowerMk₂ {I : Type} (U : Ultrafilter I) (E : Type) [Field E] : Field (FieldUltrapower₂ U E) := Ideal.Quotient.field _
 abbrev ultrapowerMk₂ {I : Type} (U : Ultrafilter I) {E : Type} [Field E] : (I → E) →+* FieldUltrapower₂ U E := Ideal.Quotient.mk _
 theorem ultrapower_eq_iff {I : Type} (U : Ultrafilter I) {E : Type} [Field E] (x y : I → E) :
     ultrapowerMk₂ U x = ultrapowerMk₂ U y ↔ ∀ᶠ i in U, x i = y i :=
-  Ideal.Quotient.eq.trans (by change (∀ᶠ i in U, x i - y i = 0) ↔ _; simp [sub_eq_zero])
+  Ideal.Quotient.eq.trans (by change (∀ᶠ i in U, x i - y i = 0) ↔ _; simp only [sub_eq_zero])
 
 def GenericallySeparableIffSeparable : Prop := ∀ (R F : Type) [CommRing R] [Field F] (ι : R →+* F) (h : R[X]), Function.Injective ι →
   (IsGenericallySeparable h ↔ (h.map ι).Separable)

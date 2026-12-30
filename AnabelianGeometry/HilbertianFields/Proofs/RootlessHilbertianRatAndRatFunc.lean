@@ -5,9 +5,9 @@ open Polynomial
 
 noncomputable def intAbsoluteValue : AbsoluteValue ℤ ℝ where
   toFun n := |(n : ℝ)|
-  map_mul' a b := by simp [abs_mul]
+  map_mul' a b := by simp only [Int.cast_mul, abs_mul]
   nonneg' a := abs_nonneg _
-  eq_zero' a := by simp
+  eq_zero' a := by simp only [abs_eq_zero, Int.cast_eq_zero]
   add_le' a b := by
     show |((a + b : ℤ) : ℝ)| ≤ |(a : ℝ)| + |(b : ℝ)|
     push_cast
@@ -16,9 +16,11 @@ noncomputable def intAbsoluteValue : AbsoluteValue ℤ ℝ where
 open Classical in
 noncomputable def twoPowNatDegree {k : Type} [Field k] (p : k[X]) : ℝ := if p = 0 then 0 else (2 : ℝ) ^ p.natDegree
 
-theorem twoPowNatDegree_zero {k : Type} [Field k] : twoPowNatDegree (0 : k[X]) = 0 := by simp [twoPowNatDegree]
+theorem twoPowNatDegree_zero {k : Type} [Field k] : twoPowNatDegree (0 : k[X]) = 0 := by simp only [twoPowNatDegree,
+    ↓reduceIte]
 
-theorem twoPowNatDegree_of_ne_zero {k : Type} [Field k] {p : k[X]} (h : p ≠ 0) : twoPowNatDegree p = (2 : ℝ) ^ p.natDegree := by simp [twoPowNatDegree, h]
+theorem twoPowNatDegree_of_ne_zero {k : Type} [Field k] {p : k[X]} (h : p ≠ 0) : twoPowNatDegree p = (2 : ℝ) ^ p.natDegree := by simp only [twoPowNatDegree,
+    h, ↓reduceIte]
 
 theorem twoPowNatDegree_nonneg {k : Type} [Field k] (p : k[X]) : 0 ≤ twoPowNatDegree p := by
   by_cases hp : p = 0
@@ -29,22 +31,23 @@ noncomputable def degreeAbsoluteValue (k : Type) [Field k] : AbsoluteValue k[X] 
   toFun p := twoPowNatDegree p
   map_mul' p q := by
     by_cases hp : p = 0
-    · simp [hp, twoPowNatDegree_zero]
+    · simp only [hp, zero_mul, twoPowNatDegree_zero]
     by_cases hq : q = 0
-    · simp [hq, twoPowNatDegree_zero]
+    · simp only [hq, mul_zero, twoPowNatDegree_zero]
     rw [twoPowNatDegree_of_ne_zero hp, twoPowNatDegree_of_ne_zero hq, twoPowNatDegree_of_ne_zero (mul_ne_zero hp hq), natDegree_mul hp hq, pow_add]
   nonneg' p := twoPowNatDegree_nonneg p
   eq_zero' p := by
     show twoPowNatDegree p = 0 ↔ p = 0
     by_cases hp : p = 0
-    · simp [hp, twoPowNatDegree_zero]
-    · rw [twoPowNatDegree_of_ne_zero hp]; simp [hp]
+    · simp only [hp, twoPowNatDegree_zero]
+    · rw [twoPowNatDegree_of_ne_zero hp]; simp only [pow_eq_zero_iff', OfNat.ofNat_ne_zero, ne_eq,
+        false_and, hp]
   add_le' p q := by
     show twoPowNatDegree (p + q) ≤ twoPowNatDegree p + twoPowNatDegree q
     by_cases hp : p = 0
-    · simp [hp, twoPowNatDegree_zero]
+    · simp only [hp, zero_add, twoPowNatDegree_zero, Std.le_refl]
     by_cases hq : q = 0
-    · simp [hq, twoPowNatDegree_zero]
+    · simp only [hq, add_zero, twoPowNatDegree_zero, Std.le_refl]
     by_cases hs : p + q = 0
     · rw [hs, twoPowNatDegree_zero]; exact add_nonneg (twoPowNatDegree_nonneg p) (twoPowNatDegree_nonneg q)
     rw [twoPowNatDegree_of_ne_zero hp, twoPowNatDegree_of_ne_zero hq, twoPowNatDegree_of_ne_zero hs]

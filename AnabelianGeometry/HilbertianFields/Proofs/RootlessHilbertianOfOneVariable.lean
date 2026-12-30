@@ -50,16 +50,17 @@ theorem exists_ultrafilter_avoiding_polynomial_zeros (K : Type) [Field K] (A : S
   refine ⟨U, (hU.trans inf_le_right) (mem_principal_self _), fun p hp => ?_⟩
   refine Eventually.filter_mono (hU.trans inf_le_left) (eventually_cofinite.2 ?_)
   refine Set.Finite.subset p.roots.toFinset.finite_toSet fun a ha => ?_
-  have h0 : p.eval a = 0 := by simpa using ha
-  simpa [hp] using h0
+  have h0 : p.eval a = 0 := by simpa only [ne_eq, Decidable.not_not, Set.mem_ofPred_eq] using ha
+  simpa only [SetLike.mem_coe, Multiset.mem_toFinset, mem_roots', ne_eq, hp, not_false_eq_true,
+      IsRoot.def, true_and] using h0
 
 theorem exists_ringHom_polynomial_values (K : Type) [Field K] : ∃ ev : K[X] →+* (K → K),
     ∀ a, (Pi.evalRingHom (fun _ : K => K) a).comp ev = evalRingHom a :=
   ⟨{ toFun := fun p a => p.eval a
-     map_one' := by funext a; simp
-     map_mul' := fun p q => by funext a; simp
-     map_zero' := by funext a; simp
-     map_add' := fun p q => by funext a; simp }, fun a => RingHom.ext fun _ => rfl⟩
+     map_one' := by funext a; simp only [eval_one, Pi.one_apply]
+     map_mul' := fun p q => by funext a; simp only [eval_mul, Pi.mul_apply]
+     map_zero' := by funext a; simp only [eval_zero, Pi.zero_apply]
+     map_add' := fun p q => by funext a; simp only [eval_add, Pi.add_apply] }, fun a => RingHom.ext fun _ => rfl⟩
 
 theorem rootlessHilbertianOfOneVariable_of_primitiveElement (hsep : HilbertianFields.GenericallySeparableIffSeparable) (hlos : HilbertianFields.LosTheoremIrreducibility) (hscl : HilbertianFields.MonicLiftOfScaledMinpoly) (hprm : HilbertianFields.SplittingFieldPrimitiveElement) : HilbertianFields.RootlessHilbertianOfOneVariable := by
   classical

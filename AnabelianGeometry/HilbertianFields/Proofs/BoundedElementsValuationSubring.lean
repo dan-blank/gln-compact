@@ -7,8 +7,10 @@ theorem bounded_elements_valuation_subring : HilbertianFields.BoundedElementsVal
   intro I K _ U v
   let P : (I → K) → Prop := fun z => ∃ B : ℝ, ∀ᶠ j in U, v (z j) ≤ B
   refine ⟨{ carrier := {x | ∃ z, ultrapowerMk₂ U z = x ∧ P z}
-            mul_mem' := ?_, one_mem' := ⟨1, rfl, 1, Eventually.of_forall fun j => by simp⟩
-            add_mem' := ?_, zero_mem' := ⟨0, rfl, 0, Eventually.of_forall fun j => by simp⟩
+            mul_mem' := ?_, one_mem' := ⟨1, rfl, 1, Eventually.of_forall fun j => by simp only [Pi.one_apply,
+                AbsoluteValue.map_one, Std.le_refl]⟩
+            add_mem' := ?_, zero_mem' := ⟨0, rfl, 0, Eventually.of_forall fun j => by simp only [Pi.zero_apply,
+                AbsoluteValue.map_zero, Std.le_refl]⟩
             neg_mem' := ?_, mem_or_inv_mem' := ?_ }, fun z => ⟨?_, fun h => ⟨z, rfl, h⟩⟩⟩
   · rintro _ _ ⟨a, rfl, A, ha⟩ ⟨b, rfl, B, hb⟩
     refine ⟨a * b, rfl, A * B, ?_⟩
@@ -32,8 +34,9 @@ theorem bounded_elements_valuation_subring : HilbertianFields.BoundedElementsVal
         rw [← map_mul, ← map_one (ultrapowerMk₂ U)]
         refine Ideal.Quotient.eq.2 (show ∀ᶠ j in U, (a * a⁻¹ - 1) j = 0 from ?_)
         filter_upwards [h] with j h1
-        have : a j ≠ 0 := fun c => h1 (by simp [c])
-        simp [this]
+        have : a j ≠ 0 := fun c => h1 (by simp only [c, AbsoluteValue.map_zero, zero_le_one])
+        simp only [Pi.sub_apply, Pi.mul_apply, Pi.inv_apply, ne_eq, this, not_false_eq_true,
+            mul_inv_cancel₀, Pi.one_apply, sub_self]
       refine .inr ⟨a⁻¹, eq_inv_of_mul_eq_one_right e, 1, ?_⟩
       filter_upwards [h] with j h1
       rw [Pi.inv_apply, map_inv₀]

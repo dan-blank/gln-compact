@@ -71,6 +71,7 @@ theorem disjoint_permutations_exponent_and_card : HilbertianFields.DisjointPermu
     refine Fin.ext (Function.iterate_injOn_Iio_minimalPeriod (f := u j) (x := x) (by rw [mp]; exact (e j).2) (by rw [mp]; exact (e' j).2) ?_)
     change (u j)^[e j] x = (u j)^[e' j] x
     rw [Equiv.Perm.iterate_eq_pow, Equiv.Perm.iterate_eq_pow, ← hq e j x hx, ← hq e' j x hx, q']
-  simpa using Nat.card_le_card_of_injective _ inj
+  simpa only [ge_iff_le, Nat.card_eq_fintype_card, Fintype.card_pi, Fintype.card_fin,
+      Finset.prod_const, Finset.card_univ] using Nat.card_le_card_of_injective _ inj
 
 end HilbertianFields.HilbertianProofs

@@ -48,5 +48,6 @@ theorem HilbertianFields.HilbertianProofs.hilbertianAdicRepresentationFields_of_
       have hQ : IsOfFinAddOrder Q := isOfFinAddOrder_iff_nsmul_eq_zero.2 ⟨_, pow_pos p.2.pos e, he⟩
       have h5 := ha _ ((DFinsupp.singleAddHom A p).isOfFinAddOrder hQ)
       have h6 := congrArg (fun P : Π₀ p : Nat.Primes, A p => P p) h5
-      simpa [DFinsupp.smul_apply] using h6
+      simpa only [DFinsupp.singleAddHom_apply, DFinsupp.smul_apply, DFinsupp.single_apply,
+          ↓reduceDIte] using h6
     exact h4 ⟨ℓ, hℓ.out⟩ a (w ⟨ℓ, hℓ.out⟩)

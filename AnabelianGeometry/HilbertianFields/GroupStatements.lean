@@ -105,6 +105,6 @@ def StableLatticeTorsionModule : Prop := ∀ (G : Type) [Group G] [TopologicalSp
 theorem hilbertianOfTied_of_tiedConjugatesCriterion (h : TiedConjugatesCriterion) : HilbertianOfTied := fun K E _ _ _ _ M hK ⟨S, L, hS, hT⟩ =>
   h K E M S hK hS fun _ => ⟨L, fun x hx _ a => hT x hx a⟩
 theorem isTiedToConjugates_of_not_movesSomePoint {G E : Type} [Group G] [MulAction G E] (M : Set E) (h : ¬ MovesSomePoint (⊤ : Subgroup G) M) : IsTiedToConjugates G M :=
-  ⟨∅, ∅, by simp, fun x hx a _ _ => by_contra fun n => h ⟨a, trivial, x, hx, n⟩⟩
+  ⟨∅, ∅, by simp only [Finset.notMem_empty, IsEmpty.forall_iff, implies_true], fun x hx a _ _ => by_contra fun n => h ⟨a, trivial, x, hx, n⟩⟩
 
 end HilbertianFields

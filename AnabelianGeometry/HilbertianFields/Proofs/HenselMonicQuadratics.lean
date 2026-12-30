@@ -13,7 +13,7 @@ theorem monicQuadratic_monic {S : Type} [CommRing S] (b c : S) : (MonicQuadratic
   monicity!
 
 theorem monicQuadratic_eval {S : Type} [CommRing S] (b c x : S) : (MonicQuadratic b c).eval x = x ^ 2 + b * x + c := by
-  simp [MonicQuadratic]
+  simp only [MonicQuadratic, eval_add, eval_pow, eval_X, eval_mul, eval_C]
 
 theorem monicQuadratic_derivative {S : Type} [CommRing S] (b c : S) : derivative (MonicQuadratic b c) = 2 * X + C b := by
   simp only [MonicQuadratic, derivative_add, derivative_X_pow, derivative_C_mul, derivative_X, derivative_C]
@@ -28,7 +28,9 @@ theorem monicQuadratic_discriminant_identity {S : Type} [CommRing S] (b c : S) :
 
 theorem exists_root_sq_add_self_of_henselian {R : Type} [CommRing R] (I : Ideal R) (h : HenselianRing R I) (c : R) (hc : c ∈ I) :
     ∃ y : R, y ^ 2 + y + c = 0 := by
-  obtain ⟨y, hy, -⟩ := h.is_henselian (MonicQuadratic 1 c) (monicQuadratic_monic 1 c) 0 (by simpa [monicQuadratic_eval] using hc) (by simp [monicQuadratic_derivative])
+  obtain ⟨y, hy, -⟩ := h.is_henselian (MonicQuadratic 1 c) (monicQuadratic_monic 1 c) 0 (by simpa only [monicQuadratic_eval,
+      ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, mul_zero, add_zero, zero_add] using hc) (by simp only [monicQuadratic_derivative,
+      map_one, eval_add, eval_mul, eval_ofNat, eval_X, mul_zero, eval_one, zero_add, isUnit_one])
   refine ⟨y, ?_⟩
   have := hy.eq_zero
   rwa [monicQuadratic_eval, one_mul] at this
@@ -38,7 +40,8 @@ variable {K : Type} [Field K]
 theorem one_sub_four_mul_C_mul_X_ne_zero (p : K) : (1 : K[X]) ^ 2 - 4 * (C p * X) ≠ 0 := by
   intro h
   have := congrArg (eval 0) h
-  simp at this
+  simp only [one_pow, eval_sub, eval_one, eval_mul, eval_ofNat, eval_C, eval_X, mul_zero, sub_zero,
+      eval_zero, one_ne_zero] at this
 
 theorem X_sq_sub_four_ne_zero : (X : K[X]) ^ 2 - 4 * 1 ≠ 0 := by
   have : ((X : K[X]) ^ 2 - C 4).Monic := monic_X_pow_sub_C _ two_ne_zero
@@ -55,7 +58,7 @@ theorem not_isRoot_monicQuadratic_one_C_mul_X (p : K) (hp : p ≠ 0) (x : K[X]) 
   have h3 : x * (x + 1) ≠ 0 := by
     intro h4
     rw [← h1, h4] at h2
-    simp at h2
+    simp only [natDegree_zero, zero_ne_one] at h2
   rw [← h1, natDegree_mul (left_ne_zero_of_mul h3) (right_ne_zero_of_mul h3), natDegree_add_one] at h2
   omega
 
@@ -72,7 +75,7 @@ theorem not_isRoot_monicQuadratic_X_one (x : K[X]) : ¬ (MonicQuadratic X 1).IsR
   omega
 
 theorem monicQuadratic_evalEval (b c : K[X]) (a x : K) : (MonicQuadratic b c).evalEval a x = x ^ 2 + b.eval a * x + c.eval a := by
-  simp [evalEval, monicQuadratic_eval]
+  simp only [evalEval, monicQuadratic_eval, eval_add, eval_pow, eval_C, eval_mul]
 
 theorem exists_root_or_exists_root_of_henselian {R : Type} [CommRing R] [IsDomain R] [ValuationRing R] [Algebra R K] [IsFractionRing R K]
     (h : HenselianRing R (IsLocalRing.maximalIdeal R)) (π : R) (hπ : π ∈ IsLocalRing.maximalIdeal R) (a : K) :
@@ -83,7 +86,7 @@ theorem exists_root_or_exists_root_of_henselian {R : Type} [CommRing R] [IsDomai
     refine Or.inl ⟨algebraMap R K y, ?_⟩
     have := congrArg (algebraMap R K) hy
     rw [monicQuadratic_evalEval]
-    simpa using this
+    simpa only [eval_one, one_mul, eval_mul, eval_C, eval_X, map_add, map_pow, map_mul, map_zero] using this
   · obtain ⟨s, hs⟩ : ∃ s : R, algebraMap R K s = a⁻¹ := by
       rcases ValuationRing.isInteger_or_isInteger R a with h1 | h1
       · exact absurd h1 ha

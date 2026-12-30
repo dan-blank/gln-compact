@@ -6,10 +6,11 @@ variable {R : Type} [CommRing R]
 theorem exists_associatedPrime_of_not_dvd [IsNoetherianRing R] {s z : R} (h : ¬ s ∣ z) :
     ∃ (Q : Ideal R) (w : R), Q.IsPrime ∧ z ∣ w ∧ ∀ a, a ∈ Q ↔ s ∣ a * w := by
   let I : R → Ideal R := fun w => Submodule.comap (LinearMap.toSpanSingleton R R w) (Ideal.span {s})
-  have hI : ∀ w a, a ∈ I w ↔ s ∣ a * w := fun w a => by simp [I, Ideal.mem_span_singleton]
+  have hI : ∀ w a, a ∈ I w ↔ s ∣ a * w := fun w a => by simp only [Submodule.mem_comap,
+      LinearMap.toSpanSingleton_apply, smul_eq_mul, Ideal.mem_span_singleton, I]
   obtain ⟨_, ⟨w, ⟨h1, h2⟩, rfl⟩, mx⟩ := set_has_maximal_iff_noetherian.2 (inferInstance : IsNoetherian R R)
     (I '' {w | z ∣ w ∧ ¬ s ∣ w}) ⟨_, z, ⟨dvd_rfl, h⟩, rfl⟩
-  refine ⟨I w, w, ⟨(Ideal.ne_top_iff_one _).2 fun o => h2 (by simpa using (hI w 1).1 o), fun {a b} hab => ?_⟩, h1, hI w⟩
+  refine ⟨I w, w, ⟨(Ideal.ne_top_iff_one _).2 fun o => h2 (by simpa only [one_mul] using (hI w 1).1 o), fun {a b} hab => ?_⟩, h1, hI w⟩
   by_contra hn
   rw [not_or] at hn
   refine mx (I (b * w)) ⟨_, ⟨h1.mul_left b, fun o => hn.2 ((hI w b).2 o)⟩, rfl⟩ (lt_of_le_of_ne (fun c hc => ?_) fun e => hn.1 ?_)
@@ -42,7 +43,7 @@ theorem exists_readsDivisibilityAt_of_discreteValuationRing [IsDomain R] (Q : Id
     rw [← IsLocalization.AtPrime.to_map_mem_maximal_iff (Localization.AtPrime Q) Q a, hπ.maximalIdeal_eq,
       Ideal.mem_span_singleton]
   refine ⟨w.comp inj, fun a ha => ?_, fun y hy => h3 _ fun o => hy ((mem y).1 o), fun a a0 z h => ?_⟩
-  · have := (h2 (algebraMap R _ a) 1).1 (by simpa using (mem a).2 ha)
+  · have := (h2 (algebraMap R _ a) 1).1 (by simpa only [pow_one] using (mem a).2 ha)
     rw [pow_one] at this
     exact this.trans_lt h1
   · obtain ⟨k, u, e⟩ := IsDiscreteValuationRing.eq_unit_mul_pow_irreducible ((map_ne_zero_iff _ inj).2 a0) hπ
@@ -75,7 +76,7 @@ theorem exists_absoluteValues_principal_of_not_krullDimLE_one [IsDomain R] [IsNo
     exact ⟨Q, ⟨a, a.mem_of_pow_mem n ((c _).2 (dvd_mul_right _ _)), hv _ w Q a (pow_ne_zero n x0) c⟩,
       fun s hs => (c s).2 (hs.trans (mul_dvd_mul_left s b))⟩
   choose v g using fun i : S => i.2.2.2
-  obtain ⟨Q₀, h₀, -⟩ := ex 1 1 fun o => pp.ne_top (p.eq_top_of_isUnit_mem xp (by simpa using isUnit_of_dvd_one o))
+  obtain ⟨Q₀, h₀, -⟩ := ex 1 1 fun o => pp.ne_top (p.eq_top_of_isUnit_mem xp (by simpa only [pow_one] using isUnit_of_dvd_one o))
   refine ⟨S, fin, ⟨⟨Q₀, h₀⟩⟩, v, x, x0, fun i => (g i).1 x i.2.2.1, fun z n => ⟨?_, fun h => ?_⟩, fun c c0 => ?_⟩
   · rintro ⟨c, rfl⟩ i
     rw [map_mul, map_pow]
@@ -94,7 +95,7 @@ theorem exists_absoluteValues_principal_of_not_krullDimLE_one [IsDomain R] [IsNo
       by_contra hn
       have sub : (m : Set R) ⊆ ⋃ Q ∈ (fin.toFinset : Set (Ideal R)), ((id Q : Ideal R) : Set R) := fun y hy => by
         by_contra o
-        exact hn ⟨y, hy, fun Q hQ yQ => o (Set.mem_iUnion₂.2 ⟨Q, by simpa using hQ, yQ⟩)⟩
+        exact hn ⟨y, hy, fun Q hQ yQ => o (Set.mem_iUnion₂.2 ⟨Q, by simpa only [Set.Finite.coe_toFinset] using hQ, yQ⟩)⟩
       obtain ⟨Q, hQ, le⟩ := (Ideal.subset_union_prime Q₀ Q₀ fun Q hQ _ _ => (fin.mem_toFinset.1 hQ).1).1 sub
       obtain ⟨-, -, u, gu⟩ := fin.mem_toFinset.1 hQ
       have : p = m := le_antisymm pl (le.trans (gu.min pp (pl.trans le) xp x0))

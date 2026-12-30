@@ -12,14 +12,17 @@ theorem aevalAeval_eq_eval_map_aeval₂ (s x : A) (p : K[X][X]) : aevalAeval s x
   | add p q hp hq => rw [map_add, hp, hq, Polynomial.map_add, eval_add]
   | monomial n a =>
     rw [← C_mul_X_pow_eq_monomial]
-    simp
+    simp only [aevalAevalEquiv_apply_apply, map_mul, aeval_C, algebraMap_def, coe_mapRingHom,
+        map_pow, aeval_X, eval_mul, eval_map_algebraMap, eval_pow, eval_C, AlgHom.toRingHom_eq_coe,
+        Polynomial.map_mul, map_C, RingHom.coe_coe, Polynomial.map_pow, map_X, eval_X]
 
 theorem map_aevalAeval_algHom (φ : A →ₐ[K] B) (s x : A) (p : K[X][X]) : φ (aevalAeval s x p) = aevalAeval (φ s) (φ x) p := by
   induction p using Polynomial.induction_on' with
   | add p q hp hq => rw [map_add, map_add, hp, hq, map_add]
   | monomial n a =>
     rw [← C_mul_X_pow_eq_monomial]
-    simp [aeval_algHom_apply]
+    simp only [aevalAevalEquiv_apply_apply, map_mul, aeval_C, algebraMap_def, coe_mapRingHom,
+        map_pow, aeval_X, eval_mul, eval_map_algebraMap, eval_pow, eval_C, aeval_algHom_apply]
 
 theorem aevalAeval_zero_left (x : A) (p : K[X][X]) : aevalAeval 0 x p = aeval x (p.map (evalRingHom 0)) := by
   induction p using Polynomial.induction_on' with
@@ -28,7 +31,9 @@ theorem aevalAeval_zero_left (x : A) (p : K[X][X]) : aevalAeval 0 x p = aeval x 
     have : aeval (0 : A) a = algebraMap K A (eval 0 a) := by
       rw [← aeval_algebraMap_apply_eq_algebraMap_eval, map_zero]
     rw [← C_mul_X_pow_eq_monomial]
-    simp [this]
+    simp only [aevalAevalEquiv_apply_apply, map_mul, aeval_C, algebraMap_def, coe_mapRingHom,
+        map_pow, aeval_X, eval_mul, eval_map_algebraMap, this, eval_pow, eval_C, Polynomial.map_mul,
+        map_C, coe_evalRingHom, Polynomial.map_pow, map_X]
 
 theorem dvd_aevalAeval_sub {t s s' x x' : A} (hs : t ∣ s - s') (hx : t ∣ x - x') (p : K[X][X]) : t ∣ aevalAeval s x p - aevalAeval s' x' p := by
   have q : ∀ a b : A, t ∣ a - b ↔ Ideal.Quotient.mkₐ K (Ideal.span {t}) a = Ideal.Quotient.mkₐ K (Ideal.span {t}) b := fun a b => by
@@ -46,9 +51,9 @@ theorem derivative_unit_mod_of_separable_key {h : K[X][X]} (hs : (h.map (evalRin
   obtain ⟨a, b, e⟩ := hs
   have e' := congrArg (aeval x) e
   rw [map_add, map_mul, map_mul, map_one, derivative_map, ← aevalAeval_zero_left, ← aevalAeval_zero_left] at e'
-  have z : t ∣ x - x := by simp
-  have c1 := dvd_aevalAeval_sub (s' := 0) (by simpa using h1) z h
-  have c2 := dvd_aevalAeval_sub (s' := 0) (by simpa using h1) z (derivative h)
+  have z : t ∣ x - x := by simp only [sub_self, dvd_zero]
+  have c1 := dvd_aevalAeval_sub (s' := 0) (by simpa only [sub_zero] using h1) z h
+  have c2 := dvd_aevalAeval_sub (s' := 0) (by simpa only [sub_zero] using h1) z (derivative h)
   rw [h2, zero_sub, dvd_neg] at c1
   refine ⟨aeval x b, ?_⟩
   have : 1 - aeval x b * aevalAeval s x (derivative h) = aeval x a * aevalAeval 0 x h -
@@ -63,8 +68,8 @@ theorem exists_newton_polynomial_approximation {h : K[X][X]} (hs : (h.map (evalR
   have d : ∀ c : A, t ∣ c * t - s₀ := fun c => dvd_sub (dvd_mul_left t c) h1
   induction n with
   | zero =>
-    refine ⟨C x₀, fun c => ⟨by simp, ?_⟩⟩
-    have := dvd_aevalAeval_sub (d c) (by simp : t ∣ x₀ - x₀) h
+    refine ⟨C x₀, fun c => ⟨by simp only [eval_C, sub_self, dvd_zero], ?_⟩⟩
+    have := dvd_aevalAeval_sub (d c) (by simp only [sub_self, dvd_zero] : t ∣ x₀ - x₀) h
     rw [h2, sub_zero] at this
     rwa [zero_add, pow_one, eval_C]
   | succ n ih =>
@@ -74,7 +79,8 @@ theorem exists_newton_polynomial_approximation {h : K[X][X]} (hs : (h.map (evalR
     obtain ⟨y1, y2⟩ := hY c
     have g : (aevalAeval (X * C t) Y h).eval c = aevalAeval (c * t) (Y.eval c) h := by
       have := map_aevalAeval_algHom ((aeval c : A[X] →ₐ[A] A).restrictScalars K) (X * C t) Y h
-      simpa [mul_comm c t] using this
+      simpa only [X_mul_C, aevalAevalEquiv_apply_apply, mul_comm c t, AlgHom.coe_restrictScalars',
+          coe_aeval_eq_eval, eval_mul, eval_C, eval_X] using this
     rw [eval_sub, eval_mul, eval_C, g]
     set H := aevalAeval (c * t) (Y.eval c) h with hH
     have tH : t ∣ H := (dvd_pow_self t n.succ_ne_zero).trans y2

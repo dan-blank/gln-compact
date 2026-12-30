@@ -14,7 +14,7 @@ theorem conjugate_combinations_algebraic_independent : HilbertianFields.Conjugat
   have cd : Fintype.card (K' →ₐ[K] E) = Module.finrank E (Fin n → E) := by
     rw [← Nat.card_eq_fintype_card, AlgHom.natCard_of_splits K K' E fun x => by
       rw [IntermediateField.minpoly_eq]; exact Normal.splits inferInstance _, Module.finrank_eq_card_basis b]
-    simp
+    simp only [Fintype.card_fin, Module.finrank_fintype_fun_eq_card]
   have sp := li.span_eq_top_of_card_eq_finrank' cd
   have ex : ∀ {M : Type} [AddCommGroup M] [Module E M] (Λ : (Fin n → E) →ₗ[E] M) (v : Fin n → E),
       Λ v = ∑ i, v i • Λ (Pi.single i 1) := fun Λ v => by

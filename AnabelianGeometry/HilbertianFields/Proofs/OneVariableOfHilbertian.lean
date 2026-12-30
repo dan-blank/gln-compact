@@ -11,14 +11,17 @@ theorem exists_ringEquiv_mvPolynomial_fin_one (K : Type) [Field K] : ∃ e : K[X
   have h1 : φ.comp ψ = AlgHom.id _ _ := MvPolynomial.algHom_ext fun i => by
     have h : i = 0 := Subsingleton.elim _ _
     subst h
-    simp [φ, ψ]
-  have h2 : ψ.comp φ = AlgHom.id _ _ := Polynomial.algHom_ext (by simp [φ, ψ])
+    simp only [Fin.isValue, AlgHom.coe_comp, Function.comp_apply, MvPolynomial.aeval_X, aeval_X,
+        AlgHom.coe_id, id_eq, φ, ψ]
+  have h2 : ψ.comp φ = AlgHom.id _ _ := Polynomial.algHom_ext (by simp only [Fin.isValue,
+      AlgHom.coe_comp, Function.comp_apply, aeval_X, MvPolynomial.aeval_X, AlgHom.coe_id, id_eq, ψ,
+      φ])
   refine ⟨(AlgEquiv.ofAlgHom φ ψ h1 h2).toRingEquiv, fun a => ?_⟩
   refine Polynomial.ringHom_ext (fun c => ?_) ?_
   · change MvPolynomial.eval a (φ (C c)) = eval (a 0) (C c)
-    simp [φ]
+    simp only [Fin.isValue, aeval_C, MvPolynomial.algebraMap_eq, MvPolynomial.eval_C, eval_C, φ]
   · change MvPolynomial.eval a (φ X) = eval (a 0) X
-    simp [φ]
+    simp only [Fin.isValue, aeval_X, MvPolynomial.eval_X, eval_X, φ]
 
 theorem irreducible_and_separable_map_ringEquiv {A R F L : Type} [CommRing A] [IsDomain A] [CommRing R] [IsDomain R] [IsIntegrallyClosed R]
     [Field F] [Algebra A F] [IsFractionRing A F] [Field L] [Algebra R L] [IsFractionRing R L]
@@ -51,7 +54,7 @@ theorem HilbertianFields.HilbertianProofs.one_variable_of_hilbertian : Hilbertia
   have hz : ∀ x ∈ S, evalRingHom x (∏ s ∈ S, (X - C s) : K[X]) = 0 := by
     intro x hx
     rw [map_prod]
-    exact Finset.prod_eq_zero hx (by simp)
+    exact Finset.prod_eq_zero hx (by simp only [coe_evalRingHom, eval_sub, eval_X, eval_C, sub_self])
   generalize (∏ s ∈ S, (X - C s) : K[X]) = q at hq hz
   have hq' : (e : K[X] →+* MvPolynomial (Fin 1) K) q ≠ 0 :=
     (map_ne_zero_iff _ e.injective).2 hq

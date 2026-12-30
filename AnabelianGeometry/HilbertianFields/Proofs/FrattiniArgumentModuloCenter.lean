@@ -14,7 +14,8 @@ theorem FrattiniArgument.exists_abelian_normalized_length_succ (abelianSimpleLen
   generalize (P : Subgroup W).map W.subtype = S at fr pg p0
   refine ⟨Subgroup.normalizer S, S ⊓ Subgroup.centralizer S, inf_le_left.trans Subgroup.le_normalizer, fun b hb u hu => ⟨(hb u).1 hu.1, fun x hx => ?_⟩, fun z => ?_,
     fun a ha b hb => hb.2 a ha.1, fun m h => ?_⟩
-  · have y : b⁻¹ * x * b ∈ S := (hb _).2 (by simpa [mul_assoc] using hx)
+  · have y : b⁻¹ * x * b ∈ S := (hb _).2 (by simpa only [mul_assoc, mul_inv_cancel_left,
+      mul_inv_cancel, mul_one, SetLike.mem_coe] using hx)
     have e : b⁻¹ * x * b * u = u * (b⁻¹ * x * b) := hu.2 _ y
     calc x * (b * u * b⁻¹) = b * (b⁻¹ * x * b * u) * b⁻¹ := by group
       _ = b * u * b⁻¹ * x := by rw [e]; group

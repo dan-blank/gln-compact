@@ -20,7 +20,7 @@ theorem exists_bezout_of_separable_map (inj : Function.Injective ι) (s : (h.map
     rw [Polynomial.map_map]
     congr 1
     ext x
-    simp
+    simp only [RingHom.coe_comp, Function.comp_apply, IsFractionRing.lift_algebraMap]
   rw [e, separable_map] at s
   obtain ⟨a, b, s⟩ := s
   obtain ⟨c, c0, hc⟩ := IsLocalization.integerNormalization_spec (nonZeroDivisors R) a

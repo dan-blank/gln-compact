@@ -6,7 +6,7 @@ open Polynomial
 theorem ScaledMinpoly.exists_common_denominator_range {R F : Type} [CommRing R] [Field F] (ι : R →+* F) (fr : ∀ z : F, ∃ a b : R, z = ι a / ι b) (c : ℕ → F) (n : ℕ) :
     ∃ d : R, ι d ≠ 0 ∧ ∀ i < n, c i * ι d ∈ ι.range := by
   induction n with
-  | zero => exact ⟨1, by simp, fun i h => absurd h (Nat.not_lt_zero i)⟩
+  | zero => exact ⟨1, by simp only [map_one, ne_eq, one_ne_zero, not_false_eq_true], fun i h => absurd h (Nat.not_lt_zero i)⟩
   | succ n ih =>
     obtain ⟨d, d0, hd⟩ := ih
     obtain ⟨a, b, e⟩ := fr (c n)

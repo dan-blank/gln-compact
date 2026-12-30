@@ -10,7 +10,8 @@ theorem hilbertianFiniteOrPurelyInseparable_of_tiedRange (hilbertianOfTiedRange_
   refine hilbertianOfTiedRange_of_hilbertianOfTied K M (AlgebraicClosure M) hK (h.elim (fun _ => ?_) fun _ => isTiedToConjugates_of_not_movesSomePoint _ ?_)
   · classical
     let b := Module.finBasis K M
-    refine ⟨∅, Finset.univ.image fun j => i (b j), by simp, ?_⟩
+    refine ⟨∅, Finset.univ.image fun j => i (b j), by simp only [Finset.notMem_empty, Set.mem_range,
+        IsEmpty.forall_iff, implies_true], ?_⟩
     rintro _ ⟨x, rfl⟩ a ha -
     exact LinearMap.congr_fun (b.ext (f₁ := (a.toAlgHom.comp i).toLinearMap) (f₂ := i.toLinearMap)
       fun j => ha _ (Finset.mem_image_of_mem _ (Finset.mem_univ j))) x

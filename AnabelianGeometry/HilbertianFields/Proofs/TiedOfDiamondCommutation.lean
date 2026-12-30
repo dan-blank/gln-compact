@@ -28,13 +28,16 @@ theorem HilbertianFields.HilbertianProofs.tiedOfDiamondCommutation_of_finiteDete
         rw [key y (ha' _ (hinv _ y hy)), ha' y hy]
       have hwy : w • y0 = y0 := hw y0 (Or.inl (MulAction.mem_orbit_self y0))
       have hwz : w • z = z := hw z (Or.inr (MulAction.mem_orbit_self z))
-      have h1 : a • b⁻¹ • x = b⁻¹ • x := hg b⁻¹ ⟨x0, by simp, fun h => hbx (inv_smul_eq_iff.1 h).symm⟩
-      have h2 := hg (b⁻¹ * (c * w)) ⟨z, by simp, fun h => hbz (by
+      have h1 : a • b⁻¹ • x = b⁻¹ • x := hg b⁻¹ ⟨x0, by simp only [Finset.mem_insert,
+          Finset.mem_singleton, true_or], fun h => hbx (inv_smul_eq_iff.1 h).symm⟩
+      have h2 := hg (b⁻¹ * (c * w)) ⟨z, by simp only [Finset.mem_insert, Finset.mem_singleton,
+          or_true], fun h => hbz (by
         rw [mul_smul, mul_smul, hwz, inv_smul_eq_iff] at h; exact h.symm)⟩
-      have h3 := hg (c * w) ⟨y0, by simp, by rw [mul_smul, hwy]; exact hc⟩
+      have h3 := hg (c * w) ⟨y0, by simp only [Finset.mem_insert, Finset.mem_singleton, true_or,
+          or_true], by rw [mul_smul, hwy]; exact hc⟩
       rw [mul_smul] at h2
       rw [mul_smul _ (c * w), mul_smul (c * w), key _ h2, key _ h1, h3] at e
       exact (MulAction.injective (c * w) e).symm
-  · refine hF G E M B {y0} horb hmv (by simpa using hy0) fun b hbB hfix x hx => ?_
+  · refine hF G E M B {y0} horb hmv (by simpa only [Finset.mem_singleton, forall_eq] using hy0) fun b hbB hfix x hx => ?_
     by_contra hne
-    exact hb ⟨b, hbB, ⟨x, hx, hne⟩, y0, hy0, by rw [hfix y0 (by simp)]; exact fun h => hc h.symm⟩
+    exact hb ⟨b, hbB, ⟨x, hx, hne⟩, y0, hy0, by rw [hfix y0 (by simp only [Finset.mem_singleton])]; exact fun h => hc h.symm⟩

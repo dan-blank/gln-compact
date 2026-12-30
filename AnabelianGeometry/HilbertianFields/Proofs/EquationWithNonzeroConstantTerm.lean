@@ -51,7 +51,8 @@ theorem exists_monic_eventually_root_of_mem_span (U : Ultrafilter I) (t : I → 
 theorem exists_common_denominator_finset (R : Subring K) (hR : ∀ z : K, ∃ a ∈ R, ∃ b ∈ R, z = a / b) (S : Finset K) :
     ∃ d ∈ R, d ≠ 0 ∧ ∀ z ∈ S, d * z ∈ R := by
   classical
-  refine Finset.induction_on S ⟨1, one_mem _, one_ne_zero, fun _ h => absurd h (by simp)⟩ ?_
+  refine Finset.induction_on S ⟨1, one_mem _, one_ne_zero, fun _ h => absurd h (by simp only [Finset.notMem_empty,
+      not_false_eq_true])⟩ ?_
   rintro z S - ⟨d, hd, d0, h⟩
   obtain ⟨a, ha, b, hb, rfl⟩ := hR z
   by_cases b0 : b = 0

@@ -7,18 +7,18 @@ variable {G : Type} [Group G] {B U W : Subgroup G}
 theorem exists_mul_mem_of_not_le_simple_quotient (n : IsAbelianSimpleQuotient B U) (nc : ¬ ⁅B, B⁆ ≤ U) (l : W ≤ B) (nw : NormalizesSubgroup₃ B W) (h : ¬ W ≤ U) {b : G} (hb : b ∈ B) : ∃ w ∈ W, b * w ∈ U := by
   let P : Subgroup G :=
     { carrier := {g | g ∈ B ∧ ∃ w ∈ W, g * w ∈ U}
-      one_mem' := ⟨B.one_mem, 1, W.one_mem, by simp⟩
+      one_mem' := ⟨B.one_mem, 1, W.one_mem, by simp only [mul_one, one_mem]⟩
       mul_mem' := fun {g g'} ⟨m, w, mw, e⟩ ⟨m', w', mw', e'⟩ => ⟨B.mul_mem m m', _, W.mul_mem (nw _ (B.inv_mem m') w mw) mw', by
         convert U.mul_mem e e' using 1
         group⟩
       inv_mem' := fun {g} ⟨m, w, mw, e⟩ => ⟨B.inv_mem m, _, nw g m _ (W.inv_mem mw), by
         convert U.inv_mem e using 1
         group⟩ }
-  rcases n.2.2.resolve_left nc P (fun u m => ⟨n.1 m, 1, W.one_mem, by simpa using m⟩) (fun g m => m.1)
+  rcases n.2.2.resolve_left nc P (fun u m => ⟨n.1 m, 1, W.one_mem, by simpa only [mul_one] using m⟩) (fun g m => m.1)
     (fun c hc g ⟨m, w, mw, e⟩ => ⟨B.mul_mem (B.mul_mem hc m) (B.inv_mem hc), _, nw c hc w mw, by
       convert n.2.1 c hc _ e using 1
       group⟩) with e | e
-  · exact absurd (fun w m => e.le ⟨l m, _, W.inv_mem m, by simp⟩) h
+  · exact absurd (fun w m => e.le ⟨l m, _, W.inv_mem m, by simp only [mul_inv_cancel, one_mem]⟩) h
   · exact (e.ge hb).2
 end Qq
 

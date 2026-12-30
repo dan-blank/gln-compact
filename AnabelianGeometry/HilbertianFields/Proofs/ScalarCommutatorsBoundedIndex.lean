@@ -8,7 +8,8 @@ theorem linearIndependent_joint_eigenvectors {k ι J W : Type} [Field k] [AddCom
   classical
   refine linearIndependent_iff'.2 fun s => ?_
   induction s using Finset.induction_on with
-  | empty => simp
+  | empty => simp only [Finset.sum_empty, Finset.notMem_empty, IsEmpty.forall_iff, implies_true,
+      imp_self]
   | insert a s ha ih =>
     intro g hg
     rw [Finset.sum_insert ha] at hg

@@ -10,7 +10,8 @@ theorem eval_substitution_eq_aevalAeval (x : E) (ψ : E[X]) (h : K[X][X]) :
   | add p q hp hq => rw [eval₂_add, eval_add, hp, hq, map_add]
   | monomial n a =>
     rw [eval₂_monomial, ← C_mul_X_pow_eq_monomial, map_mul, map_pow, eval_mul, eval_pow, coe_mapRingHom, eval_map_algebraMap]
-    simp
+    simp only [aevalAevalEquiv_apply_apply, aeval_C, algebraMap_def, coe_mapRingHom,
+        eval_map_algebraMap, aeval_X, eval_C]
 
 theorem substitution_comp_eq_zero_of_infinite_zeros (S : Set K) (t : E) (φ : E[X]) (h : K[X][X]) (hS : S.Infinite) (ht : t ≠ 0)
     (h0 : ∀ c ∈ S, aevalAeval (c • t) (φ.eval (algebraMap K E c)) h = 0) :

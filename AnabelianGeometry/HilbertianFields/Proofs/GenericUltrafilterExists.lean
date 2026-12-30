@@ -9,7 +9,8 @@ theorem generic_ultrafilter_exists : HilbertianFields.GenericUltrafilterExists :
   let F : Filter (R →ₐ[K] K) :=
     { sets := {s | ∃ (H : Finset R[X]) (g : R), g ≠ 0 ∧ (∀ h ∈ H, h.Monic ∧ IsGenericallySeparable h ∧ ∀ x, ¬ h.IsRoot x) ∧
         ∀ φ : R →ₐ[K] K, φ g ≠ 0 → (∀ h ∈ H, ∀ x, ¬ (h.map φ.toRingHom).IsRoot x) → φ ∈ s}
-      univ_sets := ⟨∅, 1, one_ne_zero, by simp, fun _ _ _ => trivial⟩
+      univ_sets := ⟨∅, 1, one_ne_zero, by simp only [Finset.notMem_empty, IsRoot.def,
+          IsEmpty.forall_iff, implies_true], fun _ _ _ => trivial⟩
       sets_of_superset := fun ⟨H, g, a, b, c⟩ l => ⟨H, g, a, b, fun φ u v => l (c φ u v)⟩
       inter_sets := fun ⟨H, g, a, b, c⟩ ⟨H', g', a', b', c'⟩ => ⟨H ∪ H', g * g', mul_ne_zero a a',
         fun h m => (Finset.mem_union.1 m).elim (b h) (b' h), fun φ u v => by
@@ -19,7 +20,8 @@ theorem generic_ultrafilter_exists : HilbertianFields.GenericUltrafilterExists :
   have nb : F.NeBot := forall_mem_nonempty_iff_neBot.1 fun s ⟨H, g, a, b, c⟩ => by
     obtain ⟨φ, u, v⟩ := nr H g a b
     exact ⟨φ, c φ u v⟩
-  refine ⟨Ultrafilter.of F, fun g g0 => Ultrafilter.of_le F ⟨∅, g, g0, by simp, fun φ u _ => u⟩, fun h x => ?_⟩
+  refine ⟨Ultrafilter.of F, fun g g0 => Ultrafilter.of_le F ⟨∅, g, g0, by simp only [Finset.notMem_empty,
+      IsRoot.def, IsEmpty.forall_iff, implies_true], fun φ u _ => u⟩, fun h x => ?_⟩
   induction hn : h.natDegree using Nat.strong_induction_on generalizing h with
   | _ n ih =>
     intro mo se ev

@@ -27,7 +27,8 @@ theorem TwoGeneratedIdeals.constant_coeff_mem_span_pair (regular_pair_quasi_regu
     · exact regular_pair_quasi_regular R a b _ _ a0 reg s j l
     · rw [coeff_eq_zero_of_natDegree_lt (not_le.1 l)]; exact zero_mem _
   have m' : (q - P.coeff 0).coeff j ∈ Ideal.span {a, b} :=
-    Ideal.mem_of_dvd _ ((C_dvd_iff_dvd_coeff _ _).1 d j) (Ideal.subset_span (by simp))
+    Ideal.mem_of_dvd _ ((C_dvd_iff_dvd_coeff _ _).1 d j) (Ideal.subset_span (by simp only [Set.mem_insert_iff,
+        Set.mem_singleton_iff, or_true]))
   have := sub_mem m m'
   rwa [coeff_sub, sub_sub_cancel] at this
 
@@ -58,7 +59,8 @@ theorem rootlessHilbertianOfTwoGeneratedIdeals_of_liouvilleBound (rootlessHilber
     by_contra l
     apply h
     rw [map_pow]
-    exact Ideal.mem_of_dvd _ (pow_dvd_pow _ (not_le.1 l).le) (Ideal.subset_span (by simp))
+    exact Ideal.mem_of_dvd _ (pow_dvd_pow _ (not_le.1 l).le) (Ideal.subset_span (by simp only [Set.mem_insert_iff,
+        Set.mem_singleton_iff, true_or]))
   have ta : ∀ i, Tendsto (fun j => v i (ι x) ^ e j) U (𝓝 0) := fun i =>
     (tendsto_pow_atTop_nhds_zero_of_lt_one ((v i).nonneg _) (vx i)).comp te
   have y0 : ∀ j, ι (y j) ≠ 0 := fun j z => by

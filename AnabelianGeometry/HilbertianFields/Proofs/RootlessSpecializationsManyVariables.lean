@@ -13,12 +13,16 @@ theorem rootlessSpecializationsManyVariables_of_addVariable (gen : HilbertianFie
   intro K _ n1
   have inf : Infinite K := not_finite_iff_infinite.1 fun _ => by
     have := Fintype.ofFinite K
-    obtain ⟨a, h, -⟩ := n1 ∅ (∏ a : K, (X - C a)) (Finset.prod_ne_zero_iff.2 fun a _ => X_sub_C_ne_zero a) (by simp)
-    exact h (by rw [eval_prod]; exact Finset.prod_eq_zero (Finset.mem_univ a) (by simp))
+    obtain ⟨a, h, -⟩ := n1 ∅ (∏ a : K, (X - C a)) (Finset.prod_ne_zero_iff.2 fun a _ => X_sub_C_ne_zero a) (by simp only [Finset.notMem_empty,
+        IsRoot.def, IsEmpty.forall_iff, implies_true])
+    exact h (by rw [eval_prod]; exact Finset.prod_eq_zero (Finset.mem_univ a) (by simp only [eval_sub,
+        eval_X, eval_C, sub_self]))
   have one : HasRootlessSpecializations K K[X] K := fun H g g0 hH => by
     obtain ⟨a, h, h'⟩ := n1 H g g0 hH
     refine ⟨aeval a, by rwa [coe_aeval_eq_eval], fun f m x r => h' f m x ?_⟩
-    have e : (aeval a : K[X] →ₐ[K] K).toRingHom = evalRingHom a := by ext <;> simp
+    have e : (aeval a : K[X] →ₐ[K] K).toRingHom = evalRingHom a := by ext <;> simp only [AlgHom.toRingHom_eq_coe,
+        coe_aeval_eq_evalRingHom, RingHom.coe_comp, coe_evalRingHom, Function.comp_apply, eval_C,
+        eval_X]
     rw [e] at r
     exact (map_evalRingHom_eval a x f).symm.trans r
   refine ⟨inf, fun r => ?_⟩

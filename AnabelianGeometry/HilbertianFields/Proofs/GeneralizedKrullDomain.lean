@@ -7,7 +7,7 @@ open Filter
 def valuationCenter {R : Type} [CommRing R] (w : Valuation R NNReal) (h : ∀ a, w a ≤ 1) : Ideal R where
   carrier := {a | w a < 1}
   add_mem' := fun {a b} ha hb => lt_of_le_of_lt (w.map_add a b) (max_lt ha hb)
-  zero_mem' := by simp
+  zero_mem' := by simp only [Set.mem_ofPred_eq, map_zero, zero_lt_one]
   smul_mem' := fun c a ha => by
     show w (c * a) < 1
     rw [map_mul]
@@ -18,7 +18,7 @@ theorem mem_valuationCenter {R : Type} [CommRing R] (w : Valuation R NNReal) (h 
 theorem valuationCenter_isPrime₂ {R : Type} [CommRing R] (w : Valuation R NNReal) (h : ∀ a, w a ≤ 1) : (valuationCenter w h).IsPrime := by
   refine ⟨?_, ?_⟩
   · rw [Ideal.ne_top_iff_one, mem_valuationCenter]
-    simp
+    simp only [map_one, lt_self_iff_false, not_false_eq_true]
   · intro a b hab
     rw [mem_valuationCenter, map_mul] at hab
     rw [mem_valuationCenter, mem_valuationCenter]
@@ -42,10 +42,11 @@ theorem exists_not_mem_span_pow_pair {R V : Type} [CommRing R] [IsDomain R] (w :
       refine hn ⟨a, ha, fun p hp => ?_⟩
       by_contra hpa
       refine hb (Set.mem_biUnion (x := p) ?_ ?_)
-      · simpa using hp.ne
+      · simpa only [ne_eq, Set.Finite.coe_toFinset, Set.mem_ofPred_eq] using hp.ne
       · exact lt_of_le_of_ne (h1 p a) hpa
     obtain ⟨p, hp, hle⟩ := (Ideal.subset_union_prime p₀ p₀ (fun p _ _ _ => valuationCenter_isPrime₂ (w p) (h1 p))).1 hsub
-    exact hI p (lt_of_le_of_ne (h1 p x) (by simpa using hp)) hle
+    exact hI p (lt_of_le_of_ne (h1 p x) (by simpa only [ne_eq, Set.Finite.mem_toFinset,
+        Set.mem_ofPred_eq] using hp)) hle
   have big : ∀ u : R, ∃ N : ℕ, ∀ p, w p u < 1 → w p u ^ N ≤ w p c := by
     intro u
     have h : ∀ᶠ N : ℕ in atTop, ∀ p ∈ {p | w p c ≠ 1}, w p u < 1 → w p u ^ N ≤ w p c := by
@@ -79,7 +80,7 @@ theorem exists_not_mem_span_pow_pair {R V : Type} [CommRing R] [IsDomain R] (w :
     · rw [hqc]
       exact h1 _ _
     · have hm : q ∈ (hf c hc).toFinset.filter fun q => w q x = 1 :=
-        Finset.mem_filter.2 ⟨by simpa using hqc, le_antisymm (h1 _ _) (not_lt.1 hq)⟩
+        Finset.mem_filter.2 ⟨by simpa only [ne_eq, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] using hqc, le_antisymm (h1 _ _) (not_lt.1 hq)⟩
       have hle := Finset.inf_le (f := fun q => valuationCenter (w q) (h1 q)) hm
       rw [map_mul, map_pow]
       exact (mul_le_of_le_one_left' (h1 q z)).trans (hN q ((mem_valuationCenter _ _ _).1 (hle huS)))
@@ -111,7 +112,7 @@ noncomputable def valuationAbsoluteValue {R : Type} [CommRing R] (w : Valuation 
   map_mul' a b := by rw [map_mul, NNReal.coe_mul]
   nonneg' a := (w a).2
   eq_zero' a := by
-    refine ⟨fun h => ?_, fun h => by simp [h]⟩
+    refine ⟨fun h => ?_, fun h => by simp only [h, map_zero, NNReal.coe_zero]⟩
     by_contra ha
     exact h0 a ha (NNReal.coe_eq_zero.1 h)
   add_le' a b := by
@@ -148,7 +149,7 @@ theorem HilbertianFields.HilbertianProofs.hilbertianGeneralizedKrullDomain_of_tw
     exact (Valuation.integer.integers (v p)).mem_of_integral hz'
   have hPt : P ≠ ⊤ := by
     rw [Ideal.ne_top_iff_one, hP]
-    simp
+    simp only [map_one, lt_self_iff_false, not_false_eq_true]
   obtain ⟨M, hM, hPM⟩ := P.exists_le_maximal hPt
   have hMp : ∀ p, ¬ M ≤ valuationCenter (w p) (h1 p) := by
     intro p hle

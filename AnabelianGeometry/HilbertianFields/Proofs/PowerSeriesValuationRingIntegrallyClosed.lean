@@ -22,9 +22,9 @@ theorem split {F : Type} [Field F] (D : F⟦X⟧) (hD : D ≠ 0) :
   have hex : ∃ m, coeff m D ≠ 0 := by
     by_contra h
     push Not at h
-    exact hD (PowerSeries.ext fun m => by simpa using h m)
+    exact hD (PowerSeries.ext fun m => by simpa only [map_zero] using h m)
   obtain ⟨e, he⟩ : (X : F⟦X⟧) ^ Nat.find hex ∣ D :=
-    X_pow_dvd_iff.2 fun j hj => by simpa using Nat.find_min hex hj
+    X_pow_dvd_iff.2 fun j hj => by simpa only [ne_eq, Decidable.not_not] using Nat.find_min hex hj
   refine ⟨Nat.find hex, e, he, ?_⟩
   have h1 := Nat.find_spec hex
   have h2 := coeff_X_pow_mul e (Nat.find hex) 0
@@ -45,7 +45,7 @@ theorem powerSeries_dvd_of_almost_integral {F : Type} [Field F] (a b d : F⟦X�
       refine mul_left_cancel₀ (pow_ne_zero (m + 1) ha) ?_
       rw [mul_comm _ d, hc, hu, hw]; ring
     have h3 := X_pow_dvd_iff.1 ⟨_, h2⟩ m (Nat.lt_succ_self m)
-    simpa using h3
+    simpa only [map_zero] using h3
   · have hU : IsUnit u := isUnit_iff_constantCoeff.2 (isUnit_iff_ne_zero.2 hun)
     rw [hu]
     exact hU.mul_right_dvd.2 dvd_rfl
@@ -60,11 +60,13 @@ theorem coeff_mem_integer_of_almost_integral {F : Type} [Field F] (v : Valuation
   | _ k ih =>
     let p : (v.integer)⟦X⟧ := PowerSeries.mk fun j => if hj : j < k then ⟨coeff j f, ih j hj⟩ else 0
     obtain ⟨g, hg⟩ : (X : F⟦X⟧) ^ k ∣ f - PowerSeries.map v.integer.subtype p :=
-      X_pow_dvd_iff.2 fun j hj => by simp [p, hj]
+      X_pow_dvd_iff.2 fun j hj => by simp only [map_sub, coeff_map, coeff_mk, hj, ↓reduceDIte,
+          Subring.subtype_apply, sub_self, p]
     have hg0 : constantCoeff g = coeff k f := by
       have h2 := coeff_X_pow_mul g k 0
       rw [zero_add, ← hg, coeff_zero_eq_constantCoeff_apply] at h2
-      rw [← h2]; simp [p]
+      rw [← h2]; simp only [map_sub, coeff_map, coeff_mk, lt_self_iff_false, ↓reduceDIte,
+          Subring.subtype_apply, ZeroMemClass.coe_zero, sub_zero, p]
     have hb : ∀ n : ℕ, v (constantCoeff e) * v (coeff k f) ^ n ≤ 1 := by
       intro n
       obtain ⟨c, hc⟩ := h p n
@@ -92,18 +94,19 @@ theorem HilbertianFields.HilbertianProofs.power_series_valuation_ring_integrally
   obtain ⟨a, b, hb, rfl⟩ := IsFractionRing.div_surjective (A := (v.integer)⟦X⟧) x
   have hb0 : b ≠ 0 := nonZeroDivisors.ne_zero hb
   have hb' : algebraMap (v.integer)⟦X⟧ (FractionRing (v.integer)⟦X⟧) b ≠ 0 :=
-    fun h0 => hb0 (IsFractionRing.injective _ (FractionRing (v.integer)⟦X⟧) (by simpa using h0))
+    fun h0 => hb0 (IsFractionRing.injective _ (FractionRing (v.integer)⟦X⟧) (by simpa only [map_zero,
+        FaithfulSMul.algebraMap_eq_zero_iff] using h0))
   obtain ⟨d, hd, hal⟩ := HilbertianFields.HilbertianProofs.PowerSeriesNormality.almost_integral_translates_of_isIntegral a b _ (mul_div_cancel₀ _ hb').symm hx
   set ι : (v.integer)⟦X⟧ →+* F⟦X⟧ := PowerSeries.map v.integer.subtype with hι
   have hinj : Function.Injective ι := PowerSeries.map_injective _ Subtype.val_injective
-  have hb1 : ι b ≠ 0 := fun h0 => hb0 (hinj (by simpa using h0))
-  have hd1 : ι d ≠ 0 := fun h0 => hd (hinj (by simpa using h0))
+  have hb1 : ι b ≠ 0 := fun h0 => hb0 (hinj (by simpa only [map_zero] using h0))
+  have hd1 : ι d ≠ 0 := fun h0 => hd (hinj (by simpa only [map_zero] using h0))
   obtain ⟨f, hf⟩ : ι b ∣ ι a := by
     refine HilbertianFields.HilbertianProofs.PowerSeriesNormality.powerSeries_dvd_of_almost_integral _ _ _ hb1 hd1 fun n => ?_
     obtain ⟨c, hc⟩ := hal 0 n
     refine ⟨ι c, ?_⟩
     have := congrArg ι hc
-    simpa using this
+    simpa only [mul_zero, sub_zero, map_mul, map_pow] using this
   have hmem : ∀ k, coeff k f ∈ v.integer := by
     refine HilbertianFields.HilbertianProofs.PowerSeriesNormality.coeff_mem_integer_of_almost_integral v (ι d) f hd1 fun p n => ?_
     obtain ⟨c, hc⟩ := hal p n
@@ -112,7 +115,8 @@ theorem HilbertianFields.HilbertianProofs.power_series_valuation_ring_integrally
     rw [map_mul, map_mul, map_pow, map_pow, map_sub, map_mul, hf, ← mul_sub, mul_pow] at this
     rw [← hι, ← this]; ring
   let q : (v.integer)⟦X⟧ := PowerSeries.mk fun j => ⟨coeff j f, hmem j⟩
-  have hq : ι q = f := PowerSeries.ext fun j => by simp [hι, q]
+  have hq : ι q = f := PowerSeries.ext fun j => by simp only [hι, coeff_map, coeff_mk,
+      Subring.subtype_apply, q]
   have hab : a = b * q := hinj (by rw [map_mul, hq, hf])
   refine ⟨q, ?_⟩
   rw [hab, map_mul, mul_div_cancel_left₀ _ hb']

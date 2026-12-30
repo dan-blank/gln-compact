@@ -65,7 +65,8 @@ theorem exists_root_of_root_purelyInseparable {e : ℕ} {h : M[X][X]} {h' : K[X]
     ∃ x', h'.evalEval a x' = 0 := by
   have h0 : (algebraMap K M).comp (evalRingHom a) =
       (evalRingHom (algebraMap K M a)).comp (mapRingHom (algebraMap K M)) := by
-    ext <;> simp
+    ext <;> simp only [RingHom.coe_comp, coe_evalRingHom, Function.comp_apply, eval_C,
+        coe_mapRingHom, map_C, eval_X, map_X]
   have h1 : aeval (x ^ p ^ e) (h'.map (evalRingHom a)) = 0 := by
     rw [aeval_def, eval₂_map, h0, ← eval₂_map, hh, eval_map_iterateFrobenius_pow, eval₂_evalRingHom, hx, zero_pow (expChar_pow_pos M p e).ne']
   obtain ⟨x', hx'⟩ := IsPurelyInseparable.inseparable K (x ^ p ^ e) (hs.of_dvd (minpoly.dvd K _ h1))

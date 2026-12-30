@@ -13,7 +13,7 @@ theorem DiscreteSubring.isIntegral_of_isIntegral_range {R K : Type} [CommRing R]
     have h1 : (e.symm : (algebraMap R K).range →+* R) (e b) = b := e.symm_apply_apply b
     simp only [RingHom.comp_apply, RingHom.id_apply, h1]
     rfl) hz
-  simpa using h
+  simpa only [RingHom.id_apply] using h
 
 theorem rootlessHilbertianOfDiscreteSubring_of_liouvilleBound (hL : HilbertianFields.RootlessHilbertianOfLiouvilleBound) (hD : HilbertianFields.RootSpanCommonDenominator) : HilbertianFields.RootlessHilbertianOfDiscreteSubring := by
   intro R K _ _ _ _ _ _ v h1 ⟨r, hr⟩

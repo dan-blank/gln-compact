@@ -8,7 +8,7 @@ variable {K : Type} [Field K] {R : Subring K}
 theorem exists_denominator_mem_subring (hR : ∀ z : K, ∃ a ∈ R, ∃ b ∈ R, z = a / b) (z : K) : ∃ d ∈ R, d ≠ 0 ∧ d * z ∈ R := by
   obtain ⟨a, ha, b, hb, rfl⟩ := hR z
   by_cases b0 : b = 0
-  · exact ⟨1, R.one_mem, one_ne_zero, by simp [b0]⟩
+  · exact ⟨1, R.one_mem, one_ne_zero, by simp only [b0, div_zero, mul_zero, zero_mem]⟩
   · exact ⟨b, hb, b0, by rwa [mul_div_cancel₀ a b0]⟩
 
 theorem exists_common_denominator_family₂ (hR : ∀ z : K, ∃ a ∈ R, ∃ b ∈ R, z = a / b) {ι : Type} (f : ι → K) (s : Finset ι) :
@@ -63,10 +63,11 @@ theorem root_span_common_denominator : HilbertianFields.RootSpanCommonDenominato
         ring
       rw [e]
       exact mul_mem (hc (i, l) (Finset.mem_product.2 ⟨hi, hl⟩)) (mul_mem (pow_mem hx l) (pow_mem hy n))
-    · have h0 : h.coeff i = 0 := by simpa using hi
+    · have h0 : h.coeff i = 0 := by simpa only [mem_support_iff, ne_eq, not_not] using hi
       rw [h0, eval_zero, mul_zero]
       exact R.zero_mem
-  | zero => exact ⟨1, R.one_mem, one_ne_zero, Eventually.of_forall fun j => by simpa using isIntegral_zero⟩
+  | zero => exact ⟨1, R.one_mem, one_ne_zero, Eventually.of_forall fun j => by simpa only [one_mul,
+      Pi.zero_apply, mul_zero] using isIntegral_zero⟩
   | add a b _ _ ha hb =>
     obtain ⟨d, hd, d0, ha⟩ := ha
     obtain ⟨e, he, e0, hb⟩ := hb

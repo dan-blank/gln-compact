@@ -16,17 +16,18 @@ theorem mem_adjoin_totallyReal_iff (a : Ω) : a ∈ adjoin ℚ {a : Ω | ((minpo
         (i := algebraMap ℝ ℂ) (x := φ x) (by rw [mm, IsRoot, eval_map_algebraMap, aeval_algHom_apply, minpoly.aeval, map_zero])
       rw [← hr]
       exact Complex.ofReal_im r
-    | algebraMap x => rw [φ.commutes]; simp
-    | add x y _ _ hx hy => simp [hx, hy]
-    | inv x _ hx => simp [Complex.inv_im, hx]
-    | mul x y _ _ hx hy => simp [hx, hy]
+    | algebraMap x => rw [φ.commutes]; simp only [eq_ratCast, Complex.ratCast_im]
+    | add x y _ _ hx hy => simp only [map_add, Complex.add_im, hx, hy, add_zero]
+    | inv x _ hx => simp only [map_inv₀, Complex.inv_im, hx, neg_zero, zero_div]
+    | mul x y _ _ hx hy => simp only [map_mul, Complex.mul_im, hy, mul_zero, hx, zero_mul, add_zero]
   · have : z ∈ (minpoly ℚ a).rootSet ℂ := by
       rw [mm] at hz
       rw [rootSet_def, Finset.mem_coe, Multiset.mem_toFinset]
       exact hz
     rw [← Algebra.IsAlgebraic.range_eval_eq_rootSet_minpoly ℂ a] at this
     obtain ⟨φ, rfl⟩ := this
-    exact ⟨(φ a).re, Complex.ext (by simp) (by simp [h φ])⟩
+    exact ⟨(φ a).re, Complex.ext (by simp only [Complex.coe_algebraMap, Complex.ofReal_re]) (by simp only [Complex.coe_algebraMap, Complex.ofReal_im,
+        h φ])⟩
 
 theorem normal_and_pythagorean_of_totallyReal [IsAlgClosed Ω] (T : IntermediateField ℚ Ω) (h : ∀ a, a ∈ T ↔ ∀ φ : Ω →ₐ[ℚ] ℂ, (φ a).im = 0) :
     Normal ℚ T ∧ (∀ a ∈ T, a ^ 2 ≠ -1) ∧ ∀ a ∈ T, ∃ b ∈ T, b ^ 2 = 1 + a ^ 2 := by

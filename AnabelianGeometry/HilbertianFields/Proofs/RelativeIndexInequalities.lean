@@ -36,5 +36,5 @@ theorem relIndex_le_of_cosets_meet [V.Normal] (a : V.relIndex F ≠ 0) (h : ∀ 
   rw [← Subgroup.relIndex_sup_left F]
   refine Subgroup.relIndex_le_of_le_right (fun g m => ?_) a
   obtain ⟨v, x, y⟩ := h g m
-  simpa using Subgroup.mul_mem_sup x y
+  simpa only [mul_inv_cancel_left] using Subgroup.mul_mem_sup x y
 end HilbertianFields.HilbertianProofs.RelativeIndexInequalities

@@ -16,7 +16,7 @@ theorem TorsionFixingPowers.pow_mem_torsionFixingSubgroup_mul {G A : Type} [Grou
   have e4 : ∀ j : ℕ, g ^ j • P = P + j • (g • P - P) := by
     intro j
     induction j with
-    | zero => simp
+    | zero => simp only [pow_zero, one_smul, zero_nsmul, add_zero]
     | succ j ih =>
       rw [pow_succ', mul_smul, ih, smul_add, ← smul_comm j g, e3, succ_nsmul]
       abel

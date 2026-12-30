@@ -8,14 +8,16 @@ variable {K : Type} [Field K]
 theorem map_compRingHom_map_evalRingHom (h : K[X][X]) (q : K[X]) (y : K) : (h.map (compRingHom q)).map (evalRingHom y) = h.map (evalRingHom (q.eval y)) := by
   rw [Polynomial.map_map]
   congr 1
-  exact RingHom.ext fun p => by simp [eval_comp]
+  exact RingHom.ext fun p => by simp only [RingHom.coe_comp, coe_evalRingHom, coe_compRingHom,
+      Function.comp_apply, eval_comp]
 
 theorem evalEval_map_compRingHom₂ (h : K[X][X]) (q : K[X]) (y x : K) : (h.map (compRingHom q)).evalEval y x = h.evalEval (q.eval y) x := by
   rw [← map_evalRingHom_eval, map_compRingHom_map_evalRingHom, map_evalRingHom_eval]
 
 theorem isRoot_comp_X_sub_C_of_isRoot_shift (h : K[X][X]) (a : K) (P : K[X]) (r : (h.map (compRingHom (X + C a))).IsRoot P) : h.IsRoot (P.comp (X - C a)) := by
   have e : (compRingHom (X - C a)).comp (compRingHom (X + C a)) = RingHom.id K[X] :=
-    RingHom.ext fun p => by simp [comp_assoc]
+    RingHom.ext fun p => by simp only [RingHom.coe_comp, coe_compRingHom, Function.comp_apply,
+        comp_assoc, add_comp, X_comp, C_comp, sub_add_cancel, comp_X, RingHom.id_apply]
   have t := r.map (f := compRingHom (X - C a))
   rwa [Polynomial.map_map, e, Polynomial.map_id] at t
 
@@ -85,7 +87,7 @@ theorem exists_eval_ne_zero_forall_mem [Infinite K] (H : Finset K[X][X]) (d : K[
 
 theorem not_eventually_inv_le_of_tendsto_zero {I : Type} {l : Filter I} [l.NeBot] (v : AbsoluteValue K ℝ) {t : I → K} (t0 : ∀ j, t j ≠ 0)
     (ht : Tendsto (fun j => v (t j)) l (𝓝 0)) (B : ℝ) : ¬ ∀ᶠ j in l, v (t j)⁻¹ ≤ B := fun h => by
-  have p : 0 * B < 1 := by simp
+  have p : 0 * B < 1 := by simp only [zero_mul, zero_lt_one]
   obtain ⟨j, a, b⟩ := (h.and ((ht.mul_const B).eventually_lt_const p)).exists
   have := mul_le_mul_of_nonneg_left a (v.nonneg (t j))
   rw [← map_mul, mul_inv_cancel₀ (t0 j), map_one] at this

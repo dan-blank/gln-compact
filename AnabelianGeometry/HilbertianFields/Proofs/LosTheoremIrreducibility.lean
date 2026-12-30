@@ -77,7 +77,7 @@ theorem irreducible_ultrapower_iff_eventually (U : Ultrafilter I) (π : (I → K
         have hle : (p.map (Pi.evalRingHom (fun _ => K) i)).natDegree ≤ p.natDegree := natDegree_map_le
         refine ⟨a, b, le_trans (natDegree_le_of_dvd ⟨b, hab⟩ h0) hle,
           le_trans (natDegree_le_of_dvd ⟨a, hab.trans (mul_comm _ _)⟩ h0) hle, fun _ _ => ⟨hab, ha, hb⟩⟩
-      · exact ⟨0, 0, by simp, by simp, fun h3 h4 => absurd ⟨h3, h4⟩ hi⟩
+      · exact ⟨0, 0, by simp only [natDegree_zero, zero_le], by simp only [natDegree_zero, zero_le], fun h3 h4 => absurd ⟨h3, h4⟩ hi⟩
     choose a b ha hb hab using h2
     obtain ⟨A, hA⟩ := exists_pi_polynomial_of_natDegree_le _ a ha
     obtain ⟨B, hB⟩ := exists_pi_polynomial_of_natDegree_le _ b hb

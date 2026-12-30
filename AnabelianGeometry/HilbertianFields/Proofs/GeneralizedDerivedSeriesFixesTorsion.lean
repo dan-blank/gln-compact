@@ -59,7 +59,7 @@ theorem generalizedDerivedSeriesFixesTorsion_of_linearGroupLength (hL : Hilberti
   obtain ⟨c, hc⟩ := hL n
   refine ⟨c + 1, fun G A _ _ _ _ _ ℓ pr card op => ?_⟩
   have := Fact.mk pr
-  have card' : {P : A | ℓ • P = 0}.encard ≤ (ℓ ^ n : ℕ) := by simpa using card
+  have card' : {P : A | ℓ • P = 0}.encard ≤ (ℓ ^ n : ℕ) := by simpa only [Nat.cast_pow] using card
   have fin : {P : A | ℓ • P = 0}.Finite := Set.finite_of_encard_le_coe card'
   have : Finite (TorsionPoints A ℓ) := fin.to_subtype
   obtain ⟨_⟩ : Nonempty (Module (ZMod ℓ) (TorsionPoints A ℓ)) := ⟨AddCommGroup.zmodModule fun P => Subtype.ext P.2⟩

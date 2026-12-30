@@ -11,7 +11,8 @@ theorem exists_family_separated_on_finset {M : Set E} {B : Subgroup G}
       ∀ i j, i ≠ j → ∃ y ∈ S, b i • y ≠ b j • y := by
   classical
   induction n with
-  | zero => exact ⟨∅, Fin.elim0, by simp, fun i => i.elim0, fun i => i.elim0⟩
+  | zero => exact ⟨∅, Fin.elim0, by simp only [Finset.notMem_empty, IsEmpty.forall_iff,
+      implies_true], fun i => i.elim0, fun i => i.elim0⟩
   | succ n ih =>
     obtain ⟨S, b, h1, h2, h3⟩ := ih
     obtain ⟨c, hc, h4, x, hx, h5⟩ := h S h1

@@ -32,7 +32,8 @@ theorem HilbertianFields.HilbertianProofs.nonsquares_of_rootless_hilbertian : Hi
       rw [natDegree_mul x0 x0, natDegree_X] at e
       omega
   · refine (HilbertianFields.HilbertianProofs.NonsquaresOfRootlessHilbertianLemmas.exists_not_isSquare_eval_key hN (1 + X ^ 2) fun x hx => ?_).imp fun a ha => by
-      have e : eval a (1 + X ^ 2 : K[X]) = 1 + a ^ 2 := by simp
+      have e : eval a (1 + X ^ 2 : K[X]) = 1 + a ^ 2 := by simp only [eval_add, eval_one, eval_pow,
+          eval_X]
       exact e ▸ ha
     · skip
       have e : (x + X) * (x - X) = 1 := by linear_combination hx

@@ -15,7 +15,7 @@ theorem exists_absoluteValue_extension_fractionRing (R K : Type) [CommRing R] [F
     rw [div_eq_div_iff (m0 (d0 z)) (m0 b0), ← map_mul, ← map_mul] at this
     rw [div_eq_div_iff (v.ne_zero (d0 z)) (v.ne_zero b0), ← v.map_mul, ← v.map_mul, inj this]
   refine ⟨⟨⟨fun z => v (n z) / v (d z), fun x y => ?_⟩, fun z => div_nonneg (v.nonneg _) (v.nonneg _), fun z => ?_, fun x y => ?_⟩,
-    fun r => (key _ r 1 one_ne_zero (by simp)).trans (by simp)⟩
+    fun r => (key _ r 1 one_ne_zero (by simp only [map_one, div_one])).trans (by simp only [AbsoluteValue.map_one, div_one])⟩
   · rw [key (x * y) (n x * n y) (d x * d y) (mul_ne_zero (d0 x) (d0 y)) (by rw [map_mul, map_mul, mul_div_mul_comm, e, e]),
       v.map_mul, v.map_mul, mul_div_mul_comm]
   · refine (div_eq_zero_iff.trans (or_iff_left (v.ne_zero (d0 z)))).trans (v.eq_zero.trans ⟨fun h => ?_, fun h => ?_⟩)

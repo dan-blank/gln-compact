@@ -35,7 +35,8 @@ theorem rootSpanAbsoluteValueBound_of_monicRootBound (bnd : HilbertianFields.Mon
     obtain ⟨A, a1, a2, a3⟩ := hx
     obtain ⟨B, b1, b2, b3⟩ := hy
     refine ⟨fun p => if IsNonarchimedean (v p) then max (A p) (B p) else A p + B p,
-      (na.and (a1.and b1)).mono fun p hp => by simp [hp.1, hp.2.1, hp.2.2], fun p => ?_,
+      (na.and (a1.and b1)).mono fun p hp => by simp only [hp.1, ↓reduceIte, hp.2.1, hp.2.2,
+          max_self], fun p => ?_,
       (a3.and b3).mono fun j hj p => ?_⟩
     · beta_reduce
       split_ifs

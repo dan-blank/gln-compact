@@ -13,7 +13,9 @@ theorem root_eq_of_map_eq_of_bezout {R F : Type} [CommRing R] [IsDomain R] [Comm
     exact (mul_eq_zero.1 this).resolve_left (sub_ne_zero.2 (Ne.symm n))
   have e' : d = b.eval P * k.eval P := by
     have := congrArg (eval P) e
-    simp at this
+    simp only [derivative_mul, derivative_sub, derivative_X, derivative_C, sub_zero, one_mul,
+        eval_add, eval_mul, eval_sub, eval_X, eval_C, sub_self, zero_mul, mul_zero, add_zero,
+        zero_add] at this
     exact this.symm
   apply hd
   rw [e', map_mul, ← eval₂_at_apply ev P (p := k), v, eval₂_at_apply, kQ, map_zero, mul_zero]
@@ -54,7 +56,7 @@ theorem exists_isRoot_of_galois_descent [IsGalois K E] {h a b : K[X][X]} {d : K[
   obtain ⟨y, rfl⟩ := (mem_lifts (f := algebraMap K E) P).1 ((lifts_iff_coeff_lifts P).2 fun i =>
     (InfiniteGalois.mem_range_algebraMap_iff_fixed _).2 fun σ => by
       have := congrArg (coeff · i) (f σ)
-      simpa using this)
+      simpa only [coeff_map, RingHom.coe_coe] using this)
   exact ⟨y, IsRoot.of_map (f := mapRingHom (algebraMap K E)) hP (map_injective _ (algebraMap K E).injective)⟩
 
 theorem exists_finiteDimensional_containing_coeffs [Algebra.IsAlgebraic K E] (M : IntermediateField K E) (S : Finset E) (H : Finset M[X][X]) (s : ∀ y ∈ S, y ∈ M) :
