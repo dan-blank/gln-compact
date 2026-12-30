@@ -10,6 +10,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Valuations.ValuationEx
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Valuations.DecompositionInertia.DecompositionRestrictionSurjective
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Subalgebras.KrullAkizuki
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.FreyCurve.Ramification
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.FrobeniusOnPic0
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Valuations.DecompositionInertia.DiscreteFrobeniusConjugationWildInertia
 section
 namespace FermatProofs.S_ValuationSubring_henselianLocalRing_comap_of_forall_comap_eq_imp_eq
 
@@ -59,7 +61,7 @@ theorem eval_derivative_eq_zero_of_sq_dvd {R : Type*} [CommRing R] {p : R[X]} {a
 end UniqueExtensionHenselian
 
 set_option maxHeartbeats 6400000 in
-theorem solution
+theorem _root_.ValuationSubring.henselianLocalRing_comap_of_forall_comap_eq_imp_eq
     {K : Type u} [Field K] {Ω : Type u} [Field Ω] [Algebra K Ω] [IsAlgClosure K Ω]
     (A : ValuationSubring Ω) (hAtop : A ≠ ⊤)
     (huniq : ∀ B : ValuationSubring Ω,
@@ -249,19 +251,6 @@ end S_ValuationSubring_henselianLocalRing_comap_of_forall_comap_eq_imp_eq
 end FermatProofs
 end
 section
-
-set_option autoImplicit false
-
-universe u
-
-theorem ValuationSubring.henselianLocalRing_comap_of_forall_comap_eq_imp_eq
-    {K : Type u} [Field K] {Ω : Type u} [Field Ω] [Algebra K Ω] [IsAlgClosure K Ω]
-    (A : ValuationSubring Ω) (hAtop : A ≠ ⊤)
-    (huniq : ∀ B : ValuationSubring Ω,
-      B.comap (algebraMap K Ω) = A.comap (algebraMap K Ω) → B = A) :
-    HenselianLocalRing ↥(A.comap (algebraMap K Ω)) := by p2m_exact_reverting @_root_.FermatProofs.S_ValuationSubring_henselianLocalRing_comap_of_forall_comap_eq_imp_eq.solution
-end
-section
 namespace FermatProofs.S_ValuationSubring_exists_smul_eq_of_forall_algebraMap_mem_iff_of_isGalois
 
 set_option autoImplicit false
@@ -279,108 +268,16 @@ variable {E F : Type*} [Field E] [Field F] [Algebra E F]
 section galois
 variable [FiniteDimensional E F] [IsGalois E F] (O : ValuationSubring E)
 
-noncomputable scoped instance mulSemiringAction_gal_integralClosure : MulSemiringAction Gal(F/E) ↥(integralClosure (↥O) F) :=
-  IsIntegralClosure.MulSemiringAction ↥O E F ↥(integralClosure (↥O) F)
+attribute [local instance] FermatProofs.S_ValuationSubring_normal_residueField_and_forall_algEquiv_exists_smul_eq_of_isGalois.ResidueFieldNormality.mulSemiringAction_gal_integralClosure
 
-omit [FiniteDimensional E F] in
-theorem smul_coe (σ : Gal(F/E)) (b : integralClosure (↥O) F) :
-    ((σ • b : integralClosure (↥O) F) : F) = σ (b : F) :=
-  algebraMap_galRestrict_apply ↥O σ b
+attribute [local instance] FermatProofs.S_ValuationSubring_normal_residueField_and_forall_algEquiv_exists_smul_eq_of_isGalois.ResidueFieldNormality.smulCommClass_gal_integralClosure
 
-scoped instance smulCommClass_gal_integralClosure : SMulCommClass Gal(F/E) ↥O ↥(integralClosure (↥O) F) where
-  smul_comm g a b := by
-    have key : ∀ c : integralClosure (↥O) F, ((a • c : integralClosure (↥O) F) : F)
-        = algebraMap E F (a : E) * (c : F) := fun c => by
-      rw [Subalgebra.coe_smul, Algebra.smul_def, IsScalarTower.algebraMap_apply ↥O E F]; rfl
-    exact Subtype.ext <| by rw [smul_coe, key, key, smul_coe, map_mul, g.commutes]
-
-scoped instance isFractionRing_integralClosure_valuationSubring : IsFractionRing ↥(integralClosure (↥O) F) F :=
-  integralClosure.isFractionRing_of_finite_extension E F
+attribute [local instance] FermatProofs.S_ValuationSubring_normal_residueField_and_forall_algEquiv_exists_smul_eq_of_isGalois.ResidueFieldNormality.isFractionRing_integralClosure_valuationSubring
 
 scoped instance isInvariant_integralClosure_gal : Algebra.IsInvariant ↥O ↥(integralClosure (↥O) F) Gal(F/E) :=
   Algebra.isInvariant_of_isGalois ↥O E F ↥(integralClosure (↥O) F)
 
 end galois
-
-section center
-variable (O : ValuationSubring E) (O' : ValuationSubring F)
-  (hO : ∀ x : E, algebraMap E F x ∈ O' ↔ x ∈ O)
-
-include hO in
-theorem val_le_one (b : integralClosure (↥O) F) : O'.valuation (b : F) ≤ 1 := by
-  obtain ⟨_, _, h⟩ :=
-    (ValuationSubring.exists_isMaximal_valuation_lt_one_iff_and_exists_of_isMaximal_integralClosure
-      (F := F) O).1 O' hO
-  exact (h b).1
-
-def integralClosureInclusion : integralClosure (↥O) F →+* ↥O' where
-  toFun b := ⟨b.1, (O'.valuation_le_one_iff _).mp (val_le_one O O' hO b)⟩
-  map_one' := rfl
-  map_mul' _ _ := rfl
-  map_zero' := rfl
-  map_add' _ _ := rfl
-
-@[scoped simp] theorem integralClosureInclusion'_coe (b : integralClosure (↥O) F) :
-    ((integralClosureInclusion O O' hO b : ↥O') : F) = (b : F) := rfl
-
-def centerQ : Ideal ↥(integralClosure (↥O) F) :=
-  (IsLocalRing.maximalIdeal ↥O').comap (integralClosureInclusion O O' hO)
-
-theorem mem_centerQ_iff (b : integralClosure (↥O) F) :
-    b ∈ centerQ O O' hO ↔ O'.valuation (b : F) < 1 :=
-  ValuationSubring.valuation_lt_one_iff O' _
-
-scoped instance centerQ_isMaximal : (centerQ O O' hO).IsMaximal := by
-  obtain ⟨M, hMmax, hM⟩ :=
-    (ValuationSubring.exists_isMaximal_valuation_lt_one_iff_and_exists_of_isMaximal_integralClosure
-      (F := F) O).1 O' hO
-  have hQM : centerQ O O' hO = M := by
-    ext b; rw [mem_centerQ_iff]; exact (hM b).2
-  exact hQM ▸ hMmax
-
-include hO in
-theorem valO'_lt_one_iff (a : E) :
-    O'.valuation (algebraMap E F a) < 1 ↔ O.valuation a < 1 := by
-  simp only [← ValuationSubring.mem_nonunits_iff, ValuationSubring.mem_nonunits_iff_or,
-    ← map_inv₀, hO, FaithfulSMul.algebraMap_eq_zero_iff]
-
-scoped instance centerQ_liesOver :
-    (centerQ O O' hO).LiesOver (IsLocalRing.maximalIdeal ↥O) := by
-  constructor
-  ext a
-  rw [Ideal.mem_under, mem_centerQ_iff]
-  have hcoe : ((algebraMap ↥O (integralClosure (↥O) F) a : integralClosure (↥O) F) : F)
-      = algebraMap E F (a : E) :=
-    (IsScalarTower.algebraMap_apply ↥O E F a :)
-  rw [hcoe, valO'_lt_one_iff O O' hO]
-  exact ValuationSubring.valuation_lt_one_iff O a
-
-section galois
-variable [FiniteDimensional E F] [IsGalois E F]
-
-include hO in
-omit [FiniteDimensional E F] [IsGalois E F] in
-theorem smul_O'_over (σ : Gal(F/E)) : ∀ x : E, algebraMap E F x ∈ σ • O' ↔ x ∈ O := by
-  intro x
-  rw [ValuationSubring.mem_pointwise_smul_iff_inv_smul_mem,
-    show (σ⁻¹ : Gal(F/E)) • algebraMap E F x = algebraMap E F x from (σ⁻¹).commutes x]
-  exact hO x
-
-omit [FiniteDimensional E F] in
-theorem val_smul_lt_one_iff (σ : Gal(F/E)) (b : integralClosure (↥O) F) :
-    (σ • O').valuation (b : F) < 1 ↔ σ⁻¹ • b ∈ centerQ O O' hO := by
-  rw [mem_centerQ_iff, smul_coe, ← ValuationSubring.mem_nonunits_iff,
-    ← ValuationSubring.mem_nonunits_iff, ValuationSubring.mem_nonunits_iff_or,
-    ValuationSubring.mem_nonunits_iff_or]
-  refine or_congr ?_ (not_congr ?_)
-  · exact ⟨fun h => by rw [h, map_zero], fun h => σ⁻¹.injective (by rwa [map_zero])⟩
-  · rw [ValuationSubring.mem_pointwise_smul_iff_inv_smul_mem,
-      show (σ⁻¹ : Gal(F/E)) • ((↑b : F)⁻¹) = (σ⁻¹ : Gal(F/E)) ((↑b : F)⁻¹) from rfl,
-      map_inv₀]
-
-end galois
-
-end center
 
 end ValConjT
 p2m_reactivate "FermatProofs.S_ValuationSubring_exists_smul_eq_of_forall_algebraMap_mem_iff_of_isGalois.ValConjT"
@@ -388,8 +285,13 @@ p2m_reactivate "FermatProofs.S_ValuationSubring_exists_smul_eq_of_forall_algebra
 end
 p2m_reactivate "FermatProofs.S_ValuationSubring_exists_smul_eq_of_forall_algebraMap_mem_iff_of_isGalois.ValConjT"
 
+attribute [local instance] FermatProofs.S_ValuationSubring_normal_residueField_and_forall_algEquiv_exists_smul_eq_of_isGalois.ResidueFieldNormality.centerQ_isMaximal
+attribute [local instance] FermatProofs.S_ValuationSubring_normal_residueField_and_forall_algEquiv_exists_smul_eq_of_isGalois.ResidueFieldNormality.centerQ_liesOver
+attribute [local instance] FermatProofs.S_ValuationSubring_normal_residueField_and_forall_algEquiv_exists_smul_eq_of_isGalois.ResidueFieldNormality.mulSemiringAction_gal_integralClosure
+attribute [local instance] FermatProofs.S_ValuationSubring_normal_residueField_and_forall_algEquiv_exists_smul_eq_of_isGalois.ResidueFieldNormality.smulCommClass_gal_integralClosure
+open FermatProofs.S_ValuationSubring_normal_residueField_and_forall_algEquiv_exists_smul_eq_of_isGalois.ResidueFieldNormality (centerQ centerQ_isMaximal mem_centerQ_iff smul_O'_over val_smul_lt_one_iff)
 open ValConjT IsLocalRing Pointwise in
-theorem solution
+theorem _root_.ValuationSubring.exists_smul_eq_of_forall_algebraMap_mem_iff_of_isGalois
     {E F : Type*} [Field E] [Field F] [Algebra E F] [FiniteDimensional E F] [IsGalois E F]
     (O₁ O₂ : ValuationSubring F)
     (h : ∀ x : E, algebraMap E F x ∈ O₁ ↔ algebraMap E F x ∈ O₂) :
@@ -417,18 +319,6 @@ theorem solution
 
 end S_ValuationSubring_exists_smul_eq_of_forall_algebraMap_mem_iff_of_isGalois
 end FermatProofs
-end
-section
-
-set_option autoImplicit false
-
-open scoped Pointwise
-
-theorem ValuationSubring.exists_smul_eq_of_forall_algebraMap_mem_iff_of_isGalois
-    {E F : Type*} [Field E] [Field F] [Algebra E F] [FiniteDimensional E F] [IsGalois E F]
-    (O₁ O₂ : ValuationSubring F)
-    (h : ∀ x : E, algebraMap E F x ∈ O₁ ↔ algebraMap E F x ∈ O₂) :
-    ∃ σ : F ≃ₐ[E] F, σ • O₁ = O₂ := by p2m_exact_reverting @_root_.FermatProofs.S_ValuationSubring_exists_smul_eq_of_forall_algebraMap_mem_iff_of_isGalois.solution
 end
 section
 namespace FermatProofs.S_ValuationSubring_eq_of_comap_eq_of_forall_mem_decompositionSubgroup
@@ -496,17 +386,6 @@ theorem eq_of_forall_smul_eq_of_forall_algebraMap_mem_iff [IsGalois K L]
     exact hτinv.symm
 
 end GaloisCore
-
-section Valuation
-
-variable {Ω : Type*} [Field Ω]
-
-lemma pow_mem_iff (V : ValuationSubring Ω) {n : ℕ} (hn : n ≠ 0) (x : Ω) :
-    x ^ n ∈ V ↔ x ∈ V := by
-  rw [← V.valuation_le_one_iff, ← V.valuation_le_one_iff, map_pow]
-  exact pow_le_one_iff hn
-
-end Valuation
 
 section AbsFixed
 
@@ -599,7 +478,7 @@ lemma mem_iff_of_mem_absFixed [Normal L Ω] (A B : ValuationSubring Ω)
   obtain ⟨q, hq⟩ := ExpChar.exists L
   obtain ⟨n, ⟨ℓ, hℓ⟩⟩ := exists_pow_mem_range_of_mem_absFixed q hz
   have hqn : q ^ n ≠ 0 := pow_ne_zero n (expChar_pos L q).ne'
-  rw [← pow_mem_iff B hqn, ← pow_mem_iff A hqn, ← hℓ]
+  rw [← ValuationSubring.pow_mem_iff_flt B hqn, ← ValuationSubring.pow_mem_iff_flt A hqn, ← hℓ]
   exact h ℓ
 
 end AbsFixed
@@ -632,7 +511,7 @@ p2m_reactivate "FermatProofs.S_ValuationSubring_eq_of_comap_eq_of_forall_mem_dec
 
 universe u
 
-theorem solution
+theorem _root_.ValuationSubring.eq_of_comap_eq_of_forall_mem_decompositionSubgroup
     {L : Type u} [Field L] {Ω : Type u} [Field Ω] [Algebra L Ω] [IsAlgClosure L Ω]
     (A : ValuationSubring Ω)
     (hdec : ∀ σ : Ω ≃ₐ[L] Ω, σ ∈ A.decompositionSubgroup L)
@@ -646,19 +525,6 @@ end S_ValuationSubring_eq_of_comap_eq_of_forall_mem_decompositionSubgroup
 end FermatProofs
 end
 section
-
-set_option autoImplicit false
-
-universe u
-
-theorem ValuationSubring.eq_of_comap_eq_of_forall_mem_decompositionSubgroup
-    {L : Type u} [Field L] {Ω : Type u} [Field Ω] [Algebra L Ω] [IsAlgClosure L Ω]
-    (A : ValuationSubring Ω)
-    (hdec : ∀ σ : Ω ≃ₐ[L] Ω, σ ∈ A.decompositionSubgroup L)
-    (B : ValuationSubring Ω) (hB : B.comap (algebraMap L Ω) = A.comap (algebraMap L Ω)) :
-    B = A := by p2m_exact_reverting @_root_.FermatProofs.S_ValuationSubring_eq_of_comap_eq_of_forall_mem_decompositionSubgroup.solution
-end
-section
 namespace FermatProofs.S_Ideal_ramificationIdx_under_eq_one_and_inertiaDeg_under_eq_one_of_isGaloisGroup_stabilizer
 
 set_option autoImplicit false
@@ -667,7 +533,7 @@ universe u
 
 open scoped Pointwise
 
-theorem solution
+theorem _root_.Ideal.ramificationIdx_under_eq_one_and_inertiaDeg_under_eq_one_of_isGaloisGroup_stabilizer
     {A : Type u} {B : Type u} {C : Type u}
     [CommRing A] [IsDedekindDomain A] [CommRing B] [IsDedekindDomain B] [CommRing C] [IsDedekindDomain C]
     [Algebra A C] [Module.Finite A C] [Module.IsTorsionFree A C]
@@ -747,24 +613,6 @@ theorem solution
   exact ⟨Nat.eq_one_of_mul_eq_one_right h11, Nat.eq_one_of_mul_eq_one_left h11⟩
 end S_Ideal_ramificationIdx_under_eq_one_and_inertiaDeg_under_eq_one_of_isGaloisGroup_stabilizer
 end FermatProofs
-end
-section
-
-set_option autoImplicit false
-
-universe u
-
-open scoped Pointwise
-
-theorem Ideal.ramificationIdx_under_eq_one_and_inertiaDeg_under_eq_one_of_isGaloisGroup_stabilizer
-    {A : Type u} {B : Type u} {C : Type u}
-    [CommRing A] [IsDedekindDomain A] [CommRing B] [IsDedekindDomain B] [CommRing C] [IsDedekindDomain C]
-    [Algebra A C] [Module.Finite A C] [Module.IsTorsionFree A C]
-    [Algebra A B] [Algebra B C] [IsScalarTower A B C] [Module.Finite B C] [Module.IsTorsionFree B C]
-    (G : Type u) [Group G] [Finite G] [MulSemiringAction G C] [IsGaloisGroup G A C]
-    (p : Ideal A) [p.IsMaximal] (hp : p ≠ ⊥) (P : Ideal C) [P.IsMaximal] [P.LiesOver p]
-    [IsGaloisGroup ↥(MulAction.stabilizer G P) B C] :
-    Ideal.ramificationIdx' p (P.under B) = 1 ∧ Ideal.inertiaDeg' p (P.under B) = 1 := by p2m_exact_reverting @_root_.FermatProofs.S_Ideal_ramificationIdx_under_eq_one_and_inertiaDeg_under_eq_one_of_isGaloisGroup_stabilizer.solution
 end
 section
 namespace FermatProofs.S_ValuationSubring_integralClosure_le_and_exists_ideal_mem_iff_mem_nonunits_and_mem_iff_exists_of_isDiscreteValuationRing
@@ -887,7 +735,7 @@ theorem PP_isMaximal_of_dominates (V : ValuationSubring M) (hCV : ∀ c : C, alg
   exact Ideal.IsPrime.isMaximal inferInstance (PP_ne_bot_of_dominates K V hCV hCVmax)
 
 include K in
-theorem main (V : ValuationSubring M) (hCV : ∀ c : C, algebraMap C M c ∈ V)
+theorem _root_.ValuationSubring.integralClosure_le_and_exists_ideal_mem_iff_mem_nonunits_and_mem_iff_exists_of_isDiscreteValuationRing (V : ValuationSubring M) (hCV : ∀ c : C, algebraMap C M c ∈ V)
     (hCVmax : ∀ c : C, algebraMap C M c ∈ V.nonunits ↔ c ∈ IsLocalRing.maximalIdeal C) :
     (∀ b : ↥(integralClosure C M), (b : M) ∈ V) ∧
     ∃ P : Ideal ↥(integralClosure C M), P.IsMaximal ∧ P.LiesOver (IsLocalRing.maximalIdeal C) ∧
@@ -929,40 +777,8 @@ end WithK
 end IntegralClosureCenter₂
 p2m_reactivate "FermatProofs.S_ValuationSubring_integralClosure_le_and_exists_ideal_mem_iff_mem_nonunits_and_mem_iff_exists_of_isDiscreteValuationRing.IntegralClosureCenter₂"
 
-theorem solution
-    {C : Type u} [CommRing C] [IsDomain C] [IsDiscreteValuationRing C]
-    (K : Type u) [Field K] [Algebra C K] [IsFractionRing C K]
-    {M : Type u} [Field M] [Algebra K M] [Algebra C M] [IsScalarTower C K M]
-    [FiniteDimensional K M] [Algebra.IsSeparable K M]
-    (V : ValuationSubring M) (hCV : ∀ c : C, algebraMap C M c ∈ V)
-    (hCVmax : ∀ c : C, algebraMap C M c ∈ V.nonunits ↔ c ∈ IsLocalRing.maximalIdeal C) :
-    (∀ b : ↥(integralClosure C M), (b : M) ∈ V) ∧
-    ∃ P : Ideal ↥(integralClosure C M), P.IsMaximal ∧ P.LiesOver (IsLocalRing.maximalIdeal C) ∧
-      (∀ b : ↥(integralClosure C M), b ∈ P ↔ (b : M) ∈ V.nonunits) ∧
-      (∀ y : M, y ∈ V ↔ ∃ b s : ↥(integralClosure C M), s ∉ P ∧ y * (s : M) = (b : M)) := by
-  exact IntegralClosureCenter₂.main K V hCV hCVmax
 end S_ValuationSubring_integralClosure_le_and_exists_ideal_mem_iff_mem_nonunits_and_mem_iff_exists_of_isDiscreteValuationRing
 end FermatProofs
-end
-section
-
-set_option autoImplicit false
-
-universe u
-
-open scoped Pointwise
-
-theorem ValuationSubring.integralClosure_le_and_exists_ideal_mem_iff_mem_nonunits_and_mem_iff_exists_of_isDiscreteValuationRing
-    {C : Type u} [CommRing C] [IsDomain C] [IsDiscreteValuationRing C]
-    (K : Type u) [Field K] [Algebra C K] [IsFractionRing C K]
-    {M : Type u} [Field M] [Algebra K M] [Algebra C M] [IsScalarTower C K M]
-    [FiniteDimensional K M] [Algebra.IsSeparable K M]
-    (V : ValuationSubring M) (hCV : ∀ c : C, algebraMap C M c ∈ V)
-    (hCVmax : ∀ c : C, algebraMap C M c ∈ V.nonunits ↔ c ∈ IsLocalRing.maximalIdeal C) :
-    (∀ b : ↥(integralClosure C M), (b : M) ∈ V) ∧
-    ∃ P : Ideal ↥(integralClosure C M), P.IsMaximal ∧ P.LiesOver (IsLocalRing.maximalIdeal C) ∧
-      (∀ b : ↥(integralClosure C M), b ∈ P ↔ (b : M) ∈ V.nonunits) ∧
-      (∀ y : M, y ∈ V ↔ ∃ b s : ↥(integralClosure C M), s ∉ P ∧ y * (s : M) = (b : M)) := by p2m_exact_reverting @_root_.FermatProofs.S_ValuationSubring_integralClosure_le_and_exists_ideal_mem_iff_mem_nonunits_and_mem_iff_exists_of_isDiscreteValuationRing.solution
 end
 section
 namespace FermatProofs.S_IsDedekindDomain_exists_zpow_mul_div_of_ramificationIdx_eq_one
@@ -975,7 +791,7 @@ open scoped Pointwise
 
 open IsDedekindDomain WithZero
 
-theorem solution
+theorem _root_.IsDedekindDomain.exists_zpow_mul_div_of_ramificationIdx_eq_one
     {A : Type u} {B : Type u} [CommRing A] [IsDedekindDomain A] [CommRing B] [IsDedekindDomain B]
     [Algebra A B] (π : A) (p : Ideal A) [p.IsMaximal] (hp : p = Ideal.span {π})
     (q : Ideal B) [q.IsMaximal] (hq : q ≠ ⊥) (hpq : Ideal.map (algebraMap A B) p ≤ q)
@@ -1037,24 +853,6 @@ end S_IsDedekindDomain_exists_zpow_mul_div_of_ramificationIdx_eq_one
 end FermatProofs
 end
 section
-
-set_option autoImplicit false
-
-universe u
-
-open scoped Pointwise
-
-theorem IsDedekindDomain.exists_zpow_mul_div_of_ramificationIdx_eq_one
-    {A : Type u} {B : Type u} [CommRing A] [IsDedekindDomain A] [CommRing B] [IsDedekindDomain B]
-    [Algebra A B] (π : A) (p : Ideal A) [p.IsMaximal] (hp : p = Ideal.span {π})
-    (q : Ideal B) [q.IsMaximal] (hq : q ≠ ⊥) (hpq : Ideal.map (algebraMap A B) p ≤ q)
-    (he : Ideal.ramificationIdx' p q = 1)
-    (L : Type u) [Field L] [Algebra B L] [IsFractionRing B L] [Algebra A L] [IsScalarTower A B L]
-    (z : L) (hz : z ≠ 0) :
-    ∃ (n : ℤ) (b s : B), b ∉ q ∧ s ∉ q ∧
-      z * (algebraMap B L s) = (algebraMap A L π) ^ n * algebraMap B L b := by p2m_exact_reverting @_root_.FermatProofs.S_IsDedekindDomain_exists_zpow_mul_div_of_ramificationIdx_eq_one.solution
-end
-section
 namespace FermatProofs.S_ValuationSubring_exists_ne_zero_and_div_mem_of_forall_smul_eq_imp_apply_eq
 
 set_option autoImplicit false
@@ -1086,7 +884,7 @@ end ValuationDivisionMembership
 
 set_option synthInstance.maxHeartbeats 1600000 in
 set_option maxHeartbeats 12800000 in
-theorem solution
+theorem _root_.ValuationSubring.exists_ne_zero_and_div_mem_of_forall_smul_eq_imp_apply_eq
     {C : Type u} [CommRing C] [IsDomain C] [IsDiscreteValuationRing C]
     (K : Type u) [Field K] [Algebra C K] [IsFractionRing C K]
     {M : Type u} [Field M] [Algebra K M] [Algebra C M] [IsScalarTower C K M]
@@ -1286,25 +1084,6 @@ end S_ValuationSubring_exists_ne_zero_and_div_mem_of_forall_smul_eq_imp_apply_eq
 end FermatProofs
 end
 section
-
-set_option autoImplicit false
-
-universe u
-
-open scoped Pointwise
-
-theorem ValuationSubring.exists_ne_zero_and_div_mem_of_forall_smul_eq_imp_apply_eq
-    {C : Type u} [CommRing C] [IsDomain C] [IsDiscreteValuationRing C]
-    (K : Type u) [Field K] [Algebra C K] [IsFractionRing C K]
-    {M : Type u} [Field M] [Algebra K M] [Algebra C M] [IsScalarTower C K M]
-    [FiniteDimensional K M] [IsGalois K M]
-    (V : ValuationSubring M) (hCV : ∀ c : C, algebraMap C M c ∈ V)
-    (hCVmax : ∀ c : C, algebraMap C M c ∈ V.nonunits ↔ c ∈ IsLocalRing.maximalIdeal C)
-    (z : M) (hz : z ≠ 0)
-    (hfix : ∀ σ : M ≃ₐ[K] M, σ • V = V → σ z = z) :
-    ∃ c : K, c ≠ 0 ∧ z * (algebraMap K M c)⁻¹ ∈ V ∧ algebraMap K M c * z⁻¹ ∈ V := by p2m_exact_reverting @_root_.FermatProofs.S_ValuationSubring_exists_ne_zero_and_div_mem_of_forall_smul_eq_imp_apply_eq.solution
-end
-section
 namespace FermatProofs.S_ValuationSubring_isDiscreteValuationRing_comap_of_forall_exists_div_mem_units
 
 set_option autoImplicit false
@@ -1313,7 +1092,7 @@ universe u
 
 set_option maxHeartbeats 6400000 in
 set_option synthInstance.maxHeartbeats 1600000 in
-theorem solution
+theorem _root_.ValuationSubring.isDiscreteValuationRing_comap_of_forall_exists_div_mem_units
     {L : Type u} [Field L] {Ω : Type u} [Field Ω] [Algebra L Ω]
     (A : ValuationSubring Ω)
     (hdvr : IsDiscreteValuationRing ↥(A.comap (algebraMap L Ω)))
@@ -1443,21 +1222,6 @@ end S_ValuationSubring_isDiscreteValuationRing_comap_of_forall_exists_div_mem_un
 end FermatProofs
 end
 section
-
-set_option autoImplicit false
-
-universe u
-
-theorem ValuationSubring.isDiscreteValuationRing_comap_of_forall_exists_div_mem_units
-    {L : Type u} [Field L] {Ω : Type u} [Field Ω] [Algebra L Ω]
-    (A : ValuationSubring Ω)
-    (hdvr : IsDiscreteValuationRing ↥(A.comap (algebraMap L Ω)))
-    (M : IntermediateField L Ω)
-    (hval : ∀ x : Ω, x ∈ M → x ≠ 0 →
-      ∃ c : L, c ≠ 0 ∧ x * (algebraMap L Ω c)⁻¹ ∈ A ∧ algebraMap L Ω c * x⁻¹ ∈ A) :
-    IsDiscreteValuationRing ↥(A.comap (algebraMap ↥M Ω)) := by p2m_exact_reverting @_root_.FermatProofs.S_ValuationSubring_isDiscreteValuationRing_comap_of_forall_exists_div_mem_units.solution
-end
-section
 namespace FermatProofs.S_ValuationSubring_isDiscreteValuationRing_comap_of_forall_isSeparable_of_forall_smul_eq
 
 set_option autoImplicit false
@@ -1488,7 +1252,7 @@ theorem ImmAux.mem_maximalIdeal_iff {F : Type u} [Field F] (B : ValuationSubring
 
 set_option maxHeartbeats 6400000 in
 set_option synthInstance.maxHeartbeats 1600000 in
-theorem solution
+theorem _root_.ValuationSubring.isDiscreteValuationRing_comap_of_forall_isSeparable_of_forall_smul_eq
     {L : Type u} [Field L] {Ω : Type u} [Field Ω] [Algebra L Ω] [IsAlgClosure L Ω]
     (A : ValuationSubring Ω)
     (hdvr : IsDiscreteValuationRing ↥(A.comap (algebraMap L Ω)))
@@ -1609,21 +1373,6 @@ end S_ValuationSubring_isDiscreteValuationRing_comap_of_forall_isSeparable_of_fo
 end FermatProofs
 end
 section
-
-set_option autoImplicit false
-
-universe u
-
-theorem ValuationSubring.isDiscreteValuationRing_comap_of_forall_isSeparable_of_forall_smul_eq
-    {L : Type u} [Field L] {Ω : Type u} [Field Ω] [Algebra L Ω] [IsAlgClosure L Ω]
-    (A : ValuationSubring Ω)
-    (hdvr : IsDiscreteValuationRing ↥(A.comap (algebraMap L Ω)))
-    (M : IntermediateField L Ω)
-    (hsep : ∀ x : Ω, x ∈ M → IsSeparable L x)
-    (hfix : ∀ σ : Ω ≃ₐ[L] Ω, σ ∈ A.decompositionSubgroup L → ∀ x : Ω, x ∈ M → σ x = x) :
-    IsDiscreteValuationRing ↥(A.comap (algebraMap ↥M Ω)) := by p2m_exact_reverting @_root_.FermatProofs.S_ValuationSubring_isDiscreteValuationRing_comap_of_forall_isSeparable_of_forall_smul_eq.solution
-end
-section
 namespace FermatProofs.S_ValuationSubring_mem_decompositionSubgroup_of_forall_apply_eq_of_mem_inf_fixedField
 
 set_option autoImplicit false
@@ -1660,7 +1409,7 @@ theorem isClosed_decompositionSubgroup {K L : Type*} [Field K] [Field L] [Algebr
 
 end DecompositionSubgroupClosed.ClosedDecompositionSubgroup
 
-theorem solution
+theorem _root_.ValuationSubring.mem_decompositionSubgroup_of_forall_apply_eq_of_mem_inf_fixedField
     {K L : Type*} [Field K] [Field L] [Algebra K L] [IsGalois K L]
     (P : ValuationSubring L) (τ : L ≃ₐ[K] L)
     (h : ∀ x : L, x ∈ P → x ∈ IntermediateField.fixedField (P.decompositionSubgroup K) → τ x = x) :
@@ -1681,16 +1430,6 @@ end S_ValuationSubring_mem_decompositionSubgroup_of_forall_apply_eq_of_mem_inf_f
 end FermatProofs
 end
 section
-
-set_option autoImplicit false
-
-theorem ValuationSubring.mem_decompositionSubgroup_of_forall_apply_eq_of_mem_inf_fixedField
-    {K L : Type*} [Field K] [Field L] [Algebra K L] [IsGalois K L]
-    (P : ValuationSubring L) (τ : L ≃ₐ[K] L)
-    (h : ∀ x : L, x ∈ P → x ∈ IntermediateField.fixedField (P.decompositionSubgroup K) → τ x = x) :
-    τ ∈ P.decompositionSubgroup K := by p2m_exact_reverting @_root_.FermatProofs.S_ValuationSubring_mem_decompositionSubgroup_of_forall_apply_eq_of_mem_inf_fixedField.solution
-end
-section
 namespace FermatProofs.S_ValuationSubring_mem_decompositionSubgroup_of_forall_mem_fixedField_inf_separableClosure_imp_eq
 
 set_option autoImplicit false
@@ -1701,7 +1440,7 @@ universe u
 
 set_option maxHeartbeats 6400000 in
 set_option synthInstance.maxHeartbeats 1600000 in
-theorem solution
+theorem _root_.ValuationSubring.mem_decompositionSubgroup_of_forall_mem_fixedField_inf_separableClosure_imp_eq
     {K : Type u} [Field K] {Ω : Type u} [Field Ω] [Algebra K Ω] [IsAlgClosure K Ω]
     (A : ValuationSubring Ω) (K' : IntermediateField K Ω)
     (τ : Ω ≃ₐ[K] Ω)
@@ -1822,29 +1561,13 @@ end S_ValuationSubring_mem_decompositionSubgroup_of_forall_mem_fixedField_inf_se
 end FermatProofs
 end
 section
-
-set_option autoImplicit false
-
-universe u
-
-theorem ValuationSubring.mem_decompositionSubgroup_of_forall_mem_fixedField_inf_separableClosure_imp_eq
-    {K : Type u} [Field K] {Ω : Type u} [Field Ω] [Algebra K Ω] [IsAlgClosure K Ω]
-    (A : ValuationSubring Ω) (K' : IntermediateField K Ω)
-    (τ : Ω ≃ₐ[K] Ω)
-    (hτ : ∀ x : Ω,
-      x ∈ IntermediateField.fixedField (A.decompositionSubgroup K ⊓ K'.fixingSubgroup) ⊓
-        (separableClosure ↥K' Ω).restrictScalars K →
-      τ x = x) :
-    τ ∈ A.decompositionSubgroup K := by p2m_exact_reverting @_root_.FermatProofs.S_ValuationSubring_mem_decompositionSubgroup_of_forall_mem_fixedField_inf_separableClosure_imp_eq.solution
-end
-section
 namespace FermatProofs.S_ValuationSubring_isDiscreteValuationRing_of_algebraMap_mem_of_finite
 
 set_option autoImplicit false
 
 namespace KrullAkizukiDiscreteValuationRing
 
-theorem main {A K L : Type*} [CommRing A] [IsDomain A] [IsNoetherianRing A] [Ring.KrullDimLE 1 A]
+theorem _root_.ValuationSubring.isDiscreteValuationRing_of_algebraMap_mem_of_finite {A K L : Type*} [CommRing A] [IsDomain A] [IsNoetherianRing A] [Ring.KrullDimLE 1 A]
     [Field K] [Algebra A K] [IsFractionRing A K]
     [Field L] [Algebra A L] [Algebra K L] [IsScalarTower A K L] [Module.Finite K L]
     (O : ValuationSubring L) (hA : ∀ a : A, algebraMap A L a ∈ O) (hO : O ≠ ⊤) :
@@ -1899,26 +1622,8 @@ theorem main {A K L : Type*} [CommRing A] [IsDomain A] [IsNoetherianRing A] [Rin
 
 end KrullAkizukiDiscreteValuationRing
 
-theorem solution
-    {A K L : Type*} [CommRing A] [IsDomain A] [IsNoetherianRing A] [Ring.KrullDimLE 1 A]
-    [Field K] [Algebra A K] [IsFractionRing A K]
-    [Field L] [Algebra A L] [Algebra K L] [IsScalarTower A K L] [Module.Finite K L]
-    (O : ValuationSubring L) (hA : ∀ a : A, algebraMap A L a ∈ O) (hO : O ≠ ⊤) :
-    IsDiscreteValuationRing O :=
-  KrullAkizukiDiscreteValuationRing.main (K := K) O hA hO
 end S_ValuationSubring_isDiscreteValuationRing_of_algebraMap_mem_of_finite
 end FermatProofs
-end
-section
-
-set_option autoImplicit false
-
-theorem ValuationSubring.isDiscreteValuationRing_of_algebraMap_mem_of_finite
-    {A K L : Type*} [CommRing A] [IsDomain A] [IsNoetherianRing A] [Ring.KrullDimLE 1 A]
-    [Field K] [Algebra A K] [IsFractionRing A K]
-    [Field L] [Algebra A L] [Algebra K L] [IsScalarTower A K L] [Module.Finite K L]
-    (O : ValuationSubring L) (hA : ∀ a : A, algebraMap A L a ∈ O) (hO : O ≠ ⊤) :
-    IsDiscreteValuationRing O := by p2m_exact_reverting @_root_.FermatProofs.S_ValuationSubring_isDiscreteValuationRing_of_algebraMap_mem_of_finite.solution
 end
 section
 namespace FermatProofs.S_ValuationSubring_exists_intermediateField_le_isDiscreteValuationRing_henselianLocalRing_comap_of_finiteDimensional
@@ -1931,7 +1636,7 @@ universe u
 
 set_option maxHeartbeats 6400000 in
 set_option synthInstance.maxHeartbeats 1600000 in
-theorem solution
+theorem _root_.ValuationSubring.exists_intermediateField_le_isDiscreteValuationRing_henselianLocalRing_comap_of_finiteDimensional
     {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
     {K : Type u} [Field K] [Algebra R K] [IsFractionRing R K]
     {Ω : Type u} [Field Ω] [Algebra K Ω] [IsAlgClosure K Ω]
@@ -2024,22 +1729,4 @@ theorem solution
     exact σ.commutes (⟨x, hx⟩ : ↥Kh)
 end S_ValuationSubring_exists_intermediateField_le_isDiscreteValuationRing_henselianLocalRing_comap_of_finiteDimensional
 end FermatProofs
-end
-section
-
-set_option autoImplicit false
-
-universe u
-
-theorem ValuationSubring.exists_intermediateField_le_isDiscreteValuationRing_henselianLocalRing_comap_of_finiteDimensional
-    {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
-    {K : Type u} [Field K] [Algebra R K] [IsFractionRing R K]
-    {Ω : Type u} [Field Ω] [Algebra K Ω] [IsAlgClosure K Ω]
-    (A : ValuationSubring Ω) (hA : ∀ r : R, algebraMap K Ω (algebraMap R K r) ∈ A) (hAtop : A ≠ ⊤)
-    (K' : IntermediateField K Ω) [FiniteDimensional K ↥K'] :
-    ∃ Kh : IntermediateField K Ω, K' ≤ Kh ∧
-      (∀ σ : Ω ≃ₐ[K] Ω, σ ∈ A.decompositionSubgroup K → (∀ x : Ω, x ∈ K' → σ x = x) →
-        ∀ x : Ω, x ∈ Kh → σ x = x) ∧
-      IsDiscreteValuationRing ↥(A.comap (algebraMap ↥Kh Ω)) ∧
-      HenselianLocalRing ↥(A.comap (algebraMap ↥Kh Ω)) := by p2m_exact_reverting @_root_.FermatProofs.S_ValuationSubring_exists_intermediateField_le_isDiscreteValuationRing_henselianLocalRing_comap_of_finiteDimensional.solution
 end

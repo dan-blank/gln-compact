@@ -4,6 +4,10 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.PartialActions
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.PartialActions.JacobianMaximalActionAssociative
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmoothRelativeDimension.KrullDimensionLowerBound
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmoothRelativeDimension.KrullDimensionUpperBound
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.EndomorphismDegree.JacobianEulerCoefficientVanishingInfiniteKernel
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.KrullDimension.FibreSmoothBaseChange
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.PartialActions.JacobianAffineOfFixedPoint
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Proper.ChowLemma
 section
 namespace FermatProofs.S_AlgebraicGeometry_exists_isProper_surjective_isOpenImmersion_isIntegral_isIso_morphismRestrict_of_isIntegral
 
@@ -21,77 +25,11 @@ noncomputable section
 
 namespace SolCHint
 
-abbrev grading (A : Type u) [CommRing A] (n : ℕ) := MvPolynomial.homogeneousSubmodule (Fin (n + 1)) A
-
-abbrev PP (A : Type u) [CommRing A] (n : ℕ) : Scheme.{u} := Proj (grading A n)
-
-abbrev W (A : Type u) [CommRing A] (n : ℕ) : (PP A n).Opens :=
-  Proj.basicOpen (grading A n) (MvPolynomial.X 0)
-
-abbrev awayι₀ (A : Type u) [CommRing A] (n : ℕ) :
-    Spec (.of (Away (grading A n) (MvPolynomial.X (0 : Fin (n + 1))))) ⟶ PP A n :=
-  Proj.awayι (grading A n) (MvPolynomial.X 0) (ProjSpace.X_mem_one A n 0) one_pos
-
-section Chart
-
-variable {A : Type u} [CommRing A] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of A))
-
-lemma ι_comp_eq_isoSpec_hom (U : X.Opens) (hU : IsAffineOpen U) :
-    U.ι ≫ f = hU.isoSpec.hom ≫ Spec.map (f.appLE ⊤ U le_top) ≫
-      Spec.map (Scheme.ΓSpecIso (CommRingCat.of A)).inv := by
-  rw [← IsAffineOpen.toSpecΓ_fromSpec hU, Category.assoc,
-    ← IsAffineOpen.SpecMap_appLE_fromSpec f (isAffineOpen_top _) hU le_top,
-    IsAffineOpen.fromSpec_top, Scheme.isoSpec_Spec_inv, IsAffineOpen.isoSpec_hom]
-
-theorem exists_chart [LocallyOfFiniteType f] (U : X.Opens) (hU : IsAffineOpen U) :
-    ∃ (n : ℕ) (c : (U : Scheme.{u}) ⟶
-        Spec (.of (Away (grading A n) (MvPolynomial.X (0 : Fin (n + 1)))))),
-      IsClosedImmersion c ∧ c ≫ awayι₀ A n ≫ ProjSpace.π A n = U.ι ≫ f := by
-
-  let φ₀ : A →+* Γ(X, U) :=
-    ((Scheme.ΓSpecIso (CommRingCat.of A)).inv ≫ f.appLE ⊤ U le_top).hom
-  let : Algebra A Γ(X, U) := φ₀.toAlgebra
-  have hft : Algebra.FiniteType A Γ(X, U) := by
-    have h1 : (f.appLE ⊤ U le_top).hom.FiniteType :=
-      f.finiteType_appLE (isAffineOpen_top _) hU le_top
-    have h2 : φ₀.FiniteType := by
-      show ((f.appLE ⊤ U le_top).hom.comp (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom).FiniteType
-      exact h1.comp (RingHom.FiniteType.of_surjective _
-        (Scheme.ΓSpecIso (CommRingCat.of A)).symm.commRingCatIsoToRingEquiv.surjective)
-    exact h2
-  obtain ⟨n, φ, hφ⟩ := Algebra.FiniteType.iff_quotient_mvPolynomial''.mp hft
-
-  let b : Fin (n + 1) → Γ(X, U) := Fin.cases 1 fun i => φ (MvPolynomial.X i)
-  obtain ⟨θ, hθ⟩ := ProjSpace.exists_algHom_away_apply_ratio_eq A n 0 b rfl
-  have hθsurj : Function.Surjective θ := by
-    have hrange : φ.range ≤ θ.range := by
-      have : φ.range = (Algebra.adjoin A (Set.range
-          (MvPolynomial.X : Fin n → MvPolynomial (Fin n) A))).map φ := by
-        rw [MvPolynomial.adjoin_range_X, Algebra.map_top]
-      rw [this, AlgHom.map_adjoin, Algebra.adjoin_le_iff]
-      rintro _ ⟨_, ⟨i, rfl⟩, rfl⟩
-      exact ⟨ProjSpace.ratio A n 0 i.succ, by simpa [b] using hθ i.succ⟩
-    intro c
-    obtain ⟨p, rfl⟩ := hφ c
-    exact hrange ⟨p, rfl⟩
-  refine ⟨n, hU.isoSpec.hom ≫ Spec.map (CommRingCat.ofHom θ.toRingHom), ?_, ?_⟩
-  · have : IsClosedImmersion (Spec.map (CommRingCat.ofHom θ.toRingHom)) :=
-      IsClosedImmersion.spec_of_surjective _ hθsurj
-    infer_instance
-  · rw [ι_comp_eq_isoSpec_hom f U hU, Category.assoc, ProjSpace.awayι_comp_π,
-      ← Spec.map_comp, ← Spec.map_comp]
-    congr 2
-    rw [← CommRingCat.ofHom_comp, ← CommRingCat.ofHom_hom
-      ((Scheme.ΓSpecIso (CommRingCat.of A)).inv ≫ f.appLE ⊤ U le_top)]
-    congr 1
-    exact θ.comp_algebraMap
-
-end Chart
-
 section Setup
 
 variable {A : Type u} [CommRing A] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of A))
 
+open FermatProofs.S_AlgebraicGeometry_exists_isProper_surjective_isOpenImmersion_comp_eq_of_isIntegral.SolCHint (awayι₀ grading)
 structure ChartData where
 
   m : ℕ
@@ -109,6 +47,7 @@ structure ChartData where
 
 attribute [scoped instance] ChartData.hc
 
+open FermatProofs.S_AlgebraicGeometry_exists_isProper_surjective_isOpenImmersion_comp_eq_of_isIntegral.SolCHint (exists_chart)
 theorem nonempty_chartData [LocallyOfFiniteType f] [CompactSpace X] : Nonempty (ChartData f) := by
   let 𝒰 := X.affineCover.finiteSubcover
   let ε := Fintype.equivFin 𝒰.I₀
@@ -126,6 +65,7 @@ namespace ChartData
 
 variable {f} (D : ChartData f)
 
+open FermatProofs.S_AlgebraicGeometry_exists_isProper_surjective_isOpenImmersion_comp_eq_of_isIntegral.SolCHint (PP)
 def ι (k : Fin D.m) : ((D.U k : X.Opens) : Scheme.{u}) ⟶ PP A (D.e k) := D.c k ≫ awayι₀ A (D.e k)
 
 scoped instance (k : Fin D.m) : IsImmersion (D.ι k) := by unfold ι; infer_instance
@@ -133,6 +73,7 @@ scoped instance (k : Fin D.m) : IsImmersion (D.ι k) := by unfold ι; infer_inst
 lemma ι_comp_π (k : Fin D.m) : D.ι k ≫ ProjSpace.π A (D.e k) = (D.U k).ι ≫ f := by
   rw [ι, Category.assoc, D.hover]
 
+open FermatProofs.S_AlgebraicGeometry_exists_isProper_surjective_isOpenImmersion_comp_eq_of_isIntegral.SolCHint (W)
 lemma range_ι_subset (k : Fin D.m) : Set.range (D.ι k) ⊆ (W A (D.e k) : Set (PP A (D.e k))) := by
   rw [ι, Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp]
   refine (Set.image_subset_range _ _).trans ?_
@@ -294,6 +235,7 @@ def πk (k : Fin D.m) : (D.V k : Scheme.{u}) ⟶ (D.U k : X.Opens) := D.π.resLE
 
 lemma πk_ι (k : Fin D.m) : D.πk k ≫ (D.U k).ι = (D.V k).ι ≫ D.π := Scheme.Hom.resLE_comp_ι ..
 
+open FermatProofs.S_AlgebraicGeometry_exists_isProper_surjective_isOpenImmersion_comp_eq_of_isIntegral.SolCHint (PP)
 def ak (k : Fin D.m) : (D.V k : Scheme.{u}) ⟶ PP A (D.e k) := D.πk k ≫ D.ι k
 
 def bk (k : Fin D.m) : (D.V k : Scheme.{u}) ⟶ PP A (D.e k) := (D.V k).ι ≫ D.ιι ≫ D.pr k
@@ -335,6 +277,7 @@ lemma projection_embedding_apply (k : Fin D.m) (x : D.X') (hx : x ∈ D.V k) :
     Scheme.Opens.ι_apply] at this
   exact this.symm
 
+open FermatProofs.S_AlgebraicGeometry_exists_isProper_surjective_isOpenImmersion_comp_eq_of_isIntegral.SolCHint (W)
 lemma V_le_preimage_Ω (k : Fin D.m) : D.V k ≤ D.ιι ⁻¹ᵁ D.Ω k := by
   intro x hx
   show D.pr k (D.ιι x) ∈ W A (D.e k)
@@ -405,6 +348,7 @@ scoped instance (k : Fin D.m) : IsClosedImmersion (D.tk k) := by
   rw [hrange]
   exact IsClosed.preimage (D.mT k).continuous D.α.isClosedEmbedding.isClosed_range
 
+open FermatProofs.S_AlgebraicGeometry_exists_isProper_surjective_isOpenImmersion_comp_eq_of_isIntegral.SolCHint (awayι₀ grading)
 def rk (k : Fin D.m) : (D.Ω k : Scheme.{u}) ⟶
     Spec (.of (Away (grading A (D.e k)) (MvPolynomial.X (0 : Fin (D.e k + 1))))) :=
   IsOpenImmersion.lift (awayι₀ A (D.e k)) ((D.Ω k).ι ≫ D.pr k) (by
@@ -671,7 +615,7 @@ p2m_reactivate "FermatProofs.S_AlgebraicGeometry_exists_isProper_surjective_isOp
 end Step4
 p2m_reactivate "FermatProofs.S_AlgebraicGeometry_exists_isProper_surjective_isOpenImmersion_isIntegral_isIso_morphismRestrict_of_isIntegral.SolCHint.ChartData"
 
-theorem exists_proper_birational_chow_cover {A : Type u} [CommRing A] [IsNoetherianRing A]
+theorem _root_.AlgebraicGeometry.exists_isProper_surjective_isOpenImmersion_isIntegral_isIso_morphismRestrict_of_isIntegral {A : Type u} [CommRing A] [IsNoetherianRing A]
     {X : Scheme.{u}} [IsIntegral X] (f : X ⟶ Spec (CommRingCat.of A))
     [IsSeparated f] [LocallyOfFiniteType f] [QuasiCompact f] :
     ∃ (X' P : Scheme.{u}) (π : X' ⟶ X) (j : X' ⟶ P) (q : P ⟶ Spec (CommRingCat.of A)),
@@ -687,35 +631,8 @@ p2m_reactivate "FermatProofs.S_AlgebraicGeometry_exists_isProper_surjective_isOp
 end
 p2m_reactivate "FermatProofs.S_AlgebraicGeometry_exists_isProper_surjective_isOpenImmersion_isIntegral_isIso_morphismRestrict_of_isIntegral.SolCHint.ChartData FermatProofs.S_AlgebraicGeometry_exists_isProper_surjective_isOpenImmersion_isIntegral_isIso_morphismRestrict_of_isIntegral.SolCHint"
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry in
-theorem solution
-    {A : Type u} [CommRing A] [IsNoetherianRing A]
-    {X : Scheme.{u}} [IsIntegral X] (f : X ⟶ Spec (CommRingCat.of A))
-    [IsSeparated f] [LocallyOfFiniteType f] [QuasiCompact f] :
-    ∃ (X' P : Scheme.{u}) (π : X' ⟶ X) (j : X' ⟶ P) (q : P ⟶ Spec (CommRingCat.of A)),
-      IsProper π ∧ Surjective π ∧ IsOpenImmersion j ∧ IsProper q ∧ j ≫ q = π ≫ f ∧
-      IsIntegral X' ∧ IsIntegral P ∧ ∃ U : X.Opens, U ≠ ⊥ ∧ IsIso (π ∣_ U) :=
-  SolCHint.exists_proper_birational_chow_cover f
 end S_AlgebraicGeometry_exists_isProper_surjective_isOpenImmersion_isIntegral_isIso_morphismRestrict_of_isIntegral
 end FermatProofs
-end
-section
-attribute [-instance] AlgebraicGeometry.ChowDatum.hι_closed AlgebraicGeometry.ChowDatumProj.hιN_closed AlgebraicGeometry.ChowDatumProj.hp_proper AlgebraicGeometry.ChowDatum.hp_isoU AlgebraicGeometry.ChowDatum.hp_proper AlgebraicGeometry.ProjSpace.algebraAway AlgebraicGeometry.ProjSpace.instIsProperProdOverπ AlgebraicGeometry.ChowDatumProj.hp_isoU AlgebraicGeometry.ProjSpace.isProper_π AlgebraicGeometry.ProjSpace.finiteType_mvPolynomial
-attribute [-simp] AlgebraicGeometry.ChowDatumProj.mk.sizeOf_spec AlgebraicGeometry.ChowDatum.mk.sizeOf_spec AlgebraicGeometry.ChowDatumProj.mk.injEq AlgebraicGeometry.ChowDatum.mk.injEq
-
-set_option autoImplicit false
-
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-
-universe u
-
-theorem AlgebraicGeometry.exists_isProper_surjective_isOpenImmersion_isIntegral_isIso_morphismRestrict_of_isIntegral
-    {A : Type u} [CommRing A] [IsNoetherianRing A]
-    {X : Scheme.{u}} [IsIntegral X] (f : X ⟶ Spec (CommRingCat.of A))
-    [IsSeparated f] [LocallyOfFiniteType f] [QuasiCompact f] :
-    ∃ (X' P : Scheme.{u}) (π : X' ⟶ X) (j : X' ⟶ P) (q : P ⟶ Spec (CommRingCat.of A)),
-      IsProper π ∧ Surjective π ∧ IsOpenImmersion j ∧ IsProper q ∧ j ≫ q = π ≫ f ∧
-      IsIntegral X' ∧ IsIntegral P ∧ ∃ U : X.Opens, U ≠ ⊥ ∧ IsIso (π ∣_ U) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_exists_isProper_surjective_isOpenImmersion_isIntegral_isIso_morphismRestrict_of_isIntegral.solution
 end
 section
 namespace FermatProofs.S_AlgebraicGeometry_exists_isProper_isIntegrallyClosed_stalk_isOpenImmersion_comp_eq_of_isSeparated
@@ -733,22 +650,11 @@ p2m_export "AlgebraicGeometry" "IsProper morphismRestrict_ι Scheme.Hom QuasiCom
 namespace StalkMapIsoOfRestrict
 p2m_open "AlgebraicGeometry"
 
-theorem isIso_stalkMap_of_isIso_morphismRestrict {X Y : Scheme.{u}} (g : X ⟶ Y) (U : Y.Opens)
-    [IsIso (g ∣_ U)] (x : X) (hx : g.base x ∈ U) : IsIso (g.stalkMap x) := by
-  have : IsOpenImmersion ((g ⁻¹ᵁ U).ι ≫ g) := by
-    rw [← morphismRestrict_ι]; infer_instance
-  obtain ⟨x', rfl⟩ : ∃ x' : ↥((g ⁻¹ᵁ U : X.Opens) : Scheme.{u}), (g ⁻¹ᵁ U).ι x' = x :=
-    ⟨⟨x, hx⟩, rfl⟩
-  have h := Scheme.Hom.stalkMap_comp (g ⁻¹ᵁ U).ι g x'
-  have i1 : IsIso (((g ⁻¹ᵁ U).ι ≫ g).stalkMap x') := inferInstance
-  have i2 : IsIso ((g ⁻¹ᵁ U).ι.stalkMap x') := inferInstance
-  rw [h] at i1
-  exact @IsIso.of_isIso_comp_right _ _ _ _ _ _ _ i2 i1
-
 end AlgebraicGeometry.StalkMapIsoOfRestrict
 
+open FermatProofs.S_GoodReductionJacobian_PartialAction_exists_closure_image_eq_closure_singleton_of_ringKrullDim_eq_one.ClosureImageCodimOne (isIso_stalkMap_of_isIso_morphismRestrict)
 open AlgebraicGeometry.StalkMapIsoOfRestrict in
-theorem solution
+theorem _root_.AlgebraicGeometry.exists_isProper_isIntegrallyClosed_stalk_isOpenImmersion_comp_eq_of_isSeparated
     (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of k))
     [IsIntegral X] [IsSeparated f] [LocallyOfFiniteType f] [QuasiCompact f]
     (hX : ∀ x : X, IsIntegrallyClosed (X.presheaf.stalk x)) :
@@ -814,26 +720,6 @@ theorem solution
     rw [reassoc_of% hm, Iso.hom_inv_id_assoc, morphismRestrict_ι]
 end S_AlgebraicGeometry_exists_isProper_isIntegrallyClosed_stalk_isOpenImmersion_comp_eq_of_isSeparated
 end FermatProofs
-end
-section
-attribute [-instance] AlgebraicGeometry.ChowDatum.hι_closed AlgebraicGeometry.ChowDatumProj.hιN_closed AlgebraicGeometry.ChowDatumProj.hp_proper AlgebraicGeometry.ChowDatum.hp_isoU AlgebraicGeometry.ChowDatum.hp_proper AlgebraicGeometry.ProjSpace.algebraAway AlgebraicGeometry.ProjSpace.instIsProperProdOverπ AlgebraicGeometry.ChowDatumProj.hp_isoU AlgebraicGeometry.ProjSpace.isProper_π AlgebraicGeometry.ProjSpace.finiteType_mvPolynomial
-attribute [-simp] AlgebraicGeometry.ChowDatumProj.mk.sizeOf_spec AlgebraicGeometry.ChowDatum.mk.sizeOf_spec AlgebraicGeometry.ChowDatumProj.mk.injEq AlgebraicGeometry.ChowDatum.mk.injEq
-
-set_option autoImplicit false
-
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-
-universe u
-
-theorem AlgebraicGeometry.exists_isProper_isIntegrallyClosed_stalk_isOpenImmersion_comp_eq_of_isSeparated
-    (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of k))
-    [IsIntegral X] [IsSeparated f] [LocallyOfFiniteType f] [QuasiCompact f]
-    (hX : ∀ x : X, IsIntegrallyClosed (X.presheaf.stalk x)) :
-    ∃ (P : Scheme.{u}) (p : P ⟶ Spec (CommRingCat.of k)) (D : P.Opens)
-      (τ : (D : Scheme.{u}) ⟶ X) (V : X.Opens) (ι : (V : Scheme.{u}) ⟶ (D : Scheme.{u})),
-      IsProper p ∧ IsIntegral P ∧ (∀ y : P, IsIntegrallyClosed (P.presheaf.stalk y)) ∧
-      IsProper τ ∧ τ ≫ f = D.ι ≫ p ∧
-      Nonempty (V : Scheme.{u}) ∧ IsOpenImmersion ι ∧ ι ≫ τ = V.ι := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_exists_isProper_isIntegrallyClosed_stalk_isOpenImmersion_comp_eq_of_isSeparated.solution
 end
 section
 namespace FermatProofs.S_Ideal_exists_valuationSubring_valuation_lt_one_iff_mem_of_finiteType
@@ -1142,7 +1028,7 @@ end Ideal.PrimeDivisorCentre
 
 open Ideal.PrimeDivisorCentre in
 
-theorem solution
+theorem _root_.Ideal.exists_valuationSubring_valuation_lt_one_iff_mem_of_finiteType
     (k : Type u) [Field k] {A : Type v} [CommRing A] [IsDomain A] [Algebra k A]
     [Algebra.FiniteType k A]
     (K : Type w) [Field K] [Algebra A K] [IsFractionRing A K] [Algebra k K] [IsScalarTower k A K]
@@ -1156,24 +1042,6 @@ theorem solution
   Ideal.PrimeDivisorCentre.main k K p hp
 end S_Ideal_exists_valuationSubring_valuation_lt_one_iff_mem_of_finiteType
 end FermatProofs
-end
-section
-
-set_option autoImplicit false
-
-universe u v w
-
-theorem Ideal.exists_valuationSubring_valuation_lt_one_iff_mem_of_finiteType
-    (k : Type u) [Field k] {A : Type v} [CommRing A] [IsDomain A] [Algebra k A]
-    [Algebra.FiniteType k A]
-    (K : Type w) [Field K] [Algebra A K] [IsFractionRing A K] [Algebra k K] [IsScalarTower k A K]
-    (p : Ideal A) [p.IsPrime] (hp : p ≠ ⊥) :
-    ∃ (O : ValuationSubring K) (d : ℕ) (f : Fin d → K),
-      O ≠ ⊤ ∧ (∀ a : A, algebraMap A K a ∈ O) ∧
-      (∀ a : A, O.valuation (algebraMap A K a) < 1 ↔ a ∈ p) ∧
-      ((d + 1 : ℕ) : WithBot ℕ∞) = ringKrullDim A ∧
-      (∀ i, f i ∈ O) ∧
-      ∀ Q : MvPolynomial (Fin d) k, O.valuation (MvPolynomial.aeval f Q) < 1 → Q = 0 := by p2m_exact_reverting @_root_.FermatProofs.S_Ideal_exists_valuationSubring_valuation_lt_one_iff_mem_of_finiteType.solution
 end
 section
 namespace FermatProofs.S_AlgebraicGeometry_exists_isProper_notMem_ringKrullDim_stalk_eq_one_of_not_isProper
@@ -1237,26 +1105,12 @@ section Charts
 
 variable {k : Type u} [Field k]
 
-noncomputable abbrev chartAlgebra {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of k))
-    (U : X.Opens) : Algebra k Γ(X, U) :=
-  ((f.appLE ⊤ U le_top).hom.comp (Scheme.ΓSpecIso (CommRingCat.of k)).inv.hom).toAlgebra
-
-theorem chart_finiteType {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of k))
-    [LocallyOfFiniteType f] {U : X.Opens} (hU : IsAffineOpen U) :
-    letI := chartAlgebra f U
-    Algebra.FiniteType k Γ(X, U) := by
-  have h1 : (f.appLE ⊤ U le_top).hom.FiniteType :=
-    f.finiteType_appLE (isAffineOpen_top _) hU le_top
-  have h2 : (Scheme.ΓSpecIso (CommRingCat.of k)).inv.hom.FiniteType :=
-    RingHom.FiniteType.of_surjective _
-      (Scheme.ΓSpecIso (CommRingCat.of k)).commRingCatIsoToRingEquiv.symm.surjective
-  exact h1.comp h2
-
 noncomputable abbrev functionFieldAlgebraOverBase {X : Scheme.{u}} [IsIntegral X] (f : X ⟶ Spec (CommRingCat.of k)) :
     Algebra k X.functionField :=
   ((X.presheaf.germ ⊤ (genericPoint X) trivial).hom.comp
     (f.appTop.hom.comp (Scheme.ΓSpecIso (CommRingCat.of k)).inv.hom)).toAlgebra
 
+open FermatProofs.S_AlgebraicGeometry_exists_closure_eq_preimage_closure_and_ringKrullDim_stalk_eq_of_flat.AlgebraicGeometry.GenericFibreDim (chartAlgebra)
 theorem isScalarTower_chart_functionField {X : Scheme.{u}} [IsIntegral X] (f : X ⟶ Spec (CommRingCat.of k))
     (U : X.Opens) [Nonempty U] :
     letI := chartAlgebra f U
@@ -1288,9 +1142,10 @@ theorem isIntegrallyClosed_stalk_of_isOpenImmersion {X Y : Scheme.{u}} (g : X �
 
 end AlgebraicGeometry.RosenlichtL2
 
+open FermatProofs.S_AlgebraicGeometry_exists_closure_eq_preimage_closure_and_ringKrullDim_stalk_eq_of_flat.AlgebraicGeometry.GenericFibreDim (chartAlgebra chart_finiteType)
 open _root_.AlgebraicGeometry _root_.FermatProofs.S_AlgebraicGeometry_exists_isProper_notMem_ringKrullDim_stalk_eq_one_of_not_isProper.AlgebraicGeometry AlgebraicGeometry.RosenlichtL2 in
 
-theorem solution
+theorem _root_.AlgebraicGeometry.exists_isProper_notMem_ringKrullDim_stalk_eq_one_of_not_isProper
     (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of k))
     [IsIntegral X] [IsSeparated f] [LocallyOfFiniteType f] [QuasiCompact f]
     (hX : ¬ IsProper f)
@@ -1471,31 +1326,6 @@ end S_AlgebraicGeometry_exists_isProper_notMem_ringKrullDim_stalk_eq_one_of_not_
 end FermatProofs
 end
 section
-attribute [-instance] AlgebraicGeometry.ChowDatum.hι_closed AlgebraicGeometry.ChowDatumProj.hιN_closed AlgebraicGeometry.ChowDatumProj.hp_proper AlgebraicGeometry.ChowDatum.hp_isoU AlgebraicGeometry.ChowDatum.hp_proper AlgebraicGeometry.ProjSpace.algebraAway AlgebraicGeometry.ProjSpace.instIsProperProdOverπ AlgebraicGeometry.ChowDatumProj.hp_isoU AlgebraicGeometry.ProjSpace.isProper_π AlgebraicGeometry.ProjSpace.finiteType_mvPolynomial
-attribute [-simp] AlgebraicGeometry.ChowDatumProj.mk.sizeOf_spec AlgebraicGeometry.ChowDatum.mk.sizeOf_spec AlgebraicGeometry.ChowDatumProj.mk.injEq AlgebraicGeometry.ChowDatum.mk.injEq
-
-set_option autoImplicit false
-
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-
-universe u
-
-theorem AlgebraicGeometry.exists_isProper_notMem_ringKrullDim_stalk_eq_one_of_not_isProper
-    (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of k))
-    [IsIntegral X] [IsSeparated f] [LocallyOfFiniteType f] [QuasiCompact f]
-    (hX : ¬ IsProper f)
-    {P : Scheme.{u}} (p : P ⟶ Spec (CommRingCat.of k)) [IsProper p] [IsIntegral P]
-    (hn : ∀ y : P, IsIntegrallyClosed (P.presheaf.stalk y))
-    (D : P.Opens) (τ : (D : Scheme.{u}) ⟶ X) [IsProper τ] (hτ : τ ≫ f = D.ι ≫ p)
-    (V : X.Opens) [Nonempty (V : Scheme.{u})] (ι : (V : Scheme.{u}) ⟶ (D : Scheme.{u}))
-    [IsOpenImmersion ι] (hτι : ι ≫ τ = V.ι) :
-    ∃ (P' : Scheme.{u}) (π : P' ⟶ P) (V' : X.Opens)
-      (ι' : (V' : Scheme.{u}) ⟶ (π ⁻¹ᵁ D : Scheme.{u})),
-      IsIntegral P' ∧ (∀ y : P', IsIntegrallyClosed (P'.presheaf.stalk y)) ∧ IsProper π ∧
-      Nonempty (V' : Scheme.{u}) ∧ IsOpenImmersion ι' ∧ ι' ≫ (π ∣_ D) ≫ τ = V'.ι ∧
-      ∃ w : P', w ∉ (π ⁻¹ᵁ D : Set P') ∧ ringKrullDim (P'.presheaf.stalk w) = 1 := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_exists_isProper_notMem_ringKrullDim_stalk_eq_one_of_not_isProper.solution
-end
-section
 namespace FermatProofs.S_GoodReductionJacobian_PartialAction_exists_stable_defined_one_of_closure_image_eq_closure_singleton
 attribute [-simp] GoodReductionJacobian.RelativeGroupLaw.nsmul_zero GoodReductionJacobian.RelativeGroupLaw.mem_torsionSubset GoodReductionJacobian.RelativeGroupLaw.nsmul_succ
 
@@ -1600,14 +1430,7 @@ variable {k : Type u} [Field k] {G : Scheme.{u}} {f : G ⟶ Spec (CommRingCat.of
   {P : Scheme.{u}} {p : P ⟶ Spec (CommRingCat.of k)} (a : PartialAction k f p)
   {T T' : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of k)} {t' : T' ⟶ Spec (CommRingCat.of k)}
 
-theorem pair_comp (ψ : T' ⟶ T) (hψ : ψ ≫ t = t') (γ : SchemeHomOver t f)
-    (x : SchemeHomOver t p) :
-    pair (GoodReductionJacobian.schemeHomOverComp ψ hψ γ)
-      (GoodReductionJacobian.schemeHomOverComp ψ hψ x) = ψ ≫ pair γ x := by
-  apply pullback.hom_ext
-  · rw [Category.assoc, pullback.lift_fst, pullback.lift_fst]; rfl
-  · rw [Category.assoc, pullback.lift_snd, pullback.lift_snd]; rfl
-
+open FermatProofs.S_GoodReductionJacobian_PartialAction_exists_generalLinearGroup_jet_of_forall_defined_act_eq.GoodReductionJacobian.PartialAction.JetLinearisationAtFixedPoint (pair_comp)
 theorem defined_comp (ψ : T' ⟶ T) (hψ : ψ ≫ t = t') {γ : SchemeHomOver t f}
     {x : SchemeHomOver t p} (hd : a.Defined γ x) :
     a.Defined (GoodReductionJacobian.schemeHomOverComp ψ hψ γ)
@@ -1709,6 +1532,7 @@ theorem act₁_eq : a.act (δ₁ a) (x₁ a) (defined₁ a) =
     GoodReductionJacobian.schemeHomOverComp (T₁ a).ι rfl (a.act (δR a) (xR a) (defined_innerPoints_actionPullback a)) :=
   act_comp a _ _ _ _
 
+open FermatProofs.S_GoodReductionJacobian_PartialAction_exists_generalLinearGroup_jet_of_forall_defined_act_eq.GoodReductionJacobian.PartialAction.JetLinearisationAtFixedPoint (pair_comp)
 theorem pair_γ₁_act₁ : pair (γ₁ a) (a.act (δ₁ a) (x₁ a) (defined₁ a)) =
     (T₁ a).ι ≫ pullback.fst (pullback.snd f p) a.hom := by
   rw [act₁_eq, pair_comp, pair_γR_act]
@@ -1776,15 +1600,6 @@ theorem inv_mul_cancel_left (x y : SchemeHomOver t f) : L.mul t (L.inv t x) (L.m
   let := L.pointGroup t
   exact _root_.inv_mul_cancel_left x y
 
-theorem inv_natural (ψ : T' ⟶ T) (hψ : ψ ≫ t = t') (x : SchemeHomOver t f) :
-    GoodReductionJacobian.schemeHomOverComp ψ hψ (L.inv t x) =
-      L.inv t' (GoodReductionJacobian.schemeHomOverComp ψ hψ x) := by
-  let := L.pointGroup t'
-  have h : L.mul t' (GoodReductionJacobian.schemeHomOverComp ψ hψ (L.inv t x))
-      (GoodReductionJacobian.schemeHomOverComp ψ hψ x) = L.one t' := by
-    rw [← L.mul_natural t t' ψ hψ, L.inv_mul_cancel, L.one_natural]
-  exact inv_eq_of_mul_eq_one_left h |>.symm
-
 end GroupLaw
 
 section Involution
@@ -1850,10 +1665,12 @@ theorem comp_tripleProductEndo_spacePoint : GoodReductionJacobian.schemeHomOverC
   rw [← Category.assoc, ν_snd, pullback.lift_snd]
   rfl
 
+open FermatProofs.S_GoodReductionJacobian_PartialAction_exists_generalLinearGroup_jet_of_forall_defined_act_eq.GoodReductionJacobian.PartialAction.JetLinearisationAtFixedPoint (pair_comp)
+open FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_isFinite_endKerStr_of_surjective.IsogenySurjectiveEndFiniteKernel (pull_inv)
 theorem ν_ν : ν f L p ≫ ν f L p = 𝟙 _ := by
   apply pullback.hom_ext
   · rw [Category.assoc, ν_fst, Category.id_comp]
-    have h1 := inv_natural L (ν f L p) (tripleProductEndo_comp_structureMap f L p) (γQ f p)
+    have h1 := pull_inv L (ν f L p) (tripleProductEndo_comp_structureMap f L p) (γQ f p)
     rw [comp_ν_γQ, inv_inv] at h1
     exact congrArg Subtype.val h1
   · rw [Category.assoc, ν_snd, Category.id_comp, ← pair_innerPoints_tripleProduct]
@@ -1959,6 +1776,8 @@ theorem ω_snd (hd₃ : a.Defined (L.mul (t₁ a) (γ₁ a) (δ₁ a)) (x₁ a))
 theorem inclusion_toTripleProduct_comp_structureMap : ((T₁ a).ι ≫ j f p a) ≫ tQ f p = t₁ a := by
   rw [Category.assoc, toTripleProduct_comp_structureMap]
 
+open FermatProofs.S_GoodReductionJacobian_PartialAction_exists_generalLinearGroup_jet_of_forall_defined_act_eq.GoodReductionJacobian.PartialAction.JetLinearisationAtFixedPoint (pair_comp)
+open FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_isFinite_endKerStr_of_surjective.IsogenySurjectiveEndFiniteKernel (pull_inv)
 theorem ω_j (hd₃ : a.Defined (L.mul (t₁ a) (γ₁ a) (δ₁ a)) (x₁ a)) :
     ω f L p a hd₃ ≫ j f p a = ((T₁ a).ι ≫ j f p a) ≫ ν f L p := by
   have hγ : GoodReductionJacobian.schemeHomOverComp ((T₁ a).ι ≫ j f p a) (inclusion_toTripleProduct_comp_structureMap f p a) (γQ f p) =
@@ -1972,7 +1791,7 @@ theorem ω_j (hd₃ : a.Defined (L.mul (t₁ a) (γ₁ a) (δ₁ a)) (x₁ a)) :
     rw [comp_comp _ _ (toTripleProduct_comp_structureMap f p a) rfl, comp_toTripleProduct_spacePoint]
   apply pullback.hom_ext
   · rw [Category.assoc, j_fst, ← Category.assoc, ω_fst, Ψ, pullback.lift_fst, Category.assoc, ν_fst]
-    have h := inv_natural L ((T₁ a).ι ≫ j f p a) (inclusion_toTripleProduct_comp_structureMap f p a) (γQ f p)
+    have h := pull_inv L ((T₁ a).ι ≫ j f p a) (inclusion_toTripleProduct_comp_structureMap f p a) (γQ f p)
     rw [hγ] at h
     exact (congrArg Subtype.val h).symm
   · rw [Category.assoc, j_snd, ← Category.assoc, ω_snd, liftDom_ι, Category.assoc, ν_snd,
@@ -2073,6 +1892,8 @@ theorem act_congr {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of k)} (γ : Sch
     a.act γ x hd = a.act γ x' hd' := by
   subst h; rfl
 
+open FermatProofs.S_GoodReductionJacobian_PartialAction_exists_generalLinearGroup_jet_of_forall_defined_act_eq.GoodReductionJacobian.PartialAction.JetLinearisationAtFixedPoint (pair_comp)
+open FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_isFinite_endKerStr_of_surjective.IsogenySurjectiveEndFiniteKernel (pull_inv)
 theorem exists_rational_defined_one [IsAlgClosed k] [LocallyOfFiniteType (tR a)] (ha : a.Assoc L)
     (hd₃ : a.Defined (L.mul (t₁ a) (γ₁ a) (δ₁ a)) (x₁ a))
     (heq : a.act (γ₁ a) (a.act (δ₁ a) (x₁ a) (defined₁ a)) (defined₂ a) =
@@ -2132,7 +1953,7 @@ theorem exists_rational_defined_one [IsAlgClosed k] [LocallyOfFiniteType (tR a)]
       (a.act _ _ hd02) := by
     have hp : pair (L.inv _ (GoodReductionJacobian.schemeHomOverComp τ₁ hs (γ₁ a))) (a.act _ _ hd02) =
         τ₁ ≫ Ψ f L p a hd₃ := by
-      rw [hact2, heq, ← inv_natural L τ₁ hs (γ₁ a), pair_comp]
+      rw [hact2, heq, ← pull_inv L τ₁ hs (γ₁ a), pair_comp]
       rfl
     unfold Defined
     rw [hp]
@@ -2161,7 +1982,7 @@ p2m_reactivate "FermatProofs.S_GoodReductionJacobian_PartialAction_exists_stable
 p2m_reactivate "FermatProofs.S_GoodReductionJacobian_PartialAction_exists_stable_defined_one_of_closure_image_eq_closure_singleton.GoodReductionJacobian"
 
 open GoodReductionJacobian.PartialAction.SweptDivisor in
-theorem solution
+theorem _root_.GoodReductionJacobian.PartialAction.exists_stable_defined_one_of_closure_image_eq_closure_singleton
     (k : Type u) [Field k] [IsAlgClosed k] {G : Scheme.{u}} (f : G ⟶ Spec (CommRingCat.of k))
     [IsSeparated f] [QuasiCompact f] [ConnectedSpace G] [Smooth f]
     (L : RelativeGroupLaw k f)
@@ -2210,32 +2031,6 @@ end S_GoodReductionJacobian_PartialAction_exists_stable_defined_one_of_closure_i
 end FermatProofs
 end
 section
-attribute [-simp] GoodReductionJacobian.RelativeGroupLaw.nsmul_zero GoodReductionJacobian.RelativeGroupLaw.mem_torsionSubset GoodReductionJacobian.RelativeGroupLaw.nsmul_succ
-
-set_option autoImplicit false
-
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
-
-universe u
-
-theorem GoodReductionJacobian.PartialAction.exists_stable_defined_one_of_closure_image_eq_closure_singleton
-    (k : Type u) [Field k] [IsAlgClosed k] {G : Scheme.{u}} (f : G ⟶ Spec (CommRingCat.of k))
-    [IsSeparated f] [QuasiCompact f] [ConnectedSpace G] [Smooth f]
-    (L : RelativeGroupLaw k f)
-    {P : Scheme.{u}} (p : P ⟶ Spec (CommRingCat.of k)) [IsProper p] [IsIntegral P]
-    (a : PartialAction k f p) (hu : a.UnitActs L) (ha : a.Assoc L)
-    (hcod : ∀ z : ↥(pullback f p), ringKrullDim ((pullback f p).presheaf.stalk z) ≤ 1 → z ∈ a.dom)
-    (w w' : P) (hw₁ : ringKrullDim (P.presheaf.stalk w) = 1)
-    (hw'₁ : ringKrullDim (P.presheaf.stalk w') = 1)
-    (hsw : closure (a.hom.base '' ((a.dom.ι ≫ pullback.snd f p).base ⁻¹' closure {w})) =
-      closure {w'}) :
-    ∃ P₀ : SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) p,
-      topologicalKrullDim ↥(closure {w'}) + 1 ≤ topologicalKrullDim ↥P ∧
-      a.Stable (closure {w'}) ∧
-      P₀.1 (IsLocalRing.closedPoint k) ∈ closure {w'} ∧
-      a.Defined (L.one (𝟙 (Spec (CommRingCat.of k)))) P₀ := by p2m_exact_reverting @_root_.FermatProofs.S_GoodReductionJacobian_PartialAction_exists_stable_defined_one_of_closure_image_eq_closure_singleton.solution
-end
-section
 namespace FermatProofs.S_GoodReductionJacobian_PartialAction_exists_compatible_stable_defined_one_of_not_isProper
 attribute [-instance] AlgebraicGeometry.ChowDatum.hι_closed AlgebraicGeometry.ChowDatumProj.hιN_closed AlgebraicGeometry.ChowDatumProj.hp_proper AlgebraicGeometry.ChowDatum.hp_isoU AlgebraicGeometry.ChowDatum.hp_proper AlgebraicGeometry.ProjSpace.algebraAway AlgebraicGeometry.ProjSpace.instIsProperProdOverπ AlgebraicGeometry.ChowDatumProj.hp_isoU AlgebraicGeometry.ProjSpace.isProper_π AlgebraicGeometry.ProjSpace.finiteType_mvPolynomial
 attribute [-simp] AlgebraicGeometry.ChowDatumProj.mk.sizeOf_spec AlgebraicGeometry.ChowDatum.mk.sizeOf_spec AlgebraicGeometry.ChowDatumProj.mk.injEq AlgebraicGeometry.ChowDatum.mk.injEq GoodReductionJacobian.RelativeGroupLaw.baseChangePointToBase_ofBase GoodReductionJacobian.RelativeGroupLaw.baseChangePointToBase_coe GoodReductionJacobian.RelativeGroupLaw.baseChangePointOfBase_coe GoodReductionJacobian.RelativeGroupLaw.baseChange_inv GoodReductionJacobian.RelativeGroupLaw.baseChangePointOfBase_toBase GoodReductionJacobian.RelativeGroupLaw.baseChange_mul GoodReductionJacobian.RelativeGroupLaw.baseChange_one GoodReductionJacobian.RelativeGroupLaw.nsmul_zero GoodReductionJacobian.RelativeGroupLaw.mem_torsionSubset GoodReductionJacobian.RelativeGroupLaw.nsmul_succ NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_snd NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_fst NeronSpecialFibreInfra.neronEndRestrictEquiv_apply NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_fst_assoc NeronSpecialFibreInfra.specClosedFibreInclusion_eq NeronSpecialFibreInfra.homOverId_coe NeronSpecialFibreInfra.homOverComp_coe NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_snd_assoc GoodReductionJacobian.RelativeGroupLaw.fibre_inv GoodReductionJacobian.RelativeGroupLaw.fibrePointToBase_coe GoodReductionJacobian.RelativeGroupLaw.fibrePointOfBase_toBase GoodReductionJacobian.RelativeGroupLaw.fibre_mul GoodReductionJacobian.RelativeGroupLaw.fibrePointToBase_ofBase GoodReductionJacobian.RelativeGroupLaw.fibre_one GoodReductionJacobian.RelativeGroupLaw.fibrePointOfBase_coe
@@ -2258,30 +2053,9 @@ section Group
 
 variable {k : Type u} [Field k]
 
-theorem irreducibleSpace_of_connectedSpace [IsAlgClosed k] {G : Scheme.{u}}
-    (f : G ⟶ Spec (CommRingCat.of k)) [QuasiCompact f] [ConnectedSpace G] [Smooth f]
-    (L : RelativeGroupLaw k f) : IrreducibleSpace G := by
-  obtain ⟨G₀, i, L₀, hoi, -, hirr, hrange, -⟩ :=
-    GoodReductionJacobian.RelativeGroupLaw.exists_isOpenImmersion_irreducibleSpace_range_eq_connectedComponent_finiteIndex
-      k L
-  have hsurj : Function.Surjective i := by
-    rw [← Set.range_eq_univ, hrange]
-    exact PreconnectedSpace.connectedComponent_eq_univ _
-  exact hsurj.irreducibleSpace i.continuous
+attribute [local instance] FermatProofs.S_GoodReductionJacobian_PartialAction_exists_defined_act_eq_of_forall_act_eq.GoodReductionJacobian.PartialAction.EverythingActs.isDomain_sections
 
-theorem isField_sections (k : Type u) [Field k] :
-    IsField (Γ(Spec (CommRingCat.of k), ⊤) : Type u) :=
-  MulEquiv.isField (Field.toIsField k)
-    (Scheme.ΓSpecIso (CommRingCat.of k)).commRingCatIsoToRingEquiv.toMulEquiv
-
-scoped instance isDomain_sections (k : Type u) [Field k] :
-    IsDomain (Γ(Spec (CommRingCat.of k), ⊤) : Type u) :=
-  (isField_sections k).isDomain
-
-scoped instance isIntegrallyClosed_sections (k : Type u) [Field k] :
-    IsIntegrallyClosed (Γ(Spec (CommRingCat.of k), ⊤) : Type u) := by
-  let : Field (Γ(Spec (CommRingCat.of k), ⊤) : Type u) := (isField_sections k).toField
-  infer_instance
+attribute [local instance] FermatProofs.S_GoodReductionJacobian_PartialAction_exists_defined_act_eq_of_forall_act_eq.GoodReductionJacobian.PartialAction.EverythingActs.isIntegrallyClosed_sections
 
 private theorem _root_.GoodReductionJacobian.PartialAction.GoodModel.isDomain_and_isIntegrallyClosed_stalk {G : Scheme.{u}} (f : G ⟶ Spec (CommRingCat.of k))
     [Smooth f] (x : G) :
@@ -2297,17 +2071,13 @@ theorem isReduced_of_smooth {G : Scheme.{u}} (f : G ⟶ Spec (CommRingCat.of k))
     infer_instance
   exact isReduced_of_isReduced_stalk G
 
+open FermatProofs.S_GoodReductionJacobian_PartialAction_exists_defined_act_eq_of_forall_act_eq.GoodReductionJacobian.PartialAction.EverythingActs (irreducibleSpace_of_connectedSpace)
 theorem isIntegral_of_connectedSpace [IsAlgClosed k] {G : Scheme.{u}}
     (f : G ⟶ Spec (CommRingCat.of k)) [QuasiCompact f] [ConnectedSpace G] [Smooth f]
     (L : RelativeGroupLaw k f) : IsIntegral G := by
   have := irreducibleSpace_of_connectedSpace f L
   have := isReduced_of_smooth f
   exact isIntegral_of_irreducibleSpace_of_isReduced G
-
-theorem topologicalKrullDim_eq {G : Scheme.{u}} (f : G ⟶ Spec (CommRingCat.of k)) (g : ℕ)
-    [SmoothOfRelativeDimension g f] [Nonempty G] : topologicalKrullDim G = g :=
-  le_antisymm (AlgebraicGeometry.SmoothOfRelativeDimension.topologicalKrullDim_le f g)
-    (AlgebraicGeometry.SmoothOfRelativeDimension.le_topologicalKrullDim f g)
 
 end Group
 
@@ -2363,7 +2133,7 @@ theorem exists_model (k : Type u) [Field k] [IsAlgClosed k] {G : Scheme.{u}}
       k f L (π₃ ≫ π ≫ p₁) a₃ hu ha hcod₃ w₃ w₃' hw₃₁ hw₃'₁ hsw
 
   have : Nonempty G := ⟨(L.one (𝟙 _)).1.base (IsLocalRing.closedPoint k)⟩
-  have hdimG : topologicalKrullDim G = g := topologicalKrullDim_eq f g
+  have hdimG : topologicalKrullDim G = g := KrullDimensionBaseChange.topologicalKrullDim_eq f g
   rw [hdim₃, hdimG] at hdimW
   exact ⟨P₃, π₃ ≫ π ≫ p₁, V₃, ι₃, hι₃, a₃, closure {w₃'}, P₀, hp₃, hP₃, hn₃, hV₃, hι₃o, hc₃, hm₃,
     hcod₃, isClosed_closure, hdimW, hst, hP₀, he⟩
@@ -2375,7 +2145,7 @@ p2m_reactivate "FermatProofs.S_GoodReductionJacobian_PartialAction_exists_compat
 p2m_reactivate "FermatProofs.S_GoodReductionJacobian_PartialAction_exists_compatible_stable_defined_one_of_not_isProper.GoodReductionJacobian FermatProofs.S_GoodReductionJacobian_PartialAction_exists_compatible_stable_defined_one_of_not_isProper.GoodReductionJacobian.PartialAction"
 p2m_reactivate "FermatProofs.S_GoodReductionJacobian_PartialAction_exists_compatible_stable_defined_one_of_not_isProper.GoodReductionJacobian"
 
-theorem solution
+theorem _root_.GoodReductionJacobian.PartialAction.exists_compatible_stable_defined_one_of_not_isProper
     (k : Type u) [Field k] [IsAlgClosed k] {G : Scheme.{u}} (f : G ⟶ Spec (CommRingCat.of k))
     [IsSeparated f] [QuasiCompact f] [ConnectedSpace G]
     (L : RelativeGroupLaw k f) (g : ℕ) [SmoothOfRelativeDimension g f] (hG : ¬ IsProper f) :
@@ -2397,26 +2167,4 @@ theorem solution
     P₀, hP₀, he⟩
 end S_GoodReductionJacobian_PartialAction_exists_compatible_stable_defined_one_of_not_isProper
 end FermatProofs
-end
-section
-attribute [-instance] AlgebraicGeometry.ChowDatum.hι_closed AlgebraicGeometry.ChowDatumProj.hιN_closed AlgebraicGeometry.ChowDatumProj.hp_proper AlgebraicGeometry.ChowDatum.hp_isoU AlgebraicGeometry.ChowDatum.hp_proper AlgebraicGeometry.ProjSpace.algebraAway AlgebraicGeometry.ProjSpace.instIsProperProdOverπ AlgebraicGeometry.ChowDatumProj.hp_isoU AlgebraicGeometry.ProjSpace.isProper_π AlgebraicGeometry.ProjSpace.finiteType_mvPolynomial
-attribute [-simp] AlgebraicGeometry.ChowDatumProj.mk.sizeOf_spec AlgebraicGeometry.ChowDatum.mk.sizeOf_spec AlgebraicGeometry.ChowDatumProj.mk.injEq AlgebraicGeometry.ChowDatum.mk.injEq GoodReductionJacobian.RelativeGroupLaw.baseChangePointToBase_ofBase GoodReductionJacobian.RelativeGroupLaw.baseChangePointToBase_coe GoodReductionJacobian.RelativeGroupLaw.baseChangePointOfBase_coe GoodReductionJacobian.RelativeGroupLaw.baseChange_inv GoodReductionJacobian.RelativeGroupLaw.baseChangePointOfBase_toBase GoodReductionJacobian.RelativeGroupLaw.baseChange_mul GoodReductionJacobian.RelativeGroupLaw.baseChange_one GoodReductionJacobian.RelativeGroupLaw.nsmul_zero GoodReductionJacobian.RelativeGroupLaw.mem_torsionSubset GoodReductionJacobian.RelativeGroupLaw.nsmul_succ NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_snd NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_fst NeronSpecialFibreInfra.neronEndRestrictEquiv_apply NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_fst_assoc NeronSpecialFibreInfra.specClosedFibreInclusion_eq NeronSpecialFibreInfra.homOverId_coe NeronSpecialFibreInfra.homOverComp_coe NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_snd_assoc GoodReductionJacobian.RelativeGroupLaw.fibre_inv GoodReductionJacobian.RelativeGroupLaw.fibrePointToBase_coe GoodReductionJacobian.RelativeGroupLaw.fibrePointOfBase_toBase GoodReductionJacobian.RelativeGroupLaw.fibre_mul GoodReductionJacobian.RelativeGroupLaw.fibrePointToBase_ofBase GoodReductionJacobian.RelativeGroupLaw.fibre_one GoodReductionJacobian.RelativeGroupLaw.fibrePointOfBase_coe
-
-set_option autoImplicit false
-
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
-
-universe u
-
-theorem GoodReductionJacobian.PartialAction.exists_compatible_stable_defined_one_of_not_isProper
-    (k : Type u) [Field k] [IsAlgClosed k] {G : Scheme.{u}} (f : G ⟶ Spec (CommRingCat.of k))
-    [IsSeparated f] [QuasiCompact f] [ConnectedSpace G]
-    (L : RelativeGroupLaw k f) (g : ℕ) [SmoothOfRelativeDimension g f] (hG : ¬ IsProper f) :
-    ∃ (V : G.Opens) (_ : Nonempty (V : Scheme.{u})) (P : Scheme.{u}) (p : P ⟶ Spec (CommRingCat.of k))
-      (_ : IsSeparated p) (_ : LocallyOfFiniteType p) (_ : IsIntegral P)
-      (ι : (V : Scheme.{u}) ⟶ P) (_ : IsOpenImmersion ι) (hι : ι ≫ p = V.ι ≫ f)
-      (a : PartialAction k f p), a.Compatible L V ι hι ∧ a.UnitActs L ∧ a.Assoc L ∧
-      ∃ (W : Set ↥P), IsClosed W ∧ a.Stable W ∧ topologicalKrullDim ↥W + 1 ≤ (g : WithBot ℕ∞) ∧
-        ∃ P₀ : SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) p,
-          P₀.1 (IsLocalRing.closedPoint k) ∈ W ∧ a.Defined (L.one (𝟙 (Spec (CommRingCat.of k)))) P₀ := by p2m_exact_reverting @_root_.FermatProofs.S_GoodReductionJacobian_PartialAction_exists_compatible_stable_defined_one_of_not_isProper.solution
 end

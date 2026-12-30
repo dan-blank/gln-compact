@@ -10,5 +10,5 @@ theorem solution {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [
     SymAddHyps q := by
   have hqR : ‖q‖ < 1 := by exact_mod_cast hq
   exact symAddHyps_of_sum_diff_of_isAlgClosed hq0 hq
-    (symAdd_sum_allParams_unconditional hq0 hqR)
+    (FermatProofs.S_TateCurve_symAdd_sum_allParams_unconditional.solution hq0 hqR)
     (diffHyp_unconditional hq0 hqR)

@@ -5,6 +5,10 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobi
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.RelativeGroupLaw.JacobianSmoothOfGeometricallyReduced
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IntegralReduced.ReducedOfSmooth
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Quotients.FiniteFlatEquivalenceRelation
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GroupSchemeQuotients.JacobianQuotientGroupLaw
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.RelativeGroupLaw.JacobianImageOfHomomorphism
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.RelativeGroupLaw.JacobianRelativeDimensionOverLocalRing
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.Reduced
 section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_finiteLocallyFree_equivalenceRelation_action
 
@@ -25,23 +29,6 @@ section Points
 
 variable {R : Type u} [CommRing R] {J : Scheme.{u}} {f : J ⟶ Spec (CommRingCat.of R)} (L : RelativeGroupLaw R f)
 
-theorem one_natural {T T' : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (t' : T' ⟶ Spec (CommRingCat.of R))
-    (ψ : T' ⟶ T) (hψ : ψ ≫ t = t') : GoodReductionJacobian.schemeHomOverComp ψ hψ (L.one t) = L.one t' := by
-  let := L.pointGroup t'
-  have h := L.mul_natural t t' ψ hψ (L.one t) (L.one t)
-  rw [L.one_mul] at h
-  have h' : (GoodReductionJacobian.schemeHomOverComp ψ hψ (L.one t) : SchemeHomOver t' f) =
-      GoodReductionJacobian.schemeHomOverComp ψ hψ (L.one t) * GoodReductionJacobian.schemeHomOverComp ψ hψ (L.one t) := h
-  exact (left_eq_mul.mp h').symm ▸ rfl
-
-theorem inv_natural {T T' : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (t' : T' ⟶ Spec (CommRingCat.of R))
-    (ψ : T' ⟶ T) (hψ : ψ ≫ t = t') (x : SchemeHomOver t f) :
-    GoodReductionJacobian.schemeHomOverComp ψ hψ (L.inv t x) = L.inv t' (GoodReductionJacobian.schemeHomOverComp ψ hψ x) := by
-  let := L.pointGroup t'
-  have h := L.mul_natural t t' ψ hψ (L.inv t x) x
-  rw [L.inv_mul_cancel, one_natural] at h
-  exact (eq_inv_of_mul_eq_one_left h.symm : _)
-
 theorem mul_inv_mul_cancel_left {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (a b : SchemeHomOver t f) :
     (L.mul t (L.inv t a) (L.mul t a b)).1 = (𝟙 T ≫ b.1) := by
   let := L.pointGroup t
@@ -55,8 +42,6 @@ theorem mul_mul_inv_cancel_left {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of
   exact congrArg Subtype.val (mul_inv_cancel_left a b)
 
 variable {E : Scheme.{u}} (ι : E ⟶ J)
-
-theorem action_over : L.action ι ≫ f = RelativeGroupLaw.actionSource f ι := (L.mul _ _ _).2
 
 noncomputable abbrev ePt : SchemeHomOver (RelativeGroupLaw.actionSource f ι) f := L.actionFstPoint ι
 
@@ -77,18 +62,19 @@ variable {R : Type u} [CommRing R] {J : Scheme.{u}} {f : J ⟶ Spec (CommRingCat
   {E : Scheme.{u}} (ι : E ⟶ J)
 
 noncomputable def shear : pullback (ι ≫ f) f ⟶ pullback (ι ≫ f) f :=
-  pullback.lift (pullback.fst _ _) (L.action ι) (by rw [action_over]; exact pullback.condition)
+  pullback.lift (pullback.fst _ _) (L.action ι) (by rw [GoodReductionJacobian.RelativeGroupLaw.action_over]; exact pullback.condition)
 
 @[scoped simp] theorem shear_fst : shear L ι ≫ pullback.fst _ _ = pullback.fst _ _ := pullback.lift_fst _ _ _
 @[scoped simp] theorem shear_snd : shear L ι ≫ pullback.snd _ _ = L.action ι := pullback.lift_snd _ _ _
 theorem shear_src : shear L ι ≫ RelativeGroupLaw.actionSource f ι = RelativeGroupLaw.actionSource f ι := by
   change shear L ι ≫ pullback.snd _ _ ≫ f = _
-  rw [← Category.assoc, shear_snd, action_over]
+  rw [← Category.assoc, shear_snd, GoodReductionJacobian.RelativeGroupLaw.action_over]
 
 noncomputable def actInv : pullback (ι ≫ f) f ⟶ J := (L.mul _ (L.inv _ (ePt L ι)) (xPt L ι)).1
 
 theorem actInv_over : actInv L ι ≫ f = RelativeGroupLaw.actionSource f ι := (L.mul _ _ _).2
 
+open FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_smoothOfRelativeDimension_of_smooth_of_isLocalRing.SmoothDimOverLocalRing (inv_natural)
 theorem comp_actInv {T : Scheme.{u}} (φ : T ⟶ pullback (ι ≫ f) f) :
     φ ≫ actInv L ι = (L.mul (φ ≫ RelativeGroupLaw.actionSource f ι)
       (L.inv _ (GoodReductionJacobian.schemeHomOverComp φ rfl (ePt L ι))) (GoodReductionJacobian.schemeHomOverComp φ rfl (xPt L ι))).1 := by
@@ -182,9 +168,7 @@ section Relation
 variable {R : Type u} [CommRing R] {J : Scheme.{u}} {f : J ⟶ Spec (CommRingCat.of R)} (L : RelativeGroupLaw R f)
   {E : Scheme.{u}} (ι : E ⟶ J) [IsClosedImmersion ι]
 
-noncomputable def pt {T : Scheme.{u}} (e : T ⟶ E) (x : T ⟶ J) (h : e ≫ ι ≫ f = x ≫ f) : T ⟶ pullback (ι ≫ f) f :=
-  pullback.lift e x h
-
+open FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_relativeGroupLaw_quotient_of_isPullback_action_of_surjective.GoodReductionJacobian.RelativeGroupLaw.LawDescN (pt)
 @[scoped simp] theorem pt_fst {T : Scheme.{u}} (e : T ⟶ E) (x : T ⟶ J) (h : e ≫ ι ≫ f = x ≫ f) : pt ι e x h ≫ pullback.fst _ _ = e :=
   pullback.lift_fst _ _ _
 @[scoped simp] theorem pt_snd {T : Scheme.{u}} (e : T ⟶ E) (x : T ⟶ J) (h : e ≫ ι ≫ f = x ≫ f) : pt ι e x h ≫ pullback.snd _ _ = x :=
@@ -332,7 +316,7 @@ p2m_reactivate "FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_finiteLoca
 p2m_reactivate "FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_finiteLocallyFree_equivalenceRelation_action.GoodReductionJacobian FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_finiteLocallyFree_equivalenceRelation_action.GoodReductionJacobian.RelativeGroupLaw FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_finiteLocallyFree_equivalenceRelation_action.GoodReductionJacobian.RelativeGroupLaw.ActionGroupoid"
 
 open GoodReductionJacobian.RelativeGroupLaw.ActionGroupoid in
-theorem solution
+theorem _root_.GoodReductionJacobian.RelativeGroupLaw.finiteLocallyFree_equivalenceRelation_action
     {R : Type u} [CommRing R]
     {J : Scheme.{u}} {f : J ⟶ Spec (CommRingCat.of R)} (L : RelativeGroupLaw R f)
     {E : Scheme.{u}} (ι : E ⟶ J) [IsClosedImmersion ι]
@@ -363,37 +347,6 @@ end S_GoodReductionJacobian_RelativeGroupLaw_finiteLocallyFree_equivalenceRelati
 end FermatProofs
 end
 section
-
-set_option autoImplicit false
-
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
-
-universe u
-
-theorem GoodReductionJacobian.RelativeGroupLaw.finiteLocallyFree_equivalenceRelation_action
-    {R : Type u} [CommRing R]
-    {J : Scheme.{u}} {f : J ⟶ Spec (CommRingCat.of R)} (L : RelativeGroupLaw R f)
-    {E : Scheme.{u}} (ι : E ⟶ J) [IsClosedImmersion ι]
-    [IsFinite (ι ≫ f)] [Flat (ι ≫ f)] [LocallyOfFinitePresentation (ι ≫ f)]
-    (hE_one : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)),
-      ∃ e : T ⟶ E, e ≫ ι = (L.one t).1)
-    (hE_mul : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (x y : SchemeHomOver t f),
-      (∃ e₁ : T ⟶ E, e₁ ≫ ι = x.1) → (∃ e₂ : T ⟶ E, e₂ ≫ ι = y.1) →
-        ∃ e : T ⟶ E, e ≫ ι = (L.mul t x y).1)
-    (hE_inv : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (x : SchemeHomOver t f),
-      (∃ e₁ : T ⟶ E, e₁ ≫ ι = x.1) → ∃ e : T ⟶ E, e ≫ ι = (L.inv t x).1)
-    (hAF : ∀ S : Finset J, ∃ U : J.Opens, IsAffineOpen U ∧ ∀ x ∈ S, x ∈ U) :
-    IsFinite (pullback.snd (ι ≫ f) f) ∧ Flat (pullback.snd (ι ≫ f) f) ∧
-      LocallyOfFinitePresentation (pullback.snd (ι ≫ f) f) ∧
-    IsFinite (L.action ι) ∧ Flat (L.action ι) ∧ LocallyOfFinitePresentation (L.action ι) ∧
-    (∀ {T : Scheme.{u}} (a b : T ⟶ pullback (ι ≫ f) f),
-      a ≫ pullback.snd (ι ≫ f) f = b ≫ pullback.snd (ι ≫ f) f → a ≫ L.action ι = b ≫ L.action ι → a = b) ∧
-    (∀ T : Scheme.{u}, _root_.Equivalence fun x y : T ⟶ J =>
-      ∃ φ : T ⟶ pullback (ι ≫ f) f, φ ≫ pullback.snd (ι ≫ f) f = x ∧ φ ≫ L.action ι = y) ∧
-    (∀ x : J, ∃ U : J.Opens, IsAffineOpen U ∧
-      ∀ r : ↑(pullback (ι ≫ f) f), (pullback.snd (ι ≫ f) f) r = x → (L.action ι) r ∈ U) := by p2m_exact_reverting @_root_.FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_finiteLocallyFree_equivalenceRelation_action.solution
-end
-section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_relativeGroupLaw_quotient_of_isColimit
 
 set_option autoImplicit false
@@ -409,146 +362,20 @@ p2m_export "GoodReductionJacobian.RelativeGroupLaw" "pointGroup one_natural mul_
 namespace ActionGroupoid
 p2m_open "GoodReductionJacobian.RelativeGroupLaw GoodReductionJacobian"
 
-section Points
-
-variable {R : Type u} [CommRing R] {J : Scheme.{u}} {f : J ⟶ Spec (CommRingCat.of R)} (L : RelativeGroupLaw R f)
-
-theorem one_natural {T T' : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (t' : T' ⟶ Spec (CommRingCat.of R))
-    (ψ : T' ⟶ T) (hψ : ψ ≫ t = t') : GoodReductionJacobian.schemeHomOverComp ψ hψ (L.one t) = L.one t' := by
-  let := L.pointGroup t'
-  have h := L.mul_natural t t' ψ hψ (L.one t) (L.one t)
-  rw [L.one_mul] at h
-  have h' : (GoodReductionJacobian.schemeHomOverComp ψ hψ (L.one t) : SchemeHomOver t' f) =
-      GoodReductionJacobian.schemeHomOverComp ψ hψ (L.one t) * GoodReductionJacobian.schemeHomOverComp ψ hψ (L.one t) := h
-  exact (left_eq_mul.mp h').symm ▸ rfl
-
-theorem inv_natural {T T' : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (t' : T' ⟶ Spec (CommRingCat.of R))
-    (ψ : T' ⟶ T) (hψ : ψ ≫ t = t') (x : SchemeHomOver t f) :
-    GoodReductionJacobian.schemeHomOverComp ψ hψ (L.inv t x) = L.inv t' (GoodReductionJacobian.schemeHomOverComp ψ hψ x) := by
-  let := L.pointGroup t'
-  have h := L.mul_natural t t' ψ hψ (L.inv t x) x
-  rw [L.inv_mul_cancel, one_natural] at h
-  exact (eq_inv_of_mul_eq_one_left h.symm : _)
-
-theorem mul_inv_mul_cancel_left {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (a b : SchemeHomOver t f) :
-    (L.mul t (L.inv t a) (L.mul t a b)).1 = (𝟙 T ≫ b.1) := by
-  let := L.pointGroup t
-  rw [Category.id_comp]
-  exact congrArg Subtype.val (inv_mul_cancel_left a b)
-
-theorem mul_mul_inv_cancel_left {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (a b : SchemeHomOver t f) :
-    (L.mul t a (L.mul t (L.inv t a) b)).1 = (𝟙 T ≫ b.1) := by
-  let := L.pointGroup t
-  rw [Category.id_comp]
-  exact congrArg Subtype.val (mul_inv_cancel_left a b)
-
-variable {E : Scheme.{u}} (ι : E ⟶ J)
-
-private theorem _root_.GoodReductionJacobian.RelativeGroupLaw.ActionGroupoid.action_over : L.action ι ≫ f = RelativeGroupLaw.actionSource f ι := (L.mul _ _ _).2
-
-p2m_export "GoodReductionJacobian.RelativeGroupLaw.ActionGroupoid" "action_over"
-
-noncomputable abbrev ePt : SchemeHomOver (RelativeGroupLaw.actionSource f ι) f := L.actionFstPoint ι
-
-noncomputable abbrev xPt : SchemeHomOver (RelativeGroupLaw.actionSource f ι) f := L.actionSndPoint ι
-
-theorem action_eq : L.action ι = (L.mul _ (ePt L ι) (xPt L ι)).1 := rfl
-
-theorem comp_action {T : Scheme.{u}} (φ : T ⟶ pullback (ι ≫ f) f) :
-    φ ≫ L.action ι = (L.mul (φ ≫ RelativeGroupLaw.actionSource f ι)
-      (GoodReductionJacobian.schemeHomOverComp φ rfl (ePt L ι)) (GoodReductionJacobian.schemeHomOverComp φ rfl (xPt L ι))).1 := by
-  rw [← L.mul_natural _ _ φ rfl, GoodReductionJacobian.schemeHomOverComp_coe, action_eq]
-
-end Points
-
 section Shear
 
 variable {R : Type u} [CommRing R] {J : Scheme.{u}} {f : J ⟶ Spec (CommRingCat.of R)} (L : RelativeGroupLaw R f)
   {E : Scheme.{u}} (ι : E ⟶ J)
 
-noncomputable def shear : pullback (ι ≫ f) f ⟶ pullback (ι ≫ f) f :=
-  pullback.lift (pullback.fst _ _) (L.action ι) (by rw [action_over]; exact pullback.condition)
+attribute [local simp] FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_finiteLocallyFree_equivalenceRelation_action.GoodReductionJacobian.RelativeGroupLaw.ActionGroupoid.shear_fst
 
-@[scoped simp] theorem shear_fst : shear L ι ≫ pullback.fst _ _ = pullback.fst _ _ := pullback.lift_fst _ _ _
-@[scoped simp] theorem shear_snd : shear L ι ≫ pullback.snd _ _ = L.action ι := pullback.lift_snd _ _ _
-theorem shear_src : shear L ι ≫ RelativeGroupLaw.actionSource f ι = RelativeGroupLaw.actionSource f ι := by
-  change shear L ι ≫ pullback.snd _ _ ≫ f = _
-  rw [← Category.assoc, shear_snd, action_over]
+attribute [local simp] FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_finiteLocallyFree_equivalenceRelation_action.GoodReductionJacobian.RelativeGroupLaw.ActionGroupoid.shear_snd
 
-noncomputable def actInv : pullback (ι ≫ f) f ⟶ J := (L.mul _ (L.inv _ (ePt L ι)) (xPt L ι)).1
+attribute [local simp] FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_finiteLocallyFree_equivalenceRelation_action.GoodReductionJacobian.RelativeGroupLaw.ActionGroupoid.unshear_fst
 
-theorem actInv_over : actInv L ι ≫ f = RelativeGroupLaw.actionSource f ι := (L.mul _ _ _).2
+attribute [local simp] FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_finiteLocallyFree_equivalenceRelation_action.GoodReductionJacobian.RelativeGroupLaw.ActionGroupoid.unshear_snd
 
-theorem comp_actInv {T : Scheme.{u}} (φ : T ⟶ pullback (ι ≫ f) f) :
-    φ ≫ actInv L ι = (L.mul (φ ≫ RelativeGroupLaw.actionSource f ι)
-      (L.inv _ (GoodReductionJacobian.schemeHomOverComp φ rfl (ePt L ι))) (GoodReductionJacobian.schemeHomOverComp φ rfl (xPt L ι))).1 := by
-  rw [← inv_natural, ← L.mul_natural _ _ φ rfl, GoodReductionJacobian.schemeHomOverComp_coe]; rfl
-
-noncomputable def unshear : pullback (ι ≫ f) f ⟶ pullback (ι ≫ f) f :=
-  pullback.lift (pullback.fst _ _) (actInv L ι) (by rw [actInv_over]; exact pullback.condition)
-
-@[scoped simp] theorem unshear_fst : unshear L ι ≫ pullback.fst _ _ = pullback.fst _ _ := pullback.lift_fst _ _ _
-@[scoped simp] theorem unshear_snd : unshear L ι ≫ pullback.snd _ _ = actInv L ι := pullback.lift_snd _ _ _
-theorem unshear_src : unshear L ι ≫ RelativeGroupLaw.actionSource f ι = RelativeGroupLaw.actionSource f ι := by
-  change unshear L ι ≫ pullback.snd _ _ ≫ f = _
-  rw [← Category.assoc, unshear_snd, actInv_over]
-
-theorem shear_unshear : shear L ι ≫ unshear L ι = 𝟙 _ := by
-  apply pullback.hom_ext
-  · rw [Category.assoc, unshear_fst, shear_fst, Category.id_comp]
-  · rw [Category.assoc, unshear_snd, Category.id_comp, comp_actInv]
-    let := L.pointGroup (shear L ι ≫ RelativeGroupLaw.actionSource f ι)
-    have he : GoodReductionJacobian.schemeHomOverComp (shear L ι) rfl (ePt L ι) =
-        (⟨pullback.fst _ _ ≫ ι, by rw [shear_src, Category.assoc, pullback.condition]⟩ : SchemeHomOver _ f) :=
-      Subtype.ext (by
-        show shear L ι ≫ (pullback.fst (ι ≫ f) f ≫ ι) = pullback.fst (ι ≫ f) f ≫ ι
-        rw [← Category.assoc, shear_fst])
-    have hx : GoodReductionJacobian.schemeHomOverComp (shear L ι) rfl (xPt L ι) =
-        L.mul _ (⟨pullback.fst _ _ ≫ ι, by rw [shear_src, Category.assoc, pullback.condition]⟩ : SchemeHomOver _ f)
-          ⟨pullback.snd _ _, by rw [shear_src]⟩ := by
-      apply Subtype.ext
-      rw [GoodReductionJacobian.schemeHomOverComp_coe]
-      change shear L ι ≫ pullback.snd _ _ = _
-      rw [shear_snd, action_eq]
-
-      have h := congrArg Subtype.val (L.mul_natural (RelativeGroupLaw.actionSource f ι) (shear L ι ≫ RelativeGroupLaw.actionSource f ι) (𝟙 _)
-        (by rw [Category.id_comp, shear_src]) (ePt L ι) (xPt L ι))
-      rw [GoodReductionJacobian.schemeHomOverComp_coe, Category.id_comp] at h
-      rw [h]
-      try (congr 1 <;> exact Subtype.ext (by rw [GoodReductionJacobian.schemeHomOverComp_coe, Category.id_comp]))
-    rw [he, hx, mul_inv_mul_cancel_left]
-    exact Category.id_comp _
-
-theorem unshear_shear : unshear L ι ≫ shear L ι = 𝟙 _ := by
-  apply pullback.hom_ext
-  · rw [Category.assoc, shear_fst, unshear_fst, Category.id_comp]
-  · rw [Category.assoc, shear_snd, Category.id_comp, comp_action]
-    let := L.pointGroup (unshear L ι ≫ RelativeGroupLaw.actionSource f ι)
-    have he : GoodReductionJacobian.schemeHomOverComp (unshear L ι) rfl (ePt L ι) =
-        (⟨pullback.fst _ _ ≫ ι, by rw [unshear_src, Category.assoc, pullback.condition]⟩ : SchemeHomOver _ f) :=
-      Subtype.ext (by
-        show unshear L ι ≫ (pullback.fst (ι ≫ f) f ≫ ι) = pullback.fst (ι ≫ f) f ≫ ι
-        rw [← Category.assoc, unshear_fst])
-    have hx : GoodReductionJacobian.schemeHomOverComp (unshear L ι) rfl (xPt L ι) =
-        L.mul _ (L.inv _ (⟨pullback.fst _ _ ≫ ι, by rw [unshear_src, Category.assoc, pullback.condition]⟩ : SchemeHomOver _ f))
-          ⟨pullback.snd _ _, by rw [unshear_src]⟩ := by
-      apply Subtype.ext
-      rw [GoodReductionJacobian.schemeHomOverComp_coe]
-      change unshear L ι ≫ pullback.snd _ _ = _
-      rw [unshear_snd, actInv]
-      have h := congrArg Subtype.val (L.mul_natural (RelativeGroupLaw.actionSource f ι) (unshear L ι ≫ RelativeGroupLaw.actionSource f ι) (𝟙 _)
-        (by rw [Category.id_comp, unshear_src]) (L.inv _ (ePt L ι)) (xPt L ι))
-      rw [GoodReductionJacobian.schemeHomOverComp_coe, Category.id_comp] at h
-      rw [h, inv_natural]
-      try (congr 1 <;> first
-        | (congr 1; exact Subtype.ext (by rw [GoodReductionJacobian.schemeHomOverComp_coe, Category.id_comp]))
-        | exact Subtype.ext (by rw [GoodReductionJacobian.schemeHomOverComp_coe, Category.id_comp]))
-    rw [he, hx, mul_mul_inv_cancel_left]
-    exact Category.id_comp _
-
-noncomputable def shearIso : pullback (ι ≫ f) f ≅ pullback (ι ≫ f) f :=
-  ⟨shear L ι, unshear L ι, shear_unshear L ι, unshear_shear L ι⟩
-
+open FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_finiteLocallyFree_equivalenceRelation_action.GoodReductionJacobian.RelativeGroupLaw.ActionGroupoid (shear shearIso)
 scoped instance : IsIso (shear L ι) := (shearIso L ι).isIso_hom
 
 end Shear
@@ -570,35 +397,9 @@ section Relation
 variable {R : Type u} [CommRing R] {J : Scheme.{u}} {f : J ⟶ Spec (CommRingCat.of R)} (L : RelativeGroupLaw R f)
   {E : Scheme.{u}} (ι : E ⟶ J) [IsClosedImmersion ι]
 
-noncomputable def pt {T : Scheme.{u}} (e : T ⟶ E) (x : T ⟶ J) (h : e ≫ ι ≫ f = x ≫ f) : T ⟶ pullback (ι ≫ f) f :=
-  pullback.lift e x h
+attribute [local simp] FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_finiteLocallyFree_equivalenceRelation_action.GoodReductionJacobian.RelativeGroupLaw.ActionGroupoid.pt_fst
 
-@[scoped simp] theorem pt_fst {T : Scheme.{u}} (e : T ⟶ E) (x : T ⟶ J) (h : e ≫ ι ≫ f = x ≫ f) : pt ι e x h ≫ pullback.fst _ _ = e :=
-  pullback.lift_fst _ _ _
-@[scoped simp] theorem pt_snd {T : Scheme.{u}} (e : T ⟶ E) (x : T ⟶ J) (h : e ≫ ι ≫ f = x ≫ f) : pt ι e x h ≫ pullback.snd _ _ = x :=
-  pullback.lift_snd _ _ _
-
-theorem comp_action' {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (φ : T ⟶ pullback (ι ≫ f) f)
-    (ht : φ ≫ RelativeGroupLaw.actionSource f ι = t) :
-    φ ≫ L.action ι = (L.mul t ⟨φ ≫ pullback.fst _ _ ≫ ι, by
-        rw [← ht, Category.assoc, Category.assoc]; exact congrArg (φ ≫ ·) pullback.condition⟩
-      ⟨φ ≫ pullback.snd _ _, by rw [← ht, Category.assoc]⟩).1 := by
-  subst ht
-  rw [comp_action]
-  congr 1 <;> first
-    | (congr 1 <;> exact Subtype.ext (by rw [GoodReductionJacobian.schemeHomOverComp_coe, Category.assoc]))
-    | rfl
-
-theorem comp_action_pt {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (e : T ⟶ E) (x : SchemeHomOver t f)
-    (he : e ≫ ι ≫ f = t) (hx : e ≫ ι ≫ f = x.1 ≫ f) :
-    pt ι e x.1 hx ≫ L.action ι = (L.mul t ⟨e ≫ ι, he⟩ x).1 := by
-  have hsrc : pt ι e x.1 hx ≫ RelativeGroupLaw.actionSource f ι = t := by
-    show pt ι e x.1 hx ≫ (pullback.snd _ _ ≫ f) = t
-    rw [← Category.assoc, pt_snd]; exact x.2
-  rw [comp_action' L ι t _ hsrc]
-  congr 2
-  · exact Subtype.ext (by show pt ι e x.1 hx ≫ pullback.fst _ _ ≫ ι = e ≫ ι; rw [← Category.assoc, pt_fst])
-  · exact Subtype.ext (by show pt ι e x.1 hx ≫ pullback.snd _ _ = x.1; rw [pt_snd])
+attribute [local simp] FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_finiteLocallyFree_equivalenceRelation_action.GoodReductionJacobian.RelativeGroupLaw.ActionGroupoid.pt_snd
 
 theorem cancel_aux {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (A₁ A₂ X : SchemeHomOver t f)
     (h : L.mul t A₁ X = L.mul t A₂ X) : A₁ = A₂ := by
@@ -606,6 +407,8 @@ theorem cancel_aux {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (A₁ A�
   change A₁ * X = A₂ * X at h
   exact mul_right_cancel h
 
+open FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_relativeGroupLaw_quotient_of_isPullback_action_of_surjective.GoodReductionJacobian.RelativeGroupLaw.LawDescN (pt)
+open FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_finiteLocallyFree_equivalenceRelation_action.GoodReductionJacobian.RelativeGroupLaw.ActionGroupoid (comp_action' comp_action_pt pt_snd)
 theorem rel_iff {T : Scheme.{u}} (x y : T ⟶ J) :
     (∃ φ : T ⟶ pullback (ι ≫ f) f, φ ≫ pullback.snd (ι ≫ f) f = x ∧ φ ≫ L.action ι = y) ↔
       ∃ (e : T ⟶ E) (he : e ≫ ι ≫ f = x ≫ f), (L.mul (x ≫ f) ⟨e ≫ ι, he⟩ ⟨x, rfl⟩).1 = y := by
@@ -701,7 +504,7 @@ variable {R : Type u} [CommRing R] {J : Scheme.{u}} {f : J ⟶ Spec (CommRingCat
 section Base
 
 theorem snd_f_eq_action_f : pullback.snd (ι ≫ f) f ≫ f = L.action ι ≫ f :=
-  (ActionGroupoid.action_over L ι).symm
+  (GoodReductionJacobian.RelativeGroupLaw.action_over L ι).symm
 
 variable (hcoeq : IsColimit (Cofork.ofπ p w))
 
@@ -719,6 +522,8 @@ section W
 
 variable [IsClosedImmersion ι]
 
+attribute [local simp] FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_finiteLocallyFree_equivalenceRelation_action.GoodReductionJacobian.RelativeGroupLaw.ActionGroupoid.pt_snd
+open FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_finiteLocallyFree_equivalenceRelation_action.GoodReductionJacobian.RelativeGroupLaw (ActionGroupoid.comp_action_pt ActionGroupoid.pt_snd)
 include w in
 theorem p_act {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (e : T ⟶ E) (z : SchemeHomOver t f) (he : e ≫ ι ≫ f = t) :
     (L.mul t ⟨e ≫ ι, he⟩ z).1 ≫ p = z.1 ≫ p := by
@@ -867,10 +672,8 @@ theorem comp_mJ₀ {T : Scheme.{u}} (ψ : T ⟶ pullback f f) :
   rw [← L.mul_natural _ _ ψ rfl, GoodReductionJacobian.schemeHomOverComp_coe]; rfl
 
 theorem comp_mulMorphism {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (ψ : T ⟶ pullback f f) (ht : ψ ≫ pullback.fst f f ≫ f = t) :
-    ψ ≫ mJ L = (L.mul t ⟨ψ ≫ pullback.fst f f, ht⟩ ⟨ψ ≫ pullback.snd f f, by rw [← ht, Category.assoc, pullback.condition]⟩).1 := by
-  subst ht
-  rw [comp_mJ₀]
-  rfl
+    ψ ≫ mJ L = (L.mul t ⟨ψ ≫ pullback.fst f f, ht⟩ ⟨ψ ≫ pullback.snd f f, by rw [← ht, Category.assoc, pullback.condition]⟩).1 :=
+  _root_.FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_relativeGroupLaw_quotient_of_isPullback_action_of_surjective.GoodReductionJacobian.RelativeGroupLaw.LawDescN.comp_mulMorphism L t ψ ht
 
 include hcomm in
 
@@ -878,6 +681,7 @@ theorem mul_act_comm {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (x e y
     L.mul t x (L.mul t e y) = L.mul t e (L.mul t x y) := by
   rw [← L.mul_assoc, hcomm t x e, L.mul_assoc]
 
+open FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_finiteLocallyFree_equivalenceRelation_action.GoodReductionJacobian.RelativeGroupLaw (ActionGroupoid.comp_action')
 include w hcomm in
 
 theorem cond_one : pullback.fst (pullback.snd f f) (pullback.snd (ι ≫ f) f) ≫ (mJ L ≫ p) = tOne L ι ≫ (mJ L ≫ p) := by
@@ -1014,34 +818,20 @@ variable {R : Type u} [CommRing R] {J : Scheme.{u}} {f : J ⟶ Spec (CommRingCat
   (hE_inv : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (x : SchemeHomOver t f),
     (∃ e₁ : T ⟶ E, e₁ ≫ ι = x.1) → ∃ e : T ⟶ E, e ≫ ι = (L.inv t x).1)
 
-noncomputable def iJ : J ⟶ J := (L.inv f ⟨𝟙 J, Category.id_comp f⟩).1
+open FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_relativeGroupLaw_image_of_homomorphism_of_flat.GoodReductionJacobian.RelativeGroupLaw.FlatImage (invMor)
+theorem comp_invMorphism {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (x : SchemeHomOver t f) : x.1 ≫ invMor L = (L.inv t x).1 :=
+  _root_.FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_relativeGroupLaw_quotient_of_isPullback_action_of_surjective.GoodReductionJacobian.RelativeGroupLaw.LawDescN.comp_invMorphism L t x
 
-theorem invMorphism_over : iJ L ≫ f = f := (L.inv f _).2
-
-theorem comp_invMorphism {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (x : SchemeHomOver t f) : x.1 ≫ iJ L = (L.inv t x).1 := by
-  obtain ⟨x, rfl⟩ := x
-  have h := congrArg Subtype.val (ActionGroupoid.inv_natural L f (x ≫ f) x rfl ⟨𝟙 J, Category.id_comp f⟩)
-  rw [GoodReductionJacobian.schemeHomOverComp_coe] at h
-  rw [iJ, h]
-  have hx : GoodReductionJacobian.schemeHomOverComp x rfl (⟨𝟙 J, Category.id_comp f⟩ : SchemeHomOver f f) =
-      (⟨x, rfl⟩ : SchemeHomOver (x ≫ f) f) := Subtype.ext (Category.comp_id x)
-  rw [hx]
-
-noncomputable def eJ : Spec (CommRingCat.of R) ⟶ J := (L.one (𝟙 _)).1
-
-theorem oneMorphism_over : eJ L ≫ f = 𝟙 _ := (L.one _).2
-
-theorem comp_oneMorphism {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) : t ≫ eJ L = (L.one t).1 := by
-  have h := congrArg Subtype.val (ActionGroupoid.one_natural L (𝟙 _) t t (Category.comp_id t))
-  rw [GoodReductionJacobian.schemeHomOverComp_coe] at h
-  rw [eJ, h]
+open FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_relativeGroupLaw_image_of_homomorphism_of_flat.GoodReductionJacobian.RelativeGroupLaw.FlatImage (oneMor)
+theorem comp_oneMorphism {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) : t ≫ oneMor L = (L.one t).1 :=
+  _root_.FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_relativeGroupLaw_quotient_of_isPullback_action_of_surjective.GoodReductionJacobian.RelativeGroupLaw.LawDescN.comp_oneMorphism L t
 
 include w hcomm hE_inv in
 
-theorem cond_inv : pullback.snd (ι ≫ f) f ≫ (iJ L ≫ p) = L.action ι ≫ (iJ L ≫ p) := by
+theorem cond_inv : pullback.snd (ι ≫ f) f ≫ (invMor L ≫ p) = L.action ι ≫ (invMor L ≫ p) := by
   let t := RelativeGroupLaw.actionSource f ι
   rw [← Category.assoc, ← Category.assoc]
-  show ((L.actionSndPoint ι).1 ≫ iJ L) ≫ p = ((L.mul t (L.actionFstPoint ι) (L.actionSndPoint ι)).1 ≫ iJ L) ≫ p
+  show ((L.actionSndPoint ι).1 ≫ invMor L) ≫ p = ((L.mul t (L.actionFstPoint ι) (L.actionSndPoint ι)).1 ≫ invMor L) ≫ p
   rw [comp_invMorphism L t (L.actionSndPoint ι), comp_invMorphism L t (L.mul t (L.actionFstPoint ι) (L.actionSndPoint ι))]
   let := L.pointGroup t
   obtain ⟨e', he'⟩ := hE_inv t (L.actionFstPoint ι) ⟨pullback.fst _ _, rfl⟩
@@ -1052,21 +842,23 @@ theorem cond_inv : pullback.snd (ι ≫ f) f ≫ (iJ L ≫ p) = L.action ι ≫ 
     exact mul_inv_rev (L.actionSndPoint ι) (L.actionFstPoint ι)
   rw [key, p_act L ι p w t e' _ he'f]
 
-noncomputable def iP : P ⟶ P := Cofork.IsColimit.desc hcoeq (iJ L ≫ p) (cond_inv L ι p w hcomm hE_inv)
+noncomputable def iP : P ⟶ P := Cofork.IsColimit.desc hcoeq (invMor L ≫ p) (cond_inv L ι p w hcomm hE_inv)
 
-theorem projection_quotientInv : p ≫ iP L ι p w hcoeq hcomm hE_inv = iJ L ≫ p := by
-  have h := Cofork.IsColimit.π_desc' hcoeq (iJ L ≫ p) (cond_inv L ι p w hcomm hE_inv)
+theorem projection_quotientInv : p ≫ iP L ι p w hcoeq hcomm hE_inv = invMor L ≫ p := by
+  have h := Cofork.IsColimit.π_desc' hcoeq (invMor L ≫ p) (cond_inv L ι p w hcomm hE_inv)
   rwa [Cofork.π_ofπ] at h
 
-noncomputable def eP : Spec (CommRingCat.of R) ⟶ P := eJ L ≫ p
+noncomputable def eP : Spec (CommRingCat.of R) ⟶ P := oneMor L ≫ p
 
-theorem quotientOne_over : eP L p ≫ g L ι p w hcoeq = 𝟙 _ := by rw [eP, Category.assoc, p_base, oneMorphism_over]
+open FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_relativeGroupLaw_image_of_homomorphism_of_flat.GoodReductionJacobian.RelativeGroupLaw.FlatImage (oneMor_over)
+theorem quotientOne_over : eP L p ≫ g L ι p w hcoeq = 𝟙 _ := by rw [eP, Category.assoc, p_base, oneMor_over]
 
 theorem epi_p : Epi p := Flat.epi_of_flat_of_surjective p
 
+open FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_relativeGroupLaw_image_of_homomorphism_of_flat.GoodReductionJacobian.RelativeGroupLaw.FlatImage (invMor_over)
 theorem quotientInv_over : iP L ι p w hcoeq hcomm hE_inv ≫ g L ι p w hcoeq = g L ι p w hcoeq := by
   have := epi_p p
-  rw [← cancel_epi p, ← Category.assoc, projection_quotientInv, Category.assoc, p_base, invMorphism_over]
+  rw [← cancel_epi p, ← Category.assoc, projection_quotientInv, Category.assoc, p_base, invMor_over]
 
 include hR in
 theorem epi_productProjection : Epi (oneP L ι p w hcoeq ≫ twoP L ι p w hcoeq) := by
@@ -1186,6 +978,7 @@ theorem mul_one_id : pullback.lift (𝟙 P) (g L ι p w hcoeq ≫ eP L p) (struc
   rw [h1, lift_p_mP L ι p w hR hcoeq hcomm f ⟨𝟙 J, Category.id_comp f⟩ (L.one f), L.mul_one]
   exact Category.id_comp _
 
+open FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_relativeGroupLaw_image_of_homomorphism_of_flat.GoodReductionJacobian.RelativeGroupLaw.FlatImage (invMor)
 theorem inv_mul_id : pullback.lift (iP L ι p w hcoeq hcomm hE_inv) (𝟙 P) (quotientInv_over_id L ι p w hcoeq hcomm hE_inv) ≫ mP L ι p w hR hcoeq hcomm =
     g L ι p w hcoeq ≫ eP L p := by
   have := epi_p p
@@ -1194,7 +987,7 @@ theorem inv_mul_id : pullback.lift (iP L ι p w hcoeq hcomm hE_inv) (𝟙 P) (qu
       pullback.lift ((L.inv f ⟨𝟙 J, Category.id_comp f⟩).1 ≫ p) ((⟨𝟙 J, Category.id_comp f⟩ : SchemeHomOver f f).1 ≫ p)
         ((over_p L ι p w hcoeq _).trans (over_p L ι p w hcoeq _).symm) := by
     apply pullback.hom_ext
-    · rw [Category.assoc, pullback.lift_fst, pullback.lift_fst, projection_quotientInv, iJ]
+    · rw [Category.assoc, pullback.lift_fst, pullback.lift_fst, projection_quotientInv, invMor]
     · rw [Category.assoc, pullback.lift_snd, pullback.lift_snd]
       exact (Category.comp_id p).trans (Category.id_comp p).symm
   rw [h1, lift_p_mP L ι p w hR hcoeq hcomm f (L.inv f ⟨𝟙 J, Category.id_comp f⟩) ⟨𝟙 J, Category.id_comp f⟩, L.inv_mul_cancel, eP,
@@ -1264,13 +1057,7 @@ theorem productProjection_fst_assoc : oneP L ι p w hcoeq ≫ twoP L ι p w hcoe
 theorem productProjection_snd_assoc : oneP L ι p w hcoeq ≫ twoP L ι p w hcoeq ≫ pullback.snd _ _ = pullback.snd f f ≫ p := by
   rw [← Category.assoc]; exact productProjection_snd L ι p w hcoeq
 
-noncomputable abbrev t3 : pullback (pullback.fst f f ≫ f) f ⟶ Spec (CommRingCat.of R) := pullback.fst _ _ ≫ pullback.fst f f ≫ f
-
-noncomputable abbrev X3 : SchemeHomOver (t3 (f := f)) f := ⟨pullback.fst _ _ ≫ pullback.fst f f, rfl⟩
-noncomputable abbrev Y3 : SchemeHomOver (t3 (f := f)) f :=
-  ⟨pullback.fst _ _ ≫ pullback.snd f f, by rw [Category.assoc]; exact (congrArg (fun k => pullback.fst _ _ ≫ k) pullback.condition).symm⟩
-noncomputable abbrev Z3 : SchemeHomOver (t3 (f := f)) f := ⟨pullback.snd _ _, pullback.condition.symm⟩
-
+open FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_relativeGroupLaw_quotient_of_isPullback_action_of_surjective.GoodReductionJacobian.RelativeGroupLaw.LawDescN (X3 Y3 Z3 t3)
 include hcomm in
 theorem q3_α3 : q3 L ι p w hcoeq ≫ α3 L ι p w hR hcoeq hcomm = (L.mul t3 (L.mul t3 X3 Y3) Z3).1 ≫ p := by
   have hin : q3 L ι p w hcoeq ≫ pullback.lift (pullback.fst _ _ ≫ mP L ι p w hR hcoeq hcomm) (pullback.snd _ _)
@@ -1414,6 +1201,8 @@ theorem comm {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (u v : SchemeH
   · show pullback.lift u.1 v.1 _ ≫ pullback.snd _ _ = (pullback.lift v.1 u.1 _ ≫ pullback.lift _ _ _) ≫ pullback.snd _ _
     rw [pullback.lift_snd, Category.assoc, pullback.lift_snd, pullback.lift_fst]
 
+open FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_relativeGroupLaw_image_of_homomorphism_of_flat.GoodReductionJacobian.RelativeGroupLaw.FlatImage (oneMor)
+open FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_finiteLocallyFree_equivalenceRelation_action.GoodReductionJacobian.RelativeGroupLaw (ActionGroupoid.comp_action')
 include w in
 
 theorem ker {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (x : SchemeHomOver t f) :
@@ -1424,7 +1213,7 @@ theorem ker {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (x : SchemeHomO
     have h' : x.1 ≫ p = (L.one t).1 ≫ p := by
       have := congrArg Subtype.val h
       rw [lawP_one_coe, eP] at this
-      have e2 : (t ≫ eJ L) ≫ p = (L.one t).1 ≫ p := by rw [comp_oneMorphism]
+      have e2 : (t ≫ oneMor L) ≫ p = (L.one t).1 ≫ p := by rw [comp_oneMorphism]
       exact (this.trans (Category.assoc _ _ _).symm).trans e2
 
     let φ := hR.lift (L.one t).1 x.1 h'.symm
@@ -1458,7 +1247,7 @@ p2m_reactivate "FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_rel
 p2m_reactivate "FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_relativeGroupLaw_quotient_of_isColimit.GoodReductionJacobian FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_relativeGroupLaw_quotient_of_isColimit.GoodReductionJacobian.RelativeGroupLaw FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_relativeGroupLaw_quotient_of_isColimit.GoodReductionJacobian.RelativeGroupLaw.ActionGroupoid"
 
 open GoodReductionJacobian.RelativeGroupLaw.LawDescends in
-theorem solution
+theorem _root_.GoodReductionJacobian.RelativeGroupLaw.exists_relativeGroupLaw_quotient_of_isColimit
     {R : Type u} [CommRing R]
     {J : Scheme.{u}} {f : J ⟶ Spec (CommRingCat.of R)} (L : RelativeGroupLaw R f)
     {E : Scheme.{u}} (ι : E ⟶ J) [IsClosedImmersion ι]
@@ -1490,42 +1279,6 @@ theorem solution
     fun t x => ker L ι p w hR hcoeq hcomm hE_inv t x⟩
 end S_GoodReductionJacobian_RelativeGroupLaw_exists_relativeGroupLaw_quotient_of_isColimit
 end FermatProofs
-end
-section
-
-set_option autoImplicit false
-
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
-
-universe u
-
-theorem GoodReductionJacobian.RelativeGroupLaw.exists_relativeGroupLaw_quotient_of_isColimit
-    {R : Type u} [CommRing R]
-    {J : Scheme.{u}} {f : J ⟶ Spec (CommRingCat.of R)} (L : RelativeGroupLaw R f)
-    {E : Scheme.{u}} (ι : E ⟶ J) [IsClosedImmersion ι]
-    [IsFinite (ι ≫ f)] [Flat (ι ≫ f)] [LocallyOfFinitePresentation (ι ≫ f)]
-    (hE_one : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)),
-      ∃ e : T ⟶ E, e ≫ ι = (L.one t).1)
-    (hE_mul : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (x y : SchemeHomOver t f),
-      (∃ e₁ : T ⟶ E, e₁ ≫ ι = x.1) → (∃ e₂ : T ⟶ E, e₂ ≫ ι = y.1) →
-        ∃ e : T ⟶ E, e ≫ ι = (L.mul t x y).1)
-    (hE_inv : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (x : SchemeHomOver t f),
-      (∃ e₁ : T ⟶ E, e₁ ≫ ι = x.1) → ∃ e : T ⟶ E, e ≫ ι = (L.inv t x).1)
-    (hcomm : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (x y : SchemeHomOver t f),
-      L.mul t x y = L.mul t y x)
-    {P : Scheme.{u}} (p : J ⟶ P) (w : pullback.snd (ι ≫ f) f ≫ p = L.action ι ≫ p)
-    [IsFinite p] [Flat p] [LocallyOfFinitePresentation p] [Surjective p]
-    (hR : IsPullback (pullback.snd (ι ≫ f) f) (L.action ι) p p)
-    (hcoeq : IsColimit (Cofork.ofπ p w)) :
-    ∃ (g : P ⟶ Spec (CommRingCat.of R)) (hg : p ≫ g = f) (LP : RelativeGroupLaw R g),
-      (∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (x y : SchemeHomOver t f),
-        (⟨(L.mul t x y).1 ≫ p, by rw [Category.assoc, hg, (L.mul t x y).2]⟩ : SchemeHomOver t g) =
-          LP.mul t ⟨x.1 ≫ p, by rw [Category.assoc, hg, x.2]⟩ ⟨y.1 ≫ p, by rw [Category.assoc, hg, y.2]⟩) ∧
-      (∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (x y : SchemeHomOver t g),
-        LP.mul t x y = LP.mul t y x) ∧
-      (∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (x : SchemeHomOver t f),
-        (⟨x.1 ≫ p, by rw [Category.assoc, hg, x.2]⟩ : SchemeHomOver t g) = LP.one t ↔
-          ∃ e : T ⟶ E, e ≫ ι = x.1) := by p2m_exact_reverting @_root_.FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_relativeGroupLaw_quotient_of_isColimit.solution
 end
 section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_abelianSchemePropertyBundle_quotient
@@ -1662,18 +1415,12 @@ p2m_open "AlgebraicGeometry"
 
 open CategoryTheory CategoryTheory.Limits
 
-p2m_open_scoped "AlgebraicGeometry.GeometricallyReduced" in
-
-theorem GeometricallyReduced.of_smooth {X S : Scheme.{u}} (f : X ⟶ S) [Smooth f] : GeometricallyReduced f := by
-  refine ⟨fun K _ y Z fst snd hsq => ?_⟩
-  have : Smooth snd := MorphismProperty.of_isPullback (P := @Smooth) hsq ‹Smooth f›
-  exact isReduced_of_smooth_of_field snd
-
+open FermatProofs.S_AlgebraicGeometry_Smooth_isReduced_of_isReduced_of_isLocallyNoetherian.SmoothGeometricallyReduced (geometricallyReduced_of_smooth)
 p2m_open_scoped "AlgebraicGeometry.GeometricallyReduced" in
 
 theorem GeometricallyReduced.of_comp_smooth_of_flat_of_surjective {J P S : Scheme.{u}} (p : J ⟶ P) (g : P ⟶ S)
     [Flat p] [Surjective p] [Smooth (p ≫ g)] : GeometricallyReduced g :=
-  haveI := GeometricallyReduced.of_smooth (p ≫ g)
+  haveI := geometricallyReduced_of_smooth (p ≫ g)
   GeometricallyReduced.of_comp_of_flat_of_surjective p g
 
 section Separated
@@ -1811,7 +1558,7 @@ end GoodReductionJacobian.RelativeGroupLaw.QuotFin
 
 open _root_.GoodReductionJacobian.RelativeGroupLaw _root_.FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_abelianSchemePropertyBundle_quotient.GoodReductionJacobian.RelativeGroupLaw in
 
-theorem solution
+theorem _root_.GoodReductionJacobian.RelativeGroupLaw.abelianSchemePropertyBundle_quotient
     {R : Type u} [CommRing R] [IsNoetherianRing R]
     {J : Scheme.{u}} {f : J ⟶ Spec (CommRingCat.of R)} (L : RelativeGroupLaw R f)
     {E : Scheme.{u}} (ι : E ⟶ J) [IsClosedImmersion ι]
@@ -1878,37 +1625,6 @@ end S_GoodReductionJacobian_RelativeGroupLaw_abelianSchemePropertyBundle_quotien
 end FermatProofs
 end
 section
-attribute [-simp] GoodReductionJacobian.RelativeGroupLaw.fibre_inv GoodReductionJacobian.RelativeGroupLaw.fibrePointToBase_coe GoodReductionJacobian.RelativeGroupLaw.fibrePointOfBase_toBase GoodReductionJacobian.RelativeGroupLaw.fibre_mul GoodReductionJacobian.RelativeGroupLaw.fibrePointToBase_ofBase GoodReductionJacobian.RelativeGroupLaw.fibre_one GoodReductionJacobian.RelativeGroupLaw.fibrePointOfBase_coe GoodReductionJacobian.RelativeGroupLaw.nsmul_zero GoodReductionJacobian.RelativeGroupLaw.mem_torsionSubset GoodReductionJacobian.RelativeGroupLaw.nsmul_succ GoodReductionJacobian.relativeGroupLawOfGrpObj_inv GoodReductionJacobian.relativeGroupLawOfGrpObj_mul GoodReductionJacobian.overHomEquivSchemeHomOver_apply_coe GoodReductionJacobian.relativeGroupLawOfGrpObj_one GoodReductionJacobian.overHomEquivSchemeHomOver_symm_apply_left
-
-set_option autoImplicit false
-
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
-
-universe u
-
-theorem GoodReductionJacobian.RelativeGroupLaw.abelianSchemePropertyBundle_quotient
-    {R : Type u} [CommRing R] [IsNoetherianRing R]
-    {J : Scheme.{u}} {f : J ⟶ Spec (CommRingCat.of R)} (L : RelativeGroupLaw R f)
-    {E : Scheme.{u}} (ι : E ⟶ J) [IsClosedImmersion ι]
-    [IsFinite (ι ≫ f)] [Flat (ι ≫ f)] [LocallyOfFinitePresentation (ι ≫ f)]
-    (hE_one : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)),
-      ∃ e : T ⟶ E, e ≫ ι = (L.one t).1)
-    (hE_mul : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (x y : SchemeHomOver t f),
-      (∃ e₁ : T ⟶ E, e₁ ≫ ι = x.1) → (∃ e₂ : T ⟶ E, e₂ ≫ ι = y.1) →
-        ∃ e : T ⟶ E, e ≫ ι = (L.mul t x y).1)
-    (hE_inv : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (x : SchemeHomOver t f),
-      (∃ e₁ : T ⟶ E, e₁ ≫ ι = x.1) → ∃ e : T ⟶ E, e ≫ ι = (L.inv t x).1)
-    (hJ : AbelianSchemePropertyBundle R f)
-    {P : Scheme.{u}} (p : J ⟶ P) (w : pullback.snd (ι ≫ f) f ≫ p = L.action ι ≫ p)
-    [IsFinite p] [Flat p] [LocallyOfFinitePresentation p] [Surjective p]
-    (hR : IsPullback (pullback.snd (ι ≫ f) f) (L.action ι) p p)
-    (g : P ⟶ Spec (CommRingCat.of R)) (hg : p ≫ g = f) (LP : RelativeGroupLaw R g)
-    (hp : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (x y : SchemeHomOver t f),
-        (⟨(L.mul t x y).1 ≫ p, by rw [Category.assoc, hg, (L.mul t x y).2]⟩ : SchemeHomOver t g) =
-          LP.mul t ⟨x.1 ≫ p, by rw [Category.assoc, hg, x.2]⟩ ⟨y.1 ≫ p, by rw [Category.assoc, hg, y.2]⟩) :
-    AbelianSchemePropertyBundle R g := by p2m_exact_reverting @_root_.FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_abelianSchemePropertyBundle_quotient.solution
-end
-section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_quotient_abelianSchemePropertyBundle_of_finiteFlat_subgroup
 attribute [-simp] GoodReductionJacobian.RelativeGroupLaw.fibre_inv GoodReductionJacobian.RelativeGroupLaw.fibrePointToBase_coe GoodReductionJacobian.RelativeGroupLaw.fibrePointOfBase_toBase GoodReductionJacobian.RelativeGroupLaw.fibre_mul GoodReductionJacobian.RelativeGroupLaw.fibrePointToBase_ofBase GoodReductionJacobian.RelativeGroupLaw.fibre_one GoodReductionJacobian.RelativeGroupLaw.fibrePointOfBase_coe GoodReductionJacobian.relativeGroupLawOfGrpObj_inv GoodReductionJacobian.relativeGroupLawOfGrpObj_mul GoodReductionJacobian.overHomEquivSchemeHomOver_apply_coe GoodReductionJacobian.relativeGroupLawOfGrpObj_one GoodReductionJacobian.overHomEquivSchemeHomOver_symm_apply_left
 
@@ -1920,7 +1636,7 @@ universe u
 
 set_option maxHeartbeats 3200000 in
 
-theorem solution
+theorem _root_.GoodReductionJacobian.RelativeGroupLaw.exists_quotient_abelianSchemePropertyBundle_of_finiteFlat_subgroup
     {R : Type u} [CommRing R] [IsNoetherianRing R]
     {J : Scheme.{u}} {f : J ⟶ Spec (CommRingCat.of R)} (L : RelativeGroupLaw R f)
     (hJ : AbelianSchemePropertyBundle R f)
@@ -1968,45 +1684,4 @@ theorem solution
   exact ⟨P, g, LP, p, hg, w, hB, hPcomm, hfin, hflat, hlfp, hsurj, hp, hker, hR, ⟨hcoeq⟩⟩
 end S_GoodReductionJacobian_RelativeGroupLaw_exists_quotient_abelianSchemePropertyBundle_of_finiteFlat_subgroup
 end FermatProofs
-end
-section
-attribute [-simp] GoodReductionJacobian.RelativeGroupLaw.fibre_inv GoodReductionJacobian.RelativeGroupLaw.fibrePointToBase_coe GoodReductionJacobian.RelativeGroupLaw.fibrePointOfBase_toBase GoodReductionJacobian.RelativeGroupLaw.fibre_mul GoodReductionJacobian.RelativeGroupLaw.fibrePointToBase_ofBase GoodReductionJacobian.RelativeGroupLaw.fibre_one GoodReductionJacobian.RelativeGroupLaw.fibrePointOfBase_coe GoodReductionJacobian.relativeGroupLawOfGrpObj_inv GoodReductionJacobian.relativeGroupLawOfGrpObj_mul GoodReductionJacobian.overHomEquivSchemeHomOver_apply_coe GoodReductionJacobian.relativeGroupLawOfGrpObj_one GoodReductionJacobian.overHomEquivSchemeHomOver_symm_apply_left
-
-set_option autoImplicit false
-
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
-
-universe u
-set_option maxHeartbeats 800000 in
-
-theorem GoodReductionJacobian.RelativeGroupLaw.exists_quotient_abelianSchemePropertyBundle_of_finiteFlat_subgroup
-    {R : Type u} [CommRing R] [IsNoetherianRing R]
-    {J : Scheme.{u}} {f : J ⟶ Spec (CommRingCat.of R)} (L : RelativeGroupLaw R f)
-    (hJ : AbelianSchemePropertyBundle R f)
-    (hcomm : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (x y : SchemeHomOver t f),
-      L.mul t x y = L.mul t y x)
-    (hAF : ∀ S : Finset J, ∃ U : J.Opens, IsAffineOpen U ∧ ∀ x ∈ S, x ∈ U)
-    {E : Scheme.{u}} (ι : E ⟶ J) [IsClosedImmersion ι]
-    [IsFinite (ι ≫ f)] [Flat (ι ≫ f)] [LocallyOfFinitePresentation (ι ≫ f)]
-    (hE_one : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)),
-      ∃ e : T ⟶ E, e ≫ ι = (L.one t).1)
-    (hE_mul : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (x y : SchemeHomOver t f),
-      (∃ e₁ : T ⟶ E, e₁ ≫ ι = x.1) → (∃ e₂ : T ⟶ E, e₂ ≫ ι = y.1) →
-        ∃ e : T ⟶ E, e ≫ ι = (L.mul t x y).1)
-    (hE_inv : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (x : SchemeHomOver t f),
-      (∃ e₁ : T ⟶ E, e₁ ≫ ι = x.1) → ∃ e : T ⟶ E, e ≫ ι = (L.inv t x).1) :
-    ∃ (P : Scheme.{u}) (g : P ⟶ Spec (CommRingCat.of R)) (LP : RelativeGroupLaw R g)
-      (p : J ⟶ P) (hg : p ≫ g = f) (w : pullback.snd (ι ≫ f) f ≫ p = L.action ι ≫ p),
-      AbelianSchemePropertyBundle R g ∧
-      (∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (x y : SchemeHomOver t g),
-        LP.mul t x y = LP.mul t y x) ∧
-      IsFinite p ∧ Flat p ∧ LocallyOfFinitePresentation p ∧ Surjective p ∧
-      (∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (x y : SchemeHomOver t f),
-        (⟨(L.mul t x y).1 ≫ p, by rw [Category.assoc, hg, (L.mul t x y).2]⟩ : SchemeHomOver t g) =
-          LP.mul t ⟨x.1 ≫ p, by rw [Category.assoc, hg, x.2]⟩ ⟨y.1 ≫ p, by rw [Category.assoc, hg, y.2]⟩) ∧
-      (∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (x : SchemeHomOver t f),
-        (⟨x.1 ≫ p, by rw [Category.assoc, hg, x.2]⟩ : SchemeHomOver t g) = LP.one t ↔
-          ∃ e : T ⟶ E, e ≫ ι = x.1) ∧
-      IsPullback (pullback.snd (ι ≫ f) f) (L.action ι) p p ∧
-      Nonempty (IsColimit (Cofork.ofπ p w)) := by p2m_exact_reverting @_root_.FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_quotient_abelianSchemePropertyBundle_of_finiteFlat_subgroup.solution
 end

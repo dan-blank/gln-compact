@@ -1,6 +1,9 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.FormalGroupAlongSection
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.NeronModels.JacobianFormalGroupKernelOfReduction
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.FramedPolarised.QuasiProjectiveRepresentability
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PolarisedDescent.IsoOverProductRing
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.RigidifiedLineBundles.PicardNoetherianModel
 section
 namespace FermatProofs.S_MvFormalGroup_nilEval_eq_adicEval_of_pow_succ_eq_bot
 
@@ -53,7 +56,7 @@ theorem prod_pow_eq_zero_of_not_le {C : Type*} [CommRing C] {σ : Type*} [Finite
 end MvFormalGroup.NilEvalBridge
 
 open MvFormalGroup.NilEvalBridge in
-theorem solution
+theorem _root_.MvFormalGroup.nilEval_eq_adicEval_of_pow_succ_eq_bot
     {B : Type} [CommRing B] {σ : Type} [Fintype σ] [DecidableEq σ]
     {B' : Type} [CommRing B'] [Algebra B B'] (J : Ideal B') (n : ℕ) (hJ : J ^ (n + 1) = ⊥)
     (φ : MvPowerSeries σ B) (s : σ → B') (hs : ∀ i, s i ∈ J) :
@@ -107,16 +110,6 @@ theorem solution
     rw [hd, map_zero, zero_mul]
 end S_MvFormalGroup_nilEval_eq_adicEval_of_pow_succ_eq_bot
 end FermatProofs
-end
-section
-
-set_option autoImplicit false
-
-theorem MvFormalGroup.nilEval_eq_adicEval_of_pow_succ_eq_bot
-    {B : Type} [CommRing B] {σ : Type} [Fintype σ] [DecidableEq σ]
-    {B' : Type} [CommRing B'] [Algebra B B'] (J : Ideal B') (n : ℕ) (hJ : J ^ (n + 1) = ⊥)
-    (φ : MvPowerSeries σ B) (s : σ → B') (hs : ∀ i, s i ∈ J) :
-    MvFormalGroup.nilEval n φ s = MvFormalGroup.adicEval J s φ := by p2m_exact_reverting @_root_.FermatProofs.S_MvFormalGroup_nilEval_eq_adicEval_of_pow_succ_eq_bot.solution
 end
 section
 namespace FermatProofs.S_MvFormalGroup_iterate_nilMul_sub_natCast_mul_mem_pow
@@ -303,7 +296,7 @@ theorem iterate_mem_and_sub_mem (F : MvFormalGroup g B) (J : Ideal B') (ν : ℕ
 end MvFormalGroup.KatzFG
 
 open MvFormalGroup.KatzFG in
-theorem solution
+theorem _root_.MvFormalGroup.iterate_nilMul_sub_natCast_mul_mem_pow
     {B : Type} [CommRing B] {g : ℕ} (F : MvFormalGroup g B)
     {B' : Type} [CommRing B'] [Algebra B B'] (J : Ideal B') (ν : ℕ) (hJ : J ^ (ν + 1) = ⊥)
     (k : ℕ) (hk : 1 ≤ k) (s : Fin g → B') (hs : ∀ i, s i ∈ J ^ k) (m : ℕ) (i : Fin g) :
@@ -311,18 +304,6 @@ theorem solution
   exact (iterate_mem_and_sub_mem F J ν hJ k hk s hs m).2 i
 end S_MvFormalGroup_iterate_nilMul_sub_natCast_mul_mem_pow
 end FermatProofs
-end
-section
-
-set_option autoImplicit false
-
-open MvFormalGroup
-
-theorem MvFormalGroup.iterate_nilMul_sub_natCast_mul_mem_pow
-    {B : Type} [CommRing B] {g : ℕ} (F : MvFormalGroup g B)
-    {B' : Type} [CommRing B'] [Algebra B B'] (J : Ideal B') (ν : ℕ) (hJ : J ^ (ν + 1) = ⊥)
-    (k : ℕ) (hk : 1 ≤ k) (s : Fin g → B') (hs : ∀ i, s i ∈ J ^ k) (m : ℕ) (i : Fin g) :
-    ((fun t : Fin g → B' => F.nilMul ν t s)^[m] 0) i - (m : B') * s i ∈ J ^ (k + 1) := by p2m_exact_reverting @_root_.FermatProofs.S_MvFormalGroup_iterate_nilMul_sub_natCast_mul_mem_pow.solution
 end
 section
 namespace FermatProofs.S_MvFormalGroup_nilEval_subst_of_mem
@@ -394,7 +375,7 @@ theorem nilEval_eq_eval₂ {σ : Type} [Fintype σ] [DecidableEq σ] {B B' : Typ
 
 end N2Aux
 
-theorem solution
+theorem _root_.MvFormalGroup.nilEval_subst_of_mem
     {σ τ : Type} [Fintype σ] [DecidableEq σ] [Fintype τ] [DecidableEq τ]
     {B B' : Type} [CommRing B] [CommRing B'] [Algebra B B']
     (J : Ideal B') (n : ℕ) (hJ : J ^ (n + 1) = ⊥) (s : τ → B') (hs : ∀ i, s i ∈ J)
@@ -435,21 +416,6 @@ end S_MvFormalGroup_nilEval_subst_of_mem
 end FermatProofs
 end
 section
-
-set_option autoImplicit false
-
-open MvPowerSeries
-
-theorem MvFormalGroup.nilEval_subst_of_mem
-    {σ τ : Type} [Fintype σ] [DecidableEq σ] [Fintype τ] [DecidableEq τ]
-    {B B' : Type} [CommRing B] [CommRing B'] [Algebra B B']
-    (J : Ideal B') (n : ℕ) (hJ : J ^ (n + 1) = ⊥) (s : τ → B') (hs : ∀ i, s i ∈ J)
-    (φ : σ → MvPowerSeries τ B) (hφ : ∀ j, MvPowerSeries.constantCoeff (φ j) = 0) (ψ : MvPowerSeries σ B) :
-    (∀ j, MvFormalGroup.nilEval n (φ j) s ∈ J) ∧
-    MvFormalGroup.nilEval n (MvPowerSeries.subst φ ψ) s =
-      MvFormalGroup.nilEval n ψ (fun j => MvFormalGroup.nilEval n (φ j) s) := by p2m_exact_reverting @_root_.FermatProofs.S_MvFormalGroup_nilEval_subst_of_mem.solution
-end
-section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_nsmul_pow_eq_one_of_isInfinitesimal
 
 set_option autoImplicit false
@@ -475,16 +441,12 @@ theorem nsmul_mul (G : RelativeGroupLaw R f) {T : Scheme.{0}} (t : T ⟶ Spec (C
   | succ k ih => rw [Nat.mul_succ, nsmul_add, ih, G.nsmul_succ]
 
 theorem eq_one_of_mul_self (G : RelativeGroupLaw R f) {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of R))
-    (a : SchemeHomOver t f) (h : G.mul t a a = a) : a = G.one t := by
-  calc a = G.mul t (G.one t) a := (G.one_mul t a).symm
-    _ = G.mul t (G.mul t (G.inv t a) a) a := by rw [G.inv_mul_cancel]
-    _ = G.mul t (G.inv t a) (G.mul t a a) := by rw [G.mul_assoc]
-    _ = G.mul t (G.inv t a) a := by rw [h]
-    _ = G.one t := G.inv_mul_cancel t a
+    (a : SchemeHomOver t f) (h : G.mul t a a = a) : a = G.one t :=
+  _root_.FermatProofs.S_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_exists_rigidified_cube_pullback_of_isPullback.CubeRigBC.eq_one_of_mul_self G t a h
 
 end KatzInfinitesimalNsmulVanishing
 
-theorem solution
+theorem _root_.GoodReductionJacobian.RelativeGroupLaw.nsmul_pow_eq_one_of_isInfinitesimal
     {B : Type} [CommRing B] {A : Scheme.{0}} {f : A ⟶ Spec (CommRingCat.of B)} (L : RelativeGroupLaw B f)
     {g : ℕ} (F : MvFormalGroup g B) (θ : RelativeGroupLaw.FormalCoordinates f g) (hθ : L.IsFormalCoordinates F θ)
     {B' : Type} [CommRing B'] [Algebra B B'] (N : ℕ) (hN : (N : B') = 0)
@@ -561,20 +523,6 @@ end S_GoodReductionJacobian_RelativeGroupLaw_nsmul_pow_eq_one_of_isInfinitesimal
 end FermatProofs
 end
 section
-
-set_option autoImplicit false
-
-open CategoryTheory AlgebraicGeometry NeronModelInfra GoodReductionJacobian
-
-theorem GoodReductionJacobian.RelativeGroupLaw.nsmul_pow_eq_one_of_isInfinitesimal
-    {B : Type} [CommRing B] {A : Scheme.{0}} {f : A ⟶ Spec (CommRingCat.of B)} (L : RelativeGroupLaw B f)
-    {g : ℕ} (F : MvFormalGroup g B) (θ : RelativeGroupLaw.FormalCoordinates f g) (hθ : L.IsFormalCoordinates F θ)
-    {B' : Type} [CommRing B'] [Algebra B B'] (N : ℕ) (hN : (N : B') = 0)
-    (J : Ideal B') (μ : ℕ) (hJ : J ^ (μ + 1) = ⊥)
-    (P : SchemeHomOver (Scheme.specOver (𝒪 := B) B') f) (hP : L.IsInfinitesimal J P) :
-    L.nsmul (Scheme.specOver (𝒪 := B) B') (N ^ μ) P = L.one (Scheme.specOver (𝒪 := B) B') := by p2m_exact_reverting @_root_.FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_nsmul_pow_eq_one_of_isInfinitesimal.solution
-end
-section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_nsmul_pow_eq_one_of_isInfinitesimal_of_smooth
 
 set_option autoImplicit false
@@ -602,22 +550,6 @@ variable {S : Type} [CommRing S] {A : Scheme.{0}} {f : A ⟶ Spec (CommRingCat.o
 theorem one_val_congr {T : Scheme.{0}} {t t' : T ⟶ Spec (CommRingCat.of S)} (h : t = t') :
     (L.one t).1 = (L.one t').1 := by
   subst h; rfl
-
-theorem mul_val_congr {T : Scheme.{0}} {t t' : T ⟶ Spec (CommRingCat.of S)} (h : t = t')
-    (P Q : SchemeHomOver t f) (P' Q' : SchemeHomOver t' f) (hP : P.1 = P'.1) (hQ : Q.1 = Q'.1) :
-    (L.mul t P Q).1 = (L.mul t' P' Q').1 := by
-  subst h
-  obtain rfl : P = P' := Subtype.ext hP
-  obtain rfl : Q = Q' := Subtype.ext hQ
-  rfl
-
-theorem eq_one_of_mul_self {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S)) (x : SchemeHomOver t f)
-    (hx : L.mul t x x = x) : x = L.one t := by
-  calc x = L.mul t (L.one t) x := (L.one_mul t x).symm
-    _ = L.mul t (L.mul t (L.inv t x) x) x := by rw [L.inv_mul_cancel]
-    _ = L.mul t (L.inv t x) (L.mul t x x) := by rw [L.mul_assoc]
-    _ = L.mul t (L.inv t x) x := by rw [hx]
-    _ = L.one t := L.inv_mul_cancel t x
 
 theorem isInfinitesimal_iff_val {C : Type} [CommRing C] [Algebra S C] (J : Ideal C)
     (P : SchemeHomOver (Scheme.specOver (𝒪 := S) C) f) :
@@ -741,6 +673,7 @@ def IsMulCompatible : Prop :=
 
 variable {L L'}
 
+open FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_nsmul_pow_eq_one_of_isInfinitesimal.KatzInfinitesimalNsmulVanishing (eq_one_of_mul_self)
 theorem one_val_comp (hmul : IsMulCompatible φ g hg L L') {T : Scheme.{0}} (t' : T ⟶ Spec (CommRingCat.of R')) :
     (L'.one t').1 ≫ g = (L.one (t' ≫ Spec.map (CommRingCat.ofHom φ))).1 := by
   have h := hmul t' (L'.one t') (L'.one t')
@@ -831,6 +764,7 @@ theorem eta_val_comp (H : IsKernelOfReductionData φ L F θ) {C : Type} [CommRin
   exact @apply_val_eq_of_val_eq R R' _ _ φ A f L n F θ H C _ _ _ J
     (isAdicComplete_of_isNilpotent _ (isNilpotent_span_range s h)) _ (isNilpotent_span_range s h) hJ _ _ rfl
 
+open FermatProofs.S_AlgebraicGeometry_PolarisedAbelianScheme_iso_of_forall_iso_of_isPullback_evalRingHom.PolarisedDescentProductIso (mul_val_congr')
 theorem isFormalCoordinates_eta (H : IsKernelOfReductionData φ L F θ) (hmul : IsMulCompatible φ g hg L L') :
     L'.IsFormalCoordinates F (eta φ g hg L' θ) := by
   refine ⟨?_, ?_⟩
@@ -891,7 +825,7 @@ theorem isFormalCoordinates_eta (H : IsKernelOfReductionData φ L F θ) (hmul : 
         exact MvFormalGroup.nilEval_eq_adicEval_of_pow_succ_eq_bot J k hJ _ _
           (by rintro (j | j); exacts [hs j, ht j])
       rw [hpt, hadd]
-      apply mul_val_congr
+      apply mul_val_congr'
       · exact (specOver_comp φ C).symm
       · exact (eta_val_comp φ H J hJn s hs).symm
       · exact (eta_val_comp φ H J hJn t ht).symm
@@ -908,6 +842,7 @@ variable {A A' : Scheme.{0}} {f : A ⟶ Spec (CommRingCat.of R)} {f' : A' ⟶ Sp
   (g : A' ⟶ A) (hg : IsPullback g f' f (Spec.map (CommRingCat.ofHom φ)))
   {L : RelativeGroupLaw R f} {L' : RelativeGroupLaw R' f'}
 
+open FermatProofs.S_AlgebraicGeometry_PolarisedAbelianScheme_iso_of_forall_iso_of_isPullback_evalRingHom.PolarisedDescentProductIso (mul_val_congr')
 theorem nsmul_val_comp (hmul : FormalGroupAlongUnit.IsMulCompatible φ g hg L L') {T : Scheme.{0}}
     (t' : T ⟶ Spec (CommRingCat.of R')) (k : ℕ) (P : SchemeHomOver t' f') :
     (L'.nsmul t' k P).1 ≫ g =
@@ -919,16 +854,7 @@ theorem nsmul_val_comp (hmul : FormalGroupAlongUnit.IsMulCompatible φ g hg L L'
       exact FormalGroupAlongUnit.one_val_comp φ g hg hmul t'
   | succ k ih =>
       rw [L'.nsmul_succ, L.nsmul_succ, hmul t' _ _]
-      exact FormalGroupAlongUnit.mul_val_congr L rfl _ _ _ _ ih rfl
-
-omit φ g hg in
-theorem nsmul_val_congr {S : Type} [CommRing S] {X : Scheme.{0}} {h : X ⟶ Spec (CommRingCat.of S)}
-    (G : RelativeGroupLaw S h) {T : Scheme.{0}} {t t' : T ⟶ Spec (CommRingCat.of S)} (e : t = t') (k : ℕ)
-    (P : SchemeHomOver t h) (P' : SchemeHomOver t' h) (hP : P.1 = P'.1) :
-    (G.nsmul t k P).1 = (G.nsmul t' k P').1 := by
-  subst e
-  obtain rfl : P = P' := Subtype.ext hP
-  rfl
+      exact mul_val_congr' L rfl _ _ _ _ ih rfl
 
 end NsmulCompatibility
 p2m_reactivate "FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_nsmul_pow_eq_one_of_isInfinitesimal_of_smooth.FormalGroupAlongUnit"
@@ -937,6 +863,7 @@ section Piece
 
 variable {B : Type} [CommRing B] {A : Scheme.{0}} {f : A ⟶ Spec (CommRingCat.of B)} (L : RelativeGroupLaw B f)
 
+open FermatProofs.S_AlgebraicGeometry_FramedPolarisedAbelianScheme_exists_isImmersion_proj_represents_embedded_of_isNoetherianRing.HNSol.HilbertEmbeddingData (nsmul_coe_congr)
 theorem piece (hc : L.IsCommutative)
     (Bᵢ : Type) [CommRing Bᵢ] [Algebra B Bᵢ]
     {n : ℕ} (F : MvFormalGroup n Bᵢ)
@@ -1021,7 +948,7 @@ theorem piece (hc : L.IsCommutative)
   have ho := congrArg Subtype.val
     (L.one_natural (Scheme.specOver (𝒪 := B) B') _ (Spec.map (CommRingCat.ofHom loc)) rfl)
   rw [GoodReductionJacobian.schemeHomOverComp_coe] at hn ho
-  rw [NsmulCompatibility.nsmul_val_congr L hbase2 (N ^ μ) _
+  rw [nsmul_coe_congr L hbase2 (N ^ μ) _
       (GoodReductionJacobian.schemeHomOverComp (Spec.map (CommRingCat.ofHom loc)) rfl P)
       (by rw [GoodReductionJacobian.schemeHomOverComp_coe]; exact hP'g)] at k1
   rw [hn, ho, k1]
@@ -1030,7 +957,7 @@ theorem piece (hc : L.IsCommutative)
 end Piece
 p2m_reactivate "FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_nsmul_pow_eq_one_of_isInfinitesimal_of_smooth.FormalGroupAlongUnit"
 
-theorem solution
+theorem _root_.GoodReductionJacobian.RelativeGroupLaw.nsmul_pow_eq_one_of_isInfinitesimal_of_smooth
     {B : Type} [CommRing B] {A : Scheme.{0}} {f : A ⟶ Spec (CommRingCat.of B)} (L : RelativeGroupLaw B f)
     (hc : L.IsCommutative) (hf : Smooth f)
     {B' : Type} [CommRing B'] [Algebra B B'] (N : ℕ) (hN : (N : B') = 0)
@@ -1062,25 +989,4 @@ theorem solution
 end
 end S_GoodReductionJacobian_RelativeGroupLaw_nsmul_pow_eq_one_of_isInfinitesimal_of_smooth
 end FermatProofs
-end
-section
-attribute [-instance] MvFormalGroup.Points.instNeg MvFormalGroup.Points.instZero MvFormalGroup.Points.instAdd MvFormalGroup.Points.instAddCommGroup MvFormalGroup.Points.instAddGroup MvFormalGroup.Hom.instNeg MvFormalGroup.End.instAddCommGroup MvFormalGroup.Hom.instAddCommGroup MvFormalGroup.End.instRing MvFormalGroup.End.instMonoid MvFormalGroup.End.instSemiring MvFormalGroup.End.instAddCommMonoid MvFormalGroup.Hom.instZero MvFormalGroup.Hom.instAdd MvFormalGroup.Hom.instAddCommMonoid CerednikDrinfeld.ShimuraCurveModel.instFieldComplex CerednikDrinfeld.ShimuraCurveModel.isCurveOverC CerednikDrinfeld.ShimuraCurveModel.essFiniteTypeF CerednikDrinfeld.ShimuraCurveModel.instFieldF CerednikDrinfeld.ShimuraCurveModel.instAlgebraGeometric CerednikDrinfeld.ShimuraCurveModel.instAlgebraOverComplex CerednikDrinfeld.ShimuraCurveModel.instFieldGeometric CerednikDrinfeld.ShimuraCurveModel.essFiniteTypeC CerednikDrinfeld.ShimuraCurveModel.instFiniteTors CerednikDrinfeld.ShimuraCurveModel.isCurveOverF CerednikDrinfeld.ShimuraCurveModel.essFiniteTypeBar CerednikDrinfeld.ShimuraCurveModel.isCurveOverBar CerednikDrinfeld.ShimuraCurveModel.instAlgebraF IsDedekindDomain.HeightOneSpectrum.instAlgebraRatAdicCompletion IsDedekindDomain.HeightOneSpectrum.instModuleRatAdicCompletion AlgebraicCurve.Place.instIsScalarTowerSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Divisor.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instSMulAlgEquiv AlgebraicCurve.Place.instIsPrincipalIdealRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instIsDiscreteValuationRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Pic0.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instAlgebraSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instMulActionAlgEquiv AlgebraicCurve.Pic0.instSMulAlgEquiv AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0
-attribute [-instance] AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue CerednikDrinfeld.TwoPlaceTorsionDatum.instAddCommGroup CerednikDrinfeld.TwoPlaceTorsionDatum.instFinite CerednikDrinfeld.JPrimeTorsionDatum.instAddCommGroup CerednikDrinfeld.JPrimeTorsionDatum.instFinite instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy
-attribute [-simp] MvFormalGroup.Points.mk.injEq MvFormalGroup.Points.mk.sizeOf_spec MvFormalGroup.Hom.toPowerSeries_sub MvFormalGroup.constantCoeff_negSeries MvFormalGroup.End.toPowerSeries_sub MvFormalGroup.End.toPowerSeries_neg MvFormalGroup.constantCoeff_invSeries MvFormalGroup.negApprox_zero MvFormalGroup.Hom.toPowerSeries_neg MvFormalGroup.Hom.toPowerSeries_neg' MvFormalGroup.linearPartHom_apply MvFormalGroup.linearPart_zero MvFormalGroup.linearPart_X MvFormalGroup.End.toPowerSeries_mul MvFormalGroup.Hom.toPowerSeries_add MvFormalGroup.End.toPowerSeries_add MvFormalGroup.End.toPowerSeries_one MvFormalGroup.End.toPowerSeries_zero MvFormalGroup.Hom.toPowerSeries_zero MvFormalGroup.Hom.toPowerSeries_zero' GoodReductionJacobian.RelativeGroupLaw.baseChangePointToBase_ofBase GoodReductionJacobian.RelativeGroupLaw.baseChangePointToBase_coe GoodReductionJacobian.RelativeGroupLaw.baseChangePointOfBase_coe GoodReductionJacobian.RelativeGroupLaw.baseChange_inv GoodReductionJacobian.RelativeGroupLaw.baseChangePointOfBase_toBase GoodReductionJacobian.RelativeGroupLaw.baseChange_mul GoodReductionJacobian.RelativeGroupLaw.baseChange_one NeronModelInfra.schemeHomOverComp_id_left NeronModelInfra.schemeHomOverComp_id_right NeronModelInfra.schemeHomOverId_coe NeronModelInfra.NeronModelPropertyBundle.endExtensionEquiv_apply NeronModelInfra.schemeHomOverComp_coe
-attribute [-simp] NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_snd NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_fst NeronSpecialFibreInfra.neronEndRestrictEquiv_apply NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_fst_assoc NeronSpecialFibreInfra.specClosedFibreInclusion_eq NeronSpecialFibreInfra.homOverId_coe NeronSpecialFibreInfra.homOverComp_coe NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_snd_assoc GoodReductionJacobian.RelativeGroupLaw.fibre_inv GoodReductionJacobian.RelativeGroupLaw.fibrePointToBase_coe GoodReductionJacobian.RelativeGroupLaw.fibrePointOfBase_toBase GoodReductionJacobian.RelativeGroupLaw.fibre_mul GoodReductionJacobian.RelativeGroupLaw.fibrePointToBase_ofBase GoodReductionJacobian.RelativeGroupLaw.fibre_one GoodReductionJacobian.RelativeGroupLaw.fibrePointOfBase_coe CerednikDrinfeld.ShimuraCurveModel.ModuliWitness.mk.injEq CerednikDrinfeld.QM.mapPt_coe CerednikDrinfeld.QM.FakeEllipticCurve.mk.injEq CerednikDrinfeld.QM.FakeEllipticCurve.mk.sizeOf_spec CerednikDrinfeld.ShimuraCurveModel.ModuliWitness.mk.sizeOf_spec GoodReductionJacobian.RelativePic0Candidate.mk.sizeOf_spec GoodReductionJacobian.Pic0PointsComparison.mk.injEq JacobianVarietyScheme.JacobianSchemeData.mk.injEq GoodReductionJacobian.Pic0PointsComparison.mk.sizeOf_spec JacobianVarietyScheme.JacobianSchemeData.mk.sizeOf_spec GoodReductionJacobian.RelativePic0Candidate.mk.injEq CerednikDrinfeld.ShimuraCurveModel.mk.injEq CerednikDrinfeld.ShimuraCurveModel.coe_torsionHecke_apply CerednikDrinfeld.ShimuraCurveModel.galJ_apply CerednikDrinfeld.ShimuraCurveModel.heckeGenJ_apply CerednikDrinfeld.ShimuraCurveModel.coe_torsionGal_apply CerednikDrinfeld.ShimuraCurveModel.mk.sizeOf_spec CerednikDrinfeld.ShimuraCurveModel.coe_restrictTors_apply Submodule.finiteAdeleEvalAt_tmul
-attribute [-simp] Submodule.val_finiteIdeleDiagonal_apply QuaternionAlgebra.reducedTrace_mk QuaternionAlgebra.reducedNorm_mk ModularCurve.UniformizedHeckeCurve.mk.sizeOf_spec ModularCurve.UniformizedHeckeCurve.mk.injEq ModularCurve.ComplexPlaceCorrespondence.mk.injEq ModularCurve.ComplexPlaceCorrespondence.mk.sizeOf_spec ModularCurve.qExpand_coeff_mul ModularCurve.qExpandₐ_apply ModularCurve.qExpand_single ModularCurve.ModularPolynomialData.mk.sizeOf_spec ModularCurve.ModularPolynomialData.mk.injEq ModularCurve.constantCoeff_jNum ModularCurve.constantCoeff_eisenstein4 ModularCurve.coeff_jQExpansion_neg_one ModularCurve.constantCoeff_jNumeratorSeriesRat ModularCurve.coeffEmb_coeff ModularCurve.coeffMap_coeff AlgebraicCurve.Place.mk.injEq AlgebraicCurve.Divisor.degree_single AlgebraicCurve.Divisor.smul_single AlgebraicCurve.Place.smul_toValuationSubring AlgebraicCurve.Place.heightOneSpectrum_asIdeal AlgebraicCurve.Place.coe_algebraMap AlgebraicCurve.Place.ord_one AlgebraicCurve.Place.coe_smulRingEquiv_apply AlgebraicCurve.Pic0.coe_degZeroSMulHom AlgebraicCurve.Place.deg_smul AlgebraicCurve.Pic0.mk_zero
-attribute [-simp] AlgebraicCurve.Place.mk.sizeOf_spec AlgebraicCurve.Divisor.degree_smul AlgebraicCurve.Pic0.mk_add AlgebraicCurve.Place.ord_zero AlgebraicCurve.Place.ofHeightOneSpectrum_toValuationSubring ModularForm.val_heckeDiagMatrix ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL AlgebraicCurve.SemilinearAut.toRingAut_inv AlgebraicCurve.SemilinearAut.smul_def AlgebraicCurve.SemilinearAut.smul_single AlgebraicCurve.SemilinearAut.smul_toValuationSubring AlgebraicCurve.SemilinearAut.baseAut_inv AlgebraicCurve.SemilinearAut.baseAut_ofAlgAut AlgebraicCurve.SemilinearAut.toRingAut_ofAlgAut AlgebraicCurve.SemilinearAut.torsionRep_apply AlgebraicCurve.SemilinearAut.toRingAut_one AlgebraicCurve.SemilinearAut.deg_smul AlgebraicCurve.SemilinearAut.degree_smul AlgebraicCurve.SemilinearAut.coe_degZeroSMulHom AlgebraicCurve.SemilinearAut.baseAut_mul AlgebraicCurve.SemilinearAut.coe_smulValuationSubringEquiv_apply AlgebraicCurve.SemilinearAut.baseAut_one AlgebraicCurve.SemilinearAut.ofAlgAut_smul AlgebraicCurve.SemilinearAut.coe_torsion_smul AlgebraicCurve.SemilinearAut.toRingAut_mul CerednikDrinfeld.TwoPlaceTorsionDatum.snd_T CerednikDrinfeld.TwoPlaceTorsionDatum.snd_toric CerednikDrinfeld.TwoPlaceTorsionDatum.mk.injEq CerednikDrinfeld.TwoPlaceTorsionDatum.fst_T CerednikDrinfeld.TwoPlaceTorsionDatum.mk.sizeOf_spec CerednikDrinfeld.TwoPlaceTorsionDatum.fst_D CerednikDrinfeld.TwoPlaceTorsionDatum.snd_D CerednikDrinfeld.TwoPlaceTorsionDatum.fst_toric
-attribute [-simp] ModularCurve.coe_mTorsionGaloisRep_apply FreyPackage.mk.sizeOf_spec FreyPackage.mk.injEq WeierstrassCurve.Affine.Point.galoisRepModuleEnd_apply
-
-set_option autoImplicit false
-
-open CategoryTheory AlgebraicGeometry NeronModelInfra GoodReductionJacobian
-
-theorem GoodReductionJacobian.RelativeGroupLaw.nsmul_pow_eq_one_of_isInfinitesimal_of_smooth
-    {B : Type} [CommRing B] {A : Scheme.{0}} {f : A ⟶ Spec (CommRingCat.of B)} (L : RelativeGroupLaw B f)
-    (hc : L.IsCommutative) (hf : Smooth f)
-    {B' : Type} [CommRing B'] [Algebra B B'] (N : ℕ) (hN : (N : B') = 0)
-    (J : Ideal B') (μ : ℕ) (hJ : J ^ (μ + 1) = ⊥)
-    (P : SchemeHomOver (Scheme.specOver (𝒪 := B) B') f) (hP : L.IsInfinitesimal J P) :
-    L.nsmul (Scheme.specOver (𝒪 := B) B') (N ^ μ) P = L.one (Scheme.specOver (𝒪 := B) B') := by p2m_exact_reverting @_root_.FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_nsmul_pow_eq_one_of_isInfinitesimal_of_smooth.solution
 end

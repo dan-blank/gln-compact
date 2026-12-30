@@ -505,7 +505,7 @@ p2m_reactivate "FermatProofs.S_AlgebraicGeometry_exists_ne_zero_forall_exists_mu
 p2m_reactivate "FermatProofs.S_AlgebraicGeometry_exists_ne_zero_forall_exists_mul_appLE_mem_range_algebraMap_of_isProper.AlgebraicGeometry"
 
 open AlgebraicGeometry.ProperBounded in
-theorem solution
+theorem _root_.AlgebraicGeometry.exists_ne_zero_forall_exists_mul_appLE_mem_range_algebraMap_of_isProper
     {R : Type u} [CommRing R] [IsDomain R] (K : Type u) [Field K] [Algebra R K] [IsFractionRing R K]
     {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of K)) [IsProper f]
     {ι : Type v} (U : ι → X.Opens) (hcov : ⨆ i, U i = ⊤) (s : ∀ i, Finset Γ(X, U i)) :
@@ -539,27 +539,6 @@ end
 p2m_reactivate "FermatProofs.S_AlgebraicGeometry_exists_ne_zero_forall_exists_mul_appLE_mem_range_algebraMap_of_isProper.AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_exists_ne_zero_forall_exists_mul_appLE_mem_range_algebraMap_of_isProper.AlgebraicGeometry.ProperBounded"
 end S_AlgebraicGeometry_exists_ne_zero_forall_exists_mul_appLE_mem_range_algebraMap_of_isProper
 end FermatProofs
-end
-section
-
-set_option autoImplicit false
-
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-
-universe u v
-
-theorem AlgebraicGeometry.exists_ne_zero_forall_exists_mul_appLE_mem_range_algebraMap_of_isProper
-    {R : Type u} [CommRing R] [IsDomain R] (K : Type u) [Field K] [Algebra R K] [IsFractionRing R K]
-    {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of K)) [IsProper f]
-    {ι : Type v} (U : ι → X.Opens) (hcov : ⨆ i, U i = ⊤) (s : ∀ i, Finset Γ(X, U i)) :
-    ∃ c : R, c ≠ 0 ∧
-      ∀ (V : Type u) [CommRing V] [IsDomain V] [ValuationRing V] [Algebra R V]
-        (L : Type u) [Field L] [Algebra V L] [IsFractionRing V L] [Algebra R L] [IsScalarTower R V L]
-        [Algebra K L] [IsScalarTower R K L]
-        (a : Spec (CommRingCat.of L) ⟶ X), a ≫ f = Spec.map (CommRingCat.ofHom (algebraMap K L)) →
-        ∃ (i : ι) (h : ⊤ ≤ a ⁻¹ᵁ U i), ∀ g ∈ s i,
-          algebraMap R L c * (Scheme.ΓSpecIso (CommRingCat.of L)).hom (a.appLE (U i) ⊤ h g) ∈
-            Set.range (algebraMap V L) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_exists_ne_zero_forall_exists_mul_appLE_mem_range_algebraMap_of_isProper.solution
 end
 section
 namespace FermatProofs.NeronFiniteModelFamily
@@ -745,20 +724,7 @@ theorem finiteType_algK [LocallyOfFiniteType gK] {V : AK.Opens} (hV : IsAffineOp
 
 variable {K gK}
 
-def evalHom {L : Type u} [CommRing L] (a : Spec (CommRingCat.of L) ⟶ AK) (V : AK.Opens)
-    (h : ⊤ ≤ a ⁻¹ᵁ V) : Γ(AK, V) →+* L :=
-  (Scheme.ΓSpecIso (CommRingCat.of L)).hom.hom.comp (a.appLE V ⊤ h).hom
-
-theorem ofHom_evalHom {L : Type u} [CommRing L] (a : Spec (CommRingCat.of L) ⟶ AK) (V : AK.Opens)
-    (h : ⊤ ≤ a ⁻¹ᵁ V) :
-    CommRingCat.ofHom (evalHom a V h) = a.appLE V ⊤ h ≫ (Scheme.ΓSpecIso (CommRingCat.of L)).hom :=
-  rfl
-
-theorem evalHom_apply {L : Type u} [CommRing L] (a : Spec (CommRingCat.of L) ⟶ AK) (V : AK.Opens)
-    (h : ⊤ ≤ a ⁻¹ᵁ V) (g : Γ(AK, V)) :
-    evalHom a V h g = (Scheme.ΓSpecIso (CommRingCat.of L)).hom (a.appLE V ⊤ h g) :=
-  rfl
-
+open FermatProofs.S_AlgebraicGeometry_exists_ne_zero_forall_exists_mul_appLE_mem_range_algebraMap_of_isProper.AlgebraicGeometry.ProperBounded (evalHom ofHom_evalHom)
 theorem evalHom_comp_algK {L : Type u} [CommRing L] [Algebra K L] (a : Spec (CommRingCat.of L) ⟶ AK)
     (ha : a ≫ gK = Spec.map (CommRingCat.ofHom (algebraMap K L))) (V : AK.Opens) (h : ⊤ ≤ a ⁻¹ᵁ V) :
     (evalHom a V h).comp (algK K gK V) = algebraMap K L := by
@@ -769,14 +735,6 @@ theorem evalHom_comp_algK {L : Type u} [CommRing L] [Algebra K L] (a : Spec (Com
     rw [CommRingCat.ofHom_comp, ofHom_evalHom, ofHom_algK, Category.assoc,
       reassoc_of% h1, Scheme.ΓSpecIso_naturality, Iso.inv_hom_id_assoc]
   exact congrArg CommRingCat.Hom.hom h2
-
-theorem eq_specMap_evalHom_comp_fromSpec {L : Type u} [CommRing L] (a : Spec (CommRingCat.of L) ⟶ AK)
-    {V : AK.Opens} (hV : IsAffineOpen V) (h : ⊤ ≤ a ⁻¹ᵁ V) :
-    a = Spec.map (CommRingCat.ofHom (evalHom a V h)) ≫ hV.fromSpec := by
-  have h1 := IsAffineOpen.SpecMap_appLE_fromSpec a hV (isAffineOpen_top (Spec (CommRingCat.of L))) h
-  rw [IsAffineOpen.fromSpec_top, Scheme.isoSpec_Spec_inv] at h1
-  rw [ofHom_evalHom, Spec.map_comp, Category.assoc, h1, ← Spec.map_comp_assoc, Iso.inv_hom_id,
-    Spec.map_id, Category.id_comp]
 
 end Coordinates
 
@@ -874,6 +832,7 @@ theorem locallyOfFiniteType_memberStr (i : ι) : LocallyOfFiniteType (memberStr 
   delta memberStr
   exact HasRingHomProperty.Spec_iff.mpr (RingHom.finiteType_algebraMap.mpr this)
 
+open FermatProofs.S_AlgebraicGeometry_exists_ne_zero_forall_exists_mul_appLE_mem_range_algebraMap_of_isProper.AlgebraicGeometry.ProperBounded (eq_specMap_evalHom_comp_fromSpec evalHom)
 theorem catchesIndexOnePoints_family [IsLocalRing R]
     (hbd : ∀ (V : Type u) [CommRing V] [IsDomain V] [ValuationRing V] [Algebra R V]
         (L : Type u) [Field L] [Algebra V L] [IsFractionRing V L] [Algebra R L] [IsScalarTower R V L]
@@ -928,7 +887,7 @@ p2m_reactivate "FermatProofs.NeronFiniteModelFamily.NeronModelInfra FermatProofs
 p2m_reactivate "FermatProofs.NeronFiniteModelFamily.NeronModelInfra"
 
 open NeronModelInfra.BoundedModels in
-theorem solution
+theorem _root_.NeronModelInfra.exists_modelFamily_finite_catchesIndexOnePoints_of_isProper
     {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
     (K : Type u) [Field K] [Algebra R K] [IsFractionRing R K]
     {AK : Scheme.{u}} (gK : AK ⟶ Spec (CommRingCat.of K)) [IsProper gK] :
@@ -968,23 +927,6 @@ end
 p2m_reactivate "FermatProofs.NeronFiniteModelFamily.NeronModelInfra FermatProofs.NeronFiniteModelFamily.NeronModelInfra.BoundedModels"
 end NeronFiniteModelFamily
 end FermatProofs
-end
-section
-
-set_option autoImplicit false
-
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra
-
-universe u
-
-theorem NeronModelInfra.exists_modelFamily_finite_catchesIndexOnePoints_of_isProper
-    {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
-    (K : Type u) [Field K] [Algebra R K] [IsFractionRing R K]
-    {AK : Scheme.{u}} (gK : AK ⟶ Spec (CommRingCat.of K)) [IsProper gK] :
-    ∃ M : ModelFamily R K gK, Finite M.ι ∧
-      (∀ i, IsAffine (M.X i) ∧ IsSeparated (M.str i) ∧ Flat (M.str i) ∧
-        LocallyOfFiniteType (M.str i) ∧ QuasiCompact (M.str i)) ∧
-      M.CatchesIndexOnePoints := by p2m_exact_reverting @_root_.FermatProofs.NeronFiniteModelFamily.solution
 end
 section
 namespace FermatProofs.NeronSmoothnessDefectBound
@@ -1269,26 +1211,7 @@ section Core
 
 open TensorProduct
 
-theorem length_torsion_eq_of_equiv {S : Type u} [CommRing S] {M : Type v} {M' : Type w}
-    [AddCommGroup M] [Module S M] [AddCommGroup M'] [Module S M'] (e : M ≃ₗ[S] M') :
-    Module.length S (Submodule.torsion S M) = Module.length S (Submodule.torsion S M') := by
-  have : (Submodule.torsion S M).map (e : M →ₗ[S] M') = Submodule.torsion S M' := by
-    ext y
-    simp only [Submodule.mem_map, Submodule.mem_torsion_iff]
-    constructor
-    · rintro ⟨x, ⟨a, ha⟩, rfl⟩
-      refine ⟨a, ?_⟩
-      change (a : S) • (e : M →ₗ[S] M') x = 0
-      change (a : S) • x = 0 at ha
-      rw [← map_smul, ha, map_zero]
-    · rintro ⟨a, ha⟩
-      refine ⟨e.symm y, ⟨a, ?_⟩, by simp⟩
-      change (a : S) • e.symm y = 0
-      change (a : S) • y = 0 at ha
-      rw [← map_smul, ha, map_zero]
-  rw [← this]
-  exact (e.submoduleMap (Submodule.torsion S M)).length_eq
-
+open FermatProofs.SmoothnessDefectDecrease.NeronSmootheningDefectDrop (length_torsion_eq_of_equiv)
 theorem exists_bound_length_torsion_baseChange_kaehlerDifferential
     {R : Type u} [CommRing R] [IsNoetherianRing R] (π : R)
     {A : Type u} [CommRing A] [Algebra R A] [Algebra.FiniteType R A]
@@ -1337,13 +1260,7 @@ end Core
 variable {R : Type u} [CommRing R] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of R))
 variable {R' : Type u} [CommRing R'] [IsLocalRing R'] (a : Spec (CommRingCat.of R') ⟶ X)
 
-abbrev globalAlgebra : Algebra R Γ(X, ⊤) :=
-  (f.appTop.hom.comp (Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom).toAlgebra
-
-abbrev globalPointAlgebra : Algebra Γ(X, ⊤) R' :=
-  ((Scheme.stalkClosedPointTo a).hom.comp
-    (X.presheaf.germ ⊤ (a (IsLocalRing.closedPoint R')) trivial).hom).toAlgebra
-
+open FermatProofs.SmoothnessDefectDilatation.NeronJacobiSkeleton (globalAlgebra globalPointAlgebra)
 theorem smoothnessDefect_eq_length_torsion_global [IsAffine X] :
     smoothnessDefect f a =
       (letI : Algebra R Γ(X, ⊤) := globalAlgebra f
@@ -1468,13 +1385,10 @@ section GenericFibreSmooth
 variable {R : Type u} [CommRing R] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of R))
 variable (K : Type u) [CommRing K] [Algebra R K]
 
-abbrev globalAlgebra' : Algebra R Γ(X, ⊤) :=
-  (f.appTop.hom.comp (Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom).toAlgebra
-
 theorem eq_isoSpec_hom_comp_Spec_map [IsAffine X] :
-    (letI : Algebra R Γ(X, ⊤) := globalAlgebra' f
+    (letI : Algebra R Γ(X, ⊤) := FermatProofs.SmoothnessDefectDilatation.NeronJacobiSkeleton.globalAlgebra f
      f = X.isoSpec.hom ≫ Spec.map (CommRingCat.ofHom (algebraMap R Γ(X, ⊤)))) := by
-  let : Algebra R Γ(X, ⊤) := globalAlgebra' f
+  let : Algebra R Γ(X, ⊤) := FermatProofs.SmoothnessDefectDilatation.NeronJacobiSkeleton.globalAlgebra f
   have h1 : CommRingCat.ofHom (algebraMap R Γ(X, ⊤)) =
       (Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫ f.appTop := rfl
   rw [h1, Spec.map_comp, ← Category.assoc, Scheme.isoSpec_hom_naturality, Scheme.isoSpec_Spec_hom,
@@ -1482,9 +1396,9 @@ theorem eq_isoSpec_hom_comp_Spec_map [IsAffine X] :
 
 theorem projective_baseChange_kaehlerDifferential_of_smooth_genericFibre [IsAffine X]
     (hK : Smooth (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap R K))))) :
-    (letI : Algebra R Γ(X, ⊤) := globalAlgebra' f
+    (letI : Algebra R Γ(X, ⊤) := FermatProofs.SmoothnessDefectDilatation.NeronJacobiSkeleton.globalAlgebra f
      Module.Projective (Γ(X, ⊤) ⊗[R] K) ((Γ(X, ⊤) ⊗[R] K) ⊗[Γ(X, ⊤)] Ω[Γ(X, ⊤)⁄R])) := by
-  let : Algebra R Γ(X, ⊤) := globalAlgebra' f
+  let : Algebra R Γ(X, ⊤) := FermatProofs.SmoothnessDefectDilatation.NeronJacobiSkeleton.globalAlgebra f
   set A : Type u := Γ(X, ⊤) with hA
   let : Algebra K (A ⊗[R] K) := Algebra.TensorProduct.rightAlgebra
 
@@ -1529,55 +1443,6 @@ theorem finiteType_appTop_comp {R : Type u} [CommRing R] {X : Scheme.{u}} [IsAff
   exact h.comp (RingHom.FiniteType.of_surjective (Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom
     (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso (CommRingCat.of R)).inv).surjective)
 
-section Invariance
-
-open TensorProduct
-
-theorem smoothnessDefect_comp_eq {R : Type u} [CommRing R] {U X : Scheme.{u}} (g : U ⟶ X)
-    (f : X ⟶ Spec (CommRingCat.of R)) {R' : Type u} [CommRing R'] [IsLocalRing R']
-    (a : Spec (CommRingCat.of R') ⟶ U) [IsIso (g.stalkMap (a (IsLocalRing.closedPoint R')))] :
-    smoothnessDefect (g ≫ f) a = smoothnessDefect f (a ≫ g) := by
-  rw [smoothnessDefect_def, smoothnessDefect_def]
-  set p : U := a (IsLocalRing.closedPoint R') with hp
-  change _ = (letI : Algebra R (X.presheaf.stalk (g p)) := stalkAlgebra f (g p)
-    letI : Algebra (X.presheaf.stalk (g p)) R' := pointAlgebra (a ≫ g)
-    Module.length R' (Submodule.torsion R' (R' ⊗[X.presheaf.stalk (g p)] Ω[X.presheaf.stalk (g p)⁄R])))
-  let iRO : Algebra R (X.presheaf.stalk (g p)) := stalkAlgebra f (g p)
-  let iOR' : Algebra (X.presheaf.stalk (g p)) R' := pointAlgebra (a ≫ g)
-  let iRO' : Algebra R (U.presheaf.stalk p) := stalkAlgebra (g ≫ f) p
-  let iO'R' : Algebra (U.presheaf.stalk p) R' := pointAlgebra a
-  let iOO' : Algebra (X.presheaf.stalk (g p)) (U.presheaf.stalk p) := (g.stalkMap p).hom.toAlgebra
-  have : IsScalarTower R (X.presheaf.stalk (g p)) (U.presheaf.stalk p) :=
-    IsScalarTower.of_algebraMap_eq' (by
-      apply RingHom.ext
-      intro r
-      change stalkAlgebraMap (g ≫ f) p r = (g.stalkMap p).hom (stalkAlgebraMap f (g p) r)
-      rw [stalkAlgebraMap_apply, stalkAlgebraMap_apply, Scheme.Hom.germ_stalkMap_apply g ⊤ p trivial]
-      rfl)
-  have : IsScalarTower (X.presheaf.stalk (g p)) (U.presheaf.stalk p) R' :=
-    IsScalarTower.of_algebraMap_eq' (by
-      change (Scheme.stalkClosedPointTo (a ≫ g)).hom = (Scheme.stalkClosedPointTo a).hom.comp (g.stalkMap p).hom
-      rw [Scheme.stalkClosedPointTo_comp]
-      rfl)
-  have : IsLocalization.Away (1 : X.presheaf.stalk (g p)) (U.presheaf.stalk p) :=
-    IsLocalization.away_of_isUnit_of_bijective _ isUnit_one
-      (ConcreteCategory.bijective_of_isIso (g.stalkMap p))
-  have : Algebra.FormallyEtale (X.presheaf.stalk (g p)) (U.presheaf.stalk p) :=
-    Algebra.FormallyEtale.of_isLocalization (Submonoid.powers (1 : X.presheaf.stalk (g p)))
-  let e₁ : (U.presheaf.stalk p) ⊗[X.presheaf.stalk (g p)] Ω[X.presheaf.stalk (g p)⁄R] ≃ₗ[U.presheaf.stalk p]
-      Ω[U.presheaf.stalk p⁄R] :=
-    KaehlerDifferential.tensorKaehlerEquivOfFormallyEtale R (X.presheaf.stalk (g p)) (U.presheaf.stalk p)
-  let e₂ : R' ⊗[U.presheaf.stalk p] Ω[U.presheaf.stalk p⁄R] ≃ₗ[R']
-      R' ⊗[U.presheaf.stalk p] ((U.presheaf.stalk p) ⊗[X.presheaf.stalk (g p)] Ω[X.presheaf.stalk (g p)⁄R]) :=
-    (e₁.symm.baseChange (U.presheaf.stalk p) R' _ _)
-  let e₃ : R' ⊗[U.presheaf.stalk p] ((U.presheaf.stalk p) ⊗[X.presheaf.stalk (g p)] Ω[X.presheaf.stalk (g p)⁄R])
-      ≃ₗ[R'] R' ⊗[X.presheaf.stalk (g p)] Ω[X.presheaf.stalk (g p)⁄R] :=
-    TensorProduct.AlgebraTensorModule.cancelBaseChange (X.presheaf.stalk (g p)) (U.presheaf.stalk p) R' R'
-      Ω[X.presheaf.stalk (g p)⁄R]
-  exact length_torsion_eq_of_equiv (e₂.trans e₃)
-
-end Invariance
-
 section Affine
 
 theorem bound_of_isAffine {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
@@ -1611,8 +1476,9 @@ end Affine
 
 end NeronSmootheningBound
 
+open FermatProofs.SmoothnessDefectDecrease.NeronSmootheningDefectDrop (smoothnessDefect_comp_eq)
 open NeronSmootheningBound in
-theorem solution
+theorem _root_.NeronModelInfra.exists_forall_smoothnessDefect_le_of_smooth_pullback_snd
     {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
     (K : Type u) [Field K] [Algebra R K] [IsFractionRing R K]
     {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of R)) [LocallyOfFiniteType f] [QuasiCompact f]
@@ -1654,24 +1520,6 @@ theorem solution
 end
 end NeronSmoothnessDefectBound
 end FermatProofs
-end
-section
-
-set_option autoImplicit false
-
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra
-
-universe u
-
-theorem NeronModelInfra.exists_forall_smoothnessDefect_le_of_smooth_pullback_snd
-    {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
-    (K : Type u) [Field K] [Algebra R K] [IsFractionRing R K]
-    {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of R)) [LocallyOfFiniteType f] [QuasiCompact f]
-    (hK : Smooth (pullback.snd f (specGenericFibreInclusion R K))) :
-    ∃ c : ℕ, ∀ (R' : Type u) [CommRing R'] [IsDomain R'] [IsDiscreteValuationRing R'] [Algebra R R'],
-      Ideal.map (algebraMap R R') (IsLocalRing.maximalIdeal R) = IsLocalRing.maximalIdeal R' →
-      ∀ x : SchemeHomOver (Spec.map (CommRingCat.ofHom (algebraMap R R'))) f,
-        smoothnessDefect f x.1 ≤ c := by p2m_exact_reverting @_root_.FermatProofs.NeronSmoothnessDefectBound.solution
 end
 section
 namespace FermatProofs.NeronSmoothLiftIndexOne
@@ -1753,23 +1601,7 @@ theorem mem_smoothLocus_of_apply_eq_bot {X : Scheme.{u}} (f : X ⟶ Spec (CommRi
   have := hle hz'
   rwa [Scheme.Hom.mem_preimage, hz] at this
 
-omit [IsDomain R] [IsDiscreteValuationRing R] in
-
-theorem algebraMap_injective_of_isIndexOneExtension [IsDomain R] [IsDiscreteValuationRing R]
-    (R' : Type u) [CommRing R'] [IsDomain R'] [IsDiscreteValuationRing R'] [Algebra R R']
-    [IsLocalHom (algebraMap R R')] (h1 : IsIndexOneExtension R R') :
-    Function.Injective (algebraMap R R') := by
-  rw [RingHom.injective_iff_ker_eq_bot]
-  by_contra hne
-  have hprime : (RingHom.ker (algebraMap R R')).IsPrime := RingHom.ker_isPrime _
-  have hmax : (RingHom.ker (algebraMap R R')).IsMaximal := hprime.isMaximal hne
-  have heq : RingHom.ker (algebraMap R R') = IsLocalRing.maximalIdeal R :=
-    IsLocalRing.eq_maximalIdeal hmax
-  have hbot : Ideal.map (algebraMap R R') (IsLocalRing.maximalIdeal R) = ⊥ := by
-    rw [← heq, Ideal.map_eq_bot_iff_le_ker]
-  rw [h1.map_maximalIdeal] at hbot
-  exact IsDiscreteValuationRing.not_a_field R' hbot
-
+open FermatProofs.ComponentReadingDataExistence.ComponentReadingExistence (injective_algebraMap_of_isIndexOneExtension)
 theorem apply_bot_mem_smoothLocus {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of R))
     [LocallyOfFiniteType f] (hK : Smooth (pullback.snd f (specGenericFibreInclusion R K)))
     (R' : Type u) [CommRing R'] [IsDomain R'] [IsDiscreteValuationRing R'] [Algebra R R']
@@ -1781,7 +1613,7 @@ theorem apply_bot_mem_smoothLocus {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.
   change PrimeSpectrum.comap (algebraMap R R') ⊥ = ⊥
   ext1
   change Ideal.comap (algebraMap R R') ⊥ = ⊥
-  exact Ideal.comap_bot_of_injective _ (algebraMap_injective_of_isIndexOneExtension R' h1)
+  exact Ideal.comap_bot_of_injective _ (injective_algebraMap_of_isIndexOneExtension R' h1)
 
 theorem exists_smoothening_of_le (n : ℕ) :
     ∀ {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of R)) [LocallyOfFiniteType f] [QuasiCompact f],
@@ -1959,7 +1791,7 @@ theorem main {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of R)) [LocallyOfFini
 
 end NeronSmoothening
 
-theorem solution
+theorem _root_.NeronModelInfra.exists_smooth_hom_isIso_genericFibre_lift_of_isIndexOneExtension
     {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
     (K : Type u) [Field K] [Algebra R K] [IsFractionRing R K]
     {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of R)) [LocallyOfFiniteType f] [QuasiCompact f]
@@ -1975,29 +1807,6 @@ theorem solution
   NeronSmoothening.main K f hK
 end NeronSmoothLiftIndexOne
 end FermatProofs
-end
-section
-attribute [-simp] AffineDilatation.coe_divElem
-
-set_option autoImplicit false
-
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra
-
-universe u
-
-theorem NeronModelInfra.exists_smooth_hom_isIso_genericFibre_lift_of_isIndexOneExtension
-    {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
-    (K : Type u) [Field K] [Algebra R K] [IsFractionRing R K]
-    {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of R)) [LocallyOfFiniteType f] [QuasiCompact f]
-    (hK : Smooth (pullback.snd f (specGenericFibreInclusion R K))) :
-    ∃ (X' : Scheme.{u}) (u : X' ⟶ X),
-      Smooth (u ≫ f) ∧ QuasiCompact (u ≫ f) ∧ IsSeparated u ∧
-      IsIso (pullback.map (u ≫ f) (specGenericFibreInclusion R K) f (specGenericFibreInclusion R K) u
-        (𝟙 _) (𝟙 _) (Category.comp_id _) ((Category.comp_id _).trans (Category.id_comp _).symm)) ∧
-      ∀ (R' : Type u) [CommRing R'] [IsDomain R'] [IsDiscreteValuationRing R'] [Algebra R R']
-        [IsLocalHom (algebraMap R R')], IsIndexOneExtension R R' →
-        ∀ x : SchemeHomOver (Spec.map (CommRingCat.ofHom (algebraMap R R'))) f,
-          ∃ x' : SchemeHomOver (Spec.map (CommRingCat.ofHom (algebraMap R R'))) (u ≫ f), x'.1 ≫ u = x.1 := by p2m_exact_reverting @_root_.FermatProofs.NeronSmoothLiftIndexOne.solution
 end
 section
 namespace FermatProofs.NeronPropertyOfLocalExtension
@@ -2161,7 +1970,7 @@ theorem exists_extension (LB : RelativeGroupLaw R g)
     exact Subtype.ext rfl
   rw [e1, e2, (LB.genericFibre K).mul_one]
 
-theorem main (LB : RelativeGroupLaw R g)
+theorem _root_.NeronModelInfra.neronModelPropertyBundle_of_forall_nhds_twist_extension (LB : RelativeGroupLaw R g)
     (htw : ∀ (Z : Scheme.{u}) (z : Z ⟶ Spec (CommRingCat.of R)) [Smooth z] [QuasiCompact z]
       (uK : SchemeHomOver (pullback.snd z (specGenericFibreInclusion R K))
         (pullback.snd g (specGenericFibreInclusion R K)))
@@ -2192,64 +2001,8 @@ theorem main (LB : RelativeGroupLaw R g)
 
 end NeronMappingProperty
 
-theorem solution
-    {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
-    (K : Type u) [Field K] [Algebra R K] [IsFractionRing R K]
-    {B : Scheme.{u}} {g : B ⟶ Spec (CommRingCat.of R)}
-    [Smooth g] [IsSeparated g] [LocallyOfFiniteType g] [QuasiCompact g]
-    (LB : RelativeGroupLaw R g)
-    (htw : ∀ (Z : Scheme.{u}) (z : Z ⟶ Spec (CommRingCat.of R)) [Smooth z] [QuasiCompact z]
-      (uK : SchemeHomOver (pullback.snd z (specGenericFibreInclusion R K))
-        (pullback.snd g (specGenericFibreInclusion R K)))
-      (η : ↑(pullback z g)), (pullback.fst z g ≫ z).base η = IsLocalRing.closedPoint R →
-      (∀ y : ↑(pullback z g), y ⤳ η → (pullback.fst z g ≫ z).base y = IsLocalRing.closedPoint R → y = η) →
-      ∃ (U : (pullback z g).Opens) (_ : η ∈ U) (τ : SchemeHomOver (U.ι ≫ pullback.fst z g ≫ z) g),
-        (genericFibreRestrict R K g (U.ι ≫ pullback.fst z g ≫ z) τ).1 =
-          pullback.map (U.ι ≫ pullback.fst z g ≫ z) (specGenericFibreInclusion R K)
-              (pullback.fst z g ≫ z) (specGenericFibreInclusion R K) U.ι (𝟙 _) (𝟙 _)
-              (Category.comp_id _) ((Category.comp_id _).trans (Category.id_comp _).symm) ≫
-            ((LB.genericFibre K).mul (pullback.snd (pullback.fst z g ≫ z) (specGenericFibreInclusion R K))
-              (NeronModelInfra.schemeHomOverComp
-                (genericFibreRestrict R K z (pullback.fst z g ≫ z) ⟨pullback.fst z g, rfl⟩) uK)
-              (genericFibreRestrict R K g (pullback.fst z g ≫ z)
-                ⟨pullback.snd z g, pullback.condition.symm⟩)).1) :
-    NeronModelPropertyBundle R K g :=
-  NeronMappingProperty.main K LB htw
 end NeronPropertyOfLocalExtension
 end FermatProofs
-end
-section
-attribute [-instance] instTopologicallyFGOfFiniteType
-attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
-
-set_option autoImplicit false
-
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
-
-universe u
-
-theorem NeronModelInfra.neronModelPropertyBundle_of_forall_nhds_twist_extension
-    {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
-    (K : Type u) [Field K] [Algebra R K] [IsFractionRing R K]
-    {B : Scheme.{u}} {g : B ⟶ Spec (CommRingCat.of R)}
-    [Smooth g] [IsSeparated g] [LocallyOfFiniteType g] [QuasiCompact g]
-    (LB : RelativeGroupLaw R g)
-    (htw : ∀ (Z : Scheme.{u}) (z : Z ⟶ Spec (CommRingCat.of R)) [Smooth z] [QuasiCompact z]
-      (uK : SchemeHomOver (pullback.snd z (specGenericFibreInclusion R K))
-        (pullback.snd g (specGenericFibreInclusion R K)))
-      (η : ↑(pullback z g)), (pullback.fst z g ≫ z).base η = IsLocalRing.closedPoint R →
-      (∀ y : ↑(pullback z g), y ⤳ η → (pullback.fst z g ≫ z).base y = IsLocalRing.closedPoint R → y = η) →
-      ∃ (U : (pullback z g).Opens) (_ : η ∈ U) (τ : SchemeHomOver (U.ι ≫ pullback.fst z g ≫ z) g),
-        (genericFibreRestrict R K g (U.ι ≫ pullback.fst z g ≫ z) τ).1 =
-          pullback.map (U.ι ≫ pullback.fst z g ≫ z) (specGenericFibreInclusion R K)
-              (pullback.fst z g ≫ z) (specGenericFibreInclusion R K) U.ι (𝟙 _) (𝟙 _)
-              (Category.comp_id _) ((Category.comp_id _).trans (Category.id_comp _).symm) ≫
-            ((LB.genericFibre K).mul (pullback.snd (pullback.fst z g ≫ z) (specGenericFibreInclusion R K))
-              (NeronModelInfra.schemeHomOverComp
-                (genericFibreRestrict R K z (pullback.fst z g ≫ z) ⟨pullback.fst z g, rfl⟩) uK)
-              (genericFibreRestrict R K g (pullback.fst z g ≫ z)
-                ⟨pullback.snd z g, pullback.condition.symm⟩)).1) :
-    NeronModelPropertyBundle R K g := by p2m_exact_reverting @_root_.FermatProofs.NeronPropertyOfLocalExtension.solution
 end
 section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_neronModelPropertyBundle_genericFibre_iso_of_abelianSchemePropertyBundle_of_henselianLocalRing
@@ -2361,7 +2114,7 @@ theorem isCommutative_genericFibre
 end HenselianNeronModelExistence
 
 open HenselianNeronModelExistence in
-theorem solution
+theorem _root_.GoodReductionJacobian.RelativeGroupLaw.exists_neronModelPropertyBundle_genericFibre_iso_of_abelianSchemePropertyBundle_of_henselianLocalRing
     {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] [HenselianLocalRing R]
     (K : Type u) [Field K] [Algebra R K] [IsFractionRing R K]
     {AK : Scheme.{u}} {gK : AK ⟶ Spec (CommRingCat.of K)} (LAK : RelativeGroupLaw K gK)
@@ -2398,33 +2151,4 @@ theorem solution
     exact hLB t x y
 end S_GoodReductionJacobian_RelativeGroupLaw_exists_neronModelPropertyBundle_genericFibre_iso_of_abelianSchemePropertyBundle_of_henselianLocalRing
 end FermatProofs
-end
-section
-attribute [-instance] NeronModelInfra.ModelFamily.isOpenImmersion_chart PresheafOfModules.ExteriorPower.instModulePresheafAb PresheafOfModules.instMonoidalClosed PresheafOfModules.InternalHom.instModuleCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies PresheafOfModules.InternalHom.instModuleCarrierObjOppositeRingCatCompCommRingCatForget₂RingHomCarrierCarrierAbPresheaf PresheafOfModules.InternalHom.instSMulCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies AlgebraicGeometry.Scheme.PresheafOfModules.symmetricCategory SheafOfModules.instFaithfulRingSheafPModToPMod SheafOfModules.symmetricCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalClosed SheafOfModules.instFullRingSheafPModToPMod SheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.Modules.symmetricCategory SheafOfModules.monoidalClosed SheafOfModules.instIsLocalizationPModRingSheafSheafifyFunctorPresheafW SheafOfModules.sheafifyFunctor_monoidal AlgebraicGeometry.Scheme.Modules.monoidalClosed AlgebraicGeometry.instMonoidalPresheafOfModulesModulesSheafify AlgebraicGeometry.Scheme.Modules.monoidalCategory NeronModelInfra.ComponentReading.isDomain NeronModelInfra.MinimalComponentData.finite NeronModelInfra.ComponentReading.isDiscreteValuationRing NeronModelInfra.ComponentReading.locallyOfFiniteType NeronModelInfra.ComponentReading.smooth NeronModelInfra.MinimalComponentData.nonempty NeronModelInfra.ComponentReading.isOpenImmersion PresheafOfModules.PullbackMonoidal.pullback_monoidal PresheafOfModules.PullbackMonoidal.isIso_δ PresheafOfModules.pushforward_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_η PresheafOfModules.free_monoidal PresheafOfModules.restrictScalars_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_pullback_oplax_tensorator PresheafOfModules.pullback_oplaxMonoidal PresheafOfModules.PullbackMonoidal.instPreservesColimitsOfSizeCompOppositeCommRingCatRingCatForget₂RingHomCarrierCarrierPb PresheafOfModules.pullback_monoidal' AlgebraicGeometry.Scheme.Modules.preservesBinaryProducts_opensMap AlgebraicGeometry.Scheme.Modules.pullback_monoidal AlgebraicGeometry.Scheme.Modules.sheafify_isLocalization'
-attribute [-instance] AlgebraicGeometry.Scheme.Modules.preservesTerminal_opensMap AlgebraicGeometry.Scheme.Modules.pullback₀_monoidal AlgebraicGeometry.Scheme.Modules.preservesFiniteProducts_opensMap AlgebraicGeometry.Scheme.Modules.instLiftingPresheafOfModulesSheafifyPresheafWOpensCarrierCarrierCommRingCatGrothendieckTopologyObjFunctorOppositeIsSheafSheafCompPullback₀Pullback AlgebraicGeometry.Scheme.Hom.opensMapFinal AlgebraicGeometry.RelPicard.RigidifiedLineBundle.setoid AlgebraicGeometry.RelPicard.RigidifiedLineBundle.instInhabited NeronModelInfra.isOpenImmersion_specGenericFibreInclusion NeronModelInfra.isLocalizationAway_uniformizer_padicInt instTopologicallyFGOfFiniteType
-attribute [-simp] NeronModelInfra.pointGenericFibre_coe_comp_fst NeronModelInfra.pointGenericFibre_coe_comp_snd NeronModelInfra.ModelFamily.mk.injEq NeronModelInfra.ModelFamily.mk.sizeOf_spec AffineDilatation.coe_divElem PresheafOfModules.exteriorPower_map_ιMulti PresheafOfModules.ExteriorPower.appₗ_apply AlgebraicGeometry.Scheme.Modules.exteriorPower_obj AlgebraicGeometry.Scheme.Modules.tensorSections_zero_right AlgebraicGeometry.Scheme.Modules.map_unitSection AlgebraicGeometry.Scheme.Modules.tensorSectionsBilin_apply AlgebraicGeometry.Scheme.Modules.tensorPowSection_zero AlgebraicGeometry.Scheme.Modules.tensorSections_zero_left PresheafOfModules.InternalHom.presheaf_map_apply PresheafOfModules.InternalHom.curryFamily_app PresheafOfModules.InternalHom.add_app PresheafOfModules.InternalHom.smul_app PresheafOfModules.InternalHom.zero_app PresheafOfModules.ihomObj_map_val PresheafOfModules.ihomFunctor_map PresheafOfModules.InternalHom.restrict_app PresheafOfModules.InternalHom.postcomp_app PresheafOfModules.InternalHom.neg_app PresheafOfModules.curry'_app_val PresheafOfModules.InternalHom.presheaf_obj PresheafOfModules.ihomFunctor_obj PresheafOfModules.ihomObj_obj PresheafOfModules.InternalHom.sub_app PresheafOfModules.ihomMap_app_val SheafOfModules.tensorUnit_eq AlgebraicGeometry.Scheme.Modules.tensorUnit_eq AlgebraicGeometry.Scheme.Modules.tensorPow_zero AlgebraicGeometry.Scheme.Modules.tensorPow_succ AlgebraicGeometry.Scheme.Hom.kaehlerPresheaf_obj NeronModelInfra.MinimalComponentData.mk.injEq NeronModelInfra.ComponentReading.mk.injEq NeronModelInfra.ComponentReading.mk.sizeOf_spec NeronModelInfra.MinimalComponentData.mk.sizeOf_spec AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_zero
-attribute [-simp] AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_sub AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_add PresheafOfModules.freeεIso_hom_app PresheafOfModules.freeμIso_hom_app AlgebraicGeometry.RelPicard.RigidifiedLineBundle.mk.sizeOf_spec AlgebraicGeometry.RelPicard.RigidifiedLineBundle.mk.injEq PresheafOfModules.pushforwardNatTrans_app_app_apply RegularLocalRingQuotientAscent.dualNumberFst_apply AlgebraicGeometry.DescentAction.toTriple_fst_assoc AlgebraicGeometry.DescentAction.invol_snd_assoc AlgebraicGeometry.DescentAction.unitMap_fst AlgebraicGeometry.DescentAction.flipMap_snd_assoc AlgebraicGeometry.DescentAction.actMap_snd_assoc AlgebraicGeometry.DescentAction.unitMap_fst_assoc AlgebraicGeometry.DescentAction.unitMap_snd AlgebraicGeometry.DescentAction.toTriple_fst AlgebraicGeometry.DescentAction.invol_invol AlgebraicGeometry.DescentAction.proj₁₃_snd AlgebraicGeometry.DescentAction.invol_invol_assoc AlgebraicGeometry.DescentAction.invol_act AlgebraicGeometry.DescentAction.actMap_fst_assoc AlgebraicGeometry.DescentAction.flipMap_fst_assoc AlgebraicGeometry.DescentAction.invol_act_assoc AlgebraicGeometry.DescentAction.invol_fst_assoc AlgebraicGeometry.DescentAction.proj₁₃_snd_assoc AlgebraicGeometry.DescentAction.mk.injEq AlgebraicGeometry.DescentAction.flipMap_fst AlgebraicGeometry.DescentAction.proj₁₃_fst AlgebraicGeometry.DescentAction.invol_fst AlgebraicGeometry.DescentAction.unitMap_snd_assoc AlgebraicGeometry.DescentAction.actMap_fst AlgebraicGeometry.DescentAction.toTriple_snd_assoc AlgebraicGeometry.DescentAction.invol_snd AlgebraicGeometry.DescentAction.actMap_snd
-attribute [-simp] AlgebraicGeometry.DescentAction.flipMap_snd AlgebraicGeometry.DescentAction.proj₁₃_fst_assoc AlgebraicGeometry.DescentAction.mk.sizeOf_spec AlgebraicGeometry.DescentAction.toTriple_snd GoodReductionJacobian.relativeGroupLawOfGrpObj_inv GoodReductionJacobian.relativeGroupLawOfGrpObj_mul GoodReductionJacobian.overHomEquivSchemeHomOver_apply_coe GoodReductionJacobian.relativeGroupLawOfGrpObj_one GoodReductionJacobian.overHomEquivSchemeHomOver_symm_apply_left
-
-set_option autoImplicit false
-
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
-
-universe u
-
-theorem GoodReductionJacobian.RelativeGroupLaw.exists_neronModelPropertyBundle_genericFibre_iso_of_abelianSchemePropertyBundle_of_henselianLocalRing
-    {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] [HenselianLocalRing R]
-    (K : Type u) [Field K] [Algebra R K] [IsFractionRing R K]
-    {AK : Scheme.{u}} {gK : AK ⟶ Spec (CommRingCat.of K)} (LAK : RelativeGroupLaw K gK)
-    (hAK : AbelianSchemePropertyBundle K gK) :
-    ∃ (B : Scheme.{u}) (g : B ⟶ Spec (CommRingCat.of R)) (LB : RelativeGroupLaw R g)
-      (e : SchemeHomOver (pullback.snd g (specGenericFibreInclusion R K)) gK),
-      NeronModelPropertyBundle R K g ∧
-      (∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (x y : SchemeHomOver t g),
-        LB.mul t x y = LB.mul t y x) ∧
-      IsIso e.1 ∧
-      (∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of K))
-          (x y : SchemeHomOver t (pullback.snd g (specGenericFibreInclusion R K))),
-        NeronModelInfra.schemeHomOverComp ((LB.genericFibre K).mul t x y) e =
-          LAK.mul t (NeronModelInfra.schemeHomOverComp x e) (NeronModelInfra.schemeHomOverComp y e)) := by p2m_exact_reverting @_root_.FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_neronModelPropertyBundle_genericFibre_iso_of_abelianSchemePropertyBundle_of_henselianLocalRing.solution
 end

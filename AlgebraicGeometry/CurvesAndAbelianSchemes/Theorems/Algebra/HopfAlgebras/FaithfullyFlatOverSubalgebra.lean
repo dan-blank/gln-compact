@@ -1,5 +1,6 @@
 import ForMathlib.Compatibility.Declarations
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.HopfAlgebras.TranslationBijective
 section
 namespace FermatProofs.S_HopfAlgebra_exists_subalgebra_pow_char_pow_isReduced
 
@@ -9,7 +10,7 @@ open scoped TensorProduct
 
 universe u v
 
-theorem solution
+theorem _root_.HopfAlgebra.exists_subalgebra_pow_char_pow_isReduced
     {k : Type u} [Field k] [PerfectField k] (p : ℕ) [Fact p.Prime] [CharP k p]
     {H : Type v} [CommRing H] [HopfAlgebra k H]
     (K : Subalgebra k H)
@@ -136,27 +137,6 @@ theorem solution
     exact hpowK' _ (hS x hx)
 end S_HopfAlgebra_exists_subalgebra_pow_char_pow_isReduced
 end FermatProofs
-end
-section
-
-set_option autoImplicit false
-
-open scoped TensorProduct
-
-universe u v w
-
-theorem HopfAlgebra.exists_subalgebra_pow_char_pow_isReduced
-    {k : Type u} [Field k] [PerfectField k] (p : ℕ) [Fact p.Prime] [CharP k p]
-    {H : Type v} [CommRing H] [HopfAlgebra k H]
-    (K : Subalgebra k H)
-    (hΔ : ∀ x ∈ K, Coalgebra.comul (R := k) x ∈
-      Submodule.span k {t : H ⊗[k] H | ∃ a ∈ K, ∃ b ∈ K, t = a ⊗ₜ[k] b})
-    (hS : ∀ x ∈ K, HopfAlgebra.antipode k x ∈ K) (hfg : K.FG) :
-    ∃ (r : ℕ) (K' : Subalgebra k H), K' ≤ K ∧ K'.FG ∧ IsReduced ↥K' ∧
-      (K' : Set H) = {y : H | ∃ x ∈ K, y = x ^ p ^ r} ∧
-      (∀ x ∈ K', Coalgebra.comul (R := k) x ∈
-        Submodule.span k {t : H ⊗[k] H | ∃ a ∈ K', ∃ b ∈ K', t = a ⊗ₜ[k] b}) ∧
-      (∀ x ∈ K', HopfAlgebra.antipode k x ∈ K') := by p2m_exact_reverting @_root_.FermatProofs.S_HopfAlgebra_exists_subalgebra_pow_char_pow_isReduced.solution
 end
 section
 namespace FermatProofs.S_HopfAlgebra_exists_hopfAlgebra_bialgHom_surjective_ker_eq_of_hopfIdeal
@@ -377,7 +357,7 @@ end HopfIdealQuotient
 end HopfAlgebra
 
 open HopfAlgebra.HopfIdealQuotient in
-theorem solution
+theorem _root_.HopfAlgebra.exists_hopfAlgebra_bialgHom_surjective_ker_eq_of_hopfIdeal
     {F : Type u} [Field F] {A : Type v} [CommRing A] [HopfAlgebra F A] (I : Ideal A)
     (hcomul : ∀ a ∈ I, Algebra.TensorProduct.map (Ideal.Quotient.mkₐ F I) (Ideal.Quotient.mkₐ F I)
       (Coalgebra.comul (R := F) a) = 0)
@@ -433,24 +413,6 @@ end S_HopfAlgebra_exists_hopfAlgebra_bialgHom_surjective_ker_eq_of_hopfIdeal
 end FermatProofs
 end
 section
-set_option autoImplicit false
-universe u v
-open scoped TensorProduct
-theorem HopfAlgebra.exists_hopfAlgebra_bialgHom_surjective_ker_eq_of_hopfIdeal
-    {F : Type u} [Field F] {A : Type v} [CommRing A] [HopfAlgebra F A] (I : Ideal A)
-    (hcomul : ∀ a ∈ I, Algebra.TensorProduct.map (Ideal.Quotient.mkₐ F I) (Ideal.Quotient.mkₐ F I)
-      (Coalgebra.comul (R := F) a) = 0)
-    (hcounit : ∀ a ∈ I, Coalgebra.counit (R := F) a = 0)
-    (hanti : ∀ a ∈ I, HopfAlgebraStruct.antipode (R := F) a ∈ I) :
-    ∃ (A' : Type v) (_ : CommRing A') (_ : HopfAlgebra F A') (π : A →ₐc[F] A'),
-      Function.Surjective π ∧
-      RingHom.ker (π : A →+* A') = I ∧
-      (Coalgebra.IsCocomm F A → Coalgebra.IsCocomm F A') ∧
-      (Module.Finite F A → Module.Finite F A') ∧
-      (∀ (T : Type v) [CommRing T] [Algebra F T] (φ : A →ₐ[F] T),
-        I ≤ RingHom.ker (φ : A →+* T) → ∃! φ' : A' →ₐ[F] T, φ'.comp (π : A →ₐ[F] A') = φ) := by p2m_exact_reverting @_root_.FermatProofs.S_HopfAlgebra_exists_hopfAlgebra_bialgHom_surjective_ker_eq_of_hopfIdeal.solution
-end
-section
 namespace FermatProofs.S_HopfAlgebra_exists_hopfAlgebra_surjective_ker_eq_span_of_comul_mem_span_of_antipode_mem
 
 set_option autoImplicit false
@@ -462,42 +424,37 @@ universe u v w
 namespace TakeuchiAntipodeConvolution
 variable {k : Type u} [Field k] {H : Type v} [CommRing H] [HopfAlgebra k H]
 
-noncomputable def S : H →ₐ[k] H :=
-  AlgHom.ofLinearMap (HopfAlgebra.antipode k (A := H)) HopfAlgebra.antipode_one
-    (fun a b => by rw [HopfAlgebra.antipode_mul, mul_comm])
-
-theorem S_apply (a : H) : S (k := k) a = HopfAlgebra.antipode k a := rfl
-
 section
 variable {A : Type w} [CommRing A] [Algebra k A]
 
+open FermatProofs.S_HopfAlgebra_bijective_translate_and_map_mem_and_exists_comp_translate_eq.HopfTranslationBijective (Sₐ_apply)
 theorem comp_S_mul_self (x : H →ₐ[k] A) :
-    WithConv.toConv (x.comp (S (k := k))) * WithConv.toConv x = 1 := by
+    WithConv.toConv (x.comp (FermatProofs.S_HopfAlgebra_bijective_translate_and_map_mem_and_exists_comp_translate_eq.HopfTranslationBijective.Sₐ (k := k))) * WithConv.toConv x = 1 := by
   apply WithConv.ofConv_injective
   apply AlgHom.ext
   intro c
   rw [AlgHom.convMul_apply, WithConv.ofConv_toConv, WithConv.ofConv_toConv, AlgHom.convOne_apply]
-  have h : ∀ t : H ⊗[k] H, Algebra.TensorProduct.lift (x.comp S) x (fun _ _ => Commute.all _ _) t
+  have h : ∀ t : H ⊗[k] H, Algebra.TensorProduct.lift (x.comp FermatProofs.S_HopfAlgebra_bijective_translate_and_map_mem_and_exists_comp_translate_eq.HopfTranslationBijective.Sₐ) x (fun _ _ => Commute.all _ _) t
       = x (LinearMap.mul' k H (LinearMap.rTensor H (HopfAlgebra.antipode k (A := H)) t)) := by
     intro t
     induction t using TensorProduct.induction_on with
     | zero => simp
-    | tmul a b => simp [Algebra.TensorProduct.lift_tmul, LinearMap.rTensor_tmul, S_apply]
+    | tmul a b => simp [Algebra.TensorProduct.lift_tmul, LinearMap.rTensor_tmul, Sₐ_apply]
     | add y z hy hz => rw [map_add, hy, hz, map_add, map_add, map_add]
   rw [h, HopfAlgebra.mul_antipode_rTensor_comul_apply, AlgHom.commutes]
 
 theorem mul_comp_S_self (x : H →ₐ[k] A) :
-    WithConv.toConv x * WithConv.toConv (x.comp (S (k := k))) = 1 := by
+    WithConv.toConv x * WithConv.toConv (x.comp (FermatProofs.S_HopfAlgebra_bijective_translate_and_map_mem_and_exists_comp_translate_eq.HopfTranslationBijective.Sₐ (k := k))) = 1 := by
   apply WithConv.ofConv_injective
   apply AlgHom.ext
   intro c
   rw [AlgHom.convMul_apply, WithConv.ofConv_toConv, WithConv.ofConv_toConv, AlgHom.convOne_apply]
-  have h : ∀ t : H ⊗[k] H, Algebra.TensorProduct.lift x (x.comp S) (fun _ _ => Commute.all _ _) t
+  have h : ∀ t : H ⊗[k] H, Algebra.TensorProduct.lift x (x.comp FermatProofs.S_HopfAlgebra_bijective_translate_and_map_mem_and_exists_comp_translate_eq.HopfTranslationBijective.Sₐ) (fun _ _ => Commute.all _ _) t
       = x (LinearMap.mul' k H (LinearMap.lTensor H (HopfAlgebra.antipode k (A := H)) t)) := by
     intro t
     induction t using TensorProduct.induction_on with
     | zero => simp
-    | tmul a b => simp [Algebra.TensorProduct.lift_tmul, LinearMap.lTensor_tmul, S_apply]
+    | tmul a b => simp [Algebra.TensorProduct.lift_tmul, LinearMap.lTensor_tmul, Sₐ_apply]
     | add y z hy hz => rw [map_add, hy, hz, map_add, map_add, map_add]
   rw [h, HopfAlgebra.mul_antipode_lTensor_comul_apply, AlgHom.commutes]
 end
@@ -532,7 +489,8 @@ theorem map_eq_of_mem_span (K' : Subalgebra k H) {B : Type w} [CommRing B] [Alge
 
 end TakeuchiAntipodeConvolution
 
-theorem solution
+open FermatProofs.S_HopfAlgebra_bijective_translate_and_map_mem_and_exists_comp_translate_eq.HopfTranslationBijective (Sₐ_apply)
+theorem _root_.HopfAlgebra.exists_hopfAlgebra_surjective_ker_eq_span_of_comul_mem_span_of_antipode_mem
     {k : Type u} [Field k] {H : Type v} [CommRing H] [HopfAlgebra k H]
     (K' : Subalgebra k H)
     (hΔ' : ∀ x ∈ K', Coalgebra.comul (R := k) x ∈
@@ -585,13 +543,13 @@ theorem solution
     rwa [RingHom.mem_ker] at this
 
   have hanti : ∀ a ∈ J, HopfAlgebraStruct.antipode (R := k) a ∈ J := by
-    have hmap : Ideal.map (TakeuchiAntipodeConvolution.S (k := k) (H := H)) J ≤ J := by
+    have hmap : Ideal.map (FermatProofs.S_HopfAlgebra_bijective_translate_and_map_mem_and_exists_comp_translate_eq.HopfTranslationBijective.Sₐ (k := k) (H := H)) J ≤ J := by
       rw [Ideal.map_span]
       apply Ideal.span_mono
       rintro _ ⟨x, ⟨hxK, hxε⟩, rfl⟩
-      exact ⟨hS' x hxK, by rw [TakeuchiAntipodeConvolution.S_apply, HopfAlgebra.counit_antipode, hxε]⟩
+      exact ⟨hS' x hxK, by rw [Sₐ_apply, HopfAlgebra.counit_antipode, hxε]⟩
     intro a ha
-    exact hmap (Ideal.mem_map_of_mem (TakeuchiAntipodeConvolution.S (k := k) (H := H)) ha)
+    exact hmap (Ideal.mem_map_of_mem (FermatProofs.S_HopfAlgebra_bijective_translate_and_map_mem_and_exists_comp_translate_eq.HopfTranslationBijective.Sₐ (k := k) (H := H)) ha)
 
   obtain ⟨Hb, _, _, π, hπ, hker, -, -, -⟩ :=
     HopfAlgebra.exists_hopfAlgebra_bialgHom_surjective_ker_eq_of_hopfIdeal J hcomul hcounit hanti
@@ -601,12 +559,12 @@ theorem solution
 
   have hSπ : ∀ x : H, π (HopfAlgebra.antipode k x) = HopfAlgebra.antipode k (π x) := by
     let p : H →ₐ[k] Hb := (π : H →ₐ[k] Hb)
-    have h1 : WithConv.toConv (p.comp (TakeuchiAntipodeConvolution.S (k := k))) * WithConv.toConv p = 1 := TakeuchiAntipodeConvolution.comp_S_mul_self p
-    have h2 : WithConv.toConv p * WithConv.toConv ((TakeuchiAntipodeConvolution.S (k := k)).comp p) = 1 := by
+    have h1 : WithConv.toConv (p.comp (FermatProofs.S_HopfAlgebra_bijective_translate_and_map_mem_and_exists_comp_translate_eq.HopfTranslationBijective.Sₐ (k := k))) * WithConv.toConv p = 1 := TakeuchiAntipodeConvolution.comp_S_mul_self p
+    have h2 : WithConv.toConv p * WithConv.toConv ((FermatProofs.S_HopfAlgebra_bijective_translate_and_map_mem_and_exists_comp_translate_eq.HopfTranslationBijective.Sₐ (k := k)).comp p) = 1 := by
 
       have e := AlgHom.convMul_comp_bialgHom_distrib (WithConv.toConv (AlgHom.id k Hb))
-        (WithConv.toConv (TakeuchiAntipodeConvolution.S (k := k) (H := Hb))) π
-      have hid : WithConv.toConv (AlgHom.id k Hb) * WithConv.toConv (TakeuchiAntipodeConvolution.S (k := k) (H := Hb)) = 1 := by
+        (WithConv.toConv (FermatProofs.S_HopfAlgebra_bijective_translate_and_map_mem_and_exists_comp_translate_eq.HopfTranslationBijective.Sₐ (k := k) (H := Hb))) π
+      have hid : WithConv.toConv (AlgHom.id k Hb) * WithConv.toConv (FermatProofs.S_HopfAlgebra_bijective_translate_and_map_mem_and_exists_comp_translate_eq.HopfTranslationBijective.Sₐ (k := k) (H := Hb)) = 1 := by
         simpa [AlgHom.id_comp] using TakeuchiAntipodeConvolution.mul_comp_S_self (k := k) (AlgHom.id k Hb)
       rw [hid] at e
       simp only [AlgHom.id_comp] at e
@@ -619,16 +577,16 @@ theorem solution
         exact congrArg _ (hε x)
       rw [e1] at e
       exact (WithConv.ofConv_injective e).symm
-    have h3 : WithConv.toConv (p.comp (TakeuchiAntipodeConvolution.S (k := k))) = WithConv.toConv ((TakeuchiAntipodeConvolution.S (k := k)).comp p) := by
-      calc WithConv.toConv (p.comp (TakeuchiAntipodeConvolution.S (k := k)))
-          = WithConv.toConv (p.comp TakeuchiAntipodeConvolution.S) * (WithConv.toConv p * WithConv.toConv (TakeuchiAntipodeConvolution.S.comp p)) := by
+    have h3 : WithConv.toConv (p.comp (FermatProofs.S_HopfAlgebra_bijective_translate_and_map_mem_and_exists_comp_translate_eq.HopfTranslationBijective.Sₐ (k := k))) = WithConv.toConv ((FermatProofs.S_HopfAlgebra_bijective_translate_and_map_mem_and_exists_comp_translate_eq.HopfTranslationBijective.Sₐ (k := k)).comp p) := by
+      calc WithConv.toConv (p.comp (FermatProofs.S_HopfAlgebra_bijective_translate_and_map_mem_and_exists_comp_translate_eq.HopfTranslationBijective.Sₐ (k := k)))
+          = WithConv.toConv (p.comp FermatProofs.S_HopfAlgebra_bijective_translate_and_map_mem_and_exists_comp_translate_eq.HopfTranslationBijective.Sₐ) * (WithConv.toConv p * WithConv.toConv (FermatProofs.S_HopfAlgebra_bijective_translate_and_map_mem_and_exists_comp_translate_eq.HopfTranslationBijective.Sₐ.comp p)) := by
             rw [h2, mul_one]
-        _ = (WithConv.toConv (p.comp TakeuchiAntipodeConvolution.S) * WithConv.toConv p) * WithConv.toConv (TakeuchiAntipodeConvolution.S.comp p) := by
+        _ = (WithConv.toConv (p.comp FermatProofs.S_HopfAlgebra_bijective_translate_and_map_mem_and_exists_comp_translate_eq.HopfTranslationBijective.Sₐ) * WithConv.toConv p) * WithConv.toConv (FermatProofs.S_HopfAlgebra_bijective_translate_and_map_mem_and_exists_comp_translate_eq.HopfTranslationBijective.Sₐ.comp p) := by
             rw [mul_assoc]
-        _ = WithConv.toConv ((TakeuchiAntipodeConvolution.S (k := k)).comp p) := by rw [h1, one_mul]
+        _ = WithConv.toConv ((FermatProofs.S_HopfAlgebra_bijective_translate_and_map_mem_and_exists_comp_translate_eq.HopfTranslationBijective.Sₐ (k := k)).comp p) := by rw [h1, one_mul]
     intro x
     have := congrArg (fun f : WithConv (H →ₐ[k] Hb) => WithConv.ofConv f x) h3
-    simp [TakeuchiAntipodeConvolution.S_apply] at this
+    simp [Sₐ_apply] at this
     exact this
   refine ⟨Hb, inferInstance, inferInstance, π, hπ, hker, hε, hSπ, ?_⟩
 
@@ -661,34 +619,6 @@ theorem solution
     exact Subalgebra.mem_map.mpr ⟨_, hS x hx, rfl⟩
 end S_HopfAlgebra_exists_hopfAlgebra_surjective_ker_eq_span_of_comul_mem_span_of_antipode_mem
 end FermatProofs
-end
-section
-
-set_option autoImplicit false
-
-open scoped TensorProduct
-
-universe u v
-
-theorem HopfAlgebra.exists_hopfAlgebra_surjective_ker_eq_span_of_comul_mem_span_of_antipode_mem
-    {k : Type u} [Field k] {H : Type v} [CommRing H] [HopfAlgebra k H]
-    (K' : Subalgebra k H)
-    (hΔ' : ∀ x ∈ K', Coalgebra.comul (R := k) x ∈
-      Submodule.span k {t : H ⊗[k] H | ∃ a ∈ K', ∃ b ∈ K', t = a ⊗ₜ[k] b})
-    (hS' : ∀ x ∈ K', HopfAlgebra.antipode k x ∈ K') :
-    ∃ (Hb : Type v) (_ : CommRing Hb) (_ : HopfAlgebra k Hb) (π : H →ₐc[k] Hb),
-      Function.Surjective π ∧
-      RingHom.ker (π : H →+* Hb) = Ideal.span {x : H | x ∈ K' ∧ Coalgebra.counit (R := k) x = 0} ∧
-      (∀ x : H, Coalgebra.counit (R := k) (π x) = Coalgebra.counit (R := k) x) ∧
-      (∀ x : H, π (HopfAlgebra.antipode k x) = HopfAlgebra.antipode k (π x)) ∧
-      ∀ (K : Subalgebra k H),
-        (∀ x ∈ K, Coalgebra.comul (R := k) x ∈
-          Submodule.span k {t : H ⊗[k] H | ∃ a ∈ K, ∃ b ∈ K, t = a ⊗ₜ[k] b}) →
-        (∀ x ∈ K, HopfAlgebra.antipode k x ∈ K) →
-        (∀ y ∈ K.map (π : H →ₐ[k] Hb), Coalgebra.comul (R := k) y ∈
-          Submodule.span k {t : Hb ⊗[k] Hb |
-            ∃ a ∈ K.map (π : H →ₐ[k] Hb), ∃ b ∈ K.map (π : H →ₐ[k] Hb), t = a ⊗ₜ[k] b}) ∧
-        (∀ y ∈ K.map (π : H →ₐ[k] Hb), HopfAlgebra.antipode k y ∈ K.map (π : H →ₐ[k] Hb)) := by p2m_exact_reverting @_root_.FermatProofs.S_HopfAlgebra_exists_hopfAlgebra_surjective_ker_eq_span_of_comul_mem_span_of_antipode_mem.solution
 end
 section
 namespace FermatProofs.S_HopfAlgebra_exists_algEquiv_subalgebraTensor_tensorQuotient_of_comul_mem_span
@@ -963,7 +893,7 @@ noncomputable def βEquiv : (H ⊗[↥K] H) ≃ₐ[H] C K :=
 end HopfSubalgebraTorsor
 p2m_reactivate "FermatProofs.S_HopfAlgebra_exists_algEquiv_subalgebraTensor_tensorQuotient_of_comul_mem_span.HopfSubalgebraTorsor"
 
-theorem solution
+theorem _root_.HopfAlgebra.exists_algEquiv_subalgebraTensor_tensorQuotient_of_comul_mem_span
     {k : Type u} [CommRing k] {H : Type v} [CommRing H] [HopfAlgebra k H]
     (K : Subalgebra k H)
     (hΔ : ∀ x ∈ K, Coalgebra.comul (R := k) x ∈
@@ -978,27 +908,6 @@ theorem solution
   ⟨HopfSubalgebraTorsor.βEquiv K hΔ, fun h₁ h₂ => HopfSubalgebraTorsor.β_tmul K hΔ h₁ h₂⟩
 end S_HopfAlgebra_exists_algEquiv_subalgebraTensor_tensorQuotient_of_comul_mem_span
 end FermatProofs
-end
-section
-
-set_option autoImplicit false
-
-open scoped TensorProduct
-
-universe u v w
-
-theorem HopfAlgebra.exists_algEquiv_subalgebraTensor_tensorQuotient_of_comul_mem_span
-    {k : Type u} [CommRing k] {H : Type v} [CommRing H] [HopfAlgebra k H]
-    (K : Subalgebra k H)
-    (hΔ : ∀ x ∈ K, Coalgebra.comul (R := k) x ∈
-      Submodule.span k {t : H ⊗[k] H | ∃ a ∈ K, ∃ b ∈ K, t = a ⊗ₜ[k] b}) :
-    ∃ β : (H ⊗[↥K] H) ≃ₐ[H]
-        (H ⊗[k] (H ⧸ Ideal.span {x : H | x ∈ K ∧ Coalgebra.counit (R := k) x = 0})),
-      ∀ h₁ h₂ : H, β (h₁ ⊗ₜ[↥K] h₂) =
-        (h₁ ⊗ₜ[k] (1 : H ⧸ Ideal.span {x : H | x ∈ K ∧ Coalgebra.counit (R := k) x = 0})) *
-          Algebra.TensorProduct.map (AlgHom.id k H)
-            (Ideal.Quotient.mkₐ k (Ideal.span {x : H | x ∈ K ∧ Coalgebra.counit (R := k) x = 0}))
-            (Coalgebra.comul (R := k) h₂) := by p2m_exact_reverting @_root_.FermatProofs.S_HopfAlgebra_exists_algEquiv_subalgebraTensor_tensorQuotient_of_comul_mem_span.solution
 end
 section
 namespace FermatProofs.S_HopfAlgebra_free_subalgebra_of_isNilpotent_ker_counit
@@ -1258,7 +1167,7 @@ end Core
 end NilpotentAugmentationFreeness
 
 open NilpotentAugmentationFreeness in
-theorem solution
+theorem _root_.HopfAlgebra.free_subalgebra_of_isNilpotent_ker_counit
     {k : Type u} [Field k] {H : Type v} [CommRing H] [HopfAlgebra k H]
     (K : Subalgebra k H)
     (hΔ : ∀ x ∈ K, Coalgebra.comul (R := k) x ∈
@@ -1278,23 +1187,6 @@ end S_HopfAlgebra_free_subalgebra_of_isNilpotent_ker_counit
 end FermatProofs
 end
 section
-
-set_option autoImplicit false
-
-open scoped TensorProduct
-
-universe u v w
-
-theorem HopfAlgebra.free_subalgebra_of_isNilpotent_ker_counit
-    {k : Type u} [Field k] {H : Type v} [CommRing H] [HopfAlgebra k H]
-    (K : Subalgebra k H)
-    (hΔ : ∀ x ∈ K, Coalgebra.comul (R := k) x ∈
-      Submodule.span k {t : H ⊗[k] H | ∃ a ∈ K, ∃ b ∈ K, t = a ⊗ₜ[k] b})
-    (hS : ∀ x ∈ K, HopfAlgebra.antipode k x ∈ K)
-    (hnil : IsNilpotent (RingHom.ker ((Bialgebra.counitAlgHom k H).comp K.val))) :
-    Module.Free ↥K H := by p2m_exact_reverting @_root_.FermatProofs.S_HopfAlgebra_free_subalgebra_of_isNilpotent_ker_counit.solution
-end
-section
 namespace FermatProofs.S_HopfAlgebra_faithfullyFlat_map_toAlgHom_tensor_of_free_map_of_ker_eq_span
 
 set_option autoImplicit false
@@ -1312,258 +1204,15 @@ namespace HopfSubalgebraTorsor
 variable {k : Type u} [CommRing k] {H : Type v} [CommRing H] [HopfAlgebra k H]
 variable (K : Subalgebra k H)
 
-def J : Ideal H := Ideal.span {x : H | x ∈ K ∧ Coalgebra.counit (R := k) x = 0}
-
-abbrev Q : Type v := H ⧸ J K
-
-def π : H →ₐ[k] Q K := Ideal.Quotient.mkₐ k (J K)
-
-theorem π_eq_algebraMap_counit_of_mem {x : H} (hx : x ∈ K) :
-    π K x = algebraMap k (Q K) (Coalgebra.counit (R := k) x) := by
-  have hmem : x - algebraMap k H (Coalgebra.counit (R := k) x) ∈ J K := by
-    apply Ideal.subset_span
-    refine ⟨K.sub_mem hx (K.algebraMap_mem _), ?_⟩
-    rw [map_sub, Bialgebra.counit_algebraMap]; simp
-  have := (Ideal.Quotient.mkₐ_eq_mk k (J K)) ▸ (Ideal.Quotient.eq.mpr hmem : Ideal.Quotient.mk (J K) x = Ideal.Quotient.mk (J K) _)
-  rw [π]
-  show Ideal.Quotient.mkₐ k (J K) x = _
-  rw [Ideal.Quotient.mkₐ_eq_mk] at *
-  rw [this, ← Ideal.Quotient.mkₐ_eq_mk k, AlgHom.commutes]
-
-noncomputable def mapK : H ⊗[k] H →ₗ[k] H ⊗[↥K] H :=
-  TensorProduct.lift
-    (LinearMap.mk₂ k (fun x y : H => x ⊗ₜ[↥K] y)
-      (fun x₁ x₂ y => TensorProduct.add_tmul x₁ x₂ y)
-      (fun c x y => by show (c • x) ⊗ₜ[↥K] y = c • (x ⊗ₜ[↥K] y); exact (TensorProduct.smul_tmul' c x y).symm)
-      (fun x y₁ y₂ => TensorProduct.tmul_add x y₁ y₂)
-      (fun c x y => by show x ⊗ₜ[↥K] (c • y) = c • (x ⊗ₜ[↥K] y); exact TensorProduct.tmul_smul c x y))
-
-@[scoped simp] theorem mapK_tmul (x y : H) : mapK K (x ⊗ₜ[k] y) = x ⊗ₜ[↥K] y := rfl
-
-theorem mapK_mul (s t : H ⊗[k] H) : mapK K (s * t) = mapK K s * mapK K t := by
-  induction s using TensorProduct.induction_on with
-  | zero => simp
-  | tmul a b =>
-    induction t using TensorProduct.induction_on with
-    | zero => simp
-    | tmul c d => simp [Algebra.TensorProduct.tmul_mul_tmul]
-    | add x y hx hy => simp [mul_add, hx, hy]
-  | add x y hx hy => simp [add_mul, hx, hy]
-
-noncomputable def mapKₐ : H ⊗[k] H →ₐ[k] H ⊗[↥K] H :=
-  AlgHom.ofLinearMap (mapK K) (by simp [Algebra.TensorProduct.one_def]) (mapK_mul K)
-
-noncomputable def Sₐ : H →ₐ[k] H :=
-  AlgHom.ofLinearMap (HopfAlgebra.antipode k) HopfAlgebra.antipode_one
-    (fun a b => by rw [HopfAlgebra.antipode_mul_antidistrib, mul_comm])
-
-noncomputable def ψ₀ : H →ₐ[k] H ⊗[↥K] H :=
-  (mapKₐ K).comp ((Algebra.TensorProduct.map (Sₐ (k := k) (H := H)) (AlgHom.id k H)).comp (Bialgebra.comulAlgHom k H))
-
-theorem ψ₀_apply (c : H) :
-    ψ₀ K c = mapK K ((HopfAlgebra.antipode k).rTensor H (Coalgebra.comul (R := k) c)) := by
-  simp only [ψ₀, AlgHom.comp_apply, Bialgebra.comulAlgHom_apply]
-  show mapK K (Algebra.TensorProduct.map (Sₐ (k := k)) (AlgHom.id k H) (Coalgebra.comul c)) = _
-  congr 1
-
-theorem ψ₀_eq_zero_of_mem {a : H} (ha : a ∈ K) (hε : Coalgebra.counit (R := k) a = 0)
-    (hΔ : ∀ x ∈ K, Coalgebra.comul (R := k) x ∈
-      Submodule.span k {t : H ⊗[k] H | ∃ a ∈ K, ∃ b ∈ K, t = a ⊗ₜ[k] b}) :
-    ψ₀ K a = 0 := by
-
-  have key : ∀ t ∈ Submodule.span k {t : H ⊗[k] H | ∃ a ∈ K, ∃ b ∈ K, t = a ⊗ₜ[k] b},
-      mapK K ((HopfAlgebra.antipode k).rTensor H t)
-        = (LinearMap.mul' k H ((HopfAlgebra.antipode k).rTensor H t)) ⊗ₜ[↥K] (1 : H) := by
-    intro t ht
-    induction ht using Submodule.span_induction with
-    | mem t ht =>
-      obtain ⟨x, hx, y, hy, rfl⟩ := ht
-      simp only [LinearMap.rTensor_tmul, mapK_tmul, LinearMap.mul'_apply]
-      rw [show (HopfAlgebra.antipode k x) ⊗ₜ[↥K] y = (HopfAlgebra.antipode k x) ⊗ₜ[↥K] ((⟨y, hy⟩ : ↥K) • (1 : H)) by
-        simp [Subalgebra.smul_def]]
-      rw [TensorProduct.tmul_smul, TensorProduct.smul_tmul', Subalgebra.smul_def, smul_eq_mul, mul_comm]
-    | zero => simp
-    | add s t _ _ hs ht => simp [map_add, TensorProduct.add_tmul, hs, ht]
-    | smul c t _ ht => simp [map_smul, ht, TensorProduct.smul_tmul']
-  rw [ψ₀_apply, key _ (hΔ a ha), HopfAlgebra.mul_antipode_rTensor_comul_apply, hε, map_zero,
-    TensorProduct.zero_tmul]
+attribute [local simp] FermatProofs.S_HopfAlgebra_exists_algEquiv_subalgebraTensor_tensorQuotient_of_comul_mem_span.HopfSubalgebraTorsor.mapK_tmul
 
 variable (hΔ : ∀ x ∈ K, Coalgebra.comul (R := k) x ∈
   Submodule.span k {t : H ⊗[k] H | ∃ a ∈ K, ∃ b ∈ K, t = a ⊗ₜ[k] b})
 
-abbrev C : Type v := H ⊗[k] Q K
-
-noncomputable def θ : H ⊗[k] H →ₐ[k] C K := Algebra.TensorProduct.map (AlgHom.id k H) (π K)
-
+open FermatProofs.S_HopfAlgebra_exists_algEquiv_subalgebraTensor_tensorQuotient_of_comul_mem_span.HopfSubalgebraTorsor (θ π)
 @[scoped simp] theorem θ_tmul (x y : H) : θ K (x ⊗ₜ[k] y) = x ⊗ₜ[k] π K y := rfl
 
-theorem θ_eq_of_mem_span (t : H ⊗[k] H)
-    (ht : t ∈ Submodule.span k {t : H ⊗[k] H | ∃ a ∈ K, ∃ b ∈ K, t = a ⊗ₜ[k] b}) :
-    θ K t = (TensorProduct.rid k H ((Coalgebra.counit (R := k) (A := H)).lTensor H t)) ⊗ₜ[k] (1 : Q K) := by
-  induction ht using Submodule.span_induction with
-  | mem t ht =>
-    obtain ⟨x, hx, y, hy, rfl⟩ := ht
-    simp only [θ_tmul, LinearMap.lTensor_tmul, TensorProduct.rid_tmul]
-    rw [π_eq_algebraMap_counit_of_mem K hy, Algebra.algebraMap_eq_smul_one, TensorProduct.tmul_smul,
-      TensorProduct.smul_tmul']
-  | zero => simp
-  | add s t _ _ hs ht => simp [map_add, TensorProduct.add_tmul, hs, ht]
-  | smul c t _ ht => simp [map_smul, ht, TensorProduct.smul_tmul']
-
-include hΔ in
-theorem θ_comul_of_mem {a : H} (ha : a ∈ K) : θ K (Coalgebra.comul (R := k) a) = a ⊗ₜ[k] (1 : Q K) := by
-  rw [θ_eq_of_mem_span K _ (hΔ a ha), Coalgebra.lTensor_counit_comul, TensorProduct.rid_tmul, one_smul]
-
-noncomputable def g : H →ₐ[↥K] C K :=
-  { ((θ K).comp (Bialgebra.comulAlgHom k H)).toRingHom with
-    commutes' := fun a => by
-      show θ K (Coalgebra.comul (R := k) (a : H)) = algebraMap (↥K) (C K) a
-      rw [θ_comul_of_mem K hΔ a.2]
-      rfl }
-
-theorem g_apply (h : H) : g K hΔ h = θ K (Coalgebra.comul (R := k) h) := rfl
-
-noncomputable def β : H ⊗[↥K] H →ₐ[H] C K :=
-  Algebra.TensorProduct.lift (Algebra.ofId H (C K)) (g K hΔ) (fun _ _ => Commute.all _ _)
-
-theorem β_tmul (x y : H) : β K hΔ (x ⊗ₜ[↥K] y) = (x ⊗ₜ[k] (1 : Q K)) * θ K (Coalgebra.comul (R := k) y) := by
-  rw [β, Algebra.TensorProduct.lift_tmul]
-  rfl
-
-noncomputable def ψ : Q K →ₐ[k] H ⊗[↥K] H :=
-  Ideal.Quotient.liftₐ (J K) (ψ₀ K) (fun a ha => by
-    have hle : J K ≤ RingHom.ker (ψ₀ K).toRingHom := by
-      rw [J, Ideal.span_le]
-      rintro x ⟨hxK, hxε⟩
-      exact ψ₀_eq_zero_of_mem K hxK hxε hΔ
-    exact hle ha)
-
-theorem ψ_π (c : H) : ψ K hΔ (π K c) = ψ₀ K c := rfl
-
-noncomputable def δ : C K →ₐ[H] H ⊗[↥K] H :=
-  Algebra.TensorProduct.lift (Algebra.ofId H (H ⊗[↥K] H)) (ψ K hΔ) (fun _ _ => Commute.all _ _)
-
-theorem δ_tmul (x c : H) : δ K hΔ (x ⊗ₜ[k] π K c) = x • ψ₀ K c := by
-  rw [δ, Algebra.TensorProduct.lift_tmul, ψ_π, Algebra.ofId_apply]
-  exact (Algebra.smul_def x (ψ₀ K c)).symm
-
-omit [HopfAlgebra k H] in
-
-theorem assoc_symm_lTensor_rTensor_assoc [AddCommGroup H] [Module k H] (f : H →ₗ[k] H) :
-    (TensorProduct.assoc k H H H).symm.toLinearMap ∘ₗ (f.rTensor H).lTensor H ∘ₗ
-      (TensorProduct.assoc k H H H).toLinearMap = (f.lTensor H).rTensor H := by
-  apply TensorProduct.ext_threefold
-  intro x y z
-  rfl
-
-theorem smul_mapK (x : H) (s : H ⊗[k] H) :
-    x • mapK K s = mapK K ((LinearMap.mul' k H).rTensor H ((TensorProduct.assoc k H H H).symm (x ⊗ₜ[k] s))) := by
-  induction s using TensorProduct.induction_on with
-  | zero => simp
-  | tmul a b =>
-    simp only [mapK_tmul, TensorProduct.assoc_symm_tmul, LinearMap.rTensor_tmul, LinearMap.mul'_apply]
-    rw [TensorProduct.smul_tmul', smul_eq_mul]
-  | add s t hs ht => simp only [map_add, smul_add, hs, ht, TensorProduct.tmul_add]
-
-theorem δ_θ (t : H ⊗[k] H) :
-    δ K hΔ (θ K t) = mapK K ((LinearMap.mul' k H).rTensor H ((TensorProduct.assoc k H H H).symm
-      ((((HopfAlgebra.antipode k).rTensor H) ∘ₗ Coalgebra.comul).lTensor H t))) := by
-  induction t using TensorProduct.induction_on with
-  | zero => simp
-  | tmul x y =>
-    rw [θ_tmul, δ_tmul, ψ₀_apply, smul_mapK]
-    rfl
-  | add s t hs ht => simp only [map_add, hs, ht]
-
-theorem sweedler_antipode_comul_identity (h : H) :
-    (LinearMap.mul' k H).rTensor H ((TensorProduct.assoc k H H H).symm
-      ((((HopfAlgebra.antipode k).rTensor H) ∘ₗ Coalgebra.comul).lTensor H (Coalgebra.comul (R := k) h)))
-      = (1 : H) ⊗ₜ[k] h := by
-  rw [LinearMap.lTensor_comp, LinearMap.comp_apply, ← Coalgebra.coassoc_apply]
-  have h1 := LinearMap.congr_fun (assoc_symm_lTensor_rTensor_assoc (k := k) (H := H) (HopfAlgebra.antipode k))
-    ((Coalgebra.comul (R := k)).rTensor H (Coalgebra.comul (R := k) h))
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap] at h1
-  rw [h1, ← LinearMap.comp_apply (f := (LinearMap.mul' k H).rTensor H), ← LinearMap.rTensor_comp,
-    ← LinearMap.comp_apply (f := ((LinearMap.mul' k H) ∘ₗ (HopfAlgebra.antipode k).lTensor H).rTensor H),
-    ← LinearMap.rTensor_comp, LinearMap.comp_assoc, HopfAlgebra.mul_antipode_lTensor_comul,
-    LinearMap.rTensor_comp, LinearMap.comp_apply, Coalgebra.rTensor_counit_comul]
-  simp
-
-theorem δ_β_includeRight (h : H) : δ K hΔ (β K hΔ ((1 : H) ⊗ₜ[↥K] h)) = (1 : H) ⊗ₜ[↥K] h := by
-  rw [β_tmul, show ((1 : H) ⊗ₜ[k] (1 : Q K)) = 1 from rfl, one_mul, δ_θ, sweedler_antipode_comul_identity, mapK_tmul]
-
-theorem sweedler_comul_antipode_identity (c : H) :
-    (LinearMap.mul' k H).rTensor H ((TensorProduct.assoc k H H H).symm
-      ((Coalgebra.comul (R := k)).lTensor H (((HopfAlgebra.antipode k).rTensor H) (Coalgebra.comul (R := k) c))))
-      = (1 : H) ⊗ₜ[k] c := by
-
-  have e1 : (Coalgebra.comul (R := k)).lTensor H (((HopfAlgebra.antipode k).rTensor H) (Coalgebra.comul (R := k) c))
-      = ((HopfAlgebra.antipode k).rTensor (H ⊗[k] H)) ((Coalgebra.comul (R := k)).lTensor H (Coalgebra.comul (R := k) c)) := by
-    rw [← LinearMap.comp_apply, ← LinearMap.comp_apply (g := (Coalgebra.comul (R := k)).lTensor H),
-      LinearMap.rTensor_comp_lTensor, ← LinearMap.lTensor_comp_rTensor]
-  rw [e1, ← Coalgebra.coassoc_apply]
-  have e2 : ∀ t : (H ⊗[k] H) ⊗[k] H, (TensorProduct.assoc k H H H).symm
-      (((HopfAlgebra.antipode k).rTensor (H ⊗[k] H)) (TensorProduct.assoc k H H H t))
-      = ((HopfAlgebra.antipode k).rTensor H).rTensor H t := by
-    intro t
-    induction t using TensorProduct.induction_on with
-    | zero => simp
-    | tmul s z =>
-      induction s using TensorProduct.induction_on with
-      | zero => simp
-      | tmul x y => rfl
-      | add a b ha hb => simp only [TensorProduct.add_tmul, map_add, ha, hb]
-    | add a b ha hb => simp only [map_add, ha, hb]
-  rw [e2, ← LinearMap.comp_apply (f := (LinearMap.mul' k H).rTensor H), ← LinearMap.rTensor_comp,
-    ← LinearMap.comp_apply (f := ((LinearMap.mul' k H) ∘ₗ (HopfAlgebra.antipode k).rTensor H).rTensor H),
-    ← LinearMap.rTensor_comp, LinearMap.comp_assoc, HopfAlgebra.mul_antipode_rTensor_comul,
-    LinearMap.rTensor_comp, LinearMap.comp_apply, Coalgebra.rTensor_counit_comul]
-  simp
-
-theorem β_mapK (x y : H) : β K hΔ (mapK K (x ⊗ₜ[k] y)) = (x ⊗ₜ[k] (1 : Q K)) * θ K (Coalgebra.comul (R := k) y) := by
-  rw [mapK_tmul, β_tmul]
-
-theorem β_ψ₀ (c : H) : β K hΔ (ψ₀ K c) = (1 : H) ⊗ₜ[k] π K c := by
-  rw [ψ₀_apply]
-
-  have hgen : ∀ s : H ⊗[k] H, β K hΔ (mapK K s)
-      = θ K ((LinearMap.mul' k H).rTensor H ((TensorProduct.assoc k H H H).symm
-          ((Coalgebra.comul (R := k)).lTensor H s))) := by
-    intro s
-    induction s using TensorProduct.induction_on with
-    | zero => simp
-    | tmul x y =>
-      rw [β_mapK, LinearMap.lTensor_tmul]
-
-      have : ∀ w : H ⊗[k] H, (x ⊗ₜ[k] (1 : Q K)) * θ K w
-          = θ K ((LinearMap.mul' k H).rTensor H ((TensorProduct.assoc k H H H).symm (x ⊗ₜ[k] w))) := by
-        intro w
-        induction w using TensorProduct.induction_on with
-        | zero => simp
-        | tmul a b => simp [Algebra.TensorProduct.tmul_mul_tmul]
-        | add a b ha hb => simp only [map_add, mul_add, ha, hb, TensorProduct.tmul_add]
-      exact this _
-    | add s t hs ht => simp only [map_add, hs, ht]
-  rw [hgen, sweedler_comul_antipode_identity, θ_tmul]
-
-theorem β_δ_includeRight (c : H) : β K hΔ (δ K hΔ ((1 : H) ⊗ₜ[k] π K c)) = (1 : H) ⊗ₜ[k] π K c := by
-  rw [δ_tmul, one_smul, β_ψ₀]
-
-theorem δ_comp_β : (δ K hΔ).comp (β K hΔ) = AlgHom.id H (H ⊗[↥K] H) := by
-  apply Algebra.TensorProduct.ext
-  · ext
-  · apply AlgHom.ext
-    intro h
-    simpa using δ_β_includeRight K hΔ h
-
-theorem β_comp_δ : (β K hΔ).comp (δ K hΔ) = AlgHom.id H (C K) := by
-  apply Algebra.TensorProduct.ext
-  · ext
-  · apply Ideal.Quotient.algHom_ext
-    apply AlgHom.ext
-    intro c
-    simpa [π] using β_δ_includeRight K hΔ c
-
+open FermatProofs.S_HopfAlgebra_exists_algEquiv_subalgebraTensor_tensorQuotient_of_comul_mem_span.HopfSubalgebraTorsor (C β β_comp_δ δ δ_comp_β)
 noncomputable def βEquiv : (H ⊗[↥K] H) ≃ₐ[H] C K :=
   AlgEquiv.ofAlgHom (β K hΔ) (δ K hΔ) (β_comp_δ K hΔ) (δ_comp_β K hΔ)
 
@@ -1585,8 +1234,10 @@ noncomputable abbrev subalgebraInclusionOver : ↥K →ₐ[↥K'] H := IsScalarT
 noncomputable abbrev idIncl : H ⊗[↥K'] ↥K →ₐ[↥K'] H ⊗[↥K'] H :=
   Algebra.TensorProduct.map (AlgHom.id (↥K') H) (subalgebraInclusionOver K' K)
 
+open FermatProofs.S_HopfAlgebra_exists_algEquiv_subalgebraTensor_tensorQuotient_of_comul_mem_span.HopfSubalgebraTorsor (Q π)
 noncomputable abbrev Kbar : Subalgebra k (Q K') := K.map (π K')
 
+open FermatProofs.S_HopfAlgebra_exists_algEquiv_subalgebraTensor_tensorQuotient_of_comul_mem_span.HopfSubalgebraTorsor (C)
 noncomputable abbrev ιbar : H ⊗[k] ↥(Kbar K' K) →ₐ[k] C K' :=
   Algebra.TensorProduct.map (AlgHom.id k H) (Kbar K' K).val
 
@@ -1596,9 +1247,11 @@ theorem ιbar_injective : Function.Injective (ιbar K' K) := by
   intro x y hxy
   exact this (by exact hxy)
 
+open FermatProofs.S_HopfAlgebra_exists_algEquiv_subalgebraTensor_tensorQuotient_of_comul_mem_span.HopfSubalgebraTorsor (β)
 noncomputable def c : H ⊗[↥K'] ↥K →ₐ[k] C K' :=
   ((β K' hΔ').restrictScalars k).comp ((idIncl K' K).restrictScalars k)
 
+open FermatProofs.S_HopfAlgebra_exists_algEquiv_subalgebraTensor_tensorQuotient_of_comul_mem_span.HopfSubalgebraTorsor (β_tmul θ)
 theorem c_tmul (h : H) (a : ↥K) : c K' K hΔ' (h ⊗ₜ[↥K'] a) = (h ⊗ₜ[k] (1 : Q K')) * θ K' (Coalgebra.comul (R := k) (a : H)) := by
   simp only [c, AlgHom.comp_apply, AlgHom.restrictScalars_apply, Algebra.TensorProduct.map_tmul, AlgHom.id_apply]
   exact β_tmul K' hΔ' h _
@@ -1630,6 +1283,7 @@ theorem range_c_le : (c K' K hΔ').range ≤ (ιbar K' K).range := by
     exact mul_mem h1 hθ
   | add s t hs ht => rw [map_add]; exact add_mem hs ht
 
+open FermatProofs.S_HopfAlgebra_exists_algEquiv_subalgebraTensor_tensorQuotient_of_comul_mem_span.HopfSubalgebraTorsor (mapK β_ψ₀ ψ₀_apply)
 include hΔ in
 
 theorem le_range_c : (ιbar K' K).range ≤ (c K' K hΔ').range := by
@@ -1667,6 +1321,7 @@ include hΔ in
 theorem range_c_eq : (c K' K hΔ').range = (ιbar K' K).range :=
   le_antisymm (range_c_le K' K hΔ' hΔ) (le_range_c K' K hΔ' hΔ)
 
+open FermatProofs.S_HopfAlgebra_exists_algEquiv_subalgebraTensor_tensorQuotient_of_comul_mem_span.HopfSubalgebraTorsor (J)
 theorem nontrivial_Q : Nontrivial (Q K') := by
   refine ⟨⟨0, 1, fun h01 => ?_⟩⟩
   have h1 : J K' = ⊤ := Ideal.Quotient.zero_eq_one_iff.mp h01
@@ -1791,8 +1446,10 @@ theorem faithfullyFlat_map_inclusion_id [Module.Flat (↥K') H] [Module.Free ↥
 end TensorSquareFaithfulFlatness
 p2m_reactivate "FermatProofs.S_HopfAlgebra_faithfullyFlat_map_toAlgHom_tensor_of_free_map_of_ker_eq_span.HopfSubalgebraTorsor"
 
+open FermatProofs.S_HopfAlgebra_exists_algEquiv_subalgebraTensor_tensorQuotient_of_comul_mem_span (HopfSubalgebraTorsor.π)
+open FermatProofs.S_HopfAlgebra_exists_algEquiv_subalgebraTensor_tensorQuotient_of_comul_mem_span.HopfSubalgebraTorsor (J Q)
 open HopfSubalgebraTorsor TensorSquareFaithfulFlatness in
-theorem solution
+theorem _root_.HopfAlgebra.faithfullyFlat_map_toAlgHom_tensor_of_free_map_of_ker_eq_span
     {k : Type u} [Field k] {H : Type v} [CommRing H] [HopfAlgebra k H]
     (K' K : Subalgebra k H) [Algebra ↥K' ↥K] [IsScalarTower ↥K' ↥K H]
     (hΔ' : ∀ x ∈ K', Coalgebra.comul (R := k) x ∈
@@ -1839,27 +1496,6 @@ theorem solution
   exact faithfullyFlat_map_inclusion_id K' K hΔ' hΔ
 end S_HopfAlgebra_faithfullyFlat_map_toAlgHom_tensor_of_free_map_of_ker_eq_span
 end FermatProofs
-end
-section
-
-set_option autoImplicit false
-
-open scoped TensorProduct
-
-universe u v
-
-theorem HopfAlgebra.faithfullyFlat_map_toAlgHom_tensor_of_free_map_of_ker_eq_span
-    {k : Type u} [Field k] {H : Type v} [CommRing H] [HopfAlgebra k H]
-    (K' K : Subalgebra k H) [Algebra ↥K' ↥K] [IsScalarTower ↥K' ↥K H]
-    (hΔ' : ∀ x ∈ K', Coalgebra.comul (R := k) x ∈
-      Submodule.span k {t : H ⊗[k] H | ∃ a ∈ K', ∃ b ∈ K', t = a ⊗ₜ[k] b})
-    (hΔ : ∀ x ∈ K, Coalgebra.comul (R := k) x ∈
-      Submodule.span k {t : H ⊗[k] H | ∃ a ∈ K, ∃ b ∈ K, t = a ⊗ₜ[k] b})
-    [Module.Flat ↥K' H]
-    (Hb : Type v) [CommRing Hb] [Algebra k Hb] (π : H →ₐ[k] Hb) (hπ : Function.Surjective π)
-    (hker : RingHom.ker π = Ideal.span {x : H | x ∈ K' ∧ Coalgebra.counit (R := k) x = 0})
-    [Module.Free ↥(K.map π) Hb] :
-    (Algebra.TensorProduct.map (IsScalarTower.toAlgHom ↥K' ↥K H) (AlgHom.id ↥K' H)).toRingHom.FaithfullyFlat := by p2m_exact_reverting @_root_.FermatProofs.S_HopfAlgebra_faithfullyFlat_map_toAlgHom_tensor_of_free_map_of_ker_eq_span.solution
 end
 section
 namespace FermatProofs.S_HopfAlgebra_faithfullyFlat_subalgebra_of_forall_isReduced_of_perfectField
@@ -1986,7 +1622,7 @@ end FaithfullyFlatCodescent
 set_option maxHeartbeats 6400000 in
 set_option synthInstance.maxHeartbeats 1600000 in
 open FaithfullyFlatCodescent in
-theorem solution
+theorem _root_.HopfAlgebra.faithfullyFlat_subalgebra_of_forall_isReduced_of_perfectField
     {k : Type u} [Field k] [PerfectField k] (p : ℕ) [Fact p.Prime] [CharP k p]
     {H : Type v} [CommRing H] [HopfAlgebra k H] [Algebra.FiniteType k H]
     (hred : ∀ K' : Subalgebra k H,
@@ -2083,26 +1719,4 @@ theorem solution
   exact h1
 end S_HopfAlgebra_faithfullyFlat_subalgebra_of_forall_isReduced_of_perfectField
 end FermatProofs
-end
-section
-
-set_option autoImplicit false
-
-open scoped TensorProduct
-
-universe u v w
-
-theorem HopfAlgebra.faithfullyFlat_subalgebra_of_forall_isReduced_of_perfectField
-    {k : Type u} [Field k] [PerfectField k] (p : ℕ) [Fact p.Prime] [CharP k p]
-    {H : Type v} [CommRing H] [HopfAlgebra k H] [Algebra.FiniteType k H]
-    (hred : ∀ K' : Subalgebra k H,
-      (∀ x ∈ K', Coalgebra.comul (R := k) x ∈
-        Submodule.span k {t : H ⊗[k] H | ∃ a ∈ K', ∃ b ∈ K', t = a ⊗ₜ[k] b}) →
-      (∀ x ∈ K', HopfAlgebra.antipode k x ∈ K') → K'.FG → IsReduced ↥K' →
-      Module.FaithfullyFlat ↥K' H)
-    (K : Subalgebra k H)
-    (hΔ : ∀ x ∈ K, Coalgebra.comul (R := k) x ∈
-      Submodule.span k {t : H ⊗[k] H | ∃ a ∈ K, ∃ b ∈ K, t = a ⊗ₜ[k] b})
-    (hS : ∀ x ∈ K, HopfAlgebra.antipode k x ∈ K) (hfg : K.FG) :
-    Module.FaithfullyFlat ↥K H := by p2m_exact_reverting @_root_.FermatProofs.S_HopfAlgebra_faithfullyFlat_subalgebra_of_forall_isReduced_of_perfectField.solution
 end

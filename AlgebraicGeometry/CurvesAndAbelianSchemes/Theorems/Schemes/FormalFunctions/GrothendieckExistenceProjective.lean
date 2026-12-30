@@ -6,6 +6,7 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.QuasicoherentP
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.FormalFunctions.CoherentSurjectionOntoAdicSystem
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.FormalFunctions.ExactnessOfAdicSystems
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.FormalFunctions.UniqueLiftOfHomomorphism
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CoherentCohomology.SerreVanishing
 section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_forall_exists_H0_tensor_twist_span_eq_top
 
@@ -191,7 +192,7 @@ end SerreGenerationH0
 end
 
 open AlgebraicGeometry in
-theorem solution
+theorem _root_.AlgebraicGeometry.OModulePresheaf.exists_forall_exists_H0_tensor_twist_span_eq_top
     {A : Type u} [CommRing A]
     {r : ℕ} {P : Scheme.{u}} (ι : P ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (r + 1)) A))
     [IsClosedImmersion ι] {q : P ⟶ Spec (CommRingCat.of A)} (hιq : ι ≫ ProjSpace.π A r = q)
@@ -205,28 +206,6 @@ theorem solution
   SerreGenerationH0.main ι hιq F hc hq
 end S_AlgebraicGeometry_OModulePresheaf_exists_forall_exists_H0_tensor_twist_span_eq_top
 end FermatProofs
-end
-section
-
-set_option autoImplicit false
-
-open CategoryTheory AlgebraicGeometry
-
-universe u
-
-attribute [local instance] MvPolynomial.gradedAlgebra
-
-theorem AlgebraicGeometry.OModulePresheaf.exists_forall_exists_H0_tensor_twist_span_eq_top
-    {A : Type u} [CommRing A]
-    {r : ℕ} {P : Scheme.{u}} (ι : P ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (r + 1)) A))
-    [IsClosedImmersion ι] {q : P ⟶ Spec (CommRingCat.of A)} (hιq : ι ≫ ProjSpace.π A r = q)
-    (F : OModulePresheaf q) (hc : F.IsCoherent) (hq : F.IsQuasicoherent) :
-    ∃ d₁ : ℕ, ∀ d : ℕ, d₁ ≤ d →
-      ∃ (m : ℕ) (σ : Fin m → ↥((F.tensor (ProjSpace.twist q ι d)).H0 (ProjSpace.stdCoverPullback ι))),
-        ∀ s : (ProjSpace.stdCoverPullback ι).Idx 0,
-          Submodule.span Γ(P, (ProjSpace.stdCoverPullback ι).inter s)
-              (Set.range fun l : Fin m =>
-                (σ l : (F.tensor (ProjSpace.twist q ι d)).cochain (ProjSpace.stdCoverPullback ι) 0) s) = ⊤ := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_forall_exists_H0_tensor_twist_span_eq_top.solution
 end
 section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_affHom_apply_eq_smul_comm_iSup_range_eq_top_of_forall_ker_eq_pow_smul_top
@@ -244,21 +223,6 @@ p2m_open "AlgebraicGeometry.OModulePresheaf"
 section Generic
 
 variable {A : Type*} [CommRing A]
-
-theorem pow_smul_top_eq_bot {M M' : Type*} [AddCommGroup M] [Module A M] [AddCommGroup M'] [Module A M']
-    (J : Ideal A) (f : M →ₗ[A] M') (hf : Function.Surjective f)
-    (hk : LinearMap.ker f = J • (⊤ : Submodule A M)) : J • (⊤ : Submodule A M') = ⊥ := by
-  have hmap : (J • (⊤ : Submodule A M)).map f = J • (⊤ : Submodule A M') := by
-    rw [Submodule.map_smul'', Submodule.map_top, LinearMap.range_eq_top.mpr hf]
-  rw [← hmap, ← hk]
-  exact le_bot_iff.mp (Submodule.map_le_iff_le_comap.mpr (by rw [Submodule.comap_bot]))
-
-theorem map_mem_smul_top {M M' : Type*} [AddCommGroup M] [Module A M] [AddCommGroup M'] [Module A M']
-    (J : Ideal A) (f : M →ₗ[A] M') {x : M} (hx : x ∈ J • (⊤ : Submodule A M)) :
-    f x ∈ J • (⊤ : Submodule A M') := by
-  have h := Submodule.mem_map_of_mem (f := f) hx
-  rw [Submodule.map_smul''] at h
-  exact Submodule.smul_mono le_rfl le_top h
 
 theorem smul_mem_pow_succ_smul_top {M : Type*} [AddCommGroup M] [Module A M] (J : Ideal A) (n : ℕ)
     {a : A} (ha : a ∈ J) {x : M} (hx : x ∈ J ^ n • (⊤ : Submodule A M)) :
@@ -294,6 +258,7 @@ variable {A : Type u} [CommRing A] {V : Scheme.{u}} {π : V ⟶ Spec (.of A)} (S
 
 namespace Sys
 
+open FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_forall_range_eq_ker_of_forall_ker_eq_pow_smul_top.AdicSystemKernel (pow_smul_top_eq_bot)
 theorem pow_smul_top (n : ℕ) (U : V.affineOpens) :
     S.I ^ (n + 1) • (⊤ : Submodule A ((S.F n).obj U.1)) = ⊥ :=
   pow_smul_top_eq_bot _ ((S.φ n).app U) (S.hφs n U) (S.hφk n U)
@@ -310,12 +275,6 @@ theorem g_mem (m : Fin S.s) : S.g m ∈ S.I := by
 theorem j_mem_pow (k : ℕ) (U : V.affineOpens) (x : (S.K k).obj U.1) :
     (S.j k).app U x ∈ S.I ^ (k + 1) • (⊤ : Submodule A ((S.F (k + 1)).obj U.1)) := by
   rw [← S.hφk k U, ← S.hjr k U]; exact LinearMap.mem_range_self _ x
-
-theorem sections_smul_comm (G : OModulePresheaf π) (U : V.Opens) (a : A) (f : Γ(V, U)) (x : G.obj U) :
-    f • (a • x) = a • (f • x) := by
-  let := Scheme.TwoAffineOpenCover.algebraOfHom π U
-  have : IsScalarTower A Γ(V, U) (G.obj U) := G.isScalarTower U
-  exact smul_algebra_smul_comm a f x
 
 theorem smul_lift_mem_range (m : Fin S.s) (k : ℕ) (U : V.affineOpens) (x : (S.K k).obj U.1)
     {y : (S.F (k + 1 + 1)).obj U.1} (hy : (S.φ (k + 1)).app U y = (S.j k).app U x) :
@@ -360,6 +319,7 @@ theorem thetaFun_smul (m : Fin S.s) (k : ℕ) (U : V.affineOpens) (a : A) (x : (
   rw [LinearMap.map_smul, S.j_thetaFun m k U x hy,
     S.j_thetaFun m k U (a • x) (y := a • y) (by rw [LinearMap.map_smul, LinearMap.map_smul, hy]), smul_comm]
 
+open AlgebraicGeometry.OModulePresheaf (sections_smul_comm)
 theorem thetaFun_sectionSmul (m : Fin S.s) (k : ℕ) (U : V.affineOpens) (f : Γ(V, U.1)) (x : (S.K k).obj U.1) :
     S.thetaFun m k U (f • x) = f • S.thetaFun m k U x := by
   obtain ⟨y, hy⟩ := S.exists_lift k U x
@@ -404,6 +364,7 @@ theorem theta_comm (m m' : Fin S.s) (k : ℕ) (U : V.affineOpens) (x : (S.K k).o
   apply S.hji (k + 1 + 1) U
   rw [S.j_theta m (k + 1) U _ h1, S.j_theta m' (k + 1) U _ h2, smul_comm]
 
+open FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_forall_range_eq_ker_of_forall_ker_eq_pow_smul_top.AdicSystemKernel (map_mem_smul_top)
 theorem smul_mem_map_range (m : Fin S.s) (k : ℕ) (U : V.affineOpens) {n : (S.F (k + 1 + 1)).obj U.1}
     (hn : n ∈ S.I ^ (k + 1) • (⊤ : Submodule A ((S.F (k + 1 + 1)).obj U.1))) :
     S.g m • n ∈ (LinearMap.range ((S.theta m k).app U)).map ((S.j (k + 1)).app U) := by
@@ -443,7 +404,7 @@ end Sys
 end AssociatedGradedStructure
 
 open _root_.AlgebraicGeometry.OModulePresheaf in
-theorem solution
+theorem _root_.AlgebraicGeometry.OModulePresheaf.exists_affHom_apply_eq_smul_comm_iSup_range_eq_top_of_forall_ker_eq_pow_smul_top
     {A : Type u} [CommRing A] (I : Ideal A) {s : ℕ} (g : Fin s → A) (hg : Ideal.span (Set.range g) = I)
     {V : Scheme.{u}} {π : V ⟶ Spec (CommRingCat.of A)}
     (F : ℕ → OModulePresheaf π) (φ : ∀ k, OModulePresheaf.AffHom (F (k + 1)) (F k))
@@ -465,31 +426,6 @@ theorem solution
     fun k U => S.iSup_range_theta k U⟩
 end S_AlgebraicGeometry_OModulePresheaf_exists_affHom_apply_eq_smul_comm_iSup_range_eq_top_of_forall_ker_eq_pow_smul_top
 end FermatProofs
-end
-section
-
-set_option autoImplicit false
-
-open CategoryTheory AlgebraicGeometry
-
-universe u
-
-theorem AlgebraicGeometry.OModulePresheaf.exists_affHom_apply_eq_smul_comm_iSup_range_eq_top_of_forall_ker_eq_pow_smul_top
-    {A : Type u} [CommRing A] (I : Ideal A) {s : ℕ} (g : Fin s → A) (hg : Ideal.span (Set.range g) = I)
-    {V : Scheme.{u}} {π : V ⟶ Spec (CommRingCat.of A)}
-    (F : ℕ → OModulePresheaf π) (φ : ∀ k, OModulePresheaf.AffHom (F (k + 1)) (F k))
-    (hφs : ∀ (k : ℕ) (U : V.affineOpens), Function.Surjective ((φ k).app U))
-    (hφk : ∀ (k : ℕ) (U : V.affineOpens),
-      LinearMap.ker ((φ k).app U) = I ^ (k + 1) • (⊤ : Submodule A ((F (k + 1)).obj U.1)))
-    (K : ℕ → OModulePresheaf π) (j : ∀ k, OModulePresheaf.AffHom (K k) (F (k + 1)))
-    (hji : ∀ (k : ℕ) (U : V.affineOpens), Function.Injective ((j k).app U))
-    (hjr : ∀ (k : ℕ) (U : V.affineOpens), LinearMap.range ((j k).app U) = LinearMap.ker ((φ k).app U)) :
-    ∃ θ : Fin s → ∀ k : ℕ, OModulePresheaf.AffHom (K k) (K (k + 1)),
-      (∀ (m : Fin s) (k : ℕ) (U : V.affineOpens) (x : (K k).obj U.1) (y : (F (k + 1 + 1)).obj U.1),
-          (φ (k + 1)).app U y = (j k).app U x → (j (k + 1)).app U ((θ m k).app U x) = g m • y) ∧
-      (∀ (m m' : Fin s) (k : ℕ) (U : V.affineOpens) (x : (K k).obj U.1),
-          (θ m (k + 1)).app U ((θ m' k).app U x) = (θ m' (k + 1)).app U ((θ m k).app U x)) ∧
-      (∀ (k : ℕ) (U : V.affineOpens), (⨆ m : Fin s, LinearMap.range ((θ m k).app U)) = ⊤) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_affHom_apply_eq_smul_comm_iSup_range_eq_top_of_forall_ker_eq_pow_smul_top.solution
 end
 section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_isFG_hom_injective_saturated_familyFramesGradedModule
@@ -519,56 +455,7 @@ variable {A : Type u} [CommRing A] {r : ℕ} {P : Scheme.{u}}
 
 local notation "𝒜r" => MvPolynomial.homogeneousSubmodule (Fin (r + 1)) A
 
-theorem algebraMap_eq_app_awayToSection (l : Fin (r + 1)) (a : A) :
-    (Scheme.TwoAffineOpenCover.algebraOfHom (ι ≫ ProjSpace.π A r) (pullbackChart ι l)).algebraMap a
-      = (ι.app (Proj.basicOpen 𝒜r (MvPolynomial.X l))).hom
-          ((Proj.awayToSection 𝒜r (MvPolynomial.X l)).hom (algebraMap A (Away 𝒜r (MvPolynomial.X l)) a)) := by
-  rw [Scheme.TwoAffineOpenCover.algebraMap_algebraOfHom]
-
-  have hIι : (Proj.basicOpen 𝒜r (MvPolynomial.X l)).ι ≫ ProjSpace.π A r
-      = Proj.basicOpenToSpec 𝒜r (MvPolynomial.X l)
-        ≫ Spec.map (CommRingCat.ofHom (algebraMap A (Away 𝒜r (MvPolynomial.X l)))) := by
-    rw [← awayι_comp_π A r l, ← Proj.basicOpenIsoSpec_inv_ι 𝒜r _ (X_mem_one A r l) one_pos,
-      ← Category.assoc (Proj.basicOpenToSpec 𝒜r _), ← Proj.basicOpenIsoSpec_hom 𝒜r _ (X_mem_one A r l) one_pos,
-      Iso.hom_inv_id_assoc]
-  have hres := (Scheme.ΓSpecIso (.of A)).inv ≫= congrArg Scheme.Hom.appTop hIι
-    =≫ (Proj.basicOpen 𝒜r (MvPolynomial.X l : MvPolynomial (Fin (r + 1)) A)).topIso.hom
-  simp only [Scheme.Hom.comp_appTop, Category.assoc] at hres
-  rw [← Scheme.ΓSpecIso_inv_naturality_assoc,
-    show (Proj.basicOpenToSpec 𝒜r (MvPolynomial.X l : MvPolynomial (Fin (r + 1)) A)).appTop
-      = (Proj.basicOpenToSpec 𝒜r _).app ⊤ from rfl,
-    Proj.basicOpenToSpec_app_top, Category.assoc, Category.assoc, Iso.inv_hom_id_assoc, Iso.inv_hom_id,
-    Category.comp_id, Scheme.Opens.ι_appTop, Scheme.Opens.topIso_hom] at hres
-  have hres' := congrArg (fun φ => CommRingCat.Hom.hom φ a) hres
-  simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] at hres'
-
-  have hιnat := congrArg (fun φ => CommRingCat.Hom.hom φ
-      ((ProjSpace.π A r).appTop.hom ((Scheme.ΓSpecIso (.of A)).inv.hom a)))
-    (ι.naturality (homOfLE (le_top : Proj.basicOpen 𝒜r (MvPolynomial.X l : MvPolynomial (Fin (r + 1)) A) ≤ ⊤)).op)
-  simp only [CommRingCat.hom_comp, RingHom.comp_apply] at hιnat
-  rw [Scheme.Hom.appLE, Scheme.Hom.comp_app]
-  change (P.presheaf.map (homOfLE _).op).hom ((ι.app ⊤).hom ((ProjSpace.π A r).appTop.hom ((Scheme.ΓSpecIso (.of A)).inv.hom a)))
-    = _
-  have H : ((Proj 𝒜r).presheaf.map (homOfLE (le_top : Proj.basicOpen 𝒜r (MvPolynomial.X l : MvPolynomial (Fin (r + 1)) A) ≤ ⊤)).op).hom
-      ((ProjSpace.π A r).appTop.hom ((Scheme.ΓSpecIso (.of A)).inv.hom a))
-      = (Proj.awayToSection 𝒜r (MvPolynomial.X l)).hom (algebraMap A (Away 𝒜r (MvPolynomial.X l)) a) := by
-    refine Eq.trans ?_ hres'
-    rw [← CommRingCat.comp_apply]
-    exact congrArg (fun φ => CommRingCat.Hom.hom φ _)
-      ((congrArg ((Proj 𝒜r).presheaf.map) (Subsingleton.elim _ _)).trans (Functor.map_comp (Proj 𝒜r).presheaf _ _))
-  rw [← H, hιnat]
-  exact congrArg (fun α => (P.presheaf.map α).hom _) (Subsingleton.elim _ _)
-
-def awayMkHom (l : Fin (r + 1)) (n : ℕ) : (𝒜r (n ⨳ 1)) →+ Away 𝒜r (MvPolynomial.X l : MvPolynomial (Fin (r + 1)) A) where
-  toFun x := Away.mk 𝒜r (X_mem_one A r l) n x.1 x.2
-  map_zero' := by
-    apply HomogeneousLocalization.val_injective
-    rw [Away.val_mk, HomogeneousLocalization.val_zero, ZeroMemClass.coe_zero, Localization.mk_zero]
-  map_add' x y := by
-    apply HomogeneousLocalization.val_injective
-    rw [HomogeneousLocalization.val_add, Away.val_mk, Away.val_mk, Away.val_mk, Localization.add_mk_self]
-    rfl
-
+open FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_isFG_hom_injective_saturated_familyFramesGradedModule_of_isFinite.FamilyFiniteGeneration (awayMkHom)
 theorem exists_eq_sum [IsClosedImmersion ι] (l : Fin (r + 1)) (g : Γ(P, pullbackChart ι l)) :
     ∃ (S : Finset (Fin (r + 1) →₀ ℕ)) (a : (Fin (r + 1) →₀ ℕ) → A),
       g = ∑ cf ∈ S, (show Γ(P, pullbackChart ι l) from (ι.app (Proj.basicOpen 𝒜r (MvPolynomial.X l))).hom
@@ -606,152 +493,24 @@ theorem exists_eq_sum [IsClosedImmersion ι] (l : Fin (r + 1)) (g : Γ(P, pullba
   simp only [map_pow]
   rfl
 
-variable (A) in
-
-theorem proj_basicOpen_awayToSection_ratio (N : ℕ) (j i : Fin (N + 1)) :
-    (Proj (MvPolynomial.homogeneousSubmodule (Fin (N + 1)) A)).basicOpen
-        ((Proj.awayToSection (MvPolynomial.homogeneousSubmodule (Fin (N + 1)) A) (MvPolynomial.X j)).hom
-          (ProjSpace.ratio A N j i))
-      = Proj.basicOpen (MvPolynomial.homogeneousSubmodule (Fin (N + 1)) A)
-          ((MvPolynomial.X j : MvPolynomial (Fin (N + 1)) A) * MvPolynomial.X i) := by
-  set 𝒜 := MvPolynomial.homogeneousSubmodule (Fin (N + 1)) A with h𝒜
-  set z : Away 𝒜 (MvPolynomial.X j : MvPolynomial (Fin (N + 1)) A) := ProjSpace.ratio A N j i with hz
-  have hkey : ∀ (x : Proj 𝒜) (hxj : x ∈ Proj.basicOpen 𝒜 (MvPolynomial.X j : MvPolynomial (Fin (N + 1)) A)),
-      IsUnit ((Proj 𝒜).presheaf.germ _ x hxj ((Proj.awayToSection 𝒜 (MvPolynomial.X j)).hom z))
-        ↔ (MvPolynomial.X i : MvPolynomial (Fin (N + 1)) A) ∉ x.asHomogeneousIdeal := by
-    intro x hxj
-    have hxj' : (MvPolynomial.X j : MvPolynomial (Fin (N + 1)) A)
-        ∈ x.asHomogeneousIdeal.toIdeal.primeCompl := hxj
-    have hgerm := congrArg (fun ψ => CommRingCat.Hom.hom ψ z)
-      (ProjectiveSpectrum.Proj.awayToSection_germ 𝒜 (MvPolynomial.X j) x hxj)
-    simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] at hgerm
-    erw [hgerm]
-    have : IsLocalHom (Proj.stalkIso' 𝒜 x).toCommRingCatIso.inv.hom := isLocalHom_of_isIso _
-    refine (isUnit_map_iff (Proj.stalkIso' 𝒜 x).toCommRingCatIso.inv.hom _).trans ?_
-    rw [← HomogeneousLocalization.isUnit_iff_isUnit_val]
-    have hval : (HomogeneousLocalization.mapId 𝒜 (Submonoid.powers_le.mpr hxj') z).val
-        = Localization.mk (MvPolynomial.X i)
-            ⟨(MvPolynomial.X j : MvPolynomial (Fin (N + 1)) A) ^ 1, pow_mem hxj' 1⟩ := by
-      simp only [hz, ProjSpace.ratio, HomogeneousLocalization.Away.mk, HomogeneousLocalization.mapId,
-        HomogeneousLocalization.map_mk, HomogeneousLocalization.val_mk]
-      rfl
-    rw [show Submonoid.powers_le.mpr hxj = Submonoid.powers_le.mpr hxj' from rfl, hval,
-      Localization.mk_eq_mk', IsLocalization.AtPrime.isUnit_mk'_iff]
-    exact Iff.rfl
-  ext x
-  simp only [SetLike.mem_coe, Proj.basicOpen_mul, Proj.mem_basicOpen, Opens.mem_inf]
-  refine ⟨fun hx => ?_, fun ⟨hxj, hxi⟩ => ?_⟩
-  · have hxj : x ∈ Proj.basicOpen 𝒜 (MvPolynomial.X j : MvPolynomial (Fin (N + 1)) A) :=
-      Scheme.basicOpen_le _ _ hx
-    exact ⟨hxj, (hkey x hxj).mp ((Scheme.mem_basicOpen _ _ x hxj).mp hx)⟩
-  · exact (Scheme.mem_basicOpen _ _ x hxj).mpr ((hkey x hxj).mpr hxi)
-
-theorem basicOpen_frameUnit (j i : Fin (r + 1)) : P.basicOpen (frameUnit ι j i) = pullbackOverlap ι j i := by
-  have h := Scheme.preimage_basicOpen ι
-    ((Proj.awayToSection 𝒜r (MvPolynomial.X j)).hom (ProjSpace.ratio A r j i))
-  rw [proj_basicOpen_awayToSection_ratio] at h
-  exact h.symm
-
 end Constants
 
 section Algebra
 
 variable {A : Type u} [CommRing A] {r : ℕ} {P : Scheme.{u}}
 
-abbrev Mf (ι : P ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (r + 1)) A)) [IsAffineHom ι]
-    {q : P ⟶ Spec (CommRingCat.of A)} {G : ℕ → OModulePresheaf q}
-    {ny : ℕ} {θ : Fin ny → ∀ k : ℕ, AffHom (G k) (G (k + 1))} (hθ : YComm G θ) :
-    GradedModule (MvPolynomial (Fin ny) A) r :=
-  familyFramesGradedModule ι G θ hθ
-
 variable {ι : P ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (r + 1)) A)} [IsAffineHom ι]
   {q : P ⟶ Spec (CommRingCat.of A)} {G : ℕ → OModulePresheaf q}
   {ny : ℕ} {θ : Fin ny → ∀ k : ℕ, AffHom (G k) (G (k + 1))} {hθ : YComm G θ}
 
-theorem res_smul' (F : OModulePresheaf q) {U U' : P.Opens} (h : U ≤ U') (a : Γ(P, U')) (x : F.obj U') :
-    F.res h (a ⨳ x) = restrictFun h a ⨳ F.res h x :=
-  F.res_smul h a x
-
-variable (ι) in
-
-def uprod (j : Fin (r + 1)) (a : Fin (r + 1) → ℕ) : Γ(P, pullbackChart ι j) := ∏ l, frameUnit ι j l ^ a l
-
+open FermatProofs.S_AlgebraicGeometry_OModulePresheaf_subsingleton_HSucc_tensor_twist_of_subsingleton_H_shift_familyFramesGradedModule.GradedModuleRetraction (uprod)
 theorem uprod_single (j l : Fin (r + 1)) (n : ℕ) : uprod ι j (Pi.single l n) = frameUnit ι j l ^ n := by
   rw [uprod, Finset.prod_eq_single l (fun m _ hm => by rw [Pi.single_eq_of_ne hm, pow_zero]) (fun h => absurd (Finset.mem_univ l) h),
     Pi.single_eq_same]
 
-theorem uprod_cocycle (j l : Fin (r + 1)) (cc : Fin (r + 1) → ℕ) :
-    restrictFun (pullbackOverlap_le_left ι j l) (uprod ι j cc)
-      = restrictFun (pullbackOverlap_le_left ι j l) (frameUnit ι j l) ^ (∑ m, cc m) *
-          restrictFun (pullbackOverlap_le_right ι j l) (uprod ι l cc) := by
-  simp only [uprod, map_prod, map_pow]
-  rw [← Finset.prod_pow_eq_pow_sum, ← Finset.prod_mul_distrib]
-  exact Finset.prod_congr rfl fun m _ => by rw [← mul_pow, frameUnit_cocycle]
-
-theorem framesCompatible_unitProd_smul {F : OModulePresheaf q} {n : ℕ} {g : ∀ j : Fin (r + 1), F.obj (pullbackChart ι j)}
-    (hg : FramesCompatible ι F n g) (cc : Fin (r + 1) → ℕ) :
-    FramesCompatible ι F (n + ∑ m, cc m) (fun j => uprod ι j cc ⨳ g j) := by
-  intro j l
-  rw [res_smul', res_smul', hg j l, smul_smul, smul_smul, uprod_cocycle]
-  congr 1
-  ring
-
-theorem framesCompatible_sub {F : OModulePresheaf q} {n : ℕ} {g g' : ∀ j : Fin (r + 1), F.obj (pullbackChart ι j)}
-    (hg : FramesCompatible ι F n g) (hg' : FramesCompatible ι F n g') : FramesCompatible ι F n (fun j => g j - g' j) := fun j l => by
-  rw [map_sub, map_sub, smul_sub, hg j l, hg' j l]
-
-theorem framesCompatible_app {n k : ℕ} {g : ∀ j : Fin (r + 1), (G k).obj (pullbackChart ι j)} (hg : FramesCompatible ι (G k) n g)
-    (φ : AffHom (G k) (G (k + 1))) : FramesCompatible ι (G (k + 1)) n (fun j => φ.app (framesChart ι j) (g j)) := fun j l => by
-  show (G (k + 1)).res _ (φ.app (framesChart ι j) (g j)) = _ ⨳ (G (k + 1)).res _ (φ.app (framesChart ι l) (g l))
-  rw [← φ.naturality_apply (U := framesOverlap ι j l) (U' := framesChart ι j),
-    ← φ.naturality_apply (U := framesOverlap ι j l) (U' := framesChart ι l), hg j l, φ.app_smul]
-
 variable {k : ℕ}
 
-theorem single_add' (e : ℤ) (g g' : ∀ j : Fin (r + 1), (G k).obj (pullbackChart ι j)) :
-    FamilyFrames.single ι G e k (fun j => g j + g' j) = FamilyFrames.single ι G e k g + FamilyFrames.single ι G e k g' := by
-  refine FamilyFrames.ext fun e' k' j => ?_
-  rw [FamilyFrames.add_apply]
-  by_cases he : e' = e
-  · subst he
-    by_cases hk : k' = k
-    · subst hk; simp only [FamilyFrames.single_apply_self]
-    · simp only [FamilyFrames.single_apply_of_ne_level _ _ hk, Pi.zero_apply, add_zero]
-  · simp only [FamilyFrames.single_apply_of_ne_degree he, Pi.zero_apply, add_zero]
-
-theorem single_C_smul (e : ℤ) (a : A) (g : ∀ j : Fin (r + 1), (G k).obj (pullbackChart ι j)) :
-    (MvPolynomial.C a : MvPolynomial (Fin ny) A) ⨳ (show (Mf ι hθ).M from FamilyFrames.single ι G e k g)
-      = FamilyFrames.single ι G e k (fun j => a ⨳ g j) := by
-  rw [C_smul]
-  refine FamilyFrames.ext fun e' k' j => ?_
-  show a ⨳ FamilyFrames.single ι G e k g e' k' j = _
-  by_cases he : e' = e
-  · subst he
-    by_cases hk : k' = k
-    · subst hk; simp only [FamilyFrames.single_apply_self]
-    · simp only [FamilyFrames.single_apply_of_ne_level _ _ hk, Pi.zero_apply, smul_zero]
-  · simp only [FamilyFrames.single_apply_of_ne_degree he, Pi.zero_apply, smul_zero]
-
-theorem sum_apply' {X : Type} (S : Finset X) (Fx : X → FamilyFrames ι G) (e : ℤ) (k : ℕ) (j : Fin (r + 1)) :
-    (∑ x ∈ S, Fx x) e k j = ∑ x ∈ S, Fx x e k j := by
-  classical
-  induction S using Finset.induction_on with
-  | empty => rfl
-  | insert x S hx ih => rw [Finset.sum_insert hx, Finset.sum_insert hx, FamilyFrames.add_apply, ih]
-
-theorem single_zero' (e : ℤ) : FamilyFrames.single ι G e k (fun _ => 0) = 0 := by
-  refine FamilyFrames.ext fun e' k' j => ?_
-  rw [FamilyFrames.zero_apply]
-  by_cases he : e' = e
-  · subst he
-    by_cases hk : k' = k
-    · subst hk; simp only [FamilyFrames.single_apply_self]
-    · simp only [FamilyFrames.single_apply_of_ne_level _ _ hk, Pi.zero_apply]
-  · simp only [FamilyFrames.single_apply_of_ne_degree he, Pi.zero_apply]
-
-theorem single_congr {e e' : ℤ} (he : e = e') {g g' : ∀ j : Fin (r + 1), (G k).obj (pullbackChart ι j)} (hg : g = g') :
-    FamilyFrames.single ι G e k g = FamilyFrames.single ι G e' k g' := by subst he hg; rfl
-
+open FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_isFG_hom_injective_saturated_familyFramesGradedModule_of_isFinite.FamilyFiniteGeneration (Mf)
 private theorem _root_.FamilyFiniteGeneration.monMul_single (cc : Fin (r + 1) → ℕ) (e : ℤ) (g : ∀ j : Fin (r + 1), (G k).obj (pullbackChart ι j)) :
     GradedModule.monMul (Mf ι hθ) cc (FamilyFrames.single ι G e k g)
       = FamilyFrames.single ι G (e + ∑ l, (cc l : ℤ)) k (fun j => uprod ι j cc ⨳ g j) := by
@@ -772,39 +531,8 @@ p2m_export "FamilyFiniteGeneration" "monMul_single"
 
 theorem xMul_pow_single (l : Fin (r + 1)) (n : ℕ) (e : ℤ) (g : ∀ j : Fin (r + 1), (G k).obj (pullbackChart ι j)) :
     ((Mf ι hθ).xMul l ^ n) (FamilyFrames.single ι G e k g)
-      = FamilyFrames.single ι G (e + n) k (fun j => frameUnit ι j l ^ n ⨳ g j) := by
-  rw [← GradedModule.monMul_single, monMul_single]
-  refine single_congr ?_ (funext fun j => by rw [uprod_single])
-  congr 1
-  rw [Finset.sum_eq_single l (fun m _ hm => by rw [Pi.single_eq_of_ne hm, Nat.cast_zero])
-    (fun h => absurd (Finset.mem_univ l) h), Pi.single_eq_same]
-
-theorem yEnd_single (m : Fin ny) (e : ℤ) (g : ∀ j : Fin (r + 1), (G k).obj (pullbackChart ι j)) :
-    yEnd ι G θ m (FamilyFrames.single ι G e k g)
-      = FamilyFrames.single ι G e (k + 1) (fun j => (θ m k).app (framesChart ι j) (g j)) := by
-  refine FamilyFrames.ext fun e' k' j => ?_
-  cases k' with
-  | zero =>
-    rw [yEnd_apply_zero, FamilyFrames.single_apply_of_ne_level _ _ (Nat.succ_ne_zero k).symm]; rfl
-  | succ k' =>
-    rw [yEnd_apply_succ]
-    by_cases he : e' = e
-    · subst he
-      by_cases hk : k' = k
-      · subst hk; rw [FamilyFrames.single_apply_self, FamilyFrames.single_apply_self]
-      · rw [FamilyFrames.single_apply_of_ne_level _ _ hk, FamilyFrames.single_apply_of_ne_level _ _ (by omega),
-          Pi.zero_apply, Pi.zero_apply, map_zero]
-    · rw [FamilyFrames.single_apply_of_ne_degree he, FamilyFrames.single_apply_of_ne_degree he, Pi.zero_apply,
-        Pi.zero_apply, Pi.zero_apply, Pi.zero_apply, map_zero]
-
-theorem single_mem_grade_iff (n : ℕ) (g : ∀ j : Fin (r + 1), (G k).obj (pullbackChart ι j)) :
-    FamilyFrames.single ι G (n : ℤ) k g ∈ (Mf ι hθ).grade (n : ℤ) ↔ FramesCompatible ι (G k) n g := by
-  change IsHomogeneousElem ι G (n : ℤ) (FamilyFrames.single ι G (n : ℤ) k g) ↔ _
-  rw [isHomogeneousElem_single_iff]
-  refine ⟨fun h => ?_, fun h => ⟨fun h' => absurd h' (by omega), fun _ => ?_⟩⟩
-  · have h2 := h.2 (Int.natCast_nonneg n)
-    rwa [Int.toNat_natCast] at h2
-  · rwa [Int.toNat_natCast]
+      = FamilyFrames.single ι G (e + n) k (fun j => frameUnit ι j l ^ n ⨳ g j) :=
+  _root_.FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_isFG_hom_injective_saturated_familyFramesGradedModule_of_isFinite.FamilyFiniteGeneration.xMul_pow_single l n e g
 
 open scoped IsMulCommutative in
 variable (ι hθ) in
@@ -830,10 +558,8 @@ theorem xMul_pow_eq_xAlg (l : Fin (r + 1)) (n : ℕ) : (Mf ι hθ).xMul l ^ n = 
   rw [map_pow, xAlg_X]
 
 theorem xAlg_prod (cc : Fin (r + 1) → ℕ) :
-    xAlg ι hθ (∏ l, MvPolynomial.X l ^ cc l) = GradedModule.monMul (Mf ι hθ) cc := by
-  rw [← Finset.noncommProd_eq_prod, Finset.map_noncommProd]
-  unfold GradedModule.monMul
-  exact Finset.noncommProd_congr rfl (fun l _ => by rw [map_pow, xAlg_X]) _
+    xAlg ι hθ (∏ l, MvPolynomial.X l ^ cc l) = GradedModule.monMul (Mf ι hθ) cc :=
+  _root_.FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_isFG_hom_injective_saturated_familyFramesGradedModule_of_isFinite.FamilyFiniteGeneration.xAlg_prod cc
 
 theorem xAlg_monomial (cc : Fin (r + 1) →₀ ℕ) (ρ : MvPolynomial (Fin ny) A) (f : (Mf ι hθ).M) :
     xAlg ι hθ (MvPolynomial.monomial cc ρ) f = ρ ⨳ GradedModule.monMul (Mf ι hθ) cc f := by
@@ -844,41 +570,10 @@ theorem xAlg_comm_xMul_pow (p : MvPolynomial (Fin (r + 1)) (MvPolynomial (Fin ny
     (f : (Mf ι hθ).M) : xAlg ι hθ p (((Mf ι hθ).xMul l ^ n) f) = ((Mf ι hθ).xMul l ^ n) (xAlg ι hθ p f) := by
   rw [xMul_pow_eq_xAlg, ← Module.End.mul_apply, ← map_mul, mul_comm, map_mul, Module.End.mul_apply]
 
-theorem sum_eq_degree (cc : Fin (r + 1) →₀ ℕ) : (∑ l, cc l) = cc.degree := by
-  rw [Finsupp.degree]
-  exact Finset.sum_subset (Finset.subset_univ _) (fun j _ hj => Finsupp.notMem_support_iff.mp hj) |>.symm
-
 theorem xAlg_mem_grade {p : MvPolynomial (Fin (r + 1)) (MvPolynomial (Fin ny) A)} {n' e : ℤ}
     (hp : p ∈ GradedModule.freeGrade (MvPolynomial (Fin ny) A) r n') {f : (Mf ι hθ).M} (hf : f ∈ (Mf ι hθ).grade e) :
-    xAlg ι hθ p f ∈ (Mf ι hθ).grade (e + n') := by
-  by_cases hn : 0 ≤ n'
-  · rw [GradedModule.freeGrade_of_nonneg _ _ hn, MvPolynomial.mem_homogeneousSubmodule] at hp
-    rw [p.as_sum, map_sum, LinearMap.sum_apply]
-    refine Submodule.sum_mem _ fun cf hcf => ?_
-    rw [xAlg_monomial]
-    refine Submodule.smul_mem _ _ ?_
-    have hdeg : (∑ l, (cf l : ℤ)) = n' := by
-      have h1 : cf.degree = n'.toNat := by rw [Finsupp.degree_eq_weight_one]; exact hp (MvPolynomial.mem_support_iff.mp hcf)
-      rw [← Int.toNat_of_nonneg hn, ← h1, ← sum_eq_degree]; push_cast; rfl
-    rw [← hdeg]
-    exact GradedModule.monMul_mem_grade _ cf e f hf
-  · have hp0 : p = 0 := by simpa [GradedModule.freeGrade, hn] using hp
-    rw [hp0, map_zero, LinearMap.zero_apply]; exact Submodule.zero_mem _
-
-theorem freeGrade_mul_mem {p p' : MvPolynomial (Fin (r + 1)) (MvPolynomial (Fin ny) A)} {n₁ n₂ : ℤ}
-    (hp : p ∈ GradedModule.freeGrade (MvPolynomial (Fin ny) A) r n₁)
-    (hp' : p' ∈ GradedModule.freeGrade (MvPolynomial (Fin ny) A) r n₂) :
-    p * p' ∈ GradedModule.freeGrade (MvPolynomial (Fin ny) A) r (n₁ + n₂) := by
-  by_cases h₁ : 0 ≤ n₁
-  · by_cases h₂ : 0 ≤ n₂
-    · rw [GradedModule.freeGrade_of_nonneg _ _ h₁, MvPolynomial.mem_homogeneousSubmodule] at hp
-      rw [GradedModule.freeGrade_of_nonneg _ _ h₂, MvPolynomial.mem_homogeneousSubmodule] at hp'
-      rw [GradedModule.freeGrade_of_nonneg _ _ (by omega), MvPolynomial.mem_homogeneousSubmodule, Int.toNat_add h₁ h₂]
-      exact hp.mul hp'
-    · have : p' = 0 := by simpa [GradedModule.freeGrade, h₂] using hp'
-      rw [this, mul_zero]; exact Submodule.zero_mem _
-  · have : p = 0 := by simpa [GradedModule.freeGrade, h₁] using hp
-    rw [this, zero_mul]; exact Submodule.zero_mem _
+    xAlg ι hθ p f ∈ (Mf ι hθ).grade (e + n') :=
+  _root_.FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_isFG_hom_injective_saturated_familyFramesGradedModule_of_isFinite.FamilyFiniteGeneration.xAlg_mem_grade hp hf
 
 end Algebra
 
@@ -916,10 +611,12 @@ theorem mem_F_grade_iff (e : ℤ) (p : (F (ny := ny) 𝔤).M) :
 theorem F_xMul_apply (l : Fin (r + 1)) (p : (F (ny := ny) 𝔤).M) (a : Fin 𝔤.m) :
     (F (ny := ny) 𝔤).xMul l p a = (MvPolynomial.X l : Rx) * (show Rx from p a) := rfl
 
+open FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_isFG_hom_injective_saturated_familyFramesGradedModule_of_isFinite.FamilyFiniteGeneration (Mf)
 variable (hθ) in
 
 def gen (a : Fin 𝔤.m) : (Mf ι hθ).M := FamilyFrames.single ι G (𝔤.d₁ : ℤ) 0 (𝔤.sg a)
 
+open FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_isFG_hom_injective_saturated_familyFramesGradedModule_of_isFinite.FamilyFiniteGeneration (single_mem_grade_iff)
 theorem gen_mem (a : Fin 𝔤.m) : gen hθ 𝔤 a ∈ (Mf ι hθ).grade (𝔤.d₁ : ℤ) :=
   (single_mem_grade_iff _ _).mpr (𝔤.compat a)
 
@@ -1044,6 +741,7 @@ theorem Sat.sum {e : ℤ} {ι' : Type} (S : Finset ι') {f : ι' → (Mf ι hθ)
     rw [Finset.sum_insert hi]
     exact (hf i (Finset.mem_insert_self i S)).add (ih fun i' hi' => hf i' (Finset.mem_insert_of_mem hi'))
 
+open FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_isFG_hom_injective_saturated_familyFramesGradedModule_of_isFinite.FamilyFiniteGeneration (freeGrade_mul_mem)
 theorem Sat.xAlg {e n' : ℤ} {f : (Mf ι hθ).M} (hf : Sat hθ 𝔤 l e f) {P' : MvPolynomial (Fin (r + 1)) (MvPolynomial (Fin ny) A)}
     (hP' : P' ∈ GradedModule.freeGrade (MvPolynomial (Fin ny) A) r n') : Sat hθ 𝔤 l (e + n') (xAlg ι hθ P' f) := by
   obtain ⟨N, p, hp, hΦ⟩ := hf
@@ -1076,6 +774,8 @@ theorem Sat.of_xMul_pow {e : ℤ} {f : (Mf ι hθ).M} (n : ℕ) (hf : Sat hθ �
   · rwa [show e + (n : ℤ) + N = e + ((N + n : ℕ) : ℤ) by push_cast; ring] at hp
   · rw [hΦ, ← Module.End.mul_apply, ← pow_add]
 
+open FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_forall_exists_res_eq_frameUnit_pow_smul_res_and_span_eq_top.SerreGenerationFrames (basicOpen_frameUnit)
+open FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_isFG_hom_injective_saturated_familyFramesGradedModule_of_isFinite.FamilyFiniteGeneration (single_zero')
 theorem sat_single_of_apply_eq_zero {k : ℕ} (hq : (G k).IsQuasicoherent) {n : ℕ}
     {g : ∀ j : Fin (r + 1), (G k).obj (pullbackChart ι j)} (hg : FramesCompatible ι (G k) n g) (h0 : g l = 0) :
     Sat hθ 𝔤 l (n : ℤ) (FamilyFrames.single ι G (n : ℤ) k g) := by
@@ -1094,6 +794,8 @@ theorem sat_single_of_apply_eq_zero {k : ℕ} (hq : (G k).IsQuasicoherent) {n : 
   rw [map_zero, xMul_pow_single, hz, single_zero']
   rfl
 
+open FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_isFG_hom_injective_saturated_familyFramesGradedModule_of_isFinite.FamilyFiniteGeneration (framesCompatible_sub)
+open FermatProofs.S_AlgebraicGeometry_OModulePresheaf_subsingleton_HSucc_tensor_twist_of_subsingleton_H_shift_familyFramesGradedModule.GradedModuleRetraction (single_add' single_congr)
 theorem sat_single_congr {k : ℕ} (hq : (G k).IsQuasicoherent) {n : ℕ}
     {g g' : ∀ j : Fin (r + 1), (G k).obj (pullbackChart ι j)} (hg : FramesCompatible ι (G k) n g) (hg' : FramesCompatible ι (G k) n g')
     (hl : g l = g' l) (h : Sat hθ 𝔤 l (n : ℤ) (FamilyFrames.single ι G (n : ℤ) k g')) :
@@ -1123,15 +825,13 @@ def GoodAt (k : ℕ) (z : (G k).obj (pullbackChart ι l)) : Prop :=
 
 variable {k : ℕ}
 
+open FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_isFG_hom_injective_saturated_familyFramesGradedModule_of_isFinite.FamilyFiniteGeneration (single_zero')
 theorem goodAt_zero : GoodAt hθ 𝔤 l k 0 :=
   ⟨0, fun _ => 0, FramesCompatible.zero _ _, by rw [single_zero']; exact sat_zero _, rfl⟩
 
 theorem framesCompatible_pow_smul {F : OModulePresheaf q} {n : ℕ} {g : ∀ j : Fin (r + 1), F.obj (pullbackChart ι j)}
-    (hg : FramesCompatible ι F n g) (e : ℕ) : FramesCompatible ι F (n + e) (fun j => frameUnit ι j l ^ e ⨳ g j) := by
-  have h := framesCompatible_unitProd_smul hg (Pi.single l e)
-  rw [Finset.sum_eq_single l (fun m _ hm => by rw [Pi.single_eq_of_ne hm]) (fun h => absurd (Finset.mem_univ l) h),
-    Pi.single_eq_same] at h
-  simpa only [uprod_single] using h
+    (hg : FramesCompatible ι F n g) (e : ℕ) : FramesCompatible ι F (n + e) (fun j => frameUnit ι j l ^ e ⨳ g j) :=
+  _root_.FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_isFG_hom_injective_saturated_familyFramesGradedModule_of_isFinite.FamilyFiniteGeneration.framesCompatible_pow_smul hg e
 
 theorem GoodAt.bump {z : (G k).obj (pullbackChart ι l)} {n : ℕ} {g : ∀ j : Fin (r + 1), (G k).obj (pullbackChart ι j)}
     (hg : FramesCompatible ι (G k) n g) (hs : Sat hθ 𝔤 l (n : ℤ) (FamilyFrames.single ι G (n : ℤ) k g)) (hz : g l = z) (e : ℕ) :
@@ -1142,6 +842,7 @@ theorem GoodAt.bump {z : (G k).obj (pullbackChart ι l)} {n : ℕ} {g : ∀ j : 
   have h := hs.xMul_pow l e
   rwa [xMul_pow_single, ← Nat.cast_add] at h
 
+open FermatProofs.S_AlgebraicGeometry_OModulePresheaf_subsingleton_HSucc_tensor_twist_of_subsingleton_H_shift_familyFramesGradedModule.GradedModuleRetraction (single_add')
 theorem GoodAt.add {z z' : (G k).obj (pullbackChart ι l)} (h : GoodAt hθ 𝔤 l k z) (h' : GoodAt hθ 𝔤 l k z') :
     GoodAt hθ 𝔤 l k (z + z') := by
   obtain ⟨n, g, hg, hs, hz⟩ := h
@@ -1163,6 +864,8 @@ theorem GoodAt.sum {ι' : Type} (S : Finset ι') {z : ι' → (G k).obj (pullbac
     rw [Finset.sum_insert hi]
     exact (h i (Finset.mem_insert_self i S)).add (ih fun i' hi' => h i' (Finset.mem_insert_of_mem hi'))
 
+open FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_isFG_hom_injective_saturated_familyFramesGradedModule_of_isFinite.FamilyFiniteGeneration (single_C_smul)
+open FermatProofs.S_AlgebraicGeometry_OModulePresheaf_subsingleton_HSucc_tensor_twist_of_subsingleton_H_shift_familyFramesGradedModule.GradedModuleRetraction (framesCompatible_unitProd_smul uprod)
 theorem GoodAt.smul_const_uprod {z : (G k).obj (pullbackChart ι l)} (h : GoodAt hθ 𝔤 l k z) (a : A) (cc : Fin (r + 1) → ℕ) :
     GoodAt hθ 𝔤 l k
       (((Scheme.TwoAffineOpenCover.algebraOfHom q (pullbackChart ι l)).algebraMap a * uprod ι l cc) ⨳ z) := by
@@ -1176,6 +879,7 @@ theorem GoodAt.smul_const_uprod {z : (G k).obj (pullbackChart ι l)} (h : GoodAt
     show a ⨳ (uprod ι l cc ⨳ g l) = _
     rw [hz, ← smul_assoc, Algebra.smul_def]
 
+open FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_isFG_hom_injective_saturated_familyFramesGradedModule_of_isFinite.FamilyFiniteGeneration (algebraMap_eq_app_awayToSection)
 theorem GoodAt.smul_fun [IsClosedImmersion ι] (hιq : ι ≫ ProjSpace.π A r = q) {z : (G k).obj (pullbackChart ι l)}
     (h : GoodAt hθ 𝔤 l k z) (gf : Γ(P, pullbackChart ι l)) : GoodAt hθ 𝔤 l k (gf ⨳ z) := by
   subst hιq
@@ -1185,6 +889,7 @@ theorem GoodAt.smul_fun [IsClosedImmersion ι] (hιq : ι ≫ ProjSpace.π A r =
   rw [← algebraMap_eq_app_awayToSection ι l (a cf)]
   exact h.smul_const_uprod (a cf) cf
 
+open FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_isFG_hom_injective_saturated_familyFramesGradedModule_of_isFinite.FamilyFiniteGeneration (framesCompatible_app yEnd_single)
 theorem GoodAt.app {w : (G k).obj (pullbackChart ι l)} (h : GoodAt hθ 𝔤 l k w) (m : Fin ny) :
     GoodAt hθ 𝔤 l (k + 1) ((θ m k).app (framesChart ι l) w) := by
   obtain ⟨n, g, hg, hs, hz⟩ := h
@@ -1251,22 +956,7 @@ theorem sat_single [IsClosedImmersion ι] (hιq : ι ≫ ProjSpace.π A r = q)
   rw [Nat.cast_add, ← xMul_pow_single] at hs2
   exact Sat.of_xMul_pow n' hs2
 
-theorem eq_sum_single {e : ℤ} {f : (Mf ι hθ).M} (hf : f ∈ (Mf ι hθ).grade e) :
-    f = ∑ k ∈ hf.2.2.2.toFinset, FamilyFrames.single ι G e k (f e k) := by
-  refine FamilyFrames.ext fun e' k' j => ?_
-  rw [sum_apply']
-  by_cases he : e' = e
-  · subst he
-    rw [Finset.sum_eq_single k' (fun k _ hk => by rw [FamilyFrames.single_apply_of_ne_level _ _ (Ne.symm hk), Pi.zero_apply])
-      (fun hk => by
-        have h0 : f e' k' = 0 := by
-          by_contra h
-          exact hk (hf.2.2.2.mem_toFinset.mpr h)
-        rw [FamilyFrames.single_apply_self, h0]; rfl)]
-    rw [FamilyFrames.single_apply_self]
-  · rw [show f e' k' j = 0 from congrFun (congrFun (hf.1 e' he) k') j]
-    exact (Finset.sum_eq_zero fun k _ => by rw [FamilyFrames.single_apply_of_ne_degree he, Pi.zero_apply, Pi.zero_apply]).symm
-
+open FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_isFG_hom_injective_saturated_familyFramesGradedModule_of_isFinite.FamilyFiniteGeneration (Mf eq_sum_single)
 theorem sat_of_mem_grade [IsClosedImmersion ι] (hιq : ι ≫ ProjSpace.π A r = q)
     (hgen : ∀ (k : ℕ) (U : P.affineOpens), (⨆ m : Fin ny, LinearMap.range ((θ m k).app U)) = ⊤)
     (hq : ∀ k, (G k).IsQuasicoherent) {e : ℤ} {f : (Mf ι hθ).M} (hf : f ∈ (Mf ι hθ).grade e) : Sat hθ 𝔤 l e f := by
@@ -1316,7 +1006,7 @@ end FamilyFiniteGeneration
 
 end
 
-theorem solution
+theorem _root_.AlgebraicGeometry.OModulePresheaf.exists_isFG_hom_injective_saturated_familyFramesGradedModule
     {A : Type u} [CommRing A] {r : ℕ} {P : Scheme.{u}}
     (ι : P ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (r + 1)) A)) [IsClosedImmersion ι]
     {q : P ⟶ Spec (CommRingCat.of A)} (hιq : ι ≫ ProjSpace.π A r = q)
@@ -1333,31 +1023,6 @@ theorem solution
   FamilyFiniteGeneration.main ι hιq G hc hq θ hθ hgen
 end S_AlgebraicGeometry_OModulePresheaf_exists_isFG_hom_injective_saturated_familyFramesGradedModule
 end FermatProofs
-end
-section
-
-set_option autoImplicit false
-
-open CategoryTheory AlgebraicGeometry
-
-universe u
-
-attribute [local instance] MvPolynomial.gradedAlgebra
-
-theorem AlgebraicGeometry.OModulePresheaf.exists_isFG_hom_injective_saturated_familyFramesGradedModule
-    {A : Type u} [CommRing A] {r : ℕ} {P : Scheme.{u}}
-    (ι : P ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (r + 1)) A)) [IsClosedImmersion ι]
-    {q : P ⟶ Spec (CommRingCat.of A)} (hιq : ι ≫ ProjSpace.π A r = q)
-    (G : ℕ → OModulePresheaf q) (hc : ∀ k, (G k).IsCoherent) (hq : ∀ k, (G k).IsQuasicoherent)
-    {s : ℕ} (θ : Fin s → ∀ k : ℕ, OModulePresheaf.AffHom (G k) (G (k + 1))) (hθ : OModulePresheaf.YComm G θ)
-    (hgen : ∀ (k : ℕ) (U : P.affineOpens), (⨆ m : Fin s, LinearMap.range ((θ m k).app U)) = ⊤) :
-    ∃ (D : ProjSpaceCech.GradedModule (MvPolynomial (Fin s) A) r) (_ : ProjSpaceCech.GradedModule.IsFinitelyGeneratedGradedModule D)
-      (h : ProjSpaceCech.GradedModule.Hom D (OModulePresheaf.familyFramesGradedModule ι G θ hθ)),
-      Function.Injective h.toLinearMap ∧
-      ∀ (e : ℤ) (f : (OModulePresheaf.familyFramesGradedModule ι G θ hθ).M),
-        f ∈ (OModulePresheaf.familyFramesGradedModule ι G θ hθ).grade e → ∀ l : Fin (r + 1),
-          ∃ (N : ℕ) (f' : D.M), f' ∈ D.grade (e + N) ∧
-            h.toLinearMap f' = ((OModulePresheaf.familyFramesGradedModule ι G θ hθ).xMul l ^ N) f := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_isFG_hom_injective_saturated_familyFramesGradedModule.solution
 end
 section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_forall_subsingleton_HSucc_tensor_twist_of_forall_ker_eq_pow_smul_top
@@ -1379,7 +1044,7 @@ theorem exists_fin_span_eq {A : Type u} [CommRing A] [IsNoetherianRing A] (I : I
 end UniformGradedVanishing
 
 open _root_.AlgebraicGeometry.OModulePresheaf in
-theorem solution
+theorem _root_.AlgebraicGeometry.OModulePresheaf.exists_forall_subsingleton_HSucc_tensor_twist_of_forall_ker_eq_pow_smul_top
     {A : Type u} [CommRing A] [IsNoetherianRing A] (I : Ideal A)
     {r : ℕ} {P : Scheme.{u}} (ι : P ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (r + 1)) A))
     [IsClosedImmersion ι] {q : P ⟶ Spec (CommRingCat.of A)} (hιq : ι ≫ ProjSpace.π A r = q)
@@ -1416,33 +1081,6 @@ theorem solution
     ι K hKq θ hcomm d k i hv
 end S_AlgebraicGeometry_OModulePresheaf_exists_forall_subsingleton_HSucc_tensor_twist_of_forall_ker_eq_pow_smul_top
 end FermatProofs
-end
-section
-attribute [-instance] AlgebraicGeometry.OModulePresheaf.familyFramesGradedModule.moduleBase AlgebraicGeometry.OModulePresheaf.FamilyFrames.module AlgebraicGeometry.OModulePresheaf.FamilyFrames.addCommGroup
-
-set_option autoImplicit false
-
-open CategoryTheory AlgebraicGeometry
-
-universe u
-
-attribute [local instance] MvPolynomial.gradedAlgebra
-
-theorem AlgebraicGeometry.OModulePresheaf.exists_forall_subsingleton_HSucc_tensor_twist_of_forall_ker_eq_pow_smul_top
-    {A : Type u} [CommRing A] [IsNoetherianRing A] (I : Ideal A)
-    {r : ℕ} {P : Scheme.{u}} (ι : P ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (r + 1)) A))
-    [IsClosedImmersion ι] {q : P ⟶ Spec (CommRingCat.of A)} (hιq : ι ≫ ProjSpace.π A r = q)
-    (F : ℕ → OModulePresheaf q) (hc : ∀ k, (F k).IsCoherent) (hq : ∀ k, (F k).IsQuasicoherent)
-    (φ : ∀ k, OModulePresheaf.AffHom (F (k + 1)) (F k))
-    (hφs : ∀ (k : ℕ) (U : P.affineOpens), Function.Surjective ((φ k).app U))
-    (hφk : ∀ (k : ℕ) (U : P.affineOpens),
-      LinearMap.ker ((φ k).app U) = I ^ (k + 1) • (⊤ : Submodule A ((F (k + 1)).obj U.1)))
-    (K : ℕ → OModulePresheaf q) (hKc : ∀ k, (K k).IsCoherent) (hKq : ∀ k, (K k).IsQuasicoherent)
-    (j : ∀ k, OModulePresheaf.AffHom (K k) (F (k + 1)))
-    (hji : ∀ (k : ℕ) (U : P.affineOpens), Function.Injective ((j k).app U))
-    (hjr : ∀ (k : ℕ) (U : P.affineOpens), LinearMap.range ((j k).app U) = LinearMap.ker ((φ k).app U)) :
-    ∃ d₀ : ℕ, ∀ d : ℕ, d₀ ≤ d → ∀ (k i : ℕ),
-      Subsingleton (((K k).tensor (ProjSpace.twist q ι d)).HSucc (ProjSpace.stdCoverPullback ι) i) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_forall_subsingleton_HSucc_tensor_twist_of_forall_ker_eq_pow_smul_top.solution
 end
 section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_forall_surjective_H0Map_tensorMap_twist_of_forall_ker_eq_pow_smul_top
@@ -1483,7 +1121,7 @@ theorem affHom_tensor_ext {F₁ G F₂ : OModulePresheaf q} (α β : OModulePres
   exact LinearMap.congr_fun key t
 
 include hιq hc hq hφs hφk in
-theorem main :
+theorem _root_.AlgebraicGeometry.OModulePresheaf.exists_forall_surjective_H0Map_tensorMap_twist_of_forall_ker_eq_pow_smul_top :
     ∃ d₀ : ℕ, ∀ d : ℕ, d₀ ≤ d → ∀ k : ℕ,
       Function.Surjective
         ((OModulePresheaf.AffHom.tensorMap (φ k) (OModulePresheaf.AffHom.id (ProjSpace.twist q ι d))).H0Map
@@ -1528,47 +1166,8 @@ theorem main :
 
 end UniformSectionLifting
 
-theorem solution
-    {A : Type u} [CommRing A] [IsNoetherianRing A] (I : Ideal A)
-    {r : ℕ} {P : Scheme.{u}} (ι : P ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (r + 1)) A))
-    [IsClosedImmersion ι] {q : P ⟶ Spec (CommRingCat.of A)} (hιq : ι ≫ ProjSpace.π A r = q) [IsSeparated q]
-    (F : ℕ → OModulePresheaf q) (hc : ∀ k, (F k).IsCoherent) (hq : ∀ k, (F k).IsQuasicoherent)
-    (φ : ∀ k, OModulePresheaf.AffHom (F (k + 1)) (F k))
-    (hφs : ∀ (k : ℕ) (U : P.affineOpens), Function.Surjective ((φ k).app U))
-    (hφk : ∀ (k : ℕ) (U : P.affineOpens),
-      LinearMap.ker ((φ k).app U) = I ^ (k + 1) • (⊤ : Submodule A ((F (k + 1)).obj U.1))) :
-    ∃ d₀ : ℕ, ∀ d : ℕ, d₀ ≤ d → ∀ k : ℕ,
-      Function.Surjective
-        ((OModulePresheaf.AffHom.tensorMap (φ k) (OModulePresheaf.AffHom.id (ProjSpace.twist q ι d))).H0Map
-          (ProjSpace.stdCoverPullback ι)) :=
-  UniformSectionLifting.main I ι hιq F hc hq φ hφs hφk
 end S_AlgebraicGeometry_OModulePresheaf_exists_forall_surjective_H0Map_tensorMap_twist_of_forall_ker_eq_pow_smul_top
 end FermatProofs
-end
-section
-attribute [-instance] AlgebraicGeometry.OModulePresheaf.familyFramesGradedModule.moduleBase AlgebraicGeometry.OModulePresheaf.FamilyFrames.module AlgebraicGeometry.OModulePresheaf.FamilyFrames.addCommGroup
-
-set_option autoImplicit false
-
-open CategoryTheory AlgebraicGeometry
-
-universe u
-
-attribute [local instance] MvPolynomial.gradedAlgebra
-
-theorem AlgebraicGeometry.OModulePresheaf.exists_forall_surjective_H0Map_tensorMap_twist_of_forall_ker_eq_pow_smul_top
-    {A : Type u} [CommRing A] [IsNoetherianRing A] (I : Ideal A)
-    {r : ℕ} {P : Scheme.{u}} (ι : P ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (r + 1)) A))
-    [IsClosedImmersion ι] {q : P ⟶ Spec (CommRingCat.of A)} (hιq : ι ≫ ProjSpace.π A r = q) [IsSeparated q]
-    (F : ℕ → OModulePresheaf q) (hc : ∀ k, (F k).IsCoherent) (hq : ∀ k, (F k).IsQuasicoherent)
-    (φ : ∀ k, OModulePresheaf.AffHom (F (k + 1)) (F k))
-    (hφs : ∀ (k : ℕ) (U : P.affineOpens), Function.Surjective ((φ k).app U))
-    (hφk : ∀ (k : ℕ) (U : P.affineOpens),
-      LinearMap.ker ((φ k).app U) = I ^ (k + 1) • (⊤ : Submodule A ((F (k + 1)).obj U.1))) :
-    ∃ d₀ : ℕ, ∀ d : ℕ, d₀ ≤ d → ∀ k : ℕ,
-      Function.Surjective
-        ((OModulePresheaf.AffHom.tensorMap (φ k) (OModulePresheaf.AffHom.id (ProjSpace.twist q ι d))).H0Map
-          (ProjSpace.stdCoverPullback ι)) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_forall_surjective_H0Map_tensorMap_twist_of_forall_ker_eq_pow_smul_top.solution
 end
 section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_isCoherent_forall_surjective_of_forall_ker_eq_pow_smul_top_of_isClosedImmersion
@@ -1607,7 +1206,7 @@ theorem exists_compatible_lifts {T : ℕ → Type u} (f : ∀ k, T (k + 1) → T
   exact ⟨σ, rfl, fun k l => hg k (σ k l)⟩
 
 include hιq hc hq hφs hφk in
-theorem main :
+theorem _root_.AlgebraicGeometry.OModulePresheaf.exists_isCoherent_forall_surjective_of_forall_ker_eq_pow_smul_top_of_isClosedImmersion :
     ∃ (E : OModulePresheaf q) (θ : ∀ k, OModulePresheaf.AffHom E (F k)),
       E.IsCoherent ∧ E.IsQuasicoherent ∧
       (∀ (k : ℕ) (U : P.affineOpens), Function.Surjective ((θ k).app U)) ∧
@@ -1635,48 +1234,8 @@ theorem main :
 
 end UniformGeneration
 
-theorem solution
-    {A : Type u} [CommRing A] [IsNoetherianRing A] (I : Ideal A)
-    {r : ℕ} {P : Scheme.{u}} (ι : P ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (r + 1)) A))
-    [IsClosedImmersion ι] {q : P ⟶ Spec (CommRingCat.of A)} (hιq : ι ≫ ProjSpace.π A r = q)
-    (F : ℕ → OModulePresheaf q) (hc : ∀ k, (F k).IsCoherent) (hq : ∀ k, (F k).IsQuasicoherent)
-    (φ : ∀ k, OModulePresheaf.AffHom (F (k + 1)) (F k))
-    (hφs : ∀ (k : ℕ) (U : P.affineOpens), Function.Surjective ((φ k).app U))
-    (hφk : ∀ (k : ℕ) (U : P.affineOpens),
-      LinearMap.ker ((φ k).app U) = I ^ (k + 1) • (⊤ : Submodule A ((F (k + 1)).obj U.1))) :
-    ∃ (E : OModulePresheaf q) (θ : ∀ k, OModulePresheaf.AffHom E (F k)),
-      E.IsCoherent ∧ E.IsQuasicoherent ∧
-      (∀ (k : ℕ) (U : P.affineOpens), Function.Surjective ((θ k).app U)) ∧
-      (∀ (k : ℕ) (U : P.affineOpens), (φ k).app U ∘ₗ (θ (k + 1)).app U = (θ k).app U) :=
-  UniformGeneration.main I ι hιq F hc hq φ hφs hφk
 end S_AlgebraicGeometry_OModulePresheaf_exists_isCoherent_forall_surjective_of_forall_ker_eq_pow_smul_top_of_isClosedImmersion
 end FermatProofs
-end
-section
-attribute [-instance] AlgebraicGeometry.ProjSpace.twistObj.addCommGroup AlgebraicGeometry.ProjSpace.twistFam.module AlgebraicGeometry.ProjSpace.twistObj.module AlgebraicGeometry.ProjSpace.twistObj.moduleSections AlgebraicGeometry.ProjSpace.twistFam.addCommGroup ProjSpaceCech.GradedModule.H.module ProjSpaceCech.GradedModule.H.addCommGroup ProjSpaceCech.GradedModule.sec.instAdd ProjSpaceCech.GradedModule.sec.instNeg ProjSpaceCech.GradedModule.addCommGroup₂ ProjSpaceCech.GradedModule.Frac.setoid ProjSpaceCech.GradedModule.modR ProjSpaceCech.GradedModule.sec.instModule ProjSpaceCech.GradedModule.sec.instAddCommGroup ProjSpaceCech.GradedModule.sec.instZero ProjSpaceCech.GradedModule.Presentation.fJ ProjSpaceCech.GradedModule.sec.instSMul ProjSpaceCech.Twist.H.module ProjSpaceCech.Idx.instFintype ProjSpaceCech.Twist.H.addCommGroup ProjSpaceCech.Idx.instDecidableEq ProjSpaceCech.Twist.Mon.instDecidableEq ProjSpaceCech.Twist.cochain.instAddCommGroup ProjSpaceCech.Twist.cochain.instModule AlgebraicGeometry.OModulePresheaf.familyFramesGradedModule.moduleBase AlgebraicGeometry.OModulePresheaf.FamilyFrames.module AlgebraicGeometry.OModulePresheaf.FamilyFrames.addCommGroup AlgebraicGeometry.OModulePresheaf.instSubsingletonObjZero AlgebraicGeometry.OModulePresheaf.moduleSectionsHomSub AlgebraicGeometry.OModulePresheaf.smulSections
-attribute [-simp] AlgebraicGeometry.ProjSpace.twistObj.mk.injEq AlgebraicGeometry.ProjSpace.twistObj.zero_val AlgebraicGeometry.ProjSpace.twistObj.add_val AlgebraicGeometry.ProjSpace.twist_res_val AlgebraicGeometry.ProjSpace.twist_smul_val AlgebraicGeometry.ProjSpace.twistGradeToObj_val AlgebraicGeometry.ProjSpace.twistObj.smul_val AlgebraicGeometry.ProjSpace.twistGradeEquiv_apply_val AlgebraicGeometry.ProjSpace.twistObj.mk.sizeOf_spec ProjSpaceCech.GradedModule.mk.injEq ProjSpaceCech.GradedModule.mk.sizeOf_spec ProjSpaceCech.GradedModule.Frac.mk.sizeOf_spec ProjSpaceCech.GradedModule.Presentation.mk.injEq ProjSpaceCech.GradedModule.Frac.mk.injEq ProjSpaceCech.GradedModule.Presentation.mk.sizeOf_spec ProjSpaceCech.GradedModule.Hom.shift_toLinearMap ProjSpaceCech.GradedModule.Hom.mk.sizeOf_spec ProjSpaceCech.GradedModule.Hom.mk.injEq AlgebraicGeometry.OModulePresheaf.prod_obj AlgebraicGeometry.OModulePresheaf.restrOpen_obj AlgebraicGeometry.OModulePresheaf.DevissageStep.mk.injEq AlgebraicGeometry.OModulePresheaf.pushforward_obj AlgebraicGeometry.OModulePresheaf.im_obj AlgebraicGeometry.OModulePresheaf.pow_obj AlgebraicGeometry.OModulePresheaf.fstHom_app AlgebraicGeometry.OModulePresheaf.ker_obj AlgebraicGeometry.OModulePresheaf.coker_obj AlgebraicGeometry.OModulePresheaf.DevissageStep.mk.sizeOf_spec AlgebraicGeometry.Scheme.OrderedAffineCover.preimage_U AlgebraicGeometry.OModulePresheaf.sndHom_app AlgebraicGeometry.OModulePresheaf.internalHom.ofAffHom_apply AlgebraicGeometry.OModulePresheaf.internalHom.toAffHom_app
-
-set_option autoImplicit false
-
-open CategoryTheory AlgebraicGeometry
-
-universe u
-
-attribute [local instance] MvPolynomial.gradedAlgebra
-
-theorem AlgebraicGeometry.OModulePresheaf.exists_isCoherent_forall_surjective_of_forall_ker_eq_pow_smul_top_of_isClosedImmersion
-    {A : Type u} [CommRing A] [IsNoetherianRing A] (I : Ideal A)
-    {r : ℕ} {P : Scheme.{u}} (ι : P ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (r + 1)) A))
-    [IsClosedImmersion ι] {q : P ⟶ Spec (CommRingCat.of A)} (hιq : ι ≫ ProjSpace.π A r = q)
-    (F : ℕ → OModulePresheaf q) (hc : ∀ k, (F k).IsCoherent) (hq : ∀ k, (F k).IsQuasicoherent)
-    (φ : ∀ k, OModulePresheaf.AffHom (F (k + 1)) (F k))
-    (hφs : ∀ (k : ℕ) (U : P.affineOpens), Function.Surjective ((φ k).app U))
-    (hφk : ∀ (k : ℕ) (U : P.affineOpens),
-      LinearMap.ker ((φ k).app U) = I ^ (k + 1) • (⊤ : Submodule A ((F (k + 1)).obj U.1))) :
-    ∃ (E : OModulePresheaf q) (θ : ∀ k, OModulePresheaf.AffHom E (F k)),
-      E.IsCoherent ∧ E.IsQuasicoherent ∧
-      (∀ (k : ℕ) (U : P.affineOpens), Function.Surjective ((θ k).app U)) ∧
-      (∀ (k : ℕ) (U : P.affineOpens), (φ k).app U ∘ₗ (θ (k + 1)).app U = (θ k).app U) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_isCoherent_forall_surjective_of_forall_ker_eq_pow_smul_top_of_isClosedImmersion.solution
 end
 section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_AffHom_exists_isQuasicoherent_surjective_ker_eq_range
@@ -1839,7 +1398,7 @@ theorem main (hHq : H.IsQuasicoherent) (hGq : G.IsQuasicoherent) :
 
 end AffHomCokernel
 
-theorem solution
+theorem _root_.AlgebraicGeometry.OModulePresheaf.AffHom.exists_isQuasicoherent_surjective_ker_eq_range
     {A : Type u} [CommRing A] {P : Scheme.{u}} {q : P ⟶ Spec (CommRingCat.of A)}
     {H G : OModulePresheaf q} (hHq : H.IsQuasicoherent) (hGq : G.IsQuasicoherent)
     (h : OModulePresheaf.AffHom H G) :
@@ -1850,23 +1409,6 @@ theorem solution
   AffHomCokernel.main h hHq hGq
 end S_AlgebraicGeometry_OModulePresheaf_AffHom_exists_isQuasicoherent_surjective_ker_eq_range
 end FermatProofs
-end
-section
-
-set_option autoImplicit false
-
-open CategoryTheory AlgebraicGeometry
-
-universe u
-
-theorem AlgebraicGeometry.OModulePresheaf.AffHom.exists_isQuasicoherent_surjective_ker_eq_range
-    {A : Type u} [CommRing A] {P : Scheme.{u}} {q : P ⟶ Spec (CommRingCat.of A)}
-    {H G : OModulePresheaf q} (hHq : H.IsQuasicoherent) (hGq : G.IsQuasicoherent)
-    (h : OModulePresheaf.AffHom H G) :
-    ∃ (G' : OModulePresheaf q) (ρ : OModulePresheaf.AffHom G G'),
-      (G.IsCoherent → G'.IsCoherent) ∧ G'.IsQuasicoherent ∧
-      (∀ U : P.affineOpens, Function.Surjective (ρ.app U)) ∧
-      (∀ U : P.affineOpens, LinearMap.ker (ρ.app U) = LinearMap.range (h.app U)) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_OModulePresheaf_AffHom_exists_isQuasicoherent_surjective_ker_eq_range.solution
 end
 section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_isCoherent_forall_ker_eq_pow_smul_top_of_forall_ker_eq_range_sup
@@ -1986,7 +1528,7 @@ end Card
 
 end CoherentOfPresentation
 
-theorem solution
+theorem _root_.AlgebraicGeometry.OModulePresheaf.exists_isCoherent_forall_ker_eq_pow_smul_top_of_forall_ker_eq_range_sup
     {A : Type u} [CommRing A] (I : Ideal A) {P : Scheme.{u}} {q : P ⟶ Spec (CommRingCat.of A)}
     {H G : OModulePresheaf q} (hHq : H.IsQuasicoherent) (hGc : G.IsCoherent) (hGq : G.IsQuasicoherent)
     (h : OModulePresheaf.AffHom H G)
@@ -2012,36 +1554,6 @@ end S_AlgebraicGeometry_OModulePresheaf_exists_isCoherent_forall_ker_eq_pow_smul
 end FermatProofs
 end
 section
-
-set_option autoImplicit false
-
-open CategoryTheory AlgebraicGeometry
-
-universe u
-
-theorem AlgebraicGeometry.OModulePresheaf.exists_isCoherent_forall_ker_eq_pow_smul_top_of_forall_ker_eq_range_sup
-    {A : Type u} [CommRing A] (I : Ideal A) {P : Scheme.{u}} {q : P ⟶ Spec (CommRingCat.of A)}
-    {H G : OModulePresheaf q} (hHq : H.IsQuasicoherent) (hGc : G.IsCoherent) (hGq : G.IsQuasicoherent)
-    (h : OModulePresheaf.AffHom H G)
-    (F : ℕ → OModulePresheaf q) (φ : ∀ k, OModulePresheaf.AffHom (F (k + 1)) (F k))
-    (ψ : ∀ k, OModulePresheaf.AffHom G (F k))
-    (hψs : ∀ (k : ℕ) (U : P.affineOpens), Function.Surjective ((ψ k).app U))
-    (hψk : ∀ (k : ℕ) (U : P.affineOpens),
-      LinearMap.ker ((ψ k).app U)
-        = LinearMap.range (h.app U) ⊔ I ^ (k + 1) • (⊤ : Submodule A (G.obj U.1)))
-    (hψc : ∀ (k : ℕ) (U : P.affineOpens), (φ k).app U ∘ₗ (ψ (k + 1)).app U = (ψ k).app U) :
-    ∃ (G' : OModulePresheaf q) (ρ : OModulePresheaf.AffHom G G')
-      (ψ' : ∀ k, OModulePresheaf.AffHom G' (F k)),
-      G'.IsCoherent ∧ G'.IsQuasicoherent ∧
-      (∀ U : P.affineOpens, Function.Surjective (ρ.app U)) ∧
-      (∀ U : P.affineOpens, LinearMap.ker (ρ.app U) = LinearMap.range (h.app U)) ∧
-      (∀ (k : ℕ) (U : P.affineOpens), (ψ' k).app U ∘ₗ ρ.app U = (ψ k).app U) ∧
-      (∀ (k : ℕ) (U : P.affineOpens), Function.Surjective ((ψ' k).app U)) ∧
-      (∀ (k : ℕ) (U : P.affineOpens),
-        LinearMap.ker ((ψ' k).app U) = I ^ (k + 1) • (⊤ : Submodule A (G'.obj U.1))) ∧
-      (∀ (k : ℕ) (U : P.affineOpens), (φ k).app U ∘ₗ (ψ' (k + 1)).app U = (ψ' k).app U) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_isCoherent_forall_ker_eq_pow_smul_top_of_forall_ker_eq_range_sup.solution
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_isCoherent_forall_ker_eq_pow_smul_top_of_isClosedImmersion_proj_of_isAdicComplete
 attribute [-instance] AlgebraicGeometry.ProjSpace.twistObj.addCommGroup AlgebraicGeometry.ProjSpace.twistFam.module AlgebraicGeometry.ProjSpace.twistObj.module AlgebraicGeometry.ProjSpace.twistObj.moduleSections AlgebraicGeometry.ProjSpace.twistFam.addCommGroup ProjSpaceCech.GradedModule.H.module ProjSpaceCech.GradedModule.H.addCommGroup ProjSpaceCech.GradedModule.sec.instAdd ProjSpaceCech.GradedModule.sec.instNeg ProjSpaceCech.GradedModule.addCommGroup₂ ProjSpaceCech.GradedModule.Frac.setoid ProjSpaceCech.GradedModule.modR ProjSpaceCech.GradedModule.sec.instModule ProjSpaceCech.GradedModule.sec.instAddCommGroup ProjSpaceCech.GradedModule.sec.instZero ProjSpaceCech.GradedModule.Presentation.fJ ProjSpaceCech.GradedModule.sec.instSMul ProjSpaceCech.Twist.H.module ProjSpaceCech.Idx.instFintype ProjSpaceCech.Twist.H.addCommGroup ProjSpaceCech.Idx.instDecidableEq ProjSpaceCech.Twist.Mon.instDecidableEq ProjSpaceCech.Twist.cochain.instAddCommGroup ProjSpaceCech.Twist.cochain.instModule AlgebraicGeometry.OModulePresheaf.familyFramesGradedModule.moduleBase AlgebraicGeometry.OModulePresheaf.FamilyFrames.module AlgebraicGeometry.OModulePresheaf.FamilyFrames.addCommGroup AlgebraicGeometry.OModulePresheaf.instSubsingletonObjZero AlgebraicGeometry.OModulePresheaf.moduleSectionsHomSub AlgebraicGeometry.OModulePresheaf.smulSections AlgebraicGeometry.OModulePresheaf.Leray.relAltC_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltCechDifferential_modΓ AlgebraicGeometry.OModulePresheaf.Leray.relAltC_modΓ AlgebraicGeometry.OModulePresheaf.Leray.biC_abGrp AlgebraicGeometry.OModulePresheaf.Leray.relAltH_modΓ AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltCechDifferential_smul AlgebraicGeometry.OModulePresheaf.Leray.relAltH_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.relAltH_smul AlgebraicGeometry.OModulePresheaf.Leray.biC_module AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instDecidableEqIdx
 attribute [-instance] AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintype AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instLinearOrder AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintypeIdx DoubleComplex.instModuleE₂I DoubleComplex.Bounded.modR DoubleComplex.instModuleE₂II DoubleComplex.instAddCommGroupE₂II DoubleComplex.Bounded.abGrp DoubleComplex.instAddCommGroupE₂I
@@ -2060,209 +1572,23 @@ namespace ProjectiveGrothendieckExistence
 
 p2m_open "AlgebraicGeometry.OModulePresheaf~ker~coker"
 
-section Generic
-
-variable {A : Type*} [CommRing A]
-
-theorem map_mem_smul_top {M M' : Type*} [AddCommGroup M] [Module A M] [AddCommGroup M'] [Module A M']
-    (J : Ideal A) (g : M →ₗ[A] M') {x : M} (hx : x ∈ J • (⊤ : Submodule A M)) :
-    g x ∈ J • (⊤ : Submodule A M') := by
-  have h := Submodule.mem_map_of_mem (f := g) hx
-  rw [Submodule.map_smul''] at h
-  exact Submodule.smul_mono le_rfl le_top h
-
-theorem map_smul_top_of_surjective {M M' : Type*} [AddCommGroup M] [Module A M] [AddCommGroup M']
-    [Module A M'] (J : Ideal A) (g : M →ₗ[A] M') (hg : Function.Surjective g) :
-    (J • (⊤ : Submodule A M)).map g = J • (⊤ : Submodule A M') := by
-  rw [Submodule.map_smul'', Submodule.map_top, LinearMap.range_eq_top.mpr hg]
-
-theorem pow_smul_top_eq_bot {M M' : Type*} [AddCommGroup M] [Module A M] [AddCommGroup M'] [Module A M']
-    (J : Ideal A) (g : M →ₗ[A] M') (hg : Function.Surjective g)
-    (hk : LinearMap.ker g = J • (⊤ : Submodule A M)) : J • (⊤ : Submodule A M') = ⊥ := by
-  rw [← map_smul_top_of_surjective J g hg, ← hk]
-  exact le_bot_iff.mp (Submodule.map_le_iff_le_comap.mpr (by rw [Submodule.comap_bot]))
-
-end Generic
-
-theorem affHom_ext {R : Type u} [CommRing R] {V : Scheme.{u}} {π : V ⟶ Spec (.of R)} {F G : OModulePresheaf π}
-    (a b : AffHom F G) (h : ∀ (W : V.affineOpens) (x : F.obj W.1), a.app W x = b.app W x) : a = b := by
-  obtain ⟨a1, a2, a3⟩ := a
-  obtain ⟨b1, b2, b3⟩ := b
-  have : a1 = b1 := funext fun W => LinearMap.ext (h W)
-  subst this
-  rfl
-
 section Trunc
 
 variable {A : Type u} [CommRing A] (I : Ideal A) {P : Scheme.{u}} {q : P ⟶ Spec (.of A)}
 variable (E : OModulePresheaf q)
 
-def T (k : ℕ) (U : P.Opens) : Submodule A (E.obj U) := I ^ (k + 1) • ⊤
-
-theorem T_def (k : ℕ) (U : P.Opens) : T I E k U = I ^ (k + 1) • (⊤ : Submodule A (E.obj U)) := rfl
-
-theorem T_smul_mem (k : ℕ) (U : P.Opens) (a : Γ(P, U)) {x : E.obj U} (hx : x ∈ T I E k U) :
-    a • x ∈ T I E k U := by
-  let := Scheme.TwoAffineOpenCover.algebraOfHom q U
-  have : IsScalarTower A Γ(P, U) (E.obj U) := E.isScalarTower U
-  refine Submodule.smul_induction_on hx (fun i hi y _ => ?_) (fun x y hx hy => ?_)
-  · rw [T_def, smul_algebra_smul_comm i a y]
-    exact Submodule.smul_mem_smul hi Submodule.mem_top
-  · rw [smul_add]; exact add_mem hx hy
-
-theorem T_res {U U' : P.Opens} (hle : U ≤ U') (k : ℕ) {x : E.obj U'} (hx : x ∈ T I E k U') :
-    E.res hle x ∈ T I E k U :=
-  map_mem_smul_top _ (E.res hle) hx
-
-theorem T_anti (k : ℕ) (U : P.Opens) : T I E (k + 1) U ≤ T I E k U :=
-  Submodule.smul_mono (Ideal.pow_le_pow_right (Nat.le_succ _)) le_rfl
-
-@[reducible] noncomputable def truncModuleSections (k : ℕ) (U : P.Opens) :
-    Module Γ(P, U) (E.obj U ⧸ T I E k U) :=
-  letI : SMul Γ(P, U) (E.obj U ⧸ T I E k U) :=
-    ⟨fun a => Quotient.map' (a • ·) fun x y hxy => (Submodule.quotientRel_def _).mpr <| by
-      rw [← smul_sub]; exact T_smul_mem I E k U a ((Submodule.quotientRel_def _).mp hxy)⟩
-  Function.Surjective.module Γ(P, U) ⟨⟨Submodule.Quotient.mk, rfl⟩, fun _ _ => rfl⟩
-    (Submodule.Quotient.mk_surjective _) (fun _ _ => rfl)
-
-noncomputable def trunc (k : ℕ) : OModulePresheaf q where
-  obj U := E.obj U ⧸ T I E k U
-  module U := inferInstance
-  moduleSections U := truncModuleSections I E k U
-  isScalarTower U := by
-    let := Scheme.TwoAffineOpenCover.algebraOfHom q U
-    let := truncModuleSections I E k U
-    exact ⟨fun r a => Quotient.ind' fun x => congrArg Submodule.Quotient.mk (smul_assoc r a x)⟩
-  res {U U'} hle := Submodule.mapQ _ _ (E.res hle) fun x hx => T_res I E hle k hx
-  res_smul {U U'} hle a z := z.inductionOn' fun x => congrArg Submodule.Quotient.mk (E.res_smul hle a x)
-  res_refl U := LinearMap.ext fun z => z.inductionOn' fun x =>
-    congrArg Submodule.Quotient.mk (LinearMap.congr_fun (E.res_refl U) x)
-  res_comp {U U' U''} hle hle' := LinearMap.ext fun z => z.inductionOn' fun x =>
-    congrArg Submodule.Quotient.mk (LinearMap.congr_fun (E.res_comp hle hle') x)
-
-theorem trunc_obj (k : ℕ) (U : P.Opens) : (trunc I E k).obj U = (E.obj U ⧸ T I E k U) := rfl
-
-theorem trunc_res_mk (k : ℕ) {U U' : P.Opens} (hle : U ≤ U') (x : E.obj U') :
-    (trunc I E k).res hle (Submodule.Quotient.mk x) = Submodule.Quotient.mk (E.res hle x) := rfl
-
-theorem trunc_smul_mk (k : ℕ) (U : P.Opens) (a : Γ(P, U)) (x : E.obj U) :
-    (a • (show (trunc I E k).obj U from Submodule.Quotient.mk x))
-      = (show (trunc I E k).obj U from Submodule.Quotient.mk (a • x)) := rfl
-
-noncomputable def truncπ (k : ℕ) : AffHom E (trunc I E k) where
-  app U := (T I E k U.1).mkQ
-  app_smul _ _ _ := rfl
-  naturality _ := rfl
-
-theorem truncπ_app (k : ℕ) (U : P.affineOpens) (x : E.obj U.1) :
-    (truncπ I E k).app U x = (show (trunc I E k).obj U.1 from Submodule.Quotient.mk x) := rfl
-
-theorem truncπ_surjective (k : ℕ) (U : P.affineOpens) : Function.Surjective ((truncπ I E k).app U) :=
-  Submodule.mkQ_surjective _
-
+open FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_forall_range_eq_ker_of_forall_ker_eq_pow_smul_top.AdicSystemKernel (truncπ)
 theorem ker_truncπ (k : ℕ) (U : P.affineOpens) :
     LinearMap.ker ((truncπ I E k).app U) = I ^ (k + 1) • (⊤ : Submodule A (E.obj U.1)) :=
   Submodule.ker_mkQ _
 
-noncomputable def truncτ (k : ℕ) : AffHom (trunc I E (k + 1)) (trunc I E k) where
-  app U := Submodule.mapQ (T I E (k + 1) U.1) (T I E k U.1) LinearMap.id (T_anti I E k U.1)
-  app_smul _ _ z := z.inductionOn' fun _ => rfl
-  naturality _ := LinearMap.ext fun z => z.inductionOn' fun _ => rfl
-
-theorem truncτ_app_mk (k : ℕ) (U : P.affineOpens) (x : E.obj U.1) :
-    (truncτ I E k).app U (Submodule.Quotient.mk x) = (show (trunc I E k).obj U.1 from Submodule.Quotient.mk x) :=
-  rfl
-
+open FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_forall_range_eq_ker_of_forall_ker_eq_pow_smul_top.AdicSystemKernel (truncτ)
 theorem truncτ_truncπ (k : ℕ) (U : P.affineOpens) (x : E.obj U.1) :
     (truncτ I E k).app U ((truncπ I E (k + 1)).app U x) = (truncπ I E k).app U x := rfl
 
+open FermatProofs.S_AlgebraicGeometry_OModulePresheaf_existsUnique_affHom_comp_eq_of_isAdicComplete_of_isProper.HomCompleteAux (affHom_ext)
 theorem truncτ_comp_truncπ (k : ℕ) : (truncτ I E k).comp (truncπ I E (k + 1)) = truncπ I E k :=
   affHom_ext _ _ fun _ _ => rfl
-
-theorem truncτ_surjective (k : ℕ) (U : P.affineOpens) : Function.Surjective ((truncτ I E k).app U) := by
-  intro z
-  obtain ⟨x, rfl⟩ := Submodule.Quotient.mk_surjective _ z
-  exact ⟨Submodule.Quotient.mk x, rfl⟩
-
-theorem ker_truncτ (k : ℕ) (U : P.affineOpens) :
-    LinearMap.ker ((truncτ I E k).app U)
-      = I ^ (k + 1) • (⊤ : Submodule A ((trunc I E (k + 1)).obj U.1)) := by
-
-  have h1 : LinearMap.ker ((truncτ I E k).app U) = (T I E k U.1).map ((truncπ I E (k + 1)).app U) := by
-    ext z
-    obtain ⟨x, rfl⟩ := Submodule.Quotient.mk_surjective _ z
-    rw [LinearMap.mem_ker]
-    change (Submodule.Quotient.mk x : E.obj U.1 ⧸ T I E k U.1) = 0 ↔ _
-    rw [Submodule.Quotient.mk_eq_zero]
-    constructor
-    · intro hx; exact ⟨x, hx, rfl⟩
-    · rintro ⟨y, hy, hyx⟩
-      have hd : y - x ∈ T I E (k + 1) U.1 := (Submodule.Quotient.eq _).mp hyx
-      have : x = y - (y - x) := by abel
-      rw [this]
-      exact sub_mem hy (T_anti I E k U.1 hd)
-  rw [h1, T_def, map_smul_top_of_surjective _ _ (truncπ_surjective I E (k + 1) U)]
-
-theorem isCoherent_trunc (hEc : E.IsCoherent) (k : ℕ) : (trunc I E k).IsCoherent := by
-  intro U
-  have := hEc U
-  let f : E.obj U.1 →ₗ[Γ(P, U.1)] (trunc I E k).obj U.1 :=
-    { toFun := Submodule.Quotient.mk
-      map_add' := fun _ _ => rfl
-      map_smul' := fun _ _ => rfl }
-  exact Module.Finite.of_surjective f (Submodule.Quotient.mk_surjective _)
-
-theorem isQuasicoherent_trunc (hEq : E.IsQuasicoherent) (k : ℕ) : (trunc I E k).IsQuasicoherent := by
-  intro U f
-  obtain ⟨hE1, hE2⟩ := hEq U f
-  have hDf : IsAffineOpen (P.basicOpen f) := U.2.basicOpen f
-  set D : P.affineOpens := ⟨P.basicOpen f, hDf⟩ with hD
-
-  set fD : ℕ → Γ(P, P.basicOpen f) := fun n => (P.presheaf.map (homOfLE (P.basicOpen_le f)).op).hom (f ^ n)
-    with hfD
-  have hfD_add : ∀ a b, fD (a + b) = fD a * fD b := fun a b => by
-    simp only [hfD, pow_add, map_mul]
-  have hres_pow : ∀ (n : ℕ) (y : E.obj U.1),
-      E.res (P.basicOpen_le f) ((f ^ n : Γ(P, U.1)) • y) = fD n • E.res (P.basicOpen_le f) y :=
-    fun n y => E.res_smul _ _ _
-  refine ⟨?_, ?_⟩
-  · intro z
-    obtain ⟨x, rfl⟩ := Submodule.Quotient.mk_surjective _ z
-    obtain ⟨n, y, hy⟩ := hE1 x
-    refine ⟨n, Submodule.Quotient.mk y, ?_⟩
-    show Submodule.Quotient.mk (E.res _ y) = Submodule.Quotient.mk (_ • x)
-    rw [hy]
-  · intro z hz
-    obtain ⟨y, rfl⟩ := Submodule.Quotient.mk_surjective _ z
-    have hmem : E.res (P.basicOpen_le f) y ∈ T I E k (P.basicOpen f) :=
-      (Submodule.Quotient.mk_eq_zero _).mp hz
-
-    have key : ∀ x ∈ T I E k (P.basicOpen f),
-        ∃ (n : ℕ) (w : E.obj U.1), w ∈ T I E k U.1 ∧ E.res (P.basicOpen_le f) w = fD n • x := by
-      intro x hx
-      refine Submodule.smul_induction_on hx (fun i hi x _ => ?_) (fun x x' hx hx' => ?_)
-      · obtain ⟨n, w, hw⟩ := hE1 x
-        refine ⟨n, i • w, Submodule.smul_mem_smul hi Submodule.mem_top, ?_⟩
-        let := Scheme.TwoAffineOpenCover.algebraOfHom q (P.basicOpen f)
-        have : IsScalarTower A Γ(P, P.basicOpen f) (E.obj (P.basicOpen f)) := E.isScalarTower _
-        rw [LinearMap.map_smul, hw]
-        exact (smul_algebra_smul_comm i (fD n) x).symm
-      · obtain ⟨n, w, hw, hwx⟩ := hx
-        obtain ⟨n', w', hw', hwx'⟩ := hx'
-        refine ⟨n + n', (f ^ n' : Γ(P, U.1)) • w + (f ^ n : Γ(P, U.1)) • w',
-          add_mem (T_smul_mem I E k U.1 _ hw) (T_smul_mem I E k U.1 _ hw'), ?_⟩
-        rw [map_add, hres_pow, hres_pow, hwx, hwx', smul_smul, smul_smul, ← hfD_add, ← hfD_add,
-          Nat.add_comm n' n, smul_add]
-    obtain ⟨n, w, hw, hwy⟩ := key _ hmem
-    have h0 : E.res (P.basicOpen_le f) ((f ^ n : Γ(P, U.1)) • y - w) = 0 := by
-      rw [map_sub, hres_pow, hwy, sub_self]
-    obtain ⟨m, hm⟩ := hE2 _ h0
-    refine ⟨m + n, ?_⟩
-    show Submodule.Quotient.mk ((f ^ (m + n) : Γ(P, U.1)) • y) = 0
-    rw [Submodule.Quotient.mk_eq_zero]
-    rw [smul_sub, sub_eq_zero, smul_smul, ← pow_add] at hm
-    rw [hm]
-    exact T_smul_mem I E k U.1 _ hw
 
 end Trunc
 
@@ -2272,6 +1598,8 @@ variable {A : Type u} [CommRing A] [IsNoetherianRing A] (I : Ideal A) [IsAdicCom
   {r : ℕ} {P : Scheme.{u}} (ι : P ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (r + 1)) A))
   [IsClosedImmersion ι]
 
+open FermatProofs.S_AlgebraicGeometry_OModulePresheaf_existsUnique_affHom_comp_eq_of_isAdicComplete_of_isProper.HomCompleteAux (affHom_ext)
+open FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_forall_range_eq_ker_of_forall_ker_eq_pow_smul_top.AdicSystemKernel (T isCoherent_trunc isQuasicoherent_trunc ker_truncτ map_mem_smul_top pow_smul_top_eq_bot trunc truncπ truncπ_surjective truncτ truncτ_surjective)
 theorem main
     (F : ℕ → OModulePresheaf (ι ≫ ProjSpace.π A r)) (hc : ∀ k, (F k).IsCoherent) (hq : ∀ k, (F k).IsQuasicoherent)
     (φ : ∀ k, OModulePresheaf.AffHom (F (k + 1)) (F k))
@@ -2369,7 +1697,7 @@ end Card
 
 end ProjectiveGrothendieckExistence
 
-theorem solution
+theorem _root_.AlgebraicGeometry.OModulePresheaf.exists_isCoherent_forall_ker_eq_pow_smul_top_of_isClosedImmersion_proj_of_isAdicComplete
     {A : Type u} [CommRing A] [IsNoetherianRing A] (I : Ideal A) [IsAdicComplete I A]
     {r : ℕ} {P : Scheme.{u}} (ι : P ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (r + 1)) A))
     [IsClosedImmersion ι] {q : P ⟶ Spec (CommRingCat.of A)} (hιq : ι ≫ ProjSpace.π A r = q)
@@ -2388,34 +1716,4 @@ theorem solution
   exact ProjectiveGrothendieckExistence.main I ι F hc hq φ hφs hφk
 end S_AlgebraicGeometry_OModulePresheaf_exists_isCoherent_forall_ker_eq_pow_smul_top_of_isClosedImmersion_proj_of_isAdicComplete
 end FermatProofs
-end
-section
-attribute [-instance] AlgebraicGeometry.ProjSpace.twistObj.addCommGroup AlgebraicGeometry.ProjSpace.twistFam.module AlgebraicGeometry.ProjSpace.twistObj.module AlgebraicGeometry.ProjSpace.twistObj.moduleSections AlgebraicGeometry.ProjSpace.twistFam.addCommGroup ProjSpaceCech.GradedModule.H.module ProjSpaceCech.GradedModule.H.addCommGroup ProjSpaceCech.GradedModule.sec.instAdd ProjSpaceCech.GradedModule.sec.instNeg ProjSpaceCech.GradedModule.addCommGroup₂ ProjSpaceCech.GradedModule.Frac.setoid ProjSpaceCech.GradedModule.modR ProjSpaceCech.GradedModule.sec.instModule ProjSpaceCech.GradedModule.sec.instAddCommGroup ProjSpaceCech.GradedModule.sec.instZero ProjSpaceCech.GradedModule.Presentation.fJ ProjSpaceCech.GradedModule.sec.instSMul ProjSpaceCech.Twist.H.module ProjSpaceCech.Idx.instFintype ProjSpaceCech.Twist.H.addCommGroup ProjSpaceCech.Idx.instDecidableEq ProjSpaceCech.Twist.Mon.instDecidableEq ProjSpaceCech.Twist.cochain.instAddCommGroup ProjSpaceCech.Twist.cochain.instModule AlgebraicGeometry.OModulePresheaf.familyFramesGradedModule.moduleBase AlgebraicGeometry.OModulePresheaf.FamilyFrames.module AlgebraicGeometry.OModulePresheaf.FamilyFrames.addCommGroup AlgebraicGeometry.OModulePresheaf.instSubsingletonObjZero AlgebraicGeometry.OModulePresheaf.moduleSectionsHomSub AlgebraicGeometry.OModulePresheaf.smulSections AlgebraicGeometry.OModulePresheaf.Leray.relAltC_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltCechDifferential_modΓ AlgebraicGeometry.OModulePresheaf.Leray.relAltC_modΓ AlgebraicGeometry.OModulePresheaf.Leray.biC_abGrp AlgebraicGeometry.OModulePresheaf.Leray.relAltH_modΓ AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltCechDifferential_smul AlgebraicGeometry.OModulePresheaf.Leray.relAltH_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.relAltH_smul AlgebraicGeometry.OModulePresheaf.Leray.biC_module AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instDecidableEqIdx
-attribute [-instance] AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintype AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instLinearOrder AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintypeIdx DoubleComplex.instModuleE₂I DoubleComplex.Bounded.modR DoubleComplex.instModuleE₂II DoubleComplex.instAddCommGroupE₂II DoubleComplex.Bounded.abGrp DoubleComplex.instAddCommGroupE₂I
-attribute [-simp] AlgebraicGeometry.ProjSpace.twistObj.mk.injEq AlgebraicGeometry.ProjSpace.twistObj.zero_val AlgebraicGeometry.ProjSpace.twistObj.add_val AlgebraicGeometry.ProjSpace.twist_res_val AlgebraicGeometry.ProjSpace.twist_smul_val AlgebraicGeometry.ProjSpace.twistGradeToObj_val AlgebraicGeometry.ProjSpace.twistObj.smul_val AlgebraicGeometry.ProjSpace.twistGradeEquiv_apply_val AlgebraicGeometry.ProjSpace.twistObj.mk.sizeOf_spec ProjSpaceCech.GradedModule.mk.injEq ProjSpaceCech.GradedModule.mk.sizeOf_spec ProjSpaceCech.GradedModule.Frac.mk.sizeOf_spec ProjSpaceCech.GradedModule.Presentation.mk.injEq ProjSpaceCech.GradedModule.Frac.mk.injEq ProjSpaceCech.GradedModule.Presentation.mk.sizeOf_spec ProjSpaceCech.GradedModule.Hom.shift_toLinearMap ProjSpaceCech.GradedModule.Hom.mk.sizeOf_spec ProjSpaceCech.GradedModule.Hom.mk.injEq AlgebraicGeometry.OModulePresheaf.prod_obj AlgebraicGeometry.OModulePresheaf.restrOpen_obj AlgebraicGeometry.OModulePresheaf.DevissageStep.mk.injEq AlgebraicGeometry.OModulePresheaf.pushforward_obj AlgebraicGeometry.OModulePresheaf.im_obj AlgebraicGeometry.OModulePresheaf.pow_obj AlgebraicGeometry.OModulePresheaf.fstHom_app AlgebraicGeometry.OModulePresheaf.ker_obj AlgebraicGeometry.OModulePresheaf.coker_obj AlgebraicGeometry.OModulePresheaf.DevissageStep.mk.sizeOf_spec AlgebraicGeometry.Scheme.OrderedAffineCover.preimage_U AlgebraicGeometry.OModulePresheaf.sndHom_app AlgebraicGeometry.OModulePresheaf.internalHom.ofAffHom_apply AlgebraicGeometry.OModulePresheaf.internalHom.toAffHom_app AlgebraicGeometry.OModulePresheaf.Leray.restrictToPreimage_U AlgebraicGeometry.Scheme.OrderedAffineCover.toCoverOf_U AlgebraicGeometry.Scheme.OrderedAffineCoverOf.mk.sizeOf_spec AlgebraicGeometry.Scheme.OrderedAffineCoverOf.mk.injEq AlgebraicGeometry.Scheme.OrderedAffineCover.restrict_U DoubleComplex.Bounded.mk.injEq DoubleComplex.Bounded.mk.sizeOf_spec DoubleComplex.Convergence.mk.injEq
-attribute [-simp] DoubleComplex.Convergence.mk.sizeOf_spec DoubleComplex.SubQuot.mk.sizeOf_spec DoubleComplex.SubQuot.mk.injEq
-
-set_option autoImplicit false
-
-open CategoryTheory AlgebraicGeometry
-
-universe u
-
-attribute [local instance] MvPolynomial.gradedAlgebra
-
-theorem AlgebraicGeometry.OModulePresheaf.exists_isCoherent_forall_ker_eq_pow_smul_top_of_isClosedImmersion_proj_of_isAdicComplete
-    {A : Type u} [CommRing A] [IsNoetherianRing A] (I : Ideal A) [IsAdicComplete I A]
-    {r : ℕ} {P : Scheme.{u}} (ι : P ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (r + 1)) A))
-    [IsClosedImmersion ι] {q : P ⟶ Spec (CommRingCat.of A)} (hιq : ι ≫ ProjSpace.π A r = q)
-    (F : ℕ → OModulePresheaf q) (hc : ∀ k, (F k).IsCoherent) (hq : ∀ k, (F k).IsQuasicoherent)
-    (φ : ∀ k, OModulePresheaf.AffHom (F (k + 1)) (F k))
-    (hφs : ∀ (k : ℕ) (U : P.affineOpens), Function.Surjective ((φ k).app U))
-    (hφk : ∀ (k : ℕ) (U : P.affineOpens),
-      LinearMap.ker ((φ k).app U) = I ^ (k + 1) • (⊤ : Submodule A ((F (k + 1)).obj U.1))) :
-    ∃ (G : OModulePresheaf q) (ψ : ∀ k, OModulePresheaf.AffHom G (F k)),
-      G.IsCoherent ∧ G.IsQuasicoherent ∧
-      (∀ (k : ℕ) (U : P.affineOpens), Function.Surjective ((ψ k).app U)) ∧
-      (∀ (k : ℕ) (U : P.affineOpens),
-        LinearMap.ker ((ψ k).app U) = I ^ (k + 1) • (⊤ : Submodule A (G.obj U.1))) ∧
-      (∀ (k : ℕ) (U : P.affineOpens), (φ k).app U ∘ₗ (ψ (k + 1)).app U = (ψ k).app U) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_isCoherent_forall_ker_eq_pow_smul_top_of_isClosedImmersion_proj_of_isAdicComplete.solution
 end

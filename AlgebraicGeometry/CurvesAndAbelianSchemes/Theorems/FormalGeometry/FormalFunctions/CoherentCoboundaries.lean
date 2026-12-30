@@ -1,6 +1,9 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.CoverComap
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Gluing.ZariskiRelativeGluingFinite
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.FormalGeometry.FormalFunctions.StructureSheafCoboundaries
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.GluingOfCocycle
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ClosedImmersions.DualNumberCriterion
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GlobalSections.ProperFlatNoetherianLocal
 section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_d_eq_d_of_forall_d_mem_pow_smul_of_isProper
 attribute [-instance] AlgebraicGeometry.OModulePresheaf.instSubsingletonObjZero AlgebraicGeometry.OModulePresheaf.Leray.relAltC_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltCechDifferential_modΓ AlgebraicGeometry.OModulePresheaf.Leray.relAltC_modΓ AlgebraicGeometry.OModulePresheaf.Leray.biC_abGrp AlgebraicGeometry.OModulePresheaf.Leray.relAltH_modΓ AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltCechDifferential_smul AlgebraicGeometry.OModulePresheaf.Leray.relAltH_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.relAltH_smul AlgebraicGeometry.OModulePresheaf.Leray.biC_module AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instDecidableEqIdx AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintype AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instLinearOrder AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintypeIdx DoubleComplex.instModuleE₂I DoubleComplex.Bounded.modR DoubleComplex.instModuleE₂II DoubleComplex.instAddCommGroupE₂II DoubleComplex.Bounded.abGrp DoubleComplex.instAddCommGroupE₂I AlgebraicGeometry.ChowDatum.hι_closed AlgebraicGeometry.ChowDatumProj.hιN_closed AlgebraicGeometry.ChowDatumProj.hp_proper AlgebraicGeometry.ChowDatum.hp_isoU AlgebraicGeometry.ChowDatum.hp_proper AlgebraicGeometry.ProjSpace.algebraAway AlgebraicGeometry.ProjSpace.instIsProperProdOverπ AlgebraicGeometry.ChowDatumProj.hp_isoU AlgebraicGeometry.ProjSpace.isProper_π AlgebraicGeometry.ProjSpace.finiteType_mvPolynomial ProjSpaceCech.GradedModule.H.module ProjSpaceCech.GradedModule.H.addCommGroup ProjSpaceCech.GradedModule.sec.instAdd ProjSpaceCech.GradedModule.sec.instNeg ProjSpaceCech.GradedModule.addCommGroup₂ ProjSpaceCech.GradedModule.Frac.setoid ProjSpaceCech.GradedModule.modR ProjSpaceCech.GradedModule.sec.instModule ProjSpaceCech.GradedModule.sec.instAddCommGroup ProjSpaceCech.GradedModule.sec.instZero
@@ -31,10 +34,8 @@ abbrev T (U : P.Opens) : Type u := TrivSqZeroExt Γ(P, U) (F.obj U)
 
 example (U : P.Opens) : CommRing (T F U) := inferInstance
 
-abbrev rmap {U V : P.Opens} (h : V ≤ U) : Γ(P, U) →+* Γ(P, V) := (P.presheaf.map (homOfLE h).op).hom
-
 def ρ {U V : P.Opens} (h : V ≤ U) : T F U →+* T F V where
-  toFun x := (rmap h x.fst, F.res h x.snd)
+  toFun x := (AlgebraicGeometry.Scheme.Modules.GlueOfCocycle.rO h x.fst, F.res h x.snd)
   map_one' := by
     refine TrivSqZeroExt.ext ?_ ?_
     · simp
@@ -43,7 +44,7 @@ def ρ {U V : P.Opens} (h : V ≤ U) : T F U →+* T F V where
     refine TrivSqZeroExt.ext ?_ ?_
     · simp
     · change F.res h (x.fst • y.snd + MulOpposite.op y.fst • x.snd) =
-        rmap h x.fst • F.res h y.snd + MulOpposite.op (rmap h y.fst) • F.res h x.snd
+        AlgebraicGeometry.Scheme.Modules.GlueOfCocycle.rO h x.fst • F.res h y.snd + MulOpposite.op (AlgebraicGeometry.Scheme.Modules.GlueOfCocycle.rO h y.fst) • F.res h x.snd
       rw [map_add, op_smul_eq_smul, op_smul_eq_smul, F.res_smul, F.res_smul]
   map_zero' := by
     refine TrivSqZeroExt.ext ?_ ?_
@@ -54,10 +55,10 @@ def ρ {U V : P.Opens} (h : V ≤ U) : T F U →+* T F V where
     · simp
     · simp
 
-@[scoped simp] lemma fst_ρ {U V : P.Opens} (h : V ≤ U) (x : T F U) : (ρ F h x).fst = rmap h x.fst := rfl
+@[scoped simp] lemma fst_ρ {U V : P.Opens} (h : V ≤ U) (x : T F U) : (ρ F h x).fst = AlgebraicGeometry.Scheme.Modules.GlueOfCocycle.rO h x.fst := rfl
 @[scoped simp] lemma snd_ρ {U V : P.Opens} (h : V ≤ U) (x : T F U) : (ρ F h x).snd = F.res h x.snd := rfl
 
-lemma ρ_inl {U V : P.Opens} (h : V ≤ U) (a : Γ(P, U)) : ρ F h (inl a) = inl (rmap h a) :=
+lemma ρ_inl {U V : P.Opens} (h : V ≤ U) (a : Γ(P, U)) : ρ F h (inl a) = inl (AlgebraicGeometry.Scheme.Modules.GlueOfCocycle.rO h a) :=
   TrivSqZeroExt.ext rfl (by simp)
 
 lemma ρ_inr {U V : P.Opens} (h : V ≤ U) (m : F.obj U) : ρ F h (inr m) = inr (F.res h m) :=
@@ -100,7 +101,7 @@ def α : (toOpensFunctor P).op ⋙ P.presheaf ⟶ Tfun F where
     P.presheaf.obj (op U.unop.1) ⟶ CommRingCat.of (T F U.unop.1))
   naturality {U V} i := by
     ext a
-    change algebraMap Γ(P, V.unop.1) (T F V.unop.1) (rmap (toOpens_mono i.unop.le) a) =
+    change algebraMap Γ(P, V.unop.1) (T F V.unop.1) (AlgebraicGeometry.Scheme.Modules.GlueOfCocycle.rO (toOpens_mono i.unop.le) a) =
       ρ F (toOpens_mono i.unop.le) (algebraMap Γ(P, U.unop.1) (T F U.unop.1) a)
     rw [algebraMap_eq_inl, algebraMap_eq_inl, ρ_inl]
 
@@ -131,7 +132,7 @@ lemma coequifibered (hq : F.IsQuasicoherent) : (α F).Coequifibered := by
   · intro z
     obtain ⟨⟨a, ⟨_, k, rfl⟩⟩, ha⟩ := IsLocalization.surj (.powers f) z.fst
     obtain ⟨k', m, hm⟩ := (hq U f).1 z.snd
-    change z.fst * rmap (P.basicOpen_le f) (f ^ k) = rmap (P.basicOpen_le f) a at ha
+    change z.fst * AlgebraicGeometry.Scheme.Modules.GlueOfCocycle.rO (P.basicOpen_le f) (f ^ k) = AlgebraicGeometry.Scheme.Modules.GlueOfCocycle.rO (P.basicOpen_le f) a at ha
     refine ⟨⟨algebraMap _ _ (f ^ k') * inl a + algebraMap _ _ (f ^ k) * inr m,
       ⟨algebraMap _ _ (f ^ (k + k')), k + k', (map_pow _ _ _).symm⟩⟩, ?_⟩
     change z * ρ F _ (algebraMap _ _ (f ^ (k + k'))) =
@@ -144,7 +145,7 @@ lemma coequifibered (hq : F.IsQuasicoherent) : (α F).Coequifibered := by
         op_smul_eq_smul, F.res_smul, hm, ← mul_smul, ← map_mul, ← pow_add]
   · intro x y hxy
     rw [halg, halg] at hxy
-    have h1 : rmap (P.basicOpen_le f) x.fst = rmap (P.basicOpen_le f) y.fst := congrArg fst hxy
+    have h1 : AlgebraicGeometry.Scheme.Modules.GlueOfCocycle.rO (P.basicOpen_le f) x.fst = AlgebraicGeometry.Scheme.Modules.GlueOfCocycle.rO (P.basicOpen_le f) y.fst := congrArg fst hxy
     have h2 : F.res (P.basicOpen_le f) (x.snd - y.snd) = 0 := by
       rw [map_sub, sub_eq_zero]; exact congrArg snd hxy
     obtain ⟨⟨_, k, rfl⟩, hk⟩ := IsLocalization.exists_of_eq (M := .powers f) h1
@@ -211,7 +212,7 @@ lemma SpecMap_ρ_ι {U V : P.AffineZariskiSite} (h : V.1 ≤ U.1) :
     Spec.map (CommRingCat.ofHom (ρ F h)) ≫ ιU hq U = ιU hq V := by
 
   let J : Type u := {r : (P.presheaf.obj (op U.1)) // P.basicOpen r ≤ V.1}
-  let r' : J → (P.presheaf.obj (op V.1)) := fun r => rmap h r.1
+  let r' : J → (P.presheaf.obj (op V.1)) := fun r => AlgebraicGeometry.Scheme.Modules.GlueOfCocycle.rO h r.1
   have hbo : ∀ r : J, P.basicOpen (r' r) = P.basicOpen r.1 := fun r =>
     (P.basicOpen_res r.1 (homOfLE h).op).trans (inf_eq_right.mpr r.2)
   have hspan : Ideal.span (Set.range r') = ⊤ := by
@@ -261,17 +262,6 @@ section Sections
 
 variable (hq : F.IsQuasicoherent)
 
-lemma appLE_congr_hom {X₁ X₂ : Scheme.{u}} {f g : X₁ ⟶ X₂} (hfg : f = g) (U : X₂.Opens) (V : X₁.Opens)
-    (e : V ≤ f ⁻¹ᵁ U) (e' : V ≤ g ⁻¹ᵁ U) : f.appLE U V e = g.appLE U V e' := by
-  subst hfg; rfl
-
-lemma appLE_top_top {X₁ X₂ : Scheme.{u}} (f : X₁ ⟶ X₂) (e : (⊤ : X₁.Opens) ≤ f ⁻¹ᵁ ⊤) :
-    f.appLE ⊤ ⊤ e = f.appTop := by
-  rw [Scheme.Hom.appLE, Scheme.Hom.appTop]
-  have : (homOfLE e).op = 𝟙 (op ⊤) := Subsingleton.elim _ _
-  rw [this]
-  simp
-
 lemma preimage_ι_eq_top (U : P.AffineZariskiSite) : ιU hq U ⁻¹ᵁ (p hq ⁻¹ᵁ U.1) = ⊤ := by
   rw [toBase_preimage, Scheme.Hom.preimage_opensRange]
 
@@ -295,6 +285,8 @@ def e (U : P.AffineZariskiSite) : Γ(Y hq, p hq ⁻¹ᵁ U.1) ≃+* T F U.1 :=
 
 lemma e_apply (U : P.AffineZariskiSite) (x : Γ(Y hq, p hq ⁻¹ᵁ U.1)) : e hq U x = eHom hq U x := rfl
 
+open FermatProofs.S_AlgebraicGeometry_bijective_appTop_of_isProper_of_flat_of_isAdicComplete.GlobalSectionsDegreeZero (appLE_congr_hom)
+open FermatProofs.S_AlgebraicGeometry_formallyUnramified_of_forall_etale_pullback_snd.UnramifiedOfEtaleFibres (appLE_top_top')
 lemma map_eHom {U V : P.AffineZariskiSite} (h : V.1 ≤ U.1) :
     (Y hq).presheaf.map (homOfLE ((p hq).preimage_mono h)).op ≫ eHom hq V = eHom hq U ≫ CommRingCat.ofHom (ρ F h) := by
   unfold eHom
@@ -304,7 +296,7 @@ lemma map_eHom {U V : P.AffineZariskiSite} (h : V.1 ≤ U.1) :
   rw [Scheme.Hom.map_appLE_assoc,
     appLE_congr_hom (SpecMap_ρ_ι hq h).symm (p hq ⁻¹ᵁ U.1) ⊤ _ hle,
     ← Scheme.Hom.appLE_comp_appLE _ _ (p hq ⁻¹ᵁ U.1) ⊤ ⊤ (le_preimage_ι hq U) (Opens.map_top _).ge,
-    Category.assoc, appLE_top_top, Scheme.ΓSpecIso_naturality, Category.assoc]
+    Category.assoc, appLE_top_top', Scheme.ΓSpecIso_naturality, Category.assoc]
 
 lemma e_map {U V : P.AffineZariskiSite} (h : V.1 ≤ U.1) (x : Γ(Y hq, p hq ⁻¹ᵁ U.1)) :
     e hq V ((Y hq).presheaf.map (homOfLE ((p hq).preimage_mono h)).op x) = ρ F h (e hq U x) := by
@@ -329,7 +321,7 @@ lemma appLE_eHom (U : P.AffineZariskiSite) :
   trans (U.2.fromSpec.appLE U.1 ⊤ h1 ≫ (Spec.map ((α F).app (op U))).appLE ⊤ ⊤ (Opens.map_top _).ge) ≫
     (Scheme.ΓSpecIso (CommRingCat.of (T F U.1))).hom
   · congr 1
-  rw [h4, Category.assoc, appLE_top_top]
+  rw [h4, Category.assoc, appLE_top_top']
   exact (congrArg ((Scheme.ΓSpecIso Γ(P, U.1)).inv ≫ ·) h5).trans (Iso.inv_hom_id_assoc _ _)
 
 lemma e_appLE (U : P.AffineZariskiSite) (a : Γ(P, U.1)) :
@@ -581,7 +573,7 @@ p2m_reactivate "FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_d_eq_d_o
 end
 p2m_reactivate "FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_d_eq_d_of_forall_d_mem_pow_smul_of_isProper.FormalGAGASquareZero"
 
-theorem solution
+theorem _root_.AlgebraicGeometry.OModulePresheaf.exists_d_eq_d_of_forall_d_mem_pow_smul_of_isProper
     {A : Type u} [CommRing A] [IsNoetherianRing A] (I : Ideal A)
     {P : Scheme.{u}} {q : P ⟶ Spec (CommRingCat.of A)} [IsProper q]
     (F : OModulePresheaf q) (hc : F.IsCoherent) (hq : F.IsQuasicoherent)
@@ -594,27 +586,4 @@ theorem solution
   FormalGAGASquareZero.main I hc hq K n
 end S_AlgebraicGeometry_OModulePresheaf_exists_d_eq_d_of_forall_d_mem_pow_smul_of_isProper
 end FermatProofs
-end
-section
-attribute [-instance] AlgebraicGeometry.OModulePresheaf.instSubsingletonObjZero AlgebraicGeometry.OModulePresheaf.Leray.relAltC_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltCechDifferential_modΓ AlgebraicGeometry.OModulePresheaf.Leray.relAltC_modΓ AlgebraicGeometry.OModulePresheaf.Leray.biC_abGrp AlgebraicGeometry.OModulePresheaf.Leray.relAltH_modΓ AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltCechDifferential_smul AlgebraicGeometry.OModulePresheaf.Leray.relAltH_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.relAltH_smul AlgebraicGeometry.OModulePresheaf.Leray.biC_module AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instDecidableEqIdx AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintype AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instLinearOrder AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintypeIdx DoubleComplex.instModuleE₂I DoubleComplex.Bounded.modR DoubleComplex.instModuleE₂II DoubleComplex.instAddCommGroupE₂II DoubleComplex.Bounded.abGrp DoubleComplex.instAddCommGroupE₂I AlgebraicGeometry.ChowDatum.hι_closed AlgebraicGeometry.ChowDatumProj.hιN_closed AlgebraicGeometry.ChowDatumProj.hp_proper AlgebraicGeometry.ChowDatum.hp_isoU AlgebraicGeometry.ChowDatum.hp_proper AlgebraicGeometry.ProjSpace.algebraAway AlgebraicGeometry.ProjSpace.instIsProperProdOverπ AlgebraicGeometry.ChowDatumProj.hp_isoU AlgebraicGeometry.ProjSpace.isProper_π AlgebraicGeometry.ProjSpace.finiteType_mvPolynomial ProjSpaceCech.GradedModule.H.module ProjSpaceCech.GradedModule.H.addCommGroup ProjSpaceCech.GradedModule.sec.instAdd ProjSpaceCech.GradedModule.sec.instNeg ProjSpaceCech.GradedModule.addCommGroup₂ ProjSpaceCech.GradedModule.Frac.setoid ProjSpaceCech.GradedModule.modR ProjSpaceCech.GradedModule.sec.instModule ProjSpaceCech.GradedModule.sec.instAddCommGroup ProjSpaceCech.GradedModule.sec.instZero
-attribute [-instance] ProjSpaceCech.GradedModule.Presentation.fJ ProjSpaceCech.GradedModule.sec.instSMul ProjSpaceCech.Twist.H.module ProjSpaceCech.Idx.instFintype ProjSpaceCech.Twist.H.addCommGroup ProjSpaceCech.Idx.instDecidableEq ProjSpaceCech.Twist.Mon.instDecidableEq ProjSpaceCech.Twist.cochain.instAddCommGroup ProjSpaceCech.Twist.cochain.instModule
-attribute [-simp] AlgebraicGeometry.OModulePresheaf.Hom.mk.injEq AlgebraicGeometry.OModulePresheaf.Hom.id_app AlgebraicGeometry.OModulePresheaf.AffHom.appSections_apply AlgebraicGeometry.OModulePresheaf.AffHom.comp_app AlgebraicGeometry.OModulePresheaf.AffSES.mk.sizeOf_spec AlgebraicGeometry.OModulePresheaf.AffHom.kerMap_coe AlgebraicGeometry.OModulePresheaf.AffHom.id_app AlgebraicGeometry.OModulePresheaf.Hom.mk.sizeOf_spec AlgebraicGeometry.OModulePresheaf.Hom.toAffHom_app AlgebraicGeometry.OModulePresheaf.SES.mk.sizeOf_spec AlgebraicGeometry.OModulePresheaf.AffHom.mk.sizeOf_spec AlgebraicGeometry.OModulePresheaf.Hom.comp_app AlgebraicGeometry.OModulePresheaf.SES.mk.injEq AlgebraicGeometry.OModulePresheaf.AffHom.mk.injEq AlgebraicGeometry.OModulePresheaf.Hom.appSections_apply AlgebraicGeometry.OModulePresheaf.AffSES.mk.injEq AlgebraicGeometry.OModulePresheaf.prod_obj AlgebraicGeometry.OModulePresheaf.restrOpen_obj AlgebraicGeometry.OModulePresheaf.DevissageStep.mk.injEq AlgebraicGeometry.OModulePresheaf.pushforward_obj AlgebraicGeometry.OModulePresheaf.im_obj AlgebraicGeometry.OModulePresheaf.pow_obj AlgebraicGeometry.OModulePresheaf.fstHom_app AlgebraicGeometry.OModulePresheaf.ker_obj AlgebraicGeometry.OModulePresheaf.coker_obj AlgebraicGeometry.OModulePresheaf.DevissageStep.mk.sizeOf_spec AlgebraicGeometry.Scheme.OrderedAffineCover.preimage_U AlgebraicGeometry.OModulePresheaf.sndHom_app AlgebraicGeometry.OModulePresheaf.Leray.restrictToPreimage_U AlgebraicGeometry.Scheme.OrderedAffineCover.toCoverOf_U AlgebraicGeometry.Scheme.OrderedAffineCoverOf.mk.sizeOf_spec AlgebraicGeometry.Scheme.OrderedAffineCoverOf.mk.injEq AlgebraicGeometry.Scheme.OrderedAffineCover.restrict_U DoubleComplex.Bounded.mk.injEq DoubleComplex.Bounded.mk.sizeOf_spec DoubleComplex.Convergence.mk.injEq DoubleComplex.Convergence.mk.sizeOf_spec DoubleComplex.SubQuot.mk.sizeOf_spec DoubleComplex.SubQuot.mk.injEq AlgebraicGeometry.ChowDatumProj.mk.sizeOf_spec
-attribute [-simp] AlgebraicGeometry.ChowDatum.mk.sizeOf_spec AlgebraicGeometry.ChowDatumProj.mk.injEq AlgebraicGeometry.ChowDatum.mk.injEq ProjSpaceCech.GradedModule.mk.injEq ProjSpaceCech.GradedModule.mk.sizeOf_spec ProjSpaceCech.GradedModule.Frac.mk.sizeOf_spec ProjSpaceCech.GradedModule.Presentation.mk.injEq ProjSpaceCech.GradedModule.Frac.mk.injEq ProjSpaceCech.GradedModule.Presentation.mk.sizeOf_spec ProjSpaceCech.GradedModule.Hom.shift_toLinearMap ProjSpaceCech.GradedModule.Hom.mk.sizeOf_spec ProjSpaceCech.GradedModule.Hom.mk.injEq
-
-set_option autoImplicit false
-
-open CategoryTheory AlgebraicGeometry
-
-universe u
-
-theorem AlgebraicGeometry.OModulePresheaf.exists_d_eq_d_of_forall_d_mem_pow_smul_of_isProper
-    {A : Type u} [CommRing A] [IsNoetherianRing A] (I : Ideal A)
-    {P : Scheme.{u}} {q : P ⟶ Spec (CommRingCat.of A)} [IsProper q]
-    (F : OModulePresheaf q) (hc : F.IsCoherent) (hq : F.IsQuasicoherent)
-    (K : P.OrderedAffineCover) (n : ℕ) :
-    ∃ c : ℕ, ∀ w : F.cochain K 0,
-      (∀ s : K.Idx 1, F.d K 0 w s ∈ I ^ (n + c) • (⊤ : Submodule A (F.obj (K.inter s)))) →
-      ∃ w' : F.cochain K 0,
-        (∀ s : K.Idx 0, w' s ∈ I ^ n • (⊤ : Submodule A (F.obj (K.inter s)))) ∧
-        F.d K 0 w' = F.d K 0 w := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_d_eq_d_of_forall_d_mem_pow_smul_of_isProper.solution
 end

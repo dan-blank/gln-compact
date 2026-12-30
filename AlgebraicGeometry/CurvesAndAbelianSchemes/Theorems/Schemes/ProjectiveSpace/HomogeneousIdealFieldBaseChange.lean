@@ -2,6 +2,9 @@ import ForMathlib.Compatibility.Declarations
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.TwistingSheaf
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Morphisms.FibreProductAffineSections
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.BaseChangePreimageBasicOpen
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.ModuliSpaces.HilbertFunctor.UniformCover
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ClosedImmersions.DualNumberCriterion
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.AwaySectionRestriction
 section
 namespace FermatProofs.S_AlgebraicGeometry_ProjSpace_mem_map_iff_forall_app_awayToSection_eq_zero_of_baseChange_field
 
@@ -18,101 +21,11 @@ open HomogeneousLocalization
 
 namespace VanishingIdealFieldExtension
 
-theorem map_appTop_π_eq_awayToSection_algebraMap (k : Type u) [CommRing k] (n : ℕ) (i : Fin (n + 1)) (r : k) :
-    (Proj (homogeneousSubmodule (Fin (n + 1)) k)).presheaf.map
-        (homOfLE (le_top : Proj.basicOpen (homogeneousSubmodule (Fin (n + 1)) k) (X i) ≤ ⊤)).op
-        ((ProjSpace.π k n).appTop ((Scheme.ΓSpecIso (.of k)).inv r))
-      = Proj.awayToSection (homogeneousSubmodule (Fin (n + 1)) k) (X i)
-          (algebraMap k (Away (homogeneousSubmodule (Fin (n + 1)) k) (X i)) r) := by
-
-  let 𝒜 := homogeneousSubmodule (Fin (n + 1)) k
-  let P := Proj 𝒜
-  let D : P.Opens := Proj.basicOpen 𝒜 (X i)
-  let e := Proj.basicOpenIsoSpec 𝒜 (X i) (ProjSpace.X_mem_one k n i) one_pos
-  let x : Γ(Spec (.of k), ⊤) := (Scheme.ΓSpecIso (.of k)).inv r
-  let am := algebraMap k (Away 𝒜 (X i))
-
-  have h1 : (Proj.awayι 𝒜 (X i) (ProjSpace.X_mem_one k n i) one_pos).appTop ((ProjSpace.π k n).appTop x)
-      = (Scheme.ΓSpecIso (.of (Away 𝒜 (X i)))).inv (am r) := by
-    have h := ProjSpace.awayι_comp_π k n i
-    have h' : ((ProjSpace.π k n).appTop ≫ (Proj.awayι 𝒜 (X i) (ProjSpace.X_mem_one k n i) one_pos).appTop) x
-        = (Spec.map (CommRingCat.ofHom am)).appTop x := by
-      rw [← Scheme.Hom.comp_appTop, h]
-    rw [CommRingCat.comp_apply] at h'
-    rw [h']
-    have nat := Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom am)
-    have nat' : ((CommRingCat.ofHom am) ≫ (Scheme.ΓSpecIso (.of (Away 𝒜 (X i)))).inv) r
-        = ((Scheme.ΓSpecIso (.of k)).inv ≫ (Spec.map (CommRingCat.ofHom am)).appTop) r := by rw [nat]
-    rw [CommRingCat.comp_apply, CommRingCat.comp_apply] at nat'
-    exact nat'.symm
-
-  have h2 : ∀ y : Γ(P, ⊤), (Proj.awayι 𝒜 (X i) (ProjSpace.X_mem_one k n i) one_pos).appTop y
-      = e.inv.appTop (D.topIso.inv (P.presheaf.map (homOfLE (le_top : D ≤ ⊤)).op y)) := by
-    intro y
-    rw [← Proj.basicOpenIsoSpec_inv_ι, Scheme.Hom.comp_appTop, CommRingCat.comp_apply, Scheme.Opens.ι_appTop,
-      Scheme.Opens.topIso_inv]
-    congr 1
-
-  have h3 : ∀ z : Γ(Spec (.of (Away 𝒜 (X i))), ⊤),
-      e.hom.appTop z = D.topIso.inv (Proj.awayToSection 𝒜 (X i) ((Scheme.ΓSpecIso (.of (Away 𝒜 (X i)))).hom z)) := by
-    intro z
-    have := Proj.basicOpenToSpec_app_top 𝒜 (X i)
-    rw [Proj.basicOpenIsoSpec_hom]
-    change (Proj.basicOpenToSpec 𝒜 (X i)).app ⊤ z = _
-    rw [this]
-    rfl
-
-  have h4 : ∀ w : Γ(↑D, ⊤), e.hom.appTop (e.inv.appTop w) = w := by
-    intro w
-    rw [← CommRingCat.comp_apply, ← Scheme.Hom.comp_appTop, Iso.hom_inv_id, Scheme.Hom.id_appTop]
-    rfl
-
-  have key : D.topIso.inv ((Proj (homogeneousSubmodule (Fin (n + 1)) k)).presheaf.map
-        (homOfLE (le_top : Proj.basicOpen (homogeneousSubmodule (Fin (n + 1)) k) (X i) ≤ ⊤)).op
-        ((ProjSpace.π k n).appTop ((Scheme.ΓSpecIso (.of k)).inv r)))
-      = D.topIso.inv (Proj.awayToSection 𝒜 (X i) (am r)) := by
-    have hx := h2 ((ProjSpace.π k n).appTop x)
-    rw [h1] at hx
-
-    have := congrArg (fun w => e.hom.appTop w) hx
-    simp only [h4] at this
-    rw [← this, h3]
-    congr 2
-    exact CategoryTheory.Iso.inv_hom_id_apply (Scheme.ΓSpecIso (.of (Away 𝒜 (X i)))) (am r)
-  have hinj : Function.Injective (fun w => D.topIso.inv w) := fun a b hab => by
-    have := congrArg (fun w => D.topIso.hom w) hab
-    simpa only [CategoryTheory.Iso.inv_hom_id_apply] using this
-  exact hinj key
-
 section Frac
 
 variable {k : Type u} [CommRing k] {n : ℕ}
 
 local notation "𝒜" => MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k
-
-noncomputable def frac (d : ℕ) (p : ↥(MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k d)) (i : Fin (n + 1)) : Away 𝒜 (X i) :=
-  HomogeneousLocalization.mk
-    { deg := d
-      num := ⟨p.1, p.2⟩
-      den := ⟨MvPolynomial.X i ^ d, (MvPolynomial.mem_homogeneousSubmodule d _).mpr (MvPolynomial.isHomogeneous_X_pow i d)⟩
-      den_mem := ⟨d, rfl⟩ }
-
-theorem val_frac (d : ℕ) (p : ↥(MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k d)) (i : Fin (n + 1)) :
-    (frac d p i).val = Localization.mk p.1 (⟨MvPolynomial.X i ^ d, ⟨d, rfl⟩⟩ : Submonoid.powers (MvPolynomial.X i)) := rfl
-
-theorem frac_add (d : ℕ) (p q : ↥(MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k d)) (i : Fin (n + 1)) :
-    frac d (p + q) i = frac d p i + frac d q i := by
-  apply HomogeneousLocalization.val_injective
-  rw [val_add, val_frac, val_frac, val_frac, Localization.add_mk_self]
-  rfl
-
-theorem frac_smul (d : ℕ) (c : k) (p : ↥(MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k d)) (i : Fin (n + 1)) :
-    frac d (c • p) i = algebraMap k (Away 𝒜 (X i)) c * frac d p i := by
-  apply HomogeneousLocalization.val_injective
-  rw [val_mul, val_frac, val_frac, ProjSpace.val_algebraMap, ← Localization.mk_one_eq_algebraMap,
-    Localization.mk_mul, one_mul]
-  congr 1
-  rw [Submodule.coe_smul, MvPolynomial.smul_eq_C_mul]
 
 end Frac
 
@@ -122,34 +35,6 @@ variable {k : Type u} [CommRing k] {n : ℕ} {Z : Scheme.{u}}
   (φ : Z ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k))
 
 local notation "𝒜" => MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k
-
-noncomputable def pullAway (i : Fin (n + 1)) (a : Away 𝒜 (X i)) : Γ(Z, ProjSpace.pullbackChart φ i) :=
-  (φ.app (Proj.basicOpen 𝒜 (X i))).hom ((Proj.awayToSection 𝒜 (X i)).hom a)
-
-theorem pullAway_eq (i : Fin (n + 1)) (a : Away 𝒜 (X i)) :
-    pullAway φ i a = (φ.app (Proj.basicOpen 𝒜 (X i))) (Proj.awayToSection 𝒜 (X i) a) := rfl
-
-theorem pullAway_add (i : Fin (n + 1)) (a b : Away 𝒜 (X i)) :
-    pullAway φ i (a + b) = pullAway φ i a + pullAway φ i b :=
-  map_add ((φ.app (Proj.basicOpen 𝒜 (X i))).hom.comp (Proj.awayToSection 𝒜 (X i)).hom) a b
-
-theorem pullAway_mul (i : Fin (n + 1)) (a b : Away 𝒜 (X i)) :
-    pullAway φ i (a * b) = pullAway φ i a * pullAway φ i b :=
-  map_mul ((φ.app (Proj.basicOpen 𝒜 (X i))).hom.comp (Proj.awayToSection 𝒜 (X i)).hom) a b
-
-theorem pullAway_algebraMap (i : Fin (n + 1)) (c : k) {W : Z.Opens} (hW : W ≤ ProjSpace.pullbackChart φ i) :
-    ProjSpace.restrictFun hW (pullAway φ i (algebraMap k (Away 𝒜 (X i)) c))
-      = (Scheme.TwoAffineOpenCover.algebraOfHom (φ ≫ ProjSpace.π k n) W).algebraMap c := by
-  rw [Scheme.TwoAffineOpenCover.algebraMap_algebraOfHom, Scheme.Hom.comp_appLE, CommRingCat.comp_apply]
-  change _ = (φ.appLE ⊤ W _) ((ProjSpace.π k n).appTop ((Scheme.ΓSpecIso (.of k)).inv c))
-  rw [pullAway, ← map_appTop_π_eq_awayToSection_algebraMap k n i c]
-
-  have : φ.appLE ⊤ W (hW.trans (by simp)) =
-      (Proj 𝒜).presheaf.map (homOfLE (le_top : Proj.basicOpen 𝒜 (X i) ≤ ⊤)).op ≫
-        φ.appLE (Proj.basicOpen 𝒜 (X i)) W hW := by
-    rw [Scheme.Hom.map_appLE]
-  rw [this, CommRingCat.comp_apply]
-  rfl
 
 end Comp
 
@@ -164,27 +49,9 @@ variable {A : Type u} [CommRing A] {n : ℕ} {Z : Scheme.{u}}
 local notation "𝒜A" => MvPolynomial.homogeneousSubmodule (Fin (n + 1)) A
 local notation "𝒜B" => MvPolynomial.homogeneousSubmodule (Fin (n + 1)) B
 
-theorem preimage_pullbackChart (hcomp : e ≫ ι = ι' ≫ ProjSpace.map A B n) (j : Fin (n + 1)) :
-    e ⁻¹ᵁ ProjSpace.pullbackChart ι j = ProjSpace.pullbackChart ι' j := by
-  rw [ProjSpace.pullbackChart_eq, ProjSpace.pullbackChart_eq, ← Scheme.Hom.comp_preimage, hcomp,
-    Scheme.Hom.comp_preimage, ProjSpace.map_preimage_basicOpen_X]
-
-theorem X_eq_mvMapGraded_mul_one (i : Fin (n + 1)) :
-    (MvPolynomial.X i : MvPolynomial (Fin (n + 1)) B) = (ProjSpace.mvMapGraded A B n) (MvPolynomial.X i) * 1 := by
-  rw [ProjSpace.mvMapGraded_X, mul_one]
-
-theorem one_mem_zero : (1 : MvPolynomial (Fin (n + 1)) B) ∈ (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) B) 0 :=
-  SetLike.one_mem_graded _
-
-noncomputable def toB (i : Fin (n + 1)) : Away 𝒜A (MvPolynomial.X i) →+* Away 𝒜B (MvPolynomial.X i) :=
-  (awayMap 𝒜B (one_mem_zero (n := n) B) (X_eq_mvMapGraded_mul_one (A := A) B i)).comp
-    (Away.map (ProjSpace.mvMapGraded A B n) (MvPolynomial.X i))
-
-theorem toB_ratio (i j : Fin (n + 1)) : toB (A := A) B i (ProjSpace.ratio A n i j) = ProjSpace.ratio B n i j := by
-  apply HomogeneousLocalization.val_injective
-  rw [toB, RingHom.comp_apply, ProjSpace.ratio, Away.map_mk]
-  rw [Away.mk, val_awayMap_mk, ProjSpace.ratio, Away.val_mk, Localization.mk_eq_mk_iff, Localization.r_iff_exists]
-  exact ⟨1, by simp [ProjSpace.mvMapGraded_X]⟩
+open FermatProofs.S_AlgebraicGeometry_ProjSpace_restrictFun_app_app_awayToSection_eq_app_awayToSection_map.AwaySectionBaseChange (toB)
+theorem toB_ratio (i j : Fin (n + 1)) : toB (A := A) B i (ProjSpace.ratio A n i j) = ProjSpace.ratio B n i j :=
+  _root_.FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_linearEquiv_baseChange_cochain_twist_of_isPullback.TwistCochainBaseChange.toB_ratio B i j
 
 theorem restrictFun_app_pullAway (hcomp : e ≫ ι = ι' ≫ ProjSpace.map A B n) (i : Fin (n + 1))
     (a : Away 𝒜A (MvPolynomial.X i)) {W' : Z'.Opens}
@@ -192,97 +59,8 @@ theorem restrictFun_app_pullAway (hcomp : e ≫ ι = ι' ≫ ProjSpace.map A B n
     ProjSpace.restrictFun h₁ ((e.app (ProjSpace.pullbackChart ι i)).hom
         ((ι.app (Proj.basicOpen 𝒜A (MvPolynomial.X i))).hom ((Proj.awayToSection 𝒜A (MvPolynomial.X i)).hom a)))
       = ProjSpace.restrictFun h₂ ((ι'.app (Proj.basicOpen 𝒜B (MvPolynomial.X i))).hom
-          ((Proj.awayToSection 𝒜B (MvPolynomial.X i)).hom (toB (A := A) B i a))) := by
-
-  have s1 : (e.app (ProjSpace.pullbackChart ι i)).hom
-      ((ι.app (Proj.basicOpen 𝒜A (MvPolynomial.X i))).hom ((Proj.awayToSection 𝒜A (MvPolynomial.X i)).hom a))
-      = ((e ≫ ι).app (Proj.basicOpen 𝒜A (MvPolynomial.X i))).hom ((Proj.awayToSection 𝒜A (MvPolynomial.X i)).hom a) := by
-    rfl
-  rw [s1]
-  have s2 := Scheme.Hom.congr_app hcomp (Proj.basicOpen 𝒜A (MvPolynomial.X i))
-  rw [s2]
-  change ProjSpace.restrictFun h₁ ((Z'.presheaf.map _).hom
-      ((ι'.app ((ProjSpace.map A B n) ⁻¹ᵁ Proj.basicOpen 𝒜A (MvPolynomial.X i))).hom
-        (((ProjSpace.map A B n).app (Proj.basicOpen 𝒜A (MvPolynomial.X i))).hom
-          ((Proj.awayToSection 𝒜A (MvPolynomial.X i)).hom a)))) = _
-
-  have s3 : ((ProjSpace.map A B n).app (Proj.basicOpen 𝒜A (MvPolynomial.X i))).hom
-      ((Proj.awayToSection 𝒜A (MvPolynomial.X i)).hom a)
-      = (Proj.awayToSection 𝒜B ((ProjSpace.mvMapGraded A B n) (MvPolynomial.X i))).hom
-          (Away.map (ProjSpace.mvMapGraded A B n) (MvPolynomial.X i) a) := by
-    have := Proj.awayToSection_comp_appLE (ProjSpace.mvMapGraded A B n) (ProjSpace.irrelevant_le_map_mvMapGraded A B n)
-      (ProjSpace.X_mem_one A n i)
-    have h := congrArg (fun ψ => ψ.hom a) this
-    simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] at h
-    have h' : ((ProjSpace.map A B n).appLE (Proj.basicOpen 𝒜A (MvPolynomial.X i))
-        ((ProjSpace.map A B n) ⁻¹ᵁ Proj.basicOpen 𝒜A (MvPolynomial.X i)) le_rfl).hom
-        ((Proj.awayToSection 𝒜A (MvPolynomial.X i)).hom a)
-        = (Proj.awayToSection 𝒜B ((ProjSpace.mvMapGraded A B n) (MvPolynomial.X i))).hom
-          (Away.map (ProjSpace.mvMapGraded A B n) (MvPolynomial.X i) a) := h
-    rw [Scheme.Hom.appLE_eq_app] at h'
-    exact h'
-  rw [s3]
-
-  have s4 := congrArg (fun ψ => ψ.hom (Away.map (ProjSpace.mvMapGraded A B n) (MvPolynomial.X i) a))
-    (Proj.awayMap_awayToSection 𝒜B (one_mem_zero (n := n) B) (X_eq_mvMapGraded_mul_one (A := A) B i))
-  simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] at s4
-
-  have s5 : (Proj.awayToSection 𝒜B (MvPolynomial.X i)).hom (toB (A := A) B i a)
-      = ((Proj 𝒜B).presheaf.map (homOfLE (Proj.basicOpen_mono 𝒜B _ _
-          ⟨_, X_eq_mvMapGraded_mul_one (A := A) B i⟩)).op).hom
-        ((Proj.awayToSection 𝒜B ((ProjSpace.mvMapGraded A B n) (MvPolynomial.X i))).hom
-          (Away.map (ProjSpace.mvMapGraded A B n) (MvPolynomial.X i) a)) := by
-    rw [toB, RingHom.comp_apply]
-    exact s4
-  rw [s5]
-
-  have s6 := congrArg (fun ψ => ψ.hom ((Proj.awayToSection 𝒜B ((ProjSpace.mvMapGraded A B n) (MvPolynomial.X i))).hom
-          (Away.map (ProjSpace.mvMapGraded A B n) (MvPolynomial.X i) a)))
-    (ι'.naturality (homOfLE (Proj.basicOpen_mono 𝒜B _ _ ⟨_, X_eq_mvMapGraded_mul_one (A := A) B i⟩)).op)
-  simp only [CommRingCat.hom_comp, RingHom.comp_apply] at s6
-  rw [s6]
-
-  show (Z'.presheaf.map _ ≫ Z'.presheaf.map _).hom _ = (Z'.presheaf.map _ ≫ Z'.presheaf.map _).hom _
-  rw [← Functor.map_comp, ← Functor.map_comp]
-  rfl
-
-theorem appLE_top_top {X Y : Scheme.{u}} (g : X ⟶ Y) (h : (⊤ : X.Opens) ≤ g ⁻¹ᵁ ⊤) : g.appLE ⊤ ⊤ h = g.appTop := by
-  rw [Scheme.Hom.appLE]
-  have : (homOfLE h).op = 𝟙 _ := Subsingleton.elim _ _
-  rw [this]
-  erw [CategoryTheory.Functor.map_id, Category.comp_id]
-
-theorem appLE_hom_apply {X Y : Scheme.{u}} (g : X ⟶ Y) (U : Y.Opens) (V : X.Opens) (h : V ≤ g ⁻¹ᵁ U) (x : Γ(Y, U)) :
-    (g.appLE U V h).hom x = ProjSpace.restrictFun h ((g.app U).hom x) := rfl
-
-theorem toB_mkDeg (i : Fin (n + 1)) (d : ℕ) (F : MvPolynomial (Fin (n + 1)) A) (hF : F.IsHomogeneous d) :
-    toB (A := A) B i (HomogeneousLocalization.mk
-        { deg := d
-          num := ⟨F, (MvPolynomial.mem_homogeneousSubmodule d F).mpr hF⟩
-          den := ⟨MvPolynomial.X i ^ d, (MvPolynomial.mem_homogeneousSubmodule d _).mpr (MvPolynomial.isHomogeneous_X_pow i d)⟩
-          den_mem := ⟨d, rfl⟩ } : Away 𝒜A (MvPolynomial.X i)) =
-      (HomogeneousLocalization.mk
-        { deg := d
-          num := ⟨MvPolynomial.map (algebraMap A B) F,
-            (MvPolynomial.mem_homogeneousSubmodule d _).mpr (hF.map (algebraMap A B))⟩
-          den := ⟨MvPolynomial.X i ^ d, (MvPolynomial.mem_homogeneousSubmodule d _).mpr (MvPolynomial.isHomogeneous_X_pow i d)⟩
-          den_mem := ⟨d, rfl⟩ } : Away 𝒜B (MvPolynomial.X i)) := by
-  have hg : ∀ G : MvPolynomial (Fin (n + 1)) A, (ProjSpace.mvMapGraded A B n) G = MvPolynomial.map (algebraMap A B) G :=
-    fun G => rfl
-  have e1 : (HomogeneousLocalization.mk
-        { deg := d
-          num := ⟨F, (MvPolynomial.mem_homogeneousSubmodule d F).mpr hF⟩
-          den := ⟨MvPolynomial.X i ^ d, (MvPolynomial.mem_homogeneousSubmodule d _).mpr (MvPolynomial.isHomogeneous_X_pow i d)⟩
-          den_mem := ⟨d, rfl⟩ } : Away 𝒜A (MvPolynomial.X i)) =
-      Away.mk 𝒜A (ProjSpace.X_mem_one A n i) d F
-        (by simpa using (MvPolynomial.mem_homogeneousSubmodule d F).mpr hF) := by
-    apply HomogeneousLocalization.val_injective
-    rw [Away.val_mk, HomogeneousLocalization.val_mk]
-  rw [e1, toB, RingHom.comp_apply, Away.map_mk, awayMap_mk]
-  apply HomogeneousLocalization.val_injective
-  rw [Away.val_mk, HomogeneousLocalization.val_mk, Localization.mk_eq_mk_iff, Localization.r_iff_exists]
-  refine ⟨1, ?_⟩
-  simp [hg]
+          ((Proj.awayToSection 𝒜B (MvPolynomial.X i)).hom (toB (A := A) B i a))) :=
+  _root_.FermatProofs.S_AlgebraicGeometry_HilbertFunctor_exists_cover_forall_finrank_piece_eq_of_isClosedImmersion_of_flat_of_isNoetherianRing.LocallyConstantHilbertFunction.restrictFun_app_pullAway ι B ι' e hcomp i a h₁ h₂
 
 end Setup
 
@@ -318,6 +96,7 @@ theorem val_dehom (i : Fin (n + 1)) {q : ℕ} {G : MvPolynomial (Fin (n + 1)) k}
   exact (MvPolynomial.mem_homogeneousSubmodule _ _).mpr
     (MvPolynomial.isHomogeneous_monomial _ (by simp only [smul_eq_mul, mul_one]; exact hdeg α hα))
 
+open FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_linearMap_homogeneousSubmodule_twistObj_top_val_eq.HomogeneousToTwistSections (frac val_frac)
 theorem dehom_eq_frac (i : Fin (n + 1)) {q : ℕ} {G : MvPolynomial (Fin (n + 1)) k} (hG : G.IsHomogeneous q) :
     dehom k i G = frac q ⟨G, (MvPolynomial.mem_homogeneousSubmodule q G).mpr hG⟩ i :=
   HomogeneousLocalization.val_injective _ (by rw [val_dehom i hG, val_frac])
@@ -334,9 +113,11 @@ local notation "𝒜" => MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k
 noncomputable def chartHom (i : Fin (n + 1)) : MvPolynomial (Fin (n + 1)) k →+* Γ(Z, ProjSpace.pullbackChart φ i) :=
   (((φ.app (Proj.basicOpen 𝒜 (X i))).hom.comp (Proj.awayToSection 𝒜 (X i)).hom).comp (dehom k i).toRingHom)
 
+open FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_linearMap_homogeneousSubmodule_twistObj_top_val_eq.HomogeneousToTwistSections (pullAway)
 theorem chartHom_apply (i : Fin (n + 1)) (G : MvPolynomial (Fin (n + 1)) k) :
     chartHom φ i G = pullAway φ i (dehom k i G) := rfl
 
+open FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_linearMap_homogeneousSubmodule_twistObj_top_val_eq.HomogeneousToTwistSections (frac)
 theorem chartHom_eq_zero_of_mem (i : Fin (n + 1)) (m : ℕ) (J : Ideal (MvPolynomial (Fin (n + 1)) k))
     (hJ : ∀ p ∈ J, ∀ e : ℕ, MvPolynomial.homogeneousComponent e p ∈ J)
     (hZ : ∀ (q : ℕ), m ≤ q → ∀ (p : ↥(MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k q)),
@@ -364,6 +145,8 @@ section BC
 
 variable {A : Type u} [CommRing A] {n : ℕ} (B : Type u) [CommRing B] [Algebra A B]
 
+open FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_linearMap_homogeneousSubmodule_twistObj_top_val_eq.HomogeneousToTwistSections (frac)
+open FermatProofs.S_AlgebraicGeometry_ProjSpace_restrictFun_app_app_awayToSection_eq_app_awayToSection_map.AwaySectionBaseChange (toB toB_mkDeg)
 theorem toB_frac (i : Fin (n + 1)) (q : ℕ) (G : MvPolynomial (Fin (n + 1)) A) (hG : G.IsHomogeneous q) :
     toB (A := A) B i (frac q ⟨G, (MvPolynomial.mem_homogeneousSubmodule q G).mpr hG⟩ i)
       = frac q ⟨MvPolynomial.map (algebraMap A B) G,
@@ -389,8 +172,12 @@ end BC
 
 end VanishingIdealFieldExtension
 
+open FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_linearEquiv_baseChange_cochain_twist_of_isPullback.TwistCochainBaseChange (preimage_pullbackChart)
+open FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_linearMap_homogeneousSubmodule_twistObj_top_val_eq.HomogeneousToTwistSections (frac frac_add frac_smul pullAway pullAway_add pullAway_algebraMap pullAway_mul)
+open FermatProofs.S_AlgebraicGeometry_ProjSpace_restrictFun_app_app_awayToSection_eq_app_awayToSection_map.AwaySectionBaseChange (toB)
+open FermatProofs.S_AlgebraicGeometry_formallyUnramified_of_forall_etale_pullback_snd.UnramifiedOfEtaleFibres (appLE_top_top')
 open VanishingIdealFieldExtension in
-theorem solution
+theorem _root_.AlgebraicGeometry.ProjSpace.mem_map_iff_forall_app_awayToSection_eq_zero_of_baseChange_field
     {k : Type u} [Field k] {n : ℕ} {Z : Scheme.{u}}
     (ι : Z ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k)) [IsAffineHom ι]
     (K : Type u) [Field K] [Algebra k K] {Z' : Scheme.{u}}
@@ -475,7 +262,7 @@ theorem solution
 
     have hκalg : ∀ a : k, (Scheme.ΓSpecIso (CommRingCat.of K)).inv.hom (algebraMap k K a) = (instS ⊤).algebraMap a := by
       intro a
-      rw [Scheme.TwoAffineOpenCover.algebraMap_algebraOfHom, appLE_top_top]
+      rw [Scheme.TwoAffineOpenCover.algebraMap_algebraOfHom, appLE_top_top']
       have nat := Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom (algebraMap k K))
       have := congrArg (fun ψ => ψ.hom a) nat
       simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] at this
@@ -606,42 +393,4 @@ theorem solution
     exact h2 u
 end S_AlgebraicGeometry_ProjSpace_mem_map_iff_forall_app_awayToSection_eq_zero_of_baseChange_field
 end FermatProofs
-end
-section
-
-set_option autoImplicit false
-
-universe u
-
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry MvPolynomial TensorProduct
-
-attribute [local instance] MvPolynomial.gradedAlgebra
-
-theorem AlgebraicGeometry.ProjSpace.mem_map_iff_forall_app_awayToSection_eq_zero_of_baseChange_field
-    {k : Type u} [Field k] {n : ℕ} {Z : Scheme.{u}}
-    (ι : Z ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k)) [IsAffineHom ι]
-    (K : Type u) [Field K] [Algebra k K] {Z' : Scheme.{u}}
-    (ι' : Z' ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) K)) [IsAffineHom ι']
-    (e : Z' ⟶ Z)
-    (hpb : IsPullback e (ι' ≫ ProjSpace.π K n) (ι ≫ ProjSpace.π k n) (Spec.map (CommRingCat.ofHom (algebraMap k K))))
-    (hcomp : e ≫ ι = ι' ≫ ProjSpace.map k K n) (m : ℕ)
-    (J : Ideal (MvPolynomial (Fin (n + 1)) k)) (hJ : ∀ p ∈ J, ∀ e : ℕ, MvPolynomial.homogeneousComponent e p ∈ J)
-    (hZ : ∀ (d : ℕ), m ≤ d → ∀ (F : MvPolynomial (Fin (n + 1)) k) (hF : F.IsHomogeneous d),
-        (F ∈ J ↔ ∀ i : Fin (n + 1), ((ι.app (Proj.basicOpen (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k) (MvPolynomial.X i)))
-              (Proj.awayToSection (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k) (MvPolynomial.X i)
-                (HomogeneousLocalization.mk
-                  { deg := d
-                    num := ⟨F, (MvPolynomial.mem_homogeneousSubmodule d F).mpr hF⟩
-                    den := ⟨MvPolynomial.X i ^ d, (MvPolynomial.mem_homogeneousSubmodule d _).mpr
-                      (MvPolynomial.isHomogeneous_X_pow i d)⟩
-                    den_mem := ⟨d, rfl⟩ }))) = 0)) :
-    ∀ (d : ℕ), m ≤ d → ∀ (F : MvPolynomial (Fin (n + 1)) K) (hF : F.IsHomogeneous d),
-        (F ∈ J.map (MvPolynomial.map (algebraMap k K)) ↔ ∀ i : Fin (n + 1), ((ι'.app (Proj.basicOpen (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) K) (MvPolynomial.X i)))
-              (Proj.awayToSection (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) K) (MvPolynomial.X i)
-                (HomogeneousLocalization.mk
-                  { deg := d
-                    num := ⟨F, (MvPolynomial.mem_homogeneousSubmodule d F).mpr hF⟩
-                    den := ⟨MvPolynomial.X i ^ d, (MvPolynomial.mem_homogeneousSubmodule d _).mpr
-                      (MvPolynomial.isHomogeneous_X_pow i d)⟩
-                    den_mem := ⟨d, rfl⟩ }))) = 0) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_ProjSpace_mem_map_iff_forall_app_awayToSection_eq_zero_of_baseChange_field.solution
 end

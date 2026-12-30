@@ -1554,7 +1554,7 @@ universe u
 
 variable {S : Type u} [CommRing S] {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of S)} (L : RelativeGroupLaw S f)
 
-private noncomputable def _root_.GoodReductionJacobian.RelativeGroupLaw.compHom {T T' : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of S)) (t' : T' ⟶ Spec (CommRingCat.of S))
+noncomputable def _root_.GoodReductionJacobian.RelativeGroupLaw.compHom {T T' : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of S)) (t' : T' ⟶ Spec (CommRingCat.of S))
     (ψ : T' ⟶ T) (hψ : ψ ≫ t = t') :
     letI := L.pointGroup t; letI := L.pointGroup t'
     SchemeHomOver t f →* SchemeHomOver t' f :=

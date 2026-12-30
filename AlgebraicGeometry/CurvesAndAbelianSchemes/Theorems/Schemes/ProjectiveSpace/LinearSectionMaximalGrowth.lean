@@ -3,6 +3,9 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.MacaulayGrowth
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.MacaulayGrowth.GotzmannPersistence
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.IdealSheafOfHomogeneousIdeal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.IdealSheafEqKernel
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.ModuliSpaces.HilbertFunctor.PointOfProjectivePieces
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.ModuliSpaces.HilbertFunctor.UniformHilbertPolynomialBound
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.ClosedSubschemeFinitePresentation
 section
 namespace FermatProofs.S_AlgebraicGeometry_ProjSpace_app_awayToSection_linearForm_mul_eq_zero_imp_of_forall_mul_mem_imp
 
@@ -40,7 +43,7 @@ theorem awayMk_X_pow_mul {n : ℕ} (k : Type) [Field k] (i : Fin (n + 1)) (N d :
   rw [val_awayMk, val_awayMk, Localization.mk_eq_mk_iff]
   exact Localization.r_of_eq (by simp only; ring)
 
-theorem solution
+theorem _root_.AlgebraicGeometry.ProjSpace.app_awayToSection_linearForm_mul_eq_zero_imp_of_forall_mul_mem_imp
     (n m : ℕ) (k : Type) [Field k]
     (J : Ideal (MvPolynomial (Fin (n + 1)) k))
     (Zk : Scheme.{0}) (ιk : Zk ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k)) [IsClosedImmersion ιk]
@@ -126,40 +129,6 @@ end S_AlgebraicGeometry_ProjSpace_app_awayToSection_linearForm_mul_eq_zero_imp_o
 end FermatProofs
 end
 section
-
-set_option autoImplicit false
-
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry MvPolynomial AlgebraicGeometry.HilbertFunctor
-
-attribute [local instance] MvPolynomial.gradedAlgebra
-
-theorem AlgebraicGeometry.ProjSpace.app_awayToSection_linearForm_mul_eq_zero_imp_of_forall_mul_mem_imp
-    (n m : ℕ) (k : Type) [Field k]
-    (J : Ideal (MvPolynomial (Fin (n + 1)) k))
-    (Zk : Scheme.{0}) (ιk : Zk ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k)) [IsClosedImmersion ιk]
-    (hZ : (∀ (d : ℕ), m ≤ d → ∀ (F : MvPolynomial (Fin (n + 1)) k) (hF : F.IsHomogeneous d),
-        (F ∈ J ↔ ∀ i : Fin (n + 1), (ιk.app (Proj.basicOpen (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k) (MvPolynomial.X i))
-              (Proj.awayToSection (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k) (MvPolynomial.X i)
-                (HomogeneousLocalization.mk
-                  { deg := d
-                    num := ⟨F, (MvPolynomial.mem_homogeneousSubmodule d F).mpr hF⟩
-                    den := ⟨MvPolynomial.X i ^ d, (MvPolynomial.mem_homogeneousSubmodule d _).mpr
-                      (MvPolynomial.isHomogeneous_X_pow i d)⟩
-                    den_mem := ⟨d, rfl⟩ }))) = 0)))
-    (a : Fin (n + 1) → k)
-    (hnzd : ∀ e : ℕ, m ≤ e → ∀ f : MvPolynomial (Fin (n + 1)) k, f.IsHomogeneous e →
-      (∑ j : Fin (n + 1), MvPolynomial.C (a j) * MvPolynomial.X j) * f ∈ J → f ∈ J) :
-    ∀ (i : Fin (n + 1)) (t : Γ(Zk, ιk ⁻¹ᵁ Proj.basicOpen (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k) (MvPolynomial.X i))),
-        (ιk.app (Proj.basicOpen (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k) (MvPolynomial.X i))
-          (Proj.awayToSection (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k) (MvPolynomial.X i)
-            (HomogeneousLocalization.mk
-              { deg := 1
-                num := ⟨(∑ j : Fin (n + 1), MvPolynomial.C (a j) * MvPolynomial.X j), (MvPolynomial.mem_homogeneousSubmodule 1 _).mpr
-                  (MvPolynomial.IsHomogeneous.sum _ _ _ fun j _ => MvPolynomial.isHomogeneous_C_mul_X (a j) j)⟩
-                den := ⟨MvPolynomial.X i ^ 1, (MvPolynomial.mem_homogeneousSubmodule 1 _).mpr (MvPolynomial.isHomogeneous_X_pow i 1)⟩
-                den_mem := ⟨1, rfl⟩ }))) * t = 0 → t = 0 := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_ProjSpace_app_awayToSection_linearForm_mul_eq_zero_imp_of_forall_mul_mem_imp.solution
-end
-section
 namespace FermatProofs.S_MvPolynomial_finrank_piece_span_sup_linearForm_eq_macaulayPow_and_lt
 
 set_option autoImplicit false
@@ -168,7 +137,7 @@ open MvPolynomial AlgebraicGeometry.HilbertFunctor
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
-theorem solution
+theorem _root_.MvPolynomial.finrank_piece_span_sup_linearForm_eq_macaulayPow_and_lt
     (n m : ℕ) (hm : 1 ≤ m) (k : Type) [Field k]
     (J : Ideal (MvPolynomial (Fin (n + 1)) k))
     (hJ : ∃ s : Set (MvPolynomial (Fin (n + 1)) k), (∀ p ∈ s, p.IsHomogeneous m) ∧ J = Ideal.span s)
@@ -296,26 +265,6 @@ end S_MvPolynomial_finrank_piece_span_sup_linearForm_eq_macaulayPow_and_lt
 end FermatProofs
 end
 section
-
-set_option autoImplicit false
-
-open MvPolynomial AlgebraicGeometry.HilbertFunctor
-
-theorem MvPolynomial.finrank_piece_span_sup_linearForm_eq_macaulayPow_and_lt
-    (n m : ℕ) (hm : 1 ≤ m) (k : Type) [Field k]
-    (J : Ideal (MvPolynomial (Fin (n + 1)) k))
-    (hJ : ∃ s : Set (MvPolynomial (Fin (n + 1)) k), (∀ p ∈ s, p.IsHomogeneous m) ∧ J = Ideal.span s)
-    (a : Fin (n + 1) → k)
-    (hgrowth : Module.finrank k (piece (J ⊔ Ideal.span {(∑ j : Fin (n + 1), MvPolynomial.C (a j) * MvPolynomial.X j)}) (m + 1)) =
-      Nat.macaulayPow m (Module.finrank k (piece (J ⊔ Ideal.span {(∑ j : Fin (n + 1), MvPolynomial.C (a j) * MvPolynomial.X j)}) m)))
-    (hsum : Nat.macaulayPow m (Module.finrank k (piece (J ⊔ Ideal.span {(∑ j : Fin (n + 1), MvPolynomial.C (a j) * MvPolynomial.X j)}) m)) +
-        Module.finrank k (piece J m) = Nat.macaulayPow m (Module.finrank k (piece J m))) :
-    let J' : Ideal (MvPolynomial (Fin (n + 1)) k) :=
-      Ideal.span {f | f ∈ J ⊔ Ideal.span {(∑ j : Fin (n + 1), MvPolynomial.C (a j) * MvPolynomial.X j)} ∧ f.IsHomogeneous m}
-    Module.finrank k (piece J' (m + 1)) = Nat.macaulayPow m (Module.finrank k (piece J' m)) ∧
-    (0 < Module.finrank k (piece J m) → Module.finrank k (piece J' m) < Module.finrank k (piece J m)) := by p2m_exact_reverting @_root_.FermatProofs.S_MvPolynomial_finrank_piece_span_sup_linearForm_eq_macaulayPow_and_lt.solution
-end
-section
 namespace FermatProofs.S_MvPolynomial_mem_of_forall_exists_X_pow_mul_mem_of_finrank_piece_succ_eq_macaulayPow
 
 set_option autoImplicit false
@@ -324,274 +273,23 @@ open MvPolynomial AlgebraicGeometry.HilbertFunctor
 
 namespace HomogeneousIdealSaturation
 
-def top (d a : ℕ) : ℕ := Nat.findGreatest (fun k => k.choose (d + 1) ≤ a) (a + d + 1)
-def rem (d a : ℕ) : ℕ := a - (top d a).choose (d + 1)
-
-theorem macaulayPow_zero (a : ℕ) : Nat.macaulayPow 0 a = 0 := by simp [Nat.macaulayPow]
-
-theorem macaulayPow_succ (d a : ℕ) :
-    Nat.macaulayPow (d + 1) a = (top d a + 1).choose (d + 2) + Nat.macaulayPow d (rem d a) := by
-  rw [Nat.macaulayPow]; rfl
-
-theorem sub_le_choose (d : ℕ) : ∀ k : ℕ, k - d ≤ k.choose (d + 1)
-  | 0 => by simp
-  | k + 1 => by
-      rw [Nat.choose_succ_succ']
-      have ih := sub_le_choose d k
-      rcases lt_or_ge k d with h | h
-      · have : k + 1 - d = 0 := by omega
-        omega
-      · have hpos : 1 ≤ k.choose d := Nat.choose_pos h
-        omega
-
-theorem choose_top_le (d a : ℕ) : (top d a).choose (d + 1) ≤ a :=
-  Nat.findGreatest_spec (P := fun k => k.choose (d + 1) ≤ a) (Nat.zero_le _) (by simp)
-
-theorem lt_choose_of_top_lt (d a : ℕ) {k : ℕ} (hk : top d a < k) : a < k.choose (d + 1) := by
-  rcases le_or_gt k (a + d + 1) with h | h
-  · have := Nat.findGreatest_is_greatest (P := fun k => k.choose (d + 1) ≤ a) hk h
-    simpa using this
-  · have := sub_le_choose d k
-    omega
-
-theorem lt_choose_top_succ (d a : ℕ) : a < (top d a + 1).choose (d + 1) :=
-  lt_choose_of_top_lt d a (Nat.lt_succ_self _)
-
-theorem le_top_of_choose_le (d a k : ℕ) (h : k.choose (d + 1) ≤ a) : k ≤ top d a := by
-  by_contra h'
-  push Not at h'
-  have := lt_choose_of_top_lt d a h'
-  omega
-
-theorem top_lt_of_lt_choose (d a k : ℕ) (h : a < k.choose (d + 1)) : top d a < k := by
-  by_contra h'
-  push Not at h'
-  have : k.choose (d + 1) ≤ (top d a).choose (d + 1) := Nat.choose_le_choose _ h'
-  have := choose_top_le d a
-  omega
-
-theorem rem_add_choose (d a : ℕ) : rem d a + (top d a).choose (d + 1) = a := by
-  unfold rem; have := choose_top_le d a; omega
-
-theorem rem_lt (d a : ℕ) : rem d a < (top d a).choose d := by
-  have h := lt_choose_top_succ d a
-  rw [Nat.choose_succ_succ'] at h
-  unfold rem; have := choose_top_le d a; omega
-
-theorem top_zero_left (a : ℕ) : top 0 a = a := by
-  apply le_antisymm
-  · have := choose_top_le 0 a; simpa using this
-  · exact le_top_of_choose_le 0 a a (by simp)
-
-theorem rem_zero_left (a : ℕ) : rem 0 a = 0 := by simp [rem, top_zero_left]
-
-theorem macaulayPow_lt_choose : ∀ (d m r : ℕ), r < m.choose d →
-    Nat.macaulayPow d r < (m + 1).choose (d + 1)
-  | 0, m, r, _ => by simp [macaulayPow_zero]
-  | d + 1, m, r, h => by
-      rw [macaulayPow_succ]
-      show _ < (m + 1).choose (d + 2)
-      have hK : top d r < m := top_lt_of_lt_choose d r m h
-      have hrem : Nat.macaulayPow d (rem d r) < (top d r + 1).choose (d + 1) :=
-        macaulayPow_lt_choose d (top d r) (rem d r) (rem_lt d r)
-      have h1 : (top d r + 1).choose (d + 2) + (top d r + 1).choose (d + 1) =
-          (top d r + 2).choose (d + 2) := by
-        rw [Nat.choose_succ_succ' (top d r + 1) (d + 1), add_comm]
-      have h2 : (top d r + 2).choose (d + 2) ≤ (m + 1).choose (d + 2) :=
-        Nat.choose_le_choose _ (by omega)
-      omega
-
 variable (n : ℕ)
 
-noncomputable def Mon (e : ℕ) : Finset (Fin (n + 1) →₀ ℕ) :=
-  ((Finsupp.finite_of_degree_le (σ := Fin (n + 1)) e).subset
-    (fun m (hm : m ∈ {m : Fin (n + 1) →₀ ℕ | m.degree = e}) => le_of_eq hm)).toFinset
+attribute [local simp] FermatProofs.S_Finsupp_card_le_macaulayPow_card_of_forall_sub_single_mem.MacaulayClementsLindstromBound.mem_Mon
 
-@[scoped simp] theorem mem_Mon (e : ℕ) (m : Fin (n + 1) →₀ ℕ) : m ∈ Mon n e ↔ m.degree = e := by
-  simp [Mon]
+attribute [local simp] FermatProofs.S_MvPolynomial_exists_span_monomial_finrank_piece_eq_and_finrank_piece_succ_eq_macaulayPow.LexGrowth.var_apply
 
-noncomputable def MonW (w e : ℕ) : Finset (Fin (n + 1) →₀ ℕ) :=
-  (Mon n e).filter (fun m => ∀ i : Fin (n + 1), w ≤ (i : ℕ) → m i = 0)
+attribute [local simp] FermatProofs.S_MvPolynomial_exists_span_monomial_finrank_piece_eq_and_finrank_piece_succ_eq_macaulayPow.LexGrowth.degree_var
 
-theorem mem_MonW (w e : ℕ) (m : Fin (n + 1) →₀ ℕ) :
-    m ∈ MonW n w e ↔ m.degree = e ∧ ∀ i : Fin (n + 1), w ≤ (i : ℕ) → m i = 0 := by
-  simp [MonW]
-
-theorem MonW_of_le {w : ℕ} (h : n + 1 ≤ w) (e : ℕ) : MonW n w e = Mon n e := by
-  ext m
-  simp only [mem_MonW, mem_Mon, and_iff_left_iff_imp]
-  intro _ i hi
-  exact absurd (lt_of_lt_of_le i.2 (h.trans hi)) (lt_irrefl _)
-
-noncomputable def var (j : ℕ) (h : j < n + 1) : Fin (n + 1) →₀ ℕ := Finsupp.single ⟨j, h⟩ 1
-
-@[scoped simp] theorem var_apply (j : ℕ) (h : j < n + 1) (i : Fin (n + 1)) :
-    var n j h i = if (i : ℕ) = j then 1 else 0 := by
-  simp only [var, Finsupp.single_apply, Fin.ext_iff]
-  split_ifs <;> first | rfl | omega
-
-@[scoped simp] theorem degree_var (j : ℕ) (h : j < n + 1) : (var n j h).degree = 1 := by
-  simp [var]
-
-noncomputable def shift (j : ℕ) (B : Finset (Fin (n + 1) →₀ ℕ)) : Finset (Fin (n + 1) →₀ ℕ) :=
-  if h : j < n + 1 then B.map (addRightEmbedding (var n j h)) else ∅
-
-theorem shift_of_le {j : ℕ} (h : n + 1 ≤ j) (B : Finset (Fin (n + 1) →₀ ℕ)) : shift n j B = ∅ := by
-  simp [shift, not_lt.mpr h]
-
-theorem mem_shift {j : ℕ} (h : j < n + 1) (B : Finset (Fin (n + 1) →₀ ℕ)) (u : Fin (n + 1) →₀ ℕ) :
-    u ∈ shift n j B ↔ ∃ b ∈ B, b + var n j h = u := by
-  simp [shift, h]
-
-theorem card_shift {j : ℕ} (h : j < n + 1) (B : Finset (Fin (n + 1) →₀ ℕ)) :
-    (shift n j B).card = B.card := by
-  simp [shift, h]
-
+open FermatProofs.S_MvPolynomial_exists_span_monomial_finrank_piece_eq_and_finrank_piece_succ_eq_macaulayPow.LexGrowth (shift)
 theorem shift_mono (j : ℕ) {B B' : Finset (Fin (n + 1) →₀ ℕ)} (hB : B ⊆ B') :
     shift n j B ⊆ shift n j B' := by
   unfold shift; split_ifs
   · exact Finset.map_subset_map.mpr hB
   · exact Finset.Subset.refl _
 
-theorem sub_var_add_var {j : ℕ} (h : j < n + 1) (u : Fin (n + 1) →₀ ℕ) (hu : 1 ≤ u ⟨j, h⟩) :
-    u - var n j h + var n j h = u := by
-  unfold var
-  exact Finsupp.sub_add_single_one_cancel (by omega)
-
-theorem mem_shift_iff {j : ℕ} (h : j < n + 1) (B : Finset (Fin (n + 1) →₀ ℕ))
-    (u : Fin (n + 1) →₀ ℕ) :
-    u ∈ shift n j B ↔ 1 ≤ u ⟨j, h⟩ ∧ u - var n j h ∈ B := by
-  rw [mem_shift n h]
-  constructor
-  · rintro ⟨b, hb, rfl⟩
-    refine ⟨?_, by simpa using hb⟩
-    simp [var]
-  · rintro ⟨h1, h2⟩
-    exact ⟨_, h2, sub_var_add_var n h u h1⟩
-
-theorem degree_sub_var {j : ℕ} (h : j < n + 1) (u : Fin (n + 1) →₀ ℕ) (hu : 1 ≤ u ⟨j, h⟩) :
-    (u - var n j h).degree + 1 = u.degree := by
-  conv_rhs => rw [← sub_var_add_var n h u hu]
-  rw [map_add, degree_var]
-
-theorem MonW_succ {j : ℕ} (h : j < n + 1) (e : ℕ) :
-    MonW n (j + 1) (e + 1) = MonW n j (e + 1) ∪ shift n j (MonW n (j + 1) e) := by
-  ext u
-  rw [Finset.mem_union, mem_shift_iff n h, mem_MonW, mem_MonW, mem_MonW]
-  constructor
-  · rintro ⟨hdeg, hsupp⟩
-    by_cases huj : u ⟨j, h⟩ = 0
-    · refine Or.inl ⟨hdeg, fun i hi => ?_⟩
-      rcases hi.eq_or_lt with hij | hij
-      · have : i = ⟨j, h⟩ := Fin.ext hij.symm
-        rw [this]; exact huj
-      · exact hsupp i hij
-    · refine Or.inr ⟨by omega, ?_, fun i hi => ?_⟩
-      · have := degree_sub_var n h u (by omega)
-        omega
-      · simp only [Finsupp.coe_tsub, Pi.sub_apply, var_apply]
-        rw [hsupp i hi]; simp
-  · rintro (⟨hdeg, hsupp⟩ | ⟨h1, hdeg, hsupp⟩)
-    · exact ⟨hdeg, fun i hi => hsupp i (by omega)⟩
-    · refine ⟨?_, fun i hi => ?_⟩
-      · have := degree_sub_var n h u h1
-        omega
-      · have := hsupp i hi
-        simp only [Finsupp.coe_tsub, Pi.sub_apply, var_apply] at this
-        have hij : (i : ℕ) ≠ j := by omega
-        simpa [hij] using this
-
-theorem disjoint_MonW_shift (j e : ℕ) (B : Finset (Fin (n + 1) →₀ ℕ)) :
-    Disjoint (MonW n j e) (shift n j B) := by
-  rw [Finset.disjoint_left]
-  intro u hu hu'
-  by_cases h : j < n + 1
-  · rw [mem_shift_iff n h] at hu'
-    rw [mem_MonW] at hu
-    have := hu.2 ⟨j, h⟩ le_rfl
-    omega
-  · rw [shift_of_le n (not_lt.mp h)] at hu'
-    simp at hu'
-
-theorem MonW_zero_succ (e : ℕ) : MonW n 0 (e + 1) = ∅ := by
-  ext u
-  simp only [mem_MonW, Finset.notMem_empty, iff_false, not_and]
-  intro hdeg hsupp
-  have : u = 0 := by
-    ext i; exact hsupp i (Nat.zero_le _)
-  rw [this, map_zero] at hdeg
-  omega
-
-theorem MonW_zero_right (w : ℕ) : MonW n w 0 = {0} := by
-  ext u
-  simp only [mem_MonW, Finset.mem_singleton, Finsupp.degree_eq_zero_iff]
-  constructor
-  · exact fun h => h.1
-  · rintro rfl; simp
-
-theorem card_MonW : ∀ (w e : ℕ), w ≤ n + 1 → (MonW n w e).card = (w + e - 1).choose e
-  | w, 0, _ => by simp [MonW_zero_right]
-  | 0, e + 1, _ => by
-      rw [MonW_zero_succ, Finset.card_empty, Nat.choose_eq_zero_of_lt (by omega)]
-  | w + 1, e + 1, hw => by
-      rw [MonW_succ n (by omega), Finset.card_union_of_disjoint (disjoint_MonW_shift n _ _ _),
-        card_shift n (by omega), card_MonW w (e + 1) (by omega), card_MonW (w + 1) e hw,
-        show w + 1 + (e + 1) - 1 = (w + e) + 1 by omega, Nat.choose_succ_succ',
-        show w + (e + 1) - 1 = w + e by omega, show w + 1 + e - 1 = w + e by omega, add_comm]
-
-theorem card_Mon (e : ℕ) : (Mon n e).card = (n + e).choose n := by
-  rw [← MonW_of_le n le_rfl, card_MonW n (n + 1) e le_rfl, show n + 1 + e - 1 = n + e by omega,
-    Nat.choose_symm_add]
-
-theorem degree_eq_of_mem_support (K : Type) [Field K] {e : ℕ} {p : MvPolynomial (Fin (n + 1)) K}
-    (hp : p.IsHomogeneous e) {m : Fin (n + 1) →₀ ℕ} (hm : m ∈ p.support) : m.degree = e := by
-  have h : p ∈ homogeneousSubmodule (Fin (n + 1)) K e := hp
-  rw [homogeneousSubmodule_eq_finsupp_supported] at h
-  exact h hm
-
-theorem finrank_piece_eq_card (K : Type) [Field K] (J : Ideal (MvPolynomial (Fin (n + 1)) K)) (e : ℕ)
-    (D : Finset (Fin (n + 1) →₀ ℕ)) (hD : ∀ m ∈ D, m.degree = e)
-    (hJ : ∀ p : MvPolynomial (Fin (n + 1)) K, p.IsHomogeneous e →
-      (p ∈ J ↔ ∀ m ∈ D, coeff m p = 0)) :
-    Module.finrank K (piece J e) = D.card := by
-  classical
-  set V := homogeneousSubmodule (Fin (n + 1)) K e with hV
-
-  let φ : ↥V →ₗ[K] (↥D → K) :=
-    { toFun := fun p m => coeff m.1 p.1
-      map_add' := fun p q => by ext m; simp
-      map_smul' := fun c p => by ext m; simp }
-  have hφ : ∀ (p : ↥V) (m : ↥D), φ p m = coeff m.1 p.1 := fun _ _ => rfl
-
-  have hker : LinearMap.ker φ = Submodule.comap V.subtype (J.restrictScalars K) := by
-    ext p
-    rw [LinearMap.mem_ker, Submodule.mem_comap, Submodule.restrictScalars_mem, Submodule.subtype_apply,
-      hJ p.1 p.2, funext_iff]
-    constructor
-    · intro h m hm; exact h ⟨m, hm⟩
-    · intro h m; exact h m.1 m.2
-
-  have hsurj : Function.Surjective φ := by
-    intro f
-    let q : MvPolynomial (Fin (n + 1)) K := ∑ m : ↥D, f m • monomial m.1 (1 : K)
-    have hq : q ∈ V :=
-      Submodule.sum_mem _ fun m _ => Submodule.smul_mem _ _ (isHomogeneous_monomial _ (hD m.1 m.2))
-    refine ⟨⟨q, hq⟩, funext fun m' => ?_⟩
-    rw [hφ]
-    simp only [q, coeff_sum, coeff_smul, coeff_monomial, smul_eq_mul, mul_ite, mul_one, mul_zero]
-    rw [Finset.sum_eq_single m']
-    · simp
-    · intro m _ hm
-      rw [ite_eq_right]
-      exact fun h => hm (Subtype.ext h)
-    · intro h; exact absurd (Finset.mem_univ _) h
-  have e₁ : piece J e ≃ₗ[K] (↥D → K) :=
-    (Submodule.quotEquivOfEq _ _ hker.symm).trans (φ.quotKerEquivOfSurjective hsurj)
-  rw [e₁.finrank_eq, Module.finrank_fintype_fun_eq_card, Fintype.card_coe]
-
-theorem macaulayPow_one (a : ℕ) : Nat.macaulayPow 1 a = (a + 1).choose 2 := by
-  rw [macaulayPow_succ, top_zero_left, rem_zero_left, macaulayPow_zero]; rfl
-
+open FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le.GreenHyperplaneRestriction (macaulayPow_one)
+open FermatProofs.S_Nat_exists_forall_eq_macaulayPow_of_forall_le_macaulayPow.GotzNum (choose_top_le le_top_of_choose_le lt_choose_top_succ macaulayPow_lt_choose macaulayPow_succ rem rem_add_choose top)
 theorem macaulayPow_lt_succ : ∀ (d a : ℕ), Nat.macaulayPow (d + 1) a < Nat.macaulayPow (d + 1) (a + 1)
   | 0, a => by
       rw [macaulayPow_one, macaulayPow_one]
@@ -620,22 +318,6 @@ theorem macaulayPow_lt_succ : ∀ (d a : ℕ), Nat.macaulayPow (d + 1) a < Nat.m
         have h3 : (top (d + 1) (a + 1) + 1).choose (d + 1 + 1 + 1) ≤ Nat.macaulayPow (d + 1 + 1) (a + 1) := by
           rw [macaulayPow_succ]; exact Nat.le_add_right _ _
         omega
-
-theorem macaulayPow_strictMono (d : ℕ) : StrictMono (Nat.macaulayPow (d + 1)) :=
-  strictMono_nat_of_lt_succ fun a => macaulayPow_lt_succ d a
-
-attribute [local instance] MvPolynomial.gradedAlgebra in
-
-theorem homogeneousComponent_mem_of_span (K : Type) [Field K] (d : ℕ)
-    (J : Ideal (MvPolynomial (Fin (n + 1)) K))
-    (hJ : ∃ s : Set (MvPolynomial (Fin (n + 1)) K), (∀ p ∈ s, p.IsHomogeneous d) ∧ J = Ideal.span s) :
-    ∀ p ∈ J, ∀ i : ℕ, homogeneousComponent i p ∈ J := by
-  obtain ⟨s, hs, rfl⟩ := hJ
-  have hhom : (Ideal.span s).IsHomogeneous (homogeneousSubmodule (Fin (n + 1)) K) :=
-    Ideal.homogeneous_span _ _ fun p hp => ⟨d, (mem_homogeneousSubmodule d p).2 (hs p hp)⟩
-  intro p hp i
-  have := hhom i hp
-  rwa [← DirectSum.Decomposition.decompose'_eq, MvPolynomial.decomposition.decompose'_apply] at this
 
 section Sat
 
@@ -697,49 +379,20 @@ theorem sat_homogeneous {J : Ideal (MvPolynomial (Fin (n + 1)) K)}
   rw [← hc_mul_left n K (isHomogeneous_X_pow i N)]
   exact hJh _ hN _
 
-noncomputable def IdealDegreePart (I : Ideal (MvPolynomial (Fin (n + 1)) K)) (e : ℕ) : Submodule K ↥(𝒜 e) :=
-  Submodule.comap (𝒜 e).subtype (I.restrictScalars K)
-
-theorem finite_homog (e : ℕ) : Module.Finite K ↥(𝒜 e) := by
-  classical
-  have h0 : Module.finrank K (piece (⊥ : Ideal (MvPolynomial (Fin (n + 1)) K)) e) = (Mon n e).card := by
-    refine finrank_piece_eq_card n K ⊥ e (Mon n e) (fun m hm => (mem_Mon n e m).1 hm) fun p hp => ?_
-    rw [Ideal.mem_bot]
-    constructor
-    · rintro rfl m _; exact CompatibilityTheory.MvPolynomial.coeff_zero m
-    · intro h
-      ext m
-      rw [CompatibilityTheory.MvPolynomial.coeff_zero]
-      by_cases hm : m ∈ p.support
-      · exact h m ((mem_Mon n e m).2 (degree_eq_of_mem_support n K hp hm))
-      · exact CompatibilityTheory.MvPolynomial.notMem_support_iff.1 hm
-  rw [card_Mon] at h0
-  have hbot : Submodule.comap (𝒜 e).subtype ((⊥ : Ideal (MvPolynomial (Fin (n + 1)) K)).restrictScalars K) = ⊥ := by
-    rw [Submodule.restrictScalars_bot, Submodule.comap_bot, Submodule.ker_subtype]
-  let e₀ : piece (⊥ : Ideal (MvPolynomial (Fin (n + 1)) K)) e ≃ₗ[K] ↥(𝒜 e) := Submodule.quotEquivOfEqBot _ hbot
-  exact Module.finite_of_finrank_pos (by rw [← e₀.finrank_eq, h0]; exact Nat.choose_pos (by omega))
-
+open FermatProofs.S_MvPolynomial_finrank_piece_succ_le_macaulayPow.MacaulayRed (W finite_homogeneousSubmodule)
 theorem finrank_piece_add (I : Ideal (MvPolynomial (Fin (n + 1)) K)) (e : ℕ) :
-    Module.finrank K (piece I e) + Module.finrank K (IdealDegreePart n K I e) = Module.finrank K ↥(𝒜 e) := by
-  have := finite_homog n K e
+    Module.finrank K (piece I e) + Module.finrank K (W n K I e) = Module.finrank K ↥(𝒜 e) := by
+  have := finite_homogeneousSubmodule n K e
   exact Submodule.finrank_quotient_add_finrank _
 
 theorem finrank_piece_le_of_le {I I' : Ideal (MvPolynomial (Fin (n + 1)) K)} (h : I ≤ I') (e : ℕ) :
-    Module.finrank K (piece I' e) ≤ Module.finrank K (piece I e) := by
-  have := finite_homog n K e
-  have h1 := finrank_piece_add n K I e
-  have h2 := finrank_piece_add n K I' e
-  have h3 : Module.finrank K (IdealDegreePart n K I e) ≤ Module.finrank K (IdealDegreePart n K I' e) :=
-    Submodule.finrank_mono fun x hx => h hx
-  omega
+    Module.finrank K (piece I' e) ≤ Module.finrank K (piece I e) :=
+  _root_.FermatProofs.S_MvPolynomial_exists_forall_sum_C_mul_X_mul_mem_imp_of_forall_exists_X_pow_mul_mem.GenericLinearNonzeroDivisor.finrank_piece_le_of_le n K h e
 
 theorem idealDegreePart_eq_of_le_of_finrank_eq {I I' : Ideal (MvPolynomial (Fin (n + 1)) K)} (h : I ≤ I') (e : ℕ)
     (he : Module.finrank K (piece I' e) = Module.finrank K (piece I e)) :
-    IdealDegreePart n K I e = IdealDegreePart n K I' e := by
-  have := finite_homog n K e
-  have h1 := finrank_piece_add n K I e
-  have h2 := finrank_piece_add n K I' e
-  exact Submodule.eq_of_le_of_finrank_eq (fun x hx => h hx) (by omega)
+    W n K I e = W n K I' e :=
+  _root_.FermatProofs.S_MvPolynomial_exists_forall_sum_C_mul_X_mul_mem_imp_of_forall_exists_X_pow_mul_mem.GenericLinearNonzeroDivisor.idealDegreePart_eq_of_le_of_finrank_eq n K h e he
 
 theorem exists_le_of_degree_ge (N : ℕ) (μ : Fin (n + 1) →₀ ℕ) (h : (n + 1) * N ≤ μ.degree) :
     ∃ i : Fin (n + 1), N ≤ μ i := by
@@ -754,6 +407,7 @@ theorem exists_le_of_degree_ge (N : ℕ) (μ : Fin (n + 1) →₀ ℕ) (h : (n +
   have := Nat.le_of_mul_le_mul_left this (by omega)
   omega
 
+open FermatProofs.S_MvPolynomial_finrank_piece_succ_le_macaulayPow.MacaulayRed (degree_eq_of_mem_support)
 theorem mul_mem_of_saturated {J : Ideal (MvPolynomial (Fin (n + 1)) K)} (N : ℕ)
     (q : MvPolynomial (Fin (n + 1)) K) (hq : ∀ i : Fin (n + 1), X i ^ N * q ∈ J)
     {k : ℕ} (a : MvPolynomial (Fin (n + 1)) K) (ha : a.IsHomogeneous k) (hk : (n + 1) * N ≤ k) :
@@ -824,9 +478,12 @@ end Sat
 end HomogeneousIdealSaturation
 p2m_reactivate "FermatProofs.S_MvPolynomial_mem_of_forall_exists_X_pow_mul_mem_of_finrank_piece_succ_eq_macaulayPow.HomogeneousIdealSaturation"
 
+open FermatProofs.S_MvPolynomial_finrank_piece_succ_le_macaulayPow.MacaulayRed (W finite_homogeneousSubmodule)
+open FermatProofs.S_MvPolynomial_forall_finrank_piece_succ_eq_macaulayPow_of_finrank_piece_succ_eq_macaulayPow.MaximalGrowthPersistence (homogeneousComponent_mem_of_span)
+open FermatProofs.S_Nat_macaulayPow_add_add_le_macaulayPow_add_of_le_add.GreenNum (macaulayPow_strictMono)
 open HomogeneousIdealSaturation in
 
-theorem solution
+theorem _root_.MvPolynomial.mem_of_forall_exists_X_pow_mul_mem_of_finrank_piece_succ_eq_macaulayPow
     (n m : ℕ) (hm : 1 ≤ m) (K : Type) [Field K] (J : Ideal (MvPolynomial (Fin (n + 1)) K))
     (hJ : ∃ s : Set (MvPolynomial (Fin (n + 1)) K), (∀ p ∈ s, p.IsHomogeneous m) ∧ J = Ideal.span s)
     (hmax : Module.finrank K (piece J (m + 1)) = Nat.macaulayPow m (Module.finrank K (piece J m)))
@@ -860,35 +517,21 @@ theorem solution
     by_contra hne
     have hlt := lt_of_le_of_ne (finrank_piece_le_of_le n K hle d) hne
     have h3 := prop E hlt
-    have hsub : IdealDegreePart n K (sat n K J) (d + E) ≤ IdealDegreePart n K J (d + E) := fun x hx =>
+    have hsub : W n K (sat n K J) (d + E) ≤ W n K J (d + E) := fun x hx =>
       hE (d + E) (by omega) x.1 ((mem_homogeneousSubmodule _ _).1 x.2) hx
     have h1 := finrank_piece_add n K J (d + E)
     have h2 := finrank_piece_add n K (sat n K J) (d + E)
-    have := finite_homog n K (d + E)
-    have h4 : Module.finrank K (IdealDegreePart n K (sat n K J) (d + E)) ≤ Module.finrank K (IdealDegreePart n K J (d + E)) :=
+    have := finite_homogeneousSubmodule n K (d + E)
+    have h4 : Module.finrank K (W n K (sat n K J) (d + E)) ≤ Module.finrank K (W n K J (d + E)) :=
       Submodule.finrank_mono hsub
     omega
   have hI := idealDegreePart_eq_of_le_of_finrank_eq n K hle d heq
   have hFmem : (⟨F, (mem_homogeneousSubmodule d F).2 hF⟩ : ↥(MvPolynomial.homogeneousSubmodule (Fin (n + 1)) K d)) ∈
-      IdealDegreePart n K (sat n K J) d := hsat
+      W n K (sat n K J) d := hsat
   rw [← hI] at hFmem
   exact hFmem
 end S_MvPolynomial_mem_of_forall_exists_X_pow_mul_mem_of_finrank_piece_succ_eq_macaulayPow
 end FermatProofs
-end
-section
-
-set_option autoImplicit false
-
-open MvPolynomial AlgebraicGeometry.HilbertFunctor
-
-theorem MvPolynomial.mem_of_forall_exists_X_pow_mul_mem_of_finrank_piece_succ_eq_macaulayPow
-    (n m : ℕ) (hm : 1 ≤ m) (K : Type) [Field K] (J : Ideal (MvPolynomial (Fin (n + 1)) K))
-    (hJ : ∃ s : Set (MvPolynomial (Fin (n + 1)) K), (∀ p ∈ s, p.IsHomogeneous m) ∧ J = Ideal.span s)
-    (hmax : Module.finrank K (piece J (m + 1)) = Nat.macaulayPow m (Module.finrank K (piece J m)))
-    (d : ℕ) (hd : m ≤ d) (F : MvPolynomial (Fin (n + 1)) K) (hF : F.IsHomogeneous d)
-    (hsat : ∀ i : Fin (n + 1), ∃ N : ℕ, X i ^ N * F ∈ J) :
-    F ∈ J := by p2m_exact_reverting @_root_.FermatProofs.S_MvPolynomial_mem_of_forall_exists_X_pow_mul_mem_of_finrank_piece_succ_eq_macaulayPow.solution
 end
 section
 namespace FermatProofs.S_AlgebraicGeometry_ProjSpace_mem_span_sup_linearForm_iff_forall_app_eq_zero_of_maximal_growth
@@ -909,28 +552,7 @@ variable {A : Type} [CommRing A] {n : ℕ}
 
 local notation "𝒜" => MvPolynomial.homogeneousSubmodule (Fin (n + 1)) A
 
-def xpow (i : Fin (n + 1)) (d : ℕ) : ↥(homogeneousSubmodule (Fin (n + 1)) A d) :=
-  ⟨MvPolynomial.X i ^ d, (MvPolynomial.mem_homogeneousSubmodule d _).mpr (MvPolynomial.isHomogeneous_X_pow i d)⟩
-
-def frac (i : Fin (n + 1)) (d : ℕ) (F : ↥(homogeneousSubmodule (Fin (n + 1)) A d)) :
-    HomogeneousLocalization.Away 𝒜 (MvPolynomial.X i) :=
-  HomogeneousLocalization.mk
-    { deg := d
-      num := F
-      den := xpow (A := A) i d
-      den_mem := ⟨d, rfl⟩ }
-
-theorem frac_zero (i : Fin (n + 1)) (d : ℕ) : frac (A := A) i d 0 = 0 := by
-  apply HomogeneousLocalization.val_injective
-  simp only [frac, HomogeneousLocalization.val_mk, HomogeneousLocalization.val_zero, Submodule.coe_zero]
-  exact Localization.mk_zero _
-
-theorem frac_add (i : Fin (n + 1)) (d : ℕ) (F G : ↥(homogeneousSubmodule (Fin (n + 1)) A d)) :
-    frac i d (F + G) = frac i d F + frac i d G := by
-  apply HomogeneousLocalization.val_injective
-  simp only [frac, HomogeneousLocalization.val_mk, HomogeneousLocalization.val_add, Submodule.coe_add]
-  rw [Localization.add_mk_self]
-
+open FermatProofs.S_AlgebraicGeometry_ProjSpace_awayToSection_mk_mem_span_iff_exists_X_pow_mul_mem.ChartIdealSaturation (frac xpow)
 theorem frac_mul (i : Fin (n + 1)) (e d : ℕ) (G : ↥(homogeneousSubmodule (Fin (n + 1)) A e))
     (F : ↥(homogeneousSubmodule (Fin (n + 1)) A d)) :
     frac i (e + d) ⟨(G : MvPolynomial (Fin (n + 1)) A) * (F : MvPolynomial (Fin (n + 1)) A),
@@ -942,33 +564,13 @@ theorem frac_mul (i : Fin (n + 1)) (e d : ℕ) (G : ↥(homogeneousSubmodule (Fi
   ext
   simp [xpow, pow_add]
 
-def comp (d : ℕ) (p : MvPolynomial (Fin (n + 1)) A) : ↥(homogeneousSubmodule (Fin (n + 1)) A d) :=
-  ⟨homogeneousComponent d p, homogeneousComponent_mem d p⟩
-
-theorem comp_zero (d : ℕ) : comp (A := A) (n := n) d 0 = 0 := Subtype.ext (by simp [comp])
-
-theorem comp_add (d : ℕ) (p q : MvPolynomial (Fin (n + 1)) A) : comp d (p + q) = comp d p + comp d q :=
-  Subtype.ext (by simp [comp])
-
-theorem coe_decompose (φ : MvPolynomial (Fin (n + 1)) A) (i : ℕ) :
-    ((DirectSum.decompose 𝒜 φ) i : MvPolynomial (Fin (n + 1)) A) = homogeneousComponent i φ :=
-  MvPolynomial.decomposition.decompose'_apply φ i
-
-def homogeneousComponentFracHom (i : Fin (n + 1)) (d : ℕ) :
-    MvPolynomial (Fin (n + 1)) A →+ HomogeneousLocalization.Away 𝒜 (MvPolynomial.X i) where
-  toFun p := frac i d (comp d p)
-  map_zero' := by simp only [comp_zero, frac_zero]
-  map_add' p q := by simp only [comp_add, frac_add]
-
-theorem homogeneousComponentFracHom_apply (i : Fin (n + 1)) (d : ℕ) (p : MvPolynomial (Fin (n + 1)) A) :
-    homogeneousComponentFracHom (A := A) i d p = frac i d (comp d p) := rfl
-
 end ChartIdeal
 
 section Alg
 
 variable {K : Type} [Field K] {n : ℕ}
 
+open FermatProofs.S_AlgebraicGeometry_ProjSpace_locallyOfFinitePresentation_comp_of_fg_of_ideal_basicOpen_eq_span.ProjectiveSpaceLemmas (coe_decompose)
 theorem hcomp_mem_of_homogeneousIdeal {I : Ideal (MvPolynomial (Fin (n + 1)) K)}
     (hI : I.IsHomogeneous (homogeneousSubmodule (Fin (n + 1)) K)) {p : MvPolynomial (Fin (n + 1)) K}
     (hp : p ∈ I) (e : ℕ) : homogeneousComponent e p ∈ I := by
@@ -981,14 +583,6 @@ theorem isHomogeneous_span {s : Set (MvPolynomial (Fin (n + 1)) K)}
   Ideal.homogeneous_span _ s fun p hp => by
     obtain ⟨e, he⟩ := hs p hp
     exact ⟨e, (mem_homogeneousSubmodule e p).mpr he⟩
-
-def ell (a : Fin (n + 1) → K) : MvPolynomial (Fin (n + 1)) K :=
-  ∑ j : Fin (n + 1), MvPolynomial.C (a j) * MvPolynomial.X j
-
-theorem ell_isHomogeneous (a : Fin (n + 1) → K) : (ell a).IsHomogeneous 1 := by
-  unfold ell
-  refine IsHomogeneous.sum _ _ _ fun j _ => ?_
-  exact (isHomogeneous_C _ (a j)).mul (isHomogeneous_X K j)
 
 theorem mem_span_monomial_of_isHomogeneous {c : MvPolynomial (Fin (n + 1)) K} {r t : ℕ}
     (hc : c.IsHomogeneous r) (ht : t ≤ r) :
@@ -1053,9 +647,11 @@ end Alg
 
 end LinearSectionMaximalGrowth
 
+open FermatProofs.S_AlgebraicGeometry_ProjSpace_awayToSection_mk_mem_span_iff_exists_X_pow_mul_mem.ChartIdealSaturation (frac frac_add)
+open FermatProofs.S_MvPolynomial_relation_mem_span_of_forall_finrank_piece_succ_le.LinearSyzygies (ell_isHomogeneous)
 open LinearSectionMaximalGrowth in
 
-theorem solution
+theorem _root_.AlgebraicGeometry.ProjSpace.mem_span_sup_linearForm_iff_forall_app_eq_zero_of_maximal_growth
     (n m : ℕ) (hm : 1 ≤ m) (k : Type) [Field k]
     (J : Ideal (MvPolynomial (Fin (n + 1)) k))
     (hJ : ∃ s : Set (MvPolynomial (Fin (n + 1)) k), (∀ p ∈ s, p.IsHomogeneous m) ∧ J = Ideal.span s)
@@ -1219,59 +815,6 @@ end S_AlgebraicGeometry_ProjSpace_mem_span_sup_linearForm_iff_forall_app_eq_zero
 end FermatProofs
 end
 section
-
-set_option autoImplicit false
-
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry MvPolynomial AlgebraicGeometry.HilbertFunctor
-
-attribute [local instance] MvPolynomial.gradedAlgebra
-
-theorem AlgebraicGeometry.ProjSpace.mem_span_sup_linearForm_iff_forall_app_eq_zero_of_maximal_growth
-    (n m : ℕ) (hm : 1 ≤ m) (k : Type) [Field k]
-    (J : Ideal (MvPolynomial (Fin (n + 1)) k))
-    (hJ : ∃ s : Set (MvPolynomial (Fin (n + 1)) k), (∀ p ∈ s, p.IsHomogeneous m) ∧ J = Ideal.span s)
-    (Zk : Scheme.{0}) (ιk : Zk ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k)) [IsClosedImmersion ιk]
-    (hZ : (∀ (d : ℕ), m ≤ d → ∀ (F : MvPolynomial (Fin (n + 1)) k) (hF : F.IsHomogeneous d),
-        (F ∈ J ↔ ∀ i : Fin (n + 1), (ιk.app (Proj.basicOpen (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k) (MvPolynomial.X i))
-              (Proj.awayToSection (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k) (MvPolynomial.X i)
-                (HomogeneousLocalization.mk
-                  { deg := d
-                    num := ⟨F, (MvPolynomial.mem_homogeneousSubmodule d F).mpr hF⟩
-                    den := ⟨MvPolynomial.X i ^ d, (MvPolynomial.mem_homogeneousSubmodule d _).mpr
-                      (MvPolynomial.isHomogeneous_X_pow i d)⟩
-                    den_mem := ⟨d, rfl⟩ }))) = 0)))
-    (a : Fin (n + 1) → k)
-    (hgrowth' :
-      let J' : Ideal (MvPolynomial (Fin (n + 1)) k) :=
-        Ideal.span {f | f ∈ J ⊔ Ideal.span {(∑ j : Fin (n + 1), MvPolynomial.C (a j) * MvPolynomial.X j)} ∧ f.IsHomogeneous m}
-      Module.finrank k (piece J' (m + 1)) = Nat.macaulayPow m (Module.finrank k (piece J' m))) :
-    ∀ (𝓘ℓ : (Proj (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k)).IdealSheafData),
-        (∀ i : Fin (n + 1),
-        𝓘ℓ.ideal ⟨Proj.basicOpen (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k) (MvPolynomial.X i),
-          Proj.isAffineOpen_basicOpen (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k) (MvPolynomial.X i) (ProjSpace.X_mem_one k n i) one_pos⟩ =
-        Ideal.span { s | ∃ (d : ℕ) (G : MvPolynomial (Fin (n + 1)) k) (hG : G.IsHomogeneous d),
-          G ∈ Ideal.span {(∑ j : Fin (n + 1), MvPolynomial.C (a j) * MvPolynomial.X j)} ∧
-          s = Proj.awayToSection (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k) (MvPolynomial.X i)
-              (HomogeneousLocalization.mk
-                { deg := d
-                  num := ⟨G, (MvPolynomial.mem_homogeneousSubmodule d G).mpr hG⟩
-                  den := ⟨MvPolynomial.X i ^ d, (MvPolynomial.mem_homogeneousSubmodule d _).mpr (MvPolynomial.isHomogeneous_X_pow i d)⟩
-                  den_mem := ⟨d, rfl⟩ }) }) →
-        ∀ (Z' : Scheme.{0}) (ι' : Z' ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k)) [IsClosedImmersion ι'],
-          ι'.ker = ιk.ker ⊔ 𝓘ℓ →
-          let J' : Ideal (MvPolynomial (Fin (n + 1)) k) :=
-            Ideal.span {f | f ∈ J ⊔ Ideal.span {(∑ j : Fin (n + 1), MvPolynomial.C (a j) * MvPolynomial.X j)} ∧ f.IsHomogeneous m}
-          (∀ (d : ℕ), m ≤ d → ∀ (F : MvPolynomial (Fin (n + 1)) k) (hF : F.IsHomogeneous d),
-        (F ∈ J' ↔ ∀ i : Fin (n + 1), (ι'.app (Proj.basicOpen (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k) (MvPolynomial.X i))
-              (Proj.awayToSection (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k) (MvPolynomial.X i)
-                (HomogeneousLocalization.mk
-                  { deg := d
-                    num := ⟨F, (MvPolynomial.mem_homogeneousSubmodule d F).mpr hF⟩
-                    den := ⟨MvPolynomial.X i ^ d, (MvPolynomial.mem_homogeneousSubmodule d _).mpr
-                      (MvPolynomial.isHomogeneous_X_pow i d)⟩
-                    den_mem := ⟨d, rfl⟩ }))) = 0)) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_ProjSpace_mem_span_sup_linearForm_iff_forall_app_eq_zero_of_maximal_growth.solution
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_linearForm_section_maximal_growth
 
 set_option autoImplicit false
@@ -1280,7 +823,7 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry MvPolynomial Algebra
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
-theorem solution
+theorem _root_.AlgebraicGeometry.ProjSpace.exists_linearForm_section_maximal_growth
     (n m : ℕ) (hm : 1 ≤ m) (k : Type) [Field k] [Infinite k]
     (J : Ideal (MvPolynomial (Fin (n + 1)) k))
     (hJ : ∃ s : Set (MvPolynomial (Fin (n + 1)) k), (∀ p ∈ s, p.IsHomogeneous m) ∧ J = Ideal.span s)
@@ -1355,67 +898,4 @@ theorem solution
     𝓘ℓ h𝓘 Z' ι' hker, hiv⟩
 end S_AlgebraicGeometry_ProjSpace_exists_linearForm_section_maximal_growth
 end FermatProofs
-end
-section
-
-set_option autoImplicit false
-
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry MvPolynomial AlgebraicGeometry.HilbertFunctor
-
-attribute [local instance] MvPolynomial.gradedAlgebra
-
-theorem AlgebraicGeometry.ProjSpace.exists_linearForm_section_maximal_growth
-    (n m : ℕ) (hm : 1 ≤ m) (k : Type) [Field k] [Infinite k]
-    (J : Ideal (MvPolynomial (Fin (n + 1)) k))
-    (hJ : ∃ s : Set (MvPolynomial (Fin (n + 1)) k), (∀ p ∈ s, p.IsHomogeneous m) ∧ J = Ideal.span s)
-    (hmax : Module.finrank k (piece J (m + 1)) = Nat.macaulayPow m (Module.finrank k (piece J m)))
-    (Zk : Scheme.{0}) (ιk : Zk ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k)) [IsClosedImmersion ιk]
-    (hZ : (∀ (d : ℕ), m ≤ d → ∀ (F : MvPolynomial (Fin (n + 1)) k) (hF : F.IsHomogeneous d),
-        (F ∈ J ↔ ∀ i : Fin (n + 1), (ιk.app (Proj.basicOpen (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k) (MvPolynomial.X i))
-              (Proj.awayToSection (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k) (MvPolynomial.X i)
-                (HomogeneousLocalization.mk
-                  { deg := d
-                    num := ⟨F, (MvPolynomial.mem_homogeneousSubmodule d F).mpr hF⟩
-                    den := ⟨MvPolynomial.X i ^ d, (MvPolynomial.mem_homogeneousSubmodule d _).mpr
-                      (MvPolynomial.isHomogeneous_X_pow i d)⟩
-                    den_mem := ⟨d, rfl⟩ }))) = 0))) :
-    ∃ a : Fin (n + 1) → k,
-
-      (∀ (i : Fin (n + 1)) (t : Γ(Zk, ιk ⁻¹ᵁ Proj.basicOpen (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k) (MvPolynomial.X i))),
-        (ιk.app (Proj.basicOpen (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k) (MvPolynomial.X i))
-          (Proj.awayToSection (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k) (MvPolynomial.X i)
-            (HomogeneousLocalization.mk
-              { deg := 1
-                num := ⟨(∑ j : Fin (n + 1), MvPolynomial.C (a j) * MvPolynomial.X j), (MvPolynomial.mem_homogeneousSubmodule 1 _).mpr
-                  (MvPolynomial.IsHomogeneous.sum _ _ _ fun j _ => MvPolynomial.isHomogeneous_C_mul_X (a j) j)⟩
-                den := ⟨MvPolynomial.X i ^ 1, (MvPolynomial.mem_homogeneousSubmodule 1 _).mpr (MvPolynomial.isHomogeneous_X_pow i 1)⟩
-                den_mem := ⟨1, rfl⟩ }))) * t = 0 → t = 0) ∧
-
-      (∀ (𝓘ℓ : (Proj (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k)).IdealSheafData),
-        (∀ i : Fin (n + 1),
-        𝓘ℓ.ideal ⟨Proj.basicOpen (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k) (MvPolynomial.X i),
-          Proj.isAffineOpen_basicOpen (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k) (MvPolynomial.X i) (ProjSpace.X_mem_one k n i) one_pos⟩ =
-        Ideal.span { s | ∃ (d : ℕ) (G : MvPolynomial (Fin (n + 1)) k) (hG : G.IsHomogeneous d),
-          G ∈ Ideal.span {(∑ j : Fin (n + 1), MvPolynomial.C (a j) * MvPolynomial.X j)} ∧
-          s = Proj.awayToSection (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k) (MvPolynomial.X i)
-              (HomogeneousLocalization.mk
-                { deg := d
-                  num := ⟨G, (MvPolynomial.mem_homogeneousSubmodule d G).mpr hG⟩
-                  den := ⟨MvPolynomial.X i ^ d, (MvPolynomial.mem_homogeneousSubmodule d _).mpr (MvPolynomial.isHomogeneous_X_pow i d)⟩
-                  den_mem := ⟨d, rfl⟩ }) }) →
-        ∀ (Z' : Scheme.{0}) (ι' : Z' ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k)) [IsClosedImmersion ι'],
-          ι'.ker = ιk.ker ⊔ 𝓘ℓ →
-          let J' : Ideal (MvPolynomial (Fin (n + 1)) k) :=
-            Ideal.span {f | f ∈ J ⊔ Ideal.span {(∑ j : Fin (n + 1), MvPolynomial.C (a j) * MvPolynomial.X j)} ∧ f.IsHomogeneous m}
-          Module.finrank k (piece J' (m + 1)) = Nat.macaulayPow m (Module.finrank k (piece J' m)) ∧
-          (∀ (d : ℕ), m ≤ d → ∀ (F : MvPolynomial (Fin (n + 1)) k) (hF : F.IsHomogeneous d),
-        (F ∈ J' ↔ ∀ i : Fin (n + 1), (ι'.app (Proj.basicOpen (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k) (MvPolynomial.X i))
-              (Proj.awayToSection (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k) (MvPolynomial.X i)
-                (HomogeneousLocalization.mk
-                  { deg := d
-                    num := ⟨F, (MvPolynomial.mem_homogeneousSubmodule d F).mpr hF⟩
-                    den := ⟨MvPolynomial.X i ^ d, (MvPolynomial.mem_homogeneousSubmodule d _).mpr
-                      (MvPolynomial.isHomogeneous_X_pow i d)⟩
-                    den_mem := ⟨d, rfl⟩ }))) = 0)) ∧
-          (0 < Module.finrank k (piece J m) → Module.finrank k (piece J' m) < Module.finrank k (piece J m))) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_linearForm_section_maximal_growth.solution
 end

@@ -2,6 +2,12 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.FormalGeometry.FormalFunctions.CoherentCoboundaries
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.FormalFunctions.ArtinReesGlobalSections
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Completion.FiniteModuleAdicComplete
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.StructureSheafRankOne
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CoherentSheaves.TensorCoherent
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Differentials.KaehlerAffineSections
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.FormalFunctions.ExactnessOfAdicSystems
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GlobalSections.BaseChangeOverField
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Morphisms.ZariskiConnectedness
 section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_isCoherent_internalHom_and_existsUnique_eval_eq
 
@@ -114,12 +120,6 @@ section Datum
 
 variable {R : Type u} [CommRing R] {V : Scheme.{u}} {π : V ⟶ Spec (.of R)}
 
-theorem basicOpen_mul_le_left₂ {U : V.Opens} (a b : Γ(V, U)) : V.basicOpen (a * b) ≤ V.basicOpen a :=
-  (V.basicOpen_mul a b).le.trans inf_le_left
-
-theorem basicOpen_mul_le_right₂ {U : V.Opens} (a b : Γ(V, U)) : V.basicOpen (a * b) ≤ V.basicOpen b :=
-  (V.basicOpen_mul a b).le.trans inf_le_right
-
 theorem basicOpen_res_of_le {U W : V.Opens} (hWU : W ≤ U) (g : Γ(V, U)) (hg : V.basicOpen g ≤ W) :
     V.basicOpen ((V.presheaf.map (homOfLE hWU).op).hom g) = V.basicOpen g := by
   rw [Scheme.basicOpen_res]
@@ -147,70 +147,11 @@ theorem isUnit_algebraMap_of_le (U : V.affineOpens) {g g₂ : Γ(V, U.1)}
 
 variable (F : OModulePresheaf π)
 
-@[reducible] noncomputable def moduleOnBasicOpen (U : V.Opens) (f : Γ(V, U)) : Module Γ(V, U) (F.obj (V.basicOpen f)) :=
-  Module.compHom (F.obj (V.basicOpen f)) (algebraMap Γ(V, U) Γ(V, V.basicOpen f))
-
+open FermatProofs.S_AlgebraicGeometry_OModulePresheaf_isQuasicoherent_isCoherent_supportedIn_tensor.TensorCoherentSupport (moduleOnBasicOpen)
 theorem basicOpenModule_smul_def (U : V.Opens) (f : Γ(V, U)) (a : Γ(V, U)) (x : F.obj (V.basicOpen f)) :
     letI := moduleOnBasicOpen F U f
     a • x = algebraMap Γ(V, U) Γ(V, V.basicOpen f) a • x :=
   rfl
-
-theorem isScalarTower_moduleOnBasicOpen (U : V.Opens) (f : Γ(V, U)) :
-    letI := moduleOnBasicOpen F U f
-    IsScalarTower Γ(V, U) Γ(V, V.basicOpen f) (F.obj (V.basicOpen f)) :=
-  letI := moduleOnBasicOpen F U f
-  IsScalarTower.of_algebraMap_smul fun _ _ => rfl
-
-noncomputable def restrictToBasicOpen (U : V.Opens) (f : Γ(V, U)) :
-    letI := moduleOnBasicOpen F U f
-    F.obj U →ₗ[Γ(V, U)] F.obj (V.basicOpen f) :=
-  letI := moduleOnBasicOpen F U f
-  { toFun := F.res (V.basicOpen_le f)
-    map_add' := fun x y => map_add _ x y
-    map_smul' := fun a x => F.res_smul (V.basicOpen_le f) a x }
-
-theorem restrictToBasicOpen_apply (U : V.Opens) (f : Γ(V, U)) (x : F.obj U) :
-    letI := moduleOnBasicOpen F U f
-    restrictToBasicOpen F U f x = F.res (V.basicOpen_le f) x := rfl
-
-theorem isLocalizedModule_restrictToBasicOpen (hF : F.IsQuasicoherent) (U : V.affineOpens) (f : Γ(V, U.1)) :
-    letI := moduleOnBasicOpen F U.1 f
-    IsLocalizedModule (Submonoid.powers f) (restrictToBasicOpen F U.1 f) := by
-  let := moduleOnBasicOpen F U.1 f
-  have := isScalarTower_moduleOnBasicOpen F U.1 f
-  have : IsLocalization.Away f Γ(V, V.basicOpen f) := U.2.isLocalization_basicOpen f
-  obtain ⟨h1, h2⟩ := hF U f
-  refine ⟨?_, ?_, ?_⟩
-  · rintro ⟨s, n, rfl⟩
-    rw [Module.End.isUnit_iff]
-    have hu : IsUnit (algebraMap Γ(V, U.1) Γ(V, V.basicOpen f) (f ^ n)) := by
-      rw [map_pow]; exact (IsLocalization.Away.algebraMap_isUnit f).pow n
-    have := hu.smul_bijective (β := F.obj (V.basicOpen f))
-    exact this
-  · intro y
-    obtain ⟨n, x, hx⟩ := h1 y
-    exact ⟨⟨x, ⟨f ^ n, n, rfl⟩⟩, hx.symm⟩
-  · intro x₁ x₂ h
-    have h0 : F.res (V.basicOpen_le f) (x₁ - x₂) = 0 := by
-      rw [map_sub]; exact sub_eq_zero.mpr h
-    obtain ⟨n, hn⟩ := h2 (x₁ - x₂) h0
-    refine ⟨⟨f ^ n, n, rfl⟩, ?_⟩
-    rw [Submonoid.smul_def, Submonoid.smul_def, ← sub_eq_zero, ← smul_sub]
-    exact hn
-
-theorem qcAt_of_isLocalizedModule (U : V.affineOpens) (f : Γ(V, U.1))
-    (h : letI := moduleOnBasicOpen F U.1 f; IsLocalizedModule (Submonoid.powers f) (restrictToBasicOpen F U.1 f)) :
-    (∀ x : F.obj (V.basicOpen f), ∃ (n : ℕ) (y : F.obj U.1),
-        F.res (V.basicOpen_le f) y = (V.presheaf.map (homOfLE (V.basicOpen_le f)).op).hom (f ^ n) • x)
-      ∧ (∀ y : F.obj U.1, F.res (V.basicOpen_le f) y = 0 → ∃ n : ℕ, (f ^ n : Γ(V, U.1)) • y = 0) := by
-  let := moduleOnBasicOpen F U.1 f
-  refine ⟨fun x => ?_, fun y hy => ?_⟩
-  · obtain ⟨⟨y, ⟨s, n, rfl⟩⟩, hs⟩ := h.surj x
-    exact ⟨n, y, hs.symm⟩
-  · have h0 : restrictToBasicOpen F U.1 f y = restrictToBasicOpen F U.1 f 0 := by rw [map_zero]; exact hy
-    obtain ⟨⟨s, n, rfl⟩, hs⟩ := h.exists_of_eq h0
-    refine ⟨n, ?_⟩
-    simpa [Submonoid.smul_def] using hs
 
 noncomputable def resL (U : V.Opens) {g g₂ : Γ(V, U)} (hle : V.basicOpen g₂ ≤ V.basicOpen g) :
     letI := moduleOnBasicOpen F U g; letI := moduleOnBasicOpen F U g₂
@@ -273,6 +214,7 @@ variable {R : Type u} [CommRing R] {V : Scheme.{u}} {π : V ⟶ Spec (.of R)}
 variable (F G : OModulePresheaf π) (hF : F.IsQuasicoherent) (hG : G.IsQuasicoherent) (U : V.affineOpens)
   (f₀ : F.obj U.1 →ₗ[Γ(V, U.1)] G.obj U.1)
 
+open FermatProofs.S_AlgebraicGeometry_OModulePresheaf_isQuasicoherent_isCoherent_supportedIn_tensor.TensorCoherentSupport (isLocalizedModule_restrictToBasicOpen moduleOnBasicOpen restrictToBasicOpen)
 noncomputable def Phi (g : Γ(V, U.1)) :
     letI := moduleOnBasicOpen F U.1 g; letI := moduleOnBasicOpen G U.1 g
     F.obj (V.basicOpen g) →ₗ[Γ(V, U.1)] G.obj (V.basicOpen g) :=
@@ -289,6 +231,7 @@ theorem Phi_res (g : Γ(V, U.1)) (x : F.obj U.1) :
   have := isLocalizedModule_restrictToBasicOpen G hG U g
   exact IsLocalizedModule.map_apply (Submonoid.powers g) (restrictToBasicOpen F U.1 g) (restrictToBasicOpen G U.1 g) f₀ x
 
+open FermatProofs.S_AlgebraicGeometry_OModulePresheaf_isQuasicoherent_isCoherent_supportedIn_tensor.TensorCoherentSupport (isScalarTower_moduleOnBasicOpen)
 theorem Phi_smul (g : Γ(V, U.1)) (c : Γ(V, V.basicOpen g)) (x : F.obj (V.basicOpen g)) :
     Phi F G hF hG U f₀ g (c • x) = c • Phi F G hF hG U f₀ g x := by
   let := moduleOnBasicOpen F U.1 g; let := moduleOnBasicOpen G U.1 g
@@ -385,6 +328,8 @@ theorem isGlued_res {W₁ W₂ : AffBelow U.1} (h : W₂.1.1 ≤ W₁.1.1) {x : 
 theorem isGlued_eval (x : F.obj U.1) : IsGlued hF hG U f₀ ⟨U, le_rfl⟩ x (f₀ x) :=
   fun g => (Phi_res F G hF hG U f₀ g.1 x).symm
 
+open FermatProofs.S_AlgebraicGeometry_OModulePresheaf_isQuasicoherent_isCoherent_supportedIn_tensor.TensorCoherentSupport (isLocalizedModule_restrictToBasicOpen moduleOnBasicOpen restrictToBasicOpen)
+open FermatProofs.S_AlgebraicGeometry_Scheme_Hom_kaehlerToSections_bijective_of_isAffineOpen.KaehlerSectionsAffine (le_left le_right)
 theorem exists_isGlued (W : AffBelow U.1) (x : F.obj W.1.1) :
     ∃ z : G.obj W.1.1, IsGlued hF hG U f₀ W x z := by
   classical
@@ -414,23 +359,23 @@ theorem exists_isGlued (W : AffBelow U.1) (x : F.obj W.1.1) :
   let y : ∀ i : ↥T₀, G.obj (V.basicOpen (i : Γ(V, W.1.1))) := fun i =>
     G.res (e i) (Phi F G hF hG U f₀ (sel i).1 (F.res (sel i).2 x))
 
-  have hy : ∀ i j : ↥T₀, resL G W.1.1 (basicOpen_mul_le_left₂ (i : Γ(V, W.1.1)) j) (y i) =
-      resL G W.1.1 (basicOpen_mul_le_right₂ (i : Γ(V, W.1.1)) j) (y j) := by
+  have hy : ∀ i j : ↥T₀, resL G W.1.1 (le_left (i : Γ(V, W.1.1)) j) (y i) =
+      resL G W.1.1 (le_right (i : Γ(V, W.1.1)) j) (y j) := by
     intro i j
     have h3 : V.basicOpen ((i : Γ(V, W.1.1)) * (j : Γ(V, W.1.1))) ≤ V.basicOpen ((sel i).1 * (sel j).1) := by
       rw [Scheme.basicOpen_mul, Scheme.basicOpen_mul]; exact inf_le_inf (e i) (e j)
-    have lhs : resL G W.1.1 (basicOpen_mul_le_left₂ (i : Γ(V, W.1.1)) j) (y i) =
+    have lhs : resL G W.1.1 (le_left (i : Γ(V, W.1.1)) j) (y i) =
         G.res h3 (Phi F G hF hG U f₀ ((sel i).1 * (sel j).1)
-          (F.res ((basicOpen_mul_le_left₂ _ _).trans (sel i).2) x)) := by
+          (F.res ((le_left _ _).trans (sel i).2) x)) := by
       show G.res _ (G.res (e i) (Phi F G hF hG U f₀ (sel i).1 (F.res (sel i).2 x))) = _
-      rw [G.res_res, ← G.res_res h3 (basicOpen_mul_le_left₂ (sel i).1 (sel j).1),
-        res_Phi F G hF hG U f₀ (basicOpen_mul_le_left₂ (sel i).1 (sel j).1), F.res_res]
-    have rhs : resL G W.1.1 (basicOpen_mul_le_right₂ (i : Γ(V, W.1.1)) j) (y j) =
+      rw [G.res_res, ← G.res_res h3 (le_left (sel i).1 (sel j).1),
+        res_Phi F G hF hG U f₀ (le_left (sel i).1 (sel j).1), F.res_res]
+    have rhs : resL G W.1.1 (le_right (i : Γ(V, W.1.1)) j) (y j) =
         G.res h3 (Phi F G hF hG U f₀ ((sel i).1 * (sel j).1)
-          (F.res ((basicOpen_mul_le_right₂ _ _).trans (sel j).2) x)) := by
+          (F.res ((le_right _ _).trans (sel j).2) x)) := by
       show G.res _ (G.res (e j) (Phi F G hF hG U f₀ (sel j).1 (F.res (sel j).2 x))) = _
-      rw [G.res_res, ← G.res_res h3 (basicOpen_mul_le_right₂ (sel i).1 (sel j).1),
-        res_Phi F G hF hG U f₀ (basicOpen_mul_le_right₂ (sel i).1 (sel j).1), F.res_res]
+      rw [G.res_res, ← G.res_res h3 (le_right (sel i).1 (sel j).1),
+        res_Phi F G hF hG U f₀ (le_right (sel i).1 (sel j).1), F.res_res]
     rw [lhs, rhs]
 
   obtain ⟨z, hz⟩ := exists_forall_eq_of_compatible (P := G.obj W.1.1)
@@ -438,8 +383,8 @@ theorem exists_isGlued (W : AffBelow U.1) (x : F.obj W.1.1) :
     (Pll := fun i j => G.obj (V.basicOpen ((i : Γ(V, W.1.1)) * (j : Γ(V, W.1.1)))))
     (fun i j => restrictToBasicOpen G W.1.1 ((i : Γ(V, W.1.1)) * (j : Γ(V, W.1.1))))
     (fun i j m hm => (hG W.1 ((i : Γ(V, W.1.1)) * (j : Γ(V, W.1.1)))).2 m hm)
-    (fun i j => resL G W.1.1 (basicOpen_mul_le_left₂ (i : Γ(V, W.1.1)) j))
-    (fun i j => resL G W.1.1 (basicOpen_mul_le_right₂ (i : Γ(V, W.1.1)) j))
+    (fun i j => resL G W.1.1 (le_left (i : Γ(V, W.1.1)) j))
+    (fun i j => resL G W.1.1 (le_right (i : Γ(V, W.1.1)) j))
     (fun i j => LinearMap.ext fun m => G.res_res _ _ m)
     (fun i j => LinearMap.ext fun m => G.res_res _ _ m)
     y hy
@@ -457,9 +402,9 @@ theorem exists_isGlued (W : AffBelow U.1) (x : F.obj W.1.1) :
     rw [Scheme.basicOpen_res, Scheme.basicOpen_mul]
     exact inf_le_inf le_rfl (e i)
   have h6 : V.basicOpen (g.1 * (sel i).1) ≤ V.basicOpen (i : Γ(V, W.1.1)) :=
-    (basicOpen_mul_le_right₂ g.1 (sel i).1).trans (e' i)
-  refine ⟨V.basicOpen (g.1 * (sel i).1), h5, basicOpen_mul_le_left₂ g.1 (sel i).1, ?_⟩
-  rw [map_sub, sub_eq_zero, G.res_res, res_Phi F G hF hG U f₀ (basicOpen_mul_le_left₂ g.1 (sel i).1), F.res_res,
+    (le_right g.1 (sel i).1).trans (e' i)
+  refine ⟨V.basicOpen (g.1 * (sel i).1), h5, le_left g.1 (sel i).1, ?_⟩
+  rw [map_sub, sub_eq_zero, G.res_res, res_Phi F G hF hG U f₀ (le_left g.1 (sel i).1), F.res_res,
     ← G.res_res h6 (V.basicOpen_le (i : Γ(V, W.1.1)))]
   have hzi : G.res (V.basicOpen_le (i : Γ(V, W.1.1))) z = y i := hz i
   rw [hzi]
@@ -589,6 +534,7 @@ variable (hFq : F.IsQuasicoherent) (hGq : G.IsQuasicoherent) (U : V.affineOpens)
 
 abbrev BasicAffineOpen : V.affineOpens := ⟨V.basicOpen f, U.2.basicOpen f⟩
 
+open FermatProofs.S_AlgebraicGeometry_OModulePresheaf_isQuasicoherent_isCoherent_supportedIn_tensor.TensorCoherentSupport (moduleOnBasicOpen)
 noncomputable def evalD :
     letI := moduleOnBasicOpen F U.1 f; letI := moduleOnBasicOpen G U.1 f; letI := moduleOnBasicOpen (internalHom F G) U.1 f
     (internalHom F G).obj (V.basicOpen f) →ₗ[Γ(V, U.1)] (F.obj (V.basicOpen f) →ₗ[Γ(V, U.1)] G.obj (V.basicOpen f)) :=
@@ -609,6 +555,7 @@ theorem evalD_apply (φ : (internalHom F G).obj (V.basicOpen f)) (x : F.obj (V.b
     letI := moduleOnBasicOpen F U.1 f; letI := moduleOnBasicOpen G U.1 f; letI := moduleOnBasicOpen (internalHom F G) U.1 f
     evalD U f φ x = φ.1 ⟨BasicAffineOpen U f, le_rfl⟩ x := rfl
 
+open FermatProofs.S_AlgebraicGeometry_OModulePresheaf_isQuasicoherent_isCoherent_supportedIn_tensor.TensorCoherentSupport (isScalarTower_moduleOnBasicOpen)
 include hFq hGq in
 theorem evalD_bijective :
     letI := moduleOnBasicOpen F U.1 f; letI := moduleOnBasicOpen G U.1 f; letI := moduleOnBasicOpen (internalHom F G) U.1 f
@@ -626,6 +573,7 @@ theorem evalD_bijective :
       (h.extendScalarsOfIsLocalization (Submonoid.powers f) Γ(V, V.basicOpen f))
     exact ⟨φ, LinearMap.ext hφ⟩
 
+open FermatProofs.S_AlgebraicGeometry_OModulePresheaf_isQuasicoherent_isCoherent_supportedIn_tensor.TensorCoherentSupport (isLocalizedModule_restrictToBasicOpen restrictToBasicOpen)
 include hFq hGq in
 
 theorem evalD_res (φ : (internalHom F G).obj U.1) :
@@ -672,13 +620,14 @@ theorem isLocalizedModule_res_internalHom [IsLocallyNoetherian V] (hFc : F.IsCoh
 
 end QC
 
+open FermatProofs.S_AlgebraicGeometry_OModulePresheaf_isQuasicoherent_isCoherent_supportedIn_tensor.TensorCoherentSupport (qcAt_of_isLocalizedModule)
 theorem isQuasicoherent_internalHom [IsLocallyNoetherian V] (hFc : F.IsCoherent) (hFq : F.IsQuasicoherent)
     (hGq : G.IsQuasicoherent) : (internalHom F G).IsQuasicoherent := fun U f =>
   qcAt_of_isLocalizedModule (internalHom F G) U f (isLocalizedModule_res_internalHom hFq hGq U f hFc)
 
 end CoherentQuasicoherent
 
-theorem main {R : Type u} [CommRing R] {V : Scheme.{u}} (π : V ⟶ Spec (CommRingCat.of R))
+theorem _root_.AlgebraicGeometry.OModulePresheaf.isCoherent_internalHom_and_existsUnique_eval_eq {R : Type u} [CommRing R] {V : Scheme.{u}} (π : V ⟶ Spec (CommRingCat.of R))
     [IsLocallyNoetherian V] (F G : OModulePresheaf π)
     (hFc : F.IsCoherent) (hFq : F.IsQuasicoherent) (hGc : G.IsCoherent) (hGq : G.IsQuasicoherent) :
     (OModulePresheaf.internalHom F G).IsCoherent ∧ (OModulePresheaf.internalHom F G).IsQuasicoherent ∧
@@ -689,34 +638,8 @@ theorem main {R : Type u} [CommRing R] {V : Scheme.{u}} (π : V ⟶ Spec (CommRi
 
 end InternalHomCohSol
 
-theorem solution
-    {R : Type u} [CommRing R] {V : Scheme.{u}} (π : V ⟶ Spec (CommRingCat.of R)) [IsLocallyNoetherian V]
-    (F G : OModulePresheaf π)
-    (hFc : F.IsCoherent) (hFq : F.IsQuasicoherent) (hGc : G.IsCoherent) (hGq : G.IsQuasicoherent) :
-    (AlgebraicGeometry.OModulePresheaf.internalHom F G).IsCoherent ∧
-      (AlgebraicGeometry.OModulePresheaf.internalHom F G).IsQuasicoherent ∧
-      ∀ (U : V.affineOpens) (f : F.obj U.1 →ₗ[Γ(V, U.1)] G.obj U.1),
-        ∃! φ : (AlgebraicGeometry.OModulePresheaf.internalHom F G).obj U.1,
-          ∀ x : F.obj U.1, φ.1 ⟨U, le_rfl⟩ x = f x :=
-  InternalHomCohSol.main π F G hFc hFq hGc hGq
 end S_AlgebraicGeometry_OModulePresheaf_isCoherent_internalHom_and_existsUnique_eval_eq
 end FermatProofs
-end
-section
-
-set_option autoImplicit false
-
-universe u
-
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
-
-theorem AlgebraicGeometry.OModulePresheaf.isCoherent_internalHom_and_existsUnique_eval_eq
-    {R : Type u} [CommRing R] {V : Scheme.{u}} (π : V ⟶ Spec (CommRingCat.of R)) [IsLocallyNoetherian V]
-    (F G : OModulePresheaf π)
-    (hFc : F.IsCoherent) (hFq : F.IsQuasicoherent) (hGc : G.IsCoherent) (hGq : G.IsQuasicoherent) :
-    (internalHom F G).IsCoherent ∧ (internalHom F G).IsQuasicoherent ∧
-      ∀ (U : V.affineOpens) (f : F.obj U.1 →ₗ[Γ(V, U.1)] G.obj U.1),
-        ∃! φ : (internalHom F G).obj U.1, ∀ x : F.obj U.1, φ.1 ⟨U, le_rfl⟩ x = f x := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_OModulePresheaf_isCoherent_internalHom_and_existsUnique_eval_eq.solution
 end
 section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_internalHom_ext_of_apply_self_eq
@@ -771,7 +694,7 @@ lemma exists_finite_basicOpen_cover (U : V.affineOpens) (W : OModulePresheaf.Aff
   refine Opens.mem_iSup.mpr ⟨t.equivFin ⟨x, hxt⟩, ?_⟩
   simpa using hyx
 
-theorem internalHom_ext_of_apply_eq (hFq : F.IsQuasicoherent) (hGq : G.IsQuasicoherent) (U : V.affineOpens)
+theorem _root_.AlgebraicGeometry.OModulePresheaf.internalHom_ext_of_apply_self_eq (hFq : F.IsQuasicoherent) (hGq : G.IsQuasicoherent) (U : V.affineOpens)
     (φ ψ : (OModulePresheaf.internalHom F G).obj U.1)
     (h : ∀ x : F.obj U.1, φ.1 ⟨U, le_rfl⟩ x = ψ.1 ⟨U, le_rfl⟩ x) : φ = ψ := by
   refine Subtype.ext (funext fun W => LinearMap.ext fun x => ?_)
@@ -800,30 +723,8 @@ end HomCohAux
 
 end
 
-theorem solution
-    {R : Type u} [CommRing R] {V : Scheme.{u}} {π : V ⟶ Spec (.of R)} {F G : OModulePresheaf π}
-    (hFq : F.IsQuasicoherent) (hGq : G.IsQuasicoherent) (U : V.affineOpens)
-    (φ ψ : (OModulePresheaf.internalHom F G).obj U.1)
-    (h : ∀ x : F.obj U.1, φ.1 ⟨U, le_rfl⟩ x = ψ.1 ⟨U, le_rfl⟩ x) : φ = ψ :=
-  HomCohAux.internalHom_ext_of_apply_eq hFq hGq U φ ψ h
 end S_AlgebraicGeometry_OModulePresheaf_internalHom_ext_of_apply_self_eq
 end FermatProofs
-end
-section
-attribute [-instance] AlgebraicGeometry.OModulePresheaf.instSubsingletonObjZero
-attribute [-simp] AlgebraicGeometry.OModulePresheaf.prod_obj AlgebraicGeometry.OModulePresheaf.restrOpen_obj AlgebraicGeometry.OModulePresheaf.DevissageStep.mk.injEq AlgebraicGeometry.OModulePresheaf.pushforward_obj AlgebraicGeometry.OModulePresheaf.im_obj AlgebraicGeometry.OModulePresheaf.pow_obj AlgebraicGeometry.OModulePresheaf.fstHom_app AlgebraicGeometry.OModulePresheaf.ker_obj AlgebraicGeometry.OModulePresheaf.coker_obj AlgebraicGeometry.OModulePresheaf.DevissageStep.mk.sizeOf_spec AlgebraicGeometry.Scheme.OrderedAffineCover.preimage_U AlgebraicGeometry.OModulePresheaf.sndHom_app
-
-set_option autoImplicit false
-
-open CategoryTheory AlgebraicGeometry
-
-universe u
-
-theorem AlgebraicGeometry.OModulePresheaf.internalHom_ext_of_apply_self_eq
-    {R : Type u} [CommRing R] {V : Scheme.{u}} {π : V ⟶ Spec (.of R)} {F G : OModulePresheaf π}
-    (hFq : F.IsQuasicoherent) (hGq : G.IsQuasicoherent) (U : V.affineOpens)
-    (φ ψ : (OModulePresheaf.internalHom F G).obj U.1)
-    (h : ∀ x : F.obj U.1, φ.1 ⟨U, le_rfl⟩ x = ψ.1 ⟨U, le_rfl⟩ x) : φ = ψ := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_OModulePresheaf_internalHom_ext_of_apply_self_eq.solution
 end
 section
 namespace FermatProofs.S_AdicCompletion_exists_linearMap_forall_val_apply_eq_mk_apply
@@ -832,7 +733,7 @@ set_option autoImplicit false
 
 universe u
 
-theorem solution
+theorem _root_.AdicCompletion.exists_linearMap_forall_val_apply_eq_mk_apply
     {A : Type u} [CommRing A] (I : Ideal A)
     (M N : Type u) [AddCommGroup M] [Module A M] [AddCommGroup N] [Module A N] :
     ∃ θ : AdicCompletion I (M →ₗ[A] N) →ₗ[A] (M →ₗ[A] AdicCompletion I N),
@@ -890,27 +791,13 @@ end S_AdicCompletion_exists_linearMap_forall_val_apply_eq_mk_apply
 end FermatProofs
 end
 section
-
-set_option autoImplicit false
-
-universe u
-
-theorem AdicCompletion.exists_linearMap_forall_val_apply_eq_mk_apply
-    {A : Type u} [CommRing A] (I : Ideal A)
-    (M N : Type u) [AddCommGroup M] [Module A M] [AddCommGroup N] [Module A N] :
-    ∃ θ : AdicCompletion I (M →ₗ[A] N) →ₗ[A] (M →ₗ[A] AdicCompletion I N),
-      ∀ (x : AdicCompletion I (M →ₗ[A] N)) (n : ℕ) (g : M →ₗ[A] N),
-        Submodule.Quotient.mk g = x.val n →
-          ∀ m : M, (θ x m).val n = Submodule.Quotient.mk (g m) := by p2m_exact_reverting @_root_.FermatProofs.S_AdicCompletion_exists_linearMap_forall_val_apply_eq_mk_apply.solution
-end
-section
 namespace FermatProofs.S_AdicCompletion_bijective_of_forall_val_apply_eq_mk_apply
 
 set_option autoImplicit false
 
 universe u
 
-theorem solution
+theorem _root_.AdicCompletion.bijective_of_forall_val_apply_eq_mk_apply
     {A : Type u} [CommRing A] [IsNoetherianRing A] (I : Ideal A)
     {M N : Type u} [AddCommGroup M] [Module A M] [AddCommGroup N] [Module A N]
     [Module.Finite A M] [Module.Finite A N]
@@ -1061,29 +948,13 @@ end S_AdicCompletion_bijective_of_forall_val_apply_eq_mk_apply
 end FermatProofs
 end
 section
-
-set_option autoImplicit false
-
-universe u
-
-theorem AdicCompletion.bijective_of_forall_val_apply_eq_mk_apply
-    {A : Type u} [CommRing A] [IsNoetherianRing A] (I : Ideal A)
-    {M N : Type u} [AddCommGroup M] [Module A M] [AddCommGroup N] [Module A N]
-    [Module.Finite A M] [Module.Finite A N]
-    (θ : AdicCompletion I (M →ₗ[A] N) →ₗ[A] (M →ₗ[A] AdicCompletion I N))
-    (hθ : ∀ (x : AdicCompletion I (M →ₗ[A] N)) (n : ℕ) (g : M →ₗ[A] N),
-      Submodule.Quotient.mk g = x.val n →
-        ∀ m : M, (θ x m).val n = Submodule.Quotient.mk (g m)) :
-    Function.Bijective θ := by p2m_exact_reverting @_root_.FermatProofs.S_AdicCompletion_bijective_of_forall_val_apply_eq_mk_apply.solution
-end
-section
 namespace FermatProofs.S_Module_Finite_existsUnique_forall_mkQ_comp_eq_of_forall_factor_comp_eq
 
 set_option autoImplicit false
 
 universe u
 
-theorem solution
+theorem _root_.Module.Finite.existsUnique_forall_mkQ_comp_eq_of_forall_factor_comp_eq
     {A : Type u} [CommRing A] [IsNoetherianRing A] (I : Ideal A)
     {M N : Type u} [AddCommGroup M] [Module A M] [AddCommGroup N] [Module A N]
     [Module.Finite A M] [Module.Finite A N]
@@ -1164,24 +1035,6 @@ end S_Module_Finite_existsUnique_forall_mkQ_comp_eq_of_forall_factor_comp_eq
 end FermatProofs
 end
 section
-
-set_option autoImplicit false
-
-universe u
-
-theorem Module.Finite.existsUnique_forall_mkQ_comp_eq_of_forall_factor_comp_eq
-    {A : Type u} [CommRing A] [IsNoetherianRing A] (I : Ideal A)
-    {M N : Type u} [AddCommGroup M] [Module A M] [AddCommGroup N] [Module A N]
-    [Module.Finite A M] [Module.Finite A N]
-    (ψ : ∀ n : ℕ, M →ₗ[A] N ⧸ (I ^ (n + 1) • (⊤ : Submodule A N)))
-    (hψ : ∀ n : ℕ,
-      Submodule.factor (Submodule.smul_mono_left (Ideal.pow_le_pow_right (Nat.le_succ (n + 1)))) ∘ₗ ψ (n + 1) = ψ n) :
-    ∃! Φ : ∀ n : ℕ, (M →ₗ[A] N) ⧸ (I ^ (n + 1) • (⊤ : Submodule A (M →ₗ[A] N))),
-      (∀ n : ℕ, Submodule.factor (Submodule.smul_mono_left (Ideal.pow_le_pow_right (Nat.le_succ (n + 1)))) (Φ (n + 1)) = Φ n) ∧
-      (∀ (n : ℕ) (g : M →ₗ[A] N), Submodule.Quotient.mk g = Φ n →
-        (Submodule.mkQ (I ^ (n + 1) • (⊤ : Submodule A N))) ∘ₗ g = ψ n) := by p2m_exact_reverting @_root_.FermatProofs.S_Module_Finite_existsUnique_forall_mkQ_comp_eq_of_forall_factor_comp_eq.solution
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_eq_zero_of_d_eq_zero_of_forall_mem_pow_smul_of_isProper
 
 set_option autoImplicit false
@@ -1200,40 +1053,29 @@ variable (F : OModulePresheaf q) (K : P.OrderedAffineCover)
 scoped instance instSubsingletonFinHAddNatOfNat : Subsingleton (Fin (0 + 1)) := inferInstanceAs (Subsingleton (Fin 1))
 scoped instance instUniqueFinHAddNatOfNat : Unique (Fin (0 + 1)) := inferInstanceAs (Unique (Fin 1))
 
-lemma inter_zero (s : K.Idx 0) : K.inter s = K.U (s.1 0) := by
-  simp only [Scheme.OrderedAffineCover.inter]
-  exact iInf_unique (f := fun j : Fin (0 + 1) => K.U (s.1 j))
-
+open FermatProofs.S_AlgebraicGeometry_OModulePresheaf_cechFinrank_unit_zero_eq_one_of_bijective.StructureSheafH0 (inter_eq_U)
 lemma isAffineOpen_inter_zero (s : K.Idx 0) : IsAffineOpen (K.inter s) := by
-  rw [inter_zero]; exact K.isAffineOpen _
-
-def vertex (i : K.ι) : K.Idx 0 := ⟨fun _ => i, fun a b h => absurd h (by simp [Subsingleton.elim a b])⟩
-
-lemma idx_zero_ext₂ {s t : K.Idx 0} (h : s.1 0 = t.1 0) : s = t := by
-  apply Subtype.ext; funext k
-  rw [Subsingleton.elim k 0]; exact h
+  rw [inter_eq_U]; exact K.isAffineOpen _
 
 def edge (i j : K.ι) (hij : i < j) : K.Idx 1 :=
   ⟨![i, j], Fin.strictMono_iff_lt_succ.mpr fun k => by fin_cases k; simpa using hij⟩
 
-lemma face_edge_zero (i j : K.ι) (hij : i < j) : K.face (edge K i j hij) 0 = vertex K j := by
-  apply idx_zero_ext₂; simp [Scheme.OrderedAffineCover.face_val, edge, vertex]
+open FermatProofs.S_AlgebraicGeometry_OModulePresheaf_internalHom_d_zero_eq_zero_iff_existsUnique.HomGlueAux.Idx (ext0)
+lemma face_edge_zero (i j : K.ι) (hij : i < j) : K.face (edge K i j hij) 0 = FermatProofs.S_AlgebraicGeometry_OModulePresheaf_internalHom_d_zero_eq_zero_iff_existsUnique.HomGlueAux.Idx.single K j := by
+  apply ext0; simp [Scheme.OrderedAffineCover.face_val, edge, FermatProofs.S_AlgebraicGeometry_OModulePresheaf_internalHom_d_zero_eq_zero_iff_existsUnique.HomGlueAux.Idx.single]
 
-lemma face_edge_one (i j : K.ι) (hij : i < j) : K.face (edge K i j hij) 1 = vertex K i := by
-  apply idx_zero_ext₂
-  simp only [Scheme.OrderedAffineCover.face_val, edge, vertex, Function.comp_apply]
-  rfl
+lemma face_edge_one (i j : K.ι) (hij : i < j) : K.face (edge K i j hij) 1 = FermatProofs.S_AlgebraicGeometry_OModulePresheaf_internalHom_d_zero_eq_zero_iff_existsUnique.HomGlueAux.Idx.single K i :=
+  _root_.FermatProofs.S_AlgebraicGeometry_exists_appTop_pullback_map_eq_appTop_pullback_fst_of_isProper.SolML0C.face_edge_one K hij
 
-lemma eq_vertex (s : K.Idx 0) : s = vertex K (s.1 0) := idx_zero_ext₂ K rfl
-
+open FermatProofs.S_AlgebraicGeometry_OModulePresheaf_internalHom_d_zero_eq_zero_iff_existsUnique.HomGlueAux.Idx (eq_single)
 lemma exists_edge {s t : K.Idx 0} (hst : s ≠ t) :
     ∃ σ : K.Idx 1, (K.face σ 0 = t ∧ K.face σ 1 = s) ∨ (K.face σ 0 = s ∧ K.face σ 1 = t) := by
-  have hij : s.1 0 ≠ t.1 0 := fun h => hst (idx_zero_ext₂ K h)
+  have hij : s.1 0 ≠ t.1 0 := fun h => hst (ext0 K h)
   rcases lt_or_gt_of_ne hij with h | h
-  · exact ⟨edge K _ _ h, Or.inl ⟨(face_edge_zero K _ _ h).trans (eq_vertex K t).symm,
-      (face_edge_one K _ _ h).trans (eq_vertex K s).symm⟩⟩
-  · exact ⟨edge K _ _ h, Or.inr ⟨(face_edge_zero K _ _ h).trans (eq_vertex K s).symm,
-      (face_edge_one K _ _ h).trans (eq_vertex K t).symm⟩⟩
+  · exact ⟨edge K _ _ h, Or.inl ⟨(face_edge_zero K _ _ h).trans (eq_single K t).symm,
+      (face_edge_one K _ _ h).trans (eq_single K s).symm⟩⟩
+  · exact ⟨edge K _ _ h, Or.inr ⟨(face_edge_zero K _ _ h).trans (eq_single K s).symm,
+      (face_edge_one K _ _ h).trans (eq_single K t).symm⟩⟩
 
 lemma inter_face_inf_le (σ : K.Idx 1) :
     K.inter (K.face σ 0) ⊓ K.inter (K.face σ 1) ≤ K.inter σ := by
@@ -1291,8 +1133,9 @@ p2m_reactivate "FermatProofs.S_AlgebraicGeometry_OModulePresheaf_eq_zero_of_d_eq
 end
 p2m_reactivate "FermatProofs.S_AlgebraicGeometry_OModulePresheaf_eq_zero_of_d_eq_zero_of_forall_mem_pow_smul_of_isProper.FormalGAGASeparatedness"
 
+open FermatProofs.S_AlgebraicGeometry_OModulePresheaf_cechFinrank_unit_zero_eq_one_of_bijective.StructureSheafH0 (inter_eq_U)
 open FormalGAGASeparatedness in
-theorem solution
+theorem _root_.AlgebraicGeometry.OModulePresheaf.eq_zero_of_d_eq_zero_of_forall_mem_pow_smul_of_isProper
     {A : Type u} [CommRing A] [IsNoetherianRing A] (I : Ideal A) [IsAdicComplete I A]
     {P : Scheme.{u}} {q : P ⟶ Spec (CommRingCat.of A)} [IsProper q]
     (F : OModulePresheaf q) (hc : F.IsCoherent) (hq : F.IsQuasicoherent)
@@ -1337,8 +1180,8 @@ theorem solution
     obtain ⟨i, hxi⟩ : ∃ i, x ∈ K.U i := by
       have : x ∈ (⨆ i, K.U i) := by rw [K.iSup_eq_top]; trivial
       exact Opens.mem_iSup.mp this
-    let s : K.Idx 0 := vertex K i
-    have hxs : x ∈ K.inter s := by rw [inter_zero]; exact hxi
+    let s : K.Idx 0 := FermatProofs.S_AlgebraicGeometry_OModulePresheaf_internalHom_d_zero_eq_zero_iff_existsUnique.HomGlueAux.Idx.single K i
+    have hxs : x ∈ K.inter s := by rw [inter_eq_U]; exact hxi
     have hU := isAffineOpen_inter_zero K s
     refine memW s (r s) (res_basicOpen_eq_zero_of_smul_eq_zero F (r s) (z s) (hrz s)) ?_
     rw [mem_basicOpen_iff_notMem hU ⟨x, hxs⟩]
@@ -1426,24 +1269,6 @@ end S_AlgebraicGeometry_OModulePresheaf_eq_zero_of_d_eq_zero_of_forall_mem_pow_s
 end FermatProofs
 end
 section
-attribute [-instance] AlgebraicGeometry.OModulePresheaf.instSubsingletonObjZero
-attribute [-simp] AlgebraicGeometry.OModulePresheaf.prod_obj AlgebraicGeometry.OModulePresheaf.restrOpen_obj AlgebraicGeometry.OModulePresheaf.DevissageStep.mk.injEq AlgebraicGeometry.OModulePresheaf.pushforward_obj AlgebraicGeometry.OModulePresheaf.im_obj AlgebraicGeometry.OModulePresheaf.pow_obj AlgebraicGeometry.OModulePresheaf.fstHom_app AlgebraicGeometry.OModulePresheaf.ker_obj AlgebraicGeometry.OModulePresheaf.coker_obj AlgebraicGeometry.OModulePresheaf.DevissageStep.mk.sizeOf_spec AlgebraicGeometry.Scheme.OrderedAffineCover.preimage_U AlgebraicGeometry.OModulePresheaf.sndHom_app AlgebraicGeometry.OModulePresheaf.Hom.mk.injEq AlgebraicGeometry.OModulePresheaf.Hom.id_app AlgebraicGeometry.OModulePresheaf.AffHom.appSections_apply AlgebraicGeometry.OModulePresheaf.AffHom.comp_app AlgebraicGeometry.OModulePresheaf.AffSES.mk.sizeOf_spec AlgebraicGeometry.OModulePresheaf.AffHom.kerMap_coe AlgebraicGeometry.OModulePresheaf.AffHom.id_app AlgebraicGeometry.OModulePresheaf.Hom.mk.sizeOf_spec AlgebraicGeometry.OModulePresheaf.Hom.toAffHom_app AlgebraicGeometry.OModulePresheaf.SES.mk.sizeOf_spec AlgebraicGeometry.OModulePresheaf.AffHom.mk.sizeOf_spec AlgebraicGeometry.OModulePresheaf.Hom.comp_app AlgebraicGeometry.OModulePresheaf.SES.mk.injEq AlgebraicGeometry.OModulePresheaf.AffHom.mk.injEq AlgebraicGeometry.OModulePresheaf.Hom.appSections_apply AlgebraicGeometry.OModulePresheaf.AffSES.mk.injEq
-
-set_option autoImplicit false
-
-open CategoryTheory AlgebraicGeometry
-
-universe u
-
-theorem AlgebraicGeometry.OModulePresheaf.eq_zero_of_d_eq_zero_of_forall_mem_pow_smul_of_isProper
-    {A : Type u} [CommRing A] [IsNoetherianRing A] (I : Ideal A) [IsAdicComplete I A]
-    {P : Scheme.{u}} {q : P ⟶ Spec (CommRingCat.of A)} [IsProper q]
-    (F : OModulePresheaf q) (hc : F.IsCoherent) (hq : F.IsQuasicoherent)
-    (K : P.OrderedAffineCover) (z : F.cochain K 0) (hz : F.d K 0 z = 0)
-    (h : ∀ (k : ℕ) (s : K.Idx 0), z s ∈ I ^ k • (⊤ : Submodule A (F.obj (K.inter s)))) :
-    z = 0 := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_OModulePresheaf_eq_zero_of_d_eq_zero_of_forall_mem_pow_smul_of_isProper.solution
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_existsUnique_affHom_comp_eq_of_isAdicComplete_of_isProper
 attribute [-instance] AlgebraicGeometry.OModulePresheaf.instSubsingletonObjZero AlgebraicGeometry.OModulePresheaf.Leray.relAltC_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltCechDifferential_modΓ AlgebraicGeometry.OModulePresheaf.Leray.relAltC_modΓ AlgebraicGeometry.OModulePresheaf.Leray.biC_abGrp AlgebraicGeometry.OModulePresheaf.Leray.relAltH_modΓ AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltCechDifferential_smul AlgebraicGeometry.OModulePresheaf.Leray.relAltH_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.relAltH_smul AlgebraicGeometry.OModulePresheaf.Leray.biC_module AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instDecidableEqIdx AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintype AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instLinearOrder AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintypeIdx DoubleComplex.instModuleE₂I DoubleComplex.Bounded.modR DoubleComplex.instModuleE₂II DoubleComplex.instAddCommGroupE₂II DoubleComplex.Bounded.abGrp DoubleComplex.instAddCommGroupE₂I AlgebraicGeometry.ChowDatum.hι_closed AlgebraicGeometry.ChowDatumProj.hιN_closed AlgebraicGeometry.ChowDatumProj.hp_proper AlgebraicGeometry.ChowDatum.hp_isoU AlgebraicGeometry.ChowDatum.hp_proper AlgebraicGeometry.ProjSpace.algebraAway AlgebraicGeometry.ProjSpace.instIsProperProdOverπ AlgebraicGeometry.ChowDatumProj.hp_isoU AlgebraicGeometry.ProjSpace.isProper_π AlgebraicGeometry.ProjSpace.finiteType_mvPolynomial ProjSpaceCech.GradedModule.H.module ProjSpaceCech.GradedModule.H.addCommGroup ProjSpaceCech.GradedModule.sec.instAdd ProjSpaceCech.GradedModule.sec.instNeg ProjSpaceCech.GradedModule.addCommGroup₂ ProjSpaceCech.GradedModule.Frac.setoid ProjSpaceCech.GradedModule.modR ProjSpaceCech.GradedModule.sec.instModule ProjSpaceCech.GradedModule.sec.instAddCommGroup ProjSpaceCech.GradedModule.sec.instZero
 attribute [-instance] ProjSpaceCech.GradedModule.Presentation.fJ ProjSpaceCech.GradedModule.sec.instSMul ProjSpaceCech.Twist.H.module ProjSpaceCech.Idx.instFintype ProjSpaceCech.Twist.H.addCommGroup ProjSpaceCech.Idx.instDecidableEq ProjSpaceCech.Twist.Mon.instDecidableEq ProjSpaceCech.Twist.cochain.instAddCommGroup ProjSpaceCech.Twist.cochain.instModule
@@ -1467,13 +1292,7 @@ section Generic
 
 variable {A : Type*} [CommRing A]
 
-theorem map_mem_smul_top {M M' : Type*} [AddCommGroup M] [Module A M] [AddCommGroup M'] [Module A M']
-    (J : Ideal A) (g : M →ₗ[A] M') {x : M} (hx : x ∈ J • (⊤ : Submodule A M)) :
-    g x ∈ J • (⊤ : Submodule A M') := by
-  have h := Submodule.mem_map_of_mem (f := g) hx
-  rw [Submodule.map_smul''] at h
-  exact Submodule.smul_mono le_rfl le_top h
-
+open FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_forall_range_eq_ker_of_forall_ker_eq_pow_smul_top.AdicSystemKernel (map_mem_smul_top)
 theorem mem_smul_top_iff_of_linearEquiv {M M' : Type*} [AddCommGroup M] [Module A M] [AddCommGroup M']
     [Module A M'] (J : Ideal A) (e : M ≃ₗ[A] M') (x : M) :
     x ∈ J • (⊤ : Submodule A M) ↔ e x ∈ J • (⊤ : Submodule A M') := by
@@ -1517,31 +1336,6 @@ theorem affHom_ext {R : Type u} [CommRing R] {V : Scheme.{u}} {π : V ⟶ Spec (
   subst this
   rfl
 
-theorem d_zero_apply {R : Type u} [CommRing R] {V : Scheme.{u}} {π : V ⟶ Spec (.of R)} (H : OModulePresheaf π)
-    (K : V.OrderedAffineCover) (c : H.cochain K 0) (t : K.Idx 1) :
-    H.d K 0 c t = H.res (K.inter_le_inter_face t 0) (c (K.face t 0)) -
-      H.res (K.inter_le_inter_face t 1) (c (K.face t 1)) := by
-  rw [OModulePresheaf.d_apply, Fin.sum_univ_two]
-  simp only [Fin.val_zero, pow_zero, one_smul, Fin.val_one, pow_one, neg_smul, one_smul]
-  rw [sub_eq_add_neg]
-
-theorem d_zero_res_eq_zero {R : Type u} [CommRing R] {V : Scheme.{u}} {π : V ⟶ Spec (.of R)}
-    (H : OModulePresheaf π) (K : V.OrderedAffineCover) (x : H.obj ⊤) :
-    H.d K 0 (fun s => H.res (le_top : K.inter s ≤ ⊤) x) = 0 := by
-  funext t
-  rw [d_zero_apply]
-  change H.res _ (H.res _ x) - H.res _ (H.res _ x) = 0
-  rw [H.res_res, H.res_res, sub_self]
-
-def coverOfCompact (X : Scheme.{u}) [CompactSpace X] : X.OrderedAffineCover :=
-  let 𝒰 := X.affineCover.finiteSubcover
-  { ι := 𝒰.I₀
-    instFintype := inferInstance
-    instLinearOrder := LinearOrder.lift' (Fintype.equivFin 𝒰.I₀) (Fintype.equivFin 𝒰.I₀).injective
-    U := fun i => (𝒰.f i).opensRange
-    isAffineOpen := fun i => isAffineOpen_opensRange (𝒰.f i)
-    iSup_eq_top := 𝒰.iSup_opensRange }
-
 end Generic
 
 structure Sys {R : Type u} [CommRing R] (I : Ideal R) {X : Scheme.{u}} (f : X ⟶ Spec (.of R)) where
@@ -1575,6 +1369,7 @@ theorem noeth (S : Sys I f) (U : X.affineOpens) : IsNoetherianRing (A U) := by
 
 theorem compactSpace (S : Sys I f) : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
 
+open FermatProofs.S_AlgebraicGeometry_Scheme_bijective_algebraMap_sections_baseChange_of_bijective_of_field.H0BaseChangeField (coverOfCompact)
 def K (S : Sys I f) : X.OrderedAffineCover :=
   haveI := S.compactSpace
   coverOfCompact X
@@ -1794,6 +1589,7 @@ theorem Phi_unique (Φ' : ∀ n : ℕ, S.HomU U ⧸ (S.IU U ^ (n + 1) • (⊤ :
   (S.hal U).unique ⟨h1, fun n g hg => (S.mkQ_comp_eq_psiT_iff U n g).mpr (h2 n g hg)⟩
     (S.hal U).exists.choose_spec
 
+open FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_forall_range_eq_ker_of_forall_ker_eq_pow_smul_top.AdicSystemKernel (map_mem_smul_top)
 theorem classes_eq_Phi (h : ℕ → S.H.obj U.1)
     (hcomp : ∀ n : ℕ, h (n + 1) - h n ∈ I ^ (n + 1) • (⊤ : Submodule R (S.H.obj U.1)))
     (halpha : ∀ (n : ℕ) (x : S.F.obj U.1), (S.ρ n).app U ((h n).1 ⟨U, le_rfl⟩ x) = (S.ψ n).app U x) :
@@ -1894,6 +1690,7 @@ theorem alpha_below (n : ℕ) (U : X.affineOpens) (h : S.H.obj U.1)
   have := congrArg (fun θ : (internalHom S.F (S.Gn n)).obj U.1 => θ.1 W x) key
   exact this
 
+open FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_forall_range_eq_ker_of_forall_ker_eq_pow_smul_top.AdicSystemKernel (map_mem_smul_top)
 theorem res_rep_sub_rep_mem (U : X.affineOpens) (W : X.affineOpens) (hW : W.1 ≤ U.1) (n : ℕ) :
     S.H.res hW (S.rep U n) - S.rep W n ∈ I ^ (n + 1) • (⊤ : Submodule R (S.H.obj W.1)) := by
   refine S.sub_rep_mem_of_classes W (fun n => S.H.res hW (S.rep U n)) (fun n => ?_) (fun n x => ?_) n
@@ -1912,6 +1709,7 @@ abbrev Us {i : ℕ} (s : S.K.Idx i) : X.affineOpens := S.K.affineInter f s
 
 def homCochain (n : ℕ) : S.H.cochain S.K 0 := fun s => S.rep (S.Us s) n
 
+open FermatProofs.S_AlgebraicGeometry_OModulePresheaf_internalHom_d_zero_eq_zero_iff_existsUnique.HomGlueAux (d_zero_apply)
 theorem d_homCochain_mem (n : ℕ) (t : S.K.Idx 1) :
     S.H.d S.K 0 (S.homCochain n) t ∈ I ^ (n + 1) • (⊤ : Submodule R (S.H.obj (S.K.inter t))) := by
   rw [d_zero_apply]
@@ -2054,6 +1852,7 @@ theorem Lt_unique (M : S.H.obj ⊤) (hM : ∀ s : S.K.Idx 0, S.H.res (le_top : S
 
 def phi : AffHom S.F S.G := internalHom.toAffHom S.F S.G S.Lt
 
+open FermatProofs.S_AlgebraicGeometry_OModulePresheaf_internalHom_d_zero_eq_zero_iff_existsUnique.HomGlueAux (d_zero_res_eq_zero)
 theorem Lt_alpha (n : ℕ) (W : X.affineOpens) (x : S.F.obj W.1) :
     (S.ρ n).app W (S.Lt.1 ⟨W, le_top⟩ x) = (S.ψ n).app W x := by
 
@@ -2126,7 +1925,7 @@ p2m_reactivate "FermatProofs.S_AlgebraicGeometry_OModulePresheaf_existsUnique_af
 end
 p2m_reactivate "FermatProofs.S_AlgebraicGeometry_OModulePresheaf_existsUnique_affHom_comp_eq_of_isAdicComplete_of_isProper.HomCompleteAux.Sys FermatProofs.S_AlgebraicGeometry_OModulePresheaf_existsUnique_affHom_comp_eq_of_isAdicComplete_of_isProper.HomCompleteAux"
 
-theorem solution
+theorem _root_.AlgebraicGeometry.OModulePresheaf.existsUnique_affHom_comp_eq_of_isAdicComplete_of_isProper
     {R : Type u} [CommRing R] [IsNoetherianRing R] (I : Ideal R) [IsAdicComplete I R]
     {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of R)) [IsProper f]
     (F G : OModulePresheaf f)
@@ -2145,30 +1944,4 @@ theorem solution
       hρs := hρs, hρk := hρk, hρc := hρc, ψ := ψ, hψ := hψ }
 end S_AlgebraicGeometry_OModulePresheaf_existsUnique_affHom_comp_eq_of_isAdicComplete_of_isProper
 end FermatProofs
-end
-section
-attribute [-instance] AlgebraicGeometry.OModulePresheaf.moduleSectionsHomSub AlgebraicGeometry.OModulePresheaf.smulSections AlgebraicGeometry.OModulePresheaf.instSubsingletonObjZero AlgebraicGeometry.OModulePresheaf.Leray.relAltC_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltCechDifferential_modΓ AlgebraicGeometry.OModulePresheaf.Leray.relAltC_modΓ AlgebraicGeometry.OModulePresheaf.Leray.biC_abGrp AlgebraicGeometry.OModulePresheaf.Leray.relAltH_modΓ AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltCechDifferential_smul AlgebraicGeometry.OModulePresheaf.Leray.relAltH_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.relAltH_smul AlgebraicGeometry.OModulePresheaf.Leray.biC_module AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instDecidableEqIdx AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintype AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instLinearOrder AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintypeIdx DoubleComplex.instModuleE₂I DoubleComplex.Bounded.modR DoubleComplex.instModuleE₂II DoubleComplex.instAddCommGroupE₂II DoubleComplex.Bounded.abGrp DoubleComplex.instAddCommGroupE₂I AlgebraicGeometry.ChowDatum.hι_closed AlgebraicGeometry.ChowDatumProj.hιN_closed AlgebraicGeometry.ChowDatumProj.hp_proper AlgebraicGeometry.ChowDatum.hp_isoU AlgebraicGeometry.ChowDatum.hp_proper AlgebraicGeometry.ProjSpace.algebraAway AlgebraicGeometry.ProjSpace.instIsProperProdOverπ AlgebraicGeometry.ChowDatumProj.hp_isoU AlgebraicGeometry.ProjSpace.isProper_π AlgebraicGeometry.ProjSpace.finiteType_mvPolynomial ProjSpaceCech.GradedModule.H.module ProjSpaceCech.GradedModule.H.addCommGroup ProjSpaceCech.GradedModule.sec.instAdd ProjSpaceCech.GradedModule.sec.instNeg ProjSpaceCech.GradedModule.addCommGroup₂ ProjSpaceCech.GradedModule.Frac.setoid ProjSpaceCech.GradedModule.modR ProjSpaceCech.GradedModule.sec.instModule
-attribute [-instance] ProjSpaceCech.GradedModule.sec.instAddCommGroup ProjSpaceCech.GradedModule.sec.instZero ProjSpaceCech.GradedModule.Presentation.fJ ProjSpaceCech.GradedModule.sec.instSMul ProjSpaceCech.Twist.H.module ProjSpaceCech.Idx.instFintype ProjSpaceCech.Twist.H.addCommGroup ProjSpaceCech.Idx.instDecidableEq ProjSpaceCech.Twist.Mon.instDecidableEq ProjSpaceCech.Twist.cochain.instAddCommGroup ProjSpaceCech.Twist.cochain.instModule
-attribute [-simp] AlgebraicGeometry.OModulePresheaf.internalHom.ofAffHom_apply AlgebraicGeometry.OModulePresheaf.internalHom.toAffHom_app AlgebraicGeometry.OModulePresheaf.prod_obj AlgebraicGeometry.OModulePresheaf.restrOpen_obj AlgebraicGeometry.OModulePresheaf.DevissageStep.mk.injEq AlgebraicGeometry.OModulePresheaf.pushforward_obj AlgebraicGeometry.OModulePresheaf.im_obj AlgebraicGeometry.OModulePresheaf.pow_obj AlgebraicGeometry.OModulePresheaf.fstHom_app AlgebraicGeometry.OModulePresheaf.ker_obj AlgebraicGeometry.OModulePresheaf.coker_obj AlgebraicGeometry.OModulePresheaf.DevissageStep.mk.sizeOf_spec AlgebraicGeometry.Scheme.OrderedAffineCover.preimage_U AlgebraicGeometry.OModulePresheaf.sndHom_app AlgebraicGeometry.OModulePresheaf.Leray.restrictToPreimage_U AlgebraicGeometry.Scheme.OrderedAffineCover.toCoverOf_U AlgebraicGeometry.Scheme.OrderedAffineCoverOf.mk.sizeOf_spec AlgebraicGeometry.Scheme.OrderedAffineCoverOf.mk.injEq AlgebraicGeometry.Scheme.OrderedAffineCover.restrict_U DoubleComplex.Bounded.mk.injEq DoubleComplex.Bounded.mk.sizeOf_spec DoubleComplex.Convergence.mk.injEq DoubleComplex.Convergence.mk.sizeOf_spec DoubleComplex.SubQuot.mk.sizeOf_spec DoubleComplex.SubQuot.mk.injEq AlgebraicGeometry.ChowDatumProj.mk.sizeOf_spec AlgebraicGeometry.ChowDatum.mk.sizeOf_spec AlgebraicGeometry.ChowDatumProj.mk.injEq AlgebraicGeometry.ChowDatum.mk.injEq ProjSpaceCech.GradedModule.mk.injEq ProjSpaceCech.GradedModule.mk.sizeOf_spec ProjSpaceCech.GradedModule.Frac.mk.sizeOf_spec ProjSpaceCech.GradedModule.Presentation.mk.injEq ProjSpaceCech.GradedModule.Frac.mk.injEq ProjSpaceCech.GradedModule.Presentation.mk.sizeOf_spec ProjSpaceCech.GradedModule.Hom.shift_toLinearMap ProjSpaceCech.GradedModule.Hom.mk.sizeOf_spec ProjSpaceCech.GradedModule.Hom.mk.injEq
-
-set_option autoImplicit false
-
-universe u
-
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
-
-theorem AlgebraicGeometry.OModulePresheaf.existsUnique_affHom_comp_eq_of_isAdicComplete_of_isProper
-    {R : Type u} [CommRing R] [IsNoetherianRing R] (I : Ideal R) [IsAdicComplete I R]
-    {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of R)) [IsProper f]
-    (F G : OModulePresheaf f)
-    (hFc : F.IsCoherent) (hFq : F.IsQuasicoherent) (hGc : G.IsCoherent) (hGq : G.IsQuasicoherent)
-    (Gn : ℕ → OModulePresheaf f) (τ : ∀ n : ℕ, OModulePresheaf.AffHom (Gn (n + 1)) (Gn n))
-    (ρ : ∀ n : ℕ, OModulePresheaf.AffHom G (Gn n))
-    (hρs : ∀ (n : ℕ) (U : X.affineOpens), Function.Surjective ((ρ n).app U))
-    (hρk : ∀ (n : ℕ) (U : X.affineOpens),
-      LinearMap.ker ((ρ n).app U) = I ^ (n + 1) • (⊤ : Submodule R (G.obj U.1)))
-    (hρc : ∀ n : ℕ, (τ n).comp (ρ (n + 1)) = ρ n)
-    (ψ : ∀ n : ℕ, OModulePresheaf.AffHom F (Gn n)) (hψ : ∀ n : ℕ, (τ n).comp (ψ (n + 1)) = ψ n) :
-    ∃ φ : OModulePresheaf.AffHom F G, (∀ n : ℕ, (ρ n).comp φ = ψ n) ∧
-      ∀ φ' : OModulePresheaf.AffHom F G, (∀ n : ℕ, (ρ n).comp φ' = ψ n) → φ' = φ := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_OModulePresheaf_existsUnique_affHom_comp_eq_of_isAdicComplete_of_isProper.solution
 end

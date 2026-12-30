@@ -1,4 +1,5 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.MacaulayGrowth.GenericLinearFormHyperplaneSection
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.MacaulayGrowth.EventualMaximalGrowth
 section
 namespace FermatProofs.S_MvPolynomial_mem_span_of_linear_mul_mem_of_forall_relation_modulo_mem_span
 
@@ -12,19 +13,7 @@ attribute [local instance] MvPolynomial.gradedAlgebra
 
 variable {K : Type} [Field K] {n : ℕ}
 
-theorem decompose_eq (q : MvPolynomial (Fin (n + 1)) K) (d : ℕ) :
-    (DirectSum.decompose (homogeneousSubmodule (Fin (n + 1)) K) q d : MvPolynomial (Fin (n + 1)) K) =
-      homogeneousComponent d q :=
-  MvPolynomial.decomposition.decompose'_apply q d
-
-theorem homogeneousComponent_mul_add {G : MvPolynomial (Fin (n + 1)) K} {m : ℕ} (hG : G.IsHomogeneous m)
-    (a : MvPolynomial (Fin (n + 1)) K) (d : ℕ) :
-    homogeneousComponent (m + d) (a * G) = homogeneousComponent d a * G := by
-  have := DirectSum.coe_decompose_mul_of_right_mem_of_le (𝒜 := homogeneousSubmodule (Fin (n + 1)) K)
-    (a := a) (show G ∈ homogeneousSubmodule (Fin (n + 1)) K m from hG) (Nat.le_add_right m d)
-  rw [decompose_eq, decompose_eq, Nat.add_sub_cancel_left] at this
-  exact this
-
+open FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le.GreenHyperplaneRestriction (decompose_eq)
 theorem homogeneousComponent_mul_of_lt {G : MvPolynomial (Fin (n + 1)) K} {m : ℕ} (hG : G.IsHomogeneous m)
     (a : MvPolynomial (Fin (n + 1)) K) {d : ℕ} (hd : d < m) :
     homogeneousComponent d (a * G) = 0 := by
@@ -33,6 +22,7 @@ theorem homogeneousComponent_mul_of_lt {G : MvPolynomial (Fin (n + 1)) K} {m : �
   rw [decompose_eq] at this
   exact this
 
+open FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le.GreenHyperplaneRestriction (homogeneousComponent_mul_add)
 theorem isHomogeneous_of_linear_mul {ℓ w : MvPolynomial (Fin (n + 1)) K} (hℓ : ℓ.IsHomogeneous 1)
     (hℓ0 : ℓ ≠ 0) {N : ℕ} (h : (ℓ * w).IsHomogeneous (N + 1)) : w.IsHomogeneous N := by
   intro μ hμ
@@ -107,48 +97,7 @@ theorem exists_hom_coeffs_span {g : ℕ} {T : Set (Fin g → MvPolynomial (Fin (
     · rw [ite_eq_right hj, zero_mul]
       exact homogeneousComponent_mul_of_lt (hT _ (gs j).2 i) (f j) (Nat.not_le.mp hj)
 
-theorem exists_eq_sum_X_mul (k : ℕ) (g : MvPolynomial (Fin (n + 1)) K) (hg : g.IsHomogeneous (k + 1)) :
-    ∃ q : Fin (n + 1) → MvPolynomial (Fin (n + 1)) K, (∀ i, (q i).IsHomogeneous k) ∧ g = ∑ i, X i * q i := by
-  classical
-  have hg' : g ∈ (Submodule.span K ((fun μ : Fin (n + 1) →₀ ℕ => monomial μ (1 : K)) ''
-      {μ : Fin (n + 1) →₀ ℕ | μ.degree = k + 1}) : Submodule K (MvPolynomial (Fin (n + 1)) K)) := by
-    have : g ∈ homogeneousSubmodule (Fin (n + 1)) K (k + 1) := hg
-    rw [homogeneousSubmodule_eq_finsupp_supported, AddMonoidAlgebra.supported_eq_span_single] at this
-    exact this
-  clear hg
-  induction hg' using Submodule.span_induction with
-  | mem x hx =>
-      obtain ⟨μ, hμ, rfl⟩ := hx
-      have hμ' : μ.degree = k + 1 := hμ
-      have hne : μ ≠ 0 := by rintro rfl; simp at hμ'
-      obtain ⟨i, hi⟩ : ∃ i, μ i ≠ 0 := by
-        by_contra h; push Not at h; exact hne (Finsupp.ext h)
-      have hle : Finsupp.single i 1 ≤ μ := Finsupp.single_le_iff.mpr (Nat.one_le_iff_ne_zero.mpr hi)
-      have hdeg : (μ - Finsupp.single i 1).degree = k := by
-        have h1 : μ - Finsupp.single i 1 + Finsupp.single i 1 = μ := tsub_add_cancel_of_le hle
-        have h2 := congrArg Finsupp.degree h1
-        rw [map_add, Finsupp.degree_single, hμ'] at h2
-        omega
-      refine ⟨Pi.single i (monomial (μ - Finsupp.single i 1) 1), fun j => ?_, ?_⟩
-      · by_cases hj : j = i
-        · subst hj; rw [Pi.single_eq_same]; exact isHomogeneous_monomial _ hdeg
-        · rw [Pi.single_eq_of_ne hj]; exact isHomogeneous_zero _ _ _
-      · rw [Finset.sum_eq_single i (fun j _ hj => by rw [Pi.single_eq_of_ne hj, mul_zero])
-          (fun h => (h (Finset.mem_univ i)).elim), Pi.single_eq_same]
-        show (monomial μ (1 : K)) = monomial (Finsupp.single i 1) 1 * monomial (μ - Finsupp.single i 1) 1
-        rw [monomial_mul_monomial, one_mul, add_tsub_cancel_of_le hle]
-  | zero => exact ⟨0, fun _ => isHomogeneous_zero _ _ _, by simp⟩
-  | add x y _ _ hx hy =>
-      obtain ⟨q₁, hq₁, rfl⟩ := hx
-      obtain ⟨q₂, hq₂, rfl⟩ := hy
-      exact ⟨q₁ + q₂, fun i => (hq₁ i).add (hq₂ i), by
-        rw [← Finset.sum_add_distrib]; exact Finset.sum_congr rfl fun i _ => by rw [Pi.add_apply, mul_add]⟩
-  | smul c x _ hx =>
-      obtain ⟨q, hq, rfl⟩ := hx
-      refine ⟨fun i => C c * q i, fun i => (hq i).C_mul c, ?_⟩
-      rw [smul_eq_C_mul, Finset.mul_sum]
-      exact Finset.sum_congr rfl fun i _ => by rw [mul_left_comm]
-
+open FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_mem_of_mul_mem_and_finrank_piece_sup_eq_macaulayPow.GotzmannGenericLinearForm (exists_eq_sum_X_mul)
 theorem mem_of_forall_mem (I : Ideal (MvPolynomial (Fin (n + 1)) K)) {m : ℕ}
     (h : ∀ f : MvPolynomial (Fin (n + 1)) K, f.IsHomogeneous m → f ∈ I) :
     ∀ (j : ℕ) (f : MvPolynomial (Fin (n + 1)) K), f.IsHomogeneous (m + j) → f ∈ I
@@ -255,7 +204,7 @@ theorem main (m g : ℕ) (F : Fin g → MvPolynomial (Fin (n + 1)) K)
 end GotzmannLinearColon
 
 open MvPolynomial in
-theorem solution
+theorem _root_.MvPolynomial.mem_span_of_linear_mul_mem_of_forall_relation_modulo_mem_span
     (n m g : ℕ) (K : Type) [Field K] (F : Fin g → MvPolynomial (Fin (n + 1)) K)
     (hF : ∀ i, (F i).IsHomogeneous m) (ℓ : MvPolynomial (Fin (n + 1)) K) (hℓ : ℓ.IsHomogeneous 1)
     (hcol : ∀ f : MvPolynomial (Fin (n + 1)) K, f.IsHomogeneous m →
@@ -272,25 +221,6 @@ end S_MvPolynomial_mem_span_of_linear_mul_mem_of_forall_relation_modulo_mem_span
 end FermatProofs
 end
 section
-
-set_option autoImplicit false
-
-open MvPolynomial
-
-theorem MvPolynomial.mem_span_of_linear_mul_mem_of_forall_relation_modulo_mem_span
-    (n m g : ℕ) (K : Type) [Field K] (F : Fin g → MvPolynomial (Fin (n + 1)) K)
-    (hF : ∀ i, (F i).IsHomogeneous m) (ℓ : MvPolynomial (Fin (n + 1)) K) (hℓ : ℓ.IsHomogeneous 1)
-    (hcol : ∀ f : MvPolynomial (Fin (n + 1)) K, f.IsHomogeneous m →
-      ℓ * f ∈ Ideal.span (Set.range F) → f ∈ Ideal.span (Set.range F))
-    (hrel : ∀ (d : ℕ) (c : Fin g → MvPolynomial (Fin (n + 1)) K), (∀ i, (c i).IsHomogeneous d) →
-      ∑ i, c i * F i ∈ Ideal.span {ℓ} →
-      c ∈ Submodule.span (MvPolynomial (Fin (n + 1)) K)
-        {l : Fin g → MvPolynomial (Fin (n + 1)) K |
-          (∃ d' ≤ 1, ∀ i, (l i).IsHomogeneous d') ∧ ∑ i, l i * F i ∈ Ideal.span {ℓ}})
-    (k : ℕ) (hk : m ≤ k) (f : MvPolynomial (Fin (n + 1)) K) (hf : f.IsHomogeneous k)
-    (h : ℓ * f ∈ Ideal.span (Set.range F)) : f ∈ Ideal.span (Set.range F) := by p2m_exact_reverting @_root_.FermatProofs.S_MvPolynomial_mem_span_of_linear_mul_mem_of_forall_relation_modulo_mem_span.solution
-end
-section
 namespace FermatProofs.S_MvPolynomial_relation_mem_span_of_linear_of_forall_relation_modulo_mem_span
 
 set_option autoImplicit false
@@ -302,147 +232,6 @@ open MvPolynomial
 attribute [local instance] MvPolynomial.gradedAlgebra
 
 variable {K : Type} [Field K] {n : ℕ}
-
-theorem decompose_eq (q : MvPolynomial (Fin (n + 1)) K) (d : ℕ) :
-    (DirectSum.decompose (homogeneousSubmodule (Fin (n + 1)) K) q d : MvPolynomial (Fin (n + 1)) K) =
-      homogeneousComponent d q :=
-  MvPolynomial.decomposition.decompose'_apply q d
-
-theorem homogeneousComponent_mul_add {G : MvPolynomial (Fin (n + 1)) K} {m : ℕ} (hG : G.IsHomogeneous m)
-    (a : MvPolynomial (Fin (n + 1)) K) (d : ℕ) :
-    homogeneousComponent (m + d) (a * G) = homogeneousComponent d a * G := by
-  have := DirectSum.coe_decompose_mul_of_right_mem_of_le (𝒜 := homogeneousSubmodule (Fin (n + 1)) K)
-    (a := a) (show G ∈ homogeneousSubmodule (Fin (n + 1)) K m from hG) (Nat.le_add_right m d)
-  rw [decompose_eq, decompose_eq, Nat.add_sub_cancel_left] at this
-  exact this
-
-theorem homogeneousComponent_mul_of_lt {G : MvPolynomial (Fin (n + 1)) K} {m : ℕ} (hG : G.IsHomogeneous m)
-    (a : MvPolynomial (Fin (n + 1)) K) {d : ℕ} (hd : d < m) :
-    homogeneousComponent d (a * G) = 0 := by
-  have := DirectSum.coe_decompose_mul_of_right_mem_of_not_le (𝒜 := homogeneousSubmodule (Fin (n + 1)) K)
-    (a := a) (show G ∈ homogeneousSubmodule (Fin (n + 1)) K m from hG) (Nat.not_le.mpr hd)
-  rw [decompose_eq] at this
-  exact this
-
-theorem isHomogeneous_of_linear_mul {ℓ w : MvPolynomial (Fin (n + 1)) K} (hℓ : ℓ.IsHomogeneous 1)
-    (hℓ0 : ℓ ≠ 0) {N : ℕ} (h : (ℓ * w).IsHomogeneous (N + 1)) : w.IsHomogeneous N := by
-  intro μ hμ
-  by_contra hne
-
-  set e := μ.degree with he
-  have hcomp : homogeneousComponent e w ≠ 0 := by
-    intro h0
-    have := congrArg (coeff μ) h0
-    rw [CompatibilityTheory.MvPolynomial.coeff_homogeneousComponent, ite_eq_left rfl, CompatibilityTheory.MvPolynomial.coeff_zero] at this
-    exact hμ this
-  have h1 : homogeneousComponent (1 + e) (w * ℓ) = homogeneousComponent e w * ℓ :=
-    homogeneousComponent_mul_add hℓ w e
-  have h2 : homogeneousComponent (1 + e) (w * ℓ) = 0 := by
-    rw [mul_comm w ℓ, homogeneousComponent_of_mem (show ℓ * w ∈ homogeneousSubmodule (Fin (n + 1)) K (N + 1)
-      from h), ite_eq_right]
-    intro h12
-    apply hne
-    change (Finsupp.weight 1) μ = N
-    have : μ.degree = N := by omega
-    rw [← this, Finsupp.degree_eq_weight_one]; rfl
-  rw [h2] at h1
-  exact hcomp ((mul_eq_zero.mp h1.symm).resolve_right hℓ0)
-
-theorem eq_zero_of_linear_mul {ℓ w : MvPolynomial (Fin (n + 1)) K} (hℓ : ℓ.IsHomogeneous 1)
-    (hℓ0 : ℓ ≠ 0) (h : (ℓ * w).IsHomogeneous 0) : w = 0 := by
-  have h0 : homogeneousComponent 0 (w * ℓ) = 0 := homogeneousComponent_mul_of_lt hℓ w Nat.zero_lt_one
-  have h1 : homogeneousComponent 0 (w * ℓ) = w * ℓ := by
-    rw [homogeneousComponent_of_mem (show w * ℓ ∈ homogeneousSubmodule (Fin (n + 1)) K 0 by
-      rw [mul_comm]; exact h), ite_eq_left rfl]
-  rw [h1] at h0
-  exact (mul_eq_zero.mp h0).resolve_right hℓ0
-
-theorem exists_hom_coeffs {g : ℕ} (F : Fin g → MvPolynomial (Fin (n + 1)) K) {m : ℕ}
-    (hF : ∀ i, (F i).IsHomogeneous m) {p : MvPolynomial (Fin (n + 1)) K} {k : ℕ}
-    (hp : p.IsHomogeneous (m + k)) (h : p ∈ Ideal.span (Set.range F)) :
-    ∃ c : Fin g → MvPolynomial (Fin (n + 1)) K, (∀ i, (c i).IsHomogeneous k) ∧ ∑ i, c i * F i = p := by
-  obtain ⟨c₀, hc₀⟩ := Ideal.mem_span_range_iff_exists_fun.mp h
-  refine ⟨fun i => homogeneousComponent k (c₀ i), fun i => homogeneousComponent_isHomogeneous _ _, ?_⟩
-  calc ∑ i, homogeneousComponent k (c₀ i) * F i = ∑ i, homogeneousComponent (m + k) (c₀ i * F i) :=
-        Finset.sum_congr rfl fun i _ => (homogeneousComponent_mul_add (hF i) (c₀ i) k).symm
-    _ = homogeneousComponent (m + k) p := by rw [← map_sum, hc₀]
-    _ = p := by
-        rw [homogeneousComponent_of_mem (show p ∈ homogeneousSubmodule (Fin (n + 1)) K (m + k) from hp), ite_eq_left rfl]
-
-theorem exists_hom_coeffs_span {g : ℕ} {T : Set (Fin g → MvPolynomial (Fin (n + 1)) K)}
-    (deg : (Fin g → MvPolynomial (Fin (n + 1)) K) → ℕ) (hT : ∀ τ ∈ T, ∀ i, (τ i).IsHomogeneous (deg τ))
-    {c : Fin g → MvPolynomial (Fin (n + 1)) K} {d : ℕ} (hc : ∀ i, (c i).IsHomogeneous d)
-    (h : c ∈ Submodule.span (MvPolynomial (Fin (n + 1)) K) T) :
-    ∃ (N : ℕ) (τ : Fin N → (Fin g → MvPolynomial (Fin (n + 1)) K)) (a : Fin N → MvPolynomial (Fin (n + 1)) K),
-      (∀ j, τ j ∈ T) ∧ (∀ j, deg (τ j) ≤ d → (a j).IsHomogeneous (d - deg (τ j))) ∧
-      (∀ j, d < deg (τ j) → a j = 0) ∧ c = ∑ j, a j • τ j := by
-  classical
-  obtain ⟨N, f, gs, hsum⟩ := Submodule.mem_span_set'.mp h
-  refine ⟨N, fun j => (gs j : Fin g → MvPolynomial (Fin (n + 1)) K),
-    fun j => if deg (gs j : Fin g → MvPolynomial (Fin (n + 1)) K) ≤ d then
-      homogeneousComponent (d - deg (gs j : Fin g → MvPolynomial (Fin (n + 1)) K)) (f j) else 0,
-    fun j => (gs j).2, fun j hj => ?_, fun j hj => ?_, ?_⟩
-  · simp only [ite_eq_left hj]; exact homogeneousComponent_isHomogeneous _ _
-  · simp only [ite_eq_right (Nat.not_le.mpr hj)]
-  · funext i
-    have hci : c i = homogeneousComponent d (c i) := by
-      rw [homogeneousComponent_of_mem (show c i ∈ homogeneousSubmodule (Fin (n + 1)) K d from hc i), ite_eq_left rfl]
-    rw [hci, ← hsum]
-    simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, map_sum]
-    refine Finset.sum_congr rfl fun j _ => ?_
-    by_cases hj : deg (gs j : Fin g → MvPolynomial (Fin (n + 1)) K) ≤ d
-    · rw [ite_eq_left hj]
-      have := homogeneousComponent_mul_add (hT _ (gs j).2 i) (f j) (d - deg (gs j : Fin g → _))
-      rw [Nat.add_sub_cancel' hj] at this
-      exact this
-    · rw [ite_eq_right hj, zero_mul]
-      exact homogeneousComponent_mul_of_lt (hT _ (gs j).2 i) (f j) (Nat.not_le.mp hj)
-
-theorem exists_eq_sum_X_mul (k : ℕ) (g : MvPolynomial (Fin (n + 1)) K) (hg : g.IsHomogeneous (k + 1)) :
-    ∃ q : Fin (n + 1) → MvPolynomial (Fin (n + 1)) K, (∀ i, (q i).IsHomogeneous k) ∧ g = ∑ i, X i * q i := by
-  classical
-  have hg' : g ∈ (Submodule.span K ((fun μ : Fin (n + 1) →₀ ℕ => monomial μ (1 : K)) ''
-      {μ : Fin (n + 1) →₀ ℕ | μ.degree = k + 1}) : Submodule K (MvPolynomial (Fin (n + 1)) K)) := by
-    have : g ∈ homogeneousSubmodule (Fin (n + 1)) K (k + 1) := hg
-    rw [homogeneousSubmodule_eq_finsupp_supported, AddMonoidAlgebra.supported_eq_span_single] at this
-    exact this
-  clear hg
-  induction hg' using Submodule.span_induction with
-  | mem x hx =>
-      obtain ⟨μ, hμ, rfl⟩ := hx
-      have hμ' : μ.degree = k + 1 := hμ
-      have hne : μ ≠ 0 := by rintro rfl; simp at hμ'
-      obtain ⟨i, hi⟩ : ∃ i, μ i ≠ 0 := by
-        by_contra h; push Not at h; exact hne (Finsupp.ext h)
-      have hle : Finsupp.single i 1 ≤ μ := Finsupp.single_le_iff.mpr (Nat.one_le_iff_ne_zero.mpr hi)
-      have hdeg : (μ - Finsupp.single i 1).degree = k := by
-        have h1 : μ - Finsupp.single i 1 + Finsupp.single i 1 = μ := tsub_add_cancel_of_le hle
-        have h2 := congrArg Finsupp.degree h1
-        rw [map_add, Finsupp.degree_single, hμ'] at h2
-        omega
-      refine ⟨Pi.single i (monomial (μ - Finsupp.single i 1) 1), fun j => ?_, ?_⟩
-      · by_cases hj : j = i
-        · subst hj; rw [Pi.single_eq_same]; exact isHomogeneous_monomial _ hdeg
-        · rw [Pi.single_eq_of_ne hj]; exact isHomogeneous_zero _ _ _
-      · rw [Finset.sum_eq_single i (fun j _ hj => by rw [Pi.single_eq_of_ne hj, mul_zero])
-          (fun h => (h (Finset.mem_univ i)).elim), Pi.single_eq_same]
-        show (monomial μ (1 : K)) = monomial (Finsupp.single i 1) 1 * monomial (μ - Finsupp.single i 1) 1
-        rw [monomial_mul_monomial, one_mul, add_tsub_cancel_of_le hle]
-  | zero => exact ⟨0, fun _ => isHomogeneous_zero _ _ _, by simp⟩
-  | add x y _ _ hx hy =>
-      obtain ⟨q₁, hq₁, rfl⟩ := hx
-      obtain ⟨q₂, hq₂, rfl⟩ := hy
-      exact ⟨q₁ + q₂, fun i => (hq₁ i).add (hq₂ i), by
-        rw [← Finset.sum_add_distrib]; exact Finset.sum_congr rfl fun i _ => by rw [Pi.add_apply, mul_add]⟩
-  | smul c x _ hx =>
-      obtain ⟨q, hq, rfl⟩ := hx
-      refine ⟨fun i => C c * q i, fun i => (hq i).C_mul c, ?_⟩
-      rw [smul_eq_C_mul, Finset.mul_sum]
-      exact Finset.sum_congr rfl fun i _ => by rw [mul_left_comm]
-
-theorem sum_mul_mem_span {g : ℕ} (F : Fin g → MvPolynomial (Fin (n + 1)) K)
-    (c : Fin g → MvPolynomial (Fin (n + 1)) K) : ∑ i, c i * F i ∈ Ideal.span (Set.range F) :=
-  Ideal.sum_mem _ fun i _ => Ideal.mul_mem_left _ _ (Ideal.subset_span ⟨i, rfl⟩)
 
 noncomputable def ev {g : ℕ} (F : Fin g → MvPolynomial (Fin (n + 1)) K) :
     (Fin g → MvPolynomial (Fin (n + 1)) K) →ₗ[MvPolynomial (Fin (n + 1)) K] MvPolynomial (Fin (n + 1)) K where
@@ -466,6 +255,8 @@ theorem ev_eq_zero_of_mem_span {g : ℕ} (F : Fin g → MvPolynomial (Fin (n + 1
       LinearMap.ker (ev F) := Submodule.span_le.mpr fun l hl => hl.2
   exact hle hv
 
+open FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_mem_of_mul_mem_and_finrank_piece_sup_eq_macaulayPow.GotzmannGenericLinearForm (exists_eq_sum_X_mul)
+open FermatProofs.S_MvPolynomial_mem_span_of_linear_mul_mem_of_forall_relation_modulo_mem_span.GotzmannLinearColon (eq_zero_of_linear_mul exists_hom_coeffs exists_hom_coeffs_span isHomogeneous_of_linear_mul sum_mul_mem_span)
 theorem main (m g : ℕ) (F : Fin g → MvPolynomial (Fin (n + 1)) K)
     (hF : ∀ i, (F i).IsHomogeneous m) (ℓ : MvPolynomial (Fin (n + 1)) K) (hℓ : ℓ.IsHomogeneous 1)
     (hcol : ∀ f : MvPolynomial (Fin (n + 1)) K, f.IsHomogeneous m →
@@ -627,7 +418,7 @@ theorem main (m g : ℕ) (F : Fin g → MvPolynomial (Fin (n + 1)) K)
 end GotzmannRelationLifting
 
 open MvPolynomial in
-theorem solution
+theorem _root_.MvPolynomial.relation_mem_span_of_linear_of_forall_relation_modulo_mem_span
     (n m g : ℕ) (K : Type) [Field K] (F : Fin g → MvPolynomial (Fin (n + 1)) K)
     (hF : ∀ i, (F i).IsHomogeneous m) (ℓ : MvPolynomial (Fin (n + 1)) K) (hℓ : ℓ.IsHomogeneous 1)
     (hcol : ∀ f : MvPolynomial (Fin (n + 1)) K, f.IsHomogeneous m →
@@ -645,28 +436,6 @@ theorem solution
   GotzmannRelationLifting.main m g F hF ℓ hℓ hcol hrel d c hc hcF
 end S_MvPolynomial_relation_mem_span_of_linear_of_forall_relation_modulo_mem_span
 end FermatProofs
-end
-section
-
-set_option autoImplicit false
-
-open MvPolynomial
-
-theorem MvPolynomial.relation_mem_span_of_linear_of_forall_relation_modulo_mem_span
-    (n m g : ℕ) (K : Type) [Field K] (F : Fin g → MvPolynomial (Fin (n + 1)) K)
-    (hF : ∀ i, (F i).IsHomogeneous m) (ℓ : MvPolynomial (Fin (n + 1)) K) (hℓ : ℓ.IsHomogeneous 1)
-    (hcol : ∀ f : MvPolynomial (Fin (n + 1)) K, f.IsHomogeneous m →
-      ℓ * f ∈ Ideal.span (Set.range F) → f ∈ Ideal.span (Set.range F))
-    (hrel : ∀ (d : ℕ) (c : Fin g → MvPolynomial (Fin (n + 1)) K), (∀ i, (c i).IsHomogeneous d) →
-      ∑ i, c i * F i ∈ Ideal.span {ℓ} →
-      c ∈ Submodule.span (MvPolynomial (Fin (n + 1)) K)
-        {l : Fin g → MvPolynomial (Fin (n + 1)) K |
-          (∃ d' ≤ 1, ∀ i, (l i).IsHomogeneous d') ∧ ∑ i, l i * F i ∈ Ideal.span {ℓ}})
-    (d : ℕ) (c : Fin g → MvPolynomial (Fin (n + 1)) K) (hc : ∀ i, (c i).IsHomogeneous d)
-    (hcF : ∑ i, c i * F i = 0) :
-    c ∈ Submodule.span (MvPolynomial (Fin (n + 1)) K)
-      {l : Fin g → MvPolynomial (Fin (n + 1)) K |
-        (∃ d' ≤ 1, ∀ i, (l i).IsHomogeneous d') ∧ ∑ i, l i * F i = 0} := by p2m_exact_reverting @_root_.FermatProofs.S_MvPolynomial_relation_mem_span_of_linear_of_forall_relation_modulo_mem_span.solution
 end
 section
 namespace FermatProofs.S_MvPolynomial_exists_skew_eq_sum_mul_X_of_sum_mul_X_eq_zero
@@ -786,7 +555,7 @@ theorem main (B : Type*) [CommRing B] {m : ℕ} (c : Fin m → MvPolynomial (Fin
 
 end KoszulSkewSyzygy.K1
 
-theorem solution
+theorem _root_.MvPolynomial.exists_skew_eq_sum_mul_X_of_sum_mul_X_eq_zero
     (B : Type*) [CommRing B] {m : ℕ} (c : Fin m → MvPolynomial (Fin m) B)
     (hc : ∑ j, c j * MvPolynomial.X j = 0) :
     ∃ e : Fin m → Fin m → MvPolynomial (Fin m) B,
@@ -794,18 +563,6 @@ theorem solution
   KoszulSkewSyzygy.K1.main B c hc
 end S_MvPolynomial_exists_skew_eq_sum_mul_X_of_sum_mul_X_eq_zero
 end FermatProofs
-end
-section
-
-set_option autoImplicit false
-
-open scoped TensorProduct
-
-theorem MvPolynomial.exists_skew_eq_sum_mul_X_of_sum_mul_X_eq_zero
-    (B : Type*) [CommRing B] {m : ℕ} (c : Fin m → MvPolynomial (Fin m) B)
-    (hc : ∑ j, c j * MvPolynomial.X j = 0) :
-    ∃ e : Fin m → Fin m → MvPolynomial (Fin m) B,
-      (∀ j k, e j k = -e k j) ∧ (∀ j, e j j = 0) ∧ ∀ j, c j = ∑ k, e j k * MvPolynomial.X k := by p2m_exact_reverting @_root_.FermatProofs.S_MvPolynomial_exists_skew_eq_sum_mul_X_of_sum_mul_X_eq_zero.solution
 end
 section
 namespace FermatProofs.S_MvPolynomial_relation_mem_span_of_forall_isHomogeneous_mem_span
@@ -820,61 +577,7 @@ attribute [local instance] MvPolynomial.gradedAlgebra
 
 variable {L : Type} [Field L] {n : ℕ}
 
-theorem decompose_eq (q : MvPolynomial (Fin (n + 1)) L) (d : ℕ) :
-    (DirectSum.decompose (homogeneousSubmodule (Fin (n + 1)) L) q d : MvPolynomial (Fin (n + 1)) L) =
-      homogeneousComponent d q :=
-  MvPolynomial.decomposition.decompose'_apply q d
-
-theorem homogeneousComponent_mul_add {G : MvPolynomial (Fin (n + 1)) L} {m : ℕ} (hG : G.IsHomogeneous m)
-    (a : MvPolynomial (Fin (n + 1)) L) (d : ℕ) :
-    homogeneousComponent (m + d) (a * G) = homogeneousComponent d a * G := by
-  have := DirectSum.coe_decompose_mul_of_right_mem_of_le (𝒜 := homogeneousSubmodule (Fin (n + 1)) L)
-    (a := a) (show G ∈ homogeneousSubmodule (Fin (n + 1)) L m from hG) (Nat.le_add_right m d)
-  rw [decompose_eq, decompose_eq, Nat.add_sub_cancel_left] at this
-  exact this
-
-theorem exists_eq_sum_X_mul (k : ℕ) (g : MvPolynomial (Fin (n + 1)) L) (hg : g.IsHomogeneous (k + 1)) :
-    ∃ q : Fin (n + 1) → MvPolynomial (Fin (n + 1)) L, (∀ i, (q i).IsHomogeneous k) ∧ g = ∑ i, X i * q i := by
-  classical
-  have hg' : g ∈ (Submodule.span L ((fun μ : Fin (n + 1) →₀ ℕ => monomial μ (1 : L)) ''
-      {μ : Fin (n + 1) →₀ ℕ | μ.degree = k + 1}) : Submodule L (MvPolynomial (Fin (n + 1)) L)) := by
-    have : g ∈ homogeneousSubmodule (Fin (n + 1)) L (k + 1) := hg
-    rw [homogeneousSubmodule_eq_finsupp_supported, AddMonoidAlgebra.supported_eq_span_single] at this
-    exact this
-  clear hg
-  induction hg' using Submodule.span_induction with
-  | mem x hx =>
-      obtain ⟨μ, hμ, rfl⟩ := hx
-      have hμ' : μ.degree = k + 1 := hμ
-      have hne : μ ≠ 0 := by rintro rfl; simp at hμ'
-      obtain ⟨i, hi⟩ : ∃ i, μ i ≠ 0 := by
-        by_contra h; push Not at h; exact hne (Finsupp.ext h)
-      have hle : Finsupp.single i 1 ≤ μ := Finsupp.single_le_iff.mpr (Nat.one_le_iff_ne_zero.mpr hi)
-      have hdeg : (μ - Finsupp.single i 1).degree = k := by
-        have h1 : μ - Finsupp.single i 1 + Finsupp.single i 1 = μ := tsub_add_cancel_of_le hle
-        have h2 := congrArg Finsupp.degree h1
-        rw [map_add, Finsupp.degree_single, hμ'] at h2
-        omega
-      refine ⟨Pi.single i (monomial (μ - Finsupp.single i 1) 1), fun j => ?_, ?_⟩
-      · by_cases hj : j = i
-        · subst hj; rw [Pi.single_eq_same]; exact isHomogeneous_monomial _ hdeg
-        · rw [Pi.single_eq_of_ne hj]; exact isHomogeneous_zero _ _ _
-      · rw [Finset.sum_eq_single i (fun j _ hj => by rw [Pi.single_eq_of_ne hj, mul_zero])
-          (fun h => (h (Finset.mem_univ i)).elim), Pi.single_eq_same]
-        show (monomial μ (1 : L)) = monomial (Finsupp.single i 1) 1 * monomial (μ - Finsupp.single i 1) 1
-        rw [monomial_mul_monomial, one_mul, add_tsub_cancel_of_le hle]
-  | zero => exact ⟨0, fun _ => isHomogeneous_zero _ _ _, by simp⟩
-  | add x y _ _ hx hy =>
-      obtain ⟨q₁, hq₁, rfl⟩ := hx
-      obtain ⟨q₂, hq₂, rfl⟩ := hy
-      exact ⟨q₁ + q₂, fun i => (hq₁ i).add (hq₂ i), by
-        rw [← Finset.sum_add_distrib]; exact Finset.sum_congr rfl fun i _ => by rw [Pi.add_apply, mul_add]⟩
-  | smul c x _ hx =>
-      obtain ⟨q, hq, rfl⟩ := hx
-      refine ⟨fun i => C c * q i, fun i => (hq i).C_mul c, ?_⟩
-      rw [smul_eq_C_mul, Finset.mul_sum]
-      exact Finset.sum_congr rfl fun i _ => by rw [mul_left_comm]
-
+open FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_mem_of_mul_mem_and_finrank_piece_sup_eq_macaulayPow.GotzmannGenericLinearForm (exists_eq_sum_X_mul)
 theorem exists_eq_sum_mul_of_span {N q : ℕ} (u : Fin N → MvPolynomial (Fin (n + 1)) L)
     (hspan : ∀ w : MvPolynomial (Fin (n + 1)) L, w.IsHomogeneous q → w ∈ Submodule.span L (Set.range u)) :
     ∀ (p : ℕ) (w : MvPolynomial (Fin (n + 1)) L), w.IsHomogeneous (q + p) →
@@ -905,6 +608,7 @@ theorem sum_sum_eq_zero_of_alternating {M : Type} [AddCommGroup M] {N : ℕ} (f 
     have : a.1 = a.2 := by have := congrArg Prod.fst h; simpa using this.symm
     rw [this]; exact hdiag _
 
+open FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le.GreenHyperplaneRestriction (homogeneousComponent_mul_add)
 theorem main (m g : ℕ) (F : Fin g → MvPolynomial (Fin (n + 1)) L) (hF : ∀ i, (F i).IsHomogeneous m)
     (hspan : ∀ w : MvPolynomial (Fin (n + 1)) L, w.IsHomogeneous m → w ∈ Submodule.span L (Set.range F)) :
     ∀ (d : ℕ) (c : Fin g → MvPolynomial (Fin (n + 1)) L), (∀ i, (c i).IsHomogeneous d) →
@@ -1020,7 +724,7 @@ theorem main (m g : ℕ) (F : Fin g → MvPolynomial (Fin (n + 1)) L) (hF : ∀ 
 end GotzmannHomogeneousRelations
 
 open MvPolynomial in
-theorem solution
+theorem _root_.MvPolynomial.relation_mem_span_of_forall_isHomogeneous_mem_span
     (n m g : ℕ) (K : Type) [Field K] (F : Fin g → MvPolynomial (Fin (n + 1)) K)
     (hF : ∀ i, (F i).IsHomogeneous m)
     (hspan : ∀ w : MvPolynomial (Fin (n + 1)) K, w.IsHomogeneous m → w ∈ Submodule.span K (Set.range F))
@@ -1034,22 +738,6 @@ end S_MvPolynomial_relation_mem_span_of_forall_isHomogeneous_mem_span
 end FermatProofs
 end
 section
-
-set_option autoImplicit false
-
-p2m_open "MvPolynomial~exists_skew_eq_sum_mul_X_of_sum_mul_X_eq_zero"
-
-theorem MvPolynomial.relation_mem_span_of_forall_isHomogeneous_mem_span
-    (n m g : ℕ) (K : Type) [Field K] (F : Fin g → MvPolynomial (Fin (n + 1)) K)
-    (hF : ∀ i, (F i).IsHomogeneous m)
-    (hspan : ∀ w : MvPolynomial (Fin (n + 1)) K, w.IsHomogeneous m → w ∈ Submodule.span K (Set.range F))
-    (d : ℕ) (c : Fin g → MvPolynomial (Fin (n + 1)) K) (hc : ∀ i, (c i).IsHomogeneous d)
-    (hcF : ∑ i, c i * F i = 0) :
-    c ∈ Submodule.span (MvPolynomial (Fin (n + 1)) K)
-      {l : Fin g → MvPolynomial (Fin (n + 1)) K |
-        (∃ d' ≤ 1, ∀ i, (l i).IsHomogeneous d') ∧ ∑ i, l i * F i = 0} := by p2m_exact_reverting @_root_.FermatProofs.S_MvPolynomial_relation_mem_span_of_forall_isHomogeneous_mem_span.solution
-end
-section
 namespace FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_mem_of_mul_mem_of_finrank_piece_succ_eq_macaulayPow
 
 set_option autoImplicit false
@@ -1058,77 +746,7 @@ namespace GotzmannRegularityMaximalGrowth
 
 namespace Mac
 
-def top (d a : ℕ) : ℕ := Nat.findGreatest (fun k => k.choose (d + 1) ≤ a) (a + d + 1)
-
-def rem (d a : ℕ) : ℕ := a - (top d a).choose (d + 1)
-
-theorem macaulayPow_zero (a : ℕ) : Nat.macaulayPow 0 a = 0 := by simp [Nat.macaulayPow]
-
-theorem macaulayPow_succ (d a : ℕ) :
-    Nat.macaulayPow (d + 1) a = (top d a + 1).choose (d + 2) + Nat.macaulayPow d (rem d a) := by
-  rw [Nat.macaulayPow]; rfl
-
-theorem sub_le_choose (d : ℕ) : ∀ k : ℕ, k - d ≤ k.choose (d + 1)
-  | 0 => by simp
-  | k + 1 => by
-      rw [Nat.choose_succ_succ']
-      have ih := sub_le_choose d k
-      rcases lt_or_ge k d with h | h
-      · have : k + 1 - d = 0 := by omega
-        omega
-      · have hpos : 1 ≤ k.choose d := Nat.choose_pos h
-        omega
-
-theorem choose_top_le (d a : ℕ) : (top d a).choose (d + 1) ≤ a :=
-  Nat.findGreatest_spec (P := fun k => k.choose (d + 1) ≤ a) (Nat.zero_le _) (by simp)
-
-theorem lt_choose_of_top_lt (d a : ℕ) {k : ℕ} (hk : top d a < k) : a < k.choose (d + 1) := by
-  rcases le_or_gt k (a + d + 1) with h | h
-  · have := Nat.findGreatest_is_greatest (P := fun k => k.choose (d + 1) ≤ a) hk h
-    simpa using this
-  · have := sub_le_choose d k
-    omega
-
-theorem lt_choose_top_succ (d a : ℕ) : a < (top d a + 1).choose (d + 1) :=
-  lt_choose_of_top_lt d a (Nat.lt_succ_self _)
-
-theorem le_top_of_choose_le (d a k : ℕ) (h : k.choose (d + 1) ≤ a) : k ≤ top d a := by
-  by_contra h'
-  push Not at h'
-  have := lt_choose_of_top_lt d a h'
-  omega
-
-theorem top_lt_of_lt_choose (d a k : ℕ) (h : a < k.choose (d + 1)) : top d a < k := by
-  by_contra h'
-  push Not at h'
-  have : k.choose (d + 1) ≤ (top d a).choose (d + 1) := Nat.choose_le_choose _ h'
-  have := choose_top_le d a
-  omega
-
-theorem rem_add_choose (d a : ℕ) : rem d a + (top d a).choose (d + 1) = a := by
-  unfold rem; have := choose_top_le d a; omega
-
-theorem rem_lt (d a : ℕ) : rem d a < (top d a).choose d := by
-  have h := lt_choose_top_succ d a
-  rw [Nat.choose_succ_succ'] at h
-  unfold rem; have := choose_top_le d a; omega
-
-theorem macaulayPow_lt_choose : ∀ (d m r : ℕ), r < m.choose d →
-    Nat.macaulayPow d r < (m + 1).choose (d + 1)
-  | 0, m, r, _ => by simp [macaulayPow_zero]
-  | d + 1, m, r, h => by
-      rw [macaulayPow_succ]
-      show _ < (m + 1).choose (d + 2)
-      have hK : top d r < m := top_lt_of_lt_choose d r m h
-      have hrem : Nat.macaulayPow d (rem d r) < (top d r + 1).choose (d + 1) :=
-        macaulayPow_lt_choose d (top d r) (rem d r) (rem_lt d r)
-      have h1 : (top d r + 1).choose (d + 2) + (top d r + 1).choose (d + 1) =
-          (top d r + 2).choose (d + 2) := by
-        rw [Nat.choose_succ_succ' (top d r + 1) (d + 1), add_comm]
-      have h2 : (top d r + 2).choose (d + 2) ≤ (m + 1).choose (d + 2) :=
-        Nat.choose_le_choose _ (by omega)
-      omega
-
+open FermatProofs.S_Nat_exists_forall_eq_macaulayPow_of_forall_le_macaulayPow.GotzNum (choose_top_le le_top_of_choose_le lt_choose_top_succ macaulayPow_lt_choose macaulayPow_succ macaulayPow_zero rem rem_add_choose top)
 theorem macaulayPow_mono : ∀ (d : ℕ) {a b : ℕ}, a ≤ b → Nat.macaulayPow d a ≤ Nat.macaulayPow d b
   | 0, a, b, _ => by simp [macaulayPow_zero]
   | d + 1, a, b, h => by
@@ -1161,23 +779,7 @@ attribute [local instance] MvPolynomial.gradedAlgebra
 
 variable {L : Type} [Field L] {n : ℕ}
 
-noncomputable def Ik (I : Ideal (MvPolynomial (Fin (n + 1)) L)) (d : ℕ) :
-    Submodule L ↥(homogeneousSubmodule (Fin (n + 1)) L d) :=
-  Submodule.comap (homogeneousSubmodule (Fin (n + 1)) L d).subtype (I.restrictScalars L)
-
-theorem mem_Ik {I : Ideal (MvPolynomial (Fin (n + 1)) L)} {d : ℕ}
-    (x : ↥(homogeneousSubmodule (Fin (n + 1)) L d)) :
-    x ∈ Ik I d ↔ (x : MvPolynomial (Fin (n + 1)) L) ∈ I := Iff.rfl
-
-theorem idealDegreePart_mono {I I' : Ideal (MvPolynomial (Fin (n + 1)) L)} (h : I ≤ I') (d : ℕ) : Ik I d ≤ Ik I' d :=
-  fun x hx => (mem_Ik x).mpr (h ((mem_Ik x).mp hx))
-
-scoped instance finite_homogeneousSubmodule (d : ℕ) :
-    Module.Finite L ↥(homogeneousSubmodule (Fin (n + 1)) L d) := by
-  rw [MvPolynomial.homogeneousSubmodule_eq_finsupp_supported]
-  have : Finite {x : Fin (n + 1) →₀ ℕ | x.degree = d} :=
-    ((Finsupp.finite_of_degree_le d).subset fun x (hx : x.degree = d) => le_of_eq hx).to_subtype
-  exact Module.Finite.of_basis (MvPolynomial.basisRestrictSupport L {x : Fin (n + 1) →₀ ℕ | x.degree = d})
+attribute [local instance] FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_mem_of_mul_mem_and_finrank_piece_sup_eq_macaulayPow.GotzmannGenericLinearForm.finite_homogeneousSubmodule
 
 noncomputable def Jk (I : Ideal (MvPolynomial (Fin (n + 1)) L)) (d : ℕ) : Submodule L (MvPolynomial (Fin (n + 1)) L) :=
   I.restrictScalars L ⊓ homogeneousSubmodule (Fin (n + 1)) L d
@@ -1185,105 +787,10 @@ noncomputable def Jk (I : Ideal (MvPolynomial (Fin (n + 1)) L)) (d : ℕ) : Subm
 scoped instance finite_degreeSubmodule (I : Ideal (MvPolynomial (Fin (n + 1)) L)) (d : ℕ) : Module.Finite L ↥(Jk I d) :=
   Module.Finite.of_injective (Submodule.inclusion (inf_le_right : Jk I d ≤ _)) (Submodule.inclusion_injective _)
 
-theorem finrank_piece_add (I : Ideal (MvPolynomial (Fin (n + 1)) L)) (d : ℕ) :
-    Module.finrank L (piece I d) + Module.finrank L ↥(Ik I d) =
-      Module.finrank L ↥(homogeneousSubmodule (Fin (n + 1)) L d) := by
-  unfold Ik; exact Submodule.finrank_quotient_add_finrank _
-
+open FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_mem_of_mul_mem_and_finrank_piece_sup_eq_macaulayPow.GotzmannGenericLinearForm (Ik)
 theorem finrank_piece_eq_of_degreePart_eq {I I' : Ideal (MvPolynomial (Fin (n + 1)) L)} {d : ℕ} (h : Ik I d = Ik I' d) :
     Module.finrank L (piece I d) = Module.finrank L (piece I' d) := by
   unfold Ik at h; exact (Submodule.quotEquivOfEq _ _ h).finrank_eq
-
-theorem mem_of_finrank_piece_eq_zero {I : Ideal (MvPolynomial (Fin (n + 1)) L)} {d : ℕ}
-    (h : Module.finrank L (piece I d) = 0) (f : MvPolynomial (Fin (n + 1)) L) (hf : f.IsHomogeneous d) :
-    f ∈ I := by
-  have h1 := finrank_piece_add I d
-  rw [h, zero_add] at h1
-  have htop : Ik I d = ⊤ := Submodule.eq_top_of_finrank_eq h1
-  have : (⟨f, hf⟩ : ↥(homogeneousSubmodule (Fin (n + 1)) L d)) ∈ Ik I d := by rw [htop]; trivial
-  exact (mem_Ik _).mp this
-
-theorem decompose_eq (q : MvPolynomial (Fin (n + 1)) L) (d : ℕ) :
-    (DirectSum.decompose (homogeneousSubmodule (Fin (n + 1)) L) q d : MvPolynomial (Fin (n + 1)) L) =
-      homogeneousComponent d q :=
-  MvPolynomial.decomposition.decompose'_apply q d
-
-theorem homogeneousComponent_mul_add {G : MvPolynomial (Fin (n + 1)) L} {m : ℕ} (hG : G.IsHomogeneous m)
-    (a : MvPolynomial (Fin (n + 1)) L) (d : ℕ) :
-    homogeneousComponent (m + d) (a * G) = homogeneousComponent d a * G := by
-  have := DirectSum.coe_decompose_mul_of_right_mem_of_le (𝒜 := homogeneousSubmodule (Fin (n + 1)) L)
-    (a := a) (show G ∈ homogeneousSubmodule (Fin (n + 1)) L m from hG) (Nat.le_add_right m d)
-  rw [decompose_eq, decompose_eq, Nat.add_sub_cancel_left] at this
-  exact this
-
-theorem span_homogeneous (s : Set (MvPolynomial (Fin (n + 1)) L))
-    (hs : ∀ p ∈ s, ∃ i : ℕ, p.IsHomogeneous i) :
-    ∀ p ∈ Ideal.span s, ∀ d : ℕ, homogeneousComponent d p ∈ Ideal.span s := by
-  intro p hp d
-  have H := Ideal.homogeneous_span (homogeneousSubmodule (Fin (n + 1)) L) s (fun x hx => hs x hx)
-  have := H d hp
-  rwa [decompose_eq] at this
-
-theorem exists_eq_sum_X_mul (k : ℕ) (g : MvPolynomial (Fin (n + 1)) L) (hg : g.IsHomogeneous (k + 1)) :
-    ∃ q : Fin (n + 1) → MvPolynomial (Fin (n + 1)) L, (∀ i, (q i).IsHomogeneous k) ∧ g = ∑ i, X i * q i := by
-  classical
-  have hg' : g ∈ (Submodule.span L ((fun μ : Fin (n + 1) →₀ ℕ => monomial μ (1 : L)) ''
-      {μ : Fin (n + 1) →₀ ℕ | μ.degree = k + 1}) : Submodule L (MvPolynomial (Fin (n + 1)) L)) := by
-    have : g ∈ homogeneousSubmodule (Fin (n + 1)) L (k + 1) := hg
-    rw [homogeneousSubmodule_eq_finsupp_supported, AddMonoidAlgebra.supported_eq_span_single] at this
-    exact this
-  clear hg
-  induction hg' using Submodule.span_induction with
-  | mem x hx =>
-      obtain ⟨μ, hμ, rfl⟩ := hx
-      have hμ' : μ.degree = k + 1 := hμ
-      have hne : μ ≠ 0 := by rintro rfl; simp at hμ'
-      obtain ⟨i, hi⟩ : ∃ i, μ i ≠ 0 := by
-        by_contra h; push Not at h; exact hne (Finsupp.ext h)
-      have hle : Finsupp.single i 1 ≤ μ := Finsupp.single_le_iff.mpr (Nat.one_le_iff_ne_zero.mpr hi)
-      have hdeg : (μ - Finsupp.single i 1).degree = k := by
-        have h1 : μ - Finsupp.single i 1 + Finsupp.single i 1 = μ := tsub_add_cancel_of_le hle
-        have h2 := congrArg Finsupp.degree h1
-        rw [map_add, Finsupp.degree_single, hμ'] at h2
-        omega
-      refine ⟨Pi.single i (monomial (μ - Finsupp.single i 1) 1), fun j => ?_, ?_⟩
-      · by_cases hj : j = i
-        · subst hj; rw [Pi.single_eq_same]; exact isHomogeneous_monomial _ hdeg
-        · rw [Pi.single_eq_of_ne hj]; exact isHomogeneous_zero _ _ _
-      · rw [Finset.sum_eq_single i (fun j _ hj => by rw [Pi.single_eq_of_ne hj, mul_zero])
-          (fun h => (h (Finset.mem_univ i)).elim), Pi.single_eq_same]
-        show (monomial μ (1 : L)) = monomial (Finsupp.single i 1) 1 * monomial (μ - Finsupp.single i 1) 1
-        rw [monomial_mul_monomial, one_mul, add_tsub_cancel_of_le hle]
-  | zero => exact ⟨0, fun _ => isHomogeneous_zero _ _ _, by simp⟩
-  | add x y _ _ hx hy =>
-      obtain ⟨q₁, hq₁, rfl⟩ := hx
-      obtain ⟨q₂, hq₂, rfl⟩ := hy
-      exact ⟨q₁ + q₂, fun i => (hq₁ i).add (hq₂ i), by
-        rw [← Finset.sum_add_distrib]; exact Finset.sum_congr rfl fun i _ => by rw [Pi.add_apply, mul_add]⟩
-  | smul c x _ hx =>
-      obtain ⟨q, hq, rfl⟩ := hx
-      refine ⟨fun i => C c * q i, fun i => (hq i).C_mul c, ?_⟩
-      rw [smul_eq_C_mul, Finset.mul_sum]
-      exact Finset.sum_congr rfl fun i _ => by rw [mul_left_comm]
-
-theorem exists_eq_sum_mul_of_span {N q : ℕ} (u : Fin N → MvPolynomial (Fin (n + 1)) L)
-    (hspan : ∀ w : MvPolynomial (Fin (n + 1)) L, w.IsHomogeneous q → w ∈ Submodule.span L (Set.range u)) :
-    ∀ (p : ℕ) (w : MvPolynomial (Fin (n + 1)) L), w.IsHomogeneous (q + p) →
-      ∃ d : Fin N → MvPolynomial (Fin (n + 1)) L, (∀ j, (d j).IsHomogeneous p) ∧ w = ∑ j, d j * u j
-  | 0, w, hw => by
-      obtain ⟨κ, hκ⟩ := (Submodule.mem_span_range_iff_exists_fun L).mp (hspan w hw)
-      refine ⟨fun j => C (κ j), fun j => isHomogeneous_C _ _, ?_⟩
-      rw [← hκ]; exact Finset.sum_congr rfl fun j _ => by rw [smul_eq_C_mul]
-  | p + 1, w, hw => by
-      obtain ⟨r, hr, rfl⟩ := exists_eq_sum_X_mul (q + p) w hw
-      have ih := fun i => exists_eq_sum_mul_of_span u hspan p (r i) (hr i)
-      choose d hd hrd using ih
-      refine ⟨fun j => ∑ i, X i * d i j, fun j => IsHomogeneous.sum _ _ _ fun i _ => ?_, ?_⟩
-      · have := (isHomogeneous_X L i).mul (hd i j); rwa [Nat.add_comm 1 p] at this
-      · calc ∑ i, X i * r i = ∑ i, ∑ j, X i * d i j * u j := Finset.sum_congr rfl fun i _ => by
-              rw [hrd i, Finset.mul_sum]; exact Finset.sum_congr rfl fun j _ => by rw [mul_assoc]
-          _ = ∑ j, (∑ i, X i * d i j) * u j := by
-              rw [Finset.sum_comm]; exact Finset.sum_congr rfl fun j _ => by rw [Finset.sum_mul]
 
 theorem span_of_basis {q : ℕ} {ι : Type} (b : Module.Basis ι L ↥(homogeneousSubmodule (Fin (n + 1)) L q))
     (w : MvPolynomial (Fin (n + 1)) L) (hw : w.IsHomogeneous q) :
@@ -1296,27 +803,6 @@ theorem span_of_basis {q : ℕ} {ι : Type} (b : Module.Basis ι L ↥(homogeneo
 
 variable {m : ℕ} (J : Ideal (MvPolynomial (Fin (n + 1)) L))
   (hJ : ∃ s : Set (MvPolynomial (Fin (n + 1)) L), (∀ p ∈ s, p.IsHomogeneous m) ∧ J = Ideal.span s)
-
-include hJ in
-
-theorem eq_top_of_zero (hm : m = 0) (h1 : Module.finrank L (piece J 1) = 0) : J = ⊤ := by
-  obtain ⟨s, hs, rfl⟩ := hJ
-  subst hm
-  have hX : (X 0 : MvPolynomial (Fin (n + 1)) L) ∈ Ideal.span s :=
-    mem_of_finrank_piece_eq_zero h1 (X 0) (isHomogeneous_X L 0)
-  by_contra hne
-  have hs0 : ∀ p ∈ s, p = 0 := by
-    intro p hp
-    have hpC : p = C (coeff 0 p) := (totalDegree_eq_zero_iff_eq_C).mp (by
-      have := (hs p hp).totalDegree_le; omega)
-    by_contra hp0
-    have hc : coeff 0 p ≠ 0 := fun h => hp0 (by rw [hpC, h, C_0])
-    apply hne
-    apply Ideal.eq_top_of_isUnit_mem _ (Ideal.subset_span hp)
-    rw [hpC]; exact (isUnit_iff_ne_zero.mpr hc).map C
-  have hbot : Ideal.span s = ⊥ := Ideal.span_eq_bot.mpr hs0
-  rw [hbot, Ideal.mem_bot] at hX
-  exact X_ne_zero 0 hX
 
 include hJ in
 
@@ -1338,10 +824,7 @@ theorem span_range_eq {ι : Type} (b : Module.Basis ι L ↥(Jk J m)) :
       Submodule.span_le.mpr (by rintro _ ⟨i, rfl⟩; exact Ideal.subset_span ⟨i, rfl⟩)
     exact hle this
 
-theorem isHomogeneous_linearForm (a : Fin (n + 1) → L) :
-    (∑ i, C (a i) * X i : MvPolynomial (Fin (n + 1)) L).IsHomogeneous 1 :=
-  IsHomogeneous.sum _ _ _ fun i _ => isHomogeneous_C_mul_X (a i) i
-
+open FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le.GreenHyperplaneRestriction (homogeneousComponent_mul_add)
 theorem mem_span_of_mem {g m : ℕ} (F : Fin g → MvPolynomial (Fin (n + 1)) L) (hF : ∀ i, (F i).IsHomogeneous m)
     {w : MvPolynomial (Fin (n + 1)) L} (hw : w.IsHomogeneous m) (h : w ∈ Ideal.span (Set.range F)) :
     w ∈ Submodule.span L (Set.range F) := by
@@ -1407,6 +890,8 @@ theorem span_sectionGenerators_le_sup : Ideal.span (Set.range (secF m' F ℓ)) �
   · rw [sectionGenerators_castAdd]; exact Ideal.mem_sup_left (Ideal.subset_span ⟨i, rfl⟩)
   · rw [sectionGenerators_natAdd]; exact Ideal.mem_sup_right (Ideal.mul_mem_right _ _ (Ideal.mem_span_singleton_self ℓ))
 
+open FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_mem_of_mul_mem_and_finrank_piece_sup_eq_macaulayPow.GotzmannGenericLinearForm (idealDegreePart_mono mem_Ik span_homogeneous)
+open FermatProofs.S_MvPolynomial_relation_mem_span_of_forall_isHomogeneous_mem_span.GotzmannHomogeneousRelations (exists_eq_sum_mul_of_span)
 include hF hℓ in
 
 theorem degreePiece_span_secF_eq_sup (j : ℕ) :
@@ -1497,6 +982,7 @@ theorem rel_mod_of_lp
 
 end SectionFamily
 
+open FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_mem_of_mul_mem_and_finrank_piece_sup_eq_macaulayPow.GotzmannGenericLinearForm (isHomogeneous_linearForm mem_of_finrank_piece_eq_zero)
 theorem lp_of_maximal_growth (n m' : ℕ) (K : Type) [Field K] [Infinite K] :
     ∀ (N g : ℕ) (F : Fin g → MvPolynomial (Fin (n + 1)) K), (∀ i, (F i).IsHomogeneous (m' + 1)) →
       Module.finrank K (piece (Ideal.span (Set.range F)) (m' + 1)) ≤ N →
@@ -1544,7 +1030,8 @@ theorem lp_of_maximal_growth (n m' : ℕ) (K : Type) [Field K] [Infinite K] :
       exact MvPolynomial.relation_mem_span_of_linear_of_forall_relation_modulo_mem_span n (m' + 1) g K F hF ℓ hℓ
         hcolm hrel
 
-theorem main (n m : ℕ) (K : Type) [Field K] [Infinite K] (J : Ideal (MvPolynomial (Fin (n + 1)) K))
+open FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_mem_of_mul_mem_and_finrank_piece_sup_eq_macaulayPow.GotzmannGenericLinearForm (eq_top_of_zero)
+theorem _root_.MvPolynomial.exists_forall_eval_ne_zero_mem_of_mul_mem_of_finrank_piece_succ_eq_macaulayPow (n m : ℕ) (K : Type) [Field K] [Infinite K] (J : Ideal (MvPolynomial (Fin (n + 1)) K))
     (hJ : ∃ s : Set (MvPolynomial (Fin (n + 1)) K), (∀ p ∈ s, p.IsHomogeneous m) ∧ J = Ideal.span s)
     (hmax : Module.finrank K (piece J (m + 1)) = Nat.macaulayPow m (Module.finrank K (piece J m))) :
     ∃ G : MvPolynomial (Fin (n + 1)) K, G ≠ 0 ∧ ∀ a : Fin (n + 1) → K, MvPolynomial.eval a G ≠ 0 →
@@ -1594,29 +1081,6 @@ theorem main (n m : ℕ) (K : Type) [Field K] [Infinite K] (J : Ideal (MvPolynom
 end GotzmannRegularityMaximalGrowth
 p2m_reactivate "FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_mem_of_mul_mem_of_finrank_piece_succ_eq_macaulayPow.GotzmannRegularityMaximalGrowth"
 
-open MvPolynomial AlgebraicGeometry.HilbertFunctor in
-theorem solution
-    (n m : ℕ) (K : Type) [Field K] [Infinite K] (J : Ideal (MvPolynomial (Fin (n + 1)) K))
-    (hJ : ∃ s : Set (MvPolynomial (Fin (n + 1)) K), (∀ p ∈ s, p.IsHomogeneous m) ∧ J = Ideal.span s)
-    (hmax : Module.finrank K (piece J (m + 1)) = Nat.macaulayPow m (Module.finrank K (piece J m))) :
-    ∃ G : MvPolynomial (Fin (n + 1)) K, G ≠ 0 ∧ ∀ a : Fin (n + 1) → K, MvPolynomial.eval a G ≠ 0 →
-      ∀ k : ℕ, m ≤ k → ∀ f : MvPolynomial (Fin (n + 1)) K, f.IsHomogeneous k →
-        (∑ i, C (a i) * X i) * f ∈ J → f ∈ J :=
-  GotzmannRegularityMaximalGrowth.main n m K J hJ hmax
 end S_MvPolynomial_exists_forall_eval_ne_zero_mem_of_mul_mem_of_finrank_piece_succ_eq_macaulayPow
 end FermatProofs
-end
-section
-
-set_option autoImplicit false
-
-p2m_open "MvPolynomial~exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le AlgebraicGeometry.HilbertFunctor"
-
-theorem MvPolynomial.exists_forall_eval_ne_zero_mem_of_mul_mem_of_finrank_piece_succ_eq_macaulayPow
-    (n m : ℕ) (K : Type) [Field K] [Infinite K] (J : Ideal (MvPolynomial (Fin (n + 1)) K))
-    (hJ : ∃ s : Set (MvPolynomial (Fin (n + 1)) K), (∀ p ∈ s, p.IsHomogeneous m) ∧ J = Ideal.span s)
-    (hmax : Module.finrank K (piece J (m + 1)) = Nat.macaulayPow m (Module.finrank K (piece J m))) :
-    ∃ G : MvPolynomial (Fin (n + 1)) K, G ≠ 0 ∧ ∀ a : Fin (n + 1) → K, MvPolynomial.eval a G ≠ 0 →
-      ∀ k : ℕ, m ≤ k → ∀ f : MvPolynomial (Fin (n + 1)) K, f.IsHomogeneous k →
-        (∑ i, C (a i) * X i) * f ∈ J → f ∈ J := by p2m_exact_reverting @_root_.FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_mem_of_mul_mem_of_finrank_piece_succ_eq_macaulayPow.solution
 end

@@ -23,95 +23,6 @@ namespace SubalgebraBaseChangeFlatness
 
 universe u₁ u₂ u₃
 
-section Descent
-
-variable (R : Type u₁) [CommRing R] (S : Type u₂) [CommRing S] [Algebra R S]
-variable (M : Type u₃) [AddCommGroup M] [Module R M]
-
-noncomputable def cancelIso (N : Type*) [AddCommGroup N] [Module R N] :
-    (S ⊗[R] M) ⊗[S] (S ⊗[R] N) ≃ₗ[S] S ⊗[R] (M ⊗[R] N) :=
-  (TensorProduct.AlgebraTensorModule.cancelBaseChange R S S (S ⊗[R] M) N).trans
-    (TensorProduct.AlgebraTensorModule.assoc R R S S M N)
-
-theorem cancelIso_tmul {N : Type*} [AddCommGroup N] [Module R N] (s s' : S) (m : M) (n : N) :
-    cancelIso R S M N ((s ⊗ₜ[R] m) ⊗ₜ[S] (s' ⊗ₜ[R] n)) = (s' * s) ⊗ₜ[R] (m ⊗ₜ[R] n) := by
-  simp [cancelIso, TensorProduct.AlgebraTensorModule.cancelBaseChange_tmul,
-    TensorProduct.AlgebraTensorModule.assoc_tmul, TensorProduct.smul_tmul', smul_eq_mul]
-
-theorem cancelIso_naturality {N : Type*} [AddCommGroup N] [Module R N] {N' : Type*} [AddCommGroup N'] [Module R N']
-    (f : N →ₗ[R] N') (z : (S ⊗[R] M) ⊗[S] (S ⊗[R] N)) :
-    cancelIso R S M N' (((f.baseChange S).lTensor (S ⊗[R] M)) z)
-      = (f.lTensor M).lTensor S (cancelIso R S M N z) := by
-  induction z with
-  | zero => simp
-  | add x y hx hy => simp only [map_add, hx, hy]
-  | tmul x y =>
-      induction x with
-      | zero => simp
-      | add x₁ x₂ h₁ h₂ => simp only [TensorProduct.add_tmul, map_add, h₁, h₂]
-      | tmul s m =>
-          induction y with
-          | zero => simp
-          | add y₁ y₂ h₁ h₂ => simp only [TensorProduct.tmul_add, map_add, h₁, h₂]
-          | tmul s' n =>
-              rw [LinearMap.lTensor_tmul, LinearMap.baseChange_tmul, cancelIso_tmul, cancelIso_tmul,
-                LinearMap.lTensor_tmul, LinearMap.lTensor_tmul]
-
-theorem faithfullyFlat_of_faithfullyFlat_baseChange [Module.FaithfullyFlat R S]
-    [Module.FaithfullyFlat S (S ⊗[R] M)] : Module.FaithfullyFlat R M := by
-  rw [Module.FaithfullyFlat.iff_flat_and_proper_ideal]
-  constructor
-  ·
-    rw [Module.Flat.iff_lTensor_preserves_injective_linearMap]
-    intro N N' _ _ _ _ f hf
-    rw [← Module.FaithfullyFlat.lTensor_injective_iff_injective R S]
-    have hfS : Function.Injective (f.baseChange S) := Module.Flat.lTensor_preserves_injective_linearMap f hf
-    have hg : Function.Injective ((f.baseChange S).lTensor (S ⊗[R] M)) :=
-      Module.Flat.lTensor_preserves_injective_linearMap _ hfS
-    have hcomp : ((f.lTensor M).lTensor S : S ⊗[R] (M ⊗[R] N) → S ⊗[R] (M ⊗[R] N'))
-        = (cancelIso R S M N') ∘ ((f.baseChange S).lTensor (S ⊗[R] M)) ∘ (cancelIso R S M N).symm := by
-      funext z
-      simp only [Function.comp_apply]
-      rw [cancelIso_naturality, LinearEquiv.apply_symm_apply]
-    rw [hcomp]
-    exact (cancelIso R S M N').injective.comp (hg.comp (cancelIso R S M N).symm.injective)
-  ·
-    intro I hI hIM
-    let J : Ideal S := I.map (algebraMap R S)
-    have hJ : J ≠ ⊤ := by
-      intro hJ
-      have h1 := ((Module.FaithfullyFlat.iff_flat_and_proper_ideal R S).mp inferInstance).2 I hI
-      apply h1
-      have hJ' : Ideal.map (algebraMap R S) I = ⊤ := hJ
-      rw [Ideal.smul_top_eq_map, hJ']
-      rfl
-    have h2 := ((Module.FaithfullyFlat.iff_flat_and_proper_ideal S (S ⊗[R] M)).mp inferInstance).2 J hJ
-    apply h2
-
-    have hone : ∀ m : M, (1 : S) ⊗ₜ[R] m ∈ J • (⊤ : Submodule S (S ⊗[R] M)) := by
-      intro m
-      have hm : m ∈ I • (⊤ : Submodule R M) := by rw [hIM]; exact Submodule.mem_top
-      refine Submodule.smul_induction_on hm ?_ ?_
-      · intro i hi n _
-        have : (1 : S) ⊗ₜ[R] (i • n) = (algebraMap R S i) • ((1 : S) ⊗ₜ[R] n) := by
-          rw [TensorProduct.tmul_smul, algebraMap_smul]
-        rw [this]
-        exact Submodule.smul_mem_smul (Ideal.mem_map_of_mem _ hi) Submodule.mem_top
-      · intro x y hx hy
-        rw [TensorProduct.tmul_add]
-        exact Submodule.add_mem _ hx hy
-    rw [eq_top_iff]
-    rintro z -
-    induction z with
-    | zero => exact Submodule.zero_mem _
-    | add x y hx hy => exact Submodule.add_mem _ hx hy
-    | tmul s m =>
-        have : s ⊗ₜ[R] m = s • ((1 : S) ⊗ₜ[R] m) := by rw [TensorProduct.smul_tmul', smul_eq_mul, mul_one]
-        rw [this]
-        exact Submodule.smul_mem _ s (hone m)
-
-end Descent
-
 end SubalgebraBaseChangeFlatness
 
 namespace SubalgebraBaseChangeFlatness
@@ -142,9 +53,10 @@ end Plumbing
 
 end SubalgebraBaseChangeFlatness
 
+open FermatProofs.S_HopfAlgebra_faithfullyFlat_subalgebra_of_forall_isReduced_of_perfectField.SubalgebraBaseChangeFlatness (faithfullyFlat_of_faithfullyFlat_baseChange)
 set_option maxHeartbeats 16000000 in
 open SubalgebraBaseChangeFlatness in
-theorem solution
+theorem _root_.Subalgebra.faithfullyFlat_of_faithfullyFlat_range_baseChange
     {k : Type u} [Field k] {H : Type v} [CommRing H] [Algebra k H] (K : Subalgebra k H)
     (k' : Type w) [Field k'] [Algebra k k']
     (hff : Module.FaithfullyFlat
@@ -309,21 +221,6 @@ end S_Subalgebra_faithfullyFlat_of_faithfullyFlat_range_baseChange
 end FermatProofs
 end
 section
-
-set_option autoImplicit false
-
-open scoped TensorProduct
-
-universe u v w
-
-theorem Subalgebra.faithfullyFlat_of_faithfullyFlat_range_baseChange
-    {k : Type u} [Field k] {H : Type v} [CommRing H] [Algebra k H] (K : Subalgebra k H)
-    (k' : Type w) [Field k'] [Algebra k k']
-    (hff : Module.FaithfullyFlat
-      ↥((Algebra.TensorProduct.map (AlgHom.id k' k') K.val).range) (k' ⊗[k] H)) :
-    Module.FaithfullyFlat ↥K H := by p2m_exact_reverting @_root_.FermatProofs.S_Subalgebra_faithfullyFlat_of_faithfullyFlat_range_baseChange.solution
-end
-section
 namespace FermatProofs.S_Subalgebra_faithfullyFlat_of_directed_of_forall_faithfullyFlat
 
 set_option autoImplicit false
@@ -334,7 +231,7 @@ open scoped TensorProduct
 universe u v w
 
 set_option maxHeartbeats 4000000 in
-theorem solution
+theorem _root_.Subalgebra.faithfullyFlat_of_directed_of_forall_faithfullyFlat
     {k : Type u} [Field k] {H : Type v} [CommRing H] [Algebra k H] (K : Subalgebra k H)
     {ι : Type w} [Nonempty ι] (F : ι → Subalgebra k H) (hdir : Directed (· ≤ ·) F)
     (hle : ∀ i, F i ≤ K) (hcov : ∀ x ∈ K, ∃ i, x ∈ F i)
@@ -497,21 +394,6 @@ theorem solution
     exact I.sum_mem fun t _ => I.mul_mem_left _ (hmI t)
 end S_Subalgebra_faithfullyFlat_of_directed_of_forall_faithfullyFlat
 end FermatProofs
-end
-section
-
-set_option autoImplicit false
-
-open scoped TensorProduct
-
-universe u v w
-
-theorem Subalgebra.faithfullyFlat_of_directed_of_forall_faithfullyFlat
-    {k : Type u} [Field k] {H : Type v} [CommRing H] [Algebra k H] (K : Subalgebra k H)
-    {ι : Type w} [Nonempty ι] (F : ι → Subalgebra k H) (hdir : Directed (· ≤ ·) F)
-    (hle : ∀ i, F i ≤ K) (hcov : ∀ x ∈ K, ∃ i, x ∈ F i)
-    (hff : ∀ i, Module.FaithfullyFlat ↥(F i) H) :
-    Module.FaithfullyFlat ↥K H := by p2m_exact_reverting @_root_.FermatProofs.S_Subalgebra_faithfullyFlat_of_directed_of_forall_faithfullyFlat.solution
 end
 section
 namespace FermatProofs.S_Coalgebra_exists_finiteDimensional_le_comul_mem_span
@@ -819,24 +701,6 @@ end S_Coalgebra_exists_finiteDimensional_le_comul_mem_span
 end FermatProofs
 end
 section
-
-set_option autoImplicit false
-
-open scoped TensorProduct
-
-universe u v
-
-theorem Coalgebra.exists_finiteDimensional_le_comul_mem_span
-    {k : Type u} [Field k] {C : Type v} [AddCommGroup C] [Module k C] [Coalgebra k C]
-    (K : Submodule k C)
-    (hK : ∀ x ∈ K, Coalgebra.comul (R := k) x ∈
-      Submodule.span k {t : C ⊗[k] C | ∃ a ∈ K, ∃ b ∈ K, t = a ⊗ₜ[k] b})
-    (x : C) (hx : x ∈ K) :
-    ∃ D : Submodule k C, D ≤ K ∧ FiniteDimensional k ↥D ∧ x ∈ D ∧
-      ∀ y ∈ D, Coalgebra.comul (R := k) y ∈
-        Submodule.span k {t : C ⊗[k] C | ∃ a ∈ D, ∃ b ∈ D, t = a ⊗ₜ[k] b} := by p2m_exact_reverting @_root_.FermatProofs.S_Coalgebra_exists_finiteDimensional_le_comul_mem_span.solution
-end
-section
 namespace FermatProofs.S_HopfAlgebra_exists_fg_subalgebra_comul_mem_antipode_mem_of_finset_subset
 
 set_option autoImplicit false
@@ -894,7 +758,7 @@ theorem mul_mem_spanTmul (A : Subalgebra k H) {x y : H ⊗[k] H}
 end FinitelyGeneratedHopfSubalgebra
 
 open FinitelyGeneratedHopfSubalgebra in
-theorem solution
+theorem _root_.HopfAlgebra.exists_fg_subalgebra_comul_mem_antipode_mem_of_finset_subset
     {k : Type u} [Field k] {H : Type v} [CommRing H] [HopfAlgebra k H]
     (K : Subalgebra k H)
     (hΔ : ∀ x ∈ K, Coalgebra.comul (R := k) x ∈
@@ -911,7 +775,7 @@ theorem solution
       Submodule.span k {t : H ⊗[k] H | ∃ a ∈ K.toSubmodule, ∃ b ∈ K.toSubmodule, t = a ⊗ₜ[k] b} := hΔ
   have hloc : ∀ x : ↥s, ∃ D : Submodule k H, D ≤ K.toSubmodule ∧ FiniteDimensional k ↥D ∧ (x : H) ∈ D ∧
       ∀ y ∈ D, Coalgebra.comul (R := k) y ∈ spanTmul D D :=
-    fun x => Coalgebra.exists_finiteDimensional_le_comul_mem_span K.toSubmodule hK' x (hs x.2)
+    fun x => FermatProofs.S_Coalgebra_exists_finiteDimensional_le_comul_mem_span.solution K.toSubmodule hK' x (hs x.2)
   choose Dx hDxK hDxfin hxDx hΔDx using hloc
 
   let D : Submodule k H := ⨆ x : ↥s, Dx x
@@ -982,28 +846,6 @@ theorem solution
   exact Algebra.adjoin_le fun y hy => hD'K hy
 end S_HopfAlgebra_exists_fg_subalgebra_comul_mem_antipode_mem_of_finset_subset
 end FermatProofs
-end
-section
-attribute [-instance] HopfAlgebra.HopfKerHopf.instHopfAlgebra HopfAlgebra.HopfKerHopf.instCoalgebra HopfAlgebra.HopfKerHopf.instIsCocomm HopfAlgebra.HopfKerHopf.instBialgebra
-attribute [-simp] HopfAlgebra.HopfKerHopf.ι₂_comulK HopfAlgebra.HopfKerHopf.ι₃_tmul HopfAlgebra.HopfKerHopf.counitK_apply HopfAlgebra.HopfKerHopf.coe_antipodeK HopfAlgebra.HopfKerHopf.ι₂_tmul HopfAlgebra.HopfKerHopf.coe_antipode HopfAlgebra.HopfKerHopf.hopfKerVal_apply HopfAlgebra.HopfKerHopf.valL_apply HopfAlgebra.HopfKerHopf.ι₂_comul
-
-set_option autoImplicit false
-
-open scoped TensorProduct
-
-universe u v w
-
-theorem HopfAlgebra.exists_fg_subalgebra_comul_mem_antipode_mem_of_finset_subset
-    {k : Type u} [Field k] {H : Type v} [CommRing H] [HopfAlgebra k H]
-    (K : Subalgebra k H)
-    (hΔ : ∀ x ∈ K, Coalgebra.comul (R := k) x ∈
-      Submodule.span k {t : H ⊗[k] H | ∃ a ∈ K, ∃ b ∈ K, t = a ⊗ₜ[k] b})
-    (hS : ∀ x ∈ K, HopfAlgebra.antipode k x ∈ K)
-    (s : Finset H) (hs : (↑s : Set H) ⊆ K) :
-    ∃ K₀ : Subalgebra k H, K₀ ≤ K ∧ K₀.FG ∧ (↑s : Set H) ⊆ K₀ ∧
-      (∀ x ∈ K₀, Coalgebra.comul (R := k) x ∈
-        Submodule.span k {t : H ⊗[k] H | ∃ a ∈ K₀, ∃ b ∈ K₀, t = a ⊗ₜ[k] b}) ∧
-      (∀ x ∈ K₀, HopfAlgebra.antipode k x ∈ K₀) := by p2m_exact_reverting @_root_.FermatProofs.S_HopfAlgebra_exists_fg_subalgebra_comul_mem_antipode_mem_of_finset_subset.solution
 end
 section
 namespace FermatProofs.S_HopfAlgebra_faithfullyFlat_of_flat_of_injective_of_isAlgClosed
@@ -1122,34 +964,12 @@ theorem comp_transl (g : K →ₐ[k] k) (x : K →ₐ[k] A) :
   | add y z hy hz => rw [map_add, map_add, map_add, hy, hz, map_add]
 
 theorem comp_antipode_mul_self (x : K →ₐ[k] A) :
-    WithConv.toConv (x.comp (antipodeAlgHom K)) * WithConv.toConv x = 1 := by
-  apply WithConv.ofConv_injective
-  apply AlgHom.ext
-  intro c
-  rw [AlgHom.convMul_apply, WithConv.ofConv_toConv, WithConv.ofConv_toConv, AlgHom.convOne_apply]
-  have h : ∀ t : K ⊗[k] K, Algebra.TensorProduct.lift (x.comp (antipodeAlgHom K)) x (fun _ _ => Commute.all _ _) t
-      = x (LinearMap.mul' k K (LinearMap.rTensor K (HopfAlgebra.antipode k (A := K)) t)) := by
-    intro t
-    induction t using TensorProduct.induction_on with
-    | zero => simp
-    | tmul a b => simp [Algebra.TensorProduct.lift_tmul, LinearMap.rTensor_tmul, antipodeAlgHom_apply]
-    | add y z hy hz => rw [map_add, hy, hz, map_add, map_add, map_add]
-  rw [h, HopfAlgebra.mul_antipode_rTensor_comul_apply, AlgHom.commutes]
+    WithConv.toConv (x.comp (antipodeAlgHom K)) * WithConv.toConv x = 1 :=
+  _root_.FermatProofs.S_HopfAlgebra_exists_hopfAlgebra_surjective_ker_eq_span_of_comul_mem_span_of_antipode_mem.TakeuchiAntipodeConvolution.comp_S_mul_self x
 
 theorem mul_comp_antipode_self (x : K →ₐ[k] A) :
-    WithConv.toConv x * WithConv.toConv (x.comp (antipodeAlgHom K)) = 1 := by
-  apply WithConv.ofConv_injective
-  apply AlgHom.ext
-  intro c
-  rw [AlgHom.convMul_apply, WithConv.ofConv_toConv, WithConv.ofConv_toConv, AlgHom.convOne_apply]
-  have h : ∀ t : K ⊗[k] K, Algebra.TensorProduct.lift x (x.comp (antipodeAlgHom K)) (fun _ _ => Commute.all _ _) t
-      = x (LinearMap.mul' k K (LinearMap.lTensor K (HopfAlgebra.antipode k (A := K)) t)) := by
-    intro t
-    induction t using TensorProduct.induction_on with
-    | zero => simp
-    | tmul a b => simp [Algebra.TensorProduct.lift_tmul, LinearMap.lTensor_tmul, antipodeAlgHom_apply]
-    | add y z hy hz => rw [map_add, hy, hz, map_add, map_add, map_add]
-  rw [h, HopfAlgebra.mul_antipode_lTensor_comul_apply, AlgHom.commutes]
+    WithConv.toConv x * WithConv.toConv (x.comp (antipodeAlgHom K)) = 1 :=
+  _root_.FermatProofs.S_HopfAlgebra_exists_hopfAlgebra_surjective_ker_eq_span_of_comul_mem_span_of_antipode_mem.TakeuchiAntipodeConvolution.mul_comp_S_self x
 
 def pt (z : K →ₐ[k] k) : PrimeSpectrum K := ⟨RingHom.ker z.toRingHom, RingHom.ker_isPrime _⟩
 
@@ -1186,7 +1006,7 @@ theorem exists_isMaximal_mem (K : Type v) [CommRing K] [IsJacobsonRing K] (W : S
   obtain ⟨P, hPW, hPc⟩ := hne'
   exact ⟨P, hPW, (PrimeSpectrum.isClosed_singleton_iff_isMaximal P).mp (mem_closedPoints_iff.mp hPc)⟩
 
-theorem main [IsAlgClosed k]
+theorem _root_.HopfAlgebra.faithfullyFlat_of_flat_of_injective_of_isAlgClosed [IsAlgClosed k]
     (K : Type v) [CommRing K] [HopfAlgebra k K] [Algebra.FiniteType k K]
     (H : Type w) [CommRing H] [HopfAlgebra k H] [Algebra.FiniteType k H]
     [Algebra K H] [IsScalarTower k K H] (hinj : Function.Injective (algebraMap K H))
@@ -1278,40 +1098,8 @@ theorem main [IsAlgClosed k]
 
 end TakeuchiHopfFaithfulFlatness
 
-theorem solution
-    {k : Type u} [Field k] [IsAlgClosed k]
-    (K : Type v) [CommRing K] [HopfAlgebra k K] [Algebra.FiniteType k K]
-    (H : Type w) [CommRing H] [HopfAlgebra k H] [Algebra.FiniteType k H]
-    [Algebra K H] [IsScalarTower k K H] (hinj : Function.Injective (algebraMap K H))
-    (hcomul : ∀ x : K, Coalgebra.comul (R := k) (algebraMap K H x) =
-      TensorProduct.map (IsScalarTower.toAlgHom k K H).toLinearMap (IsScalarTower.toAlgHom k K H).toLinearMap
-        (Coalgebra.comul (R := k) x))
-    (hcounit : ∀ x : K, Coalgebra.counit (R := k) (algebraMap K H x) = Coalgebra.counit (R := k) x)
-    [Module.Flat K H] :
-    Module.FaithfullyFlat K H :=
-  TakeuchiHopfFaithfulFlatness.main K H hinj hcomul hcounit
 end S_HopfAlgebra_faithfullyFlat_of_flat_of_injective_of_isAlgClosed
 end FermatProofs
-end
-section
-
-set_option autoImplicit false
-
-open scoped TensorProduct
-
-universe u v w
-
-theorem HopfAlgebra.faithfullyFlat_of_flat_of_injective_of_isAlgClosed
-    {k : Type u} [Field k] [IsAlgClosed k]
-    (K : Type v) [CommRing K] [HopfAlgebra k K] [Algebra.FiniteType k K]
-    (H : Type w) [CommRing H] [HopfAlgebra k H] [Algebra.FiniteType k H]
-    [Algebra K H] [IsScalarTower k K H] (hinj : Function.Injective (algebraMap K H))
-    (hcomul : ∀ x : K, Coalgebra.comul (R := k) (algebraMap K H x) =
-      TensorProduct.map (IsScalarTower.toAlgHom k K H).toLinearMap (IsScalarTower.toAlgHom k K H).toLinearMap
-        (Coalgebra.comul (R := k) x))
-    (hcounit : ∀ x : K, Coalgebra.counit (R := k) (algebraMap K H x) = Coalgebra.counit (R := k) x)
-    [Module.Flat K H] :
-    Module.FaithfullyFlat K H := by p2m_exact_reverting @_root_.FermatProofs.S_HopfAlgebra_faithfullyFlat_of_flat_of_injective_of_isAlgClosed.solution
 end
 section
 namespace FermatProofs.S_HopfAlgebra_faithfullyFlat_subalgebra_of_isReduced_of_fg_of_isAlgClosed
@@ -1895,7 +1683,7 @@ theorem stable_range {k : Type u} [Field k] {H : Type v} [CommRing H] [HopfAlgeb
 end StableSubalgebraFaithfulFlatness
 
 open StableSubalgebraFaithfulFlatness in
-theorem solution
+theorem _root_.HopfAlgebra.faithfullyFlat_subalgebra_of_comul_mem_span_of_antipode_mem
     {k : Type u} [Field k] {H : Type v} [CommRing H] [HopfAlgebra k H] [Algebra.FiniteType k H]
     (K : Subalgebra k H)
     (hΔ : ∀ x ∈ K, Coalgebra.comul (R := k) x ∈
@@ -1907,22 +1695,6 @@ theorem solution
     (algClosed_case _ hΔ' hS')
 end S_HopfAlgebra_faithfullyFlat_subalgebra_of_comul_mem_span_of_antipode_mem
 end FermatProofs
-end
-section
-attribute [-instance] HopfAlgebra.HopfKerHopf.instHopfAlgebra HopfAlgebra.HopfKerHopf.instCoalgebra HopfAlgebra.HopfKerHopf.instIsCocomm HopfAlgebra.HopfKerHopf.instBialgebra
-attribute [-simp] HopfAlgebra.HopfKerHopf.ι₂_comulK HopfAlgebra.HopfKerHopf.ι₃_tmul HopfAlgebra.HopfKerHopf.counitK_apply HopfAlgebra.HopfKerHopf.coe_antipodeK HopfAlgebra.HopfKerHopf.ι₂_tmul HopfAlgebra.HopfKerHopf.coe_antipode HopfAlgebra.HopfKerHopf.hopfKerVal_apply HopfAlgebra.HopfKerHopf.valL_apply HopfAlgebra.HopfKerHopf.ι₂_comul
-
-universe u v
-
-open scoped TensorProduct in
-
-theorem HopfAlgebra.faithfullyFlat_subalgebra_of_comul_mem_span_of_antipode_mem
-    {k : Type u} [Field k] {H : Type v} [CommRing H] [HopfAlgebra k H] [Algebra.FiniteType k H]
-    (K : Subalgebra k H)
-    (hΔ : ∀ x ∈ K, Coalgebra.comul (R := k) x ∈
-      Submodule.span k {t : H ⊗[k] H | ∃ a ∈ K, ∃ b ∈ K, t = a ⊗ₜ[k] b})
-    (hS : ∀ x ∈ K, HopfAlgebra.antipode k x ∈ K) :
-    Module.FaithfullyFlat ↥K H := by p2m_exact_reverting @_root_.FermatProofs.S_HopfAlgebra_faithfullyFlat_subalgebra_of_comul_mem_span_of_antipode_mem.solution
 end
 section
 namespace FermatProofs.S_HopfAlgebra_free_and_finite_and_finrank_groupLike_le_of_locally_isStandardSmoothOfRelativeDimension
@@ -2298,17 +2070,6 @@ theorem moduleFinite_charLat [Algebra.FiniteType k H] : Module.Finite ℤ (CharL
   have : IsNoetherian ℤ (CharLat k H) := isNoetherian_mk inferInstance
   infer_instance
 
-theorem ringKrullDim_le_of_faithfullyFlat (A : Type*) (B : Type*) [CommRing A] [CommRing B]
-    [Algebra A B] [Module.FaithfullyFlat A B] : ringKrullDim A ≤ ringKrullDim B := by
-  have : Algebra.HasGoingDown A B := inferInstance
-  unfold ringKrullDim Order.krullDim
-  refine iSup_le fun l => ?_
-  obtain ⟨P, hP⟩ := PrimeSpectrum.comap_surjective_of_faithfullyFlat (A := A) (B := B) l.last
-  have : P.asIdeal.LiesOver l.last.asIdeal := ⟨by rw [Ideal.under_def, ← hP]; rfl⟩
-  obtain ⟨L, hlen, -, -⟩ := Ideal.exists_ltSeries_of_hasGoingDown l P.asIdeal
-  calc (l.length : WithBot ℕ∞) = L.length := by rw [hlen]
-    _ ≤ ⨆ (p : LTSeries (PrimeSpectrum B)), (p.length : WithBot ℕ∞) := le_iSup_iff.mpr fun b hb => hb L
-
 theorem ringKrullDim_K [Module.Free ℤ (CharLat k H)] [Module.Finite ℤ (CharLat k H)] :
     ringKrullDim (K k H) = Module.finrank ℤ (CharLat k H) := by
   set r := Module.finrank ℤ (CharLat k H)
@@ -2321,6 +2082,7 @@ theorem ringKrullDim_K [Module.Free ℤ (CharLat k H)] [Module.Finite ℤ (CharL
     ringKrullDim_eq_of_ringEquiv (AddMonoidAlgebra.domCongr k k e).toRingEquiv
   rw [h1, h2, AddMonoidAlgebra.ringKrullDim_pi_fin_int_eq]
 
+open FermatProofs.S_AlgebraicGeometry_SmoothOfRelativeDimension_topologicalKrullDim_le.SmoothKrullDimUpperBound (ringKrullDim_le_of_faithfullyFlat)
 theorem finrank_le_ringKrullDim [Algebra.FiniteType k H] [Module.Free ℤ (CharLat k H)]
     [Module.Finite ℤ (CharLat k H)] :
     (Module.finrank ℤ (CharLat k H) : WithBot ℕ∞) ≤ ringKrullDim H := by
@@ -2334,7 +2096,7 @@ end CharacterGroupRank
 
 open CharacterGroupRank
 
-theorem solution
+theorem _root_.HopfAlgebra.free_and_finite_and_finrank_groupLike_le_of_locally_isStandardSmoothOfRelativeDimension
     (k : Type u) [Field k] (H : Type u) [CommRing H] [HopfAlgebra k H]
     [ConnectedSpace (PrimeSpectrum H)] (h : ℕ)
     (hsm : RingHom.Locally (RingHom.IsStandardSmoothOfRelativeDimension h) (algebraMap k H)) :
@@ -2351,19 +2113,4 @@ theorem solution
   exact_mod_cast h1.trans h2
 end S_HopfAlgebra_free_and_finite_and_finrank_groupLike_le_of_locally_isStandardSmoothOfRelativeDimension
 end FermatProofs
-end
-section
-attribute [-instance] HopfAlgebra.HopfKerHopf.instHopfAlgebra HopfAlgebra.HopfKerHopf.instCoalgebra HopfAlgebra.HopfKerHopf.instIsCocomm HopfAlgebra.HopfKerHopf.instBialgebra
-attribute [-simp] HopfAlgebra.HopfKerHopf.ι₂_comulK HopfAlgebra.HopfKerHopf.ι₃_tmul HopfAlgebra.HopfKerHopf.counitK_apply HopfAlgebra.HopfKerHopf.coe_antipodeK HopfAlgebra.HopfKerHopf.ι₂_tmul HopfAlgebra.HopfKerHopf.coe_antipode HopfAlgebra.HopfKerHopf.hopfKerVal_apply HopfAlgebra.HopfKerHopf.valL_apply HopfAlgebra.HopfKerHopf.ι₂_comul
-
-set_option autoImplicit false
-
-universe u
-
-theorem HopfAlgebra.free_and_finite_and_finrank_groupLike_le_of_locally_isStandardSmoothOfRelativeDimension
-    (k : Type u) [Field k] (H : Type u) [CommRing H] [HopfAlgebra k H]
-    [ConnectedSpace (PrimeSpectrum H)] (h : ℕ)
-    (hsm : RingHom.Locally (RingHom.IsStandardSmoothOfRelativeDimension h) (algebraMap k H)) :
-    Module.Free ℤ (Additive (GroupLike k H)) ∧ Module.Finite ℤ (Additive (GroupLike k H)) ∧
-      Module.finrank ℤ (Additive (GroupLike k H)) ≤ h := by p2m_exact_reverting @_root_.FermatProofs.S_HopfAlgebra_free_and_finite_and_finrank_groupLike_le_of_locally_isStandardSmoothOfRelativeDimension.solution
 end

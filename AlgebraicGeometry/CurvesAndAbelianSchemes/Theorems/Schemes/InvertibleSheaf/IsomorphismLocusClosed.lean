@@ -857,7 +857,7 @@ lemma homOfDualSection_ne_zero (s' : Γ(Scheme.Modules.dual P, ⊤)) (hs' : s' �
 
 variable {P}
 
-private lemma _root_.AlgebraicGeometry.Scheme.Modules.IsFrameOn.bijective_self {U : Y.Opens} {f : Γ(P, U)}
+lemma _root_.AlgebraicGeometry.Scheme.Modules.IsFrameOn.bijective_self {U : Y.Opens} {f : Γ(P, U)}
     (hf : Scheme.Modules.IsFrameOn f U) : Function.Bijective fun g : Γ(Y, U) => g • f := by
   have h := hf (le_refl U) (le_refl U)
   have e : P.presheaf.map (homOfLE (le_refl U)).op f = f := by

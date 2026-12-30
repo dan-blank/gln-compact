@@ -12,7 +12,7 @@ universe u
 
 namespace KrullDimensionBaseChange
 
-private theorem _root_.KrullDimensionBaseChange.topologicalKrullDim_eq {K : Type u} [Field K] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of K)) (n : ℕ)
+theorem _root_.KrullDimensionBaseChange.topologicalKrullDim_eq {K : Type u} [Field K] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of K)) (n : ℕ)
     [SmoothOfRelativeDimension n f] [Nonempty ↥X] : topologicalKrullDim ↥X = n :=
   le_antisymm (SmoothOfRelativeDimension.topologicalKrullDim_le f n) (SmoothOfRelativeDimension.le_topologicalKrullDim f n)
 
