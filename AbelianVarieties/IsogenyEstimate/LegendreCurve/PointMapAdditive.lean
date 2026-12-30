@@ -15,10 +15,6 @@ def mapPt (X : F → K) (Y : F → F → K)
   | .zero => 0
   | .some x y h => .some (X x) (Y x y) (ns x y h)
 
-theorem mapPt_zero (X : F → K) (Y : F → F → K)
-    (ns : ∀ x y, W1.Nonsingular x y → W2.Nonsingular (X x) (Y x y)) :
-    mapPt X Y ns 0 = 0 := rfl
-
 theorem mapPt_some (X : F → K) (Y : F → F → K)
     (ns : ∀ x y, W1.Nonsingular x y → W2.Nonsingular (X x) (Y x y)) (x y : F)
     (h : W1.Nonsingular x y) : mapPt X Y ns (.some x y h) = .some (X x) (Y x y) (ns x y h) := rfl

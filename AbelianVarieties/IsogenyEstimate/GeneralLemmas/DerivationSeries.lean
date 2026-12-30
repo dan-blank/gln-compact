@@ -141,12 +141,6 @@ theorem G3i_holds : G3i := by
   push_cast
   field_simp
 
-theorem derivSeriesCommutes_holds : DerivSeriesCommutes := by
-  intro A _ _ D b
-  ext j
-  simp only [derivSeries, coeff_mk, RingHom.id_apply]
-  rw [map_rat_smul, ← Function.iterate_succ_apply, Function.iterate_succ_apply']
-
 theorem ringHomEqTaylorSeries_holds : RingHomEqTaylorSeries := by
   intro Y L _ _ _ D S hS Φ hΦ
   have hall : ∀ b, derivative (Φ b) = Φ (D b) := by

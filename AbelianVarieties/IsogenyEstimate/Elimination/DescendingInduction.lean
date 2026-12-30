@@ -180,24 +180,6 @@ theorem mvNorm_X' (i : Fin 10) : mvNorm (X i : MvPolynomial (Fin 10) ℤ) = 1 :=
   rw [X, PolynomialNormAndLatticeGenerators.mvNorm_monomial]
   rfl
 
-theorem generic_zero {F : Type} [Field F] [CharZero F] (δ : ℕ) (ξ : Fin 10 → F) :
-    Generic 0 δ ξ := by
-  intro G hG hv _
-  have hd : G.totalDegree = 0 := by
-    refine Nat.eq_zero_of_le_zero (Finset.sup_le fun s hs => ?_)
-    have hs0 : s = 0 := by
-      ext i
-      by_contra h
-      have hi : i ∈ G.vars := (mem_vars_iff_mem_support i).2 ⟨s, hs, Finsupp.mem_support_iff.mpr h⟩
-      have := hv hi
-      simp [sVars] at this
-    rw [hs0]
-    simp
-  have hG' := totalDegree_eq_zero_iff_eq_C.mp hd
-  have hc : G.coeff 0 ≠ 0 := fun h => hG (by rw [hG', h, map_zero])
-  rw [hG', aeval_C]
-  simpa using hc
-
 theorem step (h1a : E1a) (h1b : E1b) {F : Type} [Field F] [CharZero F] (x : Fin 10 → F)
     (z δ : ℕ) (hz : z + 1 ≤ 10) (hδ : 1024 ≤ δ) (ξ : Fin 10 → F)
     (lam mu m : Fin 10 → MvPolynomial (Fin 10) ℤ)
@@ -345,59 +327,8 @@ theorem step (h1a : E1a) (h1b : E1b) {F : Type} [Field F] [CharZero F] (x : Fin 
     · rw [hm'1 j hne, ((E (m j)).2.2.2.2.2.2 j (hlt j hj hne).1).2, hval, hval]
       exact hvan j (hlt j hj hne).2
 
-theorem descend (h1a : E1a) (h1b : E1b) {F : Type} [Field F] [CharZero F] (x : Fin 10 → F)
-    (K : ℕ) (hK : 1024 ≤ K) :
-    ∀ z : ℕ, z ≤ 10 → ∀ δ : ℕ, K ≤ δ → δ ≤ K ^ (50000 ^ (10 - z)) →
-      ∀ (ξ : Fin 10 → F) (lam mu m : Fin 10 → MvPolynomial (Fin 10) ℤ),
-        IsState x z δ ξ lam mu m → (∀ j : Fin 10, z ≤ j.val → mvNorm (m j) ≤ 2 ^ δ) →
-        (∀ i, mvNorm (lam i) ≤ 2 ^ δ ∧ mvNorm (mu i) ≤ 2 ^ δ) →
-        ∃ z δ : ℕ, K ≤ δ ∧ δ ≤ K ^ (50000 ^ 10) ∧
-          ∃ (ξ : Fin 10 → F) (lam mu m : Fin 10 → MvPolynomial (Fin 10) ℤ),
-            IsState x z δ ξ lam mu m ∧ Generic z δ ξ ∧
-              (∀ j : Fin 10, z ≤ j.val → mvNorm (m j) ≤ 2 ^ δ) ∧
-              ∀ i, mvNorm (lam i) ≤ 2 ^ δ ∧ mvNorm (mu i) ≤ 2 ^ δ := by
-  intro z
-  induction z with
-  | zero =>
-    intro _ δ hKδ hδ ξ lam mu m hS hm hl
-    rw [Nat.sub_zero] at hδ
-    exact ⟨0, δ, hKδ, hδ, ξ, lam, mu, m, hS, generic_zero δ ξ, hm, hl⟩
-  | succ z ih =>
-    intro hz δ hKδ hδ ξ lam mu m hS hm hl
-    by_cases hg : Generic (z + 1) δ ξ
-    · exact ⟨z + 1, δ, hKδ, hδ.trans (Nat.pow_le_pow_right (by omega)
-        (Nat.pow_le_pow_right (by norm_num) (by omega))), ξ, lam, mu, m, hS, hg, hm, hl⟩
-    · obtain ⟨ξ', lam', mu', m', hS', hm', hl'⟩ :=
-        step h1a h1b x z δ hz (hK.trans hKδ) ξ lam mu m hS hm hl hg
-      refine ih (by omega) (δ ^ 50000) (hKδ.trans (Nat.le_self_pow (by norm_num) δ)) ?_
-        ξ' lam' mu' m' hS' hm' hl'
-      have e : 10 - z = 10 - (z + 1) + 1 := by omega
-      calc δ ^ 50000 ≤ (K ^ (50000 ^ (10 - (z + 1)))) ^ 50000 := Nat.pow_le_pow_left hδ _
-        _ = K ^ (50000 ^ (10 - z)) := by
-          rw [e, pow_succ (50000 : ℕ) (10 - (z + 1)), pow_mul]
-
 end GenericState
 
 open MvPolynomial IsogenyEstimate.G
-
-theorem E2_of_E1 (h1a : E1a) (h1b : E1b) : E2 := by
-  intro F _ _ x K hK
-  have hsq : 1 ≤ 2 ^ (K ^ 2) := Nat.one_le_two_pow
-  have hK1 : 1 ≤ 2 ^ K := Nat.one_le_two_pow
-  refine GenericState.descend h1a h1b x K hK 10 le_rfl K le_rfl ?_ x (fun i => X i) (fun i => X i)
-    (fun _ => 0) ?_ ?_ ?_
-  · rw [Nat.sub_self, pow_zero, pow_one]
-  · unfold IsState LinPair Tri
-    refine ⟨le_rfl, ⟨fun i => ⟨isHomogeneous_X ℤ i, ?_⟩, fun i => ⟨isHomogeneous_X ℤ i, ?_⟩,
-      fun i => bind₁_X_right _ _, fun i => bind₁_X_right _ _⟩, fun i => aeval_X _ _,
-      fun j hj => absurd hj (by have := j.isLt; omega),
-      fun j hj => absurd hj (by have := j.isLt; omega)⟩
-    · rw [GenericState.mvNorm_X']; exact hsq
-    · rw [GenericState.mvNorm_X']; exact hsq
-  · intro j hj
-    exact absurd hj (by have := j.isLt; omega)
-  · intro i
-    rw [GenericState.mvNorm_X']
-    exact ⟨hK1, hK1⟩
 
 end IsogenyEstimate.E

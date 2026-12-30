@@ -11,59 +11,6 @@ noncomputable section
 
 variable {K : Type*} [Field K]
 
-def LeadAt (p : K[X]) (d : ℕ) (c : K) : Prop := p.natDegree ≤ d ∧ p.coeff d = c
-
-theorem top_mul {p q : K[X]} {a b : ℕ} {α β : K} (hp : LeadAt p a α) (hq : LeadAt q b β) :
-    LeadAt (p * q) (a + b) (α * β) :=
-  ⟨natDegree_mul_le_of_le hp.1 hq.1, by rw [coeff_mul_add_eq_of_natDegree_le hp.1 hq.1, hp.2, hq.2]⟩
-
-theorem top_add {p q : K[X]} {d : ℕ} {α β : K} (hp : LeadAt p d α) (hq : LeadAt q d β) :
-    LeadAt (p + q) d (α + β) :=
-  ⟨(natDegree_add_le p q).trans (max_le hp.1 hq.1), by rw [coeff_add, hp.2, hq.2]⟩
-
-theorem top_sub {p q : K[X]} {d : ℕ} {α β : K} (hp : LeadAt p d α) (hq : LeadAt q d β) :
-    LeadAt (p - q) d (α - β) :=
-  ⟨(natDegree_sub_le p q).trans (max_le hp.1 hq.1), by rw [coeff_sub, hp.2, hq.2]⟩
-
-theorem top_low {p : K[X]} {d : ℕ} (h : p.natDegree < d) : LeadAt p d 0 :=
-  ⟨h.le, coeff_eq_zero_of_natDegree_lt h⟩
-
-theorem top_raise {p : K[X]} {d : ℕ} {α : K} (h : LeadAt p d α) : LeadAt p (d + 1) 0 :=
-  top_low (Nat.lt_succ_of_le h.1)
-
-theorem top_congr {p : K[X]} {d d' : ℕ} {α α' : K} (h : LeadAt p d α) (hd : d = d') (ha : α = α') :
-    LeadAt p d' α' := hd ▸ ha ▸ h
-
-theorem top_C (a : K) : LeadAt (C a) 0 a := ⟨(natDegree_C a).le, coeff_C_zero⟩
-
-theorem top_X : LeadAt (X : K[X]) 1 1 := ⟨natDegree_X_le, coeff_X_one⟩
-
-theorem top_monic {p : K[X]} (h : p.Monic) : LeadAt p p.natDegree 1 := ⟨le_rfl, h⟩
-
-theorem top_zero {d : ℕ} {α : K} (h : LeadAt (0 : K[X]) d α) : α = 0 := by
-  rw [← h.2, coeff_zero]
-
-theorem top_deriv_mul {p q : K[X]} {a b D : ℕ} {α β : K} (hp : LeadAt p a α) (hq : LeadAt q b β)
-    (hD : D + 1 = a + b) : LeadAt (derivative p * q) D ((a : K) * α * β) := by
-  rcases Nat.eq_zero_or_pos a with rfl | ha
-  · have : derivative p = 0 := derivative_of_natDegree_zero (Nat.le_zero.1 hp.1)
-    rw [this, zero_mul]; simp only [Nat.cast_zero, zero_mul]
-    exact ⟨by simp, by simp⟩
-  · have hd : LeadAt (derivative p) (a - 1) ((a : K) * α) := by
-      refine ⟨(natDegree_derivative_le p).trans (Nat.sub_le_sub_right hp.1 1), ?_⟩
-      rw [coeff_derivative, Nat.sub_add_cancel ha, hp.2]
-      rw [show ((a - 1 : ℕ) : K) + 1 = a by rw [Nat.cast_sub ha]; simp]
-      ring
-    exact top_congr (top_mul hd hq) (by omega) (by ring)
-
-theorem top_wd {p q : K[X]} {a b D : ℕ} {α β : K} (hp : LeadAt p a α) (hq : LeadAt q b β)
-    (hD : D + 1 = a + b) :
-    LeadAt (derivative p * q - p * derivative q) D (((a : K) - b) * α * β) := by
-  have h1 := top_deriv_mul hp hq hD
-  have h2 := top_deriv_mul hq hp (D := D) (by omega)
-  rw [show p * derivative q = derivative q * p by ring]
-  exact top_congr (top_sub h1 h2) rfl (by ring)
-
 theorem ratFuncDeriv_div (p q : K[X]) (hq : q ≠ 0) :
     ratFuncDeriv (algebraMap K[X] (RatFunc K) p / algebraMap K[X] (RatFunc K) q) =
       algebraMap K[X] (RatFunc K) (derivative p * q - p * derivative q) /
@@ -84,24 +31,6 @@ theorem ratFuncDeriv_div (p q : K[X]) (hq : q ≠ 0) :
     ← map_mul]
   congr 1
   linear_combination (z.denom * q) * key' - (derivative z.denom * q + derivative q * z.denom) * key
-
-theorem ratFuncDeriv_sub (z w : RatFunc K) : ratFuncDeriv (z - w) = ratFuncDeriv z - ratFuncDeriv w := by
-  obtain ⟨u, v, hv, rfl⟩ : ∃ u v : K[X], v ≠ 0 ∧
-      z = algebraMap K[X] (RatFunc K) u / algebraMap K[X] (RatFunc K) v :=
-    ⟨_, _, RatFunc.denom_ne_zero z, (RatFunc.num_div_denom z).symm⟩
-  obtain ⟨u', v', hv2, rfl⟩ : ∃ u v : K[X], v ≠ 0 ∧
-      w = algebraMap K[X] (RatFunc K) u / algebraMap K[X] (RatFunc K) v :=
-    ⟨_, _, RatFunc.denom_ne_zero w, (RatFunc.num_div_denom w).symm⟩
-  have h1 := RatFunc.algebraMap_ne_zero hv
-  have h2 := RatFunc.algebraMap_ne_zero hv2
-  have e : algebraMap K[X] (RatFunc K) u / algebraMap K[X] (RatFunc K) v -
-      algebraMap K[X] (RatFunc K) u' / algebraMap K[X] (RatFunc K) v' =
-      algebraMap K[X] (RatFunc K) (u * v' - v * u') / algebraMap K[X] (RatFunc K) (v * v') := by
-    rw [div_sub_div _ _ h1 h2]; simp only [map_mul, map_sub]
-  rw [e, ratFuncDeriv_div _ _ (mul_ne_zero hv hv2), ratFuncDeriv_div _ _ hv, ratFuncDeriv_div _ _ hv2]
-  simp only [derivative_mul, map_sub, map_mul, map_add]
-  field_simp
-  ring
 
 theorem sum_proper {ι : Type*} (s : Finset ι) (h : ι → RatFunc K)
     (hh : ∀ i ∈ s, ∃ u v : K[X], v.Monic ∧ u.degree < v.degree ∧
@@ -124,36 +53,6 @@ theorem sum_proper {ι : Type*} (s : Finset ι) (h : ι → RatFunc K)
         (RatFunc.algebraMap_ne_zero hB.ne_zero)]
       simp only [map_mul, map_add]
       ring
-
-theorem monic_eq_of_wd {P Q : K[X]} [CharZero K] (hP : P.Monic) (hQ : Q.Monic)
-    (h : derivative P * Q = P * derivative Q) : P = Q := by
-  have hdeg : P.natDegree = Q.natDegree := by
-    rcases Nat.eq_zero_or_pos (P.natDegree + Q.natDegree) with h0 | h0
-    · omega
-    · have t := top_wd (top_monic hP) (top_monic hQ) (D := P.natDegree + Q.natDegree - 1) (by omega)
-      rw [h, sub_self] at t
-      have := top_zero t
-      simp only [mul_one, sub_eq_zero, Nat.cast_inj] at this
-      exact this
-  by_contra hne
-  have hW : P - Q ≠ 0 := sub_ne_zero.2 hne
-  have hlt : (P - Q).degree < P.degree :=
-    degree_sub_lt_left (by rw [degree_eq_natDegree hP.ne_zero, degree_eq_natDegree hQ.ne_zero, hdeg])
-      hP.ne_zero (by rw [hP.leadingCoeff, hQ.leadingCoeff])
-  have hj : (P - Q).natDegree < Q.natDegree := by
-    rw [← hdeg]; exact natDegree_lt_natDegree hW hlt
-  have tW : LeadAt (P - Q) (P - Q).natDegree (P - Q).leadingCoeff := ⟨le_rfl, rfl⟩
-  have t := top_wd tW (top_monic hQ) (D := (P - Q).natDegree + Q.natDegree - 1)
-    (by omega)
-  have e : derivative (P - Q) * Q - (P - Q) * derivative Q = 0 := by
-    rw [derivative_sub]; linear_combination h
-  rw [e] at t
-  have := top_zero t
-  rw [mul_one, mul_eq_zero, sub_eq_zero, Nat.cast_inj] at this
-  rcases this with h1 | h1
-  · omega
-  · exact hW (leadingCoeff_eq_zero.1 h1)
-
 
 section Curve
 
@@ -191,22 +90,6 @@ theorem veluX_eq_div_monic (l : Om) (C : AddSubgroup (Leg l).toAffine.Point) [Fi
   refine ⟨U, B, hB, hUB, ?_⟩
   rw [VeluX₂, finsum_mem_eq_finite_toFinset_sum _ (cstar_finite l C), hs, map_add, map_mul,
     RatFunc.algebraMap_X, add_div, mul_div_cancel_right₀ _ (RatFunc.algebraMap_ne_zero hB.ne_zero)]
-
-theorem dn_monic (l : Om) (C : AddSubgroup (Leg l).toAffine.Point) [Finite C] : (KernelXPolynomial l C).Monic := by
-  rw [KernelXPolynomial, finprod_mem_eq_finite_toFinset_prod _ (cstar_finite l C)]
-  exact monic_prod_of_monic _ _ (fun T _ => monic_X_sub_C _)
-
-theorem dn_eval (l : Om) (C : AddSubgroup (Leg l).toAffine.Point) [Finite C] (t : Om) :
-    (KernelXPolynomial l C).eval t = 0 ↔ ∃ T ∈ Cstar l C, t = xc T := by
-  rw [KernelXPolynomial, finprod_mem_eq_finite_toFinset_prod _ (cstar_finite l C), eval_prod,
-    Finset.prod_eq_zero_iff]
-  simp [sub_eq_zero]
-
-theorem f_top (l : Om) : LeadAt (f l) 3 1 := by
-  have h1 : LeadAt (X - 1 : Om[X]) 1 1 :=
-    top_congr (top_sub top_X (top_low (p := (1 : Om[X])) (by simp))) rfl (by ring)
-  have h2 : LeadAt (X - C l) 1 1 := top_congr (top_sub top_X (top_low (by simp))) rfl (by ring)
-  exact top_congr (top_mul (top_mul top_X h1) h2) rfl (by ring)
 
 theorem f_squarefree {l : Om} (hl0 : l ≠ 0) (hl1 : l ≠ 1) : Squarefree (f l) := by
   have e : f l = (X - C 0) * (X - C 1) * (X - C l) := by simp [f]
@@ -349,175 +232,6 @@ theorem v5_of (hV2a : V2a) : V5 := by
     ← RatFunc.algebraMap_eq_C] at h2 ⊢
   field_simp at h2
   linear_combination h2
-
-theorem top_sq {p : K[X]} {a : ℕ} {α : K} (h : LeadAt p a α) : LeadAt (p ^ 2) (a + a) (α * α) := by
-  rw [sq]; exact top_mul h h
-
-theorem wd_identity (f N B N' B' : K[X]) (a c1 c0 : K)
-    (E1 : f * (derivative N * B - N * derivative B) ^ 2 =
-      (N ^ 3 + C a * N ^ 2 * B + C c1 * N * B ^ 2 + C c0 * B ^ 3) * B)
-    (E2 : f * (derivative N' * B' - N' * derivative B') ^ 2 =
-      (N' ^ 3 + C a * N' ^ 2 * B' + C c1 * N' * B' ^ 2 + C c0 * B' ^ 3) * B') :
-    f * (derivative (N * B' - N' * B) * (B * B') - (N * B' - N' * B) * derivative (B * B')) *
-        ((derivative N * B - N * derivative B) * B' ^ 2 +
-          (derivative N' * B' - N' * derivative B') * B ^ 2) =
-      (N * B' - N' * B) * (N ^ 2 * B' ^ 2 + N * N' * (B * B') + N' ^ 2 * B ^ 2 +
-        C a * (N * B' + N' * B) * (B * B') + C c1 * (B * B') ^ 2) * (B * B') := by
-  simp only [derivative_mul, derivative_sub]
-  linear_combination B' ^ 4 * E1 - B ^ 4 * E2
-
-section V4
-
-variable {Om : Type} [Field Om] [CharZero Om] [DecidableEq Om]
-
-theorem v2_poly (hV2a : V2a) (l : Om) (hl0 : l ≠ 0) (hl1 : l ≠ 1)
-    (C : AddSubgroup (Leg l).toAffine.Point) [Finite C] {U B : Om[X]} (hB : B.Monic)
-    (hX : VeluX₂ l C = algebraMap Om[X] (RatFunc Om) (X * B + U) / algebraMap Om[X] (RatFunc Om) B) :
-    f l * (derivative (X * B + U) * B - (X * B + U) * derivative B) ^ 2 =
-      ((X * B + U) ^ 3 + Polynomial.C (a2 l) * (X * B + U) ^ 2 * B +
-        Polynomial.C (l - 5 * t1 l C) * (X * B + U) * B ^ 2 +
-        Polynomial.C (-4 * a2 l * t1 l C - 7 * t2 l C) * B ^ 3) * B := by
-  have h := hV2a Om l hl0 hl1 C
-  rw [hX, ratFuncDeriv_div _ _ hB.ne_zero, g] at h
-  have hB' := RatFunc.algebraMap_ne_zero hB.ne_zero
-  apply RatFunc.algebraMap_injective Om
-  simp only [map_add, map_mul, map_pow, map_sub, aeval_X, aeval_C] at h
-  simp only [map_mul, map_pow, map_add, map_sub, RatFunc.algebraMap_C,
-    ← RatFunc.algebraMap_eq_C] at h ⊢
-  field_simp at h
-  linear_combination h
-
-theorem le_of_dn {l : Om} (C C' : AddSubgroup (Leg l).toAffine.Point) [Finite C] [Finite C']
-    (h : KernelXPolynomial l C = KernelXPolynomial l C') : C ≤ C' := by
-  intro T hT
-  by_cases h0 : T = 0
-  · rw [h0]; exact C'.zero_mem
-  obtain ⟨T', ⟨hT'm, hT'0⟩, hx⟩ := (dn_eval l C' (xc T)).1
-    (by rw [← h]; exact (dn_eval l C (xc T)).2 ⟨T, ⟨hT, h0⟩, rfl⟩)
-  cases T with
-  | zero => exact absurd rfl h0
-  | some x y hxy =>
-    cases T' with
-    | zero => exact absurd (Set.mem_singleton_iff.2 rfl) hT'0
-    | some x' y' hxy' =>
-      simp only [xc] at hx
-      subst hx
-      rcases WeierstrassCurve.Affine.Y_eq_of_X_eq hxy.1 hxy'.1 rfl with hy | hy
-      · subst hy; exact hT'm
-      · subst hy
-        have := C'.neg_mem hT'm
-        rwa [WeierstrassCurve.Affine.Point.neg_some] at this
-
-theorem v4_of (hV1a : V1a) (hV2a : V2a) (hV3a : V3a) : V4 := by
-  intro Om _ _ _ l hl0 hl1 C C' _ _ hn hv
-  have hP : P l C = P l C' := by simpa [vel] using congrFun hv 2
-  have hQ : Q l C = Q l C' := by simpa [vel] using congrFun hv 3
-  have hR : R l C = R l C' := by simpa [vel] using congrFun hv 4
-  have hn0 := ord_ne_zero l C
-  have hn0' := ord_ne_zero l C'
-  have ht1 : t1 l C = t1 l C' := by
-    unfold Q at hQ; rw [hn] at hQ
-    have := (div_left_inj' (mul_ne_zero (by norm_num) (pow_ne_zero _ hn0'))).1 hQ
-    linear_combination this / 15
-  have ht2 : t2 l C = t2 l C' := by
-    unfold R at hR; rw [hn, ht1] at hR
-    have := (div_left_inj' (mul_ne_zero (by norm_num) (pow_ne_zero _ hn0'))).1 hR
-    linear_combination -this / 7
-  have hp : p l C = p l C' := by unfold P at hP; linear_combination hP
-  obtain ⟨U, B, hB, hUB, hX⟩ := veluX_eq_div_monic l C
-  obtain ⟨U', B', hB', hUB', hX'⟩ := veluX_eq_div_monic l C'
-  have E1 := v2_poly hV2a l hl0 hl1 C hB hX
-  have E2 := v2_poly hV2a l hl0 hl1 C' hB' hX'
-  rw [← ht1, ← ht2] at E2
-  have hid := wd_identity _ _ _ _ _ _ _ _ E1 E2
-  have hXX : VeluX₂ l C = VeluX₂ l C' := by
-    by_contra hne
-    set W := (X * B + U) * B' - (X * B' + U') * B with hWdef
-    have hW0 : W ≠ 0 := by
-      intro h0; apply hne
-      rw [hX, hX', div_eq_div_iff (RatFunc.algebraMap_ne_zero hB.ne_zero)
-        (RatFunc.algebraMap_ne_zero hB'.ne_zero), ← map_mul, ← map_mul]
-      congr 1; linear_combination h0
-    have hBB : (B * B').natDegree = B.natDegree + B'.natDegree := hB.natDegree_mul hB'
-    have hj : W.natDegree < B.natDegree + B'.natDegree := by
-      rw [← hBB]
-      refine natDegree_lt_natDegree hW0 ?_
-      have hW : W = U * B' - U' * B := by rw [hWdef]; ring
-      rw [hW]
-      have hB0 : B.degree ≠ ⊥ := degree_ne_bot.2 hB.ne_zero
-      have hB0' : B'.degree ≠ ⊥ := degree_ne_bot.2 hB'.ne_zero
-      refine (degree_sub_le _ _).trans_lt (max_lt ?_ ?_)
-      · rw [degree_mul, degree_mul]; exact WithBot.add_lt_add_right hB0' hUB
-      · rw [degree_mul, degree_mul, add_comm B.degree]; exact WithBot.add_lt_add_right hB0 hUB'
-    have hN : LeadAt (X * B + U) (B.natDegree + 1) 1 := by
-      have := natDegree_le_natDegree hUB.le
-      exact top_congr (top_add (top_mul top_X (top_monic hB)) (top_low (by omega))) (by omega)
-        (by ring)
-    have hN' : LeadAt (X * B' + U') (B'.natDegree + 1) 1 := by
-      have := natDegree_le_natDegree hUB'.le
-      exact top_congr (top_add (top_mul top_X (top_monic hB')) (top_low (by omega))) (by omega)
-        (by ring)
-    have hAd := top_wd hN (top_monic hB) (D := B.natDegree + B.natDegree) (by omega)
-    have hAd' := top_wd hN' (top_monic hB') (D := B'.natDegree + B'.natDegree) (by omega)
-    have hS := top_add (top_mul hAd (top_sq (top_monic hB')))
-      (top_congr (top_mul hAd' (top_sq (top_monic hB))) (add_comm _ _) rfl)
-    have hPP := top_mul (top_monic hB) (top_monic hB')
-    have hWt : LeadAt W W.natDegree W.leadingCoeff := ⟨le_rfl, rfl⟩
-    have hWd := top_wd hWt hPP (D := W.natDegree + (B.natDegree + B'.natDegree) - 1) (by omega)
-    have hL := top_mul (top_mul (f_top l) hWd) hS
-    have hS1 := top_mul (top_sq hN) (top_sq (top_monic hB'))
-    have hS2 := top_mul (top_mul hN hN') hPP
-    have hS3 := top_mul (top_sq hN') (top_sq (top_monic hB))
-    have hS4 := top_raise (top_mul (top_mul (top_C (a2 l))
-      (top_add (top_mul hN (top_monic hB')) (top_congr (top_mul hN' (top_monic hB)) (by omega) rfl)))
-      hPP)
-    have hS5 := top_raise (top_raise (top_mul (top_C (l - 5 * t1 l C)) (top_sq hPP)))
-    have hSig := top_add (top_add (top_add (top_add hS1 (top_congr hS2 (by omega) rfl))
-      (top_congr hS3 (by omega) rfl)) (top_congr hS4 (by omega) rfl)) (top_congr hS5 (by omega) rfl)
-    have hRt := top_mul (top_mul hWt hSig) hPP
-    rw [← hid] at hRt
-    have hc := hRt.2.symm.trans (top_congr hL (by omega) rfl).2
-    have hlc : W.leadingCoeff ≠ 0 := leadingCoeff_ne_zero.2 hW0
-    have hcast : ((2 * W.natDegree : ℕ) : Om) = ((2 * (B.natDegree + B'.natDegree) + 3 : ℕ) : Om) := by
-      push_cast at hc ⊢
-      apply mul_left_cancel₀ hlc
-      linear_combination -hc
-    have := Nat.cast_injective hcast
-    omega
-  have hM : M l (Lam l C - Lam l C') = 0 := by
-    have h1 := hV1a Om l C
-    have h2 := hV1a Om l C'
-    have hXh : VeluXNormalised l C = VeluXNormalised l C' := by unfold VeluXNormalised; rw [hXX, hn]
-    rw [hXh, h2, hp] at h1
-    unfold M at h1 ⊢
-    rw [ratFuncDeriv_sub]
-    linear_combination h1
-  have hL := (hV3a Om l hl0 hl1 (Lam l C - Lam l C') 0 0 (by simp [hM])).1
-  rw [sub_eq_zero] at hL
-  have hnR : ((ord l C' : ℕ) : RatFunc Om) ≠ 0 := by
-    rw [← map_natCast (algebraMap Om (RatFunc Om))]
-    exact (_root_.map_ne_zero _).2 hn0'
-  have hD0 := RatFunc.algebraMap_ne_zero (dn_monic l C).ne_zero
-  have hD0' := RatFunc.algebraMap_ne_zero (dn_monic l C').ne_zero
-  unfold Lam at hL
-  rw [hn, div_eq_div_iff (mul_ne_zero hnR hD0) (mul_ne_zero hnR hD0')] at hL
-  have hwd : derivative (KernelXPolynomial l C) * KernelXPolynomial l C' = KernelXPolynomial l C * derivative (KernelXPolynomial l C') := by
-    apply RatFunc.algebraMap_injective Om
-    rw [map_mul, map_mul]
-    apply mul_left_cancel₀ hnR
-    linear_combination hL
-  have hDD := monic_eq_of_wd (dn_monic l C) (dn_monic l C') hwd
-  exact le_antisymm (le_of_dn C C' hDD) (le_of_dn C' C hDD.symm)
-
-end V4
-
-theorem v5good_of (hV2a : V2a) : V5good := by
-  intro Om _ _ _ l hl0 hl1 C _
-  refine ⟨?_, v5_of hV2a Om l hl0 hl1 C⟩
-  have h1 : l - 1 ≠ 0 := sub_ne_zero.2 hl1
-  simp [r0, VariableL, VariableA, vel, a]
-  field_simp
-  ring
 
 end
 

@@ -1,5 +1,4 @@
 import Mathlib
-import AbelianVarieties.IsogenyEstimate.GeneralLemmas.AssemblyStatements
 import ZilberPink.ModularCurves.GaloisOrbits.LemmaStatements
 
 set_option autoImplicit false
@@ -36,12 +35,6 @@ end ZilberPinkModularCurves.G.LiouvilleLogHeight
 namespace ZilberPinkModularCurves.G
 
 open ZilberPinkModularCurves.G.LiouvilleLogHeight
-
-theorem liouvilleHeightBound_holds : ZilberPinkModularCurves.G.PolynomialNormAndLatticeGenerators.LiouvilleHeightBound := by
-  intro F hF x
-  have : NumberField F := {}
-  rw [← IsogenyEstimate.G.logHeightEqDegreeMulAbsHeight_holds F x]
-  exact log_norm_le_logHeight F.val.toRingHom x
 
 theorem LogQuarterP_holds : ZilberPinkModularCurves.G.PolynomialNormAndLatticeGenerators.LogQuarterP := by
   intro x hx

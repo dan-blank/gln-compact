@@ -218,24 +218,6 @@ theorem htBridge_hb2 : ∀ (E F : Type) [Field E] [Field F] [CharZero E] [CharZe
     unfold hgt absLogHeight₁ absMulHeight₁
     rw [dite_eq_right hx, dite_eq_right hφx]
 
-theorem htBridge_hb3 : ∀ (E F : Type) [Field E] [Field F] [NumberField E] [NumberField F]
-    (φ : E →+* F) (ι : Type) [Fintype ι] (v : ι → E), v ≠ 0 →
-      Height.logHeight (fun i => φ (v i)) / (Module.finrank ℚ F : ℝ) =
-        Height.logHeight v / (Module.finrank ℚ E : ℝ) := by
-  intro E F _ _ _ _ φ ι _ v _
-  let _ : Algebra E F := φ.toAlgebra
-  have : IsScalarTower ℚ E F := IsScalarTower.of_algebraMap_eq' (Subsingleton.elim _ _)
-  have h := HeightsAndIsogenyEstimateStep.mulHeight_algebraMap (L := F) v
-  have hdeg := Module.finrank_mul_finrank ℚ E F
-  have hm0 : (Module.finrank E F : ℝ) ≠ 0 := by
-    have := Module.finrank_pos (R := E) (M := F); positivity
-  have hk0 : (Module.finrank ℚ E : ℝ) ≠ 0 := by
-    have := Module.finrank_pos (R := ℚ) (M := E); positivity
-  show Real.log (mulHeight (fun i => algebraMap E F (v i))) / _ = Real.log (mulHeight v) / _
-  rw [h, Real.log_pow, ← hdeg]
-  push_cast
-  field_simp
-
 end
 
 end IsogenyEstimate.G

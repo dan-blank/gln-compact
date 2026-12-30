@@ -52,19 +52,6 @@ def U2 : Prop :=
     (∀ z : ℂ, weierstrassParametrisation L c (LatticeCubicCurve L c) z = 0 ↔ z ∈ L.lattice) ∧
     Function.Surjective (weierstrassParametrisation L c (LatticeCubicCurve L c))
 
-def U2a : Prop :=
-  ∀ (L : PeriodPair) (a b : ℂ), a ∉ L.lattice → b ∉ L.lattice →
-    PeriodPair.weierstrassP L a = PeriodPair.weierstrassP L b →
-    PeriodPair.derivWeierstrassP L a = PeriodPair.derivWeierstrassP L b → a - b ∈ L.lattice
-
-def U2b : Prop :=
-  ∀ (L : PeriodPair) (c w z : ℂ), w ∉ L.lattice →
-    weierstrassParametrisation L c (LatticeCubicCurve L c) z + weierstrassParametrisation L c (LatticeCubicCurve L c) (w - z) = weierstrassParametrisation L c (LatticeCubicCurve L c) w
-
-def U2c : Prop :=
-  ∀ (L : PeriodPair) (c a b : ℂ),
-    weierstrassParametrisation L c (LatticeCubicCurve L c) (a + b) = weierstrassParametrisation L c (LatticeCubicCurve L c) a + weierstrassParametrisation L c (LatticeCubicCurve L c) b
-
 def U2d : Prop :=
   ∀ (L : PeriodPair) (x0 : ℂ), ∃ z : ℂ, z ∉ L.lattice ∧ PeriodPair.weierstrassP L z = x0
 
@@ -98,31 +85,10 @@ def U3e : Prop :=
     (∃ w ∈ L'.lattice, ∀ k : ℕ, 0 < k → (k : ℂ) * w ∈ L.lattice → M.det.natAbs ≤ k) →
       ∀ k : ℕ, (∀ i j, (k : ℤ) ∣ M i j) → k = 1
 
-def U3 : Prop := U3a ∧ U3b ∧ U3c ∧ U3d ∧ U3e
-
-def U4a : Prop :=
-  ∀ (L : PeriodPair) (β : ℂ), (∀ z ∈ L.lattice, β * z ∈ L.lattice) → IsIntegral ℤ β
-
-def EndomorphismOfLatticeMultiplier : Prop :=
-  ∀ (l : ℂ) (L : PeriodPair), shiftedWeierstrassCubic L (a2 l) = f l → ∀ β : ℂ, β ≠ 0 →
-    (∀ z ∈ L.lattice, β * z ∈ L.lattice) →
-    ∃ φ : (Leg l).toAffine.Point →+ (Leg l).toAffine.Point,
-      (∀ z : ℂ, φ (weierstrassParametrisation L (a2 l) (Leg l) z) = weierstrassParametrisation L (a2 l) (Leg l) (β * z)) ∧
-      ∃ a b : ℂ[X], b ≠ 0 ∧
-        ∀ (x y : ℂ) (h : (Leg l).toAffine.Nonsingular x y), b.eval x ≠ 0 →
-          ∃ (y' : ℂ) (h' : (Leg l).toAffine.Nonsingular (a.eval x / b.eval x) y'),
-            φ (.some x y h) = .some (a.eval x / b.eval x) y' h'
-
 def U4c : Prop :=
   ∀ (l : ℂ), IsAlgebraic ℚ l → ∀ (x y : ℂ) (h : (Leg l).toAffine.Nonsingular x y),
     addOrderOf (Point.some x y h : (Leg l).toAffine.Point) ≠ 0 →
       IsAlgebraic ℚ x ∧ IsAlgebraic ℚ y
-
-def U4 : Prop :=
-  ∀ (K : Type) [Field K] [NumberField K] (W : WeierstrassCurve K) [W.IsElliptic]
-    (l : AlgebraicClosure K), IsLeg W l →
-    ∀ (ι : AlgebraicClosure K →+* ℂ) (L : PeriodPair), shiftedWeierstrassCubic L (a2 (ι l)) = f (ι l) →
-    ∀ β : ℂ, (∀ z ∈ L.lattice, β * z ∈ L.lattice) → (∀ n : ℤ, β ≠ n) → WeierstrassHasComplexMultiplication W
 
 theorem latticeCubicCurve_eq_leg (L : PeriodPair) (l : ℂ) (h : shiftedWeierstrassCubic L (a2 l) = f l) :
     LatticeCubicCurve L (a2 l) = Leg l := by

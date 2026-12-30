@@ -4,7 +4,9 @@ import ZilberPink.Modular.Reduction.FieldEmbeddings
 import ZilberPink.ModularCurves.JInvariant.Surjectivity
 import ZilberPink.ModularCurves.JInvariant.Lemmas
 import ZilberPink.ModularCurves.GeneralField.LargeOrbitsTransfer
-import ZilberPink.ModularCurves.GaloisOrbits.LargeOrbits
+import ZilberPink.ModularCurves.GaloisOrbits.LargeOrbitsConditional
+import ZilberPink.ModularCurves.GaloisOrbits.LevelBound
+import ZilberPink.ModularCurves.GaloisOrbits.HeightBound
 
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3
@@ -939,8 +941,6 @@ theorem K2'_holds : ZilberPinkModular.Z.K2' := by
     refine ⟨?_, g, z, harc, hz⟩
     rw [hσ m]
     exact shape_map (σ m).toRingHom hsh.2
-
-theorem K2_holds : ZilberPinkModular.Z.K2 := ZilberPinkModular.Z.k2_of_k2'_holds ZilberPinkModularCurves.G.largeGaloisOrbits_holds K2'_holds
 
 end
 

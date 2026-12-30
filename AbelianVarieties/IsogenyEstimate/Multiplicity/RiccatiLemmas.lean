@@ -66,8 +66,6 @@ theorem coeff_coefficientwiseDerivative (G : (kap[X])[X]) (i : ℕ) : (Coefficie
 
 theorem ev_C (l r : K) (c : kap[X]) : ev l r (C c) = aeval l c := by simp [ev]
 
-theorem ev_X (l r : K) : ev l r (X : (kap[X])[X]) = r := by simp [ev]
-
 theorem ev_add (l r : K) (G H : (kap[X])[X]) : ev l r (G + H) = ev l r G + ev l r H := by
   simp [ev]
 

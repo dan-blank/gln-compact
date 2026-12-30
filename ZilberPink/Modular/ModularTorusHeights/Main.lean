@@ -3,7 +3,12 @@ import AbelianVarieties.IsogenyEstimate.Statement
 import ZilberPink.ModularCurves.Statement
 import ZilberPink.ModularCurves.Defs
 import ZilberPink.ModularCurves.Counting.Curve
-import ZilberPink.ModularCurves.Main
+import ZilberPink.ModularCurves.GeneralField.ZilberPinkOfCount
+import ZilberPink.ModularCurves.Counting.Main
+import ZilberPink.ModularCurves.GeneralField.LargeOrbitsTransfer
+import ZilberPink.ModularCurves.GaloisOrbits.LargeOrbitsConditional
+import ZilberPink.ModularCurves.GaloisOrbits.LevelBound
+import ZilberPink.ModularCurves.GaloisOrbits.HeightBound
 import ZilberPink.Modular.Statement
 import ZilberPink.Modular.StatementModularTorus
 import ZilberPink.Modular.ModularTorusHeights.Statement
@@ -518,10 +523,6 @@ theorem contractionPrimeKrullDimOne_holds : ZilberPinkModular.MixedModularTorusH
   exact eq_one_of h1 h0
 
 theorem contractionDimOneImplication_holds : ZilberPinkModular.MixedModularTorusHeights.ContractionDimOneImplication := fun _ => contractionPrimeKrullDimOne_holds
-
-theorem modular_torus_main_holds : ZilberPinkModular.MM :=
-  conditionalMM_holds ZilberPinkModularCurves.Top.zilberPinkModularCurves_holds contractionPrimeKrullDimOne_holds contractionNotSpecial_holds ZilberPinkModular.MixedModularTorusHeights.projectionMemZeroLocusContraction_holds
-    projectionHasFiniteFibres_holds constantCoordsGiveEmptySet_holds
 
 end
 

@@ -102,14 +102,6 @@ end PolynomialNormAndLatticeGenerators
 
 open MvPolynomial PolynomialNormAndLatticeGenerators
 
-theorem normTotalDegreeSumLe_holds : NormTotalDegreeSumLe := by
-  intro σ ι s f
-  exact ⟨mvNorm_sum_le s f, totalDegree_finsetSum s f⟩
-
-theorem normTotalDegreeMulLe_holds : NormTotalDegreeMulLe := by
-  intro σ f g
-  exact ⟨mvNorm_mul_le f g, totalDegree_mul f g⟩
-
 theorem G4pderiv_holds : G4pderiv := by
   intro σ i f
   have e : pderiv i f = ∑ m ∈ f.support,

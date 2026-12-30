@@ -26,9 +26,6 @@ theorem scaledIterate_sum {ι : Type} (D : Derivation ℂ B B) (k : ℕ) (s : Fi
     scaledIterate D k (∑ i ∈ s, f i) = ∑ i ∈ s, scaledIterate D k (f i) := by
   simp [scaledIterate, map_sum, smul_sum]
 
-theorem scaledIterate_smul (D : Derivation ℂ B B) (k : ℕ) (c : ℂ) (b : B) : scaledIterate D k (c • b) = c • scaledIterate D k b := by
-  simp [scaledIterate, map_smul, smul_comm c]
-
 theorem inv_choose (i j : ℕ) :
     (((i + j).factorial : ℂ)⁻¹) * ((i + j).choose i : ℂ) =
       ((i.factorial : ℂ)⁻¹) * ((j.factorial : ℂ)⁻¹) := by
@@ -75,22 +72,6 @@ theorem scaledDerivationWord_add {n : ℕ} (δ : Fin n → Derivation ℂ B B) (
   induction n with
   | zero => simp [scaledDerivationWord, derivationWord_zero', smul_add]
   | succ n ih => rw [scaledDerivationWord_succ, scaledDerivationWord_succ, scaledDerivationWord_succ, ih, scaledIterate_add]
-
-theorem scaledDerivationWord_smul {n : ℕ} (δ : Fin n → Derivation ℂ B B) (μ : Fin n →₀ ℕ) (c : ℂ) (b : B) :
-    scaledDerivationWord δ μ (c • b) = c • scaledDerivationWord δ μ b := by
-  induction n with
-  | zero => simp [scaledDerivationWord, derivationWord_zero']
-  | succ n ih => rw [scaledDerivationWord_succ, scaledDerivationWord_succ, ih, scaledIterate_smul]
-
-theorem scaledDerivationWord_sum {ι : Type} {n : ℕ} (δ : Fin n → Derivation ℂ B B) (μ : Fin n →₀ ℕ)
-    (s : Finset ι) (f : ι → B) : scaledDerivationWord δ μ (∑ i ∈ s, f i) = ∑ i ∈ s, scaledDerivationWord δ μ (f i) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty =>
-    have h := scaledDerivationWord_add δ μ 0 0
-    simp only [add_zero] at h
-    simpa using h
-  | insert x s hx ih => rw [sum_insert hx, sum_insert hx, scaledDerivationWord_add, ih]
 
 theorem scaledIterate_apply_zero (D : Derivation ℂ B B) (k : ℕ) : scaledIterate D k (0 : B) = 0 := by
   simp [scaledIterate]
@@ -210,11 +191,3 @@ def expHom {n : ℕ} (δ : Fin n → Derivation ℂ B B) (α : B →+* ℂ) : B 
 end
 
 end IsogenyEstimate.TranscendenceArgument.CommutingDerivationTaylor
-
-namespace IsogenyEstimate.TranscendenceArgument.Z
-
-theorem Z2_holds : Z2 := by
-  intro B _ _ n δ _ α
-  exact ⟨CommutingDerivationTaylor.expHom δ α, fun _ => rfl⟩
-
-end IsogenyEstimate.TranscendenceArgument.Z

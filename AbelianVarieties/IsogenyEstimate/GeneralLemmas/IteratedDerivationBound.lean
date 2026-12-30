@@ -1,4 +1,4 @@
-import AbelianVarieties.IsogenyEstimate.GeneralLemmas.IteratedDerivationStatement
+import AbelianVarieties.IsogenyEstimate.Defs
 import AbelianVarieties.IsogenyEstimate.GeneralLemmas.PolynomialNorms
 
 set_option autoImplicit false
@@ -93,86 +93,8 @@ theorem totalDegree_derivation_le_add_two (f : P5) : (IsogenyEstimate.D ℤ f).t
           (totalDegree_one_le_zero.trans (Nat.zero_le 1)))) (hp 2)).trans (by omega)
     omega
 
-theorem n_X (i : Fin 5) : mvNorm (X i : P5) = 1 := by
-  rw [X, PolynomialNormAndLatticeGenerators.mvNorm_monomial]
-  rfl
-
-theorem n_neg (f : P5) : mvNorm (-f) = mvNorm f := by
-  unfold mvNorm
-  rw [support_neg]
-  refine Finset.sum_congr rfl fun m _ => ?_
-  rw [coeff_neg, Int.natAbs_neg]
-
-theorem n_sub_le (f g : P5) : mvNorm (f - g) ≤ mvNorm f + mvNorm g := by
-  rw [sub_eq_add_neg, ← n_neg g]
-  exact PolynomialNormAndLatticeGenerators.mvNorm_add_le _ _
-
-theorem n_ofNat (n : ℕ) [n.AtLeastTwo] : mvNorm (OfNat.ofNat n : P5) = n := by
-  rw [← map_ofNat C n, PolynomialNormAndLatticeGenerators.mvNorm_C]
-  rfl
-
-theorem n_mul_le {a b : P5} {p q : ℕ} (ha : mvNorm a ≤ p) (hb : mvNorm b ≤ q) :
-    mvNorm (a * b) ≤ p * q :=
-  (PolynomialNormAndLatticeGenerators.mvNorm_mul_le a b).trans (Nat.mul_le_mul ha hb)
-
-theorem n_add_le' {a b : P5} {p q : ℕ} (ha : mvNorm a ≤ p) (hb : mvNorm b ≤ q) :
-    mvNorm (a + b) ≤ p + q :=
-  (PolynomialNormAndLatticeGenerators.mvNorm_add_le a b).trans (Nat.add_le_add ha hb)
-
-theorem n_sub_le' {a b : P5} {p q : ℕ} (ha : mvNorm a ≤ p) (hb : mvNorm b ≤ q) :
-    mvNorm (a - b) ≤ p + q :=
-  (n_sub_le a b).trans (Nat.add_le_add ha hb)
-
-theorem n_pow_le {a : P5} {p : ℕ} (n : ℕ) (ha : mvNorm a ≤ p) : mvNorm (a ^ n) ≤ p ^ n :=
-  (PolynomialNormAndLatticeGenerators.mvNorm_pow_le a n).trans (Nat.pow_le_pow_left ha n)
-
-theorem n_Xle (i : Fin 5) : mvNorm (X i : P5) ≤ 1 := (n_X i).le
-
-theorem n_ofNat_le (n : ℕ) [n.AtLeastTwo] : mvNorm (OfNat.ofNat n : P5) ≤ n := (n_ofNat n).le
-
-theorem n_D (f : P5) : mvNorm (IsogenyEstimate.D ℤ f) ≤ 31 * (f.totalDegree * mvNorm f) := by
-  have hp : ∀ k : Fin 5, mvNorm (pderiv k f) ≤ f.totalDegree * mvNorm f :=
-    fun k => (G4pderiv_holds (Fin 5) k f).1
-  rw [D_apply]
-  have c1 : mvNorm (2 * IsogenyEstimate.VariableA ℤ ^ 2 * (2 * IsogenyEstimate.VariableL ℤ - 1) : P5) ≤ 2 * 1 ^ 2 * (2 * 1 + 1) :=
-    n_mul_le (n_mul_le (n_ofNat_le 2) (n_pow_le 2 (n_Xle 1)))
-      (n_sub_le' (n_mul_le (n_ofNat_le 2) (n_Xle 0)) PolynomialNormAndLatticeGenerators.mvNorm_one_le)
-  have c2 : mvNorm (IsogenyEstimate.VariableP ℤ ^ 2 - IsogenyEstimate.VariableQ ℤ : P5) ≤ 1 ^ 2 + 1 :=
-    n_sub_le' (n_pow_le 2 (n_Xle 2)) (n_Xle 3)
-  have c3 : mvNorm (4 * (IsogenyEstimate.VariableP ℤ * IsogenyEstimate.VariableQ ℤ - IsogenyEstimate.VariableR ℤ) : P5) ≤ 4 * (1 * 1 + 1) :=
-    n_mul_le (n_ofNat_le 4) (n_sub_le' (n_mul_le (n_Xle 2) (n_Xle 3)) (n_Xle 4))
-  have c4 : mvNorm (6 * (IsogenyEstimate.VariableP ℤ * IsogenyEstimate.VariableR ℤ - IsogenyEstimate.VariableQ ℤ ^ 2) : P5) ≤ 6 * (1 * 1 + 1 ^ 2) :=
-    n_mul_le (n_ofNat_le 6) (n_sub_le' (n_mul_le (n_Xle 2) (n_Xle 4)) (n_pow_le 2 (n_Xle 3)))
-  have c5 : mvNorm (IsogenyEstimate.cY ℤ : P5) ≤ 1 * 1 * (1 + 1) :=
-    n_mul_le (n_mul_le (n_Xle 1) (n_Xle 0)) (n_sub_le' (n_Xle 0) PolynomialNormAndLatticeGenerators.mvNorm_one_le)
-  refine (n_add_le' (n_add_le' (n_sub_le' (hp 0) (n_mul_le c1 (hp 1)))
-    (n_mul_le (n_Xle 1) (n_add_le' (n_add_le' (n_mul_le c2 (hp 2)) (n_mul_le c3 (hp 3)))
-      (n_mul_le c4 (hp 4))))) (n_mul_le c5 (hp 2))).trans ?_
-  apply Nat.le_of_eq
-  ring
-
 end IteratedDerivationBound
 
 open MvPolynomial IteratedDerivationBound
-
-theorem iterated_derivation_degree_norm_bound : G4D := by
-  intro j i
-  induction j with
-  | zero =>
-    refine ⟨?_, ?_⟩
-    · exact totalDegree_X_le_one₃ i
-    · simp [n_X]
-  | succ j ih =>
-    obtain ⟨hd, hn⟩ := ih
-    rw [Function.iterate_succ_apply']
-    refine ⟨(totalDegree_derivation_le_add_two _).trans (by omega), (n_D _).trans ?_⟩
-    have h1 : 31 * (1 + 2 * j) ≤ 100 * (j + 1 + 1) := by omega
-    have h2 : (100 * (j + 1)) ^ j ≤ (100 * (j + 1 + 1)) ^ j := Nat.pow_le_pow_left (by omega) j
-    calc 31 * (((⇑(IsogenyEstimate.D ℤ))^[j] (X i)).totalDegree * mvNorm ((⇑(IsogenyEstimate.D ℤ))^[j] (X i)))
-        ≤ 31 * ((1 + 2 * j) * (100 * (j + 1)) ^ j) :=
-          Nat.mul_le_mul_left 31 (Nat.mul_le_mul hd hn)
-      _ = (31 * (1 + 2 * j)) * (100 * (j + 1)) ^ j := by ring
-      _ ≤ (100 * (j + 1 + 1)) * (100 * (j + 1 + 1)) ^ j := Nat.mul_le_mul h1 h2
-      _ = (100 * (j + 1 + 1)) ^ (j + 1) := by ring
 
 end IsogenyEstimate.G

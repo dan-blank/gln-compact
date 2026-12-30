@@ -91,12 +91,6 @@ lemma absoluteValue_ofNat_mul_le (w : AbsoluteValue F ℝ) (hint : ∀ k : ℕ, 
       _ = B := one_mul B
   exact h
 
-lemma absoluteValue_natCast_mul_le (w : AbsoluteValue F ℝ) (hint : ∀ k : ℕ, w (k : F) ≤ 1) (k : ℕ) {a : F} {B : ℝ}
-    (ha : w a ≤ B) : w ((k : F) * a) ≤ B := by
-  rw [map_mul]
-  calc w (k : F) * w a ≤ 1 * B := mul_le_mul (hint k) ha (w.nonneg _) zero_le_one
-    _ = B := one_mul B
-
 end Sums
 
 def C3valP : Prop :=
@@ -401,16 +395,6 @@ lemma log_bound (n : ℕ) (hn : 0 < n) (K : ℝ) (hK : 0 < K) (hKb : K ≤ 6 ^ 1
   rw [mul_pow]
   exact mul_le_mul hKb (pow_le_pow_right₀ hn1 he) (by positivity) (by positivity)
 
-lemma log_bound2 (n : ℕ) (hn : 0 < n) (K : ℝ) (hK : 0 < K) (hKb : K ≤ 2 ^ 16) (e : ℕ) (he : e ≤ 16) :
-    Real.log (K * (n : ℝ) ^ e) ≤ 16 * Real.log (2 * (n : ℝ)) := by
-  have hn1 : (1 : ℝ) ≤ n := Nat.one_le_cast.mpr hn
-  have h16 : (16 : ℝ) * Real.log (2 * (n : ℝ)) = Real.log ((2 * (n : ℝ)) ^ 16) := by
-    rw [Real.log_pow]; norm_num
-  rw [h16]
-  apply Real.log_le_log (by positivity)
-  rw [mul_pow]
-  exact mul_le_mul hKb (pow_le_pow_right₀ hn1 he) (by positivity) (by positivity)
-
 variable {F : Type} [Field F] [NumberField F]
 
 lemma fin_hint (v : FinitePlace F) (k : ℕ) : v (k : F) ≤ 1 := by
@@ -578,153 +562,6 @@ theorem velu_height_bound_of_torsionAbscissaNormBound (hCv : C3valP) (hCc : Tors
   nlinarith [hsplit, hA, hG, hm]
 
 end VeluPointHeight
-
-def LegendreSubgroupStatement : Prop :=
-  ∀ (Om : Type) [Field Om] [CharZero Om] [DecidableEq Om] (l : Om) (hl : l ≠ 0), l ≠ 1 →
-    ∀ (C : AddSubgroup (Leg l).toAffine.Point) [Finite C], e0 l hl ∉ C →
-      gam l C = (ord l C : Om) * l +
-        ∑ᶠ T ∈ Cstar l C, (2 * a2 l * xc (T + e0 l hl) + 3 * xc (T + e0 l hl) ^ 2)
-
-section VeluSecondHeight
-
-variable {F : Type} [Field F] [DecidableEq F]
-
-lemma e0_add_self (l : F) (hl : l ≠ 0) : e0 l hl + e0 l hl = 0 := by
-  unfold e0
-  exact Point.add_of_Y_eq rfl (by simp [WeierstrassCurve.Affine.negY, Leg])
-
-theorem gamma_height_bound_of_legendreSubgroupHeightBound (hCv : C3valP) (hCc : TorsionAbscissaNormBound) (hC6 : LegendreSubgroupStatement) : V6b := by
-  intro F _ _ _ l hl hl1 C _ he0
-  have hn : 0 < ord l C := ord_pos l C
-  have hn0 : (ord l C : F) ≠ 0 := Nat.cast_ne_zero.mpr hn.ne'
-  have hN1 : (1 : ℝ) ≤ (ord l C : ℝ) := Nat.one_le_cast.mpr hn
-  have hEE := e0_add_self l hl
-  have hnegE : -e0 l hl = e0 l hl := neg_eq_of_add_eq_zero_right hEE
-  have hS : ∀ T ∈ Cstar l C, (2 * ord l C) • (T + e0 l hl) = 0 ∧ T + e0 l hl ≠ 0 := by
-    intro T hT
-    refine ⟨?_, ?_⟩
-    · rw [nsmul_add, mul_nsmul' T, nsmul_ord l C hT.1, nsmul_zero, zero_add, mul_nsmul,
-        two_nsmul, hEE, nsmul_zero]
-    · intro h
-      apply he0
-      have h2 := eq_neg_of_add_eq_zero_left h
-      rw [hnegE] at h2
-      rw [← h2]
-      exact hT.1
-  have h2n : 0 < 2 * ord l C := by omega
-  have descentField2 := hC6 F l hl hl1 C he0
-  set y : Fin 1 → F := ![gam l C] with hy
-  set c : ℝ := 28800 * (ord l C : ℝ) ^ 5 with hc
-  have hc1 : 1 ≤ c := by
-    have : (1 : ℝ) ≤ (ord l C : ℝ) ^ 5 := one_le_pow₀ hN1
-    rw [hc]; nlinarith
-  have hfin : ∀ (v : FinitePlace F) (i : Fin 1),
-      v (y i) ≤ max 1 (v l) ^ 2 * ((v ((2 * ord l C : ℕ) : F))⁻¹) ^ 4 := by
-    intro v i
-    set m := max 1 (v l) with hm
-    have hm1 : 1 ≤ m := le_max_left _ _
-    have hlm : v l ≤ m := le_max_right _ _
-    set ι := (v ((2 * ord l C : ℕ) : F))⁻¹ with hι
-    have hpos : 0 < v ((2 * ord l C : ℕ) : F) :=
-      FinitePlace.pos_iff.mpr (Nat.cast_ne_zero.mpr h2n.ne')
-    have hι1 : 1 ≤ ι := by
-      rw [hι, one_le_inv₀ hpos]
-      exact fin_hint v _
-    have hX0 : 0 ≤ m * ι ^ 2 := by positivity
-    have hX : 1 ≤ m * ι ^ 2 := one_le_mul_of_one_le_of_one_le hm1 (one_le_pow₀ hι1)
-    have hX2 : m * ι ^ 2 ≤ (m * ι ^ 2) ^ 2 := by nlinarith
-    have hlX : v l ≤ m * ι ^ 2 := hlm.trans (le_mul_of_one_le_right (by positivity) (one_le_pow₀ hι1))
-    have hx : ∀ T ∈ Cstar l C, v (xc (T + e0 l hl)) ≤ m * ι ^ 2 := by
-      intro T hT
-      have h := fin_C3 hCv v hl hl1 h2n (hS T hT).1 (hS T hT).2
-      rw [inv_pow, ← div_eq_mul_inv, le_div_iff₀ (by positivity)]
-      exact h
-    have hna : ∀ x y : F, v.val (x + y) ≤ max (v.val x) (v.val y) := fun x y => v.add_le x y
-    have w1 : v.val 1 ≤ m * ι ^ 2 := by rw [map_one]; exact hX
-    have ha2 : v.val (a2 l) ≤ m * ι ^ 2 := by
-      unfold a2
-      rw [AbsoluteValue.map_neg]
-      exact nonarchimedean_add_le v.val hna w1 hlX
-    fin_cases i
-    show v (gam l C) ≤ _
-    rw [descentField2]
-    refine (nonarchimedean_add_le v.val hna (absoluteValue_natCast_mul_le v.val (fin_hint v) _ (hlX.trans hX2))
-      (nonarchimedean_finsum_le v.val hna (cstar_finite l C) _ _ (by positivity) ?_)).trans_eq (by ring)
-    intro T hT
-    exact nonarchimedean_add_le v.val hna ((abv_mul_le v.val (absoluteValue_ofNat_mul_le v.val (fin_hint v) 2 ha2) (hx T hT)
-      hX0).trans_eq (by ring)) (absoluteValue_ofNat_mul_le v.val (fin_hint v) 3 (abv_pow_le v.val (hx T hT) 2))
-  have hinf : ∀ (v : InfinitePlace F) (i : Fin 1), v (y i) ≤ c * max 1 (v l) ^ 2 := by
-    intro v i
-    set m := max 1 (v l) with hm
-    have hm1 : 1 ≤ m := le_max_left _ _
-    have hlm : v l ≤ m := le_max_right _ _
-    set N : ℝ := (ord l C : ℝ) with hN
-    set X : ℝ := 60 * N ^ 2 * m with hXd
-    have hN2 : 1 ≤ N ^ 2 := one_le_pow₀ hN1
-    have hX : 1 ≤ X := by rw [hXd]; nlinarith
-    have hX0 : 0 ≤ X := by linarith
-    have hlX : v l ≤ X := hlm.trans (by rw [hXd]; nlinarith)
-    have hx : ∀ T ∈ Cstar l C, v (xc (T + e0 l hl)) ≤ X := by
-      intro T hT
-      have h := inf_C3 hCc v hl hl1 h2n (hS T hT).1 (hS T hT).2
-      rw [hXd, hN]
-      push_cast at h
-      linarith
-    have hnat : ∀ k : ℕ, v.val (k : F) = k := fun k => InfinitePlace.map_natCast v k
-    have ha2 : v.val (a2 l) ≤ 2 * X := by
-      unfold a2
-      rw [AbsoluteValue.map_neg]
-      have := v.val.add_le 1 l
-      rw [map_one] at this
-      have : v.val l ≤ X := hlX
-      linarith
-    have hterm : ∀ T ∈ Cstar l C,
-        v.val (2 * a2 l * xc (T + e0 l hl) + 3 * xc (T + e0 l hl) ^ 2) ≤ 7 * X ^ 2 := by
-      intro T hT
-      have e := v.val.add_le (2 * a2 l * xc (T + e0 l hl)) (3 * xc (T + e0 l hl) ^ 2)
-      rw [map_mul, abv_ofNat v.val hnat 2, abv_ofNat v.val hnat 3, map_pow] at e
-      have hxT : v.val (xc (T + e0 l hl)) ≤ X := hx T hT
-      have p1 : v.val (xc (T + e0 l hl)) ^ 2 ≤ X ^ 2 := pow_le_pow_left₀ (v.val.nonneg _) hxT 2
-      have p2 : v.val (a2 l) * v.val (xc (T + e0 l hl)) ≤ 2 * X * X :=
-        mul_le_mul ha2 hxT (v.val.nonneg _) (by positivity)
-      nlinarith
-    have hcard : ((Cstar l C).ncard : ℝ) ≤ N := by rw [hN]; exact_mod_cast ncard_cstar l C
-    have hsum := (abv_finsum_le v.val (cstar_finite l C) _ _ hterm).trans
-      (mul_le_mul_of_nonneg_right hcard (by positivity))
-    fin_cases i
-    show v (gam l C) ≤ _
-    rw [descentField2]
-    have e := v.val.add_le ((ord l C : F) * l)
-      (∑ᶠ T ∈ Cstar l C, (2 * a2 l * xc (T + e0 l hl) + 3 * xc (T + e0 l hl) ^ 2))
-    rw [map_mul, hnat] at e
-    have p1 : N * v.val l ≤ N * X := mul_le_mul_of_nonneg_left hlX (by positivity)
-    have p2 : N * X ≤ N * X ^ 2 := mul_le_mul_of_nonneg_left (by nlinarith) (by positivity)
-    have p3 : 8 * N * X ^ 2 = c * m ^ 2 := by rw [hXd, hc]; ring
-    show v.val _ ≤ _
-    nlinarith
-  have hG := IsogenyEstimate.G.height_bound_of_local_bounds F (Fin 1) y l 2 4 (2 * ord l C) c (by omega) hc1 hfin hinf
-  have h1 : logHeight₁ (gam l C) ≤ logHeight (IsogenyEstimate.G.projectivePointOfAffine y) := by
-    rw [logHeight₁_eq_logHeight]
-    have : ![gam l C, 1] = IsogenyEstimate.G.projectivePointOfAffine y ∘ (![some 0, none] : Fin 2 → Option (Fin 1)) := by
-      funext i; fin_cases i <;> rfl
-    rw [this]
-    exact logHeight_comp_le _ _
-  have hbg := IsogenyEstimate.G.htBridge_hb1 F (gam l C)
-  have hbl := IsogenyEstimate.G.htBridge_hb1 F l
-  set d : ℝ := (Module.finrank ℚ F : ℝ) with hd
-  have hd0 : 0 < d := by rw [hd]; exact_mod_cast Module.finrank_pos
-  have hL : Real.log c ≤ 16 * Real.log (2 * (ord l C : ℝ)) := by
-    rw [hc]
-    exact log_bound2 (ord l C) hn _ (by norm_num) (by norm_num) 5 (by norm_num)
-  have hcast : (((2 * ord l C : ℕ) : ℝ)) = 2 * (ord l C : ℝ) := by push_cast; ring
-  rw [hcast, hbl] at hG
-  rw [hbg] at h1
-  push_cast at hG
-  have hm := mul_le_mul_of_nonneg_left hL hd0.le
-  apply le_of_mul_le_mul_left _ hd0
-  nlinarith [h1, hG, hm]
-
-end VeluSecondHeight
 
 end
 

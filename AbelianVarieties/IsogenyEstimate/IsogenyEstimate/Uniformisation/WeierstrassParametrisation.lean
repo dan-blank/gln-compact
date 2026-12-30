@@ -908,30 +908,11 @@ theorem psi_onto (L : PeriodPair) (c : ℂ) :
       simp only [WeierstrassCurve.Affine.negY, IsogenyEstimate.TranscendenceArgument.U.LatticeCubicCurve]
       linear_combination -h
 
-theorem sub_mem_lattice_of_weierstrassP_eq_aux (L : PeriodPair) (a b : ℂ) (ha : a ∉ L.lattice) (hb : b ∉ L.lattice)
-    (hP : PeriodPair.weierstrassP L a = PeriodPair.weierstrassP L b)
-    (hD : PeriodPair.derivWeierstrassP L a = PeriodPair.derivWeierstrassP L b) :
-    a - b ∈ L.lattice := by
-  have heq : IsogenyEstimate.TranscendenceArgument.U.weierstrassParametrisation L 0 (IsogenyEstimate.TranscendenceArgument.U.LatticeCubicCurve L 0) a =
-      IsogenyEstimate.TranscendenceArgument.U.weierstrassParametrisation L 0 (IsogenyEstimate.TranscendenceArgument.U.LatticeCubicCurve L 0) b := by
-    rw [psi_some L 0 ha, psi_some L 0 hb]
-    simp only [IsogenyEstimate.TranscendenceArgument.U.xL, IsogenyEstimate.TranscendenceArgument.U.yL, hP, hD]
-  have h1 := weierstrassParam_add_aux L 0 a (-b)
-  rw [psi_neg L 0 hb, ← heq, add_neg_cancel, ← sub_eq_add_neg] at h1
-  exact (psi_zero_iff L 0 (a - b)).mp h1
-
 end
 
 end IsogenyEstimate.TranscendenceArgument.WeierstrassUniformization
 
 namespace IsogenyEstimate.TranscendenceArgument
-
-theorem sub_mem_lattice_of_weierstrassP_eq : IsogenyEstimate.TranscendenceArgument.U.U2a := fun L a b ha hb hP hD =>
-  WeierstrassUniformization.sub_mem_lattice_of_weierstrassP_eq_aux L a b ha hb hP hD
-
-theorem weierstrassParam_add_sub : IsogenyEstimate.TranscendenceArgument.U.U2b := fun L c w z hw => WeierstrassUniformization.weierstrassParam_add_sub_aux L c w z hw
-
-theorem weierstrassParam_add : IsogenyEstimate.TranscendenceArgument.U.U2c := fun L c a b => WeierstrassUniformization.weierstrassParam_add_aux L c a b
 
 theorem weierstrassP_surjective_off_lattice : IsogenyEstimate.TranscendenceArgument.U.U2d := fun L x0 => WeierstrassUniformization.exists_weierstrassP_eq₂ L x0
 

@@ -168,12 +168,6 @@ def L2 : Prop :=
       Core.Taylor w (vel l0 (AddSubgroup.zmultiples (Point.some x1 y1 h)))
         (vel l' (AddSubgroup.zmultiples (Point.some x1' y1' h'))) k
 
-def L3 : Prop :=
-  ∀ (F : Type) [Field F] [NumberField F] [DecidableEq F] (N M : ℕ) (l0 x1 y1 : F)
-    (h : (Leg l0).toAffine.Nonsingular x1 y1),
-    l0 ≠ 0 → l0 ≠ 1 → 5 ≤ N → addOrderOf (Point.some x1 y1 h) = N →
-      Core.Leaf (vel l0 (AddSubgroup.zmultiples (Point.some x1 y1 h))) M → N ≤ 16 * M ^ 9
-
 end
 
 end IsogenyEstimate.L

@@ -757,14 +757,6 @@ theorem wt_final (a c : WithTop ℤ) (j : ℤ) (e : a + (j : WithTop ℤ) = 1 + 
       have h' : j ≤ c := by exact_mod_cast h
       exact_mod_cast (by omega : (1 : ℤ) ≤ a)
 
-theorem wt_shift (a n : ℤ) (c : WithTop ℤ) (h : ((a - 1 + (1 - n) : ℤ) : WithTop ℤ) ≤ c) :
-    (a : WithTop ℤ) ≤ c + (n : WithTop ℤ) := by
-  induction c using WithTop.recTopCoe with
-  | top => simp
-  | coe c =>
-    have h' : a - 1 + (1 - n) ≤ c := by exact_mod_cast h
-    exact_mod_cast (by omega : a ≤ c + n)
-
 theorem setup {κ K : Type} [Field κ] [CharZero κ] [Field K] [Algebra κ K] (s : K)
     (hs : Transcendental κ s) (hfin : FiniteDimensional (IntermediateField.adjoin κ {s}) K) :
     IsDedekindDomain (integralClosure (Algebra.adjoin κ {s}) K) ∧
@@ -878,103 +870,5 @@ theorem normalizedDerivationStatement_holds : IsogenyEstimate.G.NormalizedDeriva
     rw [← hj, ← v.map_mul, show π / d π * d g * d π = π * d g by field_simp, v.map_mul, hπ]
   have h2 : ((j : ℤ) : WithTop ℤ) ≤ v (d g) := hj ▸ le_trans hπle (hmin g hg)
   exact DerivationNonnegBound.wt_final _ _ j e h2
-
-theorem G2i_holds : IsogenyEstimate.G.G2i := by
-  intro κ K _ _ _ _ s hs hfin v π hval d hpres f
-  obtain ⟨hv, hs0, hπ⟩ := hval
-  obtain ⟨hded, hfr, hfinB, hmul⟩ := DerivationNonnegBound.setup s hs hfin
-  obtain ⟨p, k, hk1, hkn, hpk, hres⟩ := DerivationNonnegBound.common s hs hfin v π hv hs0 hπ
-  have hA : ∀ x ∈ Algebra.adjoin κ {s}, 0 ≤ v x := fun x hx => DerivationNonnegBound.adjoin_nonneg v s hv hs0 hx
-  have ht0 : aeval s p ≠ 0 := by
-    intro h
-    rw [h, v.map_zero] at hpk
-    exact WithTop.top_ne_coe hpk
-  have ht1 : 0 < v (aeval s p) := by
-    rw [hpk]
-    exact_mod_cast (by omega : (0 : ℤ) < k)
-  have htI : IsIntegral (Algebra.adjoin κ {s}) (aeval s p) :=
-    DerivationNonnegBound.integral_of_mem _ (aeval_mem_adjoin_singleton κ s)
-  have hπ0 : π ≠ 0 := by
-    rintro rfl
-    simp at hπ
-  have hdA : ∀ P : κ[X], 0 ≤ v (d (aeval s P)) := by
-    intro P
-    obtain ⟨Q, hQ⟩ := hpres P
-    rw [hQ]
-    exact DerivationNonnegBound.aeval_nonneg v s hv hs0 Q
-  have hdκ : ∀ c : κ, 0 ≤ v (d (algebraMap κ K c)) := by
-    intro c
-    have h := hdA (C c)
-    rwa [aeval_C] at h
-  obtain ⟨a0, ha0, hbd⟩ := DerivationNonnegBound.bound _ v hA hmul (aeval s p) htI ht0 ht1 d 0 (by
-    intro a ha
-    obtain ⟨P, rfl⟩ := DerivationNonnegBound.mem_adjoin_aeval s ha
-    obtain ⟨Q, hQ⟩ := hpres P
-    exact ⟨aeval s Q, aeval_mem_adjoin_singleton κ s, 0, Subalgebra.zero_mem _,
-      by rw [hQ, zero_mul, add_zero]⟩)
-  set n := Module.finrank (IntermediateField.adjoin κ {s}) K with hn
-  have hclaim : ∀ b, 0 ≤ v b → (((1 : ℤ) - n : ℤ) : WithTop ℤ) ≤ v (d b) := by
-    by_cases hex : ∃ b0, 0 ≤ v b0 ∧ d b0 ≠ 0
-    swap
-    · push Not at hex
-      intro b hb
-      rw [hex b hb, v.map_zero]
-      exact le_top
-    obtain ⟨b0, hb0, hdb0⟩ := hex
-    obtain ⟨b1, μ, hb1, hμ, hmin⟩ := DerivationNonnegBound.exists_min v d a0 ha0 hbd b0 hb0 hdb0
-    by_cases hμn : (1 : ℤ) - n ≤ μ
-    · intro b hb
-      exact DerivationNonnegBound.le_of_le' v hμn (hmin b hb)
-    exfalso
-    push Not at hμn
-    have hπle : v (d π) ≤ (μ : WithTop ℤ) := by
-      by_contra hlt
-      push Not at hlt
-      have h := DerivationNonnegBound.desc _ v hA (aeval s p) htI ht0 ht1 hres π hπ d μ hmin
-        (fun c => le_trans (by exact_mod_cast (by omega : μ + 1 ≤ 0)) (hdκ c))
-        (DerivationNonnegBound.wt_succ_le μ _ hlt) b1 hb1
-      rw [hμ] at h
-      have h' : μ + 1 ≤ μ := by exact_mod_cast h
-      omega
-    have hdπ : v (d π) = μ := le_antisymm hπle (hmin π (by rw [hπ]; exact zero_le_one))
-    obtain ⟨k', rfl⟩ : ∃ k', k = k' + 1 := ⟨k - 1, by omega⟩
-    have hu : v (aeval s p / π ^ (k' + 1)) = 0 := by
-      rw [DerivationNonnegBound.val_div v hpk (DerivationNonnegBound.val_pow v hπ _) (pow_ne_zero _ hπ0), sub_self]
-      rfl
-    have hte : aeval s p = π ^ (k' + 1) * (aeval s p / π ^ (k' + 1)) := by field_simp
-    have hdt : d (aeval s p) = π ^ (k' + 1) * d (aeval s p / π ^ (k' + 1)) +
-        aeval s p / π ^ (k' + 1) * (((k' + 1 : ℕ) : K) * (π ^ k' * d π)) := by
-      conv_lhs => rw [hte]
-      rw [Derivation.leibniz, Derivation.leibniz_pow, Nat.add_sub_cancel]
-      simp only [smul_eq_mul, nsmul_eq_mul]
-    have hnat : v (((k' + 1 : ℕ) : K)) = 0 := by
-      rw [← map_natCast (algebraMap κ K)]
-      exact hv _ (Nat.cast_ne_zero.mpr (Nat.succ_ne_zero k'))
-    have hX1 : v (aeval s p / π ^ (k' + 1) * (((k' + 1 : ℕ) : K) * (π ^ k' * d π))) =
-        (((k' : ℤ) + μ : ℤ) : WithTop ℤ) := by
-      rw [v.map_mul, v.map_mul, v.map_mul, hu, hnat, DerivationNonnegBound.val_pow v hπ, hdπ, zero_add,
-        zero_add]
-      rfl
-    have hX2 : ((((k' + 1 : ℕ) : ℤ) + μ : ℤ) : WithTop ℤ) ≤
-        v (π ^ (k' + 1) * d (aeval s p / π ^ (k' + 1))) :=
-      DerivationNonnegBound.le_mul' v (le_of_eq (DerivationNonnegBound.val_pow v hπ _).symm) (hmin _ (le_of_eq hu.symm))
-    have hlt : v (aeval s p / π ^ (k' + 1) * (((k' + 1 : ℕ) : K) * (π ^ k' * d π))) <
-        v (π ^ (k' + 1) * d (aeval s p / π ^ (k' + 1))) := by
-      rw [hX1]
-      refine lt_of_lt_of_le ?_ hX2
-      exact_mod_cast (by push_cast; omega : (k' : ℤ) + μ < ((k' + 1 : ℕ) : ℤ) + μ)
-    have hvdt := v.map_add_eq_of_lt_right hlt
-    rw [← hdt, hX1] at hvdt
-    have h0 := hdA p
-    rw [hvdt] at h0
-    have h0' : (0 : ℤ) ≤ k' + μ := by exact_mod_cast h0
-    omega
-  by_cases hf0 : f = 0
-  · rw [hf0, v.map_zero, map_zero, v.map_zero]
-    simp
-  obtain ⟨a, ha⟩ := DerivationNonnegBound.val_coe v hf0
-  have h := DerivationNonnegBound.scale v hv d π hπ (1 - n) hclaim f a ha
-  rw [ha]
-  exact DerivationNonnegBound.wt_shift a n _ h
 
 end IsogenyEstimate.G

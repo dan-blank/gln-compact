@@ -39,8 +39,6 @@ def ord : ℕ := Nat.card C
 
 def sx : Om := ∑ᶠ T ∈ Cstar l C, xc T
 
-def sf : Om := ∑ᶠ T ∈ Cstar l C, (f l).eval (xc T)
-
 def KernelXPolynomial : Om[X] := ∏ᶠ T ∈ Cstar l C, (X - Polynomial.C (xc T))
 
 def ratFuncDeriv (z : RatFunc Om) : RatFunc Om :=

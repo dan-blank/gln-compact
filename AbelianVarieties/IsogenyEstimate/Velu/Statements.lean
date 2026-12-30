@@ -30,10 +30,6 @@ def VeluX₂ : RatFunc Om :=
 def VeluXNormalised : RatFunc Om :=
   (VeluX₂ l C + algebraMap Om (RatFunc Om) (a2 l / 3)) / (ord l C : RatFunc Om)
 
-def Lop (ξ : RatFunc Om) : RatFunc Om :=
-  2 * algebraMap Om[X] (RatFunc Om) (f l) * ratFuncDeriv ξ -
-    algebraMap Om[X] (RatFunc Om) (derivative (f l)) * ξ
-
 def gam : Om := l * ∏ᶠ T ∈ Cstar l C, l / xc T ^ 2
 
 def oneVelu : Fin 6 → Om := ![1, l, a l, P l C, Q l C, R l C]
@@ -87,10 +83,6 @@ def V2b : Prop :=
       algebraMap Om[X] (RatFunc Om) (f l) * ratFuncDeriv (VeluXNormalised l C) ^ 2 =
         (ord l C : RatFunc Om) * aeval (VeluXNormalised l C) (gh l C)
 
-def LopEqCubicMul : Prop :=
-  ∀ (Om : Type) [Field Om] [CharZero Om] (l : Om) (ξ : RatFunc Om),
-    Lop l ξ = algebraMap Om[X] (RatFunc Om) (f l) * M l (ξ / algebraMap Om[X] (RatFunc Om) (f l))
-
 def V3a : Prop :=
   ∀ (Om : Type) [Field Om] [CharZero Om] (l : Om), l ≠ 0 → l ≠ 1 →
     ∀ (z : RatFunc Om) (α β : Om),
@@ -112,20 +104,11 @@ def V5 : Prop :=
     ∀ (C : AddSubgroup (Leg l).toAffine.Point) [Finite C],
       MvPolynomial.aeval (vel l C) (D2 ℤ) ≠ 0
 
-def V5good : Prop :=
-  ∀ (Om : Type) [Field Om] [CharZero Om] [DecidableEq Om] (l : Om), l ≠ 0 → l ≠ 1 →
-    ∀ (C : AddSubgroup (Leg l).toAffine.Point) [Finite C], Good (vel l C)
-
 def V6a : Prop :=
   ∀ (F : Type) [Field F] [NumberField F] [DecidableEq F] (l : F), l ≠ 0 → l ≠ 1 →
     ∀ (C : AddSubgroup (Leg l).toAffine.Point) [Finite C],
       Height.logHeight (oneVelu l C) / (Module.finrank ℚ F : ℝ) ≤
         5 * hgt l + 25 * Real.log (6 * (ord l C : ℝ))
-
-def V6b : Prop :=
-  ∀ (F : Type) [Field F] [NumberField F] [DecidableEq F] (l : F) (hl : l ≠ 0), l ≠ 1 →
-    ∀ (C : AddSubgroup (Leg l).toAffine.Point) [Finite C], e0 l hl ∉ C →
-      hgt (gam l C) ≤ 2 * hgt l + 20 * Real.log (2 * (ord l C : ℝ))
 
 end
 

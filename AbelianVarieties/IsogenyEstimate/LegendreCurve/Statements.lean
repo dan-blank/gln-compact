@@ -18,27 +18,6 @@ def C1a : Prop :=
         ∃ h' : (Leg (φ l)).toAffine.Nonsingular (φ x) (φ y),
           m (.some x y h) = .some (φ x) (φ y) h'
 
-def FrameParameterNeZeroOne : Prop :=
-  ∀ (K : Type) [Field K] [NumberField K] (W : WeierstrassCurve K) [W.IsElliptic] (fr : F.Frame W),
-    fr.lam ≠ 0 ∧ fr.lam ≠ 1
-
-def FrameMapsToLegendre : Prop :=
-  ∀ (K : Type) [Field K] [NumberField K] (W : WeierstrassCurve K) [W.IsElliptic] (fr : F.Frame W),
-    (∀ (x y : AlgebraicClosure K), (W.toAffine⁄(AlgebraicClosure K)).Nonsingular x y →
-        (Leg fr.lam).toAffine.Nonsingular (fr.X x) (fr.Y x y)) ∧
-      (∀ P Q : Pt W, fr.pt (P + Q) = fr.pt P + fr.pt Q) ∧ Function.Bijective fr.pt
-
-def FrameCoordinatesGaloisAction : Prop :=
-  ∀ (K : Type) [Field K] [NumberField K] (W : WeierstrassCurve K) [W.IsElliptic] (fr : F.Frame W)
-    (σ : AlgebraicClosure K ≃ₐ[K] AlgebraicClosure K), (∀ i, σ (fr.e i) = fr.e i) →
-    ∀ P : Pt W,
-      xc (fr.pt (gal W σ P)) = σ (xc (fr.pt P)) ∧
-        F.yc (fr.pt (gal W σ P)) = σ fr.s / fr.s * σ (F.yc (fr.pt P))
-
-def C1j : Prop :=
-  ∀ (K : Type) [Field K] [NumberField K] (W : WeierstrassCurve K) [W.IsElliptic] (fr : F.Frame W),
-    algebraMap K (AlgebraicClosure K) W.j = (Leg fr.lam).c₄ ^ 3 / (Leg fr.lam).Δ
-
 def LegendreSumDifferenceFormula : Prop :=
   ∀ (Om : Type) [Field Om] [CharZero Om] [DecidableEq Om] (l : Om), l ≠ 0 → l ≠ 1 →
     ∀ S T : (Leg l).toAffine.Point, S ≠ 0 → T ≠ 0 → S ≠ T → S ≠ -T →
@@ -46,19 +25,10 @@ def LegendreSumDifferenceFormula : Prop :=
         (xc (S + T) + xc (S - T)) * (xc S - xc T) ^ 2 =
           2 * (xc S + xc T) * (xc S * xc T + l) + 4 * a2 l * xc S * xc T
 
-def LegendreAbscissaIdentity : Prop :=
-  ∀ (Om : Type) [Field Om] (l xS xT : Om),
-    2 * (xS + xT) * (xS * xT + l) + 4 * a2 l * xS * xT =
-      2 * xT * (xS - xT) ^ 2 + 2 * (derivative (f l)).eval xT * (xS - xT) + 4 * (f l).eval xT
-
 def LegendreDuplicationFormula : Prop :=
   ∀ (Om : Type) [Field Om] [CharZero Om] [DecidableEq Om] (l : Om), l ≠ 0 → l ≠ 1 →
     ∀ T : (Leg l).toAffine.Point, T ≠ 0 → 2 • T ≠ 0 →
       (f l).eval (xc T) ≠ 0 ∧ xc (2 • T) = (xc T ^ 2 - l) ^ 2 / (4 * (f l).eval (xc T))
-
-def LegendreTwoTorsionTranslate : Prop :=
-  ∀ (Om : Type) [Field Om] [CharZero Om] [DecidableEq Om] (l : Om) (hl : l ≠ 0), l ≠ 1 →
-    ∀ T : (Leg l).toAffine.Point, T ≠ 0 → T ≠ e0 l hl → xc (T + e0 l hl) = l / xc T
 
 def LegendreHomogeneousAdditionFormula : Prop :=
   ∀ (Om : Type) [Field Om] [CharZero Om] [DecidableEq Om] (l : Om), l ≠ 0 → l ≠ 1 →
@@ -101,34 +71,6 @@ def C4diff : Prop :=
     O.valuation (1 - l) = 1 →
     ∀ S T : (Leg l).toAffine.Point, n • S = 0 → n • T = 0 → S ≠ 0 → T ≠ 0 → S ≠ T → S ≠ -T →
       O.valuation (xc S - xc T) = 1
-
-def C5 : Prop :=
-  ∀ (Om : Type) [Field Om] [CharZero Om] [DecidableEq Om] (w : AddValuation Om (WithTop ℤ))
-    (l : Om) (hl : l ≠ 0), l ≠ 1 →
-    ∀ (C : AddSubgroup (Leg l).toAffine.Point) [Finite C] (K0 : Subfield Om) (e wl : ℕ),
-      w (2 * (ord l C : Om)) = 0 → w l = ((wl : ℤ) : WithTop ℤ) → 0 < wl → l ∈ K0 →
-      (∀ i : ℕ, (KernelXPolynomial l C).coeff i ∈ K0) →
-      (∀ x ∈ K0, x ≠ 0 → ∃ k : ℤ, w x = (((e : ℤ) * k : ℤ) : WithTop ℤ)) →
-        ∃ C0 : AddSubgroup (Leg l).toAffine.Point,
-          (∀ T, T ∈ C0 ↔ T ∈ C ∧ (T = 0 ∨ w (xc T) = 0)) ∧ e0 l hl ∉ C0 ∧
-            ord l C * e ≤ 4 * wl * Nat.card C0 ^ 2
-
-def C6a : Prop :=
-  ∀ (Om : Type) [Field Om] [CharZero Om] [DecidableEq Om] (l : Om) (hl : l ≠ 0), l ≠ 1 →
-    ∀ (C : AddSubgroup (Leg l).toAffine.Point) [Finite C], e0 l hl ∉ C →
-      V.gam l C = (ord l C : Om) * l +
-        ∑ᶠ T ∈ Cstar l C, (2 * a2 l * xc (T + e0 l hl) + 3 * xc (T + e0 l hl) ^ 2)
-
-def C6b : Prop :=
-  ∀ (Om : Type) [Field Om] [CharZero Om] [DecidableEq Om] (l : Om) (hl : l ≠ 0), l ≠ 1 →
-    ∀ (C : AddSubgroup (Leg l).toAffine.Point) [Finite C], e0 l hl ∉ C →
-      ∀ K0 : Subfield Om, l ∈ K0 → (∀ i : ℕ, (KernelXPolynomial l C).coeff i ∈ K0) → V.gam l C ∈ K0
-
-def C6c : Prop :=
-  ∀ (Om : Type) [Field Om] [CharZero Om] [DecidableEq Om] (w : AddValuation Om (WithTop ℤ))
-    (l : Om), l ≠ 0 → l ≠ 1 →
-    ∀ (C : AddSubgroup (Leg l).toAffine.Point) [Finite C],
-      (∀ T ∈ Cstar l C, w (xc T) = 0) → w (V.gam l C) = ord l C • w l
 
 end
 

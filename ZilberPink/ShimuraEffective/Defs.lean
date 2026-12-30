@@ -39,11 +39,8 @@ def AuxiliaryArithmeticBoundAt (c : ℕ) : Prop := ∀ y k U X, C.IsPointDefined
     Module.finrank ℚ (D.mt y₁) < Module.finrank ℚ (D.mt y) ∧ ∀ N₁, D.HasPointComplexity y₁ N₁ → ∃ N, D.HasPointComplexity y N ∧ N ≤ (X + N₁ + 2) ^ c
 def ComplexityBoundAt (b : ℕ) : Prop := ∀ d : ℕ, ∀ p ∈ D.X, SiegelZilberPink.F.DegLe ⊥ d (C.θ 3 p) → ∃ N ≤ b * d ^ b, D.SpecialComplexityLe (D.spA p) N
 variable (D)
-def IsReducedWithSmallData (b : ℕ) (y : CoordVector D.n ℝ) : Prop := ∃ P, IntegralGroupElementSizeBound b P ∧ D.Red P (1 / b) y
-def ReductionAtLevel (b : ℕ) : Prop := ∀ y ∈ D.X, ∃ γ ∈ D.lev 3, IsReducedWithSmallData D b (act γ y)
 def GENat (M b : ℕ) : Prop := D.lev M ≤ Subgroup.closure {γ ∈ D.lev M | IntegralGroupElementSizeBound b γ} ∧
   ∀ γ ∈ D.lev 1, ∃ t, IntegralGroupElementSizeBound b t ∧ t ∈ D.lev 1 ∧ t⁻¹ * γ ∈ D.lev M
-def LemSat (a b : ℕ) : Prop := ∀ U y N v, IsReducedWithSmallData D a y → D.Nor U y → D.IsProj U N v → ∀ i j, |v i j| ≤ b * N ^ 2
 def CountBoundOn {κ : Type} (θ : CoordVector D.n ℝ → κ → ℂ) (𝔉 : CoordVector D.n ℝ → Prop) (c : ℕ → ℕ → ℕ) : Prop := ∀ (δ e : ℕ) V, 0 < e →
   IsCutOutByForms D.X θ Set.univ δ V → ∀ (T : ℝ) (S : Finset (CoordVector D.n ℝ)) (v : CoordVector D.n ℝ → SquareMatrix₁₁ D.n ℤ), 1 ≤ T →
     (∀ p ∈ S, p ∈ V ∧ 𝔉 p ∧ D.Keeps ((v p).map (Int.cast : ℤ → ℂ)) p ∧ ∀ i j, |(v p i j : ℝ)| ≤ T) →
@@ -61,7 +58,6 @@ structure ExplicitSizeModels : Prop where
     DefinableComplex (F R) (Gph D.X ((S.C D).θ M) fun y => (S.C D').θ M' (qr α *ᵥ y + z))
 def EffectiveModelBound : Prop := ∃ S, ExplicitSizeModels F S
 def Y0 : Prop := ∀ n (L : LieLat n) R, Big R → Small L R → ∀ J ∈ pts L, ∃ J' ∈ dom L J, Als ℝ (F R) J'
-def EffectiveReduction : Prop := ∀ D R, IsSmallDatum D R → ReductionAtLevel D (F R) ∧ LemSat D R (F R) ∧ ∀ M, 0 < M → M ≤ R → GENat D M (F R)
 def EST : Prop := ∀ D R, IsSmallDatum D R → TateComplexityEstimateAt (S.C D) (F R)
 def EffectiveHeightStatement₂ : Prop := ∀ D R, IsSmallDatum D R → HeightBoundAt₂ (S.C D) (F R)
 def LemT : Prop := ∀ D R, IsSmallDatum D R → AuxiliaryArithmeticBoundAt (S.C D) (F R)
@@ -91,13 +87,4 @@ def PASS : Prop := ∀ (D : LieLatticeDatum) (C : D.Canon) M b c, EffectiveInput
     Bound D.L J θ M ζ (fun δ e => exponentialTowerBaseTwo 9 (c (exponentialTowerBaseTwo 3 (δ + A 30 b)) (A 30 b * e) + δ + e + A 30 b)) (A 30 b)
 def EffectiveInputDataExists : Prop := ∀ (D : LieLatticeDatum) M, 0 < M → 3 ∣ M → ∃ (C : D.Canon) (b : ℕ), EffectiveInputData C M b
 def EffectiveMainImplication : Prop := EffectiveInputDataExists → PASS → (UniformCountBound → Uniform) ∧ (EffectiveCountVariant → Written)
-structure Ok : Prop where
-  gr : IsGrowthScale F ∧ ∀ R, Big R → F R ≤ ack 10 R
-  nm : ExplicitSizeModels F S
-  y0 : Y0 F
-  red : EffectiveReduction F
-  ar : EST F S ∧ EffectiveHeightStatement₂ F S ∧ LemT F S
-  cnt : EffectiveCountBound F S
-def EffectiveMainStatement : Prop := EffectiveComplexityStatement → PASS → ∀ F S, Ok F S → Effective
-
 end ShimuraEffective

@@ -20,11 +20,6 @@ theorem period_one_ne_zero (L : PeriodPair) : L.ω₁ ≠ 0 := by
   have := indep_int L 1 0 (by simp [h])
   exact one_ne_zero this.1
 
-theorem period_two_ne_zero (L : PeriodPair) : L.ω₂ ≠ 0 := by
-  intro h
-  have := indep_int L 0 1 (by simp [h])
-  exact one_ne_zero this.2
-
 theorem adj_rel (L L' : PeriodPair) (M : Matrix (Fin 2) (Fin 2) ℤ)
     (h0 : L.ω₁ = (M 0 0 : ℂ) * L'.ω₁ + (M 0 1 : ℂ) * L'.ω₂)
     (h1 : L.ω₂ = (M 1 0 : ℂ) * L'.ω₁ + (M 1 1 : ℂ) * L'.ω₂) :
@@ -118,21 +113,6 @@ theorem u3e (L L' : PeriodPair) (M : Matrix (Fin 2) (Fin 2) ℤ)
     omega
   omega
 
-theorem u4a (L : PeriodPair) (β : ℂ) (h : ∀ z ∈ L.lattice, β * z ∈ L.lattice) : IsIntegral ℤ β := by
-  obtain ⟨a, b, hab⟩ := PeriodPair.mem_lattice.mp (h _ L.ω₁_mem_lattice)
-  obtain ⟨c, e, hce⟩ := PeriodPair.mem_lattice.mp (h _ L.ω₂_mem_lattice)
-  have key : ((β - a) * (β - e) - b * c) * L.ω₁ = 0 := by
-    linear_combination (-(β - (e : ℂ))) * hab - (b : ℂ) * hce
-  have hq : (β - a) * (β - e) - b * c = 0 := by
-    rcases mul_eq_zero.mp key with h | h
-    · exact h
-    · exact absurd h (period_one_ne_zero L)
-  refine ⟨X ^ 2 - C (a + e) * X + C (a * e - b * c), ?_, ?_⟩
-  · monicity!
-  · simp only [eval₂_add, eval₂_sub, eval₂_mul, eval₂_pow, eval₂_X, eval₂_C]
-    push_cast
-    linear_combination hq
-
 end
 
 end IsogenyEstimate.TranscendenceArgument.UniformisationDescent
@@ -142,9 +122,5 @@ namespace IsogenyEstimate.TranscendenceArgument
 theorem U3e_holds : IsogenyEstimate.TranscendenceArgument.U.U3e := by
   intro L L' M h0 h1 hw
   exact UniformisationDescent.u3e L L' M h0 h1 hw
-
-theorem U4a_holds : IsogenyEstimate.TranscendenceArgument.U.U4a := by
-  intro L β h
-  exact UniformisationDescent.u4a L β h
 
 end IsogenyEstimate.TranscendenceArgument

@@ -126,30 +126,6 @@ theorem legendre_xc_double (l : Om) (T : (Leg l).toAffine.Point) (hT0 : T ≠ 0)
   simp only [addX, Leg]
   linear_combination (L * (y - -y) + (3 * x ^ 2 + 2 * a2 l * x + l)) * hL - 4 * L ^ 2 * e
 
-theorem e0x (l : Om) (hl : l ≠ 0) (T : (Leg l).toAffine.Point) (hT0 : T ≠ 0)
-    (hTe : T ≠ e0 l hl) : xc (T + e0 l hl) = l / xc T := by
-  rcases T with _ | ⟨x, y, h⟩
-  · exact absurd rfl hT0
-  have e := eqn l h
-  have hx : x ≠ 0 := by
-    intro hx0
-    apply hTe
-    have hy0 : y = 0 := by
-      have : y ^ 2 = 0 := by rw [e, hx0]; ring
-      exact pow_eq_zero_iff (two_ne_zero) |>.mp this
-    simp only [e0, Point.some.injEq]
-    exact ⟨hx0, hy0⟩
-  show xc (Point.some x y h + Point.some 0 0 _) = l / x
-  rw [Point.add_some (fun h' => hx h'.1)]
-  show addX _ x 0 _ = l / x
-  set L := (Leg l).toAffine.slope x 0 y 0 with hLdef
-  have hx' : x - 0 ≠ 0 := by rw [sub_zero]; exact hx
-  have hL : L * (x - 0) = y - 0 := by rw [hLdef, slope_of_X_ne hx, div_mul_cancel₀ _ hx']
-  rw [eq_div_iff hx]
-  simp only [addX, Leg]
-  apply mul_left_cancel₀ hx
-  linear_combination (L * (x - 0) + (y - 0)) * hL + e
-
 theorem b_diag (l x : Om) :
     2 * (x + x) * (x * x + l) + 4 * a2 l * x * x = 4 * (f l).eval x := by
   rw [eval_legendreCubic_expanded]; ring
@@ -200,20 +176,11 @@ theorem legendreSumDifferenceFormula_holds : LegendreSumDifferenceFormula := by
   intro Om _ _ _ l _ _ S T hS0 hT0 h1 h2
   exact LegendreAdditionFormulas.sumProd l S T hS0 hT0 (LegendreAdditionFormulas.xne l S T hS0 hT0 h1 h2)
 
-theorem legendreAbscissaIdentity_holds : LegendreAbscissaIdentity := by
-  intro Om _ l xS xT
-  simp [f, a2]
-  ring
-
 theorem legendreDuplicationFormula_holds : LegendreDuplicationFormula := by
   intro Om _ _ _ l _ _ T hT0 h2
   rw [two_nsmul] at h2 ⊢
   obtain ⟨hf, _, hx⟩ := LegendreAdditionFormulas.legendre_xc_double l T hT0 h2
   exact ⟨hf, hx⟩
-
-theorem legendreTwoTorsionTranslate_holds : LegendreTwoTorsionTranslate := by
-  intro Om _ _ _ l hl _ T hT0 hTe
-  exact LegendreAdditionFormulas.e0x l hl T hT0 hTe
 
 theorem legendreHomogeneousAdditionFormula_holds : LegendreHomogeneousAdditionFormula := by
   intro Om _ _ _ l _ _ S T hS0 hT0 hc

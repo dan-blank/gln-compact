@@ -33,38 +33,9 @@ theorem ratFuncDeriv_div (p q : Om[X]) (hq : q ≠ 0) :
   linear_combination (z.denom * q) * h' -
     (derivative z.denom * q + derivative q * z.denom) * h
 
-theorem f_ne_zero (l : Om) : f l ≠ 0 := by
-  unfold f
-  refine mul_ne_zero (mul_ne_zero X_ne_zero ?_) (X_sub_C_ne_zero l)
-  simpa using X_sub_C_ne_zero (1 : Om)
-
 end
 
 end IsogenyEstimate.V.RatFuncDerivDenominator
-
-namespace IsogenyEstimate.V
-
-open Polynomial IsogenyEstimate IsogenyEstimate.V.RatFuncDerivDenominator
-
-theorem lopEqCubicMul_holds : LopEqCubicMul := by
-  intro Om _ _ l ξ
-  obtain ⟨n, d, hd, rfl⟩ : ∃ n d : Om[X], d ≠ 0 ∧
-      ξ = algebraMap Om[X] (RatFunc Om) n / algebraMap Om[X] (RatFunc Om) d :=
-    ⟨ξ.num, ξ.denom, ξ.denom_ne_zero, ξ.num_div_denom.symm⟩
-  have inj := RatFunc.algebraMap_injective Om
-  have hd' : algebraMap Om[X] (RatFunc Om) d ≠ 0 := (map_ne_zero_iff _ inj).mpr hd
-  have hf' : algebraMap Om[X] (RatFunc Om) (f l) ≠ 0 := (map_ne_zero_iff _ inj).mpr (f_ne_zero l)
-  have hq : algebraMap Om[X] (RatFunc Om) n / algebraMap Om[X] (RatFunc Om) d /
-      algebraMap Om[X] (RatFunc Om) (f l) =
-      algebraMap Om[X] (RatFunc Om) n / algebraMap Om[X] (RatFunc Om) (d * f l) := by
-    rw [map_mul, div_div]
-  unfold Lop M
-  rw [hq, ratFuncDeriv_div _ _ hd, ratFuncDeriv_div _ _ (mul_ne_zero hd (f_ne_zero l))]
-  simp only [map_mul, map_sub, map_add, derivative_mul]
-  field_simp
-  ring
-
-end IsogenyEstimate.V
 
 namespace IsogenyEstimate.V.RatFuncDerivDenominator
 

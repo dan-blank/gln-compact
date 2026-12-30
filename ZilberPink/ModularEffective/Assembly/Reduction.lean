@@ -30,9 +30,4 @@ theorem leaves_of (wz : DifferentialDeformationProperty → RationalStatement �
     C.weaklyOptimalDegreeBound_of_primeRelationsBaseChange C.primeRelationsBaseChange_holds, fork_holds, cst_holds, low_holds, cnt_holds, pw_of, fin_holds, acc_holds, k2_holds,
     core_true_of_accumulationSpecialization, k1_holds, o1_holds, tree_holds, largeGaloisOrbitBound_imp_complexityBound, top_of, num_of⟩
 
-theorem geo_and_pilaWilkie_and_optimalBound_of_leaves (l : Leaves) : WeaklyOptimalDegreeBound ∧ PW ∧ OptimalSubvarietyBoundOfAbc :=
-  have h := KhovanskiiBound.Final.leaves
-  ⟨(pilaWilkie_and_optimalSubvarietyBound_of l).1, (pilaWilkie_and_optimalSubvarietyBound_of l).2 h.alg h.reg (h.hyp h.alg (h.lowDimApproximation₂ h.alg (h.step h.alg h.exit h.lan)) h.det h.reg)
-    ModularCurvesEffective.K.Final.J5_holds ModularCurvesEffective.matrixEntryBound_holds (ModularCurvesEffective.largeGaloisOrbitBound_of (ModularCurvesEffective.jInvariant_numerical_estimates_of ZilberPinkModular.Z.ramanujan_differential_equations))⟩
-
 end ModularEffective.Final

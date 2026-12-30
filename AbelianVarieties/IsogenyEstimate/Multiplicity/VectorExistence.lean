@@ -1,4 +1,3 @@
-import AbelianVarieties.IsogenyEstimate.Multiplicity.GenericPointStatements
 import AbelianVarieties.IsogenyEstimate.Multiplicity.MatrixSeries
 import AbelianVarieties.IsogenyEstimate.GeneralLemmas.IteratedDerivationBound
 import AbelianVarieties.IsogenyEstimate.Elimination.DescendingInduction
@@ -129,9 +128,6 @@ theorem deg_adj (m i : Fin 3) : ((VectorFieldMatrix ℤ).adjugate m i).totalDegr
 theorem totalDegree_derivation_X_le_three (i : Fin 5) : (D ℤ (X i : FiveVariablePolynomialRing ℤ)).totalDegree ≤ 3 :=
   (IsogenyEstimate.G.IteratedDerivationBound.totalDegree_derivation_le_add_two (X i)).trans (by have := dX (R := ℤ) i; omega)
 
-theorem deg_D2 : (D2 ℤ).totalDegree ≤ 3 :=
-  (totalDegree_sub_le_max_of_le (dpow 3 (dX (R := ℤ) (3 : Fin 5))) (dpow 2 (dX (R := ℤ) (4 : Fin 5)))).trans (by norm_num)
-
 theorem chain {Kf : Type*} [Field Kf] [CharZero Kf] (d : Derivation ℚ Kf Kf) {n : ℕ}
     (η : Fin n → Kf) (P : MvPolynomial (Fin n) ℤ) :
     d (aeval η P) = ∑ j, aeval η (pderiv j P) * d (η j) := by
@@ -175,23 +171,6 @@ theorem det_map (K : Type*) [Field K] (y : Fin 5 → K) :
 end DeterminantDegreeBound
 
 open MvPolynomial IsogenyEstimate IsogenyEstimate.E
-
-theorem derivationCoordExistsUnique_holds : DerivationCoordExistsUnique := by
-  intro K _ _ d y hy
-  classical
-  set A := (VectorFieldMatrix ℤ).map (aeval y) with hA
-  have hdet : IsUnit A.det := by
-    rw [hA, DeterminantDegreeBound.det_map]
-    exact (mul_ne_zero (by norm_num) hy).isUnit
-  set r : Fin 3 → K := fun i => d (y (indexPQR i)) - d (y 0) * aeval y (D ℤ (X (indexPQR i))) with hr
-  refine ⟨Matrix.vecMul r A⁻¹, ?_, ?_⟩
-  · show IsDerivationDefectVector d y (Matrix.vecMul r A⁻¹)
-    rw [DeterminantDegreeBound.isDerivationDefectVector_iff, ← hA, ← hr, Matrix.vecMul_vecMul, Matrix.nonsing_inv_mul _ hdet,
-      Matrix.vecMul_one]
-  · intro n hn
-    change IsDerivationDefectVector d y n at hn
-    rw [DeterminantDegreeBound.isDerivationDefectVector_iff, ← hA, ← hr] at hn
-    rw [← hn, Matrix.vecMul_vecMul, Matrix.mul_nonsing_inv _ hdet, Matrix.vecMul_one]
 
 namespace DeterminantDegreeBound
 
@@ -254,45 +233,5 @@ theorem core {Kf : Type*} [Field Kf] [CharZero Kf] (d : Derivation ℚ Kf Kf) (�
     field_simp
 
 end DeterminantDegreeBound
-
-theorem derivationCoordMemFrac_of_E6b (h6 : IsogenyEstimate.E.E6b) : DerivationCoordMemFrac := by
-  intro F _ _ x z δ ξ lam mu m Kf _ _ η d i hδ hS hG hu hi hD
-  have hTri := hS.2.2.2.1
-  have hLP := hS.2.1
-  have hu' := hu
-  simp only [uu] at hu'
-  have hq := right_ne_zero_of_mul hu'
-  have hy := right_ne_zero_of_mul (left_ne_zero_of_mul hu')
-  have hΔ := left_ne_zero_of_mul (left_ne_zero_of_mul hu')
-  have hE := h6 F Kf z δ ξ m η d i (by omega) hTri hG hΔ hi hD
-  choose G hGd hGe using hE
-  have hdD2 : ∀ L : Fin 5 → MvPolynomial (Fin 10) ℤ, (∀ i, (L i).totalDegree ≤ 1) →
-      (map (algebraMap ℤ ℚ) (bind₁ L (D2 ℤ))).totalDegree ≤ 3 := fun L hL =>
-    (DeterminantDegreeBound.deg_map_le _ _).trans ((DeterminantDegreeBound.deg_bind_le L hL _).trans DeterminantDegreeBound.deg_D2)
-  have hLy : ∀ i : Fin 5, (lam (Fin.castAdd 5 i)).totalDegree ≤ 1 :=
-    fun i => ((hLP.1 _).1).totalDegree_le
-  have hLq : ∀ i : Fin 5, (lam (Fin.natAdd 5 i)).totalDegree ≤ 1 :=
-    fun i => ((hLP.1 _).1).totalDegree_le
-  refine ⟨fun n hn k => ?_, fun n hn k => ?_⟩
-  · obtain ⟨N, hN, hNk⟩ := DeterminantDegreeBound.core d η _ hΔ G (10 * δ) hGd hGe _ hLy hy n hn k
-    refine ⟨N * map (algebraMap ℤ ℚ) (bind₁ (fun i => lam (Fin.natAdd 5 i)) (D2 ℤ)), ?_, ?_⟩
-    · exact (DeterminantDegreeBound.totalDegree_mul_le_add_of_le hN (hdD2 _ hLq)).trans (by omega)
-    · have e1 : yAt lam η = fun i => aeval η (lam (Fin.castAdd 5 i)) := rfl
-      have e2 : genericQ lam η = fun i => aeval η (lam (Fin.natAdd 5 i)) := rfl
-      rw [hNk, pow_one, uu, map_mul, aeval_map_algebraMap, aeval_bind₁]
-      rw [e1] at hy
-      rw [e2] at hq
-      rw [e1, e2]
-      field_simp
-  · obtain ⟨N, hN, hNk⟩ := DeterminantDegreeBound.core d η _ hΔ G (10 * δ) hGd hGe _ hLq hq n hn k
-    refine ⟨N * map (algebraMap ℤ ℚ) (bind₁ (fun i => lam (Fin.castAdd 5 i)) (D2 ℤ)), ?_, ?_⟩
-    · exact (DeterminantDegreeBound.totalDegree_mul_le_add_of_le hN (hdD2 _ hLy)).trans (by omega)
-    · have e1 : yAt lam η = fun i => aeval η (lam (Fin.castAdd 5 i)) := rfl
-      have e2 : genericQ lam η = fun i => aeval η (lam (Fin.natAdd 5 i)) := rfl
-      rw [hNk, pow_one, uu, map_mul, aeval_map_algebraMap, aeval_bind₁]
-      rw [e1] at hy
-      rw [e2] at hq
-      rw [e1, e2]
-      field_simp
 
 end IsogenyEstimate.M

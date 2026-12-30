@@ -86,43 +86,6 @@ theorem legendre_j_map {R S : Type} [Field R] [Field S] (φ : R →+* S) (l : R)
     (IsogenyEstimate.Leg (φ l)).c₄ ^ 3 / (IsogenyEstimate.Leg (φ l)).Δ = φ ((IsogenyEstimate.Leg l).c₄ ^ 3 / (IsogenyEstimate.Leg l).Δ) := by
   rw [← leg_map, WeierstrassCurve.map_c₄, WeierstrassCurve.map_Δ, map_div₀, map_pow]
 
-theorem legendre_j_eq_of_parameter {K : Type} [Field K] [CharZero K] (W : WeierstrassCurve K)
-    (l' : AlgebraicClosure K) (hleg : IsogenyEstimate.TranscendenceArgument.IsLeg W l') :
-    (IsogenyEstimate.Leg l').c₄ ^ 3 / (IsogenyEstimate.Leg l').Δ =
-      algebraMap K (AlgebraicClosure K) (W.c₄ ^ 3 / W.Δ) := by
-  obtain ⟨Cv, hCv⟩ := hleg
-  have hu : (↑Cv.u⁻¹ : AlgebraicClosure K) ≠ 0 := Units.ne_zero _
-  rw [← hCv, WeierstrassCurve.variableChange_c₄, WeierstrassCurve.variableChange_Δ,
-    WeierstrassCurve.baseChange, WeierstrassCurve.map_c₄, WeierstrassCurve.map_Δ, map_div₀,
-    map_pow]
-  rcases eq_or_ne (algebraMap K (AlgebraicClosure K) W.Δ) 0 with h | h
-  · rw [h]; simp
-  · field_simp
-
-theorem legendreNoCM_of (hG1b : ZilberPinkModularCurves.G.G1b) : ZilberPinkModularCurves.G.LegendreNoCM := by
-  intro F hF l hncm l' hleg ι L hcub β hβ
-  by_contra hne
-  have hβ' : β ∉ Set.range (Int.cast : ℤ → ℂ) := by
-    rintro ⟨n, rfl⟩; exact hne ⟨n, rfl⟩
-  have hcm : ZilberPinkModularCurves.IsCMValue (ZilberPinkModularCurves.P.latticeJInvariant L) := (ZilberPinkModularCurves.J.isCMIffLatticeEndomorphism_holds _).2 ⟨L, rfl, β, hβ', hβ⟩
-  have hj : ZilberPinkModularCurves.P.latticeJInvariant L = (ι.comp (algebraMap F (AlgebraicClosure F)))
-      ((IsogenyEstimate.Leg l).c₄ ^ 3 / (IsogenyEstimate.Leg l).Δ) := by
-    rw [ZilberPinkModularCurves.J.latticeJInvariant_holds.2.1 L (ι l') hcub, legendre_j_map, legendre_j_eq_of_parameter _ l' hleg]
-    rfl
-  have hx : ((IsogenyEstimate.Leg (l : ℂ)).c₄ ^ 3 / (IsogenyEstimate.Leg (l : ℂ)).Δ) =
-      algebraMap F ℂ ((IsogenyEstimate.Leg l).c₄ ^ 3 / (IsogenyEstimate.Leg l).Δ) := legendre_j_map (algebraMap F ℂ) l
-  have : Algebra.IsAlgebraic ℚ F := Algebra.IsAlgebraic.of_finite ℚ F
-  obtain ⟨σ, hσ⟩ := ZilberPinkModularCurves.C.embeddingExtension_holds ℚ F ((ι.comp (algebraMap F (AlgebraicClosure F))).toRatAlgHom)
-    (IsScalarTower.toAlgHom ℚ F ℂ)
-  have hσx : σ (ZilberPinkModularCurves.P.latticeJInvariant L) = (IsogenyEstimate.Leg (l : ℂ)).c₄ ^ 3 / (IsogenyEstimate.Leg (l : ℂ)).Δ := by
-    rw [hj, hx]
-    exact congrArg (fun φ : F →ₐ[ℚ] ℂ => φ ((IsogenyEstimate.Leg l).c₄ ^ 3 / (IsogenyEstimate.Leg l).Δ)) hσ
-  obtain ⟨N, hN2, hN⟩ := (ZilberPinkModularCurves.J.isCMIffModularRelSelf_holds _).1 hcm
-  have h2 := hG1b σ.toRingHom N _ _ hN
-  simp only [AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom] at h2
-  rw [hσx] at h2
-  exact hncm ((ZilberPinkModularCurves.J.isCMIffModularRelSelf_holds _).2 ⟨N, hN2, h2⟩)
-
 end
 
 end ZilberPinkModularCurves.G.LegendreParameterAndFactorials
@@ -130,7 +93,5 @@ end ZilberPinkModularCurves.G.LegendreParameterAndFactorials
 namespace ZilberPinkModularCurves.G
 
 theorem legendreParameterDegree_holds : LegendreParameterDegree := LegendreParameterAndFactorials.deg_leg
-
-theorem legendreNoCM_of_G1b (h : G1b) : LegendreNoCM := LegendreParameterAndFactorials.legendreNoCM_of h
 
 end ZilberPinkModularCurves.G

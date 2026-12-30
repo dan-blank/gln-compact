@@ -14,13 +14,13 @@ The changes in this repo are produced using static analysis and LLMs.
 
 ## Progress
 
-So far 52,597 code lines fewer $`\color{green}{\text{(−0.3\%)}}`$ than in the original, and 4,499 theorems fewer $`\color{green}{\text{(−0.4\%)}}`$. Worked on: 5 of 15 folders.
+So far 83,035 code lines fewer $`\color{green}{\text{(−0.5\%)}}`$ than in the original, and 6,249 theorems fewer $`\color{green}{\text{(−0.5\%)}}`$. Worked on: 6 of 15 folders.
 
 | Folder | Code lines<br>before | <br>now (%) | Theorems<br>before | <br>now (%) |
 |:--|--:|--:|--:|--:|
-| **All** | 16,369,609 | 16,317,012 $`\color{green}{\text{(−0.3\%)}}`$ | 1,199,619 | 1,195,120 $`\color{green}{\text{(−0.4\%)}}`$ |
-| [AbelianVarieties](https://github.com/dan-blank/gln-compact/tree/main/AbelianVarieties) | 355,115 | 354,700 $`\color{green}{\text{(−0.1\%)}}`$ | 25,262 | same |
-| &nbsp;&nbsp;└&nbsp;[IsogenyEstimate](https://github.com/dan-blank/gln-compact/tree/main/AbelianVarieties/IsogenyEstimate)&nbsp;✓ | 43,350 | 42,935 $`\color{green}{\text{(−1.0\%)}}`$ | 2,469 | same |
+| **All** | 16,369,609 | 16,286,574 $`\color{green}{\text{(−0.5\%)}}`$ | 1,199,619 | 1,193,370 $`\color{green}{\text{(−0.5\%)}}`$ |
+| [AbelianVarieties](https://github.com/dan-blank/gln-compact/tree/main/AbelianVarieties) | 355,115 | 325,054 $`\color{green}{\text{(−8.5\%)}}`$ | 25,262 | 23,545 $`\color{green}{\text{(−6.8\%)}}`$ |
+| &nbsp;&nbsp;└&nbsp;[IsogenyEstimate](https://github.com/dan-blank/gln-compact/tree/main/AbelianVarieties/IsogenyEstimate)&nbsp;✓ | 43,350 | 13,289 $`\color{green}{\text{(−69.3\%)}}`$ | 2,469 | 752 $`\color{green}{\text{(−69.5\%)}}`$ |
 | &nbsp;&nbsp;└&nbsp;the&nbsp;rest | 311,765 | same | 22,793 | same |
 | [AlgebraicGeometry](https://github.com/dan-blank/gln-compact/tree/main/AlgebraicGeometry) | 880,912 | 828,694 $`\color{green}{\text{(−5.9\%)}}`$ | 49,292 | 44,793 $`\color{green}{\text{(−9.1\%)}}`$ |
 | &nbsp;&nbsp;└&nbsp;[CurvesAndAbelianSchemes](https://github.com/dan-blank/gln-compact/tree/main/AlgebraicGeometry/CurvesAndAbelianSchemes)&nbsp;✓ | 736,644 | 684,426 $`\color{green}{\text{(−7.1\%)}}`$ | 41,493 | 36,994 $`\color{green}{\text{(−10.8\%)}}`$ |
@@ -32,10 +32,11 @@ So far 52,597 code lines fewer $`\color{green}{\text{(−0.3\%)}}`$ than in the 
 | &nbsp;&nbsp;└&nbsp;[Compatibility](https://github.com/dan-blank/gln-compact/tree/main/ForMathlib/Compatibility) | 3,461 | same | 1,409 | same |
 | &nbsp;&nbsp;└&nbsp;the&nbsp;rest | 85,402 | same | 8,015 | same |
 | [GaussianModel](https://github.com/dan-blank/gln-compact/tree/main/GaussianModel) | 2,914,985 | 2,914,942 $`\color{green}{\text{(−0.001\%)}}`$ | 305,730 | same |
-| all others, unchanged | 8,306,991 | same | 602,829 | same |
+| [ZilberPink](https://github.com/dan-blank/gln-compact/tree/main/ZilberPink) | 158,620 | 157,828 $`\color{green}{\text{(−0.5\%)}}`$ | 8,877 | 8,844 $`\color{green}{\text{(−0.4\%)}}`$ |
+| all others, unchanged | 8,148,371 | same | 593,952 | same |
 
 <details>
-<summary>The others, unchanged: 10 folders and Challenge.lean</summary>
+<summary>The others, unchanged: 9 folders and Challenge.lean</summary>
 
 | Folder | Code lines | Theorems |
 |:--|--:|--:|
@@ -48,12 +49,11 @@ So far 52,597 code lines fewer $`\color{green}{\text{(−0.3\%)}}`$ than in the 
 | [PadicHodgeTheory](https://github.com/dan-blank/gln-compact/tree/main/PadicHodgeTheory) | 31,398 | 2,499 |
 | [Reciprocity](https://github.com/dan-blank/gln-compact/tree/main/Reciprocity) | 1,509,894 | 109,144 |
 | [Results](https://github.com/dan-blank/gln-compact/tree/main/Results) | 167,509 | 12,750 |
-| [ZilberPink](https://github.com/dan-blank/gln-compact/tree/main/ZilberPink) | 158,620 | 8,877 |
 | Challenge.lean | 26,169 | 448 |
 
 </details>
 
-Code lines: without blank lines (1,824,571, in the original 1,832,537) and comment lines (7, in the original 1). Theorems: `theorem` and `lemma`, private ones too.
+Code lines: without blank lines (1,821,321, in the original 1,832,537) and comment lines (7, in the original 1). Theorems: `theorem` and `lemma`, private ones too.
 
 ✓: after the changes all files of the folder compile with Lean 4.34.1. Without it: no compile of the whole folder is on record.
 
@@ -68,6 +68,7 @@ Steps: clear fixes (deprecated names, unused `simp` arguments, tactics without e
 |:--|:--|:--|:--|
 | 2026-12-30 | clear fixes, 865 edits | 43,350 → 42,937 $`\color{green}{\text{(−1.0\%)}}`$ | 2,469 |
 | 2026-12-30 | assume: AbelianVarieties/IsogenyEstimate, 41 assumptions | 42,937 → 42,935 $`\color{green}{\text{(−0.005\%)}}`$ | 2,469 |
+| 2026-12-30 | unused, 2,103 declarations | 42,935 → 13,289 $`\color{green}{\text{(−69.0\%)}}`$ | 2,469 → 752 $`\color{green}{\text{(−69.5\%)}}`$ |
 
 **[AlgebraicGeometry/CurvesAndAbelianSchemes](https://github.com/dan-blank/gln-compact/commits/main/AlgebraicGeometry/CurvesAndAbelianSchemes)**
 

@@ -314,7 +314,4 @@ theorem U3d_holds : IsogenyEstimate.TranscendenceArgument.U.U3d := by
   intro l L L' M hf h0 h1
   exact UniformisationDescent.u3d l L L' M hf h0 h1
 
-theorem U3_holds : IsogenyEstimate.TranscendenceArgument.U.U3 :=
-  ⟨U3a_holds, U3b_holds, U3c_holds, U3d_holds, U3e_holds⟩
-
 end IsogenyEstimate.TranscendenceArgument

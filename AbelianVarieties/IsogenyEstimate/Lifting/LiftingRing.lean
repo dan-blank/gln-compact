@@ -82,9 +82,6 @@ def serHom {A L : Type} [CommRing A] [CommRing L] [Algebra ℚ L] (D : Derivatio
     obtain ⟨Φ, hΦ⟩ := (IsogenyEstimate.G.G3i_holds A L D α).1
     simp only [← hΦ, map_add]
 
-theorem serHom_apply {A L : Type} [CommRing A] [CommRing L] [Algebra ℚ L] (D : Derivation ℤ A A)
-    (α : A →+* L) (b : A) : serHom D α b = IsogenyEstimate.G.derivSeries D α b := rfl
-
 theorem eval_fR {R : Type*} [CommRing R] (l u : R) : (fR l).eval u = u * (u - 1) * (u - l) := by
   simp [fR]
 

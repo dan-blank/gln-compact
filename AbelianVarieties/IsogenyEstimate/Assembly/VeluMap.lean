@@ -80,49 +80,10 @@ theorem veluDataCommutesFieldMap_proof : VeluDataCommutesFieldMap := by
     exact finprod_mem_congr rfl (fun T _ => by rw [hxc]; simp)
 
 
-open Polynomial in
-theorem twoTorsionFieldDegreeLe_holds : TwoTorsionFieldDegreeLe := by
-  intro K _ _ W
-  have hsplit : ((W.twoTorsionPolynomial.toPoly).map (algebraMap K (AlgebraicClosure K))).Splits :=
-    IsAlgClosed.splits _
-  have : Fact ((W.twoTorsionPolynomial.toPoly).map (algebraMap K (AlgebraicClosure K))).Splits := ⟨hsplit⟩
-  have : (W.twoTorsionPolynomial.toPoly).IsSplittingField K (TwoTorsionField W) :=
-    IntermediateField.adjoin_rootSet_isSplittingField hsplit
-  have : Normal K (W.twoTorsionPolynomial.toPoly).SplittingField :=
-    Normal.of_isSplittingField (W.twoTorsionPolynomial.toPoly)
-  have : IsGalois K (W.twoTorsionPolynomial.toPoly).SplittingField := {}
-  have h1 : Nat.card (W.twoTorsionPolynomial.toPoly).Gal =
-      Module.finrank K (W.twoTorsionPolynomial.toPoly).SplittingField :=
-    IsGalois.card_aut_eq_finrank K _
-  have h2 : Module.finrank K (TwoTorsionField W) = Module.finrank K (W.twoTorsionPolynomial.toPoly).SplittingField :=
-    (IsSplittingField.algEquiv (TwoTorsionField W) (W.twoTorsionPolynomial.toPoly)).toLinearEquiv.finrank_eq
-  have h3 : Nat.card (W.twoTorsionPolynomial.toPoly).Gal ≤
-      Nat.card (Equiv.Perm ((W.twoTorsionPolynomial.toPoly).rootSet (AlgebraicClosure K))) :=
-    Nat.card_le_card_of_injective _ (Gal.galActionHom_injective (W.twoTorsionPolynomial.toPoly) (AlgebraicClosure K))
-  have h4 : Nat.card ((W.twoTorsionPolynomial.toPoly).rootSet (AlgebraicClosure K)) ≤ 3 := by
-    rw [Nat.card_coe_set_eq]
-    refine (Polynomial.ncard_rootSet_le _ _).trans ?_
-    exact (Cubic.natDegree_of_a_ne_zero (by simp [WeierstrassCurve.twoTorsionPolynomial])).le
-  have h5 : Nat.card (Equiv.Perm ((W.twoTorsionPolynomial.toPoly).rootSet (AlgebraicClosure K))) ≤ 6 := by
-    rw [Nat.card_perm]
-    exact (Nat.factorial_le h4).trans (by decide)
-  have h6 : Module.finrank K (TwoTorsionField W) ≤ 6 := by omega
-  have h7 : Module.finrank ℚ K * Module.finrank K (TwoTorsionField W) = Module.finrank ℚ (TwoTorsionField W) :=
-    Module.finrank_mul_finrank ℚ K (TwoTorsionField W)
-  rw [← h7]
-  nlinarith
-
-
-
 end IsogenyEstimate.F.TaylorEvaluationLemmas
 
 namespace IsogenyEstimate.F
 
 theorem veluDataCommutesFieldMap_holds : VeluDataCommutesFieldMap := TaylorEvaluationLemmas.veluDataCommutesFieldMap_proof
-
-theorem veluCommutesFieldMap_holds : VeluCommutesFieldMap := fun Om Om' _ _ _ _ _ _ φ l m hm C _ =>
-  (veluDataCommutesFieldMap_holds Om Om' φ l m hm C).1
-
-theorem twoTorsionFieldDegreeLe_holds₂ : TwoTorsionFieldDegreeLe := TaylorEvaluationLemmas.twoTorsionFieldDegreeLe_holds
 
 end IsogenyEstimate.F

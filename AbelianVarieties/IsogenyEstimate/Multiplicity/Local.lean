@@ -142,9 +142,6 @@ theorem matrixReduction_smul {c : K} (hc : 0 ≤ v c) {A : Matrix (Fin 3) (Fin 3
     (c • A).map (red v) = red v c • A.map (red v) := by
   ext i j; simp only [map_apply, Matrix.smul_apply, smul_eq_mul]; exact red_mul hc (hA i j)
 
-theorem isIntegralMatrix_add₂ {A B : Matrix (Fin 3) (Fin 3) K} (hA : IsIntegralMatrix₈ (v := v) A) (hB : IsIntegralMatrix₈ (v := v) B) :
-    IsIntegralMatrix₈ (v := v) (A + B) := fun i j => int_add (hA i j) (hB i j)
-
 theorem isIntegralMatrix_sub₂ {A B : Matrix (Fin 3) (Fin 3) K} (hA : IsIntegralMatrix₈ (v := v) A) (hB : IsIntegralMatrix₈ (v := v) B) :
     IsIntegralMatrix₈ (v := v) (A - B) := fun i j => by
   simp only [Matrix.sub_apply, sub_eq_add_neg]; exact int_add (hA i j) (int_neg (hB i j))
