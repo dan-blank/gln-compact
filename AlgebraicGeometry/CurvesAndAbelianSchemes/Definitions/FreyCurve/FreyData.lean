@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2024 Kevin Buzzard, Ruben Van de Velde, Pietro Monticone. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Ported from the Imperial College London FLT formalization
+(https://github.com/ImperialCollegeLondon/FLT, blueprint §2.5–2.6).
+-/
 import Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
 import Mathlib.Algebra.Field.ZMod
 import Mathlib.Algebra.GCDMonoid.Nat

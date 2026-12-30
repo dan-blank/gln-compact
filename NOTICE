@@ -1,0 +1,54 @@
+gln-compact
+
+This repository is a modified version of gln (https://github.com/constantterm/gln),
+starting from its commit 9924a353b of 29 December 2026 (tag `original`). gln was
+published anonymously and names no copyright holder; it is referred to here as the
+work of the authors of constantterm/gln.
+
+This repository is licensed under the Apache License, Version 2.0 (see the file
+LICENSE). Files have been changed since that commit; the git history from the tag
+`original` onwards shows which files, and how.
+
+gln does not state an origin for the material listed below. The items were added in
+this version, because the text corresponds closely to earlier published work. The
+list is not complete: other parts of this repository may also correspond to
+published work. Corrections are welcome.
+
+1. Fermat's Last Theorem in Lean 4
+   https://github.com/anthropics/fermats-last-theorem
+   Copyright 2026 Anthropic, PBC
+   Licensed under the Apache License, Version 2.0.
+
+   Large parts of AlgebraicGeometry/CurvesAndAbelianSchemes correspond to files of
+   this release, in many places word for word, and appear to derive from it.
+
+   The NOTICE of that release names further works from which portions of it are
+   derived. Items 2 and 3 repeat those entries that concern material also found in
+   this repository. The file ATTRIBUTION.md lists the files.
+
+2. The FLT project, the Lean formalisation of Fermat's Last Theorem led by Kevin
+   Buzzard at Imperial College London
+   https://github.com/ImperialCollegeLondon/FLT
+   Copyright (c) 2024-2026 Kevin Buzzard, Andrew Yang, Matthew Jasper, Salvatore
+   Mercuri, Javier López-Contreras, Madison Crim, Yaël Dillies, David Ledvinka,
+   Ruben Van de Velde and the other authors named in the per-file notices (Anatole
+   Dedecker, Bhavik Mehta, Bryan Wang Peng Jun, David Renshaw, James Sundstrom,
+   Michael Rothgang, Pietro Monticone, William Coram), and the FLT project
+   contributors.
+   Released under the Apache License, Version 2.0.
+
+3. Mathlib
+   https://github.com/leanprover-community/mathlib4
+   Copyright (c) the respective Mathlib authors, as recorded in the headers of the
+   Mathlib source files.
+   Released under the Apache License, Version 2.0.
+
+4. Alpöge–Anonymous–Claude Lean proofs: readable edition
+   https://github.com/AndrewVSutherland/alpoge-anon-claude
+   Original source: Copyright 2026 Levent Alpöge
+   Readable edition: Copyright 2026 Andrew V. Sutherland
+   Licensed under the Apache License, Version 2.0.
+
+   Large parts of AbcConjecture, ZilberPink and AlgebraicGeometry/Resolution, and
+   some of AbelianVarieties, correspond to this work: statements and proofs are the
+   same there apart from names.

@@ -6,6 +6,8 @@ Since building the thing is quite compute heavy (see https://math.mit.edu/%7Edre
 
 Like the original, it is licensed under the Apache License 2.0; see [`LICENSE`](LICENSE).
 
+Parts of this repository correspond to earlier published work, among it Anthropic's [Fermat's Last Theorem in Lean 4](https://github.com/anthropics/fermats-last-theorem) and, through it, the FLT project and Mathlib; see [`NOTICE`](NOTICE) and [`ATTRIBUTION.md`](ATTRIBUTION.md).
+
 The original readme is below:
 
 ----
