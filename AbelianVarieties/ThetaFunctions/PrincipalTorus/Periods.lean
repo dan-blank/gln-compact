@@ -6,7 +6,9 @@ import AbelianVarieties.ThetaFunctions.Algebraization.GroupStructure
 import AbelianVarieties.ThetaFunctions.Polarisation.Law
 import AbelianVarieties.ThetaFunctions.ThetaModels.Defs
 import AbelianVarieties.ThetaFunctions.ThetaModel.CoordinateAction
-import AbelianVarieties.ThetaFunctions.PrincipalTorus.AlgebraizationOfTorus
+import AbelianVarieties.ThetaFunctions.Algebraization.Torus
+import AbelianVarieties.ThetaFunctions.Algebraization.ConjugatePoints
+import AbelianVarieties.ThetaFunctions.Algebraization.UniformizationExponential
 
 set_option linter.unusedSectionVars false
 namespace ThetaUniformization.AlgebraizationOfTorus
@@ -58,26 +60,5 @@ theorem tor (h : ComplexPlaceModel e Ω c ε θ) : Tor e (PeriodLattice₂ Ω) (
   obtain ⟨a, rfl⟩ := tor_rat h.sg z n n0 m
   obtain ⟨t, -, ht⟩ := exists_hvec_four_eq_smul_vq h a
   exact ⟨t, _, ht⟩
-
-theorem exists_equivariant_torsion_uniformization (h : ComplexPlaceModel e Ω c ε θ) (co : ActsOnThetaCoordinates ε θ Φ) :
-    ∃ (A : AbVar L) (d u : _) (π : RationalVectorPair (Fin g) ⧸ IntegralVectors₂ (Fin g) →+ Geo A),
-      IsUniformization₂ e A d (PeriodLattice₂ Ω) (hvec 4 Ω) u ∧ (∀ a : RationalVectorPair (Fin g), AdditiveValuedPoints.map A e rfl (π a) = u (per Ω (re a))) ∧
-      Function.Injective π ∧ (∀ P, IsOfFinAddOrder P → P ∈ π.range) ∧
-      ∀ τ y, π (Φ τ y) = τ • π y := by
-  obtain ⟨P, hP⟩ := h.sg.exists_equiv
-  refine ab_of (tor h) (.mk' (fun a => per Ω (re a)) fun a b => by
-    rw [← per_add₂]
-    refine congrArg (per Ω) ?_
-    ext <;> simp [ThetaAlgebraization.re]) (fun a => ?_) (tor_rat h.sg) WAll.exists_den Φ fun τ σ s a a' q => ?_
-  · refine (exists_congr fun l => ?_).trans WAll.re_lat.symm
-    change per Ω _ = per Ω _ ↔ _
-    rw [← hP, P.injective.eq_iff, eq_comm]
-  · obtain ⟨x, -, hx⟩ := co τ a a' q
-    obtain ⟨t, -, ht⟩ := exists_hvec_four_eq_smul_vq h a
-    obtain ⟨t', t0, ht'⟩ := exists_hvec_four_eq_smul_vq h a'
-    refine ⟨σ t * e x / t', funext fun b => ?_⟩
-    change σ (hvec 4 Ω (per Ω (re a)) b) = _ * hvec 4 Ω (per Ω (re a')) b
-    simp only [ht, ht', Pi.smul_apply, smul_eq_mul, map_mul, s, congrFun hx b]
-    field_simp
 
 end ThetaUniformization.AlgebraizationOfTorus

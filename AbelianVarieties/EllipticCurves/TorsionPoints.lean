@@ -1,5 +1,4 @@
 import AbelianVarieties.EllipticCurves.VeluSum
-import AbelianVarieties.EllipticCurves.InvariantDifferential
 
 namespace Map
 open WeierstrassCurve Polynomial
@@ -238,9 +237,6 @@ theorem bijective_nsmul_E₁ {Q : W.toAffine.Point} (hQ : Q ∈ E₁ W v) :
     rw [eval₂_eq_eval_map]
     simp [show q.map (algebraMap v.integer k) = _ from hq, ((if_pos e).mp (h Q h0)).2]
 
-theorem exists_nsmul_eq_of_mem_E₁ {Q : W.toAffine.Point} (hQ : Q ∈ E₁ W v) :
-    ∃ P ∈ E₁ W v, m • P = Q := (bijective_nsmul_E₁ v hm hQ).1
-
 theorem eq_zero_of_mem_E₁ {P : W.toAffine.Point} (hP : P ∈ E₁ W v) (h : m • P = 0) : P = 0 :=
   (bijective_nsmul_E₁ v hm hP).2 h
 end
@@ -293,25 +289,5 @@ theorem card_torsion (W : WeierstrassCurve k) [W.IsElliptic] {m : ℕ} (hm : (m 
     · exact (hQ₂ (add_eq_zero_iff_eq_neg.2 (by rw [← h0 T', ← smul_neg, ← e, h0, h0]))).elim
   · obtain ⟨P, hP, -, e⟩ := (isRoot_iff h hQ).1 (hp.monic.mem_rootSet.1 x.2)
     exact ⟨⟨P - P₀, by rw [nsmul_sub, hP, hP₀, sub_self]⟩, Subtype.ext (by simpa)⟩
-
-omit [W.IsElliptic] [IsAlgClosed k] in
-theorem isSeparable_of_torsion {m : ℕ} (hm : (m : k) ≠ 0) {P : Pt W (AlgebraicClosure k)}
-    (hP : m • P = 0) : IsSeparable k (xc P) ∧ IsSeparable k (yc P) := by
-  obtain ⟨r, hx, hy⟩ := exists_pow_smul_mem (L := separableClosure k (AlgebraicClosure k)) W P
-    fun σ => by
-      have := separableClosure.isPurelyInseparable k (AlgebraicClosure k)
-      obtain rfl : σ = 1 := AlgEquiv.coe_toAlgHom_injective (Subsingleton.elim ..)
-      cases P <;> rfl
-  have hc : (ringExpChar k ^ r).Coprime m := by
-    generalize hp : ringExpChar k = p
-    obtain _ | hp := hp ▸ ringExpChar.expChar k
-    · simp
-    · exact (hp.coprime_iff_not_dvd.2 (mt (CharP.cast_eq_zero_iff k p m).2 hm)).pow_left r
-  obtain ⟨n, hn⟩ := AddSubgroup.mem_zmultiples_iff.1 (mem_zmultiples_nsmul_iff.2
-    (hc.coprime_dvd_right (addOrderOf_dvd_of_nsmul_eq_zero hP)))
-  obtain ⟨Q, rfl⟩ := hn ▸ zsmul_mem
-    (mem_range_ptMap (separableClosure k (AlgebraicClosure k)).val hx hy) n
-  rw [xCoord_ptMap, yCoord_ptMap]
-  exact ⟨Subtype.property _, Subtype.property _⟩
 
 end Map

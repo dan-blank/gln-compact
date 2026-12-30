@@ -56,43 +56,4 @@ lemma IsMaxUnram.mem_range {y : Ω}
   rw [map_div₀, map_div₀, ← hk, ← hk']
   simp [h0]
 
-theorem IsMaxUnram.val_map_lt_one (σ : Gal(Ω/F)) {x : Ω} (hx : w x < 1) : w (σ x) < 1 := by
-  wlog hs : IsSeparable F x generalizing x
-  · obtain ⟨q, hq⟩ := ExpChar.exists F
-    obtain ⟨n, y, hy⟩ := IsPurelyInseparable.pow_mem (separableClosure F Ω) q x
-    have hq := (expChar_pow_pos F q n).ne'
-    have := this (x := x ^ q ^ n) (by rwa [map_pow, pow_lt_one_iff hq]) (hy ▸ y.2)
-    rwa [map_pow, map_pow, pow_lt_one_iff hq] at this
-  obtain rfl | h0 := eq_or_ne x 0
-  · simp
-  let S := ((minpoly F x).aroots Ω).toFinset
-  have hS {r} : r ∈ S ↔ ∃ τ : Gal(Ω/F), τ x = r := Multiset.mem_toFinset.trans mem_aroots_minpoly
-  obtain ⟨x₀, hx₀, hm⟩ := S.exists_max_image w ⟨x, hS.2 ⟨1, rfl⟩⟩
-  let T := S.filter (w · = w x₀)
-  have hT {r} (hr : r ∈ T) : ∃ τ : Gal(Ω/F), τ x = r := hS.1 (Finset.mem_filter.1 hr).1
-  have key (τ : Gal(Ω/F)) : (∀ r ∈ T, τ r ∈ T) ∨ w (τ (∏ r ∈ T, r)) < w (∏ r ∈ T, r) := by
-    have hτ (r) (hr : r ∈ T) : τ r ∈ S := have ⟨ρ, e⟩ := hT hr; hS.2 ⟨τ * ρ, congrArg τ e⟩
-    refine or_iff_not_imp_left.2 fun H => ?_
-    push Not at H
-    simp only [map_prod]
-    refine Finset.prod_lt_prod₀ (fun r hr => ?_)
-      (fun r hr => (hm _ (hτ r hr)).trans_eq (Finset.mem_filter.1 hr).2.symm)
-      (H.imp fun r hr => ⟨hr.1, ((hm _ (hτ r hr.1)).lt_of_ne fun e =>
-        hr.2 (Finset.mem_filter.2 ⟨hτ r hr.1, e⟩)).trans_eq (Finset.mem_filter.1 hr.1).2.symm⟩)
-    obtain ⟨ρ, rfl⟩ := hT hr
-    simpa [zero_lt_iff]
-  obtain ⟨a, ha⟩ := hmax.mem_range harch (y := ∏ r ∈ T, r)
-    (prod_mem (S := separableClosure F Ω) fun r hr => by
-      obtain ⟨ρ, rfl⟩ := hT hr
-      exact hs.map (ρ : Ω →ₐ[F] Ω) ρ.injective)
-    fun τ => (key τ).imp_left fun h => by
-      rw [map_prod, ← Finset.prod_image (f := fun r => r) τ.injective.injOn,
-        Finset.eq_of_subset_of_card_le (Finset.image_subset_iff.2 h)
-          (Finset.card_image_of_injective _ τ.injective).ge]
-  obtain ⟨ρ, rfl⟩ := hS.1 hx₀
-  have e (τ : Gal(Ω/F)) : w (τ x) = w (ρ x) := by
-    have := (key (τ * ρ⁻¹)).resolve_right (by simp [← ha]) _ (Finset.mem_filter.2 ⟨hx₀, rfl⟩)
-    simpa using (Finset.mem_filter.1 this).2
-  exact ((e σ).trans (e 1).symm).trans_lt hx
-
 end Map

@@ -1,5 +1,4 @@
 import AbelianVarieties.EllipticCurves.Reduction
-import AbelianVarieties.EllipticCurves.LiouvilleTheorem
 
 namespace Map
 open WeierstrassCurve Polynomial

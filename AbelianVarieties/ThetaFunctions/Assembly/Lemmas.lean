@@ -1,5 +1,4 @@
 import AbelianVarieties.ThetaFunctions.Assembly.All
-import AbelianVarieties.ThetaFunctions.PrincipalTorus.ModelOnTorus
 import AbelianVarieties.ThetaFunctions.Algebraization.UniformizationDefs
 import AbelianVarieties.ThetaFunctions.ThetaModel.CoordinateAction
 import AbelianVarieties.ThetaFunctions.Algebraization.LawPart02
@@ -7,7 +6,6 @@ import AbelianVarieties.ThetaFunctions.Algebraization.PolynomialLemmas
 import AbelianVarieties.ThetaFunctions.Algebraization.SegreProduct
 import AbelianVarieties.ThetaFunctions.Algebraization.ConjugatePoints
 import AbelianVarieties.ThetaFunctions.Algebraization.UniformizationExponential
-import AbelianVarieties.ThetaFunctions.FieldEmbeddings.ConjugateEmbeddings
 import AbelianVarieties.ThetaFunctions.FieldEmbeddings.ExtendAutomorphism
 import AbelianVarieties.ThetaFunctions.GeometricPoints.BaseChange
 import AbelianVarieties.ThetaFunctions.Algebraization.AdditionRelations
@@ -15,5 +13,4 @@ import AbelianVarieties.ThetaFunctions.Chow.DescentOfEquations
 import AbelianVarieties.ThetaFunctions.Algebraization.VarietyExists
 import AbelianVarieties.ThetaFunctions.Algebraization.GroupStructure
 import AbelianVarieties.ThetaFunctions.Algebraization.Torus
-import AbelianVarieties.ThetaFunctions.PrincipalTorus.AlgebraizationOfTorus
 import AbelianVarieties.ThetaFunctions.PrincipalTorus.Periods

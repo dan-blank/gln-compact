@@ -5,14 +5,6 @@ open WeierstrassCurve Polynomial
 open scoped Classical
 variable {K F : Type*} [Field K] [Field F] [Algebra K F] {W : WeierstrassCurve K}
 
-lemma map_veluX {L : Type*} [Field L] [Algebra K L] (f : F →ₐ[K] L) (S : Finset W.toAffine.Point)
-    (x : F) : f (veluX S x) = veluX S (f x) := by
-  simp [veluX]
-
-lemma map_veluY {L : Type*} [Field L] [Algebra K L] (f : F →ₐ[K] L) (S : Finset W.toAffine.Point)
-    (x y : F) : f (veluY S x y) = veluY S (f x) (f y) := by
-  simp [veluY, map_ofNat]
-
 lemma incl_eq_zero {Q : W.toAffine.Point} : incl F W Q = 0 ↔ Q = 0 :=
   map_eq_zero_iff _ (ptMap_injective _)
 
@@ -75,37 +67,6 @@ lemma veluX_sub (S : Finset W.toAffine.Point) (x : F) :
 lemma veluY_sub (S : Finset W.toAffine.Point) (x y : F) :
     veluY S x y - y = ∑ Q ∈ S, (veluY {Q} x y - y) := by
   simp only [veluY, sub_sub_cancel_left, Finset.sum_singleton, Finset.sum_neg_distrib]
-
-lemma velu_linear {x y : F} {Q : W.toAffine.Point} (hQ : Q ≠ 0)
-    (he : (W.baseChange F).toAffine.Equation x y) (h : x ≠ algebraMap K F (xc Q)) :
-    ∃ c₁ c₂ c₃ : K, (2 * y + W.a₁ • x + algebraMap K F W.a₃) * (veluY {Q} x y - y) -
-      (3 * x ^ 2 + (2 * W.a₂) • x + algebraMap K F W.a₄ - W.a₁ • y) * (veluX {Q} x - x) +
-      (5 * veluV Q) • x +
-      algebraMap K F ((W.a₁ ^ 2 + 4 * W.a₂) * veluV Q + 7 * (veluU Q + xc Q * veluV Q)) =
-      (x - algebraMap K F (xc Q))⁻¹ * (algebraMap K F c₁ + (x - algebraMap K F (xc Q))⁻¹ *
-        (algebraMap K F c₂ + (x - algebraMap K F (xc Q))⁻¹ * algebraMap K F c₃)) := by
-  have hd := sub_ne_zero.2 h
-  have rel : veluV Q * veluGy Q + W.a₁ * veluU Q = 2 * veluGx Q * veluGy Q := by
-    rw [veluV, veluU]
-    split_ifs with e
-    · simp [(veluGy_eq_zero_iff hQ).2 e]
-    · ring
-  replace rel := congrArg (algebraMap K F) rel
-  replace hQ := congrArg (algebraMap K F) (equation hQ)
-  rw [Affine.equation_iff] at he
-  refine ⟨W.a₁ * veluGx Q * veluGy Q - veluU Q * (2 * W.a₁ ^ 2 + 6 * (W.a₂ + 3 * xc Q)) -
-    veluV Q * (3 * veluGx Q - W.a₁ * veluGy Q),
-    veluU Q * (3 * W.a₁ * veluGy Q - 6 * veluGx Q), -veluU Q ^ 2, ?_⟩
-  simp only [veluX, veluY, Finset.sum_singleton, Algebra.smul_def, veluU, veluGx, veluGy, map_add,
-    map_sub, map_mul, map_pow, map_neg, map_ofNat, baseChange_a] at *
-  generalize algebraMap K F (xc Q) = a, algebraMap K F (yc Q) = b at *
-  linear_combination (norm := (field_simp; ring))
-    -(4 * (2 * b + algebraMap K F W.a₁ * a + algebraMap K F W.a₃) ^ 2 / (x - a) ^ 3 +
-      2 * algebraMap K F (veluV Q) / (x - a) ^ 2) * (he - hQ) - (y - b) / (x - a) ^ 2 * rel
-
-lemma not_mem_of_transcendental {G : AddSubgroup W.toAffine.Point} {P : Pt W F}
-    (hP : Transcendental K (xc P)) : P ∉ G.map (incl F W) :=
-  fun ⟨g, _, h⟩ => hP (by simpa [← h] using isAlgebraic_algebraMap _)
 
 variable [W.IsElliptic] {G : AddSubgroup W.toAffine.Point} {S : Finset W.toAffine.Point}
   (hS : ∀ Q ∈ S, Q ∈ G ∧ Q ≠ 0 ∧ (-Q ∈ S → -Q = Q)) (hG : ∀ Q ∈ G, Q ≠ 0 → Q ∈ S ∨ -Q ∈ S)
@@ -177,99 +138,11 @@ lemma velu_add {P g : Pt W F} (hP : P ∉ G.map (incl F W)) (hg : g ∈ G.map (i
       Equiv.sum_comp (Equiv.addLeft (⟨g, hg⟩ : G)) fun Q => f (P + incl F W Q)
   simp only [h, velu_trace hS hG hP, Finset.sum_sub_distrib, e, and_self]
 
-lemma velu_near {P : Pt W F} (h : 1 < v (xc P)) : P ∉ G.map (incl F W) ∧
-    v (veluX S (xc P) - xc P) < 1 ∧ v (veluY S (xc P) (yc P) - yc P) < 1 := by
-  have hK := Valuation.IsTrivialOn.valuation_algebraMap_le_one v (A := K)
-  have hP : P ∉ G.map (incl F W) := fun ⟨Q, _, e⟩ => h.not_ge (by simpa [← e] using hK _)
-  have key (Q) (hQ : Q ∈ S.biUnion fun Q => {Q, -Q}) := add_cong v (.inr h)
-    (incl_eq_zero.not.2 (((diff_eq hS hG).ge hQ).2)) (xCoord_incl (F := F) Q ▸ hK _)
-  simp only [velu_sum hS hG hP, add_sub_cancel_left, diff_eq hS hG, finsum_mem_coe_finset]
-  exact ⟨hP, v.map_sum_lt one_ne_zero fun Q hQ => by simpa using (key Q hQ).2.1,
-    v.map_sum_lt one_ne_zero fun Q hQ => by simpa using (key Q hQ).2.2⟩
-
 lemma exists_near {P : Pt W F} (hP : P ∉ G.map (incl F W)) (h : P ∈ G.map (incl F W) ⊔ E₁ _ v) :
     ∃ R : Pt W F, 1 < v (xc R) ∧ veluX S (xc P) = veluX S (xc R) ∧
       veluY S (xc P) (yc P) = veluY S (xc R) (yc R) := by
   obtain ⟨g, hg, R, hR, rfl⟩ := AddSubgroup.mem_sup.1 h
   rw [add_mem_cancel_left hg] at hP
   exact ⟨R, hR.resolve_left fun e => hP (e ▸ zero_mem _), add_comm g R ▸ velu_add hS hG hP hg⟩
-
-lemma velu_pole {P : Pt W F} (hP : P ∉ G.map (incl F W)) (h : P ∈ G.map (incl F W) ⊔ E₁ _ v) :
-    1 < v (veluX S (xc P)) := by
-  obtain ⟨R, hR, e, -⟩ := exists_near hS hG v hP h
-  rwa [e, v.map_eq_of_sub_lt ((velu_near hS hG v hR).2.1.trans hR)]
-
-lemma velu_cong {P P' : Pt W F} (hP : P ∉ G.map (incl F W) ⊔ E₁ _ v) (h : P' - P ∈ E₁ _ v) :
-    veluX S (xc P) ∈ v.integer ∧ veluY S (xc P) (yc P) ∈ v.integer ∧
-      v (veluX S (xc P') - veluX S (xc P)) < 1 ∧
-      v (veluY S (xc P') (yc P') - veluY S (xc P) (yc P)) < 1 := by
-  have := finite_G hS hG
-  have := Fintype.ofFinite G
-  have hK := Valuation.IsTrivialOn.valuation_algebraMap_le_one v (A := K)
-  have hP' : P' ∉ G.map (incl F W) := fun h' => hP (sub_sub_cancel P' P ▸
-    sub_mem (AddSubgroup.mem_sup_left h') (AddSubgroup.mem_sup_right h))
-  have hQ (Q : G) := (not_mem_E₁ v (P := P + incl F W Q)).1 fun h' => hP ((add_mem_cancel_right
-    (AddSubgroup.mem_sup_left (AddSubgroup.mem_map_of_mem _ Q.2))).1 (AddSubgroup.mem_sup_right h'))
-  have key (Q : G) := (add_cong v h (hQ Q).1 (hQ Q).2).2
-  simp only [velu_trace hS hG hP', velu_trace hS hG (mt AddSubgroup.mem_sup_left hP),
-    ← Finset.sum_sub_distrib, sub_sub_sub_cancel_right, ← add_assoc, sub_add_cancel] at key ⊢
-  exact ⟨sum_mem fun Q _ => sub_mem (hQ Q).2 (hK _),
-    sum_mem fun Q _ => sub_mem (yCoord_mem_integer v (hQ Q).2) (hK _),
-    v.map_sum_lt one_ne_zero fun Q _ => (key Q).1, v.map_sum_lt one_ne_zero fun Q _ => (key Q).2⟩
-
-lemma velu_defect {P : Pt W F} (h : 1 < v (xc P)) :
-    v (((veluCurve S).baseChange F).toAffine.polynomial.evalEval (veluX S (xc P))
-      (veluY S (xc P) (yc P))) < 1 := by
-  have hK (c : K) : algebraMap K F c ∈ v.integer :=
-    Valuation.IsTrivialOn.valuation_algebraMap_le_one v c
-  obtain ⟨hP, hA, hB⟩ := velu_near hS hG v h
-  obtain ⟨h0, hx⟩ := (not_mem_iff hS hG).1 hP
-  have he := equation h0
-  have hd (c : K) : v (xc P - algebraMap K F c) = v (xc P) :=
-    v.map_sub_eq_of_lt_left (lt_of_le_of_lt (hK c) h)
-  have ht (c : K) : v (xc P - algebraMap K F c)⁻¹ < 1 := by
-    rw [map_inv₀, hd]
-    exact inv_lt_one_of_one_lt₀ h
-  have hxA : xc P * (veluX S (xc P) - xc P) ∈ v.integer := by
-    rw [veluX, add_sub_cancel_left, Finset.mul_sum]
-    refine sum_mem fun Q _ => ?_
-    have : xc P * (xc P - algebraMap K F (xc Q))⁻¹ ∈ v.integer := by
-      rw [Valuation.mem_integer_iff, map_mul, map_inv₀, hd]
-      exact mul_inv_le_one
-    convert add_mem (mul_mem (hK (veluV Q)) this)
-      (mul_mem (hK (veluU Q)) (mul_mem this (ht (xc Q)).le)) using 1
-    simp only [Algebra.smul_def, ← inv_pow]
-    ring
-  choose! c₁ c₂ c₃ hc using fun Q hQ =>
-    velu_linear (hS Q hQ).2.1 ((Affine.equation_iff ..).2 he) (hx Q hQ)
-  have hL := v.map_sum_lt one_ne_zero fun Q (hQ : Q ∈ S) => (hc Q hQ).symm ▸ small_mul v (ht _)
-    (add_mem (hK _) (mul_mem (ht _).le (add_mem (hK _) (mul_mem (ht _).le (hK _)))))
-  simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib (f := fun _ => _ * _),
-    ← Finset.mul_sum, ← veluX_sub, ← veluY_sub, Algebra.smul_def, map_add, map_mul,
-    ← Finset.sum_mul, map_pow, map_ofNat] at hL
-  generalize veluX S (xc P) = X, veluY S (xc P) (yc P) = Y at *
-  have hX : X - xc P ∈ v.integer := hA.le
-  have hY : Y - yc P ∈ v.integer := hB.le
-  convert v.map_add_lt hL (v.map_add_lt (small_mul v hB hY) (small_mul v hA (add_mem (sub_mem
-    (sub_mem (sub_mem (mul_mem (hK W.a₁) hY) (mul_mem (ofNat_mem _ 3) hxA)) (pow_mem hX 2))
-    (mul_mem (hK W.a₂) hX)) (hK (5 * ∑ Q ∈ S, veluV Q))))) using 2
-  simp only [Affine.evalEval_polynomial, veluCurve, baseChange_a, map_sub, map_add, map_mul,
-    map_pow, map_ofNat, map_sum, Finset.sum_add_distrib] at he ⊢
-  linear_combination he
-
-theorem velu_equation {P : Pt W F} (hP : Transcendental K (xc P)) :
-    ((veluCurve S).baseChange F).toAffine.Equation (veluX S (xc P)) (veluY S (xc P) (yc P)) := by
-  obtain ⟨O, _, hO⟩ := exists_pole hP
-  refine eq_zero_of_lt_one (K := K) _ (of_not_not fun ht => ?_) (velu_defect hS hG _ hO)
-  obtain ⟨O, _, hO⟩ := exists_pole ht
-  by_cases h : P ∈ G.map (incl F W) ⊔ E₁ _ O.valuation
-  · obtain ⟨R, hR, e, e'⟩ := exists_near hS hG _ (not_mem_of_transcendental hP) h
-    exact hO.not_gt (e ▸ e' ▸ velu_defect hS hG _ hR)
-  obtain ⟨hX, hY, -⟩ := velu_cong hS hG _ h (P' := P) (by simp)
-  obtain ⟨h₁, h₂, h₃, h₄, h₆⟩ := a_mem ((veluCurve S).baseChange F) O.valuation
-  refine hO.not_ge ((O.valuation.mem_integer_iff _).1 ?_)
-  rw [Affine.evalEval_polynomial]
-  generalize (veluCurve S).baseChange F = V at *
-  aesop
 
 end Map

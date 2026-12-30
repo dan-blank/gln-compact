@@ -38,11 +38,6 @@ theorem mul_mem_lengthFiltration_left {a : ℕ} (x : SurfaceWordRing p g w n) {y
   have := mul_mem_lengthFiltration_add (mem_lengthFiltration_zero x) hy
   rwa [Nat.zero_add] at this
 
-theorem mul_mem_lengthFiltration_right {a : ℕ} {x : SurfaceWordRing p g w n} (hx : x ∈ SurfaceLengthFiltration p g w n a)
-    (y : SurfaceWordRing p g w n) : x * y ∈ SurfaceLengthFiltration p g w n a := by
-  have := mul_mem_lengthFiltration_add hx (mem_lengthFiltration_zero y)
-  rwa [Nat.add_zero] at this
-
 theorem pow_mem_lengthFiltration {j : ℕ} {x : SurfaceWordRing p g w n} (hx : x ∈ SurfaceLengthFiltration p g w n j) (k : ℕ) :
     x ^ k ∈ SurfaceLengthFiltration p g w n (j * k) := by
   induction k with

@@ -6,7 +6,6 @@ import AbelianVarieties.ThetaFunctions.FieldEmbeddings.ComplexEmbedding
 import AbelianVarieties.ThetaFunctions.GeometricPoints.ConjugateExponentialStatement
 import AbelianVarieties.ThetaFunctions.Exponential.Conjugate
 import AbelianVarieties.ThetaFunctions.GeometricPoints.BaseChangeMorphism
-import AbelianVarieties.ThetaFunctions.Uniformization.OpenStabilizer
 import AbelianVarieties.ThetaFunctions.Exponential.Lemmas
 import AbelianVarieties.ThetaFunctions.GeometricPoints.OpenStabilizer
 import AbelianVarieties.ThetaFunctions.GeometricPoints.BaseChange

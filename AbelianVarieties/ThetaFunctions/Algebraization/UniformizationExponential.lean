@@ -122,24 +122,6 @@ end UniformizationExponential
 
 open UniformizationExponential
 
-theorem map_inj (A : AbVar K) (e : Qb →+* ℂ) :
-    Function.Injective fun P : Geo A => AdditiveValuedPoints.map A e rfl P :=
-  ptMap_injective A e rfl
-
-theorem IsUniformization₂.geo (k : IsUniformization₂ e A c Λ f u) (z : E) : (∃ P : Geo A, AdditiveValuedPoints.map A e rfl P = u z) ↔
-    ∃ (c : ℂ) (y : ι → Qb), f z = c • fun i => e (y i) := by
-  constructor
-  · rintro ⟨P, hP⟩
-    obtain ⟨y, hy⟩ := c.exists_at P.mor
-    obtain ⟨a, ha⟩ := (at_iff (k.co z) (Q := AdditiveValuedPoints.map A e rfl P) (Coord.IsCoordinateVector.map c e hy)).1 hP.symm
-    exact ⟨a, y, ha⟩
-  · rintro ⟨a, y, h⟩
-    have a0 : a ≠ 0 := fun z0 => at_ne (k.co z) (by rw [h, z0, zero_smul])
-    obtain ⟨Q, -, h2⟩ := Coord.IsCoordinateVector.descend c (algebraMap K Qb) e (P := (u z).hom) (x := y)
-      ((Coord.IsCoordinateVector.smul c (k.co z)).2 ⟨(Units.mk0 a a0)⁻¹, by
-        rw [h, eq_inv_smul_iff]; rfl⟩)
-    exact ⟨Additive.ofMul Q, AdditiveValuedPoints.ext h2⟩
-
 theorem IsUniformization₂.gal (k : IsUniformization₂ e A c Λ f u) {g : Gal K} {σ : RingAut ℂ} (hσ : ∀ x, σ (e x) = e (g.1 x))
     {P : Geo A} {z : E} (hP : AdditiveValuedPoints.map A e rfl P = u z) (w : E) :
     AdditiveValuedPoints.map A e rfl (g • P) = u w ↔ ∃ c : ℂ, (fun i => σ (f z i)) = c • f w := by

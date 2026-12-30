@@ -99,6 +99,4 @@ def RootlessHilbertianPurelyInseparable : Prop := ∀ (K M : Type) [Field K] [Fi
 def NormalCriterionOfGaloisCriterion : Prop := GaloisTiedConjugatesCriterion → RootlessHilbertianPurelyInseparable → (∀ (K : Type) [Field K], Hilbertian K ↔ RootlessHilbertian K) → TiedConjugatesCriterion
 
 theorem hilbertian_iff_rootlessHilbertian_of_implications (a : OneVariableOfHilbertian) (b : RootlessHilbertianOfOneVariable) (c : HilbertianOfRootlessHilbertian) (K : Type) [Field K] : Hilbertian K ↔ RootlessHilbertian K := ⟨fun h => b K (a K h), c K⟩
-theorem hilbertianIffOneVariable_of_implications (a : OneVariableOfHilbertian) (b : RootlessHilbertianOfOneVariable) (c : HilbertianOfRootlessHilbertian) : HilbertianIffOneVariable := fun K _ => ⟨a K, fun h => c K (b K h)⟩
-
 end HilbertianFields

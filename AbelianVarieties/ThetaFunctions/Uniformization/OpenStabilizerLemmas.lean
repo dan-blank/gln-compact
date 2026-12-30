@@ -10,7 +10,6 @@ import AbelianVarieties.ThetaFunctions.Uniformization.OpenStabilizerHom
 import AbelianVarieties.ThetaFunctions.Meromorphic.Part02
 import AbelianVarieties.ThetaFunctions.Meromorphic.CompactDomain
 import AbelianVarieties.ThetaFunctions.Meromorphic.LinearHomomorphism
-import AbelianVarieties.ThetaFunctions.Uniformization.OpenStabilizer
 
 namespace ThetaUniformization.OpenStabilizer₃
 

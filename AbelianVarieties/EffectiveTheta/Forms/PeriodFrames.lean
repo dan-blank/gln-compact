@@ -1,6 +1,5 @@
 import AbelianVarieties.EffectiveTheta.Forms.Parts
 import AbelianVarieties.EffectiveTheta.Variety.Nonvacuity
-import AbelianVarieties.ThetaFunctions.PrincipalTorus.ModelOnTorus
 import AbelianVarieties.ThetaFunctions.PrincipalTorus.TorsionField
 
 namespace ThetaBound

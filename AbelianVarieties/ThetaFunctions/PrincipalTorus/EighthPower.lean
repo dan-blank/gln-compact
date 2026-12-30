@@ -128,46 +128,6 @@ theorem zarhin_trick_subtorus (h : QuotientThetaModel A X π) (q : n ≃ Eightfo
     · rw [Pi.single_eq_of_ne c, map_zero]
   · simpa only [LinearMap.comp_apply, LinearEquiv.coe_coe, rr] using rq_mem_La q.symm o
 
-open AlgebraicGeometry in
-theorem zariski_analytic_of_isExp_of_ker_iff_mem_La (h : QuotientThetaModel A X π) {W : Matrix n n ℂ} (w : InSiegelHalfSpace₂ W) {ψ : RationalVectorPair (Fin g) →ₗ[ℚ] RationalVectorPair n}
-    {χ : RationalVectorPair n →ₗ[ℚ] RationalVectorPair (Fin g)} (l₁ : Lin₂ X.Ω W ψ) (l₂ : Lin₂ W X.Ω χ) (i : ∀ a, χ (ψ a) = a)
-    (k : ∀ a, π a = 0 ↔ ψ a ∈ ThetaAlgebraization.IntegralVectors₂ _) {U} {t : Fin g → _} {u : _ →+ Cx A e} (hu : IsExp (U := U) t u) :
-    ∃ N : Matrix n (Fin g) ℂ, ∀ z, u z = 0 ↔
-      ∃ m : n ⊕ n → ℤ, N *ᵥ z = fromCols W 1 *ᵥ fun j => (m j : ℂ) := by
-  obtain ⟨j, ⟨rfl, s, ⟨k₁, -⟩, U', t', u', N₀, x, N0, q⟩, p⟩ := h.an
-  have o : ⊤ ≤ (u 0).mor ⁻¹ᵁ U' := (u'.map_zero.trans u.map_zero.symm) ▸ x.mem
-  obtain ⟨L, hL⟩ : ∃ L : Module.End ℂ (Fin (ThetaGeometricPoints.dim A) → ℂ), ∀ z, u z = u' (L z) :=
-    ⟨_, (ExponentialDifferentials.main x).2.2 _ u _ (ExponentialDifferentials.hol_of hu) (differentiableAt_pi.2 fun i =>
-      (hu.hol U' (t' i)).2.differentiableAt ((hu.hol U' (t' i)).1.mem_nhds o)).hasFDerivAt⟩
-  obtain ⟨N, hN⟩ := l₁
-  obtain ⟨N', hN'⟩ := l₂
-  obtain ⟨P, hP⟩ := s.exists_equiv
-  obtain ⟨P', hP'⟩ := w.exists_equiv
-  rw [← hP] at q
-  rw [← hP, ← hP'] at hN hN'
-  have iv : ∀ a, N' *ᵥ N *ᵥ P a = P a := fun a => denseRange_re.induction_on a
-    (isClosed_eq (by fun_prop) (by fun_prop)) fun a => by rw [← hN, ← hN', i]
-  have pl : ∀ m : n ⊕ n → ℤ, (fromCols W 1 *ᵥ fun j => (m j : ℂ)) =
-      P' (lat (m ∘ Sum.inl, m ∘ Sum.inr)) := fun m => by
-    rw [fromCols_mulVec, one_mulVec, hP', AnalyticThetaSeries.K.per]
-    congr 1
-  have z0 : ∀ b, j (re b) = 0 ↔ ψ b ∈ ThetaAlgebraization.IntegralVectors₂ _ := fun b => by
-    rw [← p, map_eq_zero_iff _ (ptMap_injective A e rfl), k]
-  refine ⟨N * (N₀⁻¹ * LinearMap.toMatrix' L), fun z => ?_⟩
-  obtain ⟨a, ha⟩ := P.surjective (N₀⁻¹ *ᵥ L z)
-  have := q a
-  rw [ha, mulVec_mulVec, mul_nonsing_inv _ N0.isUnit, one_mulVec] at this
-  rw [hL, ← this, ← mulVec_mulVec, ← mulVec_mulVec, LinearMap.toMatrix'_mulVec, ← ha]
-  refine ⟨fun o => ?_, fun ⟨m, o⟩ => ?_⟩
-  · obtain ⟨b, rfl⟩ := exists_re_eq_of_nsmul_mem_standardLattice one_ne_zero (x := a) (by simpa using k₁ o)
-    obtain ⟨m, o⟩ := WAll.re_lat.1 ((z0 b).1 o)
-    exact ⟨Sum.elim m.1 m.2, by rw [pl, ← hN, o]; rfl⟩
-  · obtain ⟨b, r⟩ := WAll.re_rat (ThetaTorsionValues.rat_lat (m ∘ Sum.inl, m ∘ Sum.inr))
-    rw [pl, ← r] at o
-    obtain rfl : a = re (χ b) := P.injective (by rw [hN', ← o, iv])
-    rw [← hN] at o
-    exact (z0 _).2 (WAll.re_lat.2 ⟨_, (P'.injective o).trans r⟩)
-
 end ThetaUniformization.UniformizationLemmas
 
 end

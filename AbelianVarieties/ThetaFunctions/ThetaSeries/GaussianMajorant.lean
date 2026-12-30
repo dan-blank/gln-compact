@@ -74,10 +74,6 @@ theorem sym_swap₂ (a b : V n) : sym b a = -sym a b := by
   simp only [sym]; rw [dotProduct_comm b.1, dotProduct_comm b.2]; ring
 
 omit [DecidableEq n] in
-theorem sym_self₂ (a : V n) : sym a a = 0 := by
-  simp only [sym]; rw [dotProduct_comm a.1]; ring
-
-omit [DecidableEq n] in
 theorem sym_add_left₂ (a b c : V n) : sym (a + b) c = sym a c + sym b c := by
   simp only [sym, Prod.fst_add, Prod.snd_add, add_dotProduct]; ring
 

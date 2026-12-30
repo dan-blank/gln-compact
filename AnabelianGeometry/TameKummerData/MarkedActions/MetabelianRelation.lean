@@ -1,4 +1,5 @@
-import AnabelianGeometry.TameKummerData.MarkedActions.ScalarCocycle
+import AnabelianGeometry.TameKummerData.MarkedActions.PowerSubstitution
+import AnabelianGeometry.TameKummerData.MetabelianModel.PowerSeriesExample
 
 namespace TameKummerData
 

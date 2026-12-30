@@ -86,34 +86,6 @@ theorem pow {f : α → ℤ} {g : α → ℕ} (hf : Primrec f) (hg : Primrec g) 
   | zero => simp
   | succ n ih => simp only [pow_succ, ← ih]
 
-theorem natGcd {f g : α → ℕ} (hf : Primrec f) (hg : Primrec g) :
-    Primrec (fun a => Nat.gcd (f a) (g a)) := by
-  have h := Primrec.nat_findGreatest (f := fun a => f a + g a)
-    (p := fun a d => f a % d = 0 ∧ g a % d = 0) (Primrec.nat_add.comp hf hg)
-    (PrimrecPred.and
-      (Primrec.eq.comp (Primrec.nat_mod.comp (hf.comp Primrec.fst) Primrec.snd) (Primrec.const 0))
-      (Primrec.eq.comp (Primrec.nat_mod.comp (hg.comp Primrec.fst) Primrec.snd) (Primrec.const 0)))
-  refine h.of_eq fun a => ?_
-  generalize f a = m
-  generalize g a = n
-  rcases Nat.eq_zero_or_pos (m + n) with h0 | h0
-  · obtain ⟨rfl, rfl⟩ : m = 0 ∧ n = 0 := by omega
-    simp
-  have hp : 0 < Nat.gcd m n := Nat.gcd_pos_iff.2 (by omega)
-  rw [Nat.findGreatest_eq_iff]
-  refine ⟨Nat.le_of_dvd h0 (dvd_add (Nat.gcd_dvd_left m n) (Nat.gcd_dvd_right m n)), fun _ =>
-    ⟨Nat.mod_eq_zero_of_dvd (Nat.gcd_dvd_left m n),
-      Nat.mod_eq_zero_of_dvd (Nat.gcd_dvd_right m n)⟩, ?_⟩
-  rintro d hd - ⟨h1, h2⟩
-  exact absurd (Nat.le_of_dvd hp
-    (Nat.dvd_gcd (Nat.dvd_of_mod_eq_zero h1) (Nat.dvd_of_mod_eq_zero h2))) (by omega)
-
-def intList₂ (b : ℕ) : List ℤ := (List.range (2 * b + 1)).map fun n : ℕ => (n : ℤ) - (b : ℤ)
-
-theorem intList_primrec : Primrec intList₂ :=
-  Primrec.list_map (Primrec.list_range.comp Primrec.nat_double_succ)
-    (Primrec₂.mk (subNat Primrec.snd Primrec.fst))
-
 theorem app {β : Type*} [Primcodable β] {n : ℕ} {f : α → Fin n → β} (hf : Primrec f) (j : Fin n) :
     Primrec fun a => f a j :=
   Primrec.fin_app.comp hf (Primrec.const j)

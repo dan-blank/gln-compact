@@ -52,11 +52,6 @@ theorem mk_pow_smul_freeAlgebraWord_eq_zero (k : ℕ) (e : List (SL g)) (h : n �
     SurfaceWordRing.mk p g w n (((p : ℤ) ^ k) • freeAlgebraWord e) = 0 := by
   rw [zsmul_eq_mul, Int.cast_pow, Int.cast_natCast]; exact mk_pow_mul_freeAlgebraWord_eq_zero p g w n k e h
 
-theorem kill_word (e : List (SL g)) (h : n ≤ w * e.length) :
-    SurfaceWordRing.mk p g w n (freeAlgebraWord e) = 0 := by
-  have := mk_pow_mul_freeAlgebraWord_eq_zero p g w n 0 e (by omega)
-  rwa [pow_zero, one_mul] at this
-
 theorem kill_p : SurfaceWordRing.mk p g w n ((p : FreeAlgebra ℤ (SL g)) ^ n) = 0 := by
   have := mk_pow_mul_freeAlgebraWord_eq_zero p g w n n [] (by omega)
   rwa [WordCoefficientFiltration.freeAlgebraWord_nil, mul_one] at this

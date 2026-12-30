@@ -1,4 +1,4 @@
-import AbelianVarieties.ThetaFunctions.Places.Basic
+import AbelianVarieties.ThetaFunctions.Ramification.PrimeOfPlace
 import AbelianVarieties.ThetaFunctions.Uniformization.VarietyComparison
 import AbelianVarieties.ThetaFunctions.PrincipalTorus.Defs
 
@@ -24,14 +24,6 @@ theorem fix_quot {G C : Type} [Group G] [AddCommGroup C] (w : G →* AddMonoid.E
     (Nat.card_perm.trans_le (Nat.factorial_le h)), fun γ => ⟨fun q y o =>
       (congrArg Subtype.val (DFunLike.congr_fun (MonoidHom.mem_ker.1 q) (⟨y, o⟩ : S)) :), fun q => Equiv.ext fun y =>
         Subtype.ext (q _ y.2)⟩⟩
-
-theorem inertiaFixesPrimeTorsion_of_goodAt {A : AbelianVarietyPoints.AbVar K} {m : ℕ}
-    (h : ∀ (w : AbelianVarietyPoints.FinitePrime₃ K) (E : AbelianVarietyPoints.Emb w), m < E.p → AbelianVarietyPoints.GoodAt A w) :
-    InertiaFixesPrimeTorsion (fun (γ : Gal K) (P : ThetaGeometricPoints.Geo (cv A)) => γ • P) m := by
-  intro p _ i γ lt f N y n z
-  let E : Emb (ArithmeticLemmas.prime (i.comp (algebraMap K Qb))) := ⟨p, i, fun _ => Iff.rfl⟩
-  exact h _ ⟨p, i, E.above⟩ lt γ ⟨⟨p, i, E.above⟩, f⟩ N y
-    (fun c => n (Int.natCast_dvd_natCast.1 ((E.placeDivides_iff_dvd N).1 c))) z
 
 end ThetaUniformization.UniformizationLemmas
 

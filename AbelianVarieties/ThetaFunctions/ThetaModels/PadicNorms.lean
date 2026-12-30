@@ -33,10 +33,6 @@ theorem theta_exp_two_mul_int (h : ThetaRelations₂ r E θ) (z : ℤ) : E (2 * 
     push_cast
     ring
 
-theorem theta_relations_map_ringHom (h : ThetaRelations₂ r E θ) {k' : Type} [Field k'] (g : k →+* k') :
-    ThetaRelations₂ r (fun t => g (E t)) fun a => g (θ a) :=
-  ThetaRelations₂.of_map (f := RingHom.id k) (fun _ _ e => e) g one_ne_zero (by simpa using h)
-
 theorem nsmul_fst_dotProduct_nsmul_snd (m : ℕ) (x : RationalVectorPair n) : (m • x).1 ⬝ᵥ (m • x).2 = m ^ 2 * (x.1 ⬝ᵥ x.2) := by
   simp only [Prod.smul_fst, Prod.smul_snd, smul_dotProduct, dotProduct_smul]
   simp only [nsmul_eq_mul]
@@ -61,8 +57,5 @@ theorem exists_lattice_shift_exp_eq_one (h : ThetaRelations₂ r E θ) {U : Rati
   linear_combination 2 * e1
 
 end
-
-theorem padicAlgCl_norm_natCast_eq_one_of_not_dvd {p D : ℕ} [Fact p.Prime] (h : ¬ p ∣ D) : ‖(D : PadicAlgCl p)‖ = 1 :=
-  le_antisymm (IsUltrametricDist.norm_natCast_le_one _ D) (not_lt.1 fun l => h (ArithmeticLemmas.nat_lt_iff.1 l))
 
 end ConjugateThetaModels

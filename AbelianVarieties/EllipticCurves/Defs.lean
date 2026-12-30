@@ -36,10 +36,6 @@ def veluV (Q : W.toAffine.Point) : K :=
   if 2 • Q = 0 then veluGx Q else 2 * veluGx Q - W.a₁ * veluGy Q
 def veluU (Q : W.toAffine.Point) : K := veluGy Q ^ 2
 
-def veluCurve (S : Finset W.toAffine.Point) : WeierstrassCurve K :=
-  ⟨W.a₁, W.a₂, W.a₃, W.a₄ - 5 * ∑ Q ∈ S, veluV Q,
-    W.a₆ - (W.a₁ ^ 2 + 4 * W.a₂) * ∑ Q ∈ S, veluV Q - 7 * ∑ Q ∈ S, (veluU Q + xc Q * veluV Q)⟩
-
 def veluX (S : Finset W.toAffine.Point) {F : Type*} [Field F] [Algebra K F] (x : F) : F :=
   x + ∑ Q ∈ S, (veluV Q • (x - algebraMap K F (xc Q))⁻¹ +
     veluU Q • ((x - algebraMap K F (xc Q)) ^ 2)⁻¹)
@@ -93,12 +89,6 @@ inductive Tate (π : R) : WeierstrassCurve R → Kodaira → ℕ → Prop
   | rescale (a₁ a₂ a₃ a₄ a₆ T c) : Tate π ⟨a₁, a₂, a₃, a₄, a₆⟩ T c →
       Tate π ⟨π * a₁, π ^ 2 * a₂, π ^ 3 * a₃, π ^ 4 * a₄, π ^ 6 * a₆⟩ T c
 
-variable (R) in
-def tamagawa {K : Type*} [Field K] [Algebra R K] [IsFractionRing R K] (W : WeierstrassCurve K) :
-    ℕ :=
-  (AddSubgroup.closure {P : (W.minimal R).toAffine.Point | ∀ x y : R, P ≠ 0 →
-    xc P = algebraMap R K x → yc P = algebraMap R K y →
-    ((W.minimal R).reduction R).toAffine.Nonsingular (residue R x) (residue R y)}).index
 end Tate
 
 section Conductor
@@ -109,19 +99,6 @@ def ramGroup {L : Type*} [Field L] [Algebra K L] (B : ValuationSubring L) (i : �
     Set (L ≃ₐ[K] L) :=
   {σ | ∀ x ∈ B, ∃ b ∈ maximalIdeal B ^ (i + 1), (b : L) = σ x - x}
 
-def divisionField (W : WeierstrassCurve K) (ℓ : ℕ) : IntermediateField K (AlgebraicClosure K) :=
-  IntermediateField.adjoin K {z | ∃ P : Pt W (AlgebraicClosure K), ℓ • P = 0 ∧ (z = xc P ∨ z = yc P)}
-
-def tameConductor (W : WeierstrassCurve K) (A : ValuationSubring (AlgebraicClosure K)) (ℓ : ℕ) : ℚ :=
-  2 - Nat.log ℓ (Nat.card {P : Pt W (AlgebraicClosure K) //
-    ∃ t : ℕ → Pt W (AlgebraicClosure K), t 0 = 0 ∧ t 1 = P ∧ (∀ n, ℓ • t (n + 1) = t n) ∧
-      ∀ σ ∈ ramGroup K A 0, ∀ n, ptMap W (σ : _ →ₐ[K] _) (t n) = t n})
-
-def wildConductor (W : WeierstrassCurve K) (A : ValuationSubring (AlgebraicClosure K)) (ℓ : ℕ) : ℚ :=
-  let G := ramGroup K (A.comap (algebraMap (divisionField W ℓ) (AlgebraicClosure K)))
-  ∑ᶠ i : ℕ, (Nat.card (G (i + 1)) : ℚ) / Nat.card (G 0) *
-    (2 - Nat.log ℓ (Nat.card {P : Pt W (divisionField W ℓ) //
-      ℓ • P = 0 ∧ ∀ σ ∈ G (i + 1), ptMap W (σ : _ →ₐ[K] _) P = P}))
 end Conductor
 
 section Selmer
@@ -173,30 +150,7 @@ def cubic : K[X] := X ^ 3 + C W.a₂ * X ^ 2 + C W.a₄ * X + C W.a₆
 def descent (P : W.toAffine.Point) : K[X] :=
   if P = 0 then 1 else if yc P = 0 then C (xc P) - X + cubic W /ₘ (X - C (xc P)) else C (xc P) - X
 
-def InDescentImage (F : Type*) [Field F] [Algebra K F] (a : AdjoinRoot (cubic W)) : Prop :=
-  ∃ (g : K[X]) (P : Pt W F) (b : F[X]), AdjoinRoot.mk _ g = a ∧
-    cubic (W.baseChange F) ∣ g.map (algebraMap K F) - descent (W.baseChange F) P * b ^ 2
-
-def IsKummerClass (c : Gal(AlgebraicClosure K/K) → Pt W (AlgebraicClosure K))
-    (a : AdjoinRoot (cubic W)) : Prop :=
-  ∃ β : (AdjoinRoot (cubic W) →ₐ[K] AlgebraicClosure K) → AlgebraicClosure K,
-    (∀ θ, β θ ^ 2 = θ a) ∧ ∀ (σ : Gal(AlgebraicClosure K/K)) θ, σ (β θ) =
-      (if c σ = 0 ∨ xc (c σ) = σ (θ (AdjoinRoot.root _)) then 1 else -1) *
-        β ((σ : _ →ₐ[K] _).comp θ)
 end Selmer
-
-section TateCurve
-variable {K : Type*} [NormedField K]
-
-def tateS (k : ℕ) (q : K) : K := ∑' n : ℕ, (n + 1 : K) ^ k * q ^ (n + 1) / (1 - q ^ (n + 1))
-
-def tateCurve (q : K) : WeierstrassCurve K :=
-  ⟨1, 0, 0, -5 * tateS 3 q, -(5 * tateS 3 q + 7 * tateS 5 q) / 12⟩
-
-def tateX (u q : K) : K := (∑' n : ℤ, q ^ n * u / (1 - q ^ n * u) ^ 2) - 2 * tateS 1 q
-
-def tateY (u q : K) : K := (∑' n : ℤ, (q ^ n * u) ^ 2 / (1 - q ^ n * u) ^ 3) + tateS 1 q
-end TateCurve
 
 end
 end Map

@@ -396,10 +396,4 @@ theorem not_depth_map [PerfectField (ResidueField R)] (hΔ : V.Δ ≠ 0) (h : ¬
   exact hT.not_depth
 end
 
-variable (K) in
-theorem Tate.isType [PerfectField (ResidueField R)] (hπ : Irreducible π) {T c} (h : Tate π V T c) :
-    ∃ (V₀ : WeierstrassCurve R) (γ : VariableChange K),
-      γ • V.baseChange K = V₀.baseChange K ∧ Tate π V₀ T c ∧ IsType π V₀ T :=
-  h.isType_map K (.id R) hπ hπ
-
 end Map

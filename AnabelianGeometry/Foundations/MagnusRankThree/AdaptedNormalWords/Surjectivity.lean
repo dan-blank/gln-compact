@@ -63,9 +63,6 @@ theorem exists_filt_three_mk_adaptedSymplecticElement_add : ∃ ρ : FreeAlgebra
 noncomputable def FromAdaptedLettersHom : FreeAlgebra ℤ (SL g) →+* SurfaceWordRing p g w n :=
   (SurfaceWordRing.mk p g w n).comp (s3back p N g κ).toRingHom
 
-theorem fromAdaptedLettersHom_apply (x : FreeAlgebra ℤ (SL g)) :
-    FromAdaptedLettersHom p g κ w n N x = SurfaceWordRing.mk p g w n (s3back p N g κ x) := rfl
-
 include hκ hw hnN in
 theorem isLongNormalImage_adapted_word (e : List (SL g)) :
     IsLongNormalImage (g := g) (by omega) (FromAdaptedLettersHom p g κ w n N) e.length

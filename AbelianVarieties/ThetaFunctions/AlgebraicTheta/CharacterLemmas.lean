@@ -34,24 +34,6 @@ theorem nsmul_pq_mem_integralVectors2 (hm : m ≠ 0) (b : ThetaIndex n m) : m �
   have : (m : ℚ) ≠ 0 := Nat.cast_ne_zero.2 hm
   exact mem.2 ⟨fun i => ⟨b.1 i, by simp [pq]; field_simp⟩, fun i => ⟨b.2 i, by simp [pq]; field_simp⟩⟩
 
-omit [Fintype n] [DecidableEq n] in
-theorem exists_sub_pq_mem_integralVectors2 (hm : m ≠ 0) (h : m • c ∈ IntegralVectors₂ n) : ∃ b : ThetaIndex n m, c - pq b ∈ IntegralVectors₂ n := by
-  have m0 : (m : ℚ) ≠ 0 := Nat.cast_ne_zero.2 hm
-  have : ∀ x : ℚ, (∃ z : ℤ, m • x = z) → ∃ y : Fin m, ∃ z : ℤ, x - y / m = z := by
-    rintro x ⟨z, hz⟩
-    obtain ⟨y, hy⟩ := Int.eq_ofNat_of_zero_le (Int.emod_nonneg z (Int.natCast_ne_zero.2 hm))
-    have := Int.emod_lt_of_pos z (Int.natCast_pos.2 (Nat.pos_of_ne_zero hm))
-    refine ⟨⟨y, by omega⟩, z / m, ?_⟩
-    have e := Int.emod_add_mul_ediv z m
-    rw [hy] at e
-    have e' : (y : ℚ) + m * (z / m : ℤ) = z := by exact_mod_cast e
-    rw [nsmul_eq_mul] at hz
-    field_simp
-    linear_combination hz - e'
-  choose s hs using fun i => this _ ((mem.1 h).1 i)
-  choose t ht using fun i => this _ ((mem.1 h).2 i)
-  exact ⟨(s, t), mem.2 ⟨hs, ht⟩⟩
-
 theorem e_zpow (h : ThetaRelations₂ r e θ) (z : ℤ) (s : ℚ) : e (z * s) = e s ^ z ∧ e s ≠ 0 := by
   have e0 : e 0 = 1 := by
     have := h.add 1 0

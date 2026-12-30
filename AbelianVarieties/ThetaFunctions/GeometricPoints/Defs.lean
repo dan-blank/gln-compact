@@ -76,11 +76,5 @@ structure Emb (w : FinitePrime₄ K) where
 
 attribute [instance] Emb.prime
 
-def PlaceDivides₂ (w : FinitePrime₄ K) (n : ℤ) : Prop := (n : 𝓞 K) ∈ w.asIdeal
-
-noncomputable def nm (w : FinitePrime₄ K) : ℕ := Nat.card (𝓞 K ⧸ w.asIdeal)
-
-def Inert (w : FinitePrime₄ K) (g : Gal K) : Prop := ∃ E : Emb w, IsFrob E.e 1 g.1
-
 variable [NumberField K]
 end ThetaGeometricPoints

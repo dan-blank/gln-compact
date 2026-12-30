@@ -12,7 +12,6 @@ import AbelianVarieties.ThetaFunctions.Polarisation.Main
 import AbelianVarieties.ThetaFunctions.ThetaModels.ComplexLinearHom
 import AbelianVarieties.ThetaFunctions.ThetaModels.SymplecticExtension
 import AbelianVarieties.ThetaFunctions.Uniformization.Defs
-import AbelianVarieties.ThetaFunctions.Uniformization.OpenStabilizer
 
 open Five ThetaGeometricPoints TorusPolarisation.T AnalyticThetaSeries.K ThetaAlgebraization ConjugateThetaModels Matrix Filter Topology CategoryTheory AlgebraicGeometry
 noncomputable section

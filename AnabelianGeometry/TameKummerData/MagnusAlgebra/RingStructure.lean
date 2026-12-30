@@ -12,8 +12,6 @@ variable {p : ℕ} [Fact p.Prime] {ι : Type}
 
 def trShift (a : ι) (f : NoncommPadicPowerSeries p ι) : NoncommPadicPowerSeries p ι := fun w => f (a :: w)
 
-theorem ncSeries_ext {f g : NoncommPadicPowerSeries p ι} (h : ∀ w, f w = g w) : f = g := funext h
-
 theorem ncSeries_mul_apply_nil (f g : NoncommPadicPowerSeries p ι) : mul f g [] = f [] * g [] := by
   simp [mul]
 
@@ -34,11 +32,6 @@ theorem ncSeries_mul_add_apply (f g h : NoncommPadicPowerSeries p ι) (w : List 
 theorem ncSeries_smul_mul_apply (c : ℤ_[p]) (f g : NoncommPadicPowerSeries p ι) (w : List ι) :
     mul (smul c f) g w = c * mul f g w := by
   simp [mul, smul, Finset.mul_sum, mul_assoc]
-
-theorem ncSeries_mul_smul_apply (c : ℤ_[p]) (f g : NoncommPadicPowerSeries p ι) (w : List ι) :
-    mul f (smul c g) w = c * mul f g w := by
-  simp only [mul, smul, Finset.mul_sum]
-  exact Finset.sum_congr rfl fun _ _ => by ring
 
 theorem ncSeries_zero_mul_apply (f : NoncommPadicPowerSeries p ι) (w : List ι) : mul tZero f w = 0 := by
   simp [mul, tZero]
@@ -83,12 +76,6 @@ theorem ncSeries_mul_add (f g h : NoncommPadicPowerSeries p ι) : mul f (add g h
 
 theorem ncSeries_add_mul (f g h : NoncommPadicPowerSeries p ι) : mul (add f g) h = add (mul f h) (mul g h) := by
   funext w; rw [ncSeries_add_mul_apply]; rfl
-
-theorem ncSeries_mul_smul_comm (c : ℤ_[p]) (f g : NoncommPadicPowerSeries p ι) : mul f (smul c g) = smul c (mul f g) := by
-  funext w; rw [ncSeries_mul_smul_apply]; rfl
-
-theorem ncSeries_smul_mul_assoc (c : ℤ_[p]) (f g : NoncommPadicPowerSeries p ι) : mul (smul c f) g = smul c (mul f g) := by
-  funext w; rw [ncSeries_smul_mul_apply]; rfl
 
 @[instance_reducible]
 def trRingInst : Ring (NoncommPadicPowerSeries p ι) where
@@ -147,15 +134,11 @@ def trRingInst : Ring (NoncommPadicPowerSeries p ι) where
 attribute [local instance] trRingInst
 
 theorem ncSeries_mul_def (f g : NoncommPadicPowerSeries p ι) : f * g = mul f g := rfl
-theorem ncSeries_add_def (f g : NoncommPadicPowerSeries p ι) : f + g = add f g := rfl
-theorem ncSeries_one_def : (1 : NoncommPadicPowerSeries p ι) = one := rfl
-theorem ncSeries_zero_def : (0 : NoncommPadicPowerSeries p ι) = tZero := rfl
 theorem ncSeries_neg_def (f : NoncommPadicPowerSeries p ι) : -f = neg f := rfl
 theorem ncSeries_pow_def (f : NoncommPadicPowerSeries p ι) (n : ℕ) : f ^ n = npow f n := rfl
 
 theorem ncSeries_add_apply (f g : NoncommPadicPowerSeries p ι) (w : List ι) : (f + g) w = f w + g w := rfl
 theorem ncSeries_zero_apply (w : List ι) : (0 : NoncommPadicPowerSeries p ι) w = 0 := rfl
-theorem ncSeries_neg_apply (f : NoncommPadicPowerSeries p ι) (w : List ι) : (-f) w = -f w := rfl
 theorem ncSeries_sub_apply (f g : NoncommPadicPowerSeries p ι) (w : List ι) : (f - g) w = f w - g w := by
   show f w + -g w = _
   ring
@@ -166,11 +149,6 @@ theorem ncSeries_sum_apply {α : Type} (s : Finset α) (F : α → NoncommPadicP
   induction s using Finset.induction_on with
   | empty => simp [ncSeries_zero_apply]
   | insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, ncSeries_add_apply, ih]
-
-theorem ncSeries_mul_natCast_apply (X : NoncommPadicPowerSeries p ι) (c : ℕ) (w : List ι) :
-    (X * (c : NoncommPadicPowerSeries p ι)) w = c * X w := by
-  show mul X (smul (c : ℤ_[p]) one) w = _
-  rw [ncSeries_mul_smul_apply, ncSeries_mul_one]
 
 def trVan (k : ℕ) (f : NoncommPadicPowerSeries p ι) : Prop := ∀ u : List ι, u.length < k → f u = 0
 
@@ -207,9 +185,6 @@ theorem ncSeries_eqUpTo_mul {n : ℕ} {f f' g g' : NoncommPadicPowerSeries p ι}
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [hf _ (by simp only [List.length_take]; omega), hg _ (by simp only [List.length_drop]; omega)]
 
-theorem ncSeries_inv_apply_nil (f : NoncommPadicPowerSeries p ι) : inv f [] = 1 := by
-  simp [inv, npow, one]
-
 theorem ncSeries_one_add_aug {f : NoncommPadicPowerSeries p ι} (hf : f [] = 1) : add one (aug f) = f := by
   funext u
   by_cases hu : u = []
@@ -239,17 +214,6 @@ theorem ncSeries_inv_mul_cancel {f : NoncommPadicPowerSeries p ι} (hf : f [] = 
     (fun u _ => rfl : tEqUpTo w.length f f) w le_rfl
   rw [h1, ← ncSeries_mul_def]
   have key := geom_sum_mul_neg (neg (aug f)) (w.length + 1)
-  rw [ncSeries_one_sub_neg_aug hf] at key
-  rw [key, ncSeries_sub_apply, ncSeries_pow_def,
-    ncSeries_vanishing_npow (ncSeries_vanishing_neg (ncSeries_vanishing_one_aug f)) _ w (by omega), sub_zero]
-  rfl
-
-theorem ncSeries_mul_inv_cancel {f : NoncommPadicPowerSeries p ι} (hf : f [] = 1) : mul f (inv f) = one := by
-  funext w
-  have h1 := ncSeries_eqUpTo_mul (n := w.length) (fun u _ => rfl : tEqUpTo w.length f f)
-    (ncSeries_inv_eqUpTo_geom_sum f w) w le_rfl
-  rw [h1, ← ncSeries_mul_def]
-  have key := mul_neg_geom_sum (neg (aug f)) (w.length + 1)
   rw [ncSeries_one_sub_neg_aug hf] at key
   rw [key, ncSeries_sub_apply, ncSeries_pow_def,
     ncSeries_vanishing_npow (ncSeries_vanishing_neg (ncSeries_vanishing_one_aug f)) _ w (by omega), sub_zero]

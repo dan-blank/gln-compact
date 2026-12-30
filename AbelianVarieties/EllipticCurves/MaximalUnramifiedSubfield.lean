@@ -32,33 +32,6 @@ def IsMaxUnram : Prop := ∀ θ, IsIntegral F θ →
     G.natDegree < (minpoly F θ).natDegree → ∃ k, w (aeval θ G) = w (algebraMap F Ω k)) →
   θ ∈ (algebraMap F Ω).range
 
-variable (F) in
-theorem exists_isMaxUnram : ∃ L : IntermediateField F Ω,
-    (∀ x ∈ L, ∃ k, w x = w (algebraMap F Ω k)) ∧ IsMaxUnram L w := by
-  obtain ⟨L, hL⟩ := zorn_le₀ {L : IntermediateField F Ω | ∀ x ∈ L, ∃ k, w x = w (algebraMap F Ω k)}
-    fun c hc h => ⟨sSup c, fun x hx => by
-    obtain rfl | hne := c.eq_empty_or_nonempty
-    · rw [sSup_empty] at hx
-      obtain ⟨k, rfl⟩ := hx
-      exact ⟨k, rfl⟩
-    have := hne.to_subtype
-    rw [sSup_eq_iSup', ← SetLike.mem_coe, coe_iSup_of_directed h.directedOn.directed_val] at hx
-    obtain ⟨L, hx⟩ := Set.mem_iUnion.1 hx
-    exact hc L.2 x hx, fun _ => le_sSup⟩
-  refine ⟨L, hL.1, fun θ hθ h => ⟨⟨θ, hL.2 (y := L⟮θ⟯.restrictScalars F) (fun x hx => ?_)
-    (fun x hx => L⟮θ⟯.algebraMap_mem ⟨x, hx⟩) (mem_adjoin_simple_self L θ)⟩, rfl⟩⟩
-  obtain ⟨g, hg, e⟩ := (adjoin.powerBasis hθ).exists_eq_aeval ⟨x, hx⟩
-  obtain rfl : x = aeval θ g := by
-    simpa [← aeval_algebraMap_apply] using congrArg (algebraMap _ Ω) e
-  obtain rfl | g0 := eq_or_ne g 0
-  · exact ⟨0, by simp⟩
-  obtain ⟨j, G, c0, hG, hd, G0⟩ := exists_primitive (w.comap (algebraMap L _)) g0
-  obtain ⟨k, hk⟩ := h G G0 (hd ▸ hg)
-  obtain ⟨k', hk'⟩ := hL.1 _ (k * g.coeff j).2
-  refine ⟨k', hk' ▸ ?_⟩
-  rw [← aeval_map_algebraMap L, hG] at hk
-  simpa [mul_inv_eq_iff_eq_mul₀, c0] using hk
-
 lemma exists_pow_eq_val [Algebra.IsAlgebraic F Ω] {x : Ω} (hx : x ≠ 0) :
     ∃ m ≠ 0, ∃ a, w x ^ m = w (algebraMap F Ω a) := by
   by_contra! H
@@ -158,117 +131,9 @@ theorem IsMaxUnram.isAlgClosed :
   rw [eval_map_apply, residue_eq_zero_iff, Valuation.mem_maximalIdeal_iff]
   simpa [hθ] using! aeval_sub_lt (a := b) ha P
 
-theorem IsMaxUnram.henselian {π : (w.comap (algebraMap F Ω)).valuationSubring}
-    (hπ : ∀ a ∈ maximalIdeal _, π ∣ a) (harch : ∀ x ≠ 0, ∃ n, w (algebraMap _ Ω π) ^ n < w x) :
-    HenselianLocalRing (w.comap (algebraMap F Ω)).valuationSubring := by
-  let O := (w.comap (algebraMap F Ω)).valuationSubring
-  refine ⟨fun f fm a₀ h₀ h₁ => ?_⟩
-  obtain ⟨θ, hθ, ha₀⟩ := exists_root_near (w := w) (x := algebraMap O Ω a₀) fm
-    (aeval_algebraMap_apply Ω a₀ f ▸ (Valuation.mem_maximalIdeal_iff _ _).1 h₀)
-  have t : w θ ≤ 1 := sub_add_cancel θ _ ▸ w.map_add_le ha₀.le a₀.2
-  have unit {G : O[X]} (hG : IsUnit (G.eval a₀)) : w (aeval θ G) = 1 := by
-    have : w (algebraMap O Ω (G.eval a₀)) = 1 :=
-      (Valuation.valuationSubring.integers (w.comap (algebraMap F Ω))).one_of_isUnit hG
-    exact (w.map_eq_of_sub_lt (this ▸ aeval_sub_lt ha₀ G)).trans this
-  obtain ⟨h, hh⟩ := X_sub_C_dvd_sub_C_eval (p := f) (a := a₀)
-  have h1 := unit (G := h) (by convert h₁ using 1; simpa using congr(eval a₀ (derivative $hh.symm)))
-  obtain ⟨c, hc⟩ := hπ _ h₀
-  have step (n : ℕ) (G : O[X]) : (∃ k, w (aeval θ G) = w (algebraMap F Ω k)) ∨
-      w (aeval θ G) ≤ w (algebraMap O Ω π) ^ n := by
-    induction n generalizing G with
-    | zero => exact .inr (by simpa using aeval_le_one t G)
-    | succ n ih =>
-    by_cases hG : IsUnit (G.eval a₀)
-    · exact .inl ⟨1, by simp [unit hG]⟩
-    obtain ⟨b, hb⟩ := hπ _ hG
-    obtain ⟨q, hq⟩ := X_sub_C_dvd_sub_C_eval (p := G) (a := a₀)
-    have e : G * h = C π * (C b * h - C c * q) + f * q := by
-      rw [hb, C_mul] at hq
-      rw [hc, C_mul] at hh
-      linear_combination h * hq - q * hh
-    replace e := congr(w (aeval θ $e))
-    rw [map_add, map_mul _ f, hθ, zero_mul, add_zero, map_mul, map_mul, map_mul, map_mul, h1,
-      mul_one, aeval_C] at e
-    rw [e, pow_succ']
-    exact (ih _).imp (fun ⟨k, hk⟩ => ⟨π * k, by rw [hk, map_mul, map_mul]; rfl⟩)
-      (mul_le_mul_right · _)
-  obtain ⟨a, rfl⟩ := hmax θ (Algebra.IsIntegral.isIntegral θ) fun G _ _ => by
-    obtain h | h := eq_or_ne (aeval θ G) 0
-    · exact ⟨0, by simp [h]⟩
-    obtain ⟨n, hn⟩ := harch _ h
-    exact (step n G).resolve_right hn.not_ge
-  refine ⟨⟨a, t⟩, FaithfulSMul.algebraMap_injective O Ω ?_,
-    (Valuation.mem_maximalIdeal_iff _ _).2 (by simpa using! ha₀)⟩
-  rw [map_zero, ← hθ]
-  exact (aeval_algebraMap_apply Ω _ f).symm
 end
 
 variable {R : Type*} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] {π : R}
   {K : Type*} [Field K] [Algebra R K] [IsFractionRing R K]
-
-theorem exists_strictHenselian_of (hπ : Irreducible π) {Γ : Type*}
-    [LinearOrderedCommGroupWithZero Γ] (w : Valuation (AlgebraicClosure K) Γ)
-    (le1 : ∀ r : R, w (algebraMap R _ r) ≤ 1) (π1 : w (algebraMap R _ π) < 1) :
-    ∃ (L : IntermediateField K (AlgebraicClosure K)) (O : ValuationSubring L) (f : R →+* O)
-      (_ : IsDiscreteValuationRing O), (∀ r, (f r : L) = algebraMap K L (algebraMap R K r)) ∧
-      Irreducible (f π) ∧ HenselianLocalRing O ∧ IsAlgClosed (ResidueField O) ∧
-      O = (w.comap (algebraMap L _)).valuationSubring ∧ IsMaxUnram L w ∧
-      ∀ c x, w c < 1 → x ≠ 0 → ∃ n, w c ^ n < w x := by
-  have inj : Function.Injective (algebraMap R (AlgebraicClosure K)) :=
-    (algebraMap K _).injective.comp (IsFractionRing.injective R K)
-  have π0 : algebraMap R (AlgebraicClosure K) π ≠ 0 := (map_ne_zero_iff _ inj).2 hπ.ne_zero
-  obtain ⟨L, hL, hmax⟩ := exists_isMaxUnram K w
-  have hpow (x : L) (x0 : x ≠ 0) (hx : w x ≤ 1) : ∃ n : ℕ, w x = w (algebraMap R _ π) ^ n := by
-    obtain ⟨k, hk⟩ := hL x x.2
-    obtain ⟨n, u, rfl⟩ := IsDiscreteValuationRing.exists_units_eq_smul_zpow_of_irreducible hπ
-      (x := k) (by rintro rfl; simp [x0] at hk)
-    have : w (algebraMap R _ u) = 1 :=
-      eq_one_of_one_le_mul_left (le1 u) (le1 ↑u⁻¹) (by rw [← map_mul, ← map_mul]; simp)
-    simp only [Units.smul_def, Algebra.smul_def, map_mul, map_zpow₀,
-      ← IsScalarTower.algebraMap_apply, this, one_mul] at hk
-    lift n to ℕ using (zpow_le_one_iff_right_of_lt_one₀ (by simpa [pos_iff_ne_zero]) π1).1 (hk ▸ hx)
-    exact ⟨n, by simpa using hk⟩
-  let O := (w.comap (algebraMap L _)).valuationSubring
-  let f : R →+* O := ((algebraMap K L).comp (algebraMap R K)).codRestrict _ le1
-  have hO := Valuation.valuationSubring.integers (w.comap (algebraMap L _))
-  have hle (a : L) (h : w a < 1) : w a ≤ w (algebraMap R _ π) := by
-    obtain rfl | a0 := eq_or_ne a 0
-    · simp
-    obtain ⟨_ | n, hn⟩ := hpow a a0 h.le
-    · simp [hn] at h
-    · exact hn ▸ pow_le_of_le_one zero_le π1.le n.succ_ne_zero
-  have hm : maximalIdeal O = .span {f π} := Ideal.ext fun a => by
-    rw [Valuation.mem_maximalIdeal_iff, Ideal.mem_span_singleton, ← hO.le_iff_dvd]
-    exact ⟨hle a, π1.trans_le'⟩
-  have irr : Irreducible (f π) := IsDiscreteValuationRing.irreducible_of_span_eq_maximalIdeal _
-    (fun h => π0 (congrArg (algebraMap O (AlgebraicClosure K)) h)) hm
-  have harch (c x : AlgebraicClosure K) (hc : w c < 1) (x0 : x ≠ 0) : ∃ n, w c ^ n < w x := by
-    obtain h | h := lt_or_ge (w c) (w x)
-    · exact ⟨1, by simpa⟩
-    obtain ⟨m, m0, a, ha⟩ := exists_pow_eq_val (F := L) w (x := c) (by rintro rfl; simp [x0] at h)
-    obtain ⟨m', m0', b, hb⟩ := exists_pow_eq_val (F := L) w x0
-    obtain ⟨n, hn⟩ := hpow b (by rintro rfl; simp [x0] at hb)
-      (hb.ge.trans (pow_le_one' (h.trans hc.le) _))
-    have := ha.trans_le (hle a (ha.ge.trans_lt (pow_lt_one' hc m0)))
-    refine ⟨m * (n + 1), pow_mul (w c) m _ ▸ (pow_le_pow_left' this _).trans_lt ?_⟩
-    exact (pow_lt_pow_right_of_lt_one₀ (by simpa [pos_iff_ne_zero]) π1 n.lt_succ_self).trans_le
-      ((hb.trans hn).ge.trans (pow_le_of_le_one zero_le (h.trans hc.le) m0'))
-  refine ⟨L, O, f, .ofHasUnitMulPowIrreducibleFactorization ⟨_, irr, fun {x} x0 => ?_⟩,
-    fun _ => rfl, irr, hmax.henselian (fun a ha => Ideal.mem_span_singleton.1 (hm ▸ ha))
-      fun x => harch _ x π1, hmax.isAlgClosed, rfl, hmax, harch⟩
-  obtain ⟨n, hn⟩ := hpow x (by simpa) x.2
-  exact ⟨n, associated_of_dvd_dvd (hO.le_iff_dvd.1 (by simpa using! hn.le))
-    (hO.le_iff_dvd.1 (by simpa using! hn.ge))⟩
-
-variable (K) in
-theorem exists_strictHenselian (hπ : Irreducible π) :
-    ∃ (L : IntermediateField K (AlgebraicClosure K)) (O : ValuationSubring L) (f : R →+* O)
-      (_ : IsDiscreteValuationRing O), (∀ r, (f r : L) = algebraMap K L (algebraMap R K r)) ∧
-      Irreducible (f π) ∧ HenselianLocalRing O ∧ IsAlgClosed (ResidueField O) := by
-  obtain ⟨A, hA, hloc⟩ := exists_factor_valuationRing (algebraMap R (AlgebraicClosure K))
-  obtain ⟨L, O, f, _, h₁, h₂, h₃, h₄, -⟩ := exists_strictHenselian_of hπ A.valuation
-    (fun r => (A.valuation_le_one_iff _).2 (hA r))
-    ((A.valuation_lt_one_iff ⟨_, hA π⟩).1 fun h => hπ.not_isUnit (hloc.1 π h))
-  exact ⟨L, O, f, ‹_›, h₁, h₂, h₃, h₄⟩
 
 end Map

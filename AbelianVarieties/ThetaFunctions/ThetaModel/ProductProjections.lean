@@ -11,8 +11,6 @@ namespace ThetaUniformization
 variable {n n' : Type} [Fintype n] [DecidableEq n] [Fintype n'] [DecidableEq n'] {Ω : Matrix n n ℂ}
   {Ω' : Matrix n' n' ℂ} {M : Fld} [NumberField M] {e : Qb →+* ℂ} {ε : ℚ → Qb}
 
-theorem lin_id : Lin₂ Ω Ω (LinearMap.id : RationalVectorPair n →ₗ[ℚ] RationalVectorPair n) := ⟨1, fun _ => (one_mulVec _).symm⟩
-
 omit [DecidableEq n] [DecidableEq n'] in
 theorem lin_comp {m : Type} [Fintype m] [DecidableEq m] {W : Matrix m m ℂ} {φ : RationalVectorPair n →ₗ[ℚ] RationalVectorPair n'}
     {ψ : RationalVectorPair n' →ₗ[ℚ] RationalVectorPair m} (k : Lin₂ Ω Ω' φ) (k' : Lin₂ Ω' W ψ) : Lin₂ Ω W (ψ ∘ₗ φ) := by

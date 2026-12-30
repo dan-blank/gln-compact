@@ -26,10 +26,6 @@ def IsIdentityModEight (ε : ℚ → Qb) (π : RationalVectorPair (Fin g) →+ T
     ∃ U' : RationalVectorPair n →ₗ[ℚ] RationalVectorPair n, (∀ i a, φ i (U' a) = U (φ i a)) ∧
       ∀ a, 8 • a ∈ ThetaAlgebraization.IntegralVectors₂ n → U' a - a ∈ ThetaAlgebraization.IntegralVectors₂ n
 
-def InertiaFixesPrimeTorsion {C : Type} [AddCommGroup C] (w : Gal K → C → C) (m : ℕ) : Prop :=
-  ∀ (p : ℕ) [Fact p.Prime] (i : Qb →+* PadicAlgCl p) (γ : Gal K), m < p → IsFrob i 1 γ.1 →
-    ∀ (N : ℕ) y, ¬ p ∣ N → N • y = 0 → w γ y = y
-
 end ThetaUniformization.UniformizationLemmas
 
 end

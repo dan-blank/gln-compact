@@ -129,9 +129,4 @@ theorem exists_red {Γ : Type*} [LinearOrderedCommGroupWithZero Γ] {v : Valuati
     obtain ⟨h₁, h₂⟩ := spec _ _ _ h0 rfl rfl
     exact ⟨⟨P, hP⟩, pt_ext h0 nofun (h₁.trans hx) (h₂.trans hy)⟩
 
-lemma integers_val {R : Type*} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] (K : Type*)
-    [Field K] [Algebra R K] [IsFractionRing R K] : (val R K).Integers R :=
-  ⟨IsFractionRing.injective R K, fun r => mem_val.2 ⟨r, rfl⟩,
-    fun _ h => (mem_val.1 h).imp fun _ => Eq.symm⟩
-
 end Map

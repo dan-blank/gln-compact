@@ -66,11 +66,6 @@ def NonsquaresOfRootlessHilbertian : Prop := ∀ (K : Type) [Field K] [CharZero 
 def HenselianNotRootlessHilbertian : Prop := ∀ (R K : Type) [CommRing R] [IsDomain R] [ValuationRing R] [Field K] [Algebra R K]
   [IsFractionRing R K], HenselianRing R (IsLocalRing.maximalIdeal R) → ¬ IsField R → ¬ RootlessHilbertian K
 
-theorem hilbertianNormalDomain_of_noetherian_of_uniqueFactorization (n : HilbertianOfRootlessHilbertian) (a : RootlessHilbertianNoetherianNormalDomain) (b : RootlessHilbertianUniqueFactorization) : HilbertianNormalDomain := fun R _ _ h hh => by
-  rcases hh with ⟨_, _⟩ | _
-  · exact n _ (a R h)
-  · exact n _ (b R h)
-theorem henselianNotHilbertian_of_not_rootlessHilbertian (a : OneVariableOfHilbertian) (b : RootlessHilbertianOfOneVariable) (c : HenselianNotRootlessHilbertian) : HenselianNotHilbertian := fun R K _ _ _ _ _ _ h f hK => c R K h f (b K (a K hK))
 theorem hilbertIrreducibilityFinitelyGenerated_of_ratAndRatFunc (n : HilbertianOfRootlessHilbertian) (f : HilbertianFiniteOrPurelyInseparable) (b : RootlessHilbertianRatAndRatFunc) (g : FiniteOverRationalFunctionField₂) : HilbertIrreducibilityFinitelyGenerated :=
   ⟨fun K _ _ => f ℚ K (n _ b.1) (.inl inferInstance), fun k K _ _ _ _ _ => by
     obtain ⟨k', _, _, h⟩ := g k K

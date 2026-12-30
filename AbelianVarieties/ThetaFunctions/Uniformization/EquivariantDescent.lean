@@ -10,7 +10,6 @@ import AbelianVarieties.ThetaFunctions.Uniformization.OpenStabilizerHom
 import AbelianVarieties.ThetaFunctions.Galois.Baire
 import AbelianVarieties.ThetaFunctions.GeometricPoints.FixedField
 import AbelianVarieties.ThetaFunctions.Uniformization.Defs
-import AbelianVarieties.ThetaFunctions.Uniformization.OpenStabilizer
 import AbelianVarieties.ThetaFunctions.FieldEmbeddings.FixedElements
 
 open Five ThetaGeometricPoints TorusPolarisation.T AnalyticThetaSeries.K ThetaAlgebraization ConjugateThetaModels Matrix Filter Topology CategoryTheory AlgebraicGeometry
