@@ -62,10 +62,6 @@ def g : Om[X] :=
   X ^ 3 + Polynomial.C (a2 l) * X ^ 2 + Polynomial.C (l - 5 * t1 l C) * X +
     Polynomial.C (-4 * a2 l * t1 l C - 7 * t2 l C)
 
-def gh : Om[X] :=
-  (g l C).comp (Polynomial.C (ord l C : Om) * X - Polynomial.C (a2 l / 3)) *
-    Polynomial.C (1 / (ord l C : Om) ^ 3)
-
 def Q : Om := (a2 l ^ 2 - 3 * (l - 5 * t1 l C)) / (9 * (ord l C : Om) ^ 2)
 
 def R : Om :=
@@ -79,15 +75,6 @@ def P : Om := p l C + l
 def a : Om := 1 / (2 * l * (l - 1))
 
 def vel : Fin 5 → Om := ![l, a l, P l C, Q l C, R l C]
-
-theorem gh_eq (hn : (ord l C : Om) ≠ 0) :
-    gh l C = X ^ 3 - Polynomial.C (3 * Q l C) * X + Polynomial.C (2 * R l C) := by
-  have : Infinite Om := Infinite.of_injective Nat.cast Nat.cast_injective
-  apply Polynomial.funext
-  intro r
-  simp only [gh, g, Q, R, eval_mul, eval_comp, eval_add, eval_sub, eval_pow, eval_X, eval_C]
-  field_simp
-  ring
 
 omit [CharZero Om] [DecidableEq Om] in
 theorem ratFuncDeriv_algebraMap (q : Om[X]) :
@@ -132,21 +119,6 @@ def D2 : FiveVariablePolynomialRing k := VariableQ k ^ 3 - VariableR k ^ 2
 
 def Good {F : Type*} [CommRing F] (y : Fin 5 → F) : Prop :=
   aeval y (r0 ℤ) = 0 ∧ aeval y (D2 ℤ) ≠ 0
-
-theorem D_l : D k (VariableL k) = 1 := by
-  simp [D, e, ff, cY, VariableL, VariableA, VariableP, VariableQ, VariableR, pderiv_X]
-
-theorem D_a : D k (VariableA k) = -(2 * VariableA k ^ 2 * (2 * VariableL k - 1)) := by
-  simp [D, e, ff, cY, VariableL, VariableA, VariableP, VariableQ, VariableR, pderiv_X]
-
-theorem D_P : D k (VariableP k) = VariableA k * (VariableP k ^ 2 - VariableQ k) + cY k := by
-  simp [D, e, ff, VariableL, VariableA, VariableP, VariableQ, VariableR, pderiv_X]
-
-theorem D_Q : D k (VariableQ k) = VariableA k * (4 * (VariableP k * VariableQ k - VariableR k)) := by
-  simp [D, e, ff, cY, VariableL, VariableA, VariableP, VariableQ, VariableR, pderiv_X]
-
-theorem D_R : D k (VariableR k) = VariableA k * (6 * (VariableP k * VariableR k - VariableQ k ^ 2)) := by
-  simp [D, e, ff, cY, VariableL, VariableA, VariableP, VariableQ, VariableR, pderiv_X]
 
 end Ring
 

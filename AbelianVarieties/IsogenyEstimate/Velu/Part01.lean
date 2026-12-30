@@ -788,41 +788,4 @@ theorem velu_equation₂ : IsogenyEstimate.V.V2a := by
   intro Om _ _ _ l hl0 hl1 C _
   exact sub_eq_zero.mp (Rm_eq_zero_of_finite IsogenyEstimate.V.V1d_holds l hl0 hl1 C)
 
-theorem normalized_velu_equation : IsogenyEstimate.V.V2b := by
-  intro Om _ _ _ l hl0 hl1 C _
-  have hcard : 0 < IsogenyEstimate.ord l C := Nat.card_pos
-  have hn : (IsogenyEstimate.ord l C : Om) ≠ 0 := Nat.cast_ne_zero.mpr hcard.ne'
-  have hnR : (IsogenyEstimate.ord l C : RatFunc Om) ≠ 0 := Nat.cast_ne_zero.mpr hcard.ne'
-  have h2a := velu_equation₂ Om l hl0 hl1 C
-  obtain ⟨N, hN⟩ := exists_Xv_mul_Dn_sq_eq_poly l C
-  have hE0 : IsogenyEstimate.KernelXPolynomial l C ^ 2 ≠ 0 := pow_ne_zero _ (Dn_ne_zero l C)
-  generalize IsogenyEstimate.KernelXPolynomial l C ^ 2 = E at hN hE0
-  have hE0' : algebraMap Om[X] (RatFunc Om) E ≠ 0 := RatFunc.algebraMap_ne_zero hE0
-  have hX : IsogenyEstimate.V.VeluX₂ l C = algebraMap Om[X] (RatFunc Om) N / algebraMap Om[X] (RatFunc Om) E := by
-    rw [eq_div_iff hE0']; exact hN
-  have hCE : Polynomial.C (IsogenyEstimate.ord l C : Om) * E ≠ 0 := mul_ne_zero (C_ne_zero.mpr hn) hE0
-  have hXh : IsogenyEstimate.V.VeluXNormalised l C = algebraMap Om[X] (RatFunc Om) (N + Polynomial.C (IsogenyEstimate.a2 l / 3) * E) /
-      algebraMap Om[X] (RatFunc Om) (Polynomial.C (IsogenyEstimate.ord l C : Om) * E) := by
-    rw [IsogenyEstimate.V.VeluXNormalised, hX]
-    simp only [map_add, map_mul, RatFunc.algebraMap_C, RatFunc.algebraMap_eq_C, map_natCast]
-    field_simp
-  have hd : IsogenyEstimate.ratFuncDeriv (IsogenyEstimate.V.VeluXNormalised l C) = IsogenyEstimate.ratFuncDeriv (IsogenyEstimate.V.VeluX₂ l C) / (IsogenyEstimate.ord l C : RatFunc Om) := by
-    rw [hXh, ratFunc_deriv_div_quotient_rule _ _ hCE, hX, ratFunc_deriv_div_quotient_rule _ _ hE0]
-    simp only [derivative_mul, derivative_C, derivative_natCast, zero_mul, zero_add, map_add, map_mul, map_sub, RatFunc.algebraMap_C,
-      map_natCast]
-    field_simp
-    ring
-  have hgh : aeval (IsogenyEstimate.V.VeluXNormalised l C) (IsogenyEstimate.gh l C) = aeval (IsogenyEstimate.V.VeluX₂ l C) (IsogenyEstimate.g l C) /
-      (IsogenyEstimate.ord l C : RatFunc Om) ^ 3 := by
-    have hlin : (algebraMap Om (RatFunc Om) (IsogenyEstimate.ord l C : Om)) * IsogenyEstimate.V.VeluXNormalised l C -
-        algebraMap Om (RatFunc Om) (IsogenyEstimate.a2 l / 3) = IsogenyEstimate.V.VeluX₂ l C := by
-      rw [IsogenyEstimate.V.VeluXNormalised, map_natCast]; field_simp; ring
-    rw [IsogenyEstimate.gh, aeval_mul, aeval_comp, aeval_C]
-    simp only [map_sub, map_mul, aeval_C, aeval_X]
-    rw [hlin]
-    simp only [one_div, map_inv₀, map_pow, map_natCast]
-    field_simp
-  rw [hd, hgh, div_pow, mul_div_assoc', ← h2a]
-  field_simp
-
 end IsogenyEstimate.V

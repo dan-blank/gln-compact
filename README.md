@@ -14,18 +14,18 @@ The changes in this repo are produced using static analysis and LLMs.
 
 ## Progress
 
-So far 188,103 code lines fewer $`\color{green}{\text{(−1.1\%)}}`$ than in the original, and 11,661 theorems fewer $`\color{green}{\text{(−1.0\%)}}`$. Worked on: 7 of 15 folders.
+So far 192,351 code lines fewer $`\color{green}{\text{(−1.2\%)}}`$ than in the original, and 11,912 theorems fewer $`\color{green}{\text{(−1.0\%)}}`$. Worked on: 7 of 15 folders.
 
 | Folder | Code lines<br>before | <br>now (%) | Theorems<br>before | <br>now (%) |
 |:--|--:|--:|--:|--:|
-| **All** | 16,369,609 | 16,181,506 $`\color{green}{\text{(−1.1\%)}}`$ | 1,199,619 | 1,187,958 $`\color{green}{\text{(−1.0\%)}}`$ |
+| **All** | 16,369,609 | 16,177,258 $`\color{green}{\text{(−1.2\%)}}`$ | 1,199,619 | 1,187,707 $`\color{green}{\text{(−1.0\%)}}`$ |
 | [AbcConjecture](https://github.com/dan-blank/gln-compact/tree/main/AbcConjecture) | 615,215 | 548,757 $`\color{green}{\text{(−10.8\%)}}`$ | 45,644 | 42,631 $`\color{green}{\text{(−6.6\%)}}`$ |
 | &nbsp;&nbsp;└&nbsp;[NumberFields](https://github.com/dan-blank/gln-compact/tree/main/AbcConjecture/NumberFields) | 378,702 | 312,244 $`\color{green}{\text{(−17.5\%)}}`$ | 20,000 | 16,987 $`\color{green}{\text{(−15.1\%)}}`$ |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└&nbsp;[ThetaHeights](https://github.com/dan-blank/gln-compact/tree/main/AbcConjecture/NumberFields/ThetaHeights)&nbsp;✓ | 88,421 | 34,076 $`\color{green}{\text{(−61.5\%)}}`$ | 4,196 | 1,659 $`\color{green}{\text{(−60.5\%)}}`$ |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└&nbsp;the&nbsp;rest | 290,281 | 278,168 $`\color{green}{\text{(−4.2\%)}}`$ | 15,804 | 15,328 $`\color{green}{\text{(−3.0\%)}}`$ |
 | &nbsp;&nbsp;└&nbsp;the&nbsp;rest | 236,513 | same | 25,644 | same |
-| [AbelianVarieties](https://github.com/dan-blank/gln-compact/tree/main/AbelianVarieties) | 355,115 | 318,735 $`\color{green}{\text{(−10.2\%)}}`$ | 25,262 | 23,187 $`\color{green}{\text{(−8.2\%)}}`$ |
-| &nbsp;&nbsp;└&nbsp;[IsogenyEstimate](https://github.com/dan-blank/gln-compact/tree/main/AbelianVarieties/IsogenyEstimate)&nbsp;✓ | 43,350 | 13,289 $`\color{green}{\text{(−69.3\%)}}`$ | 2,469 | 752 $`\color{green}{\text{(−69.5\%)}}`$ |
+| [AbelianVarieties](https://github.com/dan-blank/gln-compact/tree/main/AbelianVarieties) | 355,115 | 314,488 $`\color{green}{\text{(−11.4\%)}}`$ | 25,262 | 22,936 $`\color{green}{\text{(−9.2\%)}}`$ |
+| &nbsp;&nbsp;└&nbsp;[IsogenyEstimate](https://github.com/dan-blank/gln-compact/tree/main/AbelianVarieties/IsogenyEstimate)&nbsp;✓ | 43,350 | 9,042 $`\color{green}{\text{(−79.1\%)}}`$ | 2,469 | 501 $`\color{green}{\text{(−79.7\%)}}`$ |
 | &nbsp;&nbsp;└&nbsp;[MumfordTate](https://github.com/dan-blank/gln-compact/tree/main/AbelianVarieties/MumfordTate) | 114,608 | 108,289 $`\color{green}{\text{(−5.5\%)}}`$ | 5,905 | 5,547 $`\color{green}{\text{(−6.1\%)}}`$ |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└&nbsp;[ThetaModels](https://github.com/dan-blank/gln-compact/tree/main/AbelianVarieties/MumfordTate/ThetaModels) | 26,038 | 19,719 $`\color{green}{\text{(−24.3\%)}}`$ | 1,232 | 874 $`\color{green}{\text{(−29.1\%)}}`$ |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└&nbsp;the&nbsp;rest | 88,570 | same | 4,673 | same |
@@ -40,7 +40,7 @@ So far 188,103 code lines fewer $`\color{green}{\text{(−1.1\%)}}`$ than in the
 | &nbsp;&nbsp;└&nbsp;[Compatibility](https://github.com/dan-blank/gln-compact/tree/main/ForMathlib/Compatibility) | 3,461 | same | 1,409 | same |
 | &nbsp;&nbsp;└&nbsp;the&nbsp;rest | 85,402 | same | 8,015 | same |
 | [GaussianModel](https://github.com/dan-blank/gln-compact/tree/main/GaussianModel) | 2,914,985 | 2,914,942 $`\color{green}{\text{(−0.001\%)}}`$ | 305,730 | same |
-| [ZilberPink](https://github.com/dan-blank/gln-compact/tree/main/ZilberPink) | 158,620 | 137,609 $`\color{green}{\text{(−13.2\%)}}`$ | 8,877 | 7,828 $`\color{green}{\text{(−11.8\%)}}`$ |
+| [ZilberPink](https://github.com/dan-blank/gln-compact/tree/main/ZilberPink) | 158,620 | 137,608 $`\color{green}{\text{(−13.2\%)}}`$ | 8,877 | 7,828 $`\color{green}{\text{(−11.8\%)}}`$ |
 | all others, unchanged | 7,533,156 | same | 548,308 | same |
 
 <details>
@@ -60,7 +60,7 @@ So far 188,103 code lines fewer $`\color{green}{\text{(−1.1\%)}}`$ than in the
 
 </details>
 
-Code lines: without blank lines (1,810,079, in the original 1,832,537) and comment lines (7, in the original 1). Theorems: `theorem` and `lemma`, private ones too.
+Code lines: without blank lines (1,809,430, in the original 1,832,537) and comment lines (7, in the original 1). Theorems: `theorem` and `lemma`, private ones too.
 
 ✓: after the changes all files of the folder compile with Lean 4.34.1. Without it: no compile of the whole folder is on record.
 
@@ -90,6 +90,7 @@ Steps: clear fixes (deprecated names, unused `simp` arguments, tactics without e
 | 2026-12-30 | clear fixes, 865 edits | 43,350 → 42,937 $`\color{green}{\text{(−1.0\%)}}`$ | 2,469 |
 | 2026-12-30 | assume: AbelianVarieties/IsogenyEstimate, 41 assumptions | 42,937 → 42,935 $`\color{green}{\text{(−0.005\%)}}`$ | 2,469 |
 | 2026-12-30 | unused, 2,103 declarations | 42,935 → 13,289 $`\color{green}{\text{(−69.0\%)}}`$ | 2,469 → 752 $`\color{green}{\text{(−69.5\%)}}`$ |
+| 2026-12-30 | unused, 368 declarations | 13,289 → 9,042 $`\color{green}{\text{(−32.0\%)}}`$ | 752 → 501 $`\color{green}{\text{(−33.4\%)}}`$ |
 
 **[AbelianVarieties/MumfordTate/ThetaModels](https://github.com/dan-blank/gln-compact/commits/main/AbelianVarieties/MumfordTate/ThetaModels)**
 
@@ -131,6 +132,7 @@ Steps: clear fixes (deprecated names, unused `simp` arguments, tactics without e
 | 2026-12-30 | unused, 2,103 declarations (AbelianVarieties/IsogenyEstimate) | 158,620 → 157,828 $`\color{green}{\text{(−0.5\%)}}`$ | 8,877 → 8,844 $`\color{green}{\text{(−0.4\%)}}`$ |
 | 2026-12-30 | unused, 3,786 declarations (AbcConjecture/NumberFields/ThetaHeights) | 157,828 → 157,856 $`\color{orange}{\text{(+0.02\%)}}`$ | 8,844 |
 | 2026-12-30 | unused, 2,317 declarations | 157,856 → 137,609 $`\color{green}{\text{(−12.8\%)}}`$ | 8,844 → 7,828 $`\color{green}{\text{(−11.5\%)}}`$ |
+| 2026-12-30 | unused, 368 declarations (AbelianVarieties/IsogenyEstimate) | 137,609 → 137,608 $`\color{green}{\text{(−0.001\%)}}`$ | 7,828 |
 
 The `simp only` steps make the text longer on purpose, by 83 lines so far: a call that names its lemmas is more stable when a library changes, and shows what the step rests on.
 

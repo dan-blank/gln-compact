@@ -594,14 +594,6 @@ theorem le_mul' (v : AddValuation K (WithTop ℤ)) {x y : K} {a b : ℤ}
   rw [v.map_mul, WithTop.coe_add]
   exact add_le_add h1 h2
 
-theorem le_of_le' (v : AddValuation K (WithTop ℤ)) {x : K} {a b : ℤ} (hab : a ≤ b)
-    (h : (b : WithTop ℤ) ≤ v x) : (a : WithTop ℤ) ≤ v x :=
-  le_trans (by exact_mod_cast hab) h
-
-theorem val_pow (v : AddValuation K (WithTop ℤ)) {π : K} (hπ : v π = 1) (m : ℕ) :
-    v (π ^ m) = ((m : ℤ) : WithTop ℤ) := by
-  rw [v.map_pow, hπ, ← WithTop.coe_one, ← WithTop.coe_nsmul, nsmul_eq_mul, mul_one]
-
 theorem desc (A : Subalgebra κ K) [IsDedekindDomain (integralClosure A K)]
     [IsFractionRing (integralClosure A K) K] (v : AddValuation K (WithTop ℤ))
     (hA : ∀ x ∈ A, 0 ≤ v x) (t : K) (ht : IsIntegral A t) (ht0 : t ≠ 0) (ht1 : 0 < v t)
@@ -675,71 +667,6 @@ theorem exists_min (v : AddValuation K (WithTop ℤ)) (d : Derivation ℤ K K) (
   · obtain ⟨z, hz⟩ := val_coe v hdb
     rw [hz]
     exact_mod_cast hmin z ⟨b, hb, hz⟩
-
-theorem scale (v : AddValuation K (WithTop ℤ)) (hv : ∀ c : κ, c ≠ 0 → v (algebraMap κ K c) = 0)
-    (d : Derivation ℤ K K) (π : K) (hπ : v π = 1) (lam : ℤ)
-    (hO : ∀ b, 0 ≤ v b → (lam : WithTop ℤ) ≤ v (d b)) :
-    ∀ f : K, ∀ a : ℤ, v f = a → ((a - 1 + lam : ℤ) : WithTop ℤ) ≤ v (d f) := by
-  have hπ0 : π ≠ 0 := by
-    rintro rfl
-    simp at hπ
-  have hnn : ∀ (f : K) (m : ℕ), v f = ((m : ℤ) : WithTop ℤ) →
-      (((m : ℤ) - 1 + lam : ℤ) : WithTop ℤ) ≤ v (d f) := by
-    intro f m hf
-    have hf0 : f ≠ 0 := by
-      rintro rfl
-      simp at hf
-    rcases Nat.eq_zero_or_pos m with hm | hm
-    · subst hm
-      refine le_of_le' v (by omega) (hO f ?_)
-      rw [hf]
-      rfl
-    obtain ⟨m', rfl⟩ : ∃ m', m = m' + 1 := ⟨m - 1, by omega⟩
-    have hu : v (f / π ^ (m' + 1)) = 0 := by
-      rw [val_div v hf (val_pow v hπ _) (pow_ne_zero _ hπ0), sub_self]
-      rfl
-    have hfe : f = π ^ (m' + 1) * (f / π ^ (m' + 1)) := by field_simp
-    rw [hfe, Derivation.leibniz, Derivation.leibniz_pow, Nat.add_sub_cancel]
-    simp only [smul_eq_mul, nsmul_eq_mul]
-    refine v.map_le_add ?_ ?_
-    · have h1 := le_mul' v (a := ((m' + 1 : ℕ) : ℤ)) (b := lam)
-        (le_of_eq (val_pow v hπ _).symm) (hO _ (le_of_eq hu.symm))
-      exact le_of_le' v (by omega) h1
-    · have hnat : (0 : WithTop ℤ) ≤ v (((m' + 1 : ℕ) : K)) := by
-        rw [← map_natCast (algebraMap κ K)]
-        by_cases h : ((m' + 1 : ℕ) : κ) = 0
-        · rw [h, map_zero, v.map_zero]
-          exact le_top
-        · rw [hv _ h]
-      have h1 := le_mul' v (a := (m' : ℤ)) (b := lam)
-        (le_of_eq (val_pow v hπ _).symm) (hO π (by rw [hπ]; exact zero_le_one))
-      have h2 := le_mul' v (a := 0) (b := (m' : ℤ) + lam) (by exact_mod_cast hnat) h1
-      have h3 := le_mul' v (a := 0) (b := 0 + ((m' : ℤ) + lam)) (le_of_eq hu.symm) h2
-      exact le_of_le' v (by push_cast; omega) h3
-  intro f a hf
-  rcases le_or_gt 0 a with ha | ha
-  · obtain ⟨m, rfl⟩ := Int.eq_ofNat_of_zero_le ha
-    exact hnn f m hf
-  · have hf0 : f ≠ 0 := by
-      rintro rfl
-      simp at hf
-    have hfi : v f⁻¹ = (((-a).toNat : ℕ) : ℤ) := by
-      rw [Int.toNat_of_nonneg (by omega)]
-      have h := wt_eq_sub (v f⁻¹) 0 a (by
-        rw [← hf, ← v.map_mul, inv_mul_cancel₀ hf0, v.map_one]
-        rfl)
-      rw [h]
-      simp
-    have h1 := hnn f⁻¹ _ hfi
-    have e := Derivation.leibniz_inv d f⁻¹
-    rw [inv_inv] at e
-    rw [e, smul_eq_mul]
-    have h2 : (((2 * a : ℤ)) : WithTop ℤ) ≤ v (-(f ^ 2)) := by
-      rw [v.map_neg, v.map_pow, hf, ← WithTop.coe_nsmul, nsmul_eq_mul]
-      push_cast
-      rfl
-    have h3 := le_mul' v h2 h1
-    exact le_of_le' v (by rw [Int.toNat_of_nonneg (by omega)]; omega) h3
 
 end Part5
 

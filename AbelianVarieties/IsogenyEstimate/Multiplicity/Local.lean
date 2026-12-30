@@ -151,13 +151,6 @@ theorem isIntegralMatrix_smul {c : K} (hc : 0 ≤ v c) {A : Matrix (Fin 3) (Fin 
 
 variable (θ : Derivation R K K)
 
-theorem map_mul_der (A B : Matrix (Fin 3) (Fin 3) K) :
-    (A * B).map θ = A.map θ * B + A * B.map θ := by
-  ext i j
-  simp only [map_apply, mul_apply, Matrix.add_apply, map_sum, Derivation.leibniz, smul_eq_mul,
-    ← Finset.sum_add_distrib]
-  exact Finset.sum_congr rfl fun k _ => by ring
-
 variable {π : K}
 
 theorem pi_ne_zero (hπv : v π = 1) : π ≠ 0 := by

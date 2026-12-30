@@ -81,24 +81,12 @@ section Objects3
 
 variable {l : ℂ} (Λ : Lat l)
 
-def Gen (p : Ideal Pol) (J : Finset (Fin 4)) (Γ : Finset (Fin 4 → ℂ)) (p1 : Fin 4 → ℂ) : Prop :=
-  p1 ∈ cS J ∧ ∀ i ∈ J, (∀ γ ∈ Γ, 2 * (p1 i + γ i) ∉ (Λ.blk i).lattice) ∧
-    ∀ c : ℂ, xv i - MvPolynomial.C c ∈ p →
-      2 * p1 i ∉ (Λ.blk i).lattice ∧ Λ.xz i (p1 i) ≠ c ∧ Λ.xz i (2 * p1 i) ≠ c
-
 def Adm (p : Ideal Pol) (J : Finset (Fin 4)) (Γ : Finset (Fin 4 → ℂ)) (p1 z : Fin 4 → ℂ) :
     Prop :=
   z ∈ FiniteZeroSet Λ p ∧ IsOffLattices Λ (z - p1) ∧
     ∀ γ ∈ Γ, IsOffLattices Λ (z + γ) ∧ ∀ i ∈ J, Λ.xz i (p1 i + γ i) ≠ Λ.xz i (z i - p1 i)
 
 end Objects3
-
-abbrev DoubledPolyRing : Type := MvPolynomial (Fin 8 ⊕ Fin 8) ℂ
-
-def leftXVariable (i : Fin 4) : DoubledPolyRing := MvPolynomial.X (Sum.inl (Fin.castAdd 4 i))
-def aX (i : Fin 4) : DoubledPolyRing := MvPolynomial.X (Sum.inr (Fin.castAdd 4 i))
-def spec (a : Fin 8 → ℂ) : DoubledPolyRing →ₐ[ℂ] Pol :=
-  MvPolynomial.aeval (Sum.elim MvPolynomial.X fun k => MvPolynomial.C (a k))
 
 end
 

@@ -41,12 +41,6 @@ section Entries
 
 variable {F : Type} [Field F] [CharZero F] [DecidableEq F]
 
-def S1 {α : Type*} (s : Set α) (x : α → F) (l : F) : F :=
-  ∑ᶠ i ∈ s, (3 * x i ^ 2 + 2 * a2 l * x i + l)
-
-def S2 {α : Type*} (s : Set α) (x : α → F) (l : F) : F :=
-  ∑ᶠ i ∈ s, (2 * (x i * (x i - 1) * (x i - l)) + x i * (3 * x i ^ 2 + 2 * a2 l * x i + l))
-
 structure Rel (l t1 t2 : F) (r : Fin 3 → F) : Prop where
   c2 : -(r 0 + r 1 + r 2) = -(1 + l)
   c1 : r 0 * r 1 + r 0 * r 2 + r 1 * r 2 = l - 5 * t1

@@ -38,28 +38,6 @@ def NormalizedDerivationStatement : Prop :=
       (∀ c : κ, d (algebraMap κ K c) = 0) → d ≠ 0 →
         π / d π * d π = π ∧ ∀ g : K, 0 ≤ v g → 1 ≤ v (π / d π * d g)
 
-def derivSeries {A L : Type} [CommRing A] [CommRing L] [Algebra ℚ L]
-    (D : Derivation ℤ A A) (α : A →+* L) (b : A) : PowerSeries L :=
-  PowerSeries.mk fun j => ((Nat.factorial j : ℚ)⁻¹) • α ((⇑D)^[j] b)
-
-def G3i : Prop :=
-  ∀ (A L : Type) [CommRing A] [CommRing L] [Algebra ℚ L] (D : Derivation ℤ A A) (α : A →+* L),
-    (∃ Φ : A →+* PowerSeries L, ∀ b, Φ b = derivSeries D α b) ∧
-      ∀ b, PowerSeries.derivative (derivSeries D α b) = derivSeries D α (D b)
-
-def RingHomEqTaylorSeries : Prop :=
-  ∀ (Y L : Type) [CommRing Y] [CommRing L] [Algebra ℚ L] (D : Derivation ℤ Y Y) (S : Set Y),
-    Subring.closure S = ⊤ → ∀ Φ : Y →+* PowerSeries L,
-      (∀ g ∈ S, PowerSeries.derivative (Φ g) = Φ (D g)) →
-        ∀ b, Φ b = derivSeries D ((PowerSeries.constantCoeff (R := L)).comp Φ) b
-
-def TruncatedTaylorRingHom : Prop :=
-  ∀ (A O : Type) [CommRing A] [CommRing O] (D : Derivation ℤ A A) (α : A →+* O) (t : O) (T : ℕ),
-    IsUnit (Nat.factorial T : O) →
-      ∃ ψ : A →+* O ⧸ Ideal.span {t ^ T}, ∀ b : A,
-        ψ b = Ideal.Quotient.mk _
-          (∑ j ∈ Finset.range T, α ((⇑D)^[j] b) * t ^ j * Ring.inverse (Nat.factorial j : O))
-
 def G4pderiv : Prop :=
   ∀ (σ : Type) (i : σ) (f : MvPolynomial σ ℤ),
     mvNorm (MvPolynomial.pderiv i f) ≤ f.totalDegree * mvNorm f ∧

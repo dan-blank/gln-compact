@@ -22,18 +22,8 @@ theorem psi_natAdd (z : Fin 4 → ℂ) (i : Fin 4) : Λ.psi z (Fin.natAdd 4 i) =
   unfold Lat.psi
   exact Fin.addCases_right _
 
-def AvoidedTranslates (v γ p1 : Fin 4 → ℂ) (Γ : Finset (Fin 4 → ℂ)) (i : Fin 4) : Finset ℂ :=
-  insert (-v i) (insert (γ i + p1 i)
-    (Γ.image (fun g => γ i - g i) ∪ Γ.image (fun g => 2 * p1 i + γ i + g i)))
-
 variable (p : Ideal Pol) {J : Finset (Fin 4)} (h : IsCompl (cS J) (Stab Λ p))
   (Γ : Finset (Fin 4 → ℂ)) (p1 γ la : Fin 4 → ℂ)
-
-open Classical in
-def fac (i : Fin 4) (t : ℂ) : Pol :=
-  if xv i - MvPolynomial.C (Λ.xz i t) ∈ p then 1 else xv i - MvPolynomial.C (Λ.xz i t)
-
-def eP : Pol := ∏ i : Fin 4, ∏ t ∈ AvoidedTranslates (la - γ) γ p1 Γ i, fac Λ p i t
 
 theorem lift (hon : WeierstrassPairSurjective) (hcurv : productCurveIdeal Λ ≤ p) (P : Fin 8 → ℂ)
     (hP : P ∈ MvPolynomial.zeroLocus ℂ p) :

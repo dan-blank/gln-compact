@@ -27,9 +27,6 @@ def VeluX₂ : RatFunc Om :=
       2 * algebraMap Om (RatFunc Om) ((f l).eval (xc T)) /
         (RatFunc.X - algebraMap Om (RatFunc Om) (xc T)) ^ 2)
 
-def VeluXNormalised : RatFunc Om :=
-  (VeluX₂ l C + algebraMap Om (RatFunc Om) (a2 l / 3)) / (ord l C : RatFunc Om)
-
 def gam : Om := l * ∏ᶠ T ∈ Cstar l C, l / xc T ^ 2
 
 def oneVelu : Fin 6 → Om := ![1, l, a l, P l C, Q l C, R l C]
@@ -39,11 +36,6 @@ abbrev bc (L : Type*) [Field L] [Algebra Om L] [DecidableEq L] :
   Point.baseChange (W' := (Leg l).toAffine) Om L
 
 end Objects
-
-def V1a : Prop :=
-  ∀ (Om : Type) [Field Om] [CharZero Om] [DecidableEq Om] (l : Om)
-    (C : AddSubgroup (Leg l).toAffine.Point) [Finite C],
-    VeluXNormalised l C = RatFunc.X + algebraMap Om (RatFunc Om) (p l C) - M l (Lam l C)
 
 def V1b : Prop :=
   ∀ (Om : Type) [Field Om] [CharZero Om] [DecidableEq Om] (l : Om), l ≠ 0 → l ≠ 1 →
@@ -76,33 +68,6 @@ def V2a : Prop :=
   ∀ (Om : Type) [Field Om] [CharZero Om] [DecidableEq Om] (l : Om), l ≠ 0 → l ≠ 1 →
     ∀ (C : AddSubgroup (Leg l).toAffine.Point) [Finite C],
       algebraMap Om[X] (RatFunc Om) (f l) * ratFuncDeriv (VeluX₂ l C) ^ 2 = aeval (VeluX₂ l C) (g l C)
-
-def V2b : Prop :=
-  ∀ (Om : Type) [Field Om] [CharZero Om] [DecidableEq Om] (l : Om), l ≠ 0 → l ≠ 1 →
-    ∀ (C : AddSubgroup (Leg l).toAffine.Point) [Finite C],
-      algebraMap Om[X] (RatFunc Om) (f l) * ratFuncDeriv (VeluXNormalised l C) ^ 2 =
-        (ord l C : RatFunc Om) * aeval (VeluXNormalised l C) (gh l C)
-
-def V3a : Prop :=
-  ∀ (Om : Type) [Field Om] [CharZero Om] (l : Om), l ≠ 0 → l ≠ 1 →
-    ∀ (z : RatFunc Om) (α β : Om),
-      M l z = algebraMap Om (RatFunc Om) α + algebraMap Om (RatFunc Om) β * RatFunc.X →
-        z = 0 ∧ α = 0 ∧ β = 0
-
-def V3b : Prop :=
-  ∀ (Om : Type) [Field Om] [CharZero Om] [DecidableEq Om] (l : Om), l ≠ 0 → l ≠ 1 →
-    ∀ (C : AddSubgroup (Leg l).toAffine.Point) [Finite C] (δ : Derivation ℤ Om Om), δ l = 1 →
-      ∀ i : Fin 5, δ (vel l C i) = MvPolynomial.aeval (vel l C) (D ℤ (MvPolynomial.X i))
-
-def V4 : Prop :=
-  ∀ (Om : Type) [Field Om] [CharZero Om] [DecidableEq Om] (l : Om), l ≠ 0 → l ≠ 1 →
-    ∀ (C C' : AddSubgroup (Leg l).toAffine.Point) [Finite C] [Finite C'],
-      ord l C = ord l C' → vel l C = vel l C' → C = C'
-
-def V5 : Prop :=
-  ∀ (Om : Type) [Field Om] [CharZero Om] [DecidableEq Om] (l : Om), l ≠ 0 → l ≠ 1 →
-    ∀ (C : AddSubgroup (Leg l).toAffine.Point) [Finite C],
-      MvPolynomial.aeval (vel l C) (D2 ℤ) ≠ 0
 
 def V6a : Prop :=
   ∀ (F : Type) [Field F] [NumberField F] [DecidableEq F] (l : F), l ≠ 0 → l ≠ 1 →

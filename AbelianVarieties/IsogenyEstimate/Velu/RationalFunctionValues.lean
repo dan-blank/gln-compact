@@ -143,51 +143,6 @@ theorem X_sub_C_ne (c : Om) : (RatFunc.X - algebraMap Om (RatFunc Om) c) ≠ 0 :
     simp [RatFunc.algebraMap_X, RatFunc.algebraMap_C]
   rw [this]; exact am_ne (X_sub_C_ne_zero c)
 
-theorem logDeriv_step (c : Om) (E : Om[X]) (S1 S2 : RatFunc Om) (hE : E ≠ 0)
-    (h1 : algebraMap Om[X] (RatFunc Om) (derivative E) / algebraMap Om[X] (RatFunc Om) E = S1)
-    (h2 : algebraMap Om[X] (RatFunc Om) (derivative (derivative E) * E - derivative E ^ 2) /
-        algebraMap Om[X] (RatFunc Om) E ^ 2 = -S2) :
-    (X - Polynomial.C c) * E ≠ 0 ∧
-    algebraMap Om[X] (RatFunc Om) (derivative ((X - Polynomial.C c) * E)) /
-        algebraMap Om[X] (RatFunc Om) ((X - Polynomial.C c) * E) =
-      1 / (RatFunc.X - algebraMap Om (RatFunc Om) c) + S1 ∧
-    algebraMap Om[X] (RatFunc Om) (derivative (derivative ((X - Polynomial.C c) * E)) *
-          ((X - Polynomial.C c) * E) - derivative ((X - Polynomial.C c) * E) ^ 2) /
-        algebraMap Om[X] (RatFunc Om) ((X - Polynomial.C c) * E) ^ 2 =
-      -(1 / (RatFunc.X - algebraMap Om (RatFunc Om) c) ^ 2 + S2) := by
-  have hu := X_sub_C_ne c
-  have hEr := am_ne hE
-  have hxu : algebraMap Om[X] (RatFunc Om) (X - Polynomial.C c) =
-      RatFunc.X - algebraMap Om (RatFunc Om) c := by
-    simp [RatFunc.algebraMap_X, RatFunc.algebraMap_C]
-  refine ⟨mul_ne_zero (X_sub_C_ne_zero _) hE, ?_, ?_⟩
-  · rw [← h1]
-    simp only [derivative_mul, derivative_sub, derivative_X, derivative_C, sub_zero, one_mul,
-      map_add, map_mul, hxu]
-    field_simp
-  · rw [neg_add, ← h2]
-    simp only [derivative_mul, derivative_X, derivative_C, sub_zero, one_mul,
-      map_add, map_mul, map_sub, map_pow, hxu]
-    field_simp
-    ring
-
-theorem logDeriv_prod {ι : Type*} (s : Finset ι) (c : ι → Om) :
-    (∏ i ∈ s, (X - Polynomial.C (c i))) ≠ 0 ∧
-    algebraMap Om[X] (RatFunc Om) (derivative (∏ i ∈ s, (X - Polynomial.C (c i)))) /
-        algebraMap Om[X] (RatFunc Om) (∏ i ∈ s, (X - Polynomial.C (c i))) =
-      ∑ i ∈ s, 1 / (RatFunc.X - algebraMap Om (RatFunc Om) (c i)) ∧
-    algebraMap Om[X] (RatFunc Om) (derivative (derivative (∏ i ∈ s, (X - Polynomial.C (c i)))) *
-          (∏ i ∈ s, (X - Polynomial.C (c i))) - derivative (∏ i ∈ s, (X - Polynomial.C (c i))) ^ 2) /
-        algebraMap Om[X] (RatFunc Om) (∏ i ∈ s, (X - Polynomial.C (c i))) ^ 2 =
-      -∑ i ∈ s, 1 / (RatFunc.X - algebraMap Om (RatFunc Om) (c i)) ^ 2 := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simp
-  | insert i s hi ih =>
-    obtain ⟨hE, h1, h2⟩ := ih
-    rw [Finset.prod_insert hi, Finset.sum_insert hi, Finset.sum_insert hi]
-    exact logDeriv_step (c i) _ _ _ hE h1 h2
-
 end LogDeriv
 
 end
@@ -208,120 +163,16 @@ theorem cstar_finite [DecidableEq Om] (l : Om) (C : AddSubgroup (Leg l).toAffine
     (Cstar l C).Finite :=
   (Set.toFinite (C : Set (Leg l).toAffine.Point)).sdiff
 
-theorem ord_eq [DecidableEq Om] (l : Om) (C : AddSubgroup (Leg l).toAffine.Point) [Finite C] :
-    ord l C = (cstar_finite l C).toFinset.card + 1 := by
-  unfold ord
-  rw [← Set.ncard_eq_toFinset_card _ (cstar_finite l C),
-    Set.ncard_sdiff_singleton_add_one C.zero_mem (Set.toFinite _)]
-  exact Nat.card_coe_set_eq _
-
-theorem am_f (l : Om) : algebraMap Om[X] (RatFunc Om) (f l) =
-    RatFunc.X * (RatFunc.X - 1) * (RatFunc.X - algebraMap Om (RatFunc Om) l) := by
-  simp [f, RatFunc.algebraMap_X, RatFunc.algebraMap_C]
-
-theorem am_df (l : Om) : algebraMap Om[X] (RatFunc Om) (derivative (f l)) =
-    3 * RatFunc.X ^ 2 - 2 * (1 + algebraMap Om (RatFunc Om) l) * RatFunc.X +
-      algebraMap Om (RatFunc Om) l := by
-  simp [f, derivative_mul, RatFunc.algebraMap_X, RatFunc.algebraMap_C]
-  ring
-
 theorem eval_f (l c : Om) : (f l).eval c = c * (c - 1) * (c - l) := by simp [f]
 
 theorem eval_df (l c : Om) : (derivative (f l)).eval c = 3 * c ^ 2 - 2 * (1 + l) * c + l := by
   simp [f, derivative_mul]; ring
-
-theorem term_a (l c : Om) :
-    algebraMap Om (RatFunc Om) ((derivative (f l)).eval c) /
-        (RatFunc.X - algebraMap Om (RatFunc Om) c) +
-      2 * algebraMap Om (RatFunc Om) ((f l).eval c) /
-        (RatFunc.X - algebraMap Om (RatFunc Om) c) ^ 2 =
-    RatFunc.X - algebraMap Om (RatFunc Om) c -
-      algebraMap Om[X] (RatFunc Om) (derivative (f l)) *
-        (1 / (RatFunc.X - algebraMap Om (RatFunc Om) c)) +
-      2 * algebraMap Om[X] (RatFunc Om) (f l) *
-        (1 / (RatFunc.X - algebraMap Om (RatFunc Om) c) ^ 2) := by
-  have hu := X_sub_C_ne c
-  rw [am_f, am_df, eval_f, eval_df]
-  simp only [map_add, map_sub, map_mul, map_pow, map_ofNat, map_one]
-  field_simp
-  ring
 
 end VeluTranslatesFirst
 
 end
 
 end IsogenyEstimate.V.VeluTranslates
-
-namespace IsogenyEstimate.V.VeluTranslates
-
-open Polynomial
-
-noncomputable section
-
-theorem order_ratFunc_ne_zero {Om : Type} [Field Om] [CharZero Om] [DecidableEq Om] (l : Om)
-    (C : AddSubgroup (Leg l).toAffine.Point) [Finite C] : (ord l C : RatFunc Om) ≠ 0 := by
-  rw [← map_natCast (algebraMap Om (RatFunc Om))]
-  refine (_root_.map_ne_zero _).mpr (Nat.cast_ne_zero.mpr ?_)
-  rw [ord_eq l C]; exact Nat.succ_ne_zero _
-
-end
-
-end IsogenyEstimate.V.VeluTranslates
-
-namespace IsogenyEstimate.V
-
-open Polynomial IsogenyEstimate.V.VeluTranslates
-
-theorem V1a_holds : V1a := by
-  intro Om _ _ _ l C _
-  have hfin := cstar_finite l C
-  have hn := order_ratFunc_ne_zero l C
-  obtain ⟨hD, hD1, hD2⟩ := logDeriv_prod hfin.toFinset (fun T => xc T)
-  have hDn : KernelXPolynomial l C = ∏ T ∈ hfin.toFinset, (X - Polynomial.C (xc T)) :=
-    finprod_mem_eq_finite_toFinset_prod _ hfin
-  have hLam : Lam l C = (1 / (ord l C : RatFunc Om)) *
-      ∑ T ∈ hfin.toFinset, 1 / (RatFunc.X - algebraMap Om (RatFunc Om) (xc T)) := by
-    rw [← hD1, Lam, hDn]
-    field_simp
-  have hLam' : ratFuncDeriv (Lam l C) = (1 / (ord l C : RatFunc Om)) *
-      -∑ T ∈ hfin.toFinset, 1 / (RatFunc.X - algebraMap Om (RatFunc Om) (xc T)) ^ 2 := by
-    rw [← hD2]
-    have e : Lam l C = algebraMap Om[X] (RatFunc Om)
-        (Polynomial.C (1 / (ord l C : Om)) * derivative (∏ T ∈ hfin.toFinset, (X - Polynomial.C (xc T)))) /
-        algebraMap Om[X] (RatFunc Om) (∏ T ∈ hfin.toFinset, (X - Polynomial.C (xc T))) := by
-      rw [Lam, hDn, map_mul, RatFunc.algebraMap_C, map_div₀, map_one, map_natCast]
-      field_simp
-    rw [e, ratFuncDeriv_div _ _ hD]
-    simp only [derivative_mul, derivative_C, zero_mul, zero_add, map_mul, map_sub, map_pow,
-      RatFunc.algebraMap_C, map_div₀, map_one, map_natCast]
-    field_simp
-  have hsum : ∑ᶠ T ∈ Cstar l C,
-      (algebraMap Om (RatFunc Om) ((derivative (f l)).eval (xc T)) /
-          (RatFunc.X - algebraMap Om (RatFunc Om) (xc T)) +
-        2 * algebraMap Om (RatFunc Om) ((f l).eval (xc T)) /
-          (RatFunc.X - algebraMap Om (RatFunc Om) (xc T)) ^ 2) =
-      (hfin.toFinset.card : RatFunc Om) * RatFunc.X -
-        algebraMap Om (RatFunc Om) (∑ T ∈ hfin.toFinset, xc T) -
-        algebraMap Om[X] (RatFunc Om) (derivative (f l)) *
-          ∑ T ∈ hfin.toFinset, 1 / (RatFunc.X - algebraMap Om (RatFunc Om) (xc T)) +
-        2 * algebraMap Om[X] (RatFunc Om) (f l) *
-          ∑ T ∈ hfin.toFinset, 1 / (RatFunc.X - algebraMap Om (RatFunc Om) (xc T)) ^ 2 := by
-    rw [finsum_mem_eq_finite_toFinset_sum _ hfin]
-    simp only [term_a, Finset.sum_add_distrib, Finset.sum_sub_distrib, Finset.mul_sum, map_sum,
-      Finset.sum_const, nsmul_eq_mul]
-  have hsx : sx l C = ∑ T ∈ hfin.toFinset, xc T := finsum_mem_eq_finite_toFinset_sum _ hfin
-  unfold VeluXNormalised VeluX₂ M p
-  rw [hsum, hLam', hLam, hsx]
-  have hcard : (ord l C : RatFunc Om) = (hfin.toFinset.card : RatFunc Om) + 1 := by
-    rw [ord_eq l C]; push_cast; ring
-  generalize ∑ T ∈ hfin.toFinset, 1 / (RatFunc.X - algebraMap Om (RatFunc Om) (xc T)) = A
-  generalize ∑ T ∈ hfin.toFinset, 1 / (RatFunc.X - algebraMap Om (RatFunc Om) (xc T)) ^ 2 = B
-  simp only [map_div₀, map_sub, map_natCast]
-  rw [hcard] at hn ⊢
-  field_simp
-  ring
-
-end IsogenyEstimate.V
 
 namespace IsogenyEstimate.V.VeluTranslates
 

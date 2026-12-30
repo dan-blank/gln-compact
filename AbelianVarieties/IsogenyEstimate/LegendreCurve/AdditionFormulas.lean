@@ -66,17 +66,6 @@ theorem pair_sub (l xS yS xT yT : Om) (hS : (Leg l).toAffine.Nonsingular xS yS)
   rw [sub_eq_add_neg, Point.neg_some, pair l xS yS xT _ hS _ hx, negY_leg]
   ring
 
-theorem xne (l : Om) (S T : (Leg l).toAffine.Point) (hS0 : S ≠ 0) (hT0 : T ≠ 0) (h1 : S ≠ T)
-    (h2 : S ≠ -T) : xc S ≠ xc T := by
-  rcases S with _ | ⟨xS, yS, hS⟩
-  · exact absurd rfl hS0
-  rcases T with _ | ⟨xT, yT, hT⟩
-  · exact absurd rfl hT0
-  intro hx
-  rcases (Point.X_eq_iff (h₁ := hS) (h₂ := hT)).mp hx with h | h
-  · exact h1 h
-  · exact h2 h
-
 theorem sumProd (l : Om) (S T : (Leg l).toAffine.Point) (hS0 : S ≠ 0) (hT0 : T ≠ 0)
     (hx : xc S ≠ xc T) :
     xc (S + T) * xc (S - T) * (xc S - xc T) ^ 2 = (xc S * xc T - l) ^ 2 ∧
@@ -171,16 +160,6 @@ end IsogenyEstimate.C.LegendreAdditionFormulas
 namespace IsogenyEstimate.C
 
 open Polynomial WeierstrassCurve.Affine
-
-theorem legendreSumDifferenceFormula_holds : LegendreSumDifferenceFormula := by
-  intro Om _ _ _ l _ _ S T hS0 hT0 h1 h2
-  exact LegendreAdditionFormulas.sumProd l S T hS0 hT0 (LegendreAdditionFormulas.xne l S T hS0 hT0 h1 h2)
-
-theorem legendreDuplicationFormula_holds : LegendreDuplicationFormula := by
-  intro Om _ _ _ l _ _ T hT0 h2
-  rw [two_nsmul] at h2 ⊢
-  obtain ⟨hf, _, hx⟩ := LegendreAdditionFormulas.legendre_xc_double l T hT0 h2
-  exact ⟨hf, hx⟩
 
 theorem legendreHomogeneousAdditionFormula_holds : LegendreHomogeneousAdditionFormula := by
   intro Om _ _ _ l _ _ S T hS0 hT0 hc

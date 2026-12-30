@@ -45,20 +45,6 @@ def yz (i : Fin 4) (z : ℂ) : ℂ := PeriodPair.derivWeierstrassP (Λ.blk i) z 
 def psi (z : Fin 4 → ℂ) : Fin 8 → ℂ :=
   Fin.addCases (m := 4) (n := 4) (fun i => Λ.xz i (z i)) (fun i => Λ.yz i (z i))
 
-def varpi : Fin 4 → ℂ := ![Λ.L1.ω₁, Λ.L1.ω₂, Λ.L2.ω₁, Λ.L2.ω₂]
-
-def p0 : Fin 8 → ℂ := Λ.psi fun i => Λ.varpi i / 2
-
-def Lam : AddSubgroup (Fin 4 → ℂ) :=
-  AddSubgroup.pi Set.univ fun i => (Λ.blk i).lattice.toAddSubgroup
-
-def Mw : Matrix (Fin 4) (Fin 2) ℂ :=
-  Matrix.of ![![(Λ.M 0 0 : ℂ), (Λ.M 0 1 : ℂ)], ![(Λ.M 1 0 : ℂ), (Λ.M 1 1 : ℂ)], ![1, 0], ![0, 1]]
-
-def w1 : Fin 4 → ℂ := fun k => Λ.Mw k 0
-
-def w2 : Fin 4 → ℂ := fun k => Λ.Mw k 1
-
 end Lat
 
 abbrev Pol : Type := MvPolynomial (Fin 8) ℂ
