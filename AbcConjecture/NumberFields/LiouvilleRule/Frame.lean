@@ -28,17 +28,8 @@ theorem exists_config_frameSizes (R : Regime) (hτ : ∀ l, 0 < τ l ∧ τ l < 
     fun α => (isSize_frameSizes (dep := dep) (R := R) hτ α).1
   exact ⟨Z, hZ⟩
 
-theorem adm_intCast (hτ : ∀ l, 0 < τ l) (y : ι → ℤ) : Admissible R τ fun l => (y l : IntegerSeq) := by
-  refine fun l => ⟨Regime.exp_const _, ?_⟩
-  exact (Regime.lim_eq (tendsto_posLog_const_div (y l))).trans_lt (NNReal.coe_pos.2 (hτ l))
-
-theorem adm_zero (hτ : ∀ l, 0 < τ l) : Admissible R τ (0 : ι → IntegerSeq) := adm_intCast hτ 0
-
 theorem adm_of_small (hτ : ∀ l, 0 < τ l) {x : ι → IntegerSeq} (h : RateZero R x) : Admissible R τ x :=
   fun l => ⟨(h l).1, (h l).2.trans_lt (NNReal.coe_pos.2 (hτ l))⟩
-
-theorem small_intCast (y : ι → ℤ) : RateZero R fun l => (y l : IntegerSeq) :=
-  fun l => ⟨Regime.exp_const _, Regime.lim_eq (tendsto_posLog_const_div (y l))⟩
 
 theorem config_step (hy : Admissible R τ y) {V : BlockVariableName dep → IntVariableSeq} (h : R.Config V (frameSizes dep R τ)) (β : Blk dep) :
     R.Config (ShearWords.shear (β, false) (β, true) (y (Blk.l β)) V) (frameSizes dep R τ) :=

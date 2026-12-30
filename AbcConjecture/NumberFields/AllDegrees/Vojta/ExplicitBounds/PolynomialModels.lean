@@ -29,16 +29,6 @@ def ProductFormulaWith (q : ℕ → Prop) : Prop :=
     𝒜.HasForms I n k e → n + k + e + card γ + card σ + card ν + card ζ + card φ ≤ g → EffectiveHeightInequalities.Gate.CoverSize g 𝒜 →
     1 ≤ g * δ → C ≤ g → 1 ≤ g * r → ∃ ρ : ℝ, 1 ≤ G g * ρ ∧ ConclusionAt 𝒜 I e (G g) δ C r ρ
 
-def CalcWideWith : Prop := ∀ (ι κ : Type) [Fintype ι] [Fintype κ] (n s k : ℕ), 0 < n → 0 < k →
-  ∃ ρ : ℝ, 1 ≤ G (card ι + card κ + n + s + k) * ρ ∧
-  ∀ (F : Type) [Field F] [NumberField F] (J : ℝ) (z : ι → 𝓞 F) (r : κ → MvPolynomial ι (𝓞 F)) (u : ℕ → ι) (g : ℕ → ℕ)
-    (τ : ι → ℝ) (γ : ℕ → ℝ) (M : 𝓞 F), scaleLoss (G (card ι + card κ + n + s + k)) F ≤ ρ * J →
-    (∀ l, lh (z l) ≤ τ l * J ∧ τ l ≤ k) →
-    (∀ i, (r i).totalDegree ≤ k ∧ (∀ a, lh ((r i).coeff a) ≤ ρ * J) ∧ eval z (r i) = 0) →
-    (∀ j < s, g j ≤ k ∧ 0 ≤ γ j ∧ γ j + 1 / k ≤ g j * (logNorm (z (u j)) / J)) → M ≠ 0 → logNorm M ≤ k * J →
-    ∃ (p : ℕ) (_ : Fact p.Prime) (σ : 𝓞 F →+* Witt p), IsUnit (σ M) ∧ k < p ∧
-      KillsAt p n s k (fun l => σ (z l)) (fun i => MvPolynomial.map σ (r i)) u g τ γ
-
 def StagesWith : Prop := ∀ (γ α β σ : Type) [Fintype γ] [Fintype α] [Fintype β] [Fintype σ] (den : MvPolynomial (γ ⊕ α) ℤ)
   (num : β → MvPolynomial (γ ⊕ α) ℤ) (e : σ → α) (u : α) (n k a a' κ E g : ℕ) (r : ℝ), 0 < n →
   n + k + a + a' + κ + E + card γ + card α + card β + card σ ≤ g → Bounded g den → (∀ l, Bounded g (num l)) →
@@ -91,51 +81,14 @@ def MergeWith : Prop := ∀ (ζ φ : Type) [Fintype ζ] [Fintype φ] (A g₀ : �
         U * (∑ f, (g f : F) * n f false ^ A / β f + μ * ∑ f, (y f : F) * n f true ^ A / β f) ∧
       ν' + A * ν + orderSum β a b / finrank ℚ F ≤ logNorm U + N * fieldError F
 
-def ClassFormulaWith : Prop :=
-  ∀ (γ Φ B : Type) [Fintype γ] [Fintype Φ] [Fintype B] (s : ℕ) (𝓜 : Model γ s Φ B) (I : Ideal (MvPolynomial γ ℤ))
-    (n k g : ℕ) (C : ℝ), ModelHolds 𝓜 I → ModelComplete 𝓜 I → ModelBounded g 𝓜 → 0 < n → n + k ≤ g → C ≤ g →
-    ∃ e ≤ G g, ∀ (𝒞 : Set (Class Φ B s)) (l D p₀ g' : ℕ) (C' r : ℝ), g + l + D + p₀ ≤ g' → C' ≤ g' → 1 ≤ g' * r →
-    (∀ κ ∈ 𝒞, EffectiveHeightInequalities.Gate.ClassSize g' κ) → HasClassForms 𝓜 I 𝒞 l D n k p₀ → ∃ ρ : ℝ, 1 ≤ G g' * ρ ∧
-    ∀ (F : Type) [Field F] [NumberField F]
-      (J : ℝ) (c : γ → F) (t : Fin s → F) (ϑ : F) (v : Φ → F) (u : Bool → Fˣ)
-      (a : InfinitePlace F → Class Φ B s) (b : FinitePlace F → Class Φ B s),
-      scaleLoss (G g') F ≤ ρ * J → Satisfies I c → (∀ g, ht (c g) ≤ ρ * J) → ht ϑ ≤ C * J →
-      (∀ f, ht (v f) ≤ C * J) → (∀ j, ht (u j : F) ≤ C' * J) → evalAt c t 𝓜.dl ≠ 0 → evalRoot c t ϑ 𝓜.W = 0 →
-      (∀ f, evalAt c t 𝓜.dl * v f = evalRoot c t ϑ (𝓜.el f)) →
-      (∀ w, a w ∈ 𝒞 ∧ ∀ i, w ((a w).tower 𝓜 v u i) ≤ 1) → (∀ w, b w ∈ 𝒞 ∧ ∀ i, w ((b w).tower 𝓜 v u i) ≤ 1) →
-      finrank ℚ F * J ≤ orderSum (fun κ : Class Φ B s => κ.gain 𝓜 l D v u) a b → HasRelation e (r * J) t
-
-def ModelFrameBoundWith : Prop :=
-  ∀ (γ Φ B : Type) [Fintype γ] [Fintype Φ] [Fintype B] (s : ℕ) (𝓜 : Model γ s Φ B) (I : Ideal (MvPolynomial γ ℤ))
-    (g : ℕ) (δ C : ℝ), 0 < s → ModelHolds 𝓜 I → ModelComplete 𝓜 I → ModelBounded g 𝓜 → 1 ≤ g * δ → C ≤ g →
-    ∃ e ≤ G g, ∀ (g' : ℕ) (r : ℝ), g ≤ g' → 1 ≤ g' * r → ∃ ρ : ℝ, 1 ≤ G g' * ρ ∧
-    ∀ (F : Type) [Field F] [NumberField F]
-      (J : ℝ) (c : γ → F) (t : Fin s → F) (ϑ : F) (v : Φ → F), scaleLoss (G g') F ≤ ρ * J →
-      Satisfies I c → (∀ g, ht (c g) ≤ ρ * J) → ht ϑ ≤ C * J → (∀ f, ht (v f) ≤ C * J) →
-      evalAt c t 𝓜.dl ≠ 0 → evalRoot c t ϑ 𝓜.W = 0 → (∀ f, evalAt c t 𝓜.dl * v f = evalRoot c t ϑ (𝓜.el f)) →
-      ∀ a b, δ * finrank ℚ F * J ≤ frameSum (fun β => (v (𝓜.ph β))⁻¹) (fun β i => v (𝓜.fr β i)) a b →
-        HasRelation e (r * J) t
-
 def ConclusionAtLifts : Prop := ∀ (γ σ ν ζ φ : Type) (𝒜 : Cover γ (σ ⊕ ν) ζ φ) (I : Ideal (MvPolynomial γ ℤ))
   (M E : ℕ) τ ℬ (e B : ℕ) (δ C r ρ : ℝ), 0 < E → 𝒜.Etale I → Cover.IsWeightSum E τ → Cover.IsBase 𝒜 M τ ℬ →
     ConclusionAt ℬ I e B δ C r ρ → ConclusionAt 𝒜 I e B δ C r ρ
 
-def CalcWideWithOf : Prop := ScaleLossLaws → ∀ G G', EffectiveHeightInequalities.Lift G G' → CalcOneWith G → CalcWideWith G'
-def ShortMultiplesWithOf : Prop := SmallDifferent → SmallRemainder → ∀ G G', EffectiveHeightInequalities.Lift G G' → ShortMultiplesWith G'
 def StagesAlgebraWithOf : Prop := RationalSystemLocalFacts → ∀ G G', EffectiveHeightInequalities.Lift G G' → StagesAlgebraWith G'
-def StagesWithOf : Prop := ScaleLossLaws → CancelPlace → ∀ G G', EffectiveHeightInequalities.Lift G G' → CalcWideWith G → StagesAlgebraWith G →
-  ShortMultiplesWith G → EffectiveHeightInequalities.Gate.SpecializeBoundWith G → StagesWith G'
 def MasterWithOf : Prop := ScaleLossLaws → ∀ G G', EffectiveHeightInequalities.Lift G G' → EffectiveHeightInequalities.Gate.FamilyRetractionWith G →
   EffectiveHeightInequalities.Gate.SpecializeBoundWith G → StagesWith G → MasterWith G'
 def MergeWithOf : Prop := Denominators → DominantSum → CommonPlace → ∀ G G', EffectiveHeightInequalities.Lift G G' → MergeWith G'
 def BoundedAssemblyReduction : Prop := ScaleLossLaws → BalancedDenominator → ∀ G G', EffectiveHeightInequalities.Lift G G' → MasterWith G → MergeWith G →
   EffectiveHeightInequalities.Gate.SystemExistsWith G → EffectiveHeightInequalities.Gate.InputExistsWith G → QuotHeight G → ProductFormulaWith G' (· = 1)
-def CoverWithOf : Prop := ScaleLossLaws → ConclusionAtLifts → ∀ G G', EffectiveHeightInequalities.Lift G G' → EffectiveHeightInequalities.Gate.WeightSumWith G →
-  EffectiveHeightInequalities.Gate.BaseExistsWith G → EffectiveHeightInequalities.Gate.FormDescendsWith G → ProductFormulaWith G (· = 1) →
-  ProductFormulaWith G' fun _ => True
-def ClassFormulaWithOf : Prop := ScaleLossLaws → ∀ G G', EffectiveHeightInequalities.Lift G G' → EffectiveHeightInequalities.Gate.ClassFamilyWith G →
-  EffectiveHeightInequalities.Gate.ClassCoverWith G → EffectiveHeightInequalities.Gate.ClassCount G → (ProductFormulaWith G fun _ => True) → ClassFormulaWith G'
-def ModelConstantChoice : Prop := ScaleLossLaws → ClassChoice → ∀ G G', EffectiveHeightInequalities.Lift G G' → EffectiveHeightInequalities.Gate.ModelFormsWith G →
-  ClassFormulaWith G → ModelFrameBoundWith G'
-
 end AbcNumberFields.DegreeFree.Vojta.VojtaExplicitBounds

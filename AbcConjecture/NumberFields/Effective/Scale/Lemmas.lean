@@ -6,7 +6,21 @@ import AbcConjecture.NumberFields.Effective.Fiber.Main
 import AbcConjecture.NumberFields.Effective.FiltrationSteps.Laws
 import AbcConjecture.NumberFields.Effective.SymmetryLemma.Main
 import AbcConjecture.NumberFields.Effective.Exact.ScaleFreeLaws
-import AbcConjecture.NumberFields.Effective.RulesAtOnePrime.Main
+import AbcConjecture.NumberFields.Effective.RulesAtOnePrime.RealArithmetic
+import AbcConjecture.NumberFields.Effective.RulesAtOnePrime.LetterLengthAtPlace
+import AbcConjecture.NumberFields.Effective.RulesAtOnePrime.WordsModPrimePower
+import AbcConjecture.NumberFields.Effective.RulesAtOnePrime.JoinUpperBound
+import AbcConjecture.NumberFields.Effective.RulesAtOnePrime.ValuedLatticeArithmetic
+import AbcConjecture.NumberFields.Effective.RulesAtOnePrime.TightWordBounds
+import AbcConjecture.NumberFields.Effective.RulesAtOnePrime.LatticeWordBound
+import AbcConjecture.NumberFields.Effective.RulesAtOnePrime.AdmissibleAtoms
+import AbcConjecture.NumberFields.Effective.RulesAtOnePrime.WordSizes
+import AbcConjecture.NumberFields.Effective.RulesAtOnePrime.TemplateWords
+import AbcConjecture.NumberFields.Effective.RulesAtOnePrime.PlaceLengthBound
+import AbcConjecture.NumberFields.Effective.RulesAtOnePrime.LatticeLiouvilleInequality
+import AbcConjecture.NumberFields.Effective.RulesAtOnePrime.DepthAndPlaceSum
+import AbcConjecture.NumberFields.Effective.RulesAtOnePrime.Transfer
+import AbcConjecture.NumberFields.Effective.RulesAtOnePrime.RuleWords
 
 namespace AbcNumberFields.E.Scale
 

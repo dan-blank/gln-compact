@@ -42,6 +42,4 @@ def DictionaryNatBoundDominates : Prop := ∀ b n k : ℕ, 1 ≤ b → 1 ≤ n �
 def DictionaryNatBoundOfConstant : Prop := DictionaryConstantBound → DictionaryNatBoundDominates
 
 def DictionaryBoundMonotone : Prop := ∀ b b' n n' k k' : ℕ, b ≤ b' → n ≤ n' → k ≤ k' → dictionaryNatBound b n k ≤ dictionaryNatBound b' n' k'
-def DictionaryBoundComputable : Prop := Computable dictionaryUniformBound
-
 end AbcNumberFields.E.EffectiveCorrespondence

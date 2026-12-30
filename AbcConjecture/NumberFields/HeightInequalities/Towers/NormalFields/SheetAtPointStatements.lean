@@ -31,16 +31,5 @@ def SlopesAtPoint : Prop := ∀ (σ : Type) [Fintype σ] [DecidableEq σ] (r : �
       ∀ i, y (free 𝓛 i) = t i) →
   ∀ i l, 𝒮.logSlope c (fun i => x (.inl (𝓛.e i))) ϑ (Sum.elim 0 (Pi.single i 1)) l = A i l / x l
 
-def SpanningAtPoint : Prop := ∀ (a : ℕ) (G G' : ℕ → ℕ), Step a G G' → QuotHeight G → InverseInRoot G →
-  ∀ (γ σ K : Type) [Fintype γ] [Fintype σ] [DecidableEq σ] [Field K] [Algebra ℚ K] (s r g : ℕ)
-    (𝒮 : Sheet γ s (σ ⊕ Fin r)) (ρ : Fin r → MvPolynomial (σ ⊕ Fin r) ℤ) (c : γ → ℚ) (T : Fin s → K) (ϑ' : K)
-    (t : Fin s → ℚ) (ϑ : ℚ) (H : ℝ), card σ + r ≤ a → 𝒮.Size ρ (G g) → 1 ≤ H → (∀ k, ht (c k) ≤ G g * H) →
-    AlgebraicIndependent ℚ T → evalRoot (algebraMap ℚ K ∘ c) T ϑ' 𝒮.W = 0 →
-    AbcNumberFields.V.FrameModel.IsMinimal (algebraMap ℚ K ∘ c) T ϑ' 𝒮.W → 𝒮.Regular c t ϑ →
-    ∀ (E : Type) [Field E] [CharZero E] (z : Fin (card σ) → γ → ℤ) (t₀ : Fin s → E) (ϑ₀ : E) (h : ℝ),
-      (∀ b k, ht (z b k : ℚ) ≤ h) → 𝒮.Regular (algebraMap ℚ E ∘ c) t₀ ϑ₀ →
-      𝒮.Spanning (algebraMap ℚ E ∘ c) t₀ ϑ₀ (fun b k => (z b k : E)) →
-        HasRelation (G' g) (G' g * (H + |h|)) t ∨ 𝒮.Spanning c t ϑ fun b k => (z b k : ℚ)
-
 end SheetAtPointParts
 end AbcNumberFields.V.Four

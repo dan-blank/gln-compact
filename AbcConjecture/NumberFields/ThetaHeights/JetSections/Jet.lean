@@ -18,18 +18,9 @@ variable {p : ℕ} {A A' K K' : Type*} [CommRing A] [CommRing A'] [CommRing K] [
 theorem map_carry (φ : K →+* K') (a b : K) : φ (carry p a b) = carry p (φ a) (φ b) := by
   simp [carry]
 
-theorem carry_zero_left (b : K) : carry p 0 b = 0 :=
-  Finset.sum_eq_zero fun i hi => by
-    rw [zero_pow (Finset.mem_Ioo.1 hi).1.ne', zero_mul, zero_mul]
-
 namespace IsJet
 
 variable {π : A →+* K} {ε ε' : K} {δ δ' : A → K}
-
-theorem map_zero (h : IsJet p π ε δ) : δ 0 = 0 := by
-  have := h.map_add 0 0
-  rw [add_zero, π.map_zero, carry_zero_left, mul_zero, sub_zero] at this
-  exact left_eq_add.1 this
 
 theorem add (h : IsJet p π ε δ) (h' : IsJet p π ε' δ') :
     IsJet p π (ε + ε') fun a => δ a + δ' a :=

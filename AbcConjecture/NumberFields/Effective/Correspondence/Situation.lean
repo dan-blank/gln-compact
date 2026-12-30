@@ -105,33 +105,4 @@ theorem pair_near_of_max_letterConst (letTS : LetterTExplicit) (letCS : LetterCE
   · exact ⟨S.letterC_mem ω γ, (letCS dep C₀ S hS t ht ω γ h₁ h₂).trans (mul_eps_mul_length_le_of_le S (le_max_right _ _))⟩
 end Privates
 
-theorem situationReduction_holds : SituationReduction := by
-  intro genS letTS letCS circS totalS
-  intro ι _ _ dep S hS α Z b x y hx hy
-  have hD : dictionaryConst (nb dep) = 6 * max (max (max (letterTConst (nb dep) (c0 (nb dep))) (letterCConst (nb dep) (c0 (nb dep))))
-      (cCirc (nb dep) (c0 (nb dep)))) (cTot (nb dep) (c0 (nb dep))) := rfl
-  show _ ≤ dictionaryConst (nb dep) * (wordSize₂ x + wordSize₂ y) * S.P.ε * S.X.l0 S.P
-  rw [hD]
-  set C := max (max (max (letterTConst (nb dep) (c0 (nb dep))) (letterCConst (nb dep) (c0 (nb dep))))
-      (cCirc (nb dep) (c0 (nb dep)))) (cTot (nb dep) (c0 (nb dep))) with hC
-  obtain ⟨t, ht⟩ := genS dep S hS
-  have letters : ∀ a, S.Pair (Z a) (b a) → (S.X.O S.P ≤ Z a ∧ Z a ≤ S.X.M S.P) ∧
-      ValLat.d1 (S.circ t (Z a)) (S.mt t (b a)) ≤ C * S.P.ε * S.X.l0 S.P := fun a pa =>
-    have hp := pair_near_of_max_letterConst letTS letCS dep _ S hS t ht _ _ pa
-    ⟨hp.1, hp.2.trans (mul_eps_mul_length_le_of_le S (le_max_of_le_left (le_max_of_le_left le_rfl)))⟩
-  have lengths : ∀ Z', S.X.O S.P ≤ Z' → Z' ≤ S.X.M S.P →
-      |lg (S.circ t Z') - (lg Z' - lg (S.X.O S.P))| ≤ C * S.P.ε * S.X.l0 S.P := fun Z' h₁ h₂ =>
-    (circS dep _ S hS t ht Z' h₁ h₂).trans (mul_eps_mul_length_le_of_le S (le_max_of_le_left (le_max_right _ _)))
-  have mass := (totalS dep _ S hS t ht).trans (mul_eps_mul_length_le_of_le S (le_max_right _ _) : _ ≤ C * S.P.ε * S.X.l0 S.P)
-  have words := rel_near (f := S.circ t) (b := fun a => S.mt t (b a)) (fun Z _ => S.circ_inf t Z) lengths
-    (hx.mono fun a => letters a) (hy.mono fun a => letters a)
-  have dims := abs_relativeDim_mul_length_sub_le₂ S t (x.eval b) (y.eval b) mass
-  have err : 0 ≤ C * S.P.ε * S.X.l0 S.P := (abs_nonneg _).trans dims
-  have size : (1 : ℝ) ≤ wordSize₂ x + wordSize₂ y := by exact_mod_cast (one_le_wordSize₂ x).trans (Nat.le_add_right ..)
-  rw [S.rel_mt_eq_relativeFinrank_mul] at words
-  calc _ ≤ _ := abs_sub_le _ (relativeFinrank (x.eval b) (y.eval b) * lg (S.cell t)) _
-    _ ≤ 5 * (wordSize₂ x + wordSize₂ y) * (C * S.P.ε * S.X.l0 S.P) + (wordSize₂ x + wordSize₂ y) * (C * S.P.ε * S.X.l0 S.P) :=
-      add_le_add words (dims.trans (le_mul_of_one_le_left err size))
-    _ = _ := by ring
-
 end AbcNumberFields.E.EffectiveCorrespondence

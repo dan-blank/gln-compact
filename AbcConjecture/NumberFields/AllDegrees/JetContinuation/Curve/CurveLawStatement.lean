@@ -37,14 +37,4 @@ def PlaneWitness : Prop := ∀ (p : ℕ) [Fact p.Prime] [NeZero p] (W : JetTheor
       (insert ((s.coeff 0 : JetTheory.Kb p)) (Finset.univ.image fun v => ((N v : Witt p).coeff 0 : JetTheory.Kb p))) c →
     IsWitness ξ κ Z w top bot N s a (planePart (top β) (bot β) a) c
 
-def PlaneCurveOf : Prop := NearLimit → Continued.OrbitCongrAll →
-  ForAllRules fun {p} _ _ {_} {n} ζ ξ κ => HasTransport ξ → IsFrameRule ζ ξ κ → HasWittAction ζ ξ κ →
-    ∀ {A σ : Type} [Fintype A] [DecidableEq A] [Fintype σ] [DecidableEq σ] (Z : A → NameSampleSpace → ZMod (p ^ n))
-      (w : Matrix σ A (Witt p)) (α γ : σ) (e : σ × Fin n → ℝ≥0) (F : Finset (JetTheory.Kb p)), α ≠ γ →
-      Unif (fun ω α => Z α ω) → IsFrame w → (∀ l j, l ≠ α → l ≠ γ → e (l, j) = 0) →
-      Interlace (fun j => e (α, j)) (fun j => e (γ, j)) → ∃ c, IsPlaneCurve ξ κ Z w α γ e F c
-
-def CurveLawOfPlanes : Prop := CurveLabelLip → CurveFromWitness → WitnessBox → WitnessConst → PlaneWitness →
-  PlaneCurveOf → Continued.OrbitCongrAll → CurveLawOf
-
 end AbcNumberFields.DegreeFree.Continued.Curve

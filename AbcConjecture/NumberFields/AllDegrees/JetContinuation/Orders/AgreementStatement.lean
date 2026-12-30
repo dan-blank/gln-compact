@@ -32,7 +32,4 @@ def FreshMeanBound : Prop :=
           (JetTheory.finsetBoxSum Finset.univ fun i => ((N + 1 : ℕ) : ℝ≥0)⁻¹ • freshTerm ξ Z V k c t j i) ^ 2 ≤
         L * ((j : ℝ) + 1) * κ / (N + 1)
 
-def AgreeOfLeaves : Prop := WittDigits → FreshMeanBound → IntegerRowsAgree →
-  ForAllDense fun S U lam m => OrdersAgree S U lam m IsLeaf → OrdersAgree S U lam m fun _ => True
-
 end AbcNumberFields.DegreeFree.Continued

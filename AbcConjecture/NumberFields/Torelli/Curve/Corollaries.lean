@@ -13,10 +13,6 @@ theorem Surf.push_int [kit : PushforwardLemmas] : ∀ {S : Surf} {h : S.C → �
     Integrable (fun t : ℂ => ∑ᶠ P ∈ x ⁻¹' {t}, h P / (‖S.del 0 x P‖ ^ 2 : ℝ)) ∧
       S.int h = ∫ t : ℂ, ∑ᶠ P ∈ x ⁻¹' {t}, h P / (‖S.del 0 x P‖ ^ 2 : ℝ) :=
   @PushforwardLemmas.Surf_push_int kit
-theorem Surf.push_lintegral [kit : PushforwardLemmas] : ∀ {S : Surf} {h : S.C → ℂ} {x : S.C → ℂ} (hx : S.IsMeromorphicTensor 0 x) (h0 : ¬ S.del 0 x =ᶠ[cofinite] 0) (hm : AEStronglyMeasurable (S.dens h) S.area) {V : Set ℂ} (hV : MeasurableSet V),
-    ∫⁻ P in x ⁻¹' V, ‖S.dens h P‖ₑ ∂S.area =
-      ∫⁻ t in V, ∑ᶠ P ∈ x ⁻¹' {t}, ‖h P / (‖S.del 0 x P‖ ^ 2 : ℝ)‖ₑ :=
-  @PushforwardLemmas.Surf_push_lintegral kit
 theorem Surf.IsIso.symm [kit : SurfaceIsoLemmas] : ∀ {S : Surf} {S' : Surf} {σ : S.C ≃ₜ S'.C} (i : S.IsIso S' σ),
     S'.IsIso S σ.symm :=
   @SurfaceIsoLemmas.Surf_IsIso_symm kit
@@ -29,10 +25,6 @@ theorem Surf.IsIso.back_back [kit : SurfaceIsoLemmas] : ∀ {S : Surf} {p : ℤ}
 theorem Surf.IsIso.back_zero [kit : SurfaceIsoLemmas] : ∀ {S : Surf} {S' : Surf} {σ : S.C ≃ₜ S'.C} (i : S.IsIso S' σ) {a' : S'.C → ℂ},
     S.back S' σ 0 0 a' = fun P => a' (σ P) :=
   @SurfaceIsoLemmas.Surf_IsIso_back_zero kit
-theorem Surf.IsIso.back_mul [kit : SurfaceIsoLemmas] : ∀ {S : Surf} {p : ℤ} {q : ℤ} {S' : Surf} {σ : S.C ≃ₜ S'.C} (i : S.IsIso S' σ) {a' : S'.C → ℂ} {b' : S'.C → ℂ} {p' : ℤ} {q' : ℤ},
-    S.back S' σ (p + p') (q + q') (fun Q => a' Q * b' Q) =
-    fun P => S.back S' σ p q a' P * S.back S' σ p' q' b' P :=
-  @SurfaceIsoLemmas.Surf_IsIso_back_mul kit
 theorem Surf.IsIso.holAt_iff [kit : SurfaceIsoLemmas] : ∀ {S : Surf} {P : S.C} {p : ℤ} {S' : Surf} {σ : S.C ≃ₜ S'.C} (i : S.IsIso S' σ) {a' : S'.C → ℂ},
     S.HolAt p (S.back S' σ p 0 a') P ↔ S'.HolAt p a' (σ P) :=
   @SurfaceIsoLemmas.Surf_IsIso_holAt_iff kit
@@ -42,9 +34,6 @@ theorem Surf.IsIso.merAt_iff [kit : SurfaceIsoLemmas] : ∀ {S : Surf} {P : S.C}
 theorem Surf.IsIso.ord_eq [kit : SurfaceIsoLemmas] : ∀ {S : Surf} {P : S.C} {p : ℤ} {S' : Surf} {σ : S.C ≃ₜ S'.C} (i : S.IsIso S' σ) {a' : S'.C → ℂ},
     S.ord p (S.back S' σ p 0 a') P = S'.ord p a' (σ P) :=
   @SurfaceIsoLemmas.Surf_IsIso_ord_eq kit
-theorem Surf.IsIso.surfaceContDiffAt_pullback_iff [kit : SurfaceIsoLemmas] : ∀ {S : Surf} {P : S.C} {p : ℤ} {q : ℤ} {S' : Surf} {σ : S.C ≃ₜ S'.C} (i : S.IsIso S' σ) {a' : S'.C → ℂ} {n : ℕ},
-    S.SurfaceContDiffAt n p q (S.back S' σ p q a') P ↔ S'.SurfaceContDiffAt n p q a' (σ P) :=
-  @SurfaceIsoLemmas.Surf_IsIso_contDiffAt_iff kit
 theorem Surf.IsIso.smoothAt_iff [kit : SurfaceIsoLemmas] : ∀ {S : Surf} {P : S.C} {p : ℤ} {q : ℤ} {S' : Surf} {σ : S.C ≃ₜ S'.C} (i : S.IsIso S' σ) {a' : S'.C → ℂ},
     S.SmoothAt p q (S.back S' σ p q a') P ↔ S'.SmoothAt p q a' (σ P) :=
   @SurfaceIsoLemmas.Surf_IsIso_smoothAt_iff kit
@@ -54,27 +43,15 @@ theorem Surf.IsIso.del_back [kit : SurfaceIsoLemmas] : ∀ {S : Surf} {q : ℤ} 
 theorem Surf.IsIso.delBar_pullback [kit : SurfaceIsoLemmas] : ∀ {S : Surf} {p : ℤ} {S' : Surf} {σ : S.C ≃ₜ S'.C} (i : S.IsIso S' σ) {a' : S'.C → ℂ},
     S.delBar₂ p (S.back S' σ p 0 a') = S.back S' σ p 1 (S'.delBar₂ p a') :=
   @SurfaceIsoLemmas.Surf_IsIso_delBar_pullback kit
-theorem Surf.IsIso.intble_iff [kit : SurfaceIsoIntegralLemmas] : ∀ {S : Surf} {S' : Surf} {σ : S.C ≃ₜ S'.C} (i : S.IsIso S' σ) {a' : S'.C → ℂ},
-    S.AreaIntegrable (S.back S' σ 1 1 a') ↔ S'.AreaIntegrable a' :=
-  @SurfaceIsoIntegralLemmas.Surf_IsIso_integrable_iff kit
 theorem Surf.IsIso.int_back [kit : SurfaceIsoIntegralLemmas] : ∀ {S : Surf} {S' : Surf} {σ : S.C ≃ₜ S'.C} (i : S.IsIso S' σ) {a' : S'.C → ℂ},
     S.int (S.back S' σ 1 1 a') = S'.int a' :=
   @SurfaceIsoIntegralLemmas.Surf_IsIso_int_back kit
-theorem Surf.IsIso.formNormSq_pullback_of_isIso [kit : SurfaceIsoIntegralLemmas] : ∀ {S : Surf} {S' : Surf} {σ : S.C ≃ₜ S'.C} (i : S.IsIso S' σ) {a' : S'.C → ℂ},
-    S.nsq (S.back S' σ 1 0 a') = S'.nsq a' :=
-  @SurfaceIsoIntegralLemmas.Surf_IsIso_normSq_pullback kit
-theorem Surf.IsIso.energy_back [kit : SurfaceIsoIntegralLemmas] : ∀ {S : Surf} {S' : Surf} {σ : S.C ≃ₜ S'.C} (i : S.IsIso S' σ) {a' : S'.C → ℂ},
-    S.energy (S.back S' σ 1 1 a') = S'.energy a' :=
-  @SurfaceIsoIntegralLemmas.Surf_IsIso_energy_back kit
 theorem osgood [kit : OsgoodLemmas] : ∀ {E : Type} {F : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E] [NormedAddCommGroup F] [NormedSpace ℂ F] [CompleteSpace F] {f : E → F} {U : Set E} (hU : IsOpen U) (h : DifferentiableOn ℂ f U),
     AnalyticOnNhd ℂ f U :=
   @OsgoodLemmas.osgood kit
 theorem osgood_lines [kit : OsgoodLemmas] : ∀ {E : Type} {F : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E] [NormedAddCommGroup F] [NormedSpace ℂ F] [CompleteSpace F] {f : E → F} {U : Set E} (hU : IsOpen U) (hc : ContinuousOn f U) (h : ∀ x ∈ U, ∀ v, DifferentiableAt ℂ (fun t : ℂ => f (x + t • v)) 0),
     AnalyticOnNhd ℂ f U :=
   @OsgoodLemmas.osgood_lines kit
-theorem osgood_prod [kit : ParameterLemmas] : ∀ {E : Type} {F : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E] [NormedAddCommGroup F] [NormedSpace ℂ F] [CompleteSpace F] {f : ℂ × E → F} {U : Set (ℂ × E)} (hU : IsOpen U) (hc : ContinuousOn f U) (h1 : ∀ x ∈ U, DifferentiableAt ℂ (fun t => f (t, x.2)) x.1) (h2 : ∀ x ∈ U, DifferentiableAt ℂ (fun y => f (x.1, y)) x.2),
-    AnalyticOnNhd ℂ f U :=
-  @ParameterLemmas.osgood_prod kit
 theorem circle_param [kit : ParameterLemmas] : ∀ {E : Type} {F : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E] [NormedAddCommGroup F] [NormedSpace ℂ F] [CompleteSpace F] {f : ℂ × E → F} {c : ℂ} {r : ℝ} {e : E} (hr : 0 ≤ r) (h : ∀ z ∈ sphere c r, AnalyticAt ℂ f (z, e)),
     AnalyticAt ℂ (fun y => ∮ z in C(c, r), f (z, y)) e ∧
       ∀ v, fderiv ℂ (fun y => ∮ z in C(c, r), f (z, y)) e v = ∮ z in C(c, r), fderiv ℂ f (z, e) (0, v) :=
@@ -111,9 +88,6 @@ theorem avoid [kit : AvoidanceLemmas] : ∀ {X A ι : Type} [AddCommGroup A] [Co
 theorem mem_sums [kit : AvoidanceLemmas] : ∀ {X A : Type} [AddCommGroup A] (φ : X → A) (m : ℕ) (a : A),
     a ∈ sums φ m ↔ ∃ P : Fin m → X, ∑ j, φ (P j) = a :=
   @AvoidanceLemmas.mem_sums kit
-theorem mem_sums_add [kit : AvoidanceLemmas] : ∀ {X A : Type} [AddCommGroup A] (φ : X → A) (m n : ℕ) (a : A),
-    a ∈ sums φ (m + n) ↔ ∃ b ∈ sums φ m, ∃ c ∈ sums φ n, b + c = a :=
-  @AvoidanceLemmas.mem_sums_add kit
 theorem Places.mem_L [kit : FunctionFieldPlaceLemmas] : ∀ {F : Type} {X : Type} [Field F] [Algebra ℂ F] (V : Places F X) {D : X →₀ ℤ} {f : F},
     f ∈ V.L D ↔ f = 0 ∨ 0 ≤ V.dv f + D :=
   @FunctionFieldPlaceLemmas.Places_mem_L kit
@@ -135,9 +109,6 @@ theorem Places.places_divisor_add_of_lt [kit : FunctionFieldPlaceLemmas] : ∀ {
 theorem Places.L_mono [kit : FunctionFieldPlaceLemmas] : ∀ {F : Type} {X : Type} [Field F] [Algebra ℂ F] (V : Places F X) {D : X →₀ ℤ} {E : X →₀ ℤ} (h : D ≤ E),
     V.L D ≤ V.L E :=
   @FunctionFieldPlaceLemmas.Places_L_mono kit
-theorem Places.L_inf [kit : FunctionFieldPlaceLemmas] : ∀ {F : Type} {X : Type} [Field F] [Algebra ℂ F] (V : Places F X) (D E : X →₀ ℤ),
-    V.L (D ⊓ E) = V.L D ⊓ V.L E :=
-  @FunctionFieldPlaceLemmas.Places_L_inf kit
 theorem Places.mul_mem_L [kit : FunctionFieldPlaceLemmas] : ∀ {F : Type} {X : Type} [Field F] [Algebra ℂ F] (V : Places F X) {D : X →₀ ℤ} {E : X →₀ ℤ} {f : F} {g : F} (hf : f ∈ V.L D) (hg : g ∈ V.L E),
     f * g ∈ V.L (D + E) :=
   @FunctionFieldPlaceLemmas.Places_mul_mem_L kit
@@ -171,9 +142,6 @@ theorem Places.l_pos_iff [kit : FunctionFieldPlaceLemmas] : ∀ {F : Type} {X : 
 theorem Places.l_lt_iff [kit : FunctionFieldPlaceLemmas] : ∀ {F : Type} {X : Type} [Field F] [Algebra ℂ F] (V : Places F X) {D : X →₀ ℤ} [Nonempty X] (P : X),
     V.l (D - Finsupp.single P 1) < V.l D ↔ ∃ f ≠ 0, 0 ≤ V.dv f + D ∧ V.dv f P + D P = 0 :=
   @FunctionFieldPlaceLemmas.Places_l_lt_iff kit
-theorem Places.l_inf_sup [kit : FunctionFieldPlaceLemmas] : ∀ {F : Type} {X : Type} [Field F] [Algebra ℂ F] (V : Places F X) [Nonempty X] (D E : X →₀ ℤ),
-    V.l D + V.l E ≤ V.l (D ⊓ E) + V.l (D ⊔ E) :=
-  @FunctionFieldPlaceLemmas.Places_l_inf_sup kit
 theorem Places.riemannRoch_of_canonical_divisor [kit : RiemannRochLemmas] : ∀ {F : Type} {X : Type} [Field F] [Algebra ℂ F] (V : Places F X) [Infinite X] {g : ℕ} (hg : 0 < g) (K : X →₀ ℤ) (h1 : ∀ D : X →₀ ℤ, D.degree = g → 0 < V.l D) (h2 : ∀ P, V.L (K + Finsupp.single P 1) ≤ V.L K) (h3 : V.l K = g),
     V.PlacesRiemannRoch g K :=
   @RiemannRochLemmas.Places_riemannRoch_of kit
@@ -189,10 +157,6 @@ theorem Places.PlacesRiemannRoch.canonical [kit : RiemannRochLemmas] : ∀ {F : 
 theorem Places.PlacesRiemannRoch.approx [kit : RiemannRochLemmas] : ∀ {F : Type} {X : Type} [Field F] [Algebra ℂ F] (V : Places F X) [Nonempty X] {g : ℕ} {K : X →₀ ℤ} (h : V.PlacesRiemannRoch g K) (D : X →₀ ℤ) (T : Finset X) (R : X) (hR : R ∉ T),
     ∃ f ≠ 0, (∀ P ∈ T, V.dv f P = D P) ∧ ∀ P ≠ R, D P ≤ V.dv f P :=
   @RiemannRochLemmas.Places_riemannRoch_approx kit
-theorem Places.PlacesRiemannRoch.finrank_adjoin [kit : DivisorDegreeLemmas] : ∀ {F : Type} {X : Type} [Field F] [Algebra ℂ F] (V : Places F X) [Nonempty X] {g : ℕ} {K : X →₀ ℤ} (h : V.PlacesRiemannRoch g K) {x : F} (hx : V.dv x ≠ 0),
-    Transcendental ℂ x ∧ FiniteDimensional (IntermediateField.adjoin ℂ {x}) F ∧
-      (finrank (IntermediateField.adjoin ℂ {x}) F : ℤ) = ((-V.dv x) ⊔ 0).degree :=
-  @DivisorDegreeLemmas.Places_riemannRoch_finrank_adjoin kit
 theorem Places.exists_sys [kit : DivisorClassLemmas] : ∀ {F : Type} {X : Type} [Field F] [Algebra ℂ F] (V : Places F X) {A : Type} [AddCommGroup A] [Uncountable X] {g : ℕ} {K : X →₀ ℤ} (h : V.PlacesRiemannRoch g K) (φ : X → A) (hi : Function.Injective φ) (hj : sums φ g = univ) (ha : ∀ D : X →₀ ℤ, D.degree = 0 → ((∃ f ≠ 0, V.dv f = D) ↔ (D.sum fun P n => n • φ P) = 0)),
     ∃ M : Sys X A g, M.φ = φ ∧ M.k = (K.sum fun P n => n • φ P) ∧
       ∀ D : X →₀ ℤ, M.h D.degree (D.sum fun P n => n • φ P) = V.l D :=
@@ -270,44 +234,21 @@ theorem Surf.fibres [kit : SurfaceFibreLemmas] : ∀ {S : Surf} {x : S.C → ℂ
 theorem Surf.const_of_del [kit : SurfaceFibreLemmas] : ∀ {S : Surf} {x : S.C → ℂ} (hx : S.IsMeromorphicTensor 0 x) (h0 : S.del 0 x =ᶠ[cofinite] 0),
     ∃ r, x =ᶠ[cofinite] fun _ => r :=
   @SurfaceFibreLemmas.Surf_const_of_del kit
-theorem Surf.logFn_zero [kit : LogSingularFunctionLemmas] : ∀ {S : Surf} {h : S.C → ℂ},
-    S.LogFn h 0 ↔ ∀ P, S.SurfaceContDiffAt 2 0 0 h P :=
-  @LogSingularFunctionLemmas.Surf_logFn_zero kit
 theorem Surf.LogFn.surfaceContDiffAt_two_of_logFn [kit : LogSingularFunctionLemmas] : ∀ {S : Surf} {P : S.C} {h : S.C → ℂ} {m : S.C →₀ ℂ} (hh : S.LogFn h m) (h0 : m P = 0),
     S.SurfaceContDiffAt 2 0 0 h P :=
   @LogSingularFunctionLemmas.Surf_LogFn_contDiffAt kit
 theorem Surf.LogFn.add [kit : LogSingularFunctionLemmas] : ∀ {S : Surf} {h : S.C → ℂ} {k : S.C → ℂ} {m : S.C →₀ ℂ} {n : S.C →₀ ℂ} (hh : S.LogFn h m) (hk : S.LogFn k n) (e : ∀ P, m P + n P = 0 → m P = 0),
     S.LogFn (fun P => h P + k P) (m + n) :=
   @LogSingularFunctionLemmas.Surf_LogFn_add kit
-theorem Surf.LogFn.add' [kit : LogSingularFunctionLemmas] : ∀ {S : Surf} {h : S.C → ℂ} {k : S.C → ℂ} {m : S.C →₀ ℂ} {n : S.C →₀ ℂ} (hh : S.LogFn h m) (hk : S.LogFn k n),
-    ∃ u, S.LogFn u (m + n) ∧ ∀ P, m P = 0 → n P = 0 → u P = h P + k P :=
-  @LogSingularFunctionLemmas.Surf_LogFn_add' kit
 theorem Surf.LogFn.const_mul [kit : LogSingularFunctionLemmas] : ∀ {S : Surf} {h : S.C → ℂ} {m : S.C →₀ ℂ} (hh : S.LogFn h m) (r : ℂ),
     S.LogFn (fun P => r * h P) (r • m) :=
   @LogSingularFunctionLemmas.Surf_LogFn_const_mul kit
-theorem Surf.LogFn.intble_mul [kit : LogSingularFunctionLemmas] : ∀ {S : Surf} {b : S.C → ℂ} {h : S.C → ℂ} {m : S.C →₀ ℂ} (hh : S.LogFn h m) (hb : ∀ P, S.SurfaceContDiffAt 0 1 1 b P),
-    S.AreaIntegrable fun P => h P * b P :=
-  @LogSingularFunctionLemmas.Surf_LogFn_integrable_mul kit
 theorem Surf.LogFn.intble_lap [kit : LogSingularFunctionLemmas] : ∀ {S : Surf} {h : S.C → ℂ} {k : S.C → ℂ} {m : S.C →₀ ℂ} {n : S.C →₀ ℂ} (hh : S.LogFn h m) (hk : S.LogFn k n),
     S.AreaIntegrable fun P => h P * S.lap k P :=
   @LogSingularFunctionLemmas.Surf_LogFn_integrable_laplacian kit
 theorem Surf.LogFn.int_lap [kit : GreenFormulaLemmas] : ∀ {S : Surf} {h : S.C → ℂ} {m : S.C →₀ ℂ} (hh : S.LogFn h m),
     S.int (S.lap h) = -π * m.sum fun _ r => r :=
   @GreenFormulaLemmas.Surf_LogFn_int_lap kit
-theorem Surf.green [kit : GreenFormulaLemmas] : ∀ {S : Surf} {h : S.C → ℂ} {k : S.C → ℂ} {m : S.C →₀ ℂ} {n : S.C →₀ ℂ} (hh : S.LogFn h m) (hk : S.LogFn k n) (hd : Disjoint m.support n.support),
-    S.int (fun P => h P * S.lap k P) + π * n.sum (fun P r => r * h P) =
-      S.int (fun P => k P * S.lap h P) + π * m.sum fun P r => r * k P :=
-  @GreenFormulaLemmas.Surf_green kit
-theorem Surf.IsDiv.logFn [kit : GreenFormulaLemmas] : ∀ {S : Surf} {a : S.C → ℂ} {D : S.C →₀ ℤ} (ha : S.IsDiv 0 a D) (hn : S.Nice 0 a),
-    S.LogFn (fun P => (Real.log (‖a P‖ ^ 2) : ℝ)) (D.mapRange (↑) Int.cast_zero) ∧
-      ∀ P, D P = 0 → S.lap (fun P => (Real.log (‖a P‖ ^ 2) : ℝ)) P = 0 :=
-  @GreenFormulaLemmas.Surf_IsDiv_logFn kit
-theorem Surf.formNormSq_del_eq_neg_int_lap [kit : DirichletIntegralLemmas] : ∀ {S : Surf} {h : S.C → ℂ} (hc : ∀ P, S.SurfaceContDiffAt 2 0 0 h P),
-    (S.nsq (S.del 0 h) : ℂ) = -S.int fun P => S.lap h P * conj (h P) :=
-  @DirichletIntegralLemmas.Surf_normSq_del kit
-theorem Surf.const_of_lap [kit : DirichletIntegralLemmas] : ∀ {S : Surf} {h : S.C → ℂ} (hc : ∀ P, S.SurfaceContDiffAt 2 0 0 h P) (h0 : S.lap h = 0),
-    ∃ r, h = fun _ => r :=
-  @DirichletIntegralLemmas.Surf_const_of_lap kit
 theorem Surf.energy_lap [kit : DirichletIntegralLemmas] : ∀ {S : Surf} {h : S.C → ℂ} (hc : ∀ P, S.SmoothAt 0 0 h P),
     S.energy (S.lap h) = S.nsq (S.del 0 h) :=
   @DirichletIntegralLemmas.Surf_energy_lap kit
@@ -357,9 +298,6 @@ theorem Curve.curve_chartCoeff_form [kit : CurveLocalLiftLemmas] : ∀ {W : Type
 theorem Curve.form_hol [kit : CurveLocalLiftLemmas] : ∀ {W : Type} [NormedAddCommGroup W] [InnerProductSpace ℂ W] [FiniteDimensional ℂ W] {Λ : AddSubgroup W} [DiscreteTopology Λ] (c : Curve Λ) (w : W) (P : c.C),
     c.HolAt 1 (c.form w) P :=
   @CurveLocalLiftLemmas.Curve_form_hol kit
-theorem Curve.mu_smooth [kit : CurveLocalLiftLemmas] : ∀ {W : Type} [NormedAddCommGroup W] [InnerProductSpace ℂ W] [FiniteDimensional ℂ W] {Λ : AddSubgroup W} [DiscreteTopology Λ] (c : Curve Λ) (P : c.C),
-    c.SmoothAt 1 1 c.mu P :=
-  @CurveLocalLiftLemmas.Curve_mu_smooth kit
 theorem Curve.continuous_mk [kit : CurveLocalLiftLemmas] : ∀ {W : Type} [NormedAddCommGroup W] [InnerProductSpace ℂ W] [FiniteDimensional ℂ W] {Λ : AddSubgroup W} [DiscreteTopology Λ] (c : Curve Λ),
     Continuous fun P => (c.x P : W ⧸ Λ) :=
   @CurveLocalLiftLemmas.Curve_continuous_mk kit
@@ -388,12 +326,6 @@ theorem Curve.curve_abelJacobi_divisorOfMultiset [kit : CurveLiftLemmas] : ∀ {
 theorem Curve.curve_abelJacobi_add [kit : CurveLiftLemmas] : ∀ {W : Type} [NormedAddCommGroup W] [InnerProductSpace ℂ W] [FiniteDimensional ℂ W] {Λ : AddSubgroup W} [DiscreteTopology Λ] (c : Curve Λ) (D E : c.C →₀ ℤ),
     c.aj (D + E) = c.aj D + c.aj E :=
   @CurveLiftLemmas.Curve_abelJacobi_add₂ kit
-theorem Curve.Emb.param [kit : CurveEmbeddingLemmas] : ∀ {W : Type} [NormedAddCommGroup W] [InnerProductSpace ℂ W] [FiniteDimensional ℂ W] {Λ : AddSubgroup W} [DiscreteTopology Λ] {U : Set ℂ} {c : Curve Λ} (h : c.Emb) {y : ℂ → W} (hU : IsOpen U) (ha : AnalyticOnNhd ℂ y U) (hm : MapsTo y U c.image) (hi : ∀ u ∈ U, ∀ v ∈ U, y u - y v ∈ Λ → u = v),
-    ∃ ψ, c.Param ψ U ∧ ∀ u ∈ U, y u - c.x (ψ u) ∈ Λ :=
-  @CurveEmbeddingLemmas.Curve_Emb_param kit
-theorem Curve.Emb.finite_or_subset [kit : CurveEmbeddingLemmas] : ∀ {W : Type} [NormedAddCommGroup W] [InnerProductSpace ℂ W] [FiniteDimensional ℂ W] {Λ : AddSubgroup W} [DiscreteTopology Λ] (c : Curve Λ) {c' : Curve Λ} (h : c'.Emb),
-    {P | c.x P ∈ c'.image}.Finite ∨ c.image ⊆ c'.image :=
-  @CurveEmbeddingLemmas.Curve_Emb_finite_or_subset kit
 theorem Curve.Emb.iso [kit : CurveEmbeddingLemmas] : ∀ {W : Type} [NormedAddCommGroup W] [InnerProductSpace ℂ W] [FiniteDimensional ℂ W] {Λ : AddSubgroup W} [DiscreteTopology Λ] {c c' : Curve Λ} (h : c.Emb) (h' : c'.Emb) (e : c.image = c'.image),
     ∃ σ : c.C ≃ₜ c'.C,
     c.IsIso c'.toSurf σ ∧ (∀ P, c'.x (σ P) - c.x P ∈ Λ) ∧ (∀ w, c.back c'.toSurf σ 1 0 (c'.form w) = c.form w) ∧
@@ -442,11 +374,6 @@ theorem Curve.Zeros.add [kit : SectionZerosLemmas] : ∀ {W : Type} [NormedAddCo
 theorem Curve.Zeros.order [kit : SectionZerosLemmas] : ∀ {W : Type} [NormedAddCommGroup W] [InnerProductSpace ℂ W] [FiniteDimensional ℂ W] {Λ : AddSubgroup W} [DiscreteTopology Λ] {c : Curve Λ} {ψ : ℂ → c.C} {U : Set ℂ} {z : ℂ} {n : ℕ} {s : W → ℂ} {e : W} {Z : Multiset c.C} (h : Level Λ n s) (hZ : c.Zeros n s e Z) (hψ : c.Param ψ U) (hz : z ∈ U) {y : ℂ → W} (hy : ∀ᶠ u in 𝓝 z, ContinuousAt y u ∧ y u - c.x (ψ u) ∈ Λ),
     analyticOrderAt (fun u => hol n s (y u - e)) z = (open Classical in Z.count (ψ z) : ℕ) :=
   @SectionZerosLemmas.Curve_Zeros_order kit
-theorem Curve.Zeros.logFn [kit : LogNormSectionLemmas] : ∀ {W : Type} [NormedAddCommGroup W] [InnerProductSpace ℂ W] [FiniteDimensional ℂ W] {Λ : AddSubgroup W} [DiscreteTopology Λ] {c : Curve Λ} {n : ℕ} {s : W → ℂ} {e : W} {Z : Multiset c.C} (h : Level Λ n s) (hZ : c.Zeros n s e Z),
-    c.LogFn (fun P => (Real.log (‖s (c.x P - e)‖ ^ 2) : ℝ)) ((divisorOfMultiset Z).mapRange (↑) Int.cast_zero) ∧ ∀ P ∉ Z,
-      c.del 0 (fun P => (Real.log (‖s (c.x P - e)‖ ^ 2) : ℝ)) P = logNormSqDeriv n s (c.vel P) (c.x P - e) ∧
-      c.lap (fun P => (Real.log (‖s (c.x P - e)‖ ^ 2) : ℝ)) P = -π * n * c.mu P :=
-  @LogNormSectionLemmas.Curve_Zeros_logFn kit
 theorem Curve.Zeros.card [kit : LogNormSectionLemmas] : ∀ {W : Type} [NormedAddCommGroup W] [InnerProductSpace ℂ W] [FiniteDimensional ℂ W] {Λ : AddSubgroup W} [DiscreteTopology Λ] {c : Curve Λ} {n : ℕ} {s : W → ℂ} {e : W} {Z : Multiset c.C} (h : Level Λ n s) (hZ : c.Zeros n s e Z),
     (Z.card : ℂ) = n * c.deg :=
   @LogNormSectionLemmas.Curve_Zeros_card kit
@@ -464,9 +391,6 @@ theorem Surf.MeromorphicFunctionField₃.eq_of_r [kit : FunctionFieldValueLemmas
 theorem Surf.MeromorphicFunctionField₃.r_zero [kit : FunctionFieldValueLemmas] : ∀ {S : Surf} (Φ : S.MeromorphicFunctionField₃),
     Φ.r 0 = fun _ => 0 :=
   @FunctionFieldValueLemmas.Surf_Fns_r_zero kit
-theorem Surf.MeromorphicFunctionField₃.r_one [kit : FunctionFieldValueLemmas] : ∀ {S : Surf} (Φ : S.MeromorphicFunctionField₃),
-    Φ.r 1 = fun _ => 1 :=
-  @FunctionFieldValueLemmas.Surf_Fns_r_one kit
 theorem Surf.MeromorphicFunctionField₃.r_smul [kit : FunctionFieldValueLemmas] : ∀ {S : Surf} (Φ : S.MeromorphicFunctionField₃) (t : ℂ) (f : Φ.F),
     Φ.r (t • f) =ᶠ[cofinite] fun P => t * Φ.r f P :=
   @FunctionFieldValueLemmas.Surf_Fns_r_smul kit
@@ -476,9 +400,6 @@ theorem Surf.MeromorphicFunctionField₃.r_sub [kit : FunctionFieldValueLemmas] 
 theorem Surf.MeromorphicFunctionField₃.r_inv [kit : FunctionFieldValueLemmas] : ∀ {S : Surf} (Φ : S.MeromorphicFunctionField₃) (f : Φ.F),
     Φ.r f⁻¹ =ᶠ[cofinite] fun P => (Φ.r f P)⁻¹ :=
   @FunctionFieldValueLemmas.Surf_Fns_r_inv kit
-theorem Surf.MeromorphicFunctionField₃.r_sum [kit : FunctionFieldValueLemmas] : ∀ {S : Surf} (Φ : S.MeromorphicFunctionField₃) {ι : Type} (s : Finset ι) (F : ι → Φ.F),
-    Φ.r (∑ i ∈ s, F i) =ᶠ[cofinite] fun P => ∑ i ∈ s, Φ.r (F i) P :=
-  @FunctionFieldValueLemmas.Surf_Fns_r_sum kit
 theorem Surf.MeromorphicFunctionField₃.r_aeval [kit : FunctionFieldValueLemmas] : ∀ {S : Surf} (Φ : S.MeromorphicFunctionField₃) (q : Polynomial ℂ) (f : Φ.F),
     Φ.r (Polynomial.aeval f q) =ᶠ[cofinite] fun P => q.eval (Φ.r f P) :=
   @FunctionFieldValueLemmas.Surf_Fns_r_aeval kit
@@ -540,9 +461,6 @@ theorem Surf.HasEnoughFunctions.solve_local [kit : LocalDelBarSolutionLemmas] : 
     ∃ O ∈ 𝓝 Q, ∀ β, (∀ P, S.SmoothAt p 1 β P) → tsupport β ⊆ O →
     ∃ a T m, S.Polar p a T m ∧ S.delBar₂ p a =ᶠ[cofinite] β :=
   @LocalDelBarSolutionLemmas.Surf_Rich_solve_delBar_local kit
-theorem Surf.HasEnoughFunctions.solve [kit : SurfacePoissonLemmas] : ∀ {S : Surf} {p : ℤ} (h : S.HasEnoughFunctions) {β : S.C → ℂ} (hβ : ∀ P, S.SmoothAt p 1 β P),
-    ∃ a T m, S.Polar p a T m ∧ S.delBar₂ p a =ᶠ[cofinite] β :=
-  @SurfacePoissonLemmas.Surf_Rich_solve_delBar kit
 theorem Surf.HasEnoughFunctions.dbar [kit : SurfacePoissonLemmas] : ∀ {S : Surf} (h : S.HasEnoughFunctions) (hm : S.MittagLefflerFunctionStatement),
     S.Dbar :=
   @SurfacePoissonLemmas.Dbar_solvable_of_mittagLeffler kit
@@ -633,9 +551,6 @@ theorem Curve.AllForms.l_sub [kit : CanonicalDivisorLemmas] : ∀ {W : Type} [No
 theorem Curve.AbelIf.rr [kit : AbelTheoremLemmas] : ∀ {W : Type} [NormedAddCommGroup W] [InnerProductSpace ℂ W] [FiniteDimensional ℂ W] {Λ : AddSubgroup W} [DiscreteTopology Λ] {c : Curve Λ} [Nontrivial W] (ha : c.AbelIf) (hm : c.Minimal) (hf : c.AllForms ⊤) (hj : c.Jacobi ⊤),
     c.SurfaceRiemannRoch (finrank ℂ W) ∧ c.Rigid ∧ c.Abel :=
   @AbelTheoremLemmas.Curve_abelIf_riemannRoch kit
-theorem Curve.AllForms.project [kit : CurveHodgeLemmas] : ∀ {W : Type} [NormedAddCommGroup W] [InnerProductSpace ℂ W] [FiniteDimensional ℂ W] {Λ : AddSubgroup W} [DiscreteTopology Λ] {c : Curve Λ} {K : Submodule ℂ W} (hf : c.AllForms K) (hm : c.MinimalIn K) {β : c.C → ℂ} (hβ : ∀ P, c.SurfaceContDiffAt 0 0 1 β P),
-    ∃ w ∈ K, ∀ b, (∀ P, c.HolAt 1 b P) → c.int (fun P => b P * (β P - conj (c.form w P))) = 0 :=
-  @CurveHodgeLemmas.Curve_AllForms_project kit
 theorem Curve.AllForms.poisson [kit : CurveHodgeLemmas] : ∀ {W : Type} [NormedAddCommGroup W] [InnerProductSpace ℂ W] [FiniteDimensional ℂ W] {Λ : AddSubgroup W} [DiscreteTopology Λ] {c : Curve Λ} {K : Submodule ℂ W} (hf : c.AllForms K) (hm : c.MinimalIn K) (hr : c.HasEnoughFunctions) (h1 : c.MLForm) (h2 : c.Dbar),
     c.Poisson :=
   @CurveHodgeLemmas.Curve_AllForms_poisson kit
@@ -645,9 +560,6 @@ theorem Curve.AllForms.mittag [kit : CurveHodgeLemmas] : ∀ {W : Type} [NormedA
 theorem Curve.Minimal.theory [kit : OneCurveLemmas] : ∀ {W : Type} [NormedAddCommGroup W] [InnerProductSpace ℂ W] [FiniteDimensional ℂ W] {Λ : AddSubgroup W} [DiscreteTopology Λ] {c : Curve Λ} {s : W → ℂ} [Nontrivial W] (hm : c.Minimal) (h : Level Λ 1 s),
     c.Theory ⊤ :=
   @OneCurveLemmas.Curve_Minimal_theory kit
-theorem Curve.theory_of_restrict [kit : OneCurveLemmas] : ∀ {W : Type} [NormedAddCommGroup W] [InnerProductSpace ℂ W] [FiniteDimensional ℂ W] {Λ : AddSubgroup W} [DiscreteTopology Λ] {c : Curve Λ} {K : Submodule ℂ W} (hm : c.MinimalIn K) (hK : Splits Λ K) (h : (c.restrict K hK).Theory ⊤),
-    c.Theory K :=
-  @OneCurveLemmas.Curve_theory_of_restrict kit
 theorem Curve.oneCurve [kit : OneCurveLemmas] : ∀ (h : HasTheta),
     OneCurve :=
   @OneCurveLemmas.Curve_oneCurve kit

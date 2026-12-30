@@ -42,10 +42,6 @@ attribute [instance] Setting.baseRing Setting.redRing Setting.redAlgebra Setting
 
 variable {k : Type} [Field k]
 
-def Setting.weight (𝒮 : Setting k) (p : ℕ) : ℤ :=
-  𝒮.rank * 𝒮.funcDegree + (𝒮.dim + 𝒮.rank) * 𝒮.formDegree +
-    p * (𝒮.volumeDegree + 𝒮.dim * 𝒮.jacobianDegree)
-
 structure Model (𝒮 : Setting k) (R : Type) [CommRing R] [Algebra k R] where
   LiftBase : Type
   Lift : Type

@@ -1,9 +1,5 @@
 import AbcConjecture.NumberFields.AllDegrees.SingleScale.SlopeLawStatement
 
-namespace AbcNumberFields.DegreeFree.Layer
-def slopeBound (m : ℕ) : ℕ := (200 * m ^ 3) ^ (6000 * m * E.ExponentBound₂ 2000 m ^ 2)
-end AbcNumberFields.DegreeFree.Layer
-
 open scoped NNReal BigOperators
 noncomputable section
 namespace AbcNumberFields.DegreeFree.Layer
@@ -66,8 +62,6 @@ def PreBounds : Prop := ∀ {A : Host} {n : ℕ} (S₀ : Lev A.d₀ n) (S : Wind
   Pre S₀ S b C Q U p j₀ r J t → t ^ 20 ≤ (S.lam : ℝ) ∧ (S.lam : ℝ) * t ^ 29 ≤ J ^ (1 / 10 : ℝ) ∧ Real.exp (-t) ≤ J⁻¹ ∧
     r + 1 ≤ U ∧ S.mg ≤ J ^ (3 / 5 : ℝ) ∧ 0 ≤ S.lost ∧ S.lost ≤ 24 * J ^ 5 ∧ S.tr ≤ 1 / t ∧ J ^ 8 ≤ S.card ∧
     J ^ (1 / 5 : ℝ) ≤ S.Rm ∧ (S.Rm : ℝ) ≤ J ^ (1 / 4 : ℝ) ∧ 11 * n + 20 ≤ t
-def LiftNums : Prop := ∀ {A : Host} {n : ℕ} (S₀ : Lev A.d₀ n) (S : Window A n) (b C Q U p j₀ r : ℕ) (J t : ℝ),
-  Pre S₀ S b C Q U p j₀ r J t → (mkLift S U r J t).Nums
 def BaseLifts : Prop := ∀ {A : Host} {n : ℕ} (S₀ : Lev A.d₀ n) (S : Window A n) (b C Q U p j₀ r : ℕ) (J t : ℝ),
   Pre S₀ S b C Q U p j₀ r J t → ∀ z ∈ baseSizes Q p r J t, (mkLift S U r J t).Base z
 def ScaleUnitInequalities : Prop := ∀ {A : Host} {n : ℕ} (S₀ : Lev A.d₀ n) (S : Window A n) (b C Q U p j₀ : ℕ) (J t : ℝ)

@@ -38,13 +38,7 @@ theorem results : SpanWith gridBound ∧ Elim ∧ CertificateOfClassNonzero ∧ 
     derivSupported wittShift powerInBaseOf indexOfPower extremeWeights indexOfFactorOf notKilled dropCoordinateOf zeroEstimateOf lowestForm
     lowestZeros towerCoefficient gridOneOf gridAllOf spanOf elimClosedOf elimOf certOfClassOf certWithOf
 
-theorem spanWith_gridBound : SpanWith gridBound := results.1
-
 theorem elim : Elim := results.2.1
-
-theorem certOfClass : CertificateOfClassNonzero := results.2.2.1
-
-theorem certWith_certificateDegree : CertificateWith E.Cert.s0 E.Cert.mOf certificateDegree := results.2.2.2.1
 
 theorem gridAt (d : ℕ) : GridAt d := results.2.2.2.2 d
 

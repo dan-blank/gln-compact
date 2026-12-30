@@ -1,6 +1,7 @@
 module
 public import AbcConjecture.NumberFields.SharpDiscriminant.Statements.ProductFormulas
-public import AbcConjecture.NumberFields.SharpDiscriminant.Statements.LatticeTransference
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import AbcConjecture.NumberFields.SharpDiscriminant.Statements.Rescaling
 
 @[expose] public section
@@ -60,22 +61,7 @@ structure Input {σ φ : Type} (e : σ → α) (u : φ → α) (k : ℕ) (P : Je
   loc : ∀ f, ∃ R ∈ weightedDegreeLE p _ K 1 k, Vanishes p K n den num (P - xBar p K n (u f) * R)
   top : ∃ (Q : Jet K n σ) (γ : ℝ) (A : Jet K n α) (j : ℕ), j ≤ k ∧ Q ≠ 0 ∧ Q ∈ dEq p _ K 1 γ ∧ γ ≤ k ∧ A ∈ weightedDegreeLE p _ K 1 k ∧
     Vanishes p K n den num (denBar p K n den ^ j * pull p K n (fun s => .inl (e s)) Q - pull p K n .inl A * P)
-structure Output {σ φ : Type} (e : σ → α) (u : φ → α) (a t κ E k' : ℕ) (P : Jet K n (α ⊕ β))
-    (𝒳 : Submodule K (Jet K n (α ⊕ β))) : Prop where
-  deg : 𝒳 ≤ weightedDegreeLE p _ K 1 k'
-  tau : ∀ (τ : α ⊕ β → ℝ) (t₀ γ : ℝ), 0 ≤ t₀ → (∀ l, 0 ≤ τ l ∧ τ l ≤ t₀) → 0 ≤ γ → P ∈ weightedDegreeLE p _ K τ γ → 𝒳 ≤ weightedDegreeLE p _ K τ (a * γ + t₀ * t)
-  loc : ∀ f, ∀ X ∈ 𝒳, ∃ B ∈ weightedDegreeLE p _ K 1 k', xBar p K n (u f) ^ a * B ∈ weightedDegreeLE p _ K 1 k' ∧
-    denBar p K n den ^ E * (X - xBar p K n (u f) ^ a * B) ∈ null₀ p K n k' (rel p K n den num) * weightedDegreeLE p _ K 1 k'
-  top : ∃ h : MvPolynomial σ K, h ≠ 0 ∧ h.IsHomogeneous κ ∧
-    denBar p K n den ^ E * bar p _ K (rename (fun s => Sum.inl (e s)) h) ∈
-      (𝒳 ⊔ null₀ p K n k' (rel p K n den num)) * weightedDegreeLE p _ K 1 k'
 end
-
-def AlgMain : Prop := ∀ s n k : ℕ, 0 < n → ∃ t : ℕ, ∀ a : ℕ, ∃ κ E k' : ℕ, ∀ (p : ℕ) [Fact p.Prime], κ < p →
-  ∀ (K : Type) [Field K] [CharP K p] [Infinite K] (α β σ φ : Type) [Fintype α] [Fintype β] [Fintype σ] [Nonempty σ]
-    (den : MvPolynomial α (WittVector p K)) (num : β → MvPolynomial α (WittVector p K)) (e : σ → α) (u : φ → α)
-    (P : Jet K n (α ⊕ β)), Fintype.card σ ≤ s → Function.Injective e → den.totalDegree ≤ k → (∀ l, (num l).totalDegree ≤ k) →
-    denBar p K n (β := β) den ≠ 0 → Input p K n den num e u k P → ∃ 𝒳, Output p K n den num e u a t κ E k' P 𝒳
 
 abbrev up (p : ℕ) [Fact p.Prime] {α : Type} (F : MvPolynomial α ℤ) : MvPolynomial α (WittVector p (JetTheory.Kb p)) :=
   MvPolynomial.map (Int.castRingHom _) F
@@ -94,5 +80,4 @@ def Master : Prop :=
 def RationalSystemLocalFacts : Prop := ∀ (p : ℕ) [Fact p.Prime] (K : Type) [Field K] [CharP K p] (n : ℕ),
   (∀ (α β : Type) [Fintype α] [Fintype β] (den : MvPolynomial α (WittVector p K)) (num : β → MvPolynomial α (WittVector p K)),
     Retraction p K n den num) ∧ TaylorRelationWeightBound p K n ∧ BarLeibniz p K n ∧ PullFacts p K n ∧ Clear p K n
-def MasterOf : Prop := CalcEx → ShortMultiples → RationalSystemLocalFacts → AlgMain → Master
 end AbcNumberFields.SharpDiscriminant.Rat

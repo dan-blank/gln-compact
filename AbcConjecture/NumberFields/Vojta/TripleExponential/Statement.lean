@@ -17,7 +17,4 @@ def FramesRatWith (E : ℕ → ℕ) : Prop :=
 
 def FramesRatTower : Prop := FramesRatWith fun g => tower 3 (10 ^ 15 * (g + 1) ^ 5)
 
-def IntTermsTower : Prop :=
-  IntTermsWith (fun g => tower 3 (10 ^ 18 * (g + 1) ^ 10)) fun g => tower 4 (10 ^ 18 * (g + 1) ^ 10)
-
 end AbcNumberFields.V.Four

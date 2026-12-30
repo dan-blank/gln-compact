@@ -1,5 +1,4 @@
 import AbcConjecture.NumberFields.AllDegrees.SingleScale.Implications
-import AbcConjecture.NumberFields.AllDegrees.SingleScale.UnitArithmetic
 import AbcConjecture.Foundations.HadamardValuedLattices.ConeLemmas
 import AbcConjecture.Foundations.Preliminaries.Filtrations.Centering
 import AbcConjecture.Foundations.Preliminaries.Filtrations.RiemannSums

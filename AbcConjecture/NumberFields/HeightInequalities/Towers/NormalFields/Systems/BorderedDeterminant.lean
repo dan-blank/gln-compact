@@ -61,20 +61,4 @@ theorem surjective_iff_exists_rightInverse {K σ ι : Type} [Field K] [Fintype �
   · rintro ⟨R, hR⟩ v
     exact ⟨R *ᵥ v, by rw [mulVec_mulVec, hR, one_mulVec]⟩
 
-theorem exists_mul_eq_diagonal_iff {K σ ι : Type} [Field K] [Fintype σ] [Fintype ι] [DecidableEq σ]
-    [DecidableEq ι] (N : Matrix σ ι K) (D : σ → K) (hD : ∀ i, D i ≠ 0) :
-    (∃ R : Matrix ι σ K, N * R = Matrix.diagonal D) ↔ ∀ v : σ → K, ∃ x, N *ᵥ x = v := by
-  rw [surjective_iff_exists_rightInverse]
-  constructor
-  · rintro ⟨R, hR⟩
-    refine ⟨R * Matrix.diagonal D⁻¹, ?_⟩
-    rw [← Matrix.mul_assoc, hR, diagonal_mul_diagonal]
-    ext i j
-    simp only [diagonal_apply, one_apply, Pi.inv_apply]
-    split_ifs with h
-    · subst h; exact mul_inv_cancel₀ (hD i)
-    · rfl
-  · rintro ⟨R, hR⟩
-    exact ⟨R * Matrix.diagonal D, by rw [← Matrix.mul_assoc, hR, Matrix.one_mul]⟩
-
 end AbcNumberFields.Extra.Towers.Normal.Bordered

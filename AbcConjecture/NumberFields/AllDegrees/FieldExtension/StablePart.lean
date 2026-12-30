@@ -24,9 +24,6 @@ def regularEnd : 𝔽 →+* Module.End ℚ (RegularPower b M) where
 
 instance : Module 𝔽 (RegularPower b M) := Module.compHom _ (regularEnd b M)
 
-theorem smul_def (a : 𝔽) (w : RegularPower b M) :
-    a • w = (act M.W (Algebra.leftMulMatrix b a) w : n → M.W) := rfl
-
 instance : IsScalarTower ℚ 𝔽 (RegularPower b M) :=
   ⟨fun q a w => by
     change (act M.W (Algebra.leftMulMatrix b (q • a))) w = q • (act M.W (Algebra.leftMulMatrix b a)) w

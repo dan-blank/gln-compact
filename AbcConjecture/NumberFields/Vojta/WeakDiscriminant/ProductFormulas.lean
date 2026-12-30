@@ -82,28 +82,4 @@ def ModelComplete {γ Φ B : Type} {s : ℕ} (𝓜 : Model γ s Φ B) (I : Ideal
     IsUnit (evalAt c T 𝓜.dl) → evalRoot c T Θ 𝓜.W = 0 → (∀ f, evalAt c T 𝓜.dl * v f = evalRoot c T Θ (𝓜.el f)) →
     v a - v a' = Θ ∧ v b * evalAt c T 𝓜.dl = 1 ∧ v e * evalRoot c T Θ (Polynomial.derivative 𝓜.W) = 1
 
-def ModelFrameBound (𝒟 : Set ℕ) : Prop :=
-  ∀ (γ Φ B : Type) [Fintype γ] [Fintype Φ] [Fintype B] (s : ℕ) (𝓜 : Model γ s Φ B) (I : Ideal (MvPolynomial γ ℤ)),
-    0 < s → ModelHolds 𝓜 I → ModelComplete 𝓜 I →
-    ∀ δ > (0 : ℝ), ∀ C : ℝ, ∃ e : ℕ, ∀ d ∈ 𝒟, ∀ r > (0 : ℝ), ∃ ρ > (0 : ℝ),
-      ∀ (F : Type) [Field F] [NumberField F], finrank ℚ F = d →
-        ∀ (J : ℝ) (c : γ → F) (t : Fin s → F) (ϑ : F) (v : Φ → F), 1 + Real.log |(discr F : ℝ)| ≤ ρ * J →
-          Satisfies I c → (∀ g, ht (c g) ≤ ρ * J) → ht ϑ ≤ C * J → (∀ f, ht (v f) ≤ C * J) →
-          evalAt c t 𝓜.dl ≠ 0 → evalRoot c t ϑ 𝓜.W = 0 → (∀ f, evalAt c t 𝓜.dl * v f = evalRoot c t ϑ (𝓜.el f)) →
-          ∀ a b, δ * d * J ≤ frameSum (fun β => (v (𝓜.ph β))⁻¹) (fun β i => v (𝓜.fr β i)) a b →
-            HasRelation e (r * J) t
-
-def RationalOf : Prop := CalcOExists → ProductFormula (· = 1)
-def CoverOf : Prop := ProductFormula (· = 1) → ProductFormula fun _ => True
-def ModelFrameBoundOf : Prop := (ProductFormula fun _ => True) → ModelFrameBound Set.univ
-def FieldFrameBoundOfModelBound : Prop := ∀ 𝒟, ModelFrameBound 𝒟 → Gate 𝒟
-
-theorem universalFrameBoundOf_of (rational : RationalOf) (cover : CoverOf) (model : ModelFrameBoundOf) (field : FieldFrameBoundOfModelBound) :
-    UniversalFrameBoundOf := fun calculus => field _ (model (cover (rational calculus)))
-
-theorem vojtaWeak_of_strong (h : VojtaStrong) : VojtaWeak := fun P m k N f hf d ε hε =>
-  let ⟨U, hU⟩ := h P m k N f hf ε hε
-  let ⟨C, hC⟩ := hU d
-  ⟨U, C, hC⟩
-
 end AbcNumberFields.V

@@ -134,10 +134,6 @@ def blockChainPartialSum (u : ℤ) (v : ScaleVariable K dep → ℤ) : ScaleVari
 
 instance : Kind (UpperLevelIndex K dep) := ⟨fun _ => false⟩
 instance : Kind (ScaleVariable K dep) := ⟨Sum.elim (fun _ => false) Prod.snd⟩
-def shT (z : ι → K.C → ℤ) : (ScaleVariable K dep × K.C → ℤ) → ScaleVariable K dep × K.C → ℤ :=
-  shV (fun β : Blk dep => base K dep τ (β, false)) (fun β => .inr (β, true)) fun β => z (G.Blk.l β)
-def shW (y : ι → K.C → ℤ) : (ScaleVariable K dep × K.C → ℤ) → ScaleVariable K dep × K.C → ℤ :=
-  shV (fun β : Blk dep => (Sum.inr (β, false) : ScaleVariable K dep)) (fun β => .inr (β, true)) fun β => y (G.Blk.l β)
 def frV (z : ι → K.C → ℤ) : (BlockVariableName dep × K.C → ℤ) → BlockVariableName dep × K.C → ℤ :=
   shV (fun β : Blk dep => ((β, false) : BlockVariableName dep)) (fun β => (β, true)) fun β => z (G.Blk.l β)
 def frW (z : ι → K.C → ℤ) : BlockVariableName dep → BlockVariableName dep × K.C → A.O := G.fr dep (fun l => K.val (z l)) (K.rows (BlockVariableName dep))
@@ -166,7 +162,6 @@ structure Ref where
 variable {K dep τ}
 def Ref.F (R : Ref K dep τ) : BlockVariableName dep × K.C → IVar := R.Z ∘ Prod.map (base K dep τ) id
 def Ref.pt (R : Ref K dep τ) (q : Nat.Primes) (m : ℕ) : A.X q := (A.pl q).nu ((m : ℝ≥0) • R.y₀)
-def Ref.referenceLatticeAt (R : Ref K dep τ) (q : Nat.Primes) (m : ℕ) (ω : ι → ℝ≥0) : A.X q := (A.pl q).nu ((m : ℝ≥0) • (R.y₀ ⊞₂ R.Θ ω))
 structure Good (R : Ref K dep τ) (q : Nat.Primes) (m : ℕ) : Prop where
   le : ((q : ℕ) : ℝ) ≤ 2 * K.J ^ 10
   pos : 0 < m
@@ -224,9 +219,6 @@ structure Anchor (K : Ctx A n) (dep : ι → ℕ) (τ : ι → ℝ≥0) where
 abbrev FamilySubobject (K : Ctx A n) (dep : ι → ℕ) := ∀ P : A.FieldPair, Hat A n P (BlockVariableName dep × K.C) → (A.res P).M.Sub Unit
 def stp (K : Ctx A n) {dep : ι → ℕ} (z : ι → K.C → ℤ) (s t : Blk dep → ℝ≥0) (b : ℝ) : FamilySubobject K dep :=
   fun P E => (K.S.pt (frW K dep z) (G.wt dep s t) P E).step b
-def IsFixedByFamilyStabilizer {K : Ctx A n} {dep : ι → ℕ} (U : FamilySubobject K dep) : Prop := ∀ P ∈ K.S.W, ∀ E, Unif (fun ω α => E α ω) →
-  ∀ h : GG, (∀ α, variableMap₂ h (E α) = E α) → ((A.res P).act.hom h).app Unit (U P E) = U P E
-
 namespace Anchor
 variable {K : Ctx A n} {dep : ι → ℕ} {τ : ι → ℝ≥0} (a : Anchor K dep τ)
 abbrev Adm (z : ι → K.C → ℤ) : Prop := AdmissibleNumerators K a.q a.Mx 1 z
@@ -249,7 +241,6 @@ structure Vals where
 variable {a}
 def Vals.val (V : a.Vals) (x : G.Atom dep (ι → K.C → ℤ)) : A.M.Sub Unit :=
   A.mvS (a.mv x.y) ((V.x x.s x.t).step (V.lev x.s x.t x.β))
-def Vals.fine (V : a.Vals) (x : G.Atom dep (ι → K.C → ℤ)) : FamilySubobject K dep := stp K x.y x.s x.t (V.lev x.s x.t x.β)
 end Anchor
 
 end AbcNumberFields.DegreeFree.Layer

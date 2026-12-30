@@ -1,7 +1,6 @@
 module
 public import AbcConjecture.NumberFields.TorusDescent.PlaceClasses
-public import AbcConjecture.NumberFields.SharpDiscriminant.ProductFormula.CommonDenominator
-public import AbcConjecture.NumberFields.SharpDiscriminant.StateDescent.SharpInequality
+public import AbcConjecture.NumberFields.SharpDiscriminant.ProductFormula.Statements
 
 @[expose] public section
 
@@ -120,35 +119,5 @@ theorem pivots : Pivots := by
   rw [← minor_self, minor_eq M τ i h₁ h₂ h₃, map_mul, mul_comm]
   exact ⟨mul_le_mul_of_nonneg_right ((h₄ _).1.trans (mul_le_mul_of_nonneg_right (pow_le_pow_right₀ one_le_two i.2.le)
     ((w.nonneg _).trans (hB (τ i))))) (w.nonneg _), fun hw => mul_le_mul_of_nonneg_right ((h₄ _).2 hw) (w.nonneg _)⟩
-
-open MvPolynomial in
-theorem integerRelation : IntegerRelation := by
-  classical
-  rintro s e m J t hJ ⟨H, H0, hd, hc, He⟩
-  have B0 : 0 ≤ J / ((m * (e + 1) ^ s : ℕ) + 1) := by positivity
-  obtain ⟨N, x, N0, hx, -, hl, -⟩ := SharpDiscriminant.Master.commonDen H.support (fun a => H.coeff a) _
-    (fun a => by simpa [AbcVojtaHyperbolicity.ht] using hc a) B0
-  let P : MvPolynomial (Fin s) ℤ := ∑ a : H.support, monomial a.1 (x a)
-  have hP : P.map (Int.castRingHom ℚ) = C (N : ℚ) * H := by
-    conv_rhs => rw [H.as_sum, Finset.mul_sum, ← Finset.sum_coe_sort]
-    simp only [P, map_sum, map_monomial, C_mul_monomial, eq_intCast, hx]
-  have N0' : (N : ℚ) ≠ 0 := Int.cast_ne_zero.2 N0.ne'
-  have co : ∀ a, (P.coeff a : ℚ) = N * H.coeff a := fun a => by rw [← coeff_C_mul, ← hP, coeff_map, eq_intCast]
-  have supp : P.support = H.support := by
-    ext a
-    rw [mem_support_iff, mem_support_iff, ← Int.cast_ne_zero (α := ℚ), co, mul_ne_zero_iff_left N0']
-  have dP : P.totalDegree ≤ e := by rwa [totalDegree, supp]
-  refine ⟨P, fun h => H0 (support_eq_empty.1 (by rw [← supp, h, support_zero])), ⟨dP, fun a => ?_⟩, ?_⟩
-  · by_cases ha : a ∈ H.support
-    · have card : (Fintype.card H.support : ℝ) ≤ ((e + 1) ^ s : ℕ) := by
-        rw [Fintype.card_coe, ← supp]
-        exact Nat.cast_le.2 (SharpDiscriminant.StateDescentLemmas.SharpInequalityFromStates.card_support_le dP)
-      rw [show P.coeff a = x ⟨a, ha⟩ from Int.cast_injective ((co a).trans (hx ⟨a, ha⟩).symm)]
-      refine (mul_le_mul_of_nonneg_left ((hl _).trans (mul_le_mul_of_nonneg_right card B0)) m.cast_nonneg).trans ?_
-      rw [← mul_assoc, ← Nat.cast_mul, ← mul_div_assoc, div_le_iff₀ (by positivity)]
-      linarith
-    · rw [notMem_support_iff.1 (supp ▸ ha)]
-      simpa [lp] using hJ
-  · rw [aeval_def, eval₂_eq_eval_map, show algebraMap ℤ ℚ = Int.castRingHom ℚ from rfl, hP, map_mul, He, mul_zero]
 
 end AbcNumberFields.TorusTowers

@@ -59,19 +59,6 @@ def Kw (x : Idx ι φ s k) (i : Fin s) : LatticeWord (Letter (TemplateTower ι �
   (ruleAt κ n x i (prefixMeetWord₂ κ n x i)).K (.inl ())
 
 variable (ι φ s k)
-open Classical in
-def sizeTemplate (x : Idx ι φ s k) : Template where
-  ι := TemplateTower ι κ φ s
-  V := TemplatePoint ι s (bT ι n s k)
-  fin := inferInstance
-  dec := decTw ι κ φ s
-  k := Size.sz k
-  n := n
-  dep := templateDepth ι κ φ n s
-  τ := templateWeight₃ x
-  o := .inl ()
-  small := {v | ∀ i, v ≠ .inr (.inl i)}
-  rules := (List.finRange s).map fun i => ruleAt κ n x i (prefixMeetWord₂ κ n x i)
 end tpl
 
 end AbcNumberFields.BlockC.Sized

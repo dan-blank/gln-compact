@@ -10,17 +10,6 @@ open MvPolynomial
 section Derivatives
 variable {σ R : Type} [CommRing R]
 
-theorem pderiv_comm (i j : σ) (P : MvPolynomial σ R) :
-    pderiv i (pderiv j P) = pderiv j (pderiv i P) := by
-  classical
-  ext m
-  simp only [coeff_pderiv, Finsupp.add_apply, Finsupp.single_apply]
-  by_cases h : i = j
-  · subst h; rfl
-  · simp only [h, Ne.symm h, ↓reduceIte, add_zero]
-    rw [add_right_comm m]
-    ring
-
 def derivAlong (ℓ : List σ) (P : MvPolynomial σ R) : MvPolynomial σ R :=
   ℓ.foldr (fun i Q => pderiv i Q) P
 
@@ -28,21 +17,6 @@ def derivAlong (ℓ : List σ) (P : MvPolynomial σ R) : MvPolynomial σ R :=
 
 @[simp] theorem derivAlong_cons (i : σ) (ℓ : List σ) (P : MvPolynomial σ R) :
     derivAlong (i :: ℓ) P = pderiv i (derivAlong ℓ P) := rfl
-
-theorem derivAlong_append_singleton (ℓ : List σ) (i : σ) (P : MvPolynomial σ R) :
-    derivAlong (ℓ ++ [i]) P = derivAlong ℓ (pderiv i P) := by
-  simp [derivAlong, List.foldr_append]
-
-theorem derivAlong_zero (ℓ : List σ) : derivAlong ℓ (0 : MvPolynomial σ R) = 0 := by
-  induction ℓ with
-  | nil => rfl
-  | cons i ℓ ih => rw [derivAlong_cons, ih, map_zero]
-
-theorem pderiv_derivAlong (i : σ) (ℓ : List σ) (P : MvPolynomial σ R) :
-    pderiv i (derivAlong ℓ P) = derivAlong ℓ (pderiv i P) := by
-  induction ℓ with
-  | nil => rfl
-  | cons j ℓ ih => rw [derivAlong_cons, derivAlong_cons, pderiv_comm, ih]
 
 theorem le_sum_exponents (m : σ →₀ ℕ) (s : σ) : m s ≤ m.sum fun _ e => e := by
   classical
@@ -87,11 +61,6 @@ theorem derivAlong_eq_zero_or (ℓ : List σ) (P : MvPolynomial σ R) :
       · have := totalDegree_pderiv_lt h
         exact Or.inr (by omega)
 
-theorem length_le_of_derivAlong_ne_zero {ℓ : List σ} {P : MvPolynomial σ R}
-    (h : derivAlong ℓ P ≠ 0) : ℓ.length ≤ P.totalDegree := by
-  have := (derivAlong_eq_zero_or ℓ P).resolve_left h
-  omega
-
 theorem totalDegree_derivAlong_le (ℓ : List σ) (P : MvPolynomial σ R) :
     (derivAlong ℓ P).totalDegree ≤ P.totalDegree := by
   rcases derivAlong_eq_zero_or ℓ P with h | h
@@ -99,63 +68,7 @@ theorem totalDegree_derivAlong_le (ℓ : List σ) (P : MvPolynomial σ R) :
     exact Nat.zero_le _
   · omega
 
-theorem pderiv_rename_eq_zero {τ : Type} {f : σ → τ} {k : τ} (hk : ∀ s, f s ≠ k)
-    (P : MvPolynomial σ R) : pderiv k (rename f P) = 0 := by
-  classical
-  refine pderiv_eq_zero_of_notMem_vars fun h => ?_
-  obtain ⟨s, -, hs⟩ := Finset.mem_image.1 (vars_rename f P h)
-  exact hk s hs
-
-theorem exists_derivAlong_inr {γ : Type} {P : MvPolynomial (γ ⊕ σ) R} (hP : P ≠ 0) :
-    ∃ ℓ : List σ, derivAlong (ℓ.map Sum.inr) P ≠ 0 ∧
-      ∀ s, pderiv (Sum.inr s) (derivAlong (ℓ.map Sum.inr) P) = 0 := by
-  obtain ⟨n, hn⟩ : ∃ n, P.totalDegree = n := ⟨_, rfl⟩
-  induction n using Nat.strong_induction_on generalizing P with
-  | _ n ih =>
-  by_cases hd : ∃ s, pderiv (Sum.inr s) P ≠ 0
-  · obtain ⟨s, hs⟩ := hd
-    obtain ⟨ℓ, h1, h2⟩ := ih _ (hn ▸ totalDegree_pderiv_lt hs) hs rfl
-    refine ⟨ℓ ++ [s], ?_, ?_⟩ <;>
-      simpa only [List.map_append, List.map_cons, List.map_nil, derivAlong_append_singleton]
-  · simp only [not_exists, not_not] at hd
-    exact ⟨[], hP, hd⟩
-
 end Derivatives
-
-section CharZero
-variable {σ R : Type} [CommRing R] [IsDomain R] [CharZero R]
-
-theorem pderiv_ne_zero_of_mem_vars {i : σ} {P : MvPolynomial σ R} (h : i ∈ P.vars) :
-    pderiv i P ≠ 0 := by
-  classical
-  obtain ⟨m, hm, hi⟩ := (mem_vars_iff_mem_support i).1 h
-  have hmi : 1 ≤ m i := Nat.one_le_iff_ne_zero.2 (Finsupp.mem_support_iff.1 hi)
-  intro h0
-  have h2 : (pderiv i P).coeff (m - Finsupp.single i 1) = 0 := by simp [h0]
-  rw [coeff_pderiv, tsub_add_cancel_of_le (Finsupp.single_le_iff.2 hmi)] at h2
-  rcases mul_eq_zero.1 h2 with h1 | h1
-  · exact mem_support_iff.1 hm h1
-  · exact Nat.cast_add_one_ne_zero _ h1
-
-theorem exists_derivAlong_eq_C {P : MvPolynomial σ R} (hP : P ≠ 0) :
-    ∃ (ℓ : List σ) (a : R), a ≠ 0 ∧ derivAlong ℓ P = C a := by
-  obtain ⟨n, hn⟩ : ∃ n, P.totalDegree = n := ⟨_, rfl⟩
-  induction n using Nat.strong_induction_on generalizing P with
-  | _ n ih =>
-  by_cases hd : ∃ i, pderiv i P ≠ 0
-  · obtain ⟨i, hi⟩ := hd
-    obtain ⟨ℓ, a, ha, hℓ⟩ := ih _ (hn ▸ totalDegree_pderiv_lt hi) hi rfl
-    exact ⟨ℓ ++ [i], a, ha, by rw [derivAlong_append_singleton, hℓ]⟩
-  · simp only [not_exists, not_not] at hd
-    have h0 : P.totalDegree = 0 := (totalDegree_eq_zero_iff (p := P)).2 fun m hm x => by
-      by_contra hx
-      exact pderiv_ne_zero_of_mem_vars
-        ((mem_vars_iff_mem_support x).2 ⟨m, hm, Finsupp.mem_support_iff.2 hx⟩) (hd x)
-    rw [totalDegree_eq_zero_iff_eq_C] at h0
-    refine ⟨[], P.coeff 0, fun h1 => hP ?_, h0⟩
-    rw [h0, h1, map_zero]
-
-end CharZero
 
 section Sizes
 variable {σ : Type}
@@ -168,9 +81,6 @@ theorem bounded_iff {g : ℕ} {P : MvPolynomial σ ℤ} :
 theorem bounded_mono {g g' : ℕ} {P : MvPolynomial σ ℤ} (h : g ≤ g')
     (hP : Bounded g P) : Bounded g' P :=
   ⟨hP.1.trans h, hP.2.trans (Nat.pow_le_pow_right two_pos h)⟩
-
-theorem bounded_zero (g : ℕ) : Bounded g (0 : MvPolynomial σ ℤ) := by
-  simp [Bounded]
 
 theorem coeffSum_pderiv_le (i : σ) (P : MvPolynomial σ ℤ) :
     coeffSum (pderiv i P) ≤ P.totalDegree * coeffSum P := by
@@ -294,74 +204,5 @@ theorem aeval_aeval_sumElim (c : γ → F) (t : σ → F) (P : MvPolynomial (γ 
     cases q <;> simp
 
 end Evaluation
-
-theorem exists_cut {ι R F : Type} [CommRing R] [Field F] [Algebra R F] {T : Finset ι}
-    {P : MvPolynomial ι R} {x : ι → F} (hT : ∀ l ∉ T, pderiv l P = 0) (h0 : aeval x P = 0)
-    {ℓ : List ι} (hℓ : aeval x (derivAlong ℓ P) ≠ 0) :
-    ∃ (ℓ' : List ι) (j : ι), j ∈ T ∧ (∀ l ∉ T, pderiv l (derivAlong ℓ' P) = 0) ∧
-      aeval x (derivAlong ℓ' P) = 0 ∧ aeval x (pderiv j (derivAlong ℓ' P)) ≠ 0 := by
-  induction ℓ with
-  | nil => exact absurd h0 hℓ
-  | cons a ℓ ih =>
-    have hT' : ∀ l ∉ T, pderiv l (derivAlong ℓ P) = 0 := fun l hl => by
-      rw [pderiv_derivAlong, hT l hl, derivAlong_zero]
-    by_cases h : aeval x (derivAlong ℓ P) = 0
-    · refine ⟨ℓ, a, ?_, hT', h, hℓ⟩
-      by_contra ha
-      rw [derivAlong_cons, hT' a ha, map_zero] at hℓ
-      exact hℓ rfl
-    · exact ih h
-
-theorem etaleAt_update {ι R F : Type} [Fintype ι] [DecidableEq ι] [CommRing R] [Field F]
-    [Algebra R F] {T : Finset ι} {ρ : ι → MvPolynomial ι R} {x : ι → F} (h : EtaleAt T ρ x)
-    {j : ι} (hj : j ∈ T) {Q : MvPolynomial ι R} (hT : ∀ l ∉ T, pderiv l Q = 0)
-    (h0 : aeval x Q = 0) (h1 : aeval x (pderiv j Q) ≠ 0) :
-    EtaleAt (T.erase j) (Function.update ρ j Q) x := by
-  refine ⟨fun i hi => ?_, fun v hv hsum => ?_⟩
-  · by_cases hij : i = j
-    · subst hij
-      rwa [Function.update_self]
-    · rw [Function.update_of_ne hij]
-      exact h.1 i fun hiT => hi (Finset.mem_erase.2 ⟨hij, hiT⟩)
-  have hvj : v j = 0 := by
-    have := hsum j (Finset.notMem_erase j T)
-    rw [Function.update_self, Finset.sum_eq_single j] at this
-    · exact (mul_eq_zero.1 this).resolve_right h1
-    · intro l _ hl
-      by_cases hlT : l ∈ T
-      · rw [hv l (Finset.mem_erase.2 ⟨hl, hlT⟩), zero_mul]
-      · rw [hT l hlT, map_zero, mul_zero]
-    · exact fun hj' => absurd (Finset.mem_univ j) hj'
-  refine h.2 v (fun l hl => ?_) fun i hi => ?_
-  · by_cases hl' : l = j
-    · rw [hl', hvj]
-    · exact hv l (Finset.mem_erase.2 ⟨hl', hl⟩)
-  · have hij : i ≠ j := fun e => hi (e ▸ hj)
-    have := hsum i fun hi' => hi (Finset.mem_of_mem_erase hi')
-    rwa [Function.update_of_ne hij] at this
-
-theorem etaleAt_sumInl {γ κ F : Type} [Fintype γ] [Fintype κ] [Field F] {U : Finset γ}
-    {H : γ → MvPolynomial γ ℤ} {c : γ → F} (h : EtaleAt U H c) (d : κ → F) :
-    EtaleAt (U.disjSum Finset.univ) (Sum.elim (fun j => rename Sum.inl (H j)) fun _ => 0)
-      (Sum.elim c d) := by
-  classical
-  have hvr : ∀ v : γ ⊕ κ → F, (∀ l ∈ U.disjSum Finset.univ, v l = 0) → ∀ k, v (Sum.inr k) = 0 :=
-    fun v hv k => hv _ (Finset.inr_mem_disjSum.2 (Finset.mem_univ k))
-  refine ⟨?_, fun v hv hsum => ?_⟩
-  · rintro (j | k) hj
-    · simp only [Sum.elim_inl, aeval_rename, Sum.elim_comp_inl]
-      exact h.1 j fun hj' => hj (Finset.inl_mem_disjSum.2 hj')
-    · exact absurd (Finset.inr_mem_disjSum.2 (Finset.mem_univ k)) hj
-  have hw : (fun j => v (Sum.inl j)) = 0 := by
-    refine h.2 _ (fun l hl => hv _ (Finset.inl_mem_disjSum.2 hl)) fun i hi => ?_
-    have := hsum (Sum.inl i) fun hi' => hi (Finset.inl_mem_disjSum.1 hi')
-    simpa only [Fintype.sum_sum_type, Sum.elim_inl, pderiv_rename Sum.inl_injective,
-      aeval_rename, Sum.elim_comp_inl, hvr v hv, zero_mul, Finset.sum_const_zero,
-      add_zero] using this
-  funext l
-  rcases l with l | k
-  · exact congrFun hw l
-  · exact hvr v hv k
-
 
 end AbcNumberFields.V.EffectiveHeightInequalities.Derivatives

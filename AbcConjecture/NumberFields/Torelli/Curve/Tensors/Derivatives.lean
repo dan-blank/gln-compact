@@ -33,15 +33,6 @@ theorem SurfaceContDiffAt.continuousAt (h : S.SurfaceContDiffAt n 0 0 a P) : Con
   filter_upwards [(chartAt ℂ P).open_source.mem_nhds (mem_chart_source ℂ P)] with Q hQ
   simp [loc, (chartAt ℂ P).left_inv hQ]
 
-theorem surfaceContDiffAt_zero_of_continuous (h : ∀ᶠ Q in 𝓝 P, ContinuousAt a Q) : S.SurfaceContDiffAt 0 0 0 a P := by
-  have h' := (basic_tendsto_loc P).eventually h
-  unfold SurfaceContDiffAt
-  rw [chartCoeff_type_zero_zero]
-  simp only [Nat.cast_zero]
-  rw [contDiffAt_zero]
-  refine ⟨_, Filter.inter_mem h' (basic_tgt P), fun u hu => ?_⟩
-  exact (ContinuousAt.comp_of_eq hu.1 ((chartAt ℂ P).continuousAt_symm hu.2) rfl).continuousWithinAt
-
 theorem SurfaceContDiffAt.eventually_ne (h : S.SurfaceContDiffAt n p q a P) (h0 : a P ≠ 0) : ∀ᶠ Q in 𝓝 P, a Q ≠ 0 := by
   apply basic_ev_of P
   filter_upwards [(ContDiffAt.continuousAt h).eventually_ne (by rw [chartCoeff_center]; exact h0)] with u hu
@@ -150,11 +141,6 @@ theorem delBar_add (h : S.SurfaceContDiffAt 1 p 0 a P) (h' : S.SurfaceContDiffAt
 theorem chartCoeff_sum {ι : Type*} (s : Finset ι) (F : ι → S.C → ℂ) :
     S.rd p q (fun Q => ∑ i ∈ s, F i Q) P = fun u => ∑ i ∈ s, S.rd p q (F i) P u := by
   funext u; simp only [rd, pull, Finset.sum_mul]
-
-theorem del_sum {ι : Type*} (s : Finset ι) (F : ι → S.C → ℂ) (h : ∀ i ∈ s, S.SurfaceContDiffAt 1 0 q (F i) P) :
-    S.del q (fun Q => ∑ i ∈ s, F i Q) P = ∑ i ∈ s, S.del q (F i) P := by
-  unfold del; rw [chartCoeff_sum]
-  exact wirtingerDz_sum s _ fun i hi => ContDiffAt.differentiableAt (h i hi) (by simp)
 
 theorem delBar_sum₂ {ι : Type*} (s : Finset ι) (F : ι → S.C → ℂ) (h : ∀ i ∈ s, S.SurfaceContDiffAt 1 p 0 (F i) P) :
     S.delBar₂ p (fun Q => ∑ i ∈ s, F i Q) P = ∑ i ∈ s, S.delBar₂ p (F i) P := by

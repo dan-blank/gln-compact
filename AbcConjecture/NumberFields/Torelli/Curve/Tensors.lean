@@ -6,7 +6,5 @@ import AbcConjecture.NumberFields.Torelli.Curve.Tensors.SmoothClosure
 import AbcConjecture.NumberFields.Torelli.Curve.Tensors.Derivatives
 import AbcConjecture.NumberFields.Torelli.Curve.Tensors.Orders
 import AbcConjecture.NumberFields.Torelli.Curve.Tensors.IdentityTheorem
-import AbcConjecture.NumberFields.Torelli.Curve.Tensors.NormalForms
-import AbcConjecture.NumberFields.Torelli.Curve.Tensors.ConnectedComplement
 import AbcConjecture.NumberFields.Torelli.Curve.Tensors.LocalBumps
 import AbcConjecture.NumberFields.Torelli.Curve.Tensors.PartitionOfUnity

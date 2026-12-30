@@ -108,51 +108,7 @@ structure IsBase {γ σ ν ζ φ : Type} (𝒜 : Cover γ (σ ⊕ ν) ζ φ) (M 
       MvPolynomial.aeval (fun j : Fin 𝒜.W.natDegree => if (j : ℕ) + 1 = 𝒜.W.natDegree then (-1 : F) else 0) τ ≠ 0 →
       evalAt c x ℬ.D ≠ 0
 
-def BaseExists : Prop := ∀ (γ σ ν ζ φ : Type) [Fintype ζ] [Fintype φ] (𝒜 : Cover γ (σ ⊕ ν) ζ φ) (M : ℕ)
-  (τ : MvPolynomial (Fin 𝒜.W.natDegree) ℤ), ∃ ℬ, IsBase 𝒜 M τ ℬ
-
 def IsWeightSum {N : ℕ} (E : ℕ) (τ : MvPolynomial (Fin N) ℤ) : Prop := ∀ (S : Type) [CommRing S] (ε : Fin N → S),
   MvPolynomial.aeval (fun j : Fin N => (∏ i, (X - C (ε i))).coeff j) τ = ∑ i, weight ε i ^ E
-
-def FibreForm {γ σ ν ζ φ : Type} (𝒜 : Cover γ (σ ⊕ ν) ζ φ) (p : ℕ) [Fact p.Prime] (n k : ℕ)
-    (c : γ → WittVector p (JetTheory.Kb p)) (f : φ) (Q₀ : O (JetTheory.Kb p) fun _ : σ => n) : Prop :=
-  ∀ (S : Type) [Field S] [IsAlgClosed S] [Algebra (JetTheory.Kb p) S] (x : Pt p (σ ⊕ ν) S),
-    let c' := fun g => WittVector.map (algebraMap (JetTheory.Kb p) S) (c g)
-    (evalAt c' x 𝒜.D).coeff 0 ≠ 0 → ∃ R ∈ weightedDegreeLE p (fun _ : ζ => n) (JetTheory.Kb p) 1 k,
-      ∀ (Θ β : WittVector p S) (Z : Pt p ζ S), evalRoot c' x Θ 𝒜.W = 0 →
-        (∀ i, evalAt c' x 𝒜.D * Z i = evalRoot c' x Θ (𝒜.z f i)) → evalAt c' x 𝒜.D * β = evalRoot c' x Θ (𝒜.β f) →
-        ev (JetTheory.Kb p) _ (fun l => x (.inl l)) Q₀ = β.coeff 0 ^ p ^ (n - 1) * ev (JetTheory.Kb p) _ Z R
-
-def FormDescends : Prop := ∀ N M n k : ℕ, 0 < n → ∃ E k' : ℕ, 0 < E ∧ k ≤ k' ∧
-  ∀ (γ σ ν ζ φ : Type) (𝒜 : Cover γ (σ ⊕ ν) ζ φ) (I : Ideal (MvPolynomial γ ℤ)) τ ℬ, 𝒜.W.natDegree = N →
-    (∀ f, (𝒜.β f).natDegree ≤ M ∧ ∀ i, (𝒜.z f i).natDegree ≤ M) → 𝒜.Etale I → IsWeightSum E τ → IsBase 𝒜 M τ ℬ →
-    ∀ (p : ℕ) [Fact p.Prime] (c : γ → WittVector p (JetTheory.Kb p)) f Q₀, Satisfies I c → FibreForm 𝒜 p n k c f Q₀ →
-      ∃ R' ∈ weightedDegreeLE p _ (JetTheory.Kb p) 1 k', ℬ.Form p n c f Q₀ R'
-
-def ConclusionLifts : Prop := ∀ (γ σ ν ζ φ : Type) (𝒜 : Cover γ (σ ⊕ ν) ζ φ) (I : Ideal (MvPolynomial γ ℤ)) (M E : ℕ)
-  τ ℬ (d e : ℕ) (δ C : ℝ), 0 < E → 𝒜.Etale I → IsWeightSum E τ → IsBase 𝒜 M τ ℬ →
-    ℬ.Conclusion I d e δ C → 𝒜.Conclusion I d e δ C
-
-def TraceFormOf : Prop := SpanLaws → RootJets → ClearInverse → PowerSums → TraceForm
-def FormDescendsOf : Prop := SpanLaws → TraceForm → Expansion → WittRoots → GenericPoint → FormDescends
-
-theorem coverOf_of (sum : WeightSum) (base : BaseExists) (form : FormDescends) (lift : ConclusionLifts) : CoverOf := by
-  intro h γ σ ν ζ φ _ _ _ _ _ 𝒜 I n k e d _ hn et forms δ hδ C
-  obtain ⟨M, hM⟩ : ∃ M, ∀ f, (𝒜.β f).natDegree ≤ M ∧ ∀ i, (𝒜.z f i).natDegree ≤ M := by
-    obtain ⟨M₁, h₁⟩ := (Set.finite_range fun f => (𝒜.β f).natDegree).bddAbove
-    obtain ⟨M₂, h₂⟩ := (Set.finite_range fun q : φ × ζ => (𝒜.z q.1 q.2).natDegree).bddAbove
-    exact ⟨max M₁ M₂, fun f => ⟨le_max_of_le_left (h₁ ⟨f, rfl⟩), fun i => le_max_of_le_right (h₂ ⟨(f, i), rfl⟩)⟩⟩
-  obtain ⟨E, k', hE, hk, form⟩ := form 𝒜.W.natDegree M n k hn
-  obtain ⟨τ, hτ⟩ := sum 𝒜.W.natDegree E
-  obtain ⟨ℬ, hℬ⟩ := base γ σ ν ζ φ 𝒜 M τ
-  have et' : ℬ.Etale I := fun S _ c x Θ _ _ _ => by simp [hℬ.trivial, evalRoot]
-  have forms' : ℬ.HasForms I n k' e := fun p _ hp c hc => by
-    obtain ⟨m, Q, A, R, g, h₀, he, hg, hR⟩ := forms p (hk.trans_lt hp) c hc
-    choose R' h₁ h₂ using fun i f => form γ σ ν ζ φ 𝒜 I τ ℬ rfl hM et hτ hℬ p c f (Q i) hc
-      fun S _ _ _ x hD => ⟨R i f, ((hR i).2 f).1, fun Θ β Z => ((hR i).2 f).2 S x Θ β Z hD⟩
-    exact ⟨m, Q, A, R', g, h₀, he, hg, fun i =>
-      ⟨mem_dLe.2 fun a ha => (mem_dLe.1 (hR i).1 a ha).trans (Nat.cast_le.2 hk), fun f => ⟨h₁ i f, h₂ i f⟩⟩⟩
-  exact lift γ σ ν ζ φ 𝒜 I M E τ ℬ d e δ C hE et hτ hℬ
-    (h γ σ (Option ν) _ φ ℬ I n k' e d (by simp [hℬ.trivial]) hn et' forms' δ hδ C)
 
 end AbcNumberFields.V.Cover

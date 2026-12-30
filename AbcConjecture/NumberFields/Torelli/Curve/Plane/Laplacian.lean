@@ -46,11 +46,6 @@ theorem Plane_symm (h : ContDiffAt ℝ 2 f z) :
 theorem dz_dzBar_comm (h : ContDiffAt ℝ 2 f z) : dz (dzBar f) z = dzBar (dz f) z := by
   rw [(Plane_second (differentiableAt_fderiv_of_contDiffAt_two h)).1, (Plane_second (differentiableAt_fderiv_of_contDiffAt_two h)).2, Plane_symm h]; ring
 
-theorem laplacian_eq (h : ContDiffAt ℝ 2 f z) : Laplacian.laplacian f z = 4 * dzBar (dz f) z := by
-  rw [(Plane_second (differentiableAt_fderiv_of_contDiffAt_two h)).2, Plane_symm h, InnerProductSpace.laplacian_eq_iteratedFDeriv_complexPlane]
-  simp only [iteratedFDeriv_two_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
-  linear_combination (fderiv ℝ (fderiv ℝ f) z I I) * I_sq
-
 theorem wirtingerDz_log_normSq (h : DifferentiableAt ℂ f z) (h0 : f z ≠ 0) :
     dz (fun u => (Real.log (‖f u‖ ^ 2) : ℝ)) z = deriv f z / f z := by
   have hf : HasFDerivAt f (fderiv ℝ f z) z := (h.restrictScalars ℝ).hasFDerivAt

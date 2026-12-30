@@ -1,4 +1,4 @@
-import AbcConjecture.NumberFields.Torelli.Curve.Tensors.ConnectedComplement
+import AbcConjecture.NumberFields.Torelli.Curve.Tensors.IdentityTheorem
 
 noncomputable section
 namespace AbcNumberFields.Torelli
@@ -17,11 +17,6 @@ theorem smoothAt_ofReal_comp {g : S.C → ℝ} {φ : ℝ → ℝ} (hφ : ContDif
   filter_upwards [hg] with u hu
   have := hF.contDiffAt.comp u hu
   simpa [Function.comp_def] using this
-
-theorem smoothAt_ofReal_add {g g' : S.C → ℝ} {P : S.C} (hg : S.SmoothAt 0 0 (fun Q => (g Q : ℂ)) P)
-    (hg' : S.SmoothAt 0 0 (fun Q => (g' Q : ℂ)) P) : S.SmoothAt 0 0 (fun Q => ((g Q + g' Q : ℝ) : ℂ)) P := by
-  have := hg.add hg'
-  simpa using this
 
 theorem smoothAt_ofReal_mul {g g' : S.C → ℝ} {P : S.C} (hg : S.SmoothAt 0 0 (fun Q => (g Q : ℂ)) P)
     (hg' : S.SmoothAt 0 0 (fun Q => (g' Q : ℂ)) P) : S.SmoothAt 0 0 (fun Q => ((g Q * g' Q : ℝ) : ℂ)) P := by

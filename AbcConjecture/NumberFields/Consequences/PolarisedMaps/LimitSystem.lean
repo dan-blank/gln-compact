@@ -44,17 +44,6 @@ def Scale.Mem (𝒮 : Scale) {M : ℕ} (P : ℕ → Set (Fin (M + 1) → ℚ)) (
 def Scale.support (𝒮 : Scale) {γ : Type} [Fintype γ] (g : γ → 𝒮.𝔸.L) (V : Finset (γ → ℚ)) (i : ℕ) (w : Place) : ℝ :=
   ⨆ η : V, ∑ a, (η.1 a : ℝ) * log (absAt w (𝒮.𝔸.val i (g a)))
 
-def FrobeniusFormula : Prop := ∀ (𝒮 : Scale) (γ φ : Type) [Fintype γ] [Fintype φ] (g : γ → 𝒮.𝔸.L)
-  (V : φ → Finset (γ → ℚ)) (C : ℕ), (∀ a, g a ≠ 0) →
-  (∀ p : ℕ, p.Prime → C < p → ∃ (m : ℕ) (A : Fin m → MvPolynomial γ ℤ) (R : Fin m → φ → MvPolynomial γ ℤ),
-    (∀ j, (A j).totalDegree ≤ C * p) ∧
-    (∀ j c, ∀ ν ∈ (R j c).support, ∃ η ∈ convexHull ℚ (V c : Set (γ → ℚ)), ∀ a, |(ν a : ℚ) - p * η a| ≤ C) ∧
-    ∀ (S : Type) [Field S] [IsAlgClosed S] [CharP S p] (z : Point 𝒮.𝔸.L S), (∀ a, g a ∈ z.A ∧ (g a)⁻¹ ∈ z.A) →
-      ∀ c, (∀ j c', aeval (fun a => z.val (g a)) (R j c - R j c') = 0) ∧
-        aeval (fun a => z.val (g a)) (∑ j, A j * R j c) = 1) →
-  ∀ ε > (0 : ℝ), ∀ᶠ i in 𝒮.U, ∀ σ : Place → φ,
-    -(ε * 𝒮.J i) ≤ ∑ᶠ w, 𝒮.support g (V (σ w)) i w
-
 structure System extends Scale where
   M : ℕ
   q : ℕ
@@ -82,7 +71,6 @@ def Generic (S : Set 𝒯.𝔸.L) (x : 𝒯.Vec) : Prop := (∀ j, 𝒯.toScale.
   (∀ ε > (0 : ℝ), ∀ᶠ i in 𝒯.U, ∑ᶠ q : Nat.Primes, |log (⨆ a, absAt (some q) (𝒯.𝔸.val i (x a)))| ≤ ε * 𝒯.J i) ∧
   ∀ g : 𝒯.Poly, (∀ m, g.coeff m ∈ Subfield.closure S) → eval x g = 0 → g ∈ 𝒯.I
 def IsPool (S : Set 𝒯.𝔸.L) (x : ℕ → 𝒯.Vec) : Prop := ∀ b, 𝒯.Generic (S ∪ {y | ∃ b' < b, ∃ a, y = x b' a}) (x b)
-def bracket (x : ℕ → 𝒯.Vec) (s : Fin (𝒯.M + 1) → ℕ) : 𝒯.𝔸.L := (Matrix.of fun a e => x (s a) e).det
 def values (i : ℕ) (Δ : 𝒯.Poly) (k : ℕ) (x : ℕ → 𝒯.Vec) (t : ℕ) : Submodule ℚ (Fin t → ℚ) := Submodule.span ℚ
   {u | ∃ m : Fin (𝒯.M + 1) →₀ ℕ, m.degree = k ∧ u = fun b : Fin t => 𝒯.𝔸.val i (eval (x b) (Δ * monomial m 1))}
 def Weighted (Q : ∀ t : ℕ, (ℕ → Fin t → Place → ℝ) → (ℕ → Submodule ℚ (Fin t → ℚ)) →
@@ -95,23 +83,6 @@ def Weighted (Q : ∀ t : ℕ, (ℕ → Fin t → Place → ℝ) → (ℕ → Su
         (fun i => 𝒯.values i 1 (k + c) x t) ((k + 1) * ε)
 end System
 
-def Saturation : Prop := ∀ (𝒯 : System) (S : Set 𝒯.𝔸.L), S.Countable →
-  (∀ P' : ℕ → Set (Fin (𝒯.M + 1) → ℚ), (∀ i, ∀ y ∈ P' i, ∀ c : ℚ, c ≠ 0 → c • y ∈ P' i) →
-    (∀ j g, (∀ x, 𝒯.toScale.Mem (fun i => 𝒯.P j i ∩ P' i) x → eval x g = 0) → g ∈ 𝒯.I) →
-      ∃ x, 𝒯.Generic S x ∧ 𝒯.toScale.Mem P' x) ∧
-  ∀ x, 𝒯.Generic (S ∪ {y | ∃ l m, y = (𝒯.f l).coeff m}) x → ∃ c : 𝒯.𝔸.L, 𝒯.Generic S (c • lift 𝒯.f x)
 def Weights : Prop := ∀ 𝒯 : System, 𝒯.Weighted fun _ y E Ω e => ∀ (T : ℕ) (H : ℝ), ∀ᶠ i in 𝒯.U,
   Positive (y i) (E i) (Ω i) T (H * 𝒯.J i) (e * 𝒯.J i)
-def Tight : Prop := ∀ 𝒯 : System, 𝒯.Weighted fun t y E Ω e => ∀ᶠ i in 𝒯.U,
-  HasHull (y i) (E i) (Ω i) ((1 + 3 * t ^ 2) * e * 𝒯.J i)
-def Rigid : Prop := ∀ 𝒯 : System, ∃ S : Set 𝒯.𝔸.L, S.Countable ∧ ∀ x, 𝒯.IsPool S x →
-  ∀ s₁ s₂ s₃ s₄ : Fin (𝒯.M + 1) → ℕ,
-    Finset.univ.val.map s₁ + Finset.univ.val.map s₂ = Finset.univ.val.map s₃ + Finset.univ.val.map s₄ →
-      𝒯.𝔸.Slow (𝒯.bracket x s₁ * 𝒯.bracket x s₂ / (𝒯.bracket x s₃ * 𝒯.bracket x s₄))
-
-def FrobeniusFormulaOf : Prop := (AbcNumberFields.V.ProductFormula fun _ => True) → FrobeniusFormula
-def TightOf : Prop := Hull → Weights → Tight
-def RigidOf : Prop := Tight → Rigid
-def ReductionOf : Prop := AmbientExists → Saturation → Rigid → StableBound 1
-
 end AbcNumberFields.Polarised

@@ -29,7 +29,4 @@ def ruleOf {S : Sys D} {U : Set ℝ} {lam : ℝ≥0} {m : ℕ} (R : RuleData S U
   fun {_ _} _ _ Z w a => carrier m Z • JetTheory.finsetBoxSum Finset.univ fun α => JetTheory.finsetBoxSum Finset.univ fun j : Fin (m + 1) =>
     a (α, j) • homFiltration R.hφ (R.Λ.line (rowVec (w α)) ((j : ℕ) + 1))
 
-def nameLevel {S : Sys D} {U : Set ℝ} {lam : ℝ≥0} {m : ℕ} (R : RuleData S U lam m) (h : GG) (a : ℕ) : Lvl W.M :=
-  Lvl.map (R.hφ.comp (W.act_length h)) (R.X.nl a)
-
 end AbcNumberFields.DegreeFree.Continued

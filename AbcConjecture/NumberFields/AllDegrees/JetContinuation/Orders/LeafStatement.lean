@@ -27,8 +27,6 @@ def StandardLevels : Prop := ForAllDense fun {p} _ _ {W} _ S U lam m =>
         (fun b ω => JetTheory.red p (o + 1) (pairVars Za (fm ι (eA 1 : AA p m)) 0 b ω)) false N' ∧
       N'.up = S.zM (gam U) lam ι (sp (eA 0 : AA p o)) ∧ N'.dn = S.zM (gam U) lam ι (hyp (1 : FinitaryGLZModPow p o) 0)
 
-def StandardLevelsOf : Prop := TorusLevelMove → HypZeta → StandardLevels
-
 def LeafTori : Prop := ForAllDense fun {p} _ _ {W} _ S U lam m =>
   ∀ (o : ℕ), o < m + 1 → ∀ (ι : ℕ ↪ ℕ) (c : ℕ) (t : (Kb p)ˣ) (Za : NameSampleSpace → ZMod (p ^ (m + 1))) (N N' : Lvl W.M), c ≤ o →
     (fun ω => JetTheory.red p (o + 1) (Za ω)) = fm ι (eA 0 : AA p o) →

@@ -8,37 +8,9 @@ namespace AbcNumberFields.Syzygy
 open MvPolynomial AbcNumberFields.V.EffectiveHeightInequalities Fintype Matrix
 open scoped Nat
 
-def Solved {k σ μ ι : Type} [Field k] [Fintype ι] (A : Matrix μ ι (MvPolynomial σ k)) (β : ℕ) : Prop :=
-  (∀ x, A *ᵥ x = 0 → x ∈ Submodule.span (MvPolynomial σ k) {v | A *ᵥ v = 0 ∧ ∀ i, (v i).totalDegree ≤ β}) ∧
-    ∀ (x : ι → MvPolynomial σ k) (e : ℕ), (∀ m, ((A *ᵥ x) m).totalDegree ≤ e) →
-      ∃ x', A *ᵥ x' = A *ᵥ x ∧ ∀ i, (x' i).totalDegree ≤ e + β
-
-def SolvedIn (n : ℕ) (β : ℕ → ℕ) : Prop := ∀ (g : ℕ) (k μ ι : Type) [Field k] [Infinite k] [Fintype μ] [Fintype ι]
-  (A : Matrix μ ι (MvPolynomial (Fin n) k)), card μ + card ι ≤ g → (∀ m i, (A m i).totalDegree ≤ g) → Solved A (β g)
-
 def degreeBound : ℕ → ℕ → ℕ
   | 0, _ => 0
   | n + 1, g => degreeBound n (10 * (g + 1) ^ 3) + 10 * (g + 1) ^ 3
-
-def MonicChange : Prop := ∀ (k : Type) [Field k] [Infinite k] (n : ℕ) (P : MvPolynomial (Fin (n + 1)) k), P ≠ 0 →
-  ∃ ψ : MvPolynomial (Fin (n + 1)) k ≃ₐ[k] MvPolynomial (Fin (n + 1)) k, (∀ Q, (ψ Q).totalDegree = Q.totalDegree) ∧
-    (ψ P).coeff (Finsupp.single 0 P.totalDegree) ≠ 0
-
-def MonicDivision : Prop := ∀ (k : Type) [Field k] (n : ℕ) (P Q : MvPolynomial (Fin (n + 1)) k),
-  P.coeff (Finsupp.single 0 P.totalDegree) ≠ 0 → ∃ q r, Q = P * q + r ∧ q.totalDegree ≤ Q.totalDegree ∧
-    r.totalDegree ≤ Q.totalDegree ∧ (r = 0 ∨ r.degreeOf 0 < P.totalDegree)
-
-def CramerForm : Prop := ∀ (k σ μ ι : Type) [Field k] [Fintype μ] [Fintype ι] [DecidableEq ι] (g : ℕ)
-  (A : Matrix μ ι (MvPolynomial σ k)), card ι ≤ g → (∀ m i, (A m i).totalDegree ≤ g) →
-  ∃ (T : Finset ι) (Δ : MvPolynomial σ k) (a : Matrix T μ (MvPolynomial σ k)), Δ ≠ 0 ∧ Δ.totalDegree ≤ g ^ 2 ∧
-    (∀ i m, (a i m).totalDegree ≤ g ^ 2) ∧ (∀ i j, ((a * A) i j).totalDegree ≤ g ^ 2) ∧
-    (∀ i j : T, (a * A) i j = if i = j then Δ else 0) ∧ ∀ x, (a * A) *ᵥ x = 0 → A *ᵥ x = 0
-
-def SolvedStep : Prop := ∀ n β, SolvedIn n β → SolvedIn (n + 1) fun g => β (10 * (g + 1) ^ 3) + 10 * (g + 1) ^ 3
-
-def HermannDegreeBound : Prop := ∀ (g : ℕ) (k σ μ ι : Type) [Field k] [Fintype σ] [Fintype μ] [Fintype ι]
-  (A : Matrix μ ι (MvPolynomial σ k)), card μ + card ι ≤ g → (∀ m i, (A m i).totalDegree ≤ g) →
-    Solved A (degreeBound (card σ) g)
 
 def Small (g : ℕ) {σ μ ι : Type} [Fintype σ] [Fintype μ] [Fintype ι] (A : Matrix μ ι (MvPolynomial σ ℤ)) : Prop :=
   card σ + card μ + card ι ≤ g ∧ ∀ m i, Bounded g (A m i)
@@ -105,19 +77,5 @@ def Charts : Prop := ∀ (g : ℕ) (σ κ : Type) [Fintype σ] [DecidableEq σ] 
 
 def Linear : Prop := Syzygies G ∧ TorsionFree G ∧ Solve G ∧ NoZero G ∧ Saturation G ∧ SyzygiesModulo G ∧
   Regular G ∧ RegularCombination G ∧ Charts G
-
-def SolvedStepOf : Prop := MonicChange → MonicDivision → CramerForm → SolvedStep
-def HermannDegreeBoundOf : Prop := SolvedStep → HermannDegreeBound
-def DegreesOf : Prop := ∀ G G', Jump 1 G G' → Degrees G'
-def SyzygiesFieldOf : Prop := HermannDegreeBound → ∀ G G', Lift G G' → Degrees G → SyzygiesOn G' fun Λ _ => IsField Λ
-def TorsionFreeOf : Prop := ∀ G G', Lift G G' → SyzygiesOn G (fun Λ _ => IsField Λ) → TorsionFree G'
-def SyzygiesOf : Prop := ∀ G G', Lift G G' → SyzygiesOn G (fun Λ _ => IsField Λ) → TorsionFree G → Syzygies G'
-def SolveOf : Prop := HermannDegreeBound → ∀ G G', Lift G G' → Degrees G → Solve G'
-def NoZeroOf : Prop := ∀ G G', Lift G G' → Solve G → NoZero G'
-def SaturationOf : Prop := HermannDegreeBound → ∀ G G', Lift G G' → Degrees G → Saturation G'
-def SyzygiesModuloOf : Prop := ∀ G G', Lift G G' → Syzygies G → SyzygiesModulo G'
-def RegularOf : Prop := ∀ G G', Lift G G' → SyzygiesModulo G → Solve G → Regular G'
-def RegularCombinationOf : Prop := HermannDegreeBound → ∀ G G', Lift G G' → Degrees G → RegularCombination G'
-def ChartsOf : Prop := ∀ G G', Lift G G' → SyzygiesModulo G → Charts G'
 
 end AbcNumberFields.Syzygy

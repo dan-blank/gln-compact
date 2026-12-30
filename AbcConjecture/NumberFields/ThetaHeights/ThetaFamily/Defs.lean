@@ -34,7 +34,4 @@ theorem baseElement_injective : Function.Injective (baseElement g) :=
 def baseFieldMap (g : ℕ) : FractionRing (BaseRing g) →+* TotalField g :=
   IsFractionRing.lift (g := (baseElement g).toRingHom) baseElement_injective
 
-def familyCoordinate (M : ℕ) (c : Characteristic g M) : TotalField g :=
-  algebraMap (TotalRing g) (TotalField g) (thetaCoordinate M c)
-
 end AbcNumberFields.ThetaHeights

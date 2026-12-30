@@ -16,7 +16,6 @@ class CutSet where
   meas : MeasurableSet S
 variable [K : CutSet]
 def psi (η l : ℝ) : ℝ → ℝ≥0 := K.S.indicator (JetTheory.psi η l)
-theorem psi_eq (η l : ℝ) : psi η l = K.S.indicator (JetTheory.psi η l) := rfl
 theorem isBoundedBorelProfile_psi (η l : ℝ) : IsBoundedBorelProfile p (psi η l) := (JetTheory.isBoundedBorelProfile_psi η l).indicator K.meas
 section Profiles
 variable {γp γm : ℝ → ℝ≥0}

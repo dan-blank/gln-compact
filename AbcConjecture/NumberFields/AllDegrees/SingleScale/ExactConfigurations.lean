@@ -1,5 +1,4 @@
 import AbcConjecture.NumberFields.AllDegrees.SingleScale.Implications
-import AbcConjecture.NumberFields.AllDegrees.SingleScale.UnitArithmetic
 import AbcConjecture.NumberFields.Effective.IntegerVariables.Main
 
 open scoped BigOperators

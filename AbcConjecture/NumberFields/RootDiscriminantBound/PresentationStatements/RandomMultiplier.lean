@@ -42,9 +42,4 @@ def NearClassCount : Prop := ∀ (F : Type) [Field F] [NumberField F] {ι : Type
 def RandomMultiplierCut : Prop := IntegerBallCount → DualClassCount → IdealBoxCount →
   NearClassCount → MultiplierLine → RandomMultiplier
 
-theorem randomMultiplier_of_cut (hl : DualHouseLower) (hlo : MultiplierLineOf)
-    (hb : IntegerBallCount) (hc : DualClassCount) (hi : IdealBoxCount) (hn : NearClassCount)
-    (h : RandomMultiplierCut) : RandomMultiplier :=
-  h hb hc hi hn (hlo hl)
-
 end AbcNumberFields.DegreeFree

@@ -144,40 +144,6 @@ structure Fam (B : Type) [NormedAddCommGroup B] [NormedSpace ℂ B] where
   symp : ∀ b ∈ D, ∀ x y, sy (M b (z b x)) (M b (z b y)) = sy x y
   gauge : ∀ b ∈ D, ∀ x y, ℓ x (z b y) - ℓ y (z b x) = -(π * I * sy x y)
 
-namespace Fam
-variable {B : Type} [NormedAddCommGroup B] [NormedSpace ℂ B] (F : Fam W B) (Λ : AddSubgroup W)
-
-def U (b : B) : W →L[ℝ] W := ((F.M b).restrictScalars ℝ).comp (F.z b)
-
-def lat (b : B) : AddSubgroup W := Λ.map (F.U b).toLinearMap.toAddMonoidHom
-
-def flat (n : ℕ) (ϑ : B × W → ℂ) (b : B) (x : W) : ℂ := exp (n * F.ℓ x (F.z b x)) * ϑ (b, F.z b x)
-
-def IsSec (n : ℕ) (χ : W → ℂ) (ϑ : B × W → ℂ) : Prop :=
-  AnalyticOnNhd ℂ ϑ (F.D ×ˢ univ) ∧ ∀ b ∈ F.D, Sec Λ n χ (F.flat n ϑ b)
-
-def Fibre (b : B) (Z : Set W) : Prop := ∃ c : Curve (F.lat Λ b), c.Minimal ∧ Z = F.U b ⁻¹' c.image
-
-structure Thetas where
-  ϑ : B × W → ℂ
-  sec : ∃ χ, F.IsSec Λ 1 χ ϑ
-  ne : ∀ b ∈ F.D, ∃ z, ϑ (b, z) ≠ 0
-  even : ∀ b z, ϑ (b, -z) = ϑ (b, z)
-  n : ℕ
-  pos : 0 < n
-  N : ℕ
-  f : Fin N → B × W → ℂ
-  isSection₂ : ∃ χ, ∀ j, F.IsSec Λ n χ (f j)
-  free : ∀ b ∈ F.D, ∀ z, (fun j => f j (b, z)) ≠ 0
-  inj : ∀ b ∈ F.D, ∀ x y, (∃ r : ℂ, ∀ j, f j (b, F.z b x) = r * f j (b, F.z b y)) → x - y ∈ Λ
-  immersion₂ : ∀ b ∈ F.D, ∀ z v (r : ℂ), (∀ j, fderiv ℂ (fun w => f j (b, w)) z v = r * f j (b, z)) → v = 0
-  d : ℕ
-  pts : Finset W
-  eqs : ∀ b ∈ F.D, ∀ w : Fin N → ℂ, (∀ P : MvPolynomial (Fin N) ℂ, P.IsHomogeneous d →
-    (∀ x ∈ pts, P.eval (fun j => f j (b, F.z b x)) = 0) → P.eval w = 0) ↔ ∃ z, ∃ r : ℂ, ∀ j, w j = r * f j (b, z)
-
-end Fam
-
 def img (T : W →L[ℝ] W) (Λ : AddSubgroup W) : AddSubgroup W := Λ.map T.toLinearMap.toAddMonoidHom
 
 def Symp (T : W →L[ℝ] W) : Prop := ∀ x y, sy (T x) (T y) = sy x y

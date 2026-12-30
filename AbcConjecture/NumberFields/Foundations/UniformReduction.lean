@@ -25,8 +25,6 @@ def CalcOOf (integralCoordDegreeBound : ℕ → ℕ) : Prop :=
     d ≤ k → 0 < n → n ≤ k → s ≤ k → Calc (ι × Fin d) (κ × Fin d) Unit n s (integralCoordDegreeBound k) J₀ Q →
     NumberFieldCalculus d ι κ n s k J₀ ((Q + 1) * integralCoordDegreeBound k)
 
-def EffectiveCertificate : Prop := ∃ (s : ℕ) (mf kf : ℕ → ℕ), Computable mf ∧ Computable kf ∧ ∀ l, HasCertificateAt s l (mf l) (kf l)
-
 theorem exists_certAt : ∃ s : ℕ, ∀ l : ℕ, ∃ m κ : ℕ, HasCertificateAt s l m κ :=
   AbcFoundations.WittJets.WittPolynomials.exists_form_bar_mem_polyClassMulDegLe
 

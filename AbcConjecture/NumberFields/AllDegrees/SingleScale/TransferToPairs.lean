@@ -1,5 +1,4 @@
 import AbcConjecture.NumberFields.AllDegrees.SingleScale.Implications
-import AbcConjecture.NumberFields.AllDegrees.SingleScale.UnitArithmetic
 
 open scoped NNReal BigOperators
 namespace AbcNumberFields.DegreeFree.Layer

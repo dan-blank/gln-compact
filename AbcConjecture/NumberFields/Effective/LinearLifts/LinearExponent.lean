@@ -117,7 +117,4 @@ theorem liftsAt_of_jets (sizes : AllSizes) {A : Arith} (d : Degree A) (h : d.Hei
     have h5 : (0 : ℝ) ≤ t⁻¹ ^ 5 := by positivity
     exact this.trans (by simp only [AbcNumberFields.LiftsT.er, e_t]; linarith)
 
-theorem linearLiftsOf : LinearLiftsOf := fun sizes A d h n J t =>
-  liftsAt_of_jets @sizes d h n J t fun p η Λ => exists_jets_fromLevels (p := p) (A.res p) n η Λ
-
 end AbcNumberFields.E.LiftsS

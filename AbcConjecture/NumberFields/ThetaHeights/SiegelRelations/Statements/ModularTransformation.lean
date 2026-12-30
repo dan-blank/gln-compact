@@ -72,19 +72,6 @@ def SymplecticGenerators : Prop :=
       (∃ B : Matrix (Fin g) (Fin g) ℤ, B.IsSymm ∧ γ.1 = fromBlocks 1 B 0 1) ∨
       ∃ U : Matrix (Fin g) (Fin g) ℤ, IsUnit U.det ∧ γ.1 = fromBlocks U 0 0 (U⁻¹)ᵀ} = ⊤
 
-def ThetaConstantModular : Prop :=
-  ∀ g M : ℕ, 2 ∣ M → 0 < M → ∀ γ ∈ symplecticGroup (Fin g) ℤ,
-    ∃ (σ : Characteristic g M ≃ Characteristic g M) (ζ : Characteristic g M → ℂ),
-      (∀ c, ‖ζ c‖ = 1) ∧ ∀ τ : Matrix (Fin g) (Fin g) ℂ, Siegel τ →
-        ∃ h : ℂ, h ^ 2 = (symplecticDenominator γ τ).det ∧
-          ∀ c, thetaConstant M (symplecticAction γ τ) c = h * ζ c * thetaConstant M τ (σ c)
-
-def WeightSplitting : Prop :=
-  ∀ g M : ℕ, 1 ≤ g → 2 ∣ M → 0 < M → ∀ G : MvPolynomial (Characteristic g M ⊕ Frame g M) ℂ,
-    (∀ τ, Siegel τ → aeval (thetaFrameValue M τ) G = 0) →
-      ∀ m τ, Siegel τ →
-        aeval (thetaFrameValue M τ) (weightedHomogeneousComponent (thetaFrameWeight g M) m G) = 0
-
 def ThetaNoCommonZero : Prop :=
   ∀ g M : ℕ, 2 ∣ M → 0 < M → ∀ τ : Matrix (Fin g) (Fin g) ℂ, Siegel τ →
     ∃ c : Characteristic g M, thetaConstant M τ c ≠ 0

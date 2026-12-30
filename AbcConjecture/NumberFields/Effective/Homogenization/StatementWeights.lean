@@ -52,24 +52,4 @@ def HomogenisedPlaces (n : ℕ) (g : ℕ → φ → ℕ) : ℕ → φ → O (Jet
   fun j f => bar p _ _ (MvPolynomial.map (Int.castRingHom _) (X (pl' s j f))) ^ g j f
 end
 
-def HKc : Prop := ∀ (ι κ φ : Type) [Fintype ι] [Fintype κ] [Fintype φ] (n s k : ℕ) (hn : 0 < n),
-  Fintype.card ι ≤ k → Fintype.card κ ≤ k → Fintype.card φ ≤ k → n ≤ k → s ≤ k →
-  ∀ (Qc : ℕ) (J : ℝ) (z : ι → ℤ) (ρ : κ → MvPolynomial ι ℤ) (u : ℕ → φ → MvPolynomial ι ℤ) (g : ℕ → φ → ℕ)
-    (τ : ι → ℝ) (γ : ℕ → ℝ), 0 < J → BlockC.CalcHyp s k Qc J z ρ u g τ γ →
-  ∀ (p : ℕ) [Fact p.Prime], ∀ i < s,
-  ∀ P ∈ BlockC.newS p n k (wittRelations p n ρ) τ γ (PlacePowers p n u g) i,
-    homogenisingSubst (s := s) (φ := φ) p (JetTheory.Kb p) n k τ P ∈ weightedDegreeLE p _ (JetTheory.Kb p) (omH (s := s) n k τ) (StageDegree n k γ i) ∧
-    HomogenizeAtWeight (s := s) p (JetTheory.Kb p) n k hn τ (StageDegree n k γ i) (homogenisingSubst (s := s) p (JetTheory.Kb p) n k τ P) ∈
-      null p (JetTheory.Kb p) n (kH k) (rNew (s := s) p n k τ ρ u) (tau' (s := s) n k τ u) (gam' k γ) (HomogenisedPlaces (s := s) p n g) (i + 1)
-
-def HKe : Prop := ∀ (ι φ : Type) [Fintype ι] [Fintype φ] (n s k : ℕ) (hn : 0 < n) (J : ℝ) (z : ι → ℤ)
-  (u : ℕ → φ → MvPolynomial ι ℤ) (τ : ι → ℝ) (q p : ℕ) [Fact p.Prime], ¬ (p : ℤ) ∣ q →
-  ∀ (E : ℕ) (P : O (JetTheory.Kb p) (fun _ : ι => n)),
-    homogenisingSubst (s := s) (φ := φ) p (JetTheory.Kb p) n k τ P ∈ weightedDegreeLE p _ (JetTheory.Kb p) (omH (s := s) n k τ) E →
-  ∀ z' : Tw' ι φ s → ℤ, Reps q ((p : ℤ) ^ n) (y' n k q J z u) (e' n k q J τ z u) z' →
-    ev (JetTheory.Kb p) _ (auxiliaryPoint p (JetTheory.Kb p) z') (HomogenizeAtWeight (s := s) p (JetTheory.Kb p) n k hn τ E (homogenisingSubst (s := s) p (JetTheory.Kb p) n k τ P)) = 0 →
-    ev (JetTheory.Kb p) _ (auxiliaryPoint p (JetTheory.Kb p) z) P = 0
-
-def HKs : Prop := HKc → HKe → HKill
-
 end AbcNumberFields.E.Homog

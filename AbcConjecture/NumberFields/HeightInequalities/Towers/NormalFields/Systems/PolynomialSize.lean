@@ -35,11 +35,6 @@ theorem bounded_neg' {b : ℕ} {P : MvPolynomial σ ℤ} (hP : Bounded b P) : Bo
   refine ⟨by rw [MvPolynomial.totalDegree_neg]; exact hP.1, ?_⟩
   simpa [MvPolynomial.support_neg] using hP.2
 
-theorem bounded_sub' {b : ℕ} {P Q : MvPolynomial σ ℤ} (hP : Bounded b P) (hQ : Bounded b Q) :
-    Bounded (b + 1) (P - Q) := by
-  rw [sub_eq_add_neg]
-  exact bounded_add' hP (bounded_neg' hQ)
-
 theorem bounded_mul' {b b' : ℕ} {P Q : MvPolynomial σ ℤ} (hP : Bounded b P) (hQ : Bounded b' Q) :
     Bounded (b + b') (P * Q) :=
   AbcNumberFields.LangStark.HallLangStarkExplicit.Sized.BoundedProdOf.bounded_mul coeffNormMul hP hQ
@@ -63,13 +58,6 @@ theorem sized_C {b : ℕ} {P : MvPolynomial σ ℤ} (hP : Bounded b P) : Sized 0
   rw [coeff_C]
   split_ifs
   · exact hP
-  · exact bounded_zero' b
-
-theorem sized_X (b : ℕ) : Sized 1 b (X : (MvPolynomial σ ℤ)[X]) := by
-  refine ⟨natDegree_X_le, fun k => ?_⟩
-  rw [coeff_X]
-  split_ifs
-  · exact ⟨by simp, by simpa using Nat.one_le_two_pow⟩
   · exact bounded_zero' b
 
 theorem sized_add {d b : ℕ} {F G : (MvPolynomial σ ℤ)[X]} (hF : Sized d b F) (hG : Sized d b G) :

@@ -22,9 +22,6 @@ abbrev _root_.AbcNumberFields.LiftsT.Fam (A : Arith) (n C₀ : ℕ) (s : Sc) := 
 def _root_.AbcNumberFields.LiftsT.IsLift {s : Sc} (𝒮 : AbcNumberFields.LiftsT.Fam A n C₀ s) (ς e : ℝ) (y : A.M.F)
     (x : ∀ p : PrimeWindow₂ C₀ s.J, (NameSampleSpace → ZMod ((p.1 : ℕ) ^ n)) → (𝒮 p).W.M.F) (V : NameSampleSpace → ℤ) : Prop :=
   Most ς fun p => ∀ E, Hat s E V → dist (A.reduceFiltration p.1 y) ((𝒮 p).inc (x p E)) ≤ e
-section Inc
-variable {p : ℕ} [Fact p.Prime] [NeZero p] {Wb : ResData p} {lam η : ℝ} (S : Site Wb n lam η)
-end Inc
 namespace IsLift
 variable {s : Sc} {𝒮 : AbcNumberFields.LiftsT.Fam A n C₀ s} {ς e : ℝ} {y : A.M.F}
   {x : ∀ p : PrimeWindow₂ C₀ s.J, (NameSampleSpace → ZMod ((p.1 : ℕ) ^ n)) → (𝒮 p).W.M.F} {V : NameSampleSpace → ℤ}
@@ -184,80 +181,4 @@ theorem _root_.AbcNumberFields.LiftsT.cop (c : ℕ)
   have := dist_triangle_left ((𝒮 p).inc (pr0 (vo p))) 0 (A.reduceFiltration p.1 w)
   rw [← nrm, ← nrm, ((𝒮 p).inc_mean _).2, (mean_reduction_and_norm_reduction p.1 w).2, nrm.eq_1 w] at this
   linarith
-theorem _root_.AbcNumberFields.LiftsT.word_Q (c : ℕ)
-    [AbcNumberFields.LiftsT.Bd (C : ℝ)] (hbe0 : 36 * c + 183 ≤ AbcNumberFields.LiftsT.LiftLevelAtScale.be) : ∃ C' : ℕ, C' = 36 * c + 183 ∧ (∀ᶠ s : Sc in AbcNumberFields.LiftsT.adm, ∀ (𝒮 : AbcNumberFields.LiftsT.Fam A n C₀ s) {q q' : ℕ} (B : Box q q') (z : A.M.F)
-    (R D : ℝ) (zo : ∀ p, (𝒮 p).W.M.F), 2 ≤ q → 2 ≤ q' → Real.log q + Real.log q' ≤ (AbcNumberFields.LiftsT.tt s) ^ 2 → IsRat d z R D →
-    R ≤ s.lam ^ c → D ≤ s.J → (∀ p, Fix (pair B.X B.Y) (zo p)) →
-    ∃ w, IsRat d w (3 * R + 3 * s.lam * (AbcNumberFields.LiftsT.tt s) ^ 2) (3 * D + s.lam ^ C') ∧ dist w (prZ B.X w) ≤ s.ti c ∧
-      nrm w ≤ 3 * nrm z + 2 * s.lam * √(Real.log q + Real.log q') + 20 ∧ Most (s.ti c) fun p =>
-        let e := 3 * dist (A.reduceFiltration p.1 z) ((𝒮 p).inc (zo p)) + 20
-        let u := cQ (thetaNNReal (AbcNumberFields.LiftsT.eta s) s.lam) B (zo p)
-        dist (B.g 6 • A.reduceFiltration p.1 w) ((𝒮 p).inc (prZ B.X6 u)) ≤ e ∧ nrm (pr0 u) ≤ e ∧ nrm (pr0 (prZ B.X6 u)) ≤ e) := by
-  obtain ⟨C₁, eqn1, pre⟩ := AbcNumberFields.LiftsT.op_six_neg hA h₀ (c + 3) (AbcNumberFields.LiftsT.lv (by intro _ _; omega))
-  obtain ⟨C₂, eqn2, proj⟩ := AbcNumberFields.LiftsT.op_proj (n := n) hA h₀ (c + 3) (AbcNumberFields.LiftsT.lv (by intro _ _; omega))
-  set m := C₁ + C₂
-  refine ⟨m + 1, by omega, ?_⟩
-  filter_upwards [pre,
-    proj,
-    AbcNumberFields.LiftsT.cop (n := n) hA h₀ (c + 3) (AbcNumberFields.LiftsT.lv (by intro _ _; omega)),
-    AbcNumberFields.LiftsT.ev_seven_le h₀,
-    AbcNumberFields.LiftsT.ev_lam_ge 18 (AbcNumberFields.LiftsT.T_num (by norm_num)),
-    AbcNumberFields.LiftsT.ev_lam 1 2 (AbcNumberFields.LiftsT.T_num (by norm_num)) (AbcNumberFields.LiftsT.lv (by intro _ _; omega)),
-    AbcNumberFields.LiftsT.ev_t 1 (AbcNumberFields.LiftsT.T_num (by norm_num)),
-    AbcNumberFields.LiftsT.ev_J 3 m (AbcNumberFields.LiftsT.T_num (by norm_num)) (AbcNumberFields.LiftsT.lv (by intro _ _; omega)),
-    AbcNumberFields.LiftsT.ev_J_ge 2 (AbcNumberFields.LiftsT.T_num (by norm_num)),
-    AbcNumberFields.LiftsT.eventually_mul_pow_mul_ti_le_atScale 5 0 c (AbcNumberFields.LiftsT.T_num (by norm_num)),
-    AbcNumberFields.LiftsT.eventually_er_ti_pos_antitone_atScale]
-    with s pre proj cop seven hl tl ht hm hJ small ⟨_, _, pos, anti⟩ 𝒮 q q' B z R D zo hq hq' ent hz hR hD fix
-  clear hbe0 eqn1 eqn2
-  have h1 : 1 ≤ s.lam := by linarith
-  have pw : ∀ {a b : ℕ}, a ≤ b → s.lam ^ a ≤ s.lam ^ b := pow_le_pow_right₀ h1
-  have τ1 : s.ti (c + 3) ≤ 1 := by simpa [Sc.ti] using anti (Nat.zero_le (c + 3))
-  have τc : 5 * s.ti (c + 3) ≤ s.ti c := by
-    rw [pow_zero, mul_one] at small
-    linarith [anti (show c + 0 + 1 ≤ c + 3 by omega)]
-  have step : ∀ a, 18 * s.lam ^ a ≤ s.lam ^ (a + 1) := fun a => by
-    rw [pow_succ, mul_comm]
-    gcongr
-  have pm : s.lam ^ C₁ ≤ s.lam ^ m ∧ s.lam ^ C₂ ≤ s.lam ^ m ∧ 0 ≤ s.lam ^ m :=
-    ⟨pw (by omega), pw (by omega), by positivity⟩
-  have low : 18 ≤ s.lam * (AbcNumberFields.LiftsT.tt s) ^ 2 := hl.trans (le_mul_of_one_le_right (by linarith) (one_le_pow₀ ht))
-  have range : 3 * R + 3 * s.lam * (AbcNumberFields.LiftsT.tt s) ^ 2 ≤ s.lam ^ (c + 3) := by
-    nlinarith [step c, step (c + 2), pw (show c + 1 ≤ c + 2 by omega), pw (show 2 ≤ c + 2 by omega),
-      mul_le_mul_of_nonneg_left tl (show 0 ≤ s.lam by linarith), pow_nonneg (show 0 ≤ s.lam by linarith) c]
-  have height : 3 * D + 3 * s.lam ^ m ≤ 2 * s.J ^ 2 := by nlinarith
-  rw [← Lift.entropy_coordinateRestriction B hq hq'] at ent ⊢
-  obtain ⟨v, ratv, nrmv, nearv⟩ := pre (fun i => B.g (n3 i) • z) R D B.I (thetaNNReal (AbcNumberFields.LiftsT.eta s) s.lam) (fun _ => hz.g hA _)
-    (hR.trans (pw (by omega))) hD ent (AbcNumberFields.LiftsT.thetaNNReal_le_two_mul_lam (by linarith))
-  obtain ⟨u, ratu, nearu, nearuP⟩ := proj 𝒮 (CoordinateRestriction₂ B.I) v _ _ (fun p => hZ p.1 (fun i => (n3 i : ℤ))
-    (fun i => B.g (n3 i) • zo p) 6 ⊞₂ thetaNNReal (AbcNumberFields.LiftsT.eta s) s.lam • negCoordinateFiltration (𝒮 p).W B.I) (uniform_coordinateRestriction _).1 ratv (by linarith)
-    (by linarith)
-  have loc6 : Loc B.X6 := Loc.variableMap₅ ⟨_, dependsOn_coord q B.lX⟩ _
-  obtain ⟨w, ratw, nearw, nearwP⟩ := proj 𝒮 B.X6 u _ _ (fun p => cQ (thetaNNReal (AbcNumberFields.LiftsT.eta s) s.lam) B (zo p)) loc6 ratu
-    (by linarith) (by linarith)
-  have copu := cop 𝒮 u _ _ (fun p => cQ (thetaNNReal (AbcNumberFields.LiftsT.eta s) s.lam) B (zo p)) ratu (by linarith) (by linarith)
-  have copw := cop 𝒮 w _ _ (fun p => prZ B.X6 (cQ (thetaNNReal (AbcNumberFields.LiftsT.eta s) s.lam) B (zo p))) ratw (by linarith) (by linarith)
-  refine ⟨(B.g 6)⁻¹ • w, (ratw.g hA _).mono (by linarith) (by linarith [step m]), ?_, ?_,
-    ((((nearv.and nearuP).and nearwP).and copu).and copw).mono (by linarith) ?_⟩
-  ·
-    have cc := (cone_fix (X := A.M.F) B.X6).1.cconv (cone_fix B.X6).2
-    rw [← _root_.dist_smul (B.g 6), renaming_smul_proj, smul_inv_smul]
-    exact ((Hadamard.dist_proj_le cc w (Hadamard.proj_mem cc u)).trans nearw).trans (by linarith [pos (c + 3)])
-  · have gn : ∀ (g : Ren) (y : A.M.F), nrm (g • y) = nrm y := fun g y => by
-      rw [nrm, nrm, ← _root_.dist_smul g y, g_zero]
-    have h₁ := Lift.norm_fixedProj_le B.X6 u
-    have h₂ := Lift.norm_fixedProj_le (CoordinateRestriction₂ B.I) v
-    simp only [gn, Fin.sum_univ_three] at nrmv ⊢
-    unfold nrm at h₁ h₂ nrmv ⊢
-    linarith [dist_triangle w (prZ B.X6 u) 0, dist_triangle u (prZ (CoordinateRestriction₂ B.I) v) 0]
-  · rintro p ⟨⟨⟨⟨h₁, h₂⟩, h₃⟩, h₄⟩, h₅⟩
-    have h₁ := h₁ fun i => (𝒮 p).inc (B.g (n3 i) • zo p)
-    rw [← Lift.shadow_eq_fixedProj B hq hq' (seven p) _ (fix p), Site.inc_box, Site.inc_smul, Site.inclusion_negCoordinateFiltration,
-      Site.inclusion_integerNodeFiber _ (threeNodes_injective_algebraicClosure (seven p))] at h₂
-    have lab : ∀ g : Ren, dist (A.reduceFiltration p.1 (g • z)) ((𝒮 p).inc (g • zo p)) = dist (A.reduceFiltration p.1 z) ((𝒮 p).inc (zo p)) :=
-      fun g => by rw [reduction_smul, Site.inc_act, _root_.dist_smul]
-    simp only [lab, Fin.sum_univ_three] at h₁
-    have h₂ := h₂.trans (add_le_add_left h₁ _)
-    rw [reduction_smul, smul_inv_smul]
-    exact ⟨by linarith, by linarith [pos (c + 3)], by linarith⟩
 end AbcFoundations.JetTheory

@@ -58,27 +58,4 @@ theorem Plane_polar_ann {a b : ℝ} (ha : 0 < a) (F : ℂ → ℂ)
   refine setIntegral_congr_fun measurableSet_Icc fun t _ => ?_
   rw [intervalIntegral.integral_of_le (by linarith [Real.pi_pos]), ← integral_Ioc_eq_integral_Ioo]
 
-theorem dzBar_radial {χ : ℝ → ℝ} (hχ : ContDiff ℝ 1 χ) {u : ℂ} (hu : u ≠ c) :
-    dzBar (fun v => ((χ ‖v - c‖ : ℝ) : ℂ)) u = ((deriv χ ‖u - c‖ : ℝ) : ℂ) * (u - c) / (2 * ‖u - c‖) := by
-  have hw : u - c ≠ 0 := sub_ne_zero.2 hu
-  have hN2 := ((hasFDerivAt_id u).sub_const c).norm_sq
-  have hn2 : ‖id u - c‖ ^ 2 ≠ 0 := pow_ne_zero 2 (norm_ne_zero_iff.2 hw)
-  have hN := hN2.sqrt hn2
-  simp only [id, Real.sqrt_sq (norm_nonneg _)] at hN
-  have hχd : HasDerivAt χ (deriv χ ‖u - c‖) ‖u - c‖ := ((hχ.differentiable one_ne_zero) _).hasDerivAt
-  have hC := (ofRealCLM.hasFDerivAt (x := χ ‖u - c‖)).comp u (hχd.comp_hasFDerivAt u hN)
-  refine (dz_dzBar_eq_of_fderiv (p := ((deriv χ ‖u - c‖ : ℝ) : ℂ) * conj (u - c) / (2 * ‖u - c‖))
-    (q := ((deriv χ ‖u - c‖ : ℝ) : ℂ) * (u - c) / (2 * ‖u - c‖)) fun e => ?_).2
-  rw [show (fun v => ((χ ‖v - c‖ : ℝ) : ℂ)) = ofRealCLM ∘ (χ ∘ fun v => ‖v - c‖) from rfl, hC.fderiv]
-  simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.smul_apply, innerSL_apply_apply, ofRealCLM_apply,
-    smul_eq_mul, nsmul_eq_mul, Complex.inner, ContinuousLinearMap.id_apply]
-  have hX : ((deriv χ ‖u - c‖ : ℝ) : ℂ) * conj (u - c) / (2 * ‖u - c‖) * e +
-      ((deriv χ ‖u - c‖ : ℝ) : ℂ) * (u - c) / (2 * ‖u - c‖) * conj e =
-      ((deriv χ ‖u - c‖ : ℝ) : ℂ) / (2 * ‖u - c‖) * (e * conj (u - c) + conj (e * conj (u - c))) := by
-    simp only [map_mul, conj_conj]; ring
-  rw [hX, Complex.add_conj]
-  have hn : (‖u - c‖ : ℂ) ≠ 0 := by exact_mod_cast norm_ne_zero_iff.2 hw
-  push_cast
-  field_simp
-
 end AbcNumberFields.Torelli

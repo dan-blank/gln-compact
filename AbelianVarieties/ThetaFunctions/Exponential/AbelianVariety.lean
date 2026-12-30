@@ -24,9 +24,6 @@ abbrev Fld := IntermediateField ℚ Qb
 
 noncomputable abbrev Gal (k : Fld) := Fix (k : Set Qb)
 
-def IsFrob {p : ℕ} [Fact p.Prime] (e : Qb →+* PadicAlgCl p) (q : ℕ) (g : RingAut Qb) : Prop :=
-  ∀ z, ‖e z‖ ≤ 1 → ‖e (g z - z ^ q)‖ < 1
-
 end Galois
 
 structure AbVar (F : Type) [Field F] where
@@ -110,15 +107,6 @@ structure Emb (w : FinitePrime₃ K) where
   above : ∀ z : 𝓞 K, z ∈ w.asIdeal ↔ ‖e ((z : K) : Qb)‖ < 1
 
 attribute [instance] Emb.prime
-
-def PlaceDividesInt (w : FinitePrime₃ K) (n : ℤ) : Prop := (n : 𝓞 K) ∈ w.asIdeal
-
-def Inert (w : FinitePrime₃ K) (g : Gal K) : Prop := ∃ E : Emb w, IsFrob E.e 1 g.1
-
-def FixTor (A : AbVar K) (w : FinitePrime₃ K) (g : Gal K) : Prop :=
-  ∀ (n : ℕ) (P : Geo A), ¬ PlaceDividesInt w n → n • P = 0 → g • P = P
-
-def GoodAt (A : AbVar K) (w : FinitePrime₃ K) : Prop := ∀ g, Inert w g → FixTor A w g
 
 open Classical in
 noncomputable def ev {R : Type} [CommRing R] {Y : Scheme} (P : Spec (.of R) ⟶ Y) (U : Y.Opens)

@@ -18,7 +18,4 @@ namespace AbcNumberFields.BlockC.Gridded
   grid d n M := min (Elimination.gridBound d n M) (gridSizeBound d n M)
   grid_le _ _ _ := min_le_right _ _
 
-def LargeOf : Prop := ∀ (ι κ φ : Type) [Fintype ι] [Fintype κ] [Fintype φ] (n s a k : ℕ), Fintype.card ι ≤ a →
-  Fintype.card κ ≤ a → Fintype.card φ ≤ a → 0 < n → n ≤ a → s ≤ a → a ≤ k → @Large (smallSize a) ι κ φ _ _ _ n s k
-
 end AbcNumberFields.BlockC.Gridded

@@ -153,35 +153,4 @@ theorem Tiled.exists_isSumLift {c : ℝ} (hA : d.HeightLaws c) {b : ℕ} {ζ} (h
     rw [(hζ P h₁ h₂).2, tile, weights_tile]
     linarith [terms (by positivity) one]
 
-open AbcFoundations.WittJets AbcFoundations.WittJets.ExactSetup in
-theorem exists_tiled_beside {b : ℕ} {θ : ℝ} (h0 : 1 / 2 ≤ θ) (h1 : θ < 1) (hb : 3 ≤ b) (ht : 3 ≤ t)
-    (small : 3 * eta t < 1 - θ) (range : t ^ b ≤ J) (hJ : 2 ≤ J)
-    (jets : AbcNumberFields.LiftsT.LiftsAt d (fun p _ _ _ 𝒥 => HasExact (p := p) 𝒥) n 10 2 b C J t) :
-    ∃ ζ ζ' : ∀ P : Nat.Primes, Comb (p := P) (A.res P) n, Tiled d b C J t (windows θ (eta t) (t ^ b)) ζ ∧
-      ∀ P : Nat.Primes, J ^ 10 ≤ (P : ℕ) → (P : ℕ) ≤ 2 * J ^ 10 →
-        Beside (eta t) (windows θ (eta t) (t ^ b)) (lamOf b t) (ζ' P) (ζ P) := by
-  classical
-  obtain ⟨hη, hη'⟩ := eta_mem ht
-  have hL : 0 < t ^ b := by positivity
-  have mem := windows_mem h0 h1 hη hη' hL
-  have pos : ∀ l ∈ windows θ (eta t) (t ^ b), 0 < l := fun l hl => (half_pos hL).trans_le (mem l hl).1
-  obtain ⟨𝒥, hKN, lifts⟩ := jets (windows θ (eta t) (t ^ b)) (fun l hl => ⟨(mem l hl).1,
-    le_trans (le_mul_of_one_le_right (pos l hl).le (by linarith)) (mem l hl).2⟩) (windows_disjoint h0 hη hη' hL)
-  have low : 27 ≤ t ^ b :=
-    le_trans (by norm_num) ((pow_le_pow_left₀ (by norm_num) ht 3).trans (pow_le_pow_right₀ (by linarith) hb))
-  have high : 2 * t ^ b ≤ J ^ 10 := by
-    nlinarith [pow_le_pow_right₀ (by linarith : 1 ≤ J) (by norm_num : 2 ≤ 10)]
-  choose ζ' beside using fun (P : Nat.Primes) (h : J ^ 10 ≤ (P : ℕ) ∧ (P : ℕ) ≤ 2 * J ^ 10) =>
-    exists_beside (hKN P h.1 h.2).2 hη.le (windows_nonempty h0 h1 hη hη' hL small)
-      (windows_subset h0 h1 hη hη' low (high.trans h.1)) (windows_card_wd h0 h1 hη hη') (lam := (lamOf b t))
-      fun l hl => (mem l hl).2.trans le_lamOf
-  refine ⟨fun P => if h : J ^ 10 ≤ (P : ℕ) ∧ (P : ℕ) ≤ 2 * J ^ 10 then tile (𝒥 P h.1 h.2) else fun _ _ => 0,
-    fun P => if h : J ^ 10 ≤ (P : ℕ) ∧ (P : ℕ) ≤ 2 * J ^ 10 then ζ' P h else fun _ _ => 0,
-    ⟨ht, fun l hl => ⟨pos l hl, (mem l hl).2⟩, (windows_card h0 h1 hη hη').trans_eq ?_, 𝒥,
-      fun P h h' => ⟨(hKN P h h').1, ?_⟩, lifts⟩, fun P h h' => ?_⟩
-  · rw [eta, inv_pow, div_inv_eq_mul]
-  · funext σ _
-    exact dite_eq_left ⟨h, h'⟩
-  · refine (beside P ⟨h, h'⟩).congr ?_ ?_ <;> funext σ _ <;> exact dite_eq_left ⟨h, h'⟩
-
 end AbcNumberFields.E.FreeScale

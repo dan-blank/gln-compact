@@ -1,4 +1,4 @@
-import AbcConjecture.NumberFields.Torelli.Theta.UniversalFamily
+import AbcConjecture.NumberFields.Torelli.Theta.LatticesAndFibres
 
 noncomputable section
 namespace AbcNumberFields.Torelli
@@ -23,17 +23,6 @@ def thetaWithCharacteristic (Ω : ComplexSquareMatrix₈ g) (a b z : Fin g → �
 
 def thetaUnitaryGauge (Ω : ComplexSquareMatrix₈ g) (x : Euc g) : ℂ := exp (π * I * ((fun j => ((x j).im : ℂ)) ⬝ᵥ per Ω x)) * thetaWithCharacteristic Ω 0 0 (per Ω x)
 
-def th2 (Ω : ComplexSquareMatrix₈ g) (z : Fin g → ℂ) (c : (Fin g → Fin 2) × (Fin g → Fin 2)) : ℂ :=
-  thetaWithCharacteristic Ω (fun j => ((c.1 j : ℕ) : ℂ) / 2) (fun j => ((c.2 j : ℕ) : ℂ) / 2) z
-
-def SiegelFacts : Prop := ∀ g : ℕ, ∃ k m : ℕ, 0 < k ∧ 0 < m ∧ ∀ Ω : ComplexSquareMatrix₈ g, Upper Ω → (∀ z, th2 Ω z ≠ 0) ∧
-  (∀ z z' (r : ℂ), r ≠ 0 → th2 Ω z' = r • th2 Ω z → ∃ l ∈ gauss g, z' = z + (2 : ℂ) • per Ω l) ∧
-  (∀ z v (r : ℂ), (∀ c, fderiv ℂ (th2 Ω · c) z v = r * th2 Ω z c) → v = 0) ∧
-  (∀ P : MvPolynomial _ ℂ, P.IsHomogeneous k → (∀ l ∈ gauss g, P.eval (th2 Ω ((m : ℂ)⁻¹ • per Ω l)) = 0) →
-    ∀ z, P.eval (th2 Ω z) = 0) ∧
-  ∀ y, y ≠ 0 → (∀ P : MvPolynomial _ ℂ, P.IsHomogeneous k → (∀ z, P.eval (th2 Ω z) = 0) → P.eval y = 0) →
-    ∃ z, ∃ r : ℂ, y = r • th2 Ω z
-
 section
 variable {W : Type} [NormedAddCommGroup W] [InnerProductSpace ℂ W] [FiniteDimensional ℂ W]
   {B : Type} [NormedAddCommGroup B] [NormedSpace ℂ B]
@@ -46,10 +35,6 @@ structure Periods (F : Fam W B) (T : Euc g ≃L[ℝ] W) (Ω : B → ComplexSquar
   an : ∀ i j, AnalyticOnNhd ℂ (Ω · i j) F.D
   anN : AnalyticOnNhd ℂ N F.D
   eq : ∀ b ∈ F.D, ∀ x, N b (F.z b (T x)) = per (Ω b) x
-
-def Fam.Thetas.Classical {F : Fam W B} {Λ : AddSubgroup W} (Θ : F.Thetas Λ) (T : Euc g ≃L[ℝ] W) (Ω : B → ComplexSquareMatrix₈ g)
-    (m : ℕ) : Prop := (∀ b ∈ F.D, ∀ x, F.flat 1 Θ.ϑ b (T x) = thetaUnitaryGauge (Ω b) x) ∧
-  ∀ j, ∀ x ∈ Θ.pts, ∃ (ζ : ℂ) (y : Euc g), m • y ∈ gauss g ∧ ∀ b ∈ F.D, F.flat Θ.n (Θ.f j) b x = ζ * thetaUnitaryGauge (Ω b) y
 
 end
 
@@ -76,31 +61,5 @@ def SeriesLaws : Prop := ∀ g, ∃ χ : Euc g → ℂ, (∀ l ∈ gauss g, χ (
     exp (4 * (π * I * ((fun j => ((x j).im : ℂ)) ⬝ᵥ per Ω x))) *
         thetaWithCharacteristic Ω (fun j => (δ j).im) (fun j => (δ j).re) ((2 : ℂ) • per Ω x) =
       exp (π * I * (∑ j, (δ j).im * (δ j).re + 2 * sy x δ : ℝ)) * thetaUnitaryGauge Ω (2 • x + δ)
-
-def SeriesBound : Prop := ∀ g (Ω : ComplexSquareMatrix₈ g) (c : ℝ), Upper Ω → 0 < c → c ≤ 1 →
-  (∀ u : Fin g → ℝ, c * (u ⬝ᵥ u) ≤ u ⬝ᵥ Ω.map im *ᵥ u) → ∀ x, ‖thetaUnitaryGauge Ω x‖ ≤ (4 / c) ^ g
-
-def ThetasOf : Prop := ∀ g, ∃ m, 0 < m ∧ ∀ (W : Type) [NormedAddCommGroup W] [InnerProductSpace ℂ W] [FiniteDimensional ℂ W]
-  (B : Type) [NormedAddCommGroup B] [NormedSpace ℂ B] (F : Fam W B) (Λ : AddSubgroup W) (T : Euc g ≃L[ℝ] W) Ω N,
-    Std Λ T → Periods F T Ω N → ∃ Θ : F.Thetas Λ, Θ.Classical T Ω m
-
-def SiegelFam : Prop := ∀ (g : ℕ) (B : Type) [NormedAddCommGroup B] [NormedSpace ℂ B] (D : Set B) (Ω : B → ComplexSquareMatrix₈ g),
-  IsOpen D → IsPreconnected D → (∀ b ∈ D, Upper (Ω b)) → (∀ i j, AnalyticOnNhd ℂ (Ω · i j) D) →
-    ∃ F : Fam (Euc g) B, F.D = D ∧ (∀ b x j, F.z b x j = per (Ω b) x j) ∧
-      ∃ N, Periods F (ContinuousLinearEquiv.refl ℝ _) Ω N
-
-structure Theta.Classic : Prop where
-  latticeLaws : LatticeLaws
-  fibreLaws : LatticeLaws → FibreLaws
-  gaussLaws : GaussLaws
-  frobenius : Frobenius
-  stdExists : LatticeLaws → GaussLaws → Frobenius → StdExists
-  periodsExist : PeriodsExist
-  seriesAnalytic : ThetaSeriesAnalytic
-  seriesLaws : GaussLaws → SeriesLaws
-  seriesBound : SeriesBound
-  thetasOf : SiegelFacts → GaussLaws → ThetaSeriesAnalytic → SeriesLaws → ThetasOf
-  siegelFam : SiegelFam
-  universal : SiegelFam → Universal
 
 end AbcNumberFields.Torelli

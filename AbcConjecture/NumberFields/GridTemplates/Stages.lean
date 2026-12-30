@@ -29,16 +29,6 @@ def C9Y : Prop := C1f → ∀ (ι κ φ : Type) [Fintype ι] [Fintype κ] [Finty
         (ev (JetTheory.Kb p) (fun _ : κ => n) (fun c => aeval (uni p (fun _ : ι => n) (JetTheory.Kb p)) (ρ c))
           (monomial B 1)) * A)
 
-def UniformizerPowMem : Prop := C1f → ∀ (ι κ φ : Type) [Fintype ι] [Fintype κ] [Fintype φ] (n s k : ℕ),
-  Fintype.card ι ≤ k → Fintype.card κ ≤ k → Fintype.card φ ≤ k → 0 < n → n ≤ k → s ≤ k →
-  ∀ (z : ι → ℤ) (ρ : κ → MvPolynomial ι ℤ) (u : ℕ → φ → MvPolynomial ι ℤ) (p : ℕ) [Fact p.Prime] (N : ℝ)
-    (y' : TemplatePoint ι s (bT ι n s k) → TemplateTower ι κ φ s → ℤ), (∀ j, j < s → ∀ f, (u j f).totalDegree ≤ k) →
-    Cong p n y' (yv (s := s) (k := k) n z ρ u) →
-    ∀ (i : Fin s) (f : φ) (gg : ℝ) (E : ℕ) (A : O (JetTheory.Kb p) (templateDepth ι κ φ n s)) (DA : ℝ),
-      0 ≤ gg → (gg + 3 * thC k s) * N < E → A ∈ weightedDegreeLE p _ _ 1 DA → k * (E : ℝ) + DA < N →
-      MemWordSpace p N y' (Gam κ n i ⊓ .atom (.t (.inl ()) {.inr (.inr (.inl (i, f)))} (gg + thC k s)))
-        (emb (κ := κ) (φ := φ) (s := s) p n (bar p _ _ (MvPolynomial.map (Int.castRingHom _) (u i f))) ^ E * A)
-
 def TaylorExpansionAtCopy : Prop := C1f → ∀ (ι κ φ : Type) [Fintype ι] [Fintype κ] [Fintype φ] (n s k : ℕ),
   Fintype.card ι ≤ k → Fintype.card κ ≤ k → Fintype.card φ ≤ k → 0 < n → n ≤ k → s ≤ k →
   ∀ (z : ι → ℤ) (ρ : κ → MvPolynomial ι ℤ) (u : ℕ → φ → MvPolynomial ι ℤ) (p : ℕ) [Fact p.Prime] (N : ℝ)
@@ -99,29 +89,6 @@ def C9 : Prop := ∀ (ι κ φ : Type) [Fintype ι] [Fintype κ] [Fintype φ] (n
         ∃ h : (∏ a, emb (κ := κ) (φ := φ) (s := s) p n (P a)) * R ∈ PolynomialsDegreeLT p (templateDepth ι κ φ n s) (JetTheory.Kb p) N,
           (⟨_, h⟩ : PolynomialsDegreeLT p (templateDepth ι κ φ n s) (JetTheory.Kb p) N) ∈ WordSpace₂ p (templateDepth ι κ φ n s) N y' (Kw κ n x i)
 
-def GridRulesAtCongruentValuation : Prop := C1 → C1f → C2 → ∀ (ι κ φ : Type) [Fintype ι] [Fintype κ] [Fintype φ] (n s k : ℕ),
-  Fintype.card ι ≤ k → Fintype.card κ ≤ k → Fintype.card φ ≤ k → 0 < n → n ≤ k → Large ι κ φ n s k →
-  ∀ (z : ι → ℤ) (ρ : κ → MvPolynomial ι ℤ) (u : ℕ → φ → MvPolynomial ι ℤ) (x : Idx ι φ s k) (p : ℕ) [Fact p.Prime] (N : ℝ)
-    (y' : TemplatePoint ι s (bT ι n s k) → TemplateTower ι κ φ s → ℤ) (dp : TemplatePoint ι s (bT ι n s k) → TemplateTower ι κ φ s → ℝ)
-    (dq : Fin s → φ → ℝ),
-    (∀ c, (ρ c).totalDegree ≤ k ∧ (p : ℤ) ^ n ∣ eval z (ρ c)) → (∀ j, j < s → ∀ f, (u j f).totalDegree ≤ k) →
-    Size.sz k < p → (Size.sz k : ℝ) ≤ N → N ^ 3 ≤ p → Cong p n y' (yv (s := s) (k := k) n z ρ u) →
-    (∀ (i : Fin s) (f : φ), dp (.inr (.inl i)) (.inr (.inr (.inl (i, f)))) = dq i f) → Gap x dq →
-    (gridTemplate ι κ φ n s k x).RulesAt p N y' dp →
-    ∀ i : Fin s, dr p (templateDepth ι κ φ n s) N y' (TruePointWord κ n i) (Kw κ n x i) ≤ rB k s i / Size.sz k
-
-def GridLastStageVanishes : Prop := C1 → C1e → C1f → C2 → C9 → GridRulesAtCongruentValuation → ∀ (ι κ φ : Type) [Fintype ι] [Fintype κ] [Fintype φ] (n s k : ℕ),
-  Fintype.card ι ≤ k → Fintype.card κ ≤ k → Fintype.card φ ≤ k → 0 < n → n ≤ k → Large ι κ φ n s k →
-  ∀ (z : ι → ℤ) (ρ : κ → MvPolynomial ι ℤ) (u : ℕ → φ → MvPolynomial ι ℤ) (g : ℕ → φ → ℕ)
-    (τ : ι → ℝ) (γ : ℕ → ℝ) (x : Idx ι φ s k) (p : ℕ) [Fact p.Prime] (N : ℝ)
-    (y' : TemplatePoint ι s (bT ι n s k) → TemplateTower ι κ φ s → ℤ) (dp : TemplatePoint ι s (bT ι n s k) → TemplateTower ι κ φ s → ℝ)
-    (dq : Fin s → φ → ℝ),
-    (∀ c, (ρ c).totalDegree ≤ k ∧ (p : ℤ) ^ n ∣ eval z (ρ c)) → (∀ j, j < s → ∀ f, (u j f).totalDegree ≤ k) →
-    Size.sz k < p → (Size.sz k : ℝ) ≤ N → N ^ 3 ≤ p → Cong p n y' (yv (s := s) (k := k) n z ρ u) →
-    (∀ (i : Fin s) (f : φ), dp (.inr (.inl i)) (.inr (.inr (.inl (i, f)))) = dq i f) → Gap x dq →
-    (gridTemplate ι κ φ n s k x).RulesAt p N y' dp →
-    IndexFitsDatum x g τ γ → CalculusConclusionAtPrime n s k p z ρ u g τ γ
-
 def C9c : Prop := ∀ (ι κ φ : Type) [Fintype ι] [Fintype κ] [Fintype φ] (n s k : ℕ),
   Fintype.card ι ≤ k → Fintype.card κ ≤ k → Fintype.card φ ≤ k → 0 < n → n ≤ k → s ≤ k →
   ∀ (g : ℕ → φ → ℕ) (τ : ι → ℝ) (γ : ℕ → ℝ) (x : Idx ι φ s k) (p : ℕ) [Fact p.Prime] (N : ℝ),
@@ -131,21 +98,7 @@ def C9c : Prop := ∀ (ι κ φ : Type) [Fintype ι] [Fintype κ] [Fintype φ] (
       (∏ a, emb (κ := κ) (φ := φ) (s := s) p n (P a)) * R ∈
         weightedDegreeLT p (templateDepth ι κ φ n s) (JetTheory.Kb p) (fun l => (omT κ x i l : ℝ)) (cutLetterExponent k s (i + 1) (stageExponent₂ x i) * N)
 
-def GridStageProductMemOfParts : Prop := C1f → C9c → C9d → C9Y → UniformizerPowMem → TaylorExpansionAtCopy → C9
-
 def TemplateWeightLeOne : Prop := ∀ (ι κ φ : Type) [Fintype ι] [Fintype κ] [Fintype φ] (n s k : ℕ) (x : Idx ι φ s k), 1 ≤ k →
   ∀ l, (gridTemplate ι κ φ n s k x).τ l ≤ 1
-
-def FractionValuesAdmissibleOfFit : Prop := C8s → ∀ (ι κ φ : Type) [Fintype ι] [Fintype κ] [Fintype φ] (n s k : ℕ),
-  Fintype.card ι ≤ k → Fintype.card κ ≤ k → Fintype.card φ ≤ k → 0 < n → n ≤ k → Large ι κ φ n s k →
-  ∀ (Q : ℕ) (J : ℝ) (pl : ℕ → φ → ι) (w : ℕ → φ → ℤ) (g : ℕ → φ → ℕ) (τ : ι → ℝ) (γ : ℕ → ℝ) (M : ℤ) (q : ℕ)
-    (y : ι → ℤ) (e : ι → ℕ) (ρ : κ → MvPolynomial ι ℤ) (x : Idx ι φ s k),
-    (((Q + 1) * Size.sz k : ℕ) : ℝ) ≤ J → (∀ l, 0 ≤ τ l ∧ τ l ≤ 1 / 4) →
-    (∀ j < s, (∀ f, g j f ≤ k ∧ 0 < w j f ∧ w j f ∣ M ∧ lp (w j f) ≤ J / 4) ∧
-      Pairwise (fun f f' => IsCoprime (w j f) (w j f'))) →
-    ¬ (q : ℤ) ∣ M →
-    (∀ l, e l * Real.log q ≤ τ l * J ∧ (((Q + 1) * Size.sz k : ℕ) : ℝ) * (lp (y l) - e l * Real.log q) ≤ J) →
-    (∀ i, Slow k ((Q + 1) * Size.sz k) J (ρ i)) → (∀ j < s, ∀ f, y (pl j f) = w j f) → IndexFitsDatum x g τ γ →
-    ValQ (gridTemplate ι κ φ n s k x) Q J q (fractionPointNumerators (s := s) (k := k) n y w ρ pl) (evQ (s := s) (k := k) n e pl)
 
 end AbcNumberFields.BlockC.Gridded

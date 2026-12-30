@@ -26,13 +26,4 @@ def OneOrderTransport : Prop := NearLimit →
       (w : Matrix σ A (Witt p)) (α γ : σ) (j : Fin n) (F : Finset (JetTheory.Kb p)), α ≠ γ →
       Unif (fun ω α => Z α ω) → IsFrame w → ∃ c, IsPlaneCurve ξ κ Z w α γ (orderWeight α γ j) F c
 
-def PlaneCurveBox : Prop := ∀ (p : ℕ) [Fact p.Prime] [NeZero p] (W : JetTheory.ResData p) (n : ℕ) (ξ : CombOver W n) (κ : ℝ) (ζ : Comb W n),
-  IsFrameRule ζ ξ κ → ∀ {A σ : Type} [Fintype A] [DecidableEq A] [Fintype σ] [DecidableEq σ]
-    (Z : A → NameSampleSpace → ZMod (p ^ n)) (w : Matrix σ A (Witt p)) (α γ : σ), α ≠ γ → Unif (fun ω α => Z α ω) → IsFrame w →
-    (∀ (j : Fin n) (F : Finset (JetTheory.Kb p)), ∃ c, IsPlaneCurve ξ κ Z w α γ (orderWeight α γ j) F c) →
-    ∀ (e : σ × Fin n → ℝ≥0) (F : Finset (JetTheory.Kb p)), (∀ l j, l ≠ α → l ≠ γ → e (l, j) = 0) →
-      Interlace (fun j => e (α, j)) (fun j => e (γ, j)) → ∃ c, IsPlaneCurve ξ κ Z w α γ e F c
-
-def PlaneCurveOfOneOrder : Prop := OneOrderStd → OneOrderTransport → PlaneCurveBox → PlaneCurveOf
-
 end AbcNumberFields.DegreeFree.Continued.Curve

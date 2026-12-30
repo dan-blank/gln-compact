@@ -105,12 +105,9 @@ def SlopeGain : Prop := ∀ (k F ι : Type) [Field k] [NumberField k] [Field F] 
       ∀ b, V b l / x l = logSlope (charCoeff k d x₀) (v b) f) →
   LatticeGain x V (s * excess x₀ - symbolSize d)
 
-def RootCongruenceOf : Prop := CompanionRoots → SymbolsSplit → CriticalBound → RootCongruence
 def ArcRootsOf : Prop := SymbolSizes → SymbolsSplit → ArcRoots
 def SlopeBoundsOf : Prop := SymbolSizes → ArcRoots → RootDerivative → RootDerivativeTame → RootCongruence → SlopeBounds
 def SlopeMinorOf : Prop := ArcRoots → SlopeMinor
-def RowBoundOf : Prop := SlopeBounds → RamificationSum → RowBound
-def SlopeGainOf : Prop := SlopeBounds → SlopeMinor → PlacesOver → CuspSum → RowBound → SlopeGain
 def SymbolsOf : Prop := SymbolSizes → SlopeGain → Symbols
 
 end AbcNumberFields.Relative

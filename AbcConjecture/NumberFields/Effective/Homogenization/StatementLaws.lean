@@ -47,18 +47,6 @@ def PhiLaws : Prop := ∀ (ι φ : Type) [Fintype ι] [Fintype φ] (n s k : ℕ)
   ∀ U : MvPolynomial ι ℤ, homogenisingSubst (s := s) (φ := φ) p K n k τ (bar p _ K (MvPolynomial.map (Int.castRingHom K) U)) =
     bar p _ K (MvPolynomial.map (Int.castRingHom K) (rename (Sum.inl : ι → Tw' ι φ s) U))
 
-def RelPhi : Prop := ∀ (ι κ φ : Type) [Fintype ι] [Fintype κ] [Fintype φ] (n s k : ℕ) (hn : 0 < n) (τ : ι → ℝ)
-  (ρ : κ → MvPolynomial ι ℤ) (u : ℕ → φ → MvPolynomial ι ℤ) (p : ℕ) [Fact p.Prime] (i : κ), ∀ j < n,
-  (WittVector.map (homogenisingSubst (s := s) (φ := φ) p (JetTheory.Kb p) n k τ).toRingHom (wittRelations p n ρ i)).coeff j =
-    (bK p (JetTheory.Kb p) n (MaxSupportWeight (kap n k τ) (ρ i)) *
-      aeval (ptNu p (JetTheory.Kb p) n) (hom (s := s) (kap n k τ) (MaxSupportWeight (kap n k τ) (ρ i)) (ρ i))).coeff j ∧
-  dehom (JetTheory.Kb p) n hn ((rNew (s := s) p n k τ ρ u (Sum.inl i)).coeff j) =
-    (aeval (ptNu p (JetTheory.Kb p) n) (hom (s := s) (kap n k τ) (MaxSupportWeight (kap n k τ) (ρ i)) (ρ i))).coeff j
-
-def RelHomog : Prop := ∀ (ι κ φ : Type) [Fintype ι] [Fintype κ] [Fintype φ] (n s k : ℕ) (τ : ι → ℝ)
-  (ρ : κ → MvPolynomial ι ℤ) (u : ℕ → φ → MvPolynomial ι ℤ) (p : ℕ) [Fact p.Prime] (i : κ), ∀ j < n,
-  (rNew (s := s) p n k τ ρ u (Sum.inl i)).coeff j ∈ wEq p (JetTheory.Kb p) n k τ (MaxSupportWeight (kap n k τ) (ρ i) * p ^ j)
-
 def RelTransfer : Prop := ∀ (ι κ φ : Type) [Fintype ι] [Fintype κ] [Fintype φ] (n s k : ℕ) (hn : 0 < n), n ≤ k →
   ∀ (τ : ι → ℝ) (ρ : κ → MvPolynomial ι ℤ) (u : ℕ → φ → MvPolynomial ι ℤ) (p : ℕ) [Fact p.Prime],
     (∀ l, 0 ≤ τ l ∧ τ l ≤ 1 / 4) → (∀ i, (ρ i).totalDegree ≤ k) →
@@ -74,8 +62,6 @@ def InverseSeriesLaws : Prop := ∀ (ι φ : Type) [Fintype ι] [Fintype φ] (n 
 
 def WittMulBihomogeneous : Prop := ∀ (p : ℕ) [Fact p.Prime] (j : ℕ), ∀ a ∈ (WittVector.wittMul p j).support, ∀ b : Fin 2,
   (∑ i ∈ Finset.range (j + 1), a (b, i) * p ^ i = p ^ j) ∧ ∀ i, j < i → a (b, i) = 0
-
-def RelTransferOf : Prop := HomLaws → PhiLaws → InverseSeriesLaws → WittMulBihomogeneous → RelPhi → RelHomog → RelTransfer
 
 def PlaceTransfer : Prop := ∀ (ι κ φ : Type) [Fintype ι] [Fintype κ] [Fintype φ] (n s k : ℕ) (hn : 0 < n), n ≤ k →
   ∀ (τ : ι → ℝ) (ρ : κ → MvPolynomial ι ℤ) (u : ℕ → φ → MvPolynomial ι ℤ) (g : ℕ → φ → ℕ) (p : ℕ) [Fact p.Prime],
@@ -101,16 +87,5 @@ def BarCoeff : Prop := ∀ (ι κ φ : Type) [Fintype ι] [Fintype κ] [Fintype 
     ((rNew (s := s) p n k τ ρ u i).coeff 0) ^ p ^ (n - 1) ∈ null₀ p (JetTheory.Kb p) n (kH k) (rNew (s := s) p n k τ ρ u)
 
 def PlaceTransferOf : Prop := HomLaws → PhiLaws → BarCoeff → PlaceTransfer
-
-def ClaimNum : Prop := ∀ (ι κ φ : Type) [Fintype ι] [Fintype κ] [Fintype φ] (n s k : ℕ),
-  Fintype.card φ ≤ k → 0 < n → n ≤ k →
-  ∀ (Qc : ℕ) (J : ℝ) (z : ι → ℤ) (ρ : κ → MvPolynomial ι ℤ) (u : ℕ → φ → MvPolynomial ι ℤ) (g : ℕ → φ → ℕ)
-    (τ : ι → ℝ) (γ : ℕ → ℝ), 0 < J → BlockC.CalcHyp s k Qc J z ρ u g τ γ →
-  (∀ l, 0 ≤ τ l ∧ (kap n k τ l : ℝ) ≤ homogenizationDegree n k * τ l + 1 ∧ kap n k τ l ≤ (n + 1) * k ^ 2) ∧
-  (∀ i < s, 0 ≤ γ i ∧ γ i ≤ (k : ℝ) ^ 2 / 4 ∧ (homogenizationDegree n k : ℝ) * γ i + n * k ≤ StageDegree n k γ i ∧
-    n * k + StageDegree n k γ i ≤ LargeWeight n k ∧ homogenisingTowerWeight n k * StageDegree n k γ i ≤ gam' k γ i) ∧
-  4 * LargeWeight n k + 2 * k ≤ kH k
-
-def ClaimOf : Prop := HomLaws → PhiLaws → RelTransfer → PlaceTransfer → OneDecomp → BarCoeff → ClaimNum → HKc
 
 end AbcNumberFields.E.Homog

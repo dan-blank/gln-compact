@@ -96,9 +96,6 @@ open System
 def Systems : Prop :=
   (∀ S : System, ∀ ε > (0 : ℝ), ∃ (e : ℕ) (C : ℕ → ℝ), S.Bound ε e C) → Gauss
 
-def NormalOf : Prop := ∀ (S : System) (ε : ℝ), 0 < ε →
-  (∀ lead, S.IsLead lead → ∃ (e : ℕ) (C : ℕ → ℝ), S.NormalBound lead ε e C) → ∃ (e : ℕ) (C : ℕ → ℝ), S.Bound ε e C
-
 def BlocksWithoutFree : Prop := ∀ (S : System) (F : Type) [Field F] (x : S.σ ⊕ S.ν → F) (v : S.σ → S.σ ⊕ S.ν → F),
   S.Hyp x v → ∀ l, (∀ s, S.β (.inl s) ≠ S.β l) → x l = 0
 
@@ -113,8 +110,6 @@ def Exit : Prop := ∀ (S : System) (lead : S.B → S.σ), S.IsLead lead → ∀
       aeval (fun s => φ (M.gen (.inl s))) H ≠ 0 → ∃ z : Point M.P.K F, (∀ g ∈ G, g ∈ z.A) ∧
         (∀ q : ℚ, (q : M.P.K) ∈ z.A) ∧ ∀ l, ∃ h : M.X l ∈ z.A, z.φ ⟨_, h⟩ = φ (M.gen l)
 
-def CoveringOf : Prop := Components → Exit → ∀ (S : System) (lead : S.B → S.σ), S.IsLead lead → S.Covering lead
-
 def PlacesBound : Prop := ∀ (S : System) (lead : S.B → S.σ), S.IsLead lead → ∃ c : ℝ,
   ∀ (F : Type) [Field F] [NumberField F] (x : S.σ ⊕ S.ν → F) (v : S.σ → S.σ ⊕ S.ν → F), S.Hyp x v →
     S.NormalAt lead x → ∃ (a : InfinitePlace F → S.Frame) (b : FinitePlace F → S.Frame),
@@ -123,33 +118,8 @@ def PlacesBound : Prop := ∀ (S : System) (lead : S.B → S.σ), S.IsLead lead 
       logHeight (S.plucker v) ≤ frameSum (S.frameJac lead x v) (S.frameU lead x) a b +
         ∑ s, blockHeight S.β x (S.β (.inl s)) + c * finrank ℚ F
 
-def ModelFrames : Prop := ∀ (S : System) (lead : S.B → S.σ) (M : S.Model lead), ∀ ε > (0 : ℝ),
-  ∃ G : Finset M.P.K, ∀ d : ℕ, ∃ C : ℝ, ∀ (F : Type) [Field F] [NumberField F], finrank ℚ F = d →
-    ∀ (x : S.σ ⊕ S.ν → F) (v : S.σ → S.σ ⊕ S.ν → F) (z : Point M.P.K F), S.Hyp x v → S.NormalAt lead x →
-      (∀ g ∈ G, g ∈ z.A) → (∀ q : ℚ, (q : M.P.K) ∈ z.A) → (∀ l, ∃ h : M.X l ∈ z.A, z.φ ⟨_, h⟩ = x l) →
-      ∀ (a : InfinitePlace F → S.Frame) (b : FinitePlace F → S.Frame),
-        (∀ w, S.frameJac lead x v (a w) ≠ 0 ∧ ∀ t, S.frameU lead x (a w) t ≠ 0) →
-        (∀ w, S.frameJac lead x v (b w) ≠ 0 ∧ ∀ t, S.frameU lead x (b w) t ≠ 0) →
-        frameSum (S.frameJac lead x v) (S.frameU lead x) a b ≤
-          ε * logHeight (fun i => z.val (M.P.x i)) + C * (1 + Real.log |(discr F : ℝ)|)
-
-def ModelFramesOf : Prop := FrameVojta Set.univ (fun C L => C * (1 + L)) → ModelFrames
-
 def HeightOfBlocks : Prop := ∀ (ι B F : Type) [Fintype ι] [Fintype B] [DecidableEq B] [Field F] [NumberField F]
   (β : ι → B) (x : ι → F) (m : ℕ) (y : Fin (m + 1) → F), y 0 = 1 → (∀ j, y j = 1 ∨ ∃ l, y j = x l) →
     (∀ l, x l ≠ 0 → ∃ l', β l' = β l ∧ x l' = 1) → logHeight y ≤ ∑ b, blockHeight β x b
-
-def NormalBoundOf : Prop := (∀ (S : System) (lead : S.B → S.σ), S.IsLead lead → S.Covering lead) → PlacesBound →
-  ModelFrames → HeightOfBlocks → BlocksWithoutFree →
-    ∀ (S : System) (lead : S.B → S.σ), S.IsLead lead → ∀ ε > (0 : ℝ), ∃ (e : ℕ) (C : ℕ → ℝ),
-      S.NormalBound lead ε e C
-
-theorem gauss_of (calculus : CalcOExists) (dual : DualExists) (contraction : Contraction) (gate : UniversalFrameBoundOf)
-    (descent : DescentOf) (systems : Systems) (normal : NormalOf) (euler : BlocksWithoutFree)
-    (components : Components) (exit : Exit) (covering : CoveringOf) (places : PlacesBound)
-    (frames : ModelFramesOf) (heights : HeightOfBlocks) (bound : NormalBoundOf) : Gauss :=
-  systems fun S ε hε => normal S ε hε fun lead hl =>
-    bound (covering components exit) places (frames (descent dual contraction _ (gate calculus))) heights euler
-      S lead hl ε hε
 
 end AbcNumberFields.V.Gauss

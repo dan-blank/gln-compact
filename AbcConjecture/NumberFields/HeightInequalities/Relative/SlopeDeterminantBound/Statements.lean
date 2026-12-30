@@ -135,8 +135,6 @@ def SymbolConst : Prop := ∀ d s : ℕ, s ≤ d →
 def SlopeGainFrom : Prop := SlopeMinor → PlacesOver → RowBound → MinorFinite → MinorArch → GainDescends →
   ColumnTotal → SymbolConst → SlopeGain
 
-def RowPlaceOf : Prop := SlopeBounds → OrderValue → RowPlace
-def TameSumOf : Prop := RamificationSum → TameSum
 def LossSupportOf : Prop := RamificationSum → LossSupport
 def MinorFiniteOf : Prop := DetUltra → PlaceBelow → MinorFinite
 def MinorArchOf : Prop := SlopeBounds → AbcNumberFields.Extra.Towers.Symbols.DetArch → MinorArch

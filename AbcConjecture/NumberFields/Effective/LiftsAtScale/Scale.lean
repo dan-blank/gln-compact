@@ -22,8 +22,6 @@ def LiftLevelAtScale.T [K : LiftLevelAtScale] : ℝ := 10 ^ 6 * ((K.m : ℝ) + 1
 def tt [K : LiftLevelAtScale] (_s : Sc) : ℝ := K.t
 def eta [LiftLevelAtScale] (s : Sc) : ℝ := (AbcNumberFields.LiftsT.tt s)⁻¹ ^ 2
 def er [LiftLevelAtScale] (s : Sc) (a : ℕ) : ℝ := (AbcNumberFields.LiftsT.tt s)⁻¹ ^ a
-def rho [LiftLevelAtScale] (s : Sc) (r : ℕ) : ℝ≥0 := ((AbcNumberFields.LiftsT.tt s) ^ r).toNNReal
-def kk [LiftLevelAtScale] (s : Sc) (κ : ℕ) : ℕ := ⌈(AbcNumberFields.LiftsT.tt s) ^ κ⌉₊
 def LiftLevelAtScale.IsScaleAtFixedLevel [K : LiftLevelAtScale] (s : Sc) : Prop := LiftLevelAtScale.T ≤ (AbcNumberFields.LiftsT.tt s) ∧ (AbcNumberFields.LiftsT.tt s) ^ K.al ≤ s.lam ∧ s.lam ^ K.be ≤ s.J ∧ Real.log s.J ≤ (AbcNumberFields.LiftsT.tt s)
 def adm [LiftLevelAtScale] : Filter Sc := 𝓟 {s | LiftLevelAtScale.IsScaleAtFixedLevel s}
 class Bd [K : LiftLevelAtScale] (x : ℝ) : Prop where
@@ -43,33 +41,13 @@ section Sites
 variable (x : ℝ) [hx : Bd x]
 theorem T_self : x ≤ LiftLevelAtScale.T := T_lin (by linarith [hx.le, one_le_M (K := K)])
 theorem T_2 : 2 * x ≤ LiftLevelAtScale.T := T_lin (by linarith [hx.le, one_le_M (K := K)])
-theorem T_4 : 4 * x ≤ LiftLevelAtScale.T := T_lin (by linarith [hx.le, one_le_M (K := K)])
 theorem T_8 : 8 * x ≤ LiftLevelAtScale.T := T_lin (by linarith [hx.le, one_le_M (K := K)])
 theorem T_66 : 6 + 6 * x ≤ LiftLevelAtScale.T := T_lin (by linarith [hx.le, one_le_M (K := K)])
-theorem T_31 : 3 * x + 1 ≤ LiftLevelAtScale.T := T_lin (by linarith [hx.le, one_le_M (K := K)])
 theorem T_22 : 2 * x + 2 ≤ LiftLevelAtScale.T := T_lin (by linarith [hx.le, one_le_M (K := K)])
 end Sites
 section Nat
 variable (n : ℕ) [hn : Bd (n : ℝ)]
 theorem T_n1 : (n : ℝ) + 1 ≤ LiftLevelAtScale.T := T_lin (by linarith [hn.le, one_le_M (K := K)])
-theorem T_1600 : 1600 * ((n : ℝ) + 1) ≤ LiftLevelAtScale.T := T_lin (by linarith [hn.le, one_le_M (K := K)])
-theorem T_928 : (928 * √(n : ℝ)) ^ 2 ≤ LiftLevelAtScale.T := by
-  rw [mul_pow, Real.sq_sqrt n.cast_nonneg]
-  exact T_lin (by linarith [hn.le, one_le_M (K := K)])
-theorem two_mul_sqrt_add_one_le_T_atScale : 2 * √((n : ℝ) + 1) ≤ LiftLevelAtScale.T := by
-  have h0 : (0 : ℝ) ≤ n := n.cast_nonneg
-  have : √((n : ℝ) + 1) ≤ n + 1 := Real.sqrt_le_iff.2 ⟨by linarith, by nlinarith⟩
-  exact T_lin (by linarith [hn.le, one_le_M (K := K)])
-theorem T_768 : 768 * √(n : ℝ) ≤ LiftLevelAtScale.T := by
-  have h0 : (0 : ℝ) ≤ n := n.cast_nonneg
-  have : √(n : ℝ) ≤ n + 1 := Real.sqrt_le_iff.2 ⟨by linarith, by nlinarith⟩
-  exact T_lin (by linarith [hn.le, one_le_M (K := K)])
-theorem T_4n (x : ℝ) [hx : Bd x] : 4 * n * x ≤ LiftLevelAtScale.T := by
-  have h0 : (0 : ℝ) ≤ n := n.cast_nonneg
-  have hm : (0 : ℝ) ≤ K.m := K.m.cast_nonneg
-  have h₁ : (n : ℝ) * x ≤ K.m * K.m := (mul_le_mul_of_nonneg_left hx.le h0).trans (mul_le_mul_of_nonneg_right hn.le hm)
-  unfold LiftLevelAtScale.T
-  nlinarith [mul_nonneg hm hm, mul_nonneg hm (mul_nonneg hm hm)]
 variable (C₀ : ℕ) [hC : Bd (C₀ : ℝ)]
 theorem T_big {x y : ℝ} (hx : x ≤ 400 * (2 * n + 52)) (hy₀ : 0 ≤ y) (hy : y ≤ (n + 4) * C₀ + 23) : x * y ≤ LiftLevelAtScale.T := by
   have hm : (0 : ℝ) ≤ K.m := K.m.cast_nonneg
@@ -79,15 +57,6 @@ theorem T_big {x y : ℝ} (hx : x ≤ 400 * (2 * n + 52)) (hy₀ : 0 ≤ y) (hy 
   calc x * y ≤ 20800 * ((K.m : ℝ) + 1) * (23 * ((K.m : ℝ) + 1) ^ 2) := mul_le_mul h₁ h₃ hy₀ (by positivity)
     _ = 478400 * ((K.m : ℝ) + 1) ^ 3 := by ring
     _ ≤ LiftLevelAtScale.T := mul_le_mul_of_nonneg_right (by norm_num) (by positivity)
-theorem linear_succ_logSize_le_T {m : ℕ} (hm : m ≤ 2 * n + 51) : 400 * (((m : ℝ) + 1) * ((n + 4) * C₀ + 21)) ≤ LiftLevelAtScale.T := by
-  have : (m : ℝ) ≤ 2 * n + 51 := by exact_mod_cast hm
-  rw [← mul_assoc]
-  exact T_big n C₀ (by linarith) (by positivity) (by linarith)
-theorem linear_logSize_le_T {k : ℕ} (hm : k ≤ 2 * n + 51) : 100 * ((k : ℝ) * ((n + 4) * C₀ + 21) + 2) ≤ LiftLevelAtScale.T := by
-  refine le_trans ?_ (linear_succ_logSize_le_T n C₀ hm)
-  have h₁ : (0 : ℝ) ≤ ((n : ℝ) + 4) * C₀ := by positivity
-  have h₂ : (0 : ℝ) ≤ (k : ℝ) * ((n + 4) * C₀ + 21) := by positivity
-  nlinarith
 theorem mul_add_one_le_T_atScale : (n : ℝ) * (C₀ + 1) ≤ LiftLevelAtScale.T :=
   T_big n C₀ (by linarith [n.cast_nonneg (α := ℝ)]) (by positivity)
     (by nlinarith [n.cast_nonneg (α := ℝ), C₀.cast_nonneg (α := ℝ)])
@@ -141,10 +110,6 @@ theorem eventually_mul_ti_one_le_er_atScale (c : ℝ) (a : ℕ) (hT : c ≤ Lift
   filter_upwards [ev_lam c a hT ha, ev_t 1 (AbcNumberFields.LiftsT.T_num (by norm_num)), ev_lam_ge 1 (AbcNumberFields.LiftsT.T_num (by norm_num))] with s hc ht hl
   have hta : 0 < (AbcNumberFields.LiftsT.tt s) ^ a := by positivity
   rw [Sc.ti, AbcNumberFields.LiftsT.er, pow_one, inv_pow, ← div_eq_mul_inv, ← one_div, div_le_div_iff₀ (by positivity) hta, one_mul]
-  exact hc
-theorem ev_one_le (a : ℕ) (ha : a + 1 ≤ K.al) : ∀ᶠ s : Sc in adm, 1 ≤ (AbcNumberFields.LiftsT.er s) a * s.lam := by
-  filter_upwards [ev_lam 1 a (AbcNumberFields.LiftsT.T_num (by norm_num)) ha, ev_t 1 (AbcNumberFields.LiftsT.T_num (by norm_num))] with s hc ht
-  rw [AbcNumberFields.LiftsT.er, inv_pow, ← div_eq_inv_mul, le_div_iff₀ (by positivity)]
   exact hc
 theorem eventually_er_ti_pos_antitone_atScale : ∀ᶠ s : Sc in adm, (∀ a, 0 < (AbcNumberFields.LiftsT.er s) a) ∧ Antitone (AbcNumberFields.LiftsT.er s) ∧ (∀ a, 0 < s.ti a) ∧ Antitone s.ti := by
   filter_upwards [ev_t 1 (AbcNumberFields.LiftsT.T_num (by norm_num)), ev_lam_ge 1 (AbcNumberFields.LiftsT.T_num (by norm_num))] with s ht hl

@@ -41,8 +41,6 @@ theorem ht_div_le (x y : F) : ht (x / y) ≤ ht x + ht y := by
 
 theorem logHouse_mul_le₅ (x y : 𝓞 F) : lh (x * y) ≤ lh x + lh y := ((AbcNumberFields.V.Rational.houseLaws F).2 x y).1
 
-theorem logHouse_nonneg₅ (x : 𝓞 F) : 0 ≤ lh x := ((AbcNumberFields.V.Rational.houseLaws F).2 x x).2.2.2.1
-
 theorem logHouse_pow_le₃ (x : 𝓞 F) (n : ℕ) : lh (x ^ n) ≤ n * lh x := by
   induction n with
   | zero =>

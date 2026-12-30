@@ -1,5 +1,4 @@
 import AbcConjecture.NumberFields.AllDegrees.SingleScale.Implications
-import AbcConjecture.NumberFields.AllDegrees.SingleScale.UnitArithmetic
 
 noncomputable section
 namespace AbcNumberFields.DegreeFree.Layer
@@ -18,8 +17,6 @@ theorem max_one_pos (t : ℝ) : 0 < max 1 t :=
 
 theorem log_max_one_le_iff (t X : ℝ) : Real.log (max 1 t) ≤ X ↔ max 1 t ≤ Real.exp X :=
   Real.log_le_iff_le_exp (max_one_pos t)
-
-theorem logHouse_nonneg₄ (x : 𝓞 F) : 0 ≤ lh x := log_max_one_nonneg _
 
 theorem max_one_mul_le {a b : ℝ} (hb : 0 ≤ b) : max 1 (a * b) ≤ max 1 a * max 1 b :=
   max_le (one_le_mul_of_one_le_of_one_le (le_max_left _ _) (le_max_left _ _))

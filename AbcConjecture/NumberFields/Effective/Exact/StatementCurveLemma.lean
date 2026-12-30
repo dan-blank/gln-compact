@@ -18,13 +18,6 @@ def C3 : Prop := ∀ (A : Arith) (k : ℕ) (E : IntegerNodeData A k) (ℓ : Nat.
     (A.pl ℓ).T.pw (((E.RR : ℝ) - j) / k * padicValInt ℓ s)
       ((A.pl ℓ).joinMap ((padicValInt ℓ s : ℝ≥0) • (k : ℝ≥0)⁻¹ • E.fib ((s : ℚ), 1))).pt.1
 
-def IndexSubadditiveOverLevels : Prop := ∀ (A : Arith) (ℓ : Nat.Primes) (y : A.M.F) (R : ℕ) (ξ : ℝ≥0), HarderNarasimhan.IsIntegerLabel y R →
-  (A.pl ℓ).T.Bounded ((A.pl ℓ).joinMap (ξ • y)).pt.1 (ξ * R) ∧
-  (∀ a : ℤ, (A.pl ℓ).T.pw (-((ξ : ℝ) * a)) (A.bar ℓ (y.step a)) ≤ ((A.pl ℓ).joinMap (ξ • y)).pt.1) ∧
-  ∀ G : (A.pl ℓ).T.Sub Unit, (A.pl ℓ).T.pw (ξ * R) (A.pl ℓ).T.o ≤ G →
-    (A.pl ℓ).T.rel ((A.pl ℓ).joinMap (ξ • y)).pt.1 G ≤
-      ∑ a ∈ Finset.Ioc (-(R : ℤ)) R, (A.pl ℓ).T.rel ((A.pl ℓ).T.pw (-((ξ : ℝ) * a)) (A.bar ℓ (y.step a))) G
-
 def C4 : Prop := ∀ (A : Arith) (_ : Degree A) (k : ℕ) (E : IntegerNodeData A k) (ℓ : Nat.Primes) (s : ℤ), 2 ≤ k → s ≠ 0 →
   E.Off (0, 1) → E.Off ((s : ℚ), 1) →
   dist ((A.pl ℓ).nu ((padicValInt ℓ s : ℝ≥0) • (k : ℝ≥0)⁻¹ • E.fib (0, 1)))
@@ -77,13 +70,5 @@ def T6 : Prop := ∀ (A : Arith) (_ : Degree A) (q : Nat.Primes) (U U' : A.M.Sub
   ∀ (ι : Type) [Fintype ι] (m : ι → ℕ) (φ : ι → ℝ), (∀ f, 0 ≤ φ f) → (∀ f, ¬ (q : ℕ) ∣ m f) →
     Pairwise (fun f f' => Nat.Coprime (m f) (m f')) →
     ∑ f, (Real.log (m f) * φ f * ValLat.rel U U' - Steps.lenAt A (m f) (φ f) U U') ≤ iotaOff A q U U'
-
-def T7 : Prop := ∀ (L : Type) [Lattice L] (α : Type) (v : α → L) (ok : α → Prop) (f : L → ℝ) (j : L → L → ℝ) (e : ℝ) (N : ℕ),
-  0 ≤ e → (∀ a, ok a → -e ≤ f (v a)) → (∀ x : LatticeWord α, x.All ok → Steps.nAt x ≤ N → f (x.eval v) ≤ e) →
-  (∀ x x' : LatticeWord α, x.All ok → x'.All ok → 0 ≤ j (x.eval v) (x'.eval v) ∧
-    f (x.eval v) + f (x'.eval v) + j (x.eval v) (x'.eval v) ≤ f (x.eval v ⊔ x'.eval v) + f (x.eval v ⊓ x'.eval v) + e) →
-  (∀ x : LatticeWord α, x.All ok → Steps.nAt x ≤ N → -f (x.eval v) ≤ (3 * Steps.nAt x - 2) * e) ∧
-  ∀ x x' : LatticeWord α, x.All ok → x'.All ok → Steps.nAt x + Steps.nAt x' ≤ N →
-    j (x.eval v) (x'.eval v) ≤ 3 * (Steps.nAt x + Steps.nAt x') * e
 
 end AbcNumberFields.E.Exact

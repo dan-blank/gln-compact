@@ -128,17 +128,6 @@ def TargetMap.HasForms (p : ℕ) (φ : 𝒟.TargetMap 𝒟') (ε' : R') (δ' : B
     ∀ v b, algebraMap R' K' ε' * φ.onFun (𝒟.red v) ^ (p - 1) * 𝒟'.field b (φ.onFun (𝒟.red v)) +
       𝒟'.field b (η v) = ∑ a, 𝒟'.field a (φ.onFun (𝒟.red v)) ^ p * (ϖ' a : Fin g → K') b
 
-theorem HasForms.comap {p : ℕ} {ε' : R'} {δ' : B' → R'} {ϖ' : Fin g → 𝒟'.forms}
-    (h : 𝒟'.HasForms p ε' δ' ϖ') (φ : 𝒟.Morphism 𝒟') :
-    φ.toTargetMap.HasForms p ε' (fun b => δ' (φ.onBase b)) ϖ' := by
-  obtain ⟨η, hη, e⟩ := h
-  refine ⟨fun v => η (φ.onLift v), ?_, fun b => ?_,
-    fun c v hv => hη.pole_mul_mem c _ (φ.onLift_mem c v hv), fun v b => ?_⟩
-  · have := hη.isJet.comp φ.onLift
-    rwa [show 𝒟'.red.comp φ.onLift = φ.onFun.comp 𝒟.red from RingHom.ext φ.red_onLift] at this
-  · simp only [φ.onLift_algebraMap, hη.map_algebraMap]
-  · simpa only [φ.red_onLift] using e (φ.onLift v) b
-
 structure Marking (𝒟 : Datum g n n' ι B S R K) (J L : Type) where
   func : J → 𝒟.sections n
   form : L → 𝒟.forms →ₗ[R] R

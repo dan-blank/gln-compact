@@ -23,7 +23,6 @@ def variableShear [DecidableEq σ] (Z : σ → IVar) (α γ : σ) (β χ : ℤ) 
   Function.update Z α fun ω => β * Z α ω + χ * Z γ ω
 def Fresh (V : τ → IVar) (w : τ → ℝ) (I' : Finset Name) : Prop :=
   (∀ β, DependsOn (V β) (I' : Set Name)) ∧ law V = Measure.pi fun β => boxLaw (w β)
-def pairErr (x y : ℝ) (u : ℕ) : ℝ := 2 * (Real.exp y / u + 1) / Real.exp x + 2 * u / Real.exp y + 2 / Real.exp x
 def HatAt [DecidableEq σ] (q : ℕ) [NeZero q] (Z : σ → IVar) (E : σ → NameSampleSpace → ZMod q) (p : ℝ) : Prop :=
   Unif (fun ω α => E α ω) ∧ pr (fun ω => ∃ α, E α ω ≠ (Z α ω : ZMod q)) ≤ p
 

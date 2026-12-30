@@ -61,16 +61,4 @@ def chartZ (R : Type) [CommRing R] {s : ℕ} (m : ℕ) (e : Fin s → ℤ) (i₀
   aeval fun v => ((vec p (A := JetPolynomial₂ R s m) 1 (fun j => X (i₀, j)) ^ (e v.1 % (p : ℤ) ^ m).toNat *
     (if v.1 = i₀ then 1 else vec p (A := JetPolynomial₂ R s m) 1 fun j => X (v.1, j)) : WittVector p (JetPolynomial₂ R s m))).coeff (v.2 + 1)
 
-def Auxiliary : Prop := ∀ (s g H l c' : ℕ) (B R : Type) [Fintype B] [CommRing R] [Algebra K R]
-  (Φ : Deg K R s H) (𝒯 : Tree p K Φ g B), 0 < s → 0 < g → 0 < H → 2 * 2 ^ l ≤ p →
-  100 * Fintype.card B * H * (2000 * g * s ^ 3) ^ s < 2 ^ c' →
-  let m := 2 ^ l; let c := 4 * c'
-  ∃ (Q : O K fun _ : Fin s => m + 1) (q : B → JetPolynomial₂ R s m), Q ≠ 0 ∧ Q ∈ weightedDegreeLE p _ K 1 (s * (l + c + 1) : ℕ) ∧
-    (∀ β, (∀ b, (q β).coeff b ∈ Φ.F (27 * g * s ^ 2 * c * p ^ m)) ∧ WeightedDegreeLe (wW p) ((m * s * (l + c) + c) * p ^ m) (q β) ∧
-      ∀ e i₀, WeightedDegreeLe (wD p i₀) ((l + c + ∑ i, (e i).natAbs) * p ^ m) (chartZ p R m e i₀ (q β))) ∧
-    ∀ (A : Type) [CommRing A] [Algebra K A] (z : 𝒯.Pt p K m A) (β : B),
-      AbcFoundations.WittJets.WittPolynomials.ev K _ (z.x 𝒯.root) Q = z.f (𝒯.jac β * ∏ i, 𝒯.ξ β i) ^ (l * p ^ m) *
-        eval₂ z.f.toRingHom (fun v => (z.x β v.1).coeff (v.2 + 1) * z.f (𝒯.ξ' β v.1) ^ p ^ (v.2 + 1 : ℕ)) (q β)
-
-
 end AbcNumberFields.SharpDiscriminant.Aux

@@ -60,10 +60,6 @@ def PlaneBound (poles : Prop) (𝒟 : Set ℕ) (A : ℕ → ℕ) (B C : ℕ → 
         A n * (coeffHeight (fun _ : Unit => G) + finrank ℚ F) +
         B n (finrank ℚ F) * Real.log |(discr F : ℝ)| + C n (finrank ℚ F)
 
-def Uniform : Prop := ∃ A C, AmpleBound True Set.univ A C C ∧ PlaneBound True Set.univ A C C
-
-def Sharp : Prop := ∀ d, ∃ A C, AmpleBound True {d} A (fun _ _ => 1) C ∧ PlaneBound True {d} A (fun _ _ => 1) C
-
 def Effective : Prop := ∃ A C, Computable A ∧ Computable₂ C ∧
   AmpleBound False Set.univ A C C ∧ PlaneBound False Set.univ A C C
 

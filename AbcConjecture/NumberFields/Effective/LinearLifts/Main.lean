@@ -1,4 +1,41 @@
-import AbcConjecture.NumberFields.HeightInequalities.Lifts.PolynomialLifts
+import AbcConjecture.NumberFields.HeightInequalities.Lifts.NumbersAtPrimes
+import AbcConjecture.NumberFields.HeightInequalities.Lifts.AdmissibleScaleNumbers
+import AbcConjecture.NumberFields.HeightInequalities.Lifts.ExistsIndependentRenaming
+import AbcConjecture.NumberFields.HeightInequalities.Lifts.ProjectionInBall
+import AbcConjecture.NumberFields.HeightInequalities.Lifts.ShiftedOrderTransitive
+import AbcConjecture.NumberFields.HeightInequalities.Lifts.UpperCutDatum
+import AbcConjecture.NumberFields.HeightInequalities.Lifts.LowerCutDatum
+import AbcConjecture.NumberFields.HeightInequalities.Lifts.ExistsCutReading
+import AbcConjecture.NumberFields.HeightInequalities.Lifts.CutPreservesOrder
+import AbcConjecture.NumberFields.HeightInequalities.Lifts.ReadingBetweenJets
+import AbcConjecture.NumberFields.HeightInequalities.Lifts.DigitPrefixBox
+import AbcConjecture.NumberFields.HeightInequalities.Lifts.PrefixOrder
+import AbcConjecture.NumberFields.HeightInequalities.Lifts.DigitPrefixCutDatum
+import AbcConjecture.NumberFields.HeightInequalities.Lifts.PrefixMeet
+import AbcConjecture.NumberFields.HeightInequalities.Lifts.UpperFamilyFreeDigits
+import AbcConjecture.NumberFields.HeightInequalities.Lifts.ExistsUpperFamily
+import AbcConjecture.NumberFields.HeightInequalities.Lifts.ExistsMeetReading
+import AbcConjecture.NumberFields.HeightInequalities.Lifts.MeetApproximation
+import AbcConjecture.NumberFields.HeightInequalities.Lifts.PeriodicMeetBound
+import AbcConjecture.NumberFields.HeightInequalities.Lifts.MeetLowerBound
+import AbcConjecture.NumberFields.HeightInequalities.Lifts.MeetUpperBound
+import AbcConjecture.NumberFields.HeightInequalities.Lifts.SourceOfReading
+import AbcConjecture.NumberFields.HeightInequalities.Lifts.FreeFiltrationLowerBound
+import AbcConjecture.NumberFields.HeightInequalities.Lifts.BoxSumSummand
+import AbcConjecture.NumberFields.HeightInequalities.Lifts.CurveJet
+import AbcConjecture.NumberFields.HeightInequalities.Lifts.CurvePair
+import AbcConjecture.NumberFields.HeightInequalities.Lifts.CurveLadder
+import AbcConjecture.NumberFields.HeightInequalities.Lifts.AboveShift
+import AbcConjecture.NumberFields.HeightInequalities.Lifts.AboveCurve
+import AbcConjecture.NumberFields.HeightInequalities.Lifts.LadderSource
+import AbcConjecture.NumberFields.HeightInequalities.Lifts.ExistsNodes
+import AbcConjecture.NumberFields.HeightInequalities.Lifts.RationalIterationStep
+import AbcConjecture.NumberFields.HeightInequalities.Lifts.ExistsPeriodic
+import AbcConjecture.NumberFields.HeightInequalities.Lifts.LiftMeet
+import AbcConjecture.NumberFields.HeightInequalities.Lifts.CutOfLiftedReadings
+import AbcConjecture.NumberFields.HeightInequalities.Lifts.IterationRoundZero
+import AbcConjecture.NumberFields.HeightInequalities.Lifts.IterationRoundSucc
+import AbcConjecture.NumberFields.HeightInequalities.Lifts.SmallLiftsOfRounds
 import AbcConjecture.NumberFields.Effective.LinearLifts.HalfDistance
 import AbcConjecture.NumberFields.Effective.LinearLifts.TestCurve
 import AbcConjecture.NumberFields.Effective.LinearLifts.NormDefect
@@ -20,7 +57,7 @@ import AbcConjecture.NumberFields.Effective.LinearLifts.LinearExponent
 
 namespace AbcNumberFields.E.LiftsS
 
-open AbcNumberFields.E.LiftsP AbcNumberFields.Extra.Lifts
+open AbcNumberFields.E.LiftsP
 
 theorem allSizes : AllSizes := by
   have hBoxPeel : BoxPeel := boxPeel
@@ -42,7 +79,5 @@ theorem allSizes : AllSizes := by
   exact @allSizes_of hDegreeOnePlacePrimes hZero hSucc hSmall halfDistance testCurve twoNodes lines consecutive slopeBound roomAt
     halvedLabels reducedFibre normDefectOf pairSumOf trackingOf halvedCurveOf halvedFibreOf doublingOf leastSizesOf
     allSizesOf
-
-theorem linearLifts : LinearLifts := @linearLiftsOf @allSizes
 
 end AbcNumberFields.E.LiftsS

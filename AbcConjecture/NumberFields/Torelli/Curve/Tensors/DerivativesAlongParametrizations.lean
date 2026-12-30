@@ -76,20 +76,6 @@ theorem Param.pull_lap (h : S.Param ψ U) (hz : z ∈ U) : S.pull 1 1 (S.lap a) 
   filter_upwards [h.isOpen.mem_nhds hz] with u hu
   rw [h.pull_del hu, pull_zero]
 
-theorem Param.res_eq (h : S.Param ψ U) (hz : z ∈ U) (ha : S.IsMeromorphicTensorAt 1 a (ψ z)) :
-    S.res a (ψ z) = planeResidue (S.pull 1 0 a ψ) z := by
-  have hQ : ψ z ∈ (chartAt ℂ (ψ z)).source := mem_chart_source ℂ _
-  have hτ := h.analyticAt_chart_comp_param hz hQ
-  have h0 := basic_deriv_ne h hz _ hQ
-  have e := basic_pull_ev h hz _ hQ (p := 1) (q := 0) (a := a)
-  have e' : S.pull 1 0 a ψ =ᶠ[𝓝[≠] z] fun u => S.rd 1 0 a (ψ z) ((chartAt ℂ (ψ z) ∘ ψ) u) *
-      deriv (chartAt ℂ (ψ z) ∘ ψ) u := by
-    filter_upwards [e.filter_mono (nhdsWithin_le_nhds (s := {z}ᶜ))] with u hu
-    rw [hu]; simp
-  have ha' : MeromorphicAt (S.rd 1 0 a (ψ z)) ((chartAt ℂ (ψ z) ∘ ψ) z) := ha
-  rw [planeResidue_congr e', planeResidue_comp_mul_deriv ha' hτ h0]
-  rfl
-
 theorem Param.pull_mul (h : S.Param ψ U) (hz : z ∈ U) :
     S.pull (p + p') (q + q') (fun Q => a Q * b Q) ψ z = S.pull p q a ψ z * S.pull p' q' b ψ z := by
   have hj := h.jac_ne hz
@@ -111,16 +97,6 @@ theorem pull_inv : S.pull (-p) (-q) (fun Q => (a Q)⁻¹) ψ z = (S.pull p q a �
 
 theorem chartCoeff_mul : S.rd (p + p') (q + q') (fun Q => a Q * b Q) P =ᶠ[𝓝 (S.pt P)] S.rd p q a P * S.rd p' q' b P := by
   filter_upwards [(chartAt ℂ P).open_target.mem_nhds (pt_mem P)] with u hu using (param_loc P).pull_mul hu
-
-theorem eventuallyEq_of_chartCoeff (h : S.rd p q a P =ᶠ[𝓝 (S.pt P)] S.rd p q b P) : a =ᶠ[𝓝 P] b := by
-  show ∀ᶠ x in 𝓝 P, a x = b x
-  rw [← map_loc_nhds P, eventually_map]
-  filter_upwards [h, (chartAt ℂ P).open_target.mem_nhds (pt_mem P)] with u hu hu'
-  have hj := (param_loc P).jac_ne hu'
-  have hj' : conj (S.jac (S.loc P) u) ≠ 0 := (map_ne_zero _).2 hj
-  simp only [rd, pull] at hu
-  have := mul_right_cancel₀ (zpow_ne_zero q hj') hu
-  exact mul_right_cancel₀ (zpow_ne_zero p hj) this
 
 theorem chartCoeff_del_eventuallyEq_dz : S.rd 1 q (S.del q a) P =ᶠ[𝓝 (S.pt P)] dz (S.rd 0 q a P) := by
   filter_upwards [(chartAt ℂ P).open_target.mem_nhds (pt_mem P)] with u hu using (param_loc P).pull_del hu

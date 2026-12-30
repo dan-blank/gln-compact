@@ -280,11 +280,7 @@ def chartInfinity (g : ℕ) : OpenPartialHomeomorph (Points g) ℂ where
       exact ((continuousAt_id.inv₀ h0).pow 2).prodMk
         (((continuousAt_id.inv₀ h0).pow _).mul (analyticAt_rootAtZero hs1).continuousAt)
 
-theorem chartInfinity_apply (P : Points g) : chartInfinity g P = coordinate g P := rfl
-
 theorem chartInfinity_symm_apply (s : ℂ) : (chartInfinity g).symm s = inverse g s := rfl
-
-theorem chartInfinity_source : (chartInfinity g).source = {P | P = ∞ ∨ 4 < ‖coordX P‖} := rfl
 
 theorem chartInfinity_target : (chartInfinity g).target = Metric.ball 0 (1 / 2) := rfl
 
@@ -297,10 +293,6 @@ theorem coordX_symm {s : ℂ} (hs : s ≠ 0) : coordX ((chartInfinity g).symm s)
 theorem coordY_symm {s : ℂ} (hs : s ≠ 0) :
     coordY ((chartInfinity g).symm s) = (s⁻¹) ^ (2 * g + 1) * rootAtZero g s := by
   rw [chartInfinity_symm_apply, inverse_of_ne_zero hs, coordY_point]
-
-theorem symm_ne_infty {s : ℂ} (hs : s ≠ 0) : (chartInfinity g).symm s ≠ ∞ := by
-  rw [chartInfinity_symm_apply, inverse_of_ne_zero hs]
-  exact OnePoint.coe_ne_infty _
 
 theorem analyticAt_coordX_symm {s : ℂ} (hs : s ≠ 0) :
     AnalyticAt ℂ (coordX ∘ (chartInfinity g).symm) s := by
@@ -327,11 +319,5 @@ theorem coordY_ne_zero_of_mem {P : Points g} (hP : P ∈ (chartInfinity g).sourc
   | coe p =>
     have hp : 4 < ‖p.1.1‖ := hP.resolve_left (OnePoint.coe_ne_infty p)
     exact ⟨(snd_ne_zero_and_coordinate_sq p hp).1, hp⟩
-
-theorem chartInfinity_of_ne_infty {P : Points g} (h : P ≠ ∞) :
-    chartInfinity g P = coordX P ^ g * rootAtInfinity g (coordX P) / coordY P := by
-  induction P using OnePoint.rec with
-  | infty => exact absurd rfl h
-  | coe p => rfl
 
 end AbcNumberFields.Torelli.Abel.ChartInfinity

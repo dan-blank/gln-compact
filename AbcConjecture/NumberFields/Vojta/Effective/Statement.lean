@@ -26,17 +26,6 @@ def FramesWith (e : ℕ → ℕ) (C : ℕ → ℕ → ℕ) : Prop :=
         frameSum (tangentJac x v) (fun I s => x (I s)) a b ≤
           (1 / (g + 1) : ℝ) * ∑ l, logHeight₁ (x l) + C g (finrank ℚ F) * (1 + Real.log |(discr F : ℝ)|)
 
-def TermsWith (e : ℕ → ℕ) (C : ℕ → ℕ → ℕ) : Prop :=
-  ∀ g n : ℕ, n ≤ g → ∀ (F : Type) [Field F] [NumberField F] (x : Fin n → F), Exceptional (e g) x ∨
-    logHeight (Fin.cons 1 x : Fin (n + 1) → F) ≤ (1 + 1 / (g + 1) : ℝ) *
-      (∑ᶠ (w : FinitePlace F) (_ : w (1 + ∑ i, x i) ≠ 1 ∨ ∃ i, w (x i) ≠ 1), Charts.logNorm w) +
-      C g (finrank ℚ F) * (1 + Real.log |(discr F : ℝ)|)
-
-def IntTermsWith (e K : ℕ → ℕ) : Prop :=
-  ∀ g n : ℕ, n ≤ g → ∀ a : Fin (n + 1) → ℤ, ∑ i, a i = 0 → Finset.univ.gcd a = 1 →
-    (∃ (H : MvPolynomial (Fin n) ℤ) (k : ℕ), H ≠ 0 ∧ H.IsHomogeneous k ∧ Bounded (e g) H ∧ eval (Fin.init a) H = 0) ∨
-      ∀ i, |(a i : ℝ)| ≤ K g * (natRadical (∏ j, a j).natAbs : ℝ) ^ (1 + 1 / (g + 1) : ℝ)
-
 def HypersurfaceWith (e : ℕ → ℕ) (C : ℕ → ℕ → ℕ) : Prop :=
   ∀ (g n N : ℕ) (Φ : MvPolynomial (Option (Fin n)) ℤ), n + 1 < N → Φ.IsHomogeneous N → Bounded g Φ →
     (∀ x : Option (Fin n) → AlgebraicClosure ℚ, (∀ i, aeval x (pderiv i Φ) = 0) → x = 0) →

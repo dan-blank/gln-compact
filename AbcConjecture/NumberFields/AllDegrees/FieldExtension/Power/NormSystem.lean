@@ -73,8 +73,6 @@ def Len.power : Len.{0} ℤ where
           rw [OrderIso.apply_symm_apply]
           exact tendsto_div_card.2 hB }
 
-theorem Len.power_rel {ι : Type} [Fintype ι] (A B : (N.toPP.power n).Sub ι) :
-    (Len.power N n).rel A B = N.rel (flat A) (flat B) / Fintype.card n := rfl
 end Len
 
 section Equiv

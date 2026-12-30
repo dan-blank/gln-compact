@@ -1,21 +1,42 @@
-import AbcConjecture.NumberFields.HeightInequalities.CurveHeights.Defs
+import AbcConjecture.NumberFields.PlaneModel.Statements
+import AbcConjecture.NumberFields.AllDegrees.BalancedDenominator
+import AbcConjecture.NumberFields.CurveHeightBound.NonVacuity
+import AbcConjecture.NumberFields.CurveHeightBound.Lemmas.ResultantHomogeneous
+import AbcConjecture.NumberFields.CurveHeightBound.Lemmas.RuppertSylvesterSizes
+import AbcConjecture.NumberFields.Effective.Bounds.Defs
+import AbcConjecture.NumberFields.Main
+import AbcConjecture.NumberFields.Effective.TowerBound
+import AbcConjecture.NumberFields.Effective.Scale.Assembly
+import AbcConjecture.NumberFields.Effective.Scale.Lemmas
+import AbcConjecture.NumberFields.Effective.Scale.ShapedMove
+import AbcConjecture.NumberFields.Effective.Homogenization.ShapeSize
+import AbcConjecture.NumberFields.Effective.Homogenization.HomogenizationLaws
+import AbcConjecture.NumberFields.Effective.Homogenization.SubstitutionLaws
+import AbcConjecture.NumberFields.Effective.Homogenization.InverseSeriesComponents
+import AbcConjecture.NumberFields.Effective.Homogenization.WittProductBihomogeneous
+import AbcConjecture.NumberFields.Effective.Homogenization.RelationSubstitution
+import AbcConjecture.NumberFields.Effective.Homogenization.RelationHomogeneity
+import AbcConjecture.NumberFields.Effective.Homogenization.RelationTransfer
+import AbcConjecture.NumberFields.Effective.Homogenization.DegreeOneRelationTerms
+import AbcConjecture.NumberFields.Effective.Homogenization.PlaceTerms
+import AbcConjecture.NumberFields.Effective.Homogenization.DecompositionOfOne
+import AbcConjecture.NumberFields.Effective.Homogenization.KillTransferEnd
+import AbcConjecture.NumberFields.Effective.Homogenization.KillTransfer
+import AbcConjecture.NumberFields.Effective.Homogenization.StatementFractionCalculus
+import AbcConjecture.NumberFields.Effective.Certificate.Count
+import AbcConjecture.NumberFields.Effective.Certificate.AuxiliaryPolynomial
+import AbcConjecture.NumberFields.Effective.Correspondence.Count
+import AbcConjecture.NumberFields.Effective.Correspondence.Psi
+import AbcConjecture.NumberFields.Effective.Correspondence.Situation
+import AbcConjecture.NumberFields.Effective.Correspondence.Parameters
+import AbcConjecture.NumberFields.Effective.Correspondence.Core
+import AbcConjecture.NumberFields.Effective.Correspondence.ConstantsArithmetic
+import AbcConjecture.NumberFields.Effective.Correspondence.NumericalBounds
+import AbcConjecture.NumberFields.CurveHeightBound.Lemmas.WeightLaws
+import AbcConjecture.NumberFields.CurveHeightBound.Lemmas.WittCarry
 
 namespace AbcNumberFields.Extra.CurveHeights
 
 def BalancedDenominatorOfElement : Prop := DegreeFree.BalancedDenominatorOf
-
-def IntegralModelOfDenominator : Prop := DegreeFree.BalancedDenominator → DegreeFree.CurveModel curveModelConst
-
-def IntegralPointBound : Prop := DegreeFree.CurvePoint curvePointConst
-
-def RankMinorBound : Prop := DegreeFree.RankMinor
-
-def IrreducibleOfRank : Prop := DegreeFree.RankMinor → DegreeFree.IrreducibleSurvives irreducibleConst
-
-def DivisorBoundOfRank : Prop := DegreeFree.RankMinor → DegreeFree.DivisorBoundSurvives divisorConst
-
-def DataOfParts : Prop := DegreeFree.DataSurviveOf
-
-def PointBound : Prop := DegreeFree.PointSurvives positionConst
 
 end AbcNumberFields.Extra.CurveHeights

@@ -17,18 +17,6 @@ theorem rename_aeval_int (k : α → α') (f : ι → MvPolynomial α S) (P : Mv
   | add P Q hP hQ => simp [hP, hQ]
   | mul_X P i hP => simp [hP]
 
-theorem eval₂_specialize (f : S →+* T) (c : γ → S) (y : α → T) (P : MvPolynomial (γ ⊕ α) ℤ) :
-    eval₂ f y (specialize c P) = evalAt (f ∘ c) y P := by
-  induction P using MvPolynomial.induction_on with
-  | C a => simp [specialize, evalAt]; exact map_intCast (eval₂Hom f y) a
-  | add P Q hP hQ => simp_all [specialize, evalAt]
-  | mul_X P i hP =>
-    rcases i with g | l <;> simp_all [specialize, evalAt]
-
-theorem eval_specialize (c : γ → S) (y : α → S) (P : MvPolynomial (γ ⊕ α) ℤ) :
-    eval y (specialize c P) = evalAt c y P := by
-  exact eval₂_specialize (RingHom.id S) c y P
-
 theorem map_specialize (f : S →+* T) (c : γ → S) (P : MvPolynomial (γ ⊕ α) ℤ) :
     map f (specialize c P) = specialize (f ∘ c) P := by
   induction P using MvPolynomial.induction_on with
@@ -36,14 +24,6 @@ theorem map_specialize (f : S →+* T) (c : γ → S) (P : MvPolynomial (γ ⊕ 
   | add P Q hP hQ => simp_all [specialize]
   | mul_X P i hP =>
     rcases i with g | l <;> simp_all [specialize]
-
-theorem map_evalAt (f : S →+* T) (c : γ → S) (x : α → S) (P : MvPolynomial (γ ⊕ α) ℤ) :
-    f (evalAt c x P) = evalAt (f ∘ c) (f ∘ x) P := by
-  induction P using MvPolynomial.induction_on with
-  | C a => simp [evalAt]
-  | add P Q hP hQ => simp_all [evalAt]
-  | mul_X P i hP =>
-    rcases i with g | l <;> simp_all [evalAt]
 
 theorem specialize_rename_map (c : γ → S) (k : α → α') (P : MvPolynomial (γ ⊕ α) ℤ) :
     specialize c (rename (Sum.map id k) P) = rename k (specialize c P) := by
@@ -95,25 +75,6 @@ theorem specialize_liftedRel (den : MvPolynomial (γ ⊕ α) ℤ) (num : β → 
     rw [show (Sum.inr ∘ Sum.inl ∘ Sum.inl ∘ e : σ → γ ⊕ Extended α β μ) = Sum.inr ∘ (Sum.inl ∘ Sum.inl ∘ e) from rfl,
       specialize_rename_inr]
     simp
-
-def extendedPoint (z : α ⊕ β → R) (ζ G U w : R) (t : μ → R) (v : μ → μ → R) (y : μ → R) : Extended α β μ → R
-  | .inl l => z l
-  | .inr (.inl j) => ![ζ, G, U, w] j
-  | .inr (.inr (.inl b)) => t b
-  | .inr (.inr (.inr (b, i, false))) => v b i
-  | .inr (.inr (.inr (b, i, true))) => t b * y i + w * v b i
-
-theorem eval_extendedRel (den : MvPolynomial α R) (num : β → MvPolynomial α R) (e : σ → α) (u : α) (a E : ℕ)
-    (mon : μ → σ →₀ ℕ) (z : α ⊕ β → R) (ζ w : R) (t : μ → R) (v : μ → μ → R)
-    (hrel : ∀ l, eval (z ∘ Sum.inl) den * z (.inr l) = eval (z ∘ Sum.inl) (num l)) (q : β ⊕ Bool ⊕ μ × μ) :
-    eval (extendedPoint z ζ (ζ * eval (z ∘ Sum.inl) den) (z (.inl u) ^ a * (ζ * eval (z ∘ Sum.inl) den) ^ E) w t v
-      (fun i => eval (fun s => z (.inl (e s))) (monomial (mon i) 1))) (extendedRel den num e u a E mon q) = 0 := by
-  rcases q with l | b | ⟨b, i⟩
-  · simp only [extendedRel, map_sub, map_mul, eval_rename, eval_X]
-    rw [sub_eq_zero]
-    exact hrel l
-  · cases b <;> simp [extendedRel, eval_rename, extendedPoint, Function.comp_def]
-  · simp [extendedRel, eval_rename, extendedPoint, Function.comp_def]
 
 end Towers
 

@@ -28,19 +28,6 @@ theorem mergeConstant_le (ζ φ : Type) [Fintype ζ] [Fintype φ] (A g : ℕ) (C
       ≤ 100 * ((g : ℝ) + 2) * ((g : ℝ) + 2) ^ 2 * ((g : ℝ) + 2) := by gcongr
     _ = ((100 * (g + 2) ^ 4 : ℕ) : ℝ) := by push_cast; ring
 
-theorem le_iterate_four {G : ℕ → ℕ} (hG : AbcNumberFields.V.EffectiveHeightInequalities.Good G) (g : ℕ) : 100 * (g + 2) ^ 4 ≤ G^[4] g := by
-  have h₂ : 1000 ≤ G^[2] g := hG.thousand_le g
-  have hb : g + 2 ≤ G^[2] g := hG.up (i := 1) (by simpa using hG.add_two_le g) (by norm_num)
-  have hp : (g + 2) ^ 4 ≤ G^[3] g := hG.pow_le hb (by omega)
-  have hc : 100 ≤ G^[3] g := hG.up (i := 2) (by omega) (by norm_num)
-  exact hG.mul_le hc hp
-
 end MergeBound
-
-open MergeBound in
-theorem mergeBound : MergeBound := by
-  intro h den dom com G G' hL ζ φ _ _ A g C hcard hC
-  refine ⟨mergeConstant ζ φ A C, ?_, h den dom com ζ φ A C⟩
-  exact hL.le ((mergeConstant_le ζ φ A g C hcard hC).trans (le_iterate_four hL.1 g)) (by norm_num)
 
 end AbcNumberFields.Extra.AllPoints

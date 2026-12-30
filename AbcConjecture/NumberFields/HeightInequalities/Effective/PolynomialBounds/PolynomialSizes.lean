@@ -171,11 +171,6 @@ theorem bounded_rename {g : ℕ} {P : MvPolynomial σ ℤ} (hP : Bounded g P) (f
     Bounded g (rename f P) :=
   ⟨(totalDegree_rename_le f P).trans hP.1, (l1Norm_rename_le f P).trans hP.2⟩
 
-theorem card_support_le {g : ℕ} {P : MvPolynomial σ ℤ} (hP : Bounded g P) : P.support.card ≤ 2 ^ g := by
-  refine le_trans ?_ hP.2
-  rw [Finset.card_eq_sum_ones]
-  exact Finset.sum_le_sum fun a ha => Int.natAbs_pos.mpr (mem_support_iff.mp ha)
-
 theorem bounded_sum {g : ℕ} (s : Finset τ) (f : τ → MvPolynomial σ ℤ) (h : ∀ i ∈ s, Bounded g (f i)) :
     Bounded (g + s.card) (∑ i ∈ s, f i) := by
   obtain ⟨h1, h2⟩ := sum_le s f h
@@ -339,14 +334,5 @@ theorem bounded_of_boundedPoly {g : ℕ} {R : MvPolynomial (Option σ) ℤ}
     _ = 2 ^ (2 * g + 1) := by rw [← pow_add]; ring_nf
 
 end BoundedLaws
-
-open BoundedLaws in
-theorem boundedLaws_alt : BoundedLaws := by
-  intro σ τ g g' P Q
-  refine ⟨bounded_mono, bounded_zero g, bounded_X, fun m hm => bounded_C hm, bounded_neg, bounded_add,
-    bounded_mul, bounded_pow, bounded_pderiv, bounded_rename, card_support_le,
-    fun hP f hf => bounded_aeval hP f hf, fun s f hf => ⟨bounded_sum s f hf, bounded_prod s f hf⟩,
-    fun M hM => bounded_det M hM, fun R hR a => bounded_coeff_sumAlgEquiv hR a,
-    fun R hR => boundedPoly_optionEquivLeft hR, fun R hR => bounded_of_boundedPoly hR⟩
 
 end AbcNumberFields.V.EffectiveHeightInequalities

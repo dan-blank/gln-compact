@@ -12,6 +12,4 @@ def s0 : ℕ := cA + 3
 def mOf (l : ℕ) : ℕ := mB bC l
 def kapOf (l : ℕ) : ℕ := iteratedEliminationBound (2 * mOf l) (2 * (8 * (mOf l + 1) ^ 2 * (l + (cA + 2))))
 
-theorem s0_eq : s0 = 54 := rfl
-
 end AbcNumberFields.E.Cert

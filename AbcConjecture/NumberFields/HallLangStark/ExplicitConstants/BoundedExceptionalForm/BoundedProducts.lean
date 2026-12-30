@@ -35,15 +35,4 @@ theorem bounded_mul (hM : CoeffNormMul) {σ : Type} {P Q : MvPolynomial σ ℤ} 
 
 end BoundedProdOf
 
-open BoundedProdOf in
-theorem boundedProdOf : CoeffNormMul → BoundedProd := by
-  intro hM ι σ s f g hs
-  classical
-  induction s using Finset.induction_on with
-  | empty => simpa using (bounded_one (σ := σ))
-  | insert i s hi ih =>
-    rw [Finset.sum_insert hi, Finset.prod_insert hi]
-    exact bounded_mul hM (hs i (Finset.mem_insert_self i s))
-      (ih fun j hj => hs j (Finset.mem_insert_of_mem hj))
-
 end AbcNumberFields.LangStark.HallLangStarkExplicit.Sized

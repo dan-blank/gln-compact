@@ -144,11 +144,6 @@ def IsAdmissibleAtomAuxPrime (x : G.Atom dep (ι → ℤ)) : Prop := a.Adm x.y �
 def Ψ (z : ι → ℤ) (T : A.M.Sub Unit) : ℝ := Phi d a.q (a.mv z • a.Λ) T
 def stp (z : ι → ℤ) (s t : Blk dep → ℝ≥0) (b : ℝ) : UniformFamilySubobject₂ A n (BlockVariableName dep) :=
   fun P E => (K.S.ζ' P (auxiliaryPrimeFrame a.q a.Mx z E) (G.wt dep s t)).step b
-def WordReducesWithinAuxPrime (T : A.M.Sub Unit) (U : UniformFamilySubobject₂ A n (BlockVariableName dep)) (ϱ : ℝ) (c : ℕ) : Prop :=
-  A.Word T ∧ -d.deg T + 4 ≤ c * K.D₀ ∧ K.S.Most (c * K.μ) fun P => P ≠ a.q ∧
-    ∀ E, HatAt ((P : ℕ) ^ n) a.F E (90 * K.π) → ValLat.d1 (A.red P T) (U P E) ≤ ϱ
-def IsFixedByFamilyStabilizer₂ (U : UniformFamilySubobject₂ A n (BlockVariableName dep)) : Prop := ∀ P ∈ K.S.W, P ≠ a.q → ∀ E, Unif (fun ω α => E α ω) →
-  ∀ h : GG, (∀ α, variableMap₂ h (E α) = E α) → ((A.res P).act.hom h).app Unit (U P E) = U P E
 structure Vals where
   x : (Blk dep → ℝ≥0) → (Blk dep → ℝ≥0) → A.M.F
   lev : (Blk dep → ℝ≥0) → (Blk dep → ℝ≥0) → ℝ → ℤ

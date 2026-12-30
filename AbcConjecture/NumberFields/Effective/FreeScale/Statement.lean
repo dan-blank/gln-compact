@@ -67,10 +67,4 @@ def LevZeta : Prop := ∀ {A : Arith} {d : Degree A} {n : ℕ} (W : FreeScaleDat
   ∀ {σ : Type} [Fintype σ] [DecidableEq σ] (E : σ → NameSampleSpace → ZMod ((P : ℕ) ^ n)) a (β : σ → (ZMod ((P : ℕ) ^ n))ˣ),
     Unif (fun ω α => E α ω) → W.ζ P (fun α ω => β α * E α ω) a = W.ζ P E a
 
-def ExistsLev : Prop := ∀ {A : Arith} {d : Degree A} {n : ℕ} (W : FreeScaleData d n) (𝔖 : Finset ℝ),
-  (∀ z ∈ 𝔖, W.t ^ 2 ≤ z ∧ z ≤ 2 * W.J) → 100 * (n : ℝ) * 𝔖.card ≤ W.t ^ 3 →
-  ∃ S : Lev d n, Num S W.b W.J W.t ∧ S.sizes = 𝔖 ∧ S.c₀ = W.c₀ ∧ S.ζ = W.ζ ∧ S.ζ' = W.ζ'
-
-def ExistsLevOf : Prop := GoodWindowPrimes → LevLifts → WindowCurveBound → LevZeta → KapNum → ExistsLev
-
 end AbcNumberFields.E.FreeScale

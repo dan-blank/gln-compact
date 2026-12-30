@@ -73,23 +73,4 @@ theorem map_scaleS {W : Type} (g : W → V) (a : AbcNumberFields.Letter ι W) :
     rfl
 end Scale
 
-theorem wordValueModPrime_eq_eval_up : EvP := by
-  intro T s p _ _ W ζ σ E y' h0 b x
-  have hf : (fun v : PointWithRole T => fun l => ((y' v.1 l : ℤ) : ZMod (p ^ T.n))) 0 = 0 := funext h0
-  unfold G.evP up
-  rw [map_bind_eq]
-  refine congrArg (LatticeWord.eval _) (congrArg (fun F => LatticeWord.bind F x) (funext fun a => ?_))
-  exact (map_scaleS s (fun v : PointWithRole T => fun l => ((y' v.1 l : ℤ) : ZMod (p ^ T.n))) hf
-    (fun v => ((v, b) : PointWithRole T)) a).symm
-
-theorem rep_origin_eq_zero : ZeroRep := by
-  intro T Q J q y e p y' hWF hV hR l
-  have hy : y T.o l = 0 := by rw [hV.zero]; rfl
-  have he : e T.o l = 0 := by rw [hV.small T.o hWF.zero]; rfl
-  have h := hR T.o l
-  rw [hy, he, pow_zero, one_mul] at h
-  have h' : ((y' T.o l : ℤ) : ZMod (p ^ T.n)) = ((0 : ℤ) : ZMod (p ^ T.n)) :=
-    (ZMod.intCast_eq_intCast_iff _ _ _).2 (by rw [Nat.cast_pow]; exact h)
-  rw [h', Int.cast_zero]
-
 end AbcNumberFields.E.MachineQ

@@ -58,21 +58,6 @@ def MasterOWith : Prop := ∀ (γ α β σ : Type) [Fintype γ] [Fintype α] [Fi
       Family p _ n (specialize (s ∘ c) den) (fun l => specialize (s ∘ c) (num l)) e u τ γ' κ k) →
     HasForm κ (r * J) fun i => z (.inl (e i))
 
-def CalcOWideWith : Prop := ∀ (d : ℕ) (ι κ : Type) [Fintype ι] [Fintype κ] (n s k : ℕ), 0 < n → 0 < k →
-  ∃ ρ : ℝ, 1 ≤ G (d + card ι + card κ + n + s + k) * ρ ∧
-  ∀ (F : Type) [Field F] [NumberField F], finrank ℚ F = d →
-  ∀ (J : ℝ) (z : ι → 𝓞 F) (r : κ → MvPolynomial ι (𝓞 F)) (u : ℕ → ι) (g : ℕ → ℕ) (τ : ι → ℝ) (γ : ℕ → ℝ) (M : ℤ),
-    lD F ≤ ρ * J → (∀ l, lh (z l) ≤ τ l * J ∧ τ l ≤ k) →
-    (∀ i, (r i).totalDegree ≤ k ∧ (∀ a, lh ((r i).coeff a) ≤ ρ * J) ∧ eval z (r i) = 0) →
-    (∀ j < s, g j ≤ k ∧ 0 ≤ γ j ∧ γ j + 1 / k ≤ g j * (lp (Algebra.norm ℤ (z (u j))) / J)) → M ≠ 0 → lp M ≤ k * J →
-    ∃ (p : ℕ) (_ : Fact p.Prime) (σ : Fin d → (𝓞 F →+* WittVector p (JetTheory.Kb p))), ¬ (p : ℤ) ∣ M ∧ k < p ∧
-      (∀ x, ∏ i, σ i x = ((Algebra.norm ℤ x : ℤ) : WittVector p (JetTheory.Kb p))) ∧
-      ∀ Q ∈ null (ι := ι × Fin d) (κ := κ × Fin d) (φ := Unit) p (JetTheory.Kb p) n k
-        (fun q => eval₂ ((WittVector.map C).comp (σ q.2))
-          (fun l => uni p (fun _ : ι × Fin d => n) (JetTheory.Kb p) (l, q.2)) (r q.1))
-        (fun q => τ q.1) γ (fun j _ => (∏ i, bar p _ _ (X (u j, i))) ^ g j) s,
-        ev (JetTheory.Kb p) (fun _ : ι × Fin d => n) (fun q => σ q.2 (z q.1)) Q = 0
-
 def DescentStepWith : Prop := ∀ (d a c : ℕ) (Γ : Fin d → ℕ), ∃ k ≤ G (d + a + c + ∑ i, Γ i),
   ∀ (p : ℕ) [Fact p.Prime] (K ι : Type) [Field K] (n : ℕ)
   (I : Submodule K (Jet K n ι)) (g : Jet K n ι) (h ℓ t w v : Fin d → Jet K n ι), g ∈ weightedDegreeLE p _ K 1 c →
@@ -149,20 +134,10 @@ def InputExistsWith : Prop := ∀ (γ σ ν ζ φ : Type) [Fintype σ] [Fintype 
     ∀ k'' ≥ G g, Family p _ n (specialize c' den) (fun l => specialize c' (num l)) Free.coordinate (.inr (.inr 0)) τ
       (τ (.inl (.inr (.inr 1))) + s' + (n * k : ℕ) * s) e k''
 
-def CalcOWideWithOf : Prop := ∀ G G', Lift G G' → CalcOWith G → CalcOWideWith G'
-def DescentStepWithOf : Prop := ∀ G G', Lift G G' → DescentStepWith G'
 def StagesAlgebraWithOf : Prop := RationalSystemLocalFacts → ∀ G G', Lift G G' → DescentStepWith G → StagesAlgebraWith G'
-def SpecializeBoundWithOf : Prop := ∀ G G', Lift G G' → SpecializeBoundWith G'
-def LatticesWithOf : Prop := SharpDiscriminant.Core.IndependentOfNoShortDual → ∀ G G', Lift G G' →
-  SmallResidueWith G' ∧ ShortMultiplesOWith G'
-def StagesWithOf : Prop := Prescribed → ∀ G G', Jump 1 G G' → CalcOWideWith G → StagesAlgebraWith G →
-  ShortMultiplesOWith G → SpecializeBoundWith G → StagesWith G'
-def FamilyRetractionWithReduction : Prop := RationalSystemLocalFacts → ∀ G G', Lift G G' → FamilyRetractionWith G'
 def MasterOWithOf : Prop := ∀ G G', Lift G G' → FamilyRetractionWith G → SpecializeBoundWith G → StagesWith G →
   MasterOWith G'
 def MergeWithOf : Prop := Prescribed → CommonDenominator → ∀ G G', Lift G G' → SmallResidueWith G → MergeWith G'
-def SystemExistsWithOf : Prop := ∀ G G', Lift G G' → SystemExistsWith G'
-def InputExistsWithOf : Prop := RationalSystemLocalFacts → ∀ G G', Lift G G' → SpecializeBoundWith G → InputExistsWith G'
 def BoundedAssemblyReduction : Prop := CommonDenominator → ∀ G G', Lift G G' → MasterOWith G → MergeWith G →
   SystemExistsWith G → InputExistsWith G → SpecializeBoundWith G → QuotHeight G → ProductFormulaWith G' (· = 1)
 

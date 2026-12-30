@@ -1,5 +1,4 @@
 import AbcConjecture.NumberFields.Vojta.TripleExponential.ProductFormula
-import AbcConjecture.NumberFields.Vojta.Cover.Main
 import AbcConjecture.NumberFields.DegreeFreeVojta.CoverGenericIdentity
 
 noncomputable section

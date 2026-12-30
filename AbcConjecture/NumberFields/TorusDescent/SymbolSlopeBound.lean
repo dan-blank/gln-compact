@@ -1,6 +1,5 @@
 module
 public import AbcConjecture.NumberFields.TorusDescent.Saturation
-public import AbcConjecture.NumberFields.SharpDiscriminant.StateDescent.Places
 
 @[expose] public section
 
@@ -41,11 +40,6 @@ def SlopeMinor : Prop := ∀ (F L : Type) [Field F] [NumberField F] [Field L] [C
   (∀ b, ∃ γ, IsArc (charCoeff d x₀) (v b) γ) →
     ∃ A : Fin s → Fin d, (Matrix.of fun b a => σ (A a) (slope x₀ (v b))).det ≠ 0
 
-def LatticeRows : Prop := ∀ (ι : Type) (s q : ℕ) (x : ι → ℚ) (V : Matrix (Fin (s + 1)) ι ℚ)
-  (C : Matrix (Fin (s + 1)) (Fin (s + 1)) ℚ), q.Prime → (∀ a, InLattice q x ((C * V) a)) →
-    ∃ (C' : Matrix (Fin (s + 1)) (Fin (s + 1)) ℚ) (a₀ : Fin (s + 1)), C'.det = C.det ∧ InLattice q x ((C' * V) a₀) ∧
-      ∀ a ≠ a₀, ∀ l, 0 ≤ padicValRat q ((C' * V) a l / x l)
-
 def SlopeGain : Prop := ∀ (F ι : Type) [Field F] [NumberField F] (d s e : ℕ) (x₀ : F) (v : Matrix (Fin s) (Fin d) ℚ)
   (x : ι → ℚ) (V : Matrix (Fin s) ι ℚ), Module.finrank ℚ F = d → x₀ ≠ 0 → x₀ ≠ 1 → LinearIndependent ℚ v.row →
   (∀ c : Fin s → ℚ, ∃ γ, IsArc (charCoeff d x₀) (fun l => ∑ b, c b * v b l) γ) →
@@ -56,16 +50,4 @@ def SlopeGain : Prop := ∀ (F ι : Type) [Field F] [NumberField F] (d s e : ℕ
 
 def ArcRootsOf : Prop := SymbolSizes → SymbolsSplit → ArcRoots
 def SlopeBoundsOf : Prop := SymbolSizes → ArcRoots → RootDerivative → RootDerivativeTame → SlopeBounds
-def SlopeMinorOf : Prop := ArcRoots → SlopeMinor
-def SlopeGainOf : Prop := SlopeBounds → SlopeMinor → LatticeRows → SlopeGain
-def SymbolsOf : Prop := SymbolSizes → SlopeGain → Symbols
-
-theorem symbols_of (h₀ : SeriesRoot) (h₁ : SymbolSizes) (h₂ : CriticalBound) (h₃ : CompanionRoots) (h₄ : SymbolsSplitOf)
-    (h₅ : RootDerivativeOf) (h₆ : ArcRootsOf) (h₇ : SlopeBoundsOf) (h₈ : SlopeMinorOf) (h₉ : LatticeRows)
-    (h₁₀ : SlopeGainOf) (h₁₁ : SymbolsOf) : Symbols :=
-  have split := h₄ h₀ h₃
-  have roots := h₅ h₃ split h₂
-  have arcs := h₆ h₁ split
-  h₁₁ h₁ (h₁₀ (h₇ h₁ arcs roots.1 roots.2) (h₈ arcs) h₉)
-
 end AbcNumberFields.TorusTowers

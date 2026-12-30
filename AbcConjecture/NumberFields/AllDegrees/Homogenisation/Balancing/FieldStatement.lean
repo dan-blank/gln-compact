@@ -25,11 +25,4 @@ def BalancedPick : Prop :=
     lh U ≤ lh u + Real.log (9 * placeRadius F) ∧ lh V ≤ lh u + Real.log (9 * placeRadius F) ∧
     lh M ≤ Real.log (9 * placeRadius F ^ 2) ∧ logNorm M ≤ Real.log (9 * placeRadius F ^ 2)
 
-def ThresholdNumbers : Prop :=
-  ∀ (F : Type) [Field F] [NumberField F] (B : ℕ → ℕ) (k : ℕ) (J : ℝ), 1 ≤ k →
-    threshold (balanceBound B k) F ≤ J →
-    2 ≤ placeRadius F ∧ 0 < J ∧ threshold (B (balancedDegreeBound k)) F ≤ 2 * J ∧
-    (B (balancedDegreeBound k) : ℝ) * Real.log (9 * placeRadius F ^ 2) ≤ 2 * J ∧
-    k * Real.log (9 * placeRadius F ^ 2) ≤ J ∧ Real.log (9 * placeRadius F) ≤ J / 4
-
 end AbcNumberFields.DegreeFree.Homog.Balance

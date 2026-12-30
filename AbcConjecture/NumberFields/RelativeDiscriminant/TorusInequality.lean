@@ -100,15 +100,8 @@ def TorusInequality : Prop := ∀ (F : Type) [Field F] [NumberField F] (σ : Typ
   (Q + 2) ^ G g * (height c + Λ + scaleLoss (G g) F) ≤ J → ∑ l, ht (x l) ≤ K * J → LatticeGain x V (J / k) →
     HasRelation (G g) (J / (Q + 1)) fun i => x (.inl (𝓛.e i))
 
-def TorusWith : Prop := ∀ (F : Type) [Field F] [NumberField F] (K k L Q s r : ℕ) (𝓛 : Locus (Fin s) r) (c : 𝓛.γ → F)
-  (x : Fin s ⊕ Fin r → F) V A (J : ℝ), 0 < k → k ≤ 2 ^ L → 0 < s → 0 < r → s + r ≤ K → 𝓛.s = s → 𝓛.Size (2 ^ 2 ^ L) →
-  At 𝓛 c x V A → ((Q + 2) ^ 2 ^ 2 ^ nextLog K k L : ℕ) * (height c + scaleLoss (2 ^ 2 ^ nextLog K k L) F) ≤ J →
-  ∑ l, ht (x l) ≤ K * J → LatticeGain x V (J / k) → HasRelation (2 ^ 2 ^ nextLog K k L) (J / (Q + 1)) (x ∘ .inl)
-
 def ChartChoiceOf : Prop := Uniformiser → ArchimedeanScale → ChartChoice
 def ChartModelOf : Prop := BoundedLaws → PolyDominatingIterateLaws → ∀ a G G', Four.Step a G G' → ModelAtPoint a G → ChartModel a G'
 def TorusInequalityOf : Prop := ScaleLossLaws → PolyDominatingIterateLaws → ChartChoice → ChartSections → ∀ a G G', Four.Step a G G' →
   ChartModel a G → MonomialFormula a G → TorusInequality a G'
-def TorusOf : Prop := ScaleLossLaws → PolyDominatingIterateLaws → (∀ a, TorusInequality a (level a 8)) → TorusWith
-
 end AbcNumberFields.Relative

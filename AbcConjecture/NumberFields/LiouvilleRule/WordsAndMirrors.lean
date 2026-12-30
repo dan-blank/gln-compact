@@ -60,9 +60,6 @@ theorem lin_vol : lin (Pi.single β 1) (Pi.single β 1) ω = vv ω β := by
 theorem lin_x : lin 0 (Pi.single β 1) ω = (ω β).2 := by
   simp [lin, Pi.single_apply, apply_ite NNReal.toReal]
 
-theorem lin_sum : lin 0 1 ω = ∑ β, (ω β).2 := by
-  simp [lin]
-
 theorem meas_vol (a : ℝ) : MeasurableSet {ω : Lv B | a ≤ vv ω β} :=
   measurableSet_le measurable_const ((measurable_pi_apply β).comp measurable_levelCoord)
 theorem meas_x : MeasurableSet {ω : Lv B | 0 ≤ (ω β).2} :=
@@ -71,9 +68,6 @@ end Forms
 
 section Blocks
 variable {ι : Type} [Fintype ι] [DecidableEq ι] {dep : ι → ℕ}
-
-theorem nonempty_blk (hι : Nonempty ι) (hdep : ∀ l, 0 < dep l) : Nonempty (Blk dep) :=
-  ⟨⟨(hι.some, 0), hdep hι.some⟩⟩
 
 theorem nb_eq_card_above₂ (T : Finset ι) : nb dep T = (above dep T).card := by
   unfold nb above Blk.l
@@ -214,20 +208,6 @@ theorem ind_res (hdep : ∀ l, dep l ≤ n) (y : ι → ℤ) (w : ι → ℝ) (�
     WittJets.WittPolynomials.truncate_integerPoint_eq_of_modEq (val_cast_modEq (hdep l) _).symm
 
 variable (p dep) {V : Type} (N : ℝ)
-theorem mirror_residue_eq (hdep : ∀ l, dep l ≤ n) (y : V → ι → ℤ) (a : Letter ι V) :
-    mir p dep N (fun v l => (((y v l : ZMod (p ^ n))).val : ℤ)) a = mir p dep N y a := by
-  cases a with
-  | t z T θ =>
-    exact congrArg (WittJets.WittPolynomials.ann p dep _ N)
-      (WittJets.WittPolynomials.indGt_congr fun l _ =>
-        WittJets.WittPolynomials.truncate_integerPoint_eq_of_modEq (val_cast_modEq (hdep l) _))
-  | c ω γ => rfl
-
-theorem relDimension_residue_eq (hdep : ∀ l, dep l ≤ n) (y : V → ι → ℤ) (x x' : LatticeWord (Letter ι V)) :
-    dr p dep N (fun v l => (((y v l : ZMod (p ^ n))).val : ℤ)) x x' = dr p dep N y x x' := by
-  have e : mir p dep N (fun v l => (((y v l : ZMod (p ^ n))).val : ℤ)) = mir p dep N y :=
-    funext (mirror_residue_eq p dep N hdep y)
-  rw [dr, dr, e]
 end Mirror
 
 end ScaleWordMirrors

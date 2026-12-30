@@ -9,7 +9,4 @@ def RelativeAt (r n C E : ℕ) : Prop := ∀ (k F : Type) [Field k] [NumberField
     ht x ≤ (1 + 1 / ((n : ℝ) + 1)) * (normalizedLogRadical x + Real.log |(discr F : ℝ)| / finrank ℚ F) +
       C * (Real.log |(discr k : ℝ)| / finrank ℚ k + (1 + Real.log (finrank ℚ k)) ^ E)
 
-def AbcRelative : Prop := ∀ r n : ℕ, RelativeAt r n (tower 3 ((r + 3).factorial ^ (80 * (r + 1)) * (n + 2) ^ (r + 1)))
-  (tower 2 ((r + 3).factorial ^ (80 * (r + 1)) * (n + 2) ^ (r + 1)))
-
 end AbcNumberFields.Relative

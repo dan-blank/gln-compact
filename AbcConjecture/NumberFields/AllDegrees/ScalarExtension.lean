@@ -126,24 +126,4 @@ structure IsBuiltOn {A : Arith} {𝔽 : Type} [Field 𝔽] [NumberField 𝔽] {�
   tau : ∀ ℓ ι κ [Fintype ι] [Fintype κ] (t : Matrix κ ι ℤ) (S : B.M.Sub ι),
     finrank ℚ 𝔽 * B.tauAtE ℓ t S = A.tauAtE ℓ (amplify (Fin (finrank ℚ 𝔽)) t) (st.e ι S)
 
-def ArithOverOf : Prop := ExistsPower → PowerAct → ForAllOver fun {A} {𝔽} _ _ {ω} E => E.WordLaws →
-  (E.ScalarIndex fun _ _ _ => True) → E.RedLength → E.RedLaws → E.RedSum →
-  ∃ B : ArithOver A 𝔽, Nonempty (IsBuiltOn (ω := ω) B)
-
-def DegreeOverOf : Prop := ∀ (A : Arith) (d : Degree A) (𝔽 : Type) [Field 𝔽] [NumberField 𝔽]
-  (ω : Basis (Fin (finrank ℚ 𝔽)) ℤ (𝓞 𝔽)) (B : ArithOver A 𝔽), IsGoodBasis 𝔽 ω → IsBuiltOn (ω := ω) B →
-  Nonempty (DegreeOver d B)
-
-theorem existsOver_of (basis : ExistsGoodBasis) (power : ExistsPower) (act : PowerAct) (stable : ExistsStablePart)
-    (party : ExistsPartitionModelExtensionParty) (char : NormCharacter) (prime : PairPrime) (words : WordLawsHold) (sw : ScalarIndexWords)
-    (sa : ScalarIndexAll) (rl : RedLengthOf) (rw : RedLawsHold) (rs : RedSumOf) (arith : ArithOverOf)
-    (degree : DegreeOverOf) : ExistsOver := by
-  intro A d 𝔽 _ _ frob
-  obtain ⟨ω, good⟩ := basis 𝔽
-  obtain ⟨E⟩ := party stable A.toLeveledPartitionPartyModel 𝔽 ω
-  have all := sa words (sw char words)
-  obtain ⟨B, ⟨built⟩⟩ := arith power act A 𝔽 ω E (words A 𝔽 ω E) (all A 𝔽 ω E) (rl prime all A 𝔽 ω E frob) (rw A 𝔽 ω E)
-    (rs prime A 𝔽 ω E)
-  exact ⟨B, degree A d 𝔽 ω B good built⟩
-
 end AbcNumberFields.DegreeFree

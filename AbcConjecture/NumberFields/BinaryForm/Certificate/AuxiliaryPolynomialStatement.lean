@@ -25,10 +25,4 @@ def LineExponent : Prop :=
       a ∈ (ev K _ (framePoint p K m (θ v) e) (D p K I Q)).support →
       μ₁ * e - (μ₂ + 2 * T * e) - (e + m + 1) * AuxiliaryOrder.wt p I ≤ a (u0 m)
 
-def DegOneWeight : Prop :=
-  ∀ (p : ℕ) [Fact p.Prime] (m : ℕ) (a : Mon (constDepth 2 (m + 1))),
-    deg p 1 a = (Finsupp.weight (WittJetsTheory.variableWeight p) (a.mapDomain fun v : Var (constDepth 2 (m + 1)) => v.1) : ℝ) / (p : ℝ) ^ m
-
-def ClassOfAux : Prop := ∀ q c m l : ℕ, AuxExists 2 q c m l → ClassNonzero q (c + 2) m l
-
 end AbcNumberFields.BinaryForm.Cert

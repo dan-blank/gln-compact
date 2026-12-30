@@ -15,18 +15,7 @@ def toRel3 {R : Type} [CommRing R] (G : (MvPolynomial (Fin 2) R)[X]) : MvPolynom
 
 section
 variable {K : Type} [Field K]
-def dehomogeniseForm (Δ : BinaryFormRing K) : K[X] := MvPolynomial.aeval ![(1 : K[X]), (Polynomial.X : K[X])] Δ
-def dehomogenise₂ (G : (BinaryFormRing K)[X]) : K[X][X] := G.map (MvPolynomial.aeval ![(1 : K[X]), (Polynomial.X : K[X])]).toRingHom
-def dehomogeniseTernary (C0 : MvPolynomial (Fin 3) K) : K[X][X] :=
-  MvPolynomial.aeval ![(1 : K[X][X]), (Polynomial.X : K[X][X]), Polynomial.C (Polynomial.X : K[X])] C0
-def homE (a e : ℕ) (u : K[X][X]) : B3 K :=
-  u.sum fun i c => c.sum fun j k => (MvPolynomial.C k : B3 K) * MvPolynomial.X ((0 : Fin 3), (0 : Fin 2)) ^ (e - j - a * i) *
-    MvPolynomial.X ((2 : Fin 3), (0 : Fin 2)) ^ j * MvPolynomial.X ((1 : Fin 3), (0 : Fin 2)) ^ i
 def T1 (p : ℕ) : B3 K := MvPolynomial.X (0, 0) ^ p * MvPolynomial.X (2, 1) - MvPolynomial.X (2, 0) ^ p * MvPolynomial.X (0, 1)
-def S1p (p a : ℕ) : B3 K :=
-  MvPolynomial.X (0, 0) ^ p * MvPolynomial.X (1, 1) - (a : B3 K) * MvPolynomial.X (1, 0) ^ p * MvPolynomial.X (0, 1)
-def HomogenisedSum (p a N : ℕ) (q qs qt : K[X][X]) : B3 K :=
-  homE a (WeightDegree p a N) q + homE a (WeightDegree p a N - (a + 1) * p) qs * S1p p a + homE a (WeightDegree p a N - 2 * p) qt * T1 p
 end
 
 def pj {B : Type} [CommRing B] (nab : B → B) (g u : B) : ℕ → B
@@ -61,34 +50,6 @@ structure Lift (p : ℕ) [Fact p.Prime] (K : Type) [Field K] (a N : ℕ) (Gw : (
   dC : ∀ j, MvPolynomial.pderiv j C0 = MvPolynomial.pderiv j (MvPolynomial.map wittReduction (toRel3 Gw)) ^ p *
       MvPolynomial.X j ^ (p - 1) - MvPolynomial.map wittReduction (toRel3 Gw) ^ (p - 1) * MvPolynomial.pderiv j (MvPolynomial.map wittReduction (toRel3 Gw))
 
-def AffineDataAt : Prop := ∀ (p : ℕ) [Fact p.Prime] (K : Type) [Field K] [IsAlgClosed K] [CharP K p] (a N : ℕ)
-  (Gw : (MvPolynomial (Fin 2) (WittVector p K))[X]) (C0 : MvPolynomial (Fin 3) K), Lift p K a N Gw C0 →
-  ∃ b : K[X][X], Aff p a N (dehomogenise₂ (Gw.map (MvPolynomial.map wittReduction))) b (dehomogeniseTernary C0)
-    (dehomogeniseForm (res (Gw.map (MvPolynomial.map wittReduction)) (derivative (Gw.map (MvPolynomial.map wittReduction)))))
-
-def HomogeneousRep : Prop := ∀ (p : ℕ) [Fact p.Prime] (K : Type) [Field K] [IsAlgClosed K] [CharP K p] (a N : ℕ)
-  (Gw : (MvPolynomial (Fin 2) (WittVector p K))[X]) (C0 : MvPolynomial (Fin 3) K) (b : K[X][X]),
-  Lift p K a N Gw C0 → 12 * a * N ^ 2 < p →
-  Aff p a N (dehomogenise₂ (Gw.map (MvPolynomial.map wittReduction))) b (dehomogeniseTernary C0)
-    (dehomogeniseForm (res (Gw.map (MvPolynomial.map wittReduction)) (derivative (Gw.map (MvPolynomial.map wittReduction))))) →
-  ∀ q qs qt R R' : K[X][X],
-    Rep p (dehomogenise₂ (Gw.map (MvPolynomial.map wittReduction))) b (dehomogeniseTernary C0)
-      (dehomogeniseForm (res (Gw.map (MvPolynomial.map wittReduction)) (derivative (Gw.map (MvPolynomial.map wittReduction))))) q qs qt R R' →
-    HasSmallNorm p a N (k1 p N : ℤ) R R' → HasWeightedDegreeLE a (WeightDegree p a N : ℕ) q → HasWeightedDegreeLE a ((WeightDegree p a N : ℤ) - (a + 1) * p) qs →
-    HasWeightedDegreeLE a ((WeightDegree p a N : ℤ) - 2 * p) qt →
-    (HomogenisedSum p a N q qs qt).IsWeightedHomogeneous (w6 a p) (WeightDegree p a N) ∧
-    lv0 K (MvPolynomial.rename ![(0 : Fin 3), 2]
-        (res (Gw.map (MvPolynomial.map wittReduction)) (derivative (Gw.map (MvPolynomial.map wittReduction))))) ^ p * HomogenisedSum p a N q qs qt ∈
-      Ideal.span {MvPolynomial.X (0, 0) ^ (WeightDegree p a N + k1 p N), lv0 K (toRel3 (Gw.map (MvPolynomial.map wittReduction))),
-        (MvPolynomial.eval₂ (WittVector.map MvPolynomial.C) (u3 p K) (toRel3 Gw)).coeff 1} ∧
-    ∀ ξ : Fin 3 × Fin 2 → K, MvPolynomial.eval ξ (lv0 K (toRel3 (Gw.map (MvPolynomial.map wittReduction)))) = 0 →
-      MvPolynomial.eval ξ ((MvPolynomial.eval₂ (WittVector.map MvPolynomial.C) (u3 p K) (toRel3 Gw)).coeff 1) = 0 →
-      ξ (0, 0) ≠ 0 →
-      MvPolynomial.eval ![ξ (0, 0), ξ (2, 0)] (res (Gw.map (MvPolynomial.map wittReduction)) (derivative (Gw.map (MvPolynomial.map wittReduction)))) ≠ 0 →
-      at2 R (ξ (2, 0) / ξ (0, 0)) (ξ (1, 0) / ξ (0, 0) ^ a) +
-        at2 R' (ξ (2, 0) / ξ (0, 0)) (ξ (1, 0) / ξ (0, 0) ^ a) * (MvPolynomial.eval ξ (T1 p) / ξ (0, 0) ^ (2 * p)) ≠ 0 →
-      MvPolynomial.eval ξ (HomogenisedSum p a N q qs qt) ≠ 0
-
 def Projector : Prop := ∀ (p : ℕ) [Fact p.Prime] (K : Type) [Field K] [CharP K p] (B : Type) [CommRing B] [IsDomain B]
   [Algebra K B] (nab : Derivation K B B) (g w0 w1 : B), g ≠ 0 → nab w0 = g → nab w1 = -(w0 ^ (p - 1) * g) →
   (∀ c u : B, nab c = 0 → proj p nab g w0 (c * u) = c * proj p nab g w0 u) ∧
@@ -110,11 +71,5 @@ def CoprimeForms : Prop := ∀ (K : Type) [Field K] (Δ : MvPolynomial (Fin 2) K
   MvPolynomial.eval ![0, 1] Δ ≠ 0 → T * δ + n ≤ L → ∀ F : MvPolynomial (Fin 2) K, F.IsHomogeneous L →
   ∃ A B : MvPolynomial (Fin 2) K, F = A * Δ ^ T + B * MvPolynomial.X 0 ^ (n + 1) ∧
     A.IsHomogeneous (L - T * δ) ∧ B.IsHomogeneous (L - (n + 1))
-
-def JetAlgebraOfLaws : Prop := WeightLaws → CharpolyWeight → RankBound → SmallRep → RepDerivation → NoTangentSolution → PointRep → RepWeights → WittCarry → AffineDataAt → HomogeneousRep → Projector → ProjectorWeight → HomogeneousCofactors → CoprimeForms → AlgOne
-
-theorem algOne_of (h0 : WeightLaws) (h0' : CharpolyWeight) (h1 : RankBound) (h2 : SmallRep) (h3 : RepDerivation) (h4 : NoTangentSolution) (h5 : PointRep) (h6 : RepWeights) (h7 : WittCarry)
-    (h8 : AffineDataAt) (h9 : HomogeneousRep) (h10 : Projector) (h10w : ProjectorWeight) (h11 : HomogeneousCofactors) (h12a : CoprimeForms) (h12 : JetAlgebraOfLaws) : AlgOne :=
-  h12 h0 h0' h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h10w h11 h12a
 
 end AbcNumberFields.D

@@ -5,30 +5,6 @@ namespace AbcNumberFields.Torelli
 open Complex MeasureTheory Set Filter Metric
 open scoped Manifold ContDiff InnerProductSpace Topology ComplexConjugate Real
 
-theorem basic_punct_conn (c : ℂ) (r : ℝ) : IsPreconnected (ball c r \ {c}) := by
-  have e : ball c r \ {c} = (fun x : ℝ × ℝ => c + (x.1 : ℂ) * exp (x.2 * I)) '' (Ioo 0 r ×ˢ univ) := by
-    ext w
-    constructor
-    · rintro ⟨hw, hne⟩
-      have hne' : w - c ≠ 0 := sub_ne_zero.2 hne
-      refine ⟨(‖w - c‖, arg (w - c)), ⟨⟨norm_pos_iff.2 hne', ?_⟩, mem_univ _⟩, ?_⟩
-      · rwa [mem_ball, dist_eq_norm] at hw
-      · simp only
-        rw [norm_mul_exp_arg_mul_I]; ring
-    · rintro ⟨⟨t, θ⟩, ⟨⟨ht0, htr⟩, -⟩, rfl⟩
-      have hn : ‖(t : ℂ) * exp (θ * I)‖ = t := by
-        rw [norm_mul, norm_exp_ofReal_mul_I, mul_one, Complex.norm_real, Real.norm_eq_abs, abs_of_pos ht0]
-      refine ⟨?_, ?_⟩
-      · rw [mem_ball, dist_eq_norm]; simp only [add_sub_cancel_left]; rw [hn]; exact htr
-      · intro h
-        have h2 : (t : ℂ) * exp (θ * I) = 0 := by simpa using h
-        have := congrArg norm h2
-        rw [hn, norm_zero] at this
-        linarith
-  rw [e]
-  refine (isPreconnected_Ioo.prod isPreconnected_univ).image _ (Continuous.continuousOn ?_)
-  fun_prop
-
 namespace Surf
 variable {S : Surf} {ψ : ℂ → S.C} {U : Set ℂ} {z : ℂ} {P : S.C} {a b : S.C → ℂ} {p q p' q' : ℤ} {n : ℕ}
 

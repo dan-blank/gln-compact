@@ -14,7 +14,4 @@ def WitnessBoxAt : Prop := ∀ (p : ℕ) [Fact p.Prime] [NeZero p] (W : JetTheor
     IsWitness ξ κ Z w top bot N s a b₁ c₁ → IsWitness ξ κ Z w top bot N s a b₂ c₂ →
     IsWitness ξ κ Z w top bot N s a (b₁ + b₂) (c₁ ⊞₂ c₂)
 
-def CurveLawOfDistinctNodes : Prop := CurveLabelLip → CurveFromWitness → WitnessBoxAt → WitnessConst → PlaneWitness →
-  PlaneCurveOf → Continued.OrbitCongrAll → CurveLawOf
-
 end AbcNumberFields.DegreeFree.Continued.Curve

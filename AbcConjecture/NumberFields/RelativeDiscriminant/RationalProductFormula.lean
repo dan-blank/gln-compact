@@ -55,8 +55,4 @@ def RationalConclusion : Prop := ScaleLossLaws → BalancedDenominator →
 
 def RationalPowerFromParts : Prop := RationalLevels → RationalConclusion → RationalPowerOf
 
-theorem rationalPowerOf_of_parts (levels : RationalLevels) (conclusion : RationalConclusion)
-    (parts : RationalPowerFromParts) : RationalPowerOf :=
-  parts levels conclusion
-
 end AbcNumberFields.Relative

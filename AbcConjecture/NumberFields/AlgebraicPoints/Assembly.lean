@@ -1,6 +1,34 @@
-import AbcConjecture.NumberFields.RelativeDiscriminant.Main
+import AbcConjecture.NumberFields.RelativeDiscriminant.Assembly
+import AbcConjecture.NumberFields.RelativeDiscriminant.CalculusAtEmbedding
+import AbcConjecture.NumberFields.RelativeDiscriminant.PolynomialConstants
+import AbcConjecture.NumberFields.RelativeDiscriminant.RescaledProductFormula
+import AbcConjecture.NumberFields.RelativeDiscriminant.StagesPowerRatio
+import AbcConjecture.NumberFields.RelativeDiscriminant.OnePlaceProductFormula
+import AbcConjecture.NumberFields.RelativeDiscriminant.StageDeductions
+import AbcConjecture.NumberFields.RelativeDiscriminant.CoverProductFormula
+import AbcConjecture.NumberFields.RelativeDiscriminant.MonomialProductFormula
+import AbcConjecture.NumberFields.RelativeDiscriminant.ChartChoice
+import AbcConjecture.NumberFields.RelativeDiscriminant.ChartModel
+import AbcConjecture.NumberFields.RelativeDiscriminant.TorusChartEstimate
+import AbcConjecture.NumberFields.HeightInequalities.Relative.ArcRoots
+import AbcConjecture.NumberFields.HeightInequalities.Relative.PlacesOver
+import AbcConjecture.NumberFields.RelativeDiscriminant.EtaleFormalArc
+import Mathlib.Analysis.Normed.Ring.Basic
+import Mathlib.Algebra.MvPolynomial.Degrees
+import Mathlib.Algebra.Order.AbsoluteValue.Basic
+import Mathlib.Algebra.MvPolynomial.Eval
+import Mathlib.Algebra.Order.Ring.IsNonarchimedean
+import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
+import Mathlib.NumberTheory.Height.Basic
+import Mathlib.RingTheory.MvPolynomial.Symmetric.Defs
+import Mathlib.LinearAlgebra.Eigenspace.Charpoly
+import Mathlib.LinearAlgebra.Eigenspace.Minpoly
+import Mathlib.LinearAlgebra.Charpoly.ToMatrix
+import Mathlib.RingTheory.Trace.Basic
+import Mathlib.FieldTheory.IsAlgClosed.Spectrum
+import AbcConjecture.NumberFields.RelativeDiscriminant.StateSystem.Defs
+import AbcConjecture.NumberFields.HeightInequalities.Towers.Symbols.SlopeBoundStatements
 import AbcConjecture.NumberFields.AlgebraicPoints.PairStatements
-import AbcConjecture.NumberFields.HeightInequalities.AlgebraicPoints.ProductFormula.VojtaInequality
 import AbcConjecture.NumberFields.HeightInequalities.Effective.GenericPoint.RelativeLift
 import AbcConjecture.NumberFields.HeightInequalities.Towers.Descent.DescentRatios
 import AbcConjecture.NumberFields.HeightInequalities.Towers.Descent.TangentQuotients
@@ -17,21 +45,14 @@ import AbcConjecture.NumberFields.HeightInequalities.Towers.NormalFields.Systems
 import AbcConjecture.NumberFields.Vojta.Bertini.DualDerivations
 import AbcConjecture.NumberFields.Vojta.Bertini.DerivationExtensionality
 import AbcConjecture.NumberFields.Vojta.Bertini.DiscreteValuation
-import AbcConjecture.NumberFields.Vojta.Bertini.Main
 import AbcConjecture.NumberFields.Vojta.Bertini.Normalisation
 import AbcConjecture.NumberFields.Vojta.Bertini.ValuationRings
 import AbcConjecture.NumberFields.Vojta.Bertini.DiscretePole
-import AbcConjecture.NumberFields.Vojta.Charts.TruncatedCountingFunction
-import AbcConjecture.NumberFields.Vojta.Charts.SumOverPlaces
 import AbcConjecture.NumberFields.Vojta.Effective.Polynomials.MinimalPolynomialDegree
 import AbcConjecture.NumberFields.Vojta.TripleExponential.Main
 import AbcConjecture.NumberFields.Vojta.TripleExponential.Jets.GrowthFunctions
 import AbcConjecture.NumberFields.Vojta.TripleExponential.RationalPoints
-import AbcConjecture.NumberFields.Vojta.TripleExponential.RationalPoints.CoverQuotientBounds
-import AbcConjecture.NumberFields.Vojta.TripleExponential.RationalPoints.MorphismHeight
-import AbcConjecture.NumberFields.Vojta.TripleExponential.RationalPoints.QuotientCalculus
-import AbcConjecture.NumberFields.Vojta.TripleExponential.RationalPoints.PlacesBound
-import AbcConjecture.NumberFields.Vojta.TripleExponential.RationalPoints.FunctionFieldPoint
+import AbcConjecture.NumberFields.Vojta.GaussMap.PlacesBound
 import AbcConjecture.NumberFields.Vojta.SharpDiscriminant.FrameInequality.RankOneDeterminant
 import AbcConjecture.NumberFields.Vojta.SmallRelationDescent.FrameSumBound
 
@@ -50,14 +71,6 @@ structure FrameStages : Prop where
   gain : GainOfFramesOf
   torus : IntoTorus
   frames : FramesOf
-
-structure PairStages : Prop where
-  quot : QuotFramesOf
-  gradient : GradientBoundOf
-  hypersurface : HypersurfaceOf
-  field : FieldFramesOf
-  dual : VojtaDualOf
-  terms : TermsOf
 
 open Relative in
 theorem torusInequality_level_nine (a : ℕ) : Relative.TorusInequality a (level a 9) :=
@@ -94,13 +107,5 @@ theorem framesTower_of (t : FrameStages) : FramesTower :=
           systems.1 systems.2)
         (torusInequality_level_nine a) (t.next EffectiveHeightInequalities.Descent.cut a _ _ (step_level (i := 0) polyDominatingIterateLaws₂)))
       (t.isolated a _ _ (step_level (i := 2) polyDominatingIterateLaws₂) (leaf_level s a s.root 1) (etaleParameters_of s a 0))
-
-theorem allPointsTower_of (t : PairStages) (frames : FramesTower) : AllPointsTower :=
-  have s := Fibre.fibreStages polyDominatingIterateLaws₂
-  ⟨VojtaExplicitBounds.vojtaWithOf Bertini.dualExists Bertini.derivationExt _
-      (t.dual scaleLossLaws polyDominatingIterateLaws₂ Charts.sumOverPlaces Charts.countOverPlaces leafPairCalculus_holds s.kernel
-        s.parameters pairPointOf_holds boundsOfCoverQuotOf_holds t.field t.quot frames),
-    t.hypersurface scaleLossLaws polyDominatingIterateLaws₂ leafPlacesBoundWith_holds t.quot t.gradient
-      (formsHeightPowerOf_holds nullstellensatz) frames, t.terms scaleLossLaws t.quot frames⟩
 
 end AbcNumberFields.Points

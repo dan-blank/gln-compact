@@ -77,9 +77,6 @@ def SituationDictionaryAt {ι : Type} [Fintype ι] [DecidableEq ι] (dep : ι �
     |ValLat.rel (x.eval Z) (y.eval Z) - S.X.l0 S.P * (relativeFinrank (x.eval b) (y.eval b) /
       Module.finrank (PrimeFieldClosure₂ S.p) (WittPolynomials.TruncatedDistribution S.p dep (PrimeFieldClosure₂ S.p) S.P.N))| ≤ C * (wordSize₂ x + wordSize₂ y) * S.P.ε * S.X.l0 S.P
 
-def SituationDictionaryExplicit : Prop :=
-  ∀ {ι : Type} [Fintype ι] [DecidableEq ι] (dep : ι → ℕ), SituationDictionaryAt dep (dictionaryConst (nb dep)) 1
-
 def ExplicitParameterExistence : Prop := ∀ (B : Type) [Fintype B] (j : B → ℕ) (n : ℕ) (ε : ℝ), 0 < ε →
   100 * (Fintype.card B + 1) * ε ≤ 1 → 1 ≤ n → (∀ β, j β + 1 ≤ n) →
   0 < aPar (Fintype.card B) n ε ∧ 0 < vPar (Fintype.card B) n ε ∧
@@ -98,6 +95,4 @@ def CokerE : Prop := CountLowS → CokerS
 def CircleLengthImplication : Prop := TotalS → CokerS → ExplicitCircleLengthBound
 def LetterTReduction : Prop := ExplicitCircleLengthBound → LayerS → CntLeS → LetterTExplicit
 def LetterCReduction : Prop := ExplicitCircleLengthBound → TotalS → CntLeS → LetterCExplicit
-def SituationReduction : Prop := GenS → LetterTExplicit → LetterCExplicit → ExplicitCircleLengthBound → TotalS → SituationDictionaryExplicit
-
 end AbcNumberFields.E.EffectiveCorrespondence

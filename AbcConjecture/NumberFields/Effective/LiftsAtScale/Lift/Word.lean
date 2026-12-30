@@ -11,15 +11,6 @@ noncomputable section
 namespace AbcFoundations.JetTheory.Lift
 variable [AbcNumberFields.LiftsT.LiftLevelAtScale]
 open HCone
-section Shadow
-variable {q q' : ℕ} (B : Box q q') (h : 2 ≤ q) (h' : 2 ≤ q')
-include h h'
-variable {p : ℕ} [Fact p.Prime] [NeZero p] {W : ResData p} [W.IsDense]
-end Shadow
-theorem _root_.AbcNumberFields.LiftsT.thetaNNReal_le_two_mul_lam {s : Sc} (h : 0 ≤ s.lam) : (thetaNNReal (AbcNumberFields.LiftsT.eta s) s.lam : ℝ) ≤ 2 * s.lam := by
-  have : 0 ≤ (AbcNumberFields.LiftsT.eta s) := sq_nonneg _
-  rw [thetaNNReal, Real.coe_toNNReal']
-  exact max_le (by nlinarith) (by positivity)
 variable {A : Arith} {d : Degree A} {C : ℝ} {C₀ : ℕ}
 theorem _root_.AbcNumberFields.LiftsT.op_six_neg (hA : HeightLaws d C) (h₀ : 10 ≤ C₀) (c : ℕ)
     [AbcNumberFields.LiftsT.Bd (C : ℝ)] (hbe0 : 6 * c + 27 ≤ AbcNumberFields.LiftsT.LiftLevelAtScale.be) : ∃ C' : ℕ, C' = 6 * c + 27 ∧ (∀ᶠ s : Sc in AbcNumberFields.LiftsT.adm,

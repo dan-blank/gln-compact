@@ -284,6 +284,4 @@ theorem isBase : IsBase 𝒜 M τ (base 𝒜 M τ) where
 
 end BaseCover
 
-theorem baseExists : BaseExists := fun _ _ _ _ _ _ _ 𝒜 M τ => ⟨BaseCover.base 𝒜 M τ, BaseCover.isBase 𝒜 M τ⟩
-
 end AbcNumberFields.V.Cover

@@ -49,22 +49,12 @@ theorem castMatrix_permMatrix (R : Type) [CommRing R] (e : ι ≃ κ) : intCastM
 theorem regular_selection (f : κ → ι) : regular b (sel 𝔽 f) = sel ℚ (Prod.map f id : κ × n → ι × n) := by
   rw [← castMatrix_selection, regular_castMatrix, amplify_selection, castMatrix_selection]
 
-theorem regular_permMatrix (e : ι ≃ κ) : regular b (bijectionMatrix 𝔽 e) = bijectionMatrix ℚ (e.prodCongr (Equiv.refl n)) := by
-  rw [← castMatrix_permMatrix, regular_castMatrix, amplify_permMatrix, castMatrix_permMatrix]
 end Regular
 
 section Stable
 variable {A : Arith} {𝔽 n : Type} [Field 𝔽] [Algebra ℚ 𝔽] [Fintype n] [DecidableEq n] {b : Basis n ℚ 𝔽}
   {N : FiniteLengthSystem.{0} 𝔽} (st : IsStablePart b A.M N) {ι κ : Type} [Fintype ι] [Fintype κ]
 include st
-
-theorem stableEmbed_map_castMatrix₂ (t : Matrix κ ι ℤ) (S : N.Sub ι) :
-    st.e κ (S.map (intCastMatrix₂ 𝔽 t)) = Arith.img (amplify n t) (st.e ι S) := by
-  rw [st.map, regular_castMatrix]
-
-theorem stableEmbed_map_permMatrix (e : ι ≃ κ) (S : N.Sub ι) :
-    st.e κ (S.map (bijectionMatrix 𝔽 e)) = Arith.perm (e.prodCongr (Equiv.refl n)) (st.e ι S) := by
-  rw [st.map, regular_permMatrix]
 
 theorem e_oplus (S : N.Sub ι) (S' : N.Sub κ) :
     st.e (ι ⊕ κ) (S.oplus S') =
@@ -77,30 +67,6 @@ theorem e_oplus (S : N.Sub ι) (S' : N.Sub κ) :
   simp only [PP.Sub.mem_inf, PP.Sub.mem_comap, act_sel_apply_eq_comp, IntegerMatrixVolume.mem_perm, PP.Sub.mem_oplus]
   rfl
 
-theorem stableEmbed_comap_inclRight (S : N.Sub (ι ⊕ κ)) :
-    st.e κ (S.comap (intCastMatrix₂ 𝔽 (inrMatrix ι κ))) = Arith.flat (Arith.perm (Equiv.sumProdDistrib ι κ n) (st.e (ι ⊕ κ) S)) := by
-  rw [st.comap, regular_castMatrix]
-  refine PP.Sub.ext_mem fun y => ?_
-  simp only [PP.Sub.mem_comap, act_amplify, IntegerMatrixVolume.act_inclRight, IntegerMatrixVolume.mem_perm]
-  refine Iff.of_eq (congrArg (fun z => z ∈ (st.e (ι ⊕ κ) S).1) ?_)
-  funext p
-  rcases p with ⟨i | k, c⟩ <;> rfl
-
-theorem stableEmbed_map_projLeft (S : N.Sub (ι ⊕ κ)) :
-    st.e ι (S.map (intCastMatrix₂ 𝔽 (fstProjMatrix ι κ))) = Arith.sharp (Arith.perm (Equiv.sumProdDistrib ι κ n) (st.e (ι ⊕ κ) S)) := by
-  rw [st.map, regular_castMatrix]
-  refine PP.Sub.ext_mem fun y => ?_
-  rw [PP.Sub.mem_map, PP.Sub.mem_map]
-  constructor
-  · rintro ⟨x, hx, rfl⟩
-    refine ⟨fun q => x ((Equiv.sumProdDistrib ι κ n).symm q), IntegerMatrixVolume.mem_perm.2 (by simpa using hx), ?_⟩
-    funext ⟨i, c⟩
-    simp [act_amplify, IntegerMatrixVolume.act_projLeft]
-  · rintro ⟨x, hx, rfl⟩
-    rw [IntegerMatrixVolume.mem_perm] at hx
-    refine ⟨_, hx, ?_⟩
-    funext ⟨i, c⟩
-    simp [act_amplify, IntegerMatrixVolume.act_projLeft]
 end Stable
 
 theorem torsion_projLeft_perm {A : Arith} {ι κ n : Type} [Fintype ι] [Fintype κ] [Fintype n] [DecidableEq n]
@@ -167,14 +133,6 @@ section Built
 variable {A : Arith} {𝔽 : Type} [Field 𝔽] [NumberField 𝔽] {ω : Basis (Fin (finrank ℚ 𝔽)) ℤ (𝓞 𝔽)}
   {B : ArithOver A 𝔽} (built : IsBuiltOn (ω := ω) B) {ι κ : Type} [Fintype ι] [Fintype κ]
 include built
-
-theorem tau_amplify (t : Matrix κ ι ℤ) (S : B.M.Sub ι) :
-    A.tau (amplify (Fin (finrank ℚ 𝔽)) t) (built.st.e ι S) = finrank ℚ 𝔽 * B.tau t S := by
-  simp only [Arith.tau, Arith.tauAt_eq, ← built.tau, ENNReal.toReal_mul, ENNReal.toReal_natCast, ArithOver.tau,
-    ← tsum_mul_left]
-  congr 1
-  funext ℓ
-  ring
 
 theorem extendedTorsion_ne_top (d : Degree A) (t : Matrix κ ι ℤ) (S : B.M.Sub ι) (hS : B.Word S) : B.extendedTorsion t S ≠ ∞ := by
   have h := d.summable (amplify (Fin (finrank ℚ 𝔽)) t) (built.st.e ι S) (built.word ι S hS)
@@ -260,44 +218,6 @@ variable {𝔽 : Type} [Field 𝔽] [NumberField 𝔽] {ω : Basis (Fin (finrank
   {ι κ : Type} [Fintype ι] [Fintype κ]
 include good
 
-omit [Fintype ι] [Fintype κ] in
-theorem abs_regularInt_le (g : Matrix κ ι (𝓞 𝔽)) (k : κ × Fin (finrank ℚ 𝔽)) (i : ι × Fin (finrank ℚ 𝔽)) :
-    |(regularInt ω g k i : ℝ)| ≤ basisLoss 𝔽 ^ 2 * Real.exp (logRootDisc 𝔽) * Real.exp (lh (g k.1 i.1)) := by
-  simp only [regularInt, Matrix.of_apply, Algebra.leftMulMatrix_eq_repr_mul]
-  refine (good.repr_le _ _).trans ?_
-  have h1 : house ((g k.1 i.1 * ω i.2 : 𝓞 𝔽) : 𝔽) ≤ house ((g k.1 i.1 : 𝓞 𝔽) : 𝔽) * house ((ω i.2 : 𝓞 𝔽) : 𝔽) := by
-    push_cast
-    exact house_mul_le _ _
-  have h2 := good.house_le i.2
-  have h3 : house ((g k.1 i.1 : 𝓞 𝔽) : 𝔽) ≤ Real.exp (lh (g k.1 i.1)) := by
-    rw [lh, Real.exp_log (by positivity)]
-    exact le_max_right _ _
-  have hB : 0 ≤ basisLoss 𝔽 := (Real.exp_pos _).le
-  calc basisLoss 𝔽 * house ((g k.1 i.1 * ω i.2 : 𝓞 𝔽) : 𝔽)
-      ≤ basisLoss 𝔽 * (house ((g k.1 i.1 : 𝓞 𝔽) : 𝔽) * house ((ω i.2 : 𝓞 𝔽) : 𝔽)) :=
-        mul_le_mul_of_nonneg_left h1 hB
-    _ ≤ basisLoss 𝔽 * (Real.exp (lh (g k.1 i.1)) * (basisLoss 𝔽 * Real.exp (logRootDisc 𝔽))) := by
-        gcongr
-        exact house_nonneg _
-    _ = _ := by ring
-
-theorem log_supNorm_le [Nonempty ι] [Nonempty κ] (g : Matrix κ ι (𝓞 𝔽)) (c : ℝ) (hc : ∀ k i, lh (g k i) ≤ c) :
-    Real.log (supNorm (regularInt ω g)) ≤ c + 8 * (1 + Real.log (finrank ℚ 𝔽)) ^ 2 + logRootDisc 𝔽 := by
-  have hD : Nonempty (Fin (finrank ℚ 𝔽)) := ⟨⟨0, Module.finrank_pos⟩⟩
-  have hc0 : 0 ≤ c := (zero_le_logHouse₃ _).trans (hc (Classical.arbitrary κ) (Classical.arbitrary ι))
-  have hb : 0 ≤ c + 8 * (1 + Real.log (finrank ℚ 𝔽)) ^ 2 + logRootDisc 𝔽 := by
-    have := logRootDisc_nonneg' 𝔽
-    positivity
-  obtain ⟨p, -, hp⟩ := Finset.exists_mem_eq_sup Finset.univ Finset.univ_nonempty
-    (fun p : (κ × Fin (finrank ℚ 𝔽)) × (ι × Fin (finrank ℚ 𝔽)) => (regularInt ω g p.1 p.2).natAbs)
-  rw [supNorm, hp]
-  rcases Nat.eq_zero_or_pos (regularInt ω g p.1 p.2).natAbs with h0 | hpos
-  · rw [h0, Nat.cast_zero, Real.log_zero]
-    exact hb
-  rw [Real.log_le_iff_le_exp (by exact_mod_cast hpos), Nat.cast_natAbs, Int.cast_abs]
-  refine (abs_regularInt_le good g p.1 p.2).trans ?_
-  rw [basisLoss, sq, ← Real.exp_add, ← Real.exp_add, ← Real.exp_add]
-  exact Real.exp_le_exp.2 (by linarith [hc p.1.1 p.2.1])
 end Bounds
 
 section Main
@@ -306,93 +226,8 @@ variable {A : Arith} (d : Degree A) {𝔽 : Type} [Field 𝔽] [NumberField 𝔽
 
 theorem finrank_pos' : (0 : ℝ) < finrank ℚ 𝔽 := by exact_mod_cast (Module.finrank_pos (R := ℚ) (M := 𝔽))
 
-include built in
-theorem e_map_toField {ι : Type} [Fintype ι] (g : Matrix ι ι (𝓞 𝔽)) (S : B.M.Sub ι) :
-    built.st.e ι (S.map (toField g)) = Arith.img (regularInt ω g) (built.st.e ι S) := by
-  rw [built.st.map, regular_toField ω built.b_eq]
-
-include d good built in
-theorem img_over_le {ι : Type} [Fintype ι] (g : Matrix ι ι (𝓞 𝔽)) (S : B.M.Sub ι) (c : ℝ) (hS : B.Word S)
-    (hg : Function.Injective g.mulVec) (hc : ∀ k i, lh (g k i) ≤ c) :
-    d.deg (built.st.e ι S) / finrank ℚ 𝔽 - Fintype.card ι * (c + fieldLoss 𝔽 + Real.log (1 + Fintype.card ι)) ≤
-      d.deg (built.st.e ι (S.map (toField g))) / finrank ℚ 𝔽 := by
-  have hD := finrank_pos' (𝔽 := 𝔽)
-  rcases isEmpty_or_nonempty ι with hι | hι
-  · have h : (S.map (toField g) : B.M.Sub ι) = S := PP.Sub.ext_mem fun x => by
-      rw [Subsingleton.elim x 0]
-      exact iff_of_true (Submodule.zero_mem _) (Submodule.zero_mem _)
-    simp [h]
-  set X := built.st.e ι S
-  set D : ℝ := (finrank ℚ 𝔽 : ℝ)
-  set m : ℝ := (Fintype.card ι : ℝ)
-  set s : ℝ := (1 + Real.log (finrank ℚ 𝔽)) ^ 2
-  have hX := built.word ι S hS
-  have h := d.img (regularInt ω g) X hX (regularInt_injective ω hg)
-  rw [← e_map_toField built] at h
-  have htau := InvariantDegree.tau_nonneg (regularInt ω g) hX
-  have hlg : FiniteLengthSystem.lg X ≤ m * D := by
-    refine (FiniteLengthSystem.length_strictMono.monotone le_top).trans_eq ?_
-    rw [FiniteLengthSystem.length_top_eq, A.mass, Fintype.card_prod, Fintype.card_fin]
-    push_cast
-    ring
-  have hlog0 : 0 ≤ Real.log (supNorm (regularInt ω g)) := Real.log_natCast_nonneg _
-  have hlog := log_supNorm_le good g c hc
-  have hmg := sumLogRowSupport_le (regularInt ω g)
-  simp only [Fintype.card_prod, Fintype.card_fin, Nat.cast_mul] at hmg
-  have hm : 0 ≤ m := Nat.cast_nonneg _
-  have hD1 : 1 ≤ D := Nat.one_le_cast.2 (Module.finrank_pos (R := ℚ) (M := 𝔽))
-  have hsplit : Real.log (1 + m * D) ≤ Real.log (1 + m) + Real.log D := by
-    rw [← Real.log_mul (by positivity) (by positivity)]
-    exact Real.log_le_log (by positivity) (by nlinarith)
-  have hs : Real.log D ≤ s := by nlinarith [sq_nonneg (Real.log D + 1 / 2)]
-  have hprod : FiniteLengthSystem.lg X * Real.log (supNorm (regularInt ω g)) ≤
-      m * D * (c + 8 * s + logRootDisc 𝔽) :=
-    mul_le_mul hlg hlog hlog0 (by positivity)
-  have hmD : 0 ≤ m * D := by positivity
-  have hmg' : sumLogRowSupport (regularInt ω g) ≤ m * D * (Real.log (1 + m) + s) := by
-    have h2 : Real.log (1 + m) + Real.log D ≤ Real.log (1 + m) + s := by linarith
-    exact hmg.trans (mul_le_mul_of_nonneg_left (hsplit.trans h2) hmD)
-  rw [div_sub' hD.ne', div_le_div_iff_of_pos_right hD]
-  unfold fieldLoss
-  nlinarith
-
-include d good built in
-def degreeOver : DegreeOver d B where
-  deg S := d.deg (built.st.e _ S) / finrank ℚ 𝔽
-  summable t S hS := extendedTorsion_ne_top built d t S hS
-  nonpos S hS := div_nonpos_of_nonpos_of_nonneg (d.nonpos _ (built.word _ S hS)) (Nat.cast_nonneg _)
-  oplus S S' hS hS' := by
-    rw [e_oplus built.st, d.reindex _ _ (Arith.word_osum_of_word (built.word _ S hS) (built.word _ S' hS')),
-      d.oplus _ _ (built.word _ S hS) (built.word _ S' hS'), add_div]
-  reindex e S hS := by
-    rw [stableEmbed_map_permMatrix built.st, d.reindex _ _ (built.word _ S hS)]
-  act g := fun S hS => by
-    rw [built.act, d.act _ _ (built.word _ S hS)]
-  img g S hS hg := by
-    have hD := finrank_pos' (𝔽 := 𝔽)
-    have : Nonempty (Fin (finrank ℚ 𝔽)) := ⟨⟨0, Module.finrank_pos⟩⟩
-    have h := d.img (amplify (Fin (finrank ℚ 𝔽)) g) (built.st.e _ S) (built.word _ S hS) (amplify_injective hg)
-    rw [← stableEmbed_map_castMatrix₂ built.st, supNorm_amplify, sumLogRowSupport_amplify, tau_amplify built, built.st.lg, Fintype.card_fin] at h
-    rw [div_add' _ _ _ hD.ne', div_sub' hD.ne', div_sub' hD.ne', div_le_div_iff_of_pos_right hD]
-    linarith
-  cut S hS := by
-    have hD := finrank_pos' (𝔽 := 𝔽)
-    have hX := built.word _ S hS
-    have h := d.cut _ (Arith.word_map (bijectionMatrix ℚ (Equiv.sumProdDistrib _ _ (Fin (finrank ℚ 𝔽)))) hX)
-    rw [d.reindex _ _ hX, torsion_projLeft_perm, tau_amplify built, ← stableEmbed_comap_inclRight built.st, ← stableEmbed_map_projLeft built.st] at h
-    simp only [Fintype.card_sum, Fintype.card_prod, Fintype.card_fin, Nat.cast_add, Nat.cast_mul] at h ⊢
-    rw [← add_div, div_add' _ _ _ hD.ne', div_sub' hD.ne', div_le_div_iff_of_pos_right hD]
-    linarith
-  img_over g S c hS hg hc := img_over_le d good built g S c hS hg hc
-  deg_ext U hU := by
-    rw [built.e_ext, IntegerMatrixVolume.deg_pi d _ _ fun _ => hU]
-    simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
-    field_simp [(finrank_pos' (𝔽 := 𝔽)).ne']
 end Main
 
 end DegreeOverProof
-
-theorem degreeOverOf : DegreeOverOf := fun _A d _𝔽 _ _ _ω _B good built =>
-  ⟨DegreeOverProof.degreeOver d good built⟩
 
 end AbcNumberFields.DegreeFree

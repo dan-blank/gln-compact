@@ -23,10 +23,6 @@ def ShearAlgebra : Prop := ∀ (R : Type) [CommRing R] (j : R) (G : MvPolynomial
 def ShearSquarefree : Prop := ∀ (K : Type) [Field K] (j : K) (G : MvPolynomial (Fin 2) K),
   Squarefree G → Squarefree (shear j G)
 
-def ShearCoeff : Prop := ∀ (F : Type) [Field F] [NumberField F] (q : ℕ) (G : MvPolynomial (Fin 2) (𝓞 F)) (B : ℝ)
-  (j : ℕ), G.IsHomogeneous q → 0 ≤ B → (∀ i, lh (G.coeff i) ≤ B) →
-    ∀ i, lh ((shear (j : 𝓞 F) G).coeff i) ≤ B + q * Real.log (2 * (j + 1)) + Real.log (q + 1)
-
 def AffineCoeff : Prop := ∀ (R : Type) [CommRing R] (q : ℕ) (G : MvPolynomial (Fin 2) R), G.IsHomogeneous q →
   (∀ i, (affinePart G).coeff i =
     if i ≤ q then G.coeff (Finsupp.single 0 (q - i) + Finsupp.single 1 i) else 0) ∧

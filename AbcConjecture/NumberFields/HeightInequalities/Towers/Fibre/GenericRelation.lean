@@ -62,13 +62,6 @@ theorem subst_rename {π σ τ F : Type} [CommRing F] (p : π → F) (f : σ →
   | add P Q hP hQ => simp_all [subst]
   | mul_X P i hP => cases i <;> simp_all [subst]
 
-theorem pderiv_inl_rename_inr {σ τ R : Type} [CommRing R] (l : σ) (q : MvPolynomial τ R) :
-    pderiv (Sum.inl l) (rename (Sum.inr : τ → σ ⊕ τ) q) = 0 := by
-  induction q using MvPolynomial.induction_on with
-  | C r => simp
-  | add P Q hP hQ => simp [hP, hQ]
-  | mul_X P i hP => simp [hP]
-
 end GenericRelation
 
 open GenericRelation in

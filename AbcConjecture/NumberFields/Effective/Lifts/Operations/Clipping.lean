@@ -18,21 +18,6 @@ variable [AbcNumberFields.Lifts.LiftLevel]
 open HCone
 section Exact
 variable {L : Type*} [RkLat L]
-private theorem inRange_iff {z : Fil L} {R : ℝ} : InRange z R ↔ z.Within R :=
-  ⟨fun h => ⟨fun _ ha => top_le_iff.1 (h.1.ge.trans (z.anti ha)), h.2⟩, fun h => ⟨h.low _ le_rfl, h.high⟩⟩
-private theorem cut_sq_le {a : ℝ} (ha : 0 < a) {k : ℕ} (hk : 1 ≤ k) (t : ℝ) :
-    max (|t| - a) 0 ^ 2 ≤ a ^ 2 / a ^ (2 * k) * t ^ (2 * k) := by
-  rw [← (even_two_mul k).pow_abs t]
-  rcases le_or_gt |t| a with h | h
-  · rw [max_eq_right (sub_nonpos.2 h), zero_pow two_ne_zero]
-    positivity
-  obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le hk
-  calc max (|t| - a) 0 ^ 2 ≤ |t| ^ 2 := by
-        gcongr
-        exact max_le (by linarith) (abs_nonneg t)
-    _ = a ^ 2 / a ^ (2 * (1 + m)) * (|t| ^ 2 * a ^ (2 * m)) := by field
-    _ ≤ a ^ 2 / a ^ (2 * (1 + m)) * (|t| ^ 2 * |t| ^ (2 * m)) := by gcongr
-    _ = _ := by ring
 private theorem ratio_pow_le {t σ a : ℝ} (ht : 2 ≤ t) (ha : 0 < a) (hσ : 0 ≤ σ) (h : 10 * √t * σ ≤ a) :
     (2 * ⌈t⌉₊ * σ ^ 2 / a ^ 2) ^ ⌈t⌉₊ ≤ Real.exp (-t) := by
   have hk : (⌈t⌉₊ : ℝ) ≤ 2 * t := by linarith [Nat.ceil_lt_add_one (show 0 ≤ t by linarith)]
@@ -71,7 +56,4 @@ theorem _root_.AbcNumberFields.Lifts.eventually_dist_clip_le₃ (c : ℕ)
     _ ≤ (s.lam ^ c) ^ 2 * (s.lam ^ (4 * c))⁻¹ := by gcongr; simpa using hJc
     _ = s.ti c ^ 2 := by rw [Sc.ti, inv_pow]; field
 end Exact
-section Model
-variable {K : Type} [Field K] {W : LeveledPartitionPartyModel K}
-end Model
 end AbcFoundations.JetTheory

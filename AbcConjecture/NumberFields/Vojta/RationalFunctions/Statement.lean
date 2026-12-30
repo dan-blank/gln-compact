@@ -30,12 +30,6 @@ def Family (p : ℕ) [Fact p.Prime] (K : Type) [Field K] (n : ℕ) {α β σ : T
     Vanishes p K n den num (denBar p K n den * bar p _ K (rename (fun s => Sum.inl (e s)) h) -
       ∑ i, pull p K n .inl (A i) * P i)
 
-def FamilyProductRetraction : Prop := ∀ n N : ℕ, 0 < n → ∃ t : ℕ, ∀ k κ a : ℕ, ∃ E k' : ℕ, ∀ (p : ℕ) [Fact p.Prime]
-  (K α β σ : Type) [Field K] [CharP K p] [Fintype α] [Fintype β] (den : MvPolynomial α (WittVector p K))
-  (num : β → MvPolynomial α (WittVector p K)) (e : σ → α) (u : α) (τ : α ⊕ β → ℝ) (γ t₀ : ℝ), den.totalDegree ≤ N →
-  (∀ l, (num l).totalDegree ≤ N) → denBar p K n (β := β) den ≠ 0 → (∀ l, 0 ≤ τ l ∧ τ l ≤ t₀) →
-  Family p K n den num e u τ γ κ k → Killable p K n den num e u τ (a * γ + t₀ * t) a a κ E k'
-
 structure IntegralPoint {γ α β F : Type} [Field F] [NumberField F] (den : MvPolynomial (γ ⊕ α) ℤ)
     (num : β → MvPolynomial (γ ⊕ α) ℤ) (k : ℕ) (ρ J : ℝ) (c : γ → 𝓞 F) (z : α ⊕ β → 𝓞 F) (τ : α ⊕ β → ℝ) (M : ℤ) :
     Prop where
@@ -58,29 +52,6 @@ def Stages : Prop := ∀ (γ α β σ : Type) [Fintype γ] [Fintype α] [Fintype
       Killable p _ n (specialize (s ∘ c) den) (fun l => specialize (s ∘ c) (num l)) e u τ γ' a a' κ E k) →
     HasForm κ (r * J) fun i => z (.inl (e i))
 
-def MasterO : Prop := ∀ (γ α β σ : Type) [Fintype γ] [Fintype α] [Fintype β] [Fintype σ]
-  (den : MvPolynomial (γ ⊕ α) ℤ) (num : β → MvPolynomial (γ ⊕ α) ℤ) (e : σ → α) (u : α) (n k d κ : ℕ), 0 < n → 0 < k →
-  ∀ r > (0 : ℝ), ∃ ρ > (0 : ℝ),
-  ∀ (F : Type) [Field F] [NumberField F], finrank ℚ F = d → ∀ (J γ' : ℝ) (c : γ → 𝓞 F) z τ M,
-    IntegralPoint den num k ρ J c z τ M → 0 ≤ γ' → (d * γ' + 1 / k) * J ≤ lp (Algebra.norm ℤ (z (.inl u))) →
-    (∀ (p : ℕ) [Fact p.Prime], k < p → ¬ (p : ℤ) ∣ M → ∀ s : 𝓞 F →+* WittVector p (JetTheory.Kb p),
-      Family p _ n (specialize (s ∘ c) den) (fun l => specialize (s ∘ c) (num l)) e u τ γ' κ k) →
-    HasForm κ (r * J) fun i => z (.inl (e i))
-
-def CalcOWide : Prop := ∀ (d : ℕ) (ι κ : Type) [Fintype ι] [Fintype κ] (n s k : ℕ), 0 < n → 0 < k → ∃ ρ > (0 : ℝ),
-  ∀ (F : Type) [Field F] [NumberField F], finrank ℚ F = d →
-  ∀ (J : ℝ) (z : ι → 𝓞 F) (r : κ → MvPolynomial ι (𝓞 F)) (u : ℕ → ι) (g : ℕ → ℕ) (τ : ι → ℝ) (γ : ℕ → ℝ) (M : ℤ),
-    lD F ≤ ρ * J → (∀ l, lh (z l) ≤ τ l * J ∧ τ l ≤ k) →
-    (∀ i, (r i).totalDegree ≤ k ∧ (∀ a, lh ((r i).coeff a) ≤ ρ * J) ∧ eval z (r i) = 0) →
-    (∀ j < s, g j ≤ k ∧ 0 ≤ γ j ∧ γ j + 1 / k ≤ g j * (lp (Algebra.norm ℤ (z (u j))) / J)) → M ≠ 0 → lp M ≤ k * J →
-    ∃ (p : ℕ) (_ : Fact p.Prime) (σ : Fin d → (𝓞 F →+* WittVector p (JetTheory.Kb p))), ¬ (p : ℤ) ∣ M ∧ k < p ∧
-      (∀ x, ∏ i, σ i x = ((Algebra.norm ℤ x : ℤ) : WittVector p (JetTheory.Kb p))) ∧
-      ∀ G ∈ null (ι := ι × Fin d) (κ := κ × Fin d) (φ := Unit) p (JetTheory.Kb p) n k
-        (fun q => eval₂ ((WittVector.map C).comp (σ q.2))
-          (fun l => uni p (fun _ : ι × Fin d => n) (JetTheory.Kb p) (l, q.2)) (r q.1))
-        (fun q => τ q.1) γ (fun j _ => (∏ i, bar p _ _ (X (u j, i))) ^ g j) s,
-        ev (JetTheory.Kb p) (fun _ : ι × Fin d => n) (fun q => σ q.2 (z q.1)) G = 0
-
 def DescentStep : Prop := ∀ (d a c : ℕ) (G : Fin d → ℕ), ∃ k : ℕ, ∀ (p : ℕ) [Fact p.Prime] (K ι : Type) [Field K] (n : ℕ)
   (I : Submodule K (Jet K n ι)) (g : Jet K n ι) (h ℓ t w v : Fin d → Jet K n ι), g ∈ weightedDegreeLE p _ K 1 c →
   (∀ i, h i ∈ weightedDegreeLE p _ K 1 c ∧ ℓ i ∈ weightedDegreeLE p _ K 1 c ∧ t i ∈ weightedDegreeLE p _ K 1 c ∧ w i ∈ weightedDegreeLE p _ K 1 c ∧ v i ∈ weightedDegreeLE p _ K 1 c ∧
@@ -90,25 +61,9 @@ def DescentStep : Prop := ∀ (d a c : ℕ) (G : Fin d → ℕ), ∃ k : ℕ, �
   ∀ j : Fin d, F (j + 1) ∈ weightedDegreeLE p _ K 1 k ∧
     F (j + 1) ∈ (Submodule.span K {(∏ i, w i) ^ G j} ⊔ I ⊔ Submodule.span K {F j}) * weightedDegreeLE p _ K 1 k
 
-def ShortMultiplesO : Prop := ∀ (d : ℕ) (μ : Type) [Fintype μ] [DecidableEq μ], ∃ C : ℝ,
-  ∀ (F : Type) [Field F] [NumberField F], finrank ℚ F = d → ∀ (y : μ → 𝓞 F) (w : ℕ) (L Y : ℝ), 0 ≤ L →
-  (∀ i, lh (y i) ≤ Y) → L + Y + C * lD F ≤ Real.log w →
-  (∀ c : μ → 𝓞 F, (∀ i, lh (c i) ≤ L) → ∑ i, c i * y i = 0 → c = 0) →
-    ∃ (t : μ → 𝓞 F) (v : μ → μ → 𝓞 F), (Matrix.of fun b i => t b * y i + (w : 𝓞 F) * v b i).det ≠ 0 ∧ ∀ b i,
-      lh (t b * y i + (w : 𝓞 F) * v b i) ≤ Real.log w - L / 2 + C * lD F ∧
-      lh (t b) ≤ 2 * Real.log w ∧ lh (v b i) ≤ 2 * Real.log w
-
-def SpecializeBound : Prop := ∀ (γ α : Type) (f : MvPolynomial (γ ⊕ α) ℤ), ∃ N : ℕ,
-  (∀ (R : Type) [CommRing R] (c : γ → R), (specialize c f).totalDegree ≤ N) ∧
-  ∀ (F : Type) [Field F] [NumberField F] (c : γ → 𝓞 F) (L : ℝ), 1 ≤ L → (∀ g, lh (c g) ≤ L) →
-    (∀ a, lh ((specialize c f).coeff a) ≤ N * L) ∧ ∀ x : α → 𝓞 F, (∀ l, lh (x l) ≤ L) → lh (evalAt c x f) ≤ N * L
-
 def Prescribed : Prop := ∀ (F : Type) [Field F] [NumberField F] (I : Ideal (𝓞 F)), I ≠ ⊥ →
   ∀ t : InfinitePlace F → ℝ, Real.log (Ideal.absNorm I) ≤ ∑ w : InfinitePlace F, w.mult * t w →
     ∃ u ∈ I, u ≠ 0 ∧ ∀ w : InfinitePlace F, |Real.log (w (u : F)) - t w| ≤ 2 * finrank ℚ F * lD F
-
-def SmallResidue : Prop := ∀ d : ℕ, ∃ C : ℝ, ∀ (F : Type) [Field F] [NumberField F], finrank ℚ F = d →
-  ∀ (x : 𝓞 F) (m : ℤ), m ≠ 0 → ∃ y : 𝓞 F, (m : 𝓞 F) ∣ x - y ∧ lh y ≤ lp m + C * lD F
 
 def CommonDenominator : Prop := ∀ (F ι : Type) [Field F] [NumberField F] [Fintype ι] (x : ι → F),
   ∃ (N : ℕ) (y : ι → 𝓞 F), 0 < N ∧ Real.log N ≤ finrank ℚ F * ∑ i, ht (x i) ∧
@@ -120,10 +75,6 @@ def HouseLaws : Prop := ∀ (F : Type) [Field F] [NumberField F], 1 ≤ lD F ∧
   lp (Algebra.norm ℤ x) ≤ finrank ℚ F * lh x ∧
   (x ≠ 0 → lp (Algebra.norm ℤ x) = ∑ w : InfinitePlace F, w.mult * Real.log (w (x : F))) ∧
   (∀ L : ℝ, 0 ≤ L → (lh x ≤ L ↔ ∀ w : InfinitePlace F, w (x : F) ≤ Real.exp L)) ∧ ∀ n : ℤ, lh (n : 𝓞 F) = lp n
-
-def MinkowskiIdeal : Prop := ∀ (F : Type) [Field F] [NumberField F] (I : Ideal (𝓞 F)), I ≠ ⊥ →
-  ∀ t : InfinitePlace F → ℝ, (∀ w, 0 < t w) → (Ideal.absNorm I : ℝ) ≤ ∏ w, t w ^ w.mult →
-    ∃ u ∈ I, u ≠ 0 ∧ ∀ w : InfinitePlace F, w (u : F) ≤ Real.exp (lD F) * t w
 
 abbrev Extended (α β μ : Type) : Type := (α ⊕ β) ⊕ Fin 4 ⊕ μ ⊕ μ × μ × Bool
 
@@ -195,9 +146,6 @@ def Presents {γ ι ζ φ : Type} [Fintype φ] (𝒜 : Cover γ ι ζ φ) (A e :
         x (.inr (.inr 1)) * weightedSum A x D β 2 true =
           x (.inr (.inr 0)) * (weightedSum A x D β 3 false + w none * weightedSum A x D β 2 true))
 
-def SystemExists : Prop := ∀ (γ ι ζ φ : Type) [Fintype ζ] [Fintype φ] (𝒜 : Cover γ ι ζ φ) (A e : ℕ), 𝒜.W.natDegree = 1 →
-  ∃ den cof num, Presents 𝒜 A e den cof num
-
 def InputExists : Prop := ∀ (γ σ ν ζ φ : Type) [Fintype σ] [Fintype ν] [Fintype ζ] [Fintype φ]
   (𝒜 : Cover γ (σ ⊕ ν) ζ φ) (n k e : ℕ) den cof num, 0 < n → 𝒜.W.natDegree = 1 → Presents 𝒜 (n * k) e den cof num →
   ∃ k' : ℕ, ∀ (p : ℕ) [Fact p.Prime] (c' : Option γ → WittVector p (JetTheory.Kb p))
@@ -209,28 +157,5 @@ def InputExists : Prop := ∀ (γ σ ν ζ φ : Type) [Fintype σ] [Fintype ν] 
       τ (.inl (.inr (.inl (f, 2)))) ≤ s' ∧ ∀ i, τ (.inr (some (f, true, i))) ≤ s) →
     ∀ k'' ≥ k', Family p _ n (specialize c' den) (fun l => specialize c' (num l)) Free.coordinate (.inr (.inr 0)) τ
       (τ (.inl (.inr (.inr 1))) + s' + (n * k : ℕ) * s) e k''
-
-def CalcOWideOf : Prop := HouseLaws → CalcOExists → CalcOWide
-def StagesAlgebraOf : Prop := RationalSystemLocalFacts → DescentStep → StagesAlgebra
-def StagesOf : Prop :=
-  HouseLaws → CalcOWide → StagesAlgebra → ShortMultiplesO → SpecializeBound → Prescribed → Stages
-def FamilyRetractionReduction : Prop := RationalSystemLocalFacts → FamilyProductRetraction
-def MasterOOf : Prop := HouseLaws → FamilyProductRetraction → SpecializeBound → Stages → MasterO
-def MergeOf : Prop := HouseLaws → Prescribed → SmallResidue → CommonDenominator → Merge
-def InputExistsOf : Prop := RationalSystemLocalFacts → SpecializeBound → InputExists
-def AssemblyOfStages : Prop := HouseLaws → MasterO → Merge → SystemExists → InputExists → CommonDenominator →
-  SpecializeBound → ProductFormula (· = 1)
-def IntegersOf : Prop := HouseLaws → (MinkowskiIdeal → Prescribed) ∧ SpecializeBound ∧ CommonDenominator
-def LatticesOf : Prop := HouseLaws → SharpDiscriminant.Core.IndependentOfNoShortDual → SmallResidue ∧ ShortMultiplesO
-
-theorem rationalOf_of (tools : RationalSystemLocalFacts) (main : FamilyRetractionReduction) (lattice : SharpDiscriminant.Core.IndependentOfNoShortDual) (laws : HouseLaws)
-    (minkowski : MinkowskiIdeal) (integers : IntegersOf) (lattices : LatticesOf) (wide : CalcOWideOf)
-    (descent : DescentStep) (algebra : StagesAlgebraOf) (stages : StagesOf) (master : MasterOOf) (merge : MergeOf)
-    (system : SystemExists) (input : InputExistsOf) (assembly : AssemblyOfStages) : RationalOf := fun calculus =>
-  let ⟨prescribed, bound, denominator⟩ := integers laws
-  let ⟨residue, short⟩ := lattices laws lattice
-  assembly laws (master laws (main tools) bound
-      (stages laws (wide laws calculus) (algebra tools descent) short bound (prescribed minkowski)))
-    (merge laws (prescribed minkowski) residue denominator) system (input tools bound) denominator bound
 
 end AbcNumberFields.V.Rational

@@ -42,23 +42,8 @@ def IsPeriod (P : Matrix (Fin g) κ ℂ) (j : Matrix κ κ ℝ) : Prop :=
 def CoversPrincipal (Λ : AddSubgroup (Fin g → ℂ)) (k : ℕ) : Prop := ∃ Ω N : Matrix (Fin g) (Fin g) ℂ, AnalyticThetaSeries.K.InSiegelHalfSpace₂ Ω ∧
   N.det ≠ 0 ∧ (∀ z, N *ᵥ z ∈ Λ → z ∈ periods Ω) ∧ ∀ z ∈ periods Ω, k • N *ᵥ z ∈ Λ
 
-open AbelianVarietyPoints NumberField in
-def ForAllGood (n : ℕ) (P : ∀ {g}, AddSubgroup (Fin g → ℂ) → Prop) : Prop :=
-  ∀ (K : Fld) [NumberField K] (A : AbVar K) (σ : K →+* ℂ) (U : _) (t : Fin (dim A) → _) (u : _ →+ AdditivePoints₂ A σ),
-    Module.finrank ℚ K ≤ n ∧ (discr K).natAbs ≤ n → dim A ≤ n → (∀ (w : FinitePrime₃ K) (E : Emb w), n < E.p → GoodAt A w) →
-    IsExp (U := U) t u → P u.ker
-
 def IsFactor {h : ℕ} (Λ : AddSubgroup (Fin g → ℂ)) (Ω : Matrix (Fin h) (Fin h) ℂ) : Prop := AnalyticThetaSeries.K.InSiegelHalfSpace₂ Ω ∧
   ∃ (N : Matrix (Fin h) (Fin g) ℂ) (Q : Matrix (Fin g) (Fin h) ℂ), Q * N = 1 ∧
     (∀ z ∈ periods Ω, Q *ᵥ z ∈ Λ) ∧ ∀ z, z ∈ Λ ↔ N *ᵥ z ∈ periods Ω
-
-def PrincipalCount : Prop := ∃ H : ℕ → ℕ, Computable H ∧ ∀ n, ForAllGood n fun {g} Λ =>
-  ∃ Ω : Matrix (Fin (8 * g)) _ ℂ, IsFactor Λ Ω ∧
-    ∀ j, IsPeriod (periodMatrix Ω) j → PrincipalPolarisationCountLe (blockDiagonal fun _ : Fin 4 => j) (H n)
-
-def PolarisationBound : Prop := ∃ H : ℕ → ℕ, Computable H ∧ ∀ n, ForAllGood n (CoversPrincipal · (H n).factorial)
-
-def AllTorusCount : Prop := ∃ B : ℕ → ℕ, Computable B ∧ ∀ n, ∃ S : ∀ g, Finset (AddSubgroup (Fin g → ℂ)),
-  (∀ g, (S g).card ≤ B n) ∧ ForAllGood n fun {g} Λ => ∃ Λ' ∈ S g, SameTorus Λ Λ'
 
 end ThetaBound

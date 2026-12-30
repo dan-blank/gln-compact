@@ -39,17 +39,6 @@ def EtaleAt {ι R F : Type} [Fintype ι] [CommRing R] [Field F] [Algebra R F] (T
 def Specialises {τ K F : Type} [CommRing K] [CommRing F] (w : τ → K) (w' : τ → F) : Prop :=
   ∀ f : MvPolynomial τ ℤ, aeval w f = 0 → aeval w' f = 0
 
-def BoundLaws : Prop := ∀ G, Good G → (∀ b, b < G b) ∧ (∀ i, Good G^[i + 1]) ∧ Good (jump G) ∧
-  (∀ i j b b', i ≤ j → b ≤ b' → G^[i] b ≤ G^[j] b') ∧
-  (∀ i b x y, x ≤ G^[i] b → y ≤ G^[i] b → x + y ≤ G^[i + 1] b ∧ x * y ≤ G^[i + 1] b ∧ x ^ y ≤ G^[i + 1] b ∧
-    2 ^ x ≤ G^[i + 1] b ∧ x.factorial ≤ G^[i + 1] b ∧ G x ≤ G^[i + 1] b) ∧ (∀ b, 10 ^ 9 ≤ G^[3] b) ∧
-  (∀ (b n : ℕ) (x : ℕ → ℕ), n ≤ G^[97] b → x 0 ≤ G^[99] b → (∀ j < n, x (j + 1) ≤ G^[99] (x j)) →
-    G^[99] (x n) ≤ jump G b) ∧
-  (∀ i j, i < j → Lift G^[99 ^ i] G^[99 ^ j]) ∧ (∀ i ≤ 99, ∀ b, G^[99 ^ i] b ≤ jump G b) ∧
-  (∀ i j, Jump i G (jump^[i + j] G)) ∧ ∀ i G', Jump (i + 1) G G' → Lift G G' ∧ Jump i (jump G) G'
-
-def JumpComputable : Prop := ∀ G : ℕ → ℕ, Computable G → Computable (jump G)
-
 def BoundedLaws : Prop := ∀ (σ τ : Type) (g g' : ℕ) (P Q : MvPolynomial σ ℤ),
   (g ≤ g' → Bounded g P → Bounded g' P) ∧ Bounded g (0 : MvPolynomial σ ℤ) ∧ (∀ i : σ, Bounded 1 (X i : MvPolynomial σ ℤ)) ∧
   (∀ m : ℤ, m.natAbs ≤ 2 ^ g → Bounded g (C m : MvPolynomial σ ℤ)) ∧ (Bounded g P → Bounded g (-P)) ∧

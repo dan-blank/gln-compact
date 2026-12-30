@@ -186,14 +186,6 @@ def WittShape (p : ℕ) [Fact p.Prime] (K : Type) [Field K] (a e : ℕ)
     ∀ j, MvPolynomial.pderiv j C0 = MvPolynomial.pderiv j (MvPolynomial.map wittReduction f) ^ p * MvPolynomial.X j ^ (p - 1) -
       MvPolynomial.map wittReduction f ^ (p - 1) * MvPolynomial.pderiv j (MvPolynomial.map wittReduction f)
 
-theorem wittShape_zero (e : ℕ) : WittShape p K a e 0 := by
-  refine ⟨by rw [map_zero]; exact isWeightedHomogeneous_zero _ _ _, 0, isWeightedHomogeneous_zero _ _ _,
-    ?_, ?_, ?_⟩
-  · simp
-  · simp [hp.out.ne_zero]
-  · intro j
-    simp [hp.out.ne_zero]
-
 theorem wittShape_C (c : WittVector p K) : WittShape p K a 0 (C c) := by
   refine ⟨by rw [map_C]; exact isWeightedHomogeneous_C _ _, C (c.coeff 1),
     by rw [mul_zero]; exact isWeightedHomogeneous_C _ _, ?_, ?_, ?_⟩
@@ -202,13 +194,6 @@ theorem wittShape_C (c : WittVector p K) : WittShape p K a 0 (C c) := by
   · simp [lv0, hp.out.ne_zero]
   · intro j
     simp [hp.out.ne_zero]
-
-theorem wittShape_X (i : Fin 3) : WittShape p K a (w3 a i) (X i) := by
-  refine ⟨by rw [map_X]; exact isWeightedHomogeneous_X _ _ _, 0, isWeightedHomogeneous_zero _ _ _, ?_, ?_, ?_⟩
-  · simp [u3, lv0]
-  · fin_cases i <;> simp [u3, lv0, pderiv_X, Pi.single_apply, Fin.sum_univ_three, hp.out.ne_zero]
-  · intro j
-    fin_cases i <;> fin_cases j <;> simp [pderiv_X, Pi.single_apply, hp.out.ne_zero]
 
 theorem WittShape.add {e : ℕ} {g h : MvPolynomial (Fin 3) (WittVector p K)} (hg : WittShape p K a e g)
     (hh : WittShape p K a e h) : WittShape p K a e (g + h) := by
@@ -267,28 +252,6 @@ theorem WittShape.pow {e : ℕ} {g : MvPolynomial (Fin 3) (WittVector p K)} (hg 
     rw [pow_succ, Nat.succ_mul]
     exact ih.mul hg
 
-theorem wittShape_monomial (m : Fin 3 →₀ ℕ) (c : WittVector p K) :
-    WittShape p K a (Finsupp.weight (w3 a) m) (monomial m c) := by
-  have h : (monomial m c : MvPolynomial (Fin 3) (WittVector p K)) =
-      C c * (X 0 ^ m 0 * X 1 ^ m 1 * X 2 ^ m 2) := by
-    rw [monomial_eq, Finsupp.prod_fintype _ _ (fun _ => pow_zero _), Fin.prod_univ_three]
-  have hw : Finsupp.weight (w3 a) m = 0 + (m 0 * w3 a 0 + m 1 * w3 a 1 + m 2 * w3 a 2) := by
-    rw [Finsupp.weight_apply, Finsupp.sum_fintype _ _ (by simp), Fin.sum_univ_three]
-    simp only [smul_eq_mul, zero_add]
-  rw [h, hw]
-  exact (wittShape_C c).mul ((((wittShape_X 0).pow _).mul ((wittShape_X 1).pow _)).mul ((wittShape_X 2).pow _))
-
 end Shape
-
-theorem witt_carry : WittCarry := by
-  intro p _ K _ _ a e f hf
-  have key : WittShape p K a e f := by
-    rw [f.as_sum]
-    refine Finset.sum_induction _ (WittShape p K a e) (fun _ _ h1 h2 => h1.add h2) (wittShape_zero e) ?_
-    intro m hm
-    have hm' := wittShape_monomial (a := a) m (f.coeff m)
-    rwa [hf (mem_support_iff.mp hm)] at hm'
-  obtain ⟨-, C0, h0, h1, h2, h3⟩ := key
-  exact ⟨C0, h0, h1, h2, h3⟩
 
 end AbcNumberFields.D

@@ -24,7 +24,11 @@ public import Mathlib.MeasureTheory.Topology
 public import Mathlib.RingTheory.Etale.Kaehler
 public import Mathlib.RingTheory.Etale.Field
 public import Mathlib.LinearAlgebra.TensorProduct.Basis
-public import AbcConjecture.NumberFields.ThetaHeights.Cartier.Defs
+public import Mathlib.RingTheory.Kaehler.Basic
+public import Mathlib.FieldTheory.TranscendentalSeparable
+public import Mathlib.RingTheory.WittVector.Basic
+public import Mathlib.Algebra.MvPolynomial.PDeriv
+public import Mathlib.FieldTheory.Perfect
 public import Mathlib.RingTheory.TensorProduct.IsBaseChangeFree
 public import Mathlib.FieldTheory.AlgebraicClosure
 public import Mathlib.LinearAlgebra.Dual.Lemmas

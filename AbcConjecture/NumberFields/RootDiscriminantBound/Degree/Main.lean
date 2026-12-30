@@ -4,7 +4,18 @@ import AbcConjecture.NumberFields.RootDiscriminantBound.Degree.WideShear
 import AbcConjecture.NumberFields.RootDiscriminantBound.Degree.PlaneBasis
 import AbcConjecture.NumberFields.RootDiscriminantBound.Degree.OperatorLaws
 import AbcConjecture.NumberFields.RootDiscriminantBound.Degree.SharpDegree
-import AbcConjecture.NumberFields.AllDegrees.FieldExtension.Main
+import AbcConjecture.NumberFields.AllDegrees.FieldExtension.FrobeniusLaw
+import AbcConjecture.NumberFields.AllDegrees.FieldExtension.Power
+import AbcConjecture.NumberFields.AllDegrees.FieldExtension.PowerAction
+import AbcConjecture.NumberFields.AllDegrees.FieldExtension.StablePart
+import AbcConjecture.NumberFields.AllDegrees.FieldExtension.VariableFiltrationModelParty
+import AbcConjecture.NumberFields.AllDegrees.FieldExtension.WordLaws
+import AbcConjecture.NumberFields.AllDegrees.FieldExtension.NormCharacter
+import AbcConjecture.NumberFields.AllDegrees.FieldExtension.ScalarIndexWords
+import AbcConjecture.NumberFields.AllDegrees.FieldExtension.ScalarIndexMembers
+import AbcConjecture.NumberFields.AllDegrees.FieldExtension.ReductionLength
+import AbcConjecture.NumberFields.AllDegrees.FieldExtension.ReductionLaws
+import AbcConjecture.NumberFields.AllDegrees.FieldExtension.ColengthSum
 import AbcConjecture.NumberFields.AllDegrees.WittEmbeddings.KernelPrime
 
 namespace AbcNumberFields.DegreeFree

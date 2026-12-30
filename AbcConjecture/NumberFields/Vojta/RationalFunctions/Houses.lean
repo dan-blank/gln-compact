@@ -53,6 +53,4 @@ theorem houseLaws : HouseLaws := by
       exact (nu_place_le_house w _).trans (le_max_right _ _)
     exact h1.trans (Real.exp_le_exp.2 h)
 
-theorem minkowskiIdeal : MinkowskiIdeal := minkowskiUpper
-
 end AbcNumberFields.V.Rational

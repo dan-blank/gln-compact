@@ -14,22 +14,22 @@ The changes in this repo are produced using static analysis and LLMs.
 
 ## Progress
 
-So far 205,026 code lines fewer $`\color{green}{\text{(−1.3\%)}}`$ than in the original, and 12,955 theorems fewer $`\color{green}{\text{(−1.1\%)}}`$. Worked on: 7 of 15 folders.
+So far 270,930 code lines fewer $`\color{green}{\text{(−1.7\%)}}`$ than in the original, and 16,511 theorems fewer $`\color{green}{\text{(−1.4\%)}}`$. Worked on: 7 of 15 folders.
 
 | Folder | Code lines<br>before | <br>now (%) | Theorems<br>before | <br>now (%) |
 |:--|--:|--:|--:|--:|
-| **All** | 16,369,609 | 16,164,583 $`\color{green}{\text{(−1.3\%)}}`$ | 1,199,619 | 1,186,664 $`\color{green}{\text{(−1.1\%)}}`$ |
-| [AbcConjecture](https://github.com/dan-blank/gln-compact/tree/main/AbcConjecture) | 615,215 | 548,757 $`\color{green}{\text{(−10.8\%)}}`$ | 45,644 | 42,631 $`\color{green}{\text{(−6.6\%)}}`$ |
-| &nbsp;&nbsp;└&nbsp;[NumberFields](https://github.com/dan-blank/gln-compact/tree/main/AbcConjecture/NumberFields) | 378,702 | 312,244 $`\color{green}{\text{(−17.5\%)}}`$ | 20,000 | 16,987 $`\color{green}{\text{(−15.1\%)}}`$ |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└&nbsp;[ThetaHeights](https://github.com/dan-blank/gln-compact/tree/main/AbcConjecture/NumberFields/ThetaHeights)&nbsp;✓ | 88,421 | 34,076 $`\color{green}{\text{(−61.5\%)}}`$ | 4,196 | 1,659 $`\color{green}{\text{(−60.5\%)}}`$ |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└&nbsp;the&nbsp;rest | 290,281 | 278,168 $`\color{green}{\text{(−4.2\%)}}`$ | 15,804 | 15,328 $`\color{green}{\text{(−3.0\%)}}`$ |
+| **All** | 16,369,609 | 16,098,679 $`\color{green}{\text{(−1.7\%)}}`$ | 1,199,619 | 1,183,108 $`\color{green}{\text{(−1.4\%)}}`$ |
+| [AbcConjecture](https://github.com/dan-blank/gln-compact/tree/main/AbcConjecture) | 615,215 | 482,915 $`\color{green}{\text{(−21.5\%)}}`$ | 45,644 | 39,075 $`\color{green}{\text{(−14.4\%)}}`$ |
+| &nbsp;&nbsp;└&nbsp;[NumberFields](https://github.com/dan-blank/gln-compact/tree/main/AbcConjecture/NumberFields) | 378,702 | 246,402 $`\color{green}{\text{(−34.9\%)}}`$ | 20,000 | 13,431 $`\color{green}{\text{(−32.8\%)}}`$ |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└&nbsp;[ThetaHeights](https://github.com/dan-blank/gln-compact/tree/main/AbcConjecture/NumberFields/ThetaHeights)&nbsp;✓ | 88,421 | 33,899 $`\color{green}{\text{(−61.7\%)}}`$ | 4,196 | 1,655 $`\color{green}{\text{(−60.6\%)}}`$ |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└&nbsp;the&nbsp;rest | 290,281 | 212,503 $`\color{green}{\text{(−26.8\%)}}`$ | 15,804 | 11,776 $`\color{green}{\text{(−25.5\%)}}`$ |
 | &nbsp;&nbsp;└&nbsp;the&nbsp;rest | 236,513 | same | 25,644 | same |
-| [AbelianVarieties](https://github.com/dan-blank/gln-compact/tree/main/AbelianVarieties) | 355,115 | 309,642 $`\color{green}{\text{(−12.8\%)}}`$ | 25,262 | 22,656 $`\color{green}{\text{(−10.3\%)}}`$ |
+| [AbelianVarieties](https://github.com/dan-blank/gln-compact/tree/main/AbelianVarieties) | 355,115 | 309,580 $`\color{green}{\text{(−12.8\%)}}`$ | 25,262 | 22,656 $`\color{green}{\text{(−10.3\%)}}`$ |
 | &nbsp;&nbsp;└&nbsp;[IsogenyEstimate](https://github.com/dan-blank/gln-compact/tree/main/AbelianVarieties/IsogenyEstimate)&nbsp;✓ | 43,350 | 9,042 $`\color{green}{\text{(−79.1\%)}}`$ | 2,469 | 501 $`\color{green}{\text{(−79.7\%)}}`$ |
 | &nbsp;&nbsp;└&nbsp;[MumfordTate](https://github.com/dan-blank/gln-compact/tree/main/AbelianVarieties/MumfordTate) | 114,608 | 108,289 $`\color{green}{\text{(−5.5\%)}}`$ | 5,905 | 5,547 $`\color{green}{\text{(−6.1\%)}}`$ |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└&nbsp;[ThetaModels](https://github.com/dan-blank/gln-compact/tree/main/AbelianVarieties/MumfordTate/ThetaModels) | 26,038 | 19,719 $`\color{green}{\text{(−24.3\%)}}`$ | 1,232 | 874 $`\color{green}{\text{(−29.1\%)}}`$ |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└&nbsp;the&nbsp;rest | 88,570 | same | 4,673 | same |
-| &nbsp;&nbsp;└&nbsp;the&nbsp;rest | 197,157 | 192,311 $`\color{green}{\text{(−2.5\%)}}`$ | 16,888 | 16,608 $`\color{green}{\text{(−1.7\%)}}`$ |
+| &nbsp;&nbsp;└&nbsp;the&nbsp;rest | 197,157 | 192,249 $`\color{green}{\text{(−2.5\%)}}`$ | 16,888 | 16,608 $`\color{green}{\text{(−1.7\%)}}`$ |
 | [AlgebraicGeometry](https://github.com/dan-blank/gln-compact/tree/main/AlgebraicGeometry) | 880,912 | 816,622 $`\color{green}{\text{(−7.3\%)}}`$ | 49,292 | 43,768 $`\color{green}{\text{(−11.2\%)}}`$ |
 | &nbsp;&nbsp;└&nbsp;[CurvesAndAbelianSchemes](https://github.com/dan-blank/gln-compact/tree/main/AlgebraicGeometry/CurvesAndAbelianSchemes)&nbsp;✓ | 736,644 | 672,354 $`\color{green}{\text{(−8.7\%)}}`$ | 41,493 | 35,969 $`\color{green}{\text{(−13.3\%)}}`$ |
 | &nbsp;&nbsp;└&nbsp;the&nbsp;rest | 144,268 | same | 7,799 | same |
@@ -60,7 +60,7 @@ So far 205,026 code lines fewer $`\color{green}{\text{(−1.3\%)}}`$ than in the
 
 </details>
 
-Code lines: without blank lines (1,808,142, in the original 1,832,537) and comment lines (7, in the original 1). Theorems: `theorem` and `lemma`, private ones too.
+Code lines: without blank lines (1,801,479, in the original 1,832,537) and comment lines (7, in the original 1). Theorems: `theorem` and `lemma`, private ones too.
 
 ✓: after the changes all files of the folder compile with Lean 4.34.1. Without it: no compile of the whole folder is on record.
 
@@ -75,6 +75,7 @@ Steps: clear fixes (deprecated names, unused `simp` arguments, tactics without e
 |:--|:--|:--|:--|
 | 2026-12-30 | unused, 3,786 declarations (AbcConjecture/NumberFields/ThetaHeights) | 378,702 → 324,289 $`\color{green}{\text{(−14.4\%)}}`$ | 20,000 → 17,463 $`\color{green}{\text{(−12.7\%)}}`$ |
 | 2026-12-30 | unused, 785 declarations | 324,289 → 312,244 $`\color{green}{\text{(−3.7\%)}}`$ | 17,463 → 16,987 $`\color{green}{\text{(−2.7\%)}}`$ |
+| 2026-12-30 | unused, 5,796 declarations | 312,244 → 246,402 $`\color{green}{\text{(−21.1\%)}}`$ | 16,987 → 13,431 $`\color{green}{\text{(−20.9\%)}}`$ |
 
 **[AbcConjecture/NumberFields/ThetaHeights](https://github.com/dan-blank/gln-compact/commits/main/AbcConjecture/NumberFields/ThetaHeights)**
 
@@ -82,6 +83,7 @@ Steps: clear fixes (deprecated names, unused `simp` arguments, tactics without e
 |:--|:--|:--|:--|
 | 2026-12-30 | unused, 3,786 declarations | 88,421 → 34,008 $`\color{green}{\text{(−61.5\%)}}`$ | 4,196 → 1,659 $`\color{green}{\text{(−60.5\%)}}`$ |
 | 2026-12-30 | unused, 785 declarations (AbcConjecture/NumberFields) | 34,008 → 34,076 $`\color{orange}{\text{(+0.2\%)}}`$ | 1,659 |
+| 2026-12-30 | unused, 5,796 declarations (AbcConjecture/NumberFields) | 34,076 → 33,899 $`\color{green}{\text{(−0.5\%)}}`$ | 1,659 → 1,655 $`\color{green}{\text{(−0.2\%)}}`$ |
 
 **[AbelianVarieties/IsogenyEstimate](https://github.com/dan-blank/gln-compact/commits/main/AbelianVarieties/IsogenyEstimate)**
 

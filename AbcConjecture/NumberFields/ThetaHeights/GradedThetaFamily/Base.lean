@@ -42,8 +42,6 @@ def toTotalField : T.cone.coordRing →+* TotalField g :=
 
 instance : Algebra T.cone.coordRing (TotalField g) := T.toTotalField.toAlgebra
 
-def denominator (N : ℕ) (k : Fin T.r) : T.cone.coordRing := T.cone.classOf (C (N : ℤ) * T.ch k)
-
 end ThetaCone
 
 end AbcNumberFields.ThetaHeights

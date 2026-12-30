@@ -1,5 +1,4 @@
 import AbcConjecture.NumberFields.OneSidedEstimates.Main
-import AbcConjecture.NumberFields.Effective.FreeScale.Main
 
 noncomputable section
 namespace AbcNumberFields.OneSided
@@ -35,22 +34,5 @@ theorem log_le_of_depth {n K : ℕ} {J t : ℝ} (hn : 0 < n) (hT : 10 ^ 6 * ((mW
   have pw : 2 * Real.log J + 4 ≤ (2 * Real.log J + 4) ^ n := le_self_pow₀ (by linarith) hn.ne'
   have sq : √t ≤ t := Real.sqrt_le_iff.2 ⟨by linarith, by nlinarith⟩
   linarith
-
-theorem linearLevelOf : LinearLevelOf := by
-  intro hL A d hc n J t 𝔖 hn hT hJ hdep h𝔖 card
-  have hB := big_of_linear hT hJ (log_le_of_depth hn hT hJ hdep)
-  have t20 : (20 : ℝ) ≤ t := by linarith [hB.t_ge.2.1, Nat.cast_nonneg (α := ℝ) n]
-  have pw : ∀ k ≤ linearOrder n * 530, t ^ k ≤ J := fun k hk => (pow_le_pow_right₀ (by linarith) hk).trans hJ
-  have lifts := hL d hc n J t hn hT hB.pow_C hdep
-  have small : 3 * FreeScale.eta t < 1 - 1 / 2 := by
-    have : FreeScale.eta t ≤ (20 : ℝ)⁻¹ ^ 2 := pow_le_pow_left₀ (by positivity) (inv_anti₀ (by norm_num) t20) 2
-    linarith
-  obtain ⟨ζ, ζ', tiled, beside⟩ := exists_tiled_beside (θ := 1 / 2) le_rfl (by norm_num) (by linarith [hB.b_ge])
-    (by linarith) small (pw _ (by unfold linearOrder; omega)) (by linarith [hB.J_ge]) lifts
-  obtain ⟨S, num, sizes, e, -⟩ := FreeScale.FreeScaleData.existsLevOf (AbcNumberFields.E.ScaleData.IntervalPrimes.levWinOf AbcNumberFields.E.ScaleData.IntervalPrimes.winCard)
-    (FreeScale.FreeScaleData.levLiftsOf FreeScale.FreeScaleData.scaleSumLifts_holds) (FreeScale.FreeScaleData.levCbOf AbcNumberFields.E.ScaleData.curveTile)
-    FreeScale.FreeScaleData.levZeta FreeScale.FreeScaleData.KappaBounds.kapNum
-    ⟨linearOrder n, linearOrder n * 530, 2000, J, t, hc, hB, ζ, ζ', tiled, beside⟩ 𝔖 h𝔖 card
-  exact ⟨S, num, by rw [e]; exact hB, sizes⟩
 
 end AbcNumberFields.OneSided

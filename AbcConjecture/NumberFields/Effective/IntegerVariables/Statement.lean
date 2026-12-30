@@ -38,11 +38,6 @@ def FreshConfiguration : Prop := ∀ {σ τ : Type} [Fintype σ] [Fintype τ] (Z
   IsConfiguration₂ Z z π → (∀ β, 0 ≤ N β) → pr (fun ω => ∃ β, N β < |(Y β ω : ℝ)|) ≤ π' →
   IsConfiguration₂ (Sum.elim Z fun β ω => V β ω + Y β ω) (Sum.elim z w) (π + π' + ∑ β, 2 * N β / Real.exp (w β))
 
-def FreshLawEq : Prop := ∀ {σ τ : Type} [Fintype σ] [Fintype τ] (Z Z' : σ → IVar) (V V' : τ → IVar) (w : τ → ℝ)
-  (I I' K K' : Finset Name),
-  Fresh V w I' → Fresh V' w K' → Disjoint I I' → Disjoint K K' → (∀ α, DependsOn (Z α) (I : Set Name)) →
-  (∀ α, DependsOn (Z' α) (K : Set Name)) → law Z = law Z' → law (Sum.elim Z V) = law (Sum.elim Z' V')
-
 def MatchOn : Prop := ∀ {σ : Type} [Fintype σ] (Z Z' : σ → IVar) (I : Finset Name) (π : ℝ),
   (∀ α, DependsOn (Z α) (I : Set Name)) → (∀ α, DependsOn (Z' α) (I : Set Name)) → tv (law Z) (law Z') ≤ π →
   ∃ g : GG, Renaming g.1 I ∧ Off (mvF g Z) Z' π

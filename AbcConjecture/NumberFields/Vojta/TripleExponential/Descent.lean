@@ -50,6 +50,4 @@ def TorusViolatorOf : Prop := ∀ a G, IsMonotoneDominating a G → (NormalField
 def GainOfFramesOf : Prop := Sharp.Limit.PrimePlaces → Sharp.End.RankOneDet → GainOfFrames
 def FramesRatOf : Prop := PolyDominatingIterateLaws → Slow.FrameSumLe → Leaf QuotHeight → Leaf TangentQuot → GainOfFrames → IntoTorus →
   TowerNumbers → (∀ a, TorusViolator a (fair a)^[9 ^ 9]) → FramesRatTower
-def IntTermsOf : Prop := FramesRatTower → IntTermsTower
-
 end AbcNumberFields.V.Four

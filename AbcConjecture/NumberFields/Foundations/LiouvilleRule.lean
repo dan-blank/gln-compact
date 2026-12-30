@@ -92,8 +92,6 @@ def Holds (J₀ Q : ℕ) : Prop :=
       T.RulesAt p N y fun v l => lp (y v l) / J
 end Template
 def Machine : Prop := ∀ T : Template, T.IsWellFormedTemplate → ∃ J₀ Q : ℕ, T.Holds J₀ Q
-def MachineEff : Prop := ∃ F : ℕ → ℕ, Computable F ∧ Monotone F ∧ ∀ T : Template, T.IsWellFormedTemplate → T.Holds (F T.k) (F T.k)
-
 section
 variable (p : ℕ) [Fact p.Prime] (K : Type) [Field K] {ι κ φ : Type} (n k : ℕ)
 def null₀ (r : Pt p κ (O K fun _ : ι => n)) : Submodule K (O K fun _ : ι => n) :=

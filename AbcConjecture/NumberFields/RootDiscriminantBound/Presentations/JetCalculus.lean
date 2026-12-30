@@ -54,14 +54,6 @@ theorem jetEq_prod {m : ℕ} {ι : Type} (s : Finset ι) {f f' : ι → MvPolyno
     rw [prod_insert ha, prod_insert ha]
     exact jetEq_mul (hf a (mem_insert_self a s)) (ih fun i hi => hf i (mem_insert_of_mem hi))
 
-theorem jetEq_aeval_args {r' : ℕ} {m : ℕ} {u v : Fin r' → MvPolynomial (Fin r) R}
-    (h : ∀ i, JetEq m (u i) (v i)) (η : MvPolynomial (Fin r') R) :
-    JetEq m (aeval u η) (aeval v η) := by
-  induction η using MvPolynomial.induction_on with
-  | C a => rw [aeval_C, aeval_C]; exact jetEq_refl m _
-  | add p q hp hq => rw [map_add, map_add]; exact jetEq_add hp hq
-  | mul_X p n hp => rw [map_mul, map_mul, aeval_X, aeval_X]; exact jetEq_mul hp (h n)
-
 theorem jetEq_zero_mul {a b : ℕ} {f g : MvPolynomial (Fin r) R} (hf : JetEq a f 0)
     (hg : JetEq b g 0) : JetEq (a + b) (f * g) 0 := by
   intro κ hκ
@@ -72,10 +64,6 @@ theorem jetEq_zero_mul {a b : ℕ} {f g : MvPolynomial (Fin r) R} (hf : JetEq a 
   rcases lt_or_ge x.1.degree a with h1 | h1
   · rw [hf _ h1, coeff_zero', zero_mul]
   · rw [hg _ (by omega), coeff_zero', mul_zero]
-
-theorem jetEq_zero_mono {a b : ℕ} {f : MvPolynomial (Fin r) R} (hf : JetEq a f 0)
-    (hab : b ≤ a) : JetEq b f 0 :=
-  fun κ hκ => hf κ (lt_of_lt_of_le hκ hab)
 
 theorem jetEq_iff_sub {m : ℕ} {f g : MvPolynomial (Fin r) R} :
     JetEq m f g ↔ JetEq m (f - g) 0 := by

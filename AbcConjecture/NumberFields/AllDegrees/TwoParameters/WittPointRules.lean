@@ -1,4 +1,6 @@
-import AbcConjecture.NumberFields.AllDegrees.ScaleSystems.WittPointRules.Main
+import AbcConjecture.NumberFields.AllDegrees.ScaleSystems.WittPointRules.TemplateRules
+import AbcConjecture.NumberFields.AllDegrees.ScaleSystems.WittPointRules.FrobeniusTwist
+import AbcConjecture.NumberFields.AllDegrees.ScaleSystems.WittPointRules.PlaceDepth
 import AbcConjecture.NumberFields.AllDegrees.TwoParameters.Correspondence
 import AbcConjecture.NumberFields.AllDegrees.TwoParameters.SlopeStatement
 

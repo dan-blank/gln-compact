@@ -39,11 +39,6 @@ lemma LevelTwoGenerator.inv {γ : symplecticGroup (Fin g) ℤ} (h : LevelTwoGene
     rw [hγ, nonsing_inv_nonsing_inv U hU, fromBlocks_multiply]
     simp [mul_nonsing_inv U hU, ← transpose_mul]
 
-def blockDiagonal (U V : Matrix (Fin g) (Fin g) ℤ) (h : U * V = 1) :
-    symplecticGroup (Fin g) ℤ :=
-  ⟨fromBlocks U 0 0 Vᵀ, SymplecticGroup.fromBlocks_mem_iff.2 ⟨by simp, by simp, by
-    rw [← transpose_mul, mul_eq_one_comm.1 h]; simp⟩⟩
-
 def FixesOutside (F : Finset (Fin g)) (γ : symplecticGroup (Fin g) ℤ) : Prop :=
   ∀ j ∉ F, γ.1 *ᵥ Sum.elim (Pi.single j 1) 0 = Sum.elim (Pi.single j 1) 0 ∧
     γ.1 *ᵥ Sum.elim (0 : Fin g → ℤ) (Pi.single j 1) =

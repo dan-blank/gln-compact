@@ -64,9 +64,6 @@ theorem many_prod_pow {d b : ℕ} (A : ι → (MvPolynomial τ ℤ)[X]) (hA : �
     rw [Finset.prod_insert ha, Finset.sum_insert ha, mul_comm, add_comm]
     exact many_mul_pow ih (hA a) _
 
-theorem many_mono {d b k k' : ℕ} {F : (MvPolynomial τ ℤ)[X]} (h : Many d b k F) (hk : k ≤ k') : Many d b k' F :=
-  sized_mono h (Nat.mul_le_mul_right _ hk) (Nat.mul_le_mul hk (by nlinarith))
-
 omit [Fintype ι] in
 theorem sized_sum_zsmul {κ : Type} (s : Finset κ) (c : κ → ℤ) {e : ℕ} (hc : ∑ i ∈ s, (c i).natAbs ≤ 2 ^ e) {d b : ℕ}
     (T : κ → (MvPolynomial τ ℤ)[X]) (hT : ∀ i ∈ s, Sized d b (T i)) : Sized d (b + e) (∑ i ∈ s, c i • T i) := by

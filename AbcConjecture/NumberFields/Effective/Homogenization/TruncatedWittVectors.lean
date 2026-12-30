@@ -35,20 +35,6 @@ theorem truncate_verschiebung_pow [CharP R p] (n : ℕ) (x : WittVector p R) :
   rw [hy, WittVector.coeff_truncate, coeff_iterate_verschiebung_of_lt y i.2]
   simp
 
-theorem truncate_intCast_eq_of_modEq [CharP R p] (n : ℕ) {a b : ℤ} (h : a ≡ b [ZMOD (p : ℤ) ^ n]) :
-    WittVector.truncate n (a : WittVector p R) = WittVector.truncate n (b : WittVector p R) := by
-  obtain ⟨d, hd⟩ := Int.modEq_iff_dvd.mp h
-  have hp : WittVector.truncate n ((p : WittVector p R) ^ n) = 0 := by
-    refine TruncatedWittVector.ext fun i => ?_
-    rw [WittVector.coeff_truncate, WittVector.coeff_p_pow_eq_zero p R (Nat.ne_of_lt i.2)]
-    simp
-  have hb : (b : WittVector p R) = a + (p : WittVector p R) ^ n * d := by
-    have : b = a + (p : ℤ) ^ n * d := by linarith
-    rw [this]
-    push_cast
-    ring
-  rw [hb, map_add, map_mul, hp, zero_mul, add_zero]
-
 end witt
 
 section binomial

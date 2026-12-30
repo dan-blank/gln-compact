@@ -65,6 +65,4 @@ def RootDerivativeTame : Prop := ∀ (L : Type) [Field L] [CharZero L] [IsAlgClo
   (∀ s ∈ symbols n g, (PowerSeries.coeff 0 s = 0 → s = 0) ∧ w (logJet s) ≤ 1) → w (logJet x) ≤ 1
 
 def SymbolsSplitOf : Prop := SeriesRoot → CompanionRoots → SymbolsSplit
-def RootDerivativeOf : Prop := CompanionRoots → SymbolsSplit → CriticalBound → RootDerivative ∧ RootDerivativeTame
-
 end AbcNumberFields.TorusTowers

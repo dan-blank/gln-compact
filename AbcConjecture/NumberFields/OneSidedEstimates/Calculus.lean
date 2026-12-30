@@ -29,11 +29,6 @@ def joinAt (w : V) (ws : List V) (T : Finset ι) (x : ℝ) : LatticeWord (Letter
 def narrow (e : ℝ) : Letter ι V → Letter ι V
   | .t z T θ => .t z T ((1 - e) * θ - e)
   | .c ω γ => .c ω ((1 - e) * γ + e)
-def IndexGe (x : ℝ) : Letter ι V → Prop
-  | .t _ _ θ => x ≤ θ
-  | .c _ _ => True
-def source (lvl : V → ℝ) (r : Rule ι V) : LatticeWord (Letter ι V) := .atom (.t r.z r.T (lvl r.z))
-
 structure LengthLaws [Fintype ι] [DecidableEq ι] (p : ℕ) [Fact p.Prime] (dep : ι → ℕ) (N e : ℝ) (k : ℕ)
     (y : V → ι → ℤ) (len : LatticeWord (Letter ι V) → LatticeWord (Letter ι V) → ℝ) : Prop where
   nonneg : ∀ x x', 0 ≤ len x x'
@@ -59,42 +54,5 @@ def AutomorphicFormDictionary (F : ℕ → ℕ → ℕ → ℕ) : Prop :=
       WittJets.Exact ζ (σ ^ 2) → JetTheory.Unif (fun ω α => X α ω) → ((k + 1) * F c n E ^ 2 : ℕ) ≤ σ → σ ^ 3 ≤ p →
       LengthLaws p dep ((1 - 1 / E) * (s.N * σ)) (1 / E) k y fun x x' => F c n E *
         ValLat.rel (G.evP s ζ X σ y (x.map (narrow (1 / E)))) (G.evP s ζ X σ y (x'.map (narrow (1 / E))))
-
-section Rules
-variable (T : Template) (lvl : T.V → ℝ)
-def RulesBelow (len : LatticeWord (Letter T.ι T.V) → LatticeWord (Letter T.ι T.V) → ℝ) (dp : T.V → T.ι → ℝ) (u η : ℝ) : Prop :=
-  ∀ r ∈ T.rules, ((r.pl.map fun f => dp r.z f.ϖ * f.g).sum - r.γ - u) * len (source lvl r) (r.K T.o) ≤
-    (r.pl.map fun f => dp r.z f.ϖ * f.g *
-      (len (source lvl r) f.P + len (source lvl r) (.atom (.t r.z {f.ϖ} r.θ)))).sum + η
-def LengthRuleAt (s : Scale) (m Q : ℕ) (J : ℝ) : Prop :=
-  ∀ M : ℤ, M ≠ 0 → lp M ≤ m * J → ∃ q : ℕ, q.Prime ∧ ¬ (q : ℤ) ∣ M ∧ (q : ℝ) ≤ 2 * J ^ 10 ∧
-    ∀ y e, ValQ T Q J q y e → ∃ (p : ℕ) (_ : Fact p.Prime) (_ : NeZero p) (W : JetTheory.ResData p) (ζ : Comb W T.n)
-      (σ : ℝ) (X : G.BlockVariableName T.dep → JetTheory.NameSampleSpace → ZMod (p ^ T.n)), ¬ (p : ℤ) ∣ q * M ∧ WittJets.Exact ζ (σ ^ 2) ∧
-      JetTheory.Unif (fun ω α => X α ω) ∧ m ≤ σ ∧ σ ^ 3 ≤ p ∧
-      ∀ y', (∀ v, Reps q ((p : ℤ) ^ T.n) (y v) (e v) (y' v)) →
-        RulesBelow T lvl (fun x x' => ValLat.rel (G.evP s ζ X σ y' x) (G.evP s ζ X σ y' x'))
-          (fun v l => lp (y v l) / J) 0 (1 / m)
-def HoldsLength (e : ℝ) (J₀ Q : ℕ) : Prop :=
-  ∀ J : ℝ, J₀ ≤ J → ∀ M : ℤ, M ≠ 0 → lp M ≤ T.k * J → ∃ q : ℕ, q.Prime ∧ ¬ (q : ℤ) ∣ M ∧ (q : ℝ) ≤ 2 * J ^ 10 ∧
-    ∀ y a, ValQ T Q J q y a → ∃ (p : ℕ) (_ : Fact p.Prime) (N : ℝ), ¬ (p : ℤ) ∣ q * M ∧ T.k < p ∧ T.k ≤ N ∧
-      N ^ 3 ≤ p ∧ ∀ y', (∀ v, Reps q ((p : ℤ) ^ T.n) (y v) (a v) (y' v)) → ∃ len,
-        LengthLaws p T.dep N e T.k y' len ∧ RulesBelow T lvl len (fun v l => lp (y v l) / J) (2 * e) (1 / T.k)
-def Spaced (e : ℝ) : Prop :=
-  ∀ r ∈ T.rules, 2 * e ≤ lvl r.z ∧ lvl r.z ≤ T.k ∧ 2 * e ≤ r.θ ∧ (r.K T.o).All (IndexGe (2 * e))
-end Rules
-
-def LengthRule (L : ℕ → ℕ → ℕ) : Prop := ∀ (T : Template) (lvl : T.V → ℝ) (s : Scale) (m : ℕ) (J : ℝ),
-  MachineQ.Hyp T s m → (∀ r ∈ T.rules, 0 ≤ lvl r.z ∧ lvl r.z ≤ T.k) → L T.n m ≤ J → LengthRuleAt T lvl s m (L T.n m) J
-def MachineBelow (F : ℕ → ℕ → ℕ → ℕ → ℕ) : Prop := ∀ (T : Template) (lvl : T.V → ℝ) (c E : ℕ), T.IsWellFormedTemplate →
-  (∀ l, T.τ l ≤ 1) → Fintype.card T.ι ≤ c → 4 ≤ E → Spaced T lvl (1 / E) →
-  HoldsLength T lvl (1 / E) (F c T.n E T.k) (F c T.n E T.k)
-
-def LengthRuleOf : Prop := Three.LevelExists → LengthRule Three.lengthBound
-def MachineOf : Prop := AutomorphicFormDictionary inverseCornerMassBound → ∀ L, LengthRule L → MachineBelow (machineBound L)
-def LocalOf : Prop :=
-  Elimination.SpanWith Elimination.gridBound → ∀ F, MachineBelow F → Sharp.ShapesBelow CalcQ (localBound F)
-def HeightBoundLe : Prop := Sharp.SizeBound → ∀ (L : ℕ → ℕ → ℕ) (K j : ℕ), 2 ≤ j → 1 ≤ K →
-  (∀ m, 2 ^ (Sharp.depth j + 1) ^ 2 ≤ m → L (Sharp.depth j + 1) m ≤ m ^ K) →
-  Sharp.heightBound (calcBound L) j ≤ 2 ^ (2 ^ 28 * j ^ 2 * (j + 300) * (Sharp.depth j + 1) ^ 2 * K)
 
 end AbcNumberFields.OneSided

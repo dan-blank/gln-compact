@@ -21,8 +21,6 @@ def AreaIntegrable (h : S.C → ℂ) : Prop := Integrable (S.dens h) S.area
 
 def wt (P : S.C) : ℝ := ‖S.jac (S.loc (S.base P)) (chartAt ℂ (S.base P) P)‖ ^ 2
 
-def meas (h : S.C → ℂ) : Measure S.C := S.area.withDensity fun P => ‖S.dens h P‖ₑ
-
 def HasRes (a : S.C → ℂ) (P : S.C) (r : ℂ) : Prop := HasResC (S.rd 1 0 a P) (S.pt P) r
 
 def res (a : S.C → ℂ) (P : S.C) : ℂ := planeResidue (S.rd 1 0 a P) (S.pt P)

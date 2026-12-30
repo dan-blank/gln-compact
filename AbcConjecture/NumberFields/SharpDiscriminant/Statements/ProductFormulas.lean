@@ -1,6 +1,5 @@
 module
-public import AbcConjecture.NumberFields.SharpDiscriminant.Statements.CalculusExists
-public import AbcConjecture.NumberFields.SharpDiscriminant.Statement
+public import AbcConjecture.NumberFields.Foundations.UniformReduction
 
 @[expose] public section
 
@@ -52,10 +51,6 @@ def Form (p : ℕ) [Fact p.Prime] (n : ℕ) (f : φ) (Q₀ : O (JetTheory.Kb p) 
     ev (JetTheory.Kb p) _ (fun l => x (.inl l)) Q₀ =
       β ^ p ^ (n - 1) * ev (JetTheory.Kb p) _ (Sum.elim (fun i => WittVector.teichmuller p (Y i)) Z) R
 variable {L : Type} [Field L] [NumberField L] (t : σ ⊕ ν → ℚ) (ϑ : L)
-def pt (t : σ ⊕ ν → ℚ) (L : Type) [Field L] [NumberField L] : σ ⊕ ν → L := fun l => (t l : L)
-def bv (f : φ) : L := evP c (pt t L) ϑ (𝒜.be f) / evB c (pt t L) 𝒜.D
-def xv (f : φ) (i : ζ) : L := evP c (pt t L) ϑ (𝒜.th f i)
-def zv (f : φ) (i : ζ) : L := evP c (pt t L) (𝒜.xv c t ϑ f i) (𝒜.zz f i) / evB c (pt t L) 𝒜.D
 end Alg
 structure Model (γ : Type) (s : ℕ) (Φ B : Type) where
   dl : MvPolynomial (γ ⊕ Fin s) ℤ

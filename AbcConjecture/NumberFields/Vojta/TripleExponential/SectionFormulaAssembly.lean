@@ -69,10 +69,4 @@ theorem monomialFormula_of (s : FormulaStages)
     (s.eliminate clear elim a _ _ (up 0 3 (by norm_num)))
   exact fun _ h => s.formula sizes a _ _ (step_of_le s.laws h) fa (leaf s.monomialCover 5) pr
 
-theorem tensorSection_of (initial : InitialForm) (linear : LinearLaws) (triangular : Triangular)
-    (deform : EtaleDeformationOf) (slides : GenericSlidesOf) (invariance : InvarianceOf) (order : NormalOrderOf)
-    (chart : ChartCoefficientOf) (tensor : TensorSectionOf) : GenericSlides ∧ TensorSection :=
-  ⟨slides (deform linear),
-    tensor (invariance linear initial) (order linear initial (deform linear)) triangular (chart linear initial)⟩
-
 end AbcNumberFields.V.Four

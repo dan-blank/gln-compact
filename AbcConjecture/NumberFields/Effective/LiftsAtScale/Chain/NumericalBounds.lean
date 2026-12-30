@@ -53,32 +53,7 @@ theorem _root_.AbcNumberFields.LiftsT.Large.pow_add_le {a b m : ℕ} (ha : a < m
   linarith [h.pow_lt ha, h.pow_lt hb, h.one_le_pow m]
 theorem _root_.AbcNumberFields.LiftsT.Large.lam_t_sq : 100 * (s.lam * (AbcNumberFields.LiftsT.tt s) ^ 2) ≤ s.lam ^ 2 := by nlinarith [h.lam, h.lam_pos]
 theorem _root_.AbcNumberFields.LiftsT.Large.J_le_cube : s.J ≤ s.J ^ 3 := le_self_pow₀ (h.one_le.trans h.J) three_ne_zero
-theorem _root_.AbcNumberFields.LiftsT.Large.J_le_two_sq : s.J ≤ 2 * s.J ^ 2 := by nlinarith [h.J, h.one_le]
 end Large
-theorem _root_.AbcNumberFields.LiftsT.ev_log_size (n : ℕ) {C₀ : ℕ} (h : 1 ≤ C₀) (m : ℕ)
-    [AbcNumberFields.LiftsT.Bd (n : ℝ)] [AbcNumberFields.LiftsT.Bd (C₀ : ℝ)] (hm : m ≤ 2 * n + 51) : ∀ᶠ s : Sc in AbcNumberFields.LiftsT.adm, ∀ k ≤ m,
-    400 * Real.log (s.base n C₀ ^ k + 2 : ℕ) ≤ (AbcNumberFields.LiftsT.tt s) ^ 2 := by
-  filter_upwards [AbcNumberFields.LiftsT.ev_Del n h,
-    AbcNumberFields.LiftsT.ev_t (400 * ((m + 1) * ((n + 4) * C₀ + 21))) (AbcNumberFields.LiftsT.linear_succ_logSize_le_T n C₀ hm),
-    AbcNumberFields.LiftsT.ev_t 1 (AbcNumberFields.LiftsT.T_num (by norm_num))] with s hD ht h1 k hk
-  have hb : (3 : ℝ) ≤ s.base n C₀ := by
-    have := Real.log_le_self (x := s.base n C₀) (Nat.cast_nonneg _)
-    have := hD.1
-    unfold Sc.Del at this
-    linarith
-  have hpow : (1 : ℝ) ≤ s.base n C₀ ^ k := one_le_pow₀ (by linarith)
-  have hle : ((s.base n C₀ ^ k + 2 : ℕ) : ℝ) ≤ s.base n C₀ ^ (m + 1) :=
-    calc ((s.base n C₀ ^ k + 2 : ℕ) : ℝ) ≤ s.base n C₀ * s.base n C₀ ^ k := by push_cast; nlinarith
-      _ ≤ s.base n C₀ ^ (m + 1) := by rw [← pow_succ']; exact pow_le_pow_right₀ (by linarith) (by omega)
-  calc 400 * Real.log (s.base n C₀ ^ k + 2 : ℕ) ≤ 400 * ((m + 1) * s.Del n C₀) := by
-        have := Real.log_le_log (by positivity) hle
-        rw [Real.log_pow] at this
-        push_cast at this ⊢
-        unfold Sc.Del
-        linarith
-    _ ≤ 400 * ((m + 1) * (((n + 4) * C₀ + 21) * (AbcNumberFields.LiftsT.tt s))) := by gcongr; exact hD.2.1
-    _ = 400 * ((m + 1) * ((n + 4) * C₀ + 21)) * (AbcNumberFields.LiftsT.tt s) := by ring
-    _ ≤ (AbcNumberFields.LiftsT.tt s) ^ 2 := by rw [sq]; gcongr
 theorem _root_.AbcNumberFields.LiftsT.ev_base_Chain (n : ℕ) {C₀ : ℕ} (h : 1 ≤ C₀)
     [AbcNumberFields.LiftsT.Bd (n : ℝ)] : ∀ᶠ s : Sc in AbcNumberFields.LiftsT.adm, 1 ≤ s.base n C₀ := by
   filter_upwards [AbcNumberFields.LiftsT.ev_Del n h,

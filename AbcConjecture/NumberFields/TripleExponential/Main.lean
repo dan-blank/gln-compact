@@ -22,19 +22,5 @@ def LevelExists : Prop := ∀ {A : Arith} (d : Degree A), d.HeightLaws 2000 → 
   10 ^ 6 * ((mW 2000 n : ℝ) + 1) ^ 3 ≤ t → t ^ scaleOrder n ≤ J → Real.log J ≤ t → (∀ z ∈ 𝔖, t ^ 2 ≤ z ∧ z ≤ 2 * J) →
   100 * (n : ℝ) * 𝔖.card ≤ t ^ 3 → ∃ S : Lev d n, Num S (liftOrder n) J t ∧
     Big n (liftOrder n) (liftOrder n * heightOrder n) S.c₀ J t ∧ S.sizes = 𝔖
-def LevelOf : Prop := PolyLifts → LevelExists
-def MachineOf : Prop := LevelExists → MachineBelow machineBound
-def LocalOf : Prop := SpanWith gridBound → ∀ F, MachineBelow F → ShapesBelow CalcQ (Three.localBound F)
-def FieldOf : Prop := CertificateWith Cert.s0 Cert.mOf certificateDegree → ∀ B, ShapesBelow Calc B →
-  ∀ d t : ℕ, AbcVojtaHyperbolicity.HeightBoundAtDegree d (1 / (t + 1)) (Three.fieldBound B d t)
 def TowerBound : Prop := ∀ d t : ℕ, Three.fieldBound Three.calcBound d t < AbcVojtaHyperbolicity.tower 2 (5 * 10 ^ 5 * 2 ^ d * (t + 2) - 1)
-def NatTowerOf : Prop := ∀ n A x : ℕ, A < AbcVojtaHyperbolicity.tower 2 x → AbcVojtaHyperbolicity.HeightBoundAtDegree 1 (1 / (n + 1)) A →
-  AbcVojtaHyperbolicity.NatAt (1 / (n + 1)) (AbcVojtaHyperbolicity.tower 3 (x + 1) : ℕ)
-
-theorem natAt_three (hS : SpanWith gridBound) (hC : CertificateWith Cert.s0 Cert.mOf certificateDegree) (hL : PolyLifts)
-    (h₀ : LevelOf) (h₁ : Three.MachineOf) (h₂ : Three.LocalOf) (h₃ : HomogOf) (h₄ : Three.FieldOf) (h₅ : Three.TowerBound)
-    (h₆ : Three.NatTowerOf) (n : ℕ) :
-    AbcVojtaHyperbolicity.NatAt (1 / (n + 1)) (AbcVojtaHyperbolicity.tower 3 (5 * 10 ^ 5 * 2 ^ 1 * (n + 2) - 1 + 1) : ℕ) :=
-  h₆ n _ _ (h₅ 1 n) (h₄ hC _ (h₃ _ (h₂ hS _ (h₁ (h₀ hL)))) 1 n)
-
 end AbcNumberFields.Three

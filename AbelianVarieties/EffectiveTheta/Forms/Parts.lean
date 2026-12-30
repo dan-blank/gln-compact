@@ -80,10 +80,4 @@ def InvariantForm : Prop := ∃ H : ℕ → ℕ, Computable H ∧ ∀ (κ G : Ty
   (∀ s a, IsLinear j j a → ∃ a', IsLinear j j a' ∧ IsConjugate (ρ s) (ρ s) a a') →
   ∃ E', IsPolarisation j E' (H t).factorial ∧ ∀ s, IsConjugateForm (ρ s) (χ s) E' E'
 
-def TableCount : Prop := ∃ B : ℕ → ℕ, Computable B ∧ ∀ (n : ℕ) (K : Fld) [NumberField K] (G : Type) [Monoid G]
-  [Fintype G], Module.finrank ℚ K ≤ n ∧ (discr K).natAbs ≤ n → Fintype.card G ≤ n →
-  ∃ S : Finset (Gal K →* G), S.card ≤ B n ∧ ∀ ρ : Gal K →* G,
-    (∃ Z : Finset Qb, ∀ s : Gal K, (∀ z ∈ Z, s.1 z = z) → ρ s = 1) →
-    (∀ (w : FinitePrime₃ K) (E : Emb w) (s : Gal K), n < E.p → IsFrob E.e 1 s.1 → ρ s = 1) → ρ ∈ S
-
 end ThetaBound

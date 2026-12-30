@@ -34,20 +34,6 @@ def pl' (s : ℕ) (j : ℕ) (f : φ) : Tw' ι φ s := if h : j < s then qT ⟨j,
 def M' [Fintype φ] (s : ℕ) (z : ι → ℤ) (u : ℕ → φ → MvPolynomial ι ℤ) (M : ℤ) : ℤ := M * ∏ j : Fin s, ∏ f, eval z (u j f)
 
 def iQ (n k q : ℕ) (J : ℝ) : ℕ := ⌈J / ((homogenizationDegree n k : ℝ) * Real.log q)⌉₊
-def ij (q : ℕ) (z : ι → ℤ) (u : ℕ → φ → MvPolynomial ι ℤ) (j : ℕ) (f : φ) : ℕ := Nat.log q (eval z (u j f)).toNat
-def y' (n k q : ℕ) (J : ℝ) (z : ι → ℤ) (u : ℕ → φ → MvPolynomial ι ℤ) : Tw' ι φ s → ℤ
-  | Sum.inl l => z l
-  | Sum.inr (Sum.inl _) => 1
-  | Sum.inr (Sum.inr ((j, f), a)) =>
-    (![eval z (u j f), (q : ℤ) ^ ij q z u j f,
-      ((q : ℤ) ^ iQ n k q J * (q : ℤ) ^ (ij q z u j f + 1)) % eval z (u j f),
-      ((q : ℤ) ^ iQ n k q J * (q : ℤ) ^ (ij q z u j f + 1) -
-        ((q : ℤ) ^ iQ n k q J * (q : ℤ) ^ (ij q z u j f + 1)) % eval z (u j f)) / eval z (u j f)] : Fin 4 → ℤ) a
-def e' (n k q : ℕ) (J : ℝ) (τ : ι → ℝ) (z : ι → ℤ) (u : ℕ → φ → MvPolynomial ι ℤ) : Tw' ι φ s → ℕ
-  | Sum.inl l => iQ n k q J * kap n k τ l
-  | Sum.inr (Sum.inl _) => iQ n k q J
-  | Sum.inr (Sum.inr ((j, f), a)) => (![ij q z u j f, iQ n k q J * MaxSupportWeight (kap n k τ) (u j f), ij q z u j f + 1,
-      iQ n k q J + 1] : Fin 4 → ℕ) a
 def rho' (n k : ℕ) (τ : ι → ℝ) (ρ : κ → MvPolynomial ι ℤ) (u : ℕ → φ → MvPolynomial ι ℤ) :
     Rl' κ φ s → MvPolynomial (Tw' ι φ s) ℤ
   | Sum.inl i => hom (kap n k τ) (MaxSupportWeight (kap n k τ) (ρ i)) (ρ i)

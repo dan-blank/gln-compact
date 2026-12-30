@@ -6,9 +6,6 @@ import AbcConjecture.NumberFields.AllDegrees.WittCalculus.Substitution.GridSpan
 
 namespace AbcNumberFields.DegreeFree.Calc
 
-theorem gridSpan : GridSpan := gridSpan_of GridSub.substEval GridSub.substDegree GridSub.substIndex
-  fun d n M p _ hp => BlockC.grid_expl d n M p hp _
-
 open AbcFoundations.WittJets.WittPolynomials in
 theorem gridSpanWith_min : GridSpanWith fun d n M => min (Elimination.gridBound d n M) (BlockC.gridSizeBound d n M) := by
   refine gridSpan_of GridSub.substEval GridSub.substDegree GridSub.substIndex fun d n M p _ => ?_

@@ -11,17 +11,6 @@ def ExistsDatum : Prop :=
     IsConfiguration₂ Z z π → α ≠ γ → Function.Injective N → (∀ v, |N v| ≤ H) → 1 ≤ H → A.Fin' y → HarderNarasimhan.IsIntegerLabel y ρ →
     Nonempty (Datum Z α γ y ρ k N H (2 * π + 2 * H * Real.exp (z γ - z α)))
 
-def ExistsDatumOfLaw : Prop :=
-  ∀ {A : Arith} {σ : Type} [Fintype σ] [DecidableEq σ] (Z : σ → IVar) (α γ : σ) (y : A.M.F) (ρ k H : ℕ)
-    (N : Fin k → ℤ) (π' : ℝ),
-    (∀ δ, Loc (Z δ)) → 0 ≤ π' → (∀ v, tv (law Z) (law (variableShear Z α γ 1 (N v))) ≤ π') → Function.Injective N →
-    (∀ v, |N v| ≤ H) → 1 ≤ H → A.Fin' y → HarderNarasimhan.IsIntegerLabel y ρ → Nonempty (Datum Z α γ y ρ k N H π')
-
-def TotalVariationShearOfFresh : Prop :=
-  ∀ {σ : Type} [Fintype σ] [DecidableEq σ] (Z : σ → IVar) (α γ : σ) (I I' : Finset Name) (x c π : ℝ) (χ : ℤ),
-    α ≠ γ → Fresh (fun _ : Unit => Z α) (fun _ => x) I' → Disjoint I I' → (∀ δ, δ ≠ α → DependsOn (Z δ) (I : Set Name)) →
-    pr (fun ω => Real.exp c < |(Z γ ω : ℝ)|) ≤ π → tv (law Z) (law (variableShear Z α γ 1 χ)) ≤ π + 2 * |(χ : ℝ)| * Real.exp (c - x)
-
 def OffNodesOfAdmissible : Prop :=
   ∀ {A : Arith} {σ : Type} [Fintype σ] [DecidableEq σ] {Z : σ → IVar} {α γ : σ} {y : A.M.F} {ρ k H : ℕ}
     {N : Fin k → ℤ} {π' : ℝ} (F : Datum Z α γ y ρ k N H π') (s : ℤ × ℤ), F.IsAdmissibleFiberPoint s → F.E.Off (qq s)
@@ -87,8 +76,6 @@ def StepFib : Prop :=
 def MassSub : Prop :=
   ∀ (n : ℕ) (κ : ℝ) (a a' : Fin n → ℝ≥0), 0 ≤ κ → Interlace a a' →
     0 ≤ mass n κ a - mass n κ a' ∧ mass n κ a - mass n κ a' ≤ n * κ
-
-def FibreClassLaws : Prop := CurveAt ∧ RedFib ∧ ExistsDatumOfLaw ∧ TotalVariationShearOfFresh ∧ ExistsDatum ∧ OffNodesOfAdmissible ∧ FibFin ∧ NrmFibEq ∧ FibRep ∧ StepFib ∧ MassSub
 
 def NumFib : Prop :=
   ∀ {A : Arith} {σ : Type} [Fintype σ] [DecidableEq σ] {Z : σ → IVar} {α γ : σ} {y : A.M.F} {ρ k H : ℕ}

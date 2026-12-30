@@ -32,6 +32,4 @@ def DescentStep : Prop := ∀ (a : ℕ) (G : ℕ → ℕ), IsMonotoneDominating 
       𝓛'.Size (G^[3] g) ∧ 𝓛'.At x V A' ∧ 𝓛'.s < 𝓛.s ∧ (∀ i f, 𝓛.ρ i = rename .inr f → 𝓛'.ρ i = rename .inr f) ∧
       𝓛'.height ≤ 𝓛.height + G^[3] g * max (2 ^ G g * 𝓛.height) (H / ((Q : ℝ) + 1))
 
-def ViolatorOfSteps : Prop := InitialLocus → DescentRatios → DescentStep → TorusViolatorOf
-
 end AbcNumberFields.Extra.Towers.Descent

@@ -59,8 +59,6 @@ def blockRows {R 𝒜 𝒜' σ σ' : Type} [Zero R] (w : σ → 𝒜 → R) (w' 
 def blockWeights {σ σ' : Type} {n : ℕ} (a : σ × Fin n → ℝ≥0) (a' : σ' × Fin n → ℝ≥0) : (σ ⊕ σ') × Fin n → ℝ≥0
   | (.inl α, j) => a (α, j)
   | (.inr α, j) => a' (α, j)
-def jetWeights {r n : ℕ} (T : Finset (Fin r)) (j : ℕ) (q : {I : Finset (Fin r) // I ⊆ T} × Fin n) : ℝ≥0 :=
-  if q.1.1.card + (q.2 : ℕ) = j then 1 else 0
 def offset {r : ℕ} (x : ℝ) (I : Finset (Fin r)) : ℝ := 2 * x * ((r : ℝ) - I.card)
 
 def RepBlock : Prop := ∀ {A : Host} {n : ℕ} (S : Window A n) (P : A.FieldPair) {𝒜 σ 𝒜' σ' : Type} [Fintype 𝒜] [DecidableEq 𝒜]
@@ -86,11 +84,6 @@ def LiftSum : Prop := ∀ {A : Host} {n : ℕ} (L : LiftScale A n), L.Nums → �
   [DecidableEq 𝒜'] [Fintype σ'] [DecidableEq σ'] (z : 𝒜 → ℝ) (z' : 𝒜' → ℝ) (w : σ → 𝒜 → A.O) (w' : σ' → 𝒜' → A.O) a a'
   (D D' : ℝ) (c c' : ℕ), 0 ≤ D → 0 ≤ D' → L.Ok (Sum.elim z z') (blockWeights a a') (D + D') (c + c') → L.Lift z w a D c →
   L.Lift z' w' a' D' c' → L.Lift (Sum.elim z z') (blockRows w w') (blockWeights a a') (D + D') (c + c' + 1)
-def LiftFibre : Prop := ∀ {A : Host} {n : ℕ} (L : LiftScale A n), L.Nums → ∀ {𝒜 σ : Type} [Fintype 𝒜] [DecidableEq 𝒜] [Fintype σ] [DecidableEq σ] (z z' : 𝒜 → ℝ) (w : σ → 𝒜 → A.O)
-  (a : (σ ⊕ σ) × Fin n → ℝ≥0) (s : A.O) (D : ℝ) (c : ℕ), L.Ok (Sum.elim z z') a D c → (∀ α, z' α + 2 * L.x ≤ z α) →
-  (∀ α, Interlace (fun j => a (.inl α, j)) fun j => a (.inr α, j)) → lh s ≤ L.H → (∀ v : ℤ, |v| ≤ L.U ^ 13 → s ≠ v) →
-  L.Lift (Sum.elim z z') (blockRows w w) a D c →
-  L.Lift (Sum.elim z z') (shearO Sum.inl Sum.inr (fun _ => s) (blockRows w w)) a D (c + 1)
 def HalfLabels : Prop := ∀ {X : Type} [MetricSpace X] [HCone X] [Hadamard X] (y z : X) (r e : ℝ), nrm z = r → dist y z ≤ e →
   0 < r → 2 * e ≤ r → dist ((2 : ℝ≥0)⁻¹ • y) z ≤ r - nrm y / 2 + e ^ 2 / r
 def LiftSharp : Prop := ∀ {A : Host} {n : ℕ} (L : LiftScale A n), L.Nums → ∀ {𝒜 : Type} [Fintype 𝒜] [DecidableEq 𝒜] (z z' : 𝒜 → ℝ) (w : 𝒜 → A.O) (j : Fin n)
@@ -110,29 +103,6 @@ def LiftPush : Prop := ∀ {A : Host} {n : ℕ} (L : LiftScale A n), L.Nums → 
   L.Lift (Sum.elim z₁ fun α => z α - Real.log u) (fun _ => Sum.elim w fun l => u * w l) a D c →
   L.Lift z (fun _ => w) a D (c + 1)
 
-section Generators
-variable {A : Host} {n : ℕ} (L : LiftScale A n) (G : Generators A.F n (L.U ^ 13) L.H)
-def LiftScale.JetValueLift (z : ℝ) (j : Fin n) (D : ℝ) (c : ℕ) : Prop :=
-  L.Lift (fun I => z + offset L.x I) (fun _ : Unit => jetRow G.s ∅) (Pi.single ((), j) 1) D c
-def LiftScale.Counts (p : ℕ) : Prop := 2 * 2 ^ G.r ≤ L.N ∧ 30 * (G.r + 1) ^ n * (p + 1) ^ n ≤ L.U
-end Generators
-
-def LiftTree : Prop := ∀ {A : Host} {n : ℕ} (L : LiftScale A n), L.Nums → ∀ (G : Generators A.F n (L.U ^ 13) L.H), L.Counts G 0 →
-  ∀ (T : Finset (Fin G.r)) (j : ℕ) (z : ℝ), j < n → L.x ≤ z → (∀ c : ℕ, c ≤ T.card → L.Base (z + 2 * L.x * c)) →
-  L.Lift (fun I : {I // I ⊆ T} => z + 2 * L.x * ((T.card : ℝ) - I.1.card)) (fun I I' : {I // I ⊆ T} => jetRow G.s I.1 I'.1)
-    (jetWeights T j) 0 (3 * (T.card + 1) ^ (j + 1) - 2)
-def LiftKill : Prop := ∀ {A : Host} {n : ℕ} (L : LiftScale A n), L.Nums → ∀ (G : Generators A.F n (L.U ^ 13) L.H), L.Counts G 0 →
-  ∀ (z : ℝ) (j : Fin n), L.H + 3 * L.x ≤ z → (∀ c : ℕ, c ≤ G.r → L.Base (z + 2 * L.x * c)) →
-  L.JetValueLift G z j 0 (3 * (G.r + 1) ^ n)
-def LiftDouble : Prop := ∀ {A : Host} {n : ℕ} (L : LiftScale A n), L.Nums → ∀ (G : Generators A.F n (L.U ^ 13) L.H), L.Counts G 0 →
-  ∀ (z : ℝ) (j : Fin n) (c c' : ℕ), 10 * L.x ≤ z → z ≤ 2 * L.J → c + c' + 5 ≤ L.U →
-  L.JetValueLift G (z / 2 + 3 * L.x) j (((j : ℕ) + 1) * L.κ₁ * (z / 2 + 3 * L.x)) c →
-  (∀ i : Fin n, (i : ℕ) + 1 = j → L.JetValueLift G (z - Real.log (LiftScale.mult z)) i
-    (((i : ℕ) + 1) * L.κ₁ * (z - Real.log (LiftScale.mult z))) c') →
-  L.JetValueLift G z j (((j : ℕ) + 1) * L.κ₁ * z) (c + c' + 5)
-def LiftAll : Prop := ∀ {A : Host} {n : ℕ} (L : LiftScale A n), L.Nums → ∀ (G : Generators A.F n (L.U ^ 13) L.H) (p : ℕ), L.Counts G p →
-  ∀ (z : ℝ) (j : Fin n), 2 ^ p * (L.H + 10 * L.x) ≤ z → z ≤ 2 * L.J →
-  (∀ z' ∈ LiftScale.leaves L.x p z, ∀ c : ℕ, c ≤ G.r → L.Base (z' + 2 * L.x * c)) → L.JetValueLift G z j (((j : ℕ) + 1) * L.κ₁ * z) L.U
 def LeafBounds : Prop := ∀ (x : ℝ) (p : ℕ) (z : ℝ), 1 ≤ x → 0 ≤ z → (LiftScale.leaves x p z).card ≤ 2 ^ p ∧
   ∀ z' ∈ LiftScale.leaves x p z, z / 2 ^ p ≤ z' ∧ z' ≤ z / 2 ^ p + 6 * x
 

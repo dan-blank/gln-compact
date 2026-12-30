@@ -1,5 +1,4 @@
 import AbcConjecture.NumberFields.AllDegrees.SingleScale.Implications
-import AbcConjecture.NumberFields.AllDegrees.SingleScale.UnitArithmetic
 import AbcConjecture.NumberFields.Effective.SymmetryLemma.Moves
 import AbcConjecture.NumberFields.Effective.Scale.ShapedMove
 import AbcConjecture.NumberFields.Effective.IntegerVariables.Main

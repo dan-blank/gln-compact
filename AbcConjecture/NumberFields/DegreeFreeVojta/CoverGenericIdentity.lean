@@ -1,4 +1,13 @@
-import AbcConjecture.NumberFields.Vojta.Cover.Main
+import AbcConjecture.NumberFields.Vojta.Cover.TrivialCover
+import AbcConjecture.NumberFields.Vojta.Cover.ClearDenominator
+import AbcConjecture.NumberFields.Vojta.Cover.TaylorExpansion
+import AbcConjecture.NumberFields.Vojta.Cover.FormDescent
+import AbcConjecture.NumberFields.Vojta.Cover.LiftToCover
+import AbcConjecture.NumberFields.Vojta.Cover.PowerSums
+import AbcConjecture.NumberFields.Vojta.Cover.RootJets
+import AbcConjecture.NumberFields.Vojta.Cover.WittRoots
+import Mathlib.RingTheory.MvPolynomial.Symmetric.FundamentalTheorem
+import Mathlib.RingTheory.Polynomial.Vieta
 
 noncomputable section
 namespace AbcNumberFields.Free

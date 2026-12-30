@@ -65,18 +65,4 @@ def OneCopyFirst : Prop := ClassIsobaric → BetaSide → PsiSide → BarRelMem 
             relIdealOne p K r m k (oneRelations p K r (leadPow q m) g₀ θ s₀ n₀ M)) *
           weightedDegreeLE p (depOne r m) K 1 (2 * oneCap q r s l m κ : ℝ)
 
-def FirstStage : Prop := OneCopyFirst → ClassIsobaric → BetaSide → PsiSide → BarRelMem → CopyMapFacts →
-  ∀ q s l m κ d r k : ℕ, 1 ≤ d → 1 ≤ q → 2 ≤ r → 5 * s + 2 ≤ l → sizeBound d q r s l m κ ≤ k →
-  ∀ (p : ℕ) [Fact p.Prime], k < p → ∀ (L : LocalData p (JetTheory.Kb p) d q)
-    (h : Fin d → MvPolynomial (Fin 2) (JetTheory.Kb p)) (δ : Fin d → ℕ),
-    (∀ i, (h i).IsHomogeneous (δ i) ∧ δ i ≤ κ ∧
-      bar p _ (JetTheory.Kb p) (h i) ∈
-        formClassO p (JetTheory.Kb p) m (L.root i) (r ^ 2) l (8 * (m + 1) ^ 2 : ℕ) s (δ i)) →
-    ∀ τ : Letter r → ℝ, (∀ x, 0 ≤ τ x) →
-    bar p (depConj d r m) _ (stageForm (JetTheory.Kb p) d r (aExp q s l m) (stageExp d q s l m κ) h δ 0) ∈
-      (stageSpace p (JetTheory.Kb p) d r m k (L.relations r (leadPow q m)) τ (stageSize d q r s l m κ τ)
-          (stageExp d q s l m κ) 1 ⊔
-        relIdealConj p (JetTheory.Kb p) d r m k (L.relations r (leadPow q m))) *
-      weightedDegreeLE p (depConj d r m) _ 1 ((sizeBound d q r s l m κ / 2 : ℕ) : ℝ)
-
 end AbcNumberFields.BinaryForm.AlgebraAtPrime

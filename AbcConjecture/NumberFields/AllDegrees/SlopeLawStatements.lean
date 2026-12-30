@@ -1,6 +1,11 @@
 import AbcConjecture.NumberFields.Effective.LinearLifts.Statement
 import AbcConjecture.NumberFields.Effective.RulesAtOnePrime.LengthDefs
-import AbcConjecture.NumberFields.Effective.FreeScale.Main
+import AbcConjecture.NumberFields.Effective.FreeScale.KappaBounds
+import AbcConjecture.NumberFields.Effective.FreeScale.Lifts
+import AbcConjecture.NumberFields.Effective.FreeScale.CurveBound
+import AbcConjecture.NumberFields.Effective.FreeScale.ZetaLaws
+import AbcConjecture.NumberFields.Effective.FreeScale.LevelExistence
+import AbcConjecture.NumberFields.Effective.ScaleStructure.CurveBound
 import AbcConjecture.NumberFields.AllDegrees.ExactJets
 
 open scoped NNReal BigOperators
@@ -46,12 +51,6 @@ def SlopeLawsAt (F : Type) [Field F] [NumberField F] (T : Template) (s : Scale) 
           ∀ x ∈ words T s, |ValLat.val (x.eval L.val) -
             ValLat.val ((x.map (G.Atom.map fun v : PointWithRole T => y' v.1)).eval (atomValue ξ Z w σ))| ≤
               wordSize₂ x * (1 / (1200 * (m : ℝ) ^ 6))
-
-def SlopeLawsWith (P : ℕ → ℕ) : Prop :=
-  ∀ (F : Type) [Field F] [NumberField F] (T : Template) (s : Scale) (m : ℕ) (J : ℝ), Hyp T s m → OnePlace T →
-    threshold (P m) F ≤ J → SlopeLawsAt F T s m (P m) J
-
-def MachineOf : Prop := ∀ D P : ℕ → ℕ, WittPointDictionaryWithBound D → SlopeLawsWith P → MachineWith (mqF D P)
 
 open Classical in
 def ExistsContinued : Prop :=

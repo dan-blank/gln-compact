@@ -162,35 +162,4 @@ theorem quotOfSize_slope (𝒮 : Sheet γ s (σ ⊕ Fin r)) (c : γ → K) (t : 
   have key := quotOfSize_sub (hd f hf) (quotOfSize_div (quotOfSize_mul (hE f hf) (hd _ hW)) (hE _ hW) hW0)
   exact quotOfSize_mono (le_of_eq (by ring)) key
 
-omit [Fintype σ] [DecidableEq σ] in
-theorem quotOfSize_mul_logSlope {τ : Type} (𝒮 : Sheet γ s (σ ⊕ Fin r)) (c : γ → ℚ) (t : Fin s → ℚ) (ϑ : ℚ)
-    (z : γ → ℚ) (l : σ ⊕ Fin r) (w : τ → ℚ) (g₀ : ℕ) (φ : γ ⊕ Fin s → τ) (hφ : w ∘ φ = Sum.elim c t)
-    (ζ : γ → τ) (hζ : w ∘ ζ = z) (i : τ) (hW : BoundedPoly g₀ 𝒮.W) (hB : BoundedPoly g₀ 𝒮.B)
-    (hA : BoundedPoly g₀ (𝒮.A l)) (hϑ : QuotOfSize g₀ w ϑ) (hreg : 𝒮.Regular c t ϑ) :
-    QuotOfSize (100 * (card γ + s + 1) * (2 * g₀ + 2) ^ 3) w (w i * 𝒮.logSlope c t ϑ (Sum.elim z 0) l) := by
-  have hz : ∀ k, QuotOfSize 1 w (Sum.elim z (0 : Fin s → ℚ) k) := by
-    rintro (k | k)
-    · simpa [← congrFun hζ k] using quotOfSize_var (w := w) (ζ k)
-    · exact quotOfSize_zero 1
-  have hcoord := hreg.2.2 l
-  unfold Sheet.coord at hcoord
-  have hA0 : AbcNumberFields.V.evalRoot c t ϑ (𝒮.A l) ≠ 0 := by
-    intro h; rw [h, zero_div] at hcoord; exact hcoord rfl
-  have hB0 : AbcNumberFields.V.evalRoot c t ϑ 𝒮.B ≠ 0 := by
-    intro h; rw [h, div_zero] at hcoord; exact hcoord rfl
-  have hEA := quotOfSize_mono (Nat.pow_le_pow_left (by omega : g₀ + 1 ≤ 2 * g₀ + 1) 3)
-    (quotOfSize_evalRoot c t φ hφ hϑ hA)
-  have hEB := quotOfSize_mono (Nat.pow_le_pow_left (by omega : g₀ + 1 ≤ 2 * g₀ + 1) 3)
-    (quotOfSize_evalRoot c t φ hφ hϑ hB)
-  have hsA := quotOfSize_slope 𝒮 c t ϑ _ φ hφ hz hϑ hA hW hreg.2.1
-  have hsB := quotOfSize_slope 𝒮 c t ϑ _ φ hφ hz hϑ hB hW hreg.2.1
-  have key := quotOfSize_mul (quotOfSize_var (w := w) i)
-    (quotOfSize_sub (quotOfSize_div hsA hEA hA0) (quotOfSize_div hsB hEB hB0))
-  refine quotOfSize_mono ?_ key
-  have h1 : (2 * g₀ + 1) ^ 3 ≤ (2 * g₀ + 2) ^ 3 := Nat.pow_le_pow_left (by omega) 3
-  have h2 : 8 ≤ (2 * g₀ + 2) ^ 3 := by
-    calc 8 = 2 ^ 3 := by norm_num
-      _ ≤ (2 * g₀ + 2) ^ 3 := Nat.pow_le_pow_left (by omega) 3
-  nlinarith
-
 end AbcNumberFields.Extra.Towers.Normal.NormalFields.Quotients

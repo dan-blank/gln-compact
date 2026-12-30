@@ -1,7 +1,6 @@
 import AbcConjecture.NumberFields.Vojta.TripleExponential.RationalPoints
 import AbcConjecture.NumberFields.AllDegrees.Vojta.ExplicitBounds.Descent
 import AbcConjecture.NumberFields.AlgebraicPoints.FrameStatements
-import AbcConjecture.NumberFields.AlgebraicPoints.Statement
 
 noncomputable section
 namespace AbcNumberFields.Points
@@ -38,16 +37,4 @@ def FieldFrames (G : ℕ → ℕ) : Prop := ∀ (g : ℕ) (P : AbcVojtaHyperboli
         (1 / (g + 1) ^ 2 : ℝ) * logHeight (fun i => z.val (P.x i)) + finrank ℚ F * threshold (E g) F
 
 def QuotFramesOf : Prop := ScaleLossLaws → ∀ E, FramesWith E → QuotFrames fun g => E ((g + 1) ^ 3) + 1
-def GradientBoundOf : Prop := ScaleLossLaws → ∀ E G, Monotone G → PlacesBoundWith G → QuotFrames E →
-  GradientBound fun g => E (4 * (g + 1) ^ 2) + G (g + 1) + 1
-def HypersurfaceOf : Prop := ScaleLossLaws → PolyDominatingIterateLaws → Leaf PlacesBoundWith → QuotFramesOf → GradientBoundOf →
-  (FormsHeight fun g => 2 ^ (10 * (g + 2) ^ 3)) → FramesTower →
-  VojtaExplicitBounds.HypersurfaceWith fun g => tower 3 (10 ^ 26 * (g + 1) ^ 30)
-def FieldFramesOf : Prop := ∀ E a G G', Step a G G' → PairCalculus G → QuotFrames E →
-  FieldFrames (fun g => E (2 * (g + 1) ^ 4)) G'
-def VojtaDualOf : Prop := ScaleLossLaws → PolyDominatingIterateLaws → Charts.SumOverPlaces → Charts.CountOverPlaces → Leaf PairCalculus →
-  Leaf KernelMinor → EtaleParametersOf → PairPointOf → BoundsOfCoverQuotOf → FieldFramesOf → QuotFramesOf → FramesTower →
-  VojtaExplicitBounds.VojtaDualWith fun g => tower 3 (10 ^ 23 * (g + 1) ^ 60)
-def TermsOf : Prop := ScaleLossLaws → QuotFramesOf → FramesTower → VojtaExplicitBounds.TermsWith fun g => tower 3 (10 ^ 26 * (g + 1) ^ 30)
-
 end AbcNumberFields.Points

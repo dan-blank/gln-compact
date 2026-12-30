@@ -55,10 +55,6 @@ def relation (K' : ℕ) (G : MvPolynomial (Fin 2) R) (s₀ n₀ M : R) : Fin 5 �
 
 end Relations
 
-def place (r : ℕ) : ℕ → Letter r
-  | 0 => Letter.lead
-  | _ + 1 => Letter.numer
-
 def degBound (s l m : ℕ) : ℕ := 2 * TT m * (l + s)
 def leadExp (s l m : ℕ) : ℕ := TT m * (l - (2 * s + 1))
 def betaExp (r s l m : ℕ) : ℕ := TT m * ((r - 1) * l - (s + 1) * r)
@@ -105,8 +101,6 @@ def RootCertificate (q s l m κ : ℕ) : Prop :=
     ∃ (h : MvPolynomial (Fin 2) K) (δ : ℕ), h ≠ 0 ∧ h.IsHomogeneous δ ∧ δ ≤ κ ∧
       bar p _ K h ∈ formClassO p K m θ r l (8 * (m + 1) ^ 2 : ℕ) s δ
 
-def RootCertificateWith (q s : ℕ) (mf kf : ℕ → ℕ) : Prop := ∀ l, RootCertificate q s l (mf l) (kf l)
-
 section Stages
 variable (p : ℕ) [Fact p.Prime] (K : Type) [Field K] (d r m : ℕ)
 
@@ -115,11 +109,6 @@ abbrev depConj : Letter r × Fin d → ℕ := fun _ => m + 1
 def relPoint (ρ : Fin d → Fin 5 → MvPolynomial (Letter r) (WittVector p K)) :
     Pt p (Fin 5 × Fin d) (O K (depConj d r m)) :=
   fun x => eval₂ (WittVector.map (C : K →+* O K (depConj d r m))) (fun y => uni p (depConj d r m) K (y, x.2)) (ρ x.2 x.1)
-
-def stageSpace (k : ℕ) (ρ : Fin d → Fin 5 → MvPolynomial (Letter r) (WittVector p K)) (τ : Letter r → ℝ)
-    (γ : ℕ → ℝ) (g : ℕ → ℕ) : ℕ → Submodule K (O K (depConj d r m)) :=
-  null (κ := Fin 5 × Fin d) (φ := Unit) p K (m + 1) k (relPoint p K d r m ρ) (fun x => τ x.1) γ
-    fun j _ => (∏ i, bar p (depConj d r m) K (X (place r j, i))) ^ g j
 
 end Stages
 

@@ -84,42 +84,6 @@ theorem logSlope_elim [DecidableEq γ] (c : γ → S) (t : Fin s → S) (ϑ : S)
   cases k <;> simp [Pi.single_apply]
 
 omit [Fintype σ] [DecidableEq σ] in
-theorem map_logSlope [DecidableEq γ] {E : Type} [Field E] [Algebra ℚ E] (π : E →ₗ[ℚ] ℚ) (c : γ → ℚ)
-    (t : Fin s → ℚ) (ϑ : ℚ) (w : γ ⊕ Fin s → E) (l : σ ⊕ Fin r) :
-    π (𝒮.logSlope (algebraMap ℚ E ∘ c) (algebraMap ℚ E ∘ t) (algebraMap ℚ E ϑ) w l) =
-      𝒮.logSlope c t ϑ (π ∘ w) l := by
-  rw [logSlope_eq_sum, logSlope_eq_sum (z := π ∘ w), map_sum]
-  refine Finset.sum_congr rfl fun k _ => ?_
-  have h : (Pi.single k 1 : γ ⊕ Fin s → E) = algebraMap ℚ E ∘ Pi.single k 1 := by
-    funext k'
-    simp [Pi.single_apply, apply_ite (algebraMap ℚ E)]
-  rw [h, logSlope_map, mul_comm, ← Algebra.smul_def, map_smul, smul_eq_mul, mul_comm, Function.comp_apply]
-
-omit [DecidableEq σ] in
-theorem tangential_map [DecidableEq γ] {E : Type} [Field E] [Algebra ℚ E] (π : E →ₗ[ℚ] ℚ)
-    (ρ : Fin r → MvPolynomial (σ ⊕ Fin r) ℤ) {c : γ → ℚ} {t : Fin s → ℚ} {ϑ : ℚ} (w : γ → E)
-    (h : 𝒮.Tangential ρ (algebraMap ℚ E ∘ c) (algebraMap ℚ E ∘ t) (algebraMap ℚ E ϑ) w) :
-    𝒮.Tangential ρ c t ϑ (π ∘ w) := by
-  intro i
-  have h' := congrArg π (h i)
-  rw [map_zero, map_sum] at h'
-  rw [← h']
-  refine Finset.sum_congr rfl fun l _ => ?_
-  have hc : 𝒮.coord (algebraMap ℚ E ∘ c) (algebraMap ℚ E ∘ t) (algebraMap ℚ E ϑ) =
-      fun l => (algebraMap ℚ E).toIntAlgHom (𝒮.coord c t ϑ l) := funext fun l => coord_map 𝒮 _ c t ϑ l
-  have hw : π ∘ Sum.elim w (0 : Fin s → E) = Sum.elim (π ∘ w) 0 := by
-    funext k
-    cases k <;> simp
-  have hA : MvPolynomial.aeval (𝒮.coord (algebraMap ℚ E ∘ c) (algebraMap ℚ E ∘ t) (algebraMap ℚ E ϑ))
-      (pderiv l (ρ i)) = algebraMap ℚ E (MvPolynomial.aeval (𝒮.coord c t ϑ) (pderiv l (ρ i))) := by
-    rw [hc]
-    exact (MvPolynomial.comp_aeval_apply _ _ _).symm
-  have hL : π (𝒮.logSlope (algebraMap ℚ E ∘ c) (algebraMap ℚ E ∘ t) (algebraMap ℚ E ϑ) (Sum.elim w 0) l) =
-      𝒮.logSlope c t ϑ (Sum.elim (π ∘ w) 0) l := by
-    rw [map_logSlope, hw]
-  rw [hA, coord_map, ← mul_assoc ((algebraMap ℚ E) _), ← map_mul, ← Algebra.smul_def, map_smul, hL, smul_eq_mul, mul_assoc]
-
-omit [Fintype σ] [DecidableEq σ] in
 private theorem minor_vecMul [DecidableEq γ] {c : γ → S} {t : Fin s → S} {ϑ : S} (I : Fin s → σ ⊕ Fin r)
     (w : γ → S) (y : Fin s → S) (j : Fin s) : 𝒮.logSlope c t ϑ (Sum.elim w y) (I j) =
       𝒮.logSlope c t ϑ (Sum.elim w 0) (I j) +

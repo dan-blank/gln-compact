@@ -175,57 +175,8 @@ theorem aeval_prod_mul_tangentJac {ρ : ν → MvPolynomial (σ ⊕ ν) ℤ} {x 
   rw [Finset.prod_eq_one fun t _ => mul_inv_cancel₀ (mul_ne_zero hD (hx t)), one_mul, AlgHom.map_det]
   congr 1
 
-theorem cubic_le_pow (g : ℕ) : 4 * g ^ 3 + 4 * g ^ 2 + 4 * g ≤ (g + 2) ^ (g + 2) := by
-  rcases Nat.lt_or_ge g 2 with hg | hg
-  · interval_cases g <;> norm_num
-  · calc 4 * g ^ 3 + 4 * g ^ 2 + 4 * g ≤ 4 * g ^ 3 + 4 * g ^ 2 + 4 * g + (g ^ 4 + 4 * g ^ 3 + 20 * g ^ 2 + 28 * g + 16) :=
-          Nat.le_add_right _ _
-      _ = (g + 2) ^ 4 := by ring
-      _ ≤ (g + 2) ^ (g + 2) := Nat.pow_le_pow_right (by omega) (by omega)
-
 end Quotients
 
 end TangentQuotOf
-
-open TangentQuotOf in
-theorem tangentQuotOf : TangentQuotOf := by
-  intro G G' hG g σ ν F _ _ _ _ _ ρ x v hcard hρ hT
-  have hD : aeval x (jacobian ρ).det ≠ 0 := by rw [aeval_det_jacobian]; exact hT.2.1
-  rw [Fintype.card_sum] at hcard
-  have h1 : G g ≤ G^[99] g := by simpa using hG.1.iterate_le (i := 1) (j := 99) (b := g) (by norm_num) le_rfl
-  have hB : 4 * g ^ 3 + 4 * g ^ 2 + 4 * g ≤ G' g := ((cubic_le_pow g).trans (hG.1.2 g)).trans (h1.trans (hG.2 g))
-  have hh : Fintype.card ν * (2 * g + Fintype.card ν) ≤ 3 * g ^ 2 := by
-    calc Fintype.card ν * (2 * g + Fintype.card ν) ≤ g * (3 * g) := Nat.mul_le_mul (by omega) (by omega)
-      _ = 3 * g ^ 2 := by ring
-  have hhB : Fintype.card ν * (2 * g + Fintype.card ν) ≤ G' g := by
-    refine hh.trans (le_trans ?_ hB)
-    calc 3 * g ^ 2 ≤ 3 * g ^ 2 + (4 * g ^ 3 + g ^ 2 + 4 * g) := Nat.le_add_right _ _
-      _ = 4 * g ^ 3 + 4 * g ^ 2 + 4 * g := by ring
-  refine ⟨fun v' hT' => ?_, fun s l => ⟨_, _, bounded_mono hhB (bounded_numerator hρ s l),
-    bounded_mono hhB (bounded_det_jacobian hρ), hD, det_mul_eq_numerator hT s l⟩, fun I => ?_⟩
-  · funext s l
-    exact mul_left_cancel₀ hD ((det_mul_eq_numerator hT' s l).trans (det_mul_eq_numerator hT s l).symm)
-  by_cases hz : ∃ t, x (I t) = 0
-  · obtain ⟨t, ht⟩ := hz
-    refine ⟨0, 1, bounded_zero _, bounded_one _, by simp, ?_⟩
-    rw [map_one, map_zero, one_mul, tangentJac]
-    exact Matrix.det_eq_zero_of_column_eq_zero t fun s => by simp [ht]
-  push Not at hz
-  refine ⟨_, _, bounded_mono ?_ (bounded_det _ fun s t => bounded_numerator hρ s (I t)),
-    bounded_mono ?_ (bounded_prod Finset.univ _ fun t _ => bounded_mul (bounded_det_jacobian hρ) (bounded_X (I t))),
-    ?_, aeval_prod_mul_tangentJac hT I hz⟩
-  · calc Fintype.card σ * (Fintype.card ν * (2 * g + Fintype.card ν) + Fintype.card σ) ≤ g * (3 * g ^ 2 + g) :=
-          Nat.mul_le_mul (by omega) (by omega)
-      _ ≤ g * (3 * g ^ 2 + g) + (g ^ 3 + 3 * g ^ 2 + 4 * g) := Nat.le_add_right _ _
-      _ = 4 * g ^ 3 + 4 * g ^ 2 + 4 * g := by ring
-      _ ≤ G' g := hB
-  · rw [Finset.card_univ]
-    calc Fintype.card σ * (Fintype.card ν * (2 * g + Fintype.card ν) + 1) ≤ g * (3 * g ^ 2 + 1) :=
-          Nat.mul_le_mul (by omega) (by omega)
-      _ ≤ g * (3 * g ^ 2 + 1) + (g ^ 3 + 4 * g ^ 2 + 3 * g) := Nat.le_add_right _ _
-      _ = 4 * g ^ 3 + 4 * g ^ 2 + 4 * g := by ring
-      _ ≤ G' g := hB
-  · simp only [map_prod, map_mul, aeval_X]
-    exact Finset.prod_ne_zero_iff.2 fun t _ => mul_ne_zero hD (hz t)
 
 end AbcNumberFields.V.EffectiveHeightInequalities

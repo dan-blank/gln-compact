@@ -1,5 +1,5 @@
 module
-public import AbcConjecture.NumberFields.Roth.SubspaceTheorem.GeometryOfNumbers.Statements
+public import AbcConjecture.NumberFields.Roth.SubspaceTheorem.GeometryOfNumbers.Defs
 
 @[expose] public section
 
@@ -15,17 +15,6 @@ theorem prod_infinitePlace_pow_mult {K : Type} [Field K] [NumberField K]
   refine Finset.prod_congr rfl fun w _ => ?_
   rw [Finset.prod_congr rfl (g := fun _ => G w) (fun φ hφ => by rw [(Finset.mem_filter.mp hφ).2]),
     Finset.prod_const, InfinitePlace.card_filter_mk_eq]
-
-theorem relativeMulHeight_zero {K : Type} [Field K] [NumberField K] (n : ℕ) : relativeMulHeight (0 : Fin n → K) = 0 := by
-  have h : ∀ w : InfinitePlace K, infinitePlaceSupNorm w (0 : Fin n → K) = 0 := fun w => by simp [infinitePlaceSupNorm]
-  obtain ⟨w⟩ := (inferInstance : Nonempty (InfinitePlace K))
-  rw [relativeMulHeight, Finset.prod_eq_zero (Finset.mem_univ w) (by rw [h, zero_pow w.mult_ne_zero]),
-    zero_mul]
-
-theorem relativeMulHeight_eq_mulHeight {K : Type} [Field K] [NumberField K] {n : ℕ} {x : Fin n → K}
-    (hx : x ≠ 0) : relativeMulHeight x = mulHeight x := by
-  rw [NumberField.mulHeight_eq hx]
-  rfl
 
 section Extension
 
@@ -122,34 +111,6 @@ theorem mulHeight_algebraMap {n : ℕ} (x : Fin n → F) :
   congr 1
   exact prod_infinitePlace_algebraMap (fun i => (y i : F))
 
-theorem relativeMulHeight_algebraMap {n : ℕ} (x : Fin n → F) :
-    relativeMulHeight (fun i => algebraMap F M (x i)) = relativeMulHeight x ^ Module.finrank F M := by
-  have _ : FiniteDimensional F M := Module.Finite.of_restrictScalars_finite ℚ F M
-  by_cases hx : x = 0
-  · subst hx
-    have h0 : (fun i => algebraMap F M ((0 : Fin n → F) i)) = 0 := funext fun i => by simp
-    rw [h0, relativeMulHeight_zero, relativeMulHeight_zero, zero_pow Module.finrank_pos.ne']
-  have hx' : (fun i => algebraMap F M (x i)) ≠ 0 := fun h =>
-    hx (funext fun i => (algebraMap F M).injective (by simpa using congr_fun h i))
-  rw [relativeMulHeight_eq_mulHeight hx, relativeMulHeight_eq_mulHeight hx', mulHeight_algebraMap]
-
-theorem absLogHeight_algebraMap {n : ℕ} (x : Fin n → F) :
-    absLogProjectiveHeight (fun i => algebraMap F M (x i)) = absLogProjectiveHeight x := by
-  have _ : FiniteDimensional F M := Module.Finite.of_restrictScalars_finite ℚ F M
-  have hk : (0 : ℝ) < Module.finrank F M := Nat.cast_pos.mpr Module.finrank_pos
-  rw [absLogProjectiveHeight, absLogProjectiveHeight, relativeMulHeight_algebraMap, Real.log_pow, ← Module.finrank_mul_finrank ℚ F M]
-  push_cast
-  rw [mul_comm (Module.finrank ℚ F : ℝ)]
-  exact mul_div_mul_left _ _ hk.ne'
-
 end Extension
-
-theorem ringHom_comp : HeightEmbeddingInvariance := by
-  intro F M _ _ _ _ ι n x
-  let _ : Algebra F M := ι.toAlgebra
-  exact absLogHeight_algebraMap (M := M) x
-
-theorem ringEquiv_comp : StGalHeight := fun M _ _ g n x =>
-  ringHom_comp M M (g : M →+* M) n x
 
 end AbcNumberFields.RothSubspaceTheorem.Subspace

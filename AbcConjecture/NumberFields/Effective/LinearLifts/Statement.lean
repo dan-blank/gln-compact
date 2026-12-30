@@ -1,6 +1,5 @@
 import AbcConjecture.NumberFields.Effective.PolynomialLifts.StatementRational
 import AbcConjecture.NumberFields.Effective.PolynomialLifts.Sites
-import AbcConjecture.NumberFields.Effective.PolynomialLifts.AllSizes
 import AbcConjecture.NumberFields.Effective.PolynomialLifts.Statement
 
 open Filter

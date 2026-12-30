@@ -49,10 +49,6 @@ theorem wirtingerDz_sub (hf : DifferentiableAt ℝ f z) (hg : DifferentiableAt �
 theorem dzBar_sub (hf : DifferentiableAt ℝ f z) (hg : DifferentiableAt ℝ g z) :
     dzBar (fun u => f u - g u) z = dzBar f z - dzBar g z := by
   simp only [dzBar, fderiv_fun_sub hf hg, ContinuousLinearMap.sub_apply]; ring
-theorem wirtingerDz_sum {ι : Type*} (s : Finset ι) (F : ι → ℂ → ℂ) (h : ∀ i ∈ s, DifferentiableAt ℝ (F i) z) :
-    dz (fun u => ∑ i ∈ s, F i u) z = ∑ i ∈ s, dz (F i) z := by
-  simp only [dz, fderiv_fun_sum h, ContinuousLinearMap.sum_apply, Finset.mul_sum, ← Finset.sum_sub_distrib,
-    Finset.sum_div]
 theorem dzBar_sum {ι : Type*} (s : Finset ι) (F : ι → ℂ → ℂ) (h : ∀ i ∈ s, DifferentiableAt ℝ (F i) z) :
     dzBar (fun u => ∑ i ∈ s, F i u) z = ∑ i ∈ s, dzBar (F i) z := by
   simp only [dzBar, fderiv_fun_sum h, ContinuousLinearMap.sum_apply, Finset.mul_sum, ← Finset.sum_add_distrib,

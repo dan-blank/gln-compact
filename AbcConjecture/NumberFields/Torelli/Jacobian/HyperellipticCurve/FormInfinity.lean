@@ -52,8 +52,4 @@ theorem meromorphicOrderAt_form_infinity (hg : 1 ≤ g) :
   · simp only [sub_zero, zpow_natCast, smul_eq_mul]
     ring
 
-theorem form_infinity_ne_zero {s : ℂ} (hs : s ∈ (chartInfinity g).target) (h0 : s ≠ 0) :
-    -2 * s ^ (2 * g - 2) / rootAtZero g s ≠ 0 :=
-  div_ne_zero (mul_ne_zero (by norm_num) (pow_ne_zero _ h0)) (rootAtZero_ne_zero (norm_lt_one_of_mem_target hs))
-
 end AbcNumberFields.Torelli.Abel.FormInfinity

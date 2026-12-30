@@ -42,37 +42,6 @@ def Parameters : Prop := ∀ j : ℕ, 2 ≤ j → Gap j (classes j) (depth j) (g
   3 * classes j + 5 ≤ size j ∧ depth j + 1 ≤ size j
 def RadicalOf : Prop := RoomSharp → Parameters → CertificateOfRoom → HeightBoundOfSmallRadical →
   ∀ B, ShapesBelow Calc B → ∀ j, 2 ≤ j → RadicalAbove j (heightBound B j)
-def SizeBound : Prop := ∀ j : ℕ, 2 ≤ j → size j ≤ 2 ^ (48 * j * (depth j + 1))
 def TowerBound : Prop := ∀ j : ℕ, 2 ≤ j → heightBound calcBound j ≤ AbcVojtaHyperbolicity.tower 2 (36 * j + 107)
-def TowerBoundOf : Prop := SizeBound → TowerBound
-def NatOf : Prop := ∀ n B x : ℕ, B ≤ AbcVojtaHyperbolicity.tower 2 x → RadicalAbove (n + 2) B →
-  AbcVojtaHyperbolicity.NatAt (1 / (n + 1)) (AbcVojtaHyperbolicity.tower 3 (x + 1) : ℕ)
-def DeficiencyLe (A C : ℝ) : Prop := ∀ a b c : ℕ, 0 < a → 0 < b → a.Coprime b → a + b = c → 4 ≤ c →
-  C < Real.logb 2 (Real.logb 2 (Real.logb 2 c)) → Real.log c - Real.log (AbcVojtaHyperbolicity.natRadical (a * b * c)) ≤
-    A * Real.log c / (Real.logb 2 (Real.logb 2 (Real.logb 2 c)) - C)
-def DeficiencyOf : Prop := ∀ A C : ℕ, 0 < A → (∀ j, 2 ≤ j → ∃ B ≤ AbcVojtaHyperbolicity.tower 2 (A * j + C), RadicalAbove j B) →
-  DeficiencyLe A (A + C + 1 : ℕ)
-
-section
-variable (span : Elimination.SpanWith Elimination.gridBound) (elim : Elimination.Elim)
-  (aux : Auxiliary.AuxiliaryPolynomial) (level : Three.LevelExists) (machine : MachineOf) (loc : LocalOf)
-  (homog : HomogOf) (room : RoomSharp) (par : Parameters) (cert : CertificateOf) (unk : UnknownLaws)
-  (lpar : LocusParameters) (ldeg : LocusDegrees) (plc : PlaceDividesOf) (first : FirstStageOf)
-  (second : SecondStageOf) (sort : Sorting) (slow : SlowData) (triple : TripleDataOf) (endg : SmallRadicalHeightBoundOf)
-  (rad : RadicalOf)
-include span elim aux level machine loc homog room par cert unk lpar ldeg plc first second sort slow triple endg rad
-
-theorem radicalAbove_of (j : ℕ) (hj : 2 ≤ j) : RadicalAbove j (heightBound calcBound j) :=
-  rad room par (cert aux elim) (endg slow (triple sort) (second unk (first unk (plc lpar ldeg)))) _
-    (homog _ (loc span _ (machine level))) j hj
-end
-
-theorem natAt_of (rad : ∀ j, 2 ≤ j → RadicalAbove j (heightBound calcBound j)) (tower : TowerBound) (nat : NatOf)
-    (n : ℕ) : AbcVojtaHyperbolicity.NatAt (1 / (n + 1)) (AbcVojtaHyperbolicity.tower 3 (36 * n + 180) : ℕ) :=
-  nat n _ (36 * (n + 2) + 107) (tower _ (by omega)) (rad _ (by omega))
-
-theorem deficiencyLe_of (rad : ∀ j, 2 ≤ j → RadicalAbove j (heightBound calcBound j)) (tower : TowerBound)
-    (h : DeficiencyOf) : DeficiencyLe (36 : ℕ) (144 : ℕ) :=
-  h 36 107 (by norm_num) fun j hj => ⟨_, tower j hj, rad j hj⟩
 
 end AbcNumberFields.Sharp

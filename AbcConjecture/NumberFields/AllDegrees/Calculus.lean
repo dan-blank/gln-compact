@@ -58,9 +58,6 @@ def HoldsWith (P : ∀ (F : Type) [Field F] [NumberField F] (ι κ : Type) [Fint
     Fintype.card κ ≤ k → 0 < n → n ≤ k → s ≤ k → threshold (B k) F ≤ J → P F ι κ n s k (B k) J
 
 def CalcOneWith (B : ℕ → ℕ) : Prop := HoldsWith (fun F _ _ ι κ _ _ => CalcOne F ι κ) B
-def CalcBalancedWith (B : ℕ → ℕ) : Prop := HoldsWith (fun F _ _ ι κ _ _ => CalcBalanced F ι κ) B
-def CalcAdicWith (B : ℕ → ℕ) : Prop := HoldsWith (fun F _ _ ι κ _ _ => CalcAdic F ι κ) B
-
 section Mirror
 variable {ι V : Type} [Fintype ι] [DecidableEq ι] (p : ℕ) [Fact p.Prime] (dep : ι → ℕ) (N : ℝ) (y : V → ι → Witt p)
 def mirror : Letter ι V → Submodule (JetTheory.Kb p) (TruncatedDistribution p dep (JetTheory.Kb p) N)
@@ -93,18 +90,8 @@ end Machine
 
 def OnePlace (T : Template) : Prop := ∀ r ∈ T.rules, r.pl.length ≤ 1
 
-def MachineWith (B : ℕ → ℕ) : Prop :=
-  ∀ (F : Type) [Field F] [NumberField F] (T : Template) (J : ℝ), T.IsWellFormedTemplate → OnePlace T → (∀ l, T.τ l ≤ 1) →
-    threshold (B T.k) F ≤ J → HoldsAdic F T (B T.k) J
-
-def CalcAdicOf : Prop := ∀ B : ℕ → ℕ, MachineWith B → CalcAdicWith (E.cqF B)
-def CalcBalancedOf : Prop := ∀ B : ℕ → ℕ, CalcAdicWith B → CalcBalancedWith (E.hgF B)
 end AbcNumberFields.DegreeFree
 
 namespace AbcNumberFields.DegreeFree
 def balanceBound (B : ℕ → ℕ) (k : ℕ) : ℕ := 100 * k ^ 2 * (B (8 * k ^ 2) + 1)
-def CalcOneOf : Prop := ∀ B : ℕ → ℕ, CalcBalancedWith B → CalcOneWith (balanceBound B)
-
-theorem calcOneWith_of {B : ℕ → ℕ} (hM : MachineWith B) (h₁ : CalcAdicOf) (h₂ : CalcBalancedOf) (h₃ : CalcOneOf) :
-    CalcOneWith (balanceBound (E.hgF (E.cqF B))) := h₃ _ (h₂ _ (h₁ _ hM))
 end AbcNumberFields.DegreeFree

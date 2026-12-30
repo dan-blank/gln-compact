@@ -1,7 +1,12 @@
-import AbcConjecture.NumberFields.AllDegrees.WittCalculus.Main
+import AbcConjecture.NumberFields.AllDegrees.WittCalculus.Substitution.GridLemma
+import AbcConjecture.NumberFields.AllDegrees.WittCalculus.MirrorAnnihilator
+import AbcConjecture.NumberFields.AllDegrees.WittCalculus.RelativeDimensionLowerBound
+import AbcConjecture.NumberFields.AllDegrees.WittCalculus.IndexLocality
+import AbcConjecture.NumberFields.AllDegrees.WittCalculus.PlaceReadingDegrees
+import AbcConjecture.NumberFields.AllDegrees.WittCalculus.ValueAtGridPoint
+import AbcConjecture.NumberFields.AllDegrees.WittCalculus.PointRepresentatives
 import AbcConjecture.NumberFields.AllDegrees.TwoParameters.Calculus.Main
 import AbcConjecture.NumberFields.AllDegrees.TwoParameters.Defs
-import AbcConjecture.NumberFields.GridTemplates.CalculusOfTemplates
 import AbcConjecture.NumberFields.SharpBound.LocalizedCalculus
 
 open scoped NNReal BigOperators

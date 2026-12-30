@@ -70,16 +70,6 @@ end
 section
 variable {p : ℕ} [Fact p.Prime] {S : Type} [CommRing S] {Φ : WittJetsTheory.Fil S} {m : ℕ}
 
-theorem intCast_components_weight_zero (c : ℤ) : WittJetsTheory.ComponentsInFiltration Φ 0 m (c : WittVector p S) := by
-  refine Int.induction_on c ?_ ?_ ?_
-  · rw [Int.cast_zero]; exact WittJetsTheory.ComponentsInFiltration.zero
-  · intro i ih
-    rw [Int.cast_add, Int.cast_one]
-    exact (ih.add WittJetsTheory.ComponentsInFiltration.one)
-  · intro i ih
-    rw [Int.cast_sub, Int.cast_one, sub_eq_add_neg]
-    exact ih.add WittJetsTheory.ComponentsInFiltration.one.neg
-
 theorem prod_pow_components_weight_sum {σ : Type} (t : Finset σ) (f : σ → WittVector p S) (e : σ → ℕ) (γ : σ → ℤ)
     (h : ∀ v ∈ t, WittJetsTheory.ComponentsInFiltration Φ (γ v) m (f v)) :
     WittJetsTheory.ComponentsInFiltration Φ (∑ v ∈ t, (e v : ℤ) * γ v) m (∏ v ∈ t, f v ^ e v) := by
@@ -93,24 +83,5 @@ theorem prod_pow_components_weight_sum {σ : Type} (t : Finset σ) (f : σ → W
 end
 
 end NatWeight
-
-open NatWeight in
-theorem relHomog : RelHomog := by
-  intro ι κ φ _ _ _ n s k τ ρ u p _ i j _
-  apply mem_wEq_of_mem_grading
-  have key : WittJetsTheory.ComponentsInFiltration (grading (ι := ι) (φ := φ) (s := s) p (JetTheory.Kb p) n k τ)
-      (MaxSupportWeight (kap n k τ) (ρ i) : ℤ) j (rNew (s := s) p n k τ ρ u (Sum.inl i)) := by
-    simp only [rNew, rho', hom]
-    rw [map_sum]
-    refine WittJetsTheory.ComponentsInFiltration.sum fun a ha => ?_
-    have hwt : Finsupp.weight (kap n k τ) a ≤ MaxSupportWeight (kap n k τ) (ρ i) :=
-      Finset.le_sup (f := fun a => Finsupp.weight (kap n k τ) a) ha
-    rw [aeval_monomial, eq_intCast, Finsupp.prod]
-    refine (intCast_components_weight_zero _ |>.mul (prod_pow_components_weight_sum _ _ _ (fun v => (omN n k τ v : ℤ))
-      fun v _ => universal_components_natWeight p _ n k τ v j)).of_eq ?_
-    rw [zero_add, sum_support_mul_eq_weight, weight_hom_exponent (φ := φ) (s := s) n k τ _ a hwt]
-  have h := key j le_rfl
-  rw [Nat.cast_mul, Nat.cast_pow]
-  exact h
 
 end AbcNumberFields.E.Homog

@@ -1,4 +1,5 @@
-import AbcConjecture.NumberFields.AllDegrees.BinaryForms.Bounds
+import AbcConjecture.NumberFields.AllDegrees.BinaryForms.Statement
+import AbcConjecture.NumberFields.BinaryForm.Certificate.Defs
 import AbcConjecture.NumberFields.AllDegrees.SlopeLawStatements
 import AbcConjecture.NumberFields.TowerBound.Bounds
 import AbcConjecture.NumberFields.SharpBound.Main
@@ -11,26 +12,12 @@ def machineFactor (n a k : ℕ) : ℕ := slopeFactor n (2 * k * EffectiveCorresp
 def localFactor (n : ℕ) (F : ℕ → ℕ → ℕ) (a k : ℕ) : ℕ :=
   (F (5 * a ^ 2) (Sharp.templateSize a a n k) + 1) * Sharp.templateSize a a n k
 def calculusFactor (n a : ℕ) : ℕ → ℕ := balanceBound (Tower.homogBound (localFactor n (machineFactor n)) (3 * a))
-def formOrder (q t : ℕ) : ℕ := certificateDepth q (lenParam (certificateShift q) q t) + 1
-def formShape (q t : ℕ) : ℕ := max (maxOrder q t ^ 2 + 11) (formOrder q t)
-def formFactor (q t : ℕ) : ℕ := Form.formBoundOfCertificate (calculusFactor (formOrder q t) (formShape q t)) q t
-def abcFactor (t : ℕ) : ℕ := formFactor 3 (t + 1)
-def abcExp (t : ℕ) : ℕ := slopeExp (formOrder 3 (t + 1))
-def allDegreesConst (t : ℕ) : ℕ := 9 * abcFactor t * (abcExp t).factorial
 end AbcNumberFields.DegreeFree.Two
 
 noncomputable section
 namespace AbcNumberFields.DegreeFree.Two
 open NumberField Module
 def level (E C : ℕ) (F : Type) [Field F] [NumberField F] : ℝ := C * ((1 + Real.log (finrank ℚ F)) ^ E + logRootDisc F)
-def PolylogAt (ε : ℝ) (E C : ℕ) : Prop := ∀ (F : Type) [Field F] [NumberField F] (x : F), x ≠ 0 → x ≠ 1 →
-  AbcVojtaHyperbolicity.ht x ≤ (1 + ε) * AbcVojtaHyperbolicity.normalizedLogRadical x + level E C F
-def FormPolylogAt (q : ℕ) (δ : ℝ) (E C : ℕ) : Prop :=
-  ∀ (F : Type) [Field F] [NumberField F] (G : MvPolynomial (Fin 2) (𝓞 F)) (H : ℝ), G.IsHomogeneous q →
-    Squarefree (MvPolynomial.map (algebraMap (𝓞 F) F) G) → 0 ≤ H →
-    (∀ i, house ((G.coeff i : 𝓞 F) : F) ≤ Real.exp H) →
-    ∀ a b : 𝓞 F, b ≠ 0 → MvPolynomial.eval ![a, b] G ≠ 0 → C * H + level E C F ≤ AbcVojtaHyperbolicity.ht ((a : F) / b) →
-      ((q : ℝ) - 2 - δ) * AbcVojtaHyperbolicity.ht ((a : F) / b) ≤ formRadical q G a b
 def HoldsBelow (P : ∀ (F : Type) [Field F] [NumberField F] (ι κ : Type) [Fintype ι] [Fintype κ], ℕ → ℕ → ℕ → ℕ → ℝ → Prop)
     (E n a : ℕ) (B : ℕ → ℕ) : Prop :=
   ∀ (F : Type) [Field F] [NumberField F] (ι κ : Type) [Fintype ι] [Fintype κ] (s k : ℕ) (J : ℝ), Fintype.card ι ≤ a →

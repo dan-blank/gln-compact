@@ -34,8 +34,6 @@ theorem coordX_point (x y : ℂ) (h : y ^ 2 = x ^ (2 * g + 1) - 1) : coordX (poi
 
 theorem coordY_point (x y : ℂ) (h : y ^ 2 = x ^ (2 * g + 1) - 1) : coordY (point x y h) = y := rfl
 
-theorem point_eq_coe (p : affine g) : point p.1.1 p.1.2 p.2 = (p : Points g) := rfl
-
 theorem coe_eq_point (p : affine g) {x y : ℂ} (h : y ^ 2 = x ^ (2 * g + 1) - 1) :
     (p : Points g) = point x y h ↔ p.1.1 = x ∧ p.1.2 = y := by
   rw [point, OnePoint.coe_eq_coe, Subtype.ext_iff, Prod.ext_iff]

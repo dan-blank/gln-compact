@@ -20,9 +20,6 @@ def Distinct {k : ℕ} (x : Fin k → Fin 2 → F) : Prop := ∀ i j, i ≠ j �
 def crossRatioAt {k : ℕ} (x : Fin k → Fin 2 → F) (q : Fin 4 ↪ Fin k) : F :=
   crossRatio (x (q 0)) (x (q 1)) (x (q 2)) (x (q 3))
 
-def cyclicForm {k : ℕ} (x : Fin k → Fin 2 → F) (σ : Equiv.Perm (Fin k)) : F :=
-  (∏ i, bracket (x (σ i)) (x (σ (finRotate k i))))⁻¹
-
 structure RatMap (F : Type) [Field F] (δ : ℕ) where
   form : Fin 2 → MvPolynomial (Fin 2) F
   homogeneous : ∀ e, (form e).IsHomogeneous δ
@@ -57,19 +54,11 @@ def Normal : Prop :=
 
 end RatMap
 
-def choice {δ k : ℕ} (f : RatMap F δ) (u : Fin k → Fin 2 → F) (s : Fin k → Bool) : Fin k → Fin 2 → F :=
-  fun i => if s i then f.lift (u i) else u i
-
-def MultiForm {k : ℕ} (G : MvPolynomial (Fin k × Fin 2) ℤ) (e : ℕ) : Prop :=
-  G ≠ 0 ∧ ∀ i, G.IsWeightedHomogeneous (fun p => if p.1 = i then 1 else 0) e
-
 variable [NumberField F] {k : ℕ}
 
 def collisions (x : Fin k → Fin 2 → F) : ℝ :=
   ∑ᶠ (v : HeightOneSpectrum (𝓞 F)) (_ : ∃ q, v.valuation F (crossRatioAt x q) ≠ 1),
     log (Ideal.absNorm v.asIdeal)
-
-def crossRatioSum (x : Fin k → Fin 2 → F) : ℝ := ∑ q : Fin 4 ↪ Fin k, logHeight₁ (crossRatioAt x q)
 
 def PreperiodicBound : Prop :=
   ∀ δ, 2 ≤ δ → ∀ d, ∃ B : ℕ, ∀ (F : Type) [Field F] [NumberField F], finrank ℚ F = d →

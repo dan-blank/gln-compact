@@ -26,7 +26,4 @@ def SpanningSpreads : Prop := ∀ (γ σ : Type) [Fintype γ] [Fintype σ] [Deci
     𝒮.Spanning (algebraMap ℚ E ∘ c) t₀ ϑ₀ (fun b k => (z b k : E)) →
       HasRelation (G g) (G g * (H + |h|)) t ∨ 𝒮.Spanning c t ϑ fun b k => (z b k : ℚ)
 
-def NormRelationOf : Prop := ∀ a G, IsMonotoneDominating a G → InverseInRoot G → QuotHeight G → NormRelation G^[3]
-def SpanningSpreadsOf : Prop := ∀ a G, IsMonotoneDominating a G → NormRelation G^[3] → SpanningSpreads a G^[6]
-
 end AbcNumberFields.Extra.Towers.Normal

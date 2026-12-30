@@ -146,11 +146,6 @@ theorem int_im_eq_zero (e : ∀ P, (h P).im = 0) : (S.int h).im = 0 := by
   have : h = fun P => ((h P).re : ℂ) := funext fun P => Complex.ext (by simp) (by simp [e P])
   rw [this, integralC_int_ofReal, ofReal_im]
 
-theorem norm_int_le : ‖S.int h‖ ≤ (S.int fun P => (‖h P‖ : ℝ)).re := by
-  rw [integralC_int_ofReal, ofReal_re]
-  refine (norm_integral_le_integral_norm _).trans (le_of_eq ?_)
-  congr 1; funext P; exact integralC_norm_dens P
-
 theorem integralC_mul_conj (a : S.C → ℂ) :
     (fun P => a P * conj (a P)) = fun P => ((‖a P‖ ^ 2 : ℝ) : ℂ) := by
   funext P; rw [Complex.mul_conj, Complex.normSq_eq_norm_sq]
@@ -219,21 +214,6 @@ theorem schwarz (ha : S.AreaIntegrable fun P => a P * conj (a P)) (hb : S.AreaIn
       ≤ (Real.sqrt (∫ P, ‖a P‖ ^ 2 * S.wt P ∂S.area) * Real.sqrt (∫ P, ‖b P‖ ^ 2 * S.wt P ∂S.area)) ^ 2 :=
         pow_le_pow_left₀ (norm_nonneg _) hn 2
     _ = _ := by rw [mul_pow, Real.sq_sqrt hA, Real.sq_sqrt hB]
-
-theorem integral_meas (hm : AEStronglyMeasurable (S.dens h) S.area) (f : S.C → ℂ) :
-    ∫ P, f P ∂S.meas h = S.int fun P => f P * (‖h P‖ : ℝ) := by
-  rw [meas, integral_withDensity_eq_integral_toReal_smul₀ hm.enorm (ae_of_all _ fun _ => enorm_lt_top), int]
-  congr 1; funext P
-  rw [toReal_enorm, integralC_norm_dens, dens_eq, Complex.real_smul]; push_cast; ring
-
-theorem integrable_meas (hm : AEStronglyMeasurable (S.dens h) S.area) (f : S.C → ℂ) :
-    Integrable f (S.meas h) ↔ S.AreaIntegrable fun P => f P * (‖h P‖ : ℝ) := by
-  rw [meas, integrable_withDensity_iff_integrable_smul₀' hm.enorm (ae_of_all _ fun _ => enorm_lt_top), AreaIntegrable]
-  congr! 1; funext P
-  rw [toReal_enorm, integralC_norm_dens, dens_eq, Complex.real_smul]; push_cast; ring
-
-theorem AreaIntegrable.finite_meas (hi : S.AreaIntegrable h) : IsFiniteMeasure (S.meas h) :=
-  isFiniteMeasure_withDensity hi.2.ne
 
 end Surf
 end AbcNumberFields.Torelli

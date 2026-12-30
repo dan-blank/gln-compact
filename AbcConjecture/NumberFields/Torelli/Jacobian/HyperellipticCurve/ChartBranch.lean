@@ -84,9 +84,6 @@ theorem chartBranch_symm_apply (hr : r ^ (2 * g + 1) = 1) (y : ℂ) :
 
 theorem chartBranch_target (hr : r ^ (2 * g + 1) = 1) : (chartBranch g r hr).target = Metric.ball 0 (1 / 2) := rfl
 
-theorem chartBranch_source (hr : r ^ (2 * g + 1) = 1) : (chartBranch g r hr).source =
-    {P | P ≠ ∞ ∧ ‖coordY P‖ < 1 / 2 ∧ coordX P / r ∈ sector (2 * g + 1)} := rfl
-
 theorem center_mem_source (hr : r ^ (2 * g + 1) = 1) (h0 : (0 : ℂ) ^ 2 = r ^ (2 * g + 1) - 1) :
     point r 0 h0 ∈ (chartBranch g r hr).source := by
   refine ⟨coe_ne_infty _, by rw [coordY_point]; norm_num, ?_⟩

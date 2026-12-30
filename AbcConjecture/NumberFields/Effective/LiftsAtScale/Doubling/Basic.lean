@@ -21,15 +21,6 @@ theorem _root_.AbcNumberFields.LiftsT.eventually_window_atScale : ∀ᶠ s : Sc 
   refine win (by change 0 < (AbcNumberFields.LiftsT.tt s)⁻¹ ^ 2; positivity) ?_ hl
   change (AbcNumberFields.LiftsT.tt s)⁻¹ ^ 2 < _
   nlinarith
-theorem _root_.AbcNumberFields.LiftsT.ev_sqrt_wd : ∀ᶠ s : Sc in AbcNumberFields.LiftsT.adm, (AbcNumberFields.LiftsT.tt s)⁻¹ / 2 ≤ √(wd (AbcNumberFields.LiftsT.eta s)) ∧ √(wd (AbcNumberFields.LiftsT.eta s)) ≤ (AbcNumberFields.LiftsT.tt s)⁻¹ := by
-  filter_upwards [AbcNumberFields.LiftsT.eventually_window_atScale,
-    AbcNumberFields.LiftsT.ev_t 1 (AbcNumberFields.LiftsT.T_num (by norm_num))] with s h ht
-  have h0 : 0 < (AbcNumberFields.LiftsT.tt s)⁻¹ := by positivity
-  have e : (AbcNumberFields.LiftsT.eta s) = (AbcNumberFields.LiftsT.tt s)⁻¹ ^ 2 := rfl
-  refine ⟨Real.le_sqrt_of_sq_le ?_, Real.sqrt_le_iff.2 ⟨h0.le, e ▸ h.wd_le⟩⟩
-  have := h.wd_ge
-  rw [e] at this ⊢
-  nlinarith
 theorem _root_.AbcNumberFields.LiftsT.ev_slope : ∀ᶠ s : Sc in AbcNumberFields.LiftsT.adm, 0 ≤ (1 + 3 / √(AbcNumberFields.LiftsT.tt s)) * lo (AbcNumberFields.LiftsT.eta s) s.lam * wd (AbcNumberFields.LiftsT.eta s) ∧
     (1 + 3 / √(AbcNumberFields.LiftsT.tt s)) * lo (AbcNumberFields.LiftsT.eta s) s.lam * wd (AbcNumberFields.LiftsT.eta s) ≤ s.lam := by
   filter_upwards [AbcNumberFields.LiftsT.eventually_window_atScale,
@@ -45,7 +36,4 @@ theorem _root_.AbcNumberFields.LiftsT.ev_slope : ∀ᶠ s : Sc in AbcNumberField
         · exact h.lo_le
         · linarith [h.wd_le, h.small]
     _ = s.lam := by ring
-section Ga
-variable {p : ℕ} [Fact p.Prime] [NeZero p] {W : ResData p} {n j : ℕ} {lam η α : ℝ} (T : Tower W n lam η)
-end Ga
 end AbcFoundations.JetTheory.Double

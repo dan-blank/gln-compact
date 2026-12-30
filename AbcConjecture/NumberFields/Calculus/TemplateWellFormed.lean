@@ -139,10 +139,6 @@ theorem cutLetterExponent_le (hk : 1 ≤ k) (hs : s ≤ k) (j : ℕ) {γ' : ℝ}
   have := theta_le_one₂ (s := s) hk
   linarith
 
-theorem sq_add_le_sizeBound (h11 : CountExceedsError) (hk : 1 ≤ k) (hs : s ≤ k) : k ^ 2 + 2 * k + 2 ≤ szC k := by
-  have := (h11 k s hk hs).2.2.2.2.2.1
-  nlinarith
-
 theorem step_arith (W K G k : ℕ) (h : K ≤ 1 + k * (W + G + 2)) : W + K + G + 3 ≤ (k + 2) * (W + G + 3) := by
   nlinarith
 
@@ -155,7 +151,6 @@ theorem indexLetter_admissible_iff (R : ℕ) (z : V) (T : Finset ι) (θ : ℝ) 
     (Letter.t z T θ : Letter ι V).IsBoundedAdmissibleLetter R ↔ T.Nonempty ∧ 0 ≤ θ ∧ θ ≤ R := Iff.rfl
 theorem cutLetter_admissible_iff (R : ℕ) (ω : ι → ℝ≥0) (γ : ℝ) :
     (Letter.c ω γ : Letter ι V).IsBoundedAdmissibleLetter R ↔ (∀ l, ω l ≤ 1) ∧ (∃ l, 1 / 2 ≤ ω l) ∧ 0 ≤ γ ∧ γ ≤ R := Iff.rfl
-theorem in_t (A : Set V) (z : V) (T : Finset ι) (θ : ℝ) : (Letter.t z T θ : Letter ι V).IsCutOrAtPointIn A ↔ z ∈ A := Iff.rfl
 theorem in_c (A : Set V) (ω : ι → ℝ≥0) (γ : ℝ) : (Letter.c ω γ : Letter ι V).IsCutOrAtPointIn A := trivial
 end letters
 

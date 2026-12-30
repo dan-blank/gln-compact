@@ -1,4 +1,18 @@
-import AbcConjecture.NumberFields.AllDegrees.Homogenisation.Balancing.Main
+import AbcConjecture.NumberFields.AllDegrees.Homogenisation.Balancing.BalancedMultiple
+import AbcConjecture.NumberFields.AllDegrees.Homogenisation.Balancing.BalancedElement
+import AbcConjecture.NumberFields.AllDegrees.Homogenisation.Balancing.MultipleChoice
+import AbcConjecture.NumberFields.AllDegrees.Homogenisation.Balancing.Threshold
+import AbcConjecture.NumberFields.AllDegrees.Homogenisation.Balancing.NullSpaceMap
+import AbcConjecture.NumberFields.AllDegrees.Homogenisation.Balancing.ReindexCuts
+import AbcConjecture.NumberFields.AllDegrees.Homogenisation.Balancing.ReindexEvaluation
+import AbcConjecture.NumberFields.AllDegrees.Homogenisation.Balancing.ReindexBar
+import AbcConjecture.NumberFields.AllDegrees.Homogenisation.Balancing.ReindexUniversalPoint
+import AbcConjecture.NumberFields.AllDegrees.Homogenisation.Balancing.RelationCuts
+import AbcConjecture.NumberFields.AllDegrees.Homogenisation.Balancing.PlaceCofactor
+import AbcConjecture.NumberFields.AllDegrees.Homogenisation.Balancing.Annihilation
+import AbcConjecture.NumberFields.AllDegrees.Homogenisation.Balancing.Sizes
+import AbcConjecture.NumberFields.AllDegrees.Homogenisation.Balancing.BalancedRelations
+import AbcConjecture.NumberFields.AllDegrees.Homogenisation.Balancing.StageInequalities
 import AbcConjecture.NumberFields.AllDegrees.TwoParameters.Defs
 
 open scoped NNReal BigOperators

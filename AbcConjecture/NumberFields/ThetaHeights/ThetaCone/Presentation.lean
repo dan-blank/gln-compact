@@ -40,8 +40,6 @@ abbrev Index : Type := Characteristic g M ⊕ P.η
 
 def allGen : P.Index → BaseField g := Sum.elim (thetaField M) P.gen
 
-def weight : P.Index → ℕ := Sum.elim (fun _ => 1) P.wt
-
 def ideal : Ideal (MvPolynomial P.Index ℤ) :=
   RingHom.ker (aeval P.allGen : MvPolynomial P.Index ℤ →ₐ[ℤ] BaseField g)
 

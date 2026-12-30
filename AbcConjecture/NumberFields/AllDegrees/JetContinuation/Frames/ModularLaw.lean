@@ -24,15 +24,4 @@ def ModularLaw (ξ : CombOver W n) : Prop :=
         (Pi.single ((), topIdx j) 1) ⊞₂
       ξ (Sum.elim Z fun _ : Unit => V) (oneRow (Sum.elim 0 1)) (Pi.single ((), topIdx j) 1)
 
-def FreshMean (ξ : CombOver W n) : Prop :=
-  ∀ {A : Type} [Fintype A] [DecidableEq A] (Z : A → NameSampleSpace → ZMod (p ^ n)) (N : ℕ) (V : Fin (N + 1) → NameSampleSpace → ZMod (p ^ n))
-    (b : Fin n → ℝ≥0), Unif (fun ω α => Sum.elim Z V α ω) →
-    nrm (((N + 1 : ℕ) : ℝ≥0)⁻¹ • boxSum (fun s => if h : s < N + 1 then
-        ξ (Sum.elim Z V) (oneRow (Pi.single (Sum.inr ⟨s, h⟩) 1)) (fun q => b q.2) else 0) (N + 1)) ^ 2 =
-      nrm (ξ (Sum.elim Z V) (oneRow (Pi.single (Sum.inr 0) 1)) (fun q => b q.2)) ^ 2 / (N + 1)
-
-def ModularLawOf : Prop := NearLimit → ForAllRules fun ζ ξ κ => HasTransport ξ → IsFrameRule ζ ξ κ → ModularLaw ξ
-
-def FreshMeanOf : Prop := ForAllRules fun ζ ξ κ => IsFrameRule ζ ξ κ → FreshMean ξ
-
 end AbcNumberFields.DegreeFree.Continued.Frames

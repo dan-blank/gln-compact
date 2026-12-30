@@ -14,9 +14,6 @@ open scoped TensorProduct
 
 variable {g M : ℕ}
 
-abbrev ThetaPresentation.rootRing (P : ThetaPresentation g M) : Subalgebra ℤ P.quot :=
-  Algebra.adjoin ℤ {Ideal.Quotient.mk P.ideal (X (Sum.inr P.root))}
-
 namespace ThetaPresentation
 
 variable (P : ThetaPresentation g M)

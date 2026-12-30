@@ -11,10 +11,4 @@ def AbsExtension : Prop := ∀ (F : Type) [Field F] [NumberField F] (w : Absolut
   ∃ (L : Type) (_ : Field L) (_ : CharZero L) (_ : IsAlgClosed L) (ι : F →+* L) (w' : AbsoluteValue L ℝ),
     IsNonarchimedean w' ∧ ∀ z, w' (ι z) = w z
 
-def SlopeBoundsFrom : Prop :=
-  SymbolSizes → ArcRoots → RootDerivative → RootDerivativeTame → AbsExtension → SlopeBounds
-
-theorem slopeBoundsOf (hE : AbsExtension) (hB : SlopeBoundsFrom) : SlopeBoundsOf :=
-  fun h₁ h₂ h₃ h₄ => hB h₁ h₂ h₃ h₄ hE
-
 end AbcNumberFields.Extra.Towers.Symbols

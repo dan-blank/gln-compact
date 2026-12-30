@@ -33,15 +33,4 @@ def AuxiliaryElementAt (s m l : ℕ) : Prop :=
 
 def AuxiliaryElementOf : Prop := ∀ c m l : ℕ, AuxBody 2 3 c m l → AuxiliaryElementAt (c + 2) m l
 
-def ElimAt (S N₁ κ : ℕ) : Prop :=
-  ∀ (p : ℕ) [Fact p.Prime], κ < p →
-    ∀ (K : Type) [Field K] [CharP K p] [Infinite K] (ι : Type) [Fintype ι] [DecidableEq ι] (dep : ι → ℕ)
-      (Q : O K dep) (γ : ℝ), (∀ l, 1 ≤ dep l) → ∑ l, (dep l - 1) ≤ S → Q ≠ 0 → Q ∈ dEq p dep K 1 γ → γ ≤ N₁ →
-      ∃ (h : MvPolynomial ι K) (δ : ℕ), h ≠ 0 ∧ h.IsHomogeneous δ ∧ δ ≤ κ ∧ bar p dep K h ∈ DerivativeIdeal₂ p (2 * S) Q
-
-def ElimOf : Prop := ∀ S N₁ : ℕ, ElimAt S N₁ (iteratedEliminationBound S N₁)
-
-def CertificateOfElimination₂ : Prop := ∀ s m l κ : ℕ, AuxiliaryElementAt s m l → ElimAt (2 * m) (2 * (8 * (m + 1) ^ 2 * (l + s))) κ →
-  UniformInequality.HasCertificateAt (s + 1) l m κ
-
 end AbcNumberFields.E.Cert

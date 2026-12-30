@@ -131,7 +131,4 @@ structure DegreeOver {A : Arith} (d : Degree A) {F : Type} [Field F] [NumberFiel
     deg S - Fintype.card ι * (c + fieldLoss F + Real.log (1 + Fintype.card ι)) ≤ deg (S.map (toField g) : B.M.Sub ι)
   deg_ext : ∀ U, A.Word U → deg (B.ext U) = d.deg U
 
-def ExistsOver : Prop := ∀ (A : Arith) (d : Degree A) (F : Type) [Field F] [NumberField F], FrobeniusLaw A →
-  ∃ B : ArithOver A F, Nonempty (DegreeOver d B)
-
 end AbcNumberFields.DegreeFree

@@ -153,7 +153,6 @@ theorem grid_indexLetter_admissible_iff (R : ℕ) (z : V) (T : Finset ι) (θ : 
     (Letter.t z T θ : Letter ι V).IsBoundedAdmissibleLetter R ↔ T.Nonempty ∧ 0 ≤ θ ∧ θ ≤ R := Iff.rfl
 theorem grid_cutLetter_admissible_iff (R : ℕ) (ω : ι → ℝ≥0) (γ : ℝ) :
     (Letter.c ω γ : Letter ι V).IsBoundedAdmissibleLetter R ↔ (∀ l, ω l ≤ 1) ∧ (∃ l, 1 / 2 ≤ ω l) ∧ 0 ≤ γ ∧ γ ≤ R := Iff.rfl
-theorem in_t (A : Set V) (z : V) (T : Finset ι) (θ : ℝ) : (Letter.t z T θ : Letter ι V).IsCutOrAtPointIn A ↔ z ∈ A := Iff.rfl
 theorem in_c (A : Set V) (ω : ι → ℝ≥0) (γ : ℝ) : (Letter.c ω γ : Letter ι V).IsCutOrAtPointIn A := trivial
 end letters
 

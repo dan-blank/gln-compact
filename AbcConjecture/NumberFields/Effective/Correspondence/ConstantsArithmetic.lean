@@ -148,14 +148,6 @@ theorem dictionaryNatBound_zero (b n k : ℕ) (h : b * n * k = 0) : dictionaryNa
   · rcases Nat.mul_eq_zero.1 h with h | h <;> simp [h]
   · simp [h, eN]
 
-theorem computable_nat_add {f g : ℕ → ℕ} (hf : Computable f) (hg : Computable g) : Computable fun x => f x + g x :=
-  Primrec.nat_add.to_comp.comp hf hg
-theorem computable_mul₂ {f g : ℕ → ℕ} (hf : Computable f) (hg : Computable g) : Computable fun x => f x * g x :=
-  Primrec.nat_mul.to_comp.comp hf hg
-theorem cpow {f g : ℕ → ℕ} (hf : Computable f) (hg : Computable g) : Computable fun x => f x ^ g x :=
-  (Primrec₂.unpaired'.1 Nat.Primrec.pow).to_comp.comp hf hg
-theorem computable_nat_const (c : ℕ) : Computable fun _ : ℕ => c := Computable.const c
-
 end PNum1
 
 open PNum1 in
@@ -172,37 +164,5 @@ theorem dictionaryBoundMonotone_holds : DictionaryBoundMonotone := by
     have hn : 1 ≤ n := Nat.pos_of_ne_zero (fun h0 => h (by simp [h0]))
     have hk : 1 ≤ k := Nat.pos_of_ne_zero (fun h0 => h (by simp [h0]))
     exact dictionaryNatBound_le_main hb hn hk hbb hnn hkk
-
-open PNum1 in
-theorem compF : DictionaryBoundComputable := by
-  have hid : Computable fun k : ℕ => k := Computable.id
-  have hb : Computable fun k : ℕ => k ^ 2 := cpow hid (computable_const₂ 2)
-  have hE : Computable fun k : ℕ => eN (k ^ 2) k := by
-    have h := computable_mul₃ (computable_mul₃ (computable_mul₃ (computable_const₂ 100) (computable_add₂ hb (computable_const₂ 1))) hid)
-      (computable_add₂ (computable_mul₃ (computable_mul₃ (computable_mul₃ (computable_const₂ (10 ^ 4)) (cpow hb (computable_const₂ 2))) (cpow (computable_mul₃ (computable_const₂ 2) hb) hb)) hid) (computable_const₂ 1))
-    exact h
-  have hA : Computable fun k : ℕ => aN (k ^ 2) k k := by
-    have h := computable_mul₃ (computable_mul₃ (computable_const₂ 4) hid) (computable_add₂ (computable_add₂ (computable_const₂ 5) (computable_mul₃ (computable_add₂ hb (computable_const₂ 2)) hE)) (computable_mul₃ (computable_const₂ 2) hb))
-    exact h
-  have hH : Computable fun k : ℕ => hN (k ^ 2) k k := by
-    have h := cpow (computable_mul₃ (cpow (computable_const₂ 3) (computable_add₂ (computable_const₂ 25) hb)) (cpow hE (computable_add₂ hb (computable_const₂ 2))))
-      (computable_mul₃ (computable_const₂ 8) (cpow hid (computable_const₂ 2)))
-    exact h
-  have hY : Computable fun k : ℕ => yN (k ^ 2) k k := by
-    have h := computable_mul₃ (computable_mul₃ (computable_mul₃ (computable_mul₃ (computable_mul₃ (computable_const₂ 7) hid) hH) hb) (cpow hE (computable_const₂ 3))) (cpow hA (computable_const₂ 2))
-    exact h
-  have h := computable_add₂ (computable_mul₃ (computable_mul₃ (computable_mul₃ (computable_mul₃ (computable_const₂ 100) hb) hid) (cpow hE (computable_const₂ 3))) hA)
-    (computable_const₂ 100)
-  have h' : Computable fun k : ℕ =>
-      100 * k ^ 2 * k * eN (k ^ 2) k ^ 3 * aN (k ^ 2) k k * yN (k ^ 2) k k ^ (2 * k ^ 2) + 100 := by
-    have h2 := computable_add₂ (computable_mul₃ (computable_mul₃ (computable_mul₃ (computable_mul₃ (computable_mul₃ (computable_const₂ 100) hb) hid) (cpow hE (computable_const₂ 3))) hA)
-      (cpow hY (computable_mul₃ (computable_const₂ 2) hb))) (computable_const₂ 100)
-    exact h2
-  have heq : dictionaryUniformBound = fun k : ℕ =>
-      100 * k ^ 2 * k * eN (k ^ 2) k ^ 3 * aN (k ^ 2) k k * yN (k ^ 2) k k ^ (2 * k ^ 2) + 100 := by
-    funext k; exact dictionaryNatBound_eq (k ^ 2) k k
-  unfold DictionaryBoundComputable
-  rw [heq]
-  exact h'
 
 end AbcNumberFields.E.EffectiveCorrespondence

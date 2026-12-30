@@ -94,30 +94,4 @@ structure Std : Prop where
   con : K.HasCon
 end Ctx
 
-def lowestLevelSize (J t : ℝ) (Q : ℕ) : ℝ := J / (Q : ℝ) ^ 12 + 2 * t ^ 2
-open Classical in
-def szSet (J t : ℝ) (Q : ℕ) : Finset ℝ :=
-  insert (t ^ 2) ((Finset.range (Q ^ 13 + 2)).image fun i : ℕ => lowestLevelSize J t Q + i * (J / (Q : ℝ) ^ 13))
-def mkCtx {A : Arith} {d : Degree A} {n : ℕ} (S : Lev d n) (b : ℕ) (J t : ℝ) (Q : ℕ) : Ctx d n where
-  S := S
-  J := J
-  Q := Q
-  π := J ^ (-1 / 2 : ℝ)
-  μ := J ^ 6
-  D₀ := J ^ 2
-  D₁ := J ^ (5 / 4 : ℝ)
-  zX := t ^ 2
-  zW := lowestLevelSize J t Q
-  ρ := ⌊J ^ (1 / 10 : ℝ)⌋₊
-  ρ₀ := ⌊t ^ (b + 16)⌋₊
-  k := Q ^ 122
-structure Pre {A : Arith} {d : Degree A} {n : ℕ} (S : Lev d n) (b C : ℕ) (J t : ℝ) (Q : ℕ) : Prop where
-  num : Num S b J t
-  big : Big n b C S.c₀ J t
-  Q_ge : 100 ≤ Q
-  n_pos : 0 < n
-  n_le : n ≤ Q
-  t_ge : (Q : ℝ) ^ 200 ≤ t
-  sizes : S.sizes = szSet J t Q
-
 end AbcNumberFields.E.Scale

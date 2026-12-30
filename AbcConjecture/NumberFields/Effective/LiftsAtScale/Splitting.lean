@@ -2,7 +2,7 @@ module
 public import AbcConjecture.Foundations.JetTheory.Lifts.CutAtOnePrime
 import AbcConjecture.Foundations.JetTheory.Lifts.MinimizerSplitting.TwoSidedBounds
 public import AbcConjecture.NumberFields.Effective.LiftsAtScale.Scale
-public import AbcConjecture.NumberFields.Effective.LiftsAtScale.CutAtPrime
+public import AbcConjecture.NumberFields.Effective.LiftsAtScale.CutAtPrime.BoxSizes
 public import AbcConjecture.Foundations.JetTheory.Lifts.MinimizerSplitting
 
 @[expose] public section

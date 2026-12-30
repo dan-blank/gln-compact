@@ -45,8 +45,6 @@ def DicAt (F : ℕ → ℕ) : Prop :=
         |ValLat.rel (G.evP s ζ E σ y x) (G.evP s ζ E σ y x') - G.relLengthModPrime s ζ E σ * dr p dep (s.N * σ) y x x'| ≤
           1 / k * G.relLengthModPrime s ζ E σ
 
-def DicEff : Prop := ∃ F : ℕ → ℕ, Computable F ∧ Monotone F ∧ DicAt F
-
 def RulesFor (T : Template) (len : LatticeWord (Letter T.ι T.V) → LatticeWord (Letter T.ι T.V) → ℝ) (dp : T.V → T.ι → ℝ) (e : ℝ) : Prop :=
   ∀ r ∈ T.rules, ((r.pl.map fun f => dp r.z f.ϖ * f.g).sum - r.γ) * len r.S (r.K T.o) ≤
     (r.pl.map fun f => dp r.z f.ϖ * f.g * (len r.S f.P + len r.S (.atom (.t r.z {f.ϖ} r.θ)))).sum + e
@@ -78,20 +76,6 @@ def CalcQ (ι κ φ : Type) [Fintype ι] [Fintype κ] [Fintype φ] (n s k J₀ Q
 def CalcQWith (F : ℕ → ℕ) : Prop :=
   ∀ (ι κ φ : Type) [Fintype ι] [Fintype κ] [Fintype φ] (n s k : ℕ), Fintype.card ι ≤ k → Fintype.card κ ≤ k →
     Fintype.card φ ≤ k → 0 < n → n ≤ k → s ≤ k → CalcQ ι κ φ n s k (F k) (F k)
-def CalcEff : Prop := ∃ F : ℕ → ℕ, Computable F ∧ CalcWith F
 def CalcQOf : Prop := ∀ F : ℕ → ℕ, MachineQAt F → CalcQWith (cqF F)
 def Homog : Prop := ∀ F : ℕ → ℕ, CalcQWith F → CalcWith (hgF F)
-def NatOf : Prop := ∀ n A : ℕ, AbcVojtaHyperbolicity.HeightBoundAtDegree 1 (1 / (n + 1)) A → AbcVojtaHyperbolicity.NatAt (1 / (n + 1)) (3 ^ A : ℕ)
-
-theorem calcWith_calcF {D P : ℕ → ℕ} (hD : DicAt D) (hP : PreQ P) (h₁ : MachineQOf) (h₂ : CalcQOf) (h₃ : Homog) :
-    CalcWith (calcF D P) := h₃ _ (h₂ _ (h₁ D P hD hP))
-
-def UniformEffOf : Prop := ∀ (integralCoordDegreeBound : ℕ → ℕ) (cF : ℕ → ℕ → ℕ), Computable integralCoordDegreeBound → Computable₂ cF → CalcOOf integralCoordDegreeBound → FieldStage cF →
-  AlgStage → Glue → EffectiveCertificate → CalcEff → AbcVojtaHyperbolicity.UniformEff
-def AbcQEffOf : Prop := AbcVojtaHyperbolicity.UniformEff → AbcVojtaHyperbolicity.AbcQEff
-def CompCalcF : Prop := Computable preF ∧ ∀ D P : ℕ → ℕ, Computable D → Computable P → Computable (calcF D P)
-theorem uniformOne_of (h : AbcVojtaHyperbolicity.UniformEff) : AbcVojtaHyperbolicity.UniformOne :=
-  let ⟨A, hA, h⟩ := h
-  ⟨_, fun d => A d 0, hA.comp Computable.id (Computable.const 0), fun d => h d 0⟩
-
 end AbcNumberFields.E

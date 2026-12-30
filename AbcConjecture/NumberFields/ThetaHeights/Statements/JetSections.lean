@@ -46,26 +46,6 @@ variable (𝒞 : Cone)
 
 def weight : 𝒞.θ ⊕ 𝒞.η → ℕ := Sum.elim (fun _ => 1) 𝒞.wt
 
-def IsPoint {p : ℕ} [Fact p.Prime] {S : Type} [CommRing S] (x : Pt p (𝒞.θ ⊕ 𝒞.η) S) : Prop :=
-  (∀ G ∈ 𝒞.I, aeval x G = 0) ∧ ∃ α, IsUnit ((aeval x (𝒞.Δ α)).coeff 0)
-
-def depth : 𝒞.θ ⊕ 𝒞.η → ℕ := Sum.elim (fun _ => 2) fun _ => 1
-
-def Sections (g e b : ℕ) : Prop :=
-  ∀ d : ℕ, ∃ p₀ : ℕ, ∀ (p : ℕ) [Fact p.Prime], p₀ < p →
-    ∀ x : Fin d → Pt p (𝒞.θ ⊕ 𝒞.η) (JetTheory.Kb p), (∀ j, 𝒞.IsPoint (x j)) →
-      ∃ P : 𝒞.Φ → O (JetTheory.Kb p) 𝒞.depth,
-        (∀ f, (P f).IsWeightedHomogeneous (fun v => 𝒞.weight v.1.1 * p ^ v.1.2) (p * e + b) ∧
-          (P f).totalDegree ≤ p * (e + 1) ∧ weightedTotalDegree (fun v => v.1.2) (P f) ≤ g) ∧
-        (∀ j, ∃ f, ev (JetTheory.Kb p) _ (x j) (P f) ≠ 0) ∧
-        ∀ (S : Type) [CommRing S] [Algebra (JetTheory.Kb p) S] (y : Pt p (𝒞.θ ⊕ 𝒞.η) S),
-          𝒞.IsPoint y →
-          (∀ f f', (aeval y (𝒞.W f')).coeff 0 ^ (p * g) * ev (JetTheory.Kb p) _ y (P f) =
-            (aeval y (𝒞.W f)).coeff 0 ^ (p * g) * ev (JetTheory.Kb p) _ y (P f')) ∧
-          ∀ f (t : WittVector p S), t.coeff 0 = 1 →
-            ev (JetTheory.Kb p) _ (fun l => t ^ 𝒞.weight l * y l) (P f) =
-              ev (JetTheory.Kb p) _ y (P f)
-
 def thetaPoint {g M : ℕ} (eθ : 𝒞.θ ≃ Characteristic g M) (value : 𝒞.η → ℂ)
     (τ : Matrix (Fin g) (Fin g) ℂ) : 𝒞.θ ⊕ 𝒞.η → ℂ :=
   Sum.elim (fun a => thetaConstant M τ (eθ a)) value

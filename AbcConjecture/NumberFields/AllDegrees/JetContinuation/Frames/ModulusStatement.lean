@@ -19,8 +19,4 @@ def LeafModulusOf : Prop := NearLimit → ForAllRules fun {p} _ _ _ {n} ζ ξ κ
       dist (ξ (Sum.elim Z V) (leafRow b k c t) (Pi.single ((), j) 1))
         (ξ (Sum.elim Z' V) (leafRow b k c t) (Pi.single ((), j) 1)) ≤ 4 * l * √(JetTheory.H fun ω => Z k ω - Z' k ω)
 
-def OneRowModulusOf : Prop := NearLimit → ElementaryWords → FrameCompletion → TransportOf → ModularLawOf → FreshMeanOf →
-  LeafModulusOf → ForAllRules fun ζ ξ κ => IsFrameRule ζ ξ κ →
-  ∀ κ₁ l, IsZeta ζ κ κ₁ l → OneRowModulus ξ l
-
 end AbcNumberFields.DegreeFree.Continued.Frames

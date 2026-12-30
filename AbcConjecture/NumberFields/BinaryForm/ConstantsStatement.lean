@@ -11,33 +11,6 @@ open AbcFoundations AbcFoundations.WittJets.WittPolynomials MvPolynomial NumberF
 def maxOrder (q t : ℕ) : ℕ := 6 * q * (t + 1)
 def lenParam (s q t : ℕ) : ℕ := 6 * (t + 1) * (q + 1) * (s + 1)
 def calcSize (s m κ d q t : ℕ) : ℕ := sizeBound d q (maxOrder q t) s (lenParam s q t) m κ
-def threshold (cF : ℕ → ℕ → ℕ → ℕ) (s m d q t J₀ Q : ℕ) : ℕ :=
-  (3 * aExp q s (lenParam s q t) m + 8 * d + 2 * Q + 1) * cF d q (maxOrder q t) + J₀ + Q + 1
-
-def glueWeight (q r : ℕ) (h o A J : ℝ) (w : Letter r → ℝ) (x : Letter r) : ℝ :=
-  if x = Letter.numer ∨ x = Letter.denom then (h + o) / J
-  else if x = Letter.beta then (q * h - A + o) / (r * J)
-  else if x = Letter.core then (A + o) / J else w x
-
-def scaleOf (d q m : ℕ) (h : ℝ) : ℝ := 10 * d * (2 * leadPow q m + 9 * d * q) * h
-
-def GapLead : Prop :=
-  ∀ (d q t s m κ : ℕ) (h o A N : ℝ) (w : Letter (maxOrder q t) → ℝ), 1 ≤ d → 3 ≤ q → 0 < h → 0 ≤ o →
-    (3 * aExp q s (lenParam s q t) m + 8 * d) * o ≤ h → 0 ≤ A → A ≤ q * h + o → N ≤ (q - 2 - 1 / (t + 1 : ℝ)) * h →
-    0 ≤ stageSize d q (maxOrder q t) s (lenParam s q t) m κ (glueWeight q (maxOrder q t) h o A (scaleOf d q m h) w) 0 ∧
-    stageSize d q (maxOrder q t) s (lenParam s q t) m κ (glueWeight q (maxOrder q t) h o A (scaleOf d q m h) w) 0 +
-        1 / (calcSize s m κ d q t : ℝ) ≤
-      leadExp s (lenParam s q t) m *
-        (d * (leadPow q m * (h - o) + (1 - 2 / (maxOrder q t : ℝ)) * A - N - o) / scaleOf d q m h)
-
-def SizeGapAtPositiveStage : Prop :=
-  ∀ (d q t s m κ : ℕ) (h o A : ℝ) (w : Letter (maxOrder q t) → ℝ), 1 ≤ d → 3 ≤ q → 0 < h → 0 ≤ o → 8 * d * o ≤ h →
-    0 ≤ A → A ≤ q * h + o → ∀ j, 1 ≤ j → j ≤ d →
-      0 ≤ stageSize d q (maxOrder q t) s (lenParam s q t) m κ (glueWeight q (maxOrder q t) h o A (scaleOf d q m h) w) j ∧
-      stageSize d q (maxOrder q t) s (lenParam s q t) m κ (glueWeight q (maxOrder q t) h o A (scaleOf d q m h) w) j +
-          1 / (calcSize s m κ d q t : ℝ) ≤
-        stageExp d q s (lenParam s q t) m κ j * (d * (h - o) / scaleOf d q m h)
-
 def SizeFacts : Prop :=
   ∀ s m κ d q t : ℕ, 1 ≤ d → 3 ≤ q →
     (∀ j ≤ d, stageExp d q s (lenParam s q t) m κ j ≤ calcSize s m κ d q t) ∧

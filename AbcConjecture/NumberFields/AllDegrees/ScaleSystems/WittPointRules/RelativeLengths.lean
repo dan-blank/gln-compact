@@ -1,5 +1,4 @@
 import AbcConjecture.NumberFields.AllDegrees.ScaleSystems.WittPointRules.WordValue
-import AbcConjecture.NumberFields.Effective.RulesAtOnePrime.LatticeLengthsModPrime
 import AbcConjecture.NumberFields.Effective.RulesAtOnePrime.TemplateWords
 import AbcConjecture.NumberFields.Effective.RulesAtOnePrime.ValuedLatticeArithmetic
 import AbcConjecture.NumberFields.Effective.RulesAtOnePrime.WordSizes

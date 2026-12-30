@@ -12,53 +12,16 @@ open AbcNumberFields.G (Blk BlockVariableName)
 open AbcFoundations.WittJets (LatticeWord)
 open AbcFoundations.WittJets.AutomorphicFormDictionary (wordSize₂)
 
-def FixFacts : Prop := ∀ {A : Host} {n : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι] (K : Ctx A n) (dep : ι → ℕ),
-  (∀ z (s t : Blk dep → ℝ≥0) b, IsFixedByFamilyStabilizer (stp K z s t b)) ∧
-  ∀ {α : Type} (U : α → FamilySubobject K dep) (x : LatticeWord α), (∀ i, IsFixedByFamilyStabilizer (U i)) → IsFixedByFamilyStabilizer (K := K) (dep := dep) fun P E => x.eval fun i => U i P E
-def HeightLower : Prop := ∀ {A : Host} {n : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι] {K : Ctx A n} {dep : ι → ℕ} {τ : ι → ℝ≥0}
-  (a : Anchor K dep τ), K.Nums → Shape K dep τ → ∀ (N : ℕ) (s t : Blk dep → ℝ≥0) (y : A.M.F), 0 < N → (∀ β, s β ≤ 1 ∧ t β ≤ 1) →
-  K.IsStandardRepresentative a.F (K.rows (BlockVariableName dep)) ((N : ℝ≥0) • G.wt dep s t) y (N * K.er 50) 10 (K.Q ^ 10) →
-  N * (K.hgt a.zF (G.wt dep s t) - 3 * K.er 9 * K.lam * K.J) ≤ A.D y
-def TightLevel : Prop := ∀ {A : Host} {n : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι] {K : Ctx A n} {dep : ι → ℕ} {τ : ι → ℝ≥0}
-  (a : Anchor K dep τ), K.Nums → Shape K dep τ → ∀ (w : BlockVariableName dep × Fin n → ℝ≥0) (x : A.M.F) (b : ℝ), K.IsStandardRepresentative a.F (K.rows (BlockVariableName dep)) w x (K.er 60) 100 1 →
-  nrm x.ctr ≤ K.Q * K.lam → A.TwistedHeight a.q a.Λ x ≤ 2 * K.er 9 * K.lam * K.J →
-  ∃ l : ℤ, b ≤ l ∧ l ≤ b + 2 * K.er 4 ∧ -(K.er 4 * K.J) ≤ A.Phi a.q a.Λ (x.step l)
-def ValsExist : Prop := ∀ {A : Host} {n : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι] {K : Ctx A n} {dep : ι → ℕ} {τ : ι → ℝ≥0}
-  (a : Anchor K dep τ), K.Std → Shape K dep τ → Nonempty a.Vals
-
-def TrackStep : Prop := ∀ {A : Host} {n : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι] {K : Ctx A n} {dep : ι → ℕ} {τ : ι → ℝ≥0}
-  (a : Anchor K dep τ), K.Nums → Shape K dep τ → ∀ (N c : ℕ) (z : ι → K.C → ℤ) (s t : Blk dep → ℝ≥0) (y : A.M.F) (l : ℤ) (b h : ℝ), 0 < N →
-  AdmissibleWeights s t → K.IsStandardRepresentative a.F (frW K dep z) ((N : ℝ≥0) • G.wt dep s t) y (N * K.er 52) 90 c → |(l : ℝ) / N - b| ≤ h →
-  a.WordReducesWithinAtScale (y.step l) (stp K z s t b) (1 / (K.Q : ℝ) ^ 32 + 2 * h / K.lam) (c + 2)
-def TrackOps : Prop := ∀ {A : Host} {n : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι] {K : Ctx A n} {dep : ι → ℕ} {τ : ι → ℝ≥0}
-  (a : Anchor K dep τ), K.Nums → Shape K dep τ → ∀ (T T' : A.M.Sub Unit) (U U' : FamilySubobject K dep) (ϱ ϱ' : ℝ) (c c' : ℕ), a.WordReducesWithinAtScale T U ϱ c →
-  (ϱ ≤ ϱ' → c ≤ c' → a.WordReducesWithinAtScale T U ϱ' c') ∧ (a.WordReducesWithinAtScale T' U' ϱ' c' → c + c' ≤ K.Q ^ 9 →
-    a.WordReducesWithinAtScale (T ⊔ T') (fun P E => U P E ⊔ U' P E) (ϱ + ϱ' + 1 / (K.Q : ℝ) ^ 60) (c + c' + 1) ∧
-    a.WordReducesWithinAtScale (T ⊓ T') (fun P E => U P E ⊓ U' P E) (ϱ + ϱ' + 1 / (K.Q : ℝ) ^ 60) (c + c' + 1))
 def TrackWords : Prop := ∀ {A : Host} {n : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι] {K : Ctx A n} {dep : ι → ℕ} {τ : ι → ℝ≥0}
   (a : Anchor K dep τ), K.Nums → Shape K dep τ → (∀ {α : Type} (f : α → A.M.Sub Unit) (U : α → FamilySubobject K dep) (ϱ : ℝ) (c : ℕ) (x : LatticeWord α),
     x.All (fun i => a.WordReducesWithinAtScale (f i) (U i) ϱ c) → wordSize₂ x * (c + 1) ≤ K.Q ^ 9 →
     a.WordReducesWithinAtScale (x.eval f) (fun P E => x.eval fun i => U i P E) (wordSize₂ x * (ϱ + 1 / (K.Q : ℝ) ^ 60)) (wordSize₂ x * (c + 1))) ∧
   ∀ (T T' : A.M.Sub Unit) (U : FamilySubobject K dep) (ϱ ϱ' : ℝ) (c c' : ℕ), a.WordReducesWithinAtScale T U ϱ c → a.WordReducesWithinAtScale T' U ϱ' c' → c + c' ≤ K.Q ^ 9 →
     ValLat.d1 T T' ≤ 2 * (ϱ + ϱ' + 1 / (K.Q : ℝ) ^ 60)
-def TrackVal : Prop := ∀ {A : Host} {n : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι] {K : Ctx A n} {dep : ι → ℕ} {τ : ι → ℝ≥0}
-  (a : Anchor K dep τ), K.Nums → Shape K dep τ → ∀ V : a.Vals, (∀ (g : GG) z s t (l : ℤ), AdmissibleWeights s t → Off (mvF g a.F) (app (frV K dep z) a.F) K.π →
-    a.WordReducesWithinAtScale (A.mvS g ((V.x s t).step l)) (stp K z s t l) (1 / (K.Q : ℝ) ^ 32) 3 ∧
-    (s ≤ t → a.WordReducesWithinAtScale (A.mvS g ((V.x s t).step l)) (stp K 0 s t l) (1 / (K.Q : ℝ) ^ 32) 3)) ∧
-  ∀ x, a.IsAdmissibleAtomAtScale x → a.WordReducesWithinAtScale (V.val x) (V.fine x) (1 / (K.Q : ℝ) ^ 32) 3 ∧
-    a.WordReducesWithinAtScale (V.val x) (stp K x.y x.s x.t (x.β * K.sig)) (5 / (K.Q : ℝ) ^ 4) 3
 def WordShaped : Prop := ∀ {A : Host} {n : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι] {K : Ctx A n} {dep : ι → ℕ} {τ : ι → ℝ≥0}
   (a : Anchor K dep τ), K.Nums → Shape K dep τ → ∀ V : a.Vals, ∀ x : LatticeWord (G.Atom dep (ι → K.C → ℤ)), x.All a.IsAdmissibleAtomAtScale → wordSize₂ x ≤ K.Q →
   A.Word (x.eval V.val) ∧ -A.deg (x.eval V.val) ≤ (K.Q : ℝ) ^ 9 * K.D₀ ∧ ∀ N : ℕ,
     K.S.Shaped a.F ((N : ℝ≥0) • Fil.ind (x.eval V.val)) (N / (K.Q : ℝ) ^ 15) (90 * K.π) ((K.Q : ℝ) ^ 9 * K.μ)
-def UpperBoundAtSlabPoint : Prop := ∀ {A : Host} {n : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι] {K : Ctx A n} {dep : ι → ℕ} {τ : ι → ℝ≥0}
-  (a : Anchor K dep τ), K.Nums → Shape K dep τ → ∀ V : a.Vals, ∀ (ω : ι → ℝ≥0) (p : A.X a.q) (x : LatticeWord (G.Atom dep (ι → K.C → ℤ))), (∀ l, ω l ≤ 1) →
-  (A.pl a.q).vol p = 0 → MemCutRay K a.q a.Λ a.F ω p → x.All a.IsAdmissibleAtomAtScale → wordSize₂ x ≤ K.Q →
-  A.Phi a.q p (x.eval V.val) ≤ K.J * ip (Fil.ind (x.eval V.val)).ctr (V.x 0 fun β => ω (G.Blk.l β)).ctr + K.er 3 * K.J
-def Corner : Prop := ∀ {A : Host} {n : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι] {K : Ctx A n} {dep : ι → ℕ} {τ : ι → ℝ≥0}
-  (a : Anchor K dep τ), K.Nums → Shape K dep τ → ∀ V : a.Vals, ∀ t : Blk dep → ℝ≥0, (∀ β, t β ≤ 1) → ∃ x' : A.M.F, dist (V.x 0 t) x' ≤ K.er 10 ∧
-  ∀ S : A.M.Sub Unit, (∀ β, S ≤ V.val ⟨0, 0, Pi.single β 1, 0⟩) → S ≤ x'.step 0
-
 section
 variable {A : Host} {n : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι] {K : Ctx A n} {dep : ι → ℕ} {τ : ι → ℝ≥0}
   {a : Anchor K dep τ} (V : a.Vals)
@@ -83,8 +46,6 @@ end
 
 def WordTop : Prop := ∀ {A : Host} {n : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι] {K : Ctx A n} {dep : ι → ℕ} {τ : ι → ℝ≥0}
   (a : Anchor K dep τ), K.Nums → Shape K dep τ → ∀ V : a.Vals, TopAt V
-def AtomTight : Prop := ∀ {A : Host} {n : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι] {K : Ctx A n} {dep : ι → ℕ} {τ : ι → ℝ≥0}
-  (a : Anchor K dep τ), K.Nums → Shape K dep τ → ∀ V : a.Vals, TightAt V
 def Congruence : Prop := ∀ {A : Host} {n : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι] {K : Ctx A n} {dep : ι → ℕ} {τ : ι → ℝ≥0}
   (a : Anchor K dep τ), K.Nums → Shape K dep τ → ∀ V : a.Vals, ConAt V
 def Liouville : Prop := ∀ {A : Host} {n : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι] {K : Ctx A n} {dep : ι → ℕ} {τ : ι → ℝ≥0}

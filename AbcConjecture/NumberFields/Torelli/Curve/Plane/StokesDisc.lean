@@ -31,37 +31,4 @@ theorem Plane_tendsto_small_ball {g : ℂ → ℂ} {b : ℝ} (hb : 0 < b) (hi : 
     exact mem_singleton_iff.2 (dist_le_zero.1 h0)
   rwa [setIntegral_measure_zero _ hnull] at this
 
-theorem integral_dzBar_ball {b : ℝ} (hb : 0 < b) (h : ∀ u ∈ closedBall c b, ContDiffAt ℝ 1 f u) :
-    ∫ u in ball c b, dzBar f u = (2 * I : ℂ)⁻¹ * ∮ z in C(c, b), f z := by
-  have hdc : ContinuousOn (dzBar f) (closedBall c b) := fun u hu =>
-    (contDiffAt_dzBar (n := 0) (by simpa using h u hu)).continuousAt.continuousWithinAt
-  have hfc : ContinuousOn f (closedBall c b) := fun u hu => (h u hu).continuousAt.continuousWithinAt
-  have hI : IntegrableOn (dzBar f) (closedBall c b) := hdc.integrableOn_compact (isCompact_closedBall c b)
-  obtain ⟨M, hM⟩ := (isCompact_closedBall c b).exists_bound_of_continuousOn hfc
-  set D := (∫ u in ball c b, dzBar f u) - (2 * I : ℂ)⁻¹ * ∮ z in C(c, b), f z
-  have key : ∀ n : ℕ, D = (∫ u in closedBall c (b / ((n : ℝ) + 2)), dzBar f u) -
-      (2 * I : ℂ)⁻¹ * ∮ z in C(c, b / ((n : ℝ) + 2)), f z := by
-    intro n
-    set a := b / ((n : ℝ) + 2)
-    have ha : 0 < a := by positivity
-    have hab : a < b := Plane_rad_lt hb n
-    have hann := integral_dzBar_annulus (f := f) (c := c) ha hab.le (fun u hu => h u hu.1)
-    have hsub : closedBall c a ⊆ ball c b := closedBall_subset_ball hab
-    rw [integral_diff measurableSet_closedBall (hI.mono_set ball_subset_closedBall) hsub] at hann
-    simp only [D]
-    linear_combination hann
-  have hlim : Tendsto (fun n : ℕ => (∫ u in closedBall c (b / ((n : ℝ) + 2)), dzBar f u) -
-      (2 * I : ℂ)⁻¹ * ∮ z in C(c, b / ((n : ℝ) + 2)), f z) atTop (𝓝 (0 - (2 * I : ℂ)⁻¹ * 0)) := by
-    refine (Plane_tendsto_small_ball hb hI).sub (Tendsto.const_mul _ ?_)
-    refine squeeze_zero_norm (a := fun n : ℕ => 2 * π * (b / ((n : ℝ) + 2)) * M) (fun n => ?_) ?_
-    · refine circleIntegral.norm_integral_le_of_norm_le_const (by positivity) fun z hz => hM z ?_
-      exact sphere_subset_closedBall.trans (closedBall_subset_closedBall (Plane_rad_lt hb n).le) hz
-    · have := ((Plane_rad_tendsto hb).mono_right nhdsWithin_le_nhds).const_mul (2 * π) |>.mul_const M
-      simpa using this
-  have hD : D = 0 := by
-    have := tendsto_nhds_unique (tendsto_const_nhds (x := D)) (hlim.congr fun n => (key n).symm)
-    simpa using this
-  simp only [D] at hD
-  exact sub_eq_zero.1 hD
-
 end AbcNumberFields.Torelli

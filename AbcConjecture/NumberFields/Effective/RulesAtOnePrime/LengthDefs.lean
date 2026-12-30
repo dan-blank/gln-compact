@@ -48,26 +48,9 @@ structure WordSlopeLaws (s : Scale) (m : ℕ) (dp : T.V → T.ι → ℝ) (w : �
       (r.pl.map fun f => ix r f (x.eval val) (x'.eval val)).sum - Ψ (some r.z) (x.eval val) - Ψ none (x'.eval val) + ε
 attribute [instance] WordSlopeLaws.rk
 
-def WordSlopeLaws.RedAt {s : Scale} {m : ℕ} {dp : T.V → T.ι → ℝ} {w : ℕ} {ε : ℝ} (L : WordSlopeLaws T s m dp w ε)
-    (𝒲 : List (LatticeWord (At T))) {p : ℕ} [Fact p.Prime] [NeZero p]
-    {W : JetTheory.ResData p} (ζ : Heights.Comb W T.n) (σ : ℝ) (E : G.BlockVariableName T.dep → JetTheory.NameSampleSpace → ZMod (p ^ T.n))
-    (yP : T.V → T.ι → ZMod (p ^ T.n)) : Prop :=
-  ∀ x ∈ 𝒲, |ValLat.val (x.eval L.val) -
-    ValLat.val ((x.map (G.Atom.map fun v : PointWithRole T => yP v.1)).eval (G.atP ζ E σ))| ≤ wordSize₂ x * ε
-
 def words (s : Scale) : List (LatticeWord (At T)) := T.rules.flatMap fun r =>
   up T s true r.S :: (up T s true r.S ⊓ up T s false (r.K T.o)) :: r.pl.flatMap fun f =>
     [up T s true r.S ⊓ up T s false f.P, up T s true r.S ⊓ up T s true (.atom (.t r.z {f.ϖ} r.θ))]
-
-def WordSlopeLawsAtScale (s : Scale) (m Q : ℕ) (J : ℝ) : Prop :=
-  ∀ M : ℤ, M ≠ 0 → AbcNumberFields.lp M ≤ m * J → ∃ q : ℕ, q.Prime ∧ ¬ (q : ℤ) ∣ M ∧ (q : ℝ) ≤ 2 * J ^ 10 ∧
-    ∀ y e, AbcNumberFields.E.ValQ T Q J q y e →
-    ∃ L : WordSlopeLaws T s m (fun v l => AbcNumberFields.lp (y v l) / J) (35 * m ^ 3) (1 / (1200 * (m : ℝ) ^ 6)),
-        ∃ (p : ℕ) (_ : Fact p.Prime) (_ : NeZero p) (W : JetTheory.ResData p) (ζ : Heights.Comb W T.n) (σ : ℝ)
-          (E : G.BlockVariableName T.dep → JetTheory.NameSampleSpace → ZMod (p ^ T.n)), ¬ (p : ℤ) ∣ q * M ∧ WittJets.Exact ζ (σ ^ 2) ∧
-          JetTheory.Unif (fun ω α => E α ω) ∧ (m : ℝ) ≤ σ ∧ σ ^ 3 ≤ p ∧
-          ∀ y' : T.V → T.ι → ℤ, (∀ v, AbcNumberFields.E.Reps q ((p : ℤ) ^ T.n) (y v) (e v) (y' v)) →
-            L.RedAt T (words T s) ζ σ E fun v l => ((y' v l : ℤ) : ZMod (p ^ T.n))
 
 variable {T}
 structure Hyp (T : AbcNumberFields.Template) (s : Scale) (m : ℕ) : Prop where

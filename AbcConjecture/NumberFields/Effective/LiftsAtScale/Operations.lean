@@ -209,17 +209,6 @@ theorem _root_.AbcNumberFields.LiftsT.eventually_exists_isRat_dist_mean_le_atSca
     exact (mul_le_mul_of_nonneg_right hN (pos _).le).trans small
   · rw [Arith.reduceFil_smul]
     exact (HCone.dist_smul _ _ _).trans_le (mean _ hp)
-theorem _root_.AbcNumberFields.LiftsT.op_dist (c : ℕ)
-    [AbcNumberFields.LiftsT.Bd (C : ℝ)] (hbe0 : 3 * c + 4 ≤ AbcNumberFields.LiftsT.LiftLevelAtScale.be) : ∀ᶠ s : Sc in AbcNumberFields.LiftsT.adm, ∀ (y z : A.M.F) (R B : ℝ), IsRat d y R B → IsRat d z R B →
-    R ≤ s.lam ^ c → B ≤ s.J ^ 3 →
-    Most (s.ti c) fun p : PrimeWindow₂ C₀ s.J => dist y z ≤ dist (A.reduceFiltration p.1 y) (A.reduceFiltration p.1 z) + s.ti c := by
-  filter_upwards [AbcNumberFields.LiftsT.ev_pair hA h₀ c (AbcNumberFields.LiftsT.lv (by intro _ _; omega)),
-    AbcNumberFields.LiftsT.eventually_mul_ti_succ_le_atScale 9 c (AbcNumberFields.LiftsT.T_num (by norm_num))] with s pair ⟨δ₀, δ₁, _⟩ y z R B hy hz hR hB
-  clear hbe0
-  obtain ⟨y', z', ny, nz, -, -, -, most⟩ := pair y z R R B B hy hz hR hR hB hB
-  refine most.mono (by linarith) fun p hp => ?_
-  linarith [hp.2, lipschitz_dist_reduction_le p.1 y' y, lipschitz_dist_reduction_le p.1 z' z, dist_triangle4_left y' z' y z,
-    dist_triangle4_right (A.reduceFiltration p.1 y') (A.reduceFiltration p.1 z') (A.reduceFiltration p.1 y) (A.reduceFiltration p.1 z)]
 theorem _root_.AbcNumberFields.LiftsT.op_fib (c : ℕ)
     [AbcNumberFields.LiftsT.Bd (C : ℝ)] (hbe0 : 3 * c + 2 ≤ AbcNumberFields.LiftsT.LiftLevelAtScale.be) : ∀ᶠ s : Sc in AbcNumberFields.LiftsT.adm, ∀ {k : ℕ} (E : Arith.IntegerNodeData A k), (E.RR : ℝ) ≤ s.lam ^ c →
     Real.log (2 * E.H * E.RR) ≤ s.lam ^ c → ∑ v, d.D (E.z v) ≤ s.J ^ 4 →

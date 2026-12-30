@@ -26,7 +26,4 @@ theorem hKill : HomogenisedVanishingTransfer :=
   hKill_of AbcNumberFields.E.Homog.homLaws AbcNumberFields.E.Homog.phiLaws AbcNumberFields.E.Homog.bLaws AbcNumberFields.E.Homog.wMulBihom relPhiW relHomogW
     relTransferOfW placeTransferW bezoutRelationTermWitt_holds claimNumW claimOfW endScale evalHomOne endPhi endOf killOf
 
-theorem calcBalancedOf (hT : ThresholdLaws) (hR : SmallRemainder) : CalcBalancedOf :=
-  calcBalancedOf_of hT hR hPre hVal hRel mapRel hKill castUnit
-
 end AbcNumberFields.DegreeFree.Homog

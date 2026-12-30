@@ -1,5 +1,11 @@
 import AbcConjecture.NumberFields.SharpBound.Main
-import AbcConjecture.NumberFields.GridTemplates.Main
+import AbcConjecture.NumberFields.GridTemplates.SizeBounds
+import AbcConjecture.NumberFields.GridTemplates.WeightedDegreeProduct
+import AbcConjecture.NumberFields.GridTemplates.FittingTemplate
+import AbcConjecture.NumberFields.GridTemplates.WellFormed
+import AbcConjecture.NumberFields.GridTemplates.Weights
+import AbcConjecture.NumberFields.GridTemplates.ValueLemmas
+import AbcConjecture.NumberFields.SizeFunction.Statements
 import AbcConjecture.NumberFields.SizeFunction.LargeSize
 
 namespace AbcNumberFields.Sharp
@@ -170,20 +176,5 @@ theorem large_of_eq_pow [Size] {ι κ φ : Type} [Fintype ι] [Fintype κ] [Fint
   big k := ((smallSize 0).big k).trans (Nat.pow_le_pow_right (by omega) (by omega))
   grid d n M := min (Elimination.gridBound d n M) (gridSizeBound d n M)
   grid_le _ _ _ := min_le_right _ _
-
-theorem span_sharp (a s n : ℕ) (h : Elimination.SpanWith Elimination.gridBound) : @Gridded.C2 (sharpSize a s n) := by
-  intro d n M
-  simpa only [Size.grid] using span_min 0 h d n M
-
-theorem localOf : LocalOf := by
-  intro hS F hF ι κ φ _ _ _ n s a k hι hκ hφ ha hak hn hnk hs
-  letI := sharpSize a s n
-  have large : Large ι κ φ n s k :=
-    large_of_eq_pow hι hκ hφ ha hak hn hnk hs (E := (4 * s + 14) * ((2 * s + 3) * a * n) + 10 * (s + 2)) rfl le_rfl
-      (min_le_left (Elimination.gridBound (Fintype.card ι) n (gM k s)) (gridSizeBound (Fintype.card ι) n (gM k s)))
-  refine calcQ_of_large (span_sharp a s n hS) (hι.trans hak) (hκ.trans hak) (hφ.trans hak) hn hnk large
-    fun x wf hτ => hF _ ((2 * s + 3) * a * n) wf hτ ?_
-  show Fintype.card (TemplateTower ι κ φ s) * n ≤ _
-  exact Nat.mul_le_mul_right n (card_towers_le hι hκ hφ ha)
 
 end AbcNumberFields.Sharp

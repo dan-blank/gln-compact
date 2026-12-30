@@ -28,9 +28,6 @@ open AbcFoundations.Heights.Setup (supp)
 def lenAt (A : Arith) (m : ℕ) (φ : ℝ) (U U' : A.M.Sub Unit) : ℝ :=
   ∑ ℓ ∈ supp m, Real.log ℓ * WindowLength.windowLengthAtPrime ℓ (φ * m.factorization ℓ) U U'
 
-theorem setup_lenAt_eq {R : Regime} (S : Setup R) (m : ℕ) (φ : ℝ) (U U' : S.A.M.Sub Unit) :
-    S.lenAt m φ U U' = lenAt S.A m φ U U' := rfl
-
 def iotaAt (A : Arith) (U U' : A.M.Sub Unit) : ℝ := ∑' ℓ : Nat.Primes, Real.log ℓ * A.supDef ℓ U U'
 
 def nAt {α : Type} : LatticeWord α → ℕ
@@ -53,17 +50,6 @@ def E1 : Prop := ∀ (A : Arith) (m : ℕ) (φ : ℝ) (U U' : A.M.Sub Unit), 0 �
 
 def E2 : Prop := ∀ (A : Arith) (m : ℕ) (φ : ℝ) (U U' U'' : A.M.Sub Unit), 0 ≤ φ →
   lenAt A m φ U U'' ≤ lenAt A m φ U U' + lenAt A m φ U' U''
-
-def E3 : Prop := ∀ (A : Arith) (d : Degree A) (m : ℕ) (φ : ℝ) (U U' V : A.M.Sub Unit), 0 ≤ φ → A.Word U → A.Word U' →
-  lenAt A m φ (U ⊔ U') V ≤ lenAt A m φ U V + lenAt A m φ U' V + iotaAt A U U' ∧
-  lenAt A m φ V (U ⊓ U') ≤ lenAt A m φ V U + lenAt A m φ V U' + iotaAt A U U'
-
-def E3' : Prop := ∀ (A : Arith) (d : Degree A) (m : ℕ) (φ : ℝ) (U U' : A.M.Sub Unit), 0 ≤ φ → A.Word U → A.Word U' →
-  Real.log m * φ * rel U U' - lenAt A m φ U U' ≤ iotaAt A U U'
-
-def E4 : Prop := ∀ (A : Arith) (d : Degree A) (ι : Type) [Fintype ι] (m : ι → ℕ) (φ : ι → ℝ) (U U' : A.M.Sub Unit),
-  (∀ f, 0 ≤ φ f) → Pairwise (fun f f' => Nat.Coprime (m f) (m f')) → A.Word U → A.Word U' →
-  ∑ f, (Real.log (m f) * φ f * rel U U' - lenAt A (m f) (φ f) U U') ≤ iotaAt A U U'
 
 def I1 : Prop := ∀ (A : Arith) (d : Degree A) (U U' : A.M.Sub Unit), A.Word U → A.Word U' →
   0 ≤ iotaAt A U U' ∧ iotaAt A U U' ≤ 4 - d.deg U - d.deg U' ∧

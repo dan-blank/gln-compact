@@ -73,9 +73,6 @@ def chartAway (g : ℕ) (c : ℂ) (hc : c ≠ 0) : OpenPartialHomeomorph (Points
 
 theorem chartAway_apply {c : ℂ} (hc : c ≠ 0) (P : Points g) : chartAway g c hc P = coordX P := rfl
 
-theorem chartAway_symm_apply {c : ℂ} (hc : c ≠ 0) (x : ℂ) :
-    (chartAway g c hc).symm x = point x (branch g c x) (branch_sq hc x) := rfl
-
 theorem mem_source_self {c : ℂ} (hc : c ≠ 0) (p : affine g) (hp : p.1.2 = c) :
     (p : Points g) ∈ (chartAway g c hc).source := by
   refine ⟨OnePoint.coe_ne_infty _, ?_⟩

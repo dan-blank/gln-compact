@@ -102,7 +102,4 @@ theorem finsum_log_iSup {ι : Type*} [Finite ι] (x : ι → K) (hx : x ≠ 0) :
 
 end NonarchHeightMap
 
-theorem nonarchHeightMap : NonarchHeightMap := fun _ _ _ _ _ _ x hx =>
-  NonarchHeightMap.finsum_log_iSup x hx
-
 end AbcNumberFields.UniformBound

@@ -32,20 +32,4 @@ theorem exponent_nonneg {m : ℕ} {φ : ℝ} (hφ : 0 ≤ φ) (ℓ : Nat.Primes)
 
 end PIndex
 
-open PIndex in
-theorem e1 : E1 := by
-  intro A m φ U U' hφ
-  refine ⟨?_, ?_⟩
-  · unfold lenAt
-    exact Finset.sum_nonneg fun _ _ => mul_nonneg (Real.log_natCast_nonneg _) ENNReal.toReal_nonneg
-  · rw [log_mul_eq_sum]
-    unfold lenAt
-    exact sum_log_le fun ℓ => WindowLength.windowLengthAtPrime_le ℓ (exponent_nonneg hφ ℓ) U U'
-
-open PIndex in
-theorem e2 : E2 := by
-  intro A m φ U U' U'' hφ
-  simp only [lenAt, ← Finset.sum_add_distrib, ← mul_add]
-  exact sum_log_le fun ℓ => WindowLength.windowLengthAtPrime_triangle ℓ (exponent_nonneg hφ ℓ) U U' U''
-
 end AbcNumberFields.E.Steps

@@ -15,8 +15,6 @@ def valueCount (N s' W : ℕ) : ℕ := 8 * (N + 1) ^ 2 * (chartCount N s' W + 1)
 def valueSize (N g W D l' : ℕ) : ℕ :=
   100 * (chartSize N W D l' + tangentSize N g + 3) * (N + 1) ^ 2 * (tangentSize N g + g + 2)
 
-def chartModelSize (a g : ℕ) : ℕ := (a + g + 2) ^ (5 * a + 50)
-
 def pointValues {σ : Type} [Fintype σ] [DecidableEq σ] {s r r' : ℕ} (𝓛 : Locus σ r) (ε : Fin s ≃ σ) (W D l' : ℕ)
     (x : σ ⊕ Fin r → ℚ) (V : Matrix σ (σ ⊕ Fin r) ℚ) (A : Matrix (Fin 𝓛.s) (σ ⊕ Fin r) ℚ)
     (ν : Matrix (Fin r') (σ ⊕ Fin r) ℚ) (span : σ → Fin 𝓛.s ⊕ Fin r') : Set ℚ :=
@@ -62,17 +60,8 @@ def FitOfModel : Prop := ∀ (σ γ' γ Φ ψ Ψ : Type) [Fintype σ] [Decidable
       evalAt (Sum.elim 𝓛.c c') x h = 0 → evalAt (c ∘ jm) (v ∘ co) h = 0) →
     𝒩.Fit 𝓛 δ D W l' (c ∘ jm ∘ Sum.inl) T v
 
-def ChartModelSizes : Prop := ∀ a g N s' W D l' : ℕ, N ≤ a → s' ≤ a → W ≤ a ^ 3 → D ≤ W → l' ≤ D →
-  2 * g + valueCount N s' W ≤ chartModelSize a g ∧ valueSize N g W D l' ≤ chartModelSize a g ∧
-    2 * (chartTransferSize N g W D l' + 1) * (valueCount N s' W * valueSize N g W D l' + 1) ≤ chartModelSize a g ∧
-    chartCount N s' W + 3 * (N + 1) ^ 2 + 4 ≤ chartModelSize a g ∧ 4 * (W + 1) * (D + l' + N + 2) ≤ chartModelSize a g ∧
-    chartModelSize a g ≤ fair a g
-
 def PointValuesOf : Prop := TangentQuotients → QuotientOfPolynomials → ChartNatural → ChartSizes → LegalCharts →
   PointValues
 def FitOfModelOf : Prop := BoundedLaws → InheritQuotients → FitEquations → FitColumns → FitCharts → ChartNatural →
   FitOfModel
-def ChartModelOfParts : Prop := CombinedEtale → PointValues → SpanBasis → LegalCharts → FitOfModel → ChartModelSizes →
-  ChartModelOf
-
 end AbcNumberFields.Extra.Towers.Gate

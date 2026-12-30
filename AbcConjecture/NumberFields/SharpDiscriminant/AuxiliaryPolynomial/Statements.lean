@@ -74,21 +74,6 @@ def ExchangeBound : Prop := ∀ (s H m g l c w₀ D : ℕ) (R : Type) [CommRing 
   WeightedDegreeLe (wW p) w₀ (exchange i₀ η M' (l * p ^ m) Q) ∧
     ∀ y ≥ c, ∀ b, Shell p l y w₀ b → (exchange i₀ η M' (l * p ^ m) Q).coeff b ∈ Φ.F (D + 25 * g * s * y * p ^ m)
 
-def ExchangeBoundOf : Prop := SlopeDegreeCostFiltrationLaws p K → ExchangeBound p K
-
-def logTwist {R : Type} [CommRing R] {s m : ℕ} (ξ ξ' : Fin s → R) (N : ℕ) (Q : JetPolynomial₂ R s m) : JetPolynomial₂ R s m :=
-  C ((∏ i, ξ' i) ^ N) * aeval (fun v : Fin s × Fin m => C (ξ v.1 ^ p ^ ((v.2 : ℕ) + 1)) * X v) Q
-
-def LogTwistBound : Prop := ∀ (s H m l c w₀ D : ℕ) (R : Type) [CommRing R] [Algebra K R] (Φ : Deg K R s H)
-  (ξ ξ' : Fin s → R) (Q : JetPolynomial₂ R s m),
-  (∀ i, ξ i * ξ' i = 1 ∧ ξ i ∈ Φ.F 1 ∧ ξ' i ∈ Φ.F 1) → (∀ b ∈ Q.support, Shell p l c w₀ b) →
-  (∀ b, Q.coeff b ∈ Φ.F D) →
-  WeightedDegreeLe (wW p) w₀ (logTwist p ξ ξ' (l * p ^ m) Q) ∧
-    (∀ b, (logTwist p ξ ξ' (l * p ^ m) Q).coeff b ∈ Φ.F (D + s * c * p ^ m)) ∧
-    ∀ (A : Type) [CommRing A] (f : R →+* A) (x : Fin s × Fin m → A), eval₂ f x Q =
-      f (∏ i, ξ i) ^ (l * p ^ m) *
-        eval₂ f (fun v => x v * f (ξ' v.1) ^ p ^ ((v.2 : ℕ) + 1)) (logTwist p ξ ξ' (l * p ^ m) Q)
-
 def ChartSubst : Prop := ∀ (s m : ℕ) (R : Type) [CommRing R] [Algebra K R] (e : Fin s → ℤ) (i₀ : Fin s) (Q : JetPolynomial₂ R s m),
   (∀ N, WeightedDegreeLe (wW p) N Q → WeightedDegreeLe (wW p) N (chartZ p R m e i₀ Q)) ∧
   (∀ V : Submodule K R, (∀ b, Q.coeff b ∈ V) → ∀ b, (chartZ p R m e i₀ Q).coeff b ∈ V) ∧
@@ -121,17 +106,6 @@ def MassTails : Prop := ∀ (s l : ℕ), 2 * 2 ^ l ≤ p → ∃ x : ENNReal, 0 
     2 ^ y * jetMass p (m := 2 ^ l) x (fun b => Finsupp.weight (wD p i) b + y * p ^ 2 ^ l < l * p ^ 2 ^ l) ≤
       2 * jetMass p (s := s) (m := 2 ^ l) x (fun _ => True)
 
-def CountTypical : Prop := ∀ (s g n₀ l c' : ℕ), 0 < s → 0 < g → 0 < n₀ → 2 * 2 ^ l ≤ p →
-  100 * n₀ * (2000 * g * s ^ 3) ^ s < 2 ^ c' →
-  let m := 2 ^ l; let c := 4 * c'
-  ∃ w₀ : ℕ, n₀ * ((∑ᶠ (y : ℕ) (_ : c < y), {b : Fin s × Fin m →₀ ℕ | Shell p l y w₀ b ∧ ¬ Shell p l (y - 1) w₀ b}.ncard *
-        (52 * g * s ^ 2 * y * p ^ m) ^ s) +
-      ∑ᶠ (e : Fin s → ℤ) (i₀ : Fin s), {b : Fin s × Fin m →₀ ℕ | Finsupp.weight (wW p) b ≤ w₀ ∧
-        (l + c + ∑ i, (e i).natAbs) * p ^ m < Finsupp.weight (wD p i₀) b}.ncard * (52 * g * s ^ 2 * c * p ^ m) ^ s) <
-    {b : Fin s × Fin m →₀ ℕ | Shell p l c w₀ b}.ncard * (p ^ m + 1) ^ s
-
-def CountTypicalOf : Prop := MassTails p → CountTypical p
-
 def SequentialKernel : Prop := ∀ (U R ι : Type) [AddCommGroup U] [Module K U] [Module.Finite K U] [AddCommGroup R]
   [Module K R] [Fintype ι] (st : ι → ℕ) (f : ι → U →ₗ[K] R) (W : ι → Submodule K R), (∀ n, Module.Finite K (W n)) →
   (∀ n u, (∀ n', st n' < st n → f n' u = 0) → f n u ∈ W n) →
@@ -154,8 +128,5 @@ def ExpansionIdentity : Prop := ∀ (s g H m N : ℕ) (B R : Type) [DecidableEq 
     eval₂ z.f.toRingHom (fun v => (z.x 𝒯.root v.1).coeff ((v.2 : ℕ) + 1)) Q₀ =
       z.f (𝒯.jac β) ^ N *
         eval₂ z.f.toRingHom (fun v => (z.x β v.1).coeff ((v.2 : ℕ) + 1)) (frameExpansion p K 𝒯 η N Q₀ (𝒯.rk β) β)
-
-def AuxiliaryOf : Prop := HenselBall p K → ExchangeBound p K → LogTwistBound p K → ChartSubst p K →
-  CountTypical p → SequentialKernel K → ExpansionIdentity p K → Auxiliary p K
 
 end AbcNumberFields.SharpDiscriminant.Aux

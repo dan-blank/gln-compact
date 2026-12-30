@@ -38,9 +38,6 @@ theorem consts {ι κ φ : Type} [Fintype ι] [Fintype κ] [Fintype φ] {n s k :
   · rw [he, div_le_div_iff₀ (by linarith) hpos]; nlinarith
   · rw [he, div_le_div_iff₀ hpos (by norm_num)]; nlinarith
 
-theorem a0 {t R J : ℝ} (hJ : 0 ≤ J) (ht : 1 / R ≤ t) : lp 0 ≤ (t - 1 / R) * J := by
-  rw [lp_zero']; exact mul_nonneg (by linarith) hJ
-
 theorem a1 {a τ t e R J : ℝ} (hJ : 0 ≤ J) (ha : a ≤ τ * J) (ht : τ + e ≤ t) (he : 1 / R ≤ e) :
     a ≤ (t - 1 / R) * J := by
   have h := mul_le_mul_of_nonneg_right (show τ ≤ t - 1 / R by linarith) hJ
@@ -59,28 +56,6 @@ theorem a2p {a t R J : ℝ} (ht : t = 1) (hJ : 0 ≤ J) (ha : a ≤ J / 4) (hR :
   have h1 : 1 / R ≤ 1 / 2 := by rw [div_le_iff₀ (by linarith)]; linarith
   have h := mul_le_mul_of_nonneg_right h1 hJ
   nlinarith
-
-theorem a3 {a L t τ e R J : ℝ} (ha : a ≤ L) (hL : L + 2 ≤ e * R) (ht : τ + e ≤ t) (hτ : 0 ≤ τ)
-    (he : 2 / R ≤ e) (hR : 0 < R) (hJR : R ≤ J) : a ≤ (t - 1 / R) * J := by
-  have hr : 0 < 1 / R := by positivity
-  have h2 : 2 * (1 / R) ≤ e := by rw [show 2 * (1 / R) = 2 / R by ring]; exact he
-  have h1 : 0 ≤ e - 1 / R := by linarith
-  have h3 : (e - 1 / R) * R ≤ (t - 1 / R) * J := mul_le_mul (by linarith) hJR hR.le (by linarith)
-  have h4 : (e - 1 / R) * R = e * R - 1 := by rw [sub_mul, one_div, inv_mul_cancel₀ hR.ne']
-  linarith
-
-theorem a4 {a t L Q' R J e : ℝ} (ht : t = 1) (ha : a ≤ J / Q' + L) (hQ' : R ≤ Q') (hR : 24 ≤ R)
-    (hL : L + 2 ≤ e * R) (he : e ≤ 1 / 12) (hJR : R ≤ J) : a ≤ (t - 1 / R) * J := by
-  subst ht
-  have hRpos : 0 < R := by linarith
-  have hJ0 : 0 ≤ J := by linarith
-  have h1 : J / Q' ≤ J / R := div_le_div_of_nonneg_left hJ0 hRpos hQ'
-  have h2 : J / R ≤ J / 24 := div_le_div_of_nonneg_left hJ0 (by norm_num) hR
-  have h3 : e * R ≤ R / 12 := by nlinarith
-  have h4 : (1 - 1 / R) * J = J - J / R := by ring
-  rw [h4]; linarith
-
-theorem s0 {Q J : ℝ} (hJ : 0 ≤ J) : Q * lp 0 ≤ J := by rw [lp_zero', mul_zero]; exact hJ
 
 theorem s1 {a L Q R J e : ℝ} (hQ : 0 ≤ Q) (ha : a ≤ L) (hL : L + 2 ≤ e * R) (he : e ≤ 1 / 12)
     (hR : 0 < R) (hJ : (Q + 1) * R ≤ J) : Q * a ≤ J := by

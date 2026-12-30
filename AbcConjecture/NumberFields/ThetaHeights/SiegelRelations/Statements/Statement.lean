@@ -1,6 +1,5 @@
 module
 public import AbcConjecture.NumberFields.ThetaHeights.SiegelRelations.Statements.ModularTransformation
-public import AbcConjecture.NumberFields.ThetaHeights.SiegelRelations.BoundedIntegral.Density
 public import AbcConjecture.NumberFields.ThetaHeights.ThetaImage.ThetaCone.Statement
 
 @[expose] public section
@@ -21,16 +20,5 @@ def FourierExpansion : Prop :=
           (aeval (thetaFrameValue M τ) G)) ∧
       (∀ m T, IsAlgebraic ℚ (Φ (monomial m 1) T)) ∧
       ∀ G, (∀ τ, Siegel τ → aeval (thetaFrameValue M τ) G = 0) → Φ G = 0
-
-def ThetaJacobianImage : Prop :=
-  ∀ g : ℕ, ∃ M₀ : ℕ, 0 < M₀ ∧ ∀ M : ℕ, 0 < M → M₀ ∣ M →
-    ∃ h : MvPolynomial (Characteristic g M ⊕ Frame g M) ℂ,
-      (∃ τ, Siegel τ ∧ eval (thetaFrameValue M τ) h ≠ 0) ∧
-      ∀ x : Characteristic g M ⊕ Frame g M → ℂ,
-        (∀ G : MvPolynomial (Characteristic g M ⊕ Frame g M) ℂ,
-          (∀ τ, Siegel τ → eval (thetaFrameValue M τ) G = 0) → eval x G = 0) →
-        eval x h ≠ 0 → ∃ τ, Siegel τ ∧ ∃ s : ℂ,
-          x = Sum.elim (fun c => s * thetaConstant M τ c)
-            (fun f => s ^ frameDegree g * frameJacobian M τ f)
 
 end AbcNumberFields.ThetaHeights

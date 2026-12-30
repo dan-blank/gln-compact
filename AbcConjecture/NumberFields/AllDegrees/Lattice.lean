@@ -96,27 +96,4 @@ structure Generators (F : Type) [Field F] [NumberField F] (n K : ℕ) (H : ℝ) 
 def generatorSize (F : Type) [Field F] [NumberField F] (n K : ℕ) : ℝ :=
   400 * n ^ 4 * (1 + Real.log (finrank ℚ F)) ^ 3 * (1 + logRootDisc F + Real.log (K + 1))
 
-def CubeCode : Prop := ∀ n r d : ℕ, d * (r + 1) ^ (2 * n - 2) ≤ 2 ^ r →
-  ∃ v : Fin d → Finset (Fin r), Pairwise fun a b => 2 * n - 1 ≤ (symmDiff (v a) (v b)).card
-
-def CubeJets : Prop := ∀ (n r d : ℕ) (v : Fin d → Finset (Fin r)),
-  (Pairwise fun a b => 2 * n - 1 ≤ (symmDiff (v a) (v b)).card) →
-  LinearIndependent ℂ fun (x : Fin d × {I : Finset (Fin r) // I.card < n}) (J : Finset (Fin r)) =>
-    jetRow (fun i => if i ∈ v x.1 then (1 : ℂ) else 0) x.2.1 J
-
-def JetsOnto {F : Type} [Field F] [NumberField F] (n : ℕ) {r : ℕ} (s : Fin r → 𝓞 F) : Prop :=
-  ∀ y : {I : Finset (Fin r) // I.card < n} → F, ∃ c : Finset (Fin r) → ℚ,
-    ∀ I, ∑ J, (c J : F) * ((jetRow s I.1 J : 𝓞 F) : F) = y I
-
-def SmallJetPoint : Prop :=
-  ∀ (F : Type) [Field F] [NumberField F] (n r : ℕ) (ω : Basis (Fin (finrank ℚ F)) ℤ (𝓞 F)),
-    finrank ℚ F * (r + 1) ^ (2 * n - 2) ≤ 2 ^ r → ∃ s : Fin r → 𝓞 F, JetsOnto n s ∧
-      ∀ i j, |ω.repr (s i) j| ≤ (finrank ℚ F * (r + 1) ^ n : ℕ)
-
-def JetsOntoShift : Prop :=
-  ∀ (F : Type) [Field F] [NumberField F] (n r : ℕ) (s : Fin r → 𝓞 F) (c : ℤ), JetsOnto n s → JetsOnto n fun i => s i + (c : 𝓞 F)
-
-def ExistsGenerators : Prop :=
-  ∀ (F : Type) [Field F] [NumberField F] (n K : ℕ), 0 < n → Nonempty (Generators F n K (generatorSize F n K))
-
 end AbcNumberFields.DegreeFree
