@@ -9,13 +9,6 @@ noncomputable section
 namespace AbcNumberFields.SharpDiscriminant.Loc
 open Polynomial AbcFoundations.WittJets.WittPolynomials AbcNumberFields.SharpDiscriminant.Core
 
-def SymEx : Prop :=
-  ∀ (B : Type) [CommRing B] (m a : B[X]), m.Monic → ∃ (t : B) (g : B[X]), g.natDegree ≤ m.natDegree ∧
-    (∀ (R : Type) [CommRing R] [IsDomain R] (χ : B →+* R) (ι : Type) [Fintype ι] (ρ : ι → R),
-      Function.Injective ρ → m.map χ = ∏ i, (X - C (ρ i)) →
-      χ t = ∑ i, a.eval₂ χ (ρ i) ∧ g.map χ = ∏ i, (X - C (a.eval₂ χ (ρ i)))) ∧
-    ∀ (R : Type) [CommRing R] (χ : B →+* R), IsUnit (χ (g.coeff 0)) → IsCoprime (m.map χ) (a.map χ)
-
 structure Tab (R η ζ A : Type) (E : ζ → Type) where
   s : ∀ i, A → E i
   th : ∀ i, E i → R
@@ -54,18 +47,6 @@ def forms : Set R :=
     ∃ μ : Fin 3 ⊕ η ⊕ Fin 3 × ζ → ℕ, (∀ j, μ j < Fintype.card A) ∧ t = ∑ a, ∏ j, T.yy j a ^ μ j}
 end Tab
 
-def Lagrange : Prop :=
-  ∀ (R ι : Type) [CommRing R] [Fintype ι] [DecidableEq ι] (θ a : ι → R) (i : ι),
-    (∑ σ, C (a σ) * ∏ σ' ∈ Finset.univ.erase σ, (X - C (θ σ'))).eval (θ i) =
-      a i * ∏ σ' ∈ Finset.univ.erase i, (θ i - θ σ')
-
-def TraceBound : Prop :=
-  ∀ (K S : Type) [Field K] [CommRing S] [Algebra K S] (Bf : ℕ → Submodule K S) (η ι : Type) [Fintype η] [Fintype ι]
-    (y : η → ι → S), Monotone Bf → (1 : S) ∈ Bf 0 → (∀ a b, Bf a * Bf b ≤ Bf (a + b)) →
-    (∀ a k, (∏ i, (X - C (y a i))).coeff k ∈ Bf 1) →
-    (∀ μ : η → ℕ, (∀ a, μ a < Fintype.card ι) → ∑ i, ∏ a, y a i ^ μ a ∈ Bf 1) →
-    ∀ (b : S) (k : ℕ) (μ : η → ℕ), b ∈ Bf k → ∑ i, b * ∏ a, y a i ^ μ a ∈ Bf (k + ∑ a, μ a + 1)
-
 def k2 (c κ₀ k : ℕ) : ℕ := 2 * c * (k + κ₀) + 1
 
 def SplitPointIdentity : Prop :=
@@ -77,18 +58,5 @@ def SplitPointIdentity : Prop :=
     (∀ a, c₀ = (T.be a).coeff 0 ^ p ^ (n - 1) *
       ev K _ (Sum.elim (fun j => WittVector.teichmuller p ((T.y j a).coeff 0)) fun i => T.z i (T.s i a)) R) →
     ∃ c₁ ∈ AbcNumberFields.V.Cover.jetSpan p K n r (2 * k2 cA κ₀ k + 2 : ℕ), c₀ = T.β.coeff 0 ^ p ^ (n - 1) * c₁
-
-def GenPt : Prop :=
-  ∀ (p : ℕ) [Fact p.Prime] {σ ν ζ : Type} (n : ℕ) (D : MvPolynomial (σ ⊕ ν) ℤ) (b : ζ → MvPolynomial (σ ⊕ ν) ℤ) (i : ν)
-    (Q₀ : O (AbcFoundations.JetTheory.Kb p) fun _ : σ => n) (R : O (AbcFoundations.JetTheory.Kb p) fun _ : ζ => n) (Ω : Type) [Field Ω]
-    [Algebra (AbcFoundations.JetTheory.Kb p) Ω] (j : O (AbcFoundations.JetTheory.Kb p) (fun _ : σ ⊕ ν => n) →ₐ[AbcFoundations.JetTheory.Kb p] Ω)
-    (y : Pt p ζ Ω), 0 < n → Function.Injective j →
-    (MvPolynomial.aeval (Pt.map j.toRingHom (uni p _ _)) D).coeff 0 = 0 ∨
-      ((∀ w, MvPolynomial.aeval (Pt.map j.toRingHom (uni p _ _)) D * y w =
-          MvPolynomial.aeval (Pt.map j.toRingHom (uni p _ _)) (b w)) ∧
-        ev _ _ (fun l => Pt.map j.toRingHom (uni p (fun _ : σ ⊕ ν => n) (AbcFoundations.JetTheory.Kb p)) (.inl l)) Q₀ =
-          (Pt.map j.toRingHom (uni p (fun _ : σ ⊕ ν => n) (AbcFoundations.JetTheory.Kb p)) (.inr i)).coeff 0 ^ p ^ (n - 1) *
-            ev _ _ y R) →
-    FormQ p n D b i Q₀ R
 
 end AbcNumberFields.SharpDiscriminant.Loc

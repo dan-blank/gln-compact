@@ -21,13 +21,6 @@ def truncatedRadical (q : ℕ) (G : MvPolynomial (Fin 2) (𝓞 F)) (a b : 𝓞 F
 
 end Target
 
-def FormAt (d q : ℕ) (δ A : ℝ) : Prop :=
-  ∀ (F : Type) [Field F] [NumberField F], Module.finrank ℚ F = d →
-    ∀ G : MvPolynomial (Fin 2) (𝓞 F), G.IsHomogeneous q → Squarefree (map (algebraMap (𝓞 F) F) G) →
-    ∀ B : ℝ, (∀ i, lh (G.coeff i) ≤ B) → ∀ a b : 𝓞 F, b ≠ 0 → formEval G a b ≠ 0 →
-      A * (lD F + B) ≤ AbcVojtaHyperbolicity.ht ((a : F) / b) →
-      ((q : ℝ) - 2 - δ) * AbcVojtaHyperbolicity.ht ((a : F) / b) ≤ truncatedRadical q G a b
-
 abbrev Letter (r : ℕ) : Type := Fin 9 ⊕ Fin (r ^ 2 + 1)
 
 namespace Letter

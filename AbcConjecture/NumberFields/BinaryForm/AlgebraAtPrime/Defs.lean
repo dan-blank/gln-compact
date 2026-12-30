@@ -52,9 +52,6 @@ def stageForm (aPow : ℕ) (E : ℕ → ℕ) (h : Fin d → MvPolynomial (Fin 2)
   (∏ i ∈ Finset.univ.filter (fun i : Fin d => j ≤ (i : ℕ)), firstFactor K d r aPow h i) *
     ∏ i ∈ Finset.univ.filter (fun i : Fin d => (i : ℕ) < j), stepFactor K d r aPow (E ((i : ℕ) + 1)) δ i
 
-def monoExp (aPow : ℕ) (E : ℕ → ℕ) (δ : Fin d → ℕ) (i : Fin d) : ℕ :=
-  aPow + δ i + ∑ i' ∈ Finset.univ.erase i, E ((i' : ℕ) + 1)
-
 def bezoutAt (c : K) (i : Fin d) : MvPolynomial (Letter r × Fin d) K :=
   X (Letter.bezoutA, i) * X (Letter.numer, i) + X (Letter.bezoutB, i) * X (Letter.denom, i) - C c
 

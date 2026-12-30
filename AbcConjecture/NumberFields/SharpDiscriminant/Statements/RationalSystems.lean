@@ -26,11 +26,6 @@ def Vanishes (A : Jet K n (α ⊕ β)) : Prop := ∀ (S : Type) [Field S] [Algeb
 def thick {ι κ : Type} (t : ℝ) (k : ℕ) (r : Pt p κ (Jet K n ι)) : Submodule K (Jet K n ι) :=
   (weightedDegreeGE p (fun _ : κ => n) K 1 t ⊓ weightedDegreeLE p (fun _ : κ => n) K 1 k).map (ev K (fun _ : κ => n) r).toLinearMap
 
-def InverseBound : Prop := ∀ {ι : Type} (c : ℕ) (Dv : WittVector p (Jet K n ι)), 0 < n → Dv.coeff 0 ≠ 0 →
-  (∀ j < n, Dv.coeff j ∈ weightedDegreeLE p _ K 1 (c * (p : ℝ) ^ (j + 1) / p ^ n)) →
-  ∀ E : WittVector p (FractionRing (Jet K n ι)), WittVector.map (algebraMap _ _) Dv * E = 1 → ∀ j < n,
-    ∃ B ∈ weightedDegreeLE p (fun _ : ι => n) K 1 (n * c * (p : ℝ) ^ (j + 1) / p ^ n),
-      algebraMap _ _ (Dv.coeff 0 ^ (n * p ^ j)) * E.coeff j = algebraMap _ _ B
 def Retraction [Fintype α] [Fintype β] : Prop := ∀ c t : ℕ, 0 < n → 0 < t → den.totalDegree ≤ c → (∀ l, (num l).totalDegree ≤ c) →
   denBar p K n (β := β) den ≠ 0 → ∃ T : Jet K n (α ⊕ β) →ₗ[K] Jet K n (α ⊕ β),
     (∀ N A, T (pull p K n .inl N * A) = pull p K n .inl N * T A) ∧ T 1 = denBar p K n den ^ (n * t) ∧
@@ -99,8 +94,5 @@ def Master : Prop :=
 def RationalSystemLocalFacts : Prop := ∀ (p : ℕ) [Fact p.Prime] (K : Type) [Field K] [CharP K p] (n : ℕ),
   (∀ (α β : Type) [Fintype α] [Fintype β] (den : MvPolynomial α (WittVector p K)) (num : β → MvPolynomial α (WittVector p K)),
     Retraction p K n den num) ∧ TaylorRelationWeightBound p K n ∧ BarLeibniz p K n ∧ PullFacts p K n ∧ Clear p K n
-def AlgMainOf : Prop := RationalSystemLocalFacts → AlgMain
 def MasterOf : Prop := CalcEx → ShortMultiples → RationalSystemLocalFacts → AlgMain → Master
-def ProductFormulaOfLocalFacts : Prop := RationalSystemLocalFacts → Master → JetProductFormulaOverRat
-
 end AbcNumberFields.SharpDiscriminant.Rat

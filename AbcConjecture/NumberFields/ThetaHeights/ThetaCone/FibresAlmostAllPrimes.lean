@@ -1,8 +1,32 @@
 module
 public import AbcConjecture.NumberFields.ThetaHeights.ThetaCone.GeometricallyIntegral
 public import AbcConjecture.NumberFields.ThetaHeights.ThetaCone.Defs
-public import AbcConjecture.NumberFields.Preliminaries.SpreadingOut.IntegralFibres
-public import AbcConjecture.NumberFields.Preliminaries.SpreadingOut.GenericRegular
+public import Mathlib.RingTheory.FiniteStability
+public import Mathlib.Data.Finsupp.Encodable
+public import Mathlib.RingTheory.Noetherian.Basic
+public import Mathlib.RingTheory.Ideal.Maps
+public import Mathlib.RingTheory.Spectrum.Prime.Noetherian
+public import Mathlib.RingTheory.Flat.Stability
+public import Mathlib.RingTheory.Localization.InvSubmonoid
+public import Mathlib.Algebra.Ring.Hom.InjSurj
+public import Mathlib.RingTheory.AdjoinRoot
+public import Mathlib.FieldTheory.PrimitiveElement
+public import Mathlib.RingTheory.Polynomial.IntegralNormalization
+public import Mathlib.RingTheory.Localization.Integral
+public import Mathlib.Algebra.MvPolynomial.NoZeroDivisors
+public import Mathlib.Algebra.MvPolynomial.Nilpotent
+public import Mathlib.RingTheory.Nullstellensatz
+public import Mathlib.RingTheory.FiniteType
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import Mathlib.RingTheory.Jacobson.Ring
+public import Mathlib.RingTheory.Flat.Equalizer
+public import Mathlib.RingTheory.Regular.RegularSequence
+public import Mathlib.RingTheory.TensorProduct.Quotient
+public import Mathlib.Data.Finsupp.PWO
+public import Mathlib.RingTheory.Flat.Localization
+public import Mathlib.RingTheory.MvPolynomial.Basic
+public import Mathlib.RingTheory.MvPolynomial.Groebner
+public import Mathlib.Data.Finsupp.MonomialOrder.DegLex
 public import Mathlib.Analysis.Real.Cardinality
 
 @[expose] public section

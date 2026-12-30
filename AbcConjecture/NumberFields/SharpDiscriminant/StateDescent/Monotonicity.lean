@@ -28,8 +28,4 @@ def State.mono {X X' b b' s r d : ℕ} {a : Fin d → ℚ} (S : State X b s r a)
   eqn := S.eqn
   eqn_spec := fun i => ⟨(S.eqn_spec i).1, (S.eqn_spec i).2.1.mono hX hXX hb, (S.eqn_spec i).2.2⟩
 
-theorem stateMono : StateMono :=
-  ⟨fun _ _ _ _ _ _ _ _ S hX hXX hb => ⟨S.mono (by omega) hXX hb, rfl⟩,
-    fun _ _ _ _ _ _ hX hXX hκ ⟨H, h0, hs, he⟩ => ⟨H, h0, hs.mono (by omega) hXX hκ, he⟩⟩
-
 end AbcNumberFields.SharpDiscriminant.StateDescentLemmas

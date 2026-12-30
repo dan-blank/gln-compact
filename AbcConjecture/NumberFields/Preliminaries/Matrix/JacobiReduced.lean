@@ -11,12 +11,6 @@ open Matrix
 def intCongr {n : Type*} [Fintype n] (U : Matrix n n ℤ) (Y : Matrix n n ℝ) : Matrix n n ℝ :=
   (U.map ((↑) : ℤ → ℝ))ᵀ * Y * U.map ((↑) : ℤ → ℝ)
 
-theorem intCongr_mul {n : Type*} [Fintype n] (U V : Matrix n n ℤ) (Y : Matrix n n ℝ) :
-    intCongr (U * V) Y = intCongr V (intCongr U Y) := by
-  have h : (U * V).map ((↑) : ℤ → ℝ) = U.map ((↑) : ℤ → ℝ) * V.map ((↑) : ℤ → ℝ) :=
-    Matrix.map_mul (f := Int.castRingHom ℝ)
-  simp only [intCongr, h, transpose_mul, Matrix.mul_assoc]
-
 def JacobiReduced {g : ℕ} (Y : Matrix (Fin g) (Fin g) ℝ) : Prop :=
   ∃ (N : Matrix (Fin g) (Fin g) ℝ) (d : Fin g → ℝ), (∀ i, N i i = 1) ∧ (∀ i j, j < i → N i j = 0) ∧
     (∀ i j, i < j → |N i j| ≤ 1 / 2) ∧ (∀ i, 0 < d i) ∧ (∀ i j : Fin g, (i : ℕ) + 1 = j → d i ≤ 2 * d j) ∧
@@ -253,11 +247,5 @@ theorem JacobiReduced.bounds_of_jacobiDenom {g : ℕ} {Y : Matrix (Fin g) (Fin g
   · apply key ((g : ℝ) * 2 ^ g) _ _ (by linarith [hdiag_lo i, hd i]) hTd
     calc |Y i j| ≤ g * 2 ^ g * d i := hoff i j
       _ ≤ g * 2 ^ g * Y i i := mul_le_mul_of_nonneg_left (hdiag_lo i) (by positivity)
-
-theorem JacobiReduced.exists_bounds (g : ℕ) : ∃ c : ℝ, 0 < c ∧ ∀ Y : Matrix (Fin g) (Fin g) ℝ, JacobiReduced Y →
-    (∀ x : Fin g → ℝ, c * ∑ j, Y j j * x j ^ 2 ≤ x ⬝ᵥ Y *ᵥ x) ∧ (∀ i j, i ≤ j → c * Y i i ≤ Y j j) ∧
-      ∀ i j, c * |Y i j| ≤ Y i i :=
-  ⟨1 / jacobiDenom g, one_div_pos.mpr (Nat.cast_pos.mpr (jacobiDenom_pos g)), fun _ hJ =>
-    hJ.bounds_of_jacobiDenom⟩
 
 end AbcNumberFields.Preliminaries₃

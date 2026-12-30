@@ -1,6 +1,7 @@
 module
 public import AbcConjecture.NumberFields.ThetaHeights.ThetaCone.Defs
-public import AbcConjecture.NumberFields.Preliminaries.Derivation.FractionRing
+public import Mathlib.Algebra.TrivSqZeroExt.Basic
+public import Mathlib.RingTheory.Localization.FractionRing
 
 @[expose] public section
 

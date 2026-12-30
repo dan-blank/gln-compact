@@ -27,28 +27,6 @@ def Eqn {p : ℕ} {S : Type} (n : ℕ) (a b : WittVector p S) : Prop := ∀ j < 
 def Rel {σ : Type} (κ m : ℕ) (J : ℝ) (t : σ → ℚ) : Prop :=
   ∃ H : MvPolynomial σ ℤ, H ≠ 0 ∧ Slow κ m J H ∧ aeval t H = 0
 
-def FormQ (p : ℕ) [Fact p.Prime] {σ ν ζ : Type} (n : ℕ) (D : MvPolynomial (σ ⊕ ν) ℤ) (b : ζ → MvPolynomial (σ ⊕ ν) ℤ) (i : ν)
-    (Q₀ : O (JetTheory.Kb p) fun _ : σ => n) (R : O (JetTheory.Kb p) fun _ : ζ => n) : Prop :=
-  ∀ (S : Type) [CommRing S] [Algebra (JetTheory.Kb p) S] (x : Pt p (σ ⊕ ν) S) (y : Pt p ζ S),
-    IsUnit ((aeval x D).coeff 0) → (∀ w, Eqn n (aeval x D * y w) (aeval x (b w))) →
-    ev (JetTheory.Kb p) _ (fun l => x (.inl l)) Q₀ = (x (.inr i)).coeff 0 ^ p ^ (n - 1) * ev (JetTheory.Kb p) _ y R
-def RatProductFormulaAt (σ ν ζ φ : Type) (n k κ m J₀ Q : ℕ) : Prop :=
-  ∀ (J : ℝ) (t : σ ⊕ ν → ℚ) (D : MvPolynomial (σ ⊕ ν) ℤ) (b : Option φ → ζ → MvPolynomial (σ ⊕ ν) ℤ) (bi : Option φ → ν)
-    (cls : Nat.Primes → φ) (M : ℤ), J₀ ≤ J → (∀ l, Height.logHeight₁ (t l) ≤ k * J) → Slow k Q J D → (∀ f w, Slow k Q J (b f w)) →
-    aeval t D ≠ 0 → (∀ f, t (.inr (bi f)) ≠ 0) →
-    (∀ (q : Nat.Primes) w, 0 ≤ padicValRat q (aeval t (b (some (cls q)) w) / aeval t D)) →
-    (∀ w, Q * Real.log (max 1 |((aeval t (b none w) / aeval t D : ℚ) : ℝ)|) ≤ J) →
-    J / k ≤ (∑ᶠ q : Nat.Primes, (padicValRat q (t (.inr (bi (some (cls q))))) : ℝ) * Real.log (q : ℕ)) -
-      Real.log |(t (.inr (bi none)) : ℝ)| →
-    M ≠ 0 → lp M ≤ k * J →
-    (∀ (p : ℕ) [Fact p.Prime], k < p → ¬ (p : ℤ) ∣ M →
-      ∃ (Q₀ : O (JetTheory.Kb p) fun _ : σ => n) (R : Option φ → O (JetTheory.Kb p) fun _ : ζ => n), Q₀ ≠ 0 ∧
-        Q₀ ∈ weightedDegreeLE p _ _ 1 k ∧ ∀ f, R f ∈ weightedDegreeLE p _ _ 1 k ∧ FormQ p n D (b f) (bi f) Q₀ (R f)) →
-    Rel κ m J fun l => t (.inl l)
-def JetProductFormulaOverRat : Prop :=
-  ∀ (σ ν ζ φ : Type) [Fintype σ] [Fintype ν] [Fintype ζ] [Fintype φ] (n k : ℕ), 0 < n → 0 < k →
-    ∃ κ, ∀ m, ∃ J₀ Q, RatProductFormulaAt σ ν ζ φ n k κ m J₀ Q
-
 structure Alg (γ ι η ζ φ : Type) where
   D : MvPolynomial (γ ⊕ ι) ℤ
   W : Polynomial (MvPolynomial (γ ⊕ ι) ℤ)
@@ -75,33 +53,10 @@ def Form (p : ℕ) [Fact p.Prime] (n : ℕ) (f : φ) (Q₀ : O (JetTheory.Kb p) 
       β ^ p ^ (n - 1) * ev (JetTheory.Kb p) _ (Sum.elim (fun i => WittVector.teichmuller p (Y i)) Z) R
 variable {L : Type} [Field L] [NumberField L] (t : σ ⊕ ν → ℚ) (ϑ : L)
 def pt (t : σ ⊕ ν → ℚ) (L : Type) [Field L] [NumberField L] : σ ⊕ ν → L := fun l => (t l : L)
-def yv (f : φ) (i : η) : L := evP c (pt t L) ϑ (𝒜.y f i) / evB c (pt t L) 𝒜.D
 def bv (f : φ) : L := evP c (pt t L) ϑ (𝒜.be f) / evB c (pt t L) 𝒜.D
 def xv (f : φ) (i : ζ) : L := evP c (pt t L) ϑ (𝒜.th f i)
 def zv (f : φ) (i : ζ) : L := evP c (pt t L) (𝒜.xv c t ϑ f i) (𝒜.zz f i) / evB c (pt t L) 𝒜.D
 end Alg
-def AlgebraProductFormula : Prop :=
-  ∀ (δ n : ℕ), 0 < n → ∃ C : ℕ, ∀ (γ σ ν η ζ φ : Type) [Fintype γ] [Fintype σ] [Fintype ν] [Fintype η] [Fintype ζ] [Fintype φ]
-    (𝒜 : Alg γ (σ ⊕ ν) η ζ φ) (κ₀ k : ℕ), 0 < k → 𝒜.W.natDegree ≤ δ → (∀ f i, (𝒜.mz f i).natDegree ≤ δ) →
-    ∃ κ, ∀ m, ∃ J₀ Q : ℕ, ∀ (J : ℝ) (c : γ → ℤ) (t : σ ⊕ ν → ℚ) (M : ℤ), J₀ ≤ J → (∀ g, Q * lp (c g) ≤ J) → 𝒜.Holds c →
-      (∀ l, Height.logHeight₁ (t l) ≤ k * J) → evB c t 𝒜.D ≠ 0 → (∀ f i, ((𝒜.mz f i).map (evB c t)).Separable) →
-      M ≠ 0 → lp M ≤ k * J →
-      ∀ (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] (ϑ : L) (Ps : Finset Nat.Primes) (cls : Nat.Primes → φ)
-        (w : Nat.Primes → FinitePrime₂ L) (τ : L →+* ℂ), Nat.card (L ≃ₐ[ℚ] L) ≤ δ → (𝒜.W.map (evB c (Alg.pt t L))).Splits →
-        (∀ f i, ((𝒜.mz f i).map (evB c (Alg.pt t L))).Splits) → evP c (Alg.pt t L) ϑ 𝒜.W = 0 → (∀ f, 𝒜.bv c t ϑ f ≠ 0) →
-        (∀ q ∉ Ps, ∀ l, 0 ≤ padicValRat (q : ℕ) (t (.inl l))) → ∑ q ∈ Ps, Real.log (q : ℕ) ≤ k * J →
-        (∀ q ∈ Ps, Over (w q) q ∧ (∀ i, (w q).valuation L (𝒜.yv c t ϑ (cls q) i) ≤ 1) ∧
-          (∀ i, (w q).valuation L (𝒜.zv c t ϑ (cls q) i) ≤ 1) ∧
-          (𝒜.isCoarse₂ (cls q) = false → δ < (q : ℕ) ∧ ∀ i, Unr (w q) (𝒜.xv c t ϑ (cls q) i))) →
-        (∀ i, Q * Real.log (max 1 ‖τ (𝒜.yv c t ϑ 𝒜.inf i)‖) ≤ J) → (∀ i, Q * Real.log (max 1 ‖τ (𝒜.zv c t ϑ 𝒜.inf i)‖) ≤ J) →
-        J / k ≤ (∑ q ∈ Ps, (normalisedOrderAt (w q) q (𝒜.bv c t ϑ (cls q)) - 1 - if 𝒜.isCoarse₂ (cls q) then (C * (κ₀ + 1) : ℝ) else 0) *
-          Real.log (q : ℕ)) - Real.log ‖τ (𝒜.bv c t ϑ 𝒜.inf)‖ →
-        (∀ (p : ℕ) [Fact p.Prime], k < p → ¬ (p : ℤ) ∣ M →
-          ∃ (Q₀ : O (JetTheory.Kb p) fun _ : σ => n) (R : φ → O (JetTheory.Kb p) fun _ : η ⊕ ζ => n), Q₀ ≠ 0 ∧
-            Q₀ ∈ weightedDegreeLE p _ _ 1 k ∧ ∀ f, R f ∈ weightedDegreeLE p _ _ 1 k ∧
-              R f ∈ weightedDegreeLE p _ _ (Sum.elim 0 1) κ₀ ∧ 𝒜.Form c p n f Q₀ (R f)) →
-        Rel κ m J fun l => t (.inl l)
-
 structure Model (γ : Type) (s : ℕ) (Φ B : Type) where
   dl : MvPolynomial (γ ⊕ Fin s) ℤ
   W : Polynomial (MvPolynomial (γ ⊕ Fin s) ℤ)

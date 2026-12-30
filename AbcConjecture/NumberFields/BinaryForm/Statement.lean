@@ -8,14 +8,6 @@ noncomputable section
 namespace AbcNumberFields.BinaryForm
 open AbcFoundations AbcFoundations.WittJets.WittPolynomials MvPolynomial NumberField AbcNumberFields.UniformInequality
 
-def AlgStage : Prop :=
-  ∀ q s l m κ d r k : ℕ, RootCertificate q s l m κ → 1 ≤ d → 3 ≤ q → 2 ≤ r → 5 * s + 2 ≤ l → sizeBound d q r s l m κ ≤ k →
-    ∀ (p : ℕ) [Fact p.Prime], k < p → ∀ L : LocalData p (JetTheory.Kb p) d q, ∀ τ : Letter r → ℝ, (∀ x, 0 ≤ τ x) →
-      ∃ e : Fin d → ℕ, bar p _ (JetTheory.Kb p) (∏ i, X (Letter.numer, i) ^ e i) ∈
-        stageSpace p (JetTheory.Kb p) d r m k (L.relations r (leadPow q m)) τ (stageSize d q r s l m κ τ)
-          (stageExp d q s l m κ) (d + 1)
-
-
 def affinePart {R : Type} [CommRing R] (G : MvPolynomial (Fin 2) R) : Polynomial R := aeval ![1, Polynomial.X] G
 
 def RootsAt : Prop :=
@@ -48,14 +40,5 @@ structure FormData (d q r K' : ℕ) (G : MvPolynomial (Fin 2) (𝓞 F)) (s₀ n�
   all : ∀ x, lh (z x) ≤ (2 * K' + 9 * d * q) * h
 
 end Field
-
-def FieldStage (cF : ℕ → ℕ → ℕ → ℕ) : Prop :=
-  ∀ (F : Type) [Field F] [NumberField F] (d q r K' : ℕ), Module.finrank ℚ F = d → 3 ≤ q → 2 ≤ r →
-    ∀ G : MvPolynomial (Fin 2) (𝓞 F), G.IsHomogeneous q → Squarefree (map (algebraMap (𝓞 F) F) G) →
-    ∀ B : ℝ, 0 ≤ B → (∀ i, lh (G.coeff i) ≤ B) → ∀ a b : 𝓞 F, b ≠ 0 → formEval G a b ≠ 0 →
-      cF d q r * (lD F + B) ≤ AbcVojtaHyperbolicity.ht ((a : F) / b) →
-      ∃ (h : ℝ) (G' : MvPolynomial (Fin 2) (𝓞 F)) (s₀ n₀ M : ℤ) (Δ : 𝓞 F) (A : ℝ) (z : Letter r → 𝓞 F),
-        AbcVojtaHyperbolicity.ht ((a : F) / b) ≤ h ∧
-        FormData d q r K' G' s₀ n₀ M Δ h (cF d q r * (lD F + B)) A (truncatedRadical q G a b) z
 
 end AbcNumberFields.BinaryForm

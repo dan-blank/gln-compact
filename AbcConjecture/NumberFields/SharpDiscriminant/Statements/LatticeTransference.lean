@@ -28,6 +28,4 @@ def ShortMultiples : Prop :=
       ∀ b i, |w b i| ≤ |y i| + (Fintype.card ι + 1) ^ 2
 
 def IndependentOfDense : Prop := DenseOfNoShortDual → IndependentOfNoShortDual
-def ShortMultiplesOfIndependent : Prop := IndependentOfNoShortDual → ShortMultiples
-
 end AbcNumberFields.SharpDiscriminant.Core

@@ -8,15 +8,6 @@ def PairHeight : Prop := ∀ (F : Type) [Field F] [NumberField F] (x y : 𝓞 F)
   (finrank ℚ F : ℝ) * AbcVojtaHyperbolicity.ht ((x : F) / y) + Real.log (Ideal.absNorm (Ideal.span {x, y}) : ℝ) =
     ∑ w : InfinitePlace F, (w.mult : ℝ) * Real.log (max (w (x : F)) (w (y : F)))
 
-def PointRepresentative : Prop := ∀ (F : Type) [Field F] [NumberField F] (a b : 𝓞 F), b ≠ 0 →
-  ∃ a₁ μ : 𝓞 F, μ ≠ 0 ∧ a₁ * b = μ * a ∧
-    (∀ w : InfinitePlace F, Real.log (max (w (a₁ : F)) (w (μ : F))) ≤ AbcVojtaHyperbolicity.ht ((a : F) / b) + lD F) ∧
-    Real.log (Ideal.absNorm (Ideal.span {a₁, μ}) : ℝ) ≤ finrank ℚ F * lD F
-
-def PlaceLower : Prop := ∀ (F : Type) [Field F] [NumberField F] (x y : 𝓞 F), y ≠ 0 →
-  (∀ w : InfinitePlace F, Real.log (max (w (x : F)) (w (y : F))) ≤ AbcVojtaHyperbolicity.ht ((x : F) / y) + lD F) →
-  ∀ w : InfinitePlace F, AbcVojtaHyperbolicity.ht ((x : F) / y) - finrank ℚ F * lD F ≤ Real.log (max (w (x : F)) (w (y : F)))
-
 def ShearChoice : Prop := ∀ (F : Type) [Field F] [NumberField F] (q : ℕ) (G : MvPolynomial (Fin 2) (𝓞 F)),
   G ≠ 0 → G.IsHomogeneous q → ∀ (x y : 𝓞 F) (H : ℝ), (∀ w : InfinitePlace F, H ≤ Real.log (max (w (x : F)) (w (y : F)))) →
     ∃ j : ℕ, j ≤ finrank ℚ F + q ∧ formEval G (-(j : 𝓞 F)) 1 ≠ 0 ∧
@@ -50,11 +41,6 @@ def ResultantData : Prop := ∀ (F : Type) [Field F] [NumberField F] (q : ℕ) (
     ∃ (Δ₀ : 𝓞 F) (u w : Polynomial (𝓞 F)), Δ₀ ≠ 0 ∧ u * f + w * Polynomial.derivative f = Polynomial.C Δ₀ ∧
       lh Δ₀ ≤ 8 * q ^ 2 * (B' + 1)
 
-def NearUnitSharp : Prop := ∀ (F : Type) [Field F] [NumberField F] (r : ℕ), 1 ≤ r → ∀ y : 𝓞 F, y ≠ 0 →
-  ∃ (ζ α : 𝓞 F) (s : ℤ), s ≠ 0 ∧ ζ * α = s ∧ Real.log |(s : ℝ)| ≤ finrank ℚ F * lD F ∧
-    lh (y * ζ ^ r) ≤ logNorm y / finrank ℚ F + r * lD F ∧
-    lh α ≤ (lh y - logNorm y / finrank ℚ F) / r + finrank ℚ F * lD F
-
 def RadicalTruncated : Prop := ∀ (F : Type) [Field F] [NumberField F] (q : ℕ) (G : MvPolynomial (Fin 2) (𝓞 F))
   (x y : 𝓞 F), y ≠ 0 → formEval G x y ≠ 0 →
     logRad (Ideal.span {formEval G x y}) ≤
@@ -72,10 +58,7 @@ def FormValueSize : Prop := ∀ (F : Type) [Field F] [NumberField F] (q : ℕ) (
     lh (formEval G x y) ≤ B + Real.log (q + 1) + q * max (lh x) (lh y)
 
 def PairHeightOf : Prop := HeightFraction → PairHeight
-def PointRepresentativeOf : Prop := MinkowskiUpper → PairHeight → PointRepresentative
-def PlaceLowerOf : Prop := PairHeight → PlaceLower
 def ShearSquarefreeOf : Prop := ShearAlgebra → ShearSquarefree
-def NearUnitSharpOf : Prop := MinkowskiUpper → HouseCalculus → NearUnitSharp
 def TruncatedShearOf : Prop := ShearAlgebra → TruncatedShear
 
 end AbcNumberFields.BinaryForm

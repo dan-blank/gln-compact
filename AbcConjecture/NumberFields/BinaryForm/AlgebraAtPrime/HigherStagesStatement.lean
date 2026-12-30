@@ -29,8 +29,4 @@ def LevelZeroForms : Prop :=
       C c ^ G * X (Letter.numer, i) ^ δ i =
         binFormAt K d r h i * Q₁ + X (Letter.numer, i) ^ G * Q₂ + bezoutAt K d r c i * Q₃
 
-def StageFormLast : Prop :=
-  ∀ (K : Type) [Field K] (d r aPow : ℕ) (E : ℕ → ℕ) (h : Fin d → MvPolynomial (Fin 2) K) (δ : Fin d → ℕ),
-    stageForm K d r aPow E h δ d = ∏ i, X (Letter.numer, i) ^ monoExp d aPow E δ i
-
 end AbcNumberFields.BinaryForm.AlgebraAtPrime

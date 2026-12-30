@@ -24,16 +24,6 @@ variable (B) in
 def IsGradedFamily (y : ι → K) : Prop :=
   ∀ G : MvPolynomial ι B, aeval y G = 0 → ∀ m, aeval y (homogeneousComponent m G) = 0
 
-variable (B) in
-def ChartInjective (y : ι → K) (I : Ideal B) (m : ℕ) : Prop :=
-  ∀ b ∈ piece B y m, (∀ c, b / y c ^ m ∈ I • (chart B y c).toSubmodule) → b ∈ I • piece B y m
-
-variable (B) in
-def ChartSurjective (y : ι → K) (I : Ideal B) (m : ℕ) : Prop :=
-  ∀ t : ι → K, (∀ c, t c ∈ chart B y c) →
-    (∀ c c', t c - (y c' / y c) ^ m * t c' ∈ I • (chart B y c ⊔ chart B y c').toSubmodule) →
-      ∃ b ∈ piece B y m, ∀ c, b / y c ^ m - t c ∈ I • (chart B y c).toSubmodule
-
 variable (B ν g) in
 structure Parallelism (y : ι → K) where
   deriv : Fin g → Derivation B K K

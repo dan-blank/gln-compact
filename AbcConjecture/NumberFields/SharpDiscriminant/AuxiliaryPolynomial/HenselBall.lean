@@ -29,28 +29,6 @@ section Degree
 
 variable {K : Type} [Field K] {R : Type} [CommRing R] [Algebra K R] {s H : ℕ}
 
-theorem deg_pow_mem (Φ : Deg K R s H) {x : R} {a : ℕ} (hx : x ∈ Φ.F a) (n : ℕ) :
-    x ^ n ∈ Φ.F (n * a) := by
-  induction n with
-  | zero => simpa using Φ.one
-  | succ n ih => rw [pow_succ, add_mul, one_mul]; exact Φ.mul ih hx
-
-theorem deg_eval₂_mem (Φ : Deg K R s H) {Λ σ : Type} [CommRing Λ] (c : Λ →+* R)
-    (hc : ∀ r, c r ∈ Φ.F 0) (x : σ → R) (hx : ∀ v, x v ∈ Φ.F 1) {Q : MvPolynomial σ Λ} {d : ℕ}
-    (hQ : Q.totalDegree ≤ d) : eval₂ c x Q ∈ Φ.F d := by
-  classical
-  rw [eval₂_eq]
-  refine Submodule.sum_mem _ fun b hb => ?_
-  have hprod : ∀ t : Finset σ, ∏ v ∈ t, x v ^ b v ∈ Φ.F (∑ v ∈ t, b v) := by
-    intro t
-    induction t using Finset.induction_on with
-    | empty => simpa using Φ.one
-    | insert v t hv ih =>
-      rw [Finset.prod_insert hv, Finset.sum_insert hv]
-      simpa using Φ.mul (deg_pow_mem Φ (hx v) (b v)) ih
-  have hle : ∑ v ∈ b.support, b v ≤ d := (le_totalDegree hb).trans hQ
-  exact Φ.mono hle (by simpa using Φ.mul (hc (Q.coeff b)) (hprod b.support))
-
 theorem totalDegree_pderiv_le {σ Λ : Type} [CommRing Λ] (i : σ) (Q : MvPolynomial σ Λ) :
     (pderiv i Q).totalDegree ≤ Q.totalDegree := by
   classical
@@ -110,45 +88,7 @@ theorem jetPoint_some_coeff_succ (y : R) (ξ : Fin s → R) {m : ℕ} (e : ℕ �
   show (if h : n < m then (X (i, ⟨n, h⟩) : JetPolynomial₂ R s m) else 0) = _
   simp [hn]
 
-theorem tr_jetPoint_congr (y : R) (ξ : Fin s → R) {m : ℕ} {e e' : ℕ → JetPolynomial₂ R s m} {j : ℕ}
-    (h : ∀ k < j, e k = e' k) (o : Option (Fin s)) :
-    Iso.tr j (jetPoint p y ξ m e o) = Iso.tr j (jetPoint p y ξ m e' o) := by
-  rcases o with _ | i
-  · refine WittVector.ext fun n => ?_
-    rw [tr_coeff_eq, tr_coeff_eq]
-    split_ifs with hn
-    · rcases n with _ | n
-      · rfl
-      · show (if h : n < m then e (⟨n, h⟩ : Fin m) else 0) =
-          (if h : n < m then e' (⟨n, h⟩ : Fin m) else 0)
-        split_ifs with hm
-        · exact h n (by omega)
-        · rfl
-    · rfl
-  · rfl
-
 variable [Fact p.Prime] {H g : ℕ} {Φ : Deg K R s H} {y : R} {ξ : Fin s → R}
-
-def henselStep (E : Edge p K Φ g y ξ) (m : ℕ) (e : ℕ → JetPolynomial₂ R s m) (j : ℕ) : JetPolynomial₂ R s m :=
-  -C (E.u ^ p ^ (j + 1)) *
-    (∑ i, C (ev0 p K (fun o : Option (Fin s) => o.elim y ξ) (pderiv (some i) E.P) ^ p ^ (j + 1)) *
-        (jetPoint p y ξ m e (some i)).coeff (j + 1) +
-      (evW p K (fun o => Iso.tr j (jetPoint p y ξ m e o)) E.P).coeff (j + 1))
-
-def henselJet (E : Edge p K Φ g y ξ) (m : ℕ) : ℕ → JetPolynomial₂ R s m :=
-  seqRec (henselStep p E m)
-
-theorem henselStep_congr (E : Edge p K Φ g y ξ) (m : ℕ) (e e' : ℕ → JetPolynomial₂ R s m) (j : ℕ)
-    (h : ∀ k < j, e k = e' k) : henselStep p E m e j = henselStep p E m e' j := by
-  unfold henselStep
-  have ht : (fun o => Iso.tr j (jetPoint p y ξ m e o)) = fun o => Iso.tr j (jetPoint p y ξ m e' o) :=
-    funext (tr_jetPoint_congr p y ξ h)
-  rw [ht]
-  rfl
-
-theorem henselJet_eq (E : Edge p K Φ g y ξ) (m j : ℕ) :
-    henselJet p E m j = henselStep p E m (henselJet p E m) j :=
-  seqRec_eq _ (henselStep_congr p E m) j
 
 theorem rest_mem (hW : WittBall p) (hT : TaylorBound) [CharP R p] (E : Edge p K Φ g y ξ)
     {α : ℕ} (hα : 8 * g ≤ α) (hg : 0 < g) {m : ℕ} (Ψ : Fil (JetPolynomial₂ R s m)) (hΨm : Monotone Ψ.F)
@@ -320,152 +260,8 @@ theorem rest_mem (hW : WittBall p) (hT : TaylorBound) [CharP R p] (E : Edge p K 
   rw [show (fun o => Iso.tr j (jetPoint p y ξ m e o)) = a + h from funext hTah, hsum]
   exact hsumc
 
-theorem cost_henselJet_mem_filtration (hW : WittBall p) (hT : TaylorBound) [CharP R p] (E : Edge p K Φ g y ξ)
-    (hg : 0 < g) {α : ℕ} (hα : 8 * g ≤ α) {m : ℕ} (Ψ : Fil (JetPolynomial₂ R s m)) (hΨm : Monotone Ψ.F)
-    (hC : ∀ (D : ℕ) r, r ∈ Φ.F D → C r ∈ Ψ.F D)
-    (hX : ∀ v : Fin s × Fin m, X v ∈
-      Ψ.F ((α * ((v.2 : ℕ) + 1) - exchangeRadius g E.i₀ v.1 : ℤ) * (p : ℤ) ^ ((v.2 : ℕ) + 1)))
-    (j : ℕ) (hj : j < m) :
-    C (E.M' ^ p ^ (j + 1)) * henselJet p E m j ∈
-      Ψ.F ((α * (j + 1) - 4 * g : ℤ) * (p : ℤ) ^ (j + 1)) := by
-  induction j using Nat.strong_induction_on with
-  | _ j ih =>
-  have hp : (0 : ℤ) ≤ (p : ℤ) := Int.natCast_nonneg p
-  have hc0 : ∀ r, ((algebraMap K R).comp (WittVector.constantCoeff (p := p) (R := K))) r ∈ Φ.F 0 := by
-    intro r
-    rw [RingHom.comp_apply, Algebra.algebraMap_eq_smul_one]
-    exact Submodule.smul_mem _ _ Φ.one
-  have hpt : ∀ o : Option (Fin s), o.elim y ξ ∈ Φ.F 1 := by
-    rintro (_ | i)
-    exacts [E.mem.1, E.mem.2.1 i]
-  have hdeg : E.P.totalDegree ≤ g - 1 := by have := E.deg; omega
-  have hPd : ∀ o, ev0 p K (fun o : Option (Fin s) => o.elim y ξ) (pderiv o E.P) ∈ Φ.F (g - 1) :=
-    fun o => deg_eval₂_mem Φ _ hc0 _ hpt ((totalDegree_pderiv_le o E.P).trans hdeg)
-  have hg' : 1 + (g - 1) = g := by omega
-  have hM : E.M ∈ Φ.F g := by
-    have := Φ.mul E.mem.2.2.1 (hPd (some E.i₀))
-    rw [hg'] at this
-    exact neg_mem this
-  have hMM : E.M * E.M' = 1 := by
-    simp only [Edge.M, Edge.M']
-    linear_combination
-      (E.u' * ev0 p K (fun o : Option (Fin s) => o.elim y ξ) (pderiv (some E.i₀) E.P)) * E.hu + E.hu'
-  have he : ∀ k < j, henselJet p E m k ∈ Ψ.F ((α * (k + 1) - 3 * g : ℤ) * (p : ℤ) ^ (k + 1)) := by
-    intro k hk
-    have h3 := Ψ.mul (hC _ _ (deg_pow_mem Φ hM (p ^ (k + 1)))) (ih k hk (by omega))
-    rw [← mul_assoc, ← map_mul, ← mul_pow, hMM, one_pow, map_one, one_mul] at h3
-    refine hΨm (le_of_eq ?_) h3
-    push_cast; ring
-  have hr := rest_mem p hW hT E hα hg Ψ hΨm hC hX (henselJet p E m) hj he
-  have hkey : E.M' ^ p ^ (j + 1) * E.u ^ p ^ (j + 1) = (-E.u') ^ p ^ (j + 1) := by
-    rw [← mul_pow]
-    congr 1
-    simp only [Edge.M']
-    linear_combination (-E.u') * E.hu
-  rw [henselJet_eq, henselStep, ← mul_assoc, mul_neg, ← map_mul, hkey,
-    mul_add (-C ((-E.u') ^ p ^ (j + 1))), Finset.mul_sum]
-  refine add_mem (sum_mem fun i _ => ?_) ?_
-  · rw [jetPoint_some_coeff_succ p y ξ _ i hj, neg_mul, ← mul_assoc, ← map_mul, ← mul_pow]
-    refine neg_mem ?_
-    have hx := hX (i, ⟨j, hj⟩)
-    dsimp only at hx
-    by_cases hi : i = E.i₀
-    · have h1 : -E.u' * ev0 p K (fun o : Option (Fin s) => o.elim y ξ) (pderiv (some i) E.P) = -1 := by
-        rw [hi, neg_mul, E.hu']
-      rw [h1]
-      have hr4 : exchangeRadius g E.i₀ i = 4 * g := by simp [exchangeRadius, hi]
-      rw [hr4] at hx
-      refine hΨm (le_of_eq ?_) (Ψ.mul (hC _ _ (deg_pow_mem Φ (neg_mem Φ.one) (p ^ (j + 1)))) hx)
-      push_cast; ring
-    · have h1 : -E.u' * ev0 p K (fun o : Option (Fin s) => o.elim y ξ) (pderiv (some i) E.P) ∈ Φ.F g := by
-        have := Φ.mul (neg_mem E.mem.2.2.2) (hPd (some i))
-        rwa [hg'] at this
-      have hr8 : exchangeRadius g E.i₀ i = 8 * g := by simp [exchangeRadius, hi]
-      rw [hr8] at hx
-      refine hΨm ?_ (Ψ.mul (hC _ _ (deg_pow_mem Φ h1 (p ^ (j + 1)))) hx)
-      push_cast
-      nlinarith [mul_nonneg (show (0 : ℤ) ≤ g by positivity) (pow_nonneg hp (j + 1))]
-  · rw [neg_mul]
-    refine neg_mem (hΨm (le_of_eq ?_)
-      (Ψ.mul (hC _ _ (deg_pow_mem Φ (neg_mem E.mem.2.2.2) (p ^ (j + 1)))) hr))
-    push_cast; ring
-
-theorem henselJet_universal [CharP K p] (hL : TopCoeffLinear p) (E : Edge p K Φ g y ξ) {m : ℕ} {A : Type}
-    [CommRing A] [Algebra K A] (f : R →ₐ[K] A) (Y : WittVector p A) (x : Fin s → WittVector p A)
-    (hY : Y.coeff 0 = f y) (hx : ∀ i, (x i).coeff 0 = f (ξ i))
-    (hrel : ∀ j ≤ m, (evW p K (fun o : Option (Fin s) => o.elim Y x) E.P).coeff j = 0)
-    (j : ℕ) (hj : j < m) :
-    Y.coeff (j + 1) = eval₂ f.toRingHom (fun v => (x v.1).coeff ((v.2 : ℕ) + 1)) (henselJet p E m j) := by
-  rcases subsingleton_or_nontrivial A with hA | hA
-  · exact Subsingleton.elim _ _
-  have : CharP A p := charP_of_injective_algebraMap (algebraMap K A).injective p
-  obtain ⟨φ, hφ⟩ : ∃ φ : JetPolynomial₂ R s m →+* A,
-      φ = eval₂Hom f.toRingHom (fun v => (x v.1).coeff ((v.2 : ℕ) + 1)) := ⟨_, rfl⟩
-  have hφe : ∀ Q, eval₂ f.toRingHom (fun v => (x v.1).coeff ((v.2 : ℕ) + 1)) Q = φ Q := by
-    intro Q; rw [hφ, coe_eval₂Hom]
-  have hφC : ∀ r, φ (C r) = f r := fun r => by rw [← hφe, eval₂_C]; rfl
-  have hφX : ∀ v, φ (X v) = (x v.1).coeff ((v.2 : ℕ) + 1) := fun v => by rw [← hφe, eval₂_X]
-  have hmap : ∀ w : WittVector p K, WittVector.map φ (cst p K (JetPolynomial₂ R s m) w) = cst p K A w := by
-    intro w; refine WittVector.ext fun n => ?_
-    rw [cst, cst, WittVector.map_coeff, WittVector.map_coeff, WittVector.map_coeff,
-      MvPolynomial.algebraMap_apply, hφC, AlgHom.commutes]
-  have hb0 : ∀ o : Option (Fin s), (o.elim Y x).coeff 0 = f (o.elim y ξ) := by
-    rintro (_ | i)
-    exacts [hY, hx i]
-  induction j using Nat.strong_induction_on with
-  | _ j ih =>
-  have hagree : ∀ o, Iso.tr j (o.elim Y x) =
-      WittVector.map φ (Iso.tr j (jetPoint p y ξ m (henselJet p E m) o)) := by
-    intro o; refine WittVector.ext fun n => ?_
-    rw [WittVector.map_coeff, tr_coeff_eq, tr_coeff_eq]
-    split_ifs with hn
-    · rcases n with _ | n
-      · rw [jetPoint_coeff_zero, hφC, hb0]
-      · have hnm : n < m := by omega
-        rcases o with _ | i
-        · rw [jetPoint_none_coeff_succ p y ξ _ hnm, ← hφe]
-          exact ih n (by omega) hnm
-        · rw [jetPoint_some_coeff_succ p y ξ _ i hnm, hφX]
-          rfl
-    · rw [map_zero]
-  have hlin := hL (WittVector p K) A (Option (Fin s)) (cst p K A) (fun o => o.elim Y x) E.P j
-  beta_reduce at hlin
-  rw [show (eval₂ (cst p K A) (fun o => o.elim Y x) E.P).coeff (j + 1) = 0 from hrel (j + 1) hj] at hlin
-  have htr : eval₂ (cst p K A) (fun o => Iso.tr j (o.elim Y x)) E.P = WittVector.map φ
-      (eval₂ (cst p K (JetPolynomial₂ R s m)) (fun o => Iso.tr j (jetPoint p y ξ m (henselJet p E m) o)) E.P) := by
-    rw [eval₂_comp_left]
-    congr 1
-    · exact (RingHom.ext hmap).symm
-    · funext o; exact hagree o
-  have hlev : ∀ o, (eval₂ (cst p K A) (fun o => o.elim Y x) (pderiv o E.P)).coeff 0 =
-      f (ev0 p K (fun o : Option (Fin s) => o.elim y ξ) (pderiv o E.P)) := fun o =>
-    coeff_zero_evalWitt_eq_evalLevelZero p f _ _ hb0 _
-  rw [htr, WittVector.map_coeff, Fintype.sum_option] at hlin
-  simp only [hlev, Option.elim_none, Option.elim_some] at hlin
-  have hq : (f E.u * f (ev0 p K (fun o : Option (Fin s) => o.elim y ξ) (pderiv none E.P))) ^
-      p ^ (j + 1) = 1 := by
-    rw [← map_mul, E.hu, map_one, one_pow]
-  rw [henselJet_eq, henselStep, hφe]
-  unfold evW
-  simp only [map_mul, map_neg, map_add, map_sum, map_pow, hφC]
-  simp only [jetPoint_some_coeff_succ p y ξ _ _ hj, hφX]
-  linear_combination (-(f E.u) ^ p ^ (j + 1)) * hlin + (-Y.coeff (j + 1)) * hq
-
 end Witt
 
 end HenselBall
-
-open MvPolynomial HenselBall in
-theorem henselBallOf : ∀ (p : ℕ) [Fact p.Prime] (K : Type) [Field K] [CharP K p], HenselBallOf p K := by
-  intro p _ K _ _ hW hT hL hC s g H m R _ _ Φ y ξ E hg
-  refine ⟨fun j => henselJet p E m j, fun α hα j => ?_, fun A _ _ f Y x hY hx hrel j =>
-    henselJet_universal p hL E f Y x hY hx hrel j j.2⟩
-  rcases subsingleton_or_nontrivial R with hR | hR
-  · intro b
-    refine ⟨fun _ => Subsingleton.elim _ _, ?_⟩
-    convert zero_mem (Φ.F _) using 2
-  have : CharP R p := charP_of_injective_algebraMap (algebraMap K R).injective p
-  obtain ⟨Ψ, hΨm, hΨ, hΨC, hΨX⟩ := hC s H m g α R Φ E.i₀
-  exact (hΨ _ _).1 (cost_henselJet_mem_filtration p hW hT E hg hα Ψ hΨm hΨC hΨX j j.2)
 
 end AbcNumberFields.SharpDiscriminant.Aux

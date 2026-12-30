@@ -72,10 +72,6 @@ structure Good (R : ShearedPointData F r) (q : ℕ) (G : MvPolynomial (Fin 2) (�
     Real.log (Ideal.absNorm (Ideal.span {R.num, R.den}) : ℝ) + bezoutConst (Module.finrank ℚ F) * lD F
   bezout_size : lh R.bezoutA ≤ Module.finrank ℚ F * lh R.den + bezoutConst (Module.finrank ℚ F) * lD F
 
-def letters (R : ShearedPointData F r) (G : MvPolynomial (Fin 2) (𝓞 F)) (K' : ℕ) : Letter r → 𝓞 F :=
-  Sum.elim ![R.num, R.den, R.beta, R.value G * R.zeta ^ r, R.zeta, R.rest, R.num ^ K' * R.gain, R.bezoutA,
-    R.bezoutB] R.part
-
 def discriminant (R : ShearedPointData F r) (G : MvPolynomial (Fin 2) (𝓞 F)) : 𝓞 F := formEval (R.form G) 0 1 * R.discConst
 
 end ShearedPointData

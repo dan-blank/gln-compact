@@ -1,5 +1,5 @@
 module
-public import AbcConjecture.NumberFields.BinaryForm.AlgebraAtPrime.FirstStageHypotheses
+public import AbcConjecture.NumberFields.BinaryForm.AlgebraAtPrime.FirstStageStatement
 import AbcConjecture.NumberFields.BinaryForm.AlgebraAtPrime.EvaluationDegree
 import AbcConjecture.NumberFields.BinaryForm.AlgebraAtPrime.InductionStep
 
@@ -231,93 +231,5 @@ theorem cofactor_le_oneCap {q s l m κ r : ℕ} (hq : 1 ≤ q) (hr : 2 ≤ r) :
   omega
 
 end OneCopyFirstOf
-
-open OneCopyFirstOf in
-theorem oneCopyFirstOf : OneCopyFirstOf := by
-  intro hApproximatingTowers hWitt hRoot hLowDiv hLowSum hBarDiv hPartsDef24 hPF hIso hBeta hPsi hRel q s l m κ r k hq hr hl hk
-    p _ K _ _ g₀ θ s₀ n₀ M hg₀ hθ hs₀ hn₀ hM h δ _ hδ hO
-  classical
-  set I := relIdealOne p K r m k (oneRelations p K r (leadPow q m) g₀ θ s₀ n₀ M)
-  set cap := oneCap q r s l m κ
-  set w := levelWeight p (constDepth 2 (m + 1))
-  have hcap := cofactor_le_oneCap (s := s) (l := l) (m := m) (κ := κ) hq hr
-  have hcapR : (cap : ℝ) + 2 * (betaExp r s l m : ℕ) + (leadPow q m : ℕ) * (leadExp s l m : ℕ) +
-      (leadExp s l m : ℕ) * ((leadPow q m : ℕ) + (((r ^ 2 + 1) * r ^ 2 : ℕ) : ℝ) + 1) + κ ≤ 2 * cap := by
-    have h := (Nat.cast_le (α := ℝ)).2 hcap
-    push_cast at h ⊢
-    linarith
-  have hk1 : 1 ≤ k := by
-    refine le_trans ?_ hk
-    unfold sizeBound leadPow
-    exact Nat.one_le_iff_ne_zero.2 (by simp; omega)
-  have hzb : barVar p K r m Letter.zeta * barVar p K r m Letter.beta - algebraMap K _ (twist p K m s₀) ∈ I := by
-    rw [← bar_relation_zeta (leadPow q m) g₀ θ s₀ n₀ M]
-    exact hRel p K r m k _ 2 hk1
-  have hφψ : barVar p K r m Letter.lead -
-      barVar p K r m Letter.numer ^ leadPow q m * bar p (depOne r m) K (partGain K r) ∈ I := by
-    rw [← bar_relation_lead (leadPow q m) g₀ θ s₀ n₀ M]
-    exact hRel p K r m k _ 3 hk1
-  have hs : twist p K m s₀ ≠ 0 := (hs₀.map (twist p K m)).ne_zero
-  have hpart : ∀ P' : O K (constDepth 2 (m + 1)), P' ∈ formClass p K m θ (r ^ 2) l (8 * (m + 1) ^ 2 : ℕ) s →
-      ∀ N₀, P'.IsWeightedHomogeneous w N₀ → ∃ Pt : O K (depOne r m),
-        barVar p K r m Letter.numer ^ aExp q s l m * ev K _ (pointAB p K r m) P' -
-            barVar p K r m Letter.beta ^ betaExp r s l m * Pt ∈ I * weightedDegreeLE p (depOne r m) K 1 (cap : ℝ) ∧
-          Pt ∈ weightedDegreeLE p (depOne r m) K 1 (2 * cap : ℝ) ∧
-          (∀ τ : Letter r → ℝ, (∀ x, 0 ≤ τ x) →
-            Pt ∈ weightedDegreeLE p (depOne r m) K τ
-              ((aExp q s l m + degBound s l m) * pointWeight q r τ - betaExp r s l m * τ Letter.beta)) ∧
-          Pt ∈ (Submodule.span K {barVar p K r m Letter.lead ^ leadExp s l m} ⊔ I) *
-            weightedDegreeLE p (depOne r m) K 1 (2 * cap : ℝ) := by
-    intro P' hP' N₀ hN₀
-    obtain ⟨Pt, hx, hPt, hτ⟩ := hBeta hApproximatingTowers hWitt hRoot hLowDiv hLowSum hBarDiv hPF q s l m κ r k hq hr hl hk p K
-      g₀ θ s₀ n₀ M hg₀ hθ hs₀ hn₀ hM P' N₀ hP' hN₀
-    have hE := hPsi hApproximatingTowers hWitt hRoot hLowDiv hPartsDef24 hPF q s l m κ r k hq hr hl hk p K g₀ θ s₀ n₀ M hg₀ hθ hs₀ hn₀
-      hM P' N₀ hP' hN₀
-    have hc0 : (0 : ℝ) ≤ cap := Nat.cast_nonneg _
-    refine ⟨Pt, hx, dLe_of_le (by linarith) hPt, hτ, ?_⟩
-    exact mul_dLe_mono _ (by linarith) (mem_lead_of_exchange (K' := leadPow q m) (G := leadExp s l m)
-      (g := betaExp r s l m) hs (Nat.cast_nonneg _) (barVar_mem _) (barVar_mem _) (barVar_mem _) (barVar_mem _)
-      bar_partGain_mem hPt hzb hφψ hx hE)
-  obtain ⟨n, f, gS, hsum⟩ := Submodule.mem_span_set'.1 hO
-  choose P hP A hA hPA using fun i => (gS i).2
-  set S : Finset ℕ := Finset.univ.biUnion fun i => (P i).support.image (Finsupp.weight w)
-  have hPS : ∀ i, ∑ N ∈ S, weightedHomogeneousComponent w N (P i) = P i := by
-    intro i
-    conv_rhs => rw [← finsum_weightedHomogeneousComponent w (P i)]
-    refine (finsum_eq_sum_of_support_subset _ fun N hN => ?_).symm
-    by_contra hNS
-    refine hN (weightedHomogeneousComponent_eq_zero_of_notMem w (P i) N fun h' => hNS ?_)
-    exact Finset.mem_biUnion.2 ⟨i, Finset.mem_univ _, h'⟩
-  choose Pt hPt using fun x : Fin n × S => hpart _ (hIso _ _ _ _ _ _ _ _ _ _ (x.2 : ℕ) (hP x.1)) _
-    (weightedHomogeneousComponent_isWeightedHomogeneous (x.2 : ℕ) (P x.1))
-  set A' : Fin n × S → O K (depOne r m) := fun x => f x.1 • ev K _ (pointAB p K r m) (A x.1) with hA'def
-  have hA' : ∀ x, A' x ∈ weightedDegreeLE p (depOne r m) K 1 κ := fun x =>
-    Submodule.smul_mem _ _ (ev_pointAB_mem (dLe_of_le (Nat.cast_le.2 hδ) (hA x.1)))
-  have hbar : barVar p K r m Letter.numer ^ aExp q s l m *
-      bar p (depOne r m) K (aeval ![X Letter.numer, X Letter.denom] h) =
-      ∑ x : Fin n × S, barVar p K r m Letter.numer ^ aExp q s l m *
-        ev K _ (pointAB p K r m) (weightedHomogeneousComponent w (x.2 : ℕ) (P x.1)) * A' x := by
-    rw [← ev_pointAB_bar, ← hsum, map_sum, Finset.mul_sum, Fintype.sum_prod_type]
-    refine Finset.sum_congr rfl fun i _ => ?_
-    rw [map_smul, hPA i, map_mul]
-    conv_lhs => rw [← hPS i]
-    rw [map_sum, Finset.sum_mul, Finset.smul_sum, Finset.mul_sum, ← Finset.sum_coe_sort S]
-    refine Finset.sum_congr rfl fun N _ => ?_
-    simp only [hA'def, Algebra.smul_def]
-    ring
-  have hdiff : barVar p K r m Letter.numer ^ aExp q s l m *
-      bar p (depOne r m) K (aeval ![X Letter.numer, X Letter.denom] h) -
-      ∑ x : Fin n × S, barVar p K r m Letter.beta ^ betaExp r s l m * Pt x * A' x ∈
-        I * weightedDegreeLE p (depOne r m) K 1 (2 * cap : ℝ) := by
-    rw [hbar, ← Finset.sum_sub_distrib]
-    refine Submodule.sum_mem _ fun x _ => ?_
-    rw [← sub_mul]
-    have hκ := (Nat.cast_le (α := ℝ)).2 (le_trans (Nat.le_add_left κ _) hcap)
-    exact mul_dLe_mono _ (by linarith) (mul_mem_mul_dLe _ (hPt x).1 (hA' x))
-  set e := (Fintype.equivFin (Fin n × S)).symm
-  refine ⟨Fintype.card (Fin n × S), fun j => Pt (e j), fun j => A' (e j), ?_, fun j =>
-    ⟨hA' (e j), (hPt (e j)).2.1, (hPt (e j)).2.2.1, (hPt (e j)).2.2.2⟩⟩
-  convert hdiff using 2
-  exact Equiv.sum_comp e (fun x => barVar p K r m Letter.beta ^ betaExp r s l m * Pt x * A' x)
 
 end AbcNumberFields.BinaryForm.AlgebraAtPrime

@@ -1,7 +1,7 @@
 module
 public import AbcConjecture.NumberFields.ThetaHeights.ThetaFamily.TotalSpace
 public import AbcConjecture.NumberFields.ThetaHeights.ThetaForms.Defs
-public import AbcConjecture.NumberFields.Preliminaries.Algebra.DerivationFraction
+public import Mathlib.Algebra.TrivSqZeroExt.Basic
 public import AbcConjecture.NumberFields.Preliminaries.Algebra.FractionField
 public import AbcConjecture.NumberFields.Preliminaries.Projective.Defs
 

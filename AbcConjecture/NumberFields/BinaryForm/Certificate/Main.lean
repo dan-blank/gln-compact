@@ -7,7 +7,6 @@ import AbcConjecture.NumberFields.BinaryForm.Certificate.ClassDerivatives
 import AbcConjecture.NumberFields.BinaryForm.Certificate.ClassIsobaric
 import AbcConjecture.NumberFields.BinaryForm.Certificate.CertificateOfClass
 import AbcConjecture.NumberFields.BinaryForm.Certificate.CountInequalities
-import AbcConjecture.NumberFields.BinaryForm.Certificate.BoundsComputable
 import AbcConjecture.NumberFields.Effective.Certificate.Count
 import AbcConjecture.NumberFields.Effective.Certificate.AuxiliaryPolynomial
 import AbcConjecture.NumberFields.Elimination.Main
@@ -29,13 +28,5 @@ theorem rootCertificateWith_holds (q : ℕ) : RootCertificateWith q (certificate
     (fun q l => AbcNumberFields.E.Cert.CertificateElimination.auxOf 2 q _ _ l
       (AbcNumberFields.E.Cert.CertificateElimination.countOf 2 (q + 1) (massExp q) (massExp' q) (countNumerals q).1 (countNumerals q).2 l))
     elimBound_pow q
-
-theorem certificateDepth_computable (q : ℕ) : Computable (certificateDepth q) := (boundsComputable q).1
-
-theorem certificateDegree_computable (q : ℕ) : Computable (certificateDegree q) := (boundsComputable q).2
-
-theorem rootCertificateWith_three :
-    Computable (certificateDepth 3) ∧ Computable (certificateDegree 3) ∧ RootCertificateWith 3 (certificateShift 3) (certificateDepth 3) (certificateDegree 3) :=
-  ⟨certificateDepth_computable 3, certificateDegree_computable 3, rootCertificateWith_holds 3⟩
 
 end AbcNumberFields.BinaryForm.Cert

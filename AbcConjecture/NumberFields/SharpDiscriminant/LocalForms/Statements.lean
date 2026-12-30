@@ -41,15 +41,6 @@ def HomogEval : Prop := ∀ (R A ι κ : Type) [CommRing R] [CommRing A] (f : R 
   z i₀ ^ N * eval₂ f y q = eval₂ f z (∑ b ∈ q.support, C (q.coeff b) * X i₀ ^ (N - Finsupp.weight d b) *
     ∏ v ∈ b.support, G v ^ b v)
 
-def HilbertBound : Prop := ∀ (s g ρ : ℕ) (R G : Type) [CommRing R] [Algebra K R] (T : Fin s → R) (gen : G → R)
-  (δ : MvPolynomial (Fin s) K) (ω : Fin (ρ + 1) → R), ω 0 = 1 → IsUnit (aeval T δ) → δ.totalDegree ≤ g → 0 < g →
-  (∀ x a, ∃ μ : Fin (ρ + 1) → MvPolynomial (Fin s) K, (∀ b, (μ b).totalDegree ≤ g) ∧
-    aeval T δ * gen x * ω a = ∑ b, aeval T (μ b) * ω b) →
-  ∃ Φ : Deg K R s ((ρ + 1) * g ^ s), ∀ D, Φ.F D = (restrictTotalDegree G K D).map (aeval gen).toLinearMap
-
-def LocalFormsOf : Prop := Auxiliary p K → ChartFormZero p K → ChartFormFine p K → ChartFormDoubleWeight p K →
-  HilbertBound K → LocalForms p K
-
 def ChartFormZeroOf : Prop := HomogEval → ChartFormZero p K
 
 def ChartFormFineOf : Prop := NormPow p → HomogEval → ChartFormFine p K

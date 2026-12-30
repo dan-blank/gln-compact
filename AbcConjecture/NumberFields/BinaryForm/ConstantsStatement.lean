@@ -55,40 +55,4 @@ def RelationCoeff : Prop :=
     2 ≤ r → 0 ≤ o → (∀ c, lh (G.coeff c) ≤ o) → r * lp s₀ ≤ o → lp n₀ ≤ o → lp M ≤ o →
     ∀ i c, lh ((relation (𝓞 F) r K' G s₀ n₀ M i).coeff c) ≤ 2 * o
 
-def RelPointMap : Prop :=
-  ∀ (F : Type) [Field F] [NumberField F] (p : ℕ) [Fact p.Prime] (K : Type) [Field K] (d q r m K' : ℕ)
-    (σ : Fin d → (𝓞 F →+* WittVector p K)) (G : MvPolynomial (Fin 2) (𝓞 F)) (s₀ n₀ M : ℤ) (L : LocalData p K d q),
-    (∀ i, L.form i = map (σ i) G) → (∀ i, L.unitConst i = ![(s₀ : WittVector p K), n₀, M]) →
-    (fun x : Fin 5 × Fin d => eval₂ ((WittVector.map (C : K →+* O K (depConj d r m))).comp (σ x.2))
-        (fun y => uni p (depConj d r m) K (y, x.2)) (relation (𝓞 F) r K' G s₀ n₀ M x.1)) =
-      relPoint p K d r m (L.relations r K')
-
-def LocalDataOf : Prop :=
-  RootsAt → ∀ (F : Type) [Field F] [NumberField F] (p : ℕ) [Fact p.Prime] (d q : ℕ)
-    (σ : Fin d → (𝓞 F →+* WittVector p (JetTheory.Kb p))),
-    (∀ x, ∏ i, σ i x = ((Algebra.norm ℤ x : ℤ) : WittVector p (JetTheory.Kb p))) →
-    ∀ (G : MvPolynomial (Fin 2) (𝓞 F)) (s₀ n₀ M : ℤ) (Δ Δ₀ : 𝓞 F) (u w : Polynomial (𝓞 F)), 1 ≤ q →
-      G.IsHomogeneous q → Δ = formEval G 0 1 * Δ₀ →
-      u * affinePart G + w * Polynomial.derivative (affinePart G) = Polynomial.C Δ₀ →
-      ¬ (p : ℤ) ∣ s₀ * n₀ * M * Algebra.norm ℤ Δ →
-      ∃ L : LocalData p (JetTheory.Kb p) d q, (∀ i, L.form i = map (σ i) G) ∧
-        ∀ i, L.unitConst i = ![(s₀ : WittVector p (JetTheory.Kb p)), n₀, M]
-
-def MonomialEval : Prop :=
-  ∀ (F : Type) [Field F] [NumberField F] (p : ℕ) [Fact p.Prime] (d r m : ℕ)
-    (σ : Fin d → (𝓞 F →+* WittVector p (JetTheory.Kb p))) (z : Letter r → 𝓞 F) (e : Fin d → ℕ),
-    (∀ x, ∏ i, σ i x = ((Algebra.norm ℤ x : ℤ) : WittVector p (JetTheory.Kb p))) →
-    ¬ (p : ℤ) ∣ Algebra.norm ℤ (z Letter.numer) →
-    ev (JetTheory.Kb p) (depConj d r m) (fun x => σ x.2 (z x.1))
-      (bar p (depConj d r m) (JetTheory.Kb p) (∏ i, X (Letter.numer, i) ^ e i)) ≠ 0
-
-def Glue : Prop :=
-  ∀ cF : ℕ → ℕ → ℕ → ℕ, FieldStage cF → AlgStage → RootsAt → ∀ s m κ d q t J₀ Q : ℕ, 1 ≤ d → 3 ≤ q →
-    RootCertificate q s (lenParam s q t) m κ →
-    NumberFieldCalculus d (Letter (maxOrder q t)) (Fin 5) (m + 1) (d + 1) (calcSize s m κ d q t) J₀ Q →
-    FormAt d q (1 / (t + 1)) (threshold cF s m d q t J₀ Q)
-
-def GlueOf : Prop :=
-  GapLead → SizeGapAtPositiveStage → SizeFacts → RelationDegree → RelationCoeff → RelPointMap → LocalDataOf → MonomialEval → Glue
-
 end AbcNumberFields.BinaryForm
