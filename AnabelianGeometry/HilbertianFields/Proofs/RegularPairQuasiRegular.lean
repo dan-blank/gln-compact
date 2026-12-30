@@ -37,8 +37,8 @@ theorem regular_pair_quasi_regular : HilbertianFields.RegularPairQuasiRegular :=
       refine Eq.trans ?_ h'
       rw [Finset.sum_range_succ', Finset.sum_range_succ' (fun j => e (j + 1) * x ^ j * y ^ (D - j)), add_assoc]
       refine congrArg₂ (· + ·) (Finset.sum_congr rfl fun i _ => ?_) ?_
-      · rw [if_neg (Nat.succ_ne_zero i), add_zero]
-      · rw [if_pos rfl, Nat.sub_zero]
+      · rw [ite_eq_right (Nat.succ_ne_zero i), add_zero]
+      · rw [ite_eq_left rfl, Nat.sub_zero]
         ring) j (Nat.le_of_succ_le_succ hj)
     refine (Ideal.add_mem_iff_left _ ?_).1 this
     split_ifs

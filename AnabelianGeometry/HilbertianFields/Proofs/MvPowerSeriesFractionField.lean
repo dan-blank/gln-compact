@@ -73,7 +73,7 @@ theorem HilbertianFields.HilbertianProofs.hilbertianMvPowerSeries_of_powerSeries
   classical
   obtain ⟨s, t, hst⟩ := exists_pair_ne σ
   obtain ⟨v, h1, h2, h3⟩ := HilbertianFields.HilbertianProofs.HilbertianMvPowerSeries.exists_nontrivial_valuation_mvPowerSeries A {b : σ // b ≠ t} ⟨s, hst⟩
-  haveI : IsDomain (MvPowerSeries {b : σ // b ≠ t} A) := NoZeroDivisors.to_isDomain _
+  have : IsDomain (MvPowerSeries {b : σ // b ≠ t} A) := NoZeroDivisors.to_isDomain _
   refine hI _ _ ⟨?_⟩ (hS _ v h1 h2 h3)
   exact IsFractionRing.ringEquivOfRingEquiv
     (((MvPowerSeries.optionEquivLeft {b : σ // b ≠ t} A).symm.trans

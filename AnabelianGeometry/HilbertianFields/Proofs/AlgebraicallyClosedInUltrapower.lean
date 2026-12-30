@@ -13,5 +13,5 @@ theorem HilbertianFields.HilbertianProofs.algebraically_closed_in_ultrapower : H
     have h3 := aeval_algHom_apply (Pi.evalAlgHom E (fun _ : I => E) i) x p
     have h4 : aeval (x i) p = 0 := h3.trans hi
     simpa [coe_aeval_eq_eval] using h4
-  obtain ⟨a, -, ha⟩ := (Ultrafilter.eventually_exists_mem_iff (finite_setOf_isRoot hp)).1 h2
+  obtain ⟨a, -, ha⟩ := (Ultrafilter.eventually_exists_mem_iff (finite_setOfPred_isRoot hp)).1 h2
   exact ⟨a, (HilbertianFields.ultrapower_eq_iff U (fun _ => a) x).2 (ha.mono fun i h => h.symm)⟩

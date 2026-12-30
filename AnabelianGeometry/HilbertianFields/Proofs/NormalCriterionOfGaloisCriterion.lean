@@ -38,7 +38,7 @@ theorem normal_criterion_of_galois_criterion : HilbertianFields.NormalCriterionO
       map_mul' := fun _ _ => rfl
       map_zero' := rfl
       map_add' := fun _ _ => rfl }
-  letI := f.toAlgebra
+  let := f.toAlgebra
   have : ExpChar (M.comap (separableClosure K E).val) q :=
     expChar_of_injective_algebraMap (algebraMap K _).injective q
   have : IsPurelyInseparable (M.comap (separableClosure K E).val) M :=

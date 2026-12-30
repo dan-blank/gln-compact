@@ -29,7 +29,7 @@ theorem exists_finite_classes_polynomial_approximation (hN : HilbertianFields.Ne
       ∀ (c₀ : K) x₀, aevalAeval (c₀ • t) x₀ h = 0 → ∃ Y : Polynomial Ω, ∀ (c : K) x, aevalAeval (c • t) x h = 0 →
         ρ x = ρ x₀ → (x - Y.eval (algebraMap K Ω c)) / t ^ N ∈ O := by
   classical
-  letI : Algebra K O := ((algebraMap K Ω).codRestrict O.toSubring hK).toAlgebra
+  let : Algebra K O := ((algebraMap K Ω).codRestrict O.toSubring hK).toAlgebra
   let f : O →ₐ[K] Ω := ⟨algebraMap O Ω, fun _ => rfl⟩
   let π : O →ₐ[K] IsLocalRing.ResidueField O := ⟨IsLocalRing.residue O, fun _ => rfl⟩
   obtain ⟨s, rfl⟩ : ∃ s : O, f s = t := ⟨⟨t, (O.mem_or_inv_mem t).resolve_right ht⟩, rfl⟩

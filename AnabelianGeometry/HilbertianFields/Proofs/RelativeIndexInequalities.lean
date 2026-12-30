@@ -13,7 +13,7 @@ theorem le_pow_of_decreasing_potential {a Φ : ℕ → ℕ} {q : ℕ} (q0 : 0 < 
     · exact y.trans (this.trans (Nat.pow_le_pow_right q0 x))
 theorem exists_torsion_divisibility_sequence (A : Type) [AddCommGroup A] {p n : ℕ} (hp : p.Prime) (h : {P : A | p • P = 0}.encard ≤ p ^ n) : ∃ t : ℕ → ℕ, ∀ i, t i ≤ n ∧
     (t (i + 1) < t i ∨ t (i + 1) = t i ∧ ∀ P : A, p ^ (i + 1) • P = 0 → ∃ Q : A, p ^ (i + 1) • Q = p ^ i • P) := by
-  haveI := Fact.mk hp
+  have := Fact.mk hp
   obtain ⟨f, c⟩ := (Set.encard_le_coe_iff_finite_ncard_le (k := p ^ n)).1 (by exact_mod_cast h)
   obtain ⟨T, hT⟩ : ∃ T : ℕ → AddSubgroup A, ∀ i x, x ∈ T i ↔ p • x = 0 ∧ ∃ Q, p ^ i • Q = x :=
     ⟨fun i => (nsmulAddMonoidHom p).ker ⊓ (nsmulAddMonoidHom (p ^ i)).range, fun _ _ => Iff.rfl⟩

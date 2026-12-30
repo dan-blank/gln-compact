@@ -25,7 +25,7 @@ theorem exists_irreducible_forcing_no_roots (hsep : HilbertianFields.Generically
   intro Ω _ φ hφ hI h hh x hx
   obtain ⟨ψ, hψ⟩ : ∃ ψ : RatFunc K →+* Ω, ψ.comp (algebraMap K[X] (RatFunc K)) = φ :=
     ⟨IsFractionRing.lift hφ, RingHom.ext fun p => IsFractionRing.lift_algebraMap hφ p⟩
-  letI : Algebra (RatFunc K) Ω := ψ.toAlgebra
+  let : Algebra (RatFunc K) Ω := ψ.toAlgebra
   have hal : algebraMap (RatFunc K) Ω = ψ := rfl
   have hJ := hP (algebraMap K[X] (RatFunc K) d) Ω ((map_ne_zero_iff _ hι).2 hd) (by
     rw [← hf, hal, Polynomial.map_map, hψ]
@@ -43,7 +43,7 @@ theorem exists_irreducible_forcing_no_roots (hsep : HilbertianFields.Generically
 theorem exists_ultrafilter_avoiding_polynomial_zeros (K : Type) [Field K] (A : Set K) (hA : A.Infinite) : ∃ U : Ultrafilter K, (∀ᶠ a in (U : Filter K), a ∈ A) ∧
     ∀ p : K[X], p ≠ 0 → ∀ᶠ a in (U : Filter K), p.eval a ≠ 0 := by
   classical
-  haveI hne : (cofinite ⊓ principal A).NeBot := by
+  have hne : (cofinite ⊓ principal A).NeBot := by
     rw [← frequently_mem_iff_neBot]
     exact frequently_cofinite_iff_infinite.2 hA
   obtain ⟨U, hU⟩ := Ultrafilter.exists_le (cofinite ⊓ principal A)
@@ -93,7 +93,7 @@ theorem rootlessHilbertianOfOneVariable_of_primitiveElement (hsep : HilbertianFi
     exact h6 h hh h5
   obtain ⟨x, hx⟩ : ∃ x : K → K, ∀ᶠ a in (U : Filter K), h.evalEval a (x a) = 0 :=
     ⟨fun a => if h3 : ∃ x, h.evalEval a x = 0 then h3.choose else 0, h2.mono fun a ha => by
-      simp only [dif_pos ha]
+      simp only [dite_eq_left ha]
       exact ha.choose_spec⟩
   have h5 : ultrapowerMk₂ U (h.eval₂ ev x) = ultrapowerMk₂ U 0 := by
     refine (ultrapower_eq_iff U _ _).2 (hx.mono fun a ha => ?_)

@@ -7,7 +7,7 @@ variable {K Ω : Type} [Field K] [Field Ω] [Algebra K Ω]
 
 theorem eval_lagrange_interpolate_algebraMap (S : Finset K) (r : K → Ω) (c : K) : (Lagrange.interpolate S (algebraMap K Ω) r).eval (algebraMap K Ω c) =
     ∑ s ∈ S, (∏ j ∈ S.erase s, (s - j)⁻¹ * (c - j)) • r s := by
-  rw [Lagrange.interpolate_apply, eval_finset_sum]
+  rw [Lagrange.interpolate_apply, eval_finsetSum]
   refine Finset.sum_congr rfl fun s _ => ?_
   simp only [Lagrange.basis, Lagrange.basisDivisor, eval_mul, eval_C, eval_prod, eval_sub, eval_X, Algebra.smul_def, map_prod, map_mul,
     map_inv₀, map_sub]

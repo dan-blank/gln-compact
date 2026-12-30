@@ -43,5 +43,3 @@ theorem HilbertianFields.HilbertianProofs.hilbertianSmallExtension_of_tiedConjug
   first
     | exact iso _ _ e h
     | exact iso _ _ ⟨e⟩ h
-    | exact iso _ _ h e
-    | exact iso _ _ h ⟨e⟩

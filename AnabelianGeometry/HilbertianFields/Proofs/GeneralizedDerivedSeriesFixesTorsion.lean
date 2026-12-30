@@ -58,15 +58,15 @@ theorem generalizedDerivedSeriesFixesTorsion_of_linearGroupLength (hL : Hilberti
   intro n
   obtain ⟨c, hc⟩ := hL n
   refine ⟨c + 1, fun G A _ _ _ _ _ ℓ pr card op => ?_⟩
-  haveI := Fact.mk pr
+  have := Fact.mk pr
   have card' : {P : A | ℓ • P = 0}.encard ≤ (ℓ ^ n : ℕ) := by simpa using card
   have fin : {P : A | ℓ • P = 0}.Finite := Set.finite_of_encard_le_coe card'
-  haveI : Finite (TorsionPoints A ℓ) := fin.to_subtype
+  have : Finite (TorsionPoints A ℓ) := fin.to_subtype
   obtain ⟨_⟩ : Nonempty (Module (ZMod ℓ) (TorsionPoints A ℓ)) := ⟨AddCommGroup.zmodModule fun P => Subtype.ext P.2⟩
   obtain ⟨fd, rk⟩ := TorsionRepresentation₂.finrank_zmod_le_of_card_le (ℓ := ℓ) (n := n) (V := TorsionPoints A ℓ) (by
     rw [← fin.cast_ncard_eq, Nat.cast_le] at card'
     exact card')
-  haveI : Finite (Module.End (ZMod ℓ) (TorsionPoints A ℓ)) := Finite.of_injective _ DFunLike.coe_injective
+  have : Finite (Module.End (ZMod ℓ) (TorsionPoints A ℓ)) := Finite.of_injective _ DFunLike.coe_injective
   have ker : (torsionRepresentation₃ G A ℓ).toHomUnits.ker = torsionFixingSubgroup₃ G A ℓ := by
     ext g
     rw [MonoidHom.mem_ker, mem_torsionFixingSubgroup_iff_forall, Units.ext_iff]

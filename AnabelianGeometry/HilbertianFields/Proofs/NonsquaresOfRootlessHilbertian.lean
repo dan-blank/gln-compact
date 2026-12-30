@@ -16,7 +16,6 @@ theorem exists_not_isSquare_eval_key {K : Type} [Field K] [CharZero K] (hN : Hil
     · intro e
       first
         | exact h4 (by linear_combination e)
-        | exact h4 (by linear_combination -e)
     · simp only [MonicQuadratic, IsRoot.def, eval_add, eval_mul, eval_pow, eval_X, eval_C] at hx
       linear_combination hx)
   refine ⟨a, fun ⟨x, hx⟩ => ha _ (Finset.mem_singleton_self _) x ?_⟩
@@ -41,5 +40,5 @@ theorem HilbertianFields.HilbertianProofs.nonsquares_of_rootless_hilbertian : Hi
       obtain ⟨v, -, hv⟩ := isUnit_iff.1 (IsUnit.of_mul_eq_one _ ((mul_comm _ _).trans e))
       have e2 : (X + X : K[X]) = C (u - v) := by rw [C_sub, hu, hv]; ring
       have e3 := congrArg (fun p => coeff p 1) e2
-      simp only [coeff_add, coeff_X_one, coeff_C, one_ne_zero, if_false] at e3
+      simp only [coeff_add, coeff_X_one, coeff_C, one_ne_zero, ite_false] at e3
       norm_num at e3

@@ -127,7 +127,7 @@ theorem HilbertianFields.HilbertianProofs.hilbertianGeneralizedKrullDomain_of_tw
   intro R K V _ _ _ _ v hf hR hs hP
   obtain ⟨p₀, P, hP0, hPm, hP⟩ := hP
   have inj := IsFractionRing.injective R K
-  haveI : IsDomain R := inj.isDomain _
+  have : IsDomain R := inj.isDomain _
   have hne : ∀ a : R, a ≠ 0 → algebraMap R K a ≠ 0 := fun a ha h => ha (inj (by rw [h, map_zero]))
   let w : V → Valuation R NNReal := fun p => (v p).comap (algebraMap R K)
   have hw : ∀ p a, w p a = v p (algebraMap R K a) := fun _ _ => rfl
@@ -141,7 +141,7 @@ theorem HilbertianFields.HilbertianProofs.hilbertianGeneralizedKrullDomain_of_tw
       exact (div_le_one (pos_iff_ne_zero.2 (h0 p a ha))).2 (h p)
     refine ⟨z, inj ?_⟩
     rw [map_mul, hz, mul_div_cancel₀ _ (hne a ha)]
-  haveI : IsIntegrallyClosed R := by
+  have : IsIntegrallyClosed R := by
     refine (isIntegrallyClosed_iff K).2 fun {z} hz => (hR z).2 fun p => ?_
     have hz' : IsIntegral (v p).integer (RingHom.id K z) :=
       hz.map_of_comp_eq ((algebraMap R K).codRestrict (v p).integer (h1 p)) (RingHom.id K) (by ext a; rfl)
@@ -159,8 +159,8 @@ theorem HilbertianFields.HilbertianProofs.hilbertianGeneralizedKrullDomain_of_tw
     · obtain ⟨a, ha, ha'⟩ := hs p₀ p hp
       exact ((mem_valuationCenter _ _ _).1 (hle (hPM ((hP a).2 ha)))).ne ha'
   obtain ⟨x, hxP, hx0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hP0
-  haveI : Finite {p // w p x < 1} := ((hf' x hx0).subset fun p (hp : w p x < 1) => hp.ne).to_subtype
-  haveI : Nonempty {p // w p x < 1} := ⟨⟨p₀, (hP x).1 hxP⟩⟩
+  have : Finite {p // w p x < 1} := ((hf' x hx0).subset fun p (hp : w p x < 1) => hp.ne).to_subtype
+  have : Nonempty {p // w p x < 1} := ⟨⟨p₀, (hP x).1 hxP⟩⟩
   refine nhi K (kl R R K {p // w p x < 1} (RingHom.id R) (fun i => valuationAbsoluteValue (w i.1) (h0 i.1)) x Function.injective_id hx0 ?_ ?_ ?_)
   · intro i
     rw [valuationAbsoluteValue_apply]

@@ -39,7 +39,7 @@ theorem GenericIrreducibility₂.irreducible_map_ultrapower_of_generic (irr : Hi
 theorem genericUltrafilterKeepsIrreducibility_of_losTheorem (irr : HilbertianFields.IrreducibleOverPrimaryExtension) (los : HilbertianFields.LosTheoremIrreducibility) (scale₃ : HilbertianFields.MonicLiftOfScaledMinpoly) : HilbertianFields.GenericUltrafilterKeepsIrreducibility := by
   intro K R _ _ _ _ U f gen hf hs
   obtain ⟨j, hj⟩ : ∃ j : R →+* ((R →ₐ[K] K) → K), ∀ φ, (Pi.evalRingHom (fun _ => K) φ).comp j = φ.toRingHom :=
-    ⟨Pi.ringHom fun φ => φ.toRingHom, fun _ => rfl⟩
+    ⟨RingHom.pi fun φ => φ.toRingHom, fun _ => rfl⟩
   refine ((los _ K U _).1 (GenericIrreducibility₂.irreducible_map_ultrapower_of_generic irr scale₃ U j hj (ultrapowerMk₂ U) Ideal.Quotient.mk_surjective (ultrapower_eq_iff U) f gen hf hs)).mono
     fun φ hφ => ?_
   rwa [Polynomial.map_map, hj] at hφ

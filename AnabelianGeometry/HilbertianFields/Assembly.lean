@@ -1,4 +1,3 @@
-import AnabelianGeometry.HilbertianFields.RootlessEquivalenceStatement
 import AnabelianGeometry.HilbertianFields.Proofs.OneVariableOfHilbertian
 import AnabelianGeometry.HilbertianFields.Proofs.GenericallySeparableIffSeparable
 import AnabelianGeometry.HilbertianFields.Proofs.LosTheoremIrreducibility

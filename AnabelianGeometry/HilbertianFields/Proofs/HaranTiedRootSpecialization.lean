@@ -17,7 +17,7 @@ theorem UltrapowerGaloisAction.mem_of_isSeparable_generic_ultrapower (hL : Monic
     have := minpoly.aeval F (algebraMap F (FieldUltrapower₂ U E) (ι' d) * z)
     rw [← he, aeval_def, eval₂_map] at this
     exact this
-  let j : R →+* ((R →ₐ[K] K) → E) := Pi.ringHom fun φ => (algebraMap K E).comp φ.toRingHom
+  let j : R →+* ((R →ₐ[K] K) → E) := RingHom.pi fun φ => (algebraMap K E).comp φ.toRingHom
   have e1 : ι.toRingHom = (ultrapowerMk₂ U).comp j := RingHom.ext hι
   have e2 : ι d * z = ultrapowerMk₂ U fun φ => algebraMap K E (φ d * w φ) := by
     rw [hz, hι, ← map_mul]
@@ -40,7 +40,7 @@ theorem haranTiedRootSpecialization_of_genericUltrafilter (hS : HilbertianFields
     (hB : HilbertianFields.PolynomialRootOfIndependentParameters) : HilbertianFields.HaranTiedRootSpecialization := by
   intro K E _ _ _ _ K' _ L H g hN g0 hH
   obtain ⟨inf, hR⟩ := hM K hN
-  haveI : Infinite E := Infinite.of_injective _ (algebraMap K E).injective
+  have : Infinite E := Infinite.of_injective _ (algebraMap K E).injective
   let b := Module.finBasis K K'
   set n := Module.finrank K K'
   obtain ⟨U, hU⟩ := hG K _ (hR n)

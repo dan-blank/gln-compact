@@ -79,7 +79,7 @@ theorem HilbertianFields.HilbertianProofs.torsionFiltrationPowerMap_of_powerForm
     have h1 := (hu _ _).1 (QuotientGroup.eq.1 hab)
     have h2 := QuotientGroup.eq.2 h1
     rwa [QuotientGroup.out_eq', QuotientGroup.out_eq'] at h2
-  haveI hfin : Finite ((H ⊓ HilbertianFields.torsionFixingSubgroup₃ G A (p ^ (i + 1)) : Subgroup G) ⧸
+  have hfin : Finite ((H ⊓ HilbertianFields.torsionFixingSubgroup₃ G A (p ^ (i + 1)) : Subgroup G) ⧸
       (HilbertianFields.torsionFixingSubgroup₃ G A (p ^ (i + 2))).subgroupOf (H ⊓ HilbertianFields.torsionFixingSubgroup₃ G A (p ^ (i + 1)))) :=
     Nat.finite_of_card_ne_zero hpos.ne'
   refine ⟨Nat.card_le_card_of_injective f hf, fun heq g hg => ?_⟩

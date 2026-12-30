@@ -32,7 +32,7 @@ theorem FixedByStabilizer.mem_adjoin_of_fixed_finiteDimensional {F Ω : Type} [F
 
 theorem mem_adjoin_of_fixed_by_stabilizer : HilbertianFields.MemAdjoinOfFixedByStabilizer := by
   intro F Ω _ _ _ G Y x h fin sY sx hx
-  obtain ⟨T, hT⟩ : ∃ T : Set Ω, ∀ z, z ∈ T ↔ ∃ y ∈ insert x Y, minpoly F z = minpoly F y := ⟨setOf _, fun _ => Iff.rfl⟩
+  obtain ⟨T, hT⟩ : ∃ T : Set Ω, ∀ z, z ∈ T ↔ ∃ y ∈ insert x Y, minpoly F z = minpoly F y := ⟨Set.ofPred _, fun _ => Iff.rfl⟩
   have s0 : ∀ y ∈ insert x Y, IsSeparable F y := fun y hy => hy.elim (fun e => e ▸ sx) (sY y)
   have sT : ∀ z ∈ T, IsSeparable F z := fun z hz => by
     obtain ⟨y, hy, e⟩ := (hT z).1 hz

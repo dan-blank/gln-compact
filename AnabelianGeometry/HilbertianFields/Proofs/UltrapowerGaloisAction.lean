@@ -43,7 +43,7 @@ theorem ultrapower_eq_zero_iff {E : Type} [Field E] (x : I → E) : ultrapowerMk
 variable {K E : Type} [Field K] [Field E] [Algebra K E]
 
 noncomputable def ultrapowerGaloisHom (a : I → Gal(E/K)) : FieldUltrapower₂ U E →+* FieldUltrapower₂ U E :=
-  Ideal.Quotient.lift (ultrafilterNullIdeal₈ U E) ((ultrapowerMk₂ U).comp (Pi.ringHom fun i => (a i : E →+* E).comp (Pi.evalRingHom (fun _ => E) i)))
+  Ideal.Quotient.lift (ultrafilterNullIdeal₈ U E) ((ultrapowerMk₂ U).comp (RingHom.pi fun i => (a i : E →+* E).comp (Pi.evalRingHom (fun _ => E) i)))
     fun z hz => (ultrapower_eq_zero_iff U _).2 (Eventually.mono hz fun i hi => by
       change a i (z i) = 0
       rw [hi, map_zero])
