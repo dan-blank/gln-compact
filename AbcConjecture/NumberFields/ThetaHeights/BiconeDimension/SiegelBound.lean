@@ -13,7 +13,4 @@ theorem siegelReduction_proved : SiegelReduction :=
   siegelReductionOf_holds symplecticActionSiegel_holds minkowskiReduction_holds
     imagDetMaximum_holds
 
-theorem siegelDimensionBound_proved : SiegelDimensionBound :=
-  siegelDimensionBound_holds symplecticActionSiegel_holds siegelReduction_proved
-
 end AbcNumberFields.ThetaHeights

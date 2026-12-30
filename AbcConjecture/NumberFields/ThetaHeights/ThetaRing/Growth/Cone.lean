@@ -113,10 +113,4 @@ theorem norm_le_thetaNull_pow_of_levelGood {g M : ℕ} {c : ℝ} (hL : LevelGood
     _ ≤ (∑ G ∈ S.attach, K G.1 G.2) * (c₀⁻¹ * ‖fun a => (thetaNull M a).1 x‖) ^ d := by gcongr
     _ = _ := by rw [mul_pow, mul_assoc]
 
-theorem exists_norm_le_thetaNull_pow (h : ExactReduction) (g : ℕ) : ∃ M₀ : ℕ, ∀ M : ℕ, M₀ ≤ M → 0 < M → 4 ∣ M →
-    ∀ (d : ℕ) (F : BaseRing g), F ∈ modularRing g M → IsFormOfDegree d F →
-      ∃ C : ℝ, ∀ x : baseOpen g, ‖F.1 x‖ ≤ C * ‖fun a => (thetaNull M a).1 x‖ ^ d := by
-  obtain ⟨c, M₀, hM₀⟩ := exists_levelGood h g
-  exact ⟨M₀, fun M hMM hM h4 => norm_le_thetaNull_pow_of_levelGood (hM₀ M hMM hM h4)⟩
-
 end AbcNumberFields.ThetaHeights

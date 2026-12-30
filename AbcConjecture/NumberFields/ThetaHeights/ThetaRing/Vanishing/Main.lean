@@ -62,27 +62,11 @@ private theorem eq_zero_of_vanishing {g M : ℕ} {c C : ℝ} (hL : LevelGood g c
   push_cast at hB
   linarith
 
-theorem siegel_vanishing_of_levelGood {g M : ℕ} {c : ℝ} (hL : LevelGood g c M) : ∃ C : ℝ,
-    ∀ (d : ℕ) (F : BaseRing g), F ∈ formSpan g M d →
-      (∀ (Γ : ThetaSymmetry g M) (G : BaseRing g), G ∈ formSpan g M d → Γ.pullback G = F →
-        ∀ m, (exponentTrace m : ℝ) ≤ C * (d + 1) → seriesCoeff M d m G = 0) → F = 0 := by
-  obtain ⟨C₁, hC₁⟩ := exists_le_of_nearMax_line_of_analyticGood hL.pos_c hL.pos hL.analyticGood
-  refine ⟨max C₁ 0, eq_zero_of_vanishing hL (le_max_right _ _) fun H B e S x₀ hH hB hx₀ hS hne hlow hup => ?_⟩
-  exact (hC₁ H B e S x₀ hH hB hx₀ hS hne hlow hup).trans
-    (mul_le_mul_of_nonneg_right (le_max_left _ _) (by positivity))
-
 theorem siegel_vanishing_slope {g M : ℕ} (hL : LevelGood g (1 / siegelDenom g) M) (d : ℕ) (F : BaseRing g)
     (hF : F ∈ formSpan g M d)
     (h : ∀ (Γ : ThetaSymmetry g M) (G : BaseRing g), G ∈ formSpan g M d → Γ.pullback G = F →
       ∀ m, exponentTrace m ≤ (vanishingSlope g M : ℤ) * (d + 1) → seriesCoeff M d m G = 0) : F = 0 :=
   eq_zero_of_vanishing hL (Nat.cast_nonneg _) (le_vanishingSlope_of_nearMax_line hL.pos hL.analyticGood) d F hF
     fun Γ G hG hΓ m hm => h Γ G hG hΓ m (by exact_mod_cast hm)
-
-theorem siegel_vanishing (h : ExactReduction) (g : ℕ) : ∃ M₀ : ℕ, ∀ M : ℕ, M₀ ≤ M → 0 < M → 4 ∣ M → ∃ C : ℝ,
-    ∀ (d : ℕ) (F : BaseRing g), F ∈ formSpan g M d →
-      (∀ (Γ : ThetaSymmetry g M) (G : BaseRing g), G ∈ formSpan g M d → Γ.pullback G = F →
-        ∀ m, (exponentTrace m : ℝ) ≤ C * (d + 1) → seriesCoeff M d m G = 0) → F = 0 := by
-  obtain ⟨c, M₀, hL⟩ := exists_levelGood h g
-  exact ⟨M₀, fun M hM hM0 h4 => siegel_vanishing_of_levelGood (hL M hM hM0 h4)⟩
 
 end AbcNumberFields.ThetaHeights

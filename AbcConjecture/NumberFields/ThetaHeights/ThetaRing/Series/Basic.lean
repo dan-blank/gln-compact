@@ -105,42 +105,4 @@ theorem IsThetaSeries.smul {L : Subfield ℂ} {M : ℕ} {F : BaseRing g} (hF : I
   · simpa only [mul_assoc] using (hs x).1.mul_left a
   · simpa only [mul_assoc, norm_mul] using (hs x).2.mul_left ‖a‖
 
-private theorem seriesTerm_add_period {M : ℕ} (hM : M ≠ 0) (d : ℕ) (m : SiegelIndex g → ℤ)
-    (x : BaseIndex g → ℂ) (p : SiegelIndex g) :
-    seriesTerm M d m (x + ((M : ℂ) ^ 2) • Pi.single (some p) 1) = seriesTerm M d m x := by
-  set y : BaseIndex g → ℂ := x + ((M : ℂ) ^ 2) • Pi.single (some p) 1 with hy
-  have hM2 : (M : ℂ) ^ 2 ≠ 0 := pow_ne_zero _ (Nat.cast_ne_zero.mpr hM)
-  have hterm : ∀ q, (m q : ℂ) * y (some q) / (M : ℂ) ^ 2 =
-      (m q : ℂ) * x (some q) / (M : ℂ) ^ 2 + if p = q then (m p : ℂ) else 0 := by
-    intro q
-    by_cases hq : p = q
-    · subst hq
-      simp only [hy, Pi.add_apply, Pi.smul_apply, Pi.single_eq_same, smul_eq_mul, mul_one, ite_true]
-      field_simp
-    · have hq' : (some q : BaseIndex g) ≠ some p := fun e => hq (Option.some.inj e).symm
-      simp [hy, hq, hq']
-  have hsum : ∑ q, (m q : ℂ) * y (some q) / (M : ℂ) ^ 2 =
-      ∑ q, (m q : ℂ) * x (some q) / (M : ℂ) ^ 2 + (m p : ℂ) := by
-    rw [Finset.sum_congr rfl fun q _ => hterm q, Finset.sum_add_distrib, Finset.sum_ite_eq]
-    simp
-  have hnone : y none = x none := by
-    simp [hy]
-  have hexp : exp (2 * Real.pi * I * (m p : ℂ)) = 1 := by
-    rw [show 2 * (Real.pi : ℂ) * I * (m p : ℂ) = (m p : ℂ) * (2 * Real.pi * I) by ring]
-    exact exp_int_mul_two_pi_mul_I (m p)
-  unfold seriesTerm
-  rw [hnone, hsum, mul_add, exp_add, hexp, mul_one]
-
-theorem IsThetaSeries.periodic {L : Subfield ℂ} {M : ℕ} {F : BaseRing g} (hF : IsThetaSeries L M F)
-    (x : baseOpen g) (p : SiegelIndex g) (hx : x.1 + ((M : ℂ) ^ 2) • Pi.single (some p) 1 ∈ baseOpen g) :
-    F.1 ⟨_, hx⟩ = F.1 x := by
-  rcases eq_or_ne M 0 with rfl | hM
-  · have hxx : (⟨_, hx⟩ : baseOpen g) = x := Subtype.ext (by simp)
-    rw [hxx]
-  obtain ⟨I, d, m, a, -, -, -, hs⟩ := hF
-  have h1 := (hs ⟨_, hx⟩).1
-  have h2 := (hs x).1
-  simp only [seriesTerm_add_period hM] at h1
-  exact h1.unique h2
-
 end AbcNumberFields.ThetaHeights

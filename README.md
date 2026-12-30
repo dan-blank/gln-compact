@@ -14,11 +14,16 @@ The changes in this repo are produced using static analysis and LLMs.
 
 ## Progress
 
-So far 101,426 code lines fewer $`\color{green}{\text{(−0.6\%)}}`$ than in the original, and 7,632 theorems fewer $`\color{green}{\text{(−0.6\%)}}`$. Worked on: 6 of 15 folders.
+So far 155,811 code lines fewer $`\color{green}{\text{(−1.0\%)}}`$ than in the original, and 10,169 theorems fewer $`\color{green}{\text{(−0.8\%)}}`$. Worked on: 7 of 15 folders.
 
 | Folder | Code lines<br>before | <br>now (%) | Theorems<br>before | <br>now (%) |
 |:--|--:|--:|--:|--:|
-| **All** | 16,369,609 | 16,268,183 $`\color{green}{\text{(−0.6\%)}}`$ | 1,199,619 | 1,191,987 $`\color{green}{\text{(−0.6\%)}}`$ |
+| **All** | 16,369,609 | 16,213,798 $`\color{green}{\text{(−1.0\%)}}`$ | 1,199,619 | 1,189,450 $`\color{green}{\text{(−0.8\%)}}`$ |
+| [AbcConjecture](https://github.com/dan-blank/gln-compact/tree/main/AbcConjecture) | 615,215 | 560,802 $`\color{green}{\text{(−8.8\%)}}`$ | 45,644 | 43,107 $`\color{green}{\text{(−5.6\%)}}`$ |
+| &nbsp;&nbsp;└&nbsp;[NumberFields](https://github.com/dan-blank/gln-compact/tree/main/AbcConjecture/NumberFields) | 378,702 | 324,289 $`\color{green}{\text{(−14.4\%)}}`$ | 20,000 | 17,463 $`\color{green}{\text{(−12.7\%)}}`$ |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└&nbsp;[ThetaHeights](https://github.com/dan-blank/gln-compact/tree/main/AbcConjecture/NumberFields/ThetaHeights)&nbsp;✓ | 88,421 | 34,008 $`\color{green}{\text{(−61.5\%)}}`$ | 4,196 | 1,659 $`\color{green}{\text{(−60.5\%)}}`$ |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└&nbsp;the&nbsp;rest | 290,281 | same | 15,804 | same |
+| &nbsp;&nbsp;└&nbsp;the&nbsp;rest | 236,513 | same | 25,644 | same |
 | [AbelianVarieties](https://github.com/dan-blank/gln-compact/tree/main/AbelianVarieties) | 355,115 | 318,735 $`\color{green}{\text{(−10.2\%)}}`$ | 25,262 | 23,187 $`\color{green}{\text{(−8.2\%)}}`$ |
 | &nbsp;&nbsp;└&nbsp;[IsogenyEstimate](https://github.com/dan-blank/gln-compact/tree/main/AbelianVarieties/IsogenyEstimate)&nbsp;✓ | 43,350 | 13,289 $`\color{green}{\text{(−69.3\%)}}`$ | 2,469 | 752 $`\color{green}{\text{(−69.5\%)}}`$ |
 | &nbsp;&nbsp;└&nbsp;[MumfordTate](https://github.com/dan-blank/gln-compact/tree/main/AbelianVarieties/MumfordTate) | 114,608 | 108,289 $`\color{green}{\text{(−5.5\%)}}`$ | 5,905 | 5,547 $`\color{green}{\text{(−6.1\%)}}`$ |
@@ -35,15 +40,14 @@ So far 101,426 code lines fewer $`\color{green}{\text{(−0.6\%)}}`$ than in the
 | &nbsp;&nbsp;└&nbsp;[Compatibility](https://github.com/dan-blank/gln-compact/tree/main/ForMathlib/Compatibility) | 3,461 | same | 1,409 | same |
 | &nbsp;&nbsp;└&nbsp;the&nbsp;rest | 85,402 | same | 8,015 | same |
 | [GaussianModel](https://github.com/dan-blank/gln-compact/tree/main/GaussianModel) | 2,914,985 | 2,914,942 $`\color{green}{\text{(−0.001\%)}}`$ | 305,730 | same |
-| [ZilberPink](https://github.com/dan-blank/gln-compact/tree/main/ZilberPink) | 158,620 | 157,828 $`\color{green}{\text{(−0.5\%)}}`$ | 8,877 | 8,844 $`\color{green}{\text{(−0.4\%)}}`$ |
-| all others, unchanged | 8,148,371 | same | 593,952 | same |
+| [ZilberPink](https://github.com/dan-blank/gln-compact/tree/main/ZilberPink) | 158,620 | 157,856 $`\color{green}{\text{(−0.5\%)}}`$ | 8,877 | 8,844 $`\color{green}{\text{(−0.4\%)}}`$ |
+| all others, unchanged | 7,533,156 | same | 548,308 | same |
 
 <details>
-<summary>The others, unchanged: 9 folders and Challenge.lean</summary>
+<summary>The others, unchanged: 8 folders and Challenge.lean</summary>
 
 | Folder | Code lines | Theorems |
 |:--|--:|--:|
-| [AbcConjecture](https://github.com/dan-blank/gln-compact/tree/main/AbcConjecture) | 615,215 | 45,644 |
 | [ArtinConjecture](https://github.com/dan-blank/gln-compact/tree/main/ArtinConjecture) | 2,528,959 | 185,133 |
 | [AutomorphicForms](https://github.com/dan-blank/gln-compact/tree/main/AutomorphicForms) | 598,537 | 46,149 |
 | [Functoriality](https://github.com/dan-blank/gln-compact/tree/main/Functoriality) | 2,455,518 | 173,567 |
@@ -56,7 +60,7 @@ So far 101,426 code lines fewer $`\color{green}{\text{(−0.6\%)}}`$ than in the
 
 </details>
 
-Code lines: without blank lines (1,818,523, in the original 1,832,537) and comment lines (7, in the original 1). Theorems: `theorem` and `lemma`, private ones too.
+Code lines: without blank lines (1,812,738, in the original 1,832,537) and comment lines (7, in the original 1). Theorems: `theorem` and `lemma`, private ones too.
 
 ✓: after the changes all files of the folder compile with Lean 4.34.1. Without it: no compile of the whole folder is on record.
 
@@ -64,6 +68,12 @@ Code lines: without blank lines (1,818,523, in the original 1,832,537) and comme
 <summary>History, folder by folder</summary>
 
 Steps: clear fixes (deprecated names, unused `simp` arguments, tactics without effect, imports not needed, and the like); unused (declarations that nothing uses are deleted); duplicates (equal statements are kept once); `simp only` (`simp` calls name the lemmas they use).
+
+**[AbcConjecture/NumberFields/ThetaHeights](https://github.com/dan-blank/gln-compact/commits/main/AbcConjecture/NumberFields/ThetaHeights)**
+
+| Date | Step | Code lines | Theorems |
+|:--|:--|:--|:--|
+| 2026-12-30 | unused, 3,786 declarations | 88,421 → 34,008 $`\color{green}{\text{(−61.5\%)}}`$ | 4,196 → 1,659 $`\color{green}{\text{(−60.5\%)}}`$ |
 
 **[AbelianVarieties/IsogenyEstimate](https://github.com/dan-blank/gln-compact/commits/main/AbelianVarieties/IsogenyEstimate)**
 

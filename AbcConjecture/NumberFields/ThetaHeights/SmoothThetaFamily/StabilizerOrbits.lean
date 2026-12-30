@@ -9,15 +9,6 @@ namespace AbcNumberFields.ThetaHeights
 
 open Matrix
 
-def CongruentThetaNullsScalar : Prop :=
-  ∀ g N : ℕ, 2 ≤ N → ∃ K : ℕ, 0 < K ∧ ∀ M : ℕ, 0 < M → K ∣ M → N ∣ M →
-    ∀ (γ : Matrix (Fin g ⊕ Fin g) (Fin g ⊕ Fin g) ℤ) (τ : Matrix (Fin g) (Fin g) ℂ),
-      γ ∈ symplecticGroup (Fin g) ℤ → CongruentOne (M * N) γ → Siegel τ →
-        NullProportional M τ (siegelAction γ τ) → InNullStabilizer M γ
-
-def CongruentThetaNullsScalarOf : Prop :=
-  NullCongruenceTransformation → NullClassNonzero → CongruentThetaNullsScalar
-
 def SiegelGenericFree : Prop :=
   ∀ g : ℕ, ∃ τ : Matrix (Fin g) (Fin g) ℂ, Siegel τ ∧
     ∀ γ : Matrix (Fin g ⊕ Fin g) (Fin g ⊕ Fin g) ℤ, γ ∈ symplecticGroup (Fin g) ℤ →
@@ -37,18 +28,5 @@ def NowhereZeroExpQuadratic : Prop :=
       κ (z + (K : ℂ) • latticePoint τ p q) = Complex.exp (a ⬝ᵥ z + c) * κ z) →
     ∃ (Q : Matrix (Fin g) (Fin g) ℂ) (a : Fin g → ℂ) (c : ℂ), ∀ z,
       κ z = Complex.exp (z ⬝ᵥ Q *ᵥ z + a ⬝ᵥ z + c)
-
-def ThetaFactorQuadratic : Prop :=
-  ∀ (g N : ℕ) (τ τ' R : Matrix (Fin g) (Fin g) ℂ) (b : Fin g → ℂ), 2 ≤ N → Siegel τ →
-    Siegel τ' → (∀ z, ThetaProportional N τ τ' z (R *ᵥ z + b)) →
-      ∃ (A : Matrix (Fin g) (Fin g) ℂ) (l : Fin g → ℂ) (c : ℂ), ∀ z,
-        thetaFunctionVector N τ' (R *ᵥ z + b) = Complex.exp (z ⬝ᵥ A *ᵥ z + l ⬝ᵥ z + c) • thetaFunctionVector N τ z
-
-def ThetaFactorQuadraticOf : Prop :=
-  ThetaFunctionDifferentiable → ThetaVectorNonzero → ThetaMapInjective → ThetaQuasiPeriodic →
-    NowhereZeroExpQuadratic → ThetaFactorQuadratic
-
-def AffineTorusMapSymplecticOf : Prop :=
-  ThetaQuasiPeriodic → ThetaVectorNonzero → ThetaFactorQuadratic → AffineTorusMapSymplectic
 
 end AbcNumberFields.ThetaHeights

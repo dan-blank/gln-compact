@@ -70,20 +70,6 @@ def thetaPoint {g M : ℕ} (eθ : 𝒞.θ ≃ Characteristic g M) (value : 𝒞.
     (τ : Matrix (Fin g) (Fin g) ℂ) : 𝒞.θ ⊕ 𝒞.η → ℂ :=
   Sum.elim (fun a => thetaConstant M τ (eθ a)) value
 
-def IsTheta (g M : ℕ) : Prop :=
-  𝒞.k₁ = frameDegree g ∧
-    ∃ (eθ : 𝒞.θ ≃ Characteristic g M) (eΦ : 𝒞.Φ ≃ Frame g M)
-      (value : 𝒞.η → Matrix (Fin g) (Fin g) ℂ → ℂ) (c : ℂ), c ≠ 0 ∧
-      ∀ τ : Matrix (Fin g) (Fin g) ℂ, Siegel τ →
-        (∀ G ∈ 𝒞.I, aeval (𝒞.thetaPoint eθ (fun y => value y τ) τ) G = 0) ∧
-        (∃ α, aeval (𝒞.thetaPoint eθ (fun y => value y τ) τ) (𝒞.Δ α) ≠ 0) ∧
-        (∃ f, aeval (𝒞.thetaPoint eθ (fun y => value y τ) τ) (𝒞.W f) ≠ 0) ∧
-        ∀ f, aeval (𝒞.thetaPoint eθ (fun y => value y τ) τ) (𝒞.W f) = c * frameJacobian M τ (eΦ f)
-
 end Cone
-
-def ThetaSection : Prop :=
-  ∀ g : ℕ, 2 ≤ g → ∃ M₀ : ℕ, 0 < M₀ ∧ ∀ M : ℕ, 0 < M → M₀ ∣ M →
-    ∃ (𝒞 : Cone) (b : ℕ), 𝒞.IsTheta g M ∧ 𝒞.Sections g (g * frameDegree g - 2) b
 
 end AbcNumberFields.ThetaHeights

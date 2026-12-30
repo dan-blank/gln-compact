@@ -32,25 +32,6 @@ private lemma thetaTerm_arg_add (τ : Matrix (Fin g) (Fin g) ℂ) (z w : Fin g �
   rw [h, dotProduct_add]
   ring
 
-private lemma thetaTerm_neg (τ : Matrix (Fin g) (Fin g) ℂ) (z : Fin g → ℂ) (u : Fin g → ℝ) :
-    thetaTerm τ (-z) (-u) = thetaTerm τ z u := by
-  unfold thetaTerm
-  have h : (fun j => (((-u) j : ℝ) : ℂ)) = -fun j => (u j : ℂ) := by
-    funext j
-    simp
-  rw [h]
-  simp [Matrix.mulVec_neg]
-
-private lemma monomialWeight_neg (s : Multiset (Fin g)) (u : Fin g → ℝ) :
-    monomialWeight s (-u) = (-1) ^ s.card * monomialWeight s u := by
-  unfold monomialWeight
-  simp only [Pi.neg_apply, Complex.ofReal_neg]
-  induction s using Multiset.induction_on with
-  | empty => simp
-  | cons j s ih =>
-    simp only [Multiset.map_cons, Multiset.prod_cons, Multiset.card_cons, ih, pow_succ]
-    ring
-
 private def residue {M : ℕ} (hM : 0 < M) (x : ℤ) : Fin M :=
   ⟨(x % M).toNat, by
     have h1 := Int.emod_nonneg x (by omega : (M : ℤ) ≠ 0)
@@ -77,15 +58,6 @@ theorem thetaMoment_arg_add_int (s : Multiset (Fin g)) (τ : Matrix (Fin g) (Fin
   refine tsum_congr fun n => ?_
   rw [thetaTerm_arg_add τ z (fun j => (m j : ℂ)), exp_dotProduct_intShift]
   ring
-
-theorem thetaMoment_neg (s : Multiset (Fin g)) (τ : Matrix (Fin g) (Fin g) ℂ) (a : Fin g → ℝ)
-    (z : Fin g → ℂ) : thetaMoment s τ (-a) (-z) = (-1) ^ s.card * thetaMoment s τ a z := by
-  unfold thetaMoment
-  rw [← tsum_mul_left]
-  conv_lhs => rw [← (Equiv.neg (Fin g → ℤ)).tsum_eq]
-  refine tsum_congr fun n => ?_
-  rw [← mul_assoc, ← monomialWeight_neg, ← thetaTerm_neg τ z]
-  congr 2 <;> funext j <;> simp <;> ring
 
 theorem exists_thetaMoment_eq_levelMoment {M : ℕ} (hM : 0 < M) (a b : Fin g → ℤ) :
     ∃ (c : Characteristic g M) (k : ℕ), (∀ j, ((c.1 j : ℕ) : ℤ) ≡ a j [ZMOD M] ∧ ((c.2 j : ℕ) : ℤ) ≡ b j [ZMOD M]) ∧

@@ -48,22 +48,4 @@ def SiegelDominance : Prop :=
 def SiegelDominanceOf : Prop :=
   ReducedQuadraticGap → LatticeGaussianTail → SiegelDominance
 
-def SiegelDominanceZ : Prop :=
-  ∀ (g d : ℕ) (c C R : ℝ), 0 < c → ∃ N₀ K κ : ℝ, 0 < κ ∧ ∀ N : ℕ, N₀ ≤ N →
-    ∀ (Y : Matrix (Fin g) (Fin g) ℝ), IsReducedForm c C Y → ∀ u y : Fin g → ℝ,
-      (∀ i, |u i| ≤ R) → (∀ i, |(Y⁻¹ *ᵥ y) i| ≤ R) →
-      ∀ P : MvPolynomial (Fin g) ℂ, P.totalDegree ≤ d →
-        Summable (fun k : Fin g → ℤ =>
-            ‖MvPolynomial.eval (fun i => (latticeShift u N k i : ℂ)) P‖ *
-              exp (-π * (latticeShift u N k ⬝ᵥ Y *ᵥ latticeShift u N k) -
-                2 * π * (latticeShift u N k ⬝ᵥ y))) ∧
-          ∑' k : Fin g → ℤ, (if k = 0 then 0 else
-              ‖MvPolynomial.eval (fun i => (latticeShift u N k i : ℂ)) P‖ *
-                exp (-π * (latticeShift u N k ⬝ᵥ Y *ᵥ latticeShift u N k) -
-                  2 * π * (latticeShift u N k ⬝ᵥ y))) ≤
-            K * (∑ m ∈ P.support, ‖P.coeff m‖) * exp (-κ * N) *
-              exp (-π * (u ⬝ᵥ Y *ᵥ u) - 2 * π * (u ⬝ᵥ y))
-
-def SiegelDominanceZOf : Prop := SiegelDominance → SiegelDominanceZ
-
 end AbcNumberFields.ThetaHeights

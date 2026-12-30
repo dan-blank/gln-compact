@@ -30,20 +30,4 @@ theorem relationsAt_of_siegelVanishingWithSlope {level : ℕ → ℕ} {slope : �
   · exact (formRelated_gradientDeterminant hM hv h1 E).mono (by omega)
   · exact (related_family hM h4M (fun a => formRelated_thetaConstant hM hv' h1' a) f c).mono (by omega)
 
-theorem relationsWith_of_siegelVanishingWithSlope {level : ℕ → ℕ} {slope : ℕ → ℕ → ℕ} (h : SiegelVanishingWithSlope level slope) :
-    RelationsWith (relationsLevel level) (relationsSize slope) := by
-  intro g
-  refine ⟨Nat.mul_pos (h g).1 (h (g + 1)).1, fun M hM hdvd => ?_⟩
-  have hle : levelSize slope g M ≤ relationsSize slope (g + M) := by
-    unfold relationsSize
-    calc levelSize slope g M ≤ ∑ M' ∈ Finset.range (g + M + 1), levelSize slope g M' :=
-          Finset.single_le_sum (f := fun M' => levelSize slope g M') (fun _ _ => Nat.zero_le _)
-            (Finset.mem_range.2 (by omega))
-      _ ≤ ∑ g' ∈ Finset.range (g + M + 2), ∑ M' ∈ Finset.range (g + M + 1), levelSize slope g' M' :=
-          Finset.single_le_sum (f := fun g' => ∑ M' ∈ Finset.range (g + M + 1), levelSize slope g' M')
-            (fun _ _ => Nat.zero_le _) (Finset.mem_range.2 (by omega))
-  obtain ⟨c1, c2, c3, c4⟩ := relationsAt_of_siegelVanishingWithSlope h hM hdvd
-  exact ⟨fun a => (c1 a).mono hle, fun f => (c2 f).mono hle, fun E => (c3 E).mono hle,
-    fun f c => (c4 f c).mono hle⟩
-
 end AbcNumberFields.ThetaHeights.Relations

@@ -99,15 +99,6 @@ structure Morphism (𝒟 : Datum g n n' ι B S R K) (𝒟' : Datum g n n' ι B' 
   red_onLift : ∀ v, 𝒟'.red (onLift v) = onFun (𝒟.red v)
   onLift_mem : ∀ c, ∀ v ∈ 𝒟.liftChart c, onLift v ∈ 𝒟'.liftChart c
 
-def TargetMap.refl (𝒟 : Datum g n n' ι B S R K) : 𝒟.TargetMap 𝒟 where
-  onCoeff := .id _
-  onFun := .id _
-  matrix := 1
-  onFun_algebraMap _ := rfl
-  onFun_mem _ _ h := h
-  onFun_pole _ := rfl
-  field_onFun b z := by simp [Matrix.one_apply]
-
 structure Grading (𝒟 : Datum g n n' ι B S R K) where
   baseDegree : ℤ → Set B
   degree : ℤ → Set S
@@ -129,13 +120,6 @@ def TargetMap.push (φ : 𝒟.TargetMap 𝒟') (ω : 𝒟.forms) : 𝒟'.forms :
   ⟨fun b => ∑ a, φ.matrix b a • φ.onFun ((ω : Fin g → K) a), fun _ _ =>
     Submodule.sum_mem _ fun a _ => Submodule.smul_mem _ _ (φ.onFun_mem_sections (ω.2 a trivial))⟩
 
-@[simp] theorem TargetMap.refl_push (ω : 𝒟.forms) : (TargetMap.refl 𝒟).push ω = ω := by
-  ext b; simp [TargetMap.push, TargetMap.refl, Matrix.one_apply]
-
-theorem TargetMap.push_differential (φ : 𝒟.TargetMap 𝒟') (z : 𝒟.sections n) :
-    φ.push (𝒟.differential z) = 𝒟'.differential ⟨φ.onFun z, φ.onFun_mem_sections z.2⟩ := by
-  ext b; exact (φ.field_onFun b z).symm
-
 def TargetMap.HasForms (p : ℕ) (φ : 𝒟.TargetMap 𝒟') (ε' : R') (δ' : B → R')
     (ϖ' : Fin g → 𝒟'.forms) : Prop :=
   ∃ η : S → K', IsJet p (φ.onFun.comp 𝒟.red) (algebraMap R' K' ε') η ∧
@@ -143,11 +127,6 @@ def TargetMap.HasForms (p : ℕ) (φ : 𝒟.TargetMap 𝒟') (ε' : R') (δ' : B
     (∀ c, ∀ v ∈ 𝒟.liftChart c, 𝒟'.pole c ^ n * η v ∈ 𝒟'.chart c) ∧
     ∀ v b, algebraMap R' K' ε' * φ.onFun (𝒟.red v) ^ (p - 1) * 𝒟'.field b (φ.onFun (𝒟.red v)) +
       𝒟'.field b (η v) = ∑ a, 𝒟'.field a (φ.onFun (𝒟.red v)) ^ p * (ϖ' a : Fin g → K') b
-
-theorem HasForms.refl {p : ℕ} {ε : R} {δ : B → R} {ϖ : Fin g → 𝒟.forms}
-    (h : 𝒟.HasForms p ε δ ϖ) : (TargetMap.refl 𝒟).HasForms p ε δ ϖ :=
-  let ⟨η, hη, e⟩ := h
-  ⟨η, hη.isJet, hη.map_algebraMap, hη.pole_mul_mem, e⟩
 
 theorem HasForms.comap {p : ℕ} {ε' : R'} {δ' : B' → R'} {ϖ' : Fin g → 𝒟'.forms}
     (h : 𝒟'.HasForms p ε' δ' ϖ') (φ : 𝒟.Morphism 𝒟') :
@@ -159,12 +138,6 @@ theorem HasForms.comap {p : ℕ} {ε' : R'} {δ' : B' → R'} {ϖ' : Fin g → �
     rwa [show 𝒟'.red.comp φ.onLift = φ.onFun.comp 𝒟.red from RingHom.ext φ.red_onLift] at this
   · simp only [φ.onLift_algebraMap, hη.map_algebraMap]
   · simpa only [φ.red_onLift] using e (φ.onLift v) b
-
-theorem Morphism.base_onBase (φ : 𝒟.Morphism 𝒟') (b : B) :
-    𝒟'.base (φ.onBase b) = φ.onCoeff (𝒟.base b) :=
-  𝒟'.injective <| by
-    rw [← 𝒟'.red_algebraMap, ← φ.onLift_algebraMap, φ.red_onLift, 𝒟.red_algebraMap,
-      φ.onFun_algebraMap]
 
 structure Marking (𝒟 : Datum g n n' ι B S R K) (J L : Type) where
   func : J → 𝒟.sections n
@@ -190,23 +163,6 @@ def Split [Fintype L] : Prop := ∃ ω : L → 𝒟.forms, ∀ η, η = ∑ l, �
 def Compatible (μ' : 𝒟'.Marking J L) (φ : 𝒟.TargetMap 𝒟') (u v : R') : Prop :=
   (∀ j, φ.onFun (μ.func j) = u • (μ'.func j : K')) ∧
     ∀ l ω, φ.onCoeff (μ.form l ω) = v * μ'.form l (φ.push ω)
-
-theorem map_minorAt {A' : Type} [CommRing A'] (ψ : A →+* A') (y : R →+* A) (β : Fin r → J)
-    (γ : Fin g ⊕ Fin r → L) (u : Fin g → L → A) :
-    ψ (μ.minorAt y β γ u) = μ.minorAt (ψ.comp y) β γ fun a l => ψ (u a l) := by
-  rw [minorAt, RingHom.map_det]
-  congr 1
-  ext i j
-  cases j <;> rfl
-
-theorem eval₂_polynomial [Fintype σ] (y : R →+* A) (t : σ → A) (β : Fin r → J)
-    (γ : Fin g ⊕ Fin r → L) (ϖ₀ : Fin g → 𝒟.forms) (ϖ : σ → Fin g → 𝒟.forms) :
-    MvPolynomial.eval₂ y t (μ.polynomial β γ ϖ₀ ϖ) =
-      μ.minorAt y β γ fun a => μ.values y (ϖ₀ a) + ∑ s, t s • μ.values y (ϖ s a) := by
-  rw [← MvPolynomial.coe_eval₂Hom, polynomial, map_minorAt, MvPolynomial.eval₂Hom_comp_C]
-  congr 1
-  ext a l
-  simp [values]
 
 end Marking
 

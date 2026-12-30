@@ -79,35 +79,6 @@ def ThetaConstantModular : Prop :=
         ∃ h : ℂ, h ^ 2 = (symplecticDenominator γ τ).det ∧
           ∀ c, thetaConstant M (symplecticAction γ τ) c = h * ζ c * thetaConstant M τ (σ c)
 
-def JacobianModular : Prop :=
-  ∀ g M : ℕ, 2 ∣ M → 0 < M → ∀ γ ∈ symplecticGroup (Fin g) ℤ,
-    ∃ (σ : Characteristic g M ≃ Characteristic g M) (ζ : Characteristic g M → ℂ),
-      (∀ c, ‖ζ c‖ = 1) ∧ ∀ τ : Matrix (Fin g) (Fin g) ℂ, Siegel τ →
-        ∃ h : ℂ, h ^ 2 = (symplecticDenominator γ τ).det ∧
-          (∀ c, thetaConstant M (symplecticAction γ τ) c = h * ζ c * thetaConstant M τ (σ c)) ∧
-          ∀ f : Frame g M, frameJacobian M (symplecticAction γ τ) f =
-            h ^ frameDegree g * (∏ s, ζ (f s)) * frameJacobian M τ (fun s => σ (f s))
-
-def ThetaCongruence : Prop :=
-  ∀ g M : ℕ, 2 ∣ M → 0 < M → ∃ L : ℕ, 0 < L ∧ ∀ C : Matrix (Fin g) (Fin g) ℤ, C.IsSymm →
-    (∀ i j, (L : ℤ) ∣ C i j) → ∀ τ : Matrix (Fin g) (Fin g) ℂ, Siegel τ →
-      IsUnit (C.map (Int.cast : ℤ → ℂ) * τ + 1).det ∧
-        Siegel (τ * (C.map (Int.cast : ℤ → ℂ) * τ + 1)⁻¹) ∧
-        ∃ κ : ℂ, κ ^ 2 = (C.map (Int.cast : ℤ → ℂ) * τ + 1).det ∧ ∀ c : Characteristic g M,
-          thetaConstant M (τ * (C.map (Int.cast : ℤ → ℂ) * τ + 1)⁻¹) c = κ * thetaConstant M τ c
-
-def JacobianCongruence : Prop :=
-  ∀ g M : ℕ, 2 ∣ M → 0 < M → ∃ L : ℕ, 0 < L ∧ ∀ C : Matrix (Fin g) (Fin g) ℤ, C.IsSymm →
-    (∀ i j, (L : ℤ) ∣ C i j) → ∀ τ : Matrix (Fin g) (Fin g) ℂ, Siegel τ →
-      IsUnit (C.map (Int.cast : ℤ → ℂ) * τ + 1).det ∧
-        Siegel (τ * (C.map (Int.cast : ℤ → ℂ) * τ + 1)⁻¹) ∧
-        ∃ κ : ℂ, κ ^ 2 = (C.map (Int.cast : ℤ → ℂ) * τ + 1).det ∧
-          (∀ c : Characteristic g M,
-            thetaConstant M (τ * (C.map (Int.cast : ℤ → ℂ) * τ + 1)⁻¹) c =
-              κ * thetaConstant M τ c) ∧
-          ∀ f : Frame g M, frameJacobian M (τ * (C.map (Int.cast : ℤ → ℂ) * τ + 1)⁻¹) f =
-            κ ^ frameDegree g * frameJacobian M τ f
-
 def WeightSplitting : Prop :=
   ∀ g M : ℕ, 1 ≤ g → 2 ∣ M → 0 < M → ∀ G : MvPolynomial (Characteristic g M ⊕ Frame g M) ℂ,
     (∀ τ, Siegel τ → aeval (thetaFrameValue M τ) G = 0) →
@@ -118,32 +89,6 @@ def ThetaNoCommonZero : Prop :=
   ∀ g M : ℕ, 2 ∣ M → 0 < M → ∀ τ : Matrix (Fin g) (Fin g) ℂ, Siegel τ →
     ∃ c : Characteristic g M, thetaConstant M τ c ≠ 0
 
-def JacobianBound : Prop :=
-  ∀ g : ℕ, ∃ M₀ : ℕ, 0 < M₀ ∧ ∀ M : ℕ, 0 < M → M₀ ∣ M → ∃ K : ℝ,
-    ∀ τ : Matrix (Fin g) (Fin g) ℂ, Siegel τ → ∀ f : Frame g M,
-      ∃ c : Characteristic g M, ‖frameJacobian M τ f‖ ≤ K * ‖thetaConstant M τ c‖ ^ frameDegree g
-
 def ThetaCharInversionOf : Prop := GaussianFourierMatrix → LatticePoissonTheta → ThetaCharInversion
-
-def ThetaConstantModularOf : Prop :=
-  ThetaCharInversion → ThetaCharTranslation → ThetaCharUnimodular → ThetaCharSymmetries →
-    SymplecticGenerators → SymplecticActionSiegel → ThetaConstantModular
-
-def JacobianModularOf : Prop :=
-  ThetaConstantModular → ThetaMomentRegular → ThetaDerivMoment → SymplecticActionSiegel →
-    ThetaNoCommonZero → JacobianModular
-
-def ThetaCongruenceOf : Prop :=
-  ThetaCharInversion → ThetaCharTranslation → ThetaCharSymmetries → ThetaCongruence
-
-def JacobianCongruenceOf : Prop :=
-  ThetaCongruence → ThetaMomentRegular → ThetaDerivMoment → ThetaNoCommonZero →
-    JacobianCongruence
-
-def WeightSplittingOf : Prop := JacobianCongruence → WeightSplitting
-
-def JacobianBoundOf : Prop :=
-  JacobianModular → SymplecticActionSiegel → SiegelReduction → SiegelDominance →
-    ThetaDerivMoment → JacobianBound
 
 end AbcNumberFields.ThetaHeights

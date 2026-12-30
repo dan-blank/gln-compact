@@ -107,10 +107,6 @@ theorem thetaVectorNonzeroEven : ThetaVectorNonzeroEven := by
   simp only [thetaFunctionVector, Pi.zero_apply] at e'
   rw [point_eq h, e', mul_zero, Pi.zero_apply]
 
-theorem halfPeriodsNoCommonZero : HalfPeriodsNoCommonZero := by
-  intro g τ hτ z
-  exact Function.ne_iff.1 (thetaVectorNonzeroEven g 2 τ z two_pos dvd_rfl hτ)
-
 def characteristicLift {N : ℕ} (hN : 0 < N) (c : Characteristic g 2) : Characteristic g N :=
   (fun j => ⟨N / 2 * (c.1 j : ℕ), lt_of_le_of_lt (Nat.mul_le_mul_left _ (Nat.le_of_lt_succ (c.1 j).isLt))
       (by omega)⟩,

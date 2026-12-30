@@ -18,10 +18,6 @@ variable {p : ℕ} {A A' K K' : Type*} [CommRing A] [CommRing A'] [CommRing K] [
 theorem map_carry (φ : K →+* K') (a b : K) : φ (carry p a b) = carry p (φ a) (φ b) := by
   simp [carry]
 
-theorem add_pow_eq_carry (hp : p.Prime) (a b : K) :
-    (a + b) ^ p = a ^ p + b ^ p + p * carry p a b :=
-  add_pow_prime_eq' hp a b
-
 theorem carry_zero_left (b : K) : carry p 0 b = 0 :=
   Finset.sum_eq_zero fun i hi => by
     rw [zero_pow (Finset.mem_Ioo.1 hi).1.ne', zero_mul, zero_mul]
@@ -35,11 +31,6 @@ theorem map_zero (h : IsJet p π ε δ) : δ 0 = 0 := by
   rw [add_zero, π.map_zero, carry_zero_left, mul_zero, sub_zero] at this
   exact left_eq_add.1 this
 
-theorem map_one (h : IsJet p π ε δ) : δ 1 = 0 := by
-  have := h.map_mul 1 1
-  rw [mul_one, π.map_one, one_pow, one_mul] at this
-  exact left_eq_add.1 this
-
 theorem add (h : IsJet p π ε δ) (h' : IsJet p π ε' δ') :
     IsJet p π (ε + ε') fun a => δ a + δ' a :=
   ⟨fun a b => by rw [h.map_add, h'.map_add]; ring, fun a b => by rw [h.map_mul, h'.map_mul]; ring⟩
@@ -47,9 +38,6 @@ theorem add (h : IsJet p π ε δ) (h' : IsJet p π ε' δ') :
 theorem sub (h : IsJet p π ε δ) (h' : IsJet p π ε' δ') :
     IsJet p π (ε - ε') fun a => δ a - δ' a :=
   ⟨fun a b => by rw [h.map_add, h'.map_add]; ring, fun a b => by rw [h.map_mul, h'.map_mul]; ring⟩
-
-theorem const_mul (h : IsJet p π ε δ) (t : K) : IsJet p π (t * ε) fun a => t * δ a :=
-  ⟨fun a b => by rw [h.map_add]; ring, fun a b => by rw [h.map_mul]; ring⟩
 
 theorem sum {ι : Type*} (s : Finset ι) (t w : ι → K) (γ : ι → A → K)
     (h : ∀ i ∈ s, IsJet p π (w i) (γ i)) :
@@ -67,28 +55,5 @@ theorem map (h : IsJet p π ε δ) (φ : K →+* K') : IsJet p (φ.comp π) (φ 
   ⟨fun a b => by simp [h.map_add, map_carry], fun a b => by simp [h.map_mul]⟩
 
 end IsJet
-
-theorem isJet_derivation_pow [Fact p.Prime] [CharP K p] {B : Type*} [CommRing B] [Algebra B A]
-    (π : A →+* K) (D : Derivation B A A) : IsJet p π 0 fun a => π (D a) ^ p :=
-  ⟨fun a b => by simp [add_pow_char], fun a b => by simp [add_pow_char, mul_pow]⟩
-
-theorem isJet_fermatQuotient [hp : Fact p.Prime] [CharP K p] :
-    IsJet p (Int.castRingHom K) 1 fun n : ℤ => (((n - n ^ p) / p : ℤ) : K) := by
-  have hp0 : (p : ℤ) ≠ 0 := by exact_mod_cast hp.out.ne_zero
-  have hd : ∀ n : ℤ, (p : ℤ) * ((n - n ^ p) / p) = n - n ^ p := fun n =>
-    Int.mul_ediv_cancel' ((ZMod.intCast_zmod_eq_zero_iff_dvd _ p).1 (by simp))
-  refine ⟨fun a b => ?_, fun a b => ?_⟩
-  · have : (a + b - (a + b) ^ p) / p = (a - a ^ p) / p + (b - b ^ p) / p - carry p a b := by
-      refine mul_left_cancel₀ hp0 ?_
-      rw [mul_sub, mul_add, hd, hd, hd, add_pow_eq_carry hp.out]; ring
-    rw [this, ← map_carry]; simp
-  · have : (a * b - (a * b) ^ p) / p = a ^ p * ((b - b ^ p) / p) + b ^ p * ((a - a ^ p) / p) +
-        p * ((a - a ^ p) / p * ((b - b ^ p) / p)) := by
-      refine mul_left_cancel₀ hp0 ?_
-      have ha := hd a
-      have hb := hd b
-      rw [hd]
-      linear_combination (-b ^ p - p * ((b - b ^ p) / p)) * ha - a * hb + mul_pow a b p * (-1)
-    rw [this]; simp
 
 end AbcNumberFields.ThetaHeights.Section

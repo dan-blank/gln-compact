@@ -31,10 +31,6 @@ private def coeffSubring (ι : Type*) (K : Subfield ℂ) : Subring (MvPolynomial
     rw [coeff_neg]
     exact K.neg_mem (ha m)
 
-private lemma mem_coeffSubring {ι : Type*} {K : Subfield ℂ} {R : MvPolynomial ι ℂ} :
-    R ∈ coeffSubring ι K ↔ ∀ m, R.coeff m ∈ K :=
-  Iff.rfl
-
 private lemma C_mem_coeffSubring {ι : Type*} {K : Subfield ℂ} {a : ℂ} (ha : a ∈ K) :
     (C a : MvPolynomial ι ℂ) ∈ coeffSubring ι K := by
   classical

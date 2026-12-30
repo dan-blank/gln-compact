@@ -131,36 +131,6 @@ structure Reduction (k : Type) [Field k] where
 
 attribute [instance] Reduction.redRing Reduction.redDomain Reduction.redAlgebra Reduction.graded
 
-def setting {k : Type} [Field k] (ρ : F.Reduction k) : Section.Setting k where
-  Base := R
-  Red := ρ.Red
-  Chart := F.Coordinate
-  Func := Fin F.order → F.Coordinate
-  Form := (Fin g → F.Covector) × Fin g × F.Form
-  Frame := F.Frame
-  Coord := F.Member
-  dim := g
-  order := F.order
-  formOrder := F.order + 2
-  rank := F.rank
-  red := ρ.red
-  grade := ρ.grade
-  frame := F.frame
-  jacobian := F.jacobian
-  jacobianDegree := F.jacobianDegree
-  jacobian_mem f := ρ.red_mem _ _ (F.scale_jacobian f)
-  funcDegree := 0
-  formDegree := F.formDegree + F.volumeDegree + (g - 1 : ℤ) * F.covectorDegree
-  volumeDegree := -F.volumeDegree
-
 end GradedFamily
-
-def AtlasOfFamily : Prop :=
-  ∀ (R K : Type) [CommRing R] [IsNoetherianRing R] [Field K] [CharZero K] [Algebra R K] (g : ℕ), 0 < g →
-    ∀ (F : GradedFamily R K g) (k : Type) [Field k] (ρ : F.Reduction k), Nonempty F.Open →
-      ∃ 𝒜 : Section.Atlas (F.setting ρ),
-        (∀ (A : Type) [CommRing A] (x : ρ.Red →+* A) i E,
-          IsUnit (x (ρ.red (F.den i * F.minor E))) → ρ.red (F.minor E) ≠ 0 → 𝒜.Covers x) ∧
-        ∀ (A : Type) [Field A] (x : ρ.Red →+* A) i, x (ρ.red (F.den i)) ≠ 0 → 𝒜.Regular x
 
 end AbcNumberFields.ThetaHeights

@@ -17,10 +17,6 @@ def siegelCoord (X : Matrix (Fin g) (Fin g) ℂ) (q : SiegelIndex g) : ℂ :=
 def siegelSubst (Q : Matrix (Fin g) (Fin g) ℂ) : Matrix (SiegelIndex g) (SiegelIndex g) ℂ :=
   Matrix.of fun q p => siegelCoord (Qᵀ * siegelDirection p * Q) q
 
-theorem siegelSubst_apply (Q : Matrix (Fin g) (Fin g) ℂ) (q p : SiegelIndex g) :
-    siegelSubst Q q p = siegelCoord (Qᵀ * siegelDirection p * Q) q :=
-  rfl
-
 private lemma siegelDirection_apply (p : SiegelIndex g) (a b : Fin g) :
     siegelDirection p a b =
       (if p.1.1 = a ∧ p.1.2 = b then 1 else 0) + (if p.1.2 = a ∧ p.1.1 = b then 1 else 0) := by

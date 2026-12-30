@@ -116,8 +116,4 @@ theorem reducesTo_siegelDenom (g : ℕ) {M : ℕ} (hM : 0 < M) (h4 : 4 ∣ M) : 
     exact reducesTo_succ hM h4 (one_div_pos.mpr (Nat.cast_pos.mpr (jacobiDenom_pos _)))
       fun _ hJ => hJ.bounds_of_jacobiDenom
 
-theorem exactReduction : ExactReduction := fun g =>
-  ⟨1 / siegelDenom g, one_div_pos.mpr (Nat.cast_pos.mpr (by unfold siegelDenom; positivity)),
-    fun _ hM h4 => reducesTo_siegelDenom g hM h4⟩
-
 end AbcNumberFields.ThetaHeights

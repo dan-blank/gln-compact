@@ -212,14 +212,4 @@ theorem nearMax_translate_of_levelGood {g M : ℕ} {c : ℝ} (hL : LevelGood g c
       _ = ‖y'.1 none‖ ^ d * ‖G.1 x₀‖ := by rw [hGy', norm_mul, norm_pow]
   · exact (hs G hGs z).trans (mul_le_mul_of_nonneg_right (hle G (hmem _ G hGT hGF)) (hden z))
 
-theorem exists_nearMax_translate (h : ExactReduction) (g : ℕ) : ∃ (c : ℝ) (M₀ : ℕ), 0 < c ∧
-    ∀ M : ℕ, M₀ ≤ M → 0 < M → 4 ∣ M → ∀ (d : ℕ) (F : BaseRing g), F ∈ formSpan g M d → F ≠ 0 →
-      ∃ (Γ : ThetaSymmetry g M) (G : BaseRing g) (x₀ : baseOpen g) (S : ℝ),
-        G ∈ formSpan g M d ∧ Γ.pullback G = F ∧ x₀.1 none = 1 ∧ SiegelSet c (baseMatrix x₀.1) ∧ G.1 x₀ ≠ 0 ∧
-        S / 2 * ‖fun a => (thetaNull M a).1 x₀‖ ^ d ≤ ‖G.1 x₀‖ ∧
-        ∀ y : baseOpen g, ‖G.1 y‖ ≤ S * ‖fun a => (thetaNull M a).1 y‖ ^ d := by
-  obtain ⟨c, M₀, hL⟩ := exists_levelGood h g
-  have hc : 0 < c := (hL (4 * (M₀ + 1)) (by omega) (by omega) (dvd_mul_right 4 _)).pos_c
-  exact ⟨c, M₀, hc, fun M hMM hM h4 => nearMax_translate_of_levelGood (hL M hMM hM h4)⟩
-
 end AbcNumberFields.ThetaHeights

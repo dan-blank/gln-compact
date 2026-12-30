@@ -57,11 +57,4 @@ theorem exists_le_norm_thetaConstant_of_analyticGood {g M : ℕ} {c : ℝ} (hM :
     _ ≤ 1 * ‖thetaConstant M τ c₀‖ := mul_le_mul_of_nonneg_right hl (norm_nonneg _)
     _ = ‖thetaConstant M τ c₀‖ := one_mul _
 
-theorem exists_le_norm_thetaConstant (g : ℕ) {c : ℝ} (hc : 0 < c) : ∃ (M₀ : ℕ) (c₀ : ℝ), 0 < c₀ ∧
-    ∀ M : ℕ, M₀ ≤ M → 0 < M → ∀ τ : Matrix (Fin g) (Fin g) ℂ, SiegelSet c τ →
-      ∃ a : Characteristic g M, c₀ ≤ ‖thetaConstant M τ a‖ := by
-  obtain ⟨M₀, hM₀⟩ := exists_analyticGood g hc
-  exact ⟨M₀, 1 / 2, by norm_num, fun M hM hM0 =>
-    exists_le_norm_thetaConstant_of_analyticGood hM0 (hM₀ M hM)⟩
-
 end AbcNumberFields.ThetaHeights

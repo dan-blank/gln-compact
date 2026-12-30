@@ -29,17 +29,12 @@ def levelMoment (s : Multiset (Fin g)) (M : ℕ) (τ : Matrix (Fin g) (Fin g) �
     (c : Characteristic g M) : ℂ :=
   thetaMoment s τ (fun j => ((c.1 j : ℕ) : ℝ) / M) fun j => z j + ((c.2 j : ℕ) : ℂ) / M
 
-def imTrace (τ : Matrix (Fin g) (Fin g) ℂ) : ℝ := ∑ j, (τ j j).im
-
 def SiegelSet (c : ℝ) (τ : Matrix (Fin g) (Fin g) ℂ) : Prop :=
   Siegel τ ∧ (∀ x : Fin g → ℝ, c * ∑ j, (τ j j).im * x j ^ 2 ≤ x ⬝ᵥ τ.map Complex.im *ᵥ x) ∧
     (∀ j, c ≤ (τ j j).im) ∧ ∀ i j, c * |(τ i j).im| ≤ (τ i i).im
 
 def InQuarterClass {M : ℕ} (c : Characteristic g M) (s : Characteristic g 2) : Prop :=
   ∀ j, (c.1 j : ℕ) % (M / 2) = s.1 j * (M / 4) ∧ (c.2 j : ℕ) % (M / 2) = s.2 j * (M / 4)
-
-def IsTransversal {M : ℕ} (σ : Characteristic g 2 → Characteristic g M) : Prop :=
-  ∀ s, InQuarterClass (σ s) s
 
 def transversalProduct (M : ℕ) (τ : Matrix (Fin g) (Fin g) ℂ) (σ : Characteristic g 2 → Characteristic g M) : ℂ :=
   ∏ s, thetaConstant M τ (σ s)

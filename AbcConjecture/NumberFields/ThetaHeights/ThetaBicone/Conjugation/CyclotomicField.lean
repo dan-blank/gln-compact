@@ -7,14 +7,6 @@ noncomputable section
 
 namespace AbcNumberFields.ThetaHeights
 
-private theorem levelRootOfUnity_eq_pow (M k : ℕ) :
-    levelRootOfUnity M k = levelRootOfUnity M 1 ^ k := by
-  unfold levelRootOfUnity
-  rw [← Complex.exp_nat_mul]
-  congr 1
-  push_cast
-  ring
-
 private theorem levelRootOfUnity_isPrimitiveRoot {M : ℕ} (hM : 0 < M) :
     IsPrimitiveRoot (levelRootOfUnity M 1) (M ^ 2) := by
   have h := Complex.isPrimitiveRoot_exp (M ^ 2) (pow_ne_zero 2 hM.ne')

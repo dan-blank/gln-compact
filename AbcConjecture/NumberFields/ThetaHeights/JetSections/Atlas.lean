@@ -42,9 +42,6 @@ attribute [instance] Setting.baseRing Setting.redRing Setting.redAlgebra Setting
 
 variable {k : Type} [Field k]
 
-abbrev Setting.Label (𝒮 : Setting k) : Type :=
-  (Fin 𝒮.rank → 𝒮.Func) × (Fin 𝒮.dim ⊕ Fin 𝒮.rank → 𝒮.Form)
-
 def Setting.weight (𝒮 : Setting k) (p : ℕ) : ℤ :=
   𝒮.rank * 𝒮.funcDegree + (𝒮.dim + 𝒮.rank) * 𝒮.formDegree +
     p * (𝒮.volumeDegree + 𝒮.dim * 𝒮.jacobianDegree)
@@ -123,44 +120,6 @@ def Covers (x : 𝒮.Red →+* A) : Prop :=
   ∃ s : Set A, Ideal.span s = ⊤ ∧ ∀ c ∈ s, ∃ (a : 𝒜.Index) (y : 𝒜.Loc a →+* Localization.Away c),
     ∀ w, y ((𝒜.loc a).coord w) = algebraMap A _ (x w)
 
-def Regular (x : 𝒮.Red →+* A) : Prop :=
-  ∃ (a : 𝒜.Index) (y : 𝒜.Loc a →+* A), (∀ w, y ((𝒜.loc a).coord w) = x w) ∧
-    (∃ e : (𝒜.loc a).datum.chart (𝒜.loc a).datum.origin →+* A,
-      ∀ w, e (algebraMap _ _ w) = y w) ∧
-    ∃ β : Fin 𝒮.rank → 𝒮.Func, LinearIndependent A fun b => (𝒜.loc a).marking.values y
-      ((𝒜.loc a).datum.differential ((𝒜.loc a).marking.func (β b)))
-
 end Atlas
-
-noncomputable def Setting.value (𝒮 : Setting k) {A : Type} [CommRing A] (x : 𝒮.Red →+* A)
-    (δ : 𝒮.Base → A) (f : 𝒮.Frame) (P : MvPolynomial 𝒮.Coord 𝒮.Red) : A :=
-  eval₂ x (fun i => δ (𝒮.frame f i)) P
-
-structure Atlas.IsSection {𝒮 : Setting k} (𝒜 : Atlas 𝒮) (p : ℕ)
-    (P : 𝒮.Frame → MvPolynomial 𝒮.Coord 𝒮.Red) : Prop where
-  totalDegree_le : ∀ f, (P f).totalDegree ≤ 𝒮.dim
-  coeff_mem : ∀ f (I : 𝒮.Coord →₀ ℕ), (P f).coeff I = 0 ∨
-    ∃ d : ℕ, (d : ℤ) + p * (I.degree : ℕ) = 𝒮.weight p ∧ (P f).coeff I ∈ 𝒮.grade d
-  translate : ∀ f (A : Type) [CommRing A] (x : 𝒮.Red →+* A) (t : 𝒮.Coord → A) (z : A),
-    eval₂ x (fun i => t i + z * x (𝒮.red (𝒮.frame f i)) ^ p) (P f) = eval₂ x t (P f)
-  cross : ∀ (A : Type) [CommRing A] (x : 𝒮.Red →+* A) (δ : 𝒮.Base → A), 𝒜.Covers x →
-    IsJet p (x.comp 𝒮.red) 1 δ → ∀ f f',
-      x (𝒮.red (𝒮.jacobian f')) ^ (p * 𝒮.dim) * 𝒮.value x δ f (P f) =
-        x (𝒮.red (𝒮.jacobian f)) ^ (p * 𝒮.dim) * 𝒮.value x δ f' (P f')
-
-def SectionsExist : Prop :=
-  ∀ (p : ℕ) [Fact p.Prime] (k : Type) [Field k] [CharP k p] [Infinite k] (𝒮 : Setting k)
-    (𝒜 : Atlas 𝒮), ∃ P : 𝒮.Label → 𝒮.Frame → MvPolynomial 𝒮.Coord 𝒮.Red,
-      (∀ l, 𝒜.IsSection p (P l)) ∧
-      ∀ (A : Type) [Field A] (x : 𝒮.Red →+* A) (t : 𝒮.Coord → A) (f : 𝒮.Frame), 𝒜.Regular x →
-        x (𝒮.red (𝒮.jacobian f)) ≠ 0 → ∃ l, eval₂ x t (P l f) ≠ 0
-
-def SectionAtPoints : Prop :=
-  ∀ (p : ℕ) [Fact p.Prime] (k : Type) [Field k] [CharP k p] [Infinite k] (𝒮 : Setting k)
-    (𝒜 : Atlas 𝒮) (D : Type) [Finite D] (A : D → Type) [∀ j, Field (A j)]
-    [∀ j, Algebra k (A j)] (x : ∀ j, 𝒮.Red →ₐ[k] A j) (t : ∀ j, 𝒮.Coord → A j)
-    (f : D → 𝒮.Frame), (∀ j, 𝒜.Regular (x j : 𝒮.Red →+* A j)) →
-    (∀ j, x j (𝒮.red (𝒮.jacobian (f j))) ≠ 0) →
-      ∃ P, 𝒜.IsSection p P ∧ ∀ j, eval₂ (x j : 𝒮.Red →+* A j) (t j) (P (f j)) ≠ 0
 
 end AbcNumberFields.ThetaHeights.Section

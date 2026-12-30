@@ -28,9 +28,6 @@ def RelationsAt (g M s : ℕ) : Prop := (∀ a : Characteristic g M, FormRelated
     Related s {d : (ℂ × ℂ) × Matrix (Fin g) (Fin g) ℂ × (Fin g → ℂ) | Siegel d.2.1}
       (Sum.elim (fun i d => d.1.1 * thetaConstant M d.2.1 (f i)) fun j d => d.1.2 * thetaFunction M d.2.1 d.2.2 (c j))
 
-def RelationsWith (M₀ G : ℕ → ℕ) : Prop :=
-  ∀ g, 0 < M₀ g ∧ ∀ M, 0 < M → M₀ g ∣ M → RelationsAt g M (G (g + M))
-
 def SlopeVanishing (g M C : ℕ) : Prop :=
   ∀ (d : ℕ) (F : BaseRing g), F ∈ formSpan g M d →
     (∀ (Γ : ThetaSymmetry g M) (G : BaseRing g), G ∈ formSpan g M d → Γ.pullback G = F →
@@ -78,8 +75,5 @@ def levelSize (slope : ℕ → ℕ → ℕ) (g M : ℕ) : ℕ :=
     formSize (g + 1) M 1 (2 ^ (g + 1)) 0 (max 1 (slope (g + 1) M)) 1
 
 def relationsLevel (level : ℕ → ℕ) (g : ℕ) : ℕ := level g * level (g + 1)
-
-def relationsSize (slope : ℕ → ℕ → ℕ) (t : ℕ) : ℕ :=
-  ∑ g ∈ Finset.range (t + 2), ∑ M ∈ Finset.range (t + 1), levelSize slope g M
 
 end AbcNumberFields.ThetaHeights.Relations

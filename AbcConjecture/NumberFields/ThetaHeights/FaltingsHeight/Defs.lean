@@ -28,23 +28,6 @@ def smul (m : TopFormModel L K g) (c : L) (hc : c ≠ 0) : TopFormModel L K g wh
 def form (m : TopFormModel L K g) : ⋀[K]^g Ω[K⁄L] :=
   (m.coeff : K) • exteriorPower.ιMulti K g fun j => KaehlerDifferential.D L K (m.coord j : K)
 
-def SameForm (m m' : TopFormModel L K g) : Prop := m.form = m'.form
-
-end TopFormModel
-
-namespace TopFormModel
-
-variable {g : ℕ} {L K : Type} [Field L] [NumberField L] [Field K] [Algebra L K] (m : TopFormModel L K g)
-
-open IsDedekindDomain NumberField
-
-def finNormAt {L' K' : Type} [Field L'] [NumberField L'] [Algebra L L'] [Field K'] [Algebra L K']
-    [Algebra L' K'] [Algebra K K'] (w : HeightOneSpectrum (𝓞 L)) (w' : HeightOneSpectrum (𝓞 L')) :
-    Set ℝ :=
-  {s : ℝ | ∃ O : ValuationSubring K', (∀ c : L', algebraMap L' K' c ∈ O ↔ w'.valuation L' c ≤ 1) ∧
-    (∀ a : K', ∃ k : ℕ, algebraMap L K' ((Ideal.absNorm w.asIdeal : L) ^ k) * a ∈ O) ∧
-    (m.logNormSet w w' O).Nonempty ∧ BddBelow (m.logNormSet w w' O) ∧ s = sInf (m.logNormSet w w' O)}
-
 end TopFormModel
 
 end AbcNumberFields.ThetaHeights

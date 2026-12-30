@@ -66,35 +66,11 @@ def GeneratorsRegular : Prop :=
     ∀ f : Frame g M, SiegelHolomorphic (fun τ => frameJacobian M τ f) ∧
       ContinuousOn (fun τ => frameJacobian M τ f) (siegelDomain g)
 
-def SiegelIdentity : Prop :=
-  ∀ (g : ℕ) (F : Matrix (Fin g) (Fin g) ℂ → ℂ), SiegelHolomorphic F →
-    ∀ τ₀, Siegel τ₀ → (∀ᶠ τ in 𝓝[{τ | Siegel τ}] τ₀, F τ = 0) → ∀ τ, Siegel τ → F τ = 0
-
-def SiegelComplementPreconnected : Prop :=
-  ∀ (g : ℕ) (F : Matrix (Fin g) (Fin g) ℂ → ℂ), SiegelHolomorphic F →
-    ∀ V : Set (Matrix (Fin g) (Fin g) ℂ), Convex ℝ V → IsOpen V →
-      IsPreconnected {τ | τ ∈ V ∧ Siegel τ ∧ F τ ≠ 0}
-
-def IntegralFractionExtends : Prop :=
-  ∀ (g : ℕ) (σ : Type) [Finite σ] (F : σ → Matrix (Fin g) (Fin g) ℂ → ℂ),
-    (∀ s, SiegelHolomorphic (F s) ∧ ContinuousOn (F s) (siegelDomain g)) →
-    ∀ (P Q : MvPolynomial σ ℂ) (a : Polynomial (MvPolynomial σ ℂ)), a.Monic →
-      (∃ τ, Siegel τ ∧ aeval (fun s => F s τ) Q ≠ 0) →
-      (∀ τ, Siegel τ → aeval (fun s => F s τ) Q ≠ 0 →
-        (a.map (aeval (fun s => F s τ)).toRingHom).eval
-          (aeval (fun s => F s τ) P / aeval (fun s => F s τ) Q) = 0) →
-      ∃ v : Matrix (Fin g) (Fin g) ℂ → ℂ, ContinuousOn v {τ | Siegel τ} ∧
-        ∀ τ, Siegel τ → aeval (fun s => F s τ) Q * v τ = aeval (fun s => F s τ) P
-
 def ThetaMomentRegularOf : Prop := ThetaMomentSummable → ThetaMomentRegular
 
 def ThetaDerivMomentOf : Prop := ThetaMomentRegular → ThetaDerivMoment
 
 def GeneratorsRegularOf : Prop :=
   ThetaMomentRegular → ThetaDerivMoment → SiegelHolomorphicPolynomial → GeneratorsRegular
-
-def IntegralFractionExtendsOf : Prop :=
-  SiegelHolomorphicPolynomial → SiegelIdentity → SiegelComplementPreconnected →
-    IntegralFractionExtends
 
 end AbcNumberFields.ThetaHeights

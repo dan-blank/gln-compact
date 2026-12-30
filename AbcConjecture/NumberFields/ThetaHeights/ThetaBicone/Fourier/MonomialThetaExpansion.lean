@@ -17,10 +17,6 @@ private def thetaTerm (M : ℕ) (τ : Matrix (Fin g) (Fin g) ℂ) (z : Fin g →
   Complex.exp (Real.pi * Complex.I * (u ⬝ᵥ τ *ᵥ u) +
     2 * Real.pi * Complex.I * (u ⬝ᵥ fun j => z j + ((c.2 j : ℕ) : ℂ) / M))
 
-private lemma thetaFunction_eq_tsum (τ : Matrix (Fin g) (Fin g) ℂ) (z : Fin g → ℂ)
-    (c : Characteristic g M) : thetaFunction M τ z c = ∑' n, thetaTerm M τ z c n :=
-  rfl
-
 private lemma hasSum_prod_fin {α : Type*} (k : ℕ) :
     ∀ (f : Fin k → α → ℂ) (a : Fin k → ℂ), (∀ i, Summable fun x => ‖f i x‖) →
       (∀ i, HasSum (f i) (a i)) →

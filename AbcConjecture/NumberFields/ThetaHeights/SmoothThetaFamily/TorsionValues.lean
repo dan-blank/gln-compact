@@ -28,9 +28,6 @@ private def thetaTerm (M : ℕ) (τ : Matrix (Fin g) (Fin g) ℂ) (z : Fin g →
   exp (Real.pi * I * (u ⬝ᵥ τ *ᵥ u) +
     2 * Real.pi * I * (u ⬝ᵥ fun j => z j + ((c.2 j : ℕ) : ℂ) / M))
 
-private lemma thetaFunction_eq_tsum (M : ℕ) (τ : Matrix (Fin g) (Fin g) ℂ) (z : Fin g → ℂ)
-    (c : Characteristic g M) : thetaFunction M τ z c = ∑' n, thetaTerm M τ z c n := rfl
-
 private lemma dotProduct_mulVec_swap {τ : Matrix (Fin g) (Fin g) ℂ} (hτ : τ.IsSymm)
     (u v : Fin g → ℂ) : v ⬝ᵥ τ *ᵥ u = u ⬝ᵥ τ *ᵥ v := by
   rw [dotProduct_mulVec, dotProduct_comm, ← mulVec_transpose, hτ.eq]

@@ -125,44 +125,4 @@ theorem exists_norm_thetaMoment_le (s : Multiset (Fin g)) {c : ℝ} (hc : 0 < c)
   have hsum := Summable.of_nonneg_of_le (fun n => norm_nonneg _) hle (hC a).1
   exact (norm_tsum_le_tsum_norm hsum).trans ((hsum.tsum_le_tsum hle (hC a).1).trans (hC a).2)
 
-theorem exists_norm_thetaMoment_le_exp (g : ℕ) {c : ℝ} (hc : 0 < c) :
-    ∃ C c' : ℝ, 0 < c' ∧ ∀ τ : Matrix (Fin g) (Fin g) ℂ, SiegelSet c τ → ∀ a b : Fin g → ℝ,
-      (∀ (j : Fin g) (n : ℤ), 1 / 4 ≤ |(n : ℝ) + a j|) →
-        ‖thetaMoment 0 τ a fun j => (b j : ℂ)‖ ≤ C * Real.exp (-c' * imTrace τ) := by
-  have hδ : 0 < Real.pi * c ^ 2 / 2 := by positivity
-  obtain ⟨C, hC⟩ := exists_tsum_gaussWeight_le (g := g) 0 hδ
-  refine ⟨C, Real.pi * c / 32, by positivity, fun τ hτ a b ha => ?_⟩
-  set E := Real.exp (-(Real.pi * c / 32) * imTrace τ) with hE
-  have hle : ∀ n : Fin g → ℤ, ‖monomialWeight 0 (fun j => n j + a j) *
-      thetaTerm τ (fun j => (b j : ℂ)) (fun j => n j + a j)‖ ≤
-        E * gaussWeight 0 (Real.pi * c ^ 2 / 2) a n := by
-    intro n
-    have hw : monomialWeight (0 : Multiset (Fin g)) (fun j => n j + a j) = 1 := by simp [monomialWeight]
-    rw [hw, one_mul, norm_thetaTerm_real, hE, gaussWeight, pow_zero, one_mul, ← Real.exp_add,
-      Real.exp_le_exp]
-    have hY := hτ.2.1 fun j => (n j : ℝ) + a j
-    have hj : ∀ j, c / 32 * (τ j j).im + c ^ 2 / 2 * ((n j : ℝ) + a j) ^ 2 ≤
-        c * ((τ j j).im * ((n j : ℝ) + a j) ^ 2) := by
-      intro j
-      have h1 : 1 / 16 ≤ ((n j : ℝ) + a j) ^ 2 := by
-        have := ha j (n j)
-        nlinarith [sq_abs ((n j : ℝ) + a j), abs_nonneg ((n j : ℝ) + a j)]
-      have h2 := hτ.2.2.1 j
-      nlinarith [mul_nonneg (mul_nonneg hc.le (by linarith : (0 : ℝ) ≤ (τ j j).im))
-        (by linarith : (0 : ℝ) ≤ ((n j : ℝ) + a j) ^ 2 - 1 / 16),
-        mul_nonneg (mul_nonneg hc.le (sq_nonneg ((n j : ℝ) + a j)))
-          (by linarith : (0 : ℝ) ≤ (τ j j).im - c)]
-    have hsum := Finset.sum_le_sum fun j (_ : j ∈ Finset.univ) => hj j
-    rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum, ← Finset.mul_sum] at hsum
-    simp only [imTrace]
-    nlinarith [Real.pi_pos]
-  have hG : Summable fun n => E * gaussWeight 0 (Real.pi * c ^ 2 / 2) a n := (hC a).1.mul_left E
-  have hsum := Summable.of_nonneg_of_le (fun n => norm_nonneg _) hle hG
-  calc ‖thetaMoment 0 τ a fun j => (b j : ℂ)‖
-      ≤ ∑' n, E * gaussWeight 0 (Real.pi * c ^ 2 / 2) a n :=
-        (norm_tsum_le_tsum_norm hsum).trans (hsum.tsum_le_tsum hle hG)
-    _ = E * ∑' n, gaussWeight 0 (Real.pi * c ^ 2 / 2) a n := tsum_mul_left
-    _ ≤ E * C := mul_le_mul_of_nonneg_left (hC a).2 (Real.exp_pos _).le
-    _ = C * E := mul_comm _ _
-
 end AbcNumberFields.ThetaHeights

@@ -48,24 +48,4 @@ theorem thetaChiNonvanishing_of_stages (hH : HalfPeriodsNoCommonZero)
     (hO : ThetaChiNonvanishingOf) : ThetaChiNonvanishing :=
   hO hH
 
-theorem thetaBiconeImage_of_stages (hA : SymplecticActionSiegel) (hM : MinkowskiReduction)
-    (hD : ImagDetMaximum) (hR : SiegelReductionOf) (hMem : LevelThetaMem) (hSpan : LevelThetaSpan)
-    (hN : ThetaFunctionNonzero) (hT : ThetaFunctionTransformationOf)
-    (hS : ThetaConstantSmooth) (hRed : FrameJacobianNonvanishingReduced)
-    (hTr : FrameJacobianTransportOf) (hF : FrameJacobianNonvanishingOf)
-    (hChi : ChiDecayReduced) (hHalf : HalfPeriodsNoCommonZero) (hFS : ThetaFunctionSmooth)
-    (hZR : ZJacobianNonvanishingReduced) (hZ : ZJacobianNonvanishingOf)
-    (hBC : ThetaBiconeClosedOffOf) (hBP : ThetaBiconeIdealPrimeOf)
-    (hBTd : ThetaBiconeTrdegBound) (hG : GraphPresentationExists)
-    (hDens : ZeroLocusClosureOffDisc) (hH : HypersurfaceComplementConnected)
-    (hL : LinewisePolynomial) (hMc : MonicCoverConnectedOf) (hI : ImmersionOpenIntoGraph)
-    (hImg : ThetaBiconeImageOf) : ThetaBiconeImage :=
-  hImg (hBP hFS) hBTd
-    (frameJacobianNonvanishing_of_stages hA hM hD hR hMem hSpan hN hT hS hRed hTr hF)
-    (hZ hA (siegelReduction_of_stages hA hM hD hR)
-      (thetaFunctionTransformation_of_stages hA hMem hSpan hN hT) hFS hZR) hS hFS
-    (hBC hA (siegelReduction_of_stages hA hM hD hR)
-      (thetaFunctionTransformation_of_stages hA hMem hSpan hN hT) hFS hChi hHalf)
-    hG hDens (hMc hH hL) hI
-
 end AbcNumberFields.ThetaHeights

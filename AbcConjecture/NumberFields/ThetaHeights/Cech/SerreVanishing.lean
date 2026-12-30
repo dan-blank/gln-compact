@@ -1,5 +1,9 @@
 module
-public import AbcConjecture.NumberFields.ThetaHeights.Cech.Charts
+public import Mathlib.RingTheory.Localization.Away.Basic
+public import Mathlib.RingTheory.Ideal.Quotient.Operations
+public import AbcConjecture.NumberFields.ThetaHeights.Cech.Defs
+public import Mathlib.RingTheory.Flat.EquationalCriterion
+public import Mathlib.RingTheory.Noetherian.Basic
 public import Mathlib.RingTheory.TensorProduct.Basic
 
 @[expose] public section
@@ -45,45 +49,5 @@ def SerreVanishing : Prop :=
     (∀ c, Module.Flat B (Localization.Away (Ideal.Quotient.mk 𝔞 (X c)))) →
     ∃ n₀ : ℕ, ∀ (B' ν : Type) [CommRing B'] [Algebra B B'] (q m : ℕ), n₀ ≤ m →
       Vanish (quotientVariable 𝔞 (ν →₀ B')) (quotientDegree 𝔞 (ν →₀ B')) q m
-
-def IdealPresentation : Prop :=
-  ∀ (ι B : Type u) [Fintype ι] [CommRing B] [IsNoetherianRing B] (𝔞 : Ideal (MvPolynomial ι B)),
-    (∀ G ∈ 𝔞, ∀ m, homogeneousComponent m G ∈ 𝔞) →
-    ∃ C : GradedFreeComplex ι B, C.rank 0 = 1 ∧ (∀ k, C.twist 0 k = 0) ∧
-      (∀ v : Fin (C.rank 0) → MvPolynomial ι B, (∃ u, (C.diff 0).mulVec u = v) ↔ ∀ k, v k ∈ 𝔞) ∧
-      ∀ j d₀, C.ExactFrom j d₀
-
-def IdealPresentationOf : Prop := ResolutionExists.{u} → IdealPresentation.{u}
-
-def PresentationBaseChange : Prop :=
-  ∀ (ι B B' : Type u) [CommRing B] [CommRing B'] (φ : B →+* B') (C : GradedFreeComplex ι B)
-    (𝔞 : Ideal (MvPolynomial ι B)),
-    (∀ v : Fin (C.rank 0) → MvPolynomial ι B, (∃ u, (C.diff 0).mulVec u = v) ↔ ∀ k, v k ∈ 𝔞) →
-    ∀ v : Fin (C.rank 0) → MvPolynomial ι B',
-      (∃ u, ((C.baseChange φ).diff 0).mulVec u = v) ↔ ∀ k, v k ∈ 𝔞.map (MvPolynomial.map φ)
-
-def VanishOfCechExact : Prop :=
-  ∀ (ι B : Type u) [Fintype ι] [LinearOrder ι] [CommRing B] (C : GradedFreeComplex ι B)
-    (𝔞 : Ideal (MvPolynomial ι B)), C.rank 0 = 1 → (∀ k, C.twist 0 k = 0) →
-    (∀ v : Fin (C.rank 0) → MvPolynomial ι B, (∃ u, (C.diff 0).mulVec u = v) ↔ ∀ k, v k ∈ 𝔞) →
-    ∀ q m : ℕ, C.CechExactAt 0 q m →
-      Vanish (fun c => LinearMap.mulLeft B (Ideal.Quotient.mk 𝔞 (X c)))
-        (fun m => LinearMap.range ((Ideal.Quotient.mkₐ B 𝔞).toLinearMap ∘ₗ
-          (homogeneousSubmodule ι B m).subtype)) q m
-
-def VanishBaseChangeFree : Prop :=
-  ∀ (ι B B' ν : Type u) [Fintype ι] [LinearOrder ι] [CommRing B] [CommRing B'] [Algebra B B']
-    (𝔞 : Ideal (MvPolynomial ι B)) (q m : ℕ),
-    Vanish (fun c => LinearMap.mulLeft B'
-        (Ideal.Quotient.mk (𝔞.map (MvPolynomial.map (algebraMap B B'))) (X c)))
-      (fun m => LinearMap.range
-        ((Ideal.Quotient.mkₐ B' (𝔞.map (MvPolynomial.map (algebraMap B B')))).toLinearMap ∘ₗ
-          (homogeneousSubmodule ι B' m).subtype)) q m →
-    Vanish (quotientVariable 𝔞 (ν →₀ B')) (quotientDegree 𝔞 (ν →₀ B')) q m
-
-def VanishNoVariables : Prop :=
-  ∀ (ι B B' ν : Type u) [LinearOrder ι] [IsEmpty ι] [CommRing B] [CommRing B'] [Algebra B B']
-    (𝔞 : Ideal (MvPolynomial ι B)) (q m : ℕ), 1 ≤ m →
-    Vanish (quotientVariable 𝔞 (ν →₀ B')) (quotientDegree 𝔞 (ν →₀ B')) q m
 
 end AbcNumberFields.ThetaHeights.Cech

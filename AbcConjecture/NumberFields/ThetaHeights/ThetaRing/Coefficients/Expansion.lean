@@ -62,12 +62,6 @@ private lemma norm_coeffPhase (M : ℕ) (k : ℤ) (n : SiegelIndex g → ℤ) (v
 private lemma coeffPhase_zero (M : ℕ) (k : ℤ) (n : SiegelIndex g → ℤ) : coeffPhase M k n 0 = 1 := by
   simp [coeffPhase]
 
-private lemma continuous_coeffPoint : Continuous (coeffPoint (g := g)) := by
-  refine continuous_pi fun t => ?_
-  cases t with
-  | none => simp only [coeffPoint, Option.elim]; fun_prop
-  | some p => simp only [coeffPoint, Option.elim]; fun_prop
-
 private lemma seriesTerm_coeffPoint_mul (M d d₀ : ℕ) (m m₀ : SiegelIndex g → ℤ)
     (v : ℝ × (SiegelIndex g → ℝ)) :
     seriesTerm M d m (coeffPoint v) * exp (-(d₀ * v.1 * I)) *
@@ -193,21 +187,6 @@ theorem seriesCoeff_eq_tsum {M : ℕ} (hM : 0 < M) {F : BaseRing g} {I : Type} {
     field_simp
   · simp
 
-theorem IsThetaSeries.seriesCoeff_mem {L : Subfield ℂ} {M : ℕ} (hM : 0 < M) {F : BaseRing g}
-    (hF : IsThetaSeries L M F) (d : ℕ) (m : SiegelIndex g → ℤ) : seriesCoeff M d m F ∈ L := by
-  classical
-  obtain ⟨J, d', m', a, haL, hm, hfin, hF'⟩ := hF
-  rw [seriesCoeff_eq_tsum hM hm hfin hF' d m]
-  have hfs := hfin d (exponentTrace m).toNat
-  rw [tsum_eq_sum (s := hfs.toFinset) fun i hi => ?_]
-  · exact Subfield.sum_mem _ fun i _ => by
-      split_ifs
-      exacts [haL i, L.zero_mem]
-  · simp only [Set.Finite.mem_toFinset] at hi
-    simp only [ite_eq_right_iff, and_imp]
-    rintro h1 rfl
-    exact absurd ⟨h1.le, Int.self_le_toNat _⟩ hi
-
 theorem IsThetaSeries.seriesCoeff_eq_zero_of_not_admissible {L : Subfield ℂ} {M : ℕ} (hM : 0 < M)
     {F : BaseRing g} (hF : IsThetaSeries L M F) (d : ℕ) {m : SiegelIndex g → ℤ} (hm : ¬ IsAdmissibleExponent m) :
     seriesCoeff M d m F = 0 := by
@@ -248,13 +227,5 @@ theorem IsThetaSeries.hasSum_seriesCoeff {L : Subfield ℂ} {M : ℕ} (hM : 0 < 
   refine Summable.of_nonneg_of_le (fun q => norm_nonneg _) (fun q => ?_) h2.summable
   rw [← exists_place_above₆ q]
   exact norm_tsum_le_tsum_norm (hsum.subtype _)
-
-theorem IsThetaSeries.eq_zero_of_seriesCoeff {M : ℕ} (hM : 0 < M) {F : BaseRing g} (hF : IsThetaSeries ⊤ M F)
-    (h : ∀ d m, seriesCoeff M d m F = 0) : F = 0 := by
-  refine Subtype.ext (funext fun x => ?_)
-  have hx := (hF.hasSum_seriesCoeff hM x).1
-  simp only [h, zero_mul] at hx
-  rw [hx.unique hasSum_zero]
-  rfl
 
 end AbcNumberFields.ThetaHeights

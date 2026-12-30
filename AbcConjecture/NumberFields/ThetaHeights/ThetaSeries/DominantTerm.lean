@@ -238,58 +238,6 @@ private theorem classMomentGood_of_real {c δ A S : ℝ} (hc : 0 < c) (hδ : 0 <
     _ = δ * ‖thetaTerm τ 0 w‖ := mul_comm _ _
 
 
-theorem exists_norm_classMoment_sub_le (g : ℕ) {c δ : ℝ} (hc : 0 < c) (hδ : 0 < δ) :
-    ∃ M₀ : ℕ, ∀ M : ℕ, M₀ ≤ M → ∀ τ : Matrix (Fin g) (Fin g) ℂ, SiegelSet c τ →
-      ∀ (v : Fin g → ℤ), (∀ j, |v j| ≤ 1) → ∀ s : Multiset (Fin g), s.card ≤ 2 →
-        ‖classMoment s M τ (fun j => (v j : ℝ) / M) 0 -
-            monomialWeight s (fun j => (v j : ℝ) / M) * thetaTerm τ 0 fun j => (v j : ℝ) / M‖ ≤
-          δ / M ^ 2 * ‖thetaTerm τ 0 fun j => (v j : ℝ) / M‖ := by
-  obtain ⟨A, hA⟩ : ∃ A : ℝ, A = Real.pi * c ^ 2 / 2 := ⟨_, rfl⟩
-  obtain ⟨S, hS⟩ : ∃ S : ℝ,
-      S = ∑' k : Fin g → ℤ, Real.exp (-(A / 2) * ∑ j, (k j : ℝ) ^ 2 + 2 * ∑ j, |(k j : ℝ)|) := ⟨_, rfl⟩
-  exact ⟨⌈1 + 4 * g / c ^ 2 + 48 * S / (A ^ 3 * δ)⌉₊, fun M hM =>
-    classMomentGood_of_real hc hδ hA hS ((Nat.le_ceil _).trans (by exact_mod_cast hM))⟩
-
-theorem exists_exp_le_norm_thetaTerm (g : ℕ) {c : ℝ} (hc : 0 < c) :
-    ∃ K : ℝ, 0 ≤ K ∧ ∀ (M : ℕ) (τ : Matrix (Fin g) (Fin g) ℂ), SiegelSet c τ →
-      ∀ (v : Fin g → ℤ), (∀ j, |v j| ≤ 1) →
-        Real.exp (-K * imTrace τ / M ^ 2) ≤ ‖thetaTerm τ 0 fun j => (v j : ℝ) / M‖ := by
-  refine ⟨Real.pi * g / c, by positivity, fun M τ hτ v hv => ?_⟩
-  obtain ⟨-, -, -, hoff⟩ := hτ
-  rw [norm_thetaTerm_zero, dotProduct_mulVec_self]
-  apply Real.exp_le_exp.mpr
-  have hu : ∀ i j, |(v i : ℝ) / M * ((v j : ℝ) / M)| ≤ 1 / M ^ 2 := fun i j => by
-    have hvi : |(v i : ℝ)| ≤ 1 := by exact_mod_cast hv i
-    have hvj : |(v j : ℝ)| ≤ 1 := by exact_mod_cast hv j
-    rw [abs_mul, abs_div, abs_div, Nat.abs_cast]
-    calc |(v i : ℝ)| / M * (|(v j : ℝ)| / M) ≤ 1 / M * (1 / M) := by gcongr
-      _ = 1 / M ^ 2 := by ring
-  have hterm : ∀ i j, (τ.map Complex.im) i j * ((v i : ℝ) / M) * ((v j : ℝ) / M) ≤ (τ i i).im / c / M ^ 2 :=
-    fun i j => by
-      have h1 : |(τ i j).im| ≤ (τ i i).im / c := by
-        rw [le_div_iff₀ hc]
-        linarith [hoff i j]
-      calc (τ.map Complex.im) i j * ((v i : ℝ) / M) * ((v j : ℝ) / M)
-          ≤ |(τ i j).im * ((v i : ℝ) / M * ((v j : ℝ) / M))| := by
-            rw [Matrix.map_apply, ← mul_assoc]
-            exact le_abs_self _
-        _ = |(τ i j).im| * |(v i : ℝ) / M * ((v j : ℝ) / M)| := abs_mul _ _
-        _ ≤ (τ i i).im / c * (1 / M ^ 2) :=
-            mul_le_mul h1 (hu i j) (abs_nonneg _) ((abs_nonneg _).trans h1)
-        _ = (τ i i).im / c / M ^ 2 := by ring
-  have hsum : ∑ i, ∑ j, (τ.map Complex.im) i j * ((v i : ℝ) / M) * ((v j : ℝ) / M) ≤
-      g / c * imTrace τ / M ^ 2 := by
-    calc _ ≤ ∑ i : Fin g, ∑ j : Fin g, (τ i i).im / c / M ^ 2 :=
-          Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j _ => hterm i j
-      _ = g / c * imTrace τ / M ^ 2 := by
-          simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, imTrace,
-            Finset.mul_sum, Finset.sum_div]
-          exact Finset.sum_congr rfl fun i _ => by ring
-  have h := mul_le_mul_of_nonneg_left hsum Real.pi_pos.le
-  have e1 : -(Real.pi * g / c) * imTrace τ / M ^ 2 = -(Real.pi * (g / c * imTrace τ / M ^ 2)) := by ring
-  rw [e1]
-  linarith
-
 private theorem norm_thetaTerm_ofReal (τ : Matrix (Fin g) (Fin g) ℂ) (b u : Fin g → ℝ) :
     ‖thetaTerm τ (fun j => (b j : ℂ)) u‖ = ‖thetaTerm τ 0 u‖ := by
   rw [norm_thetaTerm, norm_thetaTerm]

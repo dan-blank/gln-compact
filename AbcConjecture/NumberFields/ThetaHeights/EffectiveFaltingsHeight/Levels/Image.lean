@@ -1,8 +1,6 @@
 module
-public import AbcConjecture.NumberFields.ThetaHeights.EffectiveFaltingsHeight.Statements
 public import AbcConjecture.NumberFields.ThetaHeights.ThetaImage.ThetaCone.Statement
-public import AbcConjecture.NumberFields.ThetaHeights.ThetaImage.JacobianCone.Statement
-public import AbcConjecture.NumberFields.ThetaHeights.ThetaImage.Reduction.IntegralGram
+public import AbcConjecture.NumberFields.ThetaHeights.SiegelRelations.Statements.SiegelBound
 public import AbcConjecture.NumberFields.ThetaHeights.EffectiveFaltingsHeight.Levels.Defs
 
 @[expose] public section
@@ -15,15 +13,8 @@ open Matrix Complex MvPolynomial
 
 variable {g M : ℕ}
 
-def HermiteProductBoundWith (C : ℕ → ℝ) : Prop :=
-  ∀ g : ℕ, 0 < C g ∧ ∀ Y : Matrix (Fin g) (Fin g) ℝ, Y.PosDef →
-    ∃ U : Matrix (Fin g) (Fin g) ℤ, IsUnit U.det ∧ ∏ i, intGram Y U i i ≤ C g * Y.det
-
 def hermiteConstant (g : ℕ) : ℝ :=
   (4 / 3 : ℝ) ^ (g * (g - 1) / 2)
-
-def HermiteProductBound : Prop :=
-  HermiteProductBoundWith hermiteConstant
 
 def MinkowskiReductionWith (c : ℕ → ℝ) : Prop :=
   ∀ g : ℕ, 0 < c g ∧ ∀ Y : Matrix (Fin g) (Fin g) ℝ, Y.PosDef →
@@ -31,16 +22,6 @@ def MinkowskiReductionWith (c : ℕ → ℝ) : Prop :=
       let Y' := (U.map (Int.cast : ℤ → ℝ))ᵀ * Y * U.map (Int.cast : ℤ → ℝ)
       (∀ i j, i ≤ j → Y' i i ≤ Y' j j) ∧ (∀ i j, i < j → 2 * |Y' i j| ≤ Y' i i) ∧
         ∀ m : Fin g → ℝ, c g * ∑ i, Y' i i * m i ^ 2 ≤ m ⬝ᵥ Y' *ᵥ m
-
-def minkowskiConstant (C : ℕ → ℝ) (g : ℕ) : ℝ :=
-  1 / (C g * (g.factorial * g + 1))
-
-def MinkowskiReductionWithOf : Prop :=
-  ∀ C : ℕ → ℝ, HermiteProductBoundWith C → MinkowskiReductionWith (minkowskiConstant C)
-
-def SiegelReductionWithOf : Prop :=
-  ∀ c : ℕ → ℝ, SymplecticActionSiegel → MinkowskiReductionWith c → ImagDetMaximum →
-    SiegelReductionWith fun g => min (c g) (1 / 2)
 
 def frameJacobianSeries (g : ℕ) (c : ℝ) : ℝ :=
   ∑' m : Fin g → ℤ, (∑ i, (m i : ℝ) ^ 2) *
@@ -108,44 +89,6 @@ def ThetaConeImageWithOf : Prop :=
       ZeroLocusClosureOffDisc → MonicCoverConnected → ImmersionOpenIntoGraph →
         ThetaConeImageWith fun g => L₁ g * L₂ g
 
-def JacobianConeClosedOffWith (L : ℕ → ℕ) : Prop :=
-  ∀ g : ℕ, 0 < L g ∧ ∀ M : ℕ, 0 < M → L g ∣ M →
-    ∀ x ∈ closure (jacobianCone g M),
-      (∃ T : Finset (Characteristic g M), IsQuarterTransversal M T ∧
-        eval (fun c => x (Sum.inl c)) (chiProduct T) ≠ 0) → x ∈ jacobianCone g M
-
-def JacobianConeClosedOffWithOf : Prop :=
-  ∀ (c : ℕ → ℝ) (M₁ : ℕ → ℝ → ℕ), SymplecticActionSiegel → SiegelReductionWith c →
-    JacobianModularRoots → ThetaConstantSmooth → FrameJacobianSmooth → ChiDecayReducedWith M₁ →
-      JacobianConeClosedOffWith fun g => 2 * (M₁ g (c g) + 1)
-
-def JacobianConeImageWith (L : ℕ → ℕ) : Prop :=
-  ∀ g : ℕ, 0 < L g ∧ ∀ M : ℕ, 0 < M → L g ∣ M →
-    ∀ x ∈ zeroLocus ℂ (jacobianConeIdeal g M),
-      (∃ T : Finset (Characteristic g M), IsQuarterTransversal M T ∧
-        eval (fun c => x (Sum.inl c)) (chiProduct T) ≠ 0) → x ∈ jacobianCone g M
-
-def JacobianConeImageWithOf : Prop :=
-  ∀ L₁ L₂ : ℕ → ℕ, JacobianConeIdealPrime → JacobianConeTrdegBound →
-    FrameJacobianNonvanishingWith L₁ → ThetaConstantSmooth → FrameJacobianSmooth →
-      JacobianConeClosedOffWith L₂ → GraphPresentationExists → ZeroLocusClosureOffDisc →
-        MonicCoverConnected → ImmersionOpenIntoGraph → JacobianConeImageWith fun g => L₁ g * L₂ g
-
-def ThetaJacobianImageWith (L : ℕ → ℕ) : Prop :=
-  ∀ g : ℕ, 0 < L g ∧ ∀ M : ℕ, 0 < M → L g ∣ M →
-    ∃ h : MvPolynomial (Characteristic g M ⊕ Frame g M) ℂ,
-      (∃ τ, Siegel τ ∧ eval (thetaFrameValue M τ) h ≠ 0) ∧
-      ∀ x : Characteristic g M ⊕ Frame g M → ℂ,
-        (∀ G : MvPolynomial (Characteristic g M ⊕ Frame g M) ℂ,
-          (∀ τ, Siegel τ → eval (thetaFrameValue M τ) G = 0) → eval x G = 0) →
-        eval x h ≠ 0 → ∃ τ, Siegel τ ∧ ∃ s : ℂ,
-          x = Sum.elim (fun c => s * thetaConstant M τ c)
-            (fun f => s ^ frameDegree g * frameJacobian M τ f)
-
-def ThetaJacobianImageWithOf : Prop :=
-  ∀ L : ℕ → ℕ, JacobianConeImageWith L → ThetaChiNonvanishing →
-    ThetaJacobianImageWith fun g => 4 * L g
-
 def ProductCoeffDominanceWith (K : ℕ → ℝ → ℝ) : Prop :=
   ∀ (g : ℕ) (c : ℝ), 0 < c → ∀ τ : Matrix (Fin g) (Fin g) ℂ, Siegel τ →
     IsReducedPoint c τ → ∀ κ : ℝ, K g c ≤ κ → ∀ ρ : Fin g → ℝ, (∀ j, |ρ j| ≤ 1 / (2 * κ)) →
@@ -154,12 +97,6 @@ def ProductCoeffDominanceWith (K : ℕ → ℝ → ℝ) : Prop :=
       2 * ∑' d : {d : Fin g → ℤ // d ≠ 0}, Real.exp (-(Real.pi * κ *
         ((fun j => (d.1 j : ℝ) + ρ j) ⬝ᵥ τ.map Complex.im *ᵥ fun j => (d.1 j : ℝ) + ρ j))) <
         Real.exp (-(Real.pi * κ * (ρ ⬝ᵥ τ.map Complex.im *ᵥ ρ)))
-
-def productDominanceBound (g : ℕ) (c : ℝ) : ℝ :=
-  (2 * g + 1) / c ^ 2
-
-def ProductCoeffDominanceExplicit : Prop :=
-  ProductCoeffDominanceWith productDominanceBound
 
 def ProductsSpanReducedWith (N₀ : ℕ → ℝ → ℕ) : Prop :=
   ∀ (g : ℕ) (c : ℝ), 0 < c → ∀ a b : ℕ, N₀ g c ≤ a → N₀ g c ≤ b →

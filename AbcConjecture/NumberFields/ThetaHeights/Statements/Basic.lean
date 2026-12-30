@@ -41,12 +41,4 @@ def frameJacobian (M : ℕ) (τ : Matrix (Fin g) (Fin g) ℂ) (f : Frame g M) : 
 
 def frameDegree (g : ℕ) : ℕ := g * (g + 1) / 2 + 1 + 2 * (g + 1)
 
-def ProportionalTo {ι L : Type} [Field L] (i : L →+* ℂ) (f : ι → ℂ) (y : ι → L) : Prop :=
-  ∃ κ : ℂ, f = κ • (i ∘ y)
-
-def relHeight (L : Type) {L' ι : Type} [Field L] [Field L'] [NumberField L'] [Algebra L L']
-    [Finite ι]
-    (w : ι → L') : ℝ :=
-  logHeight w / finrank L L'
-
 end AbcNumberFields.ThetaHeights

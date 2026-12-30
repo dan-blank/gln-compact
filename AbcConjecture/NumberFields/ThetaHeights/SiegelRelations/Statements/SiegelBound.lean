@@ -89,29 +89,12 @@ def ThetaConstantModularRootsOf : Prop :=
   ThetaCharInversion → ThetaCharTranslation → ThetaCharUnimodular → ThetaCharSymmetries →
     SymplecticGenerators → SymplecticActionSiegel → ThetaConstantModularRoots
 
-def SiegelVanishingOf : Prop :=
-  JacobianModularRoots → SymplecticActionSiegel → ImagDetTransform → MinkowskiReduction →
-    ImagDetMaximum → SiegelReduction → SiegelDominance → ThetaMomentSummable → ThetaDerivMoment →
-      SiegelVanishing
-
 def NullSiegelVanishingOfFull : Prop := SiegelVanishing → NullSiegelVanishing
-
-def SiegelDimensionBoundOfVanishing : Prop :=
-  FourierExpansion → PosSemidefExponentCountBound → SiegelVanishing → SiegelDimensionBound
 
 def NullDimensionBoundOf : Prop :=
   FourierExpansion → PosSemidefExponentCountBound → NullSiegelVanishing → NullDimensionBound
 
 def ThetaConeTrdegBoundOfNull : Prop := NullDimensionBound → ThetaConeTrdegBound
-
-theorem thetaConeTrdegBound_of_null_stages (hF : FourierExpansion) (hC : PosSemidefExponentCountBound)
-    (hV : SiegelVanishing) (hN : NullSiegelVanishingOfFull) (hB : NullDimensionBoundOf)
-    (h : ThetaConeTrdegBoundOfNull) : ThetaConeTrdegBound :=
-  h (hB hF hC (hN hV))
-
-theorem siegelDimensionBound_of_vanishing_stages (hF : FourierExpansion) (hC : PosSemidefExponentCountBound)
-    (hV : SiegelVanishing) (h : SiegelDimensionBoundOfVanishing) : SiegelDimensionBound :=
-  h hF hC hV
 
 def twistValue {g M : ℕ} (σ : Characteristic g M ≃ Characteristic g M)
     (ζ : Characteristic g M → ℂ) (τ : Matrix (Fin g) (Fin g) ℂ) :
@@ -197,14 +180,5 @@ def TwistContinuousOf : Prop := GeneratorsRegular → SiegelHolomorphicPolynomia
 
 def SiegelCuspDecayStepOf : Prop :=
   ThetaMomentSummable → ThetaDerivMoment → SiegelDominance → SiegelCuspDecayStep
-
-theorem siegelVanishing_of_split_stages (hJ : JacobianModularRoots) (hG : GeneratorsRegular)
-    (hP : SiegelHolomorphicPolynomial) (hA : SymplecticActionSiegel) (hI : ImagDetTransform)
-    (hR : SiegelReduction)
-    (hM : SiegelMaxAttained) (hL : SiegelLineMaximum) (hS : ThetaMomentSummable)
-    (hD : ThetaDerivMoment) (hDom : SiegelDominance) (hTM : TwistModularOf)
-    (hTC : TwistContinuousOf) (hC : SiegelCuspDecayStepOf) (h : SiegelVanishingOfSplit) :
-    SiegelVanishing :=
-  h (hTM hJ) (hTC hG hP) hA hI hR hM hL (hC hS hD hDom)
 
 end AbcNumberFields.ThetaHeights

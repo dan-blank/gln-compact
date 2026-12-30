@@ -63,10 +63,6 @@ theorem two_le_detDenom (g : ℕ) : 2 ≤ detDenom g := by
   calc 2 = 2 * 1 * 1 * 1 := by norm_num
     _ ≤ _ := by gcongr <;> omega
 
-theorem card_option_siegelIndex (g : ℕ) : Fintype.card (Option (SiegelIndex g)) = siegelDim g + 1 := by
-  rw [Fintype.card_option, siegelDim, ← Fintype.card_congr (Sym2.sortEquiv (α := Fin g)), Sym2.card,
-    Fintype.card_fin, Nat.choose_two_right, Nat.add_sub_cancel, mul_comm]
-
 theorem siegelDenom_pos (g : ℕ) : 0 < siegelDenom g := by
   unfold siegelDenom
   positivity

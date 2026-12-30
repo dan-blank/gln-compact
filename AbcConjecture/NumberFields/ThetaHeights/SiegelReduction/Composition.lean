@@ -87,8 +87,6 @@ def ThetaSymmetry.comp {M : ℕ} (Γ₂ Γ₁ : ThetaSymmetry g M) : ThetaSymmet
     simp only [pow_add, mul_pow]
     ring
 
-theorem ThetaSymmetry.refl_act (g M : ℕ) : (ThetaSymmetry.refl g M).act = fun τ => τ := rfl
-
 theorem ThetaSymmetry.comp_act {M : ℕ} (Γ₂ Γ₁ : ThetaSymmetry g M) : (Γ₂.comp Γ₁).act = Γ₂.act ∘ Γ₁.act := rfl
 
 end AbcNumberFields.ThetaHeights

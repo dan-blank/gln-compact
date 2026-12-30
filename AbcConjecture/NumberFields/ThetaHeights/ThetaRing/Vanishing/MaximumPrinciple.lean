@@ -418,18 +418,6 @@ private theorem le_of_nearMax_line {g M : ℕ} {c : ℝ} (hc : 0 < c) (hM : 0 < 
   have he : (0 : ℝ) ≤ e := Nat.cast_nonneg e
   nlinarith [mul_le_mul_of_nonneg_left habs he, mul_nonneg h2 he, mul_nonneg habs0 he]
 
-theorem exists_le_of_nearMax_line_of_analyticGood {g M : ℕ} {c : ℝ} (hc : 0 < c) (hM : 0 < M)
-    (hA : AnalyticGood g c M) : ∃ C : ℝ,
-    ∀ (H : BaseRing g) (B e : ℕ) (S : ℝ) (x₀ : baseOpen g), IsThetaSeries ⊤ M H →
-      (∀ d m, exponentTrace m < B → seriesCoeff M d m H = 0) → x₀.1 none = 1 →
-      SiegelSet c (baseMatrix x₀.1) → H.1 x₀ ≠ 0 →
-      S / 2 * ‖fun a => (thetaNull M a).1 x₀‖ ^ e ≤ ‖H.1 x₀‖ →
-      (∀ (s : ℂ) (hs : linePoint (fun p => x₀.1 (some p)) s ∈ baseOpen g),
-        ‖H.1 ⟨_, hs⟩‖ ≤ S * ‖fun a => (thetaNull M a).1 ⟨_, hs⟩‖ ^ e) →
-      (B : ℝ) ≤ C * (e + 1) :=
-  ⟨_, fun H B e S x₀ hH hB hx₀ hS hne hlow hup =>
-    le_of_nearMax_line hc hM hA H B e S x₀ hH hB hx₀ hS hne hlow hup⟩
-
 def vanishingSlope (g M : ℕ) : ℕ :=
   (1 + 2 * M ^ (2 * g) * (2 + 2 * siegelDenom g ^ 2) ^ g) * M ^ 2 * siegelDenom g ^ 2 + 1
 
@@ -476,16 +464,5 @@ theorem le_vanishingSlope_of_nearMax_line {g M : ℕ} (hM : 0 < M) (hA : Analyti
   fun H B e S x₀ hH hB hx₀ hS hne hlow hup =>
     (le_of_nearMax_line (one_div_pos.2 (Nat.cast_pos.2 (siegelDenom_pos g))) hM hA H B e S x₀ hH hB hx₀ hS hne
       hlow hup).trans (mul_le_mul_of_nonneg_right (nearMaxConst_le_vanishingSlope g hM) (by positivity))
-
-theorem exists_le_of_nearMax_line (g : ℕ) {c : ℝ} (hc : 0 < c) : ∃ M₀ : ℕ, ∀ M : ℕ, M₀ ≤ M → 0 < M → ∃ C : ℝ,
-    ∀ (H : BaseRing g) (B e : ℕ) (S : ℝ) (x₀ : baseOpen g), IsThetaSeries ⊤ M H →
-      (∀ d m, exponentTrace m < B → seriesCoeff M d m H = 0) → x₀.1 none = 1 →
-      SiegelSet c (baseMatrix x₀.1) → H.1 x₀ ≠ 0 →
-      S / 2 * ‖fun a => (thetaNull M a).1 x₀‖ ^ e ≤ ‖H.1 x₀‖ →
-      (∀ (s : ℂ) (hs : linePoint (fun p => x₀.1 (some p)) s ∈ baseOpen g),
-        ‖H.1 ⟨_, hs⟩‖ ≤ S * ‖fun a => (thetaNull M a).1 ⟨_, hs⟩‖ ^ e) →
-      (B : ℝ) ≤ C * (e + 1) := by
-  obtain ⟨M₀, hM₀⟩ := exists_analyticGood g hc
-  exact ⟨M₀, fun M hM hM0 => exists_le_of_nearMax_line_of_analyticGood hc hM0 (hM₀ M hM)⟩
 
 end AbcNumberFields.ThetaHeights

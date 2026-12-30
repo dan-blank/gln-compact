@@ -127,10 +127,4 @@ structure ThetaCone (g M : ℕ) where
   mem_radical : ∀ k f E,
     C (N₀ : ℤ) * ch k * D E * cone.W f ∈ (cone.I ⊔ Ideal.span (Set.range cone.Δ)).radical
 
-def ThetaConeExists : Prop :=
-  ∀ g : ℕ, 2 ≤ g → ∃ M₀ : ℕ, ∀ M : ℕ, 0 < M → M₀ ≤ M → 4 ∣ M → Nonempty (ThetaCone g M)
-
-theorem ThetaCone.isTheta {M : ℕ} (T : ThetaCone g M) : T.cone.IsTheta g M :=
-  ⟨T.k₁_eq, T.eθ, T.eΦ, T.value, T.c, by exact_mod_cast T.c_pos.ne', T.realised⟩
-
 end AbcNumberFields.ThetaHeights
