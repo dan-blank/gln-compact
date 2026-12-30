@@ -1,11 +1,8 @@
-import Mathlib
 import AbelianVarieties.IsogenyEstimate.Lifting.VeluNaturality
 import AbelianVarieties.IsogenyEstimate.Lifting.FunctionFieldValuation
 import AbelianVarieties.IsogenyEstimate.LegendreCurve.FieldMapOnPoints
-import AbelianVarieties.IsogenyEstimate.LegendreCurve.ValuationBound
 import AbelianVarieties.IsogenyEstimate.LegendreCurve.UnitSubgroup
 import AbelianVarieties.IsogenyEstimate.LegendreCurve.GammaSumFormula
-import AbelianVarieties.IsogenyEstimate.LegendreCurve.GammaFieldValuation
 import AbelianVarieties.IsogenyEstimate.Velu.Main
 
 set_option autoImplicit false
@@ -181,7 +178,7 @@ theorem L3_abs {l : E} (hl : Transcendental F l) (T : (Leg l).toAffine.Point) (N
   have hl1 := transc_ne_one hl
   set C := AddSubgroup.zmultiples T with hCdef
   have hNT : N • T = 0 := hN ▸ addOrderOf_nsmul_eq_zero T
-  haveI : Finite C :=
+  have : Finite C :=
     (isOfFinAddOrder_iff_nsmul_eq_zero.2 ⟨N, hN0, hNT⟩).finite_zmultiples
   have hordC : ord l C = N := by rw [ord, Nat.card_zmultiples, hN]
   obtain ⟨G2, hG2, hd2, hv2⟩ := hG 2 (by decide)
@@ -203,7 +200,7 @@ theorem L3_abs {l : E} (hl : Transcendental F l) (T : (Leg l).toAffine.Point) (N
     intro i
     fin_cases i
     · simpa [vel] using hlFz
-    · simp only [vel, a, Fin.zero_eta, Fin.mk_one, Matrix.cons_val_one, Matrix.cons_val_zero]
+    · simp only [vel, a, Fin.mk_one, Matrix.cons_val_one, Matrix.cons_val_zero]
       exact div_mem (one_mem _) (mul_mem (mul_mem (ofNat_mem _ 2) hlFz) (sub_mem hlFz (one_mem _)))
     · exact (le_sup_left.trans le_sup_left : F⟮l⟯⟮vel l C 2⟯ ≤ Fz) (mem_adjoin_simple_self _ _)
     · exact (le_sup_right.trans le_sup_left : F⟮l⟯⟮vel l C 3⟯ ≤ Fz) (mem_adjoin_simple_self _ _)
@@ -216,7 +213,7 @@ theorem L3_abs {l : E} (hl : Transcendental F l) (T : (Leg l).toAffine.Point) (N
   have hxI : IsIntegral F⟮l⟯ (xc T) := (int_of_val hxV).tower_top
   have hyI : IsIntegral F⟮l⟯ (IsogenyEstimate.V.yc T) :=
     (int_of_val fun V hF hlV => ordinate_mem_of_abscissa_mem V hlV T (hxV V hF hlV)).tower_top
-  haveI hfin : FiniteDimensional F⟮l⟯ E := by
+  have hfin : FiniteDimensional F⟮l⟯ E := by
     have h1 : FiniteDimensional F⟮l⟯ (IntermediateField.adjoin F⟮l⟯ ({xc T, IsogenyEstimate.V.yc T} : Set E)) :=
       IntermediateField.finiteDimensional_adjoin (by
         intro x hx
@@ -239,16 +236,16 @@ theorem L3_abs {l : E} (hl : Transcendental F l) (T : (Leg l).toAffine.Point) (N
   have hdesc : ∀ C0 : AddSubgroup (Leg l).toAffine.Point, C0 ≤ C →
       ∀ i, (KernelXPolynomial l C).coeff i ∈ Fz ∧ (KernelXPolynomial l C0).coeff i ∈ Fz := by
     intro C0 hC0 i
-    haveI : Algebra.IsAlgebraic F⟮l⟯ E := Algebra.IsAlgebraic.of_finite F⟮l⟯ E
-    haveI : Algebra.IsAlgebraic F⟮l⟯ (AlgebraicClosure E) :=
+    have : Algebra.IsAlgebraic F⟮l⟯ E := Algebra.IsAlgebraic.of_finite F⟮l⟯ E
+    have : Algebra.IsAlgebraic F⟮l⟯ (AlgebraicClosure E) :=
       Algebra.IsAlgebraic.trans F⟮l⟯ E (AlgebraicClosure E)
-    haveI : IsAlgClosure F⟮l⟯ (AlgebraicClosure E) := ⟨inferInstance, inferInstance⟩
-    haveI : IsGalois F⟮l⟯ (AlgebraicClosure E) := IsAlgClosure.isGalois F⟮l⟯ (AlgebraicClosure E)
+    have : IsAlgClosure F⟮l⟯ (AlgebraicClosure E) := ⟨inferInstance, inferInstance⟩
+    have : IsGalois F⟮l⟯ (AlgebraicClosure E) := IsAlgClosure.isGalois F⟮l⟯ (AlgebraicClosure E)
     let ι : E →+* AlgebraicClosure E := algebraMap E (AlgebraicClosure E)
     let Fz' : IntermediateField F⟮l⟯ (AlgebraicClosure E) :=
       Fz.map (IsScalarTower.toAlgHom F⟮l⟯ E (AlgebraicClosure E))
     obtain ⟨mι, hιinj, hιpt⟩ := IsogenyEstimate.C.legendre_fieldMap_injective_addHom E (AlgebraicClosure E) ι l
-    haveI : Finite C0 := Finite.Set.subset (C : Set _) hC0
+    have : Finite C0 := Finite.Set.subset (C : Set _) hC0
     have key : ∀ p : E[X], (∀ σ : AlgebraicClosure E ≃ₐ[F⟮l⟯] AlgebraicClosure E,
         σ ∈ Fz'.fixingSubgroup → (p.map ι).map (σ : AlgebraicClosure E →+* AlgebraicClosure E) =
           p.map ι) → ∀ j, p.coeff j ∈ Fz := by
@@ -272,12 +269,12 @@ theorem L3_abs {l : E} (hl : Transcendental F l) (T : (Leg l).toAffine.Point) (N
       have hσl : (σ : AlgebraicClosure E →+* AlgebraicClosure E) (ι l) = ι l := hfix l hlFz
       have hιl0 : ι l ≠ 0 := (map_ne_zero ι).2 hl0
       have hιl1 : ι l ≠ 1 := fun h => hl1 (ι.injective (by rw [h, map_one]))
-      haveI : Finite (C.map mι) := fin_map C mι
-      haveI : Finite ((C.map mι).map mσ) := fin_map _ mσ
-      haveI : Finite (C0.map mι) := fin_map C0 mι
-      haveI : Finite ((C0.map mι).map mσ) := fin_map _ mσ
+      have : Finite (C.map mι) := fin_map C mι
+      have : Finite ((C.map mι).map mσ) := fin_map _ mσ
+      have : Finite (C0.map mι) := fin_map C0 mι
+      have : Finite ((C0.map mι).map mσ) := fin_map _ mσ
       have hCΩ : C.map mι = AddSubgroup.zmultiples (mι T) := AddMonoidHom.map_zmultiples mι T
-      haveI : Finite (AddSubgroup.zmultiples (mι T)) := hCΩ ▸ fin_map C mι
+      have : Finite (AddSubgroup.zmultiples (mι T)) := hCΩ ▸ fin_map C mι
       have hord : ord ((σ : AlgebraicClosure E →+* AlgebraicClosure E) (ι l)) ((C.map mι).map mσ) =
           ord (ι l) (AddSubgroup.zmultiples (mι T)) := by
         rw [ord_map _ _ mσ hσinj, hCΩ]
@@ -302,7 +299,7 @@ theorem L3_abs {l : E} (hl : Transcendental F l) (T : (Leg l).toAffine.Point) (N
   obtain ⟨C0, hC0, he0C0, hNe⟩ := IsogenyEstimate.C.C5_holds E w l hl0 hl1 C Fz.toSubfield e wl hw2N hwl
     hwl0 hlFz (fun i => (hdesc ⊥ bot_le i).1) hval
   have hsubgroupLe : C0 ≤ C := fun T' hT' => ((hC0 T').1 hT').1
-  haveI : Finite C0 := Finite.Set.subset (C : Set _) hsubgroupLe
+  have : Finite C0 := Finite.Set.subset (C : Set _) hsubgroupLe
   set γ := IsogenyEstimate.V.gam l C0
   have hγK : γ ∈ Fz := IsogenyEstimate.C.C6b_holds E l hl0 hl1 C0 he0C0 Fz.toSubfield hlFz
     (fun i => (hdesc C0 hsubgroupLe i).2)
@@ -330,7 +327,7 @@ theorem L3_abs {l : E} (hl : Transcendental F l) (T : (Leg l).toAffine.Point) (N
       rw [max_eq_left ((V.valuation_le_one_iff l).2 hlV)] at h
       exact (V.valuation_le_one_iff _).1 h
     rw [hγeq]
-    refine add_mem (mul_mem (by simpa using hF (ord l C0 : F)) hlV) ?_
+    refine add_mem (mul_mem (by simp) hlV) ?_
     refine finsum_mem_induction (· ∈ V) (zero_mem V) (fun _ _ => add_mem) fun T' hT' => ?_
     have ha2 : a2 l ∈ V := by simpa [a2] using neg_mem (add_mem (one_mem V) hlV)
     exact add_mem (mul_mem (mul_mem (ofNat_mem V 2) ha2) (hxs T' hT'))
@@ -363,7 +360,7 @@ theorem L3_abs {l : E} (hl : Transcendental F l) (T : (Leg l).toAffine.Point) (N
       · refine finsum_mem_congr rfl fun T' _ => ?_
         field_simp
     rw [e2]
-    refine add_mem (mul_mem (by simpa using hF (ord l C0 : F)) hliV) ?_
+    refine add_mem (mul_mem (by simp) hliV) ?_
     refine finsum_mem_induction (· ∈ V) (zero_mem V) (fun _ _ => add_mem) fun T' hT' => ?_
     exact add_mem (mul_mem (mul_mem (ofNat_mem V 2) ha2) (hxs T' hT'))
       (mul_mem (ofNat_mem V 3) (pow_mem (hxs T' hT') 2))

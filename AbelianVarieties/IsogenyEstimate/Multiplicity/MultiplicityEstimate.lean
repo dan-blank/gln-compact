@@ -1,6 +1,4 @@
-import Mathlib
 import AbelianVarieties.IsogenyEstimate.Multiplicity.GenericPointDerivations
-import AbelianVarieties.IsogenyEstimate.Elimination.Derivations
 import AbelianVarieties.IsogenyEstimate.Elimination.AlgebraicRelation
 import AbelianVarieties.IsogenyEstimate.Multiplicity.VectorDenominator
 

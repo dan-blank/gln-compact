@@ -1,9 +1,5 @@
-import Mathlib
-import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.AuxiliaryFunction.Statements
-import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.AuxiliaryFunction.Count
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.AuxiliaryFunction.Pigeonhole
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.AuxiliaryFunction.StripPhragmenLindelof
-import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.AuxiliaryFunction.DiscInterpolation
 
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3

@@ -1,7 +1,4 @@
-import Mathlib
-import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.AuxiliaryFunction.IntegerPolynomialLift
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.AuxiliaryFunction.IntegerPolynomialNorm
-import AbelianVarieties.IsogenyEstimate.GeneralLemmas.Heights
 import AbelianVarieties.IsogenyEstimate.GeneralLemmas.HeightFieldIndependence
 
 set_option autoImplicit false

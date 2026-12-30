@@ -1,8 +1,4 @@
-import Mathlib
-import AbelianVarieties.IsogenyEstimate.Lifting.Statements
-import AbelianVarieties.IsogenyEstimate.GeneralLemmas.DerivationExtension
 import AbelianVarieties.IsogenyEstimate.GeneralLemmas.DerivationSeries
-import AbelianVarieties.IsogenyEstimate.Velu.Statements
 import AbelianVarieties.IsogenyEstimate.Velu.Main
 import AbelianVarieties.IsogenyEstimate.Lifting.TorsionLifting
 
@@ -290,7 +286,7 @@ variable {L : Type} [Field L] (O : ValuationSubring L) (x1 y1 : L) (hx : x1 ∈ 
 
 theorem exists_derivation_ordinate : ∃ d : Derivation ℤ (AA O x1 y1 hx hy) (AA O x1 y1 hx hy), VanishesOnValuationSubring (O := O) d ∧
     d (xA O x1 y1 hx hy) = 0 ∧ d (yA O x1 y1 hx hy) = 1 := by
-  haveI := isScalarTower_liftingRing O x1 y1 hx hy
+  have := isScalarTower_liftingRing O x1 y1 hx hy
   obtain ⟨D', hD', -⟩ := IsogenyEstimate.G.G1i_holds O (MvPolynomial (Fin 2) O) (AA O x1 y1 hx hy)
     (pT O x1 y1 hx hy).primeCompl (MvPolynomial.pderiv 1)
   refine ⟨D'.restrictScalars ℤ, fun c => ?_, ?_, ?_⟩
@@ -377,7 +373,7 @@ theorem parameterDerivationExists_of (hL1i : L1i) (hInvariantDerivationFormulas 
     rcases j with _ | _ | j
     · show ((Nat.factorial 0 : ℚ)⁻¹) • algebraMap O L (al0 O x1 y1 hx hy (lA O x1 y1 hx hy)) = _
       simp only [Nat.factorial_zero, Nat.cast_one, inv_one, one_smul, map_add, PowerSeries.coeff_C,
-        PowerSeries.coeff_X, if_true]
+        PowerSeries.coeff_X, ite_true]
       rw [show algebraMap O L (al0 O x1 y1 hx hy (lA O x1 y1 hx hy)) = l0 from hl0]
       simp
     · rw [Function.iterate_one, hDl, map_one]
@@ -451,9 +447,9 @@ theorem parameterDerivationExists_of (hL1i : L1i) (hInvariantDerivationFormulas 
   have hl1ne : α (lA O x1 y1 hx hy) ≠ 1 := by simpa using hne 1
   have hδl : δ (α (lA O x1 y1 hx hy)) = 1 := by
     rw [hαl, hδ'', map_add, PowerSeries.derivative_C, PowerSeries.derivative_X, zero_add, map_one]
-  haveI : CharZero (LaurentSeries L) :=
+  have : CharZero (LaurentSeries L) :=
     charZero_of_injective_algebraMap (algebraMap L (LaurentSeries L)).injective
-  haveI : Finite (AddSubgroup.zmultiples (Point.some _ _ hT)) :=
+  have : Finite (AddSubgroup.zmultiples (Point.some _ _ hT)) :=
     Nat.finite_of_card_ne_zero (by rw [Nat.card_zmultiples, hordT]; omega)
   have hV3 := IsogenyEstimate.V.velu_differential_equation (LaurentSeries L) (α (lA O x1 y1 hx hy)) hl0ne hl1ne
     (AddSubgroup.zmultiples (Point.some _ _ hT)) δ hδl

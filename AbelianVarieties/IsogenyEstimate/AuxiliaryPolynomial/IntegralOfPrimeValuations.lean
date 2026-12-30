@@ -1,5 +1,3 @@
-import Mathlib
-import AbelianVarieties.IsogenyEstimate.GeneralLemmas.Statements
 import AbelianVarieties.IsogenyEstimate.Multiplicity.Global
 
 set_option autoImplicit false
@@ -25,10 +23,10 @@ theorem integral_of_primeVal {kap K : Type} [Field kap] [CharZero kap] [Field K]
     rw [Algebra.adjoin_singleton_eq_range_aeval] at ha'
     obtain ⟨p, rfl⟩ := ha'
     exact ⟨p, Subtype.ext (by simp [Polynomial.aeval_subalgebra_coe])⟩
-  haveI : IsPrincipalIdealRing A := IsPrincipalIdealRing.of_surjective _ hsurj
-  haveI : CharZero K := charZero_of_injective_algebraMap (algebraMap kap K).injective
-  haveI : IsDedekindDomain (integralClosure A K) := integralClosure.isDedekindDomain A kap⟮s⟯ K
-  haveI : IsFractionRing (integralClosure A K) K :=
+  have : IsPrincipalIdealRing A := IsPrincipalIdealRing.of_surjective _ hsurj
+  have : CharZero K := charZero_of_injective_algebraMap (algebraMap kap K).injective
+  have : IsDedekindDomain (integralClosure A K) := integralClosure.isDedekindDomain A kap⟮s⟯ K
+  have : IsFractionRing (integralClosure A K) K :=
     integralClosure.isFractionRing_of_finite_extension kap⟮s⟯ K
   have hAle : ∀ (P : HeightOneSpectrum (integralClosure A K)) (a : A),
       P.valuation K (a : K) ≤ 1 := fun P a =>

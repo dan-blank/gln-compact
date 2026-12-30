@@ -1,4 +1,3 @@
-import Mathlib
 import AbelianVarieties.IsogenyEstimate.GeneralLemmas.Statements
 
 set_option autoImplicit false
@@ -38,7 +37,7 @@ theorem adjoin_nonneg (v : AddValuation K (WithTop ℤ)) (s : K)
 theorem integral_nonneg (v : AddValuation K (WithTop ℤ)) (R : Subalgebra κ K)
     (hR : ∀ x ∈ R, 0 ≤ v x) {x : K} (hx : IsIntegral R x) : 0 ≤ v x := by
   by_contra hneg
-  push_neg at hneg
+  push Not at hneg
   obtain ⟨p, hpm, hp⟩ := hx
   have hx0 : x ≠ 0 := by rintro rfl; simp at hneg
   obtain ⟨k, hk⟩ := WithTop.ne_top_iff_exists.mp ((AddValuation.ne_top_iff v).mpr hx0)
@@ -69,11 +68,11 @@ def posIdeal {R : Type} [CommRing R] [Algebra R K] (v : AddValuation K (WithTop 
     (B : Subalgebra R K) (hB : ∀ x ∈ B, 0 ≤ v x) : Ideal B where
   carrier := {b | 0 < v (b : K)}
   add_mem' := fun {a b} ha hb => by
-    simp only [Set.mem_setOf_eq, Subalgebra.coe_add] at *
+    simp only [Set.mem_ofPred_eq, Subalgebra.coe_add] at *
     exact lt_of_lt_of_le (lt_min ha hb) (v.map_add _ _)
   zero_mem' := by simp
   smul_mem' := fun c b hb => by
-    simp only [Set.mem_setOf_eq, smul_eq_mul, Subalgebra.coe_mul] at *
+    simp only [Set.mem_ofPred_eq, smul_eq_mul, Subalgebra.coe_mul] at *
     rw [v.map_mul]
     exact lt_of_lt_of_le hb (le_add_of_nonneg_left (hB _ c.2))
 
@@ -88,7 +87,7 @@ theorem posIdeal_prime {R : Type} [CommRing R] [Algebra R K] (v : AddValuation K
     change 0 < v (a : K) ∨ 0 < v (b : K)
     rw [Subalgebra.coe_mul, v.map_mul] at hab
     by_contra h
-    push_neg at h
+    push Not at h
     have ha := le_antisymm h.1 (hB _ a.2)
     have hb := le_antisymm h.2 (hB _ b.2)
     rw [ha, hb] at hab
@@ -109,13 +108,13 @@ theorem loc (A : Subalgebra κ K) [IsDedekindDomain (integralClosure A K)]
   set B := integralClosure A K with hBdef
   have hB : ∀ x ∈ B, 0 ≤ v x := fun x hx => integral_nonneg v A hA hx
   let q := posIdeal v B hB
-  haveI hq : q.IsPrime := posIdeal_prime v B hB
+  have hq : q.IsPrime := posIdeal_prime v B hB
   have hq0 : q ≠ ⊥ := by
     intro h
     have hmem : (⟨t, ht⟩ : B) ∈ q := ht1
     rw [h, Ideal.mem_bot] at hmem
     exact ht0 (congrArg Subtype.val hmem)
-  haveI : IsDiscreteValuationRing (Localization.AtPrime q) :=
+  have : IsDiscreteValuationRing (Localization.AtPrime q) :=
     IsLocalization.AtPrime.isDiscreteValuationRing_of_dedekind_domain B hq0 _
   have hunit : ∀ y : q.primeCompl, IsUnit (algebraMap B K y) := by
     intro y
@@ -221,7 +220,7 @@ theorem deriv_eq_zero_of_O (v : AddValuation K (WithTop ℤ)) (D : Derivation �
   ext f
   by_cases hf : 0 ≤ v f
   · simpa using h f hf
-  · push_neg at hf
+  · push Not at hf
     have hf0 : f ≠ 0 := by
       rintro rfl
       simp at hf
@@ -351,7 +350,7 @@ theorem exists_val_le_finrank (F : IntermediateField κ K) [FiniteDimensional F 
   have hi0 : g i0 ≠ 0 := (Finset.mem_filter.mp hi0T).2
   have htwo : ∃ j, j ≠ i0 ∧ g j ≠ 0 ∧ v (τ j) = v (τ i0) := by
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     have hlt : ∀ j ∈ Finset.univ.erase i0, v (τ i0) < v (τ j) := by
       intro j hj
       have hj0 := Finset.ne_of_mem_erase hj
@@ -487,7 +486,7 @@ theorem residue_exists (s : K) (v : AddValuation K (WithTop ℤ))
       exact add_nonneg (aeval_nonneg v s hv hs0 _) (integral_nonneg v A hA g.2)
     · rw [← hf]
       have e : ((∑ g ∈ S, f g • g : B) : K) = ∑ g ∈ S, (f g : K) * g := by
-        rw [AddSubmonoidClass.coe_finset_sum]
+        rw [AddSubmonoidClass.coe_finsetSum]
         refine Finset.sum_congr rfl (fun g _ => ?_)
         rw [Algebra.smul_def]
         rfl
@@ -513,11 +512,11 @@ theorem residue_exists (s : K) (v : AddValuation K (WithTop ℤ))
   · intro h0
     apply hl0
     have := congrArg (fun G => coeff G (l0 : ℕ)) h0
-    simp only [finset_sum_coeff, coeff_C_mul_X_pow, coeff_zero] at this
+    simp only [finsetSum_coeff, coeff_C_mul_X_pow, coeff_zero] at this
     rw [Finset.sum_eq_single l0] at this
     · simpa using this
     · intro b _ hb
-      rw [if_neg]
+      rw [ite_eq_right]
       exact fun h => hb (Fin.ext h.symm)
     · simp
   · have e : aeval x (∑ l, C (c l) * X ^ (l : ℕ)) =
@@ -565,7 +564,7 @@ theorem residue_sep [CharZero κ] (v : AddValuation K (WithTop ℤ))
   have hD0 : derivative G ≠ 0 := fun h => hdeg (derivative_eq_zero.mp h)
   have hlt : (derivative G).natDegree < Nat.find hP := hGdeg ▸ natDegree_derivative_lt hdeg
   have hnot := Nat.find_min hP hlt
-  push_neg at hnot
+  push Not at hnot
   exact wt_zero_of _ (aeval_nonneg v x hv hx0 _) (hnot _ hD0 rfl)
 
 end Part4
@@ -857,13 +856,13 @@ theorem normalizedDerivationStatement_holds : IsogenyEstimate.G.NormalizedDeriva
       by rw [hdpoly, zero_add]⟩)
   have hex : ∃ b0, 0 ≤ v b0 ∧ d b0 ≠ 0 := by
     by_contra h
-    push_neg at h
+    push Not at h
     exact hd0 (DerivationNonnegBound.deriv_eq_zero_of_O v d h)
   obtain ⟨b0, hb0, hdb0⟩ := hex
   obtain ⟨b1, μ, hb1, hμ, hmin⟩ := DerivationNonnegBound.exists_min v d a0 ha0 hbd b0 hb0 hdb0
   have hπle : v (d π) ≤ (μ : WithTop ℤ) := by
     by_contra hlt
-    push_neg at hlt
+    push Not at hlt
     have h := DerivationNonnegBound.desc _ v hA (aeval s p) htI ht0 ht1 hres π hπ d μ hmin
       (fun c => by rw [hdκ c, v.map_zero]; exact le_top) (DerivationNonnegBound.wt_succ_le μ _ hlt) b1 hb1
     rw [hμ] at h
@@ -917,7 +916,7 @@ theorem G2i_holds : IsogenyEstimate.G.G2i := by
   have hclaim : ∀ b, 0 ≤ v b → (((1 : ℤ) - n : ℤ) : WithTop ℤ) ≤ v (d b) := by
     by_cases hex : ∃ b0, 0 ≤ v b0 ∧ d b0 ≠ 0
     swap
-    · push_neg at hex
+    · push Not at hex
       intro b hb
       rw [hex b hb, v.map_zero]
       exact le_top
@@ -927,10 +926,10 @@ theorem G2i_holds : IsogenyEstimate.G.G2i := by
     · intro b hb
       exact DerivationNonnegBound.le_of_le' v hμn (hmin b hb)
     exfalso
-    push_neg at hμn
+    push Not at hμn
     have hπle : v (d π) ≤ (μ : WithTop ℤ) := by
       by_contra hlt
-      push_neg at hlt
+      push Not at hlt
       have h := DerivationNonnegBound.desc _ v hA (aeval s p) htI ht0 ht1 hres π hπ d μ hmin
         (fun c => le_trans (by exact_mod_cast (by omega : μ + 1 ≤ 0)) (hdκ c))
         (DerivationNonnegBound.wt_succ_le μ _ hlt) b1 hb1

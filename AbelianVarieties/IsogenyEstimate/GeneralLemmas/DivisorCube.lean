@@ -1,4 +1,3 @@
-import Mathlib
 import AbelianVarieties.IsogenyEstimate.GeneralLemmas.Statements
 
 set_option autoImplicit false

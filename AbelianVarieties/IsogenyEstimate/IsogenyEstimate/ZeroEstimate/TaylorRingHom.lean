@@ -1,4 +1,3 @@
-import Mathlib
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.ZeroEstimate.Statements
 import AbelianVarieties.IsogenyEstimate.GeneralLemmas.DerivationSeries
 
@@ -112,14 +111,14 @@ theorem scaledDerivationWord_one {n : ℕ} (δ : Fin n → Derivation ℂ B B) (
   | succ n ih =>
     rw [scaledDerivationWord_succ, ih]
     by_cases ht : μ.tail = 0
-    · rw [if_pos ht, scaledIterate_apply_one]
+    · rw [ite_eq_left ht, scaledIterate_apply_one]
       by_cases h0 : μ 0 = 0
       · have : μ = 0 := by rw [← Finsupp.cons_tail μ, ht, h0, Finsupp.cons_zero_zero]
         simp [this]
       · have : μ ≠ 0 := fun h => h0 (by rw [h]; rfl)
         simp [h0, this]
     · have : μ ≠ 0 := fun h => ht (by rw [h]; ext i; rfl)
-      rw [if_neg ht, scaledIterate_apply_zero, if_neg this]
+      rw [ite_eq_right ht, scaledIterate_apply_zero, ite_eq_right this]
 
 theorem cons_add_cons {n : ℕ} (i j : ℕ) (s t : Fin n →₀ ℕ) :
     Finsupp.cons i s + Finsupp.cons j t = Finsupp.cons (i + j) (s + t) := by

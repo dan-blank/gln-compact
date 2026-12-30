@@ -1,4 +1,3 @@
-import Mathlib
 import AbelianVarieties.IsogenyEstimate.Velu.Statements
 
 set_option autoImplicit false
@@ -186,8 +185,8 @@ theorem num_zero [CharZero Om] (l : Om) (A : Om[X]) (α β : Om)
     coeff_mul_X, hD, hD, hD] at e
   have z1 : A.coeff (m + 1) = 0 := coeff_eq_zero_of_natDegree_lt (by omega)
   have z2 : A.coeff (m + 1 + 1) = 0 := coeff_eq_zero_of_natDegree_lt (by omega)
-  have z3 : (C α).coeff (m + 1 + 1) = 0 := by rw [coeff_C, if_neg (by omega)]
-  have z4 : (X : Om[X]).coeff (m + 1 + 1) = 0 := by rw [coeff_X, if_neg (by omega)]
+  have z3 : (C α).coeff (m + 1 + 1) = 0 := by rw [coeff_C, ite_eq_right (by omega)]
+  have z4 : (X : Om[X]).coeff (m + 1 + 1) = 0 := by rw [coeff_X, ite_eq_right (by omega)]
   rw [z1, z2, z3, z4] at e
   have hne : ((2 * m + 3 : ℕ) : Om) ≠ 0 := by exact_mod_cast (by omega : 2 * m + 3 ≠ 0)
   apply hne

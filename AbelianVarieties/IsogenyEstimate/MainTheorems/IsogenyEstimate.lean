@@ -1,13 +1,9 @@
-import Mathlib
-import AbelianVarieties.IsogenyEstimate.IsogenyEstimateStatement
-import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.Assembly
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.AuxiliaryFunction.Main
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.ZeroEstimate.Main
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.Uniformisation.ComplexMultiplication
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.LatticeOfCyclicSubgroup
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.HeightUnderFieldMap
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.RootHeights
-import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.LogBoundStep
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.LegendreParameterHeight
 
 set_option autoImplicit false

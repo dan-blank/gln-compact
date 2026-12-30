@@ -1,6 +1,3 @@
-import Mathlib
-import AbelianVarieties.IsogenyEstimate.GeneralLemmas.Statements
-import AbelianVarieties.IsogenyEstimate.GeneralLemmas.PolynomialNorms
 import AbelianVarieties.IsogenyEstimate.GeneralLemmas.IteratedDerivationBound
 import AbelianVarieties.IsogenyEstimate.AuxiliaryPolynomial.Statements
 
@@ -14,7 +11,7 @@ open MvPolynomial IsogenyEstimate.G IsogenyEstimate.E
 theorem nm_add (f g : IntPolynomialTenVariables) : mvNorm (f + g) ≤ mvNorm f + mvNorm g ∧
     (f + g).totalDegree ≤ max f.totalDegree g.totalDegree := by
   have h := normTotalDegreeSumLe_holds (Fin 10) Bool Finset.univ (fun b => if b then f else g)
-  simp only [Fintype.sum_bool, if_true, Bool.false_eq_true, if_false] at h
+  simp only [Fintype.sum_bool, ite_true, Bool.false_eq_true, ite_false] at h
   refine ⟨h.1, h.2.trans ?_⟩
   apply Finset.sup_le
   intro b _
@@ -53,7 +50,7 @@ theorem mvNorm_C_le_natAbs (a : ℤ) : mvNorm (C a : IntPolynomialTenVariables) 
   unfold mvNorm
   by_cases ha : a = 0
   · subst ha; simp
-  · rw [support_C, if_neg ha, Finset.sum_singleton, coeff_C, if_pos rfl]
+  · rw [support_C, ite_eq_right ha, Finset.sum_singleton, coeff_C, ite_eq_left rfl]
 
 theorem mvNorm_X_le_one (i : Fin 10) : mvNorm (X i : IntPolynomialTenVariables) ≤ 1 := by
   classical

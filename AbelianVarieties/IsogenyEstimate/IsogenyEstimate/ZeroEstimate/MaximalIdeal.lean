@@ -1,8 +1,6 @@
-import Mathlib
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.ZeroEstimate.DerivationWords
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.ZeroEstimate.TaylorRingHom
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.ZeroEstimate.FlowsAlongLines
-import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.ZeroEstimate.Curves
 
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3
@@ -54,13 +52,13 @@ theorem X_dvd_seriesRestriction_sub (f : MvPowerSeries (Fin m) ℂ) (j : Fin m) 
     · intro h i hi
       exact h i (by omega)
   by_cases h1 : ∀ i : Fin m, (i : ℕ) < j → d i = 0
-  · rw [if_pos h1, if_pos (e.mp h1), sub_self]
-  · rw [if_neg h1, if_neg (fun h => h1 (e.mpr h)), sub_self]
+  · rw [ite_eq_left h1, ite_eq_left (e.mp h1), sub_self]
+  · rw [ite_eq_right h1, ite_eq_right (fun h => h1 (e.mpr h)), sub_self]
 
 theorem coeff_single_X_mul (j : Fin m) (q : MvPowerSeries (Fin m) ℂ) :
     MvPowerSeries.coeff (Finsupp.single j 1) (MvPowerSeries.X j * q) =
       MvPowerSeries.constantCoeff q := by
-  rw [MvPowerSeries.X_def, MvPowerSeries.coeff_monomial_mul, if_pos le_rfl, tsub_self, one_mul,
+  rw [MvPowerSeries.X_def, MvPowerSeries.coeff_monomial_mul, ite_eq_left le_rfl, tsub_self, one_mul,
     MvPowerSeries.coeff_zero_eq_constantCoeff]
 
 theorem decomp (f : MvPowerSeries (Fin m) ℂ) (hf : f ∈ mS m) :
@@ -77,7 +75,7 @@ theorem decomp (f : MvPowerSeries (Fin m) ℂ) (hf : f ∈ mS m) :
     simp only [restrictFreeOfInitialVars]
     have h1 : ∀ i : Fin m, (i : ℕ) < j → (Finsupp.single j 1 : Fin m →₀ ℕ) i = 0 := by
       intro i hi
-      rw [Finsupp.single_apply, if_neg]
+      rw [Finsupp.single_apply, ite_eq_right]
       intro e
       rw [e] at hi
       exact lt_irrefl _ hi
@@ -85,7 +83,7 @@ theorem decomp (f : MvPowerSeries (Fin m) ℂ) (hf : f ∈ mS m) :
       intro h
       have := h j (Nat.lt_succ_self _)
       simp at this
-    rw [if_pos h1, if_neg h2, sub_zero, MvPowerSeries.coeff_apply]
+    rw [ite_eq_left h1, ite_eq_right h2, sub_zero, MvPowerSeries.coeff_apply]
 
 theorem X_mem_seriesMaximalIdeal (j : Fin m) : (MvPowerSeries.X j : MvPowerSeries (Fin m) ℂ) ∈ mS m := by
   simp [mS, RingHom.mem_ker, MvPowerSeries.constantCoeff_X]
@@ -195,13 +193,13 @@ theorem foldr_single (k : Fin m) (L : List (Fin m)) (hL : L.Nodup) (b : Pol) :
     by_cases hjk : j = k
     · subst hjk
       have hk : j ∉ L := (List.nodup_cons.mp hL).1
-      rw [if_neg hk, if_pos List.mem_cons_self, Finsupp.single_eq_same, Function.iterate_one]
+      rw [ite_eq_right hk, ite_eq_left List.mem_cons_self, Finsupp.single_eq_same, Function.iterate_one]
     · have h0 : (Finsupp.single k 1 : Fin m →₀ ℕ) j = 0 := by
-        rw [Finsupp.single_apply, if_neg (Ne.symm hjk)]
+        rw [Finsupp.single_apply, ite_eq_right (Ne.symm hjk)]
       rw [h0, Function.iterate_zero, id]
       by_cases hkL : k ∈ L
-      · rw [if_pos hkL, if_pos (List.mem_cons_of_mem _ hkL)]
-      · rw [if_neg hkL, if_neg]
+      · rw [ite_eq_left hkL, ite_eq_left (List.mem_cons_of_mem _ hkL)]
+      · rw [ite_eq_right hkL, ite_eq_right]
         intro hk
         rcases List.mem_cons.mp hk with hk | hk
         · exact hjk hk.symm
@@ -219,7 +217,7 @@ theorem lin_ExpAt (w : Fin 4 → ℂ) (b : Pol) (k : Fin m) :
       MvPolynomial.aeval (Λ.psi w) (Λ.dv (u k) b) := by
   rw [MvPowerSeries.coeff_apply]
   simp only [ExpAt, derivationTaylorSeries₂, derivationWord, AlgHom.toRingHom_eq_coe, RingHom.coe_coe]
-  rw [foldr_single Λ u k _ (List.nodup_finRange m), if_pos (List.mem_finRange k)]
+  rw [foldr_single Λ u k _ (List.nodup_finRange m), ite_eq_left (List.mem_finRange k)]
   have : ∏ j : Fin m, (((Finsupp.single k 1 : Fin m →₀ ℕ) j).factorial : ℂ) = 1 := by
     refine Finset.prod_eq_one fun j _ => ?_
     rw [Finsupp.single_apply]
@@ -538,7 +536,7 @@ theorem maxIdealPowLeTranslateIdealSupPow_holds : Z.MaxIdealPowLeTranslateIdealS
     exact Finset.sum_eq_zero fun j _ => by rw [show f _ = cc j from rfl, hcc j, smul_zero]
   obtain ⟨B, hBS, hBspan, hBli⟩ := exists_linearIndependent ℂ Slin
   have : Finite B := hBli.finite
-  haveI : Fintype B := Fintype.ofFinite B
+  have : Fintype B := Fintype.ofFinite B
   have hcard : Fintype.card B ≤ 4 := by
     have h1 : Fintype.card B ≤ m := by
       have := hBli.fintype_card_le_finrank
@@ -582,7 +580,7 @@ theorem maxIdealPowLeTranslateIdealSupPow_holds : Z.MaxIdealPowLeTranslateIdealS
         rw [e2, MvPowerSeries.X_def, MvPowerSeries.coeff_monomial]
         by_cases hjk : j = k'
         · subst hjk; simp
-        · rw [if_neg (fun e => hjk (Finsupp.single_left_injective one_ne_zero e).symm), if_neg hjk,
+        · rw [ite_eq_right (fun e => hjk (Finsupp.single_left_injective one_ne_zero e).symm), ite_eq_right hjk,
             sub_zero]
     have := Submodule.add_mem_sup hg hr
     rwa [add_sub_cancel] at this

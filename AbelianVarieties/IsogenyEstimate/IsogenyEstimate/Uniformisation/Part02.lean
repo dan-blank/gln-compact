@@ -1,4 +1,3 @@
-import Mathlib
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.Uniformisation.WeierstrassHomomorphism
 import AbelianVarieties.IsogenyEstimate.LegendreCurve.ValuationBound
 

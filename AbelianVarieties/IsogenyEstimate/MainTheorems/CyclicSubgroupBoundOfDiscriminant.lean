@@ -1,6 +1,3 @@
-import Mathlib
-import AbelianVarieties.IsogenyEstimate.Statement
-import AbelianVarieties.IsogenyEstimate.AuxiliaryPolynomial.Statements
 import AbelianVarieties.IsogenyEstimate.AuxiliaryPolynomial.Core
 import AbelianVarieties.IsogenyEstimate.AuxiliaryPolynomial.IrreducibleRelation
 import AbelianVarieties.IsogenyEstimate.AuxiliaryPolynomial.Construction
@@ -10,12 +7,7 @@ import AbelianVarieties.IsogenyEstimate.Assembly.CoreAssembly
 import AbelianVarieties.IsogenyEstimate.Lifting.FunctionFieldFromSeries
 import AbelianVarieties.IsogenyEstimate.Assembly.SmallSumBound
 import AbelianVarieties.IsogenyEstimate.Assembly.CyclicSubgroupBound
-import AbelianVarieties.IsogenyEstimate.Assembly.CyclicSubgroupBoundExplicit
-import AbelianVarieties.IsogenyEstimate.Assembly.FrameExistence
 import AbelianVarieties.IsogenyEstimate.Assembly.RadicalBound
-import AbelianVarieties.IsogenyEstimate.Assembly.NormalClosureSymmetricSums
-import AbelianVarieties.IsogenyEstimate.GeneralLemmas.RadicalNormSums
-import AbelianVarieties.IsogenyEstimate.GeneralLemmas.HeightsAndPlaces
 
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3

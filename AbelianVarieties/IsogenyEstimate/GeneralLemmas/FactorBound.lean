@@ -1,4 +1,3 @@
-import Mathlib
 import AbelianVarieties.IsogenyEstimate.GeneralLemmas.Statements
 
 set_option autoImplicit false
@@ -93,7 +92,7 @@ theorem kronecker_coeff_kroneckerExponent {n : ℕ} {f : MvPolynomial (Fin 11) �
   rw [kron_coeff, Finset.sum_eq_single m]
   · simp
   · intro m' hm' hne
-    rw [if_neg]
+    rw [ite_eq_right]
     intro h
     exact hne (kroneckerExponent_injective (le_of_mem_support hf hm') (le_of_mem_support hf hm) h)
   · intro h
@@ -108,7 +107,7 @@ theorem kron_natDegree_lt {n : ℕ} {f : MvPolynomial (Fin 11) ℤ} (hf : f.tota
     rw [kron_coeff]
     refine Finset.sum_eq_zero (fun m hm => ?_)
     have hl := kroneckerExponent_lt (sum_le_of_mem_support hf hm)
-    rw [if_neg (by omega)]
+    rw [ite_eq_right (by omega)]
   omega
 
 theorem kron_norm_le {n : ℕ} {f : MvPolynomial (Fin 11) ℤ} (hf : f.totalDegree ≤ n) :
@@ -128,7 +127,7 @@ theorem kron_norm_le {n : ℕ} {f : MvPolynomial (Fin 11) ℤ} (hf : f.totalDegr
         rw [Finset.sum_eq_single (kroneckerExponent n m)]
         · simp
         · intro k _ hk
-          rw [if_neg (Ne.symm hk)]
+          rw [ite_eq_right (Ne.symm hk)]
           rfl
         · intro h
           exact absurd (Finset.mem_range.2 hlt) h

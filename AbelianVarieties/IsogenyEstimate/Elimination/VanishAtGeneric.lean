@@ -1,6 +1,3 @@
-import Mathlib
-import AbelianVarieties.IsogenyEstimate.Elimination.Statements
-import AbelianVarieties.IsogenyEstimate.GeneralLemmas.PolynomialNorms
 import AbelianVarieties.IsogenyEstimate.Elimination.RelationAtGenericPoint
 
 set_option autoImplicit false

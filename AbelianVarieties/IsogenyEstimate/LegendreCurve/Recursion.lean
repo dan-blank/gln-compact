@@ -1,6 +1,3 @@
-import Mathlib
-import AbelianVarieties.IsogenyEstimate.Defs
-import AbelianVarieties.IsogenyEstimate.LegendreCurve.Statements
 import AbelianVarieties.IsogenyEstimate.LegendreCurve.AdditionFormulas
 
 set_option autoImplicit false

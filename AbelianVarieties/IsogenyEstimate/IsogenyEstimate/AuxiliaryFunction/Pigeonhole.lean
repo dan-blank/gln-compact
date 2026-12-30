@@ -1,5 +1,3 @@
-import Mathlib
-import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.AuxiliaryFunction.Statements
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.AuxiliaryFunction.Count
 
 set_option autoImplicit false
@@ -30,19 +28,19 @@ theorem coeff_polyOf_expVec {D B : ℕ} (c : (Fin 4 → Fin D) → Fin B) (e : F
   rw [polyOf, MvPolynomial.coeff_sum, Finset.sum_eq_single e]
   · simp
   · intro b _ hb
-    rw [MvPolynomial.coeff_monomial, if_neg (fun h => hb (expVec_inj h))]
+    rw [MvPolynomial.coeff_monomial, ite_eq_right (fun h => hb (expVec_inj h))]
   · intro h
     exact absurd (Finset.mem_univ e) h
 
 theorem coeff_polyOf_none {D B : ℕ} (c : (Fin 4 → Fin D) → Fin B) (m : Fin 4 →₀ ℕ)
     (hm : ∀ e : Fin 4 → Fin D, exponentVector₂ e ≠ m) : (polyOf c).coeff m = 0 := by
   rw [polyOf, MvPolynomial.coeff_sum]
-  exact Finset.sum_eq_zero fun e _ => by rw [MvPolynomial.coeff_monomial, if_neg (hm e)]
+  exact Finset.sum_eq_zero fun e _ => by rw [MvPolynomial.coeff_monomial, ite_eq_right (hm e)]
 
 theorem exists_exv_eq_of_coeff_sub_ne_zero {D B : ℕ} (c c' : (Fin 4 → Fin D) → Fin B) (m : Fin 4 →₀ ℕ)
     (h : (polyOf c - polyOf c').coeff m ≠ 0) : ∃ e : Fin 4 → Fin D, exponentVector₂ e = m := by
   by_contra hn
-  push_neg at hn
+  push Not at hn
   apply h
   rw [MvPolynomial.coeff_sub, coeff_polyOf_none c m hn, coeff_polyOf_none c' m hn, sub_zero]
 
@@ -62,7 +60,7 @@ theorem degreeOf_polyOf {D B : ℕ} (hD : 0 < D) (c : (Fin 4 → Fin D) → Fin 
   · obtain ⟨e, rfl⟩ := hx
     rw [expVec_apply]
     exact (e i).isLt
-  · push_neg at hx
+  · push Not at hx
     exact absurd (coeff_polyOf_none c m hx) (MvPolynomial.mem_support_iff.mp hm)
 
 theorem coeff_polyOf_le {D T : ℕ} (c : (Fin 4 → Fin D) → Fin (2 ^ T + 1)) (m : Fin 4 →₀ ℕ) :
@@ -75,7 +73,7 @@ theorem coeff_polyOf_le {D T : ℕ} (c : (Fin 4 → Fin D) → Fin (2 ^ T + 1)) 
       exact_mod_cast (by omega : (c e : ℕ) ≤ 2 ^ T)
     rw [abs_of_nonneg (by positivity)]
     exact h1
-  · push_neg at hx
+  · push Not at hx
     rw [coeff_polyOf_none c m hx]
     simp
 
@@ -94,7 +92,7 @@ theorem coeff_polyOf_sub_le {D T : ℕ} (c c' : (Fin 4 → Fin D) → Fin (2 ^ T
     · have : ((c e : ℕ) : ℤ) ≤ 2 ^ T := by exact_mod_cast h1
       have : (0 : ℤ) ≤ ((c' e : ℕ) : ℤ) := by positivity
       linarith
-  · push_neg at hx
+  · push Not at hx
     rw [MvPolynomial.coeff_sub, coeff_polyOf_none c m hx, coeff_polyOf_none c' m hx]
     simp
 
@@ -220,8 +218,8 @@ theorem pigeonhole_of_auxiliaryFunction_bound (h3f : A.A3f) : A.A4 := by
   · intro j hj k hk
     have hre := congrFun heq (⟨j, hj⟩, ⟨k, hk⟩, 0)
     have him := congrFun heq (⟨j, hj⟩, ⟨k, hk⟩, 1)
-    simp only [val, cell, if_pos rfl, Fin.mk.injEq] at hre
-    simp only [val, cell, show (1 : Fin 2) ≠ 0 by decide, if_false, Fin.mk.injEq] at him
+    simp only [val, cell, Fin.mk.injEq] at hre
+    simp only [val, cell, show (1 : Fin 2) ≠ 0 by decide, ite_false, Fin.mk.injEq] at him
     set z := A.auxiliaryFunction₂ Λ ℓ (polyOf c) (tp ⟨j, hj⟩) (sp ⟨k, hk⟩)
     set w := A.auxiliaryFunction₂ Λ ℓ (polyOf c') (tp ⟨j, hj⟩) (sp ⟨k, hk⟩)
     have hz := hbd c ⟨j, hj⟩ ⟨k, hk⟩

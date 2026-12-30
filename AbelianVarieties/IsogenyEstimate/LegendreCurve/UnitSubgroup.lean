@@ -1,6 +1,3 @@
-import Mathlib
-import AbelianVarieties.IsogenyEstimate.LegendreCurve.Statements
-import AbelianVarieties.IsogenyEstimate.LegendreCurve.AdditionFormulas
 import AbelianVarieties.IsogenyEstimate.LegendreCurve.ValuationBound
 import AbelianVarieties.IsogenyEstimate.GeneralLemmas.ElementarySymmetricValuation
 

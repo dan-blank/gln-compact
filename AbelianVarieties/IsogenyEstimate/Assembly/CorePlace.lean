@@ -1,12 +1,7 @@
-import Mathlib
 import AbelianVarieties.IsogenyEstimate.Assembly.CoreEmbedding
-import AbelianVarieties.IsogenyEstimate.LegendreCurve.Statements
-import AbelianVarieties.IsogenyEstimate.Lifting.Statements
 import AbelianVarieties.IsogenyEstimate.LegendreCurve.FieldMapOnPoints
-import AbelianVarieties.IsogenyEstimate.LegendreCurve.TorsionIntegrality
 import AbelianVarieties.IsogenyEstimate.Lifting.Lift
 import AbelianVarieties.IsogenyEstimate.Assembly.VeluMap
-import AbelianVarieties.IsogenyEstimate.GeneralLemmas.HeightsAndPlaces
 import AbelianVarieties.IsogenyEstimate.GeneralLemmas.RadicalNormSums
 
 set_option autoImplicit false

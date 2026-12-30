@@ -1,4 +1,3 @@
-import Mathlib
 import AbelianVarieties.IsogenyEstimate.LegendreCurve.TorsionIntegralityReduction
 import AbelianVarieties.IsogenyEstimate.LegendreCurve.AdditionFormulas
 

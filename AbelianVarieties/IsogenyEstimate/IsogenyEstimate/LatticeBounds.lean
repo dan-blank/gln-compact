@@ -1,6 +1,3 @@
-import Mathlib
-import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.AuxiliaryFunction.Statements
-import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.Uniformisation.Statements
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.LatticeSizes
 import AbelianVarieties.IsogenyEstimate.GeneralLemmas.HeightFieldIndependence
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.AuxiliaryFunction.StripPhragmenLindelof

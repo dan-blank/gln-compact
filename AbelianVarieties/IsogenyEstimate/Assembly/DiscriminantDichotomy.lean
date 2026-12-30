@@ -1,4 +1,3 @@
-import Mathlib
 import AbelianVarieties.IsogenyEstimate.Assembly.InertiaDescent
 import AbelianVarieties.IsogenyEstimate.Assembly.DiscriminantValuation
 

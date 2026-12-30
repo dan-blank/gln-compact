@@ -1,4 +1,3 @@
-import Mathlib
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.Uniformisation.ScaledLattice
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.Uniformisation.Part02
 import AbelianVarieties.IsogenyEstimate.LegendreCurve.FieldMapOnPoints
@@ -114,7 +113,7 @@ theorem mem_C_range (hβ : β ≠ 0) (hβL : ∀ z ∈ L.lattice, β * z ∈ L.l
   have hk := h1.addOrderOf_pos
   have hk0 := addOrderOf_nsmul_eq_zero (⟨T, hT⟩ : latticeImageSubgroup L (scaleP L β hβ) (a2 (ι l)) (Leg (ι l)))
   have h3 : (addOrderOf (⟨T, hT⟩ : latticeImageSubgroup L (scaleP L β hβ) (a2 (ι l)) (Leg (ι l)))) • T = 0 := by
-    have := congrArg Subtype.val hk0; simpa using this
+    have := congrArg Subtype.val hk0; simp
   exact (isOfFinAddOrder_iff_nsmul_eq_zero.mpr ⟨_, hk, h3⟩).addOrderOf_pos.ne'
 
 theorem beta_alg (hβL : ∀ z ∈ L.lattice, β * z ∈ L.lattice) : β ∈ algebraicClosure ℚ ℂ := by
@@ -524,7 +523,7 @@ theorem hasComplexMultiplication_of_frame (fr : F.Frame W)
     classical
     show (if h' : (Leg fr.lam).toAffine.Nonsingular (fr.X x) (fr.Y x y) then
         (Point.some _ _ h' : (Leg fr.lam).toAffine.Point) else 0) = _
-    rw [dif_pos (hns x y h)]
+    rw [dite_eq_left (hns x y h)]
   have hom : fr.om ≠ 0 := by
     rw [F.Frame.om]; exact IsogenyEstimate.C.LegendreFrameCoordinates.frame_e_one_sub_e_zero_ne_zero fr
   set σ : (AlgebraicClosure K)[X] := C fr.om⁻¹ * (X - C (fr.e 0)) with hσ

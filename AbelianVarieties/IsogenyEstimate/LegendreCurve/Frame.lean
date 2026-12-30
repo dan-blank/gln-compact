@@ -1,7 +1,3 @@
-import Mathlib
-import AbelianVarieties.IsogenyEstimate.Statement
-import AbelianVarieties.IsogenyEstimate.Defs
-import AbelianVarieties.IsogenyEstimate.Assembly.Statements
 import AbelianVarieties.IsogenyEstimate.LegendreCurve.Statements
 import AbelianVarieties.IsogenyEstimate.LegendreCurve.PointMapAdditive
 
@@ -230,7 +226,7 @@ theorem fr_pt_eq (fr : Frame W) : fr.pt = mapPt fr.X fr.Y (frame_nonsingular_leg
   · rfl
   · show (if h' : (Leg fr.lam).toAffine.Nonsingular (fr.X x) (fr.Y x y) then
         (Point.some _ _ h' : (Leg fr.lam).toAffine.Point) else 0) = _
-    rw [dif_pos (frame_nonsingular_legendre fr x y h)]
+    rw [dite_eq_left (frame_nonsingular_legendre fr x y h)]
     rfl
 
 theorem fr_pt_add (fr : Frame W) (P Q : Pt W) : fr.pt (P + Q) = fr.pt P + fr.pt Q := by

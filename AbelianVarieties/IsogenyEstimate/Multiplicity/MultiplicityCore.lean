@@ -1,6 +1,3 @@
-import Mathlib
-import AbelianVarieties.IsogenyEstimate.Multiplicity.GenericPointStatements
-import AbelianVarieties.IsogenyEstimate.Multiplicity.MatrixSeries
 import AbelianVarieties.IsogenyEstimate.Multiplicity.MatrixEntries
 import AbelianVarieties.IsogenyEstimate.GeneralLemmas.DerivationSeries
 
@@ -108,7 +105,7 @@ theorem ev_eq_eval₂ (y : Fin 5 → K) (t : K) (μ : ℕ) (u : PowerSeries (Fiv
     ev y t μ u = (PowerSeries.trunc (μ + 1) u).eval₂ (aeval y).toRingHom t := by
   rw [Polynomial.eval₂_eq_sum_range' _ (PowerSeries.natDegree_trunc_lt u μ)]
   refine Finset.sum_congr rfl fun j hj => ?_
-  rw [PowerSeries.coeff_trunc, if_pos (Finset.mem_range.1 hj)]
+  rw [PowerSeries.coeff_trunc, ite_eq_left (Finset.mem_range.1 hj)]
   rfl
 
 theorem ge_eval₂ {y : Fin 5 → K} (hy : ∀ i, HasValueAtLeast nu 0 (y i)) {t : K} (ht : HasValueAtLeast nu 0 t)
@@ -131,7 +128,7 @@ theorem ev_mul {y : Fin 5 → K} (hy : ∀ i, HasValueAtLeast nu 0 (y i)) {t : K
       PowerSeries.trunc (μ + 1) (p : PowerSeries (FiveVariablePolynomialRing ℚ)) - p := by
     rw [Polynomial.X_pow_dvd_iff]
     intro d hd
-    rw [Polynomial.coeff_sub, PowerSeries.coeff_trunc, if_pos hd, Polynomial.coeff_coe, sub_self]
+    rw [Polynomial.coeff_sub, PowerSeries.coeff_trunc, ite_eq_left hd, Polynomial.coeff_coe, sub_self]
   obtain ⟨r, hr⟩ := hdvd
   rw [h1, h2, ← Polynomial.eval₂_sub, hr, Polynomial.eval₂_mul, Polynomial.eval₂_X_pow]
   have := ge_mul nu (ge_pow nu ht (μ + 1)) (ge_eval₂ nu hQ hy ht0 r)
@@ -297,7 +294,7 @@ theorem der_aeval (d : Derivation ℚ K K) (y : Fin 5 → K) (hry : 2 * y 0 * (y
   | C a =>
     have hc : (C a : FiveVariablePolynomialRing ℚ) = algebraMap ℚ (FiveVariablePolynomialRing ℚ) a := rfl
     rw [aeval_C, Derivation.map_algebraMap, hc]
-    simp [Derivation.map_algebraMap]
+    simp
   | add p r hp hr =>
     simp only [map_add, hp, hr, mul_add, Finset.sum_add_distrib]; ring
   | mul_X p i hp =>
@@ -636,7 +633,7 @@ theorem ge_bound {k : ℤ} {T : ℕ} {t w : K} (h : HasValueAtLeast nu k (t ^ 2 
         simpa using h'
       have h2 : τ ≤ T := by exact_mod_cast ht
       have h3 : c < 1 := by
-        by_contra hc; push_neg at hc; exact hw (by exact_mod_cast hc)
+        by_contra hc; push Not at hc; exact hw (by exact_mod_cast hc)
       omega
 
 include hQ in
@@ -716,9 +713,9 @@ theorem multiplicity_core_final_step {kap : Type} [Field kap] [Algebra kap K] (d
   have hNmA : ∀ i j, HasValueAtLeast nu (-(A2 : ℕ)) (Nm i j) := by
     intro i j
     fin_cases j
-    · simpa [Nm, nablaWronskian] using ge_mono nu (by push_cast; omega) (hnb i)
-    · simpa [Nm, nablaWronskian] using ge_mono nu (by push_cast; omega) (b1 i)
-    · simpa [Nm, nablaWronskian] using ge_mono nu (by push_cast; omega) (b2 i)
+    · simpa [Nm, nablaWronskian] using ge_mono nu (by omega) (hnb i)
+    · simpa [Nm, nablaWronskian] using ge_mono nu (by omega) (b1 i)
+    · simpa [Nm, nablaWronskian] using ge_mono nu (by omega) (b2 i)
   have hEK : ∀ i j, HasValueAtLeast nu ((μ : ℤ) - e - N - L - 2 * e) (E i j) := by
     intro i j
     simp only [hE, Matrix.sub_apply, hPN]
@@ -741,7 +738,7 @@ theorem multiplicity_core_final_step {kap : Type} [Field kap] [Algebra kap K] (d
         ((Nm.det • v' - Nm'.mulVec (Nm.adjugate.mulVec v)) r) := by
       rw [hdefeq, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
       refine ge_sub nu ?_ ?_
-      · exact ge_mono nu (by push_cast; omega) (ge_mul nu hdetA (c3 r))
+      · exact ge_mono nu (by omega) (ge_mul nu hdetA (c3 r))
       · simp only [Matrix.mulVec, dotProduct]
         refine ge_sum nu _ _ _ fun j _ => ?_
         refine ge_mono nu (by push_cast; omega) (ge_mul nu (hEK r j) (ge_sum nu _ _ (-(2 * A2 : ℤ) +

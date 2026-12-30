@@ -1,11 +1,6 @@
-import Mathlib
 import AbelianVarieties.IsogenyEstimate.Multiplicity.MultiplicityCore
-import AbelianVarieties.IsogenyEstimate.Multiplicity.Global
 import AbelianVarieties.IsogenyEstimate.Multiplicity.DeterminantNonvanishing
-import AbelianVarieties.IsogenyEstimate.GeneralLemmas.Derivations
-import AbelianVarieties.IsogenyEstimate.GeneralLemmas.PolynomialNorms
 import AbelianVarieties.IsogenyEstimate.Multiplicity.VectorExistence
-import AbelianVarieties.IsogenyEstimate.Elimination.DescendingInduction
 
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3
@@ -78,7 +73,7 @@ theorem adjoin_kapF_restrictScalars_eq (w : Fin 10) (hw : w.val + 1 = z) :
   rw [sField]
   congr 1
   ext x
-  simp only [Set.mem_union, Set.mem_image, Set.mem_setOf_eq, Set.mem_singleton_iff, sSet]
+  simp only [Set.mem_union, Set.mem_image, Set.mem_ofPred_eq, Set.mem_singleton_iff, sSet]
   constructor
   · rintro (⟨j, hj, rfl⟩ | rfl)
     · exact ⟨j, by omega, rfl⟩
@@ -223,7 +218,7 @@ theorem multiplicity_estimate_of_derivationCoordMemFrac (hE6b : IsogenyEstimate.
   intro F _ _ y q hGy hGq htq z δ ξ lam mu m hδ hz hSt Kf _ _ η d hGP hr0 hdual w hw hdw i hi n n'
     hn hn' hn0 nu π hPV hνt
   by_contra H
-  push_neg at H
+  push Not at H
   set Y := yAt lam η with hYd
   set Q := genericQ lam η with hQd
   have hQ := generic_point_condition_of_isPrimeVal nu π hPV
@@ -251,9 +246,9 @@ theorem multiplicity_estimate_of_derivationCoordMemFrac (hE6b : IsogenyEstimate.
     exact h3
   have hwz : w.val < z := by omega
   have hkw : ∀ x ∈ initialCoordinateField z η, d w x = 0 := der_kap z η (d w) fun j hj => by
-    rw [hdual w hwz j (by omega), if_neg (fun h => by subst h; omega)]
+    rw [hdual w hwz j (by omega), ite_eq_right (fun h => by subst h; omega)]
   obtain ⟨dd, hdd⟩ := kap_der z η (d w) hkw
-  have hσ1 : d w (η w) = 1 := by rw [hdual w hwz w hwz, if_pos rfl]
+  have hσ1 : d w (η w) = 1 := by rw [hdual w hwz w hwz, ite_eq_left rfl]
   have htr : Transcendental (initialCoordinateField z η) (η w) :=
     IsogenyEstimate.M.DerivationValuationBound.transc_of_der dd (by rw [hdd, hσ1]; exact one_ne_zero)
   have hks := adjoin_kapF_restrictScalars_eq z η w hw
@@ -420,11 +415,11 @@ theorem multiplicity_estimate_of_derivationCoordMemFrac (hE6b : IsogenyEstimate.
       Matrix.cramer_apply]
     refine fsub _ _ _ (fmul 9 7 _ _ _ hdet9 (c3' r) le_rfl) (add_pow_frobenius _ _ _ (add_pow_frobenius _ _ _ ?_ ?_) ?_)
     · refine fmul 1 15 _ _ _ (by simpa [nablaWronskian] using hn'F r) (hdetF _ 7 3 5 ?_ ?_ ?_) le_rfl <;>
-        intro a <;> simp [Matrix.updateCol_apply, nablaWronskian] <;> first | exact c3 a | exact c1 a | exact c2 a
+        intro a <;> simp [nablaWronskian] <;> first | exact c3 a | exact c1 a | exact c2 a
     · refine fmul 3 13 _ _ _ (by simpa [nablaWronskian] using c1' r) (hdetF _ 1 7 5 ?_ ?_ ?_) le_rfl <;>
-        intro a <;> simp [Matrix.updateCol_apply, nablaWronskian] <;> first | exact c3 a | exact hnF a | exact c2 a
+        intro a <;> simp [nablaWronskian] <;> first | exact c3 a | exact hnF a | exact c2 a
     · refine fmul 5 11 _ _ _ (by simpa [nablaWronskian] using c2' r) (hdetF _ 1 3 7 ?_ ?_ ?_) le_rfl <;>
-        intro a <;> simp [Matrix.updateCol_apply, nablaWronskian] <;> first | exact c3 a | exact hnF a | exact c1 a
+        intro a <;> simp [nablaWronskian] <;> first | exact c3 a | exact hnF a | exact c1 a
   have hε := hE6d F Kf z δ ξ lam mu m η w hw hδ hSt.2.1 hSt.2.2.2.1 hGP huu nu π hPV
   have h20 : ∀ φ (k : ℕ), φ ∈ Fr z δ lam m η k → k ≤ 20 → φ ≠ 0 →
       ((-(deltaPowTwentySeven δ : ℤ) : ℤ) : WithTop ℤ) ≤ nu φ ∧ nu φ ≤ (((deltaPowTwentySeven δ : ℕ) : ℤ) : WithTop ℤ) :=

@@ -1,8 +1,3 @@
-import Mathlib
-import AbelianVarieties.IsogenyEstimate.AuxiliaryPolynomial.Statements
-import AbelianVarieties.IsogenyEstimate.AuxiliaryPolynomial.TaylorBound
-import AbelianVarieties.IsogenyEstimate.GeneralLemmas.PolynomialNorms
-import AbelianVarieties.IsogenyEstimate.GeneralLemmas.IteratedDerivationBound
 import AbelianVarieties.IsogenyEstimate.AuxiliaryPolynomial.RelationNorms
 import AbelianVarieties.IsogenyEstimate.Elimination.Shears
 
@@ -190,7 +185,7 @@ theorem combinedRelationPoly_coeff0 (lam : Fin 10 → IntPolynomialTenVariables)
   simp only [Polynomial.coeff_add, Polynomial.coeff_C_mul, Polynomial.finsetSum_coeff, mul_pow,
     pow_zero, mul_one, Nat.sub_zero, Polynomial.coeff_C_zero, Polynomial.leadingCoeff]
   have h0 : ∀ (i : ℕ) (p : Polynomial IntPolynomialTenVariables), (Polynomial.X ^ (i + 1) * p).coeff 0 = 0 := fun i p => by
-    rw [Polynomial.coeff_X_pow_mul', if_neg (by omega)]
+    rw [Polynomial.coeff_X_pow_mul', ite_eq_right (by omega)]
   simp only [h0, mul_zero, Finset.sum_const_zero, zero_add]
   ring
 

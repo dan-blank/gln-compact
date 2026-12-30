@@ -1,4 +1,3 @@
-import Mathlib
 import AbelianVarieties.IsogenyEstimate.Multiplicity.Statements
 
 set_option autoImplicit false

@@ -1,4 +1,3 @@
-import Mathlib
 import AbelianVarieties.IsogenyEstimate.Statement
 import AbelianVarieties.IsogenyEstimate.Defs
 

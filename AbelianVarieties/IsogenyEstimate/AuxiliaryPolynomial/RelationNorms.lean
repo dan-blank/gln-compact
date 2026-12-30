@@ -1,7 +1,4 @@
-import Mathlib
-import AbelianVarieties.IsogenyEstimate.AuxiliaryPolynomial.Statements
 import AbelianVarieties.IsogenyEstimate.AuxiliaryPolynomial.TaylorBound
-import AbelianVarieties.IsogenyEstimate.GeneralLemmas.PolynomialNorms
 import AbelianVarieties.IsogenyEstimate.GeneralLemmas.IteratedDerivationBound
 
 set_option autoImplicit false
@@ -152,8 +149,8 @@ theorem mvNorm_C_le (a : ℤ) : mvNorm (C a : IntPolynomialTenVariables) ≤ a.n
   classical
   by_cases ha : a = 0
   · simp [ha, mvNorm]
-  · rw [MvPolynomial.C_apply, mvNorm, MvPolynomial.support_monomial, if_neg ha,
-      Finset.sum_singleton, MvPolynomial.coeff_monomial, if_pos rfl]
+  · rw [MvPolynomial.C_apply, mvNorm, MvPolynomial.support_monomial, ite_eq_right ha,
+      Finset.sum_singleton, MvPolynomial.coeff_monomial, ite_eq_left rfl]
 
 theorem mvNorm_X' (i : Fin 10) : mvNorm (X i : IntPolynomialTenVariables) = 1 := by
   classical

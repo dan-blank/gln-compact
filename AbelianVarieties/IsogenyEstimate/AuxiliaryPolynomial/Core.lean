@@ -1,19 +1,12 @@
-import Mathlib
-import AbelianVarieties.IsogenyEstimate.AuxiliaryPolynomial.Statements
-import AbelianVarieties.IsogenyEstimate.Multiplicity.GenericPointStatements
 import AbelianVarieties.IsogenyEstimate.AuxiliaryPolynomial.Height
-import AbelianVarieties.IsogenyEstimate.Elimination.Shears
 import AbelianVarieties.IsogenyEstimate.AuxiliaryPolynomial.Places
-import AbelianVarieties.IsogenyEstimate.Elimination.Derivations
 import AbelianVarieties.IsogenyEstimate.Elimination.GenericPoint
 import AbelianVarieties.IsogenyEstimate.Elimination.AlgebraicRelation
-import AbelianVarieties.IsogenyEstimate.AuxiliaryPolynomial.ShearTransformation
 import AbelianVarieties.IsogenyEstimate.AuxiliaryPolynomial.TaylorBound
 import AbelianVarieties.IsogenyEstimate.AuxiliaryPolynomial.Generic
 import AbelianVarieties.IsogenyEstimate.AuxiliaryPolynomial.BoundedRelation
 import AbelianVarieties.IsogenyEstimate.Multiplicity.VectorDenominator
 import AbelianVarieties.IsogenyEstimate.Multiplicity.GenericDerivation
-import AbelianVarieties.IsogenyEstimate.Multiplicity.VectorExistence
 
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3
@@ -170,7 +163,7 @@ theorem combinedRelationPoly_coeff_zero (lam : Fin 10 → IntPolynomialTenVariab
           C (((T' + μ).factorial ^ (Pp.natDegree - (i + 1)) : ℕ) : ℤ)) *
         (Polynomial.X * (taylorTailPolynomial μ (T' + μ) c).map (bind₁ lam)) ^ (i + 1)).coeff 0 = 0 := by
     intro i _
-    rw [Polynomial.coeff_C_mul, mul_pow, Polynomial.coeff_X_pow_mul', if_neg (by omega), mul_zero]
+    rw [Polynomial.coeff_C_mul, mul_pow, Polynomial.coeff_X_pow_mul', ite_eq_right (by omega), mul_zero]
   rw [Finset.sum_eq_zero h0, zero_add, pow_zero, Polynomial.coeff_C_mul, Polynomial.coeff_one_zero,
     mul_one, Nat.sub_zero, Polynomial.leadingCoeff]
   ring
@@ -242,7 +235,7 @@ theorem X5_of (hE3a : E3a) (hE3b : E3b) (hE6a : E6a) (hE5d : E5d) (hE6e : E6e) (
     if h : i.val < z then (hdual i h).exists.choose else 0
   have hd : ∀ i : Fin 10, i.val < z → IsDual z η (d i) i := by
     intro i h
-    simp only [d, dif_pos h]
+    simp only [d, dite_eq_left h]
     exact (hdual i h).exists.choose_spec
   by_cases hcase : ∀ i : Fin 10, i.val < z → d i (yAt lam η 0) = 0
   · left
@@ -314,7 +307,7 @@ theorem X5_of (hE3a : E3a) (hE3b : E3b) (hE6a : E6a) (hE5d : E5d) (hE6e : E6e) (
     if h : i.val < z then (hdualA i h).exists.choose else 0
   have hd1 : ∀ i : Fin 10, i.val < z → IsDual z η1 (d1 i) i := by
     intro i h
-    simp only [d1, dif_pos h]
+    simp only [d1, dite_eq_left h]
     exact (hdualA i h).exists.choose_spec
   have hd1w : d1 w (yAt lam1 η1 0) ≠ 0 := by
     rw [hy1]

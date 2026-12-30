@@ -1,4 +1,3 @@
-import Mathlib
 import AbelianVarieties.IsogenyEstimate.Multiplicity.Global
 import AbelianVarieties.IsogenyEstimate.Multiplicity.NoRiccatiSolution
 

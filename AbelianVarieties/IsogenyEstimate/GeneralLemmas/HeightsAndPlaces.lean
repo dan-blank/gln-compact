@@ -1,7 +1,3 @@
-import Mathlib
-import AbelianVarieties.IsogenyEstimate.Statement
-import AbelianVarieties.IsogenyEstimate.Defs
-import AbelianVarieties.IsogenyEstimate.Core
 import AbelianVarieties.IsogenyEstimate.GeneralLemmas.Statements
 import AbelianVarieties.IsogenyEstimate.GeneralLemmas.AssemblyStatements
 
@@ -29,8 +25,8 @@ theorem logHeight_eq_zero_of_not_isIntegral {F : Type} [Field F] [CharZero F] {x
 theorem heightOneSubAndInv_aux : G.HeightOneSubAndInv := by
   intro F _ _ x
   by_cases hx : IsIntegral ℚ x
-  · haveI : FiniteDimensional ℚ ℚ⟮x⟯ := adjoin.finiteDimensional hx
-    haveI : NumberField ℚ⟮x⟯ := {}
+  · have : FiniteDimensional ℚ ℚ⟮x⟯ := adjoin.finiteDimensional hx
+    have : NumberField ℚ⟮x⟯ := {}
     have hg : algebraMap ℚ⟮x⟯ F (AdjoinSimple.gen ℚ x) = x := AdjoinSimple.algebraMap_gen ℚ x
     have a1 := absHeightFieldMapInvariant_holds ℚ⟮x⟯ F (algebraMap ℚ⟮x⟯ F) (AdjoinSimple.gen ℚ x)
     have a2 := absHeightFieldMapInvariant_holds ℚ⟮x⟯ F (algebraMap ℚ⟮x⟯ F) (1 - AdjoinSimple.gen ℚ x)

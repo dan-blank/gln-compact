@@ -1,4 +1,3 @@
-import Mathlib
 import AbelianVarieties.IsogenyEstimate.Elimination.Statements
 import AbelianVarieties.IsogenyEstimate.GeneralLemmas.PolynomialNorms
 
@@ -211,7 +210,7 @@ theorem step (h1a : E1a) (h1b : E1b) {F : Type} [Field F] [CharZero F] (x : Fin 
   classical
   obtain ⟨-, ⟨hlh, hmh, hlm, hml⟩, hx, htri, hvan⟩ := hS
   unfold Generic at hng
-  push_neg at hng
+  push Not at hng
   obtain ⟨G, hG0, hGv, ⟨hGd, hGn⟩, hGξ⟩ := hng
   have hT : Theta δ = δ ^ 20000 := by unfold Theta; rfl
   rw [hT] at hGd hGn
@@ -251,7 +250,7 @@ theorem step (h1a : E1a) (h1b : E1b) {F : Type} [Field F] [CharZero F] (x : Fin 
     exact hk1P hH0
   obtain ⟨k, hk⟩ : ∃ k, Nat.find hex = k + 1 := ⟨Nat.find hex - 1, by omega⟩
   have hkP : ¬ (aeval ξ' ((⇑(pderiv j0))^[k] H) ≠ 0) := Nat.find_min hex (by omega)
-  push_neg at hkP
+  push Not at hkP
   rw [hk, Function.iterate_succ_apply'] at hk1P
   obtain ⟨hLk, hdk⟩ := hasPurePowerLeadingTerm_iterate_pderiv hlead k (by omega)
   have hmn_new : mvNorm ((⇑(pderiv j0))^[k] H) ≤ 2 ^ (δ ^ 50000) := by

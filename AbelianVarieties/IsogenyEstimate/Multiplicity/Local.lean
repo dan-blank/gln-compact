@@ -1,4 +1,3 @@
-import Mathlib
 import AbelianVarieties.IsogenyEstimate.Multiplicity.Statements
 
 set_option autoImplicit false
@@ -37,7 +36,7 @@ noncomputable def red (x : K) : O v ⧸ I v :=
 
 variable {v}
 
-theorem red_of {x : K} (h : 0 ≤ v x) : red v x = Ideal.Quotient.mk _ ⟨x, h⟩ := dif_pos h
+theorem red_of {x : K} (h : 0 ≤ v x) : red v x = Ideal.Quotient.mk _ ⟨x, h⟩ := dite_eq_left h
 
 theorem int_add {x y : K} (hx : 0 ≤ v x) (hy : 0 ≤ v y) : 0 ≤ v (x + y) :=
   le_trans (le_min hx hy) (v.map_add x y)
@@ -225,7 +224,7 @@ theorem isIntegralMatrix_of_eq (hπ : θ π = π) (hπv : v π = 1) (hO : ∀ g,
       ext i j
       simp only [hZdef, map_apply, Matrix.smul_apply, Matrix.add_apply, smul_eq_mul, Derivation.leibniz,
         Derivation.leibniz_pow, hπ]
-      simp only [smul_eq_mul, nsmul_eq_mul]
+      simp only [nsmul_eq_mul]
       push_cast
       ring
     have hc0 : (0 : WithTop ℤ) ≤ v ((k + 1 : ℕ) : K) := hc.symm.le
@@ -313,9 +312,8 @@ theorem conj_eq (g' g : Fin 3 → K) (hg' : ∀ i, g' i ≠ 0) (hg : ∀ i, g i 
   have hg1 := hg 1
   have hg2 := hg 2
   ext i j
-  simp only [map_apply, diagonal_mul, mul_diagonal, Matrix.sub_apply, Matrix.mul_apply,
-    Matrix.add_apply, Matrix.smul_apply, smul_eq_mul, Fin.sum_univ_three, diagonal_apply,
-    Derivation.leibniz, Derivation.leibniz_inv, e]
+  simp only [map_apply, Matrix.sub_apply, Matrix.mul_apply,
+    Matrix.add_apply, Matrix.smul_apply, smul_eq_mul, Fin.sum_univ_three, diagonal_apply]
   fin_cases i <;> fin_cases j <;> simp [Fin.sum_univ_three, e, Derivation.leibniz_inv] <;> field_simp <;> ring
 
 end Conj
@@ -354,7 +352,7 @@ theorem intM_of_local_derivation (hπ : θ π = π) (hπv : v π = 1) (hO : ∀ 
       ext i j
       fin_cases i <;> fin_cases j <;>
         simp [GaugeConjugatedMatrix, gam, hx, BracketMatrixAtPoint, BracketMatrix, IsogenyEstimate.a, Matrix.mul_apply, Fin.sum_univ_three,
-          Derivation.leibniz_inv, hlm, hmu] <;> field_simp <;> ring
+          Derivation.leibniz_inv, hlm, hmu] <;> field_simp
     have hlm0 : 0 ≤ v lm := lx
     have hmu0 : 0 ≤ v mu := by rw [hmu, ← hsub]; exact lx1
     have hinv : 1 ≤ v (x - 1)⁻¹ := by

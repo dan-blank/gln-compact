@@ -1,4 +1,3 @@
-import Mathlib
 import AbelianVarieties.IsogenyEstimate.Statement
 
 set_option autoImplicit false
@@ -185,7 +184,7 @@ theorem logHeight_map_eq_div_finrank {K E : Type*} [Field K] [NumberField K] [Fi
   have hk0 : (Module.finrank ℚ ℚ⟮z⟯ : ℝ) ≠ 0 := by
     have := Module.finrank_pos (R := ℚ) (M := ℚ⟮z⟯); positivity
   unfold hgt absLogHeight₁ absMulHeight₁
-  rw [dif_pos hz]
+  rw [dite_eq_left hz]
   show Real.log (mulHeight₁ (AdjoinSimple.gen ℚ z) ^ (Module.finrank ℚ ℚ⟮z⟯ : ℝ)⁻¹) = _
   rw [Real.log_rpow hpos, logHeight₁_eq_log_mulHeight₁, hM, Real.log_pow, ← hdeg]
   push_cast
@@ -217,7 +216,7 @@ theorem htBridge_hb2 : ∀ (E F : Type) [Field E] [Field F] [CharZero E] [CharZe
   · have hφx : ¬ IsIntegral ℚ (φ x) := fun h =>
       hx ((isIntegral_algHom_iff φ.toRatAlgHom φ.injective).mp h)
     unfold hgt absLogHeight₁ absMulHeight₁
-    rw [dif_neg hx, dif_neg hφx]
+    rw [dite_eq_right hx, dite_eq_right hφx]
 
 theorem htBridge_hb3 : ∀ (E F : Type) [Field E] [Field F] [NumberField E] [NumberField F]
     (φ : E →+* F) (ι : Type) [Fintype ι] (v : ι → E), v ≠ 0 →

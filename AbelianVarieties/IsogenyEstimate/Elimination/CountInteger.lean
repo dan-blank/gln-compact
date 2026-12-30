@@ -1,4 +1,3 @@
-import Mathlib
 import AbelianVarieties.IsogenyEstimate.Elimination.CountRational
 import AbelianVarieties.IsogenyEstimate.GeneralLemmas.PolynomialNorms
 import AbelianVarieties.IsogenyEstimate.GeneralLemmas.SmallRelation
@@ -57,7 +56,7 @@ theorem vecNorm_vecOf_le {n : ℕ} (T : ℕ) (P : Polynomial (MvPolynomial (Fin 
         intro i hi
         apply Finset.sum_congr rfl
         intro c _
-        rw [vecOf_apply, if_pos (Finset.mem_range.mp hi)]
+        rw [vecOf_apply, ite_eq_left (Finset.mem_range.mp hi)]
 
 theorem mvNorm_zero' {n : ℕ} : mvNorm (0 : MvPolynomial (Fin n) ℤ) = 0 := by simp [mvNorm]
 
@@ -98,10 +97,10 @@ theorem norm_col_mono {n : ℕ} (T i' : ℕ) (s : Fin n →₀ ℕ)
         Finset.sum_le_sum_of_subset (Finset.range_mono (Nat.le_add_left _ _))
     _ = ∑ k ∈ Finset.range T, mvNorm (P.coeff k) := by
         rw [Finset.sum_range_add]
-        rw [Finset.sum_eq_zero (fun i hi => if_neg (by simp at hi; omega)), zero_add]
+        rw [Finset.sum_eq_zero (fun i hi => ite_eq_right (by simp at hi; omega)), zero_add]
         apply Finset.sum_congr rfl
         intro k _
-        rw [if_pos (Nat.le_add_right _ _), Nat.add_sub_cancel_left]
+        rw [ite_eq_left (Nat.le_add_right _ _), Nat.add_sub_cancel_left]
     _ ≤ _ := sum_range_le_support T P
 
 def CofactorUnknowns {n : ℕ} (z0 T : ℕ) (supp : Fin n × ℕ → Finset (Fin n →₀ ℕ)) :
@@ -144,7 +143,7 @@ theorem cofactorPoly_coeff {R : Type} [CommRing R] {n : ℕ} (T : ℕ)
 theorem coeff_sum_monomial {R : Type} [CommRing R] {n : ℕ} (S : Finset (Fin n →₀ ℕ))
     (b : (Fin n →₀ ℕ) → R) (m : Fin n →₀ ℕ) :
     (∑ s ∈ S, monomial s (b s)).coeff m = if m ∈ S then b m else 0 := by
-  simp [MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial, Finset.sum_ite_eq']
+  simp [MvPolynomial.coeff_monomial, Finset.sum_ite_eq']
 
 theorem deg_sum_monomial_le {R : Type} [CommRing R] {n : ℕ} (S : Finset (Fin n →₀ ℕ))
     (b : (Fin n →₀ ℕ) → R) (B : ℕ) (hS : ∀ s ∈ S, s.degree ≤ B) :
@@ -177,7 +176,7 @@ theorem C_sum_coeff {R : Type} [CommRing R] {n : ℕ} {I : Type} [Fintype I] (v 
       ∑ ι, v ι * ((Polynomial.C (Ψ ι)).coeff i).coeff c := by
   simp only [Polynomial.coeff_C]
   split_ifs
-  · simp [MvPolynomial.coeff_sum, MvPolynomial.coeff_smul]
+  · simp
   · simp
 
 theorem elimination_count_integer_aux (n z0 T' ω D0 h : ℕ) (Rel : Fin n → Polynomial (MvPolynomial (Fin n) ℤ))
@@ -246,7 +245,7 @@ theorem elimination_count_integer_aux (n z0 T' ω D0 h : ℕ) (Rel : Fin n → P
     rw [Fintype.sum_sum_type]
     simp only [rq, col, Sum.elim_inl, Sum.elim_inr, vecOf_apply]
     by_cases hi : i < T'
-    · simp only [if_pos hi, hcast, hmapm, Polynomial.map_C]
+    · simp only [ite_eq_left hi, hcast, hmapm, Polynomial.map_C]
       rw [Finset.sum_coe_sort Tset (fun t : (_ : Fin n × ℕ) × (Fin n →₀ ℕ) => -aq t *
         ((Polynomial.monomial t.1.2 (monomial t.2 (1 : ℚ)) * Polynomial.map φ (Rel t.1.1)).coeff i).coeff c)]
       have hA' : ((∑ j ∈ upSet (n := n) z0, CofactorPoly T' supp aq j * Relq j).coeff i) =
@@ -254,14 +253,14 @@ theorem elimination_count_integer_aux (n z0 T' ω D0 h : ℕ) (Rel : Fin n → P
         rw [Polynomial.finsetSum_coeff, Polynomial.finsetSum_coeff]
         apply Finset.sum_congr rfl; intro j _
         apply coeff_mul_congr; intro k hk
-        rw [cofactorPoly_coeff, if_pos (by omega)]
+        rw [cofactorPoly_coeff, ite_eq_left (by omega)]
         exact support_sum_monomial_coeff _
       have hE := congrArg (fun p => p.coeff c) (hAqe i hi)
       simp only [Polynomial.coeff_sub, MvPolynomial.coeff_sub, AddMonoidAlgebra.coeff_zero, Finsupp.coe_zero, Pi.zero_apply] at hE
       rw [← hA', cofactorPoly_identity, C_sum_coeff] at hE
       simp only [neg_mul, Finset.sum_neg_distrib]
       simpa [Ψq, Relq, Tset, sub_eq_add_neg] using hE
-    · simp [if_neg hi]
+    · simp [ite_eq_right hi]
   obtain ⟨w, hw0, hwb, hw⟩ := exists_small_int_relation_fintype h col (Sum.inl ι₀) hn ⟨rq, by simpa [rq] using hι₀, hrel⟩
   let wext : ((_ : Fin n × ℕ) × (Fin n →₀ ℕ)) → ℤ :=
     fun x => if hx : x ∈ Tset then w (Sum.inr ⟨x, hx⟩) else 0
@@ -300,15 +299,15 @@ theorem elimination_count_integer_aux (n z0 T' ω D0 h : ℕ) (Rel : Fin n → P
       split_ifs
       · rw [abs_neg]
         by_cases hx : (⟨(j, i), mon⟩ : (_ : Fin n × ℕ) × (Fin n →₀ ℕ)) ∈ Tset
-        · simp only [wext, dif_pos hx]; exact hbound _
-        · simp only [wext, dif_neg hx, abs_zero]; positivity
+        · simp only [wext, dite_eq_left hx]; exact hbound _
+        · simp only [wext, dite_eq_right hx, abs_zero]; positivity
       · simp only [abs_zero]; positivity
     · simp only [AddMonoidAlgebra.coeff_zero, Finsupp.coe_zero, Pi.zero_apply, abs_zero]; positivity
   · intro i hi
     ext c
     have hG := hw ⟨i, c⟩
     rw [Fintype.sum_sum_type] at hG
-    simp only [col, Sum.elim_inl, Sum.elim_inr, vecOf_apply, if_pos hi, ← hwext] at hG
+    simp only [col, Sum.elim_inl, Sum.elim_inr, vecOf_apply, ite_eq_left hi, ← hwext] at hG
     rw [Finset.sum_coe_sort Tset (fun t : (_ : Fin n × ℕ) × (Fin n →₀ ℕ) => wext t *
       ((Polynomial.monomial t.1.2 (monomial t.2 (1 : ℤ)) * Rel t.1.1).coeff i).coeff c)] at hG
     rw [Polynomial.coeff_sub, MvPolynomial.coeff_sub, C_sum_coeff, cofactorPoly_identity]

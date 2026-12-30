@@ -1,5 +1,3 @@
-import Mathlib
-import AbelianVarieties.IsogenyEstimate.Defs
 import AbelianVarieties.IsogenyEstimate.LegendreCurve.Statements
 import AbelianVarieties.IsogenyEstimate.LegendreCurve.PointMapAdditive
 

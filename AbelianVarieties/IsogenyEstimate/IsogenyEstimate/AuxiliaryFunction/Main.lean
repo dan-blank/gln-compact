@@ -1,6 +1,4 @@
-import Mathlib
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.AuxiliaryFunction.Estimates
-import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.AuxiliaryFunction.Count
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.AuxiliaryFunction.Interpolation
 
 set_option autoImplicit false

@@ -1,4 +1,3 @@
-import Mathlib
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.ZeroEstimate.TaylorRingHom
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.ZeroEstimate.Curves
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.ZeroEstimate.PowerSeries

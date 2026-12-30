@@ -1,7 +1,4 @@
-import Mathlib
-import AbelianVarieties.IsogenyEstimate.Multiplicity.Statements
 import AbelianVarieties.IsogenyEstimate.Multiplicity.Local
-import AbelianVarieties.IsogenyEstimate.GeneralLemmas.Statements
 import AbelianVarieties.IsogenyEstimate.GeneralLemmas.Derivations
 
 set_option autoImplicit false
@@ -49,7 +46,7 @@ theorem fin_of_transc {kap K : Type} [Field kap] [Field K] [Algebra kap K] {s x 
 theorem poly_zero {kap K : Type*} [Field kap] [Field K] [Algebra kap K] {l : K}
     (hl : Transcendental kap l) (hl0 : l ≠ 0) {n : ℕ} (hn : 0 < n) (p q : kap[X])
     (h : l ^ n * aeval l p = aeval l⁻¹ q) : p = 0 := by
-  letI : Invertible l⁻¹ := invertibleOfNonzero (inv_ne_zero hl0)
+  let : Invertible l⁻¹ := invertibleOfNonzero (inv_ne_zero hl0)
   set d := q.natDegree
   have hr := eval₂_reflect_mul_pow (algebraMap kap K) l⁻¹ d q le_rfl
   rw [invOf_eq_inv, inv_inv] at hr
@@ -84,7 +81,7 @@ theorem additiveValuationOf_anti (w : Valuation K (WithZero (Multiplicative ℤ)
   by_cases ha : w a = 0
   · simp [ha]
   · have hb : w b ≠ 0 := fun hb => ha (le_antisymm (hb ▸ h) zero_le)
-    simp only [ha, hb, if_false, WithTop.coe_le_coe, neg_le_neg_iff]
+    simp only [ha, hb, ite_false, WithTop.coe_le_coe, neg_le_neg_iff]
     exact (WithZero.log_le_log ha hb).2 h
 
 noncomputable def toAdd (w : Valuation K (WithZero (Multiplicative ℤ))) : AddValuation K (WithTop ℤ) :=
@@ -101,7 +98,7 @@ noncomputable def toAdd (w : Valuation K (WithZero (Multiplicative ℤ))) : AddV
       · simp [hx]
       by_cases hy : w y = 0
       · simp [hy]
-      simp only [map_mul, mul_eq_zero, hx, hy, or_self, if_false]
+      simp only [map_mul, mul_eq_zero, hx, hy, or_self, ite_false]
       rw [WithZero.log_mul hx hy, neg_add, WithTop.coe_add])
 
 theorem toAdd_apply (w : Valuation K (WithZero (Multiplicative ℤ))) (z : K) : toAdd w z = additiveValuationOf w z := rfl
@@ -110,7 +107,7 @@ theorem toAdd_nonneg_iff (w : Valuation K (WithZero (Multiplicative ℤ))) (z : 
   rw [toAdd_apply]; unfold additiveValuationOf
   by_cases hz : w z = 0
   · simp [hz]
-  · rw [if_neg hz, WithTop.coe_nonneg, ← WithZero.exp_zero, ← WithZero.log_le_iff_le_exp hz]
+  · rw [ite_eq_right hz, WithTop.coe_nonneg, ← WithZero.exp_zero, ← WithZero.log_le_iff_le_exp hz]
     omega
 
 end Conv
@@ -133,10 +130,10 @@ theorem norm_poly {kap K : Type} [Field kap] [CharZero kap] [Field K] [Algebra k
     exact ⟨p, Subtype.ext (by simp [Polynomial.aeval_subalgebra_coe])⟩
   have _unused : True := by
     trivial
-  haveI : IsPrincipalIdealRing A := IsPrincipalIdealRing.of_surjective _ hsurj
-  haveI : CharZero K := charZero_of_injective_algebraMap (algebraMap kap K).injective
-  haveI : IsDedekindDomain (integralClosure A K) := integralClosure.isDedekindDomain A kap⟮s⟯ K
-  haveI : IsFractionRing (integralClosure A K) K :=
+  have : IsPrincipalIdealRing A := IsPrincipalIdealRing.of_surjective _ hsurj
+  have : CharZero K := charZero_of_injective_algebraMap (algebraMap kap K).injective
+  have : IsDedekindDomain (integralClosure A K) := integralClosure.isDedekindDomain A kap⟮s⟯ K
+  have : IsFractionRing (integralClosure A K) K :=
     integralClosure.isFractionRing_of_finite_extension kap⟮s⟯ K
   have hAle : ∀ (P : HeightOneSpectrum (integralClosure A K)) (a : A),
       P.valuation K (a : K) ≤ 1 := fun P a =>
@@ -199,7 +196,7 @@ theorem m2_of (hG : IsogenyEstimate.G.NormalizedDerivationStatement) : IsogenyEs
         0 ≤ v (gam v l' 0 * Ψ 0 2 * (gam v l 2)⁻¹) := by
     intro t ht htK v π hv
     obtain ⟨h1, h2⟩ := hG kap K t ht htK v π hv (dd.restrictScalars ℤ)
-      (fun c => by simp [Derivation.coe_restrictScalars])
+      (fun c => by simp)
       (fun h => hdl (by simpa [Derivation.coe_restrictScalars] using DFunLike.congr_fun h l))
     simp only [Derivation.coe_restrictScalars] at h1 h2
     refine local_main ((π / dd π) • dd) (v := v) (π := π) ?_ hv.2.2 ?_ ?_ hl0 hl1 hl'0 hl'1

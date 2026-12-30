@@ -1,6 +1,4 @@
-import Mathlib
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.Uniformisation.WeierstrassHomomorphism
-import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.Uniformisation.Lattice
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.Uniformisation.WeierstrassParametrisation
 import AbelianVarieties.IsogenyEstimate.Velu.Part01
 

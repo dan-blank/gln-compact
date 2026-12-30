@@ -1,4 +1,3 @@
-import Mathlib
 import AbelianVarieties.IsogenyEstimate.Elimination.Statements
 
 set_option autoImplicit false
@@ -126,7 +125,7 @@ theorem uni_monomial (j : Fin n) (g : Fin n → A) (d : Fin n →₀ ℕ) :
   refine Finsupp.induction d ⟨1, by simp⟩ ?_
   intro i k d _ _ ih
   obtain ⟨a, ha⟩ := ih
-  rw [← one_mul (1 : ℤ), ← monomial_mul, map_mul, ha, aeval_monomial]
+  rw [← one_mul (1 : ℤ), ← monomial_mul_monomial, map_mul, ha, aeval_monomial]
   by_cases hij : i = j
   · subst hij
     refine ⟨a, ?_⟩
@@ -147,7 +146,7 @@ theorem eq_single_of_apply (j : Fin n) (D : ℕ) (d : Fin n →₀ ℕ) (hj : D 
   ext i
   by_cases hi : i = j
   · subst hi; simp; omega
-  · simp only [Finsupp.single_apply, Ne.symm hi, if_false]
+  · simp only [Finsupp.single_apply, Ne.symm hi, ite_false]
     exact h0 i (Finset.mem_erase.2 ⟨hi, Finset.mem_univ i⟩)
 
 theorem apply_le_of_mem (j : Fin n) (m : MvPolynomial (Fin n) ℤ) (d : Fin n →₀ ℕ)
@@ -175,13 +174,13 @@ theorem uni_coeff (j : Fin n) (g : Fin n → A) (m : MvPolynomial (Fin n) ℤ) :
   have hone : a (Finsupp.single j m.totalDegree) = 1 := by
     have h := ha (Finsupp.single j m.totalDegree)
     rw [aeval_monomial, Finsupp.prod_single_index (by simp)] at h
-    simp only [if_true, map_one, one_mul, Finsupp.single_eq_same] at h
+    simp only [ite_true, map_one, one_mul, Finsupp.single_eq_same] at h
     have h2 := congrArg (fun p => Polynomial.coeff p m.totalDegree) h
     simpa using h2.symm
   constructor
   · rw [hsum, Polynomial.finsetSum_coeff]
     rw [Finset.sum_eq_single (Finsupp.single j m.totalDegree)]
-    · rw [Polynomial.coeff_smul, Polynomial.coeff_C_mul_X_pow, Finsupp.single_eq_same, if_pos rfl,
+    · rw [Polynomial.coeff_smul, Polynomial.coeff_C_mul_X_pow, Finsupp.single_eq_same, ite_eq_left rfl,
         hone, zsmul_eq_mul, mul_one]
     · intro d hd hne
       rw [Polynomial.coeff_smul, Polynomial.coeff_C_mul_X_pow]
@@ -193,7 +192,7 @@ theorem uni_coeff (j : Fin n) (g : Fin n → A) (m : MvPolynomial (Fin n) ℤ) :
   · intro k hk
     rw [hsum, Polynomial.finsetSum_coeff]
     refine Finset.sum_eq_zero fun d hd => ?_
-    rw [Polynomial.coeff_smul, Polynomial.coeff_C_mul_X_pow, if_neg, smul_zero]
+    rw [Polynomial.coeff_smul, Polynomial.coeff_C_mul_X_pow, ite_eq_right, smul_zero]
     have := apply_le_of_mem j m d hd
     omega
 
@@ -499,7 +498,7 @@ theorem E3a_main : IsogenyEstimate.E.E3a := by
     rwa [map_intCast] at this
   have hbase : ∀ i : Fin 10, i.val < z → ev (base i) = algebraMap F Fb (ξ i) := by
     intro i hi
-    simp only [base, dif_pos hi, hev, φ0, AlgHom.toRingHom_eq_coe, RingHom.coe_coe]
+    simp only [base, dite_eq_left hi, hev, φ0, AlgHom.toRingHom_eq_coe, RingHom.coe_coe]
     exact MvPolynomial.aeval_X (R := ℚ) _ _
   have hzero : ∀ j : Fin 10, z ≤ j.val → aeval (fun i => algebraMap F Fb (ξ i)) (m j) = 0 := by
     intro j hj
@@ -524,7 +523,7 @@ theorem E3a_main : IsogenyEstimate.E.E3a := by
     apply AlgebraicIndependent.of_comp (algebraMap E Ω).toRatAlgHom
     have e : ((algebraMap E Ω).toRatAlgHom ∘ fun i : σ => η' i.1) = (algebraMap R0 Ω).toRatAlgHom ∘ MvPolynomial.X := by
       funext i
-      simp only [Function.comp_apply, η', ηΩ, hη1 i.1 i.2, base, dif_pos i.2]
+      simp only [Function.comp_apply, η', ηΩ, hη1 i.1 i.2, base, dite_eq_left i.2]
       rfl
     rw [e]
     exact (MvPolynomial.algebraicIndependent_X σ ℚ).map' hinj0
@@ -574,7 +573,7 @@ theorem aeval_shear_shearInv (η : Fin 10 → Kf) (j : Fin 10) (c : Fin 10 → �
     aeval (fun k => aeval η (IsogenyEstimate.E.shearInv j c k)) (IsogenyEstimate.E.shear j c i) = η i := by
   unfold IsogenyEstimate.E.shear
   split_ifs with h
-  · simp only [map_add, map_mul, aeval_X, aeval_C, aeval_shearInv, if_pos h, lt_irrefl, if_false]
+  · simp only [map_add, map_mul, aeval_X, aeval_C, aeval_shearInv, ite_eq_left h, lt_irrefl, ite_false]
     simp
   · simp [aeval_shearInv, h]
 
@@ -595,7 +594,7 @@ theorem sAlg_shear (z : ℕ) (η : Fin 10 → Kf) (j : Fin 10) (c : Fin 10 → �
     have h' : ∀ k : Fin 10, k.val < z → η' k ∈ IsogenyEstimate.E.sAlg z η' := fun k hk =>
       Algebra.subset_adjoin ⟨k, hk, rfl⟩
     have e : η i = if i < j then η' i + (c i : Kf) * η' j else η' i := by
-      simp only [η', aeval_shearInv, lt_irrefl, if_false]
+      simp only [η', aeval_shearInv, lt_irrefl, ite_false]
       split_ifs <;> ring
     show η i ∈ IsogenyEstimate.E.sAlg z η'
     rw [e]
@@ -620,7 +619,7 @@ theorem sField_shear (z : ℕ) (η : Fin 10 → Kf) (j : Fin 10) (c : Fin 10 →
     have h' : ∀ k : Fin 10, k.val < z → η' k ∈ IsogenyEstimate.E.sField z η' := fun k hk =>
       IntermediateField.subset_adjoin ℚ _ ⟨k, hk, rfl⟩
     have e : η i = if i < j then η' i + (c i : Kf) * η' j else η' i := by
-      simp only [η', aeval_shearInv, lt_irrefl, if_false]
+      simp only [η', aeval_shearInv, lt_irrefl, ite_false]
       split_ifs <;> ring
     show η i ∈ IsogenyEstimate.E.sField z η'
     rw [e]

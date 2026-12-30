@@ -1,4 +1,3 @@
-import Mathlib
 import AbelianVarieties.IsogenyEstimate.Assembly.PlaceBoundDescent
 import AbelianVarieties.IsogenyEstimate.Assembly.NormalClosureSymmetricSums
 import AbelianVarieties.IsogenyEstimate.Assembly.VeluMap

@@ -58,7 +58,7 @@ theorem step1 (x lh ph qh rh nh ah k1 k2 Lam X F F1 : RatFunc Om)
       k2 * F * Lam * d X := by
     rw [hzdef]; exact div_mul_cancel₀ _ (mul_ne_zero hX1 hF0)
   have hdz := congrArg d hz
-  simp only [Derivation.leibniz, Derivation.leibniz_pow, map_add, map_sub, der_two, der_three, smul_eq_mul,
+  simp only [Derivation.leibniz, Derivation.leibniz_pow, map_add, map_sub, der_two, smul_eq_mul,
     nsmul_eq_mul, Derivation.map_one_eq_zero, hdF, hdx, hdq, hda, hdk1, hdk2] at hdz
   apply mul_right_cancel₀ (mul_ne_zero (pow_ne_zero 2 hX1) hF0)
   linear_combination (norm := skip) (2 * F * d X) * hdz +

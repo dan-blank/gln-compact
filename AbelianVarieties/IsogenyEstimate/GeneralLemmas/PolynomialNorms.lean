@@ -1,4 +1,3 @@
-import Mathlib
 import AbelianVarieties.IsogenyEstimate.GeneralLemmas.Statements
 
 set_option autoImplicit false
@@ -42,14 +41,14 @@ theorem mvNorm_sum_le {ι : Type} (s : Finset ι) (f : ι → MvPolynomial σ �
 theorem mvNorm_monomial (m : σ →₀ ℕ) (c : ℤ) : mvNorm (monomial m c) = c.natAbs := by
   classical
   rw [mvNorm_eq_sum_of_subset _ {m} support_monomial_subset, Finset.sum_singleton,
-    coeff_monomial, if_pos rfl]
+    coeff_monomial, ite_eq_left rfl]
 
 theorem mvNorm_mul_le (f g : MvPolynomial σ ℤ) : mvNorm (f * g) ≤ mvNorm f * mvNorm g := by
   have e : f * g = ∑ a ∈ f.support, ∑ b ∈ g.support,
       monomial (a + b) (f.coeff a * g.coeff b) := by
     conv_lhs => rw [as_sum f, as_sum g]
     rw [Finset.sum_mul_sum]
-    simp only [monomial_mul]
+    simp only [monomial_mul_monomial]
   rw [e]
   refine (mvNorm_sum_le _ _).trans ?_
   unfold mvNorm

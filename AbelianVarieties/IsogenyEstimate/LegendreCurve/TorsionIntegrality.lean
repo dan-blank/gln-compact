@@ -1,4 +1,3 @@
-import Mathlib
 import AbelianVarieties.IsogenyEstimate.LegendreCurve.ValuationBound
 import AbelianVarieties.IsogenyEstimate.LegendreCurve.TorsionIntegralityOfValuationBound
 

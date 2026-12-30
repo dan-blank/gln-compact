@@ -1,5 +1,3 @@
-import Mathlib
-import AbelianVarieties.IsogenyEstimate.Velu.Statements
 import AbelianVarieties.IsogenyEstimate.Velu.RationalFunctionValues
 import AbelianVarieties.IsogenyEstimate.Velu.Part02
 import AbelianVarieties.IsogenyEstimate.Velu.RationalFunctionDerivations

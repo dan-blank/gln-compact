@@ -1,5 +1,3 @@
-import Mathlib
-import AbelianVarieties.IsogenyEstimate.GeneralLemmas.Statements
 import AbelianVarieties.IsogenyEstimate.GeneralLemmas.PolynomialNorms
 
 set_option autoImplicit false

@@ -1,4 +1,3 @@
-import Mathlib
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.Uniformisation.Part01
 
 set_option autoImplicit false

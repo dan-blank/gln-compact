@@ -1,6 +1,4 @@
-import Mathlib
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.ZeroEstimate.TaylorRingHom
-import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.ZeroEstimate.Curves
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.ZeroEstimate.FlowsAlongLines
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.Uniformisation.WeierstrassParametrisation
 
@@ -38,7 +36,7 @@ theorem derivationWord_single {n : ℕ} (δ : Fin n → Derivation ℂ B B)
     refine Fin.cases ?_ (fun j => ?_) j
     · have h1 : (μ + Finsupp.single 0 1).tail = μ.tail := by
         ext k
-        simp [Finsupp.tail_apply, Finsupp.single_apply, (Fin.succ_ne_zero k).symm]
+        simp [Finsupp.tail_apply]
       have h2 : (μ + Finsupp.single (0 : Fin (n + 1)) 1 : Fin (n + 1) →₀ ℕ) 0 = μ 0 + 1 := by simp
       rw [h1, h2, Function.iterate_succ_apply,
         derivationWord_map (fun j => δ j.succ) (fun j => δ j.succ) (δ 0) (fun k b => hc 0 k.succ b)]
@@ -46,7 +44,7 @@ theorem derivationWord_single {n : ℕ} (δ : Fin n → Derivation ℂ B B)
         ext k
         simp [Finsupp.tail_apply, Finsupp.single_apply, Fin.succ_inj]
       have h2 : (μ + Finsupp.single j.succ 1 : Fin (n + 1) →₀ ℕ) 0 = μ 0 := by
-        simp [Finsupp.single_apply, (Fin.succ_ne_zero j).symm]
+        simp [(Fin.succ_ne_zero j).symm]
       rw [h1, h2, ih (fun j => δ j.succ) (fun a b c => hc a.succ b.succ c)]
 
 theorem fac_single {n : ℕ} (μ : Fin n →₀ ℕ) (j : Fin n) :
@@ -59,7 +57,7 @@ theorem fac_single {n : ℕ} (μ : Fin n →₀ ℕ) (j : Fin n) :
       ∏ k ∈ Finset.univ.erase j, ((μ k).factorial : ℂ) := by
     refine Finset.prod_congr rfl fun k hk => ?_
     have hk' : k ≠ j := Finset.ne_of_mem_erase hk
-    simp [Finsupp.single_apply, hk'.symm]
+    simp [hk'.symm]
   rw [hrest]
   simp [Nat.factorial_succ]
   ring
@@ -396,10 +394,9 @@ theorem aeval_fc_eq_cubic {A : Type} [CommRing A] [Algebra ℂ A] (i : Fin 4) (t
 theorem aeval_derivative_cubic {A : Type} [CommRing A] [Algebra ℂ A] (i : Fin 4) (t : A) :
     Polynomial.aeval t (Polynomial.derivative (Λ.fc i)) =
       3 * (t + algebraMap ℂ A (a2 l / 3)) ^ 2 - algebraMap ℂ A ((Λ.blk i).g₂ / 4) := by
-  simp only [Lat.fc, shiftedWeierstrassCubic, Polynomial.derivative_sub, Polynomial.derivative_pow,
-    Polynomial.derivative_add, Polynomial.derivative_X, Polynomial.derivative_C,
+  simp only [Lat.fc, shiftedWeierstrassCubic, Polynomial.derivative_pow, Polynomial.derivative_X, Polynomial.derivative_C,
     Polynomial.derivative_mul, map_sub, map_mul, map_add, map_pow, Polynomial.aeval_X,
-    Polynomial.aeval_C, map_natCast, Nat.cast_ofNat, Nat.reduceSub, zero_mul, mul_zero, add_zero,
+    Polynomial.aeval_C, Nat.cast_ofNat, Nat.reduceSub, zero_mul, add_zero,
     sub_zero, mul_one, zero_add, map_ofNat]
 
 def dd (i : Fin 4) : DoubledPolyRing := leftXVariable i - aX i
@@ -419,11 +416,10 @@ theorem poly_I1 {D : Derivation ℂ DoubledPolyRing DoubledPolyRing} {c : Fin 4 
           (leftYVariable i ^ 2 - Polynomial.aeval (leftXVariable i) (Λ.fc i)) -
         (2 * (C (c (Sum.inl i)) - C (c (Sum.inr i))) * (aY i - leftYVariable i)) *
           (aY i ^ 2 - Polynomial.aeval (aX i) (Λ.fc i)) := by
-  simp only [chordNumeratorX, dd, chordNumeratorY, map_sub, map_add, map_neg, Derivation.leibniz, Derivation.leibniz_pow,
+  simp only [chordNumeratorX, dd, chordNumeratorY, map_sub, map_add, Derivation.leibniz, Derivation.leibniz_pow,
     MvPolynomial.derivation_C, smul_eq_mul, nsmul_eq_mul, (h i).1, (h i).2.1, (h i).2.2.1,
-    (h i).2.2.2, MvPolynomial.smul_eq_C_mul, Nat.cast_ofNat, Nat.reduceSub, pow_one, mul_zero,
-    zero_mul, add_zero, zero_add]
-  simp only [aeval_fc_eq_cubic, aeval_derivative_cubic, MvPolynomial.algebraMap_eq, C_a2, map_add]
+    (h i).2.2.2, MvPolynomial.smul_eq_C_mul, Nat.cast_ofNat, Nat.reduceSub, pow_one, zero_add]
+  simp only [aeval_fc_eq_cubic, aeval_derivative_cubic, MvPolynomial.algebraMap_eq, C_a2]
   ring
 
 theorem poly_I2 {D : Derivation ℂ DoubledPolyRing DoubledPolyRing} {c : Fin 4 ⊕ Fin 4 → ℂ} (h : IsCurveDerivation Λ D c) (i : Fin 4) :
@@ -434,9 +430,8 @@ theorem poly_I2 {D : Derivation ℂ DoubledPolyRing DoubledPolyRing} {c : Fin 4 
         ((-3) * (C ((Λ.blk i).g₃ / 4)) * (C (c (Sum.inr i))) + (-3) * (C (c (Sum.inl i))) * (C (a2 l / 3))^3 + (-3) * (C (c (Sum.inl i))) * (leftXVariable i)^3 + (-3) * (C (c (Sum.inl i))) * (aY i)^2 + (3) * (C ((Λ.blk i).g₃ / 4)) * (C (c (Sum.inl i))) + (3) * (C (c (Sum.inr i))) * (C (a2 l / 3))^3 + (3) * (C (c (Sum.inr i))) * (aY i)^2 + (3) * (C (c (Sum.inl i))) * (aX i)^3 + (-9) * (C (c (Sum.inl i))) * (leftXVariable i) * (C (a2 l / 3))^2 + (-6) * (C (c (Sum.inr i))) * (aY i) * (leftYVariable i) + (-6) * (C (c (Sum.inl i))) * (C (a2 l / 3)) * (leftXVariable i)^2 + (-6) * (C (c (Sum.inl i))) * (leftXVariable i) * (aX i)^2 + (-3) * (C ((Λ.blk i).g₂ / 4)) * (C (c (Sum.inr i))) * (C (a2 l / 3)) + (-3) * (C ((Λ.blk i).g₂ / 4)) * (C (c (Sum.inr i))) * (leftXVariable i) + (-3) * (C (c (Sum.inr i))) * (C (a2 l / 3)) * (aX i)^2 + (-3) * (C (c (Sum.inr i))) * (leftXVariable i) * (aX i)^2 + (3) * (C ((Λ.blk i).g₂ / 4)) * (C (c (Sum.inl i))) * (C (a2 l / 3)) + (3) * (C ((Λ.blk i).g₂ / 4)) * (C (c (Sum.inl i))) * (leftXVariable i) + (3) * (C (c (Sum.inl i))) * (C (a2 l / 3)) * (aX i)^2 + (3) * (C (c (Sum.inl i))) * (aX i) * (leftXVariable i)^2 + (6) * (C (c (Sum.inr i))) * (C (a2 l / 3)) * (leftXVariable i)^2 + (6) * (C (c (Sum.inr i))) * (aX i) * (leftXVariable i)^2 + (6) * (C (c (Sum.inl i))) * (aY i) * (leftYVariable i) + (9) * (C (c (Sum.inr i))) * (leftXVariable i) * (C (a2 l / 3))^2 + (-6) * (C (c (Sum.inl i))) * (C (a2 l / 3)) * (aX i) * (leftXVariable i) + (6) * (C (c (Sum.inr i))) * (C (a2 l / 3)) * (aX i) * (leftXVariable i)) * (aY i ^ 2 - Polynomial.aeval (aX i) (Λ.fc i)) := by
   simp only [chordNumeratorX, dd, chordNumeratorY, map_sub, map_add, map_neg, Derivation.leibniz, Derivation.leibniz_pow,
     MvPolynomial.derivation_C, smul_eq_mul, nsmul_eq_mul, (h i).1, (h i).2.1, (h i).2.2.1,
-    (h i).2.2.2, MvPolynomial.smul_eq_C_mul, Nat.cast_ofNat, Nat.reduceSub, pow_one, mul_zero,
-    zero_mul, add_zero, zero_add]
-  simp only [aeval_fc_eq_cubic, aeval_derivative_cubic, MvPolynomial.algebraMap_eq, C_a2, map_add]
+    (h i).2.2.2, MvPolynomial.smul_eq_C_mul, Nat.cast_ofNat, Nat.reduceSub, pow_one, zero_add]
+  simp only [aeval_fc_eq_cubic, aeval_derivative_cubic, MvPolynomial.algebraMap_eq, C_a2]
   ring
 
 end DerivationsAlong
@@ -551,7 +546,7 @@ theorem psi_inter (Ω : DoubledPolyRing →+* MvPowerSeries (Fin n) ℂ)
     · have hk : (X (Fin.castAdd 4 i) : Pol) = xv i := rfl
       rw [hk, MinimalPrimeChain.directionalDerivation_abscissa, map_smul, map_mul, map_ofNat, additionSeriesHom_abscissa, additionSeriesHom_ordinate]
       by_cases hi : i ∈ J
-      · rw [if_pos hi, if_pos hi]
+      · rw [ite_eq_left hi, ite_eq_left hi]
         have hinv : Ω (dd i) * (Ω (dd i))⁻¹ = 1 := MvPowerSeries.mul_inv_cancel _ (hu i hi)
         have mem : dd i * δ2 j (chordNumeratorX l i) - 2 * chordNumeratorX l i * δ2 j (dd i) -
             2 * C (c j (Sum.inl i) + c j (Sum.inr i)) * chordNumeratorY l i ∈ DoubledCurveIdeal Λ J := by
@@ -566,12 +561,12 @@ theorem psi_inter (Ω : DoubledPolyRing →+* MvPowerSeries (Fin n) ℂ)
           pow_one] at key ⊢
         linear_combination ((Ω (dd i))⁻¹ ^ 3) * key +
           (-(Ω (δ2 j (chordNumeratorX l i))) * (Ω (dd i))⁻¹ ^ 2) * hinv
-      · rw [if_neg hi, if_neg hi, hΩ, (hCD j i).2.2.1, hvec, hoff j i hi, zero_add,
+      · rw [ite_eq_right hi, ite_eq_right hi, hΩ, (hCD j i).2.2.1, hvec, hoff j i hi, zero_add,
           MvPolynomial.smul_eq_C_mul, map_mul, hΩC, map_mul, map_ofNat, Algebra.smul_def]
     · have hk : (X (Fin.natAdd 4 i) : Pol) = yv i := rfl
       rw [hk, MinimalPrimeChain.dv_yv_eq_smul_aeval_derivative, map_smul, ← Polynomial.aeval_algHom_apply, additionSeriesHom_abscissa, additionSeriesHom_ordinate]
       by_cases hi : i ∈ J
-      · rw [if_pos hi, if_pos hi, aeval_derivative_cubic]
+      · rw [ite_eq_left hi, ite_eq_left hi, aeval_derivative_cubic]
         have hinv : Ω (dd i) * (Ω (dd i))⁻¹ = 1 := MvPowerSeries.mul_inv_cancel _ (hu i hi)
         have mem : dd i * δ2 j (chordNumeratorY l i) - 3 * chordNumeratorY l i * δ2 j (dd i) -
             C (c j (Sum.inl i) + c j (Sum.inr i)) *
@@ -599,7 +594,7 @@ theorem psi_inter (Ω : DoubledPolyRing →+* MvPowerSeries (Fin n) ℂ)
               algebraMap ℂ _ (c j (Sum.inr i))) *
               (Ω (dd i) * (Ω (dd i))⁻¹ ^ 3 + (Ω (dd i))⁻¹ ^ 2) -
             Ω (δ2 j (chordNumeratorY l i)) * (Ω (dd i))⁻¹ ^ 3) * hinv
-      · rw [if_neg hi, if_neg hi, aeval_derivative_cubic, hΩ, (hCD j i).2.2.2, hvec, hoff j i hi, zero_add,
+      · rw [ite_eq_right hi, ite_eq_right hi, aeval_derivative_cubic, hΩ, (hCD j i).2.2.2, hvec, hoff j i hi, zero_add,
           MvPolynomial.smul_eq_C_mul, map_mul, hΩC, aeval_derivative_cubic]
         simp only [MvPolynomial.algebraMap_eq, map_sub, map_mul, map_pow, map_add, map_ofNat, hΩC,
           Algebra.smul_def]
@@ -691,7 +686,7 @@ theorem ps_pderiv_comm {σ : Type} (i j : σ) (f : MvPowerSeries σ ℂ) :
   simp only [MvPowerSeries.coeff_pderiv]
   rw [show μ + Finsupp.single i 1 + Finsupp.single j 1 = μ + Finsupp.single j 1 + Finsupp.single i 1
     by abel]
-  simp only [Finsupp.add_apply, Finsupp.single_apply, if_neg h, if_neg (Ne.symm h), add_zero]
+  simp only [Finsupp.add_apply, Finsupp.single_apply, ite_eq_right h, ite_eq_right (Ne.symm h), add_zero]
   ring
 
 theorem span_step0 {a b : ℕ} {g x : MvPowerSeries (Fin (k + 2)) ℂ} (hx : x ∈ G2 a b g) :
@@ -953,7 +948,7 @@ theorem omH_aIteratedDerivation (P Q : Fin 8 → ℂ) (κ : Fin 2 → ℕ) (H : 
     rw [pderiv_pairTaylorHom]; simp [δ2, Fin.cons_zero]
   have h1 : ∀ x, MvPowerSeries.pderiv ((0 : Fin (m + 1)).succ) (OmH Λ u P Q x) =
       OmH Λ u P Q (aDirectionalDerivation Λ Λ.w2 x) := fun x => by
-    rw [pderiv_pairTaylorHom]; simp [δ2, Fin.cons_zero, Fin.cons_succ]
+    rw [pderiv_pairTaylorHom]; simp [δ2, Fin.cons_zero]
   simp only [IteratedPartialDerivative₂]
   rw [iter_semiconj _ _ _ h1 (κ 1) H, iter_semiconj _ _ _ h0 (κ 0)]
   rfl
@@ -965,7 +960,7 @@ theorem phH_dK_eq_Dk (R : Fin 8 → ℂ) (κ : Fin 2 → ℕ) (b : Pol) :
     rw [pderiv_pointTaylorHom]; simp [δR, vecs, Fin.cons_zero]
   have h1 : ∀ x, MvPowerSeries.pderiv ((0 : Fin (m + 1)).succ) (PhH Λ u R x) =
       PhH Λ u R (Λ.dv Λ.w2 x) := fun x => by
-    rw [pderiv_pointTaylorHom]; simp [δR, vecs, Fin.cons_zero, Fin.cons_succ]
+    rw [pderiv_pointTaylorHom]; simp [δR, vecs, Fin.cons_zero]
   simp only [IteratedPartialDerivative₂]
   rw [iter_semiconj _ _ _ h1 (κ 1) b, iter_semiconj _ _ _ h0 (κ 0)]
   rfl

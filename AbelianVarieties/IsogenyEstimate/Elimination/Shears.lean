@@ -1,4 +1,3 @@
-import Mathlib
 import AbelianVarieties.IsogenyEstimate.Elimination.Statements
 import AbelianVarieties.IsogenyEstimate.GeneralLemmas.PolynomialNorms
 
@@ -128,7 +127,7 @@ theorem eval_single_hom (j : Fin n) (D : ℕ) (F : MvPolynomial (Fin n) ℤ) (hF
       intro i _
       by_cases hij : i = j
       · rw [hij]; simp
-      · simp [Pi.single_apply, hij, h, Finsupp.single_apply, Ne.symm hij]
+      · simp [hij, h]
     · obtain ⟨i, hij, hi⟩ : ∃ i, i ≠ j ∧ d i ≠ 0 := by
         by_contra hne
         simp only [not_exists, not_and, not_not] at hne
@@ -137,13 +136,13 @@ theorem eval_single_hom (j : Fin n) (D : ℕ) (F : MvPolynomial (Fin n) ℤ) (hF
           ext i
           by_cases hij : i = j
           · rw [hij]; simp
-          · rw [Finsupp.single_apply, if_neg (Ne.symm hij), hne i hij]
+          · rw [Finsupp.single_apply, ite_eq_right (Ne.symm hij), hne i hij]
         have h2 : (Finsupp.single j (d j)).degree = D := by
           rw [← hd']; exact hdeg
         rw [Finsupp.degree_single] at h2
         rw [hd', h2]
       rw [Finset.prod_eq_zero (Finset.mem_univ i), mul_zero]
-      simp [Pi.single_apply, hij, hi]
+      simp [hij, hi]
   rw [Finset.sum_congr rfl key, Finset.sum_ite_eq']
   split_ifs with h
   · rfl
@@ -153,7 +152,7 @@ theorem eval_single_hom (j : Fin n) (D : ℕ) (F : MvPolynomial (Fin n) ℤ) (hF
 theorem coeff_single_eq (j : Fin n) (D : ℕ) (F : MvPolynomial (Fin n) ℤ) :
     F.coeff (Finsupp.single j D) = eval (Pi.single j 1) (homogeneousComponent D F) := by
   rw [eval_single_hom j D _ (homogeneousComponent_isHomogeneous D F), coeff_homogeneousComponent,
-    if_pos (Finsupp.degree_single _ _)]
+    ite_eq_left (Finsupp.degree_single _ _)]
 
 theorem eval_bind' (x : Fin n → ℤ) (f : Fin n → MvPolynomial (Fin n) ℤ) (p : MvPolynomial (Fin n) ℤ) :
     eval x (bind₁ f p) = eval (fun i => eval x (f i)) p :=
@@ -169,7 +168,7 @@ theorem vec_above (j j' : Fin n) (hj : j < j') (c : Fin n → ℕ) :
   funext i
   unfold shear
   split_ifs with hi
-  · simp [Pi.single_apply, (hi.trans hj).ne, hj.ne]
+  · simp [(hi.trans hj).ne, hj.ne]
   · simp
 
 theorem vars_shear (j : Fin n) (c : Fin n → ℕ) (i k : Fin n) (hk : k ∈ (shear j c i).vars) :
@@ -215,8 +214,8 @@ theorem pderiv_shear (j j' : Fin n) (hj : j < j') (c : Fin n → ℕ) (H : MvPol
         have : ¬ k < j := not_lt.mpr hj.le
         simp [pderiv_X, this]
       · split_ifs with hk
-        · simp [pderiv_X, Pi.single_apply, hkj, hj.ne]
-        · simp [pderiv_X, Pi.single_apply, hkj]
+        · simp [pderiv_X, hkj, hj.ne]
+        · simp [pderiv_X, hkj]
     simp only [map_mul, pderiv_mul, ih, bind₁_X_right, map_add, hk]
 
 end ShearsAndZeroSets
@@ -258,7 +257,7 @@ theorem lpoly_ne {L : Type} [Field L] (j : Fin n) (l0 : L) (l1 : Fin n → L)
       · refine ⟨Pi.single i 1, ?_⟩
         rw [eval_lpoly, h0, zero_add, Finset.sum_eq_single i]
         · simpa using hli
-        · intro k _ hk; simp [Pi.single_apply, hk]
+        · intro k _ hk; simp [hk]
         · intro hni; simp [hi] at hni
     · exact ⟨0, by rw [eval_lpoly]; simpa using h0⟩
   obtain ⟨x, hx⟩ := key
@@ -324,7 +323,7 @@ theorem top_ne (G : MvPolynomial (Fin n) ℤ) (hG : G ≠ 0) :
     unfold totalDegree; rw [hdeg]; rfl
   intro h0
   have : (homogeneousComponent G.totalDegree G).coeff d = G.coeff d := by
-    rw [coeff_homogeneousComponent, if_pos hdd]
+    rw [coeff_homogeneousComponent, ite_eq_left hdd]
   rw [h0, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply] at this
   exact (mem_support_iff.mp hd) this.symm
 
@@ -356,7 +355,7 @@ theorem exists_shear_hasPurePowerLeadingTerm (j : Fin n) (G : MvPolynomial (Fin 
   obtain ⟨D, hD⟩ : ∃ D, D = G.totalDegree := ⟨_, rfl⟩
   rw [← hD]
   have hGD0 : homogeneousComponent D G ≠ 0 := by rw [hD]; exact top_ne G hG0
-  haveI : Infinite L := Infinite.of_injective (Nat.cast : ℕ → L) Nat.cast_injective
+  have : Infinite L := Infinite.of_injective (Nat.cast : ℕ → L) Nat.cast_injective
   have hQ0 : map (Int.castRingHom L) (bind₁ (wz j) (homogeneousComponent D G)) ≠ 0 := by
     intro hQ
     have hall : ∀ x : Fin n → L,
@@ -430,14 +429,14 @@ theorem exists_shear_hasPurePowerLeadingTerm (j : Fin n) (G : MvPolynomial (Fin 
   · intro i; dsimp only; split_ifs
     · have := hc0 i; omega
     · omega
-  · intro i hi; dsimp only; rw [if_neg (not_lt.mpr hi)]
+  · intro i hi; dsimp only; rw [ite_eq_right (not_lt.mpr hi)]
   · rw [eval_lpoly] at hfl
     convert hfl using 2
     apply Finset.sum_congr rfl
     intro i hi
     rw [Finset.mem_filter] at hi
     dsimp only
-    rw [if_pos hi.2, hcf i]
+    rw [ite_eq_left hi.2, hcf i]
   · refine ⟨?_, ?_⟩
     · intro k hk
       have := vars_bind₁ (shear j _) G hk
@@ -457,10 +456,10 @@ theorem exists_shear_hasPurePowerLeadingTerm (j : Fin n) (G : MvPolynomial (Fin 
         funext i
         simp only [wv, shear]
         by_cases h1 : i < j
-        · simp [h1, Pi.single_apply, h1.ne, hcf i]
+        · simp [h1, h1.ne, hcf i]
         · by_cases h2 : i = j
-          · simp [h1, h2, Pi.single_apply]
-          · simp [h1, h2, Pi.single_apply]
+          · simp [h2]
+          · simp [h1, h2]
       rw [hv, ← cast_eval, hz, map_zero]
 
 end ShearsAndZeroSets

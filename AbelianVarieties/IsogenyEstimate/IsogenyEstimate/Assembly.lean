@@ -1,8 +1,4 @@
-import Mathlib
-import AbelianVarieties.IsogenyEstimate.Statement
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimateStatement
-import AbelianVarieties.IsogenyEstimate.Defs
-import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.Defs
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.Uniformisation.Statements
 
 set_option autoImplicit false

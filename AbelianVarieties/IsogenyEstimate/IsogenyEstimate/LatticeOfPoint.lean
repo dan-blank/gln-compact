@@ -1,9 +1,5 @@
-import Mathlib
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.Uniformisation.Part01
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.Uniformisation.Existence
-import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.Uniformisation.WeierstrassParametrisation
-import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.Uniformisation.Lattice
-import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.Uniformisation.WeierstrassHomomorphism
 
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3
@@ -157,7 +153,7 @@ theorem latOfPoint (l : ℂ) (hl0 : l ≠ 0) (hl1 : l ≠ 1) (T : (Leg l).toAffi
     ⟨z0, (hL2 z0).2 ⟨1, by simp⟩, fun k hk hkz => hdet ▸ hord k hk hkz⟩
   refine ⟨⟨L1, L2, M, hred1, hred2, h0, h1, hprim, hcub1⟩, hdet, ?_⟩
   show shiftedWeierstrassCubic (if ((2 : Fin 4) : ℕ) < 2 then L1 else L2) (a2 l) = _
-  rw [if_neg (by decide), hU3c l L1 L2 hcub1 hle, himg]
+  rw [ite_eq_right (by decide), hU3c l L1 L2 hcub1 hle, himg]
 
 end
 

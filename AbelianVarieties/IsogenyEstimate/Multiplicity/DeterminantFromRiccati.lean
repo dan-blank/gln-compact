@@ -1,4 +1,3 @@
-import Mathlib
 import AbelianVarieties.IsogenyEstimate.Multiplicity.Statements
 
 set_option autoImplicit false
@@ -33,7 +32,7 @@ theorem connection_apply (dd : Derivation kap K K) (l : K) (n : Fin 3 → K) :
     nab dd l n 1 = dd (n 1) - dd l * (-(1 / 2) * n 0 + IsogenyEstimate.a l * n 2) ∧
     nab dd l n 2 = dd (n 2) - dd l * (-(2 * (1 / 2)) * n 1) := by
   refine ⟨?_, ?_, ?_⟩ <;>
-    simp [nab, BracketMatrixAtPoint, BracketMatrix, Matrix.mulVec, dotProduct, Fin.sum_univ_three] <;> ring
+    simp [nab, BracketMatrixAtPoint, BracketMatrix, Matrix.mulVec, dotProduct, Fin.sum_univ_three]
 
 theorem nab_br_leibniz (dd : Derivation kap K K) (l : K) (n m : Fin 3 → K) :
     nab dd l (br n m) = br (nab dd l n) m + br n (nab dd l m) := by
@@ -47,7 +46,7 @@ theorem nab_br_leibniz (dd : Derivation kap K K) (l : K) (n m : Fin 3 → K) :
     simp [Derivation.leibniz, derivation_two_eq_zero]; ring
   · simp only [Fin.mk_one, Fin.isValue] at a1 ⊢
     rw [a1]; simp only [br, Pi.add_apply, n0, n1, n2, m0, m1, m2]
-    simp [Derivation.leibniz, derivation_two_eq_zero]; ring
+    simp [Derivation.leibniz]; ring
   · simp only [Fin.reduceFinMk, Fin.isValue] at a2 ⊢
     rw [a2]; simp only [br, Pi.add_apply, n1, n2, m1, m2]
     simp [Derivation.leibniz, derivation_two_eq_zero]; ring
@@ -68,11 +67,11 @@ theorem exists_smul_of_bracket_eq_zero [CharZero K] {n m : Fin 3 → K} (hn : n 
     · have e2 : n 2 ≠ 0 := by
         intro e2; apply hn; funext i; fin_cases i <;> simp [e0, e1, e2]
       refine ⟨m 2 / n 2, ?_⟩
-      funext i; fin_cases i <;> simp <;> field_simp <;> (first | (simp_all; done) | linear_combination h0 | linear_combination -h0 | linear_combination h1 | linear_combination -h1 | linear_combination h2 | linear_combination -h2)
+      funext i; fin_cases i <;> simp <;> field_simp <;> (first | (simp_all; done))
     · refine ⟨m 1 / n 1, ?_⟩
       funext i; fin_cases i <;> simp <;> field_simp <;> (first | (simp_all; done) | linear_combination h0 | linear_combination -h0 | linear_combination h1 | linear_combination -h1 | linear_combination h2 | linear_combination -h2)
   · refine ⟨m 0 / n 0, ?_⟩
-    funext i; fin_cases i <;> simp <;> field_simp <;> (first | (simp_all; done) | linear_combination h0 | linear_combination -h0 | linear_combination h1 | linear_combination -h1 | linear_combination h2 | linear_combination -h2)
+    funext i; fin_cases i <;> simp <;> field_simp <;> (first | (simp_all; done) | linear_combination h0 | linear_combination -h0 | linear_combination h1 | linear_combination -h1)
 
 theorem det_nablaWronskian (dd : Derivation kap K K) (l : K) (n : Fin 3 → K) :
     (nablaWronskian dd l n).det = detOfThreeColumns n (nab dd l n) (nab dd l (nab dd l n)) := by
@@ -136,7 +135,7 @@ theorem eigen_e_ne (dd : Derivation kap K K) (l β : K) (v : Fin 3 → K) (hdl :
     · exact absurd h hdl
     · simpa [ha] using h
   rw [e1] at h1
-  simp only [map_zero, mul_zero, zero_add, neg_mul] at h1
+  simp only [map_zero, mul_zero, zero_add] at h1
   have e2 : v 2 = 0 := by
     rcases mul_eq_zero.mp h1.symm with h | h
     · exact absurd h hdl

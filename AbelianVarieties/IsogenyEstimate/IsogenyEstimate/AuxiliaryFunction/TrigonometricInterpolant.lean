@@ -1,4 +1,3 @@
-import Mathlib
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.AuxiliaryFunction.DiscInterpolation
 
 set_option autoImplicit false
@@ -65,12 +64,12 @@ theorem sint_intCast_div (φ : ℂ → ℂ) {p n : ℕ} (hn : 0 < n) (l : ℤ) :
   rw [Finset.sum_eq_single (l % n).toNat]
   · have : (l : ℂ) / n - (((l % n).toNat : ℕ) : ℂ) / n = (((l - (((l % n).toNat : ℕ) : ℤ) : ℤ)) : ℂ) / n := by
       push_cast; ring
-    rw [this, trigKernel_int hn, if_pos]
+    rw [this, trigKernel_int hn, ite_eq_left]
     · field_simp
     · rw [hj0']; exact Int.modEq_iff_dvd.1 (Int.mod_modEq l n)
   · intro j hj hjj0
     have : (l : ℂ) / n - (j : ℂ) / n = (((l - j : ℤ)) : ℂ) / n := by push_cast; ring
-    rw [this, trigKernel_int hn, if_neg, mul_zero]
+    rw [this, trigKernel_int hn, ite_eq_right, mul_zero]
     intro hd
     apply hjj0
     have hjn : j < n := Finset.mem_range.1 hj

@@ -1,9 +1,3 @@
-import Mathlib
-import AbelianVarieties.IsogenyEstimate.Lifting.Statements
-import AbelianVarieties.IsogenyEstimate.Velu.RationalFunctionValues
-import AbelianVarieties.IsogenyEstimate.GeneralLemmas.DerivationSeries
-import AbelianVarieties.IsogenyEstimate.GeneralLemmas.DerivationExtension
-import AbelianVarieties.IsogenyEstimate.Lifting.TorsionLifting
 import AbelianVarieties.IsogenyEstimate.Lifting.LiftingRing
 
 set_option autoImplicit false

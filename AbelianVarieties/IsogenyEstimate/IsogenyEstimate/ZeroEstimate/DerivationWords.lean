@@ -1,4 +1,3 @@
-import Mathlib
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.ZeroEstimate.Statements
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.AuxiliaryFunction.Interpolation
 
@@ -26,14 +25,14 @@ theorem directionalDerivation_sub (v w : Fin 4 → ℂ) : Λ.dv (v - w) = Λ.dv 
 
 theorem dI_xv_self_eq_two_mul_yv (i : Fin 4) : Λ.dI i (xv i) = 2 * yv i := by
   have h := AuxiliaryPolyPigeonhole.dI_X_eq_single_add_single Λ i (Fin.castAdd 4 i)
-  rw [Pi.single_eq_same, Pi.single_apply, if_neg (AuxiliaryPolyPigeonhole.castAdd_ne_natAdd' i i)] at h
+  rw [Pi.single_eq_same, Pi.single_apply, ite_eq_right (AuxiliaryPolyPigeonhole.castAdd_ne_natAdd' i i)] at h
   simpa [xv] using h
 
 theorem dI_yv_self_eq_aeval_derivative (i : Fin 4) :
     Λ.dI i (yv i) = Polynomial.aeval (xv i) (Polynomial.derivative (Λ.fc i)) := by
   have h := AuxiliaryPolyPigeonhole.dI_X_eq_single_add_single Λ i (Fin.natAdd 4 i)
   rw [Pi.single_eq_same, Pi.single_apply,
-    if_neg (fun e => AuxiliaryPolyPigeonhole.castAdd_ne_natAdd' i i e.symm)] at h
+    ite_eq_right (fun e => AuxiliaryPolyPigeonhole.castAdd_ne_natAdd' i i e.symm)] at h
   simpa [yv] using h
 
 theorem dI_curve_equation_eq_zero (k i : Fin 4) :
@@ -293,7 +292,7 @@ theorem words_apply_mem_of_mem_derivativeSpan (F : MvPolynomial (Fin 4) ℂ) (p 
     cases hx1 : x.1 with
     | true =>
       rw [hx1] at hc
-      simp only [if_true] at hc
+      simp only [ite_true] at hc
       exact ih hws' (t - 1) (s + 1) _ (by omega) (dv_mem_Sp_succ Λ F s (hx.1 hx1) hb) (by omega)
     | false =>
       rw [hx1] at hc

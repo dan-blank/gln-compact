@@ -1,7 +1,3 @@
-import Mathlib
-import AbelianVarieties.IsogenyEstimate.Defs
-import AbelianVarieties.IsogenyEstimate.Core
-import AbelianVarieties.IsogenyEstimate.GeneralLemmas.Statements
 import AbelianVarieties.IsogenyEstimate.Multiplicity.Statements
 import AbelianVarieties.IsogenyEstimate.Elimination.Statements
 

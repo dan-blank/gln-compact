@@ -1,8 +1,6 @@
-import Mathlib
 import AbelianVarieties.IsogenyEstimate.Assembly.CyclicSubgroupBoundReduction
 import AbelianVarieties.IsogenyEstimate.Assembly.VeluMap
 import AbelianVarieties.IsogenyEstimate.GeneralLemmas.Places
-import AbelianVarieties.IsogenyEstimate.GeneralLemmas.RadicalNormSums
 import AbelianVarieties.IsogenyEstimate.GeneralLemmas.JInvariant
 
 set_option autoImplicit false

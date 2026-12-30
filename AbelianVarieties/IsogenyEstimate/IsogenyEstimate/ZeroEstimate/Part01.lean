@@ -1,4 +1,3 @@
-import Mathlib
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.ZeroEstimate.Statements
 
 set_option autoImplicit false
@@ -25,7 +24,7 @@ theorem ev_ne (L : PeriodPair) (c : ℂ) : ∀ᶠ z in 𝓝[≠] (0 : ℂ), L.we
   filter_upwards [hev, self_mem_nhdsWithin] with z hz hz0 heq
   apply hz
   have h := L.ite_eq_one_sub_sq_mul_weierstrassP 0 L.lattice.zero_mem z
-  rw [if_neg (show z ≠ 0 from hz0)] at h
+  rw [ite_eq_right (show z ≠ 0 from hz0)] at h
   have h2 : (z - 0) ^ 2 / (0 : ℂ) ^ 2 = 0 := by simp
   rw [h2] at h
   linear_combination -h + z ^ 2 * heq
@@ -101,7 +100,7 @@ theorem exists_generic_base_point : Z.Z4g := by
   refine ⟨fun i => if i ∈ J then t i else 0, ?_, fun i hi => ?_⟩
   · intro i hi
     simp [hi]
-  · simp only [if_pos hi]
+  · simp only [ite_eq_left hi]
     exact ht i
 
 end IsogenyEstimate.TranscendenceArgument

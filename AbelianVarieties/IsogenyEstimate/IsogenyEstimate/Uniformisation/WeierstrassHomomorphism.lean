@@ -1,5 +1,3 @@
-import Mathlib
-import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.Uniformisation.Statements
 import AbelianVarieties.IsogenyEstimate.Velu.RationalFunctionValues
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.Uniformisation.Lattice
 
@@ -238,7 +236,7 @@ theorem rep_spec (hadd : ∀ a b : ℂ, weierstrassParametrisation L (a2 l) (Leg
     rep l L L' T ∈ L'.lattice ∧ weierstrassParametrisation L (a2 l) (Leg l) (rep l L L' T) = T := by
   have h := (mem_latticeImage_iff l L L' hadd T).mp hT
   unfold rep
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   exact h.choose_spec
 
 theorem tsum_cosets (hadd : ∀ a b : ℂ, weierstrassParametrisation L (a2 l) (Leg l) (a + b) =
@@ -279,11 +277,11 @@ theorem tsum_cosets (hadd : ∀ a b : ℂ, weierstrassParametrisation L (a2 l) (
       if T ∈ latticeImageSubgroup L L' (a2 l) (Leg l) then ∑' u : L.lattice, F (rep l L L' T + u) else 0)
       (∑ T ∈ hfin.toFinset, if T ∈ latticeImageSubgroup L L' (a2 l) (Leg l) then
         ∑' u : L.lattice, F (rep l L L' T + u) else 0) :=
-    hasSum_sum_of_ne_finset_zero (fun T hT => by rw [if_neg]; simpa using hT)
+    hasSum_sum_of_ne_finset_zero (fun T hT => by rw [ite_eq_right]; simpa using hT)
   rw [h2.unique h3]
   apply Finset.sum_congr rfl
   intro T hT
-  rw [if_pos (by simpa using hT)]
+  rw [ite_eq_left (by simpa using hT)]
 
 omit L' in
 theorem wp_fiber (z w : ℂ) :

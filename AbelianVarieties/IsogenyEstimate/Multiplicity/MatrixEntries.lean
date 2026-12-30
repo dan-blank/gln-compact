@@ -1,4 +1,3 @@
-import Mathlib
 import AbelianVarieties.IsogenyEstimate.Multiplicity.GenericPointStatements
 import AbelianVarieties.IsogenyEstimate.Multiplicity.MatrixSeries
 

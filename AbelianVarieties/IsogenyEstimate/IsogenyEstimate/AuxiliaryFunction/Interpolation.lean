@@ -1,4 +1,3 @@
-import Mathlib
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.AuxiliaryFunction.Statements
 
 set_option autoImplicit false
@@ -35,7 +34,7 @@ theorem natAdd_ne_natAdd' {i j : Fin 4} (h : i ≠ j) : (Fin.natAdd 4 i : Fin 8)
 theorem dI_X_eq_zero_of_ne (i : Fin 4) (k : Fin 8) (h1 : k ≠ Fin.castAdd 4 i) (h2 : k ≠ Fin.natAdd 4 i) :
     Λ.dI i (MvPolynomial.X k) = 0 := by
   simp only [Lat.dI, Derivation.add_apply, Derivation.smul_apply, MvPolynomial.pderiv_X,
-    Pi.single_apply, if_neg h1, if_neg h2, smul_zero, add_zero]
+    Pi.single_apply, ite_eq_right h1, ite_eq_right h2, smul_zero, add_zero]
 
 theorem dI_X_eq_single_add_single (j : Fin 4) (k : Fin 8) :
     Λ.dI j (MvPolynomial.X k) = 2 * yv j * (Pi.single (Fin.castAdd 4 j) (1 : Pol) : Fin 8 → Pol) k +
@@ -124,7 +123,7 @@ theorem directional_derivative_interpolation : IsogenyEstimate.TranscendenceArgu
     have h0 := hP a ha k hκ
     rw [iterate_dv_eq_pow, (hAB.symm.smul_left (a : ℂ)).add_pow] at h0
     rw [← h0]
-    simp only [Q, c, Polynomial.eval_finset_sum, Polynomial.eval_mul, Polynomial.eval_C,
+    simp only [Q, c, Polynomial.eval_finsetSum, Polynomial.eval_mul, Polynomial.eval_C,
       Polynomial.eval_pow, Polynomial.eval_X, LinearMap.sum_apply, map_sum,
       smul_pow, Module.End.mul_apply, LinearMap.smul_apply, Module.End.natCast_apply,
       map_nsmul, map_smul, smul_eq_mul]
@@ -145,10 +144,10 @@ theorem directional_derivative_interpolation : IsogenyEstimate.TranscendenceArgu
           (Nat.lt_succ_iff.mp (Finset.mem_range.mp hm))
       omega
   have hcoef := congrArg (fun q : Polynomial ℂ => q.coeff (κ 1)) hQ
-  simp only [Q, Polynomial.finset_sum_coeff, Polynomial.coeff_C_mul_X_pow,
+  simp only [Q, Polynomial.finsetSum_coeff, Polynomial.coeff_C_mul_X_pow,
     Polynomial.coeff_zero] at hcoef
   rw [Finset.sum_eq_single (κ 1)] at hcoef
-  · rw [if_pos rfl] at hcoef
+  · rw [ite_eq_left rfl] at hcoef
     have hch : (k.choose (κ 1) : ℂ) ≠ 0 := by
       exact_mod_cast (Nat.choose_pos (by omega)).ne'
     have hc := (mul_eq_zero.mp hcoef).resolve_left hch
@@ -158,7 +157,7 @@ theorem directional_derivative_interpolation : IsogenyEstimate.TranscendenceArgu
     rw [Lat.dK, Function.comp_apply, iter_eq, iter_eq]
     simpa [Module.End.mul_apply] using hc
   · intro m _ hm
-    rw [if_neg (Ne.symm hm)]
+    rw [ite_eq_right (Ne.symm hm)]
   · intro h
     exact absurd (Finset.mem_range.mpr (by omega)) h
 

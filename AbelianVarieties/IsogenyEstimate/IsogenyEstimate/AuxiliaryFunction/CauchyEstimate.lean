@@ -1,4 +1,3 @@
-import Mathlib
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.AuxiliaryFunction.Statements
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.AuxiliaryFunction.ChainRule
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.LogBoundStep

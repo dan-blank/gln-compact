@@ -1,12 +1,7 @@
-import Mathlib
-import AbelianVarieties.IsogenyEstimate.Assembly.CoreEmbedding
 import AbelianVarieties.IsogenyEstimate.Assembly.CorePlace
-import AbelianVarieties.IsogenyEstimate.Assembly.RadicalBoundFromPlaces
 import AbelianVarieties.IsogenyEstimate.Assembly.CyclicSubgroupBoundExplicit
 import AbelianVarieties.IsogenyEstimate.Assembly.NormalClosureSymmetricSums
 import AbelianVarieties.IsogenyEstimate.Assembly.Inertia
-import AbelianVarieties.IsogenyEstimate.LegendreCurve.Frame
-import AbelianVarieties.IsogenyEstimate.Velu.Main
 import AbelianVarieties.IsogenyEstimate.Velu.VeluHeight
 import AbelianVarieties.IsogenyEstimate.GeneralLemmas.Places
 
@@ -207,7 +202,7 @@ theorem F2core_of (hCore : Core.Core) (hL3 : IsogenyEstimate.L.L3) (hPD : G.Plac
   let τp : ℕ → (TwoTorsionField W →+* FrameNormalClosure fr T) := fun p => if hp : p ∈ Ps then Classical.choose (key p hp) else ι
   have hτp : ∀ p (hp : p ∈ Ps), Pack ι (τp p) y0 (Core.PowerBoundConstant Kk) p := by
     intro p hp
-    have : τp p = Classical.choose (key p hp) := dif_pos hp
+    have : τp p = Classical.choose (key p hp) := dite_eq_left hp
     rw [this]
     exact Classical.choose_spec (key p hp)
   have hH0 : 0 ≤ hgt fr.lam := FrameHeightReduction.logHeight_nonneg_of_charZero _
@@ -249,7 +244,7 @@ theorem F2core_of (hCore : Core.Core) (hL3 : IsogenyEstimate.L.L3) (hPD : G.Plac
           ∀ k ≤ Core.PowerBoundConstant Kk, Core.Taylor (w0f p) (fun i => EmbeddingCompositum₃.left ι τ (y0 i))
             (fun i => EmbeddingCompositum₃.right ι τ (y0 i)) k := by
         intro p hpf
-        have : w0f p = Classical.choose (hspec p hpf).2 := dif_pos hpf
+        have : w0f p = Classical.choose (hspec p hpf).2 := dite_eq_left hpf
         rw [this]
         exact Classical.choose_spec (hspec p hpf).2
       have hinj : Set.InjOn w0f (Ps.filter (fun p => τp p = τ) : Finset ℕ) := by

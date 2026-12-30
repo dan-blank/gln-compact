@@ -1,4 +1,3 @@
-import Mathlib
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.AuxiliaryFunction.Statements
 import AbelianVarieties.IsogenyEstimate.GeneralLemmas.Heights
 import AbelianVarieties.IsogenyEstimate.GeneralLemmas.PolynomialNorms
@@ -104,11 +103,11 @@ variable {l : ℂ} {Λ : Lat l} {ℓ : ℕ} {K1 : Type} [Field K1] [NumberField 
 
 lemma dZv_x (v : Fin 4 → ℤ) (i : Fin 4) : intDirectionalDerivation v (xZ i) = C (v i) * (C 2 * yZ i) := by
   fin_cases i <;> simp [intDirectionalDerivation, dZ, xZ, derivation_finset_sum_apply₃, Fin.sum_univ_four, pderiv_X, Pi.single_apply,
-    smul_eq_C_mul, zsmul_eq_mul] <;> ring
+    smul_eq_C_mul, zsmul_eq_mul]
 
 lemma dZv_y (v : Fin 4 → ℤ) (i : Fin 4) : intDirectionalDerivation v (yZ i) = C (v i) * fz i := by
   fin_cases i <;> simp [intDirectionalDerivation, dZ, yZ, derivation_finset_sum_apply₃, Fin.sum_univ_four, pderiv_X, Pi.single_apply,
-    smul_eq_C_mul, zsmul_eq_mul] <;> ring
+    smul_eq_C_mul, zsmul_eq_mul]
 
 lemma dZv_z (v : Fin 4 → ℤ) (j : Fin 9) : intDirectionalDerivation v (zZ j) = 0 := by
   simp [intDirectionalDerivation, dZ, zZ, derivation_finset_sum_apply₃, Fin.sum_univ_four, pderiv_X, Pi.single_apply]

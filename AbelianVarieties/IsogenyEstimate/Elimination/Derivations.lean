@@ -1,4 +1,3 @@
-import Mathlib
 import AbelianVarieties.IsogenyEstimate.Elimination.Statements
 import AbelianVarieties.IsogenyEstimate.GeneralLemmas.DerivationExtension
 import AbelianVarieties.IsogenyEstimate.GeneralLemmas.PolynomialNorms
@@ -30,7 +29,7 @@ theorem chain {R : Type*} [CommSemiring R] [Algebra R Kf] (d : Derivation ℚ Kf
       rw [pderiv_mul, pderiv_X, map_add, map_mul, map_mul, aeval_X, Pi.single_apply]
       split_ifs <;> simp only [map_one, map_zero] <;> ring
     rw [Finset.sum_congr rfl (fun j _ => h1 j), Finset.sum_add_distrib, ← Finset.mul_sum,
-      ← Finset.mul_sum, ← hp, Finset.sum_ite_eq, if_pos (Finset.mem_univ _), map_mul, aeval_X,
+      ← Finset.mul_sum, ← hp, Finset.sum_ite_eq, ite_eq_left (Finset.mem_univ _), map_mul, aeval_X,
       Derivation.leibniz, smul_eq_mul, smul_eq_mul]
     ring
 
@@ -55,12 +54,12 @@ theorem dual_apply (z : ℕ) (η : Fin 10 → Kf) (d : Derivation ℚ Kf Kf) (k 
     d (aeval η p) = aeval η (pderiv k p) := by
   classical
   rw [chain d (intHyp d) η p, Finset.sum_eq_single k]
-  · rw [hd k hk, if_pos rfl, mul_one]
+  · rw [hd k hk, ite_eq_left rfl, mul_one]
   · intro j _ hjk
     by_cases hj : j ∈ p.vars
     · have hjz : j.val < z := by
         have := hp hj; simp only [sVars, Finset.mem_filter] at this; exact this.2
-      rw [hd j hjz, if_neg hjk, mul_zero]
+      rw [hd j hjz, ite_eq_right hjk, mul_zero]
     · rw [pderiv_eq_zero_of_notMem_vars hj, map_zero, zero_mul]
   · intro h; exact absurd (Finset.mem_univ k) h
 
@@ -68,9 +67,9 @@ theorem dual_unique (z δ : ℕ) {F : Type*} [Field F] [CharZero F] (ξ : Fin 10
     (m : Fin 10 → MvPolynomial (Fin 10) ℤ) (η : Fin 10 → Kf) (hG : GenPt z δ ξ m η) (i : Fin 10)
     (d d' : Derivation ℚ Kf Kf) (hd : IsDual z η d i) (hd' : IsDual z η d' i) : d = d' := by
   obtain ⟨-, -, -, -, hfin, -, -⟩ := hG
-  haveI := hfin
-  haveI : Algebra.IsSeparable (sField z η) Kf := Algebra.IsAlgebraic.isSeparable_of_perfectField
-  haveI := Algebra.FormallyEtale.of_isSeparable (sField z η) Kf
+  have := hfin
+  have : Algebra.IsSeparable (sField z η) Kf := Algebra.IsAlgebraic.isSeparable_of_perfectField
+  have := Algebra.FormallyEtale.of_isSeparable (sField z η) Kf
   apply IsogenyEstimate.G.EtaleDerivationAndModularRelation.deriv_eq_of_unramified ℚ (sField z η) Kf d d'
   rintro ⟨a, ha⟩
   show d a = d' a
@@ -202,7 +201,7 @@ theorem pp_eq_sdiff_mul (m : Fin 10 → MvPolynomial (Fin 10) ℤ) {S T : Finset
 theorem totalDegree_partialDerivativeProduct_le (z δ : ℕ) (m : Fin 10 → MvPolynomial (Fin 10) ℤ) (hT : Tri z δ m)
     (S : Finset (Fin 10)) (hS : S ⊆ upSet z) : (PartialDerivativeProduct m S).totalDegree ≤ δ * S.card := by
   unfold PartialDerivativeProduct
-  refine (totalDegree_finset_prod _ _).trans ?_
+  refine (totalDegree_finsetProd _ _).trans ?_
   rw [mul_comm, ← smul_eq_mul]
   refine Finset.sum_le_card_nsmul _ _ _ fun j hj => ?_
   have hz : z ≤ j.val := by
@@ -250,13 +249,13 @@ theorem E6b_core (z δ : ℕ) (m : Fin 10 → MvPolynomial (Fin 10) ℤ) (η : F
           iff_false, not_and, not_le]
         intro hk
         by_contra hkj
-        push_neg at hkj
+        push Not at hkj
         have : k.val ≤ j.val := hkj
         omega
       refine ⟨C (if j = i then 1 else 0), by rw [totalDegree_C]; exact Nat.zero_le _, ?_⟩
       rw [hS, PartialDerivativeProduct, Finset.prod_empty, map_one, one_mul, hd j hjz, aeval_C]
       split_ifs <;> simp
-    · push_neg at hjz
+    · push Not at hjz
       set T := (upSet z).filter (· < j) with hTdef
       have hjT : j ∉ T := by simp [T]
       have hSj : (upSet z).filter (· ≤ j) = insert j T := by
@@ -472,7 +471,7 @@ theorem E6c_holds : E6c := by
         ring
       · rw [Nat.add_sub_cancel]
         rw [← hu_def, hUV]
-        simp only [algebraMap_eq, map_natCast]
+        simp only [map_natCast]
         field_simp
         ring
 
@@ -673,7 +672,7 @@ theorem Wt_cons (k : Fin 10) (L : List (Fin 10)) (β : Fin 10 →₀ ℕ) :
       simp [this, hj]
   unfold PderivMonomialFactor
   rw [Finset.prod_congr rfl (fun j _ => h j), Finset.prod_mul_distrib, Finset.prod_ite_eq',
-    if_pos (Finset.mem_univ _)]
+    ite_eq_left (Finset.mem_univ _)]
 
 theorem pderivAlongList_monomial (L : List (Fin 10)) (β : Fin 10 →₀ ℕ) (c : ℤ) :
     pderivAlongList L (monomial β c) = monomial (β - listCountExponent L) (c * PderivMonomialFactor L β) := by
@@ -716,7 +715,7 @@ theorem iterated_derivation_sum_aeval_mul_pow (z : ℕ) (η : Fin 10 → Kf) (d 
     rw [ih (fun j hj => hL j (by simp [hj])), map_sum]
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [Derivation.leibniz, Derivation.leibniz_pow, hker k hk]
-    simp only [smul_zero, mul_zero, zero_mul, zero_add, smul_eq_mul]
+    simp only [smul_zero, mul_zero, zero_add, smul_eq_mul]
     rw [dual_apply z η (d k) k hk (hdual k hk) _ ((vars_pderivAlongList_subset L _).trans (hp i)), pderivAlongList_cons, mul_comm]
 
 end
@@ -801,7 +800,7 @@ theorem exists_int_polynomial_natDegree_le_coeff_le (h5 : E5a) (F : Type) [Field
   have hker' : ∀ i : Fin 10, i.val < z → d i lv = 0 := fun i hi => hker i hi
   have hsum : ∑ i : Fin (kRel δ + 1), aeval η (b i) * lv ^ i.val = 0 := by
     have h := congrArg (aeval η) hrel
-    simp only [map_sum, map_mul, map_pow, map_one, one_pow, mul_one] at h
+    simp only [map_sum, map_mul, map_pow, one_pow, mul_one] at h
     rw [h]
     refine Finset.sum_eq_zero fun j hj => ?_
     have hjz : z ≤ j.val := (Finset.mem_filter.mp hj).2
@@ -844,7 +843,7 @@ theorem exists_int_polynomial_natDegree_le_coeff_le (h5 : E5a) (F : Type) [Field
         apply hne (hmax i β hβ ?_)
         intro k
         by_contra hk
-        push_neg at hk
+        push Not at hk
         apply hcon
         unfold PderivMonomialFactor
         refine Finset.prod_eq_zero (Finset.mem_univ k) ?_
@@ -859,7 +858,7 @@ theorem exists_int_polynomial_natDegree_le_coeff_le (h5 : E5a) (F : Type) [Field
     rw [hcount k, Nat.descFactorial_self]
     exact_mod_cast Nat.factorial_ne_zero _
   have hsumc : ∑ i : Fin (kRel δ + 1), (((b i).coeff α : ℤ) : Kf) * lv ^ i.val = 0 := by
-    simp only [hpd, aeval_C, algebraMap_int_eq, eq_intCast, Int.cast_mul, map_mul, map_intCast] at hop
+    simp only [hpd, eq_intCast, map_mul, map_intCast] at hop
     have h' : ∑ i : Fin (kRel δ + 1), (((b i).coeff α : ℤ) : Kf) * ((PderivMonomialFactor L α : ℤ) : Kf) * lv ^ i.val =
         ((PderivMonomialFactor L α : ℤ) : Kf) * ∑ i : Fin (kRel δ + 1), (((b i).coeff α : ℤ) : Kf) * lv ^ i.val := by
       rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun i _ => by ring
@@ -875,24 +874,24 @@ theorem exists_int_polynomial_natDegree_le_coeff_le (h5 : E5a) (F : Type) [Field
   refine ⟨∑ i : Fin (kRel δ + 1), Polynomial.C ((b i).coeff α) * Polynomial.X ^ i.val, ?_, ?_, ?_, ?_⟩
   · intro h0
     have h := congrArg (fun P : Polynomial ℤ => P.coeff i1.val) h0
-    simp only [Polynomial.finset_sum_coeff, Polynomial.coeff_C_mul_X_pow, Polynomial.coeff_zero] at h
-    rw [Finset.sum_eq_single i1 (fun j _ hj => if_neg (fun h' => hj (Fin.ext h'.symm)))
-      (fun h' => absurd (Finset.mem_univ _) h'), if_pos rfl] at h
+    simp only [Polynomial.finsetSum_coeff, Polynomial.coeff_C_mul_X_pow, Polynomial.coeff_zero] at h
+    rw [Finset.sum_eq_single i1 (fun j _ hj => ite_eq_right (fun h' => hj (Fin.ext h'.symm)))
+      (fun h' => absurd (Finset.mem_univ _) h'), ite_eq_left rfl] at h
     exact (mem_support_iff.mp hαi1) h
-  · simp only [map_sum, map_mul, map_pow, Polynomial.aeval_C, Polynomial.aeval_X, eq_intCast,
+  · simp only [map_sum, map_mul, map_pow, Polynomial.aeval_X, eq_intCast,
       map_intCast]
     exact hGqξ
   · exact Polynomial.natDegree_sum_le_of_forall_le _ _ fun i _ =>
       (Polynomial.natDegree_C_mul_X_pow_le _ _).trans (Nat.lt_succ_iff.mp i.2)
   · intro n
-    simp only [Polynomial.finset_sum_coeff, Polynomial.coeff_C_mul_X_pow]
+    simp only [Polynomial.finsetSum_coeff, Polynomial.coeff_C_mul_X_pow]
     by_cases hn : n < kRel δ + 1
-    · rw [Finset.sum_eq_single ⟨n, hn⟩ (fun j _ hj => if_neg (fun h' => hj (Fin.ext h'.symm)))
-        (fun h' => absurd (Finset.mem_univ _) h'), if_pos rfl]
+    · rw [Finset.sum_eq_single ⟨n, hn⟩ (fun j _ hj => ite_eq_right (fun h' => hj (Fin.ext h'.symm)))
+        (fun h' => absurd (Finset.mem_univ _) h'), ite_eq_left rfl]
       have := (hb ⟨n, hn⟩).2.2 α
       rw [Int.abs_eq_natAbs] at this
       exact_mod_cast this
-    · rw [Finset.sum_eq_zero (fun j _ => if_neg (fun h' => hn (by rw [h']; exact j.2)))]
+    · rw [Finset.sum_eq_zero (fun j _ => ite_eq_right (fun h' => hn (by rw [h']; exact j.2)))]
       simp
 
 end IsogenyEstimate.E.DerivationWeightChain

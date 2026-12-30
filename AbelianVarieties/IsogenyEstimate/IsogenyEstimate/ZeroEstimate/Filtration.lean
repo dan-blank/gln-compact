@@ -1,4 +1,3 @@
-import Mathlib
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.ZeroEstimate.LocalTaylorMaps
 
 set_option autoImplicit false
@@ -149,7 +148,7 @@ theorem mem_monomialFiltration_of_totalDegree_le (J : Finset (Fin 4)) (d : ℕ) 
   rw [monomial_eq_mon]
   have hvars : ∀ k, v k ≠ 0 → k ∈ CoordinateVariables J := by
     intro k hk
-    have : k ∈ b.vars := MvPolynomial.mem_vars k |>.mpr ⟨v, hv, by simpa using hk⟩
+    have : k ∈ b.vars := MvPolynomial.mem_vars_iff_mem_support k |>.mpr ⟨v, hv, by simpa using hk⟩
     exact MvPolynomial.mem_supported.mp hb (by simpa using this)
   have hsum : ∀ i, v (Fin.castAdd 4 i) + v (Fin.natAdd 4 i) ≤ d := by
     intro i

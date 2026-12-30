@@ -1,18 +1,8 @@
-import Mathlib
-import AbelianVarieties.IsogenyEstimate.Statement
-import AbelianVarieties.IsogenyEstimate.Defs
-import AbelianVarieties.IsogenyEstimate.Core
-import AbelianVarieties.IsogenyEstimate.Velu.Statements
-import AbelianVarieties.IsogenyEstimate.Assembly.Statements
 import AbelianVarieties.IsogenyEstimate.Assembly.AuxiliaryStatements
-import AbelianVarieties.IsogenyEstimate.LegendreCurve.Statements
-import AbelianVarieties.IsogenyEstimate.GeneralLemmas.HeightFieldIndependence
 import AbelianVarieties.IsogenyEstimate.Assembly.RadicalBoundFromPlaces
 import AbelianVarieties.IsogenyEstimate.Assembly.TorsionGaloisInvariance
 import AbelianVarieties.IsogenyEstimate.LegendreCurve.FieldMapOnPoints
-import AbelianVarieties.IsogenyEstimate.LegendreCurve.Frame
 import AbelianVarieties.IsogenyEstimate.LegendreCurve.UnitSubgroup
-import AbelianVarieties.IsogenyEstimate.LegendreCurve.GammaFieldValuation
 import AbelianVarieties.IsogenyEstimate.Velu.GammaHeight
 
 set_option autoImplicit false
@@ -41,7 +31,7 @@ def finitePlaceAddVal (w : HeightOneSpectrum (𝓞 E)) : AddValuation E (WithTop
       · simp [hx]
       by_cases hy : y = 0
       · simp [hy]
-      simp only [hx, hy, hxy, if_false]
+      simp only [hx, hy, hxy, ite_false]
       have hvx : w.valuation E x ≠ 0 := (Valuation.ne_zero_iff _).mpr hx
       have hvy : w.valuation E y ≠ 0 := (Valuation.ne_zero_iff _).mpr hy
       have hvxy : w.valuation E (x + y) ≠ 0 := (Valuation.ne_zero_iff _).mpr hxy
@@ -64,7 +54,7 @@ def finitePlaceAddVal (w : HeightOneSpectrum (𝓞 E)) : AddValuation E (WithTop
       · simp [hy]
       have hvx : w.valuation E x ≠ 0 := (Valuation.ne_zero_iff _).mpr hx
       have hvy : w.valuation E y ≠ 0 := (Valuation.ne_zero_iff _).mpr hy
-      simp only [hx, hy, mul_eq_zero, or_self, if_false, map_mul, WithZero.log_mul hvx hvy]
+      simp only [hx, hy, mul_eq_zero, or_self, ite_false, map_mul, WithZero.log_mul hvx hvy]
       rw [← WithTop.coe_add]
       congr 1
       ring)

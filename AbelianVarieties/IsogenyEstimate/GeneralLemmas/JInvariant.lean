@@ -1,5 +1,3 @@
-import Mathlib
-import AbelianVarieties.IsogenyEstimate.Statement
 import AbelianVarieties.IsogenyEstimate.GeneralLemmas.AssemblyStatements
 
 set_option autoImplicit false
@@ -49,7 +47,7 @@ theorem nrm_mon (v : AbsoluteValue K ℝ) (a b : ℕ) (c : K) :
   calc ∑ s ∈ (mon a b c).support, v ((mon a b c).coeff s)
       ≤ ∑ s ∈ {Finsupp.single 0 a + Finsupp.single 1 b}, v ((mon a b c).coeff s) :=
         Finset.sum_le_sum_of_subset_of_nonneg (support_monomial_subset) (fun _ _ _ => v.nonneg _)
-    _ = v c := by rw [Finset.sum_singleton, mon, coeff_monomial, if_pos rfl]
+    _ = v c := by rw [Finset.sum_singleton, mon, coeff_monomial, ite_eq_left rfl]
 
 theorem coeff_mon_le (v : AbsoluteValue K ℝ) (a b : ℕ) (c : K) (s : Fin 2 →₀ ℕ) :
     v ((mon a b c).coeff s) ≤ v c := by
@@ -219,7 +217,7 @@ theorem jInvariantHeightBound₂_holds : JInvariantHeightBound₂ := by
   · have h0 : hgt t = 0 := by
       show absLogHeight₁ t = 0
       unfold absLogHeight₁ absMulHeight₁
-      rw [dif_neg hi, Real.log_one]
+      rw [dite_eq_right hi, Real.log_one]
     rw [h0, mul_zero, zero_add]
     set j := 256 * (t ^ 2 - t + 1) ^ 3 / (t ^ 2 * (t - 1) ^ 2) with hjdef
     by_cases hj : IsIntegral ℚ j
@@ -243,7 +241,7 @@ theorem jInvariantHeightBound₂_holds : JInvariantHeightBound₂ := by
       exact (halg.restrictScalars ℚ).isIntegral
     · show absLogHeight₁ j ≤ Real.log 6912
       unfold absLogHeight₁ absMulHeight₁
-      rw [dif_neg hj, Real.log_one]
+      rw [dite_eq_right hj, Real.log_one]
       exact Real.log_nonneg (by norm_num)
 
 end IsogenyEstimate.G

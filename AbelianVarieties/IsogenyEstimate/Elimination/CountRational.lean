@@ -1,4 +1,3 @@
-import Mathlib
 import AbelianVarieties.IsogenyEstimate.Elimination.Statements
 
 set_option autoImplicit false
@@ -61,7 +60,7 @@ theorem lead_degree {F : Type} [Field F] {n : ℕ} (j : Fin n) (f : MvPolynomial
           by_cases hkj : k = j
           · subst hkj; simp [h]
           · have := two_le_degree c hkj
-            rw [Finsupp.single_apply, if_neg (Ne.symm hkj)]
+            rw [Finsupp.single_apply, ite_eq_right (Ne.symm hkj)]
             have h2 : c.degree = c j := by
               have := apply_le_deg c j
               omega
@@ -80,7 +79,7 @@ theorem lead_degree {F : Type} [Field F] {n : ℕ} (j : Fin n) (f : MvPolynomial
             have hk' : j < OrderDual.ofDual k := hk
             have h1 : c (OrderDual.ofDual k) = 0 := hzero _ hk'
             have h2 : (Finsupp.single j f.totalDegree) (OrderDual.ofDual k) = 0 := by
-              rw [Finsupp.single_apply, if_neg (ne_of_lt hk')]
+              rw [Finsupp.single_apply, ite_eq_right (ne_of_lt hk')]
             exact h1.trans h2.symm
           · show c j < (Finsupp.single j f.totalDegree) j
             rw [Finsupp.single_eq_same]; exact hj
@@ -222,26 +221,26 @@ theorem reduce {F : Type} [Field F] {n : ℕ} (z0 ω D0 : ℕ)
       simp only [Polynomial.coeff_add, Polynomial.coeff_monomial]
       by_cases ha : T = a
       · subst ha
-        rw [hA0 j T le_rfl, zero_add, if_pos rfl]
+        rw [hA0 j T le_rfl, zero_add, ite_eq_left rfl]
         by_cases hj : z0 ≤ j.val
         · rcases hg j with h | h
           · left; simp [g', hj, h]
-          · right; simp only [g', hj, if_true]; exact le_trans h (hQd T)
+          · right; simp only [g', hj, ite_true]; exact le_trans h (hQd T)
         · left; simp [g', hj]
-      · rw [if_neg ha, add_zero]; exact hA j a
+      · rw [ite_eq_right ha, add_zero]; exact hA j a
     · intro a
       simp only [Polynomial.coeff_add, Polynomial.coeff_monomial]
       by_cases ha : T = a
       · subst ha
-        rw [hR0 T le_rfl, zero_add, if_pos rfl]
+        rw [hR0 T le_rfl, zero_add, ite_eq_left rfl]
         exact ⟨le_trans hr (hQd T), hred⟩
-      · rw [if_neg ha, add_zero]; exact hR a
+      · rw [ite_eq_right ha, add_zero]; exact hR a
     · intro j a ha
       simp only [Polynomial.coeff_add, Polynomial.coeff_monomial]
-      rw [hA0 j a (by omega), if_neg (by omega), add_zero]
+      rw [hA0 j a (by omega), ite_eq_right (by omega), add_zero]
     · intro a ha
       simp only [Polynomial.coeff_add, Polynomial.coeff_monomial]
-      rw [hR0 a (by omega), if_neg (by omega), add_zero]
+      rw [hR0 a (by omega), ite_eq_right (by omega), add_zero]
     · intro i hi
       have hexp : P - ∑ j ∈ upSet z0, (A j + Polynomial.monomial T (g' j)) * Rel j -
           (R + Polynomial.monomial T r) =
@@ -257,7 +256,7 @@ theorem reduce {F : Type} [Field F] {n : ℕ} (z0 ω D0 : ℕ)
         have hs : ∑ j ∈ upSet z0, (if i ≤ i then g' j * (Rel j).coeff (i - i) else 0) =
             ∑ j ∈ upSet z0, g j * (Rel j).coeff 0 := by
           apply Finset.sum_congr rfl; intro j hj; simp [g', (mem_upSet z0 j).mp hj]
-        rw [hs, if_pos rfl, hgr]; ring
+        rw [hs, ite_eq_left rfl, hgr]; ring
 
 theorem elimination_count_field (F : Type) [Field F] (n z0 T' ω D0 : ℕ)
     (Rel : Fin n → Polynomial (MvPolynomial (Fin n) F))
@@ -349,12 +348,12 @@ theorem elimination_count_field (F : Type) [Field F] (n z0 T' ω D0 : ℕ)
         by_cases hjz : z0 ≤ j.val
         · have := (hR ι i).2 c hc j hjz
           dsimp only at this
-          simp only [bd, hjz, if_true] at hj
+          simp only [bd, hjz, ite_true] at hj
           omega
         · have h1 := apply_le_totalDegree hc j
           have h2 := (hR ι i).1
           have h3 : ω * i ≤ ω * T' := Nat.mul_le_mul_left _ (le_of_lt hi)
-          simp only [bd, hjz, if_false] at hj
+          simp only [bd, hjz, ite_false] at hj
           omega
       · rw [MvPolynomial.notMem_support_iff.mp hc, mul_zero]
 

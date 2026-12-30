@@ -1,4 +1,3 @@
-import Mathlib
 import AbelianVarieties.IsogenyEstimate.Lifting.Statements
 import AbelianVarieties.IsogenyEstimate.LegendreCurve.Statements
 import AbelianVarieties.IsogenyEstimate.GeneralLemmas.DerivationExtension

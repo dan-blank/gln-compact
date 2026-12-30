@@ -1,4 +1,3 @@
-import Mathlib
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.RootHeightsReduction
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.Uniformisation.Part02
 

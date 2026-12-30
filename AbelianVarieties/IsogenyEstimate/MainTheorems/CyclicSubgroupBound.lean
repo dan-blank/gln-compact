@@ -1,6 +1,3 @@
-import Mathlib
-import AbelianVarieties.IsogenyEstimate.Statement
-import AbelianVarieties.IsogenyEstimate.IsogenyEstimateStatement
 import AbelianVarieties.IsogenyEstimate.Assembly.DiscriminantDichotomy
 import AbelianVarieties.IsogenyEstimate.MainTheorems.CyclicSubgroupBoundOfDiscriminant
 import AbelianVarieties.IsogenyEstimate.MainTheorems.IsogenyEstimate

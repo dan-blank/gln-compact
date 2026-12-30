@@ -1,7 +1,3 @@
-import Mathlib
-import AbelianVarieties.IsogenyEstimate.Defs
-import AbelianVarieties.IsogenyEstimate.LegendreCurve.Statements
-import AbelianVarieties.IsogenyEstimate.LegendreCurve.AdditionFormulas
 import AbelianVarieties.IsogenyEstimate.LegendreCurve.Recursion
 
 set_option autoImplicit false
@@ -125,7 +121,7 @@ open WeierstrassCurve.Affine
 theorem torsionAbscissaValuationBound_holds : TorsionAbscissaValuationBound := by
   intro Om _ _ _ Γ₀ _ v l hl hl1 T n hn hnT hT
   by_cases hxT : xc T = 0
-  · rw [hxT, v.map_zero, zero_mul]; exact zero_le'
+  · rw [hxT, v.map_zero, zero_mul]; exact zero_le
   have hvx : v (xc T) ≠ 0 := (Valuation.ne_zero_iff v).mpr hxT
   have hinv : v (xc T)⁻¹ = (v (xc T))⁻¹ := map_inv₀ v _
   have hm1 : (1 : Γ₀) ≤ max 1 (v l) := le_max_left _ _

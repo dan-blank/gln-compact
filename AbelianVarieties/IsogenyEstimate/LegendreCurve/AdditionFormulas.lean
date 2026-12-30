@@ -1,5 +1,3 @@
-import Mathlib
-import AbelianVarieties.IsogenyEstimate.Defs
 import AbelianVarieties.IsogenyEstimate.LegendreCurve.Statements
 
 set_option autoImplicit false

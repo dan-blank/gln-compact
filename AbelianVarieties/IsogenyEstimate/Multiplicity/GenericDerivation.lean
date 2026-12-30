@@ -1,4 +1,3 @@
-import Mathlib
 import AbelianVarieties.IsogenyEstimate.Elimination.CountRational
 import AbelianVarieties.IsogenyEstimate.Multiplicity.GenericDerivationReduction
 

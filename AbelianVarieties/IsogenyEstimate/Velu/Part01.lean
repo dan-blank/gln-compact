@@ -1,5 +1,3 @@
-import Mathlib
-import AbelianVarieties.IsogenyEstimate.Velu.Statements
 import AbelianVarieties.IsogenyEstimate.Velu.RationalFunctionValues
 
 set_option autoImplicit false
@@ -55,7 +53,7 @@ theorem ratFuncDeriv_add' (x y : RatFunc Om) :
   rw [e, ex, ey, ratFunc_deriv_div_quotient_rule _ _ hx, ratFunc_deriv_div_quotient_rule _ _ hy, ratFunc_deriv_div_quotient_rule _ _ (mul_ne_zero hx hy)]
   have hx' := RatFunc.algebraMap_ne_zero hx
   have hy' := RatFunc.algebraMap_ne_zero hy
-  simp only [derivative_mul, derivative_add, map_add, map_mul, map_sub]
+  simp only [derivative_mul, map_add, map_mul, map_sub]
   field_simp
   ring
 
@@ -139,7 +137,7 @@ theorem term_deriv (a b c : Om) :
       RatFunc.algebraMap_X, RatFunc.algebraMap_eq_C]
     field_simp
   rw [e, ratFunc_deriv_div_quotient_rule _ _ hq]
-  simp only [derivative_add, derivative_mul, derivative_C, derivative_sub, derivative_X,
+  simp only [derivative_mul, derivative_C, derivative_X,
     derivative_pow, derivative_ofNat, map_zero, map_one, map_add, map_mul, map_sub, map_pow, map_natCast, map_ofNat,
     RatFunc.algebraMap_C, RatFunc.algebraMap_X, RatFunc.algebraMap_eq_C]
   field_simp
@@ -614,7 +612,7 @@ theorem Rm_eq_zero_of_finite (hV1d : IsogenyEstimate.V.V1d) (l : Om) (hl0 : l �
   have hR : w (RatFunc.eval (algebraMap Om L) ε⁻¹ (VeluEquationDefect l C)) < 1 := by
     rw [eval_velu_equation_defect l C _ _ hDξ]; exact valuation_velu_equation_defect_lt_one w l C hw hε hε0 hXval hXdval
   have h2L : (2 : L) ≠ 0 := by
-    have := (algebraMap Om L).injective.ne (two_ne_zero (α := Om)); simpa using this
+    have := (algebraMap Om L).injective.ne (two_ne_zero (α := Om)); simp
   have hfξ : (IsogenyEstimate.f l).eval₂ (algebraMap Om L) ε⁻¹ =
       ε⁻¹ * (ε⁻¹ - 1) * (ε⁻¹ - algebraMap Om L l) := by simp [IsogenyEstimate.f]
   obtain ⟨η, hη⟩ := IsAlgClosed.exists_pow_nat_eq ((IsogenyEstimate.f l).eval₂ (algebraMap Om L) ε⁻¹) two_pos
@@ -810,9 +808,8 @@ theorem normalized_velu_equation : IsogenyEstimate.V.V2b := by
     field_simp
   have hd : IsogenyEstimate.ratFuncDeriv (IsogenyEstimate.V.VeluXNormalised l C) = IsogenyEstimate.ratFuncDeriv (IsogenyEstimate.V.VeluX₂ l C) / (IsogenyEstimate.ord l C : RatFunc Om) := by
     rw [hXh, ratFunc_deriv_div_quotient_rule _ _ hCE, hX, ratFunc_deriv_div_quotient_rule _ _ hE0]
-    simp only [derivative_add, derivative_mul, derivative_C, derivative_natCast, zero_mul, zero_add,
-      mul_zero, add_zero, map_add, map_mul, map_sub, RatFunc.algebraMap_C, RatFunc.algebraMap_eq_C,
-      map_natCast, map_zero]
+    simp only [derivative_mul, derivative_C, derivative_natCast, zero_mul, zero_add, map_add, map_mul, map_sub, RatFunc.algebraMap_C,
+      map_natCast]
     field_simp
     ring
   have hgh : aeval (IsogenyEstimate.V.VeluXNormalised l C) (IsogenyEstimate.gh l C) = aeval (IsogenyEstimate.V.VeluX₂ l C) (IsogenyEstimate.g l C) /

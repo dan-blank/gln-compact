@@ -1,9 +1,3 @@
-import Mathlib
-import AbelianVarieties.IsogenyEstimate.Statement
-import AbelianVarieties.IsogenyEstimate.Defs
-import AbelianVarieties.IsogenyEstimate.Core
-import AbelianVarieties.IsogenyEstimate.GeneralLemmas.Statements
-import AbelianVarieties.IsogenyEstimate.GeneralLemmas.AssemblyStatements
 import AbelianVarieties.IsogenyEstimate.GeneralLemmas.HeightsAndPlaces
 
 set_option autoImplicit false
@@ -38,11 +32,11 @@ theorem radSum_proof : G.RadSum := by
     rw [finprod_eq_prod_of_mulSupport_subset (s := hfin.toFinset)]
     · apply Finset.prod_congr rfl
       intro w hw
-      rw [if_pos ((hS w).1 hw)]
+      rw [ite_eq_left ((hS w).1 hw)]
     · intro w hw
       by_contra hn
       apply (Function.mem_mulSupport.1 hw)
-      rw [if_neg (fun h => hn (Finset.mem_coe.2 ((hS w).2 h)))]
+      rw [ite_eq_right (fun h => hn (Finset.mem_coe.2 ((hS w).2 h)))]
   have hlog : Real.log (radNorm F t) = ∑ w ∈ hfin.toFinset, Real.log (Ideal.absNorm w.asIdeal : ℝ) := by
     rw [hrad, Real.log_prod]
     intro w _

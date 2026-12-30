@@ -1,4 +1,3 @@
-import Mathlib
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.Uniformisation.Statements
 
 set_option autoImplicit false
@@ -82,7 +81,7 @@ theorem exists_weierstrassP_eq₂ (L : PeriodPair) (x0 : ℂ) :
           rw [wp_eq_except L hz u]
           field_simp
           ring
-        simp only [hgdef, huL, if_false]
+        simp only [hgdef, huL, ite_false]
         rw [hrel, inv_div]
     · have hA : AnalyticAt ℂ (fun u => (PeriodPair.weierstrassP L u - x0)⁻¹) z :=
         ((L.analyticOnNhd_weierstrassP z hz).sub analyticAt_const).inv
@@ -97,7 +96,7 @@ theorem exists_weierstrassP_eq₂ (L : PeriodPair) (x0 : ℂ) :
     simp only [hgdef, hmem, wp_add_lat L z hl]
   have h1 := periodic_const L hdiff hper (L.ω₁ / 2) 0
   have hn : L.ω₁ / 2 ∉ L.lattice := L.ω₁_div_two_notMem_lattice
-  simp only [hgdef, hn, if_false, Submodule.zero_mem, if_true] at h1
+  simp only [hgdef, hn, ite_false, Submodule.zero_mem, ite_true] at h1
   exact inv_ne_zero (sub_ne_zero.mpr (hcon _ hn)) h1
 
 
@@ -392,12 +391,12 @@ theorem latticeCubicCurve_nonsingular (L : PeriodPair) (c : ℂ) {z : ℂ} (hz :
 theorem psi_some (L : PeriodPair) (c : ℂ) {z : ℂ} (hz : z ∉ L.lattice) :
     IsogenyEstimate.TranscendenceArgument.U.weierstrassParametrisation L c (IsogenyEstimate.TranscendenceArgument.U.LatticeCubicCurve L c) z = .some _ _ (latticeCubicCurve_nonsingular L c hz) := by
   unfold IsogenyEstimate.TranscendenceArgument.U.weierstrassParametrisation
-  rw [dif_pos ⟨hz, latticeCubicCurve_nonsingular L c hz⟩]
+  rw [dite_eq_left ⟨hz, latticeCubicCurve_nonsingular L c hz⟩]
 
 theorem psi_lat (L : PeriodPair) (c : ℂ) {z : ℂ} (hz : z ∈ L.lattice) :
     IsogenyEstimate.TranscendenceArgument.U.weierstrassParametrisation L c (IsogenyEstimate.TranscendenceArgument.U.LatticeCubicCurve L c) z = 0 := by
   unfold IsogenyEstimate.TranscendenceArgument.U.weierstrassParametrisation
-  rw [dif_neg (fun h => h.1 hz)]
+  rw [dite_eq_right (fun h => h.1 hz)]
 
 theorem wp_zero_rel (L : PeriodPair) (z : ℂ) :
     PeriodPair.weierstrassP L z = L.weierstrassPExcept 0 z + 1 / z ^ 2 := by

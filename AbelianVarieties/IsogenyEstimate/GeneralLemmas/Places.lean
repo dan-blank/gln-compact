@@ -1,9 +1,4 @@
-import Mathlib
-import AbelianVarieties.IsogenyEstimate.Statement
-import AbelianVarieties.IsogenyEstimate.Core
-import AbelianVarieties.IsogenyEstimate.GeneralLemmas.AssemblyStatements
 import AbelianVarieties.IsogenyEstimate.GeneralLemmas.RadicalNormSums
-import AbelianVarieties.IsogenyEstimate.GeneralLemmas.HeightsAndPlaces
 
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3
@@ -148,7 +143,7 @@ theorem finitePlaceAbs_eq_zpow_ord (v : HeightOneSpectrum (𝓞 E)) (x : E) (k :
     (hk : ordAdd (v.valuation E) x = (k : WithTop ℤ)) :
     Core.finitePlaceAbs v x = (Ideal.absNorm v.asIdeal : ℝ) ^ (-k) := by
   by_cases hx : x = 0
-  · rw [ordAdd_apply, show ordFun (v.valuation E) x = ⊤ from if_pos hx] at hk
+  · rw [ordAdd_apply, show ordFun (v.valuation E) x = ⊤ from ite_eq_left hx] at hk
     exact absurd hk.symm WithTop.coe_ne_top
   rw [ordAdd_apply, ordFun_of_ne _ hx, WithTop.coe_inj] at hk
   have hvx : v.valuation E x ≠ 0 := (Valuation.ne_zero_iff _).mpr hx
@@ -175,7 +170,7 @@ theorem PlaceDown_holds : PlaceDown := by
   let w0 : HeightOneSpectrum (𝓞 E) :=
     { asIdeal := w.asIdeal.under (𝓞 E)
       isPrime := Ideal.comap_isPrime _ _
-      ne_bot := Ideal.comap_ne_bot_of_integral_mem hy0 hy (Algebra.IsIntegral.isIntegral y) }
+      ne_bot := Ideal.under_ne_bot_of_integral_mem hy0 hy (Algebra.IsIntegral.isIntegral y) }
   haveI : w.asIdeal.LiesOver w0.asIdeal := Ideal.over_under w.asIdeal
   obtain ⟨hc, -, hx⟩ := PlacesAbsoluteValues.finitePlaceAbs_pow_of_liesOver w0 w
   exact ⟨w0, _, hc, hx⟩

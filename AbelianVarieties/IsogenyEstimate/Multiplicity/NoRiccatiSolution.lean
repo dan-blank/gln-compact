@@ -1,4 +1,3 @@
-import Mathlib
 import AbelianVarieties.IsogenyEstimate.Multiplicity.RiccatiLemmas
 import AbelianVarieties.IsogenyEstimate.Multiplicity.DeterminantFromRiccati
 
@@ -18,9 +17,9 @@ variable {kap : Type} [Field kap]
 theorem coeff_X2_deriv (G : (kap[X])[X]) (i : ℕ) :
     ((X : (kap[X])[X]) ^ 2 * derivative G).coeff i = ((i : kap[X]) - 1) * (X * G).coeff i := by
   rcases i with _ | _ | j
-  · rw [coeff_X_pow_mul', if_neg (by omega), coeff_X_mul_zero]; simp
-  · rw [coeff_X_pow_mul', if_neg (by omega)]; simp
-  · rw [coeff_X_pow_mul', if_pos (by omega), coeff_X_mul, coeff_derivative]
+  · rw [coeff_X_pow_mul', ite_eq_right (by omega), coeff_X_mul_zero]; simp
+  · rw [coeff_X_pow_mul', ite_eq_right (by omega)]; simp
+  · rw [coeff_X_pow_mul', ite_eq_left (by omega), coeff_X_mul, coeff_derivative]
     push_cast; ring_nf
 
 theorem coeff_Lop (G : (kap[X])[X]) (i : ℕ) :
@@ -98,7 +97,7 @@ theorem c1 (p : kap[X]) (n : ℕ) : (2 * X * (X - 1) * derivative p).coeff (n + 
   rw [e, coeff_sub, coeff_C_mul, coeff_C_mul, coeff_X_pow_mul', coeff_X_mul, coeff_derivative]
   rcases n with _ | n
   · simp [coeff_derivative]
-  · rw [if_pos (by omega), coeff_derivative]
+  · rw [ite_eq_left (by omega), coeff_derivative]
     simp only [show n + 1 + 1 - 2 = n by omega]
     push_cast; ring
 
@@ -291,7 +290,7 @@ theorem top_false (hLb : Lop G = (C 0 - C (G.natDegree : kap[X]) * X) * G) (hG :
       linear_combination -R0
     · simp [coeff_X_pow_mul', coeff_derivative, hAc, coeff_X_mul]
       linear_combination -(Rs 0)
-    · rw [coeff_X_pow_mul', if_pos (by omega)]
+    · rw [coeff_X_pow_mul', ite_eq_left (by omega)]
       simp [coeff_derivative, hAc, coeff_X_mul]
       have := Rs (t + 1)
       push_cast at this ⊢

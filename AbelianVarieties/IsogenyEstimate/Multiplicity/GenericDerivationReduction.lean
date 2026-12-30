@@ -1,4 +1,3 @@
-import Mathlib
 import AbelianVarieties.IsogenyEstimate.Multiplicity.GenericPointStatements
 
 set_option autoImplicit false
@@ -83,11 +82,11 @@ theorem elim_aux (φ : R →+* Kf) (η : Fin 10 → Kf) (S : Finset (Fin 10)) (�
       have hev' : eval₂ φ η (pderiv j G) = 0 := by
         have h1 := chain_eval₂ φ η (δ j) (hφ j hjS) G
         rw [hev, Derivation.map_zero, Finset.sum_eq_single j] at h1
-        · rw [hη j hjS j hjS, if_pos rfl, mul_one] at h1
+        · rw [hη j hjS j hjS, ite_eq_left rfl, mul_one] at h1
           exact h1.symm
         · intro b _ hb
           by_cases hbS : b ∈ S
-          · rw [hη j hjS b hbS, if_neg hb, mul_zero]
+          · rw [hη j hjS b hbS, ite_eq_right hb, mul_zero]
           · rw [pderiv_out S G hS b hbS, eval₂_zero, zero_mul]
         · simp
       obtain ⟨α, hα, hφα⟩ := ih _ hdeg' hj0 hS' hev'
@@ -286,7 +285,7 @@ theorem auxVariableExponent_apply_emb (z' kk : ℕ) (hz : z' ≤ 9) (ι : Fin 2 
   rw [Finsupp.finsetSum_apply, Finset.sum_eq_single k]
   · simp
   · intro b _ hb
-    rw [Finsupp.single_apply, if_neg]
+    rw [Finsupp.single_apply, ite_eq_right]
     intro h
     apply hb
     exact Fin.ext (by simpa using congrArg Fin.val h)
@@ -297,7 +296,7 @@ theorem auxVariableExponent_apply_out (z' kk : ℕ) (hz : z' ≤ 9) (ι : Fin 2 
   unfold auxVariableExponent
   rw [Finsupp.finsetSum_apply]
   refine Finset.sum_eq_zero (fun k _ => ?_)
-  rw [Finsupp.single_apply, if_neg]
+  rw [Finsupp.single_apply, ite_eq_right]
   intro h
   have := congrArg Fin.val h
   simp at this
@@ -390,7 +389,7 @@ theorem rel_abs (hE4 : E4a) (z' δ : ℕ) (hz : z' ≤ 9) (_hδ : 1024 ≤ δ)
   obtain ⟨v, hv, A, -, hA⟩ := hE4 10 (z' + 1) 1 0 ((z' + 2) * kk) Rel I Ψ
     (fun j hj => by simpa [Rel] using lead_map (htri j hj).1)
     (fun j _ i' hi' => by
-      simp only [Rel, Polynomial.coeff_C, if_neg (show i' ≠ 0 by omega), totalDegree_zero]
+      simp only [Rel, Polynomial.coeff_C, ite_eq_right (show i' ≠ 0 by omega), totalDegree_zero]
       exact Nat.zero_le _)
     hΨdeg
     (by rw [hcard]; exact ineq_count z' δ _ hz (by omega) hP)
@@ -417,16 +416,16 @@ theorem rel_abs (hE4 : E4a) (z' δ : ℕ) (hz : z' ≤ 9) (_hδ : 1024 ≤ δ)
     · simp at h; exact hι0 h
     · intro b _ hb
       by_cases h1 : auxVariableExponent z' kk hz b = auxVariableExponent z' kk hz ι0
-      · rw [if_pos h1, coeff_monomial, if_neg]
+      · rw [ite_eq_left h1, coeff_monomial, ite_eq_right]
         exact fun h2 => hb (lambdaYExponent_inj hz b ι0 h1 h2)
-      · rw [if_neg h1, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]
+      · rw [ite_eq_right h1, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]
     · simp
   · intro α hα m' hm'
     rw [hcoeff] at hα
     obtain ⟨ι, -, hι⟩ := Finset.exists_ne_zero_of_sum_ne_zero hα
     by_cases h1 : auxVariableExponent z' kk hz ι = α
     · rw [← h1]; exact auxVariableExponent_apply_out z' kk hz ι m' hm'
-    · rw [if_neg h1] at hι; exact absurd rfl hι
+    · rw [ite_eq_right h1] at hι; exact absurd rfl hι
   · intro α
     rw [hcoeff]
     unfold totalDegree
@@ -434,7 +433,7 @@ theorem rel_abs (hE4 : E4a) (z' δ : ℕ) (hz : z' ≤ 9) (_hδ : 1024 ≤ δ)
     intro s hs
     obtain ⟨ι, -, hι⟩ := Finset.mem_biUnion.mp (support_sum hs)
     by_cases h1 : auxVariableExponent z' kk hz ι = α
-    · rw [if_pos h1] at hι
+    · rw [ite_eq_left h1] at hι
       have := support_monomial_subset hι
       rw [Finset.mem_singleton] at this
       subst this
@@ -444,7 +443,7 @@ theorem rel_abs (hE4 : E4a) (z' δ : ℕ) (hz : z' ≤ 9) (_hδ : 1024 ≤ δ)
       rw [Finsupp.sum_add_index' (fun _ => rfl) (fun _ _ _ => rfl), Finsupp.sum_single_index rfl,
         Finsupp.sum_single_index rfl]
       omega
-    · rw [if_neg h1] at hι; simp at hι
+    · rw [ite_eq_right h1] at hι; simp at hι
   · rw [← coe_eval₂Hom, map_sum]
     rw [map_sum] at hzero
     rw [← hzero]
@@ -507,7 +506,7 @@ theorem M4_of_E4a (hE4 : IsogenyEstimate.E.E4a) : IsogenyEstimate.M.M4 := by
       have hm'' : m'.val < z' := by simpa [S] using hm'
       have hne : m' ≠ w := fun h => by rw [h] at hm''; omega
       simp only [δ', Derivation.sub_apply, Derivation.smul_apply, smul_eq_mul]
-      rw [hdual j (by omega) m' (by omega), hdual w hwz m' (by omega), if_neg hne, mul_zero, sub_zero])
+      rw [hdual j (by omega) m' (by omega), hdual w hwz m' (by omega), ite_eq_right hne, mul_zero, sub_zero])
     (Gabs.totalDegree + 1) Gabs (Nat.lt_succ_self _) hG0
     (fun α h m' hm' => hS α h m' (by simpa [S] using hm')) hev
   refine ⟨Gabs.coeff α, hα, le_trans (hdegc α) (GenericDerivationRelation.kRel_le δ hδ), fun j => ?_⟩

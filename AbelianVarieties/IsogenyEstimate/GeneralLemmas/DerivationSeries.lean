@@ -1,4 +1,3 @@
-import Mathlib
 import AbelianVarieties.IsogenyEstimate.GeneralLemmas.Statements
 
 set_option autoImplicit false
@@ -199,7 +198,7 @@ noncomputable def truncHom {A O : Type} [CommRing A] [CommRing O] (D : Derivatio
     apply mk_eval_eq
     rw [Polynomial.X_pow_dvd_iff]
     intro d hd
-    rw [Polynomial.coeff_sub, coeff_trunc, if_pos hd, Polynomial.coeff_one]
+    rw [Polynomial.coeff_sub, coeff_trunc, ite_eq_left hd, Polynomial.coeff_one]
     rcases d with _ | d
     · simp
     · simp [iter_one_succ]
@@ -211,7 +210,7 @@ noncomputable def truncHom {A O : Type} [CommRing A] [CommRing O] (D : Derivatio
     apply mk_eval_eq
     rw [Polynomial.X_pow_dvd_iff]
     intro d hd
-    rw [Polynomial.coeff_sub, coeff_trunc, if_pos hd, Polynomial.coeff_mul, sub_eq_zero,
+    rw [Polynomial.coeff_sub, coeff_trunc, ite_eq_left hd, Polynomial.coeff_mul, sub_eq_zero,
       iter_leibniz, map_sum, sum_mul]
     refine sum_congr rfl fun ij hij => ?_
     obtain ⟨i, j⟩ := ij
@@ -219,7 +218,7 @@ noncomputable def truncHom {A O : Type} [CommRing A] [CommRing O] (D : Derivatio
     subst hn
     have hi : i < T := by omega
     have hj : j < T := by omega
-    rw [coeff_trunc, coeff_trunc, if_pos hi, if_pos hj, map_nsmul, map_mul, nsmul_eq_mul]
+    rw [coeff_trunc, coeff_trunc, ite_eq_left hi, ite_eq_left hj, map_nsmul, map_mul, nsmul_eq_mul]
     have e := inv_fac_mul (O := O) i j (isUnit_fac hT hi.le) (isUnit_fac hT hj.le)
       (isUnit_fac hT hd.le)
     calc ((i + j).choose i : O) * (α ((⇑D)^[i] a) * α ((⇑D)^[j] b)) *

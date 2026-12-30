@@ -1,8 +1,5 @@
-import Mathlib
-import AbelianVarieties.IsogenyEstimate.Lifting.Statements
 import AbelianVarieties.IsogenyEstimate.Lifting.LiftingRing
 import AbelianVarieties.IsogenyEstimate.Lifting.FunctionField
-import AbelianVarieties.IsogenyEstimate.GeneralLemmas.DerivationSeries
 
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3
@@ -30,7 +27,7 @@ theorem D_map (k : Fin 5) : D ℚ (MvPolynomial.X k) =
 theorem D_map_all (p : MvPolynomial (Fin 5) ℤ) :
     D ℚ (MvPolynomial.map (algebraMap ℤ ℚ) p) = MvPolynomial.map (algebraMap ℤ ℚ) (D ℤ p) := by
   induction p using MvPolynomial.induction_on with
-  | C a => simp [MvPolynomial.derivation_C]
+  | C a => simp
   | add p q hp hq => simp only [map_add, hp, hq]
   | mul_X p n hp =>
     simp only [map_mul, MvPolynomial.map_X, Derivation.leibniz, smul_eq_mul, map_add, hp, D_map n]
@@ -116,7 +113,7 @@ theorem from_series {F : Type} [Field F] [NumberField F] (N M : ℕ) (l0 : F) (y
     rw [← addOrderOf_injective m hinj TE, hmT]; exact hord
   have hCmap : (AddSubgroup.zmultiples TE).map m = AddSubgroup.zmultiples TK := by
     rw [AddMonoidHom.map_zmultiples, hmT]; rfl
-  haveI : Finite (AddSubgroup.zmultiples TE) :=
+  have : Finite (AddSubgroup.zmultiples TE) :=
     (isOfFinAddOrder_iff_nsmul_eq_zero.2 ⟨N, by omega, hTEord ▸ addOrderOf_nsmul_eq_zero TE⟩).finite_zmultiples
   have hvelE : ∀ i, φ (vel lE (AddSubgroup.zmultiples TE) i) = vel ℓ (AddSubgroup.zmultiples TK) i := by
     intro i
@@ -127,7 +124,7 @@ theorem from_series {F : Type} [Field F] [NumberField F] (N M : ℕ) (l0 : F) (y
     rw [IntermediateField.adjoin_map, ← AlgHom.fieldRange_eq_map, IntermediateField.fieldRange_val]
     simp only [Set.image_insert_eq, Set.image_singleton]
     rfl
-  haveI : CharZero E := charZero_of_injective_algebraMap (algebraMap F E).injective
+  have : CharZero E := charZero_of_injective_algebraMap (algebraMap F E).injective
   refine L3_abs hlE TE N M hTEord (by omega) (Point.some_ne_zero hE) hgen ?_
   intro i hi
   obtain ⟨G, hG0, hGd, hGj⟩ := hLeaf i hi
@@ -154,7 +151,7 @@ theorem from_series {F : Type} [Field F] [NumberField F] (N M : ℕ) (l0 : F) (y
     · simp [hy0]
     · simp [show D ℚ (MvPolynomial.X 0) = 1 from D_l ℚ]
     · rw [iterate_derivation_X_zero_eq_zero, map_zero, smul_zero]
-      simp [PowerSeries.coeff_X, PowerSeries.coeff_C]
+      simp [PowerSeries.coeff_X]
   have hΨi : Ψ (MvPolynomial.X i) = Φv i := by
     rw [hΨ, hvel2 i]
     unfold IsogenyEstimate.G.derivSeries

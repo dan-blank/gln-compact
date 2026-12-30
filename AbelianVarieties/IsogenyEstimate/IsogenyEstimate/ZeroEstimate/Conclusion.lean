@@ -1,4 +1,3 @@
-import Mathlib
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.ZeroEstimate.LinearAlgebra
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.ZeroEstimate.Lattice
 
@@ -132,8 +131,8 @@ theorem case_line (hN : Λ.N ≠ 0)
     by_cases hjlo : (j : ℕ) < 2
     · by_contra hno
       push Not at hno
-      have h2 : v 2 = 0 := hno 2 (by simp <;> omega)
-      have h3 : v 3 = 0 := hno 3 (by simp <;> omega)
+      have h2 : v 2 = 0 := hno 2 (by simp; omega)
+      have h3 : v 3 = 0 := hno 3 (by simp; omega)
       apply hv0
       rw [ev2] at h2
       rw [ev3] at h3
@@ -145,8 +144,8 @@ theorem case_line (hN : Λ.N ≠ 0)
       · simp [ev3, h3]
     · by_contra hno
       push Not at hno
-      have h0 : v 0 = 0 := hno 0 (by simp <;> omega)
-      have h1 : v 1 = 0 := hno 1 (by simp <;> omega)
+      have h0 : v 0 = 0 := hno 0 (by simp; omega)
+      have h1 : v 1 = 0 := hno 1 (by simp; omega)
       apply hv0
       rw [ev0] at h0
       rw [ev1] at h1
@@ -177,7 +176,7 @@ theorem case_line (hN : Λ.N ≠ 0)
     have e : (((m : ℂ) • ((Pi.single j t : Fin 4 → ℂ) - ((Pi.single j t : Fin 4 → ℂ) j / v j) • v) :
         Fin 4 → ℂ) i) =
         -(((m : ℂ) * v i / v j) * t) := by
-      simp [Pi.single_apply, hij]
+      simp [hij]
       ring
     rw [e] at this
     simpa using (Λ.blk i).lattice.neg_mem this
@@ -191,13 +190,13 @@ theorem case_line (hN : Λ.N ≠ 0)
     rw [blk_lo Λ hjlo, blk_hi Λ hilo] at hβ
     obtain ⟨k, hk⟩ := fact1 Λ hN hE _ hβ
     have hk0 : k ≠ 0 := by rintro rfl; exact hne (by rw [hk]; simp)
-    simp only [f, if_pos hjlo, if_neg hilo] at hfi
+    simp only [f, ite_eq_left hjlo, ite_eq_right hilo] at hfi
     exact le_trans (bound1 m Λ.N k _ _ hvj hk.symm hk0 hfi) hmm
   · have hilo : (i : ℕ) < 2 := hib.mpr hjlo
     rw [blk_hi Λ hjlo, blk_lo Λ hilo] at hβ
     obtain ⟨k, hk, hNk⟩ := fact2 Λ hE _ hβ
     have hk0 : k ≠ 0 := by rintro rfl; exact hne (by rw [hk]; simp)
-    simp only [f, if_neg hjlo, if_pos hilo] at hfi
+    simp only [f, ite_eq_right hjlo, ite_eq_left hilo] at hfi
     exact le_trans (bound2 m Λ.N k _ _ hvj hk.symm hk0 hNk (Nat.one_le_iff_ne_zero.mpr hN) hfi) hmm
 
 end
@@ -274,8 +273,8 @@ theorem case_hyp (hN : Λ.N ≠ 0)
     by_cases hilo : (i : ℕ) < 2
     · by_contra hno
       push Not at hno
-      have h2 : c 2 = 0 := hno 2 (by simp <;> omega)
-      have h3 : c 3 = 0 := hno 3 (by simp <;> omega)
+      have h2 : c 2 = 0 := hno 2 (by simp; omega)
+      have h3 : c 3 = 0 := hno 3 (by simp; omega)
       rw [h2] at hw1
       rw [h3] at hw2
       have hc0 : c 0 = 0 := by
@@ -293,8 +292,8 @@ theorem case_hyp (hN : Λ.N ≠ 0)
       · exact hc1
     · by_contra hno
       push Not at hno
-      have h0 : c 0 = 0 := hno 0 (by simp <;> omega)
-      have h1 : c 1 = 0 := hno 1 (by simp <;> omega)
+      have h0 : c 0 = 0 := hno 0 (by simp; omega)
+      have h1 : c 1 = 0 := hno 1 (by simp; omega)
       rw [h0, h1] at hw1 hw2
       simp at hw1 hw2
       apply hci
@@ -364,13 +363,13 @@ theorem case_hyp (hN : Λ.N ≠ 0)
     rw [blk_hi Λ hjlo, blk_lo Λ hilo] at hβ
     obtain ⟨k, hk, hNk⟩ := fact2 Λ hE _ hβ
     have hk0 : k ≠ 0 := by rintro rfl; exact hne (by rw [hk]; simp)
-    simp only [g, if_neg hjlo, if_pos hilo] at hgj
+    simp only [g, ite_eq_right hjlo, ite_eq_left hilo] at hgj
     exact le_trans (bound2 m Λ.N k _ _ hci hk.symm hk0 hNk (Nat.one_le_iff_ne_zero.mpr hN) hgj) hmm
   · have hjlo : (j : ℕ) < 2 := hjb.mpr hilo
     rw [blk_lo Λ hjlo, blk_hi Λ hilo] at hβ
     obtain ⟨k, hk⟩ := fact1 Λ hN hE _ hβ
     have hk0 : k ≠ 0 := by rintro rfl; exact hne (by rw [hk]; simp)
-    simp only [g, if_pos hjlo, if_neg hilo] at hgj
+    simp only [g, ite_eq_left hjlo, ite_eq_right hilo] at hgj
     exact le_trans (bound1 m Λ.N k _ _ hci hk.symm hk0 hgj) hmm
 
 end

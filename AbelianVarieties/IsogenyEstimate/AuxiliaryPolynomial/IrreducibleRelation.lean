@@ -1,5 +1,3 @@
-import Mathlib
-import AbelianVarieties.IsogenyEstimate.AuxiliaryPolynomial.Statements
 import AbelianVarieties.IsogenyEstimate.Elimination.AlgebraicRelation
 import AbelianVarieties.IsogenyEstimate.GeneralLemmas.FactorBound
 import AbelianVarieties.IsogenyEstimate.AuxiliaryPolynomial.CoprimeAtGenericPoint
@@ -221,14 +219,14 @@ theorem X2_holds : IsogenyEstimate.X.X2 := by
   have hχcoeff : ∀ n, χ.coeff n = B' n := by
     intro n
     simp only [χ, Polynomial.finsetSum_coeff, Polynomial.coeff_C_mul_X_pow]
-    rw [Finset.sum_eq_single n (fun i _ hi => if_neg (Ne.symm hi)) (fun hn => ?_), if_pos rfl]
-    rw [if_pos rfl]
+    rw [Finset.sum_eq_single n (fun i _ hi => ite_eq_right (Ne.symm hi)) (fun hn => ?_), ite_eq_left rfl]
+    rw [ite_eq_left rfl]
     simp only [B']
-    rw [dif_neg (by simp at hn; omega)]
+    rw [dite_eq_right (by simp at hn; omega)]
   have hB'rev : ∀ i : Fin (kRel δ + 1), B' (kRel δ - i.val) = b' i := by
     intro i
     simp only [B']
-    rw [dif_pos (Nat.sub_le _ _)]
+    rw [dite_eq_left (Nat.sub_le _ _)]
     exact congrArg b' (Fin.ext (by simp only; have := i.2; omega))
   have hχ0 : χ ≠ 0 := by
     obtain ⟨i, hi⟩ := hbne
@@ -313,7 +311,7 @@ theorem X2_holds : IsogenyEstimate.X.X2 := by
   have hnatχ : (χ.map ρR).natDegree ≤ kRel δ := by
     rw [Polynomial.natDegree_le_iff_coeff_eq_zero]
     intro n hn
-    rw [hcoefχ, dif_neg (by omega)]
+    rw [hcoefχ, dite_eq_right (by omega)]
   have hnormχ : mvNorm fχ ≤ (kRel δ + 1) *
       ((δ ^ 14 * (3 * δ ^ 28 + 1) + 1) ^ 10 * RelationCoeffBound z δ (3 * δ ^ 28 + 1) (δ ^ 31)) := by
     rw [mvNorm_eq_sum_range_finSuccEquiv fχ, hfχ']

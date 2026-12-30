@@ -1,4 +1,3 @@
-import Mathlib
 import AbelianVarieties.IsogenyEstimate.AuxiliaryPolynomial.Statements
 import AbelianVarieties.IsogenyEstimate.GeneralLemmas.PolynomialNorms
 
@@ -158,18 +157,18 @@ theorem X0a_of_E5b (h5b : E5b) : X0a := by
     · rw [Finset.sum_eq_single ⟨n, h⟩]
       · simp
       · intro i _ hi
-        rw [if_neg]
+        rw [ite_eq_right]
         intro e; apply hi; exact Fin.ext e
       · intro h'; exact absurd (Finset.mem_univ _) h'
     · apply Finset.sum_eq_zero
       intro i _
-      rw [if_neg]
+      rw [ite_eq_right]
       intro e; apply h; rw [← e]; exact i.isLt
   refine ⟨N, ?_, ?_, ?_, ?_⟩
-  · rw [hcoeff 0, dif_pos (by omega)]; exact hb0
+  · rw [hcoeff 0, dite_eq_left (by omega)]; exact hb0
   · rw [Polynomial.natDegree_le_iff_coeff_eq_zero]
     intro n hn
-    rw [hcoeff n, dif_neg]
+    rw [hcoeff n, dite_eq_right]
     have : kRel δ < n := by exact_mod_cast hn
     omega
   · intro n

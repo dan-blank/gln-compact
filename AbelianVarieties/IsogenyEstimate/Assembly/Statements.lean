@@ -1,6 +1,3 @@
-import Mathlib
-import AbelianVarieties.IsogenyEstimate.Statement
-import AbelianVarieties.IsogenyEstimate.Defs
 import AbelianVarieties.IsogenyEstimate.Core
 
 set_option autoImplicit false

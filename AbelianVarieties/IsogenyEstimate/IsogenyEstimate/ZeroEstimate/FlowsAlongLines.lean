@@ -1,5 +1,3 @@
-import Mathlib
-import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.ZeroEstimate.Statements
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.ZeroEstimate.Curves
 
 set_option autoImplicit false

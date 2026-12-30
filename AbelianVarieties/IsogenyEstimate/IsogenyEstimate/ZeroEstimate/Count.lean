@@ -1,4 +1,3 @@
-import Mathlib
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.ZeroEstimate.CountInduction
 
 set_option autoImplicit false
@@ -113,7 +112,7 @@ theorem zero_estimate_count : Z5 := by
         obtain ⟨q, hq, hqt⟩ := hGood (4 * k)
           (fun γ => if h : γ ∈ Γ then t ⟨γ, h⟩ else 0)
         refine ⟨q, hq, fun x => ?_⟩
-        simpa [dif_pos x.2] using hqt x.1 x.2
+        simpa [dite_eq_left x.2] using hqt x.1 x.2
     rw [Fintype.card_coe, box_card σ T' k hσ, ← hm,
       show K0 + 36 * D * (4 * k) + 1 = 144 * D * k + (K0 + 1) by ring] at hcount
     calc Γ.card * T' ^ σ * k ^ m = Γ.card * (k ^ m * T' ^ σ) := by ring

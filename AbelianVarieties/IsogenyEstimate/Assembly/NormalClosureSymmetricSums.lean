@@ -1,4 +1,3 @@
-import Mathlib
 import AbelianVarieties.IsogenyEstimate.Assembly.AuxiliaryStatements
 import AbelianVarieties.IsogenyEstimate.LegendreCurve.Frame
 import AbelianVarieties.IsogenyEstimate.LegendreCurve.FieldMapOnPoints

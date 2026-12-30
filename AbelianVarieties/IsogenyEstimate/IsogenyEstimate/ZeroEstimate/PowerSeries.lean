@@ -1,4 +1,3 @@
-import Mathlib
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.ZeroEstimate.Statements
 
 set_option autoImplicit false
@@ -82,19 +81,19 @@ theorem coeff_X_mul_part (f : MvPowerSeries (Fin m) ℂ) (j : Fin m) (μ : Fin m
   rw [show (X j : MvPowerSeries (Fin m) ℂ) = monomial (Finsupp.single j 1) 1 from rfl,
     coeff_monomial_mul]
   by_cases h1 : 1 ≤ μ j
-  · rw [if_pos (Finsupp.single_le_iff.mpr h1), one_mul]
+  · rw [ite_eq_left (Finsupp.single_le_iff.mpr h1), one_mul]
     have hsub : ∀ i : Fin m, i < j → (μ - Finsupp.single j 1 : Fin m →₀ ℕ) i = μ i := by
       intro i hi
-      rw [Finsupp.tsub_apply, Finsupp.single_apply, if_neg (ne_of_lt hi).symm, Nat.sub_zero]
+      rw [Finsupp.tsub_apply, Finsupp.single_apply, ite_eq_right (ne_of_lt hi).symm, Nat.sub_zero]
     have hadd : μ - Finsupp.single j 1 + Finsupp.single j 1 = μ :=
       tsub_add_cancel_of_le (Finsupp.single_le_iff.mpr h1)
     show (if (∀ i : Fin m, i < j → (μ - Finsupp.single j 1 : Fin m →₀ ℕ) i = 0) then
         coeff (μ - Finsupp.single j 1 + Finsupp.single j 1) f else 0) = _
     rw [hadd]
     by_cases h2 : ∀ i : Fin m, i < j → μ i = 0
-    · rw [if_pos (fun i hi => (hsub i hi).trans (h2 i hi)), if_pos ⟨h1, h2⟩]
-    · rw [if_neg (fun h => h2 fun i hi => (hsub i hi).symm.trans (h i hi)), if_neg (fun h => h2 h.2)]
-  · rw [if_neg (fun h => h1 (Finsupp.single_le_iff.mp h)), if_neg (fun h => h1 h.1)]
+    · rw [ite_eq_left (fun i hi => (hsub i hi).trans (h2 i hi)), ite_eq_left ⟨h1, h2⟩]
+    · rw [ite_eq_right (fun h => h2 fun i hi => (hsub i hi).symm.trans (h i hi)), ite_eq_right (fun h => h2 h.2)]
+  · rw [ite_eq_right (fun h => h1 (Finsupp.single_le_iff.mp h)), ite_eq_right (fun h => h1 h.1)]
 
 theorem decomp (f : MvPowerSeries (Fin m) ℂ) (h0 : constantCoeff f = 0) :
     f = ∑ j, X j * part f j := by
@@ -122,10 +121,10 @@ theorem decomp (f : MvPowerSeries (Fin m) ℂ) (h0 : constantCoeff f = 0) :
     have hmin : ∀ i : Fin m, μ i ≠ 0 → j0 ≤ i := fun i hi =>
       Finset.min'_le _ i (by simpa using hi)
     rw [Finset.sum_eq_single j0]
-    · rw [if_pos ⟨Nat.one_le_iff_ne_zero.mpr hj0m, fun i hi => by
+    · rw [ite_eq_left ⟨Nat.one_le_iff_ne_zero.mpr hj0m, fun i hi => by
         by_contra h; exact absurd (hmin i h) (not_le.mpr hi)⟩]
     · intro j _ hj
-      rw [if_neg]
+      rw [ite_eq_right]
       rintro ⟨h1, h2⟩
       rcases lt_or_gt_of_ne hj with h | h
       · exact absurd (hmin j (by omega)) (not_le.mpr h)

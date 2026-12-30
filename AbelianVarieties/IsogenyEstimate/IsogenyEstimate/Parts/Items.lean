@@ -1,5 +1,3 @@
-import Mathlib
-import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.AuxiliaryFunction.Statements
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.LatticeSizes
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3
@@ -343,14 +341,14 @@ lemma parts_lemma133 (ℓ : ℕ) (i : Fin 4) (ζ : ℂ) : SineProductSqMulCoordi
     rw [e]; exact ⟨fun h => by simpa using Submodule.sub_mem _ h hv, fun h => Submodule.add_mem _ h hv⟩
   unfold SineProductSqMulCoordinate
   by_cases h : Λ.varpi i * ζ ∈ (Λ.blk i).lattice
-  · rw [if_pos (hiff.mpr h), if_pos h]
+  · rw [ite_eq_left (hiff.mpr h), ite_eq_left h]
     have hf : (fun z => SineProduct Λ ℓ i (z + 1)) =
         fun z => (-1 : ℂ) ^ (Finset.Icc (-(A.SineProductRange Λ ℓ i : ℤ)) (A.SineProductRange Λ ℓ i)).card * SineProduct Λ ℓ i z :=
       funext fun z => ssin_add_one Λ ℓ i z
     have hd := congrArg (fun g => deriv g ζ) hf
     simp only [deriv_comp_add_const, deriv_const_mul_field'] at hd
     rw [hd, mul_pow, ← pow_mul, mul_comm _ 2, pow_mul]; simp
-  · rw [if_neg (fun h' => h (hiff.mp h')), if_neg h, parts_lemma131]
+  · rw [ite_eq_right (fun h' => h (hiff.mp h')), ite_eq_right h, parts_lemma131]
     unfold Lat.xz
     rw [e, PeriodPair.weierstrassP_add_coe (Λ.blk i) (Λ.varpi i * ζ) ⟨_, hv⟩]
 
@@ -439,7 +437,7 @@ theorem A3e_holds : IsogenyEstimate.TranscendenceArgument.A.A3e := by
   congr 1
   refine Finset.prod_congr rfl fun i _ => ?_
   have hmi : m i ≤ IsogenyEstimate.TranscendenceArgument.DegreeParameter ℓ := (MvPolynomial.monomial_le_degreeOf i hm).trans (hdeg i).le
-  rw [SineProductSqMulCoordinate, if_neg (hpole i), mul_pow, ← pow_mul, ← mul_assoc, ← pow_add]
+  rw [SineProductSqMulCoordinate, ite_eq_right (hpole i), mul_pow, ← pow_mul, ← mul_assoc, ← pow_add]
   congr 2
   omega
 
@@ -483,13 +481,13 @@ lemma parts_lemma134 (ζ0 : ℂ) (hI : |ζ0.im| < A.StripHeight ℓ + 2) : Diffe
       filter_upwards [near_ev Λ i ζ0] with ζ hζ
       by_cases hz : ζ = ζ0
       · subst hz
-        rw [SineProductSqMulCoordinate, if_pos h, dslope_same, hS0]
+        rw [SineProductSqMulCoordinate, ite_eq_left h, dslope_same, hS0]
         simp
       · have hne : Λ.varpi i * ζ ≠ Λ.varpi i * ζ0 := fun he => hz (mul_left_cancel₀ hϖ he)
         have hn : Λ.varpi i * ζ ∉ (Λ.blk i).lattice := fun hm => hζ ⟨hm, hne⟩
-        rw [SineProductSqMulCoordinate, if_neg hn]
+        rw [SineProductSqMulCoordinate, ite_eq_right hn]
         have hite := (Λ.blk i).ite_eq_one_sub_sq_mul_weierstrassP (Λ.varpi i * ζ0) h (Λ.varpi i * ζ)
-        rw [if_neg hne] at hite
+        rw [ite_eq_right hne] at hite
         have hsd := sub_smul_dslope (SineProduct Λ ℓ i) ζ0 ζ
         rw [hS0, sub_zero, smul_eq_mul] at hsd
         simp only [Lat.xz]
@@ -514,7 +512,7 @@ lemma parts_lemma134 (ζ0 : ℂ) (hI : |ζ0.im| < A.StripHeight ℓ + 2) : Diffe
         ((Λ.blk i).isClosed_lattice.isOpen_compl.mem_nhds h)
     have heq : SineProductSqMulCoordinate Λ ℓ i =ᶠ[𝓝 ζ0] fun ζ => SineProduct Λ ℓ i ζ ^ 2 * Λ.xz i (Λ.varpi i * ζ) := by
       filter_upwards [hopen] with ζ hζ
-      unfold SineProductSqMulCoordinate; exact if_neg (fun hm => hζ hm)
+      unfold SineProductSqMulCoordinate; exact ite_eq_right (fun hm => hζ hm)
     rw [heq.differentiableAt_iff]
     have hP : DifferentiableAt ℂ (PeriodPair.weierstrassP (Λ.blk i)) (Λ.varpi i * ζ0) :=
       (Λ.blk i).differentiableOn_weierstrassP.differentiableAt
@@ -741,7 +739,7 @@ lemma parts_lemma105 (ζ : ℂ) (hI : |ζ.im| ≤ A.StripHeight ℓ + 3 / 2) (hn
       rw [show 2 * P = P + P by ring, Real.exp_add]
       nlinarith
   unfold SineProductSqMulCoordinate
-  rw [if_neg hn, norm_mul, norm_pow]
+  rw [ite_eq_right hn, norm_mul, norm_pow]
   calc ‖SineProduct Λ ℓ i ζ‖ ^ 2 * ‖Λ.xz i (ϖ * ζ)‖
       ≤ ‖SineProduct Λ ℓ i ζ‖ ^ 2 * (‖z‖⁻¹ ^ 2 + (252 * (ℓ : ℝ) ^ 2 * W ^ 2 + ‖IsogenyEstimate.a2 l‖ / 3)) := by gcongr
     _ = ‖SineProduct Λ ℓ i ζ‖ ^ 2 * ‖z‖⁻¹ ^ 2 +

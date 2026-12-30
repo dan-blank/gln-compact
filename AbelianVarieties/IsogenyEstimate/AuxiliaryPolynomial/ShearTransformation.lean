@@ -1,4 +1,3 @@
-import Mathlib
 import AbelianVarieties.IsogenyEstimate.AuxiliaryPolynomial.States
 import AbelianVarieties.IsogenyEstimate.AuxiliaryPolynomial.Shear
 import AbelianVarieties.IsogenyEstimate.Elimination.Shears

@@ -1,4 +1,3 @@
-import Mathlib
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.ZeroEstimate.DimensionCount
 
 set_option autoImplicit false
@@ -52,7 +51,7 @@ theorem count_le {l : ℂ} (Λ : Lat l) (J : Finset (Fin 4)) (N w : ℕ) {m : �
       rw [← h1, map_sum, Finset.sum_eq_single ν0]
       · rw [coeff_smul, coeff_monomial_same, mul_one]
       · intro ν _ hν
-        rw [coeff_smul, coeff_monomial, if_neg (fun h => hν (hμ h).symm), mul_zero]
+        rw [coeff_smul, coeff_monomial, ite_eq_right (fun h => hν (hμ h).symm), mul_zero]
       · intro h
         exact absurd (Finset.mem_univ _) h
     rw [← hv]

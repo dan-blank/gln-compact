@@ -1,6 +1,4 @@
-import Mathlib
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.AuxiliaryFunction.IntegerPolynomialLift
-import AbelianVarieties.IsogenyEstimate.GeneralLemmas.PolynomialNorms
 
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3

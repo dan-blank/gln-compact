@@ -1,7 +1,4 @@
-import Mathlib
-import AbelianVarieties.IsogenyEstimate.Velu.RationalFunctionValues
 import AbelianVarieties.IsogenyEstimate.Velu.Part01
-import AbelianVarieties.IsogenyEstimate.Velu.Part02
 import AbelianVarieties.IsogenyEstimate.Velu.QuotientRule
 import AbelianVarieties.IsogenyEstimate.Velu.DifferentialEquation
 

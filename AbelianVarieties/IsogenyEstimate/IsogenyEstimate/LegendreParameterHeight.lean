@@ -1,6 +1,3 @@
-import Mathlib
-import AbelianVarieties.IsogenyEstimate.Statement
-import AbelianVarieties.IsogenyEstimate.Defs
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.Defs
 import AbelianVarieties.IsogenyEstimate.GeneralLemmas.Heights
 import AbelianVarieties.IsogenyEstimate.GeneralLemmas.HeightFieldIndependence

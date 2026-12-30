@@ -1,4 +1,3 @@
-import Mathlib
 import AbelianVarieties.IsogenyEstimate.GeneralLemmas.Statements
 
 set_option autoImplicit false
@@ -550,14 +549,14 @@ theorem height_root_bound : IsogenyEstimate.G.G7d := by
   have hN1 := PolynomialHeightBounds.one_le_polyNorm G hG
   have key : absMulHeight₁ l ≤ polyNorm G := by
     unfold absMulHeight₁
-    rw [dif_pos hint]
+    rw [dite_eq_left hint]
     have h1 := Real.rpow_le_rpow (mulHeight₁_nonneg _) hb
       (inv_nonneg.mpr (Nat.cast_nonneg (Module.finrank ℚ ℚ⟮l⟯)))
     rw [Real.pow_rpow_inv_natCast (by linarith) hD.ne'] at h1
     exact h1
   have hpos : 0 < absMulHeight₁ l := by
     unfold absMulHeight₁
-    rw [dif_pos hint]
+    rw [dite_eq_left hint]
     exact Real.rpow_pos_of_pos (mulHeight₁_pos _) _
   show Real.log (absMulHeight₁ l) ≤ _
   have := Real.log_le_log hpos key

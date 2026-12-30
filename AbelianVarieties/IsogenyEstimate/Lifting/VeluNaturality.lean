@@ -1,5 +1,3 @@
-import Mathlib
-import AbelianVarieties.IsogenyEstimate.Defs
 import AbelianVarieties.IsogenyEstimate.Velu.Statements
 
 set_option autoImplicit false
@@ -86,7 +84,7 @@ theorem veluData_map (hm : IsPtMap φ l m) (hinj : Function.Injective m)
   have ha2 : a2 (φ l) = φ (a2 l) := by simp [a2]
   fin_cases i
   · rfl
-  · simp [vel, a, map_div₀, map_ofNat]
+  · simp [vel, a, map_ofNat]
   · simp only [vel, P, p]
     rw [hsx, ho, ha2]; simp [map_div₀, map_ofNat]
   · simp only [vel, Q]
@@ -128,7 +126,7 @@ theorem sub_cyclic_eq {G : Type} [AddCommGroup G] (g : G) [Finite (AddSubgroup.z
     refine le_trans ?_ this
     rw [← Nat.card_eq_finsetCard]
     refine Nat.card_le_card_of_injective (fun x => ⟨⟨x.1, (AddSubgroup.mem_inf.1 x.2).1⟩, ?_⟩) ?_
-    · simp only [Finset.mem_coe, Finset.mem_filter, Finset.mem_univ, true_and]
+    · simp only [Finset.mem_filter, Finset.mem_univ, true_and]
       exact Subtype.ext (by simpa using (AddSubgroup.mem_inf.1 x.2).2)
     · intro a b hab
       exact Subtype.ext (by simpa using congrArg (fun y => (y.1 : G)) hab)

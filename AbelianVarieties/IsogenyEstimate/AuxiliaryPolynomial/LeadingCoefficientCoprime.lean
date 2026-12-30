@@ -1,6 +1,3 @@
-import Mathlib
-import AbelianVarieties.IsogenyEstimate.GeneralLemmas.Statements
-import AbelianVarieties.IsogenyEstimate.GeneralLemmas.Derivations
 import AbelianVarieties.IsogenyEstimate.AuxiliaryPolynomial.IntegralOfPrimeValuations
 
 set_option autoImplicit false
@@ -143,7 +140,7 @@ theorem coprime_of_irreducible {kap Kf : Type} [Field kap] [CharZero kap] [Field
       have e1 : (C (ch ^ P.natDegree * d1 * d2) * P).map ι =
           C (ι d3 ^ P.natDegree) * C (ι d1) * C (ι d2) * (C (c ^ P.natDegree) * P.map ι) := by
         rw [Polynomial.map_mul, Polynomial.map_C]
-        simp only [map_mul, map_pow, hch, mul_pow, C_mul, C_pow]; ring
+        simp only [map_mul, map_pow, hch, mul_pow]; ring
       have e2 : (C (d3 ^ P.natDegree) * M * Q).map ι = C (ι d3 ^ P.natDegree) *
           (C (ι d1) * (minpoly A ((c : Kf) * φ)).comp (C c * X)) *
           (C (ι d2) * q.comp (C c * X)) := by

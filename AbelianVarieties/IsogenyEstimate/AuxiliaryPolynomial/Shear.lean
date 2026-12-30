@@ -1,4 +1,3 @@
-import Mathlib
 import AbelianVarieties.IsogenyEstimate.AuxiliaryPolynomial.Statements
 
 set_option autoImplicit false
@@ -62,37 +61,37 @@ theorem X0c_of_E1a_E1b_E6a (h1a : E1a) (h1b : E1b) (h6a : E6a) : X0c := by
   have hd'w : d' (η w) = 1 := by
     have := hd' w hwz
     dsimp only at this
-    rw [ShearedRelationNorms.aeval_shearInv, if_neg (lt_irrefl w), if_pos rfl] at this
+    rw [ShearedRelationNorms.aeval_shearInv, ite_eq_right (lt_irrefl w), ite_eq_left rfl] at this
     exact this
   have hagree : ∀ j : Fin 10, j.val < z → d' (η j) = D (η j) := by
     intro j hj
     rw [hD, ShearedRelationNorms.deriv_combo_apply]
     by_cases hjw : j = w
     · subst hjw
-      rw [hd'w, hd j hj j hj, if_pos rfl]
+      rw [hd'w, hd j hj j hj, ite_eq_left rfl]
       rw [Finset.sum_eq_zero]
       · simp
       intro i hi
       rw [hs, Finset.mem_filter] at hi
-      rw [hd i (by rw [Fin.lt_def] at hi; omega) j hj, if_neg (ne_of_gt hi.2), mul_zero]
+      rw [hd i (by rw [Fin.lt_def] at hi; omega) j hj, ite_eq_right (ne_of_gt hi.2), mul_zero]
     · have hjlt : j < w := by
         rcases lt_or_gt_of_ne hjw with h | h
         · exact h
         · exfalso; rw [Fin.lt_def] at h; omega
       have h1 := hd' j hj
       dsimp only at h1
-      rw [ShearedRelationNorms.aeval_shearInv, if_pos hjlt, if_neg hjw, map_sub, Derivation.leibniz,
+      rw [ShearedRelationNorms.aeval_shearInv, ite_eq_left hjlt, ite_eq_right hjw, map_sub, Derivation.leibniz,
         hd'w, smul_eq_mul, mul_one] at h1
       have hcj : d' ((c j : Kf)) = 0 := by
         have : ((c j : Kf)) = algebraMap ℚ Kf (c j : ℚ) := by simp
         rw [this, Derivation.map_algebraMap]
       rw [hcj, smul_zero, add_zero, sub_eq_zero] at h1
-      rw [h1, hd w hwz j hj, if_neg hjw, zero_add]
+      rw [h1, hd w hwz j hj, ite_eq_right hjw, zero_add]
       rw [Finset.sum_eq_single j]
-      · rw [hd j hj j hj, if_pos rfl, mul_one]
+      · rw [hd j hj j hj, ite_eq_left rfl, mul_one]
       · intro i hi hij
         rw [hs, Finset.mem_filter] at hi
-        rw [hd i (by rw [Fin.lt_def] at hi; omega) j hj, if_neg (Ne.symm hij), mul_zero]
+        rw [hd i (by rw [Fin.lt_def] at hi; omega) j hj, ite_eq_right (Ne.symm hij), mul_zero]
       · intro hj'; exfalso; apply hj'; rw [hs, Finset.mem_filter]; exact ⟨Finset.mem_univ _, hjlt⟩
   have hE : IsDual z η (d w + (d' - D)) w := by
     intro j hj

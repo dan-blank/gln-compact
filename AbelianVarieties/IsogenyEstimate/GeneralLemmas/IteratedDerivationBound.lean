@@ -1,5 +1,3 @@
-import Mathlib
-import AbelianVarieties.IsogenyEstimate.Defs
 import AbelianVarieties.IsogenyEstimate.GeneralLemmas.IteratedDerivationStatement
 import AbelianVarieties.IsogenyEstimate.GeneralLemmas.PolynomialNorms
 

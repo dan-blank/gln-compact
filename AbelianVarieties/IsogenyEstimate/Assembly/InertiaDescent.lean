@@ -1,7 +1,5 @@
-import Mathlib
 import AbelianVarieties.IsogenyEstimate.Assembly.Inertia
 import AbelianVarieties.IsogenyEstimate.GeneralLemmas.Places
-import AbelianVarieties.IsogenyEstimate.GeneralLemmas.HeightsAndPlaces
 
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3

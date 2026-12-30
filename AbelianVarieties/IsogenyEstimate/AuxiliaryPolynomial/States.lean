@@ -1,4 +1,3 @@
-import Mathlib
 import AbelianVarieties.IsogenyEstimate.AuxiliaryPolynomial.Statements
 import AbelianVarieties.IsogenyEstimate.GeneralLemmas.PolynomialNorms
 

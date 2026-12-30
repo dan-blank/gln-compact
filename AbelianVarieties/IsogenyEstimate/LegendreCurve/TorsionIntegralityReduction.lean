@@ -1,4 +1,3 @@
-import Mathlib
 import AbelianVarieties.IsogenyEstimate.LegendreCurve.Statements
 
 set_option autoImplicit false
@@ -12,7 +11,7 @@ section Val
 variable {Om : Type} [Field Om] (O : ValuationSubring Om)
 
 theorem natCast_le (n : ℕ) : O.valuation (n : Om) ≤ 1 := by
-  simpa using O.valuation_le_one (n : O)
+  simp
 
 theorem le_of_sq_le {a : O.ValueGroup} (h : a ^ 2 ≤ 1) : a ≤ 1 := by
   by_contra h'
@@ -66,7 +65,7 @@ theorem right_eq_one {a b : O.ValueGroup} (ha : a ≤ 1) (hb : b ≤ 1) (h : a *
 
 theorem two_n_units {n : ℕ} (h : O.valuation (2 * (n : Om)) = 1) :
     O.valuation (2 : Om) = 1 ∧ O.valuation (n : Om) = 1 := by
-  have h2 : O.valuation (2 : Om) ≤ 1 := by simpa using natCast_le O 2
+  have h2 : O.valuation (2 : Om) ≤ 1 := by simp
   rw [map_mul] at h
   refine ⟨right_eq_one O (natCast_le O n) h2 ?_, right_eq_one O h2 (natCast_le O n) h⟩
   rw [mul_comm]; exact h
@@ -237,7 +236,7 @@ theorem c4diff_of (h3 : TorsionAbscissaValuationBound) (hd : LegendreDuplication
   have hpm : O.valuation (xc (S + T) + xc (S - T)) ≤ 1 := add_le O hxp hxm
   have h1 : O.valuation (1 : Om) ≤ 1 := by simp
   have hfpl : O.valuation (3 * xc T ^ 2 + 2 * a2 l * xc T + l) ≤ 1 :=
-    add_le O (add_le O (mul_le O (by simpa using natCast_le O 3) (pow_le O hxT 2))
+    add_le O (add_le O (mul_le O (by simp) (pow_le O hxT 2))
       (mul_le O (mul_le O hv2.le (a2_le O hl)) hxT)) hl.le
   have hgle : O.valuation (2 * (3 * xc T ^ 2 + 2 * a2 l * xc T + l) + 2 * xc T * (xc S - xc T)) ≤ 1 :=
     add_le O (mul_le O hv2.le hfpl) (mul_le O (mul_le O hv2.le hxT) hsle)

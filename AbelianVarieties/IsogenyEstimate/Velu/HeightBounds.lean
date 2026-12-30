@@ -1,4 +1,3 @@
-import Mathlib
 import AbelianVarieties.IsogenyEstimate.Velu.Statements
 import AbelianVarieties.IsogenyEstimate.GeneralLemmas.Heights
 import AbelianVarieties.IsogenyEstimate.GeneralLemmas.HeightFieldIndependence

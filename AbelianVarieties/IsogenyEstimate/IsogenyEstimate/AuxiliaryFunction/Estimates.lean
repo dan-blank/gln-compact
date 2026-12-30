@@ -1,8 +1,6 @@
-import Mathlib
 import AbelianVarieties.IsogenyEstimate.LegendreCurve.ComplexBound
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.LatticeBounds
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.Parts.Items
-import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.AuxiliaryFunction.Pigeonhole
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.AuxiliaryFunction.Extrapolation
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.AuxiliaryFunction.CauchyEstimate
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.AuxiliaryFunction.LiouvilleHeight

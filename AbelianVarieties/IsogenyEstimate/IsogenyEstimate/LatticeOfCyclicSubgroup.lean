@@ -1,4 +1,3 @@
-import Mathlib
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.Assembly
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.LatticeOfPoint
 import AbelianVarieties.IsogenyEstimate.Assembly.VeluMap

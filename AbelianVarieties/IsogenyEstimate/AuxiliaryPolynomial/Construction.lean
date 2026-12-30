@@ -1,11 +1,3 @@
-import Mathlib
-import AbelianVarieties.IsogenyEstimate.AuxiliaryPolynomial.Statements
-import AbelianVarieties.IsogenyEstimate.AuxiliaryPolynomial.TaylorBound
-import AbelianVarieties.IsogenyEstimate.GeneralLemmas.PolynomialNorms
-import AbelianVarieties.IsogenyEstimate.GeneralLemmas.IteratedDerivationBound
-import AbelianVarieties.IsogenyEstimate.AuxiliaryPolynomial.RelationNorms
-import AbelianVarieties.IsogenyEstimate.Elimination.Shears
-import AbelianVarieties.IsogenyEstimate.AuxiliaryPolynomial.ShearSizes
 import AbelianVarieties.IsogenyEstimate.AuxiliaryPolynomial.ConstructionLemmas
 import AbelianVarieties.IsogenyEstimate.Elimination.CountInteger
 
@@ -216,7 +208,7 @@ theorem auxiliaryPolynomial_construction : X4c := by
     · rw [h, hbw, hsubstTotalDegree]
       refine (hNi i).2.1.trans ?_
       exact (Nat.pow_le_pow_right h1 (by norm_num)).trans (Nat.le_mul_of_pos_right _ hi)
-    · rw [hbo j a b, Polynomial.coeff_C, if_neg (by omega)]; simp
+    · rw [hbo j a b, Polynomial.coeff_C, ite_eq_right (by omega)]; simp
   have hRn' : ∀ j : Fin 10, z - 2 ≤ j.val →
       ∑ i ∈ (Rel j).support, mvNorm ((Rel j).coeff i) ≤ 2 ^ (δ ^ 1534) := by
     intro j hj
@@ -308,10 +300,10 @@ theorem auxiliaryPolynomial_construction : X4c := by
     have hj' : z - 2 ≤ j.val := by simpa [upSet] using hj
     rcases hcase j hj' with h | h | ⟨hjz, a, b⟩
     · rw [h, hb2]; exact hR
-    · rw [h, hbw, hNξ]; simpa using hpos
+    · rw [h, hbw, hNξ]; simp
     · rw [hbo j a b, Polynomial.map_C, Polynomial.eval_C]
       show Core.finitePlaceAbs p (aeval ξ (m j)) ≤ _
-      rw [(hmξ j hjz).1]; simpa using hpos
+      rw [(hmξ j hjz).1]; simp
 
 end
 end IsogenyEstimate.X.RelationPolyNorms

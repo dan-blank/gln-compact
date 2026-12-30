@@ -1,4 +1,3 @@
-import Mathlib
 import AbelianVarieties.IsogenyEstimate.GeneralLemmas.Statements
 
 set_option autoImplicit false
@@ -216,7 +215,7 @@ theorem exists_small_int_relation : IsogenyEstimate.G.G5 := by
     · simp only [hi]
       have : ∀ p, ((a p : Fin n)) ≠ i₀ := fun p => (a p).2
       simpa [this] using hdetb
-    · simp only [hi, if_false, zero_sub, abs_neg]
+    · simp only [hi, ite_false, zero_sub, abs_neg]
       by_cases hp : ∃ p, ((a p : Fin n)) = i
       · obtain ⟨p₀, hp₀⟩ := hp
         rw [Finset.sum_eq_single p₀]

@@ -1,4 +1,3 @@
-import Mathlib
 import AbelianVarieties.IsogenyEstimate.Elimination.Shears
 import AbelianVarieties.IsogenyEstimate.Elimination.DescendingInduction
 

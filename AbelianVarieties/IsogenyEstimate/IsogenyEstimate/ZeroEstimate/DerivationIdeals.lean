@@ -1,4 +1,3 @@
-import Mathlib
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.ZeroEstimate.DerivationWords
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.ZeroEstimate.FlowsAlongLines
 

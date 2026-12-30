@@ -1,4 +1,3 @@
-import Mathlib
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.AuxiliaryFunction.RemovableSingularityQuotient
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.AuxiliaryFunction.Statements
 
@@ -61,9 +60,9 @@ theorem discKernel_circleNode {r : ℝ} (hr : 0 < r) {n : ℕ} (hn : 0 < n) {j k
 theorem discInterpolant_circleNode (φ : ℂ → ℂ) {r : ℝ} (hr : 0 < r) {n : ℕ} (hn : 0 < n) {k : ℕ} (hk : k < n) :
     circleInterpolant φ r n (circleNode r n k) = φ (circleNode r n k) := by
   rw [circleInterpolant, Finset.sum_eq_single k]
-  · rw [discKernel_circleNode hr hn hk hk, if_pos rfl, mul_one]
+  · rw [discKernel_circleNode hr hn hk hk, ite_eq_left rfl, mul_one]
   · intro j hj hjk
-    rw [discKernel_circleNode hr hn (Finset.mem_range.1 hj) hk, if_neg hjk, mul_zero]
+    rw [discKernel_circleNode hr hn (Finset.mem_range.1 hj) hk, ite_eq_right hjk, mul_zero]
   · intro h; exact absurd (Finset.mem_range.2 hk) h
 
 theorem norm_discKernel_le {r : ℝ} (hr : 0 < r) {n : ℕ} (hn : 0 < n) (j : ℕ) {s : ℂ} {B : ℝ}

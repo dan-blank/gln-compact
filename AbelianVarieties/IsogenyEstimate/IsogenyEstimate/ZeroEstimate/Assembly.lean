@@ -1,4 +1,3 @@
-import Mathlib
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.Uniformisation.Statements
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.ZeroEstimate.Statements
 
@@ -13,7 +12,7 @@ noncomputable section
 
 def coordSubspaceEquivFun (J : Finset (Fin 4)) : cS J ≃ₗ[ℂ] (J → ℂ) where
   toFun v := fun i => (v : Fin 4 → ℂ) i
-  invFun g := ⟨fun i => if h : i ∈ J then g ⟨i, h⟩ else 0, fun i hi => dif_neg hi⟩
+  invFun g := ⟨fun i => if h : i ∈ J then g ⟨i, h⟩ else 0, fun i hi => dite_eq_right hi⟩
   map_add' v w := rfl
   map_smul' c v := rfl
   left_inv v := by
@@ -135,7 +134,7 @@ theorem offLattice_nonsingular (L : PeriodPair) (c z : ℂ) (h : weierstrassPara
     z ∉ L.lattice ∧ (LatticeCubicCurve L c).toAffine.Nonsingular (xL L c z) (yL L z) := by
   by_contra hc
   apply h
-  simp only [weierstrassParametrisation, dif_neg hc]
+  simp only [weierstrassParametrisation, dite_eq_right hc]
 
 end IsogenyEstimate.TranscendenceArgument.ZeroEstimateAssembly₂
 
@@ -166,7 +165,7 @@ theorem weierstrassPAddition_of_uniformization (h : U2) : IsogenyEstimate.Transc
   have Hb := offLattice_nonsingular L 0 b (fun h0 => hb ((hker b).mp h0))
   have Hab := offLattice_nonsingular L 0 (a + b) (fun h0 => hab ((hker (a + b)).mp h0))
   have hx : xL L 0 a ≠ xL L 0 b := by simpa [xL] using hne
-  simp only [weierstrassParametrisation, dif_pos Ha, dif_pos Hb, dif_pos Hab] at key
+  simp only [weierstrassParametrisation, dite_eq_left Ha, dite_eq_left Hb, dite_eq_left Hab] at key
   rw [Point.add_of_X_ne hx] at key
   simp only [Point.some.injEq] at key
   have k1 := key.1

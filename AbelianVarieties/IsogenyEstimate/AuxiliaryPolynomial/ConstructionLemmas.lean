@@ -1,10 +1,3 @@
-import Mathlib
-import AbelianVarieties.IsogenyEstimate.AuxiliaryPolynomial.Statements
-import AbelianVarieties.IsogenyEstimate.AuxiliaryPolynomial.TaylorBound
-import AbelianVarieties.IsogenyEstimate.GeneralLemmas.PolynomialNorms
-import AbelianVarieties.IsogenyEstimate.GeneralLemmas.IteratedDerivationBound
-import AbelianVarieties.IsogenyEstimate.AuxiliaryPolynomial.RelationNorms
-import AbelianVarieties.IsogenyEstimate.Elimination.Shears
 import AbelianVarieties.IsogenyEstimate.AuxiliaryPolynomial.ShearSizes
 
 set_option autoImplicit false
@@ -145,7 +138,7 @@ theorem boxExponent_injective₂ (z D1 : ℕ) (hz : z ≤ 10) : Function.Injecti
   intro a b h
   funext k
   have := DFunLike.congr_fun h ⟨k.val, by omega⟩
-  simp only [boxExponent_apply, k.isLt, dif_pos] at this
+  simp only [boxExponent_apply, k.isLt, dite_eq_left] at this
   exact Fin.ext this
 
 theorem boxExponent_le (z D1 : ℕ) (ι : Fin z → Fin D1) (k : Fin 10) : exI z D1 ι k ≤ D1 := by
@@ -161,18 +154,18 @@ theorem Psi_vars (z D1 : ℕ) (ι : Fin z → Fin D1) : (monomial (exI z D1 ι) 
   intro k hk
   rw [Finsupp.mem_support_iff, boxExponent_apply] at hk
   simp only [sVars, Finset.mem_filter, Finset.mem_univ, true_and]
-  by_contra h; exact hk (dif_neg h)
+  by_contra h; exact hk (dite_eq_right h)
 
 theorem Psi_norm (e : Fin 10 →₀ ℕ) : mvNorm (monomial e (1 : ℤ)) ≤ 1 := by
   classical
-  rw [mvNorm, support_monomial, if_neg one_ne_zero, Finset.sum_singleton, coeff_monomial, if_pos rfl]
+  rw [mvNorm, support_monomial, ite_eq_right one_ne_zero, Finset.sum_singleton, coeff_monomial, ite_eq_left rfl]
   rfl
 
 theorem coeff_sum_smul_monomial_boxExponent (z D1 : ℕ) (hz : z ≤ 10) (v : (Fin z → Fin D1) → ℤ) (ι0 : Fin z → Fin D1) :
     (∑ ι, v ι • monomial (exI z D1 ι) (1 : ℤ)).coeff (exI z D1 ι0) = v ι0 := by
   rw [coeff_sum]
   simp only [coeff_smul, coeff_monomial, smul_eq_mul]
-  rw [Finset.sum_eq_single ι0 (fun b _ hb => by rw [if_neg ((boxExponent_injective₂ z D1 hz).ne hb), mul_zero])
+  rw [Finset.sum_eq_single ι0 (fun b _ hb => by rw [ite_eq_right ((boxExponent_injective₂ z D1 hz).ne hb), mul_zero])
     (by simp)]
   simp
 

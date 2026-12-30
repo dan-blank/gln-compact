@@ -1,4 +1,3 @@
-import Mathlib
 import AbelianVarieties.IsogenyEstimate.AuxiliaryPolynomial.Statements
 import AbelianVarieties.IsogenyEstimate.GeneralLemmas.PolynomialNorms
 import AbelianVarieties.IsogenyEstimate.GeneralLemmas.SmallRelation
@@ -129,7 +128,7 @@ theorem ratRel (hE4a : E4a) (w : Fin 10) (δ : ℕ) (hδ : 1024 ≤ δ) (N0 b0 :
   have he_inj : Function.Injective e := by
     intro f g hfg; funext j
     have h1 := congrArg (fun m : Fin 10 →₀ ℕ => m ⟨j.val, by omega⟩) hfg
-    simp only [he, dif_pos j.isLt] at h1
+    simp only [he, dite_eq_left j.isLt] at h1
     exact Fin.ext h1
   let M : (Fin w.val → Fin a) → RatPolyTenVars := fun f => monomial (e f) 1
   have hMs : ∀ f, M f ∈ supported ℚ {i : Fin 10 | i < w} := by
@@ -232,7 +231,7 @@ theorem ratRel (hE4a : E4a) (w : Fin 10) (δ : ℕ) (hδ : 1024 ≤ δ) (N0 b0 :
       · simp [M, coeff_monomial]
       · intro ι _ hne
         split_ifs with h
-        · rw [coeff_smul, coeff_monomial, if_neg, smul_zero]
+        · rw [coeff_smul, coeff_monomial, ite_eq_right, smul_zero]
           intro he2; exact hne (Prod.ext (Fin.ext h) (he_inj he2))
         · simp
       · simp
@@ -354,7 +353,7 @@ theorem coeff_sum_monomial_of_mem (s : Finset (Fin 10 →₀ ℕ)) (g : s → �
   classical
   rw [coeff_sum, Finset.sum_eq_single ⟨x, hx⟩]
   · simp [coeff_monomial]
-  · intro m _ hm; rw [coeff_monomial, if_neg]; intro h; exact hm (Subtype.ext h)
+  · intro m _ hm; rw [coeff_monomial, ite_eq_right]; intro h; exact hm (Subtype.ext h)
   · simp
 
 theorem deg_of_supp (p : IntPolynomialTenVariables) (q : RatPolyTenVars) (h : p.support ⊆ q.support) : p.totalDegree ≤ q.totalDegree := by

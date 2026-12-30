@@ -1,4 +1,3 @@
-import Mathlib
 import AbelianVarieties.IsogenyEstimate.GeneralLemmas.Statements
 
 set_option autoImplicit false
@@ -62,14 +61,14 @@ theorem esymm_val_key (t0 : ℤ) (s : Multiset F) :
           ≤ w (s.esymm i)) := by
   induction s using Multiset.induction with
   | empty =>
-    refine ⟨0, by simp, by simp [multiset_esymm_zero₃], ?_, ?_⟩
+    refine ⟨0, by simp, by simp, ?_, ?_⟩
     · intro j hj
       rw [esymm_eq_zero_of_card_lt₅ _ _ (by simp; omega), w.map_zero]
       exact WithTop.coe_lt_top _
     · intro i hi
       simp at hi
       subst hi
-      simp [multiset_esymm_zero₃]
+      simp
   | cons a s ih =>
     obtain ⟨σ, hsum, hE, hS, hB⟩ := ih
     set m := (s.filter fun x => w x ≤ (t0 : WithTop ℤ)).card with hm

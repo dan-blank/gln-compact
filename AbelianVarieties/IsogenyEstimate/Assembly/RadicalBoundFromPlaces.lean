@@ -1,6 +1,3 @@
-import Mathlib
-import AbelianVarieties.IsogenyEstimate.Statement
-import AbelianVarieties.IsogenyEstimate.Core
 import AbelianVarieties.IsogenyEstimate.Velu.Statements
 import AbelianVarieties.IsogenyEstimate.Assembly.Statements
 import AbelianVarieties.IsogenyEstimate.GeneralLemmas.HeightFieldIndependence
@@ -164,9 +161,9 @@ theorem radAbc_le_split (F : Type) [Field F] [NumberField F] (t : F) (m : ℕ) (
       intro v hv
       rw [hs, Set.Finite.mem_toFinset, Function.mem_mulSupport] at hv
       by_contra hcon
-      exact hv (by rw [hf]; simp only [hcon, if_false])
+      exact hv (by rw [hf]; simp only [hcon, ite_false])
     have hprod : ∏ v ∈ s, f v = ∏ v ∈ s, (Ideal.absNorm v.asIdeal : ℝ) :=
-      Finset.prod_congr rfl (fun v hv => by rw [hf]; simp only [hbad v hv, if_true])
+      Finset.prod_congr rfl (fun v hv => by rw [hf]; simp only [hbad v hv, ite_true])
     have hne : ∀ v ∈ s, (Ideal.absNorm v.asIdeal : ℝ) ≠ 0 := by
       intro v _
       exact_mod_cast
@@ -192,11 +189,11 @@ theorem radAbc_le_split (F : Type) [Field F] [NumberField F] (t : F) (m : ℕ) (
       have hb := bad_cases v t (hbad v (Finset.mem_filter.mp hv).1)
       have h0 := log_absNorm_nonneg v
       rcases hb with h | h | h
-      · simp only [h, if_true]
+      · simp only [h, ite_true]
         split_ifs <;> linarith
-      · simp only [h, if_true]
+      · simp only [h, ite_true]
         split_ifs <;> linarith
-      · simp only [h, if_true]
+      · simp only [h, ite_true]
         split_ifs <;> linarith
     rw [Finset.sum_add_distrib, Finset.sum_add_distrib] at h2
     rw [div_le_iff₀ hd]
@@ -416,7 +413,7 @@ theorem group_bound (s : Finset (HeightOneSpectrum (𝓞 F))) (D : Finset ℕ)
       · exact log_absNorm_nonneg v
       · exact le_refl 0
     have := Finset.single_le_sum hnn ha
-    simp only [hPa, if_true] at this
+    simp only [hPa, ite_true] at this
     exact this
   have h2 : ∑ a ∈ D, ∑ v ∈ s.filter (fun v => P v a), Real.log (Ideal.absNorm v.asIdeal : ℝ) ≤
       ∑ _a ∈ D, X := Finset.sum_le_sum hX

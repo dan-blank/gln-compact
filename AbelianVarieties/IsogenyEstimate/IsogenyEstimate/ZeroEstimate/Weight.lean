@@ -1,4 +1,3 @@
-import Mathlib
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.ZeroEstimate.Statements
 
 set_option autoImplicit false
@@ -53,7 +52,7 @@ theorem gr_X {x : σ} (hx : x ∈ A) : (X x : MvPolynomial σ ℂ) ∈ BoundedWe
   rw [support_X, Finset.coe_singleton, Set.mem_singleton_iff] at hs
   subst hs
   refine ⟨fun y hy => ?_, ?_⟩
-  · rw [Finsupp.single_apply, if_neg]
+  · rw [Finsupp.single_apply, ite_eq_right]
     rintro rfl
     exact hy hx
   · rw [Finsupp.weight_apply, Finsupp.sum_single_index] <;> simp

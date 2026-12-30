@@ -1,4 +1,3 @@
-import Mathlib
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.ZeroEstimate.Surjectivity
 
 set_option autoImplicit false
@@ -26,11 +25,11 @@ theorem mon_eq_red (J : Finset (Fin 4)) (K : ℕ) (a b : Fin 4 → ℕ) (h : okw
     rcases Nat.le_one_iff_eq_zero_or_eq_one.mp (hb i) with h0 | h1
     · rw [h0]
       have : (2 * a i + 3 * 0) % 2 = 0 := by omega
-      rw [if_pos this, show (2 * a i + 3 * 0) / 2 = a i by omega]
+      rw [ite_eq_left this, show (2 * a i + 3 * 0) / 2 = a i by omega]
       simp
     · rw [h1]
       have : ¬ (2 * a i + 3 * 1) % 2 = 0 := by omega
-      rw [if_neg this, show (2 * a i + 3 * 1 - 3) / 2 = a i by omega, pow_one]
+      rw [ite_eq_right this, show (2 * a i + 3 * 1 - 3) / 2 = a i by omega, pow_one]
   · intro i _ hi
     rw [(h.1 i hi).1, (h.1 i hi).2]
     simp [reducedMonomial]
@@ -160,10 +159,10 @@ theorem box_card (σ T' k : ℕ) {m : ℕ} (hσ : σ ≤ m) :
   obtain ⟨r, rfl⟩ := Nat.exists_eq_add_of_le hσ
   rw [Finset.prod_range_add]
   have h1 : ∏ x ∈ Finset.range σ, (if x < σ then k * T' else k) = (k * T') ^ σ := by
-    rw [Finset.prod_congr rfl fun x hx => if_pos (Finset.mem_range.mp hx), Finset.prod_const,
+    rw [Finset.prod_congr rfl fun x hx => ite_eq_left (Finset.mem_range.mp hx), Finset.prod_const,
       Finset.card_range]
   have h2 : ∏ x ∈ Finset.range r, (if σ + x < σ then k * T' else k) = k ^ r := by
-    rw [Finset.prod_congr rfl fun x _ => if_neg (by omega), Finset.prod_const, Finset.card_range]
+    rw [Finset.prod_congr rfl fun x _ => ite_eq_right (by omega), Finset.prod_const, Finset.card_range]
   rw [h1, h2, mul_pow, pow_add]
   ring
 

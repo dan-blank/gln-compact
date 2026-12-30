@@ -1,12 +1,8 @@
-import Mathlib
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.Assembly
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.Uniformisation.Part01
-import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.Uniformisation.WeierstrassParametrisation
 import AbelianVarieties.IsogenyEstimate.Velu.HeightBounds
 import AbelianVarieties.IsogenyEstimate.LegendreCurve.ValuationBound
 import AbelianVarieties.IsogenyEstimate.LegendreCurve.ComplexBound
-import AbelianVarieties.IsogenyEstimate.GeneralLemmas.Heights
-import AbelianVarieties.IsogenyEstimate.GeneralLemmas.HeightFieldIndependence
 
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3
@@ -397,7 +393,7 @@ theorem root_height_bound_reduction_aux (hU4c : IsogenyEstimate.TranscendenceArg
   obtain ⟨hl0, hl1n⟩ := l_ne Λ
   have hLL := lat_le Λ
   set Cg := IsogenyEstimate.TranscendenceArgument.U.latticeImageSubgroup Λ.L1 Λ.L2 (a2 l) (Leg l) with hCdef
-  haveI : Finite Cg := (IsogenyEstimate.TranscendenceArgument.U3a_holds l Λ.L1 Λ.L2 Λ.legendre hLL).1
+  have : Finite Cg := (IsogenyEstimate.TranscendenceArgument.U3a_holds l Λ.L1 Λ.L2 Λ.legendre hLL).1
   have hord : ord l Cg = Λ.N := IsogenyEstimate.TranscendenceArgument.U3d_holds l Λ.L1 Λ.L2 Λ.M Λ.legendre Λ.hM0 Λ.hM1
   have hgC : Λ.fc 2 = g l Cg := by
     have hb : Λ.blk 2 = Λ.L2 := by simp [Lat.blk]
@@ -459,7 +455,7 @@ theorem root_height_bound_reduction_aux (hU4c : IsogenyEstimate.TranscendenceArg
     refine Finset.sum_congr rfl fun T hT => ?_
     rw [Set.Finite.mem_toFinset] at hT
     rw [eval_derivative_legendre_cubic]
-    simp only [map_add, map_mul, map_pow, map_ofNat, map_neg, map_one, map_sub, a2]
+    simp only [map_add, map_mul, map_pow, map_ofNat, map_neg, map_one, a2]
     simp only [hA, hxF T hT, hlF]
   have hcoe2 : (t2F : ℂ) = t2 l Cg := by
     rw [ht2F, S2, t2, finsum_mem_eq_finite_toFinset_sum _ hfinC,
@@ -473,13 +469,13 @@ theorem root_height_bound_reduction_aux (hU4c : IsogenyEstimate.TranscendenceArg
   have hR : Rel lF t1F t2F rF := by
     refine ⟨?_, ?_, ?_⟩
     · apply (algebraMap F ℂ).injective
-      simp only [map_neg, map_add, map_mul, map_sub, map_ofNat, map_one, a2]
+      simp only [map_neg, map_add, map_one]
       simp only [hA, hrF, hφ, hlF]
       have h := hc2
       simp only [a2] at h
       linear_combination -h
     · apply (algebraMap F ℂ).injective
-      simp only [map_neg, map_add, map_mul, map_sub, map_ofNat, map_one, a2]
+      simp only [map_add, map_mul, map_sub, map_ofNat]
       simp only [hA, hrF, hφ, hlF, hcoe1]
       linear_combination -hc1
     · apply (algebraMap F ℂ).injective

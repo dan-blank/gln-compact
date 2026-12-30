@@ -1,6 +1,3 @@
-import Mathlib
-import AbelianVarieties.IsogenyEstimate.GeneralLemmas.Statements
-import AbelianVarieties.IsogenyEstimate.GeneralLemmas.Derivations
 import AbelianVarieties.IsogenyEstimate.Multiplicity.Global
 
 set_option autoImplicit false
@@ -39,10 +36,10 @@ theorem exists_w {l : E} (hl : Transcendental F l) (hK : FiniteDimensional F⟮l
     rw [Algebra.adjoin_singleton_eq_range_aeval] at ha'
     obtain ⟨p, rfl⟩ := ha'
     exact ⟨p, Subtype.ext (by simp [Polynomial.aeval_subalgebra_coe])⟩
-  haveI : IsPrincipalIdealRing A := IsPrincipalIdealRing.of_surjective _ hsurj
-  haveI : CharZero E := charZero_of_injective_algebraMap (algebraMap F E).injective
-  haveI : IsDedekindDomain (integralClosure A E) := integralClosure.isDedekindDomain A F⟮l⟯ E
-  haveI : IsFractionRing (integralClosure A E) E :=
+  have : IsPrincipalIdealRing A := IsPrincipalIdealRing.of_surjective _ hsurj
+  have : CharZero E := charZero_of_injective_algebraMap (algebraMap F E).injective
+  have : IsDedekindDomain (integralClosure A E) := integralClosure.isDedekindDomain A F⟮l⟯ E
+  have : IsFractionRing (integralClosure A E) E :=
     integralClosure.isFractionRing_of_finite_extension F⟮l⟯ E
   have hl0 : l ≠ 0 := transc_ne_zero hl
   let lA : A := ⟨l, Algebra.self_mem_adjoin_singleton F l⟩
@@ -99,7 +96,7 @@ theorem exists_w {l : E} (hl : Transcendental F l) (hK : FiniteDimensional F⟮l
   · rw [IsogenyEstimate.M.DerivationValuationBound.toAdd_nonneg_iff]
     exact hAle lA
   · rw [IsogenyEstimate.M.DerivationValuationBound.toAdd_apply, IsogenyEstimate.M.DerivationValuationBound.additiveValuationOf, hπ]; simp
-  · rw [IsogenyEstimate.M.DerivationValuationBound.toAdd_apply, IsogenyEstimate.M.DerivationValuationBound.additiveValuationOf, if_neg hvl0]
+  · rw [IsogenyEstimate.M.DerivationValuationBound.toAdd_apply, IsogenyEstimate.M.DerivationValuationBound.additiveValuationOf, ite_eq_right hvl0]
     have : (v.valuation E l).log < 0 := (WithZero.log_lt_iff_lt_exp hvl0).2 (by simpa using hvl)
     exact_mod_cast (by omega : (0 : ℤ) < -(v.valuation E l).log)
 
@@ -282,7 +279,7 @@ theorem deg_le_of_inv {l : E} (hl : Transcendental F l) (n : ℕ) (p q : F[X])
   by_cases hp : p = 0
   · simp [hp]
   set d := q.natDegree
-  letI : Invertible l⁻¹ := invertibleOfNonzero (inv_ne_zero hl0)
+  let : Invertible l⁻¹ := invertibleOfNonzero (inv_ne_zero hl0)
   have hr := eval₂_reflect_mul_pow (algebraMap F E) l⁻¹ d q le_rfl
   rw [invOf_eq_inv, inv_inv] at hr
   have hr' : aeval l (q.reflect d) = l ^ d * aeval l⁻¹ q := by
@@ -315,7 +312,7 @@ theorem pid_adjoin (s : E) : IsPrincipalIdealRing (Algebra.adjoin F {s}) := by
 open scoped IntermediateField.algebraAdjoinAdjoin in
 theorem coeff_poly {s : E} (z : E) (hint : IsIntegral (Algebra.adjoin F {s}) z) (i : ℕ) :
     ∃ p : F[X], (((minpoly F⟮s⟯ z).coeff i : F⟮s⟯) : E) = aeval s p := by
-  haveI := pid_adjoin (F := F) s
+  have := pid_adjoin (F := F) s
   rw [minpoly.isIntegrallyClosed_eq_field_fractions' F⟮s⟯ hint, coeff_map]
   set c := (minpoly (Algebra.adjoin F {s}) z).coeff i
   have hc : (c : E) ∈ (aeval s : F[X] →ₐ[F] E).range := by
@@ -332,7 +329,7 @@ theorem gam_le (hl : Transcendental F l) (hw : IsogenyEstimate.G.IsPrimeVal (κ 
     a ≤ 2 * (minpoly F⟮l⟯ γ).natDegree := by
   classical
   have hl0 := transc_ne_zero hl
-  haveI := pid_adjoin (F := F) l
+  have := pid_adjoin (F := F) l
   set μ := minpoly F⟮l⟯ γ
   have hγint : IsIntegral F⟮l⟯ γ := hint.tower_top
   have hc0 : μ.coeff 0 ≠ 0 := minpoly.coeff_zero_ne_zero hγint hγ0

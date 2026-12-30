@@ -1,7 +1,5 @@
-import Mathlib
 import AbelianVarieties.IsogenyEstimate.Elimination.CountInteger
 import AbelianVarieties.IsogenyEstimate.Elimination.RelationFromCount
-import AbelianVarieties.IsogenyEstimate.Elimination.RelationAtGenericPoint
 import AbelianVarieties.IsogenyEstimate.Elimination.VanishAtGeneric
 import AbelianVarieties.IsogenyEstimate.Elimination.Derivations
 import AbelianVarieties.IsogenyEstimate.AuxiliaryPolynomial.RelationBound

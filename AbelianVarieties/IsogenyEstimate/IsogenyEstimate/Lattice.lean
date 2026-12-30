@@ -1,5 +1,3 @@
-import Mathlib
-import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.Defs
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.AuxiliaryFunction.Main
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.ZeroEstimate.Main
 

@@ -1,4 +1,3 @@
-import Mathlib
 import AbelianVarieties.IsogenyEstimate.Elimination.Statements
 import AbelianVarieties.IsogenyEstimate.GeneralLemmas.PolynomialNorms
 
@@ -43,7 +42,7 @@ theorem expo_support_subset_sVars (z N : ℕ) (α : Fin z → Fin (N + 1)) :
   rw [Finsupp.mem_support_iff, boxExponentMonomial_apply] at hi
   simp only [sVars, Finset.mem_filter, Finset.mem_univ, true_and]
   by_contra h
-  exact hi (dif_neg h)
+  exact hi (dite_eq_right h)
 
 theorem mvNorm_pow_bound {σ : Type} (f : MvPolynomial σ ℤ) (β n : ℕ) (hf : mvNorm f ≤ 2 ^ β) :
     mvNorm (f ^ n) ≤ 2 ^ (β * n) :=
@@ -142,7 +141,7 @@ theorem E5a_of_E4b (h4 : E4b) : E5a := by
     (fun j => Polynomial.C (m j)) I Ψ
     (fun j hj => by rw [Polynomial.coeff_C_zero]; exact (htri j hj).1)
     (fun j _ i hi => by
-      rw [Polynomial.coeff_C, if_neg (by omega)]; simp)
+      rw [Polynomial.coeff_C, ite_eq_right (by omega)]; simp)
     hdeg hnorm hRel
     (by rw [hcard]; exact count_lt z δ γ _ hz hP)
   have hNu : Fintype.card I + 10 * 1 * (11 * (k * γ) + 0 * 1 + 1) ^ 10 ≤ NuRel z δ γ := by
@@ -168,7 +167,7 @@ theorem E5a_of_E4b (h4 : E4b) : E5a := by
     rw [Finset.sum_eq_single α]
     · simp
     · intro α' _ hne
-      rw [if_neg]
+      rw [ite_eq_right]
       exact fun h => hne (boxExponentMonomial_injective z (k * γ) hz h)
     · simp
   refine ⟨b, ?_, ?_, ?_⟩
@@ -196,7 +195,7 @@ theorem E5a_of_E4b (h4 : E4b) : E5a := by
       · have hex := not_exists.mp hex
         have : (b i).coeff mon = 0 := by
           simp only [b, coeff_sum, coeff_monomial]
-          exact Finset.sum_eq_zero fun α _ => if_neg (hex α)
+          exact Finset.sum_eq_zero fun α _ => ite_eq_right (hex α)
         rw [this, abs_zero]; exact Nat.cast_nonneg _
   · refine ⟨fun j => (A j).coeff 0, fun j => ?_, ?_⟩
     · show ((A j).coeff 0).totalDegree ≤ _

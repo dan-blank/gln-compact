@@ -1,5 +1,3 @@
-import Mathlib
-import AbelianVarieties.IsogenyEstimate.Elimination.Statements
 import AbelianVarieties.IsogenyEstimate.GeneralLemmas.PolynomialNorms
 import AbelianVarieties.IsogenyEstimate.Elimination.RamificationBound
 
@@ -45,7 +43,7 @@ theorem aeval_toKap (z : ℕ) (η : Fin 10 → Kf) (w : Fin 10) (hw : w.val + 1 
     unfold toKap
     by_cases hiw : i = w
     · subst hiw; simp
-    · rw [if_neg hiw, dif_pos (by
+    · rw [ite_eq_right hiw, dite_eq_left (by
         have : i.val ≠ w.val := fun h => hiw (Fin.ext h)
         omega)]
       simp
@@ -146,12 +144,12 @@ theorem E5b_of_E5a (h5 : E5a) : E5b := by
   let x := aeval η v
   let c : ℕ → Kf := fun n => aeval η (bN n)
   refine ⟨fun i => bN (i.val + Nat.find hex), ?_, ?_, ?_⟩
-  · simp only [bN, Fin.val_zero, zero_add, dif_pos hyp421]
+  · simp only [bN, Fin.val_zero, zero_add, dite_eq_left hyp421]
     exact hbi0
   · intro i
     by_cases h : i.val + Nat.find hex < kRel δ + 1
-    · simp only [bN, dif_pos h]; exact hb _
-    · simp only [bN, dif_neg h]
+    · simp only [bN, dite_eq_left h]; exact hb _
+    · simp only [bN, dite_eq_right h]
       refine ⟨by simp, by simp, fun mon => by simp⟩
   · have hS : ∑ n ∈ Finset.range (kRel δ + 1), c n * x ^ n = 0 := by
       have h1 := congrArg (aeval η) hrel
@@ -163,16 +161,16 @@ theorem E5b_of_E5a (h5 : E5a) : E5b := by
       rw [hR] at h1
       rw [← h1, ← Fin.sum_univ_eq_sum_range (fun n => c n * x ^ n)]
       refine Finset.sum_congr rfl fun i _ => ?_
-      simp only [c, bN, x, dif_pos i.2, Fin.eta]
+      simp only [c, bN, x, dite_eq_left i.2, Fin.eta]
     have hlow' : ∑ n ∈ Finset.range (Nat.find hex), c n * x ^ n = 0 :=
       Finset.sum_eq_zero fun n hn => by
         have hn' := Finset.mem_range.mp hn
-        simp only [c, bN, dif_pos (show n < kRel δ + 1 by omega), hlow n (by omega) hn', map_zero,
+        simp only [c, bN, dite_eq_left (show n < kRel δ + 1 by omega), hlow n (by omega) hn', map_zero,
           zero_mul]
     have hhigh : ∑ n ∈ Finset.range (Nat.find hex),
         c (kRel δ + 1 + n) * x ^ (kRel δ + 1 + n) = 0 :=
       Finset.sum_eq_zero fun n _ => by
-        simp only [c, bN, dif_neg (show ¬ (kRel δ + 1 + n < kRel δ + 1) by omega), map_zero,
+        simp only [c, bN, dite_eq_right (show ¬ (kRel δ + 1 + n < kRel δ + 1) by omega), map_zero,
           zero_mul]
     have s1 := Finset.sum_range_add (fun n => c n * x ^ n) (Nat.find hex) (kRel δ + 1)
     have s2 := Finset.sum_range_add (fun n => c n * x ^ n) (kRel δ + 1) (Nat.find hex)

@@ -1,4 +1,3 @@
-import Mathlib
 import AbelianVarieties.IsogenyEstimate.AuxiliaryPolynomial.Count
 import AbelianVarieties.IsogenyEstimate.AuxiliaryPolynomial.Cubic
 import AbelianVarieties.IsogenyEstimate.Elimination.RelationAtGenericPoint

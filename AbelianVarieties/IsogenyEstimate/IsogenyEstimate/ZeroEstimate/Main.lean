@@ -1,8 +1,5 @@
-import Mathlib
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.ZeroEstimate.Assembly
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.ZeroEstimate.MinimalPrimeChain
-import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.ZeroEstimate.Curves
-import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.ZeroEstimate.FlowsAlongLines
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.ZeroEstimate.Weight
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.ZeroEstimate.Restriction
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.ZeroEstimate.Part01
@@ -10,7 +7,6 @@ import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.ZeroEstimate.DerivationI
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.ZeroEstimate.MaximalIdeal
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.ZeroEstimate.Count
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.ZeroEstimate.Conclusion
-import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.Uniformisation.WeierstrassParametrisation
 
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3

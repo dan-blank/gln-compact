@@ -1,4 +1,3 @@
-import Mathlib
 import AbelianVarieties.IsogenyEstimate.LegendreCurve.TorsionIntegrality
 import AbelianVarieties.IsogenyEstimate.Lifting.TorsionLiftingOfIntegrality
 

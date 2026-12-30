@@ -1,4 +1,3 @@
-import Mathlib
 import AbelianVarieties.IsogenyEstimate.Assembly.Statements
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3
@@ -123,12 +122,12 @@ theorem conj_pt (fr : Frame W) (σ : Kb ≃ₐ[K] Kb) (he : ∀ i, σ (fr.e i) =
       · have hN' : (Leg fr.lam).toAffine.Nonsingular (fr.X (σ x)) (fr.Y (σ x) (σ y)) := by
           rw [← X_conj fr σ he, ← Y_conj_pos fr σ he hs]
           exact (legendre_nonsingular_map_iff σ (fix_lam fr σ he) _ _).2 hN
-        rw [dif_pos hN, dif_pos hN']
+        rw [dite_eq_left hN, dite_eq_left hN']
         simp [conj, X_conj fr σ he, Y_conj_pos fr σ he hs]
       · have hN' : ¬ (Leg fr.lam).toAffine.Nonsingular (fr.X (σ x)) (fr.Y (σ x) (σ y)) := by
           rw [← X_conj fr σ he, ← Y_conj_pos fr σ he hs, legendre_nonsingular_map_iff σ (fix_lam fr σ he)]
           exact hN
-        rw [dif_neg hN, dif_neg hN']
+        rw [dite_eq_right hN, dite_eq_right hN']
         rfl
     · right
       simp only [Frame.pt]
@@ -137,14 +136,14 @@ theorem conj_pt (fr : Frame W) (σ : Kb ≃ₐ[K] Kb) (he : ∀ i, σ (fr.e i) =
           have := (legendre_nonsingular_map_iff σ (fix_lam fr σ he) _ _).2 hN
           rw [X_conj fr σ he, Y_conj_neg fr σ he hs] at this
           exact (legendre_nonsingular_neg_iff _ _ _).1 this
-        rw [dif_pos hN, dif_pos hN', Point.neg_some]
+        rw [dite_eq_left hN, dite_eq_left hN', Point.neg_some]
         simp [conj, X_conj fr σ he, Y_conj_neg fr σ he hs, negY, Leg]
       · have hN' : ¬ (Leg fr.lam).toAffine.Nonsingular (fr.X (σ x)) (fr.Y (σ x) (σ y)) := by
           intro h2
           apply hN
           rw [← legendre_nonsingular_map_iff σ (fix_lam fr σ he), X_conj fr σ he, Y_conj_neg fr σ he hs]
           exact (legendre_nonsingular_neg_iff _ _ _).2 h2
-        rw [dif_neg hN, dif_neg hN']
+        rw [dite_eq_right hN, dite_eq_right hN']
         rfl
 
 section Main
