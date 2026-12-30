@@ -1,6 +1,5 @@
 import GaussianModel.Foundations.Limit.TiltedDegreeBounds
 import GaussianModel.Foundations.Sites.Independence
-import GaussianModel.Foundations.Classes.Metric
 
 namespace GaussianFoundations.Limit
 open Filter Topology Lin.Sub

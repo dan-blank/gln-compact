@@ -1,5 +1,4 @@
 import GaussianModel.MaassForms.AdicConstants.Defs
-import GaussianModel.Foundations.Galois.Field
 
 noncomputable section
 namespace Maass.Matrices

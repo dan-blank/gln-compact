@@ -1,6 +1,5 @@
 import GaussianModel.Foundations.Galois.NormalBasis.TameElements
 import GaussianModel.Foundations.Galois.LinearAlgebra
-import GaussianModel.Foundations.Sites.Words
 
 noncomputable section
 namespace GaussianFoundations.Galois

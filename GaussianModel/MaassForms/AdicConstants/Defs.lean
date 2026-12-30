@@ -1,7 +1,6 @@
 import GaussianModel.MaassForms.AdicConstants.Scale
 import GaussianModel.MaassForms.RichFields.CompleteLattice
 import GaussianModel.Foundations.Classes.Main
-import GaussianModel.Foundations.Sites.Main
 
 noncomputable section
 namespace Maass

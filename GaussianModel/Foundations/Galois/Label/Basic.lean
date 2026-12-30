@@ -1,5 +1,4 @@
 import GaussianModel.Foundations.Galois.Label.Defs
-import GaussianModel.Foundations.Sites.Independence
 
 noncomputable section
 namespace GaussianFoundations.Galois

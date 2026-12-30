@@ -2,7 +2,6 @@ import GaussianModel.Foundations.Integers.Covers
 import GaussianModel.Foundations.Integers.Codes
 import GaussianModel.Foundations.Integers.ThetaCode
 import GaussianModel.Foundations.Integers.CoverAsCurve
-import GaussianModel.Foundations.Galois.Quotient
 import GaussianModel.Foundations.Galois.Conjugate
 
 noncomputable section

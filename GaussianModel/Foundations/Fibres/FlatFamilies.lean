@@ -1,5 +1,4 @@
 import GaussianModel.Foundations.Sites.Independence
-import GaussianModel.Foundations.Classes.Metric
 
 noncomputable section
 namespace GaussianFoundations.Fibres

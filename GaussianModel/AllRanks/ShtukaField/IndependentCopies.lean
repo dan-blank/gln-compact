@@ -1,6 +1,5 @@
 import GaussianModel.MaassForms.RichFields.SubspaceComparison
 import GaussianModel.Foundations.Classes.LinearRelations
-import GaussianModel.Foundations.Classes.Metric
 
 noncomputable section
 namespace Grand

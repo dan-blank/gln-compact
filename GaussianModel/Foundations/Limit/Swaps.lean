@@ -1,4 +1,3 @@
-import GaussianModel.Foundations.Defs.FactorExchange
 import GaussianModel.Foundations.Limit.StrictConstants
 
 noncomputable section

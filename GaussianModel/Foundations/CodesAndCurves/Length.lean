@@ -1,4 +1,3 @@
-import GaussianModel.Foundations.Sheaves.Reduction.Length
 import GaussianModel.Foundations.Sheaves.Reduction.Main
 import GaussianModel.Foundations.Sheaves.Main
 

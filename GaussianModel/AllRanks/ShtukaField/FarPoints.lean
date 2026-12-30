@@ -1,7 +1,6 @@
 import GaussianModel.AllRanks.ShtukaField.LatticeLinearDirections
 import GaussianModel.AllRanks.ShtukaField.Formula
 import GaussianModel.AllRanks.AmbientModel.MonomialModel
-import GaussianModel.Foundations.Statement.Codes
 
 noncomputable section
 namespace Grand

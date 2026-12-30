@@ -1,5 +1,4 @@
 import GaussianModel.Foundations.Theta.Defs
-import GaussianModel.Foundations.Ideles.UniformDistributionOfSites
 
 noncomputable section
 namespace GaussianFoundations.Theta

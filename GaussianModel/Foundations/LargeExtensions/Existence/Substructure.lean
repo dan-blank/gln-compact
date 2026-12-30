@@ -1,6 +1,4 @@
 import GaussianModel.Foundations.LargeExtensions.Chains
-import GaussianModel.Foundations.Ultralimits.SiteAction
-import GaussianModel.Foundations.Limit.Swaps
 
 noncomputable section
 namespace GaussianFoundations.Large

@@ -1,4 +1,3 @@
-import GaussianModel.Foundations.Classes.DirectSums
 import GaussianModel.Foundations.Classes.Metric
 
 noncomputable section

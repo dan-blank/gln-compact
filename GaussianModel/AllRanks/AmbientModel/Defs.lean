@@ -1,13 +1,7 @@
 import GaussianModel.RankTwo.Planes.Matrices.Frame
 import GaussianModel.MaassForms.HardSubspace.Separating
 import GaussianModel.MaassForms.RichFields.AmbientField
-import GaussianModel.Foundations.Statement.Codes
-import GaussianModel.Foundations.LargeExtensions.TransferFromExtension
-import GaussianModel.Foundations.Motives.Readings.Defs
 import GaussianModel.Foundations.Motives.Reductions.Main
-import GaussianModel.Foundations.Sheaves.Main
-import GaussianModel.Foundations.Places.Main
-import GaussianModel.Foundations.Sheaves.Reduction.Main
 
 noncomputable section
 namespace Grand

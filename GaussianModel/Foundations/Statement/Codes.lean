@@ -1,7 +1,6 @@
 import GaussianModel.Foundations.Defs.Code
 import GaussianModel.Foundations.Places.Values
 import GaussianModel.Foundations.Galois.Defs
-import GaussianModel.Foundations.Slopes.Height
 
 noncomputable section
 namespace GaussianFoundations.Integers

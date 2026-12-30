@@ -1,7 +1,6 @@
 import GaussianModel.Foundations.Sheaves.Slopes.Bundles
 import GaussianModel.Foundations.Sheaves.MonoidAction
 import GaussianModel.Foundations.Slopes.TensorSlopes02
-import GaussianModel.Foundations.Classes.DirectSums
 
 noncomputable section
 namespace GaussianFoundations.Sheaf

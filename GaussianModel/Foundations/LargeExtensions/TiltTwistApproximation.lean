@@ -1,5 +1,4 @@
 import GaussianModel.Foundations.CurveSquare.Smoothing.SupermodularMaxima
-import GaussianModel.Foundations.Slopes.Degree
 import GaussianModel.Foundations.Defs.Code
 import GaussianModel.Foundations.CodesAndCurves.Length
 

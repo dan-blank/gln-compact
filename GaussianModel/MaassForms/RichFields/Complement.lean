@@ -1,5 +1,4 @@
 import GaussianModel.MaassForms.RichFields.RichSubfields
-import GaussianModel.Foundations.Galois.GeneralPosition.Main
 
 namespace Maass
 open Filter Topology

@@ -1,7 +1,5 @@
 import GaussianModel.Foundations.LargeExtensions.Chains
-import GaussianModel.Foundations.Classes.Metric
 import GaussianModel.Foundations.LargeExtensions.Existence.ExistentiallyClosed
-import GaussianModel.Foundations.Slopes.Degree
 
 noncomputable section
 namespace GaussianFoundations.Large

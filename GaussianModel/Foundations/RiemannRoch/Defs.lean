@@ -1,7 +1,5 @@
 import GaussianModel.Foundations.Classes.GeneratedClasses
 import GaussianModel.Foundations.Sites.PermutationStableClasses
-import GaussianModel.Foundations.Slopes.SubquotientSlopes
-import GaussianModel.Foundations.Sheaves.Supports
 import GaussianModel.Foundations.Sheaves.Slopes.Defs
 
 noncomputable section

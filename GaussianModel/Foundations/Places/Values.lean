@@ -1,5 +1,4 @@
 import GaussianModel.Foundations.Places.Basic
-import GaussianModel.Foundations.Sheaves.Reduction.Length
 import GaussianModel.Foundations.Sheaves.Reduction.TorsionSheaves
 
 noncomputable section

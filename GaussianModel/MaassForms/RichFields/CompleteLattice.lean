@@ -1,5 +1,4 @@
 import GaussianModel.Foundations.Flag.CompleteLattice
-import GaussianModel.Foundations.Classes.PartialEmbeddings
 import GaussianModel.MaassForms.RichFields.Basic
 
 noncomputable section

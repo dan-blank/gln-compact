@@ -1,5 +1,4 @@
 import GaussianModel.Foundations.Places.Values
-import GaussianModel.Foundations.Places.Length
 
 noncomputable section
 namespace GaussianFoundations.Graphs

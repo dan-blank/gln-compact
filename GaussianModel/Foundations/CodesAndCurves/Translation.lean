@@ -1,6 +1,5 @@
 import GaussianModel.Foundations.CodesAndCurves.CellsAndCentres
 import GaussianModel.Foundations.CodesAndCurves.PrimeEquidistribution
-import GaussianModel.Foundations.Classes.Metric
 
 noncomputable section
 namespace GaussianFoundations

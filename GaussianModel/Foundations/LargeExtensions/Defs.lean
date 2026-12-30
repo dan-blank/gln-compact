@@ -1,6 +1,4 @@
 import GaussianModel.Foundations.Limit.Defs
-import GaussianModel.Foundations.Defs.FactorExchange
-import GaussianModel.Foundations.Slopes.Height
 import GaussianModel.Foundations.Classes.PartialEmbeddings
 
 noncomputable section

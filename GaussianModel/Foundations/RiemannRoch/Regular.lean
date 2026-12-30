@@ -1,6 +1,4 @@
 import GaussianModel.Foundations.RiemannRoch.Defs
-import GaussianModel.Foundations.Classes.Metric
-import GaussianModel.Foundations.Sheaves.MonoidAction
 
 noncomputable section
 namespace GaussianFoundations

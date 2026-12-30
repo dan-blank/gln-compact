@@ -1,6 +1,5 @@
 import GaussianModel.Foundations.Motives.Reductions.Stalks.LaxMaps
 import GaussianModel.Foundations.Motives.Reductions.Defs
-import GaussianModel.Foundations.Ultralimits.Quotient
 
 noncomputable section
 namespace GaussianFoundations.Motives.Local.Build

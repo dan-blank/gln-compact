@@ -1,6 +1,5 @@
 import GaussianModel.Foundations.Galois.Roots.AbsorbingFactor
 import GaussianModel.Foundations.Ultralimits.SubquotientRank
-import GaussianModel.Foundations.Sites.Independence
 
 noncomputable section
 namespace GaussianFoundations.Galois
