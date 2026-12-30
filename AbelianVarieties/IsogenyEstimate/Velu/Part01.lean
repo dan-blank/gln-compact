@@ -331,7 +331,7 @@ end Val
 
 section Est
 
-variable {Om : Type} [Field Om] [CharZero Om] [DecidableEq Om] {L : Type} [Field L] [Algebra Om L]
+variable {Om : Type} [Field Om] {L : Type} [Field L] [Algebra Om L]
   {Γ : Type} [LinearOrderedCommGroupWithZero Γ] (w : Valuation L Γ)
 
 local notation "am" => algebraMap Om L

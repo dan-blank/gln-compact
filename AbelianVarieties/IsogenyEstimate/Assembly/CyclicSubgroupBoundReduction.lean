@@ -12,7 +12,7 @@ open IsogenyEstimate IsogenyEstimate.F Polynomial WeierstrassCurve.Affine
 
 section Frames
 
-variable {K : Type} [Field K] [CharZero K] {W : WeierstrassCurve K}
+variable {K : Type} [Field K] {W : WeierstrassCurve K}
 
 theorem e10 (fr : Frame W) : fr.e 1 - fr.e 0 ≠ 0 :=
   sub_ne_zero.2 (fun h => by have := fr.inj h; simp at this)
@@ -63,7 +63,7 @@ theorem vieta (fr : Frame W) :
   rw [v2, v4] at r0
   linear_combination r0
 
-theorem j_eq [W.IsElliptic] (fr : Frame W) :
+theorem j_eq [CharZero K] [W.IsElliptic] (fr : Frame W) :
     (algebraMap K (AlgebraicClosure K)) W.j = 256 * (fr.lam ^ 2 - fr.lam + 1) ^ 3 / (fr.lam ^ 2 * (fr.lam - 1) ^ 2) := by
   obtain ⟨v2, v4, v6⟩ := vieta fr
   have h10 : fr.e 1 - fr.e 0 ≠ 0 := sub_ne_zero.2 (fun h => by have := fr.inj h; simp at this)
@@ -100,7 +100,7 @@ theorem j_eq [W.IsElliptic] (fr : Frame W) :
 end Frames
 
 theorem f3_real (a D k M ν l2 l6 R r0 ρ h : ℝ) (ha : 0 ≤ a) (hD : 1 ≤ D) (haD : a * D ^ 4 ≤ k / 1024)
-    (hk : 1024 ≤ k) (hM : 1 ≤ M) (hν : 0 ≤ ν) (hkν : k * ν ≤ 1) (hl2 : 0 ≤ l2) (hl26 : l2 ≤ l6)
+    (hk : 1024 ≤ k) (hM : 1 ≤ M) (hkν : k * ν ≤ 1) (hl2 : 0 ≤ l2) (hl26 : l2 ≤ l6)
     (hl6 : 1 ≤ l6) (hh : 0 ≤ h) (hR : 0 ≤ R) (hr0 : r0 ≤ D * R)
     (hF1 : R ≤ l2 + 24 * ν * (2 * (h + 1) + 20 * l2))
     (hF2 : ρ ≤ D * (2 * M + l6 + D * R + D ^ 3 * ((10 * (h + 1) + 50 * l6) / k + M)))
@@ -300,7 +300,7 @@ theorem frameHeightBoundAssembly_holds : FrameHeightBoundAssembly := by
     have hr0' : radAbc (RatAdjoinSimple fr.lamInTwoTorsionField) l0 ≤ (d' : ℝ) * radAbc (TwoTorsionField W) fr.lamInTwoTorsionField := by nlinarith
     have key := LogarithmicBoundAssembly.f3_real (A * (n0 : ℝ) ^ B) d' k (Core.PowerBoundConstant k) ((N : ℝ) ^ (-(1 / 6 : ℝ)))
       (Real.log (2 * N)) (Real.log (6 * N)) (radAbc (TwoTorsionField W) fr.lamInTwoTorsionField) (radAbc (RatAdjoinSimple fr.lamInTwoTorsionField) l0)
-      (logRootDiscriminant (RatAdjoinSimple fr.lamInTwoTorsionField)) (hgt fr.lam) (by positivity) (by linarith) haD hk' hM (by positivity) hkν hl2 hl26
+      (logRootDiscriminant (RatAdjoinSimple fr.lamInTwoTorsionField)) (hgt fr.lam) (by positivity) (by linarith) haD hk' hM hkν hl2 hl26
       hl6 hh hR hr0' hF1' h hUl
     have : 0 ≤ hgt fr.lam + 1 := by linarith
     linarith

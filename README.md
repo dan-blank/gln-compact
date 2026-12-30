@@ -14,13 +14,13 @@ The changes in this repo are produced using static analysis and LLMs.
 
 ## Progress
 
-So far 52,595 code lines fewer $`\color{green}{\text{(−0.3\%)}}`$ than in the original, and 4,499 theorems fewer $`\color{green}{\text{(−0.4\%)}}`$. Worked on: 5 of 15 folders.
+So far 52,597 code lines fewer $`\color{green}{\text{(−0.3\%)}}`$ than in the original, and 4,499 theorems fewer $`\color{green}{\text{(−0.4\%)}}`$. Worked on: 5 of 15 folders.
 
 | Folder | Code lines<br>before | <br>now (%) | Theorems<br>before | <br>now (%) |
 |:--|--:|--:|--:|--:|
-| **All** | 16,369,609 | 16,317,014 $`\color{green}{\text{(−0.3\%)}}`$ | 1,199,619 | 1,195,120 $`\color{green}{\text{(−0.4\%)}}`$ |
-| [AbelianVarieties](https://github.com/dan-blank/gln-compact/tree/main/AbelianVarieties) | 355,115 | 354,702 $`\color{green}{\text{(−0.1\%)}}`$ | 25,262 | same |
-| &nbsp;&nbsp;└&nbsp;[IsogenyEstimate](https://github.com/dan-blank/gln-compact/tree/main/AbelianVarieties/IsogenyEstimate)&nbsp;✓ | 43,350 | 42,937 $`\color{green}{\text{(−1.0\%)}}`$ | 2,469 | same |
+| **All** | 16,369,609 | 16,317,012 $`\color{green}{\text{(−0.3\%)}}`$ | 1,199,619 | 1,195,120 $`\color{green}{\text{(−0.4\%)}}`$ |
+| [AbelianVarieties](https://github.com/dan-blank/gln-compact/tree/main/AbelianVarieties) | 355,115 | 354,700 $`\color{green}{\text{(−0.1\%)}}`$ | 25,262 | same |
+| &nbsp;&nbsp;└&nbsp;[IsogenyEstimate](https://github.com/dan-blank/gln-compact/tree/main/AbelianVarieties/IsogenyEstimate)&nbsp;✓ | 43,350 | 42,935 $`\color{green}{\text{(−1.0\%)}}`$ | 2,469 | same |
 | &nbsp;&nbsp;└&nbsp;the&nbsp;rest | 311,765 | same | 22,793 | same |
 | [AlgebraicGeometry](https://github.com/dan-blank/gln-compact/tree/main/AlgebraicGeometry) | 880,912 | 828,694 $`\color{green}{\text{(−5.9\%)}}`$ | 49,292 | 44,793 $`\color{green}{\text{(−9.1\%)}}`$ |
 | &nbsp;&nbsp;└&nbsp;[CurvesAndAbelianSchemes](https://github.com/dan-blank/gln-compact/tree/main/AlgebraicGeometry/CurvesAndAbelianSchemes)&nbsp;✓ | 736,644 | 684,426 $`\color{green}{\text{(−7.1\%)}}`$ | 41,493 | 36,994 $`\color{green}{\text{(−10.8\%)}}`$ |
@@ -67,6 +67,7 @@ Steps: clear fixes (deprecated names, unused `simp` arguments, tactics without e
 | Date | Step | Code lines | Theorems |
 |:--|:--|:--|:--|
 | 2026-12-30 | clear fixes, 865 edits | 43,350 → 42,937 $`\color{green}{\text{(−1.0\%)}}`$ | 2,469 |
+| 2026-12-30 | assume: AbelianVarieties/IsogenyEstimate, 41 assumptions | 42,937 → 42,935 $`\color{green}{\text{(−0.005\%)}}`$ | 2,469 |
 
 **[AlgebraicGeometry/CurvesAndAbelianSchemes](https://github.com/dan-blank/gln-compact/commits/main/AlgebraicGeometry/CurvesAndAbelianSchemes)**
 

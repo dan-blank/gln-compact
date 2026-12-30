@@ -95,7 +95,7 @@ theorem ev_lam {F : Type} [Field F] (ξ x : Fin 10 → F) (lam : Fin 10 → IntP
 theorem t_xOf {F : Type} [Field F] (y q : Fin 5 → F) : aeval (xOf y q) tPoly = q 0 - y 0 := by
   simp only [tPoly, qVar, yVar, map_sub, aeval_X, xOf, Fin.append_left, Fin.append_right]
 
-theorem tAt_eq {Kf : Type} [Field Kf] [CharZero Kf] (lam : Fin 10 → IntPolynomialTenVariables) (η : Fin 10 → Kf) :
+theorem tAt_eq {Kf : Type} [Field Kf] (lam : Fin 10 → IntPolynomialTenVariables) (η : Fin 10 → Kf) :
     tAt lam η = aeval η (bind₁ lam tPoly) := by
   simp [tAt, genericQ, yAt, tPoly, qVar, yVar]
 

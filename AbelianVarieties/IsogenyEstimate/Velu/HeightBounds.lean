@@ -14,7 +14,7 @@ noncomputable section
 
 section Basic
 
-variable {F : Type} [Field F] [CharZero F] [DecidableEq F]
+variable {F : Type} [Field F] [DecidableEq F]
 
 lemma eval_legendreCubic_factored (l x : F) : (f l).eval x = x * (x - 1) * (x - l) := by
   simp [f]
@@ -37,7 +37,7 @@ lemma cstar_finite (l : F) (C : AddSubgroup (Leg l).toAffine.Point) [Finite C] :
 lemma ord_pos (l : F) (C : AddSubgroup (Leg l).toAffine.Point) [Finite C] : 0 < ord l C :=
   Nat.card_pos
 
-lemma nsmul_ord (l : F) (C : AddSubgroup (Leg l).toAffine.Point) [Finite C]
+lemma nsmul_ord (l : F) (C : AddSubgroup (Leg l).toAffine.Point)
     {T : (Leg l).toAffine.Point} (hT : T ∈ C) : ord l C • T = 0 := by
   have h := congrArg Subtype.val (card_nsmul_eq_zero' (G := C) (x := ⟨T, hT⟩))
   rw [AddSubgroup.coe_nsmul, AddSubgroup.coe_zero] at h
@@ -264,7 +264,7 @@ end FinLocal
 
 section InfLocal
 
-variable {F : Type} [Field F] [CharZero F] [DecidableEq F]
+variable {F : Type} [Field F]
 
 lemma abv_ofNat (w : AbsoluteValue F ℝ) (hnat : ∀ k : ℕ, w (k : F) = k) (k : ℕ) [k.AtLeastTwo]
     (a : F) : w ((OfNat.ofNat k : F) * a) = (OfNat.ofNat k : ℝ) * w a := by
@@ -275,7 +275,7 @@ lemma abv_sub_le' (w : AbsoluteValue F ℝ) (a b : F) : w (a - b) ≤ w a + w b 
   rw [sub_eq_add_neg]
   exact (w.add_le _ _).trans_eq (by rw [AbsoluteValue.map_neg])
 
-lemma inf_local (w : AbsoluteValue F ℝ) (hnat : ∀ k : ℕ, w (k : F) = k) (l : F)
+lemma inf_local [CharZero F] [DecidableEq F] (w : AbsoluteValue F ℝ) (hnat : ∀ k : ℕ, w (k : F) = k) (l : F)
     (C : AddSubgroup (Leg l).toAffine.Point) [Finite C] (X : ℝ) (hX : 1 ≤ X) (hl : w l ≤ X)
     (hx : ∀ T ∈ Cstar l C, w (xc T) ≤ X) (hn0 : (ord l C : F) ≠ 0) :
     w (P l C) ≤ 3 * X ∧ w (Q l C) ≤ 15 * X ^ 2 ∧ w (R l C) ≤ 110 * X ^ 3 := by
@@ -411,7 +411,7 @@ lemma log_bound2 (n : ℕ) (hn : 0 < n) (K : ℝ) (hK : 0 < K) (hKb : K ≤ 2 ^ 
   rw [mul_pow]
   exact mul_le_mul hKb (pow_le_pow_right₀ hn1 he) (by positivity) (by positivity)
 
-variable {F : Type} [Field F] [NumberField F] [DecidableEq F]
+variable {F : Type} [Field F] [NumberField F]
 
 lemma fin_hint (v : FinitePlace F) (k : ℕ) : v (k : F) ≤ 1 := by
   simpa using IsogenyEstimate.G.PolynomialHeightBounds.fin_int_le v (k : ℤ)
@@ -587,7 +587,7 @@ def LegendreSubgroupStatement : Prop :=
 
 section VeluSecondHeight
 
-variable {F : Type} [Field F] [NumberField F] [DecidableEq F]
+variable {F : Type} [Field F] [DecidableEq F]
 
 lemma e0_add_self (l : F) (hl : l ≠ 0) : e0 l hl + e0 l hl = 0 := by
   unfold e0

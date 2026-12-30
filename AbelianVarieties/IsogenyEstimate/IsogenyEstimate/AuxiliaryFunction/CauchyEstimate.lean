@@ -166,7 +166,7 @@ theorem T_le_exp {L : ℝ} (hL : 46000 ≤ L) : 2 * 10 ^ 5 * L ^ 28 ≤ Real.exp
     _ ≤ Real.exp (30 * L / 40) := by exact_mod_cast h30
     _ ≤ Real.exp L := Real.exp_le_exp.2 (by linarith)
 
-theorem K_bound {L N : ℝ} (hL : 46000 ≤ L) (hN : N ≤ Real.exp (L / 26000)) (_hN0 : 0 ≤ N) :
+theorem K_bound {L N : ℝ} (hL : 46000 ≤ L) (hN : N ≤ Real.exp (L / 26000)) :
     4 * L * (2 * N * L * (1 + 2 * 10 ^ 5 * L ^ 28 + L) * Real.exp (L / 100)) ≤ Real.exp L := by
   have h32 := pow_le_exp (x := L) (by linarith) 32
   have hL1 : 1 ≤ L := by linarith
@@ -322,7 +322,7 @@ theorem cauchy_estimate_of_lattice_bounds (h2e : A2e) (h2f : A2f) (h2g : A2g) (h
   rw [← hE] at he1 he2
   obtain ⟨Kb, hKb⟩ : ∃ Kb : ℝ, Kb = 2 * Λ.N * ℓ * (1 + VanishingOrderParameter ℓ + ℓ) * E := ⟨_, rfl⟩
   have hKb4 : 4 * ℓ * Kb ≤ Real.exp ℓ := by
-    rw [hKb, hT, hE]; exact K_bound hℓ hNle (by linarith)
+    rw [hKb, hT, hE]; exact K_bound hℓ hNle
   have hEK : E ≤ Kb := by rw [hKb]; exact le_mul_of_one_le_left hE0.le hB2
   have hrr0 : 0 < rr ℓ := Real.exp_pos _
   have hrr1 : rr ℓ ≤ 1 := Real.exp_le_one_iff.2 (by unfold rho; nlinarith)

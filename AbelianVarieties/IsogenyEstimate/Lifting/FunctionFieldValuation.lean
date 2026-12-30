@@ -11,7 +11,7 @@ noncomputable section
 
 section Val
 
-variable {F E : Type} [Field F] [CharZero F] [Field E] [Algebra F E]
+variable {F E : Type} [Field F] [Field E] [Algebra F E]
 
 theorem transc_ne_zero {l : E} (hl : Transcendental F l) : l ≠ 0 := by
   rintro rfl; exact hl isAlgebraic_zero
@@ -25,7 +25,7 @@ theorem val_coe {w : AddValuation E (WithTop ℤ)} {x : E} (hx : x ≠ 0) : ∃ 
 
 open scoped IntermediateField.algebraAdjoinAdjoin in
 open IsDedekindDomain in
-theorem exists_w {l : E} (hl : Transcendental F l) (hK : FiniteDimensional F⟮l⟯ E) :
+theorem exists_w [CharZero F] {l : E} (hl : Transcendental F l) (hK : FiniteDimensional F⟮l⟯ E) :
     ∃ (w : AddValuation E (WithTop ℤ)) (π : E), IsogenyEstimate.G.IsPrimeVal (κ := F) l w π ∧ 0 < w l := by
   classical
   let A := Algebra.adjoin F {l}
@@ -142,7 +142,7 @@ theorem valuation_parameter_dvd (hw : IsogenyEstimate.G.IsPrimeVal (κ := F) l w
   congr 1
   push_cast; ring
 
-theorem exists_e (hw : IsogenyEstimate.G.IsPrimeVal (κ := F) l w π0) {wl : ℕ}
+theorem exists_e {wl : ℕ}
     (hwl : w l = ((wl : ℤ) : WithTop ℤ)) (hwl0 : 0 < wl) (K0 : IntermediateField F⟮l⟯ E) :
     ∃ e : ℕ, 0 < e ∧ (∀ x ∈ K0, x ≠ 0 → ∃ k : ℤ, w x = (((e : ℤ) * k : ℤ) : WithTop ℤ)) ∧
       ∃ π ∈ K0, π ≠ 0 ∧ w π = ((e : ℤ) : WithTop ℤ) := by
@@ -190,7 +190,7 @@ theorem valuation_parameter_le (hw : IsogenyEstimate.G.IsPrimeVal (κ := F) l w 
     (hwl : w l = ((wl : ℤ) : WithTop ℤ)) (hwl0 : 0 < wl) (K0 : IntermediateField F⟮l⟯ E)
     [FiniteDimensional F⟮l⟯ K0] (e : ℕ) (he0 : 0 < e)
     (hval : ∀ x ∈ K0, x ≠ 0 → ∃ k : ℤ, w x = (((e : ℤ) * k : ℤ) : WithTop ℤ))
-    (π : E) (hπK : π ∈ K0) (hπ0 : π ≠ 0) (hπ : w π = ((e : ℤ) : WithTop ℤ)) :
+    (π : E) (hπK : π ∈ K0) (hπ : w π = ((e : ℤ) : WithTop ℤ)) :
     wl ≤ e * Module.finrank F⟮l⟯ K0 := by
   classical
   have hlK : l ∈ K0 := by

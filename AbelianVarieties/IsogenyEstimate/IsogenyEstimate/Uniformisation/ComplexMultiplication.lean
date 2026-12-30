@@ -441,7 +441,7 @@ end RatK2
 
 section FrameCM
 
-variable {K : Type} [Field K] [NumberField K] (W : WeierstrassCurve K) [W.IsElliptic]
+variable {K : Type} [Field K] (W : WeierstrassCurve K)
 
 theorem frame_of_isLeg (l : AlgebraicClosure K)
     (Cv : WeierstrassCurve.VariableChange (AlgebraicClosure K))
@@ -508,7 +508,7 @@ theorem frame_of_isLeg (l : AlgebraicClosure K)
   field_simp
   ring
 
-theorem hasComplexMultiplication_of_frame (fr : F.Frame W)
+theorem hasComplexMultiplication_of_frame [NumberField K] [W.IsElliptic] (fr : F.Frame W)
     (ψ : (Leg fr.lam).toAffine.Point →+ (Leg fr.lam).toAffine.Point)
     (hn : ∀ n : ℤ, ∃ P, ψ P ≠ n • P) (a b : (AlgebraicClosure K)[X]) (hb0 : b ≠ 0)
     (hx : ∀ (x y : AlgebraicClosure K) (h : (Leg fr.lam).toAffine.Nonsingular x y), b.eval x ≠ 0 →

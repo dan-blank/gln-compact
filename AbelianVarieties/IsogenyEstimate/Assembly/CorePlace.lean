@@ -21,7 +21,7 @@ theorem finitePlaceAbs_int_eq_one {F : Type} [Field F] [NumberField F] (w : Heig
   exact ((hA5 p hp hpw).2 m).mp ((hA4 m).2.mpr hlt)
 
 theorem prime_mem_down {E F : Type} [Field E] [Field F] [NumberField E] [NumberField F] (φ : E →+* F)
-    (w : HeightOneSpectrum (𝓞 F)) (w0 : HeightOneSpectrum (𝓞 E)) (c : ℕ) (_hc : 0 < c)
+    (w : HeightOneSpectrum (𝓞 F)) (w0 : HeightOneSpectrum (𝓞 E)) (c : ℕ)
     (hwc : ∀ x : E, Core.finitePlaceAbs w (φ x) = Core.finitePlaceAbs w0 x ^ c) (p : ℕ) (hpw : (p : 𝓞 F) ∈ w.asIdeal) :
     (p : 𝓞 E) ∈ w0.asIdeal := by
   obtain ⟨_, _, _, hA4, _, _⟩ := IsogenyEstimate.G.finitePlaceAbsFacts_holds F w
@@ -115,7 +115,7 @@ theorem place_package (hPD : G.PlaceDown)
   have hT0 : ∀ k ≤ Mk, Core.Taylor w0 (fun i => EmbeddingCompositum₃.left ι τ (y0 i)) (fun i => EmbeddingCompositum₃.right ι τ (y0 i)) k :=
     fun k hk => IsogenyEstimate.G.TaylorDown_holds (EmbeddingCompositum₃ ι τ) L (algebraMap (EmbeddingCompositum₃ ι τ) L) w w0 c hc hwc _ _ k
       (by rw [hyF, hqF]; exact hTay k hk)
-  have hmem := prime_mem_down (algebraMap (EmbeddingCompositum₃ ι τ) L) w w0 c hc hwc p hpw
+  have hmem := prime_mem_down (algebraMap (EmbeddingCompositum₃ ι τ) L) w w0 c hwc p hpw
   refine ⟨w0, hmem, ?_, hT0⟩
   set t := EmbeddingCompositum₃.right ι τ (y0 0) - EmbeddingCompositum₃.left ι τ (y0 0) with ht
   have hlt : Core.finitePlaceAbs w0 t < 1 := (hT0 0 (Nat.zero_le _)).2.2.1

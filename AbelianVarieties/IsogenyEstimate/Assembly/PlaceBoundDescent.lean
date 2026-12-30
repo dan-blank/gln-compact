@@ -268,12 +268,12 @@ open IsogenyEstimate IsogenyEstimate.F NumberField IsDedekindDomain Polynomial W
 
 noncomputable section
 
-theorem fr_lam_ne_zero {K : Type} [Field K] [CharZero K] {W : WeierstrassCurve K} (fr : Frame W) :
+theorem fr_lam_ne_zero {K : Type} [Field K] {W : WeierstrassCurve K} (fr : Frame W) :
     fr.lam ≠ 0 := by
   have h20 : fr.e 2 - fr.e 0 ≠ 0 := sub_ne_zero.2 (fun h => by have := fr.inj h; simp at this)
   exact div_ne_zero h20 (frame_e_one_sub_e_zero_ne_zero_of_charZero fr)
 
-theorem fr_lam_ne_one {K : Type} [Field K] [CharZero K] {W : WeierstrassCurve K} (fr : Frame W) :
+theorem fr_lam_ne_one {K : Type} [Field K] {W : WeierstrassCurve K} (fr : Frame W) :
     fr.lam ≠ 1 := by
   intro h
   have h1 := frame_e_one_sub_e_zero_ne_zero_of_charZero fr

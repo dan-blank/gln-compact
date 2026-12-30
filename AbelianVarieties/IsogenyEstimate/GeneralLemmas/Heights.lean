@@ -61,7 +61,7 @@ lemma le_sup_some {F : Type} [Field F] {ι : Type} [Fintype ι] (f : F → ℝ) 
     f (x i) ≤ ⨆ o, f (projectivePointOfAffine x o) :=
   Finite.le_ciSup_of_le (some i) (le_of_eq rfl)
 
-lemma sup_le_of {F : Type} [Field F] {ι : Type} [Fintype ι] (f : F → ℝ) (hf : f 1 = 1)
+lemma sup_le_of {F : Type} [Field F] {ι : Type} (f : F → ℝ) (hf : f 1 = 1)
     (x : ι → F) (B : ℝ) (hB : 1 ≤ B) (h : ∀ i, f (x i) ≤ B) : ⨆ o, f (projectivePointOfAffine x o) ≤ B := by
   refine ciSup_le ?_
   intro o

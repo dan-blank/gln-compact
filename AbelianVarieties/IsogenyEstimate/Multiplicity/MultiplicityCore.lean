@@ -429,7 +429,7 @@ theorem cong_P {y q : Fin 5 → K} (hy : ∀ i, HasValueAtLeast nu 0 (y i)) (hq 
     (hrq : 2 * q 0 * (q 0 - 1) * q 1 = 1) (μ : ℕ) (hμ : 1 ≤ μ)
     (hg : ∀ i ∈ ({2, 3, 4} : Finset (Fin 5)),
       HasValueAtLeast nu (μ + 1) (ev y (q 0 - y 0) μ (ExpDerivationSeries (X i)) - q i))
-    (d : Derivation ℚ K K) (e : ℤ) (he : 0 ≤ e)
+    (d : Derivation ℚ K K) (e : ℤ)
     (hd : ∀ (k : ℤ) (f : K), HasValueAtLeast nu k f → HasValueAtLeast nu (k - e) (d f))
     (n : Fin 3 → K) (hn : IsDerivationDefectVector d y n) (m k : Fin 3) :
     HasValueAtLeast nu (μ - e) (d (TruncatedSeriesMatrix y (q 0 - y 0) μ m k) -
@@ -579,7 +579,7 @@ include hQ in
 theorem nabla_step_valuation_bound {kap : Type} [Field kap] [Algebra kap K] (dd : Derivation kap K K)
     {y q : Fin 5 → K} (hry : 2 * y 0 * (y 0 - 1) * y 1 = 1) (hrq : 2 * q 0 * (q 0 - 1) * q 1 = 1)
     (hy1 : HasValueAtLeast nu 0 (y 1)) (hq1 : HasValueAtLeast nu 0 (q 1)) (hy0 : HasValueAtLeast nu 0 (y 0)) (hq0 : HasValueAtLeast nu 0 (q 0))
-    (P : Matrix (Fin 3) (Fin 3) K) (hP0 : ∀ i j, HasValueAtLeast nu 0 (P i j)) (e A Kk μ' : ℤ) (he : 0 ≤ e)
+    (P : Matrix (Fin 3) (Fin 3) K) (e A Kk μ' : ℤ) (he : 0 ≤ e)
     (hd : ∀ (k : ℤ) (f : K), HasValueAtLeast nu k f → HasValueAtLeast nu (k - e) (dd f))
     (hP : ∀ m k, HasValueAtLeast nu μ' (dd (P m k) - (dd (q 0) • (BracketMatrixAtPoint (q 0) * P) - dd (y 0) • (P * BracketMatrixAtPoint (y 0))) m k))
     (m m' : Fin 3 → K) (hm : ∀ i, HasValueAtLeast nu (-A) (m i)) (hmm : ∀ i, HasValueAtLeast nu Kk (m' i - (P.mulVec m) i))
@@ -692,15 +692,15 @@ theorem multiplicity_core_final_step {kap : Type} [Field kap] [Algebra kap K] (d
   have hP : ∀ m k, HasValueAtLeast nu ((μ : ℤ) - e)
       (dd (P m k) - (dd (q 0) • (BracketMatrixAtPoint (q 0) * P) - dd (y 0) • (P * BracketMatrixAtPoint (y 0))) m k) := by
     intro m k
-    have := cong_P nu hQ hy hq ht hry hrq μ (by omega) hg dl e (by omega) hdlb nl hnl m k
+    have := cong_P nu hQ hy hq ht hry hrq μ (by omega) hg dl e hdlb nl hnl m k
     rw [hdl] at this; exact this
   have hddb : ∀ (k : ℤ) (f : K), HasValueAtLeast nu k f → HasValueAtLeast nu (k - e) (dd f) := by rw [← hdl]; exact hdlb
   have hy1 := hy 1; have hq1 := hq 1; have hy0 := hy 0; have hq0 := hq 0
-  obtain ⟨c1, b1⟩ := nabla_step_valuation_bound nu hQ dd hry hrq hy1 hq1 hy0 hq0 P hP0 e N _ _ (by omega) hddb hP n n'
+  obtain ⟨c1, b1⟩ := nabla_step_valuation_bound nu hQ dd hry hrq hy1 hq1 hy0 hq0 P e N _ _ (by omega) hddb hP n n'
     hnb hK0 (by omega)
-  obtain ⟨c2, b2⟩ := nabla_step_valuation_bound nu hQ dd hry hrq hy1 hq1 hy0 hq0 P hP0 e (N + e) _ _ (by omega) hddb hP
+  obtain ⟨c2, b2⟩ := nabla_step_valuation_bound nu hQ dd hry hrq hy1 hq1 hy0 hq0 P e (N + e) _ _ (by omega) hddb hP
     _ _ b1 c1 (by omega)
-  obtain ⟨c3, b3⟩ := nabla_step_valuation_bound nu hQ dd hry hrq hy1 hq1 hy0 hq0 P hP0 e (N + e + e) _ _ (by omega)
+  obtain ⟨c3, b3⟩ := nabla_step_valuation_bound nu hQ dd hry hrq hy1 hq1 hy0 hq0 P e (N + e + e) _ _ (by omega)
     hddb hP _ _ b2 c2 (by omega)
   set Nm := nablaWronskian dd (y 0) n
   set Nm' := nablaWronskian dd (q 0) n'

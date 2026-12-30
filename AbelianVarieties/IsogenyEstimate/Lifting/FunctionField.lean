@@ -155,7 +155,7 @@ theorem desc_core {Ω : Type} [Field Ω] [CharZero Ω] [DecidableEq Ω] {l1 l2 :
   subst hC
   exact ⟨rfl, by rw [sub_cyclic_eq T2 C01 C02 h01 h02 hc]⟩
 
-variable {F E : Type} [Field F] [CharZero F] [Field E] [CharZero E] [DecidableEq E] [Algebra F E]
+variable {F E : Type} [Field F] [CharZero F] [Field E] [DecidableEq E] [Algebra F E]
 
 theorem two_e0 {l : E} (hl0 : l ≠ 0) : 2 • e0 l hl0 = 0 := by
   have hneg : -e0 l hl0 = e0 l hl0 := by
@@ -167,7 +167,7 @@ theorem two_e0 {l : E} (hl0 : l ≠ 0) : 2 • e0 l hl0 = 0 := by
   exact neg_add_cancel _
 
 open scoped IntermediateField.algebraAdjoinAdjoin in
-theorem L3_abs {l : E} (hl : Transcendental F l) (T : (Leg l).toAffine.Point) (N M : ℕ)
+theorem L3_abs [CharZero E] {l : E} (hl : Transcendental F l) (T : (Leg l).toAffine.Point) (N M : ℕ)
     (hN : addOrderOf T = N) (hN0 : 0 < N) (hT0 : T ≠ 0)
     (hgen : IntermediateField.adjoin F {l, xc T, IsogenyEstimate.V.yc T} = ⊤)
     (hG : ∀ i ∈ ({2, 3, 4} : Finset (Fin 5)), ∃ G : MvPolynomial (Fin 2) ℚ, G ≠ 0 ∧
@@ -232,7 +232,7 @@ theorem L3_abs {l : E} (hl : Transcendental F l) (T : (Leg l).toAffine.Point) (N
   set wl := z.toNat
   have hwl : w l = ((wl : ℤ) : WithTop ℤ) := by rw [hz, Int.toNat_of_nonneg hz0.le]
   have hwl0 : 0 < wl := by omega
-  obtain ⟨e, he0, hval, π, hπK, hπ0, hπ⟩ := exists_e hw hwl hwl0 Fz
+  obtain ⟨e, he0, hval, π, hπK, hπ0, hπ⟩ := exists_e hwl hwl0 Fz
   have hdesc : ∀ C0 : AddSubgroup (Leg l).toAffine.Point, C0 ≤ C →
       ∀ i, (KernelXPolynomial l C).coeff i ∈ Fz ∧ (KernelXPolynomial l C0).coeff i ∈ Fz := by
     intro C0 hC0 i
@@ -368,7 +368,7 @@ theorem L3_abs {l : E} (hl : Transcendental F l) (T : (Leg l).toAffine.Point) (N
   have hmin : (minpoly F⟮l⟯ γ).natDegree ≤ Module.finrank F⟮l⟯ Fz := by
     have := minpoly.natDegree_le (A := F⟮l⟯) (B := Fz) ⟨γ, hγK⟩
     rwa [IntermediateField.minpoly_eq] at this
-  have hwle := valuation_parameter_le hw hwl hwl0 Fz e he0 hval π hπK hπ0 hπ
+  have hwle := valuation_parameter_le hw hwl hwl0 Fz e he0 hval π hπK hπ
   set δ := Module.finrank F⟮l⟯ Fz
   have hα' : ord l C0 ≤ 2 * δ := hα.trans (by omega)
   have h1 : N * e ≤ 16 * δ ^ 3 * e := by

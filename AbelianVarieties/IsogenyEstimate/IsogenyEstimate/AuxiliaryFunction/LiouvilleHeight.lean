@@ -78,7 +78,7 @@ lemma logHeight_nonneg_of_numberField {K1 : Type} [Field K1] [NumberField K1] (x
   linarith
 
 lemma numbers (L d h lN lL T : ℝ) (hd1 : 1 ≤ d) (hdh : 1000 * d * h ≤ L) (hh : 26 ≤ h)
-    (hlN : 26 * lN ≤ h) (_hlN0 : 0 ≤ lN) (hlL : lL ≤ L) (hlL0 : 0 ≤ lL) (hT : 0 < T)
+    (hlN : 26 * lN ≤ h) (hlL : lL ≤ L) (hlL0 : 0 ≤ lL) (hT : 0 < T)
     (hL : 46000 ≤ L) :
     3 * T * (d * h) + d * (T * lN + 119 * T * lL) < L ^ 2 * T / 4 := by
   have hd0 : 0 < d := by linarith
@@ -223,7 +223,7 @@ theorem liouville_vanishing_of_lattice_bound (h2g : A2g) : DerivativeVanishingBy
     exact_mod_cast this
   have hT0 : (0 : ℝ) < VanishingOrderParameter ℓ := by exact_mod_cast hT1
   have key := numbers (ℓ : ℝ) d (h0 l1 Λ.N) (Real.log Λ.N) (Real.log ℓ) (VanishingOrderParameter ℓ) hd1 H.hd
-    (by linarith) (by linarith) hlN0 hlL hlL0 hT0 (by exact_mod_cast H.h46)
+    (by linarith) (by linarith) hlL hlL0 hT0 (by exact_mod_cast H.h46)
   have c1 : (G.totalDegree : ℝ) * Height.logHeight (hvec l1 r) ≤ 3 * VanishingOrderParameter ℓ * (d * h0 l1 Λ.N) :=
     mul_le_mul hdegR hhv hhv0 (by positivity)
   have c2 : d * Real.log (mvNorm G) ≤ d * (VanishingOrderParameter ℓ * Real.log Λ.N + 119 * VanishingOrderParameter ℓ * Real.log ℓ) :=

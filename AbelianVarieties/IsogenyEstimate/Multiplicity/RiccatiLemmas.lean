@@ -99,7 +99,7 @@ theorem derivation_eval_chain_rule (dd : Derivation kap K K) (l r : K) (G : (kap
 def Lop (G : (kap[X])[X]) : (kap[X])[X] :=
   C (2 * X * (X - 1)) * CoefficientwiseDerivative G - (C (X ^ 2 - X) + X ^ 2) * derivative G
 
-theorem ev_Lop [CharZero kap] (dd : Derivation kap K K) (l r : K) (hdl : dd l ≠ 0)
+theorem ev_Lop (dd : Derivation kap K K) (l r : K) (hdl : dd l ≠ 0)
     (hric : 2 * l * (l - 1) * dd r + dd l * (l ^ 2 - l + r ^ 2) = 0) (G : (kap[X])[X])
     (hG : ev l r G = 0) : ev l r (Lop G) = 0 := by
   have hE := derivation_eval_chain_rule dd l r G

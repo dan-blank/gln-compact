@@ -12,7 +12,7 @@ open NumberField IsDedekindDomain Polynomial WeierstrassCurve.Affine
 
 noncomputable section
 
-theorem one6_vel_eq_oneVelu {Om : Type} [Field Om] [CharZero Om] [DecidableEq Om] (l : Om)
+theorem one6_vel_eq_oneVelu {Om : Type} [Field Om] [DecidableEq Om] (l : Om)
     (C : AddSubgroup (Leg l).toAffine.Point) : G.projectiveSixVector (vel l C) = V.oneVelu l C := by
   funext i
   fin_cases i <;> rfl

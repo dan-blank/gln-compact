@@ -58,7 +58,7 @@ section Vel
 
 variable {L : Type} [Field L] {O : ValuationSubring L} {x1 y1 : L} {hx : x1 ∈ O} {hy : y1 ∈ O}
 
-theorem map_veluLift {E : Type} [Field E] [CharZero E] [DecidableEq E]
+theorem map_veluLift {E : Type} [Field E] [DecidableEq E]
     (α : AA O x1 y1 hx hy →+* E) (N : ℕ) (hN1 : 0 < N)
     (hu2 : IsUnit (2 : AA O x1 y1 hx hy)) (hu3 : IsUnit (3 : AA O x1 y1 hx hy))
     (huN : IsUnit (N : AA O x1 y1 hx hy))

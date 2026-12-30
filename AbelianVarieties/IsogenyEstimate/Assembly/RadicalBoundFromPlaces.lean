@@ -220,10 +220,10 @@ section Frames
 
 variable {K : Type} [Field K] {W : WeierstrassCurve K}
 
-theorem frame_e_one_sub_e_zero_ne_zero_of_charZero [CharZero K] (fr : Frame W) : fr.e 1 - fr.e 0 ≠ 0 :=
+theorem frame_e_one_sub_e_zero_ne_zero_of_charZero (fr : Frame W) : fr.e 1 - fr.e 0 ≠ 0 :=
   sub_ne_zero.2 (fun h => by have := fr.inj h; simp at this)
 
-theorem lam_swapZeroOneFrame [CharZero K] (fr : Frame W) : fr.swapZeroOneFrame.lam = 1 - fr.lam := by
+theorem lam_swapZeroOneFrame (fr : Frame W) : fr.swapZeroOneFrame.lam = 1 - fr.lam := by
   have h1 := frame_e_one_sub_e_zero_ne_zero_of_charZero fr
   have h1' : fr.e 0 - fr.e 1 ≠ 0 := fun h => h1 (by linear_combination -h)
   have he : fr.swapZeroOneFrame.e = ![fr.e 1, fr.e 0, fr.e 2] := by
@@ -235,7 +235,7 @@ theorem lam_swapZeroOneFrame [CharZero K] (fr : Frame W) : fr.swapZeroOneFrame.l
   field_simp
   ring
 
-theorem lam_swapOneTwoFrame [CharZero K] (fr : Frame W) : fr.swapOneTwoFrame.lam = fr.lam⁻¹ := by
+theorem lam_swapOneTwoFrame (fr : Frame W) : fr.swapOneTwoFrame.lam = fr.lam⁻¹ := by
   have he : fr.swapOneTwoFrame.e = ![fr.e 0, fr.e 2, fr.e 1] := by
     funext i
     fin_cases i <;> simp [Frame.swapOneTwoFrame, Frame.reorder, Equiv.swap_apply_def]

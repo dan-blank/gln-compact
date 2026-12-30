@@ -21,7 +21,7 @@ def Pack {E L : Type} [Field E] [NumberField E] [Field L] [NumberField L] (ι τ
     Real.log p ≤ Real.log (Core.finitePlaceAbs w0 (EmbeddingCompositum₃.right ι τ (y0 0) - EmbeddingCompositum₃.left ι τ (y0 0)))⁻¹ ∧
     ∀ k ≤ Mk, Core.Taylor w0 (fun i => EmbeddingCompositum₃.left ι τ (y0 i)) (fun i => EmbeddingCompositum₃.right ι τ (y0 i)) k
 
-theorem velu_mem_subfield {Om : Type} [Field Om] [CharZero Om] [DecidableEq Om] (S : Subfield Om) (l : Om)
+theorem velu_mem_subfield {Om : Type} [Field Om] [DecidableEq Om] (S : Subfield Om) (l : Om)
     (C : AddSubgroup (Leg l).toAffine.Point) (hl : l ∈ S) (hsx : sx l C ∈ S) (ht1 : t1 l C ∈ S)
     (ht2 : t2 l C ∈ S) (i : Fin 5) : vel l C i ∈ S := by
   have hn : ∀ n : ℕ, (n : Om) ∈ S := fun n => natCast_mem S n
@@ -180,7 +180,7 @@ theorem F2core_of (hCore : Core.Core) (hL3 : IsogenyEstimate.L.L3) (hPD : G.Plac
       ⟨v, hpv, hbad⟩ | ⟨s, hs, w, hpw, hcong, hin⟩
     · exfalso
       obtain ⟨w0, c, hc, hwc⟩ := hPD (TwoTorsionField W) (FrameNormalClosure fr T) ι v
-      have hmem := prime_mem_down ι v w0 c hc hwc p hpv
+      have hmem := prime_mem_down ι v w0 c hwc p hpv
       obtain ⟨hu1, hu2⟩ := hunit w0 hmem
       obtain ⟨hA1, -⟩ := IsogenyEstimate.G.finitePlaceAbsFacts_holds (TwoTorsionField W) w0
       have e1 : Core.finitePlaceAbs v (ι fr.lamInTwoTorsionField) = 1 := by rw [hwc, (hA1 _).mpr hu1, one_pow]

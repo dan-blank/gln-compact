@@ -202,13 +202,13 @@ noncomputable section
 
 section VeluTranslatesFirst
 
-variable {Om : Type} [Field Om] [DecidableEq Om]
+variable {Om : Type} [Field Om]
 
-theorem cstar_finite (l : Om) (C : AddSubgroup (Leg l).toAffine.Point) [Finite C] :
+theorem cstar_finite [DecidableEq Om] (l : Om) (C : AddSubgroup (Leg l).toAffine.Point) [Finite C] :
     (Cstar l C).Finite :=
   (Set.toFinite (C : Set (Leg l).toAffine.Point)).sdiff
 
-theorem ord_eq (l : Om) (C : AddSubgroup (Leg l).toAffine.Point) [Finite C] :
+theorem ord_eq [DecidableEq Om] (l : Om) (C : AddSubgroup (Leg l).toAffine.Point) [Finite C] :
     ord l C = (cstar_finite l C).toFinset.card + 1 := by
   unfold ord
   rw [← Set.ncard_eq_toFinset_card _ (cstar_finite l C),
@@ -478,9 +478,8 @@ theorem finsum_C_translate {M : Type*} [AddCommMonoid M] (l : Om)
     exact ⟨-U + T, C.add_mem (C.neg_mem hU) hT, by simp⟩
   · intro T _; rfl
 
-variable [CharZero Om] {L : Type} [Field L] [Algebra Om L] [DecidableEq L]
+variable {L : Type} [Field L] [Algebra Om L]
 
-omit [DecidableEq L] in
 theorem two_ne_L (Om : Type) [Field Om] [CharZero Om] [Algebra Om L] : (2 : L) ≠ 0 := by
   rw [← map_ofNat (algebraMap Om L) 2]
   exact (_root_.map_ne_zero _).mpr two_ne_zero
@@ -498,7 +497,7 @@ theorem repAt_veluX (l : Om) (C : AddSubgroup (Leg l).toAffine.Point) [Finite C]
   rw [finsum_mem_eq_finite_toFinset_sum _ (cstar_finite l C)]
   exact (repAt_X _ a).add (RepAt.sum _ _ _ _ fun T hT => repAt_term _ a _ _ _ (h T hT))
 
-theorem setting (l : Om) (C : AddSubgroup (Leg l).toAffine.Point) [Finite C]
+theorem setting [DecidableEq L] (l : Om) (C : AddSubgroup (Leg l).toAffine.Point) [Finite C]
     (S : ((Leg l).toAffine⁄L).Point) (hSC : ∀ T ∈ C, S ≠ bc l L T) :
     S ≠ 0 ∧ ∀ T ∈ (cstar_finite l C).toFinset,
       xc S - algebraMap Om L (xc T) ≠ 0 ∧
@@ -575,7 +574,7 @@ open Polynomial WeierstrassCurve.Affine
 
 noncomputable section
 
-variable {Om : Type} [Field Om] [CharZero Om] [DecidableEq Om] {L : Type} [Field L] [Algebra Om L]
+variable {Om : Type} [Field Om] [DecidableEq Om] {L : Type} [Field L] [Algebra Om L]
   [DecidableEq L]
 
 theorem notin_translate (l : Om) (C : AddSubgroup (Leg l).toAffine.Point)
@@ -585,7 +584,7 @@ theorem notin_translate (l : Om) (C : AddSubgroup (Leg l).toAffine.Point)
   apply hSC (T - U) (C.sub_mem hT hU)
   rw [map_sub, ← h, add_sub_cancel_right]
 
-theorem X_at_eq (l : Om) (h0 : l ≠ 0) (h1 : l ≠ 1)
+theorem X_at_eq [CharZero Om] (l : Om) (h0 : l ≠ 0) (h1 : l ≠ 1)
     (C : AddSubgroup (Leg l).toAffine.Point) [Finite C]
     (S : ((Leg l).toAffine⁄L).Point) (hSC : ∀ T ∈ C, S ≠ bc l L T) :
     RatFunc.eval (algebraMap Om L) (xc S) (VeluX₂ l C) =

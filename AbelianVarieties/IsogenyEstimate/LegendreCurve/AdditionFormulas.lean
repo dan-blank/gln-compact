@@ -10,7 +10,7 @@ open Polynomial WeierstrassCurve.Affine
 
 noncomputable section
 
-variable {Om : Type} [Field Om] [DecidableEq Om]
+variable {Om : Type} [Field Om]
 
 theorem eqn (l : Om) {x y : Om} (h : (Leg l).toAffine.Nonsingular x y) :
     y ^ 2 = x ^ 3 + a2 l * x ^ 2 + l * x := by
@@ -31,7 +31,7 @@ theorem xc_neg_legendre (l : Om) (T : (Leg l).toAffine.Point) : xc (-T) = xc T :
 
 theorem xc_zero_legendre (l : Om) : xc (0 : (Leg l).toAffine.Point) = 0 := rfl
 
-theorem pair (l xS yS xT yT : Om) (hS : (Leg l).toAffine.Nonsingular xS yS)
+theorem pair [DecidableEq Om] (l xS yS xT yT : Om) (hS : (Leg l).toAffine.Nonsingular xS yS)
     (hT : (Leg l).toAffine.Nonsingular xT yT) (hx : xS ≠ xT) :
     xc (Point.some xS yS hS + Point.some xT yT hT) * (xS - xT) ^ 2 =
       (yS - yT) ^ 2 - (a2 l + xS + xT) * (xS - xT) ^ 2 := by

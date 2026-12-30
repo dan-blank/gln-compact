@@ -7,8 +7,7 @@ namespace IsogenyEstimate.G.EtaleDerivationAndModularRelation
 
 open KaehlerDifferential
 
-theorem deriv_eq_of_unramified (R A B : Type) [CommRing R] [CommRing A] [CommRing B]
-    [Algebra R A] [Algebra R B] [Algebra A B] [IsScalarTower R A B]
+theorem deriv_eq_of_unramified (R A B : Type) [CommRing R] [CommRing A] [CommRing B] [Algebra R B] [Algebra A B]
     [Algebra.FormallyUnramified A B] (D₁ D₂ : Derivation R B B)
     (h : ∀ a : A, D₁ (algebraMap A B a) = D₂ (algebraMap A B a)) : D₁ = D₂ := by
   let E : Derivation A B B :=

@@ -8,7 +8,7 @@ namespace IsogenyEstimate.E.CurveCountAndShearLemmas
 
 open MvPolynomial
 
-theorem exists_ext_hom {R S M : Type*} [CommRing R] [CommRing S] [IsDomain S] [Algebra R S]
+theorem exists_ext_hom {R S M : Type*} [CommRing R] [CommRing S] [Algebra R S]
     [Algebra.IsIntegral R S] [Field M] [IsAlgClosed M]
     (hinj : Function.Injective (algebraMap R S)) (φ : R →+* M) :
     ∃ ev : S →+* M, ∀ r, ev (algebraMap R S r) = φ r := by

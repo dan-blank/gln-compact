@@ -38,7 +38,7 @@ theorem card_fiber {K L : Type*} [Field K] [NumberField K] [Field L] [NumberFiel
     rfl
 
 theorem inf_part {K L : Type*} [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
-    {ι : Type*} [Fintype ι] (x : ι → K) :
+    {ι : Type*} (x : ι → K) :
     ∏ w : InfinitePlace L, (⨆ i, w (algebraMap K L (x i))) ^ w.mult =
       (∏ v : InfinitePlace K, (⨆ i, v (x i)) ^ v.mult) ^ Module.finrank K L := by
   classical

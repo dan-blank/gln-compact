@@ -321,7 +321,7 @@ theorem lambdaYExponent_inj {z' kk : ℕ} (hz : z' ≤ 9) (ι ι' : Fin 2 ⊕ Fi
     simp only [auxVariableExponent_apply_emb] at this
     exact Fin.ext this
 
-theorem ineq_count (z' δ P : ℕ) (hz : z' ≤ 9) (hδ : 1 ≤ δ) (hP : P ≤ δ ^ 10) :
+theorem ineq_count (z' δ P : ℕ) (hz : z' ≤ 9) (hP : P ≤ δ ^ 10) :
     1 * P * ((z' + 2) * kRel δ + 0 * 1 + 1) ^ (z' + 1) < (kRel δ + 1) ^ (2 + z') := by
   set kk := kRel δ with hkk
   have hk : kk = 11 ^ 10 * δ ^ 10 := by rw [hkk]; unfold kRel rho; rfl
@@ -392,7 +392,7 @@ theorem rel_abs (hE4 : E4a) (z' δ : ℕ) (hz : z' ≤ 9) (_hδ : 1024 ≤ δ)
       simp only [Rel, Polynomial.coeff_C, ite_eq_right (show i' ≠ 0 by omega), totalDegree_zero]
       exact Nat.zero_le _)
     hΨdeg
-    (by rw [hcard]; exact ineq_count z' δ _ hz (by omega) hP)
+    (by rw [hcard]; exact ineq_count z' δ _ hz hP)
   have hA0 := hA 0 Nat.one_pos
   simp only [Polynomial.coeff_sub, Polynomial.coeff_C_zero, Polynomial.finsetSum_coeff, Rel,
     Polynomial.coeff_mul_C, sub_eq_zero] at hA0
