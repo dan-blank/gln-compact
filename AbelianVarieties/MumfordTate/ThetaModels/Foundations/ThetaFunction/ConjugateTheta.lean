@@ -398,29 +398,6 @@ theorem exists_section_conjugate_theta (h : IsPeriodMatrix Ω) (σ : RingAut ℂ
       rw [e, e, v1, v1,
         (u2 _ (nsmul_mem_realLattice_iff.2 ha)).2 _ (nsmul_mem_realLattice_iff.2 hb)]⟩⟩
 
-theorem isAlgebraicTheta_of_continuous_law {c E θ} {Φ : AbsGalois M →* AddMonoid.End
-    (RatVector (Fin g) ⧸ integralLattice (Fin g))} (h : IsComplexModel e Ω c E θ)
-    (hc : c ≠ 0) (k : HasContinuousLaw E θ Φ)
-    (u : ∃ m, ∀ g : AbsGalois M, IsInertiaAbove m g.1 → ∀ (j : ℕ) y, 2 ^ j • y = 0 → Φ g y = y) :
-    IsAlgebraicTheta E θ Φ := by
-  refine ⟨fun r hr => IsThetaValues.of_map e.injective (RingHom.id _) hc (by
-    simpa only [h.ex, ← h.th] using riemann_relations_theta h.sg (r := r) (by
-      omega)), k.law, k.cont, u,
-    fun e' => ?_⟩
-  have : Countable AlgNumbers := Cardinal.mk_le_aleph0_iff.1 (by
-    have : Algebra.IsAlgebraic ℚ AlgNumbers := AlgebraicClosure.isAlgebraic ℚ
-    exact (Algebra.IsAlgebraic.cardinalMk_le_max ℚ AlgNumbers).trans (by simp))
-  obtain ⟨σ, hσ⟩ := exists_ringEquiv_complex_comp_eq e e'
-  obtain ⟨Ω', F, s, ⟨f1, f2⟩, f3⟩ := exists_section_conjugate_theta h.sg σ
-  refine ⟨Ω', (σ c)⁻¹ • F, s, ⟨f1.smul _, fun b hb => (f2 b hb).imp fun ε q =>
-    ⟨q.1, funext fun a => by
-    have := congrFun q.2 a
-    simp only [levelTranslate, Pi.smul_apply, smul_eq_mul] at this ⊢
-    linear_combination (σ c)⁻¹ * this⟩⟩, fun N hN => (f3 N hN).imp fun U q => ⟨q.1, fun a ha =>
-      ⟨?_, fun b hb => by rw [← hσ, h.ex, (q.2 a ha).2 b hb]⟩⟩⟩
-  rw [Pi.smul_apply, ← (q.2 a ha).1, h.th, map_mul, hσ, smul_eq_mul,
-    inv_mul_cancel_left₀ ((map_ne_zero σ).2 hc)]
-
 end Abc.ThetaFunction.Conjugate
 
 end

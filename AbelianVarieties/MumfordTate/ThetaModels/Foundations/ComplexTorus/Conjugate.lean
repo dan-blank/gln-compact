@@ -298,30 +298,6 @@ theorem exists_rational_restriction_of_maps_realLattice {U : RealVector (Fin g) 
     simp only [map_add, hf])).toRatLinearMap, hf, fun l hl => ratCast_mem_realLattice_iff.1 ?_⟩
   exact (congrArg (· ∈ realLattice g) (hf l)).mpr (h _ (ratCast_mem_realLattice_iff.2 hl))
 
-theorem theta_map_eq_of_congruent_id (h : IsPeriodMatrix Ω) {n : ℕ} (hn : n ≠ 0)
-    {U : RatVector (Fin g) →ₗ[ℚ] RatVector (Fin g)}
-    (hU : ∀ a, (2 * n ^ 2) • a ∈ integralLattice _ → U a - a ∈ integralLattice _)
-      {a : RatVector (Fin g)} (ha : n • a ∈ integralLattice _) :
-    realTheta Ω (toRealVector (U a)) = realTheta Ω (toRealVector a) := by
-  have n0 : ((2 * n : ℕ) : ℚ) ≠ 0 := by positivity
-  obtain ⟨b, rfl⟩ : ∃ b, a = (2 * n) • b := ⟨((2 * n : ℕ) : ℚ)⁻¹ • a, by
-    rw [← Nat.cast_smul_eq_nsmul ℚ, smul_inv_smul₀ n0]⟩
-  have hμ := hU b (by rwa [smul_smul, show n * (2 * n) = 2 * n ^ 2 by ring] at ha)
-  obtain ⟨s, t, e1, e2⟩ := exists_int_symplecticForm_and_dotProduct ha hμ
-  have := (riemann_relations_theta h one_ne_zero).per ((2 * n) • b) _ (nsmul_mem hμ (2 * n))
-  rw [smul_sub, add_sub_cancel, ← smul_sub, ← map_nsmul] at this
-  rw [this]
-  generalize (2 * n) • b = a at e1
-  generalize U b - b = l at e1 e2
-  have : ((2 * n) • l).1 ⬝ᵥ ((2 * n) • l).2 + ratSymplectic a ((2 * n) • l) = 2 *
-    (2 * n ^ 2 * t + s) := by
-    rw [← e1, ← e2]
-    simp only [ratSymplectic, Prod.smul_fst, Prod.smul_snd, smul_dotProduct, dotProduct_smul]
-    simp only [nsmul_eq_mul]
-    push_cast
-    ring
-  rw [this, expPiI_congr (t := 0) (2 * n ^ 2 * t + s) (by push_cast; ring), expPiI_zero, one_mul]
-
 end Abc.ComplexTorus
 
 end

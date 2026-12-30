@@ -7,60 +7,6 @@ import AbelianVarieties.MumfordTate.ThetaModels.Foundations.Galois.ComplexAutomo
 
 section
 
-namespace Abc.Galois
-
-open Matrix
-
-theorem exists_action_on_quotient {A G Γ : Type} [AddCommGroup A] [AddCommGroup G] [Group Γ]
-    {L : AddSubgroup A}
-    (π : A →+ G) (hk : π.ker ≤ L) (α : Γ → G →+ G) (h1 : ∀ y, α 1 y = y)
-    (hm : ∀ g g' y, α (g * g') y = α g (α g' y))
-    (ex : ∀ g a, ∃ a', α g (π a) = π a' ∧ (a ∈ L → a' ∈ L)) :
-    ∃ Φ : Γ →* AddMonoid.End (A ⧸ L), ∀ g (a a' : A), α g (π a) = π a' → Φ g a = a' := by
-  choose r r1 r2 using ex
-  have k : ∀ {a a' : A}, π a = π a' → (a : A ⧸ L) = a' := fun e =>
-    QuotientAddGroup.eq_iff_sub_mem.2 (hk (by rw [AddMonoidHom.mem_ker, map_sub, e, sub_self]))
-  let φ : Γ → AddMonoid.End (A ⧸ L) := fun g => QuotientAddGroup.lift L
-    (AddMonoidHom.mk' (fun a => (r g a : A ⧸ L)) fun a b =>
-      k (by rw [map_add, ← r1, ← r1, ← r1, map_add, map_add]))
-    fun a ha => (QuotientAddGroup.eq_zero_iff _).2 (r2 g a ha)
-  have e : ∀ g (a a' : A), α g (π a) = π a' → φ g a = a' :=
-    fun g a a' h => k ((r1 g a).symm.trans h)
-  refine ⟨⟨⟨φ, AddMonoidHom.ext fun y => ?_⟩, fun g g' => AddMonoidHom.ext fun y => ?_⟩, e⟩ <;>
-    induction y using QuotientAddGroup.induction_on with | H a => ?_
-  · exact e 1 a a (h1 _)
-  · exact (e _ a _ (by rw [hm, r1, r1])).trans (e g _ _ (r1 g _)).symm
-
-end Abc.Galois
-
-namespace Abc.Galois
-
-open Matrix MvPolynomial
-section
-
-theorem exists_dvd_coprime_mul_pow {r : ℕ} (A : ℕ) (hA : A ≠ 0) :
-    ∃ k c, c.Coprime r ∧ A ∣ c * r ^ k := by
-  induction A using Nat.strong_induction_on with
-  | _ A ih =>
-    by_cases h : A.Coprime r
-    · exact ⟨0, A, h, by simp⟩
-    obtain ⟨B, hB⟩ := Nat.gcd_dvd_left A r
-    have B0 : B ≠ 0 := by rintro rfl; exact hA hB
-    have : 1 < A.gcd r := lt_of_le_of_ne (Nat.gcd_pos_of_pos_left _ (Nat.pos_of_ne_zero hA))
-      (Ne.symm h)
-    obtain ⟨k, c, h₁, h₂⟩ := ih B (by nlinarith [Nat.pos_of_ne_zero B0]) B0
-    refine ⟨k + 1, c, h₁, ?_⟩
-    rw [hB, pow_succ, ← mul_assoc, mul_comm (A.gcd r)]
-    exact mul_dvd_mul h₂ (Nat.gcd_dvd_right A r)
-
-end
-
-end Abc.Galois
-
-end
-
-section
-
 section
 open Abc.AbelianVariety
 namespace Abc.Galois
@@ -97,45 +43,11 @@ open NumberField IntermediateField
 section
 variable (k : Type) [Field k] [NumberField k] [Algebra k AlgNumbers]
 
-theorem isGalois_algNumbers_of_numberField : IsGalois k AlgNumbers := by
-  have : Algebra.IsAlgebraic ℚ AlgNumbers := AlgebraicClosure.isAlgebraic ℚ
-  have : IsAlgClosure k AlgNumbers := ⟨inferInstance, Algebra.IsAlgebraic.tower_top (K := ℚ) k⟩
-  exact IsAlgClosure.isGalois k AlgNumbers
-
 instance : SMulCommClass (AlgNumbers ≃ₐ[k] AlgNumbers) (𝓞 k) (𝓞 AlgNumbers) :=
   ⟨fun g a x => RingOfIntegers.ext (by
   rw [Algebra.smul_def, Algebra.smul_def]
   change g (algebraMap k AlgNumbers a * x) = algebraMap k AlgNumbers a * g x
   rw [map_mul, g.commutes])⟩
-
-theorem isInvariant_algIntegers :
-    Algebra.IsInvariant (𝓞 k) (𝓞 AlgNumbers) (AlgNumbers ≃ₐ[k] AlgNumbers) := ⟨fun x hx => by
-  have := isGalois_algNumbers_of_numberField k
-  have h1 : (x : AlgNumbers) ∈ (⊥ : IntermediateField k AlgNumbers) := by
-    rw [← InfiniteGalois.fixedField_fixingSubgroup ⊥, mem_fixedField_iff]
-    exact fun g _ => congrArg Subtype.val (hx g)
-  obtain ⟨q, hq⟩ := mem_bot.1 h1
-  have h2 : IsIntegral ℤ q :=
-    (isIntegral_algHom_iff (algebraMap k AlgNumbers).toIntAlgHom
-      (algebraMap k AlgNumbers).injective).1
-      (hq ▸ x.isIntegral_coe : IsIntegral ℤ (algebraMap k AlgNumbers q))
-  exact ⟨⟨q, h2⟩, RingOfIntegers.ext hq⟩⟩
-
-theorem exists_galois_conj_of_under_eq (P Q : Ideal (𝓞 AlgNumbers)) [P.IsPrime] [Q.IsPrime]
-    (h : P.under (𝓞 k) = Q.under (𝓞 k)) :
-    ∃ g : AlgNumbers ≃ₐ[k] AlgNumbers, ∀ x : 𝓞 AlgNumbers, x ∈ Q ↔ g • x ∈ P := by
-  have := isGalois_algNumbers_of_numberField k
-  have := isInvariant_algIntegers k
-  let _ : TopologicalSpace (𝓞 AlgNumbers) := ⊥
-  have : DiscreteTopology (𝓞 AlgNumbers) := ⟨rfl⟩
-  have : ContinuousSMul (AlgNumbers ≃ₐ[k] AlgNumbers) (𝓞 AlgNumbers) :=
-    continuousSMul_iff_stabilizer_isOpen.2 fun x => by
-    convert stabilizer_isOpen_of_isIntegral (K := k) (x : AlgNumbers) using 2
-    ext g
-    exact RingOfIntegers.ext_iff
-  obtain ⟨g, hg⟩ := Algebra.IsInvariant.exists_smul_of_under_eq_of_profinite
-    (G := AlgNumbers ≃ₐ[k] AlgNumbers) P Q h
-  exact ⟨g⁻¹, fun x => by rw [hg, Ideal.mem_pointwise_smul_iff_inv_smul_mem]⟩
 
 end
 
@@ -214,80 +126,5 @@ theorem exists_open_subset_of_countable_cover {ι : Type} [Countable ι] (S₀ :
 end Abc.Galois
 
 end
-
-namespace Abc.Galois
-
-open Complex ComplexConjugate
-
-variable {κ N : ℕ}
-variable {J : Type} [Fintype J] {d : J → Type} [∀ j, Fintype (d j)] {φ : ∀ j, ℂ → d j → ℂ}
-section
-
-theorem exists_embedding_eq_of_isAlgebraic (ι : AlgNumbers →+* ℂ) {x : ℂ} (h : IsAlgebraic ℚ x) :
-    ∃ y, ι y = x := by
-  obtain ⟨p, p0, hp⟩ := h
-  refine (IsAlgClosed.splits (p.map (algebraMap ℚ AlgNumbers))).mem_range_of_isRoot
-    (Polynomial.map_ne_zero p0) ?_
-  rwa [Polynomial.map_map, Subsingleton.elim (ι.comp _) (algebraMap ℚ ℂ), Polynomial.IsRoot,
-    Polynomial.eval_map_algebraMap]
-
-end
-
-end Abc.Galois
-
-namespace Abc.Galois
-
-open Complex ComplexConjugate
-
-theorem exists_apply_eq_of_isAlgebraic (e : AlgNumbers →+* ℂ) {x : ℂ} (h : IsAlgebraic ℚ x) :
-    ∃ y, e y = x := by
-  let _ : Algebra AlgNumbers ℂ := e.toAlgebra
-  have : IsScalarTower ℚ AlgNumbers ℂ := IsScalarTower.of_algebraMap_eq' (Subsingleton.elim _ _)
-  have h1 : IsIntegral AlgNumbers x := (h.tower_top AlgNumbers).isIntegral
-  exact minpoly.mem_range_of_degree_eq_one AlgNumbers x
-    (IsAlgClosed.degree_eq_one_of_irreducible AlgNumbers (minpoly.irreducible h1))
-
-end Abc.Galois
-
-namespace Abc.Galois
-
-variable {p : ℕ} [Fact p.Prime] {Ω Ω' : Type} [Field Ω] [Field Ω'] {e : AlgNumbers →+* Ω}
-variable [IsAlgClosed Ω]
-
-private theorem exists_ringAut_extending_mvPolynomial [Algebra AlgNumbers Ω] {s : Set Ω}
-    (hs : IsTranscendenceBasis AlgNumbers ((↑) : s → Ω))
-    (τ : MvPolynomial s AlgNumbers ≃+* MvPolynomial s AlgNumbers) : ∃ ψ : RingAut Ω, ∀ q,
-      ψ (MvPolynomial.aeval ((↑) : s → Ω) q) = MvPolynomial.aeval ((↑) : s → Ω) (τ q) := by
-  let := IsAlgClosed.isAlgClosure_of_transcendence_basis _ hs
-  refine ⟨IsAlgClosure.equivOfEquiv Ω Ω (hs.1.aevalEquiv.symm.toRingEquiv.trans
-    (τ.trans hs.1.aevalEquiv.toRingEquiv)), fun q => ?_⟩
-  rw [← hs.1.algebraMap_aevalEquiv, ← hs.1.algebraMap_aevalEquiv,
-    IsAlgClosure.equivOfEquiv_algebraMap]
-  simp
-
-theorem exists_ringAut_extending_algNumbers (e : AlgNumbers →+* Ω) (σ : RingAut AlgNumbers) :
-    ∃ ψ : RingAut Ω, ∀ a, ψ (e a) = e (σ a) := by
-  let := e.toAlgebra
-  obtain ⟨s, hs⟩ := exists_isTranscendenceBasis AlgNumbers Ω
-  obtain ⟨ψ, h⟩ := exists_ringAut_extending_mvPolynomial hs (MvPolynomial.mapEquiv s σ)
-  exact ⟨ψ, fun a => by simpa using! h (MvPolynomial.C a)⟩
-
-end Abc.Galois
-
-namespace Abc.Galois
-
-variable {p : ℕ} [Fact p.Prime]
-
-theorem exists_ringAut_comp_eq_embedding {Ω : Type} [Field Ω] [CharZero Ω]
-    (e e' : AlgNumbers →+* Ω) :
-    ∃ σ : RingAut AlgNumbers, ∀ z, e (σ z) = e' z := by
-  have : IsAlgClosure ℚ AlgNumbers := ⟨inferInstance, AlgebraicClosure.isAlgebraic ℚ⟩
-  have : IsGalois ℚ AlgNumbers := IsAlgClosure.isGalois ℚ AlgNumbers
-  let _ : Algebra AlgNumbers Ω := e.toAlgebra
-  have : IsScalarTower ℚ AlgNumbers Ω := IsScalarTower.of_algebraMap_eq' (Subsingleton.elim _ _)
-  exact ⟨(e'.toRatAlgHom.restrictNormal' AlgNumbers).toRingEquiv,
-    fun z => e'.toRatAlgHom.restrictNormal_commutes AlgNumbers z⟩
-
-end Abc.Galois
 
 end

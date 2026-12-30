@@ -58,19 +58,6 @@ theorem exists_fraction_of_basicOpen (h : Spec (.of S) ⟶ X) (f : S)
       IsLocalization.Away.lift_comp]
   · simpa using congrArg (IsLocalization.Away.lift f hz.isUnit) (hg a)
 
-theorem exists_basicOpen_subset_map_eq_one {μ : S →+* T} (hμ : Function.Surjective μ)
-    {V : Set (PrimeSpectrum S)}
-    (hV : IsOpen V) (h : ∀ q, PrimeSpectrum.comap μ q ∈ V) :
-    ∃ f, μ f = 1 ∧ ∀ q : PrimeSpectrum S, f ∉ q.asIdeal → q ∈ V := by
-  obtain ⟨I, hI⟩ := (PrimeSpectrum.isClosed_iff_zeroLocus_ideal _).1 hV.isClosed_compl
-  have h1 : I.map μ = ⊤ := by
-    by_contra h1
-    obtain ⟨q, h2, h3⟩ := Ideal.exists_le_maximal _ h1
-    exact (hI.ge (Ideal.map_le_iff_le_comap.1 h3) : PrimeSpectrum.comap μ ⟨q, h2.isPrime⟩ ∈ Vᶜ)
-      (h _)
-  obtain ⟨f, h2, h3⟩ := (Ideal.mem_map_iff_of_surjective μ hμ).1 ((Ideal.eq_top_iff_one _).1 h1)
-  exact ⟨f, h3, fun q hq => by_contra fun h4 => hq (hI.le h4 h2)⟩
-
 theorem exists_basicOpen_subset {V : Set (PrimeSpectrum S)} (hV : IsOpen V) {q : PrimeSpectrum S}
     (h : q ∈ V) : ∃ f, f ∉ q.asIdeal ∧ ∀ q : PrimeSpectrum S, f ∉ q.asIdeal → q ∈ V := by
   obtain ⟨_, ⟨f, rfl⟩, h1, h2⟩ :=
@@ -209,9 +196,6 @@ noncomputable def RationalPoint.mapRing (A : AbelianScheme F) {i : F →+* R} {i
   map_zero' := MonObj.comp_one (spectrumHom ψ h)
   map_add' P Q := MonObj.comp_mul (spectrumHom ψ h) P.toOverHom Q.toOverHom
 
-noncomputable def krullDimension (A : AbelianScheme F) : ℕ :=
-  ((topologicalKrullDim A.X.left).unbotD 0).toNat
-
 end Points
 
 variable {K : QbarSubfield}
@@ -247,30 +231,12 @@ structure PlaceOver (w : PrimePlace K) where
 
 attribute [instance] PlaceOver.prime
 
-def PrimeDivides (w : PrimePlace K) (n : ℤ) : Prop := (n : 𝓞 K) ∈ w.asIdeal
-
 def InInertia (w : PrimePlace K) (g : AbsoluteGalois K) : Prop :=
   ∃ E : PlaceOver w, IsResiduePower E.e 1 g.1
-
-def FixesPrimeToTorsion (A : AbelianScheme K) (w : PrimePlace K) (g : AbsoluteGalois K) : Prop :=
-  ∀ (n : ℕ) (P : AlgebraicPoint A), ¬ PrimeDivides w n → n • P = 0 → g • P = P
-
-def TorsionUnramified (A : AbelianScheme K) (w : PrimePlace K) : Prop :=
-  ∀ g, InInertia w g → FixesPrimeToTorsion A w g
 
 open Classical in
 noncomputable def valueAt {R : Type} [CommRing R] {Y : Scheme} (P : Spec (.of R) ⟶ Y) (U : Y.Opens)
     (s : Γ(Y, U)) : R :=
   if h : ⊤ ≤ P ⁻¹ᵁ U then (Scheme.ΓSpecIso (.of R)).hom (P.appLE U ⊤ h s) else 0
-
-structure IsExponentialMap {F : QbarSubfield} {X : AbelianScheme F} {σ : F →+* ℂ} {I : Type}
-    [Fintype I] {U : X.X.left.Opens}
-    (t : I → Γ(X.X.left, U)) (u : (I → ℂ) →+ RationalPoint X σ) : Prop where
-  surj : Function.Surjective u
-  hol : ∀ (V : X.X.left.Opens) (s : Γ(X.X.left, V)), IsOpen {z | ⊤ ≤ (u z).toSchemeHom ⁻¹ᵁ V} ∧
-    DifferentiableOn ℂ (fun z => valueAt (u z).toSchemeHom V s) {z | ⊤ ≤ (u z).toSchemeHom ⁻¹ᵁ V}
-  mem : ⊤ ≤ (u 0).toSchemeHom ⁻¹ᵁ U
-  deriv : HasFDerivAt (fun z i => valueAt (u z).toSchemeHom U (t i)) (ContinuousLinearMap.id ℂ (I →
-    ℂ)) 0
 
 end Abc.Arithmetic

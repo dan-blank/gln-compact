@@ -187,21 +187,6 @@ theorem IsPeriodMatrix.realTheta_ne_zero (h : IsPeriodMatrix Ω) : realTheta Ω 
   rw [e] at this
   exact expPiI_apply_ne_zero _ (this.symm.trans (by simp [fourierCoefficient]))
 
-theorem IsPeriodMatrix.card_le_pow_of_linearIndependent (h : IsPeriodMatrix Ω) {k : ℕ} (hk : k ≠ 0)
-    {α : Type} [Fintype α] {F : α → RealVector n → ℂ}
-    (hF : ∀ i, IsHolomorphicSection Ω k (F i))
-    (hl : ∀ i l, levelTranslate k (latticeVector l) (F i) = (-1 : ℂ) ^ (k * (l.1 ⬝ᵥ l.2)) • F i)
-    (hi : LinearIndependent ℂ F) : Fintype.card α ≤ k ^ Fintype.card n := by
-  have i1 := fun i => isQuasiPeriodic_of_levelTranslate (k := k) (e := fun l =>
-    k * (l.1 ⬝ᵥ l.2)) (fun l e => by simp [e]) (hl i)
-  have : LinearIndependent ℂ fun i (r : n → Fin k) => fourierCoefficient k (F i) 0 fun j => r j :=
-    Fintype.linearIndependent_iff.2 fun g hg => Fintype.linearIndependent_iff.1 hi g
-      (eq_zero_of_fourierCoefficient_eq_zero hk h (isHolomorphicSection_sum hF g)
-        (IsQuasiPeriodic.sum i1 g) fun r => by
-        rw [fourierCoefficient_sum fun i => (hF i).continuous]
-        simpa using congrFun hg r)
-  simpa using this.fintype_card_le_finrank
-
 theorem IsPeriodMatrix.exists_eq_smul_realTheta (h : IsPeriodMatrix Ω) {F : RealVector n →
     ℂ} (hF : IsHolomorphicSection Ω 1 F)
     (hl : ∀ l, levelTranslate 1 (latticeVector l) F = (-1 : ℂ) ^ (l.1 ⬝ᵥ l.2) • F) :

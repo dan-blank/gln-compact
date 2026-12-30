@@ -16,32 +16,6 @@ theorem mem_integralLattice_iff_forall_int : a ∈ integralLattice n ↔ (∀ i,
   simp [integralLattice, AddSubgroup.mem_prod, AddSubgroup.mem_pi, AddSubgroup.mem_zmultiples_iff,
     eq_comm]
 
-omit [DecidableEq n] in
-theorem exists_int_dotProduct {u v : n → ℚ} (hu : ∀ i, ∃ z : ℤ, u i = z) (hv : ∀ i, ∃ z : ℤ,
-    v i = z) :
-    ∃ z : ℤ, u ⬝ᵥ v = z := by
-  choose s hs using hu
-  choose t ht using hv
-  exact ⟨∑ i, s i * t i, by simp [dotProduct, hs, ht]⟩
-
-omit [DecidableEq n] in
-theorem exists_int_symplecticForm (ha : a ∈ integralLattice n) (hb : b ∈ integralLattice n) :
-    ∃ z : ℤ, ratSymplectic a b = z := by
-  obtain ⟨s, hs⟩ :=
-    exists_int_dotProduct (mem_integralLattice_iff_forall_int.1 ha).1
-    (mem_integralLattice_iff_forall_int.1 hb).2
-  obtain ⟨t, ht⟩ :=
-    exists_int_dotProduct (mem_integralLattice_iff_forall_int.1 ha).2
-    (mem_integralLattice_iff_forall_int.1 hb).1
-  exact ⟨s - t, by rw [ratSymplectic, hs, ht, Int.cast_sub]⟩
-
-omit [Fintype n] [DecidableEq n] in
-theorem nsmul_mem_integralLattice_of_dvd {M N : ℕ} (h : M ∣ N) (ha : M • a ∈ integralLattice n) :
-    N • a ∈ integralLattice n := by
-  obtain ⟨c, rfl⟩ := h
-  rw [mul_comm, mul_smul]
-  exact nsmul_mem ha c
-
 omit [Fintype n] [DecidableEq n] in
 theorem exists_sub_characteristic_mem (hm : m ≠ 0) (h : m • c ∈ integralLattice n) :
     ∃ b : LevelIndex n m, c - ratCharacteristic b ∈ integralLattice n := by
@@ -61,16 +35,6 @@ theorem exists_sub_characteristic_mem (hm : m ≠ 0) (h : m • c ∈ integralLa
   choose t ht using fun i => this _ ((mem_integralLattice_iff_forall_int.1 h).2 i)
   exact ⟨(s, t), mem_integralLattice_iff_forall_int.2 ⟨hs, ht⟩⟩
 
-theorem character_intCast_mul (h : IsThetaValues r e θ) (z : ℤ) (s : ℚ) :
-    e (z * s) = e s ^ z ∧ e s ≠ 0 := by
-  have e0 : e 0 = 1 := by
-    have := h.add 1 0
-    rw [add_zero, h.one] at this
-    linear_combination this
-  let ε : Multiplicative ℚ →* k := ⟨⟨fun x => e x.toAdd, e0⟩, fun x y => h.add _ _⟩
-  exact ⟨by simpa [ε] using map_zpow ε (.ofAdd s) z,
-    left_ne_zero_of_mul_eq_one ((h.add s (-s)).symm.trans (by rw [add_neg_cancel, e0]))⟩
-
 end Abc.ThetaFunction
 
 section
@@ -79,20 +43,6 @@ open Abc.Galois
 namespace Abc.ThetaFunction
 
 open Complex Polynomial Matrix
-
-theorem exists_norm_eq_zpow_of_numberField {q : ℕ} [Fact q.Prime] (ε : AlgNumbers →+* PadicAlgCl q)
-    (K : AlgNumberField) [NumberField K] :
-    ∃ ρ : ℝ, 1 < ρ ∧ ∀ w : K, w ≠ 0 → ∃ z : ℤ, ‖ε w‖ = ρ ^ z := by
-  let j : K →+* PadicAlgCl q := ε.comp (algebraMap K AlgNumbers)
-  obtain ⟨π, hπ⟩ := (Place.primeOfEmbedding j).valuation_exists_uniformizer K
-  refine ⟨‖j π⁻¹‖, not_le.1 fun k => ?_, fun w hw =>
-    ⟨WithZero.log ((Place.primeOfEmbedding j).valuation K w), ?_⟩⟩
-  · rw [← Place.valuation_le_one_iff_norm_le_one, map_inv₀, hπ, ← WithZero.exp_neg,
-      ← WithZero.exp_zero,
-      WithZero.exp_le_exp] at k
-    omega
-  · rw [map_inv₀, norm_inv, _root_.inv_zpow']
-    exact Place.norm_eq_uniformizer_zpow j hπ hw
 
 section
 variable {n : Type}
@@ -146,14 +96,6 @@ theorem exists_nsmul_mem_integralLattice (a : RatVector n) :
     fun i _ => key _ _ ?_⟩
   · exact (Finset.dvd_prod_of_mem _ (Finset.mem_univ i)).mul_right _
   · exact (Finset.dvd_prod_of_mem _ (Finset.mem_univ i)).mul_left _
-
-theorem exists_int_symplecticForm_and_dotProduct {a b : RatVector n} (ha : a ∈ integralLattice n)
-    (hb : b ∈ integralLattice n) :
-    ∃ s t : ℤ, ratSymplectic a b = s ∧ b.1 ⬝ᵥ b.2 = t := by
-  obtain ⟨x, rfl⟩ := mem_integralLattice_iff_exists_intCast.1 ha
-  obtain ⟨y, rfl⟩ := mem_integralLattice_iff_exists_intCast.1 hb
-  exact ⟨x.1 ⬝ᵥ y.2 - x.2 ⬝ᵥ y.1, y.1 ⬝ᵥ y.2, by
-    simp [ratSymplectic, dotProduct], by simp [dotProduct]⟩
 
 end
 

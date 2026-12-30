@@ -63,62 +63,6 @@ theorem geometricallyIntegral_of_isSchemeTheoreticallyDominant {F : Type} [Field
 
 end Abc.AbelianVariety
 
-section
-open Abc.Galois
-namespace Abc.AbelianVariety
-
-open CategoryTheory AlgebraicGeometry MonObj Polynomial
-section
-variable {F Ω : Type} [Field F] [Field Ω] {p : ℕ} [Fact p.Prime]
-
-def _root_.Abc.Galois.ActsAsPower (e : Ω →+* PadicAlgCl p) (q : ℕ) (ψ : RingAut Ω) : Prop :=
-  ∀ z, ‖e z‖ ≤ 1 → ‖e (ψ z - z ^ q)‖ < 1
-
-def Variety.TorsionUnramified (A : Variety F) (i : F →+* Ω) (e : Ω →+* PadicAlgCl p) (N : ℕ) :
-    Prop :=
-  ∀ ψ ∈ pointwiseFixer (Set.range i), Galois.ActsAsPower e 1 ψ → ∀ P : A.Points i, P ^ N = 1 →
-    Carries ψ P P
-
-end
-
-def AlmostUnramified : Prop :=
-  ∀ (M : AlgNumberField) [NumberField M] (A : Variety M), ∃ m : ℕ, ∀ (p : ℕ) [Fact p.Prime]
-    (e : AlgNumbers →+* PadicAlgCl p), m < p → ∀ N : ℕ, N.Coprime p →
-      A.TorsionUnramified (algebraMap M AlgNumbers) e N
-
-end Abc.AbelianVariety
-
-end
-
-section
-open Abc.Galois
-namespace Abc.AbelianVariety
-
-open CategoryTheory AlgebraicGeometry MonObj
-variable {F Ω : Type} [Field F] [Field Ω] {A B : Variety F} {i : F →+* Ω}
-
-noncomputable def specAut (ψ : pointwiseFixer (Set.range i)) :
-    Over.mk (Spec.map (CommRingCat.ofHom i)) ⟶ Over.mk (Spec.map (CommRingCat.ofHom i)) :=
-  Over.homMk (Spec.map (CommRingCat.ofHom (ψ.1 : Ω →+* Ω))) (by
-    simp only [Over.mk_left, Over.mk_hom]
-    rw [← Spec.map_comp, ← CommRingCat.ofHom_comp]
-    congr 2
-    exact RingHom.ext fun z => ψ.2 _ ⟨z, rfl⟩)
-
-noncomputable def pointAction (A : Variety F) (ψ : pointwiseFixer (Set.range i)) :
-    A.Points i →* A.Points i where
-  toFun P := specAut ψ ≫ P
-  map_one' := MonObj.comp_one _
-  map_mul' := MonObj.comp_mul _
-
-theorem moves_iff_action_eq (ψ : pointwiseFixer (Set.range i)) {P Q : A.Points i} :
-    Carries ψ.1 P Q ↔ pointAction A ψ P = Q :=
-  ⟨fun h => Over.OverMorphism.ext h, fun h => by subst h; rfl⟩
-
-end Abc.AbelianVariety
-
-end
-
 end
 
 section
@@ -207,13 +151,6 @@ structure PlaceAbove (w : Place K) where
   above : ∀ z : 𝓞 K, z ∈ w.asIdeal ↔ ‖e ((z : K) : AlgNumbers)‖ < 1
 
 attribute [instance] PlaceAbove.prime
-
-def PlaceDivides (w : Place K) (n : ℤ) : Prop := (n : 𝓞 K) ∈ w.asIdeal
-
-noncomputable def residueCard (w : Place K) : ℕ := Nat.card (𝓞 K ⧸ w.asIdeal)
-
-def IsInertia (w : Place K) (g : AbsGalois K) : Prop :=
-  ∃ E : PlaceAbove w, IsFrobeniusPower E.e 1 g.1
 
 end Abc.AbelianVariety
 
@@ -389,42 +326,5 @@ theorem eval_specMap_comp {Y : Scheme.{0}} (σ : ℂ →+* ℂ) (x : Spec (.of �
 end
 
 end Abc.AbelianVariety
-
-section
-open Abc.Galois
-namespace Abc.AbelianVariety
-
-open NumberField
-variable {K : AlgNumberField}
-
-theorem finite_torsion_geometricPoint (h : MultiplicationIsogeny) (X : Variety K) {n : ℕ}
-    (hn : n ≠ 0) :
-    Finite (nsmulAddMonoidHom (α := GeometricPoint X) n).ker :=
-  Nat.finite_of_card_ne_zero (by rw [(h K X n hn).2]; positivity)
-
-theorem exists_finset_fixing_points {X : Variety K} {s : Set (GeometricPoint X)} (hs : s.Finite) :
-    ∃ S : Finset AlgNumbers, ∀ g : AbsGalois K, (∀ z ∈ S, g.1 z = z) → ∀ P ∈ s, g • P = P := by
-  classical
-  choose S hS using fun P : GeometricPoint X => exists_finset_fixing_point P
-  exact ⟨hs.toFinset.biUnion S, fun g hg P hP => hS P g fun z hz =>
-    hg z (Finset.mem_biUnion.2 ⟨P, hs.mem_toFinset.2 hP, hz⟩)⟩
-
-end Abc.AbelianVariety
-
-end
-
-section
-open Abc.Galois
-namespace Abc.AbelianVariety
-
-open NumberField
-variable {K : AlgNumberField}
-
-abbrev PlaceAbove.InInertiaGroup {w : Place K} (E : PlaceAbove w) (g : AbsGalois K) : Prop :=
-  IsFrobeniusPower E.e 1 g.1
-
-end Abc.AbelianVariety
-
-end
 
 end

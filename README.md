@@ -14,14 +14,17 @@ The changes in this repo are produced using static analysis and LLMs.
 
 ## Progress
 
-So far 83,035 code lines fewer $`\color{green}{\text{(−0.5\%)}}`$ than in the original, and 6,249 theorems fewer $`\color{green}{\text{(−0.5\%)}}`$. Worked on: 6 of 15 folders.
+So far 89,354 code lines fewer $`\color{green}{\text{(−0.5\%)}}`$ than in the original, and 6,607 theorems fewer $`\color{green}{\text{(−0.6\%)}}`$. Worked on: 6 of 15 folders.
 
 | Folder | Code lines<br>before | <br>now (%) | Theorems<br>before | <br>now (%) |
 |:--|--:|--:|--:|--:|
-| **All** | 16,369,609 | 16,286,574 $`\color{green}{\text{(−0.5\%)}}`$ | 1,199,619 | 1,193,370 $`\color{green}{\text{(−0.5\%)}}`$ |
-| [AbelianVarieties](https://github.com/dan-blank/gln-compact/tree/main/AbelianVarieties) | 355,115 | 325,054 $`\color{green}{\text{(−8.5\%)}}`$ | 25,262 | 23,545 $`\color{green}{\text{(−6.8\%)}}`$ |
+| **All** | 16,369,609 | 16,280,255 $`\color{green}{\text{(−0.5\%)}}`$ | 1,199,619 | 1,193,012 $`\color{green}{\text{(−0.6\%)}}`$ |
+| [AbelianVarieties](https://github.com/dan-blank/gln-compact/tree/main/AbelianVarieties) | 355,115 | 318,735 $`\color{green}{\text{(−10.2\%)}}`$ | 25,262 | 23,187 $`\color{green}{\text{(−8.2\%)}}`$ |
 | &nbsp;&nbsp;└&nbsp;[IsogenyEstimate](https://github.com/dan-blank/gln-compact/tree/main/AbelianVarieties/IsogenyEstimate)&nbsp;✓ | 43,350 | 13,289 $`\color{green}{\text{(−69.3\%)}}`$ | 2,469 | 752 $`\color{green}{\text{(−69.5\%)}}`$ |
-| &nbsp;&nbsp;└&nbsp;the&nbsp;rest | 311,765 | same | 22,793 | same |
+| &nbsp;&nbsp;└&nbsp;[MumfordTate](https://github.com/dan-blank/gln-compact/tree/main/AbelianVarieties/MumfordTate) | 114,608 | 108,289 $`\color{green}{\text{(−5.5\%)}}`$ | 5,905 | 5,547 $`\color{green}{\text{(−6.1\%)}}`$ |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└&nbsp;[ThetaModels](https://github.com/dan-blank/gln-compact/tree/main/AbelianVarieties/MumfordTate/ThetaModels) | 26,038 | 19,719 $`\color{green}{\text{(−24.3\%)}}`$ | 1,232 | 874 $`\color{green}{\text{(−29.1\%)}}`$ |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└&nbsp;the&nbsp;rest | 88,570 | same | 4,673 | same |
+| &nbsp;&nbsp;└&nbsp;the&nbsp;rest | 197,157 | same | 16,888 | same |
 | [AlgebraicGeometry](https://github.com/dan-blank/gln-compact/tree/main/AlgebraicGeometry) | 880,912 | 828,694 $`\color{green}{\text{(−5.9\%)}}`$ | 49,292 | 44,793 $`\color{green}{\text{(−9.1\%)}}`$ |
 | &nbsp;&nbsp;└&nbsp;[CurvesAndAbelianSchemes](https://github.com/dan-blank/gln-compact/tree/main/AlgebraicGeometry/CurvesAndAbelianSchemes)&nbsp;✓ | 736,644 | 684,426 $`\color{green}{\text{(−7.1\%)}}`$ | 41,493 | 36,994 $`\color{green}{\text{(−10.8\%)}}`$ |
 | &nbsp;&nbsp;└&nbsp;the&nbsp;rest | 144,268 | same | 7,799 | same |
@@ -53,7 +56,7 @@ So far 83,035 code lines fewer $`\color{green}{\text{(−0.5\%)}}`$ than in the 
 
 </details>
 
-Code lines: without blank lines (1,821,321, in the original 1,832,537) and comment lines (7, in the original 1). Theorems: `theorem` and `lemma`, private ones too.
+Code lines: without blank lines (1,820,506, in the original 1,832,537) and comment lines (7, in the original 1). Theorems: `theorem` and `lemma`, private ones too.
 
 ✓: after the changes all files of the folder compile with Lean 4.34.1. Without it: no compile of the whole folder is on record.
 
@@ -69,6 +72,12 @@ Steps: clear fixes (deprecated names, unused `simp` arguments, tactics without e
 | 2026-12-30 | clear fixes, 865 edits | 43,350 → 42,937 $`\color{green}{\text{(−1.0\%)}}`$ | 2,469 |
 | 2026-12-30 | assume: AbelianVarieties/IsogenyEstimate, 41 assumptions | 42,937 → 42,935 $`\color{green}{\text{(−0.005\%)}}`$ | 2,469 |
 | 2026-12-30 | unused, 2,103 declarations | 42,935 → 13,289 $`\color{green}{\text{(−69.0\%)}}`$ | 2,469 → 752 $`\color{green}{\text{(−69.5\%)}}`$ |
+
+**[AbelianVarieties/MumfordTate/ThetaModels](https://github.com/dan-blank/gln-compact/commits/main/AbelianVarieties/MumfordTate/ThetaModels)**
+
+| Date | Step | Code lines | Theorems |
+|:--|:--|:--|:--|
+| 2026-12-30 | unused, 461 declarations | 26,038 → 19,719 $`\color{green}{\text{(−24.3\%)}}`$ | 1,232 → 874 $`\color{green}{\text{(−29.1\%)}}`$ |
 
 **[AlgebraicGeometry/CurvesAndAbelianSchemes](https://github.com/dan-blank/gln-compact/commits/main/AlgebraicGeometry/CurvesAndAbelianSchemes)**
 

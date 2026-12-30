@@ -1,4 +1,4 @@
-import AbelianVarieties.MumfordTate.ThetaModels.TateRationalStatement
+import AbelianVarieties.MumfordTate.ThetaModels.Foundations.AbelianVariety.AlgebraicHomomorphisms
 import AbelianVarieties.MumfordTate.TateForms.Motives.HodgeTensors.Defs
 
 open Abc.AbelianVariety Abc.AbelianVariety.Torus Abc.Galois AlgebraicGeometry
@@ -13,17 +13,6 @@ def MumfordTateIdeal (b : Fin n → Fin g → ℂ) : Set (MvPolynomial (Fin n ×
     ∀ x y : Matrix (Fin n) (Fin n) ℂ, (∀ q ∈ I, MvPolynomial.aeval (fun s => x s.1 s.2) q = 0) →
       (∀ q ∈ I, MvPolynomial.aeval (fun s => y s.1 s.2) q = 0) →
       ∀ q ∈ I, MvPolynomial.aeval (fun s => (x * y) s.1 s.2) q = 0}
-
-def MumfordTateTensor : Prop :=
-  ∀ (K : IntermediateField ℚ (AlgebraicClosure ℚ)) [NumberField K]
-    (e : AlgebraicClosure ℚ →+* ℂ) (A : Variety K) (g : ℕ), varietyDimension A = g →
-    ∀ (U : A.X.left.Opens) (t : Fin g → Γ(A.X.left, U)) (u : (Fin g → ℂ) →+ ComplexPoints A e),
-      IsExponential t u → ∀ b : Module.Basis (Fin (g + g)) ℤ u.ker,
-        (∀ z, ∃! h, IsHodgeMatrix (fun i => (b i : Fin g → ℂ)) z h) ∧
-        ∀ (k l : ℕ) [Fact l.Prime],
-          (padicSpan (Submodule.span ℚ (HodgeForms (fun i => (b i : Fin g → ℂ)) k)) l : Set _)
-            = TateForms u (fun i => (b i : Fin g → ℂ))
-              (G := fun σ => ∀ z ∈ K, σ (e z) = e z) (fun _ h => conjugation A h) l k
 
 def MumfordTate : Prop :=
   ∀ (K : IntermediateField ℚ (AlgebraicClosure ℚ)) [NumberField K]

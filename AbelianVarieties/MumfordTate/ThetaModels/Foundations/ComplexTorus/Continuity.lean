@@ -304,13 +304,6 @@ variable {g : ℕ} {I : Type} [Fintype I] {Λ : AddSubgroup (Fin g → ℂ)}
   {s : Matrix (Fin g) (Fin g) ℤ} {M : AlgNumberField} {e : AlgNumbers →+* ℂ} {B : Variety M}
     {w : B.X ⟶ B.X}
   {j : RealVector (Fin g) →+ ValuedPoint B (e.comp (algebraMap M AlgNumbers))} {σ : RingAut ℂ}
-section Alg
-variable {W : Type} [AddCommGroup W] [Module ℚ W] {β : W →ₗ[ℚ] W →ₗ[ℚ] ℚ} {T : W →ₗ[ℚ] W}
-
-def symplecticProjection (β : W →ₗ[ℚ] W →ₗ[ℚ] ℚ) {κ : Type} [Fintype κ] (e f : κ → W) (w : W) : W :=
-  w - (∑ i, β w (f i) • e i - ∑ i, β w (e i) • f i)
-
-end Alg
 
 theorem siegel_of_hermitian_periods {E : Matrix (Fin g) (Fin g) ℂ} (h : H.PosDef) {c : ℝ}
     (hc : 0 < c)

@@ -365,18 +365,6 @@ theorem prod_character_eq_character_sum {J : Type} (s : Finset J) (f : J → ℚ
   | empty => simp [character_zero h]
   | insert a s ha ih => rw [Finset.prod_insert ha, Finset.sum_insert ha, h.add, ih]
 
-theorem character_two_mul_intCast (z : ℤ) : e (2 * z) = 1 := by
-  have h2 : e 2 = 1 := by rw [← one_add_one_eq_two, h.add, h.one]; ring
-  induction z with
-  | zero => simp [character_zero h]
-  | succ i ih =>
-    rw [Int.cast_add, Int.cast_one, mul_add, mul_one, h.add, ih, h2, mul_one]
-  | pred i ih =>
-    have := h.add (2 * ((-i - 1 : ℤ) : ℚ)) 2
-    rw [h2, mul_one, show 2 * ((-i - 1 : ℤ) : ℚ) + 2 = 2 * ((-i : ℤ) : ℚ) by
-      push_cast; ring] at this
-    rw [← this, ih]
-
 theorem translate_neg_neg (A β : RatVector n) :
     ratTranslate e θ (-A) (-β) = ratTranslate e θ A β := by
   rw [ratTranslate, ratTranslate, ← neg_add, h.even, symplecticForm_eq_bilinear,

@@ -330,23 +330,3 @@ theorem exists_embeddedTorus_thetaVector_four (h : IsPeriodMatrix Ω) :
 end Abc.ComplexTorus
 
 end
-
-section
-open Abc.AbelianVariety Abc.Galois Abc.ThetaFunction
-namespace Abc.ComplexTorus
-
-open CategoryTheory AlgebraicGeometry Matrix Filter Topology
-variable {g : ℕ} {I : Type} [Fintype I] {Λ : AddSubgroup (Fin g → ℂ)}
-  {R : Set (Fin g → ℂ) → ((Fin g → ℂ) → I → ℂ) → Prop} {Ω H N : Matrix (Fin g) (Fin g) ℂ}
-  {s : Matrix (Fin g) (Fin g) ℤ} {M : AlgNumberField} {e : AlgNumbers →+* ℂ} {B : Variety M}
-    {w : B.X ⟶ B.X}
-  {j : RealVector (Fin g) →+ ValuedPoint B (e.comp (algebraMap M AlgNumbers))} {σ : RingAut ℂ}
-
-theorem additionLaw_of_algebraicTheta {k : Type} [Field k] {r : ℕ} {E : ℚ →
-    k} {θ : RatVector (Fin g) → k} (h : IsThetaValues r E θ)
-    (hr : 2 ≤ r) (h₀ : (r : k) ≠ 0) (hs : HasCoarseSupport r θ) :
-      HasAdditionLaws r (ratCoordinate (r ^ 2) E θ) := additionLaw_thetaVector h hr h₀ hs
-
-end Abc.ComplexTorus
-
-end

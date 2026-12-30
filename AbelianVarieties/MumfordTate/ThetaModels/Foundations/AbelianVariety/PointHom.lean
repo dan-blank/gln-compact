@@ -32,23 +32,6 @@ section
 open Abc.Galois
 namespace Abc.AbelianVariety
 
-open CategoryTheory AlgebraicGeometry NumberField IsDedekindDomain
-variable {K F : AlgNumberField}
-
-def ExponentialConjugate : Prop :=
-  ∀ (K : AlgNumberField) (X : Variety K) (U : X.X.left.Opens) (t : Fin (varietyDimension X) →
-    Γ(X.X.left, U))
-    (σ τ : K →+* ℂ) (u : (Fin (varietyDimension X) → ℂ) →+ ValuedPoint X σ), IsExponential t u →
-    ∃ v : (Fin (varietyDimension X) → ℂ) →+ ValuedPoint X τ, IsExponential t v
-
-end Abc.AbelianVariety
-
-end
-
-section
-open Abc.Galois
-namespace Abc.AbelianVariety
-
 open CategoryTheory AlgebraicGeometry Limits MonObj
 
 variable {K F : AlgNumberField}
@@ -75,9 +58,6 @@ namespace Abc.AbelianVariety
 
 open NumberField CategoryTheory AlgebraicGeometry Limits MonObj
 variable {K F M : AlgNumberField}
-
-theorem isAlgebraicMap_id (A : Variety K) : IsGeometricHom (AddMonoidHom.id (GeometricPoint A)) :=
-  ⟨pullback.fst _ _, pullback.condition, fun _ _ h _ => h.symm⟩
 
 theorem IsGeometricHom.comp {A : Variety K} {B : Variety F} {C : Variety M}
     {ψ : GeometricPoint B →+ GeometricPoint C}
@@ -116,37 +96,3 @@ end Abc.AbelianVariety
 end
 
 end
-
-namespace Abc.AbelianVariety
-
-open Filter Topology
-section
-variable {F S : Type} [Field F] [CommRing S] {n : ℕ}
-
-variable {o : S →+* F} {i : F →+* S} {t : Fin n → S} {a b x : S} {d d' : F}
-
-open TensorProduct Algebra.TensorProduct in
-theorem differential_combination_tensor [Algebra F S] {Ω : Type} [Field Ω] [Algebra F Ω]
-    (o : S →ₐ[F] F)
-    (h : ∀ a, DifferentialCombination o.toRingHom (algebraMap F S) t a 0 0) (a : S ⊗[F] Ω) :
-    DifferentialCombination (productMap ((Algebra.ofId F Ω).comp o) (AlgHom.id F Ω)).toRingHom
-      (includeRight (R := F) (A := S)).toRingHom (fun l => t l ⊗ₜ 1) a 0 0 := by
-  induction a using TensorProduct.induction_on with
-  | zero => exact ⟨0, fun _ _ _ _ _ _ => by simp⟩
-  | add a b ha hb => simpa using ha.add hb
-  | tmul r q =>
-    obtain ⟨c, hc⟩ := h r
-    have := DifferentialCombination.mul (a := r ⊗ₜ[F] (1 : Ω)) (x := 0) (d := 0) (t := fun l =>
-      t l ⊗ₜ 1)
-      (o := (productMap ((Algebra.ofId F Ω).comp o) (AlgHom.id F Ω)).toRingHom)
-      ⟨fun l => algebraMap F Ω (c l), fun e M _ _ D hD => by
-        simpa using hc (e.comp (algebraMap F Ω)) M
-          (D.comp (includeLeft (R := F) (S := F) (B := Ω)).toAddMonoidHom)
-          ⟨fun a b => by simpa using hD.mul (a ⊗ₜ 1) (b ⊗ₜ 1), fun r => by
-            simpa [Algebra.algebraMap_eq_smul_one, smul_tmul] using hD.const (algebraMap F Ω r)⟩⟩
-      (DifferentialCombination.const (i := (includeRight (R := F) (A := S)).toRingHom) q)
-    simpa using this
-
-end
-
-end Abc.AbelianVariety

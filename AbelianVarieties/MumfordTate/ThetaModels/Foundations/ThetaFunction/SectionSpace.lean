@@ -16,14 +16,6 @@ theorem expPiI_congr {s t : ℂ} (k : ℤ) (h : s = t + 2 * k) : expPiI s = expP
     push_cast; rfl, expPiI_intCast_eq_zpow, _root_.zpow_mul]
   simp
 
-theorem isAlgebraic_expPiI_ratCast (r : ℚ) : IsAlgebraic ℚ (expPiI r) := by
-  refine IsAlgebraic.of_pow (n := 2 * r.den) (by have := r.den_pos; omega) ?_
-  rw [expPiI, ← exp_nat_mul, show ((2 * r.den : ℕ) : ℂ) * (Real.pi * I * r) = r.num *
-    (2 * Real.pi * I) by
-    rw [← Rat.cast_intCast (α := ℂ),
-      ← Rat.mul_den_eq_num]; push_cast; ring, exp_int_mul_two_pi_mul_I]
-  exact isAlgebraic_one
-
 section
 omit [DecidableEq n]
 variable (a b c : RealVector n) (l l' : (n → ℤ) × (n → ℤ))
@@ -84,23 +76,6 @@ section
 omit [Fintype n] [DecidableEq n]
 variable {a b : RealVector n}
 
-theorem isRationalVector_latticeVector (l : (n → ℤ) × (n → ℤ)) :
-    IsRationalVector (latticeVector l) := ⟨1, l, one_ne_zero, by simp⟩
-
-theorem isRationalVector_add (ha : IsRationalVector a) (hb : IsRationalVector b) :
-    IsRationalVector (a + b) := by
-  obtain ⟨j, l, h₁, h₂⟩ := ha
-  obtain ⟨k, l', h₃, h₄⟩ := hb
-  refine ⟨j * k, (k : ℤ) • l + (j : ℤ) • l', mul_ne_zero h₁ h₃, ?_⟩
-  rw [latticeVector_add, latticeVector_zsmul, latticeVector_zsmul, ← h₂, ← h₄]
-  push_cast
-  module
-
-theorem isRationalVector_intCast_smul (ha : IsRationalVector a) (k : ℤ) :
-    IsRationalVector ((k : ℝ) • a) := by
-  obtain ⟨j, l, h₁, h₂⟩ := ha
-  exact ⟨j, k • l, h₁, by rw [latticeVector_zsmul, ← h₂, smul_comm]⟩
-
 theorem realCharacteristic_eq_smul_latticeVector (b : LevelIndex n m) :
     realCharacteristic b = (m : ℝ)⁻¹ • latticeVector (integralLift b) := by
   ext <;> simp [realCharacteristic, latticeVector, integralLift, div_eq_inv_mul]
@@ -111,13 +86,6 @@ theorem exists_smul_realCharacteristic_eq (b : LevelIndex n m) :
   · exact ⟨0, by simp [h, latticeVector_zero]⟩
   · exact ⟨integralLift b, by
       rw [realCharacteristic_eq_smul_latticeVector, smul_inv_smul₀ (Nat.cast_ne_zero.2 h)]⟩
-
-theorem isRationalVector_realCharacteristic (b : LevelIndex n m) :
-    IsRationalVector (realCharacteristic b) := by
-  by_cases h : m = 0
-  · exact ⟨1, 0, one_ne_zero, by
-      rw [realCharacteristic_eq_smul_latticeVector]; simp [h, latticeVector_zero]⟩
-  · exact (exists_smul_realCharacteristic_eq b).elim fun l hl => ⟨m, l, h, hl⟩
 
 theorem exists_characteristic_integralLift_add [NeZero m] (l : (n → ℤ) × (n → ℤ)) :
     ∃ r : LevelIndex n m, ∀ c, ∃ l', integralLift c + l = integralLift (c + r) + (m : ℤ) • l' := by
@@ -142,23 +110,6 @@ theorem sum_integralLift_add [NeZero m] {X : Type} [AddCommMonoid X] (φ : (n �
   obtain ⟨r, hr⟩ := exists_characteristic_integralLift_add (m := m) l
   rw [← Equiv.sum_comp (Equiv.addRight r) fun c : LevelIndex n m => φ (integralLift c)]
   exact Finset.sum_congr rfl fun c _ => (hr c).elim fun l' e => by rw [e, h]; rfl
-
-omit [DecidableEq n] in
-theorem isAlgebraic_expPiI_realSymplectic {a b : RealVector n} (ha : IsRationalVector a)
-    (hb : IsRationalVector b) (k : ℤ) :
-    IsAlgebraic ℚ (expPiI (k * realSymplectic a b)) := by
-  obtain ⟨i, l, h₁, h₂⟩ := ha
-  obtain ⟨j, l', h₃, h₄⟩ := hb
-  have e := realSymplectic_latticeVector_eq_intCast l l'
-  rw [← h₂, ← h₄, realSymplectic_smul_fst, realSymplectic_smul_snd] at e
-  generalize l.1 ⬝ᵥ l'.2 - l.2 ⬝ᵥ l'.1 = z at e
-  have e' : (i : ℂ) * (j * realSymplectic a b) = z := by exact_mod_cast e
-  have i0 : (i : ℂ) ≠ 0 := Nat.cast_ne_zero.2 h₁
-  have j0 : (j : ℂ) ≠ 0 := Nat.cast_ne_zero.2 h₃
-  convert isAlgebraic_expPiI_ratCast (k * z / (i * j)) using 2
-  push_cast
-  rw [← e']
-  field_simp
 
 theorem sum_expPiI_realSymplectic_eq_zero [NeZero m] {c : LevelIndex n m} (hc : c ≠ 0) :
     ∑ b : LevelIndex n m,
@@ -298,29 +249,6 @@ theorem IsPeriodMatrix.exists_eq_sum_levelTranslate (h : IsPeriodMatrix Ω) (hm 
   refine ⟨fun b => (Fintype.card (LevelIndex n m) : ℂ)⁻¹ * c b, ?_⟩
   simp only [mul_smul, ← hc]
   rw [← Finset.smul_sum, sum_eigenPart, inv_smul_smul₀ k]
-
-theorem IsPeriodMatrix.thetaCoordinate_zero_eq_smul_iff (h : IsPeriodMatrix Ω)
-    (h' : IsPeriodMatrix Ω') (h0 : m ≠ 0) (c : ℂ) :
-    thetaCoordinate m Ω 0 = c • thetaCoordinate m Ω' 0 ↔
-    ∀ l, realTheta Ω ((m : ℝ)⁻¹ • latticeVector l) = c * realTheta Ω'
-      ((m : ℝ)⁻¹ • latticeVector l) := by
-  have := NeZero.mk h0
-  have e : ∀ W b, thetaCoordinate m W 0 b = realTheta W (realCharacteristic (n := n) b) :=
-    fun W b => by simp [thetaCoordinate, levelTranslate, realSymplectic, expPiI_zero]
-  refine ⟨fun k l => ?_, fun k => funext fun b => by
-    rw [Pi.smul_apply, e, e, realCharacteristic_eq_smul_latticeVector, k, smul_eq_mul]⟩
-  obtain ⟨r, hr⟩ := exists_characteristic_integralLift_add (m := m) l
-  obtain ⟨l', hl⟩ := hr 0
-  rw [show integralLift (0 : LevelIndex n m) = 0 from rfl, zero_add, zero_add] at hl
-  have k₁ := congrFun k r
-  have k₂ := congrFun (h.levelTranslate_latticeVector_realTheta l') (realCharacteristic r)
-  have k₃ := congrFun (h'.levelTranslate_latticeVector_realTheta l') (realCharacteristic r)
-  rw [Pi.smul_apply, e, e] at k₁
-  rw [hl, latticeVector_add, latticeVector_zsmul, smul_add, Int.cast_natCast,
-    inv_smul_smul₀ (NeZero.ne _), ← realCharacteristic_eq_smul_latticeVector]
-  simp only [levelTranslate, Pi.smul_apply, smul_eq_mul] at k₁ k₂ k₃
-  refine mul_left_cancel₀ (expPiI_ne_zero _) (k₂.trans ?_)
-  rw [mul_left_comm, k₃, k₁, mul_left_comm]
 
 end Abc.ThetaFunction
 

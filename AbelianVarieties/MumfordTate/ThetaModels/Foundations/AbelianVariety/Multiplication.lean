@@ -50,16 +50,6 @@ theorem nonempty_algNumbers_complex : Nonempty (AlgNumbers →+* ℂ) := by
   have : Algebra.IsAlgebraic ℚ AlgNumbers := AlgebraicClosure.isAlgebraic ℚ
   exact ⟨(IsAlgClosed.lift : AlgNumbers →ₐ[ℚ] ℂ)⟩
 
-theorem mem_of_forall_galois_fixed [NumberField K] {z : AlgNumbers} (h : ∀ g : AbsGalois K,
-    g.1 z = z) : z ∈ K := by
-  have := isGalois_algNumbers_of_numberField K
-  have h1 : z ∈ (⊥ : IntermediateField K AlgNumbers) := by
-    rw [← InfiniteGalois.fixedField_fixingSubgroup ⊥, IntermediateField.fixingSubgroup_bot]
-    intro g
-    exact h ⟨g.1.toRingEquiv, fun z hz => g.1.commutes ⟨z, hz⟩⟩
-  obtain ⟨y, rfl⟩ := h1
-  exact y.2
-
 end Abc.AbelianVariety
 
 end

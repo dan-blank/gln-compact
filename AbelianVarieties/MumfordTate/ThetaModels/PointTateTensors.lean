@@ -69,9 +69,4 @@ theorem exists_pt (hg : 0 < g) {k : Mat ℝ (g + g)} (hk : IsSymplecticMatrix k)
   · obtain ⟨U, ⟨χ, -, -, a⟩, a3⟩ := hrel γ N hN
     exact ⟨U, a, a3⟩
 
-theorem Pt.isTate (core : CoreStatement) (hg : 0 < g) (P : Pt g) (j : ℕ) :
-    ∃ W : Submodule ℚ (Ten ℚ (Fin (2 * j)) (g + g)), IsTate P.X j W := by
-  obtain ⟨F, nf, Θ, h, -⟩ := P.klein
-  exact Θ.isTate core (by omega) h j
-
 end MumfordTateTateForms

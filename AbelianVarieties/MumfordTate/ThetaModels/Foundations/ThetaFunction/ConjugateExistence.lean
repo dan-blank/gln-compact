@@ -44,14 +44,6 @@ structure IsGaloisTorus (Ω : Matrix (Fin g) (Fin g) ℂ) (j : RealVector (Fin g
     (∀ z ∈ S, σ.1 (e z) = e z) → φ σ y = y
   hol : ∀ σ, IsHolomorphicConjugate Ω j σ.1 (φ σ)
 
-structure HasContinuousLaw {n : Type} [Fintype n] [DecidableEq n] (E : ℚ →
-    AlgNumbers) (θ : RatVector n → AlgNumbers)
-    (Φ : AbsGalois M →* AddMonoid.End (RatVector n ⧸ integralLattice n)) : Prop where
-  law : ∀ g (N : ℕ), N ≠ 0 → ∃ U, ActsOnValues E θ g.1 N U ∧ ∀ a : RatVector n,
-    N • a ∈ integralLattice n → Φ g a = U a
-  cont : ∀ N : ℕ, N ≠ 0 → ∃ S : Finset AlgNumbers, ∀ g : AbsGalois M, (∀ z ∈ S, g.1 z = z) →
-    ∀ y, N • y = 0 → Φ g y = y
-
 end Abc.ThetaFunction.Conjugate
 
 end
