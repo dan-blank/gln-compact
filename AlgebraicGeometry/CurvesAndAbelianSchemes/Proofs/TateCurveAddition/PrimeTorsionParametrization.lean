@@ -4,7 +4,7 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.Torsion
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.Torsion.WeierstrassPrimeTorsionFinite
 namespace FermatProofs.S_TateCurve_eq_zero_or_eq_tateParam_of_prime_nsmul_eq_zero
 attribute [-instance] instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
-attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two
+attribute [-simp] compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec
 
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
@@ -15,14 +15,13 @@ p2m_open "WeierstrassCurve"
 variable {F : Type*} [Field F] [DecidableEq F] (W : WeierstrassCurve F)
 
 private abbrev _root_.WeierstrassCurve.n_torsionGen (n : ℕ) : Type _ := Submodule.torsionBy ℤ W.toAffine.Point n
-p2m_export "WeierstrassCurve" "n_torsionGen"
 end WeierstrassCurve
 
 open WeierstrassCurve.Affine
 open Polynomial
 
 namespace TateCurve
-p2m_export "TateCurve" "nsmul_prime_eq_zero eq_zpow_mul_of_pointXY_eq SymAddHyps nonsingular_point OffLattice AddParams pointX pointY curve Δ_ne_zero map_pointX_eq_self map_pointY_eq_self"
+p2m_export "TateCurve" "nsmul_prime_eq_zero eq_zpow_mul_of_pointXY_eq SymAddHyps nonsingular_point OffLattice AddParams pointX pointY curve Δ_ne_zero"
 p2m_open "TateCurve"
 
 variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
@@ -291,49 +290,6 @@ private theorem eq_zero_or_eq_tateParam_of_prime_nsmul_eq_zero_aux
     exact ⟨i, j, hi, hj, hij, h, rfl⟩
 
 end CMin
-
-section InertiaBridge
-
-variable {p : ℕ}
-
-private theorem map_coords_eq_self_of_prime_nsmul_eq_zero
-    (hyps : SymAddHyps q) (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1)
-    (hp : p.Prime) (hp5 : 5 ≤ p)
-    (hζ : IsPrimitiveRoot ζ p) (ht : t ^ p = q)
-    (σ : K →+* K) (hσ : Isometry ⇑σ) (hσq : σ q = q) (hσζ : σ ζ = ζ) (hσt : σ t = t)
-    {x y : K} (hns : (curve q).toAffine.Nonsingular x y)
-    (hR : p • (Point.some x y hns : (curve q).toAffine.Point) = 0) :
-    σ x = x ∧ σ y = y := by
-  obtain ⟨i, j, hi, hj, hij, hx, hy⟩ :=
-    coords_eq_tateParam_of_prime_nsmul_eq_zero hyps hq0 hq hp hp5 hζ ht hns hR
-  have hζ0 : ζ ≠ 0 := by
-    intro h0
-    have hζp : ζ ^ p = 1 := hζ.pow_eq_one
-    rw [h0, zero_pow hp.ne_zero] at hζp
-    exact zero_ne_one hζp
-  have ht0 : t ≠ 0 := by
-    intro h0
-    exact hq0 (by rw [← ht, h0, zero_pow hp.ne_zero])
-  have hw0 : ζ ^ i * t ^ j ≠ 0 := tateParam_ne_zero hζ0 ht0
-  have hσw : σ (ζ ^ i * t ^ j) = ζ ^ i * t ^ j := by
-    rw [map_mul, map_pow, map_pow, hσζ, hσt]
-  subst hx
-  subst hy
-  exact ⟨map_pointX_eq_self σ hσ hσq hσw hq0 hq hw0,
-    map_pointY_eq_self σ hσ hσq hσw hq0 hq hw0⟩
-
-private theorem map_coords_eq_self_of_prime_zsmul_eq_zero_aux
-    (hyps : SymAddHyps q) (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1)
-    (hp : p.Prime) (hp5 : 5 ≤ p)
-    (hζ : IsPrimitiveRoot ζ p) (ht : t ^ p = q)
-    (σ : K →+* K) (hσ : Isometry ⇑σ) (hσq : σ q = q) (hσζ : σ ζ = ζ) (hσt : σ t = t)
-    {x y : K} (hns : (curve q).toAffine.Nonsingular x y)
-    (hR : (p : ℤ) • (Point.some x y hns : (curve q).toAffine.Point) = 0) :
-    σ x = x ∧ σ y = y :=
-  map_coords_eq_self_of_prime_nsmul_eq_zero hyps hq0 hq hp hp5 hζ ht σ hσ hσq hσζ hσt hns
-    (by rwa [natCast_zsmul] at hR)
-
-end InertiaBridge
 
 end TateCurve
 

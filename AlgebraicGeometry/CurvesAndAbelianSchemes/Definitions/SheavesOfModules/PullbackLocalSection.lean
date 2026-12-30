@@ -30,9 +30,6 @@ lemma pullbackLocalSection_def (s : Γ(L, U)) :
 @[simp] lemma pullbackLocalSection_zero : pullbackLocalSection φ (0 : Γ(L, U)) = 0 :=
   map_zero (((Modules.pullbackPushforwardAdjunction φ).unit.app L).app U).hom
 
-@[simp] lemma pullbackLocalSection_neg (s : Γ(L, U)) : pullbackLocalSection φ (-s) = -pullbackLocalSection φ s :=
-  map_neg (((Modules.pullbackPushforwardAdjunction φ).unit.app L).app U).hom s
-
 @[simp] lemma pullbackLocalSection_sub (s s' : Γ(L, U)) :
     pullbackLocalSection φ (s - s') = pullbackLocalSection φ s - pullbackLocalSection φ s' :=
   map_sub (((Modules.pullbackPushforwardAdjunction φ).unit.app L).app U).hom s s'

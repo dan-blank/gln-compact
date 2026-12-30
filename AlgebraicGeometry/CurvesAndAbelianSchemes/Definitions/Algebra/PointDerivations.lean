@@ -38,9 +38,6 @@ theorem apply_one {D : A →ₗ[k] M} (hD : D ∈ PointDerivations k A ev M) : D
   have h2 : D 1 + D 1 = D 1 + 0 := by rw [add_zero]; exact h.symm
   exact add_left_cancel h2
 
-theorem apply_algebraMap {D : A →ₗ[k] M} (hD : D ∈ PointDerivations k A ev M) (c : k) : D (algebraMap k A c) = 0 := by
-  rw [Algebra.algebraMap_eq_smul_one, LinearMap.map_smul, apply_one hD, smul_zero]
-
 theorem ev_smul (hev : ev.comp (algebraMap k A) = RingHom.id k) (c : k) (a : A) : ev (c • a) = c * ev a := by
   rw [Algebra.smul_def, map_mul, ← RingHom.comp_apply, hev, RingHom.id_apply]
 

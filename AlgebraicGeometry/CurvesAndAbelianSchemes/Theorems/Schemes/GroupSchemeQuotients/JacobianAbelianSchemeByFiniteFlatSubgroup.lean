@@ -551,8 +551,6 @@ noncomputable def shearIso : pullback (ι ≫ f) f ≅ pullback (ι ≫ f) f :=
 
 scoped instance : IsIso (shear L ι) := (shearIso L ι).isIso_hom
 
-theorem action_eq_shear_snd : L.action ι = shear L ι ≫ pullback.snd _ _ := (shear_snd L ι).symm
-
 end Shear
 
 end GoodReductionJacobian.RelativeGroupLaw.ActionGroupoid
@@ -607,23 +605,6 @@ theorem cancel_aux {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (A₁ A�
   let := L.pointGroup t
   change A₁ * X = A₂ * X at h
   exact mul_right_cancel h
-
-theorem jointly_mono {T : Scheme.{u}} (a b : T ⟶ pullback (ι ≫ f) f)
-    (hs : a ≫ pullback.snd (ι ≫ f) f = b ≫ pullback.snd (ι ≫ f) f) (ht : a ≫ L.action ι = b ≫ L.action ι) : a = b := by
-  have hbase : a ≫ RelativeGroupLaw.actionSource f ι = b ≫ RelativeGroupLaw.actionSource f ι := by
-    show a ≫ (pullback.snd _ _ ≫ f) = b ≫ (pullback.snd _ _ ≫ f)
-    rw [← Category.assoc, hs, Category.assoc]
-  rw [comp_action' L ι _ a rfl, comp_action' L ι _ b hbase.symm] at ht
-  have ht' := Subtype.ext ht
-  have hx : (⟨a ≫ pullback.snd _ _, by rw [Category.assoc]⟩ : SchemeHomOver (a ≫ RelativeGroupLaw.actionSource f ι) f) =
-      ⟨b ≫ pullback.snd _ _, by rw [Category.assoc]; exact hbase.symm⟩ := Subtype.ext hs
-  rw [hx] at ht'
-  have he := congrArg Subtype.val (cancel_aux L _ _ _ _ ht')
-  change a ≫ pullback.fst _ _ ≫ ι = b ≫ pullback.fst _ _ ≫ ι at he
-  rw [← Category.assoc, ← Category.assoc] at he
-  apply pullback.hom_ext
-  · exact (cancel_mono ι).mp he
-  · exact hs
 
 theorem rel_iff {T : Scheme.{u}} (x y : T ⟶ J) :
     (∃ φ : T ⟶ pullback (ι ≫ f) f, φ ≫ pullback.snd (ι ≫ f) f = x ∧ φ ≫ L.action ι = y) ↔
@@ -699,21 +680,6 @@ theorem equivalence (T : Scheme.{u}) :
 end Relation
 p2m_reactivate "FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_relativeGroupLaw_quotient_of_isColimit.GoodReductionJacobian FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_relativeGroupLaw_quotient_of_isColimit.GoodReductionJacobian.RelativeGroupLaw FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_relativeGroupLaw_quotient_of_isColimit.GoodReductionJacobian.RelativeGroupLaw.ActionGroupoid"
 
-section Orbit
-
-variable {R : Type u} [CommRing R] {J : Scheme.{u}} {f : J ⟶ Spec (CommRingCat.of R)} (L : RelativeGroupLaw R f)
-  {E : Scheme.{u}} (ι : E ⟶ J) [IsFinite (ι ≫ f)]
-
-theorem orbit_subset (hAF : ∀ S : Finset J, ∃ U : J.Opens, IsAffineOpen U ∧ ∀ x ∈ S, x ∈ U) (x : J) :
-    ∃ U : J.Opens, IsAffineOpen U ∧ ∀ r : ↑(pullback (ι ≫ f) f), (pullback.snd (ι ≫ f) f) r = x → (L.action ι) r ∈ U := by
-  classical
-  have hfin : ((pullback.snd (ι ≫ f) f) ⁻¹' {x}).Finite := Scheme.Hom.finite_preimage_singleton _ x
-  obtain ⟨U, hU, hmem⟩ := hAF (hfin.image (L.action ι)).toFinset
-  refine ⟨U, hU, fun r hr => hmem _ ?_⟩
-  rw [Set.Finite.mem_toFinset]
-  exact ⟨r, hr, rfl⟩
-
-end Orbit
 p2m_reactivate "FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_relativeGroupLaw_quotient_of_isColimit.GoodReductionJacobian FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_relativeGroupLaw_quotient_of_isColimit.GoodReductionJacobian.RelativeGroupLaw FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_relativeGroupLaw_quotient_of_isColimit.GoodReductionJacobian.RelativeGroupLaw.ActionGroupoid"
 
 end GoodReductionJacobian.RelativeGroupLaw.ActionGroupoid
@@ -1176,10 +1142,6 @@ theorem lift_p_mP {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (x y : Sc
   rw [← lift_productProjection L ι p w hcoeq x.1 y.1 (x.2.trans y.2.symm), Category.assoc, productProjection_quotientMul, ← Category.assoc,
     comp_mulMorphism L t _ (by rw [pullback.lift_fst_assoc]; exact x.2)]
   congr 3 <;> exact Subtype.ext (by simp only [pullback.lift_fst, pullback.lift_snd])
-
-theorem point_projection_quotientInv {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (x : SchemeHomOver t f) :
-    x.1 ≫ p ≫ iP L ι p w hcoeq hcomm hE_inv = (L.inv t x).1 ≫ p := by
-  rw [projection_quotientInv, ← Category.assoc, comp_invMorphism]
 
 theorem mP_swap : pullback.lift (pullback.snd _ _) (pullback.fst _ _) pullback.condition.symm ≫ mP L ι p w hR hcoeq hcomm =
     mP L ι p w hR hcoeq hcomm := by

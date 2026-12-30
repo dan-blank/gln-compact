@@ -471,20 +471,6 @@ theorem isPushout_appTop [CompactSpace X] [QuasiSeparatedSpace X] [Module.Flat k
     rw [baseChangeSections_tmul, map_one, one_mul]
     rfl
 
-theorem bijective_appTop_snd {k : Type u} [Field k] {X : Scheme.{u}} (fX : X ⟶ Spec (CommRingCat.of k))
-    [CompactSpace X] [QuasiSeparatedSpace X]
-    (hX : Function.Bijective ((Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ fX.appTop).hom)
-    (A : Type u) [CommRing A] [Algebra k A] :
-    Function.Bijective ((Scheme.ΓSpecIso (CommRingCat.of A)).inv ≫
-      (pullback.snd fX (Spec.map (CommRingCat.ofHom (algebraMap k A)))).appTop).hom := by
-  have h := isPushout_appTop fX A
-  have : IsIso ((Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ fX.appTop) := by
-    have : IsIso ((forget CommRingCat).map ((Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ fX.appTop)) :=
-      (isIso_iff_bijective _).mpr hX
-    exact isIso_of_reflects_iso _ (forget CommRingCat)
-  have := h.isIso_inl_of_isIso
-  exact ConcreteCategory.bijective_of_isIso _
-
 end Final
 p2m_reactivate "FermatProofs.S_AlgebraicGeometry_isPushout_appTop_pullback_fst_appTop_pullback_snd_of_flat.GlobalSectionsBaseChange"
 

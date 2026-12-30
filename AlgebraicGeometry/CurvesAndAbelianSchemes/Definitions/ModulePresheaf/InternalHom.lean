@@ -35,11 +35,6 @@ def homSub (U : V.Opens) : Submodule R (HomPi F G U) where
         smul_smul, smul_smul, mul_comm]
     · simp only [Pi.smul_apply, LinearMap.smul_apply, hφ.2 W W' h, map_smul]
 
-theorem mem_homSub_iff (U : V.Opens) (φ : HomPi F G U) :
-    φ ∈ homSub F G U ↔ (∀ (W : AffBelow U) (a : Γ(V, W.1.1)) (x : F.obj W.1.1), φ W (a • x) = a • φ W x) ∧
-      ∀ (W W' : AffBelow U) (h : W.1.1 ≤ W'.1.1) (x : F.obj W'.1.1), φ W (F.res h x) = G.res h (φ W' x) :=
-  Iff.rfl
-
 theorem smul_comm_sections (W : V.Opens) (c : R) (b : Γ(V, W)) (y : G.obj W) : c • (b • y) = b • (c • y) := by
   let := Scheme.TwoAffineOpenCover.algebraOfHom π W
   rw [← algebraMap_smul (A := Γ(V, W)) c (b • y), ← algebraMap_smul (A := Γ(V, W)) c y, smul_smul, smul_smul,

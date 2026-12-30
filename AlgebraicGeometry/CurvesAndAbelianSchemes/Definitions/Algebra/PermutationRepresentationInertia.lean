@@ -27,88 +27,14 @@ noncomputable def ofMulActionFinsupp : Representation k G (H →₀ k) where
     ext z w
     simp [mul_smul]
 
-noncomputable abbrev leftRegularFinsupp := ofMulActionFinsupp k G G
-
-noncomputable abbrev diagonalFinsupp (n : ℕ) := ofMulActionFinsupp k G (Fin n → G)
-
 variable {k G H}
 
 theorem ofMulActionFinsupp_def (g : G) : ofMulActionFinsupp k G H g = Finsupp.lmapDomain k k (g • ·) :=
   rfl
 
-@[simp]
-theorem ofMulActionFinsupp_single (g : G) (x : H) (r : k) :
-    ofMulActionFinsupp k G H g (Finsupp.single x r) = Finsupp.single (g • x) r :=
-  Finsupp.mapDomain_single
-
 end MulAction
 
-section Group
-
-variable {k G V : Type*} [Semiring k] [Group G] [AddCommMonoid V] [Module k V]
-  (ρ : Representation k G V)
-@[simp]
-theorem ofMulActionFinsupp_apply {H : Type*} [MulAction G H] (g : G) (f : H →₀ k) (h : H) :
-    ofMulActionFinsupp k G H g f h = f (g⁻¹ • h) := by
-  conv_lhs => rw [← smul_inv_smul g h]
-  let h' := g⁻¹ • h
-  change ofMulActionFinsupp k G H g f (g • h') = f h'
-  have hg : Function.Injective (g • · : H → H) := by
-    intro h₁ h₂
-    simp
-  simp only [ofMulActionFinsupp_def, Finsupp.lmapDomain_apply, Finsupp.mapDomain_apply_of_injective, hg]
-
-end Group
-
-section Bridge
-
-variable (k : Type*) [Semiring k] (G : Type*) [Monoid G] (H : Type*) [MulAction G H]
-
-noncomputable def ofMulActionFinsuppEquiv : (ofMulActionFinsupp k G H).Equiv (ofMulAction k G H) :=
-  Equiv.mk (MonoidAlgebra.coeffLinearEquiv k).symm fun g => by
-    rw [ofMulAction_def, ofMulActionFinsupp_def]
-    ext
-    simp
-
-end Bridge
-
 end Representation
-
-namespace Rep
-
-open CategoryTheory
-
-universe w' u v
-
-variable {k : Type u} {G : Type v} [Ring k] [Monoid G]
-
-section
-
-variable (k G)
-
-noncomputable abbrev ofMulActionFinsupp (H : Type w') [MulAction G H] : Rep k G :=
-  of <| Representation.ofMulActionFinsupp k G H
-
-noncomputable abbrev leftRegularFinsupp : Rep k G :=
-  ofMulActionFinsupp k G G
-
-noncomputable abbrev diagonalFinsupp (n : ℕ) : Rep k G :=
-  ofMulActionFinsupp k G (Fin n → G)
-
-noncomputable def ofMulActionFinsuppIso (H : Type w') [MulAction G H] :
-    ofMulActionFinsupp k G H ≅ ofMulAction k G H :=
-  mkIso (Representation.ofMulActionFinsuppEquiv k G H)
-
-end
-
-noncomputable abbrev leftRegularHomFinsupp (A : Rep k G) (x : A) : leftRegularFinsupp k G ⟶ A :=
-  Rep.ofHom ⟨Finsupp.lift A k G fun g ↦ A.ρ g x, fun g ↦ by ext; simp⟩
-
-theorem leftRegularHomFinsupp_hom_single {A : Rep k G} (g : G) (x : A) (r : k) :
-    (leftRegularHomFinsupp A x).hom (.single g r) = r • A.ρ g x := by
-  simp [leftRegularHomFinsupp]
-
-end Rep
 
 namespace AddAut
 
@@ -161,12 +87,6 @@ theorem symm_inv' (e : AddAut A) : e.symm⁻¹ = e := rfl
 
 @[simp]
 theorem inv_apply' (e : AddAut A) (a : A) : e⁻¹ a = e.symm a := rfl
-
-theorem inv_apply_self' (e : AddAut A) (a : A) : e⁻¹ (e a) = a :=
-  AddEquiv.apply_symm_apply _ _
-
-theorem apply_inv_self' (e : AddAut A) (a : A) : e (e⁻¹ a) = a :=
-  AddEquiv.apply_symm_apply _ _
 
 example (e₁ e₂ : AddAut A) : e₁ * e₂ = e₁ + e₂ := rfl
 example : (1 : AddAut A) = 0 := rfl
@@ -222,12 +142,6 @@ def IsEllDivSequence' : Prop :=
 lemma isEllSequence'_id : IsEllSequence' id :=
   fun _ _ _ => by simp_rw [id_eq]; ring1
 
-lemma isDivSequence'_id : IsDivSequence' id :=
-  fun _ _ => Int.ofNat_dvd.mpr
-
-theorem isEllDivSequence'_id : IsEllDivSequence' id :=
-  ⟨isEllSequence'_id, isDivSequence'_id⟩
-
 variable {W}
 
 lemma IsEllSequence'.smul (h : IsEllSequence' W) (x : R) : IsEllSequence' (x • W) :=
@@ -246,62 +160,5 @@ end IsEllDivSequence430
 notation α "^+" M:51 => FixedPoints.addSubgroup M α
 
 namespace Ideal
-
-section inertia430
-
-variable {R S G : Type*} [CommRing R] [CommRing S] [Algebra R S] [Group G]
-  [MulSemiringAction G S] [IsGaloisGroup G R S] [Finite G]
-
-open scoped Pointwise
-
-
-attribute [local instance] Ideal.Quotient.field in
-theorem card_stabilizer_eq_card_inertia_mul_finrank' (p : Ideal R) [p.IsMaximal]
-    (P : Ideal S) [P.LiesOver p] [P.IsMaximal] [Algebra.IsSeparable (R ⧸ p) (S ⧸ P)] :
-    Nat.card (MulAction.stabilizer G P) = Nat.card (inertia G P) *
-      Module.finrank (R ⧸ p) (S ⧸ P) := by
-  have : IsGalois (R ⧸ p) (S ⧸ P) := { __ := Ideal.Quotient.normal (A := R) G p P }
-  have := Ideal.Quotient.finite_of_isInvariant G p P
-  have : Subgroup.index _ = _ := Nat.card_congr
-    (Quotient.stabilizerQuotientInertiaEquiv G p P).toEquiv
-  rw [← IsGalois.card_aut_eq_finrank, ← this,
-    ← ((inertia G P).subgroupOf (MulAction.stabilizer G P)).card_mul_index,
-    Nat.card_congr (Subgroup.subgroupOfEquivOfLe (inertia_le_stabilizer (M := G) P)).toEquiv,
-    AddSubgroup.subgroupOf_inertia]
-
-lemma ncard_primesOver_mul_card_inertia_mul_finrank' (p : Ideal R) [p.IsMaximal]
-    (P : Ideal S) [P.LiesOver p] [P.IsMaximal] [Algebra.IsSeparable (R ⧸ p) (S ⧸ P)] :
-    (p.primesOver S).ncard * Nat.card (P.inertia G) *
-      Module.finrank (R ⧸ p) (S ⧸ P) = Nat.card G := by
-  rw [mul_assoc, ← card_stabilizer_eq_card_inertia_mul_finrank',
-    ← Algebra.IsInvariant.orbit_eq_primesOver R S G p P]
-  simpa using Nat.card_congr (MulAction.orbitProdStabilizerEquivGroup G P)
-
-attribute [local instance] Ideal.Quotient.field in
-lemma card_inertia_eq_ramificationIdxIn'
-    [IsDedekindDomain R] [IsDedekindDomain S] [Module.Finite R S]
-    [Module.IsTorsionFree R S]
-    (p : Ideal R) (hp : p ≠ ⊥)
-    (P : Ideal S) [P.LiesOver p] [P.IsMaximal] [Algebra.IsSeparable (R ⧸ p) (S ⧸ P)] :
-    Nat.card (P.inertia G) = Ideal.ramificationIdxIn p S := by
-  have := (show p.IsPrime from P.over_def p ▸ inferInstance).isMaximal hp
-  have H := ncard_primesOver_mul_card_inertia_mul_finrank' (G := G) p P
-  refine mul_right_injective₀ (IsDedekindDomain.primesOver_ncard_ne_zero p S) ?_
-  refine mul_left_injective₀ (b := Module.finrank (R ⧸ p) (S ⧸ P)) ?_ ?_
-  · intro e; simp [e, eq_comm, Nat.card_eq_zero, ‹Finite G›.not_infinite] at H
-  dsimp only
-  rw [H, mul_assoc, ← inertiaDeg_eq_of_isMaximal p P, ← inertiaDegIn_eq_inertiaDeg p P G,
-    ncard_primesOver_mul_ramificationIdxIn_mul_inertiaDegIn p S G]
-
-attribute [local instance] Ideal.Quotient.field in
-lemma card_stabilizer_eq' [IsDedekindDomain R] [IsDedekindDomain S] [Module.Finite R S]
-    [Module.IsTorsionFree R S] (p : Ideal R) (hp : p ≠ ⊥) (P : Ideal S) [P.LiesOver p] [P.IsMaximal]
-    [Algebra.IsSeparable (R ⧸ p) (S ⧸ P)] :
-    Nat.card (MulAction.stabilizer G P) = p.ramificationIdxIn S * p.inertiaDegIn S := by
-  have := (show p.IsPrime from P.over_def p ▸ inferInstance).isMaximal hp
-  rw [card_stabilizer_eq_card_inertia_mul_finrank' p P, card_inertia_eq_ramificationIdxIn' p hp,
-    inertiaDegIn_eq_inertiaDeg p P G, inertiaDeg_eq_of_isMaximal p P]
-
-end inertia430
 
 end Ideal

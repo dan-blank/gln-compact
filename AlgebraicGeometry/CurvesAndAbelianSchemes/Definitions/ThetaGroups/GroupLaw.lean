@@ -357,13 +357,6 @@ def ptHom : ThetaPt f L 𝓛 t →* PtGrp L t := (MonoidHom.snd _ _).comp toGrpH
 
 @[simp] theorem ptHom_apply (θ : ThetaPt f L 𝓛 t) : ptHom θ = θ.pt := rfl
 
-def thetaGroupR : Subgroup ((Aut (RiemannForm.modulePair (A := pullback f t)
-      ((Scheme.Modules.pullback (pullback.fst f t)).obj 𝓛)))ᵐᵒᵖ × PtGrp L t) :=
-  (toGrpHom (f := f) (L := L) (𝓛 := 𝓛) (t := t)).range
-
-def equivThetaGroupR : ThetaPt f L 𝓛 t ≃* thetaGroupR (f := f) (L := L) (𝓛 := 𝓛) (t := t) :=
-  MonoidHom.ofInjective toGrp_injective
-
 end ThetaPt
 
 end AlgebraicGeometry.Polarisation

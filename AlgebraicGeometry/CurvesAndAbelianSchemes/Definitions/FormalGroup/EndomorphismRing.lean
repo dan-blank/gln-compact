@@ -159,17 +159,6 @@ theorem eq_zero_of_subst_eq_zero [Finite σ] [DecidableEq σ] {c : σ → MvPowe
   rw [map_zero]
   exact key d.degree d rfl
 
-theorem subst_injective [Finite σ] [DecidableEq σ] {c : σ → MvPowerSeries σ R}
-    (hc0 : ∀ j, (c j).constantCoeff = 0)
-    (hc1 : ∀ j j', coeff (Finsupp.single j' 1) (c j) = if j = j' then 1 else 0) :
-    Function.Injective (subst (R := R) c) := by
-  intro p q hpq
-  have hsc : HasSubst c := hasSubst_of_constantCoeff_zero hc0
-  have hz : subst c (p - q) = 0 := by
-    rw [← coe_substAlgHom hsc, map_sub, coe_substAlgHom hsc, hpq, sub_self]
-  have := eq_zero_of_subst_eq_zero hc0 hc1 hz
-  exact sub_eq_zero.mp this
-
 theorem coeff_single_subst {σ' : Type*} [Fintype σ'] {c : σ' → MvPowerSeries τ R}
     (hc0 : ∀ s, (c s).constantCoeff = 0) (q : MvPowerSeries σ' R) (t : τ) :
     coeff (Finsupp.single t 1) (subst c q)
@@ -955,22 +944,6 @@ instance instSemiring [IsComm F] : Semiring (End F) :=
       exact subst_zero_of_constantCoeff_eq_zero (Hom.constantCoeff_eq_zero a i) }
 
 @[simp]
-theorem toPowerSeries_natCast [IsComm F] (n : ℕ) :
-    Hom.toPowerSeries ((n : End F)) = F.nthSeries n := by
-  induction n with
-  | zero =>
-    rw [Nat.cast_zero, nthSeries_zero]
-    rfl
-  | succ n ih =>
-    rw [Nat.cast_succ]
-    funext i
-    show subst (Sum.elim (Hom.toPowerSeries ((n : End F)))
-        (Hom.toPowerSeries (1 : End F))) (F.toPowerSeries i)
-      = F.nthSeries (n + 1) i
-    rw [ih, nthSeries_succ]
-    rfl
-
-@[simp]
 theorem toPowerSeries_zero [IsComm F] :
     Hom.toPowerSeries (0 : End F) = fun _ => (0 : MvPowerSeries (Fin g) R) := rfl
 
@@ -994,17 +967,6 @@ theorem constantCoeff_nthSeries (F : MvFormalGroup g R) (n : ℕ) :
     rw [nthSeries_succ]
     exact constantCoeff_subst_elim F ih (fun j => constantCoeff_X j) i
 
-theorem linearPart_nthSeries (F : MvFormalGroup g R) (n : ℕ) :
-    linearPart (F.nthSeries n) = n • (1 : Matrix (Fin g) (Fin g) R) := by
-  induction n with
-  | zero =>
-    rw [nthSeries_zero, zero_smul]
-    exact linearPart_zero
-  | succ n ih =>
-    rw [nthSeries_succ,
-      linearPart_subst_elim F (constantCoeff_nthSeries F n) (fun j => constantCoeff_X j),
-      ih, linearPart_X, succ_nsmul]
-
 def linearPartHom (F : MvFormalGroup g R) [IsComm F] :
     End F →+* Matrix (Fin g) (Fin g) R where
   toFun φ := linearPart (Hom.toPowerSeries φ)
@@ -1026,10 +988,5 @@ def linearPartHom (F : MvFormalGroup g R) [IsComm F] :
 @[simp]
 theorem linearPartHom_apply (F : MvFormalGroup g R) [IsComm F] (φ : End F) :
     linearPartHom F φ = linearPart (Hom.toPowerSeries φ) := rfl
-
-@[simp]
-theorem linearPartHom_natCast (F : MvFormalGroup g R) [IsComm F] (n : ℕ) :
-    linearPartHom F ((n : End F)) = n • (1 : Matrix (Fin g) (Fin g) R) := by
-  rw [linearPartHom_apply, End.toPowerSeries_natCast, linearPart_nthSeries]
 
 end MvFormalGroup

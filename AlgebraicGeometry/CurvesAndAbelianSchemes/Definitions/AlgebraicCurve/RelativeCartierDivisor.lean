@@ -49,33 +49,6 @@ theorem IsInvertible.mul {I J : X.IdealSheafData} (hI : I.IsInvertible) (hJ : J.
       Ideal.span_singleton_mul_span_singleton]
     rfl
 
-namespace IdealHom
-
-variable {X' : Scheme.{u}} (f : X' ⟶ X) {I J : X.IdealSheafData}
-
-theorem appLE_mem_comap_ideal (U : X.affineOpens) (U' : X'.affineOpens)
-    (h : (U' : X'.Opens) ≤ f ⁻¹ᵁ U) (x : I.ideal U) :
-    f.appLE U U' h x ∈ (I.comap f).ideal U' := by
-
-  have hx : (x : Γ(X, U)) ∈ ((I.comap f).map f).ideal U := (le_def.mp (I.le_map_comap f)) U x.2
-  have h0 : ((I.comap f).subschemeι ≫ f).app U x = 0 :=
-    RingHom.mem_ker.mp (Scheme.Hom.ideal_ker_le _ U hx)
-
-  have key : (I.comap f).ideal U' = RingHom.ker ((I.comap f).subschemeι.app U').hom := by
-    conv_lhs => rw [← (I.comap f).ker_subschemeι]
-    exact Scheme.Hom.ker_apply _ U'
-  rw [key, RingHom.mem_ker, Scheme.Hom.appLE, CommRingCat.comp_apply, ← CommRingCat.comp_apply,
-    Scheme.Hom.naturality, CommRingCat.comp_apply]
-  have h0' : (I.comap f).subschemeι.app (f ⁻¹ᵁ U) (f.app U x) = 0 := h0
-  rw [h0', map_zero]
-
-def IsBaseChangeAlong (φ : IdealHom I J) (φ' : IdealHom (I.comap f) (J.comap f)) : Prop :=
-  ∀ (U : X.affineOpens) (U' : X'.affineOpens) (h : (U' : X'.Opens) ≤ f ⁻¹ᵁ U) (x : I.ideal U),
-    (φ'.app U' ⟨f.appLE U U' h x, appLE_mem_comap_ideal f U U' h x⟩ : Γ(X', U')) =
-      f.appLE U U' h (φ.app U x)
-
-end IdealHom
-
 end AlgebraicGeometry.Scheme.IdealSheafData
 
 namespace AlgebraicCurve
@@ -92,11 +65,5 @@ noncomputable def RelEffDivisor.const {r : ℕ}
     (D : RelEffDivisor C c r (Spec (.of k)) (𝟙 _)) {T : Scheme.{u}} (t : T ⟶ Spec (.of k)) :
     RelEffDivisor C c r T t :=
   D.pullbackAlong t (Category.comp_id t)
-
-def IdealHom.FibrewiseNonvanishing (c : C ⟶ Spec (.of k)) {T : Scheme.{u}}
-    (t : T ⟶ Spec (.of k)) {I J : (pullback c t).IdealSheafData} (φ : IdealHom I J) : Prop :=
-  ∀ s : T, ∃ φ' : IdealHom (I.comap (mapOnProd c (T.fromSpecResidueField s) rfl))
-      (J.comap (mapOnProd c (T.fromSpecResidueField s) rfl)),
-    φ.IsBaseChangeAlong (mapOnProd c (T.fromSpecResidueField s) rfl) φ' ∧ φ' ≠ 0
 
 end AlgebraicCurve

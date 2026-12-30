@@ -127,31 +127,6 @@ theorem Twist.face_altInsert_insertPos {i : ℕ} (s : Idx n i)
   rw [Twist.img_face, Twist.altInsert_val_insertPos,
     Twist.img_altInsert, Finset.erase_insert hj]
 
-p2m_open_scoped "ProjSpaceCech.Twist" in
-
-theorem Twist.img_face_altInsert_ne {i : ℕ} (s : Idx n i)
-    (j : Fin (n + 1)) (hj : j ∉ Idx.img n s)
-    (k : Fin (i + 2)) (hk : k ≠ Twist.insPos s j hj) :
-    ∃ (m : Fin (n + 1)), m ∈ Idx.img n s ∧ m ≠ j ∧
-      Idx.img n (Idx.face n (Twist.altInsert s j hj) k)
-        = insert j ((Idx.img n s).erase m) := by
-  set m := (Twist.altInsert s j hj).1 k with hm_def
-  have hmne : m ≠ j := by
-    intro heq
-    apply hk
-    have : (Twist.altInsert s j hj).1 k
-        = (Twist.altInsert s j hj).1 (Twist.insPos s j hj) := by
-      rw [Twist.altInsert_val_insertPos]; exact heq
-    exact (Twist.altInsert s j hj).2.injective this
-  have hmem : m ∈ Idx.img n s := by
-    have : m ∈ Idx.img n (Twist.altInsert s j hj) :=
-      Finset.mem_image_of_mem _ (Finset.mem_univ k)
-    rw [Twist.img_altInsert] at this
-    exact (Finset.mem_insert.mp this).resolve_left hmne
-  refine ⟨m, hmem, hmne, ?_⟩
-  rw [Twist.img_face, Twist.img_altInsert,
-    Finset.erase_insert_of_ne hmne.symm]
-
 variable (R : Type u) [CommRing R] (d : ℤ)
 
 p2m_open_scoped "ProjSpaceCech.Twist" in
@@ -841,31 +816,6 @@ theorem Twist.face_altInsert_insertPos {i : ℕ} (s : Idx n i)
   rw [Twist.img_face, Twist.altInsert_val_insertPos,
     Twist.img_altInsert, Finset.erase_insert hj]
 
-p2m_open_scoped "ProjSpaceCech.Twist" in
-
-theorem Twist.img_face_altInsert_ne {i : ℕ} (s : Idx n i)
-    (j : Fin (n + 1)) (hj : j ∉ Idx.img n s)
-    (k : Fin (i + 2)) (hk : k ≠ Twist.insPos s j hj) :
-    ∃ (m : Fin (n + 1)), m ∈ Idx.img n s ∧ m ≠ j ∧
-      Idx.img n (Idx.face n (Twist.altInsert s j hj) k)
-        = insert j ((Idx.img n s).erase m) := by
-  set m := (Twist.altInsert s j hj).1 k with hm_def
-  have hmne : m ≠ j := by
-    intro heq
-    apply hk
-    have : (Twist.altInsert s j hj).1 k
-        = (Twist.altInsert s j hj).1 (Twist.insPos s j hj) := by
-      rw [Twist.altInsert_val_insertPos]; exact heq
-    exact (Twist.altInsert s j hj).2.injective this
-  have hmem : m ∈ Idx.img n s := by
-    have : m ∈ Idx.img n (Twist.altInsert s j hj) :=
-      Finset.mem_image_of_mem _ (Finset.mem_univ k)
-    rw [Twist.img_altInsert] at this
-    exact (Finset.mem_insert.mp this).resolve_left hmne
-  refine ⟨m, hmem, hmne, ?_⟩
-  rw [Twist.img_face, Twist.img_altInsert,
-    Finset.erase_insert_of_ne hmne.symm]
-
 variable (R : Type u) [CommRing R] (d : ℤ)
 
 p2m_open_scoped "ProjSpaceCech.Twist" in
@@ -1246,115 +1196,6 @@ theorem Twist.coeff_d_homotopy_add_homotopy_d (j₁ : Fin (n + 1)) (i : ℕ)
 
 end DhHd
 
-section Homot
-
-variable {n : ℕ} (R : Type u) [CommRing R] (d : ℤ)
-
-p2m_open_scoped "ProjSpaceCech.Twist" in
-
-def Twist.coeffL {i : ℕ} (s : Idx n i)
-    (a : Twist.MonExp n) : Twist.cochain R n d i →ₗ[R] R where
-  toFun f := Twist.coeff R d f s a
-  map_add' f g := Twist.coeff_add R d f g s a
-  map_smul' r f := Twist.coeff_smul R d r f s a
-
-p2m_open_scoped "ProjSpaceCech.Twist" in
-
-def Twist.homot (i : ℕ) :
-    Twist.cochain R n d (i + 1) →ₗ[R] Twist.cochain R n d i :=
-  ∑ s' : Idx n (i + 1),
-    (Finsupp.lsum ℕ fun b =>
-      if hb : Twist.negSupp n b.1 ≠ Finset.univ then
-        (Twist.hj R d (Twist.posMin b.1 hb) i).comp
-          ((LinearMap.single R _ s').comp (Finsupp.lsingle b))
-      else 0).comp
-    (LinearMap.proj s')
-
-p2m_open_scoped "ProjSpaceCech.Twist" in
-theorem Twist.homot_basis {i : ℕ} (s₀ : Idx n (i + 1))
-    (b₀ : Twist.Mon n d (Idx.img n s₀)) (r : R) :
-    Twist.homot R d i (Pi.single s₀ (Finsupp.single b₀ r))
-      = if hb : Twist.negSupp n b₀.1 ≠ Finset.univ then
-          Twist.hj R d (Twist.posMin b₀.1 hb) i
-            (Pi.single s₀ (Finsupp.single b₀ r)) else 0 := by
-  unfold Twist.homot
-  rw [LinearMap.sum_apply,
-    Finset.sum_eq_single s₀ (fun s' _ hne => by
-      rw [LinearMap.comp_apply, LinearMap.proj_apply, Pi.single_eq_of_ne hne, map_zero])
-      (fun h => absurd (Finset.mem_univ s₀) h)]
-  simp only [LinearMap.comp_apply, LinearMap.proj_apply, Pi.single_eq_same, Finsupp.lsum_single]
-  split_ifs with hb
-  · simp only [LinearMap.comp_apply, Finsupp.lsingle_apply, LinearMap.single_apply]
-  · rfl
-
-p2m_open_scoped "ProjSpaceCech.Twist" in
-
-theorem Twist.coeff_homot {i : ℕ} (t : Idx n i)
-    (a : Twist.MonExp n) (hsub : Twist.negSupp n a ⊆ Idx.img n t)
-    (hne : Twist.negSupp n a ≠ Finset.univ)
-    (f : Twist.cochain R n d (i + 1)) :
-    Twist.coeff R d (Twist.homot R d i f) t a
-      = Twist.coeff R d
-          (Twist.hj R d (Twist.posMin a hne) i f) t a := by
-  set j₁ := Twist.posMin a hne
-
-  have hkey : (Twist.coeffL R d t a).comp (Twist.homot R d i)
-      = (Twist.coeffL R d t a).comp (Twist.hj R d j₁ i) := by
-    refine LinearMap.pi_ext' fun s₀ => Finsupp.lhom_ext fun b₀ r => ?_
-    simp only [LinearMap.comp_apply, LinearMap.single_apply]
-    change Twist.coeff R d (Twist.homot R d i _) t a
-      = Twist.coeff R d (Twist.hj R d j₁ i _) t a
-    rw [Twist.homot_basis]
-
-    have hvanish : ∀ j', a ≠ b₀.1 →
-        Twist.coeff R d (Twist.hj R d j' i
-          (Pi.single s₀ (Finsupp.single b₀ r))) t a = 0 := by
-      intro j' hab
-      by_cases hj't : j' ∈ Idx.img n t
-      · exact Twist.coeff_homotopy_of_mem R d j' _ t a hj't
-      · rw [Twist.coeff_homotopy R d j' _ t a hj't hsub, Twist.coeff_piSingle,
-          ite_eq_right (fun h => hab h.2), smul_zero]
-    by_cases hab : a = b₀.1
-    · subst hab; rw [dite_eq_left hne]
-    · split_ifs with hb
-      · rw [hvanish _ hab, hvanish _ hab]
-      · rw [Twist.coeff_zero, hvanish _ hab]
-  exact congrFun (congrArg DFunLike.coe hkey) f
-
-p2m_open_scoped "ProjSpaceCech.Twist" in
-
-theorem Twist.subsingleton_cohomology_succ_of_le' {i : ℕ} (hi : i + 2 ≤ n) :
-    Subsingleton (Twist.H R n d (i + 1)) := by
-  dsimp only [Twist.H]
-  rw [Submodule.Quotient.subsingleton_iff, Submodule.eq_top_iff']
-  rintro ⟨f, hf⟩
-  refine Submodule.mem_comap.mpr ⟨Twist.homot R d i f, Twist.ext_coeff R d ?_⟩
-  intro s a
-  by_cases hok : ∑ j, a j = d ∧ Twist.negSupp n a ⊆ Idx.img n s
-  · have hne : Twist.negSupp n a ≠ Finset.univ := fun h => by
-      have := Finset.card_le_card (h ▸ hok.2)
-      rw [Idx.card_img, Finset.card_univ, Fintype.card_fin] at this; omega
-    set j₁ := Twist.posMin a hne
-    have haj : j₁ ∉ Twist.negSupp n a := Twist.posMin_notMem_negSupp a hne
-    rw [Twist.coeff_d]
-    have hstep : ∀ j : Fin (i + 2),
-        Twist.coeff R d (Twist.homot R d i f) (Idx.face n s j) a
-          = Twist.coeff R d (Twist.hj R d j₁ i f)
-              (Idx.face n s j) a := fun j => by
-      by_cases hface : Twist.negSupp n a
-          ⊆ Idx.img n (Idx.face n s j)
-      · exact Twist.coeff_homot R d _ a hface hne f
-      · rw [Twist.coeff_of_not _ _ _ _ _ hface,
-          Twist.coeff_of_not _ _ _ _ _ hface]
-    simp_rw [hstep]
-    rw [← Twist.coeff_d]
-    have hdf : Twist.d R n d (i + 1) f = 0 := (LinearMap.mem_ker).mp hf
-    have key := Twist.coeff_d_homotopy_add_homotopy_d R d j₁ i s a hok.2 haj f
-    rwa [hdf, map_zero, Twist.coeff_zero, add_zero] at key
-  · rw [Twist.coeff, dite_eq_right hok, Twist.coeff, dite_eq_right hok]
-
-end Homot
-
 section HN
 
 variable {m : ℕ} (R : Type u) [CommRing R] (d : ℤ)
@@ -1650,29 +1491,6 @@ theorem GradedModule.ker_delta0_le (i : ℕ) :
   have hιker : πC i (ιC i h') = 0 :=
     LinearMap.mem_ker.mp (GradedModule.altC_exact σ i ▸ ⟨h', rfl⟩)
   rw [map_sub, hf₀, hιker, sub_zero]
-
-p2m_open_scoped "ProjSpaceCech.GradedModule" in
-
-theorem GradedModule.delta0_vanish_on_bdry (j : ℕ)
-    (z : ↥(LinearMap.ker (GradedModule.d D (j + 1))))
-    (hz : z.1 ∈ LinearMap.range (GradedModule.d D j)) :
-    GradedModule.delta0 σ (j + 1) z = 0 := by
-  classical
-  obtain ⟨w, hw⟩ := hz
-  obtain ⟨w', hw'⟩ := GradedModule.piC_surjective σ j w
-
-  have hπf : πC (j + 1) (GradedModule.d σ.F j w') = z.1 := by
-    rw [← LinearMap.comp_apply, ← GradedModule.Hom.cochainMap_comm, LinearMap.comp_apply, hw', hw]
-  obtain ⟨_, _, _, hany⟩ :=
-    Classical.choose_spec (GradedModule.snake_data σ (j + 1) z)
-  obtain ⟨h, hh⟩ := hany _ hπf
-  simp only [GradedModule.delta0, LinearMap.coe_mk, AddHom.coe_mk]
-  refine (Submodule.Quotient.mk_eq_zero _).mpr ⟨h,
-    GradedModule.iotaC_injective σ (j + 2) ?_⟩
-  have hsq : (GradedModule.d σ.F (j + 1)) ((GradedModule.d σ.F j) w') = 0 := by
-    have h0 := LinearMap.congr_fun (GradedModule.d_sq σ.F j) w'
-    rwa [LinearMap.comp_apply, LinearMap.zero_apply] at h0
-  simp only [Submodule.coe_subtype, hh, hsq, zero_add]
 
 namespace GradedModule p2m_export "ProjSpaceCech.GradedModule" "monMul monMul_add_apply monMul_mem_grade Frac Frac.supp_add sec sec.mk sec_mk_eq cochain d H Hom Hom.map_monMul Hom.secMap Hom.cochainMap Hom.cochainMap_comm Hom.cochainMapKer Presentation Presentation.kerIncl mk grade d_sq" namespace Presentation p2m_export "ProjSpaceCech.GradedModule.Presentation" "F K ker kerIncl surj mk hom" end GradedModule.Presentation
 p2m_open_scoped "ProjSpaceCech.GradedModule ProjSpaceCech.GradedModule.Presentation" in

@@ -65,10 +65,6 @@ lemma range_resProdMap :
     Set.range_eq_univ.mpr sq.isoPullback.hom.surjective, Set.image_univ, Scheme.Pullback.range_fst,
     Scheme.Opens.range_ι]
 
-lemma range_resProdMap' :
-    Set.range (resProdMap f V U hUV gV g hg) = ((pullback.fst f g) ⁻¹ᵁ U : (pullback f g).Opens) :=
-  range_resProdMap f V U hUV gV g hg
-
 end ResProd2
 
 variable {T : Scheme.{u}} (gV : T ⟶ V) (g : T ⟶ S)

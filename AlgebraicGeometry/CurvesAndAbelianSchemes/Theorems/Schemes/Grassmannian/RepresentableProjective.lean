@@ -1534,11 +1534,6 @@ noncomputable def secOf {A : Type} [CommRing A] [Algebra R A] (s : X.F A) : X.Se
 noncomputable def rd {A : Type} [CommRing A] [Algebra R A] (b : X.Sec A) (hb : b.1 = strMap R A) : X.F A :=
   (X.ev A).symm (Functor.OverTotal.toFibre (Over.mk (strMap R A)) b hb)
 
-lemma rd_secOf_eq_self {A : Type} [CommRing A] [Algebra R A] (s : X.F A) : X.rd (X.secOf s) rfl = s := by
-  change (X.ev A).symm _ = s
-  rw [Equiv.symm_apply_eq]
-  exact Functor.map_op_apply_eq_self _ (by simp) _
-
 lemma secOf_leftInverse_apply {A : Type} [CommRing A] [Algebra R A] (b : X.Sec A) (hb : b.1 = strMap R A) :
     X.secOf (X.rd b hb) = b := by
   change (⟨strMap R A, X.ev A ((X.ev A).symm _)⟩ : X.Sec A) = b

@@ -12,11 +12,6 @@ set_option maxHeartbeats 12800000
 
 section
 namespace IsLocalRing p2m_export "IsLocalRing" "ResidueField maximalIdeal residue_eq_zero_iff maximalIdeal.isMaximal residue_surjective of_injective residue" end IsLocalRing
-p2m_open_scoped "IsLocalRing" in
-theorem IsLocalRing.maximalIdeal_le {R : Type*} [CommSemiring R] [IsLocalRing R] {J : Ideal R}
-    (hJ : J ≠ ⊤) (h : IsLocalRing.maximalIdeal R ≤ J) :
-    J.IsMaximal :=
-  (IsLocalRing.maximalIdeal.isMaximal R).eq_of_le hJ h ▸ IsLocalRing.maximalIdeal.isMaximal R
 end
 namespace AlgebraicCurve
 p2m_export "AlgebraicCurve" "Place Place.FiniteResidue Place.ord Divisor HasPrincipalDivisors Pic0 Place.FiniteResidue.finite IsCurveOver HasCanonicalLocalResidueKStar algebraMap_mem_adicCompletionIntegers_iff exists_sub_mem_adicCompletionIntegers localResidueOnCompletion completionSection_nonempty_generic localResidue_eq_resStar"
@@ -347,24 +342,6 @@ namespace TateResidue
 p2m_export "ModularCurve.TateResidue" "finrankTrace tateComm tateCommRestrict tateCommRestrict_apply tateCommTrace tateComm_eq_of_commute adicIntegersKSubmod tateProj completionMulLeft tateRes TateCommutatorFinite TateResidueAgreement"
 p2m_open "ModularCurve.TateResidue ModularCurve"
 
-section FinrankTrace
-
-variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
-
-end FinrankTrace
-
-section TateComm
-
-variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
-
-end TateComm
-
-section TateFactoring
-
-variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
-
-end TateFactoring
-
 end ModularCurve.TateResidue
 
 end
@@ -512,23 +489,6 @@ private theorem _root_.AlgebraicCurve.Place.mem_iff_ord_nonneg {f : F} (hf : f �
 p2m_export "AlgebraicCurve.Place" "mem_iff_ord_nonneg"
 end SinglePlace
 
-section Restrict
-
-variable {K F F' : Type*} [Field K] [Field F] [Field F']
-  [Algebra K F'] [Algebra F F']
-
-variable (w : Place K F')
-
-variable [Algebra.IsIntegral F F']
-
-section RestrictDef
-
-variable [Algebra K F] [IsScalarTower K F F']
-
-end RestrictDef
-
-end Restrict
-
 end Place
 
 end AlgebraicCurve
@@ -667,34 +627,6 @@ scoped instance instIsAdicCompleteCompletionIdealAdicCompletionIntegers :
 
 end Henselian
 
-section Uniformizer
-
-variable {A : Type*} [CommRing A] [IsDedekindDomain A]
-  (K : Type*) [Field K] [Algebra A K] [IsFractionRing A K]
-  (v : IsDedekindDomain.HeightOneSpectrum A)
-
-end Uniformizer
-
-section DVR
-
-variable (R : Type*) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
-
-variable (K : Type*) [Field K] [Algebra R K] [IsFractionRing R K]
-
-end DVR
-
-section Cover
-
-end Cover
-
-section Consequences
-
-end Consequences
-
-section PadicCase
-
-end PadicCase
-
 end MazurTorsion
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_tateAgreement.MazurTorsion"
 
@@ -720,11 +652,6 @@ namespace Place
 p2m_export "AlgebraicCurve.Place" "ext ResidueField FiniteResidue heightOneSpectrum heightOneSpectrum_asIdeal adicValuation adicValuation_ne_zero ord ord_zero ord_mul ord_unit_smul_zpow exists_unit_mul_zpow FiniteResidue.finite algebraMap_mem' toValuationSubring mk DCoordGenerates uniformizer ord_uniformizer uniformizer_ne_zero localResidue localResidue_eq_zero_of_ord_nonneg restrict adicCompletion adicCompletionIntegers uniformizerSubring coe_uniformizerSubring uniformizerSubring_mem_maximalIdeal uniformizer_mem poleSubmodule mem_poleSubmodule mem_poleSubmodule_iff_ord"
 p2m_open "AlgebraicCurve.Place AlgebraicCurve"
 
-section AdicCompletion
-
-variable {K F : Type*} [Field K] [Field F] [Algebra K F] (V : Place K F)
-
-end AdicCompletion
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_tateAgreement.MazurTorsion"
 
 section Henselian
@@ -738,31 +665,10 @@ scoped instance isAdicComplete_adicCompletionIntegers₃ :
 end Henselian
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_tateAgreement.MazurTorsion"
 
-section WithValLevel
-
-variable {K F F' : Type*} [Field K] [Field F] [Field F'] [Algebra K F] [Algebra K F']
-variable (F)
-variable [Algebra F F'] [IsScalarTower K F F'] [Algebra.IsIntegral F F'] (W : Place K F')
-
-end WithValLevel
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_tateAgreement.MazurTorsion"
 
-section CompletionComap
-
-variable {K F F' : Type*} [Field K] [Field F] [Field F'] [Algebra K F] [Algebra K F']
-variable (F)
-variable [Algebra F F'] [IsScalarTower K F F'] [Algebra.IsIntegral F F'] (W : Place K F')
-
-end CompletionComap
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_tateAgreement.MazurTorsion"
 
-section Bridge
-
-variable {K F F' : Type*} [Field K] [Field F] [Field F'] [Algebra K F] [Algebra K F']
-variable (F)
-variable [Algebra F F'] [IsScalarTower K F F'] [Algebra.IsIntegral F F'] (W : Place K F')
-
-end Bridge
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_tateAgreement.MazurTorsion"
 
 end AlgebraicCurve.Place
@@ -799,46 +705,20 @@ p2m_open "ModularCurve.Ldgr36Si FermatProofs.S_AlgebraicCurve_tateAgreement.Modu
 p2m_open "ModularCurve.Ldgr36Rc FermatProofs.S_AlgebraicCurve_tateAgreement.ModularCurve.Ldgr36Rc"
 p2m_open "ModularCurve.Ldgr35Cs FermatProofs.S_AlgebraicCurve_tateAgreement.ModularCurve.Ldgr35Cs"
 
-section CompletionCarrier
-
-variable {K F : Type*} [Field K] [Field F] [Algebra K F]
-
-end CompletionCarrier
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_tateAgreement.MazurTorsion FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve.Place"
 
-section Inhabitant
-
-end Inhabitant
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_tateAgreement.MazurTorsion FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve.Place"
 
-section Stratum
-
-variable {K E : Type*} [Field K] [Field E] [Algebra K E] [HasCanonicalLocalResidueKStar K E]
-
-end Stratum
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_tateAgreement.MazurTorsion FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve.Place"
 
-section MovedCarrier
-
-variable {K K' F' : Type*} [Field K] [Field K'] [Field F']
-  [Algebra K K'] [Algebra K' F'] [Algebra K F'] [IsScalarTower K K' F']
-variable [HasCanonicalLocalResidueKStar K F']
-
-end MovedCarrier
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_tateAgreement.MazurTorsion FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve.Place"
 
-section CommittedPlace
-
-end CommittedPlace
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_tateAgreement.MazurTorsion FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve.Place"
 
 end ModularCurve.PlaceCompletion₃
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_tateAgreement.MazurTorsion FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve.Place"
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_tateAgreement.MazurTorsion FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve.Place"
 
-section AxiomAudit
-
-end AxiomAudit
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_tateAgreement.MazurTorsion FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve.Place"
 
 end
@@ -899,29 +779,13 @@ theorem t2_evalDepth_pow_uniformizer_mul_eq_zero (v : Place K F) :
 end Calculus
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_tateAgreement.MazurTorsion FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve.Place"
 
-section NumeratorDegreeRange
-
-variable {K : Type*} [Field K] [CharZero K]
-
-end NumeratorDegreeRange
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_tateAgreement.MazurTorsion FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve.Place"
 
-section RatProduction
-
-attribute [local instance 2000] RatFunc.instAlgebraOfPolynomial
-
-variable [HasCanonicalLocalResidueKStar ℚ (RatFunc ℚ)]
-variable [HasCanonicalLocalResidueKStar (AlgebraicClosure ℚ) (RatFunc (AlgebraicClosure ℚ))]
-
-end RatProduction
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_tateAgreement.MazurTorsion FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve.Place"
 
 end AlgebraicCurveConstructions
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_tateAgreement.MazurTorsion FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve.Place"
 
-section AxiomAudit
-
-end AxiomAudit
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_tateAgreement.MazurTorsion FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve.Place"
 
 end
@@ -1004,51 +868,14 @@ theorem localResidueOnCompletion_add (v : Place K E)
 end LocalResidueCompletion
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_tateAgreement.MazurTorsion FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve.Place"
 
-section CompletionTraceAt
-
-variable {K : Type*} [Field K] {F : Type*} [Field F] [Algebra K F]
-variable {E : Type*} [Field E] [Algebra K E] [Algebra E F] [IsScalarTower K E F]
-variable [Algebra.IsIntegral E F] [HasPrincipalDivisors K E] [HasPrincipalDivisors K F]
-
-end CompletionTraceAt
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_tateAgreement.MazurTorsion FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve.Place"
 
-section LocalPowerBasis
-
-variable (K F : Type*) [Field K] [Field F] [Algebra K F]
-variable (E : Type*) [Field E] [Algebra K E] [Algebra E F] [IsScalarTower K E F]
-variable [HasCanonicalLocalResidueKStar K E] [HasCanonicalLocalResidueKStar K F]
-variable [Algebra.IsIntegral E F]
-
-end LocalPowerBasis
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_tateAgreement.MazurTorsion FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve.Place"
 
-section CompletionTraceSum
-
-variable (K F : Type*) [Field K] [Field F] [Algebra K F]
-variable (E : Type*) [Field E] [Algebra K E] [Algebra E F] [IsScalarTower K E F]
-variable [Algebra.IsIntegral E F]
-
-end CompletionTraceSum
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_tateAgreement.MazurTorsion FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve.Place"
 
-section EffectiveBaseDescent
-
-variable (K F : Type*) [Field K] [Field F] [Algebra K F]
-variable (E : Type*) [Field E] [Algebra K E] [Algebra E F] [IsScalarTower K E F]
-variable [Algebra.IsIntegral E F]
-
-end EffectiveBaseDescent
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_tateAgreement.MazurTorsion FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve.Place"
 
-section MainReduction
-
-variable {K F : Type*} [Field K] [Field F] [Algebra K F]
-variable {E : Type*} [Field E] [Algebra K E] [Algebra E F] [IsScalarTower K E F]
-variable [HasCanonicalLocalResidueKStar K E] [HasCanonicalLocalResidueKStar K F]
-variable [Algebra.IsIntegral E F] [FiniteDimensional E F]
-
-end MainReduction
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_tateAgreement.MazurTorsion FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve.Place"
 
 end AlgebraicCurve
@@ -1117,24 +944,8 @@ theorem range_tateProj : LinearMap.range (tateProj u) = adicIntegersKSubmod u :=
 end TateProj
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_tateAgreement.MazurTorsion FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve.Place"
 
-section TateResDef
-
-variable {K L : Type*} [Field K] [Field L] [Algebra K L] (u : Place K L)
-
-end TateResDef
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_tateAgreement.MazurTorsion FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve.Place"
 
-section TateAtoms
-
-variable (K L : Type*) [Field K] [Field L] [Algebra K L]
-
-variable [HasCanonicalLocalResidueKStar K L]
-
-variable (F E : Type*) [Field F] [Algebra K F] [Field E] [Algebra K E]
-variable [Algebra E F] [IsScalarTower K E F] [Algebra.IsIntegral E F]
-variable [HasCanonicalLocalResidueKStar K F] [HasCanonicalLocalResidueKStar K E]
-
-end TateAtoms
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_tateAgreement.MazurTorsion FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve.Place"
 
 end ModularCurve.TateResidue
@@ -1289,24 +1100,12 @@ theorem isOpen_setOf_valued_le {γ : ℤᵐ⁰} (hγ : γ ≠ 0) :
 end adicCompletion
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_tateAgreement.MazurTorsion FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve.Place"
 
-section NumberField
-
-p2m_open "NumberField FermatProofs.S_AlgebraicCurve_tateAgreement.NumberField"
-
-variable (F : Type*) [Field F] [NumberField F] (w : HeightOneSpectrum (𝓞 F))
-
-end NumberField
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_tateAgreement.MazurTorsion FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve.Place"
 
 end IsDedekindDomain.HeightOneSpectrum
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_tateAgreement.MazurTorsion FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve.Place"
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_tateAgreement.MazurTorsion FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve.Place"
 
-section AxiomAudit
-
-p2m_open "IsDedekindDomain.HeightOneSpectrum FermatProofs.S_AlgebraicCurve_tateAgreement.IsDedekindDomain.HeightOneSpectrum"
-
-end AxiomAudit
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_tateAgreement.MazurTorsion FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve.Place"
 
 end
@@ -2932,25 +2731,10 @@ namespace TateResidue
 p2m_export "ModularCurve.TateResidue" "finrankTrace tateComm tateCommRestrict tateCommRestrict_apply tateCommTrace tateComm_eq_of_commute adicIntegersKSubmod tateProj completionMulLeft tateRes TateCommutatorFinite TateResidueAgreement"
 p2m_open "ModularCurve.TateResidue ModularCurve"
 
-section Additivity
-
-variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
-
-end Additivity
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_tateAgreement.MazurTorsion FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_tateAgreement.ModularCurve FermatProofs.S_AlgebraicCurve_tateAgreement.ModularCurve.PlaceCompletionComparison FermatProofs.S_AlgebraicCurve_tateAgreement.ModularCurve.TateResidue"
 
-section TateCommAddFst
-
-variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
-
-end TateCommAddFst
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_tateAgreement.MazurTorsion FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_tateAgreement.ModularCurve FermatProofs.S_AlgebraicCurve_tateAgreement.ModularCurve.PlaceCompletionComparison FermatProofs.S_AlgebraicCurve_tateAgreement.ModularCurve.TateResidue"
 
-section TateResAddFst
-
-variable {K L : Type*} [Field K] [Field L] [Algebra K L] (u : Place K L)
-
-end TateResAddFst
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_tateAgreement.MazurTorsion FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_tateAgreement.ModularCurve FermatProofs.S_AlgebraicCurve_tateAgreement.ModularCurve.PlaceCompletionComparison FermatProofs.S_AlgebraicCurve_tateAgreement.ModularCurve.TateResidue"
 
 section CohenSection
@@ -3234,52 +3018,12 @@ theorem localResidueCompletion_smul
 end LinearWrappers
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_tateAgreement.MazurTorsion FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_tateAgreement.ModularCurve FermatProofs.S_AlgebraicCurve_tateAgreement.ModularCurve.PlaceCompletionComparison FermatProofs.S_AlgebraicCurve_tateAgreement.ModularCurve.TateResidue"
 
-section OrdCompatibility
-
-variable (K F : Type*) [Field K] [Field F] [Algebra K F]
-variable (E : Type*) [Field E] [Algebra K E] [Algebra E F] [IsScalarTower K E F]
-variable [Algebra.IsIntegral E F]
-variable [HasCanonicalLocalResidueKStar K E] [HasCanonicalLocalResidueKStar K F]
-
-variable {K F E}
-variable [HasPrincipalDivisors K E] [HasPrincipalDivisors K F] [FiniteDimensional E F]
-variable [Nontrivial Ω[E⁄K]]
-
-end OrdCompatibility
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_tateAgreement.MazurTorsion FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_tateAgreement.ModularCurve FermatProofs.S_AlgebraicCurve_tateAgreement.ModularCurve.PlaceCompletionComparison FermatProofs.S_AlgebraicCurve_tateAgreement.ModularCurve.TateResidue"
 
-section Recursion
-
-variable {K F : Type*} [Field K] [Field F] [Algebra K F]
-variable {E : Type*} [Field E] [Algebra K E] [Algebra E F] [IsScalarTower K E F]
-variable [Algebra.IsIntegral E F]
-variable [HasCanonicalLocalResidueKStar K E] [HasCanonicalLocalResidueKStar K F]
-variable [HasPrincipalDivisors K E] [HasPrincipalDivisors K F] [FiniteDimensional E F]
-variable [Nontrivial Ω[E⁄K]]
-
-variable [Nontrivial Ω[F⁄K]]
-
-end Recursion
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_tateAgreement.MazurTorsion FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_tateAgreement.ModularCurve FermatProofs.S_AlgebraicCurve_tateAgreement.ModularCurve.PlaceCompletionComparison FermatProofs.S_AlgebraicCurve_tateAgreement.ModularCurve.TateResidue"
 
-section LaurentMonomials₂
-
-variable (K F : Type*) [Field K] [Field F] [Algebra K F]
-variable (E : Type*) [Field E] [Algebra K E] [Algebra E F] [IsScalarTower K E F]
-variable [Algebra.IsIntegral E F]
-variable [HasCanonicalLocalResidueKStar K E] [HasCanonicalLocalResidueKStar K F]
-
-end LaurentMonomials₂
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_tateAgreement.MazurTorsion FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_tateAgreement.ModularCurve FermatProofs.S_AlgebraicCurve_tateAgreement.ModularCurve.PlaceCompletionComparison FermatProofs.S_AlgebraicCurve_tateAgreement.ModularCurve.TateResidue"
 
-section Engine
-
-variable {K F : Type*} [Field K] [Field F] [Algebra K F]
-variable {E : Type*} [Field E] [Algebra K E] [Algebra E F] [IsScalarTower K E F]
-variable [Algebra.IsIntegral E F]
-variable [HasCanonicalLocalResidueKStar K E] [HasCanonicalLocalResidueKStar K F]
-
-end Engine
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_tateAgreement.MazurTorsion FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_tateAgreement.ModularCurve FermatProofs.S_AlgebraicCurve_tateAgreement.ModularCurve.PlaceCompletionComparison FermatProofs.S_AlgebraicCurve_tateAgreement.ModularCurve.TateResidue"
 
 end ModularCurve.LocalResidueCompletionSmul
@@ -3719,12 +3463,6 @@ theorem exists_approximant (v : Place K F) (S : CompletionResidueSection v)
         rw [Nat.zero_add] at hsh
         rw [hsh, aCoeff_zero, completionResidueMap_algebraMap, hn, sub_self]
 
-section Separability
-
-variable [HasCanonicalLocalResidueKStar K F]
-variable (v : Place K F) [v.DCoordGenerates] [Nontrivial Ω[F⁄K]]
-
-end Separability
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_tateAgreement.MazurTorsion FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_tateAgreement.ModularCurve FermatProofs.S_AlgebraicCurve_tateAgreement.ModularCurve.PlaceCompletionComparison FermatProofs.S_AlgebraicCurve_tateAgreement.ModularCurve.TateResidue"
 
 attribute [local instance 2000] RatFunc.instAlgebraOfPolynomial

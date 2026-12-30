@@ -39,14 +39,4 @@ def GaloisRepUnramifiedAt (W' : Affine R) (n : ℕ) (q : ℕ) : Prop :=
 
 end WeierstrassCurve.Affine.Point
 
-namespace FreyPackage
-
-open WeierstrassCurve.Affine.Point
-
-def GaloisRepUnramifiedAt (P : FreyPackage) (q : ℕ) : Prop :=
-  WeierstrassCurve.Affine.Point.GaloisRepUnramifiedAt (K := AlgebraicClosure ℚ) ℚ
-    P.freyCurve P.p q
-
-end FreyPackage
-
 end

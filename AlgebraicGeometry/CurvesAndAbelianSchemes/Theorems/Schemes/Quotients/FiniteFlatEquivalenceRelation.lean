@@ -77,15 +77,6 @@ variable (hequiv : ∀ T : Scheme.{u},
   _root_.Equivalence fun x y : T ⟶ X => ∃ φ : T ⟶ R, φ ≫ s = x ∧ φ ≫ t = y)
 include hequiv
 
-theorem W'_le : W' s t U ≤ U := by
-  intro w hw
-  have hw' : w ∈ W' s t U := hw
-  rw [mem_W'_iff] at hw'
-  obtain ⟨e, hes, het⟩ := (hequiv X).refl (𝟙 X)
-  have h1 : s (e w) = w := by rw [← Scheme.Hom.comp_apply, hes]; rfl
-  have h2 : t (e w) = w := by rw [← Scheme.Hom.comp_apply, het]; rfl
-  simpa [h2] using (hw' (e w) h2).2
-
 theorem cls_subset_W' {x : X} (hx : cls s t x ⊆ (U : Set X)) : cls s t x ⊆ (W' s t U : Set X) := by
   intro w' hw'
   change w' ∈ W' s t U
@@ -910,13 +901,6 @@ scoped instance epi_overlapProjection_restrict (x y : X) (O : (V s t W hinv loc 
   have : LocallyOfFinitePresentation (pV loc x y ∣_ O) := h.2.2.1
   have : Surjective (pV loc x y ∣_ O) := h.2.2.2.1
   infer_instance
-
-lemma ι_mem_preimage_V {x y z : X} (u : ↑(ploc s t W hinv loc x ⁻¹ᵁ V s t W hinv loc x y))
-    (hu : ((ploc s t W hinv loc x ⁻¹ᵁ V s t W hinv loc x y).ι ≫ ploc s t W hinv loc x) u ∈
-      V s t W hinv loc x z) :
-    (ploc s t W hinv loc x ⁻¹ᵁ V s t W hinv loc x y).ι u ∈
-      ploc s t W hinv loc x ⁻¹ᵁ V s t W hinv loc x z :=
-  hu
 
 lemma core_t_inter (x y z : X) :
     (V s t W hinv loc x y).ι ⁻¹ᵁ (V s t W hinv loc x z) ≤

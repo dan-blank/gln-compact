@@ -20,10 +20,6 @@ variable {G : Type} [Group G] {W : Type} [MulAction G W] {𝒯 : SimpleGraph W}
 instance GraphAction.subgroup (H : Subgroup G) [GraphAction G 𝒯] : GraphAction H 𝒯 :=
   ⟨fun h _ _ hadj => GraphAction.smul_adj (h : G) hadj⟩
 
-theorem GraphAction.of_compHom {G' : Type} [Group G'] (φ : G' →* G) [GraphAction G 𝒯] :
-    @GraphAction G' _ W (MulAction.compHom W φ) 𝒯 :=
-  @GraphAction.mk G' _ W (MulAction.compHom W φ) 𝒯 fun g _ _ hadj => GraphAction.smul_adj (φ g) hadj
-
 end _root_.CerednikDrinfeld.Mumford
 
 variable {R : Type} [CommRing R] {K : Type} [Field K] [Algebra R K]
@@ -51,12 +47,6 @@ theorem scalar_eq_scalarGL (c : Kˣ) : Matrix.GeneralLinearGroup.scalar (Fin 2) 
 theorem scalar_smul_vertex (c : Kˣ) (v : Vertex R K) : Matrix.GeneralLinearGroup.scalar (Fin 2) c • v = v := by
   rw [scalar_eq_scalarGL]
   exact isFixedVertex_scalarGL c v
-
-theorem scalar_mem_ker_vertPermHom (c : Kˣ) :
-    Matrix.GeneralLinearGroup.scalar (Fin 2) c ∈ (vertPermHom R K).ker := by
-  rw [MonoidHom.mem_ker]
-  ext x
-  simp [scalar_smul_vertex]
 
 instance instMulActionPGLVertex : MulAction (Matrix.ProjGenLinGroup (Fin 2) K) (Vertex R K) :=
   Matrix.ProjGenLinGroup.mulActionOfGL fun c v => scalar_smul_vertex c v

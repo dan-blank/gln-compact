@@ -154,17 +154,10 @@ theorem ext_ringOf {W : Scheme.{0}} {B : CommRingCat.{0}} {g₁ g₂ : W ⟶ Spe
   apply ext_of_isAffine
   simpa [ringOf, Iso.cancel_iso_inv_left] using h
 
-theorem toSpec_ringOf {W : Scheme.{0}} {B : CommRingCat.{0}} (g : W ⟶ Spec B) : toSpec (ringOf g) = g :=
-  ext_ringOf (ringOf_toSpec _)
-
 theorem ringOf_comp_specMap {W : Scheme.{0}} {B B' : CommRingCat.{0}} (g : W ⟶ Spec B) (u : B' ⟶ B) :
     ringOf (g ≫ Spec.map u) = u ≫ ringOf g := by
   simp only [ringOf, Scheme.Hom.comp_appTop]
   rw [← Category.assoc, ← Scheme.ΓSpecIso_inv_naturality, Category.assoc]
-
-theorem ringOf_precomp {W W' : Scheme.{0}} {B : CommRingCat.{0}} (m : W' ⟶ W) (g : W ⟶ Spec B) :
-    ringOf (m ≫ g) = ringOf g ≫ m.appTop := by
-  simp only [ringOf, Scheme.Hom.comp_appTop, Category.assoc]
 
 end RingOf
 p2m_reactivate "FermatProofs.S_AlgebraicGeometry_exists_intermediateField_finiteDimensional_comp_pullback_map_eq_of_isAlgebraic.FinSubfield"

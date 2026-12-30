@@ -48,13 +48,6 @@ def KernelTrivial (𝓛 : A.Modules) : Prop :=
         ((Scheme.Modules.pullback (sliceAt f x)).obj (mumfordBundle f L 𝓛)) (𝟙_ ((pullback f t).Modules)) →
       x = L.one t
 
-def KernelIsTwoTorsion (𝓛 : A.Modules) : Prop :=
-  ∀ (R : Type u) [CommRing R] (t : Spec (CommRingCat.of R) ⟶ Spec (CommRingCat.of S))
-    (x : SchemeHomOver t f),
-    LocIsoOnBase (pullback.snd f t)
-        ((Scheme.Modules.pullback (sliceAt f x)).obj (mumfordBundle f L 𝓛)) (𝟙_ ((pullback f t).Modules)) ↔
-      L.mul t x x = L.one t
-
 def RosatiCompatible (𝓛 : A.Modules) {I : Type v} (ι : I → (A ⟶ A)) (hι : ∀ b, ι b ≫ f = f) (star : I → I) : Prop :=
   ∀ b : I,
     LocIsoOnBase (pullback.fst f f ≫ f)

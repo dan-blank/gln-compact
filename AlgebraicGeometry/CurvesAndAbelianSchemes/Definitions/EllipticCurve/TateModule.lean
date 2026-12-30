@@ -200,18 +200,6 @@ theorem rep_sub_mem_of_apply_eq (g : G) (x : TateModule p M) (n : ℕ)
 
 end action
 
-theorem smul_apply_eq_smul [Module ℤ_[p] M] (a : ℤ_[p]) (x : TateModule p M) (n : ℕ) :
-    ((a • x : TateModule p M) : ℕ → M) n = a • (x : ℕ → M) n := by
-  obtain ⟨c, hc⟩ := Ideal.mem_span_singleton'.1 (PadicInt.appr_spec n a)
-  have ha : a = ((a.appr n : ℕ) : ℤ_[p]) + c * (p ^ n : ℕ) := by
-    rw [Nat.cast_pow, hc, add_sub_cancel]
-  have hkill : ((p ^ n : ℕ) : ℤ_[p]) • (x : ℕ → M) n = 0 := by
-    rw [Nat.cast_smul_eq_nsmul, ← natCast_zsmul]
-    exact torsion x n
-  conv_rhs => rw [ha]
-  rw [add_smul, mul_smul, hkill, smul_zero, add_zero, Nat.cast_smul_eq_nsmul, smul_apply,
-    natCast_zsmul]
-
 section TateModuleInstances
 
 noncomputable example [Module ℤ_[p] M] : SMul ℤ_[p] (TateModule p M) := inferInstance
@@ -253,29 +241,7 @@ noncomputable def padicIntToRingLevel (hp : (p : 𝒪) ∈ maximalIdeal 𝒪) (n
     ℤ_[p] →+* 𝒪 ⧸ maximalIdeal 𝒪 ^ n :=
   (ZMod.castHom (ringChar_quotient_dvd 𝒪 p hp n) (𝒪 ⧸ maximalIdeal 𝒪 ^ n)).comp (PadicInt.toZModPow n)
 
-theorem factorPow_comp_padicIntToRingLevel (hp : (p : 𝒪) ∈ maximalIdeal 𝒪) {m n : ℕ} (hle : m ≤ n) :
-    (Ideal.Quotient.factorPow (maximalIdeal 𝒪) hle).comp (padicIntToRingLevel 𝒪 p hp n) =
-      padicIntToRingLevel 𝒪 p hp m := by
-  rw [padicIntToRingLevel, padicIntToRingLevel, ← PadicInt.zmod_cast_comp_toZModPow m n hle,
-    ← RingHom.comp_assoc, ← RingHom.comp_assoc]
-  congr 1
-  exact Subsingleton.elim _ _
-
 variable [IsAdicComplete (maximalIdeal 𝒪) 𝒪]
-
-noncomputable def padicIntToRing (hp : (p : 𝒪) ∈ maximalIdeal 𝒪) : ℤ_[p] →+* 𝒪 :=
-  IsAdicComplete.liftRingHom (maximalIdeal 𝒪) (padicIntToRingLevel 𝒪 p hp)
-    (fun hle => factorPow_comp_padicIntToRingLevel 𝒪 p hp hle)
-
-theorem isLocalHom_padicIntToRing (hp : (p : 𝒪) ∈ maximalIdeal 𝒪) :
-    IsLocalHom (padicIntToRing 𝒪 p hp) := by
-  refine ⟨fun a ha => ?_⟩
-  by_contra hna
-  have hmem : a ∈ maximalIdeal ℤ_[p] := hna
-  rw [PadicInt.maximalIdeal_eq_span_p, Ideal.mem_span_singleton] at hmem
-  obtain ⟨b, rfl⟩ := hmem
-  rw [map_mul, map_natCast] at ha
-  exact (IsLocalRing.mem_maximalIdeal _).1 (Ideal.mul_mem_right _ _ hp) ha
 
 end GaloisRep
 
@@ -284,11 +250,6 @@ namespace TateModule
 open Submodule
 
 variable {p : ℕ} {M : Type} [AddCommGroup M]
-
-theorem mem_torsionBy_add {n : ℕ} {m : M} (hm : m ∈ torsionBy ℤ M ((p ^ n : ℕ) : ℤ)) (k : ℕ) :
-    m ∈ torsionBy ℤ M ((p ^ (n + k) : ℕ) : ℤ) := by
-  rw [mem_torsionBy_iff] at hm ⊢
-  rw [pow_add, Nat.cast_mul, mul_comm, mul_smul, hm, smul_zero]
 
 theorem smul_mem_torsionBy_of_mem_succ {n : ℕ} {m : M} (hm : m ∈ torsionBy ℤ M ((p ^ (n + 1) : ℕ) : ℤ)) :
     ((p : ℕ) : ℤ) • m ∈ torsionBy ℤ M ((p ^ n : ℕ) : ℤ) := by
@@ -355,13 +316,6 @@ theorem mulP_surjective (hcard : ∀ n : ℕ, Nat.card (torsionBy ℤ M ((p ^ n 
   rw [← AddMonoidHom.range_eq_top]
   exact AddSubgroup.eq_top_of_card_eq _ hrange
 
-theorem exists_smul_eq_of_mem_torsionBy
-    (hcard : ∀ n : ℕ, Nat.card (torsionBy ℤ M ((p ^ n : ℕ) : ℤ)) = (p ^ n) ^ 2) {n : ℕ} {m : M}
-    (hm : m ∈ torsionBy ℤ M ((p ^ n : ℕ) : ℤ)) :
-    ∃ m' ∈ torsionBy ℤ M ((p ^ (n + 1) : ℕ) : ℤ), ((p : ℕ) : ℤ) • m' = m := by
-  obtain ⟨m', hm'⟩ := mulP_surjective hcard n ⟨m, hm⟩
-  exact ⟨m', m'.2, congrArg Subtype.val hm'⟩
-
 noncomputable def liftAux
     (next : (k : ℕ) → torsionBy ℤ M ((p ^ k : ℕ) : ℤ) → torsionBy ℤ M ((p ^ (k + 1) : ℕ) : ℤ))
     (n : ℕ) (m : torsionBy ℤ M ((p ^ n : ℕ) : ℤ)) : (j : ℕ) → torsionBy ℤ M ((p ^ (n + j) : ℕ) : ℤ)
@@ -427,11 +381,6 @@ theorem proj_surjective (hcard : ∀ n : ℕ, Nat.card (torsionBy ℤ M ((p ^ n 
   change liftFun next n ⟨m, hm⟩ n = m
   rw [liftFun_of_le le_rfl, coe_liftAux_congr (Nat.sub_self n)]
   rfl
-
-theorem range_proj (hcard : ∀ n : ℕ, Nat.card (torsionBy ℤ M ((p ^ n : ℕ) : ℤ)) = (p ^ n) ^ 2) (n : ℕ) :
-    Set.range (proj p M n) = torsionBy ℤ M ((p ^ n : ℕ) : ℤ) := by
-  ext m
-  exact ⟨fun ⟨x, hx⟩ => hx ▸ proj_mem_torsionBy n x, fun hm => proj_surjective hcard n m hm⟩
 
 end Counting
 
@@ -782,45 +731,7 @@ variable (𝒪 : Type) [CommRing 𝒪] [IsLocalRing 𝒪] (p : ℕ) [Fact p.Prim
 @[simp] theorem padicIntToRingLevel_apply (hp : (p : 𝒪) ∈ maximalIdeal 𝒪) (n : ℕ) (a : ℤ_[p]) :
     padicIntToRingLevel 𝒪 p hp n a = ZMod.cast (PadicInt.toZModPow n a) := rfl
 
-theorem padicIntToRingLevel_natCast (hp : (p : 𝒪) ∈ maximalIdeal 𝒪) (n c : ℕ) :
-    padicIntToRingLevel 𝒪 p hp n c = c :=
-  map_natCast _ c
-
 variable [IsAdicComplete (maximalIdeal 𝒪) 𝒪]
-
-theorem mk_comp_padicIntToRing (hp : (p : 𝒪) ∈ maximalIdeal 𝒪) (n : ℕ) :
-    (Ideal.Quotient.mk (maximalIdeal 𝒪 ^ n)).comp (padicIntToRing 𝒪 p hp) =
-      padicIntToRingLevel 𝒪 p hp n :=
-  IsAdicComplete.mk_comp_liftRingHom (maximalIdeal 𝒪) _ _ n
-
-theorem mk_padicIntToRing (hp : (p : 𝒪) ∈ maximalIdeal 𝒪) (n : ℕ) (a : ℤ_[p]) :
-    Ideal.Quotient.mk (maximalIdeal 𝒪 ^ n) (padicIntToRing 𝒪 p hp a) =
-      padicIntToRingLevel 𝒪 p hp n a :=
-  IsAdicComplete.mk_liftRingHom (maximalIdeal 𝒪) _ _ n a
-
-theorem eq_padicIntToRing (hp : (p : 𝒪) ∈ maximalIdeal 𝒪) {φ : ℤ_[p] →+* 𝒪}
-    (hφ : ∀ n, (Ideal.Quotient.mk (maximalIdeal 𝒪 ^ n)).comp φ = padicIntToRingLevel 𝒪 p hp n) :
-    φ = padicIntToRing 𝒪 p hp :=
-  IsAdicComplete.eq_liftRingHom (maximalIdeal 𝒪) _ _ φ hφ
-
-omit [IsAdicComplete (maximalIdeal 𝒪) 𝒪] in
-
-theorem mk_comp_eq_padicIntToRingLevel_iff (hp : (p : 𝒪) ∈ maximalIdeal 𝒪) (φ : ℤ_[p] →+* 𝒪) (n : ℕ) :
-    (Ideal.Quotient.mk (maximalIdeal 𝒪 ^ n)).comp φ = padicIntToRingLevel 𝒪 p hp n ↔
-      ∀ a : ℤ_[p], φ a - (a.appr n : 𝒪) ∈ maximalIdeal 𝒪 ^ n := by
-  constructor
-  · intro h a
-    have ha := RingHom.congr_fun h a
-    rw [RingHom.comp_apply, padicIntToRingLevel_apply, TateModule.toZModPow_eq_appr,
-      ZMod.cast_natCast (ringChar_quotient_dvd 𝒪 p hp n), ← map_natCast (Ideal.Quotient.mk _),
-      Ideal.Quotient.eq] at ha
-    exact ha
-  · intro h
-    refine RingHom.ext fun a => ?_
-    rw [RingHom.comp_apply, padicIntToRingLevel_apply, TateModule.toZModPow_eq_appr,
-      ZMod.cast_natCast (ringChar_quotient_dvd 𝒪 p hp n), ← map_natCast (Ideal.Quotient.mk _),
-      Ideal.Quotient.eq]
-    exact h a
 
 end GaloisRep
 
@@ -831,15 +742,6 @@ variable (p : ℕ) [Fact p.Prime]
 theorem natCast_mem_maximalIdeal : (p : ℤ_[p]) ∈ maximalIdeal ℤ_[p] := by
   rw [maximalIdeal_eq_span_p]
   exact Ideal.mem_span_singleton_self _
-
-theorem padicIntToRing_self :
-    GaloisRep.padicIntToRing ℤ_[p] p (natCast_mem_maximalIdeal p) = RingHom.id ℤ_[p] := by
-  symm
-  refine GaloisRep.eq_padicIntToRing ℤ_[p] p (natCast_mem_maximalIdeal p) fun n => ?_
-  rw [GaloisRep.mk_comp_eq_padicIntToRingLevel_iff]
-  intro a
-  rw [RingHom.id_apply, maximalIdeal_eq_span_p, Ideal.span_singleton_pow]
-  exact appr_spec n a
 
 end PadicInt
 

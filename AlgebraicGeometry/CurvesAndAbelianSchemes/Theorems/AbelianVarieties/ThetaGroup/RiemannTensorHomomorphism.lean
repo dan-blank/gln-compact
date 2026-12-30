@@ -5,7 +5,7 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModulePullback
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.RiemannForm.ConstantScalarTensor
 section
 namespace FermatProofs.S_AlgebraicGeometry_RiemannForm_thetaGroup_exists_monoidHom_tensor_pt_eq_and_isScalarElt_mul
-attribute [-simp] AlgebraicGeometry.Scheme.Modules.tensorPow_zero AlgebraicGeometry.Scheme.Modules.tensorPow_succ AlgebraicGeometry.Scheme.Modules.tensorSections_zero_right AlgebraicGeometry.Scheme.Modules.map_unitSection AlgebraicGeometry.Scheme.Modules.tensorSectionsBilin_apply AlgebraicGeometry.Scheme.Modules.tensorPowSection_zero AlgebraicGeometry.Scheme.Modules.tensorSections_zero_left AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_neg AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_zero AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_sub AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_add
+attribute [-simp] AlgebraicGeometry.Scheme.Modules.tensorPow_zero AlgebraicGeometry.Scheme.Modules.tensorPow_succ AlgebraicGeometry.Scheme.Modules.tensorSections_zero_right AlgebraicGeometry.Scheme.Modules.map_unitSection AlgebraicGeometry.Scheme.Modules.tensorSectionsBilin_apply AlgebraicGeometry.Scheme.Modules.tensorPowSection_zero AlgebraicGeometry.Scheme.Modules.tensorSections_zero_left AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_zero AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_sub AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_add
 
 set_option autoImplicit false
 
@@ -225,9 +225,6 @@ variable (L : RelativeGroupLaw k f) (hc : L.IsCommutative) (M N : A.Modules)
 def fiberProd : Subgroup (thetaGroup f L hc M × thetaGroup f L hc N) :=
   ((thetaGroup.pt f L hc M).comp (MonoidHom.fst _ _)).eqLocus ((thetaGroup.pt f L hc N).comp (MonoidHom.snd _ _))
 
-theorem mem_fiberProd (p : thetaGroup f L hc M × thetaGroup f L hc N) :
-    p ∈ fiberProd f L hc M N ↔ thetaGroup.pt f L hc M p.1 = thetaGroup.pt f L hc N p.2 := Iff.rfl
-
 theorem base_eq_base (g : thetaGroup f L hc M) (h : thetaGroup f L hc N)
     (e : thetaGroup.pt f L hc M g = thetaGroup.pt f L hc N h) : h.1.1.hom.base = g.1.1.hom.base := by
   have e' : h.1.2 = g.1.2 := by simpa only [thetaGroup.pt_apply] using e.symm
@@ -244,9 +241,6 @@ def tauHom : fiberProd f L hc M N →* thetaGroup f L hc (M ⊗ N) :=
 
 theorem pt_tau (p : fiberProd f L hc M N) :
     thetaGroup.pt f L hc (M ⊗ N) (tau f L hc M N p) = thetaGroup.pt f L hc M p.1.1 := rfl
-
-theorem pt_tau' (p : fiberProd f L hc M N) :
-    thetaGroup.pt f L hc (M ⊗ N) (tau f L hc M N p) = thetaGroup.pt f L hc N p.1.2 := p.2
 
 theorem isScalarElement_tau (p : fiberProd f L hc M N) (c d : k)
     (hg : thetaGroup.IsScalarElement f L hc M p.1.1 c) (hh : thetaGroup.IsScalarElement f L hc N p.1.2 d) :
@@ -288,7 +282,7 @@ end FermatProofs
 end
 section
 attribute [-instance] PresheafOfModules.PullbackMonoidal.pullback_monoidal PresheafOfModules.PullbackMonoidal.isIso_δ PresheafOfModules.pushforward_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_η PresheafOfModules.free_monoidal PresheafOfModules.restrictScalars_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_pullback_oplax_tensorator PresheafOfModules.pullback_oplaxMonoidal PresheafOfModules.PullbackMonoidal.instPreservesColimitsOfSizeCompOppositeCommRingCatRingCatForget₂RingHomCarrierCarrierPb PresheafOfModules.pullback_monoidal' AlgebraicGeometry.Scheme.Modules.preservesBinaryProducts_opensMap AlgebraicGeometry.Scheme.Modules.pullback_monoidal AlgebraicGeometry.Scheme.Modules.sheafify_isLocalization' AlgebraicGeometry.Scheme.Modules.preservesTerminal_opensMap AlgebraicGeometry.Scheme.Modules.pullback₀_monoidal AlgebraicGeometry.Scheme.Modules.preservesFiniteProducts_opensMap AlgebraicGeometry.Scheme.Modules.instLiftingPresheafOfModulesSheafifyPresheafWOpensCarrierCarrierCommRingCatGrothendieckTopologyObjFunctorOppositeIsSheafSheafCompPullback₀Pullback
-attribute [-simp] PresheafOfModules.freeεIso_hom_app PresheafOfModules.freeμIso_hom_app AlgebraicGeometry.Scheme.Modules.tensorPow_zero AlgebraicGeometry.Scheme.Modules.tensorPow_succ AlgebraicGeometry.Scheme.Modules.tensorSections_zero_right AlgebraicGeometry.Scheme.Modules.map_unitSection AlgebraicGeometry.Scheme.Modules.tensorSectionsBilin_apply AlgebraicGeometry.Scheme.Modules.tensorPowSection_zero AlgebraicGeometry.Scheme.Modules.tensorSections_zero_left AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_neg AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_zero AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_sub AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_add
+attribute [-simp] PresheafOfModules.freeεIso_hom_app PresheafOfModules.freeμIso_hom_app AlgebraicGeometry.Scheme.Modules.tensorPow_zero AlgebraicGeometry.Scheme.Modules.tensorPow_succ AlgebraicGeometry.Scheme.Modules.tensorSections_zero_right AlgebraicGeometry.Scheme.Modules.map_unitSection AlgebraicGeometry.Scheme.Modules.tensorSectionsBilin_apply AlgebraicGeometry.Scheme.Modules.tensorPowSection_zero AlgebraicGeometry.Scheme.Modules.tensorSections_zero_left AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_zero AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_sub AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_add
 
 set_option autoImplicit false
 

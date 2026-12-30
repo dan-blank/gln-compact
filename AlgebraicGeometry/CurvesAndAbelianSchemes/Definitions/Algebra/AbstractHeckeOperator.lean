@@ -119,16 +119,6 @@ noncomputable def HeckeOperator_toFun (a : fixedPoints V A) : fixedPoints U A :=
       exact Function.Injective.injOn Function.injective_id
     ⟩
 
-noncomputable def HeckeOperator_addMonoidHom : fixedPoints V A →+ fixedPoints U A where
-  toFun := HeckeOperator_toFun h
-  map_zero' := by
-    ext
-    simp [HeckeOperator_toFun]
-  map_add' a b := by
-    ext
-    simp only [HeckeOperator_toFun, FixedPoints.coe_add, smul_add,
-      finsum_mem_add_distrib (h.image Quotient.out)]
-
 variable {R : Type*} [Ring R] [Module R A] [SMulCommClass G R A]
 
 variable (g U V) in

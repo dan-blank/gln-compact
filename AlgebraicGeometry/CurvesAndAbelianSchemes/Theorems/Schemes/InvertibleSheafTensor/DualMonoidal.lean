@@ -437,16 +437,6 @@ private noncomputable def tensorDualSheafIso (L : X.Modules) [Fact (Scheme.Modul
     asIso ((Modules.sheafify X).map (ev (R := X.sheaf.obj) L.val)) ≪≫
     SheafOfModules.sheafifyUnitIso X.sheaf.obj X.ringCatSheaf.property
 
-private theorem isInvertible_dualSheaf (L : X.Modules) [Fact (Scheme.Modules.IsInvertible L)] :
-    Scheme.Modules.IsInvertible (dualSheaf L) := by
-  refine ⟨fun x => ?_⟩
-  obtain ⟨U, hxU, ⟨eU⟩⟩ := (Fact.out : Scheme.Modules.IsInvertible L).1 x
-  refine ⟨U, hxU, ⟨?_⟩⟩
-  exact (λ_ _).symm ≪≫ (eU.symm ⊗ᵢ Iso.refl _) ≪≫
-    Functor.Monoidal.μIso (Modules.pullback U.ι) L (dualSheaf L) ≪≫
-    (Modules.pullback U.ι).mapIso (tensorDualSheafIso L) ≪≫
-    pullbackTensorUnitObjIso U.ι
-
 end AlgebraicGeometry.Scheme.Modules
 
 set_option maxHeartbeats 16000000

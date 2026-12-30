@@ -9,38 +9,10 @@ namespace DivisorConvolution
 
 def sigma (k n : ℕ) : ℕ := ∑ d ∈ n.divisors, d ^ k
 
-@[simp] theorem sigma_zero_right (k : ℕ) : sigma k 0 = 0 := by simp [sigma]
-
-@[simp] theorem sigma_one_right (k : ℕ) : sigma k 1 = 1 := by simp [sigma]
-
 def sigmaConv (k l N : ℕ) : ℕ := ∑ i ∈ Finset.Ico 1 N, sigma k i * sigma l (N - i)
-
-@[simp] theorem sigmaConv_zero (k l : ℕ) : sigmaConv k l 0 = 0 := by simp [sigmaConv]
-
-@[simp] theorem sigmaConv_one (k l : ℕ) : sigmaConv k l 1 = 0 := by simp [sigmaConv]
-
-def BesgeIdentity (N : ℕ) : Prop :=
-  12 * sigmaConv 1 1 N + 6 * N * sigma 1 N = 5 * sigma 3 N + sigma 1 N
 
 def Weight6Identity (N : ℕ) : Prop :=
   240 * sigmaConv 1 3 N + 30 * N * sigma 3 N + sigma 1 N = 21 * sigma 5 N + 10 * sigma 3 N
-
-theorem besgeIdentity_iff_int (N : ℕ) :
-    BesgeIdentity N ↔
-      (12 * sigmaConv 1 1 N : ℤ) = 5 * sigma 3 N + (1 - 6 * N) * sigma 1 N := by
-  unfold BesgeIdentity
-  constructor
-  · intro h
-    have h' : ((12 * sigmaConv 1 1 N + 6 * N * sigma 1 N : ℕ) : ℤ) =
-        ((5 * sigma 3 N + sigma 1 N : ℕ) : ℤ) := by exact_mod_cast h
-    push_cast at h'
-    linear_combination h'
-  · intro h
-    have h' : ((12 * sigmaConv 1 1 N + 6 * N * sigma 1 N : ℕ) : ℤ) =
-        ((5 * sigma 3 N + sigma 1 N : ℕ) : ℤ) := by
-      push_cast
-      linear_combination h
-    exact_mod_cast h'
 
 theorem weight6Identity_iff_int (N : ℕ) :
     Weight6Identity N ↔
@@ -59,14 +31,6 @@ theorem weight6Identity_iff_int (N : ℕ) :
       push_cast
       linear_combination h
     exact_mod_cast h'
-
-theorem besgeIdentity_of_le_six {N : ℕ} (hN : N ≤ 6) : BesgeIdentity N := by
-  unfold BesgeIdentity
-  interval_cases N <;> decide
-
-theorem weight6Identity_of_le_six {N : ℕ} (hN : N ≤ 6) : Weight6Identity N := by
-  unfold Weight6Identity
-  interval_cases N <;> decide
 
 def Sols (N : ℕ) : Finset (ℕ × ℕ × ℕ × ℕ) :=
   (Finset.Icc 1 N ×ˢ Finset.Icc 1 N ×ˢ Finset.Icc 1 N ×ˢ Finset.Icc 1 N).filter
@@ -193,32 +157,6 @@ theorem sum_euclidStep {M : Type*} [AddCommMonoid M] (N : ℕ) (F : ℕ × ℕ �
       = ∑ y ∈ (Sols N).filter (fun x => x.2.1 < x.2.2.2), F y := by
   rw [← image_euclidStep N, Finset.sum_image (euclidStep_injOn N)]
 
-theorem sum_ac_filter_lt (N : ℕ) :
-    ∑ x ∈ (Sols N).filter (fun x => x.2.2.1 < x.1), x.1 * x.2.2.1
-      = (∑ x ∈ (Sols N).filter (fun x => x.2.1 < x.2.2.2), x.1 * x.2.2.1)
-        + ∑ x ∈ (Sols N).filter (fun x => x.2.2.1 < x.1), x.2.2.1 * x.2.2.1 := by
-  have step : ∀ x ∈ (Sols N).filter (fun x => x.2.2.1 < x.1),
-      x.1 * x.2.2.1 = (euclidStep x).1 * (euclidStep x).2.2.1 + x.2.2.1 * x.2.2.1 := by
-    intro x hx
-    have hlt : x.2.2.1 < x.1 := (Finset.mem_filter.1 hx).2
-    show x.1 * x.2.2.1 = (x.1 - x.2.2.1) * x.2.2.1 + x.2.2.1 * x.2.2.1
-    have h1 : (x.1 - x.2.2.1) * x.2.2.1 = x.1 * x.2.2.1 - x.2.2.1 * x.2.2.1 :=
-      Nat.sub_mul _ _ _
-    have h2 : x.2.2.1 * x.2.2.1 ≤ x.1 * x.2.2.1 := mul_le_mul_left (le_of_lt hlt) _
-    omega
-  calc
-    ∑ x ∈ (Sols N).filter (fun x => x.2.2.1 < x.1), x.1 * x.2.2.1
-        = ∑ x ∈ (Sols N).filter (fun x => x.2.2.1 < x.1),
-            ((euclidStep x).1 * (euclidStep x).2.2.1 + x.2.2.1 * x.2.2.1) :=
-      Finset.sum_congr rfl step
-    _ = (∑ x ∈ (Sols N).filter (fun x => x.2.2.1 < x.1),
-            (euclidStep x).1 * (euclidStep x).2.2.1)
-          + ∑ x ∈ (Sols N).filter (fun x => x.2.2.1 < x.1), x.2.2.1 * x.2.2.1 :=
-      Finset.sum_add_distrib
-    _ = (∑ x ∈ (Sols N).filter (fun x => x.2.1 < x.2.2.2), x.1 * x.2.2.1)
-          + ∑ x ∈ (Sols N).filter (fun x => x.2.2.1 < x.1), x.2.2.1 * x.2.2.1 := by
-      rw [sum_euclidStep N (fun y => y.1 * y.2.2.1)]
-
 end DivisorConvolution
 end FLT
 
@@ -303,58 +241,6 @@ theorem sum_split {M : Type*} [AddCommMonoid M] (N : ℕ) (F : ℕ × ℕ × ℕ
   rw [e1, e2] at h2
   rw [← h1, ← h2]
   exact (add_assoc _ _ _).symm
-
-theorem sum_sols_filter_a_mul_c (N : ℕ) :
-    ∑ x ∈ (Sols N).filter (fun x => x.2.2.1 < x.1), (x.1 * x.2.2.1 : ℤ)
-      = (∑ x ∈ (Sols N).filter (fun x => x.2.1 < x.2.2.2), (x.1 * x.2.2.1 : ℤ))
-        + ∑ x ∈ (Sols N).filter (fun x => x.2.2.1 < x.1), (x.2.2.1 * x.2.2.1 : ℤ) := by
-  have h := sum_ac_filter_lt N
-  have h' : ((∑ x ∈ (Sols N).filter (fun x => x.2.2.1 < x.1), x.1 * x.2.2.1 : ℕ) : ℤ)
-      = (((∑ x ∈ (Sols N).filter (fun x => x.2.1 < x.2.2.2), x.1 * x.2.2.1)
-          + ∑ x ∈ (Sols N).filter (fun x => x.2.2.1 < x.1), x.2.2.1 * x.2.2.1 : ℕ) : ℤ) := by
-    exact_mod_cast congrArg (Nat.cast : ℕ → ℤ) h
-  push_cast at h'
-  exact h'
-
-theorem sum_sols_filter_c_sq (N : ℕ) :
-    ∑ x ∈ (Sols N).filter (fun x => x.2.2.1 < x.1), (x.2.2.1 * x.2.2.1 : ℤ)
-      = ∑ x ∈ (Sols N).filter (fun x => x.2.1 < x.2.2.2), (x.2.2.1 * x.2.2.1 : ℤ) := by
-  have h := sum_euclidStep (M := ℤ) N (fun y => (y.2.2.1 * y.2.2.1 : ℤ))
-  simpa [euclidStep] using h
-
-theorem sum_sols_filter_a_sq (N : ℕ) :
-    (∑ x ∈ (Sols N).filter (fun x => x.2.2.1 < x.1), (x.1 * x.1 : ℤ))
-        + ∑ x ∈ (Sols N).filter (fun x => x.2.2.1 < x.1), (x.2.2.1 * x.2.2.1 : ℤ)
-      = (∑ x ∈ (Sols N).filter (fun x => x.2.1 < x.2.2.2), (x.1 * x.1 : ℤ))
-        + 2 * ∑ x ∈ (Sols N).filter (fun x => x.2.2.1 < x.1), (x.1 * x.2.2.1 : ℤ) := by
-  have hstep : ∀ x ∈ (Sols N).filter (fun x => x.2.2.1 < x.1),
-      (x.1 * x.1 : ℤ) + (x.2.2.1 * x.2.2.1 : ℤ)
-        = ((euclidStep x).1 * (euclidStep x).1 : ℤ) + 2 * (x.1 * x.2.2.1 : ℤ) := by
-    intro x hx
-    have hlt : x.2.2.1 < x.1 := (Finset.mem_filter.1 hx).2
-    have hsub : (((x.1 - x.2.2.1) * (x.1 - x.2.2.1) : ℕ) : ℤ)
-        = ((x.1 : ℤ) - x.2.2.1) * ((x.1 : ℤ) - x.2.2.1) := by
-      rw [Nat.cast_mul, Nat.cast_sub hlt.le]
-    show (x.1 * x.1 : ℤ) + (x.2.2.1 * x.2.2.1 : ℤ)
-        = (((x.1 - x.2.2.1) * (x.1 - x.2.2.1) : ℕ) : ℤ) + 2 * (x.1 * x.2.2.1 : ℤ)
-    rw [hsub]
-    ring
-  have hyp398 := sum_euclidStep (M := ℤ) N (fun y => (y.1 * y.1 : ℤ))
-  calc
-    (∑ x ∈ (Sols N).filter (fun x => x.2.2.1 < x.1), (x.1 * x.1 : ℤ))
-        + ∑ x ∈ (Sols N).filter (fun x => x.2.2.1 < x.1), (x.2.2.1 * x.2.2.1 : ℤ)
-        = ∑ x ∈ (Sols N).filter (fun x => x.2.2.1 < x.1),
-            ((x.1 * x.1 : ℤ) + (x.2.2.1 * x.2.2.1 : ℤ)) := Finset.sum_add_distrib.symm
-    _ = ∑ x ∈ (Sols N).filter (fun x => x.2.2.1 < x.1),
-            (((euclidStep x).1 * (euclidStep x).1 : ℤ) + 2 * (x.1 * x.2.2.1 : ℤ)) :=
-        Finset.sum_congr rfl hstep
-    _ = (∑ x ∈ (Sols N).filter (fun x => x.2.2.1 < x.1),
-              ((euclidStep x).1 * (euclidStep x).1 : ℤ))
-          + ∑ x ∈ (Sols N).filter (fun x => x.2.2.1 < x.1), 2 * (x.1 * x.2.2.1 : ℤ) :=
-        Finset.sum_add_distrib
-    _ = (∑ x ∈ (Sols N).filter (fun x => x.2.1 < x.2.2.2), (x.1 * x.1 : ℤ))
-          + 2 * ∑ x ∈ (Sols N).filter (fun x => x.2.2.1 < x.1), (x.1 * x.2.2.1 : ℤ) := by
-        rw [hyp398, ← Finset.mul_sum]
 
 theorem two_mul_sum_Ico_id (M : ℕ) :
     2 * ∑ b ∈ Finset.Ico 1 M, (b : ℤ) = M * M - M := by
@@ -448,13 +334,6 @@ theorem sum_slice_diag {β : Type*} [AddCommMonoid β] (N : ℕ) (F : ℕ × ℕ
         (by show x.2.1 + x.2.2.2 - x.2.1 = x.2.2.2; omega)))
     exact (congrArg F htup).symm
 
-theorem slice_a2_eq_slice_ac (N : ℕ) :
-    ∑ x ∈ (Sols N).filter (fun x => x.1 = x.2.2.1), (x.1 * x.1 : ℤ)
-      = ∑ x ∈ (Sols N).filter (fun x => x.1 = x.2.2.1), (x.1 * x.2.2.1 : ℤ) := by
-  refine Finset.sum_congr rfl (fun x hx => ?_)
-  have hx13 : x.1 = x.2.2.1 := (Finset.mem_filter.1 hx).2
-  rw [← hx13]
-
 theorem filter_diag_comm (N : ℕ) :
     (Sols N).filter (fun x => x.2.2.1 = x.1) = (Sols N).filter (fun x => x.1 = x.2.2.1) :=
   Finset.filter_congr (fun x _ => by omega)
@@ -465,64 +344,11 @@ theorem cast_sigma_one (N : ℕ) :
   push_cast
   rfl
 
-theorem cast_sigma_two (N : ℕ) :
-    ((sigma 2 N : ℕ) : ℤ) = ∑ d ∈ N.divisors, (d : ℤ) ^ 2 := by
-  simp only [sigma]
-  push_cast
-  rfl
-
 theorem cast_sigma_three (N : ℕ) :
     ((sigma 3 N : ℕ) : ℤ) = ∑ d ∈ N.divisors, (d : ℤ) ^ 3 := by
   simp only [sigma]
   push_cast
   rfl
-
-theorem slice_ac (N : ℕ) :
-    ∑ x ∈ (Sols N).filter (fun x => x.1 = x.2.2.1), (x.1 * x.2.2.1 : ℤ)
-      = N * sigma 1 N - sigma 2 N := by
-  rw [sum_slice_diag N (fun x => (x.1 * x.2.2.1 : ℤ))]
-  have hpoint : ∀ p ∈ N.divisorsAntidiagonal,
-      ∑ b ∈ Finset.Ico 1 p.2, ((p.1, b, p.1, p.2 - b).1 * (p.1, b, p.1, p.2 - b).2.2.1 : ℤ)
-        = (p.1 : ℤ) * N - (p.1 : ℤ) ^ 2 := by
-    intro p hp
-    obtain ⟨heq, hN⟩ := Nat.mem_divisorsAntidiagonal.1 hp
-    have hp2 : 0 < p.2 := by
-      rcases Nat.eq_zero_or_pos p.2 with h | h
-      · exfalso; apply hN; rw [← heq, h, Nat.mul_zero]
-      · exact h
-    have hpN : (p.1 : ℤ) * p.2 = N := by exact_mod_cast congrArg (Nat.cast : ℕ → ℤ) heq
-    calc ∑ b ∈ Finset.Ico 1 p.2, ((p.1, b, p.1, p.2 - b).1 * (p.1, b, p.1, p.2 - b).2.2.1 : ℤ)
-        = ∑ _b ∈ Finset.Ico 1 p.2, ((p.1 : ℤ) * p.1) :=
-          Finset.sum_congr rfl (fun b _ => rfl)
-      _ = (Finset.Ico 1 p.2).card • ((p.1 : ℤ) * p.1) := Finset.sum_const _
-      _ = ((p.2 - 1 : ℕ) : ℤ) * ((p.1 : ℤ) * p.1) := by rw [Nat.card_Ico, nsmul_eq_mul]
-      _ = ((p.2 : ℤ) - 1) * ((p.1 : ℤ) * p.1) := by rw [Nat.cast_sub hp2]; norm_num
-      _ = (p.1 : ℤ) * N - (p.1 : ℤ) ^ 2 := by linear_combination (p.1 : ℤ) * hpN
-  rw [Finset.sum_congr rfl hpoint]
-  have h1 := Nat.sum_divisorsAntidiagonal (f := fun a (_ : ℕ) => ((a : ℤ) * N - (a : ℤ) ^ 2)) (n := N)
-  rw [h1, cast_sigma_one, cast_sigma_two, Finset.sum_sub_distrib, Finset.mul_sum]
-  congr 1
-  exact Finset.sum_congr rfl (fun d _ => by ring)
-
-theorem slice_b2 (N : ℕ) :
-    6 * ∑ x ∈ (Sols N).filter (fun x => x.1 = x.2.2.1), (x.2.1 * x.2.1 : ℤ)
-      = 2 * sigma 3 N - 3 * sigma 2 N + sigma 1 N := by
-  rw [sum_slice_diag N (fun x => (x.2.1 * x.2.1 : ℤ)), Finset.mul_sum]
-  have hpoint : ∀ p ∈ N.divisorsAntidiagonal,
-      6 * ∑ b ∈ Finset.Ico 1 p.2,
-          ((p.1, b, p.1, p.2 - b).2.1 * (p.1, b, p.1, p.2 - b).2.1 : ℤ)
-        = 2 * (p.2 : ℤ) ^ 3 - 3 * (p.2 : ℤ) ^ 2 + (p.2 : ℤ) := by
-    intro p _
-    have hinner : ∑ b ∈ Finset.Ico 1 p.2,
-        ((p.1, b, p.1, p.2 - b).2.1 * (p.1, b, p.1, p.2 - b).2.1 : ℤ)
-          = ∑ b ∈ Finset.Ico 1 p.2, ((b : ℤ) * b) :=
-      Finset.sum_congr rfl (fun b _ => rfl)
-    rw [hinner]
-    linear_combination six_mul_sum_Ico_sq p.2
-  rw [Finset.sum_congr rfl hpoint]
-  rw [Nat.sum_divisorsAntidiagonal' (f := fun (_ : ℕ) b => (2 * (b : ℤ) ^ 3 - 3 * (b : ℤ) ^ 2 + b)) (n := N)]
-  rw [cast_sigma_one, cast_sigma_two, cast_sigma_three]
-  rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_sub_distrib, ← Finset.sum_add_distrib]
 
 theorem slice_bd (N : ℕ) :
     6 * ∑ x ∈ (Sols N).filter (fun x => x.1 = x.2.2.1), (x.2.1 * x.2.2.2 : ℤ)
@@ -549,152 +375,6 @@ theorem slice_bd (N : ℕ) :
 theorem cast_sigma_one_antidiagonal (n : ℕ) :
     ∑ p ∈ n.divisorsAntidiagonal, (p.1 : ℤ) = (sigma 1 n : ℤ) := by
   rw [Nat.sum_divisorsAntidiagonal (f := fun a (_ : ℕ) => (a : ℤ)) (n := n), cast_sigma_one]
-
-theorem sum_ac_eq_sigmaConv (N : ℕ) :
-    ∑ x ∈ Sols N, (x.1 * x.2.2.1 : ℤ) = (sigmaConv 1 1 N : ℤ) := by
-  have hmaps : ∀ x ∈ Sols N, x.1 * x.2.1 ∈ Finset.Ico 1 N := by
-    intro x hx
-    obtain ⟨ha, hb, hc, hd, heq⟩ := mem_Sols.1 hx
-    have h1 : 0 < x.1 * x.2.1 := Nat.mul_pos ha hb
-    have h2 : 0 < x.2.2.1 * x.2.2.2 := Nat.mul_pos hc hd
-    exact Finset.mem_Ico.2 ⟨h1, by omega⟩
-  have exists_place_above₆ := Finset.sum_fiberwise_of_maps_to hmaps (fun x => (x.1 * x.2.2.1 : ℤ))
-  rw [← exists_place_above₆]
-  have hconv : ((sigmaConv 1 1 N : ℕ) : ℤ)
-      = ∑ i ∈ Finset.Ico 1 N, ((sigma 1 i : ℤ) * (sigma 1 (N - i) : ℤ)) := by
-    simp only [sigmaConv]
-    push_cast
-    rfl
-  rw [hconv]
-  refine Finset.sum_congr rfl (fun i hi => ?_)
-  obtain ⟨hi1, hi2⟩ := Finset.mem_Ico.1 hi
-  have hbij : ∑ x ∈ (Sols N).filter (fun x => x.1 * x.2.1 = i), (x.1 * x.2.2.1 : ℤ)
-      = ∑ q ∈ i.divisorsAntidiagonal ×ˢ (N - i).divisorsAntidiagonal, ((q.1.1 : ℤ) * q.2.1) := by
-    refine Finset.sum_nbij' (fun x => ((x.1, x.2.1), (x.2.2.1, x.2.2.2)))
-      (fun q => (q.1.1, q.1.2, q.2.1, q.2.2)) ?_ ?_ ?_ ?_ ?_
-    · intro x hx
-      obtain ⟨hxS, hxi⟩ := Finset.mem_filter.1 hx
-      obtain ⟨ha, hb, hc, hd, heq⟩ := mem_Sols.1 hxS
-      have h1 : 0 < x.1 * x.2.1 := Nat.mul_pos ha hb
-      have h2 : 0 < x.2.2.1 * x.2.2.2 := Nat.mul_pos hc hd
-      refine Finset.mem_product.2 ⟨Nat.mem_divisorsAntidiagonal.2 ⟨hxi, by omega⟩,
-        Nat.mem_divisorsAntidiagonal.2 ⟨?_, ?_⟩⟩
-      · show x.2.2.1 * x.2.2.2 = N - i
-        omega
-      · omega
-    · intro q hq
-      obtain ⟨hq1, hq2⟩ := Finset.mem_product.1 hq
-      obtain ⟨he1, hn1⟩ := Nat.mem_divisorsAntidiagonal.1 hq1
-      obtain ⟨he2, hn2⟩ := Nat.mem_divisorsAntidiagonal.1 hq2
-      have ha : 0 < q.1.1 := Nat.pos_of_ne_zero (fun h => hn1 (by rw [← he1, h, Nat.zero_mul]))
-      have hb : 0 < q.1.2 := Nat.pos_of_ne_zero (fun h => hn1 (by rw [← he1, h, Nat.mul_zero]))
-      have hc : 0 < q.2.1 := Nat.pos_of_ne_zero (fun h => hn2 (by rw [← he2, h, Nat.zero_mul]))
-      have hd : 0 < q.2.2 := Nat.pos_of_ne_zero (fun h => hn2 (by rw [← he2, h, Nat.mul_zero]))
-      refine Finset.mem_filter.2 ⟨mem_Sols.2 ⟨ha, hb, hc, hd, ?_⟩, ?_⟩
-      · show q.1.1 * q.1.2 + q.2.1 * q.2.2 = N
-        omega
-      · show q.1.1 * q.1.2 = i
-        exact he1
-    · intro x _; rfl
-    · intro q _; rfl
-    · intro x _; rfl
-  rw [hbij,
-    Finset.sum_product' i.divisorsAntidiagonal ((N - i).divisorsAntidiagonal)
-      (fun p q => ((p.1 : ℤ) * q.1))]
-  rw [← cast_sigma_one_antidiagonal i, ← cast_sigma_one_antidiagonal (N - i), Finset.sum_mul]
-  refine Finset.sum_congr rfl (fun p _ => ?_)
-  rw [Finset.mul_sum]
-
-theorem sum_Sols_c_lt_a_a_mul_c_eq_sum_a_lt_c (N : ℕ) :
-    ∑ x ∈ (Sols N).filter (fun x => x.2.2.1 < x.1), (x.1 * x.2.2.1 : ℤ)
-      = ∑ x ∈ (Sols N).filter (fun x => x.1 < x.2.2.1), (x.1 * x.2.2.1 : ℤ) := by
-  rw [sum_swap₁ N (fun x => (x.1 * x.2.2.1 : ℤ)) (fun x => x.2.2.1 < x.1)]
-  exact Finset.sum_congr rfl (fun x _ => by
-    show ((x.2.2.1 : ℤ) * x.1) = ((x.1 : ℤ) * x.2.2.1)
-    ring)
-
-theorem sum_Sols_b_lt_d_a_mul_c_eq_sum_d_lt_b (N : ℕ) :
-    ∑ x ∈ (Sols N).filter (fun x => x.2.1 < x.2.2.2), (x.1 * x.2.2.1 : ℤ)
-      = ∑ x ∈ (Sols N).filter (fun x => x.2.2.2 < x.2.1), (x.1 * x.2.2.1 : ℤ) := by
-  rw [sum_swap₁ N (fun x => (x.1 * x.2.2.1 : ℤ)) (fun x => x.2.1 < x.2.2.2)]
-  exact Finset.sum_congr rfl (fun x _ => by
-    show ((x.2.2.1 : ℤ) * x.1) = ((x.1 : ℤ) * x.2.2.1)
-    ring)
-
-theorem sum_Sols_c_lt_a_c_sq_eq_sum_a_lt_c_a_sq (N : ℕ) :
-    ∑ x ∈ (Sols N).filter (fun x => x.2.2.1 < x.1), (x.2.2.1 * x.2.2.1 : ℤ)
-      = ∑ x ∈ (Sols N).filter (fun x => x.1 < x.2.2.1), (x.1 * x.1 : ℤ) := by
-  rw [sum_swap₁ N (fun x => (x.2.2.1 * x.2.2.1 : ℤ)) (fun x => x.2.2.1 < x.1)]
-  exact Finset.sum_congr rfl (fun x _ => rfl)
-
-theorem sum_Sols_b_lt_d_c_sq_eq_sum_d_lt_b_a_sq (N : ℕ) :
-    ∑ x ∈ (Sols N).filter (fun x => x.2.1 < x.2.2.2), (x.2.2.1 * x.2.2.1 : ℤ)
-      = ∑ x ∈ (Sols N).filter (fun x => x.2.2.2 < x.2.1), (x.1 * x.1 : ℤ) := by
-  rw [sum_swap₁ N (fun x => (x.2.2.1 * x.2.2.1 : ℤ)) (fun x => x.2.1 < x.2.2.2)]
-  exact Finset.sum_congr rfl (fun x _ => rfl)
-
-theorem sum_Sols_d_eq_b_a_sq_eq_sum_a_eq_c_b_sq (N : ℕ) :
-    ∑ x ∈ (Sols N).filter (fun x => x.2.2.2 = x.2.1), (x.1 * x.1 : ℤ)
-      = ∑ x ∈ (Sols N).filter (fun x => x.1 = x.2.2.1), (x.2.1 * x.2.1 : ℤ) := by
-  rw [sum_swap₂ N (fun x => (x.1 * x.1 : ℤ)) (fun x => x.2.2.2 = x.2.1), ← filter_diag_comm N]
-  exact Finset.sum_congr rfl (fun x _ => rfl)
-
-theorem sum_Sols_d_eq_b_a_mul_c_eq_sum_a_eq_c_b_mul_d (N : ℕ) :
-    ∑ x ∈ (Sols N).filter (fun x => x.2.2.2 = x.2.1), (x.1 * x.2.2.1 : ℤ)
-      = ∑ x ∈ (Sols N).filter (fun x => x.1 = x.2.2.1), (x.2.1 * x.2.2.2 : ℤ) := by
-  rw [sum_swap₂ N (fun x => (x.1 * x.2.2.1 : ℤ)) (fun x => x.2.2.2 = x.2.1), ← filter_diag_comm N]
-  exact Finset.sum_congr rfl (fun x _ => rfl)
-
-theorem besgeIdentity_int (N : ℕ) :
-    (12 * sigmaConv 1 1 N : ℤ) = 5 * sigma 3 N + (1 - 6 * N) * sigma 1 N := by
-
-  have e1 : ∑ x ∈ Sols N, (x.1 * x.2.2.1 : ℤ)
-      = ∑ x ∈ (Sols N).filter (fun x => x.2.2.1 < x.1), (x.1 * x.2.2.1 : ℤ)
-        + ∑ x ∈ (Sols N).filter (fun x => x.1 = x.2.2.1), (x.1 * x.2.2.1 : ℤ)
-        + ∑ x ∈ (Sols N).filter (fun x => x.1 < x.2.2.1), (x.1 * x.2.2.1 : ℤ) :=
-    sum_split N (fun x => (x.1 * x.2.2.1 : ℤ)) (fun x => x.2.2.1) (fun x => x.1)
-  have e2 : ∑ x ∈ Sols N, (x.1 * x.2.2.1 : ℤ)
-      = ∑ x ∈ (Sols N).filter (fun x => x.2.1 < x.2.2.2), (x.1 * x.2.2.1 : ℤ)
-        + ∑ x ∈ (Sols N).filter (fun x => x.2.2.2 = x.2.1), (x.1 * x.2.2.1 : ℤ)
-        + ∑ x ∈ (Sols N).filter (fun x => x.2.2.2 < x.2.1), (x.1 * x.2.2.1 : ℤ) :=
-    sum_split N (fun x => (x.1 * x.2.2.1 : ℤ)) (fun x => x.2.1) (fun x => x.2.2.2)
-  have e12 : ∑ x ∈ Sols N, (x.1 * x.1 : ℤ)
-      = ∑ x ∈ (Sols N).filter (fun x => x.2.2.1 < x.1), (x.1 * x.1 : ℤ)
-        + ∑ x ∈ (Sols N).filter (fun x => x.1 = x.2.2.1), (x.1 * x.1 : ℤ)
-        + ∑ x ∈ (Sols N).filter (fun x => x.1 < x.2.2.1), (x.1 * x.1 : ℤ) :=
-    sum_split N (fun x => (x.1 * x.1 : ℤ)) (fun x => x.2.2.1) (fun x => x.1)
-  have e13 : ∑ x ∈ Sols N, (x.1 * x.1 : ℤ)
-      = ∑ x ∈ (Sols N).filter (fun x => x.2.1 < x.2.2.2), (x.1 * x.1 : ℤ)
-        + ∑ x ∈ (Sols N).filter (fun x => x.2.2.2 = x.2.1), (x.1 * x.1 : ℤ)
-        + ∑ x ∈ (Sols N).filter (fun x => x.2.2.2 < x.2.1), (x.1 * x.1 : ℤ) :=
-    sum_split N (fun x => (x.1 * x.1 : ℤ)) (fun x => x.2.1) (fun x => x.2.2.2)
-
-  have e3 := sum_Sols_c_lt_a_a_mul_c_eq_sum_a_lt_c N
-  have e4 := sum_Sols_b_lt_d_a_mul_c_eq_sum_d_lt_b N
-  have e5 := sum_Sols_c_lt_a_c_sq_eq_sum_a_lt_c_a_sq N
-  have e6 := sum_Sols_b_lt_d_c_sq_eq_sum_d_lt_b_a_sq N
-  have e7 := sum_Sols_d_eq_b_a_sq_eq_sum_a_eq_c_b_sq N
-  have e8 := sum_Sols_d_eq_b_a_mul_c_eq_sum_a_eq_c_b_mul_d N
-
-  have e9 := sum_sols_filter_a_mul_c N
-  have e10 := sum_sols_filter_c_sq N
-  have e11 := sum_sols_filter_a_sq N
-
-  have e14 := slice_ac N
-  have e15 := slice_a2_eq_slice_ac N
-  have e16 := slice_b2 N
-  have e17 := slice_bd N
-  have e18 := sum_ac_eq_sigmaConv N
-
-  have h2T : 2 * ∑ x ∈ Sols N, (x.1 * x.2.2.1 : ℤ)
-      = 2 * ∑ x ∈ (Sols N).filter (fun x => x.1 = x.2.2.1), (x.2.1 * x.2.1 : ℤ)
-        + ∑ x ∈ (Sols N).filter (fun x => x.1 = x.2.2.1), (x.2.1 * x.2.2.2 : ℤ)
-        - ∑ x ∈ (Sols N).filter (fun x => x.1 = x.2.2.1), (x.1 * x.2.2.1 : ℤ) := by
-    linarith [e1, e2, e3, e4, e5, e6, e7, e8, e9, e10, e11, e12, e13, e15]
-  linear_combination 6 * h2T - 12 * e18 + 2 * e16 + e17 - 6 * e14
-
-theorem besgeIdentity (N : ℕ) : BesgeIdentity N :=
-  (besgeIdentity_iff_int N).mpr (besgeIdentity_int N)
 
 end BesgeCertificateIdentityProof
 end DivisorConvolution

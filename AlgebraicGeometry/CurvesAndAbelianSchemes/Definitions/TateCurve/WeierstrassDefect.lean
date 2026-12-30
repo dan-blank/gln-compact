@@ -118,9 +118,6 @@ noncomputable def seriesBound (u : K) : ℝ := max (max ‖tateXTerm u‖ ‖yfu
 
 theorem one_le_seriesBound (u : K) : 1 ≤ seriesBound u := le_max_right _ _
 
-theorem seriesBound_nonneg (u : K) : 0 ≤ seriesBound u :=
-  zero_le_one.trans (one_le_seriesBound u)
-
 theorem norm_xCoeffFull_le (u : K) (N : ℕ) :
     ‖xCoeffFull u N‖ ≤ seriesBound u * growthBound u ^ N := by
   cases N with

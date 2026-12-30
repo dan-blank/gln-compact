@@ -205,19 +205,8 @@ theorem classRepFinIdele_spec (C : ClassGroup (𝓞 F) ⧸ (classSq F).range) :
   · exact Function.surjInv_eq
       ((QuotientGroup.mk'_surjective (classSq F).range).comp (contentHomFin_surjective F)) C
 
-@[simp] theorem classRepFinIdele_one : classRepFinIdele F 1 = 1 := by
-  classical
-  unfold classRepFinIdele
-  rw [ite_eq_left rfl]
-
 noncomputable def finIdeleDiag : (FiniteAdeleRing (𝓞 F) F)ˣ →* AdelicGL2 (𝓞 F) F :=
   diagOne.comp (Units.map (finIncl (𝓞 F) F))
-
-theorem glArch_finIdeleDiag (δ : (FiniteAdeleRing (𝓞 F) F)ˣ) :
-    glArch (𝓞 F) F (finIdeleDiag F δ) = 1 := by
-  refine Matrix.GeneralLinearGroup.ext fun i j => ?_
-
-  fin_cases i <;> fin_cases j <;> rfl
 
 theorem injective_finIdeleDiag : Function.Injective (finIdeleDiag F) := by
   intro δ₁ δ₂ h
@@ -237,65 +226,12 @@ noncomputable def classRepEmbedding :
 theorem classRepEmbedding_apply (C : ClassGroup (𝓞 F) ⧸ (classSq F).range) :
     classRepEmbedding F C = finIdeleDiag F (classRepFinIdele F C) := rfl
 
-theorem glArch_classRepEmbedding (C : ClassGroup (𝓞 F) ⧸ (classSq F).range) :
-    glArch (𝓞 F) F (classRepEmbedding F C) = 1 :=
-  glArch_finIdeleDiag F _
-
-@[simp] theorem classRepEmbedding_one :
-    classRepEmbedding F 1 = 1 := by
-  rw [classRepEmbedding_apply, classRepFinIdele_one, map_one]
-
 noncomputable def classRepTranslates : Finset (AdelicGL2 (𝓞 F) F) :=
   haveI := Fintype.ofFinite (ClassGroup (𝓞 F) ⧸ (classSq F).range)
   Finset.univ.map (classRepEmbedding F)
 
-theorem card_classRepTranslates :
-    (classRepTranslates F).card = Nat.card (ClassGroup (𝓞 F) ⧸ (classSq F).range) := by
-  let := Fintype.ofFinite (ClassGroup (𝓞 F) ⧸ (classSq F).range)
-  rw [classRepTranslates, Finset.card_map, Finset.card_univ, Nat.card_eq_fintype_card]
-
-theorem one_mem_classRepTranslates : (1 : AdelicGL2 (𝓞 F) F) ∈ classRepTranslates F := by
-  let := Fintype.ofFinite (ClassGroup (𝓞 F) ⧸ (classSq F).range)
-  rw [classRepTranslates, Finset.mem_map]
-  exact ⟨1, Finset.mem_univ _, classRepEmbedding_one F⟩
-
 noncomputable def classRepSiegelSet (c u d₁ d₂ : ℝ) : Set (AdelicGL2 (𝓞 F) F) :=
   ⋃ x ∈ classRepTranslates F, (· * x) '' centreCutSiegelSet F c u d₁ d₂
-
-theorem surjective_classSq_of_odd (h : Odd (classNumber F)) :
-    Function.Surjective (classSq F) := by
-  intro C
-  obtain ⟨k, hk⟩ := h
-  refine ⟨C ^ (k + 1), ?_⟩
-  have hcard : C ^ classNumber F = 1 := pow_card_eq_one
-  simp only [classSq, powMonoidHom_apply, ← pow_mul]
-  have h2 : (k + 1) * 2 = classNumber F + 1 := by omega
-  rw [h2, pow_succ, hcard, one_mul]
-
-theorem subsingleton_quotient_classSq_of_odd (h : Odd (classNumber F)) :
-    Subsingleton (ClassGroup (𝓞 F) ⧸ (classSq F).range) := by
-  have hr : (classSq F).range = ⊤ := MonoidHom.range_eq_top.mpr (surjective_classSq_of_odd F h)
-  rw [hr]
-  exact QuotientGroup.subsingleton_quotient_top
-
-theorem classRepTranslates_eq_singleton_one_of_odd (h : Odd (classNumber F)) :
-    classRepTranslates F = {1} := by
-  let := Fintype.ofFinite (ClassGroup (𝓞 F) ⧸ (classSq F).range)
-  have := subsingleton_quotient_classSq_of_odd F h
-  rw [classRepTranslates]
-  have huniv : (Finset.univ : Finset (ClassGroup (𝓞 F) ⧸ (classSq F).range)) = {1} := by
-    rw [Finset.eq_singleton_iff_unique_mem]
-    exact ⟨Finset.mem_univ _, fun x _ => Subsingleton.elim x 1⟩
-  rw [huniv, Finset.map_singleton, classRepEmbedding_one]
-
-theorem classRepSiegelSet_eq_of_odd (h : Odd (classNumber F)) (c u d₁ d₂ : ℝ) :
-    classRepSiegelSet F c u d₁ d₂ = centreCutSiegelSet F c u d₁ d₂ := by
-  unfold classRepSiegelSet
-  rw [classRepTranslates_eq_singleton_one_of_odd F h]
-  ext g
-  simp only [Finset.mem_singleton, Set.mem_iUnion, exists_prop, exists_eq_left, Set.mem_image,
-    mul_one]
-  exact ⟨fun ⟨x, hx, hxg⟩ => hxg ▸ hx, fun hg => ⟨g, hg, rfl⟩⟩
 
 def productionPinsGeneralOf (c u d₁ d₂ : ℝ) (_hd : d₁ < d₂) : CarrierPins F :=
   productionPinsOf F
@@ -320,111 +256,6 @@ def productionPinsGeneral : CarrierPins F :=
 @[simp] theorem productionPinsGeneral_D :
     (productionPinsGeneral F).D = classRepSiegelSet F (1/2 : ℝ) 1 (1/2) 2 := rfl
 
-theorem productionPinsGeneral_eq_compact_of_odd (h : Odd (classNumber F)) :
-    productionPinsGeneral F = productionPinsCompact F := by
-  unfold productionPinsGeneral productionPinsGeneralOf productionPinsCompact
-  rw [classRepSiegelSet_eq_of_odd F h]
-
-theorem centreCutSiegelSet_subset_classRepSiegelSet (c u d₁ d₂ : ℝ) :
-    centreCutSiegelSet F c u d₁ d₂ ⊆ classRepSiegelSet F c u d₁ d₂ := by
-  intro g hg
-  rw [classRepSiegelSet, Set.mem_iUnion]
-  exact ⟨1, Set.mem_iUnion.mpr ⟨one_mem_classRepTranslates F, g, hg, mul_one g⟩⟩
-
-theorem adelicGLHaar_mul_right_centreCutSiegelSet_lt_top
-    {c : ℝ} (hc : 0 < c) (u : ℝ) {d₁ : ℝ} (hd₁ : 0 < d₁) (d₂ : ℝ) (x : AdelicGL2 (𝓞 F) F) :
-    (letI := glBorel (Fin 2) (𝓞 F) F;
-      adelicGLHaar (Fin 2) (𝓞 F) F ((· * x) '' centreCutSiegelSet F c u d₁ d₂) < ⊤) := by
-  let := glBorel (Fin 2) (𝓞 F) F
-  have := borelSpace_glBorel (Fin 2) (𝓞 F) F
-  have := isHaarMeasure_adelicGLHaar (Fin 2) (𝓞 F) F
-
-  have himg : (· * x) '' centreCutSiegelSet F c u d₁ d₂
-      = (· * x⁻¹) ⁻¹' centreCutSiegelSet F c u d₁ d₂ := by
-    ext g; simp [Set.mem_preimage]
-  rw [himg, ← Measure.map_apply (measurable_mul_const x⁻¹)
-    (measurableSet_centreCutSiegelSet c u d₁ d₂)]
-
-  have : (Measure.map (· * x⁻¹) (adelicGLHaar (Fin 2) (𝓞 F) F)).IsMulLeftInvariant :=
-    isMulLeftInvariant_map_mul_right _
-  have : IsFiniteMeasureOnCompacts (Measure.map (· * x⁻¹) (adelicGLHaar (Fin 2) (𝓞 F) F)) :=
-    Measure.IsFiniteMeasureOnCompacts.map _ (Homeomorph.mulRight x⁻¹)
-  exact measure_centreCutSiegelSet_lt_top _ hc u hd₁ d₂
-
-theorem productionPinsGeneral_μ_D_pos_lt_top :
-    (letI := (productionPinsGeneral F).mS;
-      0 < (productionPinsGeneral F).μ (productionPinsGeneral F).D ∧
-        (productionPinsGeneral F).μ (productionPinsGeneral F).D < ⊤) := by
-  let := glBorel (Fin 2) (𝓞 F) F
-  have hcompact := productionPinsCompact_μ_D_pos_lt_top F
-  constructor
-  · refine lt_of_lt_of_le hcompact.1 (measure_mono ?_)
-    exact centreCutSiegelSet_subset_classRepSiegelSet F (1/2) 1 (1/2) 2
-  · calc (productionPinsGeneral F).μ (productionPinsGeneral F).D
-        = adelicGLHaar (Fin 2) (𝓞 F) F (classRepSiegelSet F (1/2) 1 (1/2) 2) := rfl
-      _ ≤ ∑ x ∈ classRepTranslates F,
-            adelicGLHaar (Fin 2) (𝓞 F) F ((· * x) '' centreCutSiegelSet F (1/2) 1 (1/2) 2) := by
-          unfold classRepSiegelSet
-          exact measure_biUnion_finset_le _ _
-      _ < ⊤ := ENNReal.sum_lt_top.mpr fun x _ =>
-          adelicGLHaar_mul_right_centreCutSiegelSet_lt_top F (by norm_num) 1 (by norm_num) 2 x
-
-theorem not_ae_zero_restrict_of_continuous_of_mem_interior
-    {G : Type*} [TopologicalSpace G] [MeasurableSpace G] [OpensMeasurableSpace G]
-    {μ : Measure G} [μ.IsOpenPosMeasure]
-    {φ : G → ℂ} (hφ : Continuous φ) {g₀ : G} (hg₀ : φ g₀ ≠ 0)
-    {C : Set G} (hC : g₀ ∈ interior C) :
-    ¬ (φ =ᵐ[μ.restrict C] 0) := by
-  intro hae
-  set U : Set G := interior C ∩ {g | φ g ≠ 0} with hU
-  have hUopen : IsOpen U := isOpen_interior.inter (isOpen_ne.preimage hφ)
-  have hUne : U.Nonempty := ⟨g₀, hC, hg₀⟩
-  have hUpos : 0 < μ U := hUopen.measure_pos μ hUne
-  have hUsub : U ⊆ C := (Set.inter_subset_left).trans interior_subset
-  have hres : 0 < (μ.restrict C) U := by
-    rw [Measure.restrict_apply hUopen.measurableSet, Set.inter_eq_self_of_subset_left hUsub]
-    exact hUpos
-  have hzero : U ⊆ {g | ¬ (φ g = (0 : G → ℂ) g)} := fun g hg => by
-    simpa using hg.2
-  exact absurd (measure_mono_null hzero hae) hres.ne'
-
-def IsGenuineCuspRealizationAt (pins : CarrierPins F) (Φ : HeckeEigensystem F ℂ)
-    (R : SmoothCuspRealizationAt F pins Φ) : Prop :=
-  Continuous R.toFun
-
-def IsGenuineCuspRealizable (pins : CarrierPins F) (Φ : HeckeEigensystem F ℂ) : Prop :=
-  ∃ R : SmoothCuspRealizationAt F pins Φ, IsGenuineCuspRealizationAt F pins Φ R
-
-def IsArithGenuineCuspRealizable (pins : CarrierPins F) (Φ : HeckeEigensystem F ℂ) : Prop :=
-  IsGenuineCuspRealizable F pins Φ.toRawCentral
-
-def IsArithGenuineCuspRealizableVia (pins : CarrierPins F) {R : Type*} [CommRing R]
-    (ι : R →+* ℂ) (Φ : HeckeEigensystem F R) : Prop :=
-  IsArithGenuineCuspRealizable F pins (Φ.map ι)
-
-def genuineCuspNotionOf
-    (pins : ∀ (F : Type) [Field F] [NumberField F], CarrierPins F) :
-    CuspidalityPredicate ℂ where
-  IsCusp := fun F _i1 _i2 Φ => @IsArithGenuineCuspRealizable F _i1 _i2 (pins F) Φ
-
-theorem isGenuineCuspRealizable_iff (pins : CarrierPins F) (Φ : HeckeEigensystem F ℂ) :
-    IsGenuineCuspRealizable F pins Φ ↔
-      ∃ R : SmoothCuspRealizationAt F pins Φ, Continuous R.toFun := Iff.rfl
-
-theorem IsGenuineCuspRealizable.isSmoothCuspRealizable {pins : CarrierPins F}
-    {Φ : HeckeEigensystem F ℂ} (h : IsGenuineCuspRealizable F pins Φ) :
-    IsSmoothCuspRealizable F pins Φ :=
-  ⟨h.choose⟩
-
-theorem IsArithGenuineCuspRealizable.isArithCuspRealizable {pins : CarrierPins F}
-    {Φ : HeckeEigensystem F ℂ} (h : IsArithGenuineCuspRealizable F pins Φ) :
-    IsArithCuspRealizable F pins Φ :=
-  h.isSmoothCuspRealizable
-
 end AutomorphicForm
 
 end
-
-section Battery
-open AutomorphicForm
-end Battery

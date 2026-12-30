@@ -165,10 +165,6 @@ theorem core : ∀ (rs : List R) (K : ℕ → Type v) [∀ i, AddCommGroup (K i)
         exact ih (hinj j hj' _ (by rw [map_smul, hz, smul_zero]) h)
     exact hpeel N (hN _ (Ideal.pow_mem_pow hxI N) z hz)
 
-theorem isWeaklyRegular_of_flat {M : Type v} [AddCommGroup M] [Module R M] [Module.Flat R M] {rs : List R}
-    (h : IsWeaklyRegular R rs) : IsWeaklyRegular M rs :=
-  ((TensorProduct.lid R M).isWeaklyRegular_congr rs).mp h.isWeaklyRegular_rTensor
-
 end WeaklyRegularAcyclicity
 
 theorem solution
@@ -365,13 +361,6 @@ def kc {a b : ℕ} (h : a = b) : K a ≃ₗ[R] K b := h ▸ LinearEquiv.refl R (
     kc R K h2 (kc R K h1 x) = kc R K (h1.trans h2) x := by
   subst h1; subst h2; rfl
 
-theorem degreeCast_symm {a b : ℕ} (h : a = b) : (kc R K h).symm = kc R K h.symm := by
-  subst h; rfl
-
-@[scoped simp] theorem degreeCast_symm_apply {a b : ℕ} (h : a = b) (y : K b) :
-    (kc R K h).symm y = kc R K h.symm y := by
-  subst h; rfl
-
 variable (δ : ∀ i, K i →ₗ[R] K (i + 1))
 
 @[scoped simp] theorem delta_degreeCast {a b : ℕ} (h : a = b) (x : K a) :
@@ -514,21 +503,6 @@ theorem pi0_surjective : Function.Surjective (pi0 R K δ n) :=
 end ExtSurjectionCocycles
 p2m_reactivate "FermatProofs.S_Module_exists_surjective_linearMap_ext_of_exact_of_free.ExtSurjectionCocycles"
 
-namespace FreeResolutionExt
-
-theorem toExt_congr {R : Type u} [CommRing R]
-    (P : ℕ → Type u) [∀ n, AddCommGroup (P n)] [∀ n, Module R (P n)]
-    (e : ∀ n, P (n + 1) →ₗ[R] P n) (hee : ∀ n, e n ∘ₗ e (n + 1) = 0)
-    (X : Type u) [AddCommGroup X] [Module R X] (π0 : P 0 →ₗ[R] X) (hπ0 : π0 ∘ₗ e 0 = 0)
-    [∀ n, Module.Projective R (P n)]
-    (hex : ∀ n, LinearMap.ker (e n) = LinearMap.range (e (n + 1)))
-    (hker : LinearMap.ker π0 = LinearMap.range (e 0)) (hsurj : Function.Surjective π0)
-    (M : Type u) [AddCommGroup M] [Module R M] (j : ℕ) {F G : P j →ₗ[R] M} (h : F = G)
-    (hF : F ∘ₗ e j = 0) (hG : G ∘ₗ e j = 0) :
-    toExt P e hee X π0 hπ0 hex hker hsurj M j F hF = toExt P e hee X π0 hπ0 hex hker hsurj M j G hG := by
-  subst h; rfl
-
-end FreeResolutionExt
 p2m_reactivate "FermatProofs.S_Module_exists_surjective_linearMap_ext_of_exact_of_free.ExtSurjectionCocycles"
 
 namespace ExtSurjectionCocycles
@@ -786,14 +760,6 @@ theorem comp_f_eq_zero (hN : x ∈ Module.annihilator R N) (n : ℕ) (e : Ext N 
   have := congrArg (fun φ => (AddCommGrpCat.Hom.hom φ) e) h
   simp at this
   exact this
-
-theorem gL_injective (hx : IsSMulRegular M x) (hN : x ∈ Module.annihilator R N) (n : ℕ) :
-    Function.Injective (gL N M x n) := by
-  rw [← LinearMap.ker_eq_bot, Submodule.eq_bot_iff]
-  intro e he
-  have he' : e.comp (Ext.mk₀ (M.smulShortComplex x).g) (add_zero n) = 0 := he
-  obtain ⟨e₁, rfl⟩ := Ext.covariant_sequence_exact₂ N hx.smulShortComplex_shortExact e he'
-  exact comp_f_eq_zero N M x hN n e₁
 
 theorem extConnectingMap_surjective (hx : IsSMulRegular M x) (hN : x ∈ Module.annihilator R N) (n : ℕ) :
     Function.Surjective (dL N M x hx n) := by

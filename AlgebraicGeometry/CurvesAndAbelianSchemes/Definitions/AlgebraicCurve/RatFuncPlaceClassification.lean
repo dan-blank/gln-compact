@@ -108,16 +108,6 @@ theorem placeEquivOption_symm_some [IsAlgClosed K] [DecidableEq (RatFunc K)] (a 
 theorem placeEquivOption_symm_none [IsAlgClosed K] [DecidableEq (RatFunc K)] :
     (placeEquivOption K).symm none = placeInfty K := rfl
 
-@[simp]
-theorem placeEquivOption_placeOfPoint [IsAlgClosed K] [DecidableEq (RatFunc K)] (a : K) :
-    placeEquivOption K (placeOfPoint K a) = some a :=
-  (Equiv.ofBijective (ofOption K) (ofOption_bijective K)).symm_apply_apply (some a)
-
-@[simp]
-theorem placeEquivOption_placeInfty [IsAlgClosed K] [DecidableEq (RatFunc K)] :
-    placeEquivOption K (placeInfty K) = none :=
-  (Equiv.ofBijective (ofOption K) (ofOption_bijective K)).symm_apply_apply none
-
 end RationalFunctionField
 
 end AlgebraicCurve

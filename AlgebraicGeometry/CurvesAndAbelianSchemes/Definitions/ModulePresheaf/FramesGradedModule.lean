@@ -35,13 +35,6 @@ def FramesCompatible (F : OModulePresheaf q) (d : ℕ) (t : ∀ j : Fin (r + 1),
 
 variable {ι}
 
-theorem framesCompatible_iff (F : OModulePresheaf q) (d : ℕ) (t : ∀ j : Fin (r + 1), F.obj (ProjSpace.pullbackChart ι j)) :
-    FramesCompatible ι F d t ↔ ∀ j l : Fin (r + 1),
-      F.res (ProjSpace.pullbackOverlap_le_left ι j l) (t j) =
-        ProjSpace.restrictFun (ProjSpace.pullbackOverlap_le_left ι j l) (ProjSpace.frameUnit ι j l) ^ d •
-          F.res (ProjSpace.pullbackOverlap_le_right ι j l) (t l) :=
-  Iff.rfl
-
 theorem FramesCompatible.zero (F : OModulePresheaf q) (d : ℕ) : FramesCompatible ι F d 0 := fun j l => by
   simp only [Pi.zero_apply, map_zero, smul_zero]
 
@@ -117,11 +110,6 @@ def IsHomogeneousElem (e : ℤ) (f : FamilyFrames ι G) : Prop :=
     (0 ≤ e → ∀ k : ℕ, FramesCompatible ι (G k) e.toNat (f e k)) ∧ Set.Finite {k : ℕ | f e k ≠ 0}
 
 variable {ι G}
-
-theorem isHomogeneousElem_iff (e : ℤ) (f : FamilyFrames ι G) :
-    IsHomogeneousElem ι G e f ↔ (∀ e' : ℤ, e' ≠ e → f e' = 0) ∧ (e < 0 → f e = 0) ∧
-      (0 ≤ e → ∀ k : ℕ, FramesCompatible ι (G k) e.toNat (f e k)) ∧ Set.Finite {k : ℕ | f e k ≠ 0} :=
-  Iff.rfl
 
 theorem IsHomogeneousElem.zero (e : ℤ) : IsHomogeneousElem ι G e 0 :=
   ⟨fun _ _ => rfl, fun _ => rfl, fun _ k => FramesCompatible.zero (G k) _, Set.finite_empty.subset fun _ hk => (hk rfl).elim⟩
@@ -385,9 +373,6 @@ instance familyFramesGradedModule.moduleBase (hθ : YComm G θ) : Module A (fami
   FamilyFrames.module ι G
 
 variable {ι G θ}
-
-theorem mem_grade_iff (hθ : YComm G θ) (e : ℤ) (f : (familyFramesGradedModule ι G θ hθ).M) :
-    f ∈ (familyFramesGradedModule ι G θ hθ).grade e ↔ IsHomogeneousElem ι G e f := Iff.rfl
 
 theorem xMul_apply (hθ : YComm G θ) (l : Fin (r + 1)) (f : (familyFramesGradedModule ι G θ hθ).M) :
     (familyFramesGradedModule ι G θ hθ).xMul l f = xEnd ι G l f := rfl

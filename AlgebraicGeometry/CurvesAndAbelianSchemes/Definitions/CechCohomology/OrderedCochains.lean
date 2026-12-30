@@ -21,8 +21,6 @@ def orderedInter {n : ℕ} (t : K.OrderedCochainIndex n) : V.Opens := ⨅ j, K.U
 
 theorem inter_eq_orderedInter {n : ℕ} (s : K.Idx n) : K.inter s = K.orderedInter s.1 := rfl
 
-theorem orderedInter_le {n : ℕ} (t : K.OrderedCochainIndex n) (j : Fin (n + 1)) : K.orderedInter t ≤ K.U (t j) := iInf_le _ j
-
 def orderedFace {n : ℕ} (t : K.OrderedCochainIndex (n + 1)) (j : Fin (n + 2)) : K.OrderedCochainIndex n := t ∘ Fin.succAbove j
 
 theorem orderedFace_apply {n : ℕ} (t : K.OrderedCochainIndex (n + 1)) (j : Fin (n + 2)) (k : Fin (n + 1)) :
@@ -65,12 +63,6 @@ theorem orderedSort_val {n : ℕ} (t : K.OrderedCochainIndex n) (hinj : Function
 theorem orderedInter_le_inter_orderedSort {n : ℕ} (t : K.OrderedCochainIndex n) (hinj : Function.Injective t) :
     K.orderedInter t ≤ K.inter (K.orderedSort t hinj) :=
   le_iInf fun j => iInf_le _ (Tuple.sort t j)
-
-theorem inter_orderedSort_le_orderedInter {n : ℕ} (t : K.OrderedCochainIndex n) (hinj : Function.Injective t) :
-    K.inter (K.orderedSort t hinj) ≤ K.orderedInter t :=
-  le_iInf fun j => (iInf_le _ ((Tuple.sort t).symm j)).trans (by
-    change K.U (t (Tuple.sort t ((Tuple.sort t).symm j))) ≤ K.U (t j)
-    rw [Equiv.apply_symm_apply])
 
 theorem orderedInter_le_preimage_orderedInter_comp {X Y : Scheme.{u}} (h : X ⟶ Y) (𝒲 : X.OrderedAffineCover)
     (𝒦 : Y.OrderedAffineCover) (lam : 𝒲.ι → 𝒦.ι) (hlam : ∀ w, 𝒲.U w ≤ h ⁻¹ᵁ 𝒦.U (lam w))

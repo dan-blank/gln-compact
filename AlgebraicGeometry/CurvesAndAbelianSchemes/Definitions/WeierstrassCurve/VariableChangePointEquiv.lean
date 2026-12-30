@@ -149,10 +149,6 @@ variable (C W) in
 noncomputable def variableChangeEquiv : (C • W).toAffine.Point ≃ W.Point :=
   ⟨vcFun C W, vcInvFun C W, vcFun_leftInverse, vcFun_rightInverse⟩
 
-noncomputable def equivOfVariableChangeEq {V : WeierstrassCurve.Affine K}
-    (h : C • W = V) : V.Point ≃ W.Point := by
-  subst h; exact variableChangeEquiv C W
-
 end Point
 
 end PointEquiv

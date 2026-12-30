@@ -104,31 +104,6 @@ noncomputable def tateHNegOneMap : A.tateCohomologyNegOne →ₗ[k] B.tateCohomo
 @[simp] lemma coe_tateHNegOneMap_apply (x : A.tateCohomologyNegOne) :
     (tateHNegOneMap φ x : B.ρ.Coinvariants) = coinvariantsMap φ x := rfl
 
-lemma tateH0Map_id : tateH0Map (𝟙 A) = LinearMap.id := by
-  refine Submodule.linearMap_qext _ (LinearMap.ext fun a => ?_)
-  change Submodule.Quotient.mk (invariantsMap (𝟙 A) a) = Submodule.Quotient.mk a
-  congr 1
-
-lemma tateH0Map_comp : tateH0Map (φ ≫ ψ) = tateH0Map ψ ∘ₗ tateH0Map φ := by
-  refine Submodule.linearMap_qext _ (LinearMap.ext fun a => ?_)
-  change Submodule.Quotient.mk (invariantsMap (φ ≫ ψ) a) =
-    Submodule.Quotient.mk (invariantsMap ψ (invariantsMap φ a))
-  congr 1
-
-lemma tateHNegOneMap_id : tateHNegOneMap (𝟙 A) = LinearMap.id := by
-  refine LinearMap.ext fun x => Subtype.ext ?_
-  obtain ⟨a, ha⟩ := Submodule.Quotient.mk_surjective _ (x : A.ρ.Coinvariants)
-  simp only [LinearMap.id_apply, coe_tateHNegOneMap_apply]
-  rw [← ha]
-  rfl
-
-lemma tateHNegOneMap_comp : tateHNegOneMap (φ ≫ ψ) = tateHNegOneMap ψ ∘ₗ tateHNegOneMap φ := by
-  refine LinearMap.ext fun x => Subtype.ext ?_
-  obtain ⟨a, ha⟩ := Submodule.Quotient.mk_surjective _ (x : A.ρ.Coinvariants)
-  simp only [LinearMap.comp_apply, coe_tateHNegOneMap_apply]
-  rw [← ha]
-  rfl
-
 end maps
 
 end lowDegrees

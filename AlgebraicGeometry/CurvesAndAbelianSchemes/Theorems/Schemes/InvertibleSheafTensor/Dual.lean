@@ -312,16 +312,6 @@ noncomputable def tensorDualSheafIso (L : X.Modules) [Fact (Scheme.Modules.IsInv
     asIso ((Modules.sheafify X).map (ev (R := X.sheaf.obj) L.val)) ≪≫
     SheafOfModules.sheafifyUnitIso X.sheaf.obj X.ringCatSheaf.property
 
-theorem isInvertible_dualSheaf (L : X.Modules) [Fact (Scheme.Modules.IsInvertible L)] :
-    Scheme.Modules.IsInvertible (dualSheaf L) := by
-  refine ⟨fun x => ?_⟩
-  obtain ⟨U, hxU, ⟨eU⟩⟩ := (Fact.out : Scheme.Modules.IsInvertible L).1 x
-  refine ⟨U, hxU, ⟨?_⟩⟩
-  exact (λ_ _).symm ≪≫ (eU.symm ⊗ᵢ Iso.refl _) ≪≫
-    Functor.Monoidal.μIso (Modules.pullback U.ι) L (dualSheaf L) ≪≫
-    (Modules.pullback U.ι).mapIso (tensorDualSheafIso L) ≪≫
-    pullbackTensorUnitObjIso U.ι
-
 end AlgebraicGeometry.Scheme.Modules
 p2m_reactivate "FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_dual.PresheafOfModules.InvertibleDual.TrivializationBelow FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_dual.PresheafOfModules.InvertibleDual FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_dual.PresheafOfModules FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_dual.AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_dual.AlgebraicGeometry.Scheme FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_dual.AlgebraicGeometry.Scheme.Modules"
 p2m_reactivate "FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_dual.PresheafOfModules.InvertibleDual.TrivializationBelow FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_dual.PresheafOfModules.InvertibleDual FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_dual.PresheafOfModules FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_dual.AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_dual.AlgebraicGeometry.Scheme"

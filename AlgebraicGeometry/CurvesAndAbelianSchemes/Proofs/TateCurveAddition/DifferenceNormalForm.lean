@@ -19,88 +19,7 @@ theorem psiCoeffFull_succ_eq_divisorSum : ∀ {K : Type u_1} [NontriviallyNormed
       psiCoeffFull u (N + 1) = ∑ d ∈ (N + 1).divisors, (d : K) ^ 2 * (u ^ d - u⁻¹ ^ d) :=
   TateCurve.tate_series_identities_part_one.{u_1}.2.1
 
-theorem coeff_eq_of_hasSum_eq : ∀ {K : Type u_1} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] {A Bc : ℕ → K} {ε : ℝ} (hε : 0 < ε)
-    (h : ∀ q' : K, q' ≠ 0 → ‖q'‖ < ε → ∃ S : K,
-      HasSum (fun N => A N * q' ^ N) S ∧ HasSum (fun N => Bc N * q' ^ N) S),
-      ∀ N, A N = Bc N :=
-  TateCurve.tate_series_identities_part_one.{u_1}.2.2.1
-
-theorem addDefectDiff_q_mul_left : ∀ {K : Type u_1} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] {q u v : K} (hq0 : q ≠ 0),
-      addDefectDiff q (q * u) v = addDefectDiff q u v :=
-  TateCurve.tate_series_identities_part_one.{u_1}.2.2.2.1
-
-theorem expansionRegion_of_spectator : ∀ {K : Type u_1} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] {q' w v : K} (hq'0 : q' ≠ 0)
-    (hlo : ‖q'‖ < ‖w‖) (hhi : ‖q'‖ * ‖w‖ < 1) (hwne : ‖w‖ ≠ 1)
-    (hv : ‖v‖ = 1) (hv1 : v ≠ 1),
-      ExpansionRegion q' w v :=
-  TateCurve.tate_series_identities_part_one.{u_1}.2.2.2.2.1
-
-theorem rowExpansion_of_coeff_eq : ∀ {K : Type u_1} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] {s : ℕ → ℕ → Finset ℤ} {a : ℕ → ℕ → ℤ → K}
-    (hrow : ∀ q' u' v' : K, ExpansionRegion q' u' v' → ∀ M : ℕ,
-      addDefectSumCoeff u' v' M
-        = ∑ k ∈ Finset.Icc 1 M, (∑ j ∈ s M k, a M k j * v' ^ j) * (u' ^ k + u'⁻¹ ^ k - 2)),
-      ∀ q' u' v' : K, ExpansionRegion q' u' v' → HasSum (fun M : ℕ => (∑ k ∈ Finset.Icc 1 M, (∑ j ∈ s M k, a M k j * v' ^ j) * (u' ^ k + u'⁻¹ ^ k - 2)) * q' ^ M) (addDefectSum q' u' v') :=
-  TateCurve.tate_series_identities_part_one.{u_1}.2.2.2.2.2.1
-
-theorem diffExpansion_of_coeff_eq : ∀ {K : Type u_1} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] {f : K → K → ℕ → K}
-    (hcoeff : ∀ q' u' v' : K, ExpansionRegion q' u' v' → ∀ M : ℕ,
-      f u' v' M = addDefectDiffCoeff u' v' M),
-      ∀ q' u' v' : K, ExpansionRegion q' u' v' → HasSum (fun M : ℕ => f u' v' M * q' ^ M) (addDefectDiff q' u' v') :=
-  TateCurve.tate_series_identities_part_one.{u_1}.2.2.2.2.2.2.1
-
-theorem addDefectDiffCoeff_zero : ∀ {K : Type u_1} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] {u v : K} (hu0 : u ≠ 0) (hv0 : v ≠ 0) (hu1 : u ≠ 1) (hv1 : v ≠ 1)
-    (huv : u * v ≠ 1) (huv' : u * v⁻¹ ≠ 1),
-      addDefectDiffCoeff u v 0 = 0 :=
-  TateCurve.tate_series_identities_part_one.{u_1}.2.2.2.2.2.2.2.1
-
-theorem sub_negY_curve : ∀ {K : Type u_1} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] (q x y : K),
-      y - (curve q).toAffine.negY x y = 2 * y + x :=
-  TateCurve.tate_series_identities_part_one.{u_1}.2.2.2.2.2.2.2.2.1
-
-theorem symAdd_sum_of_region_of_not_halfLattice : ∀ {K : Type u_1} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] {q u v : K} (hq0 : q ≠ 0) (hq : ‖q‖ < 1)
-    (hreg : ∀ u' v' : K, ExpansionRegion q u' v' →
-      (pointX q (u' * v') + pointX q (u' * v'⁻¹)) * (pointX q u' - pointX q v') ^ 2 =
-        symSumNum q (pointX q u') (pointX q v'))
-    (hp : AddParams q u v) (hloc : ¬ (OnHalfLattice q u ∧ OnHalfLattice q v)),
-      (pointX q (u * v) + pointX q (u * v⁻¹)) * (pointX q u - pointX q v) ^ 2 = symSumNum q (pointX q u) (pointX q v) :=
-  TateCurve.tate_series_identities_part_one.{u_1}.2.2.2.2.2.2.2.2.2.1
-
-theorem diff_identity_of_region_of_not_halfLattice : ∀ {K : Type u_1} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] {q u v : K} (hq0 : q ≠ 0) (hq : ‖q‖ < 1)
-    (hreg : ∀ u' v' : K, ExpansionRegion q u' v' →
-      (pointX q (u' * v') - pointX q (u' * v'⁻¹)) * (pointX q u' - pointX q v') ^ 2 =
-        -((2 * pointY q u' + pointX q u') * (2 * pointY q v' + pointX q v')))
-    (hp : AddParams q u v) (hloc : ¬ (OnHalfLattice q u ∧ OnHalfLattice q v)),
-      (pointX q (u * v) - pointX q (u * v⁻¹)) * (pointX q u - pointX q v) ^ 2 = -((2 * pointY q u + pointX q u) * (2 * pointY q v + pointX q v)) :=
-  TateCurve.tate_series_identities_part_one.{u_1}.2.2.2.2.2.2.2.2.2.2.1
-
-theorem not_onHalfLattice_of_norm_eq_one : ∀ {K : Type u_1} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] {q w : K} (hq0 : q ≠ 0) (hq : ‖q‖ < 1) (hw : ‖w‖ = 1),
-      ¬ OnHalfLattice q w :=
-  TateCurve.tate_series_identities_part_one.{u_1}.2.2.2.2.2.2.2.2.2.2.2.1
-
-theorem addDefectSum_qExpansion : ∀ {K : Type u_1} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] {q u v : K} (hreg : ExpansionRegion q u v),
-      HasSum (fun N : ℕ => addDefectSumCoeff u v N * q ^ N) (addDefectSum q u v) :=
-  TateCurve.tate_series_identities_part_one.{u_1}.2.2.2.2.2.2.2.2.2.2.2.2.1
-
-theorem addDefectSumCoeff_zero : ∀ {K : Type u_1} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] {u v : K} (hu0 : u ≠ 0) (hv0 : v ≠ 0) (hu1 : u ≠ 1) (hv1 : v ≠ 1)
-    (huv : u * v ≠ 1) (huv' : u * v⁻¹ ≠ 1),
-      addDefectSumCoeff u v 0 = 0 :=
-  TateCurve.tate_series_identities_part_one.{u_1}.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-
-theorem addDefectDiff_eq_zero_iff' : ∀ {K : Type u_1} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] {q u v : K},
-      addDefectDiff q u v = 0 ↔ (pointX q (u * v) - pointX q (u * v⁻¹)) * (pointX q u - pointX q v) ^ 2 = -((2 * pointY q u + pointX q u) * (2 * pointY q v + pointX q v)) :=
-  TateCurve.tate_series_identities_part_one.{u_1}.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-
-theorem addDefectDiff_eq_zero_iff_curve : ∀ {K : Type u_1} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] {q u v : K},
-      addDefectDiff q u v = 0 ↔ (pointX q (u * v) - pointX q (u * v⁻¹)) * (pointX q u - pointX q v) ^ 2 = -((pointY q u - (curve q).toAffine.negY (pointX q u) (pointY q u)) * (pointY q v - (curve q).toAffine.negY (pointX q v) (pointY q v))) :=
-  TateCurve.tate_series_identities_part_one.{u_1}.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-
 namespace AddParams p2m_export "TateCurve.AddParams" "swap" end AddParams
-p2m_open_scoped "TateCurve.AddParams" in
-theorem AddParams.latticeRep : ∀ {K : Type u_1} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] {q u v : K} {u' v' : K} (hp : AddParams q u v)
-    (hu' : LatticeRep q u u') (hv' : LatticeRep q v v'),
-      AddParams q u' v' :=
-  TateCurve.tate_series_identities_part_one.{u_1}.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
-
 end TateCurve
 
 set_option autoImplicit false
@@ -117,10 +36,6 @@ section ParamSymm
 
 theorem Fz_inv (a : ℤ) : Fz v⁻¹ a = Fz v a := by
   simp only [Fz, inv_zpow, ← zpow_neg, neg_neg]
-  ring
-
-theorem Gz_inv_eq_neg (a : ℤ) : Gz v⁻¹ a = -Gz v a := by
-  simp only [Gz, inv_zpow, ← zpow_neg, neg_neg]
   ring
 
 end ParamSymm
@@ -161,23 +76,6 @@ theorem Fz_sub_Fz_factor_mul (hu : u ≠ 0) (hv : v ≠ 0) (d : ℕ) :
   have hvd : v ^ d ≠ 0 := pow_ne_zero d hv
   rw [Fz_natCast, Fz_natCast]
   simp only [inv_pow, mul_pow, mul_inv]
-  field_simp
-  ring
-
-theorem Fz_sub_Fz_factor_div (hu : u ≠ 0) (hv : v ≠ 0) (d : ℕ) :
-    Fz u (d : ℤ) - Fz v (d : ℤ) = (u ^ d - (v ^ d)⁻¹) * (1 - ((u * v⁻¹) ^ d)⁻¹) := by
-  have hud : u ^ d ≠ 0 := pow_ne_zero d hu
-  have hvd : v ^ d ≠ 0 := pow_ne_zero d hv
-  rw [Fz_natCast, Fz_natCast]
-  simp only [inv_pow, mul_pow, mul_inv, inv_inv]
-  field_simp
-  ring
-
-theorem tateXTerm_sub_tateXTerm_mul_clear (hu1 : u ≠ 1) (hv1 : v ≠ 1) :
-    (tateXTerm u - tateXTerm v) * ((1 - u) ^ 2 * (1 - v) ^ 2) = (u - v) * (1 - u * v) := by
-  have h1u : (1 : K) - u ≠ 0 := sub_ne_zero.mpr (Ne.symm hu1)
-  have h1v : (1 : K) - v ≠ 0 := sub_ne_zero.mpr (Ne.symm hv1)
-  rw [tateXTerm, tateXTerm]
   field_simp
   ring
 
@@ -301,19 +199,6 @@ theorem tateXTerm_add_mul_tateXTerm_sub_mul_Fz_sub (hu0 : u ≠ 0) (hv0 : v ≠ 
   have h2 := tateXTerm_mul_inv_mul_tateXTerm_sub_mul_Fz_sub hu0 hv0 hu1 hv1 huvd d
   linear_combination h1 + h2
 
-theorem tateXTerm_add_mul_tateXTerm_sub_mul_xCoeff_sub (hu0 : u ≠ 0) (hv0 : v ≠ 0) (hu1 : u ≠ 1)
-    (hv1 : v ≠ 1) (huvm : u * v ≠ 1) (huvd : u * v⁻¹ ≠ 1) (M : ℕ) :
-    (tateXTerm (u * v) + tateXTerm (u * v⁻¹)) * ((tateXTerm u - tateXTerm v) * (xCoeff u M - xCoeff v M))
-      = ∑ d ∈ M.divisors, (d : K) *
-          (-(((u - v) * (u ^ d - v ^ d) * (∑ i ∈ Finset.range d, (u * v) ^ i)
-                * ((u * v) ^ d)⁻¹
-              + (u - v⁻¹) * (u ^ d - (v ^ d)⁻¹) * (∑ i ∈ Finset.range d, (u * v⁻¹) ^ i)
-                  * ((u * v⁻¹) ^ d)⁻¹)
-            * (tateXTerm u * tateXTerm v))) := by
-  rw [xCoeff_sub_xCoeff_divisorSum, Finset.mul_sum, Finset.mul_sum]
-  refine Finset.sum_congr rfl fun d _ => ?_
-  linear_combination (d : K) * tateXTerm_add_mul_tateXTerm_sub_mul_Fz_sub hu0 hv0 hu1 hv1 huvm huvd d
-
 end MixedCrossAbsorption
 
 end TateCurve
@@ -376,9 +261,6 @@ theorem cauchyMul_eq_head_add_sum_Icc (c d : ℕ → K) (N : ℕ) :
 end CauchyAlgebra
 
 section TripleSplit
-@[scoped simp] theorem cauchyMulIntTriple_zero (c d e : ℕ → K) : cauchyMulIntTriple c d e 0 = 0 := by
-  simp [cauchyMulIntTriple]
-
 theorem cauchyMul_triple_eq_boundary_add_int (c d e : ℕ → K) {N : ℕ} (hN : 0 < N) :
     cauchyMul c (cauchyMul d e) N
       = c 0 * d 0 * e N + c 0 * e 0 * d N + d 0 * e 0 * c N
@@ -1288,95 +1170,12 @@ variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [Complete
 variable {u v w : K}
 
 section TatePsiTerm
-@[scoped simp] theorem tatePsiFunction_zero : tatePsiFunction (0 : K) = 0 := by simp [tatePsiFunction, tateXTerm, yfun]
-
 theorem psiCoeffFull_zero_eq_tatePsiFunction : psiCoeffFull u 0 = tatePsiFunction u := by
   rw [psiCoeffFull_zero, tatePsiFunction]
-
-theorem tatePsiFunction_eq (hw1 : w ≠ 1) : tatePsiFunction w = w * (1 + w) / (1 - w) ^ 3 := by
-  have h1w : (1 : K) - w ≠ 0 := sub_ne_zero.mpr (Ne.symm hw1)
-  rw [tatePsiFunction, tateXTerm, yfun]
-  field_simp
-  ring
 
 end TatePsiTerm
 p2m_reactivate "FermatProofs.TateDifferenceNormalForm.TateCurve"
 
-section PsiTentSums
-
-theorem tateXTerm_mul_Gz_mul_Gz (hw0 : w ≠ 0) (hw1 : w ≠ 1) (a b : ℕ) :
-    tateXTerm w * (Gz w (a : ℤ) * Gz w (b : ℤ))
-      = (w ^ a + 1) * (w ^ b + 1)
-          * (∑ i ∈ Finset.range a, w ^ i) * (∑ i ∈ Finset.range b, w ^ i)
-          * w * (w ^ a)⁻¹ * (w ^ b)⁻¹ := by
-  have h1w : (1 : K) - w ≠ 0 := sub_ne_zero.mpr (Ne.symm hw1)
-  have hw1' : w - 1 ≠ 0 := sub_ne_zero.mpr hw1
-  have hwa : w ^ a ≠ 0 := pow_ne_zero a hw0
-  have hwb : w ^ b ≠ 0 := pow_ne_zero b hw0
-  have ea : (∑ i ∈ Finset.range a, w ^ i) = (w ^ a - 1) / (w - 1) :=
-    (eq_div_iff hw1').mpr (geom_sum_mul w a)
-  have eb : (∑ i ∈ Finset.range b, w ^ i) = (w ^ b - 1) / (w - 1) :=
-    (eq_div_iff hw1').mpr (geom_sum_mul w b)
-  rw [zpowSubInv_natCast, zpowSubInv_natCast, ea, eb, tateXTerm]
-  simp only [inv_pow]
-  field_simp
-  ring
-
-theorem tateXTerm_mul_Fz_mul_Gz (hw0 : w ≠ 0) (hw1 : w ≠ 1) (a b : ℕ) :
-    tateXTerm w * (Fz w (a : ℤ) * Gz w (b : ℤ))
-      = -((1 - w) * (w ^ b + 1)
-          * (∑ i ∈ Finset.range a, w ^ i) ^ 2 * (∑ i ∈ Finset.range b, w ^ i)
-          * w * (w ^ a)⁻¹ * (w ^ b)⁻¹) := by
-  have h1w : (1 : K) - w ≠ 0 := sub_ne_zero.mpr (Ne.symm hw1)
-  have hw1' : w - 1 ≠ 0 := sub_ne_zero.mpr hw1
-  have hwa : w ^ a ≠ 0 := pow_ne_zero a hw0
-  have hwb : w ^ b ≠ 0 := pow_ne_zero b hw0
-  have ea : (∑ i ∈ Finset.range a, w ^ i) = (w ^ a - 1) / (w - 1) :=
-    (eq_div_iff hw1').mpr (geom_sum_mul w a)
-  have eb : (∑ i ∈ Finset.range b, w ^ i) = (w ^ b - 1) / (w - 1) :=
-    (eq_div_iff hw1').mpr (geom_sum_mul w b)
-  rw [Fz_natCast, zpowSubInv_natCast, ea, eb, tateXTerm]
-  simp only [inv_pow]
-  field_simp
-  ring
-
-theorem tatePsiTerm_mul_Fz_mul_Gz (hw0 : w ≠ 0) (hw1 : w ≠ 1) (a b : ℕ) :
-    tatePsiFunction w * (Fz w (a : ℤ) * Gz w (b : ℤ))
-      = -((1 + w) * (w ^ b + 1)
-          * (∑ i ∈ Finset.range a, w ^ i) ^ 2 * (∑ i ∈ Finset.range b, w ^ i)
-          * w * (w ^ a)⁻¹ * (w ^ b)⁻¹) := by
-  have h1w : (1 : K) - w ≠ 0 := sub_ne_zero.mpr (Ne.symm hw1)
-  have hw1' : w - 1 ≠ 0 := sub_ne_zero.mpr hw1
-  have hwa : w ^ a ≠ 0 := pow_ne_zero a hw0
-  have hwb : w ^ b ≠ 0 := pow_ne_zero b hw0
-  have ea : (∑ i ∈ Finset.range a, w ^ i) = (w ^ a - 1) / (w - 1) :=
-    (eq_div_iff hw1').mpr (geom_sum_mul w a)
-  have eb : (∑ i ∈ Finset.range b, w ^ i) = (w ^ b - 1) / (w - 1) :=
-    (eq_div_iff hw1').mpr (geom_sum_mul w b)
-  rw [Fz_natCast, zpowSubInv_natCast, ea, eb, tatePsiFunction, tateXTerm, yfun]
-  simp only [inv_pow]
-  field_simp
-  ring
-
-theorem tatePsiFunction_mul_Fz_mul_Fz (hw0 : w ≠ 0) (hw1 : w ≠ 1) (a b : ℕ) :
-    tatePsiFunction w * (Fz w (a : ℤ) * Fz w (b : ℤ))
-      = (1 + w) * (1 - w)
-          * (∑ i ∈ Finset.range a, w ^ i) ^ 2 * (∑ i ∈ Finset.range b, w ^ i) ^ 2
-          * w * (w ^ a)⁻¹ * (w ^ b)⁻¹ := by
-  have h1w : (1 : K) - w ≠ 0 := sub_ne_zero.mpr (Ne.symm hw1)
-  have hw1' : w - 1 ≠ 0 := sub_ne_zero.mpr hw1
-  have hwa : w ^ a ≠ 0 := pow_ne_zero a hw0
-  have hwb : w ^ b ≠ 0 := pow_ne_zero b hw0
-  have ea : (∑ i ∈ Finset.range a, w ^ i) = (w ^ a - 1) / (w - 1) :=
-    (eq_div_iff hw1').mpr (geom_sum_mul w a)
-  have eb : (∑ i ∈ Finset.range b, w ^ i) = (w ^ b - 1) / (w - 1) :=
-    (eq_div_iff hw1').mpr (geom_sum_mul w b)
-  rw [Fz_natCast, Fz_natCast, ea, eb, tatePsiFunction, tateXTerm, yfun]
-  simp only [inv_pow]
-  field_simp
-  ring
-
-end PsiTentSums
 p2m_reactivate "FermatProofs.TateDifferenceNormalForm.TateCurve"
 
 section InteriorConversion
@@ -1411,18 +1210,6 @@ theorem tateXTerm_sub_mul_Fz_sub_mul_Fz_sub (hu : u ≠ 0) (hv : v ≠ 0) (huvm 
               * ((u * v⁻¹) ^ a)⁻¹ * ((u * v⁻¹) ^ b)⁻¹) := by
   have h1 := tateXTerm_mul_mul_Fz_sub_mul_Fz_sub hu hv huvm a b
   have h2 := tateXTerm_mul_inv_mul_Fz_sub_mul_Fz_sub hu hv huvd a b
-  linear_combination h1 - h2
-
-theorem tateXTerm_sub_mul_tateXTerm_sub_mul_Fz_sub (hu0 : u ≠ 0) (hv0 : v ≠ 0) (hu1 : u ≠ 1)
-    (hv1 : v ≠ 1) (huvm : u * v ≠ 1) (huvd : u * v⁻¹ ≠ 1) (d : ℕ) :
-    (tateXTerm (u * v) - tateXTerm (u * v⁻¹))
-        * ((tateXTerm u - tateXTerm v) * (Fz u (d : ℤ) - Fz v (d : ℤ)))
-      = -((u - v) * (u ^ d - v ^ d) * (∑ i ∈ Finset.range d, (u * v) ^ i)
-            * ((u * v) ^ d)⁻¹ * (tateXTerm u * tateXTerm v))
-        + (u - v⁻¹) * (u ^ d - (v ^ d)⁻¹) * (∑ i ∈ Finset.range d, (u * v⁻¹) ^ i)
-            * ((u * v⁻¹) ^ d)⁻¹ * (tateXTerm u * tateXTerm v) := by
-  have h1 := tateXTerm_mul_mul_tateXTerm_sub_mul_Fz_sub hu0 hv0 hu1 hv1 huvm d
-  have h2 := tateXTerm_mul_inv_mul_tateXTerm_sub_mul_Fz_sub hu0 hv0 hu1 hv1 huvd d
   linear_combination h1 - h2
 
 end CrossMinus
@@ -2054,18 +1841,6 @@ theorem tateXTerm_mul_Gz_split (hu0 : u ≠ 0) (hu1 : u ≠ 1) (e : ℕ) :
       = (e : K) * (tateXTerm u * Gz u 1)
         + Gz u 1 * ∑ j ∈ Finset.range (e / 2), tent u (e - 1 - 2 * j) := by
   linear_combination tateXTerm_mul_Gz_sub_mul_Gz_one hu0 hu1 e
-
-theorem Gz_one_mul_tent_eq_sq_mul_add_sum [CharZero K] (hu0 : u ≠ 0) (hu1 : u ≠ 1) (k : ℕ) :
-    Gz u 1 * tent u k
-      = (k : K) ^ 2 * Gz u 1
-        + ∑ j ∈ Finset.Ico 1 k,
-            ((k - j : ℕ) : K) * (Gz u ((j : ℤ) + 1) - Gz u ((j : ℤ) - 1) - 2 * Gz u 1) := by
-  rw [tent_eq_sq_add_sum_Ico hu0 hu1 k, mul_add, Finset.mul_sum]
-  congr 1
-  · ring
-  · refine Finset.sum_congr rfl fun j _ => ?_
-    have h := symmPowerSum_mul_antisymmPowerSum hu0 (j : ℤ) 1
-    linear_combination ((k - j : ℕ) : K) * h
 
 theorem tateXTerm_mul_Gz_one_mul_tent [CharZero K] (hu0 : u ≠ 0) (hu1 : u ≠ 1) (k : ℕ) :
     (tateXTerm u * Gz u 1) * tent u k

@@ -53,34 +53,6 @@ end S_GoodReductionJacobian_RelativeGroupLaw_etale_isSeparated_quasiCompact_pull
 end FermatProofs
 end
 section
-
-set_option autoImplicit false
-
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
-
-universe u
-
-theorem GoodReductionJacobian.RelativeGroupLaw.etale_isSeparated_quasiCompact_pullback_snd_action_slice
-    (k : Type u) [Field k] [IsAlgClosed k] {G : Scheme.{u}} (f : G ⟶ Spec (CommRingCat.of k))
-    [IsSeparated f] [QuasiCompact f] (L : RelativeGroupLaw k f)
-    (g : ℕ) [SmoothOfRelativeDimension g f]
-    {N : Scheme.{u}} (i : N ⟶ G) [IsClosedImmersion i] (LN : RelativeGroupLaw k (i ≫ f))
-    (h : ℕ) [SmoothOfRelativeDimension h (i ≫ f)]
-    (hi : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k)) (x y : SchemeHomOver t (i ≫ f)),
-      NeronModelInfra.schemeHomOverComp (LN.mul t x y) (⟨i, rfl⟩ : SchemeHomOver (i ≫ f) f) =
-        L.mul t (NeronModelInfra.schemeHomOverComp x (⟨i, rfl⟩ : SchemeHomOver (i ≫ f) f))
-          (NeronModelInfra.schemeHomOverComp y (⟨i, rfl⟩ : SchemeHomOver (i ≫ f) f)))
-    (S : Scheme.{u}) (j : S ⟶ G) [IsAffine S] [Nonempty S] [LocallyOfFiniteType (j ≫ f)]
-    (hEt : Etale (CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
-          ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i)) :
-    Etale (CategoryTheory.Limits.pullback.snd (CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
-          ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i) j) ∧
-    IsSeparated (CategoryTheory.Limits.pullback.snd (CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
-          ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i) j) ∧
-    QuasiCompact (CategoryTheory.Limits.pullback.snd (CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
-          ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i) j) := by p2m_exact_reverting @_root_.FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_etale_isSeparated_quasiCompact_pullback_snd_action_slice.solution
-end
-section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_opens_isFinite_morphismRestrict_action_slice_maximal_stable
 
 set_option autoImplicit false
@@ -123,12 +95,6 @@ def pairNS {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of k)} (n : SchemeHomOv
     (hs : s ≫ j ≫ f = t) : T ⟶ pullback (i ≫ f) (j ≫ f) :=
   pullback.lift n.1 s (by rw [n.2, hs])
 
-@[scoped simp] theorem pairNS_fst {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of k)} (n : SchemeHomOver t (i ≫ f))
-    (s : T ⟶ S) (hs : s ≫ j ≫ f = t) : pairNS i j n s hs ≫ pullback.fst _ _ = n.1 := pullback.lift_fst _ _ _
-
-@[scoped simp] theorem pairNS_snd {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of k)} (n : SchemeHomOver t (i ≫ f))
-    (s : T ⟶ S) (hs : s ≫ j ≫ f = t) : pairNS i j n s hs ≫ pullback.snd _ _ = s := pullback.lift_snd _ _ _
-
 theorem comp_actionMap {T : Scheme.{u}} (z : T ⟶ pullback (i ≫ f) (j ≫ f)) (t : T ⟶ Spec (CommRingCat.of k))
     (ht : z ≫ pullback.fst _ _ ≫ i ≫ f = t) :
     z ≫ amap L i j =
@@ -161,15 +127,6 @@ theorem comp_actionMap {T : Scheme.{u}} (z : T ⟶ pullback (i ≫ f) (j ≫ f))
   · simp only [GoodReductionJacobian.schemeHomOverComp_coe, RelativeGroupLaw.actionSndPoint_coe, Category.assoc]
     rw [jSnd_mem_Hom]
 
-theorem pairLift_actionMap {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of k)} (n : SchemeHomOver t (i ≫ f))
-    (s : T ⟶ S) (hs : s ≫ j ≫ f = t) :
-    pairNS i j n s hs ≫ amap L i j = (L.mul t (auxiliaryPoint i n) ⟨s ≫ j, hs⟩).1 := by
-  rw [comp_actionMap L i j (pairNS i j n s hs) t (by rw [← Category.assoc, pairNS_fst, n.2])]
-  apply mul_coe_congr L rfl
-  · simp only [inclusionPoint_coe]; rw [pairNS_fst]
-  · show (pairNS i j n s hs ≫ pullback.snd _ _) ≫ j = s ≫ j
-    rw [pairNS_snd]
-
 theorem inclusionPoint_mul
     (hi : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k)) (x y : SchemeHomOver t (i ≫ f)),
       NeronModelInfra.schemeHomOverComp (LN.mul t x y) (⟨i, rfl⟩ : SchemeHomOver (i ≫ f) f) =
@@ -178,13 +135,6 @@ theorem inclusionPoint_mul
     {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k)) (x y : SchemeHomOver t (i ≫ f)) :
     auxiliaryPoint i (LN.mul t x y) = L.mul t (auxiliaryPoint i x) (auxiliaryPoint i y) := by
   simp only [inclusionPoint_eq_comp]; exact hi t x y
-
-theorem inclusionPoint_injective [IsClosedImmersion i] {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of k)}
-    (x y : SchemeHomOver t (i ≫ f)) (h : auxiliaryPoint i x = auxiliaryPoint i y) : x = y := by
-  apply Subtype.ext
-  have := congrArg Subtype.val h
-  simp only [inclusionPoint_coe] at this
-  exact (cancel_mono i).1 this
 
 end Points
 
@@ -1555,24 +1505,6 @@ section Action
 variable {k : Type u} [Field k] {G : Scheme.{u}} {f : G ⟶ Spec (CommRingCat.of k)} (L : RelativeGroupLaw k f)
   {N : Scheme.{u}} (i : N ⟶ G) (LN : RelativeGroupLaw k (i ≫ f)) {S : Scheme.{u}} (j : S ⟶ G)
 
-theorem comp_action {T : Scheme.{u}} (α : T ⟶ pullback (i ≫ f) f) (t : T ⟶ Spec (CommRingCat.of k))
-    (ht : α ≫ pullback.fst _ _ ≫ i ≫ f = t) :
-    α ≫ L.action i =
-      (L.mul t (auxiliaryPoint i ⟨α ≫ pullback.fst _ _, ht⟩)
-        ⟨α ≫ pullback.snd _ _, by rw [Category.assoc, ← pullback.condition]; exact ht⟩).1 := by
-  have hz : α ≫ RelativeGroupLaw.actionSource f i = t := by
-    show α ≫ pullback.snd (i ≫ f) f ≫ f = t
-    rw [← pullback.condition]; exact ht
-  rw [RelativeGroupLaw.action_def]
-  have h1 := congrArg Subtype.val
-    (L.mul_natural (RelativeGroupLaw.actionSource f i) t α hz (L.actionFstPoint i) (L.actionSndPoint i))
-  rw [GoodReductionJacobian.schemeHomOverComp_coe] at h1
-  rw [h1]
-  apply mul_coe_congr L rfl
-  · simp only [GoodReductionJacobian.schemeHomOverComp_coe, RelativeGroupLaw.actionFstPoint_coe, inclusionPoint_coe,
-      Category.assoc]
-  · simp only [GoodReductionJacobian.schemeHomOverComp_coe, RelativeGroupLaw.actionSndPoint_coe]
-
 variable (hi : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k)) (x y : SchemeHomOver t (i ≫ f)),
       NeronModelInfra.schemeHomOverComp (LN.mul t x y) (⟨i, rfl⟩ : SchemeHomOver (i ≫ f) f) =
         L.mul t (NeronModelInfra.schemeHomOverComp x (⟨i, rfl⟩ : SchemeHomOver (i ≫ f) f))
@@ -1596,32 +1528,11 @@ theorem inclusionPoint_inv {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k)) 
 
   exact eq_inv_of_mul_eq_one_left h.symm
 
-include hi in
-
-theorem pairLift_mul_actionMap {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of k)} (m n : SchemeHomOver t (i ≫ f))
-    (s : T ⟶ S) (hs : s ≫ j ≫ f = t) :
-    pairNS i j (LN.mul t m n) s hs ≫ amap L i j =
-      (L.mul t (auxiliaryPoint i m) ⟨pairNS i j n s hs ≫ amap L i j, by
-        rw [pairLift_actionMap]; exact (L.mul t _ _).2⟩).1 := by
-  rw [pairLift_actionMap, inclusionPoint_mul L i LN hi, L.mul_assoc]
-  apply mul_coe_congr L rfl _ _ _ _ rfl
-  exact (pairLift_actionMap L i j n s hs).symm
-
 omit hi in
 theorem actionMap_over_snd : amap L i j ≫ f = pullback.snd (i ≫ f) (j ≫ f) ≫ j ≫ f := by
   show (pullback.map _ _ _ _ _ _ _ _ _ ≫ L.action i) ≫ f = _
   rw [Category.assoc, RelativeGroupLaw.action_over, RelativeGroupLaw.actionSource, ← Category.assoc,
     pullback.lift_snd, Category.assoc]
-
-omit hi in
-
-theorem eq_pairNS {T : Scheme.{u}} (z : T ⟶ pullback (i ≫ f) (j ≫ f)) (t : T ⟶ Spec (CommRingCat.of k))
-    (ht : z ≫ pullback.fst _ _ ≫ i ≫ f = t) :
-    z = pairNS i j ⟨z ≫ pullback.fst _ _, ht⟩ (z ≫ pullback.snd _ _)
-      (by rw [Category.assoc, ← pullback.condition]; exact ht) := by
-  apply pullback.hom_ext
-  · rw [pairNS_fst]
-  · rw [pairNS_snd]
 
 end Action
 
@@ -1637,10 +1548,6 @@ variable {k : Type u} [Field k] {G : Scheme.{u}} {f : G ⟶ Spec (CommRingCat.of
 
 abbrev q₁ : pullback (amap L i j) j ⟶ S := pullback.fst (amap L i j) j ≫ pullback.snd (i ≫ f) (j ≫ f)
 abbrev q₂ : pullback (amap L i j) j ⟶ S := pullback.snd (amap L i j) j
-
-omit hi in
-theorem actionMap_over_fst : amap L i j ≫ f = pullback.fst (i ≫ f) (j ≫ f) ≫ i ≫ f := by
-  rw [actionMap_over_snd, pullback.condition]
 
 variable (hV : q₁ L i j ⁻¹ᵁ V = q₂ L i j ⁻¹ᵁ V)
 

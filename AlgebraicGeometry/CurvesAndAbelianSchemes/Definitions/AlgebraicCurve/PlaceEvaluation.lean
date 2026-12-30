@@ -63,14 +63,6 @@ def evalFun (f : F) (D : Divisor K F) : K :=
 theorem evalFun_def (f : F) (D : Divisor K F) :
     evalFun f D = ∏ v ∈ D.support, v.evalAt f ^ D v := rfl
 
-@[simp]
-theorem evalFun_zero (f : F) : evalFun f (0 : Divisor K F) = 1 :=
-  Finsupp.prod_zero_index
-
-theorem evalFun_single (f : F) (v : Place K F) (n : ℤ) :
-    evalFun f (Finsupp.single v n) = v.evalAt f ^ n :=
-  Finsupp.prod_single_index (zpow_zero _)
-
 end Divisor
 
 variable (K F) in

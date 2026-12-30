@@ -15,188 +15,7 @@ theorem cauchyMul_eq_sum_range (c d : ℕ → K) (N : ℕ) :
     cauchyMul c d N = ∑ k ∈ Finset.range (N + 1), c k * d (N - k) := by
   rw [cauchyMul, Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk]
 
-theorem cauchyMul_two (c d : ℕ → K) :
-    cauchyMul c d 2 = c 0 * d 2 + c 1 * d 1 + c 2 * d 0 := by
-  rw [cauchyMul_eq_sum_range]
-  simp [Finset.sum_range_succ]
-
-theorem cauchyMul_three (c d : ℕ → K) :
-    cauchyMul c d 3 = c 0 * d 3 + c 1 * d 2 + c 2 * d 1 + c 3 * d 0 := by
-  rw [cauchyMul_eq_sum_range]
-  simp [Finset.sum_range_succ]
-
-theorem cauchyMul_four (c d : ℕ → K) :
-    cauchyMul c d 4 = c 0 * d 4 + c 1 * d 3 + c 2 * d 2 + c 3 * d 1 + c 4 * d 0 := by
-  rw [cauchyMul_eq_sum_range]
-  simp [Finset.sum_range_succ]
-
 end SmallCauchy
-
-section SmallCoefficients
-
-variable {K : Type*} [NontriviallyNormedField K]
-
-private theorem divisors_four : (4 : ℕ).divisors = {1, 2, 4} := by decide
-
-private theorem one_notMem_pair : (1 : ℕ) ∉ ({2} : Finset ℕ) := by decide
-
-private theorem one_notMem_triple : (1 : ℕ) ∉ ({2, 4} : Finset ℕ) := by decide
-
-private theorem two_notMem_single : (2 : ℕ) ∉ ({4} : Finset ℕ) := by decide
-
-private theorem one_notMem_three : (1 : ℕ) ∉ ({3} : Finset ℕ) := by decide
-
-private theorem xCoeffFull_one_eq (u : K) : xCoeffFull u 1 = u + u⁻¹ - 2 := by
-  have e : xCoeffFull u 1 = ∑ d ∈ (1 : ℕ).divisors, xDivTerm u d := rfl
-  rw [e, Nat.divisors_one, Finset.sum_singleton, xDivTerm]
-  push_cast
-  ring
-
-private theorem yCoeffFull_one_eq (u : K) : yCoeffFull u 1 = 1 - u⁻¹ := by
-  have e : yCoeffFull u 1 = ∑ d ∈ (1 : ℕ).divisors, yDivTerm u d := rfl
-  rw [e, Nat.divisors_one, Finset.sum_singleton, yDivTerm]
-  norm_num [show Nat.choose 1 2 = 0 from rfl]
-  ring
-
-private theorem xCoeffFull_two_eq (u : K) :
-    xCoeffFull u 2 = (u + u⁻¹ - 2) + (2 * u ^ 2 + 2 * u⁻¹ ^ 2 - 4) := by
-  have e : xCoeffFull u 2 = ∑ d ∈ (2 : ℕ).divisors, xDivTerm u d := rfl
-  rw [e, Nat.prime_two.divisors, Finset.sum_insert one_notMem_pair, Finset.sum_singleton,
-    xDivTerm, xDivTerm]
-  push_cast
-  ring
-
-private theorem yCoeffFull_two_eq (u : K) :
-    yCoeffFull u 2 = (1 - u⁻¹) + (u ^ 2 - 3 * u⁻¹ ^ 2 + 2) := by
-  have e : yCoeffFull u 2 = ∑ d ∈ (2 : ℕ).divisors, yDivTerm u d := rfl
-  rw [e, Nat.prime_two.divisors, Finset.sum_insert one_notMem_pair, Finset.sum_singleton,
-    yDivTerm, yDivTerm]
-  norm_num [show Nat.choose 1 2 = 0 from rfl, show Nat.choose 2 2 = 1 from rfl]
-  ring
-
-private theorem xCoeffFull_three_eq (u : K) :
-    xCoeffFull u 3 = (u + u⁻¹ - 2) + (3 * u ^ 3 + 3 * u⁻¹ ^ 3 - 6) := by
-  have e : xCoeffFull u 3 = ∑ d ∈ (3 : ℕ).divisors, xDivTerm u d := rfl
-  rw [e, Nat.prime_three.divisors, Finset.sum_insert one_notMem_three, Finset.sum_singleton,
-    xDivTerm, xDivTerm]
-  push_cast
-  ring
-
-private theorem yCoeffFull_three_eq (u : K) :
-    yCoeffFull u 3 = (1 - u⁻¹) + (3 * u ^ 3 - 6 * u⁻¹ ^ 3 + 3) := by
-  have e : yCoeffFull u 3 = ∑ d ∈ (3 : ℕ).divisors, yDivTerm u d := rfl
-  rw [e, Nat.prime_three.divisors, Finset.sum_insert one_notMem_three, Finset.sum_singleton,
-    yDivTerm, yDivTerm]
-  norm_num [show Nat.choose 1 2 = 0 from rfl, show Nat.choose 3 2 = 3 from rfl]
-  ring
-
-private theorem xCoeffFull_four_eq (u : K) :
-    xCoeffFull u 4
-      = (u + u⁻¹ - 2) + (2 * u ^ 2 + 2 * u⁻¹ ^ 2 - 4) + (4 * u ^ 4 + 4 * u⁻¹ ^ 4 - 8) := by
-  have e : xCoeffFull u 4 = ∑ d ∈ (4 : ℕ).divisors, xDivTerm u d := rfl
-  rw [e, divisors_four, Finset.sum_insert one_notMem_triple, Finset.sum_insert two_notMem_single,
-    Finset.sum_singleton, xDivTerm, xDivTerm, xDivTerm]
-  push_cast
-  ring
-
-private theorem yCoeffFull_four_eq (u : K) :
-    yCoeffFull u 4
-      = (1 - u⁻¹) + (u ^ 2 - 3 * u⁻¹ ^ 2 + 2) + (6 * u ^ 4 - 10 * u⁻¹ ^ 4 + 4) := by
-  have e : yCoeffFull u 4 = ∑ d ∈ (4 : ℕ).divisors, yDivTerm u d := rfl
-  rw [e, divisors_four, Finset.sum_insert one_notMem_triple, Finset.sum_insert two_notMem_single,
-    Finset.sum_singleton, yDivTerm, yDivTerm, yDivTerm]
-  norm_num [show Nat.choose 1 2 = 0 from rfl, show Nat.choose 2 2 = 1 from rfl,
-    show Nat.choose 4 2 = 6 from rfl]
-  ring
-
-private theorem a₄Coeff_one_eq : a₄Coeff (K := K) 1 = -5 := by
-  have e : a₄Coeff (K := K) 1 = -(∑ d ∈ (1 : ℕ).divisors, ((5 * d ^ 3 : ℕ) : K)) := rfl
-  rw [e, Nat.divisors_one, Finset.sum_singleton]
-  norm_num
-
-private theorem a₄Coeff_two_eq : a₄Coeff (K := K) 2 = -45 := by
-  have e : a₄Coeff (K := K) 2 = -(∑ d ∈ (2 : ℕ).divisors, ((5 * d ^ 3 : ℕ) : K)) := rfl
-  rw [e, Nat.prime_two.divisors, Finset.sum_insert one_notMem_pair, Finset.sum_singleton]
-  norm_num
-
-private theorem a₄Coeff_three_eq : a₄Coeff (K := K) 3 = -140 := by
-  have e : a₄Coeff (K := K) 3 = -(∑ d ∈ (3 : ℕ).divisors, ((5 * d ^ 3 : ℕ) : K)) := rfl
-  rw [e, Nat.prime_three.divisors, Finset.sum_insert one_notMem_three, Finset.sum_singleton]
-  norm_num
-
-private theorem a₄Coeff_four_eq : a₄Coeff (K := K) 4 = -365 := by
-  have e : a₄Coeff (K := K) 4 = -(∑ d ∈ (4 : ℕ).divisors, ((5 * d ^ 3 : ℕ) : K)) := rfl
-  rw [e, divisors_four, Finset.sum_insert one_notMem_triple, Finset.sum_insert two_notMem_single,
-    Finset.sum_singleton]
-  norm_num
-
-private theorem a₆Coeff_one_eq : a₆Coeff (K := K) 1 = -1 := by
-  have e : a₆Coeff (K := K) 1 = -(∑ d ∈ (1 : ℕ).divisors, ((b d : ℕ) : K)) := rfl
-  rw [e, Nat.divisors_one, Finset.sum_singleton, b_one]
-  norm_num
-
-private theorem a₆Coeff_two_eq : a₆Coeff (K := K) 2 = -23 := by
-  have e : a₆Coeff (K := K) 2 = -(∑ d ∈ (2 : ℕ).divisors, ((b d : ℕ) : K)) := rfl
-  rw [e, Nat.prime_two.divisors, Finset.sum_insert one_notMem_pair, Finset.sum_singleton]
-  norm_num [b]
-
-private theorem a₆Coeff_three_eq : a₆Coeff (K := K) 3 = -154 := by
-  have e : a₆Coeff (K := K) 3 = -(∑ d ∈ (3 : ℕ).divisors, ((b d : ℕ) : K)) := rfl
-  rw [e, Nat.prime_three.divisors, Finset.sum_insert one_notMem_three, Finset.sum_singleton]
-  norm_num [b]
-
-private theorem a₆Coeff_four_eq : a₆Coeff (K := K) 4 = -647 := by
-  have e : a₆Coeff (K := K) 4 = -(∑ d ∈ (4 : ℕ).divisors, ((b d : ℕ) : K)) := rfl
-  rw [e, divisors_four, Finset.sum_insert one_notMem_triple, Finset.sum_insert two_notMem_single,
-    Finset.sum_singleton]
-  norm_num [b]
-
-end SmallCoefficients
-
-section Identities
-
-variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
-variable {u : K}
-
-theorem defectCoeff_two (hu0 : u ≠ 0) (hu1 : u ≠ 1) : defectCoeff u 2 = 0 := by
-  have h1u : (1 : K) - u ≠ 0 := sub_ne_zero.mpr (Ne.symm hu1)
-  simp only [defectCoeff, cauchyMul_two, cauchyMul_one, cauchyMul_zero,
-    xCoeffFull_zero, yCoeffFull_zero, a₄Coeff_zero,
-    xCoeffFull_one_eq, yCoeffFull_one_eq, xCoeffFull_two_eq, yCoeffFull_two_eq,
-    a₄Coeff_one_eq, a₄Coeff_two_eq, a₆Coeff_two_eq, tateXTerm, yfun]
-  field_simp
-  ring
-
-theorem defectCoeff_three (hu0 : u ≠ 0) (hu1 : u ≠ 1) : defectCoeff u 3 = 0 := by
-  have h1u : (1 : K) - u ≠ 0 := sub_ne_zero.mpr (Ne.symm hu1)
-  simp only [defectCoeff, cauchyMul_three, cauchyMul_two, cauchyMul_one, cauchyMul_zero,
-    xCoeffFull_zero, yCoeffFull_zero, a₄Coeff_zero,
-    xCoeffFull_one_eq, yCoeffFull_one_eq, xCoeffFull_two_eq, yCoeffFull_two_eq,
-    xCoeffFull_three_eq, yCoeffFull_three_eq,
-    a₄Coeff_one_eq, a₄Coeff_two_eq, a₄Coeff_three_eq, a₆Coeff_three_eq, tateXTerm, yfun]
-  field_simp
-  ring
-
-theorem defectCoeff_four (hu0 : u ≠ 0) (hu1 : u ≠ 1) : defectCoeff u 4 = 0 := by
-  have h1u : (1 : K) - u ≠ 0 := sub_ne_zero.mpr (Ne.symm hu1)
-  simp only [defectCoeff, cauchyMul_four, cauchyMul_three, cauchyMul_two, cauchyMul_one,
-    cauchyMul_zero, xCoeffFull_zero, yCoeffFull_zero, a₄Coeff_zero,
-    xCoeffFull_one_eq, yCoeffFull_one_eq, xCoeffFull_two_eq, yCoeffFull_two_eq,
-    xCoeffFull_three_eq, yCoeffFull_three_eq, xCoeffFull_four_eq, yCoeffFull_four_eq,
-    a₄Coeff_one_eq, a₄Coeff_two_eq, a₄Coeff_three_eq, a₄Coeff_four_eq, a₆Coeff_four_eq,
-    tateXTerm, yfun]
-  field_simp
-  ring
-
-theorem defectCoeff_eq_zero_of_le_four (hu0 : u ≠ 0) (hu1 : u ≠ 1) {N : ℕ} (hN : 0 < N)
-    (hN4 : N ≤ 4) : defectCoeff u N = 0 := by
-  interval_cases N
-  · exact defectCoeff_one hu0 hu1
-  · exact defectCoeff_two hu0 hu1
-  · exact defectCoeff_three hu0 hu1
-  · exact defectCoeff_four hu0 hu1
-
-end Identities
 
 end TateCurve
 
@@ -211,20 +30,6 @@ variable {K : Type*} [NontriviallyNormedField K]
 noncomputable def cauchyMulInt (c d : ℕ → K) (N : ℕ) : K :=
   ∑ i ∈ Finset.Ico 1 N, c i * d (N - i)
 
-@[simp] theorem cauchyMulInt_zero (c d : ℕ → K) : cauchyMulInt c d 0 = 0 := by
-  simp [cauchyMulInt]
-
-@[simp] theorem cauchyMulInt_one (c d : ℕ → K) : cauchyMulInt c d 1 = 0 := by
-  simp [cauchyMulInt]
-
-theorem cauchyMulInt_congr_pos {c c' d d' : ℕ → K} (N : ℕ)
-    (hc : ∀ i, 0 < i → c i = c' i) (hd : ∀ i, 0 < i → d i = d' i) :
-    cauchyMulInt c d N = cauchyMulInt c' d' N := by
-  rw [cauchyMulInt, cauchyMulInt]
-  refine Finset.sum_congr rfl fun i hi => ?_
-  rw [Finset.mem_Ico] at hi
-  rw [hc i (by omega), hd (N - i) (by omega)]
-
 theorem cauchyMul_eq_boundary_add_int (c d : ℕ → K) {N : ℕ} (hN : 0 < N) :
     cauchyMul c d N = c 0 * d N + c N * d 0 + cauchyMulInt c d N := by
   rw [cauchyMul_eq_sum_range, Finset.range_eq_Ico,
@@ -235,9 +40,6 @@ theorem cauchyMul_eq_boundary_add_int (c d : ℕ → K) {N : ℕ} (hN : 0 < N) :
 
 noncomputable def cauchyMulInt3 (c : ℕ → K) (N : ℕ) : K :=
   ∑ i ∈ Finset.Ico 1 N, c i * cauchyMulInt c c (N - i)
-
-@[simp] theorem cauchyMulInt3_zero (c : ℕ → K) : cauchyMulInt3 c 0 = 0 := by
-  simp [cauchyMulInt3]
 
 theorem cauchyMul_cube_eq_boundary_add_int (c : ℕ → K) {N : ℕ} (hN : 0 < N) :
     cauchyMul c (cauchyMul c c) N
@@ -490,16 +292,6 @@ theorem Fz_natCast_eq_geomSum (hu : u ≠ 0) (d : ℕ) :
   rw [Fz_natCast, inv_pow,
     show (u - 1) ^ 2 * (∑ i ∈ Finset.range d, u ^ i) ^ 2
       = ((∑ i ∈ Finset.range d, u ^ i) * (u - 1)) ^ 2 by ring, hg]
-  field_simp
-  ring
-
-theorem zpowSubInv_natCast_eq_geomSum (hu : u ≠ 0) (d : ℕ) :
-    Gz u (d : ℤ) = (u - 1) * (∑ i ∈ Finset.range d, u ^ i) * (u ^ d + 1) * (u ^ d)⁻¹ := by
-  have hz : u ^ d ≠ 0 := pow_ne_zero d hu
-  have hg : (∑ i ∈ Finset.range d, u ^ i) * (u - 1) = u ^ d - 1 := geom_sum_mul u d
-  rw [zpowSubInv_natCast, inv_pow,
-    show (u - 1) * (∑ i ∈ Finset.range d, u ^ i) * (u ^ d + 1)
-      = (∑ i ∈ Finset.range d, u ^ i) * (u - 1) * (u ^ d + 1) by ring, hg]
   field_simp
   ring
 
@@ -988,142 +780,7 @@ theorem add_le_of_mem_Sols {N : ℕ} {x : ℕ × ℕ × ℕ × ℕ} (hx : x ∈ 
   have h2 : x.2.2.1 ≤ x.2.2.1 * x.2.2.2 := Nat.le_mul_of_pos_right x.2.2.1 he
   omega
 
-theorem eq_one_of_mem_Sols_add_eq {N : ℕ} {x : ℕ × ℕ × ℕ × ℕ} (hx : x ∈ Sols N)
-    (hsum : x.1 + x.2.2.1 = N) : x.2.1 = 1 ∧ x.2.2.2 = 1 := by
-  obtain ⟨ha, hb, hc, he, heq⟩ := mem_Sols.mp hx
-  constructor
-  · by_contra hb1
-    have hb2 : 2 ≤ x.2.1 := by omega
-    have h1 : x.1 * 2 ≤ x.1 * x.2.1 := Nat.mul_le_mul_left x.1 hb2
-    have h2 : x.2.2.1 ≤ x.2.2.1 * x.2.2.2 := Nat.le_mul_of_pos_right x.2.2.1 he
-    omega
-  · by_contra he1
-    have he2 : 2 ≤ x.2.2.2 := by omega
-    have h1 : x.1 ≤ x.1 * x.2.1 := Nat.le_mul_of_pos_right x.1 hb
-    have h2 : x.2.2.1 * 2 ≤ x.2.2.1 * x.2.2.2 := Nat.mul_le_mul_left x.2.2.1 he2
-    omega
-
-theorem eq_of_mem_Sols_add_eq {N : ℕ} {x : ℕ × ℕ × ℕ × ℕ} (hx : x ∈ Sols N)
-    (hsum : x.1 + x.2.2.1 = N) : x = (x.1, 1, N - x.1, 1) := by
-  obtain ⟨hb, he⟩ := eq_one_of_mem_Sols_add_eq hx hsum
-  obtain ⟨a, b, c, e⟩ := x
-  simp only at hb he hsum ⊢
-  subst hb he
-  have : c = N - a := by omega
-  subst this
-  rfl
-
-theorem sum_Sols_filter_add_eq_top {M : Type*} [AddCommMonoid M] (N : ℕ)
-    (f : ℕ × ℕ × ℕ × ℕ → M) :
-    ∑ x ∈ (Sols N).filter (fun x => x.1 + x.2.2.1 = N), f x
-      = ∑ a ∈ Finset.Ico 1 N, f (a, 1, N - a, 1) := by
-  refine Finset.sum_nbij' (fun x => x.1) (fun a => (a, 1, N - a, 1)) ?_ ?_ ?_ ?_ ?_
-  · intro x hx
-    rw [Finset.mem_filter] at hx
-    obtain ⟨hmem, hsum⟩ := hx
-    have hsum' : x.1 + x.2.2.1 = N := hsum
-    obtain ⟨ha, _, hc, _, _⟩ := mem_Sols.mp hmem
-    simp only [Finset.mem_Ico]
-    omega
-  · intro a ha
-    rw [Finset.mem_Ico] at ha
-    rw [Finset.mem_filter, mem_Sols]
-    dsimp only
-    exact ⟨⟨ha.1, one_pos, by omega, one_pos, by omega⟩, by omega⟩
-  · intro x hx
-    rw [Finset.mem_filter] at hx
-    exact (eq_of_mem_Sols_add_eq hx.1 hx.2).symm
-  · intro a _
-    rfl
-  · intro x hx
-    rw [Finset.mem_filter] at hx
-    exact congrArg f (eq_of_mem_Sols_add_eq hx.1 hx.2)
-
 end SupportBound
-
-section TopLine
-
-theorem sum_top_line (N : ℕ) :
-    ∑ a ∈ Finset.Ico 1 N, ((a : ℤ) ^ 2 * ((N : ℤ) - a) ^ 2 - (a : ℤ) * ((N : ℤ) - a))
-      = 4 * ∑ i ∈ Finset.Ico 1 N, (i : ℤ) *
-          ∑ a ∈ Finset.Ico 1 (N - i), ((a : ℤ) * (((N - i : ℕ) : ℤ) - a)) := by
-  apply mul_left_cancel₀ (by norm_num : (90 : ℤ) ≠ 0)
-
-  have h1 := thirty_mul_sum_Ico_sq_mul_sq_rev N
-  have h2 := six_mul_sum_Ico_mul_rev N
-  have h3 := sixty_mul_sum_Ico_mul_cube_rev N
-
-  have h4 : ∑ a ∈ Finset.Ico 1 N, ((a : ℤ) ^ 2 * ((N : ℤ) - a) ^ 2 - (a : ℤ) * ((N : ℤ) - a))
-      = (∑ a ∈ Finset.Ico 1 N, (a : ℤ) ^ 2 * ((N : ℤ) - a) ^ 2)
-        - ∑ a ∈ Finset.Ico 1 N, (a : ℤ) * ((N : ℤ) - a) := by
-    rw [Finset.sum_sub_distrib]
-
-  have h6 : ∑ i ∈ Finset.Ico 1 N, (i : ℤ) *
-        (6 * ∑ a ∈ Finset.Ico 1 (N - i), ((a : ℤ) * (((N - i : ℕ) : ℤ) - a)))
-      = ∑ i ∈ Finset.Ico 1 N, ((i : ℤ) * ((N : ℤ) - i) ^ 3 - (i : ℤ) * ((N : ℤ) - i)) := by
-    refine Finset.sum_congr rfl fun i hi => ?_
-    have hiN : i ≤ N := (Finset.mem_Ico.mp hi).2.le
-    rw [six_mul_sum_Ico_mul_rev (N - i), Nat.cast_sub hiN]
-    ring
-
-  have h7 : ∑ i ∈ Finset.Ico 1 N, (i : ℤ) *
-        (6 * ∑ a ∈ Finset.Ico 1 (N - i), ((a : ℤ) * (((N - i : ℕ) : ℤ) - a)))
-      = 6 * ∑ i ∈ Finset.Ico 1 N, (i : ℤ) *
-          ∑ a ∈ Finset.Ico 1 (N - i), ((a : ℤ) * (((N - i : ℕ) : ℤ) - a)) := by
-    rw [Finset.mul_sum]
-    exact Finset.sum_congr rfl fun i _ => by ring
-
-  have h5 : ∑ i ∈ Finset.Ico 1 N, ((i : ℤ) * ((N : ℤ) - i) ^ 3 - (i : ℤ) * ((N : ℤ) - i))
-      = (∑ i ∈ Finset.Ico 1 N, (i : ℤ) * ((N : ℤ) - i) ^ 3)
-        - ∑ i ∈ Finset.Ico 1 N, (i : ℤ) * ((N : ℤ) - i) := by
-    rw [Finset.sum_sub_distrib]
-  linear_combination (90 : ℤ) * h4 + 3 * h1 - 5 * h2 + 60 * h7 - 60 * h6 - 60 * h5 - h3
-
-theorem sum_top_line_Sols (N : ℕ) :
-    ∑ x ∈ (Sols N).filter (fun x => x.1 + x.2.2.1 = N),
-        ((x.1 : ℤ) ^ 2 * (x.2.2.1 : ℤ) ^ 2 - (x.1 : ℤ) * (x.2.2.1 : ℤ))
-      = 4 * ∑ i ∈ Finset.Ico 1 N, (i : ℤ) *
-          ∑ x ∈ (Sols (N - i)).filter (fun x => x.1 + x.2.2.1 = N - i),
-            ((x.1 : ℤ) * (x.2.2.1 : ℤ)) := by
-
-  rw [sum_Sols_filter_add_eq_top N
-      (fun x => (x.1 : ℤ) ^ 2 * (x.2.2.1 : ℤ) ^ 2 - (x.1 : ℤ) * (x.2.2.1 : ℤ))]
-  have hinner : ∀ i ∈ Finset.Ico 1 N,
-      (∑ x ∈ (Sols (N - i)).filter (fun x => x.1 + x.2.2.1 = N - i),
-          ((x.1 : ℤ) * (x.2.2.1 : ℤ)))
-        = ∑ a ∈ Finset.Ico 1 (N - i), ((a : ℤ) * (((N - i : ℕ) : ℤ) - a)) := by
-    intro i _
-    rw [sum_Sols_filter_add_eq_top (N - i) (fun x => (x.1 : ℤ) * (x.2.2.1 : ℤ))]
-    refine Finset.sum_congr rfl fun a ha => ?_
-    have haN : a ≤ N - i := ((Finset.mem_Ico.mp ha).2).le
-    simp only
-    rw [Nat.cast_sub haN]
-
-  have hL : ∑ a ∈ Finset.Ico 1 N,
-        ((a : ℤ) ^ 2 * ((N - a : ℕ) : ℤ) ^ 2 - (a : ℤ) * ((N - a : ℕ) : ℤ))
-      = ∑ a ∈ Finset.Ico 1 N, ((a : ℤ) ^ 2 * ((N : ℤ) - a) ^ 2 - (a : ℤ) * ((N : ℤ) - a)) := by
-    refine Finset.sum_congr rfl fun a ha => ?_
-    have haN : a ≤ N := ((Finset.mem_Ico.mp ha).2).le
-    rw [Nat.cast_sub haN]
-  calc ∑ a ∈ Finset.Ico 1 N,
-        ((((a, 1, N - a, 1) : ℕ × ℕ × ℕ × ℕ).1 : ℤ) ^ 2
-            * (((a, 1, N - a, 1) : ℕ × ℕ × ℕ × ℕ).2.2.1 : ℤ) ^ 2
-          - (((a, 1, N - a, 1) : ℕ × ℕ × ℕ × ℕ).1 : ℤ)
-            * (((a, 1, N - a, 1) : ℕ × ℕ × ℕ × ℕ).2.2.1 : ℤ))
-      = ∑ a ∈ Finset.Ico 1 N,
-          ((a : ℤ) ^ 2 * ((N - a : ℕ) : ℤ) ^ 2 - (a : ℤ) * ((N - a : ℕ) : ℤ)) := by
-        refine Finset.sum_congr rfl fun a _ => ?_
-        simp only
-    _ = ∑ a ∈ Finset.Ico 1 N, ((a : ℤ) ^ 2 * ((N : ℤ) - a) ^ 2 - (a : ℤ) * ((N : ℤ) - a)) := hL
-    _ = 4 * ∑ i ∈ Finset.Ico 1 N, (i : ℤ) *
-          ∑ a ∈ Finset.Ico 1 (N - i), ((a : ℤ) * (((N - i : ℕ) : ℤ) - a)) := sum_top_line N
-    _ = 4 * ∑ i ∈ Finset.Ico 1 N, (i : ℤ) *
-          ∑ x ∈ (Sols (N - i)).filter (fun x => x.1 + x.2.2.1 = N - i),
-            ((x.1 : ℤ) * (x.2.2.1 : ℤ)) := by
-        congr 1
-        exact (Finset.sum_congr rfl fun i hi => by rw [hinner i hi]).symm
-
-end TopLine
 
 end TateCurve
 
@@ -1238,11 +895,6 @@ theorem triple_term_eq_sum_tripleProductSumSolutions (u : K) (N : ℕ) :
   rw [← sum_Ico_divisorSum_mul_sum_Sols (xDivTerm u)
     (fun x => xDivTerm u x.1 * xDivTerm u x.2.2.1) N]
   exact Finset.sum_congr rfl fun i _ => by rw [xCoeff]
-
-theorem cauchyMulInt3_xCoeffFull_eq_sum_tripleProductSumSolutions [IsUltrametricDist K] (u : K) (N : ℕ) :
-    cauchyMulInt3 (xCoeffFull u) N
-      = ∑ y ∈ TripleProductSumSolutions N, xDivTerm u y.1.1 * (xDivTerm u y.2.1 * xDivTerm u y.2.2.2.1) := by
-  rw [cauchyMulInt3_x_eq_sum, triple_term_eq_sum_tripleProductSumSolutions]
 
 end TateTriple
 

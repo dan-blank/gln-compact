@@ -39,13 +39,6 @@ structure RelativePic0Candidate {C : Scheme.{u}} (c : C ⟶ Spec (CommRingCat.of
 
   zeroSection_toBase : zeroSection ≫ toBase = 𝟙 (Spec (CommRingCat.of R))
 
-def trivialPic0Candidate {C : Scheme.{u}} (c : C ⟶ Spec (CommRingCat.of R)) :
-    RelativePic0Candidate R c where
-  P := Spec (CommRingCat.of R)
-  toBase := 𝟙 _
-  zeroSection := 𝟙 _
-  zeroSection_toBase := Category.comp_id _
-
 end AbstractCarriers
 
 section GroupSchemePointsComparison
@@ -62,26 +55,6 @@ structure Pic0PointsComparison (A : Type*) [AddCommGroup A]
   pts_add : ∀ x y : A, pts (x + y) = L.mul σ (pts x) (pts y)
 
   pts_zero : (pts 0).1 = σ ≫ D.zeroSection
-
-namespace Pic0PointsComparison
-
-variable {A : Type*} [AddCommGroup A]
-variable {D : RelativePic0Candidate R c} {L : RelativeGroupLaw R D.toBase}
-variable {T : Scheme.{u}} {σ : T ⟶ Spec (CommRingCat.of R)}
-
-theorem law_one_eq_pts_zero (B : Pic0PointsComparison A D L σ) :
-    L.one σ = B.pts 0 := by
-  have hidem : L.mul σ (B.pts 0) (B.pts 0) = B.pts 0 := by
-    rw [← B.pts_add, add_zero]
-  calc L.one σ
-      = L.mul σ (L.inv σ (B.pts 0)) (B.pts 0) := (L.inv_mul_cancel σ (B.pts 0)).symm
-    _ = L.mul σ (L.inv σ (B.pts 0)) (L.mul σ (B.pts 0) (B.pts 0)) := by rw [hidem]
-    _ = L.mul σ (L.mul σ (L.inv σ (B.pts 0)) (B.pts 0)) (B.pts 0) :=
-        (L.mul_assoc σ _ _ _).symm
-    _ = L.mul σ (L.one σ) (B.pts 0) := by rw [L.inv_mul_cancel]
-    _ = B.pts 0 := L.one_mul σ _
-
-end Pic0PointsComparison
 
 end GroupSchemePointsComparison
 

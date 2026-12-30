@@ -74,13 +74,6 @@ theorem fibrePointOfBase_toBase {T : Scheme.{u}} {t' : T ⟶ Spec (CommRingCat.o
   · rw [fibrePointOfBase_coe, pullback.lift_snd]
     exact x.2.symm
 
-def fibrePointEquiv {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of (baseResidueField s))) :
-    SchemeHomOver t' (fibreStr f s) ≃ SchemeHomOver (t' ≫ basePointInclusion s) f where
-  toFun := fibrePointToBase s
-  invFun := fibrePointOfBase s
-  left_inv := fibrePointOfBase_toBase s
-  right_inv := fibrePointToBase_ofBase s
-
 theorem fibrePointToBase_schemeHomOverComp {T T' : Scheme.{u}}
     (t : T ⟶ Spec (CommRingCat.of (baseResidueField s)))
     (t' : T' ⟶ Spec (CommRingCat.of (baseResidueField s))) (ψ : T' ⟶ T) (hψ : ψ ≫ t = t')

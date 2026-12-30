@@ -257,12 +257,6 @@ instance isIntegral_glued : IsIntegral (glued K t) := by
     exact hA.closure
   exact isIntegral_of_irreducibleSpace_of_isReduced _
 
-theorem smoothOfRelativeDimension_one_gluedToBase (ht : Transcendental K t) :
-    SmoothOfRelativeDimension 1 (gluedToBase K t) :=
-  smoothOfRelativeDimension_one_gluedToBase_of_charts K t
-    (smoothOfRelativeDimension_one_Spec_chartRing K t ht)
-    (smoothOfRelativeDimension_one_Spec_chartRing K t⁻¹ fun h => ht (IsAlgebraic.inv_iff.mp h))
-
 instance isFractionRing_overlap : IsFractionRing (chartRing K ({t, t⁻¹} : Set L)) L :=
   IsFractionRing.of_field (chartRing K ({t, t⁻¹} : Set L)) L fun z => by
     obtain ⟨a, b, -, rfl⟩ := IsFractionRing.div_surjective (A := chartRing K ({t} : Set L)) z
@@ -286,9 +280,6 @@ def ιU : XOverlap K t ⟶ glued K t := f₀ K t ≫ ι₀ K t
 
 omit [CharZero K] [FiniteDimensional K⟮t⟯ L] [FiniteDimensional K⟮t⁻¹⟯ L] in
 theorem ιU_eq : ιU K t = f₀ K t ≫ ι₀ K t := rfl
-
-omit [CharZero K] [FiniteDimensional K⟮t⟯ L] [FiniteDimensional K⟮t⁻¹⟯ L] in
-theorem ιU_eq' : ιU K t = fInf K t ≫ ιInf K t := glue_condition K t
 
 instance isOpenImmersion_ιU : IsOpenImmersion (ιU K t) :=
   inferInstanceAs (IsOpenImmersion (f₀ K t ≫ ι₀ K t))
@@ -643,187 +634,12 @@ theorem mem_range_ιInf_of_not_mem_range_ι₀ {x : glued K t}
     (h : x ∉ Set.range (ι₀ K t).base) : x ∈ Set.range (ιInf K t).base :=
   (mem_range_ι₀_or_mem_range_ιInf K t x).resolve_left h
 
-open scoped Classical in
-
-def gluedPlaceOfPoint (ht : Transcendental K t) (x : closedPoints (glued K t)) : Place K L :=
-  if h : x.1 ∈ Set.range (ι₀ K t).base then
-    Place.ofHeightOneSpectrum (K := K)
-      (primeOfι₀ K t ht (Classical.choose h) (by rw [Classical.choose_spec h]; exact x.2))
-  else
-    Place.ofHeightOneSpectrum (K := K)
-      (primeOfιInf K t ht (Classical.choose (mem_range_ιInf_of_not_mem_range_ι₀ K t h))
-        (by rw [Classical.choose_spec (mem_range_ιInf_of_not_mem_range_ι₀ K t h)]; exact x.2))
-
-theorem gluedPlaceOfPoint_ι₀ (ht : Transcendental K t) (x₀ : X₀ K t)
-    (hx : (ι₀ K t).base x₀ ∈ closedPoints (glued K t)) :
-    gluedPlaceOfPoint K t ht ⟨(ι₀ K t).base x₀, hx⟩ =
-      Place.ofHeightOneSpectrum (K := K) (primeOfι₀ K t ht x₀ hx) := by
-  have h : (ι₀ K t).base x₀ ∈ Set.range (ι₀ K t).base := ⟨x₀, rfl⟩
-  have hc : Classical.choose h = x₀ :=
-    (ι₀ K t).isOpenEmbedding.injective (Classical.choose_spec h)
-  have key : ∀ (y : X₀ K t) (hy) (_ : y = x₀), primeOfι₀ K t ht y hy = primeOfι₀ K t ht x₀ hx := by
-    rintro y hy rfl; rfl
-  unfold gluedPlaceOfPoint
-  rw [dite_eq_left h, key _ _ hc]
-
-theorem gluedPlaceOfPoint_of_not_mem (ht : Transcendental K t) (x : closedPoints (glued K t))
-    (h : x.1 ∉ Set.range (ι₀ K t).base) (xi : ChartAtInfinity K t) (hxi : (ιInf K t).base xi = x.1) :
-    gluedPlaceOfPoint K t ht x =
-      Place.ofHeightOneSpectrum (K := K) (primeOfιInf K t ht xi (by rw [hxi]; exact x.2)) := by
-  have hc : Classical.choose (mem_range_ιInf_of_not_mem_range_ι₀ K t h) = xi :=
-    (ιInf K t).isOpenEmbedding.injective
-      ((Classical.choose_spec (mem_range_ιInf_of_not_mem_range_ι₀ K t h)).trans hxi.symm)
-  have key : ∀ (y : ChartAtInfinity K t) (hy) (_ : y = xi),
-      primeOfιInf K t ht y hy = primeOfιInf K t ht xi (by rw [hxi]; exact x.2) := by
-    rintro y hy rfl; rfl
-  unfold gluedPlaceOfPoint
-  rw [dite_eq_right h, key _ _ hc]
-
-theorem t_mem_of_ι₀ (ht : Transcendental K t) (x₀ : X₀ K t) (hx) :
-    t ∈ (Place.ofHeightOneSpectrum (K := K) (primeOfι₀ K t ht x₀ hx)).toValuationSubring :=
-  mem_ofHeightOneSpectrum K t _
-
-theorem t_not_mem_of_ιInf (ht : Transcendental K t) (xi : ChartAtInfinity K t) (hx)
-    (hxi : tInvChart K t ∈ xi.asIdeal) :
-    t ∉ (Place.ofHeightOneSpectrum (K := K) (primeOfιInf K t ht xi hx)).toValuationSubring := by
-  intro htmem
-  set 𝔮 := primeOfιInf K t ht xi hx
-  have h1 : 𝔮.valuation L ((tInvChart K t : chartRing K ({t⁻¹} : Set L)) : L) < 1 :=
-    (HeightOneSpectrum.valuation_lt_one_iff_mem (K := L) 𝔮 (tInvChart K t)).mpr hxi
-  have h2 : 𝔮.valuation L t ≤ 1 := by
-    rwa [Place.ofHeightOneSpectrum_toValuationSubring, Valuation.mem_valuationSubring_iff]
-      at htmem
-  have h3 : 𝔮.valuation L (t * t⁻¹) < 1 := by
-    rw [map_mul]
-    calc 𝔮.valuation L t * 𝔮.valuation L t⁻¹
-        ≤ 1 * 𝔮.valuation L t⁻¹ := mul_le_mul' h2 le_rfl
-      _ = 𝔮.valuation L ((tInvChart K t : chartRing K ({t⁻¹} : Set L)) : L) := by
-          rw [one_mul, coe_tInvChart]
-      _ < 1 := h1
-  rw [mul_inv_cancel₀ (Fact.out : t ≠ 0), map_one] at h3
-  exact lt_irrefl _ h3
-
 omit [CharZero K] [FiniteDimensional K⟮t⟯ L] [FiniteDimensional K⟮t⁻¹⟯ L] in
 
 theorem tInvChart_mem_of_not_mem_range (xi : ChartAtInfinity K t)
     (h : (ιInf K t).base xi ∉ Set.range (ι₀ K t).base) : tInvChart K t ∈ xi.asIdeal := by
   by_contra hne
   exact h ((ιInf_mem_range_ι₀_iff K t xi).mpr hne)
-
-theorem gluedPlaceOfPoint_injective (ht : Transcendental K t) :
-    Function.Injective (gluedPlaceOfPoint K t ht) := by
-  rintro ⟨x, hx⟩ ⟨y, hy⟩ hxy
-  by_cases h₁ : x ∈ Set.range (ι₀ K t).base <;> by_cases h₂ : y ∈ Set.range (ι₀ K t).base
-  · obtain ⟨x₀, rfl⟩ := h₁
-    obtain ⟨y₀, rfl⟩ := h₂
-    rw [gluedPlaceOfPoint_ι₀, gluedPlaceOfPoint_ι₀] at hxy
-    have h' := ofHeightOneSpectrum_injective K t hxy
-    have hxy' : x₀ = y₀ := PrimeSpectrum.ext (congrArg HeightOneSpectrum.asIdeal h')
-    subst hxy'
-    rfl
-  · exfalso
-    obtain ⟨x₀, rfl⟩ := h₁
-    obtain ⟨yi, hyi⟩ := mem_range_ιInf_of_not_mem_range_ι₀ K t h₂
-    rw [gluedPlaceOfPoint_ι₀, gluedPlaceOfPoint_of_not_mem K t ht ⟨y, hy⟩ h₂ yi hyi] at hxy
-    refine t_not_mem_of_ιInf K t ht yi _ (tInvChart_mem_of_not_mem_range K t yi ?_)
-      (hxy ▸ t_mem_of_ι₀ K t ht x₀ hx)
-    rwa [hyi]
-  · exfalso
-    obtain ⟨y₀, rfl⟩ := h₂
-    obtain ⟨xi, hxi⟩ := mem_range_ιInf_of_not_mem_range_ι₀ K t h₁
-    rw [gluedPlaceOfPoint_ι₀, gluedPlaceOfPoint_of_not_mem K t ht ⟨x, hx⟩ h₁ xi hxi] at hxy
-    refine t_not_mem_of_ιInf K t ht xi _ (tInvChart_mem_of_not_mem_range K t xi ?_)
-      (hxy ▸ t_mem_of_ι₀ K t ht y₀ hy)
-    rwa [hxi]
-  · obtain ⟨xi, hxi⟩ := mem_range_ιInf_of_not_mem_range_ι₀ K t h₁
-    obtain ⟨yi, hyi⟩ := mem_range_ιInf_of_not_mem_range_ι₀ K t h₂
-    rw [gluedPlaceOfPoint_of_not_mem K t ht ⟨x, hx⟩ h₁ xi hxi,
-      gluedPlaceOfPoint_of_not_mem K t ht ⟨y, hy⟩ h₂ yi hyi] at hxy
-    have h' := ofHeightOneSpectrum_injective K t⁻¹ hxy
-    have hxy' : xi = yi := PrimeSpectrum.ext (congrArg HeightOneSpectrum.asIdeal h')
-    subst hxy'
-    exact Subtype.ext (hxi.symm.trans hyi)
-
-theorem gluedPlaceOfPoint_surjective (ht : Transcendental K t) :
-    Function.Surjective (gluedPlaceOfPoint K t ht) := by
-  intro v
-  by_cases hv : t ∈ v.toValuationSubring
-  · obtain ⟨𝔭, h𝔭⟩ := exists_ofHeightOneSpectrum_eq K t v hv
-    let x₀ : X₀ K t := ⟨𝔭.asIdeal, 𝔭.isPrime⟩
-    have hx₀ : x₀ ∈ closedPoints (X₀ K t) :=
-      (PrimeSpectrum.isClosed_singleton_iff_isMaximal x₀).mpr 𝔭.isMaximal
-    refine ⟨⟨(ι₀ K t).base x₀, (ι₀_mem_closedPoints_iff K t x₀).mpr hx₀⟩, ?_⟩
-    rw [gluedPlaceOfPoint_ι₀, ← h𝔭]
-    rfl
-  · have hv' : t⁻¹ ∈ v.toValuationSubring := (v.toValuationSubring.mem_or_inv_mem t).resolve_left hv
-    obtain ⟨𝔮, h𝔮⟩ := exists_ofHeightOneSpectrum_eq K t⁻¹ v hv'
-    let xi : ChartAtInfinity K t := ⟨𝔮.asIdeal, 𝔮.isPrime⟩
-    have hxi : xi ∈ closedPoints (ChartAtInfinity K t) :=
-      (PrimeSpectrum.isClosed_singleton_iff_isMaximal xi).mpr 𝔮.isMaximal
-    have hmem : tInvChart K t ∈ xi.asIdeal := by
-      change tInvChart K t ∈ 𝔮.asIdeal
-      rw [← HeightOneSpectrum.valuation_lt_one_iff_mem (K := L)]
-      have hvt : ¬ 𝔮.valuation L t ≤ 1 := by
-        rwa [← Valuation.mem_valuationSubring_iff,
-          ← Place.ofHeightOneSpectrum_toValuationSubring (K := K) 𝔮, h𝔮]
-      have hprod : 𝔮.valuation L ((tInvChart K t : chartRing K ({t⁻¹} : Set L)) : L) *
-          𝔮.valuation L t = 1 := by
-        rw [← map_mul, coe_tInvChart, inv_mul_cancel₀ (Fact.out : t ≠ 0), map_one]
-      by_contra hge
-      have hge' : 1 ≤ 𝔮.valuation L ((tInvChart K t : chartRing K ({t⁻¹} : Set L)) : L) :=
-        not_lt.mp hge
-      have : (1 : WithZero (Multiplicative ℤ)) < 1 :=
-        calc (1 : WithZero (Multiplicative ℤ)) < 𝔮.valuation L t := not_le.mp hvt
-          _ = 1 * 𝔮.valuation L t := (one_mul _).symm
-          _ ≤ 𝔮.valuation L ((tInvChart K t : chartRing K ({t⁻¹} : Set L)) : L) *
-                𝔮.valuation L t := mul_le_mul' hge' le_rfl
-          _ = 1 := hprod
-      exact lt_irrefl _ this
-    have hnot : (ιInf K t).base xi ∉ Set.range (ι₀ K t).base :=
-      fun hr => ((ιInf_mem_range_ι₀_iff K t xi).mp hr) hmem
-    refine ⟨⟨(ιInf K t).base xi, (ιInf_mem_closedPoints_iff K t xi).mpr hxi⟩, ?_⟩
-    rw [gluedPlaceOfPoint_of_not_mem K t ht _ hnot xi rfl, ← h𝔮]
-    rfl
-
-theorem gluedPlaceOfPoint_bijective (ht : Transcendental K t) :
-    Function.Bijective (gluedPlaceOfPoint K t ht) :=
-  ⟨gluedPlaceOfPoint_injective K t ht, gluedPlaceOfPoint_surjective K t ht⟩
-
-theorem range_stalk_eq_gluedPlaceOfPoint (ht : Transcendental K t) (x : closedPoints (glued K t)) :
-    (((gluedFunctionFieldEquiv K t).symm : (glued K t).functionField ≃+* L).toRingHom.comp
-        (algebraMap ((glued K t).presheaf.stalk x.1) (glued K t).functionField)).range =
-      (gluedPlaceOfPoint K t ht x).toValuationSubring.toSubring := by
-  obtain ⟨x, hx⟩ := x
-  by_cases h : x ∈ Set.range (ι₀ K t).base
-  · obtain ⟨x₀, rfl⟩ := h
-    rw [gluedPlaceOfPoint_ι₀, Place.ofHeightOneSpectrum_toValuationSubring,
-      ← HeightOneSpectrum.valuationSubringAtPrime_eq_valuationSubring
-        (K := L) (v := primeOfι₀ K t ht x₀ hx),
-      HeightOneSpectrum.valuationSubringAtPrime_toSubring]
-    apply SetLike.ext'
-    erw [range_functionFieldEquiv_symm_comp_algebraMap_stalk K t (chartRing K ({t} : Set L)) (incl₀ K t)
-      (fun a => coe_chartIncl K _ a) (ι₀ K t) rfl x₀]
-    ext y
-    constructor
-    · rintro ⟨a, b, hb, rfl⟩
-      exact ⟨a, b, hb, rfl⟩
-    · rintro ⟨a, b, hb, rfl⟩
-      exact ⟨a, b, hb, rfl⟩
-  · obtain ⟨xi, rfl⟩ := mem_range_ιInf_of_not_mem_range_ι₀ K t h
-    rw [gluedPlaceOfPoint_of_not_mem K t ht _ h xi rfl,
-      Place.ofHeightOneSpectrum_toValuationSubring,
-      ← HeightOneSpectrum.valuationSubringAtPrime_eq_valuationSubring
-        (K := L) (v := primeOfιInf K t ht xi hx),
-      HeightOneSpectrum.valuationSubringAtPrime_toSubring]
-    apply SetLike.ext'
-    erw [range_functionFieldEquiv_symm_comp_algebraMap_stalk K t (chartRing K ({t⁻¹} : Set L)) (inclInf K t)
-      (fun a => coe_chartIncl K _ a) (ιInf K t) (glue_condition K t).symm xi]
-    ext y
-    constructor
-    · rintro ⟨a, b, hb, rfl⟩
-      exact ⟨a, b, hb, rfl⟩
-    · rintro ⟨a, b, hb, rfl⟩
-      exact ⟨a, b, hb, rfl⟩
 
 end PlaceMap
 
@@ -886,10 +702,6 @@ theorem liftOfRange_spec (j : R →+* F) (hj : Function.Injective j) (g : B →+
       ⟨fun _ _ e => hj (congrArg Subtype.val e), j.rangeRestrict_surjective⟩
   have : e (e.symm ⟨g b, h b⟩) = ⟨g b, h b⟩ := e.apply_symm_apply _
   exact congrArg Subtype.val this
-
-theorem comp_liftOfRange (j : R →+* F) (hj : Function.Injective j) (g : B →+* F)
-    (h : ∀ b, g b ∈ j.range) : j.comp (liftOfRange j hj g h) = g :=
-  RingHom.ext (liftOfRange_spec j hj g h)
 
 end RingLemmas
 
@@ -1966,115 +1778,6 @@ theorem finite_setOf_not_mem_fibreComplement (x : glued K t) : {a : K | x ∉ Gl
     exact hInf q
 
 end Affine
-
-section Packaging
-
-variable [CharZero K] [Fact (t ≠ 0)] [FiniteDimensional K⟮t⟯ L]
-
-theorem finset_subset_affineOpen_glued :
-    ∀ F : Finset (glued K t), ∃ U : (glued K t).Opens, IsAffineOpen U ∧ ∀ x ∈ F, x ∈ U := by
-  intro F
-  have hfin : ((⋃ x ∈ (F : Set (glued K t)), {a : K | x ∉ GluedOpenA K t a}) ∪
-      {a : K | t - algebraMap K L a = 0}).Finite := by
-    refine (F.finite_toSet.biUnion fun x _ => finite_setOf_not_mem_fibreComplement K t x).union ?_
-    refine Set.Subsingleton.finite fun a ha' b hb' => ?_
-    apply (algebraMap K L).injective
-    have ha'' : t - algebraMap K L a = 0 := ha'
-    have hb'' : t - algebraMap K L b = 0 := hb'
-    rw [sub_eq_zero] at ha'' hb''
-    rw [← ha'', ← hb'']
-  have : Infinite K := Infinite.of_injective _ Nat.cast_injective
-  obtain ⟨a, ha⟩ := hfin.exists_notMem
-  refine ⟨GluedOpenA K t a, isAffineOpen_fibreComplement K t a (fun h => ha (Or.inr h)), fun x hx => ?_⟩
-  by_contra h
-  exact ha (Or.inl (Set.mem_iUnion₂.mpr ⟨x, Finset.mem_coe.mpr hx, h⟩))
-
-variable [FiniteDimensional K⟮t⁻¹⟯ L]
-
-def ofGenerator (ht : Transcendental K t) : CurveModel K L :=
-  haveI := smoothOfRelativeDimension_one_gluedToBase K t ht
-  { C := glued K t
-    toBase := gluedToBase K t
-    functionFieldEquiv := gluedFunctionFieldEquiv K t
-    functionFieldEquiv_algebraMap := gluedFunctionFieldEquiv_algebraMap K t
-    placeOfPoint := gluedPlaceOfPoint K t ht
-    placeOfPoint_bijective := gluedPlaceOfPoint_bijective K t ht
-    range_stalk_eq := range_stalk_eq_gluedPlaceOfPoint K t ht
-    finset_subset_affineOpen := finset_subset_affineOpen_glued K t }
-
-end Packaging
-
-section TowerPack
-
-variable [Algebra (RatFunc K) L] [IsScalarTower K (RatFunc K) L]
-
-def towerGenerator : L := algebraMap (RatFunc K) L RatFunc.X
-
-omit [Algebra K L] [IsScalarTower K (RatFunc K) L] in
-theorem towerGenerator_ne_zero : towerGenerator K (L := L) ≠ 0 := by
-  rw [towerGenerator, map_ne_zero_iff _ (algebraMap (RatFunc K) L).injective]
-  exact RatFunc.X_ne_zero
-
-theorem transcendental_towerGenerator : Transcendental K (towerGenerator K (L := L)) := by
-  rw [towerGenerator, transcendental_algebraMap_iff (algebraMap (RatFunc K) L).injective]
-  exact RatFunc.transcendental_X
-
-theorem coe_algEquivOfTranscendental_towerGenerator (u : RatFunc K) :
-    ((RatFunc.algEquivOfTranscendental (towerGenerator K (L := L))
-        (transcendental_towerGenerator K) u : K⟮towerGenerator K (L := L)⟯) : L) =
-      algebraMap (RatFunc K) L u := by
-  set e := RatFunc.algEquivOfTranscendental (towerGenerator K (L := L))
-    (transcendental_towerGenerator K) with he
-  let φ₁ : RatFunc K →+* L :=
-    (algebraMap K⟮towerGenerator K (L := L)⟯ L).comp e.toRingEquiv.toRingHom
-  suffices h : φ₁ = algebraMap (RatFunc K) L from RingHom.congr_fun h u
-  apply IsLocalization.ringHom_ext (nonZeroDivisors (Polynomial K))
-  apply Polynomial.ringHom_ext
-  · intro a
-    simp only [φ₁, RingHom.comp_apply, Polynomial.C_eq_algebraMap]
-    rw [← IsScalarTower.algebraMap_apply K (Polynomial K) (RatFunc K),
-      ← IsScalarTower.algebraMap_apply K (RatFunc K) L]
-    show algebraMap (↥K⟮towerGenerator K (L := L)⟯) L (e (algebraMap K (RatFunc K) a)) = _
-    rw [e.commutes, ← IsScalarTower.algebraMap_apply]
-  · simp only [φ₁, RingHom.comp_apply, RatFunc.algebraMap_X]
-    show algebraMap (↥K⟮towerGenerator K (L := L)⟯) L (e RatFunc.X) = _
-    rw [IntermediateField.algebraMap_apply, he, RatFunc.algEquivOfTranscendental_X]
-    rfl
-
-omit [Algebra (RatFunc K) L] [IsScalarTower K (RatFunc K) L] in
-
-theorem adjoin_simple_inv_eq (x : L) : K⟮x⁻¹⟯ = K⟮x⟯ :=
-  le_antisymm (adjoin_simple_le_iff.mpr (inv_mem (mem_adjoin_simple_self K x)))
-    (adjoin_simple_le_iff.mpr (by simpa using inv_mem (mem_adjoin_simple_self K x⁻¹)))
-
-omit [Algebra (RatFunc K) L] [IsScalarTower K (RatFunc K) L] in
-theorem finiteDimensional_congr {F F' : IntermediateField K L} (h : F = F')
-    [hF : FiniteDimensional F L] : FiniteDimensional F' L := by
-  subst h; exact hF
-
-theorem finiteDimensional_adjoin_towerGenerator [FiniteDimensional (RatFunc K) L] :
-    FiniteDimensional K⟮towerGenerator K (L := L)⟯ L ∧
-      FiniteDimensional K⟮(towerGenerator K (L := L))⁻¹⟯ L := by
-  have h₁ : FiniteDimensional K⟮towerGenerator K (L := L)⟯ L := by
-    let e := RatFunc.algEquivOfTranscendental (towerGenerator K (L := L))
-      (transcendental_towerGenerator K)
-    let : Algebra (RatFunc K) K⟮towerGenerator K (L := L)⟯ := e.toAlgHom.toRingHom.toAlgebra
-    have : IsScalarTower (RatFunc K) K⟮towerGenerator K (L := L)⟯ L :=
-      IsScalarTower.of_algebraMap_eq
-        (fun u => (coe_algEquivOfTranscendental_towerGenerator K u).symm)
-    exact Module.Finite.of_restrictScalars_finite (RatFunc K) _ L
-  exact ⟨h₁, finiteDimensional_congr K (adjoin_simple_inv_eq K _).symm⟩
-
-theorem nonempty_body (K L : Type u) [Field K] [IsAlgClosed K] [CharZero K] [Field L]
-    [Algebra K L] [Algebra (RatFunc K) L] [IsScalarTower K (RatFunc K) L]
-    [FiniteDimensional (RatFunc K) L] : Nonempty (CurveModel K L) := by
-  have : Fact (towerGenerator K (L := L) ≠ 0) := ⟨towerGenerator_ne_zero K⟩
-  obtain ⟨h₁, h₂⟩ := finiteDimensional_adjoin_towerGenerator K (L := L)
-  have := h₁
-  have := h₂
-  exact ⟨ofGenerator K (towerGenerator K (L := L)) (transcendental_towerGenerator K)⟩
-
-end TowerPack
 
 end CurveModel
 

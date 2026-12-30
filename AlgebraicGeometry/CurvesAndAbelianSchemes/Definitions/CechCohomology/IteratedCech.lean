@@ -73,10 +73,6 @@ theorem resTot_apply {W W' : Z.Opens} (h : W ≤ W') (m : ℕ)
     (st : 𝔄.Idx pq.1.1 × (𝔅.restr W).Idx pq.1.2) :
     resTot F 𝔄 𝔅 h m c pq st = F.res (inf_le_inf_left _ (𝔅.restr_inter_mono h st.2)) (c pq st) := rfl
 
-theorem resTot_refl (W : Z.Opens) (m : ℕ) : resTot F 𝔄 𝔅 (le_refl W) m = LinearMap.id := by
-  refine LinearMap.ext fun c => funext fun pq => funext fun st => ?_
-  rw [resTot_apply]; exact F.res_refl_apply _ _
-
 theorem resTot_comp {W W' W'' : Z.Opens} (h : W ≤ W') (h' : W' ≤ W'') (m : ℕ) :
     resTot F 𝔄 𝔅 h m ∘ₗ resTot F 𝔄 𝔅 h' m = resTot F 𝔄 𝔅 (h.trans h') m := by
   refine LinearMap.ext fun c => funext fun pq => funext fun st => ?_

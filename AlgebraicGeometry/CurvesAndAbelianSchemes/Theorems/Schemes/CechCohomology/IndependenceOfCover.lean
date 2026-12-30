@@ -404,11 +404,6 @@ variable {R : Type u} [CommRing R] {V : Scheme.{u}} (π : V ⟶ Spec (.of R)) [I
 
 local notation "𝓕" => OModulePresheaf.ofModules π M
 
-theorem cochain_congr' {W : Scheme.{u}} {ρ : W ⟶ Spec (.of R)} (G : OModulePresheaf ρ) {L : W.OrderedAffineCover}
-    {n : ℕ} (c : G.cochain L n) {t t' : L.Idx n} (htt : t = t') {A : W.Opens} (h : A ≤ L.inter t)
-    (h' : A ≤ L.inter t') : G.res h (c t) = G.res h' (c t') := by
-  subst htt; rfl
-
 theorem res_apply_congr_index {α : Type u} (β : α → V.Opens) (c : ∀ a, (𝓕).obj (β a)) {a₁ a₂ : α} (h12 : a₁ = a₂)
     {A : V.Opens} (h₁ : A ≤ β a₁) (h₂ : A ≤ β a₂) : (𝓕).res h₁ (c a₁) = (𝓕).res h₂ (c a₂) := by
   subst h12; rfl

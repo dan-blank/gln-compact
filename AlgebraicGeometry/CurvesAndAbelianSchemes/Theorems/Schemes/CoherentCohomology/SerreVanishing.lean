@@ -193,9 +193,6 @@ variable (ι) in
 
 def uprod (j : Fin (r + 1)) (a : Fin (r + 1) → ℕ) : Γ(P, pullbackChart ι j) := ∏ l, frameUnit ι j l ^ a l
 
-theorem uprod_add (j : Fin (r + 1)) (a b : Fin (r + 1) → ℕ) : uprod ι j (a + b) = uprod ι j a * uprod ι j b := by
-  simp only [uprod, Pi.add_apply, pow_add, Finset.prod_mul_distrib]
-
 theorem uprod_single (j l : Fin (r + 1)) (n : ℕ) : uprod ι j (Pi.single l n) = frameUnit ι j l ^ n := by
   rw [uprod, Finset.prod_eq_single l (fun m _ hm => by rw [Pi.single_eq_of_ne hm, pow_zero]) (fun h => absurd (Finset.mem_univ l) h),
     Pi.single_eq_same]

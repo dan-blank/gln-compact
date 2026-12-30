@@ -101,15 +101,6 @@ theorem congr_left_inv_hom {a b : X ⟶ Y} (hab : a = b) (g : Y ⟶ Z) (M : Z.Mo
   subst hab; simp
 
 @[reassoc]
-theorem congr_right_hom_inv (a : X ⟶ Y) {g g' : Y ⟶ Z} (hg : g = g') (M : Z.Modules)
-    (p1 : (Scheme.Modules.pullback (a ≫ g)).obj M = (Scheme.Modules.pullback (a ≫ g')).obj M)
-    (p2 : (Scheme.Modules.pullback a).obj ((Scheme.Modules.pullback g).obj M) =
-      (Scheme.Modules.pullback a).obj ((Scheme.Modules.pullback g').obj M)) :
-    (Scheme.Modules.pullbackComp a g).hom.app M ≫ eqToHom p1 ≫ (Scheme.Modules.pullbackComp a g').inv.app M =
-      eqToHom p2 := by
-  subst hg; simp
-
-@[reassoc]
 theorem congr_right_inv (a : X ⟶ Y) {g g' : Y ⟶ Z} (hg : g = g') (M : Z.Modules)
     (p2 : (Scheme.Modules.pullback a).obj ((Scheme.Modules.pullback g).obj M) =
       (Scheme.Modules.pullback a).obj ((Scheme.Modules.pullback g').obj M))
@@ -163,21 +154,9 @@ theorem fib_mapComp_inv_app (a b : A ⟶ A) (X : A.Modules) :
   erw [Category.id_comp]
   rfl
 
-theorem fib_mapComp_hom_app (a b : A ⟶ A) (X : A.Modules) :
-    (Scheme.Modules.fibration.mapComp a.op.toLoc b.op.toLoc).hom.toNatTrans.app X =
-      (Scheme.Modules.pullbackComp b a).inv.app X := by
-  simp [Scheme.Modules.fibration]
-  erw [Category.comp_id]
-  rfl
-
 theorem fib_mapId_inv_app (X : A.Modules) :
     (Scheme.Modules.fibration.mapId ⟨Opposite.op A⟩).inv.toNatTrans.app X = (Scheme.Modules.pullbackId A).inv.app X := by
   simp [Scheme.Modules.fibration]
-
-theorem fib_mapId_hom_app (X : A.Modules) :
-    (Scheme.Modules.fibration.mapId ⟨Opposite.op A⟩).hom.toNatTrans.app X = (Scheme.Modules.pullbackId A).hom.app X := by
-  simp [Scheme.Modules.fibration]
-  erw [Category.comp_id]
 
 variable {M : A.Modules}
 

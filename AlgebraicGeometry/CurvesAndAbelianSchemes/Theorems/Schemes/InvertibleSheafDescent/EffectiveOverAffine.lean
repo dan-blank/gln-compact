@@ -75,14 +75,6 @@ theorem pullHom_hom_comp_pullHom_hom {S X : C} {q : X ⟶ S} (D : F.DescentData 
     D.pullHom_hom d₁ z (d₂ ≫ z) e₁ g₁ g₂ hg₁ hg₂ π₁ π₃ h₁₁ h₁₂,
     D.hom_comp]
 
-theorem pullHom_hom_diag {S X : C} {q : X ⟶ S} (D : F.DescentData (fun _ : Unit => q))
-    {Z : C} (z : Z ⟶ S) (g₁ g₂ : Z ⟶ X) (hg₁ : g₁ ≫ q = z) (hg₂ : g₂ ≫ q = z)
-    (Δ : X ⟶ Z) (hΔ₁ : Δ ≫ g₁ = 𝟙 X) (hΔ₂ : Δ ≫ g₂ = 𝟙 X) :
-    pullHom (D.hom z g₁ g₂ hg₁ hg₂ (i₁ := ()) (i₂ := ())) Δ (𝟙 X) (𝟙 X) hΔ₁ hΔ₂ = 𝟙 _ := by
-  rw [D.pullHom_hom Δ z q (by rw [← hg₁, reassoc_of% hΔ₁]) g₁ g₂ hg₁ hg₂ (𝟙 X) (𝟙 X) hΔ₁ hΔ₂,
-    D.hom_self]
-  simp
-
 theorem comm_of_fac {S X : C} {q : X ⟶ S} (D₁ D₂ : F.DescentData (fun _ : Unit => q))
     (φ : D₁.obj () ⟶ D₂.obj ())
     {Z : C} (z : Z ⟶ S) (g₁ g₂ : Z ⟶ X) (hg₁ : g₁ ≫ q = z) (hg₂ : g₂ ≫ q = z)
@@ -179,16 +171,6 @@ theorem pullbackCongr_inv_app {f f' : X ⟶ Y} (h : f = f') (L : Y.Modules) :
 theorem pullbackCongr_symm_hom {f f' : X ⟶ Y} (h : f = f') :
     (pullbackCongr h.symm).hom = (pullbackCongr h).inv := by
   subst h; rfl
-
-@[reassoc (attr := simp)]
-theorem pullbackCongr_hom_app_inv_app {f f' : X ⟶ Y} (h : f = f') (L : Y.Modules) :
-    (pullbackCongr h).hom.app L ≫ (pullbackCongr h).inv.app L = 𝟙 _ :=
-  Iso.hom_inv_id_app _ _
-
-@[reassoc (attr := simp)]
-theorem pullbackCongr_inv_app_hom_app {f f' : X ⟶ Y} (h : f = f') (L : Y.Modules) :
-    (pullbackCongr h).inv.app L ≫ (pullbackCongr h).hom.app L = 𝟙 _ :=
-  Iso.inv_hom_id_app _ _
 
 @[reassoc]
 theorem pullbackCongr_hom_app_trans {f f' f'' : X ⟶ Y} (h : f = f') (h' : f' = f'') (L : Y.Modules) :
@@ -340,18 +322,6 @@ theorem pullbackSpecIso_inv_eq {α β : S ⟶ T} (h : α = β) (N : ModuleCat.{u
     (E₁ : (ModuleCat.extendScalars β.hom).obj N = (ModuleCat.extendScalars α.hom).obj N)
     (E₂ : (pullback (Spec.map α)).obj (tilde N) = (pullback (Spec.map β)).obj (tilde N)) :
     (tilde.pullbackSpecIso β N).inv = tilde.map (eqToHom E₁) ≫ (tilde.pullbackSpecIso α N).inv ≫ eqToHom E₂ := by
-  subst h; simp
-
-theorem pullbackSpecIso_inv_eqToHom_hom {α β : S ⟶ T} (h : α = β) (N : ModuleCat.{u} S)
-    (E : (pullback (Spec.map α)).obj (tilde N) = (pullback (Spec.map β)).obj (tilde N))
-    (E' : (ModuleCat.extendScalars α.hom).obj N = (ModuleCat.extendScalars β.hom).obj N) :
-    (tilde.pullbackSpecIso α N).inv ≫ eqToHom E ≫ (tilde.pullbackSpecIso β N).hom = tilde.map (eqToHom E') := by
-  subst h; simp
-
-theorem pullbackSpecIso_hom_tilde_map_eqToHom {α β : S ⟶ T} (h : α = β) (N : ModuleCat.{u} S)
-    (E : (ModuleCat.extendScalars α.hom).obj N = (ModuleCat.extendScalars β.hom).obj N)
-    (E' : (pullback (Spec.map α)).obj (tilde N) = (pullback (Spec.map β)).obj (tilde N)) :
-    (tilde.pullbackSpecIso α N).hom ≫ tilde.map (eqToHom E) = eqToHom E' ≫ (tilde.pullbackSpecIso β N).hom := by
   subst h; simp
 
 theorem pullbackSpecIso_hom_tilde_map_eqToHom_comp {α β : S ⟶ T} (h : α = β) (N : ModuleCat.{u} S)

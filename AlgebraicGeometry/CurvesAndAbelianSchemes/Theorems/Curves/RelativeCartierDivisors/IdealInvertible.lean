@@ -40,12 +40,6 @@ noncomputable def Ideal.equivSpanSingletonOfMemNonZeroDivisors {g : R}
 
 p2m_open_scoped "Ideal" in
 
-theorem Ideal.free_span_singleton_of_mem_nonZeroDivisors {g : R} (hg : g ∈ nonZeroDivisors R) :
-    Module.Free R (Ideal.span {g} : Ideal R) :=
-  Module.Free.of_equiv (Ideal.equivSpanSingletonOfMemNonZeroDivisors hg)
-
-p2m_open_scoped "Ideal" in
-
 theorem Ideal.eq_bot_or_exists_span_singleton_nonZeroDivisor_of_free (I : Ideal R)
     [Module.Free R I] : I = ⊥ ∨ ∃ j ∈ nonZeroDivisors R, I = Ideal.span {j} := by
   classical
@@ -383,18 +377,6 @@ private theorem _root_.Ideal.exists_span_singleton_nonZeroDivisor_of_faithfullyF
 
 end Ideal
 p2m_export "" "Ideal.exists_span_singleton_nonZeroDivisor_of_faithfullyFlat'"
-p2m_open_scoped "Ideal" in
-
-theorem Ideal.exists_span_singleton_nonZeroDivisor_of_flat_of_surjective [Module.Flat A B]
-    (hsurj : Function.Surjective (PrimeSpectrum.comap (algebraMap A B))) (J : Ideal A)
-    (hB : ∀ 𝔮 : PrimeSpectrum B, ∃ u ∉ 𝔮.asIdeal, ∃ g ∈ nonZeroDivisors (Localization.Away u),
-      (J.map (algebraMap A B)).map (algebraMap B (Localization.Away u)) = Ideal.span {g})
-    (𝔭 : PrimeSpectrum A) :
-    ∃ s ∉ 𝔭.asIdeal, ∃ j ∈ nonZeroDivisors (Localization.Away s),
-      J.map (algebraMap A (Localization.Away s)) = Ideal.span {j} :=
-  have := Module.FaithfullyFlat.of_comap_surjective hsurj
-  J.exists_span_singleton_nonZeroDivisor_of_faithfullyFlat hB 𝔭
-
 end Main
 
 open CategoryTheory CategoryTheory.Limits TensorProduct
@@ -754,7 +736,7 @@ end FermatProofs
 end
 section
 attribute [-instance] AlgebraicGeometry.RelEffCartierDiv.isIso_subschemeIota_snd_of_degree_one AlgebraicGeometry.isIso_ker_graphOver_subschemeIota_snd AlgebraicGeometry.isClosedImmersion_graphOver
-attribute [-simp] AlgebraicGeometry.graphOver_fst_assoc AlgebraicGeometry.RelEffCartierDiv.toPoint_comp AlgebraicGeometry.RelEffCartierDiv.toPoint_comp_assoc AlgebraicGeometry.graphOver_fst AlgebraicGeometry.RelEffCartierDiv.ofPoint_I AlgebraicGeometry.graphOver_snd AlgebraicGeometry.graphOver_snd_assoc
+attribute [-simp] AlgebraicGeometry.graphOver_fst_assoc AlgebraicGeometry.graphOver_fst AlgebraicGeometry.RelEffCartierDiv.ofPoint_I AlgebraicGeometry.graphOver_snd AlgebraicGeometry.graphOver_snd_assoc
 
 set_option autoImplicit false
 

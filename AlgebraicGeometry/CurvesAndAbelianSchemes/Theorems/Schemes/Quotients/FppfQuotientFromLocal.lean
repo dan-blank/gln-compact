@@ -503,13 +503,6 @@ scoped instance epi_overlapProjection_restrict (x y : X) (O : (V s t W hinv loc 
   have : Surjective (pV loc x y ∣_ O) := h.2.2.2.1
   infer_instance
 
-lemma ι_mem_preimage_V {x y z : X} (u : ↑(ploc s t W hinv loc x ⁻¹ᵁ V s t W hinv loc x y))
-    (hu : ((ploc s t W hinv loc x ⁻¹ᵁ V s t W hinv loc x y).ι ≫ ploc s t W hinv loc x) u ∈
-      V s t W hinv loc x z) :
-    (ploc s t W hinv loc x ⁻¹ᵁ V s t W hinv loc x y).ι u ∈
-      ploc s t W hinv loc x ⁻¹ᵁ V s t W hinv loc x z :=
-  hu
-
 lemma core_t_inter (x y z : X) :
     (V s t W hinv loc x y).ι ⁻¹ᵁ (V s t W hinv loc x z) ≤
       (φ loc x y).hom ⁻¹ᵁ ((V s t W hinv loc y x).ι ⁻¹ᵁ (V s t W hinv loc y z)) := by

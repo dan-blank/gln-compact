@@ -728,11 +728,6 @@ lemma IsRingedQuot.apply_act (g : G) (x : X) : π.base ((ρ g).hom.base x) = π.
   simp only [LocallyRingedSpace.comp_base, TopCat.comp_app] at this
   exact this
 
-lemma IsRingedQuot.pre_act (g : G) (V : Opens Y) : (ρ g).hom ⁻¹ᵁ pre π V = pre π V := by
-  ext x
-  change π.base ((ρ g).hom.base x) ∈ V ↔ π.base x ∈ V
-  rw [H.apply_act]
-
 noncomputable def IsRingedQuot.act (V : Opens Y) (g : G) : Γ(X, pre π V) →+* Γ(X, pre π V) :=
   ((ρ g).hom.appLE (pre π V) (pre π V) (pre_le_of_comm H.comm V g)).hom
 

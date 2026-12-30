@@ -356,8 +356,6 @@ lemma ιK_injective (x : X) : Function.Injective (ιK x) :=
 
 noncomputable def O (x : X) : Subring X.functionField := (ιK x).range
 
-lemma mem_O_iff {x : X} {k : X.functionField} : k ∈ O x ↔ ∃ w, ιK x w = k := Iff.rfl
-
 lemma ιK_mem_O (x : X) (w : X.presheaf.stalk x) : ιK x w ∈ O x := ⟨w, rfl⟩
 
 noncomputable def toK (U : X.Opens) {x : X} (hx : x ∈ U) : Γ(X, U) →+* X.functionField :=

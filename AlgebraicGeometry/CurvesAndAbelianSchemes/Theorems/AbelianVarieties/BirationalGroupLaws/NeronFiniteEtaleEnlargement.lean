@@ -294,8 +294,6 @@ theorem snd_squareInclusion_apply (q : ↑(pullback (X'.ι ≫ f) (X'.ι ≫ f))
 
 def UY : (pullback (X'.ι ≫ f) (X'.ι ≫ f)).Opens := jj f X' ⁻¹ᵁ U
 
-theorem mem_restrictedDomain (q : ↑(pullback (X'.ι ≫ f) (X'.ι ≫ f))) : q ∈ UY f X' U ↔ (jj f X').base q ∈ U := Iff.rfl
-
 theorem coe_restrictedDomain : (UY f X' U : Set ↑(pullback (X'.ι ≫ f) (X'.ι ≫ f))) = (jj f X').base ⁻¹' (U : Set _) := rfl
 
 theorem range_restrictedDomain_comp_squareInclusion_subset : Set.range ((UY f X' U).ι ≫ jj f X').base ⊆ Set.range U.ι.base := by

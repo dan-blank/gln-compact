@@ -23,13 +23,6 @@ instance HasSeparableResidue.of_perfectField_of_isCurveOver [PerfectField K]
     [IsCurveOver K F] : HasSeparableResidue K F :=
   HasSeparableResidue.of_perfectField
 
-section PerfectDischarge
-
-variable [HasCanonicalLocalResidueKStar K F] [HasCanonicalDivisor (K := K) (F := F)]
-  [∀ v : Place K F, v.DCoordGenerates] [Nontrivial Ω[F⁄K]]
-
-end PerfectDischarge
-
 end AlgebraicCurve
 
 end
@@ -47,45 +40,6 @@ open Polynomial IntermediateField
 namespace ModularCurve.PlaceOrderAuxFirst
 
 universe u v
-
-section HenselLifting
-
-variable {R : Type u} [CommRing R] [HenselianLocalRing R]
-variable {F : Type v} [Field F] [Algebra F (IsLocalRing.ResidueField R)]
-variable (i : F →+* R)
-variable (hi : (IsLocalRing.residue R).comp i
-  = algebraMap F (IsLocalRing.ResidueField R))
-variable (abar : IsLocalRing.ResidueField R)
-
-include hi
-
-end HenselLifting
-
-section CoefficientEmbedding
-
-variable {R : Type u} [CommRing R] [HenselianLocalRing R]
-variable {F : Type v} [Field F] [Algebra F (IsLocalRing.ResidueField R)]
-variable (i : F →+* R)
-variable (hi : (IsLocalRing.residue R).comp i
-  = algebraMap F (IsLocalRing.ResidueField R))
-variable (abar : IsLocalRing.ResidueField R)
-
-include hi
-
-end CoefficientEmbedding
-
-section SectionIdentity
-
-variable {R : Type u} [CommRing R] [HenselianLocalRing R]
-variable {F : Type v} [Field F] [Algebra F (IsLocalRing.ResidueField R)]
-variable (i : F →+* R)
-variable (hi : (IsLocalRing.residue R).comp i
-  = algebraMap F (IsLocalRing.ResidueField R))
-variable (abar : IsLocalRing.ResidueField R)
-
-include hi
-
-end SectionIdentity
 
 end ModularCurve.PlaceOrderAuxFirst
 
@@ -302,20 +256,6 @@ instance instHasLocalResidue : HasLocalResidue K F where
 
 variable [HasCanonicalLocalResidueKStar K F]
 
-theorem hasLocalResidue_uniformizer_inv (v : Place K F) :
-    v.localResidue v.uniformizer⁻¹ = 1 :=
-  v.localResidue_uniformizer_inv
-
-theorem uniformizer_inv_mem_simplePoleSubmodule_and_not_mem (v : Place K F) :
-    v.uniformizer⁻¹ ∈ v.simplePoleSubmodule ∧ v.uniformizer⁻¹ ∉ v.toValuationSubring := by
-  refine ⟨?_, ?_⟩
-  · rw [Place.mem_simplePoleSubmodule, mul_inv_cancel₀ v.uniformizer_ne_zero]
-    exact one_mem _
-  · intro hmem
-    have h0 := v.ord_nonneg_of_mem hmem
-    rw [v.ord_inv, v.ord_uniformizer] at h0
-    omega
-
 end AlgebraicCurve
 
 end
@@ -403,11 +343,6 @@ def laurentTailCoeff (n : ℕ) : v.poleSubmodule n →ₗ[K] v.ResidueField :=
 theorem laurentTailCoeff_apply {n : ℕ} (f : v.poleSubmodule n) :
     v.laurentTailCoeff n f = IsLocalRing.residue _ ⟨v.uniformizer ^ n * f.1, f.2⟩ := rfl
 
-theorem coe_mul_uniformizer_pow_inv_mem_poleSubmodule {n : ℕ} (c : v.toValuationSubring) :
-    (c : F) * (v.uniformizer ^ n)⁻¹ ∈ v.poleSubmodule n := by
-  rw [mem_poleSubmodule, mul_left_comm, mul_inv_cancel₀ (v.uniformizer_pow_ne_zero n), mul_one]
-  exact c.2
-
 theorem laurentTail_remainder_mem_poleSubmodule {n : ℕ} {f : F}
     (hf : f ∈ v.poleSubmodule (n + 1)) {c : v.toValuationSubring}
     (hc : IsLocalRing.residue _ c = v.laurentTailCoeff (n + 1) ⟨f, hf⟩) :
@@ -438,10 +373,6 @@ theorem laurentTail_remainder_mem_poleSubmodule {n : ℕ} {f : F}
 theorem localResidueData_agree_on_simplePole (R₁ R₂ : v.LocalResidueData) {f : F}
     (hf : f ∈ v.simplePoleSubmodule) : R₁.res f = R₂.res f := by
   rw [R₁.res_simplePole f hf, R₂.res_simplePole f hf]
-
-theorem localResidueData_res_eq_simplePoleResidueAux (R : v.LocalResidueData) {f : F}
-    (hf : f ∈ v.simplePoleSubmodule) : R.res f = v.simplePoleResidueAux ⟨f, hf⟩ := by
-  rw [R.res_simplePole f hf, simplePoleResidueAux_apply]
 
 end Place
 
@@ -480,17 +411,6 @@ theorem exists_mem_poleSubmodule (f : F) : ∃ n, f ∈ v.poleSubmodule n := by
     have h := Int.self_le_toNat (-v.ord f)
     omega
 
-theorem laurentTailCoeff_coe_mul_uniformizer_pow_inv {n : ℕ} (c : v.toValuationSubring) :
-    v.laurentTailCoeff (n + 1)
-        ⟨(c : F) * (v.uniformizer ^ (n + 1))⁻¹,
-          v.coe_mul_uniformizer_pow_inv_mem_poleSubmodule c⟩
-      = IsLocalRing.residue _ c := by
-  rw [laurentTailCoeff_apply]
-  congr 1
-  exact Subtype.ext <| by
-    show v.uniformizer ^ (n + 1) * ((c : F) * (v.uniformizer ^ (n + 1))⁻¹) = (c : F)
-    rw [mul_left_comm, mul_inv_cancel₀ (v.uniformizer_pow_ne_zero (n + 1)), mul_one]
-
 end Place
 
 namespace Place
@@ -516,10 +436,6 @@ variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 namespace Place
 
 variable (v : Place K F)
-
-theorem uniformizer_mul_uniformizer_sq_inv :
-    (v.uniformizer : F) * (v.uniformizer ^ 2)⁻¹ = v.uniformizer⁻¹ := by
-  rw [sq, mul_inv, ← mul_assoc, mul_inv_cancel₀ v.uniformizer_ne_zero, one_mul]
 
 end Place
 
@@ -730,55 +646,6 @@ structure CanonicalLocalResidueDataS (σ : v.CoefficientFieldSection)
   res_higherPoleSectionMonomial : ∀ (n : ℕ), 1 ≤ n → ∀ a : v.ResidueField,
     res ((σ.lift a : F) * (v.uniformizer ^ (n + 1))⁻¹) = 0
 
-namespace CanonicalLocalResidueDataS
-
-variable {v} {σ : v.CoefficientFieldSection} (R : v.CanonicalLocalResidueDataS σ)
-
-theorem res_laurentRecS {n : ℕ} (hn : 1 ≤ n) (f : F) (a : v.ResidueField) :
-    R.res (f - (σ.lift a : F) * (v.uniformizer ^ (n + 1))⁻¹) = R.res f := by
-  rw [map_sub, R.res_higherPoleSectionMonomial n hn a, sub_zero]
-
-end CanonicalLocalResidueDataS
-
-theorem canonicalLocalResidueDataS_agree_on_poleSubmodule (σ : v.CoefficientFieldSection)
-    (R₁ R₂ : v.CanonicalLocalResidueDataS σ) (n : ℕ) {f : F} (hf : f ∈ v.poleSubmodule n) :
-    R₁.res f = R₂.res f := by
-  induction n generalizing f with
-  | zero =>
-    have hf' : f ∈ v.toValuationSubring := by
-      rwa [show f ∈ v.toValuationSubring ↔ (f ∈ (v.poleSubmodule 0 : Set F))
-        from (v.coe_poleSubmodule_zero ▸ Iff.rfl)]
-    rw [R₁.res_of_mem f hf', R₂.res_of_mem f hf']
-  | succ n ih =>
-    rcases Nat.lt_or_ge n 1 with hn | hn
-    ·
-      interval_cases n
-      exact v.localResidueData_agree_on_simplePole R₁.toLocalResidueData R₂.toLocalResidueData
-        (v.poleSubmodule_one ▸ hf)
-    ·
-      set a : v.ResidueField := v.laurentTailCoeff (n + 1) ⟨f, hf⟩ with ha_def
-      have hclift : IsLocalRing.residue _ (σ.lift a)
-          = v.laurentTailCoeff (n + 1) ⟨f, hf⟩ := σ.residue_lift a
-      have hrem : f - (σ.lift a : F) * (v.uniformizer ^ (n + 1))⁻¹ ∈ v.poleSubmodule n :=
-        v.laurentTail_remainder_mem_poleSubmodule hf hclift
-      rw [← R₁.res_laurentRecS hn f a, ← R₂.res_laurentRecS hn f a, ih hrem]
-
-def coefficientFieldSectionOfBijective
-    (hbij : Function.Bijective (algebraMap K v.ResidueField)) :
-    v.CoefficientFieldSection where
-  lift := (Algebra.ofId K v.toValuationSubring).comp
-    (AlgEquiv.ofBijective (Algebra.ofId K v.ResidueField) hbij).symm.toAlgHom
-  residue_lift a := by
-    simp only [AlgHom.coe_comp, Function.comp_apply]
-    set c : K := (AlgEquiv.ofBijective (Algebra.ofId K v.ResidueField) hbij).symm a with hc_def
-    show IsLocalRing.residue _ (algebraMap K v.toValuationSubring c) = a
-
-    rw [show IsLocalRing.residue _ (algebraMap K v.toValuationSubring c)
-          = algebraMap K v.ResidueField c from by
-        rw [IsScalarTower.algebraMap_apply K v.toValuationSubring v.ResidueField,
-          IsLocalRing.ResidueField.algebraMap_eq]]
-    exact (AlgEquiv.ofBijective (Algebra.ofId K v.ResidueField) hbij).apply_symm_apply a
-
 end Place
 
 end AlgebraicCurve
@@ -822,14 +689,6 @@ end
 
 set_option autoImplicit false
 
-noncomputable section
-
-open IsDedekindDomain WithZero Module IsLocalRing Polynomial
-open AlgebraicCurve
-open scoped Polynomial
-
-end
-
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 set_option maxHeartbeats 800000
@@ -843,13 +702,6 @@ open IsDedekindDomain WithZero IsLocalRing Polynomial
 namespace ModularCurve.Ldgr36Si
 
 open AlgebraicCurve
-
-section Generic
-
-variable {K K' F' : Type*} [Field K] [Field K'] [Field F']
-  [Algebra K K'] [Algebra K' F'] [Algebra K F'] [IsScalarTower K K' F']
-
-end Generic
 
 end ModularCurve.Ldgr36Si
 
@@ -870,53 +722,11 @@ open AlgebraicCurve
 open ModularCurve.Ldgr35Cs
 open ModularCurve.OrderAtPlace₂
 
-section Restriction
-
-variable {K K' F' : Type*} [Field K] [Field K'] [Field F']
-  [Algebra K K'] [Algebra K' F'] [Algebra K F'] [IsScalarTower K K' F']
-
-end Restriction
-
-section ReCarve
-
-variable {K K' F' : Type*} [Field K] [Field K'] [Field F']
-  [Algebra K K'] [Algebra K' F'] [Algebra K F'] [IsScalarTower K K' F']
-
-end ReCarve
-
-section NoForkTies
-
-variable {K K' F' : Type*} [Field K] [Field K'] [Field F']
-  [Algebra K K'] [Algebra K' F'] [Algebra K F'] [IsScalarTower K K' F']
-
-end NoForkTies
-
-section PaymentRewire
-
-variable {K K' F' : Type*} [Field K] [Field K'] [Field F']
-  [Algebra K K'] [Algebra K' F'] [Algebra K F'] [IsScalarTower K K' F']
-  [HasCanonicalLocalResidueKStar K F']
-
-end PaymentRewire
-
-section Supply
-
-variable {K K' F' : Type*} [Field K] [Field K'] [Field F']
-  [Algebra K K'] [Algebra K' F'] [Algebra K F'] [IsScalarTower K K' F']
-
-end Supply
-
 end ModularCurve.Ldgr36Rc
 
 end
 
 set_option autoImplicit false
-
-noncomputable section
-
-open IsDedekindDomain WithZero Module IsLocalRing Polynomial
-
-end
 
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
@@ -957,14 +767,6 @@ structure CompletionResidueSection (v : Place K F) where
   residueHat_lift : ∀ a, completionResidueMap v (lift a) = a
 
 end CompletionCarrier
-
-section MovedCarrier
-
-variable {K K' F' : Type*} [Field K] [Field K'] [Field F']
-  [Algebra K K'] [Algebra K' F'] [Algebra K F'] [IsScalarTower K K' F']
-variable [HasCanonicalLocalResidueKStar K F']
-
-end MovedCarrier
 
 end ModularCurve.PlaceCompletion₃
 
@@ -1278,15 +1080,6 @@ theorem t3_sigma_taylor_expansion (v : Place K F)
 
 end Carrier
 
-section RatProduction
-
-attribute [local instance 2000] RatFunc.instAlgebraOfPolynomial
-
-variable [HasCanonicalLocalResidueKStar ℚ (RatFunc ℚ)]
-variable [HasCanonicalLocalResidueKStar (AlgebraicClosure ℚ) (RatFunc (AlgebraicClosure ℚ))]
-
-end RatProduction
-
 end ModularCurve.CompletionEvaluation
 
 end
@@ -1326,12 +1119,6 @@ def completionResidueAlgHom (v : Place K F) :
   commutes' := t2_residueHat_algebraMap_base v
 
 end ResidueCalculus
-
-section RatProduction
-
-attribute [local instance 2000] RatFunc.instAlgebraOfPolynomial
-
-end RatProduction
 
 end AlgebraicCurveNotions
 
@@ -1514,15 +1301,6 @@ theorem t2_taylor_coeff_eq_zero_of_depth (v : Place K F)
     | succ j => exact hrec j (Nat.lt_of_succ_lt_succ hi)
 
 end Calculus
-
-section RatProduction
-
-attribute [local instance 2000] RatFunc.instAlgebraOfPolynomial
-
-variable [HasCanonicalLocalResidueKStar ℚ (RatFunc ℚ)]
-variable [HasCanonicalLocalResidueKStar (AlgebraicClosure ℚ) (RatFunc (AlgebraicClosure ℚ))]
-
-end RatProduction
 
 end AlgebraicCurveConstructions
 
@@ -2111,13 +1889,6 @@ noncomputable def canonicalLocalResidueDataKStar (v : Place K F)
   res_simplePole f hf := resStar_simplePole v S f hf
   res_higherPoleMonomial _n hn := resStar_higherPoleMonomial v S hn
 
-section WitnessW
-variable {v : Place K F} {ℓ : v.toValuationSubring}
-  (hℓ : IsLocalRing.residue v.toValuationSubring ℓ ∉ Set.range (algebraMap K v.ResidueField))
-include hℓ
-
-end WitnessW
-
 end ModularCurve.CanonicalLocalResidue
 
 set_option autoImplicit false
@@ -2161,10 +1932,5 @@ theorem localResidue_eq_resStar [IsCurveOver K F] [PerfectField K] (v : Place K 
   show resStar v (Classical.choice (completionSection_nonempty_generic v)) f = resStar v S f
   unfold resStar
   exact aCoeff_section_indep v _ S _ _
-
-theorem localResidue_eq_resStarₗ [IsCurveOver K F] [PerfectField K] (v : Place K F)
-    (S : CompletionResidueSection v) :
-    v.localResidue = resStarₗ v S :=
-  LinearMap.ext (localResidue_eq_resStar v S)
 
 end AlgebraicCurve

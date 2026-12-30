@@ -46,10 +46,6 @@ theorem smulNodePair_mem_nodePairsOfPlaces (g : SemilinearAut K F)
     smulNodePair g w ∈ nodePairsOfPlaces g W :=
   Finset.mem_map_of_mem (smulNodePairEmb g) hw
 
-@[simp] theorem card_nodePairsOfPlaces (g : SemilinearAut K F) (W : Finset (Place K F)) :
-    (nodePairsOfPlaces g W).card = W.card :=
-  Finset.card_map _
-
 theorem fst_mem_of_mem_nodePairsOfPlaces {g : SemilinearAut K F} {W : Finset (Place K F)}
     {s : Place K F × Place K F} (hs : s ∈ nodePairsOfPlaces g W) : s.1 ∈ W := by
   obtain ⟨w, hw, rfl⟩ := (mem_nodePairsOfPlaces_iff g W s).mp hs
@@ -96,34 +92,6 @@ theorem widthOfPlaces_nodeEquiv (g : SemilinearAut K F) (W : Finset (Place K F))
     widthOfPlaces g W e (nodeEquivOfPlaces g W w) = e (w : Place K F) := rfl
 
 end Pairs
-
-section Supersingular
-
-variable (q N : ℕ) [NeZero N] (K : Type*) [Field K] [DecidableEq K]
-
-def IsSupersingularPlace (w : Place K (modularFunctionFieldC K N)) : Prop :=
-  w.IsRational ∧ IsAffineGeomPlace K N w ∧ w.evalAt (jGeomGen K N) ∈ supersingularJSet q K
-
-theorem isSupersingularPlace_iff (w : Place K (modularFunctionFieldC K N)) :
-    IsSupersingularPlace q N K w ↔
-      w.IsRational ∧ IsAffineGeomPlace K N w ∧ w.evalAt (jGeomGen K N) ∈ supersingularJSet q K :=
-  Iff.rfl
-
-def supersingularPlaces : Set (Place K (modularFunctionFieldC K N)) :=
-  {w | IsSupersingularPlace q N K w}
-
-theorem mem_supersingularPlaces_iff {w : Place K (modularFunctionFieldC K N)} :
-    w ∈ supersingularPlaces q N K ↔ IsSupersingularPlace q N K w :=
-  Iff.rfl
-
-variable {q N K}
-
-theorem IsSupersingularPlace.isCentreOf_evalAt {w : Place K (modularFunctionFieldC K N)}
-    (h : IsSupersingularPlace q N K w) :
-    IsCentreOf K N (w.evalAt (jGeomGen K N), w.evalAt (jNGeomGen K N)) w :=
-  exists_isCentreOf_of_isRational h.1 h.2.1
-
-end Supersingular
 
 end ModularCurve
 

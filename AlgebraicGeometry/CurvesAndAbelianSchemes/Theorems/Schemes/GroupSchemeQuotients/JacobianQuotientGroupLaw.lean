@@ -387,10 +387,6 @@ theorem lift_p_mP {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (x y : Sc
     comp_mulMorphism L t _ (by rw [pullback.lift_fst_assoc]; exact x.2)]
   congr 3 <;> exact Subtype.ext (by simp only [pullback.lift_fst, pullback.lift_snd])
 
-theorem point_projection_quotientInv {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (x : SchemeHomOver t f) :
-    x.1 ≫ p ≫ iP L ι g p hg w hR hE_inv hE_norm = (L.inv t x).1 ≫ p := by
-  rw [projection_quotientInv L ι g p hg w hR hE_inv hE_norm, ← Category.assoc, comp_invMorphism]
-
 theorem mP_swap (hcomm : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (x y : SchemeHomOver t f), L.mul t x y = L.mul t y x) : pullback.lift (pullback.snd _ _) (pullback.fst _ _) pullback.condition.symm ≫ mP L ι g p hg w hR hE_inv hE_norm =
     mP L ι g p hg w hR hE_inv hE_norm := by
   have := epi_productProjection g p hg

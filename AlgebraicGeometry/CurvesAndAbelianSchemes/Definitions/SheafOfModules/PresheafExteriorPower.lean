@@ -167,12 +167,6 @@ lemma exteriorPowerMap_app_apply (n : ℕ) {M N : PresheafOfModules.{u} (R ⋙ f
     ((exteriorPowerMap n φ).app X (show (exteriorPower n M).obj X from x) : ⋀[R.obj X]^n (N.obj X)) =
       exteriorPower.map n (ExteriorPower.appₗ φ X) x := rfl
 
-lemma exteriorPowerMap_app_ιMulti (n : ℕ) {M N : PresheafOfModules.{u} (R ⋙ forget₂ CommRingCat RingCat)}
-    (φ : M ⟶ N) (X : Cᵒᵖ) (m : Fin n → M.obj X) :
-    ((exteriorPowerMap n φ).app X (show (exteriorPower n M).obj X from exteriorPower.ιMulti (R.obj X) n m) :
-      ⋀[R.obj X]^n (N.obj X)) = exteriorPower.ιMulti (R.obj X) n (fun i => φ.app X (m i)) :=
-  (exteriorPower.map_apply_ιMulti (ExteriorPower.appₗ φ X) m :)
-
 variable (R) in
 
 noncomputable def exteriorPowerFunctor (n : ℕ) :

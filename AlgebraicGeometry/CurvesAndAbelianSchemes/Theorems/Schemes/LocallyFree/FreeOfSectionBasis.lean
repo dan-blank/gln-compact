@@ -35,13 +35,6 @@ noncomputable def piPow : PresheafOfModules.{u} (R ⋙ forget₂ CommRingCat Rin
 lemma piPow_map_apply {X Y : Cᵒᵖ} (f : X ⟶ Y) (v : Fin n → R.obj X) (i : Fin n) :
     ((piPow R n).map f (show (piPow R n).obj X from v) : Fin n → R.obj Y) i = R.map f (v i) := rfl
 
-lemma piPow_map_basisFun {X Y : Cᵒᵖ} (f : X ⟶ Y) (j : Fin n) :
-    ((piPow R n).map f (show (piPow R n).obj X from Pi.basisFun (R.obj X) (Fin n) j) :
-      Fin n → R.obj Y) = Pi.basisFun (R.obj Y) (Fin n) j := by
-  funext i
-  rw [piPow_map_apply, Pi.basisFun_apply, Pi.basisFun_apply, Pi.single_apply, Pi.single_apply]
-  split_ifs <;> simp
-
 end PresheafOfModules
 p2m_reactivate "FermatProofs.S_AlgebraicGeometry_Scheme_Modules_nonempty_pullback_iso_free_of_forall_exists_basis.PresheafOfModules"
 
@@ -237,11 +230,6 @@ def restrictFunctor'IsoPullback : restrictFunctor' W ≅ Modules.pullback W.ι :
 
 lemma image_le (W' : (W : Scheme.{u}).Opens) : W.ι ''ᵁ W' ≤ W :=
   (W.ι.image_le_opensRange W').trans_eq W.opensRange_ι
-
-variable {W} in
-lemma image_preimage_of_le {W₂ : X.Opens} (h : W₂ ≤ W) : W.ι ''ᵁ (W.ι ⁻¹ᵁ W₂) = W₂ := by
-  rw [Scheme.Hom.image_preimage_eq_opensRange_inf, Scheme.Opens.opensRange_ι]
-  exact inf_eq_right.mpr h
 
 abbrev secX (W' : (W : Scheme.{u}).Opens) (a : Γ(W, W')) : Γ(X, W.ι ''ᵁ W') := a
 

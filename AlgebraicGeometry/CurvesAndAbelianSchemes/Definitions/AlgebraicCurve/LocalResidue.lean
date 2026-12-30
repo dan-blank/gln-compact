@@ -76,16 +76,6 @@ theorem localResidue_of_mem [HasCanonicalLocalResidueKStar K F] {f : F}
     v.localResidue f = 0 :=
   (HasCanonicalLocalResidueKStar.dataKStar v).res_of_mem f hf
 
-theorem localResidue_simplePole [HasCanonicalLocalResidueKStar K F] (f : F)
-    (hf : v.uniformizer * f ∈ v.toValuationSubring) :
-    v.localResidue f = IsLocalRing.residue _ ⟨v.uniformizer * f, hf⟩ :=
-  (HasCanonicalLocalResidueKStar.dataKStar v).res_simplePole f hf
-
-theorem localResidue_higherPoleMonomial [HasCanonicalLocalResidueKStar K F]
-    (n : ℕ) (hn : 1 ≤ n) :
-    v.localResidue (v.uniformizer ^ (n + 1))⁻¹ = 0 :=
-  (HasCanonicalLocalResidueKStar.dataKStar v).res_higherPoleMonomial n hn
-
 theorem localResidue_eq_zero_of_ord_nonneg [HasCanonicalLocalResidueKStar K F] {f : F}
     (hf : f = 0 ∨ 0 ≤ v.ord f) : v.localResidue f = 0 := by
   rcases hf with rfl | hf
@@ -93,15 +83,6 @@ theorem localResidue_eq_zero_of_ord_nonneg [HasCanonicalLocalResidueKStar K F] {
   · rcases eq_or_ne f 0 with rfl | hf0
     · exact map_zero _
     · exact v.localResidue_of_mem (v.mem_of_ord_nonneg_localResidueAux hf0 hf)
-
-theorem localResidue_uniformizer_inv [HasCanonicalLocalResidueKStar K F] :
-    v.localResidue v.uniformizer⁻¹ = 1 := by
-  have hmem : v.uniformizer * v.uniformizer⁻¹ ∈ v.toValuationSubring := by
-    rw [mul_inv_cancel₀ v.uniformizer_ne_zero]; exact one_mem _
-  rw [v.localResidue_simplePole _ hmem]
-  have h1 : (⟨v.uniformizer * v.uniformizer⁻¹, hmem⟩ : v.toValuationSubring) = 1 :=
-    Subtype.ext (mul_inv_cancel₀ v.uniformizer_ne_zero)
-  rw [h1, map_one]
 
 end Place
 

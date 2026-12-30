@@ -375,31 +375,9 @@ theorem ψ_apply (b : S) (v : Fin 𝓔.n → R) :
 theorem ψ_ι (b y : S) : ψ 𝓔 b (𝓔.ι y) = 𝓔.ι (b * y) := by
   simp [ψ_apply]
 
-theorem ψ_pow_ι (b y : S) (k : ℕ) : (ψ 𝓔 b ^ k) (𝓔.ι y) = 𝓔.ι (b ^ k * y) := by
-  induction k generalizing y with
-  | zero => simp
-  | succ k ih => rw [pow_succ, Module.End.mul_apply, ψ_ι, ih, pow_succ, mul_assoc]
-
-theorem aeval_ψ_ι (b y : S) (p : R[X]) :
-    (aeval (ψ 𝓔 b) p) (𝓔.ι y) = 𝓔.ι (aeval b p * y) := by
-  induction p using Polynomial.induction_on' with
-  | add p q hp hq => simp [hp, hq, add_mul]
-  | monomial k c =>
-    simp only [aeval_monomial, Module.End.mul_apply, ψ_pow_ι]
-    rw [Module.algebraMap_end_apply, ← map_smul, Algebra.smul_def, mul_assoc]
-
 noncomputable def χ (b : S) : R[X] := (ψ 𝓔 b).charpoly
 
 theorem χ_monic (b : S) : (χ 𝓔 b).Monic := LinearMap.charpoly_monic _
-
-theorem χ_natDegree [Nontrivial R] (b : S) : (χ 𝓔 b).natDegree = 𝓔.n := by
-  rw [χ, LinearMap.charpoly_natDegree, Module.finrank_fin_fun]
-
-theorem aeval_χ (b : S) : aeval b (χ 𝓔 b) = 0 := by
-  have h1 : aeval (ψ 𝓔 b) (χ 𝓔 b) = 0 := LinearMap.aeval_self_charpoly _
-  have h3 := aeval_ψ_ι 𝓔 b 1 (χ 𝓔 b)
-  rw [h1, LinearMap.zero_apply, mul_one, eq_comm, map_eq_zero_iff _ (ι_injective 𝓔)] at h3
-  exact h3
 
 end envelope
 p2m_reactivate "FermatProofs.S_RingHom_isPushout_eqLocus_of_finiteLocallyFree_equivalenceRelation.QuotientFiniteLocallyFree.Tgt"
@@ -679,18 +657,6 @@ theorem χ_eq_charpoly_mul (𝓔 : Envelope R S) (b : S) :
 theorem L1_monic (b : S) : (charpoly R S r hr b).Monic :=
   Monic.of_mul_monic_left (monic_X_sub_one_pow R _) (by rw [← χ₀_eq R S r hr]; exact χ_monic _ _)
 
-theorem L1_natDegree [Nontrivial R] (b : S) : (charpoly R S r hr b).natDegree = r := by
-  obtain ⟨J, hJ⟩ := Ideal.exists_maximal R
-  have hle : r ≤ (𝓔₀ R S).n := by
-    rw [n_eq_add_finrank_ker_localization r hr (𝓔₀ R S) J]
-    exact Nat.le_add_right _ _
-  have hX1 : (X - 1 : R[X]).Monic := monic_X_sub_C 1
-  have hX1d : (X - 1 : R[X]).natDegree = 1 := by rw [← C_1, natDegree_X_sub_C]
-  have h := congrArg natDegree (χ₀_eq R S r hr b)
-  rw [χ_natDegree, Monic.natDegree_mul (monic_X_sub_one_pow R _) (L1_monic R S r hr b),
-    hX1.natDegree_pow, hX1d, mul_one] at h
-  omega
-
 theorem L1_aeval_self (b : S) : aeval b (charpoly R S r hr b) = 0 := by
   refine Module.eq_zero_of_localization_maximal
     (fun P _ => Localization.AtPrime P ⊗[R] S)
@@ -838,11 +804,6 @@ theorem L3_exists_counit (hequiv : ∀ (T : Type u) [CommRing T], _root_.Equival
 theorem L3_t_injective (hequiv : ∀ (T : Type u) [CommRing T], _root_.Equivalence (Rel s t T)) :
     Function.Injective t := by
   obtain ⟨e, -, he⟩ := L3_exists_counit s t hequiv
-  exact Function.LeftInverse.injective (g := e) fun a => RingHom.congr_fun he a
-
-theorem L3_s_injective (hequiv : ∀ (T : Type u) [CommRing T], _root_.Equivalence (Rel s t T)) :
-    Function.Injective s := by
-  obtain ⟨e, he, -⟩ := L3_exists_counit s t hequiv
   exact Function.LeftInverse.injective (g := e) fun a => RingHom.congr_fun he a
 
 theorem L3_isIntegral_of_charpoly_invariant
@@ -1089,13 +1050,6 @@ theorem infinite_residueField : Infinite (IsLocalRing.ResidueField (RX R)) :=
 end L8
 p2m_reactivate "FermatProofs.S_RingHom_isPushout_eqLocus_of_finiteLocallyFree_equivalenceRelation.QuotientFiniteLocallyFree.Tgt FermatProofs.S_RingHom_isPushout_eqLocus_of_finiteLocallyFree_equivalenceRelation.QuotientFiniteLocallyFree.L1 FermatProofs.S_RingHom_isPushout_eqLocus_of_finiteLocallyFree_equivalenceRelation.QuotientFiniteLocallyFree.L8"
 
-theorem L8_exists_flat_local_infinite (R : Type u) [CommRing R] [IsLocalRing R] :
-    ∃ (R' : Type u) (_ : CommRing R') (_ : IsLocalRing R') (_ : Algebra R R'),
-      Module.FaithfullyFlat R R' ∧ IsLocalHom (algebraMap R R') ∧
-      Infinite (IsLocalRing.ResidueField R') :=
-  ⟨L8.RX R, inferInstance, inferInstance, inferInstance, L8.faithfullyFlat R, inferInstance,
-    L8.infinite_residueField R⟩
-
 namespace L7
 
 section generic
@@ -1159,18 +1113,6 @@ theorem flat_baseChangeHom (h : u.Flat) : (bc C' u hu).toRingHom.Flat := by
   have h1 := RingHom.Flat.isStableUnderBaseChange.tensorProduct (R := A) (S := B) (C' ⊗[C] A) h
   rw [baseChange_eq_comp]
   refine RingHom.Flat.respectsIso.1 _ _ ?_
-  convert h1
-
-attribute [local instance] Algebra.TensorProduct.rightAlgebra in
-theorem finitePresentation_baseChangeHom (h : u.FinitePresentation) :
-    (bc C' u hu).toRingHom.FinitePresentation := by
-  let : Algebra A B := u.toAlgebra
-  have : IsScalarTower C A B :=
-    IsScalarTower.of_algebraMap_eq fun c => (RingHom.congr_fun hu c).symm
-  have h1 := RingHom.finitePresentation_isStableUnderBaseChange.tensorProduct (R := A) (S := B)
-    (C' ⊗[C] A) h
-  rw [baseChange_eq_comp]
-  refine RingHom.finitePresentation_respectsIso.1 _ _ ?_
   convert h1
 
 attribute [local instance] Algebra.TensorProduct.rightAlgebra in
@@ -1322,10 +1264,6 @@ theorem L7_finite_s (h : (algebraMap A B).Finite) : (algebraMap (C' ⊗[C] A) (C
 theorem L7_flat_s (h : (algebraMap A B).Flat) : (algebraMap (C' ⊗[C] A) (C' ⊗[C] B)).Flat := by
   rw [algebraMap_tensor_eq_baseChangeHom]; exact flat_baseChangeHom C' _ _ h
 
-theorem L7_finitePresentation_s (h : (algebraMap A B).FinitePresentation) :
-    (algebraMap (C' ⊗[C] A) (C' ⊗[C] B)).FinitePresentation := by
-  rw [algebraMap_tensor_eq_baseChangeHom]; exact finitePresentation_baseChangeHom C' _ _ h
-
 omit [Algebra A B] [IsScalarTower C A B] in
 theorem L7_finite_t (ht : t.comp (algebraMap C A) = algebraMap C B) (h : t.Finite) :
     (t' t C' ht).Finite :=
@@ -1335,11 +1273,6 @@ omit [Algebra A B] [IsScalarTower C A B] in
 theorem L7_flat_t (ht : t.comp (algebraMap C A) = algebraMap C B) (h : t.Flat) :
     (t' t C' ht).Flat :=
   flat_baseChangeHom C' t ht h
-
-omit [Algebra A B] [IsScalarTower C A B] in
-theorem L7_finitePresentation_t (ht : t.comp (algebraMap C A) = algebraMap C B)
-    (h : t.FinitePresentation) : (t' t C' ht).FinitePresentation :=
-  finitePresentation_baseChangeHom C' t ht h
 
 scoped instance L7_moduleFinite [Module.Finite A B] : Module.Finite (C' ⊗[C] A) (C' ⊗[C] B) :=
   RingHom.finite_algebraMap.mp (L7_finite_s C' (RingHom.finite_algebraMap.mpr inferInstance))

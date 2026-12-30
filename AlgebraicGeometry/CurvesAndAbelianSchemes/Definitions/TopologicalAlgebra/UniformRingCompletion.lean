@@ -28,11 +28,4 @@ theorem mapSemialgHom_apply {α : Type*} [CommRing α] [UniformSpace α]
     (x : UniformSpace.Completion α) :
     mapSemialgHom f hf x = UniformSpace.Completion.map f x := rfl
 
-theorem mapSemialgHom_coe {α : Type*} [CommRing α] [UniformSpace α]
-    [IsTopologicalRing α] [IsUniformAddGroup α] {β : Type*} [UniformSpace β] [CommRing β]
-    [IsUniformAddGroup β] [IsTopologicalRing β] {f : α →+* β} (hf : UniformContinuous f)
-    (a : α) :
-    mapSemialgHom f hf.continuous a = f a := by
-  rw [mapSemialgHom_apply, map_coe hf]
-
 end UniformSpace.Completion

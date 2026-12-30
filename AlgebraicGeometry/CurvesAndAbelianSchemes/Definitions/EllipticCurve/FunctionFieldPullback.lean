@@ -56,12 +56,6 @@ theorem XClass_mem_of_comap_eq {P : Ideal W.CoordinateRing} {a : K}
     rw [h]; exact Ideal.mem_span_singleton_self _
   exact this
 
-theorem mk_C_mem_iff {P : Ideal W.CoordinateRing} {a : K}
-    (h : P.comap (algebraMap K[X] W.CoordinateRing) = Ideal.span {X - C a}) (q : K[X]) :
-    mk W (C q) ∈ P ↔ q.IsRoot a := by
-  change q ∈ P.comap (algebraMap K[X] W.CoordinateRing) ↔ _
-  rw [h, Ideal.mem_span_singleton, Polynomial.dvd_iff_isRoot]
-
 theorem XYIdeal_isMaximal {a b : K} (h : W.Equation a b) : (XYIdeal W a (C b)).IsMaximal := by
   apply Ideal.Quotient.maximal_of_isField
   exact MulEquiv.isField (Field.toIsField K)
@@ -557,11 +551,6 @@ theorem transEquiv_genericY (S : (W⁄K).Point) :
     transEquiv W K S (genericY W K) = (genericPoint W K + Point.baseChange K _ S).yc := by
   rw [genericY, transEquiv_algebraMap, pointHom_mk_Y]
 
-theorem map_transEquiv_genericPoint (S : (W⁄K).Point) :
-    Point.map (transEquiv W K S : (W⁄K).FunctionField →ₐ[K] (W⁄K).FunctionField) (genericPoint W K) =
-      genericPoint W K + Point.baseChange K _ S := by
-  rw [coe_transEquiv, map_transPull_genericPoint]
-
 theorem transEquiv_add (S T : (W⁄K).Point) :
     transEquiv W K (S + T) = (transEquiv W K T).trans (transEquiv W K S) := by
   apply AlgEquiv.ext
@@ -688,18 +677,6 @@ theorem mulPull_genericY' {n : ℤ} (h : MulGood W K n) :
     mulPull W K n (genericY W K) = (n • genericPoint W K).yc := by
   rw [genericY, mulPull_algebraMap W K h, pointHom_mk_Y]
 
-theorem map_mulPull_genericPoint' {n : ℤ} (h : MulGood W K n) :
-    Point.map (mulPull W K n) (genericPoint W K) = n • genericPoint W K := by
-  rw [mulPull_eq W K h, map_pointPull_genericPoint]
-
-theorem mulPull_comp_pointHom {n : ℤ} (h : MulGood W K n) (P : (W⁄(W⁄K).FunctionField).Point)
-    (hP : P ≠ 0) (hP' : Point.map (mulPull W K n) P ≠ 0) :
-    (mulPull W K n).comp (pointHom P hP) = pointHom (Point.map (mulPull W K n) P) hP' := by
-  have hP'' : Point.map (pointPull (n • genericPoint W K) h.1 (mulHom_injective W K h)) P ≠ 0 := by
-    rw [← mulPull_eq W K h]; exact hP'
-  rw [pointHom_congr (congrArg (fun φ => Point.map φ P) (mulPull_eq W K h)) hP' hP'', mulPull_eq W K h]
-  exact pointPull_comp_pointHom _ _ _ P hP hP''
-
 theorem transEquiv_mulPull' {n : ℤ} (h : MulGood W K n) {S : (W⁄K).Point} (hS : n • S = 0)
     (g : (W⁄K).FunctionField) : transEquiv W K S (mulPull W K n g) = mulPull W K n g := by
   rw [transEquiv_apply, ← AlgHom.comp_apply]
@@ -709,16 +686,6 @@ theorem transEquiv_mulPull' {n : ℤ} (h : MulGood W K n) {S : (W⁄K).Point} (h
     rw [map_zsmul, map_transPull_genericPoint, smul_add, ← map_zsmul, hS, map_zero, add_zero]
   rw [AlgHom.comp_toRingHom, RingHom.comp_assoc, mulPull_comp_algebraMap W K h, ← AlgHom.comp_toRingHom,
     transPull_comp_pointHom W K S _ _ (by rw [hP']; exact h.1)]
-  exact congrArg _ (pointHom_congr hP' _ _)
-
-theorem mulPull_comp' {m n : ℤ} (hm : MulGood W K m) (hn : MulGood W K n) (hnm : MulGood W K (n * m)) :
-    (mulPull W K m).comp (mulPull W K n) = mulPull W K (n * m) := by
-  apply FunctionField.algHom_ext
-  have hP' : Point.map (mulPull W K m) (n • genericPoint W K) = (n * m) • genericPoint W K := by
-    rw [map_zsmul, map_mulPull_genericPoint' W K hm, smul_smul]
-  rw [AlgHom.comp_toRingHom, RingHom.comp_assoc, mulPull_comp_algebraMap W K hn,
-    mulPull_comp_algebraMap W K hnm, ← AlgHom.comp_toRingHom,
-    mulPull_comp_pointHom W K hm _ _ (by rw [hP']; exact hnm.1)]
   exact congrArg _ (pointHom_congr hP' _ _)
 
 omit [DecidableEq K] in
@@ -757,21 +724,12 @@ theorem map_negEquiv_zsmul_genericPoint (n : ℤ) :
       -(n • genericPoint W K) := by
   rw [map_zsmul, map_negEquiv_genericPoint, smul_neg]
 
-theorem negEquiv_mulPull_genericX' {n : ℤ} (h : MulGood W K n) :
-    negEquiv W K (mulPull W K n (genericX W K)) = (n • genericPoint W K).xc := by
-  rw [mulPull_genericX' W K h, ← AlgEquiv.coe_toAlgHom, ← Point.xc_map (W := W) (K := K),
-    map_negEquiv_zsmul_genericPoint, Point.eq_some_xCoord_yCoord h.1, Point.neg_some, Point.xCoord_some, Point.xCoord_some]
-
 theorem negEquiv_mulPull_genericY' {n : ℤ} (h : MulGood W K n) :
     negEquiv W K (mulPull W K n (genericY W K)) =
       (W⁄(W⁄K).FunctionField).negY (n • genericPoint W K).xc (n • genericPoint W K).yc := by
   rw [mulPull_genericY' W K h, ← AlgEquiv.coe_toAlgHom, ← Point.yCoord_map (W := W) (K := K),
     map_negEquiv_zsmul_genericPoint]
   conv_lhs => rw [Point.eq_some_xCoord_yCoord h.1, Point.neg_some, Point.yCoord_some]
-
-omit [DecidableEq K] [IsAlgClosed K] [W.IsElliptic] in
-theorem mulPull_injective [DecidableEq K] [IsAlgClosed K] [W.IsElliptic] (n : ℤ) :
-    Function.Injective (mulPull W K n) := (mulPull W K n).injective
 
 end TransMul
 

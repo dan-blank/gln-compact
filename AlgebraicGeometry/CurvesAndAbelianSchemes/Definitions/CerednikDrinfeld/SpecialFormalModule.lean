@@ -54,8 +54,6 @@ def toHom (h : IsLawHom F G φ) : MvFormalGroup.Hom F G := ⟨φ, h.1, h.2⟩
 theorem of_hom (f : MvFormalGroup.Hom F G) : IsLawHom F G f.toPowerSeries :=
   ⟨f.constantCoeff_eq_zero, f.subst_eq⟩
 
-theorem hasSubst (h : IsLawHom F G φ) : HasSubst φ := hasSubst_of_constantCoeff_zero h.1
-
 theorem id (F : MvFormalGroup 2 B) : IsLawHom F F (Series.id B) := of_hom (MvFormalGroup.Hom.id F)
 
 theorem comp (hψ : IsLawHom G H ψ) (hφ : IsLawHom F G φ) : IsLawHom F H (ψ.comp φ) :=
@@ -286,20 +284,6 @@ def actRingHom (X : FormalODModule p B) : Zp2 p →+* MvFormalGroup.End X.F wher
 @[simp] theorem varpiEnd_toPowerSeries (X : FormalODModule p B) :
     X.varpiEnd.toPowerSeries = X.varpi := rfl
 
-theorem varpiEnd_mul_varpiEnd (X : FormalODModule p B) :
-    X.varpiEnd * X.varpiEnd = X.actRingHom (p : Zp2 p) :=
-  MvFormalGroup.Hom.ext X.varpi_comp_varpi
-
-theorem varpiEnd_mul_actEnd (X : FormalODModule p B) (a : Zp2 p) :
-    X.varpiEnd * X.actEnd a = X.actEnd (WittVector.frobenius a) * X.varpiEnd :=
-  MvFormalGroup.Hom.ext (X.varpi_comp_act a)
-
-theorem act_natCast (X : FormalODModule p B) (n : ℕ) : X.act (n : Zp2 p) = X.F.nthSeries n := by
-  have h : X.actRingHom (n : Zp2 p) = (n : MvFormalGroup.End X.F) := map_natCast X.actRingHom n
-  have h2 := congrArg MvFormalGroup.Hom.toPowerSeries h
-  rw [MvFormalGroup.End.toPowerSeries_natCast] at h2
-  exact h2
-
 theorem act_pow_add (X : FormalODModule p B) (a b : ℕ) :
     X.act ((p : Zp2 p) ^ (a + b)) = (X.act ((p : Zp2 p) ^ a)).comp (X.act ((p : Zp2 p) ^ b)) := by
   rw [pow_add, X.act_mul]
@@ -357,12 +341,6 @@ protected theorem map (h : IsODHom X Y φ) (f : B →+* B') :
   · show (φ.map f).comp (X.varpi.map f) = (Y.varpi.map f).comp (φ.map f)
     rw [← Series.map_comp f _ _ X.isLawHom_varpi.1, h.2.2, Series.map_comp f _ _ h.constantCoeff]
 
-theorem act_natCast_pow (X : FormalODModule p B) (n : ℕ) :
-    IsODHom X X (X.act ((p : Zp2 p) ^ n)) := by
-  refine ⟨X.isLawHom_act _, fun a => ?_, ?_⟩
-  · rw [← X.act_mul, ← X.act_mul, mul_comm]
-  · rw [X.varpi_comp_act, map_pow, map_natCast]
-
 end IsODHom
 
 namespace Hom
@@ -378,8 +356,6 @@ def comp (g : Hom Y Z) (f : Hom X Y) : Hom X Z := ⟨g.toSeries.comp f.toSeries,
 
 def map (f' : B →+* B') (f : Hom X Y) : Hom (X.map f') (Y.map f') :=
   ⟨f.toSeries.map f', f.isODHom.map f'⟩
-
-def toLawHom (f : Hom X Y) : MvFormalGroup.Hom X.F Y.F := f.isODHom.1.toHom
 
 def IsIso (f : Hom X Y) : Prop := ∃ g : Hom Y X, g.comp f = Hom.id X ∧ f.comp g = Hom.id Y
 
@@ -464,10 +440,6 @@ theorem IsIsomorphic.refl (t : Rigidified p Φ B) (hρ : ∀ i, constantCoeff (t
     Series.comp_id _, Series.comp_id _, ?_⟩
   rw [Series.map_id, Series.id_comp _ hρ]
 
-theorem IsAdmissible.constantCoeff_ρ {ι : Zp2 p →+* O} {ψ : O →+* B} {t : Rigidified p Φ B}
-    (ht : t.IsAdmissible ι ψ) (i : Fin 2) : constantCoeff (t.ρ i) = 0 :=
-  ht.2.2.1.constantCoeff i
-
 theorem IsIsomorphic.symm {t t' : Rigidified p Φ B} (h : t.IsIsomorphic t')
     (hρ : ∀ i, constantCoeff (t.ρ i) = 0) (hρ' : ∀ i, constantCoeff (t'.ρ i) = 0) :
     t'.IsIsomorphic t := by
@@ -547,12 +519,6 @@ theorem reduceMap_comp (g : B' →+* B'') (f : B →+* B') :
     reduceMap (p := p) (g.comp f) = (reduceMap g).comp (reduceMap f) :=
   Ideal.Quotient.ringHom_ext rfl
 
-omit [Fact p.Prime] in
-
-theorem _root_.CerednikDrinfeld.SpecialFormal.residueMap_comp (f : B →+* B') (ψ : O →+* B) :
-    residueMap (p := p) (f.comp ψ) = (reduceMap f).comp (residueMap ψ) :=
-  Ideal.Quotient.ringHom_ext rfl
-
 theorem map_id (t : Rigidified p Φ B) : t.map (RingHom.id B) = t :=
   ext' (by rw [map_X]; exact t.X.map_id) rfl (by rw [map_ρ, reduceMap_id, Series.map_ringHom_id])
 
@@ -560,10 +526,6 @@ theorem map_comp (g : B' →+* B'') (f : B →+* B') (t : Rigidified p Φ B) :
     t.map (g.comp f) = (t.map f).map g :=
   ext' (by rw [map_X, map_X, map_X, FormalODModule.map_map]) rfl
     (by rw [map_ρ, map_ρ, map_ρ, reduceMap_comp, Series.map_map])
-
-theorem Φbar_map (ψ : O →+* B) (f : B →+* B') (t : Rigidified p Φ B) :
-    (t.map f).Φbar (f.comp ψ) = (t.Φbar ψ).map (reduceMap f) := by
-  rw [Φbar, Φbar, FormalODModule.map_map, residueMap_comp]
 
 end Rigidified
 
@@ -603,50 +565,6 @@ theorem twist_map (τ : O →+* O) (M : ModuliPackage.{u, v} p O) {B B' : Type u
     (hB' : IsNilpotent (p : B')) (f : B →+* B') (hf : f.comp ψ = ψ') (x : (M.twist τ).obj B ψ hB) :
     (M.twist τ).map hB hB' f hf x =
       M.map (ψ := ψ.comp τ) (ψ' := ψ'.comp τ) hB hB' f (by rw [← RingHom.comp_assoc, hf]) x := rfl
-
-def IsZariskiSheaf (M : ModuliPackage.{u, v} p O) : Prop :=
-  ∀ (B : Type u) [CommRing B] (ψ : O →+* B) (hB : IsNilpotent (p : B))
-    (n : ℕ) (f : Fin n → B) (_hf : Ideal.span (Set.range f) = ⊤)
-    (L : Fin n → Type u) [∀ i, CommRing (L i)] [∀ i, Algebra B (L i)]
-    [∀ i, IsLocalization.Away (f i) (L i)]
-    (hL : ∀ i, IsNilpotent (p : L i))
-    (L₂ : Fin n → Fin n → Type u) [∀ i j, CommRing (L₂ i j)] [∀ i j, Algebra B (L₂ i j)]
-    [∀ i j, IsLocalization.Away (f i * f j) (L₂ i j)]
-    (hL₂ : ∀ i j, IsNilpotent (p : L₂ i j))
-    (l : ∀ i j, L i →+* L₂ i j) (r : ∀ i j, L j →+* L₂ i j)
-    (hl : ∀ i j (b : B), l i j (algebraMap B (L i) b) = algebraMap B (L₂ i j) b)
-    (hr : ∀ i j (b : B), r i j (algebraMap B (L j) b) = algebraMap B (L₂ i j) b),
-    (∀ m m' : M.obj B ψ hB,
-      (∀ i, M.map (ψ' := (algebraMap B (L i)).comp ψ) hB (hL i) (algebraMap B (L i)) rfl m =
-        M.map (ψ' := (algebraMap B (L i)).comp ψ) hB (hL i) (algebraMap B (L i)) rfl m') →
-      m = m') ∧
-    (∀ x : ∀ i, M.obj (L i) ((algebraMap B (L i)).comp ψ) (hL i),
-      (∀ i j, M.map (ψ' := (algebraMap B (L₂ i j)).comp ψ) (hL i) (hL₂ i j) (l i j)
-            (RingHom.ext fun b => hl i j (ψ b)) (x i) =
-          M.map (ψ' := (algebraMap B (L₂ i j)).comp ψ) (hL j) (hL₂ i j) (r i j)
-            (RingHom.ext fun b => hr i j (ψ b)) (x j)) →
-      ∃ m : M.obj B ψ hB, ∀ i,
-        M.map (ψ' := (algebraMap B (L i)).comp ψ) hB (hL i) (algebraMap B (L i)) rfl m = x i)
-
-def IsModuli (ι : Zp2 p →+* O) (Φ : FormalODModule p (O ⧸ pIdeal p O))
-    (M : ModuliPackage.{u, v} p O) : Prop :=
-  M.IsZariskiSheaf ∧
-  ∃ η : ∀ (B : Type u) [CommRing B] (ψ : O →+* B) (hB : IsNilpotent (p : B)),
-      Rigidified p Φ B → M.obj B ψ hB,
-    (∀ (B : Type u) [CommRing B] (ψ : O →+* B) (hB : IsNilpotent (p : B))
-        (t t' : Rigidified p Φ B), t.IsAdmissible ι ψ → t'.IsAdmissible ι ψ →
-        (η B ψ hB t = η B ψ hB t' ↔ t.IsIsomorphic t')) ∧
-    (∀ (B B' : Type u) [CommRing B] [CommRing B'] (ψ : O →+* B) (ψ' : O →+* B')
-        (hB : IsNilpotent (p : B)) (hB' : IsNilpotent (p : B')) (f : B →+* B')
-        (hf : f.comp ψ = ψ') (t : Rigidified p Φ B), t.IsAdmissible ι ψ →
-        η B' ψ' hB' (t.map f) = M.map hB hB' f hf (η B ψ hB t)) ∧
-    (∀ (B : Type u) [CommRing B] (ψ : O →+* B) (hB : IsNilpotent (p : B)) (m : M.obj B ψ hB),
-        ∃ (n : ℕ) (f : Fin n → B), Ideal.span (Set.range f) = ⊤ ∧
-          ∀ (i : Fin n) (L : Type u) [CommRing L] [Algebra B L] [IsLocalization.Away (f i) L]
-            (hL : IsNilpotent (p : L)),
-            ∃ t : Rigidified p Φ L, t.IsAdmissible ι ((algebraMap B L).comp ψ) ∧
-              η L ((algebraMap B L).comp ψ) hL t =
-                M.map (ψ' := (algebraMap B L).comp ψ) hB hL (algebraMap B L) rfl m)
 
 end ModuliPackage
 

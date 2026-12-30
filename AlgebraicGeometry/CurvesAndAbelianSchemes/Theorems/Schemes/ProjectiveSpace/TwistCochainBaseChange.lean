@@ -200,11 +200,6 @@ theorem val_sum {R : Type u} [CommRing R] {n : ℕ} {X : Scheme.{u}} (π : X ⟶
     (∑ x ∈ t, f x).val = ∑ x ∈ t, (f x).val :=
   map_sum (valAddHom π φ m U) f t
 
-theorem val_zsmul {R : Type u} [CommRing R] {n : ℕ} {X : Scheme.{u}} (π : X ⟶ Spec (.of R))
-    (φ : X ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R)) (m : ℕ) (U : X.Opens)
-    (z : ℤ) (g : ProjSpace.twistObj π φ m U) : (z • g).val = z • g.val :=
-  map_zsmul (valAddHom π φ m U) z g
-
 theorem val_sum' {R : Type u} [CommRing R] {n : ℕ} {X : Scheme.{u}} (π : X ⟶ Spec (.of R))
     (φ : X ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R)) [IsAffineHom φ] (m : ℕ) (U : X.Opens)
     {κ : Type*} (t : Finset κ) (f : κ → (ProjSpace.twist π φ m).obj U) :

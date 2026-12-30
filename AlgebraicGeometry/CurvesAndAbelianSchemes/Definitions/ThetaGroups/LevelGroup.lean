@@ -126,9 +126,6 @@ def eta (k : LevelGroupAuxType δ) : Heis δ d := ⟨0, 0, k⟩
 theorem cen_mul_theta_mul_eta (z : Heis δ d) : cen z.a * theta z.h * eta z.k = z := by
   refine Heis.ext ?_ ?_ ?_ <;> simp [cen, theta, eta, pair_zero_left, pair_zero_right]
 
-theorem eta_mul_theta (h k : LevelGroupAuxType δ) : (eta k * theta h : Heis δ d) = cen (pair δ d k h) * theta h * eta k := by
-  refine Heis.ext ?_ ?_ ?_ <;> simp [cen, theta, eta, pair_zero_left, pair_zero_right]
-
 variable (δ d) in
 
 def Gam : Subgroup (MulAut (Heis δ d)) where
@@ -227,11 +224,6 @@ omit [NeZero d] in
 theorem schrod_one : schrod δ d B ω 1 = LinearMap.id := by
   refine LinearMap.ext fun v => funext fun x => ?_
   simp [schrod_apply, thetaChar, pair_zero_left, omegaPow_zero]
-
-def schrodHom (hω : ω ^ (2 * d) = 1) : Heis δ d →* Module.End B (LevelGroupAuxType δ → B) where
-  toFun := schrod δ d B ω
-  map_one' := schrod_one δ d B ω
-  map_mul' z z' := by rw [schrod_mul δ d B ω hω]; rfl
 
 end Schrodinger
 

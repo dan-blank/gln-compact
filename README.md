@@ -14,16 +14,16 @@ The changes in this repo are produced using static analysis and LLMs.
 
 ## Progress
 
-So far 7,980 code lines fewer $`\color{green}{\text{(−0.05\%)}}`$ than in the original, and the same number of theorems. Worked on: 5 of 15 folders.
+So far 52,595 code lines fewer $`\color{green}{\text{(−0.3\%)}}`$ than in the original, and 4,499 theorems fewer $`\color{green}{\text{(−0.4\%)}}`$. Worked on: 5 of 15 folders.
 
 | Folder | Code lines<br>before | <br>now (%) | Theorems<br>before | <br>now (%) |
 |:--|--:|--:|--:|--:|
-| **All** | 16,369,609 | 16,361,629 $`\color{green}{\text{(−0.05\%)}}`$ | 1,199,619 | 1,199,619 |
+| **All** | 16,369,609 | 16,317,014 $`\color{green}{\text{(−0.3\%)}}`$ | 1,199,619 | 1,195,120 $`\color{green}{\text{(−0.4\%)}}`$ |
 | [AbelianVarieties](https://github.com/dan-blank/gln-compact/tree/main/AbelianVarieties) | 355,115 | 354,702 $`\color{green}{\text{(−0.1\%)}}`$ | 25,262 | same |
 | &nbsp;&nbsp;└&nbsp;[IsogenyEstimate](https://github.com/dan-blank/gln-compact/tree/main/AbelianVarieties/IsogenyEstimate)&nbsp;✓ | 43,350 | 42,937 $`\color{green}{\text{(−1.0\%)}}`$ | 2,469 | same |
 | &nbsp;&nbsp;└&nbsp;the&nbsp;rest | 311,765 | same | 22,793 | same |
-| [AlgebraicGeometry](https://github.com/dan-blank/gln-compact/tree/main/AlgebraicGeometry) | 880,912 | 873,309 $`\color{green}{\text{(−0.9\%)}}`$ | 49,292 | same |
-| &nbsp;&nbsp;└&nbsp;[CurvesAndAbelianSchemes](https://github.com/dan-blank/gln-compact/tree/main/AlgebraicGeometry/CurvesAndAbelianSchemes)&nbsp;✓ | 736,644 | 729,041 $`\color{green}{\text{(−1.0\%)}}`$ | 41,493 | same |
+| [AlgebraicGeometry](https://github.com/dan-blank/gln-compact/tree/main/AlgebraicGeometry) | 880,912 | 828,694 $`\color{green}{\text{(−5.9\%)}}`$ | 49,292 | 44,793 $`\color{green}{\text{(−9.1\%)}}`$ |
+| &nbsp;&nbsp;└&nbsp;[CurvesAndAbelianSchemes](https://github.com/dan-blank/gln-compact/tree/main/AlgebraicGeometry/CurvesAndAbelianSchemes)&nbsp;✓ | 736,644 | 684,426 $`\color{green}{\text{(−7.1\%)}}`$ | 41,493 | 36,994 $`\color{green}{\text{(−10.8\%)}}`$ |
 | &nbsp;&nbsp;└&nbsp;the&nbsp;rest | 144,268 | same | 7,799 | same |
 | [AnabelianGeometry](https://github.com/dan-blank/gln-compact/tree/main/AnabelianGeometry) | 3,822,743 | 3,822,822 $`\color{orange}{\text{(+0.002\%)}}`$ | 207,082 | same |
 | &nbsp;&nbsp;└&nbsp;[HilbertianFields](https://github.com/dan-blank/gln-compact/tree/main/AnabelianGeometry/HilbertianFields)&nbsp;✓ | 6,364 | 6,443 $`\color{orange}{\text{(+1.2\%)}}`$ | 430 | same |
@@ -53,14 +53,14 @@ So far 7,980 code lines fewer $`\color{green}{\text{(−0.05\%)}}`$ than in the 
 
 </details>
 
-Code lines: without blank lines (1,832,537) and comment lines (7, in the original 1). Theorems: `theorem` and `lemma`, private ones too.
+Code lines: without blank lines (1,824,571, in the original 1,832,537) and comment lines (7, in the original 1). Theorems: `theorem` and `lemma`, private ones too.
 
 ✓: after the changes all files of the folder compile with Lean 4.34.1. Without it: no compile of the whole folder is on record.
 
 <details>
 <summary>History, folder by folder</summary>
 
-Steps: clear fixes (deprecated names, unused `simp` arguments, tactics without effect, imports not needed, and the like); `simp only` (`simp` calls name the lemmas they use).
+Steps: clear fixes (deprecated names, unused `simp` arguments, tactics without effect, imports not needed, and the like); unused (declarations that nothing uses are deleted); `simp only` (`simp` calls name the lemmas they use).
 
 **[AbelianVarieties/IsogenyEstimate](https://github.com/dan-blank/gln-compact/commits/main/AbelianVarieties/IsogenyEstimate)**
 
@@ -73,6 +73,7 @@ Steps: clear fixes (deprecated names, unused `simp` arguments, tactics without e
 | Date | Step | Code lines | Theorems |
 |:--|:--|:--|:--|
 | 2026-12-30 | clear fixes, 25,627 edits | 736,644 → 729,041 $`\color{green}{\text{(−1.0\%)}}`$ | 41,493 |
+| 2026-12-30 | unused, 4,948 declarations | 729,041 → 684,426 $`\color{green}{\text{(−6.1\%)}}`$ | 41,493 → 36,994 $`\color{green}{\text{(−10.8\%)}}`$ |
 
 **[AnabelianGeometry/HilbertianFields](https://github.com/dan-blank/gln-compact/commits/main/AnabelianGeometry/HilbertianFields)**
 

@@ -251,11 +251,6 @@ lemma g_appLE_algR (W' : (P' I q).Opens) (r : Rr I) :
   simp only [algR, algR₁, CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply]
   rw [← CommRingCat.comp_apply, Scheme.Hom.appLE_comp_appLE]
 
-lemma algR_res {W W' : (P' I q).Opens} (h : W ≤ W') (r : Rr I) :
-    (P' I q).presheaf.map (homOfLE h).op (algR I q W' r) = algR I q W r := by
-  simp only [algR, CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply]
-  rw [← CommRingCat.comp_apply, Scheme.Hom.appLE_map]
-
 lemma g_appLE_res {W W' : (P' I q).Opens} (h : W ≤ W') (x : Γ(P' I q, W')) :
     (P₁ I q).presheaf.map (homOfLE ((g I q).preimage_mono h)).op
         (((g I q).appLE W' (g I q ⁻¹ᵁ W') le_rfl).hom x) =
@@ -601,11 +596,6 @@ def IC (m : ℕ) : Submodule A ((OModulePresheaf.unit q).cochain K 0) where
   add_mem' hw hw' s := Ideal.add_mem _ (hw s) (hw' s)
   zero_mem' _ := Ideal.zero_mem _
   smul_mem' a _ hw s := Ideal.mul_mem_left _ (alg q (K.inter s) a) (hw s)
-
-lemma mem_IC {m : ℕ} (w : (OModulePresheaf.unit q).cochain K 0) :
-    w ∈ IC I q K m ↔ ∀ s, (show Γ(P, K.inter s) from w s) ∈
-      Ideal.map ((Scheme.ΓSpecIso (CommRingCat.of A)).inv ≫
-        q.appLE ⊤ (K.inter s) le_top).hom (I ^ m) := Iff.rfl
 
 lemma IC_le_IC_of_le {m m' : ℕ} (h : m ≤ m') : IC I q K m' ≤ IC I q K m := fun _ hw s =>
   Ideal.map_mono (Ideal.pow_le_pow_right h) (hw s)

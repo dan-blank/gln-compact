@@ -503,14 +503,6 @@ private theorem AlgebraicCurve.Place.exists_algHom_laurentSeries_of_deg_eq_one
   obtain ⟨π, rfl, hπ⟩ := AlgebraicCurve.Place.exists_irreducible_coe_of_ord_eq_one w ht
   exact AlgebraicCurve.Place.exists_algHom_laurentSeries_of_irreducible w hw hπ
 
-p2m_open_scoped "AlgebraicCurve AlgebraicCurve.Place" in
-private theorem AlgebraicCurve.Place.exists_algHom_laurentSeries_order_eq_ord
-    {K F : Type*} [Field K] [Field F] [Algebra K F] (w : Place K F) (hw : w.deg = 1) :
-    ∃ φ : F →ₐ[K] LaurentSeries K, ∀ x : F, (φ x).order = w.ord x := by
-  obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible w.toValuationSubring
-  obtain ⟨φ, -, hφ⟩ := AlgebraicCurve.Place.exists_algHom_laurentSeries_of_irreducible w hw hπ
-  exact ⟨φ, hφ⟩
-
 end
 
 open _root_.AlgebraicCurve _root_.FermatProofs.S_AlgebraicCurve_Place_exists_algHom_laurentSeries_of_deg_eq_one.AlgebraicCurve ModularCurve in

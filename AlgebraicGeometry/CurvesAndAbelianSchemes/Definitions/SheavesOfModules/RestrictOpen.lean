@@ -38,14 +38,6 @@ noncomputable def pushforwardCongr {φ ψ : T ⟶ G.op ⋙ S} (e : φ = ψ) :
   NatIso.ofComponents (fun M ↦ isoMk (fun U ↦ (ModuleCat.restrictScalarsCongr (by subst e; rfl)).app _)
       fun _ _ _ ↦ by subst e; rfl) fun _ ↦ by subst e; rfl
 
-@[simp] lemma pushforwardCongr_hom_app_app_apply {φ ψ : T ⟶ G.op ⋙ S} (e : φ = ψ)
-    (M : PresheafOfModules.{v} S) (U x) :
-    ((pushforwardCongr e).hom.app M).app U x = x := by subst e; rfl
-
-@[simp] lemma pushforwardCongr_inv_app_app_apply {φ ψ : T ⟶ G.op ⋙ S} (e : φ = ψ)
-    (M : PresheafOfModules.{v} S) (U x) :
-    ((pushforwardCongr e).inv.app M).app U x = x := by subst e; rfl
-
 end NatTrans
 
 section Adjunction

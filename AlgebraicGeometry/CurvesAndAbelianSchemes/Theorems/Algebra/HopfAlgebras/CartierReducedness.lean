@@ -55,10 +55,6 @@ def augmentationProjection : A →ₗ[k] A :=
 
 variable {k A}
 
-theorem augmentationProjection_apply (a : A) :
-    augmentationProjection k A a = a - algebraMap k A (Coalgebra.counit (R := k) a) := by
-  simp [augmentationProjection]
-
 theorem augmentationProjection_mem_augIdeal (a : A) :
     augmentationProjection k A a ∈ hopfAugmentationIdeal k A := by
   show (counitAlgHom k A) (a - algebraMap k A (Coalgebra.counit (R := k) a)) = 0

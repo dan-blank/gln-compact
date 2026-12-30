@@ -24,20 +24,6 @@ p2m_open "GoodReductionJacobian.RelativeGroupLaw"
 variable {R : Type u} [CommRing R]
 variable {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)}
 
-theorem schemeHomOverComp_idPoint {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)}
-    (x : SchemeHomOver t f) :
-    schemeHomOverComp x.1 x.2 (idPoint (f := f)) = x :=
-  Subtype.ext (Category.comp_id x.1)
-
-theorem nsmul_coe_eq_comp_schemeNsmul (G : RelativeGroupLaw R f) {T : Scheme.{u}}
-    {t : T ⟶ Spec (CommRingCat.of R)} (n : ℕ) (x : SchemeHomOver t f) :
-    (G.nsmul t n x).1 = x.1 ≫ G.schemeNsmul n := by
-  have h : schemeHomOverComp x.1 x.2 (G.nsmul f n idPoint)
-      = G.nsmul t n (schemeHomOverComp x.1 x.2 idPoint) :=
-    G.nsmul_natural f t x.1 x.2 n idPoint
-  rw [schemeHomOverComp_idPoint] at h
-  exact (congrArg Subtype.val h).symm
-
 private theorem _root_.GoodReductionJacobian.RelativeGroupLaw.one_coe_eq_comp_one (G : RelativeGroupLaw R f) {T : Scheme.{u}}
     (t : T ⟶ Spec (CommRingCat.of R)) :
     (G.one t).1 = t ≫ (G.one (𝟙 (Spec (CommRingCat.of R)))).1 := by
@@ -167,58 +153,10 @@ theorem sub_algebraMap_mem_augIdeal (x : B) :
   have _ := axiomAnchor
   simp [RingHom.mem_ker, map_sub, AlgHom.commutes]
 
-theorem eq_trivLift_of_forall_augIdeal_eq_zero (kR : B →ₐ[R] R')
-    (h0 : ∀ a ∈ RingHom.ker ε₀, kR a = 0) : kR = trivialLift ε₀ := by
-  have _ := axiomAnchor
-  ext x
-  have key : kR (x - algebraMap R B (ε₀ x)) = 0 :=
-    h0 _ (sub_algebraMap_mem_augIdeal ε₀ x)
-  rw [map_sub, AlgHom.commutes, sub_eq_zero] at key
-  rw [key, trivLift_apply]
-
 end RingTheory
 
 open CategoryTheory.Limits
 
-abbrev selfPullbackPairingMap : Limits.pullback f f ⟶ Spec (CommRingCat.of R) :=
-  Limits.pullback.fst f f ≫ f
-
-abbrev productFstPoint : SchemeHomOver (selfPullbackPairingMap (f := f)) f :=
-  ⟨Limits.pullback.fst f f, rfl⟩
-
-abbrev productSndPoint : SchemeHomOver (selfPullbackPairingMap (f := f)) f :=
-  ⟨Limits.pullback.snd f f, Limits.pullback.condition.symm⟩
-
-private def _root_.GoodReductionJacobian.RelativeGroupLaw.groupLawSchemeMul (G : RelativeGroupLaw R f) : Limits.pullback f f ⟶ A :=
-  (G.mul selfPullbackPairingMap productFstPoint productSndPoint).1
-
-p2m_export "GoodReductionJacobian.RelativeGroupLaw" "groupLawSchemeMul"
-
-theorem groupLawSchemeMul_over (G : RelativeGroupLaw R f) :
-    G.groupLawSchemeMul ≫ f = selfPullbackPairingMap (f := f) :=
-  (G.mul selfPullbackPairingMap productFstPoint productSndPoint).2
-
-theorem mul_coe_eq_lift_comp_schemeMul (G : RelativeGroupLaw R f)
-    {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)} (x y : SchemeHomOver t f) :
-    (G.mul t x y).1 = Limits.pullback.lift x.1 y.1 (x.2.trans y.2.symm) ≫ G.groupLawSchemeMul := by
-  let ψ := Limits.pullback.lift x.1 y.1 (x.2.trans y.2.symm)
-  have hψ : ψ ≫ selfPullbackPairingMap (f := f) = t := by
-    simp only [selfPullbackPairingMap, ψ, ← Category.assoc, Limits.pullback.lift_fst]; exact x.2
-  have h := G.mul_natural selfPullbackPairingMap t ψ hψ productFstPoint productSndPoint
-  have hfst : schemeHomOverComp ψ hψ productFstPoint = x :=
-    Subtype.ext (by rw [schemeHomOverComp_coe]; exact Limits.pullback.lift_fst _ _ _)
-  have hsnd : schemeHomOverComp ψ hψ productSndPoint = y :=
-    Subtype.ext (by rw [schemeHomOverComp_coe]; exact Limits.pullback.lift_snd _ _ _)
-  rw [hfst, hsnd] at h
-  exact (congrArg Subtype.val h).symm
-
-theorem schemeMul_unitPair (G : RelativeGroupLaw R f) :
-    Limits.pullback.lift G.groupLawUnitSection G.groupLawUnitSection rfl ≫ G.groupLawSchemeMul
-      = G.groupLawUnitSection := by
-  have h := mul_coe_eq_lift_comp_schemeMul G
-    (G.one (𝟙 _)) (G.one (𝟙 _))
-  rw [G.one_mul] at h
-  exact h.symm
 
 end RelativeGroupLaw
 

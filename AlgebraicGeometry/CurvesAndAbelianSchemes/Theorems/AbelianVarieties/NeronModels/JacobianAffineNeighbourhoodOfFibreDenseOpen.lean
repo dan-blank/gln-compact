@@ -430,14 +430,6 @@ noncomputable def leftMul {T₀ : Scheme.{u}} (t₀ : T₀ ⟶ Spec (CommRingCat
   (LB.mul (pullback.snd g t₀ ≫ t₀) (schemeHomOverComp (pullback.snd g t₀) rfl γ)
       ⟨pullback.fst g t₀, pullback.condition⟩).1
 
-theorem leftMul_comp_base {T₀ : Scheme.{u}} (t₀ : T₀ ⟶ Spec (CommRingCat.of R))
-    (γ : SchemeHomOver t₀ g) : leftMul LB t₀ γ ≫ g = pullback.snd g t₀ ≫ t₀ :=
-  (LB.mul _ _ _).2
-
-theorem rightMul_comp_base {T₀ : Scheme.{u}} (t₀ : T₀ ⟶ Spec (CommRingCat.of R))
-    (σ : SchemeHomOver t₀ g) : rightMul LB t₀ σ ≫ g = pullback.snd g t₀ ≫ t₀ :=
-  (LB.mul _ _ _).2
-
 theorem comp_leftMul {T₀ T : Scheme.{u}} (t₀ : T₀ ⟶ Spec (CommRingCat.of R))
     (γ : SchemeHomOver t₀ g) (ψ : T ⟶ pullback g t₀) (t' : T ⟶ Spec (CommRingCat.of R))
     (hψ : ψ ≫ (pullback.snd g t₀ ≫ t₀) = t') :
@@ -789,15 +781,6 @@ theorem mem_W'_iff (w : X) : w ∈ W' s t U ↔ ∀ z : R, t z = w → s z ∈ U
 variable (hequiv : ∀ T : Scheme.{u},
   _root_.Equivalence fun x y : T ⟶ X => ∃ φ : T ⟶ R, φ ≫ s = x ∧ φ ≫ t = y)
 include hequiv
-
-theorem W'_le : W' s t U ≤ U := by
-  intro w hw
-  have hw' : w ∈ W' s t U := hw
-  rw [mem_W'_iff] at hw'
-  obtain ⟨e, hes, het⟩ := (hequiv X).refl (𝟙 X)
-  have h1 : s (e w) = w := by rw [← Scheme.Hom.comp_apply, hes]; rfl
-  have h2 : t (e w) = w := by rw [← Scheme.Hom.comp_apply, het]; rfl
-  simpa [h2] using (hw' (e w) h2).2
 
 theorem cls_subset_W' {x : X} (hx : cls s t x ⊆ (U : Set X)) : cls s t x ⊆ (W' s t U : Set X) := by
   intro w' hw'

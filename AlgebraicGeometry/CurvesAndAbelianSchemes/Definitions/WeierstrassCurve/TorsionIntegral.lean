@@ -515,32 +515,6 @@ theorem secant_slope_identity {x₁ y₁ x₂ y₂ : L}
       - a2*a3*x₁^2 + a2*x₁^2*y₁ + a3^2*y₁ - a3*a4*x₁ - a3*a6 - a3*x₁^3 + a4*x₁*y₁ + a6*y₁
       + x₁^3*y₁) * h₂
 
-theorem tangent_slope_identity {x₁ y₁ : L}
-    (h₁ : (W.map A.subtype).toAffine.Equation x₁ y₁) :
-    -(3*x₁^2 + 2*(W.map A.subtype).toAffine.a₂*x₁ + (W.map A.subtype).toAffine.a₄
-        - (W.map A.subtype).toAffine.a₁*y₁)
-      * ((W.map A.subtype).toAffine.a₁*x₁*y₁ - (W.map A.subtype).toAffine.a₂*x₁^2
-        + 2*(W.map A.subtype).toAffine.a₃*y₁ - 2*(W.map A.subtype).toAffine.a₄*x₁
-        - 3*(W.map A.subtype).toAffine.a₆ + y₁^2) =
-    (y₁*(2*y₁ + (W.map A.subtype).toAffine.a₁*x₁ + (W.map A.subtype).toAffine.a₃)
-        - x₁*(3*x₁^2 + 2*(W.map A.subtype).toAffine.a₂*x₁ + (W.map A.subtype).toAffine.a₄
-            - (W.map A.subtype).toAffine.a₁*y₁))
-      * (3*x₁^2 + 2*(W.map A.subtype).toAffine.a₂*x₁ + (W.map A.subtype).toAffine.a₄
-        - (W.map A.subtype).toAffine.a₁*y₁) := by
-  rw [Affine.equation_iff] at h₁
-  linear_combination (3*(W.map A.subtype).toAffine.a₁*y₁ - 6*(W.map A.subtype).toAffine.a₂*x₁
-    - 3*(W.map A.subtype).toAffine.a₄ - 9*x₁^2) * h₁
-
-theorem tangent_intercept_identity {x₁ y₁ : L}
-    (h₁ : (W.map A.subtype).toAffine.Equation x₁ y₁) :
-    y₁*(2*y₁ + (W.map A.subtype).toAffine.a₁*x₁ + (W.map A.subtype).toAffine.a₃)
-        - x₁*(3*x₁^2 + 2*(W.map A.subtype).toAffine.a₂*x₁ + (W.map A.subtype).toAffine.a₄
-            - (W.map A.subtype).toAffine.a₁*y₁) =
-      -(x₁^3 - (W.map A.subtype).toAffine.a₄*x₁ - 2*(W.map A.subtype).toAffine.a₆
-        + (W.map A.subtype).toAffine.a₃*y₁) := by
-  rw [Affine.equation_iff] at h₁
-  linear_combination 2 * h₁
-
 theorem slope_div_intercept_estimate {x₁ y₁ x₂ y₂ τ : L}
     (h₁ : (W.map A.subtype).toAffine.Equation x₁ y₁)
     (h₂ : (W.map A.subtype).toAffine.Equation x₂ y₂)
@@ -1151,78 +1125,5 @@ theorem X_mem_of_nsmul_eq_zero' [DecidableEq L] {n : ℕ}
   refine hn ?_
   rw [← A.natCast_mem_nonunits_iff_residue_eq_zero]
   exact (formal_param_nsmul (W := W) h hx n).1 hP
-
-theorem X_mem_of_nsmul_eq_zero'' [DecidableEq L] (hΔ : (W.map (residue A)).Δ ≠ 0) {n : ℕ}
-    (hn : (n : ResidueField A) ≠ 0) {x y : L}
-    (h : (W.map A.subtype).toAffine.Nonsingular x y)
-    (hP : n • (Affine.Point.some x y h : (W.map A.subtype).toAffine.Point) = 0) : x ∈ A :=
-  X_mem_of_nsmul_eq_zero' W hn h hP
-
-open Affine.Point in
-
-theorem some_eq_of_mem_inertia_of_nsmul_eq_zero' [DecidableEq L]
-    (hΔ : (W.map (residue A)).Δ ≠ 0)
-    {K : Type*} [Field K] [Algebra K L] {σ : L ≃ₐ[K] L} (hσ : σ ∈ A.decompositionSubgroup K)
-    (hσI : (⟨σ, hσ⟩ : A.decompositionSubgroup K) ∈ A.inertiaSubgroup K)
-    {n : ℕ} (hn : (n : ResidueField A) ≠ 0) {x y : L}
-    (h : (W.map A.subtype).toAffine.Nonsingular x y)
-    (h' : (W.map A.subtype).toAffine.Nonsingular (σ x) (σ y))
-    (hP : n • (some x y h : (W.map A.subtype).toAffine.Point) = 0)
-    (hP' : n • (some (σ x) (σ y) h' : (W.map A.subtype).toAffine.Point) = 0) :
-    (some (σ x) (σ y) h' : (W.map A.subtype).toAffine.Point) = some x y h := by
-
-  have hx : x ∈ A := X_mem_of_nsmul_eq_zero' W hn h hP
-  have hy : y ∈ A := Affine.Y_mem_of_X_mem W h.1 hx
-  have hσx : σ x ∈ A := A.smul_mem_of_mem_decompositionSubgroup K hσ hx
-  have hσy : σ y ∈ A := A.smul_mem_of_mem_decompositionSubgroup K hσ hy
-
-  have hresx : σ x - x ∈ A.nonunits := by
-    rw [show σ x - x = (((⟨σ x, hσx⟩ : A) - ⟨x, hx⟩ : A) : L) from rfl,
-      A.coe_mem_nonunits_iff_residue_eq_zero, map_sub, sub_eq_zero]
-    exact A.residue_smul_eq_of_mem_inertiaSubgroup hσ hσI ⟨x, hx⟩
-  have hresy : σ y - y ∈ A.nonunits := by
-    rw [show σ y - y = (((⟨σ y, hσy⟩ : A) - ⟨y, hy⟩ : A) : L) from rfl,
-      A.coe_mem_nonunits_iff_residue_eq_zero, map_sub, sub_eq_zero]
-    exact A.residue_smul_eq_of_mem_inertiaSubgroup hσ hσI ⟨y, hy⟩
-
-  by_contra hne
-  have hnegns : (W.map A.subtype).toAffine.Nonsingular x ((W.map A.subtype).toAffine.negY x y) :=
-    (Affine.nonsingular_neg ..).mpr h
-  have hPQ : ¬(σ x = x ∧ σ y = (W.map A.subtype).toAffine.negY x
-      ((W.map A.subtype).toAffine.negY x y)) := by
-    rw [Affine.negY_negY]
-    exact fun ⟨hx', hy'⟩ => hne (by simp only [Affine.Point.some.injEq]; exact ⟨hx', hy'⟩)
-  have hQdef : (some (σ x) (σ y) h' : (W.map A.subtype).toAffine.Point) - some x y h =
-      some _ _ (Affine.nonsingular_add h' hnegns hPQ) := by
-    rw [sub_eq_add_neg, neg_some, add_some hPQ]
-  have hQtor : n • ((some (σ x) (σ y) h' : (W.map A.subtype).toAffine.Point) - some x y h)
-      = 0 := by
-    rw [smul_sub, hP, hP', sub_zero]
-  have hQX : (W.map A.subtype).toAffine.addX (σ x) x
-      ((W.map A.subtype).toAffine.slope (σ x) x (σ y)
-        ((W.map A.subtype).toAffine.negY x y)) ∈ A := by
-    refine X_mem_of_nsmul_eq_zero' W hn (Affine.nonsingular_add h' hnegns hPQ) ?_
-    rw [← hQdef]
-    exact hQtor
-  refine Affine.addX_notMem_of_sub_mem_nonunits W hΔ h'.1 hnegns.1 hσx hx hPQ hresx ?_ hQX
-  rw [Affine.negY_negY]
-  exact hresy
-
-open Affine.Point in
-
-theorem fixed_of_mem_inertia_of_nsmul_eq_zero [DecidableEq L] {V : WeierstrassCurve L}
-    (W : WeierstrassCurve A) (hVW : W.map A.subtype = V)
-    (hΔ : (W.map (residue A)).Δ ≠ 0)
-    {K : Type*} [Field K] [Algebra K L] {σ : L ≃ₐ[K] L} (hσ : σ ∈ A.decompositionSubgroup K)
-    (hσI : (⟨σ, hσ⟩ : A.decompositionSubgroup K) ∈ A.inertiaSubgroup K)
-    {n : ℕ} (hn : (n : ResidueField A) ≠ 0) {x y : L}
-    (h : V.toAffine.Nonsingular x y)
-    (h' : V.toAffine.Nonsingular (σ x) (σ y))
-    (hP : n • (some x y h : V.toAffine.Point) = 0)
-    (hP' : n • (some (σ x) (σ y) h' : V.toAffine.Point) = 0) :
-    σ x = x ∧ σ y = y := by
-  subst hVW
-  have key := some_eq_of_mem_inertia_of_nsmul_eq_zero' W hΔ hσ hσI hn h h' hP hP'
-  rwa [Affine.Point.some.injEq] at key
 
 end WeierstrassCurve

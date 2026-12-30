@@ -59,22 +59,6 @@ section TwoSidedSplit
 
 variable [CompleteSpace K] {q u : K}
 
-private theorem xTerm_neg_add_one (hq0 : q ≠ 0) (hu0 : u ≠ 0) (hu : ∀ n : ℤ, q ^ n * u ≠ 1) (n : ℕ) :
-    xTerm q u (-(n + 1)) = tateXTerm (q ^ (n + 1) * u⁻¹) := by
-  have h1 : q ^ (n + 1) * u⁻¹ ≠ 0 := mul_ne_zero (pow_ne_zero _ hq0) (inv_ne_zero hu0)
-  have h2 : q ^ (n + 1) * u⁻¹ ≠ 1 := by
-    intro h
-    apply hu (-(n + 1))
-    have hinv : (q ^ (n + 1) * u⁻¹)⁻¹ = q ^ (-(n + 1) : ℤ) * u := by
-      rw [mul_inv, inv_inv, zpow_neg, ← zpow_natCast q (n + 1)]
-      push_cast
-      ring_nf
-    rw [← hinv, h, inv_one]
-  have hxinv := tateXTerm_inv h1 h2
-  rw [xTerm, ← hxinv, mul_inv, inv_inv, zpow_neg, ← zpow_natCast q (n + 1)]
-  push_cast
-  ring_nf
-
 private theorem yTerm_neg_add_one (hq0 : q ≠ 0) (hu0 : u ≠ 0) (hu : ∀ n : ℤ, q ^ n * u ≠ 1) (n : ℕ) :
     yTerm q u (-(n + 1))
       = -yfun (q ^ (n + 1) * u⁻¹) - tateXTerm (q ^ (n + 1) * u⁻¹) := by
@@ -92,36 +76,8 @@ private theorem yTerm_neg_add_one (hq0 : q ≠ 0) (hu0 : u ≠ 0) (hu : ∀ n : 
     rw [mul_inv, inv_inv, zpow_neg, ← zpow_natCast q (n + 1)]; push_cast; ring_nf]
   rw [hyinv]
 
-private theorem xTerm_natCast_add_one (n : ℕ) : xTerm q u ((n : ℤ) + 1) = tateXTerm (q ^ (n + 1) * u) := by
-  rw [xTerm, show ((n : ℤ) + 1) = ((n + 1 : ℕ) : ℤ) by push_cast; ring, zpow_natCast]
-
 private theorem yTerm_natCast_add_one (n : ℕ) : yTerm q u ((n : ℤ) + 1) = yfun (q ^ (n + 1) * u) := by
   rw [yTerm, show ((n : ℤ) + 1) = ((n + 1 : ℕ) : ℤ) by push_cast; ring, zpow_natCast]
-
-private theorem tsum_xTerm_eq (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1) (hu0 : u ≠ 0)
-    (hu : ∀ n : ℤ, q ^ n * u ≠ 1) :
-    ∑' n : ℤ, xTerm q u n
-      = tateXTerm u + ∑' n : ℕ, tateXTerm (q ^ (n + 1) * u) + ∑' n : ℕ, tateXTerm (q ^ (n + 1) * u⁻¹) := by
-  have hsum := summable_xTerm hq0 hq hu0
-
-  have hnat : Summable fun n : ℕ => xTerm q u n :=
-    hsum.comp_injective fun a b h => by exact_mod_cast h
-  have hneg : Summable fun n : ℕ => xTerm q u (-(n + 1)) := by
-    refine hsum.comp_injective fun a b h => ?_
-    omega
-
-  rw [tsum_of_nat_of_neg_add_one hnat hneg]
-
-  have hzero : ∑' n : ℕ, xTerm q u n = tateXTerm u + ∑' n : ℕ, tateXTerm (q ^ (n + 1) * u) := by
-    rw [hnat.tsum_eq_zero_add]
-    congr 1
-    · simp
-    · exact tsum_congr fun n => by
-        rw [show ((n + 1 : ℕ) : ℤ) = (n : ℤ) + 1 by push_cast; ring, xTerm_natCast_add_one]
-
-  have hnegval : ∑' n : ℕ, xTerm q u (-(n + 1)) = ∑' n : ℕ, tateXTerm (q ^ (n + 1) * u⁻¹) :=
-    tsum_congr fun n => xTerm_neg_add_one hq0 hu0 hu n
-  rw [hzero, hnegval]
 
 private theorem tsum_yTerm_eq (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1) (hu0 : u ≠ 0)
     (hu : ∀ n : ℤ, q ^ n * u ≠ 1) :
@@ -153,13 +109,6 @@ private theorem tsum_yTerm_eq (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1) (hu0 : u ≠
     rw [hterm, hyu.neg.tsum_sub hxu, tsum_neg]
   rw [hzero, hnegval]
   ring
-
-private theorem pointX_split (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1) (hu0 : u ≠ 0)
-    (hu : ∀ n : ℤ, q ^ n * u ≠ 1) :
-    pointX q u
-      = tateXTerm u + ∑' n : ℕ, tateXTerm (q ^ (n + 1) * u) + ∑' n : ℕ, tateXTerm (q ^ (n + 1) * u⁻¹)
-        - 2 * s₁ q := by
-  rw [pointX, tsum_xTerm_eq hq0 hq hu0 hu]
 
 private theorem pointY_split (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1) (hu0 : u ≠ 0)
     (hu : ∀ n : ℤ, q ^ n * u ≠ 1) :

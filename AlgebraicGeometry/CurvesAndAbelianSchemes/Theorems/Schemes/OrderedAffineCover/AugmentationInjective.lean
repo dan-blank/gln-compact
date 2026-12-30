@@ -40,13 +40,6 @@ theorem res_res {O₁ O₂ O₃ : V.Opens} (h12 : O₁ ≤ O₂) (h23 : O₂ ≤
       = (V.presheaf.map (homOfLE (h12.trans h23)).op).hom x := by
   rw [← CommRingCat.comp_apply, ← V.presheaf.map_comp]; rfl
 
-theorem altC_at_eq {W : V.Opens} {K : Scheme.OrderedAffineCoverOf W}
-    {n : ℕ} (z : K.cochain n) {σ τ : K.Idx n} (h : σ = τ)
-    {O : V.Opens} (hσ : O ≤ K.inter σ) (hτ : O ≤ K.inter τ) :
-    (V.presheaf.map (homOfLE hσ).op).hom (z σ)
-      = (V.presheaf.map (homOfLE hτ).op).hom (z τ) := by
-  subst h; rfl
-
 end RestrictionLemmas
 
 section Idx0

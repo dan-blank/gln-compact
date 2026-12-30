@@ -10,7 +10,7 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RelativeCartier
 section
 namespace FermatProofs.S_AlgebraicGeometry_RelEffCartierDiv_exists_I_eq_mul
 attribute [-instance] AlgebraicGeometry.RelEffCartierDiv.isIso_subschemeIota_snd_of_degree_one AlgebraicGeometry.isIso_ker_graphOver_subschemeIota_snd AlgebraicGeometry.isClosedImmersion_graphOver
-attribute [-simp] AlgebraicGeometry.graphOver_fst_assoc AlgebraicGeometry.RelEffCartierDiv.toPoint_comp AlgebraicGeometry.RelEffCartierDiv.toPoint_comp_assoc AlgebraicGeometry.graphOver_fst AlgebraicGeometry.RelEffCartierDiv.ofPoint_I AlgebraicGeometry.graphOver_snd AlgebraicGeometry.graphOver_snd_assoc
+attribute [-simp] AlgebraicGeometry.graphOver_fst_assoc AlgebraicGeometry.graphOver_fst AlgebraicGeometry.RelEffCartierDiv.ofPoint_I AlgebraicGeometry.graphOver_snd AlgebraicGeometry.graphOver_snd_assoc
 
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
@@ -26,14 +26,6 @@ section colon
 variable {B : Type*} [CommRing B]
 
 p2m_open "Ideal AlgebraicGeometry.Ideal"
-
-theorem eq_span_singleton_mul_colon (K : Ideal B) (t : B) (h : K ≤ span {t}) :
-    K = span {t} * K.colon {t} := by
-  refine le_antisymm (fun x hx => ?_) (span_singleton_mul_le_iff.mpr fun z hz => ?_)
-  · obtain ⟨a, rfl⟩ := mem_span_singleton'.mp (h hx)
-    exact mem_span_singleton_mul.mpr ⟨a, Submodule.mem_colon_singleton.mpr hx, mul_comm t a⟩
-  · have := Submodule.mem_colon_singleton.mp hz
-    rwa [smul_eq_mul, mul_comm] at this
 
 theorem colon_span_singleton_mul {t : B} (ht : t ∈ nonZeroDivisors B) (J : Ideal B) :
     (span {t} * J).colon {t} = J := by
@@ -58,49 +50,6 @@ theorem mul_mem_span_singleton_mul_iff {t : B} (ht : t ∈ nonZeroDivisors B) (J
   · intro hy
     rw [mul_comm y t]
     exact mul_mem_mul (mem_span_singleton_self t) hy
-
-theorem ker_mkQ_comp_toSpanSingleton (K : Ideal B) (t : B) :
-    LinearMap.ker (K.mkQ ∘ₗ LinearMap.toSpanSingleton B B t) = K.colon {t} := by
-  ext x
-  rw [LinearMap.mem_ker, LinearMap.comp_apply, LinearMap.toSpanSingleton_apply,
-    Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero, Submodule.mem_colon_singleton]
-
-theorem range_mkQ_comp_toSpanSingleton (K : Ideal B) (t : B) :
-    LinearMap.range (K.mkQ ∘ₗ LinearMap.toSpanSingleton B B t) =
-      Submodule.map K.mkQ (Ideal.span {t}) := by
-  rw [LinearMap.range_comp, ← LinearMap.span_singleton_eq_range]
-
-noncomputable def quotColonEquivMapSpan (K : Ideal B) (t : B) :
-    (B ⧸ K.colon {t}) ≃ₗ[B] ↥(Submodule.map K.mkQ (Ideal.span {t})) :=
-  Submodule.quotEquivOfEq _ _ (ker_mkQ_comp_toSpanSingleton K t).symm ≪≫ₗ
-    (K.mkQ ∘ₗ LinearMap.toSpanSingleton B B t).quotKerEquivRange ≪≫ₗ
-      LinearEquiv.ofEq _ _ (range_mkQ_comp_toSpanSingleton K t)
-
-noncomputable def quotEquivMapSpanOfMul {t : B} (ht : t ∈ nonZeroDivisors B) (J : Ideal B) :
-    (B ⧸ J) ≃ₗ[B] ↥(Submodule.map (span {t} * J).mkQ (Ideal.span {t})) :=
-  Submodule.quotEquivOfEq _ _ (colon_span_singleton_mul ht J).symm ≪≫ₗ
-    quotColonEquivMapSpan (span {t} * J) t
-
-@[scoped simp] theorem quotEquivMapSpanOfMul_apply_mk {t : B} (ht : t ∈ nonZeroDivisors B)
-    (J : Ideal B) (x : B) :
-    ((quotEquivMapSpanOfMul ht J (Ideal.Quotient.mk J x) : ↥(Submodule.map (span {t} * J).mkQ
-      (Ideal.span {t}))) : B ⧸ span {t} * J) = Ideal.Quotient.mk (span {t} * J) (x * t) := by
-  rfl
-
-theorem map_mkQ_eq_ker_factor {K I : Ideal B} (h : K ≤ I) :
-    Submodule.map K.mkQ I =
-      (RingHom.ker (Ideal.Quotient.factor h)).restrictScalars B := by
-  ext x
-  obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective x
-  simp only [Submodule.restrictScalars_mem, RingHom.mem_ker, Ideal.Quotient.factor_mk,
-    Ideal.Quotient.eq_zero_iff_mem]
-  constructor
-  · rintro ⟨y, hy, e⟩
-    have : Ideal.Quotient.mk K y = Ideal.Quotient.mk K x := e
-    rw [Ideal.Quotient.eq] at this
-    simpa using I.sub_mem hy (h this)
-  · intro hx
-    exact ⟨x, hx, rfl⟩
 
 end colon
 
@@ -155,15 +104,6 @@ theorem rankAtStalk_eq_ker_add [Module.Projective R P] [Module.Finite R M] [Modu
   rw [Module.rankAtStalk_eq_of_equiv e, Module.rankAtStalk_prod]
 
 end split
-
-section projective
-
-theorem projective_of_finitePresentation_of_flat {R : Type*} [CommRing R] (P : Type*)
-    [AddCommGroup P] [Module R P] [Module.Flat R P] [Module.FinitePresentation R P] :
-    Module.Projective R P :=
-  Module.Flat.projective_of_finitePresentation
-
-end projective
 
 section generic
 
@@ -1114,7 +1054,7 @@ end FermatProofs
 end
 section
 attribute [-instance] AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instNeg AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instSMulInt AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instAddCommGroup AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instAdd AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instSub AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instModuleCarrierObjOppositeOpensCarrierCarrierCommRingCatPresheafOpOpensTop AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instSMulCarrierObjOppositeOpensCarrierCarrierCommRingCatPresheafOpOpensTop AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instSMulNat AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instZero AlgebraicGeometry.RelEffCartierDiv.isIso_subschemeIota_snd_of_degree_one AlgebraicGeometry.isIso_ker_graphOver_subschemeIota_snd AlgebraicGeometry.isClosedImmersion_graphOver
-attribute [-simp] AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.sub_app AlgebraicGeometry.Scheme.IdealSheafData.sectionRestrict_restrictGlobalSections AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.add_app AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.mk.sizeOf_spec AlgebraicGeometry.Scheme.IdealSheafData.coe_resLE AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.smul_app AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.coe_ofLE_app AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.ideal_range AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.zero_app AlgebraicGeometry.Scheme.IdealSheafData.sectionRestrict_sectionRestrict AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.comp_app AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.neg_app AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.id_app AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.coe_mulRight_app AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.nsmul_app AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.mk.injEq AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.zsmul_app AlgebraicGeometry.graphOver_fst_assoc AlgebraicGeometry.RelEffCartierDiv.toPoint_comp AlgebraicGeometry.RelEffCartierDiv.toPoint_comp_assoc AlgebraicGeometry.graphOver_fst AlgebraicGeometry.RelEffCartierDiv.ofPoint_I AlgebraicGeometry.graphOver_snd AlgebraicGeometry.graphOver_snd_assoc
+attribute [-simp] AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.sub_app AlgebraicGeometry.Scheme.IdealSheafData.sectionRestrict_restrictGlobalSections AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.add_app AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.mk.sizeOf_spec AlgebraicGeometry.Scheme.IdealSheafData.coe_resLE AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.smul_app AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.coe_ofLE_app AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.ideal_range AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.zero_app AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.comp_app AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.neg_app AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.id_app AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.coe_mulRight_app AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.nsmul_app AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.mk.injEq AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.zsmul_app AlgebraicGeometry.graphOver_fst_assoc AlgebraicGeometry.graphOver_fst AlgebraicGeometry.RelEffCartierDiv.ofPoint_I AlgebraicGeometry.graphOver_snd AlgebraicGeometry.graphOver_snd_assoc
 
 set_option autoImplicit false
 

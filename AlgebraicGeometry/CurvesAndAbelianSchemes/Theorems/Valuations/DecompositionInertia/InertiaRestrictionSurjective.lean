@@ -34,25 +34,6 @@ theorem mem_decompositionSubgroup_iff (A : ValuationSubring F) (σ : F ≃ₐ[E]
   · intro h x
     rw [mem_pointwise_smul_iff, ← h (σ.symm x), AlgEquiv.apply_symm_apply]
 
-theorem mem_nonunits_iff_inv_not_mem (A : ValuationSubring F) (x : F) :
-    x ∈ A.nonunits ↔ x = 0 ∨ x⁻¹ ∉ A := by
-  rw [mem_nonunits_iff]
-  by_cases hx : x = 0
-  · simp [hx]
-  · simp only [hx, false_or]
-    have hv : 0 < A.valuation x := zero_lt_iff.mpr ((Valuation.ne_zero_iff _).mpr hx)
-    rw [← A.valuation_le_one_iff, map_inv₀, not_le, one_lt_inv₀ hv]
-
-theorem mem_nonunits_comap_iff (A : ValuationSubring F) {L : Type*} [Field L] (f : L →+* F) (x : L) :
-    x ∈ (A.comap f).nonunits ↔ f x ∈ A.nonunits := by
-  rw [mem_nonunits_iff_inv_not_mem, mem_nonunits_iff_inv_not_mem, mem_comap, map_inv₀,
-    map_eq_zero_iff f f.injective]
-
-theorem mem_nonunits_pointwise_smul_iff (A : ValuationSubring F) (σ : F ≃ₐ[E] F) (x : F) :
-    x ∈ (σ • A).nonunits ↔ σ.symm x ∈ A.nonunits := by
-  rw [mem_nonunits_iff_inv_not_mem, mem_nonunits_iff_inv_not_mem, mem_pointwise_smul_iff, map_inv₀,
-    map_eq_zero_iff _ σ.symm.injective]
-
 theorem mem_inertiaSubgroup_map_subtype_iff (A : ValuationSubring F) (σ : F ≃ₐ[E] F) :
     σ ∈ (A.inertiaSubgroup E).map (A.decompositionSubgroup E).subtype ↔
       (∀ x : F, σ x ∈ A ↔ x ∈ A) ∧ ∀ a : F, a ∈ A → σ a - a ∈ A.nonunits := by
@@ -85,73 +66,6 @@ theorem mem_inertiaSubgroup_map_subtype_iff (A : ValuationSubring F) (σ : F ≃
     have h__af := hI a a.2
     simp at h__af ⊢
     exact h__af
-
-theorem inertiaSubgroup_map_subtype_pointwise_smul (A : ValuationSubring F) (σ : F ≃ₐ[E] F) :
-    ((σ • A).inertiaSubgroup E).map ((σ • A).decompositionSubgroup E).subtype =
-      ((A.inertiaSubgroup E).map (A.decompositionSubgroup E).subtype).map
-        (MulAut.conj σ).toMonoidHom := by
-  ext δ
-  rw [mem_inertiaSubgroup_map_subtype_iff, Subgroup.mem_map]
-  constructor
-  · rintro ⟨hD, hI⟩
-    refine ⟨σ⁻¹ * δ * σ, (mem_inertiaSubgroup_map_subtype_iff A _).mpr ⟨fun x => ?_, fun a ha => ?_⟩, ?_⟩
-    · have := hD (σ x)
-      rw [mem_pointwise_smul_iff, mem_pointwise_smul_iff, AlgEquiv.symm_apply_apply] at this
-      simpa [AlgEquiv.mul_apply, AlgEquiv.aut_inv] using this
-    · have := hI (σ a) ((mem_pointwise_smul_iff A σ _).mpr (by simpa using ha))
-      rw [mem_nonunits_pointwise_smul_iff, map_sub, AlgEquiv.symm_apply_apply] at this
-      simpa [AlgEquiv.mul_apply, AlgEquiv.aut_inv] using this
-    · simp [mul_assoc]
-  · rintro ⟨δ', hδ', rfl⟩
-    rw [mem_inertiaSubgroup_map_subtype_iff] at hδ'
-    obtain ⟨hD, hI⟩ := hδ'
-    refine ⟨fun x => ?_, fun a ha => ?_⟩
-    · simp only [MulEquiv.coe_toMonoidHom, MulAut.conj_apply, AlgEquiv.mul_apply, AlgEquiv.aut_inv,
-        mem_pointwise_smul_iff, AlgEquiv.symm_apply_apply]
-      exact hD _
-    · rw [mem_pointwise_smul_iff] at ha
-      simp only [MulEquiv.coe_toMonoidHom, MulAut.conj_apply, AlgEquiv.mul_apply, AlgEquiv.aut_inv,
-        mem_nonunits_pointwise_smul_iff, map_sub, AlgEquiv.symm_apply_apply]
-      exact hI _ ha
-
-theorem decompositionSubgroup_pointwise_smul (A : ValuationSubring F) (σ : F ≃ₐ[E] F) :
-    (σ • A).decompositionSubgroup E = (A.decompositionSubgroup E).map (MulAut.conj σ).toMonoidHom :=
-  MulAction.stabilizer_smul_eq_stabilizer_map_conj σ A
-
-section Restrict
-
-variable (L : IntermediateField E F) [Normal E L] (A : ValuationSubring F)
-
-omit [Normal E L] in
-theorem algebraMap_restrictNormalHom [Normal E L] (σ : F ≃ₐ[E] F) (y : L) :
-    algebraMap L F (AlgEquiv.restrictNormalHom L σ y) = σ (algebraMap L F y) :=
-  AlgEquiv.restrictNormalHom_apply L σ y
-
-theorem map_restrictNormalHom_decompositionSubgroup_le :
-    (A.decompositionSubgroup E).map (AlgEquiv.restrictNormalHom L) ≤
-      (A.comap (algebraMap L F)).decompositionSubgroup E := by
-  rintro _ ⟨σ, hσ, rfl⟩
-  rw [SetLike.mem_coe] at hσ
-  rw [mem_decompositionSubgroup_iff] at hσ ⊢
-  intro y
-  rw [mem_comap, mem_comap, algebraMap_restrictNormalHom]
-  exact hσ _
-
-theorem map_restrictNormalHom_inertiaSubgroup_le :
-    ((A.inertiaSubgroup E).map (A.decompositionSubgroup E).subtype).map (AlgEquiv.restrictNormalHom L) ≤
-      ((A.comap (algebraMap L F)).inertiaSubgroup E).map
-        ((A.comap (algebraMap L F)).decompositionSubgroup E).subtype := by
-  rintro _ ⟨σ, hσ, rfl⟩
-  rw [SetLike.mem_coe] at hσ
-  rw [mem_inertiaSubgroup_map_subtype_iff] at hσ ⊢
-  obtain ⟨hD, hI⟩ := hσ
-  refine ⟨fun y => ?_, fun y hy => ?_⟩
-  · rw [mem_comap, mem_comap, algebraMap_restrictNormalHom]
-    exact hD _
-  · rw [mem_nonunits_comap_iff, map_sub, algebraMap_restrictNormalHom]
-    exact hI _ (mem_comap.mp hy)
-
-end Restrict
 
 end ValuationSubring.DecompositionRestriction
 
@@ -674,41 +588,6 @@ theorem mem_nonunits_smul_iff (B : ValuationSubring L) (g : L ≃ₐ[M] L) (x : 
   rw [mem_nonunits_iff_eq_zero_or_inv_not_mem, mem_nonunits_iff_eq_zero_or_inv_not_mem,
     ValuationSubring.mem_pointwise_smul_iff_inv_smul_mem, AlgEquiv.smul_def, map_inv₀,
     map_eq_zero_iff _ (g⁻¹).injective]
-
-theorem under_center_eq [IsGalois M L] {B B' : ValuationSubring L}
-    (hB : LiesOverVal B A₀) (hB' : LiesOverVal B' A₀) :
-    (center hB).under (fixedSubring (L := L) A₀) = (center hB').under (fixedSubring (L := L) A₀) := by
-
-  have hfix : ∀ x : L, (∀ g : L ≃ₐ[M] L, g x = x) → ∃ m : M, algebraMap M L m = x := by
-    intro x hx
-    have h := InfiniteGalois.fixedField_fixingSubgroup (⊥ : IntermediateField M L)
-    rw [IntermediateField.fixingSubgroup_bot] at h
-    have : x ∈ (⊥ : IntermediateField M L) := by
-      rw [← h, IntermediateField.mem_fixedField_iff]
-      exact fun g _ => hx g
-    rwa [IntermediateField.mem_bot] at this
-  have key : ∀ m : M, (algebraMap M L m ∈ B.nonunits ↔ algebraMap M L m ∈ B'.nonunits) := by
-    intro m
-    rw [mem_nonunits_iff_eq_zero_or_inv_not_mem, mem_nonunits_iff_eq_zero_or_inv_not_mem, ← map_inv₀,
-      hB.mem_iff, hB'.mem_iff]
-  ext ⟨a, ha⟩
-  rw [Ideal.mem_comap, Ideal.mem_comap, fixedAlgebra_algebraMap, mem_center_iff, mem_center_iff]
-  obtain ⟨m, hm⟩ := hfix (a : L) fun g => congrArg Subtype.val (ha g)
-  rw [← hm]
-  exact key m
-
-theorem exists_smul_eq_of_liesOverVal [IsGalois M L] {B B' : ValuationSubring L}
-    (hB : LiesOverVal B A₀) (hB' : LiesOverVal B' A₀) :
-    ∃ ρ : L ≃ₐ[M] L, ρ • B = B' := by
-  let : TopologicalSpace (intCl (L := L) A₀) := ⊥
-  have : DiscreteTopology (intCl (L := L) A₀) := ⟨rfl⟩
-  have : ContinuousSMul (L ≃ₐ[M] L) (intCl (L := L) A₀) := continuousSMul_gal A₀
-  obtain ⟨g, hg⟩ := Algebra.IsInvariant.exists_smul_of_under_eq_of_profinite
-    (A := fixedSubring (L := L) A₀) (G := L ≃ₐ[M] L) (center hB) (center hB') (under_center_eq hB hB')
-  refine ⟨g, eq_of_center_eq (hB.smul g) hB' fun r hr => ?_⟩
-  rw [mem_nonunits_smul_iff, ← mem_center_iff hB' ⟨r, hr⟩, hg, Ideal.mem_pointwise_smul_iff_inv_smul_mem,
-    mem_center_iff hB]
-  rfl
 
 end Galois
 

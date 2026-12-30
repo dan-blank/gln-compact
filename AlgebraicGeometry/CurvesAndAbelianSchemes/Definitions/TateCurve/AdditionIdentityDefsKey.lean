@@ -236,14 +236,4 @@ open WeierstrassCurve.Affine
 variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
   [CharZero K] [DecidableEq K]
 
-def MuTranslation (q ζ : K) (p : ℕ) : Prop :=
-  ∀ a : ℕ, 1 ≤ a → a < p → ∀ u : K, u ≠ 0 → OffLattice q u → OffLattice q (ζ ^ a * u) →
-    ∀ (h₁ : (curve q).toAffine.Nonsingular (pointX q (ζ ^ a * u)) (pointY q (ζ ^ a * u)))
-      (h₂ : (curve q).toAffine.Nonsingular (pointX q (ζ ^ a)) (pointY q (ζ ^ a)))
-      (h₃ : (curve q).toAffine.Nonsingular (pointX q u) (pointY q u)),
-      (Point.some (pointX q (ζ ^ a * u)) (pointY q (ζ ^ a * u)) h₁ :
-          (curve q).toAffine.Point)
-        = Point.some (pointX q (ζ ^ a)) (pointY q (ζ ^ a)) h₂
-            + Point.some (pointX q u) (pointY q u) h₃
-
 end TateCurve

@@ -16,17 +16,9 @@ variable {𝒞 S : Scheme.{u}} {f : 𝒞 ⟶ S} {r : ℕ}
 def SupportedIn {T : Scheme.{u}} {g : T ⟶ S} (D : RelEffCartierDiv f r g) (U : 𝒞.Opens) : Prop :=
   (D.I.support : Set ↥(pullback f g)) ⊆ ((pullback.fst f g) ⁻¹ᵁ U : (pullback f g).Opens)
 
-lemma supportedIn_iff {T : Scheme.{u}} {g : T ⟶ S} (D : RelEffCartierDiv f r g) (U : 𝒞.Opens) :
-    D.SupportedIn U ↔ ∀ x ∈ D.I.support, pullback.fst f g x ∈ U :=
-  Iff.rfl
-
 lemma SupportedIn.mono {T : Scheme.{u}} {g : T ⟶ S} {D : RelEffCartierDiv f r g} {U U' : 𝒞.Opens}
     (h : D.SupportedIn U) (hUU' : U ≤ U') : D.SupportedIn U' :=
   fun _ hx => hUU' (h hx)
-
-@[simp] lemma supportedIn_top {T : Scheme.{u}} {g : T ⟶ S} (D : RelEffCartierDiv f r g) :
-    D.SupportedIn ⊤ :=
-  fun _ _ => trivial
 
 lemma SupportedIn.pullbackAlong {T T' : Scheme.{u}} {g : T ⟶ S} {g' : T' ⟶ S}
     {D : RelEffCartierDiv f r g'} {U : 𝒞.Opens} (h : D.SupportedIn U) (φ : T ⟶ T')
@@ -92,15 +84,6 @@ lemma supportedIn_pullbackAlong_iff (D : RelEffCartierDiv f r g) (U : 𝒞.Opens
     change pullback.fst f g' w ∈ U
     rwa [hz, ← Scheme.Hom.comp_apply, mapOnProdOver_fst] at this
 
-lemma supportedIn_iff_supportedInLocus_eq_top (D : RelEffCartierDiv f r g) (U : 𝒞.Opens) :
-    D.SupportedIn U ↔ D.supportedInLocus U = ⊤ := by
-  rw [← D.pullbackAlong_id, supportedIn_pullbackAlong_iff, D.pullbackAlong_id]
-  constructor
-  · intro h
-    exact top_le_iff.mp fun t _ => h ⟨t, rfl⟩
-  · rintro h - ⟨t, rfl⟩
-    exact h.symm ▸ trivial
-
 end Locus
 
 variable (f r)
@@ -117,11 +100,5 @@ variable {f r}
     (x : (RelEffCartierDiv.functor f r).obj T) :
     x ∈ (supportedIn f r U).obj T ↔ x.2.SupportedIn U :=
   Iff.rfl
-
-lemma supportedIn_mono {U U' : 𝒞.Opens} (h : U ≤ U') : supportedIn f r U ≤ supportedIn f r U' :=
-  fun _ _ hx => SupportedIn.mono hx h
-
-@[simp] lemma supportedIn_top_eq : supportedIn f r (⊤ : 𝒞.Opens) = ⊤ :=
-  top_le_iff.mp fun _ x _ => supportedIn_top x.2
 
 end AlgebraicGeometry.RelEffCartierDiv

@@ -41,25 +41,6 @@ universe u
 
 namespace L3gen
 
-theorem isReduced_subscheme_vanishingIdeal {X : Scheme.{u}} (Z : Closeds X) :
-    IsReduced (Scheme.IdealSheafData.vanishingIdeal Z).subscheme := by
-  set I := Scheme.IdealSheafData.vanishingIdeal Z with hI
-  have hrad : I.radical = I := by
-    rw [← Scheme.IdealSheafData.vanishingIdeal_support]
-    have hsupp : I.support = Z := by
-      apply Closeds.ext
-      rw [hI, Scheme.IdealSheafData.coe_support_vanishingIdeal]
-    rw [hsupp]
-  have : ∀ U : I.subschemeCover.I₀, IsReduced (I.subschemeCover.openCover.X U) := by
-    intro U
-    show IsReduced (Spec _)
-    rw [affine_isReduced_iff]
-    show _root_.IsReduced (_ ⧸ I.ideal U)
-    have hradU : (I.ideal U).radical = I.ideal U := by
-      rw [← Scheme.IdealSheafData.radical_ideal, hrad]
-    exact (Ideal.isRadical_iff_quotient_reduced _).mp (hradU ▸ Ideal.radical_isRadical _)
-  exact IsReduced.of_openCover _ I.subschemeCover.openCover
-
 theorem isReduced_of_etale {X Y : Scheme.{u}} (f : X ⟶ Y) [Etale f] [IsReduced Y] [IsLocallyNoetherian Y] : IsReduced X := by
 
   suffices h : ∀ x : X, _root_.IsReduced (X.presheaf.stalk x) by

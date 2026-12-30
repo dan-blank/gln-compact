@@ -39,7 +39,6 @@ theorem restrictionMap_restrictionMap {V₁ V₂ V₃ : X.Opens} (h₂₁ : V₂
 theorem rM_smul {V W : X.Opens} (h : V ≤ W) (g : Γ(X, W)) (y : Γ(M, W)) :
     rM M h (g • y) = rO h g • rM M h y := M.map_smul _ _ _
 
-theorem rM_add {V W : X.Opens} (h : V ≤ W) (y z : Γ(M, W)) : rM M h (y + z) = rM M h y + rM M h z := map_add _ _ _
 theorem moduleRes_sub {V W : X.Opens} (h : V ≤ W) (y z : Γ(M, W)) : rM M h (y - z) = rM M h y - rM M h z := map_sub _ _ _
 theorem moduleRes_zero {V W : X.Opens} (h : V ≤ W) : rM M h (0 : Γ(M, W)) = 0 := map_zero _
 
@@ -63,13 +62,6 @@ theorem exists_of_compatible {ι : Type u} (W : ι → X.Opens) (V : X.Opens) (h
 end LocGlue
 
 open LocGlue
-
-def LocProp {X : Scheme.{u}} (M : X.Modules) (V : X.Opens) (g : Γ(X, V)) : Prop :=
-  (∀ x : Γ(M, X.basicOpen g), ∃ (n : ℕ) (y : Γ(M, V)),
-      M.presheaf.map (homOfLE (X.basicOpen_le g)).op y
-        = X.presheaf.map (homOfLE (X.basicOpen_le g)).op (g ^ n) • x)
-    ∧ (∀ y : Γ(M, V), M.presheaf.map (homOfLE (X.basicOpen_le g)).op y = 0 →
-        ∃ n : ℕ, (g ^ n : Γ(X, V)) • y = 0)
 
 namespace LocGlue
 
@@ -338,9 +330,6 @@ theorem eApp_eInv (W : X.Opens) (a : Γ(X, V.ι ''ᵁ V.ι ⁻¹ᵁ W)) : eApp M
   rw [← Hom.comp_app, e.inv_hom_id, Hom.id_app]; rfl
 
 theorem eApp_zero (W : X.Opens) : eApp M V e W 0 = 0 := (e.hom.app (V.ι ⁻¹ᵁ W)).hom.map_zero
-
-theorem eApp_injective (W : X.Opens) : Function.Injective (eApp M V e W) :=
-  Function.LeftInverse.injective (eInv_eApp M V e W)
 
 theorem restrict_smul_eq (W' : V.toScheme.Opens) (b : Γ(V.toScheme, W')) (m : Γ(M.restrict V.ι, W')) :
     (HSMul.hSMul (α := Γ(V.toScheme, W')) (β := Γ(M.restrict V.ι, W')) b m : Γ(M, V.ι ''ᵁ W'))

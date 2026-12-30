@@ -223,10 +223,6 @@ def inclK : CommRingCat.of k ⟶ CommRingCat.of (DualNumber k) :=
 @[scoped simp] theorem fstA_apply (x : Aε k g L) : (fstA k g L).hom x = x.fst := rfl
 @[scoped simp] theorem dualNumberInclusion_apply (x : DualNumber k) : (jK k g L).hom x = trivSqZeroExtMap (ι k g L).hom x := rfl
 @[scoped simp] theorem dualNumberRetraction_apply (x : Aε k g L) : (toDualNumberHom k g L).hom x = trivSqZeroExtMap (ρ₀ k g L).hom x := rfl
-@[scoped simp] theorem baseFieldInl_apply (c : k) : (inclK k).hom c = inl c := by
-  show algebraMap k (DualNumber k) c = inl c
-  rw [TrivSqZeroExt.algebraMap_eq_inl']; simp
-
 theorem stalkInl_comp_stalkFst : inclA k g L ≫ fstA k g L = 𝟙 _ :=
   CommRingCat.hom_ext (RingHom.ext fun a => by simp)
 

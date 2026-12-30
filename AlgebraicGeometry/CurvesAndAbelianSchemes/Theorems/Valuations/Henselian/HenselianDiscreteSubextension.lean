@@ -523,13 +523,6 @@ def overFixed (σ : Ω ≃ₐ[L] Ω) : Ω ≃ₐ[absFixed L Ω] Ω :=
 
 lemma overFixed_symm_apply (σ : Ω ≃ₐ[L] Ω) (x : Ω) : (overFixed σ).symm x = σ.symm x := rfl
 
-lemma restrictScalars_overFixed (σ : Ω ≃ₐ[L] Ω) : (overFixed σ).restrictScalars L = σ := by
-  ext x; rfl
-
-lemma overFixed_restrictScalars (τ : Ω ≃ₐ[absFixed L Ω] Ω) :
-    overFixed (τ.restrictScalars L) = τ := by
-  ext x; rfl
-
 lemma perfectField_absFixed [IsAlgClosed Ω] : PerfectField (absFixed L Ω) := by
   obtain ⟨p, hp⟩ := ExpChar.exists Ω
   have : ExpChar (absFixed L Ω) p :=

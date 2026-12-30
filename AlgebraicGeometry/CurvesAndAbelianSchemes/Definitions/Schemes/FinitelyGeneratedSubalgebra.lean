@@ -28,9 +28,6 @@ instance instIsDirectedSubtypeLeSubalgebraContainsFrobeniusValuesG (A₀ : Subal
 
 instance instNonemptySubtypeLeSubalgebraContainsFrobeniusValuesG (A₀ : FGSubalgebra R A) : Nonempty {A₁ : FGSubalgebra R A // A₀.1 ≤ A₁.1} := ⟨⟨A₀, le_rfl⟩⟩
 
-lemma nonempty_subtype_le (A₀ : Subalgebra R A) (h : A₀.FG) :
-    Nonempty {A₁ : FGSubalgebra R A // A₀ ≤ A₁.1} := ⟨⟨⟨A₀, h⟩, le_rfl⟩⟩
-
 instance instIsCofilteredOpposite : IsCofiltered (FGSubalgebra R A)ᵒᵖ := inferInstance
 
 noncomputable def diagram : FGSubalgebra R A ⥤ CommRingCat.{u} where

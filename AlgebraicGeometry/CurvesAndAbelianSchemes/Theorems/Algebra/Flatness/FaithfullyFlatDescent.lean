@@ -782,9 +782,6 @@ theorem mem_descentSubmodule_iff (n : N) :
     n ∈ Msub N φ' ↔ φ' ((1 : B ⊗[A] B) ⊗ₜ[B] n : E₁ (A := A) (B := B) N) = ((1 : B ⊗[A] B) ⊗ₜ[B] n : E₂ (A := A) (B := B) N) :=
   Iff.rfl
 
-theorem δ₂_of_mem {m : N} (hm : m ∈ Msub N φ') : δ₂ N φ' m = m ⊗ₜ 1 := by
-  rw [δ₂_apply, show δ N φ' m = _ from hm, u₂_one_tmul]
-
 theorem δ₂_smul_of_mem {m : N} (hm : m ∈ Msub N φ') (b : B) : δ₂ N φ' (b • m) = m ⊗ₜ b := by
   rw [δ₂_apply, δ_smul, show δ N φ' m = _ from hm, u₂_i₁_smul, u₂_one_tmul, LinearMap.lTensor_tmul,
     LinearMap.mulLeft_apply, mul_one]

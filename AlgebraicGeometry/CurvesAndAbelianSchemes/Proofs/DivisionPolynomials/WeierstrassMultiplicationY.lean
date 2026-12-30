@@ -62,35 +62,6 @@ theorem some_congr {F : Type*} [CommRing F] {V : Affine F} {x₁ x₂ y₁ y₂ 
     ∃ h₂ : V.Nonsingular x₂ y₂, Point.some x₁ y₁ h₁ = Point.some x₂ y₂ h₂ := by
   subst ex ey; exact ⟨h₁, rfl⟩
 
-universe u v in
-
-theorem exists_zsmul_some_eq_some_baseChange {R : Type u} [CommRing R] (W : WeierstrassCurve R)
-    (n : ℤ) : ∃ ωe : R[X][Y], ∀ {F : Type v} [Field F] [DecidableEq F] [Algebra R F] {x y : F}
-      (h : (W.baseChange F).toAffine.Nonsingular x y),
-      ((W.baseChange F).ψ n).evalEval x y ≠ 0 →
-        ∃ h' : (W.baseChange F).toAffine.Nonsingular
-            (((W.baseChange F).Φ n).eval x / ((W.baseChange F).ΨSq n).eval x)
-            ((ωe.map (mapRingHom (algebraMap R F))).evalEval x y /
-              ((W.baseChange F).ψ n).evalEval x y ^ 3),
-          n • Point.some x y h =
-            Point.some (((W.baseChange F).Φ n).eval x / ((W.baseChange F).ΨSq n).eval x)
-              ((ωe.map (mapRingHom (algebraMap R F))).evalEval x y /
-                ((W.baseChange F).ψ n).evalEval x y ^ 3) h' := by
-  refine ⟨W.ωe n, ?_⟩
-  intro F _ _ _ x y h hψ
-  have hω : (W.baseChange F).ωe n = (W.ωe n).map (mapRingHom (algebraMap R F)) := by
-    rw [WeierstrassCurve.baseChange, map_ωe]
-  obtain ⟨h₁, e₁⟩ := zsmul_some_eq_some_jac (W.baseChange F) h hψ
-  have ex : ((W.baseChange F).φ n).evalEval x y / ((W.baseChange F).ψ n).evalEval x y ^ 2 =
-      ((W.baseChange F).Φ n).eval x / ((W.baseChange F).ΨSq n).eval x := by
-    rw [(W.baseChange F).evalEval_φ h.left n, (W.baseChange F).evalEval_ψ_sq h.left n]
-  have ey : ((W.baseChange F).ωe n).evalEval x y / ((W.baseChange F).ψ n).evalEval x y ^ 3 =
-      ((W.ωe n).map (mapRingHom (algebraMap R F))).evalEval x y /
-        ((W.baseChange F).ψ n).evalEval x y ^ 3 := by
-    rw [hω]
-  obtain ⟨h₂, e₂⟩ := some_congr ex ey h₁
-  exact ⟨h₂, e₁.trans e₂⟩
-
 end DivisionPolynomialMultiple
 
 end MultipleCoordinates
@@ -100,7 +71,7 @@ universe u v
 section M4WilesOmega
 
 namespace WeierstrassCurve
-p2m_export "WeierstrassCurve" "Affine map Jacobian.nonsingular_of_Z_ne_zero Jacobian.Point.toAffineAddEquiv_symm_apply mk Jacobian Affine.Point.some Jacobian.Point.ext Jacobian.Point.fromAffine Jacobian.Point.toAffineAddEquiv_apply ΨSq toAffine Affine.Point Jacobian.Point.toAffineAddEquiv Jacobian.Point baseChange Jacobian.Point.toAffineLift_of_Z_ne_zero Jacobian.Point.mk ψDbl twoω Universal.curve Universal.map_specialize ω ω_eq_map_of_twoω_eq two_mul_ω_of_twoω_universal_eq Affine.Point.smul_some_eq_zero_iff map_specialize ψc ωe two_mul_ωe map_ωe smulEval zsmul_eq_smulEval evalEval_ψ_sq evalEval_φ"
+p2m_export "WeierstrassCurve" "Affine map Jacobian.nonsingular_of_Z_ne_zero Jacobian.Point.toAffineAddEquiv_symm_apply mk Jacobian Affine.Point.some Jacobian.Point.ext Jacobian.Point.fromAffine Jacobian.Point.toAffineAddEquiv_apply ΨSq toAffine Affine.Point Jacobian.Point.toAffineAddEquiv Jacobian.Point baseChange Jacobian.Point.toAffineLift_of_Z_ne_zero Jacobian.Point.mk ψDbl twoω Universal.curve Universal.map_specialize ω ω_eq_map_of_twoω_eq Affine.Point.smul_some_eq_zero_iff map_specialize ψc ωe two_mul_ωe map_ωe smulEval zsmul_eq_smulEval evalEval_ψ_sq evalEval_φ"
 p2m_open "WeierstrassCurve"
 
 open Polynomial
@@ -122,9 +93,6 @@ lemma Universal.twoω_curve_eq (n : ℤ) : Universal.curve.twoω n = 2 * Univers
 
 theorem ω_eq_ωe (n : ℤ) : W.ω n = W.ωe n := by
   rw [W.ω_eq_map_of_twoω_eq (Universal.twoω_curve_eq n), ← map_ωe, Universal.map_specialize]
-
-theorem two_mul_ω_eq_twoω (n : ℤ) : 2 * W.ω n = W.twoω n :=
-  W.two_mul_ω_of_twoω_universal_eq (Universal.twoω_curve_eq n)
 
 end WeierstrassCurve
 

@@ -21,13 +21,6 @@ namespace Modules
 p2m_export "AlgebraicGeometry.Scheme.Modules" "Hom.app_smul pullback presheaf Hom.comp_app Hom mapPresheaf_app Hom.id_app restrictFunctorIsoPullback restrict_map restrict map_smul isLocalization_basicOpen_of_locallyTrivial"
 p2m_open "AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme AlgebraicGeometry"
 
-def LocProp {X : Scheme.{u}} (M : X.Modules) (V : X.Opens) (g : Γ(X, V)) : Prop :=
-  (∀ x : Γ(M, X.basicOpen g), ∃ (n : ℕ) (y : Γ(M, V)),
-      M.presheaf.map (homOfLE (X.basicOpen_le g)).op y
-        = X.presheaf.map (homOfLE (X.basicOpen_le g)).op (g ^ n) • x)
-    ∧ (∀ y : Γ(M, V), M.presheaf.map (homOfLE (X.basicOpen_le g)).op y = 0 →
-        ∃ n : ℕ, (g ^ n : Γ(X, V)) • y = 0)
-
 namespace LocTriv
 
 variable {X : Scheme.{u}} (M : X.Modules)
@@ -82,11 +75,6 @@ theorem eInv_eApp (W : X.Opens) (m : Γ(M, V.ι ''ᵁ V.ι ⁻¹ᵁ W)) : eInv M
 theorem eApp_eInv (W : X.Opens) (a : Γ(X, V.ι ''ᵁ V.ι ⁻¹ᵁ W)) : eApp M V e W (eInv M V e W a) = a := by
   show (e.inv.app (V.ι ⁻¹ᵁ W) ≫ e.hom.app (V.ι ⁻¹ᵁ W)).hom a = a
   rw [← Hom.comp_app, e.inv_hom_id, Hom.id_app]; rfl
-
-theorem eApp_zero (W : X.Opens) : eApp M V e W 0 = 0 := (e.hom.app (V.ι ⁻¹ᵁ W)).hom.map_zero
-
-theorem eApp_injective (W : X.Opens) : Function.Injective (eApp M V e W) :=
-  Function.LeftInverse.injective (eInv_eApp M V e W)
 
 theorem restrict_smul_eq (W' : V.toScheme.Opens) (b : Γ(V.toScheme, W')) (m : Γ(M.restrict V.ι, W')) :
     (HSMul.hSMul (α := Γ(V.toScheme, W')) (β := Γ(M.restrict V.ι, W')) b m : Γ(M, V.ι ''ᵁ W'))
@@ -156,11 +144,6 @@ theorem ψinv_ψ {W : X.Opens} (hWV : W ≤ V) (m : Γ(M, W)) : ψinv M V e hWV 
 theorem ψ_injective {W : X.Opens} (hWV : W ≤ V) : Function.Injective (ψ M V e hWV) :=
   Function.LeftInverse.injective (ψinv_ψ M V e hWV)
 
-theorem ψ_zero {W : X.Opens} (hWV : W ≤ V) : ψ M V e hWV 0 = 0 := by
-  simp only [ψ]
-  show rO (le_hat V hWV) (eApp M V e W ((M.presheaf.map _) 0)) = 0
-  rw [map_zero, eApp_zero]; exact map_zero _
-
 theorem ψ_smul {W : X.Opens} (hWV : W ≤ V) (a : Γ(X, W)) (m : Γ(M, W)) :
     ψ M V e hWV (a • m) = a * ψ M V e hWV m := by
   simp only [ψ]
@@ -177,30 +160,6 @@ theorem ψ_res {W₁ W₂ : X.Opens} (h₁ : W₁ ≤ V) (h : W₂ ≤ W₁) (m 
       = rM M (Scheme.Hom.image_mono V.ι (Scheme.Hom.preimage_mono V.ι h)) (rM M (hat_le V h₁) m) := by
     rw [moduleRes_moduleRes, moduleRes_moduleRes]
   rw [lhs, eApp_res M V e h, restrictionMap_restrictionMap, restrictionMap_restrictionMap]
-
-include V e in
-
-theorem locProp {W : X.Opens} (hW : IsAffineOpen W) (hWV : W ≤ V) (g : Γ(X, W)) : LocProp M W g := by
-  have := hW.isLocalization_basicOpen g
-  have hDV : X.basicOpen g ≤ V := (X.basicOpen_le g).trans hWV
-  constructor
-  · intro x
-    obtain ⟨⟨a, ⟨_, n, rfl⟩⟩, hax⟩ := IsLocalization.surj (Submonoid.powers g) (ψ M V e hDV x)
-    refine ⟨n, ψinv M V e hWV a, ψ_injective M V e hDV ?_⟩
-    show ψ M V e hDV (rM M (X.basicOpen_le g) (ψinv M V e hWV a)) = ψ M V e hDV (rO (X.basicOpen_le g) (g ^ n) • x)
-    rw [ψ_res M V e hWV (X.basicOpen_le g), ψ_ψinv, ψ_smul, mul_comm]
-    exact hax.symm
-  · intro y hy
-    have h0 : algebraMap Γ(X, W) Γ(X, X.basicOpen g) (ψ M V e hWV y) = 0 := by
-      show rO (X.basicOpen_le g) (ψ M V e hWV y) = 0
-      rw [← ψ_res M V e hWV (X.basicOpen_le g)]
-      show ψ M V e hDV (M.presheaf.map (homOfLE (X.basicOpen_le g)).op y) = 0
-      rw [hy, ψ_zero]
-    rw [IsLocalization.map_eq_zero_iff (Submonoid.powers g)] at h0
-    obtain ⟨⟨_, n, rfl⟩, hn⟩ := h0
-    refine ⟨n, ψ_injective M V e hWV ?_⟩
-    rw [ψ_smul, ψ_zero]
-    exact hn
 
 end StepA
 

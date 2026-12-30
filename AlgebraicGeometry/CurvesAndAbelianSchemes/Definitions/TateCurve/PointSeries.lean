@@ -18,12 +18,6 @@ theorem nnnorm_one_sub_of_one_lt {x : K} (hx : 1 < ‖x‖₊) : ‖1 - x‖₊ 
   rw [sub_eq_add_neg, nnnorm_add_eq_max_of_nnnorm_ne_nnnorm h, nnnorm_neg, nnnorm_one]
   exact max_eq_right hx.le
 
-theorem one_sub_ne_zero_of_one_lt {x : K} (hx : 1 < ‖x‖₊) : (1 : K) - x ≠ 0 := by
-  intro h
-  rw [sub_eq_zero] at h
-  rw [← h, nnnorm_one] at hx
-  exact lt_irrefl 1 hx
-
 end Ultrametric
 
 section RationalFunctions
@@ -31,10 +25,6 @@ section RationalFunctions
 def tateXTerm (w : K) : K := w / (1 - w) ^ 2
 
 def yfun (w : K) : K := w ^ 2 / (1 - w) ^ 3
-
-@[simp] theorem tateXTerm_zero : tateXTerm (0 : K) = 0 := by simp [tateXTerm]
-
-@[simp] theorem tateYTerm_zero : yfun (0 : K) = 0 := by simp [yfun]
 
 theorem tateXTerm_inv {w : K} (hw0 : w ≠ 0) (hw1 : w ≠ 1) : tateXTerm w⁻¹ = tateXTerm w := by
   have h1 : (1 : K) - w ≠ 0 := sub_ne_zero.mpr (Ne.symm hw1)
@@ -180,9 +170,6 @@ noncomputable def pointX : K := (∑' n : ℤ, xTerm q u n) - 2 * s₁ q
 noncomputable def pointY : K := (∑' n : ℤ, yTerm q u n) + s₁ q
 
 variable {q u}
-
-theorem nnnorm_s₁_le (hq : ‖q‖₊ < 1) : ‖s₁ q‖₊ ≤ ‖q‖₊ :=
-  nnnorm_coeffSum_le _ hq
 
 end PointSeries
 

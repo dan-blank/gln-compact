@@ -43,10 +43,6 @@ theorem prodKerGraph_eq_prod (a : Fin r → (T ⟶ 𝒞)) (ha : ∀ i, a i ≫ f
     prodKerGraph f a ha = ⊤ := by
   simp [prodKerGraph]
 
-@[simp] theorem prodKerGraph_one (a : Fin 1 → (T ⟶ 𝒞)) (ha : ∀ i, a i ≫ f = g) :
-    prodKerGraph f a ha = (graphOver f (a 0) (ha 0)).ker := by
-  simp [prodKerGraph]
-
 theorem prodKerGraph_succ (a : Fin (r + 1) → (T ⟶ 𝒞)) (ha : ∀ i, a i ≫ f = g) :
     prodKerGraph f a ha =
       (graphOver f (a 0) (ha 0)).ker * prodKerGraph f (fun i => a i.succ) (fun i => ha i.succ) := by
@@ -56,15 +52,6 @@ theorem prodKerGraph_comp_equiv (σ : Equiv.Perm (Fin r)) (a : Fin r → (T ⟶ 
     (ha : ∀ i, a i ≫ f = g) :
     prodKerGraph f (fun i => a (σ i)) (fun i => ha (σ i)) = prodKerGraph f a ha :=
   Equiv.prod_comp σ (fun i => (graphOver f (a i) (ha i)).ker)
-
-theorem ideal_prodKerGraph (a : Fin r → (T ⟶ 𝒞)) (ha : ∀ i, a i ≫ f = g)
-    (U : (pullback f g).affineOpens) :
-    (prodKerGraph f a ha).ideal U = ∏ i, (graphOver f (a i) (ha i)).ker.ideal U := by
-  classical
-  unfold prodKerGraph
-  induction (Finset.univ : Finset (Fin r)) using Finset.cons_induction with
-  | empty => simp [Ideal.one_eq_top]
-  | cons i s hi ih => rw [Finset.prod_cons, Finset.prod_cons, ← ih]; rfl
 
 def SameDivisor (a : Fin r → (T ⟶ 𝒞)) (ha : ∀ i, a i ≫ f = g) (b : Fin r → (T ⟶ 𝒞))
     (hb : ∀ i, b i ≫ f = g) : Prop :=
@@ -146,9 +133,6 @@ theorem RelEffCartierDiv.I_eq_top_of_degree_zero (D : RelEffCartierDiv f 0 g) : 
 
 instance RelEffCartierDiv.subsingleton_of_degree_zero : Subsingleton (RelEffCartierDiv f 0 g) :=
   ⟨fun D E => RelEffCartierDiv.ext (by rw [D.I_eq_top_of_degree_zero, E.I_eq_top_of_degree_zero])⟩
-
-theorem RelEffCartierDiv.eq_empty (D : RelEffCartierDiv f 0 g) : D = RelEffCartierDiv.empty f g :=
-  Subsingleton.elim _ _
 
 end Empty
 

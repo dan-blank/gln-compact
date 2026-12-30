@@ -336,54 +336,6 @@ theorem existsUnique_algebraMap_add_mem_adelicBox (x : AdeleRing (𝓞 K) K) :
 
 attribute [local instance] NumberField.AdelicHaar.adeleBorel NumberField.AdelicHaar.borelSpace_adeleBorel
 
-theorem isClosed_integralFiniteAdeles :
-    IsClosed (integralFiniteAdeles (𝓞 K) K) := by
-  have : integralFiniteAdeles (𝓞 K) K = ⋂ v : HeightOneSpectrum (𝓞 K),
-      (fun x : FiniteAdeleRing (𝓞 K) K => x v) ⁻¹' (v.adicCompletionIntegers K : Set (v.adicCompletion K)) := by
-    ext x; simp [integralFiniteAdeles]
-  rw [this]
-  refine isClosed_iInter fun v => IsClosed.preimage ?_ (Valued.isClosed_valuationSubring _)
-  exact (RestrictedProduct.continuous_eval v :
-    Continuous fun x : Πʳ w : HeightOneSpectrum (𝓞 K), [w.adicCompletion K, w.adicCompletionIntegers K] => x v)
-
-open scoped Classical in
-
-theorem measurableSet_infiniteBox :
-    MeasurableSet[borel (InfiniteAdeleRing K)] (infiniteBox K) := by
-  let : MeasurableSpace (InfiniteAdeleRing K) := borel _
-  have : BorelSpace (InfiniteAdeleRing K) := ⟨rfl⟩
-  exact (ZSpan.fundamentalDomain_measurableSet _).preimage
-    (continuous_ringEquiv_mixedSpace K).measurable
-
-theorem measurableSet_adelicBox : MeasurableSet (adelicBox K) := by
-  let : MeasurableSpace (InfiniteAdeleRing K) := borel _
-  have : BorelSpace (InfiniteAdeleRing K) := ⟨rfl⟩
-  let : MeasurableSpace (FiniteAdeleRing (𝓞 K) K) := borel _
-  have : BorelSpace (FiniteAdeleRing (𝓞 K) K) := ⟨rfl⟩
-  have hc1 : Continuous fun x : AdeleRing (𝓞 K) K => x.1 := continuous_fst
-  have hc2 : Continuous fun x : AdeleRing (𝓞 K) K => x.2 := continuous_snd
-  have h1 : Measurable fun x : AdeleRing (𝓞 K) K => x.1 := hc1.measurable
-  have h2 : Measurable fun x : AdeleRing (𝓞 K) K => x.2 := hc2.measurable
-  exact ((measurableSet_infiniteBox K).preimage h1).inter
-    ((isClosed_integralFiniteAdeles K).measurableSet.preimage h2)
-
-theorem isAddFundamentalDomain_adelicBox (μ : Measure (AdeleRing (𝓞 K) K)) :
-    IsAddFundamentalDomain (AdeleRing.principalSubgroup (𝓞 K) K) (adelicBox K) μ := by
-  refine IsAddFundamentalDomain.mk' (measurableSet_adelicBox K).nullMeasurableSet fun x => ?_
-  obtain ⟨k, hk, huniq⟩ := existsUnique_algebraMap_add_mem_adelicBox K x
-  refine ⟨⟨algebraMap K _ k, k, rfl⟩, ?_, ?_⟩
-  · show (algebraMap K (AdeleRing (𝓞 K) K) k) + x ∈ adelicBox K
-    exact hk
-  · rintro ⟨_, k', rfl⟩ hk'
-    have : k' = k := huniq k' hk'
-    subst this
-    rfl
-
-theorem isAddFundamentalDomain_adelicBox_adelicAddHaar :
-    IsAddFundamentalDomain (AdeleRing.principalSubgroup (𝓞 K) K) (adelicBox K)
-      (NumberField.AdelicHaar.adelicAddHaar (𝓞 K) K) :=
-  isAddFundamentalDomain_adelicBox K _
-
 omit [NumberField K] in
 
 theorem properSpace_completion (v : InfinitePlace K) : ProperSpace v.Completion := by
@@ -471,11 +423,6 @@ theorem exists_isCompact_adelicBox_subset :
   have : IsCompact (S ×ˢ integralFiniteAdeles (𝓞 K) K) := hS.prod (isCompact_integralFiniteAdeles K)
   exact this
 
-theorem measure_adelicBox_lt_top (μ : Measure (AdeleRing (𝓞 K) K)) [IsFiniteMeasureOnCompacts μ] :
-    μ (adelicBox K) < ⊤ := by
-  obtain ⟨C, hC, hsub⟩ := exists_isCompact_adelicBox_subset K
-  exact (measure_mono hsub).trans_lt hC.measure_lt_top
-
 open scoped Classical in
 
 theorem exists_isOpen_subset_adelicBox :
@@ -508,27 +455,7 @@ theorem exists_isOpen_subset_adelicBox :
   · rintro x ⟨hx1, hx2⟩
     exact ⟨hVsub hx1, hx2⟩
 
-theorem measure_adelicBox_pos (μ : Measure (AdeleRing (𝓞 K) K)) [μ.IsOpenPosMeasure] :
-    0 < μ (adelicBox K) := by
-  obtain ⟨U, hU, hne, hsub⟩ := exists_isOpen_subset_adelicBox K
-  exact (hU.measure_pos μ hne).trans_le (measure_mono hsub)
-
 attribute [local instance] NumberField.AdelicHaar.isAddHaarMeasure_adelicAddHaar
-
-theorem adelicAddHaar_adelicBox_lt_top :
-    NumberField.AdelicHaar.adelicAddHaar (𝓞 K) K (adelicBox K) < ⊤ :=
-  measure_adelicBox_lt_top K _
-
-theorem adelicAddHaar_adelicBox_pos :
-    0 < NumberField.AdelicHaar.adelicAddHaar (𝓞 K) K (adelicBox K) :=
-  measure_adelicBox_pos K _
-
-open scoped ProbabilityTheory in
-
-theorem isProbabilityMeasure_cond_adelicBox :
-    IsProbabilityMeasure ((NumberField.AdelicHaar.adelicAddHaar (𝓞 K) K)[|adelicBox K]) :=
-  ProbabilityTheory.cond_isProbabilityMeasure_of_finite (adelicAddHaar_adelicBox_pos K).ne'
-    (adelicAddHaar_adelicBox_lt_top K).ne
 
 end Box
 

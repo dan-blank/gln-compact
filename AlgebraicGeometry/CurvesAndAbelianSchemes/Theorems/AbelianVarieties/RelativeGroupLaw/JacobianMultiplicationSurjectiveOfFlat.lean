@@ -90,27 +90,6 @@ private noncomputable def _root_.GoodReductionJacobian.RelativeGroupLaw.shear : 
 
 p2m_export "GoodReductionJacobian.RelativeGroupLaw" "shear"
 
-private noncomputable def _root_.GoodReductionJacobian.RelativeGroupLaw.shearInv : pullback f f ⟶ pullback f f :=
-  pullback.lift (G.mul pullbackSelfToBase ptFst (G.inv pullbackSelfToBase ptSnd)).1 (pullback.snd f f)
-    (by rw [(G.mul pullbackSelfToBase ptFst (G.inv pullbackSelfToBase ptSnd)).2]; exact pullback.condition)
-
-p2m_export "GoodReductionJacobian.RelativeGroupLaw" "shearInv"
-@[scoped simp] theorem shear_fst : G.shear ≫ pullback.fst f f = G.mulHom := pullback.lift_fst _ _ _
-@[scoped simp] theorem shear_snd : G.shear ≫ pullback.snd f f = pullback.snd f f := pullback.lift_snd _ _ _
-@[scoped simp] theorem shearInv_fst : G.shearInv ≫ pullback.fst f f = (G.mul pullbackSelfToBase ptFst (G.inv pullbackSelfToBase ptSnd)).1 :=
-  pullback.lift_fst _ _ _
-@[scoped simp] theorem shearInv_snd : G.shearInv ≫ pullback.snd f f = pullback.snd f f := pullback.lift_snd _ _ _
-
-theorem comp_mul_val {S : Scheme.{u}} (s : S ⟶ pullback f f) (x y : SchemeHomOver (pullbackSelfToBase (f := f)) f) :
-    s ≫ (G.mul pullbackSelfToBase x y).1 = (G.mul (s ≫ pullbackSelfToBase) (schemeHomOverComp s rfl x) (schemeHomOverComp s rfl y)).1 := by
-  have := congrArg Subtype.val (G.mul_natural pullbackSelfToBase (s ≫ pullbackSelfToBase) s rfl x y)
-  simpa only [schemeHomOverComp_coe] using this
-
-theorem comp_inv_val {S : Scheme.{u}} (s : S ⟶ pullback f f) (x : SchemeHomOver (pullbackSelfToBase (f := f)) f) :
-    s ≫ (G.inv pullbackSelfToBase x).1 = (G.inv (s ≫ pullbackSelfToBase) (schemeHomOverComp s rfl x)).1 := by
-  have := congrArg Subtype.val (G.inv_natural pullbackSelfToBase (s ≫ pullbackSelfToBase) s rfl x)
-  simpa only [schemeHomOverComp_coe] using this
-
 end Shear
 
 section Translate
@@ -150,11 +129,6 @@ private theorem _root_.GoodReductionJacobian.RelativeGroupLaw.comp_mul_val' {S' 
   simpa only [schemeHomOverComp_coe] using congrArg Subtype.val (G.mul_natural (qBase s) t' r hr x y)
 
 p2m_export "GoodReductionJacobian.RelativeGroupLaw" "comp_mul_val'"
-theorem comp_inv_val' {S' : Scheme.{u}} (r : S' ⟶ pullback s f) (t' : S' ⟶ Spec (CommRingCat.of R))
-    (hr : r ≫ qBase s = t') (x : SchemeHomOver (qBase s (f := f)) f) :
-    r ≫ (G.inv (qBase s) x).1 = (G.inv t' (schemeHomOverComp r hr x)).1 := by
-  simpa only [schemeHomOverComp_coe] using congrArg Subtype.val (G.inv_natural (qBase s) t' r hr x)
-
 private theorem _root_.GoodReductionJacobian.RelativeGroupLaw.translate_base : G.translate s a ≫ qBase s = qBase s := by
   rw [← Category.assoc, translate_fst]
 

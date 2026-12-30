@@ -86,57 +86,11 @@ private theorem summable_pairTerm (hC1 : 1 ≤ C)
     exact summable_sigmaTerm' hC1 hh hrC
   exact (Equiv.summable_iff sigmaAntidiagonalEquivProd).mp hcomp
 
-private theorem tsum_pairTerm_eq_tsum_divisors (hC1 : 1 ≤ C)
-    (hh : ∀ m : ℕ, 0 < m → ‖h m‖ ≤ C ^ m) (hrC : ‖r‖ * C < 1) :
-    ∑' c : ℕ+ × ℕ+, pairTerm h r c
-      = ∑' n : ℕ+, (∑ d ∈ (n : ℕ).divisors, h d) * r ^ (n : ℕ) := by
-  have haux := summable_sigmaTerm' (r := r) hC1 hh hrC
-
-  have htrans : ∑' c : ℕ+ × ℕ+, pairTerm h r c
-      = ∑' x : (n : ℕ+) × {p // p ∈ (n : ℕ).divisorsAntidiagonal}, sigmaTerm' h r x := by
-    rw [← Equiv.tsum_eq sigmaAntidiagonalEquivProd (pairTerm h r)]
-    refine tsum_congr fun x => ?_
-    obtain ⟨n, ⟨⟨a, b⟩, hab⟩⟩ := x
-    rfl
-  rw [htrans, Summable.tsum_sigma haux]
-  refine tsum_congr fun n => ?_
-
-  rw [tsum_fintype]
-  calc ∑ x : {p // p ∈ ((n : ℕ)).divisorsAntidiagonal}, sigmaTerm' h r ⟨n, x⟩
-      = ∑ p ∈ ((n : ℕ)).divisorsAntidiagonal, h p.2 * r ^ (p.1 * p.2) := by
-        rw [Finset.univ_eq_attach]
-        exact Finset.sum_attach ((n : ℕ)).divisorsAntidiagonal fun p => h p.2 * r ^ (p.1 * p.2)
-    _ = ∑ p ∈ ((n : ℕ)).divisorsAntidiagonal, h p.2 * r ^ (n : ℕ) := by
-        refine Finset.sum_congr rfl fun p hp => ?_
-        rw [(Nat.mem_divisorsAntidiagonal.mp hp).1]
-    _ = (∑ p ∈ ((n : ℕ)).divisorsAntidiagonal, h p.2) * r ^ (n : ℕ) := by
-        rw [Finset.sum_mul]
-    _ = (∑ d ∈ ((n : ℕ)).divisors, h d) * r ^ (n : ℕ) := by
-        rw [Nat.sum_divisorsAntidiagonal' (f := fun _ d => h d)]
-
 private def succEquivPNat : ℕ ≃ ℕ+ where
   toFun n := n.succPNat
   invFun n := n.natPred
   left_inv n := Nat.natPred_succPNat n
   right_inv n := PNat.succPNat_natPred n
-
-private theorem tsum_succ_prod_eq_tsum_divisors_loc (hC1 : 1 ≤ C)
-    (hh : ∀ m : ℕ, 0 < m → ‖h m‖ ≤ C ^ m) (hrC : ‖r‖ * C < 1) :
-    ∑' p : ℕ × ℕ, h (p.2 + 1) * r ^ ((p.1 + 1) * (p.2 + 1))
-      = ∑' N : ℕ, (∑ d ∈ (N + 1).divisors, h d) * r ^ (N + 1) := by
-  have hL : ∑' p : ℕ × ℕ, h (p.2 + 1) * r ^ ((p.1 + 1) * (p.2 + 1))
-      = ∑' c : ℕ+ × ℕ+, pairTerm h r c := by
-    rw [← Equiv.tsum_eq (Equiv.prodCongr succEquivPNat succEquivPNat) (pairTerm h r)]
-    refine tsum_congr fun p => ?_
-    obtain ⟨a, b⟩ := p
-    rfl
-  have hR : ∑' N : ℕ, (∑ d ∈ (N + 1).divisors, h d) * r ^ (N + 1)
-      = ∑' n : ℕ+, (∑ d ∈ (n : ℕ).divisors, h d) * r ^ (n : ℕ) := by
-    rw [← Equiv.tsum_eq succEquivPNat
-      (fun n : ℕ+ => (∑ d ∈ (n : ℕ).divisors, h d) * r ^ (n : ℕ))]
-    exact tsum_congr fun N => rfl
-  rw [hL, hR]
-  exact tsum_pairTerm_eq_tsum_divisors hC1 hh hrC
 
 private theorem summable_succ_prod_loc (hC1 : 1 ≤ C)
     (hh : ∀ m : ℕ, 0 < m → ‖h m‖ ≤ C ^ m) (hrC : ‖r‖ * C < 1) :
@@ -181,37 +135,6 @@ private theorem nnnorm_pow_lt_one (hq : ‖q‖₊ < 1) (n : ℕ) : ‖q ^ (n + 
   rw [nnnorm_pow]
   exact pow_lt_one₀ zero_le hq (Nat.succ_ne_zero n)
 
-private theorem hasSum_tateYTerm_succ {w : K} (hw : ‖w‖₊ < 1) :
-    HasSum (fun m : ℕ => (((m + 1).choose 2 : ℕ) : K) * w ^ (m + 1)) (yfun w) := by
-
-  have hsummable : Summable fun m : ℕ => (((m + 1).choose 2 : ℕ) : K) * w ^ (m + 1) := by
-    apply NonarchimedeanAddGroup.summable_of_tendsto_cofinite_zero
-    rw [Nat.cofinite_eq_atTop]
-    have hw' : ‖w‖ < 1 := hw
-    have hlim : Filter.Tendsto (fun m : ℕ => ‖w‖ ^ (m + 1)) Filter.atTop (nhds 0) := by
-      have h0 : Filter.Tendsto (fun m : ℕ => ‖w‖ ^ m) Filter.atTop (nhds 0) :=
-        tendsto_pow_atTop_nhds_zero_of_lt_one (norm_nonneg w) hw'
-      simpa [Function.comp_def] using h0.comp (Filter.tendsto_add_atTop_nat 1)
-    refine squeeze_zero_norm (fun m => ?_) hlim
-    calc ‖(((m + 1).choose 2 : ℕ) : K) * w ^ (m + 1)‖
-        = ‖(((m + 1).choose 2 : ℕ) : K)‖ * ‖w ^ (m + 1)‖ := norm_mul _ _
-      _ ≤ 1 * ‖w ^ (m + 1)‖ :=
-          mul_le_mul_of_nonneg_right (IsUltrametricDist.norm_natCast_le_one K _)
-            (norm_nonneg _)
-      _ = ‖w‖ ^ (m + 1) := by rw [one_mul, norm_pow]
-
-  have htsum : ∑' m : ℕ, (((m + 1).choose 2 : ℕ) : K) * w ^ (m + 1) = yfun w := by
-    rw [hsummable.tsum_eq_zero_add]
-    have h0 : (((0 + 1).choose 2 : ℕ) : K) * w ^ (0 + 1) = 0 := by
-      norm_num [show Nat.choose 1 2 = 0 from rfl]
-    have hshift : (fun m : ℕ => (((m + 1 + 1).choose 2 : ℕ) : K) * w ^ (m + 1 + 1))
-        = fun m : ℕ => (((m + 2).choose 2 : ℕ) : K) * w ^ (m + 2) := by
-      funext m
-      norm_num
-    rw [h0, zero_add, hshift]
-    exact (TateCurve.hasSum_choose_two_mul_pow_yfun hw).tsum_eq
-  exact htsum ▸ hsummable.hasSum
-
 private theorem hasSum_xRow (hq : ‖q‖₊ < 1) (hqu : ‖q * u‖₊ < 1) (hqu' : ‖q * u⁻¹‖₊ < 1)
     (n : ℕ) :
     HasSum (fun m : ℕ => xDivTerm u (m + 1) * q ^ ((n + 1) * (m + 1)))
@@ -227,28 +150,6 @@ private theorem hasSum_xRow (hq : ‖q‖₊ < 1) (hqu : ‖q * u‖₊ < 1) (hq
       = fun m : ℕ => xDivTerm u (m + 1) * q ^ ((n + 1) * (m + 1)) := by
     funext m
     rw [xDivTerm, mul_pow, mul_pow, ← pow_mul]
-    ring
-  rw [hfun] at hcomb
-  exact hcomb
-
-private theorem hasSum_yRow (hq : ‖q‖₊ < 1) (hqu : ‖q * u‖₊ < 1) (hqu' : ‖q * u⁻¹‖₊ < 1)
-    (n : ℕ) :
-    HasSum (fun m : ℕ => yDivTerm u (m + 1) * q ^ ((n + 1) * (m + 1)))
-      (yfun (q ^ (n + 1) * u) - yfun (q ^ (n + 1) * u⁻¹) - tateXTerm (q ^ (n + 1) * u⁻¹)
-        + tateXTerm (q ^ (n + 1))) := by
-  have h1 := hasSum_tateYTerm_succ (nnnorm_pow_mul_lt_one hq hqu n)
-  have h2 := hasSum_tateYTerm_succ (nnnorm_pow_mul_lt_one hq hqu' n)
-  have h3 := TateCurve.hasSum_tateXTerm (nnnorm_pow_mul_lt_one hq hqu' n)
-  have h4 := TateCurve.hasSum_tateXTerm (nnnorm_pow_lt_one hq n)
-  have hcomb := ((h1.sub h2).sub h3).add h4
-  have hfun : (fun m : ℕ =>
-      (((m + 1).choose 2 : ℕ) : K) * (q ^ (n + 1) * u) ^ (m + 1)
-        - (((m + 1).choose 2 : ℕ) : K) * (q ^ (n + 1) * u⁻¹) ^ (m + 1)
-        - ((m + 1 : ℕ) : K) * (q ^ (n + 1) * u⁻¹) ^ (m + 1)
-        + ((m + 1 : ℕ) : K) * (q ^ (n + 1)) ^ (m + 1))
-      = fun m : ℕ => yDivTerm u (m + 1) * q ^ ((n + 1) * (m + 1)) := by
-    funext m
-    rw [yDivTerm, mul_pow, mul_pow, ← pow_mul]
     ring
   rw [hfun] at hcomb
   exact hcomb

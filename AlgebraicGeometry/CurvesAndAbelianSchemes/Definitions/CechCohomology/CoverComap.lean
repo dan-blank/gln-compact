@@ -85,10 +85,6 @@ theorem baseChange_inter_le {i : ℕ} (s : 𝒰.Idx i) :
     (𝒰.baseChange π A).inter s ≤ (Limits.pullback.fst π (specMap R A)) ⁻¹ᵁ 𝒰.inter s :=
   (𝒰.baseChange_inter π A s).le
 
-theorem le_baseChange_inter {i : ℕ} (s : 𝒰.Idx i) :
-    (Limits.pullback.fst π (specMap R A)) ⁻¹ᵁ 𝒰.inter s ≤ (𝒰.baseChange π A).inter s :=
-  (𝒰.baseChange_inter π A s).ge
-
 end BaseChange
 
 end AlgebraicGeometry.Scheme.OrderedAffineCover
@@ -99,13 +95,6 @@ open CategoryTheory CategoryTheory.Limits
 
 variable {R : Type u} [CommRing R] {X : Scheme.{u}} (𝒱 : X.TwoAffineOpenCover) (π : X ⟶ Spec (.of R))
   (A : Type u) [CommRing A] [Algebra R A]
-
-theorem toOrderedAffineCover_pullback :
-    (𝒱.pullback π A).toOrderedAffineCover = 𝒱.toOrderedAffineCover.baseChange π A := by
-  unfold Scheme.TwoAffineOpenCover.toOrderedAffineCover Scheme.OrderedAffineCover.baseChange
-    Scheme.OrderedAffineCover.comap
-  congr 1
-  funext i; rcases i with ⟨i⟩; fin_cases i <;> rfl
 
 end AlgebraicGeometry.Scheme.TwoAffineOpenCover
 

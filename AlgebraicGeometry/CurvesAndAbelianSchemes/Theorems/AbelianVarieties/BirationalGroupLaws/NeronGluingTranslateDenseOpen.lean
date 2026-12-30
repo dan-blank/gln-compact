@@ -242,10 +242,6 @@ abbrev Psi : (U : Scheme.{u}) ⟶ pullback y y :=
   pullback.lift (f := y) (g := y) m.1 (U.ι ≫ pullback.snd y y)
     (m.2.trans (by rw [Category.assoc, pullback.condition]))
 
-@[reassoc] theorem fst_y : pullback.fst y y ≫ y = pullback.snd y y ≫ y := pullback.condition
-
-@[reassoc] theorem m_y : m.1 ≫ y = U.ι ≫ pullback.fst y y ≫ y := m.2
-
 theorem m_eq_Phi_snd : m.1 = Phi y U m ≫ pullback.snd y y := (pullback.lift_snd _ _ _).symm
 
 theorem universallyOpen_m [Smooth y] [IsOpenImmersion (Phi y U m)] : UniversallyOpen m.1 := by
@@ -263,12 +259,6 @@ def kA : Y ⟶ pullback y y :=
 @[reassoc (attr := simp)] theorem jA_snd : jA y a ha ≫ pullback.snd y y = 𝟙 Y := pullback.lift_snd _ _ _
 @[reassoc (attr := simp)] theorem kA_fst : kA y a ha ≫ pullback.fst y y = 𝟙 Y := pullback.lift_fst _ _ _
 @[reassoc (attr := simp)] theorem rightSlice_snd₂ : kA y a ha ≫ pullback.snd y y = y ≫ a := pullback.lift_snd _ _ _
-
-theorem isPullback_leftSlice : IsPullback (jA y a ha) y (pullback.fst y y) a := by
-  refine IsPullback.of_right (h₁₂ := pullback.snd y y) (v₁₃ := y) (h₂₂ := y) ?_ (jA_fst y a ha)
-    (IsPullback.of_hasPullback y y).flip
-  rw [jA_snd, ha]
-  exact IsPullback.of_horiz_isIso ⟨by rw [Category.id_comp, Category.comp_id]⟩
 
 theorem isPullback_rightSlice : IsPullback (kA y a ha) y (pullback.snd y y) a := by
   refine IsPullback.of_right (h₁₂ := pullback.fst y y) (v₁₃ := y) (h₂₂ := y) ?_ (rightSlice_snd₂ y a ha)
@@ -384,9 +374,6 @@ theorem range_pullbackProdMap [IsOpenImmersion i₁.1] [IsOpenImmersion i₂.1] 
       (pullback.fst y' y') ⁻¹' Set.range i₁.1 ∩ (pullback.snd y' y') ⁻¹' Set.range i₂.1 :=
 by
   unfold ch; exact Scheme.Pullback.range_map y y y' y' i₁.1 i₂.1 (𝟙 _) _ _
-
-theorem pullbackProdMap_fst_comp_structureMap : ch y y' i₁ i₂ ≫ pullback.fst y' y' ≫ y' = pullback.fst y y ≫ y := by
-  rw [pullbackProdMap_fst_assoc, i₁.2]
 
 end Charts
 

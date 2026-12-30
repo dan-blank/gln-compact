@@ -60,11 +60,6 @@ theorem τ_paste_app (f : X₀ ⟶ X₁) (g : X₁ ⟶ X₂) (h : X₂ ⟶ X₃)
   simp only [τ_hom_app, eqToHom_refl, Category.comp_id]
   rw [pullbackComp_paste_app]
 
-theorem τ_inv_app (f : X₀ ⟶ X₁) (g : X₁ ⟶ X₂) (m : X₀ ⟶ X₂) (e : f ≫ g = m) (M : X₂.Modules) :
-    (τ f g m e).inv.app M = eqToHom (by rw [e]) ≫ (pullbackComp f g).inv.app M := by
-  subst e
-  simp [τ, pullbackCongr]
-
 noncomputable def sqIso {W X Y Z : Scheme.{u}} {f : W ⟶ X} {g : X ⟶ Z} {h : W ⟶ Y} {k : Y ⟶ Z}
     (e : f ≫ g = h ≫ k) : pullback g ⋙ pullback f ≅ pullback k ⋙ pullback h :=
   pullbackComp f g ≪≫ pullbackCongr e ≪≫ (pullbackComp h k).symm
@@ -73,12 +68,6 @@ theorem sqIso_hom_app {W X Y Z : Scheme.{u}} {f : W ⟶ X} {g : X ⟶ Z} {h : W 
     (e : f ≫ g = h ≫ k) (M : Z.Modules) :
     (sqIso e).hom.app M = (τ f g (h ≫ k) e).hom.app M ≫ (τ h k (h ≫ k) rfl).inv.app M := by
   simp [sqIso, τ, pullbackCongr]
-
-theorem map_sqIso_hom_app {W X Y Z V : Scheme.{u}} {f : W ⟶ X} {g : X ⟶ Z} {h : W ⟶ Y} {k : Y ⟶ Z}
-    (e : f ≫ g = h ≫ k) (M : Z.Modules) (G : W.Modules ⥤ V.Modules) :
-    G.map ((sqIso e).hom.app M) =
-      G.map ((τ f g (h ≫ k) e).hom.app M) ≫ G.map ((τ h k (h ≫ k) rfl).inv.app M) := by
-  rw [sqIso_hom_app, G.map_comp]
 
 section Route
 

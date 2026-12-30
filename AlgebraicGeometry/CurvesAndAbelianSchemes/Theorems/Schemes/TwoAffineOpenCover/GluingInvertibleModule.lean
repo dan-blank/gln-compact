@@ -99,11 +99,6 @@ theorem ring_map_endo {U : Y.Opens} (i : op U ⟶ op U) (x : Y.presheaf.obj (op 
   rw [op_hom_eq i (𝟙 _), CategoryTheory.Functor.map_id]; rfl
 
 omit U0 U1 in
-theorem ring_map_map {U V W : Y.Opens} (i : op U ⟶ op V) (j : op V ⟶ op W) (x : Y.presheaf.obj (op U)) :
-    Y.presheaf.map j (Y.presheaf.map i x) = Y.presheaf.map (i ≫ j) x := by
-  rw [Functor.map_comp]; rfl
-
-omit U0 U1 in
 
 theorem app_naturality {M N : Y.Modules} (φ : M ⟶ N) {U V : Y.Opens} (i : op U ⟶ op V) (x : Γ(M, U)) :
     φ.app V (M.presheaf.map i x) = N.presheaf.map i (φ.app U x) :=

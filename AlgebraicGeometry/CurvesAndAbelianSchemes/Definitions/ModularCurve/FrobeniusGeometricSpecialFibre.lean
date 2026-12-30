@@ -127,22 +127,6 @@ theorem frobeniusGeomLevel_apply_coe (x : modularFunctionFieldC K N) :
     _).trans ?_
   exact coe_frobeniusGeomLevelEquiv_apply K N x
 
-theorem frobeniusGeomLevel_jExpansionOverField :
-    frobeniusGeomLevel K N data hKr ⟨jExpansionOverField K, jExpansionOverField_mem K N⟩
-      = (⟨jExpansionOverField K, jExpansionOverField_mem K N⟩ : modularFunctionFieldC K N) ^ ℓ := by
-  refine Subtype.ext ?_
-  rw [frobeniusGeomLevel_apply_coe]
-  push_cast
-  exact qExpand_jExpansionOverField_eq_pow K data hKr
-
-theorem frobeniusGeomLevel_jExpansionPowOverField :
-    frobeniusGeomLevel K N data hKr ⟨jExpansionAtQPowOverField K N, jExpansionAtQPowOverField_mem K N⟩
-      = (⟨jExpansionAtQPowOverField K N, jExpansionAtQPowOverField_mem K N⟩ : modularFunctionFieldC K N) ^ ℓ := by
-  refine Subtype.ext ?_
-  rw [frobeniusGeomLevel_apply_coe]
-  push_cast
-  exact qExpand_jExpansionAtQPowOverField_eq_pow K N data hKr
-
 theorem frobeniusGeomLevel_injective :
     Function.Injective (frobeniusGeomLevel K N data hKr) := by
   intro x y h
@@ -353,85 +337,7 @@ theorem frobeniusPullbackGeomLevel_single (w : Place K (modularFunctionFieldC K 
       = Finsupp.single (verschiebungOnPlaces K N data hKr w) (n * ℓ) := by
   simp [frobeniusPullbackGeomLevel]
 
-theorem frobeniusPullbackGeomLevel_frobeniusPushforwardGeomLevel
-    (D : Divisor K (modularFunctionFieldC K N)) :
-    frobeniusPullbackGeomLevel K N data hKr
-        (frobeniusPushforwardGeomLevel K N data hKr D) = (ℓ : ℤ) • D := by
-  induction D using Finsupp.induction with
-  | zero => simp
-  | single_add v n D _ _ ih =>
-    rw [map_add, map_add, ih, frobeniusPushforwardGeomLevel_single,
-      frobeniusPullbackGeomLevel_single, verschiebungOnPlaces_frobOnPlacesGeomLevel,
-      smul_add, Finsupp.smul_single, smul_eq_mul, mul_comm]
-
-theorem eichlerShimura_special_fibre_geom_level
-    (D : Divisor K (modularFunctionFieldC K N)) :
-    frobeniusPushforwardGeomLevel K N data hKr
-        (frobeniusPushforwardGeomLevel K N data hKr D)
-      - heckeFibreGeomLevel K N data hKr (frobeniusPushforwardGeomLevel K N data hKr D)
-      + (ℓ : ℤ) • D = 0 := by
-  rw [heckeFibreGeomLevel, AddMonoidHom.add_apply,
-    frobeniusPullbackGeomLevel_frobeniusPushforwardGeomLevel]
-  abel
-
 end DivisorLevel
-
-section Ramification
-
-variable (K : Type*) [Field K] (N : ℕ) [NeZero N]
-variable {ℓ : ℕ} [Fact ℓ.Prime] [CharP K ℓ]
-variable (data : ModularPolynomialData ℓ) (hKr : KroneckerCongruence ℓ data)
-
-theorem exists_ramification_frobenius (w : Place K (modularFunctionFieldC K N)) :
-    ∃ e : ℕ, 0 < e ∧ (e : ℤ) ∣ (ℓ : ℤ) ∧
-      ∀ g : modularFunctionFieldC K N,
-        w.ord (frobeniusGeomLevel K N data hKr g)
-          = e * (frobOnPlacesGeomLevel K N data hKr w).ord g := by
-  let := frobImageAlgebra K N data hKr
-  let := frobImageTower K N data hKr
-  let := frobImageIsIntegral K N data hKr
-  refine ⟨Place.ramificationIndex (F := frobeniusGeomLevelImage K N (ℓ := ℓ)) w,
-    Place.ramificationIndex_pos w, ?_, fun g => ?_⟩
-  ·
-
-    obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible w.toValuationSubring
-    have hπ0 : (π : modularFunctionFieldC K N) ≠ 0 := by
-      simpa [ne_eq, ZeroMemClass.coe_eq_zero] using hπ.ne_zero
-    obtain ⟨y, hy⟩ := exists_frobeniusGeomLevel_eq_pow K N data hKr
-      (π : modularFunctionFieldC K N)
-    have hy0 : (frobeniusGeomLevelEquiv K N (ℓ := ℓ)) y ≠ 0 := by
-      intro h0
-      have : y = 0 := by
-        have := congrArg (frobeniusGeomLevelEquiv K N (ℓ := ℓ)).symm h0
-        rwa [AlgEquiv.symm_apply_apply, map_zero] at this
-      rw [this, map_zero] at hy
-      exact pow_ne_zero ℓ hπ0 hy.symm
-    have hdvd := Place.ramificationIndex_dvd_ord
-      (F := frobeniusGeomLevelImage K N (ℓ := ℓ)) (w := w) hy0
-    rw [show (algebraMap (frobeniusGeomLevelImage K N (ℓ := ℓ))
-        (modularFunctionFieldC K N)) ((frobeniusGeomLevelEquiv K N (ℓ := ℓ)) y)
-        = frobeniusGeomLevel K N data hKr y from rfl, hy, ← zpow_natCast,
-      Place.ord_zpow, Place.ord_coe_irreducible w hπ, mul_one] at hdvd
-    exact hdvd
-  ·
-
-    rw [show frobeniusGeomLevel K N data hKr g
-        = algebraMap (frobeniusGeomLevelImage K N (ℓ := ℓ)) (modularFunctionFieldC K N)
-            ((frobeniusGeomLevelEquiv K N (ℓ := ℓ)).toRingEquiv g) from rfl,
-      Place.ord_restrict]
-    congr 1
-    have h2 := Place.ord_congrRingEquiv
-      (frobeniusGeomLevelEquiv K N (ℓ := ℓ)).toRingEquiv
-      (fun a => (frobeniusGeomLevelEquiv K N (ℓ := ℓ)).commutes a)
-      (frobOnPlacesGeomLevel K N data hKr w) g
-    rw [show Place.congrRingEquiv (frobeniusGeomLevelEquiv K N (ℓ := ℓ)).toRingEquiv
-        (fun a => (frobeniusGeomLevelEquiv K N (ℓ := ℓ)).commutes a)
-        (frobOnPlacesGeomLevel K N data hKr w)
-        = w.restrict (frobeniusGeomLevelImage K N (ℓ := ℓ)) from
-      Equiv.apply_symm_apply (Place.congrEquiv _ _) _] at h2
-    exact h2
-
-end Ramification
 
 end ModularCurve
 
@@ -486,24 +392,6 @@ theorem algebraMap_ne_zero {f : F} (hf : f ≠ 0) : algebraMap F F' f ≠ 0 := b
 
 variable (w : Place K F')
 
-theorem comap_algebraMap_ne_top [Algebra.IsIntegral F F'] :
-    w.toValuationSubring.comap (algebraMap F F') ≠ ⊤ := by
-  intro htop
-  apply w.ne_top'
-
-  have hF : ∀ f : F, algebraMap F F' f ∈ w.toValuationSubring := fun f =>
-    ValuationSubring.mem_comap.mp (htop ▸ ValuationSubring.mem_top f)
-
-  refine SetLike.ext fun x => ⟨fun _ => ValuationSubring.mem_top x, fun _ => ?_⟩
-  let : Algebra F w.toValuationSubring :=
-    ((algebraMap F F').codRestrict w.toValuationSubring.toSubring hF).toAlgebra
-  let : IsScalarTower F w.toValuationSubring F' :=
-    IsScalarTower.of_algebraMap_eq fun f => rfl
-  have hx : IsIntegral w.toValuationSubring x :=
-    (Algebra.IsIntegral.isIntegral (R := F) x).tower_top
-  obtain ⟨y, hy⟩ := IsIntegrallyClosed.isIntegral_iff.mp hx
-  exact hy ▸ y.2
-
 variable {w} in
 
 theorem mem_comap_iff_ord_nonneg {f : F} (hf : f ≠ 0) :
@@ -539,26 +427,7 @@ theorem isUnit_mk_comap_iff {f : F} (hf : f ≠ 0)
     exact ⟨⟨⟨f, hmem⟩, ⟨f⁻¹, hinv⟩, Subtype.ext (mul_inv_cancel₀ hf),
       Subtype.ext (inv_mul_cancel₀ hf)⟩, rfl⟩
 
-theorem exists_ord_algebraMap_pos [Algebra.IsIntegral F F'] :
-    ∃ f : F, f ≠ 0 ∧ 0 < w.ord (algebraMap F F' f) := by
-  have h := w.comap_algebraMap_ne_top (F := F)
-  rw [ne_eq, SetLike.ext_iff, not_forall] at h
-  obtain ⟨g, hg⟩ := h
-  simp only [ValuationSubring.mem_top, iff_true] at hg
-  have hg0 : g ≠ 0 := by
-    rintro rfl
-    exact hg (zero_mem _)
-  refine ⟨g⁻¹, inv_ne_zero hg0, ?_⟩
-  rw [map_inv₀, w.ord_inv]
-  have := (mem_comap_iff_ord_nonneg hg0).not.mp hg
-  omega
-
 variable [Algebra.IsIntegral F F']
-
-theorem ramificationIndex_set_nonempty :
-    {n : ℕ | 0 < n ∧ ∃ f : F, f ≠ 0 ∧ w.ord (algebraMap F F' f) = n}.Nonempty := by
-  obtain ⟨f, hf0, hf⟩ := w.exists_ord_algebraMap_pos (F := F)
-  exact ⟨(w.ord (algebraMap F F' f)).toNat, by omega, f, hf0, by omega⟩
 
 theorem isPrincipalIdealRing_comap :
     IsPrincipalIdealRing (w.toValuationSubring.comap (algebraMap F F')) := by
@@ -684,11 +553,6 @@ theorem frobeniusGeomLevel_isIntegral (hperf : ∀ c : K, ∃ d : K, d ^ ℓ = c
   (isFrobeniusEndo_frobeniusGeomLevel K N data hKr hperf).isIntegral
     (Fact.out : ℓ.Prime).pos.ne'
 
-theorem frobeniusGeomLevel_eq_pow_unique {g g' f : modularFunctionFieldC K N}
-    (hg : frobeniusGeomLevel K N data hKr g = f ^ ℓ)
-    (hg' : frobeniusGeomLevel K N data hKr g' = f ^ ℓ) : g = g' :=
-  frobeniusGeomLevel_injective K N data hKr (hg.trans hg'.symm)
-
 end Package
 
 section Identification
@@ -772,17 +636,6 @@ theorem frobeniusPushforwardGeomLevel_apply_frob
   rw [show frobeniusPushforwardGeomLevel K N data hKr D
       = Finsupp.mapDomain (frobOnPlacesGeomLevel K N data hKr) D from rfl]
   exact Finsupp.mapDomain_apply_of_injective (frobOnPlacesGeomLevel_injective K N data hKr) D w
-
-include data hKr in
-
-theorem frobeniusPushforwardGeomLevel_apply_of_notMem_range
-    (D : Divisor K (modularFunctionFieldC K N))
-    {v : Place K (modularFunctionFieldC K N)}
-    (hv : v ∉ Set.range (frobOnPlacesGeomLevel K N data hKr)) :
-    frobeniusPushforwardGeomLevel K N data hKr D v = 0 := by
-  rw [show frobeniusPushforwardGeomLevel K N data hKr D
-      = Finsupp.mapDomain (frobOnPlacesGeomLevel K N data hKr) D from rfl]
-  exact Finsupp.mapDomain_of_notMem_range D v hv
 
 include data hKr in
 
@@ -934,18 +787,6 @@ theorem restrictAlong_extendPlace (hφ : φ.toRingHom.IsIntegral) (v : Place K F
     h.mem_extendPlace_iff, h.frobNorm_map]
   exact v.toValuationSubring.pow_mem_iff_flt (Fact.out : ℓ.Prime).pos.ne' x
 
-include h in
-
-theorem restrictAlong_surjective (hφ : φ.toRingHom.IsIntegral) :
-    Function.Surjective (Place.restrictAlong φ hφ) := fun v =>
-  ⟨h.extendPlace v, h.restrictAlong_extendPlace hφ v⟩
-
-theorem extendPlace_restrictAlong (hℓ : ℓ ≠ 0) (hφ : φ.toRingHom.IsIntegral)
-    (w : Place K F) :
-    h.extendPlace (w.restrictAlong φ hφ) = w :=
-  h.restrictAlong_injective hℓ hφ
-    (h.restrictAlong_extendPlace hφ (w.restrictAlong φ hφ))
-
 end IsFrobeniusEndo
 
 end ExtendPlace
@@ -992,26 +833,6 @@ theorem frobOnPlacesGeomLevel_surjective (hperf : ∀ c : K, ∃ d : K, d ^ ℓ 
   ⟨extendPlaceGeomLevel K N data hKr hperf v,
     frobOnPlacesGeomLevel_extendPlaceGeomLevel K N data hKr hperf v⟩
 
-include data hKr in
-
-theorem frobOnPlacesGeomLevel_bijective (hperf : ∀ c : K, ∃ d : K, d ^ ℓ = c) :
-    Function.Bijective (frobOnPlacesGeomLevel K N data hKr) :=
-  ⟨frobOnPlacesGeomLevel_injective K N data hKr,
-    frobOnPlacesGeomLevel_surjective K N data hKr hperf⟩
-
-include data hKr in
-
-theorem verschiebungOnPlaces_eq_extendPlaceGeomLevel (hperf : ∀ c : K, ∃ d : K, d ^ ℓ = c)
-    (u : Place K (modularFunctionFieldC K N)) :
-    verschiebungOnPlaces K N data hKr u = extendPlaceGeomLevel K N data hKr hperf u := by
-  have : CharP (modularFunctionFieldC K N) ℓ := charP_modularFunctionFieldC K N
-  obtain ⟨w, rfl⟩ := frobOnPlacesGeomLevel_surjective K N data hKr hperf u
-  rw [verschiebungOnPlaces_frobOnPlacesGeomLevel K N data hKr w, extendPlaceGeomLevel,
-    ← restrictAlong_frobeniusGeomLevel_eq K N data hKr hperf]
-  exact ((isFrobeniusEndo_frobeniusGeomLevel K N data hKr
-    hperf).extendPlace_restrictAlong (Fact.out : ℓ.Prime).pos.ne'
-    (frobeniusGeomLevel_isIntegral K N data hKr hperf) w).symm
-
 end LevelN
 
 section Consumers
@@ -1019,18 +840,6 @@ section Consumers
 variable (K : Type*) [Field K] (N : ℕ) [NeZero N]
 variable {ℓ : ℕ} [Fact ℓ.Prime] [CharP K ℓ]
 variable (data : ModularPolynomialData ℓ) (hKr : KroneckerCongruence ℓ data)
-
-include data hKr in
-
-theorem frobeniusPushforwardGeomLevel_normFormula'
-    (hperf : ∀ c : K, ∃ d : K, d ^ ℓ = c)
-    {f g : modularFunctionFieldC K N}
-    (hg : frobeniusGeomLevel K N data hKr g = f ^ ℓ)
-    {D : Divisor K (modularFunctionFieldC K N)}
-    (hD : ∀ w, D w = w.ord f) (v : Place K (modularFunctionFieldC K N)) :
-    frobeniusPushforwardGeomLevel K N data hKr D v = v.ord g :=
-  frobeniusPushforwardGeomLevel_normFormula K N data hKr hperf
-    (frobOnPlacesGeomLevel_surjective K N data hKr hperf) hg hD v
 
 include data hKr in
 
@@ -1316,15 +1125,6 @@ theorem coe_heckeFibreGeomLevelDegZero
       = heckeFibreGeomLevel K N data hKr (D : Divisor K (modularFunctionFieldC K N)) :=
   rfl
 
-include data hKr hdeg1 in
-
-theorem heckeFibreGeomLevelDegZero_eq_add
-    (D : Divisor.degZero (K := K) (F := modularFunctionFieldC K N)) :
-    heckeFibreGeomLevelDegZero K N data hKr hdeg1 D
-      = frobeniusPushforwardGeomLevelDegZero K N data hKr hdeg1 D
-        + frobeniusPullbackGeomLevelDegZero K N data hKr hdeg1 D :=
-  Subtype.ext rfl
-
 end DegreeDivisor
 
 section Pic0Ops
@@ -1385,67 +1185,7 @@ theorem heckeFibreGeomLevelPic0_mk
       = Pic0.mk (heckeFibreGeomLevelDegZero K N data hKr hdeg1 D) :=
   rfl
 
-include data hKr hperf hdeg1 in
-
-theorem heckeFibreGeomLevelPic0_eq_add (x : Pic0 K (modularFunctionFieldC K N)) :
-    heckeFibreGeomLevelPic0 K N data hKr hperf hdeg1 x
-      = frobeniusPushforwardGeomLevelPic0 K N data hKr hperf hdeg1 x
-        + frobeniusPullbackGeomLevelPic0 K N data hKr hperf hdeg1 x := by
-  obtain ⟨D, rfl⟩ := Pic0.mk_surjective x
-  rw [heckeFibreGeomLevelPic0_mk, frobeniusPushforwardGeomLevelPic0_mk,
-    frobeniusPullbackGeomLevelPic0_mk, ← Pic0.mk_add,
-    heckeFibreGeomLevelDegZero_eq_add K N data hKr hdeg1 D]
-
-include data hKr hperf hdeg1 in
-
-theorem frobeniusPullbackGeomLevelPic0_frobeniusPushforwardGeomLevelPic0
-    (x : Pic0 K (modularFunctionFieldC K N)) :
-    frobeniusPullbackGeomLevelPic0 K N data hKr hperf hdeg1
-        (frobeniusPushforwardGeomLevelPic0 K N data hKr hperf hdeg1 x)
-      = (ℓ : ℤ) • x := by
-  obtain ⟨D, rfl⟩ := Pic0.mk_surjective x
-  rw [frobeniusPushforwardGeomLevelPic0_mk, frobeniusPullbackGeomLevelPic0_mk,
-    show ((ℓ : ℤ) • Pic0.mk D : Pic0 K (modularFunctionFieldC K N))
-      = Pic0.mk ((ℓ : ℤ) • D) from rfl]
-  refine congrArg Pic0.mk (Subtype.ext ?_)
-  exact frobeniusPullbackGeomLevel_frobeniusPushforwardGeomLevel K N data hKr
-    (D : Divisor K (modularFunctionFieldC K N))
-
 end Pic0Ops
-
-section Relation
-
-variable (K : Type*) [Field K] (N : ℕ) [NeZero N]
-variable {ℓ : ℕ} [Fact ℓ.Prime] [CharP K ℓ]
-variable (data : ModularPolynomialData ℓ) (hKr : KroneckerCongruence ℓ data)
-variable (hperf : ∀ c : K, ∃ d : K, d ^ ℓ = c)
-variable (hdeg1 : ∀ w : Place K (modularFunctionFieldC K N), w.deg = 1)
-
-include data hKr hperf hdeg1 in
-
-theorem eichlerShimura_special_fibre_pic0_level (x : Pic0 K (modularFunctionFieldC K N)) :
-    frobeniusPushforwardGeomLevelPic0 K N data hKr hperf hdeg1
-        (frobeniusPushforwardGeomLevelPic0 K N data hKr hperf hdeg1 x)
-      - heckeFibreGeomLevelPic0 K N data hKr hperf hdeg1
-          (frobeniusPushforwardGeomLevelPic0 K N data hKr hperf hdeg1 x)
-      + (ℓ : ℤ) • x = 0 := by
-  obtain ⟨D, rfl⟩ := Pic0.mk_surjective x
-  rw [frobeniusPushforwardGeomLevelPic0_mk, frobeniusPushforwardGeomLevelPic0_mk,
-    heckeFibreGeomLevelPic0_mk,
-    show ((ℓ : ℤ) • Pic0.mk D : Pic0 K (modularFunctionFieldC K N))
-      = Pic0.mk ((ℓ : ℤ) • D) from rfl,
-    show (Pic0.mk _ - Pic0.mk _ + Pic0.mk ((ℓ : ℤ) • D) : Pic0 K (modularFunctionFieldC K N))
-      = Pic0.mk (frobeniusPushforwardGeomLevelDegZero K N data hKr hdeg1
-          (frobeniusPushforwardGeomLevelDegZero K N data hKr hdeg1 D)
-        - heckeFibreGeomLevelDegZero K N data hKr hdeg1
-            (frobeniusPushforwardGeomLevelDegZero K N data hKr hdeg1 D)
-        + (ℓ : ℤ) • D) from rfl]
-  refine congrArg Pic0.mk (Subtype.ext ?_)
-  push_cast
-  exact eichlerShimura_special_fibre_geom_level K N data hKr
-    (D : Divisor K (modularFunctionFieldC K N))
-
-end Relation
 
 end ModularCurve
 
@@ -1520,70 +1260,8 @@ theorem heckeFibreGeomLevelPic0OfIsCurveOver_mk
           (deg_eq_one_modularFunctionFieldC K N) D) :=
   rfl
 
-theorem heckeFibreGeomLevelPic0OfIsCurveOver_eq_add
-    (x : Pic0 K (modularFunctionFieldC K N)) :
-    heckeFibreGeomLevelPic0OfIsCurveOver K N data hKr x
-      = frobeniusPushforwardGeomLevelPic0OfIsCurveOver K N data hKr x
-        + frobeniusPullbackGeomLevelPic0OfIsCurveOver K N data hKr x :=
-  heckeFibreGeomLevelPic0_eq_add K N data hKr (perfect_of_isAlgClosed K)
-    (deg_eq_one_modularFunctionFieldC K N) x
-
-theorem frobeniusPullbackPushforwardGeomLevelPic0OfIsCurveOver
-    (x : Pic0 K (modularFunctionFieldC K N)) :
-    frobeniusPullbackGeomLevelPic0OfIsCurveOver K N data hKr
-        (frobeniusPushforwardGeomLevelPic0OfIsCurveOver K N data hKr x)
-      = (ℓ : ℤ) • x :=
-  frobeniusPullbackGeomLevelPic0_frobeniusPushforwardGeomLevelPic0 K N data hKr
-    (perfect_of_isAlgClosed K) (deg_eq_one_modularFunctionFieldC K N) x
-
-theorem eichlerShimura_special_fibre_pic0_level_of_isCurveOver
-    (x : Pic0 K (modularFunctionFieldC K N)) :
-    frobeniusPushforwardGeomLevelPic0OfIsCurveOver K N data hKr
-        (frobeniusPushforwardGeomLevelPic0OfIsCurveOver K N data hKr x)
-      - heckeFibreGeomLevelPic0OfIsCurveOver K N data hKr
-          (frobeniusPushforwardGeomLevelPic0OfIsCurveOver K N data hKr x)
-      + (ℓ : ℤ) • x = 0 :=
-  eichlerShimura_special_fibre_pic0_level K N data hKr (perfect_of_isAlgClosed K)
-    (deg_eq_one_modularFunctionFieldC K N) x
-
 end ModularCurve
 
 namespace ModularCurve
 open AlgebraicCurve
-section FamilyProps
-
-variable (K : Type*) [Field K]
-
-def IsCurveOverModularFunctionFieldCFamily : Prop :=
-  ∀ (N : ℕ), [NeZero N] → IsCurveOver K (modularFunctionFieldC K N)
-
-theorem isCurveOverModularFunctionFieldCFamily_iff :
-    IsCurveOverModularFunctionFieldCFamily K
-      ↔ ∀ (N : ℕ), [NeZero N] → IsCurveOver K (modularFunctionFieldC K N) :=
-  Iff.rfl
-
-theorem isCurveOver_modularFunctionFieldC_of_family
-    (hfam : IsCurveOverModularFunctionFieldCFamily K) (N : ℕ) [NeZero N] :
-    IsCurveOver K (modularFunctionFieldC K N) :=
-  hfam N
-
-variable (N : ℕ) [NeZero N]
-variable [IsAlgClosed K] [IsCurveOver K (modularFunctionFieldC K N)]
-variable {ℓ : ℕ} [hℓ : Fact ℓ.Prime] [CharP K ℓ]
-variable (data : ModularPolynomialData ℓ) (hKr : KroneckerCongruence ℓ data)
-
-def SpecialFibreHeckeModuleMatch
-    (inst : Module HeckeAlg (Pic0 K (modularFunctionFieldC K N))) : Prop :=
-  ∀ x : Pic0 K (modularFunctionFieldC K N),
-    letI := inst
-    heckeGen ⟨ℓ, hℓ.out⟩ • x = heckeFibreGeomLevelPic0OfIsCurveOver K N data hKr x
-
-theorem specialFibreHeckeModuleMatch_iff
-    (inst : Module HeckeAlg (Pic0 K (modularFunctionFieldC K N))) :
-    SpecialFibreHeckeModuleMatch K N data hKr inst
-      ↔ ∀ x, (letI := inst; heckeGen ⟨ℓ, hℓ.out⟩ • x)
-          = heckeFibreGeomLevelPic0OfIsCurveOver K N data hKr x :=
-  Iff.rfl
-
-end FamilyProps
 end ModularCurve

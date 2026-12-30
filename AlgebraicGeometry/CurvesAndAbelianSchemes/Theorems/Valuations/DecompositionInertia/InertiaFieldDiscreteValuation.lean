@@ -135,26 +135,6 @@ private theorem _root_.ValuationSubring.primeBelow_ne_bot (hp : p.Prime) (hA : A
   exact hp.ne_zero this
 
 p2m_export "ValuationSubring" "primeBelow_ne_bot"
-theorem span_natCast_isMaximal (hp : p.Prime) : (Ideal.span {(p : ℤ)}).IsMaximal :=
-  ((Ideal.span_singleton_prime (Int.natCast_ne_zero.mpr hp.ne_zero)).mpr
-    (Nat.prime_iff_prime_int.mp hp)).isMaximal
-    (by simpa [Ideal.span_singleton_eq_bot] using hp.ne_zero)
-
-private theorem _root_.ValuationSubring.under_int_primeBelow (hp : p.Prime) (hA : A.LiesOverPrime p) :
-    (A.primeBelow L).under ℤ = Ideal.span {(p : ℤ)} := by
-  refine ((span_natCast_isMaximal hp).eq_of_le (Ideal.IsPrime.under ℤ _).ne_top ?_).symm
-  rw [Ideal.span_singleton_le_iff_mem, Ideal.mem_comap, map_natCast]
-  exact A.natCast_mem_primeBelow L hA
-
-p2m_export "ValuationSubring" "under_int_primeBelow"
-theorem primeBelow_liesOver (hp : p.Prime) (hA : A.LiesOverPrime p) :
-    (A.primeBelow L).LiesOver (Ideal.span {(p : ℤ)}) :=
-  ⟨(A.under_int_primeBelow L hp hA).symm⟩
-
-theorem isMaximal_primeBelow [FiniteDimensional ℚ L] (hp : p.Prime) (hA : A.LiesOverPrime p) :
-    (A.primeBelow L).IsMaximal :=
-  (A.primeBelow_isPrime L).isMaximal (A.primeBelow_ne_bot L hp hA)
-
 end Integers
 p2m_reactivate "FermatProofs.S_ValuationSubring_exists_ideal_ringOfIntegers_inertia_eq_map_restrictNormalHom_of_isGalois.B6Inertia"
 
@@ -199,103 +179,10 @@ private theorem _root_.ValuationSubring.exists_mul_eq_of_mem (hp : p.Prime) (hA 
 
 p2m_export "ValuationSubring" "exists_mul_eq_of_mem"
 
-private theorem _root_.ValuationSubring.mem_of_adicValuation_le_one (hp : p.Prime) (hA : A.LiesOverPrime p) (z : L)
-    (hz : (A.heightOneSpectrumBelow L hp hA).valuation L z ≤ 1) :
-    algebraMap L (AlgebraicClosure ℚ) z ∈ A := by
-  obtain ⟨n, d, h⟩ :=
-    (A.heightOneSpectrumBelow L hp hA).exists_primeCompl_mul_eq_of_integer z hz
-  have hd : A.valuation (algebraMap L (AlgebraicClosure ℚ) ((d : 𝓞 L) : L)) = 1 :=
-    (A.notMem_primeBelow_iff L).mp d.2
-  have key : A.valuation (algebraMap L (AlgebraicClosure ℚ) z) *
-      A.valuation (algebraMap L (AlgebraicClosure ℚ) ((d : 𝓞 L) : L)) ≤ 1 := by
-    rw [← map_mul, ← map_mul]
-    change A.valuation (algebraMap L (AlgebraicClosure ℚ) (z * algebraMap (𝓞 L) L d)) ≤ 1
-    rw [h]
-    exact A.valuation_algebraMap_ringOfIntegers_le_one L n
-  rw [hd, mul_one] at key
-  exact (A.valuation_le_one_iff _).mp key
 
-p2m_export "ValuationSubring" "mem_of_adicValuation_le_one"
-
-private theorem _root_.ValuationSubring.isEquiv_valuation_comap_adicValuation (hp : p.Prime) (hA : A.LiesOverPrime p) :
-    (A.valuation.comap (algebraMap L (AlgebraicClosure ℚ))).IsEquiv
-      ((A.heightOneSpectrumBelow L hp hA).valuation L) := by
-  refine Valuation.isEquiv_iff_val_le_one.mpr fun {z} => ?_
-  rw [Valuation.comap_apply, valuation_le_one_iff]
-  constructor
-  · intro hz
-    obtain ⟨x, s, hs, hzs⟩ := A.exists_mul_eq_of_mem L hp hA z hz
-    have hs1 : (A.heightOneSpectrumBelow L hp hA).valuation L ((s : 𝓞 L) : L) = 1 :=
-      (IsDedekindDomain.HeightOneSpectrum.valuation_eq_one_iff_notMem (K := L)
-        (v := A.heightOneSpectrumBelow L hp hA)).mpr hs
-    have h := congrArg ((A.heightOneSpectrumBelow L hp hA).valuation L) hzs
-    rw [map_mul, hs1, mul_one] at h
-    rw [h]
-    exact (A.heightOneSpectrumBelow L hp hA).valuation_le_one (K := L) x
-  · exact A.mem_of_adicValuation_le_one L hp hA z
-
-p2m_export "ValuationSubring" "isEquiv_valuation_comap_adicValuation"
 end Localization
 p2m_reactivate "FermatProofs.S_ValuationSubring_exists_ideal_ringOfIntegers_inertia_eq_map_restrictNormalHom_of_isGalois.B6Inertia"
 
-section Ramification
-
-variable (A : ValuationSubring (AlgebraicClosure ℚ)) (L : IntermediateField ℚ (AlgebraicClosure ℚ))
-  [FiniteDimensional ℚ L] {p : ℕ}
-
-omit [FiniteDimensional ℚ L] in
-theorem map_span_natCast_eq :
-    Ideal.map (algebraMap ℤ (𝓞 L)) (Ideal.span {(p : ℤ)}) = Ideal.span {(p : 𝓞 L)} := by
-  rw [Ideal.map_span, Set.image_singleton, map_natCast]
-
-private theorem _root_.ValuationSubring.adicValuation_natCast_eq_exp_neg_ramificationIdx (hp : p.Prime) (hA : A.LiesOverPrime p) :
-    (A.heightOneSpectrumBelow L hp hA).valuation L (p : L) =
-      WithZero.exp (-(Ideal.ramificationIdx' (Ideal.span {(p : ℤ)}) (A.primeBelow L) : ℤ)) := by
-  classical
-  have hp0 : (p : 𝓞 L) ≠ 0 := Nat.cast_ne_zero.mpr hp.ne_zero
-  have hspan0 : Ideal.span {(p : 𝓞 L)} ≠ ⊥ := by
-    simpa only [ne_eq, Ideal.span_singleton_eq_bot] using hp0
-  have hmap0 : Ideal.map (algebraMap ℤ (𝓞 L)) (Ideal.span {(p : ℤ)}) ≠ ⊥ := by
-    rwa [map_span_natCast_eq]
-  rw [show (p : L) = algebraMap (𝓞 L) L (p : 𝓞 L) from (map_natCast _ p).symm,
-    IsDedekindDomain.HeightOneSpectrum.valuation_of_algebraMap,
-    IsDedekindDomain.HeightOneSpectrum.intValuation_if_neg _ hp0, heightOneSpectrumBelow_asIdeal,
-    Ideal.count_associates_factors_eq hspan0 (A.primeBelow_isPrime L)
-      (A.primeBelow_ne_bot L hp hA),
-    Ideal.IsDedekindDomain.ramificationIdx'_eq_normalizedFactors_count hmap0 (A.primeBelow_isPrime L)
-      (A.primeBelow_ne_bot L hp hA), map_span_natCast_eq]
-
-p2m_export "ValuationSubring" "adicValuation_natCast_eq_exp_neg_ramificationIdx"
-
-theorem dvd_ramificationIdx_of_valuation_pow_eq (hp : p.Prime) (hA : A.LiesOverPrime p)
-    (z : L) {m a : ℕ} (hm : 0 < m) (hcop : Nat.Coprime a m)
-    (hval : A.valuation (algebraMap L (AlgebraicClosure ℚ) z) ^ m =
-      A.valuation (p : AlgebraicClosure ℚ) ^ a) :
-    m ∣ Ideal.ramificationIdx' (Ideal.span {(p : ℤ)}) (A.primeBelow L) := by
-  set e := Ideal.ramificationIdx' (Ideal.span {(p : ℤ)}) (A.primeBelow L) with he
-  set w := (A.heightOneSpectrumBelow L hp hA).valuation L with hw
-  have hequiv := A.isEquiv_valuation_comap_adicValuation L hp hA
-
-  have hval' : w (z ^ m) = w ((p : L) ^ a) := by
-    refine (hequiv.eq_iff).mp ?_
-    simp only [Valuation.comap_apply, map_pow, map_natCast]
-    exact hval
-  rw [map_pow, map_pow, hw, A.adicValuation_natCast_eq_exp_neg_ramificationIdx L hp hA,
-    ← he, ← WithZero.exp_nsmul] at hval'
-  have hz0 : (A.heightOneSpectrumBelow L hp hA).valuation L z ≠ 0 := by
-    intro h0
-    rw [h0, zero_pow hm.ne'] at hval'
-    exact WithZero.exp_ne_zero hval'.symm
-  rw [← WithZero.exp_log hz0, ← WithZero.exp_nsmul, WithZero.exp_inj, nsmul_eq_mul, nsmul_eq_mul,
-    mul_neg] at hval'
-
-  have hdvd : (m : ℤ) ∣ (a : ℤ) * (e : ℤ) := by
-    rw [← dvd_neg, ← hval']
-    exact dvd_mul_right _ _
-  have hdvd' : m ∣ a * e := by exact_mod_cast hdvd
-  exact hcop.symm.dvd_of_dvd_mul_left hdvd'
-
-end Ramification
 p2m_reactivate "FermatProofs.S_ValuationSubring_exists_ideal_ringOfIntegers_inertia_eq_map_restrictNormalHom_of_isGalois.B6Inertia"
 
 section General
@@ -344,12 +231,6 @@ private theorem _root_.ValuationSubring.mem_center_iff {b : integralClosure ℤ 
 
 p2m_export "ValuationSubring" "mem_center_iff"
 scoped instance center_isPrime : A.center.IsPrime := Ideal.IsPrime.comap _
-
-theorem natCast_mem_center (hA : A.LiesOverPrime p) :
-    (p : integralClosure ℤ (AlgebraicClosure ℚ)) ∈ A.center := by
-  rw [mem_center_iff, ← mem_nonunits_iff]
-  simp at hA ⊢
-  exact hA
 
 private theorem _root_.ValuationSubring.valuation_eq_one_of_notMem_center {s : integralClosure ℤ (AlgebraicClosure ℚ)}
     (hs : s ∉ A.center) : A.valuation s = 1 :=
@@ -1217,40 +1098,6 @@ theorem algebraMap_mem_pow_ramificationIdx_mul (Q : Ideal B) (hQ : Q.IsPrime) (h
     exact hpownle (Ideal.dvd_iff_le.mp this)
 
 end transport
-
-theorem exists_valuation_eq_zpow (P : ValuationSubring (AlgebraicClosure ℚ))
-    (M : Type) [Field M] [NumberField M] [Algebra M (AlgebraicClosure ℚ)]
-    (Q : Ideal (𝓞 M)) [hQm : Q.IsMaximal] (hQ0 : Q ≠ ⊥)
-    (hQle : ∀ x : 𝓞 M, P.valuation (algebraMap M (AlgebraicClosure ℚ) x) ≤ 1)
-    (hQlt : ∀ x : 𝓞 M, x ∈ Q ↔ P.valuation (algebraMap M (AlgebraicClosure ℚ) x) < 1)
-    (π : 𝓞 M) (hπ : π ∈ Q) (hπ2 : π ∉ Q ^ 2) (z : M) (hz : z ≠ 0) :
-    ∃ k : ℤ, P.valuation (algebraMap M (AlgebraicClosure ℚ) z) = P.valuation (algebraMap M (AlgebraicClosure ℚ) π) ^ k := by
-
-  obtain ⟨⟨a, b'⟩, hab⟩ := IsLocalization.surj (nonZeroDivisors (𝓞 M)) (S := M) z
-  set b : 𝓞 M := (b' : 𝓞 M) with hbdef
-  have hb0 : b ≠ 0 := nonZeroDivisors.ne_zero b'.2
-  have hbM0 : algebraMap (𝓞 M) M b ≠ 0 := fun h => hb0 ((IsFractionRing.injective (𝓞 M) M) (by rw [h, map_zero]))
-  have ha0 : a ≠ 0 := by
-    rintro rfl
-    apply hz
-    have : z * algebraMap (𝓞 M) M b = 0 := by simpa using hab
-    exact (mul_eq_zero.mp this).resolve_right hbM0
-  obtain ⟨na, hna, hna'⟩ := exists_mem_pow_not_mem_pow_succ hQm.isPrime hQ0 ha0
-  obtain ⟨nb, hnb, hnb'⟩ := exists_mem_pow_not_mem_pow_succ hQm.isPrime hQ0 hb0
-  have hva := ValuationSubring.valuation_eq_valuation_pow_of_mem_pow_of_not_mem_pow_succ P M Q hQle hQlt π hπ hπ2 na a hna hna'
-  have hvb := ValuationSubring.valuation_eq_valuation_pow_of_mem_pow_of_not_mem_pow_succ P M Q hQle hQlt π hπ hπ2 nb b hnb hnb'
-  have hπv0 : P.valuation (algebraMap M (AlgebraicClosure ℚ) π) ≠ 0 := by
-    rw [Valuation.ne_zero_iff, map_ne_zero_iff _ (algebraMap M (AlgebraicClosure ℚ)).injective]
-    intro h
-    apply hπ2
-    have : π = 0 := by exact_mod_cast h
-    simp [this]
-  refine ⟨(na : ℤ) - (nb : ℤ), ?_⟩
-  have hz' : algebraMap M (AlgebraicClosure ℚ) z =
-      algebraMap M (AlgebraicClosure ℚ) a / algebraMap M (AlgebraicClosure ℚ) b := by
-    rw [eq_div_iff ((map_ne_zero_iff _ (algebraMap M (AlgebraicClosure ℚ)).injective).mpr hbM0), ← map_mul]
-    congr 1
-  rw [hz', map_div₀, hva, hvb, zpow_sub₀ hπv0, zpow_natCast, zpow_natCast]
 
 section InertiaFieldValuation
 

@@ -25,13 +25,6 @@ theorem map_map {W₁ W₂ W₃ : X.Opens} (i : W₁ ⟶ W₂) (j : W₂ ⟶ W�
 theorem map_self {W : X.Opens} (i : W ⟶ W) (y : Γ(M, W)) : M.presheaf.map i.op y = y := by
   rw [Subsingleton.elim i (𝟙 W), op_id, M.presheaf.map_id]; rfl
 
-theorem fmap_map {W₁ W₂ W₃ : X.Opens} (i : W₁ ⟶ W₂) (j : W₂ ⟶ W₃) (k : W₁ ⟶ W₃) (g : Γ(X, W₃)) :
-    X.presheaf.map i.op (X.presheaf.map j.op g) = X.presheaf.map k.op g := by
-  rw [Subsingleton.elim k (i ≫ j), op_comp, X.presheaf.map_comp]; rfl
-
-theorem fmap_self {W : X.Opens} (i : W ⟶ W) (g : Γ(X, W)) : X.presheaf.map i.op g = g := by
-  rw [Subsingleton.elim i (𝟙 W), op_id, X.presheaf.map_id]; rfl
-
 theorem bijective_map_of_eq {W₁ W₂ : X.Opens} (h : W₁ = W₂) (i : W₁ ⟶ W₂) :
     Function.Bijective (M.presheaf.map i.op) := by
   subst h
@@ -226,8 +219,6 @@ def ofFun' (W : Z.Opens) (x : Γ((O : Scheme.{u}), O.ι ⁻¹ᵁ W)) : Γ(OO O, 
 
 @[scoped simp] theorem toFun'_ofFun' (W : Z.Opens) (x : Γ((O : Scheme.{u}), O.ι ⁻¹ᵁ W)) :
     toFun' O W (ofFun' O W x) = x := rfl
-
-theorem toFun'_injective (W : Z.Opens) : Function.Injective (toFun' O W) := fun _ _ h => h
 
 theorem toFun'_smul (W : Z.Opens) (g : Γ(Z, W)) (x : Γ(OO O, W)) :
     toFun' O W (g • x) = O.ι.app W g * toFun' O W x := rfl

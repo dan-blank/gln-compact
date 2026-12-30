@@ -1,7 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCurve.DefectCoefficientsVanish
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCurve.EquationOfDefectVanishing
 namespace FermatProofs.S_TateCurve_equation_pointX_pointY
-attribute [-simp] TateCurve.cauchyMulInt_zero TateCurve.cauchyMulInt3_zero TateCurve.tent_one TateCurve.zpowSubInv_zero TateCurve.cauchyMulInt_one TateCurve.tent_zero TateCurve.Fz_zero FLT.DivisorConvolution.sigma_zero_right FLT.DivisorConvolution.sigma_one_right FLT.DivisorConvolution.sigmaConv_one FLT.DivisorConvolution.sigmaConv_zero
+attribute [-simp] TateCurve.tent_one TateCurve.zpowSubInv_zero TateCurve.tent_zero TateCurve.Fz_zero
 
 open TateCurve
 open scoped NNReal

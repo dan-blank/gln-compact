@@ -44,36 +44,6 @@ def productionPins : CarrierPins F :=
       @ProbabilityTheory.cond _ (adeleBorel (𝓞 F) F) (adelicAddHaar (𝓞 F) F) (adelicBox F) :=
   rfl
 
-theorem isHaarMeasure_productionPins_μ :
-    @Measure.IsHaarMeasure _ _ _ (productionPins F).mS (productionPins F).μ :=
-  isHaarMeasure_productionPinsOf_μ F _ _ _ _
-
-theorem isProbabilityMeasure_productionPins_ν :
-    @IsProbabilityMeasure _ (productionPins F).nS (productionPins F).ν :=
-  isProbabilityMeasure_productionPinsOf_ν F _ _ _ _
-    (adelicAddHaar_adelicBox_pos F).ne' (adelicAddHaar_adelicBox_lt_top F).ne
-
-theorem measurableSet_productionPins_D :
-    @MeasurableSet _ (productionPins F).mS (productionPins F).D := by
-  let := glBorel (Fin 2) (𝓞 F) F
-  have := borelSpace_glBorel (Fin 2) (𝓞 F) F
-  exact measurableSet_centreCutSiegelSet (F := F) (1/2) 1 (1/2) 2
-
-theorem productionPins_μ_D_pos_lt_top :
-    (letI := (productionPins F).mS;
-      0 < (productionPins F).μ (productionPins F).D ∧
-        (productionPins F).μ (productionPins F).D < ⊤) :=
-  adelicGLHaar_centreCutSiegelSet_pos_lt_top (F := F)
-    (by norm_num) (by norm_num) one_ne_zero (by norm_num) (by norm_num) (by norm_num)
-
-theorem productionPins_μ_D_pos :
-    (letI := (productionPins F).mS; 0 < (productionPins F).μ (productionPins F).D) :=
-  (productionPins_μ_D_pos_lt_top F).1
-
-theorem productionPins_μ_D_lt_top :
-    (letI := (productionPins F).mS; (productionPins F).μ (productionPins F).D < ⊤) :=
-  (productionPins_μ_D_pos_lt_top F).2
-
 end AutomorphicForm
 
 end

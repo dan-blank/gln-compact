@@ -407,38 +407,6 @@ def evalPoints (φ : Hom F G) : Points F S J →+ Points G S J :=
 theorem val_evalPoints (φ : Hom F G) (x : Points F S J) (i : Fin h) :
     (φ.evalPoints x).val i = adicEval J x.val (φ.toPowerSeries i) := rfl
 
-theorem evalPoints_id (x : Points F S J) : (Hom.id F).evalPoints x = x := by
-  ext i
-  exact adicEval_X J x.val i
-
-theorem evalPoints_comp (ψ : Hom G H) (φ : Hom F G) (x : Points F S J) :
-    (ψ.comp φ).evalPoints x = ψ.evalPoints (φ.evalPoints x) := by
-  ext i
-  exact adicEval_subst J x.mem_radical φ.hasSubst_toPowerSeries (ψ.toPowerSeries i)
-
-theorem evalPoints_zero (x : Points F S J) : (0 : Hom F G).evalPoints x = 0 := by
-  ext i
-  show adicEval J x.val (0 : MvPowerSeries (Fin g) R) = 0
-  rw [← coe_adicEvalAlgHom J x.mem_radical, map_zero]
-
-theorem evalPoints_add [IsComm G] (φ ψ : Hom F G) (x : Points F S J) :
-    (φ + ψ).evalPoints x = φ.evalPoints x + ψ.evalPoints x := by
-  ext i
-  exact adicEval_subst_elim G J x.mem_radical φ.constantCoeff_eq_zero ψ.constantCoeff_eq_zero i
-
-theorem evalPoints_one (x : Points F S J) : Hom.evalPoints (1 : End F) x = x :=
-  evalPoints_id x
-
-theorem evalPoints_mul (φ ψ : End F) (x : Points F S J) :
-    Hom.evalPoints (φ * ψ) x = Hom.evalPoints φ (Hom.evalPoints ψ x) :=
-  evalPoints_comp φ ψ x
-
-theorem evalPoints_natCast [IsComm F] (n : ℕ) (x : Points F S J) :
-    Hom.evalPoints (n : End F) x = n • x := by
-  ext i
-  show adicEval J x.val (Hom.toPowerSeries (n : End F) i) = (n • x).val i
-  rw [End.toPowerSeries_natCast F n, Points.val_nsmul]
-
 end Hom
 
 namespace Points
@@ -472,12 +440,6 @@ namespace Hom
 variable {F : MvFormalGroup g R} {G : MvFormalGroup h R}
   {S : Type*} [CommRing S] [Algebra R S] {J : Ideal S} [IsAdicComplete J S]
   {S' : Type*} [CommRing S'] [Algebra R S'] {J' : Ideal S'} [IsAdicComplete J' S']
-
-theorem evalPoints_map (ψ : Hom F G) (φ : S →ₐ[R] S') (hJ : J.FG)
-    (hφ : ∀ s ∈ J, φ s ∈ J'.radical) (x : Points F S J) :
-    ψ.evalPoints (Points.map φ hJ hφ x) = Points.map φ hJ hφ (ψ.evalPoints x) := by
-  ext i
-  exact (map_adicEval J J' φ hJ hφ x.mem_radical (ψ.toPowerSeries i)).symm
 
 end Hom
 

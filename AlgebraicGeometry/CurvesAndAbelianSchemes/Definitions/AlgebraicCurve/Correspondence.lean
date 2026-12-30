@@ -141,10 +141,6 @@ theorem correspondence_apply (D : Divisor K F) :
     correspondence φ ψ hφ hψ D = pushforwardAlong ψ hψ (pullbackAlong φ hφ D) :=
   rfl
 
-theorem degree_correspondence (hFI : FundamentalIdentityAlong K φ hφ) (D : Divisor K F) :
-    Divisor.degree (correspondence φ ψ hφ hψ D) = (finrankAlong K φ : ℤ) * Divisor.degree D := by
-  rw [correspondence_apply, degree_pushforwardAlong, degree_pullbackAlong φ hφ hFI]
-
 theorem correspondence_mem_degZero (hFI : FundamentalIdentityAlong K φ hφ) {D : Divisor K F}
     (hD : D ∈ degZero (K := K) (F := F)) :
     correspondence φ ψ hφ hψ D ∈ degZero (K := K) (F := F) :=
@@ -227,24 +223,6 @@ theorem Place.ord_restrictAlong (φ : F →ₐ[K] F') (hφ : φ.toRingHom.IsInte
   have := isIntegral_along φ hφ
   exact w.ord_restrict f
 
-theorem Divisor.pullbackAlong_apply [HasPrincipalDivisors K F'] (φ : F →ₐ[K] F')
-    (hφ : φ.toRingHom.IsIntegral) (D : Divisor K F) (w : Place K F') :
-    Divisor.pullbackAlong φ hφ D w
-      = Place.ramificationIndexAlong φ w * D (w.restrictAlong φ hφ) := by
-  let := algebraAlong φ
-  have := isScalarTower_along φ
-  have := isIntegral_along φ hφ
-  exact Divisor.pullback_apply D w
-
-theorem Divisor.pushforwardAlong_single (φ : F →ₐ[K] F') (hφ : φ.toRingHom.IsIntegral)
-    (w : Place K F') (n : ℤ) :
-    Divisor.pushforwardAlong φ hφ (Finsupp.single w n)
-      = Finsupp.single (w.restrictAlong φ hφ) (n * w.inertiaDegAlong φ hφ) := by
-  let := algebraAlong φ
-  have := isScalarTower_along φ
-  have := isIntegral_along φ hφ
-  exact Divisor.pushforward_single w n
-
 end AlongPlaces
 
 end AlgebraicCurve
@@ -255,12 +233,6 @@ variable {K F F₁ Z : Type*} [Field K] [Field F] [Field F₁] [Field Z]
   [Algebra K F] [Algebra K F₁] [Algebra K Z]
 
 namespace Place
-
-theorem restrictAlong_congr {φ φ' : F →ₐ[K] F₁} (h : φ = φ')
-    (hφ : φ.toRingHom.IsIntegral) (hφ' : φ'.toRingHom.IsIntegral) (w : Place K F₁) :
-    w.restrictAlong φ hφ = w.restrictAlong φ' hφ' := by
-  subst h
-  rfl
 
 section Fiber
 
@@ -281,16 +253,6 @@ theorem mem_fiberAlong {u : F₁ →ₐ[K] Z} {hu : u.toRingHom.IsIntegral} {w�
   have := isIntegral_along u hu
   exact Place.mem_fiber
 
-theorem _root_.AlgebraicCurve.Divisor.pullbackAlong_single (u : F₁ →ₐ[K] Z)
-    (hu : u.toRingHom.IsIntegral) (w₁ : Place K F₁) (n : ℤ) :
-    Divisor.pullbackAlong u hu (Finsupp.single w₁ n)
-      = ∑ W ∈ fiberAlong u hu w₁,
-          Finsupp.single W (n * W.ramificationIndexAlong u) := by
-  let := algebraAlong u
-  have := isScalarTower_along u
-  have := isIntegral_along u hu
-  exact Divisor.pullback_single w₁ n
-
 end Fiber
 
 end Place
@@ -298,18 +260,6 @@ end Place
 end AlgebraicCurve
 
 namespace AlgebraicCurve
-
-section AlongTransport
-
-variable {K F F₁ : Type*} [Field K] [Field F] [Field F₁] [Algebra K F] [Algebra K F₁]
-
-variable (K) in
-
-def SeparableAlong (φ : F →ₐ[K] F₁) : Prop :=
-  letI := algebraAlong φ
-  Algebra.IsSeparable F F₁
-
-end AlongTransport
 
 end AlgebraicCurve
 

@@ -25,16 +25,6 @@ variable {X₀ X₁ X₂ X₃ : Scheme.{u}}
 noncomputable def τ (f : X₀ ⟶ X₁) (g : X₁ ⟶ X₂) (m : X₀ ⟶ X₂) (e : f ≫ g = m) : pullback g ⋙ pullback f ≅ pullback m :=
   pullbackComp f g ≪≫ pullbackCongr e
 
-theorem τ_hom_app (f : X₀ ⟶ X₁) (g : X₁ ⟶ X₂) (m : X₀ ⟶ X₂) (e : f ≫ g = m) (M : X₂.Modules) :
-    (τ f g m e).hom.app M = (pullbackComp f g).hom.app M ≫ eqToHom (by rw [e]) := by
-  subst e
-  simp [τ, pullbackCongr]
-
-theorem τ_inv_app (f : X₀ ⟶ X₁) (g : X₁ ⟶ X₂) (m : X₀ ⟶ X₂) (e : f ≫ g = m) (M : X₂.Modules) :
-    (τ f g m e).inv.app M = eqToHom (by rw [e]) ≫ (pullbackComp f g).inv.app M := by
-  subst e
-  simp [τ, pullbackCongr]
-
 noncomputable def sqIso {W X Y Z : Scheme.{u}} {f : W ⟶ X} {g : X ⟶ Z} {h : W ⟶ Y} {k : Y ⟶ Z}
     (e : f ≫ g = h ≫ k) : pullback g ⋙ pullback f ≅ pullback k ⋙ pullback h :=
   pullbackComp f g ≪≫ pullbackCongr e ≪≫ (pullbackComp h k).symm
@@ -222,47 +212,6 @@ def chosenPullback {T T₁ T₂ : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)
     (ψ₁ : SchemeHomOver t₁ t) (ψ₂ : SchemeHomOver t₂ t) :
     (chosenPullback c ψ₁ ψ₂).p₂ = baseChangeSnd c (pr₂ ψ₁ ψ₂) := rfl
 
-def chosenPullback₃ {T T' : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)} {t' : T' ⟶ Spec (CommRingCat.of R)}
-    (ψ : SchemeHomOver t' t) :
-    ChosenPullback₃ (chosenPullback c ψ ψ) (chosenPullback c ψ ψ) (chosenPullback c ψ ψ) where
-  chosenPullback := chosenPullback c (pr₂ ψ ψ) (pr₁ ψ ψ)
-  p := baseChangeSnd c (postComp (postComp ψ (pr₁ ψ ψ)) (pr₁ (pr₂ ψ ψ) (pr₁ ψ ψ)))
-  p₁ := baseChangeSnd c (postComp (pr₁ ψ ψ) (pr₁ (pr₂ ψ ψ) (pr₁ ψ ψ)))
-  p₃ := baseChangeSnd c (postComp (pr₂ ψ ψ) (pr₂ (pr₂ ψ ψ) (pr₁ ψ ψ)))
-  l :=
-    { f := baseChangeSnd c
-        ⟨pullback.lift ((pr₁ (pr₂ ψ ψ) (pr₁ ψ ψ)).1 ≫ (pr₁ ψ ψ).1) ((pr₂ (pr₂ ψ ψ) (pr₁ ψ ψ)).1 ≫ (pr₂ ψ ψ).1)
-          (by
-            have hT₂ : pullback.fst ψ.1 ψ.1 ≫ ψ.1 = pullback.snd ψ.1 ψ.1 ≫ ψ.1 := pullback.condition
-            have hT₃ : pullback.fst (pullback.snd ψ.1 ψ.1) (pullback.fst ψ.1 ψ.1) ≫ pullback.snd ψ.1 ψ.1 =
-                pullback.snd (pullback.snd ψ.1 ψ.1) (pullback.fst ψ.1 ψ.1) ≫ pullback.fst ψ.1 ψ.1 :=
-              pullback.condition
-            simp only [pr₁_val, pr₂_val, Category.assoc]
-            rw [hT₂, ← Category.assoc, hT₃, Category.assoc, hT₂]),
-         by
-          simp only [pr₁_val, pr₂_val]
-          rw [← Category.assoc, pullback.lift_fst, Category.assoc]
-          rfl⟩
-      f_p₁ := by
-        change baseChangeSnd c _ ≫ baseChangeSnd c (pr₁ ψ ψ) = _
-        erw [baseChangeSnd_comp]; congr 1; exact Subtype.ext (pullback.lift_fst _ _ _)
-      f_p₂ := by
-        change baseChangeSnd c _ ≫ baseChangeSnd c (pr₂ ψ ψ) = _
-        erw [baseChangeSnd_comp]; congr 1; exact Subtype.ext (pullback.lift_snd _ _ _)
-      f_p := by
-        change baseChangeSnd c _ ≫ baseChangeSnd c (postComp ψ (pr₁ ψ ψ)) = _
-        erw [baseChangeSnd_comp]; congr 1
-        exact Subtype.ext (by
-          change pullback.lift _ _ _ ≫ pullback.fst _ _ ≫ ψ.1 = (pullback.fst _ _ ≫ pullback.fst _ _) ≫ ψ.1
-          rw [pullback.lift_fst_assoc, Category.assoc]
-          rfl) }
-  hp₁ := by
-    change baseChangeSnd c (pr₁ (pr₂ ψ ψ) (pr₁ ψ ψ)) ≫ baseChangeSnd c (pr₁ ψ ψ) = _
-    erw [baseChangeSnd_comp]
-  hp₃ := by
-    change baseChangeSnd c (pr₂ (pr₂ ψ ψ) (pr₁ ψ ψ)) ≫ baseChangeSnd c (pr₂ ψ ψ) = _
-    erw [baseChangeSnd_comp]
-
 end AlgebraicGeometry.RelPicard.DescentAux
 p2m_reactivate "FermatProofs.S_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_nonempty_iso_of_pullbackAlong_openCover_of_bijective_sections.AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_nonempty_iso_of_pullbackAlong_openCover_of_bijective_sections.AlgebraicGeometry.RelPicard FermatProofs.S_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_nonempty_iso_of_pullbackAlong_openCover_of_bijective_sections.AlgebraicGeometry.RelPicard.DescentAux"
 p2m_reactivate "FermatProofs.S_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_nonempty_iso_of_pullbackAlong_openCover_of_bijective_sections.AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_nonempty_iso_of_pullbackAlong_openCover_of_bijective_sections.AlgebraicGeometry.RelPicard"
@@ -318,18 +267,6 @@ def ofIso (A : RigData c ε t) (L' : (Limits.pullback c t).Modules) (e : L' ≅ 
   L := L'
   isInvertible := hL'
   α := (Scheme.Modules.pullback (rigSection c t ε)).mapIso e ≪≫ A.α
-
-lemma compatible_ofIso_iff {A B : RigData c ε t} {LA LB : (Limits.pullback c t).Modules} (eA : LA ≅ A.L) (eB : LB ≅ B.L)
-    (hA : Scheme.Modules.IsInvertible LA) (hB : Scheme.Modules.IsInvertible LB) (φ : LA ⟶ LB) :
-    Compat (A.ofIso LA eA hA) (B.ofIso LB eB hB) φ ↔ Compat A B (eA.inv ≫ φ ≫ eB.hom) := by
-  simp only [Compat, ofIso, Iso.trans_hom, Functor.mapIso_hom, Functor.map_comp, Category.assoc]
-  constructor
-  · intro h
-    rw [h, ← Functor.map_comp_assoc, Iso.inv_hom_id, CategoryTheory.Functor.map_id, Category.id_comp]
-  · intro h
-    rw [← cancel_epi ((Scheme.Modules.pullback (rigSection c t ε)).map eA.inv), ← Category.assoc,
-      ← Functor.map_comp] at *
-    simpa using h
 
 def rigNatIso {T' : Scheme.{u}} {t' : T' ⟶ Spec (CommRingCat.of R)} (ψ : SchemeHomOver t' t) :
     Scheme.Modules.pullback (baseChangeSnd c ψ) ⋙ Scheme.Modules.pullback (rigSection c t' ε) ≅
@@ -398,24 +335,6 @@ lemma exists_compatible_iso (A B : RigData c ε t) (h : Nonempty (A.L ≅ B.L)) 
   obtain ⟨φ, hφ⟩ := AlgebraicGeometry.RelPicard.RigidifiedLineBundle.exists_iso_map_pullback_rigSection_comp_eq
     R c ε t A.toRigidifiedLineBundle B.toRigidifiedLineBundle A.α B.α h.some
   exact ⟨φ, (compatible_iff_mapIso_trans_eq A B φ).mpr hφ⟩
-
-lemma compatible_iso_unique
-    (hH0 : ∀ (A : Type u) [CommRing A] [Algebra R A],
-      letI := Scheme.TwoAffineOpenCover.algebraOfHom
-        (Limits.pullback.snd c (Scheme.TwoAffineOpenCover.specMap R A)) ⊤
-      Function.Bijective (algebraMap A Γ(Limits.pullback c (Scheme.TwoAffineOpenCover.specMap R A), ⊤)))
-    (A B : RigData c ε t) (φ ψ : A.L ≅ B.L) (hφ : Compat A B φ.hom) (hψ : Compat A B ψ.hom) : φ = ψ :=
-  AlgebraicGeometry.RelPicard.RigidifiedLineBundle.iso_eq_of_map_pullback_rigSection_comp_eq R c ε hH0 t
-    A.toRigidifiedLineBundle B.toRigidifiedLineBundle A.α B.α φ ψ ((compatible_iff_mapIso_trans_eq A B φ).mp hφ) ((compatible_iff_mapIso_trans_eq A B ψ).mp hψ)
-
-lemma compatible_hom_unique
-    (hH0 : ∀ (A : Type u) [CommRing A] [Algebra R A],
-      letI := Scheme.TwoAffineOpenCover.algebraOfHom
-        (Limits.pullback.snd c (Scheme.TwoAffineOpenCover.specMap R A)) ⊤
-      Function.Bijective (algebraMap A Γ(Limits.pullback c (Scheme.TwoAffineOpenCover.specMap R A), ⊤)))
-    (A B : RigData c ε t) (φ ψ : A.L ⟶ B.L) [IsIso φ] [IsIso ψ] (hφ : Compat A B φ) (hψ : Compat A B ψ) :
-    φ = ψ :=
-  congrArg Iso.hom (compatible_iso_unique hH0 A B (asIso φ) (asIso ψ) hφ hψ)
 
 end RigData
 p2m_reactivate "FermatProofs.S_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_nonempty_iso_of_pullbackAlong_openCover_of_bijective_sections.AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_nonempty_iso_of_pullbackAlong_openCover_of_bijective_sections.AlgebraicGeometry.RelPicard FermatProofs.S_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_nonempty_iso_of_pullbackAlong_openCover_of_bijective_sections.AlgebraicGeometry.RelPicard.DescentAux FermatProofs.S_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_nonempty_iso_of_pullbackAlong_openCover_of_bijective_sections.AlgebraicGeometry.RelPicard.DescentAux.RigData"
@@ -555,12 +474,6 @@ section bridge
 variable {c ε}
 variable {T T₁ T₂ : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)} {t₁ : T₁ ⟶ Spec (CommRingCat.of R)}
   {t₂ : T₂ ⟶ Spec (CommRingCat.of R)} (ψ₁ : SchemeHomOver t₁ t) (ψ₂ : SchemeHomOver t₂ t)
-
-lemma pr₁_comp : baseChangeSnd c (pr₁ ψ₁ ψ₂) ≫ baseChangeSnd c ψ₁ = baseChangeSnd c (postComp ψ₁ (pr₁ ψ₁ ψ₂)) :=
-  baseChangeSnd_comp c _ _
-
-lemma pr₂_comp : baseChangeSnd c (pr₂ ψ₁ ψ₂) ≫ baseChangeSnd c ψ₂ = baseChangeSnd c (postComp ψ₁ (pr₁ ψ₁ ψ₂)) := by
-  rw [baseChangeSnd_comp, ← postComp_pr₁_eq_postComp_pr₂]
 
 lemma pr₁_comp_val : (pr₁ ψ₁ ψ₂).1 ≫ ψ₁.1 = (postComp ψ₁ (pr₁ ψ₁ ψ₂)).1 := rfl
 

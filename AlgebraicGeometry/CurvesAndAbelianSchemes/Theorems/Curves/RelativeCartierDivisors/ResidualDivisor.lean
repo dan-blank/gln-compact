@@ -30,18 +30,6 @@ theorem eq_span_singleton_mul_colon (I : Ideal R) (f : R) (h : I ≤ span {f}) :
   · have := Submodule.mem_colon_singleton.mp hz
     rwa [smul_eq_mul, mul_comm] at this
 
-theorem span_singleton_mul_right_injective_of_mem {f : R} (hf : f ∈ nonZeroDivisors R)
-    {J J' : Ideal R} (h : span {f} * J = span {f} * J') : J = J' := by
-  suffices key : ∀ {A B : Ideal R}, span {f} * A ≤ span {f} * B → A ≤ B from
-    le_antisymm (key h.le) (key h.ge)
-  intro A B hAB z hz
-  obtain ⟨z', hz', e⟩ := span_singleton_mul_le_span_singleton_mul.mp hAB z hz
-  obtain rfl : z = z' := by
-    have := sub_eq_zero.mpr e
-    rw [← mul_sub] at this
-    exact sub_eq_zero.mp ((mem_nonZeroDivisors_iff_right.mp hf) _ (by rwa [mul_comm] at this))
-  exact hz'
-
 theorem map_colon_of_finite (M : Submonoid R) (S : Type*) [CommRing S] [Algebra R S]
     [IsLocalization M S] (I : Ideal R) {T : Set R} (hT : T.Finite) :
     (I.colon T).map (algebraMap R S) = (I.map (algebraMap R S)).colon (algebraMap R S '' T) := by
@@ -72,23 +60,6 @@ theorem map_colon_span_of_finite (M : Submonoid R) (S : Type*) [CommRing S] [Alg
       (I.map (algebraMap R S)).colon ((Ideal.span T).map (algebraMap R S)) := by
   rw [Ideal.colon_span, Ideal.map_span, Ideal.colon_span]
   exact map_colon_of_finite M S I hT
-
-theorem ker_mkQ_comp_toSpanSingleton (I : Ideal R) (f : R) :
-    LinearMap.ker (I.mkQ ∘ₗ LinearMap.toSpanSingleton R R f) = I.colon {f} := by
-  ext x
-  rw [LinearMap.mem_ker, LinearMap.comp_apply, LinearMap.toSpanSingleton_apply,
-    Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero, Submodule.mem_colon_singleton]
-
-theorem range_mkQ_comp_toSpanSingleton (I : Ideal R) (f : R) :
-    LinearMap.range (I.mkQ ∘ₗ LinearMap.toSpanSingleton R R f) =
-      Submodule.map I.mkQ (Ideal.span {f}) := by
-  rw [LinearMap.range_comp, ← LinearMap.span_singleton_eq_range]
-
-noncomputable def quotColonEquivMapSpan (I : Ideal R) (f : R) :
-    (R ⧸ I.colon {f}) ≃ₗ[R] ↥(Submodule.map I.mkQ (Ideal.span {f})) :=
-  Submodule.quotEquivOfEq _ _ (ker_mkQ_comp_toSpanSingleton I f).symm ≪≫ₗ
-    (I.mkQ ∘ₗ LinearMap.toSpanSingleton R R f).quotKerEquivRange ≪≫ₗ
-      LinearEquiv.ofEq _ _ (range_mkQ_comp_toSpanSingleton I f)
 
 end ring
 
@@ -1171,7 +1142,7 @@ end FermatProofs
 end
 section
 attribute [-instance] AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instNeg AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instSMulInt AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instAddCommGroup AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instAdd AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instSub AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instModuleCarrierObjOppositeOpensCarrierCarrierCommRingCatPresheafOpOpensTop AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instSMulCarrierObjOppositeOpensCarrierCarrierCommRingCatPresheafOpOpensTop AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instSMulNat AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instZero
-attribute [-simp] AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.sub_app AlgebraicGeometry.Scheme.IdealSheafData.sectionRestrict_restrictGlobalSections AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.add_app AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.mk.sizeOf_spec AlgebraicGeometry.Scheme.IdealSheafData.coe_resLE AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.smul_app AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.coe_ofLE_app AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.ideal_range AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.zero_app AlgebraicGeometry.Scheme.IdealSheafData.sectionRestrict_sectionRestrict AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.comp_app AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.neg_app AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.id_app AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.coe_mulRight_app AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.nsmul_app AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.mk.injEq AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.zsmul_app
+attribute [-simp] AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.sub_app AlgebraicGeometry.Scheme.IdealSheafData.sectionRestrict_restrictGlobalSections AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.add_app AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.mk.sizeOf_spec AlgebraicGeometry.Scheme.IdealSheafData.coe_resLE AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.smul_app AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.coe_ofLE_app AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.ideal_range AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.zero_app AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.comp_app AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.neg_app AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.id_app AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.coe_mulRight_app AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.nsmul_app AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.mk.injEq AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.zsmul_app
 
 set_option autoImplicit false
 

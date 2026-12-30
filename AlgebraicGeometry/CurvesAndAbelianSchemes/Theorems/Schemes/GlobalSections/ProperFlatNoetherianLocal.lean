@@ -322,10 +322,6 @@ def τ {I J : Ideal A} (h : I ≤ J) : XI p J ⟶ XI p I :=
 
 @[scoped simp] lemma τ_ι {I J : Ideal A} (h : I ≤ J) : τ p h ≫ ι p I = ι p J := pullback.lift_fst _ _ _
 
-@[scoped simp] lemma thickeningTransition_comp_structureMap {I J : Ideal A} (h : I ≤ J) :
-    τ p h ≫ pI p I = pI p J ≫ Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor h)) :=
-  pullback.lift_snd _ _ _
-
 def ρ {I J : Ideal A} (h : I ≤ J) : Γ(XI p I, ⊤) →+* Γ(XI p J, ⊤) := ((τ p h).appTop).hom
 
 lemma presheaf_map_congr {Y : Scheme.{u}} {U V : Y.Opens} (i j : op U ⟶ op V) (s : Γ(Y, U)) :

@@ -58,14 +58,6 @@ def IsLevelPairingValue (𝓛 : A.Modules) (n : ℕ) (x y : Pt f) (c : k) : Prop
 
 variable (hc : L.IsCommutative)
 
-def IsRiemannForm (𝓛 : A.Modules) (ℓ : ℕ) [Fact ℓ.Prime] (ζ : ℕ → k)
-    (e : TateModule ℓ (L.AlgPoints hc k) →ₗ[ℤ_[ℓ]] TateModule ℓ (L.AlgPoints hc k) →ₗ[ℤ_[ℓ]] ℤ_[ℓ]) : Prop :=
-  ∀ (n : ℕ) (a b : TateModule ℓ (L.AlgPoints hc k)),
-    IsLevelPairingValue f L 𝓛 (ℓ ^ n)
-      (RelativeGroupLaw.AlgPoints.toPoint ((a : ℕ → L.AlgPoints hc k) n))
-      (RelativeGroupLaw.AlgPoints.toPoint ((b : ℕ → L.AlgPoints hc k) n))
-      (ζ n ^ (e a b).appr n)
-
 end AlgebraicGeometry.RiemannForm
 
 end

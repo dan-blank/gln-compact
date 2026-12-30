@@ -53,21 +53,6 @@ theorem unitAutSection_refl (W : Y.Opens) :
     unitAutSection W (Iso.refl _) = 1 := by
   rw [unitAutSection_eq, unitEndApp_refl, map_one]
 
-theorem unitAutSection_symm_mul (W : Y.Opens)
-    (e : SheafOfModules.unit (W : Scheme.{u}).ringCatSheaf ≅ SheafOfModules.unit (W : Scheme.{u}).ringCatSheaf) :
-    unitAutSection W e.symm * unitAutSection W e = 1 := by
-  rw [← unitAutSection_trans, Iso.symm_self_id, unitAutSection_refl]
-
-theorem unitAutSection_mul_symm (W : Y.Opens)
-    (e : SheafOfModules.unit (W : Scheme.{u}).ringCatSheaf ≅ SheafOfModules.unit (W : Scheme.{u}).ringCatSheaf) :
-    unitAutSection W e * unitAutSection W e.symm = 1 := by
-  rw [← unitAutSection_trans, Iso.self_symm_id, unitAutSection_refl]
-
-theorem isUnit_unitAutSection (W : Y.Opens)
-    (e : SheafOfModules.unit (W : Scheme.{u}).ringCatSheaf ≅ SheafOfModules.unit (W : Scheme.{u}).ringCatSheaf) :
-    IsUnit (unitAutSection W e) :=
-  ⟨⟨_, _, unitAutSection_mul_symm W e, unitAutSection_symm_mul W e⟩, rfl⟩
-
 end AlgebraicGeometry.Scheme.Modules
 
 namespace UnitAutSectionTransition
@@ -121,23 +106,6 @@ lemma assoc_app'' {W : Scheme.{u}} (f : T' ⟶ T) (g : T ⟶ W) (h : W ⟶ A') (
   have h4 := congrArg Iso.hom h3
   simpa [α, β, γ, δ, η, eqToIso] using h4
 
-lemma comp_congr_right (f : T' ⟶ T) {g g' : T ⟶ A'} (H : g = g') (N : A'.Modules) :
-    (pullbackComp f g).inv.app N ≫ eqToHom (by rw [H]) ≫ (pullbackComp f g').hom.app N =
-      eqToHom (by rw [H]) := by
-  subst H; simp
-
-lemma comp_congr_left {f f' : T' ⟶ T} (H : f = f') (g : T ⟶ A') (N : A'.Modules) :
-    (pullbackComp f g).inv.app N ≫
-        eqToHom (show (Scheme.Modules.pullback f).obj ((Scheme.Modules.pullback g).obj N) =
-          (Scheme.Modules.pullback f').obj ((Scheme.Modules.pullback g).obj N) by rw [H]) =
-      eqToHom (by rw [H]) ≫ (pullbackComp f' g).inv.app N := by
-  subst H; simp
-
-lemma congr_unit {f f' : T' ⟶ T} (H : f = f') :
-    (pullbackCongr H).hom.app (SheafOfModules.unit T.ringCatSheaf) ≫ (pullbackUnitIso f').hom =
-      (pullbackUnitIso f).hom := by
-  subst H; simp [pullbackCongr]
-
 lemma congr_nat {f f' : T' ⟶ T} (H : f = f') {M N : T.Modules} (φ : M ⟶ N) :
     (pullbackCongr H).hom.app M ≫ (Scheme.Modules.pullback f').map φ =
       (Scheme.Modules.pullback f).map φ ≫ (pullbackCongr H).hom.app N := by
@@ -188,15 +156,9 @@ variable (W : Y.Opens)
 
 theorem unitIsoSection_trans : unitIsoSection W (E ≪≫ E') = unitIsoSection W E * unitIsoSection W E' := unitAutSection_trans W E E'
 
-theorem isUnit_unitIsoSection : IsUnit (unitIsoSection W E) := isUnit_unitAutSection W E
-
 theorem unitIsoSection_eq : unitIsoSection W E = W.topIso.hom.hom (unitEndApp W E 1) := rfl
 
 end UnitAutSectionModules
-
-lemma presheaf_map_op_apply_eq {U V : Y.Opens} (f g : U ⟶ V) (x : Y.presheaf.obj (op V)) :
-    (Y.presheaf.map f.op).hom x = (Y.presheaf.map g.op).hom x := by
-  rw [Subsingleton.elim f g]
 
 lemma presheaf_comp_apply_eq {U V V' W : Y.Opens} (f : V ⟶ U) (g : W ⟶ V) (f' : V' ⟶ U) (g' : W ⟶ V')
     (x : Y.presheaf.obj (op U)) :
@@ -318,9 +280,6 @@ theorem θ_mul (W : Y.Opens) (a b c : 𝒱.ι) (ha : W ≤ 𝒱.U a) (hb hb' : W
     θ τ W a b ha hb * θ τ W b c hb' hc = θ τ W a c ha hc := by
   rw [θ, θ, θ, show τ.restrict hb' = τ.restrict hb from rfl, ← unitIsoSection_trans, symm_trans_trans_symm_trans]
 
-theorem isUnit_transition (s : 𝒱.Idx 1) : IsUnit (τ.transition s) := by
-  rw [transition_eq_θ]; exact isUnit_unitIsoSection _ _
-
 theorem cocycle (r : 𝒱.Idx 2) :
     (Y.presheaf.map (homOfLE (𝒱.inter_le_inter_face r 2)).op).hom (τ.transition (𝒱.face r 2)) *
         (Y.presheaf.map (homOfLE (𝒱.inter_le_inter_face r 0)).op).hom (τ.transition (𝒱.face r 0)) =
@@ -335,12 +294,6 @@ p2m_open "AlgebraicGeometry.Scheme.Modules FermatProofs.S_AlgebraicGeometry_Sche
 
 section generic
 variable {Y Y' : Scheme.{u}} (𝓜 : Y.Modules) (h : Y' ⟶ Y)
-
-theorem genRestrict_congr_k {V B : Scheme.{u}} (ι : V ⟶ Y) (j : B ⟶ Y) {k k' : B ⟶ V} (H : k = k')
-    (e : k ≫ ι = j) (e' : k' ≫ ι = j)
-    (τc : (Scheme.Modules.pullback ι).obj 𝓜 ≅ SheafOfModules.unit V.ringCatSheaf) :
-    genRestrict 𝓜 ι j k e τc = genRestrict 𝓜 ι j k' e' τc := by
-  subst H; rfl
 
 set_option backward.isDefEq.respectTransparency false in
 
@@ -386,10 +339,6 @@ p2m_open "AlgebraicGeometry.Scheme.Modules FermatProofs.S_AlgebraicGeometry_Sche
 section isoAlgebra
 variable {C D : Type*} [Category C] [Category D] (F : C ⥤ D)
 
-lemma trans_symm_trans_trans {A B U U' : C} (c : A ≅ B) (G₀ : B ≅ U) (G₁ : B ≅ U') :
-    (c ≪≫ G₀).symm ≪≫ (c ≪≫ G₁) = G₀.symm ≪≫ G₁ := by
-  apply Iso.ext; simp
-
 lemma conj_trans_conj_eq_refl {I : C} {U : D} (ε : F.obj I ≅ U) {M : C} (Ra Rb : M ≅ I) :
     (ε.symm ≪≫ F.mapIso (Rb.symm ≪≫ Ra) ≪≫ ε) ≪≫ (ε.symm ≪≫ F.mapIso (Ra.symm ≪≫ Rb) ≪≫ ε) = Iso.refl _ := by
   apply Iso.ext
@@ -408,9 +357,6 @@ theorem unitIsoSection_eq_one_of_eq_refl (W : X.Opens)
 theorem unitIsoSection_symm_self (W : X.Opens) {A : (W : Scheme.{u}).Modules}
     (G : A ≅ SheafOfModules.unit (W : Scheme.{u}).ringCatSheaf) : unitIsoSection W (G.symm ≪≫ G) = 1 :=
   unitIsoSection_eq_one_of_eq_refl W _ (Iso.symm_self_id G)
-
-lemma topIso_hom_inv_apply (U : X.Opens) (x : Γ(X, U)) : U.topIso.hom.hom (U.topIso.inv.hom x) = x := by
-  rw [← RingHom.comp_apply, ← CommRingCat.hom_comp, Iso.inv_hom_id, CommRingCat.hom_id, RingHom.id_apply]
 
 theorem unitIsoSection_resLE (h : X ⟶ Y) {W : Y.Opens} {W' : X.Opens} (hle : W' ≤ h ⁻¹ᵁ W)
     (E : @Iso ((W : Scheme.{u}).Modules) _ (SheafOfModules.unit (W : Scheme.{u}).ringCatSheaf)
@@ -606,7 +552,7 @@ end S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_exists_refinement_tran
 end FermatProofs
 end
 section
-attribute [-simp] AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_neg AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_zero AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_sub AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_add
+attribute [-simp] AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_zero AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_sub AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_add
 
 set_option autoImplicit false
 
@@ -680,33 +626,10 @@ theorem unitEndApp_trans (W : Y.Opens)
   simp only [unitEndApp, Iso.trans_hom, SheafOfModules.comp_val, PresheafOfModules.comp_app]
   rfl
 
-theorem unitEndApp_refl (W : Y.Opens) (x : (W : Scheme.{u}).presheaf.obj (op ⊤)) : unitEndApp W (Iso.refl _) x = x := by
-  simp only [unitEndApp, Iso.refl_hom, SheafOfModules.id_val, PresheafOfModules.id_app]
-  rfl
-
 theorem unitAutSection_trans (W : Y.Opens)
     (e e' : SheafOfModules.unit (W : Scheme.{u}).ringCatSheaf ≅ SheafOfModules.unit (W : Scheme.{u}).ringCatSheaf) :
     unitAutSection W (e ≪≫ e') = unitAutSection W e * unitAutSection W e' := by
   rw [unitAutSection_eq, unitAutSection_eq, unitAutSection_eq, ← map_mul, unitEndApp_trans, ← unitEndApp_mul, mul_one]
-
-theorem unitAutSection_refl (W : Y.Opens) :
-    unitAutSection W (Iso.refl _) = 1 := by
-  rw [unitAutSection_eq, unitEndApp_refl, map_one]
-
-theorem unitAutSection_symm_mul (W : Y.Opens)
-    (e : SheafOfModules.unit (W : Scheme.{u}).ringCatSheaf ≅ SheafOfModules.unit (W : Scheme.{u}).ringCatSheaf) :
-    unitAutSection W e.symm * unitAutSection W e = 1 := by
-  rw [← unitAutSection_trans, Iso.symm_self_id, unitAutSection_refl]
-
-theorem unitAutSection_mul_symm (W : Y.Opens)
-    (e : SheafOfModules.unit (W : Scheme.{u}).ringCatSheaf ≅ SheafOfModules.unit (W : Scheme.{u}).ringCatSheaf) :
-    unitAutSection W e * unitAutSection W e.symm = 1 := by
-  rw [← unitAutSection_trans, Iso.self_symm_id, unitAutSection_refl]
-
-theorem isUnit_unitAutSection (W : Y.Opens)
-    (e : SheafOfModules.unit (W : Scheme.{u}).ringCatSheaf ≅ SheafOfModules.unit (W : Scheme.{u}).ringCatSheaf) :
-    IsUnit (unitAutSection W e) :=
-  ⟨⟨_, _, unitAutSection_mul_symm W e, unitAutSection_symm_mul W e⟩, rfl⟩
 
 end AlgebraicGeometry.Scheme.Modules
 
@@ -761,23 +684,6 @@ lemma assoc_app'' {W : Scheme.{u}} (f : T' ⟶ T) (g : T ⟶ W) (h : W ⟶ A') (
   have h4 := congrArg Iso.hom h3
   simpa [α, β, γ, δ, η, eqToIso] using h4
 
-lemma comp_congr_right (f : T' ⟶ T) {g g' : T ⟶ A'} (H : g = g') (N : A'.Modules) :
-    (pullbackComp f g).inv.app N ≫ eqToHom (by rw [H]) ≫ (pullbackComp f g').hom.app N =
-      eqToHom (by rw [H]) := by
-  subst H; simp
-
-lemma comp_congr_left {f f' : T' ⟶ T} (H : f = f') (g : T ⟶ A') (N : A'.Modules) :
-    (pullbackComp f g).inv.app N ≫
-        eqToHom (show (Scheme.Modules.pullback f).obj ((Scheme.Modules.pullback g).obj N) =
-          (Scheme.Modules.pullback f').obj ((Scheme.Modules.pullback g).obj N) by rw [H]) =
-      eqToHom (by rw [H]) ≫ (pullbackComp f' g).inv.app N := by
-  subst H; simp
-
-lemma congr_unit {f f' : T' ⟶ T} (H : f = f') :
-    (pullbackCongr H).hom.app (SheafOfModules.unit T.ringCatSheaf) ≫ (pullbackUnitIso f').hom =
-      (pullbackUnitIso f).hom := by
-  subst H; simp [pullbackCongr]
-
 lemma congr_nat {f f' : T' ⟶ T} (H : f = f') {M N : T.Modules} (φ : M ⟶ N) :
     (pullbackCongr H).hom.app M ≫ (Scheme.Modules.pullback f').map φ =
       (Scheme.Modules.pullback f).map φ ≫ (pullbackCongr H).hom.app N := by
@@ -828,15 +734,9 @@ variable (W : Y.Opens)
 
 theorem unitIsoSection_trans : unitIsoSection W (E ≪≫ E') = unitIsoSection W E * unitIsoSection W E' := unitAutSection_trans W E E'
 
-theorem isUnit_unitIsoSection : IsUnit (unitIsoSection W E) := isUnit_unitAutSection W E
-
 theorem unitIsoSection_eq : unitIsoSection W E = W.topIso.hom.hom (unitEndApp W E 1) := rfl
 
 end UnitAutSectionModules
-
-lemma presheaf_map_op_apply_eq {U V : Y.Opens} (f g : U ⟶ V) (x : Y.presheaf.obj (op V)) :
-    (Y.presheaf.map f.op).hom x = (Y.presheaf.map g.op).hom x := by
-  rw [Subsingleton.elim f g]
 
 lemma presheaf_comp_apply_eq {U V V' W : Y.Opens} (f : V ⟶ U) (g : W ⟶ V) (f' : V' ⟶ U) (g' : W ⟶ V')
     (x : Y.presheaf.obj (op U)) :
@@ -958,9 +858,6 @@ theorem θ_mul (W : Y.Opens) (a b c : 𝒱.ι) (ha : W ≤ 𝒱.U a) (hb hb' : W
     θ τ W a b ha hb * θ τ W b c hb' hc = θ τ W a c ha hc := by
   rw [θ, θ, θ, show τ.restrict hb' = τ.restrict hb from rfl, ← unitIsoSection_trans, symm_trans_trans_symm_trans]
 
-theorem isUnit_transition (s : 𝒱.Idx 1) : IsUnit (τ.transition s) := by
-  rw [transition_eq_θ]; exact isUnit_unitIsoSection _ _
-
 theorem cocycle (r : 𝒱.Idx 2) :
     (Y.presheaf.map (homOfLE (𝒱.inter_le_inter_face r 2)).op).hom (τ.transition (𝒱.face r 2)) *
         (Y.presheaf.map (homOfLE (𝒱.inter_le_inter_face r 0)).op).hom (τ.transition (𝒱.face r 0)) =
@@ -975,12 +872,6 @@ p2m_open "AlgebraicGeometry.Scheme.Modules FermatProofs.S_AlgebraicGeometry_Sche
 
 section generic
 variable {Y Y' : Scheme.{u}} (𝓜 : Y.Modules) (h : Y' ⟶ Y)
-
-theorem genRestrict_congr_k {V B : Scheme.{u}} (ι : V ⟶ Y) (j : B ⟶ Y) {k k' : B ⟶ V} (H : k = k')
-    (e : k ≫ ι = j) (e' : k' ≫ ι = j)
-    (τc : (Scheme.Modules.pullback ι).obj 𝓜 ≅ SheafOfModules.unit V.ringCatSheaf) :
-    genRestrict 𝓜 ι j k e τc = genRestrict 𝓜 ι j k' e' τc := by
-  subst H; rfl
 
 set_option backward.isDefEq.respectTransparency false in
 
@@ -1190,7 +1081,7 @@ end S_AlgebraicGeometry_Scheme_Modules_unitAutSection_comap_refinement_eq_appLE
 end FermatProofs
 end
 section
-attribute [-simp] AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_neg AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_zero AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_sub AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_add
+attribute [-simp] AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_zero AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_sub AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_add
 
 set_option autoImplicit false
 
@@ -1343,7 +1234,7 @@ theorem AlgebraicGeometry.SmallExtension.IsFibreReading.appLE_of_comp_eq
 end
 section
 namespace FermatProofs.S_AlgebraicGeometry_SmallExtension_exists_isPicDeformationCocycle_pullback_eq_unitPullback
-attribute [-simp] AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_neg AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_zero AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_sub AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_add
+attribute [-simp] AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_zero AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_sub AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_add
 
 set_option autoImplicit false
 
@@ -1645,7 +1536,7 @@ end S_AlgebraicGeometry_SmallExtension_exists_isPicDeformationCocycle_pullback_e
 end FermatProofs
 end
 section
-attribute [-simp] AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_neg AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_zero AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_sub AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_add
+attribute [-simp] AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_zero AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_sub AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_add
 
 set_option autoImplicit false
 

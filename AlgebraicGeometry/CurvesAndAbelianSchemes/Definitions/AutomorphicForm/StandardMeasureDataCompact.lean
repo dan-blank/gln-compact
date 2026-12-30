@@ -53,39 +53,8 @@ theorem productionPinsCompact_D_eq_productionPins_D :
 theorem productionPinsCompact_ν_eq_productionPins_ν :
     (productionPinsCompact F).ν = (productionPins F).ν := rfl
 
-theorem glFin_mem_finiteLevelOne_of_mem_productionPinsCompact_U (N : Ideal (𝓞 F))
-    {u : AdelicGL2 (𝓞 F) F} (hu : u ∈ (productionPinsCompact F).U N) :
-    glFin (𝓞 F) F u ∈ finiteLevelOne (𝓞 F) F N :=
-  hu.1
-
-theorem glArch_eq_one_of_mem_productionPinsCompact_U (N : Ideal (𝓞 F))
-    {u : AdelicGL2 (𝓞 F) F} (hu : u ∈ (productionPinsCompact F).U N) :
-    glArch (𝓞 F) F u = 1 :=
-  hu.2
-
 theorem productionPinsCompact_U_eq_productionPins_U_inf (N : Ideal (𝓞 F)) :
     (productionPinsCompact F).U N = (productionPins F).U N ⊓ finiteAdelicGL2Subgroup F := rfl
-
-theorem productionPinsCompact_U_le_productionPins_U (N : Ideal (𝓞 F)) :
-    (productionPinsCompact F).U N ≤ (productionPins F).U N := inf_le_left
-
-theorem isHaarMeasure_productionPinsCompact_μ :
-    @Measure.IsHaarMeasure _ _ _ (productionPinsCompact F).mS (productionPinsCompact F).μ :=
-  isHaarMeasure_productionPins_μ F
-
-theorem isProbabilityMeasure_productionPinsCompact_ν :
-    @IsProbabilityMeasure _ (productionPinsCompact F).nS (productionPinsCompact F).ν :=
-  isProbabilityMeasure_productionPins_ν F
-
-theorem measurableSet_productionPinsCompact_D :
-    @MeasurableSet _ (productionPinsCompact F).mS (productionPinsCompact F).D :=
-  measurableSet_productionPins_D F
-
-theorem productionPinsCompact_μ_D_pos_lt_top :
-    (letI := (productionPinsCompact F).mS;
-      0 < (productionPinsCompact F).μ (productionPinsCompact F).D ∧
-        (productionPinsCompact F).μ (productionPinsCompact F).D < ⊤) :=
-  productionPins_μ_D_pos_lt_top F
 
 end AutomorphicForm
 

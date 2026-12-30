@@ -46,10 +46,6 @@ theorem qExpand_single (k : ℤ) (r : R) :
     qExpand R N (HahnSeries.single k r) = HahnSeries.single ((N : ℤ) * k) r :=
   HahnSeries.embDomain_single
 
-@[simp]
-theorem qExpand_C (r : R) : qExpand R N (HahnSeries.C r) = HahnSeries.C r :=
-  HahnSeries.embDomainRingHom_C
-
 theorem qExpand_injective : Function.Injective (qExpand R N) :=
   HahnSeries.embDomain_injective
 
@@ -193,24 +189,12 @@ end JFunction
 
 def jExpansionLevel (N : ℕ) [NeZero N] : LaurentSeries ℚ := qExpand ℚ N jq
 
-@[simp]
-theorem jExpansionLevel_one : jExpansionLevel 1 = jq := qExpand_one_apply jq
-
 section ModularCurveHypotheses
 
 def dedekindPsi (N : ℕ) : ℕ := ∑ d ∈ N.divisors with Squarefree d, N / d
 
-@[simp]
-theorem dedekindPsi_one : dedekindPsi 1 = 1 := by
-  rw [dedekindPsi, Nat.divisors_one, Finset.filter_singleton, ite_eq_left squarefree_one]
-  simp
-
 def evalAtJ : Polynomial ℤ →+* LaurentSeries ℚ :=
   (Polynomial.aeval (R := ℤ) jq).toRingHom
-
-@[simp]
-theorem evalAtJ_X : evalAtJ Polynomial.X = jq := by
-  simp [evalAtJ]
 
 structure ModularPolynomialData (N : ℕ) [NeZero N] : Type where
 
@@ -221,25 +205,6 @@ structure ModularPolynomialData (N : ℕ) [NeZero N] : Type where
   natDegree_eq : Φ.natDegree = dedekindPsi N
 
   eval_eq_zero : Φ.eval₂ evalAtJ (jExpansionLevel N) = 0
-
-def modularPolynomialDataOne : ModularPolynomialData 1 where
-  Φ := Polynomial.X - Polynomial.C Polynomial.X
-  monic := Polynomial.monic_X_sub_C _
-  natDegree_eq := by simp
-  eval_eq_zero := by
-    simp only [Polynomial.eval₂_sub, Polynomial.eval₂_X, Polynomial.eval₂_C, jExpansionLevel_one,
-      evalAtJ_X, sub_self]
-
-def FunctionFieldGeneration (M : ℕ) [NeZero M] : Prop :=
-  ∀ d : ℕ, d ∣ M → ∀ (_ : NeZero d), qExpand ℚ d jq ∈
-    IntermediateField.adjoin ℚ {jq, qExpand ℚ M jq}
-
-theorem functionFieldGeneration_one : FunctionFieldGeneration 1 := by
-  intro d hd hne
-  have := hne
-  rw [Nat.dvd_one] at hd
-  subst hd
-  exact subset_adjoin ℚ _ (Set.mem_insert_of_mem _ rfl)
 
 end ModularCurveHypotheses
 
@@ -253,16 +218,6 @@ def modularFunctionField : IntermediateField ℚ (LaurentSeries ℚ) :=
 theorem jq_mem_modularFunctionField : jq ∈ modularFunctionField N :=
   IntermediateField.subset_adjoin ℚ _ (Set.mem_insert _ _)
 
-theorem qExpand_jq_mem_modularFunctionField : qExpand ℚ N jq ∈ modularFunctionField N :=
-  IntermediateField.subset_adjoin ℚ _ (Set.mem_insert_of_mem _ rfl)
-
-theorem modularFunctionField_one : modularFunctionField 1 = ℚ⟮jq⟯ := by
-  rw [modularFunctionField, qExpand_one_apply, Set.pair_eq_singleton]
-
-theorem adjoin_jQExpansion_le : ℚ⟮jq⟯ ≤ modularFunctionField N := by
-  rw [IntermediateField.adjoin_le_iff]
-  exact Set.singleton_subset_iff.mpr (jq_mem_modularFunctionField N)
-
 end FunctionField
 
 def jGen : ℚ⟮jq⟯ := ⟨jq, IntermediateField.mem_adjoin_simple_self ℚ jq⟩
@@ -270,23 +225,11 @@ def jGen : ℚ⟮jq⟯ := ⟨jq, IntermediateField.mem_adjoin_simple_self ℚ jq
 def evalAtJGen : Polynomial ℤ →+* ℚ⟮jq⟯ :=
   Polynomial.eval₂RingHom (Int.castRingHom ℚ⟮jq⟯) jGen
 
-theorem algebraMap_comp_evalAtJGen :
-    (algebraMap ℚ⟮jq⟯ (LaurentSeries ℚ)).comp evalAtJGen = evalAtJ := by
-  refine Polynomial.ringHom_ext' (Subsingleton.elim _ _) ?_
-  show algebraMap ℚ⟮jq⟯ (LaurentSeries ℚ) (evalAtJGen Polynomial.X) = evalAtJ Polynomial.X
-  rw [evalAtJ_X]
-  show algebraMap ℚ⟮jq⟯ (LaurentSeries ℚ)
-    (Polynomial.eval₂ (Int.castRingHom ℚ⟮jq⟯) jGen Polynomial.X) = jq
-  rw [Polynomial.eval₂_X]
-  rfl
-
 namespace ModularPolynomialData
 
 variable {N : ℕ} [NeZero N] (data : ModularPolynomialData N)
 
 def toAdjoin : Polynomial ℚ⟮jq⟯ := data.Φ.map evalAtJGen
-
-theorem toAdjoin_monic : data.toAdjoin.Monic := data.monic.map _
 
 end ModularPolynomialData
 
@@ -317,31 +260,6 @@ theorem modularFunctionField_le_full :
   · have h := qExpand_jq_mem_modularFunctionFieldFull N (one_dvd N)
     rwa [qExpand_one_apply] at h
   · exact qExpand_jq_mem_modularFunctionFieldFull N dvd_rfl
-
-theorem full_degeneracy_le {N M : ℕ} [NeZero N] [NeZero M] (h : N ∣ M) :
-    modularFunctionFieldFull N ≤ modularFunctionFieldFull M := by
-  rw [modularFunctionFieldFull, adjoin_le_iff]
-  rintro x ⟨d, hne, hdvd, rfl⟩
-  have := hne
-  exact qExpand_jq_mem_modularFunctionFieldFull M (hdvd.trans h)
-
-omit [NeZero N] in
-
-theorem full_degeneracy_map_le (ℓ : ℕ) [NeZero ℓ] :
-    (modularFunctionFieldFull N).map (qExpandₐ ℓ) ≤ modularFunctionFieldFull (N * ℓ) := by
-  rw [modularFunctionFieldFull, adjoin_map, adjoin_le_iff]
-  rintro x ⟨y, ⟨d, hne, hdvd, rfl⟩, rfl⟩
-  have := hne
-  have : NeZero (ℓ * d) := ⟨Nat.mul_ne_zero (NeZero.ne ℓ) (NeZero.ne d)⟩
-  show qExpandₐ ℓ (qExpand ℚ d jq) ∈ _
-  rw [qExpandₐ_apply, qExpand_qExpand]
-  exact qExpand_jq_mem_modularFunctionFieldFull (N * ℓ) ((mul_dvd_mul_left ℓ hdvd).trans (dvd_of_eq (mul_comm ℓ N)))
-
-theorem qExpandₐ_comp (ℓ ℓ' : ℕ) [NeZero ℓ] [NeZero ℓ'] :
-    (qExpandₐ ℓ).comp (qExpandₐ ℓ') = qExpandₐ (ℓ * ℓ') := by
-  refine AlgHom.ext fun f => ?_
-  simp only [AlgHom.comp_apply, qExpandₐ_apply]
-  exact qExpand_qExpand ℓ' ℓ f
 
 end AllDivisors
 

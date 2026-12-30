@@ -22,10 +22,6 @@ private noncomputable def _root_.FlatDescentGlobal.trans : E ⊗[R₀] B₀ →�
   Algebra.TensorProduct.map (IsScalarTower.toAlgHom R₀ E E') (AlgHom.id R₀ B₀)
 
 p2m_export "FlatDescentGlobal" "trans"
-@[scoped simp] lemma trans_tmul (e : E) (b : B₀) :
-    trans R₀ E E' B₀ (e ⊗ₜ b) = algebraMap E E' e ⊗ₜ b := by
-  simp [trans]
-
 lemma trans_algebraMap (e : E) :
     trans R₀ E E' B₀ (algebraMap E (E ⊗[R₀] B₀) e) =
       algebraMap E' (E' ⊗[R₀] B₀) (algebraMap E E' e) := by

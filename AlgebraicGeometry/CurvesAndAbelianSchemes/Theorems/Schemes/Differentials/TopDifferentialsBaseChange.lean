@@ -126,11 +126,6 @@ noncomputable def toSh (M : X.Modules) (W : X.Opens) :
   fun w => ((PresheafOfModules.sheafificationAdjunction (𝟙 X.ringCatSheaf.obj)).unit.app (pre n M)).app
     (op W) (show (pre n M).obj (op W) from w)
 
-lemma toSh_add (M : X.Modules) (W : X.Opens) (w w' : ⋀[Γ(X, W)]^n Γ(M, W)) :
-    toSh n M W (w + w') = toSh n M W w + toSh n M W w' :=
-  map_add (((PresheafOfModules.sheafificationAdjunction (𝟙 X.ringCatSheaf.obj)).unit.app (pre n M)).app
-    (op W)).hom _ _
-
 lemma toSh_zero (M : X.Modules) (W : X.Opens) : toSh n M W 0 = 0 :=
   map_zero (((PresheafOfModules.sheafificationAdjunction (𝟙 X.ringCatSheaf.obj)).unit.app (pre n M)).app
     (op W)).hom
@@ -475,18 +470,6 @@ open scoped TensorProduct
 universe u
 
 namespace TopDifferentialsBaseChange
-
-theorem isScalarTower_sectionsAlgebra_map {A : Type u} [CommRing A] {X : Scheme.{u}}
-    (f : X ⟶ Spec (CommRingCat.of A)) {U W : X.Opens} (hW : W ≤ U) :
-    letI := f.sectionsAlgebra U; letI := f.sectionsAlgebra W
-    letI : Algebra Γ(X, U) Γ(X, W) := (X.presheaf.map (homOfLE hW).op).hom.toAlgebra
-    IsScalarTower A Γ(X, U) Γ(X, W) := by
-  let := f.sectionsAlgebra U; let := f.sectionsAlgebra W
-  let : Algebra Γ(X, U) Γ(X, W) := (X.presheaf.map (homOfLE hW).op).hom.toAlgebra
-  refine IsScalarTower.of_algebraMap_eq fun a => ?_
-  change ((Scheme.ΓSpecIso (CommRingCat.of A)).inv ≫ f.appLE ⊤ W le_top).hom a =
-    (X.presheaf.map (homOfLE hW).op).hom (((Scheme.ΓSpecIso (CommRingCat.of A)).inv ≫ f.appLE ⊤ U le_top).hom a)
-  rw [← CommRingCat.comp_apply, Category.assoc, Scheme.Hom.appLE_map]
 
 theorem tensorKaehlerEquiv_one_tmul (R S A B : Type u) [CommRing R] [CommRing S] [CommRing A] [CommRing B]
     [Algebra R S] [Algebra R A] [Algebra A B] [Algebra S B] [Algebra R B] [IsScalarTower R A B] [IsScalarTower R S B]

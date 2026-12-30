@@ -398,52 +398,11 @@ scoped instance : IsAffineHom (fst c k) := MorphismProperty.pullback_fst _ _ inf
 theorem isAffineOpen_preimage_fst (U : X.Opens) (hU : IsAffineOpen U) : IsAffineOpen ((fst c k) ⁻¹ᵁ U) :=
   hU.preimage (fst c k)
 
-theorem smooth_tensor_of_smooth_snd (U : X.Opens) (hU : IsAffineOpen U) (hsm : Smooth (snd c k)) :
-    letI := algebraOfHom c U
-    Algebra.Smooth k (k ⊗[R] Γ(X, U)) := by
-  let := algebraOfHom c U
-  let := algebraOfHom (snd c k) ((fst c k) ⁻¹ᵁ U)
-
-  have h1 : (Scheme.Hom.appLE (snd c k) ⊤ ((fst c k) ⁻¹ᵁ U) le_top).hom.Smooth :=
-    Smooth.smooth_appLE (snd c k) (isAffineOpen_top _) (isAffineOpen_preimage_fst c k U hU) le_top
-  have h2 : ((Scheme.ΓSpecIso (.of k)).inv ≫ Scheme.Hom.appLE (snd c k) ⊤ ((fst c k) ⁻¹ᵁ U) le_top).hom.Smooth := by
-    rw [CommRingCat.hom_comp]
-    exact RingHom.Smooth.comp (RingHom.Smooth.of_bijective (Scheme.ΓSpecIso (.of k)).commRingCatIsoToRingEquiv.symm.bijective) h1
-  have h3 : Algebra.Smooth k Γ(XA c k, (fst c k) ⁻¹ᵁ U) := h2
-  exact Algebra.Smooth.of_equiv (algEquiv c k U hU).symm
-
 end AlgebraicGeometry.SmoothFibre
 p2m_reactivate "FermatProofs.S_AlgebraicGeometry_Scheme_Hom_fiberInclusion_mem_smoothLocus_of_mem_smoothLocus_fiberToSpecResidueField.AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_Scheme_Hom_fiberInclusion_mem_smoothLocus_of_mem_smoothLocus_fiberToSpecResidueField.AlgebraicGeometry.SmoothFibre"
 p2m_reactivate "FermatProofs.S_AlgebraicGeometry_Scheme_Hom_fiberInclusion_mem_smoothLocus_of_mem_smoothLocus_fiberToSpecResidueField.AlgebraicGeometry"
 
-namespace Algebra p2m_export "Algebra" "FormallySmooth ofId map_top FormallyUnramified.of_surjective FormallySmooth.of_equiv Smooth.of_equiv TensorProduct.includeRight algebraMap FormallyUnramified FormallySmooth.comp smoothLocus TensorProduct.comm TensorProduct.algebraMap_apply Smooth IsSmoothAt Smooth.comp id TensorProduct.comm_tmul Smooth.of_smooth_tensorProduct_of_faithfullyFlat TensorProduct.cancelBaseChange IsSmoothAt.of_formallySmooth_fiber FormallySmooth.of_restrictScalars TensorProduct.includeLeftRingHom FinitePresentation isSmoothAt_of_isSmoothAt_fiber IsSmoothAt.comap_algEquiv IsSmoothAt.of_algEquiv_of_comap_eq" end Algebra
-p2m_open_scoped "Algebra" in
-
-theorem Algebra.isSmoothAt_of_smooth_tensorProduct_field
-    {R S k : Type u} [CommRing R] [CommRing S] [Algebra R S] [Module.Flat R S] [Algebra.FinitePresentation R S]
-    [Field k] [Algebra R k] [Algebra.Smooth k (k ⊗[R] S)]
-    (q : Ideal S) [q.IsPrime] (hq : q.under R = RingHom.ker (algebraMap R k)) : Algebra.IsSmoothAt R q := by
-  set p : Ideal R := RingHom.ker (algebraMap R k) with hp
-  have : p.IsPrime := RingHom.ker_isPrime _
-  have : q.LiesOver p := ⟨hq.symm⟩
-
-  let ψ : p.ResidueField →+* k := Ideal.ResidueField.lift p (algebraMap R k) le_rfl (by
-    intro r hr
-    change IsUnit (algebraMap R k r)
-    have : algebraMap R k r ≠ 0 := fun h => hr (show r ∈ RingHom.ker (algebraMap R k) from h)
-    exact isUnit_iff_ne_zero.mpr this)
-  let : Algebra p.ResidueField k := ψ.toAlgebra
-  have : IsScalarTower R p.ResidueField k := IsScalarTower.of_algebraMap_eq (fun r => by
-    change algebraMap R k r = ψ (algebraMap R p.ResidueField r)
-    rw [Ideal.ResidueField.lift_algebraMap])
-  have : Module.FaithfullyFlat p.ResidueField k := inferInstance
-
-  let e : k ⊗[p.ResidueField] (p.ResidueField ⊗[R] S) ≃ₐ[k] k ⊗[R] S :=
-    Algebra.TensorProduct.cancelBaseChange R p.ResidueField k k S
-  have : Algebra.Smooth k (k ⊗[p.ResidueField] (p.Fiber S)) := Algebra.Smooth.of_equiv e.symm
-  have : Algebra.Smooth p.ResidueField (p.Fiber S) := Algebra.Smooth.of_smooth_tensorProduct_of_faithfullyFlat k
-  exact Algebra.IsSmoothAt.of_formallySmooth_fiber p q
-
+namespace Algebra p2m_export "Algebra" "FormallySmooth ofId map_top FormallyUnramified.of_surjective FormallySmooth.of_equiv Smooth.of_equiv TensorProduct.includeRight algebraMap FormallyUnramified FormallySmooth.comp smoothLocus TensorProduct.comm TensorProduct.algebraMap_apply Smooth IsSmoothAt Smooth.comp id TensorProduct.comm_tmul Smooth.of_smooth_tensorProduct_of_faithfullyFlat TensorProduct.cancelBaseChange IsSmoothAt.of_formallySmooth_fiber FormallySmooth.of_restrictScalars TensorProduct.includeLeftRingHom FinitePresentation isSmoothAt_of_isSmoothAt_fiber IsSmoothAt.comap_algEquiv" end Algebra
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Spec.map_comp Scheme.Hom.map_appLE Scheme.Hom.preimage_smoothLocus_eq Scheme.Opens.topIso_inv pullbackSpecIso_inv_snd LocallyOfFinitePresentation.finitePresentation_appLE formallySmooth_stalkMap_iff Scheme.Hom Scheme.Γ IsAffineOpen.fromSpec_top Scheme.Spec.residueFieldIso IsAffineOpen.SpecMap_appLE_fromSpec Spec isPullback_fiberToSpecResidueField_of_isPullback Scheme.Hom.stalkMap_comp Spec.map Scheme.ΓSpecIso_inv_naturality Scheme Smooth pullbackSpecIso Scheme.isoSpec_Spec_inv IsAffineOpen.isoSpec_hom_appTop pullbackRestrictIsoRestrict_inv_fst_assoc IsOpenImmersion Scheme.Opens.topIso_hom Scheme.Hom.comp_base Scheme.Hom.comp_appTop Flat pullbackSpecIso_inv_fst exists_isAffineOpen_mem_and_subset isAffineOpen_top IsAffineOpen.comap_primeIdealOf_appLE Scheme.Hom.mem_smoothLocus Scheme.Spec IsAffineOpen Smooth.smooth_appLE Flat.comp pullbackRestrictIsoRestrict FormallyUnramified Scheme.Opens Scheme.Hom.appLE_map Scheme.Hom.app_eq_appLE Flat.flat_appLE LocallyOfFinitePresentation Scheme.Spec.map_residueFieldIso_inv_eq_fromSpecResidueField IsAffineHom Scheme.Opens.ι_appTop Scheme.Hom.comp_apply Scheme.Hom.appLE morphismRestrict_appLE Scheme.ΓSpecIso Scheme.TwoAffineOpenCover"
 namespace SmoothFibre
@@ -506,13 +465,6 @@ private theorem _root_.Algebra.IsSmoothAt.comap_algEquiv {K A B : Type*} [CommRi
 
 p2m_alias "FermatProofs.S_AlgebraicGeometry_Scheme_Hom_fiberInclusion_mem_smoothLocus_of_mem_smoothLocus_fiberToSpecResidueField.Algebra.IsSmoothAt.comap_algEquiv" "Algebra.IsSmoothAt.comap_algEquiv"
 
-private theorem _root_.Algebra.IsSmoothAt.of_algEquiv_of_comap_eq {K A B : Type*} [CommRing K] [CommRing A] [CommRing B]
-    [Algebra K A] [Algebra K B] (e : A ≃ₐ[K] B) (P : Ideal A) (Q : Ideal B) [P.IsPrime] [Q.IsPrime]
-    (h : Q.comap e.toRingHom = P) [Algebra.IsSmoothAt K Q] : Algebra.IsSmoothAt K P := by
-  subst h
-  exact Algebra.IsSmoothAt.comap_algEquiv e Q
-
-p2m_alias "FermatProofs.S_AlgebraicGeometry_Scheme_Hom_fiberInclusion_mem_smoothLocus_of_mem_smoothLocus_fiberToSpecResidueField.Algebra.IsSmoothAt.of_algEquiv_of_comap_eq" "Algebra.IsSmoothAt.of_algEquiv_of_comap_eq"
 
 theorem mem_smoothLocus_of_mem_smoothLocus_snd_residueField (p : Ideal R) [p.IsPrime]
     (z : ↥(XA c p.ResidueField)) (hz : z ∈ (snd c p.ResidueField).smoothLocus) :

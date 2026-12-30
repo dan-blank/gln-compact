@@ -44,10 +44,6 @@ theorem trdeg_pos [PerfectField K] [IsCurveOver K F] :
     0 < Algebra.trdeg K F :=
   _root_.trdeg_pos K F
 
-theorem trdeg_ne_zero [PerfectField K] [IsCurveOver K F] :
-    Algebra.trdeg K F ≠ 0 :=
-  trdeg_pos.ne'
-
 theorem one_le_trdeg [PerfectField K] [IsCurveOver K F] :
     1 ≤ Algebra.trdeg K F :=
   Cardinal.one_le_iff_pos.mpr trdeg_pos

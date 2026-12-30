@@ -115,11 +115,6 @@ theorem isInStabilizer_one (L : RelativeGroupLaw R f) (𝓛 : A.Modules) {T : Sc
   rw [mulRight_one]
   exact Scheme.Modules.LocallyIsoOver.rfl
 
-theorem isInStabilizer_unit (L : RelativeGroupLaw R f) {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R))
-    (x : SchemeHomOver t f) : L.IsInStabilizer (SheafOfModules.unit A.ringCatSheaf) t x := by
-  exact Scheme.Modules.LocallyIsoOver.of_iso _
-    (Scheme.Modules.pullbackUnitIso (L.mulRight t x) ≪≫ (Scheme.Modules.pullbackUnitIso (pullback.fst f t)).symm)
-
 end GoodReductionJacobian.RelativeGroupLaw
 
 end

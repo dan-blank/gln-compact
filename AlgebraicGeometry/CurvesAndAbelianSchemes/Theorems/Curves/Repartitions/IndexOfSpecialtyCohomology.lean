@@ -13,9 +13,6 @@ open WithZero
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 
-theorem mem_repartitionsOf_iff_coe_mem_adeleBdd {D : Divisor K F} {α : ↥(repartitions K F)} :
-    α ∈ repartitionsOf D ↔ (α : Place K F → F) ∈ adeleBdd D := Iff.rfl
-
 theorem mem_repartitions_of_mem_adeleBdd {D : Divisor K F} {α : Place K F → F} (hα : α ∈ adeleBdd D) :
     α ∈ repartitions K F :=
   mem_repartitions_of_forall_le_exp D α hα
@@ -84,11 +81,6 @@ theorem mem_adeleSpace_iff_mem_repartitions [HasPrincipalDivisors K F] {α : Pla
         exact Finsupp.single_eq_of_ne (fun h => hv (h ▸ hw))
     obtain ⟨D, hD⟩ := h hα
     exact adeleBdd_le_adeleSpace (D := D) hD
-
-theorem adeleSpace_eq_restrictScalars_repartitions [HasPrincipalDivisors K F] :
-    adeleSpace K F = (Subalgebra.toSubmodule (repartitions K F)).restrictScalars K := by
-  ext α
-  exact mem_adeleSpace_iff_mem_repartitions
 
 noncomputable def adeleSpaceEquivRepartitions [HasPrincipalDivisors K F] :
     ↥(adeleSpace K F) ≃ₗ[K] ↥(repartitions K F) where

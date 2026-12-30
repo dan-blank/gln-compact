@@ -138,81 +138,6 @@ noncomputable def restrict (P : SubPicCondition c ε) :
   pullback_mem := fun _ _ ψ M hM =>
     P.congr _ _ _ ⟨toR_pullbackAlong_iso c ε R' ψ M⟩ (P.pullback_mem _ _ (schemeHomOverCompSpecMap R' ψ) _ hM)
 
-@[simp] theorem restrict_P (P : SubPicCondition c ε) {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of R'))
-    (M : RigidifiedLineBundle (baseChange R c R') (sectionBaseChange R' ε) t') :
-    (restrict c ε R' P).P t' M ↔ P.P (t' ≫ specMap R R') (toR c ε R' M) := Iff.rfl
-
-omit [Algebra R R'] in
-theorem subPicCondition_ext {cc : C ⟶ Spec (CommRingCat.of R')}
-    {e : SchemeHomOver (𝟙 (Spec (CommRingCat.of R'))) cc} {P Q : SubPicCondition cc e}
-    (h : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R')) (M : RigidifiedLineBundle cc e t), P.P t M ↔ Q.P t M) :
-    P = Q := by
-  obtain ⟨P1, h1, h2, h3⟩ := P
-  obtain ⟨Q1, g1, g2, g3⟩ := Q
-  have hPQ : @P1 = @Q1 := by
-    funext T t M
-    exact propext (h t M)
-  subst hPQ
-  rfl
-
-section fibres
-
-variable {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of R')) {k : Type u} [Field k]
-  (σ : Spec (CommRingCat.of k) ⟶ T)
-
-noncomputable def fibreMap :
-    pullback (pullback.snd (baseChange R c R') t') σ ⟶ pullback (pullback.snd c (t' ≫ specMap R R')) σ :=
-  pullback.map _ _ _ _ (κ c R' t').hom (𝟙 _) (𝟙 T) (by rw [Category.comp_id, κ_hom_snd])
-    (by rw [Category.comp_id, Category.id_comp])
-
-noncomputable def fibreMap' :
-    pullback (pullback.snd c (t' ≫ specMap R R')) σ ⟶ pullback (pullback.snd (baseChange R c R') t') σ :=
-  pullback.map _ _ _ _ (κ c R' t').inv (𝟙 _) (𝟙 T)
-    (by rw [Category.comp_id, ← κ_hom_snd, Iso.inv_hom_id_assoc]) (by rw [Category.comp_id, Category.id_comp])
-
-theorem fibreMap_fibreAt : fibreMap c R' t' σ ≫ fibreAt c (t' ≫ specMap R R') σ = fibreAt (baseChange R c R') t' σ :=
-  (pullback.lift_snd _ _ _).trans (Category.comp_id _)
-
-theorem fibreMap'_fibreAt :
-    fibreMap' c R' t' σ ≫ fibreAt (baseChange R c R') t' σ = fibreAt c (t' ≫ specMap R R') σ :=
-  (pullback.lift_snd _ _ _).trans (Category.comp_id _)
-
-theorem fibreMap_fst : fibreMap c R' t' σ ≫ pullback.fst (pullback.snd c (t' ≫ specMap R R')) σ =
-    pullback.fst (pullback.snd (baseChange R c R') t') σ ≫ (κ c R' t').hom :=
-  pullback.lift_fst _ _ _
-
-theorem fibreMap'_fst : fibreMap' c R' t' σ ≫ pullback.fst (pullback.snd (baseChange R c R') t') σ =
-    pullback.fst (pullback.snd c (t' ≫ specMap R R')) σ ≫ (κ c R' t').inv :=
-  pullback.lift_fst _ _ _
-
-end fibres
-
-theorem fibrewiseAlgEquivZero_toR_iff {T : Scheme.{u}} {t' : T ⟶ Spec (CommRingCat.of R')}
-    (M : RigidifiedLineBundle (baseChange R c R') (sectionBaseChange R' ε) t') :
-    FibrewiseAlgEquivZero (toR c ε R' M) ↔ FibrewiseAlgEquivZero M := by
-  constructor
-  · intro h k _ _ σ
-    have h1 := (h k σ).pullback (fibreMap c R' t' σ) (fibreMap_fibreAt c R' t' σ)
-    refine h1.of_iso ?_
-    exact (Scheme.Modules.pullbackComp (fibreMap c R' t' σ)
-        (pullback.fst (pullback.snd c (t' ≫ specMap R R')) σ)).app _ ≪≫
-      (Scheme.Modules.pullbackComp (fibreMap c R' t' σ ≫ pullback.fst (pullback.snd c (t' ≫ specMap R R')) σ)
-        (κ c R' t').inv).app M.L ≪≫
-      (Scheme.Modules.pullbackCongr (by
-        rw [fibreMap_fst, Category.assoc, Iso.hom_inv_id, Category.comp_id])).app M.L
-  · intro h k _ _ σ
-    have h1 := (h k σ).pullback (fibreMap' c R' t' σ) (fibreMap'_fibreAt c R' t' σ)
-    refine h1.of_iso ?_
-    exact (Scheme.Modules.pullbackComp (fibreMap' c R' t' σ)
-        (pullback.fst (pullback.snd (baseChange R c R') t') σ)).app M.L ≪≫
-      (Scheme.Modules.pullbackCongr (fibreMap'_fst c R' t' σ)).app M.L ≪≫
-      ((Scheme.Modules.pullbackComp (pullback.fst (pullback.snd c (t' ≫ specMap R R')) σ)
-        (κ c R' t').inv).app M.L).symm
-
-theorem restrict_algEquivZeroCut :
-    restrict c ε R' (algEquivZeroCut c ε) = algEquivZeroCut (baseChange R c R') (sectionBaseChange R' ε) :=
-  subPicCondition_ext R' (fun _ M => fibrewiseAlgEquivZero_toR_iff c ε R' M)
-
 noncomputable def classesEquiv {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of R')) :
     RigidifiedLineBundle.Classes (baseChange R c R') (sectionBaseChange R' ε) t' ≃
       RigidifiedLineBundle.Classes c ε (t' ≫ specMap R R') where
@@ -256,28 +181,6 @@ noncomputable def relSubPicPresheafRestrictIso (P : SubPicCondition c ε) :
       funext x
       apply Subtype.ext
       exact classesEquiv_classesMap c ε R' ⟨φ.unop.left, Over.w φ.unop⟩ x.1)
-
-noncomputable def relSubPicPresheafAlgEquivZeroCutIso :
-    relSubPicPresheaf (baseChange R c R') (sectionBaseChange R' ε)
-        (algEquivZeroCut (baseChange R c R') (sectionBaseChange R' ε)) ≅
-      (Over.map (specMap R R')).op ⋙ relSubPicPresheaf c ε (algEquivZeroCut c ε) :=
-  eqToIso (by rw [← restrict_algEquivZeroCut]) ≪≫ relSubPicPresheafRestrictIso c ε R' (algEquivZeroCut c ε)
-
-noncomputable def representableByRestrict {D' : RelativePic0Candidate R' (baseChange R c R')}
-    (h' : RepresentsRelSubPic (baseChange R c R') (sectionBaseChange R' ε)
-      (algEquivZeroCut (baseChange R c R') (sectionBaseChange R' ε)) D') :
-    ((Over.map (specMap R R')).op ⋙ relSubPicPresheaf c ε (algEquivZeroCut c ε)).RepresentableBy
-      (Over.mk D'.toBase) :=
-  h'.representableBy.ofIso (relSubPicPresheafAlgEquivZeroCutIso c ε R')
-
-omit [Algebra R R'] in
-
-theorem relSubPicPresheaf_eqToHom_app_coe {cc : C ⟶ Spec (CommRingCat.of R')}
-    {e : SchemeHomOver (𝟙 (Spec (CommRingCat.of R'))) cc} {P₁ P₂ : SubPicCondition cc e} (h : P₁ = P₂)
-    (X : (Over (Spec (CommRingCat.of R')))ᵒᵖ) (x : (relSubPicPresheaf cc e P₁).obj X) :
-    ((eqToHom (congrArg (relSubPicPresheaf cc e) h)).app X x).1 = x.1 := by
-  subst h
-  rfl
 
 @[simp] theorem relSubPicPresheafRestrictIso_hom_app_coe (P : SubPicCondition c ε)
     (X : (Over (Spec (CommRingCat.of R')))ᵒᵖ)

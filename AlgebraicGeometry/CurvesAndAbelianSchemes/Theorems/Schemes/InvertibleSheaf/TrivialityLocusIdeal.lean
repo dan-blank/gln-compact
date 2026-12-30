@@ -647,11 +647,6 @@ lemma inv_app_hom_app {N N' : Y.Modules} (e : N ≅ N') (W : Y.Opens) (n : Γ(N,
   change (e.hom.app W ≫ e.inv.app W) n = n
   rw [← Scheme.Modules.Hom.comp_app, e.hom_inv_id, Scheme.Modules.Hom.id_app]; rfl
 
-lemma hom_app_inv_app {N N' : Y.Modules} (e : N ≅ N') (W : Y.Opens) (n : Γ(N', W)) :
-    e.hom.app W (e.inv.app W n) = n := by
-  change (e.inv.app W ≫ e.hom.app W) n = n
-  rw [← Scheme.Modules.Hom.comp_app, e.inv_hom_id, Scheme.Modules.Hom.id_app]; rfl
-
 theorem bijective_smul_map_of_iso_unit (P : Y.Modules) (e : P ≅ SheafOfModules.unit Y.ringCatSheaf)
     (hfield : ∀ t : Γ(Y, ⊤), t ≠ 0 → IsUnit t) (s : Γ(P, ⊤)) (hs : s ≠ 0) (V : Y.Opens) :
     Function.Bijective fun g : Γ(Y, V) => g • (P.presheaf.map (homOfLE (le_top : V ≤ ⊤)).op s : Γ(P, V)) := by
@@ -1710,23 +1705,6 @@ lemma app_map {N N' : Y.Modules} (φ : N ⟶ N') {W W' : Y.Opens} (i : W' ⟶ W)
   have h := φ.mapPresheaf.naturality i.op
   exact ConcreteCategory.congr_hom h n
 
-lemma inv_app_hom_app {N N' : Y.Modules} (e : N ≅ N') (W : Y.Opens) (n : Γ(N, W)) :
-    e.inv.app W (e.hom.app W n) = n := by
-  change (e.hom.app W ≫ e.inv.app W) n = n
-  rw [← Scheme.Modules.Hom.comp_app, e.hom_inv_id, Scheme.Modules.Hom.id_app]; rfl
-
-lemma hom_app_inv_app {N N' : Y.Modules} (e : N ≅ N') (W : Y.Opens) (n : Γ(N', W)) :
-    e.hom.app W (e.inv.app W n) = n := by
-  change (e.inv.app W ≫ e.hom.app W) n = n
-  rw [← Scheme.Modules.Hom.comp_app, e.inv_hom_id, Scheme.Modules.Hom.id_app]; rfl
-
-def isoUnitOfPullbackIsoUnit {Y' : Scheme.{u}} (θ : Y' ≅ Y) (M : Y.Modules)
-    (e : (Scheme.Modules.pullback θ.hom).obj M ≅ SheafOfModules.unit Y'.ringCatSheaf) :
-    M ≅ SheafOfModules.unit Y.ringCatSheaf :=
-  ((Scheme.Modules.pullbackId Y).symm ≪≫ Scheme.Modules.pullbackCongr θ.inv_hom_id.symm ≪≫
-      (Scheme.Modules.pullbackComp θ.inv θ.hom).symm).app M ≪≫
-    (Scheme.Modules.pullback θ.inv).mapIso e ≪≫ Scheme.Modules.pullbackUnitIso θ.inv
-
 def isoUnitOfFac {Y' Y'' : Scheme.{u}} (l : Y'' ⟶ Y') (ι : Y' ⟶ Y) (g : Y'' ⟶ Y) (h : l ≫ ι = g)
     (M : Y.Modules) (e : (Scheme.Modules.pullback ι).obj M ≅ SheafOfModules.unit Y'.ringCatSheaf) :
     (Scheme.Modules.pullback g).obj M ≅ SheafOfModules.unit Y''.ringCatSheaf :=
@@ -1770,17 +1748,6 @@ def μ (N : X.Modules) :
       (Scheme.Modules.pullback (θ c B C).hom).obj (NB c N C) :=
   (Scheme.Modules.pullbackComp _ _).app N ≪≫ (Scheme.Modules.pullbackCongr (θ_hom_fst c B C).symm).app N ≪≫
     ((Scheme.Modules.pullbackComp _ _).app N).symm
-
-def isoUnitOfIsoUnit (N : X.Modules)
-    (e : (Scheme.Modules.pullback (Limits.pullback.fst (sB c B) (specMap B C))).obj (NB c N B) ≅
-      SheafOfModules.unit (XBC c B C).ringCatSheaf) :
-    NB c N C ≅ SheafOfModules.unit (XB c C).ringCatSheaf :=
-  isoUnitOfPullbackIsoUnit (θ c B C) (NB c N C) ((μ c B C N).symm ≪≫ e)
-
-def isoUnitOfIsoUnit' (N : X.Modules) (e : NB c N C ≅ SheafOfModules.unit (XB c C).ringCatSheaf) :
-    (Scheme.Modules.pullback (Limits.pullback.fst (sB c B) (specMap B C))).obj (NB c N B) ≅
-      SheafOfModules.unit (XBC c B C).ringCatSheaf :=
-  μ c B C N ≪≫ (Scheme.Modules.pullback (θ c B C).hom).mapIso e ≪≫ Scheme.Modules.pullbackUnitIso _
 
 end Tower
 

@@ -33,9 +33,6 @@ theorem coeff_jExpansionOverField_pow_of_lt {n : ℕ} {m : ℤ} (hm : m < -(n : 
   rw [jExpansionOverField_pow, HahnSeries.coeff_single_mul, one_mul]
   exact ofPowerSeries_coeff_of_neg _ (by omega)
 
-theorem coeff_jExpansionOverField_neg_one : (jExpansionOverField K).coeff (-1 : ℤ) = 1 := by
-  simpa using coeff_jExpansionOverField_pow_self K 1
-
 theorem algebraMap_laurentSeries_eq_single (c : K) :
     algebraMap K (LaurentSeries K) c = HahnSeries.single 0 c := by
   have h1 : algebraMap K (PowerSeries K) c = PowerSeries.C c := by simp
@@ -63,23 +60,6 @@ theorem aeval_jExpansionOverField_eq_zero {p : Polynomial K} (hp : Polynomial.ae
 
 theorem transcendental_jExpansionOverField : Transcendental K (jExpansionOverField K) :=
   transcendental_iff.mpr fun _ hp => aeval_jExpansionOverField_eq_zero K hp
-
-theorem jExpansionOverField_ne_zero [Nontrivial K] : jExpansionOverField K ≠ 0 := by
-  intro h
-  have h1 : (jExpansionOverField K).coeff (-1 : ℤ) = 1 := coeff_jExpansionOverField_neg_one K
-  rw [h, HahnSeries.coeff_zero] at h1
-  exact zero_ne_one h1
-
-theorem order_jExpansionOverField [Nontrivial K] : (jExpansionOverField K).order = -1 := by
-  refine le_antisymm (HahnSeries.order_le_of_coeff_ne_zero ?_) ?_
-  · rw [coeff_jExpansionOverField_neg_one]
-    exact one_ne_zero
-  · by_contra hlt
-    rw [not_le] at hlt
-    refine HahnSeries.coeff_order_eq_zero.not.mpr (jExpansionOverField_ne_zero K) ?_
-    have h := coeff_jExpansionOverField_pow_of_lt K (n := 1) (m := (jExpansionOverField K).order)
-      (by simpa using hlt)
-    simpa using h
 
 end CharLRows
 

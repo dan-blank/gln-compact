@@ -18,9 +18,6 @@ namespace Scheme.Modules
 
 variable {V : Scheme.{u}}
 
-def isoOfTensorIsoUnit (X Y Y' : V.Modules) (i : X ⊗ Y ≅ 𝟙_ _) (i' : X ⊗ Y' ≅ 𝟙_ _) : Y ≅ Y' :=
-  (λ_ Y).symm ≪≫ (i'.symm ⊗ᵢ Iso.refl Y) ≪≫ ((β_ X Y') ⊗ᵢ Iso.refl Y) ≪≫ α_ Y' X Y ≪≫ (Iso.refl Y' ⊗ᵢ i) ≪≫ ρ_ Y'
-
 def tensorTensorTensorComm (W X Y Z : V.Modules) : (W ⊗ X) ⊗ (Y ⊗ Z) ≅ (W ⊗ Y) ⊗ (X ⊗ Z) :=
   α_ _ _ _ ≪≫ (Iso.refl W ⊗ᵢ ((α_ _ _ _).symm ≪≫ (β_ X Y ⊗ᵢ Iso.refl Z) ≪≫ α_ _ _ _)) ≪≫ (α_ _ _ _).symm
 
@@ -82,33 +79,6 @@ theorem nonempty_ofInvertible_iso_of_rigidified (M : RigidifiedLineBundle c ε t
   obtain ⟨u⟩ := Scheme.Modules.nonempty_dual_tensorUnit_iso T
   exact ⟨(Iso.refl _ ⊗ᵢ ((Scheme.Modules.pullback _).mapIso (d ≪≫ u) ≪≫ Scheme.Modules.pullbackTensorUnitObjIso _)) ≪≫
     ρ_ M.L⟩
-
-theorem nonempty_ofInvertible_tensor_iso {L L' : (Limits.pullback c t).Modules} (hL : Scheme.Modules.IsInvertible L)
-    (hL' : Scheme.Modules.IsInvertible L') :
-    Nonempty ((ofInvertible (ε := ε) (L ⊗ L') (hL.tensor hL')).L ≅
-      ((ofInvertible (ε := ε) L hL).tensor (ofInvertible (ε := ε) L' hL')).L) := by
-  have hεL := hL.pullback (rigSection c t ε)
-  have hεL' := hL'.pullback (rigSection c t ε)
-
-  let d₁ := Scheme.Modules.dualMapIso (Scheme.Modules.pullbackTensorObjIso (rigSection c t ε) L L')
-  obtain ⟨d₂⟩ := hεL.dual_tensor hεL'
-  refine ⟨(Iso.refl _ ⊗ᵢ ((Scheme.Modules.pullback _).mapIso (d₁ ≪≫ d₂) ≪≫ Scheme.Modules.pullbackTensorObjIso _ _ _)) ≪≫
-    Scheme.Modules.tensorTensorTensorComm _ _ _ _⟩
-
-theorem nonempty_ofInvertible_pullbackSnd_tensor_iso {N : T.Modules} (hN : Scheme.Modules.IsInvertible N)
-    {L : (Limits.pullback c t).Modules} (hL : Scheme.Modules.IsInvertible L) :
-    Nonempty ((ofInvertible (ε := ε) ((Scheme.Modules.pullback (pullback.snd c t)).obj N ⊗ L) ((hN.pullback _).tensor hL)).L ≅
-      (ofInvertible (ε := ε) L hL).L) := by
-  have hεL := hL.pullback (rigSection c t ε)
-
-  let d₁ := Scheme.Modules.dualMapIso
-    (Scheme.Modules.pullbackTensorObjIso (rigSection c t ε) _ L ≪≫ (rigSectionPullbackSndPullbackIso ε t N ⊗ᵢ Iso.refl _))
-  obtain ⟨d₂⟩ := hN.dual_tensor hεL
-  obtain ⟨p⟩ := hN.dual.2
-  refine ⟨(Iso.refl _ ⊗ᵢ ((Scheme.Modules.pullback _).mapIso (d₁ ≪≫ d₂) ≪≫ Scheme.Modules.pullbackTensorObjIso _ _ _)) ≪≫
-    Scheme.Modules.tensorTensorTensorComm _ _ _ _ ≪≫
-    (((Scheme.Modules.pullbackTensorObjIso _ _ _).symm ≪≫ (Scheme.Modules.pullback _).mapIso p ≪≫
-      Scheme.Modules.pullbackTensorUnitObjIso _) ⊗ᵢ Iso.refl _) ≪≫ λ_ _⟩
 
 theorem nonempty_ofInvertible_pullbackAlong_iso (ψ : SchemeHomOver t' t) {L : (Limits.pullback c t).Modules}
     (hL : Scheme.Modules.IsInvertible L) :

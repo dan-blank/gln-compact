@@ -266,12 +266,6 @@ def mulMap : (toModule I).val ⊗ (toModule J).val ⟶ (toModule (I * J)).val wh
     erw [mulApp_tmul, mulApp_tmul]
     exact (map_mul (X.presheaf.map i).hom s.1 t.1).symm)
 
-lemma mulMap_app_tmul (U : (X.Opens)ᵒᵖ) (s : (toModule I).val.obj U) (t : (toModule J).val.obj U) :
-    (DFunLike.coe (α := (((toModule I).val ⊗ (toModule J).val).obj U :))
-      (β := fun _ => (toModule (I * J)).val.obj U)
-      ((mulMap I J).app U).hom (s ⊗ₜ[Γ(X, U.unop)] t)).1 = s.1 * t.1 :=
-  mulApp_tmul I J U s t
-
 section good
 
 variable {I J}

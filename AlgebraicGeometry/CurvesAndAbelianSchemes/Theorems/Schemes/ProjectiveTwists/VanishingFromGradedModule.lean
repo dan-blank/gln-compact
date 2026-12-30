@@ -159,18 +159,12 @@ theorem isUnit_frameUnitOnInter {i : ℕ} (s : (𝔘 ι).Idx i) {l : Fin (r + 1)
   have h := (isUnit_restrictFun_frameUnit ι (ch s) l).map (restrictFun (W_le_overlap s hl))
   rwa [restrictFun_restrictFun] at h
 
-theorem uW_chosenIndex_eq_one {i : ℕ} (s : (𝔘 ι).Idx i) : uW s (ch s) = 1 := by
-  rw [uW, frameUnit_self, map_one]
-
 variable (ι) in
 
 def uprod (j : Fin (r + 1)) (a : Fin (r + 1) → ℕ) : Γ(P, pullbackChart ι j) := ∏ l, frameUnit ι j l ^ a l
 
 theorem uprod_add (j : Fin (r + 1)) (a b : Fin (r + 1) → ℕ) : uprod ι j (a + b) = uprod ι j a * uprod ι j b := by
   simp only [uprod, Pi.add_apply, pow_add, Finset.prod_mul_distrib]
-
-theorem uprod_zero (j : Fin (r + 1)) : uprod ι j 0 = 1 := by
-  simp only [uprod, Pi.zero_apply, pow_zero, Finset.prod_const_one]
 
 def uPow {i : ℕ} (s : (𝔘 ι).Idx i) (a : Fin (r + 1) → ℕ) : Γ(P, W s) := ∏ l, uW s l ^ a l
 
@@ -715,17 +709,9 @@ theorem AE_add (hq : (G k).IsQuasicoherent) {i : ℕ} (s : (𝔘 ι).Idx i) (y y
     AE hθ d k hq s (y + y') = AE hθ d k hq s y + AE hθ d k hq s y' :=
   (congrArg (α hθ d k hq s) (map_add (E q d (G k) (ch s) (W s) (W_le_pullbackChart s)) y y')).trans (map_add _ _ _)
 
-theorem AE_zsmul (hq : (G k).IsQuasicoherent) {i : ℕ} (s : (𝔘 ι).Idx i) (n : ℤ) (y : (GT ι G d k).obj (W s)) :
-    AE hθ d k hq s (n ⨳ y) = n ⨳ AE hθ d k hq s y :=
-  (congrArg (α hθ d k hq s) (map_zsmul (E q d (G k) (ch s) (W s) (W_le_pullbackChart s)) n y)).trans (map_zsmul _ _ _)
-
 theorem BE_map_add {i : ℕ} (s : (𝔘 ι).Idx i) (w w' : GradedModule.sec (Md ι hθ d) (I s)) :
     BE hθ d k s (w + w') = BE hθ d k s w + BE hθ d k s w' :=
   (congrArg (E q d (G k) (ch s) (W s) (W_le_pullbackChart s)).symm (map_add (β hθ d k s) w w')).trans (map_add _ _ _)
-
-theorem BE_map_zsmul {i : ℕ} (s : (𝔘 ι).Idx i) (n : ℤ) (w : GradedModule.sec (Md ι hθ d) (I s)) :
-    BE hθ d k s (n ⨳ w) = n ⨳ BE hθ d k s w :=
-  (congrArg (E q d (G k) (ch s) (W s) (W_le_pullbackChart s)).symm (map_zsmul (β hθ d k s) n w)).trans (map_zsmul _ _ _)
 
 theorem AE_face (hq : (G k).IsQuasicoherent) {i : ℕ} (s : (𝔘 ι).Idx (i + 1)) (t : Fin (i + 2))
     (y : (GT ι G d k).obj (W ((𝔘 ι).face s t))) :

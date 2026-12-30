@@ -20,12 +20,6 @@ def placesOf (U : C.Opens) :
   {v | ∃ x : C, x ∈ U ∧ IsClosed ({x} : Set C) ∧
     (algebraMap (C.presheaf.stalk x) C.functionField).range = v.toValuationSubring.toSubring}
 
-theorem mem_placesOf_iff (U : C.Opens) :
-    letI := (baseToFunctionField c).toAlgebra
-    ∀ v : Place K C.functionField, v ∈ placesOf c U ↔ ∃ x : C, x ∈ U ∧ IsClosed ({x} : Set C) ∧
-      (algebraMap (C.presheaf.stalk x) C.functionField).range = v.toValuationSubring.toSubring :=
-  fun _ => Iff.rfl
-
 theorem placesOf_mono {U V : C.Opens} (h : U ≤ V) :
     letI := (baseToFunctionField c).toAlgebra
     placesOf c U ⊆ placesOf c V := by
@@ -44,15 +38,6 @@ theorem placesOf_sup (U V : C.Opens) :
   · rintro v (h | h)
     · exact placesOf_mono c le_sup_left h
     · exact placesOf_mono c le_sup_right h
-
-theorem placesOf_bot :
-    letI := (baseToFunctionField c).toAlgebra
-    placesOf c (⊥ : C.Opens) = ∅ := by
-  let := (baseToFunctionField c).toAlgebra
-  ext v
-  simp only [Set.mem_empty_iff_false, iff_false]
-  rintro ⟨x, hx, -, -⟩
-  exact hx
 
 end AlgebraicCurve
 

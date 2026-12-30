@@ -36,13 +36,6 @@ lemma Module.depth_of_subsingleton [Subsingleton M] :
   · simp
   · simp
 
-lemma Module.depth_of_isScalarTower :
-    Module.depth R M ≤ Module.depth S M := by
-  refine sSup_le_sSup ?_
-  rintro _ ⟨s, hs₁, hs₂, rfl⟩
-  rw [← Sequence.isWeaklyRegular_map_algebraMap_iff S M s] at hs₁
-  exact ⟨_, hs₁, by simpa, by simp⟩
-
 @[stacks 00LK]
 lemma Module.depth_le_krullDim_support [Nontrivial M] [Module.Finite R M] :
     .some (Module.depth R M) ≤ Order.krullDim (Module.support R M) := by
@@ -134,103 +127,6 @@ lemma Module.depth_le_dim [Nontrivial M] [Module.Finite R M] :
     .some (Module.depth R M) ≤ ringKrullDim R :=
   (depth_le_dim_annihilator R M).trans (ringKrullDim_quotient_le _)
 
-lemma isSMulRegular_iff_of_free {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
-    [Module.Free R M] [Nontrivial M] {r : R} :
-    IsSMulRegular M r ↔ IsSMulRegular R r := by
-  let I := Module.Free.ChooseBasisIndex R M
-  let b : Module.Basis I R M := Module.Free.chooseBasis R M
-  constructor
-  · intro H m n h
-    have i : I := Nonempty.some inferInstance
-    have := @H (m • b i) (n • b i) (by simp_all [← mul_smul])
-    simpa using congr(b.repr $this i)
-  · intro H m n h
-    apply b.repr.injective
-    ext i
-    replace h := congr(b.repr $h i)
-    simp only [map_smul] at h
-    exact H h
-
-lemma RingTheory.Sequence.isWeaklyRegular_of_subsingleton
-    {R : Type*} (M : Type*) [CommRing R] [AddCommGroup M] [Module R M]
-    [Subsingleton R] (s : List R) : Sequence.IsWeaklyRegular M s :=
-  have : Subsingleton M := Module.subsingleton R M
-  (isWeaklyRegular_iff_Fin ..).mpr fun _ _ _ _ ↦ Subsingleton.elim _ _
-
-universe u v in
-open scoped Pointwise TensorProduct in
-lemma RingTheory.Sequence.isWeaklyRegular_of_free_aux
-    {R : Type u} {M : Type max u v} [CommRing R] [AddCommGroup M] [Module R M]
-    [Module.Free R M] [Nontrivial M] {s : List R} :
-      Sequence.IsWeaklyRegular M s ↔ Sequence.IsWeaklyRegular R s := by
-  generalize hn : s.length = n
-  induction n generalizing R M with
-  | zero => simp_all
-  | succ n IH =>
-    cases s with
-    | nil => simp at hn
-    | cons x xs =>
-    let e : QuotSMulTop x R ≃ₗ[R] R ⧸ Ideal.span {x} := Submodule.quotEquivOfEq _ _
-      (by rw [← Submodule.ideal_span_singleton_smul]; simp)
-    let e' := QuotSMulTop.equivQuotTensor x M
-    rw [Sequence.isWeaklyRegular_cons_iff, Sequence.isWeaklyRegular_cons_iff,
-      e.isWeaklyRegular_congr, e'.isWeaklyRegular_congr,
-      ← isWeaklyRegular_map_algebraMap_iff (R ⧸ Ideal.span {x}),
-      ← isWeaklyRegular_map_algebraMap_iff (R := R) (R ⧸ Ideal.span {x})]
-    refine and_congr isSMulRegular_iff_of_free ?_
-    cases subsingleton_or_nontrivial (R ⧸ Ideal.span {x})
-    · simp [RingTheory.Sequence.isWeaklyRegular_of_subsingleton]
-    exact IH (by simp_all)
-
-lemma RingTheory.Sequence.isWeaklyRegular_of_free
-    {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
-    [Module.Free R M] [Nontrivial M] {s : List R} :
-      Sequence.IsWeaklyRegular M s ↔ Sequence.IsWeaklyRegular R s := by
-  let b := Module.Free.chooseBasis R M
-  have : Nontrivial R := Module.nontrivial R M
-  rw [b.repr.isWeaklyRegular_congr, isWeaklyRegular_of_free_aux]
-
-lemma Module.depth_le_of_free [Module.Free R M] : Module.depth R R ≤ Module.depth R M := by
-  cases subsingleton_or_nontrivial M
-  · simp [Module.depth_of_subsingleton]
-  apply sSup_le_sSup
-  rintro _ ⟨s, hs, hs', rfl⟩
-  refine ⟨s, DepthRegularRingsAndInertia.RingTheory.Sequence.isWeaklyRegular_of_free.mpr hs, hs', rfl⟩
-
-lemma Module.faithfulSMul_of_depth_eq_ringKrullDim [IsDomain R] [Nontrivial M] [Module.Finite R M]
-    (H : ringKrullDim R < ⊤) (H' : .some (Module.depth R M) = ringKrullDim R) :
-    FaithfulSMul R M := by
-  have : Nontrivial (R ⧸ annihilator R M) := Ideal.Quotient.nontrivial_iff.2
-    (by rw [ne_eq, ← Submodule.annihilator_top, Submodule.annihilator_eq_top_iff]
-        exact top_ne_bot)
-  rw [← Module.annihilator_eq_bot]
-  by_contra H''
-  apply (le_refl ((.some (Module.depth R M)) : WithBot ℕ∞)).not_gt
-  calc
-    _ ≤ ringKrullDim (R ⧸ annihilator R M) := Module.depth_le_dim_annihilator _ _
-    _ < ringKrullDim R := by
-      simp only [ringKrullDim, Order.krullDim_eq_iSup_length,
-        WithBot.coe_lt_coe]
-      rw [← ENat.add_one_le_iff, ENat.iSup_add, iSup_le_iff]
-      · intro l
-        let l' : LTSeries (PrimeSpectrum R) := (l.map
-          (PrimeSpectrum.comap (Ideal.Quotient.mk _)) ?_).cons ⊥ ?_
-        · refine le_trans ?_ (le_iSup _ l')
-          change _ ≤ ((0 + l.length + 1 : ℕ) : ℕ∞)
-          simp
-        · intros I J
-          change I < J → I.asIdeal.comap _ < J.asIdeal.comap _
-          simp [lt_iff_le_not_ge, ← Ideal.map_le_iff_le_comap,
-            Ideal.map_comap_of_surjective _ Ideal.Quotient.mk_surjective]
-        · refine (bot_lt_iff_ne_bot.mpr H'').trans_le ?_
-          conv_lhs => rw [← Ideal.mk_ker (I := annihilator R M), RingHom.ker]
-          exact Ideal.comap_mono bot_le
-      · rw [← lt_top_iff_ne_top]
-        apply WithBot.coe_lt_coe.mp
-        rw [← Order.krullDim_eq_iSup_length, ← ringKrullDim]
-        refine (ringKrullDim_quotient_le _).trans_lt H
-    _ = .some (Module.depth R M) := H'.symm
-
 end
 
 p2m_open "IsLocalRing Module.IsLocalRing PowerSeries FermatProofs.S_Module_depth_quotient_eq_depth.DepthRegularRingsAndInertia.RingTheory"
@@ -256,12 +152,6 @@ lemma ker_constantCoeff : RingHom.ker (constantCoeff (R := R)) = Ideal.span {(X 
 def quotSpanXEquiv : (R⟦X⟧ ⧸ Ideal.span {(X : R⟦X⟧)}) ≃+* R :=
   (Ideal.quotEquivOfEq ker_constantCoeff.symm).trans
     (RingHom.quotientKerEquivOfSurjective constantCoeff_surj)
-
-@[scoped simp]
-lemma quotSpanXEquiv_mk (f : R⟦X⟧) :
-    quotSpanXEquiv (Ideal.Quotient.mk _ f) = constantCoeff f := by
-  simp only [quotSpanXEquiv, RingEquiv.trans_apply, Ideal.quotEquivOfEq]
-  rfl
 
 lemma smul_top_eq_span_X :
     (X : R⟦X⟧) • (⊤ : Ideal R⟦X⟧) = Ideal.span {(X : R⟦X⟧)} := by
@@ -384,18 +274,6 @@ lemma ringKrullDim_eq (h : IsCohenMacaulayOfDim R d) : ringKrullDim R = d := h.1
 
 lemma depth_eq (h : IsCohenMacaulayOfDim R d) : Module.depth R R = d := h.2
 
-lemma ringKrullDim_lt_top [IsNoetherianRing R] (_ : IsCohenMacaulayOfDim R d) :
-    ringKrullDim R < ⊤ :=
-  _root_.ringKrullDim_lt_top
-
-lemma patching_hypotheses {Λ Rₒₒ : Type*} [CommRing Λ] [IsLocalRing Λ] [CommRing Rₒₒ]
-    [IsLocalRing Rₒₒ] [IsNoetherianRing Rₒₒ]
-    (hΛ : IsCohenMacaulayOfDim Λ d) (hR : IsCohenMacaulayOfDim Rₒₒ d) :
-    ringKrullDim Rₒₒ < ⊤ ∧ .some (Module.depth Λ Λ) = ringKrullDim Rₒₒ := by
-  refine ⟨hR.ringKrullDim_lt_top, ?_⟩
-  rw [hR.ringKrullDim_eq, hΛ.depth_eq]
-  rfl
-
 private lemma _root_.Module.depth_le_depth_of_ringEquiv {R S : Type*} [CommRing R] [CommRing S]
     [IsLocalRing R] [IsLocalRing S] (e : R ≃+* S) :
     Module.depth R R ≤ Module.depth S S := by
@@ -497,18 +375,6 @@ lemma Module.exists_isSMulRegular_of_depth_pos (h : 0 < Module.depth R M) :
       rw [Sequence.isWeaklyRegular_cons_iff] at hreg
       exact ⟨x, hmem x (by simp), hreg.1⟩
 
-lemma Module.depth_pos_of_isSMulRegular {x : R} (hx : x ∈ maximalIdeal R)
-    (hreg : IsSMulRegular M x) : 0 < Module.depth R M := by
-  have h1 : (1 : ℕ∞) ≤ Module.depth R M := by
-    simpa using Module.length_le_depth R M [x]
-      ((Sequence.isWeaklyRegular_singleton_iff M x).mpr hreg) (by simpa using hx)
-  exact zero_lt_one.trans_le h1
-
-lemma Module.depth_pos_iff_exists_isSMulRegular :
-    0 < Module.depth R M ↔ ∃ x ∈ maximalIdeal R, IsSMulRegular M x :=
-  ⟨Module.exists_isSMulRegular_of_depth_pos R M, fun ⟨_, hx, hreg⟩ =>
-    Module.depth_pos_of_isSMulRegular R M hx hreg⟩
-
 lemma Module.maximalIdeal_ne_bot_of_depth_pos [Nontrivial M] (h : 0 < Module.depth R M) :
     maximalIdeal R ≠ ⊥ := by
   obtain ⟨x, hxm, hreg⟩ := Module.exists_isSMulRegular_of_depth_pos R M h
@@ -517,13 +383,6 @@ lemma Module.maximalIdeal_ne_bot_of_depth_pos [Nontrivial M] (h : 0 < Module.dep
   subst hxm
   obtain ⟨a, b, hab⟩ := exists_pair_ne M
   exact hab (hreg (by simp))
-
-lemma IsLocalRing.maximalIdeal_ne_bot_of_ringKrullDim_pos (hdim : 0 < ringKrullDim R) :
-    maximalIdeal R ≠ ⊥ := by
-  intro hbot
-  rw [ringKrullDim_eq_zero_of_isField
-    (IsLocalRing.isField_iff_maximalIdeal_eq.mpr hbot)] at hdim
-  exact hdim.false
 
 lemma Module.maximalIdeal_notMem_associatedPrimes_of_depth_pos [IsNoetherianRing R]
     (h : 0 < Module.depth R M) : maximalIdeal R ∉ associatedPrimes R M := by
@@ -618,15 +477,6 @@ theorem Module.exists_isSMulRegular_and_isSMulRegular_of_depth_pos
     (Module.maximalIdeal_notMem_associatedPrimes_of_depth_pos R M hM)
     (Module.maximalIdeal_ne_bot_of_depth_pos R R hR)
 
-theorem Module.exists_isSMulRegular_and_isSMulRegular_of_depth_pos'
-    (R : Type*) [CommRing R] [IsLocalRing R] [IsNoetherianRing R]
-    (M : Type*) [AddCommGroup M] [Module R M] [Module.Finite R M]
-    (hR : 0 < Module.depth R R) (hM : 0 < Module.depth R M)
-    (_hdim : 0 < ringKrullDim R) :
-    ∃ x ∈ maximalIdeal R,
-      x ∉ (maximalIdeal R) ^ 2 ∧ IsSMulRegular R x ∧ IsSMulRegular M x :=
-  Module.exists_isSMulRegular_and_isSMulRegular_of_depth_pos R M hR hM
-
 theorem IsLocalRing.IsCohenMacaulayOfDim.exists_isSMulRegular_and_isSMulRegular
     {R : Type*} [CommRing R] [IsLocalRing R] [IsNoetherianRing R] {d : ℕ}
     (hCM : IsCohenMacaulayOfDim R d)
@@ -637,20 +487,6 @@ theorem IsLocalRing.IsCohenMacaulayOfDim.exists_isSMulRegular_and_isSMulRegular
   refine Module.exists_isSMulRegular_and_isSMulRegular_of_depth_pos R M ?_ hM
   rw [hCM.depth_eq]
   exact_mod_cast hd
-
-theorem Module.exists_isSMulRegular_and_isSMulRegular_of_depth_pos_of_isDomain
-    (R : Type*) [CommRing R] [IsLocalRing R] [IsNoetherianRing R] [IsDomain R]
-    (M : Type*) [AddCommGroup M] [Module R M] [Module.Finite R M]
-    (hM : 0 < Module.depth R M) (hdim : 0 < ringKrullDim R) :
-    ∃ x ∈ maximalIdeal R,
-      x ∉ (maximalIdeal R) ^ 2 ∧ IsSMulRegular R x ∧ IsSMulRegular M x := by
-  refine Module.exists_isSMulRegular_and_isSMulRegular_of_depth_pos R M ?_ hM
-
-  obtain ⟨y, hym, hy0⟩ := (Submodule.ne_bot_iff _).mp
-    (IsLocalRing.maximalIdeal_ne_bot_of_ringKrullDim_pos R hdim)
-  refine Module.depth_pos_of_isSMulRegular R R hym ?_
-  intro a b hab
-  exact mul_left_cancel₀ hy0 (by simpa only [smul_eq_mul] using hab)
 
 theorem IsLocalRing.exists_isSMulRegular_and_isSMulRegular_of_isDiscreteValuationRing
     (𝓞 : Type*) [CommRing 𝓞] [IsDomain 𝓞] [IsDiscreteValuationRing 𝓞]
@@ -1030,24 +866,10 @@ theorem depth_quotSMulTop_succ_eq {x : R} (hx : x ∈ maximalIdeal R)
             omega
         _ ≤ Module.depth R (QuotSMulTop x M) + 1 := add_le_add hhard le_rfl
 
-theorem depth_quotSMulTop_eq_sub_one {x : R} (hx : x ∈ maximalIdeal R)
-    (hxreg : IsSMulRegular M x) :
-    Module.depth R (QuotSMulTop x M) = Module.depth R M - 1 := by
-  rw [← depth_quotSMulTop_succ_eq M hx hxreg]
-  exact ((ENat.addLECancellable_of_ne_top ENat.one_ne_top).add_tsub_cancel_right).symm
-
 end DepthDrop
 p2m_reactivate "FermatProofs.S_Module_depth_quotient_eq_depth.DepthRegularRingsAndInertia.PowerSeries"
 
 section QuotientForm
-
-lemma exists_mem_maximalIdeal_mk_eq {I : Ideal R} [IsLocalRing (R ⧸ I)]
-    (a : R ⧸ I) (ha : a ∈ maximalIdeal (R ⧸ I)) :
-    ∃ y ∈ maximalIdeal R, Ideal.Quotient.mk I y = a := by
-  obtain ⟨y, rfl⟩ := Ideal.Quotient.mk_surjective a
-  refine ⟨y, ?_, rfl⟩
-  intro hy
-  exact ha (hy.map (Ideal.Quotient.mk I))
 
 theorem depth_quotient_eq_depth (I : Ideal R) [IsLocalRing (R ⧸ I)]
     (N : Type*) [AddCommGroup N] [Module R N] [Module (R ⧸ I) N] [IsScalarTower R (R ⧸ I) N] :
@@ -1112,17 +934,6 @@ theorem depth_quotient_quotSMulTop_succ_eq {x : R} [IsLocalRing (R ⧸ Ideal.spa
   rw [depth_quotient_eq_depth (Ideal.span {x}) (QuotSMulTop x M)]
   exact depth_quotSMulTop_succ_eq M hx hxreg
 
-theorem depth_quotient_quotSMulTop_eq_sub_one {x : R} [IsLocalRing (R ⧸ Ideal.span {x})]
-    (hx : x ∈ maximalIdeal R) (hxreg : IsSMulRegular M x) :
-    Module.depth (R ⧸ Ideal.span {x}) (QuotSMulTop x M) = Module.depth R M - 1 := by
-  rw [← depth_quotient_quotSMulTop_succ_eq M hx hxreg]
-  exact ((ENat.addLECancellable_of_ne_top ENat.one_ne_top).add_tsub_cancel_right).symm
-
-theorem depth_quotient_self_succ_eq {x : R} [IsLocalRing (R ⧸ Ideal.span {x})]
-    (hx : x ∈ maximalIdeal R) (hxreg : IsSMulRegular R x) :
-    Module.depth (R ⧸ Ideal.span {x}) (QuotSMulTop x R) + 1 = Module.depth R R :=
-  depth_quotient_quotSMulTop_succ_eq R hx hxreg
-
 end QuotientForm
 p2m_reactivate "FermatProofs.S_Module_depth_quotient_eq_depth.DepthRegularRingsAndInertia.PowerSeries"
 
@@ -1134,49 +945,6 @@ theorem ringKrullDim_quotient_span_singleton_succ {x : R}
     (hxreg : IsSMulRegular R x) (hx : x ∈ maximalIdeal R) :
     ringKrullDim (R ⧸ Ideal.span {x}) + 1 = ringKrullDim R :=
   ringKrullDim_quotient_span_singleton_succ_eq_ringKrullDim hxreg hx
-
-theorem ringKrullDim_quotient_span_singleton_succ_of_ne_zero [IsDomain R] {x : R}
-    (hx0 : x ≠ 0) (hx : x ∈ maximalIdeal R) :
-    ringKrullDim (R ⧸ Ideal.span {x}) + 1 = ringKrullDim R :=
-  ringKrullDim_quotient_span_singleton_succ_eq_ringKrullDim_of_mem_nonZeroDivisors
-    (mem_nonZeroDivisors_of_ne_zero hx0) hx
-
-theorem ringKrullDim_quotient_span_singleton_succ_of_regular_parameter [IsDomain R] {x : R}
-    (hx : x ∈ maximalIdeal R) (hx2 : x ∉ (maximalIdeal R) ^ 2) :
-    ringKrullDim (R ⧸ Ideal.span {x}) + 1 = ringKrullDim R :=
-  ringKrullDim_quotient_span_singleton_succ_of_ne_zero R
-    (fun h => hx2 (h ▸ zero_mem ((maximalIdeal R) ^ 2))) hx
-
-theorem ringKrullDim_eq_succ_of_quotient_span_singleton_eq {x : R}
-    (hxreg : IsSMulRegular R x) (hx : x ∈ maximalIdeal R) {d : ℕ}
-    (hd : ringKrullDim (R ⧸ Ideal.span {x}) = ((d : ℕ) : WithBot ℕ∞)) :
-    ringKrullDim R = ((d + 1 : ℕ) : WithBot ℕ∞) := by
-  rw [← ringKrullDim_quotient_span_singleton_succ R hxreg hx, hd]
-  exact (Nat.cast_add_one (R := WithBot ℕ∞) d).symm
-
-theorem ringKrullDim_quotient_span_singleton_of_ringKrullDim_eq {x : R}
-    (hxreg : IsSMulRegular R x) (hx : x ∈ maximalIdeal R) {d : ℕ}
-    (hd : ringKrullDim R = ((d + 1 : ℕ) : WithBot ℕ∞)) :
-    ringKrullDim (R ⧸ Ideal.span {x}) = ((d : ℕ) : WithBot ℕ∞) := by
-  have h := ringKrullDim_quotient_span_singleton_succ R hxreg hx
-  rw [hd] at h
-
-  have : IsLocalRing (R ⧸ Ideal.span {x}) := isLocalRing_quotient_span_singleton hx
-  have hbot : ringKrullDim (R ⧸ Ideal.span {x}) ≠ ⊥ := ringKrullDim_ne_bot
-  have htop : ringKrullDim (R ⧸ Ideal.span {x}) ≠ ⊤ := ringKrullDim_ne_top
-  obtain ⟨m, hm⟩ : ∃ m : ℕ, ringKrullDim (R ⧸ Ideal.span {x}) = ((m : ℕ) : WithBot ℕ∞) := by
-    cases hk : ringKrullDim (R ⧸ Ideal.span {x}) with
-    | bot => exact absurd hk hbot
-    | coe e =>
-      cases e with
-      | top => exact absurd hk htop
-      | coe m => exact ⟨m, by norm_cast⟩
-  rw [hm] at h ⊢
-
-  rw [← Nat.cast_add_one (R := WithBot ℕ∞) m] at h
-  have hmd : m + 1 = d + 1 := by exact_mod_cast h
-  have hfin : m = d := by omega
-  rw [hfin]
 
 end KrullDim
 p2m_reactivate "FermatProofs.S_Module_depth_quotient_eq_depth.DepthRegularRingsAndInertia.PowerSeries"
@@ -1215,136 +983,19 @@ p2m_reactivate "FermatProofs.S_Module_depth_quotient_eq_depth.DepthRegularRingsA
 
 p2m_open "FermatProofs.S_Module_depth_quotient_eq_depth.DepthRegularRingsAndInertia.IsLocalRing Module.IsLocalRing FermatProofs.S_Module_depth_quotient_eq_depth.DepthRegularRingsAndInertia.RingTheory"
 
-section Characterization
-
-variable (R : Type*) [CommRing R] [IsLocalRing R] [IsNoetherianRing R]
-variable (M : Type*) [AddCommGroup M] [Module R M] [Module.Finite R M]
-
-lemma Module.exists_isSMulRegular_of_notMem_associatedPrimes
-    (h : maximalIdeal R ∉ associatedPrimes R M) :
-    ∃ x ∈ maximalIdeal R, IsSMulRegular M x := by
-  have h' : ¬ IsAssociatedPrime (maximalIdeal R) M := fun hip =>
-    h (AssociatedPrimes.mem_iff.mpr hip)
-  obtain ⟨z, hz, hreg, -⟩ :=
-    Module.exists_mem_maximalIdeal_isSMulRegular_isSMulRegular M M h' h'
-  exact ⟨z, hz, hreg⟩
-
-lemma Module.depth_pos_of_maximalIdeal_notMem_associatedPrimes
-    (h : maximalIdeal R ∉ associatedPrimes R M) : 0 < Module.depth R M := by
-  obtain ⟨x, hx, hreg⟩ := Module.exists_isSMulRegular_of_notMem_associatedPrimes R M h
-  exact Module.depth_pos_of_isSMulRegular R M hx hreg
-
-theorem Module.depth_pos_iff_maximalIdeal_notMem_associatedPrimes :
-    0 < Module.depth R M ↔ maximalIdeal R ∉ associatedPrimes R M :=
-  ⟨Module.maximalIdeal_notMem_associatedPrimes_of_depth_pos R M,
-   Module.depth_pos_of_maximalIdeal_notMem_associatedPrimes R M⟩
-
-theorem Module.depth_eq_zero_iff_maximalIdeal_mem_associatedPrimes :
-    Module.depth R M = 0 ↔ maximalIdeal R ∈ associatedPrimes R M := by
-  constructor
-  · intro h0
-    by_contra hnot
-    exact absurd h0
-      (Module.depth_pos_of_maximalIdeal_notMem_associatedPrimes R M hnot).ne'
-  · intro hmem
-    by_contra hne
-    have hpos : 0 < Module.depth R M :=
-      zero_lt_one.trans_le (ENat.one_le_iff_ne_zero.mpr hne)
-    exact Module.maximalIdeal_notMem_associatedPrimes_of_depth_pos R M hpos hmem
-
-theorem Module.depth_pos_iff_not_isAssociatedPrime_maximalIdeal :
-    0 < Module.depth R M ↔ ¬ IsAssociatedPrime (maximalIdeal R) M := by
-  constructor
-  · intro h hip
-    exact (Module.depth_pos_iff_maximalIdeal_notMem_associatedPrimes R M).mp h
-      (AssociatedPrimes.mem_iff.mpr hip)
-  · intro h
-    exact (Module.depth_pos_iff_maximalIdeal_notMem_associatedPrimes R M).mpr
-      fun hmem => h (AssociatedPrimes.mem_iff.mp hmem)
-
-theorem Module.depth_eq_zero_iff_isAssociatedPrime_maximalIdeal :
-    Module.depth R M = 0 ↔ IsAssociatedPrime (maximalIdeal R) M := by
-  constructor
-  · intro h0
-    exact AssociatedPrimes.mem_iff.mp
-      ((Module.depth_eq_zero_iff_maximalIdeal_mem_associatedPrimes R M).mp h0)
-  · intro hip
-    exact (Module.depth_eq_zero_iff_maximalIdeal_mem_associatedPrimes R M).mpr
-      (AssociatedPrimes.mem_iff.mpr hip)
-
-end Characterization
 p2m_reactivate "FermatProofs.S_Module_depth_quotient_eq_depth.DepthRegularRingsAndInertia.PowerSeries"
 
-section Degeneration
-
-variable (R : Type*) [CommRing R] [IsLocalRing R]
-variable (M : Type*) [AddCommGroup M] [Module R M]
-
-theorem Module.depth_eq_top_and_associatedPrimes_eq_empty_of_subsingleton [Subsingleton M] :
-    Module.depth R M = ⊤ ∧ associatedPrimes R M = ∅ :=
-  ⟨Module.depth_of_subsingleton R M, associatedPrimes.eq_empty_of_subsingleton⟩
-
-theorem Module.depth_pos_and_maximalIdeal_notMem_associatedPrimes_of_subsingleton
-    [Subsingleton M] :
-    0 < Module.depth R M ∧ maximalIdeal R ∉ associatedPrimes R M := by
-  constructor
-  · rw [Module.depth_of_subsingleton R M]
-    exact zero_lt_one.trans_le le_top
-  · rw [associatedPrimes.eq_empty_of_subsingleton]
-    exact Set.notMem_empty _
-
-end Degeneration
 p2m_reactivate "FermatProofs.S_Module_depth_quotient_eq_depth.DepthRegularRingsAndInertia.PowerSeries"
 
 namespace DepthZeroAssociatedPrime
 open DepthZeroAssociatedPrime
 
-theorem discreteValuationRing_maximalIdeal_notMem_associatedPrimes
-    (𝓞 : Type*) [CommRing 𝓞] [IsDomain 𝓞] [IsDiscreteValuationRing 𝓞] :
-    maximalIdeal 𝓞 ∉ associatedPrimes 𝓞 𝓞 := by
-  obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible 𝓞
-  have hπm : π ∈ maximalIdeal 𝓞 := by
-    rw [hπ.maximalIdeal_eq]
-    exact Ideal.subset_span rfl
-  have hπreg : IsSMulRegular 𝓞 π := by
-    intro a b hab
-    exact mul_left_cancel₀ hπ.ne_zero (by simpa only [smul_eq_mul] using hab)
-  intro hmem
-  exact Module.not_isAssociatedPrime_maximalIdeal_of_isSMulRegular hπm hπreg
-    (AssociatedPrimes.mem_iff.mp hmem)
-
-theorem discreteValuationRing_depth_pos
-    (𝓞 : Type*) [CommRing 𝓞] [IsDomain 𝓞] [IsDiscreteValuationRing 𝓞] :
-    0 < Module.depth 𝓞 𝓞 :=
-  (Module.depth_pos_iff_maximalIdeal_notMem_associatedPrimes 𝓞 𝓞).mpr
-    (discreteValuationRing_maximalIdeal_notMem_associatedPrimes 𝓞)
-
 example (𝓞 : Type*) [CommRing 𝓞] [IsDomain 𝓞] [IsDiscreteValuationRing 𝓞] :
     Module.depth 𝓞 𝓞 = 1 := by
   exact_mod_cast (IsLocalRing.IsCohenMacaulayOfDim.of_isDiscreteValuationRing 𝓞).depth_eq
 
-theorem field_maximalIdeal_mem_associatedPrimes (K : Type*) [Field K] :
-    maximalIdeal K ∈ associatedPrimes K K := by
-  rw [IsLocalRing.maximalIdeal_eq_bot, AssociatedPrimes.mem_iff, isAssociatedPrime_iff]
-  refine ⟨Ideal.isPrime_bot, 1, ?_⟩
-  ext r
-  rw [Submodule.mem_colon_singleton, smul_eq_mul, mul_one]
-
-theorem field_depth_eq_zero (K : Type*) [Field K] : Module.depth K K = 0 :=
-  (Module.depth_eq_zero_iff_maximalIdeal_mem_associatedPrimes K K).mpr
-    (field_maximalIdeal_mem_associatedPrimes K)
-
 example (K : Type*) [Field K] : Module.depth K K = 0 := by
   exact_mod_cast (IsLocalRing.IsCohenMacaulayOfDim.of_field K).depth_eq
-
-theorem field_maximalIdeal_mem_associatedPrimes_via_depth (K : Type*) [Field K] :
-    maximalIdeal K ∈ associatedPrimes K K :=
-  (Module.depth_eq_zero_iff_maximalIdeal_mem_associatedPrimes K K).mp
-    (by exact_mod_cast (IsLocalRing.IsCohenMacaulayOfDim.of_field K).depth_eq)
-
-theorem rat_depth_eq_zero_and_mem_associatedPrimes :
-    Module.depth ℚ ℚ = 0 ∧ maximalIdeal ℚ ∈ associatedPrimes ℚ ℚ :=
-  ⟨field_depth_eq_zero ℚ, field_maximalIdeal_mem_associatedPrimes ℚ⟩
 
 end DepthZeroAssociatedPrime
 p2m_reactivate "FermatProofs.S_Module_depth_quotient_eq_depth.DepthRegularRingsAndInertia.PowerSeries"
@@ -1551,12 +1202,6 @@ theorem Module.depth_le_ringKrullDim_quotient_of_mem_associatedPrimes
 
     exact Module.natCast_le_ringKrullDim_quotient_of_le_depth d M hp (le_of_eq hd.symm)
 
-theorem Module.depth_le_ringKrullDim_quotient_of_isAssociatedPrime
-    (M : Type v) [AddCommGroup M] [Module R M] [Module.Finite R M]
-    {p : Ideal R} (hp : IsAssociatedPrime p M) :
-    .some (Module.depth R M) ≤ ringKrullDim (R ⧸ p) :=
-  Module.depth_le_ringKrullDim_quotient_of_mem_associatedPrimes M hp
-
 end MainTheorem
 p2m_reactivate "FermatProofs.S_Module_depth_quotient_eq_depth.DepthRegularRingsAndInertia.PowerSeries"
 
@@ -1604,25 +1249,6 @@ theorem mem_minimalPrimes_of_mem_associatedPrimes {d : ℕ}
 
 end IsCohenMacaulayOfDim
 p2m_reactivate "FermatProofs.S_Module_depth_quotient_eq_depth.DepthRegularRingsAndInertia.PowerSeries"
-
-lemma isCohenMacaulayOfDim_of_depth_eq_ringKrullDim
-    (h : .some (Module.depth R R) = ringKrullDim R) :
-    ∃ d : ℕ, IsCohenMacaulayOfDim R d := by
-  have hlt : Module.depth R R < ⊤ := Module.depth_lt_top R
-  cases hd : Module.depth R R with
-  | top => exact absurd hd hlt.ne
-  | coe d =>
-    refine ⟨d, ?_, ?_⟩
-    · rw [← h, hd]
-      rfl
-    · exact_mod_cast hd
-
-theorem mem_minimalPrimes_of_mem_associatedPrimes_of_depth_eq_ringKrullDim
-    (h : .some (Module.depth R R) = ringKrullDim R)
-    {p : Ideal R} (hp : p ∈ associatedPrimes R R) :
-    p ∈ minimalPrimes R := by
-  obtain ⟨d, hCM⟩ := isCohenMacaulayOfDim_of_depth_eq_ringKrullDim h
-  exact hCM.mem_minimalPrimes_of_mem_associatedPrimes hp
 
 end IsLocalRing
 p2m_reactivate "FermatProofs.S_Module_depth_quotient_eq_depth.DepthRegularRingsAndInertia.PowerSeries"

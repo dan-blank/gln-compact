@@ -66,9 +66,6 @@ theorem const_inv {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k)) (s : Sche
 def transl (s : SchemeHomOver pt gN) : N ⟶ N :=
   (LN.mul gN (const gN s) RelativeGroupLaw.idPoint).1
 
-theorem transl_over (s : SchemeHomOver pt gN) : transl LN s ≫ gN = gN :=
-  (LN.mul gN (const gN s) RelativeGroupLaw.idPoint).2
-
 theorem comp_transl {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of k)} (x : SchemeHomOver t gN)
     (s : SchemeHomOver pt gN) : x.1 ≫ transl LN s = (LN.mul t (const t s) x).1 := by
   have h := LN.mul_natural gN t x.1 x.2 (const gN s) RelativeGroupLaw.idPoint
@@ -79,12 +76,6 @@ theorem comp_transl {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of k)} (x : Sc
     Subtype.ext (Category.comp_id _)
   rw [h1, h2] at h
   exact congrArg Subtype.val h
-
-theorem transl_point {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of k)} (x : SchemeHomOver t gN)
-    (s : SchemeHomOver pt gN) :
-    (⟨x.1 ≫ transl LN s, by rw [Category.assoc, transl_over, x.2]⟩ : SchemeHomOver t gN) =
-      LN.mul t (const t s) x :=
-  Subtype.ext (comp_transl LN x s)
 
 theorem transl_one : transl LN (LN.one pt) = 𝟙 N := by
   have h := comp_transl LN (RelativeGroupLaw.idPoint : SchemeHomOver gN gN) (LN.one pt)
@@ -113,10 +104,6 @@ theorem translation_underlyingPoint (x s : SchemeHomOver pt gN) :
   rw [const_pt] at h
   show (x.1 ≫ transl LN s) (IsLocalRing.closedPoint k) = _
   rw [h]
-
-theorem translation_underlyingPoint_one (s : SchemeHomOver pt gN) :
-    transl LN s (underlyingPoint₂ (LN.one pt)) = underlyingPoint₂ s := by
-  rw [translation_underlyingPoint, LN.mul_one]
 
 end Maps
 
@@ -157,10 +144,6 @@ scoped instance isReduced_redSub (Z : Closeds N) : IsReduced (redSub Z) :=
 theorem range_redι (Z : Closeds N) : Set.range (redι Z) = (Z : Set N) := by
   rw [range_subschemeι]
   rfl
-
-theorem redι_apply_mem (Z : Closeds N) (a : redSub Z) : redι Z a ∈ (Z : Set N) := by
-  rw [← range_redι Z]
-  exact ⟨a, rfl⟩
 
 def redLift (Z : Closeds N) {T : Scheme.{u}} [IsReduced T] (f : T ⟶ N)
     (hf : Set.range f ⊆ Z) : T ⟶ redSub Z :=
@@ -350,7 +333,7 @@ end S_GoodReductionJacobian_RelativeGroupLaw_eq_of_mem_irreducibleComponents_of_
 end FermatProofs
 end
 section
-attribute [-simp] GoodReductionJacobian.RelativeGroupLaw.nsmul_zero GoodReductionJacobian.RelativeGroupLaw.mem_torsionSubset GoodReductionJacobian.RelativeGroupLaw.nsmul_succ NeronModelInfra.NeronModelPropertyBundle.endExtensionEquiv_symm_restrict NeronModelInfra.schemeHomOverComp_id_left NeronModelInfra.schemeHomOverComp_id_right NeronModelInfra.schemeHomOverId_coe NeronModelInfra.NeronModelPropertyBundle.endExtensionEquiv_apply NeronModelInfra.NeronModelPropertyBundle.restrict_endExtensionEquiv_symm NeronModelInfra.schemeHomOverComp_coe
+attribute [-simp] GoodReductionJacobian.RelativeGroupLaw.nsmul_zero GoodReductionJacobian.RelativeGroupLaw.mem_torsionSubset GoodReductionJacobian.RelativeGroupLaw.nsmul_succ NeronModelInfra.schemeHomOverComp_id_left NeronModelInfra.schemeHomOverComp_id_right NeronModelInfra.schemeHomOverId_coe NeronModelInfra.NeronModelPropertyBundle.endExtensionEquiv_apply NeronModelInfra.schemeHomOverComp_coe
 
 set_option autoImplicit false
 

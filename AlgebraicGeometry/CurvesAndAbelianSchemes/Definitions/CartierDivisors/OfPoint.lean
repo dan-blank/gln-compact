@@ -68,15 +68,4 @@ variable {f} in
 noncomputable def RelEffCartierDiv.toPoint (D : RelEffCartierDiv f 1 g) : T ⟶ 𝒞 :=
   inv (D.I.subschemeι ≫ pullback.snd f g) ≫ D.I.subschemeι ≫ pullback.fst f g
 
-variable {f} in
-
-@[reassoc (attr := simp)]
-lemma RelEffCartierDiv.toPoint_comp (D : RelEffCartierDiv f 1 g) : D.toPoint ≫ f = g := by
-  calc D.toPoint ≫ f
-      = inv (D.I.subschemeι ≫ pullback.snd f g) ≫ D.I.subschemeι ≫ (pullback.fst f g ≫ f) := by
-        simp only [RelEffCartierDiv.toPoint, Category.assoc]
-    _ = inv (D.I.subschemeι ≫ pullback.snd f g) ≫ (D.I.subschemeι ≫ pullback.snd f g) ≫ g := by
-        rw [pullback.condition, Category.assoc]
-    _ = g := by rw [IsIso.inv_hom_id_assoc]
-
 end AlgebraicGeometry

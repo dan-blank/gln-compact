@@ -263,13 +263,6 @@ theorem dense_theta_preimage [Smooth y] [IsOpenImmersion (Phi y U m)]
   rw [h]
   exact hUa.preimage (toU y U a ≫ m.1).isOpenMap
 
-theorem dense_in_translateOpen [Smooth y] [IsOpenImmersion (Phi y U m)] (hU : Dense (U : Set ↑(pullback y y)))
-    (hUa : Dense ((Ua y U a : Y.Opens) : Set Y)) :
-    Dense ((Ga y U m a : (Fa y U a : Scheme.{u}).Opens) : Set (Fa y U a)) := by
-  have h1 : Dense ((ja y U m a ⁻¹ᵁ U : (Fa y U a : Scheme.{u}).Opens) : Set (Fa y U a)) :=
-    hU.preimage (ja y U m a).isOpenMap
-  exact h1.inter_of_isOpen_left (dense_theta_preimage y U m a hUa) (ja y U m a ⁻¹ᵁ U).2
-
 theorem agree_piece
     (hassoc : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R))
         (u v p q : SchemeHomOver t (U.ι ≫ pullback.fst y y ≫ y)),
@@ -410,30 +403,12 @@ theorem rho_pi1 : rho y R' R'' ≫ pi1 y R' = pi2 y R' R'' := by
   · rw [Category.assoc, pi1_fst, rho_fst_assoc, r_p1, pi2_fst]
   · rw [Category.assoc, pi1_snd, rho_snd_assoc, r_p1, pi2_snd]
 
-theorem isPullback_pi1_fst :
-    IsPullback (pi1 y R') (pullback.fst (y1 y R') (y1 y R')) (pullback.fst y y) (p1 y R') := by
-  refine IsPullback.of_right (h₁₂ := pullback.snd y y) (v₁₃ := y) (h₂₂ := y) ?_ (pi1_fst y R')
-    (IsPullback.of_hasPullback y y).flip
-  rw [pi1_snd]
-  have h := (IsPullback.of_hasPullback (y1 y R') (y1 y R')).flip.paste_horiz
-    (IsPullback.of_hasPullback y (bS R R'))
-  rwa [← pullback.condition] at h
-
 theorem isPullback_pi2_fst :
     IsPullback (pi2 y R' R'') (pullback.fst (y2 y R' R'') (y2 y R' R'')) (pullback.fst y y) (p2 y R' R'') := by
   refine IsPullback.of_right (h₁₂ := pullback.snd y y) (v₁₃ := y) (h₂₂ := y) ?_ (pi2_fst y R' R'')
     (IsPullback.of_hasPullback y y).flip
   rw [pi2_snd]
   have h := (IsPullback.of_hasPullback (y2 y R' R'') (y2 y R' R'')).flip.paste_horiz
-    (IsPullback.of_hasPullback y (bS R' R'' ≫ bS R R'))
-  rwa [← pullback.condition] at h
-
-theorem isPullback_pi2_snd :
-    IsPullback (pi2 y R' R'') (pullback.snd (y2 y R' R'') (y2 y R' R'')) (pullback.snd y y) (p2 y R' R'') := by
-  refine IsPullback.of_right (h₁₂ := pullback.fst y y) (v₁₃ := y) (h₂₂ := y) ?_ (pi2_snd y R' R'')
-    (IsPullback.of_hasPullback y y)
-  rw [pi2_fst]
-  have h := (IsPullback.of_hasPullback (y2 y R' R'') (y2 y R' R'')).paste_horiz
     (IsPullback.of_hasPullback y (bS R' R'' ≫ bS R R'))
   rwa [← pullback.condition] at h
 
@@ -1196,17 +1171,6 @@ theorem dense_fibre_of_isPullback {P Y P₂ Y₂ : Scheme.{u}} (f : P ⟶ Y) (f�
     (Y₂.fromSpecResidueField x₂ ≫ p) (Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField p x₂).symm
     norms_le_uniformBound.flip S hS
   rwa [Scheme.Hom.comp_base, TopCat.coe_comp, Set.preimage_comp] at h
-
-theorem subset_closure_inter {X : Type*} [TopologicalSpace X] {O A A' : Set X} (hO : IsOpen O)
-    (hA : IsOpen A) (h : O ⊆ closure A) (h' : O ⊆ closure A') : O ⊆ closure (A ∩ A') := by
-  intro o ho
-  rw [mem_closure_iff]
-  intro N hN hoN
-  obtain ⟨a₁, ⟨ha₁N, ha₁O⟩, ha₁A⟩ : (N ∩ O ∩ A).Nonempty :=
-    mem_closure_iff.mp (h ho) (N ∩ O) (hN.inter hO) ⟨hoN, ho⟩
-  obtain ⟨a₂, ⟨⟨ha₂N, -⟩, ha₂A⟩, ha₂A'⟩ : (N ∩ O ∩ A ∩ A').Nonempty :=
-    mem_closure_iff.mp (h' ha₁O) (N ∩ O ∩ A) ((hN.inter hO).inter hA) ⟨⟨ha₁N, ha₁O⟩, ha₁A⟩
-  exact ⟨a₂, ha₂N, ha₂A, ha₂A'⟩
 
 theorem eq_of_comp_ι_eq {X Z S : Scheme.{u}} [IsReduced X] (s : Z ⟶ S) [IsSeparated s]
     {f g : X ⟶ Z} (hs : f ≫ s = g ≫ s) (W : X.Opens) (hW : Dense (W : Set X)) (h : W.ι ≫ f = W.ι ≫ g) :

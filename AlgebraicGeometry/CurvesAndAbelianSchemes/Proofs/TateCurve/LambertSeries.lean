@@ -69,18 +69,6 @@ private theorem summable_sigmaTerm' (hC1 : 1 ≤ C)
         exact_mod_cast Nat.card_divisors_le_self (n : ℕ)
     _ = ((n : ℕ) : ℝ) * (C * ‖r‖) ^ (n : ℕ) := by rw [mul_pow]
 
-private theorem summable_pairTerm (hC1 : 1 ≤ C)
-    (hh : ∀ m : ℕ, 0 < m → ‖h m‖ ≤ C ^ m) (hrC : ‖r‖ * C < 1) :
-    Summable (pairTerm h r) := by
-  have hcomp : Summable (pairTerm h r ∘ ⇑sigmaAntidiagonalEquivProd) := by
-    have hfun : pairTerm h r ∘ ⇑sigmaAntidiagonalEquivProd = sigmaTerm' h r := by
-      funext x
-      obtain ⟨n, ⟨⟨a, b⟩, hab⟩⟩ := x
-      rfl
-    rw [hfun]
-    exact summable_sigmaTerm' hC1 hh hrC
-  exact (Equiv.summable_iff sigmaAntidiagonalEquivProd).mp hcomp
-
 private theorem tsum_pairTerm_eq_tsum_divisors (hC1 : 1 ≤ C)
     (hh : ∀ m : ℕ, 0 < m → ‖h m‖ ≤ C ^ m) (hrC : ‖r‖ * C < 1) :
     ∑' c : ℕ+ × ℕ+, pairTerm h r c
@@ -132,16 +120,6 @@ private theorem tsum_succ_prod_main (hC1 : 1 ≤ C)
     exact tsum_congr fun N => rfl
   rw [hL, hR]
   exact tsum_pairTerm_eq_tsum_divisors hC1 hh hrC
-
-private theorem summable_succ_prod (hC1 : 1 ≤ C)
-    (hh : ∀ m : ℕ, 0 < m → ‖h m‖ ≤ C ^ m) (hrC : ‖r‖ * C < 1) :
-    Summable fun p : ℕ × ℕ => h (p.2 + 1) * r ^ ((p.1 + 1) * (p.2 + 1)) := by
-  have hsum := summable_pairTerm (r := r) hC1 hh hrC
-  have hcomp : Summable (pairTerm h r ∘ ⇑(Equiv.prodCongr succEquivPNat succEquivPNat)) :=
-    (Equiv.summable_iff (Equiv.prodCongr succEquivPNat succEquivPNat)).mpr hsum
-  refine hcomp.congr fun p => ?_
-  obtain ⟨a, b⟩ := p
-  rfl
 
 end GeneralRegrouping
 

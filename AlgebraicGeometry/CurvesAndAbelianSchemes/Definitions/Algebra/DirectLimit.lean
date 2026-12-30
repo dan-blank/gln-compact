@@ -88,10 +88,6 @@ instance instDirectLimitCoeLinearMapIdOfOfNonempty [DecidableEq ι] [Nonempty ι
 variable [AddCommMonoid P₁] [Module R P₁] [AddCommMonoid P₂] [Module R P₂]
   (g₁ : ∀ i, M i →ₗ[R] P₁) (g₂ : ∀ i, M i →ₗ[R] P₂) [h₁ : IsDirectLimit (f · · ·) (g₁ · ·)]
 
-omit [IsDirected ι (· ≤ ·)] in
-theorem compatibility_module {i j hij} (x : M i) : g₁ j (f i j hij x) = g₁ i x :=
-  compatibility' (f · · ·) (g₁ · ·) x
-
 noncomputable def lift
     (Hg : ∀ i j hij x, g₂ j (f i j hij x) = g₂ i x) : P₁ →ₗ[R] P₂ where
   toFun := IsDirectLimit.lift (f · · ·) (g₁ · ·) (g₂ · · )

@@ -100,19 +100,6 @@ def dV (a b : ℕ) :
       (LinearMap.proj (R := R) (⟨στ.1, K'.face στ.2 j⟩ :
         BiIdx K K' a b)))
 
-theorem horizontalDifferential_apply (a b : ℕ) (f : bicomplexTerm p πZ K K' a b)
-    (στ : BiIdx K K' (a + 1) b) :
-    letI := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
-    dH p πZ K K' a b f στ
-      = ∑ j : Fin (a + 2), ((-1 : ℤ) ^ (j : ℕ)) •
-          Scheme.OrderedAffineCoverOf.res (p ≫ πZ)
-            (inf_le_inf_left _ ((Opens.map p.base).monotone
-              (K.inter_le_inter_face στ.1 j)))
-            (f ⟨K.face στ.1 j, στ.2⟩) := by
-  let := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
-  simp only [dH, LinearMap.pi_apply, LinearMap.sum_apply]
-  exact Finset.sum_congr rfl fun j _ => rfl
-
 theorem horizontalDiff_apply_face (a b : ℕ) (f : bicomplexTerm p πZ K K' a b)
     (στ : BiIdx K K' (a + 1) b) :
     dH p πZ K K' a b f στ
@@ -122,18 +109,6 @@ theorem horizontalDiff_apply_face (a b : ℕ) (f : bicomplexTerm p πZ K K' a b)
             (f ⟨K.face στ.1 j, στ.2⟩) := by
   let := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
   simp only [dH, LinearMap.pi_apply, LinearMap.sum_apply]
-  exact Finset.sum_congr rfl fun j _ => rfl
-
-theorem verticalDifferential_apply (a b : ℕ) (f : bicomplexTerm p πZ K K' a b)
-    (στ : BiIdx K K' a (b + 1)) :
-    letI := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
-    dV p πZ K K' a b f στ
-      = ∑ j : Fin (b + 2), ((-1 : ℤ) ^ (j : ℕ)) •
-          Scheme.OrderedAffineCoverOf.res (p ≫ πZ)
-            (inf_le_inf_right _ (K'.inter_le_inter_face στ.2 j))
-            (f ⟨στ.1, K'.face στ.2 j⟩) := by
-  let := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
-  simp only [dV, LinearMap.pi_apply, LinearMap.sum_apply]
   exact Finset.sum_congr rfl fun j _ => rfl
 
 theorem verticalDiff_apply_face (a b : ℕ) (f : bicomplexTerm p πZ K K' a b)

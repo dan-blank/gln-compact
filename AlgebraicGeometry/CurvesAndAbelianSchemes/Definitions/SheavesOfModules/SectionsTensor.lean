@@ -72,28 +72,6 @@ lemma tensorSections_smul_right (g : Γ(X, U)) (s : Γ(L, U)) (t : Γ(M, U)) :
   rw [tensorSections_def]
   erw [TensorProduct.tmul_zero, map_zero]
 
-lemma tensorSections_neg_left (s : Γ(L, U)) (t : Γ(M, U)) :
-    tensorSections (-s) t = -tensorSections s t := by
-  rw [eq_neg_iff_add_eq_zero, ← tensorSections_add_left, neg_add_cancel, tensorSections_zero_left]
-
-lemma tensorSections_neg_right (s : Γ(L, U)) (t : Γ(M, U)) :
-    tensorSections s (-t) = -tensorSections s t := by
-  rw [eq_neg_iff_add_eq_zero, ← tensorSections_add_right, neg_add_cancel, tensorSections_zero_right]
-
-lemma tensorSections_sum_left {ι : Type*} (S : Finset ι) (s : ι → Γ(L, U)) (t : Γ(M, U)) :
-    tensorSections (∑ i ∈ S, s i) t = ∑ i ∈ S, tensorSections (s i) t := by
-  classical
-  induction S using Finset.induction_on with
-  | empty => simp
-  | insert i S hi ih => rw [Finset.sum_insert hi, Finset.sum_insert hi, tensorSections_add_left, ih]
-
-lemma tensorSections_sum_right {ι : Type*} (S : Finset ι) (s : Γ(L, U)) (t : ι → Γ(M, U)) :
-    tensorSections s (∑ i ∈ S, t i) = ∑ i ∈ S, tensorSections s (t i) := by
-  classical
-  induction S using Finset.induction_on with
-  | empty => simp
-  | insert i S hi ih => rw [Finset.sum_insert hi, Finset.sum_insert hi, tensorSections_add_right, ih]
-
 variable (L M U) in
 
 def tensorSectionsBilin : Γ(L, U) →ₗ[Γ(X, U)] Γ(M, U) →ₗ[Γ(X, U)] Γ(L ⊗ M, U) :=

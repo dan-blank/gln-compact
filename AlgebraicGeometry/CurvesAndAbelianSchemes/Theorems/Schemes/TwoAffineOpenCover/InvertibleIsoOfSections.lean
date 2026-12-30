@@ -76,35 +76,13 @@ theorem map_map (M : Y.Modules) {U V W : Y.Opens} (i : op U ⟶ op V) (j : op V 
     M.presheaf.map j (M.presheaf.map i x) = M.presheaf.map (i ≫ j) x := by
   rw [Functor.map_comp]; rfl
 
-theorem map_irrel (M : Y.Modules) {U V : Y.Opens} (i j : op U ⟶ op V) (x : Γ(M, U)) :
-    M.presheaf.map i x = M.presheaf.map j x := by rw [op_hom_eq i j]
-
-theorem ring_map_endo {U : Y.Opens} (i : op U ⟶ op U) (x : Y.presheaf.obj (op U)) :
-    Y.presheaf.map i x = x := by
-  rw [op_hom_eq i (𝟙 _), CategoryTheory.Functor.map_id]; rfl
-
 theorem ring_map_map {U V W : Y.Opens} (i : op U ⟶ op V) (j : op V ⟶ op W) (x : Y.presheaf.obj (op U)) :
     Y.presheaf.map j (Y.presheaf.map i x) = Y.presheaf.map (i ≫ j) x := by
   rw [Functor.map_comp]; rfl
 
-theorem map_comp_eq (M : Y.Modules) {U V W : Y.Opens} (i : op U ⟶ op V) (j : op V ⟶ op W) (k : op U ⟶ op W) :
-    M.presheaf.map i ≫ M.presheaf.map j = M.presheaf.map k := by
-  rw [← Functor.map_comp, op_hom_eq (i ≫ j) k]
-
 theorem app_naturality {M N : Y.Modules} (φ : M ⟶ N) {U V : Y.Opens} (i : op U ⟶ op V) (x : Γ(M, U)) :
     φ.app V (M.presheaf.map i x) = N.presheaf.map i (φ.app U x) :=
   ConcreteCategory.congr_hom (φ.mapPresheaf.naturality i) x
-
-theorem bijective_app_of_iso {M N : Y.Modules} (e : M ≅ N) (U : Y.Opens) :
-    Function.Bijective (e.hom.app U) := by
-  rw [← ConcreteCategory.isIso_iff_bijective]
-  exact ⟨⟨e.inv.app U, by rw [← Scheme.Modules.Hom.comp_app, e.hom_inv_id, Scheme.Modules.Hom.id_app],
-    by rw [← Scheme.Modules.Hom.comp_app, e.inv_hom_id, Scheme.Modules.Hom.id_app]⟩⟩
-
-theorem bijective_app_comp {M N K : Y.Modules} (φ : M ⟶ N) (ψ : N ⟶ K) (U : Y.Opens)
-    (hφ : Function.Bijective (φ.app U)) (hψ : Function.Bijective (ψ.app U)) :
-    Function.Bijective ((φ ≫ ψ).app U) := by
-  rw [Scheme.Modules.Hom.comp_app]; exact hψ.comp hφ
 
 theorem bijective_map_of_eq (M : Y.Modules) {U V : Y.Opens} (h : U = V) (i : op U ⟶ op V) :
     Function.Bijective (M.presheaf.map i) := by
@@ -199,14 +177,6 @@ theorem lift_π₀ : lift a b π₀ π₁ hinj hlift u₀ u₁ hu ≫ π₀ = u�
 theorem lift_π₁ : lift a b π₀ π₁ hinj hlift u₀ u₁ hu ≫ π₁ = u₁ := by
   apply Scheme.Modules.hom_ext; intro U; ext s
   rw [Scheme.Modules.Hom.comp_app, CategoryTheory.comp_apply, lift_app, π₁_liftFun]
-
-theorem lift_app_π₀ (U : X.Opens) (s : Γ(M, U)) :
-    π₀.app U ((lift a b π₀ π₁ hinj hlift u₀ u₁ hu).app U s) = u₀.app U s := by
-  rw [lift_app, π₀_liftFun]
-
-theorem lift_app_π₁ (U : X.Opens) (s : Γ(M, U)) :
-    π₁.app U ((lift a b π₀ π₁ hinj hlift u₀ u₁ hu).app U s) = u₁.app U s := by
-  rw [lift_app, π₁_liftFun]
 
 end Lift
 

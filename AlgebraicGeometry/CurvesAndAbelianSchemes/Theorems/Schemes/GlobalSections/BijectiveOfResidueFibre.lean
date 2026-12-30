@@ -8,12 +8,6 @@ universe u
 
 namespace FibreGlobalSectionsBijective
 
-theorem bijective_of_bijective_comp_iso {R S T : CommRingCat.{u}} (f : R ⟶ S) (g : S ⟶ T) [IsIso g]
-    (h : Function.Bijective (f ≫ g)) : Function.Bijective f := by
-  have : IsIso (f ≫ g) := (ConcreteCategory.isIso_iff_bijective _).mpr h
-  have : IsIso f := IsIso.of_isIso_comp_right f g
-  exact ConcreteCategory.bijective_of_isIso f
-
 theorem bijective_of_iso_comp_bijective {R S T : CommRingCat.{u}} (f : R ⟶ S) (g : S ⟶ T) [IsIso f]
     (h : Function.Bijective (f ≫ g)) : Function.Bijective g := by
   have : IsIso (f ≫ g) := (ConcreteCategory.isIso_iff_bijective _).mpr h

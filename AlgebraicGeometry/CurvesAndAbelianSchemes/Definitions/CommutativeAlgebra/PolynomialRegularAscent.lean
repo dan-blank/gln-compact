@@ -249,20 +249,3 @@ theorem isRegularRing_mvPolynomial_fin₂
     have : IsRegularRing (Polynomial (MvPolynomial (Fin n) k)) :=
       isRegularRing_polynomial_of_isRegularRing (MvPolynomial (Fin n) k)
     exact IsRegularRing.of_ringEquiv (MvPolynomial.finSuccEquiv k n).symm.toRingEquiv
-
-theorem smooth_and_regular_stalks_mvPolynomial
-    (k : Type u) [Field k] (n : ℕ) :
-    Algebra.Smooth k (MvPolynomial (Fin n) k) ∧
-      ∀ (P : Ideal (MvPolynomial (Fin n) k)) [P.IsPrime],
-        IsRegularLocalRing (Localization.AtPrime P) := by
-  refine ⟨{ formallySmooth := inferInstance, finitePresentation := inferInstance }, ?_⟩
-  intro P hP
-  have := isRegularRing_mvPolynomial_fin₂ k n
-  exact IsRegularRing.isRegularLocalRing_localization P
-
-theorem isRegularRing_polynomial_int :
-    IsRegularRing (Polynomial ℤ) := by
-  have : IsRegularRing ℤ := by
-    have : IsDedekindDomain ℤ := inferInstance
-    infer_instance
-  exact isRegularRing_polynomial_of_isRegularRing ℤ

@@ -520,10 +520,6 @@ theorem constantCoeff_negSeries (a : Fin g → MvPowerSeries τ R) (i : Fin g) :
   show coeff (0 : τ →₀ ℕ) (0 : MvPowerSeries τ R) = 0
   exact map_zero _
 
-theorem hasSubst_negSeries (a : Fin g → MvPowerSeries τ R) :
-    HasSubst (negSeries F a) :=
-  hasSubst_of_constantCoeff_zero (constantCoeff_negSeries F a)
-
 theorem subst_elim_negSeries {a : Fin g → MvPowerSeries τ R}
     (ha : ∀ j, (a j).constantCoeff = 0) (i : Fin g) :
     subst (Sum.elim a (negSeries F a)) (F.toPowerSeries i) = 0 := by
@@ -550,22 +546,6 @@ theorem subst_elim_negSeries {a : Fin g → MvPowerSeries τ R}
       exacts [ha j, constantCoeff_negApprox F a _ j]
     rw [coeff_subst_congr hfam1 hfam2 hagree (F.toPowerSeries i) (le_refl d.degree)]
     exact coeff_subst_elim_negApprox F ha (le_refl d.degree) hd0 i
-
-theorem coeff_single_negSeries {a : Fin g → MvPowerSeries τ R}
-    (ha : ∀ j, (a j).constantCoeff = 0) (t : τ) (i : Fin g) :
-    coeff (Finsupp.single t 1) (negSeries F a i)
-      = - coeff (Finsupp.single t 1) (a i) := by
-  have hdeg : (Finsupp.single t 1).degree = 1 := Finsupp.degree_single t 1
-  rw [coeff_negSeries, hdeg]
-  show coeff (Finsupp.single t 1) (negApprox F a (0 + 1) i)
-    = - coeff (Finsupp.single t 1) (a i)
-  rw [negApprox_succ]
-  show coeff (Finsupp.single t 1) (negApprox F a 0 i - homogeneousComponent (0 + 1)
-      (subst (Sum.elim a (negApprox F a 0)) (F.toPowerSeries i)))
-    = - coeff (Finsupp.single t 1) (a i)
-  simp only [negApprox_zero]
-  rw [map_sub, map_zero, zero_sub, coeff_homogeneousComponent, ite_eq_left (by omega),
-    subst_elim_zero_right F ha i]
 
 end NegSeries
 
@@ -637,30 +617,6 @@ theorem negSeries_unique {a y : Fin g → MvPowerSeries τ R}
     exact h j'
   rw [s1, s2, s3, s4, subst_elim_zero_right F hneg j]
 
-theorem negSeries_unique_left {a y : Fin g → MvPowerSeries τ R}
-    (ha : ∀ j, (a j).constantCoeff = 0) (hy : ∀ j, (y j).constantCoeff = 0)
-    (h : ∀ i, subst (Sum.elim y a) (F.toPowerSeries i) = 0) :
-    y = negSeries F a := by
-
-  have hneg : ∀ j, (negSeries F a j).constantCoeff = 0 := constantCoeff_negSeries F a
-  funext j
-  have s1 : y j = subst (Sum.elim y fun _ => 0) (F.toPowerSeries j) :=
-    (subst_elim_zero_right F hy j).symm
-  have s2 : (fun _ : Fin g => (0 : MvPowerSeries τ R))
-      = fun j' => subst (Sum.elim a (negSeries F a)) (F.toPowerSeries j') := by
-    funext j'
-    exact (subst_elim_negSeries F ha j').symm
-  have s3 : subst (Sum.elim y fun j' => subst (Sum.elim a (negSeries F a))
-        (F.toPowerSeries j')) (F.toPowerSeries j)
-      = subst (Sum.elim (fun j' => subst (Sum.elim y a) (F.toPowerSeries j'))
-          (negSeries F a)) (F.toPowerSeries j) :=
-    (subst_elim_assoc F hy ha hneg j).symm
-  have s4 : (fun j' => subst (Sum.elim y a) (F.toPowerSeries j'))
-      = fun _ : Fin g => (0 : MvPowerSeries τ R) := by
-    funext j'
-    exact h j'
-  rw [s1, s2, s3, s4, subst_elim_zero_left F hneg j]
-
 end Group
 
 section InvSeries
@@ -673,14 +629,6 @@ def invSeries : Fin g → MvPowerSeries (Fin g) R :=
 @[simp]
 theorem constantCoeff_invSeries (i : Fin g) : (invSeries F i).constantCoeff = 0 :=
   constantCoeff_negSeries F _ i
-
-theorem hasSubst_invSeries : HasSubst (invSeries F) :=
-  hasSubst_of_constantCoeff_zero (constantCoeff_invSeries F)
-
-theorem subst_elim_X_invSeries (i : Fin g) :
-    subst (Sum.elim (fun j => (X j : MvPowerSeries (Fin g) R)) (invSeries F))
-      (F.toPowerSeries i) = 0 :=
-  subst_elim_negSeries F (fun j => constantCoeff_X j) i
 
 theorem subst_elim_invSeries_X (i : Fin g) :
     subst (Sum.elim (invSeries F) fun j => (X j : MvPowerSeries (Fin g) R))
@@ -835,84 +783,6 @@ theorem toPowerSeries_sub [IsComm F] (φ ψ : End F) :
       subst (Sum.elim (Hom.toPowerSeries φ) (negSeries F (Hom.toPowerSeries ψ)))
         (F.toPowerSeries i) := rfl
 
-theorem toPowerSeries_neg_one [IsComm F] :
-    Hom.toPowerSeries (-1 : End F) = invSeries F := by
-  rw [toPowerSeries_neg]
-  show negSeries F (Hom.toPowerSeries (1 : End F)) = invSeries F
-  rw [toPowerSeries_one]
-  rfl
-
-theorem toPowerSeries_intCast_ofNat [IsComm F] (n : ℕ) :
-    Hom.toPowerSeries (((n : ℕ) : ℤ) : End F) = F.nthSeries n := by
-  rw [Int.cast_natCast]
-  exact toPowerSeries_natCast F n
-
-theorem toPowerSeries_intCast_negSucc [IsComm F] (n : ℕ) :
-    Hom.toPowerSeries ((Int.negSucc n : ℤ) : End F)
-      = negSeries F (F.nthSeries (n + 1)) := by
-  rw [Int.cast_negSucc, toPowerSeries_neg]
-  show negSeries F (Hom.toPowerSeries (((n + 1 : ℕ) : End F))) = _
-  rw [toPowerSeries_natCast]
-
 end End
-
-section InvHom
-
-variable (F : MvFormalGroup g R)
-
-def invHom [IsComm F] : End F := -(1 : End F)
-
-@[simp]
-theorem toPowerSeries_invHom [IsComm F] :
-    Hom.toPowerSeries (invHom F) = invSeries F :=
-  End.toPowerSeries_neg_one F
-
-end InvHom
-
-section LinearPartNeg
-
-variable (F : MvFormalGroup g R)
-
-theorem linearPart_negSeries {k : ℕ} {a : Fin g → MvPowerSeries (Fin k) R}
-    (ha : ∀ j, (a j).constantCoeff = 0) :
-    linearPart (negSeries F a) = - linearPart a := by
-  ext i j
-  show coeff (Finsupp.single j 1) (negSeries F a i)
-    = (- linearPart a) i j
-  rw [coeff_single_negSeries F ha j i, Matrix.neg_apply]
-  rfl
-
-theorem coeff_single_invSeries (t i : Fin g) :
-    coeff (Finsupp.single t 1) (invSeries F i)
-      = - coeff (Finsupp.single t 1) (X i : MvPowerSeries (Fin g) R) :=
-  coeff_single_negSeries F (fun l => constantCoeff_X l) t i
-
-theorem linearPart_invSeries : linearPart (invSeries F) = -1 := by
-  classical
-  ext i j
-  show coeff (Finsupp.single j 1) (invSeries F i)
-    = (-1 : Matrix (Fin g) (Fin g) R) i j
-  rw [coeff_single_invSeries F j i, coeff_index_single_X, Matrix.neg_apply,
-    Matrix.one_apply]
-  by_cases hij : j = i
-  · subst hij
-    rfl
-  · rw [ite_eq_right hij, ite_eq_right fun hcon => hij hcon.symm, neg_zero]
-
-@[simp]
-theorem linearPartHom_neg [IsComm F] (φ : End F) :
-    linearPartHom F (-φ) = - linearPartHom F φ :=
-  map_neg (linearPartHom F) φ
-
-theorem linearPartHom_neg_one [IsComm F] :
-    linearPartHom F (-1 : End F) = -1 := by
-  rw [map_neg, map_one]
-
-@[simp]
-theorem linearPartHom_intCast [IsComm F] (n : ℤ) :
-    linearPartHom F ((n : ℤ) : End F) = n • (1 : Matrix (Fin g) (Fin g) R) := by
-  rw [map_intCast, zsmul_eq_mul, mul_one]
-
-end LinearPartNeg
 
 end MvFormalGroup

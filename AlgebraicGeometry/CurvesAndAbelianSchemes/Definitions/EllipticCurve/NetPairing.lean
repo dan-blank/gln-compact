@@ -38,14 +38,6 @@ variable [DecidableEq F]
 
 variable (P Q : W.Point)
 
-noncomputable def ellipticNetTwoOne : F := P.xOrZero - (P + Q).xOrZero
-
-noncomputable def ellipticNetOneTwo : F := Q.xOrZero - (P + Q).xOrZero
-
-noncomputable def ellipticNetOneNegOne : F := Q.xOrZero - P.xOrZero
-
-noncomputable def ellipticNetTwoNegOne : F := (Q.xOrZero - P.xOrZero) ^ 2 * ((P - Q).xOrZero - P.xOrZero)
-
 variable {P Q}
 
 noncomputable def netCol (A B : W.Point) : ℕ → F
@@ -56,44 +48,5 @@ noncomputable def netCol (A B : W.Point) : ℕ → F
 
 @[simp] lemma netCol_zero : netCol P Q 0 = 1 := rfl
 @[simp] lemma netCol_one : netCol P Q 1 = 1 := rfl
-
-noncomputable def netPsi (P : W.Point) (n : ℕ) : F :=
-  (W.preΨ (n : ℤ)).eval P.xOrZero * (if Even n then P.ellipticNetTwoZero else 1)
-
-noncomputable def netTau (p : ℕ) (P Q : W.Point) : F :=
-  netCol P Q (p + 1) / P.netPsi (p + 1)
-
-open scoped Classical in
-
-noncomputable def netPairing (p : ℕ) (P Q : W.Point) : F :=
-  if P ≠ 0 ∧ ∀ k : ℤ, Q ≠ k • P then netTau p P Q / netTau p Q P else 1
-
-@[simp] lemma netPairing_zero_left (p : ℕ) (Q : W.Point) :
-    netPairing p (0 : W.Point) Q = 1 := by
-  unfold netPairing; rw [ite_eq_right]; simp
-
-@[simp] lemma netPairing_zero_right (p : ℕ) (P : W.Point) :
-    netPairing p P (0 : W.Point) = 1 := by
-  unfold netPairing
-  by_cases hP : P = 0
-  · rw [ite_eq_right]; simp [hP]
-  · rw [ite_eq_right]; rintro ⟨_, h⟩; exact h 0 (by rw [zero_zsmul])
-
-variable (W) in
-
-def NetShearLaw (p : ℕ) : Prop :=
-  ∀ ⦃P Q : W.Point⦄, p • P = 0 → p • Q = 0 → P ≠ 0 → (∀ k : ℤ, Q ≠ k • P) →
-    netPairing p P (Q + P) = netPairing p P Q
-
-variable (W) in
-
-def NetScaleLaw (p : ℕ) : Prop :=
-  ∀ ⦃P Q : W.Point⦄, p • P = 0 → p • Q = 0 → P ≠ 0 → (∀ k : ℤ, Q ≠ k • P) →
-    ∀ a : ℕ, netPairing p P (a • Q) = netPairing p P Q ^ a
-
-variable (W) in
-
-def NetPairingNondegenerate (p : ℕ) : Prop :=
-  ∃ P Q : W.Point, p • P = 0 ∧ p • Q = 0 ∧ netPairing p P Q ≠ 1
 
 end WeierstrassCurve.Affine.Point

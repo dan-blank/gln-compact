@@ -119,16 +119,6 @@ lemma baseChangeRingEquiv_apply (z : (InfiniteAdeleRing K) ⊗[K] L) (w : Infini
       D.placeEquiv (w.comap (algebraMap K L))
         (tensorPiAlgEquiv K L z (w.comap (algebraMap K L))) ⟨w, rfl⟩ := rfl
 
-theorem baseChangeRingEquiv_one_tmul (l : L) :
-    D.baseChangeRingEquiv ((1 : InfiniteAdeleRing K) ⊗ₜ[K] l) =
-      algebraMap L (InfiniteAdeleRing L) l := by
-  funext w
-  have h1 : D.baseChangeRingEquiv ((1 : InfiniteAdeleRing K) ⊗ₜ[K] l) w =
-      D.placeEquiv (w.comap (algebraMap K L))
-        ((1 : (w.comap (algebraMap K L)).Completion) ⊗ₜ[K] l) ⟨w, rfl⟩ := rfl
-  rw [h1, algebraMap_infiniteAdeleRing_apply]
-  exact D.placeEquiv_one_tmul (w.comap (algebraMap K L)) l ⟨w, rfl⟩
-
 def conorm : InfiniteAdeleRing K →+* InfiniteAdeleRing L :=
   D.baseChangeRingEquiv.toRingHom.comp Algebra.TensorProduct.includeLeftRingHom
 
@@ -137,15 +127,6 @@ lemma conorm_apply (x : InfiniteAdeleRing K) :
 
 lemma baseChangeRingEquiv_tmul_one (x : InfiniteAdeleRing K) :
     D.baseChangeRingEquiv (x ⊗ₜ[K] (1 : L)) = D.conorm x := rfl
-
-theorem conorm_algebraMap (c : K) :
-    D.conorm (algebraMap K (InfiniteAdeleRing K) c) =
-      algebraMap L (InfiniteAdeleRing L) (algebraMap K L c) := by
-  have key : (algebraMap K (InfiniteAdeleRing K) c) ⊗ₜ[K] (1 : L) =
-      (1 : InfiniteAdeleRing K) ⊗ₜ[K] (algebraMap K L c) := by
-    rw [Algebra.algebraMap_eq_smul_one (A := InfiniteAdeleRing K) c,
-      Algebra.algebraMap_eq_smul_one (A := L) c, TensorProduct.smul_tmul]
-  rw [conorm_apply, key, D.baseChangeRingEquiv_one_tmul]
 
 @[reducible] def adeleAlgebra : Algebra (InfiniteAdeleRing K) (InfiniteAdeleRing L) :=
   D.conorm.toAlgebra
@@ -163,11 +144,6 @@ def baseChangeAlgEquiv :
 lemma baseChangeAlgEquiv_apply (z : (InfiniteAdeleRing K) ⊗[K] L) :
     D.baseChangeAlgEquiv z = D.baseChangeRingEquiv z := rfl
 
-theorem baseChangeAlgEquiv_one_tmul (l : L) :
-    D.baseChangeAlgEquiv ((1 : InfiniteAdeleRing K) ⊗ₜ[K] l) =
-      algebraMap L (InfiniteAdeleRing L) l :=
-  D.baseChangeRingEquiv_one_tmul l
-
 end Derived
 
 end InfinitePlaceData
@@ -183,13 +159,6 @@ structure BaseChangeData [NumberField K]
     tensorEquiv ((1 : InfiniteAdeleRing K) ⊗ₜ[K] l) = algebraMap L (InfiniteAdeleRing L) l
 
 variable {K L}
-
-def BaseChangeData.ofInfinitePlaceData [NumberField K] (D : InfinitePlaceData K L) :
-    letI := D.adeleAlgebra
-    BaseChangeData K L :=
-  letI := D.adeleAlgebra
-  { tensorEquiv := D.baseChangeAlgEquiv
-    tensorEquiv_one_tmul := fun l => D.baseChangeAlgEquiv_one_tmul l }
 
 section SelfExtension
 
@@ -211,54 +180,7 @@ lemma selfPlaceEquiv_apply_default (v : InfinitePlace K) (z : v.Completion ⊗[K
     selfPlaceEquiv K v z (default : v.Extension K) =
       Algebra.TensorProduct.rid K K v.Completion z := rfl
 
-lemma selfPlaceEquiv_one_tmul (v : InfinitePlace K) (l : K) (w : v.Extension K) :
-    selfPlaceEquiv K v ((1 : v.Completion) ⊗ₜ[K] l) w = algebraMap K w.1.Completion l := by
-  obtain rfl : w = default := Unique.eq_default w
-  rw [selfPlaceEquiv_apply_default, Algebra.TensorProduct.rid_tmul]
-  exact (Algebra.algebraMap_eq_smul_one l).symm
-
-def selfInfinitePlaceData : InfinitePlaceData K K where
-  placeEquiv := selfPlaceEquiv K
-  placeEquiv_one_tmul := selfPlaceEquiv_one_tmul K
-
-def selfBaseChangeData [NumberField K] :
-    letI := (selfInfinitePlaceData K).adeleAlgebra
-    BaseChangeData K K :=
-  BaseChangeData.ofInfinitePlaceData (selfInfinitePlaceData K)
-
 end SelfExtension
-
-section Gates
-
-theorem algebraMap_rat_injective :
-    Function.Injective (algebraMap ℚ (InfiniteAdeleRing ℚ)) :=
-  (algebraMap ℚ (InfiniteAdeleRing ℚ)).injective
-
-theorem principal_two_ne_three :
-    algebraMap ℚ (InfiniteAdeleRing ℚ) 2 ≠ algebraMap ℚ (InfiniteAdeleRing ℚ) 3 := fun h =>
-  (by norm_num : (2 : ℚ) ≠ 3) (algebraMap_rat_injective h)
-
-theorem gate_baseChangeRingEquiv_separates :
-    (selfInfinitePlaceData ℚ).baseChangeRingEquiv ((1 : InfiniteAdeleRing ℚ) ⊗ₜ[ℚ] (2 : ℚ))
-      ≠ (selfInfinitePlaceData ℚ).baseChangeRingEquiv
-          ((1 : InfiniteAdeleRing ℚ) ⊗ₜ[ℚ] (3 : ℚ)) := by
-  rw [InfinitePlaceData.baseChangeRingEquiv_one_tmul,
-    InfinitePlaceData.baseChangeRingEquiv_one_tmul]
-  exact principal_two_ne_three
-
-theorem gate_conorm_self_fixes_principal (q : ℚ) :
-    (selfInfinitePlaceData ℚ).conorm (algebraMap ℚ (InfiniteAdeleRing ℚ) q)
-      = algebraMap ℚ (InfiniteAdeleRing ℚ) q := by
-  have h := (selfInfinitePlaceData ℚ).conorm_algebraMap q
-  rwa [show algebraMap ℚ ℚ q = q from rfl] at h
-
-theorem conorm_separates :
-    (selfInfinitePlaceData ℚ).conorm (algebraMap ℚ (InfiniteAdeleRing ℚ) 2)
-      ≠ (selfInfinitePlaceData ℚ).conorm (algebraMap ℚ (InfiniteAdeleRing ℚ) 3) := by
-  rw [gate_conorm_self_fixes_principal, gate_conorm_self_fixes_principal]
-  exact principal_two_ne_three
-
-end Gates
 
 end
 

@@ -352,15 +352,6 @@ theorem ι_gInv {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (a : T ⟶ 
   (cov U hU t).ι_glueMorphisms _ _ i
 
 include hagree in
-theorem comp_gInv {T T' : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (a : T ⟶ A) (ha : a ≫ f = t)
-    (i : ι) (g : T' ⟶ T) (hg : ∀ p : ↥T', (g ≫ t).base p ∈ U i) :
-    g ≫ gInv f U hU L hagree t a ha =
-      locInv f U L i (g ≫ t) hg (g ≫ a) (by rw [Category.assoc, ha]) := by
-  obtain ⟨g', rfl⟩ := exists_fac U t i g hg
-  rw [Category.assoc, ι_gInv, locInv_natural]
-  exact locInv_congr f U L i (Category.assoc _ _ _).symm _ _ (Category.assoc _ _ _).symm _ _
-
-include hagree in
 theorem gInv_comp {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (a : T ⟶ A) (ha : a ≫ f = t) :
     gInv f U hU L hagree t a ha ≫ f = t := by
   refine (cov U hU t).hom_ext _ _ fun i => ?_
@@ -494,34 +485,4 @@ theorem solution
   exact locMul_congr f U L i (Category.id_comp _) _ _ (Category.id_comp _) _ _ (Category.id_comp _) _ _
 end S_GoodReductionJacobian_RelativeGroupLaw_exists_forall_mul_eq_of_iSup_eq_top
 end FermatProofs
-end
-section
-
-set_option autoImplicit false
-
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
-
-universe u
-
-theorem GoodReductionJacobian.RelativeGroupLaw.exists_forall_mul_eq_of_iSup_eq_top
-    {R : Type u} [CommRing R] {A : Scheme.{u}} (f : A ⟶ Spec (CommRingCat.of R))
-    {ι : Type u} (U : ι → (Spec (CommRingCat.of R)).Opens) (hU : ⨆ i, U i = ⊤)
-    (L : ∀ i, RelativeGroupLaw R ((f ⁻¹ᵁ U i).ι ≫ f))
-    (hagree : ∀ (i j : ι) {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R))
-      (x y : SchemeHomOver t ((f ⁻¹ᵁ (U i ⊓ U j)).ι ≫ f)),
-      ((L i).mul t
-          ⟨x.1 ≫ A.homOfLE (f.preimage_mono inf_le_left), by
-            rw [Category.assoc, ← Category.assoc (A.homOfLE _), Scheme.homOfLE_ι]; exact x.2⟩
-          ⟨y.1 ≫ A.homOfLE (f.preimage_mono inf_le_left), by
-            rw [Category.assoc, ← Category.assoc (A.homOfLE _), Scheme.homOfLE_ι]; exact y.2⟩).1 ≫ (f ⁻¹ᵁ U i).ι =
-      ((L j).mul t
-          ⟨x.1 ≫ A.homOfLE (f.preimage_mono inf_le_right), by
-            rw [Category.assoc, ← Category.assoc (A.homOfLE _), Scheme.homOfLE_ι]; exact x.2⟩
-          ⟨y.1 ≫ A.homOfLE (f.preimage_mono inf_le_right), by
-            rw [Category.assoc, ← Category.assoc (A.homOfLE _), Scheme.homOfLE_ι]; exact y.2⟩).1 ≫ (f ⁻¹ᵁ U j).ι) :
-    ∃ G : RelativeGroupLaw R f, ∀ (i : ι) {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R))
-      (x y : SchemeHomOver t ((f ⁻¹ᵁ U i).ι ≫ f)),
-      (G.mul t ⟨x.1 ≫ (f ⁻¹ᵁ U i).ι, by rw [Category.assoc]; exact x.2⟩
-        ⟨y.1 ≫ (f ⁻¹ᵁ U i).ι, by rw [Category.assoc]; exact y.2⟩).1 =
-      ((L i).mul t x y).1 ≫ (f ⁻¹ᵁ U i).ι := by p2m_exact_reverting @_root_.FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_forall_mul_eq_of_iSup_eq_top.solution
 end

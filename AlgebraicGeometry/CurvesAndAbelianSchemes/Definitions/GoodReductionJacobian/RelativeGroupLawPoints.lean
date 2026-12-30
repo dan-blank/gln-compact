@@ -82,10 +82,6 @@ theorem ofPoint_nsmul (n : ℕ) (x : SchemeHomOver (Spec.map (CommRingCat.ofHom 
     (ofPoint (L.nsmul _ n x) : L.AlgPoints hc T) = n • ofPoint x :=
   toPoint_injective (by rw [toPoint_nsmul]; rfl)
 
-theorem toPoint_natCast_zsmul (n : ℕ) (x : L.AlgPoints hc T) :
-    toPoint ((n : ℤ) • x) = L.nsmul _ n (toPoint x) := by
-  rw [natCast_zsmul, toPoint_nsmul]
-
 theorem nsmul_eq_zero_iff (n : ℕ) (x : L.AlgPoints hc T) :
     n • x = 0 ↔ L.IsTorsionPoint _ n (toPoint x) := by
   rw [isTorsionPoint_def, ← toPoint_nsmul, ← toPoint_zero]
@@ -94,10 +90,6 @@ theorem nsmul_eq_zero_iff (n : ℕ) (x : L.AlgPoints hc T) :
 theorem natCast_zsmul_eq_zero_iff (n : ℕ) (x : L.AlgPoints hc T) :
     (n : ℤ) • x = 0 ↔ L.IsTorsionPoint _ n (toPoint x) := by
   rw [natCast_zsmul, nsmul_eq_zero_iff]
-
-theorem toPoint_mem_torsionSubset_iff (n : ℕ) (x : L.AlgPoints hc T) :
-    toPoint x ∈ L.torsionSubset _ n ↔ n • x = 0 := by
-  rw [mem_torsionSubset, nsmul_eq_zero_iff]
 
 theorem mem_torsionBy_iff (n : ℕ) (x : L.AlgPoints hc T) :
     x ∈ Submodule.torsionBy ℤ (L.AlgPoints hc T) (n : ℤ) ↔ L.IsTorsionPoint _ n (toPoint x) := by
@@ -152,10 +144,6 @@ theorem mapPoint_mul (a : T →ₐ[R] T')
     mapPoint a (L.mul _ x y) = L.mul _ (mapPoint a x) (mapPoint a y) :=
   L.mul_natural _ _ _ (specMap_comp_algebraMap a) _ _
 
-theorem mapPoint_one (a : T →ₐ[R] T') :
-    mapPoint (f := f) a (L.one _) = L.one _ :=
-  L.one_natural _ _ _ (specMap_comp_algebraMap a)
-
 def map (a : T →ₐ[R] T') : L.AlgPoints hc T →+ L.AlgPoints hc T' :=
   AddMonoidHom.mk' (fun x => ofPoint (mapPoint a (toPoint x))) fun x y => by
     apply toPoint_injective
@@ -188,11 +176,6 @@ theorem map_comp (a : T →ₐ[R] T') (b : T' →ₐ[R] T'') :
     ← Spec.map_comp, ← CommRingCat.ofHom_comp]
   rfl
 
-theorem isTorsionPoint_toPoint_map (a : T →ₐ[R] T') (n : ℕ) {x : L.AlgPoints hc T}
-    (hx : L.IsTorsionPoint _ n (toPoint x)) : L.IsTorsionPoint _ n (toPoint (map a x)) := by
-  rw [← nsmul_eq_zero_iff] at hx ⊢
-  rw [← map_nsmul, hx, map_zero]
-
 end Map
 
 instance instDistribMulAction : DistribMulAction (T ≃ₐ[R] T) (L.AlgPoints hc T) where
@@ -218,10 +201,6 @@ theorem smul_def (σ : T ≃ₐ[R] T) (x : L.AlgPoints hc T) : σ • x = map (�
 theorem smul_ofPoint (σ : T ≃ₐ[R] T)
     (x : SchemeHomOver (Spec.map (CommRingCat.ofHom (algebraMap R T))) f) :
     σ • (ofPoint x : L.AlgPoints hc T) = ofPoint (mapPoint (σ : T →ₐ[R] T) x) := rfl
-
-theorem nsmul_smul_eq_zero (σ : T ≃ₐ[R] T) (n : ℕ) {x : L.AlgPoints hc T} (hx : n • x = 0) :
-    n • (σ • x) = 0 := by
-  rw [smul_def, ← map_nsmul, hx, map_zero]
 
 end AlgPoints
 

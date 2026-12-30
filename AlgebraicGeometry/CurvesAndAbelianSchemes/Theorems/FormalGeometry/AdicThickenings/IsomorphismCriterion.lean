@@ -104,52 +104,6 @@ end FIso
 
 namespace FISO
 
-theorem isProper_of_comp_eq
-    {R : Type u} [CommRing R] {Γ X : Scheme.{u}} (γ : Γ ⟶ Spec (CommRingCat.of R)) (f : X ⟶ Spec (CommRingCat.of R))
-    (N : ℕ) (ιΓ : Γ ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (N + 1)) R)) (hιΓ : IsClosedImmersion ιΓ)
-    (hιΓγ : ιΓ ≫ ProjSpace.π R N = γ)
-    (N' : ℕ) (ιX : X ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (N' + 1)) R)) (hιX : IsClosedImmersion ιX)
-    (hιXf : ιX ≫ ProjSpace.π R N' = f)
-    (ψ : Γ ⟶ X) (hψ : ψ ≫ f = γ) : IsProper ψ := by
-  have hγ : IsProper γ := by rw [← hιΓγ]; infer_instance
-  have hf : IsProper f := by rw [← hιXf]; infer_instance
-  have : IsProper (ψ ≫ f) := by rw [hψ]; exact hγ
-  exact IsProper.of_comp ψ f
-
-theorem opens_eq_top_of_forall_le_asIdeal_mem
-    {R : Type u} [CommRing R] (I : Ideal R) (hI : I ≤ (⊥ : Ideal R).jacobson)
-    {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of R)) [UniversallyClosed f] (U : X.Opens)
-    (hU : ∀ x : X, I ≤ (f x).asIdeal → x ∈ U) : U = ⊤ := by
-  by_contra hne
-  obtain ⟨z, hz⟩ : ∃ z : X, z ∉ (U : Set X) := by
-    by_contra h
-    push Not at h
-    exact hne (top_unique fun x _ => h x)
-  have hc : IsClosed (f '' (U : Set X)ᶜ) := f.isClosedMap _ U.isOpen.isClosed_compl
-  obtain ⟨m, hm, hle⟩ := Ideal.exists_le_maximal (f z).asIdeal (f z).isPrime.ne_top
-  let m' : PrimeSpectrum R := ⟨m, hm.isPrime⟩
-  have hspec : f.base z ⤳ m' := (PrimeSpectrum.le_iff_specializes (f z) m').mp hle
-  have hm'mem : m' ∈ f '' (U : Set X)ᶜ := hspec.mem_closed hc ⟨z, hz, rfl⟩
-  obtain ⟨z', hz', hfz'⟩ := hm'mem
-  have hIm : I ≤ (f z').asIdeal := by
-    rw [hfz']
-    exact hI.trans (sInf_le ⟨bot_le, hm⟩)
-  exact hz' (hU z' hIm)
-
-theorem isPullback_adicThickening
-    {R : Type u} [CommRing R] (I : Ideal R) {Γ X : Scheme.{u}}
-    (γ : Γ ⟶ Spec (CommRingCat.of R)) (f : X ⟶ Spec (CommRingCat.of R)) (ψ : Γ ⟶ X) (hψ : ψ ≫ f = γ) (n : ℕ)
-    (ψn : adicThickening γ I n ⟶ adicThickening f I n)
-    (hψn : ψn ≫ adicThickeningι f I n = adicThickeningι γ I n ≫ ψ)
-    (hψn' : ψn ≫ adicThickeningToBase f I n = adicThickeningToBase γ I n) :
-    IsPullback ψn (adicThickeningι γ I n) (adicThickeningι f I n) ψ := by
-  have t : IsPullback (adicThickeningToBase f I n) (adicThickeningι f I n) (adicThickeningBase I n) f :=
-    (IsPullback.of_hasPullback f (adicThickeningBase I n)).flip
-  have s : IsPullback (ψn ≫ adicThickeningToBase f I n) (adicThickeningι γ I n) (adicThickeningBase I n) (ψ ≫ f) := by
-    rw [hψn', hψ]
-    exact (IsPullback.of_hasPullback γ (adicThickeningBase I n)).flip
-  exact IsPullback.of_right s hψn t
-
 theorem mem_range_adicThickeningι_zero_iff
     {R : Type u} [CommRing R] (I : Ideal R) {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of R)) (x : X) :
     x ∈ Set.range (adicThickeningι f I 0) ↔ I ≤ (f x).asIdeal := by
@@ -188,30 +142,6 @@ theorem finite_preimage_singleton
     (x : X) (hx : I ≤ (f x).asIdeal) : (ψ.base ⁻¹' {x}).Finite :=
   (subsingleton_preimage_singleton I γ f ψ hψ ψ0 hψ0 (Scheme.Hom.homeomorph ψ0).injective x hx).finite
 
-theorem exists_isFinite_morphismRestrict_of_isIso_zero
-    {R : Type u} [CommRing R] (I : Ideal R) {Γ X : Scheme.{u}}
-    (γ : Γ ⟶ Spec (CommRingCat.of R)) (f : X ⟶ Spec (CommRingCat.of R)) (ψ : Γ ⟶ X) (hψ : ψ ≫ f = γ) [IsProper ψ]
-    (ψ0 : adicThickening γ I 0 ⟶ adicThickening f I 0)
-    (hψ0 : ψ0 ≫ adicThickeningι f I 0 = adicThickeningι γ I 0 ≫ ψ) (hiso : IsIso ψ0)
-    (x : X) (hx : I ≤ (f x).asIdeal) : ∃ V : X.Opens, x ∈ V ∧ IsFinite (ψ ∣_ V) :=
-  exists_isFinite_morphismRestrict_of_finite_preimage_singleton ψ x
-    (finite_preimage_singleton I γ f ψ hψ ψ0 hψ0 hiso x hx)
-
-private theorem _root_.FormalIsomorphism.isIso_of_forall_exists_isIso_morphismRestrict
-    {R : Type u} [CommRing R] (I : Ideal R) (hI : I ≤ (⊥ : Ideal R).jacobson)
-    {Γ X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of R)) [UniversallyClosed f] (ψ : Γ ⟶ X)
-    (h : ∀ x : X, I ≤ (f x).asIdeal → ∃ V : X.Opens, x ∈ V ∧ IsIso (ψ ∣_ V)) : IsIso ψ := by
-  let S : Set X.Opens := {V : X.Opens | IsIso (ψ ∣_ V)}
-  have htop : (⨆ V : S, (V : X.Opens)) = ⊤ :=
-    opens_eq_top_of_forall_le_asIdeal_mem I hI f _ (fun x hx => by
-      obtain ⟨V, hxV, hV⟩ := h x hx
-      exact TopologicalSpace.Opens.mem_iSup.mpr ⟨⟨V, hV⟩, hxV⟩)
-  have H : (MorphismProperty.isomorphisms Scheme) ψ :=
-    IsZariskiLocalAtTarget.of_iSup_eq_top (P := MorphismProperty.isomorphisms Scheme) (fun V : S => (V : X.Opens)) htop
-      (fun V => (MorphismProperty.isomorphisms.iff _).mpr V.2)
-  exact (MorphismProperty.isomorphisms.iff _).mp H
-
-p2m_export "FormalIsomorphism" "isIso_of_forall_exists_isIso_morphismRestrict"
 end FISO
 
 namespace AdicThickeningSections

@@ -57,19 +57,6 @@ noncomputable instance instModuleZModTorsionBy (n : ℕ) :
     rw [← Nat.cast_smul_eq_nsmul ℤ n x]
     exact Submodule.smul_torsionBy _ x
 
-variable (S) in
-
-def IsGaloisStable {n : ℕ}
-    (N : Submodule (ZMod n) (Submodule.torsionBy ℤ (W'⁄K).Point n)) : Prop :=
-  ∀ (σ : K ≃ₐ[S] K), ∀ x ∈ N, σ • x ∈ N
-
-variable (S) in
-
-def GaloisRepIsIrreducible (W' : Affine R) (n : ℕ) : Prop :=
-  Nontrivial (Submodule.torsionBy ℤ (W'⁄K).Point n) ∧
-    ∀ N : Submodule (ZMod n) (Submodule.torsionBy ℤ (W'⁄K).Point n),
-      IsGaloisStable S N → N = ⊥ ∨ N = ⊤
-
 end WeierstrassCurve.Affine.Point
 
 noncomputable instance instDecEqAlgebraicClosureRat :

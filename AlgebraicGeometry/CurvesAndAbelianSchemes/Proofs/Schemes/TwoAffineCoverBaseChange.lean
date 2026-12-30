@@ -33,10 +33,6 @@ theorem transportIso_hom : (transportIso φ hW).hom = φ.appLE W W' hW.ge := by
   change φ.app W ≫ Y'.presheaf.map (eqToHom hW.symm).op = φ.app W ≫ Y'.presheaf.map (homOfLE hW.ge).op
   exact congrArg (fun k : W' ⟶ φ ⁻¹ᵁ W => φ.app W ≫ Y'.presheaf.map k.op) (Subsingleton.elim _ _)
 
-theorem transportIso_hom_apply (t : Γ(Y, W)) :
-    (transportIso φ hW).hom.hom t = (φ.appLE W W' hW.ge).hom t := by
-  rw [transportIso_hom]
-
 variable {S : Type u} [CommRing S] (p : Y ⟶ Spec (.of S)) (p' : Y' ⟶ Spec (.of S)) (hφ : φ ≫ p = p')
 
 def transportAlgEquiv :
@@ -98,11 +94,6 @@ def φ : CA R c A' ≅ X' R c A₀ A' := (hsq R c A₀ A').isoPullback
   (hsq R c A₀ A').isoPullback_hom_fst
 @[scoped simp] theorem φ_hom_snd : (φ R c A₀ A').hom ≫ pullback.snd (prA R c A₀) (specMap A₀ A') = prA R c A' :=
   (hsq R c A₀ A').isoPullback_hom_snd
-@[scoped simp] theorem φ_inv_σ : (φ R c A₀ A').inv ≫ σ R c A₀ A' = pullback.fst (prA R c A₀) (specMap A₀ A') :=
-  (hsq R c A₀ A').isoPullback_inv_fst
-@[scoped simp] theorem baseChangeIso_inv_comp_prA : (φ R c A₀ A').inv ≫ prA R c A' = pullback.snd (prA R c A₀) (specMap A₀ A') :=
-  (hsq R c A₀ A').isoPullback_inv_snd
-
 theorem φ_hom_preimage_fst_preimage (U : (CA R c A₀).Opens) :
     (φ R c A₀ A').hom ⁻¹ᵁ ((pullback.fst (prA R c A₀) (specMap A₀ A')) ⁻¹ᵁ U) = (σ R c A₀ A') ⁻¹ᵁ U := by
   rw [← Scheme.Hom.comp_preimage, φ_hom_fst]

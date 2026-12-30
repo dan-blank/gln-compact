@@ -1290,32 +1290,9 @@ theorem valSubringKaehlerSpanTop_of_kaehlerFinite_of_isSeparable
   valSubringKaehlerSpanTop_of_polynomialFormallyUnramified
     (valSubringPolynomialFormallyUnramified_of_kaehlerFinite_of_isSeparable hfin)
 
-p2m_open_scoped "AlgebraicCurve.Place" in
-theorem Place.dCoordGenerates_of_valSubringKaehlerFinite_of_isSeparable
-    [∀ v : Place K F, Algebra.IsSeparable K (IsLocalRing.ResidueField v.toValuationSubring)]
-    (hfin : ValSubringKaehlerFinite K F) (v : Place K F) :
-    v.DCoordGenerates :=
-  Place.dCoordGenerates_of_valSubringKaehlerSpanTop
-    (valSubringKaehlerSpanTop_of_kaehlerFinite_of_isSeparable hfin) v
-
 end IsSeparableEngines
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_hasCanonicalDivisor_of_isCurveOver.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_hasCanonicalDivisor_of_isCurveOver.AlgebraicCurve"
 
-section PerfectFieldEngines
-
-variable {K F : Type*} [Field K] [Field F] [Algebra K F]
-
-p2m_open_scoped "AlgebraicCurve.Place" in
-theorem Place.dCoordGenerates_of_valSubringKaehlerFinite_of_perfectField
-    [PerfectField K] [∀ v : Place K F, v.FiniteResidue]
-    (hfin : ValSubringKaehlerFinite K F) (v : Place K F) :
-    v.DCoordGenerates :=
-  haveI : ∀ v : Place K F,
-      Algebra.IsSeparable K (IsLocalRing.ResidueField v.toValuationSubring) :=
-    isSeparable_residueField_forall_of_perfectField
-  Place.dCoordGenerates_of_valSubringKaehlerFinite_of_isSeparable hfin v
-
-end PerfectFieldEngines
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_hasCanonicalDivisor_of_isCurveOver.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_hasCanonicalDivisor_of_isCurveOver.AlgebraicCurve"
 
 end AlgebraicCurve
@@ -1330,30 +1307,6 @@ p2m_open "AlgebraicCurve"
 section CoordinateChainWireRule
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
-
-p2m_open_scoped "AlgebraicCurve.Place" in
-theorem Place.dCoordGenerates_of_valSubringFiniteTypeModel_of_perfectField
-    [PerfectField K] [∀ v : Place K F, v.FiniteResidue]
-    (exists_model_of_holomorphic_constituent : ValSubringFiniteTypeModel K F) (v : Place K F) :
-    v.DCoordGenerates :=
-  Place.dCoordGenerates_of_valSubringKaehlerFinite_of_perfectField
-    (valSubringKaehlerFinite_of_finiteTypeModel exists_model_of_holomorphic_constituent) v
-
-p2m_open_scoped "AlgebraicCurve.Place" in
-theorem Place.dCoordGenerates_of_valSubringDedekindModel_of_perfectField
-    [PerfectField K] [∀ v : Place K F, v.FiniteResidue]
-    (exists_model_of_holomorphic_constituent : ValSubringDedekindModel K F) (v : Place K F) :
-    v.DCoordGenerates :=
-  Place.dCoordGenerates_of_valSubringFiniteTypeModel_of_perfectField
-    (valSubringFiniteTypeModel_of_dedekindModel exists_model_of_holomorphic_constituent) v
-
-p2m_open_scoped "AlgebraicCurve.Place" in
-theorem Place.dCoordGenerates_of_hasSeparatingTranscendental_of_perfectField
-    [PerfectField K] [∀ v : Place K F, v.FiniteResidue]
-    (hsep : HasSeparatingTranscendental K F) (v : Place K F) :
-    v.DCoordGenerates :=
-  Place.dCoordGenerates_of_valSubringDedekindModel_of_perfectField
-    (valSubringDedekindModel_of_hasSeparatingTranscendental hsep) v
 
 open _root_.IntermediateField _root_.FermatProofs.S_AlgebraicCurve_hasCanonicalDivisor_of_isCurveOver.IntermediateField in
 theorem hasSeparatingTranscendental_of_isCurveOver_of_perfectField
@@ -1866,7 +1819,7 @@ end FermatProofs
 end
 section
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion
-attribute [-simp] AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.Divisor.mapRestrict_single AlgebraicCurve.Divisor.pushforward_single AlgebraicCurve.Place.coe_restrictInclusion AlgebraicCurve.Place.mem_fiber AlgebraicCurve.Place.restrict_toValuationSubring AlgebraicCurve.Divisor.degree_pushforward AlgebraicCurve.Place.restrictResidueMap_residue AlgebraicCurve.Pic0.coe_pushforwardDegZeroHom AlgebraicCurve.Pic0.coe_pullbackDegZeroHom
+attribute [-simp] AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.Divisor.pushforward_single AlgebraicCurve.Place.coe_restrictInclusion AlgebraicCurve.Place.mem_fiber AlgebraicCurve.Place.restrict_toValuationSubring AlgebraicCurve.Divisor.degree_pushforward AlgebraicCurve.Place.restrictResidueMap_residue AlgebraicCurve.Pic0.coe_pushforwardDegZeroHom AlgebraicCurve.Pic0.coe_pullbackDegZeroHom
 
 open AlgebraicCurve
 theorem AlgebraicCurve.hasCanonicalDivisor_of_isCurveOver

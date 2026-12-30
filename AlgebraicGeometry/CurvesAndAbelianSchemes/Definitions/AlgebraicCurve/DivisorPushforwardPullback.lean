@@ -436,16 +436,6 @@ namespace Divisor
 
 variable (F) in
 
-def mapRestrict : Divisor K F' →+ Divisor K F :=
-  Finsupp.liftAddHom fun w => Finsupp.singleAddHom (w.restrict F)
-
-@[simp]
-theorem mapRestrict_single (w : Place K F') (n : ℤ) :
-    mapRestrict F (Finsupp.single w n) = Finsupp.single (w.restrict F) n := by
-  simp [mapRestrict]
-
-variable (F) in
-
 def pushforward : Divisor K F' →+ Divisor K F :=
   Finsupp.liftAddHom fun w =>
     (Finsupp.singleAddHom (w.restrict F)).comp (AddMonoidHom.mulRight (w.inertiaDeg F : ℤ))
@@ -471,27 +461,11 @@ theorem pushforward_mem_degZero {D : Divisor K F'} (hD : D ∈ degZero (K := K) 
     pushforward F D ∈ degZero (K := K) (F := F) := by
   rwa [mem_degZero, degree_pushforward]
 
-theorem pushforward_apply [DecidableEq (Place K F)] (D : Divisor K F') (v : Place K F) :
-    pushforward F D v =
-      ∑ w ∈ D.support, if w.restrict F = v then D w * (w.inertiaDeg F : ℤ) else 0 := by
-  classical
-  rw [pushforward, Finsupp.liftAddHom_apply, Finsupp.sum_apply, Finsupp.sum]
-  refine Finset.sum_congr rfl fun w _ => ?_
-  simp [Finsupp.single_apply]
-  all_goals (first | rfl | assumption | exact Subsingleton.elim _ _ | infer_instance | fun_prop | ring1 | omega | positivity | (simp_all; done) | exact Measurable.aemeasurable (by first | assumption | fun_prop | solve_by_elim))
-
 variable (K F F') in
 
 def PushforwardNormFormula [Module.Finite F F'] : Prop :=
   ∀ (f : F'), f ≠ 0 → ∀ D : Divisor K F', (∀ w, D w = w.ord f) →
     ∀ v : Place K F, pushforward F D v = v.ord (Algebra.norm F f)
-
-theorem pushforward_eq_of_normFormula [Module.Finite F F']
-    (H : PushforwardNormFormula K F F') {f : F'} (hf : f ≠ 0)
-    {D : Divisor K F'} (hD : ∀ w, D w = w.ord f)
-    {E : Divisor K F} (hE : ∀ v, E v = v.ord (Algebra.norm F f)) :
-    pushforward F D = E :=
-  Finsupp.ext fun v => (H f hf D hD v).trans (hE v).symm
 
 theorem isPrincipal_pushforward_of_normFormula [Module.Finite F F']
     (H : PushforwardNormFormula K F F') {D : Divisor K F'} (hD : IsPrincipal D) :
@@ -585,12 +559,6 @@ theorem pullback_apply (D : Divisor K F) (w : Place K F') :
       rw [pullback_single_apply_of_restrict_eq rfl, Finsupp.single_eq_same, mul_comm]
     · rw [pullback_single_apply_of_restrict_ne hw,
         Finsupp.single_eq_of_ne hw, mul_zero]
-
-theorem restrict_mem_support_of_mem_support_pullback {D : Divisor K F} {w : Place K F'}
-    (hw : w ∈ (pullback F' D).support) : w.restrict F ∈ D.support := by
-  rw [Finsupp.mem_support_iff] at hw ⊢
-  intro h
-  exact hw (by rw [pullback_apply, h, mul_zero])
 
 theorem pullback_apply_eq_ord {f : F} {D : Divisor K F}
     (hD : ∀ v : Place K F, D v = v.ord f) (w : Place K F') :

@@ -675,24 +675,6 @@ lemma stalkMapOfEq_mem_maximalIdeal (g : X ⟶ Y) (x : X) (y : Y) (h : g x = y)
     Scheme.Hom.mem_preimage, h]
   rwa [germ_mem_maximalIdeal_iff] at ha
 
-lemma stalkMapOfEq_mem_maximalIdeal_iff (g : X ⟶ Y) (x : X) (y : Y) (h : g x = y)
-    (U : Y.Opens) (hy : y ∈ U) (s : Γ(Y, U)) :
-    stalkMapOfEq g x y h (Y.presheaf.germ U y hy s) ∈ IsLocalRing.maximalIdeal (X.presheaf.stalk x) ↔
-      Y.presheaf.germ U y hy s ∈ IsLocalRing.maximalIdeal (Y.presheaf.stalk y) := by
-  refine ⟨fun H ↦ ?_, stalkMapOfEq_mem_maximalIdeal g x y h _⟩
-  rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff] at H ⊢
-  exact fun hu ↦ H (hu.map _)
-
-lemma germ_app_congr {g g' : X ⟶ Y} (hg : g = g') (U : Y.Opens) (x : X) (h₁ : g x ∈ U)
-    (h₂ : g' x ∈ U) (s : Γ(Y, U)) :
-    X.presheaf.germ (g ⁻¹ᵁ U) x h₁ (g.app U s) = X.presheaf.germ (g' ⁻¹ᵁ U) x h₂ (g'.app U s) := by
-  subst hg; rfl
-
-lemma germ_id_app (U : X.Opens) (x : X) (h₁ : (𝟙 X : X ⟶ X) x ∈ U) (h₂ : x ∈ U) (s : Γ(X, U)) :
-    X.presheaf.germ ((𝟙 X : X ⟶ X) ⁻¹ᵁ U) x h₁ ((𝟙 X : X ⟶ X).app U s) =
-      X.presheaf.germ U x h₂ s := by
-  rfl
-
 lemma stalkMapOfEq_stalkMapOfEq_germ (g : X ⟶ Y) (g' : Y ⟶ Z) (x : X) (y : Y) (z : Z)
     (h : g x = y) (h' : g' y = z) (U : Z.Opens) (hz : z ∈ U) (s : Γ(Z, U)) :
     stalkMapOfEq g x y h (stalkMapOfEq g' y z h' (Z.presheaf.germ U z hz s)) =
@@ -1466,61 +1448,6 @@ theorem exists_coords_of_isLocalization
       one_tmul_smul, one_tmul_smul, hx, zero_smul, add_zero, hb, ← IsScalarTower.algebraMap_apply A P k]
   refine ⟨a, s, hsM, has', (b.isUnitSMul hc).map θ.symm, fun l ↦ ?_⟩
   rw [Module.Basis.map_apply, Module.Basis.isUnitSMul_apply, ← hθ, LinearEquiv.symm_apply_apply]
-
-theorem ker_le_map_includeLeft_sup_map_includeRight
-    {k : Type u} [Field k] {B C : Type u} [CommRing B] [CommRing C] [Algebra k B] [Algebra k C]
-    (ψ : B ⊗[k] C →ₐ[k] k) :
-    RingHom.ker ψ.toRingHom ≤
-      (RingHom.ker (ψ.comp Algebra.TensorProduct.includeLeft).toRingHom).map
-          (Algebra.TensorProduct.includeLeft : B →ₐ[k] B ⊗[k] C).toRingHom ⊔
-        (RingHom.ker (ψ.comp Algebra.TensorProduct.includeRight).toRingHom).map
-          (Algebra.TensorProduct.includeRight : C →ₐ[k] B ⊗[k] C).toRingHom := by
-  classical
-  set εB : B →ₐ[k] k := ψ.comp Algebra.TensorProduct.includeLeft with hεB
-  set εC : C →ₐ[k] k := ψ.comp Algebra.TensorProduct.includeRight with hεC
-  set JB : Ideal (B ⊗[k] C) := (RingHom.ker εB.toRingHom).map
-    (Algebra.TensorProduct.includeLeft : B →ₐ[k] B ⊗[k] C).toRingHom with hJB
-  set JC : Ideal (B ⊗[k] C) := (RingHom.ker εC.toRingHom).map
-    (Algebra.TensorProduct.includeRight : C →ₐ[k] B ⊗[k] C).toRingHom with hJC
-
-  let γ : B ⊗[k] C →ₗ[k] C := (TensorProduct.lid k C).toLinearMap ∘ₗ TensorProduct.map εB.toLinearMap LinearMap.id
-  have hγ : ∀ (b : B) (c : C), γ (b ⊗ₜ c) = εB b • c := fun b c ↦ by
-    simp [γ]
-
-  have hcong : ∀ x : B ⊗[k] C, x - (1 : B) ⊗ₜ γ x ∈ JB := by
-    intro x
-    induction x using TensorProduct.induction_on with
-    | zero => simp
-    | tmul b c =>
-      rw [hγ, ← TensorProduct.smul_tmul, Algebra.smul_def, mul_one, ← TensorProduct.sub_tmul]
-      have : (b - algebraMap k B (εB b)) ⊗ₜ[k] c =
-          Algebra.TensorProduct.includeLeft (S := k) (b - algebraMap k B (εB b)) * ((1 : B) ⊗ₜ[k] c) := by
-        rw [Algebra.TensorProduct.includeLeft_apply, Algebra.TensorProduct.tmul_mul_tmul, mul_one, one_mul]
-      rw [this]
-      refine Ideal.mul_mem_right _ _ (Ideal.mem_map_of_mem _ ?_)
-      rw [RingHom.mem_ker, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom, map_sub, AlgHom.commutes,
-        Algebra.algebraMap_self, RingHom.id_apply, sub_self]
-    | add x y hx hy =>
-      have : x + y - (1 : B) ⊗ₜ[k] γ (x + y) = (x - (1 : B) ⊗ₜ γ x) + (y - (1 : B) ⊗ₜ γ y) := by
-        rw [map_add, TensorProduct.tmul_add]; abel
-      rw [this]; exact Ideal.add_mem _ hx hy
-
-  have hJBψ : JB ≤ RingHom.ker ψ.toRingHom := by
-    rw [hJB, Ideal.map_le_iff_le_comap]
-    intro b hb
-    simpa [RingHom.mem_ker, hεB] using hb
-  intro x hx
-  have h1 : (1 : B) ⊗ₜ[k] γ x ∈ RingHom.ker ψ.toRingHom := by
-    have := Ideal.sub_mem _ hx (hJBψ (hcong x))
-    rwa [sub_sub_cancel] at this
-  have h2 : (1 : B) ⊗ₜ[k] γ x ∈ JC := by
-    rw [hJC]
-    refine Ideal.mem_map_of_mem (Algebra.TensorProduct.includeRight : C →ₐ[k] B ⊗[k] C).toRingHom ?_
-    rw [RingHom.mem_ker]
-    simpa [RingHom.mem_ker, hεC, Algebra.TensorProduct.includeRight_apply] using h1
-  have : x = (x - (1 : B) ⊗ₜ γ x) + (1 : B) ⊗ₜ γ x := by abel
-  rw [this]
-  exact Submodule.add_mem_sup (hcong x) h2
 
 lemma etale_comp_of_bijective {R₁ R₂ S : Type*} [CommRing R₁] [CommRing R₂] [CommRing S]
     (g : R₁ →+* R₂) (hg : Function.Bijective g) (f : R₂ →+* S) (hf : f.Etale) : (f.comp g).Etale := by

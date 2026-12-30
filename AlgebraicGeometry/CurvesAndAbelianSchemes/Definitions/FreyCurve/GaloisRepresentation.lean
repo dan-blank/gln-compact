@@ -33,10 +33,4 @@ open scoped WeierstrassCurve.Affine
 noncomputable local instance instDecEqQbarRepresentation : DecidableEq (AlgebraicClosure ℚ) :=
   Classical.decEq _
 
-noncomputable def freyGaloisRep (P : FreyPackage) :
-    (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) →*
-      (Submodule.torsionBy ℤ (P.freyCurve⁄(AlgebraicClosure ℚ)).Point P.p) ≃ₗ[ZMod P.p]
-        (Submodule.torsionBy ℤ (P.freyCurve⁄(AlgebraicClosure ℚ)).Point P.p) :=
-  galoisRep P.freyCurve P.p
-
 end FreyPackage

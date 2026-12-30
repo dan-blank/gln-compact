@@ -80,10 +80,6 @@ def diagonalHom : F →ₗ[K] (Place K F → F) where
 @[simp]
 theorem diagonalHom_apply (f : F) (v : Place K F) : diagonalHom K F f v = f := rfl
 
-theorem diagonalHom_injective [Nonempty (Place K F)] :
-    Function.Injective (diagonalHom K F) := fun f g h => by
-  simpa using congrFun h (Classical.arbitrary (Place K F))
-
 theorem diagonal_mem_adeleBdd_iff {f : F} :
     diagonalHom K F f ∈ adeleBdd D ↔ f ∈ LSpace D := by
   simp only [mem_adeleBdd, diagonalHom_apply, mem_lSpace_iff]
@@ -122,15 +118,6 @@ theorem map_diagonal_lSpace (D : Divisor K F) :
   · rintro ⟨hbdd, hglob⟩
     obtain ⟨f, hf⟩ := LinearMap.mem_range.mp hglob
     exact ⟨f, diagonal_mem_adeleBdd_iff.mp (by rw [hf]; exact hbdd), hf⟩
-
-def lSpaceEquivAdeleBddInfGlobal [Nonempty (Place K F)] (D : Divisor K F) :
-    LSpace D ≃ₗ[K] (adeleBdd D ⊓ globalSub K F : Submodule K (Place K F → F)) :=
-  (Submodule.equivMapOfInjective (diagonalHom K F) diagonalHom_injective (LSpace D)).trans
-    (LinearEquiv.ofEq _ _ (map_diagonal_lSpace D))
-
-theorem finrank_adeleBdd_inf_global_eq_ell [Nonempty (Place K F)] (D : Divisor K F) :
-    Module.finrank K (adeleBdd D ⊓ globalSub K F : Submodule K (Place K F → F)) = ell D :=
-  ((lSpaceEquivAdeleBddInfGlobal D).finrank_eq).symm
 
 def indexOfSpecialty (D : Divisor K F) : ℕ :=
   Module.finrank K
@@ -396,10 +383,6 @@ def WeilDifferentialRankOne [HasPrincipalDivisors K F] : Prop :=
     ∀ {μ : Module.Dual K (adeleSpace K F)}, μ ∈ weilDifferentialModule K F →
       ∃! f : F, μ = weilSmul K F f φ
 
-def HasWeilCanonicalDivisor : Prop :=
-  ∀ {φ : Module.Dual K (adeleSpace K F)}, φ ∈ weilDifferentialModule K F → φ ≠ 0 →
-    ∃ W : Divisor K F, φ ∈ omegaSpace W ∧ ∀ D : Divisor K F, φ ∈ omegaSpace D → D ≤ W
-
 variable {K F}
 
 structure RiemannGenusReachedAt (γ : ℤ) (D₀ : Divisor K F) : Prop where
@@ -423,11 +406,6 @@ variable (K F) in
 
 def RiemannGenusBounded : Prop :=
   ∃ γ : ℤ, ∀ D : Divisor K F, Divisor.degree D - (ell D : ℤ) ≤ γ
-
-variable (K F) in
-
-def IndexOfSpecialtyFinite : Prop :=
-  ∃ D₀ : Divisor K F, Module.Finite K (adeleSpace K F ⧸ adeleBddPrincipal K F D₀)
 
 end AlgebraicCurve
 

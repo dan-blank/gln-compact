@@ -28,23 +28,12 @@ def baseChangeHom (h : g' ≫ π = π' ≫ ψ) (F : X.Modules) :
 theorem baseChangeNatTrans_app (h : g' ≫ π = π' ≫ ψ) (F : X.Modules) :
     (baseChangeNatTrans h).natTrans.app F = baseChangeHom h F := rfl
 
-theorem baseChangeHom_naturality (h : g' ≫ π = π' ≫ ψ) {F G : X.Modules} (φ : F ⟶ G) :
-    (pullback ψ).map ((pushforward π).map φ) ≫ baseChangeHom h G =
-      baseChangeHom h F ≫ (pushforward π').map ((pullback g').map φ) :=
-  (baseChangeNatTrans h).natTrans.naturality φ
-
 theorem baseChangeHom_counit (h : g' ≫ π = π' ≫ ψ) (F : X.Modules) :
     (pullback π').map (baseChangeHom h F) ≫
         (pullbackPushforwardAdjunction π').counit.app ((pullback g').obj F) =
       (pullbackTwoSquare h).natTrans.app ((pushforward π).obj F) ≫
         (pullback g').map ((pullbackPushforwardAdjunction π).counit.app F) :=
   mateEquiv_counit (pullbackPushforwardAdjunction π) (pullbackPushforwardAdjunction π') (pullbackTwoSquare h) F
-
-theorem unit_baseChangeHom (h : g' ≫ π = π' ≫ ψ) (M : T.Modules) :
-    (pullback ψ).map ((pullbackPushforwardAdjunction π).unit.app M) ≫ baseChangeHom h ((pullback π).obj M) =
-      (pullbackPushforwardAdjunction π').unit.app ((pullback ψ).obj M) ≫
-        (pushforward π').map ((pullbackTwoSquare h).natTrans.app M) :=
-  unit_mateEquiv (pullbackPushforwardAdjunction π) (pullbackPushforwardAdjunction π') (pullbackTwoSquare h) M
 
 section adjoint
 

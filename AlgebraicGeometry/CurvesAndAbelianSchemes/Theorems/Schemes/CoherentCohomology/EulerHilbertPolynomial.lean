@@ -70,10 +70,6 @@ theorem structureRes_pow {W₁ W₂ : X.Opens} (h : W₁ ≤ W₂) (a : Γ(X, W�
   show (X.presheaf.map (homOfLE h).op) (a ^ n) = ((X.presheaf.map (homOfLE h).op) a) ^ n
   exact map_pow _ a n
 
-theorem rO_mul {W₁ W₂ : X.Opens} (h : W₁ ≤ W₂) (a b : Γ(X, W₂)) : rO h (a * b) = rO h a * rO h b := by
-  show (X.presheaf.map (homOfLE h).op) (a * b) = (X.presheaf.map (homOfLE h).op) a * (X.presheaf.map (homOfLE h).op) b
-  exact map_mul _ a b
-
 noncomputable def coef {U V : X.Opens} {s : Γ(M, U)} (hs : IsFrameOn s V) {W : X.Opens} (hWU : W ≤ U) (hWV : W ≤ V)
     (x : Γ(M, W)) : Γ(X, W) :=
   Classical.choose (hs.existsUnique hWU hWV x).exists

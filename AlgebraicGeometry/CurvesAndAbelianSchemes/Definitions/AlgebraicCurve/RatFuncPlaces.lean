@@ -257,10 +257,6 @@ theorem placeOfPoint_injective : Function.Injective (placeOfPoint K) := by
   have h6 : a - b = 0 := by simpa [IsRoot] using h5
   exact sub_eq_zero.mp h6
 
-@[simp]
-theorem deg_placeOfPoint (a : K) : (placeOfPoint K a).deg = 1 := by
-  rw [placeOfPoint, deg_finitePlace, natDegree_X_sub_C]
-
 end RationalFunctionField
 
 namespace Place
@@ -327,26 +323,6 @@ theorem congrRingEquiv_toValuationSubring (v : Place K F) :
     (congrRingEquiv e he v).toValuationSubring
       = v.toValuationSubring.comap (e.symm : F' →+* F) := rfl
 
-theorem ord_congrRingEquiv (v : Place K F) (f : F) :
-    (congrRingEquiv e he v).ord (e f) = v.ord f := by
-  rcases eq_or_ne f 0 with rfl | hf
-  · simp
-  obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible v.toValuationSubring
-  obtain ⟨u, hu⟩ := v.exists_unit_mul_zpow hf hπ
-
-  have hπ' : Irreducible (comapSymmRingEquiv e v.toValuationSubring π) :=
-    (MulEquiv.irreducible_iff (comapSymmRingEquiv e v.toValuationSubring)).mpr hπ
-  have hu' : IsUnit (comapSymmRingEquiv e v.toValuationSubring (u : v.toValuationSubring)) :=
-    u.isUnit.map (comapSymmRingEquiv e v.toValuationSubring)
-  have key : e f
-      = ((hu'.unit : (v.toValuationSubring.comap (e.symm : F' →+* F))) : F')
-        * (((comapSymmRingEquiv e v.toValuationSubring π :
-            (v.toValuationSubring.comap (e.symm : F' →+* F))) : F') ^ (v.ord f)) := by
-    rw [IsUnit.unit_spec, coe_comapSymmRingEquiv_apply, coe_comapSymmRingEquiv_apply,
-      ← map_zpow₀, ← map_mul, ← hu]
-  rw [key]
-  exact (congrRingEquiv e he v).ord_unit_smul_zpow hu'.unit hπ' (v.ord f)
-
 def congrResidueAlgEquiv (v : Place K F) :
     v.ResidueField ≃ₐ[K] (congrRingEquiv e he v).ResidueField :=
   AlgEquiv.ofRingEquiv
@@ -362,9 +338,6 @@ def congrResidueAlgEquiv (v : Place K F) :
         = IsLocalRing.residue _ _
       rw [IsLocalRing.ResidueField.mapEquiv_apply, IsLocalRing.ResidueField.map_residue]
       exact congrArg _ h3)
-
-theorem deg_congrRingEquiv (v : Place K F) : (congrRingEquiv e he v).deg = v.deg :=
-  ((congrResidueAlgEquiv e he v).toLinearEquiv.finrank_eq).symm
 
 def congrEquiv : Place K F ≃ Place K F' where
   toFun := congrRingEquiv e he

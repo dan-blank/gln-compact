@@ -46,12 +46,6 @@ theorem awayMap_ratio_mul (i i' j : Fin (N + 1)) :
   simp only [OneMemClass.coe_one, one_mul, Submonoid.coe_mul]
   ring
 
-theorem awayMap_ratio_mul_swap (i i' : Fin (N + 1)) :
-    awayMap 𝒜 (X_mem_one A N i') rfl (ratio A N i i')
-        * awayMap 𝒜 (X_mem_one A N i) (mul_comm (X i) (X i') : (X i * X i' : S) = X i' * X i) (ratio A N i' i)
-      = 1 := by
-  rw [awayMap_ratio_mul, ratio_self, map_one]
-
 end AlgebraicGeometry.ProjSpace
 
 namespace AlgebraicGeometry
@@ -91,9 +85,6 @@ def twistSections (m : ℕ) (U : X.Opens) : AddSubgroup (∀ i : Fin (N + 1), Γ
   neg_mem' := by
     intro g hg i j
     simp only [Pi.neg_apply, map_neg, hg i j, mul_neg]
-
-theorem mem_twistSections {m : ℕ} {U : X.Opens} (g : ∀ i : Fin (N + 1), Γ(X, U ⊓ pullbackChart φ i)) :
-    g ∈ twistSections φ m U ↔ TwistCompatible φ m U g := Iff.rfl
 
 theorem smul_mem_twistSections {m : ℕ} {U : X.Opens} (a : Γ(X, U)) {g : ∀ i, Γ(X, U ⊓ pullbackChart φ i)}
     (hg : g ∈ twistSections φ m U) :

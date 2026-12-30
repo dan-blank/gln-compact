@@ -183,9 +183,6 @@ theorem ext0 {s s' : K.Idx 0} (h : s.1 0 = s'.1 0) : s = s' := by
 theorem U_le_inter_single (i : K.ι) : K.U i ≤ K.inter (single K i) :=
   le_iInf fun _ => le_rfl
 
-theorem inter_single_le (i : K.ι) : K.inter (single K i) ≤ K.U i :=
-  K.inter_le (single K i) 0
-
 theorem inter_le_U0 (s : K.Idx 0) : K.inter s ≤ K.U (s.1 0) := K.inter_le s 0
 
 def pair (a b : K.ι) (h : a < b) : K.Idx 1 :=
@@ -205,12 +202,6 @@ theorem face_pair_one (a b : K.ι) (h : a < b) : K.face (pair K a b h) 1 = singl
   refine Subtype.ext (funext fun x => ?_)
   rw [Fin.fin_one_eq_zero x]
   rfl
-
-theorem inter_pair_le_left (a b : K.ι) (h : a < b) : K.inter (pair K a b h) ≤ K.U a :=
-  K.inter_le (pair K a b h) 0
-
-theorem inter_pair_le_right (a b : K.ι) (h : a < b) : K.inter (pair K a b h) ≤ K.U b :=
-  K.inter_le (pair K a b h) 1
 
 theorem le_inter_pair {a b : K.ι} (h : a < b) {W : V.Opens} (ha : W ≤ K.U a) (hb : W ≤ K.U b) :
     W ≤ K.inter (pair K a b h) :=

@@ -796,13 +796,6 @@ theorem internalHom_ext_of_apply_eq (hFq : F.IsQuasicoherent) (hGq : G.IsQuasico
   change ψ.1 (BasicOpenAffBelow U (f j)) (F.res (hfW j) x) = G.res (hfW j) (ψ.1 W x) at hψ
   rw [← hφ, ← hψ, apply_basicOpen_eq hFq U φ ψ h (f j), sub_self, map_zero]
 
-theorem internalHom_eval_unique (hFq : F.IsQuasicoherent) (hGq : G.IsQuasicoherent) (U : V.affineOpens)
-    (f : F.obj U.1 →ₗ[Γ(V, U.1)] G.obj U.1)
-    (φ ψ : (OModulePresheaf.internalHom F G).obj U.1)
-    (hφ : ∀ x : F.obj U.1, φ.1 ⟨U, le_rfl⟩ x = f x) (hψ : ∀ x : F.obj U.1, ψ.1 ⟨U, le_rfl⟩ x = f x) :
-    φ = ψ :=
-  internalHom_ext_of_apply_eq hFq hGq U φ ψ fun x => (hφ x).trans (hψ x).symm
-
 end HomCohAux
 
 end
@@ -1251,10 +1244,6 @@ lemma inter_face_inf_le (σ : K.Idx 1) :
   · refine inf_le_left.trans ((K.inter_le (K.face σ 0) 0).trans (le_of_eq ?_))
     simp [Scheme.OrderedAffineCover.face_val]
 
-lemma res_congr_idx {s₁ s₂ : K.Idx 0} (e : s₁ = s₂) {W : P.Opens} (h₁ : W ≤ K.inter s₁)
-    (h₂ : W ≤ K.inter s₂) (z : F.cochain K 0) : F.res h₁ (z s₁) = F.res h₂ (z s₂) := by
-  subst e; rfl
-
 lemma res_face_eq_of_d_eq_zero (z : F.cochain K 0) (hz : F.d K 0 z = 0) (σ : K.Idx 1) :
     F.res (K.inter_le_inter_face σ 0) (z (K.face σ 0)) =
       F.res (K.inter_le_inter_face σ 1) (z (K.face σ 1)) := by
@@ -1614,12 +1603,6 @@ theorem hρc_app (n : ℕ) (U : X.affineOpens) (y : S.G.obj U.1) :
 theorem hψ_app (n : ℕ) (U : X.affineOpens) (x : S.F.obj U.1) :
     (S.τ n).app U ((S.ψ (n + 1)).app U x) = (S.ψ n).app U x := by
   rw [← AffHom.comp_app, S.hψ n]
-
-theorem smul_adicLevel_eq_zero_of_mem_pow (n : ℕ) (U : X.affineOpens) (i : R) (hi : i ∈ I ^ (n + 1)) (y : (S.Gn n).obj U.1) :
-    i • y = 0 := by
-  obtain ⟨g, rfl⟩ := S.hρs n U y
-  rw [← map_smul, ← LinearMap.mem_ker, S.hρk n U]
-  exact Submodule.smul_mem_smul hi Submodule.mem_top
 
 theorem sections_smul_mem (M : OModulePresheaf f) (U : X.Opens) (J : Ideal R) (a : Γ(X, U)) {y : M.obj U}
     (hy : y ∈ J • (⊤ : Submodule R (M.obj U))) : a • y ∈ J • (⊤ : Submodule R (M.obj U)) := by

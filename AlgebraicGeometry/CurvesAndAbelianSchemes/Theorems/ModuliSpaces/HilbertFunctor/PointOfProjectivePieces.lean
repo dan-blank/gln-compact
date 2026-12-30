@@ -202,13 +202,6 @@ theorem eq_zero_of_mem_of_lt (u : MvPolynomial (Fin (n + 1)) A) (hu : u ∈ Idea
   rwa [homogeneousComponent_of_mem (show ∑ i, a i * F i ∈ homogeneousSubmodule (Fin (n + 1)) A e from hue),
     ite_eq_left rfl] at this
 
-theorem homogeneousComponent_mem_span {u : MvPolynomial (Fin (n + 1)) A} (hu : u ∈ Ideal.span (Set.range F))
-    (e : ℕ) : homogeneousComponent e u ∈ Ideal.span (Set.range F) := by
-  have H := Ideal.homogeneous_span (homogeneousSubmodule (Fin (n + 1)) A) (Set.range F)
-    (by rintro _ ⟨i, rfl⟩; exact ⟨m, hF i⟩)
-  have := H e hu
-  rwa [decompose_eq] at this
-
 end SpanF
 
 section Local

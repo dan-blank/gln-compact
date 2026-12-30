@@ -258,19 +258,6 @@ theorem eq_of_forall_jets_eq {X Y Z : Scheme.{u}} [IsLocallyNoetherian X]
   have : IsSchemeTheoreticallyDominant U.ι := hX U ⟨x, hxU⟩
   exact eq_of_isSchemeTheoreticallyDominant_comp_eq U.ι f g s hs hU
 
-theorem eq_of_forall_jets_eq_of_isIntegral {X Y Z : Scheme.{u}} [IsIntegral X]
-    [IsLocallyNoetherian X]
-    (f g : X ⟶ Y) (s : Y ⟶ Z) [IsSeparated s] (hs : f ≫ s = g ≫ s) (x : X)
-    (h : ∀ n : ℕ,
-      Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk
-          (IsLocalRing.maximalIdeal (X.presheaf.stalk x) ^ n))) ≫ X.fromSpecStalk x ≫ f =
-        Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk
-          (IsLocalRing.maximalIdeal (X.presheaf.stalk x) ^ n))) ≫ X.fromSpecStalk x ≫ g) :
-    f = g := by
-  refine eq_of_forall_jets_eq (fun U hU => ?_) f g s hs x h
-  have : IsDominant U.ι := AlgebraicGeometry.Opens.isDominant_ι (U.2.dense hU)
-  exact IsSchemeTheoreticallyDominant.of_isDominant _
-
 end AlgebraicGeometry.InfinitesimalRigidityGlobal
 
 theorem solution
@@ -423,20 +410,6 @@ end Jets
 section Law
 
 variable {k : Type u} [Field k] {G : Scheme.{u}} {f : G ⟶ Spec (CommRingCat.of k)}
-
-theorem inv_natural (L : RelativeGroupLaw k f) {T T' : Scheme.{u}}
-    (t : T ⟶ Spec (CommRingCat.of k)) (t' : T' ⟶ Spec (CommRingCat.of k)) (ψ : T' ⟶ T)
-    (hψ : ψ ≫ t = t') (x : SchemeHomOver t f) :
-    GoodReductionJacobian.schemeHomOverComp ψ hψ (L.inv t x) =
-      L.inv t' (GoodReductionJacobian.schemeHomOverComp ψ hψ x) := by
-  set y := GoodReductionJacobian.schemeHomOverComp ψ hψ x with hy
-  set z := GoodReductionJacobian.schemeHomOverComp ψ hψ (L.inv t x) with hz
-  have h : L.mul t' z y = L.one t' := by
-    rw [hz, hy, ← L.mul_natural, L.inv_mul_cancel, L.one_natural]
-  calc z = L.mul t' z (L.one t') := (L.mul_one t' z).symm
-    _ = L.mul t' z (L.mul t' y (L.inv t' y)) := by rw [L.mul_inv_cancel]
-    _ = L.mul t' (L.mul t' z y) (L.inv t' y) := by rw [L.mul_assoc]
-    _ = L.inv t' y := by rw [h, L.one_mul]
 
 theorem eq_one_of_mul_eq (L : RelativeGroupLaw k f) {T : Scheme.{u}}
     (t : T ⟶ Spec (CommRingCat.of k)) (x g : SchemeHomOver t f) (h : L.mul t x g = g) :

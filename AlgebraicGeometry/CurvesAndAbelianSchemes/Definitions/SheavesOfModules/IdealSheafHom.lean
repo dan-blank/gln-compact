@@ -27,11 +27,6 @@ lemma restrictGlobalSections_apply (U : X.affineOpens) (s : Γ(X, ⊤)) :
   show (X.presheaf.map _ ≫ X.presheaf.map _).hom s = _
   rw [← X.presheaf.map_comp]; rfl
 
-@[simp] lemma sectionRestrict_sectionRestrict {U V W : X.affineOpens} (h : W ≤ V) (h' : V ≤ U) (s : Γ(X, U)) :
-    affineOpenRestriction h (affineOpenRestriction h' s) = affineOpenRestriction (h.trans h') s := by
-  show (X.presheaf.map _ ≫ X.presheaf.map _).hom s = _
-  rw [← X.presheaf.map_comp]; rfl
-
 def resLE (I : X.IdealSheafData) {U V : X.affineOpens} (h : V ≤ U) (x : I.ideal U) :
     I.ideal V :=
   ⟨affineOpenRestriction h (x : Γ(X, U)), I.ideal_le_comap_ideal h x.2⟩

@@ -41,20 +41,6 @@ theorem order_pow_of_ne_zero_bar {f : LaurentSeries L} (hf : f ≠ 0) (n : ℕ) 
       push_cast
       ring
 
-theorem order_zpow_of_ne_zero_bar {f : LaurentSeries L} (hf : f ≠ 0) (n : ℤ) :
-    (f ^ n).order = n * f.order := by
-  rcases Int.natAbs_eq n with h | h
-  · rw [h, zpow_natCast, order_pow_of_ne_zero_bar hf]
-  · rw [h, zpow_neg, zpow_natCast,
-      order_inv_of_ne_zero_bar (pow_ne_zero _ hf), order_pow_of_ne_zero_bar hf]
-    ring
-
-theorem order_div_of_ne_zero_bar {f g : LaurentSeries L} (hf : f ≠ 0) (hg : g ≠ 0) :
-    (f / g).order = f.order - g.order := by
-  rw [div_eq_mul_inv, order_mul_of_ne_zero_bar hf (inv_ne_zero hg),
-    order_inv_of_ne_zero_bar hg]
-  ring
-
 end OrderArithBar
 
 section QSeriesBar
@@ -90,12 +76,6 @@ variable {L F}
   induction n with
   | zero => simp
   | succ k ih => rw [pow_succ, pow_succ, qSeriesBar_mul, ih]
-
-theorem qSeriesBar_zpow (f : F) (n : ℤ) :
-    qSeriesBar L F (f ^ n) = (qSeriesBar L F f) ^ n := by
-  show ((f ^ n : F) : LaurentSeries L) = ((f : LaurentSeries L)) ^ n
-  rw [← IntermediateField.algebraMap_apply (x := f ^ n),
-    ← IntermediateField.algebraMap_apply (x := f), map_zpow₀]
 
 @[simp] theorem qSeriesBar_eq_zero_iff {f : F} : qSeriesBar L F f = 0 ↔ f = 0 :=
   ZeroMemClass.coe_eq_zero
@@ -356,24 +336,7 @@ variable {K : Type*} {E : Type*} [Field K] [Field E] [Algebra K E]
 def IsCusp (j : E) (v : Place K E) : Prop :=
   j ∉ v.toValuationSubring
 
-theorem isCusp_iff (j : E) (v : Place K E) : IsCusp j v ↔ j ∉ v.toValuationSubring := Iff.rfl
-
 end IsCusp
-
-theorem isCusp_qInftyPlaceBar {F : IntermediateField L (LaurentSeries L)} (h : ∃ j : F, (qSeriesBar L F j).order = -1)
-    {j : F} (hj : (qSeriesBar L F j).order = -1) : IsCusp j (qInftyPlaceBar L F h) :=
-  notMem_qIntegersBar_of_order_eq_neg_one hj
-
-theorem isCusp_qInftyPlaceRat {F : IntermediateField ℚ (LaurentSeries ℚ)} (h : ∃ j : F, (qSeriesBar ℚ F j).order = -1)
-    {j : F} (hj : (qSeriesBar ℚ F j).order = -1) : IsCusp j (qInftyPlaceRat F h) :=
-  notMem_qIntegersBar_of_order_eq_neg_one hj
-
-theorem isCusp_cuspInfty (N : ℕ) [NeZero N] : IsCusp (⟨jq, jq_mem_modularFunctionField N⟩ : modularFunctionField N) (cuspInfty N) :=
-  notMem_qIntegersBar_of_order_eq_neg_one order_jQExpansion
-
-theorem isCusp_cuspInftyFull (N : ℕ) [NeZero N] :
-    IsCusp (⟨jq, jExpansion_mem_modularFunctionFieldFull N⟩ : modularFunctionFieldFull N) (cuspInftyFull N) :=
-  notMem_qIntegersBar_of_order_eq_neg_one order_jQExpansion
 
 end ModularCurve
 

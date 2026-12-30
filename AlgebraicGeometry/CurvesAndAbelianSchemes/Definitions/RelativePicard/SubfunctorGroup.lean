@@ -155,11 +155,6 @@ def RepresentsRelSubPic.grpObj {P : SubPicGroupCondition c ε} {D : RelativePic0
   GrpObj.ofRepresentableBy (Over.mk D.toBase) (relSubPicCommGrpPresheaf c ε P ⋙ forget₂ CommGrpCat GrpCat)
     h.grpRepresentableBy
 
-def RepresentsRelSubPic.relativeGroupLaw {P : SubPicGroupCondition c ε} {D : RelativePic0Candidate R c}
-    (h : RepresentsRelSubPic c ε P.toSubPicCondition D) : RelativeGroupLaw R D.toBase :=
-  letI := h.grpObj
-  relativeGroupLawOfGrpObj R D.toBase
-
 theorem RepresentsRelSubPic.homEquiv_mul {P : SubPicGroupCondition c ε} {D : RelativePic0Candidate R c}
     (h : RepresentsRelSubPic c ε P.toSubPicCondition D) (T : Over (Spec (CommRingCat.of R)))
     (a b : T ⟶ Over.mk D.toBase) :
@@ -213,30 +208,6 @@ theorem RepresentsRelSubPic.isCommMonObj {P : SubPicGroupCondition c ε} {D : Re
   let := P.commGroupObj (Opposite.op T)
   refine ⟨⟨fun a b => h.representableBy.homEquiv.injective ?_⟩⟩
   rw [h.homEquiv_mul, h.homEquiv_mul, mul_comm]
-
-theorem RepresentsRelSubPic.relativeGroupLaw_isCommutative {P : SubPicGroupCondition c ε}
-    {D : RelativePic0Candidate R c} (h : RepresentsRelSubPic c ε P.toSubPicCondition D) :
-    h.relativeGroupLaw.IsCommutative := by
-  let := h.grpObj
-  intro T t x y
-  exact relativeGroupLawOfGrpObj_mul_comm_of_isCommMonObj h.isCommMonObj t x y
-
-theorem RepresentsRelSubPic.relativeGroupLaw_one {P : SubPicGroupCondition c ε}
-    {D : RelativePic0Candidate R c} (h : RepresentsRelSubPic c ε P.toSubPicCondition D) :
-    (h.relativeGroupLaw.one (𝟙 _)).1 = D.zeroSection := by
-  let := h.grpObj
-  have h1 := h.homEquiv_one (Over.mk (𝟙 _))
-  have h2 : (1 : Over.mk (𝟙 (Spec (CommRingCat.of R))) ⟶ Over.mk D.toBase) =
-      h.representableBy.homEquiv.symm ⟨relPicardPresheaf.unitClass c ε (Over.mk (𝟙 _)), P.unit_mem _⟩ := by
-    apply h.representableBy.homEquiv.injective
-    rw [h1, Equiv.apply_symm_apply]
-    rfl
-  have h3 : (⟨D.zeroSection, D.zeroSection_toBase⟩ : SchemeHomOver (𝟙 _) D.toBase) =
-      h.classifyClass (𝟙 _) (relPicardPresheaf.unitClass c ε (Over.mk (𝟙 _))) (P.unit_mem _) :=
-    h.eq_classifyClass _ _ _ _ (Quotient.sound h.zero)
-  change (overHomToSchemeHomOver (1 : Over.mk (𝟙 (Spec (CommRingCat.of R))) ⟶ Over.mk D.toBase)).1 = _
-  rw [h2]
-  exact (congrArg Subtype.val h3).symm
 
 end AlgebraicGeometry.RelPicard
 

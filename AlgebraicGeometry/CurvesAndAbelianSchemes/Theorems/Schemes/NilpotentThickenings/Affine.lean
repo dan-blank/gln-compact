@@ -92,9 +92,6 @@ theorem IsLift.sub_mem_K {U : X.Opens} {t : Γ(X₀, ⊤)} {u u' : Γ(X, U)}
   unfold IsLift at *
   rw [mem_K_iff, map_sub, hu, hu', sub_self]
 
-theorem isLift_zero_iff {U : X.Opens} {u : Γ(X, U)} : IsLift i U 0 u ↔ u ∈ K i U := by
-  unfold IsLift; rw [map_zero]; rfl
-
 theorem exists_isLift [IsClosedImmersion i] {U : X.Opens} (hU : IsAffineOpen U) (t : Γ(X₀, ⊤)) :
     ∃ u : Γ(X, U), IsLift i U t u :=
   i.app_surjective U hU _
@@ -168,12 +165,6 @@ theorem eq_of_preimage_eq (hi : Function.Surjective i.base) {U U' : X.Opens}
     (h : i ⁻¹ᵁ U = i ⁻¹ᵁ U') : U = U' := by
   ext1
   exact hi.preimage_injective congr(($h : Set X₀))
-
-theorem le_of_preimage_le (hi : Function.Surjective i.base) {U U' : X.Opens}
-    (h : i ⁻¹ᵁ U ≤ i ⁻¹ᵁ U') : U ≤ U' := by
-  intro x hx
-  obtain ⟨y, rfl⟩ := hi x
-  exact h hx
 
 theorem preimage_basicOpen_of_isLift {U : X.Opens} {t : Γ(X₀, ⊤)} {u : Γ(X, U)}
     (hu : IsLift i U t u) : i ⁻¹ᵁ X.basicOpen u = i ⁻¹ᵁ U ⊓ X₀.basicOpen t := by

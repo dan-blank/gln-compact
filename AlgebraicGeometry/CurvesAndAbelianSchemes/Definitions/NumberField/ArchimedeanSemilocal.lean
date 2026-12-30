@@ -200,12 +200,6 @@ theorem psi_surjective (v : InfinitePlace K) : Function.Surjective (psi (K := K)
   rw [psi_apply, hval]
   exact hxw w
 
-def extensionEquivPlacesOver (v : InfinitePlace K) : v.Extension L ≃ ↥(v.placesOver L) where
-  toFun w := ⟨w.1, liesOver_of_comap_eq w.2⟩
-  invFun w := ⟨w.1, by have : w.1.1.LiesOver v.1 := w.2; exact LiesOver.comap_eq w.1 v⟩
-  left_inv w := Subtype.ext rfl
-  right_inv w := Subtype.ext rfl
-
 theorem finrank_pi_extension (v : InfinitePlace K) :
     Module.finrank v.Completion ((w : v.Extension L) → w.1.Completion)
       = Module.finrank K L := by
@@ -253,32 +247,6 @@ def placeEquivAlg (v : InfinitePlace K) :
 def genuineInfinitePlaceData : FLT.InfiniteAdeleBaseChange.InfinitePlaceData K L where
   placeEquiv v := (placeEquivAlg (K := K) (L := L) v).toRingEquiv
   placeEquiv_one_tmul v l w := psiFactor_one_tmul v w.1 l
-
-omit [NumberField K] [NumberField L] in
-theorem continuous_algebraMap_completion (v : InfinitePlace K) (w : InfinitePlace L)
-    [w.1.LiesOver v.1] : Continuous (algebraMap v.Completion w.Completion) := by
-  have he : (algebraMap v.Completion w.Completion : v.Completion → w.Completion)
-      = fun c => c • (1 : w.Completion) := by
-    funext c
-    rw [Algebra.algebraMap_eq_smul_one]
-  rw [he]
-  exact continuous_id.smul continuous_const
-
-set_option maxHeartbeats 400000 in
-theorem continuous_conorm :
-    Continuous (genuineInfinitePlaceData (K := K) (L := L)).conorm := by
-  refine continuous_pi fun w => ?_
-  have : w.1.LiesOver (w.comap (algebraMap K L)).1 := liesOver_of_comap_eq rfl
-  have hcomp : (fun x : InfiniteAdeleRing K =>
-      (genuineInfinitePlaceData (K := K) (L := L)).conorm x w)
-      = fun x => algebraMap ((w.comap (algebraMap K L)).Completion) w.Completion
-          (x (w.comap (algebraMap K L))) := by
-    funext x
-    show psiFactor (w.comap (algebraMap K L)) w
-        ((x (w.comap (algebraMap K L))) ⊗ₜ[K] (1 : L)) = _
-    rw [psiFactor_tmul, map_one, mul_one]
-  rw [hcomp]
-  exact (continuous_algebraMap_completion _ w).comp (continuous_apply _)
 
 end
 

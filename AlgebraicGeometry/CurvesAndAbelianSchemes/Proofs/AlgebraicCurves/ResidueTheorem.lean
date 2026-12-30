@@ -9,11 +9,6 @@ set_option maxHeartbeats 12800000
 
 section
 namespace IsLocalRing p2m_export "IsLocalRing" "isField_iff_maximalIdeal_eq eq_maximalIdeal ResidueField maximalIdeal residue_eq_zero_iff maximalIdeal.isMaximal mem_maximalIdeal ResidueField.mapEquiv notMem_maximalIdeal residue_surjective local_hom_TFAE residue" end IsLocalRing
-p2m_open_scoped "IsLocalRing" in
-theorem IsLocalRing.maximalIdeal_le {R : Type*} [CommSemiring R] [IsLocalRing R] {J : Ideal R}
-    (hJ : J ≠ ⊤) (h : IsLocalRing.maximalIdeal R ≤ J) :
-    J.IsMaximal :=
-  (IsLocalRing.maximalIdeal.isMaximal R).eq_of_le hJ h ▸ IsLocalRing.maximalIdeal.isMaximal R
 end
 namespace AlgebraicCurve
 p2m_export "AlgebraicCurve" "Place Place.ext Place.deg Place.FiniteResidue Place.ord Divisor Divisor.degree Divisor.degree_single HasPrincipalDivisors Pic0 Place.ord_smul Place.ofHeightOneSpectrum Place.ofHeightOneSpectrum_toValuationSubring HasPrincipalDivisors.exists_divisor Place.FiniteResidue.finite Place.toValuationSubring Place.mem_maximalIdeal_iff_adicValuation_lt_one Place.isEquiv_adicValuation_ofHeightOneSpectrum Place.ord_ofHeightOneSpectrum_ne_zero_iff IsCurveOver Place.ordDifferential diagonalHom diagonalHom_apply diagonal_mem_adeleSpace HasCanonicalDivisor HasLocalResidue HasCanonicalLocalResidueKStar kaehlerResidueTerm kaehlerResidueTermKFam kaehlerResidueTermKFam_apply kaehlerResidueTermKFam_support_finite_of_adeleSpace weilOfKaehlerK weilOfKaehlerK_apply ResidueTheoremK HasCanonicalLocalResidueKStar.dataKStar Place.mem_fiber Place.valuationSubringAlgebra Place.finite_setOf_restrict_eq algebraMap_mem_adicCompletionIntegers_iff exists_sub_mem_adicCompletionIntegers kaehlerPullback kaehlerCotrace localResidueOnCompletion completionTraceAtPlace CompletionTraceSumFormula FiberKaehlerCotraceResidueIdentityK CotraceResidueIdentityOnFiberLocalizedK Place.finiteResidue_of_deg_pos residueTraceCompletionCommute residueTheoremK_ratFunc_of_isAlgClosed Place.ord_prod"
@@ -366,23 +361,6 @@ private theorem _root_.AlgebraicCurve.Place.exists_ord_pos : ∃ f : F, f ≠ 0 
 p2m_export "AlgebraicCurve.Place" "exists_ord_pos"
 end SinglePlace
 
-section Restrict
-
-variable {K F F' : Type*} [Field K] [Field F] [Field F']
-  [Algebra K F'] [Algebra F F']
-
-variable (w : Place K F')
-
-variable [Algebra.IsIntegral F F']
-
-section RestrictDef
-
-variable [Algebra K F] [IsScalarTower K F F']
-
-end RestrictDef
-
-end Restrict
-
 end Place
 
 end AlgebraicCurve
@@ -409,13 +387,6 @@ p2m_export "AlgebraicCurve.Place" "ext coe_algebraMap ResidueField deg FiniteRes
 p2m_open "AlgebraicCurve.Place"
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
-
-section OfHeightOneSpectrum
-
-variable {R : Type*} [CommRing R] [IsDedekindDomain R] [Algebra R F] [IsFractionRing R F]
-  [Algebra K R] [IsScalarTower K R F]
-
-end OfHeightOneSpectrum
 
 end Place
 
@@ -527,12 +498,6 @@ theorem finite_setOf_ord_ne_zero {f : RatFunc K} (hf : f ≠ 0) :
       ((Place.isEquiv_adicValuation_ofHeightOneSpectrum (K := K) (F := RatFunc K)
         w).eq_one_iff_eq_one.mp hone)
   · exact Or.inr fun w h => hcase ⟨w, h⟩
-
-section ResidueDegree
-
-variable (K)
-
-end ResidueDegree
 
 section DegInfty
 
@@ -647,11 +612,6 @@ namespace Place
 p2m_export "AlgebraicCurve.Place" "ext coe_algebraMap ResidueField deg FiniteResidue heightOneSpectrum adicValuation adicValuation_ne_zero adicValuation_coe_eq_one_iff adicValuation_coe_irreducible ord ord_zero ord_one ord_mul ord_inv ord_coe_irreducible ord_zpow ord_unit_smul_zpow exists_unit_mul_zpow ord_smul ofHeightOneSpectrum ofHeightOneSpectrum_toValuationSubring ne_top' FiniteResidue.finite algebraMap_mem' toValuationSubring isPrincipalIdealRing' mk adicValuation_valuationSubring isEquiv_adicValuation_of_valuationSubring_eq mem_maximalIdeal_iff_adicValuation_lt_one ord_eq_zero_iff_adicValuation_eq_one isEquiv_adicValuation_ofHeightOneSpectrum ord_ofHeightOneSpectrum_ne_zero_iff dCoord DCoordGenerates dCoord_ne_zero differentialCoeff exists_eq_smul_dCoord differentialCoeff_smul_dCoord differentialCoeff_unique differentialCoeff_smul ordDifferential ordDifferential_smul uniformizer ord_uniformizer uniformizer_ne_zero CanonicalLocalResidueDataK localResidue localResidue_eq_zero_of_ord_nonneg differentialCoeff_ne_zero ramificationIndex ramificationIndex_pos restrict ord_restrict restrictInclusion inertiaDeg deg_restrict_mul_inertiaDeg fiber mem_fiber ord_neg mem_of_eval_monic_eq_zero mem_maximalIdeal_iff_ord_pos valuationSubringAlgebra integralClosureAt algebraMap_integralClosureAt_injective maximalIdeal_ne_bot forall_mem_of_restrict_eq fiberCenter mem_fiberCenter_iff_ord_pos toValuationSubring_eq_of_restrict_eq algebraMap_integralClosureAt_ne_zero ord_algebraMap_integralClosureAt fiberCenter_liesOver placeOfPrime restrict_placeOfPrime fiberCenter_placeOfPrime eq_of_fiberCenter_eq finite_setOf_restrict_eq adicCompletion adicCompletionIntegers placeCompletionComap valued_adicCompletionComap placeCompletionIntegersComap placeCompletionIntegersComap_coe algebraAdicCompletionComap algebraMap_adicCompletionComap_eq placeCompletionRankOne placeCompletionAbsoluteValue placeCompletionComap_algebraMap_algebraMap placeCompletionLinearCombination denseRange_completionLinearCombination finiteDimensional_adicCompletion placeCompletionTraceOnField regularSubmodule finiteResidue_of_deg_pos poleSubmodule uniformizer_pow_ne_zero ord_uniformizer_pow poleSubmodule_mono iSup_poleSubmodule_eq_top exists_mem_poleSubmodule canonicalLocalResidueDataK_agree_on_poleSubmodule_of_surj ord_prod"
 p2m_open "AlgebraicCurve.Place"
 
-section IntegrallyClosed
-
-variable {K F : Type*} [Field K] [Field F] [Algebra K F] (w : Place K F)
-
-end IntegrallyClosed
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve"
 
 section SupportTransfer
@@ -722,21 +682,8 @@ p2m_export "AlgebraicCurve.Place" "exists_coeff_ord_ne_zero"
 end SupportTransfer
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve"
 
-section Chart
-
-variable {K F : Type*} [Field K] [Field F] [Algebra K F]
-variable {R : Type*} [CommRing R] [IsDedekindDomain R] [Algebra R F] [IsFractionRing R F]
-variable (w : Place K F)
-
-end Chart
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve"
 
-section FiberFiniteness
-
-variable {K F F' : Type*} [Field K] [Field F] [Field F'] [Algebra K F] [Algebra K F']
-  [Algebra F F'] [IsScalarTower K F F'] [FiniteDimensional F F'] [Algebra.IsSeparable F F']
-
-end FiberFiniteness
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve"
 
 end Place
@@ -894,11 +841,6 @@ scoped instance (priority := 100) instIsScalarTowerSubtypeMemValuationSubringToV
 end Setup
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve"
 
-section Center
-
-variable {v : Place K F} {w : Place K F'}
-
-end Center
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve"
 
 section ValuationComparison
@@ -1148,11 +1090,6 @@ theorem inertiaDeg_eq_inertiaDeg_fiberCenter (hw : w.restrict F = v) :
 end ResidueComparison
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve"
 
-section Bijection
-
-variable {v : Place K F}
-
-end Bijection
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve"
 
 section Assembly
@@ -1657,13 +1594,6 @@ theorem degree_eq_zero_of_isGalois [IsGalois F F'] [HasPrincipalDivisors K F]
 end Galois
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place"
 
-section Descent
-
-variable {K F' F'' : Type*} [Field K] [Field F'] [Field F'']
-  [Algebra K F'] [Algebra K F''] [Algebra F' F''] [IsScalarTower K F' F'']
-  [Algebra.IsIntegral F' F''] [FiniteDimensional F' F'']
-
-end Descent
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place"
 
 end Divisor
@@ -1694,14 +1624,6 @@ theorem hasPrincipalDivisors_of_isGalois [IsGalois (RatFunc K) F']
     ⟨principalDivisorOf hf, fun _ => rfl,
       degree_eq_zero_of_forall_eq_ord_of_isGalois H fun _ => rfl⟩
 
-section GaloisClosure
-
-variable (F'' : Type*) [Field F''] [Algebra K F''] [Algebra (RatFunc K) F'']
-  [Algebra F' F''] [IsScalarTower K (RatFunc K) F''] [IsScalarTower K F' F'']
-  [FiniteDimensional (RatFunc K) F''] [Algebra.IsSeparable (RatFunc K) F'']
-  [IsGalois (RatFunc K) F''] [FiniteDimensional F' F'']
-
-end GaloisClosure
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place"
 
 end RationalFunctionField
@@ -1825,14 +1747,6 @@ scoped instance (priority := 50) instHasPrincipalDivisorsOfIsGalois [IsGalois (R
   hasPrincipalDivisors_of_isGalois
     (ramificationInertiaIdentity_of_finiteDimensional K (RatFunc K) F')
 
-section GaloisClosure
-
-variable (F'' : Type*) [Field F''] [Algebra K F''] [Algebra (RatFunc K) F'']
-  [Algebra F' F''] [IsScalarTower K (RatFunc K) F''] [IsScalarTower K F' F'']
-  [FiniteDimensional (RatFunc K) F''] [Algebra.IsSeparable (RatFunc K) F'']
-  [IsGalois (RatFunc K) F''] [FiniteDimensional F' F'']
-
-end GaloisClosure
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place"
 
 end RationalFunctionField
@@ -1939,45 +1853,14 @@ namespace Place
 p2m_export "AlgebraicCurve.Place" "ext coe_algebraMap ResidueField deg FiniteResidue heightOneSpectrum adicValuation adicValuation_ne_zero adicValuation_coe_eq_one_iff adicValuation_coe_irreducible ord ord_zero ord_one ord_mul ord_inv ord_coe_irreducible ord_zpow ord_unit_smul_zpow exists_unit_mul_zpow ord_smul ofHeightOneSpectrum ofHeightOneSpectrum_toValuationSubring ne_top' FiniteResidue.finite algebraMap_mem' toValuationSubring isPrincipalIdealRing' mk adicValuation_valuationSubring isEquiv_adicValuation_of_valuationSubring_eq mem_maximalIdeal_iff_adicValuation_lt_one ord_eq_zero_iff_adicValuation_eq_one isEquiv_adicValuation_ofHeightOneSpectrum ord_ofHeightOneSpectrum_ne_zero_iff dCoord DCoordGenerates dCoord_ne_zero differentialCoeff exists_eq_smul_dCoord differentialCoeff_smul_dCoord differentialCoeff_unique differentialCoeff_smul ordDifferential ordDifferential_smul uniformizer ord_uniformizer uniformizer_ne_zero CanonicalLocalResidueDataK localResidue localResidue_eq_zero_of_ord_nonneg differentialCoeff_ne_zero ramificationIndex ramificationIndex_pos restrict ord_restrict restrictInclusion inertiaDeg deg_restrict_mul_inertiaDeg fiber mem_fiber ord_neg mem_of_eval_monic_eq_zero mem_maximalIdeal_iff_ord_pos valuationSubringAlgebra integralClosureAt algebraMap_integralClosureAt_injective maximalIdeal_ne_bot forall_mem_of_restrict_eq fiberCenter mem_fiberCenter_iff_ord_pos toValuationSubring_eq_of_restrict_eq algebraMap_integralClosureAt_ne_zero ord_algebraMap_integralClosureAt fiberCenter_liesOver placeOfPrime restrict_placeOfPrime fiberCenter_placeOfPrime eq_of_fiberCenter_eq finite_setOf_restrict_eq adicCompletion adicCompletionIntegers placeCompletionComap valued_adicCompletionComap placeCompletionIntegersComap placeCompletionIntegersComap_coe algebraAdicCompletionComap algebraMap_adicCompletionComap_eq placeCompletionRankOne placeCompletionAbsoluteValue placeCompletionComap_algebraMap_algebraMap placeCompletionLinearCombination denseRange_completionLinearCombination finiteDimensional_adicCompletion placeCompletionTraceOnField regularSubmodule finiteResidue_of_deg_pos poleSubmodule uniformizer_pow_ne_zero ord_uniformizer_pow poleSubmodule_mono iSup_poleSubmodule_eq_top exists_mem_poleSubmodule canonicalLocalResidueDataK_agree_on_poleSubmodule_of_surj ord_prod"
 p2m_open "AlgebraicCurve.Place AlgebraicCurve"
 
-section AdicCompletion
-
-variable {K F : Type*} [Field K] [Field F] [Algebra K F] (V : Place K F)
-
-end AdicCompletion
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place"
 
-section Henselian
-
-variable {K F : Type*} [Field K] [Field F] [Algebra K F] (V : Place K F)
-
-end Henselian
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place"
 
-section WithValLevel
-
-variable {K F F' : Type*} [Field K] [Field F] [Field F'] [Algebra K F] [Algebra K F']
-variable (F)
-variable [Algebra F F'] [IsScalarTower K F F'] [Algebra.IsIntegral F F'] (W : Place K F')
-
-end WithValLevel
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place"
 
-section CompletionComap
-
-variable {K F F' : Type*} [Field K] [Field F] [Field F'] [Algebra K F] [Algebra K F']
-variable (F)
-variable [Algebra F F'] [IsScalarTower K F F'] [Algebra.IsIntegral F F'] (W : Place K F')
-
-end CompletionComap
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place"
 
-section Bridge
-
-variable {K F F' : Type*} [Field K] [Field F] [Field F'] [Algebra K F] [Algebra K F']
-variable (F)
-variable [Algebra F F'] [IsScalarTower K F F'] [Algebra.IsIntegral F F'] (W : Place K F')
-
-end Bridge
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place"
 
 end AlgebraicCurve.Place
@@ -2002,11 +1885,6 @@ noncomputable section
 
 p2m_open "IsDedekindDomain FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.IsDedekindDomain IsDedekindDomain.HeightOneSpectrum FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.IsDedekindDomain.HeightOneSpectrum IsLocalRing FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.IsLocalRing WithZero FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.WithZero MonoidWithZeroHom FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.MonoidWithZeroHom"
 
-section HenselUniqueness
-
-variable {R : Type*} [CommRing R] [IsLocalRing R]
-
-end HenselUniqueness
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place"
 
 namespace AlgebraicCurve
@@ -2048,13 +1926,6 @@ scoped instance isLocalHom_placeCompletionIntegersComap :
 end IntegerComap
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place"
 
-section ClosedRange
-
-variable {K F F' : Type*} [Field K] [Field F] [Field F'] [Algebra K F] [Algebra K F']
-variable (F)
-variable [Algebra F F'] [IsScalarTower K F F'] [Algebra.IsIntegral F F'] (W : Place K F')
-
-end ClosedRange
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place"
 
 end AlgebraicCurve.Place
@@ -2085,11 +1956,6 @@ namespace Place
 p2m_export "AlgebraicCurve.Place" "ext coe_algebraMap ResidueField deg FiniteResidue heightOneSpectrum adicValuation adicValuation_ne_zero adicValuation_coe_eq_one_iff adicValuation_coe_irreducible ord ord_zero ord_one ord_mul ord_inv ord_coe_irreducible ord_zpow ord_unit_smul_zpow exists_unit_mul_zpow ord_smul ofHeightOneSpectrum ofHeightOneSpectrum_toValuationSubring ne_top' FiniteResidue.finite algebraMap_mem' toValuationSubring isPrincipalIdealRing' mk adicValuation_valuationSubring isEquiv_adicValuation_of_valuationSubring_eq mem_maximalIdeal_iff_adicValuation_lt_one ord_eq_zero_iff_adicValuation_eq_one isEquiv_adicValuation_ofHeightOneSpectrum ord_ofHeightOneSpectrum_ne_zero_iff dCoord DCoordGenerates dCoord_ne_zero differentialCoeff exists_eq_smul_dCoord differentialCoeff_smul_dCoord differentialCoeff_unique differentialCoeff_smul ordDifferential ordDifferential_smul uniformizer ord_uniformizer uniformizer_ne_zero CanonicalLocalResidueDataK localResidue localResidue_eq_zero_of_ord_nonneg differentialCoeff_ne_zero ramificationIndex ramificationIndex_pos restrict ord_restrict restrictInclusion inertiaDeg deg_restrict_mul_inertiaDeg fiber mem_fiber ord_neg mem_of_eval_monic_eq_zero mem_maximalIdeal_iff_ord_pos valuationSubringAlgebra integralClosureAt algebraMap_integralClosureAt_injective maximalIdeal_ne_bot forall_mem_of_restrict_eq fiberCenter mem_fiberCenter_iff_ord_pos toValuationSubring_eq_of_restrict_eq algebraMap_integralClosureAt_ne_zero ord_algebraMap_integralClosureAt fiberCenter_liesOver placeOfPrime restrict_placeOfPrime fiberCenter_placeOfPrime eq_of_fiberCenter_eq finite_setOf_restrict_eq adicCompletion adicCompletionIntegers placeCompletionComap valued_adicCompletionComap placeCompletionIntegersComap placeCompletionIntegersComap_coe algebraAdicCompletionComap algebraMap_adicCompletionComap_eq placeCompletionRankOne placeCompletionAbsoluteValue placeCompletionComap_algebraMap_algebraMap placeCompletionLinearCombination denseRange_completionLinearCombination finiteDimensional_adicCompletion placeCompletionTraceOnField regularSubmodule finiteResidue_of_deg_pos poleSubmodule uniformizer_pow_ne_zero ord_uniformizer_pow poleSubmodule_mono iSup_poleSubmodule_eq_top exists_mem_poleSubmodule canonicalLocalResidueDataK_agree_on_poleSubmodule_of_surj ord_prod"
 p2m_open "AlgebraicCurve.Place"
 
-section DegPos
-
-variable {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
-
-end DegPos
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place"
 
 end Place
@@ -2127,13 +1993,6 @@ namespace Place
 p2m_export "AlgebraicCurve.Place" "ext coe_algebraMap ResidueField deg FiniteResidue heightOneSpectrum adicValuation adicValuation_ne_zero adicValuation_coe_eq_one_iff adicValuation_coe_irreducible ord ord_zero ord_one ord_mul ord_inv ord_coe_irreducible ord_zpow ord_unit_smul_zpow exists_unit_mul_zpow ord_smul ofHeightOneSpectrum ofHeightOneSpectrum_toValuationSubring ne_top' FiniteResidue.finite algebraMap_mem' toValuationSubring isPrincipalIdealRing' mk adicValuation_valuationSubring isEquiv_adicValuation_of_valuationSubring_eq mem_maximalIdeal_iff_adicValuation_lt_one ord_eq_zero_iff_adicValuation_eq_one isEquiv_adicValuation_ofHeightOneSpectrum ord_ofHeightOneSpectrum_ne_zero_iff dCoord DCoordGenerates dCoord_ne_zero differentialCoeff exists_eq_smul_dCoord differentialCoeff_smul_dCoord differentialCoeff_unique differentialCoeff_smul ordDifferential ordDifferential_smul uniformizer ord_uniformizer uniformizer_ne_zero CanonicalLocalResidueDataK localResidue localResidue_eq_zero_of_ord_nonneg differentialCoeff_ne_zero ramificationIndex ramificationIndex_pos restrict ord_restrict restrictInclusion inertiaDeg deg_restrict_mul_inertiaDeg fiber mem_fiber ord_neg mem_of_eval_monic_eq_zero mem_maximalIdeal_iff_ord_pos valuationSubringAlgebra integralClosureAt algebraMap_integralClosureAt_injective maximalIdeal_ne_bot forall_mem_of_restrict_eq fiberCenter mem_fiberCenter_iff_ord_pos toValuationSubring_eq_of_restrict_eq algebraMap_integralClosureAt_ne_zero ord_algebraMap_integralClosureAt fiberCenter_liesOver placeOfPrime restrict_placeOfPrime fiberCenter_placeOfPrime eq_of_fiberCenter_eq finite_setOf_restrict_eq adicCompletion adicCompletionIntegers placeCompletionComap valued_adicCompletionComap placeCompletionIntegersComap placeCompletionIntegersComap_coe algebraAdicCompletionComap algebraMap_adicCompletionComap_eq placeCompletionRankOne placeCompletionAbsoluteValue placeCompletionComap_algebraMap_algebraMap placeCompletionLinearCombination denseRange_completionLinearCombination finiteDimensional_adicCompletion placeCompletionTraceOnField regularSubmodule finiteResidue_of_deg_pos poleSubmodule uniformizer_pow_ne_zero ord_uniformizer_pow poleSubmodule_mono iSup_poleSubmodule_eq_top exists_mem_poleSubmodule canonicalLocalResidueDataK_agree_on_poleSubmodule_of_surj ord_prod"
 p2m_open "AlgebraicCurve.Place"
 
-section Restrict
-
-variable {K F F' : Type*} [Field K] [Field F] [Field F']
-  [Algebra K F'] [Algebra F F'] [Algebra K F] [IsScalarTower K F F']
-  [Algebra.IsIntegral F F'] (w : Place K F')
-
-end Restrict
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place"
 
 end Place
@@ -2181,13 +2040,6 @@ scoped instance instIsIntegrallyClosedAdicIntegers :
 end CompletionAlgebra
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place"
 
-section IrreducibleValuation
-
-p2m_open "WithZero FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.WithZero"
-
-variable {K F : Type*} [Field K] [Field F] [Algebra K F] (V : Place K F)
-
-end IrreducibleValuation
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place"
 
 section SpectralSetup
@@ -2317,24 +2169,8 @@ theorem isIntegralClosure_adicCompletionIntegers
 end IntegralClosure
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place"
 
-section ClosedAdjoin
-
-p2m_open_scoped "Valued FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.Valued NNReal FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.NNReal WithZero FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.WithZero"
-
-variable {K F F' : Type*} [Field K] [Field F] [Field F'] [Algebra K F] [Algebra K F']
-variable (F)
-variable [Algebra F F'] [IsScalarTower K F F'] [Algebra.IsIntegral F F'] (W : Place K F')
-
-end ClosedAdjoin
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place"
 
-section Bridge
-
-variable {K F F' : Type*} [Field K] [Field F] [Field F'] [Algebra K F] [Algebra K F']
-variable (F)
-variable [Algebra F F'] [IsScalarTower K F F'] [Algebra.IsIntegral F F'] (W : Place K F')
-
-end Bridge
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place"
 
 end AlgebraicCurve.Place
@@ -2367,13 +2203,6 @@ namespace Place
 p2m_export "AlgebraicCurve.Place" "ext coe_algebraMap ResidueField deg FiniteResidue heightOneSpectrum adicValuation adicValuation_ne_zero adicValuation_coe_eq_one_iff adicValuation_coe_irreducible ord ord_zero ord_one ord_mul ord_inv ord_coe_irreducible ord_zpow ord_unit_smul_zpow exists_unit_mul_zpow ord_smul ofHeightOneSpectrum ofHeightOneSpectrum_toValuationSubring ne_top' FiniteResidue.finite algebraMap_mem' toValuationSubring isPrincipalIdealRing' mk adicValuation_valuationSubring isEquiv_adicValuation_of_valuationSubring_eq mem_maximalIdeal_iff_adicValuation_lt_one ord_eq_zero_iff_adicValuation_eq_one isEquiv_adicValuation_ofHeightOneSpectrum ord_ofHeightOneSpectrum_ne_zero_iff dCoord DCoordGenerates dCoord_ne_zero differentialCoeff exists_eq_smul_dCoord differentialCoeff_smul_dCoord differentialCoeff_unique differentialCoeff_smul ordDifferential ordDifferential_smul uniformizer ord_uniformizer uniformizer_ne_zero CanonicalLocalResidueDataK localResidue localResidue_eq_zero_of_ord_nonneg differentialCoeff_ne_zero ramificationIndex ramificationIndex_pos restrict ord_restrict restrictInclusion inertiaDeg deg_restrict_mul_inertiaDeg fiber mem_fiber ord_neg mem_of_eval_monic_eq_zero mem_maximalIdeal_iff_ord_pos valuationSubringAlgebra integralClosureAt algebraMap_integralClosureAt_injective maximalIdeal_ne_bot forall_mem_of_restrict_eq fiberCenter mem_fiberCenter_iff_ord_pos toValuationSubring_eq_of_restrict_eq algebraMap_integralClosureAt_ne_zero ord_algebraMap_integralClosureAt fiberCenter_liesOver placeOfPrime restrict_placeOfPrime fiberCenter_placeOfPrime eq_of_fiberCenter_eq finite_setOf_restrict_eq adicCompletion adicCompletionIntegers placeCompletionComap valued_adicCompletionComap placeCompletionIntegersComap placeCompletionIntegersComap_coe algebraAdicCompletionComap algebraMap_adicCompletionComap_eq placeCompletionRankOne placeCompletionAbsoluteValue placeCompletionComap_algebraMap_algebraMap placeCompletionLinearCombination denseRange_completionLinearCombination finiteDimensional_adicCompletion placeCompletionTraceOnField regularSubmodule finiteResidue_of_deg_pos poleSubmodule uniformizer_pow_ne_zero ord_uniformizer_pow poleSubmodule_mono iSup_poleSubmodule_eq_top exists_mem_poleSubmodule canonicalLocalResidueDataK_agree_on_poleSubmodule_of_surj ord_prod"
 p2m_open "AlgebraicCurve.Place AlgebraicCurve"
 
-section FiniteDimensional
-
-variable {K F F' : Type*} [Field K] [Field F] [Field F'] [Algebra K F] [Algebra K F']
-variable (F)
-variable [Algebra F F'] [IsScalarTower K F F'] [Algebra.IsIntegral F F'] (W : Place K F')
-
-end FiniteDimensional
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place"
 
 section CompletionTrace
@@ -2528,15 +2357,6 @@ p2m_export "AlgebraicCurve.Place" "ord_add_eq_left"
 end Ultrametric
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place"
 
-section SumLeFinrank
-
-variable {K F F' : Type*} [Field K] [Field F] [Field F']
-  [Algebra K F] [Algebra K F'] [Algebra F F'] [IsScalarTower K F F']
-  [FiniteDimensional F F'] [Algebra.IsSeparable F F']
-
-attribute [local instance 0] valuationSubringAlgebra
-
-end SumLeFinrank
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place"
 
 end AlgebraicCurve.Place
@@ -2549,37 +2369,16 @@ p2m_open "ModularCurve"
 
 p2m_open "AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve"
 
-section RationalFunctionFieldInfty
-
-end RationalFunctionFieldInfty
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place"
 
-section Tower
-
-variable (p : ℕ) [NeZero p]
-
-end Tower
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place"
 
 attribute [local instance 0] AlgebraicCurve.Place.valuationSubringAlgebra
 
-section Degree
-
-variable (p : ℕ) [NeZero p]
-
-end Degree
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place"
 
-section Restriction
-
-end Restriction
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place"
 
-section Assembly
-
-variable {p : ℕ} [NeZero p]
-
-end Assembly
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place"
 
 end ModularCurve
@@ -2641,9 +2440,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.Alg
 end AlgebraicCurve
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place"
 
-section AxiomAudit
-
-end AxiomAudit
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place"
 
 end
@@ -2711,41 +2507,13 @@ theorem finsum_place_eq_finsum_fiber_sum (g : Place K F → M)
 end FiberReindex
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place"
 
-section FiberRow
-
-variable {K F : Type*} [Field K] [Field F] [Algebra K F]
-variable [HasCanonicalLocalResidueKStar K F] [HasCanonicalDivisor (K := K) (F := F)]
-variable [∀ v : Place K F, v.DCoordGenerates] [Nontrivial Ω[F⁄K]]
-
-variable (K F)
-variable (E : Type*) [Field E] [Algebra K E]
-variable [HasCanonicalLocalResidueKStar K E] [HasCanonicalDivisor (K := K) (F := E)]
-variable [∀ v : Place K E, v.DCoordGenerates] [Nontrivial Ω[E⁄K]]
-variable [Algebra E F] [IsScalarTower K E F] [Algebra.IsIntegral E F]
-
-end FiberRow
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place"
 
-section Engine
-
-variable {K F : Type*} [Field K] [Field F] [Algebra K F]
-variable [HasCanonicalLocalResidueKStar K F] [HasCanonicalDivisor (K := K) (F := F)]
-variable [∀ v : Place K F, v.DCoordGenerates] [Nontrivial Ω[F⁄K]]
-
-variable {E : Type*} [Field E] [Algebra K E]
-variable [HasCanonicalLocalResidueKStar K E] [HasCanonicalDivisor (K := K) (F := E)]
-variable [∀ v : Place K E, v.DCoordGenerates] [Nontrivial Ω[E⁄K]]
-variable [Algebra E F] [IsScalarTower K E F] [Algebra.IsIntegral E F]
-
-end Engine
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place"
 
 end AlgebraicCurve
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place"
 
-section AxiomAudit
-
-end AxiomAudit
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place"
 
 end
@@ -2768,11 +2536,6 @@ namespace AlgebraicCurve
 p2m_export "AlgebraicCurve" "Place Place.ext Place.deg Place.FiniteResidue Place.ord Divisor Divisor.degree Divisor.degree_single HasPrincipalDivisors Pic0 Place.ord_smul Place.ofHeightOneSpectrum Place.ofHeightOneSpectrum_toValuationSubring HasPrincipalDivisors.exists_divisor Place.FiniteResidue.finite Place.toValuationSubring Place.mem_maximalIdeal_iff_adicValuation_lt_one Place.isEquiv_adicValuation_ofHeightOneSpectrum Place.ord_ofHeightOneSpectrum_ne_zero_iff IsCurveOver Place.ordDifferential diagonalHom diagonalHom_apply diagonal_mem_adeleSpace HasCanonicalDivisor HasLocalResidue HasCanonicalLocalResidueKStar kaehlerResidueTerm kaehlerResidueTermKFam kaehlerResidueTermKFam_apply kaehlerResidueTermKFam_support_finite_of_adeleSpace weilOfKaehlerK weilOfKaehlerK_apply ResidueTheoremK HasCanonicalLocalResidueKStar.dataKStar Place.mem_fiber Place.valuationSubringAlgebra Place.finite_setOf_restrict_eq algebraMap_mem_adicCompletionIntegers_iff exists_sub_mem_adicCompletionIntegers kaehlerPullback kaehlerCotrace localResidueOnCompletion completionTraceAtPlace CompletionTraceSumFormula FiberKaehlerCotraceResidueIdentityK CotraceResidueIdentityOnFiberLocalizedK Place.finiteResidue_of_deg_pos residueTraceCompletionCommute residueTheoremK_ratFunc_of_isAlgClosed Place.ord_prod"
 p2m_open "AlgebraicCurve"
 
-section SubsingletonCriterion
-
-variable (K F : Type*) [Field K] [Field F] [Algebra K F]
-
-end SubsingletonCriterion
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place"
 
 namespace Place
@@ -2864,11 +2627,6 @@ theorem ord_placeInfty_X : (placeInfty K).ord (RatFunc.X : RatFunc K) = -1 := by
 end PlaceInfty
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place"
 
-section Principal
-
-variable {K}
-
-end Principal
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place"
 
 end RationalFunctionField
@@ -2878,15 +2636,6 @@ namespace Place
 p2m_export "AlgebraicCurve.Place" "ext coe_algebraMap ResidueField deg FiniteResidue heightOneSpectrum adicValuation adicValuation_ne_zero adicValuation_coe_eq_one_iff adicValuation_coe_irreducible ord ord_zero ord_one ord_mul ord_inv ord_coe_irreducible ord_zpow ord_unit_smul_zpow exists_unit_mul_zpow ord_smul ofHeightOneSpectrum ofHeightOneSpectrum_toValuationSubring ne_top' FiniteResidue.finite algebraMap_mem' toValuationSubring isPrincipalIdealRing' mk adicValuation_valuationSubring isEquiv_adicValuation_of_valuationSubring_eq mem_maximalIdeal_iff_adicValuation_lt_one ord_eq_zero_iff_adicValuation_eq_one isEquiv_adicValuation_ofHeightOneSpectrum ord_ofHeightOneSpectrum_ne_zero_iff dCoord DCoordGenerates dCoord_ne_zero differentialCoeff exists_eq_smul_dCoord differentialCoeff_smul_dCoord differentialCoeff_unique differentialCoeff_smul ordDifferential ordDifferential_smul uniformizer ord_uniformizer uniformizer_ne_zero CanonicalLocalResidueDataK localResidue localResidue_eq_zero_of_ord_nonneg differentialCoeff_ne_zero ramificationIndex ramificationIndex_pos restrict ord_restrict restrictInclusion inertiaDeg deg_restrict_mul_inertiaDeg fiber mem_fiber ord_neg mem_of_eval_monic_eq_zero mem_maximalIdeal_iff_ord_pos valuationSubringAlgebra integralClosureAt algebraMap_integralClosureAt_injective maximalIdeal_ne_bot forall_mem_of_restrict_eq fiberCenter mem_fiberCenter_iff_ord_pos toValuationSubring_eq_of_restrict_eq algebraMap_integralClosureAt_ne_zero ord_algebraMap_integralClosureAt fiberCenter_liesOver placeOfPrime restrict_placeOfPrime fiberCenter_placeOfPrime eq_of_fiberCenter_eq finite_setOf_restrict_eq adicCompletion adicCompletionIntegers placeCompletionComap valued_adicCompletionComap placeCompletionIntegersComap placeCompletionIntegersComap_coe algebraAdicCompletionComap algebraMap_adicCompletionComap_eq placeCompletionRankOne placeCompletionAbsoluteValue placeCompletionComap_algebraMap_algebraMap placeCompletionLinearCombination denseRange_completionLinearCombination finiteDimensional_adicCompletion placeCompletionTraceOnField regularSubmodule finiteResidue_of_deg_pos poleSubmodule uniformizer_pow_ne_zero ord_uniformizer_pow poleSubmodule_mono iSup_poleSubmodule_eq_top exists_mem_poleSubmodule canonicalLocalResidueDataK_agree_on_poleSubmodule_of_surj ord_prod"
 p2m_open "AlgebraicCurve.Place"
 
-section Congr
-
-variable {K F F' : Type*} [Field K] [Field F] [Field F'] [Algebra K F] [Algebra K F']
-variable (e : F ≃+* F')
-
-variable (he : ∀ a : K, e (algebraMap K F a) = algebraMap K F' a)
-include he
-
-end Congr
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place"
 
 end Place
@@ -2967,9 +2716,6 @@ variable (K F)
 end AlgebraicCurve
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place"
 
-section AxiomAudit
-
-end AxiomAudit
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place"
 
 end
@@ -3003,11 +2749,6 @@ namespace ModularCurve
 p2m_export "ModularCurve" "ResidueTraceCompletion.ResidueCommutesWithCompletionTrace"
 p2m_open "ModularCurve"
 
-section Engine
-
-variable {K : Type*} [Field K] {N : ℕ} [NeZero N]
-
-end Engine
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place"
 
 section Corollaries
@@ -3122,48 +2863,12 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.Alg
 
 namespace FiberKaehlerLocalDatum
 
-section KernelContainments
-
-variable {K F : Type*} [Field K] [Field F] [Algebra K F]
-variable {E : Type*} [Field E] [Algebra K E] [Algebra E F] [IsScalarTower K E F]
-variable [Algebra.IsIntegral E F]
-variable [HasCanonicalLocalResidueKStar K E] [HasCanonicalLocalResidueKStar K F]
-
-end KernelContainments
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section ModularInvariance
-
-variable {K F : Type*} [Field K] [Field F] [Algebra K F]
-variable {E : Type*} [Field E] [Algebra K E] [Algebra E F] [IsScalarTower K E F]
-variable [Algebra.IsIntegral E F]
-variable [HasCanonicalLocalResidueKStar K E] [HasCanonicalLocalResidueKStar K F]
-
-end ModularInvariance
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section PolarSpan
-
-variable {K F : Type*} [Field K] [Field F] [Algebra K F]
-variable {E : Type*} [Field E] [Algebra K E] [Algebra E F] [IsScalarTower K E F]
-variable [Algebra.IsIntegral E F]
-variable [HasCanonicalLocalResidueKStar K E] [HasCanonicalLocalResidueKStar K F]
-
-end PolarSpan
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section ComposedResidueIdentity
-
-variable {K F : Type*} [Field K] [Field F] [Algebra K F]
-variable [HasCanonicalLocalResidueKStar K F] [HasCanonicalDivisor (K := K) (F := F)]
-variable [∀ w : Place K F, w.DCoordGenerates] [Nontrivial Ω[F⁄K]]
-variable {E : Type*} [Field E] [Algebra K E]
-variable [HasCanonicalLocalResidueKStar K E] [HasCanonicalDivisor (K := K) (F := E)]
-variable [∀ v : Place K E, v.DCoordGenerates] [Nontrivial Ω[E⁄K]]
-variable [Algebra E F] [IsScalarTower K E F] [Algebra.IsIntegral E F]
-variable [Module.Finite E F] [∀ v : Place K E, v.FiniteResidue]
-
-end ComposedResidueIdentity
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
 end FiberKaehlerLocalDatum
@@ -3172,9 +2877,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.Alg
 end AlgebraicCurve
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section AxiomAudit
-
-end AxiomAudit
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
 end
@@ -3256,51 +2958,12 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.Alg
 
 namespace FiberKaehlerLocalDatum
 
-section LaurentRecursion
-
-variable {K F : Type*} [Field K] [Field F] [Algebra K F]
-variable {E : Type*} [Field E] [Algebra K E] [Algebra E F] [IsScalarTower K E F]
-variable [Algebra.IsIntegral E F]
-variable [HasCanonicalLocalResidueKStar K E] [HasCanonicalLocalResidueKStar K F]
-
-variable [∀ w : Place K F, w.DCoordGenerates] [Nontrivial Ω[F⁄K]]
-
-end LaurentRecursion
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section LaurentMonomRow
-
-variable {K F : Type*} [Field K] [Field F] [Algebra K F]
-variable {E : Type*} [Field E] [Algebra K E] [Algebra E F] [IsScalarTower K E F]
-variable [Algebra.IsIntegral E F]
-variable [HasCanonicalLocalResidueKStar K E] [HasCanonicalLocalResidueKStar K F]
-
-end LaurentMonomRow
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section Engine
-
-variable {K F : Type*} [Field K] [Field F] [Algebra K F]
-variable {E : Type*} [Field E] [Algebra K E] [Algebra E F] [IsScalarTower K E F]
-variable [Algebra.IsIntegral E F]
-variable [HasCanonicalLocalResidueKStar K E] [HasCanonicalLocalResidueKStar K F]
-variable [∀ w : Place K F, w.DCoordGenerates] [Nontrivial Ω[F⁄K]]
-
-end Engine
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section ComposedResidueIdentity
-
-variable {K F : Type*} [Field K] [Field F] [Algebra K F]
-variable [HasCanonicalLocalResidueKStar K F] [HasCanonicalDivisor (K := K) (F := F)]
-variable [∀ w : Place K F, w.DCoordGenerates] [Nontrivial Ω[F⁄K]]
-variable {E : Type*} [Field E] [Algebra K E]
-variable [HasCanonicalLocalResidueKStar K E] [HasCanonicalDivisor (K := K) (F := E)]
-variable [∀ v : Place K E, v.DCoordGenerates] [Nontrivial Ω[E⁄K]]
-variable [Algebra E F] [IsScalarTower K E F] [Algebra.IsIntegral E F]
-variable [Module.Finite E F] [∀ v : Place K E, v.FiniteResidue]
-
-end ComposedResidueIdentity
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
 end FiberKaehlerLocalDatum
@@ -3309,9 +2972,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.Alg
 end AlgebraicCurve
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section AxiomAudit
-
-end AxiomAudit
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
 end
@@ -3417,34 +3077,15 @@ theorem ordDifferential_placeInfty_D_ratFuncX
 end OrdDifferential
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section Factorisation
-
-variable [∀ v : Place K (RatFunc K), v.DCoordGenerates] [Nontrivial Ω[(RatFunc K)⁄K]]
-
-end Factorisation
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section ResidueSubstatement
-
-variable [HasCanonicalLocalResidueKStar K (RatFunc K)]
-
-end ResidueSubstatement
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section Bridge
-
-variable [HasCanonicalLocalResidueKStar K (RatFunc K)]
-variable [∀ v : Place K (RatFunc K), v.DCoordGenerates] [Nontrivial Ω[(RatFunc K)⁄K]]
-
-end Bridge
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
 end AlgebraicCurve
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section AxiomAudit
-
-end AxiomAudit
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
 end
@@ -3474,44 +3115,12 @@ variable {K : Type*} [Field K] [DecidableEq (RatFunc K)]
 
 variable (K)
 
-section InftyVanish
-
-variable [HasCanonicalLocalResidueKStar K (RatFunc K)] [HasCanonicalDivisor (K := K) (F := RatFunc K)]
-variable [∀ v : Place K (RatFunc K), v.DCoordGenerates] [Nontrivial Ω[(RatFunc K)⁄K]]
-variable [HasPrincipalDivisors K (RatFunc K)]
-
-end InftyVanish
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section ResidueSubstatement
-
-variable [HasCanonicalLocalResidueKStar K (RatFunc K)] [HasCanonicalDivisor (K := K) (F := RatFunc K)]
-variable [∀ v : Place K (RatFunc K), v.DCoordGenerates] [Nontrivial Ω[(RatFunc K)⁄K]]
-variable [HasPrincipalDivisors K (RatFunc K)]
-
-end ResidueSubstatement
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section MOneReduction
-
-variable [HasCanonicalLocalResidueKStar K (RatFunc K)] [HasCanonicalDivisor (K := K) (F := RatFunc K)]
-variable [∀ v : Place K (RatFunc K), v.DCoordGenerates] [Nontrivial Ω[(RatFunc K)⁄K]]
-variable [HasPrincipalDivisors K (RatFunc K)]
-
-variable {K}
-
-end MOneReduction
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section ComposedResidueIdentity
-
-variable [HasCanonicalLocalResidueKStar K (RatFunc K)] [HasCanonicalDivisor (K := K) (F := RatFunc K)]
-variable [∀ v : Place K (RatFunc K), v.DCoordGenerates] [Nontrivial Ω[(RatFunc K)⁄K]]
-variable [HasPrincipalDivisors K (RatFunc K)]
-
-variable {K}
-
-end ComposedResidueIdentity
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
 section UnitFinite
@@ -3531,9 +3140,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.Alg
 end AlgebraicCurve
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section AxiomAudit
-
-end AxiomAudit
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
 end
@@ -3805,23 +3411,11 @@ theorem ord_differentialCoeff_dX_ofHeightOneSpectrum {p : K[X]}
 end PerPlace
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section Discharge
-
-variable (K)
-variable [CharZero K] [DecidableEq (RatFunc K)]
-variable [HasCanonicalLocalResidueKStar K (RatFunc K)] [HasCanonicalDivisor (K := K) (F := RatFunc K)]
-variable [∀ v : Place K (RatFunc K), v.DCoordGenerates] [Nontrivial Ω[(RatFunc K)⁄K]]
-variable [HasPrincipalDivisors K (RatFunc K)]
-
-end Discharge
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
 end AlgebraicCurve
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section AxiomAudit
-
-end AxiomAudit
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
 end
@@ -4162,28 +3756,13 @@ theorem exists_ord_zero_smul_of_smul_dX_eq {v : Place K (RatFunc K)} {π π' c c
 end Glue
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section ConsumerGates
-
-variable (K : Type*) [Field K] [CharZero K] [DecidableEq (RatFunc K)]
-variable [HasCanonicalDivisor (K := K) (F := RatFunc K)]
-variable [∀ v : Place K (RatFunc K), v.DCoordGenerates] [Nontrivial Ω[(RatFunc K)⁄K]]
-
-end ConsumerGates
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section Nonemptiness
-
-variable (K : Type*) [Field K]
-
-end Nonemptiness
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
 end AlgebraicCurve
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section AxiomAudit
-
-end AxiomAudit
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
 end
@@ -4210,14 +3789,6 @@ namespace AlgebraicCurve
 p2m_export "AlgebraicCurve" "Place Place.ext Place.deg Place.FiniteResidue Place.ord Divisor Divisor.degree Divisor.degree_single HasPrincipalDivisors Pic0 Place.ord_smul Place.ofHeightOneSpectrum Place.ofHeightOneSpectrum_toValuationSubring HasPrincipalDivisors.exists_divisor Place.FiniteResidue.finite Place.toValuationSubring Place.mem_maximalIdeal_iff_adicValuation_lt_one Place.isEquiv_adicValuation_ofHeightOneSpectrum Place.ord_ofHeightOneSpectrum_ne_zero_iff IsCurveOver Place.ordDifferential diagonalHom diagonalHom_apply diagonal_mem_adeleSpace HasCanonicalDivisor HasLocalResidue HasCanonicalLocalResidueKStar kaehlerResidueTerm kaehlerResidueTermKFam kaehlerResidueTermKFam_apply kaehlerResidueTermKFam_support_finite_of_adeleSpace weilOfKaehlerK weilOfKaehlerK_apply ResidueTheoremK HasCanonicalLocalResidueKStar.dataKStar Place.mem_fiber Place.valuationSubringAlgebra Place.finite_setOf_restrict_eq algebraMap_mem_adicCompletionIntegers_iff exists_sub_mem_adicCompletionIntegers kaehlerPullback kaehlerCotrace localResidueOnCompletion completionTraceAtPlace CompletionTraceSumFormula FiberKaehlerCotraceResidueIdentityK CotraceResidueIdentityOnFiberLocalizedK Place.finiteResidue_of_deg_pos residueTraceCompletionCommute residueTheoremK_ratFunc_of_isAlgClosed Place.ord_prod"
 p2m_open "AlgebraicCurve"
 
-section Helpers
-
-variable {K F : Type*} [Field K] [Field F] [Algebra K F]
-variable {E : Type*} [Field E] [Algebra K E] [Algebra E F] [IsScalarTower K E F]
-variable [Algebra.IsIntegral E F]
-variable [HasCanonicalLocalResidueKStar K E] [HasCanonicalLocalResidueKStar K F]
-
-end Helpers
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
 section ResidueObstruction
@@ -4235,17 +3806,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.Alg
 end ResidueObstruction
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section FiberKaehlerResidueObstruction
-
-variable {K F : Type*} [Field K] [Field F] [Algebra K F]
-variable [HasCanonicalLocalResidueKStar K F]
-variable [∀ w : Place K F, w.DCoordGenerates] [Nontrivial Ω[F⁄K]]
-variable {E : Type*} [Field E] [Algebra K E]
-variable [HasCanonicalLocalResidueKStar K E]
-variable [∀ v : Place K E, v.DCoordGenerates] [Nontrivial Ω[E⁄K]]
-variable [Algebra E F] [IsScalarTower K E F] [Algebra.IsIntegral E F]
-
-end FiberKaehlerResidueObstruction
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
 section CompletedLocalResidue
@@ -4269,17 +3829,6 @@ def FiberKaehlerCotraceResidueIdentity : Prop :=
 end CompletedLocalResidue
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section CorrectedResidueIdentity
-
-variable {K F : Type*} [Field K] [Field F] [Algebra K F]
-variable [HasCanonicalLocalResidueKStar K F]
-variable [∀ w : Place K F, w.DCoordGenerates] [Nontrivial Ω[F⁄K]]
-variable {E : Type*} [Field E] [Algebra K E]
-variable [HasCanonicalLocalResidueKStar K E]
-variable [∀ v : Place K E, v.DCoordGenerates] [Nontrivial Ω[E⁄K]]
-variable [Algebra E F] [IsScalarTower K E F] [Algebra.IsIntegral E F]
-
-end CorrectedResidueIdentity
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
 end AlgebraicCurve
@@ -4293,29 +3842,15 @@ p2m_open "AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgC
 
 attribute [local instance 2000] RatFunc.instAlgebraOfPolynomial
 
-section ProductionNondegeneracy
-
-end ProductionNondegeneracy
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section ProductionNoGo
-
-end ProductionNoGo
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section CorrectedResidueTheorem
-
-variable (N : ℕ) [NeZero N]
-
-end CorrectedResidueTheorem
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
 end ModularCurve
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section AxiomAudit
-
-end AxiomAudit
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
 end
@@ -4357,81 +3892,23 @@ theorem kaehlerCotrace_smul_algebraMap (e : E) (ωE : Ω[E⁄K]) :
 end KaehlerCotrace
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section KaehlerCotraceSelf
-
-variable {K F : Type*} [Field K] [Field F] [Algebra K F] [HasCanonicalLocalResidueKStar K F]
-
-end KaehlerCotraceSelf
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
 namespace FiberKaehlerLocalDatum
 
-section KaehlerCotraceDatumCarrier
-
-variable {K F : Type*} [Field K] [Field F] [Algebra K F] [HasCanonicalLocalResidueKStar K F]
-variable {E : Type*} [Field E] [Algebra K E] [HasCanonicalLocalResidueKStar K E] [Algebra E F] [IsScalarTower K E F]
-
-end KaehlerCotraceDatumCarrier
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section KaehlerCotraceData
-
-variable {K F : Type*} [Field K] [Field F] [Algebra K F] [HasCanonicalLocalResidueKStar K F]
-variable {E : Type*} [Field E] [Algebra K E] [HasCanonicalLocalResidueKStar K E] [Algebra E F] [IsScalarTower K E F]
-
-end KaehlerCotraceData
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section ChainedDischarges
-
-variable {K F : Type*} [Field K] [Field F] [Algebra K F] [HasCanonicalLocalResidueKStar K F]
-variable {E : Type*} [Field E] [Algebra K E] [HasCanonicalLocalResidueKStar K E] [Algebra E F] [IsScalarTower K E F]
-variable [Algebra.IsIntegral E F]
-variable [∀ v : Place K E, v.DCoordGenerates]
-variable [∀ w : Place K F, w.DCoordGenerates]
-
-end ChainedDischarges
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section ComposedResidueIdentity
-
-variable {K F : Type*} [Field K] [Field F] [Algebra K F] [HasCanonicalLocalResidueKStar K F]
-variable {E : Type*} [Field E] [Algebra K E] [HasCanonicalLocalResidueKStar K E] [Algebra E F] [IsScalarTower K E F]
-variable [Algebra.IsIntegral E F]
-variable [∀ w : Place K F, w.DCoordGenerates]
-variable [∀ v : Place K E, v.DCoordGenerates]
-variable [HasLocalResidue K F] [HasCanonicalDivisor (K := K) (F := F)] [Nontrivial Ω[F⁄K]]
-variable [HasLocalResidue K E] [HasCanonicalDivisor (K := K) (F := E)] [Nontrivial Ω[E⁄K]]
-variable [Module.Finite E F] [∀ v : Place K E, v.FiniteResidue]
-
-end ComposedResidueIdentity
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
 end FiberKaehlerLocalDatum
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section StageABKaehlerCotrace
-
-p2m_open_scoped "Polynomial FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.Polynomial"
-p2m_open "AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField"
-
-variable (K : Type*) [Field K] [DecidableEq (RatFunc K)] [CharZero K]
-variable [HasLocalResidue K (RatFunc K)] [HasCanonicalDivisor (K := K) (F := RatFunc K)]
-variable [∀ v : Place K (RatFunc K), v.DCoordGenerates] [Nontrivial Ω[(RatFunc K)⁄K]]
-variable {F : Type*} [Field F] [Algebra K F] [HasCanonicalLocalResidueKStar K F]
-variable [HasLocalResidue K F] [HasCanonicalDivisor (K := K) (F := F)]
-variable [∀ w : Place K F, w.DCoordGenerates] [Nontrivial Ω[F⁄K]]
-variable [Algebra (RatFunc K) F] [IsScalarTower K (RatFunc K) F]
-variable [Algebra.IsIntegral (RatFunc K) F]
-variable [HasPrincipalDivisors K (RatFunc K)]
-variable [Module.Finite (RatFunc K) F] [∀ v : Place K (RatFunc K), v.FiniteResidue]
-
-end StageABKaehlerCotrace
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section AxiomAudit
-
-end AxiomAudit
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
 end AlgebraicCurve
@@ -4478,58 +3955,15 @@ theorem exists_kaehlerCotrace_ne_zero_of_D_algebraMap_ne_zero
 end SeparatingWitness
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section StrongerHypothesis
-
-variable {K F : Type*} [Field K] [Field F] [Algebra K F] [HasCanonicalLocalResidueKStar K F]
-variable {E : Type*} [Field E] [Algebra K E] [HasCanonicalLocalResidueKStar K E] [Algebra E F] [IsScalarTower K E F]
-
-end StrongerHypothesis
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section ResidueOfKaehlerCotrace
-
-p2m_open_scoped "Polynomial FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.Polynomial"
-p2m_open "AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField"
-
-variable (K : Type*) [Field K] [DecidableEq (RatFunc K)] [CharZero K]
-variable [HasLocalResidue K (RatFunc K)] [HasCanonicalDivisor (K := K) (F := RatFunc K)]
-variable [∀ v : Place K (RatFunc K), v.DCoordGenerates] [Nontrivial Ω[(RatFunc K)⁄K]]
-variable {F : Type*} [Field F] [Algebra K F] [HasCanonicalLocalResidueKStar K F]
-variable [HasLocalResidue K F] [HasCanonicalDivisor (K := K) (F := F)]
-variable [∀ w : Place K F, w.DCoordGenerates] [Nontrivial Ω[F⁄K]]
-variable [Algebra (RatFunc K) F] [IsScalarTower K (RatFunc K) F]
-variable [Algebra.IsIntegral (RatFunc K) F]
-variable [HasPrincipalDivisors K (RatFunc K)]
-variable [Module.Finite (RatFunc K) F] [∀ v : Place K (RatFunc K), v.FiniteResidue]
-
-end ResidueOfKaehlerCotrace
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section JoinSurj
-
-p2m_open_scoped "Polynomial FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.Polynomial"
-p2m_open "AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.FiberKaehlerLocalDatum"
-
-variable (K : Type*) [Field K] [DecidableEq (RatFunc K)] [CharZero K]
-variable [HasLocalResidue K (RatFunc K)] [HasCanonicalDivisor (K := K) (F := RatFunc K)]
-variable [∀ v : Place K (RatFunc K), v.DCoordGenerates] [Nontrivial Ω[(RatFunc K)⁄K]]
-variable {F : Type*} [Field F] [Algebra K F] [HasCanonicalLocalResidueKStar K F]
-variable [HasLocalResidue K F] [HasCanonicalDivisor (K := K) (F := F)]
-variable [∀ w : Place K F, w.DCoordGenerates] [Nontrivial Ω[F⁄K]]
-variable [Algebra (RatFunc K) F] [IsScalarTower K (RatFunc K) F]
-variable [Algebra.IsIntegral (RatFunc K) F]
-variable [HasPrincipalDivisors K (RatFunc K)]
-variable [Module.Finite (RatFunc K) F] [∀ v : Place K (RatFunc K), v.FiniteResidue]
-
-end JoinSurj
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
 end AlgebraicCurve
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section AxiomAudit
-
-end AxiomAudit
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
 end
@@ -4587,31 +4021,13 @@ theorem kaehlerCotrace_injective_of_D_algebraMap_ne_zero
 end CotraceInjective
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section CotraceRange
-
-variable {K F : Type*} [Field K] [Field F] [Algebra K F]
-variable {E : Type*} [Field E] [Algebra K E] [Algebra E F] [IsScalarTower K E F]
-
-end CotraceRange
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section ConstDatum
-
-variable {K F : Type*} [Field K] [Field F] [Algebra K F]
-variable {E : Type*} [Field E] [Algebra K E] [Algebra E F] [IsScalarTower K E F]
-
-variable [Algebra.IsIntegral E F]
-variable [∀ v : Place K E, v.DCoordGenerates] [Nontrivial Ω[E⁄K]]
-
-end ConstDatum
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
 end AlgebraicCurve
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section AxiomAudit
-
-end AxiomAudit
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
 end
@@ -4677,55 +4093,15 @@ theorem isSeparatingTranscendental_iff_kaehlerCotrace_dX_ne_zero :
 end SeparatingElement
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section JoinTraceDescentAt
-
-variable (K : Type*) [Field K] [DecidableEq (RatFunc K)] [CharZero K]
-variable [HasLocalResidue K (RatFunc K)] [HasCanonicalDivisor (K := K) (F := RatFunc K)]
-variable [∀ v : Place K (RatFunc K), v.DCoordGenerates] [Nontrivial Ω[(RatFunc K)⁄K]]
-variable {F : Type*} [Field F] [Algebra K F] [HasCanonicalLocalResidueKStar K F]
-variable [HasLocalResidue K F] [HasCanonicalDivisor (K := K) (F := F)]
-variable [∀ w : Place K F, w.DCoordGenerates] [Nontrivial Ω[F⁄K]]
-variable [Algebra (RatFunc K) F] [HasPrincipalDivisors K (RatFunc K)]
-
-end JoinTraceDescentAt
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section JoinLocalDatumAt
-
-variable (K : Type*) [Field K] [DecidableEq (RatFunc K)] [CharZero K]
-variable [HasLocalResidue K (RatFunc K)] [HasCanonicalDivisor (K := K) (F := RatFunc K)]
-variable [∀ v : Place K (RatFunc K), v.DCoordGenerates] [Nontrivial Ω[(RatFunc K)⁄K]]
-variable {F : Type*} [Field F] [Algebra K F] [HasCanonicalLocalResidueKStar K F]
-variable [HasLocalResidue K F] [HasCanonicalDivisor (K := K) (F := F)]
-variable [∀ w : Place K F, w.DCoordGenerates] [Nontrivial Ω[F⁄K]]
-variable [Algebra (RatFunc K) F] [IsScalarTower K (RatFunc K) F]
-variable [Algebra.IsIntegral (RatFunc K) F]
-variable [HasPrincipalDivisors K (RatFunc K)]
-variable [Module.Finite (RatFunc K) F] [∀ v : Place K (RatFunc K), v.FiniteResidue]
-
-end JoinLocalDatumAt
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section ResidueOfCotraceDifferential
-
-variable (K : Type*) [Field K] [DecidableEq (RatFunc K)] [CharZero K]
-variable [HasLocalResidue K (RatFunc K)] [HasCanonicalDivisor (K := K) (F := RatFunc K)]
-variable [∀ v : Place K (RatFunc K), v.DCoordGenerates] [Nontrivial Ω[(RatFunc K)⁄K]]
-variable {F : Type*} [Field F] [Algebra K F] [HasCanonicalLocalResidueKStar K F]
-variable [HasLocalResidue K F] [HasCanonicalDivisor (K := K) (F := F)]
-variable [∀ w : Place K F, w.DCoordGenerates] [Nontrivial Ω[F⁄K]]
-variable [Algebra (RatFunc K) F] [IsScalarTower K (RatFunc K) F]
-variable [HasPrincipalDivisors K (RatFunc K)]
-
-end ResidueOfCotraceDifferential
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
 end AlgebraicCurve
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section AxiomAudit
-
-end AxiomAudit
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
 end
@@ -4849,27 +4225,11 @@ theorem isSeparatingTranscendental_of_isSeparable
 end SepDischarge
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section JoinIsSeparable
-
-variable (K : Type*) [Field K] [DecidableEq (RatFunc K)] [CharZero K]
-variable [HasLocalResidue K (RatFunc K)] [HasCanonicalDivisor (K := K) (F := RatFunc K)]
-variable [∀ v : Place K (RatFunc K), v.DCoordGenerates] [Nontrivial Ω[(RatFunc K)⁄K]]
-variable {F : Type*} [Field F] [Algebra K F] [HasCanonicalLocalResidueKStar K F]
-variable [HasLocalResidue K F] [HasCanonicalDivisor (K := K) (F := F)]
-variable [∀ w : Place K F, w.DCoordGenerates] [Nontrivial Ω[F⁄K]]
-variable [Algebra (RatFunc K) F] [IsScalarTower K (RatFunc K) F]
-variable [HasPrincipalDivisors K (RatFunc K)]
-variable [Algebra.IsSeparable (RatFunc K) F]
-
-end JoinIsSeparable
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
 end AlgebraicCurve
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section AxiomAudit
-
-end AxiomAudit
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
 end
@@ -4909,60 +4269,15 @@ theorem kaehlerCotrace_dX_ne_zero_of_isSeparable
 end CotraceDifferentialSeparable
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section ResidueOfSeparableDifferential
-
-variable (K : Type*) [Field K] [DecidableEq (RatFunc K)] [CharZero K]
-variable [HasLocalResidue K (RatFunc K)] [HasCanonicalDivisor (K := K) (F := RatFunc K)]
-variable [∀ v : Place K (RatFunc K), v.DCoordGenerates] [Nontrivial Ω[(RatFunc K)⁄K]]
-variable {F : Type*} [Field F] [Algebra K F] [HasCanonicalLocalResidueKStar K F]
-variable [HasLocalResidue K F] [HasCanonicalDivisor (K := K) (F := F)]
-variable [∀ w : Place K F, w.DCoordGenerates] [Nontrivial Ω[F⁄K]]
-variable [Algebra (RatFunc K) F] [IsScalarTower K (RatFunc K) F]
-variable [Algebra.IsIntegral (RatFunc K) F]
-variable [HasPrincipalDivisors K (RatFunc K)]
-variable [Algebra.IsSeparable (RatFunc K) F]
-
-end ResidueOfSeparableDifferential
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section ResidueOfFormallyUnramified
-
-variable (K : Type*) [Field K] [DecidableEq (RatFunc K)] [CharZero K]
-variable [HasLocalResidue K (RatFunc K)] [HasCanonicalDivisor (K := K) (F := RatFunc K)]
-variable [∀ v : Place K (RatFunc K), v.DCoordGenerates] [Nontrivial Ω[(RatFunc K)⁄K]]
-variable {F : Type*} [Field F] [Algebra K F] [HasCanonicalLocalResidueKStar K F]
-variable [HasLocalResidue K F] [HasCanonicalDivisor (K := K) (F := F)]
-variable [∀ w : Place K F, w.DCoordGenerates] [Nontrivial Ω[F⁄K]]
-variable [Algebra (RatFunc K) F] [IsScalarTower K (RatFunc K) F]
-variable [Algebra.IsIntegral (RatFunc K) F]
-variable [HasPrincipalDivisors K (RatFunc K)]
-variable [Algebra.FormallyUnramified (RatFunc K) F]
-
-end ResidueOfFormallyUnramified
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section JoinFiberIdentityIsSeparable
-
-variable (K : Type*) [Field K] [DecidableEq (RatFunc K)] [CharZero K]
-variable [HasLocalResidue K (RatFunc K)] [HasCanonicalDivisor (K := K) (F := RatFunc K)]
-variable [∀ v : Place K (RatFunc K), v.DCoordGenerates] [Nontrivial Ω[(RatFunc K)⁄K]]
-variable {F : Type*} [Field F] [Algebra K F] [HasCanonicalLocalResidueKStar K F]
-variable [HasLocalResidue K F] [HasCanonicalDivisor (K := K) (F := F)]
-variable [∀ w : Place K F, w.DCoordGenerates] [Nontrivial Ω[F⁄K]]
-variable [Algebra (RatFunc K) F] [IsScalarTower K (RatFunc K) F]
-variable [Algebra.IsIntegral (RatFunc K) F]
-variable [HasPrincipalDivisors K (RatFunc K)]
-variable [Algebra.IsSeparable (RatFunc K) F]
-
-end JoinFiberIdentityIsSeparable
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
 end AlgebraicCurve
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section AxiomAudit
-
-end AxiomAudit
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
 end
@@ -5027,28 +4342,8 @@ def CotraceFiberLocalizedPolarApprox : Prop :=
 end ResidueHypotheses
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section Engine
-
-variable {K F : Type*} [Field K] [Field F] [Algebra K F] [HasCanonicalLocalResidueKStar K F]
-variable {E : Type*} [Field E] [Algebra K E] [HasCanonicalLocalResidueKStar K E] [Algebra E F] [IsScalarTower K E F]
-variable [HasLocalResidue K E] [HasLocalResidue K F]
-variable [Algebra.IsIntegral E F]
-
-end Engine
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section DifferentialComparison
-
-p2m_open "AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField"
-
-variable (K F : Type*) [Field K] [Field F] [Algebra K F] [HasCanonicalLocalResidueKStar K F]
-variable [Algebra (RatFunc K) F] [IsScalarTower K (RatFunc K) F]
-variable [HasLocalResidue K (RatFunc K)] [HasCanonicalLocalResidueKStar K (RatFunc K)] [HasLocalResidue K F]
-variable [Algebra.IsIntegral (RatFunc K) F]
-variable [∀ w : Place K F, w.DCoordGenerates] [Nontrivial Ω[F⁄K]]
-variable [∀ v : Place K (RatFunc K), v.DCoordGenerates] [Nontrivial Ω[(RatFunc K)⁄K]]
-
-end DifferentialComparison
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
 end AlgebraicCurve
@@ -5062,31 +4357,15 @@ p2m_open "AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgC
 
 attribute [local instance 2000] RatFunc.instAlgebraOfPolynomial
 
-section ProductionGapTwo
-
-variable (N : ℕ) [NeZero N]
-
-end ProductionGapTwo
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section ProductionJoins
-
-variable (N : ℕ) [NeZero N]
-
-end ProductionJoins
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section ProductionGates
-
-end ProductionGates
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
 end ModularCurve
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section AxiomAudit
-
-end AxiomAudit
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
 end
@@ -5111,11 +4390,6 @@ p2m_open "AlgebraicCurve"
 
 p2m_open "AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField"
 
-section Uniqueness
-
-variable {K F : Type*} [Field K] [Field F] [Algebra K F]
-
-end Uniqueness
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
 section Profile
@@ -5127,33 +4401,15 @@ theorem exists_smul_dX_eq (ω : Ω[(RatFunc K)⁄K]) : ∃ c : RatFunc K, c • 
     span_dX_eq_top K ▸ Submodule.mem_top
   exact Submodule.mem_span_singleton.mp hmem
 
-section ProfileValues
-
-variable [CharZero K] [DecidableEq (RatFunc K)]
-
-end ProfileValues
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section Instance
-
-variable [CharZero K]
-
-end Instance
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section ExactDivisor
-
-variable [CharZero K] [DecidableEq (RatFunc K)]
-
-end ExactDivisor
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
 end Profile
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section RatDiamond
-
-end RatDiamond
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
 end AlgebraicCurve
@@ -5168,9 +4424,6 @@ p2m_open "AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgC
 end ModularCurve
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section AxiomAudit
-
-end AxiomAudit
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
 end
@@ -5228,21 +4481,11 @@ theorem ordDifferentialWellDefined_ratFunc_of_perfectField (K : Type*) [Field K]
     obtain ⟨e', he'0, he'ord, hDe'⟩ := exists_dXCoeff_ord_two_of_ord_placeInfty_eq_one hπ'0 hπ'
     exact exists_ord_zero_smul_of_smul_dX_eq he0 he'0 (he'ord.trans heord.symm) hDe hDe'
 
-section ConsumerGates
-
-variable (K : Type*) [Field K] [CharZero K] [DecidableEq (RatFunc K)]
-variable [HasCanonicalDivisor (K := K) (F := RatFunc K)]
-variable [∀ v : Place K (RatFunc K), v.DCoordGenerates] [Nontrivial Ω[(RatFunc K)⁄K]]
-
-end ConsumerGates
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
 end AlgebraicCurve
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section AxiomAudit
-
-end AxiomAudit
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
 end
@@ -5375,34 +4618,18 @@ scoped instance instHasCanonicalDivisorRatFuncPerfectField :
 end PerfectInstance
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section PerfectExactDivisor
-
-variable [PerfectField K] [DecidableEq (RatFunc K)]
-
-end PerfectExactDivisor
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section CharZeroRoutes
-
-variable [CharZero K]
-
-end CharZeroRoutes
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
 end Profile
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section FiniteFieldReadings
-
-end FiniteFieldReadings
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
 end AlgebraicCurve
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section AxiomAudit
-
-end AxiomAudit
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
 end
@@ -5430,20 +4657,8 @@ p2m_open_scoped "Polynomial FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isA
 
 p2m_open "AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField"
 
-section ResidueKernel
-
-variable {K F : Type*} [Field K] [Field F] [Algebra K F] [HasCanonicalLocalResidueKStar K F]
-variable [HasCanonicalDivisor (K := K) (F := F)] [∀ v : Place K F, v.DCoordGenerates]
-variable [HasPrincipalDivisors K F]
-
-end ResidueKernel
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section SimplePoleResidue
-
-variable {K F : Type*} [Field K] [Field F] [Algebra K F] [HasCanonicalLocalResidueKStar K F]
-
-end SimplePoleResidue
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
 section SmulReduction
@@ -5465,41 +4680,17 @@ variable [HasCanonicalDivisor (K := K) (F := F)]
 end SmulReduction
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section PerGenerator
-
-variable {K : Type*} [Field K] [CharZero K] [DecidableEq (RatFunc K)]
-variable [HasPrincipalDivisors K (RatFunc K)]
-
-end PerGenerator
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section Engine
-
-variable {K : Type*} [Field K] [CharZero K] [DecidableEq (RatFunc K)]
-
-end Engine
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section AlgClosedDischarge
-
-variable (K : Type*) [Field K] [CharZero K] [IsAlgClosed K] [DecidableEq (RatFunc K)]
-
-end AlgClosedDischarge
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section BridgeCorollary
-
-variable (K : Type*) [Field K] [CharZero K] [IsAlgClosed K] [DecidableEq (RatFunc K)]
-
-end BridgeCorollary
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
 end AlgebraicCurve
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section AxiomAudit
-
-end AxiomAudit
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
 end
@@ -5539,14 +4730,6 @@ p2m_open "AlgebraicCurve"
 p2m_open_scoped "Polynomial FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.Polynomial"
 p2m_open "AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField"
 
-section TateResidueStatements
-
-variable (K F : Type*) [Field K] [Field F] [Algebra K F]
-variable (E : Type*) [Field E] [Algebra K E] [Algebra E F] [IsScalarTower K E F]
-variable [HasCanonicalLocalResidueKStar K E] [HasCanonicalLocalResidueKStar K F]
-variable [Algebra.IsIntegral E F]
-
-end TateResidueStatements
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
 section Engine
@@ -5659,13 +4842,6 @@ theorem residueTheoremK_of_cotraceResidueIdentityK_ratFunc_isAlgClosed
 end RatFuncBaseCase
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section SelfGate
-
-variable {K F : Type*} [Field K] [Field F] [Algebra K F] [HasCanonicalLocalResidueKStar K F]
-
-variable [HasCanonicalDivisor (K := K) (F := F)] [∀ w : Place K F, w.DCoordGenerates]
-
-end SelfGate
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
 end AlgebraicCurve
@@ -5746,18 +4922,8 @@ theorem t3_place_eq_of_toValuationSubring_le
 end DVRSandwich
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section CentreWitness
-
-variable (K : Type*) [Field K] (N : ℕ) [NeZero N]
-
-variable {K N}
-
-end CentreWitness
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section ProductionDescent
-
-end ProductionDescent
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
 end PlaceEqOfDedekindLe
@@ -6043,11 +5209,6 @@ theorem cotraceFiberLocalizedPolarApprox_holds
 end RowB
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section CommittedTower
-
-attribute [local instance 2000] RatFunc.instAlgebraOfPolynomial
-
-end CommittedTower
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
 end ModularCurve.FiberLocalizedPolarApprox
@@ -6078,14 +5239,6 @@ p2m_open "AlgebraicCurve"
 p2m_open_scoped "Polynomial FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.Polynomial"
 p2m_open "AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve.FiberLocalizedPolarApprox"
 
-section ResidueTraceStatement
-
-variable (K F : Type*) [Field K] [Field F] [Algebra K F]
-variable (E : Type*) [Field E] [Algebra K E] [Algebra E F] [IsScalarTower K E F]
-variable [HasCanonicalLocalResidueKStar K E] [HasCanonicalLocalResidueKStar K F]
-variable [Algebra.IsIntegral E F]
-
-end ResidueTraceStatement
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
 section Additivity
@@ -6291,18 +5444,6 @@ theorem fiberKaehlerCotraceResidueIdentityK_of_localized
 end RowBDischarged
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section Composite
-
-variable {K F : Type*} [Field K] [Field F] [Algebra K F]
-variable [HasCanonicalLocalResidueKStar K F] [HasCanonicalDivisor (K := K) (F := F)]
-variable [∀ w : Place K F, w.DCoordGenerates]
-variable {E : Type*} [Field E] [Algebra K E]
-variable [HasCanonicalLocalResidueKStar K E] [HasCanonicalDivisor (K := K) (F := E)]
-variable [∀ v : Place K E, v.DCoordGenerates]
-variable [Algebra E F] [IsScalarTower K E F] [Algebra.IsIntegral E F]
-variable [HasLocalResidue K E] [HasLocalResidue K F]
-
-end Composite
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
 section CompositeRatFunc
@@ -6324,13 +5465,6 @@ theorem residueTheoremK_of_localizedCotraceIdentity_isAlgClosed
 end CompositeRatFunc
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section SelfGate
-
-variable {K F : Type*} [Field K] [Field F] [Algebra K F] [HasCanonicalLocalResidueKStar K F]
-
-variable [HasLocalResidue K F]
-
-end SelfGate
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
 end AlgebraicCurve
@@ -6436,35 +5570,10 @@ theorem cotraceResidueIdentityOnFiberLocalizedK_of_committed
 end SubsingletonBridge
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section Reduction
-
-variable {K F : Type*} [Field K] [IsAlgClosed K]
-variable [Field F] [Algebra K F] [HasCanonicalLocalResidueKStar K F]
-variable [Algebra (RatFunc K) F] [IsScalarTower K (RatFunc K) F]
-variable [Algebra.IsIntegral (RatFunc K) F] [Module.Finite (RatFunc K) F]
-variable [∀ w : Place K F, w.FiniteResidue]
-
-end Reduction
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section ProductionComposite
-
-variable {K F : Type*} [Field K] [IsAlgClosed K] [DecidableEq (RatFunc K)]
-variable [Field F] [Algebra K F] [HasCanonicalLocalResidueKStar K F]
-variable [HasCanonicalDivisor (K := K) (F := F)] [∀ w : Place K F, w.DCoordGenerates]
-variable [Algebra (RatFunc K) F] [IsScalarTower K (RatFunc K) F]
-variable [Algebra.IsIntegral (RatFunc K) F] [Module.Finite (RatFunc K) F]
-variable [HasLocalResidue K F]
-variable [∀ w : Place K F, w.FiniteResidue]
-
-end ProductionComposite
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section SelfGate
-
-variable {K F : Type*} [Field K] [Field F] [Algebra K F] [HasCanonicalLocalResidueKStar K F]
-
-end SelfGate
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
 end AlgebraicCurve
@@ -6497,23 +5606,8 @@ open ModularCurve.CotraceResidueComparison ModularCurve.CohenCoefficientField
 open CohenDefectCorrection CohenDefectKernel
 open Modularity.TraceSemilinearity
 
-section SemilinearDefect
-
-variable (K F : Type*) [Field K] [Field F] [Algebra K F]
-variable (E : Type*) [Field E] [Algebra K E] [Algebra E F] [IsScalarTower K E F]
-
-end SemilinearDefect
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section RefinedAtom
-
-variable (K F : Type*) [Field K] [Field F] [Algebra K F] [HasCanonicalLocalResidueKStar K F]
-variable (E : Type*) [Field E] [Algebra K E] [HasCanonicalLocalResidueKStar K E]
-variable [Algebra E F] [IsScalarTower K E F]
-variable [HasLocalResidue K E] [HasLocalResidue K F]
-variable [Algebra.IsIntegral E F]
-
-end RefinedAtom
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
 section KaehlerPullbackSmul
@@ -6530,39 +5624,10 @@ theorem kaehlerPullback_smul (g : E) (ωE : Ω[E⁄K]) :
 end KaehlerPullbackSmul
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section DifferentialOrderComparison
-
-variable (K F : Type*) [Field K] [Field F] [Algebra K F] [HasCanonicalLocalResidueKStar K F]
-variable (E : Type*) [Field E] [Algebra K E] [HasCanonicalLocalResidueKStar K E]
-variable [Algebra E F] [IsScalarTower K E F]
-variable [HasLocalResidue K E] [HasLocalResidue K F]
-variable [Algebra.IsIntegral E F]
-
-end DifferentialOrderComparison
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section Production
-
-variable {K F : Type*} [Field K] [IsAlgClosed K] [DecidableEq (RatFunc K)]
-variable [Field F] [Algebra K F] [HasCanonicalLocalResidueKStar K F]
-variable [HasCanonicalDivisor (K := K) (F := F)] [∀ w : Place K F, w.DCoordGenerates]
-variable [Algebra (RatFunc K) F] [IsScalarTower K (RatFunc K) F]
-variable [Algebra.IsIntegral (RatFunc K) F] [Module.Finite (RatFunc K) F]
-variable [HasLocalResidue K F]
-variable [∀ w : Place K F, w.FiniteResidue]
-
-end Production
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section Satisfiability
-
-variable (K F : Type*) [Field K] [Field F] [Algebra K F] [HasCanonicalLocalResidueKStar K F]
-variable (E : Type*) [Field E] [Algebra K E] [HasCanonicalLocalResidueKStar K E]
-variable [Algebra E F] [IsScalarTower K E F]
-variable [HasLocalResidue K E] [HasLocalResidue K F]
-variable [Algebra.IsIntegral E F]
-
-end Satisfiability
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
 end AlgebraicCurve
@@ -6592,24 +5657,8 @@ namespace AlgebraicCurve
 p2m_export "AlgebraicCurve" "Place Place.ext Place.deg Place.FiniteResidue Place.ord Divisor Divisor.degree Divisor.degree_single HasPrincipalDivisors Pic0 Place.ord_smul Place.ofHeightOneSpectrum Place.ofHeightOneSpectrum_toValuationSubring HasPrincipalDivisors.exists_divisor Place.FiniteResidue.finite Place.toValuationSubring Place.mem_maximalIdeal_iff_adicValuation_lt_one Place.isEquiv_adicValuation_ofHeightOneSpectrum Place.ord_ofHeightOneSpectrum_ne_zero_iff IsCurveOver Place.ordDifferential diagonalHom diagonalHom_apply diagonal_mem_adeleSpace HasCanonicalDivisor HasLocalResidue HasCanonicalLocalResidueKStar kaehlerResidueTerm kaehlerResidueTermKFam kaehlerResidueTermKFam_apply kaehlerResidueTermKFam_support_finite_of_adeleSpace weilOfKaehlerK weilOfKaehlerK_apply ResidueTheoremK HasCanonicalLocalResidueKStar.dataKStar Place.mem_fiber Place.valuationSubringAlgebra Place.finite_setOf_restrict_eq algebraMap_mem_adicCompletionIntegers_iff exists_sub_mem_adicCompletionIntegers kaehlerPullback kaehlerCotrace localResidueOnCompletion completionTraceAtPlace CompletionTraceSumFormula FiberKaehlerCotraceResidueIdentityK CotraceResidueIdentityOnFiberLocalizedK Place.finiteResidue_of_deg_pos residueTraceCompletionCommute residueTheoremK_ratFunc_of_isAlgClosed Place.ord_prod"
 p2m_open "AlgebraicCurve"
 
-section KappaTraceCollapse
-
-variable {K F : Type*} [Field K] [Field F] [Algebra K F]
-variable {E : Type*} [Field E] [Algebra K E] [Algebra E F] [IsScalarTower K E F]
-variable [Algebra.IsIntegral E F]
-
-end KappaTraceCollapse
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section BaseFieldSemilinearity
-
-variable (K F : Type*) [Field K] [Field F] [Algebra K F] [HasCanonicalLocalResidueKStar K F]
-variable (E : Type*) [Field E] [Algebra K E] [HasCanonicalLocalResidueKStar K E]
-variable [Algebra E F] [IsScalarTower K E F]
-variable [HasLocalResidue K E] [HasLocalResidue K F]
-variable [Algebra.IsIntegral E F]
-
-end BaseFieldSemilinearity
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
 section FiberKaehlerCotraceIdentityWire
@@ -6652,16 +5701,8 @@ theorem residueTheoremK_of_fiberKaehlerCotraceResidueIdentity_ratFunc_isAlgClose
 end FiberKaehlerCotraceTheorem
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section Satisfiability
-
-variable {K F : Type*} [Field K] [Field F] [Algebra K F] [HasCanonicalLocalResidueKStar K F]
-
-end Satisfiability
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section ResidualRecord
-
-end ResidualRecord
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
 end AlgebraicCurve
@@ -6754,51 +5795,14 @@ theorem localResidueOnCompletion_sum (v : Place K E) {ι : Type*}
 end LocalResidueCompletion
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section CompletionTraceAt
-
-variable {K : Type*} [Field K] {F : Type*} [Field F] [Algebra K F]
-variable {E : Type*} [Field E] [Algebra K E] [Algebra E F] [IsScalarTower K E F]
-variable [Algebra.IsIntegral E F] [HasPrincipalDivisors K E] [HasPrincipalDivisors K F]
-
-end CompletionTraceAt
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section LocalPowerBasis
-
-variable (K F : Type*) [Field K] [Field F] [Algebra K F]
-variable (E : Type*) [Field E] [Algebra K E] [Algebra E F] [IsScalarTower K E F]
-variable [HasCanonicalLocalResidueKStar K E] [HasCanonicalLocalResidueKStar K F]
-variable [Algebra.IsIntegral E F]
-
-end LocalPowerBasis
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section CompletionTraceSum
-
-variable (K F : Type*) [Field K] [Field F] [Algebra K F]
-variable (E : Type*) [Field E] [Algebra K E] [Algebra E F] [IsScalarTower K E F]
-variable [Algebra.IsIntegral E F]
-
-end CompletionTraceSum
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section EffectiveBaseDescent
-
-variable (K F : Type*) [Field K] [Field F] [Algebra K F]
-variable (E : Type*) [Field E] [Algebra K E] [Algebra E F] [IsScalarTower K E F]
-variable [Algebra.IsIntegral E F]
-
-end EffectiveBaseDescent
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section MainReduction
-
-variable {K F : Type*} [Field K] [Field F] [Algebra K F]
-variable {E : Type*} [Field E] [Algebra K E] [Algebra E F] [IsScalarTower K E F]
-variable [HasCanonicalLocalResidueKStar K E] [HasCanonicalLocalResidueKStar K F]
-variable [Algebra.IsIntegral E F] [FiniteDimensional E F]
-
-end MainReduction
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
 end AlgebraicCurve
@@ -6847,65 +5851,16 @@ variable [Algebra.IsIntegral E F]
 end ChainRule
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section Mints
-
-variable (K F E : Type*) [Field K] [Field F] [Algebra K F]
-variable [Field E] [Algebra K E] [Algebra E F] [IsScalarTower K E F]
-variable [Algebra.IsIntegral E F]
-
-end Mints
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section CotraceDifferentialEffectiveLift
-
-variable {K F : Type*} [Field K] [Field F] [Algebra K F]
-variable [Algebra (RatFunc K) F] [IsScalarTower K (RatFunc K) F]
-variable [Algebra.IsIntegral (RatFunc K) F]
-variable [HasCanonicalLocalResidueKStar K (RatFunc K)] [HasCanonicalLocalResidueKStar K F]
-variable [Nontrivial Ω[F⁄K]] [∀ w : Place K F, w.DCoordGenerates]
-variable [Nontrivial Ω[(RatFunc K)⁄K]] [∀ v : Place K (RatFunc K), v.DCoordGenerates]
-
-end CotraceDifferentialEffectiveLift
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section R1
-
-variable {K F : Type*} [Field K] [Field F] [Algebra K F]
-variable {E : Type*} [Field E] [Algebra K E] [Algebra E F] [IsScalarTower K E F]
-variable [Algebra.IsIntegral E F]
-variable [HasCanonicalLocalResidueKStar K E] [HasCanonicalLocalResidueKStar K F]
-variable [Nontrivial Ω[F⁄K]] [∀ w : Place K F, w.DCoordGenerates]
-variable [Nontrivial Ω[E⁄K]] [∀ v : Place K E, v.DCoordGenerates]
-
-end R1
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section NewFloor
-
-variable {K F : Type*} [Field K] [IsAlgClosed K] [DecidableEq (RatFunc K)]
-variable [Field F] [Algebra K F] [HasCanonicalLocalResidueKStar K F]
-variable [HasCanonicalDivisor (K := K) (F := F)] [∀ w : Place K F, w.DCoordGenerates]
-variable [Algebra (RatFunc K) F] [IsScalarTower K (RatFunc K) F]
-variable [Algebra.IsIntegral (RatFunc K) F] [Module.Finite (RatFunc K) F]
-variable [HasLocalResidue K F]
-variable [∀ w : Place K F, w.FiniteResidue]
-variable [Nontrivial Ω[F⁄K]]
-variable [Nontrivial Ω[(RatFunc K)⁄K]] [∀ v : Place K (RatFunc K), v.DCoordGenerates]
-
-end NewFloor
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section Satisfiability
-
-variable {K F : Type*} [Field K] [Field F] [Algebra K F] [HasCanonicalLocalResidueKStar K F]
-variable [HasLocalResidue K F]
-
-end Satisfiability
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section W5Probe
-
-end W5Probe
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
 end AlgebraicCurve
@@ -6959,47 +5914,12 @@ variable [HasCanonicalLocalResidueKStar K E]
 end OmegaShift
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section FiberPolarApproxTransfer
-
-variable {K F : Type*} [Field K] [Field F] [Algebra K F]
-variable {E : Type*} [Field E] [Algebra K E] [Algebra E F] [IsScalarTower K E F]
-variable [HasCanonicalLocalResidueKStar K F] [HasPrincipalDivisors K F]
-variable [Nontrivial Ω[F⁄K]] [∀ w : Place K F, w.DCoordGenerates]
-
-end FiberPolarApproxTransfer
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section MainDischarge
-
-variable {K F : Type*} [Field K] [IsAlgClosed K] [Field F] [Algebra K F]
-variable [Algebra (RatFunc K) F] [IsScalarTower K (RatFunc K) F]
-variable [Algebra.IsIntegral (RatFunc K) F]
-variable [HasCanonicalLocalResidueKStar K (RatFunc K)] [HasCanonicalLocalResidueKStar K F]
-variable [Nontrivial Ω[F⁄K]] [∀ w : Place K F, w.DCoordGenerates]
-variable [Nontrivial Ω[(RatFunc K)⁄K]] [∀ v : Place K (RatFunc K), v.DCoordGenerates]
-variable [∀ w : Place K F, w.FiniteResidue]
-
-end MainDischarge
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section NewFloor
-
-variable {K F : Type*} [Field K] [IsAlgClosed K] [DecidableEq (RatFunc K)]
-variable [Field F] [Algebra K F] [HasCanonicalLocalResidueKStar K F]
-variable [HasCanonicalDivisor (K := K) (F := F)] [∀ w : Place K F, w.DCoordGenerates]
-variable [Algebra (RatFunc K) F] [IsScalarTower K (RatFunc K) F]
-variable [Algebra.IsIntegral (RatFunc K) F] [Module.Finite (RatFunc K) F]
-variable [HasLocalResidue K F]
-variable [∀ w : Place K F, w.FiniteResidue]
-variable [Nontrivial Ω[F⁄K]]
-variable [Nontrivial Ω[(RatFunc K)⁄K]] [∀ v : Place K (RatFunc K), v.DCoordGenerates]
-
-end NewFloor
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section W5Probe
-
-end W5Probe
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
 end AlgebraicCurve
@@ -7063,24 +5983,8 @@ theorem completionTraceAt_mul_algebraMap
 end CompletionTraceAtLinear
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section Mint
-
-variable (K F : Type*) [Field K] [Field F] [Algebra K F]
-variable (E : Type*) [Field E] [Algebra K E] [Algebra E F] [IsScalarTower K E F]
-variable [Algebra.IsIntegral E F]
-variable [HasCanonicalLocalResidueKStar K E] [HasCanonicalLocalResidueKStar K F]
-
-end Mint
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section Engine
-
-variable {K F : Type*} [Field K] [Field F] [Algebra K F]
-variable {E : Type*} [Field E] [Algebra K E] [Algebra E F] [IsScalarTower K E F]
-variable [Algebra.IsIntegral E F]
-variable [HasCanonicalLocalResidueKStar K E] [HasCanonicalLocalResidueKStar K F]
-
-end Engine
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
 end ModularCurve.ResidueTraceCompletion
@@ -8039,15 +6943,6 @@ p2m_export "ModularCurve" "ResidueTraceCompletion.ResidueCommutesWithCompletionT
 namespace TateResidueTheorem
 p2m_open "ModularCurve"
 
-section ResidueTraceCompletionSeparable
-
-variable {K F E : Type*} [Field K] [Field F] [Algebra K F]
-variable [Field E] [Algebra K E] [Algebra E F] [IsScalarTower K E F]
-variable [Algebra.IsIntegral E F]
-variable [∀ u : Place K E, u.FiniteResidue]
-variable [IsCurveOver K F] [IsCurveOver K E] [PerfectField K]
-
-end ResidueTraceCompletionSeparable
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve.FiberCompletionSemilocal"
 
 section ResidueTheoremAlgClosed

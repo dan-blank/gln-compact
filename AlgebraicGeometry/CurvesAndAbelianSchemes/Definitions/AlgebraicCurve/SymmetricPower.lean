@@ -22,10 +22,6 @@ noncomputable abbrev proj (l : Fin r) : finFibrePow c r ⟶ C :=
 noncomputable abbrev toBase : finFibrePow c r ⟶ Spec (CommRingCat.of k) :=
   WidePullback.base (fun _ : Fin r => c)
 
-@[reassoc]
-theorem proj_comp (l : Fin r) : proj c r l ≫ c = toBase c r :=
-  WidePullback.π_arrow _ _
-
 noncomputable def permHom (σ : Equiv.Perm (Fin r)) : finFibrePow c r ⟶ finFibrePow c r :=
   WidePullback.lift (toBase c r) (fun j => proj c r (σ⁻¹ j)) (fun _ => WidePullback.π_arrow _ _)
 
@@ -67,16 +63,6 @@ noncomputable def permAct : Equiv.Perm (Fin r) →* Aut (finFibrePow c r) :=
 theorem permAct_hom (σ : Equiv.Perm (Fin r)) : (permAct c r σ).hom = permHom c r σ := rfl
 
 theorem permAct_inv (σ : Equiv.Perm (Fin r)) : (permAct c r σ).inv = permHom c r σ⁻¹ := rfl
-
-@[reassoc]
-theorem permAct_hom_proj (σ : Equiv.Perm (Fin r)) (i : Fin r) :
-    (permAct c r σ).hom ≫ proj c r (σ i) = proj c r i := by
-  rw [permAct_hom, permHom_proj, Equiv.Perm.inv_def, Equiv.symm_apply_apply]
-
-@[reassoc]
-theorem permAct_hom_toBase (σ : Equiv.Perm (Fin r)) :
-    (permAct c r σ).hom ≫ toBase c r = toBase c r := by
-  rw [permAct_hom, permHom_toBase]
 
 end finFibrePow
 

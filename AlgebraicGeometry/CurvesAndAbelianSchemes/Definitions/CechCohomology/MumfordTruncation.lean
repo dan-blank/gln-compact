@@ -40,9 +40,6 @@ theorem comm : d ∘ₗ ι0 d g = ι1 g ∘ₗ dK d g := by
   simp only [LinearMap.comp_apply, ι0_apply, dK_apply, ι1_apply, eq_neg_iff_add_eq_zero]
   exact hz
 
-theorem inclusion_prod_differential_eq_subtype : (ι0 d g).prod (dK d g) = (K0 d g).subtype := by
-  ext z <;> rfl
-
 end KerCoprod
 
 namespace Mumford
@@ -95,8 +92,6 @@ abbrev ι1 : (Fin (rank d) → R) →ₗ[R] C1 := KerCoprod.ι1 (lift d)
 theorem ι1_eq : ι1 d = -lift d := rfl
 
 theorem comm : d ∘ₗ ι0 d = ι1 d ∘ₗ dK d := KerCoprod.comm d (lift d)
-
-theorem inclusion_prod_differential_eq_subtype : (ι0 d).prod (dK d) = (K0 d).subtype := KerCoprod.inclusion_prod_differential_eq_subtype d (lift d)
 
 end Mumford
 

@@ -138,21 +138,6 @@ lemma PullsBack.isPullback {C : Scheme.{u}} {c : C ⟶ Spec (CommRingCat.of k)} 
   obtain rfl := h.eq_pullbackAlong
   exact ⟨_, isPullback_comap_snd UniversalDivisor.I φ hφ⟩
 
-lemma RelEffDivisor.pullbackAlong_comp {C : Scheme.{u}}
-    {c : C ⟶ Spec (CommRingCat.of k)} {r : ℕ}
-    {SymmetricPowerScheme : Scheme.{u}} {csym : SymmetricPowerScheme ⟶ Spec (CommRingCat.of k)}
-    (UniversalDivisor : RelEffDivisor C c r SymmetricPowerScheme csym)
-    {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of k)} (φ : T ⟶ SymmetricPowerScheme) (hφ : φ ≫ csym = t)
-    {T' : Scheme.{u}} {t' : T' ⟶ Spec (CommRingCat.of k)} (φ' : T' ⟶ T)
-    (hφ' : φ' ≫ t = t') :
-    (UniversalDivisor.pullbackAlong φ hφ).pullbackAlong φ' hφ' =
-      UniversalDivisor.pullbackAlong (φ' ≫ φ) (by rw [Category.assoc, hφ, hφ']) := by
-  refine RelEffDivisor.ext ?_
-  change (UniversalDivisor.I.comap _).comap _ = UniversalDivisor.I.comap _
-  rw [← Scheme.IdealSheafData.comap_comp]
-  congr 1
-  ext <;> simp
-
 structure UnivDivisorPack (C : Scheme.{u}) (c : C ⟶ Spec (CommRingCat.of k)) (r : ℕ)
     (SymmetricPowerScheme : Scheme.{u}) (csym : SymmetricPowerScheme ⟶ Spec (CommRingCat.of k)) where
   UniversalDivisor : RelEffDivisor C c r SymmetricPowerScheme csym

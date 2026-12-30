@@ -54,34 +54,6 @@ theorem tensorMap_app_apply (φ : Hom F F') (ψ : Hom G G') (U : V.Opens) (t : F
     (tensorMap φ ψ).app U (show (F.tensor G).obj U from t)
       = (show (F'.tensor G').obj U from TensorProduct.map (φ.appSections U) (ψ.appSections U) t) := rfl
 
-theorem ext_app {φ ψ : Hom F G} (h : ∀ U, φ.app U = ψ.app U) : φ = ψ := by
-  obtain ⟨a, _, _⟩ := φ
-  obtain ⟨b, _, _⟩ := ψ
-  obtain rfl : a = b := funext h
-  rfl
-
-theorem tensorMap_id_id : tensorMap (Hom.id F) (Hom.id G) = Hom.id (F.tensor G) := by
-  refine ext_app fun U => ?_
-  let := F.tensorObjModule G U
-  refine LinearMap.ext fun t => ?_
-  show TensorProduct.map ((Hom.id F).appSections U) ((Hom.id G).appSections U) t = t
-  induction t using TensorProduct.induction_on with
-  | zero => simp only [map_zero]
-  | tmul x y => rfl
-  | add s t hs ht => rw [map_add, hs, ht]
-
-theorem tensorMap_comp (φ' : Hom F' F'') (φ : Hom F F') (ψ' : Hom G' G'') (ψ : Hom G G') :
-    tensorMap (φ'.comp φ) (ψ'.comp ψ) = (tensorMap φ' ψ').comp (tensorMap φ ψ) := by
-  refine ext_app fun U => ?_
-  let := F.tensorObjModule G U; let := F''.tensorObjModule G'' U
-  refine LinearMap.ext fun t => ?_
-  show TensorProduct.map ((φ'.comp φ).appSections U) ((ψ'.comp ψ).appSections U) t
-    = TensorProduct.map (φ'.appSections U) (ψ'.appSections U) (TensorProduct.map (φ.appSections U) (ψ.appSections U) t)
-  induction t using TensorProduct.induction_on with
-  | zero => simp only [map_zero]
-  | tmul x y => rfl
-  | add s t hs ht => rw [map_add, hs, ht, map_add, map_add]
-
 end Hom
 
 namespace AffHom
@@ -129,28 +101,6 @@ theorem ext_app {φ ψ : AffHom F G} (h : ∀ U, φ.app U = ψ.app U) : φ = ψ 
   obtain ⟨b, _, _⟩ := ψ
   obtain rfl : a = b := funext h
   rfl
-
-theorem tensorMap_id_id : tensorMap (AffHom.id F) (AffHom.id G) = AffHom.id (F.tensor G) := by
-  refine ext_app fun U => ?_
-  let := F.tensorObjModule G U.1
-  refine LinearMap.ext fun t => ?_
-  show TensorProduct.map ((AffHom.id F).appSections U) ((AffHom.id G).appSections U) t = t
-  induction t using TensorProduct.induction_on with
-  | zero => simp only [map_zero]
-  | tmul x y => rfl
-  | add s t hs ht => rw [map_add, hs, ht]
-
-theorem tensorMap_comp (φ' : AffHom F' F'') (φ : AffHom F F') (ψ' : AffHom G' G'') (ψ : AffHom G G') :
-    tensorMap (φ'.comp φ) (ψ'.comp ψ) = (tensorMap φ' ψ').comp (tensorMap φ ψ) := by
-  refine ext_app fun U => ?_
-  let := F.tensorObjModule G U.1; let := F''.tensorObjModule G'' U.1
-  refine LinearMap.ext fun t => ?_
-  show TensorProduct.map ((φ'.comp φ).appSections U) ((ψ'.comp ψ).appSections U) t
-    = TensorProduct.map (φ'.appSections U) (ψ'.appSections U) (TensorProduct.map (φ.appSections U) (ψ.appSections U) t)
-  induction t using TensorProduct.induction_on with
-  | zero => simp only [map_zero]
-  | tmul x y => rfl
-  | add s t hs ht => rw [map_add, hs, ht, map_add, map_add]
 
 end AffHom
 

@@ -108,10 +108,6 @@ private def _root_.AlgebraicGeometry.OModulePresheaf.resEq {U U' : X.Opens} (h :
 p2m_export "AlgebraicGeometry.OModulePresheaf" "resEq"
 theorem resEq_apply {U U' : X.Opens} (h : U = U') (x : F.obj U') : F.resEq h x = F.res h.le x := rfl
 
-theorem res_resEq {U U' W : X.Opens} (h : U = U') (hW : W ≤ U) (x : F.obj U') :
-    F.res hW (F.resEq h x) = F.res (hW.trans h.le) x := by
-  rw [resEq_apply, F.res_res]
-
 local notation "K" => 𝒱.toOrderedAffineCover
 
 private def _root_.AlgebraicGeometry.OModulePresheaf.pick (p : F.obj 𝒱.U0 × F.obj 𝒱.U1) : ∀ i : ULift.{u} (Fin 2), F.obj ((K).U i)

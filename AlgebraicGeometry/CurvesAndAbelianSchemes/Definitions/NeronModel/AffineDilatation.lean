@@ -60,10 +60,6 @@ theorem gen_subset (I : Ideal A) (a : A) :
     gen I a ⊆ (subalgebra I a : Set (Localization.Away a)) :=
   Algebra.subset_adjoin
 
-theorem divElem_mem (I : Ideal A) (a : A) (g : A) (hg : g ∈ I) :
-    ((divElem I a g hg : Ring I a) : Localization.Away a) ∈ gen I a :=
-  ⟨g, hg, rfl⟩
-
 end AffineDilatation
 
 end

@@ -133,11 +133,6 @@ theorem range_le_range_of_le {k k' : ℕ} (hk : k ≤ k') (U : V.Opens) :
   rintro x ⟨s, rfl⟩
   exact ⟨extendZero F U s, by rw [sumHom_app, sumHom_app, sum_extendZero E F ι hk]⟩
 
-theorem range_zero_eq_bot (U : V.Opens) : LinearMap.range ((sumHom E F ι 0).app U) = ⊥ := by
-  rw [eq_bot_iff]
-  rintro x ⟨s, rfl⟩
-  simp [sumHom_app]
-
 section Affine
 
 variable (d : ℕ) (h : ∀ U : V.affineOpens, Function.Bijective

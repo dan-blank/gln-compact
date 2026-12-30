@@ -17,15 +17,8 @@ variable {ι : Type*} [Fintype ι]
 def degreeOn (ι : Type*) [Fintype ι] : (ι → ℤ) →ₗ[ℤ] ℤ :=
   ∑ x : ι, LinearMap.proj x
 
-@[simp] theorem degreeOn_apply (D : ι → ℤ) : degreeOn ι D = ∑ x : ι, D x := by
-  simp [degreeOn]
-
 def characterLattice (ι : Type*) [Fintype ι] : Submodule ℤ (ι → ℤ) :=
   LinearMap.ker (degreeOn ι)
-
-theorem mem_characterLattice {D : ι → ℤ} :
-    D ∈ characterLattice ι ↔ ∑ x : ι, D x = 0 := by
-  simp [characterLattice, LinearMap.mem_ker]
 
 end CharacterLattice
 
@@ -53,11 +46,6 @@ def widthPairing (e : ι → ℕ) : (ι → ℤ) →ₗ[ℤ] (ι → ℤ) →ₗ
     widthPairing e D D' = ∑ x : ι, (e x : ℤ) * (D x * D' x) :=
   rfl
 
-theorem widthPairing_comm (e : ι → ℕ) (D D' : ι → ℤ) :
-    widthPairing e D D' = widthPairing e D' D := by
-  simp only [widthPairing_apply]
-  exact Finset.sum_congr rfl fun x _ => by ring
-
 def gramMap (e : ι → ℕ) :
     characterLattice ι →ₗ[ℤ] Module.Dual ℤ (characterLattice ι) :=
   (widthPairing e).domRestrict₁₂ (characterLattice ι) (characterLattice ι)
@@ -65,13 +53,6 @@ def gramMap (e : ι → ℕ) :
 @[simp] theorem gramMap_apply (e : ι → ℕ) (D D' : characterLattice ι) :
     gramMap e D D' = ∑ x : ι, (e x : ℤ) * (D.1 x * D'.1 x) :=
   rfl
-
-abbrev componentGroup (e : ι → ℕ) :=
-  Module.Dual ℤ (characterLattice ι) ⧸ LinearMap.range (gramMap e)
-
-abbrev componentGroupProj (e : ι → ℕ) :
-    Module.Dual ℤ (characterLattice ι) →ₗ[ℤ] componentGroup e :=
-  (LinearMap.range (gramMap e)).mkQ
 
 end Pairing
 

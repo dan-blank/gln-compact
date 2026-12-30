@@ -706,9 +706,6 @@ def 𝓡 (n : ℕ) : Submodule S (⨁ n, Sec f L n) where
     rintro s _ ⟨a, rfl⟩
     exact ⟨s • a, DirectSum.of_smul _ _ _ _⟩
 
-omit [Fact (Scheme.Modules.IsInvertible L)] in
-theorem mem_𝓡_iff {n : ℕ} (r : ⨁ n, Sec f L n) : r ∈ 𝓡 f L n ↔ ∃ a, DirectSum.of (Sec f L) n a = r := Iff.rfl
-
 scoped instance : SetLike.GradedMonoid (𝓡 f L) where
   one_mem := ⟨GradedMonoid.GOne.one, rfl⟩
   mul_mem := by

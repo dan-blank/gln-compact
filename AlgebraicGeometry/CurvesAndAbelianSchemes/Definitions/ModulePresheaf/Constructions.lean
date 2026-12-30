@@ -280,30 +280,6 @@ def AffHom.zeroTo : AffHom F (zero π) where
   app_smul _ _ _ := Subsingleton.elim _ _
   naturality _ := LinearMap.ext fun _ => Subsingleton.elim _ _
 
-def AffSES.zeroLeft : AffSES (zero π) F F where
-  inc := AffHom.zeroFrom F
-  proj := AffHom.id F
-  injective _ := fun _ _ _ => Subsingleton.elim _ _
-  surjective _ := Function.surjective_id
-  exact _ := by
-    show LinearMap.range (0 : _ →ₗ[R] _) = LinearMap.ker LinearMap.id
-    rw [LinearMap.range_zero, LinearMap.ker_id]
-
-def AffHom.powOne : AffHom (F.pow 1) F where
-  app U := LinearMap.proj (R := R) (φ := fun _ : Fin 1 => F.obj U.1) 0
-  app_smul _ _ _ := rfl
-  naturality _ := rfl
-
-def AffSES.powOne : AffSES (F.pow 1) F (zero π) where
-  inc := AffHom.powOne F
-  proj := AffHom.zeroTo F
-  injective _ := fun f g h => funext fun j => Fin.fin_one_eq_zero j ▸ h
-  surjective _ := fun x => ⟨0, Subsingleton.elim _ _⟩
-  exact U := by
-    apply le_antisymm
-    · exact fun x _ => LinearMap.mem_ker.mpr (Subsingleton.elim _ _)
-    · exact fun x _ => ⟨fun _ => x, rfl⟩
-
 end AffHoms
 
 structure DevissageStep (F : OModulePresheaf π) (Y : Closeds V) where

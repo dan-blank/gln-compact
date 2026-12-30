@@ -370,8 +370,6 @@ theorem top_lt_of_lt_choose (d a k : ℕ) (h : a < k.choose (d + 1)) : top d a <
   have := choose_top_le d a
   omega
 
-theorem d_le_top (d a : ℕ) : d ≤ top d a := le_top_of_choose_le d a d (by simp)
-
 theorem rem_add_choose (d a : ℕ) : rem d a + (top d a).choose (d + 1) = a := by
   unfold rem; have := choose_top_le d a; omega
 
@@ -386,23 +384,6 @@ theorem top_zero_left (a : ℕ) : top 0 a = a := by
   · exact le_top_of_choose_le 0 a a (by simp)
 
 theorem rem_zero_left (a : ℕ) : rem 0 a = 0 := by simp [rem, top_zero_left]
-
-theorem top_zero_right (d : ℕ) : top d 0 = d := by
-  apply le_antisymm
-  · by_contra h
-    push Not at h
-    have h1 : (d + 1).choose (d + 1) ≤ (top d 0).choose (d + 1) := Nat.choose_le_choose _ h
-    have h2 := choose_top_le d 0
-    simp at h1; omega
-  · exact d_le_top d 0
-
-theorem rem_zero_right (d : ℕ) : rem d 0 = 0 := by simp [rem]
-
-theorem macaulayPow_zero_right : ∀ d : ℕ, Nat.macaulayPow d 0 = 0
-  | 0 => macaulayPow_zero 0
-  | d + 1 => by
-      rw [macaulayPow_succ, top_zero_right, rem_zero_right, macaulayPow_zero_right d,
-        Nat.choose_eq_zero_of_lt (by omega)]
 
 theorem macaulayPow_lt_choose : ∀ (d m r : ℕ), r < m.choose d →
     Nat.macaulayPow d r < (m + 1).choose (d + 1)
@@ -420,24 +401,6 @@ theorem macaulayPow_lt_choose : ∀ (d m r : ℕ), r < m.choose d →
         Nat.choose_le_choose _ (by omega)
       omega
 
-theorem macaulayPow_mono : ∀ (d : ℕ) {a b : ℕ}, a ≤ b → Nat.macaulayPow d a ≤ Nat.macaulayPow d b
-  | 0, a, b, _ => by simp [macaulayPow_zero]
-  | d + 1, a, b, h => by
-      have ht : top d a ≤ top d b := le_top_of_choose_le d b _ ((choose_top_le d a).trans h)
-      rcases ht.eq_or_lt with ht | ht
-      · rw [macaulayPow_succ, macaulayPow_succ, ht]
-        have hr : rem d a ≤ rem d b := by
-          have ha := rem_add_choose d a; have hb := rem_add_choose d b; rw [ht] at ha; omega
-        have := macaulayPow_mono d hr
-        omega
-      · have h1 : Nat.macaulayPow (d + 1) a < (top d a + 1 + 1).choose (d + 1 + 1) :=
-          macaulayPow_lt_choose (d + 1) (top d a + 1) a (lt_choose_top_succ d a)
-        have h2 : (top d a + 1 + 1).choose (d + 1 + 1) ≤ (top d b + 1).choose (d + 1 + 1) :=
-          Nat.choose_le_choose _ (by omega)
-        have h3 : (top d b + 1).choose (d + 1 + 1) ≤ Nat.macaulayPow (d + 1) b := by
-          rw [macaulayPow_succ]; exact Nat.le_add_right _ _
-        omega
-
 variable (n : ℕ)
 
 noncomputable def Mon (e : ℕ) : Finset (Fin (n + 1) →₀ ℕ) :=
@@ -453,11 +416,6 @@ noncomputable def MonW (w e : ℕ) : Finset (Fin (n + 1) →₀ ℕ) :=
 theorem mem_MonW (w e : ℕ) (m : Fin (n + 1) →₀ ℕ) :
     m ∈ MonW n w e ↔ m.degree = e ∧ ∀ i : Fin (n + 1), w ≤ (i : ℕ) → m i = 0 := by
   simp [MonW]
-
-theorem MonW_mono {w w' : ℕ} (h : w ≤ w') (e : ℕ) : MonW n w e ⊆ MonW n w' e := by
-  intro m hm
-  rw [mem_MonW] at hm ⊢
-  exact ⟨hm.1, fun i hi => hm.2 i (h.trans hi)⟩
 
 theorem MonW_of_le {w : ℕ} (h : n + 1 ≤ w) (e : ℕ) : MonW n w e = Mon n e := by
   ext m
@@ -489,9 +447,6 @@ theorem card_shift {j : ℕ} (h : j < n + 1) (B : Finset (Fin (n + 1) →₀ ℕ
     (shift n j B).card = B.card := by
   simp [shift, h]
 
-@[scoped simp] theorem shift_empty (j : ℕ) : shift n j (∅ : Finset (Fin (n + 1) →₀ ℕ)) = ∅ := by
-  unfold shift; split_ifs <;> simp
-
 theorem shift_mono (j : ℕ) {B B' : Finset (Fin (n + 1) →₀ ℕ)} (hB : B ⊆ B') :
     shift n j B ⊆ shift n j B' := by
   unfold shift; split_ifs
@@ -502,10 +457,6 @@ theorem sub_var_add_var {j : ℕ} (h : j < n + 1) (u : Fin (n + 1) →₀ ℕ) (
     u - var n j h + var n j h = u := by
   unfold var
   exact Finsupp.sub_add_single_one_cancel (by omega)
-
-theorem add_var_sub_var {j : ℕ} (h : j < n + 1) (b : Fin (n + 1) →₀ ℕ) :
-    b + var n j h - var n j h = b := by
-  simp
 
 theorem mem_shift_iff {j : ℕ} (h : j < n + 1) (B : Finset (Fin (n + 1) →₀ ℕ))
     (u : Fin (n + 1) →₀ ℕ) :
@@ -673,54 +624,6 @@ theorem macaulayPow_lt_succ : ∀ (d a : ℕ), Nat.macaulayPow (d + 1) a < Nat.m
 theorem macaulayPow_strictMono (d : ℕ) : StrictMono (Nat.macaulayPow (d + 1)) :=
   strictMono_nat_of_lt_succ fun a => macaulayPow_lt_succ d a
 
-theorem le_of_macaulayPow_le (d : ℕ) {a b : ℕ} (h : Nat.macaulayPow (d + 1) a ≤ Nat.macaulayPow (d + 1) b) :
-    a ≤ b :=
-  (macaulayPow_strictMono d).le_iff_le.mp h
-
-theorem top_eq_of' (d a k : ℕ) (h₁ : k.choose (d + 1) ≤ a) (h₂ : a < (k + 1).choose (d + 1)) :
-    top d a = k :=
-  le_antisymm (Nat.lt_succ_iff.1 (top_lt_of_lt_choose d a (k + 1) h₂)) (le_top_of_choose_le d a k h₁)
-
-theorem macaulayPow_choose (δ : ℕ) :
-    Nat.macaulayPow (δ + 1) ((n + (δ + 1)).choose n) = (n + (δ + 2)).choose n := by
-  have ha : (n + (δ + 1)).choose n = (n + (δ + 1)).choose (δ + 1) := Nat.choose_symm_add
-  have ht : top δ ((n + (δ + 1)).choose n) = n + (δ + 1) := by
-    refine top_eq_of' δ _ (n + (δ + 1)) (by rw [ha]) ?_
-    rw [ha, Nat.choose_succ_succ' (n + (δ + 1)) δ]
-    have : 0 < (n + (δ + 1)).choose δ := Nat.choose_pos (by omega)
-    omega
-  have hr : rem δ ((n + (δ + 1)).choose n) = 0 := by
-    rw [rem, ht, ha, Nat.sub_self]
-  rw [macaulayPow_succ, ht, hr, macaulayPow_zero_right, add_zero,
-    show n + (δ + 1) + 1 = n + (δ + 2) by omega]
-  exact Nat.choose_symm_add.symm
-
-theorem finrank_piece_le (K : Type) [Field K] (J : Ideal (MvPolynomial (Fin (n + 1)) K)) (e : ℕ) :
-    Module.finrank K (piece J e) ≤ (n + e).choose n := by
-  classical
-  have h0 : Module.finrank K (piece (⊥ : Ideal (MvPolynomial (Fin (n + 1)) K)) e) = (Mon n e).card := by
-    refine finrank_piece_eq_card n K ⊥ e (Mon n e) (fun m hm => (mem_Mon n e m).1 hm) fun p hp => ?_
-    rw [Ideal.mem_bot]
-    constructor
-    · rintro rfl m _; exact CompatibilityTheory.MvPolynomial.coeff_zero m
-    · intro h
-      ext m
-      rw [CompatibilityTheory.MvPolynomial.coeff_zero]
-      by_cases hm : m ∈ p.support
-      · exact h m ((mem_Mon n e m).2 (degree_eq_of_mem_support n K hp hm))
-      · exact CompatibilityTheory.MvPolynomial.notMem_support_iff.1 hm
-  rw [card_Mon] at h0
-
-  let V := homogeneousSubmodule (Fin (n + 1)) K e
-  have hbot : Submodule.comap V.subtype ((⊥ : Ideal (MvPolynomial (Fin (n + 1)) K)).restrictScalars K) = ⊥ := by
-    rw [Submodule.restrictScalars_bot, Submodule.comap_bot, Submodule.ker_subtype]
-  let e₀ : piece (⊥ : Ideal (MvPolynomial (Fin (n + 1)) K)) e ≃ₗ[K] ↥V := Submodule.quotEquivOfEqBot _ hbot
-  have hV : Module.finrank K ↥V = (n + e).choose n := by rw [← e₀.finrank_eq, h0]
-  have : Module.Finite K ↥V :=
-    Module.finite_of_finrank_pos (by rw [hV]; exact Nat.choose_pos (by omega))
-  rw [← hV]
-  exact Submodule.finrank_quotient_le _
-
 attribute [local instance] MvPolynomial.gradedAlgebra in
 
 theorem homogeneousComponent_mem_of_span (K : Type) [Field K] (d : ℕ)
@@ -796,9 +699,6 @@ theorem sat_homogeneous {J : Ideal (MvPolynomial (Fin (n + 1)) K)}
 
 noncomputable def IdealDegreePart (I : Ideal (MvPolynomial (Fin (n + 1)) K)) (e : ℕ) : Submodule K ↥(𝒜 e) :=
   Submodule.comap (𝒜 e).subtype (I.restrictScalars K)
-
-theorem mem_idealDegreePart {I : Ideal (MvPolynomial (Fin (n + 1)) K)} {e : ℕ} (x : ↥(𝒜 e)) :
-    x ∈ IdealDegreePart n K I e ↔ (x : MvPolynomial (Fin (n + 1)) K) ∈ I := Iff.rfl
 
 theorem finite_homog (e : ℕ) : Module.Finite K ↥(𝒜 e) := by
   classical
@@ -1054,19 +954,6 @@ theorem coe_decompose (φ : MvPolynomial (Fin (n + 1)) A) (i : ℕ) :
     ((DirectSum.decompose 𝒜 φ) i : MvPolynomial (Fin (n + 1)) A) = homogeneousComponent i φ :=
   MvPolynomial.decomposition.decompose'_apply φ i
 
-theorem homogeneousComponent_mul_of_mem_right {e : ℕ} (a : MvPolynomial (Fin (n + 1)) A)
-    {g : MvPolynomial (Fin (n + 1)) A} (hg : g ∈ homogeneousSubmodule (Fin (n + 1)) A e) (d : ℕ) :
-    homogeneousComponent d (a * g) = if e ≤ d then homogeneousComponent (d - e) a * g else 0 := by
-  have h := DirectSum.coe_decompose_mul_of_right_mem 𝒜 (a := a) d hg
-  simpa only [coe_decompose] using h
-
-theorem comp_of_mem {e : ℕ} {F : MvPolynomial (Fin (n + 1)) A}
-    (hF : F ∈ homogeneousSubmodule (Fin (n + 1)) A e) (d : ℕ) :
-    comp d F = if h : d = e then ⟨F, h ▸ hF⟩ else 0 := by
-  apply Subtype.ext
-  simp only [comp, homogeneousComponent_of_mem hF]
-  split_ifs <;> rfl
-
 def homogeneousComponentFracHom (i : Fin (n + 1)) (d : ℕ) :
     MvPolynomial (Fin (n + 1)) A →+ HomogeneousLocalization.Away 𝒜 (MvPolynomial.X i) where
   toFun p := frac i d (comp d p)
@@ -1075,91 +962,6 @@ def homogeneousComponentFracHom (i : Fin (n + 1)) (d : ℕ) :
 
 theorem homogeneousComponentFracHom_apply (i : Fin (n + 1)) (d : ℕ) (p : MvPolynomial (Fin (n + 1)) A) :
     homogeneousComponentFracHom (A := A) i d p = frac i d (comp d p) := rfl
-
-theorem homogeneousComponentFracHom_mul_of_mem (i : Fin (n + 1)) (d e : ℕ) (a : MvPolynomial (Fin (n + 1)) A)
-    {g : MvPolynomial (Fin (n + 1)) A} (hg : g ∈ homogeneousSubmodule (Fin (n + 1)) A e) :
-    homogeneousComponentFracHom (A := A) i d (a * g) = if e ≤ d then homogeneousComponentFracHom (A := A) i (d - e) a * frac i e ⟨g, hg⟩ else 0 := by
-  rcases Nat.lt_or_ge d e with hde | hed
-  · rw [ite_eq_right (not_le.mpr hde), homogeneousComponentFracHom_apply]
-    have h0 : comp d (a * g) = 0 := Subtype.ext (by
-      simp only [comp, homogeneousComponent_mul_of_mem_right a hg d, ite_eq_right (not_le.mpr hde),
-        Submodule.coe_zero])
-    rw [h0, frac_zero]
-  · obtain ⟨d', rfl⟩ := Nat.exists_eq_add_of_le' hed
-    rw [ite_eq_left hed, homogeneousComponentFracHom_apply, homogeneousComponentFracHom_apply, Nat.add_sub_cancel]
-    have h1 : comp (d' + e) (a * g) =
-        ⟨(comp d' a : MvPolynomial (Fin (n + 1)) A) * ((⟨g, hg⟩ : ↥(𝒜 e)) : MvPolynomial (Fin (n + 1)) A),
-          SetLike.mul_mem_graded (comp d' a).2 hg⟩ := Subtype.ext (by
-      simp only [comp, homogeneousComponent_mul_of_mem_right a hg (d' + e), ite_eq_left hed,
-        Nat.add_sub_cancel])
-    rw [h1, frac_mul]
-
-theorem fg_span_chart (I : Ideal (MvPolynomial (Fin (n + 1)) A))
-    (hI : ∀ p ∈ I, ∀ d : ℕ, homogeneousComponent d p ∈ I) (hfg : I.FG) (i : Fin (n + 1)) :
-    (Ideal.span { s | ∃ (d : ℕ) (F : MvPolynomial (Fin (n + 1)) A) (hF : F.IsHomogeneous d),
-          F ∈ I ∧
-          s = (Proj.awayToSection (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) A) (X i))
-              (HomogeneousLocalization.mk
-                { deg := d
-                  num := ⟨F, (MvPolynomial.mem_homogeneousSubmodule d F).mpr hF⟩
-                  den := ⟨X i ^ d, (MvPolynomial.mem_homogeneousSubmodule d _).mpr (MvPolynomial.isHomogeneous_X_pow i d)⟩
-                  den_mem := ⟨d, rfl⟩ }) }).FG := by
-  classical
-  obtain ⟨s, hs⟩ := hfg
-
-  set aTS := (Proj.awayToSection 𝒜 (MvPolynomial.X i)).hom with haTS
-
-  let ι := Σ g : ↥s, Fin (g.1.totalDegree + 1)
-  let w : ι → HomogeneousLocalization.Away 𝒜 (MvPolynomial.X i) := fun q => frac i q.2 (comp q.2 q.1.1)
-  have hsI : ∀ g ∈ s, g ∈ I := fun g hg => hs ▸ Ideal.subset_span hg
-
-  have key : ∀ (d : ℕ) (F : MvPolynomial (Fin (n + 1)) A), F ∈ I →
-      homogeneousComponentFracHom (A := A) i d F ∈ Ideal.span (Set.range w) := by
-    intro d F hF
-    have hF' : F ∈ Ideal.span (Set.range (Subtype.val : ↥s → MvPolynomial (Fin (n + 1)) A)) := by
-      have : Set.range (Subtype.val : ↥s → MvPolynomial (Fin (n + 1)) A) = ↑s := by
-        ext x; simp
-      rw [this, hs]; exact hF
-    obtain ⟨c, rfl⟩ := Ideal.mem_span_range_iff_exists_fun.mp hF'
-    rw [map_sum]
-    refine Submodule.sum_mem _ fun g _ => ?_
-    have hsplit : c g * (g : MvPolynomial (Fin (n + 1)) A) =
-        ∑ e ∈ Finset.range ((g : MvPolynomial (Fin (n + 1)) A).totalDegree + 1),
-          c g * homogeneousComponent e (g : MvPolynomial (Fin (n + 1)) A) := by
-      conv_lhs => rw [← sum_homogeneousComponent (g : MvPolynomial (Fin (n + 1)) A)]
-      rw [Finset.mul_sum]
-    rw [hsplit, map_sum]
-    refine Submodule.sum_mem _ fun e he => ?_
-    rw [homogeneousComponentFracHom_mul_of_mem i d e (c g) (homogeneousComponent_mem e (g : MvPolynomial (Fin (n + 1)) A))]
-    split_ifs with hed
-    · apply Ideal.mul_mem_left
-      refine Ideal.subset_span ⟨⟨g, ⟨e, Finset.mem_range.mp he⟩⟩, ?_⟩
-      rfl
-    · exact Submodule.zero_mem _
-
-  have hEq : Ideal.span { s | ∃ (d : ℕ) (F : MvPolynomial (Fin (n + 1)) A) (hF : F.IsHomogeneous d),
-          F ∈ I ∧
-          s = (Proj.awayToSection (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) A) (X i))
-              (HomogeneousLocalization.mk
-                { deg := d
-                  num := ⟨F, (MvPolynomial.mem_homogeneousSubmodule d F).mpr hF⟩
-                  den := ⟨X i ^ d, (MvPolynomial.mem_homogeneousSubmodule d _).mpr (MvPolynomial.isHomogeneous_X_pow i d)⟩
-                  den_mem := ⟨d, rfl⟩ }) } = Ideal.span (Set.range (aTS ∘ w)) := by
-    apply le_antisymm
-    · rw [Ideal.span_le]
-      rintro _ ⟨d, F, hF, hFI, rfl⟩
-      have hmem := key d F hFI
-      have hcF : comp d F = ⟨F, (MvPolynomial.mem_homogeneousSubmodule d F).mpr hF⟩ := by
-        rw [comp_of_mem ((MvPolynomial.mem_homogeneousSubmodule d F).mpr hF), dite_eq_left rfl]
-      rw [homogeneousComponentFracHom_apply, hcF] at hmem
-      have := Ideal.mem_map_of_mem aTS hmem
-      rw [Ideal.map_span, ← Set.range_comp] at this
-      exact this
-    · apply Ideal.span_mono
-      rintro _ ⟨⟨⟨g, hg⟩, ⟨e, he⟩⟩, rfl⟩
-      exact ⟨e, homogeneousComponent e g, homogeneousComponent_isHomogeneous e g, hI g (hsI g hg) e, rfl⟩
-  rw [hEq]
-  exact ⟨(Finset.univ : Finset ι).image (aTS ∘ w), by rw [Finset.coe_image, Finset.coe_univ, Set.image_univ]⟩
 
 end ChartIdeal
 

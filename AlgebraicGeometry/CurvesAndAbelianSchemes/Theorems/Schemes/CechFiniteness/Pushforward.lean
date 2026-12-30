@@ -27,11 +27,6 @@ variable (e : ∀ q, F.cochain K q ≃ₗ[R] G.cochain K' q)
 variable (he : ∀ q x, e (q + 1) (F.d K q x) = G.d K' q (e q x))
 
 include he in
-theorem d_comp_equiv (q : ℕ) :
-    G.d K' q ∘ₗ (e q : F.cochain K q →ₗ[R] G.cochain K' q) = (e (q + 1) : _ →ₗ[R] _) ∘ₗ F.d K q :=
-  LinearMap.ext fun x => (he q x).symm
-
-include he in
 theorem map_ker_d (q : ℕ) :
     Submodule.map (e q : F.cochain K q →ₗ[R] G.cochain K' q) (LinearMap.ker (F.d K q)) = LinearMap.ker (G.d K' q) := by
   rw [Submodule.map_equiv_eq_comap_symm, ← LinearMap.ker_comp, ← LinearEquiv.ker_comp (e (q + 1))]

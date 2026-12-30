@@ -31,10 +31,6 @@ def CompletedSubmodule : Submodule (AdicCompletion J B) (AdicCompletion J E) whe
     rw [← hb, ← hyx, mkQ_apply, AdicCompletion.mk_smul_mk, ← Submodule.Quotient.mk_smul]
     exact ⟨b • y, (Msub j).smul_mem b hy, rfl⟩
 
-theorem mem_completedSubmodule_iff (x : AdicCompletion J E) :
-    x ∈ CompletedSubmodule J Msub ↔ ∀ j : ℕ, x.val (j + 1) ∈ (Msub j).map (mkQ (J ^ (j + 1) • ⊤ : Submodule B E)) :=
-  Iff.rfl
-
 variable {J Msub}
 
 theorem exists_mem_succ_sub_mem (hstep : ∀ k, Msub k ≤ Msub (k + 1) ⊔ J ^ (k + 1) • ⊤)
@@ -474,10 +470,6 @@ theorem truncπ_app (k : ℕ) (U : P.affineOpens) (x : E.obj U.1) :
 theorem truncπ_surjective (k : ℕ) (U : P.affineOpens) : Function.Surjective ((truncπ I E k).app U) :=
   Submodule.mkQ_surjective _
 
-theorem ker_truncπ (k : ℕ) (U : P.affineOpens) :
-    LinearMap.ker ((truncπ I E k).app U) = I ^ (k + 1) • (⊤ : Submodule A (E.obj U.1)) :=
-  Submodule.ker_mkQ _
-
 noncomputable def truncτ (k : ℕ) : AffHom (trunc I E (k + 1)) (trunc I E k) where
   app U := Submodule.mapQ (T I E (k + 1) U.1) (T I E k U.1) LinearMap.id (T_anti I E k U.1)
   app_smul _ _ z := z.inductionOn' fun _ => rfl
@@ -794,11 +786,6 @@ def KernelLimitModule (k : ℕ) (U : P.Opens) : Submodule A (∀ n, (S.Q n k).ob
   smul_mem' a x hx n W hW := by
     rw [Set.mem_ofPred_eq] at hx
     rw [Pi.smul_apply, Pi.smul_apply, map_smul, map_smul, map_smul, hx n W hW]
-
-theorem mem_kernelLimitModule {k : ℕ} {U : P.Opens} {x : ∀ n, (S.Q n k).obj U} :
-    x ∈ S.KernelLimitModule k U ↔ ∀ (n : ℕ) (W : P.affineOpens) (hW : W.1 ≤ U),
-      (S.t n k).app W ((S.Q (n + 1) k).res hW (x (n + 1))) = (S.Q n k).res hW (x n) :=
-  Iff.rfl
 
 theorem kernelLimitModule_smul_mem (k : ℕ) (U : P.Opens) (a : Γ(P, U)) {x : ∀ n, (S.Q n k).obj U}
     (hx : x ∈ S.KernelLimitModule k U) : a • x ∈ S.KernelLimitModule k U := by

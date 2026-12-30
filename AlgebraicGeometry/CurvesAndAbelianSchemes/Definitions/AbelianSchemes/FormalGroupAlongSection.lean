@@ -50,7 +50,4 @@ def IsFormalCoordinates (L : RelativeGroupLaw B f) {g : ℕ} (F : MvFormalGroup 
         (∀ s t : Fin g → B', (∀ i, s i ∈ J) → (∀ i, t i ∈ J) →
           θ B' (F.nilMul n s t) = L.mul (Scheme.specOver (𝒪 := B) B') (θ B' s) (θ B' t)))
 
-def IsFormalGroupAlong (L : RelativeGroupLaw B f) {g : ℕ} (F : MvFormalGroup g B) : Prop :=
-  ∃ θ : FormalCoordinates f g, L.IsFormalCoordinates F θ
-
 end GoodReductionJacobian.RelativeGroupLaw

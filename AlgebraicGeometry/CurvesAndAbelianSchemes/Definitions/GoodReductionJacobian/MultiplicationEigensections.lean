@@ -182,9 +182,6 @@ def eigenInclusion :
 @[simp] theorem eigenInclusion_app (U : A.Opens) (s : (L.eigenSubpresheaf n hG χ).obj U) :
     (L.eigenInclusion n hG χ).app U s = s.1 := rfl
 
-theorem eigenInclusion_injective (U : A.Opens) : Function.Injective ((L.eigenInclusion n hG χ).app U) :=
-  Subtype.val_injective
-
 theorem IsEigensection.mul {χ ψ : SchemeHomOver (𝟙 (Spec (CommRingCat.of R))) f → R} {U : A.Opens}
     {s t : Γ(A, (L.schemeNsmul n) ⁻¹ᵁ U)} (hs : L.IsEigensection n hG χ U s) (ht : L.IsEigensection n hG ψ U t) :
     L.IsEigensection n hG (χ * ψ) U (s * t) := fun x hx => by
@@ -231,14 +228,6 @@ def IsNsmulCharacter (χ : SchemeHomOver (𝟙 (Spec (CommRingCat.of R))) f → 
   χ (L.one (𝟙 (Spec (CommRingCat.of R)))) = 1 ∧
   ∀ x ∈ L.torsionSubset (𝟙 (Spec (CommRingCat.of R))) n, ∀ y ∈ L.torsionSubset (𝟙 (Spec (CommRingCat.of R))) n,
     χ (L.mul (𝟙 (Spec (CommRingCat.of R))) x y) = χ x * χ y
-
-theorem isNsmulCharacter_iff (χ : SchemeHomOver (𝟙 (Spec (CommRingCat.of R))) f → R) :
-    L.IsNsmulCharacter n χ ↔
-      (∀ x, x ∉ L.torsionSubset (𝟙 (Spec (CommRingCat.of R))) n → χ x = 1) ∧
-      χ (L.one (𝟙 (Spec (CommRingCat.of R)))) = 1 ∧
-      ∀ x ∈ L.torsionSubset (𝟙 (Spec (CommRingCat.of R))) n, ∀ y ∈ L.torsionSubset (𝟙 (Spec (CommRingCat.of R))) n,
-        χ (L.mul (𝟙 (Spec (CommRingCat.of R))) x y) = χ x * χ y :=
-  Iff.rfl
 
 theorem isNsmulCharacter_one : L.IsNsmulCharacter n 1 :=
   ⟨fun _ _ => rfl, rfl, fun _ _ _ _ => (_root_.mul_one _).symm⟩

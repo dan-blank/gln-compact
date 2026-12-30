@@ -190,28 +190,9 @@ def triple {T : Scheme.{u}} (x y z : T ⟶ Yb f b) (hxy : x ≫ fb f b = y ≫ f
   · rw [Category.assoc, q₃_snd, triple_snd]
     exact hxz
 
-theorem hom_ext₃ {T : Scheme.{u}} {k k' : T ⟶ Q₃ f b} (h₁ : k ≫ q₁₂ f b = k' ≫ q₁₂ f b) (h₂ : k ≫ q₃ f b = k' ≫ q₃ f b) :
-    k = k' := by
-  apply pullback.hom_ext
-  · apply pullback.hom_ext
-    · simpa only [Category.assoc, q₁₂_fst] using congrArg (· ≫ pullback.fst (w₂ f) b) h₁
-    · simpa only [Category.assoc, q₃_fst] using congrArg (· ≫ pullback.fst f b) h₂
-  · simpa only [Category.assoc, q₁₂_snd] using congrArg (· ≫ pullback.snd (w₂ f) b) h₁
-
 variable (f b)
 
-theorem triple_universal :
-    triple (q₁₂ f b ≫ p₁ f b) (q₁₂ f b ≫ p₂ f b) (q₃ f b) (by rw [tripleFst_comp_baseChangeStructure, tripleSnd_comp_baseChangeStructure]) (by rw [tripleFst_comp_baseChangeStructure, tripleThird_comp_baseChangeStructure]) = 𝟙 _ :=
-  hom_ext₃ (by rw [triple_q₁₂, Category.id_comp]; exact hom_ext₂ (by rw [pair_p₁]) (by rw [pair_p₂]))
-    (by rw [triple_q₃, Category.id_comp])
-
 variable {f b}
-
-@[reassoc] theorem comp_triple {T T' : Scheme.{u}} (k : T' ⟶ T) (x y z : T ⟶ Yb f b) (hxy : x ≫ fb f b = y ≫ fb f b)
-    (hxz : x ≫ fb f b = z ≫ fb f b) :
-    k ≫ triple x y z hxy hxz = triple (k ≫ x) (k ≫ y) (k ≫ z) (by rw [Category.assoc, Category.assoc, hxy])
-      (by rw [Category.assoc, Category.assoc, hxz]) :=
-  hom_ext₃ (by rw [Category.assoc, triple_q₁₂, triple_q₁₂, comp_pair]) (by rw [Category.assoc, triple_q₃, triple_q₃])
 
 section Trans
 
@@ -254,15 +235,6 @@ theorem pair_comp_baseChangeTransition {T : Scheme.{u}} (x y : T ⟶ Yb f b₂) 
     pair (x ≫ tW f b₁ b₂ u hu) (y ≫ tW f b₁ b₂ u hu) (by rw [Category.assoc, Category.assoc, baseChangeTransition_comp_baseChangeStructure, reassoc_of% h]) =
       pair x y h ≫ tW (w₂ f) b₁ b₂ u hu :=
   hom_ext₂ (by rw [pair_p₁, Category.assoc, baseChangeTransition_comp_prodFst, pair_p₁_assoc]) (by rw [pair_p₂, Category.assoc, baseChangeTransition_comp_prodSnd, pair_p₂_assoc])
-
-theorem triple_comp_baseChangeTransition {T : Scheme.{u}} (x y z : T ⟶ Yb f b₂) (hxy : x ≫ fb f b₂ = y ≫ fb f b₂)
-    (hxz : x ≫ fb f b₂ = z ≫ fb f b₂) :
-    triple (x ≫ tW f b₁ b₂ u hu) (y ≫ tW f b₁ b₂ u hu) (z ≫ tW f b₁ b₂ u hu)
-        (by rw [Category.assoc, Category.assoc, baseChangeTransition_comp_baseChangeStructure, reassoc_of% hxy])
-        (by rw [Category.assoc, Category.assoc, baseChangeTransition_comp_baseChangeStructure, reassoc_of% hxz]) =
-      triple x y z hxy hxz ≫ tW (w₃ f) b₁ b₂ u hu :=
-  hom_ext₃ (by rw [triple_q₁₂, pair_comp_baseChangeTransition, Category.assoc, baseChangeTransition_comp_tripleFstSnd, triple_q₁₂_assoc])
-    (by rw [triple_q₃, Category.assoc, baseChangeTransition_comp_tripleThird, triple_q₃_assoc])
 
 end Trans
 
@@ -789,8 +761,6 @@ theorem flat_fg (hT : T.FG) (hT' : T'.FG) : (flat T T').FG := by
   have := hT'
   have : Algebra.FiniteType A₀ ↥T' := Algebra.FiniteType.trans (S := ↥T) inferInstance inferInstance
   exact this
-
-theorem subset_flat {s : Set A} (h : s ⊆ T') : s ⊆ flat T T' := h
 
 theorem flat_mono {T'' : Subalgebra ↥T A} (h : T' ≤ T'') : flat T T' ≤ flat T T'' := fun _ hx => h hx
 

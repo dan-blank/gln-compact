@@ -395,11 +395,6 @@ theorem growthSet_subset_initialMonomials (w e : ℕ) (B : Finset (Fin (n + 1) �
 
 variable {n}
 
-theorem degree_sub_single (u : Fin (n + 1) →₀ ℕ) (i : Fin (n + 1)) (hu : 1 ≤ u i) :
-    (u - Finsupp.single i 1).degree + 1 = u.degree := by
-  conv_rhs => rw [← Finsupp.sub_add_single_one_cancel (u := u) (i := i) (by omega)]
-  rw [map_add, Finsupp.degree_single]
-
 theorem exists_one_le_of_degree_ne_zero (u : Fin (n + 1) →₀ ℕ) (hu : u.degree ≠ 0) :
     ∃ i, 1 ≤ u i := by
   rw [Finsupp.degree_eq_sum] at hu
@@ -436,10 +431,6 @@ theorem mem_J {A : Finset (Fin (n + 1) →₀ ℕ)} {m : Fin (n + 1) →₀ ℕ}
 
 theorem card_J_le (A : Finset (Fin (n + 1) →₀ ℕ)) (m : Fin (n + 1) →₀ ℕ) : (J i c A m).card ≤ m c + 1 :=
   (Finset.card_filter_le _ _).trans (by simp)
-
-theorem J_mono {A A' : Finset (Fin (n + 1) →₀ ℕ)} (h : A ⊆ A') (m : Fin (n + 1) →₀ ℕ) :
-    J i c A m ⊆ J i c A' m := fun j hj => by
-  rw [mem_J] at hj ⊢; exact ⟨hj.1, h hj.2⟩
 
 theorem mv_injective (u : Fin (n + 1) →₀ ℕ) : Function.Injective (mv i c u) := fun j j' h => by
   have := congrArg (fun f => f i) h
@@ -542,17 +533,6 @@ theorem mem_comp_iff (A : Finset (Fin (n + 1) →₀ ℕ)) (u : Fin (n + 1) →�
     rw [mem_J, key_apply_c hic, mv_key hic] at hj'
     refine ⟨key i c u, ⟨mv i c u j', hj'.2, key_mv hic u j' hj'.1⟩, u i, hu, ?_⟩
     rw [mv_key hic, mv_self hic]
-
-theorem comp_mono {A A' : Finset (Fin (n + 1) →₀ ℕ)} (h : A ⊆ A') : comp i c A ⊆ comp i c A' :=
-  fun u hu => by
-    rw [mem_comp_iff hic] at hu ⊢
-    exact hu.trans_le (Finset.card_le_card (J_mono i c h _))
-
-theorem comp_step_mem {A : Finset (Fin (n + 1) →₀ ℕ)} {u : Fin (n + 1) →₀ ℕ} (hu : u ∈ comp i c A)
-    (h1 : 1 ≤ u i) : u - Finsupp.single i 1 + Finsupp.single c 1 ∈ comp i c A := by
-  rw [mem_comp_iff hic] at hu
-  rw [sub_add_eq_mv hic u h1, mem_comp_iff hic, mv_apply_i, mv_key hic, key_mv hic u _ (by omega)]
-  omega
 
 theorem sum_biUnion_mv (K : Finset (Fin (n + 1) →₀ ℕ)) (hK : ∀ m ∈ K, key i c m = m)
     (S : (Fin (n + 1) →₀ ℕ) → Finset ℕ) (hS : ∀ m ∈ K, ∀ j ∈ S m, j ≤ m i + m c)
@@ -1017,92 +997,6 @@ namespace MacaulayRed
 
 def top (d a : ℕ) : ℕ := Nat.findGreatest (fun k => k.choose (d + 1) ≤ a) (a + d + 1)
 def rem (d a : ℕ) : ℕ := a - (top d a).choose (d + 1)
-
-theorem macaulayPow_zero (a : ℕ) : Nat.macaulayPow 0 a = 0 := by simp [Nat.macaulayPow]
-
-theorem macaulayPow_succ (d a : ℕ) :
-    Nat.macaulayPow (d + 1) a = (top d a + 1).choose (d + 2) + Nat.macaulayPow d (rem d a) := by
-  rw [Nat.macaulayPow]; rfl
-
-theorem sub_le_choose (d : ℕ) : ∀ k : ℕ, k - d ≤ k.choose (d + 1)
-  | 0 => by simp
-  | k + 1 => by
-      rw [Nat.choose_succ_succ']
-      have ih := sub_le_choose d k
-      rcases lt_or_ge k d with h | h
-      · have : k + 1 - d = 0 := by omega
-        omega
-      · have hpos : 1 ≤ k.choose d := Nat.choose_pos h
-        omega
-
-theorem choose_top_le (d a : ℕ) : (top d a).choose (d + 1) ≤ a :=
-  Nat.findGreatest_spec (P := fun k => k.choose (d + 1) ≤ a) (Nat.zero_le _) (by simp)
-
-theorem lt_choose_of_top_lt (d a : ℕ) {k : ℕ} (hk : top d a < k) : a < k.choose (d + 1) := by
-  rcases le_or_gt k (a + d + 1) with h | h
-  · have := Nat.findGreatest_is_greatest (P := fun k => k.choose (d + 1) ≤ a) hk h
-    simpa using this
-  · have := sub_le_choose d k
-    omega
-
-theorem lt_choose_top_succ (d a : ℕ) : a < (top d a + 1).choose (d + 1) :=
-  lt_choose_of_top_lt d a (Nat.lt_succ_self _)
-
-theorem top_lt_of_lt_choose (d a k : ℕ) (h : a < k.choose (d + 1)) : top d a < k := by
-  by_contra h'
-  push Not at h'
-  have : k.choose (d + 1) ≤ (top d a).choose (d + 1) := Nat.choose_le_choose _ h'
-  have := choose_top_le d a
-  omega
-
-theorem le_top_of_choose_le (d a k : ℕ) (h : k.choose (d + 1) ≤ a) : k ≤ top d a := by
-  by_contra h'
-  push Not at h'
-  have := lt_choose_of_top_lt d a h'
-  omega
-
-theorem rem_add_choose (d a : ℕ) : rem d a + (top d a).choose (d + 1) = a := by
-  unfold rem; have := choose_top_le d a; omega
-
-theorem rem_lt (d a : ℕ) : rem d a < (top d a).choose d := by
-  have h := lt_choose_top_succ d a
-  rw [Nat.choose_succ_succ'] at h
-  unfold rem; have := choose_top_le d a; omega
-
-theorem macaulayPow_lt_choose : ∀ (d m r : ℕ), r < m.choose d →
-    Nat.macaulayPow d r < (m + 1).choose (d + 1)
-  | 0, m, r, _ => by simp [macaulayPow_zero]
-  | d + 1, m, r, h => by
-      rw [macaulayPow_succ]
-      show _ < (m + 1).choose (d + 2)
-      have hK : top d r < m := top_lt_of_lt_choose d r m h
-      have hrem : Nat.macaulayPow d (rem d r) < (top d r + 1).choose (d + 1) :=
-        macaulayPow_lt_choose d (top d r) (rem d r) (rem_lt d r)
-      have h1 : (top d r + 1).choose (d + 2) + (top d r + 1).choose (d + 1) =
-          (top d r + 2).choose (d + 2) := by
-        rw [Nat.choose_succ_succ' (top d r + 1) (d + 1), add_comm]
-      have h2 : (top d r + 2).choose (d + 2) ≤ (m + 1).choose (d + 2) :=
-        Nat.choose_le_choose _ (by omega)
-      omega
-
-theorem macaulayPow_mono : ∀ (d : ℕ) {a b : ℕ}, a ≤ b → Nat.macaulayPow d a ≤ Nat.macaulayPow d b
-  | 0, a, b, _ => by simp [macaulayPow_zero]
-  | d + 1, a, b, h => by
-      have ht : top d a ≤ top d b := le_top_of_choose_le d b _ ((choose_top_le d a).trans h)
-      rcases ht.eq_or_lt with ht | ht
-      · rw [macaulayPow_succ, macaulayPow_succ, ht]
-        have hr : rem d a ≤ rem d b := by
-          have ha := rem_add_choose d a; have hb := rem_add_choose d b; rw [ht] at ha; omega
-        have := macaulayPow_mono d hr
-        omega
-      ·
-        have h1 : Nat.macaulayPow (d + 1) a < (top d a + 1 + 1).choose (d + 1 + 1) :=
-          macaulayPow_lt_choose (d + 1) (top d a + 1) a (lt_choose_top_succ d a)
-        have h2 : (top d a + 1 + 1).choose (d + 1 + 1) ≤ (top d b + 1).choose (d + 1 + 1) :=
-          Nat.choose_le_choose _ (by omega)
-        have h3 : (top d b + 1).choose (d + 1 + 1) ≤ Nat.macaulayPow (d + 1) b := by
-          rw [macaulayPow_succ]; exact Nat.le_add_right _ _
-        omega
 
 open MvPolynomial AlgebraicGeometry.HilbertFunctor
 open scoped MonomialOrder

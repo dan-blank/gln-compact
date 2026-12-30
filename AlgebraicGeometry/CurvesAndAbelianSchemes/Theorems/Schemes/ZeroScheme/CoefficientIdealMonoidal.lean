@@ -118,15 +118,6 @@ lemma coord_smul_gen (τ : M.restrict U.ι ≅ 𝟙_ (U : Scheme.{u}).Modules) (
   rw [h3] at h2
   exact h2.symm
 
-variable {U} in
-
-lemma localCoeff_eq_mul (τ : M.restrict U.ι ≅ 𝟙_ (U : Scheme.{u}).Modules)
-    (φ : M.restrict U.ι ⟶ 𝟙_ (U : Scheme.{u}).Modules) (V : (U : Scheme.{u}).Opens) :
-    cf s φ V = cf s τ.hom V * coord φ V (gen τ V) := by
-  unfold cf
-  conv_lhs => rw [← coord_smul_gen τ V (sAt s U V)]
-  exact coord_smul φ V _ _
-
 variable {U}
 
 lemma image_preimage_eq_of_le {W : X.Opens} (hW : W ≤ U) : U.ι ''ᵁ (U.ι ⁻¹ᵁ W) = W := by

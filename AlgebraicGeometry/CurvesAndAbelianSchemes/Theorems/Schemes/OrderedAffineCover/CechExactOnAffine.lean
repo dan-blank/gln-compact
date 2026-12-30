@@ -49,13 +49,6 @@ theorem altIdx_eq_of_altImg {i : ℕ} {s t : K.Idx i}
   exact (Finset.orderEmbOfFin_unique (card_altImg K s)
     (fun k => h ▸ Finset.mem_image_of_mem _ (Finset.mem_univ k)) t.2).symm
 
-theorem altOpen_eq_biInf {i : ℕ} (s : K.Idx i) :
-    K.inter s = ⨅ j ∈ altImg K s, K.U j := by
-  refine le_antisymm (le_iInf₂ fun j hj => ?_) (le_iInf fun k => biInf_le _
-    (Finset.mem_image_of_mem _ (Finset.mem_univ k)))
-  obtain ⟨k, -, rfl⟩ := Finset.mem_image.mp hj
-  exact iInf_le _ k
-
 theorem altImg_altFace {i : ℕ} (s : K.Idx (i + 1))
     (j : Fin (i + 2)) :
     altImg K (K.face s j)
@@ -78,12 +71,6 @@ theorem altImg_altOfFinset {i : ℕ} (T : Finset K.ι) (hT : T.card = i + 1) :
     altImg K (altOfFinset K T hT) = T :=
   Finset.image_orderEmbOfFin_univ T hT
 
-theorem altImg_deg0 (σ : K.Idx 0) :
-    altImg K σ = {σ.1 0} := by
-  refine Finset.eq_singleton_iff_unique_mem.mpr
-    ⟨Finset.mem_image_of_mem _ (Finset.mem_univ 0), fun x hx => ?_⟩
-  obtain ⟨j, -, hj⟩ := Finset.mem_image.mp hx; rw [← hj, Fin.fin_one_eq_zero j]
-
 def altPos {i : ℕ} (s : K.Idx i) (j : K.ι)
     (hj : j ∈ altImg K s) : Fin (i + 1) :=
   ((altImg K s).orderIsoOfFin (card_altImg K s)).symm ⟨j, hj⟩
@@ -93,10 +80,6 @@ theorem altIdx_val_altPos {i : ℕ} (s : K.Idx i)
     s.1 (altPos K s j hj) = j := by
   rw [altIdx_canonical K s, ← Finset.coe_orderIsoOfFin_apply,
     altPos, OrderIso.apply_symm_apply]
-
-theorem altPos_val {i : ℕ} (s : K.Idx i) (p : Fin (i + 1)) :
-    altPos K s (s.1 p) (Finset.mem_image_of_mem _ (Finset.mem_univ p)) = p :=
-  s.2.injective (altIdx_val_altPos K s (s.1 p) _)
 
 def altInsert {i : ℕ} (s : K.Idx i) (j : K.ι)
     (hj : j ∉ altImg K s) : K.Idx (i + 1) :=
@@ -152,30 +135,6 @@ theorem altFace_altPos {i : ℕ} (σ : K.Idx (i + 1))
   unfold insPos
   exact altPos_congr K
     (altInsert_altFace_altPos K σ j hj hjp) j _ hj
-
-theorem altFace_altInsert_ne {i : ℕ} (s : K.Idx (i + 1))
-    (j : K.ι) (hj : j ∉ altImg K s)
-    (k : Fin (i + 3)) (hk : k ≠ insPos K s j hj) :
-    ∃ (p : Fin (i + 2)) (hjp : j ∉ altImg K (K.face s p)),
-      K.face (altInsert K s j hj) k
-        = altInsert K (K.face s p) j hjp
-      ∧ (altInsert K s j hj).1 k = s.1 p := by
-  set m := (altInsert K s j hj).1 k with hm_def
-  have hmne : m ≠ j := fun heq => hk ((altInsert K s j hj).2.injective
-    (heq.trans (altInsert_val_insertPos K s j hj).symm))
-  have hmem : m ∈ altImg K s := by
-    have : m ∈ altImg K (altInsert K s j hj) :=
-      Finset.mem_image_of_mem _ (Finset.mem_univ k)
-    rw [altImg_altInsert] at this
-    exact (Finset.mem_insert.mp this).resolve_left hmne
-  refine ⟨altPos K s m hmem, ?_, ?_, ?_⟩
-  · rw [altImg_altFace, altIdx_val_altPos]
-    exact fun h => hj (Finset.mem_of_mem_erase h)
-  · apply altIdx_eq_of_altImg
-    rw [altImg_altFace, altImg_altInsert,
-      altImg_altInsert, altImg_altFace,
-      altIdx_val_altPos, Finset.erase_insert_of_ne hmne.symm]
-  · exact (altIdx_val_altPos K s m hmem).symm
 
 end AltImg
 
@@ -409,58 +368,6 @@ def hAug :
   (Scheme.OrderedAffineCoverOf.res π (altOpen_idx0 K i₀ hi₀).ge).comp
     (LinearMap.proj (idx0 K i₀))
 
-theorem htpy_rel₀ :
-    letI := Scheme.OrderedAffineCoverOf.moduleSections π
-    (htpy π K i₀ hi₀ 0 ∘ₗ K.d π 0
-        + K.aug π ∘ₗ hAug π K i₀ hi₀ = LinearMap.id)
-      ∧ hAug π K i₀ hi₀ ∘ₗ K.aug π = LinearMap.id := by
-  let := Scheme.OrderedAffineCoverOf.moduleSections π
-  have hone : ∀ (a : Fin 2), (a : ℕ) + ((a.succAbove 0 : Fin 2) : ℕ) = 1 := by decide
-  have hle_idx0 : ∀ (σ : K.Idx 0),
-      K.inter σ ≤ K.inter (idx0 K i₀) :=
-    fun σ => (K.inter_le_base σ).trans (altOpen_idx0 K i₀ hi₀).ge
-  refine ⟨LinearMap.ext fun z => funext fun σ => ?_, LinearMap.ext fun w => ?_⟩
-  · simp only [LinearMap.add_apply, LinearMap.comp_apply, LinearMap.id_apply, Pi.add_apply,
-      Scheme.OrderedAffineCoverOf.aug, hAug, LinearMap.pi_apply, LinearMap.proj_apply,
-      Scheme.OrderedAffineCoverOf.res_apply, res_res]
-    by_cases hσ : i₀ ∈ altImg K σ
-    ·
-      have hσ0 : σ.1 0 = i₀ := by
-        obtain ⟨j, -, hj⟩ := Finset.mem_image.mp hσ; rwa [Fin.fin_one_eq_zero j] at hj
-      have hσeq : σ = idx0 K i₀ :=
-        Subtype.ext (funext fun j => by rw [Fin.fin_one_eq_zero j]; exact hσ0)
-      rw [htpy_apply, dite_eq_left hσ, zero_add,
-        altC_at_eq z hσeq.symm (hle_idx0 σ) le_rfl, res_refl]
-    ·
-      rw [htpy_apply, dite_eq_right hσ, Scheme.OrderedAffineCoverOf.d_apply,
-        Fin.sum_univ_succAbove _ (insPos K σ i₀ hσ), Fin.sum_univ_one,
-        map_add, smul_add, map_zsmul, smul_smul, ← pow_add, Even.neg_one_pow ⟨_, rfl⟩, one_smul,
-        res_res,
-        altC_at_eq z (altFace_altInsert_insertPos K σ i₀ hσ) _ le_rfl,
-        res_refl,
-        map_zsmul, smul_smul, ← pow_add, hone, pow_one, neg_one_smul,
-        res_res]
-
-      have hne : i₀ ≠ σ.1 0 := fun h =>
-        hσ (altImg_deg0 K σ ▸ Finset.mem_singleton.mpr h)
-      have hface0 : K.face (altInsert K σ i₀ hσ)
-          ((insPos K σ i₀ hσ).succAbove 0) = idx0 K i₀ := by
-        apply altIdx_eq_of_altImg
-        have hval0 : (altInsert K σ i₀ hσ).1
-            ((insPos K σ i₀ hσ).succAbove 0) = σ.1 0 :=
-          congrFun (congrArg Subtype.val
-            (altFace_altInsert_insertPos K σ i₀ hσ)) 0
-        rw [altImg_altFace, altImg_altInsert, hval0,
-          altImg_deg0, altImg_deg0,
-          Finset.erase_insert_of_ne hne]
-        simp only [Finset.erase_singleton, ite_eq_left rfl, Finset.insert_empty]
-        rfl
-      rw [altC_at_eq z hface0 _ (hle_idx0 σ)]
-      abel
-  · simp only [LinearMap.comp_apply, LinearMap.id_apply, hAug,
-      Scheme.OrderedAffineCoverOf.aug, LinearMap.pi_apply, LinearMap.proj_apply,
-      Scheme.OrderedAffineCoverOf.res_apply, res_res, res_refl]
-
 theorem wholeSpace_exact (i : ℕ) :
     letI := Scheme.OrderedAffineCoverOf.moduleSections π
     LinearMap.ker (K.d π (i + 1))
@@ -474,23 +381,6 @@ theorem wholeSpace_exact (i : ℕ) :
       LinearMap.mem_ker.mp hz, map_zero, add_zero] at this
     exact this.symm
   exact ⟨_, this.symm⟩
-
-theorem wholeSpace_exact₀ :
-    letI := Scheme.OrderedAffineCoverOf.moduleSections π
-    LinearMap.ker (K.d π 0) = LinearMap.range (K.aug π) := by
-  let := Scheme.OrderedAffineCoverOf.moduleSections π
-  obtain ⟨hrel, hid⟩ := htpy_rel₀ π K i₀ hi₀
-  refine le_antisymm (fun z hz => ?_) ?_
-  · have := LinearMap.congr_fun hrel z
-    simp only [LinearMap.add_apply, LinearMap.comp_apply, LinearMap.id_apply,
-      LinearMap.mem_ker.mp hz, map_zero, zero_add] at this
-    exact ⟨_, this⟩
-  · rintro _ ⟨w, rfl⟩
-    refine LinearMap.mem_ker.mpr (funext fun τ => ?_)
-    rw [Scheme.OrderedAffineCoverOf.d_apply, Fin.sum_univ_two]
-    simp only [Scheme.OrderedAffineCoverOf.aug, LinearMap.pi_apply, Scheme.OrderedAffineCoverOf.res_apply,
-      res_res, Fin.val_zero, Fin.val_one, pow_zero, pow_one, one_smul,
-      neg_one_smul, Pi.zero_apply, add_neg_cancel]
 
 end WholeSpace
 

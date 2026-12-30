@@ -24,29 +24,16 @@ def lSpaceOn (S : Set (Place K F)) (D : Divisor K F) : Submodule K F where
 theorem mem_lSpaceOn_iff {S : Set (Place K F)} {D : Divisor K F} {f : F} :
     f ∈ lSpaceOn S D ↔ ∀ v ∈ S, v.adicValuation f ≤ exp (D v) := Iff.rfl
 
-theorem mem_lSpaceOn_iff_ord {S : Set (Place K F)} {D : Divisor K F} {f : F} :
-    f ∈ lSpaceOn S D ↔ ∀ v ∈ S, f = 0 ∨ -D v ≤ v.ord f :=
-  forall₂_congr fun v _ => v.adicValuation_le_exp_iff
-
 @[simp] theorem lSpaceOn_univ (D : Divisor K F) :
     lSpaceOn (Set.univ : Set (Place K F)) D = riemannRochSpace D := by
   ext f
   exact ⟨fun h v => h v (Set.mem_univ v), fun h v _ => h v⟩
-
-@[simp] theorem lSpaceOn_empty (D : Divisor K F) :
-    lSpaceOn (∅ : Set (Place K F)) D = ⊤ := by
-  ext f
-  simp [mem_lSpaceOn_iff]
 
 theorem lSpaceOn_anti {S₀ S₁ : Set (Place K F)} (h : S₀ ⊆ S₁) (D : Divisor K F) :
     lSpaceOn S₁ D ≤ lSpaceOn S₀ D := fun _ hf v hv => hf v (h hv)
 
 theorem riemannRochSpace_le_lSpaceOn (S : Set (Place K F)) (D : Divisor K F) :
     riemannRochSpace D ≤ lSpaceOn S D := fun _ hf v _ => hf v
-
-theorem lSpaceOn_mono {D E : Divisor K F} (hDE : D ≤ E) (S : Set (Place K F)) :
-    lSpaceOn S D ≤ lSpaceOn S E := fun _ hf v hv =>
-  (hf v hv).trans (exp_le_exp.mpr (hDE v))
 
 theorem lSpaceOn_union (S₀ S₁ : Set (Place K F)) (D : Divisor K F) :
     lSpaceOn (S₀ ∪ S₁) D = lSpaceOn S₀ D ⊓ lSpaceOn S₁ D := by
@@ -59,16 +46,6 @@ theorem lSpaceOn_inf_eq_of_cover {S₀ S₁ : Set (Place K F)} (hcover : S₀ �
     (D : Divisor K F) :
     lSpaceOn S₀ D ⊓ lSpaceOn S₁ D = riemannRochSpace D := by
   rw [← lSpaceOn_union, hcover, lSpaceOn_univ]
-
-theorem lSpaceOn_eq_iInf_singleton (S : Set (Place K F)) (D : Divisor K F) :
-    lSpaceOn S D = ⨅ v ∈ S, lSpaceOn {v} D := by
-  ext f
-  simp only [mem_lSpaceOn_iff, Submodule.mem_iInf, Set.mem_singleton_iff, forall_eq]
-
-theorem mem_lSpaceOn_singleton_iff {v : Place K F} {D : Divisor K F} {f : F} :
-    f ∈ lSpaceOn {v} D ↔ f = 0 ∨ -D v ≤ v.ord f := by
-  rw [mem_lSpaceOn_iff_ord]
-  simp
 
 @[reducible] def cechSections (S₀ S₁ : Set (Place K F)) (D : Divisor K F) :
     TwoChartCech.Sections (TwoChartCech.Cover.trivial K) :=

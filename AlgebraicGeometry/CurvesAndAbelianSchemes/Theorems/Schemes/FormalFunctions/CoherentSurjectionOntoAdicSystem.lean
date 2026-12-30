@@ -90,11 +90,6 @@ def CoordinatePowerSection (a : Fin (r + 1)) (U : P.Opens) : twistObj q ι d U :
     (CoordinatePowerSection ι q d a U).val k = restrictFun (inf_le_right : U ⊓ pullbackChart ι k ≤ pullbackChart ι k) (frameUnit ι k a) ^ d :=
   rfl
 
-theorem res_coordinatePowerSection (a : Fin (r + 1)) {U U' : P.Opens} (h : U ≤ U') :
-    (twist q ι d).res h (CoordinatePowerSection ι q d a U') = CoordinatePowerSection ι q d a U := by
-  refine twistObj.ext (funext fun k => ?_)
-  rw [twist_res_val, coordinatePowerSection_val, coordinatePowerSection_val, map_pow, restrictFun_restrictFun]
-
 abbrev Src (n m : ℕ) : OModulePresheaf q := ((unit q).pow (n + 1)).pow m
 
 abbrev Tgt : OModulePresheaf q := (((twist q ι d).pow (r + 1)).pow (r + 1)).pow m
@@ -217,10 +212,6 @@ theorem liftE_evE (j : Fin (r + 1)) (W : P.Opens) (hW : W ≤ pullbackChart ι j
   refine Subtype.ext (funext fun l => funext fun i => ?_)
   change cf (liftE q d m j W hW (evE j W hW e)) l i = cf e l i
   rw [liftE_val, evE_apply, ← ker_comp hW e l i]
-
-theorem evE_surjective (j : Fin (r + 1)) (W : P.Opens) (hW : W ≤ pullbackChart ι j) :
-    Function.Surjective (evE (ι := ι) (q := q) (d := d) (m := m) j W hW) :=
-  fun c => ⟨liftE q d m j W hW c, evE_liftE j W hW c⟩
 
 variable (q d m) in
 

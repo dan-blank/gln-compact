@@ -326,30 +326,6 @@ def modelEquiv (hf : Function.Surjective f)
         (ker_eq_map_map J₀ f hJ)).trans
       (Ideal.quotientKerAlgEquivOfSurjective hf))
 
-theorem modelEquiv_tmul_mk (hf : Function.Surjective f)
-    (hJ : J₀.map (MvPolynomial.map (algebraMap R₀ A)) = RingHom.ker f)
-    (a : A) (g₀ : MvPolynomial (Fin n) R₀) :
-    modelEquiv J₀ f hf hJ (a ⊗ₜ Ideal.Quotient.mk J₀ g₀)
-      = algebraMap A B a * f (MvPolynomial.map (algebraMap R₀ A) g₀) := by
-  change Ideal.quotientKerAlgEquivOfSurjective hf
-      (Ideal.quotientEquivAlg _ _ (MvPolynomial.algebraTensorAlgEquiv (σ := Fin n) R₀ A)
-        (ker_eq_map_map J₀ f hJ)
-        (Algebra.TensorProduct.tensorQuotientEquiv (R := R₀) A (MvPolynomial (Fin n) R₀) A J₀
-          (a ⊗ₜ Ideal.Quotient.mk J₀ g₀))) = _
-  rw [Algebra.TensorProduct.tensorQuotientEquiv_apply_tmul]
-  change Ideal.quotientKerAlgEquivOfSurjective hf
-      (Ideal.quotientEquivAlg _ _ (MvPolynomial.algebraTensorAlgEquiv (σ := Fin n) R₀ A)
-        (ker_eq_map_map J₀ f hJ) (Ideal.Quotient.mk _ (a ⊗ₜ g₀))) = _
-  rw [Ideal.quotientEquivAlg_mk, Ideal.quotientKerAlgEquivOfSurjective_mk,
-    MvPolynomial.algebraTensorAlgEquiv_tmul, map_smul, Algebra.smul_def]
-
-theorem modelEquiv_one_tmul_mk (hf : Function.Surjective f)
-    (hJ : J₀.map (MvPolynomial.map (algebraMap R₀ A)) = RingHom.ker f)
-    (g₀ : MvPolynomial (Fin n) R₀) :
-    modelEquiv J₀ f hf hJ (1 ⊗ₜ Ideal.Quotient.mk J₀ g₀)
-      = f (MvPolynomial.map (algebraMap R₀ A) g₀) := by
-  rw [modelEquiv_tmul_mk, map_one, one_mul]
-
 end Model
 
 section MapSpan
@@ -1323,10 +1299,6 @@ def goodIdeal {n : ℕ} (r c : Fin n → B) : Ideal B where
     · dsimp only; rw [hd.2 j l]; ring
     · simp only [smul_eq_mul, mul_assoc, hu, Finset.mul_sum]
       exact Finset.sum_congr rfl fun l _ => by ring
-
-lemma mem_goodIdeal_iff {n : ℕ} (r c : Fin n → B) (u : B) :
-    u ∈ goodIdeal r c ↔ ∃ d : Fin n → Fin n → B, IsAlt d ∧ ∀ j, u * c j = ∑ l, r l * d j l :=
-  Iff.rfl
 
 lemma self_mem_goodIdeal {n : ℕ} (r c : Fin n → B) (hc : ∑ j, r j * c j = 0) (l : Fin n) :
     r l ∈ goodIdeal r c := by

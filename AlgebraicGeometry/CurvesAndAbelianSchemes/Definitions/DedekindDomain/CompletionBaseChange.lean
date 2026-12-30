@@ -57,16 +57,6 @@ theorem Pi.semialgHomPi_apply {I J : Type*} {R S : Type*} (f : I → Type*)
     (a : (j : J) → g j) (i : I) :
     Pi.semialgHomPi _ _ p a i = p i (a (r i)) := rfl
 
-def AlgEquiv.piCongrFiberwise {α : Type*} {β : Type*} {R : Type*} {γ₁ : α → Type*} {γ₂ : β → Type*}
-    {f : α → β} [CommSemiring R] [(a : α) → Semiring (γ₁ a)] [(b : β) → Semiring (γ₂ b)]
-    [(a : α) → Algebra R (γ₁ a)] [(b : β) → Algebra R (γ₂ b)]
-    (e : (b : β) → ((x : { x : α // f x = b }) → γ₁ x.1) ≃ₐ[R] γ₂ b) :
-    ((a : α) → γ₁ a) ≃ₐ[R] ((b : β) → γ₂ b) where
-  __ := Equiv.piCongrFiberwise fun _ => (e _).toEquiv
-  map_add' _ _ := by funext b; simp [← Pi.add_def]
-  map_mul' _ _ := by funext b; simp [← Pi.mul_def]
-  commutes' r := by funext b; simp [← (e b).commutes' r, Pi.algebraMap_def]
-
 section
 open scoped TensorProduct
 variable {R S : Type*} [CommSemiring R] [CommSemiring S] {φ : R →+* S}
@@ -88,12 +78,6 @@ theorem SemialgHom.baseChange_of_algebraMap_tmul [Semiring A] [Algebra R S] [Alg
     [Semiring B] [Algebra S B] (ψ : A →ₛₐ[algebraMap R S] B) (s : S) (a : A) :
     ψ.baseChange_of_algebraMap (s ⊗ₜ[R] a) = algebraMap _ _ s * ψ a := by
   simp [baseChange_of_algebraMap, SemialgHom.toLinearMap_eq_coe, Algebra.ofId_apply]
-
-@[simp]
-theorem SemialgHom.baseChange_of_algebraMap_tmul_right [Semiring A] [Algebra R S] [Algebra R A]
-    [Semiring B] [Algebra S B] (ψ : A →ₛₐ[algebraMap R S] B) (a : A) :
-    ψ.baseChange_of_algebraMap (1 ⊗ₜ[R] a) = ψ a := by
-  simp [baseChange_of_algebraMap, SemialgHom.toLinearMap_eq_coe]
 
 @[simp]
 theorem SemialgHom.baseChange_of_algebraMap_tmul_left [Semiring A] [Algebra R S] [Algebra R A]
@@ -1098,23 +1082,6 @@ noncomputable def baseChangeContinuousAlgEquiv :
   IsModuleTopology.continuousAlgEquivOfIsBiscalar (v.adicCompletion K)
     (baseChangeAlgEquiv K L B v)
 
-noncomputable def integerBaseChangeLinearEquiv :
-    B ⊗[A] v.adicCompletion K ≃ₗ[B] ∀ w : v.Extension B, w.1.adicCompletion L :=
-  (linearEquivTensorProductModuleLeft A K L B (v.adicCompletion K)).symm.trans
-    ((baseChangeAlgEquiv K L B v).toLinearEquiv.restrictScalars B)
-
-@[simp]
-lemma integerBaseChangeLinearEquiv_tmul_apply (b x) :
-    integerBaseChangeLinearEquiv K L B v (b ⊗ₜ[A] x) w =
-      algebraMap B _ b * algebraMap _ _ x := by
-  rw [integerBaseChangeLinearEquiv, LinearEquiv.trans_apply,
-    linearEquivTensorProductModuleLeft_symm_tmul]
-  rfl
-
-noncomputable def integerSubmodule (v : HeightOneSpectrum A) : Submodule A (adicCompletion K v) :=
-  let s : Submodule (adicCompletionIntegers K v) _ := (adicCompletionIntegers K v).toSubmodule
-  s.restrictScalars A
-
 end adicCompletion
 
 namespace adicCompletionIntegers
@@ -1139,23 +1106,5 @@ namespace adicCompletion
 open Extension
 
 variable [FiniteDimensional K L] [Module.Finite A B]
-
-attribute [local instance 9999] SMulCommClass.of_commMonoid TensorProduct.isScalarTower_left
-  IsScalarTower.right in
-theorem integerBaseChangeLinearEquiv_bijOn (v : HeightOneSpectrum A) :
-    Set.BijOn (integerBaseChangeLinearEquiv K L B v)
-      (Set.range (adicCompletionIntegers.tensorCoe K B v))
-      (Submodule.pi Set.univ fun (w : Extension B v) ↦ integerSubmodule L w.val) := by
-  suffices h : ((integerBaseChangeLinearEquiv K L B v) ''
-      (LinearMap.range (adicCompletionIntegers.tensorCoe K B v))) =
-      Submodule.pi .univ fun (w : Extension B v) ↦ (integerSubmodule L w.val).restrictScalars A from
-    h ▸ Equiv.bijOn_image (integerBaseChangeLinearEquiv K L B v).toEquiv
-  apply Eq.trans _ (range_baseChange_comp_tensorAdicCompletionTo_eq_pi K L B v)
-  rw [LinearMap.coe_range, ← Set.range_comp, ← LinearEquiv.coe_toLinearMap, ← LinearMap.coe_comp]
-  rw [← AlgHom.coe_restrictScalars' B (baseChange K L B v), ← AlgHom.coe_comp,
-    ← AlgHom.coe_toLinearMap]
-  congr
-  ext
-  simp [baseChange_tmul_apply]
 
 end IsDedekindDomain.HeightOneSpectrum.adicCompletion

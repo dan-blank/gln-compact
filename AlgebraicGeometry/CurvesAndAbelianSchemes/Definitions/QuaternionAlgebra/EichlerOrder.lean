@@ -73,13 +73,6 @@ theorem IsEichlerOrder.isOrder {Λ : Submodule ℤ ℍ[ℚ, a, b]} {N : ℕ} (h 
   obtain ⟨Λ₁, Λ₂, h₁, h₂, rfl, -⟩ := h
   exact h₁.isOrder.inf h₂.isOrder
 
-theorem IsEichlerOrder.exists_le_isMaximalOrder {Λ : Submodule ℤ ℍ[ℚ, a, b]} {N : ℕ}
-    (h : IsEichlerOrder Λ N) :
-    ∃ Λ₁ : Submodule ℤ ℍ[ℚ, a, b], IsMaximalOrder Λ₁ ∧ Λ ≤ Λ₁ ∧
-      Λ.toAddSubgroup.relIndex Λ₁.toAddSubgroup = N := by
-  obtain ⟨Λ₁, Λ₂, h₁, -, rfl, hN⟩ := h
-  exact ⟨Λ₁, h₁, inf_le_left, hN⟩
-
 variable (a b) in
 
 def IsDefiniteRamifiedExactlyAt (q : ℕ) : Prop :=

@@ -912,12 +912,6 @@ open AlgebraicGeometry.OModulePresheaf AlgebraicGeometry.Scheme.OrderedAffineCov
 
 variable {R : Type u} [CommRing R] {V : Scheme.{u}} {π : V ⟶ Spec (CommRingCat.of R)}
 
-theorem orderedRestrict_orderedDifferential (F : OModulePresheaf π) (K : V.OrderedAffineCover) (n : ℕ) (c : F.orderedCochain K n) :
-    F.orderedCochainRestriction K (n + 1) (F.od K n c) = F.d K n (F.orderedCochainRestriction K n c) := by
-  funext s
-  rw [orderedCochainRestrict_apply, orderedCochainDiff_apply, d_apply]
-  rfl
-
 theorem orderedRestrict_orderedExtend (F : OModulePresheaf π) (K : V.OrderedAffineCover) (n : ℕ) (z : F.cochain K n) :
     F.orderedCochainRestriction K n (F.orderedCochainExtension K n z) = z := by
   funext s
@@ -930,85 +924,7 @@ theorem orderedRestrict_orderedExtend (F : OModulePresheaf π) (K : V.OrderedAff
   rw [orderedCochainRestrict_apply, orderedCochainExtend_apply_of_injective _ _ _ _ _ hinj, key _ hs, hsort, Equiv.Perm.sign_refl, Units.val_one,
     one_smul]
 
-theorem ores_orderedCup (F : OModulePresheaf π) (K : V.OrderedAffineCover) (a b n : ℕ) (hn : a + b = n)
-    (α : (OModulePresheaf.unit π).orderedCochain K a) (β : F.orderedCochain K b) :
-    F.orderedCochainRestriction K n (F.orderedCup K a b n hn α β) = F.cup K a b n hn ((OModulePresheaf.unit π).orderedCochainRestriction K a α) (F.orderedCochainRestriction K b β) := by
-  funext s
-  rfl
-
 variable {R' : Type u} [CommRing R'] {X Y : Scheme.{u}}
-
-theorem ores_orderedUnitPullback_oext
-    (πX : X ⟶ Spec (CommRingCat.of R')) (πY : Y ⟶ Spec (CommRingCat.of R))
-    (h : X ⟶ Y) (𝒲 : X.OrderedAffineCover) (𝒦 : Y.OrderedAffineCover) (lam : 𝒲.ι → 𝒦.ι)
-    (hlam : ∀ w, 𝒲.U w ≤ h ⁻¹ᵁ 𝒦.U (lam w)) (n : ℕ) (z : (OModulePresheaf.unit πY).cochain 𝒦 n) :
-    (OModulePresheaf.unit πX).orderedCochainRestriction 𝒲 n
-        (OModulePresheaf.orderedUnitPullback (πX := πX) h 𝒲 𝒦 lam hlam n ((OModulePresheaf.unit πY).orderedCochainExtension 𝒦 n z)) =
-      OModulePresheaf.unitPullback (πX := πX) h 𝒲 𝒦 lam hlam n z := by
-  classical
-  funext s
-  rw [orderedCochainRestrict_apply, orderedUnitPullback_apply]
-  by_cases hinj : Function.Injective (lam ∘ s.1)
-  · rw [orderedCochainExtend_apply_of_injective _ _ _ _ _ hinj, unitPullback_apply_of_injective _ _ _ _ _ _ _ _ hinj]
-    change (X.presheaf.map (homOfLE (𝒲.orderedInter_le_preimage_orderedInter_comp h 𝒦 lam hlam s.1)).op).hom
-        ((h.app (𝒦.orderedInter (lam ∘ s.1))).hom
-          (((Equiv.Perm.sign (Tuple.sort (lam ∘ s.1)) : ℤˣ) : ℤ) •
-            (show Γ(Y, 𝒦.orderedInter (lam ∘ s.1)) from
-              (Y.presheaf.map (homOfLE (𝒦.orderedInter_le_inter_orderedSort (lam ∘ s.1) hinj)).op).hom (z (𝒦.orderedSort (lam ∘ s.1) hinj))))) = _
-    rw [map_zsmul, map_zsmul]
-    congr 1
-    change ((Y.presheaf.map (homOfLE (𝒦.orderedInter_le_inter_orderedSort (lam ∘ s.1) hinj)).op ≫
-        h.appLE (𝒦.orderedInter (lam ∘ s.1)) (𝒲.orderedInter s.1) (𝒲.orderedInter_le_preimage_orderedInter_comp h 𝒦 lam hlam s.1))).hom
-        (z (𝒦.orderedSort (lam ∘ s.1) hinj)) =
-      (h.appLE (𝒦.inter (𝒲.sortIdx 𝒦 lam s hinj)) (𝒲.inter s) (𝒲.inter_le_preimage_inter_sortIdx h 𝒦 lam hlam s hinj)).hom
-        (z (𝒲.sortIdx 𝒦 lam s hinj))
-    rw [Scheme.Hom.map_appLE]
-    rfl
-  · rw [orderedCochainExtend_apply_of_not_injective _ _ _ _ _ hinj, unitPullback_apply_of_not_injective _ _ _ _ _ _ _ _ hinj]
-    change (X.presheaf.map _).hom ((h.app _).hom (0 : Γ(Y, 𝒦.orderedInter (lam ∘ s.1)))) = (0 : Γ(X, 𝒲.inter s))
-    rw [map_zero, map_zero]
-
-theorem od_orderedUnitPullback
-    (πX : X ⟶ Spec (CommRingCat.of R')) (πY : Y ⟶ Spec (CommRingCat.of R))
-    (h : X ⟶ Y) (𝒲 : X.OrderedAffineCover) (𝒦 : Y.OrderedAffineCover) (lam : 𝒲.ι → 𝒦.ι)
-    (hlam : ∀ w, 𝒲.U w ≤ h ⁻¹ᵁ 𝒦.U (lam w)) (n : ℕ) (c : (OModulePresheaf.unit πY).orderedCochain 𝒦 n) :
-    (OModulePresheaf.unit πX).od 𝒲 n (OModulePresheaf.orderedUnitPullback (πX := πX) h 𝒲 𝒦 lam hlam n c) =
-      OModulePresheaf.orderedUnitPullback (πX := πX) h 𝒲 𝒦 lam hlam (n + 1) ((OModulePresheaf.unit πY).od 𝒦 n c) := by
-  funext t
-  rw [orderedCochainDiff_apply, orderedUnitPullback_apply, orderedCochainDiff_apply]
-  change _ = (X.presheaf.map _).hom ((h.app _).hom (∑ j : Fin (n + 2), ((-1 : ℤ) ^ (j : ℕ)) •
-      (show Γ(Y, 𝒦.orderedInter (lam ∘ t)) from (OModulePresheaf.unit πY).res (𝒦.orderedInter_le_orderedInter_orderedFace (lam ∘ t) j) (c (𝒦.orderedFace (lam ∘ t) j)))))
-  rw [map_sum, map_sum]
-  refine Finset.sum_congr rfl fun j _ => ?_
-  rw [map_zsmul, map_zsmul, orderedUnitPullback_apply]
-  change ((-1 : ℤ) ^ (j : ℕ)) • ((h.appLE _ _ (𝒲.orderedInter_le_preimage_orderedInter_comp h 𝒦 lam hlam (𝒲.orderedFace t j)) ≫
-      X.presheaf.map (homOfLE (𝒲.orderedInter_le_orderedInter_orderedFace t j)).op).hom (c (lam ∘ 𝒲.orderedFace t j))) =
-    ((-1 : ℤ) ^ (j : ℕ)) • ((Y.presheaf.map (homOfLE (𝒦.orderedInter_le_orderedInter_orderedFace (lam ∘ t) j)).op ≫
-      h.appLE _ _ (𝒲.orderedInter_le_preimage_orderedInter_comp h 𝒦 lam hlam t))).hom (c (𝒦.orderedFace (lam ∘ t) j))
-  rw [Scheme.Hom.appLE_map, Scheme.Hom.map_appLE]
-  rfl
-
-theorem orderedUnitPullback_orderedCup
-    (πX : X ⟶ Spec (CommRingCat.of R')) (πY : Y ⟶ Spec (CommRingCat.of R))
-    (h : X ⟶ Y) (𝒲 : X.OrderedAffineCover) (𝒦 : Y.OrderedAffineCover) (lam : 𝒲.ι → 𝒦.ι)
-    (hlam : ∀ w, 𝒲.U w ≤ h ⁻¹ᵁ 𝒦.U (lam w)) (a b n : ℕ) (hn : a + b = n)
-    (α : (OModulePresheaf.unit πY).orderedCochain 𝒦 a) (β : (OModulePresheaf.unit πY).orderedCochain 𝒦 b) :
-    OModulePresheaf.orderedUnitPullback (πX := πX) h 𝒲 𝒦 lam hlam n ((OModulePresheaf.unit πY).orderedCup 𝒦 a b n hn α β) =
-      (OModulePresheaf.unit πX).orderedCup 𝒲 a b n hn
-        (OModulePresheaf.orderedUnitPullback (πX := πX) h 𝒲 𝒦 lam hlam a α)
-        (OModulePresheaf.orderedUnitPullback (πX := πX) h 𝒲 𝒦 lam hlam b β) := by
-  funext t
-  rw [orderedUnitPullback_apply, orderedCup_apply, orderedCup_apply, orderedUnitPullback_apply, orderedUnitPullback_apply]
-  change (h.appLE _ _ (𝒲.orderedInter_le_preimage_orderedInter_comp h 𝒦 lam hlam t)).hom
-      ((Y.presheaf.map (homOfLE (𝒦.orderedInter_le_orderedInter_orderedFrontFace a b n hn (lam ∘ t))).op).hom (α (𝒦.orderedFrontFace a b n hn (lam ∘ t))) *
-        (Y.presheaf.map (homOfLE (𝒦.orderedInter_le_orderedInter_orderedBackFace a b n hn (lam ∘ t))).op).hom (β (𝒦.orderedBackFace a b n hn (lam ∘ t)))) =
-    (X.presheaf.map (homOfLE (𝒲.orderedInter_le_orderedInter_orderedFrontFace a b n hn t)).op).hom
-        ((h.appLE _ _ (𝒲.orderedInter_le_preimage_orderedInter_comp h 𝒦 lam hlam (𝒲.orderedFrontFace a b n hn t))).hom (α (lam ∘ 𝒲.orderedFrontFace a b n hn t))) *
-      (X.presheaf.map (homOfLE (𝒲.orderedInter_le_orderedInter_orderedBackFace a b n hn t)).op).hom
-        ((h.appLE _ _ (𝒲.orderedInter_le_preimage_orderedInter_comp h 𝒦 lam hlam (𝒲.orderedBackFace a b n hn t))).hom (β (lam ∘ 𝒲.orderedBackFace a b n hn t)))
-  rw [map_mul, ← CommRingCat.comp_apply, ← CommRingCat.comp_apply, ← CommRingCat.comp_apply, ← CommRingCat.comp_apply,
-    Scheme.Hom.map_appLE, Scheme.Hom.map_appLE, Scheme.Hom.appLE_map, Scheme.Hom.appLE_map]
-  rfl
 
 end OrderedCochainIdentities
 
@@ -1047,30 +963,6 @@ open AlgebraicGeometry.OModulePresheaf AlgebraicGeometry.Scheme.OrderedAffineCov
 
 variable {R : Type u} [CommRing R] {V : Scheme.{u}} {π : V ⟶ Spec (CommRingCat.of R)}
 
-theorem orderedRestrict_orderedDifferential (F : OModulePresheaf π) (K : V.OrderedAffineCover) (n : ℕ) (c : F.orderedCochain K n) :
-    F.orderedCochainRestriction K (n + 1) (F.od K n c) = F.d K n (F.orderedCochainRestriction K n c) := by
-  funext s
-  rw [orderedCochainRestrict_apply, orderedCochainDiff_apply, d_apply]
-  rfl
-
-theorem orderedRestrict_orderedExtend (F : OModulePresheaf π) (K : V.OrderedAffineCover) (n : ℕ) (z : F.cochain K n) :
-    F.orderedCochainRestriction K n (F.orderedCochainExtension K n z) = z := by
-  funext s
-  have hinj : Function.Injective s.1 := s.2.injective
-  have hsort : Tuple.sort s.1 = Equiv.refl _ := (Tuple.sort_eq_refl_iff_monotone).2 s.2.monotone
-  have hs : K.orderedSort s.1 hinj = s := Subtype.ext (by rw [orderedSort_val, hsort]; rfl)
-  have key : ∀ (s' : K.Idx n) (e : s' = s) (h₁ : K.orderedInter s.1 ≤ K.inter s'),
-      F.res h₁ (z s') = (show F.obj (K.orderedInter s.1) from z s) := by
-    intro s' e h₁; subst e; exact F.res_refl_apply _ _
-  rw [orderedCochainRestrict_apply, orderedCochainExtend_apply_of_injective _ _ _ _ _ hinj, key _ hs, hsort, Equiv.Perm.sign_refl, Units.val_one,
-    one_smul]
-
-theorem ores_orderedCup (F : OModulePresheaf π) (K : V.OrderedAffineCover) (a b n : ℕ) (hn : a + b = n)
-    (α : (OModulePresheaf.unit π).orderedCochain K a) (β : F.orderedCochain K b) :
-    F.orderedCochainRestriction K n (F.orderedCup K a b n hn α β) = F.cup K a b n hn ((OModulePresheaf.unit π).orderedCochainRestriction K a α) (F.orderedCochainRestriction K b β) := by
-  funext s
-  rfl
-
 variable {R' : Type u} [CommRing R'] {X Y : Scheme.{u}}
 
 theorem ores_orderedUnitPullback_oext
@@ -1102,48 +994,6 @@ theorem ores_orderedUnitPullback_oext
   · rw [orderedCochainExtend_apply_of_not_injective _ _ _ _ _ hinj, unitPullback_apply_of_not_injective _ _ _ _ _ _ _ _ hinj]
     change (X.presheaf.map _).hom ((h.app _).hom (0 : Γ(Y, 𝒦.orderedInter (lam ∘ s.1)))) = (0 : Γ(X, 𝒲.inter s))
     rw [map_zero, map_zero]
-
-theorem od_orderedUnitPullback
-    (πX : X ⟶ Spec (CommRingCat.of R')) (πY : Y ⟶ Spec (CommRingCat.of R))
-    (h : X ⟶ Y) (𝒲 : X.OrderedAffineCover) (𝒦 : Y.OrderedAffineCover) (lam : 𝒲.ι → 𝒦.ι)
-    (hlam : ∀ w, 𝒲.U w ≤ h ⁻¹ᵁ 𝒦.U (lam w)) (n : ℕ) (c : (OModulePresheaf.unit πY).orderedCochain 𝒦 n) :
-    (OModulePresheaf.unit πX).od 𝒲 n (OModulePresheaf.orderedUnitPullback (πX := πX) h 𝒲 𝒦 lam hlam n c) =
-      OModulePresheaf.orderedUnitPullback (πX := πX) h 𝒲 𝒦 lam hlam (n + 1) ((OModulePresheaf.unit πY).od 𝒦 n c) := by
-  funext t
-  rw [orderedCochainDiff_apply, orderedUnitPullback_apply, orderedCochainDiff_apply]
-  change _ = (X.presheaf.map _).hom ((h.app _).hom (∑ j : Fin (n + 2), ((-1 : ℤ) ^ (j : ℕ)) •
-      (show Γ(Y, 𝒦.orderedInter (lam ∘ t)) from (OModulePresheaf.unit πY).res (𝒦.orderedInter_le_orderedInter_orderedFace (lam ∘ t) j) (c (𝒦.orderedFace (lam ∘ t) j)))))
-  rw [map_sum, map_sum]
-  refine Finset.sum_congr rfl fun j _ => ?_
-  rw [map_zsmul, map_zsmul, orderedUnitPullback_apply]
-  change ((-1 : ℤ) ^ (j : ℕ)) • ((h.appLE _ _ (𝒲.orderedInter_le_preimage_orderedInter_comp h 𝒦 lam hlam (𝒲.orderedFace t j)) ≫
-      X.presheaf.map (homOfLE (𝒲.orderedInter_le_orderedInter_orderedFace t j)).op).hom (c (lam ∘ 𝒲.orderedFace t j))) =
-    ((-1 : ℤ) ^ (j : ℕ)) • ((Y.presheaf.map (homOfLE (𝒦.orderedInter_le_orderedInter_orderedFace (lam ∘ t) j)).op ≫
-      h.appLE _ _ (𝒲.orderedInter_le_preimage_orderedInter_comp h 𝒦 lam hlam t))).hom (c (𝒦.orderedFace (lam ∘ t) j))
-  rw [Scheme.Hom.appLE_map, Scheme.Hom.map_appLE]
-  rfl
-
-theorem orderedUnitPullback_orderedCup
-    (πX : X ⟶ Spec (CommRingCat.of R')) (πY : Y ⟶ Spec (CommRingCat.of R))
-    (h : X ⟶ Y) (𝒲 : X.OrderedAffineCover) (𝒦 : Y.OrderedAffineCover) (lam : 𝒲.ι → 𝒦.ι)
-    (hlam : ∀ w, 𝒲.U w ≤ h ⁻¹ᵁ 𝒦.U (lam w)) (a b n : ℕ) (hn : a + b = n)
-    (α : (OModulePresheaf.unit πY).orderedCochain 𝒦 a) (β : (OModulePresheaf.unit πY).orderedCochain 𝒦 b) :
-    OModulePresheaf.orderedUnitPullback (πX := πX) h 𝒲 𝒦 lam hlam n ((OModulePresheaf.unit πY).orderedCup 𝒦 a b n hn α β) =
-      (OModulePresheaf.unit πX).orderedCup 𝒲 a b n hn
-        (OModulePresheaf.orderedUnitPullback (πX := πX) h 𝒲 𝒦 lam hlam a α)
-        (OModulePresheaf.orderedUnitPullback (πX := πX) h 𝒲 𝒦 lam hlam b β) := by
-  funext t
-  rw [orderedUnitPullback_apply, orderedCup_apply, orderedCup_apply, orderedUnitPullback_apply, orderedUnitPullback_apply]
-  change (h.appLE _ _ (𝒲.orderedInter_le_preimage_orderedInter_comp h 𝒦 lam hlam t)).hom
-      ((Y.presheaf.map (homOfLE (𝒦.orderedInter_le_orderedInter_orderedFrontFace a b n hn (lam ∘ t))).op).hom (α (𝒦.orderedFrontFace a b n hn (lam ∘ t))) *
-        (Y.presheaf.map (homOfLE (𝒦.orderedInter_le_orderedInter_orderedBackFace a b n hn (lam ∘ t))).op).hom (β (𝒦.orderedBackFace a b n hn (lam ∘ t)))) =
-    (X.presheaf.map (homOfLE (𝒲.orderedInter_le_orderedInter_orderedFrontFace a b n hn t)).op).hom
-        ((h.appLE _ _ (𝒲.orderedInter_le_preimage_orderedInter_comp h 𝒦 lam hlam (𝒲.orderedFrontFace a b n hn t))).hom (α (lam ∘ 𝒲.orderedFrontFace a b n hn t))) *
-      (X.presheaf.map (homOfLE (𝒲.orderedInter_le_orderedInter_orderedBackFace a b n hn t)).op).hom
-        ((h.appLE _ _ (𝒲.orderedInter_le_preimage_orderedInter_comp h 𝒦 lam hlam (𝒲.orderedBackFace a b n hn t))).hom (β (lam ∘ 𝒲.orderedBackFace a b n hn t)))
-  rw [map_mul, ← CommRingCat.comp_apply, ← CommRingCat.comp_apply, ← CommRingCat.comp_apply, ← CommRingCat.comp_apply,
-    Scheme.Hom.map_appLE, Scheme.Hom.map_appLE, Scheme.Hom.appLE_map, Scheme.Hom.appLE_map]
-  rfl
 
 end OrderedCochainIdentities
 
@@ -1260,11 +1110,6 @@ theorem orderedFace_cat_last {a : ℕ} (σ : 𝔓.Idx a) (τ : 𝒲.Idx 0) (hm :
     𝔓.orderedFace (cat 𝔓 𝒲 lam σ τ (a + 2) hm) (Fin.last (a + 1)) = σ.1 := by
   funext k
   rw [orderedFace_apply, Fin.succAbove_last, cat_apply_lt _ _ _ _ _ _ _ _ (by simp only [Fin.val_castSucc]; omega)]
-  rfl
-
-theorem cat_castSucc {a : ℕ} (σ : 𝔓.Idx a) (τ : 𝒲.Idx 0) (hm : a + 0 + 2 = a + 2) (k : Fin (a + 1)) :
-    cat 𝔓 𝒲 lam σ τ (a + 2) hm (Fin.castSucc k) = σ.1 k := by
-  rw [cat_apply_lt _ _ _ _ _ _ _ _ (by simp only [Fin.val_castSucc]; omega)]
   rfl
 
 end IndexConcatenation

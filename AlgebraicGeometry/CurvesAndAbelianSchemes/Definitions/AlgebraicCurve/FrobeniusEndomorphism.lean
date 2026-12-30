@@ -29,13 +29,6 @@ def frobNorm (h : IsFrobeniusEndo ℓ φ) (f : F) : F :=
 theorem map_frobNorm (h : IsFrobeniusEndo ℓ φ) (f : F) : φ (h.frobNorm f) = f ^ ℓ :=
   (h.pow_mem_range f).choose_spec
 
-theorem frobNorm_ne_zero (h : IsFrobeniusEndo ℓ φ) {f : F} (hf : f ≠ 0) :
-    h.frobNorm f ≠ 0 := by
-  intro h0
-  have := h.map_frobNorm f
-  rw [h0, map_zero] at this
-  exact pow_ne_zero ℓ hf this.symm
-
 theorem isIntegral (h : IsFrobeniusEndo ℓ φ) (hℓ : ℓ ≠ 0) : φ.toRingHom.IsIntegral := by
   intro x
   refine ⟨Polynomial.X ^ ℓ - Polynomial.C (h.frobNorm x), ?_, ?_⟩

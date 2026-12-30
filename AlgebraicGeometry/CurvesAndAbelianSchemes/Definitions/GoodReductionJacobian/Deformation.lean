@@ -40,11 +40,6 @@ variable {S : Type} [CommRing S] {Aₛ : Scheme.{0}} {fₛ : Aₛ ⟶ Spec (Comm
 def IsIso (D D' : BareDeformation fₛ Lₛ B) : Prop :=
   ∃ e : D.A ≅ D'.A, e.hom ≫ D'.f = D.f ∧ D.g ≫ e.hom = D'.g
 
-def LiftsCoordinates {d : ℕ} (D : BareDeformation fₛ Lₛ B)
-    (θₛ : RelativeGroupLaw.FormalCoordinates fₛ d) (θ : RelativeGroupLaw.FormalCoordinates D.f d) : Prop :=
-  ∀ (B'' : Type) [CommRing B''] [Algebra B B''] [Algebra S B''] [IsScalarTower B S B''] (s : Fin d → B''),
-    (∀ i, IsNilpotent (s i)) → (θₛ B'' s).1 ≫ D.g = (θ B'' s).1
-
 end BareDeformation
 
 end GoodReductionJacobian

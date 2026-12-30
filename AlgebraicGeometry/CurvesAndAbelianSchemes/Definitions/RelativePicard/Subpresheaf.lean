@@ -22,12 +22,6 @@ noncomputable def pullbackAlongPullbackAlongIso {T T' T'' : Scheme.{u}} {t : T �
   (Scheme.Modules.pullbackComp _ _).app M.L ≪≫
     (Scheme.Modules.pullbackCongr (baseChangeSnd_comp c ψ φ)).app M.L
 
-noncomputable def pullbackAlongIdIso {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)}
-    (M : RigidifiedLineBundle c ε t) :
-    (M.pullbackAlong ⟨𝟙 T, Category.id_comp t⟩).L ≅ M.L :=
-  (Scheme.Modules.pullbackCongr (baseChangeSnd_id c t)).app M.L ≪≫
-    (Scheme.Modules.pullbackId _).app M.L
-
 end RigidifiedLineBundle
 
 namespace SubPicCondition

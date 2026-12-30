@@ -14,44 +14,11 @@ lemma liesOverPrime_iff {A : ValuationSubring L} {q : ℕ} :
     A.LiesOverPrime q ↔ (q : L) ∈ A.nonunits :=
   Iff.rfl
 
-lemma natCast_mem' (A : ValuationSubring L) (q : ℕ) : (q : L) ∈ A :=
-  natCast_mem A.toSubring q
-
 lemma natCast_mem_maximalIdeal_of_liesOverPrime {A : ValuationSubring L} {q : ℕ}
     (h : A.LiesOverPrime q) : (q : A) ∈ IsLocalRing.maximalIdeal A := by
   have : ((q : A) : L) ∈ A.nonunits := by
     simpa using liesOverPrime_iff.mp h
   exact A.coe_mem_nonunits_iff.mp this
-
-theorem exists_liesOverPrime [CharZero L] {q : ℕ} (hq : q.Prime) :
-    ∃ A : ValuationSubring L, A.LiesOverPrime q := by
-
-  set R : Subring L := ⊥ with hR
-
-  have hqR : ¬IsUnit ((q : ℕ) : R) := by
-    rw [isUnit_iff_exists_inv]
-    rintro ⟨y, hy⟩
-
-    have hy' : (q : L) * (y : L) = 1 := by
-      have := congrArg (R.subtype) hy
-      simpa using this
-
-    obtain ⟨n, hn⟩ := Subring.mem_bot.mp y.2
-    rw [← hn] at hy'
-
-    have hqn : (q : ℤ) * n = 1 := by
-      have : (((q : ℤ) * n : ℤ) : L) = ((1 : ℤ) : L) := by push_cast; linear_combination hy'
-      exact_mod_cast this
-
-    have h1 : (q : ℤ) ≤ 1 := Int.le_of_dvd one_pos ⟨n, hqn.symm⟩
-    have h2 : 2 ≤ q := hq.two_le
-    omega
-
-  obtain ⟨B, -, hB⟩ :=
-    Ideal.image_subset_nonunits_valuationSubring (Ideal.span {((q : ℕ) : R)})
-      (fun h => hqR (Ideal.span_singleton_eq_top.mp h))
-  refine ⟨B, hB ⟨((q : ℕ) : R), Ideal.subset_span rfl, ?_⟩⟩
-  simp
 
 theorem charP_residueField_of_liesOverPrime_def {A : ValuationSubring L} {q : ℕ} (hq : q.Prime)
     (h : A.LiesOverPrime q) : CharP (IsLocalRing.ResidueField A) q := by
@@ -63,16 +30,6 @@ theorem charP_residueField_of_liesOverPrime_def {A : ValuationSubring L} {q : �
   exact Ideal.Quotient.eq_zero_iff_mem.mpr (natCast_mem_maximalIdeal_of_liesOverPrime h)
 
 variable (K : Type*) [Field K] [Algebra K L]
-
-lemma mem_inertiaSubgroupIn {A : ValuationSubring L} {σ : L ≃ₐ[K] L} :
-    σ ∈ A.inertiaSubgroupIn K ↔
-      ∃ h : σ ∈ A.decompositionSubgroup K, (⟨σ, h⟩ : A.decompositionSubgroup K) ∈
-        A.inertiaSubgroup K := by
-  constructor
-  · rintro ⟨⟨τ, hτ⟩, hτI, rfl⟩
-    exact ⟨hτ, hτI⟩
-  · rintro ⟨h, hI⟩
-    exact ⟨⟨σ, h⟩, hI, rfl⟩
 
 end ValuationSubring
 
@@ -133,10 +90,6 @@ theorem Affine.Y_mem_of_X_mem {x y : L}
   exact sub_mem (sub_mem (A.mul_mem_nonunits hcubic (mul_mem hyinv hyinv))
       (A.mul_mem_nonunits (mul_mem ha₁ hx) hyinv))
     (A.mul_mem_nonunits ha₃ hyinv)
-
-theorem map_residue_Δ_ne_zero_iff : (W.map (residue A)).Δ ≠ 0 ↔ IsUnit W.Δ := by
-  rw [map_Δ]
-  exact residue_ne_zero_iff_isUnit W.Δ
 
 theorem Affine.equation_residue {x y : A}
     (h : (W.map A.subtype).toAffine.Equation (x : L) (y : L)) :
@@ -211,41 +164,6 @@ theorem _root_.ValuationSubring.smul_mem_of_mem_decompositionSubgroup {σ : L �
   rwa [MulAction.mem_stabilizer_iff.mp hσ, AlgEquiv.smul_def] at h1
 
 variable {K}
-
-theorem _root_.ValuationSubring.residue_smul_eq_of_mem_inertiaSubgroup
-    {σ : L ≃ₐ[K] L} (hσ : σ ∈ A.decompositionSubgroup K)
-    (hσI : (⟨σ, hσ⟩ : A.decompositionSubgroup K) ∈ A.inertiaSubgroup K) (a : A) :
-    residue A ((⟨σ, hσ⟩ : A.decompositionSubgroup K) • a) = residue A a := by
-  have h1 : MulSemiringAction.toRingAut (A.decompositionSubgroup K) (ResidueField A)
-      ⟨σ, hσ⟩ = 1 := hσI
-  calc residue A ((⟨σ, hσ⟩ : A.decompositionSubgroup K) • a)
-      = (⟨σ, hσ⟩ : A.decompositionSubgroup K) • residue A a := rfl
-    _ = MulSemiringAction.toRingAut (A.decompositionSubgroup K) (ResidueField A)
-          ⟨σ, hσ⟩ (residue A a) := rfl
-    _ = residue A a := by rw [h1]; rfl
-
-theorem reducePoint_some_apply_of_mem_inertia {σ : L ≃ₐ[K] L}
-    (hσ : σ ∈ A.decompositionSubgroup K)
-    (hσI : (⟨σ, hσ⟩ : A.decompositionSubgroup K) ∈ A.inertiaSubgroup K)
-    {x y : L} (h : (W.map A.subtype).toAffine.Nonsingular x y)
-    (h' : (W.map A.subtype).toAffine.Nonsingular (σ x) (σ y)) :
-    reducePoint hΔ (.some (σ x) (σ y) h') = reducePoint hΔ (.some x y h) := by
-  by_cases hx : x ∈ A
-  · have hy : y ∈ A := Affine.Y_mem_of_X_mem W h.1 hx
-    have hσx : σ x ∈ A := A.smul_mem_of_mem_decompositionSubgroup K hσ hx
-    have hσy : σ y ∈ A := A.smul_mem_of_mem_decompositionSubgroup K hσ hy
-    rw [reducePoint_some_of_mem _ _ hσx, reducePoint_some_of_mem _ _ hx]
-
-    refine some_congr ?_ ?_ _ _
-    · calc residue A (⟨σ x, hσx⟩ : A)
-          = residue A ((⟨σ, hσ⟩ : A.decompositionSubgroup K) • (⟨x, hx⟩ : A)) := rfl
-        _ = residue A (⟨x, hx⟩ : A) := A.residue_smul_eq_of_mem_inertiaSubgroup hσ hσI _
-    · calc residue A (⟨σ y, hσy⟩ : A)
-          = residue A ((⟨σ, hσ⟩ : A.decompositionSubgroup K) • (⟨y, hy⟩ : A)) := rfl
-        _ = residue A (⟨y, hy⟩ : A) := A.residue_smul_eq_of_mem_inertiaSubgroup hσ hσI _
-  · have hσx : σ x ∉ A := fun hmem => hx (by
-      simpa using A.smul_mem_of_mem_decompositionSubgroup K (inv_mem hσ) hmem)
-    rw [reducePoint_some_of_notMem _ _ hσx, reducePoint_some_of_notMem _ _ hx]
 
 end Inertia
 

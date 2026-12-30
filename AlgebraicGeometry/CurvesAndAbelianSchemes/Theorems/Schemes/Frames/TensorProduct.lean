@@ -57,14 +57,6 @@ lemma tensorSectionsApp_smul {W : X.Opens} (g : Γ(X, W)) (z : (L.val ⊗ M.val)
     tensorSectionsApp L M W (g • z) = g • tensorSectionsApp L M W z := by
   exact ((tensorSectionsHom L M).app (op W)).hom.map_smul g z
 
-lemma tensorSectionsApp_add {W : X.Opens} (z z' : (L.val ⊗ M.val).obj (op W)) :
-    tensorSectionsApp L M W (z + z') = tensorSectionsApp L M W z + tensorSectionsApp L M W z' := by
-  exact ((tensorSectionsHom L M).app (op W)).hom.map_add z z'
-
-lemma map_tensorSectionsApp {W W' : X.Opens} (i : W' ⟶ W) (z : (L.val ⊗ M.val).obj (op W)) :
-    (L ⊗ M).presheaf.map i.op (tensorSectionsApp L M W z) = tensorSectionsApp L M W' ((L.val ⊗ M.val).map i.op z) :=
-  (PresheafOfModules.naturality_apply (tensorSectionsHom L M) i.op z).symm
-
 lemma map_smul_tmul {W W' : X.Opens} (i : W' ⟶ W) (g : Γ(X, W)) (s : Γ(L, W)) (t : Γ(M, W)) :
     (L.val ⊗ M.val).map i.op (g • ((s : L.val.obj (op W)) ⊗ₜ[Γ(X, W)] (t : M.val.obj (op W)))) =
       X.presheaf.map i.op g • ((L.presheaf.map i.op s : L.val.obj (op W')) ⊗ₜ[Γ(X, W')]

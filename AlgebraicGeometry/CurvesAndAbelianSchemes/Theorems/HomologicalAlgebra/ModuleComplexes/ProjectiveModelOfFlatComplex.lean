@@ -53,9 +53,6 @@ theorem ιv_πv (m : ℕ) {f : ℕ → R} (hf : f ∈ W R m) : ιv m (πv m f) =
     · rfl
     · exact (hf k (not_lt.mp h)).symm
 
-theorem ιv_injective (m : ℕ) : Function.Injective (ιv (R := R) m) :=
-  fun v w h => by rw [← πv_ιv m v, ← πv_ιv m w, h]
-
 theorem eq_zero_of_mem_W_zero {f : ℕ → R} (hf : f ∈ W R 0) : f = 0 :=
   funext fun k => hf k (Nat.zero_le k)
 

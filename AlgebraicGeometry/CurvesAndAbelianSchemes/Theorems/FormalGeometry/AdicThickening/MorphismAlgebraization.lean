@@ -353,9 +353,6 @@ theorem comap_hom_eq_map_inv (e : X ≅ Y) (K : Ideal Y) : K.comap e.hom.hom = K
 theorem map_hom_comap_hom (e : X ≅ Y) (K : Ideal Y) : (K.comap e.hom.hom).map e.hom.hom = K :=
   Ideal.map_comap_of_surjective _ (surj_hom_of_isIso e.hom) K
 
-theorem map_inv_map_hom (e : X ≅ Y) (K : Ideal X) : (K.map e.hom.hom).map e.inv.hom = K := by
-  rw [Ideal.map_map, ← CommRingCat.hom_comp, e.hom_inv_id, CommRingCat.hom_id, Ideal.map_id]
-
 theorem map_hom_map_inv (e : X ≅ Y) (K : Ideal Y) : (K.map e.inv.hom).map e.hom.hom = K := by
   rw [Ideal.map_map, ← CommRingCat.hom_comp, e.inv_hom_id, CommRingCat.hom_id, Ideal.map_id]
 

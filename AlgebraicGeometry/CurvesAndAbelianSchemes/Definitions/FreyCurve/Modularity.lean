@@ -82,9 +82,6 @@ def apOfModel (W : WeierstrassCurve ℤ) (p : ℕ) : ℤ :=
 def IsGoodPrimeFor (W : WeierstrassCurve ℤ) (p : ℕ) : Prop :=
   ¬ (p : ℤ) ∣ W.Δ
 
-def IsSemistableModel (W : WeierstrassCurve ℤ) : Prop :=
-  ∀ p : ℕ, p.Prime → (p : ℤ) ∣ W.Δ → ¬ (p : ℤ) ∣ W.c₄
-
 def IsIntegralModelOf (W : WeierstrassCurve ℤ) (E : WeierstrassCurve ℚ) : Prop :=
   ∃ C : VariableChange ℚ, C • E = W.map (Int.castRingHom ℚ)
 

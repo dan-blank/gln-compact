@@ -164,10 +164,6 @@ theorem isQuasicoherent_iff : F.IsQuasicoherent ↔
 def SupportedIn (Y : Closeds V) : Prop :=
   ∀ U : V.affineOpens, ((U : V.Opens) : Set V) ∩ Y = ∅ → Subsingleton (F.obj U)
 
-theorem supportedIn_iff (Y : Closeds V) :
-    F.SupportedIn Y ↔ ∀ U : V.affineOpens, ((U : V.Opens) : Set V) ∩ Y = ∅ → Subsingleton (F.obj U) :=
-  Iff.rfl
-
 variable (π) in
 
 def unit : OModulePresheaf π where

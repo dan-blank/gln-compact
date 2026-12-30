@@ -5,7 +5,7 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RationalFunctio
 section
 namespace FermatProofs.S_AlgebraicCurve_instIsCurveOverRatFunc
 attribute [-instance] AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
-attribute [-simp] AlgebraicCurve.RationalFunctionField.placeEquivOption_placeInfty AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_placeOfPoint AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none
+attribute [-simp] AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none
 
 namespace AlgebraicCurve
 p2m_export "AlgebraicCurve" "IsCurveOver Place Place.FiniteResidue HasPrincipalDivisors Place.ofHeightOneSpectrum Place.FiniteResidue.finite RationalFunctionField.hasPrincipalDivisors"
@@ -74,12 +74,6 @@ namespace Place
 p2m_export "AlgebraicCurve.Place" "ResidueField deg FiniteResidue ofHeightOneSpectrum FiniteResidue.finite"
 p2m_open "AlgebraicCurve.Place"
 
-section Restrict
-
-variable {K F F' : Type*} [Field K] [Field F] [Field F']
-  [Algebra K F'] [Algebra F F'] [Algebra K F] [IsScalarTower K F F']
-  [Algebra.IsIntegral F F'] (w : Place K F')
-end Restrict
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_instIsCurveOverRatFunc.AlgebraicCurve FermatProofs.S_AlgebraicCurve_instIsCurveOverRatFunc.AlgebraicCurve.RationalFunctionField"
 end Place
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_instIsCurveOverRatFunc.AlgebraicCurve FermatProofs.S_AlgebraicCurve_instIsCurveOverRatFunc.AlgebraicCurve.RationalFunctionField"
@@ -129,8 +123,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_instIsCurveOverRatFunc.AlgebraicCu
 variable (K F)
 end AlgebraicCurve
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_instIsCurveOverRatFunc.AlgebraicCurve FermatProofs.S_AlgebraicCurve_instIsCurveOverRatFunc.AlgebraicCurve.RationalFunctionField"
-section AxiomAudit
-end AxiomAudit
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_instIsCurveOverRatFunc.AlgebraicCurve FermatProofs.S_AlgebraicCurve_instIsCurveOverRatFunc.AlgebraicCurve.RationalFunctionField"
 end
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_instIsCurveOverRatFunc.AlgebraicCurve FermatProofs.S_AlgebraicCurve_instIsCurveOverRatFunc.AlgebraicCurve.RationalFunctionField"
@@ -180,10 +172,6 @@ p2m_open "AlgebraicCurve FermatProofs.S_AlgebraicCurve_instIsCurveOverRatFunc.Al
 variable (K : Type*) [Field K] (N : ℕ) [NeZero N]
 end ModularCurve
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_instIsCurveOverRatFunc.AlgebraicCurve FermatProofs.S_AlgebraicCurve_instIsCurveOverRatFunc.AlgebraicCurve.RationalFunctionField"
-section Gates
-p2m_open "AlgebraicCurve FermatProofs.S_AlgebraicCurve_instIsCurveOverRatFunc.AlgebraicCurve FermatProofs.S_AlgebraicCurve_instIsCurveOverRatFunc.ModularCurve"
-variable (K : Type*) [Field K]
-end Gates
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_instIsCurveOverRatFunc.AlgebraicCurve FermatProofs.S_AlgebraicCurve_instIsCurveOverRatFunc.AlgebraicCurve.RationalFunctionField"
 end
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_instIsCurveOverRatFunc.AlgebraicCurve FermatProofs.S_AlgebraicCurve_instIsCurveOverRatFunc.AlgebraicCurve.RationalFunctionField"
@@ -198,7 +186,7 @@ end FermatProofs
 end
 section
 attribute [-instance] AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
-attribute [-simp] AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint AlgebraicCurve.RationalFunctionField.placeInfty_toValuationSubring AlgebraicCurve.RationalFunctionField.placeEquivOption_placeInfty AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_placeOfPoint AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none AlgebraicCurve.Divisor.evalFun_zero AlgebraicCurve.Place.evalAt_one
+attribute [-simp] AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.placeInfty_toValuationSubring AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none AlgebraicCurve.Place.evalAt_one
 
 theorem AlgebraicCurve.instIsCurveOverRatFunc (K : Type*) [Field K] :
     AlgebraicCurve.IsCurveOver K (RatFunc K) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicCurve_instIsCurveOverRatFunc.solution
