@@ -7,7 +7,7 @@ import Functoriality.SmallRank.GaloisRepresentations.Basics.WeilDelignePurity
 import Functoriality.SmallRank.PadicGroups.LocalLanglandsRankOne.PrincipalSeriesHecke
 import Functoriality.SmallRank.GaloisRepresentations.RankOne.ParameterOperations
 import Functoriality.SmallRank.GaloisRepresentations.RankOne.DeterminantNormalisations
-import Functoriality.SmallRank.EllipticCurves.LocalGlobalCompatibility.Statement
+import Functoriality.SmallRank.EllipticCurves.GaloisImage.Defs
 section
 open Polynomial
 noncomputable section

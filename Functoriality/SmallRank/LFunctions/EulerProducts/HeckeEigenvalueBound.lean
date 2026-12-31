@@ -613,11 +613,6 @@ theorem sphericalFunction_starGL (α : Fin n → ℂ) (h : GLv (Fin n) v) :
   congr 1
   refine Finset.prod_congr rfl fun i _ => ?_
   simp [_root_.zpow_neg, _root_.inv_zpow]
-theorem sum_left {ι : Type} {X : Finset ι} {g : ι → GLv (Fin n) v} (hp : PermutesCosets X g) {f : GLv (Fin n) v → ℂ}
-    (hf : ∀ k ∈ IntegralGLSubgroup v (Fin n), ∀ x, f (x * k) = f x) {k} (hk : k ∈ IntegralGLSubgroup v (Fin n)) : ∑ i ∈ X, f (k * g i) = ∑ i ∈ X, f (g i) := by
-  obtain ⟨σ, b, e⟩ := hp k hk
-  refine Finset.sum_nbij σ b.1 b.2.1 b.2.2 fun i hi => ?_
-  rw [show k * g i = g (σ i) * ((g (σ i))⁻¹ * (k * g i)) by group, hf _ (e i hi)]
 end RankinSelbergTheory.E5
 end
 end

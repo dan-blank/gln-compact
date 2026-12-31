@@ -72,7 +72,6 @@ def Off (u : Label L T) : Class L where
   comap h V := (Apart _).comap (h V)
 
 theorem In.off (o : u.In (On S)) (h : On Sᶜ X) : u.Off X := fun V => (On.indep_compl (o V) h).symm
-theorem In.off_compl (o : u.In (On Sᶜ)) (h : On S X) : u.Off X := fun V => On.indep_compl h (o V)
 theorem In.off_of_disjoint (o : u.In (On R)) (d : Disjoint S R) (h : On S X) : u.Off X := fun V => On.indep h (o V) d
 theorem off_partition (h : u.Off X) {f : T → α} {m} : (u.partition f m).Off X := fun _ => h _
 protected theorem In.partition (h : u.In P) {f : T → α} {m} : (u.partition f m).In P := fun _ => h _
@@ -107,9 +106,6 @@ namespace HasIntegral
 protected theorem reindex (h : u.HasIntegral A X) (e : ι ≃ κ) : u.HasIntegral (fun t => (A t).reindex e) (X.reindex e) := h.comap _
 protected theorem relPreimage {R : T → L.Sub (κ ⊕ ι)} {Z} (k : u.HasIntegral R Z) (h : u.HasIntegral A X) :
     u.HasIntegral (fun t => (R t).relPreimage (A t)) (Z.relPreimage X) := ((h.comap _).inf k).map _
-protected theorem pack {Ψ : L.Sub (ι ⊕ κ)} (h : u.HasIntegral A X) (o : u.Off Ψ) : u.HasIntegral (fun t => pack Ψ (A t)) (pack Ψ X) :=
-  ((hasIntegral_const o).inf (h.comap _)).map _
-
 protected theorem finsetSup {s : Finset β} {A : T → β → L.Sub ι} {X : β → L.Sub ι} (h : ∀ a ∈ s, u.HasIntegral (A · a) (X a)) :
     u.HasIntegral (fun t => s.sup (A t)) (s.sup X) := by
   induction s using Finset.cons_induction with
@@ -117,7 +113,6 @@ protected theorem finsetSup {s : Finset β} {A : T → β → L.Sub ι} {X : β 
   | cons a s _ k => simpa only [Finset.sup_cons] using (h a (by simp)).sup (k fun a m => h a (by simp [m]))
 
 theorem rk_inf (h : u.HasIntegral A X) (o : u.Off Y) : rk (X ⊓ Y) = ∫ t, rk (A t ⊓ Y) ∂u.law := (h.inf (hasIntegral_const o)).rk_eq
-theorem exc_right_eq_integral (h : u.HasIntegral A X) (o : u.Off Y) : exc Y X = ∫ t, exc Y (A t) ∂u.law := (hasIntegral_const o).exc_eq_integral h
 theorem dist_le (h : u.HasIntegral A X) (k : u.HasIntegral B Y) (l : ∀ᵐ t ∂u.law, dist (A t) (B t) ≤ c) : dist X Y ≤ c := by
   simpa [h.dist_eq k] using integral_mono_ae (integrable_dist h.measurable k.measurable) (integrable_const c) l
 

@@ -109,15 +109,6 @@ theorem grid_mono {h' : ℕ} (k : F ∈ grid h) (d : h ∣ h') : F ∈ grid h' :
   obtain ⟨n, e⟩ := mem_grid.1 k α n
   exact ⟨n * m, by push_cast; rw [← e, mul_assoc]⟩
 
-theorem grid_of_pow {m : ℕ} (hm : m ≠ 0) (k : F ^ m ∈ grid h) : F ∈ grid (m * h) := by
-  obtain ⟨ζ, z, e⟩ := exists_of_pow_eq C hm ((map_pow _ _ _).symm.trans (mem_grid'.1 k))
-  refine mem_grid'.2 (HahnSeries.ext (funext fun α => ?_))
-  have := congrArg (·.coeff α) e
-  simp only [coeff_C_mul, coeff_rot, mul_eq_mul_right_iff] at this
-  obtain rfl | e := this
-  · rw [coeff_rot, Nat.cast_mul, mul_left_comm, ← cis_pow, z, one_mul]
-  · simp [e]
-
 theorem grid_finite (hh : h ≠ 0) (k : F ∈ grid h) (M : ℚ) : {α | F.coeff α ≠ 0 ∧ α ≤ M}.Finite := by
   refine ((Set.finite_Icc ⌈F.order * h⌉ ⌊M * h⌋).image fun n : ℤ => (n / h : ℚ)).subset fun α ⟨a, b⟩ => ?_
   obtain ⟨n, e⟩ := mem_grid.1 k α a

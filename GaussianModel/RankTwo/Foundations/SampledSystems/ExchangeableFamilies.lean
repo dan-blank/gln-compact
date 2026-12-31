@@ -150,13 +150,6 @@ theorem point {k : SubField K} (rich : k.Rich) (all : ⊤ ≤ old k) {x : Galois
 instance emb [IsRich K] [HasLim A] [w.IsMeanExchangeable A] (σ : SitedFieldEmbedding K K') : w.IsMeanExchangeable fun z => σ (A z) := of_turn fun g _ e =>
   let ⟨Θ, _, d⟩ := exists_turn w A g e; ⟨σ Θ, by simpa only [← map_turn, ← σ.map_perm, Emb.dist_eq]⟩
 
-theorem values {k F : SubField K} (h : k.Rich) {σ : PartialFieldEmb k K'} {x : P → Maass.PPoint F K'} (ext : ∀ z, (x z).Extends σ) {X : K.Sub ι} (f : F X)
-    (o : old k X) : w.IsMeanExchangeable fun z => x z X := have := hasLim_values x f; of_turn fun g ε e => by
-  obtain ⟨δ, e, l⟩ := exists_pos_mul_lt e w.mass
-  obtain ⟨Θ, t, p, d⟩ := h.constantElement_iff_exists_packing.1 o g δ e
-  refine ⟨σ Θ, (w.le_mass_mul fun z => d.le.trans' ?_).trans_lt l⟩
-  rw [turn_value (ext z) t p f, ← (x z).map_perm g f]; exact (x z).dist_le (F.pack (F.packAlong ((ext z).le t)) (F.left f)) (F.perm_mem g f)
-
 end Weight.IsMeanExchangeable
 
 namespace Samp

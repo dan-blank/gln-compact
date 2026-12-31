@@ -6,20 +6,22 @@ import Functoriality.SmallRank.ClassFieldTheory.AlgebraicCharacters.IdelicExiste
 import Functoriality.SmallRank.GaloisRepresentations.Automorphy.GaloisModel
 import Functoriality.SmallRank.AutomorphicForms.LocalComponents.Conjugation
 import Functoriality.SmallRank.PadicGroups.LocalLanglands.Twists
-import Functoriality.SmallRank.ClassFieldTheory.HeckeCharacters.DyadicPlaces
+import Functoriality.SmallRank.ClassFieldTheory.HeckeCharacters.CMCharacters
 import Functoriality.SmallRank.ClassFieldTheory.HeckeCharacters.GaloisCharacters
 import Functoriality.SmallRank.LFunctions.AutomorphicLFunctions.SymmetricSquarePoles
-import Functoriality.SmallRank.LFunctions.AutomorphicLFunctions.AutomorphicInduction
 import Functoriality.SmallRank.LFunctions.AutomorphicLFunctions.SymmetricSquareTempered
-import Functoriality.SmallRank.LFunctions.AutomorphicLFunctions.WhittakerComponents
-import Functoriality.SmallRank.Assembly.GlobalComparison.Main
-import Functoriality.SmallRank.GaloisRepresentations.Automorphy.PadicHodgeProperties
+import Functoriality.SmallRank.AutomorphicForms.FlathGeneralLinear.FinitePart
+import Functoriality.SmallRank.PadicGroups.GelfandKazhdan.WhittakerUniqueness
+import Functoriality.SmallRank.PadicGroups.GelfandKazhdan.SphericalWhittaker
+import Functoriality.SmallRank.AutomorphicForms.FourierExpansion.PartialWhittaker
+import Functoriality.SmallRank.PadicGroups.GelfandKazhdan.Main
+import Functoriality.SmallRank.Assembly.GlobalComparison.GammaFactors
+import Functoriality.SmallRank.AutomorphicForms.FlathSymplectic.IrreducibleFactor
+import Functoriality.SmallRank.GaloisRepresentations.Automorphy.SolubleDescent
 import Functoriality.SmallRank.AutomorphicForms.ModelComparison.CasimirLaplacian
-import Functoriality.SmallRank.Assembly.AnalyticHypotheses.FourierJacobiUniqueness
 import Functoriality.SmallRank.HarmonicAnalysis.WeilRepresentation.MetaplecticExistence
 import Functoriality.SmallRank.HarmonicAnalysis.WeilRepresentation.PoissonSummation
-import Functoriality.SmallRank.PadicGroups.CasselmanShalika.Main
-import Functoriality.SmallRank.Assembly.MainTheorems.LogicalStructure
+import Functoriality.SmallRank.PadicGroups.CasselmanShalika.CharacterFormula
 section
 open scoped Matrix Classical Pointwise NumberField
 open CharactersWithLocalConditions AutomorphyLiftingStatement SymmetricPowerDeduction.Loc WeilDeligneTheory
@@ -234,82 +236,6 @@ lemma parR_of_isStrongAutomorphicInduction {π : Cusp k (Fin n)} {π' : Cusp k' 
   rw [hw, Finset.sum_singleton]
   exact two_cancel h
 end AutomorphicRepresentationsGL.CM
-end
-end
-section
-noncomputable section
-namespace AutomorphicRepresentationsGL
-open SymmetricPowerDeduction AutomorphicComparison
-theorem bas (W : WeilGroupTheorems) (F : FlathTheorem) (L : ArchimedeanLanglandsClassification) (P : LocalGLRepresentationTheorems) : Bas :=
-  ⟨inv, cusps, heckeAbs, conj, gl1, cc, locF_of_flath F inv cusps heckeAbs, L.1, L.2, locConj F inv cusps heckeAbs, recX W P⟩
-structure SymplecticHypotheses : Prop where
-  ck : Sp.CKPSSGenericSymplecticFunctoriality
-  hs : Sp.HechtSchmidLeadingExponents
-  an : ∀ {R : LLC W0} {K n lam v₀} (G : Glob R K n lam v₀), 1 ≤ n → SymplecticTransfer.IsEps G.C G.M G.ε →
-    LocalHarmonicAnalysis.FunctorialLiftHypotheses G.ψ G.m G.σ0 G.ℒ G.l → (∀ φ : SymplecticTransfer.Datum K.K {v₀} n (1 / 2), TemperedForms.IsTemperedDatum φ → TemperedForms.InSym G.ψ φ) → G.Inputs
-  alg : WeilDeligneTheory.LocAlg
-structure All : Prop where
-  O : PadicHodgeAndWeilGroupHypotheses
-  G : GlobalGLTheorems
-  P : GalP
-  S : SymplecticHypotheses
-namespace All
-variable (A : All)
-include A
-theorem B : Bas := bas A.O.weilGroupTheorems_of_hypotheses A.G.flath A.G.lang A.G.loc
-theorem hk : T.ArtinFiniteOrderGaloisToHeckeCharacter ∧ T.CycOf ∧ T.HeckeCM ∧ T.DyadicQuadraticCharacter := hka A.O.cft A.O.weilGroupTheorems_of_hypotheses A.B A.G
-theorem X : Ctx := A.O.ctx A.P A.G A.B A.hk.1 A.hk.2.1
-theorem eps : WeilDeligneTheory.T.EpsLoc := (WeilDeligneTheory.mainEps A.O.cft A.O.d41 A.O.deligneEpsilonTheorem).2.1
-theorem af : AutFacts W0 := autFacts A.O.weilGroupTheorems_of_hypotheses A.B A.G A.X.K.parOps A.eps A.hk.1 A.hk.2.1
-  (heckeF A.O.weilGroupTheorems_of_hypotheses A.B A.G.loc.ht A.hk.1 A.hk.2.2.2) galoisHodgeTateData₂
-theorem lf : LocalFacts W0 := (WeilDeligneTheory.mainLoc A.O.cft A.O.d41 A.O.deligneEpsilonTheorem _).1
-def R : LLC W0 := localLanglandsCorrespondence₂ A.O.weilGroupTheorems_of_hypotheses A.G.loc galoisHodgeTateData₂
-theorem gh : GlobalComparisonHypotheses A.R := ⟨A.S.ck, A.S.hs, A.lf, A.af, (WeilDeligneTheory.mainLoc A.O.cft A.O.d41 A.O.deligneEpsilonTheorem _).2.1,
-  ⟨fun _ _ _ _ _ _ => rfl, localLanglandsCorrespondence₂_squareIntegrableParameterBounded _ _ _⟩, fun _ _ _ ψ m h => LocalHarmonicAnalysis.inFlath h ψ m⟩
-theorem gd : T.GlobalizationDataExist := gdEx' A.S.ck A.S.hs A.G.loc.ht
-  (SymmetricSquarePoles.l11 A.O.weilGroupTheorems_of_hypotheses A.B A.G A.hk.1 A.hk.2.1 A.hk.2.2.2 A.af A.lf)
-  (SymmetricSquarePoles.l13 A.O.weilGroupTheorems_of_hypotheses A.B A.G A.X.K A.hk.1 A.hk.2.1 A.hk.2.2.1 A.af A.lf)
-omit A in
-def aux (K : TotallyRealSubfield) (v₀ : TotallyRealFieldFinitePlace K) (ψ : SymplecticTransfer.GlobalAddCharacter K.K {v₀}) (n : ℕ) : Aux ψ n :=
-  ⟨(LocalHarmonicAnalysis.WeilRepresentationPresentation.mps ψ n).some, (LocalHarmonicAnalysis.nonempty_CovR ψ n).some, (LocalHarmonicAnalysis.nonempty_LM _ _ _).some, (LocalHarmonicAnalysis.exists_eps _ _).choose⟩
-def D : AutomorphicDictionary W0 := dict A.gh A.gd
-  (fun K v₀ => cuspFormDictionary₂ A.G.flath cusps heckeAbs A.G.loc.ht A.B.locF A.R (fun _ _ _ _ _ _ => rfl) K {v₀}) aux
-theorem inputs : A.D.Inputs := fun K n lam v₀ a b c =>
-  A.S.an _ (one_le_of a) (LocalHarmonicAnalysis.exists_eps _ _).choose_spec
-    (functorialLiftHypotheses_of_eq_dict_glob A.gh LocalHarmonicAnalysis.casselman_shalika_symplectic A.O.weilGroupTheorems_of_hypotheses A.B A.G A.X.K.parOps A.eps A.gd _ _ K n lam v₀ a b c _ rfl)
-    (fun φ => inSym A.O.weilGroupTheorems_of_hypotheses A.B A.G A.X.K.parOps A.eps (llc A.O.weilGroupTheorems_of_hypotheses A.G.loc) K _ _ n _ φ)
-def model (J : ℕ → ℕ) : TensorProductLifting.Model where
-  W := W0
-  D := A.D
-  W9 m _ _ := automorphicGaloisModel m
-  J := J
-  Q _ _ := 0
-  C9 _ h h2 := automorphicGaloisCompatibility A.X.K (h.odd_of_ne_two h2) A.P
-  X m _ _ := ext m
-theorem core (J : ℕ → ℕ) (w2 : ∀ m, m.Prime → m ≠ 2 → ∃ s n, TensorProductLifting.AlgebraicModularFormInputs (automorphicGaloisModel m) (ext m) s n)
-    (p63 : ∀ m, m.Prime → m ≠ 2 → TensorProductLifting.UnitaryHeckeAlgebraExistsOverRank (automorphicGaloisModel m))
-    (p92 : ∀ m, m.Prime → m ≠ 2 → TensorProductLifting.ResidualImageStructure (automorphicGaloisModel m) (J m)) : LogicalSkeleton.Core phD (A.model J) where
-  laws := PadicHodge.laws A.O.hL
-  kisinCrystallineQuotientRing := A.O.b14
-  is _ _ _ := is9 A.O
-  nt := A.O.nt
-  lf := A.lf
-  af := A.af
-  gf := galFacts' A.X A.O.hL A.af
-  serre := WeilDeligneTheory.serre A.O.cft (WeilDeligneTheory.chebotarev A.O.cheb) A.S.alg (fun _ _ => PadicHodge.tate) PadicHodge.trans A.O.hL hodgeTate_laws
-  inputs := A.inputs
-  l11 := lem11
-  nine _ h h2 := compatibilityLocalInputs_holds A.O A.X h h2
-  nineT _ h h2 := automorphyLiftingInputs_holds A.O A.X h h2
-  own m h h2 := potentialDiagonalizabilityInputs_holds A.O A.X h h2 A.hk.2.2.1 (AutomorphicRepresentationsGL.norm A.O.weilGroupTheorems_of_hypotheses A.B A.G.loc.ht) (w2 m h h2) (p63 m h h2) (p92 m h h2)
-  vol _ := LocalHarmonicAnalysis.symplectic_finite_volume _ _
-  flath _ := LocalHarmonicAnalysis.flathGL2_holds _ _
-  spec _ := LocalHarmonicAnalysis.spec2 _ _
-  disc _ := LocalHarmonicAnalysis.discrete_GL2_holds _ _
-  sq := A.gh.r.2
-  real := realVec' A.G.flath cusps heckeAbs A.G.loc.ht A.B.locF A.B.locInf A.D (fun _ _ _ _ _ _ => rfl) fun _ => rfl
-end All
-end AutomorphicRepresentationsGL
 end
 end
 section

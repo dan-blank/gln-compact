@@ -4,7 +4,7 @@ import Functoriality.SmallRank.PadicGroups.WhittakerFunctionals.BruhatCells
 import Functoriality.SmallRank.PadicGroups.Decompositions.DoubleCosetOrdering
 import Functoriality.SmallRank.PadicGroups.MetaplecticCover.SiegelCharacter
 import Functoriality.SmallRank.PadicGroups.Decompositions.SymplecticBruhat
-import Functoriality.SmallRank.PadicGroups.Decompositions.SymplecticCartan
+import Functoriality.SmallRank.PadicGroups.SmoothRepresentations.SurjectivitySpectrum
 section
 open Finset
 namespace LocalHarmonicAnalysis.GelfandKazhdan

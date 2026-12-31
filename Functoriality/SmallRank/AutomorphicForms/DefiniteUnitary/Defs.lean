@@ -69,14 +69,6 @@ def AutOf0 : Prop := ∀ (l a : ℕ) [Fact l.Prime] (K : Fld) [NumberField K] (�
       (e : 𝒜.X ≃ 𝒟.X), (∀ g i j, (τ g i j : Ql l) =
         (∏ w ∈ Q, (η w (𝒢.D.p w g⁻¹) : Ql l)) * 𝒢.τ 𝒟.ξ g i j) ∧
       ∀ x, 𝒜.V x = 𝒟.V (e x) ∧ 𝒜.r x = 𝒟.r (e x)
-def CongB0 : Prop := ∀ (l a : ℕ) [Fact l.Prime] (K : Fld) [NumberField K] (ι : Ql l ≃+* ℂ) (𝒢 : DefiniteUnitaryGroupDatum l a K ∅)
-  (wt wt' : (K →+* ℂ) → Fin a → ℤ) (𝒟 : UD0 𝒢 ι wt) (𝒟' : UD0 𝒢 ι wt') (Q : Finset (Pl K))
-  (J : ∀ w : Pl K, Subgroup (Gv w a)) (η η' : ∀ w : Pl K, Gv w a → Ql l), PolarisedDeformation.Fd K → 𝒢.n = 1 → (∀ g, 𝒢.ρ g = 1) →
-  IsAdmissibleOpenLevel (PolarisedDeformation.kp K) ∅ Q J η → IsAdmissibleOpenLevel (PolarisedDeformation.kp K) ∅ Q J η' → Small (Ol l) 𝒢.Δ (𝒢.D.levelAtPlaces Q J) →
-  (∀ w ∈ Q, ∀ g ∈ J w, ‖η w g - 1‖ < 1 ∧ ‖η' w g - 1‖ < 1) →
-  (∀ u ∈ 𝒢.D.levelAtPlaces Q J, (∀ i j, ‖(𝒟.ξ u - 1) i j‖ < 1) ∧ ∀ i j, ‖(𝒟'.ξ u - 1) i j‖ < 1) →
-  ∀ x, 𝒟.V x ⊓ 𝒢.D.CharacterIsotypicForms 𝒢.Δ (𝒢.τ 𝒟.ξ) Q J η ≠ ⊥ →
-    ∃ x', 𝒟'.V x' ⊓ 𝒢.D.CharacterIsotypicForms 𝒢.Δ (𝒢.τ 𝒟'.ξ) Q J η' ≠ ⊥ ∧ HasSameResidualTraces K (red (𝒟.r x)) (𝒟'.r x')
 def Out0 : Prop := ∀ (l a : ℕ) [Fact l.Prime] (K : Fld) [NumberField K] (ι : Ql l ≃+* ℂ) (𝒢 : DefiniteUnitaryGroupDatum l a K ∅)
   (wt : (K →+* ℂ) → Fin a → ℤ) (𝒟 : UD0 𝒢 ι wt) (Q : Finset (Pl K)) (J : ∀ w : Pl K, Subgroup (Gv w a))
   (η : ∀ w : Pl K, Gv w a → Ql l) (x : 𝒟.X) (w : Pl K), 𝒟.gd x → IsAdmissibleOpenLevel (PolarisedDeformation.kp K) ∅ Q J η →
@@ -106,22 +98,6 @@ def CuspFormLocalPropertyOddRank : Prop := ∀ n : ℕ, ∃ C : ℕ, ∀ (l : �
   IsAttachedIntegerExponent π ι (hf n) R → IsDefiniteUnitaryBaseField l n K → Lrg C l K → Irr (Gal K) (red R) →
   (∀ P' : Ideal Zb, (l : Zb) ∈ P' → P'.IsMaximal → Sph π P') → (l : Zb) ∉ P → Spl K P → loc K P ≤ Gal (cyc l) →
   (∀ g ∈ loc K P, red R g = 1) → TameTaylorWilesSystems.GeneratesProLInertia l K P τ → HasParahoricFixedVector π P b → TameTaylorWilesSystems.JordanTypeEquations b (fun _ => 1) (gen R τ).val
-open PolarisedDeformation in
-def CongruenceWeightZero : Prop := ∀ n : ℕ, ∃ C : ℕ, ∀ (l : ℕ) [Fact l.Prime] (K : Fld) [NumberField K] (ι : Ql l ≃+* ℂ)
-  (π : Cusp K (Fin n)) (r : Rep n (Ol l)) (U : Set (Ideal Zb)), Rg π → π.Wt 0 → IsDefiniteUnitaryBaseField l n K → Lrg C l K →
-  IsAttachedIntegerExponent π ι (hf n) r → Irr (Gal K) (red r) → IsSplitPlaceSetAwayFromEll l K U → (∀ P ∈ U, HasIwahoriFixedVector π P ∧ loc K P ≤ Gal (cyc l)) →
-  (∀ P : Ideal Zb, P.IsMaximal → P ∉ U → Sph π P) →
-  ∃ (π₁ : Cusp K (Fin n)) (r₁ : Rep n (Ol l)), W0 π₁ ∧ IsAttachedIntegerExponent π₁ ι (hf n) r₁ ∧ AutomorphyLiftingStatement.Iso (Gal K) (red r₁) (red r) ∧
-    (∀ P ∈ U, ∃ X, IsUnlinkedPrincipalSeries π₁ P X) ∧ ∀ P : Ideal Zb, P.IsMaximal → P ∉ U → Sph π₁ P
-open PolarisedDeformation in
-def JacobiSumWeightsMetabelianRigidity : Prop := ∀ (l n u : ℕ) [Fact l.Prime] (K : Fld) [NumberField K] (ι : Ql l ≃+* ℂ)
-  (π : Cusp K (Fin n)) (r : Rep n (Ol l)) (U : Set (Ideal Zb)), Rg π → IsDefiniteUnitaryBaseField l n K → 0 < u → IsAttachedIntegerExponent π ι (hf n) r →
-  Irr (Gal K) (red r) → IsSplitPlaceSetAwayFromEll l K U → (∀ P ∈ U, HasIwahoriFixedVector π P ∧ loc K P ≤ Gal (cyc (l ^ n))) →
-  (∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → n ≤ GaloisComparison.qq K P) →
-  (∀ P : Ideal Zb, P.IsMaximal → P ∉ U → (l : Zb) ∉ P → Sph π P) →
-  ∃ (π₃ : Cusp K (Fin n)) (r₃ : Rep n (Ol l)), IsUnitaryConjSelfDual π₃ ∧ HasArithmeticProgressionWeights π₃ u ∧ IsAttachedIntegerExponent π₃ ι (hf n) r₃ ∧
-    AutomorphyLiftingStatement.Iso (Gal K) (red r₃) (red r) ∧ ∀ P : Ideal Zb, P.IsMaximal →
-      ((P ∈ U ∨ (l : Zb) ∈ P) → ∃ X, IsUnlinkedPrincipalSeries π₃ P X) ∧ (P ∉ U → (l : Zb) ∉ P → Sph π₃ P)
 end AutomorphyLifting
 end
 end

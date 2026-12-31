@@ -59,17 +59,4 @@ def IharaAvoidanceParahoricOddRank : Prop := ∀ a : ℕ, ∃ C : ℕ, ∀ (l : 
         Lim (loc K P) (red R') A r (Y.S K false P)) →
       ∀ g ∈ Gal K, ∀ i, IsIntegral (OE E) ((r g).val.charpoly.coeff i)
 
-def AutomorphyLiftingOddPrimeRank : Prop := ∀ (l n : ℕ) [Fact l.Prime] (K : Fld) [NumberField K] (ι : Ql l ≃+* ℂ) (π : Cusp K (Fin n))
-  (r R : Rep n (Ol l)), n.Prime → n ≠ 2 → l ≠ n → Fd K → IsUnitaryConjSelfDual π → π.IsRegularAlgebraic → IsAttachedIntegerExponent π ι (hf n) r → IsPolarisedLift K R r → HasFiniteInertiaImageAwayFromEll K R →
-  (∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → PadicHodge.D.IsPotentiallyCrystalline₂ K P R ∧ PadicHodge.D.dR n l K P R (eta l n)) →
-  ∃ π₁ : Cusp K (Fin n), W0 π₁ ∧ IsAttachedIntegerExponent π₁ ι (hf n) R
-def LiftB : Prop := ∀ n : ℕ, ∃ C : ℕ, ∀ (l : ℕ) [Fact l.Prime] (K : Fld) [NumberField K] (ι : Ql l ≃+* ℂ)
-  (π : Cusp K (Fin n)) (r R : Rep n (Ol l)), Odd n → 1 < n → Fd K → Lrg C l K → W0 π →
-  (∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → Sph π P) → IsAttachedIntegerExponent π ι (hf n) r → IsPolarisedLift K R r →
-  (∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → TameTaylorWilesSystems.Box n (n - 1) K P R) →
-  ∃ π₁ : Cusp K (Fin n), W0 π₁ ∧ IsAttachedIntegerExponent π₁ ι (hf n) R
-def TowerDescentOddRank : Prop := ∀ (l n e : ℕ) [Fact l.Prime] (K K' : Fld) [NumberField K] [NumberField K'] ι
-  (π' : Cusp K' (Fin n)) (R : Rep n (Ol l)), Odd n → 1 < n → Fd K → FieldTower₃ K K' → IsUnitaryConjSelfDual π' → π'.IsRegularAlgebraic → IsRep (Gal K) R →
-  UnrAe K R → IsPolarisedOnTraces₂ (2 * e) (kp K) K (eps l) (gen R) → Irr (Gal K') (gen R) → IsAttachedIntegerExponent π' ι e R →
-  ∃ π : Cusp K (Fin n), IsUnitaryConjSelfDual π ∧ π.IsRegularAlgebraic ∧ IsWeakBaseChangeOf π π' ∧ IsAttachedIntegerExponent π ι e R ∧ (π'.Wt 0 → π.Wt 0)
 end AutomorphyLifting

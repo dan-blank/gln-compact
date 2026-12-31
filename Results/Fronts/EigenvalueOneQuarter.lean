@@ -3,9 +3,9 @@ import GaussianModel.FiniteCovers.Statement.AlgebraicCuspForms
 import GaussianModel.FiniteCovers.Statement.UnramifiedPrimes
 import GaussianModel.FiniteCovers.Statement.ClassicalModularForms
 import GaussianModel.FiniteCovers.MainTheoremPart01
-import GaussianModel.FiniteCovers.MainTheoremPart02
+import GaussianModel.FiniteCovers.Assembly.Purity.WeilNumbers
 import GaussianModel.FiniteCovers.MainTheoremPart03
-import GaussianModel.FiniteCovers.MainTheoremPart04
+import GaussianModel.FiniteCovers.Assembly.Purity.Companions
 
 set_option autoImplicit false
 

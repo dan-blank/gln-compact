@@ -127,10 +127,6 @@ theorem exists_place (E : Type) [Field E] [NumberField E] {n : ℕ} (h : 1 < n) 
     have := Int.isUnit_iff.1 (IsUnit.of_map (algebraMap ℤ (𝓞 E)) (n : ℤ) (by simpa using u)); lia
   exact ⟨⟨I, p.isPrime, NeZero.ne I⟩, m⟩
 
-theorem infinite_places (E : Type) [Field E] [NumberField E] : Infinite (HeightOneSpectrum (𝓞 E)) :=
-  ⟨fun _ => Nat.infinite_setOfPred_prime <| (Set.finite_range fun v : HeightOneSpectrum (𝓞 E) => ringChar (𝓞 E ⧸ v.asIdeal)).subset fun _ p =>
-    (exists_place E p.one_lt).imp fun _ h => CharP.ringChar_of_prime_eq_zero p (Ideal.Quotient.eq_zero_iff_mem.2 h)⟩
-
 theorem exists_algebra {E : Type} [Field E] [NumberField E] {ℓ : ℕ} [P : Fact ℓ.Prime] (e : E →+* ℚ_[ℓ]) :
     ∃ (D : Type) (_ : DivisionRing D) (_ : Algebra E D), Algebra.IsCentral E D ∧ finrank E D = 9 ∧
       ∃ m : D →+* Matrix (Fin 3) (Fin 3) ℚ_[ℓ], ∀ a, m (algebraMap E D a) = algebraMap _ _ (e a) := by

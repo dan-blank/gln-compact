@@ -82,10 +82,6 @@ theorem IsIdeal.sup (h : 𝒜.IsIdeal Γ) (h' : 𝒜.IsIdeal Γ') : 𝒜.IsIdeal
   obtain ⟨x, a, y, b, rfl⟩ := Lin.Sub.mem_sup.1 m
   exact Lin.Sub.mem_sup.2 ⟨_, h p x a, _, h' p y b, (map_add ..).symm⟩
 
-variable {𝒜} in
-omit [PolyClosed R] [Q.Linear] [Ranked L] in
-theorem IsIdeal.inf (h : 𝒜.IsIdeal Γ) (h' : 𝒜.IsIdeal Γ') : 𝒜.IsIdeal (Γ ⊓ Γ') := fun _ p x m => ⟨h p x m.1, h' p x m.2⟩
-
 theorem isIdeal_deep (z : 0 ≤ a) : 𝒜.IsIdeal (𝒜.deep κ a) := fun _ p _ => 𝒜.times_mem_deep' p z
 
 omit [PolyClosed R] [Q.Linear] in

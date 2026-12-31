@@ -1,4 +1,7 @@
-import GaussianModel.Foundations.Motives.ClassicalTheorems.CompactGroupLine
+import GaussianModel.Foundations.Motives.ClassicalTheorems.SixExponentials
+import GaussianModel.Foundations.Hecke.CompactDual
+import GaussianModel.Foundations.Hecke.Characters
+import GaussianModel.Foundations.Galois.CompactGroups.PeterWeyl
 
 noncomputable section
 namespace GaussianFoundations.Motives.Classic

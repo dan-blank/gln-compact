@@ -170,15 +170,6 @@ theorem map_comp_subst (φ : F →ₒ F') (s) : (map φ).comp (subst s) = (subst
   by_cases p : 0 < ord s
   exacts [hom_ext (by simp) (by simp [p]), by rw [subst_of_not_ord_pos p, subst_of_not_ord_pos (by rwa [ord_map])]; rfl]
 
-theorem coeff_zero_subst (p : 0 < ord s) (h : X ∈ Val 0) : coeff 0 (subst s X) = coeff 0 X := by
-  simpa [sub_eq_zero] using Val.coeff_eq_zero (n := 0) ((scales_subst p).val (Val.sub_C h)) (by simpa)
-
-theorem coeff_rotate {c : Scalar F} (z : c ≠ 0) (h : X ∈ series F) : coeff n (subst (C.scalar c * t F) X) = c ^ n • coeff n X := by
-  have p : 0 < ord (C.scalar c * t F) := by simp [z]
-  rw [subst_eq_adicSum p h, coeff_adicSum (converges_monomials p h)]
-  simp only [mul_zpow, ← map_zpow₀, mul_smul, coeff_C_smul, coeff_zpow_smul, coeff_C, sub_eq_zero]
-  rw [finsum_eq_single _ n fun _ e => by simp [e.symm]]; simp
-
 def expand (n : ℕ) : Ser F →ₒ Ser F := subst (t F ^ n)
 
 variable {m n : ℕ}

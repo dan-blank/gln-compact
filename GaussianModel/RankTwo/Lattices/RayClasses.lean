@@ -75,7 +75,6 @@ protected def exp : Leg := Multiplicative.ofAdd x
 @[simp] theorem exp_zero : Leg.exp 0 = 1 := rfl
 theorem exp_add : Leg.exp (x + y) = .exp x * .exp y := rfl
 theorem exp_neg : Leg.exp (-x) = (Leg.exp x)⁻¹ := rfl
-theorem exp_sub : Leg.exp (x - y) = .exp x / .exp y := rfl
 theorem norm_eq : ‖s‖ = ‖s.log‖ := rfl
 @[fun_prop] theorem continuous_log : Continuous Leg.log := continuous_id
 @[fun_prop] theorem continuous_exp : Continuous Leg.exp := continuous_id

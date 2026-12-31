@@ -42,10 +42,6 @@ theorem exists_maps (Y : SumSubobject (Λ.lim.obj F) κ) : ∃ (E : _) (f : κ �
   have k i : Λ.lim.map (q ≫ biproduct.π _ i) = (Λ.lim.map p ≫ e.hom) ≫ φ i := by simp [← h, ← hu]
   exact ⟨G, _, funext k ▸ ev_comp_inj _ i, im_eq_im _ k⟩
 
-theorem exists_map (Y : Subobject (Λ.lim.obj F)) : ∃ (E : _) (f : E ⟶ F), Mono (Λ.lim.map f) ∧ subobjectImage (Λ.lim.map f) ⊤ = Y :=
-  let ⟨E, f, i, e⟩ := Λ.exists_maps (auxiliaryTransform Y)
-  ⟨E, f (), mono_iff.2 fun _ _ h => i (funext fun _ => h), auxiliaryTransform.injective (by rwa [img_top, ofSubobject_imageSubobject])⟩
-
 def SumTo (X : ∀ n, SumSubobject (F.obj n) κ) (Y : SumSubobject (Λ.lim.obj F) κ) : Prop := ∃ (E : _) (f : κ → (E ⟶ F)),
   (im fun i => Λ.lim.map (f i)) = Y ∧ Tendsto (fun n => dist (im fun i => (f i).hom n) (X n)) (hyperfilter ℕ) (𝓝 0)
 
@@ -169,9 +165,6 @@ theorem sum (h : Λ.HasSubobjectLimit X Y) : Λ.SumTo (fun n => auxiliaryTransfo
 
 theorem tendsto_rank (h : Λ.HasSubobjectLimit X Y) : Tendsto (fun n => rank (X n : C n)) (hyperfilter ℕ) (𝓝 (rank (Y : Λ.D))) := by
   simpa using h.sum.tendsto_rank_of_sumTo
-
-theorem tendsto_distance (h : Λ.HasSubobjectLimit X Y) (k : Λ.HasSubobjectLimit X' Y') : Tendsto (fun n => distance (X n) (X' n)) (hyperfilter ℕ) (𝓝 (distance Y Y')) := by
-  simpa only [distance_dist] using h.sum.tendsto_dist k.sum
 
 theorem inf (h : Λ.HasSubobjectLimit X Y) (k : Λ.HasSubobjectLimit X' Y') : Λ.HasSubobjectLimit (fun n => X n ⊓ X' n) (Y ⊓ Y') := to_iff.2 (by simpa using h.sum.inf k.sum)
 theorem sup (h : Λ.HasSubobjectLimit X Y) (k : Λ.HasSubobjectLimit X' Y') : Λ.HasSubobjectLimit (fun n => X n ⊔ X' n) (Y ⊔ Y') := to_iff.2 (by simpa using h.sum.sup k.sum)

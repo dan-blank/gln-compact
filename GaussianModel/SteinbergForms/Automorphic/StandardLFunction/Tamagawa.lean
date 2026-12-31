@@ -86,17 +86,6 @@ theorem val_heckeMatrix : (heckeMatrix (n := n) ϖ j).1 = .diagonal fun i : Fin 
 theorem apply_rep (h : ∀ g, ∀ k ∈ maximalCompact n v, J (g * k) = J g) {A : LatAt n v} (e : g • std _ _ n = A) : J A.rep = J g := by
   simpa using h g _ (QuotientGroup.eq.1 (RamanujanBound.Cusp.smul_std_eq_iff.1 (e.trans rep_smul.symm)))
 
-theorem hecke_eq (h : ∀ g, ∀ k ∈ maximalCompact n v, J (g * k) = J g) (u : Valued.v ϖ.1 = WithZero.exp (-1 : ℤ)) (l : j ≤ n) :
-    SteinbergRankThree.Statement.hecke (maximalCompact n v) (heckeMatrix ϖ j) J = ∑ A ∈ down j (std _ _ n : LatAt n v), J A.rep := by
-  let e : GL (Fin n) (v.adicCompletion F) ⧸ maximalCompact n v ≃ LatAt n v := ⟨fun x => x.out • std _ _ n, fun A => A.rep,
-    fun x => (RamanujanBound.Cusp.smul_std_eq_iff.1 rep_smul).trans x.out_eq, fun A => (RamanujanBound.Cusp.smul_std_eq_iff.2 (Quotient.out_eq _)).trans rep_smul⟩
-  rw [← finsum_mem_coe_finset]
-  refine finsum_mem_eq_of_bijOn e (e.bijOn fun x => ?_) fun x _ => (apply_rep h rfl).symm
-  rw [mem_coe, mem_down, mem_up_iff_exists l, ← RamanujanBound.Cusp.heckeMatrix_smul v u, MulAction.mem_orbit_iff, Subtype.exists]
-  refine exists_congr fun k => ?_
-  rw [smul_std_eq, ← mul_smul, ← exists_prop]
-  exact exists_congr fun _ => RamanujanBound.Cusp.smul_std_eq_iff.trans x.out_eq.congr_right
-
 structure Satake (J : GL (Fin n) (v.adicCompletion F) → ℂ) (α : Fin n → ℂ) : Prop where
   right : ∀ g, ∀ k ∈ maximalCompact n v, J (g * k) = J g
   sum : ∀ j g, ∑ A ∈ down j (std _ _ n : LatAt n v), J (g * A.rep) = heckeValue (pnorm v) α j * J g

@@ -1,4 +1,5 @@
-import GaussianModel.RankTwo.BaseChange.Main
+import GaussianModel.RankTwo.BaseChange.GroundField
+import GaussianModel.RankTwo.BaseChange.Continuity
 import GaussianModel.RankTwo.GenericSurface.Basic
 import GaussianModel.RankTwo.TameSystems.Limit.UniformlyTameTerms
 import Mathlib.Analysis.Normed.Module.WeakDual

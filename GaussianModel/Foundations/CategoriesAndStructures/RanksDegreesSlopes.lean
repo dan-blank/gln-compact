@@ -263,7 +263,5 @@ theorem unit : Spectator (𝟙_ C) := by
     simpa [Rules.degree_tensor _ c.1, r, d] using this
   · simpa [Rules.rank_tensor _ c.1, r] using adds_iso Numbers.rank (ρ_ W).hom
 
-def prerank (h : Spectator W) : Prerank (lin W) := ⟨rnk, by simp [h.rank], size_exact _, subobjectRank_mono⟩
-
 end Spectator
 end GaussianFoundations.Bridge

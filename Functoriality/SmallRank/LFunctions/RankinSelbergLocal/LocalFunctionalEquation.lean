@@ -88,14 +88,6 @@ theorem cvJ (S : IsIrreducibleGeneric₂ ρ ψ) (S' : IsIrreducibleGeneric₂ ρ
   obtain ⟨y, rfl⟩ := S.wh.1 a
   obtain ⟨y', rfl⟩ := S'.wh.1 h'
   rw [(e _).1]; exact convergent_f0 S S' (by omega) (y, y')
-theorem cvE {ρ' : Rp (GLv (Fin n) v)} {W'} (hn : 0 < n) (S : IsIrreducibleGeneric₂ ρ ψ) (S' : IsIrreducibleGeneric₂ ρ' ψ⁻¹) (h : W ∈ Wh ρ ψ)
-    (h' : W' ∈ Wh ρ' ψ⁻¹) {Φ} (hΦ : Φ ∈ SchwartzBruhatSpace n v) : Cv fun g => W g * W' g * Φ (eA n _ ᵥ* g.val) := by
-  obtain ⟨n, rfl⟩ : ∃ k, n = k + 1 := ⟨n - 1, by omega⟩
-  obtain ⟨Λ, S⟩ := S
-  obtain ⟨Λ', S'⟩ := S'
-  obtain ⟨y, rfl⟩ := S.wh.1 h
-  obtain ⟨y', rfl⟩ := S'.wh.1 h'
-  exact convergent_fE S S' (y, y', ⟨Φ, hΦ⟩)
 theorem psiE_eq_zeta {W' Φ} : PsiE W W' Φ = QuotientZetaIntegral 0 fun g => W g * W' g * Φ (eA n _ ᵥ* g.val) :=
   funext fun s => by simp only [QuotientZetaIntegral, sub_zero]; rfl
 theorem intN_const_mul₃ (c : ℂ) (f : GLv (Fin n) v → ℂ) : intN (fun g => c * f g) = c * intN f := by

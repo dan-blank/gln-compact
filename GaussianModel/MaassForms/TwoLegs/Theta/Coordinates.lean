@@ -11,10 +11,6 @@ variable {ℓ : ℕ} [Fact ℓ.Prime] {τ σ : Scale} {F E : Type} [Field F] [Nu
 
 namespace Theta
 
-theorem exists_scalar (Q : Quadratic ℓ E) {n : ℕ} (h : n ≠ 0) : ∃ t : Q.ideles, t.1.1 = n :=
-  have u : IsUnit (n : Matrix (Fin 2) (Fin 2) (𝔸 ℓ)) := by simpa using (Nat.cast_ne_zero.2 h).isUnit.map (algebraMap ℚ (Matrix (Fin 2) (Fin 2) (𝔸 ℓ)))
-  ⟨⟨u.unit, Nat.cast_commute n _⟩, rfl⟩
-
 variable [Sheaves L] [Places L] (A : Artin F N ℓ) {ι : Type} [Finite ι] {X : L.Sub ι} {z z' : Z} {u u' : Cl F}
 
 def idelic : SubField L := ⨅ g : {g // (g, 1) ∈ A.rel}, Integers.agree (N.act g) ((SitedFieldEmbedding.id L).toPartialFieldEmb ⊤)

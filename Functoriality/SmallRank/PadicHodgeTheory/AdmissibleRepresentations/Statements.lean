@@ -86,6 +86,5 @@ structure ConnectsRelationProperties : Prop where
   res : ∀ (n l : ℕ) [Fact l.Prime] (k k' : Fld) P ρ ρ' σ σ', FiniteDimensional ℚ k →
     FiniteDimensional ℚ k' → loc k' P ≤ loc k P → Iso (loc k' P) ρ σ → Iso (loc k' P) ρ' σ' →
     LocalLiftingRing.simB D n l k P ρ ρ' → LocalLiftingRing.simB D n l k' P σ σ'
-def GlobalPotDiagonalizable : Prop := ∀ (m : ℕ) (W : World m), W.cris = cris m → W.simB = LocalLiftingRing.simB D m → TensorProductLifting.PD W
 end T
 end PadicHodge

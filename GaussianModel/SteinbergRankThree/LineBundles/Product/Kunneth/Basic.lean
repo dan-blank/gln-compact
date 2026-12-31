@@ -1,2 +1,0 @@
-import GaussianModel.SteinbergRankThree.LineBundles.Product.Kunneth.Main
-import GaussianModel.SteinbergRankThree.LineBundles.Product.Kunneth.ComplementaryParts

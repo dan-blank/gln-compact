@@ -15,8 +15,6 @@ theorem val_injective : Function.Injective (val (K := K)) := fun _ _ => ext
 
 theorem rank_nonneg (a : Bop K) : 0 ≤ a.rank := rk_nonneg _
 
-theorem rank_le_one (a : Bop K) : a.rank ≤ 1 := rk_le_one _
-
 @[simp] theorem rank_zero : (0 : Bop K).rank = 0 := by simp [rank]
 
 @[simp] theorem rank_one : (1 : Bop K).rank = 1 := by simp [rank]
@@ -34,15 +32,6 @@ theorem rank_sub_comm (a b : Bop K) : (a - b).rank = (b - a).rank := by linarith
 
 theorem rank_add_le (a b : Bop K) : (a + b).rank ≤ a.rank + b.rank := Lin.Map.rk_image_add_le (val a) (val b) ⊤
 
-theorem rank_sub_le (a b : Bop K) : (a - b).rank ≤ a.rank + b.rank := by simpa [sub_eq_add_neg] using rank_add_le a (-b)
-
-theorem rank_triangle (a b c : Bop K) : (a - c).rank ≤ (a - b).rank + (b - c).rank := by simpa using rank_add_le (a - b) (b - c)
-
-theorem abs_rank_sub_le (a b : Bop K) : |a.rank - b.rank| ≤ (a - b).rank :=
-  abs_sub_le_iff.2 ⟨by simpa using rank_triangle a b 0, by simpa [rank_sub_comm] using rank_triangle b a 0⟩
-
-theorem rank_sum_le (s : Finset α) (a : α → Bop K) : (∑ j ∈ s, a j).rank ≤ ∑ j ∈ s, (a j).rank := Finset.le_sum_of_subadditive _ rank_zero.le rank_add_le ..
-
 theorem range_mul (a b : Bop K) : (val (a * b)).range = (val a).image (val b).range := Lin.Map.image_comp (val b) (val a) ⊤
 
 theorem rank_mul_le_left (a b : Bop K) : (a * b).rank ≤ a.rank := rk_mono ((range_mul a b).trans_le (Lin.Map.image_mono _ le_top))
@@ -54,11 +43,6 @@ theorem rank_mul_add_rank_mul_le (a b c : Bop K) : (a * b).rank + (b * c).rank �
   simp only [rank, range_mul a]; linarith [(val a).rk_exact (val b).range, (val a).rk_exact (val (b * c)).range]
 
 theorem le_rank_mul (a b : Bop K) : a.rank + b.rank - 1 ≤ (a * b).rank := by simpa [add_comm] using rank_mul_add_rank_mul_le a 1 b
-
-theorem rank_mul_sub_mul_le (a b a' b' : Bop K) : (a * b - a' * b').rank ≤ (a - a').rank + (b - b').rank := by
-  grw [rank_triangle _ (a' * b), ← sub_mul, ← mul_sub, rank_mul_le_left (a - a'), rank_mul_le_right a']
-
-theorem rank_add_of_orthogonal (ha : a * a = a) (hb : b * b = b) (h : a * b = 0) (_ : b * a = 0) : (a + b).rank = a.rank + b.rank := (rank_add_le a b).antisymm (by simpa [mul_add, add_mul, ha, hb, h] using rank_mul_add_rank_mul_le a (a + b) b)
 
 theorem rank_one_sub (h : a * a = a) : (1 - a).rank = 1 - a.rank := by
   have := le_rank_mul a (1 - a)
@@ -102,10 +86,6 @@ theorem fixed (h : a.On S) {g : Equiv.Perm Site} (e : ∀ s ∈ S, g s = s) : g 
 
 theorem exists_countable (h : a.On S) : ∃ T ⊆ S, T.Countable ∧ a.On T := GaussianFoundations.On.exists_countable h
 
-theorem of_near (h : ∀ ε > 0, ∃ b : Bop K, b.On S ∧ (a - b).rank ≤ ε) : a.On S := (On.closed S _).closure_subset <| Metric.mem_closure_iff.2 fun ε p =>
-  let ⟨b, o, l⟩ := h (ε / 3) (by positivity)
-  ⟨_, o, by linarith [dist_graph a b]⟩
-
 theorem commute (h : a.On S) (k : b.On T) (d : Disjoint S T) : Commute a b := ext (Lin.Map.ext fun x => by simpa using apply_diag (GaussianFoundations.On.indep h k d) x)
 
 theorem central (h : a.On ∅) (b : Bop K) : Commute a b := h.commute (on_univ _) (by simp)
@@ -114,17 +94,9 @@ theorem rank_mul (h : a.On S) (k : b.On T) (d : Disjoint S T) : (a * b).rank = a
   have k : GaussianFoundations.On T (val b).range := Class.HasMap.image k (Class.top _)
   rw [rank, range_mul, Adic.image_of_indep (GaussianFoundations.On.indep h k d)]; exact (GaussianFoundations.On.indep (Class.HasMap.image h (Class.top _)) k d).rk_inf
 
-theorem of_mul_eq_one (h : a.On S) (e : a * b = 1) : b.On S := by
-  obtain ⟨T, l, c, h⟩ := h.exists_countable
-  refine ⟨T, l, c, fun g f => ?_⟩
-  have : a * g • b = 1 := by rw [← h.fixed f, ← smul_mul', e, smul_one]
-  rw [Hom.map_graph, ← val_perm, ← left_inv_eq_right_inv (mul_eq_one_comm.1 e) this]
-
 end On
 
 theorem exists_on (a : Bop K) : ∃ S : Set Site, S.Countable ∧ a.On S := GaussianFoundations.exists_on _
-
-theorem exists_on_family [Countable α] (a : α → Bop K) : ∃ S : Set Site, S.Countable ∧ ∀ j, (a j).On S := GaussianFoundations.exists_on_family fun j => (val (a j)).graph
 
 theorem exists_perm_off {β : Type*} [Countable α] [Countable β] (c : S.Countable) (a : α → Bop K) (h : ∀ j, (a j).On Sᶜ) (b : β → Bop K) :
     ∃ g : Equiv.Perm Site, (∀ j, g • a j = a j) ∧ ∀ j, (g • b j).On Sᶜ := by
@@ -139,18 +111,11 @@ theorem exists_perm_off {β : Type*} [Countable α] [Countable β] (c : S.Counta
 
 theorem lattice_mul (a b : Bop K) : (a * b).lattice = (val a).act b.lattice := by simp [lattice]
 
-theorem lattice_add_le (a b : Bop K) : (a + b).lattice ≤ a.lattice ⊔ b.lattice := act_add_le (val a) (val b) _
-
-theorem lattice_sum_le (s : Finset α) (a : α → Bop K) : (∑ j ∈ s, a j).lattice ≤ s.sup fun j => (a j).lattice :=
-  Finset.sum_induction a (·.lattice ≤ _) (fun a b h k => (lattice_add_le a b).trans (sup_le h k)) (by simp) fun _ => Finset.le_sup (f := fun j => (a j).lattice)
-
 @[simp] theorem lattice_perm (g : Equiv.Perm Site) (a : Bop K) : (g • a).lattice = move g a.lattice := by simp [lattice, move_act]
 
 @[simp] theorem span_lattice (a : Bop K) : span a.lattice = (val a).range := by simp [lattice]
 
 theorem lattice_within (a : Bop K) : a.lattice ≲ ball 0 := within_ball_iff.2 a.exists_divisible
-
-theorem act_within (a : Bop K) {M : K.Mod Unit} (w : M ≲ ball 0 := by within) : (val a).act M ≲ ball 0 := (w.act _).trans a.lattice_within
 
 theorem On.lattice (h : a.On S) : Lies S a.lattice := Lies.act (lies_ball ..) h
 
@@ -177,8 +142,6 @@ theorem norm_le_one_iff : ‖a‖ ≤ 1 ↔ a.lattice ≤ ball 0 := by simpa [Di
   have := norm_mul_le_of_le (le_refl ‖(power K t).1‖) k
   rw [Units.mul_inv, norm_one, Real.rpow_neg (by simp) (-t), le_mul_inv_iff₀ (Real.rpow_pos_of_pos (one_pos.trans one_lt) _)] at this
   linarith
-
-theorem norm_le_of_lattice_le (h : a.lattice ≤ b.lattice) : ‖a‖ ≤ ‖b‖ := norm_le_of_forall (norm_nonneg _) fun _ l => h.trans (norm_le_iff.1 l.le)
 
 theorem On.norm_mul (h : a.On S) (k : b.On T) (d : Disjoint S T) : ‖a * b‖ = ‖a‖ * ‖b‖ := by
   have key (a : Bop K) (s : ℝ) : 0 < (Prevaluation.of K).r s (val a) ↔ (ℓ : ℝ) ^ (-s) < ‖a‖ := by
@@ -214,22 +177,6 @@ theorem On.act_diag_le (h : a.On S) {M : K.Mod ι} (m : Lies Sᶜ M) (l : ‖a�
 
 theorem On.act_le (h : a.On S) {M : K.Mod Unit} (m : Lies Sᶜ M) (l : ‖a‖ ≤ 1) : (val a).act M ≤ M := by simpa using h.act_diag_le (t := 0) m (by simpa)
 
-theorem lattice_le_sup_ball (l : ‖a - b‖ ≤ (ℓ : ℝ) ^ (-t)) : a.lattice ≤ b.lattice ⊔ ball t := by
-  simpa using (lattice_add_le b (a - b)).trans (sup_le_sup_left (norm_le_iff.1 l) _)
-
-theorem exists_of_mem_closure {s : Set (Bop K)} (m : a ∈ closure s) (t : ℝ) : ∃ b ∈ s, a.lattice ≤ b.lattice ⊔ ball t :=
-  (Metric.mem_closure_iff.1 m _ (Real.rpow_pos_of_pos (one_pos.trans one_lt) (-t))).imp fun b h => ⟨h.1, lattice_le_sup_ball (dist_eq_norm a b ▸ h.2.le)⟩
-
 instance : IsIsometricSMul (Equiv.Perm Site) (Bop K) := ⟨fun g => .of_dist_eq fun a b => by simp [dist_eq_norm, ← smul_sub]⟩
-
-theorem isClosed_on (S) : IsClosed {a : Bop K | a.On S} := IsSeqClosed.isClosed fun x a h l => by
-  choose T s c h using fun n => On.exists_countable (h n)
-  refine ⟨⋃ n, T n, Set.iUnion_subset s, Set.countable_iUnion c, fun g f => ?_⟩
-  rw [Hom.map_graph, ← val_perm, tendsto_nhds_unique ((l.const_smul g).congr fun n => (h n).fixed fun s m => f s (Set.mem_iUnion_of_mem n m)) l]
-
-theorem isClosed_rank_le (r : ℝ) : IsClosed {a : Bop K | a.rank ≤ r} := isClosed_of_closure_subset fun a m => by
-  refine le_of_tendsto' (span_lattice a ▸ tendsto_lead_atTop a.lattice) fun t => ?_
-  obtain ⟨b, h, l⟩ := exists_of_mem_closure m (t + 1)
-  grw [lead_le_of_le_sup_ball l (lt_add_one t), rk_lead_le, span_lattice]; exact h
 
 end SteinbergRankThree.Bop

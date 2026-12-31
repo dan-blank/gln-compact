@@ -228,55 +228,12 @@ namespace cmp
 instance nfBot : NumberField (⊥ : CharactersWithLocalConditions.Fld) where
   to_charZero := inferInstance
   to_finiteDimensional := inferInstance
-theorem rk_bot : Module.finrank ℚ (⊥ : CharactersWithLocalConditions.Fld) = 1 := IntermediateField.finrank_bot
 section
 variable (F K : Type) [Field F] [NumberField F] [Field K] [NumberField K] [Algebra F K]
 instance fin : Module.Finite (𝓞 F) (𝓞 K) := Module.Finite.of_restrictScalars_finite ℤ (𝓞 F) (𝓞 K)
 theorem free [IsPrincipalIdealRing (𝓞 F)] : Module.Free (𝓞 F) (𝓞 K) := inferInstance
-theorem rank_eq [IsPrincipalIdealRing (𝓞 F)] (h1 : Module.finrank ℚ F = 1) :
-    Module.finrank (𝓞 F) (𝓞 K) = Module.finrank ℚ K := by
-  haveI := free F K
-  have := Module.finrank_mul_finrank ℤ (𝓞 F) (𝓞 K)
-  rw [RingOfIntegers.rank, RingOfIntegers.rank, h1, one_mul] at this
-  exact this
 end
 end cmp
-end DedekindConjecture
-end
-end
-section
-open NumberField Matrix MeasureTheory Filter Topology
-open scoped Classical
-open AdelicSymplecticBasics (Pl Fv toV)
-open AutomorphicRepresentationsGL (RP CP)
-set_option linter.unusedVariables false
-noncomputable section
-namespace DedekindConjecture
-theorem cmp (hSpec : Spec) (hArch : Arch) (hCnv : Cnv) (hGeoI : ConjugacyClassIsolation) (hGeoU : GeometricSideUnfolding) (hGeoF : GeometricIntegralFactorization) (hLocP : LocalCuspidalFunctionPlace)
-    (hLocS : LocalOtherBadPlaces) (hGoodS : GoodPlacesPartialZeta) (hDeg1 : DegreeOneFieldProperties) (hLegendreThetaStatement : Theta) (hBnd : BoundedContinuation) (hPP : PrimePow) : Cmp := by
-  intro K _ _ s₀ hK hs₀ him
-  obtain ⟨-, ⟨uRP⟩, eCP, pid, hpr, hinj, -⟩ := hDeg1 (⊥ : CharactersWithLocalConditions.Fld) cmp.rk_bot
-  have := pid
-  let _ : Algebra (⊥ : CharactersWithLocalConditions.Fld) K :=
-    ((algebraMap ℚ K).comp (IntermediateField.botEquiv ℚ CharactersWithLocalConditions.Qb).toRingEquiv.toRingHom).toAlgebra
-  have hn := cmp.rank_eq (⊥ : CharactersWithLocalConditions.Fld) K cmp.rk_bot
-  set n := Module.finrank ℚ K
-  have hn0 : 0 < n := by omega
-  have b : Module.Basis (Fin n) (𝓞 (⊥ : CharactersWithLocalConditions.Fld)) (𝓞 K) := Module.finBasisOfFinrankEq _ _ hn
-  obtain ⟨V, hV, hVt⟩ := hLegendreThetaStatement (⊥ : CharactersWithLocalConditions.Fld) K n b default
-  choose pf hpf using hpr
-  have hpinj : Set.InjOn pf V := fun x _ y _ h => hinj (by show SymplecticTransfer.qv x = SymplecticTransfer.qv y; rw [(hpf x).2, (hpf y).2, h])
-  obtain ⟨p, ⟨v, hv, rfl⟩, hnalg⟩ := hPP s₀ him (pf '' V) (hV.image hpinj) (by rintro _ ⟨u, -, rfl⟩; exact (hpf u).1)
-  obtain ⟨u₀, hu₀, hu₀v⟩ := (hV.sdiff (Set.finite_singleton v)).nonempty
-  obtain ⟨θ, γ, hγ, irr, cne, spl, sep⟩ := hVt v hv
-  obtain ⟨t, ht⟩ := hLocP (⊥ : CharactersWithLocalConditions.Fld) v n hK
-  obtain ⟨S, hvS, hS, hgood⟩ := cmp.places v u₀ hu₀v γ (vec b) cne
-  have hs := SimpleTraceFormula.soft (⊥ : CharactersWithLocalConditions.Fld) n
-  have hq : ((SymplecticTransfer.qv v : ℝ) : ℂ) = (pf v : ℂ) := by rw [(hpf v).2]; push_cast; rfl
-  refine cmp.core hSpec hArch hCnv hGeoI hGeoU hGeoF hLocS hGoodS hBnd (⊥ : CharactersWithLocalConditions.Fld) cmp.rk_bot K n hn0 b default
-    ⟨fun _ => Subsingleton.elim _ _, eCP⟩ v t θ γ hγ irr cne sep S hvS hS hgood s₀ hs₀ fun μ hμ => ?_
-  obtain ⟨i1, i2, i3⟩ := @ht _ (hs.hasCompactOpenSubgroupBasis_local v) μ (hs.localHaarTwoSided v μ hμ) (gv v γ) (xv v (vec b)) spl (cmp.det_cyclic_localMatrix_ne_zero v γ _ cne)
-  exact ⟨i1, i2, i3 s₀ hs₀ (by rw [hq]; exact hnalg)⟩
 end DedekindConjecture
 end
 end

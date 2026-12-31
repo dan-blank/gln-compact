@@ -246,44 +246,6 @@ def HeckeCM : Prop := ∀ (k : Fld) (fd : FiniteDimensional ℚ k),
   ∃ ψ : Hecke k, ψ.cusp.Unitary ∧ ψ.cusp.IsRegularAlgebraicConjSelfDual ∧ ψ.cusp.Wt (fun τ _ => a τ) ∧
     (∀ τ, ψ.cusp.parameterAtEmbedding τ = {(-2 * a τ, 0)}) ∧
     ∀ c, IsCx c → ForAlmostAllPrimes₂ fun P => Same k P (c • P) → FC.sat ⟨k, fd, ψ.cusp⟩ P = {1}
-def DyadicQuadraticCharacter : Prop := ∀ (K : SymmetricPowerDeduction.TotallyRealSubfield) (v₀ : SymmetricPowerDeduction.TotallyRealFieldFinitePlace K) (m : ℕ), m.Prime → m ≠ 2 → SymmetricPowerDeduction.Dv v₀ 2 →
-  ∃ (M : SymmetricPowerDeduction.TotallyRealSubfield) (ξ : G → Multiplicative (ZMod m)) (θ : Gal M.K →* ℂˣ) (N : Fld) (t : G), K.K ≤ M.K ∧
-    IsHom (Gal K.K) ξ ∧ (∀ g ∈ Gal K.K, ξ g = 1 ↔ g ∈ Gal M.K) ∧ FiniteDimensional ℚ N ∧
-    (∀ g : Gal M.K, (g : G) ∈ Gal N → θ g = 1) ∧ (∀ g, θ g ^ 2 = 1) ∧ t ∈ (pt K v₀).W ∧
-    ξ t = Multiplicative.ofAdd 1 ∧ ∃ g g' : Gal M.K, (g : G) ∈ (pt K v₀).W ∧ (g' : G) = t * g * t⁻¹ ∧
-      θ g' ≠ θ g
-open SymmetricPowerDeduction SymmetricPowerDeduction.AutomorphicData SymmetricPowerDeduction.Loc in
-def HeckeF : Prop := ∀ X : GaloisHodgeTateData,
-  (∀ {F K : TotallyRealSubfield} (h : F ≤ K) (μ : (world X).Cusp F), (world X).rank μ = 1 →
-    ∃ μ' : (world X).Cusp K, (world X).par μ' = RestrictFamily h ((world X).par μ)) ∧
-  (∀ K : TotallyRealSubfield, ∃ Λ : AddSubgroup (TotallyRealFieldInfinitePlace K → ℝ),
-    (∀ t : TotallyRealFieldInfinitePlace K → ℝ, ∑ v, t v = 0 → t ∈ Submodule.span ℝ (Λ : Set (TotallyRealFieldInfinitePlace K → ℝ))) ∧
-    ∀ t ∈ Λ, ∀ j : TotallyRealFieldInfinitePlace K → Bool, ∃ μ : (world X).Cusp K, (world X).rank μ = 1 ∧
-      ∀ v, reP ((world X).par μ) v = {(.inl (j v, t v), 0)}) ∧
-  (∀ (K : TotallyRealSubfield) (j : TotallyRealFieldInfinitePlace K → Bool), ∃ χ : (world X).Cusp K, (world X).rank χ = 1 ∧
-    (∀ v, reP ((world X).par χ) v = {(.inl (j v, 0), 0)}) ∧
-    ∀ᶠ v : TotallyRealFieldFinitePlace K in cofinite, tr ((world X).par χ) v 2 = 1) ∧
-  ∀ (K : TotallyRealSubfield) (l : ℕ), l.Prime → l ≠ 2 → ∃ χ : (world X).Cusp K, (world X).rank χ = 1 ∧
-    (∀ v, reP ((world X).par χ) v = {(.inl (false, 0), 0)}) ∧
-    (∀ᶠ v : TotallyRealFieldFinitePlace K in cofinite, tr ((world X).par χ) v l = 1) ∧
-    ∃ᶠ v : TotallyRealFieldFinitePlace K in cofinite, tr ((world X).par χ) v 1 ≠ 1
 end AutomorphicRepresentationsGL.T
 end
-end
-section
-namespace AutomorphicRepresentationsGL
-open SymmetricPowerDeduction
-structure PadicHodgeGaloisLaws [Fact CharCusp] : Prop where
-  iso : ∀ {ι K} (r r' : MatrixGaloisRep ι K), r.Iso r' → W0.IsHT r → W0.IsHT r' ∧ ∀ v, W0.HT r v = W0.HT r' v
-  res : ∀ {ι F K} (h : F ≤ K) (r : MatrixGaloisRep ι F), W0.IsHT r →
-    W0.IsHT (r.res h) ∧ ∀ w, W0.HT (r.res h) w = W0.HT r (w.comap (SymmetricPowerDeduction.incl h))
-  ten : ∀ {ι K} (r r' : MatrixGaloisRep ι K), W0.IsHT r → W0.IsHT r' → W0.IsHT (r.kroneckerTensorProduct r') ∧
-    ∀ v, W0.HT (r.kroneckerTensorProduct r') v = (W0.HT r v).bind fun a => (W0.HT r' v).map (a + ·)
-  sen : ∀ {ι K} (r r' : MatrixGaloisRep ι K) (v : TotallyRealFieldInfinitePlace K), W0.IsHT r → W0.IsHT r' →
-    ∃ g g', HasPrimePowerEigenvalues g (W0.HT r v) ∧ HasPrimePowerEigenvalues g' (W0.HT r' v) ∧
-      ∀ (U : Subgroup (GG K)), IsOpen (U : Set (GG K)) →
-      ∀ p : MvPolynomial ((Fin r.n × Fin r.n) ⊕ (Fin r'.n × Fin r'.n)) ι.k,
-        (∀ u ∈ U, p.eval (Sum.elim (fun x => r.ρ u x.1 x.2) fun x => r'.ρ u x.1 x.2) = 0) →
-        p.eval (Sum.elim (fun x => g x.1 x.2) fun x => g' x.1 x.2) = 0
-end AutomorphicRepresentationsGL
 end

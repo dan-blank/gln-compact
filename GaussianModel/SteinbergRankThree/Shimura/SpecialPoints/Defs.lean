@@ -1,1 +1,0 @@
-import GaussianModel.SteinbergRankThree.Shimura.SpecialPoints.Adeles

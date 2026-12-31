@@ -65,43 +65,4 @@ theorem HasSize.rkAt (s : HasSize 𝓦 w f C) (o : HasOrder v (𝓦.div w) t) (p
     rw [Q.tail_ideal (by positivity), P.tail_smul _ (by positivity)] at this
     simpa [posPart_def, negPart_def, p, show h * t < -(D w * t) by nlinarith, show D w ≤ 0 by linarith, (mul_nonneg z p.le).not_gt] using this
 
-variable (𝒱) in
-theorem exists_isDeep [Remote.Reductions] (s : (Neutral : Class L).HasSwaps) :
-    ∃ (k : Lin) (_ : Tensor k) (_ : Complete k) (_ : IsRich k) (hat : Point (FieldUltrapower 𝒱 L) k), IsDeep 𝓦 w hat := by
-  let I := {v : L.Place // 0 < order (𝓦.div w) v ∧ HasOrder v (𝓦.div w) (order (𝓦.div w) v)}
-  have : ((ae volume).comap (Subtype.val : I → _)).NeBot := comap_neBot_iff_frequently.2 fun h => 𝓦.unit_pos.ne' <| by
-    rw [← 𝓦.divisorDegree_div w, ← integral_order (𝓦.div_nonneg w)]
-    refine integral_eq_zero_of_ae ?_
-    filter_upwards [h, ae_hasOrder (𝓦.div_nonneg w)] with v h o
-    exact le_antisymm (not_lt.1 fun p => h ⟨⟨v, p, o⟩, rfl⟩) (order_nonneg ..)
-  obtain ⟨𝒰, u⟩ := Ultrafilter.exists_le ((ae volume).comap (Subtype.val : I → _))
-  choose Ω _ _ red r rich _ using fun v : I => Remote.Reductions.out 𝒱 (fun _ => v.1) (a := fun _ => order (𝓦.div w) v.1)
-    (.of_forall fun _ => ⟨v.2.2.regular v.2.1, v.2.1⟩) (.inr rfl)
-  have (v : I) := rich v s
-  obtain ⟨hat, q⟩ : ∃ hat : Point (FieldUltrapower 𝒱 L) (FieldUltraproduct 𝒰 Ω), ∀ {ι κ : Type} [Finite ι] [Finite κ] (f : Mat ι κ) X,
-    (hat X).map f = ulim 𝒰 fun v => (red v X).map f := ⟨.ulim 𝒰 red, by simp⟩
-  refine ⟨_, inferInstance, inferInstance, inferInstance, hat, fun {_ κ} _ _ f X => ?_, fun {f C} h => ?_, fun {f} h => ?_⟩
-  · refine Degrees.dense.induction (P := fun X : L.Sub _ => rk (X.map f) ≤ rk ((hat (udiag 𝒱 L X)).map f))
-      (fun X (b : Bdl X) => ?_) (isClosed_le (by fun_prop) (continuous_rk.comp ((continuous_map f).comp (hat.continuous.comp (udiag 𝒱 L).continuous)))) X
-    rw [q, ← ulim_const_eq_ultrapowerDiagonal]
-    refine le_rk_ultralimit ((((ae_tendsto_tail ((sheaf X).map f)).comap _).filter_mono u).mono fun v t => ?_)
-    refine (tendsto_nhds_unique ?_ (r v f fun _ => X)).le
-    have := (t.comp (tendsto_id.atTop_mul_const v.2.1)).const_sub (Nat.card κ : ℝ)
-    rw [sheafCorank, Hom.map_map, sat_sheaf b, sub_sub_cancel] at this
-    exact this.congr fun _ => (tendsto_const_nhds.limUnder_eq.trans (rkAt_eq _ _ _ b)).symm
-  · have : 1 ≤ rk ((hat (ultralimitMap 𝒱 f).graph).map .fst) := by
-      rw [q, ← ultralimit_graph]
-      refine le_rk_ultralimit (.of_forall fun v => (r v).le_rk_map (Eventually.frequently ?_))
-      filter_upwards [eventually_ge_atTop 0, eventually_ge_atTop C] with a z l using h.mono fun m s => (s.rkAt v.2.2 v.2.1 z).1 l
-    have e := rk_exact .fst (hat (ultralimitMap 𝒱 f).graph)
-    rw [Spec.rk_eq, Lin.Map.rk_graph, Nat.card_unique, Nat.cast_one] at e
-    have z : hat (ultralimitMap 𝒱 f).graph ⊓ .ker .fst = ⊥ := rk_eq_zero.1 (le_antisymm (by linarith) (rk_nonneg _))
-    exact hat.exists_map (le_bot_iff.1 fun x m => by simpa [funext_iff] using z.le (mem_inf.2 ⟨mem_comap.1 m, by simp [funext_iff]⟩))
-  · have : rk ((hat (ultralimitMap 𝒱 f).graph).map .snd) ≤ 0 := by
-      rw [q, ← ultralimit_graph]
-      refine rk_ultralimit_le (.of_forall fun v => (r v).rk_map_le (Eventually.frequently ?_))
-      filter_upwards [eventually_ge_atTop 0] with a z using (h (-(a + 1))).mono fun m s => (s.rkAt v.2.2 v.2.1 z).2 (by simp)
-    have z := map_le_iff.1 (rk_eq_zero.1 (this.antisymm (rk_nonneg _))).le
-    exact hat.eq_of_le (fun x m => Lin.Map.mem_graph.2 (.symm (by simpa using z m))) (by simp)
-
 end Maass.Adic

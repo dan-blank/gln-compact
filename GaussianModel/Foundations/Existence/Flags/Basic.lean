@@ -93,8 +93,6 @@ theorem abs_pair_sub (h : z.LawSupportedIn (Icc (-c) c)) (y y' : Flag α) : |pai
     simp only [pair_const_right, dist_eq_inf] at *; linarith
   exact abs_sub_le_iff.2 ⟨this .., dist_comm y y' ▸ this ..⟩
 
-theorem Bdd.continuous_pair (h : Bdd z) : Continuous (pair · z) := let ⟨_, h⟩ := h.eventually.exists; (LipschitzWith.of_dist_le' (abs_pair_sub h)).continuous
-
 @[fun_prop] theorem continuous_mean : Continuous (mean : Flag α → ℝ) := (LipschitzWith.mk_one abs_mean_sub_le).continuous
 
 theorem dist_fsmul_fsmul (y : Flag α) (c c' : ℝ) : dist (c • y) (c' • y) = |max c 0 - max c' 0| * ∫ x, |x| ∂y.law := by

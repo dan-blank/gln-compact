@@ -101,7 +101,6 @@ theorem onto_mirror (X : Ω.Sub ι) : S.const X ↔ ∃ K, S.const K ∧ S.mirro
   ⟨fun h => ⟨_, S.const_mirror h, S.mirror_mirror X⟩, fun ⟨_, h, e⟩ => e ▸ S.const_mirror h⟩
 
 @[simp] theorem member_one : S.member 1 = S.coord := S.act.one_apply _
-theorem act_coord : S.act m S.coord = S.member m := rfl
 @[simp] theorem act_member : S.act u (S.member m) = S.member (m * u) := (S.act.mul_apply ..).symm
 @[simp] theorem mirror_member : S.mirror (S.member m) = S.member m.mirror := by simp only [member, S.mirror_act, S.mirror_coord]
 @[simp] theorem rk_member : rk (S.member m) = 1 / 2 := by simp [member, S.rk_coord]

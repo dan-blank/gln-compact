@@ -18,9 +18,6 @@ theorem tailProjection_cons (c : k) (s : Fin m → k) : prk (Fin.cons c s : Fin 
   funext i; simp [tailProjection_apply]
 theorem cons_tailProjection (x : Fin (m + 1) → k) : (Fin.cons (x 0) (prk x) : Fin (m + 1) → k) = x := by
   funext i; refine Fin.cases ?_ (fun j => ?_) i <;> simp [tailProjection_apply]
-theorem cons_add (a b : k) (u v : Fin m → k) :
-    (Fin.cons (a + b) (u + v) : Fin (m + 1) → k) = Fin.cons a u + Fin.cons b v := by
-  funext i; refine Fin.cases ?_ (fun j => ?_) i <;> simp
 theorem dropFirst_basis_zero : prk (e0 : Fin (m + 1) → k) = 0 := tailProjection_cons _ _
 theorem e0_zero : (e0 : Fin (m + 1) → k) 0 = 1 := rfl
 theorem eq_smul_of_tailProjection_eq_zero {x : Fin (m + 1) → k} (h : prk x = 0) : x = x 0 • e0 := by

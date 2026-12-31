@@ -80,10 +80,4 @@ theorem ht_atLeast_insert [DecidableEq σ] {k} (n : k ∉ s) (hk : Bdl (B k)) (i
   rw [atLeast_insert_indep n i]
   simp at this; linarith
 
-theorem SlopesGe.atLeast (H : ∀ k ∈ s, SlopesGe 0 ⊥ (B k) t) (r : ℕ) : SlopesGe 0 ⊥ (atLeast s B r) (r * t) := by
-  rw [← Finset.sup_bot (s.powersetCard r)]
-  refine .finsetSup (fun u m => ?_) fun u m => isSubbundlePair_bot (Bdl.finsetInf fun k l => h k ((mem_powersetCard.1 m).1 l))
-  obtain ⟨l, rfl⟩ := mem_powersetCard.1 m
-  simpa using SlopesGe.product_sub (fun k m => h k (l m)) (i.mono l) fun k m => H k (l m)
-
 end GaussianFoundations

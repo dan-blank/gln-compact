@@ -59,12 +59,6 @@ variable {v} {V : L.Div} (N : Numbers V) (o : 0 < ord V v) {s t θ : ℝ}
 theorem ofPlace_count (s) (f : Mat ι κ) (X) : (ofPlace N o).count s f X = (N.powers o).rOn s X (.ofMat f) := by
   rw [Powers.rOn_eq_poles]; exact rk_poles_placePoint v _
 
-theorem ofPlace_count_le (p : 0 < s) (l : s < t) (f : Mat ι κ) (X) : (ofPlace N o).count s f X ≤ Remote.rkAt v (ord V v * t) f X :=
-  (ofPlace_count ..).trans_le (N.scalesPos o f X p l).1
-
-theorem le_ofPlace_count (p : 0 < s) (l : s < t) (f : Mat ι κ) (X) : Remote.rkAt v (ord V v * s) f X ≤ (ofPlace N o).count t f X :=
-  (N.scalesPos o f X p l).2.trans_eq (ofPlace_count ..).symm
-
 @[simp] theorem ofPlace_test (p : 0 < θ) (f : Mat ι κ) (X) : (ofPlace N o).test θ f X = testAt V v θ f X := by
   simp only [test, testAt, ofPlace_count, mul_left_comm _ (ord V v)]
   rw [intervalIntegral.integral_comp_mul_right ((N.powers o).rOn · X (.ofMat f)) p.ne',

@@ -18,32 +18,6 @@ theorem exists_iso_off (m : k E) (m' : k F) (c : S.Countable) (o : On Sᶜ E) (o
   have b : perm g F = F := by simpa using congr(($e).comap .inr)
   exact ⟨_, k.perm_mem g q, by simpa [a, b] using h.hom (perm g).toHom, f⟩
 
-theorem near_down (c : Cancel S ⊥ N) (m : c.In k.toClass) (n : k N) (s : S.Countable) (o : ∀ i, On S (X i)) :
-    NearIso k 0 N X ⊤ fun i => c.down (X i) := fun R r => by
-  obtain ⟨g, f⟩ := exists_on_compl ((s.union c.countable).union r) N
-  have oN := c.on_top; have oQ := c.on_Q; have d := c.disjoint
-  obtain ⟨Φ, q, h, off⟩ := exists_iso_off rich (E := (⊤ : L.Sub Unit)) (F := (c.Q ⊓ perm g N).pow (Fin c.n)) k.top
-    (Class.pow _ (k.inf m.2 (k.perm_mem g n))) s (by simp) (by sites) (by rw [rk_pow, Indep.rk_inf (by sites)]; simpa [mul_assoc] using c.scale.symm)
-  have inj (y) : c.ψ y = 0 ↔ y = 0 := by simpa using congr(y ∈ $c.injective)
-  have ran (z) : (∃ y, c.ψ y = z) ↔ z ∈ N.pow _ ∧ z ∈ c.Q.pow _ := by simpa [-mem_pow, pow_inf] using congr(z ∈ $c.range)
-  have down (Z : L.Sub Unit) (y) : y ∈ c.down Z ↔ c.ψ y ∈ Z.pow _ := by simp [c.mem_down]
-  have tar (z) : (∃ x, Φ.Rel x z) ↔ z ∈ c.Q.pow _ ∧ z ∈ (perm g N).pow _ := by rw [← h.mem_target, pow_inf]; rfl
-  have off (y) : y ∈ perm g N ↔ c.ψ y ∈ (perm g N).pow _ := by rw [← down, c.down_off (by sites)]
-  have fix {Z : L.Sub Unit} (z : On S Z) (x y) (r : Φ.Rel x y) : x ∈ Z ↔ y ∈ Z.pow _ := by rw [← mem_pow_iff h (by sites) r, pow_unit]
-  have src (x) : ∃ z, Φ.Rel x z := h.mem_source.1 mem_top
-  refine ⟨⊤, perm g N, c.ψ.graph.relSymm.relComp Φ, k.top, k.perm_mem g n, by have := m.1; unfold relComp relSymm; in_class, by simp, by sites,
-    fun e => by simpa using congr(rk $e = 1), fun e => c.pos.ne' (by simpa [-rk_eq_zero] using congr(rk $e)), ⟨?_, ?_, ?_, ?_⟩, 
-    fun i => dist_le_zero.2 ?_ |>.trans (by simp)⟩ <;> ext x <;>
-    simp only [mem_map_fst, mem_map_snd, mem_comap_inl, mem_comap_inr, mem_relImage, rel_relComp, rel_relSymm, Lin.Map.rel_graph, inf_top_eq, top_inf_eq]
-  · exact ⟨fun ⟨y, z, r, e⟩ => (fix oN _ _ r).2 ((ran z).1 ⟨y, e⟩).1, fun m => (src x).elim fun z r =>
-      ((ran z).2 ⟨(fix oN _ _ r).1 m, ((tar z).1 ⟨x, r⟩).1⟩).imp fun y e => ⟨z, r, e⟩⟩
-  · simpa using (h.mem_kernel (x := x)).symm
-  · simp only [exists_eq_right', tar, off, ((ran _).1 ⟨x, rfl⟩).2, true_and]
-  · simp only [exists_eq_right', ← h.mem_slack, Lin.Sub.mem_bot, inj]
-  · simp only [exists_eq_right', Lin.Sub.mem_inf, down, off]
-    exact ⟨fun ⟨y, m, r⟩ => ⟨(fix (o i) _ _ r).1 m, ((tar _).1 ⟨y, r⟩).2⟩, fun ⟨a, b⟩ =>
-      ((tar _).2 ⟨((ran _).1 ⟨x, rfl⟩).2, b⟩).imp fun y r => ⟨(fix (o i) _ _ r).2 a, r⟩⟩
-
 theorem exists_turn [Finite I] (h : NearIso k δ ⊤ X ⊤ X') : ∃ Θ, k Θ ∧ IsPacking Θ ∧ ∀ i, dist (turn Θ (X i)) (X' i) ≤ δ := by
   obtain ⟨R, r, -, -, oX, oX'⟩ := exists_sites ⊤ ⊤ X X'
   obtain ⟨Q, Θ, mQ, mΘ, o, n, t, d⟩ :

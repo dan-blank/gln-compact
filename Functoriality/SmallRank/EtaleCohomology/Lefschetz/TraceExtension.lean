@@ -870,9 +870,6 @@ theorem cnt_pos (c : UnitarySimilitudeShimura.IntegralCorrespondence f) (x : Uni
       ∃ z' : UnitarySimilitudeShimura.Pts f v.toRes, z'.1 = y ≫ UnitarySimilitudeShimura.bcMap v.toRes c.c₁ c.h₁ ≫ pullback.fst _ _ ∧ Tp z' :=
   have := trait_OP' v.P; cnt_pos' v hf c x z hx Tp h
 end Van
-theorem Van.res_surj (P : Ideal Zb) [P.IsMaximal] :
-    Function.Surjective fun x : Zb => IsLocalRing.residue (UnitarySimilitudeShimura.ClosureValuationRing P) (algebraMap Zb (UnitarySimilitudeShimura.ClosureValuationRing P) x) :=
-  Van.res_surj' P
 end EtaleCohomologyTheory
 end
 end

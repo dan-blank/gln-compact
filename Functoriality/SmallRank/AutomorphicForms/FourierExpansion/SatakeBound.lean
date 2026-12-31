@@ -36,7 +36,6 @@ variable {n : ℕ} {F : Type} [Field F] [NumberField F] [IsTotallyReal F] {S0 : 
   {Φ : GG F S0 n → ℂ} {χ : AddChar (AA F S0) ℂ} [NeZero n] {v : Pf F S0}
 variable (v) in
 def eV : GL (Fin n) (Fv F v.1) →* GG F S0 n := (MonoidHom.inr _ _).comp (embL v)
-theorem eV_cont : Continuous (eV (n := n) v) := continuous_const.prodMk (continuous_finitePlaceEmbeddingGL v)
 def st : GG F S0 n →* GG F S0 n := starGLHom.prodMap starGLHom
 theorem st_cont : Continuous (st : GG F S0 n → _) := starGL_cont.prodMap starGL_cont
 theorem st_rat (γ : GL (Fin n) F) : st (rationalToAdelicGL₃ γ : GG F S0 n) = rationalToAdelicGL₃ (starGL γ) :=

@@ -6,40 +6,6 @@ namespace SteinbergForms
 open Function Module Matrix
 open scoped MatrixGroups
 
-section
-variable [Base] {K : Type*} [Field K]
-
-theorem exists_third_index (i j : Fin n) : ∃ k, i ≠ k ∧ k ≠ j := by
-  obtain ⟨k, -, h⟩ := Finset.exists_mem_notMem_of_card_lt_card (s := {i, j}) (t := .univ) (Finset.card_le_two.trans_lt (by rw [Finset.card_fin]; exact three_le_n))
-  exact ⟨k, by grind⟩
-
-@[elab_as_elim] theorem SLn.induction {P : SL(n, K) → Prop} (transvection : ∀ i j (h : i ≠ j) a, P (.transvection h a))
-    (mul : ∀ a b, P a → P b → P (a * b)) (g) : P g := by
-  refine SpecialLinearGroup.diagonal_transvection_induction' P g (fun i j h c z => ?_) transvection mul
-  convert mul _ _ (mul _ _ (mul _ _ (transvection i j h c) (transvection j i h.symm (-c⁻¹))) (transvection i j h (c - 1)))
-    (mul _ _ (transvection j i h.symm 1) (transvection i j h (-1))) using 1
-  refine Matrix.SpecialLinearGroup.ext _ _ fun a b => ?_
-  repeat rw [Matrix.SpecialLinearGroup.coe_mul]
-  simp only [SpecialLinearGroup.transvection, SpecialLinearGroup.diag2n, Matrix.transvection, mul_add, add_mul, one_mul,
-    mul_one, single_mul_single_same, single_mul_single_of_ne _ _ _ _ h, single_mul_single_of_ne _ _ _ _ h.symm, add_zero, zero_add, zero_mul, mul_zero]
-  simp only [Matrix.add_apply, Matrix.single_apply, Matrix.one_apply, diagonal_apply]
-  have := mul_inv_cancel₀ z
-  by_cases p : i = a <;> by_cases q : j = a <;> by_cases r : i = b <;> by_cases s : j = b <;> grind
-
-theorem SLn.map_eq_one {A : Type*} [CommGroup A] (χ : SL(n, K) →* A) (g) : χ g = 1 := by
-  induction g using SLn.induction with
-  | mul => simp [*]
-  | transvection i j h a =>
-    obtain ⟨k, p, q⟩ := exists_third_index i j
-    have : (.transvection p a * .transvection q 1 : SL(n, K)) = .transvection h a * (.transvection q 1 * .transvection p a) := Subtype.ext <| by
-      repeat rw [Matrix.SpecialLinearGroup.coe_mul]
-      simp only [SpecialLinearGroup.transvection, Matrix.transvection, mul_add, add_mul, one_mul, mul_one,
-        single_mul_single_same, single_mul_single_of_ne _ _ _ _ h.symm, single_mul_single_of_ne _ _ _ _ q.symm, add_zero]
-      abel
-    simpa [mul_comm (χ (.transvection q 1))] using congrArg χ this
-
-end
-
 set_option linter.unusedSectionVars false
 
 variable [Base] {B : Type} [DivisionRing B] [Algebra F B] [Cyclic B] {R K : Type} [CommRing R] [Algebra F R] [Field K] [Algebra F K]
@@ -91,13 +57,6 @@ theorem exists_sum_mul_mul (f : Alg B R →ₗ[R] Alg B R) : ∃ a : Fin (n ^ 2)
   simp only [Algebra.smul_def, Algebra.commutes]
   simp only [e, Finset.mul_sum, Finset.sum_mul, mul_assoc]; exact Finset.sum_comm
 
-theorem exists_eq_algebraMap {x : Alg B R} (h : ∀ d, of R d * x = x * of R d) : ∃ r, x = algebraMap R _ r := by
-  obtain ⟨a, e⟩ := exists_sum_mul_mul (Algebra.linearMap R (Alg B R) ∘ₗ (algebraMap F R (n : F)⁻¹ • trd))
-  have o := e 1
-  simp only [LinearMap.comp_apply, LinearMap.smul_apply, reducedTrace_one, smul_eq_mul, Algebra.linearMap_apply, mul_one] at o
-  rw [← map_natCast (algebraMap F R) n, ← map_mul, inv_mul_cancel₀ (Nat.cast_ne_zero.2 n_ne_zero), map_one, map_one] at o
-  exact ⟨_, ((e x).trans (by simp only [mul_assoc, ← h]; simp only [← mul_assoc, ← Finset.sum_mul, ← o, one_mul])).symm⟩
-
 @[simp] theorem finrank_eq : finrank K (Alg B K) = n ^ 2 := by simp [finrank_eq_card_basis (basis B K)]
 
 instance instNontrivial [Nontrivial R] : Nontrivial (Alg B R) := (basis B R).repr.toEquiv.nontrivial
@@ -105,11 +64,6 @@ instance instNontrivial [Nontrivial R] : Nontrivial (Alg B R) := (basis B R).rep
 theorem bijective (ρ : Alg B K →ₐ[K] Mat K) : Bijective ρ :=
   have i : Injective ρ := injective ρ.toRingHom (.id K) ρ.commutes injective_id
   ⟨i, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank (f := ρ.toLinearMap) (by simp [finrank_matrix, sq])).1 i⟩
-
-theorem bijective_of : Bijective (of (B := B) F) := ⟨(of (B := B) F).injective, fun x => by
-  induction x using induction with
-  | add _ _ a b => exact (of (B := B) F).range.add_mem a b
-  | smul r x => exact ⟨r • x, of_smul r x⟩⟩
 
 instance : IsSimpleRing (Alg B K) := .of_eq_bot_or_eq_top fun I => or_iff_not_imp_left.2 fun h => by
   obtain ⟨x, m, z : x ≠ 0⟩ := SetLike.exists_of_lt (bot_lt_iff_ne_bot.2 h)

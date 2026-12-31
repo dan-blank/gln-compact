@@ -66,10 +66,6 @@ theorem inter (hS : Lies S F) (hT : Lies T F) : Lies (S ∩ T) F := by
   · rw [fix s m, k1 s m, hg s ⟨m, hs⟩]
   · exact k2 _ ⟨s, ⟨hs, m⟩, rfl⟩
 
-theorem of_copy (hF : Lies (S ∪ T) F) (hg : ∀ s ∈ S, g s = s) (hd : Disjoint T (g '' T)) (e : move g F = F) : Lies S F := by
-  have := inter hF (e ▸ copy hF hg)
-  rwa [← union_inter_distrib_left, hd.inter_eq, union_empty] at this
-
 theorem exists_move (hF : Lies S F) (hA : A.Countable) (d : Disjoint S A) (hT : T.Countable) :
     ∃ g : Perm Site, move g F = F ∧ Disjoint A (g '' T) := by
   obtain ⟨B, l, c, hF⟩ := exists_countable hF

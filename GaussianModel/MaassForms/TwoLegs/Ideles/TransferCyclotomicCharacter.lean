@@ -148,12 +148,6 @@ theorem exists_factor {G U : Type} [CommGroup G] [TopologicalSpace G] [IsTopolog
 
 def Gives (χ : Z →ₜ* unitGroup ℓ) : Prop := ∀ z, ver A z = D.ofScalar (ofPos ℓ Z z * ofUnit ℓ (χ z))
 
-theorem exists_gives : ∃ χ, Gives A D χ := by
-  refine (exists_factor (N := N) s D.isClosedEmbedding_ofUnit (ver A) (D.ofScalar.comp (ofPos ℓ Z)) primeUnit
-    ((tendsto_transfer_div_ofPrime A D s).congr' (eventually_frobs.2 (.of_forall fun _ p z _ _ fr => ?_)))).imp fun χ h z => ?_
-  · simp [ofPrime, ofPos_apply, fr.pos]
-  · simp [h z]
-
 variable {A D} {χ ψ : Z →ₜ* unitGroup ℓ}
 
 omit [Integers.Large L] in

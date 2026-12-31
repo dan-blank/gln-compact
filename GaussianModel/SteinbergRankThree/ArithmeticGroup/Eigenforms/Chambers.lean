@@ -70,10 +70,6 @@ structure IsCochain (f : GL (Fin 3) ℚ_[p] → ℂ) : Prop where
 theorem conj_pow_mem (n : ℕ) : (rotationAt p ^ n)⁻¹ * k * rotationAt p ^ n ∈ iwahoriAt p ↔ k ∈ iwahoriAt p :=
   (Subgroup.mem_normalizer_iff''.1 (pow_mem rotationAt_mem_normalizer n) k).symm
 
-theorem IsCochain.twist {f : GL (Fin 3) ℚ_[p] → ℂ} (h : IsCochain f) (χ : ℝ → ℂ) : IsCochain fun s => χ ‖s.1.det‖ * f s where
-  iwahori s k m := by rw [h.iwahori s k m]; simp [(mem_maximalAt.1 (iwahoriAt_le m)).2]
-  sum s n l := by simp [← Finset.mul_sum, ← mul_add, h.sum s n l]
-
 variable (p) in
 def reverseAt : GL (Fin 3) ℚ_[p] := ⟨!![0, 0, 1; 0, 1, 0; 1, 0, 0], !![0, 0, 1; 0, 1, 0; 1, 0, 0], by simp [one_fin_three], by simp [one_fin_three]⟩
 

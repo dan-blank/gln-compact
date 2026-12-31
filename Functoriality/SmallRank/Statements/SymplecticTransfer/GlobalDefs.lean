@@ -133,10 +133,4 @@ def whittakerEulerProduct (W : (v : Pf F S0) → GL (Fin n) (Fv F v.1) → ℂ) 
   ∏ᶠ v, W v (GeneralLinearGroup.map (finiteAdeleEval v) a)
 def Datum.Pif (φ : Datum F S0 n b0) (ψ : GlobalAddCharacter F S0) : Submodule ℂ (FiniteAdelicGL₅ F S0 n → ℂ) :=
   Submodule.span ℂ {P | ∃ W, (∀ v, W v ∈ φ.P ψ v) ∧ (∀ᶠ v in cofinite, IsNormalizedSphericalGL (W v)) ∧ P = whittakerEulerProduct W}
-def Nice {κ : ℝ} (ψ : GlobalAddCharacter F S0) (m : SymplecticMeasureData F S0 n) (σ0 : Sigma0 F S0 n κ) (ℒ : LT S0 n)
-    (φ : Datum F S0 n b0) : Prop := ∀ σ 𝒲, InT ψ m σ0 σ → IsComp ψ m σ 𝒲 →
-  ∃ Λ Λd : ℂ → ℂ, Differentiable ℂ Λ ∧ LocalFactorsTheory.BddStrips Λ ∧ ∀ s : ℂ,
-    (b0 + 2 ≤ s.re → Λ s = (φ.LR.inv s)⁻¹ * ∏' v, (iL ℒ (𝒲 v) (φ.fam v) fun i => s + φ.z v i)⁻¹ ∧
-      Λd s = (φ.LRd.inv s)⁻¹ * ∏' v, (iLd ℒ (𝒲 v) (φ.fam v) fun i => s - φ.z v i)⁻¹) ∧
-    Λ s = φ.eR s * (∏ᶠ v, eps ℒ (𝒲 v) (φ.fam v) fun i => s + φ.z v i) * Λd (1 - s)
 end SymplecticTransfer

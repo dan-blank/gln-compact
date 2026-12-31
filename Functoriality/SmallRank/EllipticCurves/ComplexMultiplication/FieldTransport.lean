@@ -50,52 +50,6 @@ end EllipticTateModule.UnitaryHeckeCharacterCM.CMInductionSatakeRank
 end
 end
 section
-open NumberField CharactersWithLocalConditions IsDedekindDomain
-open scoped Classical
-noncomputable section
-namespace EllipticTateModule
-theorem mainCM_of (hA : EllipticTateModule.UnitaryHeckeCharacterCM.T.CMAssemblyOverSubfield) (hB : EllipticTateModule.UnitaryHeckeCharacterCM.T.CMTransportToSubfield) (hE : EllipticTateModule.UnitaryHeckeCharacterCM.T.PartialLFunctionEntire) (hBr : EllipticTateModule.T.MinimalModelComparison) (hG : EllipticTateModule.T.GoodReductionBasics) :
-    EllipticTateModule.CMEllipticCurveModularHasseWeil := by
-  intro K _ _ W _ hCM
-  have hΔ : W.Δ ≠ 0 := W.isUnit_Δ.ne_zero
-  obtain ⟨k, _, σ, f, hO, hR, hn⟩ := hB K W hΔ hCM
-  obtain ⟨A, hU, hr, hi, hg⟩ := hA k _ f hO hR hn
-  obtain ⟨pl, hpl, S, hSU, hSS, hSI⟩ := UnitaryHeckeCharacterCM.CMInductionSatakeRank.trans σ A hU
-  have key := fun (v : HeightOneSpectrum (𝓞 K)) (hv : TotallyRealModularity.Good W v) => UnitaryHeckeCharacterCM.CMInductionSatakeRank.place_data hBr hG W hΔ σ hg
-    (u := pl.symm v) (v := v) (fun x => by simpa using hpl (pl.symm v) x) hv
-  have : Infinite (HeightOneSpectrum (𝓞 K)) := CyclicBaseChange.TemperedSystemBasics.infinite_finitePlaces₂
-  obtain ⟨v0, h0⟩ := ((TotallyRealModularity.gm K W).2).exists
-  refine ⟨⟨S, ?_, hSU, fun τ => ?_, fun v hv => ?_⟩, TotallyRealModularity.hw2 TotallyRealModularity.gm K W (fun v hv => (key v hv).2.2.1) ?_⟩
-  · obtain ⟨s, ⟨α, β, e, -⟩, -⟩ := key v0 h0
-    have := UnitaryHeckeCharacterCM.CMInductionSatakeRank.rank_of_sat (hSS _ s)
-    rw [e] at this
-    simpa using this
-  · have := hSI (τ.comp (σ.symm : k →+* K))
-    rw [hi, RingHom.comp_assoc] at this
-    simpa using this
-  · obtain ⟨s, ⟨α, β, e, ab, tr⟩, -⟩ := key v hv
-    refine ⟨α, β, ?_, ab, tr⟩
-    have := hSS _ s
-    rwa [e, pl.apply_symm_apply] at this
-  · intro Sf hSf
-    have mem : ∀ u, u ∈ Sf.image pl.symm ↔ pl u ∈ Sf := fun u => by
-      simp only [Finset.mem_image]
-      exact ⟨by rintro ⟨a, h, rfl⟩; simpa using h, fun h => ⟨_, h, by simp⟩⟩
-    have gd : ∀ u, u ∉ Sf.image pl.symm → TotallyRealModularity.Good W (pl u) := fun u hu => hSf _ fun h => hu ((mem u).2 h)
-    obtain ⟨L, hL, hP⟩ := hE k A (Sf.image pl.symm) hU (UnitaryHeckeCharacterCM.CMInductionSatakeRank.no_abs hi) (fun u hu => by
-      simpa using (key (pl u) (gd u hu)).1)
-    refine ⟨L, hL, fun s hs => ?_⟩
-    refine ((pl.subtypeEquiv fun u => not_congr (mem u)).hasProd_iff).1 ?_
-    convert hP s hs using 2 with u
-    obtain ⟨-, ⟨α, β, e, ab, tr⟩, -, hq⟩ := key (pl u.1) (gd u.1 u.2)
-    rw [pl.symm_apply_apply] at e hq
-    have q0 : 0 < TotallyRealModularity.q (pl u.1) := Nat.pos_of_ne_zero fun h => (pl u.1).ne_bot (Ideal.absNorm_eq_zero_iff.1 h)
-    show (1 - TotallyRealModularity.a W (pl u.1) * (TotallyRealModularity.q (pl u.1) : ℂ) ^ (-s) + (TotallyRealModularity.q (pl u.1) : ℂ) ^ (1 - 2 * s))⁻¹ = _
-    rw [e, hq, UnitaryHeckeCharacterCM.CMInductionSatakeRank.euler q0 ab tr s]
-end EllipticTateModule
-end
-end
-section
 open NumberField Filter CharactersWithLocalConditions InfinitePlace
 open ComplexEmbedding (conjugate)
 open scoped Classical

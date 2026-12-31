@@ -1402,8 +1402,6 @@ theorem lr_N (k : ℕ) (u : LocalHarmonicAnalysis.StrongMultiplicityOne₂.Adeli
   · intro l _ hl
     rw [show adelicMatrixHom₂ u.1.1 (Fin.last k) l = 0 from (U _ _ (Fin.le_last l)).trans (Matrix.one_apply_ne (Ne.symm hl)), zero_mul]
   · simp
-theorem inf_lr_cont (k : ℕ) : Continuous fun g0 : ArchimedeanGL₃ K (k + 1) => inf (lr ((g0, 1) : G K (k + 1))) := by
-  simp only [inf_lr]; exact continuous_pi fun i => ent_cont _ _
 def ArchimedeanPairing (b : Bool) (k : ℕ) : (Fin k → ArchimedeanCompletionProduct K) →L[ℝ] (Fin k → ArchimedeanCompletionProduct K) →L[ℝ] ℝ :=
   LinearMap.toContinuousLinearMap (LinearMap.toContinuousLinearMap.toLinearMap ∘ₗ LinearMap.mk₂ ℝ
     (fun x y => trK K b (x ⬝ᵥ y)) (fun x x' y => by rw [add_dotProduct, map_add])

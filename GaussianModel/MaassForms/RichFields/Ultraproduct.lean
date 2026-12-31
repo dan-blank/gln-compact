@@ -153,10 +153,7 @@ theorem rk_ultralimit_eq (h : Tendsto (fun i => rk (X i)) 𝒰 (𝓝 c)) : rk (u
 theorem rk_ultralimit_le (h : ∀ᶠ i in 𝒰, rk (X i) ≤ c) : rk (ulim 𝒰 X) ≤ c := le_of_tendsto (tendsto_rk_ultralimit 𝒰 X) h
 theorem le_rk_ultralimit (h : ∀ᶠ i in 𝒰, c ≤ rk (X i)) : c ≤ rk (ulim 𝒰 X) := ge_of_tendsto (tendsto_rk_ultralimit 𝒰 X) h
 theorem excess_ultralimit_le (h : ∀ᶠ i in 𝒰, exc (X i) (Y i) ≤ c) : exc (ulim 𝒰 X) (ulim 𝒰 Y) ≤ c := le_of_tendsto (tendsto_exc_ultralimit 𝒰 X Y) h
-theorem le_excess_ultralimit (h : ∀ᶠ i in 𝒰, c ≤ exc (X i) (Y i)) : c ≤ exc (ulim 𝒰 X) (ulim 𝒰 Y) := ge_of_tendsto (tendsto_exc_ultralimit 𝒰 X Y) h
 theorem dist_ultralimit_le (h : ∀ᶠ i in 𝒰, dist (X i) (Y i) ≤ c) : dist (ulim 𝒰 X) (ulim 𝒰 Y) ≤ c := le_of_tendsto (tendsto_dist_ultralimit 𝒰 X Y) h
-theorem le_dist_ultralimit (h : ∀ᶠ i in 𝒰, c ≤ dist (X i) (Y i)) : c ≤ dist (ulim 𝒰 X) (ulim 𝒰 Y) := ge_of_tendsto (tendsto_dist_ultralimit 𝒰 X Y) h
-
 theorem ultralimit_eq_bot_iff : ulim 𝒰 X = ⊥ ↔ Tendsto (fun i => rk (X i)) 𝒰 (𝓝 0) :=
   rk_eq_zero.symm.trans ⟨(· ▸ tendsto_rk_ultralimit 𝒰 X), rk_ultralimit_eq⟩
 

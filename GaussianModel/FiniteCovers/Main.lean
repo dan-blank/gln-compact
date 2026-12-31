@@ -1,4 +1,7 @@
-import GaussianModel.FiniteCovers.MainTheoremPart04
+import GaussianModel.FiniteCovers.MainTheoremPart01
+import GaussianModel.FiniteCovers.Assembly.Purity.WeilNumbers
+import GaussianModel.FiniteCovers.MainTheoremPart03
+import GaussianModel.FiniteCovers.Assembly.Purity.Companions
 import GaussianModel.FiniteCovers.Assembly.Reciprocity
 import GaussianModel.FiniteCovers.Converse.Main
 

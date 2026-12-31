@@ -32,22 +32,6 @@ theorem IsSeparable.range {k : SubField L} (h : IsSeparable k) (j : SitedFieldEm
     fun i => ⟨_, SubField.gen_self (fun i => j (k.toLin (A i))) i, k.incl_toLin (a i)⟩) (k.incl_mem X)
   exact k.incl.eq_iff.1 e ▸ z
 
-theorem exists_model [HasCopies L] (h : Y.HasLimits) : ∃ (Ω : Lin) (_ : Tensor Ω) (_ : Complete Ω), Nonempty (Model Y Ω) := by
-  obtain ⟨p, d⟩ := Site.exists_disjoint Y.countable Y.countable
-  obtain ⟨Θ, n, t⟩ := Y.exists_swap p
-  obtain ⟨k, m, l, s, r⟩ := (IsSeparable.single Θ).exists_separable_rich_field (SubField.single_le.2 n)
-  have := r.isRich_lin
-  obtain ⟨Ω, _, _, j, A, lim, gen, on, sw⟩ := exists_realisation (l := genericLimit 1) (c := fun _ => k.incl) (B := Y.letter)
-    fun _ _ p x K => (h.tests p x (l (k.incl_mem K))).imp fun _ h => h 1
-  refine ⟨Ω, ‹_›, ‹_›, j.range, j.transfer k.incl, ?_, j.rich_range.packings, (sw fun x => ⟨_, p, Y.countable, fun _ => Y.on _, d, fun ε e => ?_⟩).1, s.range j, A,
-    fun x => on x _ (.of_forall fun _ => Y.on _), gen, ?_⟩
-  · rintro _ _ _ ⟨X, -, rfl⟩
-    rw [j.transfer_apply]; exact l (k.incl_mem X)
-  · exact ⟨k.toLin Θ, (GenericLegs.limit_pos 1).mono fun P p => by simpa [k.incl_toLin (m (SubField.single_self Θ)), Rules.letter, t]⟩
-  · rintro B α _ p x _ ⟨K, -, rfl⟩
-    obtain ⟨t, e⟩ := h.tests p x (l (k.incl_mem K))
-    simpa only [j.transfer_apply, tendsto_nhds_unique (lim p x K) (e 1)] using e B
-
 namespace Model
 variable (M : Model Y Ω) {f f' : Letter → Letter} {x y : Letter}
 

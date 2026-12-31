@@ -181,7 +181,6 @@ instance : MulOneClass (Label R G) where
 theorem mul_apart (h : a ⫫ z) (k : b ⫫ z) : a * b ⫫ z := map_apart (pair_apart h k)
 theorem inv_apart (h : a ⫫ z) : a⁻¹ ⫫ z := map_apart h
 theorem In.inv (h : a.In S) : a⁻¹.In S := h.map
-theorem in_mul {S : AddSubgroup R} (cl : IsClosed (S : Set R)) (h : ∀ A B, a A * b B ∈ S) : (a * b).In S := (in_pair cl h).map
 theorem In.mul {S : Subring R} (h : a.In S) (k : b.In S) (cl : IsClosed (S : Set R)) : (a * b).In S := (h.pair k cl).map
 theorem Commute.mul_right (h : u.Commute a) (k : u.Commute b) : u.Commute (a * b) := (h.pair_right k).map_right
 theorem Commute.mul_left (h : a.Commute u) (k : b.Commute u) : (a * b).Commute u := (h.pair_left k).map_left

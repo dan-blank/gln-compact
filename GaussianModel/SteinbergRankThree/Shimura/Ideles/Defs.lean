@@ -150,9 +150,6 @@ theorem padicPlace_eq_iff {w : Place F} : padicPlace j = w ↔ ∀ a : 𝓞 F, a
   obtain ⟨w, n, e, a, b⟩ := exists_padicCompletion j
   rwa [(padicPlace_eq_iff j (w := w)).2 fun x => by rw [← norm_int_lt_iff, ← a, b]]
 
-theorem primeUnder_padicPlace : primeUnder f (padicPlace j) = padicPlace (j.comp f) :=
-  ((padicPlace_eq_iff _).2 fun _ => (mem_primeUnder f).trans (mem_padicPlace j)).symm
-
 def padicEv : Adele F →+* ℚ_[p] := (padicEquiv j).toRingHom.comp (ev _)
 
 theorem padicEv_apply (x) : padicEv j x = padicEquiv j (ev _ x) := rfl
@@ -164,7 +161,6 @@ def padicIdele : ℚ_[p]ˣ →* Idele F := (atFin (padicPlace j)).comp (Units.ma
 
 @[simp] theorem padicEv_padicIdele (x) : padicEv j (padicIdele j x) = x := (congrArg (padicEquiv j) (ev_atFin _)).trans (by simp)
 @[simp] theorem arch_padicIdele (x) : arch (padicIdele j x).1 = 1 := arch_atFin _
-theorem ev_padicIdele_ne {w : Place F} (h : w ≠ padicPlace j) (x) : ev w (padicIdele j x).1 = 1 := ev_atFin_ne h _
 @[simp] theorem inorm_padicIdele (x) : inorm (padicIdele j x) = ‖x.1‖ := (inorm_atFin _).trans (by rw [← norm_padicEquiv]; simp)
 
 end SteinbergRankThree

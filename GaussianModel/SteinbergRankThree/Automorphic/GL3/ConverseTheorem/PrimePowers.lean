@@ -22,27 +22,10 @@ theorem size_pos (n : Power k) : (0 : ℝ) < size n := mod_cast two_pos.trans_le
 
 @[simp] theorem exp_deg (n : Power k) : exp (deg n) = size n := exp_log (size_pos n)
 
-theorem deg_eq (n : Power k) : deg n = (n.2 : ℕ) * log (ResidueFieldSize n.1) := by simp [deg, size]
-
-theorem log_two_le_deg (n : Power k) : log 2 ≤ deg n := log_le_log two_pos (mod_cast two_le_size n)
-
-theorem deg_pos (n : Power k) : 0 < deg n := (log_pos one_lt_two).trans_le (log_two_le_deg n)
-
-theorem size_rpow (n : Power k) (s : ℝ) : (size n : ℝ) ^ s = exp (s * deg n) := by
-  rw [rpow_def_of_pos (size_pos n), mul_comm, deg]
-
 @[simp] theorem shift_zero (M : Power k → ℂ) : shift M 0 = M := by ext; simp [shift]
 
 @[simp] theorem monomialDegree_single (n : Power k) (i : ℕ) : monomialDegree (Finsupp.single n i) = i * deg n := by
   simp [monomialDegree, Finsupp.weight_single]
-
-theorem monomialDegree_nonneg (m : Power k →₀ ℕ) : 0 ≤ monomialDegree m := by
-  rw [monomialDegree, Finsupp.weight_apply]; exact Finset.sum_nonneg fun n _ => nsmul_nonneg (deg_pos n).le _
-
-theorem below_eq_minFac (n : Power k) : below n.1 = (size n).minFac := (Nat.pow_minFac n.2.ne_zero).symm
-
-theorem eq_of_size_eq {n n' : Power k} (h : n.1 = n'.1) (e : size n = size n') : n = n' :=
-  Prod.ext h (PNat.eq (Nat.pow_right_injective (two_le_placeNorm₃ n.1) (by simpa only [size, h] using e)))
 
 variable (k) in
 theorem finite_deg_le (x : ℝ) : {n : Power k | deg n ≤ x}.Finite := by
@@ -89,24 +72,5 @@ theorem bar_eq {v w : Place k} (ne : w ≠ v) (e : ResidueFieldSize w = ResidueF
   · exact bar_eq (Ne.symm h) (by simp)
 
 @[simp] theorem conjPower_conjPower (n : Power k) : conjPower (conjPower n) = n := by simp [conjPower]
-
-theorem sum_size_le (s : Finset (Power k)) {f : ℕ → ℝ} (hf : ∀ m, 0 ≤ f m) :
-    ∑ n ∈ s, f (size n) ≤ 2 * ∑ m ∈ s.image size, f m := by
-  classical
-  rw [Finset.sum_comp, Finset.mul_sum]
-  refine Finset.sum_le_sum fun m _ => ?_
-  rw [nsmul_eq_mul]
-  refine mul_le_mul_of_nonneg_right ?_ (hf m)
-  norm_cast
-  rw [← Finset.card_image_of_injOn (f := Prod.fst) fun a ha b hb e => eq_of_size_eq e (by simp_all)]
-  refine card_le_two (p := m.minFac) (Finset.forall_mem_image.2 fun n hn => ?_)
-  rw [below_eq_minFac, (Finset.mem_filter.1 hn).2]
-
-variable (k) in
-theorem summable_deg {s : ℝ} (hs : 1 < s) : Summable fun n : Power k => exp (-s * deg n) := by
-  refine summable_of_sum_le (c := 2 * ∑' m : ℕ, (m : ℝ) ^ (-s)) (fun _ => (exp_pos _).le) fun T => ?_
-  simp only [← size_rpow]
-  grw [sum_size_le T (f := fun m => (m : ℝ) ^ (-s)) fun _ => by positivity,
-    (summable_nat_rpow.2 (neg_lt_neg hs)).sum_le_tsum _ fun _ _ => by positivity]
 
 end AutomorphicGLn.Converse

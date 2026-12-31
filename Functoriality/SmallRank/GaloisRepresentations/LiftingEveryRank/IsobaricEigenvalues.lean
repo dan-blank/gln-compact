@@ -70,38 +70,6 @@ theorem tw_stab (S : da.Sp) {d s σ' η} (C : CycExt a a' d s σ' η) (hd : d.Pr
   rw [ka.place_point_of_place] at e3
   rw [e1, e3]
 
-theorem hasFr_of_weakBaseChange {ι : Ql l ≃+* ℂ} {m : ℕ} {T : Rep m (Ql l)} {e : ℤ} {A : Isob K} {A' : Isob K'} (h : K ≤ K')
-    (rT : AutomorphicRepresentationsGL.IsRepQ (Gal K) T) (f : AutomorphicRepresentationsGL.HasFr K ι T (tI A e)) (b : WBC h A A') : AutomorphicRepresentationsGL.HasFr K' ι T (tI A' e) := by
-  have F := AutomorphicRepresentationsGL.GaloisRepresentationBasics.frOps m l K ι T _ inferInstance rT f
-  refine (AutomorphicRepresentationsGL.GaloisRepresentationBasics.frOps m l K' ι T _ inferInstance (isRepQ_mono_subgroup (Gal_anti h) rT) (F.2.2.2.1 K' h inferInstance)).2.1 _ ?_
-  refine (AutomorphicRepresentationsGL.GaloisRepresentationBasics.cof_ae inferInstance b).mono fun P hP H => ?_
-  have a3 : satI A' (pt K' P hP).v = (satI A (und h (pt K' P hP).v)).map (· ^ fd h (pt K' P hP).v) := H hP
-  rw [ka.under_place_point, ka.fd_pt] at a3
-  have := hP
-  obtain ⟨f', -, hq⟩ := WeilDeligneTheory.exists_residueCard_eq_pow₃ h P
-  have e1 : ∀ α : ℂ, (sq K P e * α) ^ f' = sq K' P e * α ^ f' := fun α => by
-    rw [mul_pow, sq_pow hq hP]
-  rw [AutomorphicRepresentationsGL.GaloisRepresentationBasics.relativeResidueDegree_eq_of_pow hq] at a3 ⊢
-  rw [tI, tI, dif_pos hP, dif_pos hP, a3, Multiset.map_map, Multiset.map_map]
-  exact Multiset.map_congr rfl fun α _ => e1 α
-
-
-theorem ipI_eq_relIndex_mul_of_weakBaseChange (S : da.Sp) (t : FieldTower₃ K K') (h : K ≤ K') {ι : Ql l ≃+* ℂ} {m : ℕ} {T : Rep m (Ql l)} {e : ℤ}
-    (rT : AutomorphicRepresentationsGL.IsRepQ (Gal K) T) (h0 : ∀ g ∈ Gal K, g ∉ Gal K' → (T g).val.trace = 0) {A : Isob K} {A' : Isob K'}
-    (uA : AutomorphicTensorProduct.Unit A) (uA' : AutomorphicTensorProduct.Unit A') (f : AutomorphicRepresentationsGL.HasFr K ι T (tI A e)) (b : WBC h A A') :
-    ipI A' A' = (Gal K').relIndex (Gal K) * ipI A A := by
-  refine da.fieldTower_induction_bottom (Q := fun a _ h => AutomorphicRepresentationsGL.IsRepQ (Gal a) T → (∀ g ∈ Gal a, g ∉ Gal K' → (T g).val.trace = 0) →
-      ∀ {A : Isob a}, AutomorphicTensorProduct.Unit A → AutomorphicRepresentationsGL.HasFr a ι T (tI A e) → WBC h A A' → ipI A' A' = (Gal K').relIndex (Gal a) * ipI A A)
-    (fun _ _ A uA _ b => ?_) (fun a a' _ _ _ _ d s σ η C h st u u' t ih rT h0 A uA f b => ?_) t h rT h0 uA f b
-  · rw [da.weakBaseChange_unique₃ S uA' uA b (da.weakBaseChange_refl _ _), Subgroup.relIndex_self, one_mul]
-  · obtain ⟨A₁, uA₁, b₁, -⟩ := S.bc a a' d s σ η C st.2.2.1 u u' A uA
-    obtain ⟨A₃, u₃, b₃⟩ := da.exists_weakBaseChange_of_fieldTower S t h A₁ uA₁
-    obtain rfl := da.weakBaseChange_unique₃ S uA' u₃ b (da.weakBaseChange_trans S b₁ b₃)
-    have st' := tw_stab S C st.2.2.1 uA rT f fun g hg hn => h0 g hg fun m => hn (Gal_anti h m)
-    rw [ih (isRepQ_mono_subgroup (Gal_anti C.le) rT) (fun g hg hn => h0 g (Gal_anti C.le hg) hn) uA₁ (hasFr_of_weakBaseChange C.le rT f b₁) b₃,
-      isobaricInner_baseChange_of_twist_eq S C st.2.2.1 uA uA₁ b₁ st', ← Subgroup.relIndex_mul_relIndex _ _ _ (Gal_anti h) (Gal_anti C.le),
-      rel_step C st.2.2.1, mul_assoc]
-
 lemma isobaricTrace_sum {I : Type} (s : Finset I) (A : I → Isob K) (e : ℤ) {P : Ideal Zb} (hP : P.IsMaximal) :
     tI (∑ i ∈ s, A i) e P = ∑ i ∈ s, tI (A i) e P := by
   simp only [tI, dif_pos hP, da.satake_isobaric_sum₂, da.multiset_map_finset_sum₂₃]
@@ -157,72 +125,4 @@ theorem dec (S : da.Sp) (N : da.Nor L₂ Mt) (h1 : ∀ j, σ j ∈ Gal L₂) (h2
   rw [tI, tI, dif_pos (ptV Mt v).max, dif_pos (ptV Mt v).max, ka.place_point_of_place] at H'
   exact Multiset.map_injective (mul_right_injective₀ (sq_ne Mt (ptV Mt v).max (e + 2 * e'))) H'
 
-lemma tI_singleton {K : Fld} [NumberField K] {n : ℕ} (π : Cusp K (Fin n)) (hn : 0 < n) (e : ℤ) : tI {cf π hn} e = tF π e := by
-  funext P
-  by_cases hP : P.IsMaximal
-  · rw [tI, tF, dif_pos hP, dif_pos hP, ka.satake_isobaric_singleton]
-  · rw [tI, tF, dif_neg hP, dif_neg hP]
-
-lemma hasFr_of_isAttachedHalfExponent {K : Fld} [NumberField K] {n : ℕ} {π : Cusp K (Fin n)} (hn : 0 < n) {ι : Ql l ≃+* ℂ} {e : ℤ} {R : Rep n (Ol l)}
-    (h : IsAttachedHalfExponent π ι e R) : AutomorphicRepresentationsGL.HasFr K ι (gen R) (tI {cf π hn} e) := by
-  rw [tI_singleton]; exact (isAttachedHalfExponent_iff.1 h).2.2
-
-lemma tI_eq_sum_tF {K : Fld} [NumberField K] {m : ℕ} {C : Isob K} {p : Fin m → AutomorphicTensorProduct.CF K} {q : Fin m → Cusp K (Fin n)} (hn : 0 < n)
-    (ep : C = Finset.univ.val.map p) (hq : ∀ j, p j = cf (q j) hn) (e : ℤ) {P : Ideal Zb} (hP : P.IsMaximal) :
-    tI C e P = ∑ j, tF (q j) e P := by
-  have : C = ∑ j, ({cf (q j) hn} : Isob K) := by
-    rw [ep, sum_single, show p = fun j => cf (q j) hn from funext hq]
-  rw [this, isobaricTrace_sum _ _ _ hP]
-  exact Finset.sum_congr rfl fun j _ => congrFun (tI_singleton _ hn e) P
-
-theorem attached_untwist_of_trace_eq (S : da.Sp) (hn : 0 < n) {ι : Ql l ≃+* ℂ} {e e' : ℤ} {q : Cusp Mt (Fin n)} {Q : Hecke Mt} {U : Rep n (Ql l)}
-    {ρ : Rep n (Ol l)} {θ₀ : G → (Ol l)ˣ} (rU : AutomorphicRepresentationsGL.IsRepQ (Gal Mt) U) (fU : AutomorphicRepresentationsGL.HasFr Mt ι U (tF q (e + 2 * e')))
-    (rρ : IsRep (Gal Mt) ρ) (hθ : IsHom (Gal Mt) (gen (c1 θ₀))) (iT : Irr (Gal Mt) (gen (TensorProductLifting.tw ρ θ₀)))
-    (hT : IsHom (Gal Mt) (gen (TensorProductLifting.tw ρ θ₀))) (tr : ∀ g ∈ Gal Mt, (U g).val.trace = (gen (TensorProductLifting.tw ρ θ₀) g).val.trace)
-    (fQ : AutomorphicRepresentationsGL.HasFr Mt ι (gen (c1 θ₀)) (ka.tF Q.cusp e')) : IsAttachedHalfExponent (q.tw (Q.pow (-1))) ι e ρ := by
-  set Ψ := q.tw (Q.pow (-1)) with hΨ
-  have eq : Ψ.tw Q = q := tw_inv_tw q Q
-  have iU := ka.irr_of_tr hn rU.1 hT iT tr
-  have iso : Iso (Gal Mt) U (gen (TensorProductLifting.tw ρ θ₀)) := brauer_nesbitt hn rU.1 hT iU iT tr
-  have F := AutomorphicRepresentationsGL.GaloisRepresentationBasics.frOps n l Mt ι U _ inferInstance rU fU
-  have fT := F.1 _ iso
-  have un : AutomorphicRepresentationsGL.ForAlmostAllPrimes₂ fun P => Unram Mt P (gen ρ) := (AutomorphicRepresentationsGL.ForAlmostAllPrimes₂.and fT fQ).mono fun P hP H g hg => by
-    obtain ⟨a1, a2⟩ := H
-    have t1 := a1.1 g hg
-    have t2 := a2.1 g hg
-    have c0 : ((θ₀ g : Ol l) : Ql l) = 1 := by
-      have := congrArg (fun x : GL (Fin 1) (Ql l) => x.val 0 0) t2
-      simpa [quotientKrullDim.c1_val] using this
-    refine Units.ext ?_
-    have := congrArg Units.val t1
-    rw [hu.gen_tw_val, c0, one_smul] at this
-    exact this
-  obtain ⟨t, ft, -⟩ := AutomorphicRepresentationsGL.exists_fr WeilDeligneTheory.weil inferInstance ι (AutomorphicRepresentationsGL.isRep_genericFibre rρ).1 un
-  refine isAttachedHalfExponent_iff.2 ⟨rρ, ka.sph_AE _, ?_⟩
-  refine (AutomorphicRepresentationsGL.GaloisRepresentationBasics.frOps n l Mt ι _ _ inferInstance (AutomorphicRepresentationsGL.isRep_genericFibre rρ) ft).2.1 _ ?_
-  refine (((AutomorphicRepresentationsGL.ForAlmostAllPrimes₂.and ft fT).and fQ).and (AutomorphicRepresentationsGL.GaloisRepresentationBasics.cof_ae inferInstance (sat_tens S.glob {cf Ψ hn} Q))).mono fun P hP' H => ?_
-  obtain ⟨⟨⟨a1, a2⟩, a3⟩, a4⟩ := H
-  have hP := hP'
-  have := hP
-  obtain ⟨φ, hφ⟩ := WeilDeligneTheory.ex_frob Mt P
-  have a4 : satI {cf (Ψ.tw Q) hn} (pt Mt P hP).v = AutomorphicTensorProduct.tens (satI {cf Ψ hn} (pt Mt P hP).v) (satI {cf Q.cusp one_pos} (pt Mt P hP).v) := a4 hP
-  have a5 : AutomorphicTensorProduct.sat (q.loc (pt Mt P hP).v) = AutomorphicTensorProduct.tens (AutomorphicTensorProduct.sat (Ψ.loc (pt Mt P hP).v)) (AutomorphicTensorProduct.sat (Q.cusp.loc (pt Mt P hP).v)) := by
-    rw [ka.satake_isobaric_singleton, ka.satake_isobaric_singleton, ka.satake_isobaric_singleton, eq] at a4
-    exact a4
-  have e1 : tF q (e + 2 * e') P = AutomorphicTensorProduct.tens (tF Ψ e P) (ka.tF Q.cusp e' P) := by
-    rw [tF, tF, ka.tF, dif_pos hP, dif_pos hP, dif_pos hP, ka.tens_map, a5, sq_add Mt hP, sq_two]
-  refine AutomorphicRepresentationsGL.psum_inj fun m => ?_
-  have hφ' := inv_mem hφ.1
-  have t1 := ka.trace_pow_eq_sum_of_charpoly ι.toRingHom (a1.2 φ hφ) m
-  have t2 := ka.trace_pow_eq_sum_of_charpoly ι.toRingHom (a2.2 φ hφ) m
-  have t3 := ka.trace_pow_eq_sum_of_charpoly ι.toRingHom (a3.2 φ hφ) m
-  rw [← Units.val_pow_eq_pow_val, ← (AutomorphicRepresentationsGL.isRep_genericFibre rρ).1.pow hφ'] at t1
-  rw [← Units.val_pow_eq_pow_val, ← hT.pow hφ', e1, ka.psum_tens, hu.gen_tw_val, Matrix.trace_smul, smul_eq_mul, map_mul] at t2
-  rw [← Units.val_pow_eq_pow_val, ← hθ.pow hφ', Matrix.trace_fin_one, quotientKrullDim.c1_val] at t3
-  rw [t3] at t2
-  have z : ((ka.tF Q.cusp e' P).map (· ^ m)).sum ≠ 0 := by
-    rw [← t3]
-    exact fun h0 => (θ₀ (φ⁻¹ ^ m)).ne_zero (Subtype.ext (ι.injective (h0.trans (map_zero _).symm)))
-  rw [← t1]
-  exact mul_right_cancel₀ z (by rw [mul_comm]; exact t2)
 end AutomorphyLifting.E.IsobaricFrobeniusEigenvalues

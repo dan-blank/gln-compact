@@ -44,9 +44,6 @@ theorem kronecker {b : ∀ i, Matrix (ι' i) (κ' i) F} (h : NullMatrix a) : Adi
     filter_upwards [nullMatrix_iff.1 h (B - C), k] with i h k u v
     grw [kroneckerMap_apply, norm_mul, h, k, ← Real.exp_add, ← add_mul, sub_add_cancel]
 
-theorem kronecker_left {b : ∀ i, Matrix (ι' i) (κ' i) F} (h : NullMatrix a) (k : Adic.Bounded b) : NullMatrix fun i => b i ⊗ₖ a i :=
-  ((h.kronecker k).submatrix (fun _ => Prod.swap) fun _ => Prod.swap).congr (.of_forall fun _ => Matrix.ext fun _ _ => mul_comm ..)
-
 variable [IsUltrametricDist F]
 
 theorem mul [∀ i, Fintype (κ i)] {b : ∀ i, Matrix (κ i) (κ' i) F} (h : NullMatrix a) : Adic.Bounded b → NullMatrix fun i => a i * b i
@@ -76,12 +73,6 @@ theorem eventually_coef (h : Ordinary a) : ∀ᶠ 𝕜 : Coef in atTop, ∀ᶠ i
 
 theorem congr (h : Ordinary a) (e : ∀ᶠ i in σ.𝒰, a i = b i) : Ordinary b :=
   ⟨h.1.congr e, h.2.imp fun _ h => by filter_upwards [h, e] with i h e; rwa [← e]⟩
-
-theorem eventually_lift (h : Ordinary a) :
-    ∀ᶠ 𝕜 : Coef in atTop, ∃ b : ∀ i, Matrix (ι i) (κ i) 𝕜.field, Adic.Bounded b ∧ ∀ᶠ i in σ.𝒰, a i = (b i).map (algebraMap 𝕜.field Cl) := by
-  filter_upwards [h.eventually_coef] with 𝕜 m
-  obtain ⟨b, e⟩ := skolem.1 (m.mono fun i m => show ∃ b : Matrix (ι i) (κ i) 𝕜.field, a i = b.map (algebraMap 𝕜.field Cl) from ⟨.of fun u v => ⟨_, m u v⟩, rfl⟩)
-  exact ⟨b, (h.congr e).1, e⟩
 
 theorem of_le {r : ℝ} (𝕜 : Coef) (h : ∀ᶠ i in σ.𝒰, ∀ u v, a i u v ∈ 𝕜 ∧ ‖a i u v‖ ≤ r ^ σ.N i) : Ordinary a :=
   ⟨bounded_iff_pow.2 ⟨|r| + 1, by positivity, h.mono fun i h u v => by grw [(h u v).2, le_abs_self (r ^ _), abs_pow]; gcongr; simp⟩,

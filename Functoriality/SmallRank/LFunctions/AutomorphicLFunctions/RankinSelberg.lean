@@ -85,25 +85,6 @@ theorem core (π π' : UC K.K) : ∃ f g e Q, Core X π π' f g e Q := by
       refine Finset.mem_toLeft.2 (hS (Finset.mem_union_left _
         (Finset.mem_image_of_mem _ ((Set.Finite.mem_toFinset this).2 fun c => hv ?_))))
       exact (k v s).2.2.trans (A.W.eps.unr _ _ _ _ (gp v) c.2 ((lf.laws K (.inl v)).unramified_tensorParameter c.1.1 c.1.2))
-omit sh in
-theorem isLam {π π' : UC K.K} {f g e Q} (C : Core X π π' f g e Q) :
-    IsLam (pp X π π') Q f ∧ IsLam (dualFamily₂ (pp X π π')) (fun s => Q (1 - s)) g :=
-  ⟨(A.big π π').mono fun S b => ⟨1, fun s hs => ⟨_, eulerProduct_eulerProductFunction (A.summable_term_pairParameter b s hs), C.lam S b s hs⟩⟩,
-   (A.big π π').mono fun S b => ⟨1, fun s hs => ⟨_, eulerProduct_eulerProductFunction (A.dualF_pp_eq_pp_dual lf π π' ▸ A.summable_term_pairParameter (A.big_dual lf b) s hs),
-     C.completedLFunctionDual S b s hs⟩⟩⟩
-theorem hasMeromorphicFunctionalEq_rankinSelberg (π π' : UC K.K) : HasMeromorphicFunctionalEq (pp X π π') := by
-  obtain ⟨f, g, e, Q, C⟩ := A.core lf sh π π'
-  have := C.dQ
-  exact ⟨f, g, e, Q, fun s => Q (1 - s), C.df, C.dg, C.dQ, by fun_prop, Function.ne_iff.2 ⟨2, C.Q2 2 (by simp)⟩,
-    Function.ne_iff.2 ⟨-1, C.Q2 _ (by norm_num)⟩, (A.isLam lf C).1, (A.isLam lf C).2, C.eps,
-    fun s => by rw [C.fe s]; simp only [sub_sub_cancel]; ring⟩
-theorem nice {π π' : UC K.K} (h : ∀ t : ℝ, π.dual ≠ π'.abs t) : Nice (pp X π π') := by
-  obtain ⟨f, g, e, Q, C⟩ := A.core lf sh π π'
-  obtain ⟨-, rfl, b⟩ := C.cases.resolve_right fun ⟨t, a, _⟩ => h t a
-  exact ⟨f, g, e, C.df, C.dg, (A.isLam lf C).1, (A.isLam lf C).2, C.eps, C.fe, b⟩
-theorem nice' {π π' : UC K.K} (h : π.1.1 ≠ π'.1.1) : Nice (pp X π π') := A.nice lf sh fun t e => h (by
-  have := congrArg (·.1.1) e
-  simpa only [UC.dual_val, UC.abs_val] using this)
 theorem part {π π' : UC K.K} {S} (b : Big π π' S) {f g e Q} (C : Core X π π' f g e Q) :
     let N := fun s => f s * ∏ v ∈ S, ParameterLFactorInv (pp X π π' v) s
     Differentiable ℂ N ∧ (∀ s : ℂ, 1 ≤ s.re → N s ≠ 0) ∧
@@ -149,36 +130,5 @@ theorem rs (ρ ρ' : UC K.K) : ∀ᶠ S : Finset (SymmetricPowerDeduction.Pl K) 
 omit sh in
 theorem pairParameter_one (ρ : UC K.K) : pp X ρ (UC.one _) = (world X).par ρ := funext fun v =>
   (congrArg (tenP _) (A.par_one v)).trans ((lf.laws K v).tensorParameter_one _)
-theorem gj (ρ : UC K.K) : ∀ᶠ S : Finset (SymmetricPowerDeduction.Pl K) in atTop, ∃ L : ℂ → ℂ,
-    MeromorphicOn L Set.univ ∧ (∀ s : ℂ, 1 < s.re → HasPartialEulerProduct (tr ((world X).par ρ)) S s (L s)) ∧
-    (∀ x : ℝ, meromorphicOrderAt L x < 0 → ρ = UC.one _ ∧ x = 1) ∧
-    (ρ = UC.one _ → meromorphicOrderAt L 1 < 0) := by
-  obtain ⟨f, g, e, Q, C⟩ := A.core lf sh ρ (UC.one _)
-  filter_upwards [A.big ρ (UC.one _)] with S b
-  obtain ⟨h1, h2, h3, -⟩ := A.part lf sh b C
-  refine ⟨_, fun x _ => mero_div h1 C.dQ x, fun s hs => A.pairParameter_one lf ρ ▸ h3 s hs, fun x hx => ?_, ?_⟩
-  · have q : Q x = 0 := by_contra fun q => hx.not_ge (ord_nonneg h1 C.dQ q)
-    rcases C.cases with ⟨-, rfl, -⟩ | ⟨t, a, rfl⟩
-    · exact absurd q one_ne_zero
-    obtain rfl : t = 0 := by
-      rcases mul_eq_zero.1 q with e | e <;> simpa using congrArg Complex.im e
-    obtain rfl : ρ = UC.one _ := UC.dual_inj (a.trans ((UC.abs_zero _).trans UC.one_dual.symm))
-    simp only [Complex.ofReal_zero, zero_mul, sub_zero] at hx q
-    refine ⟨rfl, ?_⟩
-    rcases mul_eq_zero.1 q with e | e
-    · rw [e] at hx
-      refine absurd (ord_zero h1 (mul_eq_zero_of_right _ ?_)) hx.not_ge
-      obtain ⟨w⟩ : Nonempty (TotallyRealFieldInfinitePlace K) := inferInstance
-      refine Finset.prod_eq_zero (b.1 w) ?_
-      rw [A.pairParameter_one lf]
-      refine (congrArg (ParameterLFactorInv · 0) (A.par_one (.inr w))).trans ?_
-      show ParameterLFactorInv (l := locR) {(.inl (false, 0), 0)} 0 = 0
-      simp [ParameterLFactorInv, locR, RI.RealWeilLFactorInv, Complex.Gammaℝ_eq_zero_iff]
-    · exact_mod_cast sub_eq_zero.1 e
-  · rintro rfl
-    obtain ⟨t, a, rfl⟩ := C.cases.resolve_left fun a => a.1 0 (UC.one_dual.trans (UC.abs_zero _).symm)
-    obtain rfl := UC.abs_eq (UC.one_dual.symm.trans a)
-    simp only [Complex.ofReal_zero, zero_mul, sub_zero]
-    exact ord_one h1 (h2 1 (by simp))
 end AutomorphicLFunctionHypotheses
 end AutomorphicRepresentationsGL

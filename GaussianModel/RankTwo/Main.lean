@@ -1,5 +1,10 @@
-import GaussianModel.RankTwo.Automorphic.LevelOneMaassForms.Main
-import GaussianModel.RankTwo.Automorphic.EigenformExistence.Main
+import GaussianModel.RankTwo.Automorphic.LevelOneMaassForms.HeckeOperator
+import GaussianModel.RankTwo.Automorphic.LevelOneMaassForms.PlaneLattices.OddEigenform
+import GaussianModel.MaassForms.Automorphic.LSeries.Main
+import GaussianModel.RankTwo.Automorphic.EigenformExistence.CompactOperator
+import GaussianModel.RankTwo.Automorphic.EigenformExistence.HeckeCosets
+import GaussianModel.RankTwo.Automorphic.EigenformExistence.Averaging
+import GaussianModel.RankTwo.Automorphic.EigenformExistence.CongruenceCharacter
 import GaussianModel.RankTwo.Automorphic.GeometricDatum
 import GaussianModel.RankTwo.Automorphic.Main
 

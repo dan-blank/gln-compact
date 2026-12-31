@@ -59,17 +59,4 @@ theorem coeff_hom (n f) : coeff n (φ f) = ∑ i ∈ range (n + 1), coeff i f * 
 
 theorem hom_ext {φ ψ : k⟦X⟧ →ₐ[k] k⟦X⟧} (h : φ X = ψ X) : φ = ψ := by ext f n; rw [coeff_hom, coeff_hom ψ, h]
 
-theorem exists_sum (h : φ X ∣ X ^ n) (f : k⟦X⟧) : ∃ x : ℕ → k⟦X⟧, f = ∑ i ∈ range n, φ (x i) * X ^ i := by
-  choose D e using fun f => h.trans (dvd_sub_trunc n f)
-  let x f i : k⟦X⟧ := mk fun j => coeff i (D^[j] f)
-  have r f i : x f i = C (coeff i f) + X * x (D f) i := by ext (_ | j) <;> simp [x]
-  refine ⟨x f, eq_of_dvd fun m => ?_⟩
-  induction m generalizing f with
-  | zero => simp
-  | succ m i =>
-    convert mul_dvd_mul (X_dvd_hom φ) (i (D f)) using 1
-    · ring
-    · rw [mul_sub, ← e, ← Polynomial.eval₂_C_X_eq_coe, eval₂_trunc_eq_sum_range]
-      simp [r f, add_mul, sum_add_distrib, mul_sum, mul_assoc, sub_sub]
-
 end GaussianFoundations.Laurent.Power

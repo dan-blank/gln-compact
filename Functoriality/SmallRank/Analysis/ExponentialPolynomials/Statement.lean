@@ -28,10 +28,4 @@ noncomputable def mellinTransform (c : ℝ → ℂ) (s : ℂ) : ℂ := ∫ u in 
 def Rapid (G : ℂ → ℂ) (a b : ℝ) : Prop :=
   ∀ N : ℕ, ∃ K : ℝ, ∀ s : ℂ, a ≤ s.re → s.re ≤ b → ‖G s‖ * (1 + |s.im|) ^ N ≤ K
 
-def ThreeGrowthBounds {ι : Type} (τ : ι → ℝ) (A B : ι → ℝ → ℂ) (ϱ : ι → ℂ) (c : ℝ → ℂ) (C ς : ℝ) : Prop :=
-  (∃ Λ : ℝ, ∀ u ≥ 1, ∃ T, u ≤ τ T ∧ τ T ≤ Λ * u) ∧ (∀ T, 1 ≤ ‖ϱ T‖) ∧
-  (∀ T, ∀ u > 0, A T u = B T u) ∧
-  ∃ K : ℝ, ∀ T, ∀ u > 0, ‖A T u - ϱ T * c u‖ ≤ K * (u ^ ς * τ T ^ (C - 2 * ς)) ∧
-    ‖B T u‖ ≤ K * (u ^ (-ς) * τ T ^ C) ∧ ‖c u‖ ≤ K * u ^ ς
-
 end CellEstimates.ExpPolynomialsAndLatticeHeights

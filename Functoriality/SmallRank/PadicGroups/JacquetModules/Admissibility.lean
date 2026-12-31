@@ -274,19 +274,6 @@ theorem Sm_comp_ninv {f : Fv F v → X} (hf : Cl f) : ResidueFieldSum (fun u => 
   · rw [norm_sub_rev] at h
     exact absurd h (k _ _ ((n u').trans e') ((n u).trans_lt (lt_of_le_of_ne a e)))
   · rwa [negInvOnUnits, negInvOnUnits, if_neg e, if_neg e'] at h
-theorem gauss {ψ : AddChar (Fv F v) Circle} (h : Unram v ψ) {c : Fv F v} (hc : ‖c‖ = qv v) :
-    Cl (fun u => (ψ (c * u) : ℂ)⁻¹) ∧ ResidueFieldSum (fun u => (ψ (c * u) : ℂ)⁻¹) = 0 := by
-  have cl : Cl (fun u => (ψ (c * u) : ℂ)⁻¹) := fun u u' _ _ l => by
-    have : ψ (c * (u - u')) = 1 := h.1 _ (by
-      rw [norm_mul, hc, ← le_div_iff₀' (residueCard_pos₃ v), one_div]; exact (norm_lt_one_iff _).1 l)
-    simp only; rw [show c * u = c * (u - u') + c * u' by ring, AddChar.map_add_eq_mul, this, one_mul]
-  refine ⟨cl, ?_⟩
-  obtain ⟨x, hx, h1⟩ := h.2
-  have c0 : c ≠ 0 := fun z => by rw [z, norm_zero] at hc; exact residueCard_ne_zero₄ v hc.symm
-  have := Sm_add_left_invariant cl (c := x / c) (by rw [norm_div, hc]; exact div_le_one_of_le₀ hx (residueCard_pos₃ v).le)
-  simp only [mul_add, mul_div_cancel₀ _ c0, AddChar.map_add_eq_mul, Circle.coe_mul, mul_inv] at this
-  rw [ResidueFieldSum, ← Finset.mul_sum] at this
-  exact by_contra fun z => h1 (Circle.ext (inv_eq_one.1 ((mul_eq_right₀ z).1 this)))
 variable {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {V : Type} [AddCommGroup V] [Module ℂ V]
   {π : Representation ℂ G V} {I : Subgroup G} (hs : Smooth π) (hI : IsCompact (I : Set G))
 theorem master (L : V →ₗ[ℂ] X) (y : V) (h : ∀ j ∈ I, L (π j y) = L y) : L (ej hs hI y) = L y := by

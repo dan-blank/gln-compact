@@ -314,9 +314,6 @@ structure SlopeParameterHypotheses (N Q : ℕ) (t : ℕ → ℂ) (α : Fin N →
 variable (d : SlopeParameterHypotheses N Q t α)
 include d
 theorem SlopeParameterHypotheses.q0 : (Q : ℂ) ≠ 0 := by have := d.q1; exact_mod_cast (by omega : Q ≠ 0)
-theorem SlopeParameterHypotheses.qm : (Q : ℂ) - 1 ≠ 0 := by
-  have := d.q1
-  rw [sub_ne_zero]; exact_mod_cast (by omega : Q ≠ 1)
 theorem SlopeParameterHypotheses.a0 (i : Fin N) : α i ≠ 0 := fun e => d.ha i i (by simp [e])
 theorem SlopeParameterHypotheses.Eap (z : ℂ) : L2.HeckePolynomialSum N Q t z = ∏ i, (z - α i) := by
   rw [← hpoly_eval, d.hp, eval_prod]; simp

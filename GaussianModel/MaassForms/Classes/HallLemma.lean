@@ -24,16 +24,7 @@ variable (F G : Conditions α) (N : L.Sub Unit) (A : α → L.Sub Unit)
 
 def solutions : L.Sub F.U := N.pow F.U ⊓ (Lin.Sub.pi fun e => A (F.colour e)).comap ((Mat.pull Prod.fst).comp F.row)
 
-theorem mem_solutions {x} : x ∈ F.solutions N A ↔ (∀ u, (fun _ => x u) ∈ N) ∧ ∀ e, (fun _ => F.row.app x e) ∈ A (F.colour e) := by simp [solutions]
-
 def Weighs (μ : (α → ℝ) → ℝ) : Prop := ∀ f, ∑ e, f (F.colour e) = Fintype.card F.U * μ f
-
-@[reducible] def next (o : Mat G.U V) [Fintype V] : Conditions α where
-  U := F.E × G.U ⊕ V × F.U
-  E := F.E × G.E ⊕ V × F.E
-  colour := Sum.elim (G.colour ·.2) (F.colour ·.2)
-  row := .of (fun x => Sum.elim (fun e => G.row.app (fun t => x (.inl (e.1, t))) e.2)
-    fun e => F.row.app (fun u => x (.inr (e.1, u))) e.2 - o.app (fun t => x (.inl (e.2, t))) e.1) (by rintro _ _ _ _ g x (_ | _) <;> simp [Mat.app_natural])
 
 end Conditions
 
@@ -45,18 +36,6 @@ theorem rk_fst_inr (Z : L.Sub (U ⊕ V)) : rk Z = rk (Z.map .fst) + rk (Z.comap 
   refine ⟨fun ⟨m, z⟩ => ?_, by rintro ⟨y, m, rfl⟩; exact ⟨m, by simp [Pi.zero_def]⟩⟩
   have e : Mat.inr.app (x ∘ .inr) = x := by ext (i | i) <;> simp_all [funext_iff]
   exact ⟨_, mem_comap.2 (e.symm ▸ m), e⟩
-
-theorem rk_snd_inl (Z : L.Sub (U ⊕ V)) : rk Z = rk (Z.map .snd) + rk (Z.comap .inl) := by
-  rw [← rk_exact .snd Z, add_comm, ← rk_map_eq (f := .inl (κ := V)) (X := Z.comap .inl) fun x _ h => by simpa [funext_iff] using h]
-  congr 2; ext x
-  refine ⟨fun ⟨m, z⟩ => ?_, by rintro ⟨y, m, rfl⟩; exact ⟨m, by simp [Pi.zero_def]⟩⟩
-  have e : Mat.inl.app (x ∘ .inl) = x := by ext (i | i) <;> simp_all [funext_iff]
-  exact ⟨_, mem_comap.2 (e.symm ▸ m), e⟩
-
-theorem excess_comap_integerMatrix (f : Mat U V) (Z : L.Sub U) (J : L.Sub V) : exc Z (J.comap f) = exc (Z.map f) J := by
-  have := rk_exact f (Z ⊓ J.comap f)
-  rw [map_inf_comap, inf_assoc, inf_of_le_right (comap_mono f bot_le)] at this
-  rw [excess_eq_rank_sub_rank_inf₂, excess_eq_rank_sub_rank_inf₂]; linarith [rk_exact f Z]
 
 theorem copies {E : Type} [Fintype E] {P : Class L} {N : L.Sub Unit} {A : E → L.Sub Unit} {c s : ℝ}
     (h : ∀ K, P K → K ≤ N → c * rk K - ∑ e, exc K (A e) ≤ s) (V : Type) [Finite V] :
@@ -90,35 +69,6 @@ structure Good (F : Conditions α) (μ : (α → ℝ) → ℝ) (δ : ℝ) : Prop
   le {L : Lin} [Ranked L] {P : Class L} {N A s} : Bound μ P N A s → rk (F.solutions N A) ≤ Fintype.card F.U * (s + δ)
 
 theorem Good.mono {η} (h : F.Good μ δ) (l : δ ≤ η) : F.Good μ η := ⟨h.1, fun b => (h.2 b).trans (by gcongr)⟩
-
-theorem Good.paths (h : F.Good μ δ) [Nonempty F.U] (one : 1 ≤ μ 1) (n : ℕ) : ∃ (G : Conditions α) (V : Type) (_ : Fintype V) (_ : Nonempty V) (o : Mat G.U V),
-    G.Good μ δ ∧ Fintype.card G.U = Fintype.card V * ∑ i ∈ range n, μ 1 ^ i ∧ ∀ {L : Lin} [Ranked L] {P : Class L} {N A s}, Bound μ P N A s →
-      rk (G.solutions N A) + n * δ * Fintype.card V ≤ Fintype.card G.U * (s + δ) + rk ((G.solutions N A).map o) := by
-  induction n with
-  | zero =>
-    have z {L : Lin} [Ranked L] (Z : L.Sub Empty) : rk Z = 0 := le_antisymm (by simpa using rk_le_card Z) (rk_nonneg _)
-    exact ⟨⟨Empty, Empty, nofun, 0⟩, Unit, inferInstance, inferInstance, 0, ⟨fun _ => by simp, by simp [z]⟩, by simp, by simp [z]⟩
-  | succ n ih =>
-    obtain ⟨G, V, _, _, o, g, card, le⟩ := ih
-    have E : Fintype.card F.E = Fintype.card F.U * μ 1 := by simpa using h.1 1
-    refine ⟨F.next G o, V × F.U, inferInstance, inferInstance, .snd, ⟨fun f => ?_, fun {L _ P N A s} b => ?_⟩, ?_, fun {L _ P N A s} b => ?_⟩
-    · simp [Fintype.sum_prod_type, h.1 f, g.1 f]; ring
-    · have x : ((F.next G o).solutions N A).map .fst ≤ (G.solutions N A).right F.E := map_le_iff.2 fun x => by
-        rw [mem_solutions]; simp +contextual [mem_solutions]
-      have y : ((F.next G o).solutions N A).comap .inr ≤ (F.solutions N A).right V := fun x => by
-        rw [Lin.Sub.mem_comap, mem_solutions]; simp +contextual [mem_solutions, ← Pi.zero_def]
-      grw [rk_fst_inr, x, y, rk_right, rk_right, g.2 b, h.2 b]; simp; linarith
-    · rw [geom_sum_succ]; simp [card, E]; ring
-    · have x : ((F.next G o).solutions N A).comap .inl ≤ .pi fun e => G.solutions N A ⊓ ((A (F.colour e)).pow V).comap o := fun x => by
-        rw [Lin.Sub.mem_comap, mem_solutions]; simp +contextual [mem_solutions, ← Pi.zero_def, ← Pi.neg_def]
-      have y := copies (P := P) (N := N) (A := fun e => A (F.colour e)) (c := Fintype.card F.U) (s := Fintype.card F.U * s)
-        (fun K k l => by rw [h.1 fun a => exc K (A a), ← mul_sub]; gcongr; exact b.2.2 K k l) V ((G.solutions N A).map o)
-        (P.map (P.inf (P.pow b.1) (P.comap (P.pi fun _ => b.2.1 _)))) (map_le_iff.2 fun x m => mem_pow.2 (app_mem o (mem_pow.1 m.1)))
-      replace x := rk_mono x
-      simp only [← excess_comap_integerMatrix] at y; simp [excess_eq_rank_sub_rank_inf₂] at x y
-      have := mul_nonneg (mul_nonneg (Fintype.card F.U).cast_nonneg (sub_nonneg.2 one)) (sub_nonneg.2 (g.2 b))
-      have := mul_le_mul_of_nonneg_left (le b) (Fintype.card F.U).cast_nonneg
-      rw [rk_snd_inl]; simp; rw [E] at y ⊢; linarith
 
 end Conditions
 end Maass.Falls

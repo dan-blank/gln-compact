@@ -354,9 +354,6 @@ namespace TotallyRealModularity.X
 theorem typ : CMTypeViaPrimes := F.cmTypeViaPrimes_holds
 theorem cmCriterionAlgClosureOfInputs_holds : CMCriterionAlgClosureOfInputs := F.cmCriterionAlgClosureOfInputs_holds₂
 theorem cmCritOf : CMCritOf := F.cmCrit
-theorem satoTateNonCMOfCMCriterion_of_modularity (hM : ModularityTotallyRealFields) : SatoTateNonCMOfCMCriterion := fun hC hS F _ _ _ W _ hn =>
-  hS F W (hM F W) fun h => hn (hC F W h)
-
 end TotallyRealModularity.X
 end
 end
@@ -497,7 +494,5 @@ section
 namespace TotallyRealModularity
 theorem cmCrit : SerreCMCriterion :=
   X.cmCritOf X.typ (X.cmCriterionAlgClosureOfInputs_holds (X.reductionEndomorphismsOfInputs_holds X.ker (X.endOf X.ker) X.gal) X.lif X.rat)
-theorem satoTateCM_of (hM : ModularityTotallyRealFields) (hS : ForAllTotallyRealCurves fun _ _ _ W => IsModularRepresentationForm W → ¬ IsOfCMType W → SatoTate W) : SatoTateNonCMTotallyReal :=
-  X.satoTateNonCMOfCMCriterion_of_modularity hM cmCrit hS
 end TotallyRealModularity
 end

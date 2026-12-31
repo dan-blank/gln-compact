@@ -70,15 +70,6 @@ theorem Family.image_join : (B.join B').image σ = (B.image σ).join (B'.image �
 @[simp] theorem Term.eval_subst (f : ∀ n, V' n → Term V n) (e : Term V' n) : (e.subst f).eval B = e.eval fun n a => (f n a).eval B := by
   induction e <;> simp [*]
 
-theorem Term.eval_mem {F : SubField Ω} {B : Family V Ω} (h : ∀ n a, F (B n a)) (e : Term V n) : F (e.eval B) := by
-  induction e with
-  | var a => exact h _ a
-  | top => exact F.top
-  | inf _ _ a b => exact F.inf a b
-  | map _ _ a => exact F.map a
-  | comap _ _ a => exact F.comap a
-  | copy g _ a => exact F.perm_mem g a
-
 @[simp] theorem Family.type_image : (B.image σ).type = B.type := by funext e; simp [type]
 @[simp] theorem Family.subst_type (f : ∀ n, V' n → Term V n) : B.type.subst f = Family.type fun n a => (f n a).eval B := by
   funext e; simp [type, TermValueList.subst]
@@ -175,13 +166,6 @@ theorem Family.matching_perm (h : B.type = B'.type) (g) {X : Ω.Sub ι} {Y} : (m
 
 theorem Family.matching_var (h : B.type = B'.type) (n a) : (matching h).Rel (B n a) (B' n a) := 
   ⟨.comap (.pull (Finite.equivFin _)) (.var a), rfl, rfl⟩
-
-theorem Family.exists_term {X : Ω.Sub (Fin n)} (x : B.field X) {ε : ℝ} (pos : 0 < ε) : ∃ e : Term V n, dist X (e.eval B) < ε := by
-  have l : B.field ≤ ⟨(matching (B := B) rfl).dom.closure, Class.closed_closure _, fun g _ x =>
-      map_mem_closure (perm g).continuous x fun _ ⟨_, r⟩ => ⟨_, matching_perm _ g r⟩⟩ :=
-    field_le.2 fun n a => Class.le_closure _ ⟨_, matching_var _ n a⟩
-  obtain ⟨Y, ⟨_, e, a, -⟩, d⟩ := Class.closure_iff.1 (l x) ε pos
-  exact ⟨.comap (.pull (Finite.equivFin _).symm) e, by rwa [Term.eval, a, ← reindex, reindex_toFin]⟩
 
 theorem Family.exists_partialFieldEmb_of_type_eq [Complete Ω'] (h : B.type = B'.type) : ∃ σ : PartialFieldEmb B.field Ω', ∀ n a, σ (B n a) = B' n a := by
   let m := matching h

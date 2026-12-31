@@ -175,13 +175,6 @@ theorem torus_div_mem {t t' : Fin n → (Adele k)ˣ}
   · rw [Pi.mul_apply, Units.val_mul, Prod.snd_mul, fin_mul_apply, map_mul, (h i).2, Pi.inv_apply, val_inv,
       inv_mul_cancel₀ (val_pos _ v).ne']
 
-theorem exists_part_torus (S : Set (Option (Place k))) (t : Fin n → (Adele k)ˣ) :
-    ∃ t', part S (torus t) = torus t' ∧ ∀ i, (t' i).1 = 1 + idem S * ((t i).1 - 1) := by
-  refine ⟨fun i => .mkOfMulEqOne (1 + idem S * ((t i).1 - 1)) (1 + idem S * ((t i)⁻¹.1 - 1)) ?_,
-    Units.ext (Matrix.ext fun i j => ?_), fun _ => rfl⟩
-  · linear_combination ((t i).1 - 1) * ((t i)⁻¹.1 - 1) * idem_mul S + idem S * (t i).mul_inv
-  · by_cases e : i = j <;> simp [part_apply, torus_apply, e]
-
 end Grp
 open Grp
 
@@ -193,15 +186,6 @@ theorem iwasawa (g : G k n) : ∃ u ∈ Uni k n, ∃ t, ∃ κ ∈ Kmax k n, g =
   choose t' ht using this
   refine ⟨u, hu, t', _, mul_mem (torus_div_mem (t := t) (t' := t') (by simp [ht])) (inv_mem hκ), ?_, by simp [ht]⟩
   rw [eq_mul_inv_of_mul_eq e]; group
-
-theorem iwasawa_At (h : g ∈ SubgroupAtPlaces k n S) : ∃ u ∈ Uni k n ⊓ SubgroupAtPlaces k n S, ∃ t, ∃ κ ∈ Kmax k n ⊓ SubgroupAtPlaces k n S,
-    g = u * torus t * κ ∧ torus t ∈ SubgroupAtPlaces k n S ∧ ∀ i, (t i).1.1 = ‖(t i).1.1‖ := by
-  classical
-  obtain ⟨u, hu, t, κ, hκ, e, pos⟩ := iwasawa g
-  obtain ⟨t', e', ht⟩ := exists_part_torus S t
-  refine ⟨_, ⟨part_mem_Uni S hu, part_mem_At _ _⟩, t', _, ⟨part_mem_maximalCompact S hκ, part_mem_At _ _⟩,
-    by rw [← e', ← map_mul, ← map_mul, ← e, mem_At_iff_part.1 h], e' ▸ part_mem_At _ _, fun i => ?_⟩
-  by_cases c : none ∈ S <;> simp [ht, c, ← pos]
 
 theorem iwasawa_real [IsImaginaryQuadratic k] (h : g ∈ real k n) :
     ∃ u ∈ real k n ⊓ Uni k n, ∃ (x : Fin n → ℝ) (d : Fin n → {d : ℚ // 0 < d}),

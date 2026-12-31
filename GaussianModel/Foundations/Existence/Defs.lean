@@ -38,8 +38,6 @@ def Spanned (D : ℕ) (A : K.Sub Unit) : Prop := ∃ F : Finset (ℂ → N), (�
 
 def part (n : ℕ) (A : K.Sub Unit) : K.Sub Unit := Classical.epsilon (IsGreatest {B | B ≤ A ∧ K.Spanned n B})
 
-def height (A : K.Sub Unit) : ℝ≥0∞ := ∑' n, .ofReal (rk A - rk (K.part n A))
-
 end FunctionField
 
 variable (K : Line N) (G) [Gleason G]

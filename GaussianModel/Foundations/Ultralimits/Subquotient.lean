@@ -166,12 +166,6 @@ theorem induce_map (f : Mat ι κ) (h : X ≤ S.top.right ι) : S.induce (X.map 
   obtain ⟨t, rfl⟩ := S.mem_top_right.1 (h m)
   exact ⟨_, ⟨t, m, rfl⟩, by rw [← cls_app, S.flat_injective ((flat_app ..).trans e)]⟩
 
-theorem induce_comap (f : Mat κ ι) (h : S.bot.right ι ≤ X) : S.induce (X.comap (mat α f)) = (S.induce X).comap f := by
-  refine le_antisymm (S.induce_le_comap le_rfl) fun y m => ?_
-  obtain ⟨t, rfl⟩ := S.cls_surjective y
-  rw [mem_comap, ← cls_app, cls_mem_induce, sup_eq_left.2 h, flat_app] at m
-  exact ⟨t, m, rfl⟩
-
 def lax : Lax L S.lin where
   toFun X := S.induce (X.left α)
   map_top := by intros; rw [← S.induce_top]; congr 1; ext; simp

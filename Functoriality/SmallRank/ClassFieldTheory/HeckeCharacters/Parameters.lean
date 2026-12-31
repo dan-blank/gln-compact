@@ -172,36 +172,6 @@ theorem restrictParam_characterParam {x y : Pt} {s} (h : Ov x y s) {n θ} (hθ :
   rw [invariant_parameterOfCharacter hW y (h.res hW this)]
   refine (Z_res hW h _ t g).trans ?_
   congr 1; funext g; exact invariant_parameterOfCharacter hW x this t g)
-theorem satake_characterParam (x : Pt) {θ} (hθ : IsCh x.k x.P 1 θ) : sat (parameterOfCharacter x θ) = {θ (Phi x.k x.P)} := by
-  have h := isWeilCharacter_iff.1 hθ
-  have d : parameterDim (parameterOfCharacter x θ) = 1 := Nat.cast_injective (R := ℂ) (by
-    rw [Z_dim hW, invariant_parameterOfCharacter hW x h]
-    obtain ⟨ρ, -, rfl⟩ := hθ
-    rw [ch, subgroupExtendByZero_of_mem₂ _ (one_mem _)]; exact (congrArg trace ρ.map_one).trans (by simp))
-  have z := invariant_parameterOfCharacter hW x h 1 (Phi x.k x.P)
-  have l : ∀ a ∈ parameterOfCharacter x θ, a.1.2 = 0 := fun a ha => by
-    obtain ⟨c, -, rfl⟩ := Multiset.mem_map.1 ha; rfl
-  have p : ∀ a : IrrF x, 1 ≤ (locOf x).dim a := fun a => by
-    obtain ⟨n, ρ, -, i, -, e⟩ := a.1.2
-    have : a.1.1 1 = n := by
-      rw [e, ch, subgroupExtendByZero_of_mem₂ _ (one_mem _)]; exact (congrArg trace ρ.map_one).trans (by simp)
-    show 1 ≤ ⌊(a.1.1 1).re⌋₊ * (a.2 + 1)
-    rw [this]; simpa using Nat.succ_le_of_lt (Nat.mul_pos i.1 a.2.succ_pos)
-  generalize parameterOfCharacter x θ = φ at *
-  have c : φ.card ≤ 1 := by
-    have := Multiset.card_nsmul_le_sum (s := φ.map fun a => (locOf x).dim a.1) (a := 1) fun _ h => by
-      obtain ⟨a, -, rfl⟩ := Multiset.mem_map.1 h; exact p _
-    rw [Multiset.card_map, smul_eq_mul, mul_one] at this
-    exact this.trans_eq d
-  obtain ⟨a, rfl⟩ := Multiset.card_eq_one.1 (le_antisymm c (Multiset.card_pos.2 (by rintro rfl; simp [parameterDim] at d)))
-  have z' : (a.1.1.1 * nrm x.k x.P a.2) _ * sg a.1.2 1 = _ := (Multiset.sum_singleton _).symm.trans ((Z_apply x {a} 1 _).symm.trans z)
-  rw [l a (Multiset.mem_singleton_self _), symPowTrace_zero, mul_one,
-    Pi.mul_apply, nrm, (hW.phi x).2.1] at z'
-  rw [← z', sat, Multiset.map_singleton]
-  simp [locOf]
-theorem satake_localCharacterParam (hR : WeilDeligneTheory.T.Rec) (x : Pt) {c : x.Kˣ →* ℂˣ} (hc : Continuous c) :
-    sat (parameterOfQuasicharacter x c) = {(c (weilReciprocityMap x ⟨_, (hW.phi x).1⟩) : ℂ)} := by
-  rw [parameterOfQuasicharacter, satake_characterParam hW x ((hR.ch1 x _).2 ⟨c, hc, rfl⟩), chQ, subgroupExtendByZero_of_mem₂ _ (hW.phi x).1]
 end AutomorphicRepresentationsGL
 end
 end

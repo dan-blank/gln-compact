@@ -29,9 +29,6 @@ def IsScalarMatrixGLTwo (q : GL (Fin 2) k) : Prop := q.val 0 1 = 0 ∧ q.val 1 0
 lemma IsScalarMatrixGLTwo.comm {q : GL (Fin 2) k} (h : IsScalarMatrixGLTwo q) (x : GL (Fin 2) k) : q * x = x * q := by
   obtain ⟨a, b, c⟩ := h
   ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, a, b, c, mul_comm]
-lemma IsScalarMatrixGLTwo.cj {t : GL (Fin 2) k} (h : IsScalarMatrixGLTwo t) (c : GL (Fin 2) k) : c * t * c⁻¹ = t := by
-  rw [← h.comm c]; simp
-
 lemma det_val_ne_zero₃ (g : GL (Fin 2) k) : g.val.det ≠ 0 := ((Matrix.isUnit_iff_isUnit_det _).1 g.isUnit).ne_zero
 
 lemma comm_conj (t2 : (2 : k) ≠ 0) {q : GL (Fin 2) k} {c : k} (c0 : c ≠ 0)

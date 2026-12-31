@@ -17,8 +17,6 @@ instance completeLatticeSub : CompleteLattice (L.Sub ι) where
   isLUB_sSup s := ⟨fun X m => GaussianFoundations.Flag.le_lub (fun X : s => X.1) ⟨X, m⟩, fun _ h => GaussianFoundations.Flag.lub_le fun X => h X.2⟩
   isGLB_sInf s := ⟨fun X m => GaussianFoundations.Flag.glb_le (fun X : s => X.1) ⟨X, m⟩, fun _ h => GaussianFoundations.Flag.le_glb fun X => h X.2⟩
 
-theorem inter_eq_iInf (X : κ → L.Sub ι) : inter X = ⨅ k, X k := by simp [inter, Finset.inf_eq_iInf]
-
 theorem tendsto_finsetSup (X : J → L.Sub ι) : Tendsto (fun s : Finset J => s.sup X) atTop (𝓝 (⨆ j, X j)) :=
   le_antisymm (GaussianFoundations.Flag.lub_le (le_iSup X)) (iSup_le (GaussianFoundations.Flag.le_lub X)) ▸ GaussianFoundations.Flag.tendsto_lub X
 theorem tendsto_finsetInf (X : J → L.Sub ι) : Tendsto (fun s : Finset J => s.inf X) atTop (𝓝 (⨅ j, X j)) :=
@@ -60,12 +58,6 @@ theorem exists_countable_iSup (X : J → L.Sub ι) : ∃ s : Set J, s.Countable 
   choose s hs using m
   refine ⟨⋃ n, s n, Set.countable_iUnion fun n => (s n).countable_toSet, le_antisymm (iSup₂_le_iSup ..) (le_of_tendsto' t fun n => ?_)⟩
   exact hs n ▸ Finset.sup_le fun j m => le_biSup X (Set.mem_iUnion.2 ⟨n, m⟩)
-
-theorem exists_countable_iInf (X : J → L.Sub ι) : ∃ s : Set J, s.Countable ∧ ⨅ j ∈ s, X j = ⨅ j, X j := by
-  obtain ⟨Y, m, t⟩ := mem_closure_iff_seq_limit.1 (mem_closure_of_tendsto (tendsto_finsetInf X) (.of_forall Set.mem_range_self))
-  choose s hs using m
-  refine ⟨⋃ n, s n, Set.countable_iUnion fun n => (s n).countable_toSet, le_antisymm (ge_of_tendsto' t fun n => ?_) (iInf_le_iInf₂ ..)⟩
-  exact hs n ▸ Finset.le_inf fun j m => biInf_le X (Set.mem_iUnion.2 ⟨n, m⟩)
 
 theorem iSup_of_closed (c : IsClosed {A | p A}) (bot : p ⊥) (sup : ∀ A B, p A → p B → p (A ⊔ B)) (h : ∀ i, p (X i)) : p (⨆ i, X i) :=
   c.mem_of_tendsto (sups X) (.of_forall fun _ => Finset.sup_induction (p := p) bot (fun A a B => sup A B a) fun _ _ => h _)
@@ -110,9 +102,6 @@ theorem rk_iSup_le (d : Directed (· ≤ ·) X) (h : ∀ i, rk (X i) ≤ c) : rk
   iSup_of_directed (p := (rk · ≤ c)) d (isClosed_le continuous_rk continuous_const) h
 theorem excess_iSup_le₂ (d : Directed (· ≤ ·) X) (h : ∀ i, exc (X i) A ≤ c) : exc (⨆ i, X i) A ≤ c :=
   iSup_of_directed (p := (exc · A ≤ c)) d (isClosed_le (by fun_prop) continuous_const) h
-theorem excess_iInf_le₂ (d : Directed (· ≥ ·) X) (h : ∀ i, exc A (X i) ≤ c) : exc A (⨅ i, X i) ≤ c :=
-  iInf_of_directed (p := (exc A · ≤ c)) d (isClosed_le (by fun_prop) continuous_const) h
-
 theorem apply_iSup_of_directed [ConditionallyCompleteLattice T] [TopologicalSpace T] [OrderClosedTopology T] {f : L.Sub ι → T}
     (d : Directed (· ≤ ·) X) (m : Monotone f) (c : Continuous f) : f (⨆ i, X i) = ⨆ i, f (X i) :=
   (IsLUB.ciSup_eq ⟨Set.forall_mem_range.2 fun i => m (le_iSup X i), fun b h =>
@@ -126,9 +115,6 @@ theorem rk_iInf (d : Directed (· ≥ ·) X) : rk (⨅ i, X i) = ⨅ i, rk (X i)
 
 theorem _root_.GaussianFoundations.Spec.map_iSup (φ : Spec L L') (d : Directed (· ≤ ·) X) : φ (⨆ i, X i) = ⨆ i, φ (X i) :=
   apply_iSup_of_directed (f := fun A => φ A) d (fun _ _ => φ.mono) φ.continuous
-theorem _root_.GaussianFoundations.Spec.map_iInf (φ : Spec L L') (d : Directed (· ≥ ·) X) : φ (⨅ i, X i) = ⨅ i, φ (X i) :=
-  apply_iInf_of_directed (f := fun A => φ A) d (fun _ _ => φ.mono) φ.continuous
-
 end Directed
 
 @[simp] theorem _root_.GaussianFoundations.Emb.map_iSup (φ : Emb L L') (X : I → L.Sub ι) : φ (⨆ i, X i) = ⨆ i, φ (X i) :=
@@ -138,9 +124,6 @@ end Directed
 
 theorem _root_.GaussianFoundations.PartialRankEmbedding.map_iSup {P : Class L} (φ : PartialRankEmbedding P L') (c : P.Closed) (h : ∀ i, P (X i)) : φ (⨆ i, X i) = ⨆ i, φ (X i) :=
   apply_iSup_of_class P (φ.continuousOn _ (c.iSup_mem h)) (by simp) (fun _ _ => φ.map_sup) h
-theorem _root_.GaussianFoundations.PartialRankEmbedding.map_iInf {P : Class L} (φ : PartialRankEmbedding P L') (c : P.Closed) (h : ∀ i, P (X i)) : φ (⨅ i, X i) = ⨅ i, φ (X i) :=
-  apply_iInf_of_class P (φ.continuousOn _ (c.iInf_mem h)) (by simp) (fun _ _ => φ.map_inf) h
-
 section
 variable {X Y : J → L.Sub ι} {e : J → ℝ}
 
@@ -168,9 +151,6 @@ end Sited
 section Tensor
 variable [Tensor L] [Complete L] {X : I → L.Sub ι} {R : I → L.Sub Unit} {Y : L.Sub κ} {Q : L.Sub Unit}
 
-theorem iInf_sup_pow (h : ∀ i, Indep (X i) Q) : (⨅ i, X i) ⊔ Q.pow ι = ⨅ i, X i ⊔ Q.pow ι :=
-  apply_iInf_of_class (f := (· ⊔ Q.pow ι)) (Apart Q) (Continuous.continuousWithinAt (by fun_prop)) (by simp) (fun _ _ => inf_sup_pow) h
-
 theorem sup_pow_iInf (h : ∀ i, Indep Y (R i)) : Y ⊔ (⨅ i, R i).pow κ = ⨅ i, Y ⊔ (R i).pow κ := by
   refine apply_iInf_of_class (f := fun Q => Y ⊔ Q.pow κ) (Apart Y) (Continuous.continuousWithinAt (by fun_prop)) (by simp)
     (fun A B a b => eq_of_le_of_rk_le (by rw [pow_inf]; exact sup_inf_le) ?_) fun i => (h i).symm
@@ -178,8 +158,6 @@ theorem sup_pow_iInf (h : ∀ i, Indep Y (R i)) : Y ⊔ (⨅ i, R i).pow κ = �
   have e := rk_sup_add_inf (Y ⊔ A.pow κ) (Y ⊔ B.pow κ)
   rw [← sup_sup_distrib_left, ← pow_sup, r a, r b, r ((Apart Y).sup a b)] at e
   rw [r ((Apart Y).inf a b)]; linear_combination e - (Nat.card κ - rk Y) * rk_sup_add_inf A B
-
-theorem iInf_sup_of_indep (h : ∀ i, Indep (R i) Q) : (⨅ i, R i) ⊔ Q = ⨅ i, R i ⊔ Q := by simpa using iInf_sup_pow h
 
 end Tensor
 end Maass

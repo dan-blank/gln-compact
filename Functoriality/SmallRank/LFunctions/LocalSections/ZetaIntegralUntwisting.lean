@@ -57,29 +57,9 @@ theorem mul_ne {f g : ℂ → ℂ} (hf : Differentiable ℂ f) (hg : Differentia
   · exact hs (a s trivial)
   · exact ht (a t trivial)
 variable {F : Type} [Field F] [NumberField F] {n : ℕ} {v : Pl F} {ψ : AddChar (Fv F v) Circle}
-theorem integrable_maximalCompact_of_smooth {f : Sp n (Fv F v) → ℂ} (hf : FSmooth f) (g) :
-    Integrable (fun k : Kv n v => f (g * k.1)) (normalizedHaar (Kv n v) Set.univ) := by
-  have : Continuous fun k : Kv n v => f (g * k.1) :=
-    hf.isLocallyConstant.continuous.comp (continuous_const.mul continuous_subtype_val)
-  exact this.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
-theorem summable_iwasawa_terms_of_norm_lt_top {f : Sp n (Fv F v) → ℂ} (h : iwasawaLOneNorm n v f < ⊤) : Summable fun μ : Fin n → ℤ =>
-    (δinv n v μ : ℂ) * ∫ k : Kv n v, f (mS (tμ n v μ) * k.1) ∂normalizedHaar (Kv n v) Set.univ := by
-  refine Summable.of_enorm (ne_top_of_le_ne_top h.ne (ENNReal.tsum_le_tsum fun μ => ?_))
-  rw [enorm_mul]
-  gcongr
-  · rw [← ofReal_norm_eq_enorm, Complex.norm_real, Real.norm_of_nonneg (LC.δinv_pos μ).le]
-  · exact enorm_integral_le_lintegral_enorm _
 theorem iwasawaIntegral_mul (c : ℂ) (f : Sp n (Fv F v) → ℂ) : iwasawaIntegral n v (fun g => c * f g) = c * iwasawaIntegral n v f := by
   simp only [iwasawaIntegral, integral_const_mul, ← tsum_mul_left]
   exact tsum_congr fun μ => by ring
-theorem iwasawaIntegral_sum {ι : Type} [Fintype ι] (c : ι → ℂ) (f : ι → Sp n (Fv F v) → ℂ) (hs : ∀ l, FSmooth (f l))
-    (h : ∀ l, iwasawaLOneNorm n v (f l) < ⊤) :
-    iwasawaIntegral n v (fun g => ∑ l, c l * f l g) = ∑ l, c l * iwasawaIntegral n v (f l) := by
-  simp only [iwasawaIntegral, ← tsum_mul_left]
-  rw [← Summable.tsum_finsetSum fun l _ => (summable_iwasawa_terms_of_norm_lt_top (h l)).mul_left (c l)]
-  refine tsum_congr fun μ => ?_
-  rw [integral_finsetSum _ fun l _ => (integrable_maximalCompact_of_smooth (hs l) _).const_mul (c l), Finset.mul_sum]
-  exact Finset.sum_congr rfl fun l _ => by rw [integral_const_mul]; ring
 variable {M : Mp n v ψ}
 theorem fs_mul {W W' : Sp n (Fv F v) → ℂ} (h : FSmooth W) (h' : FSmooth W') :
     FSmooth fun g => W g * W' g := by
@@ -90,14 +70,6 @@ theorem fs_mul {W W' : Sp n (Fv F v) → ℂ} (h : FSmooth W) (h' : FSmooth W') 
 theorem zeta_smul (W Φ) (c : ℂ) (f) : Zeta M W Φ (c • f) = c * Zeta M W Φ f := by
   rw [Zeta, Zeta, ← iwasawaIntegral_mul]
   congr 1; funext g; simp [wPhi]; ring
-theorem zeta_sum (h21 : SectionIntegrandEquivariance M) {ι : Type} [Fintype ι] (c : ι → ℂ) {W} (hW : FSmooth W) (Φ)
-    (f : ι → M.G → GL (Fin n) (Fv F v) → ℂ) (hf : ∀ l, IsSec M ⊤ 0 (f l))
-    (h : ∀ l, iwasawaLOneNorm n v (fun g => W g * wPhi M Φ (f l) g) < ⊤) :
-    Zeta M W Φ (∑ l, c l • f l) = ∑ l, c l * Zeta M W Φ (f l) := by
-  simp only [Zeta]
-  rw [← iwasawaIntegral_sum c _ (fun l => fs_mul hW (h21 _ _ _ Φ (hf l)).2.1) h]
-  congr 1; funext g; simp [wPhi, Finset.sum_apply, Finset.mul_sum]
-  exact Finset.sum_congr rfl fun l _ => by ring
 theorem zeta_rightTranslate (iw : IwasawaDecompositionMeasure n v) (h21 : SectionIntegrandEquivariance M) {𝒲} (h𝒲 : IsWhittakerModel₂ ψ 𝒲) {W} (hW : W ∈ 𝒲) (Φ) {f}
     (hf : IsSec M ⊤ 0 f) (hu : ∀ x u a, UniT u → f x (u * a) = (ψ (supA u.val) : ℂ) * f x a) (x : M.G)
     (h : iwasawaLOneNorm n v (fun g => rt (M.pr x)⁻¹ W g * wPhi M (M.ω x⁻¹ Φ) f g) < ⊤) :

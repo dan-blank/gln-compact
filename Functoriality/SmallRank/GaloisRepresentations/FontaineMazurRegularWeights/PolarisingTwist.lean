@@ -12,49 +12,6 @@ open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing I
 open AutomorphicRepresentationsGL (Cusp)
 
 noncomputable section
-namespace DworkFamily.X.T
-
-def IsPolarisedOverField (p : ℕ) [Fact p.Prime] (F : Fld) {n : ℕ} (r : Rep n (Ol p)) : Prop :=
-  ∀ g ∈ Gal F, eps p g ^ (n - 1) * (gen r g).val.trace = (gen r g⁻¹).val.trace
-
-def QuadDesc : Prop := ∀ n : ℕ, n.Prime → n ≠ 2 → ∀ (p : ℕ) [Fact p.Prime] (F F' : Fld) [NumberField F] [NumberField F']
-  [IsCMField F'] (ι : Ql p ≃+* ℂ) (r : Rep n (Ol p)) (π' : Cusp F' (Fin n)), TR F → F ≤ F' → PolarisedDeformation.kp F' = F →
-  IsRep (Gal F) r → IsPolarisedOverField p F r → Irr (Gal F') (gen r) → PolarisedDeformation.IsUnitaryConjSelfDual π' → π'.IsRegularAlgebraic → PolarisedDeformation.IsAttachedIntegerExponent π' ι (PolarisedDeformation.hf n) r →
-  ∃ (π : Cusp F (Fin n)) (k : ℤ), π.Unitary ∧ π.IsRegularAlgebraic ∧ AutomorphyLifting.E.IsAttachedHalfExponent π ι k r
-
-end DworkFamily.X.T
-end
-end
-section
-
-open scoped Matrix Pointwise Classical
-open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial
-open AutomorphicRepresentationsGL (Cusp)
-
-noncomputable section
-namespace DworkFamily.X.T
-
-def quadSgn (p : ℕ) [Fact p.Prime] (F' : Fld) (g : G) : (Ol p)ˣ := if g ∈ Gal F' then 1 else -1
-
-def QuadDescent : Prop := ∀ n : ℕ, n.Prime → n ≠ 2 → ∀ (p : ℕ) [Fact p.Prime] (F F' : Fld) [NumberField F]
-  [NumberField F'] [IsCMField F'] (ι : Ql p ≃+* ℂ) (r : Rep n (Ol p)) (π' : Cusp F' (Fin n)), TR F → F ≤ F' →
-  PolarisedDeformation.kp F' = F → IsRep (Gal F) r → PolarisedDeformation.IsUnitaryConjSelfDual π' → π'.IsRegularAlgebraic → PolarisedDeformation.IsAttachedIntegerExponent π' ι (PolarisedDeformation.hf n) r →
-  ∃ π : Cusp F (Fin n), π.Unitary ∧ π.IsRegularAlgebraic ∧ π.dual = π ∧ PolarisedDeformation.IsWeakBaseChangeOf π π'
-
-def QuadSign : Prop := ∀ (p : ℕ) [Fact p.Prime] (F F' : Fld) [NumberField F] [NumberField F'] [IsCMField F']
-  (ι : Ql p ≃+* ℂ), TR F → F ≤ F' → PolarisedDeformation.kp F' = F →
-  ∃ (η : AutomorphicRepresentationsGL.Hecke F) (e' : ℤ), η.cusp.Unitary ∧ (∀ x, η.χ x ^ 2 = 1) ∧ AutomorphyLifting.E.IsAttachedHalfExponent η.cusp ι e' (PolarisedDeformation.c1 (quadSgn p F'))
-
-end DworkFamily.X.T
-end
-end
-section
-
-open scoped Matrix Pointwise Classical
-open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial
-open AutomorphicRepresentationsGL (Cusp)
-
-noncomputable section
 namespace DworkFamily.X.T.PolarisationTwistHypotheses
 
 variable {n p : ℕ} [Fact p.Prime]

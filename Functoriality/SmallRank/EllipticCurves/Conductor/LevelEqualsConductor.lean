@@ -1,6 +1,5 @@
 import Functoriality.SmallRank.EllipticCurves.Conductor.StatementComparison
-import Functoriality.SmallRank.EllipticCurves.Conductor.NewVectorStatements
-import Functoriality.SmallRank.EllipticCurves.Conductor.CasselmanNewVector
+import Functoriality.SmallRank.PadicGroups.SymplecticLocalCoefficients.EqualityUpToMonomials
 namespace TotallyRealModularity.CasselmanNewVector₂
 theorem epsilonExponentArtinConductor_holds : EllipticConductor.EpsilonExponentArtinConductor := EllipticConductor.artEpsOf EllipticConductor.epsF (EllipticConductor.quotOf EllipticConductor.ramF) (EllipticConductor.aIndOf EllipticConductor.ramF EllipticConductor.hilb)
   (EllipticConductor.chrOf EllipticConductor.epsF EllipticConductor.ramF (EllipticConductor.quotOf EllipticConductor.ramF) (EllipticConductor.aIndOf EllipticConductor.ramF EllipticConductor.hilb))

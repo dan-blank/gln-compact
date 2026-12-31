@@ -53,12 +53,6 @@ theorem gauss_numer_le {j : ℤ} (p : 0 ≤ j) (b x) : F.gauss b j (F.numer n c 
   grw [gauss_smul, norm_le_pi_norm, ← F.zeros_sub_mul (n := n) (a := (c u).1) (j := (c u).2 + 1) (hc.1 ⟨u, rfl⟩), map_mul, map_pow, gauss_X_sub_C,
     ← one_le_pow₀ (le_max_of_le_left (one_le_zpow₀ one_lt_prime.le p)), mul_one]
 
-theorem coeff_numer_le (h : ∀ v ≤ s, ‖(F.expand n c b x).coeff v‖ ≤ t) : ‖(taylor (F.pos b) (F.numer n c x)).coeff s‖ ≤ t * F.gauss b 0 (F.zeros n) := by
-  have := (norm_nonneg _).trans (h s le_rfl)
-  rw [← coeff_coe, ← F.expand_mul hc, PowerSeries.coeff_mul]
-  refine norm_sum_le_of_forall_le_of_nonneg (by positivity) fun p m => ?_
-  grw [norm_mul, h _ (by have := mem_antidiagonal.1 m; omega), coeff_coe, F.coeff_le_gauss, gauss_erase]
-
 theorem coeff_expand_le (sep : ∀ a, n a ≠ 0 → a - b ∈ disc ℓ (-e) → a = b) (l : zerosIn ℓ b 0 n + s ≤ d)
     (h : ∀ v ≤ s, ‖(taylor (F.pos b) (F.numer n c x)).coeff v‖ ≤ t * F.gauss b 0 (F.zeros n)) : ‖(F.expand n c b x).coeff s‖ ≤ ℓ ^ (e * d) * t := by
   have t0 : 0 ≤ t := nonneg_of_mul_nonneg_left ((norm_nonneg _).trans (h s le_rfl)) (by simp)
@@ -178,9 +172,6 @@ theorem norm_le : ∃ C : ℝ, ∀ᶠ i in σ.𝒰, ∀ x, ∀ t ≥ 0, (∀ b �
   rw [← prime_pow_eq_exp, mul_assoc e, mul_assoc 2]
   exact F.norm_le_of_small P.mem_range ((sep _ _ _).mono l) (fun b => (zerosIn_mono le_rfl l).trans (c ..)) p fun b s q =>
     (F.coeff_le_gauss ..).trans (h b (of_orders_ne_zero (Nat.ne_zero_of_lt (q.trans_le (l b)))).1)
-
-theorem small_of_laurent {i x} (h : ∀ p : Slots m, ‖(P.laurent F i *ᵥ x) p‖ ≤ t) : F.Small (P.order i) m t (P.numerator F i x) :=
-  fun b _ l => F.coeff_numer_le P.mem_range fun v q => by simpa only [laurent_mulVec] using h ⟨(b, v), q.trans_lt l⟩
 
 theorem jets_le (A) : ∃ C : ℝ, ∀ᶠ i in σ.𝒰, ∀ x t, F.Small (P.order i) (orders (r i) (σ.N i) A) t (P.numerator F i x) →
     ∀ p, ‖(P.jets F A i *ᵥ x) p‖ ≤ Real.exp (C * σ.N i) * t := by

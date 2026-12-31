@@ -142,8 +142,6 @@ theorem has_fixed {g : Renaming C} (h : K.Has l Y) (e : ∀ a ∈ l, g a = a) : 
 theorem has_on (h : K.Has l Y) (sub : ∀ a ∈ l, a.1 ∈ S) : On S Y := ⟨sites l, Set.image_subset_iff.2 sub, countable_sites l, fun g e => by
   rw [← K.rename_ofPerm]; exact K.has_fixed h fun a m => Prod.ext (e _ ⟨a, m, rfl⟩) rfl⟩
 
-theorem on_sites (h : K.Has l Y) : On (sites l) Y := K.has_on h fun a m => ⟨a, m, rfl⟩
-
 theorem exists_support (o : On S Y) (hA : A.Countable) :
     ∃ F : Set (Letter C), F.Countable ∧ (∀ a ∈ F, a.1 ∈ A → a.1 ∈ S) ∧ (K.uses F).closure Y := by
   obtain ⟨X, h, t⟩ := mem_closure_iff_seq_limit.1 (K.dense_has Y)
@@ -156,18 +154,6 @@ theorem exists_support (o : On S Y) (hA : A.Countable) :
   rintro _ ⟨a, m, rfl⟩ n
   by_cases p : a.1 ∈ T
   exacts [by simpa [fix _ p] using sub p, (Set.disjoint_left.1 k n ⟨a.1, ⟨⟨a, m, rfl⟩, p⟩, rfl⟩).elim]
-
-theorem rename_congr_on {g g' : Renaming C} (o : On S Y) (e : ∀ a : Letter C, a.1 ∈ S → g a = g' a) : K.rename g Y = K.rename g' Y := by
-  classical
-  obtain ⟨F, c, -, h⟩ := K.exists_support o Set.countable_empty
-  obtain ⟨G, c', p, h'⟩ := K.exists_support o ((c.union ((c.image g).preimage g'.injective)).image Prod.fst)
-  have key {a b} (m : a ∈ F) (n : b ∈ G) (q : g a = g' b) : a = b := g.injective (q.trans (e b (p b n ⟨b, .inr ⟨a, m, q⟩, rfl⟩)).symm)
-  obtain ⟨k, q, -⟩ := Renaming.exists_extend (F ∪ G) (fun a => if a ∈ F then g.site a else g'.site a) (fun a m b n q => by
-    dsimp only at q; split_ifs at q with x y y
-    exacts [g.injective q, key x (n.resolve_left y) q, (key y (m.resolve_left x) q.symm).symm, g'.injective q]) ((c.union c').image _) Set.countable_empty
-  refine (K.rename_congr (g' := k) h fun a m => by rw [q a (.inl m), ite_eq_left m]).trans (K.rename_congr h' fun a m => ?_)
-  rw [q a (.inr m)]; split_ifs with n
-  exacts [e a (p a m ⟨a, .inl n, rfl⟩), rfl]
 
 theorem rename_le_iff (g : Renaming C) {c : ℝ} : Bdl (K.rename g Y) ∧ ht (K.rename g Y) ≤ c ↔ Bdl Y ∧ ht Y ≤ c := by
   have key g {Y : L.Sub ι} (h : Bdl Y ∧ ht Y ≤ c) : Bdl (K.rename g Y) ∧ ht (K.rename g Y) ≤ c := bdl_and_height_le_of_approximation fun ε p => by
@@ -182,8 +168,6 @@ theorem rename_le_iff (g : Renaming C) {c : ℝ} : Bdl (K.rename g Y) ∧ ht (K.
 @[simp] theorem bundle_rename (g) : Bdl (K.rename g Y) ↔ Bdl Y :=
   ⟨fun h => ((K.rename_le_iff g).1 ⟨h, le_rfl⟩).1, fun h => ((K.rename_le_iff g).2 ⟨h, le_rfl⟩).1⟩
 
-theorem ht_rename (g) (h : Bdl Y) : ht (K.rename g Y) = ht Y := eq_of_forall_ge_iff fun c => by simpa [h] using K.rename_le_iff (Y := Y) (c := c) g
-
 @[simp] theorem neutral_rename (g) : Neutral (K.rename g Y) ↔ Neutral Y := by rw [neutral_iff_le, neutral_iff_le, rename_le_iff]
 
 theorem has_chart (s) (h : Spectator W) (X : SumSubobject W ι) : K.Has [(s, ⟨W, h⟩)] (K.chart s h X) := ⟨_, _, rfl⟩
@@ -195,11 +179,6 @@ theorem on_chart (s) (h : Spectator W) (X : SumSubobject W ι) : On {s} (K.chart
 
 @[simp] theorem rename_chart (g s) (h : Spectator W) (X : SumSubobject W ι) : K.rename g (K.chart s h X) = K.chart (g.site (s, ⟨W, h⟩)) h X :=
   (K.rename_φ ..).trans (congrArg _ (push_id _))
-
-theorem chart_mem_bdl (s) (h : Spectator W) (X : SumSubobject W ι) : Bdl (K.chart s h X) := K.bdl ..
-
-theorem ht_chart (s) (h : Spectator W) {X : SumSubobject W ι} (x : Sat X ⊤) : ht (K.chart s h X) = -dgr X :=
-  (K.ht_eq [(s, ⟨W, h⟩)] _ (push_top (ι := ι) (ρ_ W).inv ▸ x.push _)).trans (by simp)
 
 end Completion
 end GaussianFoundations.Cat

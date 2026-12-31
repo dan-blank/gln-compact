@@ -110,11 +110,6 @@ def near (p : 0 < r) (r' : ℝ) : Subalgebra Curve (S → Curve) where
     ⟨_, R.const_mem x, fun _ _ m => (maximum p m.1 m.2 _).trans h⟩
 variable {p : 0 < r}
 theorem teich_mem (h : a ∈ R.alg) : (fun s => teich (a s)) ∈ R.near p r' := fun _ _ => ⟨_, R.syms_mem_formal h, by simp⟩
-theorem closed (h : ∀ ε > 0, ∃ g ∈ R.near p r', ∀ s, ∀ ρ ∈ Set.Icc r r', gauss ρ (f s - g s) ≤ ε) : f ∈ R.near p r' := fun ε e =>
-  have ⟨_, m, l⟩ := h ε e
-  have ⟨g, m, k⟩ := m ε e
-  ⟨g, m, fun s ρ m => val_trans _ _ (l s ρ m) (k s ρ m)⟩
-
 variable (R) in
 structure Base (r r' : ℝ) (y : S → Roots ℂ_[ℓ]) : Prop where
   size (s) : (y s).size ∈ Set.Icc r r'

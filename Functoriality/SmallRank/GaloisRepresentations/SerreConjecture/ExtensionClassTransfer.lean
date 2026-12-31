@@ -87,7 +87,6 @@ noncomputable section
 namespace TotallyRealModularity.H.w
 variable {l : ℕ} [Fact l.Prime]
 local instance : CharP (kl l) l := AutomorphicRepresentationsGL.LB.char_kl
-def ew (w : G → (Ol l)ˣ) (g : G) : (Ol l)ˣ := integralCyclotomicCharacter₂ l g * w g
 end TotallyRealModularity.H.w
 end
 end

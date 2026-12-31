@@ -588,106 +588,11 @@ noncomputable section
 namespace EllipticTateModule.UnitaryHeckeCharacterCM
 open AutomorphicTensorProduct (Isob)
 namespace T
-def CMTransportToSubfield : Prop := ∀ (K : Type) [Field K] [NumberField K] (W : WeierstrassCurve K), W.Δ ≠ 0 → HasComplexMultiplication₂ W →
-  ∃ (k : Fld) (_ : NumberField k) (σ : K ≃+* k) (f : Pt (W.map ((algebraMap k Qb).comp (σ : K →+* k))) →+
-    Pt (W.map ((algebraMap k Qb).comp (σ : K →+* k)))),
-    IsEllipticCurveOver k (W.map ((algebraMap k Qb).comp (σ : K →+* k))) ∧ RatEnd _ f ∧ ∀ n : ℤ, ∃ P, f P ≠ n • P
 def PartialLFunctionEntire : Prop := ∀ (K : Fld) [NumberField K] (A : Isob K) (S : Finset (AutomorphicTensorProduct.Pl K)), AutomorphicTensorProduct.Unit A →
   (∀ π ∈ A, ∀ t, ¬ RankinSelbergTheory.Du π.f (AutomorphicRepresentationsGL.Hecke.one K).cusp t) → (∀ v ∉ S, AutomorphicTensorProduct.SphI A v) →
   ∃ L : ℂ → ℂ, Differentiable ℂ L ∧ ∀ s : ℂ, 3 / 2 < s.re → HasProd (fun v : {v // v ∉ S} =>
     ((AutomorphicTensorProduct.satI A v.1).map fun α => 1 - α * (SymplecticTransfer.qv v.1 : ℂ) ^ (1 / 2 - s)).prod⁻¹) (L s)
 end T
-end EllipticTateModule.UnitaryHeckeCharacterCM
-end
-end
-section
-open WeierstrassCurve CharactersWithLocalConditions AutomorphyLiftingStatement NumberField
-open scoped Classical
-noncomputable section
-namespace EllipticTateModule.UnitaryHeckeCharacterCM
-namespace CMRationalEndomorphismTransport
-
-theorem exE (hP : EllipticTateModule.T.PointMapAdditive) {L L' : Type} [Field L] [Field L'] (τ : L ≃+* L') (V : WeierstrassCurve L)
-    (V' : WeierstrassCurve L') (hV : V' = V.map (τ : L →+* L')) :
-    ∃ e : Pt V ≃+ Pt V', ∀ x y h, ∃ h', e (.some x y h) = .some (τ x) (τ y) h' := by
-  subst hV
-  obtain ⟨hi, ha, -⟩ := (hP L L' V).1 (τ : L →+* L') _ rfl
-  have hinj : Function.Injective (τ : L →+* L') := τ.injective
-  have hns : ∀ x y, V.toAffine.Nonsingular x y →
-      (V.map (τ : L →+* L')).toAffine.Nonsingular (τ x) (τ y) := fun x y h =>
-    (WeierstrassCurve.Affine.map_nonsingular (W := V.toAffine) (f := (τ : L →+* L')) (hf := hinj) x y).2 h
-  have hs : ∀ x y h, pm V (V.map (τ : L →+* L')) (τ : L →+* L') (.some x y h) = .some (τ x) (τ y) (hns x y h) :=
-    fun x y h => dif_pos (hns x y h)
-  have hsurj : Function.Surjective (pm V (V.map (τ : L →+* L')) (τ : L →+* L')) := by
-    rintro (_ | ⟨x, y, h⟩)
-    · exact ⟨0, rfl⟩
-    · have h' : V.toAffine.Nonsingular (τ.symm x) (τ.symm y) :=
-        (WeierstrassCurve.Affine.map_nonsingular (W := V.toAffine) (f := (τ : L →+* L')) (hf := hinj) _ _).1
-          (by simpa using h)
-      refine ⟨.some _ _ h', ?_⟩
-      rw [hs]
-      simp
-  refine ⟨AddEquiv.ofBijective (AddMonoidHom.mk' _ ha) ⟨hi, hsurj⟩, fun x y h => ⟨hns x y h, hs x y h⟩⟩
-
-theorem exT (K : Type) [Field K] [NumberField K] (ι : K →+* Qb) :
-    ∃ τ : AlgebraicClosure K ≃+* Qb, (τ : AlgebraicClosure K →+* Qb).comp (algebraMap K _) = ι := by
-  let _ : Algebra K Qb := ι.toAlgebra
-  have : IsScalarTower ℚ K Qb := IsScalarTower.of_algebraMap_eq' (Subsingleton.elim _ _)
-  have : Algebra.IsAlgebraic K Qb := Algebra.IsAlgebraic.tower_top (K := ℚ) K
-  have : IsAlgClosure K Qb := ⟨inferInstance, inferInstance⟩
-  let t := IsAlgClosure.equiv K (AlgebraicClosure K) Qb
-  exact ⟨t.toRingEquiv, RingHom.ext fun a => t.commutes a⟩
-
-theorem evalMap {L L' : Type} [Field L] [Field L'] (τ : L ≃+* L') (p : MvPolynomial (Fin 2) L) (x y : L) :
-    (MvPolynomial.map (τ : L →+* L') p).eval ![τ x, τ y] = τ (p.eval ![x, y]) := by
-  have : ![τ x, τ y] = (τ : L →+* L') ∘ ![x, y] := by
-    ext i; fin_cases i <;> rfl
-  rw [this, MvPolynomial.eval_map, MvPolynomial.eval, MvPolynomial.coe_eval₂Hom]
-  exact (MvPolynomial.eval₂_comp_left (τ : L →+* L') (RingHom.id L) ![x, y] p).symm
-
-end CMRationalEndomorphismTransport
-end EllipticTateModule.UnitaryHeckeCharacterCM
-end
-end
-section
-open WeierstrassCurve CharactersWithLocalConditions AutomorphyLiftingStatement NumberField
-open scoped Classical
-noncomputable section
-namespace EllipticTateModule.UnitaryHeckeCharacterCM
-
-theorem cmTransportToSubfield_of_pointMap (hP : EllipticTateModule.T.PointMapAdditive) (_h1 : EllipticTateModule.T.N1) : T.CMTransportToSubfield := by
-  intro K _ _ W hΔ ⟨f, ⟨p₁, q₁, p₂, q₂, hS⟩, hf⟩
-  let ιa : K →ₐ[ℚ] Qb := IsAlgClosed.lift
-  let k : Fld := ιa.fieldRange
-  let σ : K ≃+* k := (AlgHom.equivFieldRange ιa).toRingEquiv
-  have hι : (algebraMap k Qb).comp (σ : K →+* k) = (ιa : K →+* Qb) :=
-    RingHom.ext fun a => AlgHom.equivFieldRange_apply_coe ιa a
-  obtain ⟨τ, hτ⟩ := CMRationalEndomorphismTransport.exT K ιa
-  have hk : NumberField k :=
-    { to_finiteDimensional := LinearEquiv.finiteDimensional (AlgHom.equivFieldRange ιa).toLinearEquiv }
-  obtain ⟨e, he⟩ := CMRationalEndomorphismTransport.exE hP τ (W.baseChange (AlgebraicClosure K))
-    (W.map ((algebraMap k Qb).comp (σ : K →+* k)))
-    (by rw [WeierstrassCurve.baseChange, WeierstrassCurve.map_map, hτ, hι])
-  refine ⟨k, hk, σ, (e : _ →+ _).comp (f.comp (e.symm : _ →+ _)),
-    ⟨hk.to_finiteDimensional, (σ W.a₁).2, (σ W.a₂).2, (σ W.a₃).2, (σ W.a₄).2, (σ W.a₆).2,
-      by rw [WeierstrassCurve.map_Δ]; exact (map_ne_zero _).2 hΔ⟩,
-    ⟨MvPolynomial.map (τ : _ →+* Qb) p₁, MvPolynomial.map (τ : _ →+* Qb) q₁,
-      MvPolynomial.map (τ : _ →+* Qb) p₂, MvPolynomial.map (τ : _ →+* Qb) q₂, ?_⟩, fun n => ?_⟩
-  · refine (hS.image e).subset fun P' hP' => ⟨e.symm P', fun hin => hP' ?_, e.apply_symm_apply P'⟩
-    obtain ⟨x, y, h, hxy, h1, h2, h', hfx⟩ := hin
-    obtain ⟨h2', he2⟩ := he x y h
-    obtain ⟨h3, he3⟩ := he _ _ h'
-    refine ⟨τ x, τ y, h2', by rw [← he2, ← hxy, e.apply_symm_apply], by
-      rw [CMRationalEndomorphismTransport.evalMap]; exact (map_ne_zero _).2 h1, by
-      rw [CMRationalEndomorphismTransport.evalMap]; exact (map_ne_zero _).2 h2, ?_⟩
-    simp only [CMRationalEndomorphismTransport.evalMap, ← map_div₀]
-    refine ⟨h3, ?_⟩
-    exact (congrArg e hfx).trans he3
-  · obtain ⟨P, hP⟩ := hf n
-    refine ⟨e P, fun h => hP (e.injective ?_)⟩
-    rw [map_zsmul]
-    simpa using h
-
 end EllipticTateModule.UnitaryHeckeCharacterCM
 end
 end

@@ -39,8 +39,4 @@ theorem act_mem {Y : L.Sub Unit} (h : On 𝓜.sitesᶜ Y) (a : Large K) {x : L.M
   rw [show x = y (.inl (), ()) by simpa [f] using (congrFun z ()).symm, g]
   exact (mem_tens.1 hy).2 (.inr ())
 
-theorem op_mem {Y : L.Sub Unit} (h : On 𝓜.sitesᶜ Y) (a : Big K κ ι) {x} (hx : x ∈ Y.pow ι) : op 𝓜 a x ∈ Y.pow κ :=
-  mem_pow.2 fun k => by
-    convert sum_mem (t := .univ) fun i _ => act_mem h (block a k i) (mem_pow.1 hx i); simp [op_apply]
-
 end Maass.Legs.Blocks

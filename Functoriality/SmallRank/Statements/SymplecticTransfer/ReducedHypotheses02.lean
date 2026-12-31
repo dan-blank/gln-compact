@@ -2,8 +2,7 @@ import Functoriality.SmallRank.Statements.SymplecticTransfer.BernsteinCentre
 import Functoriality.SmallRank.Statements.SymplecticTransfer.Admissibility
 import Functoriality.SmallRank.Statements.SymplecticTransfer.VolumeAndSpectrum
 import Functoriality.SmallRank.Statements.SymplecticTransfer.WhittakerUniqueness
-import Functoriality.SmallRank.Statements.SymplecticTransfer.HarishChandraXiBounds
-import Functoriality.SmallRank.AutomorphicForms.EisensteinContinuation.FiniteDimensionality
+import Functoriality.SmallRank.AutomorphicForms.EisensteinContinuation.GenuineBumpFunction
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
 set_option linter.unusedSectionVars false
 noncomputable section

@@ -64,12 +64,6 @@ theorem exists_lim (h : Reaches X c) : ∃ Y, Sat Y ⊤ ∧ Λ.SumTo X Y ∧ c �
   rw [size_im _ (Λ.ev_injective i)]
   exact le_of_forall_sub_le fun ε p => ge_of_tendsto (Λ.tendsto_degree E) ((h ε p).mono fun _ => And.right)
 
-theorem exists_to {X : ∀ n, Subobject (F.obj n)} {a : ℕ → ℝ} (t : Tendsto a (hyperfilter ℕ) (𝓝 c))
-    (h : ∀ᶠ n in hyperfilter ℕ, Statement.height (X n) / (ξ n).exp ≤ a n) : ∃ Y, IsSubbundle Y ∧ Λ.HasSubobjectLimit X Y ∧ Statement.height Y ≤ c := by
-  obtain ⟨Y, s, t, l⟩ := Λ.exists_lim (X := fun n => auxiliaryTransform (X n)) (.of_tendsto t.neg (by simpa [Statement.height, neg_div, neg_le] using h))
-  obtain ⟨Y, rfl⟩ := auxiliaryTransform.surjective Y
-  exact ⟨Y, subbundle_iff.2 s, to_iff.2 t, by simpa [Statement.height, neg_le] using l⟩
-
 structure Best (X : ∀ n, SumSubobject (F.obj n) κ) (Y : SumSubobject (Λ.lim.obj F) κ) : Prop where
   lim : Λ.SumTo X Y
   tendsto_rescaled_degree : Tendsto (fun n => dgr (X n) / (ξ n).exp) (hyperfilter ℕ) (𝓝 (dgr Y))
@@ -80,10 +74,6 @@ variable {Λ} {Y Y' : SumSubobject (Λ.lim.obj F) κ}
 
 theorem HasSubobjectLimit.unique {X : ∀ n, Subobject (F.obj n)} {Y Y'} (h : Λ.HasSubobjectLimit X Y) (k : Λ.HasSubobjectLimit X Y') (s : IsSubbundle Y) (t : IsSubbundle Y') : Y = Y' :=
   auxiliaryTransform.injective (h.sum.unique k.sum (subbundle_iff.1 s) (subbundle_iff.1 t))
-
-theorem HasSubobjectLimit.height_le {X : ∀ n, Subobject (F.obj n)} {Y} (h : Λ.HasSubobjectLimit X Y) (s : IsSubbundle Y) {a : ℕ → ℝ} (t : Tendsto a (hyperfilter ℕ) (𝓝 c))
-    (e : ∀ᶠ n in hyperfilter ℕ, Statement.height (X n) / (ξ n).exp ≤ a n) : Statement.height Y ≤ c :=
-  let ⟨_, t, k, l⟩ := Λ.exists_to t e; k.unique h t s ▸ l
 
 theorem Best.sat (h : Λ.Best X Y) (n) : Sat (X n) ⊤ := let ⟨G, q⟩ := h.quot; (q n).bundle_iff.1 (G.2.1 n)
 
@@ -119,11 +109,6 @@ theorem exists_chain {Q} (s' : Sat Y' ⊤) (s : Sat Y ⊤) (q : IsQuot Y' Y Q) :
   choose R r using fun n => exists_quot (le_top (a := im fun i => (g i).hom n))
   exact ⟨_, X, G, Λ.best_im j ⟨R, .extension (fun n => .of_quot (k n) (r n) (t n)) G.2 T.2⟩ r, b, k, l,
     fun w => l.h₀_eq q (s'.mono q.le le_top) w ▸ Λ.tendsto_h₀ G w⟩
-
-variable {Λ} in
-theorem SumTo.reaches (h : Λ.SumTo X Y) (s : Sat Y ⊤) : Reaches X (dgr Y) := fun ε p => by
-  obtain ⟨X', b⟩ := Λ.exists_best s
-  exact (((b.lim.tendsto_dist h).eventually_le_const (by simpa)).and (b.tendsto_rescaled_degree.eventually_const_le (sub_lt_self _ p))).mono fun _ h => ⟨_, h⟩
 
 variable {U V : ConstSeq C}
 

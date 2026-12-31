@@ -77,10 +77,6 @@ theorem Bounded.integrable (h : ϖ.Bounded a) : Integrable (fun e => e) (ϖ.law 
 theorem isProbability (h : τ ∈ ϖ.bounded) : IsProbabilityMeasure (ϖ.law τ.1) := isProbabilityMeasure_iff_real.2 <| by
   simp [(Bounded.of_mem h).law_univ, τ.1.surjective_iff.1 (Lin.Map.isUnit_iff.1 τ.isUnit).2]
 
-theorem le_len (h : τ ∈ ϖ.bounded) (l : ϖ.r s τ.1 ≤ 0) : s ≤ ϖ.len τ.1 := le_of_forall_lt_imp_le_of_dense fun t k => by
-  have := isProbability h
-  simpa [len] using integral_mono_ae (integrable_const t) (Bounded.of_mem h).integrable ((ae_lt l k).mono fun _ => le_of_lt)
-
 theorem len_inv (h : τ ∈ ϖ.bounded) : ϖ.len τ⁻¹.1 = -ϖ.len τ.1 := by
   have := isProbability h; obtain ⟨_, _, lo, hi⟩ := h
   rw [len, HasLaw.eq (μ := (ϖ.law τ.1).map (-·)) (fun s t l => ?_) hi, integral_map (by fun_prop) (by fun_prop), integral_neg, len]

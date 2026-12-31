@@ -47,13 +47,6 @@ theorem ideleClass_eq_iff_of_arch (a : arch x.1 = arch y.1) : (x : GaussianFound
     rw [← arch_algebraMap, ← diag_val, e, Units.val_mul, map_mul, ← a, ← map_mul]; simp
   exact inv_mul_eq_one.1 (e.symm.trans (map_one _))
 
-theorem ideleClass_eq_iff_of_ev (a : ev v x.1 = ev v y.1) : (x : GaussianFoundations.Ideles.Class K) = y ↔ x = y := by
-  refine ⟨fun h => ?_, congrArg _⟩
-  obtain ⟨c, (e : diag c = _)⟩ := QuotientGroup.eq.1 h
-  obtain rfl : c = 1 := Units.ext <| (algebraMap K (v.adicCompletion K)).injective <| by
-    rw [← ev_algebraMap, ← diag_val, e, Units.val_mul, map_mul, ← a, ← map_mul]; simp
-  exact inv_mul_eq_one.1 (e.symm.trans (map_one _))
-
 variable (v) in
 theorem isClosedEmbedding_atFin : IsClosedEmbedding fun u => (atFin v u : GaussianFoundations.Ideles.Class K) := by
   have c : Continuous fun u => (atFin v u : GaussianFoundations.Ideles.Class K) := QuotientGroup.continuous_mk.comp continuous_atFin

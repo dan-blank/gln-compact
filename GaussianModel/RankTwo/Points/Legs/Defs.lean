@@ -47,9 +47,6 @@ theorem tendsto_ratio : Tendsto (fun i => (a i : ℝ) / b i) F.𝒰 atTop :=
 
 theorem le : ∀ᶠ i in F.𝒰, (b i : ℝ) ≤ a i := (h.tendsto_ratio.eventually_ge_atTop 1).mono fun i => (one_le_div (b i).pos).1
 
-theorem scale (m : Member) : F.IsFar (fun i => m.leg 0 * a i) (fun i => m.leg 1 * b i) (m.leg 0 * s) (m.leg 1 * w) :=
-  ⟨by simpa only [mul_div_assoc] using h.fst.const_mul _, h.snd.const_mul _⟩
-
 theorem generic : Tendsto (fun i => (a i, b i)) F.𝒰 genericLegs := .mono_right (y := farLegs) (tendsto_comap_iff.2 h.tendsto_ratio) le_sup_left
 
 theorem generic' : Tendsto (fun i => (b i, a i)) F.𝒰 genericLegs := GenericLegs.swap.comp h.generic

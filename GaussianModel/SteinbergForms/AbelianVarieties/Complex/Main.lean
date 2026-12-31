@@ -1,1 +1,0 @@
-import GaussianModel.SteinbergForms.AbelianVarieties.Complex.AlgebraicSections

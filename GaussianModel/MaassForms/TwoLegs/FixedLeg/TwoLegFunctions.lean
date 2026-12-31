@@ -34,13 +34,4 @@ def forms (C : Class k) (e : T → GaussianFoundations.PPoint D P k) : Families 
 
 variable {C : Class k} {e : T → GaussianFoundations.PPoint D P k}
 
-theorem forms_map {Y : k.Sub κ} {X} (y : C Y) (x : P X) (f : Mat κ ι) : forms C e fun t => (Y ⊓ e t X).map f := ⟨κ, inferInstance, Y, X, f, y, x, fun _ => rfl⟩
-
-theorem forms_const {Y : k.Sub ι} (y : C Y) : forms C e fun _ => Y := ⟨ι, inferInstance, Y, ⊤, 1, y, P.top, fun _ => by ext; simp⟩
-
-theorem forms_moved {X : L.Sub ι} (x : P X) : forms C e fun t => e t X := ⟨ι, inferInstance, ⊤, X, 1, C.top, x, fun _ => by ext; simp⟩
-
-theorem rk_form (Y X : k.Sub κ) (f : Mat κ ι) : rk ((Y ⊓ X).map f) = exc X (Y ⊓ ker f) - exc X Y := by
-  rw [excess_eq_rank_sub_rank_inf₂, excess_eq_rank_sub_rank_inf₂, ← inf_assoc, inf_comm X]; linarith [rk_exact f (Y ⊓ X)]
-
 end Maass.Legs.Frozen

@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.AutomorphicForms.UnitaryLift.LiftStatements
 import Functoriality.SmallRank.ClassFieldTheory.CMExtension.ArtinMap
 import Functoriality.SmallRank.ClassFieldTheory.CyclicExtensions.GrunwaldPrimeDegree
-import Functoriality.SmallRank.HarmonicAnalysis.WeilRepresentation.StandardCharacter
 import Functoriality.SmallRank.PadicGroups.QuasiSplitUnitaryGroups.Topology
 section
 open NumberField IsDedekindDomain WithZero

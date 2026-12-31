@@ -20,11 +20,6 @@ theorem IsLeg.of_copy {c : SmoothCurve L} {F G : Rules.Factor c.square} {g} (l :
 
 theorem IsLeg.copy {c : SmoothCurve L} {F : Rules.Factor c.square} (l : c.IsLeg F) (g) : c.IsLeg (F.copy g) := l.of_copy (F.copy_spec g)
 
-theorem exists_leg {k : ℕ} (p : 0 < k) {S : Set Site} (s : S.Countable) : ∃ F, c.IsLeg F ∧ F.width = k ∧ Disjoint S F.sites :=
-  let ⟨f, e, _⟩ := exists_frame c.toCurve p countable_empty
-  let ⟨g, d⟩ := Site.exists_disjoint f.factor.countable s
-  ⟨_, (c.isLeg_factor f).copy g, congrArg Nat.cast e, d⟩
-
 structure TwoLegs (F G : Rules.Factor c.square) (w₁ w₂ : ℝ) : Prop where
   left : c.IsLeg F
   right : c.IsLeg G

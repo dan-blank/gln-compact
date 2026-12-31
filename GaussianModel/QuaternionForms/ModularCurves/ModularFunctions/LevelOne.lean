@@ -92,15 +92,6 @@ theorem map_j (σ : ℂ →+* ℂ) : mapCoeff σ jSer = jSer := by
   have h {F : Ser} (h : ∀ α, ∃ n : ℤ, F.coeff α = n) : mapCoeff σ F = F := by ext α; obtain ⟨n, e⟩ := h α; simp [e]
   simp only [jSer_eq, series_Δ, map_div₀, map_pow, map_mul, map_sub, map_inv₀, map_ofNat, h int₄, h int₆]
 
-theorem Place.le_j (P : Place) (u : 6 ∣ P.h) : P.GaussNormLe₂ 1 jSer := by
-  have h {f} (h : ∀ α, ∃ n : ℤ, (series f).coeff α = n) : series f ∈ P.int := ⟨mem_grid.2 fun α n => by
-    obtain ⟨i, rfl⟩ := (coeff_cases f α).resolve_left n; exact ⟨i * P.h, by simp⟩, fun α => by obtain ⟨n, e⟩ := h α; exact e ▸ val_int _ _⟩
-  rw [jSer_eq, div_eq_mul_inv]
-  refine .smul (P.int.pow_mem (h int₄) 3) (.inv ?_ lead_Δ (map_one _))
-  rw [series_Δ]
-  refine .smul ((P.le_C _).mono ?_) (P.int.sub_mem (pow_mem (h int₄) 3) (pow_mem (h int₆) 2))
-  rw [show (1728 : ℂ) = (6 : ℕ) ^ 3 * (2 : ℕ) ^ 3 by norm_num, map_inv₀, map_mul, map_pow, map_pow, P.unit_of_dvd u, P.unit_of_dvd (by omega)]; simp
-
 theorem exists_polar (F : Ser) : ∃ Q : Polynomial ℂ, ∀ n : ℕ, (F - Q.eval₂ C jSer).coeff (-n) = 0 := by
   obtain ⟨N, h⟩ : ∃ N : ℕ, ∀ n ≥ N, F.coeff (-n) = 0 := (exists_nat_gt (-F.order)).imp fun N l n k =>
     coeff_eq_zero_of_lt_order (neg_lt.1 (l.trans_le (mod_cast k)))

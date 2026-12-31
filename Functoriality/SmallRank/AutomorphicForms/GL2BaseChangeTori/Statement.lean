@@ -24,55 +24,8 @@ def AdelicCentraliser (γ : SquareMatrix₅ K n) : Subgroup (G K n) where
     have e : adelicMatrixHom₂ a⁻¹ = ((jG a)⁻¹).val := by rw [← map_inv]; rfl
     simp only [Set.mem_setOf_eq, e] at *; exact Commute.units_inv_left (u := jG a) h
 abbrev RationalCentraliser (γ : SquareMatrix₅ K n) := {a : GL (Fin n) K // Commute a.val γ}
-def TorusSum (C : UnitaryIdeleCharacterPair K) (γ : SquareMatrix₅ K n) (ν : Measure (AdelicCentraliser γ)) (v₀ w₀ : Fin n → K) (Ψ : AdelicRowColumn K n → ℂ) : ℂ := ∑' a : RationalCentraliser γ,
-  rv1 C.χ₁ a.1.val.det * ∫ t, Ψ (Sum.elim (rv (v₀ ᵥ* a.1.val) ᵥ* adelicMatrixHom₂ t.1) (adelicMatrixHom₂ t.1⁻¹ *ᵥ rv w₀)) * C.mu t.1 ∂ν
-def RowColumnPairFourier (c : K) (Ψ : AdelicRowColumn K n → ℂ) (p : AdelicRowColumn K n) : ℂ :=
-  ∫ q, Ψ q * χK K (φK K c * (p ∘ .inl ⬝ᵥ q ∘ .inr + q ∘ .inl ⬝ᵥ p ∘ .inr)) ∂μV K _
 def gL (v : Pl K) (γ : SquareMatrix₅ K n) : SquareMatrix₅ (Fv K v) n := γ.map (algebraMap K (Fv K v))
-def IsTorusUnitEquivariant (v : Pl K) (η : (Fv K v)ˣ →* ℂˣ) (γ : SquareMatrix₅ K n) (Ψ : AdelicRowColumn K n → ℂ) : Prop := ∀ t : GLv (Fin n) v, Commute t.val (gL v γ) →
-  (∀ z ∈ t.val.charpoly.roots, ‖z‖ = 1) → ∀ x y : AdelicRowVector K (Fin n),
-    Ψ (Sum.elim (x ᵥ* adelicMatrixHom₂ (finitePlaceEmbeddingGL v t)) y) = η (GeneralLinearGroup.det t) * Ψ (Sum.elim x y) ∧
-    Ψ (Sum.elim x (adelicMatrixHom₂ (finitePlaceEmbeddingGL v t) *ᵥ y)) = η (GeneralLinearGroup.det t) * Ψ (Sum.elim x y)
-def TorusVoronoiFormula (C : UnitaryIdeleCharacterPair K) (S : Finset (Pl K)) (γ : SquareMatrix₅ K n) : Prop := ∀ (η : ∀ v : Pl K, (Fv K v)ˣ →* ℂˣ) v₀ w₀ (ν : Measure (AdelicCentraliser γ)) Ψ (c : K),
-  Reg (mk γ v₀ w₀) → ν.IsHaarMeasure → IsAdelicSchwartzBruhat Ψ → (∀ v ∈ S, Ram (η v) ∧ IsTorusUnitEquivariant v (η v) γ Ψ) → c ≠ 0 →
-  TorusSum C γ ν v₀ w₀ Ψ = TorusSum C γ ν v₀ w₀ (RowColumnPairFourier c Ψ)
-def slc (Φ : X (AdeleRingProduct K) n → ℂ) (γ : SquareMatrix₅ K n) (x : G K n) (p : AdelicRowColumn K n) : ℂ :=
-  Φ (act (jG x) (mk (γ.map (φK K)) (p ∘ .inl) (p ∘ .inr)))
-def ForAllNumberFieldsAndRanks (P : ∀ (K : Type) [Field K] [NumberField K] (n : ℕ), Prop) : Prop := ∀ (K : Type) [Field K] [NumberField K] (n : ℕ), P K n
 end gen
-def GeometricSumAbsolutelyConvergent : Prop := ForAllNumberFieldsAndRanks fun K _ _ n => ∀ (μ : Measure (G K n)) (Φ : X (AdeleRingProduct K) n → ℂ), μ.IsHaarMeasure → IsAdelicSchwartzBruhat Φ →
-  (∀ p : X K n, Reg p → Integrable (fun x => Φ (act (jG x) (toA p))) μ) ∧
-  Summable fun o : Orb K n => ∫ x, ‖Φ (act (jG x) (toA o.out.1))‖ ∂μ
-def GeometricReductionExtension : Prop := ∀ (K : Type) [Field K] [NumberField K] (n : ℕ) (C : UnitaryIdeleCharacterPair K) (T : Top K n) (μ : Measure (G K n)), 0 < n →
-  μ.IsHaarMeasure → ∃ Φ, IsAdelicSchwartzBruhat Φ ∧ IsRed C μ T.S' T.f Φ ∧ SR C μ (Red C μ T.f) = OrbitDeterminantSum C μ (thS T.S') Φ ∧
-    SR C μ (VectorPairFourier (Red C μ T.f)) = OrbitDeterminantSum C μ (thS T.S') (RowColumnFourierTransform 1 Φ)
-def SchwartzClosure : Prop := ∀ (K : Type) [Field K] [NumberField K] (ι κ : Type) [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ],
-  (∀ (Φ : AdelicRowVector K ι → ℂ) (g : GA K ι), IsAdelicSchwartzBruhat Φ → IsAdelicSchwartzBruhat fun x => Φ (x ᵥ* adelicMatrixHom₂ g)) ∧
-  (∀ (Φ : AdelicRowVector K ι → ℂ) (e : κ ≃ ι), IsAdelicSchwartzBruhat Φ → IsAdelicSchwartzBruhat fun x : AdelicRowVector K κ => Φ (x ∘ e.symm)) ∧
-  (∀ (Φ : AdelicRowVector K (ι ⊕ κ) → ℂ), IsAdelicSchwartzBruhat Φ → (∀ y, IsAdelicSchwartzBruhat fun x => Φ (Sum.elim x y)) ∧
-    IsAdelicSchwartzBruhat fun p : AdelicRowVector K (ι ⊕ κ) => RankinSelbergTheory.FT (fun x => Φ (Sum.elim x (p ∘ .inr))) (p ∘ .inl)) ∧
-  (∀ Φ : AdelicRowVector K ι → ℂ, IsAdelicSchwartzBruhat Φ → Continuous Φ ∧ RankinSelbergTheory.RapidDecayWithFourier Φ) ∧
-  ∀ (S : Finset (AdelicSymplecticBasics.Pl K)) g (Φ : AdelicRowVector K ι → ℂ), (∀ v ∈ S, SimpleTraceFormula.IsLocallyConstantCompactSupport₂ (g v)) → Away S Φ → IsAdelicSchwartzBruhat (tn S g Φ)
-def SchwartzSliceFourier : Prop := ForAllNumberFieldsAndRanks fun K _ _ n => ∀ (Φ : X (AdeleRingProduct K) n → ℂ) (γ : SquareMatrix₅ K n) (c : K), IsAdelicSchwartzBruhat Φ → c ≠ 0 → IsAdelicSchwartzBruhat (RowColumnFourierTransform c Φ) ∧
-  ∀ x, IsAdelicSchwartzBruhat (slc Φ γ x) ∧ IsAdelicSchwartzBruhat (RowColumnPairFourier c (slc Φ γ x)) ∧ slc (RowColumnFourierTransform c Φ) γ x = RowColumnPairFourier c (slc Φ γ x)
-def TorusSumAbsolutelyConvergent : Prop := ForAllNumberFieldsAndRanks fun K _ _ n => ∀ (γ : SquareMatrix₅ K n) v₀ w₀ (ν : Measure (AdelicCentraliser γ)) (Ψ : AdelicRowColumn K n → ℂ), γ.charpoly.Separable →
-  Reg (mk γ v₀ w₀) → ν.IsHaarMeasure → IsAdelicSchwartzBruhat Ψ →
-  (∀ a : RationalCentraliser γ, Integrable (fun t : AdelicCentraliser γ => Ψ (Sum.elim (rv (v₀ ᵥ* a.1.val) ᵥ* adelicMatrixHom₂ t.1) (adelicMatrixHom₂ t.1⁻¹ *ᵥ rv w₀))) ν) ∧
-  Summable fun a : RationalCentraliser γ => ∫ t : AdelicCentraliser γ, ‖Ψ (Sum.elim (rv (v₀ ᵥ* a.1.val) ᵥ* adelicMatrixHom₂ t.1) (adelicMatrixHom₂ t.1⁻¹ *ᵥ rv w₀))‖ ∂ν
-def OrbitUnfolding : Prop := ForAllNumberFieldsAndRanks fun K _ _ n => ∀ (C : UnitaryIdeleCharacterPair K) (γ : SquareMatrix₅ K n) v₀ w₀ (μ : Measure (G K n)) (ν : Measure (AdelicCentraliser γ)) Φ,
-  γ.charpoly.Separable → Reg (mk γ v₀ w₀) → μ.IsHaarMeasure → ν.IsHaarMeasure → IsAdelicSchwartzBruhat Φ →
-  Integrable (fun x => C.mu x * TorusSum C γ ν v₀ w₀ (slc Φ γ x)) (SimpleTraceFormula.qm (AdelicCentraliser γ).subtype ν μ) ∧
-  ∑' o : {o : Orb K n // (mt o.out.1).charpoly = γ.charpoly}, Psi C μ Φ o.1.out.1 =
-    rv1 C.χ₁ (D1 (mk γ v₀ w₀)) * rv1 C.χ₂ (D2 (mk γ v₀ w₀)) *
-      ∫ x, C.mu x * TorusSum C γ ν v₀ w₀ (slc Φ γ x) ∂SimpleTraceFormula.qm (AdelicCentraliser γ).subtype ν μ
-def HVa : Prop := ForAllNumberFieldsAndRanks fun K _ _ n => ∀ (C : UnitaryIdeleCharacterPair K) (S : Finset (AdelicSymplecticBasics.Pl K)), S.Nonempty →
-  (∀ γ : SquareMatrix₅ K n, γ.charpoly.Separable → (∀ v ∈ S, SplSep (gL v γ)) → TorusVoronoiFormula C S γ) → VoronoiFormula C S n
-def VTc : Prop := ForAllNumberFieldsAndRanks fun K _ _ n => ∀ (C : UnitaryIdeleCharacterPair K) S (γ : SquareMatrix₅ K n) (x : GL (Fin n) K), TorusVoronoiFormula C S γ → TorusVoronoiFormula C S ((x⁻¹).val * γ * x.val)
-def VTp : Prop := ∀ (K : Type) [Field K] [NumberField K] (a b : ℕ) (C : UnitaryIdeleCharacterPair K) S (γ : SquareMatrix₅ K a) (δ : SquareMatrix₅ K b),
-  (γ.charpoly * δ.charpoly).Separable → (∀ v ∈ S, SplSep (gL v γ) ∧ SplSep (gL v δ)) → TorusVoronoiFormula C S γ → TorusVoronoiFormula C S δ →
-  TorusVoronoiFormula C S (reindex finSumFinEquiv finSumFinEquiv (fromBlocks γ 0 0 δ))
-def VTi : Prop := ForAllNumberFieldsAndRanks fun K _ _ n => ∀ (C : UnitaryIdeleCharacterPair K) S, (∀ m ≤ n, ∀ γ : SquareMatrix₅ K m, Irreducible γ.charpoly → (∀ v ∈ S, SplSep (gL v γ)) →
-  TorusVoronoiFormula C S γ) → ∀ γ : SquareMatrix₅ K n, γ.charpoly.Separable → (∀ v ∈ S, SplSep (gL v γ)) → TorusVoronoiFormula C S γ
 open WeilDeligneTheory CharactersWithLocalConditions AutomorphyLiftingStatement AutomorphicTensorProduct BaseChangeAndInduction
 section fr
 variable {k L : Fld} [NumberField k] [NumberField L] {n : ℕ}
@@ -110,12 +63,4 @@ structure Fr (h : k ≤ L) (θ : L) (γ : SquareMatrix₅ k n) where
 def Fr.pull {h : k ≤ L} {θ : L} {γ : SquareMatrix₅ k n} (F : Fr h θ γ) (Ψ : AdelicRowColumn k n → ℂ) (p : V2 L) : ℂ :=
   Ψ (Sum.elim (F.R.symm (p 0)) (F.Cc.symm (p 1)))
 end fr
-def FrEx : Prop := ∀ (k L : Fld) [NumberField k] [NumberField L] (h : k ≤ L) (n : ℕ) (θ : L) (γ : SquareMatrix₅ k n), k.relfinrank L = n →
-  Irreducible γ.charpoly → γ.charpoly.eval₂ (incl h) θ = 0 → Nonempty (Fr h θ γ)
-def TorusSumEqVoronoiSum : Prop := ∀ (k L : Fld) [NumberField k] [NumberField L] (h : k ≤ L) (n : ℕ) (θ : L) (γ : SquareMatrix₅ k n) (F : Fr h θ γ) (C : UnitaryIdeleCharacterPair k) C'
-  (m : Measure (IdeleGroup₃ L)) (Ψ : AdelicRowColumn k n → ℂ), IsNormPullbackCharacters h C C' → TorusSum C γ (m.map F.τ) F.v₀ F.w₀ Ψ = ∑' a : Lˣ, VoronoiWhittakerFunction C' m (F.pull Ψ) (principalIdele₂ L a) ∧
-    F.pull (RowColumnPairFourier 1 Ψ) = swappedFourierTransform (F.pull Ψ)
-def IrreducibleTorusStatement : Prop := ∀ (k : Fld) [NumberField k] [IsTotallyComplex k] (C : UnitaryIdeleCharacterPair k) (S : Finset (AutomorphicTensorProduct.Pl k)) (n : ℕ) (γ : SquareMatrix₅ k n),
-  Irreducible γ.charpoly → (∀ v ∈ S, SplSep (gL v γ)) →
-  (∀ (L : Fld) [NumberField L] (h : k ≤ L), k.relfinrank L = n → (∀ v ∈ S, SplitIn h v) → VoronoiFormulaOfType h C S) → TorusVoronoiFormula C S γ
 end CyclicBaseChange.E

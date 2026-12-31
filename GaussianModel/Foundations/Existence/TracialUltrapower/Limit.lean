@@ -30,9 +30,6 @@ def term (n : ℕ) : (ℕ →ᵇ N) →⋆ₐ[ℂ] N := ⟨⟨⟨⟨⟨(· n), r
 
 local instance : ContinuousFunctionalCalculus ℝ (ℕ →ᵇ N) IsSelfAdjoint := IsSelfAdjoint.instContinuousFunctionalCalculus
 
-theorem cfc_apply {a : ℕ →ᵇ N} (s : IsSelfAdjoint a) {f : ℝ → ℝ} (k : Continuous f) (n) : cfc f a n = cfc f (a n) :=
-  (term n).map_cfc f a k.continuousOn (map_continuous _) s (s.map _)
-
 namespace Lim
 variable {u}
 
@@ -99,17 +96,6 @@ theorem lt_rank (h : u.Lim a x) (l : c < rank x) : ∀ᶠ n in U, c < rank (a n)
 
 theorem rank_le (h : u.Lim a x) (e : ∀ᶠ n in U, rank (a n) ≤ c) : rank x ≤ c :=
   not_lt.1 fun l => (e.and (h.lt_rank l)).exists.elim fun _ k => k.1.not_gt k.2
-
-theorem mem_alg (h : u.Lim a x) {S} (m : ∀ n, a n ∈ alg S) : x ∈ alg S := by
-  choose T l c e using m
-  exact ⟨⋃ n, T n, Set.iUnion_subset l, Set.countable_iUnion c, fun g k =>
-    (h.move g).eq h (.of_forall fun n => e n g fun s m => k s (Set.mem_iUnion_of_mem n m))⟩
-
-protected theorem cfc (h : u.Lim a x) (s : ∀ n, IsSelfAdjoint (a n)) (f : ℝ → ℝ) (k : Continuous f := by fun_prop) :
-    u.Lim (fun n => cfc f (a n)) (cfc f x) := by
-  obtain ⟨a, rfl, rfl⟩ := h
-  have s : IsSelfAdjoint a := BoundedContinuousFunction.ext s
-  exact ⟨cfc f a, funext (cfc_apply s k), u.limit.map_cfc f a k.continuousOn (map_continuous _) s (s.map _)⟩
 
 theorem exp (h : u.Lim a x) : u.Lim (fun n => NormedSpace.exp (a n)) (NormedSpace.exp x) := by
   obtain ⟨a, rfl, rfl⟩ := h

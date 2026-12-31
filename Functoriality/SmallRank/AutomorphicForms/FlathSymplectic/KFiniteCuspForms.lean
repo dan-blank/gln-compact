@@ -73,11 +73,6 @@ def piS (hσ : IsCusp m σ) : URep (GA F S0 n) := hsURep hσ m.fd fun _ => ΓG_i
 def iS (hσ : IsCusp m σ) : σ →ₗ[ℂ] (piS hσ).E := jH hσ.1
 theorem iS_inj (hσ : IsCusp m σ) : Function.Injective (iS hσ) := hilbertEmbedding_injective hσ.1 m.fd
 theorem cuspEmbedding_rightTranslate (hσ : IsCusp m σ) (g φ) : (piS hσ).ρ g (iS hσ φ) = iS hσ (rtL hσ.1 g φ) := π0_j hσ.1 m.fd g φ
-theorem inner_iS (hσ : IsCusp m σ) (φ φ' : σ) :
-    ⟪iS hσ φ', iS hσ φ⟫_ℂ = ∫ x in m.D, φ.1 x * starRingEnd ℂ (φ'.1 x) ∂m.μ :=
-  (inner_hilbertEmbedding hσ.1 φ (jH hσ.1 φ')).trans (integral_congr_ae ((jH_ae_eq_restrict hσ.1 φ').mono fun y hy => by simp only [hy]))
-theorem inner_translate_cuspEmbedding_eq_integral (hσ : IsCusp m σ) (φ φ' : σ) (g h) : ⟪(piS hσ).ρ h (iS hσ φ'), (piS hσ).ρ g (iS hσ φ)⟫_ℂ =
-    ∫ x in m.D, φ.1 (x * g) * starRingEnd ℂ (φ'.1 (x * h)) ∂m.μ := by rw [cuspEmbedding_rightTranslate, cuspEmbedding_rightTranslate, inner_iS]; rfl
 theorem ev_S (hσ : IsCusp m σ) {α : GA F S0 n → ℂ} (hα : Continuous α) (hs : HasCompactSupport α) (x : (piS hσ).E) :
     ∃ φ : σ, iS hσ φ = ∫ g, α g • (piS hσ).ρ g x ∂m.μ ∧ ∀ φ', iS hσ φ' = x → φ.1 = WhittakerL2Bounds.conv m.μ id α φ'.1 := by
   obtain ⟨h, e⟩ := ev_mem hσ.1 m.fd (fun _ => ΓG_inter) hα hs x
@@ -112,19 +107,6 @@ theorem smooth_of (hn : 1 ≤ n) (hσ : IsCusp m σ) {x : (piS hσ).E} (hK : IsK
   obtain ⟨φ, e, h⟩ := ev_S hσ a2 a1.1 x
   exact ⟨φ, e.trans a3, α, a1, h φ (e.trans a3)⟩
 def IsKFiniteAndSmooth (hσ : IsCusp m σ) (x : (piS hσ).E) : Prop := IsKFiniteVector₂ (ur (piS hσ)) (jR '' WhittakerFunctionals.SemilocalMaximalCompact S0 n) x ∧ x ∈ OpenFixedVectors (ur (piS hσ)) finiteAdelicInclusionSp
-theorem IsKFiniteAndSmooth.smooth (hn : 1 ≤ n) (hσ : IsCusp m σ) {x} (h : IsKFiniteAndSmooth hσ x) :
-    ∃ φ : σ, iS hσ φ = x ∧ ∃ α, IsJointlySmoothTestFunction α ∧ φ.1 = WhittakerL2Bounds.conv m.μ id α φ.1 := by
-  refine smooth_of hn hσ (h.1.mono ?_) ?_
-  · rintro _ ⟨k, hk, rfl⟩
-    exact ⟨(k, 1), ⟨fun w => hk w trivial, fun v => one_mem _, one_mem _⟩, rfl⟩
-  have := nss lgS ((ur (piS hσ)).comp (jR.comp (MonoidHom.inr _ _)) (flR.c1.comp (Continuous.prodMk_right 1)))
-    (K := Subgroup.pi Set.univ fun v : S0 => Kv n v.1)
-    ((isOpen_set_pi Set.finite_univ fun v _ => isOpen_Kv).mem_nhds fun _ _ => one_mem _) (x := x)
-    (h.1.map (π' := (ur (piS hσ)).comp (jR.comp (MonoidHom.inr _ _)) (flR.c1.comp (Continuous.prodMk_right 1)))
-      LinearMap.id fun k hk => ⟨_, ⟨(1, k), ⟨fun w => one_mem _, fun v => hk v trivial, one_mem _⟩, rfl⟩, rfl⟩)
-  refine (this.prod_nhds h.2).mono fun k hk => ?_
-  rw [show nonarchimedeanInclusionSp k = jR (1, k.1) * finiteAdelicInclusionSp k.2 by simp [nonarchimedeanInclusionSp]; rfl, (ur (piS hσ)).mul]
-  exact (congrArg _ hk.2).trans hk.1
 theorem isKFiniteAndSmooth_cuspEmbedding_iff (hσ : IsCusp m σ) (φ : σ) : IsKFiniteAndSmooth hσ (iS hσ φ) ↔ IsSmoothKFiniteSp φ.1 := by
   have e : {k ∈ AdelicMaximalCompactSp S0 n | k.2 = 1} = jR '' WhittakerFunctionals.SemilocalMaximalCompact (F := F) S0 n := Set.ext fun k =>
     ⟨fun h => ⟨k.1, show (k.1, 1) ∈ AdelicMaximalCompactSp S0 n from h.2 ▸ h.1, Prod.ext rfl h.2.symm⟩, by
@@ -185,13 +167,6 @@ instance : ∀ i, TopologicalSpace (GG (F := F) S0 n i)
   | .inl _ => inferInstanceAs (TopologicalSpace (Sp n ℝ))
   | .inr v => inferInstanceAs (TopologicalSpace (Sp n (Fv F v.1)))
 variable {m : SymplecticMeasureData F S0 n} [m.μ.IsHaarMeasure] [m.μ.IsMulRightInvariant] {σ : Submodule ℂ (GA F S0 n → ℂ)}
-theorem cont_hom (hσ : IsCusp m σ) {G : Type} [Group G] [TopologicalSpace G] {A : URep G} {j : G → GA F S0 n}
-    (h : Contains m σ A j) (j' : G →* GA F S0 n) (e : ∀ g, j' g = j g) : BoundedIntertwiners A (ur (piS hσ)) j' ≠ ⊥ := by
-  obtain ⟨φ, hφ, u, u0, h⟩ := h
-  refine hom_gns A _ j' (x := iS hσ ⟨φ, hφ⟩) u0 fun g => ?_
-  have := inner_translate_cuspEmbedding_eq_integral hσ ⟨φ, hφ⟩ ⟨φ, hφ⟩ (j g) 1
-  simp only [map_one, mul_one] at this
-  rw [e, ← h, ← this]; rfl
 theorem exR (hn : 1 ≤ n) (hσ : IsCusp m σ) : (∃ E : URep (SAdicSymplecticGroup F S0 n), JSp E (ur (piS hσ)) jR finiteAdelicInclusionSp ≠ ⊥) ∧
     ∀ E : URep (SAdicSymplecticGroup F S0 n), BoundedIntertwiners E (ur (piS hσ)) jR ≠ ⊥ → ∃ ip, FlathSmoothTensorDecomposition flR.toGen2 (ur (piS hσ)) E ip :=
   unitaryFlathProperty_holds _ _ _ _ flR (piS hσ) m.μ (compactApproximateIdentity₂ hn hσ)

@@ -26,6 +26,4 @@ structure Twist (N : ℕ) where
   dual : ∃ Λ, IsTempered (N ^ 2) f (fun v => tensor (α v) ((α v).map conj)) Λ ∧ meromorphicOrderAt Λ 1 = (-1 : ℤ)
   square : ∃ Λ, IsTempered (N ^ 2) f (fun v => tensor (α v) (α v)) Λ
 
-def Twist.archConductor {N : ℕ} (T : Twist k N) : ℝ := (T.m.map fun a => (2 + (a.natAbs : ℝ)) ^ 2).prod
-
 end AutomorphicGLn.Statement

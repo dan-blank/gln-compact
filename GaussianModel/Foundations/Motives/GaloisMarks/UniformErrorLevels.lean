@@ -44,24 +44,9 @@ theorem short (m : h ∈ Icc e e⁻¹) : Short w (e ^ 5) h :=
 theorem flat (m : h ∈ Icc e e⁻¹) : h * (1 + e ^ 5) ≤ w ^ 2 * (e ^ 5 * (1 + e ^ 5)) := by
   have := c.pos; grw [m.2, c.width]; field_simp; linarith [c.gap 0 8]
 
-theorem mass_mem (m : h ∈ Icc e e⁻¹) : h * (1 + e ^ 5) * (e ^ 5 * (1 + e ^ 5)) ∈ Icc (w : ℝ)⁻¹ (e ^ 3) := by
-  have := c.pos; have := this.trans_le m.1
-  constructor
-  · grw [c.inv, ← m.1]; linarith [c.gap 6 7, c.gap 0 11, c.gap 0 16]
-  · grw [m.2]; field_simp; linarith [c.small, c.gap 0 6, c.gap 0 11]
-
 variable [Averages L] [Fintype G]
 
 variable [Stepanov L]
-
-theorem exists_level (t : A.Steady w e τ s) : ∃ X, A.Level w e τ s X := by
-  obtain ⟨X, o, b, p, q⟩ := c.le.exists_sections τ
-  have := c.gap 3 7; have := c.gap 1 7; have := c.inv
-  refine ⟨X, b, t, o, fun f => le_trans (mul_le_mul_of_nonneg_right ?_ (c.le.fits (c.le.pow 5)).co_pos.le) (p f), fun f m => ?_⟩
-  · linarith [t f 1 (w : ℝ)⁻¹ (by rw [abs_of_pos] <;> linarith)]
-  obtain ⟨a, b⟩ := c.mass_mem m
-  refine le_trans (mul_le_mul_of_nonneg_right ?_ (c.short m).fits.co_pos.le) (q f (c.short m).fits ⟨a, by linarith [c.gap 0 3]⟩)
-  linarith [t f 1 _ ((abs_of_pos (by linarith)).trans_le b)]
 
 end Scale
 

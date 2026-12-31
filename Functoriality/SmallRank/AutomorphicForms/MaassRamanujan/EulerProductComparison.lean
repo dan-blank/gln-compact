@@ -288,7 +288,6 @@ noncomputable section
 namespace AutomorphicTensorProduct
 theorem tempered_places [Fact AutomorphicRepresentationsGL.CharCusp] (I : In) (F : Fl) : ExistsTemperedSplitPlace := existsTemperedSplitPlace_of_inputs I F
 theorem pow (T : TensorMaassType) (P : ExistsTemperedSplitPlace) (I : In) (F : Fl) : Pow := pow_of T P I F
-theorem maass_ramanujan_selberg (B : MaassBC') (R : RamanujanOverBaseField) (S : SelbergOverBaseField) : MaassRamanujanSelberg := maassParameterBound_of_baseChange B R S
 end AutomorphicTensorProduct
 end
 end

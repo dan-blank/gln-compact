@@ -23,57 +23,11 @@ abbrev Inf := AdelicMatrixIndex → mixedEmbedding.mixedSpace F
 
 def infinite : AdelicMatrices →+ Inf := .mk' (fun x p => arch (x p.1 p.2)) fun _ _ => funext fun _ => map_add ..
 
-theorem mat_apply (x i j) : mat v x i j = ev v (x i j) := rfl
-theorem emb_apply (a i j) : emb v a i j = adeleAt v (a i j) := rfl
-theorem infinite_apply (x p) : infinite x p = arch (x p.1 p.2) := rfl
 @[simp] theorem infinite_emb (a) : infinite (emb v a) = 0 := funext fun _ => arch_adeleAt _
 @[simp] theorem mat_emb (a) : mat v (emb v a) = a := Matrix.ext fun _ _ => ev_adeleAt _
 @[simp] theorem mat_matrixAt (a : GL (Fin n) _) : mat v (matrixAt v a).1 = a := congrArg Units.val (comp_matrixAt a)
 @[simp] theorem det_mat (x) : (mat v x).det = ev v x.det := (RingHom.map_det ..).symm
 @[fun_prop] theorem continuous_mat : Continuous (mat v) := continuous_id.matrix_map (continuous_ev v)
 @[fun_prop] theorem continuous_infinite : Continuous infinite := continuous_pi fun _ => continuous_arch.comp (continuous_id.matrix_elem ..)
-
-theorem adeleAt_mul (a r) : adeleAt v a * r = adeleAt v (a * ev v r) := Adele.ext (by simp) fun w => by
-  obtain rfl | ne := eq_or_ne w v
-  · simp
-  · simp [ev_adeleAt_ne ne]
-
-theorem mul_emb (x a) : x * emb v a = emb v (mat v x * a) := Matrix.ext fun i j => by
-  simp only [Matrix.mul_apply, emb_apply, mat_apply, mul_comm (x ..), mul_comm (ev v _), adeleAt_mul, map_sum]
-
-variable (S) in
-def order : Subring AdelicMatrices := ⨅ v ∉ S, (whole n v).comap (mat v)
-
-variable (S) in
-def core : Subgroup AdelicMatricesˣ := (order S).toSubmonoid.units
-
-theorem mem_order {x} : x ∈ order S ↔ ∀ v ∉ S, mat v x ∈ whole n v := by simp [order, Subring.mem_iInf]
-
-theorem mem_core {g} : g ∈ core S ↔ ∀ v ∉ S, comp v g ∈ maximalCompact n v := by
-  simp only [mem_compact, forall_and]; exact and_congr mem_order mem_order
-
-theorem norm_core {g} (c : g ∈ core S) (h : v ∉ S) : ‖ev v g.1.det‖ = 1 := by
-  rw [← det_mat]; exact (norm_eq_zpow (n := 0) (valued_det (mem_core.1 c v h))).trans (zpow_zero _)
-
-variable (S) in
-theorem isOpen_core : IsOpen (core S : Set AdelicMatricesˣ) := Submonoid.isOpen_units <| (order S).toAddSubgroup.isOpen_of_mem_nhds (g := 0) <|
-  mem_of_superset (isOpen_integral.matrix.mem_nhds fun _ _ => zero_mem (integral F)) fun _ h => mem_order.2 fun v _ => mem_whole.2 (h · · v)
-
-def Divides (N : ℕ) (x : AdelicMatrices) : Prop := ∀ i j, x i j ∈ multiples F N
-
-theorem taylor {M : ℕ} (ne : M ≠ 0) {x : AdelicMatrices} (d : Divides M (x - 1)) : x.det - 1 ∈ multiples F M ∧ x.det - 1 - (x - 1).trace ∈ multiples F (M ^ 2) := by
-  suffices _ from ⟨sub_add_cancel (x.det - 1) (x - 1).trace ▸ add_mem (multiples_le (dvd_pow_self M two_ne_zero) this) (sum_mem fun i _ => d i i), this⟩
-  intro v
-  let ι := (v.adicCompletionIntegers F).subtype
-  obtain ⟨y, e⟩ : ∃ y : Matrix (Fin n) (Fin n) (v.adicCompletionIntegers F), ι.mapMatrix ((M : v.adicCompletionIntegers F) • y) = mat v (x - 1) :=
-    ⟨.of fun i j => ⟨_ / M, mem_integers.2 ((norm_div ..).trans_le (div_le_one_of_le₀ (d i j v) (norm_nonneg _)))⟩,
-      Matrix.ext fun i j => mul_div_cancel₀ (b := (M : v.adicCompletion F)) _ (by simpa)⟩
-  have t := congrArg ι (Matrix.det_one_add_smul (M : v.adicCompletionIntegers F) y)
-  generalize Polynomial.eval (M : v.adicCompletionIntegers F) _ = r at t
-  have : ι (y.trace * M) = ev v (x - 1).trace := by
-    rw [mul_comm, ← smul_eq_mul, ← Matrix.trace_smul, AddMonoidHom.map_trace, AddMonoidHom.map_trace]; exact congrArg _ e
-  rw [RingHom.map_det, map_add, e, map_sub, map_one, map_one, add_sub_cancel, det_mat, map_add, map_add, this, map_one, map_mul, map_pow, map_natCast] at t
-  rw [sub_sub, map_sub, t, map_add, map_one, add_sub_cancel_left, norm_mul, Nat.cast_pow]
-  exact mul_le_of_le_one_left (norm_nonneg _) (mem_integers.1 r.2)
 
 end SteinbergForms.Actual.Linear

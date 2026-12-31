@@ -1,4 +1,0 @@
-import GaussianModel.SteinbergForms.Frames.Shadows.CellDependence
-import GaussianModel.SteinbergForms.Frames.Shadows.Plateau
-import GaussianModel.SteinbergForms.Frames.Shadows.FrameJets
-import GaussianModel.MaassForms.Curve.IsomorphicFrames

@@ -59,8 +59,6 @@ def _root_.GaussianFoundations.Class.uprod : Class (FieldUltraproduct 𝒰 K) wh
   map := by rintro _ _ _ _ f _ ⟨X, _, x, rfl⟩; exact ⟨_, inferInstance, fun i => (P i).map (x i), ultralimit_map₂ X f⟩
   comap := by rintro _ _ _ _ f _ ⟨X, _, x, rfl⟩; exact ⟨_, inferInstance, fun i => (P i).comap (x i), ultralimit_comap X f⟩
 
-theorem _root_.GaussianFoundations.Class.uprod_apply : Class.uprod 𝒰 P Y ↔ ∃ X, HasLim X ∧ (∀ i, P i (X i)) ∧ ulim 𝒰 X = Y := .rfl
-
 @[simp] theorem _root_.GaussianFoundations.Class.uprod_top (Y : (FieldUltraproduct 𝒰 K).Sub ι) : Class.uprod 𝒰 (fun _ => ⊤) Y :=
   let ⟨X, s, e⟩ := exists_ultralimit_eq Y; ⟨X, s, fun _ => trivial, e⟩
 
@@ -95,9 +93,6 @@ theorem exists_ultralimit_mem_between (y : Class.uprod 𝒰 P Y) (a : ∀ i, P i
 theorem exists_ultralimit_between (l : ∀ i, A i ≤ B i) (lo : ulim 𝒰 A ≤ Y) (hi : Y ≤ ulim 𝒰 B) :
     ∃ X, HasLim X ∧ (∀ i, A i ≤ X i) ∧ (∀ i, X i ≤ B i) ∧ ulim 𝒰 X = Y :=
   let ⟨X, s, _, h⟩ := exists_ultralimit_mem_between (Class.uprod_top Y) (fun _ => trivial) (fun _ => trivial) l lo hi; ⟨X, s, h⟩
-
-theorem exists_ultralimit_le (h : Y ≤ ulim 𝒰 B) : ∃ X, HasLim X ∧ (∀ i, X i ≤ B i) ∧ ulim 𝒰 X = Y :=
-  let ⟨X, s, _, h⟩ := exists_ultralimit_between (A := fun _ => ⊥) (by simp) (by simp) h; ⟨X, s, h⟩
 
 end
 

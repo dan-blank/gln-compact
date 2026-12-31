@@ -60,39 +60,6 @@ section
 variable {F : Type} [Field F] [NumberField F] {k : Fld} [NumberField k] {σ : k ≃+* F}
   {τ : Qb ≃+* AlgebraicClosure F} {e : G → Γ F}
 
-theorem eig_of (M : NumberFieldGaloisModel F k σ τ e) {π : Cusp k (Fin 2)} {φ : GT.G F → ℂ}
-    (hF : ∀ (v : Pl F) (u : Pl k), (∀ x, x ∈ u.asIdeal ↔ RingOfIntegers.mapRingHom (σ : k →+* F) x ∈ v.asIdeal) →
-      (π.loc u).Sph → IsSphericalHeckeEigenvector φ v ((√(q u) : ℝ) * (RamanujanSelberg.satR π u).sum))
-    {ι : Ql l ≃+* ℂ} {R : Rep 2 (Ol l)} {B : Finset ℕ}
-    (hB : ∀ P hP, Off B P → PolarisedDeformation.Sph π P ∧ PolarisedDeformation.UnramifiedWithFrobeniusCharpoly ι k P R (hp2 π P hP)) :
-    ∀ᶠ v : Pl F in cofinite, ∃ c, IsSphericalHeckeEigenvector φ v c ∧ ∀ Φ : ArtinSatoTate.FrobAt (AlgebraicClosure F) v,
-      c = ι (gen R (Tm M Φ.σ)⁻¹).val.trace := by
-  let f : 𝓞 F ≃+* 𝓞 k := RingOfIntegers.mapRingEquiv σ.symm
-  have ev : ∀ᶠ u : Pl k in cofinite, ∀ p ∈ B, p.Prime → (p : 𝓞 k) ∉ u.asIdeal :=
-    LocalLanglandsCorrespondence.pg.ev_of_off fun P hP o p hp pr m => o p hp pr (by
-      have m' : (p : 𝓞 k) ∈ P.under (𝓞 k) := m
-      rwa [Ideal.under_def, Ideal.mem_comap, map_natCast] at m')
-  filter_upwards [(ArtinSatoTate.Tr.plE f).injective.tendsto_cofinite.eventually ev] with v hv
-  set u : Pl k := ArtinSatoTate.Tr.plE f v with hu0
-  have rel : ∀ x, x ∈ u.asIdeal ↔ RingOfIntegers.mapRingHom (σ : k →+* F) x ∈ v.asIdeal := fun x => Iff.rfl
-  have off : ∀ P : Ideal Zb, P.under (𝓞 k) = u.asIdeal → Off B P := fun P hu p hp pr m => hv p hp pr (by
-    rw [← hu, Ideal.under_def, Ideal.mem_comap, map_natCast]; exact m)
-  have sph : (π.loc u).Sph := by
-    have ov : (WeilDeligneTheory.ptV k u).P.under (𝓞 k) = u.asIdeal := (WeilDeligneTheory.ptV k u).ov
-    obtain ⟨⟨hP, hs⟩, -⟩ := hB (WeilDeligneTheory.ptV k u).P (WeilDeligneTheory.ptV k u).max (off _ ov)
-    rwa [HilbertGaloisRepresentation.ContragredientRepresentation.pt_v (L := k) _ hP ov] at hs
-  refine ⟨_, hF v u rel sph, fun Φ => ?_⟩
-  have := Φ.prime
-  have hq : (HilbertGaloisRepresentation.ContragredientRepresentation.PrimeImageInClosure τ.symm Φ.P).IsPrime := Ideal.comap_isPrime _ _
-  have hu := HilbertGaloisRepresentation.ContragredientRepresentation.under_Pm_eq σ.symm τ.symm (h_of M) (v' := u) rfl Φ.P Φ.lies
-  have hm := HilbertGaloisRepresentation.ContragredientRepresentation.isMaximal_of_under_eq _ hu
-  have hpv := HilbertGaloisRepresentation.ContragredientRepresentation.pt_v _ hm hu
-  have hqq := HilbertGaloisRepresentation.ContragredientRepresentation.residueCard_eq_absNorm₁₁ _ hu
-  obtain ⟨-, -, fr⟩ := hB _ hm (off _ hu)
-  have h0 := tr_hp (fr _ (HilbertGaloisRepresentation.ContragredientRepresentation.T_frob σ.symm τ.symm (h_of M) rfl Φ))
-  rw [hpv, hqq] at h0
-  exact h0
-
 theorem pulledBackClosureIdeal_liesOver (M : NumberFieldGaloisModel F k σ τ e) {P : Ideal Zb} {u : Pl k} (hu : P.under (𝓞 k) = u.asIdeal) :
     (PulledBackClosureIdeal τ P).LiesOver (ArtinSatoTate.Tr.plE (RingOfIntegers.mapRingEquiv σ) u).asIdeal := by
   refine ⟨Ideal.ext fun x => ?_⟩
@@ -249,124 +216,6 @@ theorem tr_gen (M : NumberFieldGaloisModel F k σ τ e) {ρ : Γ F →* GL (Fin 
     (gen R (Tm M γ)⁻¹).val.trace = (ρ γ).val.trace := by
   rw [hY _ (inv_mem (galoisTransport_mem M γ)), Matrix.trace_units_conj, Matrix.trace_transpose, ← map_inv (Tm M), e_T M, map_inv, inv_inv]
 end TotallyRealModularity.Se
-namespace TotallyRealModularity
-open Se
-theorem fontaineMazurOrdImplication_holds : FontaineMazurOrdImplication := by
-  intro ob fm sh po ft mx lat
-  obtain ⟨C1, h1⟩ := ob
-  obtain ⟨C2, h2⟩ := fm
-  refine ⟨max (max C1 C2) 5, fun F _ _ _ p _ ρ r ι hC sp cont unr dt lg tr ord => ?_⟩
-  obtain ⟨k, σ, τ, e, M⟩ := mx F
-  have : NumberField k := NumberField.of_ringEquiv F k σ.symm
-  have : IsTotallyReal k := IsTotallyReal.ofRingEquiv σ.symm
-  have fd : FiniteDimensional ℚ k := inferInstance
-  have c1 : C1 < p := by omega
-  have c2 : C2 < p := by omega
-  have p5 : 5 ≤ p := by omega
-  have spC := splitsCompletely_of_splits M sp
-  have hdet : ∀ g ∈ Gal k, (ρ (e g)).val.det = eps p g := fun g hg => by
-    rw [dt, eps]
-    exact congrArg (fun x : ℤ_[p]ˣ => algebraMap ℚ_[p] (PadicAlgCl p) ((x : ℤ_[p]) : ℚ_[p])) (cyc_e M p hg)
-  have q1 : IsHom (Gal k) (fun g => ρ (e g)) := hom_of M ρ
-  have q2 : ContinuousOn (fun g => (ρ (e g)).val) (Gal k) :=
-    (Units.continuous_val.comp cont).comp_continuousOn (e_cont M)
-  have q3 := fz_of M r lg.1
-  have q4 := full_of M lg.2
-  have q5 : ∀ g ∈ Gal k, ‖(ρ (e g)).val.trace - ((r (e g)).val.trace.val : Ql p)‖ < 1 := fun g _ => tr (e g)
-  obtain ⟨res, R, Y, rep, dual, hY, od⟩ := lat p k (fun g => ρ (e g)) (fun g => r (e g)) p5 fd q1 q2 q3 q4 hdet q5
-  have od' : ∀ P : Ideal Zb, P.IsMaximal → (p : Zb) ∈ P → IsOrdinaryDistinguished k P (fun g => r (e g)) := fun P hP hp => by
-    obtain ⟨X, a, b, c⟩ := ord_tr M ord hP hp
-    obtain ⟨g, hg, c⟩ := c
-    exact od P X a b ⟨g, hg, c⟩ hP hp ((TotallyRealModularity.Pg.unramIn_of_SplC spC) P hP hp)
-  have hY' : ∀ g ∈ Gal k, (gen R g).val = Y.val * ((ρ (e g))⁻¹.val)ᵀ * Y⁻¹.val := hY
-  have dd : ∀ g ∈ Gal k, eps p g * (gen R g).val.det = 1 := fun g hg =>
-    det_dual (ρ := fun g => ρ (e g)) (hdet g hg) (hY' g hg)
-  have t1 := fin_of M unr hY'
-  have t2 : ∀ P : Ideal Zb, P.IsMaximal → (p : Zb) ∈ P → TameTaylorWilesSystems.Box 2 1 k P R := fun P hP hp =>
-    h1 p k P R c1 fd hP hp (spC P hP hp) (rep_loc rep) (fun g hg => dd g hg.2) (tri_dual M ord hP hp hY')
-  have tg : CrystallineLiftDatum k R (fun g => r (e g)) := ⟨rep, t1, dd, t2, res, dual⟩
-  obtain ⟨π, w2, B, hB⟩ := h2 p k ι R _ ⟨fd, inferInstance⟩ c2 (TotallyRealModularity.Pg.unramIn_of_SplC spC) tg
-    (po sh p k _ (by omega) fd spC res od')
-  obtain ⟨φ, hφ, hF⟩ := ft F k σ π w2
-  refine ⟨φ, hφ, (eig_of M hF hB).mono fun v ⟨c, hc, hΦ⟩ Φ => ?_⟩
-  rw [← tr_gen M hY, ← hΦ Φ]
-  exact hc
-end TotallyRealModularity
-end
-end
-section
-open scoped Matrix Pointwise Classical
-open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField Filter
-open AutomorphicRepresentationsGL (Cusp)
-set_option linter.unusedSectionVars false
-noncomputable section
-namespace TotallyRealModularity.Sm
-open Se
-variable {F : Type} [Field F] [NumberField F] {k : Fld} [NumberField k] {σ : k ≃+* F}
-
-theorem prime_to {π : Cusp k (Fin 2)} {φ : GT.G F → ℂ} {p : ℕ}
-    (hF : ∀ (v : Pl F) (u : Pl k), (∀ x, x ∈ u.asIdeal ↔ RingOfIntegers.mapRingHom (σ : k →+* F) x ∈ v.asIdeal) →
-      (π.loc u).Sph → IsSphericalHeckeEigenvector φ v ((√(q u) : ℝ) * (RamanujanSelberg.satR π u).sum))
-    (hs : ∀ P : Ideal Zb, P.IsMaximal → (p : Zb) ∈ P → PolarisedDeformation.Sph π P) : PrimeTo p φ := by
-  intro v hv
-  let f : 𝓞 F ≃+* 𝓞 k := RingOfIntegers.mapRingEquiv σ.symm
-  set u : Pl k := ArtinSatoTate.Tr.plE f v with hu0
-  have rel : ∀ x, x ∈ u.asIdeal ↔ RingOfIntegers.mapRingHom (σ : k →+* F) x ∈ v.asIdeal := fun x => Iff.rfl
-  have ov : (WeilDeligneTheory.ptV k u).P.under (𝓞 k) = u.asIdeal := (WeilDeligneTheory.ptV k u).ov
-  have hpu : (p : 𝓞 k) ∈ u.asIdeal := (rel _).2 (by rwa [map_natCast])
-  have hpP : (p : Zb) ∈ (WeilDeligneTheory.ptV k u).P := by
-    rw [← ov, Ideal.under_def, Ideal.mem_comap, map_natCast] at hpu
-    exact hpu
-  obtain ⟨hP, h⟩ := hs _ (WeilDeligneTheory.ptV k u).max hpP
-  rw [HilbertGaloisRepresentation.ContragredientRepresentation.pt_v (L := k) _ hP ov] at h
-  exact ⟨_, hF v u rel h⟩
-end TotallyRealModularity.Sm
-namespace TotallyRealModularity
-open Se Sm
-theorem fontaineMazurOrdLatticeImplication_holds : FontaineMazurOrdLatticeImplication := by
-  intro ob fm sl sh po ft mx lat
-  obtain ⟨C1, h1⟩ := ob
-  obtain ⟨C2, h2⟩ := fm
-  obtain ⟨C3, h3⟩ := sl
-  refine ⟨max (max (max C1 C2) C3) 5, fun F _ _ _ p _ ρ r ι hC sp cont unr dt lg tr ord => ?_⟩
-  obtain ⟨k, σ, τ, e, M⟩ := mx F
-  have : NumberField k := NumberField.of_ringEquiv F k σ.symm
-  have : IsTotallyReal k := IsTotallyReal.ofRingEquiv σ.symm
-  have fd : FiniteDimensional ℚ k := inferInstance
-  have c1 : C1 < p := by omega
-  have c2 : C2 < p := by omega
-  have c3 : C3 < p := by omega
-  have p5 : 5 ≤ p := by omega
-  have spC := splitsCompletely_of_splits M sp
-  have hdet : ∀ g ∈ Gal k, (ρ (e g)).val.det = eps p g := fun g hg => by
-    rw [dt, eps]
-    exact congrArg (fun x : ℤ_[p]ˣ => algebraMap ℚ_[p] (PadicAlgCl p) ((x : ℤ_[p]) : ℚ_[p])) (cyc_e M p hg)
-  have q1 : IsHom (Gal k) (fun g => ρ (e g)) := hom_of M ρ
-  have q2 : ContinuousOn (fun g => (ρ (e g)).val) (Gal k) :=
-    (Units.continuous_val.comp cont).comp_continuousOn (e_cont M)
-  have q3 := fz_of M r lg.1
-  have q4 := full_of M lg.2
-  have q5 : ∀ g ∈ Gal k, ‖(ρ (e g)).val.trace - ((r (e g)).val.trace.val : Ql p)‖ < 1 := fun g _ => tr (e g)
-  obtain ⟨res, R, Y, rep, dual, hY, od⟩ := lat p k (fun g => ρ (e g)) (fun g => r (e g)) p5 fd q1 q2 q3 q4 hdet q5
-  have od' : ∀ P : Ideal Zb, P.IsMaximal → (p : Zb) ∈ P → IsOrdinaryDistinguished k P (fun g => r (e g)) := fun P hP hp => by
-    obtain ⟨X, a, b, c⟩ := ord_tr M ord hP hp
-    obtain ⟨g, hg, c⟩ := c
-    exact od P X a b ⟨g, hg, c⟩ hP hp ((TotallyRealModularity.Pg.unramIn_of_SplC spC) P hP hp)
-  have hY' : ∀ g ∈ Gal k, (gen R g).val = Y.val * ((ρ (e g))⁻¹.val)ᵀ * Y⁻¹.val := hY
-  have dd : ∀ g ∈ Gal k, eps p g * (gen R g).val.det = 1 := fun g hg =>
-    det_dual (ρ := fun g => ρ (e g)) (hdet g hg) (hY' g hg)
-  have t1 := fin_of M unr hY'
-  have t2 : ∀ P : Ideal Zb, P.IsMaximal → (p : Zb) ∈ P → TameTaylorWilesSystems.Box 2 1 k P R := fun P hP hp =>
-    h1 p k P R c1 fd hP hp (spC P hP hp) (rep_loc rep) (fun g hg => dd g hg.2) (tri_dual M ord hP hp hY')
-  have tg : CrystallineLiftDatum k R (fun g => r (e g)) := ⟨rep, t1, dd, t2, res, dual⟩
-  have pp := po sh p k _ (by omega) fd spC res od'
-  obtain ⟨π, w2, B, hB⟩ := h2 p k ι R _ ⟨fd, inferInstance⟩ c2 (TotallyRealModularity.Pg.unramIn_of_SplC spC) tg pp
-  have hs := h3 p k ι R _ π ⟨fd, inferInstance⟩ c3 (TotallyRealModularity.Pg.unramIn_of_SplC spC) tg pp w2 ⟨B, hB⟩
-  obtain ⟨φ, hφ, hF⟩ := ft F k σ π w2
-  refine ⟨φ, hφ, prime_to hF hs, (eig_of M hF hB).mono fun v ⟨c, hc, hΦ⟩ Φ => ?_⟩
-  rw [← tr_gen M hY, ← hΦ Φ]
-  exact hc
-end TotallyRealModularity
 end
 end
 section
@@ -377,7 +226,7 @@ open EllipticTateModule (IsValuationRingOf)
 set_option linter.unusedSectionVars false
 noncomputable section
 namespace TotallyRealModularity.SerreFontaineMazurTraces
-open Se Sm
+open Se
 variable {F : Type} [Field F] [NumberField F] {k : Fld} [NumberField k] {σ : k ≃+* F}
   {τ : Qb ≃+* AlgebraicClosure F} {e : G → Γ F} {p : ℕ} [Fact p.Prime]
 

@@ -2,7 +2,11 @@ import GaussianModel.FormsAsCovers.SheavesAsTuples.FlatSubspaces.Defs
 import GaussianModel.Foundations.Nullstellensatz.Imaginaries.AlgebraicElement
 import GaussianModel.Foundations.Nullstellensatz.Hensel.Main
 import GaussianModel.Foundations.Nullstellensatz.MeanField.Main
-import GaussianModel.Foundations.Nullstellensatz.Corollaries
+import GaussianModel.Foundations.Statement.Nullstellensatz.GaloisSymmetry
+import GaussianModel.Foundations.Nullstellensatz.Symmetry.Main
+import GaussianModel.Foundations.Nullstellensatz.Gates.FixedFields
+import GaussianModel.Foundations.Nullstellensatz.OrdinaryFields.Generation
+import GaussianModel.Foundations.Nullstellensatz.OrdinaryFields.Embeddings
 import GaussianModel.Foundations.Integers.Main
 import GaussianModel.Foundations.Statement.Nullstellensatz.Covers
 import GaussianModel.Foundations.Nullstellensatz.Shadow.Limit

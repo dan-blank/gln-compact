@@ -1,5 +1,4 @@
-import Functoriality.SmallRank.GaloisRepresentations.LiftingAnyWeight.InducedPair
-import Functoriality.SmallRank.GroupTheory.Adequacy.PrimeToEllSpan
+import Functoriality.SmallRank.GaloisRepresentations.LiftingAnyWeight.InducedWeights
 section
 
 open scoped Matrix Pointwise Classical Kronecker

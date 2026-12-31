@@ -82,10 +82,6 @@ theorem likely_length : ∀ᶠ x in likely R.primes, Flow.line.HasLength (R.curv
 
 theorem flow_ext {X : L₀.Sub ι} (m : Θ.field X) (ξ) : R.smooth.flow ξ (R.ext X) = R.ext (Θ.cover.act (Flow.line.real ξ) X) := R.tr_ext m _
 
-theorem field_eq : R.smooth.field = R.smooth.consts ⊔ Θ.field.image R.ext.toFieldEmbedding :=
-  le_antisymm (R.curve.alg_le (SubField.closed _) (fun _ _ _ => SubField.sup_left (F := R.smooth.consts)) fun g _ =>
-    SubField.perm_mem _ g (SubField.sup_right ⟨_, Θ.mem _, (R.code_eq _).symm⟩)) (sup_le R.smooth.consts_le ((SubField.gc _).l_le fun _ _ _ => R.alg))
-
 theorem theta_le {M : SubField L₀} (lt : constants L₀ < M) (le : M ≤ Θ.field) (flow : ∀ ξ, M ≤ into (Θ.cover.act (Flow.line.real ξ)) M) : Θ.field ≤ M :=
   have ⟨_, cl⟩ := LowTwists.closure Θ Θ.cover.toAbove
   have : Finite Flow.line.ker := @Finite.of_subsingleton _ ⟨fun a b => Subtype.ext (Flow.line.ext (a.2.trans b.2.symm))⟩

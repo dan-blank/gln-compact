@@ -69,7 +69,5 @@ def int (𝕜 : Coef) : Subring Cl where
   zero_mem' := by simp
   neg_mem' := by simp
 
-theorem mem_int : c ∈ 𝕜.int ↔ c ∈ 𝕜 ∧ ‖c‖₊ ≤ 1 := .rfl
-
 end Coef
 end SteinbergRankThree.Half

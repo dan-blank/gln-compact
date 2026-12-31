@@ -85,18 +85,11 @@ structure Frames (F : Type) [Field F] [NumberField F] (S0 : Finset (Pl F)) (n : 
   bij : ∀ γ ∈ Sp n F, ∃! L, ∃ a : GL (Fin n) F, γ.toRows₂ = a.val * (g L).toRows₂
   X : Lag
   gX : g X = 1
-def IsSiegelLeviPart (gL : Mat n F) (T : ℕ) (g : SAdicSymplecticGroup F S0 n) (a : SAdicGeneralLinearGroup F S0 n) : Prop :=
-  (∀ w, ∃ b k, b.IsSymm ∧ InRealMaxCompactSp k ∧ gL.map (re w) * scalarLeviMatrix n ℝ T * (g.1 w).val = siegelUnipotentMatrix b * siegelLeviBlockMatrix (a.1 w) * k) ∧
-  ∀ v : S0, ∃ b k, b.IsSymm ∧ InLocalMaxCompactSp k ∧
-    gL.map (toV v.1) * scalarLeviMatrix n _ T * (g.2 v).val = siegelUnipotentMatrix b * siegelLeviBlockMatrix (a.2 v) * k
 def hT (a : SAdicGeneralLinearGroup F S0 n) : ℝ :=
   ((∏ w, |(a.1 w).val.det|) * ∏ v, ‖(a.2 v).val.det‖)⁻¹
 def IsPrimeToPlaces (S0 : Finset (Pl F)) (T : ℕ) : Prop := PrimeTo S0 (T : 𝓞 F)
 def hQ (gL : Mat n F) (T : ℕ) (𝔮 : Ideal (SIntegerRing F S0)) (g : SAdicSymplecticGroup F S0 n) : ℝ :=
   hH gL * absR S0 (T : F) * nrm 𝔮 * ht g
-def LeviPartRealBound (𝓕 : Frames F S0 n) : Prop := ∃ C : ℝ, ∀ L T (g : SAdicSymplecticGroup F S0 n) a, IsPrimeToPlaces S0 T →
-  IsSiegelLeviPart (𝓕.g L) T g a → ∀ w, matrixEntrySupNorm (a.1 w).val ≤ C * (hH (𝓕.g L) * T * ht g) ∧
-    matrixEntrySupNorm ((a.1 w)⁻¹).val ≤ C * (hH (𝓕.g L) * T * ht g)
 def lastBasisVector (n : ℕ) (R : Type) [Field R] : Fin n → R := fun i => if (i : ℕ) + 1 = n then 1 else 0
 def W1 (𝓕 : Frames F S0 n) (W : 𝓕.Lag → ℝ → GL (Fin n) F → ℂ) (b1 : ℝ) : Prop :=
   ∃ (Cv : Pl F → ℝ) (C : ℝ), {v | Cv v ≠ 1}.Finite ∧
@@ -191,16 +184,4 @@ open Classical in
 def Data.c {𝓕 : Frames F S0 n} {b0 b1 ς κ : ℝ} (𝒟 : Data 𝓕 b0 b1 ς κ) (r : Fin n → F)
     (g : SAdicSymplecticGroup F S0 n) (u : ℝ) : ℂ :=
   if r = 0 then 0 else coeff 𝓕 𝒟.Rep 𝒟.wre 𝒟.wS 𝒟.WA 1 1 ς 𝓕.X 1 r g u
-end AdelicSymplecticBasics
-namespace AdelicSymplecticBasics
-def PoincareSeriesProperties : Prop :=
-  ∀ (n d n0 : ℕ) (b0 b1 : ℝ), 1 ≤ n → 0 ≤ b0 → 0 ≤ b1 →
-    ∃ ς0 : ℝ, ∀ ς ≥ ς0, ∃ κ0 M : ℝ, ∀ κ ≥ κ0,
-      ∀ (F : Type) [Field F] [NumberField F] [IsTotallyReal F] (S0 : Finset (Pl F)),
-      Module.finrank ℚ F = d → S0.card = n0 → ∀ (𝓕 : Frames F S0 n), LeviPartRealBound 𝓕 →
-      ∀ 𝒟 : Data 𝓕 b0 b1 ς κ,
-        DenseRange (emb S0 : (Fin n → F) → Rn F S0 n) ∧ PoincareCoefficientExtension 𝒟.c M
-def FramesExist : Prop :=
-  ∀ (F : Type) [Field F] [NumberField F] [IsTotallyReal F] (S0 : Finset (Pl F)) (n : ℕ), 1 ≤ n →
-    ∃ 𝓕 : Frames F S0 n, LeviPartRealBound 𝓕
 end AdelicSymplecticBasics

@@ -34,27 +34,4 @@ theorem exists_realSplit (w : {w : InfinitePlace E // w.IsReal}) : ∃ s : Split
     continuous_single := Away.continuous_proj.comp (continuous_withArch ((continuous_single (A := fun _ => ℝ) w).prodMk continuous_const) continuous_const) }
   exact ⟨f.split nonempty_real.some, fun _ => rfl⟩
 
-theorem reducedNorm_surjective_addr : Surjective (reducedNorm₂ (R := Scal)) := fun r => by
-  have q (v : Place E) (h : v ≠ lam) : ∃ x, reducedNorm₂ x = Away.fin v h r ∧ ((∃ y, reducedNorm₂ y = Away.fin v h r ∧ ‖Alg.coords y‖ ≤ 1) → ‖Alg.coords x‖ ≤ 1) := by
-    by_cases k : ∃ y, reducedNorm₂ y = Away.fin v h r ∧ ‖Alg.coords y‖ ≤ 1
-    exacts [k.imp fun _ e => ⟨e.1, fun _ => e.2⟩, (reducedNorm_surjective_completion v _).imp fun _ e => ⟨e, (k · |>.elim)⟩]
-  choose a e l using q
-  have q (t : ℝ) : ∃ u : ℝ, u ^ 3 = t := by
-    obtain p | p := le_total 0 t
-    · exact ⟨_, Real.rpow_inv_natCast_pow p three_ne_zero⟩
-    · exact ⟨-(-t) ^ ((3 : ℕ) : ℝ)⁻¹, by rw [Odd.neg_pow (by decide), Real.rpow_inv_natCast_pow (by simpa) three_ne_zero, neg_neg]⟩
-  choose u c using q
-  obtain ⟨x, i, f⟩ := Addr.exists_fin_eq (algebraMap Scal _ (Away.proj lam (withArch (u ∘ (Away.inf r).1, 0) 0))) a <| by
-    filter_upwards [eventually_algEquiv, eventually_norm_le (Away.adele r)] with v ⟨ρ, k⟩ b h
-    refine l v h ⟨ρ.symm (.diagonal (Pi.mulSingle 0 (Away.fin v h r))), by simp [← det_algEquiv ρ], (k ..).2 fun i j => ?_⟩
-    rw [ρ.apply_symm_apply, Matrix.diagonal_apply, Pi.mulSingle_apply]; split_ifs
-    exacts [b, norm_one.le, by simp]
-  refine ⟨x, Scal.ext (inf_ext fun w => ?_) fun v h => by rw [← Addr.reducedNorm_fin, f, e]⟩
-  simpa [reducedNorm_smul, c] using congrArg (fun x => (Away.inf (reducedNorm₂ x)).1 ⟨w, IsTotallyReal.isReal w⟩) i
-
-theorem unitNrd_surjective : Surjective unitReducedNorm₂ := fun r =>
-  (reducedNorm_surjective_addr r).elim fun _ e => ⟨(isUnit_reducedNorm.1 (e ▸ r.isUnit)).unit, Units.ext e⟩
-
-theorem isOpenMap_unitNrd : IsOpenMap unitReducedNorm₂ := unitReducedNorm₂.isOpenMap_of_sigmaCompact unitNrd_surjective continuous_unitNrd
-
 end SteinbergRankThree.Places

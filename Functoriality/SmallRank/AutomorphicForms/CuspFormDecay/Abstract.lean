@@ -265,21 +265,12 @@ end alg
 variable {F : Type} [Field F] [NumberField F] [IsTotallyReal F] {S0 : Finset (Pl F)}
 abbrev pI : GL ι (RR F S0) →* GL ι (InfinitePlace F → ℝ) := GeneralLinearGroup.map (RingHom.fst _ _)
 abbrev pS : GL ι (RR F S0) →* GL ι ((v : S0) → Fv F v.1) := GeneralLinearGroup.map (RingHom.snd _ _)
-theorem p_ext {a b : GL ι (RR F S0)} (h : pI a = pI b) (h' : pS a = pS b) : a = b :=
-  Units.ext (Matrix.ext fun i j => Prod.ext (congrArg (fun g : GL ι _ => g.val i j) h)
-    (congrArg (fun g : GL ι _ => g.val i j) h'))
 variable (F S0 ι) in
 def ArchimedeanSubgroupGL : Subgroup (AdelicGL F S0 ι) := (pS (ι := ι) (S0 := S0)).ker.prod ⊥
-theorem mem_archimedeanSubgroupGL_iff {g : AdelicGL F S0 ι} : g ∈ ArchimedeanSubgroupGL ι F S0 ↔ pS g.1 = 1 ∧ g.2 = 1 := Iff.rfl
-theorem finite_comm_archimedeanSubgroupGL {Y w : AdelicGL F S0 ι} (hY : Y ∈ ArchimedeanSubgroupGL ι F S0) (hw : pI w.1 = 1) : w * Y = Y * w :=
-  Prod.ext (p_ext (by simp [hw]) (by simp [(mem_archimedeanSubgroupGL_iff.1 hY).1])) (by simp [(mem_archimedeanSubgroupGL_iff.1 hY).2])
-theorem conj_mem_RL {Y : AdelicGL F S0 ι} (hY : Y ∈ ArchimedeanSubgroupGL ι F S0) (g) : g⁻¹ * Y * g ∈ ArchimedeanSubgroupGL ι F S0 :=
-  mem_archimedeanSubgroupGL_iff.2 ⟨by simp [(mem_archimedeanSubgroupGL_iff.1 hY).1], by simp [(mem_archimedeanSubgroupGL_iff.1 hY).2]⟩
 def uA (c : ι) (X : ι × ι → AA F S0) : AdelicGL F S0 ι :=
   (uX c (of fun a b => (X (a, b)).1), uX c (of fun a b => (X (a, b)).2))
 theorem adelicUnipotent_add₂ (X Y : ι × ι → AA F S0) : uA c (X + Y) = uA c X * uA c Y :=
   Prod.ext (by simp only [uA, Prod.fst_mul, ← unipotentOfMatrix_add]; rfl) (by simp only [uA, Prod.snd_mul, ← unipotentOfMatrix_add]; rfl)
-theorem adelicUnipotent_zero : uA c (0 : ι × ι → AA F S0) = 1 := Prod.ext unipotentOfMatrix_zero unipotentOfMatrix_zero
 theorem continuous_adelicUnipotent₂ : Continuous (uA c : (ι × ι → AA F S0) → _) :=
   (continuous_unipotentOfMatrix.comp (continuous_matrix fun a b => by simp only [of_apply]; fun_prop)).prodMk
     (continuous_unipotentOfMatrix.comp (continuous_matrix fun a b => by simp only [of_apply]; fun_prop))
@@ -305,28 +296,6 @@ theorem exists_quotientMeasure_radicalGL (c : ι) : ∃ ν E, IsQ ((ΓL F S0 ι)
     (isClosed_normOneAdelicGL.isClosedEmbedding_subtypeVal.isCompact_preimage k1)) fun u => ?_
   obtain ⟨γ, p1, p2⟩ := h1 u.1.1 u.2
   exact ⟨⟨⟨_, adelicRadicalGL_le_normOne _ p1⟩, p1⟩, mem_ΓL.2 ⟨γ, rfl⟩, p2⟩
-theorem reduce_L (c : ι) {K W : Set (AdelicGL F S0 ι)} (hK : IsCompact K) (hKN : K ⊆ adelicUnipotentRadicalGL F S0 ι (wc c))
-    (hW : W ∈ 𝓝 1) : ∃ S : Set (AdelicGL F S0 ι), IsCompact S ∧ (∀ Y ∈ S, Y ∈ adelicUnipotentRadicalGL F S0 ι (wc c) ∧ Y ∈ ArchimedeanSubgroupGL ι F S0) ∧
-      ∀ u ∈ K, ∃ η ∈ ΓL F S0 ι, η ∈ adelicUnipotentRadicalGL F S0 ι (wc c) ∧ ∃ Y ∈ S, ∃ w ∈ W, w ∈ adelicUnipotentRadicalGL F S0 ι (wc c) ∧ pI w.1 = 1 ∧
-        u = η * Y * w := by
-  have h1 : uA c ⁻¹' W ∈ 𝓝 (0 : ι × ι → AA F S0) :=
-    continuous_adelicUnipotent₂.continuousAt.preimage_mem_nhds (by rwa [adelicUnipotent_zero])
-  rw [nhds_pi] at h1
-  obtain ⟨I, N, hN, hI⟩ := Filter.mem_pi'.1 h1
-  choose B hB0 hB using fun p : ι × ι => approx_cpt (hN p) (hK.image (f := fun u => ent u p)
-    (((gl_entry_cont _ _).comp continuous_fst).prodMk ((gl_entry_cont _ _).comp continuous_snd)))
-  refine ⟨(fun x p => adeleOfInfinitePart (x p)) '' (Set.univ.pi fun p => Metric.closedBall 0 (B p)) |>.image (uA c),
-    ((isCompact_univ_pi fun p => isCompact_closedBall _ _).image (by unfold adeleOfInfinitePart; fun_prop)).image continuous_adelicUnipotent₂, ?_,
-    fun u hu => ?_⟩
-  · rintro _ ⟨_, ⟨x, -, rfl⟩, rfl⟩
-    exact ⟨adelicUnipotent_mem_radical₂ _, (map_unipotentOfMatrix _ _).trans unipotentOfMatrix_zero, unipotentOfMatrix_zero⟩
-  choose q hq1 hq2 using fun p => hB p _ ⟨u, hu, rfl⟩
-  refine ⟨_, mem_ΓL.2 ⟨_, (adelicUnipotent_rational₂ (c := c) q).symm⟩, adelicUnipotent_mem_radical₂ _, _,
-    ⟨_, ⟨fun p => (ent u p - toAdeles S0 (q p)).1.1, fun p _ => mem_closedBall_zero_iff.2 (hq2 p), rfl⟩, rfl⟩,
-    uA c fun p => adeleFinitePart (ent u p - toAdeles S0 (q p)), hI fun p _ => hq1 p, adelicUnipotent_mem_radical₂ _, (map_unipotentOfMatrix _ _).trans unipotentOfMatrix_zero, ?_⟩
-  rw [← adelicUnipotent_add₂, ← adelicUnipotent_add₂, ← adelicUnipotent_entries (hKN hu), adelicUnipotent_entries (hKN hu)]
-  refine (adelicUnipotent_entries (hKN hu)).symm.trans (congrArg _ (funext fun p => ?_))
-  simp only [Pi.add_apply, add_assoc, inf_add_fin]; abel
 abbrev ArchimedeanMatrixEntries (F : Type) [Field F] (ι : Type) := InfinitePlace F → ι → ι → ℝ
 def matL (g : AdelicGL F S0 ι) : ArchimedeanMatrixEntries F ι := fun w i j => (g.1.val i j).1 w
 theorem continuous_archimedeanEntries : Continuous (matL : AdelicGL F S0 ι → _) :=
@@ -344,12 +313,6 @@ theorem archimedeanEntriesMul_sub_left (A A' B : ArchimedeanMatrixEntries F ι) 
   funext fun w => Matrix.sub_mul (of (A w)) (of (A' w)) (of (B w))
 theorem archimedeanEntriesMul_sub_right (A B B' : ArchimedeanMatrixEntries F ι) : mL A (B - B') = mL A B - mL A B' :=
   funext fun w => Matrix.mul_sub (of (A w)) (of (B w)) (of (B' w))
-def lL (A : ArchimedeanMatrixEntries F ι) : ArchimedeanMatrixEntries F ι →L[ℝ] ArchimedeanMatrixEntries F ι := LinearMap.mkContinuous
-  { toFun := mL A
-    map_add' := fun B B' => funext fun w => Matrix.mul_add (of (A w)) (of (B w)) (of (B' w))
-    map_smul' := fun c B => funext fun w => Matrix.mul_smul (of (A w)) c (of (B w)) } (Fintype.card ι * ‖A‖)
-  fun B => (norm_archimedeanEntriesMul_le A B).trans_eq (mul_assoc _ _ _).symm
-theorem norm_archimedeanEntriesMulLeft_le (A : ArchimedeanMatrixEntries F ι) : ‖lL A‖ ≤ Fintype.card ι * ‖A‖ := LinearMap.mkContinuous_norm_le _ (by positivity) _
 def d1 (g : AdelicGL F S0 ι) : ℝ := ‖matL g - matL (1 : AdelicGL F S0 ι)‖
 def dL (g : AdelicGL F S0 ι) : ℝ := max (d1 g) (d1 g⁻¹)
 theorem d1_conj (c g : AdelicGL F S0 ι) :
@@ -360,58 +323,6 @@ theorem d1_conj (c g : AdelicGL F S0 ι) :
   rw [d1, this]
   exact (norm_archimedeanEntriesMul_le _ _).trans (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right (norm_archimedeanEntriesMul_le _ _) (norm_nonneg _))
     (by positivity))
-theorem step_archimedeanEntries_eq_mul (g x : AdelicGL F S0 ι) : st (lL (matL g - matL (1 : AdelicGL F S0 ι))) (matL x) = matL (g * x) := by
-  show matL x + mL _ _ = _
-  rw [archimedeanEntriesMul_sub_left, ← archimedeanEntries_mul, ← archimedeanEntries_mul, one_mul]; abel
-theorem near_L {V : Set (AdelicGL F S0 ι)} (hV : V ∈ 𝓝 1) : ∃ δ > (0 : ℝ), ∀ y ∈ ArchimedeanSubgroupGL ι F S0, dL y⁻¹ ≤ δ → y ∈ V := by
-  let 𝓕 : Filter (AdelicGL F S0 ι) := comap dL (𝓝 0) ⊓ 𝓟 (ArchimedeanSubgroupGL ι F S0)
-  have k : ∀ f : AdelicGL F S0 ι → AdelicGL F S0 ι, (∀ y, d1 (f y) ≤ dL y) → (∀ y ∈ ArchimedeanSubgroupGL ι F S0, f y ∈ ArchimedeanSubgroupGL ι F S0) →
-      Tendsto (fun y => (f y).1.val) 𝓕 (𝓝 1) := fun f h1 h2 => by
-    have t0 : Tendsto (fun y => matL (f y)) 𝓕 (𝓝 (matL (1 : AdelicGL F S0 ι))) :=
-      tendsto_iff_norm_sub_tendsto_zero.2 (squeeze_zero (fun _ => norm_nonneg _) h1
-        (tendsto_comap.mono_left inf_le_left))
-    refine tendsto_pi_nhds.2 fun i => tendsto_pi_nhds.2 fun j => (Prod.tendsto_iff _ _).2
-      ⟨tendsto_pi_nhds.2 fun w => ?_, ?_⟩
-    · exact tendsto_pi_nhds.1 (tendsto_pi_nhds.1 (tendsto_pi_nhds.1 t0 w) i) j
-    · refine tendsto_const_nhds.congr' (mem_inf_of_right fun y hy => ?_)
-      have := congrArg (fun g : GL ι _ => g.val i j) (mem_archimedeanSubgroupGL_iff.1 (h2 y hy)).1
-      refine Eq.trans ?_ this.symm
-      simp only [Units.val_one, one_apply]; split_ifs <;> rfl
-  have t : Tendsto id 𝓕 (𝓝 (1 : AdelicGL F S0 ι)) := by
-    refine (Prod.tendsto_iff _ _).2 ⟨gl_closedEmb.isInducing.tendsto_nhds_iff.2 ((Prod.tendsto_iff _ _).2
-      ⟨k id (fun _ => le_max_left _ _) fun _ h => h, k (·⁻¹) (fun _ => le_max_right _ _) fun _ h => inv_mem h⟩), ?_⟩
-    exact tendsto_const_nhds.congr' (mem_inf_of_right fun y hy => (mem_archimedeanSubgroupGL_iff.1 hy).2.symm)
-  obtain ⟨U, hU, h⟩ := mem_comap.1 (mem_inf_principal.1 (t hV))
-  obtain ⟨δ, d0, hδ⟩ := Metric.nhds_basis_closedBall.mem_iff.1 hU
-  refine ⟨δ, d0, fun y hy hd => h (hδ ?_) hy⟩
-  have : 0 ≤ dL y := le_max_of_le_left (norm_nonneg _)
-  rw [mem_closedBall_zero_iff, Real.norm_of_nonneg this]
-  rwa [dL, inv_inv, max_comm] at hd
-theorem isArchimedeanDiagonal_inv_val {t : ι → ℝ} {a : AdelicGL F S0 ι} (h : IsArchimedeanDiagonal t a) :
-    (a.1⁻¹).val = diagonal fun i => ((fun _ => Real.exp (-t i)), 1) :=
-  Units.inv_eq_of_mul_eq_one_right (by
-    rw [h.2, diagonal_mul_diagonal, ← diagonal_one]; congr 1; funext i
-    exact Prod.ext (funext fun w => by simp [← Real.exp_add]) (mul_one _))
-theorem mem_archimedeanSubgroupGL_of_isArchimedeanDiagonal {t : ι → ℝ} {a : AdelicGL F S0 ι} (h : IsArchimedeanDiagonal t a) : a ∈ ArchimedeanSubgroupGL ι F S0 := ⟨Units.ext (by
-  show a.1.val.map (RingHom.snd _ _) = 1
-  rw [h.2, diagonal_map (map_zero _)]; exact diagonal_one), h.1⟩
-theorem contract_L {τ : ι → ℝ} {d : AdelicGL F S0 ι} (h : IsArchimedeanDiagonal τ d) {wt} {Y : AdelicGL F S0 ι} (hY : Y ∈ adelicUnipotentRadicalGL F S0 ι wt)
-    {s : ℝ} (hs : ∀ x y, wt y < wt x → s ≤ τ x - τ y) : d1 (d⁻¹ * Y * d) ≤ Real.exp (-s) * ‖matL Y‖ := by
-  have p : 0 ≤ Real.exp (-s) * ‖matL Y‖ := by positivity
-  refine (pi_norm_le_iff_of_nonneg p).2 fun w => (pi_norm_le_iff_of_nonneg p).2 fun x =>
-    (pi_norm_le_iff_of_nonneg p).2 fun y => ?_
-  show ‖(((d.1⁻¹).val * Y.1.val * d.1.val) x y).1 w - ((1 : Matrix ι ι (RR F S0)) x y).1 w‖ ≤ _
-  rw [isArchimedeanDiagonal_inv_val h, h.2, mul_diagonal, diagonal_mul]
-  show ‖Real.exp (-τ x) * (Y.1.val x y).1 w * Real.exp (τ y) - _‖ ≤ _
-  by_cases hxy : wt y < wt x
-  · rw [one_apply_ne (fun e => by simp [e] at hxy), Prod.fst_zero, Pi.zero_apply, sub_zero, mul_right_comm,
-      ← Real.exp_add, norm_mul, Real.norm_of_nonneg (Real.exp_pos _).le]
-    exact mul_le_mul (Real.exp_le_exp.2 (by linarith [hs x y hxy])) ((norm_le_pi_norm (matL Y w x) y).trans
-      ((norm_le_pi_norm (matL Y w) x).trans (norm_le_pi_norm (matL Y) w))) (norm_nonneg _) (Real.exp_pos _).le
-  · rw [(mem_adelicRadicalGL_iff.1 hY).1 x y (not_lt.1 hxy), one_apply]
-    split_ifs with e
-    · subst e; simpa [← Real.exp_add] using p
-    · simpa using p
 theorem conj_U {υ Y : AdelicGL F S0 ι} (h : ∀ i j, j ≤ i → υ.1.val i j = (1 : Matrix ι ι _) i j ∧
     υ.2.val i j = (1 : Matrix ι ι _) i j) : υ ∈ G1 F S0 ι ∧ (Y ∈ adelicUnipotentRadicalGL F S0 ι (wc c) →
       υ⁻¹ * Y * υ ∈ adelicUnipotentRadicalGL F S0 ι (wc c)) := by
@@ -449,61 +360,8 @@ variable {ι : Type} [Fintype ι] [DecidableEq ι] [LinearOrder ι] {n : ℕ}
 variable {F : Type} [Field F] [NumberField F] [IsTotallyReal F] {S0 : Finset (Pl F)}
 def rG {A : Type} [CommRing A] (e : Fin n ≃o ι) : GL ι A →* GL (Fin n) A :=
   Units.map (reindexAlgEquiv ℤ A e.toEquiv.symm).toRingEquiv.toMonoidHom
-theorem reindexGL_val₃ {A : Type} [CommRing A] (e : Fin n ≃o ι) (g : GL ι A) (a b) : (rG e g).val a b = g.val (e a) (e b) := rfl
-theorem continuous_reindexGL₄ {A : Type} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] (e : Fin n ≃o ι) :
-    Continuous (rG (A := A) e) := cont_gl (fun a b => gl_entry_cont _ _) fun a b => gl_inv_entry_cont _ _
-theorem reindexGL_injective {A : Type} [CommRing A] (e : Fin n ≃o ι) : Function.Injective (rG (A := A) e) := fun g h k =>
-  Units.ext (Matrix.ext fun a b => by
-    simpa [reindexGL_val₃] using congrArg (fun g : GL (Fin n) A => g.val (e.symm a) (e.symm b)) k)
 def toG (e : Fin n ≃o ι) : AdelicGL F S0 ι →* GA F S0 n := adelicSiegelLeviHom.comp ((rG e).prodMap (rG e))
-theorem continuous_toSiegelLevi (e : Fin n ≃o ι) : Continuous (toG (F := F) (S0 := S0) e) :=
-  E4.continuous_adelicSiegelLevi.comp ((continuous_reindexGL₄ e).prodMap (continuous_reindexGL₄ e))
-theorem toSiegelLevi_rational (e : Fin n ≃o ι) (γ : GL ι F) : toG e (rationalToAdelicGL₃ γ : AdelicGL F S0 ι) = ιG S0 (mS (rG e γ)) := by
-  rw [← mA_ratGL_eq_siegelLevi]; rfl
-theorem isArchimedeanDiagonal_reindexGL (e : Fin n ≃o ι) {τ : ι → ℝ} {d : AdelicGL F S0 ι} (h : IsArchimedeanDiagonal τ d) :
-    IsArchimedeanDiagonal (τ ∘ e) ((rG e d.1, rG e d.2) : AdelicGL F S0 (Fin n)) :=
-  ⟨by simp [h.1], Matrix.ext fun a b => by simp [reindexGL_val₃, h.2, diagonal_apply]⟩
 def hL (e : Fin n ≃o ι) (g : AdelicGL F S0 ι) : ℝ := 1 + htA (toG e g)
-theorem one_le_heightGL (e : Fin n ≃o ι) (g : AdelicGL F S0 ι) : 1 ≤ hL e g := le_add_of_nonneg_right (ht_nonneg _)
-theorem count_L (e : Fin n ≃o ι) {Ω : Set (G1 F S0 ι)} (hΩ : IsCompact Ω) : ∃ C r : ℝ, ∀ g x : G1 F S0 ι,
-    {γ : (ΓL F S0 ι).subgroupOf (G1 F S0 ι) | g⁻¹ * γ.1 * x ∈ Ω}.Finite ∧
-    ({γ : (ΓL F S0 ι).subgroupOf (G1 F S0 ι) | g⁻¹ * γ.1 * x ∈ Ω}.ncard : ℝ) ≤ C * hL e g.1 ^ r := by
-  obtain ⟨C, r, h⟩ := tCount F S0 n _ (hΩ.image ((continuous_toSiegelLevi e).comp continuous_subtype_val))
-  refine ⟨C, r, fun g x => ?_⟩
-  obtain ⟨h1, h2⟩ := h (toG e g.1) (toG e x.1)
-  choose f hf using fun γ : (ΓL F S0 ι).subgroupOf (G1 F S0 ι) => mem_ΓL.1 γ.2
-  have inj : Function.Injective fun γ => mS (rG e (f γ)) := fun a b k =>
-    Subtype.ext (Subtype.ext ((hf a).symm.trans ((congrArg rationalToAdelicGL₃ (reindexGL_injective e (siegelLevi_injective k))).trans (hf b))))
-  have m : Set.MapsTo (fun γ => mS (rG e (f γ))) {γ : (ΓL F S0 ι).subgroupOf (G1 F S0 ι) | g⁻¹ * γ.1 * x ∈ Ω}
-      {γ : Sp n F | (toG e g.1)⁻¹ * ιG S0 γ * toG e x.1 ∈ (toG e ∘ Subtype.val) '' Ω} := fun γ hγ =>
-    ⟨_, hγ, by simp [← toSiegelLevi_rational, hf]⟩
-  exact ⟨h1.of_injOn m inj.injOn, le_trans (Nat.cast_le.2 (Set.ncard_le_ncard_of_injOn _ m inj.injOn h1)) h2⟩
-theorem l2ModL (e : Fin n ≃o ι) (m : GeneralLinearMeasureData F S0 ι) {φ : G1 F S0 ι → ℂ}
-    (hφ : φ ∈ C2 ((ΓL F S0 ι).subgroupOf (G1 F S0 ι)) (𝒩L F S0 ι) m.μ m.D) {Ω : Set (G1 F S0 ι)} (hΩ : IsCompact Ω) :
-    ∃ C r : ℝ, ∀ g, ∫⁻ x in Ω, ‖φ (g * x)‖ₑ ∂m.μ ≤ ENNReal.ofReal (C * hL e g.1 ^ r) := by
-  have := m.haar
-  obtain ⟨C, r, h⟩ := count_L e hΩ
-  exact lintegral_local_le_height_pow_of_memL2 m.fd hφ.1 hφ.2.1 hφ.2.2.1 (ht := fun g => hL e g.1) (fun g => one_le_heightGL _ _) hΩ h
-theorem sieg_L [NeZero n] (e : Fin n ≃o ι) {ω Ω : Set (AdelicGL F S0 ι)} (hω : IsCompact ω) (hΩ : IsCompact Ω) :
-    ∃ B : ℝ, 0 ≤ B ∧ ∀ υ ∈ ω, ∀ k ∈ Ω, ∀ τ d H, IsArchimedeanDiagonal τ d → (∀ i, |τ i| ≤ H) →
-      hL e (υ * d * k) ≤ B * Real.exp H ^ Fintype.card (InfinitePlace F) := by
-  obtain ⟨C1, b1⟩ := htA_bdd (hω.image (continuous_toSiegelLevi e))
-  obtain ⟨C2, b2⟩ := htA_bdd (hΩ.image (continuous_toSiegelLevi e))
-  set A : ℝ := (2 * n) ^ Fintype.card (InfinitePlace F)
-  refine ⟨1 + A * (A * |C1|) * |C2|, by positivity, fun υ hυ k hk τ d H hd hH => ?_⟩
-  set X := Real.exp H ^ Fintype.card (InfinitePlace F)
-  have X1 : 1 ≤ X := one_le_pow₀ (Real.one_le_exp ((abs_nonneg _).trans (hH (e ⟨0, NeZero.pos n⟩))))
-  have e3 : htA (toG e d) ≤ X := ad_ht (isArchimedeanDiagonal_reindexGL e hd) fun y => by
-    rcases y with y | y
-    exacts [(abs_le.1 (hH _)).2, neg_le.1 (abs_le.1 (hH _)).1]
-  have e4 : htA (toG e υ * toG e d * toG e k) ≤ A * (A * (|C1| * X) * |C2|) := (htA_mul _ _).trans (by
-    have := (htA_mul (toG e υ) (toG e d)).trans (mul_le_mul_of_nonneg_left (mul_le_mul
-      ((b1 _ ⟨υ, hυ, rfl⟩).trans (le_abs_self _)) e3 (htA_pos _).le (abs_nonneg _)) (by positivity))
-    exact mul_le_mul_of_nonneg_left (mul_le_mul this ((b2 _ ⟨k, hk, rfl⟩).trans (le_abs_self _)) (htA_pos _).le
-      (by positivity)) (by positivity))
-  rw [hL, map_mul, map_mul]
-  have : 0 ≤ A * (A * |C1|) * |C2| := by positivity
-  nlinarith
 open IteratedFiniteDifferences in
 theorem comb [NeZero n] (e : Fin n ≃o ι) {τ : ι → ℝ} {x D : ℝ} (x0 : 0 ≤ x) (D0 : 0 ≤ D)
     (ht : ∀ i j, i ⋖ j → -x ≤ τ i - τ j) (hD : |∑ i, τ i| ≤ D) : (∀ i, |τ i| ≤ D + n * (2 * n * x)) ∨
@@ -536,112 +394,13 @@ theorem comb [NeZero n] (e : Fin n ≃o ι) {τ : ι → ℝ} {x D : ℝ} (x0 : 
       linarith
     · simpa using reg_ge (t := fun a => τ (e a)) x0 hlo hy (e.symm a) (e.symm b)
         ⟨rfl, e.symm_apply_le.2 p1, e.lt_symm_apply.2 p2⟩
-theorem det_U {A : Type} [CommRing A] {x : Matrix ι ι A} (h : ∀ i j, j ≤ i → x i j = (1 : Matrix ι ι A) i j) :
-    x.det = 1 := by
-  rw [det_of_isUpperTriangular fun a b (l : b < a) => by rw [h a b l.le, one_apply_ne l.ne']]
-  exact Finset.prod_eq_one fun a _ => by rw [h a a le_rfl, one_apply_eq]
-def IsAdelicGLTestFunction (α : AdelicGL F S0 ι → ℂ) : Prop := Continuous α ∧ HasCompactSupport α ∧
-  (∃ (a : ArchimedeanMatrixEntries F ι → ℂ) (b : AdelicGL F S0 ι → ℂ) (C : ℝ), ContDiff ℝ (⊤ : ℕ∞) a ∧ (∀ g, ‖b g‖ ≤ C) ∧
-    ∀ y ∈ ArchimedeanSubgroupGL ι F S0, ∀ g, α (y * g) = a (matL (y * g)) * b g) ∧
-  ∀ᶠ y in 𝓝 (1 : AdelicGL F S0 ι), pI y.1 = 1 → ∀ z, α (y⁻¹ * z) = α z
 variable {H : Type} [Group H] [TopologicalSpace H] [IsTopologicalGroup H] [LocallyCompactSpace H]
   [T2Space H] [SecondCountableTopology H] [MeasurableSpace H] [BorelSpace H]
-theorem smoothKernel_of_isAdelicGLTestFunction {α : AdelicGL F S0 ι → ℂ} (h : IsAdelicGLTestFunction α) {j : H →* AdelicGL F S0 ι} (hj : IsClosedEmbedding j) :
-    Ker (ArchimedeanMatrixEntries F ι) ((ArchimedeanSubgroupGL ι F S0).comap j) (fun g => dL (j g)) fun g => α (j g) := by
-  obtain ⟨ac, as, ⟨a, b, C, ha, hb, e⟩, -⟩ := h
-  refine ⟨ac.comp hj.continuous, as.comp_isClosedEmbedding hj, fun V hV => ?_, fun g => matL (j g),
-    fun g => lL (matL (j g) - matL (1 : AdelicGL F S0 ι)), Fintype.card ι, C, a, fun g => b (j g),
-    continuous_archimedeanEntries.comp hj.continuous, by positivity, fun g x => by simp only [step_archimedeanEntries_eq_mul, map_mul],
-    fun g => (norm_archimedeanEntriesMulLeft_le _).trans (mul_le_mul_of_nonneg_left (le_max_left _ _) (by positivity)), ha, fun g => hb _,
-    fun y hy g => by simp only [map_mul, e _ hy]⟩
-  rw [hj.isInducing.nhds_eq_comap, map_one] at hV
-  obtain ⟨U, hU, h⟩ := mem_comap.1 hV
-  obtain ⟨δ, d0, hδ⟩ := near_L hU
-  exact ⟨δ, d0, fun y hy hd => h (hδ _ hy (by simpa using hd))⟩
 theorem conj_unif' {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {K W : Set G}
     (hK : IsCompact K) (hW : W ∈ 𝓝 1) : ∀ᶠ w in 𝓝 (1 : G), ∀ ω ∈ K, ω⁻¹ * w * ω ∈ W :=
   hK.eventually_forall_of_forall_eventually (P := fun w ω => ω⁻¹ * w * ω ∈ W) fun ω _ =>
     (show Continuous fun p : G × G => p.2⁻¹ * p.1 * p.2 by fun_prop).continuousAt.eventually
       (by simpa using hW)
-theorem convolution_cuspForm_rapid_decay_GL [NeZero n] (e : Fin n ≃o ι) (e2 : E2Siegel F S0) (i : G1 F S0 ι →* H) (hi : Continuous i)
-    {j : H →* AdelicGL F S0 ι} (hj : IsClosedEmbedding j) (hij : ∀ g, j (i g) = g.1) {μ : Measure H} [μ.IsHaarMeasure]
-    {φ : H → ℂ} (hc : Continuous φ) (hΓ : ∀ γ ∈ (ΓL F S0 ι).subgroupOf (G1 F S0 ι), ∀ x, φ (i γ * x) = φ x)
-    (h0 : ∀ U ∈ 𝒩L F S0 ι, ∀ ν E, IsQ ((ΓL F S0 ι).subgroupOf (G1 F S0 ι)) U ν E → ∀ x,
-      ∫ u in E, φ (i u.1 * x) ∂ν = 0)
-    (hM : ∀ Ω, IsCompact Ω → ∃ C r : ℝ, ∀ g, ∫⁻ x in Ω, ‖φ (i g * x)‖ₑ ∂μ ≤ ENNReal.ofReal (C * hL e g.1 ^ r))
-    {α : AdelicGL F S0 ι → ℂ} (hα : IsAdelicGLTestFunction α) (N : ℕ) :
-    ∃ B, ∀ g : G1 F S0 ι, ∃ γ, ‖cv μ (fun x => α (j x)) φ (i g)‖ * hL e (rationalToAdelicGL₃ γ * g.1) ^ N ≤ B := by
-  obtain ⟨ω, Ω, c, hω, hΩ, hU, hS⟩ := e2 ι
-  obtain ⟨D, D0, hD⟩ := IteratedFiniteDifferences.sum_bd hΩ
-  obtain ⟨K2, hK2, Hc⟩ := core (μ := μ) (smoothKernel_of_isAdelicGLTestFunction hα hj) i hi
-  obtain ⟨C, r, hC⟩ := hM K2 hK2
-  obtain ⟨B1, B10, hB1⟩ := sieg_L e hω hΩ
-  set D' := D + n * (2 * n * |c|)
-  set p := Fintype.card (InfinitePlace F)
-  obtain ⟨J, hJ⟩ := exists_nat_ge (((n * p : ℕ) : ℝ) * (|r| + N))
-  obtain ⟨B, B0, Hc⟩ := Hc J
-  have Hg := fun g => Hc φ hc g _ (mul_nonneg (abs_nonneg C) (Real.rpow_nonneg (zero_le_one.trans (one_le_heightGL e g.1)) _))
-    ((hC g).trans (ofReal_mono (one_le_heightGL _ _)))
-  have key : ∀ c0 : ι, (∃ b, c0 < b) → ∃ B', ∀ g : G1 F S0 ι, ∀ υ ∈ ω, ∀ k ∈ Ω, ∀ τ d s, IsArchimedeanDiagonal τ d → g.1 = υ * d * k →
-      0 ≤ s → (∀ i, |τ i| ≤ D' + n * s) → (∀ a b, a ≤ c0 → c0 < b → s ≤ τ a - τ b) →
-      ‖cv μ (fun x => α (j x)) φ (i g)‖ * hL e g.1 ^ N ≤ B' := fun c0 hc0 => by
-    obtain ⟨ν, E, q⟩ := exists_quotientMeasure_radicalGL (F := F) (S0 := S0) c0
-    obtain ⟨K, hK, hEK⟩ := q.2.2.2
-    obtain ⟨S, hS, hSN, hred⟩ := reduce_L c0 (hK.image (continuous_subtype_val.comp continuous_subtype_val))
-      (by rintro _ ⟨u, -, rfl⟩; exact u.2) (conj_unif' hω (conj_unif' hΩ hα.2.2.2))
-    obtain ⟨R0, hR0⟩ := (hω.prod (hS.union hS.inv)).exists_bound_of_continuousOn
-      (f := fun p => matL (p.1⁻¹ * p.2 * p.1)) (continuous_archimedeanEntries.comp (by fun_prop)).continuousOn
-    obtain ⟨R1, hR1⟩ := (hΩ.union hΩ.inv).exists_bound_of_continuousOn continuous_archimedeanEntries.continuousOn
-    set c3 : ℝ := Fintype.card ι * (Fintype.card ι * (|R1| * |R0|) * |R1|) with hc3
-    refine ⟨_, fun g υ hυ k hk τ d s hd eg s0 hH hs => arith (t := 1) (a := Real.exp s) (c3 := c3) (c := n * p)
-      (J := J + 1) (B1 := B1 * Real.exp D' ^ p) one_pos (Real.one_le_exp s0) (one_le_heightGL _ _) ?_ B0 (by positivity)
-      (abs_nonneg _) (abs_nonneg _) (by push_cast at hJ ⊢; linarith) ((Hg g).2 _ _ ν E {Y | Y.1.1 ∈ S} _ q
-        (by positivity) hΓ (h0 _ ⟨c0, hc0, rfl⟩ ν E q) (fun Y hY => ⟨?_, ?_⟩) fun u hu => ?_)⟩
-    · rw [eg]
-      refine (hB1 υ hυ k hk τ d _ hd hH).trans_eq ?_
-      rw [Real.exp_add, Real.exp_nat_mul, mul_pow, ← pow_mul, mul_assoc]
-    · rw [Subgroup.mem_comap, hij]; exact conj_mem_RL (hSN _ hY).2 _
-    · have k1 : ∀ Z ∈ S ∪ S⁻¹, Z ∈ adelicUnipotentRadicalGL F S0 ι (wc c0) → d1 (g.1⁻¹ * Z * g.1) ≤ c3 / Real.exp s := fun Z h1 h2 => by
-        have b0 := (contract_L hd ((conj_U (hU υ hυ)).2 h2) fun x y h => hs x y (wc_lt_wc_iff.1 h).1 (wc_lt_wc_iff.1 h).2).trans
-          (mul_le_mul_of_nonneg_left ((hR0 (υ, Z) ⟨hυ, h1⟩).trans (le_abs_self _)) (Real.exp_pos _).le)
-        have b1 := (hR1 k (.inl hk)).trans (le_abs_self _)
-        have b2 := (hR1 k⁻¹ (.inr (by simpa using hk))).trans (le_abs_self _)
-        have : 0 ≤ d1 (d⁻¹ * (υ⁻¹ * Z * υ) * d) := norm_nonneg _
-        rw [show g.1⁻¹ * Z * g.1 = k⁻¹ * (d⁻¹ * (υ⁻¹ * Z * υ) * d) * k by rw [eg]; group]
-        calc _ ≤ _ := d1_conj k _
-          _ ≤ Fintype.card ι * (Fintype.card ι * (|R1| * (Real.exp (-s) * |R0|)) * |R1|) := by gcongr
-          _ = _ := by rw [hc3, Real.exp_neg]; ring
-      simp only [map_inv, hij, dL, inv_inv]
-      refine max_le ?_ (k1 _ (.inl hY) Y.2)
-      simpa [mul_assoc] using k1 Y.1.1⁻¹ (.inr (by simpa using hY)) (inv_mem Y.2)
-    · obtain ⟨η, h1, h1', Y, h2, w, h3, h4, h5, h6⟩ := hred _ ⟨u, hEK hu, rfl⟩
-      refine ⟨⟨⟨η, adelicRadicalGL_le_normOne _ h1'⟩, h1'⟩, h1, ⟨⟨Y, adelicRadicalGL_le_normOne _ (hSN Y h2).1⟩, (hSN Y h2).1⟩, h2,
-        ⟨⟨w, adelicRadicalGL_le_normOne _ h4⟩, h4⟩, fun Y' hY' => Subtype.ext (Subtype.ext (finite_comm_archimedeanSubgroupGL (hSN _ hY').2 h5)),
-        fun z => ?_, Subtype.ext (Subtype.ext h6)⟩
-      have h7 : pI (υ⁻¹ * w * υ).1 = 1 := by simp [h5]
-      simp only [map_mul j, map_inv j, hij]
-      show α ((g.1⁻¹ * w * g.1)⁻¹ * _) = _
-      rw [show g.1⁻¹ * w * g.1 = k⁻¹ * (d⁻¹ * ((υ⁻¹ * w * υ) * d)) * k by rw [eg]; group,
-        finite_comm_archimedeanSubgroupGL (mem_archimedeanSubgroupGL_of_isArchimedeanDiagonal hd) h7, inv_mul_cancel_left]
-      exact h3 υ hυ k hk (by simp [h5]) _
-  choose! B' hB' using key
-  obtain ⟨B2, h2⟩ := (Set.finite_range B').bddAbove
-  refine ⟨max B2 (B * 1 ^ 0 * |C| * (B1 * Real.exp D' ^ p) ^ (|r| + N) *
-    (1 : ℝ) ^ (((0 : ℕ) : ℝ) * (|r| + N) - (0 : ℕ))), fun g => ?_⟩
-  obtain ⟨γ, υ, hυ, τ, d, k, hk, hd, ht, e1⟩ := hS g.1
-  have m : (rationalToAdelicGL₃ γ : AdelicGL F S0 ι) ∈ G1 F S0 _ := mem_normOneAdelicGL_iff.2 (adelicAbsDet_rationalGL γ)
-  let g' : G1 F S0 ι := ⟨_, m⟩ * g
-  have eφ : cv μ (fun x => α (j x)) φ (i g) = cv μ (fun x => α (j x)) φ (i g') := by
-    simp only [cv, g', map_mul, mul_assoc, hΓ ⟨_, m⟩ (mem_ΓL.2 ⟨γ, rfl⟩)]
-  refine ⟨γ, ?_⟩
-  rw [eφ]
-  rcases comb e (abs_nonneg c) D0 (fun a b h => (neg_le_neg (le_abs_self c)).trans (ht a b h))
-    (hD υ (det_U fun a b h => (hU υ hυ a b h).1) (det_U fun a b h => (hU υ hυ a b h).2) τ d k hk hd
-      (e1 ▸ mem_normOneAdelicGL_iff.1 g'.2)) with h | ⟨c0, hc0, s, s0, h3, h4⟩
-  · exact le_max_of_le_right (arith (t := 1) (a := 1) (c3 := 1) (c := 0) (J := 0) (B1 := B1 * Real.exp D' ^ p)
-      one_pos le_rfl (one_le_heightGL _ _) (by rw [e1, pow_zero, mul_one]; exact hB1 υ hυ k hk τ d _ hd h) B0 zero_le_one
-      (abs_nonneg C) (abs_nonneg r) (by simp) (by simpa [g'] using (Hg g').1))
-  · exact le_max_of_le_left ((hB' c0 hc0 g' υ hυ k hk τ d s hd e1 s0 h3 h4).trans (h2 ⟨c0, rfl⟩))
 end LocalHarmonicAnalysis.CuspFormDecay
 end
 end

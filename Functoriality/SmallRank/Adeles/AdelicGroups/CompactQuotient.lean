@@ -466,13 +466,6 @@ theorem char_GL {K : Type} [Field K] [CharZero K] (χ : GL (Fin n) K →* ℝ≥
   · intro A B hA hB pA pB x hx
     have : x = GeneralLinearGroup.mkOfDetNeZero A hA * GeneralLinearGroup.mkOfDetNeZero B hB := Units.ext hx
     rw [this, map_mul, pA _ rfl, pB _ rfl, one_mul]
-def semilocalMatrixHom : (InfinitePlace F → GL (Fin n) ℝ) × ((v : S0) → GL (Fin n) (Fv F v.1)) →*
-    Matrix (Fin n) (Fin n) (RR F S0) where
-  toFun p := Matrix.of fun i j => (fun w => (p.1 w).val i j, fun v => (p.2 v).val i j)
-  map_one' := by
-    ext i j <;> by_cases h : i = j <;> simp [one_apply, h]
-  map_mul' p q := by
-    ext i j <;> simp [mul_apply, Prod.fst_sum, Prod.snd_sum]
 end WhittakerFunctionals
 end
 end

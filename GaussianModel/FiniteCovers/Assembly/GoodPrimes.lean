@@ -10,11 +10,6 @@ variable {L L' Ω : Lin} [World L] [World L'] [Tensor Ω] {Θ : Integers.Theta L
 
 variable [Integers.Large L] [Integers.Large L']
 
-theorem unramified (h : IsGood M p) (y : CoverPoint M Ω) (l : Y.HasLength y.periods (Real.log p)) : y.Unramified := fun u m pos => by
-  obtain ⟨_, _, x, k, free⟩ := h
-  obtain ⟨g, e⟩ := x.exists_conj y k free l
-  simpa [mul_assoc, inv_mul_eq_one] using free (g⁻¹ * u * g) ((e _).2 (by simpa [mul_assoc])) (by simp [Y.pos_mul, pos])
-
 variable [FiniteCoverConverse.HasInfinite]
 
 theorem setting : Covers.Setting where

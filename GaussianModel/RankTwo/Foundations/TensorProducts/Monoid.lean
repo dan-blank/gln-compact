@@ -99,6 +99,4 @@ theorem finsetProd_mono (l : ∀ a ∈ F, I a ≤ J a) (h : Spaced F fun a => (I
 protected theorem Within.finsetProd (w : ∀ a ∈ F, I a ≲ J a) (h : Spaced F fun a => (I a).prod (J a) := by spaced) : ∏ a ∈ F, I a ≲ ∏ a ∈ F, J a :=
   Spaced.induction F h .rfl fun a E n m _ _ ih => by simpa only [Finset.prod_cons] using (w a m).mul ih
 
-theorem finsetProd_le_ball (l : ∀ a ∈ F, I a ≤ ball 0) (h : Spaced F I := by spaced) : ∏ a ∈ F, I a ≤ ball 0 := by simpa using finsetProd_mono l
-
 end RankTwoForms.ValuedField

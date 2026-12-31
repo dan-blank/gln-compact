@@ -250,16 +250,6 @@ theorem Laws.diff_L (H : l.Laws) (φ : l.Par) :
     rw [e]
     exact ⟨d.mul ih.1, ((holdsCodiscretely_ne_zero_of_differentiable d ⟨s - a.2, by simpa using hs⟩).and ih.2).mono
       fun s h => mul_ne_zero h.1 h.2⟩
-theorem Laws.diff_eps (H : l.Laws) (φ : l.Par) :
-    Differentiable ℂ (parameterEpsilon φ) ∧ ∀ s, parameterEpsilon φ s ≠ 0 := by
-  induction φ using Multiset.induction_on with
-  | empty => exact ⟨by unfold parameterEpsilon; simp, by simp⟩
-  | cons a φ ih =>
-    have e : parameterEpsilon (a ::ₘ φ) = fun s => l.eps a.1 (s + a.2) * parameterEpsilon φ s := by
-      ext s; simp [parameterEpsilon]
-    rw [e]
-    exact ⟨((H.eps_diff a.1).1.comp (differentiable_id.add_const _)).mul ih.1,
-      fun s => mul_ne_zero ((H.eps_diff a.1).2 _) (ih.2 s)⟩
 end Loc
 
 variable {W : AutomorphicData} {F K : TotallyRealSubfield}
@@ -282,8 +272,6 @@ theorem AutomorphicData.HasPartialEulerProduct.add {c c' : TotallyRealFieldFinit
   refine ⟨y + y', ?_, (Complex.exp_add _ _).symm⟩
   convert a.add a' using 2
   simp [term]; ring
-theorem eul_zero (S : Finset (Pl K)) (s) : HasPartialEulerProduct 0 S s 1 :=
-  ⟨0, by convert hasSum_zero using 2; simp [term], by simp⟩
 theorem AutomorphicData.HasPartialEulerProduct.congr {c c' : TotallyRealFieldFinitePlace K → ℕ → ℂ} {S s z} (h : HasPartialEulerProduct c S s z)
     (e : ∀ v, Sum.inl v ∉ S → c v = c' v) : HasPartialEulerProduct c' S s z := by
   obtain ⟨y, a, rfl⟩ := h
@@ -327,8 +315,6 @@ theorem AutomorphicData.IsEps.shift {φ : W.Fam K} {e} (x : ℝ) (h : IsEps φ e
   filter_upwards [h] with S a s
   simp [a, shiftFamily, parameterEpsilon_shift]
 theorem ne_ex {P : ℂ → ℂ} (h : P ≠ 0) : ∃ s, P s ≠ 0 := Function.ne_iff.1 h
-theorem differentiable_comp_add_const_complex {f : ℂ → ℂ} (h : Differentiable ℂ f) (x : ℂ) : Differentiable ℂ fun s => f (s + x) :=
-  h.comp (differentiable_id.add_const _)
 end SymmetricPowerDeduction
 end
 section
@@ -373,28 +359,11 @@ theorem good_pre (H : FieldFacts) (h : F ≤ K) {φ : W.Fam K}
     (u : ∀ᶠ w : TotallyRealFieldFinitePlace K in cofinite, Unr (φ (.inl w))) : ∀ᶠ S in atTop,
     ∀ w, Sum.inl w ∉ pre h S → placeRamificationIdx h w = 1 ∧ Unr (φ (.inl w)) :=
   (tendsto_pre h).eventually (ev_out ((H.unram h).and u))
-theorem eventually_unramified_dualFamily (H : LocalFacts W) {φ : W.Fam K}
-    (u : ∀ᶠ w : TotallyRealFieldFinitePlace K in cofinite, Unr (φ (.inl w))) :
-    ∀ᶠ w : TotallyRealFieldFinitePlace K in cofinite, Unr (dualFamily₂ φ (.inl w)) := u.mono fun _ a => (H.laws _ _).unramified_dualParameter a
 end SymmetricPowerDeduction
 end
 section
 open NumberField IsDedekindDomain Cardinal
 namespace SymmetricPowerDeduction
-
-theorem exists_padicComplexIso (l : ℕ) (hl : l.Prime) : ∃ ι : PrimeWithPadicComplexIso, ι.l = l := by
-  haveI : Fact l.Prime := ⟨hl⟩
-  have h1 : #ℚ_[l] ≤ 𝔠 := by
-    refine (Cardinal.mk_quotient_le).trans ((Cardinal.mk_subtype_le _).trans ?_)
-    simp
-  have h2 : #(PadicAlgCl l) ≤ 𝔠 :=
-    (Algebra.IsAlgebraic.cardinalMk_le_max ℚ_[l] _).trans (max_le h1 aleph0_le_continuum)
-  have h3 : 𝔠 ≤ #(PadicAlgCl l) := (continuum_le_cardinal_of_nontriviallyNormedField ℚ_[l]).trans
-    (Cardinal.mk_le_of_injective (algebraMap ℚ_[l] (PadicAlgCl l)).injective)
-  have h4 : #(PadicAlgCl l) = #ℂ := by rw [Cardinal.mk_complex]; exact le_antisymm h2 h3
-  obtain ⟨e⟩ := IsAlgClosed.ringEquiv_of_equiv_of_charZero (K := PadicAlgCl l) (L := ℂ)
-    (aleph0_lt_continuum.trans_le h3) (Cardinal.eq.1 h4)
-  exact ⟨⟨l, ⟨hl⟩, e⟩, rfl⟩
 
 theorem exists_liesOverRationalPrime (K : TotallyRealSubfield) (p : ℕ) (hp : p.Prime) : ∃ v : TotallyRealFieldFinitePlace K, Dv v p := by
   have hne : Ideal.span {(p : 𝓞 K.K)} ≠ ⊤ := by
@@ -464,57 +433,6 @@ theorem Spread.gap {n L : ℕ} {lam : Fin n → ℕ} (h : Spread L lam) {p p' : 
   · exact fin _ _ (by simpa using one i s hs)
   · exact fin _ _ (two i j s t hs ht fun e => hne (by rw [e]))
 end SymmetricPowerDeduction
-end
-section
-open Complex
-namespace SymmetricPowerDeduction.GlobalParameters₂
-
-noncomputable def ps1 : RI × ℝ → Multiset ℂ
-  | (.inl c, x) => {x + c.2 * I}
-  | (.inr c, x) => {x + c.2 * I + ((c.1 : ℕ) : ℂ) / 2, x + c.2 * I - ((c.1 : ℕ) : ℂ) / 2}
-theorem pset_toRealWeilRep (φ : Multiset (RI × ℝ)) : DirichletSeriesPositivity.holomorphicExponents (toRealWeilRep φ) = φ.bind ps1 := by
-  induction φ using Multiset.induction_on with
-  | empty => simp [DirichletSeriesPositivity.holomorphicExponents, toRealWeilRep]
-  | cons a φ ih =>
-    rw [Multiset.cons_bind, ← ih]
-    rcases a with ⟨c | c, x⟩ <;>
-      simp only [DirichletSeriesPositivity.holomorphicExponents, toRealWeilRep, ps1, Multiset.filterMap_cons, Sum.getLeft?_inl, Sum.getRight?_inl,
-        Sum.getLeft?_inr, Sum.getRight?_inr,
-        Option.map_some, Option.map_none, Option.getD_some, Option.getD_none, Multiset.map_add,
-        Multiset.map_singleton, Multiset.map_zero, Multiset.insert_eq_cons] <;>
-      (try simp only [← Multiset.singleton_add]) <;> abel
-
-end SymmetricPowerDeduction.GlobalParameters₂
-end
-section
-open Complex Filter
-namespace SymmetricPowerDeduction.GlobalParameters₂
-open Loc AutomorphicData
-variable {W : AutomorphicData} {K F : TotallyRealSubfield}
-
-theorem ps_eq (φ : W.Fam K) (v) : realPlaceExponents φ v = (reP φ v).bind ps1 := pset_toRealWeilRep _
-theorem eq_of_realParameter_eq {φ ψ : W.Fam K} {v} (h : reP φ v = reP ψ v) : φ (.inr v) = ψ (.inr v) :=
-  Multiset.map_injective (fun a b e => by
-    simp only [Prod.mk.injEq, EmbeddingLike.apply_eq_iff_eq] at e; exact Prod.ext e.1 e.2) h
-theorem exists_nodup_int_symmetricWeights {n L : ℕ} {lam : Fin n → ℕ} (h : Spread L lam) :
-    ∃ M : Multiset ℤ, M.Nodup ∧ symmetricWeights lam = M.map (↑) := by
-  refine ⟨0 ::ₘ (Finset.univ.val.map (fun i => (lam i : ℤ)) +
-    Finset.univ.val.map fun i => -(lam i : ℤ)), ?_, by
-    simp only [symmetricWeights, Multiset.map_cons, Multiset.map_add, Multiset.map_map, Function.comp_def,
-      Int.cast_neg, Int.cast_natCast, Int.cast_zero]⟩
-  have hp := h.2.1
-  have inj := h.1.injective
-  rw [Multiset.nodup_cons, Multiset.nodup_add]
-  refine ⟨?_, Finset.univ.nodup.map fun i j e => inj (by simpa using e),
-    Finset.univ.nodup.map fun i j e => inj (by simpa using e), ?_⟩
-  · simp only [Multiset.mem_add, Multiset.mem_map, not_or, not_exists, not_and]
-    exact ⟨fun i _ => by have := hp i; omega, fun i _ => by have := hp i; omega⟩
-  · rw [Multiset.disjoint_left]
-    simp only [Multiset.mem_map]
-    rintro a ⟨i, -, rfl⟩ ⟨j, -, e⟩
-    have := hp i; have := hp j; omega
-
-end SymmetricPowerDeduction.GlobalParameters₂
 end
 section
 namespace SymmetricPowerDeduction.Ex

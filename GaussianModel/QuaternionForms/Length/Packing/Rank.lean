@@ -108,14 +108,6 @@ theorem exists_equivalent {p : Matrix ι ι A} {q : Matrix κ κ A} (i : p * p =
     rintro ⟨_, x, rfl⟩; simp [Subtype.ext_iff, i]
   exact ⟨a, b, by simp [← lin_injective.eq_iff, lin_mul, ← h, ← k, LinearMap.ext_iff, f i, f j, -lin_apply]⟩
 
-theorem exists_conj [DecidableEq ι] {p q : Matrix ι ι A} (i : p * p = p) (j : q * q = q) (r : rk p = rk q) : ∃ u : Matrix ι ι A, IsUnit u ∧ p * u = u * q := by
-  have c {p : Matrix ι ι A} (i : p * p = p) : rk (1 - p) = Fintype.card ι - rk p := by
-    have : Mx.img (1 - p) = Mx.ker p := le_antisymm (by rintro _ ⟨x, rfl⟩; simp [mul_sub, i]) fun x m => ⟨x, by simpa [sub_mulVec] using m⟩
-    rw [rk, Gauge.real, this]; simp [rk_le_rows]
-  obtain ⟨a, b, h, k, -⟩ := exists_equivalent i j r
-  obtain ⟨a', b', h', k', -⟩ := exists_equivalent (IsIdempotentElem.one_sub i) (IsIdempotentElem.one_sub j) (by rw [c i, c j, r])
-  exact Bezout.conj_of_equiv i j h k h' k'
-
 theorem exists_part {p : Matrix ι ι A} (i : p * p = p) {r : ℝ} (h : 0 ≤ r) (l : r ≤ rk p) : ∃ q : Matrix ι ι A, q * q = q ∧ p * q = q ∧ q * p = q ∧ rk q = r := by
   obtain ⟨Z, s, -, m, e⟩ := saturated_bot_pi.exists_between (saturated_iff_img.2 ⟨p, i, rfl⟩) bot_le (r := .ofReal r) (by simpa)
   obtain ⟨q, j, rfl⟩ := saturated_iff_img.1 s

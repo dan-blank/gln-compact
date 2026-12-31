@@ -1,7 +1,7 @@
 import Functoriality.SmallRank.PadicGroups.SymplecticLocalCoefficients.Statement
 import Functoriality.SmallRank.LFunctions.LocalRankinSelberg.GammaMultiplicativity
 import ForMathlib.Compatibility.MemLp
-import Functoriality.SmallRank.PadicGroups.CasselmanShalika.Main
+import Functoriality.SmallRank.PadicGroups.CasselmanShalika.CharacterFormula
 import Functoriality.SmallRank.AutomorphicForms.SymplecticTransfer.WhittakerHeredity
 import Functoriality.SmallRank.PadicGroups.SymplecticLocalCoefficients.CasselmanCriterion
 section
@@ -103,11 +103,6 @@ open AutomorphicComparison (Rp GLv)
 variable {F : Type} [Field F] [NumberField F] {v : Pl F}
 variable {ψ : AddChar (Fv F v) Circle} {n : ℕ} [NeZero n] {j j' : Fin n} {κ : Fin n → Fv F v → ℂ} {θ θ' : Fv F v → ℂ}
 def mu (κ : Fin n → Fv F v → ℂ) (d : SymplecticIndex₂ n → Fv F v) : ℂ := ∏ i, κ i (d (.inl i)) * (‖d (.inl i)‖ : ℂ) ^ (n - i)
-def dn (θ : Fv F v → ℂ) (x : Fv F v) : ℂ := θ x * (‖x‖ : ℂ)⁻¹
-theorem IsQuasiCharacter₃.dn (q : IsQuasiCharacter₃ θ) : IsQuasiCharacter₃ (dn θ) := by
-  have := q.tw (-1)
-  simp only [Complex.cpow_neg_one] at this
-  exact this
 end LocalCoefficients.SymplecticLocalCoefficients₂
 end
 end

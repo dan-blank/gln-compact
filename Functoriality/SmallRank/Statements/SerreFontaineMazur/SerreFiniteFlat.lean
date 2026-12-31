@@ -1,4 +1,4 @@
-import Functoriality.SmallRank.Statements.SerreFontaineMazur.OrdinaryLevelPrimeToP
+import Functoriality.SmallRank.Statements.SerreFontaineMazur.OrdinaryWeightTwo
 open NumberField IsDedekindDomain Filter
 open scoped Pointwise
 noncomputable section

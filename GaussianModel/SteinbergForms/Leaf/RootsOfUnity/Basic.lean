@@ -73,8 +73,6 @@ instance : InC ℂ_[ℓ] where
   dense := denseRange_id
 
 @[simp] theorem toC_self (x : ℂ_[ℓ]) : toC x = x := rfl
-theorem toC_eq (x : Cl) : toC x = x := rfl
-
 variable (K : Type) [NontriviallyNormedField K] in
 structure Roots where
   char : AddChar ℚ_[ℓ] K

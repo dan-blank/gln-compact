@@ -2,7 +2,8 @@ import GaussianModel.FormsAsCovers.Correspondence.Defs
 import GaussianModel.FormsAsCovers.Correspondence.RankinSelberg
 import GaussianModel.FormsAsCovers.Correspondence.GraphAverage
 import GaussianModel.FormsAsCovers.Correspondence.Irreducible
-import GaussianModel.SteinbergRankThree.Automorphic.GL3.ConverseTheorem.Family.Hecke
+import GaussianModel.SteinbergRankThree.Automorphic.GL3.ConverseTheorem.Family.AdelicGroup
+import GaussianModel.SteinbergRankThree.Automorphic.GL3.ConverseTheorem.Family.Smooth
 import GaussianModel.RankTwo.Automorphic.FourthMoment.Resolution.InfinityTypes
 import GaussianModel.FormsAsCovers.Correspondence.ConverseTheorem.ConverseHypotheses
 import GaussianModel.SteinbergRankThree.Automorphic.GL3.ConverseTheorem.Family.Haar

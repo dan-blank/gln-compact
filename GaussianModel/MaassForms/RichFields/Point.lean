@@ -103,9 +103,6 @@ theorem mono (l : k' ≤ k) : x.Fixes k' := ⟨l.trans e.le, fun h => e.eq (l h)
 theorem image_le (m : k.HasMap f) (h : F X) : f.image (x X) ≤ x (f.image X) := x.image_le (e.le m) (e.eq m) h
 theorem preimage_le (m : k.HasMap f) (h : F Y) : x (f.preimage Y) ≤ f.preimage (x Y) := x.preimage_le (e.le m) (e.eq m) h
 theorem map_image (m : k.HasMap f) (h : F X) (i : Function.Injective f) : x (f.image X) = f.image (x X) := x.map_image (e.le m) (e.eq m) h i
-theorem map_preimage (m : k.HasMap f) (h : F Y) (s : Function.Surjective f) : x (f.preimage Y) = f.preimage (x Y) :=
-  x.map_preimage (e.le m) (e.eq m) h s
-
 end Fixes
 
 namespace Over

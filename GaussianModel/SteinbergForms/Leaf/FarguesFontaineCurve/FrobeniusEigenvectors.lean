@@ -179,13 +179,6 @@ theorem series_near (o : 0 < v) (u) (k : u ≥ v) (a b : Tilted) (x : ‖a‖₊
     grw [twist_neg, twist_neg, map_pow, map_pow, pow_pow_sub_le (κ := pw (v / 2)) (by simpa using z.trans m) (by simpa using x.trans m) (negPower_le_one.2 (by positivity))
       (s.trans (by rw [gauss_ell p, ← pw_add]; exact negPower_anti (by linarith))), s, gauss_ell p]
     simp only [negPower_pow, ← pw_add]; exact negPower_anti (by push_cast; nlinarith)
-theorem series_inj (h : ‖a‖₊ < 1) (k : ‖b‖₊ < 1) (e : series a = series b) : a = b := by
-  by_contra n
-  obtain ⟨u, p, x⟩ := exists_depth (κ := ‖a - b‖₊) (by simpa [sub_eq_zero]) (NormedField.valuation.map_sub_lt h k)
-  obtain ⟨v, q, y⟩ := exists_depth_le k
-  have o := lt_min p q
-  have := series_near o u (min_le_left ..) b _ (y.trans (by gcongr; simp)) x.le
-  rw [add_sub_cancel, e, sub_self, zero_sub, Valuation.map_neg, gauss_teich, x, negPower_le_negPower] at this; linarith
 theorem exists_series (x : Roots ℂ_[ℓ]) : ∃ a, ‖a‖₊ ≤ ‖x‖₊ ∧ fn x = series a := by
   rcases eq_or_ne x 0 with rfl | o
   · simp [series]
@@ -222,25 +215,6 @@ attribute [irreducible] coord
   obtain ⟨u, o, rfl⟩ := exists_depth a.pos (b.trans x.norm_lt_one)
   refine b.not_ge ((fn_le_iff (ρ := ℓ * u - u / 2) o (by simpa using middle o le_rfl (by linarith))).1 (val_le _ (teich x.coord) ?_ (by simpa using a.le)))
   simpa [fn_eq_series, series] using (series_near o u le_rfl 0 _ (by simp) a.le).trans (negPower_anti (v := ℓ * u) (by linarith))
-theorem coord_smul (x : Roots ℂ_[ℓ]) : ((ℓ : ℚ_[ℓ]) • x).coord = x.coord ^ ℓ :=
-  series_inj (coord_lt _) (by rw [nnnorm_pow]; exact pow_lt_one' x.coord_lt prime.ne_zero) <| by
-    rw [← fn_eq_series, map_smul, fn_eq_series, Nat.cast_smul_eq_nsmul, nsmul_eq_mul]; exact (series_pow x.coord_lt).tsum_eq.symm
-theorem exists_coord {a : Tilted} (h : ‖a‖ < 1) : ∃ x : Roots ℂ_[ℓ], x.coord = a :=
-  (exists_fn (frob_series a h)).imp fun x e => series_inj x.coord_lt h (x.fn_eq_series ▸ e)
-theorem gauss_fn_sub (p : 0 < ρ) (x : Roots ℂ_[ℓ]) (I : Finset ℤ) {C : ℝ≥0} (h : ∀ i ∉ I, pw (i * ρ) * ‖x‖₊ ^ ((ℓ : ℝ) ^ (-i)) ≤ C) :
-    gauss ρ (fn x - ∑ i ∈ I, (ℓ : ℚ_[ℓ]) ^ i • teich ((ℓ : ℚ_[ℓ]) ^ (-i) • x).coord) ≤ C := by
-  have s (i : ℤ) : ((ℓ : ℚ_[ℓ]) ^ (-(i + 1)) • x).coord = twist (i + 1) x.coord ↔ ((ℓ : ℚ_[ℓ]) ^ (-i) • x).coord = twist i x.coord := by
-    rw [← (frobenius_inj Tilted ℓ).eq_iff, frobenius_def, frobenius_def, twist_succ, ← coord_smul, smul_smul, ← zpow_one_add₀ Curve.ell_ne]; simp
-  have e (i : ℤ) : ((ℓ : ℚ_[ℓ]) ^ (-i) • x).coord = twist i x.coord := by
-    induction i with
-    | zero => simp
-    | succ n i => exact (s _).2 i
-    | pred n i => rwa [← s, sub_add_cancel]
-  simp only [e, fn_eq_series]
-  refine (under p).le_of_tendsto (Tendsto.sub_const (hasSum_series x.coord_lt) _) ((eventually_ge_atTop I).mono fun J l => ?_)
-  rw [← Finset.sum_sdiff_eq_sub l]
-  exact Valuation.map_sum_le _ fun i m => by simpa only [(under p).zpow, gauss_teich, nnnorm_twist, nnnorm_coord] using h i (Finset.mem_sdiff.1 m).2
-
 theorem gauss_fn {x : Roots K} (a : x.size ≤ ρ) (b : ρ ≤ ℓ * x.size) : gauss ρ (fn x) = ‖x‖₊ := by
   rcases eq_or_ne x 0 with rfl | o
   · simp

@@ -23,9 +23,6 @@ theorem mul_right (h : Random H' ε μ) {m : G} (k : ∀ γ ∈ H', m⁻¹ * γ 
   rw [← p.map_eq, integral_map (by fun_prop) (Measurable.aestronglyMeasurable (by fun_prop)), integral_map p.aemeasurable (by fun_prop)]
   simpa [shift_mk k] using h.near (a.comp p.1) fun _ => b _⟩
 theorem of_le (h : Random H' ε μ) (l : H' ≤ H) : Random H ε μ := by simpa using h.mul_right (H := H) (m := 1) (by simpa using fun _ m => l m)
-theorem mul_left (h : Random H ε μ) (g : G) : Random H ε (μ.map (g * ·)) := have := h.1; ⟨inferInstance, fun {F} a b => by
-  rw [integral_map (by fun_prop) (Measurable.aestronglyMeasurable (by fun_prop)), ← integral_smul_eq_self F (g := g)]
-  exact h.near (a.comp (measurable_const_smul g)) fun _ => b _⟩
 omit [IsLattice H] in
 theorem set (h : Random H ε μ) {A : Set (G ⧸ H)} (m : MeasurableSet A) : |μ.real ((↑) ⁻¹' A) - volume.real A| ≤ ε := by
   rw [← integral_indicator_one m, ← integral_indicator_one (measurable_mk m)]

@@ -426,41 +426,6 @@ theorem bessel {X ι : Type} [MeasurableSpace X] {μ : Measure X} [DecidableEq �
   simp only [Complex.conj_mul'] at h2
   push_cast
   exact h2
-theorem ps0 (ψ : GlobalAddCharacter F S0) : IsNondegenerateAdeleCharacter₂ (x1psi0 ψ) := by
-  classical
-  obtain ⟨-, a, b, c⟩ := isPsi_standard_character ψ
-  refine ⟨a, b, c, fun x hx => Prod.ext (Prod.ext (funext fun w => ?_) (funext fun v => ?_)) (finiteAdelesAway_ext fun v => ?_)⟩
-  · by_contra h
-    have := hx ((Pi.single w (2 * ψ.α w * x.1.1 w)⁻¹, 0), 0)
-    change ψ.rr _ * ψ.af _ = 1 at this
-    rw [Prod.snd_mul, zero_mul, GlobalAddCharacter.finiteAdelicChar_zero, mul_one, GlobalAddCharacter.rr, Finset.prod_eq_single w (fun w' _ h => by
-      simp [Pi.single_eq_of_ne h]) (by simp)] at this
-    have e : ψ.α w * ((2 * ψ.α w * x.1.1 w)⁻¹ * x.1.1 w) = 2⁻¹ := by
-      have := ψ.neR w
-      have : x.1.1 w ≠ 0 := h
-      field_simp
-    simp only [Prod.fst_mul, Prod.snd_mul, Pi.mul_apply, zero_mul, Pi.single_eq_same, GlobalAddCharacter.re, e, Pi.zero_apply,
-      AddChar.map_zero_eq_one, Circle.coe_one, Finset.prod_const_one, mul_one] at this
-    rw [show 2 * (Real.pi : ℂ) * Complex.I * ((2⁻¹ : ℝ) : ℂ) = Real.pi * Complex.I by
-      push_cast; ring, Complex.exp_pi_mul_I] at this
-    norm_num at this
-  · by_contra h
-    refine ψ.neS v (AddChar.ext _ _ fun y => Circle.ext ?_)
-    have := hx ((0, Pi.single v (y * (x.1.2 v)⁻¹)), 0)
-    change ψ.rr _ * ψ.af _ = 1 at this
-    rw [Prod.snd_mul, zero_mul, GlobalAddCharacter.finiteAdelicChar_zero, mul_one, GlobalAddCharacter.rr, Finset.prod_eq_single v (fun w' _ h => by
-      simp [Pi.single_eq_of_ne h]) (by simp)] at this
-    have h' : x.1.2 v ≠ 0 := h
-    simpa [h'] using this
-  · by_contra h
-    refine ψ.ne v (AddChar.ext _ _ fun y => Circle.ext ?_)
-    have := hx (0, Af.mk' (fun u => Pi.single (M := fun u : Pf F S0 => Fv F u.1) v (y * (finiteAdeleEval v x.2)⁻¹) u)
-      ((eventually_cofinite_ne v).mono fun u hu => by simp [Pi.single_eq_of_ne hu]))
-    change ψ.rr _ * ψ.af _ = 1 at this
-    rw [Prod.fst_mul, zero_mul, GlobalAddCharacter.semilocalChar_zero, one_mul, GlobalAddCharacter.af, finprod_eq_single _ v (fun u hu => by
-      simp [finiteAdeleEval_mk, Pi.single_eq_of_ne hu])] at this
-    have h' : finiteAdeleEval v x.2 ≠ 0 := by simpa using h
-    simpa [finiteAdeleEval_mk, h'] using this
 end LocalHarmonicAnalysis.Four
 end
 end
@@ -576,34 +541,6 @@ theorem bessel' (h : IsNondegenerateAdeleCharacter₂ χ) (q : IsQ Γ U ν E) (P
     (memLp_two_iff_integrable_sq_norm (hg.comp P.cont).aestronglyMeasurable).2
       (q.integrableOn ((hg.comp P.cont).norm.pow 2))
   convert bessel (fun ξ => k _ (h.continuous_ch₄ ξ)) (fun a b => by convert orth h q P a b) (k f hf) s
-theorem inversion (h : IsNondegenerateAdeleCharacter₂ χ) (q : IsQ Γ U ν E) (P : IsRationalAdditiveSurjection₂ Γ U p) (hf : Per f)
-    (hs : Summable fun ξ => ∫ u in E, conj (ch χ ξ (p u)) * f (p u) ∂ν) :
-    HasSum (fun ξ => ∫ u in E, conj (ch χ ξ (p u)) * f (p u) ∂ν) (f 0) := by
-  classical
-  have := q.prob
-  set a : (κ → F) → ℂ := fun ξ => ∫ u in E, conj (ch χ ξ (p u)) * f (p u) ∂ν with ha
-  have c : Continuous fun x => ∑' ξ, a ξ * ch χ ξ x :=
-    continuous_tsum (fun ξ => continuous_const.mul (h.continuous_ch₄ ξ)) hs.norm fun ξ x => by
-      rw [norm_mul, h.norm_ch₂, mul_one]
-  have cc := fun ξ => Complex.continuous_conj.comp ((h.continuous_ch₄ ξ).comp P.cont)
-  have := inj h q P (f := fun x => f x - ∑' ξ, a ξ * ch χ ξ x)
-    ⟨hf.1.sub c, fun r x => by simp only [hf.2, (h.per _).2]⟩ (fun η => by
-      simp only [mul_sub]
-      refine (integral_sub (q.integrableOn ((cc η).mul (hf.1.comp P.cont)))
-        (q.integrableOn ((cc η).mul (c.comp P.cont)))).trans (sub_eq_zero.2 ?_)
-      simp only [Pi.mul_apply, Function.comp]
-      simp only [← tsum_mul_left]
-      have := hasSum_integral_of_summable_integral_norm (μ := ν.restrict E)
-        (F := fun ξ u => conj (ch χ η (p u)) * (a ξ * ch χ ξ (p u)))
-        (fun ξ => q.integrableOn ((cc η).mul (continuous_const.mul ((h.continuous_ch₄ ξ).comp P.cont))))
-        (by simpa [h.norm_ch₂] using hs.norm)
-      rw [← this.tsum_eq]
-      simp only [mul_left_comm _ (a _), integral_const_mul, orth h q P]
-      rw [tsum_eq_single η fun ξ e => by simp [e.symm]]
-      simp [ha]) 0
-  have e : ∀ ξ : κ → F, ch χ ξ 0 = 1 := fun ξ => by simp [ch]
-  simp only [e, mul_one, sub_eq_zero] at this
-  exact this ▸ hs.hasSum
 end LocalHarmonicAnalysis.Four
 end
 end

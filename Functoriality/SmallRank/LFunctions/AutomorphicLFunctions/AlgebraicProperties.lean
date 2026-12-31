@@ -71,7 +71,6 @@ theorem Hecke.one_dual : (Hecke.one K).cusp.dual = (Hecke.one K).cusp := Subtype
   show Submodule.map _ (Submodule.span _ _) = Submodule.span _ _
   rw [Submodule.map_span, Set.image_singleton]
   congr 2)
-theorem UC.one_dual : (UC.one K).dual = UC.one K := UC.ext' (by rw [UC.dual_val]; exact congrArg _ Hecke.one_dual)
 theorem Hecke.cusp_inj {χ χ' : Hecke K} (h : χ.cusp = χ'.cusp) : χ = χ' :=
   χ.cusp.cc_unique (Cusp.IsChar.isCentralCharacter_of_isChar rfl) (h ▸ Cusp.IsChar.isCentralCharacter_of_isChar rfl)
 theorem UC.rank_one (χ : UC K) (h : χ.1.1 = 1) : ∃ c : Hecke K, χ.1 = ⟨1, c.cusp⟩ ∧ c.cusp.Unitary ∧
@@ -214,12 +213,6 @@ theorem norm_sat {l : SymmetricPowerDeduction.Loc} (H : l.Laws) (hq : 0 < l.q) {
     rw [this, (H.unr_dim _ (u a (Multiset.mem_cons_self ..))).2, one_mul, Real.rpow_add hq,
       Complex.norm_cpow_eq_rpow_re_of_pos hq]
     simp
-theorem unlinked_small {l : SymmetricPowerDeduction.Loc} {φ : l.Par} (h : Loc.Small φ) : Unlinked φ := by
-  rintro a ha b hb ⟨-, k, h1, -, h2, h3⟩
-  have := abs_lt.1 (h a ha); have := abs_lt.1 (h b hb)
-  have h3 : (l.len a.1 : ℝ) + 1 ≤ k + l.len b.1 := by exact_mod_cast h3
-  have h1 : (1 : ℝ) ≤ k := by exact_mod_cast h1
-  linarith
 theorem isConj_rfl {K : Type} [Field K] [NumberField K] {n : ℕ} (π : Cusp K (Fin n)) :
     IsConj (RingEquiv.refl K) π π :=
   ⟨ContinuousMulEquiv.refl _, ⟨fun _ => rfl, RingEquiv.refl _, continuous_id, fun _ => rfl, fun _ => rfl⟩,
@@ -246,13 +239,6 @@ theorem par_congr {ρ : UC K.K} {n} {π : Cusp K.K (Fin n)} (h : ρ.1 = ⟨n, π
 theorem par_dual (ρ : UC K.K) : ∀ v, ρ.dual.par v = dualP (ρ.par v)
   | .inl v => ((par_congr ρ.dual_val).1 v).trans (A.O _ (pt K v) ρ.1.2).1
   | .inr w => ((par_congr ρ.dual_val).2 w).trans ((A.B.locInf _ _ ρ.1.2).1 _).2.1
-theorem par_tw (ρ χ : UC K.K) (h : χ.1.1 = 1) (v) : (ρ.tw χ).par v = tenP (ρ.par v) (χ.par v) := by
-  obtain ⟨c, h1, -, h2⟩ := χ.rank_one h
-  rcases v with v | w
-  · rw [(par_congr (h2 ρ)).1, (par_congr h1).1, char_par A.W A.B A.G A.O (pt K v) c]
-    exact (A.O _ (pt K v) ρ.1.2).2.1 c
-  · rw [(par_congr (h2 ρ)).2, (par_congr h1).2]
-    exact tw_parR A.B _ _ _
 theorem cc_unit (ρ : UC K.K) (v : TotallyRealFieldFinitePlace K) (u : Unr (ρ.par (.inl v))) : ‖(sat (ρ.par (.inl v))).prod‖ = 1 := by
   refine (norm_sat (A.W.laws (pt K v)) (GaloisRepresentationBasics.q_pos _) u).trans ?_
   erw [sym_sum (A.G.exp K ρ (.inl v)).2]; simp

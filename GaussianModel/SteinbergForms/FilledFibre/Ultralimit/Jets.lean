@@ -58,7 +58,6 @@ structure Jets where
 namespace Jets
 variable (Y : Jets n K Λ) {D E F : Divisor n} {x y : Λ → Bop K}
 
-theorem lattice_le (v D) : Y.lattice v D ≤ sub (Y.proj D).range := Y.into v le_rfl ▸ inf_le_left
 theorem bounded (v D) : Y.lattice v D ≲ ball 0 := (Y.comm v D).1.trans (.of_le (lat_le_ball _))
 
 theorem proj_act (D) : (Y.proj D).act (ball 0) = Y.lattice Y.gauss D := by
@@ -90,9 +89,6 @@ theorem eq (h : Y.Carries x D E A) (k : Y.Carries y D E A') (v) (e : x v = y v) 
 
 theorem unique (h : Y.Carries x D E A) (k : Y.Carries x D E A') : A = A' := h.eq k Y.gauss rfl
 
-theorem of_jet (h : ∀ v F, (Y.jet v E F).comp A = (diag _ (Bop.val (x v))).comp (Y.jet v D F)) : Y.Carries x D E ((Y.proj E).comp A) :=
-  ⟨by rw [← Lin.Map.comp_assoc, Y.proj_proj], fun v F => by rw [← Lin.Map.comp_assoc, Y.jet_proj, h]⟩
-
 theorem one : Y.Carries 1 D D (Y.proj D) := ⟨Y.proj_proj D, fun v F => by rw [Y.jet_proj]; ext; simp⟩
 
 theorem const {c : Bop K} (o : c.On Y.sitesᶜ) : Y.Carries (fun _ => c) D D ((diag _ (Bop.val c)).comp (Y.proj D)) :=
@@ -119,18 +115,6 @@ theorem act_le (h : Y.Carries x D E A) {v} {t : ℝ} (l : Deep (t + Y.height v D
   refine le_inf (by rw [← h.proj, act_comp]; exact act_le_range ..) (act_le_iff.1 ?_)
   rw [← act_comp, h.jet, act_comp]
   exact (act_le_ball_add (diag_act_le l) (Y.jet_le ..)).trans (by rw [twist_ball]; exact ball_le_ball (by linarith))
-
-theorem exists_inverse {A} (h : Y.Carries x D D A) (e : y * x = 1) : ∃ B, Y.Carries y D D B := by
-  have i (v F u) : diag _ (Bop.val (y v)) (Y.jet v D F (A u)) = Y.jet v D F u := by
-    rw [h.jet_apply, ← Lin.Map.mul_apply, ← map_mul, ← map_mul, ← Pi.mul_apply, e]; simp
-  have k : A.ker ≤ (Y.proj D).ker := fun u m => by
-    simpa using Y.eq_zero_of_jet (u := Y.proj D u) Y.gauss congr($(Y.proj_proj D) u) <| by
-      rw [← Lin.Map.comp_apply, Y.jet_proj, ← i, show A u = 0 by simpa using m]; simp
-  have r : A.range = (Y.proj D).range := eq_of_le_of_rk_le (by rw [← h.proj]; exact (Lin.Map.image_comp ..).trans_le (Lin.Map.image_mono _ le_top))
-    (by linarith [A.rk_ker_add_range, (Y.proj D).rk_ker_add_range, rk_mono k])
-  obtain ⟨B, b⟩ := SteinbergRankThree.Lam.exists_comp_of_range_le r.ge
-  exact ⟨_, of_jet (A := B) fun v F => Lin.Map.ext fun u => by
-    rw [Lin.Map.comp_apply, ← i, ← Lin.Map.comp_apply A, b, ← Lin.Map.comp_apply (Y.jet ..), Y.jet_proj]; rfl⟩
 
 theorem act_eq {A} (h : Y.Carries x D D A) {v w} (e : A.act (Y.lattice w D) = Y.lattice w D) (l : Deep 0 (x v)) :
     A.act (Y.lattice v D) = Y.lattice v D := by

@@ -44,11 +44,6 @@ def PolarizedGaloisRepExistenceWtDivFour : Prop := ∀ (n : ℕ) (π : FC n) (F 
     IsTotallyOddPolarized π.k (gen ρ) fun g => eps l g ^ (1 - (n : ℤ)) * ν g
 def IsShinRegular {K : Type} [Field K] (a : (K →+* ℂ) → Fin n → ℤ) : Prop := Odd n ∨
   (Even n ∧ ∃ τ, ∃ i j : Fin n, Even i.val ∧ j.val = i.val + 1 ∧ a τ j < a τ i)
-def B2' : Prop := ∀ (n : ℕ) (π : FC n) (F : Fld) [NumberField F] (χ : Hecke F) (l : ℕ) [Fact l.Prime] ι a,
-  0 < n → π.π.Wt a → IsShinRegular a → IsConjugateDualPair π F χ → ∃ ρ : Rep n (Ol l), IsRep (Gal π.k) ρ ∧
-    IsSemisimpleOn₂ (Gal π.k) (gen ρ) ∧ ∀ P hP,
-      ((l : Zb) ∉ P → wdPar (π.pt P hP) ι (fun g => (gen ρ g).val) = π.normalizedTwistParameter P hP) ∧
-      ((l : Zb) ∈ P → WDl ι (π.pt P hP) ρ (π.normalizedTwistParameter P hP))
 def PA (F : Fld) (π : FC n) (ι : Ql l ≃+* ℂ) (ρ : Rep n (Ol l)) (μ : G → Ql l) : Prop :=
   ∃ (_ : NumberField F) (χ : Hecke F) (ν : G → Ql l), π.π.IsRegularAlgebraic ∧ IsPolarizedPair₂ π F χ ∧ IsGaloisCharacterOfHecke ι χ ν ∧ IsGal0 π l ι ρ ∧
     ∀ g ∈ Gal F, μ g = eps l g ^ (1 - (n : ℤ)) * ν g

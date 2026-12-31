@@ -17,8 +17,6 @@ structure Null (e : G → ℝ) : Prop where
   mem (g) : e g ∈ Icc 0 1
   tendsto (k : FldInt) : Tendsto (fun R => ∫ g, e (g * slide (k : Adele)) ∂boxLaw 0 R 1) atTop (𝓝 0)
 
-theorem Null.integrable (h : Null e) (μ : Measure G) [IsFiniteMeasure μ] : Integrable e μ := .of_mem_Icc 0 1 h.measurable.aemeasurable (.of_forall h.mem)
-
 theorem exists_null {P : G → ℝ → Prop} (mono : ∀ g, Monotone (P g)) (top : ∀ g, P g 1) (h : ∀ ε > 0, ∀ᶠ g in longPoints, P g ε) :
     ∃ e, Null e ∧ ∀ g, ∀ ε > e g, P g ε := by
   classical

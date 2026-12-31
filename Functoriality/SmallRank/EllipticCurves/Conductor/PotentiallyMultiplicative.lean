@@ -134,30 +134,4 @@ theorem sq_δ {x : Pt} {ax : BoundedIrreducibleWeilCharacter x.k x.P} {δ : G �
   rw [axδ g hg]
   rcases Int.units_eq_one_or (δ g) with h | h <;> rw [h] <;> simp
 end PotentiallyMultiplicativeExponent
-theorem PotentiallyMultiplicativeExponent.par_dat (H : Hy) {k : Fld} [NumberField k] [IsTotallyReal k] (W : WeierstrassCurve k) [W.IsElliptic]
-    (π : Cusp k (Fin 2)) (hw : QuaternionJacquetLanglands.IsWeightTwo π) (hM : ∀ v, Good W v → (π.loc v).Sph ∧ RamanujanSelberg.satR π v = sE W v) (v : Pl k)
-    (hj : ¬ IsJIntegralAt₂ W v) (ha : (minEq W v).HasAdditiveReduction (v.adicCompletionIntegers k)) :
-    ∃ ax : BoundedIrreducibleWeilCharacter k (ptV k v).P, Cusp.par (ptV k v) π = {((ax, 1), 0)} ∧ ax.1 1 = 1 ∧ ¬ IsUnramifiedIrreducible ax ∧
-      ∀ g ∈ (ptV k v).W, ax.1 g ^ 2 = 1 := by
-  have ev : pl k (ptV k v).P (ptV k v).max = v := place_ptV v
-  obtain ⟨δ, hh, hN, -, hmu, hmain⟩ := H.mz k W (ptV k v).P (ptV k v).max (by rwa [ev])
-  have hmu' := FrobeniusRootsBaseChange.tr_mul W ev hmu
-  obtain ⟨ax, φ1, ax1, axδ⟩ := par_form H EllipticTateModule.L.pm W π hw hM v hh hN hmain
-  exact ⟨ax, φ1, ax1, fun u => ha.additiveReduction.ne
-    (hmu'.2 (PotentiallyMultiplicativeExponent.unr_δ (x := ptV k v) axδ u)).multiplicativeReduction, PotentiallyMultiplicativeExponent.sq_δ (x := ptV k v) axδ⟩
-theorem PotentiallyMultiplicativeExponent.t2 {k : Fld} [NumberField k] {v : Pl k} (h2 : (2 : 𝓞 k) ∉ v.asIdeal) : Valued.v (2 : (ptV k v).K) = 1 :=
-  PotentiallyMultiplicativeExponent.two_v h2
-theorem PotentiallyMultiplicativeExponent.epsilon_place_ramified_special {k : Fld} [NumberField k] {v : Pl k} (ax : BoundedIrreducibleWeilCharacter k (ptV k v).P) (ax1 : ax.1 1 = 1) (hr : ¬ IsUnramifiedIrreducible ax)
-    (sq2 : ∀ g ∈ (ptV k v).W, ax.1 g ^ 2 = 1) (t : Valued.v (2 : (ptV k v).K) = 1) {φ : Par (ptV k v)}
-    (φ1 : φ = {((ax, 1), 0)}) : ∃ c : ℂ, ∀ s, epsPsi (ptV k v) (psi (ptV k v)) φ s =
-      c * ((ptV k v).q : ℂ) ^ (-(((2 + 2 * (nP v : ℝ) : ℝ) : ℂ) * s)) := by
-  subst φ1
-  exact PotentiallyMultiplicativeExponent.epsilon_ramified_tensor_special (x := ptV k v) ax ax1 hr sq2 t (ψ := psi (ptV k v)) (WeilDeligneTheory.psi'.std (ptV k v)).2
-theorem PotentiallyMultiplicativeExponent.exp_of (H : Hy) : EpsilonExponentPotMultiplicative := fun k _ _ W _ π hm v hj ha h2 => by
-  obtain ⟨ax, φ1, ax1, hr, sq2⟩ := PotentiallyMultiplicativeExponent.par_dat H W π hm.1 hm.2.2 v hj ha
-  exact PotentiallyMultiplicativeExponent.epsilon_place_ramified_special ax ax1 hr sq2 (PotentiallyMultiplicativeExponent.t2 h2) φ1
-theorem epsilonExponentPotMultiplicative_of (mf : ModularityTotallyRealSubfields) (C : TotallyRealAndCMFunctoriality.FunctorialityTheorems) (S : AutomorphicRepresentationsGL.SupercuspidalCorrespondenceExists) (sm : BaseChangeAndInduction.UnitaryIsobaricStrongMultiplicityOne) (ru : RamanujanSelberg.UnramifiedParameterRestriction₂) (pu : RamanujanSelberg.UnramifiedParameterSatakeMatch) (fa : TotallyRealFieldWithFrobeniusPower)
-    (st : SteinbergIwahoriEigenvector) (bg : MoretBaillyTheory.T.BigImageChebotarev) (od : OddOrderPrimesChebotarev) (tx : EllipticTateModule.T.TateModuleExistence) (tg : EllipticTateModule.T.TateModuleGoodReduction) (br : EllipticTateModule.T.MinimalModelComparison) : EpsilonExponentPotMultiplicative :=
-  PotentiallyMultiplicativeExponent.exp_of ⟨mf, C, S, sm, ru, pu, fa, mulZ, st, bg, od, tx, tg, br, WeilDeligneTheory.solvableExtPrescribedCompletions_of_cft_of_cheb ClassFieldsTheory.classFieldTheory_of_reciprocity ClassFieldsTheory.chebotarev_holds₂,
-    EllipticTateModule.fullImagePersists_of tx EllipticTateModule.L.tateDeterminantCyclotomic_holds EllipticTateModule.ine EllipticTateModule.dck EllipticTateModule.adequate₂, EllipticTateModule.du', EllipticTateModule.L.goodReductionBasics₂, EllipticTateModule.sel EllipticTateModule.L.cheb, EllipticTateModule.ine, EllipticTateModule.L.cheb⟩
 end TotallyRealModularity

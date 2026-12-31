@@ -1,7 +1,8 @@
 import Functoriality.SmallRank.GaloisRepresentations.FontaineMazurPrimeRank.RationalPolarisation
 import Functoriality.SmallRank.GaloisRepresentations.LiftingEveryRank.FiniteOrderCharacters
-import Functoriality.SmallRank.GaloisRepresentations.LiftingTheorems.LiftingTheoremA
-import Functoriality.SmallRank.GaloisRepresentations.LiftingAnyWeight.SphericalExactWeights
+import Functoriality.SmallRank.GaloisRepresentations.SingleFactorLifting.HarrisTrick
+import Functoriality.SmallRank.AutomorphicForms.DefiniteUnitary.Defs
+import Functoriality.SmallRank.GaloisRepresentations.LiftingAnyWeight.Statement
 import Functoriality.SmallRank.GaloisRepresentations.FontaineMazurCompatibleSystems.ChoiceOfFields
 import Functoriality.SmallRank.GaloisRepresentations.FontaineMazurAllRanks.Hypotheses
 section
@@ -28,7 +29,7 @@ open AutomorphicRepresentationsGL (Cusp)
 
 noncomputable section
 namespace DworkFamily.FontaineMazurAllRanks.IntertwiningFormSchur
-open PolarisedDeformation DworkFamily DworkFamily.F DworkFamily.X
+open PolarisedDeformation DworkFamily DworkFamily.F
 
 variable {n p : ℕ} [Fact p.Prime]
 

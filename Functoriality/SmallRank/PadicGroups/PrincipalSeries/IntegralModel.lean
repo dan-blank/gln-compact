@@ -5,7 +5,6 @@ import Functoriality.SmallRank.AutomorphicForms.DefiniteUnitaryGroups.Intermedia
 import Functoriality.SmallRank.PadicGroups.HyperspecialSubgroups.HermitianMatricesLocalRing
 import Functoriality.SmallRank.Algebra.CentralSimpleAlgebras.LocalDivisionRamification
 import Functoriality.SmallRank.GaloisRepresentations.TensorProductLifting.CongruenceSubgroupCharacter
-import Functoriality.SmallRank.Statements.TensorProductLifting.AlgebraicModularForms
 section
 
 open scoped NumberField TensorProduct Matrix Topology Classical Pointwise

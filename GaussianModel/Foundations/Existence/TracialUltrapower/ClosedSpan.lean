@@ -34,9 +34,6 @@ theorem map (h : Spans s x) {t : Set M} (f : N →ₗ[ℂ] M) (c : ∀ (a : ℕ 
 theorem trans (h : Spans s x) (k : ∀ x ∈ s, Spans t x) : Spans t x := h.map .id (fun _ _ => id) k
 theorem mono (h : Spans s x) (l : s ⊆ t) : Spans t x := h.trans fun _ m => mem (l m)
 
-theorem conj (h : Spans s x) (y z) (k : ∀ x ∈ s, Spans t (y * x * z)) : Spans t (y * x * z) :=
-  h.map (.mulLeftRight ℂ (y, z)) (fun _ _ t => (t.const_mul y).mul_const z) k
-
 theorem mul (h : Spans s x) (k : Spans t y) (m : ∀ x ∈ s, ∀ y ∈ t, x * y ∈ r) : Spans r (x * y) :=
   h.map (.mulRight ℂ y) (fun _ _ t => t.mul_const y) fun x h => k.map (.mulLeft ℂ x) (fun _ _ t => t.const_mul x) fun y k => mem (m x h y k)
 
@@ -88,10 +85,5 @@ theorem exists_lift (i : N →⋆ₐ[ℂ] M) (j : Injective i) (f : A →⋆ₐ[
   choose F k using h
   refine ⟨{ toFun := F, map_one' := ?_, map_mul' := ?_, map_zero' := ?_, map_add' := ?_, commutes' := ?_, map_star' := ?_ }, k⟩ <;>
     intros <;> apply j <;> simp [k, map_star, AlgHomClass.commutes]
-
-theorem exists_action {G : Type} [Group G] (F : G → N →⋆ₐ[ℂ] N) (one : ∀ x, F 1 x = x) (mul : ∀ g h x, F (g * h) x = F g (F h x)) :
-    ∃ m : G →* N ≃⋆ₐ[ℂ] N, ∀ g x, m g x = F g x :=
-  ⟨.mk' (fun g => .ofBijective (F g) (bijective_iff_has_inverse.2 ⟨F g⁻¹, fun x => by simp [← mul, one], fun x => by simp [← mul, one]⟩))
-    fun g h => StarAlgEquiv.ext (mul g h), fun _ _ => rfl⟩
 
 end GaussianFoundations.Existence.Model

@@ -277,8 +277,6 @@ def TotallyRealFieldWithFrobeniusPower : Prop := ∀ (k : Fld) [NumberField k] [
   g ∈ Gal k → (∀ x : Zb, g • x - x ^ (GaloisComparison.qq k P ^ d) ∈ P) → FiniteDimensional ℚ N → GalOver k N → 0 < d →
   ∃ K : Fld, k ≤ K ∧ FiniteDimensional ℚ K ∧ IsTotallyReal K ∧ IsFrob K P g ∧ GaloisComparison.qq K P = GaloisComparison.qq k P ^ d ∧
     Ine P ⊓ Gal K ≤ Gal N
-def LocZOf' : Prop := ModularityTotallyRealSubfields → TotallyRealAndCMFunctoriality.FunctorialityTheorems → AutomorphicRepresentationsGL.SupercuspidalCorrespondenceExists → BaseChangeAndInduction.UnitaryIsobaricStrongMultiplicityOne → RamanujanSelberg.UnramifiedParameterRestriction₂ → RamanujanSelberg.UnramifiedParameterSatakeMatch → TotallyRealFieldWithFrobeniusPower → PotentiallyGoodReduction → NeronOggShafarevichPotentiallyGood → EllipticTateModule.T.TateModuleExistence →
-  EllipticTateModule.T.TateModuleGoodReduction → EllipticTateModule.T.MinimalModelComparison → LocalFactorIntegralJ
 def SteinbergIwahoriEigenvector : Prop := ∃ C : ℕ, ∀ (l : ℕ) [Fact l.Prime] (K E₀ : Fld) [NumberField K] (ι : Ql l ≃+* ℂ) (U : Set (Ideal Zb))
   (π : Cusp K (Fin 2)) (R : Rep 2 (Ol l)), IsAdmissibleBasePair K E₀ → Lrg C l (K ⊔ E₀) → IsAuxiliaryLevelSet l K E₀ U → Lev U π → IsRep (Gal K) R →
   Big (K ⊔ E₀) (red R) → (∀ P ∈ U, ∀ g ∈ loc K P, red R g = 1) →
@@ -321,7 +319,6 @@ def LocalFactorNonIntegralJ : Prop := ∀ (k : Fld) [NumberField k] [IsTotallyRe
        else 1)
 def LocMOf : Prop := ModularityTotallyRealSubfields → TotallyRealAndCMFunctoriality.FunctorialityTheorems → AutomorphicRepresentationsGL.SupercuspidalCorrespondenceExists → BaseChangeAndInduction.UnitaryIsobaricStrongMultiplicityOne → RamanujanSelberg.UnramifiedParameterRestriction₂ → RamanujanSelberg.UnramifiedParameterSatakeMatch → TotallyRealFieldWithFrobeniusPower → TateModuleNonIntegralJ → SteinbergIwahoriEigenvector → MoretBaillyTheory.T.BigImageChebotarev →
   OddOrderPrimesChebotarev → EllipticTateModule.T.TateModuleExistence → EllipticTateModule.T.TateModuleGoodReduction → EllipticTateModule.T.MinimalModelComparison → LocalFactorNonIntegralJ
-def HasseWeilAssembly : Prop := ModularityTotallyRealSubfields → WeightTwoFunctionalEquation → LocalFactorIntegralJ → LocalFactorNonIntegralJ → CentralCharacterFromSatake → GoodModelsExist → GTr → RamanujanSelberg.Tr → RamanujanSelberg.Mod → RamanujanSelberg.UnramifiedParameterSatakeMatch → ModularityAndHasseBound → HasseWeilTotallyReal
 end TotallyRealModularity
 end
 end

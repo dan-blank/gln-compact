@@ -120,11 +120,5 @@ def large (s : Site) : Large K →+* R :=
   .mk' ⟨⟨fun a => ρ.act ((Chart.site .factorial s).kernel a.1), (congrArg _ ((Chart.kernel_site_one (τ := .factorial) s).trans kernel_unit)).trans ρ.act_one⟩,
     fun a b => ρ.mul_kernel _ (.of_found a.2) (.of_found b.2)⟩ fun a b => ρ.add_kernel _ (.of_found a.2) (.of_found b.2)
 
-theorem index_large {g : Perm Site} (f : ∀ s ∉ J, g s = s) (s a) : SemiconjBy (ρ.act fun _ => .index g) (ρ.large s a) (ρ.large (g s) a) := by
-  have e : (Chart.site .factorial (g s)).kernel a.1 = ((Chart.site .factorial s).move g).kernel a.1 :=
-    Chart.kernel_eq (fun _ u => u) (by simp [Chart.Links, Chart.move, Chart.site]) (by simp) (by simp)
-  have := ρ.conj f (.kernel (.site .factorial s) (.of_found a.2))
-  rwa [← e.trans (kernel_move ..)] at this
-
 end Kernels
 end Maass.First

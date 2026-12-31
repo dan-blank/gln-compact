@@ -12,24 +12,8 @@ theorem _root_.ModusPonensForm.LL.LocalLanglandsConsequences.tensor (hG : Unitar
 end LocalLanglandsCorrespondence.LocalLanglandsMain
 end
 section
-namespace GT.H
-open AutomorphicTensorProduct.TensorProductFromCohomology
-theorem _root_.ModusPonensForm.ConditionalTransfers.H.c3_coh (hG : UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) (T : AsmTop) (B : QuadraticBaseChangeGL2Exists) (c : ArchimedeanWhittakerTheory.SectionCoefficientVector) : C3two :=
-  c3_of T B (ModusPonensForm.coreStatement_of_globalHypothesis hG) (CMBaseChange.parahoricTensorTransfer_holds (ModusPonensForm.lifting_hypotheses_bundle_of hG) (ModusPonensForm.lifting_hypotheses_bundle_of hG).core (ModusPonensForm.lifting_initial_case_of hG) weakProductFinitePlacesNonunitary_statement_holds EN_supportCharsFromGamma isobaric_patching_holds)
-    (LocalLanglandsCorrespondence.supercuspidalCorrespondence_of_galois (ModusPonensForm.coreStatement_of_globalHypothesis hG) BaseChangeAndInduction.Main.archimedeanBaseChange_holds (ModusPonensForm.galois_representation_property_of hG)) (mbX c)
-    (ArchimedeanWhittakerTheory.tempered_at_infinity_of_nonvanishing (ModusPonensForm.coreStatement_of_globalHypothesis hG) (ArchimedeanWhittakerTheory.mb' (ArchimedeanWhittakerTheory.entireWhittakerFamily_of_sectionCoefficientVector c) ArchimedeanWhittakerTheory.gx) (UnitaryWhittaker.nonVanS_all unitary_lift_holds (ModusPonensForm.tensorProduct_hypotheses_of hG) fieldConstructions_holds₂))
-end GT.H
-end
-section
-namespace GT.H
-theorem _root_.ModusPonensForm.ConditionalTransfers.H.c3twoCoh (hG : UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : C3two := ModusPonensForm.ConditionalTransfers.H.c3_coh hG asmTop quadratic_baseChange_gl2_totallyComplex ArchimedeanWhittakerTheory.Coef.coefI
-end GT.H
-end
-section
 namespace GT
-theorem _root_.ModusPonensForm.ConditionalTransfers.supercuspidalCorrespondence_exists (hG : UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : AutomorphicRepresentationsGL.SupercuspidalCorrespondenceExists := LocalLanglandsCorrespondence.supercuspidalCorrespondence_of_galois (ModusPonensForm.coreStatement_of_globalHypothesis hG) BaseChangeAndInduction.Main.archimedeanBaseChange_holds (ModusPonensForm.galois_representation_property_of hG)
 theorem _root_.ModusPonensForm.ConditionalTransfers.smfCoh (hG : UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : TotallyRealFunctoriality.SmallExponentRigidity := TotallyRealFunctoriality.smf (ModusPonensForm.tensorProduct_hypotheses_of hG)
-theorem _root_.ModusPonensForm.ConditionalTransfers.mainCoh (hG : UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : Main := bridge (ModusPonensForm.ConditionalTransfers.smfCoh hG) (ModusPonensForm.ConditionalTransfers.supercuspidalCorrespondence_exists hG) (ModusPonensForm.ConditionalTransfers.H.c3twoCoh hG)
 end GT
 end
 section

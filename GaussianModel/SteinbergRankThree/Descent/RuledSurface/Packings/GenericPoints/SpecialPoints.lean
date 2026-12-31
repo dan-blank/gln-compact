@@ -1,5 +1,4 @@
 import GaussianModel.SteinbergRankThree.Shimura.FrobeniusFlow
-import GaussianModel.SteinbergRankThree.Shimura.SpecialPoints.PairAction
 import GaussianModel.Foundations.Motives.NumberFields.Embedding.Matrices
 
 noncomputable section

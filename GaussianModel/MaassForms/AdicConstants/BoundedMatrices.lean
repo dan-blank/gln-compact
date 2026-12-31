@@ -61,21 +61,7 @@ theorem op_mem_top (a x) : 𝒜.op R a x ∈ 𝒜.top R := by
 theorem on_op (a) : (On R.sites).HasMap (𝒜.op R a) := by
   by_cases h : Bounded a; exacts [op_eq 𝒜 R h ▸ 𝒜.on_act R h, op_eq_zero 𝒜 R h ▸ .zero]
 
-theorem perm_op (g a) : (perm g).onMap (𝒜.op R a) = 𝒜.op (R.move g) a := by
-  by_cases h : Bounded a
-  · rw [op_eq _ _ h, op_eq _ _ h]; exact Lin.Map.graph_injective (by simpa using 𝒜.perm_act R g h)
-  · simp [op_eq_zero _ _ h]
-
-theorem op_mem (a) {X : k.Sub Unit} (h : On (↑R.sites)ᶜ X) (m : x ∈ X) : 𝒜.op R a x ∈ X :=
-  ((image_of_indep (On.indep_compl (on_op 𝒜 R a) h)).le (Lin.Map.mem_image.2 ⟨x, m, rfl⟩)).2
-
-theorem on_top : On R.sites (𝒜.top R) := (on_op 𝒜 R _).image (Class.top _)
-
 theorem on_sub (Y) : On R.sites (𝒜.sub R Y) := (on_op 𝒜 R _).image (Class.top _)
-
-theorem perm_top (g) : perm g (𝒜.top R) = 𝒜.top (R.move g) := by simp [top, perm_op]
-
-theorem perm_sub (g Y) : perm g (𝒜.sub R Y) = 𝒜.sub (R.move g) Y := by simp [sub, perm_op]
 
 theorem range_le_top (a) : (𝒜.op R a).range ≤ 𝒜.top R := Lin.Map.image_le_iff.2 fun _ _ => Lin.Map.mem_preimage.2 (op_mem_top ..)
 

@@ -200,9 +200,6 @@ theorem law_univ : (S.law a b).real univ = r b - r a := by
   simp only [← S.law_Ici h]
   exact (ENNReal.tendsto_toReal (measure_ne_top _ _)).comp (tendsto_measure_Ici_atBot _)
 
-theorem law_Iio (t : ℝ) : (S.law a b).real (Iio t) = r b - r (S.step a b t) := by
-  rw [← compl_Ici, measureReal_compl measurableSet_Ici, S.law_univ h, S.law_Ici h]; ring
-
 theorem law_Ico (l : t ≤ s) : (S.law a b).real (Ico t s) = r (S.step a b t) - r (S.step a b s) := by
   rw [← Ici_sdiff_Ici, measureReal_sdiff (Ici_subset_Ici.2 l) measurableSet_Ici, S.law_Ici h, S.law_Ici h]; ring
 

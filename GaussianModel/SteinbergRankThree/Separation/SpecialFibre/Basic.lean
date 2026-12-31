@@ -1,3 +1,0 @@
-import GaussianModel.SteinbergRankThree.Separation.SpecialFibre.Basic.CellPackings
-import GaussianModel.SteinbergRankThree.Separation.SpecialFibre.Basic.Gaps
-import GaussianModel.SteinbergRankThree.Separation.SpecialFibre.Basic.RationalMultipliers

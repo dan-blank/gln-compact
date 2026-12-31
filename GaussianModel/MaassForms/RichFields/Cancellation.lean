@@ -176,16 +176,6 @@ theorem down_sup_off (x : On c.newᶜ X) (y : On (S ∪ c.new)ᶜ Y) (l : X ≤ 
 
 theorem down_inf_off (y : On (S ∪ c.new)ᶜ Y) (l : E'.pow κ ≤ X) : c.down (X ⊓ Y) = c.down X ⊓ Y := by rw [c.down_inf l, c.down_off y]
 
-theorem excess_down_down_eq_div_mul (d : Cancel T F' F) (h : Disjoint (S ∪ c.new) (T ∪ d.new)) (x : On c.newᶜ X) (x' : On (T ∪ d.new)ᶜ X)
-    (y : On d.newᶜ Y) (y' : On (S ∪ c.new)ᶜ Y) :
-    exc (c.down X) (d.down Y) = exc (X ⊓ E.pow κ ⊓ F.pow κ) (Y ⊓ F.pow κ ⊔ E'.pow κ ⊔ F'.pow κ) / ((rk E - rk E') * (rk F - rk F')) := by
-  have e : On (T ∪ d.new)ᶜ E := On.compl (On.inl c.on_top) h.symm
-  have e' : On (T ∪ d.new)ᶜ E' := On.compl (On.inl c.on_bot) h.symm
-  have f := d.off_new d.on_top; have e'' := d.off e'
-  have s := Set.union_subset_iff.1 h.subset_compl_left
-  rw [c.excess_down_left_eq_div x (d.on_down_of_subset y' s.1 s.2), ← d.down_inf_source, ← d.down_sup_off (by in_class) ((On _).pow e') inf_le_right,
-    d.excess_down_right_eq_div (by in_class) (by in_class), div_div, mul_comm]
-
 theorem pHom_down (φ : PHom P Ω) (h : c.In P) (e : P E') (x : P X) (fix : φ c.ψ.graph = c.ψ.graph) (fix' : φ E' = E') : φ (c.down X) = c.down (φ X) := by
   have m : P.HasMap c.ψ := h.1
   rw [down, φ.map_preimage h.along (by in_class)]

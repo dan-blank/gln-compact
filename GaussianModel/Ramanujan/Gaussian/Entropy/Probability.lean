@@ -82,16 +82,9 @@ theorem probability_comp_eq (E : Ω' → Prop) : pr (fun x => E (f x)) = pr E :=
 theorem ent_eq : ent (fun x => k (f x)) = ent k := by
   rw [ent, ent, ← h]; congr! 3 with x; exact h.probability_comp_eq (k · = k (f x))
 
-theorem given_eq : given (fun x => k (f x)) (fun x => k' (f x)) = given k k' := congr($(h.ent_eq fun x => (k x, k' x)) - $(h.ent_eq k'))
 end Uniform
 
-theorem uniform_iff [Nonempty Ω] {f : Ω → Ω'} : Uniform f ↔ ∀ y, pr (f · = y) = (Fintype.card Ω' : ℝ)⁻¹ := by
-  refine ⟨fun h y => (h.probability_comp_eq (· = y)).trans (by simp [probability_eq_card_div]), fun h g => ?_⟩
-  rw [Fintype.expect_eq_sum_div_card g, Finset.sum_div]
-  simpa [h, inv_mul_eq_div] using (sum_probability_mul_eq_expect (E := fun _ => True) (k := f) (s := .univ) (by simp) g).symm
-
 theorem uniform_equiv (e : Ω ≃ Ω') : Uniform e := fun _ => Fintype.expect_equiv e _ _ fun _ => rfl
-theorem uniform_fst [Nonempty Ω'] : Uniform (Prod.fst : Ω × Ω' → Ω) := fun g => by simp [← Finset.univ_product_univ, Finset.expect_product]
 theorem uniform_snd [Nonempty Ω] : Uniform (Prod.snd : Ω × Ω' → Ω') := fun g => by simp [← Finset.univ_product_univ, Finset.expect_product]
 
 theorem Lens.uniform [Nonempty Ω] (l : Lens Ω Ω') : Uniform l.get := fun g => by

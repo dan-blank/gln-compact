@@ -26,7 +26,6 @@ def opsOf (P : Class L) : Subring (Op L) :=
 
 variable [Ranked L]
 
-theorem Op.rank_add_le (x y : Op L) : ‖x + y‖ ≤ ‖x‖ + ‖y‖ := (rk_mono range_add_le).trans (rk_sup_le ..)
 theorem Op.rank_le_left (x y : Op L) : ‖x * y‖ ≤ ‖x‖ := rk_mono range_mul_le
 
 theorem Op.rank_le_right (x y : Op L) : ‖x * y‖ ≤ ‖y‖ := by
@@ -39,11 +38,6 @@ variable {F L L' : Lin} [Tensor F] [Tensor L] [Tensor L'] {ι A R R' : Type} [Fi
 instance [Products F] : Rich F := ⟨Products.out.rich⟩
 
 theorem rich_lin_of_rich [Complete L] {N : SubField L} (h : N.Rich) : Rich N.lin := ⟨.of_image N.incl (N.range_incl.symm ▸ h : N.incl.range.Rich)⟩
-
-theorem Op.exists_map [Complete L] (σ : SitedFieldEmbedding L L') {y : Op L'} (h : σ.range y.graph) : ∃ x : Op L, x.map σ.toHom = y := by
-  obtain ⟨Γ, -, e⟩ := h
-  obtain ⟨x, rfl⟩ := (exists_graph (Γ := Γ)).2 ⟨σ.eq_iff.1 (by simp [e]), σ.eq_iff.1 (by simp [e])⟩
-  exact ⟨x, graph_inj.1 (by simpa using e)⟩
 
 namespace Rich
 variable [Rich F]

@@ -1,6 +1,9 @@
 import GaussianModel.SteinbergRankThree.Automorphic.GL3.ConverseTheorem.PrimePowers
 import GaussianModel.SteinbergRankThree.Automorphic.GL3.ConverseTheorem.Statement.LFunctionHypotheses
-import GaussianModel.SteinbergRankThree.Automorphic.Covers.Poles
+import GaussianModel.SteinbergRankThree.Automorphic.Covers.EulerFactors
+import GaussianModel.RankTwo.Automorphic.Covers.Conductor.Basic
+import GaussianModel.RankTwo.Automorphic.Primes.HeckeResidues
+import GaussianModel.RankTwo.Automorphic.Primes.ConvolutionPole
 
 noncomputable section
 namespace FormsAsCovers.Close

@@ -1,2 +1,1 @@
-import GaussianModel.SteinbergRankThree.Automorphic.GL3.ConverseTheorem.Family.Adeles.AdditiveCharacter
 import GaussianModel.SteinbergRankThree.Automorphic.GL3.ConverseTheorem.Family.Adeles.Scaling

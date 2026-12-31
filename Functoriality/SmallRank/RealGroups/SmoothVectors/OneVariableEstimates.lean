@@ -29,31 +29,6 @@ theorem norm_le_of_linear_ode {F G : ℝ → ℂ} {r s t M : ℝ} (h : ∀ t, Ha
     _ = Real.exp (r * t) * ‖F 0‖ + Real.exp (s * t) * (M * t) := by
       rw [show s * t = r * t + (s - r) * t by ring, Real.exp_add]; ring
     _ ≤ _ := by rw [mul_add]; gcongr
-theorem norm_le_of_linear_ode_of_tendsto_zero {F G : ℝ → ℂ} {r γ t M : ℝ} (h : ∀ t, HasDerivAt F (G t + r * F t) t) (r0 : 0 ≤ r) (hγ : 0 < γ)
-    (l : Tendsto F atTop (𝓝 0)) (b : ∀ x, t ≤ x → ‖G x‖ ≤ M * Real.exp (-γ * (x - t))) : ‖F t‖ ≤ M / γ := by
-  have M0 : 0 ≤ M := by simpa using (norm_nonneg _).trans (b t le_rfl)
-  have k : ∀ x, t ≤ x → ‖(Real.exp (-r * x) : ℂ) * F x - Real.exp (-r * t) * F t‖ ≤ Real.exp (-r * t) * (M / γ) :=
-    fun x hx => by
-    have := image_norm_le_of_norm_deriv_right_le_deriv_boundary (a := t) (b := x)
-      (f := fun x => (Real.exp (-r * x) : ℂ) * F x - Real.exp (-r * t) * F t) (f' := fun x => Real.exp (-r * x) * G x)
-      (fun y _ => ((hasDerivAt_exp_neg_mul h y).sub_const _).continuousAt.continuousWithinAt)
-      (fun y _ => ((hasDerivAt_exp_neg_mul h y).sub_const _).hasDerivWithinAt)
-      (B := fun y => Real.exp (-r * t) * (M / γ) * (1 - Real.exp (-γ * (y - t))))
-      (B' := fun y => Real.exp (-r * t) * (M * Real.exp (-γ * (y - t)))) (by simp) (fun y => by
-        refine (((((hasDerivAt_id y).sub_const t).const_mul (-γ)).exp.const_sub 1).const_mul _).congr_deriv ?_
-        simp; field_simp) (fun y hy => by
-        rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg (Real.exp_pos _).le]
-        refine mul_le_mul (Real.exp_le_exp.2 (by nlinarith [hy.1])) (b y hy.1) (norm_nonneg _) (Real.exp_pos _).le)
-      ⟨hx, le_rfl⟩
-    exact this.trans (mul_le_of_le_one_right (by positivity) (by linarith [Real.exp_pos (-γ * (x - t))]))
-  have l2 : Tendsto (fun x => (Real.exp (-r * x) : ℂ) * F x) atTop (𝓝 0) := by
-    refine squeeze_zero_norm' ?_ (tendsto_zero_iff_norm_tendsto_zero.1 l)
-    filter_upwards [eventually_ge_atTop 0] with x hx
-    rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg (Real.exp_pos _).le]
-    exact mul_le_of_le_one_left (norm_nonneg _) (Real.exp_le_one_iff.2 (by nlinarith))
-  have := le_of_tendsto (l2.sub_const _).norm ((eventually_ge_atTop t).mono k)
-  rw [zero_sub, norm_neg, norm_mul, Complex.norm_real, Real.norm_of_nonneg (Real.exp_pos _).le] at this
-  exact le_of_mul_le_mul_left this (Real.exp_pos _)
 theorem pow_le_exp (q : ℕ) {γ : ℝ} (hγ : 0 < γ) : ∃ K, 0 ≤ K ∧ ∀ x, 0 ≤ x → (1 + x) ^ q ≤ K * Real.exp (γ * x) := by
   refine ⟨q.factorial * Real.exp γ / γ ^ q, by positivity, fun x hx => ?_⟩
   have := Real.pow_div_factorial_le_exp (γ * (1 + x)) (by positivity) q

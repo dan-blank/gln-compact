@@ -47,19 +47,6 @@ theorem exists_den : ∃ N : 𝓞 F, N ≠ 0 ∧ ∀ q : F, (∀ a : 𝓞 F, eT 
   have h2 : ((c i : 𝓞 F) : F) = (N : 𝓞 F) * B i := (hc i).trans (Algebra.smul_def _ _)
   simp [h2, Algebra.smul_def]; ring
 variable [IsTotallyReal F]
-theorem trace_re (q : F) : ((Algebra.trace ℚ F q : ℚ) : ℝ) = ∑ w : InfinitePlace F, re w q := by
-  have h := trace_eq_sum_embeddings ℂ (K := ℚ) (L := F) (x := q)
-  apply Complex.ofReal_injective
-  push_cast
-  refine h.trans (Fintype.sum_bijective (fun σ => InfinitePlace.mk σ.toRingHom) ⟨fun a b e => ?_, fun w => ?_⟩ _ _ fun σ => ?_)
-  · have r : ∀ φ : F →+* ℂ, (InfinitePlace.mk φ).embedding = φ := fun φ =>
-      InfinitePlace.embedding_mk_eq_of_isReal (InfinitePlace.isReal_mk_iff.1 (IsTotallyReal.isReal _))
-    have := congrArg InfinitePlace.embedding e
-    simp only [r] at this
-    exact AlgHom.coe_ringHom_injective this
-  · exact ⟨w.embedding.toRatAlgHom, InfinitePlace.mk_embedding w⟩
-  · rw [re, InfinitePlace.embedding_of_isReal_apply,
-      InfinitePlace.embedding_mk_eq_of_isReal (InfinitePlace.isReal_mk_iff.1 (IsTotallyReal.isReal _))]; rfl
 def IsPrincipalPartApprox (v : Pl F) (x : Fv F v) (q : F) : Prop := ‖toV v q - x‖ ≤ 1 ∧ ∀ w, w ≠ v → ‖toV w q‖ ≤ 1
 theorem exists_ap (v : Pl F) (x : Fv F v) : ∃ q, IsPrincipalPartApprox v x q := by
   classical
@@ -99,60 +86,6 @@ theorem psi_cont (v : Pl F) : Continuous (psi v) := by
   filter_upwards [Metric.closedBall_mem_nhds x one_pos] with y hy
   have : y = x + (y - x) := by ring
   rw [this, AddChar.map_add_eq_mul, psi_triv v (y - x) (by simpa [dist_eq_norm] using hy), mul_one]
-theorem psi_prod (T : Finset (Pl F)) (q : F) (h : ∀ v ∉ T, ‖toV v q‖ ≤ 1) :
-    ∏ v ∈ T, psi v (toV v q) = eT (-q) := by
-  classical
-  choose r hr using fun v => exists_ap v (toV v q)
-  obtain ⟨a, ha⟩ := int_of (q := ∑ v ∈ T, r v - q) fun w => by
-    by_cases e : w ∈ T
-    · rw [← Finset.add_sum_erase _ _ e, map_sub, map_add, add_sub_right_comm, map_sum]
-      exact norm_add_le_of_le_local (hr w).1 (norm_sum_le_of_le_local _ _ zero_le_one fun v hv => (hr v).2 w (Finset.ne_of_mem_erase hv).symm)
-    · rw [map_sub, map_sum]
-      exact norm_sub_le_of_le_local (norm_sum_le_of_le_local _ _ zero_le_one fun v hv => (hr v).2 w (by rintro rfl; exact e hv)) (h w e)
-  have : -q = ∑ v ∈ T, -r v + a := by rw [ha, Finset.sum_neg_distrib]; ring
-  rw [this, AddChar.map_add_eq_mul, eT_int, mul_one]
-  refine (Finset.prod_congr rfl fun v _ => psi_eq (hr v)).trans ?_
-  clear this ha h
-  induction T using Finset.induction_on with
-  | empty => simp
-  | insert v T hv ih => rw [Finset.prod_insert hv, Finset.sum_insert hv, AddChar.map_add_eq_mul, ih]
-theorem psi_bd : ∃ N : 𝓞 F, N ≠ 0 ∧ ∀ (v : Pl F) (x : Fv F v), 1 < ‖x‖ → (∀ y, ‖y‖ ≤ ‖x‖ → psi v y = 1) →
-    ‖toV v (N : F)‖ * ‖x‖ ≤ 1 := by
-  obtain ⟨N, h0, hN⟩ := exists_den (F := F)
-  refine ⟨N, h0, fun v x hx h => ?_⟩
-  obtain ⟨q, hq⟩ := exists_ap v x
-  have e : ‖toV v q‖ = ‖x‖ := by
-    have : toV v q = x + (toV v q - x) := by ring
-    rw [this, IsUltrametricDist.norm_add_eq_max_of_norm_ne_norm (hq.1.trans_lt hx).ne', max_eq_left (hq.1.trans hx.le)]
-  obtain ⟨b, hb⟩ := hN q fun a => by
-    rw [← neg_neg (q * a), ← psi_eq (v := v) (x := toV v (-(q * a))) ⟨by simp, fun w hw => by
-      simpa using mul_le_one₀ (hq.2 w hw) (norm_nonneg _) (norm_toCompletion_integer_le_one a)⟩]
-    refine h _ ?_
-    rw [map_neg, norm_neg, map_mul, norm_mul, e]
-    exact mul_le_of_le_one_right (norm_nonneg _) (norm_toCompletion_integer_le_one a)
-  rw [← e, ← norm_mul, ← map_mul, ← hb]; exact norm_toCompletion_integer_le_one b
-theorem psi_ne (v : Pl F) : psi v ≠ 1 := fun h => by
-  obtain ⟨N, h0, hN⟩ := psi_bd (F := F)
-  have p : 0 < ‖toV v (N : F)‖ := norm_pos_iff.2 (by simpa using h0)
-  obtain ⟨x, hx⟩ := NormedField.exists_lt_norm (Fv F v) (max 1 ‖toV v (N : F)‖⁻¹)
-  have := hN v x (lt_of_le_of_lt (le_max_left _ _) hx) (by simp [h])
-  have h2 := (inv_lt_iff_one_lt_mul₀' p).1 (lt_of_le_of_lt (le_max_right _ _) hx)
-  linarith
-theorem psi_unram : ∀ᶠ v in cofinite, Unram v (psi (F := F) v) := by
-  obtain ⟨N, h0, hN⟩ := psi_bd (F := F)
-  filter_upwards [(poles (N : F)⁻¹).compl_mem_cofinite] with v hv
-  refine ⟨psi_triv v, ?_⟩
-  by_contra! e
-  have p : 0 < ‖toV v (N : F)‖ := norm_pos_iff.2 (by simpa using h0)
-  have hx : ‖(unif v ^ (-1 : ℤ)).val‖ = qv v := by rw [norm_unif_zpow]; simp
-  have := hN v _ (hx ▸ one_lt_residueCard₇ v) (hx ▸ e)
-  rw [hx] at this
-  have h1 : ‖toV v (N : F)‖⁻¹ ≤ 1 := by simpa using hv
-  have := (inv_le_one₀ p).1 h1
-  nlinarith [one_lt_residueCard₇ v]
-theorem eT_coe (q : F) : Complex.exp (2 * Real.pi * Complex.I * (∑ w : InfinitePlace F, 1 * re w q : ℝ)) = eT q := by
-  change _ = ((Circle.exp _ : Circle) : ℂ)
-  rw [Circle.coe_exp, trace_re]; congr 1; simp; ring
 theorem coe_prod {ι : Type} (s : Finset ι) (f : ι → Circle) : ((∏ i ∈ s, f i : Circle) : ℂ) = ∏ i ∈ s, (f i : ℂ) :=
   map_prod Circle.coeHom f s
 end LocalHarmonicAnalysis.WeilRepresentationPresentation

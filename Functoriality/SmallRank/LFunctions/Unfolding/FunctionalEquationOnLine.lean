@@ -66,24 +66,6 @@ theorem cross {Z Zs gn gd a b N G a' b' N' G' : ℂ → ℂ} (h : Side Z Zs gn g
 variable {F : Type} [Field F] [NumberField F] [IsTotallyReal F] {S0 : Finset (Pl F)} {n : ℕ} {κ : ℝ}
   {ψ : GlobalAddCharacter F S0} {m : SymplecticMeasureData F S0 n} {σ0 : Sigma0 F S0 n κ} {ℒ : LT S0 n} {M : Mps ψ n} {C : SemilocalMetaplecticCovers ψ n}
   {l : LeviMeasureData F S0 n} {ε : AdelicMetaplecticGroup C M → ℂ}
-theorem continuous_and_bounded_of_whittakerOccursIn (I : WhittakerUniquenessSemilocal ψ m σ0) {σ 𝒲} (h1 : InT ψ m σ0 σ) (h2 : IsComp ψ m σ 𝒲) {WR} (h : WhittakerOccursIn ψ m σ WR) :
-    Continuous WR ∧ ∃ B, ∀ g, ‖WR g‖ ≤ B := by
-  obtain ⟨φ, hφ, hk, h0, rfl⟩ := h
-  obtain ⟨B, hB⟩ := (I σ 𝒲 h1 h2).2.2 φ hφ hk 0
-  exact ⟨(WhittakerL2Bounds.W_cont ψ m (h1.1.1.1 hφ).1).comp (by fun_prop), B, fun g => WhittakerL2Bounds.W_le ψ m fun u _ => by
-    obtain ⟨γ, h⟩ := hB (u.1 * (g, h0)); simpa using h⟩
-theorem LS_ne_zero_of_three_lt_re (hn : 1 ≤ n) (P : TransferHypotheses₂ ψ m σ0 ℒ M) (I : InputsEis ψ m σ0 ℒ M C l ε) (L : LocAll ψ M) {σ 𝒲}
-    (h1 : InT ψ m σ0 σ) (h2 : IsComp ψ m σ 𝒲) {ρ 𝒰} (hρ : l.Cusp ρ) (h𝒰 : IsCompL ψ l ρ 𝒰) {p : GenericLocalParameters ψ 𝒰} {S}
-    (hu : UnrOff ψ p 𝒲 S) {s : ℂ} (hs : 3 < s.re) : PartialLFunction ψ ℒ p 𝒲 S (s + 1 / 2) ≠ 0 := by
-  refine (GlobalIntertwining.eul (a := fun v => iL ℒ (𝒲 v) (p.fam v) fun i => s + 1 / 2 + p.z v i)
-    (K := 2 ^ ((2 * n + 1) * n)) fun v hv => ?_).2
-  have J := (P.2.2.1.2.2.2.2.2 v).2 (p.fam v)
-  obtain ⟨g, hU, W, hW, hs'⟩ := hu v hv
-  obtain ⟨χ, a, b, H⟩ := GlobalIntertwining.exists_sphericalSectionData (L v).1.2.1 g J.1 J.2.1 J.2.2.2.2.1
-    ((L v).2.2.1 _).1 P.2.2.1.2.2.1 (p.le v) (h𝒰.1 v).1.1 hU
-  have := (GlobalIntertwining.zeta_unr hn P L h1 h2 g H (((I.flath ρ hρ).2 𝒰 h𝒰).2 v _ _ g.2 (p.le v) hU) hW hs'
-    (Φ := integralIndicatorSchwartz n v.1) rfl hs).1
-  exact ⟨this.1, this.2.1⟩
 theorem gl {v : Pl F} {χ : AddChar (Fv F v) Circle} {N : Mp n v χ} {𝔣 : Fam n v} {Λ : 𝔣.Lam} {𝒲 θ}
     (C : Ctx N 𝒲 Λ θ) {a b} (hG : IsGamma N 𝔣 𝒲 Λ a b) {f D m} {ρ : Fin m → 𝔣.Z → ℂ} {g}
     (hf : FlatSec N 𝔣 false f) (hM : IsIntertwiningExpansion N 𝔣 Λ false f D ρ g) {W} (hW : W ∈ 𝒲) (Φ) {z : 𝔣.Z} {c}
@@ -98,101 +80,6 @@ theorem gl {v : Pl F} {χ : AddChar (Fv F v) Circle} {N : Mp n v χ} {𝔣 : Fam
     have := (C.fl.2.2.2.2.2.2 Λ C.jac).1 true _ _ ((hM.2.2.1 l).2.1 fun i => z i + s)
     exact ⟨this.1, this.2, fun W hW Φ => (C.za true W hW Φ _ (hM.2.2.1 l).2).1 _ ht⟩]
   rfl
-end SymplecticTransfer.E8
-end
-end
-section
-open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-noncomputable section
-namespace SymplecticTransfer.E8
-open AdelicSymplecticBasics LocalZetaIntegrals LocalFactorsTheory
-variable {F : Type} [Field F] [NumberField F] [IsTotallyReal F] {S0 : Finset (Pl F)} {n : ℕ} {κ : ℝ}
-  {ψ : GlobalAddCharacter F S0} {m : SymplecticMeasureData F S0 n} {σ0 : Sigma0 F S0 n κ} {ℒ : LT S0 n} {M : Mps ψ n} {C : SemilocalMetaplecticCovers ψ n}
-  {l : LeviMeasureData F S0 n} {ε : AdelicMetaplecticGroup C M → ℂ}
-theorem dprod {S : Finset (Pf F S0)} {r : Pf F S0 → ℕ} {a : ∀ v, (Fin (r v) → ℂ) → ℂ}
-    (h : ∀ v ∈ S, Laurent (qv v.1) (a v)) (z : ∀ v, Fin (r v) → ℂ) :
-    Differentiable ℂ fun s : ℂ => ∏ v ∈ S, a v fun i => z v i + s :=
-  Differentiable.fun_finsetProd fun v hv => ldiff (one_lt_residueCard₇ _) (h v hv) (z v)
-theorem gammaRatioProductOne_of_nonvanishing (hn : 1 ≤ n) (P : TransferHypotheses₂ ψ m σ0 ℒ M) (I : InputsEis ψ m σ0 ℒ M C l ε) (L : LocAll ψ M)
-    (h22 : WhittakerSectionLift ψ M) (hcv : StConvR ψ M C l) (hnv : ZetaIntegralNonvanishing ψ m σ0 M C l) (hII : SymmetricSquareZetaFormulas ψ m σ0 ℒ M C l) :
-    GammaRatioProductOne ψ m σ0 ℒ M l := by
-  intro σ 𝒲 σ' 𝒲' ρ 𝒰 h1 h2 h1' h2' hρ h𝒰 p S hu hu' Λ a b a' b' H s
-  obtain ⟨XR, hcv⟩ := hcv
-  obtain ⟨WR, ΦR, FR, s₀, hW, hF, hs₀, hZ⟩ := hnv σ ρ h1 hρ XR
-  have hW' := (I.whR σ' 𝒲' h1' h2').1 σ h1 WR hW
-  obtain ⟨sy, Zs, ⟨Xs, hsy⟩, hII⟩ := hII ρ 𝒰 hρ h𝒰 p S WR ΦR FR hF
-  obtain ⟨gn, gd, dn, dd, n0, d0, hRS⟩ := I.rs ρ 𝒰 hρ h𝒰
-  have side : ∀ σ 𝒲, InT ψ m σ0 σ → IsComp ψ m σ 𝒲 → UnrOff ψ p 𝒲 S → WhittakerOccursIn ψ m σ WR →
-      ∀ a b : ∀ v, (p.fam v).Z → ℂ, (∀ v ∈ S, IsGamma (M v) (p.fam v) (𝒲 v) (Λ v) (a v) (b v)) →
-      Side (fun s => SemilocalZetaIntegral ψ C WR ΦR FR s * sy s) Zs gn gd (fun s => ∏ v ∈ S, a v fun i => p.z v i + s)
-        (fun s => ∏ v ∈ S, b v fun i => p.z v i + s)
-        (fun s => ∏ v ∈ S, gN ℒ (𝒲 v) (p.fam v) fun i => p.z v i + s)
-        (fun s => ∏ v ∈ S, gD ℒ (𝒲 v) (p.fam v) fun i => p.z v i + s) := by
-    intro σ 𝒲 h1 h2 hu hW a b hG
-    have : ∀ v, ∃ (W : Sp n (Fv F v.1) → ℂ) (Φ : SchwartzBruhatSpace n v.1) (f : (p.fam v).Z → (M v).G → (p.fam v).Fn)
-        (D : (p.fam v).Z → ℂ) (k : ℕ) (r : Fin k → (p.fam v).Z → ℂ)
-        (f' : Fin k → (p.fam v).Z → (M v).G → (p.fam v).Fn) (c : ℂ) (X : ℝ), v ∈ S →
-        ((p.fam v).Jac (ψ.loc v) (Λ v) ∧ W ∈ 𝒲 v ∧ FlatSec (M v) (p.fam v) false f ∧
-        (∀ x, wh (M v) (p.fam v) (Λ v) false (p.z v) (f (p.z v)) x ∈ 𝒰 v) ∧
-        IsIntertwiningExpansion (M v) (p.fam v) (Λ v) false f D r f') ∧ c ≠ 0 ∧
-        (∀ s : ℂ, VectorSectionZeta (M v) (p.fam v) (Λ v) false W Φ f (fun i => p.z v i + s) = c) ∧
-        ∀ s : ℂ, s.re < -X → b v (fun i => p.z v i + s) * ∑ j, r j (fun i => p.z v i + s) *
-          VectorSectionZeta (M v) (p.fam v) (Λ v) true W Φ (f' j) (fun i => p.z v i + s) =
-          a v (fun i => p.z v i + s) * D (fun i => p.z v i + s) * c := fun v => by
-      by_cases hv : v ∈ S
-      · have hΛ := (H v hv).1
-        obtain ⟨W, hW, Φ, f, c, hf, hP, c0, hc⟩ := (h22 v _ _ (p.z v) hΛ).2 _ (h2.1 v) _ (p.le v)
-          (h𝒰.1 v).1.2.1 (h𝒰.1 v).1.1
-        obtain ⟨θ, -, -, Cx⟩ := SphericalLaurentFactors.ctx P.2.2.1 L h1 h2 hΛ
-        obtain ⟨D, hD⟩ := Cx.rat _ hΛ false
-        obtain ⟨k, r, g, hM⟩ := hD f hf
-        obtain ⟨X, hX⟩ := gl Cx (hG v hv) hf hM hW Φ hc
-        exact ⟨W, Φ, f, D, k, r, g, c, X, fun _ => ⟨⟨hΛ, hW, hf, hP, hM⟩, c0, hc, hX⟩⟩
-      · exact ⟨0, 0, 0, 0, 0, 0, 0, 0, 0, fun h => absurd h hv⟩
-    choose W Φ f Dv k r f' c X hd using this
-    obtain ⟨D, II, X1, Bad, dD, D0, dII, hB, e1, e2⟩ := hII σ 𝒲 h1 h2 hu hW Λ W Φ f Dv k r f' fun v hv => (hd v hv).1
-    obtain ⟨R, A, B, X2, dR, R0, dA, dB, e3, e4⟩ := hRS σ 𝒲 h1 h2 p S hu
-    obtain ⟨X3, hX3⟩ := (S.finite_toSet.image X).bddAbove
-    have hb : (⋃ v ∈ S, {s : ℂ | Dv v (fun i => p.z v i + s) = 0}).Countable :=
-      S.countable_toSet.biUnion fun v hv => GlobalIntertwining.zeros_count (ldiff (one_lt_residueCard₇ _) (hd v hv).1.2.2.2.2.1 _)
-        (Function.ne_iff.2 ((hd v hv).1.2.2.2.2.2.1 _))
-    refine ⟨II, D, A, B, R, ∏ v ∈ S, c v, max X1 (max X2 X3), _, dII, dD, dA, dB, dR, D0, fun h => R0 ?_,
-      Finset.prod_ne_zero_iff.2 fun v hv => (hd v hv).2.1, hB.union hb, fun s hs => ?_, fun s hs hb => ?_, e4⟩
-    · refine LF.eq_of_half dR (differentiable_const 0) 1 (max X2 3) one_ne_zero fun s hs => ?_
-      rw [one_mul, max_lt_iff] at hs
-      have := (e3 s hs.1).1
-      rw [h] at this
-      exact (mul_eq_zero.1 this.symm).resolve_right (LS_ne_zero_of_three_lt_re hn P I L h1 h2 hρ h𝒰 hu hs.2)
-    · simp only [max_lt_iff] at hs
-      rw [e1 s hs.1, (e3 s hs.2.1).1, Finset.prod_congr rfl fun v hv => (hd v hv).2.2.1 s]
-      ring
-    · have m1 := le_max_left X1 (max X2 X3)
-      have m2 := (le_max_left X2 X3).trans (le_max_right X1 _)
-      have m3 := (le_max_right X2 X3).trans (le_max_right X1 _)
-      have a1 := e2 s (by linarith) fun h => hb (Or.inl h)
-      have a2 := (e3 (-s) (by rw [Complex.neg_re]; linarith)).2
-      rw [neg_neg, neg_add_eq_sub] at a2
-      have a3 := Finset.prod_congr (s₁ := S) rfl fun v hv => (hd v hv).2.2.2 s
-        (by linarith [hX3 ⟨v, hv, rfl⟩])
-      simp only [Finset.prod_mul_distrib] at a3
-      refine mul_left_cancel₀ (a := ∏ v ∈ S, Dv v fun i => p.z v i + s) (Finset.prod_ne_zero_iff.2
-        fun v hv h => hb (Or.inr (Set.mem_biUnion hv h))) ?_
-      rw [a2]
-      linear_combination (R s * ∏ v ∈ S, b v fun i => p.z v i + s) * a1 +
-        R s * D s * Zs s * LSd ψ ℒ p 𝒲 S (1 / 2 - s) * a3
-  obtain ⟨wc, wb⟩ := continuous_and_bounded_of_whittakerOccursIn I.whR h1 h2 hW
-  have := cross (side σ 𝒲 h1 h2 hu hW a b fun v hv => (H v hv).2.1)
-    (side σ' 𝒲' h1' h2' hu' hW' a' b' fun v hv => (H v hv).2.2) (fun K dK K0 Y => by
-      obtain ⟨s, s1, s2, s3⟩ := exists_pt (Y := max Y Xs) ((hcv ρ false ΦR FR hρ hF).2 WR wc wb) hs₀ hZ dK K0
-      rw [max_lt_iff] at s1
-      exact ⟨s, s1.1, mul_ne_zero s2 (hsy s s1.2), s3⟩) dd d0
-    (dprod (fun v hv => (H v hv).2.1.1) _) (dprod (fun v hv => (H v hv).2.1.2.1) _)
-    (dprod (fun v hv => SphericalLaurentFactors.lgN ℒ _ _) _) (dprod (fun v hv => SphericalLaurentFactors.lgD ℒ _ _) _)
-    (dprod (fun v hv => (H v hv).2.2.1) _) (dprod (fun v hv => (H v hv).2.2.2.1) _)
-    (dprod (fun v hv => SphericalLaurentFactors.lgN ℒ _ _) _) (dprod (fun v hv => SphericalLaurentFactors.lgD ℒ _ _) _) s
-  simpa only [Finset.prod_mul_distrib] using this
 end SymplecticTransfer.E8
 end
 end
@@ -264,12 +151,6 @@ theorem Dat.Ok.nB {v : Pf F S0} {d : Dat n v} (h : d.Ok M 𝒲 𝒲') : NonzeroO
   nonzeroOnDiagonalLines_mul hq (h.2.2.1.mul (SphericalLaurentFactors.lgD ℒ _ _)) (h.2.1.2.1.mul (SphericalLaurentFactors.lgN ℒ _ _))
     (nonzeroOnDiagonalLines_mul hq h.2.2.1 (SphericalLaurentFactors.lgD ℒ _ _) h.2.2.2.2.1 (SphericalLaurentFactors.basic P.2.2.2 h1' h2' _).2.2)
     (nonzeroOnDiagonalLines_mul hq h.2.1.2.1 (SphericalLaurentFactors.lgN ℒ _ _) h.2.1.2.2.2.1 (SphericalLaurentFactors.basic P.2.2.2 h1 h2 _).2.1)
-include L in
-theorem exists_dat {v : Pf F S0} (𝔣 : Fam n v.1) : ∃ d : Dat n v, d.f = 𝔣 ∧ d.Ok M 𝒲 𝒲' := by
-  obtain ⟨Λ, hΛ⟩ := ((P.2.2.1.2.2.2.2.2 v).2 𝔣).1
-  obtain ⟨a, b, h⟩ := SphericalLaurentFactors.gam P.2.2.1 L h1 h2 hΛ
-  obtain ⟨a', b', h'⟩ := SphericalLaurentFactors.gam P.2.2.1 L h1' h2' hΛ
-  exact ⟨⟨𝔣, Λ, a, b, a', b'⟩, rfl, hΛ, h, h'⟩
 include I hL in
 theorem transfer {v : Pf F S0} {d e : Dat n v} (hd : d.Ok M 𝒲 𝒲') (he : e.Ok M 𝒲 𝒲') {z z'}
     (h0 : d.f.FamilyWhittakerModel (ψ.loc v) z ⊓ e.f.FamilyWhittakerModel (ψ.loc v) z' ≠ ⊥) {c : ℂ} (h : ∀ z, e.A ℒ 𝒲 𝒲' z = c * e.B ℒ 𝒲 𝒲' z)
@@ -294,16 +175,6 @@ theorem uniq {v : Pf F S0} {d e : Dat n v} (hd : d.Ok M 𝒲 𝒲') (he : e.Ok M
     (h' : ∀ z, d.A ℒ 𝒲 𝒲' z = c' * d.B ℒ 𝒲 𝒲' z) : c = c' := by
   obtain ⟨s, hs⟩ := hd.nB P h1 h2 h1' h2' z
   exact mul_right_cancel₀ hs ((transfer P I hL h1 h2 h1' h2' hd he h0 h s).symm.trans (h' _))
-include L in
-theorem unr_one (hU : StUnr ψ m σ0 ℒ M) {v : Pf F S0} {d : Dat n v} (hd : d.Ok M 𝒲 𝒲') (hg : d.f.Good (ψ.loc v))
-    (s1 : ∃ W ∈ 𝒲 v, IsNormalizedSphericalSp W) (s2 : ∃ W ∈ 𝒲' v, IsNormalizedSphericalSp W) (z) : d.A ℒ 𝒲 𝒲' z = 1 * d.B ℒ 𝒲 𝒲' z := by
-  obtain ⟨χ, hχ, -⟩ := (((L v).1.2.1 hg.1).2 d.f hg.2 ((P.2.2.1.2.2.2.2.2 v).2 d.f).2.1).1
-  rw [one_mul]
-  refine laurent_mul_left_cancel₂ (one_lt_residueCard₇ v.1) (SphericalLaurentFactors.lS χ 1) (ne_zero_of_nonzeroOnDiagonalLines (SphericalLaurentFactors.nS χ 1)) hd.lA hd.lB (fun z => ?_) z
-  have e1 := hU σ 𝒲 h1 h2 v _ χ _ _ _ hg hχ s1 hd.1 hd.2.1 z
-  have e2 := hU σ' 𝒲' h1' h2' v _ χ _ _ _ hg hχ s2 hd.1 hd.2.2 z
-  simp only [Dat.A, Dat.B]
-  linear_combination d.b' z * gN ℒ (𝒲' v) d.f z * e1 - d.b z * gN ℒ (𝒲 v) d.f z * e2
 include I in
 theorem sep (h31 : CuspidalParameterDensity ψ l) (h32 : GammaRatioProductOne ψ m σ0 ℒ M l) (S : Finset (Pf F S0))
     (hS : ∀ v ∉ S, OddUnram v.1 (ψ.loc v) ∧ (∃ W ∈ 𝒲 v, IsNormalizedSphericalSp W) ∧ ∃ W ∈ 𝒲' v, IsNormalizedSphericalSp W)

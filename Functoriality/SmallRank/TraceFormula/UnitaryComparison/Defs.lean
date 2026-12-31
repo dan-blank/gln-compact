@@ -155,11 +155,6 @@ structure Soft : Prop where
   up : ∀ w g, prF w (up (B := B) C w g) = prG C w g ∧ ∀ u, u ≠ w → prF u (up C w g) = 1
   cl : ∀ L, ∃ X, IsCl Z L X
   stab : ∀ L (a : FiniteAdelicUnitaryGroup₄ B C), Finite {γ : unitary B // a⁻¹ * jG B C γ * a ∈ UL Z L}
-def HermitianCongruenceUnitsAreNorms : Prop := ∀ L, ∀ h ∈ FiniteAdelicCongruenceUnits Z L, dgF C h = h → ∃ j ∈ FiniteAdelicCongruenceUnits Z L, h = dgF C j * j
-variable (C) in
-def Rec : Prop := ∀ a : E, star a = a → (∃ y : (Ad E)ˣ, algebraMap E (Ad E) a = C.c y * y) →
-  ∀ v : InfinitePlace E, ¬ ∀ φ : E →+* ℂ, 0 < (φ a).re * if InfinitePlace.mk φ = v then -1 else 1
-
 variable (b : Bump n) (N : ℕ) (i₀ : A.I) (L : Lev E) (hf : Half E) (d : Dom A)
 variable {A} in
 def Dom.all (d : Dom A) : Set (AdelicAlgebraUnits A) := ⋃ k : ℤ, (fun x => two A ^ k * x) '' d.D
@@ -176,11 +171,6 @@ noncomputable section
 namespace UnitaryTraceComparison.G1
 variable {n : ℕ} (b : Bump n) (N : ℕ)
 abbrev G (n : ℕ) := GL (Fin n) ℂ
-theorem psi_zero (hn : 0 < n) : b.Ψ (fun _ _ => 0) = 0 := by
-  by_contra h
-  have := b.pos _ (subset_tsupport _ h) (fun _ => 1) fun e => one_ne_zero (congrFun e ⟨0, hn⟩)
-  simp [Matrix.mulVec, dotProduct] at this
-
 variable {I : Type} [Fintype I] [DecidableEq I]
 def sg (i₀ : I) (η : ℂ) (i : I) : ℂ := if i = i₀ then η else 1
 end UnitaryTraceComparison.G1

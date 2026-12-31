@@ -21,9 +21,6 @@ theorem invariant (h : IsReps Γ P R) (γ : Γ) (p : P x) : P (γ • x) := by
   obtain ⟨δ, m⟩ := h.exists_smul p
   simpa [mul_smul] using h.smul (γ * δ⁻¹) m
 
-theorem unique (h : IsReps Γ P R) {γ δ : Γ} (m : γ • x ∈ R) (m' : δ • x ∈ R) : γ = δ :=
-  mul_inv_eq_one.1 (h.free m' (by simpa [mul_smul]))
-
 theorem _root_.RamanujanBound.exists_isReps (inv : ∀ (γ : Γ) x, P x → P (γ • x)) (free : ∀ (γ : Γ) x, P x → γ • x = x → γ = 1) (T : Finset X)
     (h : ∀ x, P x → ∃ γ : Γ, γ • x ∈ T) : ∃ R, IsReps Γ P R := by
   classical

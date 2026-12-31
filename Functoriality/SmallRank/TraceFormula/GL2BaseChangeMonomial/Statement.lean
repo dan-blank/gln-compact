@@ -17,11 +17,6 @@ section defs
 variable {K : Type} [Field K] [NumberField K] {j k : ℕ} {v : Pl K}
 def nrm (l : Fin j → Fv K v) (a : Fin j → (Fv K v)ˣ) : X (Fv K v) j := mk (diagonal l) (fun i => a i) 1
 abbrev hK (v : Pl K) (j : ℕ) : Measure (GLv (Fin j) v) := SymplecticTransfer.normalizedHaar _ (SymplecticTransfer.IntegralGLSubgroup v (Fin j))
-def IsStandardSupportPoint (L Z Z' : Fin j → ℝ) (p : X (Fv K v) j) (z : (Fin j → (Fv K v)ˣ) × (Fin j → (Fv K v)ˣ)) : Prop :=
-  ∃ x ∈ SymplecticTransfer.IntegralGLSubgroup v (Fin j), ∃ l : Fin j → Fv K v, (∀ i, ‖l i‖ = L i ∧ ‖(z.1 i).val‖ = Z i ∧ ‖(z.2 i).val‖ = Z' i) ∧
-    p = act x (mk (diagonal l) (fun i => z.1 i) fun i => z.2 i)
-def std (ρ : (Fv K v)ˣ →* ℂˣ) (L Z Z' : Fin j → ℝ) (p : X (Fv K v) j) : ℂ :=
-  if h : ∃ z, IsStandardSupportPoint L Z Z' p z then ∏ i, (ρ (h.choose.1 i * h.choose.2 i) : ℂ) else 0
 def Val (v : Pl K) (Z : Fin j → ℝ) : Prop := ∀ i, ∃ x : (Fv K v)ˣ, ‖x.val‖ = Z i
 def Inv (g : X (Fv K v) j → ℂ) : Prop := ∀ p, g p ≠ 0 → (mt p).det ≠ 0
 end defs

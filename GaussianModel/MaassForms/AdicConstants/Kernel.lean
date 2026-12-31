@@ -15,8 +15,6 @@ theorem sub_le_ker (h : Within Y P) : 𝒜.sub R Y ≤ 𝒜.ker R P := (ker_le_i
 
 theorem on_ker (P) : On R.sites (𝒜.ker R P) := on_iSup fun _ => on_iSup fun _ => on_sub ..
 
-theorem perm_ker (g P) : perm g (𝒜.ker R P) = 𝒜.ker (R.move g) P := by simp only [ker, Emb.map_iSup, perm_sub]
-
 theorem ker_le_top (P) : 𝒜.ker R P ≤ 𝒜.top R := (ker_le_iff ..).2 fun _ _ => sub_le_top ..
 
 theorem ker_mono (h : ∀ x, Moderate x → P x → Q x) : 𝒜.ker R P ≤ 𝒜.ker R Q := (ker_le_iff ..).2 fun _ w => sub_le_ker _ _ (w.mono h)
@@ -65,9 +63,6 @@ theorem preimage_ker (b : Bounded a) (h : IsCond P) : 𝒜.top R ⊓ (𝒜.op R 
   rw [ker_congr _ _ e, ker_kills _ _ h, ker_congr (Q := Kills fun i => c i * a i) _ _ fun x m => by simp [e _ (b.moderate m), Kills], ker_kills _ _ (h.mul b)]
   ext x; simp [op_mem_top, op_op _ _ h b]
 
-theorem op_mem_ker (b : Bounded a) (h : IsCond Q) (l : ∀ x, Moderate x → P x → Q fun i => a i *ᵥ x i) (m : x ∈ 𝒜.ker R P) : 𝒜.op R a x ∈ 𝒜.ker R Q :=
-  Lin.Map.mem_preimage.1 ((preimage_ker 𝒜 R b h).ge (ker_mono _ _ l m)).2
-
 theorem exists_sub_eq (h : IsCond P) (Y) : ∃ Z ≤ Y, Within Z P ∧ 𝒜.sub R Z = 𝒜.sub R Y ⊓ 𝒜.ker R P := by
   obtain ⟨p, proj⟩ := exists_isProj Y
   obtain ⟨Z, w, -, e⟩ := exists_sub_ker 𝒜 R (h.comp (bounded_proj proj))
@@ -80,20 +75,6 @@ theorem exists_sub_eq (h : IsCond P) (Y) : ∃ Z ≤ Y, Within Z P ∧ 𝒜.sub 
   have c := (𝒜.op R p).rk_exact (𝒜.top R ⊓ (𝒜.op R p).preimage (𝒜.ker R P))
   rw [inf_assoc, inf_eq_right.2 ((𝒜.op R p).preimage_mono (bot_le (a := 𝒜.ker R P))), Lin.Map.image_inf_preimage, preimage_ker _ _ (bounded_proj proj) h, ← e] at c
   rw [image_top, ← sub_eq _ _ proj] at b c; linarith
-
-theorem ker_and (h : IsCond P) (h' : IsCond Q) : (𝒜.ker R fun x => P x ∧ Q x) = 𝒜.ker R P ⊓ 𝒜.ker R Q := by
-  refine le_antisymm (le_inf (ker_mono _ _ fun _ _ => And.left) (ker_mono _ _ fun _ _ => And.right)) ?_
-  obtain ⟨Y, w, -, e⟩ := exists_sub_ker 𝒜 R h
-  obtain ⟨Z, l, w', e'⟩ := exists_sub_eq 𝒜 R h' Y
-  rw [← e, ← e']; exact sub_le_ker _ _ fun x m k => ⟨w.anti l x m k, w' x m k⟩
-
-theorem ker_all {γ : Type*} {s : Finset γ} {P : γ → Cond E ι} (h : ∀ j ∈ s, IsCond (P j)) :
-    (𝒜.ker R fun x => ∀ j ∈ s, P j x) = 𝒜.top R ⊓ s.inf fun j => 𝒜.ker R (P j) := by
-  induction s using Finset.cons_induction with
-  | empty => simp [ker_eq_top]
-  | cons j s _ k =>
-    simp only [Finset.forall_mem_cons] at h ⊢
-    rw [ker_and _ _ h.1 (.all h.2), k h.2, Finset.inf_cons, inf_left_comm]
 
 theorem exists_image (b : Bounded a) (h : IsCond P) {ε : ℝ} (pos : 0 < ε) : ∃ Z, rk (𝒜.sub R Z) ≤ rk ((𝒜.op R a).image (𝒜.ker R P)) + ε ∧
     ∀ x, Moderate x → P x → ∃ y, Null y ∧ ∀ i, a i *ᵥ x i - y i ∈ Z i := by

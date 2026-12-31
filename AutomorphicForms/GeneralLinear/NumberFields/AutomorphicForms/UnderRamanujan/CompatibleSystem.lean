@@ -1,8 +1,8 @@
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.UnderRamanujan.ParameterAndWeight
 import AutomorphicForms.GeneralLinear.NumberFields.Assembly.Frames.BaseChangeFrame
 import AutomorphicForms.GeneralLinear.NumberFields.Parts.Glue
-import GaussianModel.FiniteCovers.MainTheoremPart02
-import GaussianModel.FiniteCovers.MainTheoremPart04
+import GaussianModel.FiniteCovers.Assembly.Purity.WeilNumbers
+import GaussianModel.FiniteCovers.Assembly.Purity.Companions
 
 open NumberField Filter RamanujanSelberg Matrix
 

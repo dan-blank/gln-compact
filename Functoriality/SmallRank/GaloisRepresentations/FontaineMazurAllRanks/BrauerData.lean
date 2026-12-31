@@ -9,7 +9,7 @@ noncomputable section
 namespace DworkFamily.FontaineMazurAllRanks.ConjugateSelfDualDescent
 open AutomorphicRepresentationsGL hiding WBC
 open LocalLiftingRing (HodgeTateWeightFamily)
-open DworkFamily.X PolarisedDeformation WeilDeligneTheory CharactersWithLocalConditions AutomorphyLiftingStatement AutomorphicTensorProduct BaseChangeAndInduction
+open PolarisedDeformation WeilDeligneTheory CharactersWithLocalConditions AutomorphyLiftingStatement AutomorphicTensorProduct BaseChangeAndInduction
 open DworkFamily (RamSpl)
 
 structure BrauerDataAnyRank (l n : ℕ) [Fact l.Prime] (L Lp : Fld) [NumberField L] (ι : Ql l ≃+* ℂ) (r : Rep n (Ol l)) (μ : HodgeTateWeightFamily l) where

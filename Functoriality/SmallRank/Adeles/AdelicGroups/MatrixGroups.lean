@@ -104,13 +104,9 @@ def symplecticMapHom (f : A →+* B) : Sp n A →* Sp n B where
 theorem spMap_mul (f : A →+* B) (g h : Sp n A) : spMap f (g * h) = spMap f g * spMap f h :=
   (symplecticMapHom f).map_mul g h
 theorem spMap_inv (f : A →+* B) (g : Sp n A) : spMap f g⁻¹ = (spMap f g)⁻¹ := (symplecticMapHom f).map_inv g
-theorem spMap_spMap {C : Type} [CommRing C] (f : A →+* B) (f' : B →+* C) (g : Sp n A) :
-    spMap f' (spMap f g) = spMap (f'.comp f) g := rfl
 theorem spMap_injective {f : A →+* B} (hf : Function.Injective f) :
     Function.Injective (spMap f : Sp n A → Sp n B) := fun _ _ h =>
   Subtype.ext (Matrix.map_injective hf (congrArg Subtype.val h))
-theorem spMap_mem_unipotentRadicalSp {wt : Fin n ⊕ Fin n → ℤ} (f : A →+* B) {g : Sp n A} (h : g ∈ unipotentRadicalSp wt A) :
-    spMap f g ∈ unipotentRadicalSp wt B := mem_unipotentRadicalSp.2 ((mem_unipotentRadicalSp.1 h).map f)
 theorem siegelLevi_val (a : GL (Fin n) A) : (mS a).val = fromBlocks a.val 0 0 (a⁻¹).valᵀ := rfl
 theorem siegelUnipotent_val (b : Sym n A) : (nS b).val = fromBlocks 1 b.1 0 1 := rfl
 theorem wSp_val : (wSp n A).val = fromBlocks 0 1 (-1) 0 := rfl
@@ -217,7 +213,6 @@ theorem spMap_siegelLevi (f : A →+* B) (a : GL (Fin n) A) :
     spMap f (mS a) = mS (GeneralLinearGroup.map f a) := Subtype.ext (by
   rw [spMap_val, siegelLevi_val, siegelLevi_val, ← map_inv, fromBlocks_map, Matrix.map_zero _ f.map_zero]; rfl)
 theorem spMap_siegelUnipotent (f : A →+* B) (b : Sym n A) : spMap f (nS b) = nS (symMap f b) := Subtype.ext (by simp [nS, fromBlocks_map])
-theorem spMap_wSp (f : A →+* B) : spMap f (wSp n A) = wSp n B := Subtype.ext (by simp [wSp, fromBlocks_map, Matrix.map_neg])
 theorem diagonalGL_val (t : Fin n → Aˣ) : (dg t).val = diagonal fun i => (t i).val := rfl
 def dgH : (Fin n → Aˣ) →* GL (Fin n) A where
   toFun := dg
@@ -454,8 +449,6 @@ theorem genericCharacterArg_siegelLevi_mul_siegelUnipotent (h : A) {u : GL (Fin 
   rw [genericCharacterArg, siegelLevi_mul_siegelUnipotent_val, toBlocks_fromBlocks₁₁, toBlocks_fromBlocks₁₂, ← vecMul_vecMul, lastBasisVector_vecMul hu]
 theorem genericCharacterArg_siegelLevi (h : A) (a : GL (Fin n) A) : genericCharacterArg h (mS a) = supA a.val := by
   simp [genericCharacterArg, mS]
-theorem genericCharacterArg_siegelUnipotent (h : A) (b : Sym n A) : genericCharacterArg h (nS b) = (eA n A ᵥ* b.1) ⬝ᵥ eA n A * h := by
-  simp [genericCharacterArg, nS]
 @[simp] theorem genericCharacterArg_one (h : A) : genericCharacterArg h (1 : Sp n A) = 0 := by
   rw [← siegelLevi_one₂, genericCharacterArg_siegelLevi]; simp
 theorem genericCharacterArg_mul (h : A) {x y : Sp n A} (hx : x ∈ unipotentRadicalSp (wtB n) A) (hy : y ∈ unipotentRadicalSp (wtB n) A) :
@@ -480,8 +473,6 @@ theorem genericCharacterArg_spMap (f : A →+* B) (h : A) (x : Sp n A) : generic
 section dict
 variable {R : Type} [Field R]
 theorem mM_eq_siegelLevi_val (a : GL (Fin n) R) : siegelLeviBlockMatrix a = (mS a).val := rfl
-theorem eVec_eq : lastBasisVector n R = eA n R := rfl
-theorem superdiagSum_eq (ν : Matrix (Fin n) (Fin n) R) : superdiagSum ν = supA ν := (superdiagonalSum_fin ν).symm
 theorem upperUni_iff {u : GL (Fin n) R} : UpperUni u.val ↔ UniT u := by
   constructor
   · rintro ⟨h1, h2⟩ i j hij
@@ -579,7 +570,6 @@ def rtL (h : H) : (H → X) →ₗ[ℂ] (H → X) where
 @[simp] theorem rightTranslate_zero (h : H) : rt h (0 : H → X) = 0 := rfl
 theorem rightTranslate_add (h : H) (f f' : H → X) : rt h (f + f') = rt h f + rt h f' := rfl
 theorem rightTranslate_sub (h : H) (f f' : H → X) : rt h (f - f') = rt h f - rt h f' := rfl
-theorem rightTranslate_neg (h : H) (f : H → X) : rt h (-f) = -rt h f := rfl
 theorem rightTranslate_smul (h : H) (c : ℂ) (f : H → X) : rt h (c • f) = c • rt h f := rfl
 theorem rightTranslate_sum {κ : Type} (h : H) (s : Finset κ) (f : κ → H → X) :
     rt h (∑ i ∈ s, f i) = ∑ i ∈ s, rt h (f i) := map_sum (rtL h) f s
@@ -787,7 +777,6 @@ theorem mem_integralSp_iff {g : Sp n (Fv F v)} : g ∈ Kv n v ↔ IsIntegralMatr
       mul_mem' := fun ha hb => IsIntegralMatrix₃.mul ha hb
       inv_mem' := fun {x} ha => (hJ.neg.mul (IsIntegralMatrix₃.transpose ha)).mul hJ }
   exact (SetLike.ext_iff.1 S.closure_eq g)
-theorem inLocalMaxCompactSp_iff {g : Sp n (Fv F v)} : InLocalMaxCompactSp g.val ↔ g ∈ Kv n v := ⟨fun h => mem_integralSp_iff.2 h.2, fun h => ⟨g.2, mem_integralSp_iff.1 h⟩⟩
 theorem siegelLevi_mem_Kv_iff {a : GL (Fin n) (Fv F v)} : mS a ∈ Kv n v ↔ a ∈ IntegralGLSubgroup v (Fin n) := by
   rw [mem_integralSp_iff, mem_integralGLSubgroup]
   refine ⟨fun h => ⟨fun i j => h (Sum.inl i) (Sum.inl j), fun i j => h (Sum.inr j) (Sum.inr i)⟩, ?_⟩
@@ -860,13 +849,6 @@ theorem Fam.fSmooth_of_mem_whittakerModel {𝔣 : Fam n v} {z : Fin 𝔣.β.r �
   exact smooth_iff_exists_open_subgroup.2 ⟨J, hJ, fun j hj => funext fun a => by simp [rightTranslate_mul₂, e j hj]⟩
 theorem IsWhittakerFunctionGL.rt {W : GL (Fin n) (Fv F v) → ℂ} (h : IsWhittakerFunctionGL ψ W) (a) : IsWhittakerFunctionGL ψ (rt a W) := fun u hu x => by
   simp [mul_assoc, h u hu]
-theorem IsWhittakerFunctionGL.isWhittakerFunctionGL_dualWhittaker {W : GL (Fin n) (Fv F v) → ℂ} (h : IsWhittakerFunctionGL ψ W) : IsWhittakerFunctionGL ψ (dualWhittaker₂ W) := fun u hu a => by
-  have e : dSign n (Fv F v) * starGL (u * a) =
-      (dSign n _ * starGL u * (dSign n _)⁻¹) * (dSign n _ * starGL a) := by
-    rw [starGL_mul]; group
-  have hu' : UniT (dSign n (Fv F v) * starGL u * (dSign n _)⁻¹) := hu.star.conj_diagonalGL _
-  unfold SymplecticTransfer.dualWhittaker₂
-  rw [e, h _ hu', superdiagonalSum_signDiagonal_conj, superdiagonalSum_starGL hu, neg_neg]
 theorem translate_dualW_eq_dualW_starGL (a) (W : GL (Fin n) (Fv F v) → ℂ) : rt a (dualWhittaker₂ W) = dualWhittaker₂ (rt (starGL a) W) := by
   ext x; simp [dualWhittaker₂, starGL_mul, mul_assoc]
 def dualWhittakerLinear : (GL (Fin n) (Fv F v) → ℂ) →ₗ[ℂ] (GL (Fin n) (Fv F v) → ℂ) where
@@ -884,9 +866,6 @@ theorem continuous_starGL : Continuous (starGL : GL (Fin n) (Fv F v) → _) :=
   Units.continuous_iff.2
     ⟨continuous_matrix fun i j => Units.continuous_coe_inv.matrix_elem j.rev i.rev,
      continuous_matrix fun i j => Units.continuous_val.matrix_elem j.rev i.rev⟩
-theorem FSmooth.smooth_dualWhittaker {W : GL (Fin n) (Fv F v) → ℂ} (h : FSmooth W) : FSmooth (dualWhittaker₂ W) := 
-  smooth_iff_exists_open_subgroup.2 ⟨(stab W).comap starGLHom, IsOpen.preimage continuous_starGL h, fun j hj => by
-    rw [translate_dualW_eq_dualW_starGL]; exact congrArg SymplecticTransfer.dualWhittaker₂ hj⟩
 theorem Mp.proj_lift₂ (M : Mp n v ψ) (g) : M.pr (M.lift g) = g := Function.surjInv_eq _ _
 theorem Mp.metaplectic_pr_zz_eq_one (M : Mp n v ψ) : M.pr M.zz = 1 := (M.ker _).2 (Or.inr rfl)
 theorem Mp.eq_or_eq_central_mul_of_proj_eq (M : Mp n v ψ) {x y : M.G} (h : M.pr x = M.pr y) : x = y ∨ x = M.zz * y := by
@@ -939,7 +918,6 @@ theorem gl_det_isUnit {A ι : Type} [CommRing A] [Fintype ι] [DecidableEq ι] (
 section glob
 variable {F : Type} [Field F] [NumberField F] [IsTotallyReal F] {S0 : Finset (Pl F)} {n : ℕ}
 @[simp] theorem finiteAdeleEval_toFiniteAdelesAway (v : Pf F S0) (x : F) : finiteAdeleEval v (toFiniteAdelesAway F S0 x) = toV v.1 x := rfl
-theorem finiteAdeleEval_comp_toFiniteAdelesAway (v : Pf F S0) : (finiteAdeleEval v).comp (toFiniteAdelesAway F S0) = toV v.1 := rfl
 theorem finiteAdelesAway_ext {x y : Af F S0} (h : ∀ v, finiteAdeleEval v x = finiteAdeleEval v y) : x = y := Subtype.ext (funext h)
 theorem eventually_norm_finiteAdeleEval_le_one (x : Af F S0) : ∀ᶠ v in cofinite, ‖finiteAdeleEval v x‖ ≤ 1 := by
   filter_upwards [x.2] with v hv
@@ -1109,10 +1087,6 @@ theorem starGL_eq (a : GL (Fin n) A) : starGL a = Jn n A * invTranspose a * Jn n
   simp [starGL_val, Matrix.mul_apply, Jn_val, invTranspose, this, -Matrix.coe_units_inv])
 theorem map_antidiagonalMatrix {B : Type} [CommRing B] (f : A →+* B) : GeneralLinearGroup.map f (Jn n A) = Jn n B := Units.ext (by
   ext i j; simp [Jn_val, apply_ite f])
-theorem w0_conj (a : GL (Fin n) A) :
-    mS (Jn n A) * wSp n A * mS a = mS (starGL a) * (mS (Jn n A) * wSp n A) := by
-  rw [mul_assoc, weylElement_mul_siegelLevi, starGL_eq, ← mul_assoc, ← mul_assoc, ← siegelLevi_mul, ← siegelLevi_mul, mul_assoc _ (Jn n A),
-    Jn_mul_self_eq_one, mul_one]
 end J
 section loc
 variable {F : Type} [Field F] [NumberField F] {n : ℕ} {v : Pl F} {ψ : AddChar (Fv F v) Circle}
@@ -1133,27 +1107,12 @@ theorem integralIndicator_mem_schwartzBruhat : integralVectorIndicator n v ∈ S
   · filter_upwards [hK.compl.isOpen.mem_nhds hx] with y hy
     simp only [integralVectorIndicator, if_neg hx]; exact if_neg hy
 def integralIndicatorSchwartz (n : ℕ) (v : Pl F) : SchwartzBruhatSpace n v := ⟨integralVectorIndicator n v, integralIndicator_mem_schwartzBruhat⟩
-theorem Mp.metaplectic_zz_ne_one (M : Mp n v ψ) : M.zz ≠ 1 := fun e => by
-  have := M.weilRep_central_eq_neg (integralIndicatorSchwartz n v)
-  rw [e, map_one, Module.End.one_apply] at this
-  have h := congrFun (congrArg Subtype.val this) 0
-  simp [integralIndicatorSchwartz, integralVectorIndicator] at h
-  norm_num at h
-theorem metaplectic_pr_w0_eq : M.pr (w0 M) = mS (Jn n _) * wSp n _ := by
-  rw [w0, map_mul, M.proj_auxMap_eq, M.proj_weylLift]
 theorem tw_mul (du : Bool) (a a' : GL (Fin n) (Fv F v)) : tw du (a * a') = tw du a * tw du a' := by
   cases du <;> simp [tw, starGL_mul]
 @[simp] theorem tw_one (du : Bool) : tw du (1 : GL (Fin n) (Fv F v)) = 1 := by
   cases du <;> simp [tw]
 theorem signedDualTwist_mul (du : Bool) (a a' : GL (Fin n) (Fv F v)) : signedDualTwist du (a * a') = signedDualTwist du a * tw du a' := by
   cases du <;> simp [signedDualTwist, tw, starGL_mul, mul_assoc]
-theorem twd_unipotent_mul (du : Bool) {u : GL (Fin n) (Fv F v)} (hu : UniT u) : ∃ u', UniT u' ∧
-    supA u'.val = supA u.val ∧ ∀ a, signedDualTwist du (u * a) = u' * signedDualTwist du a := by
-  cases du
-  · exact ⟨u, hu, rfl, fun _ => rfl⟩
-  · refine ⟨dSign n _ * starGL u * (dSign n _)⁻¹, hu.star.conj_diagonalGL _, ?_, fun a => ?_⟩
-    · rw [superdiagonalSum_signDiagonal_conj, superdiagonalSum_starGL hu, neg_neg]
-    · simp [signedDualTwist, starGL_mul, mul_assoc]
 def Mp.compactStabilizer (M : Mp n v ψ) {X : Type} (f : M.G → X) : Subgroup M.K' := (stab f).comap M.s
 theorem Mp.coe_compactStabilizer (M : Mp n v ψ) {X : Type} (f : M.G → X) :
     (M.compactStabilizer f : Set M.K') = {k : M.K' | ∀ x, f (x * M.s k) = f x} := by
@@ -1175,19 +1134,6 @@ theorem Mp.open_smul (M : Mp n v ψ) {X : Type} [SMul ℂ X] {f : M.G → X}
     IsOpen {k : M.K' | ∀ x, (c • f) (x * M.s k) = (c • f) x} := by
   rw [← M.coe_compactStabilizer] at h
   exact M.open_of_le (J := M.compactStabilizer f) h fun k hk x => congrArg (c • ·) (congrFun hk x)
-theorem mem_sectionSpace {du : Bool} {z : 𝔣.Z} {f : M.G → 𝔣.Fn} : f ∈ SectionSpace M 𝔣 du z ↔ IsInducedSection M 𝔣 du z f := by
-  let S : Submodule ℂ (M.G → 𝔣.Fn) :=
-    { carrier := {f | IsInducedSection M 𝔣 du z f}
-      zero_mem' := ⟨fun _ => Submodule.zero_mem _, by simp, by simp, by simp⟩
-      add_mem' := fun h h' => ⟨fun x => Submodule.add_mem _ (h.1 x) (h'.1 x),
-        fun x => by simp [h.2.1 x, h'.2.1 x, add_comm], fun a b x => by
-          simp only [Pi.add_apply, h.2.2.1 a b x, h'.2.2.1 a b x, rightTranslate_add, smul_add],
-        M.open_add h.2.2.2 h'.2.2.2⟩
-      smul_mem' := fun c f h => ⟨fun x => Submodule.smul_mem _ c (h.1 x),
-        fun x => by simp [h.2.1 x], fun a b x => by
-          simp only [Pi.smul_apply, h.2.2.1 a b x, rightTranslate_smul, smul_comm c],
-        M.open_smul h.2.2.2 c⟩ }
-  exact SetLike.ext_iff.1 S.span_eq f
 theorem IsSec.zero {P : Submodule ℂ (GL (Fin n) (Fv F v) → ℂ)} {s : ℂ} : IsSec M P s 0 := 
   ⟨fun _ => Submodule.zero_mem _, by simp, by simp, by simp⟩
 theorem IsSec.add {P : Submodule ℂ (GL (Fin n) (Fv F v) → ℂ)} {s : ℂ} {f f'} (h : IsSec M P s f)

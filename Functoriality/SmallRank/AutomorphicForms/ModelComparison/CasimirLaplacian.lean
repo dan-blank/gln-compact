@@ -491,65 +491,11 @@ open SymplecticTransfer MaassForm SymmetricPowerDeduction
 open AdelicSymplecticBasics (Pl)
 variable {F : Type} [Field F] [NumberField F] [IsTotallyReal F] {S0 : Finset (Pl F)} (hA : T.HeckeAbs)
   [Subsingleton (InfinitePlace F)]
-theorem casimir_eigenvalue_of_realParameter (ρ : CuspFin F S0 (Fin 2)) (x : HilbertCompletionVector ρ) {lam : ℂ} (h0 : x.Λ ≠ 0) (hw : x.IsWeightZeroVector lam) (w : RP F)
-    {φ} (h : HasRealParameter (jR w) (C0 o2 hA ρ).1 φ) : ∃ (ε ε' : Bool) (s₁ s₂ : ℂ),
-    toRealWeilRep φ = ({(ε, s₁), (ε', s₂)}, 0) ∧ lam = 1 / 4 - ((s₁ - s₂) / 2) ^ 2 := by
-  obtain ⟨β, a, ε, hc, -, rfl, hM⟩ := h
-  obtain ⟨n, m⟩ := main hA ρ x h0 hw w (isLieKModule_realStandardModule β a ε) hM
-  by_cases e : β.blk 0 = β.blk 1
-  · refine (n fun f hf => ?_).elim
-    have : Fintype.card (β.B (β.blk 0)) = 2 := by
-      rw [Fintype.card_subtype, Finset.filter_true_of_mem (by simp [Fin.forall_fin_two, e])]; simp
-    rw [hc] at this
-    rcases ha : a (β.blk 0) with ⟨c | c, y⟩
-    · simp [ha, RI.dim] at this
-    · exact std_nofix e ha hf
-  · have inj : Function.Injective β.blk := fun i j => by
-      fin_cases i <;> fin_cases j <;> simp [e, Ne.symm e]
-    have : ∀ i, ∃ c y, a (β.blk i) = (.inl c, y) := fun i => by
-      have : Fintype.card (β.B (β.blk i)) = 1 :=
-        Fintype.card_eq_one_iff.2 ⟨⟨i, rfl⟩, fun j => Subtype.ext (inj j.2)⟩
-      rw [hc] at this
-      rcases ha : a (β.blk i) with ⟨c | c, y⟩
-      · exact ⟨c, y, rfl⟩
-      · simp [ha, RI.dim] at this
-    choose c y hy using this
-    have ch : realInducingCharacter β a ε = fun i => chR (c i).1.toNat (y i + (c i).2 * Complex.I) := funext fun i => by
-      simp only [realInducingCharacter, hy]
-    refine ⟨(c 0).1, (c 1).1, y 0 + (c 0).2 * Complex.I, y 1 + (c 1).2 * Complex.I, ?_, m _ fun f hf => ?_⟩
-    · have : (Finset.univ : Finset (Fin β.r)).val = {β.blk 0, β.blk 1} := by
-        rw [← Finset.map_univ_equiv (Equiv.ofBijective _ ⟨inj, β.surj⟩)]; rfl
-      rw [this]
-      simp [toRealWeilRep, hy, Multiset.insert_eq_cons, ← Multiset.cons_zero, -Multiset.cons_zero,
-        Multiset.filterMap_cons]
-      exact ⟨rfl, rfl⟩
-    · have := std_le β a ε hf
-      rw [ch] at this
-      rw [cas_eq_smul_of_mem_prin this, neg_sub]
 instance : Subsingleton (InfinitePlace RatAsTotallyRealField.K) := by
   have a := InfinitePlace.card_add_two_mul_card_eq_rank RatAsTotallyRealField.K
   have b := InfinitePlace.card_eq_nrRealPlaces_add_nrComplexPlaces RatAsTotallyRealField.K
   have c : Module.finrank ℚ RatAsTotallyRealField.K = 1 := IntermediateField.finrank_bot
   exact Fintype.card_le_one_iff_subsingleton.1 (by omega)
 end AutomorphicRepresentationsGL.CM
-namespace AutomorphicRepresentationsGL
-open CM SymmetricPowerDeduction MaassForm
-variable [Fact CharCusp]
-theorem realVec (hC : T.Cusps) (hA : T.HeckeAbs) (hI : T.LocInf) {X : GaloisHodgeTateData} (D : AutomorphicComparison.AutomorphicDictionary (world X))
-    (hD : ∀ v₀ (ρ : SymplecticTransfer.CuspFin RatAsTotallyRealField.K {v₀} (Fin 2)), (D.cusp RatAsTotallyRealField v₀).cusp ρ 0 = unitaryCuspFormOf hA ρ 0) : RealVec D := by
-  intro v₀ ρ x lam w h0 hw
-  rw [hD]
-  have e := unitaryCuspFormOf_eq hA hC ρ 0 o2
-  rw [CC_zero _ _ hC] at e
-  have : AutomorphicData.reP ((world X).par (unitaryCuspFormOf hA ρ 0 : UC RatAsTotallyRealField.K)) w = (C0 o2 hA ρ).parR ⟨w, RatAsTotallyRealField.tr.isReal w⟩ := by
-    refine (Multiset.map_id' _).trans ?_
-    show (unitaryCuspFormOf hA ρ 0).1.2.parR _ = _
-    rw [e]
-  rw [this]
-  exact casimir_eigenvalue_of_realParameter hA ρ x h0 hw _ ((((hI _ _ _).1 _).1 _).2 rfl)
-theorem realVec' (hF : FlathTheorem) (hC : T.Cusps) (hA : T.HeckeAbs) (hH : LocalLanglandsGL) (hL : T.LocalComponentsAdmissible) (hI : T.LocInf)
-    {X : GaloisHodgeTateData} (D : AutomorphicComparison.AutomorphicDictionary (world X)) (hR) (hD : ∀ v₀, D.cusp RatAsTotallyRealField v₀ = cuspFormDictionary₂ hF hC hA hH hL D.R hR RatAsTotallyRealField {v₀}) :
-    RealVec D := realVec hC hA hI D fun v₀ ρ => by rw [hD]; rfl
-end AutomorphicRepresentationsGL
 end
 end

@@ -133,27 +133,5 @@ theorem cauchy (a : IsFn 𝕜 f) (h : r * height z < 1) : (∀ y ∈ disc z r, �
   obtain rfl := funext e
   exact ⟨_, a.hasSum_taylor h m, k y m⟩
 
-theorem taylor_eq_zero (a : IsFn 𝕜 f) (z) : taylor z f = 0 ↔ f = 0 := by
-  obtain ⟨r, p, h⟩ := exists_radius z
-  exact ⟨fun e => a.eq_zero_of_disc (z := z) p (by simpa [e] using a.cauchy (B := 0) h), by simp +contextual⟩
-
-theorem taylor_inj (a : IsFn 𝕜 f) (b : IsFn 𝕜 g) (z) : taylor z f = taylor z g ↔ f = g := by
-  rw [← sub_eq_zero, ← a.taylor_sub b]; exact ((a.sub b).taylor_eq_zero z).trans (sub_eq_zero (a := f))
-
-theorem schwarz (a : IsFn 𝕜 f) (h : r * height z < 1) (b : ∀ y ∈ disc z r, ‖f y‖₊ ≤ B) (l : s ≤ 1) {n : ℕ}
-    (k : ∀ α : Var P →₀ ℕ, α.degree < n → ‖coeff α (taylor z f)‖₊ * (r * s) ^ α.degree ≤ B * s ^ n) : ∀ y ∈ disc z (r * s), ‖f y‖₊ ≤ B * s ^ n := by
-  refine (a.cauchy ((mul_le_mul_left (mul_le_of_le_one_right' l) _).trans_lt h)).2 fun α => (lt_or_ge _ n).elim (k α) fun d => ?_
-  rw [mul_pow, ← mul_assoc]; exact mul_le_mul' ((a.cauchy h).1 b α) (pow_le_pow_right_of_le_one' l d)
-
-theorem nnnorm_sub_le (a : IsFn 𝕜 f) (h : r * height z < 1) (b : ∀ y ∈ disc z r, ‖f y‖₊ ≤ B) (l : s ≤ 1) (m : y ∈ disc z (r * s)) :
-    ‖f y - f z‖₊ ≤ B * s := by
-  classical
-  refine nnnorm_le_of_hasSum ((a.hasSum_taylor ((mul_le_mul_left (mul_le_of_le_one_right' l) _).trans_lt h) m).sub (hasSum_ite_eq 0 (f z))) fun α => ?_
-  split
-  next e => simp [e, a.constantCoeff_taylor]
-  next n =>
-    rw [sub_zero]; refine (nnnorm_monomial_le m _ α).trans ?_
-    rw [mul_pow, ← mul_assoc]; exact mul_le_mul' ((a.cauchy h).1 b α) (pow_le_of_le_one s.2 l (by simpa [Finsupp.degree_eq_zero_iff]))
-
 end IsFn
 end SteinbergRankThree.Half

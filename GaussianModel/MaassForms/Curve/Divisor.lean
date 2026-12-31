@@ -50,11 +50,6 @@ theorem thin_support {V : Set G} (h : V ∈ 𝓝 1) : ∀ᶠ α : Profile G in t
   obtain ⟨W, n, c, l⟩ := exists_mem_nhds_isClosed_subset h
   exact eventually_thin.2 ⟨W, n, 1, one_pos, fun α _ s _ => (closure_minimal s c).trans l⟩
 
-theorem tendsto_star_thin : Tendsto Divisor.star (thin G) (thin G) := fun s h => by
-  obtain ⟨V, n, δ, d, h⟩ := eventually_thin.1 h
-  refine eventually_thin.2 ⟨V⁻¹, inv_mem_nhds_one G n, δ, d, fun α z a b => h _ (fun e => z ?_) (fun g m => by simpa using a m) fun g => b _⟩
-  ext g; simpa using DFunLike.congr_fun e g⁻¹
-
 theorem exists_net {s : Set P} (h : sᶜ ∈ far G P) {V : Set G} (n : V ∈ 𝓝 1) :
     ∃ t : Finset P, ↑t ⊆ s ∧ ∀ y ∈ s, ∃ x ∈ t, ∃ u ∈ V, u • x = y := by
   classical

@@ -93,8 +93,6 @@ theorem range_le_of_hasNoNewConstants (h : HasNoNewConstants j) (σ : SitedField
 theorem hasNoNewConstants_of_range_le (rich : Rich K) (h : σ.range ≤ old (σ.comp j).range) : HasNoNewConstants j :=
   .of_image σ ((swaps_baseConstants (rich.image (σ.comp j)).swaps).mono (SubField.image_image ..).ge h)
 
-theorem of_comp (σ : SitedFieldEmbedding L Ω) (h : HasNoNewConstants (σ.comp j)) : HasNoNewConstants j := .of_image σ (h.mono (SubField.image_image ..).ge le_top)
-
 theorem trans (rich : Rich K) (h : HasNoNewConstants j) (k : HasNoNewConstants σ) : HasNoNewConstants (σ.comp j) :=
   (swaps_baseConstants (rich.image (σ.comp j)).swaps).mono le_rfl ((le_baseConstants_of_swaps k).trans (auxiliary_comparison (h.range_le_of_hasNoNewConstants σ)))
 
@@ -122,8 +120,6 @@ variable {E : Extension K}
 theorem refl (rich : Rich K) : IsFlat ⟨K, .id K⟩ := ⟨.refl K, .refl rich⟩
 
 theorem trans {F : Extension E.Ω} (rich : Rich K) (h : E.IsFlat) (k : F.IsFlat) : IsFlat ⟨F.Ω, F.j.comp E.j⟩ := ⟨h.1.trans k.1, h.2.trans rich k.2⟩
-
-theorem of_comp (σ : SitedFieldEmbedding E.Ω L) (h : IsFlat ⟨L, σ.comp E.j⟩) : E.IsFlat := ⟨.of_comp σ h.1, .of_comp σ h.2⟩
 
 theorem galois (rich : Rich K) (h : E.j.range.IsGalois) : E.IsFlat := ⟨flatExt_of_isGalois rich h, .galois rich h⟩
 

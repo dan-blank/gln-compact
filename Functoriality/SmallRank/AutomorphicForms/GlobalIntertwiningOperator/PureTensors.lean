@@ -59,22 +59,6 @@ theorem zeros_count {E : ℂ → ℂ} (h : Differentiable ℂ E) (h0 : E ≠ 0) 
       have := isDiscrete_of_codiscreteWithin (s := {s | E s = 0}) (U := Set.univ) e
       simpa using this
     exact (HereditarilyLindelofSpace.isLindelof _).countable_of_isDiscrete this
-theorem tprod_split {V : Type} (Z : V → ℂ) (T : Finset V) (h : Multipliable fun v : {v // v ∉ T} => Z v) :
-    ∏' v, Z v = (∏ v ∈ T, Z v) * ∏' v : {v // v ∉ T}, Z v :=
-  ((T.hasProd Z).mul_compl (s := (T : Set V)) h.hasProd).tprod_eq
-theorem tprod_split2 {V : Type} [DecidableEq V] (a : V → ℂ) {S T : Finset V} (hST : S ⊆ T)
-    (h : Multipliable fun v : {v // v ∉ S} => a v) (h' : Multipliable fun v : {v // v ∉ T} => a v) :
-    ∏' v : {v // v ∉ S}, a v = (∏ v ∈ T \ S, a v) * ∏' v : {v // v ∉ T}, a v := by
-  have e1 : (fun v : {v // v ∉ S} => if v.1 ∈ S then 1 else a v) = fun v : {v // v ∉ S} => a v :=
-    funext fun v => if_neg v.2
-  have e2 : (fun v : {v // v ∉ T} => if v.1 ∈ S then 1 else a v) = fun v : {v // v ∉ T} => a v :=
-    funext fun v => if_neg fun h => v.2 (hST h)
-  have a1 := tprod_split (fun v => if v ∈ S then 1 else a v) S (e1 ▸ h)
-  have a2 := tprod_split (fun v => if v ∈ S then 1 else a v) T (e2 ▸ h')
-  rw [e1, Finset.prod_eq_one fun v hv => if_pos hv, one_mul] at a1
-  rw [e2, ← Finset.prod_sdiff hST, Finset.prod_eq_one (s := S) fun v hv => if_pos hv, mul_one,
-    Finset.prod_congr rfl fun v hv => if_neg (Finset.mem_sdiff.1 hv).2] at a2
-  rw [← a1, a2]
 theorem sph_red {V ι : Type} [Fintype ι] [DecidableEq V] {X : V → Type} (a : ι → ∀ v, X v → ℂ)
     (b : ∀ v, X v → ℂ) (e : ∀ v, X v) (c : ι → ℂ) {S T : Finset V} (hST : S ⊆ T)
     (h : ∀ v ∈ T \ S, ∀ x : ∀ v, X v, ∑ i, c i * ∏ v ∈ T, a i v (x v) =

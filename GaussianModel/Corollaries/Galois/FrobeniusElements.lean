@@ -1,6 +1,10 @@
 import GaussianModel.Corollaries.Galois.NumberFields
 import GaussianModel.Corollaries.Galois.Transfer
-import GaussianModel.LanglandsGroup.AutomorphicForms.Motives.Representation
+import GaussianModel.LanglandsGroup.AutomorphicForms.Motives.FixedField
+import GaussianModel.LanglandsGroup.AutomorphicForms.Motives.PrimeLabelsAgree
+import GaussianModel.LanglandsGroup.AutomorphicForms.Motives.FrobeniusConjugates
+import GaussianModel.LanglandsGroup.PrimeLabels.Main
+import GaussianModel.SteinbergRankThree.Automorphic.GL3.Motives.BaseField
 
 namespace ModelCorollaries.Statement.Galois
 

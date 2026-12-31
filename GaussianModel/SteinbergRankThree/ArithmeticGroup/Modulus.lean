@@ -45,8 +45,4 @@ theorem G.volume_conj (h : Addrˣ) (s : Set G) : volume (G.conj h '' s) = volume
 instance G.isMulRightInvariant : (volume : Measure G).IsMulRightInvariant := Haar.isMulRightInvariant _ fun g => volume_conj g
 instance G.isInvInvariant : (volume : Measure G).IsInvInvariant := Haar.isInvInvariant _
 
-theorem G.measurePreserving_conj (h : Addrˣ) : MeasurePreserving (G.conj h) :=
-  have m : Measurable (G.conj h) := (continuous_conj continuous_const continuous_id).measurable
-  ⟨m, Measure.ext fun s k => by rw [Measure.map_apply m k, ← volume_conj h, (G.conj h).surjective.image_preimage]⟩
-
 end SteinbergRankThree

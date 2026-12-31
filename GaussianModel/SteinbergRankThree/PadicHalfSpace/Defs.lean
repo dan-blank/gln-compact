@@ -181,8 +181,6 @@ instance : MulAction (GL (Fin 3) ℚ_[ℓ]) Hs where
 
 instance : MulAction SL(3, ℚ_[ℓ]) Hs := .compHom _ Matrix.SpecialLinearGroup.toGL
 
-theorem sl_smul (γ : SL(3, ℚ_[ℓ])) (z : Hs) : γ • z = γ.toGL • z := rfl
-
 end Hs
 
 @[simp] theorem coord_line (z : Cl) (i) : coord z i = z := rfl
@@ -222,13 +220,9 @@ def Sec (Y : Set P) (ρ : P → ℝ≥0) : Submodule 𝕜.int (P → Cl) where
   smul_mem' c f a := ⟨mem_Fn.1 ((Fn 𝕜 P).smul_mem (mem_Fn.2 a.1) ⟨c, c.2.1⟩), fun z m =>
     (nnnorm_mul c.1 (f z)).trans_le (mul_le_of_le_one_of_le c.2.2 (a.2 z m))⟩
 
-theorem mem_Sec {Y : Set P} {ρ f} : f ∈ Sec 𝕜 Y ρ ↔ IsFn 𝕜 f ∧ ∀ z ∈ Y, ‖f z‖₊ ≤ ρ z := .rfl
-
 variable (𝕜) in
 def Integral (Y : Set P) : Subalgebra 𝕜.int (P → Cl) :=
   (Sec 𝕜 Y 1).toSubalgebra ⟨mem_Fn.1 (one_mem _), by simp⟩ fun f g a b =>
     ⟨mem_Fn.1 (mul_mem (mem_Fn.2 a.1) (mem_Fn.2 b.1)), fun z m => (nnnorm_mul (f z) (g z)).trans_le (mul_le_one' (a.2 z m) (b.2 z m))⟩
-
-theorem mem_Integral {Y : Set P} {f} : f ∈ Integral 𝕜 Y ↔ IsFn 𝕜 f ∧ ∀ z ∈ Y, ‖f z‖₊ ≤ 1 := .rfl
 
 end SteinbergRankThree.Half

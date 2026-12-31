@@ -204,8 +204,6 @@ end AutomorphyLifting.U
 end
 end
 section
-end
-section
 
 open scoped Matrix Classical NumberField
 open NumberField IsDedekindDomain CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing Polynomial
@@ -578,14 +576,4 @@ theorem glob (h0 : UnitaryTraceFormula.LocalInputs₃) : T.Glob := by
   rw [this, map_prod]
 end AutomorphyLifting.U
 end
-end
-section
-
-namespace AutomorphyLifting
-theorem unitaryFormsExistOddRank_of_ascent_descent (g0 : GaloisRepresentationExistsOddRank) (I : UnitaryTraceFormula.SpectralInputs) (hS : UnitaryTraceFormula.Seed) (hU : UnitaryTraceFormula.Up) (hD : UnitaryTraceFormula.Down) (hI : UnitaryTraceFormula.UpIrr)
-    (hG : UnitaryTraceFormula.GaloisDefiniteAllForms) : UnitaryFormsExistOddRank := by
-  obtain ⟨h0, hl, -, -, -, -, -, lr, -, -, fr, -, gd, -⟩ := I
-  exact U.asm (U.ne (U.weightsAndFormSpacesExist_of_inputs h0 fr gd) hS hU) (U.soft h0) (U.coef h0) U.span U.loc (U.glob h0)
-    (U.gal g0 hD hG hI U.loc lr h0 hl) U.sphericalHeckeEigenvalueIsotypic_holds (U.weightsAndFormSpacesExist_of_inputs h0 fr gd)
-end AutomorphyLifting
 end

@@ -87,25 +87,5 @@ abbrev list (v : Λ) : Y.frames.List where
 @[simp] theorem frame_eq (D) : Y.frames.frame D = (Y.proj D).range := congr(Lin.Map.range $(Y.act_one D))
 @[simp] theorem lattice_eq (v D) : (Y.list v).lattice D = Y.lattice v D := by rw [Frames.List.lattice, frame_eq]; exact Y.into v le_rfl
 
-abbrev vertex (v : Λ) : Y.frames.Vertex where
-  toList := Y.list v
-  value_add h k o p := congr($(Y.value_add ⟨_, h⟩ ⟨_, k⟩ o p) v)
-  value_mul h k o p := congr($(Y.value_mul ⟨_, h⟩ ⟨_, k⟩ o p) v)
-  value_const o := congr($(Y.value_const o) v)
-  value_perm h o f := congr($(Y.value_perm ⟨_, h⟩ o f) v)
-  lenIn_value s t h := Y.lenIn_value v s t ⟨_, h⟩
-  rank_value h := Y.rank_value v ⟨_, h⟩
-  len_jets E s t h o := (Y.len_jets v E s t ⟨_, h⟩ o).trans (by rw [frame_eq, Y.lenIn_value v s t ⟨_, h⟩ o]; rfl)
-  on_jet := Y.on_jet v
-  jet_act F h o := (Y.carries h o).jet v F
-  bounded D := Y.lattice_eq v D ▸ Y.toJets.bounded v D
-  onto l := by rw [lattice_eq]; exact Y.onto v l
-  into l := by rw [lattice_eq, frame_eq]; exact Y.into v l
-  range_le := Y.range_le v
-  maximum {D a t} h l := by
-    obtain ⟨g, o⟩ := Y.exists_off Y.countable h
-    simpa [Frames.List.weight] using Y.maximum v (Y.perm_mem g h) o (Limit.deep_of_lenIn fun s => by
-      simpa [Y.lenIn_value v _ _ ⟨_, Y.perm_mem g h⟩ o, Frames.List.length] using l s)
-
 end Source
 end SteinbergForms.Filling

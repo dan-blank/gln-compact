@@ -132,13 +132,6 @@ theorem submodular (h : HasClass 𝓕 u W Y ξ) (h' : HasClass 𝓕 u W Z η) (l
   · rw [sup_bot_eq]; exact a.congr i.field (funext fun n => (d n).2)
   · rw [inf_top_eq]; exact b.congr (fun n => Class.sup _ (f n) (t.1.field n)) (funext fun n => by simp [(d n).1])
 
-theorem twist (h : HasClass 𝓕 u W Y ξ) (h' : HasClass 𝓕 u W Y' ξ') (s : IsSubspace 𝓕 u' N A) (e : corank 𝓕 u' N A = 1) (x : 𝓕.Rational (system N A))
-    (o : Lies S W Y) (o' : Lies S W Y') (off : Lies Sᶜ N A) : ∃ α α', HasClass 𝓕 (u * u') (W ⊓ N) (Y ⊔ A) α ∧ HasClass 𝓕 (u * u') (W ⊓ N) (Y' ⊔ A) α' ∧
-      corank 𝓕 (u * u') (W ⊓ N) (Y' ⊔ A) - corank 𝓕 (u * u') (W ⊓ N) (Y ⊔ A) = corank 𝓕 u W Y' - corank 𝓕 u W Y ∧
-      α' - α = ξ' - ξ + (corank 𝓕 u W Y' - corank 𝓕 u W Y) • 𝓕.cls (system N A) := by
-  have a : HasClass 𝓕 u' N A _ := ⟨s, fun _ => x, rfl⟩
-  exact ⟨_, _, h.mul a o off, h'.mul a o' off, by simp [(h.toIsSubspace.mul s o off).2, (h'.toIsSubspace.mul s o' off).2, e], by rw [e]; module⟩
-
 theorem tensor (h : HasClass 𝓕 u W Y ξ) (h' : HasClass 𝓕 u' W' Z η) (l : Y ≤ W) (l' : Z ≤ W') (o : Lies S W Y) (o' : Lies Sᶜ W' Z)
     (r : Tendsto (fun n => rk (Y n) / u n) 𝓕.𝒰 (𝓝 y)) (r' : Tendsto (fun n => rk (Z n) / u' n) 𝓕.𝒰 (𝓝 z)) :
     ∃ α, HasClass 𝓕 (u * u') (W ⊓ W') (Y ⊓ Z) α ∧ α ≤ y • η + z • ξ := by

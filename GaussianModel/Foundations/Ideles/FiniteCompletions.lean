@@ -137,9 +137,6 @@ def ord (x : Idele K) : ℤ := -(exists_norm_eq_zpow (fin v x).ne_zero).choose
 theorem norm_ev (x : Idele K) : ‖ev v x.1‖ = (pnorm v : ℝ) ^ (-ord v x) := by
   rw [ord, neg_neg]; exact (exists_norm_eq_zpow (fin v x).ne_zero).choose_spec
 
-theorem ord_eq_iff {x : Idele K} {n : ℤ} : ord v x = n ↔ ‖ev v x.1‖ = (pnorm v : ℝ) ^ (-n) := by
-  rw [norm_ev, zpow_right_inj₀ (pnorm_pos v) (one_lt_pnorm' v).ne', neg_inj]
-
 theorem Idele.induction {P : Idele K → Prop} (unit : ∀ x : Idele K, (∀ v, ‖ev v x.1‖ = 1) → P x)
     (step : ∀ x v (n : ℤ), P x → P (x * primeIdele v ^ n)) (x : Idele K) : P x := by
   classical

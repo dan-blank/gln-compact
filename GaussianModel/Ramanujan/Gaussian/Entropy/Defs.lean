@@ -18,8 +18,6 @@ def given (k : Ω → α) (k' : Ω → β) : ℝ := ent (fun x => (k x, k' x)) -
 
 def info (k : Ω → α) (k' : Ω → β) : ℝ := ent k - given k k'
 
-def gap (k : Ω → α) (k' : Ω → β) : ℝ := given k k' + given k' k
-
 structure Lens (Ω A : Type*) where
   get : Ω → A
   set : A → Ω → Ω
@@ -53,9 +51,6 @@ def perm (l : Lens Ω A) : Equiv.Perm A →* Equiv.Perm Ω :=
 
 theorem rest_eq_iff (l : Lens Ω A) {x y} : l.rest x = l.rest y ↔ l.set (l.get y) x = y :=
   ⟨fun h => (congrFun h _).trans (l.set_get y), fun h => by rw [← h, rest_set]⟩
-
-theorem eq_iff (l : Lens Ω A) {x y} : x = y ↔ l.get x = l.get y ∧ l.rest x = l.rest y :=
-  ⟨by simp +contextual, fun ⟨a, b⟩ => by rwa [rest_eq_iff, ← a, set_get] at b⟩
 
 @[simp] theorem rest_fst_eq_iff {x y : A × B} : fst.rest x = fst.rest y ↔ x.2 = y.2 := by simp [rest_eq_iff, Prod.ext_iff]
 @[simp] theorem rest_snd_eq_iff {x y : A × B} : snd.rest x = snd.rest y ↔ x.1 = y.1 := by simp [rest_eq_iff, Prod.ext_iff]

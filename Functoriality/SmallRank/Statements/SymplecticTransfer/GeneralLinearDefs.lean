@@ -66,11 +66,6 @@ structure LocComp (ρ : CuspFin F S0 ι) (v : Pf F S0) where
   j_ne : j ≠ 0
   j_eq : ∀ g h y, EmbAt v g h → j (π g y) = ρ.π h (j y)
 attribute [instance] LocComp.addCommGroup₂ LocComp.mod
-def adelicHeightGL (a : AdelicGL F S0 ι) : ℝ :=
-  (∏ w, max (matrixEntrySupNorm (a.1.val.map fun x => x.1 w)) (matrixEntrySupNorm ((a.1⁻¹).val.map fun x => x.1 w))) *
-  (∏ v, max (matrixEntrySupNorm (a.1.val.map fun x => x.2 v)) (matrixEntrySupNorm ((a.1⁻¹).val.map fun x => x.2 v))) *
-  ∏ᶠ v, max (matrixEntrySupNorm (a.2.val.map (finiteAdeleEval v))) (matrixEntrySupNorm ((a.2⁻¹).val.map (finiteAdeleEval v)))
-def ModGrowth (f : AdelicGL F S0 ι → ℂ) : Prop := ∃ C A : ℝ, ∀ a, ‖f a‖ ≤ C * adelicHeightGL a ^ A
 def Test (η : GL ι (RR F S0) → ℂ) : Prop := Continuous η ∧ HasCompactSupport η ∧
   (∃ (η₁ : (InfinitePlace F → ι → ι → ℝ) → ℂ) (η₂ : ((v : S0) → ι → ι → Fv F v.1) → ℂ),
     ContDiff ℝ (⊤ : ℕ∞) η₁ ∧
@@ -86,14 +81,9 @@ variable {F S0} {n : ℕ} {b0 : ℝ}
 def NzMap {H X : Type} [Group H] [AddCommGroup X] [Module ℂ X] (P : Submodule ℂ (H → ℂ))
     (I : Set (H → X)) (T : (H → ℂ) →ₗ[ℂ] (H → X)) : Prop :=
   (∀ ξ ∈ P, T ξ ∈ I) ∧ (∀ h, ∀ ξ ∈ P, T (rt h ξ) = rt h (T ξ)) ∧ ∃ ξ ∈ P, T ξ ≠ 0
-def IndF (β : Blocks n) (ρ : ∀ i, CuspFin F S0 (β.B i)) (z : Fin β.r → ℂ) :
-    Set (FiniteAdelicGL₅ F S0 n → ⨂[ℂ] i, (ρ i).Y) :=
-  Ind β (finiteAdelicAbs F S0) (fun l => PiTensorProduct.map fun i => (ρ i).π (l i)) z
 def IndV (β : Blocks n) {ρ : ∀ i, CuspFin F S0 (β.B i)} {v : Pf F S0} (c : ∀ i, LocComp (ρ i) v)
     (z : Fin β.r → ℂ) : Set (GL (Fin n) (Fv F v.1) → ⨂[ℂ] i, (c i).Y) :=
   Ind β (fun x => ‖x‖) (fun l => PiTensorProduct.map fun i => (c i).π (l i)) z
-def HasGlobalMapToInduced (ψ : GlobalAddCharacter F S0) (φ : Datum F S0 n b0) (β : Blocks n) (ρ : ∀ i, CuspFin F S0 (β.B i))
-    (z : Fin β.r → ℂ) : Prop := ∃ T, NzMap (φ.Pif ψ) (IndF β ρ z) T
 def HasLocalMapToInduced (ψ : GlobalAddCharacter F S0) (φ : Datum F S0 n b0) (β : Blocks n) (ρ : ∀ i, CuspFin F S0 (β.B i))
     (z : Fin β.r → ℂ) : Prop := ∀ v, ∃ (c : ∀ i, LocComp (ρ i) v)
     (T : (GL (Fin n) (Fv F v.1) → ℂ) →ₗ[ℂ] _), NzMap (φ.P ψ v) (IndV β c z) T ∧
@@ -101,6 +91,4 @@ def HasLocalMapToInduced (ψ : GlobalAddCharacter F S0) (φ : Datum F S0 n b0) (
     ∀ i, ∃ y : (c i).Y, y ≠ 0 ∧ ∀ k ∈ IntegralGLSubgroup v.1 (β.B i), (c i).π k y = y) ∧
   ((∀ I ≤ Submodule.span ℂ (IndV β c z), IsRightInvariantSpace I → I = ⊥ ∨ I = Submodule.span ℂ (IndV β c z)) →
     ∀ x ∈ IndV β c z, ∃ W ∈ φ.P ψ v, T W = x)
-def ExistsMapsToInduced (ψ : GlobalAddCharacter F S0) (φ : Datum F S0 n b0) : Prop :=
-  ∃ β ρ z, HasGlobalMapToInduced ψ φ β ρ z ∧ HasLocalMapToInduced ψ φ β ρ z
 end SymplecticTransfer

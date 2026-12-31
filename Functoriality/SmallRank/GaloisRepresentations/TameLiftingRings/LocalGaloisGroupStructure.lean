@@ -26,8 +26,6 @@ lemma exists_pow_eq_one_of_smooth {f : G → Q} (h : Sm H f) (hf : IsHom H f) {g
   obtain ⟨N, fd, h⟩ := h
   obtain ⟨D, a, b⟩ := pow_gal N fd g
   exact ⟨D, a, by rw [← hf.pow hg, h _ (pow_mem hg _) b]⟩
-lemma smooth_mono_subgroup {f : G → Q} (h : Sm H f) {H' : Subgroup G} (e : H' ≤ H) : Sm H' f :=
-  h.imp fun _ h => ⟨h.1, fun g a b => h.2 g (e a) b⟩
 lemma cI {g σ : G} (hg : g ∈ loc k P) (h : σ ∈ Ine P ⊓ Gal k) : g * σ * g⁻¹ ∈ Ine P ⊓ Gal k :=
   ⟨conj_mem_inertia₅ hg.1 h.1, (Gal k).mul_mem ((Gal k).mul_mem hg.2 h.2) ((Gal k).inv_mem hg.2)⟩
 lemma ile : Ine P ⊓ Gal k ≤ loc k P := fun _ => mem_loc_of_mem_inertia

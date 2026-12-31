@@ -39,30 +39,6 @@ inductive Regular : ∀ {U : S}, Subobject (ι.obj U) → Prop
     (∀ n, Regular (X n)) → Tendsto (fun n => distance (X n) (tensorSubobject ι Y (Q n))) atTop (𝓝 0) → Regular Y
   | step {U a} {Y' Y X : Subobject (ι.obj U)} : Regular Y' → Regular Y → IsStep Y' Y a X → Regular X
 
-def IsSheaf {V : S} (F : Subobject (ι.obj V)) : Prop :=
-  ∃ (U : S) (f : ι.obj U ⟶ ι.obj V) (Y : _), IsStrictMap ι f ∧ Regular ι A Y ∧ IsSubbundle Y ∧ subobjectImage f Y = F
-
-structure SectionSpaces where
-  T : ℝ≥0 ⥤ S
-  increasing {w w'} (h : w ⟶ w') : Mono (ι.map (T.map h))
-  rank_T (w) : rank (ι.obj (T.obj w)) = w
-  Γ (w : ℝ≥0) {U : S} (F : Subobject (ι.obj U)) (X : Subobject (ι.obj (T.obj w ⊗ U))) : Prop
-  exists_Γ {U} {F : Subobject (ι.obj U)} : IsSheaf ι A F → ∃ Q, rank (ι.obj Q) = 1 ∧ ∀ w, ∃ X, Γ w (tensorSubobject ι F Q) X ∧
-    let X₁ := subobjectImage (ι.map (α_ _ _ Q).hom) (tensorSubobject ι X Q)
-    subobjectImage (ι.map (T.obj w ◁ ((α_ U Q Q).hom ≫ U ◁ (β_ Q Q).hom ≫ (α_ U Q Q).inv))) X₁ = X₁
-  strict {w U F X} : Γ w (U := U) F X → IsStrict ι X
-  mono {w U F G X Y} : Γ w (U := U) F X → Γ w G Y → F ≤ G → X ≤ Y
-  inf {w U F G X Y} : Γ w (U := U) F X → Γ w G Y → Γ w (F ⊓ G) (X ⊓ Y)
-  preimage {w U V F X} {f : ι.obj U ⟶ ι.obj V} : IsStrictMap ι f → Γ w F X → Γ w (preimg f F) (preimg (whisker ι _ f) X)
-  product {w U F X} (V) : Γ w (U := U) F X → Γ w (tensorSubobject ι F V) (subobjectImage (ι.map (α_ _ U V).hom) (tensorSubobject ι X V))
-  constant {U} {Y : Subobject (ι.obj U)} (w) : IsStrict ι Y → Γ w Y (subobjectImage (ι.map (β_ U _).hom) (tensorSubobject ι Y (T.obj w)))
-  width {w w' U F X} (h : w ⟶ w') : Γ w' F X → Γ w F (preimg (ι.map (T.map h ▷ U)) X)
-  riemann_roch {w U F X} : Γ w (U := U) F X → rank (X : D) = h₀ (F : D) w
-  generation {w w' U V F X} {f : ι.obj U ⟶ ι.obj V} (h : w ⟶ w') : IsStrictMap ι f → Γ w' F X →
-    ((w' : ℝ) - w) * rank (subobjectImage f F : D) - rank (modulo (subobjectImage (whisker ι _ f) X) (subobjectImage (ι.map (T.map h ▷ V)) ⊤)) ∈ Set.Icc 0 (h₁ (F : D) w)
-  exactness {w U V F X Y} {f : ι.obj U ⟶ ι.obj V} : IsStrictMap ι f → Γ w F X → Γ w (subobjectImage f F) Y →
-    rank (modulo Y (subobjectImage (whisker ι _ f) X)) ≤ h₁ ((F ⊓ preimg f ⊥ : Subobject _) : D) w
-
 inductive Expression : ∀ {U : S}, (Z → Subobject (ι.obj U)) → Prop
   | code (z) : Expression fun u => A (z * u)
   | strict {U} {Y : Subobject (ι.obj U)} : IsStrict ι Y → Expression fun _ => Y

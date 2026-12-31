@@ -7,15 +7,6 @@ open scoped Matrix NumberField
 namespace GaloisComparison
 open CharactersWithLocalConditions AutomorphyLiftingStatement AutomorphyLiftingStatement.World
 
-theorem map_center {A B : Type} [Group A] [Group B] (e : A ≃* B) :
-    (Subgroup.center A).map (e : A →* B) = Subgroup.center B := by
-  ext x
-  obtain ⟨y, rfl⟩ := e.surjective x
-  refine (Subgroup.mem_map_iff_mem e.injective).trans ?_
-  simp only [Subgroup.mem_center_iff]
-  exact ⟨fun h g => by obtain ⟨z, rfl⟩ := e.surjective g; rw [← map_mul, h, map_mul],
-    fun h g => e.injective (by rw [map_mul, h, map_mul])⟩
-
 theorem fin_im {m l : ℕ} [Fact l.Prime] {k : Fld} (hk : FiniteDimensional ℚ k) {R : Rep m (Ol l)}
     (hr : IsRep (Gal k) R) {Γ : Subgroup (GL (Fin m) (kl l))}
     (hΓ : (Γ : Set (GL (Fin m) (kl l))) = red R '' Gal k) : Finite Γ := by

@@ -17,8 +17,6 @@ theorem sub_le (a : ‖x‖ ≤ r) (b : ‖y‖ ≤ r) : ‖x - y‖ ≤ r := su
 theorem add_lt (a : ‖x‖ < r) (b : ‖y‖ < r) : ‖x + y‖ < r := (norm_add_le_max x y).trans_lt (max_lt a b)
 theorem add_eq (h : ‖y‖ < ‖x‖) : ‖x + y‖ = ‖x‖ := (norm_add_eq_max_of_norm_ne_norm h.ne').trans (max_eq_left h.le)
 theorem sub_eq (h : ‖y‖ < ‖x‖) : ‖x - y‖ = ‖x‖ := sub_eq_add_neg x y ▸ add_eq (by rwa [norm_neg])
-theorem norm_eq (h : ‖y - x‖ < ‖x‖) : ‖y‖ = ‖x‖ := by simpa using add_eq h
-
 theorem exists_zpow {q : ℚ} (h : (q : ℂ_[ℓ]) ≠ 0) : ∃ n : ℤ, ‖(q : ℂ_[ℓ])‖ = ℓ ^ n :=
   ⟨_, (norm_ratCast q).trans (Padic.norm_eq_zpow_neg_valuation (by simpa using h))⟩
 

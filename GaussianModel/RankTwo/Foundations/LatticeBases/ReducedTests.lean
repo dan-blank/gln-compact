@@ -10,9 +10,6 @@ variable {K : Lin} [Tensor K] [ValuedField K] {ι κ μ : Type} [Finite ι] [Fin
 
 @[simp] theorem rkMod_inf_ball (θ : ℝ) (M : K.Mod ι) : rkMod θ (M ⊓ ball 0) = rkMod θ M := by simp [rkMod]
 @[simp] theorem rkMod_move (θ g) (M : K.Mod ι) : rkMod θ (move g M) = rkMod θ M := by rw [rkMod, rkMod, ← len_move g (M ⊓ _)]; simp [-len_move]
-theorem rkMod_nonneg (M : K.Mod ι) (h : 0 ≤ θ := by positivity) : 0 ≤ rkMod θ M := div_nonneg (len_nonneg ..) h
-theorem rkMod_lat (X : K.Sub ι) (h : 0 < θ := by positivity) : rkMod θ (lat X) = rk X := by rw [← rk_fibMod _]; simp
-
 theorem rkMod_mono (l : θ ≤ θ') (m : M ≤ N) (h : 0 < θ := by positivity) : rkMod θ M ≤ rkMod θ' N :=
   le_trans (by unfold rkMod; gcongr <;> within) (len_div_mono (Y := N ⊓ ball 0) inf_le_right h l)
 
@@ -35,9 +32,6 @@ theorem rkMod_le_rk_span (M : K.Mod ι) (h : 0 < θ := by positivity) : rkMod θ
 theorem mul_rkMod_sub (M : K.Mod ι) (l : θ ≤ θ') (h : 0 < θ := by positivity) : θ' * rkMod θ' M - θ * rkMod θ M = len (M ⊓ ball θ) (ball θ') := by
   rw [mul_rkMod M h, mul_rkMod M (h.trans_le l), len_inf_ball_eq_integral M l,
     intervalIntegral.integral_interval_sub_left (intervalIntegrable_rk_lead ..) (intervalIntegrable_rk_lead ..)]
-
-theorem mul_rk_lead_le_rkMod (M : K.Mod ι) (l : t ≤ θ) (h : 0 < t := by positivity) : (θ - t) * rk (lead t M) ≤ θ * rkMod θ M := by
-  linarith [mul_rkMod_sub M l, mul_rk_lead_le M l, mul_nonneg h.le (rkMod_nonneg M h.le)]
 
 theorem mul_sub_rkMod_le (M : K.Mod ι) (l : θ ≤ θ') (h : 0 < θ := by positivity) : θ * (rk (span M) - rkMod θ M) ≤ θ' * (rk (span M) - rkMod θ' M) := by
   nlinarith [mul_rkMod_sub M l, le_mul_rk_lead M l, rk_lead_le θ' M]
@@ -128,10 +122,6 @@ theorem excMod_map_le (h : 0 < θ := by positivity) : excMod θ (X.map f) (Y.map
   rw [← testLoss_redMod f X, ← Spec.dist_map_eq_testLoss, excMod_eq_excess .., excMod_eq_excess .., add_comm]
   exact (excess_triangle₄ _ ((redMod θ X).map f) _).trans (add_le_add (excess_le_dist₂ ..) ((excess_mono₃ le_rfl (Lax.map_le ..)).trans (excess_map_le₃ ..)))
 
-theorem excMod_sup_le (h : 0 < θ := by positivity) : excMod θ (X ⊔ Y) Z ≤ excMod θ X Z + excMod θ Y Z + (exc X Y - excMod θ X Y) := by
-  simp only [excMod_eq_excess _ _ h]; rw [← (redMod θ).toSpec.dist_sup, add_comm]
-  exact (excess_triangle₄ ..).trans (add_le_add (excess_le_dist₂ ..) (excess_sup_le₂ ..))
-
 theorem excMod_inf_le (h : 0 < θ := by positivity) : excMod θ X (Y ⊓ Z) ≤ excMod θ X Y + excMod θ X Z + (exc Y Z - excMod θ Y Z) := by
   simp only [excMod_eq_excess _ _ h]; rw [← (redMod θ).toSpec.dist_inf, dist_comm]
   exact (excess_triangle₄ ..).trans (add_le_add (excess_inf_le₂ ..) (excess_le_dist₂ ..))
@@ -146,8 +136,6 @@ theorem distMod_le_dist (h : 0 < θ := by positivity) : distMod θ X Y ≤ dist 
 theorem dist_red_le_distMod (h : 0 < θ := by positivity) : dist (red X) (red Y) ≤ distMod θ X Y :=
   add_le_add (red_le_excMod X Y) (red_le_excMod Y X)
 
-theorem distMod_eq_two_excMod (h : 0 < θ := by positivity) : distMod θ X Y = 2 * excMod θ X Y + rk Y - rk X := by rw [distMod, excMod_swap X Y]; ring
-
 theorem distMod_triangle (h : 0 < θ := by positivity) : distMod θ X Z ≤ distMod θ X Y + distMod θ Y Z := by
   simp only [distMod_eq_dist _ _ h]; exact dist_triangle ..
 
@@ -155,11 +143,6 @@ theorem distMod_mono (l : θ ≤ θ') (h : 0 < θ := by positivity) : distMod θ
 @[gcongr] theorem distMod_le_distMod (h : 0 < θ) (l : θ ≤ θ') : distMod θ X Y ≤ distMod θ' X Y := distMod_mono X Y l
 
 theorem tendsto_distMod_zero : Tendsto (distMod · X Y) (𝓝[>] 0) (𝓝 (dist (red X) (red Y))) := (tendsto_excMod_zero X Y).add (tendsto_excMod_zero Y X)
-theorem tendsto_distMod_atTop : Tendsto (distMod · X Y) atTop (𝓝 (dist X Y)) := (tendsto_excMod_atTop X Y).add (tendsto_excMod_atTop Y X)
-
-theorem abs_rk_sub_le_distMod (h : 0 < θ := by positivity) : |rk X - rk Y| ≤ distMod θ X Y := by
-  simpa [distMod_eq_dist _ _ h] using abs_rk_sub_le (redMod θ X) (redMod θ Y)
-
 theorem test_le_add_excMod (h : 0 < θ := by positivity) : test θ f X ≤ test θ f Y + excMod θ X Y := by
   rw [test_eq_rk .., test_eq_rk .., excMod_eq_excess ..]; grw [← excess_map_le₃ f]; exact rk_le_rk_add_excess ..
 

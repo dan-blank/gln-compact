@@ -33,9 +33,6 @@ theorem Coupled.image (j : SitedFieldEmbedding L Ω) : Coupled M P β u C → Co
 
 variable [CompactSpace G] [BorelSpace G] [Complete L]
 
-theorem integrable {E : Type} [NormedAddCommGroup E] {f : G → E} (μ : Measure G) [IsFiniteMeasure μ] (c : Continuous f := by fun_prop) : Integrable f μ :=
-  c.integrable_of_hasCompactSupport (.of_compactSpace _)
-
 variable [TopologicalSpace.MetrizableSpace G] (c : Coupled M P β u C) (o : u.In (On (P.sites {0})))
 include c o
 

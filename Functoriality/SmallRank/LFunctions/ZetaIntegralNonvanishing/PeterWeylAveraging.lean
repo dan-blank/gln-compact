@@ -154,10 +154,6 @@ theorem avg_fin (hf : ∀ x, Continuous fun k => f (x * j k)) (hα : Continuous 
     (Submodule.span_le.2 ?_)
   rintro _ ⟨k0, rfl⟩
   exact ⟨LeftTranslationMap₄ k0⁻¹ a, Submodule.subset_span ⟨_, rfl⟩, (rightTranslate_average j f α k0).symm⟩
-theorem avg_lev {k0 : K} (h : ∀ k, α (k0⁻¹ * k) = α k) :
-    (rt (j k0) fun x => ∫ k, α k * f (x * j k) ∂normalizedHaar K Set.univ) =
-      fun x => ∫ k, α k * f (x * j k) ∂normalizedHaar K Set.univ := by
-  rw [rightTranslate_average]; simp only [h]
 end
 variable {F : Type} [Field F] [NumberField F] [IsTotallyReal F] {S0 : Finset (Pl F)} {n : ℕ}
 def SemilocalMaximalCompact₂ (S0 : Finset (Pl F)) (n : ℕ) : Subgroup (SAdicSymplecticGroup F S0 n) where
@@ -173,21 +169,4 @@ theorem isCompact_semilocalMaximalCompact : IsCompact (SemilocalMaximalCompact�
   convert this using 1
   ext g; simp [mem_semilocalMaximalCompact_iff, Set.mem_pi]
 instance compactSpace_semilocalMaximalCompact : CompactSpace (SemilocalMaximalCompact₂ (F := F) S0 n) := isCompact_iff_compactSpace.1 isCompact_semilocalMaximalCompact
-theorem exists_congruenceLevel_subset_nhds_GS {U : Set (GS F S0 n)} (hU : U ∈ 𝓝 1) : ∃ m : ℕ, ∀ k : GS F S0 n,
-    (∀ v, k v ∈ Kvc n v.1 m) → k ∈ U := by
-  rw [nhds_pi, Filter.mem_pi'] at hU
-  obtain ⟨I, t, ht, hs⟩ := hU
-  choose m hm using fun v => exists_Kvc (ht v)
-  exact ⟨Finset.univ.sup m, fun k hk => hs fun v _ =>
-    hm v _ (Kvc_anti (Finset.le_sup (f := m) (Finset.mem_univ v)) (hk v))⟩
-theorem exists_level_of_mem_nhds_KR : ∀ U ∈ 𝓝 (1 : SemilocalMaximalCompact₂ (F := F) S0 n), ∃ m : ℕ, ∀ k : SemilocalMaximalCompact₂ S0 n, k.1.1 = 1 →
-    (∀ v, k.1.2 v ∈ Kvc n v.1 m) → k ∈ U := by
-  intro U hU
-  obtain ⟨V, hV, hs⟩ := (mem_nhds_induced _ _ _).1 hU
-  have : (fun k : GS F S0 n => ((1, k) : SAdicSymplecticGroup F S0 n)) ⁻¹' V ∈ 𝓝 1 :=
-    (Continuous.prodMk_right _).continuousAt.preimage_mem_nhds hV
-  obtain ⟨m, hm⟩ := exists_congruenceLevel_subset_nhds_GS this
-  refine ⟨m, fun k h1 h2 => hs ?_⟩
-  have := hm _ h2
-  rwa [Set.mem_preimage, ← h1] at this
 end SymplecticTransfer.E5

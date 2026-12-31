@@ -90,49 +90,6 @@ end Below
 
 variable {J : Type*} {l : Filter J} [l.NeBot] {X : J → (Fun E).Sub ι}
 
-theorem subsheaf_of_tendsto {a : Fin 2 → ℝ} (t : Tendsto X l (𝓝 Y)) (x : ∀ᶠ j in l, S.V.Subsheaf (X j) ∧ (S.poles (X j)).1 ≤ a) : S.V.Subsheaf Y ∧ (S.poles Y).1 ≤ a := by
-  have f := x.mono fun _ h => h.1.1
-  have y := (S.V.field.closed ι).mem_of_tendsto t f
-  have h i := (Degrees.closed (a i)).mem_of_tendsto (((S.V.height i).emb.tendsto_iff f y).2 t) (x.mono fun _ h => ⟨h.1.2 i, (poles_fst h.1 i).ge.trans (h.2 i)⟩)
-  have s : S.V.Subsheaf Y := ⟨y, fun i => (h i).1⟩
-  exact ⟨s, fun i => (poles_fst s i).trans_le (h i).2⟩
-
-theorem eventually_poles_le {ε : ℝ} (y : S.V.Subsheaf Y) (e : 0 < ε) : ∀ᶠ Z in 𝓝 Y, S.V.Subsheaf Z → S.poles Y ≼ S.poles Z + ε • (1, 0) := by
-  cases isEmpty_or_nonempty ι
-  · exact .of_forall fun Z _ => ⟨by simp [poles_of_isEmpty, e.le], fun n => by have := n.fst_nonneg 0; have := n.fst_nonneg 1; simp [poles_of_isEmpty]; positivity⟩
-  have z : (0 : ℝ) < Nat.card ι := Nat.cast_pos.2 Nat.card_pos
-  have s {A} (a : S.V.Subsheaf A) : S.V.family.Subsheaf fun _ => A :=
-    ⟨.of_forall fun _ => a.1, fun p => fixed_sys.2 ⟨Class.top _, a.1, by simpa [Varieties.corank, excess_eq_rank_sub_rank_inf₂] using p, by simpa⟩⟩
-  have f (A) : S.proj (S.V.family.chern fun _ => A) = S.chern A := by rw [Varieties.chern, map_smul, Varieties.corank, Varieties.lim_const]; exact congrArg _ (proj_cls _)
-  obtain ⟨Φ, p, c, i⟩ := S.V.exists_indep_packing ι Y
-  obtain ⟨δ, d, h⟩ := (s (Class.pack _ (subsheaf_const c) y)).exists_chern_le (div_pos e z)
-  refine Metric.eventually_nhds_iff.2 ⟨_, mul_pos d z, fun Z near x => ?_⟩
-  obtain ⟨_, R, -, r, _, _, _⟩ := i.exists_countable
-  obtain ⟨g, fix, _⟩ := exists_perm_off (X := Y) r (by sites) Z
-  have j : Indep (perm g Z) Φ := by sites
-  rw [← subsheaf_perm g] at x
-  replace h := h _ (s (Class.pack _ (subsheaf_const c) x)) (by
-    rw [Varieties.gap, Varieties.lim_const, p.dist_pack j i, div_le_iff₀ z, ← fix, Emb.dist_eq]; exact near.le)
-  have m {ξ η : S.V.family.Cl} (h : Varieties.NumLe ξ η) : S.proj ξ ≼ S.proj η :=
-    ⟨fun i => by simpa [Varieties.dot_ruling, add_assoc] using h (Varieties.nef_ruling _ (i + 1)), fun n => n.induction (isClosed_le (by fun_prop) (by fun_prop)) fun X _ => by
-      simpa only [dot_cls_proj, Varieties.dot_apply] using h (.cls fun _ => X)⟩
-  rw [← poles_perm g Z, Chern.poles_eq p c y i, Chern.poles_eq p c x j]
-  convert (m h).smul z.le <;> simp [f, Varieties.rulings, funext_iff, mul_div_cancel₀ _ z.ne']
-
-theorem dot_poles_le_of_subsheaf (n : Nef α) (t : Tendsto X l (𝓝 Y)) (y : S.V.Subsheaf Y) (h : ∀ᶠ j in l, S.V.Subsheaf (X j) ∧ dot α (S.poles (X j)) ≤ v) :
-    dot α (S.poles Y) ≤ v := Degree.le_of_small (fun ε => v + ε * dot α (1, 0)) fun ε e => by
-  obtain ⟨j, a, b⟩ := ((t.eventually (eventually_poles_le y e)).and h).exists
-  grw [(a b.1).dot n, dot_add_right, dot_smul_right, b.2]
-
-theorem isClosed_dot_poles (n : Nef α) (p : 0 < dot α α) (v : ℝ) : IsClosed {Y : (Fun E).Sub ι | S.V.Subsheaf Y ∧ dot α (S.poles Y) ≤ v} := by
-  refine IsSeqClosed.isClosed fun X Y h t => ?_
-  have y := (subsheaf_of_tendsto (S := S) (a := fun _ => 2 * (α.1 0 + α.1 1) * v / dot α α) t (.of_forall fun j => ⟨(h j).1, fun i => ?_⟩)).1
-  · exact ⟨y, dot_poles_le_of_subsheaf n t y (.of_forall h)⟩
-  have m := nef_poles (S := S) (X j)
-  have := n.fst_nonneg 0; have := n.fst_nonneg 1
-  grw [le_div_iff₀' p, ← (h j).2, ← n.sq_mul_le m]
-  gcongr; fin_cases i <;> simp [m.fst_nonneg]
-
 variable {I : Type} {𝒰 : Ultrafilter I} {K : I → Lin} [∀ i, Tensor (K i)] [∀ i, Complete (K i)] {f : ∀ i, SitedFieldEmbedding E (K i)} {T : ∀ i, Surf (K i)} {U : Surf (FieldUltraproduct 𝒰 K)}
   {X : (Fun (FieldUltraproduct 𝒰 K)).Sub ι} {Y : ∀ i, (Fun (K i)).Sub ι} [HasLim Y] {a : Fin 2 → ℝ}
 

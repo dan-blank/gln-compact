@@ -48,64 +48,6 @@ theorem cof_sep (y : 𝔣.Y) (h : ∀ x, 𝔣.cof x y = 0) : y = 0 := by
     Basis.piTensorProduct_repr_tprod_apply]
   rw [← this]
   exact Finset.sum_congr rfl fun j _ => congrArg _ (Finset.prod_congr rfl fun i _ => (hx i _ ⟨j, rfl⟩).symm)
-theorem leviRho_baseChamber (du : Bool) (i) :
-    𝔣.rhoL (𝔣.l0 du) i = 𝔣.β.rho i + (if du then -1 else 1) * (((n : ℂ) + 1) / 2) := by
-  have hs : ∀ a, 𝔣.β.blk a ≠ i → (𝔣.l0 du i - 𝔣.up (𝔣.l0 du) a).sign + (𝔣.l0 du i + 𝔣.up (𝔣.l0 du) a).sign =
-      ((if i < 𝔣.β.blk a then 1 else 0) - (if 𝔣.β.blk a < i then 1 else 0)) + if du then -1 else 1 := by
-    intro a ha
-    have h1 := (𝔣.β.blk a).2
-    have h2 := i.2
-    congr 1
-    · rcases lt_or_gt_of_ne ha with h | h
-      · rw [if_pos h, if_neg h.not_gt, Int.sign_eq_neg_one_of_neg]; · rfl
-        have : (𝔣.β.blk a : ℕ) < i := h
-        cases du <;> simp [Fam.l0, Fam.up] <;> omega
-      · rw [if_pos h, if_neg h.not_gt, Int.sign_eq_one_of_pos]; · rfl
-        have : (i : ℕ) < 𝔣.β.blk a := h
-        cases du <;> simp [Fam.l0, Fam.up] <;> omega
-    · cases du
-      · exact Int.sign_eq_one_of_pos (by simp [Fam.l0, Fam.up]; omega)
-      · exact Int.sign_eq_neg_one_of_neg (by simp [Fam.l0, Fam.up]; omega)
-  have h3 : (𝔣.l0 du i).sign = if du then -1 else 1 := by
-    have h2 := i.2
-    cases du
-    · exact Int.sign_eq_one_of_pos (by simp [Fam.l0])
-    · exact Int.sign_eq_neg_one_of_neg (by simp [Fam.l0]; omega)
-  have h4 : ((Finset.univ.filter fun a => 𝔣.β.blk a ≠ i).card : ℂ) + Fintype.card (𝔣.β.B i) = n := by
-    rw [Fintype.card_subtype, add_comm]
-    exact_mod_cast (Finset.card_filter_add_card_filter_not _).trans (by simp)
-  have f1 : (Finset.univ.filter fun a => 𝔣.β.blk a ≠ i).filter (fun a => i < 𝔣.β.blk a) =
-      Finset.univ.filter fun a => i < 𝔣.β.blk a := by
-    ext a; simpa using fun h => ne_of_gt h
-  have f2 : (Finset.univ.filter fun a => 𝔣.β.blk a ≠ i).filter (fun a => 𝔣.β.blk a < i) =
-      Finset.univ.filter fun a => 𝔣.β.blk a < i := by
-    ext a; simpa using fun h => ne_of_lt h
-  rw [Fam.rhoL, Finset.sum_congr rfl fun a ha => hs a (Finset.mem_filter.1 ha).2, h3, Finset.sum_add_distrib,
-    Finset.sum_sub_distrib, Finset.sum_boole, Finset.sum_boole, f1, f2, Finset.sum_const, Blocks.rho, ← h4]
-  cases du <;> simp <;> ring
-theorem norm_det_twist_cpow {β : Blocks n} {b : ∀ i, GL (β.B i) (Fv F v)} {p} (h : β.HasLeviComponent b p) (du : Bool) (s : ℂ) :
-    ((‖(tw du p).val.det‖ : ℝ) : ℂ) ^ s = ∏ i, ((‖(b i).val.det‖ : ℝ) : ℂ) ^ ((if du then -1 else 1) * s) := by
-  have hb : ∀ i, ‖(b i).val.det‖ ≠ 0 := fun i => norm_ne_zero_iff.2 (b i).det_ne_zero
-  have hl : Real.log ‖(tw du p).val.det‖ = (if du then -1 else 1) * ∑ i, Real.log ‖(b i).val.det‖ := by
-    rw [← Real.log_prod fun i _ => hb i, ← norm_prod, ← h.det]
-    cases du
-    · simp [tw]
-    · simp [tw, starGL_det]
-  rw [Complex.cpow_def_of_ne_zero (LA.ofReal_norm_det_ne_zero _), ← Complex.ofReal_log (norm_nonneg _), hl,
-    Finset.prod_congr rfl fun i _ => Complex.cpow_def_of_ne_zero (Complex.ofReal_ne_zero.2 (hb i)) _,
-    ← Complex.exp_sum]
-  congr 1
-  simp only [← Complex.ofReal_log (norm_nonneg _)]
-  rw [← Finset.sum_mul]
-  cases du <;> simp
-theorem prod_norm_det_cpow_add_leviRho_eq {b : ∀ i, GL (𝔣.β.B i) (Fv F v)} {p} (h : 𝔣.β.HasLeviComponent b p) (du : Bool) (z : 𝔣.Z) :
-    ∏ i, ((‖(b i).val.det‖ : ℝ) : ℂ) ^ (z i + 𝔣.rhoL (𝔣.l0 du) i) =
-      ((‖(tw du p).val.det‖ : ℝ) : ℂ) ^ (((n : ℂ) + 1) / 2) *
-        ∏ i, ((‖(b i).val.det‖ : ℝ) : ℂ) ^ (z i + 𝔣.β.rho i) := by
-  rw [norm_det_twist_cpow h, ← Finset.prod_mul_distrib]
-  refine Finset.prod_congr rfl fun i _ => ?_
-  rw [← Complex.cpow_add _ _ (Complex.ofReal_ne_zero.2 (norm_ne_zero_iff.2 (b i).det_ne_zero)), leviRho_baseChamber]
-  congr 1; ring
 end G1
 end SymplecticTransfer
 end
@@ -154,7 +96,6 @@ theorem unipotentLift_zero : M.nt 0 = 1 := by
   ext x; simp [M.ω_n]
 theorem siegelCharacter_leviLift (a) : e M (M.mt a) = M.γψ a.val.det * ((‖a.val.det‖ : ℝ) : ℂ) ^ (1 / 2 : ℂ) := by
   rw [← siegelCharacter_leviLift_mul_unipotentLift M a 0, unipotentLift_zero, mul_one]
-theorem siegelCharacter_unipotentLift (b) : e M (M.nt b) = 1 := by simp [e, θ, M.ω_n, oS_apply_zero]
 theorem γ_one_sq : M.γψ 1 * M.γψ 1 = 1 := by
   have h := siegelCharacter_leviLift M 1
   simp only [Units.val_one, det_one, norm_one, Complex.ofReal_one, Complex.one_cpow, mul_one] at h
@@ -203,12 +144,6 @@ theorem can_of_e {x : M.G} (hP : InP (M.pr x)) (hn : IsNilpotent ((M.pr x).val -
   obtain ⟨h1, h2⟩ := can_spec M hn
   have := e_can M h2 (by rwa [h1])
   rw [eq_of_e M h1.symm (by simp [this]) (by rw [this, h])]; exact h2
-theorem isCanonicalLift_unipotentLift (b) : Can M (M.nt b) := by
-  refine can_of_e M (by simpa [M.proj_unipotentLift] using siegelLevi_mul_unipotent_mem_siegelParabolic 1 b) ⟨2, ?_⟩ (siegelCharacter_unipotentLift M b)
-  rw [M.proj_unipotentLift, siegelUnipotent_val, ← fromBlocks_one]
-  have : fromBlocks (1 : Matrix (Fin n) (Fin n) (Fv F v)) b.1 0 (1 : Matrix (Fin n) (Fin n) (Fv F v)) - fromBlocks 1 0 0 1 = fromBlocks (0 : Matrix (Fin n) (Fin n) (Fv F v)) b.1 0 0 := by
-    ext1 (i | i) (j | j) <;> simp [one_apply]
-  rw [this, pow_two, fromBlocks_multiply]; simp
 theorem can_mul_P {x y : M.G} (hx : Can M x) (hy : Can M y) (px : InP (M.pr x)) (py : InP (M.pr y))
     (h : IsNilpotent ((M.pr (x * y)).val - 1)) : Can M (x * y) :=
   can_of_e M (by rw [map_mul]; exact px.mul py) h (by rw [e_mul M px, e_can M hx px, e_can M hy py, one_mul])
@@ -238,38 +173,9 @@ theorem gam_mul {x y c c'} (h : IsGam M x c) (h' : IsGam M y c') : IsGam M (x * 
   obtain ⟨a', h1', h2'⟩ := (isGam_iff M).1 h'
   refine (isGam_iff M).2 ⟨a * a', by rw [map_mul, h1, h1', siegelLevi_mul], ?_⟩
   rw [e_mul M (h1 ▸ siegelLevi_mem_siegelParabolic a), h2, h2', cpow_det_mul]; ring
-theorem gam_norm {x c} (h : IsGam M x c) : ‖c‖ = 1 := by
-  rcases h with ⟨a, ⟨-, rfl⟩ | ⟨-, rfl⟩⟩ <;> simp [M.γψ_norm _ (det_ne a)]
 theorem gam_can {x a} (h : Can M x) (ha : M.pr x = mS a) : IsGam M x 1 := by
   have d : a.val.det = 1 := det_of_nil (b := 0) (by simpa [ha] using can_nil M h)
   exact (isGam_iff M).2 ⟨a, ha, by simp [e_can M h (ha ▸ siegelLevi_mem_siegelParabolic a), d]⟩
-theorem e_fix {x} (h : M.ω x (oS n v) = oS n v) : e M x = 1 := by simp [e, θ, h, oS_apply_zero]
-theorem gam_ev : ∀ᶠ k : M.K' in 𝓝 1, ∀ a, k.1 = mS a → IsGam M (M.s k) 1 := by
-  filter_upwards [ev_ω M (oS n v), eventually_mem_maximalCompact M] with k h1 h2 a ha
-  exact (isGam_iff M).2 ⟨a, by rw [M.projSection, ha], by
-    simp [e_fix M h1, norm_det_integralGLSubgroup (siegelLevi_mem_Kv_iff.1 (ha ▸ h2))]⟩
-theorem gam_ω {x c a} (h : IsGam M x c) (ha : M.pr x = mS a) (Φ : SchwartzBruhatSpace n v) (t) :
-    (M.ω x Φ).1 t = c⁻¹ * (‖a.val.det‖ ^ (1 / 2 : ℝ) : ℝ) * Φ.1 (t ᵥ* a.val) := by
-  rcases h with ⟨a', ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩⟩
-  · rw [M.proj_auxMap_eq] at ha; rw [← siegelLevi_injective ha, M.ω_m]
-  · rw [map_mul, M.metaplectic_pr_zz_eq_one, one_mul, M.proj_auxMap_eq] at ha
-    rw [← siegelLevi_injective ha, ω_mul, M.weilRep_central_eq_neg, Submodule.coe_neg, Pi.neg_apply, M.ω_m, inv_neg]; ring
-def integralMatrixSubring (v : Pl F) (ι : Type) [Fintype ι] [DecidableEq ι] : Subring (Matrix ι ι (Fv F v)) where
-  carrier := {g | IsIntegralMatrix₃ v g}
-  mul_mem' := IsIntegralMatrix₃.mul
-  one_mem' := IsIntegralMatrix₃.one
-  add_mem' := IsIntegralMatrix₃.add
-  zero_mem' := fun i j => by simp
-  neg_mem' := IsIntegralMatrix₃.neg
-theorem can_s (h : OddUnram v ψ) (k : M.K') (hk : IsNilpotent (k.1.val - 1)) : Can M (M.s k) := by
-  obtain ⟨r, h1, h2, h3, -⟩ := exists_unique_unipotent_sqrt_symplectic hk
-  have hK := (M.good h).1
-  have hr : r ∈ M.K' := by
-    rw [hK, mem_integralSp_iff]
-    refine h3 (integralMatrixSubring v _) (mem_integralSp_iff.1 (hK ▸ k.2)) fun i j => ?_
-    rw [hf, Matrix.smul_apply, smul_eq_mul, norm_mul, norm_inv, h.1]
-    simpa using IsIntegralMatrix₃.one (v := v) i j
-  exact ⟨M.s ⟨r, hr⟩, by rwa [M.projSection], by rw [← map_mul]; congr 1; exact Subtype.ext h2.symm⟩
 end G1
 end SymplecticTransfer
 end

@@ -19,13 +19,6 @@ theorem esym_smul (c : ℂ) (α : Fin n → ℂ) (j : ℕ) : esym (c • α) j =
   rw [esym, esym, mul_sum]
   exact sum_congr rfl fun s m => by simp [prod_mul_distrib, (mem_powersetCard.1 m).2]
 
-theorem esym_compl (ne : ∀ i, α i ≠ 0) (h : i + j = n) : esym α j = (∏ i, α i) * esym α⁻¹ i := by
-  rw [esym, esym, mul_sum]
-  refine sum_equiv compl_involutive.toPerm (fun s => ?_) fun s _ => ?_
-  · have := card_finset_fin_le s
-    simp [card_compl]; omega
-  · simp [← prod_mul_prod_compl s α, prod_ne_zero_iff.2 fun i _ => ne i]
-
 theorem IsGeneric.ne_zero {q : ℕ} (h : IsGeneric q α) (i) : α i ≠ 0 := fun e => h i i (by simp [e])
 
 namespace Lat

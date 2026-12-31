@@ -126,10 +126,4 @@ theorem hasGeneric : HasGeneric Ω := by
 
 end SitedUltraproduct
 
-theorem SitedUltraproduct.range_of_diagonal {K K' Ω' : Lin} [Sited K] [Complete K] [Sited K'] [Sited Ω] [Sited Ω'] (Λ : SitedUltraproduct 𝒰 (fun _ => K) K') [Λ.Termwise]
-    (Λ' : SitedUltraproduct 𝒰 (fun _ => Ω) Ω') [Λ'.Termwise] (j : SitedFieldEmbedding K Ω) {X : K'.Sub ι} {Y} (e : Λ.fEmb Λ' (fun _ => j) X = Λ'.diagonal Y) : j.range Y := by
-  obtain ⟨X, x, rfl⟩ := Λ.surjective X
-  rw [fEmb_lim _ _ _ x, diagonal_apply, Λ'.lim_eq_iff (supported_fEmb _ x) (Families.supported_const Y)] at e
-  exact j.range.closed.of_tendsto (tendsto_iff_dist_tendsto_zero.2 e) (.of_forall fun _ => j.range_self _)
-
 end GaussianFoundations.Nullstellensatz

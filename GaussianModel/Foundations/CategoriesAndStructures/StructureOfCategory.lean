@@ -45,87 +45,10 @@ theorem Cocone.isProd {J : Type} {U : J → C} (K : Cocone U L) {l m s f} [IsIso
 namespace Atlas
 variable (𝒜 : Atlas C L)
 
-theorem atlasDegree_tens (m : 𝒜.Mem c) (m' : 𝒜.Mem c') (md : 𝒜.Mem d) (p : IsProd c c' d) (D : ι → DivisorGroup P) (E : κ → DivisorGroup P) (X Y) :
-    𝒜.chartDegree τ (fun p => D p.1 + E p.2) ((c X).tens (c' Y)) = rk (c' Y) * 𝒜.chartDegree τ D (c X) + rk (c X) * 𝒜.chartDegree τ E (c' Y) := by
-  have b := c.spec.bundle; have b' := c'.spec.bundle
-  obtain ⟨⟨N, h⟩, M, k⟩ := And.intro (exists_bound D) (exists_bound E)
-  obtain ⟨⟨X, s, e⟩, Y, s', e'⟩ := And.intro (c.exists_sat τ h X) (c'.exists_sat τ k Y)
-  rw [← e, ← e', p, 𝒜.atlasDegree_chart_of_sat τ m h s, 𝒜.atlasDegree_chart_of_sat τ m' k s',
-    𝒜.atlasDegree_chart_of_sat τ md (fun p : ι × κ => add_le_add (h p.1) (k p.2)) (ambient_tensor_ambient (W := W) (W' := W') τ h k ▸ s.tensor' b b' s')]
-  simp [subobjectRank_tensor b b', degree_tensor₂ b b']; ring
-
 def Near (D : ι → DivisorGroup P) (Y' Y : L.Sub ι) (a m : ℝ) : Prop :=
   ∀ X, Y' ≤ X → X ≤ Y → 𝒜.chartDegree τ D X - 𝒜.chartDegree τ D Y' ≤ a * (rk X - rk Y') + m
 
-theorem near_iff (m : 𝒜.Mem c) {D : ι → DivisorGroup P} {N X' X Q} (h : ∀ i, D i ≤ N) (s' : Sat X' (amb W τ D N)) (s : Sat X (amb W τ D N))
-    (q : IsQuot X' X Q) (a r : ℝ) : 𝒜.Near τ D (c X') (c X) a r ↔ Bridge.Near Q (a - dd N) r := by
-  refine ⟨fun n => q.near_iff.2 fun Z l l' => ?_, fun n Z l l' => ?_⟩
-  · have := n _ (c.mono l) (c.mono l')
-    rw [𝒜.atlasDegree_chart_of_sat τ m h s', c.rk_eq, c.rk_eq] at this; linarith [𝒜.le_atlasDegree_chart τ m h (l'.trans s.le)]
-  have b := c.spec.bundle
-  obtain ⟨V, d, Z₀, m', ⟨S, f, sp, _, e⟩, rfl⟩ := 𝒜.exists_le m Z
-  obtain ⟨Z, t, e'⟩ := (d.pull f).exists_sat τ h (push (inv f) Z₀)
-  simp only [Chart.pull_apply, push_push, IsIso.inv_hom_id, push_id] at e'
-  have u {X} (s : Sat X (amb W τ D N)) : Sat (up S X) (amb _ τ D N) := by rw [amb, ← up_lat]; exact s.times sp.bundle b ⊤
-  rw [← e', ← e] at l l'
-  have := ((isQuot_top S).times sp.bundle b q).near_iff.1 (sp.near (q.bundle_iff.2 (s'.mono q.le s.le)) n) Z
-    ((d.pull f).le_of_sat t (u s').le l) ((d.pull f).le_of_sat (u s) t.le l')
-  rw [← e', 𝒜.atlasDegree_chart_of_sat τ m h s', 𝒜.atlasDegree_chart_of_sat τ m' h (by rw [amb, ← push_lat f]; exact t.push f)]
-  simp only [← up.eq_1, subobjectRank_up sp b, degree_up₂ sp b, size_push, Chart.rk_eq] at this ⊢; linarith
-
-theorem slopes_tens (m : 𝒜.Mem c) (m' : 𝒜.Mem c') (md : 𝒜.Mem d) (p : IsProd c c' d) (D : ι → DivisorGroup P) (E : κ → DivisorGroup P) {X' X Y' Y}
-    (hX' : ∃ Z, c Z = X') (hX : ∃ Z, c Z = X) (hY' : ∃ Z, c' Z = Y') (hY : ∃ Z, c' Z = Y) (l : X' ≤ X) (l' : Y' ≤ Y) :
-    let F (p : ι × κ) := D p.1 + E p.2
-    𝒜.chartDegree τ F (X'.tens Y ⊔ X.tens Y') = 𝒜.chartDegree τ F (X'.tens Y) + 𝒜.chartDegree τ F (X.tens Y') - 𝒜.chartDegree τ F (X'.tens Y') ∧
-      ∀ a b r r', 𝒜.Near τ D X' X a r → 𝒜.Near τ E Y' Y b r' →
-        𝒜.Near τ F (X'.tens Y ⊔ X.tens Y') (X.tens Y) (a + b) ((rk Y - rk Y') * r + (rk X - rk X') * r') := by
-  intro F
-  have b := c.spec.bundle; have b' := c'.spec.bundle
-  obtain ⟨⟨N, h⟩, M, k⟩ := And.intro (exists_bound D) (exists_bound E)
-  obtain ⟨X', s', rfl⟩ : ∃ Z, Sat Z (amb W τ D N) ∧ c Z = X' := hX'.choose_spec ▸ c.exists_sat τ h _
-  obtain ⟨X, s, rfl⟩ : ∃ Z, Sat Z (amb W τ D N) ∧ c Z = X := hX.choose_spec ▸ c.exists_sat τ h _
-  obtain ⟨Y', t', rfl⟩ : ∃ Z, Sat Z (amb W' τ E M) ∧ c' Z = Y' := hY'.choose_spec ▸ c'.exists_sat τ k _
-  obtain ⟨Y, t, rfl⟩ : ∃ Z, Sat Z (amb W' τ E M) ∧ c' Z = Y := hY.choose_spec ▸ c'.exists_sat τ k _
-  have x := s'.mono (c.le_of_sat s s'.le l) s.le
-  have y := t'.mono (c'.le_of_sat t t'.le l') t.le
-  have f p : F p ≤ N + M := add_le_add (h p.1) (k p.2)
-  have sat {X Y} (s : Sat X (amb W τ D N)) (t : Sat Y (amb W' τ E M)) : Sat (X ⊠ Y) (amb _ τ F (N + M)) :=
-    ambient_tensor_ambient (W := W) (W' := W') τ h k ▸ s.tensor' b b' t
-  have span := (x.tensor b b' y).trans (sat s t)
-  rw [p, p, p, p, ← d.map_sup]; constructor
-  · rw [𝒜.atlasDegree_chart_of_sat τ md f span, 𝒜.atlasDegree_chart_of_sat τ md f (sat s' t), 𝒜.atlasDegree_chart_of_sat τ md f (sat s t'), 𝒜.atlasDegree_chart_of_sat τ md f (sat s' t')]
-    have := size_tensor b b' x y.le
-    simp only [subobjectRank_tensor b b', degree_tensor₂ b b'] at this ⊢
-    linear_combination -this.2 - this.1 * dd (N + M)
-  intro a a' r r'
-  obtain ⟨⟨Q, q⟩, R, q'⟩ := And.intro (exists_quot x.le) (exists_quot y.le)
-  rw [𝒜.near_iff τ m h s' s q, 𝒜.near_iff τ m' k t' t q', 𝒜.near_iff τ md f span (sat s t) (q.tensor b b' q')]
-  simp only [Chart.rk_eq, ← q.size rank, ← q'.size rank, map_add, ← sub_add_sub_comm]
-  exact .tensor (q.bundle_iff.2 x) (q'.bundle_iff.2 y)
-
 end Atlas
-
-theorem spectator_sum {Q : C} (h : IsConstant Q) (r : Nat.card ι * rank Q = 1) : Spectator (⨁ fun _ : ι => Q) := by
-  have b := ev_biproduct (ι := ι) (W := Q)
-  have e χ [Adds χ] : χ (⨁ fun _ : ι => Q) = Nat.card ι * χ Q := by rw [← size_im χ b.1, ← size_top, (top_le_iff (a := im _)).1 fun x _ => mem_im.2 (b.2 x)]
-  exact ⟨constant_of_inj h b.1 (by rw [e degree, (constant_iff.1 h).2.1, mul_zero]), (e _).trans r⟩
-
-variable (C ι) in
-theorem exists_packing [Nonempty ι] : ∃ (W : C) (Φ : SumSubobject W (ι ⊕ Unit)), Spectator W ∧ IsPacking Φ ∧ dgr Φ = 0 := by
-  obtain ⟨Q, h, r⟩ := Rules.exists_constant (C := C) (r := (Nat.card ι)⁻¹) (by positivity)
-  have sp := spectator_sum (ι := ι) h (by rw [r]; exact mul_inv_cancel₀ (mod_cast Nat.card_pos.ne'))
-  have b := ev_biproduct (ι := ι) (W := Q)
-  let j := biproduct.ι (fun _ : ι => Q) (Classical.arbitrary ι)
-  refine ⟨_, im (Sum.elim (fun i => biproduct.π (fun _ => Q) i ≫ j) fun _ => 𝟙 _), sp, ⟨⟨im fun _ => j, ?_⟩, ?_, ?_, ?_⟩,
-    (size_im _ fun x y e => by simpa using congrFun e (.inr ())).trans sp.degree⟩
-  · ext x; simp only [map_im, mem_pow, mem_im, Classical.skolem, b.2.exists]; simp [funext_iff]
-  · simpa [map_im] using im_epi _
-  · refine le_bot_iff.1 ?_
-    rintro _ ⟨⟨x, rfl⟩, e⟩
-    rw [b.1 (a₁ := x) (a₂ := 0) (funext fun i => by simpa using congrFun e i)]; simp
-  · refine le_bot_iff.1 ?_
-    rintro _ ⟨⟨x, rfl⟩, e⟩
-    rw [show x = 0 by simpa using congrFun e ()]; simp
 
 variable (C) in
 abbrev factor (a : Site × {W : C // Spectator W}) : C := a.2
@@ -202,27 +125,9 @@ theorem atlasDegree_move (g) (D : ι → DivisorGroup P) (Y) : K.atlas.chartDegr
 
 def chart (s : Site) (h : Spectator W) : Chart L W := (K.φ [(s, ⟨W, h⟩)] (by simp)).pull (ρ_ W).inv
 
-theorem chart_mem (s) (h : Spectator W) : K.atlas.Mem (K.chart s h) := ⟨_, _, _, _, rfl⟩
-
 theorem invariant : @Invariant L K.sited (K.atlas.degrees τ) :=
   letI := K.sited; letI := K.atlas.degrees τ
   ⟨fun _ _ h => h, fun g _ _ => congrArg (-·) (K.atlasDegree_move τ g _ _), fun g D _ => congrArg₂ (· - ·) (K.atlasDegree_move τ g D _) (K.atlasDegree_move τ g _ _)⟩
-
-theorem incompleteModel_tensor : @PreModel₂ L K.tensor (K.atlas.degrees τ) (K.invariant τ) := by
-  let _ := K.tensor; let _ := K.atlas.degrees τ; have := K.invariant τ
-  have e {ι} [Finite ι] (D : ι → L.Div) (Y) : deg D Y = K.atlas.chartDegree τ D Y := K.atlas.deg_eq τ D Y
-  refine ⟨fun ι _ _ => ?_, fun D E S X Y h k _ _ => ?_, fun D E S X' X Y' Y h' h k' k _ _ _ _ l l' => ?_⟩
-  · obtain ⟨W, Φ, sp, ⟨⟨Q, a⟩, b, f, i⟩, d⟩ := exists_packing C ι
-    let c := K.chart (0 : ℝ) sp
-    exact ⟨c Φ, ⟨⟨c Q, by simpa using congrArg (c ·) a⟩, by simpa using congrArg (c ·) b, by simpa using congrArg (c ·) f,
-      by simpa using congrArg (c ·) i⟩, trivial, neg_eq_zero.2 (K.atlas.atlasDegree_zero_chart_eq_zero τ (K.chart_mem _ sp) d)⟩
-  · obtain ⟨W, W', c, c', d, m, m', md, p, ⟨X, rfl⟩, Y, rfl⟩ := K.split h k
-    simp only [e]; exact K.atlas.atlasDegree_tens τ m m' md p D E X Y
-  · obtain ⟨W, W', c, c', d, m, m', md, p, ⟨A, a⟩, B, b⟩ := K.split ((On S).prod h' h) ((On Sᶜ).prod k' k)
-    have := K.atlas.slopes_tens τ m m' md p D E ⟨A.map .fst, by simp [a]⟩ ⟨A.map .snd, by simp [a]⟩
-      ⟨B.map .fst, by simp [b]⟩ ⟨B.map .snd, by simp [b]⟩ l l'
-    simp only [SlopesNear, e]
-    exact ⟨this.1, fun a b r r' h k Z _ => this.2 a b r r' (h · trivial) (k · trivial) Z⟩
 
 end Colimit
 end GaussianFoundations.Bridge

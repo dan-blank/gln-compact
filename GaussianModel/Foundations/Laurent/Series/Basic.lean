@@ -125,7 +125,6 @@ theorem of_mem_val : of P ∈ Val a ↔ P ∈ Formal.V ⌈a⌉ := by simp [mem_v
 
 protected theorem Val.series (h : X ∈ Val a) : X ∈ series F := (mem_val.1 h).1
 theorem Val.coeff_eq_zero (h : X ∈ Val a) (l : n < a) : coeff n X = 0 := (mem_val.1 h).2 n l
-theorem Val.coeff_eq (h : X - Y ∈ Val a) (l : n < a) : coeff n X = coeff n Y := by simpa [sub_eq_zero] using Val.coeff_eq_zero h l
 theorem Val.mono (h : X ∈ Val a) (l : b ≤ a) : X ∈ Val b := mem_val.2 ⟨Val.series h, fun _ k => Val.coeff_eq_zero h (k.trans_le l)⟩
 theorem exists_val (h : X ∈ series F) : ∃ n : ℤ, X ∈ Val n := by obtain ⟨P, rfl⟩ := h; exact ⟨P.order, by simp [of_mem_val, Formal.mem_order]⟩
 

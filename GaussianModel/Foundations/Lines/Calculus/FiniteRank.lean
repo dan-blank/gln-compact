@@ -88,9 +88,6 @@ theorem realExcess_of_ge (l : Y ≤ X) (hX : FinRank S X := by legs) (hY : Lies 
   rw [realExcess_eq S X Y, inf_eq_right.2 l]
 theorem realExcess_eq_zero (hX : FinRank S X := by legs) (hY : Lies S Y := by legs) : exc S X Y = 0 ↔ X ≤ Y := by
   rw [exc, toReal_eq_zero_iff, or_iff_left (excess_ne_top S X Y), excess_eq_zero S]
-theorem realExcess_pos (hX : FinRank S X := by legs) (hY : Lies S Y := by legs) : 0 < exc S X Y ↔ ¬X ≤ Y :=
-  (realExcess_nonneg S X Y).lt_iff_ne'.trans (realExcess_eq_zero S).not
-theorem rk_pos (hX : FinRank S X := by legs) : 0 < rk S X ↔ X ≠ ⊥ := (realExcess_pos S hX lies_bot).trans le_bot_iff.not
 theorem rk_mono (l : X ≤ Y) (hX : Lies S X := by legs) (hY : FinRank S Y := by legs) : rk S X ≤ rk S Y :=
   toReal_mono hY.2 (rank_mono S l)
 theorem realExcess_mono (l : X ≤ X') (m : Y' ≤ Y) (hX : Lies S X := by legs) (hX' : FinRank S X' := by legs) (hY : Lies S Y := by legs)

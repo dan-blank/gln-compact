@@ -1,5 +1,8 @@
 import GaussianModel.QuaternionForms.Foundations.ValuedField
-import GaussianModel.Foundations.Laurent.GaloisGroup.Main
+import GaussianModel.Foundations.Laurent.GaloisGroup.AbelianCovers
+import GaussianModel.Foundations.Laurent.GaloisGroup.PairOfCovers
+import GaussianModel.Foundations.Laurent.GaloisGroup.Reduction
+import GaussianModel.Foundations.Laurent.GaloisGroup.Scalars
 import GaussianModel.Foundations.Laurent.Series.Ultrapower
 
 noncomputable section

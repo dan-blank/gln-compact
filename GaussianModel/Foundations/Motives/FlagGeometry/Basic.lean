@@ -171,9 +171,6 @@ theorem tendsto : Tendsto y l (𝓝 a) := (Sq.continuous_val.tendsto _).comp h.s
 protected theorem norm : Tendsto (fun i => ‖y i‖) l (𝓝 ‖a‖) := (Sq.continuous_norm.tendsto _).comp h.sq
 protected theorem mean : Tendsto (fun i => (y i).mean) l (𝓝 a.mean) := (continuous_mean.tendsto _).comp h.tendsto
 
-theorem of_near (t : Tendsto (fun i => d2 (z i) (y i)) l (𝓝 0)) : Converges z l a :=
-  of_le (by simpa using t.add h) (.of_forall fun i => d2_triangle _ (y i) _)
-
 theorem isIn [l.NeBot] (c : IsClosed {a | P a}) (m : ∀ᶠ i in l, (y i).In P) : a.In P := (isClosed_in c).mem_of_tendsto h.tendsto m
 
 protected theorem map {f : Map α β} (s : f.IsSpec) : Converges (fun i => (y i).map f) l (a.map f) := of_le h (.of_forall fun _ => s.d2_le ..)

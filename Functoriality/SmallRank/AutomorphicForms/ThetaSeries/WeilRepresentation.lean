@@ -26,7 +26,6 @@ theorem eventually_component_eq_one_of_mem_ker {z : AdelicMetaplecticGroup C M} 
     have := proj_finite_component_eq z v
     rw [hz, h, Mp.projSection] at this
     rw [h, show k = 1 from Subtype.ext (this.trans (by simp)), map_one]
-theorem exists_isKernelSign {z : AdelicMetaplecticGroup C M} (hz : prH C M z = 1) : ∃ e, IsKernelSign C M z e := ⟨_, hz, rfl⟩
 theorem isKernelSign_mul_self {z : AdelicMetaplecticGroup C M} {e} (h : IsKernelSign C M z e) : e * e = 1 := by
   classical
   let p : ℂ → Prop := fun c => c * c = 1
@@ -75,7 +74,6 @@ theorem γH_norm (a : AdelicGL F S0 (Fin n)) : ‖γH C M a‖ = 1 := by
   · exact (C.re w).γψ_norm _ ((gl_det_isUnit a.1).map (evR w)).ne_zero
   · exact (C.fin w).γψ_norm _ ((gl_det_isUnit a.1).map (evS w)).ne_zero
   · exact (M w).γψ_norm _ ((gl_det_isUnit a.2).map (finiteAdeleEval w)).ne_zero
-theorem γH_ne (a : AdelicGL F S0 (Fin n)) : γH C M a ≠ 0 := norm_ne_zero_iff.1 (by rw [γH_norm]; exact one_ne_zero)
 theorem abDet_rpow (a : AdelicGL F S0 (Fin n)) (r : ℝ) : ((abDet a ^ r : ℝ) : ℂ) =
     ((∏ w, ((|evR w a.1.val.det| ^ r : ℝ) : ℂ)) * ∏ v, ((‖evS v a.1.val.det‖ ^ r : ℝ) : ℂ)) *
     ∏ᶠ v, ((‖finiteAdeleEval v a.2.val.det‖ ^ r : ℝ) : ℂ) := by
@@ -120,9 +118,6 @@ theorem exists_adelicSiegelUnipotent_eq {u : GA F S0 n} (hu : u ∈ adelicUnipot
   ext i j : 1
   exact Prod.ext (funext fun w => congrFun (congrFun (b1 w).2 i) j)
     (funext fun w => congrFun (congrFun (b2 w).2 i) j)
-theorem adelicSiegelUnipotent_rational (b : Sym n F) : nA (symMap (toSemilocalRing F S0) b) (symMap (toFiniteAdelesAway F S0) b) = ιG S0 (nS b) :=
-  Prod.ext (Prod.ext (funext fun w => (spMap_siegelUnipotent (re w) b).symm) (funext fun v => (spMap_siegelUnipotent (toV v.1) b).symm))
-    (spMap_siegelUnipotent _ _).symm
 theorem map_q {A B : Type} [CommRing A] [Field B] [CharZero B] (g : F →+* A) (f : A →+* B) (y : Fin n → A)
     (b : Sym n A) : ((fun i => f (y i)) ᵥ* (symMap f b).1) ⬝ᵥ (fun i => f (y i)) / 2 =
       f ((y ᵥ* b.1) ⬝ᵥ y * g 2⁻¹) := by
@@ -151,20 +146,6 @@ theorem ωA_n (hΦ : IsPureSchwartzTensor Φ) (b b') (x : AdelicMetaplecticGroup
 theorem ωH_Z (hΦ : IsPureSchwartzTensor Φ) {z : AdelicMetaplecticGroup C M} {e} (h : IsKernelSign C M z e) (x : AdelicMetaplecticGroup C M) (r) :
     ωH C M ΦR Φ (z * x) r = e * ωH C M ΦR Φ x r := by
   rw [ωH_eq, ωH_eq, ωA_Z hΦ h]
-theorem ωH_m (hΦ : IsPureSchwartzTensor Φ) (a : GL (Fin n) F) (x : AdelicMetaplecticGroup C M) (r) :
-    ωH C M ΦR Φ (mH C M (rationalToAdelicGL₃ a) * x) r = (γH C M (rationalToAdelicGL₃ a))⁻¹ * ωH C M ΦR Φ x (r ᵥ* a.val) := by
-  rw [ωH_eq, ωA_m hΦ, adelicAbsDet_rationalGL, ωH_eq, ← map_vecMul_map, ← map_vecMul_map]; simp; exact .inl rfl
-theorem ωH_n (hΦ : IsPureSchwartzTensor Φ) (b : Sym n F) (x : AdelicMetaplecticGroup C M) (r) :
-    ωH C M ΦR Φ (nH C M (ιG S0 (nS b)) * x) r = ωH C M ΦR Φ x r := by
-  have h : ∀ {A : Type} [CommRing A] (f : F →+* A), ((fun i => f (r i)) ᵥ* (symMap f b).1) ⬝ᵥ
-      (fun i => f (r i)) * f 2⁻¹ = f ((r ᵥ* b.1) ⬝ᵥ r * 2⁻¹) := fun f => by
-    simp [symMap, vecMul, dotProduct]
-  rw [ωH_eq, ← adelicSiegelUnipotent_rational, ωA_n hΦ, h, h, ψ.semilocalChar_mul_finiteAdelicChar_eq_one, one_mul, ωH_eq]
 theorem lift_eq {x y : AdelicMetaplecticGroup C M} (h : prH C M x = prH C M y) : ∃ z e, IsKernelSign C M z e ∧ x = z * y :=
   ⟨x * y⁻¹, _, ⟨by rw [metaplecticProjection_mul, metaplecticProjection_inv, h, mul_inv_cancel], rfl⟩, by group⟩
-theorem cover_iwasawa_decomposition (x : AdelicMetaplecticGroup C M) : ∃ a, ∃ u ∈ adelicUnipotentRadicalSp S0 (maximalParabolicWeight n n), ∃ k, prH C M k ∈ AdelicMaximalCompactSp S0 n ∧
-    x = mH C M a * nH C M u * k := by
-  obtain ⟨a, u, hu, k, hk, e⟩ := adelic_iwasawa_siegel (prH C M x)
-  refine ⟨a, u, hu, (mH C M a * nH C M u)⁻¹ * x, ?_, by group⟩
-  rw [metaplecticProjection_mul, metaplecticProjection_inv, metaplecticProjection_mul, metaplecticProjection_leviLift, metaplecticProjection_unipotentLift hu, e, inv_mul_cancel_left]; exact hk
 end SymplecticTransfer.AdelicThetaCover

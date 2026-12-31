@@ -52,11 +52,6 @@ theorem localHeight_mul_of_mem_Kv (g) {k} (hk : k ∈ Kv n v) : LocalIwasawaHeig
 theorem localHeight_pos₂ (g : Sp n (Fv F v)) : 0 < LocalIwasawaHeight g := by
   obtain ⟨a, b, k', hk', rfl⟩ := iwasawa_Siegel g
   rw [localHeight_iwasawa_eq_norm_det a b hk']; exact norm_pos_iff.2 a.det_ne_zero
-theorem localHeight_siegelParabolic_mul (a : GL (Fin n) (Fv F v)) (b g) : LocalIwasawaHeight (mS a * nS b * g) = ‖a.val.det‖ * LocalIwasawaHeight g := by
-  obtain ⟨a', b', k', hk', rfl⟩ := iwasawa_Siegel g
-  have : mS a * nS b * (mS a' * nS b' * k') = mS (a * a') * nS (symCongruence (a'⁻¹).val b + b') * k' := by
-    rw [siegelLevi_mul, siegelUnipotent_add₂, mul_assoc (mS a), mul_assoc (mS a), ← mul_assoc (mS a'), ← siegelUnipotent_mul_siegelLevi]; group
-  rw [this, localHeight_iwasawa_eq_norm_det _ _ hk', localHeight_iwasawa_eq_norm_det _ _ hk', Units.val_mul, det_mul, norm_mul]
 theorem isLocallyConstant_localHeight : IsLocallyConstant (LocalIwasawaHeight : Sp n (Fv F v) → ℝ) :=
   FSmooth.isLocallyConstant (smooth_iff_exists_open_subgroup.2 ⟨Kv n v, isOpen_Kv, fun _ hk => funext fun g => localHeight_mul_of_mem_Kv g hk⟩)
 end loc
@@ -134,8 +129,6 @@ theorem adelicHeight_siegelParabolic_mul (a) {u : GA F S0 n} (hu : u ∈ adelicU
 theorem adelicHeight_mul_of_mem_KA (g : GA F S0 n) {k} (hk : k ∈ AdelicMaximalCompactSp S0 n) : AdelicIwasawaHeight (g * k) = AdelicIwasawaHeight g := by
   obtain ⟨a', u', hu', k', hk', rfl⟩ := adelic_iwasawa_siegel g
   rw [mul_assoc _ k', adelicIwasawaHeight_eq_absDet _ hu' (mul_mem_KA hk' hk), adelicIwasawaHeight_eq_absDet _ hu' hk']
-theorem adelicHeight_eq_semilocal_mul_finprod (g : GA F S0 n) : AdelicIwasawaHeight g = AdelicIwasawaHeight (g.1, 1) * ∏ᶠ v, LocalIwasawaHeight (spMap (finiteAdeleEval v) g.2) := by
-  rw [adelicHeight_eq_prod_local, adelicHeight_eq_prod_local (g.1, 1)]; simp [localHeight_eq_one_of_mem_Kv (one_mem _)]
 theorem eventually_localHeight_eq_one (g : FiniteAdelicSymplecticGroup F S0 n) : ∀ᶠ v in cofinite, LocalIwasawaHeight (spMap (finiteAdeleEval v) g) = 1 :=
   (eventually_spMap_evf_mem_Kv g).mono fun _ h => localHeight_eq_one_of_mem_Kv h
 theorem Hf_locConst : IsLocallyConstant fun g : FiniteAdelicSymplecticGroup F S0 n => ∏ᶠ v, LocalIwasawaHeight (spMap (finiteAdeleEval v) g) :=

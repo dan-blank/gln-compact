@@ -81,7 +81,6 @@ set_option linter.unusedSectionVars false
 namespace AutomorphicRepresentationsGL.PotentialAutomorphyCyclicTowers
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory SymmetricPowerDeduction.Loc
 variable {n l : ℕ} [Fact l.Prime]
-def Gd (π : FC n) : Prop := π.Pol ∨ ∃ e, π.RegularAlgebraicEssSelfDual e
 section
 variable {F : Type} [Field F] [NumberField F]
 theorem tw_tw (π : Cusp F (Fin n)) (a b : Hecke F) : (π.tw a).tw b = π.tw (a.mul b) := Subtype.ext (by

@@ -11,12 +11,6 @@ structure Converges (f : ι → Ser F) : Prop where
 
 namespace Converges
 
-theorem of_val {v : ι → ℝ} (h : ∀ i, f i ∈ Val (v i)) (l : Tendsto v cofinite atTop) : Converges f :=
-  ⟨fun i => Val.series (h i), fun a => (l.eventually_ge_atTop a).mono fun i => Val.mono (h i)⟩
-
-theorem of_linear {f : ℕ → Ser F} {r : ℝ} (p : 0 < r) (h : ∀ n : ℕ, f n ∈ Val (n * r + a)) : Converges f :=
-  of_val h (Nat.cofinite_eq_atTop ▸ tendsto_atTop_add_const_right _ _ (tendsto_natCast_atTop_atTop.atTop_mul_const p))
-
 theorem of_finset (h : ∀ i, f i ∈ Ser.series F) (k : ∀ a, ∃ s : Finset ι, ∀ i ∉ s, f i ∈ Val a) : Converges f :=
   ⟨h, fun a => let ⟨s, e⟩ := k a; s.eventually_cofinite_notMem.mono e⟩
 

@@ -25,16 +25,6 @@ variable [Datum]
 
 variable {𝕜 : Coef} {σ : Scale} {ι m n : σ → Type} {α β : Type} [Fintype α] [Fintype β] {K : Lin} [Tensor K] [ValuedField K]
 
-structure IsOrdLat (Y : ∀ i, Submodule 𝕜.int (n i → Cl)) : Prop where
-  bounded : ∃ C : ℝ, ∀ᶠ i in σ.𝒰, ∀ v ∈ Y i, ∀ u, ‖v u‖ ≤ Real.exp (C * σ.N i)
-  coef : ∀ᶠ i in σ.𝒰, ∀ v ∈ Y i, ∀ u, v u ∈ 𝕜
-
-def IsFull (Z : ∀ i, Submodule 𝕜.int (n i → Cl)) : Prop :=
-  ∃ C : ℝ, ∀ᶠ i in σ.𝒰, ∀ v : n i → Cl, (∀ u, v u ∈ 𝕜) → (∀ u, ‖v u‖ ≤ Real.exp (C * σ.N i)) → v ∈ Z i
-
-def DiscreteMod (Y Z : ∀ i, Submodule 𝕜.int (n i → Cl)) : Prop :=
-  ∃ C : ℝ, ∀ᶠ i in σ.𝒰, ∀ v ∈ Y i ⊔ Z i, (∀ u, ‖v u‖ ≤ Real.exp (C * σ.N i)) → v ∈ Z i
-
 def Bop.toMap (a : Matrix α β (Bop K)) : K.Map β α :=
   (Lin.Map.ofMat (.pull (·, ()))).comp ((Lin.Map.matrix fun x y => Bop.val (a x y)).comp (.ofMat (.pull Prod.fst)))
 
@@ -44,8 +34,5 @@ def ordBlocks (a : ∀ i, Matrix (m i) (n i) Cl) : Matrix α β (Bop K) :=
   .of fun x y => ordOp K R fun i => (a i).submatrix (fun u => A.equiv i (x, u)) fun v => B.equiv i (y, v)
 
 def blockMap (a : ∀ i, Matrix (m i) (n i) Cl) : K.Map β α := Bop.toMap (ordBlocks K R a)
-
-def ordLat (Y : ∀ i, Submodule 𝕜.int (m i → Cl)) : K.Mod α :=
-  (blockMap K R fun i => Classical.epsilon fun a : Matrix (m i) (m i) Cl => 𝕜.columns a = Y i).act (ball 0)
 
 end SteinbergRankThree

@@ -189,10 +189,5 @@ theorem finsetSup : Tracks (∑ i ∈ s, H i) (s.sup X) fun v a => s.sup (Z · v
   | empty => simpa using leaf (Bdl.bot (L := L) (ι := ι))
   | cons i s _ ih => simpa only [Finset.sum_cons, Finset.sup_cons] using (h i (by simp)).sup (ih fun j m => h j (by simp [m]))
 
-theorem finsetInf : Tracks (∑ i ∈ s, H i) (s.inf X) fun v a => s.inf (Z · v a) := by
-  induction s using Finset.cons_induction with
-  | empty => simpa [ht_top] using leaf (Bdl.top (L := L) (ι := ι))
-  | cons i s _ ih => simpa only [Finset.sum_cons, Finset.inf_cons] using (h i (by simp)).inf (ih fun j m => h j (by simp [m]))
-
 end Tracks
 end GaussianFoundations.Motives

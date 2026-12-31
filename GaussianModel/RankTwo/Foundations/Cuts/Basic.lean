@@ -60,11 +60,6 @@ protected theorem mul (h : Y.IsPart X s) (k : Y'.IsPart X' s') : (Y * Y').IsPart
 
 theorem mul_right (h : Y.IsPart X s) (Z : Samp K P) : (Y * Z).IsPart (X * Z) s := by simpa using h.mul (.refl Z)
 
-theorem mul_left (h : Y.IsPart X s) (Z : Samp K P) : (Z * Y).IsPart (Z * X) s := by simpa using (IsPart.refl Z).mul h
-
-theorem size_le (h : Y.IsPart X s) : Y.size ≤ s * X.size := by
-  obtain ⟨-, Q, q, rfl, i⟩ := h; simpa [mul_comm] using i.size_le
-
 theorem rank_le (h : Y.IsPart X s) (z) : Y.rank z ≤ s * X.rank z := by
   obtain ⟨-, Q, q, rfl, i⟩ := h; simpa [q z, mul_comm] using i.rank_le z
 
@@ -204,9 +199,6 @@ protected theorem mul (h : X.HasCut w V t x ε) (h' : X'.HasCut w V t' x' ε') :
 
 theorem mul_right (h : X.HasCut w V t x ε) (z : Z.HasRank w r) (p : 0 < r := by positivity) : (X * Z).HasCut w V t (x * r) ε := by
   simpa using h.mul (z.generates.hasCut h.size_pos)
-
-theorem mul_left (h : X.HasCut w V t x ε) (z : Z.HasRank w r) (p : 0 < r := by positivity) : (Z * X).HasCut w V t (r * x) ε := by
-  simpa using (z.generates.hasCut h.size_pos).mul h
 
 protected theorem pow (h : X.HasCut w V t x ε) (m : ℕ) : (X ^ m).HasCut w V (m * t) (x ^ m) (m * ε) := by
   induction m with

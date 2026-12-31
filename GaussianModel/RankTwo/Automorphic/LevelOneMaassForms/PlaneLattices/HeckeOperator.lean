@@ -132,8 +132,6 @@ theorem mono (l : C ≤ D) : Lipschitz D φ := ⟨fun Λ => (h.abs_le Λ).trans 
 theorem continuous : Continuous φ := (QuotientGroup.isQuotientMap_mk Γ).continuous_iff.2 (continuous_iff_continuousAt.2 fun g =>
   tendsto_iff_norm_sub_tendsto_zero.2 (squeeze_zero (g := fun k => C * move (k * g⁻¹)) (fun _ => norm_nonneg _)
     (fun k => by simpa using h.sub_le (k * g⁻¹) g) (Continuous.tendsto' (by fun_prop) _ _ (by simp))))
-theorem memLp (q) : MemLp φ q := .of_bound h.continuous.aestronglyMeasurable C (.of_forall h.abs_le)
-theorem integrable : Integrable φ := memLp_one_iff_integrable.1 (h.memLp 1)
 end Lipschitz
 
 @[fun_prop] theorem Form.continuous (F : Form) : Continuous F.f := F.lipschitz.choose_spec.continuous

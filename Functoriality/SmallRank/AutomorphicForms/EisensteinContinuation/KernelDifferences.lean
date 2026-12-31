@@ -76,17 +76,6 @@ theorem chart {h : AdelicMetaplecticGroup C M → ℂ} (hh : IsTest f h) (x : Ad
   filter_upwards [ev_lev hh.1, ((continuous_fst.comp continuous_fst).tendsto' (1 : AdelicMetaplecticGroup C M) 1 rfl).eventually h2]
     with y b c
   rw [b x]; exact c
-theorem conj_ev {K : Set (GA F S0 n)} (hK : IsCompact K) {W : Set (AdelicMetaplecticGroup C M)} (hW : W ∈ 𝓝 1) :
-    ∀ᶠ y in 𝓝 (1 : AdelicMetaplecticGroup C M), ∀ k, prH C M k ∈ K → k⁻¹ * y⁻¹ * k ∈ W := by
-  have inv : ∀ (t x y : AdelicMetaplecticGroup C M), prH C M x = prH C M y → x⁻¹ * t⁻¹ * x = y⁻¹ * t⁻¹ * y := fun t x y e => by
-    obtain ⟨z, s, hz, rfl⟩ := lift_eq e
-    rw [_root_.mul_inv_rev, mul_assoc, mul_assoc, ← mul_assoc t⁻¹, ker_comm hz.1 t⁻¹]; group
-  have c := desc (Φ := fun (t x : AdelicMetaplecticGroup C M) => x⁻¹ * t⁻¹ * x) (by fun_prop) inv
-  have := hK.eventually_forall_of_forall_eventually (x₀ := (1 : AdelicMetaplecticGroup C M))
-    (P := fun t g => (liftH C M g)⁻¹ * t⁻¹ * liftH C M g ∈ W) fun g _ =>
-      c.continuousAt.eventually (by simpa [-nhds_discrete] using hW)
-  filter_upwards [this] with y hy k hk
-  rw [inv y k _ (metaplecticProjection_lift _).symm]; exact hy _ hk
 theorem near {θ : AdelicMetaplecticGroup C M → ℂ} (hθ : GenFn C M θ) (θ1 : θ 1 = 1) {W : Set (AdelicMetaplecticGroup C M)} (hW : W ∈ 𝓝 1) :
     ∀ᶠ g in 𝓝 (1 : GA F S0 n), ∀ y, prH C M y = g → θ y = 1 → ∃ y' ∈ W, ∃ z, IsKernelSign C M z 1 ∧ y = z * y' := by
   have h1 : ∀ᶠ y in 𝓝 (1 : AdelicMetaplecticGroup C M), 0 < (θ y).re :=

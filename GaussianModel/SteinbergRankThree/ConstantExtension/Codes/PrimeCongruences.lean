@@ -95,29 +95,5 @@ theorem carries {P} (f : Factors P div) : ∀ᶠ p in cofinite, Carries j (P.div
 variable (keeps : KeepsHeights j)
 include keeps
 
-theorem exists_theta {Θ : Integers.Theta L} (f : Factors Θ.primes div) (m : ∀ t, M (Θ.A t)) :
-    ∃ Θ' : Integers.Theta L', (∀ t, Θ'.A t = j (Θ.A t)) ∧ Θ'.primes = primes D := by
-  obtain ⟨B, b⟩ := Θ.ht_le
-  obtain ⟨C, c⟩ := Θ.congruent
-  refine ⟨⟨primes D, fun t => j (Θ.A t), ?_, ⟨B, fun t => (keeps (m t) (b t).1).imp_right (·.trans_le (b t).2)⟩, ⟨4 * C, fun s pos => ?_⟩, ?_⟩,
-    fun _ => rfl, rfl⟩
-  · simpa only [Metric.uniformContinuous_iff, j.dist_eq (m _) (m _)] using Θ.uniformContinuous
-  · filter_upwards [c (2 * s) (by positivity), carries h f] with p c k t n l
-    have := log_prime_pos p
-    refine (k.distAt_le (Θ.primes.divisorDegree_div p) ((primes D).divisorDegree_div p) (m _) (m _) (b _).1 (b _).1 (by positivity)).trans ?_
-    simp only [← mul_assoc]; linarith [c t n l]
-  · simpa only [Ne, j.eq_iff (m _) (m _)] using Θ.exists_ne
-
-theorem exists_code {n} (C : RayClassTheory.IdeleCode div n) (m : ∀ d, M (C.A d)) : ∃ C' : RayClassTheory.IdeleCode (factor D) n, ∀ d, C'.A d = j (C.A d) := by
-  obtain ⟨ne, level, uniform, bdl, ⟨B, b⟩, K, c⟩ := C.isTheta
-  refine ⟨⟨D, fun _ => (smul_inv_smul₀ degree_pos.ne' _).symm, C.level, fun d => j (C.A d), ⟨ne, fun u k z => by rw [level u k z], ?_,
-    fun z => (keeps (m z) (bdl z)).1, ⟨B, fun z => (keeps (m z) (bdl z)).2.trans_le (b z)⟩, 4 * K, fun s pos => ?_⟩,
-    fun u k => C.faithful u fun z => (j.eq_iff (m _) (m _)).1 (k z)⟩, fun _ => rfl⟩
-  · simpa only [j.dist_eq (m _) (m _)] using uniform
-  filter_upwards [c (2 * s) (by positivity), h] with 𝔭 c k z n
-  have : 0 < Real.log (pnorm 𝔭) := Real.log_pos (mod_cast Ideles.one_lt_pnorm 𝔭)
-  refine (k.distAt_le (C.div_eq 𝔭 ▸ C.D.divisorDegree_div _) (D.divisorDegree_div _) (m _) (m _) (bdl _) (bdl _) (by positivity)).trans ?_
-  simp only [← mul_assoc, ← C.div_eq]; linarith [c z n]
-
 end Codes
 end SteinbergRankThree.Constants

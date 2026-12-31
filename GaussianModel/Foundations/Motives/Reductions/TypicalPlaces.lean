@@ -45,11 +45,6 @@ theorem exists_summable : ∃ c : Nat.Primes → ℝ, 0 ≤ c ∧ Summable c ∧
   rw [← ofReal_measureReal, div_div, mul_comm]
   exact ENNReal.ofReal_le_ofReal ((le_div_iff₀' (by positivity)).2 (by simpa only [lt_sub_iff_add_lt, add_halves] using h p Δ q.le _ e'.le))
 
-theorem likely {Δ : ℝ} (q : 0 < Δ) : ∀ᶠ x in likely D, ∀ Δ' ≥ Δ, f x.2 (Δ' * D.ord x.1 x.2) ≤ η := by
-  obtain ⟨c, -, s, h⟩ := h.exists_summable D e
-  exact Integers.likely_iff.2 (tendsto_nhds_bot_mono' (by simpa using ENNReal.tendsto_ofReal (s.tendsto_cofinite_zero.div_const Δ))
-    fun p => le_trans (by simp) (h p Δ q))
-
 theorem most {t : ℝ} (q : 0 < t) : ∀ᶠ x in most D, ∀ a ≥ t * depth D x, f x.2 a ≤ η := by
   obtain ⟨c, z, s, h⟩ := h.exists_summable D e
   suffices ∀ᶠ x in Integers.most D, ∀ Δ ≥ t * (Real.log x.1 / x.1), f x.2 (Δ * D.ord x.1 x.2) ≤ η by
@@ -88,7 +83,6 @@ def Follows (X : L.Sub ι) (Z : ∀ (v : L.Place) a, (Loc v a).Sub ι) : Prop :=
 namespace Follows
 variable {Z Z' : ∀ (v : L.Place) a, (Loc v a).Sub ι}
 
-theorem _root_.GaussianFoundations.Motives.Tracks.follows (h : Tracks H X Z) : Follows X Z := h.hasTotalLengthLeCost_dist_of_tracks.typical
 theorem leaf (X : L.Sub ι) : Follows X fun v a => redAt v a X := by simpa [Follows] using HasTotalLengthLeCost.zero.typical
 
 theorem sup (h : Follows X Z) (k : Follows Y Z') : Follows (X ⊔ Y) fun v a => Z v a ⊔ Z' v a :=
@@ -105,16 +99,6 @@ theorem prod {Y : L.Sub κ} {Z'} (h : Follows X Z) (k : Follows Y Z') : Follows 
 
 variable {α : Type*} {s : Finset α} {X : α → L.Sub ι} {Z : α → ∀ (v : L.Place) a, (Loc v a).Sub ι} (h : ∀ i ∈ s, Follows (X i) (Z i))
 include h
-
-theorem finsetSup : Follows (s.sup X) fun v a => s.sup (Z · v a) := by
-  induction s using Finset.cons_induction with
-  | empty => simpa using leaf (⊥ : L.Sub ι)
-  | cons i s _ ih => simpa only [Finset.sup_cons] using (h i (by simp)).sup (ih fun j m => h j (by simp [m]))
-
-theorem finsetInf : Follows (s.inf X) fun v a => s.inf (Z · v a) := by
-  induction s using Finset.cons_induction with
-  | empty => simpa using leaf (⊤ : L.Sub ι)
-  | cons i s _ ih => simpa only [Finset.inf_cons] using (h i (by simp)).inf (ih fun j m => h j (by simp [m]))
 
 end Follows
 

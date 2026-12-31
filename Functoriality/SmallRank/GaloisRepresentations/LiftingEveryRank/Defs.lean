@@ -64,11 +64,6 @@ def CrystallineWeightZeroEveryRank : Prop := ∀ (l n : ℕ) [Fact l.Prime] (K :
   Rg π → π.Wt 0 → IsDefiniteUnitaryBaseField l n K → IsAttachedHalfExponent π ι (hf n) R → Irr (Gal K) (red R) →
   ∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → Sph π P → TameTaylorWilesSystems.Box n (n - 1) K P R
 
-def MinimalLiftingEveryRank : Prop := ∀ (l a : ℕ) [Fact l.Prime] (K : Fld) [NumberField K] ι (π' : Cusp K (Fin a)) R'
-  (T₁ : Finset (Ideal Zb)), Known K ι π' R' → Big K (red R') → GreenbergWilesCohomology.Reps (kp K) T₁ →
-  (∀ P ∈ T₁, (l : Zb) ∈ P) → (∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → ∃ P' ∈ T₁, Same (kp K) P' P) →
-  (∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → PadicHodge.D.cris a l K P R' ∧ PadicHodge.D.dR a l K P R' (eta l a)) ∧
-  ∀ R, Tgt K R R' ∅ → (∀ P ∈ T₁, simB PadicHodge.D a l K P R R') → ∃ π : Cusp K (Fin a), Out ι π R ∅
 def IharaAvoidanceParahoricEveryRank : Prop := ∀ a : ℕ, ∃ C : ℕ, ∀ (l : ℕ) [Fact l.Prime] (K : Fld) [NumberField K] ι
   (π' : Cusp K (Fin a)) R' (Y : TameTypeData l a), Known K ι π' R' → Lrg C l K →
   Y.Ok K ∅ (red R') → Big K (red R') →

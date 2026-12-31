@@ -146,8 +146,6 @@ def map : Wide τ K L' where
 
 @[simp] theorem map_act (k) : (𝓦.map φ).act k = φ.onMap (𝓦.act k) := rfl
 
-theorem graph_map (k) : ((𝓦.map φ).act k).graph = φ (𝓦.act k).graph := Matrices.graph_map ..
-
 @[simp] theorem map_div (v) : (𝓦.map φ).div v = φ.div (𝓦.div v) := rfl
 
 @[simp] theorem map_unit : (𝓦.map φ).unit = 𝓦.unit := rfl

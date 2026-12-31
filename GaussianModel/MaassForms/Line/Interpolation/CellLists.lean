@@ -9,9 +9,6 @@ open GaussianFoundations Finset Filter
 section
 variable {α I : Type*} [Lattice α] [BoundedOrder α] [RankLattice α]
 
-theorem excess_inf₂ (a b c : α) : exc a (b ⊓ c) = exc a c + exc (a ⊓ c) b := by
-  simp only [excess_eq_rank_sub_rank_inf₂]; rw [inf_comm b, inf_assoc]; ring
-
 theorem excess_finsetInf_le₇ (a : α) (s : Finset I) (f : I → α) : exc a (s.inf f) ≤ ∑ i ∈ s, exc a (f i) := by
   induction s using Finset.cons_induction with
   | empty => simp [excess_eq_rank_sub_rank_inf₂]

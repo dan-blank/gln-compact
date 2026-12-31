@@ -118,10 +118,6 @@ variable {D E : ι → DivisorGroup P} {N M : DivisorGroup P}
 theorem act_ideal_ambient (h : ∀ i, D i ≤ N) (l : N ≤ M) : act (ideal τ (M - N)) (amb W τ D N) = amb W τ D M := by
   simp only [amb, act_lat, ← ideal_add τ (sub_nonneg.2 l) (sub_nonneg.2 (h _)), sub_add_sub_cancel]
 
-theorem ambient_tensor_ambient {W' : C} {E : κ → DivisorGroup P} (h : ∀ i, D i ≤ N) (k : ∀ i, E i ≤ M) :
-    amb W τ D N ⊠ amb W' τ E M = amb (W ⊗ W') τ (fun p => D p.1 + E p.2) (N + M) := by
-  simp only [amb, lat_tensor, ← ideal_add τ (sub_nonneg.2 (h _)) (sub_nonneg.2 (k _)), sub_add_sub_comm]
-
 theorem ambient_sum_elim (E : κ → DivisorGroup P) : amb W τ (Sum.elim D E) N = (amb W τ D N).prod (amb W τ E N) := by ext; simp [amb, lat]
 
 theorem ambient_le_comap_of_integral {E : κ → DivisorGroup P} {f : Mat ι κ} (h : f.Integral D E) (l : ∀ k, E k ≤ N) : amb W τ D N ≤ (amb W τ E N).comap f := by

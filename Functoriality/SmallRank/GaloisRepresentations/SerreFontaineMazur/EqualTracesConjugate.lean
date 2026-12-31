@@ -2,7 +2,6 @@ import Functoriality.SmallRank.EllipticCurves.GaloisImage.Defs
 import Functoriality.SmallRank.GaloisRepresentations.SerreFontaineMazur.Defs
 import Functoriality.SmallRank.Statements.SerreFontaineMazur.OrdinaryWeightTwo
 import Functoriality.SmallRank.EllipticCurves.TotallyRealModularity.GoodModelTransport
-import Functoriality.SmallRank.Statements.SerreFontaineMazur.OrdinaryLevelPrimeToP
 import Functoriality.SmallRank.Statements.SerreFontaineMazur.SerreFiniteFlat
 import Functoriality.SmallRank.GaloisRepresentations.Basics.CliffordLatticesPolarisations
 import Functoriality.SmallRank.GaloisRepresentations.Automorphy.Recognition
@@ -186,7 +185,6 @@ def FormOfRepresentationOverModel : Prop := ∀ (F : Type) [Field F] [NumberFiel
   (π : Cusp k (Fin 2)), W2 π → ∃ φ : GT.G F → ℂ, IsForm φ ∧ ∀ (v : Pl F) (u : Pl k),
     (∀ x, x ∈ u.asIdeal ↔ RingOfIntegers.mapRingHom (σ : k →+* F) x ∈ v.asIdeal) → (π.loc u).Sph →
     IsSphericalHeckeEigenvector φ v ((√(q u) : ℝ) * (RamanujanSelberg.satR π u).sum)
-def FormTOf : Prop := RamanujanSelberg.Tr → WeightTwoIffInfinitesimalCharacter → CentralCharacterFromSatake → ExistsSphericalFixedVector → PassageToParallelWeightTwo → FormOfRepresentationOverModel
 structure NumberFieldGaloisModel (F : Type) [Field F] [NumberField F] (k : Fld) (σ : k ≃+* F) (τ : Qb ≃+* AlgebraicClosure F)
     (e : G → Γ F) : Prop where
   ext : ∀ x : k, τ x = algebraMap F _ (σ x)
@@ -200,23 +198,6 @@ def Lat : Prop := ∀ (l : ℕ) [Fact l.Prime] (k : Fld) (ρ : Rep 2 (Ql l)) (r 
     (∀ g ∈ Gal k, (gen R g).val = Y.val * ((ρ g)⁻¹.val)ᵀ * Y⁻¹.val) ∧ ∀ P : Ideal Zb, ∀ X : GL (Fin 2) (Ql l),
       (∀ g ∈ loc k P, (X * ρ g * X⁻¹).val 1 0 = 0) → (∀ g ∈ Ine P ⊓ Gal k, (X * ρ g * X⁻¹).val 1 1 = 1) →
       (∃ g ∈ loc k P, ¬ ‖(X * ρ g * X⁻¹).val 1 1 ^ 2 - 1‖ < 1) → P.IsMaximal → (l : Zb) ∈ P → Ine P ≤ Gal k → IsOrdinaryDistinguished k P r
-def FontaineMazurOrdImplication : Prop := OrdBox → FontaineMazurRankTwo₂ → ShapeO → UniformUnramifiedFieldImplication → FormOfRepresentationOverModel → NumberFieldModelExists → Lat → FontaineMazurOrd
-end TotallyRealModularity
-end
-end
-section
-open scoped Matrix Pointwise Classical
-open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing NumberField
-open AutomorphicRepresentationsGL (Cusp)
-open PolarisedDeformation (Sph UnramifiedWithFrobeniusCharpoly)
-noncomputable section
-namespace TotallyRealModularity
-def SphericalAtResidualPrime : Prop := ∃ C : ℕ, ∀ (l : ℕ) [Fact l.Prime] (F : Fld) [NumberField F] (ι : Ql l ≃+* ℂ) (R : Rep 2 (Ol l))
-  (r : Rep 2 (ZMod l)) (π : Cusp F (Fin 2)), TR F → C < l → UnramIn l F → CrystallineLiftDatum F R r → IsPotentiallyPeuRamifiee F r → W2 π →
-  (∃ B : Finset ℕ, ∀ P hP, Off B P → Sph π P ∧ UnramifiedWithFrobeniusCharpoly ι F P R (hp2 π P hP)) →
-  ∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → Sph π P
-def SphLOf : Prop := ResidualPotentialModularityTotallyReal → UnramifiedLiftingStep → RankTwoModularityLifting.AutomaticUnipotence → UnramifiedExtensionKeepsSLTwo → AdequacyOfBigResidualImage → TotallyRealAndCMFunctoriality.FunctorialityTheorems → BaseChangeAndInduction.UnitaryIsobaricStrongMultiplicityOne → CyclicBaseChange.Adj → TrEq → BcX → CuspCM → SphericalAtResidualPrime
-def FontaineMazurOrdLatticeImplication : Prop := OrdBox → FontaineMazurRankTwo₂ → SphericalAtResidualPrime → ShapeO → UniformUnramifiedFieldImplication → FormOfRepresentationOverModel → NumberFieldModelExists → Lat → FontaineMazurOrdinaryLevelPrimeToP
 end TotallyRealModularity
 end
 end
@@ -260,25 +241,6 @@ def IsPotentiallyFlat (F : Fld) (r : Rep 2 (ZMod l)) : Prop := ∃ N : Fld, Fini
     loc K P ≤ Gal N → Fl K P r
 def ShapeF : Prop := ∀ (l : ℕ) [Fact l.Prime] (F : Fld) (r : Rep 2 (ZMod l)), 5 ≤ l → FiniteDimensional ℚ F → UnramIn l F →
   IsOpenKernelHom (Gal F) r → (∀ g ∈ Gal F, (r g).val.det = eb l g) → (∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → IsFlatOnInertia P r) → IsPotentiallyFlat F r
-def CurveA2 : Prop := ∃ C : ℕ, ∀ (l : ℕ) [Fact l.Prime], C < l → ∃ N : Fld, FiniteDimensional ℚ N ∧ UnramIn l N ∧
-  ∀ (F : Fld) (r : Rep 2 (ZMod l)) (S : Finset (Ideal Zb)), TR F → UnramIn l F → IsOpenKernelHom (Gal F) r →
-  (∀ g ∈ Gal F, (r g).val.det = eb l g) →
-  (∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → loc F P ≤ Gal N ∧ Fl F P r) →
-  (∀ P ∈ S, P.IsMaximal ∧ (l : Zb) ∉ P ∧ (2 : Zb) ∉ P ∧ TorIso F (loc F P) E₁ r ∧ Cen (loc F P) r) →
-  ∃ (F' : Fld) (A : WeierstrassCurve Qb), GalOver F F' ∧ TR F' ∧ IsEllipticCurveOver F' A ∧ TorIso F' (Gal F') A r ∧
-    (∀ P ∈ S, ∀ g ∈ Gal F, loc F (g • P) ≤ Gal F' ∧ ∃ a, GoodAt F' A (g • P) a) ∧
-    ∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → loc F P ≤ Gal F' ∧ ∃ a, GoodAt F' A P a
-def ResidualPotentialModularityFlat : Prop := ∃ C : ℕ, ∀ (l : ℕ) [Fact l.Prime] (F N₀ X : Fld) (ι : Ql l ≃+* ℂ) (r : Rep 2 (ZMod l)) (B₀ : Finset ℕ),
-  TR F → C < l → UnramIn l F → IsBigResidualCyclotomicDet F r → IsPotentiallyFlat F r → l ∉ B₀ → FiniteDimensional ℚ N₀ → FiniteDimensional ℚ X →
-  GalOver F X → ∃ (K E₀ : Fld) (_ : NumberField K) (U : Set (Ideal Zb)) (π : Cusp K (Fin 2)), PotentialModularityDatum ι F K E₀ U r π ∧
-    (∀ P : Ideal Zb, P.IsMaximal → ¬ Off B₀ P → P ∈ U) ∧ (∀ P ∈ U, loc K P ≤ Gal N₀) ∧
-    ∃ B : Fld, SolStep F B ∧ TR B ∧ B ≤ K ∧ B ≤ X ∧ LinearlyDisjointFromGalois B (K ⊔ E₀) X
-def ResidualPotModularityFlatImplication : Prop := CurveA2 → ModularityTotallyRealSubfields → IwahoriLevelBaseChange → UnramifiedExtensionKeepsSLTwo → SplitAbsorbingFieldTower → IntersectionSolubleTotallyReal₂ → CMCurveTorsionFieldSoluble → ChebotarevDegreeOne₂ → GoodModelsExist → ResidualPotentialModularityFlat
-def FontaineMazurFlatLevelPrimeToL : Prop := ∃ C : ℕ, ∀ (l : ℕ) [Fact l.Prime] (F : Fld) [NumberField F] (ι : Ql l ≃+* ℂ) (R : Rep 2 (Ol l))
-  (r : Rep 2 (ZMod l)), TR F → C < l → UnramIn l F → CrystallineLiftDatum F R r → IsPotentiallyFlat F r → ∃ π : Cusp F (Fin 2), W2 π ∧
-    (∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → Sph π P) ∧
-    ∃ B : Finset ℕ, ∀ P hP, Off B P → Sph π P ∧ UnramifiedWithFrobeniusCharpoly ι F P R (hp2 π P hP)
-def FontaineMazurFlatImplication : Prop := ResidualPotentialModularityFlat → UnramifiedLiftingStep → RankTwoModularityLifting.AutomaticUnipotence → UnramifiedExtensionKeepsSLTwo → AdequacyOfBigResidualImage → DisjointFieldsGaloisDescent → SolubleDescentTotallyReal → TotallyRealAndCMFunctoriality.FunctorialityTheorems → CyclicBaseChange.Adj → TrEq → BcX → CuspCM → FontaineMazurFlatLevelPrimeToL
 def LocalCrystallineLiftSplit : Prop := ∃ C : ℕ, ∀ (l : ℕ) [Fact l.Prime] (F : Fld) (P : Ideal Zb) (i : ZMod l →+* kl l) (r : Rep 2 (ZMod l)),
   C < l → FiniteDimensional ℚ F → P.IsMaximal → (l : Zb) ∈ P → Dec P ≤ Gal F → IsOpenKernelHom (loc F P) r →
   (∀ g ∈ loc F P, (r g).val.det = eb l g) → IsFlatOnInertia P r →

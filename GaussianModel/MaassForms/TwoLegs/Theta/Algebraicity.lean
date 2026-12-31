@@ -31,15 +31,6 @@ theorem hasSections (m : 0 < M) (p : 0 < s') (l : s' ≤ s) : HasSections C .uni
   grw [follows (ε / 9) (by positivity) α (fun x n => (a x n).imp_right fun b => by grw [b, l]) v i]
   linarith [mul_nonneg (mul_pos u e).le α.mass_nonneg]
 
-theorem le_count [Complete k] [IsRich k] (e : 0 < ε) (a : α ∈ Thin O s ε) (p : 0 ≤ s * M) (w : s * M < n * α.mass) (x : Fin n ⊕ Fin n → Plane ℓ) (i : ∀ i, x i ∈ B) :
-    (1 / 2 - 18 * ε) * (n * α.mass) - s * M ≤ Line.count C (.range fun i => (α.about (x i), A (x i))) (n * α.mass) := by
-  obtain ⟨T, t, w, d, S, le, r, -, follows⟩ := h.sections _ w
-  refine le_of_mul_le_mul_left (le_trans ?_ (w ▸ Line.le_count t (fun j => On.compl (h.on _ (i j)) d.symm) le)) T.unit_pos
-  grw [sum_le_card_nsmul _ _ _ fun j _ => follows ε e α a _ (i j), ← r]
-  have q := mul_nonneg T.unit_pos.le p
-  simp only [card_univ, Fintype.card_sum, Fintype.card_fin, nsmul_eq_mul, Nat.cast_add]
-  linarith [mul_nonneg q (sq_nonneg c)]
-
 end IsTheta
 
 variable {I : Type} [Countable I] (𝒲 : Ultrafilter I) {A A' : I → Plane ℓ → k.Sub Unit}

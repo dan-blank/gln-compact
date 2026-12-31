@@ -40,15 +40,7 @@ theorem mul_apply (h : Within S γ) (k : Within Sᶜ δ) (x) : γ (δ x) = γ x 
 theorem commute (h : Within S γ) (k : Within Sᶜ δ) : Commute γ δ := LinearEquiv.ext fun x => by
   simp only [LinearEquiv.mul_apply, h.mul_apply k, k.mul_apply (δ := γ) (by simpa)]; abel
 
-theorem apply_left (h : Within S γ) (k : Within Sᶜ δ) (m : p.1 ∈ S) : (γ * δ) x p = γ x p := by rw [h.commute k]; exact k.1 _ _ (not_not.2 m)
-
 end Within
-
-theorem within_permute (h : ∀ p, p.1 ∉ S → π p = p) : Within S (permute π : Aut R) :=
-  ⟨fun x p n => congrArg x (π.symm_apply_eq.2 (h p n).symm), fun x z => Finsupp.ext <| π.surjective.forall.2 fun p => by
-    rw [permute_apply, symm_apply_apply]
-    by_cases e : π p = p
-    exacts [by rw [e], by rw [z p (not_imp_comm.1 (h p) e), z _ (not_imp_comm.1 (h _) (π.injective.ne e))]]⟩
 
 def negate (p : Pt) : Aut R := Module.reflection (x := single p 1) (f := 2 • lapply p) (by simp)
 

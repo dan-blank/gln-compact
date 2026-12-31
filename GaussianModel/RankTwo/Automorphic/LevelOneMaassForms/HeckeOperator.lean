@@ -99,78 +99,7 @@ def classical (x : Option (ZMod (pnorm v))) : GL (Fin 2) ℚ :=
 
 theorem det_classical (x) : (classical v x).1.det = pnorm v := by cases x <;> simp [classical]
 
-theorem sum_classical (f : ℍ → ℂ) (z) : ∑ x, f (map real (map rat (classical v x)) • z) = heckeSum (pnorm v) f z := by
-  have p := pnorm_pos v
-  have := z.im_pos
-  have e (x) := UpperHalfPlane.coe_smul_of_det_pos (g := map real (map rat (classical v x))) (by
-    rw [val_det_apply, det_map, det_map, det_classical, real_rat]; exact_mod_cast p) z
-  rw [Fintype.sum_option, heckeSum]
-  refine congrArg₂ _ ?_ (Finset.sum_nbij' ZMod.val Nat.cast (by simp [ZMod.val_lt]) (by simp) (by simp)
-    (fun _ m => ZMod.val_cast_of_lt (Finset.mem_range.1 m)) fun b _ => ?_) <;> refine congrArg f (UpperHalfPlane.ext ?_) <;>
-    rw [e, Maass.Automorphic.Series.coe_pt (by positivity), ← z.re_add_im] <;>
-    simp [UpperHalfPlane.num, UpperHalfPlane.denom, classical, -ZMod.natCast_val] <;> ring
-
 variable {v} {f : ℍ → ℂ} (modular : ∀ (s : SL(2, ℤ)) z, f (s • z) = f z) (unif : Valued.v ϖ.1 = WithZero.exp (-1 : ℤ))
 include modular unif
-
-theorem lift_step {u k} (h : u ∈ reduced) {δ : GL (Fin 2) ℚ} (a : δ.1.det = pnorm v) (w : (map rat δ * u * k).1 ∈ whole) (b : k.1.det = (atFin v ϖ).1)
-    (s : ∀ i j, ‖ev v ((map rat δ * u * k).1 i j)‖ < 1) : lift f (u * k) = f (map real (map rat δ) • point (u * k)) := by
-  have p := pnorm_pos v
-  let c : ℚˣ := .mk0 (pnorm v)⁻¹ (by simp [(prime_pnorm v).ne_zero])
-  have n (w) : ‖ev w (rat c)‖ = ‖ev w (atFin v ϖ).1‖⁻¹ := by rw [← norm_prime unif, ← norm_inv]; exact congrArg _ (map_inv₀ ((ev w).comp rat) _)
-  have m : map rat (scalar _ c) * (map rat δ * u * k) ∈ reduced := by
-    have d : (map rat (scalar _ c) * (map rat δ * u * k)).1.det = rat c ^ 2 * (rat (pnorm v) * u.1.det * (atFin v ϖ).1) := by
-      simp only [Units.val_mul, Matrix.det_mul, det_map, a, b]; congr 1; simp
-    refine reduced_of_det (mem_whole.2 fun i j x => ?_) (fun x => ?_) ?_
-    · rw [map_scalar, Units.val_mul, coe_scalar, Matrix.scalar_apply, Matrix.diagonal_mul, map_mul, norm_mul]
-      refine (congrArg (· * _) (n x)).trans_le ((inv_mul_le_one₀ (norm_ev_pos ..)).2 ?_)
-      obtain rfl | e := eq_or_ne x v
-      · rw [norm_self unif]; exact norm_lt_one_iff.1 (s i j)
-      · rw [ev_other e, norm_one]; exact w i j x
-    · have := norm_ev_pos x (atFin v ϖ)
-      rw [d]; simp only [map_mul, map_pow, norm_mul, norm_pow, n, norm_prime unif, norm_det h]; field_simp
-    · have := (mem_reduced.1 h).2.2
-      rw [d]; simp only [map_mul, map_pow, real_rat, real_congr (x := (atFin v ϖ).1) (y := 1) rfl, map_one, c, Units.val_mk0]
-      push_cast; positivity
-  rw [← lift_left modular δ, ← lift_left modular (scalar _ c), ← mul_assoc _ u, lift_reduced modular m, point_mul, map_scalar, map_scalar,
-    UpperHalfPlane.glScalar_smul, mul_assoc, point_mul]
-
-theorem lift_hecke {u} (h : u ∈ reduced) :
-    ∑ᶠ b : 𝓞 ℚ ⧸ v.asIdeal, lift f (u * upperRightHom (adeleAt v (digit v b.out)) * diagonalGL (atFin v ϖ) 1) +
-      lift f (u * diagonalGL 1 (atFin v ϖ)) = heckeSum (pnorm v) f (point u) := by
-  obtain ⟨R, dom, zero⟩ := exists_graph v
-  have := Fintype.ofFinite (𝓞 ℚ ⧸ v.asIdeal)
-  obtain ⟨B, hB⟩ : ∃ B : 𝓞 ℚ ⧸ v.asIdeal → 𝔸[ℚ], ∀ b, adeleAt v (digit v b.out) = B b := ⟨_, fun _ => rfl⟩
-  have small : ‖ev v (atFin v ϖ).1‖ < 1 := norm_lt_one_iff.2 (norm_self unif).le
-  obtain ⟨n, π0⟩ := (dom (atFin v ϖ).1).1 fun w => (eq_or_ne w v).elim (by rintro rfl; exact small.le) fun n => by rw [ev_other n, norm_one]
-  obtain rfl := (zero _ _ π0).2 small
-  choose M m using fun i j => (dom _).1 ((mem_reduced.1 h).1 i j)
-  choose ρ r using fun b => (dom (B b)).1 (hB b ▸ adeleAt_mem (by rw [tower]; exact norm_int_le v b.out))
-  have inj : Injective ρ := fun a b e => by
-    have := (zero (B a - B b) _ (sub_mem (r a) (r b))).1 (sub_eq_zero.2 e)
-    rw [map_sub, ← hB, ← hB, ev_adeleAt, ev_adeleAt, ← map_sub, tower] at this
-    simpa using Ideal.Quotient.eq.2 ((norm_int_lt_iff v _).1 this)
-  obtain ⟨e, i, z⟩ := exists_pairing (M := .of M) fun e => (norm_det h v).not_lt (by
-    rw [Matrix.det_fin_two] at e ⊢; exact (zero _ _ (sub_mem (mul_mem (m 0 0) (m 1 1)) (mul_mem (m 0 1) (m 1 0)))).1 e)
-  have mul {a b : GL (Fin 2) 𝔸[ℚ]} {A B : Matrix _ _ _} (p : ∀ i j, (a i j, A i j) ∈ R) (q : ∀ i j, (b i j, B i j) ∈ R) (i j) : ((a * b) i j, (A * B) i j) ∈ R := by
-    simp only [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two]; exact add_mem (mul_mem (p i 0) (q 0 j)) (mul_mem (p i 1) (q 1 j))
-  have step {k δ} := lift_step modular unif (k := k) (δ := δ) h
-  have π1 : real (atFin v ϖ).1 = 1 := (real_congr (by rfl)).trans (map_one _)
-  have B0 (b) : real (B b) = 0 := (real_congr (by rw [← hB]; rfl)).trans (map_zero _)
-  generalize atFin v ϖ = π at π0 π1 step ⊢
-  let H (y : Option (𝓞 ℚ ⧸ v.asIdeal)) := y.elim (diagonalGL 1 π) fun b => upperRightHom (B b) * diagonalGL π 1
-  rw [← sum_classical, ← Fintype.sum_bijective _ ((i.comp (Option.map_injective inj)).bijective_of_nat_card_le (by
-    rw [Finite.card_option, Finite.card_option, Nat.card_zmod]; rfl)) (fun y => lift f (u * H y)) _ fun y => ?_]
-  · simp only [Fintype.sum_option, finsum_eq_sum_of_fintype, hB, H, Option.elim, mul_assoc, add_comm]
-  have nat (n : ℕ) : ((n : 𝔸[ℚ]), (n : ZMod (pnorm v))) ∈ R := natCast_mem R n
-  obtain ⟨n0, n1, np⟩ : (0, 0) ∈ R ∧ (1, 1) ∈ R ∧ ((pnorm v : 𝔸[ℚ]), 0) ∈ R := ⟨zero_mem R, one_mem R, by simpa using nat (pnorm v)⟩
-  have a (x) : ∀ i j, (map rat (classical v x) i j, row x i j) ∈ R := by
-    cases x <;> simp [classical, row, n0, n1, np, -ZMod.natCast_val]
-    next b => simpa only [ZMod.natCast_zmod_val] using nat b.val
-  have k := mul (mul (a (e (y.map ρ))) (B := .of M) m) (b := H y) (B := column (y.map ρ)) (by cases y <;> simp [H, column, diagonalGL, n0, n1, π0, r])
-  rw [z] at k
-  rw [step (det_classical ..) (mem_whole.2 fun i j => (dom _).2 ⟨_, k i j⟩) (by cases y <;> simp [H, diagonalGL]) fun i j => (zero _ _ (k i j)).1 rfl,
-    point, map_mul, show map real (H y) = 1 by ext i j; cases y <;> fin_cases i <;> fin_cases j <;> simp [H, diagonalGL, Matrix.mul_apply, π1, B0], mul_one]
-  rfl
 
 end Automorphic.Example

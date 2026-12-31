@@ -657,9 +657,6 @@ theorem CompatibilityTheory.AddEquiv.linearEquiv_apply.{u_2, u_3, u_4} {α : Typ
 theorem CompatibilityTheory.AddEquiv.linearEquiv_symm_apply.{u_2, u_3, u_4} {α : Type u_2} {β : Type u_3} (A : Type u_4) [Semiring A] [AddCommMonoid α] [AddCommMonoid β] [Module A β] (e : α ≃+ β) (a__ : β) : (LinearEquiv.symm (AddEquiv.linearEquiv A e) : β → α) a__ = Equiv.invFun (AddEquiv.toEquiv e) a__ := by
   apply _root_.AddEquiv.linearEquiv_symm_apply
 
-theorem CompatibilityTheory.FiniteMultiplicity.one_right.{u_1} {α : Type u_1} [Monoid α] {a : α} (ha : FiniteMultiplicity a (1 : α)) : multiplicity a (1 : α) = (0 : ℕ) := by
-  apply _root_.FiniteMultiplicity.one_right
-
 theorem CompatibilityTheory.SimpleGraph.map_le_iff_le_comap.{u_1, u_2} {V : Type u_1} {W : Type u_2} (f : V ↪ W) (G : SimpleGraph V) (G' : SimpleGraph W) : SimpleGraph.map (⇑f : V → W) G ≤ G' ↔ G ≤ SimpleGraph.comap (⇑f : V → W) G' := by
   apply _root_.SimpleGraph.map_le_iff_le_comap
 
@@ -686,9 +683,6 @@ protected theorem CompatibilityTheory.MeasureTheory.UnifIntegrable.sub.{u_1, u_2
 
 protected theorem CompatibilityTheory.MeasureTheory.UnifIntegrable.add.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2} {ι : Type u_3} {m : MeasurableSpace α} {μ : MeasureTheory.Measure α} [NormedAddCommGroup β] {f g : ι → α → β} {p : ENNReal} (hf : MeasureTheory.UnifIntegrable f p μ) (hg : MeasureTheory.UnifIntegrable g p μ) (hp : (1 : ENNReal) ≤ p) (hf_meas : ∀ (i : ι), MeasureTheory.AEStronglyMeasurable (f i) μ) (hg_meas : ∀ (i : ι), MeasureTheory.AEStronglyMeasurable (g i) μ) : MeasureTheory.UnifIntegrable (f + g) p μ := by
   apply _root_.MeasureTheory.UnifIntegrable.add <;> assumption
-
-theorem CompatibilityTheory.MeasureTheory.pdf.IsUniform.measure_preimage.{u_1, u_2} {E : Type u_1} [MeasurableSpace E] {μ : MeasureTheory.Measure E} {Ω : Type u_2} {x__ : MeasurableSpace Ω} {ℙ : MeasureTheory.Measure Ω} {X : Ω → E} {s : Set E} (hns : (μ : Set E → ENNReal) s ≠ (0 : ENNReal)) (hnt : (μ : Set E → ENNReal) s ≠ ⊤) (hu : MeasureTheory.pdf.IsUniform X s ℙ μ) {A : Set E} (hA : MeasurableSet A) : (ℙ : Set Ω → ENNReal) (X ⁻¹' A) = (μ : Set E → ENNReal) (s ∩ A) / (μ : Set E → ENNReal) s := by
-  apply _root_.MeasureTheory.pdf.IsUniform.measure_preimage <;> assumption
 
 theorem CompatibilityTheory.MeasureTheory.pdf.IsUniform.aemeasurable.{u_1, u_2} {E : Type u_1} [MeasurableSpace E] {μ : MeasureTheory.Measure E} {Ω : Type u_2} {x__ : MeasurableSpace Ω} {ℙ : MeasureTheory.Measure Ω} {X : Ω → E} {s : Set E} (hns : (μ : Set E → ENNReal) s ≠ (0 : ENNReal)) (hnt : (μ : Set E → ENNReal) s ≠ ⊤) (hu : MeasureTheory.pdf.IsUniform X s ℙ μ) : AEMeasurable X ℙ := by
   apply _root_.MeasureTheory.pdf.IsUniform.aemeasurable <;> assumption

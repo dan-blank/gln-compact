@@ -10,11 +10,6 @@ open Function Set Filter IsUltrametricDist
 variable [Datum] {P : Type} [Leaf P] {𝕜 : Coef} {x y z : P} {r s : ℝ≥0} {R : ℕ}
 
 @[simp] theorem mem_disc_self : z ∈ disc z r := by simp [disc]
-theorem disc_mono (h : r ≤ s) : disc z r ⊆ disc z s := fun _ m i => (m i).trans h
-theorem disc_symm (h : y ∈ disc z r) : z ∈ disc y r := fun i => by rw [← neg_sub, nnnorm_neg]; exact h i
-theorem disc_trans (h : x ∈ disc y r) (k : y ∈ disc z r) : x ∈ disc z r := fun i => by simpa using nnnorm_add_le_of_le (h i) (k i)
-theorem disc_eq (h : y ∈ disc z r) : disc y r = disc z r := ext fun _ => ⟨(disc_trans · h), (disc_trans · (disc_symm h))⟩
-
 theorem IsWall.nnnorm_sub_le {σ : Type} [Fintype σ] {a : (σ → Cl) → Cl} (h : IsWall a) {x y : σ → Cl} (l : ∀ i, ‖x i - y i‖₊ ≤ r) :
     ‖a x - a y‖₊ ≤ r := by
   obtain ⟨c, n, e⟩ := h
@@ -42,21 +37,6 @@ theorem exists_coord_eq {x : Var P → Cl} (h : ∀ i, ‖x i - coord z i‖₊ 
 
 theorem nnnorm_wall_eq (h : r * height z < 1) (m : y ∈ disc z r) {a} (k : a ∈ walls (P := P)) : ‖a (coord y)‖₊ = ‖a (coord z)‖₊ :=
   nnnorm_wall_eq' h m k
-
-theorem radius_lt_one (h : r * height z < 1) : r < 1 := (le_mul_of_one_le_right' (one_le_height z)).trans_lt h
-
-theorem height_eq_of_mem_disc (h : r * height z < 1) (m : y ∈ disc z r) : height y = height z := by
-  have l {y z : P} (h : r * height z < 1) (m : y ∈ disc z r) : height y ≤ height z := by
-    refine height_le.2 ⟨by simp, ?_⟩
-    rintro _ (⟨i, rfl⟩ | ⟨a, k, rfl⟩)
-    · simpa using nnnorm_add_le_of_le ((m i).trans ((radius_lt_one h).le.trans (one_le_height z))) (coord_le_height z i)
-    · simpa only [nnnorm_inv, nnnorm_wall_eq h m k] using le_height (.inr ⟨a, k, rfl⟩) z
-  exact (l h m).antisymm (l ((mul_le_mul_right (l h m) _).trans_lt h) (disc_symm m))
-
-theorem mul_height_lt (m : z ∈ region P R) (h : r * ℓ ^ R < 1) : r * height z < 1 := (mul_le_mul_right (mem_region_iff_height.1 m) _).trans_lt h
-
-theorem disc_subset_region (m : z ∈ region P R) (h : r * height z < 1) : disc z r ⊆ region P R := fun y k => by
-  rwa [mem_region_iff_height, height_eq_of_mem_disc h k, ← mem_region_iff_height]
 
 theorem exists_radius (z : P) : ∃ r > 0, r * height z < 1 := by simpa only [mul_comm] using exists_pos_mul_lt one_pos (height z)
 

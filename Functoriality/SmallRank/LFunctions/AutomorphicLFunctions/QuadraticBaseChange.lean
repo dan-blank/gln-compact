@@ -99,30 +99,5 @@ theorem sym (ρ : UC K.K) : ∀ᶠ S : Finset (SymmetricPowerDeduction.Pl K) in 
       (h3 s hs).congr fun v hv => (A.tr_one lf ρ h v (b.2 v hv).1).symm⟩
   · filter_upwards [A.G.sym2 K ρ (by have := ρ.2.1; omega)] with S ⟨L, x, a, b, c, d⟩
     exact ⟨L, x, a 1 trivial, d 1 rfl, b, c⟩
-theorem autFacts (hA : T.ArtinFiniteOrderGaloisToHeckeCharacter) (hC : T.CycOf) (hF : T.HeckeF) : AutFacts (world X) where
-  rank_pos ρ := ρ.2.1
-  par_dim := A.par_dim
-  par_unr := A.par_unr
-  par_one _ := A.par_one
-  par_dual ρ := funext (A.par_dual ρ)
-  par_tw ρ χ h := funext (A.par_tw ρ χ h)
-  cc_unit := A.cc_unit
-  cc ρ h w := (congrArg detSign (Multiset.map_id' _)).trans (A.cc ρ h w)
-  exp := A.G.exp _
-  smo S S' h := A.G.jacquetShalikaMultiplicityOne _ S S' (h.mono fun _ e => congrArg sat e)
-  rs := A.rs lf sh
-  rankinSelberg_functionalEq ρ ρ' := ⟨A.hasMeromorphicFunctionalEq_rankinSelberg lf sh ρ ρ', A.nice' lf sh⟩
-  gj := A.gj lf sh
-  takeda_symmSq_holomorphic ρ := (A.sym lf sh ρ).mono fun _ ⟨L, x, _, _, a, b⟩ => ⟨L, x, a, b⟩
-  ber S h _ := unlinked_small (A.small S h _)
-  ac h r := let ⟨η, a, b, c⟩ := A.ac (X := X) hA hC h r
-    ⟨η, a, b, fun ρ n => (c ρ n).imp fun _ e => ⟨.of_forall fun w => e (.inl w), fun w _ => e w⟩⟩
-  norm := (hF X).1
-  hecke := (hF X).2.1
-  chi1 := (hF X).2.2.1
-  chi2 := (hF X).2.2.2
 end AutomorphicLFunctionHypotheses
-theorem autFacts (W : WeilGroupTheorems) (B : Bas) (G : GlobalGLTheorems) (O : T.ParOps) (hE : WeilDeligneTheory.T.EpsLoc) (hA : T.ArtinFiniteOrderGaloisToHeckeCharacter)
-    (hC : T.CycOf) (hF : T.HeckeF) (X : GaloisHodgeTateData) : AutFacts (world X) :=
-  AutomorphicLFunctionHypotheses.autFacts ⟨W, B, G, O⟩ (localFacts weil hE _) (localShape_world weil hE _) hA hC hF
 end AutomorphicRepresentationsGL

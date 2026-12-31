@@ -1,10 +1,11 @@
 import Functoriality.SmallRank.PadicGroups.LocalLanglands.Twists
 import Functoriality.SmallRank.Statements.AutomorphicRepresentations.CuspForms
 import Functoriality.SmallRank.AutomorphicForms.FourierExpansion.SatakeBound
-import Functoriality.SmallRank.AutomorphicForms.FlathGeneralLinear.Main
-import Functoriality.SmallRank.HarmonicAnalysis.WeilRepresentation.StandardCharacter
+import Functoriality.SmallRank.AutomorphicForms.FlathGeneralLinear.FinitePart
+import Functoriality.SmallRank.PadicGroups.GelfandKazhdan.WhittakerUniqueness
+import Functoriality.SmallRank.PadicGroups.GelfandKazhdan.SphericalWhittaker
+import Functoriality.SmallRank.HarmonicAnalysis.WeilRepresentation.AdditiveCharacter
 import Functoriality.SmallRank.Adeles.ReductionTheory.ProductFormulaRings
-import Functoriality.SmallRank.AutomorphicForms.GenuineSections.WhittakerDecay
 import Functoriality.SmallRank.AutomorphicForms.GenuineSections.FinitenessAndBounds
 import Functoriality.SmallRank.AutomorphicForms.CuspidalBasics.AdelicGroup
 open NumberField IsDedekindDomain Matrix Filter

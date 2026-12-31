@@ -484,15 +484,6 @@ theorem nonempty_LM : Nonempty (LeviMeasureData F S0 n) := by
   obtain ⟨m⟩ := nonempty_LMeas F S0 (Fin n)
   obtain ⟨ν, E, h, -⟩ := WhittakerFunctionals.e1Quot (F := F) (S0 := S0) (n := n) fun i => -(i : ℤ)
   exact ⟨⟨m, ν, E, h⟩⟩
-theorem exists_quotient_measure : ∃ ν E, IsQ (ΓG (F := F) S0 n) (adelicUnipotentRadicalSp S0 (wtB n)) ν E := by
-  obtain ⟨K, k1, k2, k3⟩ := EisensteinContinuation.C.cocompact_rational_maximal_unipotent (F := F) (S0 := S0) (n := n)
-  refine WhittakerFunctionals.exists_quotient_measure_of_cocompact ((isClosed_adelicRadicalSp _).isClosedEmbedding_subtypeVal.isCompact_preimage k1) fun u => ?_
-  obtain ⟨γ, h⟩ := k3 u.1 u.2
-  exact ⟨⟨ιG S0 γ, (mul_mem_cancel_right u.2).1 (k2 h)⟩, mem_ΓG.2 ⟨_, rfl⟩, h⟩
-theorem nonempty_GMeas : Nonempty (SymplecticMeasureData F S0 n) := by
-  obtain ⟨D, -, h⟩ := exists_fd (ΓG (F := F) S0 n)
-  obtain ⟨ν, E, q⟩ := exists_quotient_measure F S0 n
-  exact ⟨⟨haar, inferInstance, D, h _, ν, E, q⟩⟩
 end LocalHarmonicAnalysis
 end
 end

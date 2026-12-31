@@ -43,10 +43,6 @@ theorem cube_pow (p : 0 ≤ t) {m : ℕ} (l : 1 ≤ m) : ∀ᶠ n in 𝓕.𝒰, 
   | base => simp
   | succ m _ h => filter_upwards [h, F.cube_add (mul_nonneg m.cast_nonneg p) p] with n h e; simp [pow_succ, h, e, add_mul]
 
-theorem exists_covers (p : 0 ≤ a) : ∃ m : ℕ, 𝓕.Covers (F.cube 1 ^ m) (F.sys a) := by
-  obtain ⟨m, l, h⟩ := ((eventually_ge_atTop 1).and (eventually_all.2 fun i => tendsto_natCast_atTop_atTop.eventually_ge_atTop (a i))).exists
-  exact ⟨m, (covers_of_eq (F.cube_pow zero_le_one l)).trans (F.covers p fun i => by simp [h])⟩
-
 end Boxes
 
 theorem exists_round : ∃ (M : ℕ → ℕ) (e : ℝ → ℕ → ℕ), (∀ m > 0, 0 < M m) ∧ (∀ a, 0 ≤ a → Tendsto (fun m => (e a m / M m : ℝ)) atTop (𝓝 a)) ∧

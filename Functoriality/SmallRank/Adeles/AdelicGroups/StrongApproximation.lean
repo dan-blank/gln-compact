@@ -17,13 +17,6 @@ instance compactSpace_finiteMaximalCompact : CompactSpace (Kf (F := F) S0 n) := 
 instance compactSpace_finiteLevelSp (m) : CompactSpace (KfG (F := F) S0 n m) := isCompact_iff_compactSpace.1 (isCompact_adelicCongruenceSp m)
 instance compactSpace_finiteLevelGL {ι : Type} [Fintype ι] [DecidableEq ι] (m) : CompactSpace (KfL (F := F) S0 ι m) :=
   isCompact_iff_compactSpace.1 (isCompact_adelicCongruenceGL m)
-theorem embG_mem_unipotentRadicalSp {wt} {v : Pf F S0} {g : Sp n (Fv F v.1)} (h : g ∈ unipotentRadicalSp wt (Fv F v.1)) :
-    finitePlaceEmbeddingSp v g ∈ unipotentRadicalSp wt (Af F S0) := by
-  refine mem_unipotentRadicalSp.2 (radical_iff_forall_finiteAdeleEval.2 fun v' => ?_)
-  show Rad wt (spMap (finiteAdeleEval v') (finitePlaceEmbeddingSp v g)).val
-  by_cases e : v' = v
-  · subst e; rw [eval_finitePlaceEmbeddingSp_self]; exact mem_unipotentRadicalSp.1 h
-  · rw [eval_finitePlaceEmbeddingSp_of_ne e]; exact Rad.one wt
 def KfEquiv (S0 : Finset (Pl F)) (n : ℕ) : Kf S0 n ≃ₜ* ((v : Pf F S0) → Kv n v.1) where
   toFun k v := ⟨spMap (finiteAdeleEval v) k.1, mem_Kf.1 k.2 v⟩
   invFun x := ⟨(exists_finiteAdelicSp_map_eq (fun v => (x v).1) (.of_forall fun v => (x v).2)).choose,
@@ -48,50 +41,11 @@ theorem continuous_realPlaceEmbeddingSp (w : InfinitePlace F) : Continuous (real
   unfold realPlaceEmbeddingSp
   refine (Continuous.prodMk ?_ continuous_const).prodMk continuous_const
   convert continuous_mulSingle (A := fun _ : InfinitePlace F => Sp n ℝ) w
-theorem continuous_sPlaceEmbeddingSp (v : S0) : Continuous (jS v : Sp n (Fv F v.1) → GA F S0 n) := by
-  classical
-  unfold jS
-  refine (continuous_const.prodMk ?_).prodMk continuous_const
-  convert continuous_mulSingle (A := fun v : S0 => Sp n (Fv F v.1)) v
-theorem jS_map_mul (v : S0) (g h : Sp n (Fv F v.1)) : (jS v (g * h) : GA F S0 n) = jS v g * jS v h := by
-  simp [jS, Pi.mulSingle_mul]
 instance discSubOf {G : Type} [Group G] [TopologicalSpace G] (Γ U : Subgroup G) [DiscreteTopology Γ] :
     DiscreteTopology (Γ.subgroupOf U) :=
   DiscreteTopology.of_continuous_injective (f := fun x => (⟨x.1.1, x.2⟩ : Γ))
     ((continuous_subtype_val.comp continuous_subtype_val).subtype_mk _)
     fun _ _ h => Subtype.ext (Subtype.ext (Subtype.mk.inj h))
-section
-variable {A : Type} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
-def radBEquiv (n : ℕ) (A : Type) [CommRing A] : (unitriangularSubgroup (Fin n) A × Sym n A) ≃ unipotentRadicalSp (wtB n) A :=
-  Equiv.ofBijective (fun p => ⟨mS p.1.1 * nS p.2, mem_borelRadical_iff_levi_mul_unipotent.2 ⟨_, _, p.1.2, rfl⟩⟩)
-    ⟨fun p q h => by
-      have := siegelLevi_mul_siegelUnipotent_inj (Subtype.mk.inj h)
-      exact Prod.ext (Subtype.ext this.1) this.2,
-    fun x => by
-      obtain ⟨u, b, hu, e⟩ := mem_borelRadical_iff_levi_mul_unipotent.1 x.2
-      exact ⟨(⟨u, hu⟩, b), Subtype.ext e.symm⟩⟩
-theorem continuous_of_continuous_levi_mul_unipotent {X : Type} [TopologicalSpace X] {u : X → GL (Fin n) A} {b : X → Sym n A}
-    (h : Continuous fun x => mS (u x) * nS (b x)) : Continuous u ∧ Continuous b := by
-  have hx (i j) := (continuous_symplectic_entry i j).comp h
-  have h1 : Continuous u := by
-    refine cont_gl (fun i j => ?_) fun i j => ?_
-    · exact (hx (.inl i) (.inl j)).congr fun x => by simp only [Function.comp, siegelLevi_mul_siegelUnipotent_val]; rfl
-    · exact (hx (.inr j) (.inr i)).congr fun x => by simp only [Function.comp, siegelLevi_mul_siegelUnipotent_val]; rfl
-  have h2 : Continuous fun x => nS (b x) :=
-    ((continuous_siegelLevi₂.comp h1).inv.mul h).congr fun x => inv_mul_cancel_left _ _
-  exact ⟨h1, Continuous.subtype_mk (continuous_matrix fun i j =>
-    (continuous_symplectic_entry (.inl i) (.inr j)).comp h2) fun x => (b x).2⟩
-def radBHomeo (n : ℕ) (A : Type) [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] :
-    (unitriangularSubgroup (Fin n) A × Sym n A) ≃ₜ unipotentRadicalSp (wtB n) A where
-  toEquiv := radBEquiv n A
-  continuous_toFun := ((continuous_siegelLevi₂.comp (continuous_subtype_val.comp continuous_fst)).mul
-    (continuous_siegelUnipotent.comp continuous_snd)).subtype_mk _
-  continuous_invFun := by
-    have h := continuous_of_continuous_levi_mul_unipotent (u := fun x => ((radBEquiv n A).symm x).1.1)
-      (b := fun x => ((radBEquiv n A).symm x).2) (continuous_subtype_val.congr fun x =>
-        congrArg Subtype.val ((radBEquiv n A).apply_symm_apply x).symm)
-    exact (h.1.subtype_mk fun x => ((radBEquiv n A).symm x).1.2).prodMk h.2
-end
 theorem strong_approx (y : (v : S0) → Fv F v.1) (x : Af F S0) (T : Finset (Pf F S0)) {ε : ℝ}
     (hε : 0 < ε) : ∃ q : F, (∀ v : S0, ‖toV v.1 q - y v‖ ≤ ε) ∧ (∀ v ∈ T, ‖toV v.1 q - finiteAdeleEval v x‖ ≤ ε) ∧
       ∀ v, ‖toV v.1 q - finiteAdeleEval v x‖ ≤ 1 := by
@@ -248,19 +202,14 @@ theorem symplecticToGL_cont {n : ℕ} {A : Type} [CommRing A] [TopologicalSpace 
 variable {F : Type} [Field F] [NumberField F] [IsTotallyReal F] {S0 : Finset (Pl F)} {n : ℕ}
 variable {ι : Type} [Fintype ι] [DecidableEq ι]
 def htf (g : GL ι (Af F S0)) : ℝ := ∏ᶠ v, hl (R := Fv F v.1) (GeneralLinearGroup.map (finiteAdeleEval v) g)
-def prW (w : InfinitePlace F) : RR F S0 →+* ℝ := (Pi.evalRingHom _ w).comp (RingHom.fst _ _)
 def prS (v : S0) : RR F S0 →+* Fv F v.1 :=
   (Pi.evalRingHom (fun v : S0 => Fv F v.1) v).comp (RingHom.snd _ _)
-theorem adelicHeightGL_eq_prod (a : AdelicGL F S0 ι) : adelicHeightGL a = (∏ w, hl (R := ℝ) (GeneralLinearGroup.map (prW w) a.1)) *
-    (∏ v, hl (R := Fv F v.1) (GeneralLinearGroup.map (prS v) a.1)) * htf a.2 := rfl
 theorem htA_eq (g : GA F S0 n) : htA g = (∏ w, hl (symplecticToGL (g.1.1 w))) * (∏ v, hl (symplecticToGL (g.1.2 v))) *
     htf (symplecticToGL g.2) := by
   simp only [glHeight_symplecticToGL, htA, htf]
   congr 1
   exact finprod_congr fun v => (glHeight_symplecticToGL (spMap (finiteAdeleEval v) g.2)).symm.trans (congrArg hl (Units.ext rfl))
 theorem finiteHeightGL_inv (g : GL ι (Af F S0)) : htf g⁻¹ = htf g := by simp only [htf, map_inv, glHeight_inv]
-theorem adelicHeightGL_inv (a : AdelicGL F S0 ι) : adelicHeightGL a⁻¹ = adelicHeightGL a := by
-  simp only [adelicHeightGL_eq_prod, Prod.fst_inv, Prod.snd_inv, map_inv, glHeight_inv, finiteHeightGL_inv]
 theorem htA_inv (a : GA F S0 n) : htA a⁻¹ = htA a := by
   simp only [htA_eq, Prod.fst_inv, Prod.snd_inv, Pi.inv_apply, map_inv, glHeight_inv, finiteHeightGL_inv]
 variable [Nonempty ι]
@@ -305,23 +254,6 @@ theorem ht_aux_low (x : InfinitePlace F → GL ι ℝ) (y : (v : S0) → GL ι (
   have p1 : 0 ≤ ∏ w, hl (x w) := Finset.prod_nonneg fun _ _ => glHeight_nonneg _
   rw [mul_assoc]
   exact h1.trans (le_mul_of_one_le_right p1 (one_le_mul_of_one_le_of_one_le h2 (one_le_finiteHeightGL z)))
-theorem adelicHeightGL_mul_le (a b : AdelicGL F S0 ι) : adelicHeightGL (a * b) ≤
-    (Fintype.card ι : ℝ) ^ Fintype.card (InfinitePlace F) * (adelicHeightGL a * adelicHeightGL b) := by
-  simp only [adelicHeightGL_eq_prod, Prod.fst_mul, Prod.snd_mul, map_mul]; exact ht_aux_mul _ _ _ _ _ _
-theorem inv_card_pow_le_adelicHeightGL (a : AdelicGL F S0 ι) :
-    ((Fintype.card ι : ℝ)⁻¹) ^ Fintype.card (InfinitePlace F) ≤ adelicHeightGL a := by
-  rw [adelicHeightGL_eq_prod]; exact ht_aux_low _ _ _
-theorem adelicHeightGL_pos (a : AdelicGL F S0 ι) : 0 < adelicHeightGL a :=
-  lt_of_lt_of_le (pow_pos (inv_pos.2 (by exact_mod_cast Fintype.card_pos)) _) (inv_card_pow_le_adelicHeightGL a)
-theorem continuous_adelicHeightGL : Continuous (adelicHeightGL : AdelicGL F S0 ι → ℝ) := by
-  rw [funext adelicHeightGL_eq_prod]
-  exact ((continuous_finsetProd _ fun w _ => continuous_glHeight.comp ((glMap_cont
-    ((continuous_apply w).comp continuous_fst)).comp continuous_fst)).mul
-    (continuous_finsetProd _ fun w _ => continuous_glHeight.comp ((glMap_cont
-    ((continuous_apply w).comp continuous_snd)).comp continuous_fst))).mul
-    (isLocallyConstant_finiteHeightGL.continuous.comp continuous_snd)
-theorem adelicHeightGL_bounded_of_isCompact {K : Set (AdelicGL F S0 ι)} (hK : IsCompact K) : ∃ C, ∀ a ∈ K, adelicHeightGL a ≤ C :=
-  let ⟨C, h⟩ := (hK.image continuous_adelicHeightGL).bddAbove; ⟨C, fun a ha => h ⟨a, ha, rfl⟩⟩
 variable [NeZero n]
 theorem htA_mul (a b : GA F S0 n) : htA (a * b) ≤
     (2 * n : ℝ) ^ Fintype.card (InfinitePlace F) * (htA a * htA b) := by

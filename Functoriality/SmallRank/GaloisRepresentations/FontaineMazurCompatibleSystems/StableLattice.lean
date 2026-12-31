@@ -269,30 +269,6 @@ end
 end
 section
 
-open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField Topology
-
-noncomputable section
-namespace DworkFamily.SatakeParameterLemmas
-
-theorem const_near {M : Type*} [TopologicalSpace M] [T1Space M] {F : Fld} [FiniteDimensional ℚ F]
-    (f : G → M) (m₀ : M) (S : Set G) (hc : ContinuousOn f (Gal F : Set G)) (h1 : f 1 = m₀)
-    (hfin : (f '' S).Finite) : ∃ N : Fld, FiniteDimensional ℚ N ∧ ∀ g ∈ S, g ∈ Gal N → f g = m₀ := by
-  have hopen : IsOpen (Gal F : Set G) := IntermediateField.fixingSubgroup_isOpen F
-  have hn : (Gal F : Set G) ∈ 𝓝 (1 : G) := hopen.mem_nhds (one_mem (Gal F))
-  have hca : ContinuousAt f 1 := hc.continuousAt hn
-  have hU : ((f '' S) \ {m₀})ᶜ ∈ 𝓝 (f 1) := by
-    rw [h1]
-    exact (hfin.subset Set.sdiff_subset).isClosed.isOpen_compl.mem_nhds (by simp)
-  obtain ⟨N, hN, hsub⟩ := (krullTopology_mem_nhds_one_iff ℚ Qb _).1 (hca hU)
-  refine ⟨N, hN, fun g hg hgN => ?_⟩
-  by_contra hne
-  exact hsub hgN ⟨⟨g, hg, rfl⟩, hne⟩
-
-end DworkFamily.SatakeParameterLemmas
-end
-end
-section
-
 open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField
 open scoped Matrix
 
@@ -343,10 +319,6 @@ theorem charpoly_lift (hX : ∀ g ∈ Gal F, gen R g = X * ρ g * X⁻¹) {g : G
   rw [hX g hg, Units.val_mul, Units.val_mul, Matrix.coe_units_inv]
   exact Matrix.charpoly_units_conj X (ρ g).val
 
-theorem eps_ne (g : G) : eps l g ≠ 0 := by
-  unfold eps
-  simp
-
 theorem unram_lift (hX : ∀ g ∈ Gal F, gen R g = X * ρ g * X⁻¹) {P : Ideal Zb}
     (h : ∀ g ∈ Ine P ⊓ Gal F, ρ g = 1) : Unram F P R := fun g hg => gen_eq_one (by
   rw [hX g hg.2, h g hg]; group)
@@ -355,18 +327,6 @@ theorem frobCharpoly_integral_lift (ι : Ql l ≃+* ℂ) (hX : ∀ g ∈ Gal F, 
     {H : Polynomial ℂ} (h : ∀ g ∈ Ine P ⊓ Gal F, ρ g = 1)
     (h' : ∀ φ, St.IsFrob F P φ → ((ρ φ⁻¹).val.charpoly.map ι.toRingHom) = H) : PolarisedDeformation.UnramifiedWithFrobeniusCharpoly ι F P R H :=
   ⟨unram_lift hX h, fun φ hφ => by rw [charpoly_lift hX (inv_mem hφ.1)]; exact h' φ hφ⟩
-
-theorem fin_lift [FiniteDimensional ℚ F] (hρ : St.IsRep F ρ) (hX : ∀ g ∈ Gal F, gen R g = X * ρ g * X⁻¹)
-    {P : Ideal Zb} (h : (ρ '' (Ine P ⊓ Gal F : Subgroup G)).Finite) :
-    ∃ N : Fld, FiniteDimensional ℚ N ∧ ∀ g ∈ Ine P ⊓ Gal F ⊓ Gal N, R g = 1 := by
-  obtain ⟨N, hN, hh⟩ := const_near (F := F) (fun g => (ρ g).val) 1 (Ine P ⊓ Gal F : Subgroup G) hρ.2
-    (by rw [rho_one hρ]; rfl) (by
-      have := h.image Units.val
-      rwa [Set.image_image] at this)
-  refine ⟨N, hN, fun g hg => gen_eq_one ?_⟩
-  have h1 : ρ g = 1 := Units.ext (hh g hg.1 hg.2)
-  rw [hX g hg.1.2, h1]
-  group
 
 end DworkFamily.SatakeParameterLemmas
 end

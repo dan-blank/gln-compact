@@ -46,8 +46,6 @@ theorem minimiser_le_excess (X) (l : 0 ≤ Λ := by positivity) : Λ * w.share (
   rw [w.share_quot (inf_le_left : J ⊓ X ≤ J)] at e
   nlinarith
 
-theorem corank_le : exc N J ≤ Λ * (w.share A N - w.share A J) := w.share_quot h.le A ▸ h.exc_le_mul_share le_rfl
-
 theorem hull_quot (i : X ≤ N) (p : Λ ≤ Λ') (l : 0 ≤ Λ := by positivity) : w.hull Λ' X (fun z => A z ⊔ J) = exc X J := by
   refine ((w.hull_le _ _ _ J).trans (by simp)).antisymm (w.le_hull_of_le (fun Y j => ?_) (l.trans p))
   nlinarith [h.exc_le_mul_share (j.trans i), excess_triangle₄ X Y J, w.share_nonneg (A · ⊔ J) Y]
@@ -84,15 +82,6 @@ theorem sup (h' : w.IsMinimiser Λ' X A' J') (p : Λ ≤ Λ') (i : X ≤ N) (a :
 
 theorem inf (h' : w.IsMinimiser Λ' X A' J') (p : Λ ≤ Λ') (i : X ≤ N) (a : ∀ z, A' z ≤ A z) (l : 0 ≤ Λ' := by positivity) : w.IsMinimiser Λ' X A' (J' ⊓ J) :=
   h.inf_of_le h' i (by gcongr; exacts [w.share_nonneg .., a _])
-
-theorem layer (h' : w.IsMinimiser Λ' N A J') (t : ℝ) (z : 0 ≤ t := by positivity) (l : 0 ≤ Λ := by positivity) (l' : 0 ≤ Λ' := by positivity) :
-    w.hull t J (fun z => A z ⊔ J') ∈ Set.Icc (min Λ t * w.share (fun z => A z ⊔ J') J) (min Λ' t * w.share (fun z => A z ⊔ J') J) := by
-  constructor
-  · rw [← h.hull_self (min_le_left ..) fun _ => le_sup_left]
-    exact w.hull_mono_left _ (min_le_right ..) le_rfl
-  obtain p | p := le_total Λ' t
-  · rw [h'.hull_quot h.le p, min_eq_left p]; exact h'.exc_le_mul_share h.le
-  · rw [min_eq_right p]; exact w.hull_le_mul ..
 
 end IsMinimiser
 

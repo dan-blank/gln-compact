@@ -131,8 +131,5 @@ theorem add (x : Pt) : V.Over (P.map (· + x)) (w + x.2) t := tendsto_map'_iff.2
 
 theorem rotate (θ : Angle) : V.Over (P.map (· + (θ, 0))) w t := by simpa using h.add (θ, 0)
 
-theorem affine {k : FldInt} (n : k ≠ 0) (x : Pt) : V.Over (P.map (dilate k · + x)) (intEmb k * w + x.2) (V.ord k + t) :=
-  tendsto_map'_iff.2 (((V.tendsto_gauss_affine (by simpa using V.abs_eq_radius n) x.2 w t).comp h).congr (by simp))
-
 end Over
 end RankTwoForms.Leaf.Place

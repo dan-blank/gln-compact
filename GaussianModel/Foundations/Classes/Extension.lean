@@ -69,12 +69,6 @@ theorem of_pi {A : G → L.Sub ι} {A' : G → L'.Sub ι} (h : ∀ (n : ℕ) (g 
   rw [← rk_reindex e, ← rk_reindex e (L := L), reindex_inf, reindex_inf] at this
   simpa [r, c] using this
 
-theorem of_dist {A : G → L.Sub ι} {A' : G → L'.Sub ι} (h : ∀ (n : ℕ) (g : Fin n → G) (K : L.Sub (Fin n × ι)), C K →
-    dist (pi fun k => A' (g k)) (φ K) = dist (pi fun k => A (g k)) K) : SameRanks φ A A' := of_pi fun n g K c => by
-  have := h n g ⊥ C.bot
-  rw [φ.map_bot, dist_bot, dist_bot] at this
-  rw [rk_inf_eq_dist, rk_inf_eq_dist, h n g K c, this, φ.rk_eq c]
-
 theorem of_tendsto {T : Type*} {l : Filter T} [l.NeBot] {B : T → ∀ g, L.Sub (σ g)} {B' : T → ∀ g, L'.Sub (σ g)} (h : ∀ t, SameRanks φ (B t) (B' t))
     (s : ∀ g, Tendsto (B · g) l (𝓝 (A g))) (s' : ∀ g, Tendsto (B' · g) l (𝓝 (A' g))) : SameRanks φ A A' := fun _ _ g K c =>
   tendsto_nhds_unique (((continuous_rk.tendsto _).comp ((tendsto_sigma fun a => s' (g a)).inf_nhds tendsto_const_nhds)).congr fun t => h t g K c)

@@ -60,49 +60,6 @@ theorem chP_singleton_apply {x : Pt} (a : IrrF x × ℝ) (g : G) :
   show (Multiset.map (fun a : IrrF x × ℝ => a.1.1.1 * seg x a.1.2 a.2) ({a} : Multiset (IrrF x × ℝ))).sum g = _
   rw [Multiset.map_singleton, Multiset.sum_singleton]; rfl
 
-theorem localGlobalCompatibility_of_not_j_integral (H : FrobeniusRootsBaseChange.Hy) (hPM : EllipticTateModule.T.PointMapAdditive) {k : Fld} [NumberField k] [IsTotallyReal k] (W : WeierstrassCurve k)
-    [W.IsElliptic] (π : Cusp k (Fin 2)) (hW : QuaternionJacquetLanglands.IsWeightTwo π) (hM : ∀ v, Good W v → (π.loc v).Sph ∧ RamanujanSelberg.satR π v = sE W v)
-    (e0 : ℕ → Fin 2 → EllipticTateModule.Pt (W.map (algebraMap k Qb))) (ρ : Rep 2 ℤ_[l]) (ι : Ql l ≃+* ℂ)
-    (hT : EllipticTateModule.Tate k (W.map (algebraMap k Qb)) e0 ρ) (v : Pl k) (hl : (l : Zb) ∉ (ptV k v).P) (hj : ¬ IsJIntegralAt₂ W v) :
-    wdPar (ptV k v) ι (fun g => (gen (EllipticTateModule.du ρ) g).val) =
-      SymmetricPowerDeduction.Loc.shift ((1 - ((2 : ℕ) : ℝ)) / 2) (Cusp.par (ptV k v) π) := by
-  have hP := (ptV k v).max
-  have ev : pl k (ptV k v).P hP = v := FrobeniusRootsBaseChange.place_ptV v
-  obtain ⟨δ, hh, hN, -, -, hmain⟩ := H.mz k W (ptV k v).P hP (by rwa [ev])
-  obtain ⟨ax, φ1, -, axδ⟩ := FrobeniusRootsBaseChange.par_form H hPM W π hW hM v hh hN hmain
-  obtain ⟨⟨Xm, tri⟩, ram⟩ := hmain l e0 ρ hl hT
-  have Bk := ConstantTraceCosets.goodAt_compare_good H.br W W.isUnit_Δ.ne_zero hP v (ptV k v).ov
-  have HR := ((H.tx k _ Bk.1).2.2.2.2 l).2 e0 ρ hT
-  have d2 : SymmetricPowerDeduction.Loc.parameterDim (Cusp.par (ptV k v) π) = 2 := (LocalCoefficients.Det.parOps H.S 2 (ptV k v) π).2.2.2.2.1
-  rw [φ1] at d2 ⊢
-  refine weilDeligne_param_eq_at_place ρ ι HR.1 HR.2.1 hl _ (by rw [dimP_shift_eq]; exact d2) (fun g hg hpos => ?_)
-    ⟨fun ⟨K, fK, hK⟩ => ?_, fun h => ?_⟩
-  · obtain ⟨d, hd⟩ : ∃ d : ℕ, deg (ptV k v).k (ptV k v).P g = d := ⟨(deg (ptV k v).k (ptV k v).P g).toNat, by omega⟩
-    have gD : g ∈ AutomorphyLiftingStatement.loc k (ptV k v).P := (weil'.le _).2 hg
-    obtain ⟨-, t00, t11⟩ := tri g gD
-    have ht : (ρ g).val.trace = ((δ g : ℤ) : ℤ_[l]) * (EllipticTateModule.ez l g : ℤ_[l]) + ((δ g : ℤ) : ℤ_[l]) := by
-      rw [← Matrix.trace_units_conj Xm (ρ g).val,
-        show Xm.val * (ρ g).val * (Xm⁻¹).val = (Xm * ρ g * Xm⁻¹).val from rfl, Matrix.trace_fin_two, t00, t11]
-    have ce : cl l (EllipticTateModule.ez l g : ℤ_[l]) = eps l g := rfl
-    rw [ht, map_add, map_mul, map_intCast, ce, eps_pos hl hg hd, map_add, map_mul, map_intCast, map_pow,
-      map_natCast]
-    have sh : SymmetricPowerDeduction.Loc.shift ((1 - ((2 : ℕ) : ℝ)) / 2) ({((ax, 1), (0 : ℝ))} : Par (ptV k v)) =
-        {((ax, 1), 0 + (1 - ((2 : ℕ) : ℝ)) / 2)} := rfl
-    have e : chP (ptV k v) (SymmetricPowerDeduction.Loc.shift ((1 - ((2 : ℕ) : ℝ)) / 2) ({((ax, 1), (0 : ℝ))} : Par (ptV k v))) g⁻¹ =
-        ax.1 g⁻¹ * seg (ptV k v) 1 (((0 + (1 - ((2 : ℕ) : ℝ)) / 2 : ℝ)) : ℂ) g⁻¹ :=
-      (congrArg (fun φ => chP (ptV k v) φ g⁻¹) sh).trans (chP_singleton_apply _ _)
-    rw [e, axδ _ (inv_mem hg), units_inv hh gD, seg, Finset.sum_apply, Finset.sum_range_succ,
-      Finset.sum_range_one]
-    simp only [nrm, deg_inv hg, hd]
-    push_cast
-    norm_num
-    ring
-  · have := fK
-    obtain ⟨g, ⟨gI, gK⟩, gne⟩ := ram (k ⊔ K) le_sup_left inferInstance
-    exact absurd (hK g ⟨gI, Gal_anti le_sup_left gK⟩ (Gal_anti le_sup_right gK)) gne
-  · exact absurd (h ((ax, 1), 0 + (1 - ((2 : ℕ) : ℝ)) / 2) (Multiset.mem_map.2 ⟨_, Multiset.mem_singleton_self _, rfl⟩))
-      one_ne_zero
-
 end TotallyRealModularity.TateModuleCompatibility
 end
 end

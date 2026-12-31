@@ -1,6 +1,8 @@
 import GaussianModel.LanglandsGroup.Defs
 import GaussianModel.LanglandsGroup.AutomorphicForms.Motives.DecompositionGroup
-import GaussianModel.SteinbergRankThree.Shimura.DecompositionGroups.Main
+import GaussianModel.SteinbergRankThree.Shimura.DecompositionGroups.ArtinPullback
+import GaussianModel.SteinbergRankThree.Shimura.DecompositionGroups.LocalArtinMap
+import GaussianModel.SteinbergRankThree.Shimura.DecompositionGroups.InducedEulerFactors
 import GaussianModel.Foundations.Statement.Representations
 
 noncomputable section

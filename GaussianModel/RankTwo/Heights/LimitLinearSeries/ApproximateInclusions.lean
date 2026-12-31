@@ -120,9 +120,6 @@ protected theorem left (h : Nearly d e Y Z) (κ : Type) [Finite κ] : Nearly d (
   refine ⟨p, V.left κ, by rw [rk_left]; gcongr, ?_⟩
   rw [Lax.map_left, Lax.map_left, ← left_sup]; exact fun x m => mem_left.2 fun k => l (mem_left.1 m k)
 
-protected theorem move (h : Nearly d e Y Z) (g) : Nearly d e (move g Y) (move g Z) :=
-  let ⟨p, V, r, l⟩ := h; ⟨p, perm g V, by simpa, by simpa using (move g).mono l⟩
-
 theorem nearly_zero_excess (A B : K.Sub ι) : Nearly 0 (exc A B) (sub A) (sub B) := by
   obtain ⟨C, -, -, -, s, r⟩ := rich_top.exists_compl_in (X := B) (N := A) auxiliaryOperator_top trivial
   refine ⟨le_rfl, C, r.le, ?_⟩

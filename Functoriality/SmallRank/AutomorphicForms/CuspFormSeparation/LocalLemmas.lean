@@ -122,49 +122,4 @@ theorem subquotient_of_le_whittakerModel {𝔤 : Fam n v} (hJ : InJac 𝔤 χ) {
   · show T (rt g ξ) ∈ 𝒱; rw [hT]; exact h g _ hξ.2
   · obtain ⟨η, hη, rfl⟩ := (LF.mem_whittakerModel_iff hΛ).1 (hle hW)
     exact ⟨η, ⟨hη, hW⟩, rfl⟩
-theorem sph_of_fixed (ho : OddUnram v χ) (hG : InGen n χ) (hS : InSupp n χ)
-    (hI : ∀ 𝔣 : Fam n v, InJac 𝔣 χ ∧ InAdm 𝔣 ∧ CasselmanShalikaGL 𝔣 χ) {𝒱 : Submodule ℂ (FnL n v)} (h : IrrAdmFn 𝒱)
-    (hw : IsWhittakerSpace χ 𝒱) {W} (hW : W ∈ 𝒱) (h0 : W ≠ 0) (hK : ∀ k ∈ IntegralGLSubgroup v (Fin n), rt k W = W) :
-    ∃ W ∈ 𝒱, IsNormalizedSphericalGL W := by
-  suffices h1 : W 1 ≠ 0 from ⟨(W 1)⁻¹ • W, Submodule.smul_mem _ _ hW, by simp [h1],
-    fun k hk => by rw [rightTranslate_smul, hK k hk]⟩
-  obtain ⟨𝔤, hU, z, hz⟩ := hS.2.1 𝒱 h ⟨W, hW, h0, hK⟩
-  obtain ⟨⟨Λ, hΛ⟩, hA, hC⟩ := hI 𝔤
-  obtain ⟨η, hη, rfl⟩ := (LF.mem_whittakerModel_iff hΛ).1 (hG 𝔤 z 𝒱 h hw hz hW)
-  obtain ⟨m, t, ht⟩ := LF.avg (IntegralGLSubgroup v (Fin n)) (Fam.smooth_of_mem_inducedFamilySpace hη)
-  set ξ := ∑ i, rt (t i).1 η with hξ
-  have hξm : ξ ∈ 𝔤.InducedFamilySpace z := Submodule.sum_mem _ fun i _ => 𝔤.isRightInvariantSpace_inducedFamilySpace z _ η hη
-  have e : ∀ a, Λ z (rt a ξ) = (m + 1) * Λ z (rt a η) := fun a => by
-    have h3 : ∀ i, Λ z (rt (a * (t i).1) η) = Λ z (rt a η) := fun i => congrFun (hK _ (t i).2) a
-    simp [hξ, rightTranslate_sum, map_sum, rightTranslate_rightTranslate, h3]
-  have hm : (m + 1 : ℂ) ≠ 0 := by exact_mod_cast m.succ_ne_zero
-  have hs : ∃ c, 𝔤.IsSat c := by
-    have : ∀ i, Unique (𝔤.β.B i) := fun i =>
-      ⟨⟨⟨(𝔤.β.surj i).choose, (𝔤.β.surj i).choose_spec⟩⟩, fun a => Subtype.ext (hU.1 (a.2.trans (𝔤.β.surj i).choose_spec.symm))⟩
-    choose c x₀ h1 h2 h3 h4 using fun i => LA.squareIntegrable_gl_one_character (𝔤.δ i) (hA i) (hU.2 i)
-    exact ⟨c, h3⟩
-  obtain ⟨c, hc⟩ := hs
-  have fl := LA.flat_ext hξm (one_mem _)
-  have ez : (fun g => LA.mono v (LA.ee 𝔤.β (g * 1)) (z - z) • ξ g) = ξ := by simp
-  obtain ⟨⟨c', e', -, H⟩, -⟩ := hC ⟨ho, hU⟩ c hc Λ hΛ _ fl (fun z' k hk => funext fun g => by
-      simp only [rightTranslate_apply₂, mul_one, LA.ee_mul_of_mem_integralGL g hk]; rw [← rightTranslate_apply₂ k ξ, ht k hk]) fun h' => h0 (by
-    have : ξ = 0 := by
-      rw [← ez]; funext g; rw [LA.flat_eq fl 0 z g, congrFun h' g]; simp
-    funext a
-    have e := e a
-    rw [this, rightTranslate_zero, map_zero] at e
-    exact (mul_eq_zero.1 e.symm).resolve_left hm)
-  obtain ⟨W', hW', H⟩ := H z
-  simp only [ez, e] at H
-  intro h1
-  have w1 : W' 1 = 1 := by
-    have := LC.IsCasselmanShalika.t hW' 0
-    rw [tμ_zero, LC.schur_zero, if_pos (by exact antitone_const)] at this
-    simpa [δnh] using this
-  have := H 1
-  rw [show Λ z (rt 1 η) = 0 from h1, w1, mul_one, mul_zero] at this
-  refine h0 (funext fun a => ?_)
-  have e := H a
-  rw [← this, zero_mul] at e
-  exact (mul_eq_zero.1 e).resolve_left hm
 end SymplecticTransfer.E2

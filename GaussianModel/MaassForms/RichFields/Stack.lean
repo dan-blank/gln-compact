@@ -84,11 +84,6 @@ theorem excess_le_of_shift_of_antitone (h : u.HasIntegral A X) (k : u.HasIntegra
     (l : ∀ t, 0 < t → t + ε < 1 → exc (A (t + ε)) (B t) ≤ δ) : exc X Y ≤ δ + ε * Nat.card ι := by
   rw [w.exc_eq_intervalIntegral h k, ← rk_top (L := L)]; exact integral_excess_le_of_shift_left b e0 d0 (fun _ => le_top) (fun _ => le_top) l
 
-theorem dist_le_of_shift (h : u.HasIntegral A X) (k : u.HasIntegral B Y) (a : Monotone A) (b : Monotone B) (e0 : 0 ≤ ε)
-    (l : ∀ t, 0 < t → t + ε < 1 → A t ≤ B (t + ε) ∧ B t ≤ A (t + ε)) : dist X Y ≤ 2 * ε * Nat.card ι := by
-  linarith [dist_eq_excess_add_excess X Y, w.excess_le_of_shift_of_monotone h k b e0 le_rfl fun t p q => (excess_eq_zero₂.2 (l t p q).1).le,
-    w.excess_le_of_shift_of_monotone k h a e0 le_rfl fun t p q => (excess_eq_zero₂.2 (l t p q).2).le]
-
 theorem dist_le_of_shift' (h : u.HasIntegral A X) (k : u.HasIntegral B Y) (a : Antitone A) (b : Antitone B) (e0 : 0 ≤ ε)
     (l : ∀ t, 0 < t → t + ε < 1 → A (t + ε) ≤ B t ∧ B (t + ε) ≤ A t) : dist X Y ≤ 2 * ε * Nat.card ι := by
   linarith [dist_eq_excess_add_excess X Y, w.excess_le_of_shift_of_antitone h k b e0 le_rfl fun t p q => (excess_eq_zero₂.2 (l t p q).1).le,
@@ -100,9 +95,6 @@ theorem mul_le_excess (h : u.HasIntegral A X) (k : u.HasIntegral B Y) (s0 : 0 �
   rw [h.exc_eq_integral k, w]
   refine le_trans ?_ (setIntegral_mono_set (s := Ioc s t) i (.of_forall fun _ => exc_nonneg ..) (Ioc_subset_Ioc s0 t1).eventuallyLE)
   simpa [l] using setIntegral_mono_on (integrable_const δ) (i.mono_set (Ioc_subset_Ioc s0 t1)) measurableSet_Ioc fun r m => e r ⟨m.1.le, m.2⟩
-
-theorem mul_excess_le₄ (h : u.HasIntegral A X) (k : u.HasIntegral B Y) (a : Monotone A) (b : Monotone B) (s0 : 0 ≤ s) (l : s ≤ t) (t1 : t ≤ 1) :
-    (t - s) * exc (A s) (B t) ≤ exc X Y := w.mul_le_excess h k s0 l t1 fun _ m => excess_mono₃ (a m.1) (b m.2)
 
 theorem rk_inf_eq_meanOn (h : u.HasIntegral y X) (b : y.LawSupportedIn (Icc 0 1)) (o : u.Off Z) : rk (X ⊓ Z) = y.meanOn Z := by
   obtain ⟨b0, b1⟩ := GaussianFoundations.Flag.lawSupportedIn_Icc_iff.1 b

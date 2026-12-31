@@ -1,5 +1,7 @@
 import Functoriality.SmallRank.GaloisRepresentations.SerreConjecture.CrystallineDeterminant
-import Functoriality.SmallRank.GaloisRepresentations.SerreNebentypus.Finiteness
+import Functoriality.SmallRank.GaloisRepresentations.SerreFontaineMazur.SolubleFieldChebotarev
+import Functoriality.SmallRank.EllipticCurves.GaloisImage.DihedralCase
+import Functoriality.SmallRank.GaloisRepresentations.GlobalLifts.OrdinaryFamily
 import Functoriality.SmallRank.PadicHodgeTheory.PotentialDiagonalisability.TypeAndThorneRelation
 section
 open scoped Matrix Pointwise Topology Classical
@@ -28,7 +30,6 @@ noncomputable section
 namespace TotallyRealModularity.H.i
 variable {l : ℕ} [Fact l.Prime]
 local instance : CharP (kl l) l := AutomorphicRepresentationsGL.LB.char_kl
-def ew (w : G → ℤ_[l]ˣ) (g : G) : (Ol l)ˣ := integralCyclotomicCharacter₂ l g * Units.map (EllipticTateModule.zO l).toMonoidHom (w g)
 end TotallyRealModularity.H.i
 end
 end

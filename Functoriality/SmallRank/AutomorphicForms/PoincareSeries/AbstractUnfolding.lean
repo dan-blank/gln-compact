@@ -25,7 +25,6 @@ def RepsOf.equiv (h : RepsOf Γ N r) : ι × Γ.subgroupOf N ≃ Γ :=
     · rintro ⟨γ, hγ⟩
       obtain ⟨i, hi, -⟩ := h.2 γ hγ
       exact ⟨(i, ⟨⟨_, hi⟩, mul_mem hγ (inv_mem (h.1 i))⟩), Subtype.ext (by simp)⟩)
-theorem RepsOf.equiv_val (h : RepsOf Γ N r) (p) : (h.equiv p).1 = p.2.1.1 * r p.1 := rfl
 theorem RepsOf.countable (h : RepsOf Γ N r) : Countable ι :=
   (Function.Injective.comp h.equiv.injective (f := fun i => (i, 1))
     fun _ _ e => congrArg Prod.fst e).countable

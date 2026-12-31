@@ -27,24 +27,6 @@ theorem gc_ne {s : ℂ} (hs : -1 / 2 < s.re) : Gammaℂ (s + 1 / 2) ≠ 0 := by
   refine mul_ne_zero (mul_ne_zero two_ne_zero ?_) (Gamma_ne_zero_of_re_pos (by simp; linarith))
   rw [Ne, cpow_eq_zero_iff]
   simp [Real.pi_ne_zero]
-theorem gammaReal_inv_mul_eq_gammaComplex_inv (p : ℕ) (hp : p < 2) : ∃ (h : ℂ → ℂ) (σ : ℂ), σ ^ 2 = 1 ∧ (∀ s, h (1 - s) = σ * h s) ∧
-    ∀ s, s ≠ 1 / 2 → h s ≠ 0 ∧
-      (Gammaℝ (s + 1 / 2 + p))⁻¹ * (Gammaℝ (s - 1 / 2 + p))⁻¹ = h s * (Gammaℂ (s + 1 / 2))⁻¹ := by
-  have hpi : (Real.pi : ℂ) ≠ 0 := by simp [Real.pi_ne_zero]
-  interval_cases p
-  · refine ⟨fun s => (s - 1 / 2) / (2 * Real.pi), -1, by norm_num, fun s => by ring, fun s hs => ⟨?_, ?_⟩⟩
-    · exact div_ne_zero (sub_ne_zero.2 hs) (mul_ne_zero two_ne_zero hpi)
-    · have e := Gammaℝ_add_two (s := s - 1 / 2) (sub_ne_zero.2 hs)
-      have hy : (s - 1 / 2) / (2 * Real.pi) * ((s - 1 / 2) / (2 * Real.pi))⁻¹ = 1 :=
-        mul_inv_cancel₀ (div_ne_zero (sub_ne_zero.2 hs) (mul_ne_zero two_ne_zero hpi))
-      rw [← Gammaℝ_mul_Gammaℝ_add_one, show s + 1 / 2 + 1 = s - 1 / 2 + 2 by ring, e,
-        show Gammaℝ (s - 1 / 2) * (s - 1 / 2) / 2 / Real.pi = Gammaℝ (s - 1 / 2) * ((s - 1 / 2) / (2 * Real.pi)) by ring]
-      simp only [Nat.cast_zero, add_zero, mul_inv]
-      linear_combination (-((Gammaℝ (s + 1 / 2))⁻¹ * (Gammaℝ (s - 1 / 2))⁻¹)) * hy
-  · refine ⟨fun _ => 1, 1, by norm_num, fun s => by ring, fun s _ => ⟨one_ne_zero, ?_⟩⟩
-    rw [← Gammaℝ_mul_Gammaℝ_add_one]
-    simp only [Nat.cast_one, one_mul, mul_inv, show s - 1 / 2 + 1 = s + 1 / 2 by ring]
-    ring
 theorem core {F a b E H : ℂ → ℂ} {c σ C : ℂ} {A : ℝ} {d : ℕ} (hA : 0 < A) (hF : Differentiable ℂ F)
     (hb : Differentiable ℂ b) (hb0 : b ≠ 0) (hE : ∀ s, E s = C * (A : ℂ) ^ (-s)) (hσ : σ ^ 2 = 1)
     (hH : ∀ s, H (1 - s) = σ * H s) (hH0 : ∀ s, s ≠ 1 / 2 → H s ≠ 0)

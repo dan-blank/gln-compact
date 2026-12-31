@@ -19,12 +19,4 @@ theorem lenAt_eq_len (p : 0 ≤ V) (f : Mat ι κ) (h : Bdl X) : lenAt V f X = l
   simp only [ideals_const, ideal_zero, pow_top, comap_top, top_inf_eq] at this
   rw [len_map, len_eq, this, height_sheaf h, lenAt, neg_sub, sub_sub_cancel_left]; congr 2; ext1 (_ | _) <;> simp
 
-theorem mul_distAt_eq_len (p : 0 ≤ V) (h : Bdl X) (h' : Bdl Y) :
-    ddeg V * distAt V X Y = len (sheaf X) (sheaf Y ⊔ (ideal V).pow ι) + len (sheaf Y) (sheaf X ⊔ (ideal V).pow ι) := by
-  have a := len_sup_eq (sheaf X) (sheaf Y) ((ideal V).pow ι)
-  have b := len_sup_eq (sheaf Y) (sheaf X) ((ideal V).pow ι)
-  rw [sup_comm] at b
-  rw [mul_distAt X Y p, lenAt_eq_len p _ (Bdl.prod h h'), sheaf_prod h h', ← Lin.Sub.sup_eq_map]
-  linarith [len_reduction p h, len_reduction p h']
-
 end GaussianFoundations.Sheaf

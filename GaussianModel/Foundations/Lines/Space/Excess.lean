@@ -36,10 +36,6 @@ theorem sup_eq (X Y Z : α) : e (X ⊔ Y) Z = e X (Y ⊔ Z) + e Y Z := by
 theorem sup_le (X Y Z : α) : e (X ⊔ Y) Z ≤ e X Z + e Y Z := by
   rw [h.sup_eq]; exact add_le_add (h.mono le_rfl le_sup_right) le_rfl
 
-theorem inf_le (X Y Z : α) : e X (Y ⊓ Z) ≤ e X Y + e X Z := by
-  rw [h.split X inf_le_left, ← h.inf_right (X ⊓ Y), ← inf_assoc, inf_right_idem, h.inf_right]
-  exact add_le_add le_rfl (h.mono inf_le_left le_rfl)
-
 theorem iSup {X : σ → α} (d : Directed (· ≤ ·) X) (Y) : e (⨆ a, X a) Y = ⨆ a, e (X a) Y :=
   (h.sSup Y d.directedOn_range).trans iSup_range
 

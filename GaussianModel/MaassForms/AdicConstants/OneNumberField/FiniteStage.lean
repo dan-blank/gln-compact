@@ -28,8 +28,6 @@ def op (g : Equiv.Perm (s → Bool)) (a : Cube.Adm s S) := Module.toAddMonoidEnd
 
 theorem op_mul (g h a b) : W.op g a * W.op h b = W.op (g * h) (a * b) := by simp only [op, ← map_mul, MonoidAlgebra.single_mul_single]
 
-theorem op_one : W.op 1 1 = 1 := map_one (Module.toAddMonoidEnd _ _)
-
 theorem op_add (a b) : W.op 1 a + W.op 1 b = W.op 1 (a + b) := by simp only [op, map_add, MonoidAlgebra.single_add]
 
 theorem op_congr {a b : Cube.Adm s S} (h : ∀ᶠ n in hyperfilter ℕ, a.1 n = b.1 n) : W.op 1 a = W.op 1 b := by

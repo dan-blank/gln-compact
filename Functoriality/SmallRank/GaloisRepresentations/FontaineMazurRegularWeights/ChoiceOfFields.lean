@@ -1,4 +1,4 @@
-import Functoriality.SmallRank.GaloisRepresentations.FontaineMazurRegularWeights.Hypotheses
+import Functoriality.SmallRank.GaloisRepresentations.FontaineMazurRegularWeights.Defs
 import Functoriality.SmallRank.GaloisRepresentations.FontaineMazurPrimeRank.ChoiceOfFields
 import Functoriality.SmallRank.GaloisRepresentations.FontaineMazurPrimeRank.CyclotomicSubgroups
 section

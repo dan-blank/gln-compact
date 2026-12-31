@@ -93,46 +93,10 @@ theorem taylor_eval (z : P) (p : MvPolynomial (Var P) Cl) : taylor z (fun y => p
 @[simp] theorem taylor_zero (z : P) : taylor z 0 = 0 := (taylor_const z 0).trans (map_zero _)
 @[simp] theorem taylor_one (z : P) : taylor z 1 = 1 := (taylor_const z 1).trans (map_one _)
 
-theorem taylor_aeval (z : P) (p : MvPolynomial (Var P) 𝕜.field) :
-    taylor z (fun y => p.aeval (coord y)) = expandAt (coord z) (p.map (algebraMap _ _)) := by
-  simpa only [MvPolynomial.eval_map, MvPolynomial.aeval_def] using taylor_eval z (p.map (algebraMap _ _))
-
-theorem isFn_aeval {σ : Type*} (p : MvPolynomial σ 𝕜.field) {x : P → σ → Cl} (h : ∀ i, IsFn 𝕜 (x · i)) : IsFn 𝕜 fun z => p.aeval (x z) := by
-  induction p using MvPolynomial.induction_on with
-  | C c => simpa using isFn_field c
-  | add p q a b => simpa using a.add b
-  | mul_X p i a => simpa using a.mul (h i)
-
 def wallProd (s : Multiset (walls (P := P))) (z : P) : Cl := (s.map fun a => a.1 (coord z)).prod
 
 @[simp] theorem wallProd_ne_zero (s) (z : P) : wallProd s z ≠ 0 :=
   Multiset.prod_ne_zero fun m => let ⟨a, _, e⟩ := Multiset.mem_map.1 m; wall_ne_zero a.2 z e
-
-theorem wallProd_add (s t) (z : P) : wallProd (s + t) z = wallProd s z * wallProd t z := by simp [wallProd]
-
-theorem isFn_wallProd (s : Multiset (walls (P := P))) : IsFn 𝕜 (wallProd s) ∧ IsFn 𝕜 fun z => (wallProd s z)⁻¹ := by
-  unfold wallProd
-  induction s using Multiset.induction with
-  | empty => simpa using isFn_one
-  | cons a s h => simpa only [Multiset.map_cons, Multiset.prod_cons, mul_inv] using And.intro ((isFn_wall a.2).mul h.1) ((isFn_wall_inv a.2).mul h.2)
-
-theorem isFn_iff_quotient : IsFn 𝕜 f ↔ ∃ (p : MvPolynomial (Var P) 𝕜.field) (s : Multiset _), ∀ z, f z * wallProd s z = p.aeval (coord z) := by
-  refine ⟨fun h => ?_, fun ⟨p, s, e⟩ => by simpa [← e] using (isFn_aeval p isFn_coord).mul (isFn_wallProd s).2⟩
-  induction h using IsFn.induction with
-  | const c h => exact ⟨.C ⟨c, h⟩, 0, by simp [wallProd]⟩
-  | coord i => exact ⟨.X i, 0, by simp [wallProd]⟩
-  | wall a h => exact ⟨1, {⟨a, h⟩}, by simp [wallProd, wall_ne_zero h]⟩
-  | add f g _ _ a b =>
-    obtain ⟨⟨p, s, a⟩, q, t, b⟩ := And.intro a b
-    have w (s : Multiset (walls (P := P))) : ∃ p : MvPolynomial (Var P) 𝕜.field, ∀ z, p.aeval (coord z) = wallProd s z := by
-      choose c _ e using fun a : walls (P := P) => Leaf.isWall _ a.2
-      exact ⟨(s.map fun a => .C (algebraMap _ _ (c a).1) + ∑ i, .C (algebraMap _ _ ((c a).2 i)) * .X i).prod,
-        by simp [wallProd, map_multiset_prod, e, Algebra.smul_def]⟩
-    choose w e using w
-    exact ⟨p * w t + q * w s, s + t, fun z => by simp only [map_add, map_mul, e, ← a, ← b, wallProd_add]; ring⟩
-  | mul f g _ _ a b =>
-    obtain ⟨⟨p, s, a⟩, q, t, b⟩ := And.intro a b
-    exact ⟨p * q, s + t, fun z => by simp only [map_mul, ← a, ← b, wallProd_add]; ring⟩
 
 theorem IsWall.exists_poly {σ : Type} [Fintype σ] {a : (σ → Cl) → Cl} (h : IsWall a) : ∃ p : MvPolynomial σ Cl, a = fun x => p.eval x :=
   let ⟨c, _, e⟩ := h
@@ -151,65 +115,10 @@ theorem hasTaylor (a : IsFn 𝕜 f) (z) : HasTaylor z f (taylor z f) := by
 
 theorem taylor_add (a : IsFn 𝕜 f) (b : IsFn 𝕜 g) (z) : taylor z (f + g) = taylor z f + taylor z g := ((a.hasTaylor z).add (b.hasTaylor z)).eq
 theorem taylor_mul (a : IsFn 𝕜 f) (b : IsFn 𝕜 g) (z) : taylor z (f * g) = taylor z f * taylor z g := ((a.hasTaylor z).mul (b.hasTaylor z)).eq
-theorem taylor_sub (a : IsFn 𝕜 f) (b : IsFn 𝕜 g) (z) : taylor z (f - g) = taylor z f - taylor z g := ((a.hasTaylor z).sub (b.hasTaylor z)).eq
-theorem taylor_neg (a : IsFn 𝕜 f) (z) : taylor z (-f) = -taylor z f := (a.hasTaylor z).neg.eq
-theorem taylor_smul (a : IsFn 𝕜 f) (c : Cl) (z) : taylor z (c • f) = c • taylor z f := ((a.hasTaylor z).smul c).eq
 theorem taylor_inv (a : IsFn 𝕜 f) (h : f z ≠ 0) : taylor z (fun y => (f y)⁻¹) = (taylor z f)⁻¹ := ((a.hasTaylor z).inv h).eq
 
 theorem taylor_fun_add (a : IsFn 𝕜 f) (b : IsFn 𝕜 g) (z) : taylor z (fun y => f y + g y) = taylor z f + taylor z g := a.taylor_add b z
 theorem taylor_fun_mul (a : IsFn 𝕜 f) (b : IsFn 𝕜 g) (z) : taylor z (fun y => f y * g y) = taylor z f * taylor z g := a.taylor_mul b z
-theorem taylor_fun_sub (a : IsFn 𝕜 f) (b : IsFn 𝕜 g) (z) : taylor z (fun y => f y - g y) = taylor z f - taylor z g := a.taylor_sub b z
-theorem taylor_const_mul (a : IsFn 𝕜 f) (c : Cl) (z) : taylor z (fun y => c * f y) = c • taylor z f := a.taylor_smul c z
-
-theorem taylor_sum {s : Finset ι} {f : ι → P → Cl} (h : ∀ i ∈ s, IsFn 𝕜 (f i)) (z) :
-    taylor z (fun y => ∑ i ∈ s, f i y) = ∑ i ∈ s, taylor z (f i) := (HasTaylor.sum fun i m => (h i m).hasTaylor z).eq
-theorem taylor_prod {s : Finset ι} {f : ι → P → Cl} (h : ∀ i ∈ s, IsFn 𝕜 (f i)) (z) :
-    taylor z (fun y => ∏ i ∈ s, f i y) = ∏ i ∈ s, taylor z (f i) := (HasTaylor.prod fun i m => (h i m).hasTaylor z).eq
-
-theorem constantCoeff_taylor (a : IsFn 𝕜 f) (z) : (taylor z f).constantCoeff = f z := (a.hasTaylor z).constantCoeff
-
-theorem coeff_taylor (a : IsFn 𝕜 f) (α) : IsFn 𝕜 fun z => coeff α (taylor z f) := by
-  classical
-  have t {p : Prop} [Decidable p] {f g : P → Cl} (a : p → IsFn 𝕜 f) (b : IsFn 𝕜 g) : IsFn 𝕜 fun z => if p then f z else g z := by
-    by_cases h : p <;> simp only [h, ↓reduceIte, a, b]
-  induction a using IsFn.induction generalizing α with
-  | const c h => simpa only [taylor_const, MvPowerSeries.coeff_C] using t (fun _ => isFn_const h) isFn_zero
-  | coord i =>
-    simp only [taylor_coord, map_add, MvPowerSeries.coeff_C, MvPowerSeries.coeff_X]
-    exact (t (fun _ => isFn_coord i) isFn_zero).add (t (fun _ => isFn_one) isFn_zero)
-  | wall a h =>
-    have w := isFn_wall (𝕜 := 𝕜) h
-    have k (α) : IsFn 𝕜 fun z : P => coeff α (taylor z fun y => a (coord y)) := by
-      obtain ⟨c, -, e⟩ := Leaf.isWall a h
-      have u (i) := (isFn_algebraMap (c.2 i)).mul (isFn_coord (P := P) (𝕜 := 𝕜) i)
-      simp only [e, Algebra.smul_def, (isFn_algebraMap c.1).taylor_fun_add (.sum fun i _ => u i), taylor_sum fun i _ => u i,
-        (isFn_algebraMap (𝕜 := 𝕜) _).taylor_fun_mul (isFn_coord _), taylor_const, taylor_coord, map_add, map_sum, MvPowerSeries.coeff_C_mul,
-        MvPowerSeries.coeff_C, MvPowerSeries.coeff_X]
-      exact (t (fun _ => isFn_algebraMap _) isFn_zero).add (.sum fun i _ =>
-        (isFn_algebraMap _).mul ((t (fun _ => isFn_coord i) isFn_zero).add (t (fun _ => isFn_one) isFn_zero)))
-    simp only [w.taylor_inv (wall_ne_zero h _)]
-    induction α using WellFoundedLT.induction with | _ α ih
-    simp only [MvPowerSeries.coeff_inv α, w.constantCoeff_taylor]
-    exact t (fun _ => isFn_wall_inv h) ((isFn_wall_inv h).neg.mul (.sum fun x _ => t (fun l => (k _).mul (ih _ l)) isFn_zero))
-  | add f g a b u v => simpa only [a.taylor_fun_add b, map_add] using (u α).add (v α)
-  | mul f g a b u v => simp only [a.taylor_fun_mul b, MvPowerSeries.coeff_mul]; exact .sum fun _ _ => (u _).mul (v _)
-
-theorem coeff_mem (a : IsFn 𝕜 f) (h : 𝕜.Has z) (α) : coeff α (taylor z f) ∈ 𝕜 := (a.coeff_taylor α).apply_mem h
-
-theorem eq_zero_of_disc (a : IsFn 𝕜 f) {r : ℝ≥0} (h : 0 < r) (e : ∀ y ∈ disc z r, f y = 0) : f = 0 := by
-  obtain ⟨p, s, k⟩ := isFn_iff_quotient.1 a
-  simp only [MvPolynomial.aeval_def, ← MvPolynomial.eval_map] at k
-  have e : p.map (algebraMap _ Cl) = 0 := poly_ext z h fun y m => by rw [← k, e y m]; simp
-  exact funext (by simpa [e] using k)
-
 end IsFn
-
-variable (𝕜) in
-def taylorHom (z : P) : Fn 𝕜 P →+* MvPowerSeries (Var P) Cl where
-  toFun f := taylor z f
-  map_one' := (taylor_const z 1).trans (map_one _)
-  map_zero' := (taylor_const z 0).trans (map_zero _)
-  map_mul' f g := (mem_Fn.1 f.2).taylor_mul (mem_Fn.1 g.2) z
-  map_add' f g := (mem_Fn.1 f.2).taylor_add (mem_Fn.1 g.2) z
 
 end SteinbergRankThree.Half

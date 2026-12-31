@@ -12,7 +12,6 @@ attribute [simp] span_sub span_integers twist_zero twist_twist move_sub move_int
 theorem span_le_iff : span Y ≤ X ↔ Y ≤ sub X :=
   ⟨fun h => (le_sub_span Y).trans (by gcongr), fun h => by simpa using span.mono h⟩
 
-theorem gc_span : GaloisConnection (fun Y : K.Mod ι => span Y) fun X => sub X := fun _ _ => span_le_iff
 @[simp] theorem sub_le_sub_iff_le : sub X ≤ sub X' ↔ X ≤ X' := by rw [← span_le_iff, span_sub]
 @[simp] theorem sub_eq_sub_iff_eq : sub X = sub X' ↔ X = X' := by simp [le_antisymm_iff]
 @[simp] theorem sub_eq_bot : sub X = ⊥ ↔ X = ⊥ := by rw [← sub_eq_sub_iff_eq (X := X), Lax.map_bot]
@@ -81,7 +80,6 @@ theorem scalarMap_bijective (t : ℝ) : Function.Bijective (scalarMap t : K.Map 
 @[simp] theorem sub_le_twist : sub X ≤ twist t Y ↔ sub X ≤ Y := by simp [le_twist_iff]
 @[simp] theorem span_twist (t : ℝ) (Y : K.Mod ι) : span (twist t Y) = span Y := eq_of_forall_ge_iff fun X => by simp [span_le_iff]
 
-theorem ball_zero : (ball 0 : K.Mod ι) = integers.pow ι := twist_zero _
 @[simp] theorem twist_ball (s t : ℝ) : twist s (ball t : K.Mod ι) = ball (s + t) := twist_twist ..
 @[gcongr] theorem ball_le_ball (h : t ≤ s) : (ball s : K.Mod ι) ≤ ball t := twist_le_twist h le_rfl
 @[simp] theorem span_ball (t : ℝ) : span (ball t : K.Mod ι) = ⊤ := by ext; simp [ball]

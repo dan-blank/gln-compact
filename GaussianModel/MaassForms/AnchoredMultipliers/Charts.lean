@@ -21,13 +21,7 @@ theorem iff : IsChart Φ ↔ (∀ x, ∃ y, Φ.Rel x y) ∧ ∀ x, Φ.Rel x 0 �
 variable (c : IsChart Φ)
 include c
 
-theorem exists_rel (x) : ∃ y, Φ.Rel x y := (iff.1 c).1 x
-
 theorem map (φ : Hom Ω Ω') : IsChart (φ Φ) := ⟨by rw [← φ.map_map, c.total]; simp, by rw [← φ.map_comap, c.injective]; simp⟩
-
-theorem relComp {G : Ω.Sub (Unit ⊕ Unit)} (g : IsChart G) : IsChart (Φ.relComp G) := iff.2 ⟨fun x =>
-  let ⟨y, r⟩ := g.exists_rel x; (c.exists_rel y).imp fun _ s => rel_relComp.2 ⟨y, r, s⟩, fun x r =>
-  let ⟨y, r, s⟩ := rel_relComp.1 r; (iff.1 g).2 x ((iff.1 c).2 y s ▸ r)⟩
 
 omit c in
 theorem isPacking [Ranked Ω] {G : Ω.Sub (Unit ⊕ Unit)} (g : IsChart G) : IsPacking G := by

@@ -159,9 +159,6 @@ lemma mono (h : IsFrameOn s V) {V' : X.Opens} (hV' : V' ≤ V) : IsFrameOn s V' 
 lemma of_inf (h : IsFrameOn s (V ⊓ U)) : IsFrameOn s V :=
   fun _ hWU hWV => h hWU (le_inf hWV hWU)
 
-lemma inf_iff : IsFrameOn s (V ⊓ U) ↔ IsFrameOn s V :=
-  ⟨of_inf, fun h => h.mono inf_le_left⟩
-
 lemma map (h : IsFrameOn s V) {U' : X.Opens} (i : U' ⟶ U) :
     IsFrameOn (M.presheaf.map i.op s) V := by
   intro W hWU' hWV

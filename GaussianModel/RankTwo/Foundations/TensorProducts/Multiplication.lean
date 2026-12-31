@@ -98,9 +98,6 @@ theorem smul_map (f : Mat ι κ) (h : Apart I Y := by sites) : I • Y.map f = (
 theorem smul_comap (f : Mat κ ι) (h : Apart I Y := by sites) : I • Y.comap f = (I • Y).comap f ⊓ (sub (span I)).pow κ := by
   ext; simp [smul_eq_product, product_comap f h, and_comm]
 
-theorem smul_prod_eq (h : Apart I Y := by sites) (h' : Apart I Z := by sites) : I • Y.prod Z = (I • Y).prod (I • Z) := by
-  ext; simp [smul_eq_product, product_prod h h']
-
 theorem smul_inf_sub (h : Apart I Y := by sites) (h' : Apart I (sub X) := by sites) : I • (Y ⊓ sub X) = I • Y ⊓ sub X := by
   have := smul_le_span_pow I Y
   rw [smul_inf_eq]; simp; order

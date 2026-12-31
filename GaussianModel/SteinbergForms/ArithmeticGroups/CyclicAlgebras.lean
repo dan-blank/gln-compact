@@ -46,12 +46,8 @@ variable [Base]
 
 abbrev n : ℕ := m + 1
 
-theorem n_eq : n = m + 1 := rfl
 theorem three_le_n : 3 ≤ n := Nat.succ_le_succ two_le_m
 theorem n_ne_zero : n ≠ 0 := m.succ_ne_zero
-theorem finrank_M : Module.finrank F M = n := Base.finrank_M
-theorem orderOf_frob : orderOf frob = n := Base.orderOf_frob
-
 instance : NeZero m := ⟨by have := two_le_m; omega⟩
 instance : Nontrivial (Fin n) := Fin.nontrivial_iff_two_le.2 (le_trans (by decide) three_le_n)
 instance : Countable F := GaussianFoundations.Ideles.countable F

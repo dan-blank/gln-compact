@@ -40,7 +40,6 @@ theorem minus_le (b : ∀ (Q : C) (p : X ⟶ Q), Epi p → -ν Q ≤ c) : nuMinu
   sub_le_iff_le_add.2 <| nuPlus_le fun _ i _ => by linarith [b _ (cokernel.π i) inferInstance, h.additive.of_mono i]
 
 theorem plus_le_of_mono (i : X ⟶ Y) [Mono i] : nuPlus ν X ≤ nuPlus ν Y := nuPlus_le fun _ j _ => h.le_plus (j ≫ i)
-theorem minus_le_of_epi (p : X ⟶ Y) [Epi p] : nuMinus ν Y ≤ nuMinus ν X := h.minus_le fun _ q _ => h.neg_le_minus (p ≫ q)
 theorem plus_congr (e : X ≅ Y) : nuPlus ν X = nuPlus ν Y := (h.plus_le_of_mono e.hom).antisymm (h.plus_le_of_mono e.inv)
 theorem plus_of_isZero (z : IsZero X) : nuPlus ν X = 0 :=
   (nuPlus_le fun _ i _ => (h.additive.of_isZero (z.of_mono i)).le).antisymm (h.plus_nonneg X)

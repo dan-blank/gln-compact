@@ -149,6 +149,4 @@ theorem exists_factor {E' E : L.Sub Unit} (l : E' < E) (n' : Neutral E') (n : Ne
   exact ⟨K, w, φ, S, p, c, s, by simpa, by simpa, f⟩
 
 instance : HasFactors := ⟨fun l n' n => let ⟨K, w, φ, S, _, h⟩ := exists_factor l n' n; ⟨K, w, φ, S, h⟩⟩
-instance : HasCompletions := ⟨fun L _ _ _ _ => let ⟨K, w, ⟨Λ⟩⟩ := exists_power L; ⟨K, w, ⟨Λ.emb⟩⟩⟩
-
 end GaussianFoundations

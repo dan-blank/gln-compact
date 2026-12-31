@@ -33,8 +33,6 @@ end
 namespace LF
 variable (A : LF) {x : Pt} {n : ℕ} {σ σ' : Rp (AutomorphicComparison.GLv (Fin n) x.v)}
 include A
-theorem ch1 {φ : WeilDeligneTheory.Par x} {a s} (h : φ = {((a, 0), s)}) (g) : chP x φ g = a.1 g * nrm x.k x.P s g := by
-  rw [parameterCharacter_eq_invariant A.w, Z1 h]; simp
 theorem aut (H : HenniartGaloisEquivariance) (hn : 0 < n) (G : σ.Good) (h : ∃ a s, rec' x _ σ = {((a, 0), s)}) (s : ℂ ≃+* ℂ) :
     EssSq (cjR s σ) ∧ ∀ g ∈ LocalInertiaGroup x.k x.P, chP x (rec' x _ (cjR s σ)) g = s (chP x (rec' x _ σ) g) := by
   have : Nonempty (Fin n) := ⟨⟨0, hn⟩⟩

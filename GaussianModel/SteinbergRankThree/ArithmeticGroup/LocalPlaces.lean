@@ -10,12 +10,6 @@ open scoped MatrixGroups
 
 variable [Datum]
 
-theorem eventually_split : ∀ᶠ v : Place E in cofinite, ∃ s : Split (v.adicCompletion E), (∀ r, s.val r = ev v (Away.adele r)) ∧ s.Integral :=
-  Places.eventually_split
-
-theorem eventually_split_padic : ∀ᶠ v : Place E in cofinite, ∀ (p : ℕ) [Fact p.Prime], pnorm v = p → ∃ s : Split ℚ_[p], s.IsAt v ∧ s.Integral :=
-  Places.eventually_split_padic
-
 theorem exists_realSplit (w : InfinitePlace E) : ∃ s : Split ℝ, ∀ r, s.val r = (Away.inf r).1 ⟨w, IsTotallyReal.isReal w⟩ := Places.exists_realSplit _
 
 def realSplit (w : InfinitePlace E) : Split ℝ := (exists_realSplit w).choose
@@ -30,7 +24,6 @@ theorem realSplit_apart {w w'} (h : w ≠ w') : (realSplit w).Apart (realSplit w
 theorem fin_realSplit_idem {v} (h w) : Away.fin v h (realSplit w).idem = 0 := by
   simpa using congrArg (Away.fin v h) ((realSplit w).val_eq_zero (r := 1 - Addr.realUnit) |>.1 (by simp [val_realSplit]))
 
-theorem Split.IsAt.apart_real {K : Type} [NormedField K] {s : Split K} {v} (a : s.IsAt v) (w) : s.Apart (realSplit w) := a.val_eq_zero.2 (fin_realSplit_idem ..)
 theorem realSplit_ne {w w'} (h : w ≠ w') (m) : (realSplit w).mat ((realSplit w').single m) = 0 := (realSplit_apart h).mat_single m
 
 theorem Scal.ext_real {a b : Scal} (r : ∀ w, (realSplit w).val a = (realSplit w).val b) (f : ∀ v h, Away.fin v h a = Away.fin v h b) : a = b :=
@@ -84,37 +77,12 @@ def G.real : ArchimedeanGroup₂ →* G := exists_real.choose
 theorem G.val_real (g) : (real g).1.1 = 1 + realAddr fun w => (g w).1 - 1 := exists_real.choose_spec g
 @[simp] theorem G.fin_real {v} (h g) : Addr.fin v h (real g).1.1 = 1 := by simp [val_real]
 
-theorem G.ext_real {g g' : G} (r : realPart g = realPart g') (f : ∀ v h, Addr.fin v h g.1.1 = Addr.fin v h g'.1.1) : g = g' :=
-  Subtype.ext (Units.ext (Addr.ext_real (funext fun w => congrArg Subtype.val (congrFun r w)) f))
-
 @[simp] theorem G.realPart_real (g) : realPart (real g) = g := funext fun w => Subtype.ext <| show realMat (real g).1.1 w = _ by simp [val_real]
-
-theorem G.real_mulSingle [DecidableEq (InfinitePlace E)] (w g) : real (Pi.mulSingle w g) = (realSplit w).sl g :=
-  Subtype.ext <| Units.ext <| (val_real _).trans <| congrArg (1 + ·) <| (Fintype.sum_eq_single w fun u n => by simp [n]).trans (by simp)
-
-theorem G.conj_real (h : G) (g) : h * real g * h⁻¹ = real (realPart h * g * (realPart h)⁻¹) := ext_real (by simp) fun v k => by
-  rw [fin_real, Subgroup.coe_mul, Subgroup.coe_mul, Units.val_mul, Units.val_mul, map_mul, map_mul, fin_real, mul_one, ← map_mul]; simp
 
 @[fun_prop] theorem G.continuous_real : Continuous real := by
   have : Continuous fun g => (real g).1.1 := by simp only [val_real]; fun_prop
   exact continuous_induced_rng.2 (Units.continuous_iff.2 ⟨this, by simpa [Function.comp_def] using this.comp continuous_inv⟩)
 
 @[fun_prop] theorem G.continuous_realPart : Continuous realPart := continuous_pi fun w => (realSplit w).continuous_slAt
-
-theorem G.realPart_eq_one {g : G} : realPart g = 1 ↔ g.1.1 - 1 ∈ Addr.finite := by
-  rw [← realMat_eq_zero, map_sub, map_one, sub_eq_zero, funext_iff, funext_iff]; exact forall_congr' fun _ => Subtype.ext_iff
-
-theorem G.realPart_of_level {N} {g : G} (h : g ∈ G.level N) : realPart g = 1 := realPart_eq_one.2 h.1.1
-
-theorem G.eventually_level {N : ℕ} (h : N ≠ 0) : ∀ᶠ g in 𝓝 (1 : G), (real (realPart g))⁻¹ * g ∈ G.level N := by
-  have o : ∀ᶠ x in 𝓝 (0 : Addr), ∀ i, Away.adele (Alg.coords x i) ∈ multiples E N := eventually_all.2 fun i =>
-    (Continuous.tendsto' (f := fun x : Addr => Away.adele (Alg.coords x i)) (by fun_prop) 0 0 (by simp)).eventually_mem
-      ((GaussianFoundations.Ideles.isOpen_multiples h).mem_nhds (zero_mem _))
-  have a : ∀ᶠ g in 𝓝 (1 : G), g.1.1 - 1 ∈ Addr.multiples N :=
-    (Continuous.tendsto' (f := fun g : G => g.1.1 - 1) (by fun_prop) 1 0 (sub_self _)).eventually o
-  have b : ∀ᶠ g in 𝓝 (1 : G), realPart g = 1 → g ∈ G.level N := by
-    filter_upwards [a, (continuous_inv.tendsto' (1 : G) 1 inv_one).eventually a] with g p q e
-    exact ⟨⟨realPart_eq_one.1 e, p⟩, (realPart_eq_one (g := g⁻¹)).1 (by simp [e]), q⟩
-  exact ((Continuous.tendsto' (f := fun g => (real (realPart g))⁻¹ * g) (by fun_prop) 1 1 (by simp)).eventually b).mono fun g k => k (by simp)
 
 end SteinbergRankThree

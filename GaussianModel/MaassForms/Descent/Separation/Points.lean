@@ -8,20 +8,6 @@ open GaussianFoundations GaussianFoundations.Galois Filter Topology Function Mul
 variable {Ω F : Lin} [Tensor Ω] [Tensor F] {G : HaarGroup} {P : Type} [MulAction G P] [Points G P]
   {C : Curve Ω G P} {ι κ : Type} [Finite ι] {v : C.Var} {σ : PartialFieldEmb v.const F} {A : Ω.Sub ι} {T : Frame Ω G P} {g : G} {x y : P}
 
-theorem exists_parts (E : Divisor G P) : ∃ (κ : Type) (_ : Fintype κ) (x : κ → P) (ψ : κ → Profile G),
-    (∀ a, E (x a) ≠ 0) ∧ (∀ a b (g : G), g • x a = x b → a = b) ∧ ∑ a, (ψ a).about (x a) = E := by
-  classical
-  obtain ⟨n, α, y, h, e⟩ := E.exists_cells univ_mem
-  let o := Set.rangeFactorization fun i => Quotient.mk (orbitRel G P) (y i)
-  choose s hs using show Surjective o from Set.rangeFactorization_surjective
-  have k (i j) : o i = o j ↔ ∃ g : G, g • y j = y i := Subtype.ext_iff.trans Quotient.eq
-  choose g hg using fun i => (k i _).1 (hs (o i)).symm
-  refine ⟨_, inferInstance, y ∘ s, fun a => ∑ i with o i = a, (α i).about (g i), fun a => (h _).2.ne',
-    fun a b u m => by simpa [hs, eq_comm] using (k _ _).2 ⟨u, m⟩, ?_⟩
-  rw [← e, ← Finset.sum_fiberwise _ o]
-  refine Finset.sum_congr rfl fun a _ => (Divisor.about_sum ..).trans (Finset.sum_congr rfl fun i m => ?_)
-  rw [Divisor.about_about, ← (Finset.mem_filter.1 m).2, comp_apply, hg]
-
 theorem eq_of_kernels (p : 0 < T.width) (h : ∀ ψ : Profile G, T.K (ψ.about x) = T.K (ψ.about y)) : x = y := by
   have k {V : Set G} (n : V ∈ 𝓝 1) : ∃ u ∈ V, u • x = y := by
     obtain ⟨W, n, l⟩ := exists_nhds_split_inv n
@@ -87,9 +73,6 @@ theorem moves_iff : v.Moves g p.val q.val ↔ g • p = q := by rw [eq_comm, eq_
 theorem stabilises_iff {p : PPoint v.field F} (e : p.Extends σ) : Stabilises v g p ↔ g • of p e = of p e := by
   simp +contextual only [eq_iff, Stabilises, smul_apply, of_apply, v.field_tr]
 
-theorem K_smul (m : T ∈ v.frames) (ψ : Profile G) : (g • p).K T ψ = p.K T (ψ.about g) := by
-  rw [K, K, smul_apply (v.field_K m ψ), v.tr_apply, v.val_K _ m, Divisor.about_about]
-
 theorem eventually_dist (a : v.field A) {ε : ℝ} (h : 0 < ε) : ∀ᶠ g : G in 𝓝 1, ∀ p : Pt v σ, dist ((g • p).val A) (p.val A) ≤ ε :=
   (v.dist_val_smul a h).mono fun g l p => by
     rw [smul_apply a]; exact (p.val.dist_le (v.field_tr g a) a).trans (by simpa only [v.val_pt a, v.tr_apply] using l v.pt)
@@ -115,32 +98,6 @@ theorem actual_inj {r : v.Rational x} {s : v.Rational y} : actual σ r = actual 
 
 theorem isAt_iff {p : PPoint v.field F} (e : p.Extends σ) (r : v.Rational x) : IsAt v p x ↔ of p e = actual σ r := by
   rw [eq_iff]; exact forall₄_congr fun _ _ A a => by rw [of_apply a, actual_apply a, e.eq (v.const_val r a)]
-
-theorem excess_cells [Fintype κ] (m : T ∈ v.frames) {E : Divisor G P} (d : v.Div E) {p : κ → Pt v σ} {α : Profile G}
-    (w : E.mass + Fintype.card κ * α.mass ≤ T.width) (n : ∀ y (h : E y ≠ 0) a (g : G), g • actual σ (d y h) ≠ p a)
-    (s : ∀ a b (u u' : G), 0 < α u → 0 < α u' → u • p a = u' • p b → a = b) :
-    exc (σ (T.K E)) (Finset.univ.inf fun a => (p a).K T α) = T.unit * (Fintype.card κ * α.mass) := by
-  obtain ⟨μ, _, x, ψ, z, o, e⟩ := exists_parts E
-  have r (a) := d _ (z a)
-  have key := v.rk_inf_K m (y := fun i => (Sum.elim (actual σ <| r ·) p i).val) (fun _ => const _) (ψ := Sum.elim ψ fun _ => α) <| by
-    rintro (a | a) (b | b) ne u u' i j h <;> simp only [moves_iff, Sum.elim_inl, Sum.elim_inr] at h
-    · rw [smul_actual, actual_inj] at h; exact ne (congrArg _ (o _ _ _ h))
-    · exact n _ (z a) _ _ h
-    · exact n _ (z b) _ _ (inv_smul_eq_iff.2 h.symm)
-    · rw [mul_smul, inv_smul_eq_iff] at h; exact ne (congrArg _ (s a b u u' i j h))
-  have k : σ (T.K E) = σ (T.K 0) ⊓ Finset.univ.inf fun a => (actual σ (r a)).K T (ψ a) := by
-    simp only [K_actual _ m]
-    rw [← e, T.K_sum, σ.map_inf (v.const_K_zero m) (v.const.finsetInf fun a _ => r a T m _), σ.map_finsetInf fun a _ => r a T m _]
-    refine fun a _ b _ ne => Divisor.disjoint_def.2 fun y => by_contra fun h => ?_
-    simp only [not_or, ← ne_eq, ← Divisor.apply_pos, Divisor.about_pos] at h
-    obtain ⟨⟨u, -, rfl⟩, u', -, h⟩ := h
-    exact ne (o a b (u'⁻¹ * u) (by simp [mul_smul, ← h]))
-  rw [← Finset.univ_disjSum_univ, Finset.inf_disjSum, ← inf_assoc, Finset.sum_disjSum] at key
-  have t : ∑ a, (ψ a).mass = E.mass := by simp [← e]
-  have : 0 ≤ Fintype.card κ * α.mass := mul_nonneg (by simp) α.mass_nonneg
-  simp only [Sum.elim_inl, Sum.elim_inr, t, Finset.sum_const, Finset.card_univ, nsmul_eq_mul] at key
-  rw [excess_eq_rank_sub_rank_inf₂, σ.rk_eq (v.const_K m d), T.rk_K_of_le (by linarith), k]
-  unfold K; rw [key, max_eq_left (by linarith)]; ring
 
 end Pt
 end Maass.Descent.Separation

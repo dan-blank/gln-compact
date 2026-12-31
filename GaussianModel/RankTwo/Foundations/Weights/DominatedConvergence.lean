@@ -54,7 +54,6 @@ theorem map₂ {φ : ℝ × ℝ → ℝ} (c : Continuous φ) (p : 0 ≤ C) (h : 
 
 theorem add (h : IsLoeb 𝒰 w F) (k : IsLoeb 𝒰 w G) : IsLoeb 𝒰 w fun x => F x + G x := h.map₂ continuous_add zero_le_one k (by grind)
 theorem max (h : IsLoeb 𝒰 w F) (k : IsLoeb 𝒰 w G) : IsLoeb 𝒰 w fun x => max (F x) (G x) := h.map₂ continuous_max zero_le_one k (by grind)
-theorem min (h : IsLoeb 𝒰 w F) (k : IsLoeb 𝒰 w G) : IsLoeb 𝒰 w fun x => min (F x) (G x) := h.map₂ continuous_min zero_le_one k (by grind)
 theorem sub (h : IsLoeb 𝒰 w F) (k : IsLoeb 𝒰 w G) : IsLoeb 𝒰 w fun x => F x - G x := h.add k.neg
 theorem abs (h : IsLoeb 𝒰 w F) : IsLoeb 𝒰 w fun x => |F x| := h.max h.neg
 

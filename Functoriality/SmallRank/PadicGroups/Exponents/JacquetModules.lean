@@ -60,49 +60,6 @@ theorem filt {V : Type} [AddCommGroup V] [Module ℂ V] {T : Module.End ℂ V} {
       rw [map_mul, Module.End.mul_apply, ← e, map_add]
       exact W.add_mem (Submodule.map_le_iff_le_comap.2 (Submodule.span_le.2 b)
         (Submodule.mem_map_of_mem hy)) (aeval_mem h p z hz)
-theorem mem_JU_submodule_of_mem_of_smooth [TopologicalSpace G] [IsTopologicalGroup G] {S : Set (G → Y)} {U : Subgroup G}
-    (hS : ∀ h ∈ S, FSmooth h)
-    (hU : ∀ C, IsCompact C → C ⊆ U → ∃ J : Subgroup G, J ≤ U ∧ IsCompact (J : Set G) ∧ C ⊆ (J : Set G))
-    {A : Submodule ℂ (G → Y)} {f : G → Y} (hA : f ∈ A) (hf : FSmooth f)
-    (h : f ∈ JacquetKernel₂ S U) : f ∈ JacquetKernel₂ A U := by
-  classical
-  obtain ⟨m, c, x, e⟩ := Submodule.mem_span_set'.1 h
-  choose u hu h hh ex using fun i => (x i).2
-  obtain ⟨J, JU', hJ, uJ⟩ := hU (Set.range u) (Set.finite_range u).isCompact (by rintro _ ⟨i, rfl⟩; exact hu i)
-  have : CompactSpace J := isCompact_iff_compactSpace.1 hJ
-  let B : Subgroup J := (stab f ⊓ ⨅ i, stab (h i)).subgroupOf J
-  have hB : IsOpen (B : Set J) := by
-    refine IsOpen.preimage continuous_subtype_val (t := ((stab f ⊓ ⨅ i, stab (h i) : Subgroup G) : Set G)) ?_
-    rw [Subgroup.coe_inf, Subgroup.coe_iInf]
-    exact IsOpen.inter hf (isOpen_iInter_of_finite fun i => hS _ (hh i))
-  have : Finite (J ⧸ B) := Subgroup.quotient_finite_of_isOpen B hB
-  have : B.FiniteIndex := Subgroup.finiteIndex_of_finite_quotient
-  let N := B.normalCore
-  have := Fintype.ofFinite (J ⧸ N)
-  let av : (G → Y) →ₗ[ℂ] (G → Y) := ∑ q : J ⧸ N, rtL (q.out : J).1
-  have k : ∀ i, av (x i).1 = 0 := fun i => by
-    have fx : ∀ j : J, rt ((QuotientGroup.mk j : J ⧸ N).out).1 (h i) = rt j.1 (h i) := fun j => by
-      obtain ⟨y, hy⟩ := QuotientGroup.mk_out_eq_mul N j
-      have : y.1.1 ∈ stab (h i) := Subgroup.mem_iInf.1 (B.normalCore_le y.2).2 i
-      rw [hy, Subgroup.coe_mul, rightTranslate_mul₂, mem_stab.1 this]
-    obtain ⟨u', hu'⟩ : ∃ u' : J, u'.1 = u i := ⟨⟨u i, uJ ⟨i, rfl⟩⟩, rfl⟩
-    rw [ex, map_sub, sub_eq_zero, ← hu']
-    simp only [av, LinearMap.sum_apply]
-    refine Fintype.sum_equiv (Equiv.mulRight (QuotientGroup.mk u' : J ⧸ N)) _ _ fun q => ?_
-    change rt _ (rt _ _) = rt _ _
-    have : Equiv.mulRight (QuotientGroup.mk u' : J ⧸ N) q = QuotientGroup.mk (q.out * u') := by
-      rw [QuotientGroup.mk_mul, QuotientGroup.out_eq']; rfl
-    rw [this, fx, rightTranslate_rightTranslate]
-    rfl
-  have k2 : av f = 0 := by rw [← e, map_sum]; simp [k]
-  have k3 : (Fintype.card (J ⧸ N) : ℂ) • f = -∑ q : J ⧸ N, (rt (q.out : J).1 f - f) := by
-    rw [Finset.sum_sub_distrib]
-    simp only [av, LinearMap.sum_apply] at k2
-    change ∑ q : J ⧸ N, rt (q.out : J).1 f = 0 at k2
-    rw [k2]; simp [Nat.cast_smul_eq_nsmul]
-  refine (Submodule.smul_mem_iff _ (s := (Fintype.card (J ⧸ N) : ℂ)) (by simp)).1 ?_
-  rw [k3]
-  exact neg_mem (sum_mem fun q _ => Submodule.subset_span ⟨_, JU' (q.out).2, f, hA, rfl⟩)
 theorem ann_prod' {R ι : Type} [CommRing R] [Algebra ℂ R] [Fintype ι]
     (Φ : R →ₐ[ℂ] Module.End ℂ Y) (x : ι → R) (W : Submodule ℂ Y) (B : ι → ℝ)
     (h : ∀ i, ∃ p : ℂ[X], p.Monic ∧ (∀ a, p.eval a = 0 → ‖a‖ ≤ B i) ∧ ∀ y, aeval (Φ (x i)) p y ∈ W) :

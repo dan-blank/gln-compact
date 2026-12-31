@@ -29,16 +29,6 @@ def IsAdaptedBasisAtZero {N n u p : ℕ} [Fact p.Prime] {j : Qb →+* Ql p} {J :
   ∀ g (σ : G) (z : Qb), ScalesParameterByRootOfUnity N n u g → MoretBaillyTheory.DecOn p0 g Set.univ σ → g tt = kc z * tt →
     F.rhob g = X0 * rd (F.V0 σ z) * X0⁻¹
 
-def Kill : Prop := ∀ (N n u p : ℕ) [Fact p.Prime] (j : Qb →+* Ql p) (J : Jac p j)
-  (θ : Fin n → G → (kl p)ˣ) (e : Fin n → ZMod N) (b : Fin n → ZMod (2 * N)) (B : Finset ℕ),
-  Par N n u → ¬ p ∣ 2 * N → 8 * n + 8 < p →
-  (∀ i, IsHom (Gal (cyc N)) (θ i) ∧ Sm (Gal (cyc N)) (θ i) ∧ e i ≠ 0 ∧
-    ∀ c, PolarisedDeformation.GreenbergWilesCohomology.Conj c → ∀ g ∈ Gal (cyc N), ((θ i g * θ i (c * g * c⁻¹) : (kl p)ˣ) : kl p) * om p g ^ (N - 2) = 1) →
-  (∀ (P : Ideal Zb) (φ : G), P.IsMaximal → Off B P → (GaloisComparison.qq (cyc N) P).Prime → IsFrob (cyc N) P φ →
-    ∀ s ∈ FQx P (GaloisComparison.qq (cyc N) P), s ≠ 1 →
-      rs p (j ((-1) ^ (N - 2) * cnt N n u P (s ^ (GaloisComparison.qq (cyc N) P - 2)) 1 (GaloisComparison.qq (cyc N) P))) =
-        ∑ i, ((θ i φ⁻¹ : (kl p)ˣ) : kl p) * rs p (j (chr N P (GaloisComparison.qq (cyc N) P) s)) ^ (e i).val *
-          rs p (j (chr (2 * N) P (GaloisComparison.qq (cyc N) P) (1 - s))) ^ (b i).val) → False
 end DworkFamily.M
 end
 end

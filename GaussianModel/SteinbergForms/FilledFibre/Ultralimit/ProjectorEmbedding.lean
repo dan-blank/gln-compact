@@ -15,17 +15,6 @@ theorem exists_le_rank (X : K.Sub ι) {r : ℝ} (p : 0 ≤ r) (l : r ≤ rk X) :
   let ⟨_, s, o⟩ := exists_on X
   let ⟨E, _, _, _, _, _, _, h⟩ := Hall.exists_larger (G := ⊥) IsRich.out trivial trivial bot_le (by simpa) l s s (Class.bot _) o; ⟨E, h⟩
 
-theorem len_act_ball_le {f : K.Map ι κ} {M} (h : f.act (ball 0) ≤ ball 0) (w : M ≲ ball 0) (t) : len (f.act M) (ball t) ≤ len M (ball t) :=
-  have v : M ≲ ball t := by within
-  (len_mono_right _ (by simpa using act_le_ball_add h (le_refl (ball t))) (v.act f)).trans (len_act_le f _ _ v)
-
-theorem len_act_ball {f : K.Map ι κ} {g : K.Map κ ι} {M} (h : f.act (ball 0) ≤ ball 0) (k : g.act (ball 0) ≤ ball 0) (e : g.act (f.act M) = M)
-    (w : M ≲ ball 0) (t) : len (f.act M) (ball t) = len M (ball t) :=
-  (len_act_ball_le h w t).antisymm (by simpa only [e] using len_act_ball_le k ((w.act f).trans (.of_le h)) t)
-
-theorem act_finsetSup {β : Type*} (f : K.Map ι κ) (s : Finset β) (M : β → K.Mod ι) : f.act (s.sup M) = s.sup fun j => f.act (M j) :=
-  Finset.apply_sup_eq_sup_comp _ (act_sup f) (act_bot f)
-
 theorem sum_act_le {u : α → K.Map ι κ} {M N} (h : ∀ j, (u j).act M ≤ N) : (∑ j, u j).act M ≤ N :=
   Finset.sum_induction u (·.act M ≤ N) (fun _ _ a b => (act_add_le ..).trans (sup_le a b)) (by simp) fun j _ => h j
 
@@ -139,10 +128,6 @@ theorem exists_blocks (t : T.Infinite) {m : α → ℝ} (p : ∀ j, 0 ≤ m j) (
   let ⟨π, o, s, r⟩ := exists_blocks_fin (K := K) t (fun j => p (e.symm j)) ((e.symm.sum_comp m).trans s)
   ⟨π ∘ e, ⟨⟨fun _ => o.proj _, o.mul.comp_of_injective e.injective⟩, fun _ => o.on _⟩, (e.sum_comp π).trans s, by simp [r]⟩
 
-theorem exists_blocks_le (t : T.Infinite) {m : α → ℝ} (p : ∀ j, 0 ≤ m j) (s : ∑ j, m j ≤ 1) : ∃ π : α → Bop K, Blocks T π ∧ ∀ j, (π j).rank = m j :=
-  let ⟨π, o, _, r⟩ := exists_blocks (K := K) t (m := fun j : Option α => j.elim (1 - ∑ j, m j) m) (Option.rec (sub_nonneg.2 s) p) (by simp)
-  ⟨π ∘ some, ⟨⟨fun _ => o.proj _, o.mul.comp_of_injective (Option.some_injective _)⟩, fun _ => o.on _⟩, fun _ => r _⟩
-
 theorem exists_retract_blocks {e π : α → Bop K} (p : Blocks S e) (q : Blocks S π) (c : S.Countable) (t : (T \ S).Infinite) (l : S ⊆ T)
     (r : ∀ j, Nat.card ι * (e j).rank ≤ Nat.card κ * (π j).rank) : ∃ u d, Retract (rep ι (∑ j, e j)) 1 u d ∧ On T u.graph ∧ On T d.graph ∧
       ∀ j, (rep κ (π j)).comp u = u.comp (rep ι (e j)) := by
@@ -161,51 +146,5 @@ theorem exists_retract_blocks {e π : α → Bop K} (p : Blocks S e) (q : Blocks
     split; exacts [‹i = j› ▸ congr($((h i).down_up) x), by rw [← a₄, b₁, ite_eq_right ‹_›, map_zero]]
   refine ⟨∑ j, u j, ∑ j, d j, ⟨sum_act_le fun j => (h j).1, sum_act_le fun j => (h j).2, ?_, rfl, ?_, ?_, rfl⟩, on_sum x, on_sum y, fun j => ?_⟩ <;>
     ext1 <;> simp [-RingHom.coe_comp, b₁, b₂, b₃, b₄]
-
-theorem exists_pack (ι : Type) [Finite ι] {k : ℕ} (t : T.Infinite) (l : Nat.card ι < k) : ∃ P : K.Map ι (Fin k) →+ K.Map Unit Unit,
-    (∀ x t, x.act (ball 0) ≤ ball t → (P x).act (ball 0) ≤ ball t) ∧ (∀ x S, On S x.graph → On (S ∪ T) (P x).graph) ∧
-    (∀ x (a : Bop K), a.On Tᶜ → P ((rep _ a).comp x) = (Bop.val a).comp (P x)) ∧
-    ∀ {β : Type} (s : Finset β) (x : β → K.Map ι (Fin k)) (t), (∀ j, On Tᶜ (x j).graph) → (∀ j, (x j).act (ball 0) ≲ ball 0) →
-      k * len (s.sup fun j => (P (x j)).act (ball 0)) (ball t) = len (s.sup fun j => (x j).act (ball 0)) (ball t) := by
-  have pos : (1 : ℝ) ≤ k := mod_cast by omega
-  obtain ⟨U, -, u, r⟩ := Bop.exists_proj_rank (K := K) (r := (k : ℝ)⁻¹) Set.countable_empty (by simp) (inv_le_one_of_one_le₀ pos)
-  have e : k * U.rank = 1 := by rw [r]; field_simp
-  clear r
-  wlog o : ∃ S ⊆ T, S.Countable ∧ (T \ S).Infinite ∧ U.On S generalizing U
-  · obtain ⟨R, c, o⟩ := U.exists_on
-    obtain ⟨S, s, n, a, b⟩ := exists_half t
-    obtain ⟨g, -, l⟩ := exists_perm_into (T := S) Set.countable_empty c (by simpa)
-    exact this (g • U) (u.perm g) (by simpa) ⟨S, s, n, b, (o.perm g).mono (l.trans (by simp))⟩
-  obtain ⟨S, s, c, t, o⟩ := o
-  obtain ⟨p, d, h, x, y⟩ := exists_retract_on (ι := Fin k) (κ := Unit) u .one c t s o .one (by simp [e])
-  replace o := o.mono s
-  obtain ⟨i⟩ : Nonempty (ι ↪ Fin k) := ⟨(Finite.equivFin ι).toEmbedding.trans (Fin.castLEEmb l.le)⟩
-  let w := (Lin.Map.ofMat (.pull i)).comp d
-  have W : w.act (ball 0) = (rep ι U).act (ball 0) := by
-    have : d.act (ball 0) = (rep _ U).act (ball 0) := le_antisymm (by grw [← h.left_down, act_comp, h.down_le]) (by grw [← h.down_up, act_comp, h.up_le])
-    rw [act_comp, this, ← act_comp]
-    refine congr(Lin.Map.act $(comp_diag (S := ∅) (Class.HasMap.ofMat _) (by sites)) _).trans ?_
-    rw [act_comp, act_ofMat, map_ball_of_section (.extend i) (by intros; ext; simp [i.injective])]; rfl
-  refine ⟨.mk' (fun x => p.comp (x.comp w)) fun _ _ => by ext1; simp, fun x t l => ?_, fun z S o => ?_, fun z a o => ?_, fun s z t O b => ?_⟩
-  · simpa [W] using act_le_ball_add h.up_le ((act_mono x (diag_act_le u.deep)).trans l)
-  · exact Class.HasMap.comp (On.inr x) (.comp (On.inl o) (.comp (.ofMat _) (On.inr y)))
-  · simpa [Lin.Map.comp_assoc] using congr(Lin.Map.comp $(comp_diag x o) (z.comp w))
-  set M := s.sup fun j => (z j).act (ball 0)
-  have B : M ≲ ball 0 := finsetSup_within_iff.2 fun j _ => b j
-  have L : Lies Tᶜ M := Finset.sup_induction (by sites) (fun _ _ _ _ => by sites) fun j _ => by have := O j; sites
-  have C (j) : (z j).act ((rep ι U).act (ball 0)) = (rep _ U).act ((z j).act (ball 0)) := by
-    simpa using congr(Lin.Map.act $(comp_diag (x := U) (O j) (by simpa)) (ball 0))
-  have A : (rep _ U).act M ≤ M := by
-    rw [act_finsetSup]; exact Finset.sup_mono_fun fun j _ => C j ▸ act_mono _ (diag_act_le u.deep)
-  have E : (rep _ U).act M = M ⊓ (sub (Bop.val U).range).pow _ := by
-    rw [show (sub (Bop.val U).range).pow (Fin k) = (rep _ U).act (Lin.Sub.pow _ (sub ⊤)) by rw [rep_act, act_sub]]
-    refine (le_inf A (act_mono _ (by simp))).antisymm fun v m => (mem_act _).2 ⟨v, m.1, ?_⟩
-    obtain ⟨v, -, rfl⟩ := (mem_act _).1 m.2
-    simpa using congr(sub.onMap (rep (Fin k) $u.idem) v)
-  calc _ = k * len (p.act ((rep _ U).act M)) (ball t) := by simp only [M, act_finsetSup, AddMonoidHom.mk'_apply, act_comp _ p, act_comp w, W, C]
-    _ = _ := by
-      rw [len_act_ball h.up_le h.down_le (by rw [← act_comp, h.down_up, ← act_mul, ← map_mul, u.idem]) ((Within.of_le A).trans B), E,
-        Hall.len_inf_pow M (ball t), ← mul_assoc]
-      exact (congrArg (· * _) e).trans (one_mul _)
 
 end SteinbergForms.Filling.Limit

@@ -97,10 +97,6 @@ lemma isEllSequence'_id : IsEllSequence' id :=
 
 variable {W}
 
-lemma IsEllSequence'.smul (h : IsEllSequence' W) (x : R) : IsEllSequence' (x • W) :=
-  fun m n r => by
-    linear_combination (norm := (simp_rw [Pi.smul_apply, smul_eq_mul]; ring1)) x ^ 4 * h m n r
-
 end IsEllDivSequence430
 
 

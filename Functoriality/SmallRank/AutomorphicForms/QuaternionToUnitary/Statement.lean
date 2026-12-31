@@ -83,10 +83,6 @@ def WeightTwoTotallyRealBaseChangeCuspidal : Prop := ∀ (F K : Fld) [NumberFiel
     (∀ w, (π.loc (AutomorphicTensorProduct.und h w)).Sph → (π'.loc w).Sph ∧
       AutomorphicTensorProduct.sat (π'.loc w) = (AutomorphicTensorProduct.sat (π.loc (AutomorphicTensorProduct.und h w))).map (· ^ AutomorphicTensorProduct.fd h w)) ∧
     ∀ v w e, BaseChangeAndInduction.IsSplitCompletionIso (AutomorphicRepresentationsGL.incl h) v w e → AutomorphicTensorProduct.localComponentClass π' w = BaseChangeAndInduction.pull e.symm.toRingHom (AutomorphicTensorProduct.localComponentClass π v)
-def QuaternionBaseChange : Prop := ∀ (F K : Fld) [NumberField F] [IsTotallyReal F] [NumberField K] [IsTotallyReal K] (h : F ≤ K)
-  (Q : Quat F) (Q' : Quat K), 1 < Module.finrank ℚ F → ∀ σ, Const Q.Γ σ → ¬ FactorsThroughDet σ →
-  ∃ σ' π π', Const Q'.Γ σ' ∧ ¬ FactorsThroughDet σ' ∧ ∃ (hπ : IsJacquetLanglandsTransfer σ π) (hπ' : IsJacquetLanglandsTransfer σ' π'),
-    TotallyRealAndCMFunctoriality.IsRes h (TotallyRealAndCMFunctoriality.cuspidalLocalParameters (uc π hπ.1.1)) (TotallyRealAndCMFunctoriality.cuspidalLocalParameters (uc π' hπ'.1.1))
 end QuaternionJacquetLanglands
 end
 end

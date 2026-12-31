@@ -23,8 +23,6 @@ theorem canonicalLift_mem_liftedRadical {u} (h : u ∈ localUnipotentRadicalSp v
 theorem liftedRadical_le_liftedParabolic : LiftedRadical M lam ≤ PP M lam := fun _ h => uSp_le _ h.1
 theorem conj_mem_VV_of_mem_PP {p x} (hp : p ∈ PP M lam) (h : x ∈ LiftedRadical M lam) : p * x * p⁻¹ ∈ LiftedRadical M lam :=
   ⟨by simpa using u_conj hp h.1, can_conj M p h.2⟩
-theorem canonicalLift_conj {u} (h : u ∈ localUnipotentRadicalSp v lam) (y : M.G) : can M (M.pr y * u * (M.pr y)⁻¹) = y * can M u * y⁻¹ := by
-  rw [← can_eq M (can_conj M y (canonicalLift_mem_liftedRadical h).2)]; simp [pr_can_eq_of_mem_uSp h]
 variable (M) in
 def mp (lam : Fin n → ℤ) (x : M.G) : M.G := x * (can M ((pj lam (M.pr x))⁻¹ * M.pr x))⁻¹
 theorem proj_liftedLeviProjection {x} (h : x ∈ PP M lam) : M.pr (mp M lam x) = pj lam (M.pr x) := by
@@ -56,15 +54,6 @@ theorem isGam_central_mul {x c} (h : IsGam M x c) : IsGam M (M.zz * x) (-c) := b
   · exact ⟨a, .inr ⟨rfl, rfl⟩⟩
   · exact ⟨a, .inl ⟨by rw [← mul_assoc, M.central_mul_self, one_mul], neg_neg _⟩⟩
 theorem gam_one : IsGam M 1 1 := gam_can M (one_mem (LiftedRadical M 0)).2 (a := 1) (by simp)
-theorem comm_lift {x y a b} (ha : M.pr x = mS a) (hb : M.pr y = mS b) (h : M.pr x * M.pr y = M.pr y * M.pr x) :
-    x * y = y * x := by
-  obtain ⟨c, hc⟩ := exists_gam M ha
-  obtain ⟨c', hc'⟩ := exists_gam M hb
-  refine (M.eq_or_eq_central_mul_of_proj_eq (by simpa using h)).resolve_right fun e => ?_
-  have := gam_unique M (gam_mul M hc hc') (e ▸ isGam_central_mul (gam_mul M hc' hc))
-  have h2 : c * c' = 0 := by linear_combination this / 2
-  have := congrArg norm h2
-  simp [gam_norm M hc, gam_norm M hc'] at this
 variable (M 𝔣) in
 def E (l : 𝔣.Ch) (z : 𝔣.Z) (x : M.G) : Module.End ℂ 𝔣.Y :=
   (gam M (𝔣.up l) x * ch 𝔣 (z + 𝔣.rhoL l) (M.pr x)) • dl 𝔣 (bl 𝔣 (M.pr x))
@@ -90,11 +79,6 @@ theorem inducingRep_leviLift (hl : 𝔣.Reg l) (z) {b p} (h : 𝔣.β.HasLeviCom
   have : gam M (𝔣.up l) (M.mt p) = M.γψ p.val.det := gam_eq (by
     rw [mp_lev (M.proj_auxMap_eq p ▸ mS_mem_leviSp_of_blockDiagonal h' l)]; exact isGam_leviLift_weilIndex_det M p)
   simp only [E, this, M.proj_auxMap_eq, ch_eq_prod_norm_det_bl_cpow hl (leviSp_le _ (mS_mem_leviSp_of_blockDiagonal h' l)), bl_mS_eq_of_inQ h]; rfl
-variable (M) in
-def CoverInducingRepresentation (hl : 𝔣.Reg l) (z : 𝔣.Z) : Representation ℂ (PP M (𝔣.up l)) 𝔣.Y where
-  toFun x := E M 𝔣 l z x.1
-  map_one' := E_u hl z (one_mem _)
-  map_mul' x y := E_mul hl z x.2 y.2
 theorem gluedSection_iff (hl : 𝔣.Reg l) {z f} : IsGenuineInducedSection M 𝔣 l z f ↔ IsOpen {k : M.K' | ∀ x, f (x * M.s k) = f x} ∧
     ∀ p ∈ PP M (𝔣.up l), ∀ g, f (p * g) = E M 𝔣 l z p (f g) := by
   constructor
@@ -143,7 +127,4 @@ theorem flat_eq (hl : 𝔣.Reg l) {f} (h : IsFlatGenuineSection M 𝔣 l f) (z z
     f z x = ht 𝔣 l (z - z₀) (M.pr x) • f z₀ x :=
   congrFun (gluedSection_ext hl (h.1 z) ((flat_tw hl (h.1 z₀)).1 z) fun x hx => by
     simp [ht_one hl _ hx, h.2 z z₀ x hx]) x
-theorem gSec_rt_of_gSec (hl : 𝔣.Reg l) {z f} (h : IsGenuineInducedSection M 𝔣 l z f) (x) : IsGenuineInducedSection M 𝔣 l z (rt x f) := by
-  rw [gluedSection_iff hl] at h ⊢
-  exact ⟨LA.isOpen_stabilizer_rightTranslate M h.1 x, fun p hp g => by simp only [rt, mul_assoc, h.2 p hp]⟩
 end SymplecticTransfer.G4

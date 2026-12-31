@@ -32,64 +32,9 @@ structure Params (F : Type) [Field F] [NumberField F] (n : ℕ) (P : Type) [Topo
 def Params.parameterSizeBound {n : ℕ} {P : Type} [TopologicalSpace P] (pa : Params F n P) (p : P) : ℝ :=
   gnorm (pa.g p) + pa.u p + (pa.u p)⁻¹
 
-structure Psi (S : Finset (FinitePrime F)) where
-  α : RPl F → ℝ
-  ψS : AddChar ((v : S) → v.1.adicCompletion F) Circle
-  η : ℝ
-  η_pos : 0 < η
-  triv : ∀ x, (∀ v, ‖x v‖ ≤ η) → ψS x = 1
-def Psi.R {S : Finset (FinitePrime F)} (ψ : Psi S) (x₁ : RPl F → ℝ)
-    (x₂ : (v : S) → v.1.adicCompletion F) : ℂ :=
-  Complex.exp (2 * Real.pi * Complex.I * (∑ σ, ψ.α σ * x₁ σ : ℝ)) * (ψ.ψS x₂ : ℂ)
-def Psi.f {S : Finset (FinitePrime F)} (ψ : Psi S) (q : F) : ℂ :=
-  (ψ.R (fun σ => σ q) fun v => FinitePlace.embedding v.1 q)⁻¹
-def Psi.Good {S : Finset (FinitePrime F)} (ψ : Psi S) : Prop :=
-  (∀ q ∈ SIntegerRing₂ S, ψ.f q = 1) ∧
-    ∃ e : 𝓞 F, PrimeTo S e ∧ ∀ x : F, (∀ q ∈ SIntegerRing₂ S, ψ.f (x * q) = 1) → (e : F) * x ∈ SIntegerRing₂ S
-
 def IsPrimeToExceptionalSet (S : Finset (FinitePrime F)) (T : ℕ) : Prop := PrimeTo S (T : 𝓞 F)
 
 variable {S : Finset (FinitePrime F)} {n : ℕ} {𝓛 P : Type} [TopologicalSpace P]
-
-def cellHeightBound (fr : Frames S n 𝓛) (pa : Params F n P) (L : 𝓛) (T : ℕ) (𝔮 : Ideal (𝓞 F)) (p : P) : ℝ :=
-  htH (fr.c L) (fr.c' L) * (T : ℝ) ^ Module.finrank ℚ F * Ideal.absNorm 𝔮 * gnorm (pa.g p)
-
-def Lemma42 (fr : Frames S n 𝓛) (pa : Params F n P) (e ς b : ℝ)
-    (cf : 𝓛 → ℕ → (Fin n → F) → P → ℂ) : Prop :=
-  (∀ L T y, IsPrimeToExceptionalSet S T → Continuous (cf L T y)) ∧
-  (∃ Cs : ℝ, ∀ L T y p, IsPrimeToExceptionalSet S T → cf L T y p ≠ 0 → y ≠ 0 ∧ ∀ v ∈ S, ∀ i, finitePlaceAbs₂ v (y i) ≤ Cs) ∧
-  ∀ A' : ℝ, 0 ≤ A' → ∃ C : ℝ, ∀ L T (𝔮 : Ideal (𝓞 F)) y p, IsPrimeToExceptionalSet S T → 𝔮 ≠ ⊥ →
-    (∀ a ∈ 𝔮, ∀ i, (a : F) * y i ∈ SIntegerRing₂ S) →
-    ‖cf L T y p‖ ≤ C * ((pa.u p / (T : ℝ) ^ (n * Module.finrank ℚ F)) ^ e /
-        htT (fr.c L) (fr.c' L) T (pa.g p)) ^ ς * cellHeightBound fr pa L T 𝔮 p ^ b *
-      archimedeanBracket (fr.c L) (fr.c' L) T (pa.g p) y ^ (-A')
-
-def FrameIndicatorProperties (fr : Frames S n 𝓛) (aA : 𝓛 → (Fin n → F) → 𝓞 F → (Fin n → F) → ℂ) : Prop :=
-  (∀ r' N y, PrimeTo S N → ((∀ i, ∃ z ∈ SIntegerRing₂ S, y i = r' i + N * z) → aA fr.X r' N y = 1) ∧
-    (¬(∀ i, ∃ z ∈ SIntegerRing₂ S, y i = r' i + N * z) → aA fr.X r' N y = 0)) ∧
-  ∃ (e₀ : 𝓞 F) (C : ℝ), PrimeTo S e₀ ∧ ∀ L r' (N N' : 𝓞 F) y, PrimeTo S N → PrimeTo S N' →
-    N ∣ N' → (∀ i, (N' : F) * r' i ∈ SIntegerRing₂ S) →
-    (aA L r' N y ≠ 0 → ∀ i, (e₀ : F) * N' * y i ∈ SIntegerRing₂ S) ∧
-      ‖aA L r' N y‖ ≤ C * (nrm N' / nrm N) ^ ((n : ℝ) / 2)
-
-def gauss (ψ : Psi S) (β : Matrix (Fin n) (Fin n) F) (r' : Fin n → F) (N : 𝓞 F)
-    (y : Fin n → F) : ℂ :=
-  ((nrm N : ℂ) ^ n)⁻¹ * mean fun z : Fin n → 𝓞 F =>
-    ψ.f ((fun i => r' i + N * z i) ⬝ᵥ (β *ᵥ fun i => r' i + N * z i) / 2 +
-      (fun i => r' i + N * z i) ⬝ᵥ y)
-
-def BasicIdentity (fr : Frames S n 𝓛) (ψ : Psi S) (b₀ : ℝ)
-    (aA : 𝓛 → (Fin n → F) → 𝓞 F → (Fin n → F) → ℂ)
-    (cA cB : 𝓛 → ℕ → (Fin n → F) → P → ℂ) : Prop :=
-  (∃ (γ₀ : ℂ) (μ : 𝓛 → (Fin n → F) → ℂ), (∀ L y, ‖μ L y‖ = 1) ∧
-    ∀ T r' N p, IsPrimeToExceptionalSet S T → PrimeTo S N →
-      ∑' Ly : 𝓛 × (Fin n → F), aA Ly.1 r' N Ly.2 * cA Ly.1 T Ly.2 p =
-      ∑' Ly : {L // (fr.c L).det ≠ 0} × (Fin n → F),
-        γ₀ * gauss ψ ((fr.c Ly.1)⁻¹ * fr.c' Ly.1) r' N Ly.2 *
-          (μ Ly.1 Ly.2 * (finiteAbsOutside S (fr.c Ly.1).det ^ (-(1 / 2) : ℝ) : ℝ) *
-            cB Ly.1 T (-(fr.c Ly.1 *ᵥ Ly.2)) p)) ∧
-  ∃ ϱ' : ℕ → ℂ, ∀ T, IsPrimeToExceptionalSet S T → ‖ϱ' T‖ ≤ ((T : ℝ) ^ Module.finrank ℚ F) ^ (n * b₀) ∧
-    ∀ r p, cA fr.X 1 r p = ϱ' T * cA fr.X T (fun i => r i / T) p
 
 structure Series (F : Type) [Field F] (n : ℕ) (𝓛 P : Type) where
   reps : Set (Matrix (Fin n) (Fin n) F)
@@ -127,14 +72,4 @@ structure Series.Bounds (se : Series F n 𝓛 P) (fr : Frames S n 𝓛) (pa : Pa
           (realTorusAbs (fr.c L) (fr.c' L) T (pa.g p) σ a i)⁻¹ ^ κ' *
         if i.1 + 1 = n then (1 + realTorusAbs (fr.c L) (fr.c' L) T (pa.g p) σ a i) ^ (-A') else 1)
 
-def CellEstimateTheorem : Prop :=
-  ∀ (n d n₀ : ℕ) (b₀ b₁ : ℝ), 1 ≤ n → 0 ≤ b₀ → 0 ≤ b₁ →
-    ∃ ς₀ : ℝ, ∀ ς ≥ ς₀, ∃ κ₀ M : ℝ, ∀ κ' ≥ κ₀,
-      ∀ (F : Type) [Field F] [NumberField F] [IsTotallyReal F] (S : Finset (FinitePrime F)),
-        Module.finrank ℚ F = d → S.card = n₀ →
-        ∀ (𝓛 P : Type) [TopologicalSpace P] (fr : Frames S n 𝓛) (pa : Params F n P) (ψ : Psi S)
-          (aA : 𝓛 → (Fin n → F) → 𝓞 F → (Fin n → F) → ℂ) (sA sB : Series F n 𝓛 P),
-          ψ.Good → FrameIndicatorProperties fr aA → sA.Bounds fr pa b₁ κ' → sB.Bounds fr pa b₁ κ' →
-          BasicIdentity fr ψ b₀ aA (sA.coef S pa 1 ς) (sB.coef S pa (-1) ς) →
-          Prop46 S n pa.parameterSizeBound (sA.coef S pa 1 ς fr.X 1) M
 end CellEstimates

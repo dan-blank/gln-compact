@@ -21,109 +21,9 @@ noncomputable section
 namespace AbelianSurfaceModularity
 namespace GroupObjectPullbackPoints
 
-section Tr
-variable {S' S : Scheme.{0}} (w : S' ⟶ S) (M : Over S) [MonObj M]
-
-def tr {T : Over S'} (a : T ⟶ (Over.pullback w).obj M) : Over.mk (T.hom ≫ w) ⟶ M :=
-  Over.homMk (a.left ≫ pullback.fst M.hom w) (by
-    have h := Over.w a
-    simp only [Over.mk_hom, Category.assoc, pullback.condition]
-    rw [← Category.assoc]
-    exact congrArg (· ≫ w) h)
-
-theorem tr_mul {T : Over S'} (a b : T ⟶ (Over.pullback w).obj M) :
-    tr w M (a * b) = tr w M a * tr w M b := by
-  apply Over.OverMorphism.ext
-  rw [Hom.mul_def, Hom.mul_def, Functor.obj.μ_def]
-  have key : (lift a b).left ≫ (LaxMonoidal.μ (Over.pullback w) M M).left ≫
-      pullback.fst (M ⊗ M).hom w = (lift (tr w M a) (tr w M b)).left := by
-    apply pullback.hom_ext
-    · simp only [Category.assoc, Over.lift_left]
-      erw [Over.μ_pullback_left_fst_fst]
-      simp only [tr, Over.homMk_left]
-      erw [pullback.lift_fst_assoc, pullback.lift_fst]
-    · simp only [Category.assoc, Over.lift_left]
-      erw [Over.μ_pullback_left_fst_snd]
-      simp only [tr, Over.homMk_left]
-      erw [pullback.lift_snd_assoc, pullback.lift_snd]
-  have hm : ((Over.pullback w).map μ[M]).left ≫ pullback.fst M.hom w = pullback.fst (M ⊗ M).hom w ≫ μ[M].left :=
-    pullback.lift_fst _ _ _
-  change ((lift a b).left ≫ (LaxMonoidal.μ (Over.pullback w) M M).left ≫ ((Over.pullback w).map μ[M]).left) ≫ _ =
-    (lift (tr w M a) (tr w M b)).left ≫ μ[M].left
-  rw [← key]
-  simp only [Category.assoc, hm]
-end Tr
-
-theorem isMonHom_of {P A : Over (Spec (.of ℚ))} [MonObj P] [GrpObj A] (f : P ⟶ A)
-    (h : ∀ (T : Over (Spec (.of ℚ))) (a b : T ⟶ P), (a * b) ≫ f = (a ≫ f) * (b ≫ f)) : IsMonHom f where
-  one_hom := by
-    have h1 := h _ (1 : 𝟙_ _ ⟶ P) 1
-    rw [mul_one, left_eq_mul] at h1
-    simpa [Hom.one_def] using h1
-  mul_hom := by
-    have h1 := h _ (fst P P) (snd P P)
-    rw [Hom.mul_def, Hom.mul_def, lift_fst_snd, Category.id_comp, lift_fst_comp_snd_comp] at h1
-    exact h1
-end GroupObjectPullbackPoints
-end AbelianSurfaceModularity
-end
-end
-section
-open CategoryTheory Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
-open CategoryTheory.CartesianMonoidalCategory CategoryTheory.Functor
-open scoped MonObj Obj MonoidalCategory
-noncomputable section
-namespace AbelianSurfaceModularity
-namespace GroupObjectPullbackPoints
-
 @[reducible] def gr (A : Over (Spec (.of ℚ))) [GrpObj A] : GrpObj (Over.mk A.hom) := ‹GrpObj A›
 attribute [local instance] gr
 
-theorem good_aux (A : Over (Spec (.of ℚ))) [GrpObj A] (v : RamanujanSelberg.Pl ℚ) {R : Type} [CommRing R] [Algebra R ℚ]
-    {X₀ : Scheme.{0}} {f₀ : X₀ ⟶ Spec (.of R)} (L₀ : RelativeGroupLaw R f₀) {π : A.left ⟶ X₀}
-    (hπ : IsPullback π A.hom f₀ (Spec.map (CommRingCat.ofHom (algebraMap R ℚ))))
-    (hs : SmoothOfRelativeDimension 2 f₀) (hp : IsProper f₀) (hc : GeometricallyConnected f₀)
-    (hm : ∀ {T' : Scheme.{0}} (t : T' ⟶ Spec (.of ℚ)) (x y : SchemeHomOver t A.hom),
-      ((relativeGroupLawOfGrpObj ℚ A.hom).mul t x y).1 ≫ π =
-        (L₀.mul (t ≫ Spec.map (CommRingCat.ofHom (algebraMap R ℚ)))
-          ⟨x.1 ≫ π, by rw [Category.assoc, hπ.w, ← Category.assoc, x.2]⟩
-          ⟨y.1 ≫ π, by rw [Category.assoc, hπ.w, ← Category.assoc, y.2]⟩).1)
-    (φ : R →+* IntegersLocalizedAtPrime v) (hφ : (algebraMap (IntegersLocalizedAtPrime v) ℚ).comp φ = algebraMap R ℚ) : Good A v := by
-  obtain ⟨g, hg, -, -⟩ := L₀.exists_grpObj_eq
-  let := g
-  let j : Spec (.of (IntegersLocalizedAtPrime v)) ⟶ Spec (.of R) := Spec.map (CommRingCat.ofHom φ)
-  let w : Spec (.of ℚ) ⟶ Spec (.of (IntegersLocalizedAtPrime v)) := Spec.map (CommRingCat.ofHom (algebraMap (IntegersLocalizedAtPrime v) ℚ))
-  have hj : w ≫ j = Spec.map (CommRingCat.ofHom (algebraMap R ℚ)) := by
-    rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, hφ]
-  have h1 : IsPullback (pullback.fst (pullback.snd f₀ j) w ≫ pullback.fst f₀ j) (pullback.snd (pullback.snd f₀ j) w) f₀
-      (Spec.map (CommRingCat.ofHom (algebraMap R ℚ))) :=
-    hj ▸ (IsPullback.of_hasPullback _ _).paste_horiz (IsPullback.of_hasPullback _ _)
-  let e' := h1.isoIsPullback _ _ hπ
-  have e1 : e'.hom ≫ π = pullback.fst (pullback.snd f₀ j) w ≫ pullback.fst f₀ j := h1.isoIsPullback_hom_fst _ _ hπ
-  have e2 : e'.hom ≫ A.hom = pullback.snd (pullback.snd f₀ j) w := h1.isoIsPullback_hom_snd _ _ hπ
-  let e : (Over.pullback w).obj ((Over.pullback j).obj (Over.mk f₀)) ≅ A := Over.isoMk e' e2
-  have hst := smoothOfRelativeDimension_isStableUnderBaseChange (n := 2)
-  refine ⟨(Over.pullback j).obj (Over.mk f₀), inferInstance, MorphismProperty.of_isPullback (.of_hasPullback f₀ j) hs,
-    inferInstanceAs (IsProper (pullback.snd f₀ j)), inferInstanceAs (GeometricallyConnected (pullback.snd f₀ j)), e, ?_⟩
-  apply isMonHom_of
-  intro T a b
-  apply Over.OverMorphism.ext
-  apply hπ.hom_ext
-  · have k1 : tr j (Over.mk f₀) (tr w _ (a * b)) = tr j (Over.mk f₀) (tr w _ a) * tr j (Over.mk f₀) (tr w _ b) := by
-      rw [tr_mul, tr_mul]
-    have k4 := congrArg Subtype.val (hg ((T.hom ≫ w) ≫ j) (tr j (Over.mk f₀) (tr w _ a)) (tr j (Over.mk f₀) (tr w _ b)))
-    have k3 := hm T.hom ⟨(a ≫ e.hom).left, by simpa using Over.w (a ≫ e.hom)⟩
-      ⟨(b ≫ e.hom).left, by simpa using Over.w (b ≫ e.hom)⟩
-    have k5 : ∀ c : T ⟶ (Over.pullback w).obj ((Over.pullback j).obj (Over.mk f₀)),
-        (c ≫ e.hom).left ≫ π = (tr j (Over.mk f₀) (tr w _ c)).left := fun c => by
-      change (c.left ≫ e'.hom) ≫ π = (c.left ≫ pullback.fst _ _) ≫ pullback.fst _ _
-      rw [Category.assoc, e1, Category.assoc]
-      rfl
-    refine (k5 _).trans ?_
-    rw [k1, Hom.mul_def]
-    refine k4.trans (.trans ?_ k3.symm)
-    exact AbelianVarietySpreadingOut.mul_congr L₀ (by rw [Category.assoc, hj]) _ _ _ _ (k5 a).symm (k5 b).symm
-  · rw [Over.w, Over.w]
 end GroupObjectPullbackPoints
 end AbelianSurfaceModularity
 end
@@ -834,44 +734,6 @@ end AbelianSurfaceModularity
 end
 end
 section
-open scoped Matrix Pointwise Classical
-open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing NumberField
-open AutomorphicRepresentationsGL (Cusp)
-open PolarisedDeformation (Sph UnramifiedWithFrobeniusCharpoly)
-open EllipticTateModule (IsOpenKernelHom IsEllipticCurveOver GoodAt TorIso Cen E₁ IsValuationRingOf SplC)
-open EllipticTateModule (ez)
-noncomputable section
-namespace TotallyRealModularity.AbelianSurfaceAuxiliary
-def HoldsAtPlacesOver (p : ℕ) (q : Ideal Zb → Prop) : Prop := ∀ P : Ideal Zb, P.IsMaximal → (p : Zb) ∈ P → q P
-def IsRelativelyUnramifiedAt (p : ℕ) (F K : Fld) : Prop := HoldsAtPlacesOver p fun P => Ine P ⊓ Gal F ≤ Gal K
-def CurveP : Prop := ∃ C : ℕ, ∀ (l : ℕ) [Fact l.Prime] (p : ℕ) (F : Fld) (r : Rep 2 (ZMod l)), C < l → p.Prime → l ≠ p →
-    TR F → UnramIn l F → IsOpenKernelHom (Gal F) r → (∀ g ∈ Gal F, (r g).val.det = eb l g) → IsPotentiallyPeuRamifiee F r → HoldsAtPlacesOver p (fun P => Unram F P r)
-    → ∃ (k : Fld) (A : WeierstrassCurve Qb), GalOver F k ∧ TR k ∧ UnramIn l k ∧ IsRelativelyUnramifiedAt p F k ∧ IsEllipticCurveOver k A ∧ TorIso k (Gal k) A
-    r ∧ HoldsAtPlacesOver l (fun P => ∃ a, GoodAt k A P a) ∧ HoldsAtPlacesOver p fun P => ∃ a, GoodAt k A P a
-def SolubleTowerTwoPrimes : Prop := ∀ (l p : ℕ) (F F' N₀ : Fld) (U : Set (Ideal Zb)) (B : Finset ℕ), l.Prime → p.Prime → l ≠ 2 → TR F' →
-    GalOver F F' → UnramIn l F' → FiniteDimensional ℚ N₀ → (∀ P ∈ U, P.IsMaximal ∧ (l : Zb) ∉ P ∧ (p : Zb) ∉ P ∧ ¬ Off B
-    P) → (∀ P ∈ U, ∀ g ∈ Gal F, g • P ∈ U) → ∃ K E₀ : Fld, GalOver F K ∧ F' ≤ K ∧ IsAdmissibleBasePair K E₀ ∧ UnramIn l K ∧ SplC l E₀ ∧
-    SplC p E₀ ∧ HoldsAtPlacesOver p (fun P => loc F' P ≤ Gal K) ∧ ∀ P ∈ U, loc K P ≤ Gal N₀ ⊓ Gal E₀
-def ResidualPotentialModularityAtP : Prop := ∃ C : ℕ, ∀ (l : ℕ) [Fact l.Prime] (p : ℕ) (F N₀ : Fld) (ι : Ql l ≃+* ℂ) (r : Rep 2 (ZMod l)) (B₀ :
-    Finset ℕ), p.Prime → l ≠ p → TR F → C < l → UnramIn l F → IsBigResidualCyclotomicDet F r → IsPotentiallyPeuRamifiee F r → HoldsAtPlacesOver p (fun P => Unram F P r) → l ∉
-    B₀ → p ∉ B₀ → FiniteDimensional ℚ N₀ → ∃ (K E₀ : Fld) (_ : NumberField K) (U : Set (Ideal Zb)) (π : Cusp K (Fin 2)),
-    PotentialModularityDatum ι F K E₀ U r π ∧ (∀ P : Ideal Zb, P.IsMaximal → ¬ Off B₀ P → P ∈ U) ∧ (∀ P ∈ U, loc K P ≤ Gal N₀) ∧ IsRelativelyUnramifiedAt p F K ∧
-    SplC p E₀ ∧ HoldsAtPlacesOver p (· ∉ U)
-def PotentialModularityLiftAtP : Prop := ∃ C : ℕ, ∀ (l : ℕ) [Fact l.Prime] (p : ℕ) (F : Fld) (ι : Ql l ≃+* ℂ) (R : Rep 2 (Ol l)) (r : Rep 2
-    (ZMod l)), p.Prime → l ≠ p → TR F → C < l → UnramIn l F → CrystallineLiftDatum F R r → IsPotentiallyPeuRamifiee F r → HoldsAtPlacesOver p (fun P => Unram F P R) → ∃
-    (K E₀ : Fld) (_ : NumberField K) (π : Cusp K (Fin 2)), GalOver F K ∧ TR K ∧ ImaginaryQuadratic E₀ ∧ IsRelativelyUnramifiedAt p F K ∧ SplC p E₀ ∧ Irr (Gal
-    (K ⊔ E₀)) (red R) ∧ QuaternionJacquetLanglands.IsWeightTwo π ∧ AtS ι E₀ π R ∧ HoldsAtPlacesOver p (Sph π)
-def Down : Prop := ∀ (l : ℕ) [Fact l.Prime] (p : ℕ) (F K E₀ : Fld) [NumberField F] [NumberField K] (ι : Ql l ≃+* ℂ) (R :
-    Rep 2 (Ol l)) (π : Cusp F (Fin 2)) (π' : Cusp K (Fin 2)), TR F → TR K → GalOver F K → ImaginaryQuadratic E₀ → IsRelativelyUnramifiedAt p F K → SplC p E₀
-    → IsRep (Gal F) R → Irr (Gal (K ⊔ E₀)) (red R) → QuaternionJacquetLanglands.IsWeightTwo π → QuaternionJacquetLanglands.IsWeightTwo π' → (∃ B : Finset ℕ, ∀ P hP, Off B P → Sph π P ∧
-    UnramifiedWithFrobeniusCharpoly ι F P R (hp2 π P hP)) → AtS ι E₀ π' R → HoldsAtPlacesOver p (Sph π') → HoldsAtPlacesOver p (Sph π)
-def Par : Prop := ∀ (l : ℕ) [Fact l.Prime] (F : Fld) [NumberField F] (ι : Ql l ≃+* ℂ) (R : Rep 2 (Ol l)) (π : Cusp F
-    (Fin 2)), TR F → IsRep (Gal F) R → Irr (Gal F) (red R) → QuaternionJacquetLanglands.IsWeightTwo π → (∃ B : Finset ℕ, ∀ P hP, Off B P → Sph π P ∧
-    UnramifiedWithFrobeniusCharpoly ι F P R (hp2 π P hP)) → ∀ P hP, (l : Zb) ∉ P → Sph π P → UnramifiedWithFrobeniusCharpoly ι F P R (hp2 π P hP)
-end TotallyRealModularity.AbelianSurfaceAuxiliary
-end
-end
-section
 open CharactersWithLocalConditions AutomorphyLiftingStatement Polynomial NumberField
 open EllipticTateModule (IsOpenKernelHom ez um IsComplexConjugation₄ SplC normOfPlaceUnder IsQuadraticExtensionFld Full)
 open scoped Classical Matrix Pointwise
@@ -1257,49 +1119,6 @@ theorem quadraticInductionModularExact_of (h1 : T.M1c) (hS : T.ModularSumInducti
     rwa [ci] at this
   rw [iR_val_eq_mI, mI_eq_diagonal_of_mem_Gal gF, e1, e2, Units.val_one, ← Matrix.one_fin_two, Matrix.charpoly_one]
   simp
-end AbelianSurfaceModularity
-end
-end
-section
-open CategoryTheory Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian NumberField
-noncomputable section
-namespace AbelianSurfaceModularity
-namespace GroupObjectPullbackPoints
-
-abbrev W (v : RamanujanSelberg.Pl ℚ) : Subalgebra (𝓞 ℚ) ℚ :=
-  Localization.subalgebra.ofField ℚ v.asIdeal.primeCompl v.asIdeal.primeCompl_le_nonZeroDivisors
-
-theorem fg_le (T : Subalgebra ℤ ℚ) (hT : T.FG) : ∃ N : ℕ, N ≠ 0 ∧ ∀ v : RamanujanSelberg.Pl ℚ, (N : 𝓞 ℚ) ∉ v.asIdeal →
-    ∀ x ∈ T, x ∈ W v := by
-  obtain ⟨s, rfl⟩ := hT
-  refine ⟨∏ x ∈ s, x.den, Finset.prod_ne_zero_iff.2 fun x _ => x.den_ne_zero, fun v hv x hx => ?_⟩
-  have hle : Algebra.adjoin ℤ (s : Set ℚ) ≤ (W v).restrictScalars ℤ := Algebra.adjoin_le fun y hy => by
-    have hd : (y.den : 𝓞 ℚ) ∉ v.asIdeal := fun h => hv (Ideal.mem_of_dvd _
-      (Nat.cast_dvd_cast (Finset.dvd_prod_of_mem (fun z : ℚ => z.den) hy)) h)
-    change ∃ (a b : 𝓞 ℚ) (_ : b ∈ v.asIdeal.primeCompl), y = algebraMap _ ℚ a * (algebraMap _ ℚ b)⁻¹
-    refine ⟨(y.num : 𝓞 ℚ), (y.den : 𝓞 ℚ), hd, ?_⟩
-    simp [← div_eq_mul_inv, Rat.num_div_den]
-  exact hle hx
-
-theorem fin_of (N : ℕ) (hN : N ≠ 0) : {v : RamanujanSelberg.Pl ℚ | (N : 𝓞 ℚ) ∈ v.asIdeal}.Finite := by
-  have h0 : Ideal.span {(N : 𝓞 ℚ)} ≠ ⊥ := by simpa using hN
-  refine (Ideal.finite_factors h0).subset fun v hv => ?_
-  simpa [Ideal.dvd_span_singleton] using hv
-end GroupObjectPullbackPoints
-attribute [local instance] GroupObjectPullbackPoints.gr
-
-theorem finb : T.BadPrimesFinite := by
-  intro A _ hP
-  have hA := proj A hP.smooth hP.connected hP.proper
-  obtain ⟨T, hfg, -, X₀, f₀, L₀, π, hπ, hb, hgc, -, hm⟩ :=
-    RelativeGroupLaw.exists_fg_subalgebra_abelianSchemePropertyBundle_isPullback_of_isNoetherianRing (A₀ := ℤ)
-      (relativeGroupLawOfGrpObj ℚ A.hom) (SystemToSurfaceStatement.bundle hA) ∅
-  obtain ⟨x, -⟩ := ((SystemToSurfaceStatement.bundle hA).connectedFibres (⟨⊥, Ideal.isPrime_bot⟩ : PrimeSpectrum ℚ)).nonempty
-  obtain ⟨N, hN, h⟩ := GroupObjectPullbackPoints.fg_le T hfg
-  refine (GroupObjectPullbackPoints.fin_of N hN).subset fun v hv => ?_
-  by_contra hn
-  exact hv (GroupObjectPullbackPoints.good_aux A v L₀ hπ (AbelianVarietySpreadingOut.relDim hπ hb x 2 hP.smooth) hb.proper hgc (fun t x y => hm t x y)
-    (RingHom.codRestrict (algebraMap T ℚ) (GroupObjectPullbackPoints.W v) fun y => h v hn _ y.2) rfl)
 end AbelianSurfaceModularity
 end
 end

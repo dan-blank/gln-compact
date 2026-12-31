@@ -34,8 +34,6 @@ theorem frob_eq (hs : Smooth π) {L U : Subgroup G} {σ : Representation ℂ L W
 theorem frob_ne (hs : Smooth π) {L U : Subgroup G} {σ : Representation ℂ L W} {q : V →ₗ[ℂ] W}
     (h : IsParabolicModuleMap π U σ q) (h0 : q ≠ 0) : frob hs h ≠ 0 := fun e => h0 (LinearMap.ext fun x => by
   simpa [frob] using congrFun (congrArg Subtype.val (LinearMap.congr_fun e x)) 1)
-def ev1 {L : Subgroup G} (U : Subgroup G) (σ : Representation ℂ L W) : ind U σ →ₗ[ℂ] W :=
-  LinearMap.proj 1 ∘ₗ (ind U σ).subtype
 end
 variable {F : Type} [Field F] [NumberField F] {v : Pl F} {ι : Type} [Fintype ι] [DecidableEq ι]
   {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] (D : JD v ι G) {μ ν : ι → ℤ} {m : ℕ}

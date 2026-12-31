@@ -10,11 +10,6 @@ variable {S D : Type} [SmallCategory D] [Abelian D] [MonoidalCategory D] [Symmet
   [MonoidalCategory S] [SymmetricCategory S] [Preadditive S] [HasFiniteBiproducts S] {ι : S ⥤ D} [ι.Braided] [ι.Additive] [Sorted ι]
   {U V V' W : S} (A : Z → Subobject (ι.obj W)) {X : Z → SumSubobject (ι.obj V) κ}
 
-theorem Pad.apply_rep (p : Pad ι V V') (m : κ → (U ⟶ V)) (Y) :
-    p (rep (fun i => ι.map (m i)) Y) = rep (fun i => ι.map ((β_ _ _).hom ≫ p.P ◁ m i ≫ p.u)) (tensorSubobject ι Y p.P) := by
-  obtain ⟨E, f, -, rfl⟩ := exists_eq_image Y
-  rw [cylinder_imageSubobject, rep_image, rep_image, Pad.apply_eq, up_im, push_im]; exact (im_eq_im (β_ E _).hom (by simp)).symm
-
 def IsExpr (X : Z → SumSubobject (ι.obj V) κ) : Prop :=
   ∃ (U : S) (m : κ → (U ⟶ V)) (Y : _), Expression ι A Y ∧ ∀ u, X u = rep (fun i => ι.map (m i)) (Y u)
 

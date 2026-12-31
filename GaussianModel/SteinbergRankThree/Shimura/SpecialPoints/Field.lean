@@ -51,10 +51,6 @@ def field (z : Hs) : Subalgebra E D where
   add_mem' := fun ⟨_, a⟩ ⟨_, b⟩ => ⟨_, by rw [map_add]; exact Eigen.add a b⟩
   algebraMap_mem' a := ⟨_, by rw [matL_algebraMap]; exact z.eigen_algebraMap (embL a)⟩
 
-theorem mem_field_iff {δ : Dˣ} : δ.1 ∈ z.field ↔ unitMat δ • z = z := by
-  simp only [Hs.ext_iff, funext_iff, vec_smul, inv_mul_eq_iff_eq_mul₀ (factor_ne_zero (unitMat δ) z)]
-  exact ⟨fun ⟨_, h⟩ => by obtain rfl := Eigen.eq h; exact h, fun h => ⟨_, h⟩⟩
-
 theorem Eigen.conj (h : z.Eigen m α) (γ : GL (Fin 3) ℚ_[ℓ]) : (γ • z).Eigen (γ.1 * m * γ⁻¹.1) α := fun i => by
   rw [form_smul, vec_smul, ← Matrix.mul_apply_eq_vecMul, Units.inv_mul_cancel_right, Matrix.mul_apply_eq_vecMul, h.vecMul, mul_left_comm]
 
@@ -99,8 +95,6 @@ instance : MulAction Dˣ Special where
 
 @[simp] theorem pt_smul (δ : Dˣ) : (δ • x).pt = unitMat δ • x.pt := rfl
 
-theorem smul_eq_iff {δ : Dˣ} : δ • x = x ↔ δ.1 ∈ x.pt.field := by rw [Hs.mem_field_iff, Special.ext_iff, pt_smul]
-
 theorem isField : IsField x.pt.field := x.pt.isField_field
 
 def F : Type := x.pt.field
@@ -135,9 +129,6 @@ theorem reducedNorm_incl_eq_norm (a) : divisionReducedNorm (x.incl a) = Algebra.
     rw [Algebra.norm_eq_matrix_det b, Matrix.det_eq_sign_charpoly_coeff, this, x.minpoly_of_notMem n]
     norm_num [poly]
 
-theorem mem_field_iff {δ a : D} (m : δ ∈ x.pt.field) (n : δ ∉ (⊥ : Subalgebra E D)) : a ∈ x.pt.field ↔ Commute a δ := by
-  rw [← Hs.adjoin_eq_field m n, mem_adjoinD n, Commute.symm_iff]
-
 theorem adjoin_eq_top {a} (n : x.incl a ∉ (⊥ : Subalgebra E D)) : Algebra.adjoin E {a} = ⊤ :=
   Subalgebra.map_injective x.incl_injective (by simp [range_incl, Hs.adjoin_eq_field (x.incl_mem a) n])
 
@@ -149,11 +140,6 @@ def eig : x.F →+* Cl where
   map_add' := x.pt.eigenvalue.map_add
 
 theorem eigen (a) : x.pt.Eigen (matL (x.incl a)) (x.eig a) := Hs.eigen_of_mem (x.incl_mem a)
-theorem form_incl (a i) : x.pt.form (matL (x.incl a) i) = x.eig a * x.pt.vec i := x.eigen a i
-
-theorem form_mul_incl (δ a i) : x.pt.form (matL (δ * x.incl a) i) = x.eig a * x.pt.form (matL δ i) := by
-  rw [map_mul]; exact (x.eigen a).vecMul _
-
 @[simp] theorem eig_algebraMap (a : E) : x.eig (algebraMap E _ a) = algebraMap ℚ_[ℓ] Cl (embL a) := by
   rw [← (x.eigen _).eq, AlgHom.commutes, matL_algebraMap, (x.pt.eigen_algebraMap _).eq]
 

@@ -137,31 +137,6 @@ def sr (v : RamanujanSelberg.Pl ℚ) (f : ℤ[X]) : Multiset ℂ := (f.map (Int.
 def IsProdNormalizedRoots (v : RamanujanSelberg.Pl ℚ) (f : ℤ[X]) : Prop :=
   f.map (Int.castRingHom ℂ) = ((sr v f).map fun z : ℂ => X - C (((√(RamanujanSelberg.q v) : ℝ) : ℂ) * z)).prod
 theorem q_pos (v : RamanujanSelberg.Pl ℚ) : 0 < RamanujanSelberg.q v := Nat.cast_pos.2 (Nat.pos_of_ne_zero fun h => v.ne_bot (Ideal.absNorm_eq_zero_iff.1 h))
-theorem setup (hP : IsProperSurface A) : ∃ S, IsSystemOfAbelianSurface A S ∧ (PotentiallyAbelian A → ∃ N : Fld, FiniteDimensional ℚ N ∧
-    ∀ (l : ℕ) [Fact l.Prime], ∀ g ∈ Gal N, ∀ h ∈ Gal N, S.ρ l g * S.ρ l h = S.ρ l h * S.ρ l g) ∧
-    (EndRealNeInt A → ∃ c u, S.IsRealNonscalarEndomorphism c u) := by
-  have hA := proj A hP.smooth hP.connected hP.proper
-  obtain ⟨n, i, hi⟩ := hA.projective
-  obtain ⟨M, h1, h2⟩ := SystemToSurfaceStatement.pres (f := A.hom) i hi
-  obtain ⟨S, b, i, hok, -, hr, -, hb⟩ := L.sys (SystemToSurfaceStatement.av hA M h1 h2)
-  have he := fun σ x => SystemToSurfaceStatement.pe_act_eq_act_pe hA M h1 h2 σ (.ofMul x)
-  refine ⟨S, ⟨hok, _, SystemToSurfaceStatement.pe hA M h1 h2, b, he, fun l _ g => (hb l).1 g⟩,
-    fun ⟨L, fd, hc⟩ => ⟨L, fd, fun l _ g hg h hh => Units.ext ?_⟩, fun hE => ?_⟩
-  · rw [Units.val_mul, Units.val_mul, (hb l).1, (hb l).1]
-    refine mat_comm _ _ _ fun n x hx => ?_
-    obtain ⟨y, rfl⟩ := (SystemToSurfaceStatement.pe hA M h1 h2).surjective x
-    rw [← map_nsmul, EmbeddingLike.map_eq_zero_iff] at hx
-    exact congrArg (fun x => SystemToSurfaceStatement.pe hA M h1 h2 (.ofMul x)) (hc g hg h hh y.toMul
-      (isOfFinOrder_iff_pow_eq_one.2 ⟨l ^ n, pow_pos (Fact.out : l.Prime).pos n, hx⟩))
-  obtain ⟨c, φ, hc, hφ, hcm, hne⟩ := RelativeGroupLawSpecialization.real hA M h1 h2 hE
-  obtain ⟨ψ, hψ, hψc, hψn⟩ := L.nilpotentGivesRealProjector_holds _ c φ hc hφ hcm hne
-  obtain ⟨x, rfl⟩ := (hr ψ).1 hψ
-  refine ⟨c, x, hc, ?_, fun m hn => hψn m (by simpa using hn.map i)⟩
-  have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
-  have h1 := hok.eqv 2 c x
-  rw [show (S.ρ 2 c).val * S.τ 2 x = S.τ 2 x * (S.ρ 2 c).val by
-    rw [(hb 2).1, (hb 2).2, ← mat_mul, ← mat_mul, hψc]] at h1
-  exact hok.inj 2 ((Units.mul_left_inj (S.ρ 2 c)).1 h1)
 theorem nmem {l p : ℕ} {P : Ideal Zb} (hP : P.IsMaximal) (hl : l.Prime) (h : LiesOverPrimeNe l p P) : (l : Zb) ∉ P := fun h' => by
   obtain ⟨a, b, e⟩ := ((Nat.coprime_primes hl h.1).2 h.2.1).cast (R := Zb)
   exact hP.ne_top ((Ideal.eq_top_iff_one _).2 (e ▸ P.add_mem (P.mul_mem_left a h') (P.mul_mem_left b h.2.2)))
@@ -222,40 +197,8 @@ theorem fin (hE : T.IsobaricLFunctionEntire) {T : Set (RamanujanSelberg.Pl ℚ)}
   rw [sub_eq_add_neg (1 / 2 : ℂ), Complex.cpow_add _ _ (by simpa using (q_pos v.1).ne'), Real.sqrt_eq_rpow,
     Complex.ofReal_cpow (q_pos v.1).le]
   push_cast; ring
-theorem good (hG : T.IsobaricSumGluing) (hE : T.IsobaricLFunctionEntire) (hO : T.TorsionAtGoodPrime) (hF : {v | ¬ Good A v}.Finite) {S : Sys} (h : IsSystemOfAbelianSurface A S)
-    (hM : ∀ p, S.IsUnramifiedOverPrime p → S.MdC p) : ModularOff A {v | ¬ Good A v} := by
-  choose! f hf using hO A
-  have fa : ∀ v, Good A v → IsFrobeniusPolynomial A v (f v) := fun v g P σ n a b c d => (hf v g P σ n a b d).2 c
-  have ae : ∀ {B : Finset ℕ} {S' : RamanujanSelberg.RealIsobaricSum ℚ} {q : RamanujanSelberg.Pl ℚ → Prop}, (∀ v f, IsFrobeniusPolynomial A v f →
-      (∀ q ∈ B, q.Prime → (q : 𝓞 ℚ) ∉ v.asIdeal) ∨ q v → S'.HasIsobaricSatakeParameters v (sr v f) ∧ IsProdNormalizedRoots v f) →
-      ∀ᶠ v in cofinite, S'.HasIsobaricSatakeParameters v (sr v (f v)) := fun {B} _ _ H => by
-    filter_upwards [cof B, hF.compl_mem_cofinite] with v h1 h2 using (H v _ (fa v (not_not.1 h2)) (.inl h1)).1
-  have loc : ∀ v ∉ {v | ¬ Good A v}, IsProdNormalizedRoots v (f v) ∧ ∃ S : RamanujanSelberg.RealIsobaricSum ℚ, S.Unitary ∧
-      (∀ᶠ w in cofinite, S.HasIsobaricSatakeParameters w (sr w (f w))) ∧ S.HasIsobaricSatakeParameters v (sr v (f v)) := fun v hv => by
-    obtain ⟨p, pp, pv, hp⟩ := gen v
-    have U : S.IsUnramifiedOverPrime p := fun l hl P hP o g hg => by
-      obtain ⟨-, A', e, b, he, hρ⟩ := h
-      rw [Units.ext_iff, hρ, Units.val_one, ← LinearMap.toMatrix_id (b l)]
-      refine congrArg (LinearMap.toMatrix _ _) (LinearMap.ext fun x => Subtype.ext (funext fun n => ?_))
-      obtain ⟨y, hy⟩ := e.surjective (x.1 n)
-      have ht := TateModule.torsion x n
-      rw [natCast_zsmul, ← hy, ← map_nsmul, EmbeddingLike.map_eq_zero_iff] at ht
-      have := he g y.toMul
-      rw [(hf v (not_not.1 hv) P g (l ^ n) hP.isPrime (hp P hP o.2.2) fun h =>
-        nmem hP hl.out o (hP.isPrime.mem_of_pow_mem n (by simpa using h))).1 hg.1 _ ht, ofMul_toMul, hy] at this
-      exact this.symm
-    obtain ⟨S', -, u, -, B, H⟩ := core h (hM p U)
-    have := H v _ (fa v (not_not.1 hv)) (.inr ⟨pp, pv, U⟩)
-    exact ⟨this.2, S', u, ae H, this.1⟩
-  obtain ⟨S₀, r, u, i, B, H⟩ := core h (hM 0 fun _ _ _ _ o => absurd o.1 Nat.not_prime_zero)
-  obtain ⟨S', u', r', i', H'⟩ := hG _ (fun v => sr v (f v)) _ S₀ u i (ae H) fun v hv => (loc v hv).2
-  exact fin hE hF S' f (r'.trans r) u' i' fun v hv => ⟨fa v (not_not.1 hv), H' v hv, (loc v hv).1⟩
 end ExactModularityEndLemmas
 open ExactModularityEndLemmas
-theorem ef : T.EF := fun h3 h4 hG hE hO hF A _ hP h => by
-  obtain ⟨S, hS, a, b⟩ := setup hP
-  exact good hG hE hO (hF A hP) hS fun p U => h.elim (fun h => h3 S p hS.1 (a h))
-    fun h => (b h).elim fun c h => h.elim fun u h => h4 p S c u hS.1 U h
 end AbelianSurfaceModularity
 end
 end

@@ -88,9 +88,6 @@ protected theorem inf (C : K.Sub ι) : w.SteadyUnderRelations fun z => C ⊓ A z
 
 protected theorem prod (C : K.Sub κ) : w.SteadyUnderRelations fun z => C.prod (A z) := by simpa only [Lin.Sub.prod] using h.inf_comap (C.comap .fst) .snd
 
-protected theorem sup (C : K.Sub ι) : w.SteadyUnderRelations fun z => C ⊔ A z := by
-  simpa only [map_copair_prod, Lin.Sub.map_one] using SteadyUnderRelations.map (SteadyUnderRelations.prod h C) (Mat.copair (1 : Mat ι ι) (1 : Mat ι ι))
-
 protected theorem perm (g) : w.SteadyUnderRelations fun z => perm g (A z) := fun _ _ R => by simpa using (h (perm g⁻¹ R)).perm g
 
 theorem of_le {p : 0 ≤ c} (l : v ≤ w.scale c p) : v.SteadyUnderRelations A := fun _ _ R => (h R).of_le l

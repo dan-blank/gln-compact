@@ -22,49 +22,10 @@ theorem isOpenProfile_constIndicatorProfile_Ioo (p : 0 ≤ h) (o : IsOpen U) (l 
 
 theorem mass_constIndicatorProfile (o : IsOpen U) : mass (constIndicatorProfile h U) = volume.real U * h := integral_indicator_const _ o.measurableSet
 
-theorem inf_eq_zero (o : IsOpenProfile φ) (o' : IsOpenProfile ψ) (d : ∀ z, 0 < φ z → 0 < ψ z → False) : φ ⊓ ψ = 0 :=
-  le_antisymm (fun z => not_lt.1 fun h => (lt_inf_iff.1 h).elim (d z)) (le_inf o.nonneg o'.nonneg)
-
-theorem mass_sup (o : IsOpenProfile φ) (o' : IsOpenProfile ψ) (d : ∀ z, 0 < φ z → 0 < ψ z → False) : mass (φ ⊔ ψ) = mass φ + mass ψ := by
-  simpa [inf_eq_zero o o' d] using Rules.mass_sup_add_inf o.profile o'.profile
-
-section
-variable {I : Type*} {s : Finset I} {α : I → Z → ℝ} (C : Curve D Z) {w : ℕ} (o : ∀ i, IsOpenProfile (α i))
-
-theorem exists_of_sum_pos {z} (p : 0 < (∑ i ∈ s, α i) z) : ∃ i ∈ s, 0 < α i z := Finset.exists_lt_of_sum_lt (by simpa using p)
-
-include o
-
-theorem isOpenProfile_sum (s : Finset I) : IsOpenProfile (∑ i ∈ s, α i) := Finset.sum_induction _ _ (fun _ _ => .add) .zero fun i _ => o i
-
-theorem mass_sum (s : Finset I) : mass (∑ i ∈ s, α i) = ∑ i ∈ s, mass (α i) := by
-  induction s using Finset.cons_induction <;> simp [Rules.mass_add (o _).profile (isOpenProfile_sum o _).profile, *]
-
-theorem map_sum_eq_inf {β : Type*} [SemilatticeInf β] [OrderTop β] (f : (Z → ℝ) → β) (d : ∀ {i j z}, 0 < α i z → 0 < α j z → i = j)
-    (m : ∑ i ∈ s, mass (α i) < w) (u : ∀ i ∈ s, ∀ z, 0 < α i z → z ∈ U) (zero : (0 : ℝ) < w → f 0 = ⊤)
-    (two : ∀ φ ψ, IsOpenProfile φ → IsOpenProfile ψ → mass (φ ⊔ ψ) < w → φ ⊓ ψ = 0 → (∀ z, 0 < (φ ⊔ ψ) z → z ∈ U) → f (φ ⊔ ψ) = f φ ⊓ f ψ) :
-    f (∑ i ∈ s, α i) = s.inf fun i => f (α i) := by
-  induction s using Finset.cons_induction with
-  | empty => exact zero m
-  | cons i s n ih =>
-    have z := inf_eq_zero (o i) (isOpenProfile_sum o s) fun z a b => let ⟨j, k, b⟩ := exists_of_sum_pos b; n (d a b ▸ k)
-    have e : ∑ j ∈ s.cons i n, α j = α i ⊔ ∑ j ∈ s, α j := by rw [Finset.sum_cons, ← inf_add_sup, z, zero_add]
-    rw [e, two _ _ (o i) (isOpenProfile_sum o s) (by rwa [← e, mass_sum o]) z
-      (e ▸ fun z p => let ⟨j, k, b⟩ := exists_of_sum_pos p; u j k z b), ih _ fun j k => u j (by simp [k]), Finset.inf_cons]
-    rw [Finset.sum_cons] at m; linarith [Rules.mass_nonneg (o i).profile]
-
-theorem K_sum (d : ∀ {i j z}, 0 < α i z → 0 < α j z → i = j) (m : ∑ i ∈ s, mass (α i) < w) : C.K w (∑ i ∈ s, α i) = s.inf fun i => C.K w (α i) :=
-  map_sum_eq_inf (U := univ) o (C.K w) d m (by simp) (fun p => eq_of_le_of_rk_le le_top (by simp [C.rk_K .zero (Rules.mass_zero.trans_lt p)]))
-    fun _ _ a b c _ _ => C.K_sup a b c
-
-end
-
 theorem K_anti (C : Curve D Z) {w : ℕ} (o : IsOpenProfile φ) (o' : IsOpenProfile ψ) (l : φ ≤ ψ) (m : mass ψ < w) : C.K w ψ ≤ C.K w φ := by
   rw [← sup_eq_right.2 l] at m ⊢; exact (C.K_sup o o' m).trans_le inf_le_left
 
 end
-
-theorem exp_le_two {x : ℝ} (h : x ≤ 1 / 2) : exp x ≤ 2 := (le_log_iff_exp_le two_pos).1 (by linarith [log_two_gt_d9])
 
 variable (D G) in
 structure Strips where
@@ -136,16 +97,6 @@ theorem mass_eq (ξ h g) (p : 0 ≤ ℓ) : mass (A.strip ξ ℓ h g) = h * ℓ /
 
 theorem sum_mass (ξ h) (p : 0 ≤ ℓ) : ∑ g, mass (A.strip ξ ℓ h g) = h * ℓ := by simp [A.mass_eq _ _ _ p]; field_simp
 
-theorem comass_le (ξ g) (f : Fits w ℓ h) : comass (A.strip ξ ℓ h g) ∈ Icc 0 (2 * exp (ξ - A.t) * (h * ℓ / Fintype.card G)) := by
-  have o := A.isOpenProfile ξ ℓ g f.thick.le
-  have n z := mul_nonneg (A.Z.exp_pos z).le (o.nonneg z)
-  rw [← A.mass_eq ξ h g f.pos.le, mass, ← integral_const_mul]
-  refine ⟨integral_nonneg n, integral_mono_of_nonneg (.of_forall n) (o.profile.integrable.const_mul _) (.of_forall fun z => ?_)⟩
-  obtain e | e := (o.nonneg z).eq_or_lt
-  · simp [← e]
-  · refine mul_le_mul_of_nonneg_right ((exp_le_exp.2 (mem_of_constIndicatorProfile_pos e).1.2.le).trans ?_) e.le
-    grw [exp_add, exp_le_two f.le, mul_comm]
-
 theorem mass_lt (ξ g) (f : Fits w ℓ h) : mass (A.strip ξ ℓ h g) < w :=
   A.mass_eq ξ h g f.pos.le ▸ (div_le_self (mul_pos f.thick f.pos).le (by simp [Nat.one_le_iff_ne_zero])).trans_lt f.lt
 
@@ -153,17 +104,8 @@ omit [Fintype G] in
 theorem energy_ne_top (ξ g) (f : Fits w ℓ h) : A.C.energy (A.strip ξ ℓ h g) ≠ ⊤ :=
   ne_top_of_le_ne_top ENNReal.ofReal_ne_top (A.energy_le _ g ⟨f.pos, f.le⟩ f.thick)
 
-theorem toReal_energy_le (ξ g) (f : Fits w ℓ h) :
-    (A.C.energy (A.strip ξ ℓ h g)).toReal ≤ A.Γ * h / ℓ * (2 * exp (ξ - A.t) * (h * ℓ / Fintype.card G)) := by
-  have := f.pos; have := f.thick; have := A.Γ_nonneg
-  refine ENNReal.toReal_le_of_le_ofReal (by positivity) ((A.energy_le _ g ⟨f.pos, f.le⟩ f.thick).trans ?_)
-  gcongr; exact (A.comass_le ξ g f).2
-
 theorem rk_K (ξ g) (f : Fits w ℓ h) : rk (A.K w ξ ℓ h g) = 1 - co G w ℓ h := by
   rw [K, A.C.rk_K (A.isOpenProfile _ _ _ f.thick.le) (A.mass_lt _ _ f), A.mass_eq _ _ _ f.pos.le, co]
-
-theorem bundle_strip_kernel (ξ g) (f : Fits w ℓ h) : Bdl (A.K w ξ ℓ h g) :=
-  (A.C.bdl_K (A.isOpenProfile _ _ _ f.thick.le) (A.mass_lt _ _ f)).2 (A.energy_ne_top _ _ f)
 
 omit [Fintype G] in
 theorem on_K (w ξ ℓ h g) : On A.C.sites (A.K w ξ ℓ h g) := A.C.on_K ..

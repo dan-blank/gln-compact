@@ -27,9 +27,6 @@ theorem symm : TwoPackings S Ψ Φ := ⟨h.2, h.1, h.4, h.3, h.5.symm⟩
 theorem indep_half (o : On S X) : Indep (pack (packAlong ι Ψ) X) Φ :=
   Class.pack (GaussianFoundations.Apart Φ) (Class.packAlong _ h.indep.symm.apart) (On.indep_compl o h.on_fst)
 
-theorem map_top : packTwo Φ Ψ ⊤ = ⊤ := by rw [packTwo, (h.snd.along ι).pack_top, h.fst.packs.pack_top]
-theorem map_bot : packTwo Φ Ψ ⊥ = ⊥ := by rw [packTwo, (h.snd.along ι).pack_bot, h.fst.packs.pack_bot]
-
 theorem map_inf (X Y) : packTwo Φ Ψ (X ⊓ Y) = packTwo Φ Ψ X ⊓ packTwo Φ Ψ Y := by
   simp only [packTwo, (h.snd.along ι).pack_inf, h.fst.packs.pack_inf]
 

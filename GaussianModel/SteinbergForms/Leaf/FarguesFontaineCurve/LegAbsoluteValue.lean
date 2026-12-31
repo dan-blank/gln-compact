@@ -149,15 +149,8 @@ attribute [irreducible] leg
 theorem isLeg (h : y ≠ 0) : IsLeg y y.leg := by obtain ⟨z, a, b⟩ := y.leg_spec; rwa [b.1 h] at a
 theorem leg_unity_eq : leg unity f = ‖f.theta‖₊ :=
   congr($((isLeg unity_ne_zero).unique (w' := NormedField.valuation.comap theta.toRingHom) ⟨⟨by simp, by simpa using theta_le⟩, by simp⟩) f)
-theorem leg_unity (x : Roots K) : leg unity (fn x) = ‖log x‖₊ := by ext; simp [leg_unity_eq]
 @[simp] theorem leg_teich (a) : y.leg (teich a) = ‖a‖₊ := y.leg_spec.choose_spec.1.teich a
-theorem leg_algebraMap (h : y ≠ 0) (c : ℚ_[ℓ]) : y.leg (algebraMap _ _ c) = ‖c‖₊ ^ y.size := (isLeg h).scalar c
 theorem leg_le_gauss (h : y ≠ 0) : y.leg f ≤ gauss y.size f := (isLeg h).le f
-theorem leg_unit_smul {c : ℚ_[ℓ]} (h : ‖c‖ = 1) : (c • y).leg = y.leg := by
-  rcases eq_or_ne y 0 with rfl | o
-  · simp
-  have k := isLeg o
-  exact (isLeg (smul_ne_zero (by rintro rfl; simp at h) o)).unique ⟨by simpa [size_smul, h] using k.1, by simp [k.smul, k.zero]⟩
 theorem leg_frob (h : y ≠ 0) : ((ℓ : ℚ_[ℓ]) • y).leg f.frob = y.leg f ^ ℓ := by
   have k := isLeg (smul_ne_zero Curve.ell_ne h)
   obtain ⟨w, e⟩ := exists_rpow (((ℓ : ℚ_[ℓ]) • y).leg.comap frob.toRingEquiv.toRingHom) (inv_pos.2 (two_pos.trans_le two_le))
@@ -189,50 +182,15 @@ theorem exists_leg_eq (h : y ≠ 0) (x : Roots ℂ_[ℓ]) : ∃ c : ℚ_[ℓ], y
 theorem leg_eq_zero (h : y ≠ 0) {x : Roots ℂ_[ℓ]} : y.leg (fn x) = 0 ↔ ∃ c : ℚ_[ℓ], x = c • y :=
   ⟨fun z => (exists_leg_eq h x).imp fun c e => by rwa [e, gauss_eq_zero (size_pos h), map_eq_zero_iff _ fn_injective, sub_eq_zero] at z,
     fun ⟨c, e⟩ => by simp [e, (isLeg h).smul, (isLeg h).zero]⟩
-private theorem gauss_size (h : y ≠ 0) : gauss y.size (fn y) = ‖y‖₊ := gauss_fn le_rfl (by nlinarith [size_pos h, two_le])
-theorem leg_le (h : y ≠ 0) {x : Roots K} (l : ‖x‖ ≤ ‖y‖) : y.leg (fn x) ≤ ‖y‖₊ :=
-  (leg_le_gauss _ h).trans (by rwa [← gauss_size h, ← fn_up, gauss_fn_le_iff (size_pos h), norm_up])
-theorem exists_of_leg_le (h : y ≠ 0) {x : Roots ℂ_[ℓ]} (l : y.leg (fn x) ≤ ‖y‖₊) : ∃ c : ℚ_[ℓ], ‖x - c • y‖ ≤ ‖y‖ :=
-  (exists_leg_eq h x).imp fun c e => by rwa [e, ← gauss_size h, gauss_fn_le_iff (size_pos h)] at l
-
 private theorem lead_spec (y : Roots ℂ_[ℓ]) : ∃ b, ‖b‖₊ = y.leg f ∧ y.leg (f - teich b) ≤ pw y.size * y.leg f := by
   rcases eq_or_ne y 0 with rfl | o
   · exact ((leg_spec 0).choose_spec.1.exists_lead f).imp fun b h => ⟨h.1, Valuation.map_sub_le _ (by simp) (by simp [h.1])⟩
   · exact (isLeg o).exists_lead f
 def lead (y : Roots ℂ_[ℓ]) (f : Curve) : Tilted := (lead_spec f y).choose
 @[simp] theorem nnnorm_lead : ‖y.lead f‖₊ = y.leg f := (lead_spec f y).choose_spec.1
-private theorem sub_lead : y.leg (f - teich (y.lead f)) ≤ pw y.size * y.leg f := (lead_spec f y).choose_spec.2
 attribute [irreducible] lead
-theorem leg_sub_lead (_ : y ≠ 0) : y.leg (f - teich (y.lead f)) ≤ pw y.size * y.leg f := sub_lead f
-
 def sharp (y : Roots ℂ_[ℓ]) (f : Curve) : ℂ_[ℓ] := untilt (y.lead f)
 def blur (y : Roots ℂ_[ℓ]) : ℝ≥0 := pw (min 1 y.size)
 @[simp] theorem nnnorm_sharp : ‖y.sharp f‖₊ = y.leg f := by simp [sharp]
-theorem _root_.SteinbergForms.Leaf.Curve.sharp_sub {f b} (a : y.leg f ≤ C) (l : y.leg (f - teich b) ≤ y.blur * C) : ‖y.sharp f - untilt b‖₊ ≤ y.blur * C := by
-  have p : pw y.size ≤ y.blur := negPower_anti (min_le_right ..)
-  have l : y.leg (teich (y.lead f) - teich b) ≤ y.blur * C := val_trans _ f (by grw [Valuation.map_sub_swap, sub_lead, a, p]) l
-  rw [← nnnorm_lead] at a; rw [sharp]; generalize y.lead f = c at a l
-  have n : ‖b‖₊ ≤ C := by
-    have : 0 ≤ y.size := (eq_or_ne y 0).elim (by simp [·]) (size_pos · |>.le)
-    simpa using y.leg.map_sub_le (x := teich c) (by simpa) (l.trans (mul_le_of_le_one_left' (by simpa [blur])))
-  rcases eq_or_ne y 0 with rfl | o
-  · exact NormedField.valuation.map_sub_le (by simpa [blur]) (by simpa [blur])
-  have m : max ‖b‖₊ ‖c - b‖₊ ≤ C := max_le n (NormedField.valuation.map_sub_le a n)
-  refine val_le NormedField.valuation (untilt (c - b)) ?_ ?_
-  · simpa [sub_sub] using (untilt_add ..).trans (mul_le_mul' (show pw 1 ≤ y.blur from negPower_anti (min_le_left ..)) m)
-  · simpa using y.leg.map_sub_le l ((leg_le_gauss _ o).trans ((teich_add (size_pos o) ..).trans (mul_le_mul' p m)))
-theorem sharp_add : ‖y.sharp (f + g) - (y.sharp f + y.sharp g)‖₊ ≤ y.blur * max (y.leg f) (y.leg g) := by
-  refine val_trans NormedField.valuation _ (sharp_sub (Valuation.map_add ..) (le_trans ?_ (mul_le_mul' (negPower_anti (min_le_right ..)) le_rfl)))
-    ((untilt_add ..).trans (mul_le_mul' (negPower_anti (min_le_left ..)) (by simp)))
-  refine val_trans _ (teich (y.lead f) + teich (y.lead g)) (by grw [add_sub_add_comm, Valuation.map_add, sub_lead, sub_lead, mul_max]) ?_
-  rcases eq_or_ne y 0 with rfl | o
-  · grw [Valuation.map_sub, Valuation.map_add, leg_teich (_ + _), IsUltrametricDist.nnnorm_add_le_max]; simp
-  · grw [Valuation.map_sub_swap, leg_le_gauss (_ - _) o, teich_add (size_pos o)]; simp
-theorem sharp_mul : ‖y.sharp (f * g) - y.sharp f * y.sharp g‖₊ ≤ y.blur * y.leg (f * g) := by
-  rw [show y.sharp f * y.sharp g = _ from (map_mul untilt ..).symm]
-  refine sharp_sub le_rfl (le_trans (val_trans _ (teich (y.lead f) * g) ?_ ?_) (mul_le_mul' (negPower_anti (min_le_right ..)) le_rfl))
-  · grw [← sub_mul, map_mul, sub_lead, map_mul, mul_assoc]
-  · grw [map_mul teich, ← mul_sub, map_mul, sub_lead]; simp [mul_left_comm]
-
 end Roots
 end SteinbergForms.Leaf

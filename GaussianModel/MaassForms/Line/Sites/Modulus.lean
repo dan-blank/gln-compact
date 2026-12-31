@@ -24,10 +24,6 @@ theorem integral_comp_smul (f : Plane ℓ → ℝ) : ∫ u, f (g • u) = (∫ u
   change ∫ u, f u ∂volume.map (g • ·) = _
   rw [map_smul_volume, integral_smul_measure, ENNReal.toReal_ofReal (inv_pos.2 (modulus_pos g)).le, smul_eq_mul, inv_mul_eq_div]
 
-variable {g} in
-theorem measurePreserving_of_modulus (e : modulus g = 1) : MeasurePreserving (g • · : Plane ℓ → Plane ℓ) :=
-  ⟨(continuous_const_smul g).measurable, by simp [map_smul_volume, e]⟩
-
 omit [Fact ℓ.Prime] in
 theorem scalar_smul (x : (𝔸 ℓ)ˣ) (u : Plane ℓ) (i) : (GeneralLinearGroup.scalar (Fin 2) x • u) i = x * u i := mulVec_diagonal ..
 
@@ -110,9 +106,6 @@ theorem modulus_of_det {q : ℚ} (e : g.1.det = algebraMap ℚ _ q) : modulus g 
   refine eq_inv_of_mul_eq_one_left ?_
   rw [modulus_eq, e, mul_right_comm]
   exact product_formula fun z => g.det.ne_zero (e.trans (by rw [z, map_zero]))
-
-variable {g} in
-theorem modulus_of_det_one (e : g.1.det = 1) : modulus g = 1 := (modulus_of_det (e.trans (map_one _).symm)).trans (by simp)
 
 theorem modulus_ratGL (γ : GL (Fin 2) ℚ) : modulus (rationalAdelicGL (ℓ := ℓ) γ) = ‖(γ.1.det : ℚ_[ℓ])‖⁻¹ := modulus_of_det (RingHom.map_det ..).symm
 theorem modulus_realGL (t : GL (Fin 2) ℝ) : modulus (realGL (ℓ := ℓ) t) = |t.1.det| := by simp [modulus_eq]

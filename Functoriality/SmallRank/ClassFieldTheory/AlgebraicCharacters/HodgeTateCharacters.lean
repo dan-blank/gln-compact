@@ -105,43 +105,7 @@ lemma coe_algebraicCharacter_localIdele (v b) : (locallyAlgebraicCharacter S n (
   split_ifs with h
   · rw [prod_eq_single_of_mem v h fun w _ e => by simp [(localIdele_spec v b).ne e], (localIdele_spec _ _).self]
   · exact prod_eq_one fun w hw => by simp [(localIdele_spec v b).ne (w := w) fun e => h (e ▸ hw)]
-lemma algC_principal_eq_prod (u : kˣ) : (locallyAlgebraicCharacter S n (principalIdele₄ k u) : Ql l) = ∏ σ, σ u ^ algN S n σ := by
-  have z : ∀ (σ : k →+* Ql l) {I : Type} (s : Finset I) (f : I → ℤ), σ u ^ ∑ i ∈ s, f i = ∏ i ∈ s, σ u ^ f i :=
-    fun σ I s f => by
-      induction s using Finset.induction_on with
-      | empty => simp
-      | insert a s h ih => rw [sum_insert h, prod_insert h, zpow_add₀ (by simp), ih]
-  simp only [coe_algebraicCharacter_eq_prod, algN, z]
-  rw [Finset.prod_comm]
-  refine prod_congr rfl fun v _ => ?_
-  rw [← prod_fiberwise (S v) fun τ => τ.comp (algebraMap k _)]
-  refine prod_congr rfl fun σ _ => prod_congr rfl fun τ hτ => ?_
-  rw [← (mem_filter.1 hτ).2, ideleComponent_principalIdele₂]; rfl
 end
-theorem alg_l (hc : CFT) (hA : LocAlg) (hX : PadicHodge.T.Trans l) (h : Continuous χ) (ht : PadicHodge.isHodgeTateAboveEll k (r1 (ext1 χ))) :
-    ∃ (S : ∀ v : HeightOneSpectrum (𝓞 k), Finset (FinitePlaceCompletion v →+* Ql l)) (n : ∀ v, (FinitePlaceCompletion v →+* Ql l) → ℤ),
-      (∀ v ∈ PlacesOverPrime₅ k l, ∀ τ ∈ S v, Continuous τ) ∧ ∃ c, 0 < c ∧
-      ∀ a ∈ IdelesUnitOutside₂ ∅, (hecke k χ a / locallyAlgebraicCharacter S n a) ^ c = 1 := by
-  choose! S n U h1 h2 h3 using loc_alg hc hA hX h ht
-  choose! m m0 hm using fun v hv => exists_pow_units_mem_of_isOpen (h2 v hv)
-  obtain ⟨c, c0, e⟩ := fin_unit hc h
-  have hμ := ((hecke' hc weil).spec k _ χ h).1
-  refine ⟨S, n, h1, 2 * (c * ∏ v ∈ PlacesOverPrime₅ k l, m v), by have := prod_pos m0; positivity, fun a ha => ?_⟩
-  have := prod_formula (μ := (hecke k χ / locallyAlgebraicCharacter S n) ^ (2 * (c * ∏ v ∈ PlacesOverPrime₅ k l, m v)))
-    ((hμ.div' (continuous_algebraicCharacter h1)).pow _) ∅ (a := a) (by
-      rw [MonoidHom.pow_apply, MonoidHom.div_apply, algebraicCharacter_infinite_eq_one, div_one, pow_mul, hecke_sq hc.gr k h, one_pow])
-    fun v _ => by
-      have hv := mem_completionUnits_iff_valued.2 (mem_idelesUnitOutside₂.1 ha v (by simp))
-      rw [MonoidHom.pow_apply]
-      by_cases hl : v ∈ PlacesOverPrime₅ k l
-      · obtain ⟨d, hd⟩ : m v ∣ 2 * (c * ∏ v ∈ PlacesOverPrime₅ k l, m v) :=
-          ((dvd_prod_of_mem m hl).mul_left _).mul_left _
-        rw [hd, pow_mul, ← map_pow _ _ (m v), ← map_pow (atF v), MonoidHom.div_apply, div_eq_one.2, one_pow]
-        ext; rw [h3 v hl _ (hm v hl _ hv), coe_algebraicCharacter_localIdele, if_pos hl]
-      · rw [MonoidHom.div_apply, show locallyAlgebraicCharacter S n (atF v (evI v a)) = 1 from
-          Units.ext (by rw [coe_algebraicCharacter_localIdele, if_neg hl]; rfl), div_one, mul_left_comm, pow_mul,
-          e v (mt mem_Sl.2 hl) _ hv, one_pow]
-  simpa using this
 end WeilDeligneTheory.R
 end
 end
@@ -193,11 +157,6 @@ lemma exists_gen : ∃ h : ℕ, 0 < h ∧ ∀ v : HeightOneSpectrum (𝓞 k), �
   · have := Ideal.absNorm_span_singleton r
     rw [hr, map_pow] at this
     rw [Units.val_mk0, ← Algebra.coe_norm_int, pow_mul', ← Nat.cast_pow, this, Nat.cast_natAbs, Int.cast_abs, sq_abs]
-lemma prod_emb {E : Type} [Field E] [CharZero E] [IsAlgClosed E] (x : k) :
-    ∏ σ : k →+* E, σ x = (Algebra.norm ℚ x : ℚ) := by
-  have := Algebra.norm_eq_prod_embeddings ℚ E x
-  rw [← Equiv.prod_comp (RingHom.equivRatAlgHom k E)] at this
-  exact this.symm
 lemma principalIdele_unit_mem_idelesUnitOutside_empty (u : (𝓞 k)ˣ) : principalIdele₄ k (Units.map (algebraMap (𝓞 k) k).toMonoidHom u) ∈ IdelesUnitOutside₂ ∅ :=
   mem_idelesUnitOutside₂.2 fun w _ => ((val_alg w _).trans (w.valuation_of_algebraMap u.val)).trans
     (HeightOneSpectrum.intValuation_eq_one_iff.2 fun h =>
@@ -207,86 +166,7 @@ variable {l : ℕ} [Fact l.Prime] {k : Fld} [NumberField k] {χ : Gal k →* (Ql
 lemma eps_ne (g : G) : eps l g ≠ 0 := by
   rw [eps_eq]; exact ((padicCyclotomicCharacter₃ l g).isUnit.map (iQ l)).ne_zero
 lemma eps_mul' (g h : G) : eps l (g * h) = eps l g * eps l h := by simp [eps_eq]
-theorem serre_core (hc : CFT) (hch : Chebotarev) (hA : LocAlg) (hX : PadicHodge.T.Trans l) (h : Continuous χ)
-    (ht : PadicHodge.isHodgeTateAboveEll k (r1 (ext1 χ))) (hk : ∀ (T : Subfield k) [CharZero T], ¬ IsCMField T) :
-    ∃ (a : ℤ) (n : ℕ), 0 < n ∧ ∀ s, ((χ s : Ql l) * eps l s ^ (-a)) ^ n = 1 := by
-  obtain ⟨S, n, -, c, c0, e⟩ := alg_l hc hA hX h ht
-  have hp := ((hecke' hc weil).spec k _ χ h).2.1
-  obtain ⟨a', ha⟩ := weil_lemma hk (fun σ => algN S n σ * c) fun u => by
-    have := e _ (principalIdele_unit_mem_idelesUnitOutside_empty u)
-    rw [hp, one_div, inv_pow, inv_eq_one, Units.ext_iff, Units.val_pow_eq_pow_val, algC_principal_eq_prod, ← prod_pow] at this
-    simpa [zpow_mul] using this
-  obtain ⟨σ₀⟩ : Nonempty (k →+* Ql l) := ⟨(IsAlgClosed.lift (R := ℚ) (S := k) (M := Ql l)).toRingHom⟩
-  have ha : ∀ σ, algN S n σ = algN S n σ₀ := fun σ =>
-    mul_right_cancel₀ (by exact_mod_cast c0.ne') ((ha σ).trans (ha σ₀).symm)
-  set a := algN S n σ₀
-  obtain ⟨m, m0, hm⟩ := exists_gen (k := k)
-  refine ⟨a, m * (c * 2), by positivity, dense_frob hch (Fact.out : l.Prime) (isClosed_eq
-    (((Units.continuous_val.comp h).mul ((eps_cont.comp continuous_subtype_val).zpow₀ _
-      fun _ => .inl (eps_ne _))).pow _) continuous_const) fun P hP hl φ hφ => ?_⟩
-  obtain ⟨v, ho⟩ : ∃ v : HeightOneSpectrum (𝓞 k), P.under (𝓞 k) = v.asIdeal :=
-    ⟨(ptP k inferInstance P hP).v, rfl⟩
-  let x : Pt := ⟨k, inferInstance, v, P, hP, ho⟩
-  obtain ⟨π, p1, p2, p3⟩ := hm v
-  have hw : (φ : G)⁻¹ ∈ WW k P := inv_mem (mem_weilGroup_of_isFrob hφ)
-  have hd : deg k P (φ : G)⁻¹ = -1 := by rw [deg_inv (mem_weilGroup_of_isFrob hφ), deg_frob hφ]
-  let b : (FinitePlaceCompletion v)ˣ := weilReciprocityMap x ⟨_, hw⟩
-  have hb : Valued.v (b : FinitePlaceCompletion v) = exp (-1) := (rec_val hc x _).trans (congrArg exp hd)
-  have := e (principalIdele₄ k π * (atF v b ^ m)⁻¹) (mem_idelesUnitOutside₂.2 fun w _ => by
-    rw [map_mul, map_inv, map_pow, Units.val_mul, map_mul]
-    by_cases hw : w = v
-    · subst hw
-      rw [p1, (localIdele_spec _ _).self, Units.val_inv_eq_inv_val, Units.val_pow_eq_pow_val, map_inv₀, map_pow, hb,
-        ← WithZero.exp_nsmul, ← WithZero.exp_neg, ← WithZero.exp_add]; simp
-    · rw [p2 w hw, (localIdele_spec _ _).ne hw]; simp)
-  have h1 : hecke k χ (atF v b) = χ φ⁻¹ := (loc_rec hc h v P hP ho ⟨_, hw⟩).trans (ext1_coe χ φ⁻¹)
-  have h2 : locallyAlgebraicCharacter S n (atF v b) = 1 :=
-    Units.ext (by rw [coe_algebraicCharacter_localIdele, if_neg (mt (fun h => (mem_over ho).2 (mem_Sl.1 h)) hl)]; rfl)
-  simp only [map_mul, map_inv, map_pow, hp, h1, h2, one_mul, one_pow, inv_one, mul_one] at this
-  rw [div_pow, div_eq_one, Units.ext_iff] at this
-  simp only [Units.val_pow_eq_pow_val, algC_principal_eq_prod, ha, Finset.prod_zpow, prod_emb, inv_pow, inv_inv] at this
-  have q : GaloisComparison.qq k P = Ideal.absNorm v.asIdeal := (weil.phi x).2.2.2
-  have p4 := congrArg (fun z : ℚ => (z : Ql l)) p3
-  simp only [Rat.cast_pow, Rat.cast_natCast, ← q] at p4
-  change ((χ φ⁻¹ : Ql l) * eps l (φ : G)⁻¹ ^ (-a)) ^ _ = 1
-  rw [eps_W hl hw, hd, mul_pow, map_inv, Units.val_inv_eq_inv_val, inv_pow, pow_mul, pow_mul, this,
-    ← zpow_natCast _ c, ← zpow_mul, ← zpow_natCast _ 2, ← zpow_mul, mul_comm (a * c), zpow_mul, zpow_natCast, p4,
-    ← zpow_natCast, ← zpow_natCast, ← zpow_mul, ← zpow_mul, ← zpow_mul, inv_mul_eq_one₀ (zpow_ne_zero _ residueCard_cast_ne_zero₆)]
-  congr 1; push_cast; ring
 end WeilDeligneTheory.R
-namespace WeilDeligneTheory
-open WeilDeligneTheory.R
-theorem serre (hc : CFT) (hch : CharactersWithLocalConditions.Chebotarev) (hA : LocAlg) (hT : ∀ l [Fact l.Prime], PadicHodge.T.Tate l)
-    (hX : ∀ l [Fact l.Prime], PadicHodge.T.Trans l) (hL : ∀ l [Fact l.Prime], PadicHodge.T.HodgeTateDeRhamProperties l) {R : Rest} (hR : HodgeTateCompatible R) :
-    GaloisComparison.Serre (world R) := by
-  intro ι K r M hM χ v _ hr fd hk hχ hv e
-  obtain ⟨ρ, a1, a2, -⟩ := hR ι K r
-  have := nf M
-  refine serre_core (k := M) hc hch hA (hX ι.l) (cont_units hχ) (fun j => ?_) hk
-  have hj := ((hX ι.l).inj j).2.1
-  have o : IsOpen (((Gal M).comap (PadicHodge.res j) : Subgroup _) : Set (PadicHodge.Γ ι.l)) := (isOpen_Gal M).preimage hj
-  refine S.ht_sub (hT ι.l) (((hL ι.l).res r.n _ _ _ (fun γ => ρ (PadicHodge.res j γ)) 1 1 o
-    (fun g hg => by simpa using Gal_anti hM hg) (by simp)).2.2.2.1 (a2 hr j)).1
-    ⟨o, fun a ha b hb => ?_, ?_⟩ hv fun g hg => ?_
-  · have ha : PadicHodge.res j a ∈ Gal M := ha
-    have hb : PadicHodge.res j b ∈ Gal M := hb
-    ext i i'
-    simp [TensorProductLifting.dg, ext1_mem, ha, hb, mul_mem ha hb, Subsingleton.elim i i']
-    exact congrArg Units.val (map_mul χ ⟨_, ha⟩ ⟨_, hb⟩)
-  · rw [continuousOn_iff_continuous_domRestrict]
-    refine continuous_matrix fun i i' => ?_
-    convert hχ.comp ((hj.comp continuous_subtype_val).subtype_mk
-      fun g : (Gal M).comap (PadicHodge.res j) => g.2) using 1
-    funext g
-    have hg : PadicHodge.res j g ∈ Gal M := g.2
-    rw [Subsingleton.elim i i']
-    exact (Matrix.diagonal_apply_eq _ i').trans (congrArg Units.val (ext1_mem χ hg))
-  · have hg : PadicHodge.res j g ∈ Gal M := hg
-    have := e ⟨_, hg⟩
-    rw [← a1] at this
-    simp [TensorProductLifting.dg, ext1_mem _ hg]
-    exact this
-end WeilDeligneTheory
 end
 end
 section

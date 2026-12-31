@@ -19,9 +19,4 @@ def HilbertCompletionVector.IsWeightZeroVector {ρ : CuspFin F S0 (Fin 2)} (x : 
 variable (F S0) in
 def GL2QuotientFiniteVolume : Prop := ∀ m : GeneralLinearMeasureData F S0 (Fin 2), m.μ m.D < ⊤
 end
-open SymmetricPowerDeduction SymmetricPowerDeduction.AutomorphicData in
-def RealVec {W : AutomorphicData} (D : AutomorphicComparison.AutomorphicDictionary W) : Prop := ∀ (v₀ : TotallyRealFieldFinitePlace RatAsTotallyRealField) (ρ : CuspFin RatAsTotallyRealField.K {v₀} (Fin 2))
-  (x : HilbertCompletionVector ρ) (lam : ℂ) (w : TotallyRealFieldInfinitePlace RatAsTotallyRealField), x.Λ ≠ 0 → x.IsWeightZeroVector lam → ∃ (ε ε' : Bool) (s₁ s₂ : ℂ),
-    toRealWeilRep (reP (W.par ((D.cusp RatAsTotallyRealField v₀).cusp ρ 0)) w) = ({(ε, s₁), (ε', s₂)}, 0) ∧
-    lam = 1 / 4 - ((s₁ - s₂) / 2) ^ 2
 end MaassForm

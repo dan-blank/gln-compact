@@ -24,13 +24,4 @@ def Ordinary {A : Type} [Field A] (p : ℕ) (ρ : Γ F →* GL (Fin 2) A) (far :
     ∃ σ : Γ F, σ • P = P ∧ far ((X * ρ σ * X⁻¹).val 1 1 ^ 2)
 def Large {p : ℕ} (r : Γ F →* GL (Fin 2) (ZMod p)) : Prop := IsOpen (r.ker : Set (Γ F)) ∧
   ∀ s : GL (Fin 2) (ZMod p), s.val.det = 1 → s ∈ r.range
-def FontaineMazurOrd : Prop := ∃ C : ℕ, ∀ (F : Type) [Field F] [NumberField F] [IsTotallyReal F] (p : ℕ) [Fact p.Prime]
-  (ρ : Γ F →* GL (Fin 2) (PadicAlgCl p)) (r : Γ F →* GL (Fin 2) (ZMod p)) (ι : PadicAlgCl p ≃+* ℂ), C < p → Splits F p →
-  Continuous ρ → (∀ᶠ v : HeightOneSpectrum (𝓞 F) in cofinite, ∀ P : Ideal (𝓞 (AlgebraicClosure F)), P.IsPrime →
-    P.LiesOver v.asIdeal → ∀ σ : Γ F, (∀ x : 𝓞 (AlgebraicClosure F), σ • x - x ∈ P) → ρ σ = 1) →
-  (∀ σ : Γ F, (ρ σ).val.det = algebraMap ℚ_[p] (PadicAlgCl p)
-    ((cyclotomicCharacter (AlgebraicClosure F) p σ.toRingEquiv : ℤ_[p]ˣ) : ℤ_[p])) →
-  Large r → (∀ σ : Γ F, ‖(ρ σ).val.trace - ((r σ).val.trace.val : PadicAlgCl p)‖ < 1) →
-  Ordinary p ρ (fun z => ¬ ‖z - 1‖ < 1) →
-  ∃ φ : GT.G F → ℂ, IsForm φ ∧ ∀ᶠ v in cofinite, ∀ Φ : ArtinSatoTate.FrobAt (AlgebraicClosure F) v, IsSphericalHeckeEigenvector φ v (ι (ρ Φ.σ).val.trace)
 end TotallyRealModularity

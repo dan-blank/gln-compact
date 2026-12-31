@@ -72,7 +72,6 @@ theorem given_mono (e : ∀ x y, c x = c y → k' x = k' y → k x = k y) (f : c
   linarith
 end
 
-theorem given_nonneg : 0 ≤ given k k' := sub_nonneg.2 (ent_mono fun _ _ => congrArg Prod.snd)
 theorem given_le_ent : given k k' ≤ ent k := (given_mono (by simp) fun _ _ _ => rfl).trans (given_const k ()).le
 theorem ent_pair_le : ent (fun x => (k x, k' x)) ≤ ent k + ent k' := by grw [ent_pair, given_le_ent]
 theorem given_triangle : given k c ≤ given k k' + given k' c := by
@@ -82,9 +81,6 @@ theorem given_triangle : given k c ≤ given k k' + given k' c := by
 theorem info_eq : info k k' = ent k + ent k' - ent fun x => (k x, k' x) := by rw [info, given]; ring
 theorem info_comm : info k k' = info k' k := by rw [info_eq, info_eq, ent_comm, add_comm]
 theorem info_le_add : info k c ≤ info k' c + given k k' := by rw [info_comm, info_comm k', info, info]; linarith [given_triangle c k k']
-
-theorem gap_comm : gap k k' = gap k' k := add_comm ..
-theorem gap_triangle : gap k c ≤ gap k k' + gap k' c := by unfold gap; linarith [given_triangle k k' c, given_triangle c k' k]
 
 variable {k k' c c'}
 

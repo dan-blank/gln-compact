@@ -55,8 +55,6 @@ namespace IsStage
 variable (h : IsStage t Y X)
 include h
 
-theorem le_span : X ≤ span Y := by simpa using span.mono h.low
-
 theorem lead_inf (l : s ≤ t) : lead s (Y ⊓ sub X) = lead s Y := by
   refine (lead_mono le_rfl inf_le_left).antisymm ?_
   obtain rfl | l := l.eq_or_lt

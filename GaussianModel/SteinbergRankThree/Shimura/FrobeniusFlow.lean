@@ -35,27 +35,6 @@ theorem Artin.exists_hom {Z : GaussianFoundations.Flow} (A : Artin Z K) : ∃ f 
       simpa only [← A.pos_eq (rel _)] using t.eventually (Z.continuous_pos.continuousAt.eventually_mem (Metric.closedBall_mem_nhds _ one_pos))
   rwa [A.unique (A.closed.mem_of_tendsto (t.prodMk_nhds k) (.of_forall rel)) (rel z)] at k
 
-theorem Away.exists_compact_units (v : Place K) :
-    ∃ C : Set (Away v)ˣ, IsCompact C ∧ ∀ t, ∃ a : Kˣ, t * Units.map (algebraMap K (Away v)).toMonoidHom a ∈ C := by
-  obtain ⟨V, c, n⟩ := exists_compact_mem_nhds (1 : (Away v)ˣ)
-  let p : Idele K →* (Away v)ˣ := Units.map (proj v).toMonoidHom
-  have l : 0 < pos (primeClass v) := by simpa using Real.log_pos (Nat.one_lt_cast.2 (one_lt_pnorm v))
-  obtain ⟨s, -, cover⟩ := (Facts.isCompact_preimage_pos (K := K) (isCompact_Icc (a := 0) (b := pos (primeClass v)))).elim_nhds_subcover
-    (fun c => QuotientGroup.mk '' {x | p (c.out⁻¹ * x) ∈ V}) fun c _ => by
-      conv => arg 1; rw [← QuotientGroup.out_eq' c]
-      exact QuotientGroup.isOpenMap_coe.image_mem_nhds
-        (((continuous_proj.units_map _).comp (continuous_const_mul _)).tendsto' _ _ (by simp) n)
-  refine ⟨_, s.isCompact_biUnion fun d _ => c.smul (p d.out), fun t => ?_⟩
-  have e : p (idele t) = t := by ext1; simp [p, idele]
-  have one : p (primeIdele v) = 1 := Units.ext (Away.ext (by simp [p, adele_one]) fun w h => by
-    simp [p, ev_proj h, ev_primeIdele_ne h, adele_one, ev_adeleAt_ne h])
-  obtain ⟨m, h, -⟩ := existsUnique_add_zsmul_mem_Ico l (pos (idele t : GaussianFoundations.Ideles.Class K)) 0
-  obtain ⟨d, mem, x, near, eq⟩ := Set.mem_iUnion₂.1 (cover (a := (idele t * primeIdele v ^ m : Idele K)) (by
-    simpa [show (primeIdele v : GaussianFoundations.Ideles.Class K) = primeClass v from rfl] using Set.Ico_subset_Icc_self h))
-  obtain ⟨a, k⟩ := QuotientGroup.eq.1 eq.symm
-  refine ⟨a, Set.mem_iUnion₂.2 ⟨d, mem, _, near, ?_⟩⟩
-  rw [show Units.map _ a = _ from congrArg p k]; simp [e, one]
-
 namespace Weil
 variable [Datum] {Z : GaussianFoundations.Flow} (W : Weil Z)
 
@@ -77,14 +56,8 @@ def Fr (s : ℝ) : W.pairs := ⟨_, W.exists_flow.choose_spec.2.2 s⟩
 
 @[simp] theorem Fr_fst (s) : (W.Fr s).1.1 = Z.real s := rfl
 
-theorem Fr_add (s t) : W.Fr (s + t) = W.Fr s * W.Fr t := by simp [Fr, Z.real_add, W.exists_flow.choose_spec.2.1]
-
 @[fun_prop] theorem continuous_Fr : Continuous W.Fr :=
   (Z.continuous_real.prodMk (continuous_central.comp W.exists_flow.choose_spec.1)).subtype_mk _
-
-theorem Fr_snd_comm (s h) : (W.Fr s).1.2 * h = h * (W.Fr s).1.2 := Units.ext (Algebra.commutes ..)
-
-theorem Fr_comm (s φ) : W.Fr s * φ = φ * W.Fr s := Subtype.ext (Prod.ext (Z.real_comm ..) (W.Fr_snd_comm ..))
 
 end Weil
 end SteinbergRankThree

@@ -6,18 +6,6 @@ open Set Function MeasureTheory ProbabilityTheory GaussianFoundations.Flag
 variable {L : Lin} [World L] {ℓ : ℕ} {I J J' β : Type} [Fintype J] [Fintype J'] {α : J → Type} {α' : J' → Type}
   {k : ∀ j, (I → Fin ℓ) → α j} {k' : ∀ j, (I → Fin ℓ) → α' j} {n : J → ℕ} {n' : J' → ℕ}
 
-theorem exists_reads [p : Fact ℓ.Prime] {k : (I → Fin ℓ) → β} (h : Finitary k)
-    (e : ∀ x x', unif.real {y | k y = k x} = unif.real {y | k y = k x'}) : ∃ n, Reads k n := by
-  classical
-  have s := h.sum_unif (s := h.finite_range.toFinset) (by simp)
-  rw [Finset.sum_eq_card_nsmul (b := unif.real {y | k y = k 0}) (by simpa using (e · 0)), nsmul_eq_mul] at s
-  generalize h.finite_range.toFinset.card = N at s
-  have ⟨T, d⟩ := h
-  obtain ⟨n, -, rfl⟩ := (Nat.dvd_prime_pow p.out).1 <| show N ∣ ℓ ^ T.card by
-    rw [unif_eq_card (dependsOn_map d (· = k 0)) 0, ← mul_assoc, inv_pow, mul_inv_eq_one₀ (by positivity), Fintype.card_fin] at s
-    norm_cast at s; exact ⟨_, s.symm⟩
-  exact ⟨n, h, fun x => by simpa [e x 0] using eq_inv_of_mul_eq_one_right s⟩
-
 structure IsChart (T : Finset I) (k : ∀ j, (I → Fin ℓ) → α j) (n : J → ℕ) : Prop where
   each (j) : Reads (k j) (n j)
   all (x y) : (∀ j, k j x = k j y) ↔ EqOn x y T

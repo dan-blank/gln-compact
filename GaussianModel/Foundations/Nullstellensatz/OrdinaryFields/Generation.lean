@@ -38,11 +38,6 @@ def scalar : F →+* numbers (lin F B) :=
     · simp
     · exact Lin.Sub.ext fun v => Sum.elim_comp_inl_inr v ▸ Op.rel_graph
 
-theorem exists_number (j : SitedFieldEmbedding K L) {a : numbers L} (h : ∃ Y, j Y = a.1.graph) : ∃ b, mapNumbers j b = a := by
-  obtain ⟨Y, y⟩ := h
-  obtain ⟨b, rfl⟩ := (Op.exists_graph (Γ := Y)).2 ⟨j.eq_iff.1 (by simp [y]), j.eq_iff.1 (by simp [y])⟩
-  exact ⟨⟨b, mem_numbers.2 (j.on_iff.1 (y ▸ mem_numbers.1 a.2))⟩, Subtype.ext (Op.graph_inj.1 (by simp [y]))⟩
-
 variable {e : SitedFieldEmbedding (lin F B) K}
 
 variable [Complete K] [Complete L]

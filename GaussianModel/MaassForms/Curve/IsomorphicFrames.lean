@@ -437,10 +437,4 @@ theorem Frame.IsCopy.isCopy_of_ultralimit (h : ∀ᶠ i in 𝒰, (T i).IsCopy (U
   simp only [e, e', ← ultralimit_inf, ← x]
   exact le_of_tendsto_of_tendsto (tendsto_dist_ultralimit ..) (r.const_mul δ) (k.mono fun _ k => k.2.2 j)
 
-theorem Points.Ultra.Lim.isCopy {Λ : Points.Ultra G P P' 𝒰} (t : Λ.Lim T T') (u : Λ.Lim U U') (h : ∀ᶠ i in 𝒰, (T i).IsCopy (U i)) : T'.IsCopy U' :=
-  .isCopy_of_ultralimit h (t.sites ▸ T'.countable) (u.sites ▸ U'.countable) t.width u.width t.unit u.unit fun E => by
-    obtain ⟨n, ψ, y, -, rfl⟩ := E.exists_cells univ_mem
-    obtain ⟨x, rfl⟩ := Λ.surjective.comp_left y
-    exact ⟨_, t.K_sum ψ x, u.K_sum ψ x⟩
-
 end Maass

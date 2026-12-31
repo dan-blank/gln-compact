@@ -152,39 +152,9 @@ structure IsReduction (x : Galois.Point (FieldUltrapower 𝒰 L) k) : Prop where
     ∃ a', HasValue x.toSpec a a' ∧ Tendsto (D.ρ · a) l (𝓝 (rk a'.range))
   values {E : ℕ → SubField L} : (∀ n, constants L ≤ E n) → ∃ Q : Class k, ∀ {ι : Type} [Finite ι] (X : k.Sub ι), Q X ↔ ∃ A, SubField.uprod 𝒰 E A ∧ x A = X
 
-theorem exists_isReduction (e : IsEnd l) (u : ↑𝒰 ≤ (atTop : Filter ℕ)) : ∃ (k : Lin) (_ : Tensor k) (x : Galois.Point (FieldUltrapower 𝒰 L) k), D.IsReduction l x := by
-  have s := D.splits e u fun _ => le_top
-  rw [show SubField.uprod 𝒰 (fun _ => (⊤ : SubField L)) = ⊤ from top_unique fun _ _ X _ =>
-    let ⟨_, _, e⟩ := exists_ultralimit_eq X; e ▸ SubField.uprod_ultralimit (by simp)] at s
-  obtain ⟨V⟩ := (D.category 𝒰 e).nonempty_vectors
-  exact ⟨V.lin s, inferInstance, V.point s, e, fun _ _ => V.onto s, fun h => let ⟨a, x, y⟩ := V.exists_hasValue s h; ⟨a, x, by rw [y]; exact D.tendsto_ρ _ e⟩,
-    fun h => ⟨V.values s (D.splits e u h), fun _ => .rfl⟩⟩
-
 variable {D} {k : Lin} [Tensor k] {x : Galois.Point (FieldUltrapower 𝒰 L) k}
 
-theorem IsReduction.tendsto_image (h : D.IsReduction l x) {f : ℕ → L.Map ι κ} (i : ∀ n, pol (val (D.v n)) (f n) ≤ 0) (A : ℕ → L.Sub ι) :
-    ∃ f', HasValue x.toSpec (ultralimitMap 𝒰 f) f' ∧ Tendsto (fun η => limUnder 𝒰 fun n => (D.ϖ n).rOn (η * D.Δ n) (A n) (f n)) l (𝓝 (rk (f'.image (x (ulim 𝒰 A))))) := by
-  choose e k using fun n => (⟨_, isProj (D.v n) (A n)⟩ : ∃ e, IsProj (D.v n) (A n) e)
-  obtain ⟨p, a, -⟩ := h.acts (D.tendsto_of_pol h.isEnd (k · |>.pol)); obtain ⟨f', b, -⟩ := h.acts (D.tendsto_of_pol h.isEnd i)
-  obtain ⟨g, c, t⟩ := h.acts (D.tendsto_of_pol h.isEnd fun n => (pol_comp ..).trans (add_nonpos (i n) (k n).pol))
-  obtain rfl : _ = g := (b.comp a).unique (by simpa using c)
-  have im : (ultralimitMap 𝒰 e).range = ulim 𝒰 A := by simpa using ultralimit_congr₄ (𝒰 := 𝒰) (.of_forall (k · |>.range))
-  have idem : (ultralimitMap 𝒰 e).comp (ultralimitMap 𝒰 e) = ultralimitMap 𝒰 e := by rw [← ultralimitMap_comp]; congr 1; ext n u : 2; exact (k n).fix ((k n).mem _)
-  have : x (ulim 𝒰 A) = p.range := x.eq_of_ge (by simpa [im] using x.image_le a ⊤) (im ▸ (a.rk_eq (DFunLike.congr_fun idem)).ge)
-  exact ⟨f', b, by simpa [this, Powers.rOn_eq _ _ _ (k _), (D.tendsto_r 𝒰 _ fun n => (f n).comp (e n)).limUnder_eq] using t⟩
-
-theorem IsReduction.tendsto_rk (h : D.IsReduction l x) (f : Mat ι κ) (A : ℕ → L.Sub ι) :
-    Tendsto (fun η => limUnder 𝒰 fun n => (D.ϖ n).rOn (η * D.Δ n) (A n) (.ofMat f)) l (𝓝 (rk ((x (ulim 𝒰 A)).map f))) := by
-  obtain ⟨g, e, t⟩ := h.tendsto_image (fun _ => (pol_ofMat f).le) A
-  rw [ultralimitMap_ofMat] at e; simpa [e.unique (.ofMat f)] using t
-
 end Depths
-
-abbrev Powers.depths {v : L.Place} (ϖ : Powers v) : Depths L := ⟨fun _ => v, fun _ => ϖ, fun _ => 1, fun _ => one_pos⟩
-
-theorem Depths.IsReduction.tendsto_ultrapowerDiagonal {k : Lin} [Tensor k] {x : Galois.Point (FieldUltrapower 𝒰 L) k} {v} {ϖ : Powers (L := L) v} (h : ϖ.depths.IsReduction l x) (f : Mat ι κ) (A) :
-    Tendsto (ϖ.rOn · A (.ofMat f)) l (𝓝 (rk ((x (udiag 𝒰 L A)).map f))) := by
-  simpa [tendsto_const_nhds.limUnder_eq] using h.tendsto_rk f fun _ => A
 
 end
 end Maass.Reduction.ValuationRanks.Valuations

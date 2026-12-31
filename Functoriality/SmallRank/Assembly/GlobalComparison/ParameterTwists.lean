@@ -18,10 +18,6 @@ lemma Z_tw (z : ℂ) (φ : Par x) (t g) : Z x (twP z φ) t g = Z x φ t g * nrm 
 lemma tensor_normCharacter_eq_twist (φ : Par x) (z : ℂ) : tenP φ (parameterOfCharacter x (nrm x.k x.P z * WeilDeligneTheory.triv x.W)) = twP z φ :=
   Z_ext fun t g hg => by
     rw [z_tenP weil, invariant_parameterOfCharacter weil x (isB_nrm _), Z_tw, Pi.mul_apply, show WeilDeligneTheory.triv x.W g = 1 from trivialIrreducibleWeilCharacter_apply hg, mul_one]
-lemma tensor_twist₂ (φ ψ : Par x) (z : ℂ) : tenP φ (twP z ψ) = twP z (tenP φ ψ) :=
-  Z_ext fun t g _ => by rw [z_tenP weil, Z_tw, Z_tw, z_tenP weil, mul_assoc]
-lemma dual_tw (φ : Par x) (z : ℂ) : dualP (twP z φ) = twP (-z) (dualP φ) :=
-  Z_ext fun t g hg => by rw [Z_dual weil, Z_tw, Z_tw, Z_dual weil, nrm_inv weil x _ hg]
 lemma unramified_twist_iff {t} {a : BoundedIrreducibleWeilCharacter x.k x.P} : IsUnramifiedIrreducible (twI t a) ↔ IsUnramifiedIrreducible a :=
   forall₂_congr fun g hg => by simp [twI, nrm_I weil x _ hg]
 lemma xf_twI_eq_xf_add (t : ℝ) (a : BoundedIrreducibleWeilCharacter x.k x.P) (w) : E.xf (twI t a) w = E.xf a (w + t * Complex.I) := by
@@ -92,26 +88,4 @@ lemma pol_L (φ : Par x) (s) : (inverseLPolynomial φ).eval ((x.q : ℂ) ^ (-s))
   split_ifs
   · rw [mul_assoc, ← Complex.cpow_add _ _ (q_ne weil x)]; congr 3; ring
   · simp
-lemma pol_deg (φ : Par x) : (inverseLPolynomial φ).natDegree ≤ φ.card := by
-  refine (natDegree_multiset_prod_le _).trans ((Multiset.sum_le_card_nsmul _ 1 fun d hd => ?_).trans (by simp))
-  obtain ⟨_, h, rfl⟩ := Multiset.mem_map.1 hd
-  obtain ⟨a, -, rfl⟩ := Multiset.mem_map.1 h
-  compute_degree
-lemma pol_root {φ : Par x} {θ : ℝ} (h : ∀ a ∈ φ, -θ ≤ a.2) {y} (e : (inverseLPolynomial φ).eval y = 0) : (x.q : ℝ) ^ (-θ) ≤ ‖y‖ := by
-  rw [pol_ev, Multiset.prod_eq_zero_iff] at e
-  obtain ⟨a, ha, e⟩ := Multiset.mem_map.1 e
-  unfold cf at e
-  split_ifs at e with u
-  · have := congrArg norm (sub_eq_zero.1 e)
-    rw [norm_mul, norm_mul, u.norm weil x, Complex.norm_natCast_cpow_of_pos (by exact_mod_cast q_pos x), one_mul,
-      norm_one, Complex.neg_re, Real.rpow_neg (q_pos x).le, eq_comm,
-      inv_mul_eq_one₀ (Real.rpow_pos_of_pos (q_pos x) _).ne'] at this
-    rw [← this]
-    refine Real.rpow_le_rpow_of_exponent_le (one_lt_q x).le ((h a ha).trans ?_)
-    simp; positivity
-  · simp at e
-lemma pol_unr {φ : Par x} (h : Unr φ) (y) : (inverseLPolynomial φ).eval y = ((sat φ).map fun α => 1 - α * y).prod := by
-  rw [pol_ev, sat, Multiset.map_map]
-  refine congrArg Multiset.prod (Multiset.map_congr rfl fun a ha => ?_)
-  simp [cf, (h a ha).2, (h a ha).1, locOf]
 end AutomorphicRepresentationsGL.Gl

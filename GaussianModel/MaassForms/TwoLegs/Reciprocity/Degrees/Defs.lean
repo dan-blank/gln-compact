@@ -35,9 +35,4 @@ variable {u : Spectator k} {T : Frame k G P} {M : Problem k G P} {m : Modulus G}
 theorem IsSlope.le (h : IsSlope r D ρ) (h' : IsSlope r D' ρ') (l : D < D') : ρ ≤ ρ' :=
   le_of_mul_le_mul_left (by linarith [h D', h' D]) (sub_pos.2 l)
 
-theorem IsSlope.eq (h : IsSlope r D ρ) (d : HasDerivAt r ρ' D) : ρ' = ρ := sub_eq_zero.1 <|
-  IsLocalMin.hasDerivAt_eq_zero (.of_forall fun t => by have := h t; simp only [Pi.sub_apply]; linarith) (d.sub (hasDerivAt_mul_const ρ))
-
-theorem Spectator.off (u : Spectator k) {Y : k.Sub Unit} (o : On u.W Y) : On u.ownᶜ Y := On.compl o u.apart.symm
-
 end Maass.Legs.ReciprocityClassField.Degrees

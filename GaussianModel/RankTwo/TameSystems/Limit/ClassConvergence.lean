@@ -71,13 +71,6 @@ theorem Converges.tendsto_vol (x : S.Converges X) :
     exact (div_le_iff₀ (pow_pos (S.pos k) 2)).1 (by linarith)
   · exact l.not_ge (x.le_vol (n.mono fun k h => (le_div_iff₀ (pow_pos (S.pos k) 2)).1 (not_lt.1 h)))
 
-theorem Converges.tendsto_dot (x : S.Converges X) (y : S.Converges Y) :
-    Tendsto (fun k => (S.term k).dot ((S.term k).cls (X k)) ((S.term k).cls (Y k)) / S.u k ^ 2) S.𝒱 (𝓝 (S.limit.dot (S.limit.cls (glue X)) (S.limit.cls (glue Y)))) := by
-  refine Tendsto.mono_right ((((x.mul y).tendsto_vol.sub x.tendsto_vol).sub y.tendsto_vol).congr' ((x.term.and y.term).mono fun k h => ?_)) (congrArg _ ?_).le
-  · simp only [Pi.mul_apply X, cls_mul h.1 h.2, vol_eq_dot, map_add, LinearMap.add_apply, dot_comm ((S.term k).cls (Y k)) ((S.term k).cls (X k))]; ring
-  · rw [show glue (X * Y) = glue X * glue Y from rfl]
-    simp only [cls_mul x.rational y.rational, vol_eq_dot, map_add, LinearMap.add_apply, dot_comm (S.limit.cls (glue Y)) (S.limit.cls (glue X))]; ring
-
 end Maass.Varieties.Printed.Limits.Sequence
 
 namespace Maass.Varieties

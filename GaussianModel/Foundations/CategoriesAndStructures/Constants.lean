@@ -6,29 +6,6 @@ open CategoryTheory Limits MonoidalCategory Function Lin.Sub Statement
 variable {C : Type} [SmallCategory C] [Abelian C] [MonoidalCategory C] [SymmetricCategory C] [Numbers C] [Rules C]
   {P ι : Type} [Finite ι] {A Q W : C} {L : Lin} (τ : Twists C P)
 
-theorem exists_embedding {U : C} (h : IsConstant U) :
-    ∃ (S W : C) (n : ℕ) (f : Fin n → (S ⊗ U ⟶ W)), Spectator S ∧ Spectator W ∧ Injective (ev f) := by
-  obtain ⟨n, l⟩ := exists_nat_gt (rank U)
-  have p := (Rules.rank_nonneg U).trans_lt l
-  obtain ⟨Q, q, rQ⟩ := Rules.exists_constant (C := C) (inv_nonneg.2 p.le)
-  obtain ⟨R, r, rR⟩ := Rules.exists_constant (C := C) (sub_nonneg.2 ((div_le_one p).2 l.le))
-  have s := spectator_sum (ι := Fin n) q (by simp [rQ, p.ne'])
-  rw [constant_iff] at h q r
-  have := Rules.left_exact h.1
-  let j : U ⊗ Q ⟶ (U ⊗ Q) ⊞ R := biprod.inl
-  have a := isQuot_im (ev_unit_inj j)
-  have b : IsQuot (im fun _ : Unit => j) ⊤ R := ⟨le_top, _, _, biprod.snd, ev_unit_inj (𝟙 _), im_epi _, inferInstance, fun x =>
-    (elements_exact_of_exact (ShortComplex.Splitting.ofHasBinaryBiproduct (U ⊗ Q) R).exact x).trans (by simp [mem_im, funext_iff, j])⟩
-  have e χ [Adds χ] : χ ((U ⊗ Q) ⊞ R) = χ (U ⊗ Q) + χ R := by rw [a.size χ, b.size χ, (isQuot_top _).size χ]; ring
-  have w : Spectator ((U ⊗ Q) ⊞ R) := by
-    refine ⟨constant_iff.2 ⟨(isQuot_top _).bundle_iff.2 ((a.bundle_iff.1 (Rules.bundle_tensor h.1 q.1)).trans (b.bundle_iff.1 r.1)),
-      by simp [e, Rules.degree_tensor _ h.1, h, q, r], (isQuot_top _).near_iff.2 fun Z _ _ => ?_⟩, by simp [e, Rules.rank_tensor _ h.1, rQ, rR, div_eq_mul_inv]⟩
-    linarith [a.near_iff.1 (h.2.2.tensor h.1 q.1 q.2.2) (Z ⊓ _) bot_le inf_le_right, b.near_iff.1 r.2.2 (Z ⊔ _) le_sup_right le_top,
-      size_modular degree Z (im fun _ => j)]
-  have i : Injective (ev fun i => U ◁ biproduct.π (fun _ : Fin n => Q) i ≫ j) := fun x y e =>
-    ev_map_inj (tensorLeft U) ev_biproduct.1 (funext fun i => el_injective₂ j (by simpa using congrFun e i))
-  exact ⟨_, _, n, _, s, w, ev_comp_inj (β_ _ U).hom i⟩
-
 def along (f : ι → (A ⟶ W)) (Y : SumSubobject A Unit) : SumSubobject W ι := ⟨Y.group.map ((ev f).comp (Pi.evalAddMonoidHom _ ())), by
   obtain ⟨_, B, g, rfl⟩ := Y
   exact ⟨B, fun i => g () ≫ f i, by rw [AddMonoidHom.map_range]; congr 1; ext; simp⟩⟩
@@ -37,8 +14,6 @@ variable {f : ι → (A ⟶ W)} {X Y : SumSubobject A Unit}
 
 theorem mem_along {x} : x ∈ along f Y ↔ ∃ y ∈ Y, ev f (y ()) = x := .rfl
 theorem along_im (g : Q ⟶ A) : along f (im fun _ => g) = im fun i => g ≫ f i := by ext; simp [mem_along, mem_im]
-
-theorem along_sup : along f (X ⊔ Y) = along f X ⊔ along f Y := Lin.Sub.ext fun x => SetLike.ext_iff.1 (AddSubgroup.map_sup X.group Y.group _) x
 
 theorem along_inf (i : Injective (ev f)) : along f (X ⊓ Y) = along f X ⊓ along f Y :=
   Lin.Sub.ext fun x => SetLike.ext_iff.1 (AddSubgroup.map_inf X.group Y.group ((ev f).comp (Pi.evalAddMonoidHom _ ())) fun _ _ h => funext fun _ => i h) x

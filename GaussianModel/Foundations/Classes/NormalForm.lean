@@ -53,15 +53,9 @@ theorem exists_inf (e e' : Expr C σ ι) : ∃ p : Expr C σ ι, ∀ {L' : Lin} 
 
 variable (e : Expr C σ κ) {A : ∀ g, L.Sub (σ g)}
 
-theorem eval_mem {P : Class L'} {φ : PHom C L'} {A : ∀ g, L'.Sub (σ g)} (c : φ.range ≤ P) (h : ∀ g, P (A g)) : P (e.eval φ A) :=
-  P.relImage (c (φ.range_self e.const)) (P.sigma fun _ => h _)
-
 theorem rk_eval [Ranked L'] (φ : PHom C L') (A : ∀ g, L'.Sub (σ g)) : rk (e.eval φ A) =
     rk ((sigma fun a => A (e.g a)) ⊓ φ (e.K.map .fst)) - rk ((sigma fun a => A (e.g a)) ⊓ φ (e.K.comap .inl)) + rk (φ (e.K.comap .inr)) := by
   simp only [eval, rk_relImage, φ.map_map _ e.const, φ.map_comap _ e.const]
-
-theorem dist_eval [Ranked L'] [Fintype e.α] (φ ψ : PHom C L') (A B : ∀ g, L'.Sub (σ g)) :
-    dist (e.eval φ A) (e.eval ψ B) ≤ dist (φ e.K) (ψ e.K) + ∑ a, dist (A (e.g a)) (B (e.g a)) := (dist_relImage ..).trans (by simp)
 
 @[fun_prop] theorem continuous_eval [Ranked L'] (φ : PHom C L') : Continuous (e.eval φ) := by unfold eval; fun_prop
 

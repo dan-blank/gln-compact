@@ -10,9 +10,6 @@ variable {S D : Type} [SmallCategory D] [Abelian D] [MonoidalCategory D] [Symmet
 
 def sectionsTensorRight (X : Subobject (ι.obj (T ⊗ U))) (Q : S) : Subobject (ι.obj (T ⊗ U ⊗ Q)) := subobjectImage (ι.map (α_ T U Q).hom) (tensorSubobject ι X Q)
 
-theorem sectionsTensorRight_sectionsTensorRight (X : Subobject (ι.obj (T ⊗ U))) (Q R) : subobjectImage (ι.map (T ◁ (α_ U Q R).hom)) (sectionsTensorRight (sectionsTensorRight X Q) R) = sectionsTensorRight X (Q ⊗ R) := by
-  simp only [sectionsTensorRight, ← img_associator_cylinder_cylinder, cylinder_img, beside_map, img_img, ← ι.map_comp, Category.assoc, pentagon]
-
 theorem subobjectImage_sectionsTensorRight (e : Q ≅ Q') (X : Subobject (ι.obj (T ⊗ U))) : subobjectImage (ι.map (T ◁ U ◁ e.hom)) (sectionsTensorRight X Q) = sectionsTensorRight X Q' := by
   simp only [sectionsTensorRight, ← img_cylinder_of_iso ι e, img_img, ← ι.map_comp, associator_naturality_right]
 
@@ -55,13 +52,6 @@ theorem Holds.preimg {m : κ → (ι.obj U' ⟶ ι.obj V)} {n : ν → _} {F X} 
 theorem Holds.graph {ρ : Realisation ι U V} (h : Holds σ w ρ.n F X) (ρ' : Realisation ι U' V) (s : IsStrictMap ι f) : Holds σ w (graph ρ f ρ') F X := by
   simpa [whisker] using h.preimg (f := 𝟙 _) ρ.inj (holds_graph σ ρ ρ' s w) .inl (by simp)
 
-theorem map_graph (ρ : Realisation ι U V) (ρ' : Realisation ι U' V) : (rep (graph ρ f ρ') F).map (.pull .inr) = rep ρ'.n (subobjectImage f F) := by
-  rw [rep_map, rep_img]; rfl
-
-theorem map_graph₂ (ρ : Realisation ι U V) (ρ' : Realisation ι U' V) (X) :
-    (rep (fun i => whisker ι T (graph ρ f ρ' i)) X).map (.pull .inr) = rep (fun i => whisker ι T (ρ'.n i)) (subobjectImage (whisker ι T f) X) := by
-  simp only [rep_map, rep_img, ← whisker_comp]; rfl
-
 namespace Good
 
 theorem preimg {F X} (h : Good σ V w F X) (s : IsStrictMap ι f) (ρ : Realisation ι U V) :
@@ -80,9 +70,6 @@ theorem iso (e : U ≅ U') : Good σ V w (subobjectImage (ι.map e.hom) F) (subo
   · simpa only [whisker_map, preimg_subobjectImage] using h.preimg (strictMap e.hom) (ρ.pull e)
   · convert h.preimg (strictMap e.inv) (ρ.pull e.symm)
     exacts [img_iso (ι.mapIso e) F, (img_iso (ι.mapIso (whiskerLeftIso _ e)) X).trans (by rw [whisker_map]; rfl)]
-
-theorem assoc : Good σ V w (tensorSubobject ι (tensorSubobject ι F Q) Q') (sectionsTensorRight (sectionsTensorRight X Q) Q') ↔ Good σ V w (tensorSubobject ι F (Q ⊗ Q')) (sectionsTensorRight X (Q ⊗ Q')) := by
-  rw [← img_associator_cylinder_cylinder, ← sectionsTensorRight_sectionsTensorRight, iso]
 
 theorem congr (h : Good σ V w (tensorSubobject ι F Q) (sectionsTensorRight X Q)) (e : Q ≅ Q') : Good σ V w (tensorSubobject ι F Q') (sectionsTensorRight X Q') := by
   rw [← img_cylinder_of_iso ι e, ← subobjectImage_sectionsTensorRight e]; exact (iso (whiskerLeftIso U e)).2 h
@@ -108,49 +95,6 @@ theorem width {X} (h : Good σ V w' F X) (l : w ⟶ w') : Good σ V w F (Cat.pre
   obtain rfl : Y = rep _ _ := SetLike.coe_injective ((el_injective₂ (ι.map (σ.T.map l ▷ V))).comp_left.image_injective (congrArg SetLike.coe e))
   exact y
 
-theorem riemann_roch (h : Good σ V w F X) : rank (X : D) = h₀ (F : D) w :=
-  h.elim fun ρ h => by rw [← σ.riemann_roch h (isQuot_rep ρ.inj F), rank_rep_of_injective (inj_whisker ρ.inj _)]
-
-theorem generation {X} (h : Good σ V w' F X) (l : w ⟶ w') (s : IsStrictMap ι f) (ρ' : Realisation ι U' V) :
-    ((w' : ℝ) - w) * rank (subobjectImage f F : D) - (rank (subobjectImage (whisker ι _ f) X : D) -
-      rank (Cat.preimg (ι.map (σ.T.map l ▷ U')) (subobjectImage (whisker ι _ f) X) : D)) ∈ Set.Icc 0 (h₁ (F : D) w) := by
-  obtain ⟨ρ, h⟩ := h
-  have := σ.generation (.pull .inr) l (h.graph ρ' s) (isQuot_rep (inj_elim ρ.inj _) F)
-  rwa [map_graph, map_graph₂, ← push_width, push_rep, rank_rep_of_injective ρ'.inj, rank_rep_of_injective (inj_whisker ρ'.inj _), rank_rep_of_injective (inj_comp (inj_whisker ρ'.inj _) _)] at this
-
-theorem exactness {Y} (h : Good σ V w F X) (k : Good σ V w (subobjectImage f F) Y) (s : IsStrictMap ι f) :
-    rank (modulo Y (subobjectImage (whisker ι _ f) X)) ≤ h₁ ((F ⊓ Cat.preimg f ⊥ : Subobject _) : D) w := by
-  obtain ⟨⟨ρ, h⟩, ρ', k⟩ := And.intro h k
-  have q := isQuot_rep (m := graph ρ f ρ') (inj_elim ρ.inj _) (F ⊓ Cat.preimg f ⊥)
-  rw [rep_inf (inj_elim ρ.inj _), rep_graph_preimg, rep_bot, ← inf_assoc, inf_of_le_left (b := im _) rep_le] at q
-  rw [Holds, ← map_graph ρ] at k
-  have := σ.exactness (h.graph ρ' s) k q
-  rwa [map_graph₂, ← rep_inf (inj_whisker ρ'.inj _), rank_rep_of_injective (inj_whisker ρ'.inj _), rank_rep_of_injective (inj_whisker ρ'.inj _), ← rank_modulo] at this
-
 end Good
-
-variable (σ) in
-theorem exists_good {Y : Subobject (ι.obj U)} (ρ : Realisation ι U V) (ρ' : Realisation ι U' V) (s : IsStrictMap ι f) (r : RegAt V σ Y)
-    (b : Sat (rep ρ.n Y) ⊤) : ∃ Q, Spectator (ι.obj Q) ∧ ∀ w, ∃ X, IsStrict ι X ∧ Good σ (V ⊗ Q) w (tensorSubobject ι (subobjectImage f Y) Q) X := by
-  obtain ⟨G, g, e, -⟩ := exists_graph ρ ρ' s
-  have k := rep_graph (f := f) ρ ρ' Y
-  have q : IsQuot (auxiliaryTransform Y) (auxiliaryTransform ⊤) (cokernel Y.arrow) := by simpa using isQuot_ofSubobject_cokernel Y
-  have i : Injective (ev (graph ρ f ρ')) := inj_elim ρ.inj _
-  rw [e] at k
-  obtain ⟨Q, sp, h⟩ := σ.exists_Γ (Y := rep (graph ρ f ρ') Y) (.pull .inr) ρ.spec (k ▸ Class.inf _ (σ.reg_sim g ρ.spec) (Class.comap _ (r.out ρ))) <|
-    ((q.along i).bundle_iff.1 ((q.along ρ.inj).bundle_iff.2 (b.mono (q.along ρ.inj).le le_top))).trans <| sat_top_of_dgr_eq_zero ρ.spec.const <| by
-      rw [← rep, rep_top, size_im _ i, (constant_iff.1 (Sorted.const _)).2.1]
-  refine ⟨Q, sp, fun w => ?_⟩
-  obtain ⟨X, h⟩ := h w
-  rw [map_graph, ← rep_tensor_id_cylinder] at h
-  let a := ρ'.prod (.self sp)
-  have l := σ.mono h (holds_top σ a w) (rep_le.trans rep_top.ge)
-  obtain ⟨_, m, rfl⟩ := σ.strict h
-  obtain ⟨X, x, e⟩ := Sorted.pull (ι := ι) (fun i => σ.T.obj w ◁ a.m i) m
-  refine ⟨X, x, a, ?_⟩
-  simp only [Holds, Realisation.n, whisker_map] at l ⊢
-  convert h
-  ext y; rw [mem_rep]
-  exact ⟨by rintro ⟨b, m, rfl⟩; exact (e b).1 m, fun m => by obtain ⟨b, -, rfl⟩ := mem_rep.1 (l m); exact ⟨b, (e b).2 m, rfl⟩⟩
 
 end GaussianFoundations.Cat.Sorts

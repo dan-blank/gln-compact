@@ -1,4 +1,4 @@
-import Functoriality.SmallRank.Statements.TensorProductLifting.Main
+import Functoriality.SmallRank.Statements.TensorProductLifting.Hypotheses
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
 set_option linter.unusedSectionVars false
 noncomputable section
@@ -33,9 +33,6 @@ def WhittakerUniqueSp (n : ℕ) : Prop := ∀ (χ : AddChar (Fv F v) Circle),
 def SphOneGL (n : ℕ) : Prop := ∀ (χ : AddChar (Fv F v) Circle), Unram v χ →
   ∀ 𝒲 : Submodule ℂ (GL (Fin n) (Fv F v) → ℂ), IrrAdmFn 𝒲 → IsWhittakerSpace χ 𝒲 →
   ∀ W ∈ 𝒲, W ≠ 0 → (∀ k ∈ IntegralGLSubgroup v (Fin n), rt k W = W) → W 1 ≠ 0
-def SphericalWhittakerOneSp (n : ℕ) : Prop := ∀ (χ : AddChar (Fv F v) Circle), OddUnram v χ →
-  ∀ 𝒲 : Submodule ℂ (Sp n (Fv F v) → ℂ), IsWhittakerModel₂ χ 𝒲 →
-  ∀ W ∈ 𝒲, W ≠ 0 → (∀ k ∈ Kv n v, rt k W = W) → W 1 ≠ 0
 end loc
 variable {F : Type} [Field F] [NumberField F] [IsTotallyReal F] {S0 : Finset (Pl F)} {n : ℕ}
 def IsJointlySmoothTestFunction (α : GA F S0 n → ℂ) : Prop := HasCompactSupport α ∧
@@ -52,10 +49,5 @@ def CuspidalL2LocallyModerate (m : SymplecticMeasureData F S0 n) : Prop := ∀ �
 def SmG (m : SymplecticMeasureData F S0 n) : Prop := Smoother (ΓG S0 n) (𝒩G S0 n) m.μ m.D
 variable (F S0)
 def GeneralLinearFiniteVolume : Prop := ∀ (ι : Type) [Fintype ι] [DecidableEq ι] [LinearOrder ι] (m : GeneralLinearMeasureData F S0 ι), m.μ m.D < ⊤
-def LeviSmoothingStatement : Prop := ∀ (ι : Type) [Fintype ι] [DecidableEq ι] [LinearOrder ι] [Nonempty ι] (m : GeneralLinearMeasureData F S0 ι),
-  Smoother ((ΓL F S0 ι).subgroupOf (G1 F S0 ι)) (𝒩L F S0 ι) m.μ m.D
 variable {F S0}
-def SquareIntegrableCuspFormBound (l : LeviMeasureData F S0 n) : Prop := ∀ μ : Measure (GL (Fin n) (RR F S0)), μ.IsHaarMeasure →
-  ∀ φ ∈ C2 ((ΓL F S0 _).subgroupOf (G1 F S0 _)) (𝒩L F S0 _) l.m.μ l.m.D,
-  FinSmooth (ex φ) → ∀ η, Test η → ∃ B, ∀ a, ‖conv μ (ex φ) η a‖ ≤ B
 end LocalHarmonicAnalysis

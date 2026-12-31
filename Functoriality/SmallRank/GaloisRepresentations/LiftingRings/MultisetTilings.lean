@@ -14,7 +14,6 @@ theorem tDim : T.TameRingSpecialFibreDimension := T.tDim
 theorem iA : T.ParahoricIharaAvoidance := T.iA
 theorem chi : T.Chi := TameTaylorWilesSystems.chi
 theorem tameGal : T.TameGal := TameTaylorWilesSystems.tameGal
-theorem kWloc : T.KhareWintenbergerFiniteInertiaFamily := TameTaylorWilesSystems.kWloc
 theorem fLtame : T.FontaineLaffailleTameWeights := TameTaylorWilesSystems.fLtame fLex fLmor fontaineLaffailleCrystalline_holds fLsub' fLess'
 theorem fLirr : T.FontaineLaffailleIrreducible := TameTaylorWilesSystems.fLirr
 theorem rw : T.InducedCharacterLiftingRing := TameTaylorWilesSystems.rw

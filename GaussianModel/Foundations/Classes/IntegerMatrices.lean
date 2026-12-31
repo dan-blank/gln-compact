@@ -30,8 +30,6 @@ def appHom (x : ι → M) : Mat ι κ →+ (κ → M) := .mk' (·.app x) (add_ap
     (∑ a ∈ s, f a).app x = ∑ a ∈ s, (f a).app x := map_sum (appHom x) f s
 
 @[simp] theorem app_fun_zero (f : Mat ι κ) : f.app (fun _ => (0 : M)) = 0 := map_zero f.app
-theorem app_fun_add (f : Mat ι κ) (x y : ι → M) : f.app (fun i => x i + y i) = f.app x + f.app y := map_add f.app x y
-theorem app_fun_sub (f : Mat ι κ) (x y : ι → M) : f.app (fun i => x i - y i) = f.app x - f.app y := map_sub f.app x y
 theorem app_fun_neg (f : Mat ι κ) (x : ι → M) : f.app (fun i => -x i) = -f.app x := map_neg f.app x
 
 theorem app_pi (f : Mat ι κ) (x : ι → μ → M) (k : κ) : f.app x k = fun m => f.app (fun i => x i m) k :=

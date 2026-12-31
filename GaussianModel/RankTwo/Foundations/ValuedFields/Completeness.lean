@@ -75,9 +75,6 @@ end TorsionPair
 theorem exists_tendsto_of_monotone [SemilatticeSup J] (m : Monotone Y) (h : ∀ j, Y j ≤ X) (i : J) (w : X ≲ Y i := by within) :
     ∃ M, Tendsto Y atTop (𝓝 M) := TorsionPair.exists_tendsto ⟨X, Y i, h i, w⟩ (.inl m) i fun j l => ⟨m l, h j⟩
 
-theorem exists_tendsto_of_antitone [SemilatticeSup J] (m : Antitone Y) (h : ∀ j, Z ≤ Y j) (i : J) (w : Y i ≲ Z := by within) :
-    ∃ M, Tendsto Y atTop (𝓝 M) := TorsionPair.exists_tendsto ⟨Y i, Z, h i, w⟩ (.inr m) i fun j l => ⟨h j, m l⟩
-
 def modSup (Y : J → K.Mod ι) : K.Mod ι := limUnder atTop fun F : Finset J => F.sup Y
 
 def HasSup (Y : J → K.Mod ι) : Prop := ∃ M, Tendsto (fun F : Finset J => F.sup Y) atTop (𝓝 M)
@@ -93,36 +90,11 @@ theorem tendsto : Tendsto (fun F : Finset J => F.sup Y) atTop (𝓝 (modSup Y)) 
 
 theorem le (j : J) : Y j ≤ modSup Y := ge_of_tendsto y.tendsto ((GaussianFoundations.Flag.eventually_mem_finset j).mono fun _ => Finset.le_sup)
 
-theorem le_iff : modSup Y ≤ X ↔ ∀ j, Y j ≤ X :=
-  ⟨fun h j => (y.le j).trans h, fun h => le_of_tendsto' y.tendsto fun _ => Finset.sup_le fun j _ => h j⟩
-
 theorem of_closed [Nonempty J] (c : IsClosed P) (s : ∀ M ∈ P, ∀ N ∈ P, M ⊔ N ∈ P) (h : ∀ j, Y j ∈ P) : modSup Y ∈ P :=
   c.mem_of_tendsto y.tendsto <| (GaussianFoundations.Flag.eventually_mem_finset (Classical.arbitrary J)).mono fun F m =>
     Finset.sup'_eq_sup ⟨_, m⟩ Y ▸ Finset.sup'_mem P s F _ Y fun j _ => h j
 
-theorem mem_closure [Nonempty J] (d : Directed (· ≤ ·) Y) : modSup Y ∈ closure (Set.range Y) := by
-  choose u h using d.finset_le
-  have l F : F.sup Y ≤ Y (u F) := Finset.sup_le (h F)
-  have w := y.tendsto.eventually (eventually_within _)
-  have k F := y.le (u F)
-  refine mem_closure_of_tendsto (f := fun F => Y (u F)) ((tendsto_iff_len (w.mono fun F w => ⟨(k F).within, w.2.trans_le (l F)⟩)).2 ?_) (by simp)
-  refine squeeze_zero' (by simp [add_nonneg]) (w.mono fun F w => ?_) ((tendsto_iff_len w).1 y.tendsto)
-  rw [len_of_le (k F)]; exact add_le_add (by simp) (len_mono_right _ (l F) w.2)
-
-theorem exists_near [Nonempty J] (d : Directed (· ≤ ·) Y) (e : 0 < ε) : ∃ j, modSup Y ≲ Y j ∧ len (modSup Y) (Y j) < ε := by
-  obtain ⟨_, ⟨a, b⟩, j, rfl⟩ := mem_closure_iff_nhds.1 (y.mem_closure d) _ ((eventually_within _).and (eventually_len_lt _ e))
-  exact ⟨j, a.2, b.2⟩
-
-theorem exists_finset (e : 0 < ε) : ∃ F : Finset J, modSup Y ≲ F.sup Y ∧ len (modSup Y) (F.sup Y) < ε :=
-  (y.tendsto.eventually ((eventually_within _).and (eventually_len_lt _ e))).exists.imp fun _ h => ⟨h.1.2, h.2.2⟩
-
 theorem lies (h : ∀ j, Lies S (Y j)) : Lies S (modSup Y) := Lies.of_tendsto y.tendsto (.of_forall fun _ => (Lies S).finsetSup fun j _ => h j)
-
-theorem apply (f : K.Mod ι → K.Mod κ) (s : ∀ M N, f (M ⊔ N) = f M ⊔ f N) (b : f ⊥ = ⊥ := by simp) (c : Continuous f := by fun_prop) :
-    HasSup (fun j => f (Y j)) ∧ modSup (fun j => f (Y j)) = f (modSup Y) := by
-  have t : Tendsto (fun F : Finset J => F.sup fun j => f (Y j)) _ _ := ((c.tendsto _).comp y.tendsto).congr fun F => by
-    induction F using Finset.cons_induction <;> simp_all
-  exact ⟨⟨_, t⟩, t.limUnder_eq⟩
 
 end HasSup
 
@@ -139,9 +111,6 @@ def modInf (Y : J → K.Mod ι) : K.Mod ι := limUnder atTop fun F : Finset J =>
 
 def HasInf (Y : J → K.Mod ι) : Prop := ∃ M, Tendsto (fun F : Finset J => F.inf Y) atTop (𝓝 M)
 
-theorem hasInf_of_le (h : ∀ j, X ≤ Y j) (i : J) (w : Y i ≲ X := by within) : HasInf Y := by
-  classical exact exists_tendsto_of_antitone (fun _ _ => Finset.inf_mono) (fun _ => Finset.le_inf fun j _ => h j) {i} (by simpa)
-
 namespace HasInf
 variable (y : HasInf Y)
 include y
@@ -150,47 +119,9 @@ theorem tendsto : Tendsto (fun F : Finset J => F.inf Y) atTop (𝓝 (modInf Y)) 
 
 theorem le (j : J) : modInf Y ≤ Y j := le_of_tendsto y.tendsto ((GaussianFoundations.Flag.eventually_mem_finset j).mono fun _ => Finset.inf_le)
 
-theorem le_iff : X ≤ modInf Y ↔ ∀ j, X ≤ Y j :=
-  ⟨fun h j => (y.le j).trans' h, fun h => ge_of_tendsto' y.tendsto fun _ => Finset.le_inf fun j _ => h j⟩
-
-theorem of_closed [Nonempty J] (c : IsClosed P) (s : ∀ M ∈ P, ∀ N ∈ P, M ⊓ N ∈ P) (h : ∀ j, Y j ∈ P) : modInf Y ∈ P :=
-  c.mem_of_tendsto y.tendsto <| (GaussianFoundations.Flag.eventually_mem_finset (Classical.arbitrary J)).mono fun F m =>
-    Finset.inf'_eq_inf ⟨_, m⟩ Y ▸ Finset.inf'_mem P s F _ Y fun j _ => h j
-
-theorem mem_closure [Nonempty J] (d : Directed (· ≥ ·) Y) : modInf Y ∈ closure (Set.range Y) := by
-  choose u h using d.finset_le
-  have l F : Y (u F) ≤ F.inf Y := Finset.le_inf (h F)
-  have w := y.tendsto.eventually (eventually_within _)
-  have k F := y.le (u F)
-  refine mem_closure_of_tendsto (f := fun F => Y (u F)) ((tendsto_iff_len (w.mono fun F w => ⟨(l F).trans_within w.1, (k F).within⟩)).2 ?_) (by simp)
-  refine squeeze_zero' (by simp [add_nonneg]) (w.mono fun F w => ?_) ((tendsto_iff_len w).1 y.tendsto)
-  rw [len_of_le (k F)]; exact add_le_add (len_mono_left (l F) _ w.1) (by simp)
-
-theorem exists_near [Nonempty J] (d : Directed (· ≥ ·) Y) (e : 0 < ε) : ∃ j, Y j ≲ modInf Y ∧ len (Y j) (modInf Y) < ε := by
-  obtain ⟨_, ⟨a, b⟩, j, rfl⟩ := mem_closure_iff_nhds.1 (y.mem_closure d) _ ((eventually_within _).and (eventually_len_lt _ e))
-  exact ⟨j, a.1, b.1⟩
-
-theorem exists_finset (e : 0 < ε) : ∃ F : Finset J, F.inf Y ≲ modInf Y ∧ len (F.inf Y) (modInf Y) < ε :=
-  (y.tendsto.eventually ((eventually_within _).and (eventually_len_lt _ e))).exists.imp fun _ h => ⟨h.1.1, h.2.1⟩
-
 theorem lies (h : ∀ j, Lies S (Y j)) : Lies S (modInf Y) := Lies.of_tendsto y.tendsto (.of_forall fun _ => (Lies S).finsetInf fun j _ => h j)
 
-theorem apply (f : K.Mod ι → K.Mod κ) (s : ∀ M N, f (M ⊓ N) = f M ⊓ f N) (b : f ⊤ = ⊤ := by simp) (c : Continuous f := by fun_prop) :
-    HasInf (fun j => f (Y j)) ∧ modInf (fun j => f (Y j)) = f (modInf Y) := by
-  have t : Tendsto (fun F : Finset J => F.inf fun j => f (Y j)) _ _ := ((c.tendsto _).comp y.tendsto).congr fun F => by
-    induction F using Finset.cons_induction <;> simp_all
-  exact ⟨⟨_, t⟩, t.limUnder_eq⟩
-
 end HasInf
-
-theorem exists_isLeast (c : IsClosed P) (s : ∀ M ∈ P, ∀ N ∈ P, M ⊓ N ∈ P) (z : Z ∈ P) (h : ∀ M ∈ P, X ≤ M) (w : Z ≲ X := by within) :
-    ∃ M, IsLeast P M :=
-  have y := hasInf_of_le (fun M : P => h M.1 M.2) ⟨Z, z⟩ w
-  have : Nonempty P := ⟨⟨Z, z⟩⟩
-  ⟨_, y.of_closed c s Subtype.prop, fun M m => y.le ⟨M, m⟩⟩
-
-theorem lies_of_isLeast (m : IsLeast P M) (c : S.Countable) (h : ∀ g : Equiv.Perm Site, (∀ s ∈ S, g s = s) → move g M ∈ P) : Lies S M :=
-  lies_of_le_move c fun g f => m.2 (h g f)
 
 theorem exists_isGreatest_zero {f : K.Mod ι → ℝ} (l : Z ≤ X) (z : f Z ≤ 0) (c : ContinuousOn f (Set.Icc Z X))
     (s : ∀ M ≤ X, ∀ N ≤ X, f (M ⊔ N) ≤ f M + f N) (w : X ≲ Z := by within) : ∃ M, IsGreatest {M | M ≤ X ∧ f M ≤ 0} M := by

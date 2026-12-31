@@ -324,21 +324,6 @@ theorem gammaFactor_twist_rank_two_eq_mul [Fact CharCusp] (I : In) {k : Fld} [Nu
   filter_upwards [gam_ne G1, n1, n2] with s h h1 h2
   rw [div_mul_div_comm, div_eq_div_iff h (mul_ne_zero h1 h2)]
   exact (M s).trans (mul_comm _ _)
-theorem archb (I : In) : ArchimedeanMaassTypeFamily := by
-  intro _ k _ _ n T l π u₁ u₂ Z A uπ mπ hu uZ H μ hμ
-  by_cases ne : ∃ τ, Tw T l τ
-  · obtain ⟨τ₀, t₀⟩ := ne
-    obtain ⟨w₀, tw₀⟩ := id t₀
-    obtain ⟨gZ₀, z₀⟩ := exists_isobaricGammaFactor I Z {cfT τ₀} uZ (unit_one' tw₀.1)
-    refine ⟨fun s => gZ₀ (s + u₁) * gZ₀ (s + u₂), fun τ t gA gZ gX c a z x e => ?_⟩
-    obtain ⟨w, tw⟩ := id t
-    have eZ : MeromorphicEq gZ gZ₀ := isobaricGammaFactor_right_eq_of_sameInf I uZ (Nat.succ_pos _) tw.1 tw₀.1 (I.twC k n T l τ w τ₀ w₀ tw tw₀).1 z z₀
-    have key := gammaFactor_twist_rank_two_eq_mul I uπ mπ hu hμ (H τ t).1 (H τ t).2 a x
-    have f : MeromorphicEq gA fun s => c * gZ₀ s := e.trans ((MeromorphicEq.rfl (f := fun _ => c)).mul eZ)
-    have r : rank {cf π two_pos} = 2 := by simp [rank]
-    rw [r]
-    exact key.trans (((f.shift u₁).mul (f.shift u₂)).trans (MeromorphicEq.of_eq fun s => by ring))
-  · exact ⟨0, fun τ t => absurd ⟨τ, t⟩ ne⟩
 theorem sameType_of (I : In) : TensorSameArchimedeanComponents := by
   intro k _ _ n r hn hr Z τ τ' σ σ' uZ uτ uτ' uσ uσ' S w w'
   have side : ∀ {τ : Cusp k (Fin n)} {σ : Cusp k (Fin r)}, τ.Unitary → σ.Unitary → IsWeakTensorProduct₂ Z {cf τ hn} {cf σ hr} →

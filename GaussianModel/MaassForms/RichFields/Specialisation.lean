@@ -30,9 +30,6 @@ structure Specialises (j : PartialFieldEmb k Ω') (A : ∀ g, Ω.Sub (s g)) (A' 
   rk_eq (g) : rk (A' g) = rk (A g)
   le {α : Type} [Finite α] (p : α → Perm Site) (g : α → G) (K) : k K → rk (blockOf A p g ⊓ K) ≤ rk (blockOf A' p g ⊓ j K)
 
-theorem PPoint.Extends.specialises {x : PPoint F Ω'} (e : x.Extends j) (h : ∀ g, F (A g)) : Specialises j A fun g => x (A g) :=
-  ⟨fun g => x.rk_eq (h g), fun p g _ c => by rw [← x.map_blockOf h, ← e.eq c]; exact x.le_rk_inf (blockOf_mem h p g) (e.le c)⟩
-
 namespace SameType
 
 theorem of_emb (σ : PartialFieldEmb F Ω') (l : k ≤ F) (m : ∀ g, F (A g)) (const : ∀ {ι : Type} [Finite ι] (X : Ω.Sub ι), k X → σ X = j X)
@@ -41,9 +38,6 @@ theorem of_emb (σ : PartialFieldEmb F Ω') (l : k ≤ F) (m : ∀ g, F (A g)) (
   simp [blockOf, m, σ.map_perm, gen]
 
 theorem refl (k : SubField Ω) (A : ∀ g, Ω.Sub (s g)) : SameType (.refl k) A A := fun _ _ _ _ _ _ => rfl
-
-theorem _root_.GaussianFoundations.Galois.SitedFieldEmbedding.sameType (σ : SitedFieldEmbedding Ω Ω') (k) (A : ∀ g, Ω.Sub (s g)) : SameType (σ.toPartialFieldEmb k) A fun g => σ (A g) :=
-  of_emb (σ.toPartialFieldEmb ⊤) le_top (fun _ => trivial) (fun _ _ => rfl) fun _ => rfl
 
 theorem iff_sameRanks : SameType j A A' ↔ SameRanks j.toPartialRankEmbedding (allCopies A) (allCopies A') :=
   ⟨fun h _ _ g => h (fun a => (g a).1) fun a => (g a).2, fun h _ _ p g => h fun a => (p a, g a)⟩
@@ -175,16 +169,6 @@ theorem le_pi (p : α → Perm Site) (g : α → G) {K} (c : k K) :
   have v {L : Lin} [Sited L] (A : G → L.Sub ι) (K) : rk (blockOf A p g ⊓ reindex e K) = rk (.pi (fun a => perm (p a) (A (g a))) ⊓ K) := by
     rw [← rk_reindex e]; congr 1; ext; simp [e]
   rw [← v, ← v, ← j.map_reindex e c]; exact h.le p g _ (k.reindex c)
-
-omit h in
-theorem of_pi (r : ∀ g, rk (A' g) = rk (A g)) (h : ∀ (n : ℕ) (p : Fin n → Perm Site) (g : Fin n → G) (K), k K →
-    rk (.pi (fun a => perm (p a) (A (g a))) ⊓ K) ≤ rk (.pi (fun a => perm (p a) (A' (g a))) ⊓ j K)) : Specialises j A A' := by
-  refine ⟨r, fun {α} _ p g (K : Ω.Sub (Σ _ : α, ι)) c => ?_⟩
-  obtain ⟨n, i, e, w⟩ := exists_sigma_eq_pi α ι
-  have v {L : Lin} [Sited L] (A : G → L.Sub ι) (K) :
-      rk (blockOf A p g ⊓ K) = rk (.pi (fun a => perm (p (i a)) (A (g (i a)))) ⊓ reindex e.symm K) := by
-    rw [← rk_reindex e, blockOf, w]; congr 1; ext; simp
-  rw [v, v, ← j.map_reindex _ c]; exact h _ _ _ _ (k.reindex c)
 
 end Specialises
 end Maass

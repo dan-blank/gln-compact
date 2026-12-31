@@ -130,13 +130,6 @@ theorem gens_map (f : Mat ι κ) (Y : K.Mod ι) (Z : K.Mod κ) : gens (Y.map f) 
 @[gcongr] theorem gens_mono (l : X ≤ Y) (l' : Z ≤ W) (w : Y ≲ Z ⊔ ball 0 := by within) : gens X W ≤ gens Y Z :=
   gens_le_of_len fun _ h => len_sup_twist_mono l l' h w
 
-theorem le_of_gens (h : gens Y Z ≤ 0) (w : Y ≲ Z ⊔ ball 0 := by within) : Y ≤ Z := by
-  have k {X : K.Mod ι} (h : gens X Z ≤ 0) : X ≤ Z ⊔ twist 1 X := le_of_len (by within) (by linarith [len_sup_twist_le X Z zero_le_one])
-  obtain ⟨s, l⟩ := id w
-  have a : Y ≤ Z ⊔ ball 0 := (le_sup_twist_of_le (k h) one_pos s).trans (sup_le le_sup_left l)
-  have b : ball 0 ⊓ (Y ⊔ Z) ≤ Z := nakayama (k ((gens_mono (Y := Y ⊔ Z) inf_le_right (le_refl Z)).trans (by simpa))) one_pos
-  exact (le_inf a (le_sup_left (b := Z))).trans (by rwa [sup_inf_assoc_of_le _ le_sup_right, sup_le_iff, and_iff_right le_rfl])
-
 theorem gens_lat (A : K.Sub ι) (Z : K.Mod ι) : gens (lat A) Z = rk A - rk (fib (Z ⊓ sub A)) := by
   have l : Z ⊓ sub A ≤ sub A := inf_le_right
   rw [← red.rk_eq A, ← excess_of_ge₂ (fib_le_red l), ← fib_lat]

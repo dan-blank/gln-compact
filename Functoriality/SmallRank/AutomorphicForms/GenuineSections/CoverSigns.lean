@@ -164,8 +164,6 @@ theorem ΘR_m (a) (x : C.G) : ΘR (mR C a * x) = (γR C a)⁻¹ * (semilocalAbs 
 def ad (r : ℝ) (a : AdelicGL F S0 (Fin n)) : ℂ := (abDet a ^ r : ℝ)
 theorem ad_mul (r) (a b : AdelicGL F S0 (Fin n)) : ad r (a * b) = ad r a * ad r b := by
   rw [ad, abDet_mul, Real.mul_rpow (abDet_pos _).le (abDet_pos _).le, Complex.ofReal_mul]; rfl
-theorem ad_ne (r) (a : AdelicGL F S0 (Fin n)) : ad r a ≠ 0 :=
-  Complex.ofReal_ne_zero.2 (Real.rpow_pos_of_pos (abDet_pos a) r).ne'
 @[simp] theorem ad_one (r) : ad r (1 : AdelicGL F S0 (Fin n)) = 1 := by simp [ad, abDet_one]
 theorem ad_split (r) (a : AdelicGL F S0 (Fin n)) :
     ad r a = (semilocalAbs F S0 a.1.val.det ^ r : ℝ) * (finiteAdelicAbs F S0 a.2.val.det ^ r : ℝ) := by
@@ -189,72 +187,8 @@ theorem γR_norm (a) : ‖γR C a‖ = 1 := by
 theorem γF_norm (a) : ‖γF M a‖ = 1 := fp_ind (‖·‖ = 1) norm_one (fun _ _ h h' => by rw [norm_mul, h, h', one_mul])
     fun v => (M v).γψ_norm _ ((gl_det_isUnit a).map (finiteAdeleEval v)).ne_zero
 theorem γH_norm (a) : ‖γH C M a‖ = 1 := by rw [γH_eq, norm_mul, γR_norm, γF_norm, one_mul]
-theorem γH_ne (a) : γH C M a ≠ 0 := norm_ne_zero_iff.1 (by rw [γH_norm]; simp)
 abbrev rh (n : ℕ) : ℝ := ((n : ℝ) + 1) / 2
 def Psi (f : AdelicMetaplecticGroup C M → ℂ) (x : AdelicMetaplecticGroup C M) (a : AdelicGL F S0 (Fin n)) : ℂ :=
   (γH C M a * ad (rh n) a)⁻¹ * f (mH C M a * x)
 def IsSiegelUnipotentInvariant (f : AdelicMetaplecticGroup C M → ℂ) : Prop := ∀ u ∈ adelicUnipotentRadicalSp S0 (maximalParabolicWeight n n), ∀ x, f (nH C M u * x) = f x
-theorem apply_leviLift_mul (f : AdelicMetaplecticGroup C M → ℂ) (x a) : f (mH C M a * x) = γH C M a * ad (rh n) a * Psi f x a := by
-  rw [Psi, mul_inv_cancel_left₀ (mul_ne_zero (γH_ne _) (ad_ne _ _))]
-theorem Psi_P {f : AdelicMetaplecticGroup C M → ℂ} (h : Gen f) (hN : IsSiegelUnipotentInvariant f) {p : AdelicMetaplecticGroup C M} {a u} {g : ℂ} (hu : u ∈ adelicUnipotentRadicalSp S0 (maximalParabolicWeight n n))
-    (hp : prH C M p = mA a * u) (hg : g * Θ p = ad (1 / 2) a) (x) :
-    Psi f (p * x) = (g * ad (rh n) a) • rt a (Psi f x) := by
-  funext b
-  have hu' := mA_conj_mem_siegelRadical (b * a) hu
-  have g0 : g ≠ 0 := left_ne_zero_of_mul (hg ▸ ad_ne _ _)
-  have t : Θ (nH C M (mA (b * a) * u * (mA (b * a))⁻¹) * mH C M (b * a)) =
-      (γH C M (b * a))⁻¹ * ad (1 / 2) (b * a) := by
-    rw [Θ_n hu', ← mul_one (mH C M _), Θ_m, Θ_one, mul_one]
-  have h1 := γH_ne (C := C) (M := M) b
-  have h2 := γH_ne (C := C) (M := M) (b * a)
-  obtain ⟨c1, c2⟩ := h.cross (x := mH C M b * p) (c := γH C M (b * a) / (γH C M b * g))
-    (y := nH C M (mA (b * a) * u * (mA (b * a))⁻¹) * mH C M (b * a))
-    (by rw [metaplecticProjection_mul, metaplecticProjection_mul, metaplecticProjection_unipotentLift hu', metaplecticProjection_leviLift, metaplecticProjection_leviLift, hp, adelicSiegelLevi_mul]; group)
-    (by rw [t, Θ_m, ad_mul, ← hg]; field_simp) (by rw [t]; exact mul_ne_zero (inv_ne_zero h2) (ad_ne _ _))
-  have h3 := ad_ne (rh n) b
-  rw [Psi, ← mul_assoc, c2, mul_assoc (nH C M _), hN _ hu', apply_leviLift_mul f, ad_mul, Pi.smul_apply, rightTranslate_apply₂]
-  have : γH C M (b * a) * γH C M (b * a) = (γH C M b * g) * (γH C M b * g) := by
-    field_simp at c1; linear_combination c1
-  simp only [smul_eq_mul]; field_simp
-  linear_combination (ad (rh n) a * Psi f x (b * a)) * this
-theorem Psi_leviLift_mul {f : AdelicMetaplecticGroup C M → ℂ} (h : Gen f) (hN : IsSiegelUnipotentInvariant f) (a x) :
-    Psi f (mH C M a * x) = (γH C M a * ad (rh n) a) • rt a (Psi f x) :=
-  Psi_P h hN (one_mem _) (by rw [metaplecticProjection_leviLift, mul_one]) (by
-    rw [← mul_one (mH C M a), Θ_m, Θ_one, mul_one, mul_inv_cancel_left₀ (γH_ne _)]) x
-theorem Psi_unipotentLift_mul {f : AdelicMetaplecticGroup C M → ℂ} (h : Gen f) (hN : IsSiegelUnipotentInvariant f) {u} (hu : u ∈ adelicUnipotentRadicalSp S0 (maximalParabolicWeight n n)) (x) :
-    Psi f (nH C M u * x) = Psi f x := by
-  simpa using Psi_P (a := 1) (g := 1) h hN hu (by rw [metaplecticProjection_unipotentLift hu, adelicSiegelLevi_one, one_mul])
-    (by rw [← mul_one (nH C M u), Θ_n hu]; simp) x
-theorem Psi_gen {f : AdelicMetaplecticGroup C M → ℂ} (h : Gen f) : Gen (Psi f) := fun z x hz => by
-  funext a
-  have : mH C M a * z = z * mH C M a := by
-    refine Prod.ext (Prod.ext (funext fun w => ?_) (funext fun w => ?_)) (Ghf_ext fun w => ?_)
-    · rcases ((C.re w).ker (z.1.1 w)).1 (congrFun (congrArg (·.1.1) hz) w) with e | e
-      · simp [e]
-      · simp [e, (C.re w).central]
-    · rcases ((C.fin w).ker (z.1.2 w)).1 (congrFun (congrArg (·.1.2) hz) w) with e | e
-      · simp [e]
-      · simp [e, (C.fin w).central]
-    · rcases ker_F (z := z.2) (congrArg (·.2) hz) w with e | e
-      · simp [e]
-      · simp [e, (M w).central]
-  simp only [Psi, Pi.smul_apply, smul_eq_mul]
-  rw [← mul_assoc (mH C M a), this, mul_assoc z, h _ _ hz, smul_eq_mul]; ring
-theorem Psi_one {f : AdelicMetaplecticGroup C M → ℂ} (h : Gen f) (x) : Psi f x 1 = f x := by
-  obtain ⟨c1, c2⟩ := h.cross (x := mH C M 1) (y := 1) (c := (γH C M 1)⁻¹) (by rw [metaplecticProjection_leviLift, adelicSiegelLevi_one, metaplecticProjection_one])
-    (by simpa using Θ_m (C := C) (M := M) 1 1) (by simp)
-  rw [Psi, c2, ad_one, mul_one, one_mul, smul_eq_mul, ← mul_assoc, c1, one_mul]
-theorem Psi_rightTranslate (f : AdelicMetaplecticGroup C M → ℂ) (k x) : Psi (rt k f) x = Psi f (x * k) := by
-  funext a; simp [Psi, mul_assoc]
-theorem Psi_add (f g : AdelicMetaplecticGroup C M → ℂ) (x) : Psi (f + g) x = Psi f x + Psi g x := by
-  funext a; simp [Psi, mul_add]
-theorem Psi_smul (c : ℂ) (f : AdelicMetaplecticGroup C M → ℂ) (x) : Psi (c • f) x = c • Psi f x := by
-  funext a; simp [Psi, mul_left_comm]
-def PsiLinearMap₂ (x : AdelicMetaplecticGroup C M) : (AdelicMetaplecticGroup C M → ℂ) →ₗ[ℂ] (AdelicGL F S0 (Fin n) → ℂ) where
-  toFun f := Psi f x
-  map_add' f g := Psi_add f g x
-  map_smul' c f := Psi_smul c f x
-theorem sectionWhittakerValue_eq_leviWhittaker (l : LeviMeasureData F S0 n) (f : AdelicMetaplecticGroup C M → ℂ) (x) : Wh C M l f x = WL ψ l (Psi f x) 1 := by
-  refine integral_congr_ae (.of_forall fun u => ?_)
-  simp [Psi, ad, mem_normOneAdelicGL_iff.1 (adelicRadicalGL_le_normOne _ u.2)]
 end SymplecticTransfer.E4

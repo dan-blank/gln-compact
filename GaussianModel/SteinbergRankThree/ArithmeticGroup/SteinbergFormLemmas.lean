@@ -60,8 +60,6 @@ theorem finite_orbit_maximalAt (c : GL (Fin 3) ℚ_[p] ⧸ maximalAt p) : (orbit
   exact fun _ ⟨k, e⟩ => ⟨k, k.2, e⟩
 
 theorem val_rotationAt : (rotationAt p).1 = !![0, 0, (p : ℚ_[p]); 1, 0, 0; 0, 1, 0] := rfl
-theorem det_rotationAt : (rotationAt p).1.det = p := by simp [val_rotationAt, det_fin_three]
-
 theorem rotationAt_pow_three : rotationAt p ^ 3 = .scalar _ (.mk0 (p : ℚ_[p]) (NeZero.ne _)) := by
   ext i j
   fin_cases i <;> fin_cases j <;> simp [pow_succ, val_rotationAt, Matrix.natCast_apply]
@@ -115,28 +113,12 @@ theorem conj_rotationAt_mem : (rotationAt p)⁻¹ * k * rotationAt p ∈ iwahori
 theorem rotationAt_mem_normalizer : rotationAt p ∈ Subgroup.normalizer (iwahoriAt p : Set (GL (Fin 3) ℚ_[p])) :=
   Subgroup.mem_normalizer_iff''.2 fun _ => conj_rotationAt_mem.symm
 
-theorem scalar_mem_iwahoriAt {z : ℚ_[p]ˣ} (h : ‖z.1‖ = 1) : .scalar _ z ∈ iwahoriAt p := by
-  simp [mem_iwahoriAt, mem_maximalAt, Fin.forall_fin_succ, h]
-
 variable {V W : Type*} [AddCommGroup V] [AddCommGroup W] {f g : GL (Fin 3) ℚ_[p] → V}
 
 namespace IsHarmonic
 
 variable (h : IsHarmonic f)
 include h
-
-theorem rotation_zpow (n : ℤ) (s) : f (s * rotationAt p ^ n) = f s := by
-  induction n with
-  | zero => simp
-  | succ n i => rw [_root_.zpow_add_one, ← mul_assoc, h.rotation, i]
-  | pred n i => rw [← h.rotation, mul_assoc, ← _root_.zpow_add_one, sub_add_cancel, i]
-
-theorem mul_scalar (s) (z : ℚ_[p]ˣ) : f (s * .scalar _ z) = f s := by
-  rw [← h.rotation_zpow ((3 : ℕ) * -z.1.valuation), _root_.zpow_mul, zpow_natCast, rotationAt_pow_three, mul_assoc, ← map_zpow, ← map_mul]
-  refine h.iwahori _ _ (scalar_mem_iwahoriAt ?_)
-  simp [Padic.norm_eq_zpow_neg_valuation z.ne_zero, zpow_ne_zero, NeZero.ne p]
-
-theorem scalar_mul (z : ℚ_[p]ˣ) (s) : f (.scalar _ z * s) = f s := by rw [GeneralLinearGroup.scalar_commute, h.mul_scalar]
 
 theorem mul_left (t) : IsHarmonic fun s => f (t * s) := by
   constructor <;> intro s <;> simp only [← mul_assoc]
@@ -155,11 +137,6 @@ namespace HasSatake
 
 variable [Module ℂ V] [Module ℂ W] {α : Fin 3 → ℂ} (h : HasSatake f α)
 include h
-
-theorem sum_eq {ι : Type*} {T : Finset ι} {m : ι → GL (Fin 3) ℚ_[p]} {i : Fin 4}
-    (b : Set.BijOn (fun a => (m a : _ ⧸ maximalAt p)) T (orbit (maximalAt p) (minusculeAt p i : _ ⧸ maximalAt p))) (s) :
-    ∑ a ∈ T, f (s * m a) = ![1, p * (α 0 + α 1 + α 2), p * (α 0 * α 1 + α 0 * α 2 + α 1 * α 2), α 0 * α 1 * α 2] i • f s :=
-  (finsum_out_eq_sum (f := fun x => f (s * x)) (fun x k m => by rw [← mul_assoc, h.unramified _ _ m]) b).symm.trans (h.sum s i)
 
 theorem mul_left (t) : HasSatake (fun s => f (t * s)) α := by
   constructor <;> intro s <;> simp only [← mul_assoc t]

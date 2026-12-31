@@ -154,8 +154,6 @@ theorem below_bot (F : L.Sheaf ι) : Below ⊥ F 0 := fun G _ _ => by simp
 
 theorem above_of_height (h : height F = 0) (F' : L.Sheaf ι) : Above F' F 0 := fun G _ _ => by simp [h]
 
-theorem above_top (F : L.Sheaf ι) : Above F ⊤ 0 := above_of_height height_top F
-
 namespace Below
 theorem mono (H : Below F' F a) (l : a ≤ b) : Below F' F b := below_eq.2 ((below_eq.1 H).mono trivial l)
 theorem sub (H : Below F' F a) (l : G ≤ F) : Below F' G a := fun _ h h' => H _ h (h'.trans l)

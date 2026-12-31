@@ -52,8 +52,6 @@ theorem isSub (i : Y.IsSub X) : Y.Steady w := by
   obtain ⟨N, -, rfl⟩ := (isSub_iff (N := X.source) (A := X.kernel) (X := Y)).1 (by simpa)
   exact steady_sampled_of_steadyUnderRelations h
 
-theorem of_le {v : Weight P} {p : 0 ≤ c} (l : v ≤ w.scale c p) : X.Steady v := Weight.SteadyUnderRelations.of_le h l
-
 theorem restrict (s : Set P) : X.Steady (w.restrict s) := Weight.SteadyUnderRelations.restrict h s
 
 theorem tendsto_hullAt (Λ : ℝ) (l : 0 ≤ Λ := by positivity) : Tendsto (X.hullAt w · Λ) (𝓝[>] 0) (𝓝 ((X.map red).hull w Λ)) := by
@@ -78,13 +76,7 @@ theorem exists_flat_finset (F : Finset ℝ) (θ : ℝ) (p : 0 < θ := by positiv
   rw [(span.mono i).antisymm (Within.span_le ⟨_, j⟩), span_lat, sampled_source_kernel] at y
   exact ⟨Y, y, fun s q Λ l => e w s Λ ▸ ⟨m s q Λ l, fun k => f Λ (Finset.mem_filter.2 ⟨k, l⟩) s q⟩⟩
 
-theorem exists_flat (θ Λ : ℝ) (p : 0 < θ := by positivity) (l : 0 ≤ Λ := by positivity) : ∃ Y, X.Iso Y ∧ ∀ s > 0, X.hullAt w θ Λ ≤ Y.hullAt w s Λ :=
-  (X.exists_flat_finset w {Λ} θ).imp fun _ h => ⟨h.1, fun s q => (h.2 s q Λ l).2 (by simp)⟩
-
 variable {X w}
-
-theorem Steady.exists_flat (h : X.Steady w) (θ Λ : ℝ) (p : 0 < θ := by positivity) (l : 0 ≤ Λ := by positivity) :
-    ∃ Y, X.Iso Y ∧ X.hullAt w θ Λ ≤ (Y.map red).hull w Λ := (X.exists_flat w θ Λ).imp fun _ k => ⟨k.1, (h.iso k.1).le_hull_fibre k.2⟩
 
 theorem exists_flat_of_tendsto (t : ∀ Λ ≥ 0, Tendsto (X.hullAt w · Λ) atTop (𝓝 (X.hull w Λ))) (e : 0 < ε) :
     ∃ Y, X.Iso Y ∧ ∀ Λ ≥ 0, ∀ s > 0, X.hull w Λ - ε ≤ Y.hullAt w s Λ := by

@@ -47,10 +47,6 @@ theorem isClosed_over : IsClosed {M : Model P L | Over e M} := by
 
 variable [Complete K]
 
-theorem Over.norm (h : Over e M) : Over e M.norm := by
-  obtain ⟨U, _, m⟩ := exists_part h
-  exact U.flat_steps ((M.near _).isIn (U.σ.isometry (ι := Unit)).isClosedEmbedding.isClosed_range m)
-
 variable [Complete L] (rK : Rich K) (rL : Rich L)
 include rK rL
 

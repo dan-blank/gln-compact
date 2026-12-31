@@ -193,8 +193,6 @@ variable {W ι : Type} [Fintype W] [DecidableEq W] [Fintype ι] [DecidableEq ι]
 def RotationGenerator (w : W) (i k : ι) : RealMatrixProduct W ι := ElementaryMatrixAtPlace w i k - ElementaryMatrixAtPlace w k i
 def rot (w : W) (i k : ι) (t : ℝ) : RealMatrixProduct W ι :=
   one W ι + Real.sin t • RotationGenerator w i k + (1 - Real.cos t) • mul (RotationGenerator w i k) (RotationGenerator w i k)
-theorem of_mul (a b : RealMatrixProduct W ι) (w : W) : of (mul a b w) = of (a w) * of (b w) := by
-  ext i k; simp [mul, Matrix.mul_apply]
 theorem of_one (w : W) : of (one W ι w) = (1 : Matrix ι ι ℝ) := by ext i k; simp [one, Matrix.one_apply]
 variable {G H : Type} [Group G] [NormedAddCommGroup H] [InnerProductSpace ℂ H]
   {π : G →* (H →L[ℂ] H)} {U : Set (RealMatrixProduct W ι)} {j : RealMatrixProduct W ι → G} {v : H}

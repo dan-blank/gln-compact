@@ -279,9 +279,6 @@ theorem _root_.GaussianFoundations.PPoint.map_mix' (ξ : PPoint C P L') {Q' : Pa
     rw [rk_inf_pow (o a a), ← e, ξ.rk_eq (p a), rk_inf_pow (x a a), ξ.rk_eq (m a), ξ.rk_eq (h a)]
   · simp [ξ.rk_eq (h.mix m), Q.rk_mix x, Q'.rk_mix o, ← e, ξ.rk_eq (m _), ξ.rk_eq (h _)]
 
-theorem _root_.GaussianFoundations.PPoint.map_mix (ξ : PPoint C P L') (h : Q.In C) (m : ∀ a, P (X a)) (x : ∀ a, Q.Off (X a)) :
-    ξ (Q.mix X) = (Q.value ξ h).mix fun a => ξ (X a) := ξ.map_mix' (h.mono ξ.le) (fun _ => rfl) m x
-
 theorem _root_.GaussianFoundations.Galois.Point.map_mix (ξ : Point L L') {Q' : Partition L' α} (e : ∀ a, ξ (Q a) = Q' a) (x : ∀ a, Q.Off (X a)) :
     ξ (Q.mix X) = Q'.mix fun a => ξ (X a) := by
   have o a : Q'.Off (ξ (X a)) := fun b => e b ▸ (x a b).imp fun _ => .imp ξ.on ξ.on
@@ -340,7 +337,6 @@ theorem mix_comm (i : R.In Q.Off) (X : α → β → L.Sub ι) : (Q.mix fun a =>
 
 protected theorem In.map (h : Q.In P) (f : α → β) : (Q.map f).In P := fun _ => P.finsetSup fun a _ => h a
 protected theorem In.prod (h : Q.In P) (h' : R.In P) : (Q.prod R i).In P := fun _ => P.inf (h _) (h' _)
-theorem off_map (z : Q.Off Z) (f : α → β) : (Q.map f).Off Z := fun _ => (Indep.finsetSup fun a _ => (z a).symm).symm
 end Partition
 
 def _root_.GaussianFoundations.Galois.Label.partition [Ranked L] {U : Type*} [MeasurableSpace U] (u : Label L U) (f : U → α)

@@ -57,7 +57,6 @@ def proj : Adele K →+* Away v where
 
 theorem adele_proj (z : Adele K) : adele (proj v z) = adele (1 : Away v) * z := rfl
 @[simp] theorem proj_adele (x : Away v) : proj v (adele x) = x := adele_injective (by rw [adele_proj, ← map_mul, one_mul])
-theorem proj_surjective : Function.Surjective (proj v) := fun _ => ⟨_, proj_adele _⟩
 @[simp] theorem arch_proj (z : Adele K) : arch (adele (proj v z)) = arch z := by simp [adele_proj, adele_one]
 theorem ev_proj (h : w ≠ v) (z : Adele K) : ev w (adele (proj v z)) = ev w z := by simp [adele_proj, adele_one, ev_adeleAt_ne h]
 

@@ -308,56 +308,6 @@ theorem cond_of_den {θ : AddChar (Fin n → SIntegerRing₂ S) ℂ} {β : Matri
   exact_mod_cast Nat.le_of_dvd (Nat.pos_of_ne_zero fun h0 =>
     a2_den_ne_bot β (Ideal.absNorm_eq_zero_iff.1 h0)) (Ideal.absNorm_dvd_absNorm_of_le h1)
 
-theorem exists_nu [IsTotallyReal F] (S : Finset (FinitePrime F)) (n : ℕ) : ∃ C : ℝ, 1 ≤ C ∧
-    ∀ θ : AddChar (Fin n → SIntegerRing₂ S) ℂ, θ ≠ 1 → cond θ ≠ ⊥ → ∀ X : ℝ, 1 ≤ X → ∃ ν : 𝓞 F,
-      PrimeTo S ν ∧ nrm ν ≤ C * X ^ Module.finrank ℚ F ∧
-      ∀ β : Matrix (Fin n) (Fin n) F, den S ((ν : F) • β) ≤ cond θ →
-        X < Ideal.absNorm (den S β) := by
-  obtain ⟨C, hC, hrep⟩ := exists_near_rep (F := F)
-  obtain ⟨_, -, hu⟩ := exists_small_unit S
-  obtain ⟨π, hπ, hπ1, -⟩ := hu 2 one_le_two
-  have hπv : ∀ v ∈ S, π ∈ v.asIdeal := fun v hv =>
-    (absValue_lt_one_iff_mem_asIdeal v π).1 ((hπ1 v hv).trans_lt (by norm_num))
-  have hπn := one_le_nrm hπ.1
-  refine ⟨(3 * C * nrm π) ^ Module.finrank ℚ F, one_le_pow₀ (by nlinarith), fun θ h1 h0 X hX => ?_⟩
-  have hq : (1 : ℝ) < Ideal.absNorm (cond θ) := by
-    have h2 : Ideal.absNorm (cond θ) ≠ 0 := fun h => h0 (Ideal.absNorm_eq_zero_iff.1 h)
-    have h3 : Ideal.absNorm (cond θ) ≠ 1 := fun h => cond_ne_top h1 (Ideal.absNorm_eq_one_iff.1 h)
-    exact_mod_cast (by omega : 1 < Ideal.absNorm (cond θ))
-  obtain ⟨j, hj1, hj2⟩ := exists_nat_pow_near hX hq
-  obtain ⟨b, hb⟩ := hπ.inv_mod h0
-  set I : Ideal (𝓞 F) := cond θ ^ j * Ideal.span {π} with hI
-  have hI0 : I ≠ ⊥ := mul_ne_zero (pow_ne_zero _ h0) (by simpa using hπ.1)
-  have hIn : (Ideal.absNorm I : ℝ) ≤ X * nrm π := by
-    rw [hI, map_mul, map_pow, nrm_eq_absNorm]; push_cast; gcongr
-  have hI1 := one_le_absNorm hI0
-  obtain ⟨ν, hν, hν1⟩ := hrep I hI0 ((b * π - 1) ^ j) fun _ => 2 * (C * Ideal.absNorm I)
-  have hCI : 0 < C * Ideal.absNorm I := by positivity
-  have hνd : ν ∈ cond θ ^ j := by
-    simpa using add_mem (Ideal.mul_le_left hν) (Ideal.pow_mem_pow hb j)
-  refine ⟨ν, ⟨fun h => ?_, fun v hv h => ?_⟩, ?_, fun β hβ => ?_⟩
-  · obtain ⟨σ⟩ : Nonempty (RPl F) := inferInstance
-    have := (abs_le.1 (hν1 σ)).1
-    rw [h] at this
-    simp only [map_zero, zero_sub] at this
-    linarith
-  · have h2 : ν - (b * π - 1) ^ j ∈ v.asIdeal :=
-      (Ideal.span_singleton_le_iff_mem _).2 (hπv v hv) (Ideal.mul_le_right hν)
-    have h3 : (b * π - 1) ^ j ∈ v.asIdeal := by simpa using sub_mem h h2
-    have h4 := sub_mem (Ideal.mul_mem_left _ b (hπv v hv)) (v.isPrime.mem_of_pow_mem _ h3)
-    rw [sub_sub_cancel] at h4
-    exact v.isPrime.ne_top ((Ideal.eq_top_iff_one _).2 h4)
-  · rw [nrm_eq_prod, ← mul_pow, ← card_realPlaces_eq_finrank₂, ← Finset.card_univ, ← Finset.prod_const]
-    refine Finset.prod_le_prod₀ (fun _ _ => abs_nonneg _) fun σ _ => ?_
-    have := abs_le.1 (hν1 σ)
-    have h2 : C * Ideal.absNorm I ≤ C * (X * nrm π) := by gcongr
-    rw [abs_le]; constructor <;> nlinarith
-  · have h2 := le_pow_succ_of_colon (𝔟 := den S β) hνd fun a ha => hβ (mem_den_smul ha)
-    refine hj2.trans_le ?_
-    have := Nat.le_of_dvd (Nat.pos_of_ne_zero fun h0 =>
-      a2_den_ne_bot β (Ideal.absNorm_eq_zero_iff.1 h0)) (Ideal.absNorm_dvd_absNorm_of_le h2)
-    rw [map_pow] at this
-    exact_mod_cast this
 end CellEstimates
 end
 end
@@ -451,70 +401,6 @@ theorem exists_sInteger_div_approx_completions {D : 𝓞 F} (hD : PrimeTo S D) (
 abbrev GIx (F : Type) [Field F] [NumberField F] (n : ℕ) :=
   Fin n × Module.Free.ChooseBasisIndex ℤ (𝓞 F)
 
-theorem exists_grid [IsTotallyReal F] (S : Finset (FinitePrime F)) (n : ℕ) : ∃ Cb : ℝ, 0 ≤ Cb ∧
-    ∀ (D : 𝓞 F) (m : ℕ) (η ρ : ℝ) (x : Rn S n), PrimeTo S D → 1 ≤ m → 0 < η → 0 ≤ ρ →
-      (∀ v ∈ S, finitePlaceAbs₂ v (m : F) ≤ η) → (∀ σ : RPl F, |σ (D : F)|⁻¹ ≤ ρ) →
-      ∃ (x₀ : Arch F n) (b : GIx F n → Arch F n) (t : GIx F n → ℝ), (∀ j, ‖b j‖ ≤ Cb * m * ρ) ∧
-        (∀ j, t j ∈ Set.Icc (0 : ℝ) 1) ∧ x.1 = x₀ + ∑ j, t j • b j ∧
-        ∀ k : GIx F n → ℕ, ∃ ζ : Fin n → SIntegerRing₂ S,
-          (emb S fun i => (ζ i : F) / D).1 = x₀ + ∑ j, (k j : ℝ) • b j ∧
-          ∀ i v, ‖(emb S fun i => (ζ i : F) / D).2 i v - x.2 i v‖ ≤ η := by
-  classical
-  obtain ⟨B, hB, -⟩ := exists_rbasis (F := F)
-  refine ⟨‖fun l => B l‖, norm_nonneg _, fun D m η ρ x hD hm hη hρ hmv hρD => ?_⟩
-  choose z hz hz' using fun i => exists_sInteger_div_approx_completions hD (x.2 i) hη
-  have hD0 := hD.coe_ne_zero
-  have hσ : ∀ σ : RPl F, σ (D : F) ≠ 0 := fun σ => (map_ne_zero σ).2 hD0
-  have hm0 : (m : ℝ) ≠ 0 := by exact_mod_cast (by omega : m ≠ 0)
-  set s : GIx F n → ℝ := fun j =>
-    B.repr (fun σ => (σ (D : F) * x.1 j.1 σ - σ (z j.1)) / m) j.2 with hs
-  set b : GIx F n → Arch F n := fun j i σ => if j.1 = i then m * B j.2 σ / σ (D : F) else 0 with hb
-  have hsum : ∀ (u : GIx F n → ℝ) i σ, (∑ j, u j • b j) i σ =
-      m * (∑ l, u (i, l) * B l σ) / σ (D : F) := fun u i σ => by
-    simp only [Finset.sum_apply, Pi.smul_apply, hb, smul_eq_mul, Fintype.sum_prod_type_right,
-      mul_ite, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, if_true, Finset.mul_sum,
-      Finset.sum_div]
-    exact Finset.sum_congr rfl fun _ _ => by ring
-  refine ⟨fun i σ => σ (z i) / σ (D : F) + (∑ j, (⌊s j⌋ : ℝ) • b j) i σ, b, fun j => Int.fract (s j),
-    fun j => ?_, fun j => ⟨Int.fract_nonneg _, (Int.fract_lt_one _).le⟩, ?_, fun k => ?_⟩
-  · refine (pi_norm_le_iff_of_nonneg (by positivity)).2 fun i =>
-      (pi_norm_le_iff_of_nonneg (by positivity)).2 fun σ => ?_
-    simp only [hb]
-    split_ifs
-    · rw [div_eq_mul_inv, norm_mul, norm_mul, norm_inv, Real.norm_natCast, mul_comm (m : ℝ)]
-      gcongr
-      · exact (norm_le_pi_norm _ σ).trans (norm_le_pi_norm (fun l => B l) j.2)
-      · exact hρD σ
-    · rw [norm_zero]; positivity
-  · ext i σ
-    have := congrFun (B.sum_repr (fun σ => (σ (D : F) * x.1 i σ - σ (z i)) / m)) σ
-    simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul] at this
-    have e : ∑ l, (⌊s (i, l)⌋ : ℝ) * B l σ + ∑ l, Int.fract (s (i, l)) * B l σ =
-        (σ (D : F) * x.1 i σ - σ (z i)) / m := by
-      rw [← this, ← Finset.sum_add_distrib]
-      exact Finset.sum_congr rfl fun l _ => by rw [← add_mul, Int.floor_add_fract]
-    have h0 := hσ σ
-    simp only [Pi.add_apply, hsum]
-    rw [add_assoc, ← add_div, ← mul_add, e]
-    field_simp
-    ring
-  · set a : Fin n → 𝓞 F := fun i => ∑ l, (⌊s (i, l)⌋ + k (i, l) : ℤ) • RingOfIntegers.basis F l
-      with ha
-    refine ⟨fun i => ⟨z i + m * a i, add_mem (hz i) (mul_mem (natCast_mem _ _) (coe_ringOfIntegers_mem_sIntegerRing _))⟩,
-      ?_, fun i v => norm_sub_le_max' _ _ _ ?_ (hz' i v)⟩
-    · ext i σ
-      have e : σ (a i : F) = ∑ l, (⌊s (i, l)⌋ : ℝ) * B l σ + ∑ l, (k (i, l) : ℝ) * B l σ := by
-        rw [← Finset.sum_add_distrib]
-        simp only [ha, hB, RingOfIntegers.coe_eq_algebraMap, map_sum, map_zsmul]
-        exact Finset.sum_congr rfl fun l _ => by simp; ring
-      simp only [emb, Pi.add_apply, hsum, map_div₀, map_add, map_mul, map_natCast, e]
-      ring
-    · simp only [emb]
-      have : (z i + m * a i) / D - z i / D = (m : F) * a i / D := by ring
-      rw [← map_sub, ← finitePlaceAbs_eq_norm_embedding, this, finitePlaceAbs₂_div, hD.absValue_eq_one_of_primeTo v.2, div_one, finitePlaceAbs₂_mul]
-      exact (mul_le_mul (hmv v v.2) (finitePlaceAbs₂_int_le_one _ _) (finitePlaceAbs₂_nonneg _ _) hη.le).trans
-        (by rw [mul_one])
-
 theorem Omega_near {n i₀ : ℕ} {x y : Loc S n} (hx : x ∈ Omega S n i₀) (h : ∀ i v, ‖y i v - x i v‖ ≤ 1) :
     y ∈ Omega S n i₀ := fun i v => by
   have h1 : (1 : ℝ) ≤ (Ideal.absNorm v.1.asIdeal : ℝ) ^ i₀ := one_le_pow₀ (one_le_absNorm v.1.ne_bot)
@@ -529,34 +415,6 @@ theorem isClopen_Omega (n i₀ : ℕ) : IsClopen (Omega S n i₀) := by
     (IsUltrametricDist.isClopen_closedBall _ ?_).preimage (by fun_prop)
   exact (lt_of_lt_of_le one_pos (one_le_pow₀ (one_le_absNorm v.1.ne_bot))).ne'
 
-theorem denseRange_emb [IsTotallyReal F] (S : Finset (FinitePrime F)) (n : ℕ) :
-    DenseRange (emb S (n := n)) := by
-  obtain ⟨Cb, hCb, h⟩ := exists_grid S n
-  obtain ⟨C, -, hm⟩ := exists_small_nat S
-  obtain ⟨l, hl, hl'⟩ := exists_prime_isPrimeToExceptionalSet S
-  refine Metric.denseRange_iff.2 fun x ε hε => ?_
-  obtain ⟨m, hm1, hm, -⟩ := hm (1 + (ε / 2)⁻¹) (by simp; positivity)
-  have hη : (1 + (ε / 2)⁻¹)⁻¹ ≤ ε / 2 := inv_le_of_inv_le₀ (by positivity) (by linarith)
-  have hl1 : (1 : ℝ) < l := by exact_mod_cast hl.one_lt
-  obtain ⟨k, hk⟩ := pow_unbounded_of_one_lt (Fintype.card (GIx F n) * (Cb * m) / ε) hl1
-  obtain ⟨x₀, b, t, hb, ht, hx, H⟩ := h ((l ^ k : ℕ) : 𝓞 F) m (ε / 2) ((l : ℝ) ^ k)⁻¹ x (hl'.pow k) hm1
-    (by positivity) (by positivity) (fun v hv => (hm v hv).trans hη) fun σ => by simp
-  obtain ⟨ζ, h1, h2⟩ := H 0
-  refine ⟨fun i => (ζ i : F) / ((l ^ k : ℕ) : 𝓞 F), ?_⟩
-  rw [Prod.dist_eq]
-  refine max_lt ?_ (lt_of_le_of_lt (b := ε / 2) ((dist_pi_le_iff (by positivity)).2 fun i =>
-    (dist_pi_le_iff (by positivity)).2 fun v => by rw [dist_comm, dist_eq_norm]; exact h2 i v)
-    (by linarith))
-  rw [h1, hx]
-  simp only [Pi.zero_apply, Nat.cast_zero, zero_smul, Finset.sum_const_zero, add_zero,
-    dist_self_add_left]
-  refine ((norm_sum_le _ _).trans (Finset.sum_le_sum (g := fun _ => Cb * m * ((l : ℝ) ^ k)⁻¹)
-    fun j _ => ?_)).trans_lt ?_
-  · rw [norm_smul, Real.norm_of_nonneg (ht j).1]
-    exact (mul_le_of_le_one_left (norm_nonneg _) (ht j).2).trans (hb j)
-  · rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, ← mul_assoc, ← div_eq_mul_inv,
-      div_lt_iff₀ (by positivity), mul_comm ε]
-    rwa [div_lt_iff₀ hε] at hk
 end CellEstimates
 end
 end

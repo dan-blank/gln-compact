@@ -50,8 +50,6 @@ theorem isCompact_level : IsCompact (level N : Set Addrˣ) :=
   have c := (Homeomorph.subRight (1 : Addr)).isCompact_preimage.2 (Addr.isCompact_lattice (N := N))
   isCompact_units_inv c c
 
-theorem level_le {M : ℕ} (h : N ∣ M) : level M ≤ level N := fun _ m => ⟨⟨m.1.1, Addr.multiples_le h m.1.2⟩, m.2.1, Addr.multiples_le h m.2.2⟩
-
 theorem exists_level_subset {V : Set Addrˣ} (h : V ∈ 𝓝 1) : ∃ N ≠ 0, (level N : Set Addrˣ) ⊆ V := by
   rw [Units.isInducing_embedProduct.nhds_eq_comap] at h
   obtain ⟨W, m, s⟩ := h
@@ -62,13 +60,6 @@ theorem exists_level_subset {V : Set Addrˣ} (h : V ∈ 𝓝 1) : ∃ N ≠ 0, (
   have l {x} (m : x ∈ Addr.lattice N) : x ∈ Addr.small N (N : ℝ)⁻¹ := fun i =>
     GaussianFoundations.Ideles.small_mono dvd_rfl (by positivity) (Addr.lattice_eq_small.subset m i)
   exact ⟨N, n, fun x m => s (by simpa using k (Set.mk_mem_prod (l m.1) (l m.2)))⟩
-
-theorem G.isCompact_level : IsCompact (G.level N : Set G) := isClosed_G.isClosedEmbedding_subtypeVal.isCompact_preimage SteinbergRankThree.isCompact_level
-
-theorem G.exists_level_subset {V : Set G} (h : V ∈ 𝓝 1) : ∃ N ≠ 0, (G.level N : Set G) ⊆ V := by
-  obtain ⟨W, m, s⟩ := (mem_nhds_subtype _ _ _).1 h
-  obtain ⟨N, n, k⟩ := SteinbergRankThree.exists_level_subset m
-  exact ⟨N, n, fun _ m => s (k m)⟩
 
 theorem Away.continuous_idele_lam : Continuous (Away.idele (v := lam)) :=
   (Full.ideles.symm.continuous.comp (.prodMk_left 1)).congr Full.ideles_symm_one
@@ -84,27 +75,6 @@ theorem modulus_unitAddr (δ : Dˣ) : modulus (unitAddr δ) = ‖(matL δ).det�
 theorem finite_scal {C : Set Scal} {C' : Set ℚ_[ℓ]} (h : IsCompact C) (h' : IsCompact C') : {a : E | algebraMap E Scal a ∈ C ∧ embL a ∈ C'}.Finite :=
   (GaussianFoundations.Ideles.finite_of_isCompact ((h.prod h').image continuous_scalEquiv_symm)).subset fun a m =>
     ⟨(_, _), m, scalEquiv.symm_apply_eq.2 (scalEquiv_algebraMap a).symm⟩
-
-theorem Scal.eventually_eq {C : Set ℚ_[ℓ]} (h : IsCompact C) (b : E) :
-    ∀ᶠ x in 𝓝 (algebraMap E Scal b), ∀ a, algebraMap E Scal a = x → embL a ∈ C → a = b := by
-  obtain ⟨V, c, m⟩ := exists_compact_mem_nhds (algebraMap E Scal b)
-  have := ((finite_scal c h).inter_of_left {a | a ≠ b}).eventually_all.2 fun a k =>
-    eventually_ne_nhds ((algebraMap E Scal).injective.ne (Ne.symm k.2))
-  filter_upwards [m, this]
-  rintro _ p q a rfl k
-  by_contra n
-  exact q a ⟨⟨p, k⟩, n⟩ rfl
-
-theorem G.isOpenEmbedding_toGt : IsOpenEmbedding G.toGt := by
-  refine ⟨IsEmbedding.inclusion G_le_Gt, G.toGt.range.isOpen_of_mem_nhds (g := 1) ?_⟩
-  have c : Continuous fun h : Gt => SteinbergRankThree.reducedNorm₂ h.1.1 := continuous_reducedNorm₂.comp (Units.continuous_val.comp continuous_subtype_val)
-  have d : Continuous fun h : Gt => SteinbergRankThree.modulus h.1⁻¹ := continuous_modulus.comp continuous_subtype_val.inv
-  filter_upwards [(c.tendsto' 1 _ (by simp)).eventually (Scal.eventually_eq (isCompact_closedBall 0 2) 1),
-    (d.tendsto' 1 1 (by simp)).eventually_le_const one_lt_two] with h p q
-  obtain ⟨δ, g, e⟩ := mem_Gt.1 h.2
-  have n : algebraMap E Scal (divisionReducedNorm δ) = SteinbergRankThree.reducedNorm₂ h.1.1 := by simp [← e]
-  refine ⟨⟨h, mem_G.2 ?_⟩, rfl⟩
-  rw [← n, p _ n (by simpa [← e, modulus_unitAddr] using q), map_one]
 
 theorem finite_addr {C : Set Addr} {C' : Set (M3 ℚ_[ℓ])} (h : IsCompact C) (h' : IsCompact C') : {a : D | addr a ∈ C ∧ matL a ∈ C'}.Finite :=
   ((Set.Finite.pi' fun i => finite_scal (h.image ((continuous_apply i).comp Alg.coords.continuous))

@@ -83,8 +83,4 @@ theorem isMorphism : IsMorphism N' N (.id Z) :=
 
 end Enlarges
 
-theorem sameGroup_map (Θ : Integers.Theta L) (k : φ.KeepsSlopes) : SameGroup Θ (Θ.map φ.weak) := fun _ _ N _ a =>
-  have ⟨_, e⟩ := exists_enlarges N k
-  (SameGroup.of_bijective (e.isAbsolute k a) a e.isMorphism Function.bijective_id).symm a
-
 end LanglandsGroupTheory

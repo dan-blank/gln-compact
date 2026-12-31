@@ -60,47 +60,6 @@ theorem dual_self (π : Cusp K (Fin 2)) (h : π.IsCC (Hecke.one K)) : π.dual = 
   rw [e]; conv_rhs => rw [Cusp.dual_val]
   exact Submodule.map_mono le
 variable {k : Type} [Field k] [NumberField k]
-omit [NumberField k] in
-theorem isEmpty_complexPlaces [IsTotallyReal k] : IsEmpty (CP k) :=
-  ⟨fun w => (InfinitePlace.not_isComplex_iff_isReal.2 (IsTotallyReal.isReal w.1)) w.2⟩
-theorem card_realPlaces_eq_finrank₃ [IsTotallyReal k] : Fintype.card (RP k) = Module.finrank ℚ k := by
-  have := InfinitePlace.card_add_two_mul_card_eq_rank k
-  rw [nrComplexPlaces_eq_zero_iff.2 inferInstance] at this
-  simp only [mul_zero, add_zero] at this
-  rw [← this, InfinitePlace.nrRealPlaces]
-  convert rfl
-theorem ind_w (π : Cusp k (Fin 2)) (h : QuaternionJacquetLanglands.IsWeightTwo π) (w : RP k) : ∃ n : ℕ, ∃ P ≤ Submodule.span ℂ
-    (principalSeriesKFinite fun i => chR (![n + 2, n] i) (![1 / 2, -1 / 2] i)), IsGK P ∧ Maps (jR w) P π.1 := by
-  have hp := (((LocalCoefficients.locInf k 2 π).1 w).1 _).2 rfl
-  rw [h.2 w] at hp
-  obtain ⟨β, a, ε, -, -, he, hM⟩ := hp
-  have ha : ∀ i, a i = (.inr (1, 0), 0) := fun i => by
-    have : a i ∈ Finset.univ.val.map a := Multiset.mem_map_of_mem _ (Finset.mem_univ i)
-    rw [← he] at this
-    exact Multiset.mem_singleton.1 this
-  have hr : β.r = 1 := by
-    have := congrArg Multiset.card he
-    simpa using this.symm
-  have hb : β.blk 1 = β.blk 0 := by
-    have : Subsingleton (Fin β.r) := by rw [hr]; infer_instance
-    exact Subsingleton.elim _ _
-  refine ⟨ε (β.blk 0), _, ?_, CM.isLieKModule_realStandardModule β a ε, hM⟩
-  have hs : realInducingCharacter β a ε = fun i => chR (![ε (β.blk 0) + 2, ε (β.blk 0)] i) (![1 / 2, -1 / 2] i) := by
-    funext i
-    fin_cases i
-    · have : ∃ b, (0 : Fin 2) < b ∧ β.blk b = β.blk 0 := ⟨1, by decide, hb⟩
-      simp [realInducingCharacter, ha, this]
-      rw [Nat.add_comm]
-    · have : ¬ ∃ b, (1 : Fin 2) < b ∧ β.blk b = β.blk 1 := fun ⟨b, hb1, _⟩ => by
-        fin_cases b <;> simp at hb1
-      simp [realInducingCharacter, ha, hb]
-      norm_num
-  rw [← hs]
-  exact Submodule.span_mono fun f hf => hf.1
-theorem ind_pi [IsTotallyReal k] (π : Cusp k (Fin 2)) (h : QuaternionJacquetLanglands.IsWeightTwo π) : ∃ n : RP k → ℕ,
-    RankinSelbergTheory.Ind π (fun w => ![n w + 2, n w]) (fun _ => ![1 / 2, -1 / 2]) (fun _ _ => 0) (fun _ _ => 0) := by
-  choose n hn using ind_w π h
-  exact ⟨n, hn, fun w => (isEmpty_complexPlaces.false w).elim⟩
 theorem exists_multiset_prod_eq_mul_cpow {α : Type} (M : Multiset α) (f : α → ℂ → ℂ)
     (h : ∀ a ∈ M, ∃ (c : ℂ) (A : ℝ), 0 < A ∧ ∀ s, f a s = c * (A : ℂ) ^ s) :
     ∃ (c : ℂ) (A : ℝ), 0 < A ∧ ∀ s, (M.map fun a => f a s).prod = c * (A : ℂ) ^ s := by

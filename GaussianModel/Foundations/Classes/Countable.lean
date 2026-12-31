@@ -81,7 +81,4 @@ theorem IsCountable.le_span (c : P.IsCountable) (h : P ≤ C.span A) : ∃ D ≤
   choose D l c h using fun X : P.Members => span_isCountable (h X.2.2)
   exact ⟨⨆ n, D n, iSup_le l, isCountable_iSup c, P.gen_members.ge.trans (gen_le.2 fun X => span_mono (le_iSup D X) (h X))⟩
 
-theorem IsCountable.isSeparable (c : P.IsCountable) (ι : Type) [Finite ι] : TopologicalSpace.IsSeparable {X : L.Sub ι | P.closure X} :=
-  (c ι).isSeparable.closure
-
 end GaussianFoundations.Class

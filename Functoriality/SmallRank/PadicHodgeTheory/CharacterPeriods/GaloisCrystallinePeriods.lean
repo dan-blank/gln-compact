@@ -48,11 +48,6 @@ theorem IsPotCrystallineWeilAction.pow (h : IsPotCrystallineWeilAction H ν r) (
   induction m with
   | zero => simpa using IsPotCrystallineWeilAction.one o
   | succ m ih => simpa [pow_succ] using ih.mul h
-theorem IsPotCrystallineWeilAction.zpow (h : IsPotCrystallineWeilAction H ν r) (o : IsOpen (H : Set (Γ p))) (n : ∀ g ∈ H, ν g ≠ 0) (m : ℤ) :
-    IsPotCrystallineWeilAction H (fun g => ν g ^ m) fun g => r g ^ m := by
-  cases m with
-  | ofNat m => simpa using h.pow o m
-  | negSucc m => simpa using (h.pow o (m + 1)).inv fun g hg => pow_ne_zero _ (n g hg)
 theorem IsPotCrystallineWeilAction.prod {I : Type} (s : Finset I) {ν r : I → Γ p → Qp p} (o : IsOpen (H : Set (Γ p)))
     (h : ∀ i ∈ s, IsPotCrystallineWeilAction H (ν i) (r i)) : IsPotCrystallineWeilAction H (fun g => ∏ i ∈ s, ν i g) fun g => ∏ i ∈ s, r i g := by
   induction s using Finset.induction_on with

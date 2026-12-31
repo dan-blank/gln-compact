@@ -167,7 +167,6 @@ theorem tendsto_h0 : Tendsto (h0 Y' Y) atBot (𝓝 0) := (hn 0).tendsto_h0 h (Ha
 theorem tendsto_h1 : Tendsto (h1 Y' Y) atTop (𝓝 0) := (hn 0).tendsto_h1 h
 
 theorem slopes_Ici (a : ℝ) : (slopes Y' Y).real (.Ici a) = rk (step Y' Y a) - rk Y' := (hn 0).law_Ici h a
-theorem slopes_Iio (a : ℝ) : (slopes Y' Y).real (.Iio a) = rk Y - rk (step Y' Y a) := (hn 0).law_Iio h a
 theorem slopes_univ : (slopes Y' Y).real .univ = rk Y - rk Y' := (hn 0).law_univ h
 theorem integrable_slopes : Integrable (fun x => x) (slopes Y' Y) := (hn 0).integrable_law h (HarderNarasimhanLattice.saturated _ _ _)
 theorem integral_slopes : ∫ x, x ∂slopes Y' Y = ht Y' - ht Y :=

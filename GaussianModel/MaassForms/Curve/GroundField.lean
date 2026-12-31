@@ -99,9 +99,6 @@ theorem translate_mem (m : T ∈ F.frames) (g) : T.translate g ∈ F.frames := �
 theorem sub_mem (m : T ∈ F.frames) (h : F.Div E) : T.sub E ∈ F.frames := ⟨C.sub_mem m.1 E, m.2.sub fun y n => h y n T m⟩
 theorem const_K (m : T ∈ F.frames) (h : F.Div E) : F.const (T.K E) := m.2.K fun y n => h y n T m
 theorem const_K_zero (m : T ∈ F.frames) : F.const (T.K 0) := m.2.K_zero
-theorem adjoin_K (m : T ∈ F.frames) (h : ∀ y, E y ≠ 0 → F.Rational y ∨ y ∈ MulAction.orbit G x) : F.adjoin x (T.K E) :=
-  GenericPoints.class_K _ (F.const_le_adjoin x m.2.K_zero) fun y n =>
-    (h y n).elim (fun r ψ => F.const_le_adjoin x (r T m ψ)) ((F.adjoin_le.1 le_rfl).2 T m).of_orbit
 theorem Rational.smul (h : F.Rational y) (g : G) : F.Rational (g • y) := fun T m => (h T m).smul g
 theorem Rational.div (h : F.Rational y) (ψ : Profile G) : F.Div (ψ.about y) := fun _ n T m => (h T m).of_orbit (ψ.support_about y n)
 theorem Rational.adjoin_eq (h : F.Rational y) : F.adjoin y = F.const := (F.adjoin_le.2 ⟨le_rfl, h⟩).antisymm le_sup_left

@@ -136,9 +136,4 @@ theorem eventually_entire_row (a b : L) : ∀ᶠ γ : Const L in generic (Const.
   replace k : (x + y * γ : L) * u = 1 := congrArg CSubring.Ty.val k
   exact ⟨u * y, by member, by rw [A, B]; linear_combination (norm := noncomm_ring) -d * k * (y : L)⟩
 
-theorem CSubring.exists_conj (l : entire L ≤ R) (h : p ∈ R) (i : p * p = p) : ∃ u : Lˣ, ↑u ∈ R ∧ ↑u⁻¹ ∈ R ∧ u * p * ↑u⁻¹ ∈ consts L :=
-  let ⟨e, j, r⟩ := exists_const_idem (Const L) p
-  let ⟨u, m, n, k⟩ := Special.Place.exists_conj l h i j r
-  ⟨u, m, n, k ▸ e.mem⟩
-
 end QuaternionForms

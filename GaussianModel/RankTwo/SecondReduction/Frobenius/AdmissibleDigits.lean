@@ -26,8 +26,6 @@ def Digits (x : ∀ i, α i → β i → Fld) : Prop := Adic.Admissible fun i =>
 namespace Digits
 variable {x y : ∀ i, α i → β i → Fld}
 
-theorem zero : Digits fun i (_ : α i) (_ : β i) => 0 := Adic.Admissible.zero
-
 theorem one : Digits fun i (_ : α i) (_ : β i) => 1 := Adic.Admissible.of_zero_one (by simp)
 
 theorem mul (h : Digits x) (k : Digits y) : Digits fun i u v => x i u v * y i u v :=

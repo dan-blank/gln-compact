@@ -34,23 +34,6 @@ theorem sq_le (f : P → ℝ) (b : Bdd f := by fun_prop) : w f ^ 2 ≤ w fun z =
 theorem abs_sub_le_sqrt_var (f : P → ℝ) (b : Bdd f := by fun_prop) : (w fun z => |f z - w f|) ≤ √(w.var f) :=
   Real.le_sqrt_of_sq_le (by simpa only [sq_abs, var] using w.sq_le fun z => |f z - w f|)
 
-theorem mem_of_convex {α : Type*} [Finite α] {S : Set (α → ℝ)} (c : Convex ℝ S) (cl : IsClosed S) {f : α → P → ℝ} (h : ∀ᶠ z in w.ae, (f · z) ∈ S)
-    (b : ∀ k, Bdd (f k) := by fun_prop) : (fun k => w (f k)) ∈ S := by
-  classical
-  have := Fintype.ofFinite α
-  by_contra n
-  obtain ⟨φ, u, lt, gt⟩ := geometric_hahn_banach_closed_point c cl n
-  obtain ⟨a, e⟩ : ∃ a : α → ℝ, ∀ x, φ x = ∑ k, x k * a k := ⟨_, φ.1.pi_apply_eq_sum_univ⟩
-  simp only [e] at lt gt
-  exact gt.not_ge (by simpa using w.mono_ae (h.mono fun z m => (lt _ m).le))
-
 variable {φ : ℝ → ℝ} {S : Set ℝ}
-
-theorem jensen (c : ConvexOn ℝ S φ) (co : ContinuousOn φ S) (cl : IsClosed S) (h : ∀ z, f z ∈ S) (b : Bdd f := by fun_prop) : φ (w f) ≤ w fun z => φ (f z) := by
-  have b' : Bdd fun z => φ (f z) := b.elim fun C b =>
-    (((isCompact_Icc (a := -C) (b := C)).inter_left cl).exists_bound_of_continuousOn (co.mono fun _ => And.left)).imp fun _ k z => k _ ⟨h z, _root_.abs_le.1 (b z)⟩
-  let e := ContinuousLinearEquiv.finTwoArrow ℝ ℝ
-  exact (w.mem_of_convex (f := ![f, fun z => φ (f z)]) (c.convex_epigraph.linear_preimage e.toLinearMap) ((cl.epigraph co).preimage e.continuous)
-    (.of_forall fun z => ⟨h z, le_rfl⟩) (Fin.forall_fin_two.2 ⟨b, b'⟩)).2
 
 end RankTwoForms.Weight

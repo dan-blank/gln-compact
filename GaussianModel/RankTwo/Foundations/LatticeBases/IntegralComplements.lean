@@ -49,10 +49,6 @@ theorem exists_integral_compl_off (h : X ≤ Z) (c : A.Countable) (x : On Aᶜ X
   refine ⟨perm g C, o (), by rw [← f.2, ← Hom.map_sup, e, f.1], ?_⟩
   rw [← f.2, disjoint_iff, Point.map_perm, Point.map_perm, ← Hom.map_inf, d.eq_bot, Lax.map_bot]
 
-theorem exists_lift_near (Z : K.Sub ι) (W : K.Res.Sub ι) : ∃ Y, red Y = W ∧ dist Z Y ≤ dist (red Z) W := by
-  obtain ⟨Y, rfl⟩ := red_surjective W
-  exact (hasConstants K).exists_near Z Y
-
 theorem graphIso_of_red {F : K.Sub κ} {R : K.Sub (ι ⊕ κ)} (l : R ≤ X.prod F) (h : GraphIso (red R) ⊥ (red X) ⊥ (red F)) : GraphIso R ⊥ X ⊥ F where
   source := eq_of_le_of_red_le (map_le_iff.2 (l.trans inf_le_left)) (h.source.ge.trans (red.toLax.map_le R _))
   target := eq_of_le_of_red_le (map_le_iff.2 (l.trans inf_le_right)) (h.target.ge.trans (red.toLax.map_le R _))

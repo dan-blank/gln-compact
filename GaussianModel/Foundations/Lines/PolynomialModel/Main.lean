@@ -77,24 +77,4 @@ theorem isStraightGraph (b c : K) : IsStraightGraph (model b c) (model 0 1) fun 
 
 instance : (model (0 : K) 1).IsLine := ⟨isTripod zero_ne_one, _, isStraightGraph 0 1⟩
 
-def point (a : K) : (model (0 : K) 1).Point where
-  step := order a
-  flag := isFlag_order a
-  corank {c} _ := by rw [unit_model, one_mul]; exact corank_piece a c
-  box g := by
-    rw [g.unique (isTripod zero_ne_one) (isTripod zero_ne_one) (isStraightGraph 0 1).toIsGraph]; simpa using box 1 0 a
-
-theorem point_injective : Function.Injective (point (K := K)) := fun a b e => by_contra fun n => by
-  have h := (isTripod n).rank 2 zero_le_one zero_le_one
-  have k := (isTripod n).rank 2 zero_le_one le_rfl
-  simp only [show order a = order b from congrArg Point.step e, inf_right_idem, (isFlag_order b).top le_rfl, inf_top_eq, unit_model] at h k
-  rw [k] at h; norm_num at h
-
-variable (K) in
-theorem exists_model : ∃ (Ω : Lin) (_ : Tensor Ω) (_ : Complete Ω) (A : Flags Ω) (_ : A.IsLine) (P : K ↪ A.Point),
-    (⊤ : SubField Ω).Rich ∧ A.unit = 1 ∧ (P 0).step = A.x ∧ (P 1).step = A.m ∧ ∀ b c,
-      ∃ L, IsStraightGraph (A.about (P b).step (P c).step) A L ∧ ∀ z, Flags.Box L (P ((c - b) * z + b)).step (P z).step :=
-  ⟨_, _, inferInstance, model (0 : K) 1, inferInstance, ⟨point, point_injective⟩, rich K, unit_model .., rfl, rfl,
-    fun b c => ⟨_, isStraightGraph b c, box _ _⟩⟩
-
 end GaussianFoundations.Lines.Example

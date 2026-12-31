@@ -74,9 +74,6 @@ theorem algebraMap_norm [IsGalois F K] (t : R ⊗[F] K) : algebraMap R _ (Algebr
   rw [Matrix.det_mul, Matrix.det_mul, ← i.map_det, ← RingHom.map_det, Matrix.det_diagonal, mul_comm, ← Algebra.norm_eq_matrix_det] at this
   exact (z.isUnit.map i).mul_right_cancel this
 
-theorem isUnit_norm {t : R ⊗[F] K} : IsUnit (Algebra.norm R t) ↔ IsUnit t := by
-  rw [Algebra.norm_apply, ← LinearMap.isUnit_iff_isUnit_det, Algebra.lmul_isUnit_iff]
-
 variable (K R) in
 def IsNorm (b : F) : Prop := ∃ t : R ⊗[F] K, Algebra.norm R t = algebraMap F R b
 
@@ -85,8 +82,6 @@ namespace IsNorm
 theorem of_pow {r : R} (h : r ^ finrank F K = algebraMap F R b) : IsNorm K R b := ⟨r ⊗ₜ 1, by simp [norm_tmul, h]⟩
 
 theorem norm (x : K) : IsNorm K R (Algebra.norm F x) := ⟨1 ⊗ₜ x, by simp [norm_tmul]⟩
-
-theorem one : IsNorm K R (1 : F) := ⟨1, by simp⟩
 
 theorem mul : IsNorm K R a → IsNorm K R b → IsNorm K R (a * b) := fun ⟨s, h⟩ ⟨t, k⟩ => ⟨s * t, by simp [h, k]⟩
 
@@ -100,8 +95,6 @@ theorem inv (h : IsNorm K R a) : IsNorm K R a⁻¹ := by
   obtain ⟨k, e⟩ := Nat.exists_eq_succ_of_ne_zero (finrank_pos (R := F) (M := K)).ne'
   convert (h.pow k).mul (pow_finrank (K := K) a⁻¹)
   rw [e, pow_succ, ← mul_assoc, ← mul_pow]; simp [z]
-
-theorem div (h : IsNorm K R a) (k : IsNorm K R b) : IsNorm K R (a / b) := div_eq_mul_inv a b ▸ h.mul k.inv
 
 theorem map (h : IsNorm K R a) (φ : R →ₐ[F] R') : IsNorm K R' a := have ⟨t, h⟩ := h; ⟨_, (norm_map φ t).trans (by simp [h])⟩
 
@@ -120,8 +113,6 @@ theorem pos : 0 < n := h.1 ▸ finrank_pos
 theorem card : Nat.card Gal(K/F) = n := le_antisymm (by rw [← h.1, Nat.card_eq_fintype_card]; exact AlgEquiv.card_le) (h.2 ▸ orderOf_le_card)
 
 theorem isGalois : IsGalois F K := .of_card_aut_eq_finrank F K (h.card.trans h.1.symm)
-
-theorem pow_eq : σ ^ n = 1 := h.2 ▸ pow_orderOf_eq_one σ
 
 theorem bijective : Function.Bijective fun i : Fin n => σ ^ i.1 := Function.Injective.bijective_of_nat_card_le
   (fun i j e => Fin.ext (pow_injOn_Iio_orderOf (by simp [h.2]) (by simp [h.2]) e)) (by rw [h.card]; simp)

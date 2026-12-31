@@ -73,7 +73,5 @@ theorem half_ex : Nonempty (Half k) := by
   · simp only [Set.mem_ofPred_eq, cPl_cPl] at h h'; omega
 theorem W_inf (hf : Half k) : hf.W.Infinite := fun h => split_inf k ((h.union (h.image (conjPlace k))).subset
   fun w hw => ((hf.spec w).1 hw).imp id fun h => ⟨_, h, cPl_cPl w⟩)
-theorem sph_ae (hA : AutomorphicRepresentationsGL.All) (Pi : AutomorphicRepresentationsGL.Cusp k (Fin n)) : ∀ᶠ u in cofinite, (Pi.loc u).Sph :=
-  (hA.G.flath k n Pi).unr.mono fun u h => h _ (hA.B.locF k n Pi u).1
 variable (Z : Setup n B C S)
 end UnitaryTraceComparison.Gl

@@ -70,11 +70,6 @@ theorem Marking.tendsto_card (h : Marking μ M δ) (b : AreBoxes e μ j X) : Ten
   grw [← nsmul_one, card_nsmul_le_sum _ _ _ key]
   exact sum_le_sum_of_subset_of_nonneg (fun x i => Finsupp.mem_support_iff.2 (by linarith [key x i])) fun x _ _ => sample_nonneg e _ D x
 
-theorem Marking.eventually_mean (h : Marking μ M δ) (b : AreBoxes e μ j X) : ∀ᶠ m in atTop, (X m).mean = 1 / 2 :=
-  ((h.tendsto_card b).eventually_const_lt h.pos).mono fun m p => by
-    rw [Marked.mean, expect_congr rfl (g := fun _ => 1 / 2) (e.surjective.forall.2 fun a => by simp +contextual [b m, h.rk_eq]),
-      expect_const (nonempty_iff_ne_empty.2 fun z => by simp [z] at p)]
-
 variable (E : ExactLine 𝓜) (he : ∀ a, e a = a 0 - z * a 1) {P : ℕ → Polys 𝓜} {T : Frame k (Shift ℓ) (Plane ℓ)} {C : Curve k (Shift ℓ) (Plane ℓ)}
 
 include he in

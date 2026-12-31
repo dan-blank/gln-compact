@@ -128,20 +128,6 @@ theorem exists_limit_free {T β : Type} [Countable β] (l : Filter T) [l.NeBot] 
   refine ⟨FreeRing.lift.symm (φ.comp ψ.rangeRestrict), fun n a e => (k (ψ.rangeRestrict (.of n))).2.2.2.1 a (by simp [ψ, e]), fun p r b => ?_⟩
   rw [Equiv.apply_symm_apply]; exact (k _).2.1 r (Ultrafilter.of_le l b)
 
-theorem exists_solution {α β : Type} [Countable α] [Countable β] (s : α → Finset β) (a : α → β → Bop K) (b : α → Bop K)
-    (h : ∀ F : Finset α, ∃ x : β → Bop K, (∀ n, ‖x n‖ ≤ 1) ∧ ∀ m ∈ F, ‖∑ n ∈ s m, a m n * x n + b m‖ ≤ 1) :
-    ∃ x : β → Bop K, (∀ n, ‖x n‖ ≤ 1) ∧ ∀ m, ‖∑ n ∈ s m, a m n * x n + b m‖ ≤ 1 := by
-  choose X i h using h
-  obtain ⟨y, e, e'⟩ : ∃ y : α × β ⊕ α → Bop K, (∀ m n, y (.inl (m, n)) = a m n) ∧ ∀ m, y (.inr m) = b m := ⟨Sum.elim (fun p => a p.1 p.2) b, by simp⟩
-  have d : ∀ n, ∃ C : ℝ, ∀ᶠ F in atTop, ‖Sum.elim (X F) y n‖ ≤ C := by
-    rintro (n | n); exacts [⟨1, by simp [i]⟩, ⟨‖y n‖, by simp⟩]
-  obtain ⟨x, c, k⟩ := exists_limit_free atTop (fun F => Sum.elim (X F) y) d
-  replace c n : x (.inr n) = y n := c _ _ (by simp)
-  refine ⟨fun n => x (.inl n), fun n => by simpa using k (.of (.inl n)) 1 (by simp [i]), fun m => ?_⟩
-  have := k (∑ n ∈ s m, FreeRing.of (.inr (.inl (m, n))) * FreeRing.of (.inl n) + FreeRing.of (.inr (.inr m))) 1
-  simp only [map_add, map_sum, map_mul, FreeRing.lift_of, Sum.elim_inl, Sum.elim_inr, c, e, e'] at this
-  exact this ((eventually_ge_atTop {m}).mono fun F l => h F m (by simpa using l))
-
 instance instCompleteSpace : CompleteSpace (Bop K) := Metric.complete_of_cauchySeq_tendsto fun u h => by
   obtain ⟨C, b⟩ := h.norm_bddAbove
   obtain ⟨x, c, k⟩ := exists_limit_free atTop (fun t (n : Option ℕ) => u (n.getD t)) fun n => ⟨C, .of_forall fun _ => b ⟨_, rfl⟩⟩

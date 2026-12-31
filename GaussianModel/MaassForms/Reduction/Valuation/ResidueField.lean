@@ -22,23 +22,6 @@ theorem «extends» : (x.toPPoint ⊤).Extends h.emb := ⟨le_top, fun _ => rfl�
 
 include h
 
-theorem exists_induces (o : Onto x) {σ : SitedFieldEmbedding F F} (s : ∀ ⦃ι : Type⦄ [Finite ι] (Y : F.Sub ι), ∃ X, σ X = Y)
-    (c : ∀ {ι : Type} [Finite ι] {X : F.Sub ι}, C X → C (σ X)) (u : ∀ X Y : F.Sub Unit, x (σ X) ≤ x (σ Y) ↔ x X ≤ x Y) : ∃ σ', Induces x σ σ' := by
-  refine exists_induces_of_le_iff o s fun {ι} _ X Y => ?_
-  rcases isEmpty_or_nonempty ι with e | e
-  · constructor <;> intro _ z _ <;> simp [Subsingleton.elim z 0]
-  have key {S} {X Y : F.Sub ι} {Φ} (p : IsPacking Φ) (m : C Φ) (a : On S X) (b : On S Y) (o : On Sᶜ Φ) :
-      x (pack Φ X) ≤ x (pack Φ Y) ↔ x X ≤ x Y := by
-    have q : IsPacking (x Φ) := h.extends.toFound.isPacking m p
-    have e {X : F.Sub ι} (a : On S X) : x (pack Φ X) = pack (x Φ) (x X) := h.extends.map_pack m p trivial ⟨S, a, o⟩
-    rw [e a, e b, q.packs.pack_le_iff (x.indep ⟨S, a, o⟩).base (x.indep ⟨S, b, o⟩).base q.base_ne_bot]
-  obtain ⟨S, n, a⟩ := exists_on X; obtain ⟨T, n', b⟩ := exists_on Y
-  obtain ⟨Φ, p, m⟩ := h.rich.packings ι
-  obtain ⟨g, -, d⟩ := exists_perm_off (n.union n') (X := (⊤ : F.Sub Unit)) (by simp) Φ
-  have a : On (S ∪ T) X := On.inl a; have b : On (S ∪ T) Y := On.inr b
-  rw [← key (p.perm g) (C.perm_mem g m) a b d, ← key ((p.perm g).hom σ.toHom) (c (C.perm_mem g m)) (σ.on a) (σ.on b) (σ.on d), ← u (pack _ X)]
-  simp
-
 variable [Complete F] [Complete Ω]
 
 theorem value_mem_overfield (X : F.Sub ι) : Maass.old h.emb.range (x X) := h.rich.value_mem_overfield h.extends (fun _ _ _ => h.emb.range_self) trivial (h.old X)

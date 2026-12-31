@@ -20,12 +20,7 @@ theorem isFn_iff {f : P → Q} :
 @[fun_prop] theorem isFn_const {c : Cl} (h : c ∈ 𝕜) : IsFn 𝕜 fun _ : P => c := mem_Fn.1 ((Fn 𝕜 P).algebraMap_mem ⟨c, h⟩)
 theorem isFn_zero : IsFn 𝕜 fun _ : P => (0 : Cl) := isFn_const (by simp)
 theorem isFn_one : IsFn 𝕜 fun _ : P => (1 : Cl) := isFn_const (by simp)
-theorem isFn_natCast (n : ℕ) : IsFn 𝕜 fun _ : P => (n : Cl) := isFn_const (by simp)
-theorem isFn_intCast (n : ℤ) : IsFn 𝕜 fun _ : P => (n : Cl) := isFn_const (by simp)
 theorem isFn_algebraMap (a : ℚ_[ℓ]) : IsFn 𝕜 fun _ : P => algebraMap ℚ_[ℓ] Cl a := isFn_const (by simp)
-theorem isFn_field (c : 𝕜.field) : IsFn 𝕜 fun _ : P => (c : Cl) := isFn_const c.2
-theorem isFn_int (c : 𝕜.int) : IsFn 𝕜 fun _ : P => (c : Cl) := isFn_const c.2.1
-
 @[simp] theorem Coef.field_mem (c : 𝕜.field) : (c : Cl) ∈ 𝕜 := c.2
 @[simp] theorem Coef.int_mem (c : 𝕜.int) : (c : Cl) ∈ 𝕜 := c.2.1
 
@@ -81,8 +76,6 @@ theorem isFn_wall {a} (h : a ∈ walls (P := P)) : IsFn 𝕜 fun z : P => a (coo
 
 @[fun_prop] theorem isFn_point {y : Q} (h : 𝕜.Has y) : IsFn 𝕜 fun _ : P => y :=
   isFn_iff.2 ⟨fun i => isFn_const (h i), fun a m => isFn_const (inv_mem ((Leaf.isWall a m).mem h))⟩
-
-theorem Coef.eventually_has (z : P) : ∀ᶠ 𝕜 : Coef in Filter.atTop, 𝕜.Has z := Filter.eventually_all.2 fun _ => Coef.eventually_mem _
 
 theorem IsFn.apply_mem (h : IsFn 𝕜 f) {z : P} (m : 𝕜.Has z) : f z ∈ 𝕜 :=
   h.induction (p := fun f _ => f z ∈ 𝕜) (fun _ h => h) m (fun a k => inv_mem ((Leaf.isWall a k).mem m)) (fun _ _ _ _ => add_mem)
@@ -159,12 +152,6 @@ end IsInv
   obtain ⟨n, rfl | rfl⟩ := n.eq_nat_or_neg
   exacts [by simpa using a.pow n, by simpa using b.isFn.pow n]
 
-theorem region_mono : Monotone (region P) := fun _ _ l _ h =>
-  ⟨fun i => (h.1 i).trans (pow_le_pow_right' one_lt_ell.le l), fun a m => (h.2 a m).trans (pow_le_pow_right' one_lt_ell.le l)⟩
-
-theorem mem_region {z : P} {R} : z ∈ region P R ↔ ∀ g ∈ generators P, ‖g z‖₊ ≤ ℓ ^ R := by
-  simp only [generators, mem_union, or_imp, forall_and, forall_mem_range, forall_mem_image]; rfl
-
 @[simp] theorem mem_region_prod {z : P × Q} {R} : z ∈ region _ R ↔ z.1 ∈ region P R ∧ z.2 ∈ region Q R := by
   simp only [region, mem_ofPred_eq, coord_inl, coord_inr, Sum.forall, walls, mem_union, or_imp, forall_and, forall_mem_image]; exact and_and_and_comm
 
@@ -185,38 +172,6 @@ theorem height_le {z : P} {C} : height z ≤ C ↔ 1 ≤ C ∧ ∀ g ∈ generat
 @[simp] theorem one_le_height (z : P) : 1 ≤ height z := le_sup_left
 @[simp] theorem height_pos (z : P) : 0 < height z := one_pos.trans_le (one_le_height z)
 theorem le_height (h : g ∈ generators P) (z : P) : ‖g z‖₊ ≤ height z := (height_le.1 le_rfl).2 g h
-theorem coord_le_height (z : P) (i) : ‖coord z i‖₊ ≤ height z := le_height (g := (coord · i)) (.inl ⟨i, rfl⟩) z
-
-theorem mem_region_iff_height {z : P} {R} : z ∈ region P R ↔ height z ≤ ℓ ^ R := by
-  rw [height_le, mem_region, and_iff_right (one_le_pow₀ one_lt_ell.le)]
-
-theorem exists_region (z : P) : ∃ R, z ∈ region P R := (pow_unbounded_of_one_lt _ one_lt_ell).imp fun _ h => mem_region_iff_height.2 h.le
-
-theorem IsFn.exists_bound (h : IsFn 𝕜 f) : ∃ n : ℕ, ∀ R, ∀ z ∈ region P R, ‖f z‖₊ ≤ ℓ ^ (n * (R + 1)) := by
-  have l {a b : ℕ} (h : a ≤ b) := pow_le_pow_right' one_lt_ell.le h
-  induction h using IsFn.induction with
-  | const c => exact (pow_unbounded_of_one_lt ‖c‖₊ one_lt_ell).imp fun n h R _ _ => h.le.trans (l (by nlinarith))
-  | coord i => exact ⟨1, fun R z h => (h.1 i).trans (l (by simp))⟩
-  | wall a m => exact ⟨1, fun R z h => (h.2 a m).trans (l (by simp))⟩
-  | add f g _ _ a b =>
-    obtain ⟨⟨m, a⟩, n, b⟩ := And.intro a b
-    exact ⟨m + n, fun R z h => (IsUltrametricDist.nnnorm_add_le_max ..).trans
-      (max_le ((a R z h).trans (l (by nlinarith))) ((b R z h).trans (l (by nlinarith))))⟩
-  | mul f g _ _ a b =>
-    obtain ⟨⟨m, a⟩, n, b⟩ := And.intro a b
-    exact ⟨m + n, fun R z h => by rw [nnnorm_mul, add_mul, pow_add]; exact mul_le_mul' (a R z h) (b R z h)⟩
-
 variable {Y Y' : Set P} {ρ ρ' : P → ℝ≥0}
-
-theorem Sec_mono (s : Y' ⊆ Y) (l : ∀ z ∈ Y', ρ z ≤ ρ' z) : Sec 𝕜 Y ρ ≤ Sec 𝕜 Y' ρ' := fun _ h => ⟨h.1, fun z m => (h.2 z (s m)).trans (l z m)⟩
-theorem Sec_congr (e : EqOn ρ ρ' Y) : Sec 𝕜 Y ρ = Sec 𝕜 Y ρ' := (Sec_mono .rfl fun _ m => (e m).le).antisymm (Sec_mono .rfl fun _ m => (e m).ge)
-theorem mul_mem_Sec (a : f ∈ Sec 𝕜 Y ρ) (b : g ∈ Sec 𝕜 Y ρ') : f * g ∈ Sec 𝕜 Y (ρ * ρ') :=
-  ⟨a.1.mul b.1, fun z m => (nnnorm_mul (f z) (g z)).trans_le (mul_le_mul' (a.2 z m) (b.2 z m))⟩
-
-theorem pow_mem_Sec (a : f ∈ Sec 𝕜 Y ρ) (n : ℕ) : f ^ n ∈ Sec 𝕜 Y (ρ ^ n) :=
-  ⟨a.1.pow n, fun z m => (nnnorm_pow (f z) n).trans_le (pow_le_pow_left' (a.2 z m) n)⟩
-
-theorem Integral.mul_mem_Sec (a : f ∈ Integral 𝕜 Y) (b : g ∈ Sec 𝕜 Y ρ) : f * g ∈ Sec 𝕜 Y ρ := one_mul ρ ▸ Half.mul_mem_Sec a b
-theorem Integral_anti (s : Y' ⊆ Y) : Integral 𝕜 Y ≤ Integral 𝕜 Y' := fun _ h => ⟨h.1, fun z m => h.2 z (s m)⟩
 
 end SteinbergRankThree.Half

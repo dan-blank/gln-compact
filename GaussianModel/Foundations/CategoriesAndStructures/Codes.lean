@@ -68,32 +68,6 @@ structure Realizes [World L] (δ : PrimeDivisors L P) (c : Chart L W) : Prop whe
 def Chart.comp {L' : Lin} [Ranked L] [Ranked L'] (c : Chart L W) (e : Emb L L') : Chart L' W :=
   ⟨e.toHom.comp c.toHom, c.spec, fun X => (e.rk_eq _).trans (c.rk_eq X)⟩
 
-theorem Atlas.exists_realizes {L' : Lin} [Sited L] [World L'] (𝒜 : Atlas C L) : letI := 𝒜.degrees τ
-    ∀ e : Ext L L', ∃ δ, ∀ {W : C} {c : Chart L W}, 𝒜.Mem c → Realizes τ δ (c.comp e.toEmb) := by
-  let _ := 𝒜.degrees τ
-  intro e
-  let δ : PrimeDivisors L' P := ⟨fun p => e.div (prime p), fun p => e.div_nonneg (Finsupp.single_nonneg.2 zero_le_one),
-    fun p => (e.divisorDegree_div _).trans (dd_prime_eq_one p), fun {p q} h => (e.div_inf ..).symm.trans <| (congrArg _ (Subtype.ext <| funext fun r => by
-      change min (Finsupp.single p (1 : ℝ) r) (Finsupp.single q 1 r) = 0
-      by_cases a : r = p <;> by_cases b : r = q <;> simp_all)).trans e.div.map_zero⟩
-  exact ⟨δ, fun m => ⟨fun X => e.bdl_iff.2 trivial, fun s => (e.ht_eq trivial).trans (congrArg (-·) (𝒜.atlasDegree_zero_chart_of_sat τ m s)), fun p Δ s t h => by
-    rw [← 𝒜.distAt_eq τ m s t p h, ← e.distAt_eq, map_smul]; rfl⟩⟩
-
-theorem exists_structure_realizing_tensor_products [HasCompletions] : ∃ (L : Lin) (_ : World L) (δ : PrimeDivisors L P) (c : Site → ∀ {W : C}, Spectator W → Chart L W),
-    ∀ s {W : C} (h : Spectator W), Realizes τ δ (c s h) ∧ (∀ {ι : Type} [Finite ι] (X : SumSubobject W ι), On {s} (c s h X) ∧ ∀ g, perm g (c s h X) = c (g s) h X) ∧
-      ∀ t ≠ s, ∀ {W' : C} (k : Spectator W'), ∃ d, Realizes τ δ d ∧ IsProd (c s h) (c t k) d := by
-  obtain ⟨L, _, ⟨K⟩⟩ := exists_colimit (U := factor C) (·.2.2)
-  let _ := K.tensor; let _ := K.atlas.degrees τ; have := K.invariant τ; have := K.incompleteModel_tensor τ
-  obtain ⟨L', _, ⟨e⟩⟩ := HasCompletions.out L
-  let ch {W : C} (c : Chart L W) : Chart L' W := c.comp e.toEmb
-  obtain ⟨δ, real⟩ := K.atlas.exists_realizes τ e
-  refine ⟨L', _, δ, fun s _ h => ch (K.chart s h), fun s W h => ⟨real (K.chart_mem s h), fun X => ?_, fun t n W' k => ?_⟩⟩
-  · have p g : perm g (ch (K.chart s h) X) = ch (K.chart (g s) h) X :=
-      (e.map_perm ..).symm.trans (congrArg (e ·) ((K.move_apply ..).trans (congrArg _ (push_id _))))
-    exact ⟨⟨_, subset_rfl, Set.countable_singleton s, fun g f => by rw [p, f s rfl]⟩, p⟩
-  · obtain ⟨d, m, p⟩ := K.exists_prod (l := [(s, ⟨W, h⟩)]) (m := [(t, ⟨W', k⟩)]) (by simp) (by simp) (by simp [n.symm]) (ρ_ W).inv (ρ_ W').inv
-    exact ⟨_, real m, fun X Y => Eq.trans (by simp [tens, ch, Chart.comp, Colimit.chart]) (congrArg (e ·) (p X Y))⟩
-
 variable {Z : Flow} {π : Primes Z} {τ : Twists C π.P} {A : Z → Subobject W}
 
 theorem Realizes.exists_code [World L] {δ : PrimeDivisors L π.P} {φ : Chart L W} (r : Realizes τ δ φ) (h : IsCode π τ A) : ∃ c : Code L π,
@@ -109,11 +83,5 @@ theorem Realizes.exists_code [World L] {δ : PrimeDivisors L π.P} {φ : Chart L
   · simp only [r.ht_eq (s _), size_ofSubobject]; exact h.height_le
   · exact (h.congruent ε p).imp fun a k => by simpa only [d k.1] using k
   · exact h.exists_ne.imp fun _ => .imp fun _ => mt inj
-
-theorem exists_code [HasCompletions] (h : IsCode π τ A) : ∃ (L : Lin) (_ : World L) (c : Code L π) (φ : Chart L W),
-    Realizes τ c.toPrimeDivisors φ ∧ (∀ z, c.A z = φ (auxiliaryTransform (A z))) ∧ (IsLipschitz π τ A → c.Lipschitz) ∧ (IsFaithful A → c.Faithful) := by
-  obtain ⟨L, _, δ, φ, k⟩ := exists_structure_realizing_tensor_products τ
-  obtain ⟨c, k⟩ := (k (0 : ℝ) ⟨h.constant, h.rank_one⟩).1.exists_code h
-  exact ⟨L, _, c, _, k⟩
 
 end GaussianFoundations.Bridge

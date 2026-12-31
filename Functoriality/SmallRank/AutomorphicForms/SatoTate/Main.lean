@@ -30,9 +30,6 @@ end CyclicBaseChange
 end
 section
 namespace TotallyRealModularity
-structure Core : Prop where
-  setup : Setup
-  lift : Lift2
 theorem dn : RamanujanSelberg.Dn := RamanujanSelberg.asDn RamanujanSelberg.down RamanujanSelberg.hkL RamanujanSelberg.satakeLocalComponentProperties_holds RamanujanSelberg.linkedFormLocalComparison_holds RamanujanSelberg.jacquetContractingOperatorEigenvalueBound_holds
 end TotallyRealModularity
 end

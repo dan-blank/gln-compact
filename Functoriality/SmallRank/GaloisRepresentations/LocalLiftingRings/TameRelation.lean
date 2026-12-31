@@ -312,10 +312,6 @@ lemma Alg.reg_ext (a : Alg) (hH : Good l H) {f} (hf : Reg H ρb f) {σ σ' : Rep
   exact mul_left_cancel₀ (l_pow_ne b) ((hr x σ hx).trans (hr x σ' fun g hg => by
     rw [hx g hg, gen, gen, e g hg]).symm)
 
-theorem regAlg (a : Alg) : T.RegAlg := fun _ _ _ _ _ =>
-  ⟨Reg.const, fun _ _ => Reg.add, fun _ _ => Reg.mul, fun _ => Reg.entry,
-    fun hH _ hf _ hσ _ e => a.reg_ext hH hf hσ e⟩
-
 lemma bar_tmul {A : Type} [CommRing A] [Algebra (OE E) A] (x : A →ₐ[OE E] Ql l) (c : Ql l) (r : A) :
     bar x (c ⊗ₜ r) = c * x r := by simp [bar]
 

@@ -7,13 +7,6 @@ open scoped MatrixGroups Pointwise
 
 variable [Datum]
 
-private theorem cG : Continuous fun g : G => g.1.1 := Units.continuous_val.comp continuous_subtype_val
-private theorem cS : Continuous fun s : SL(3, ℚ_[ℓ]) => s.1 := continuous_subtype_val
-
-theorem Γ.finite {C : Set G} {C' : Set SL(3, ℚ_[ℓ])} (h : IsCompact C) (h' : IsCompact C') : {γ : Γ | toG γ ∈ C ∧ toSL γ ∈ C'}.Finite :=
-  ((finite_addr (h.image cG) (h'.image cS)).preimage (Units.val_injective.comp Subtype.val_injective).injOn).subset
-    fun _ m => ⟨⟨_, m.1, rfl⟩, _, m.2, rfl⟩
-
 instance Addr.noncompactSpace : NoncompactSpace Addr := ⟨fun h =>
   Set.infinite_of_injective_forall_mem (Nat.cast_injective (R := D))
     (fun n => by exact ⟨trivial, n, mem_closedBall_zero_iff.2 (IsUltrametricDist.norm_natCast_le_one _ n), by simp⟩)
@@ -73,39 +66,5 @@ theorem cocompact_units : ∃ (C : Set Addrˣ) (C' : Set (GL (Fin 3) ℚ_[ℓ]))
   refine ⟨δ * a, ?_⟩
   simp only [map_mul, mul_assoc]
   exact ⟨m, Set.mul_mem_mul m' ⟨r, by rwa [Matrix.coe_units_inv]⟩⟩
-
-theorem Γ.cocompact : ∃ (C : Set G) (C' : Set SL(3, ℚ_[ℓ])), IsCompact C ∧ IsCompact C' ∧ ∀ g s, ∃ γ, toG γ * g ∈ C ∧ toSL γ * s ∈ C' := by
-  obtain ⟨C, C', c, c', k⟩ := cocompact_units
-  let r (a : E) := (invFun (fun δ : Dˣ => SteinbergRankThree.divisionReducedNorm δ) a)⁻¹
-  have f := (finite_scal (c.image (continuous_reducedNorm₂.comp Units.continuous_val)) (c'.image Units.continuous_val.matrix_det)).image r
-  refine ⟨_, _, isClosed_G.isClosedEmbedding_subtypeVal.isCompact_preimage ((f.image unitAddr).isCompact.mul c),
-    Matrix.SpecialLinearGroup.isClosedEmbedding_toGL.isCompact_preimage ((f.image unitMat).isCompact.mul c'), fun g s => ?_⟩
-  obtain ⟨δ, p, q⟩ := k g s (by simp)
-  have m : r (SteinbergRankThree.divisionReducedNorm δ) * δ ∈ Γ := by
-    rw [Γ, MonoidHom.mem_ker, map_mul, map_inv, inv_mul_eq_one]
-    exact Units.ext (invFun_eq (f := fun δ : Dˣ => SteinbergRankThree.divisionReducedNorm δ) ⟨δ, rfl⟩)
-  have x : r (SteinbergRankThree.divisionReducedNorm δ) ∈ r '' {a | algebraMap E Scal a ∈ (SteinbergRankThree.reducedNorm₂ ∘ Units.val) '' C ∧ embL a ∈ (·.1.det) '' C'} :=
-    ⟨_, ⟨⟨_, p, by simp⟩, _, q, by simp⟩, rfl⟩
-  refine ⟨⟨_, m⟩, ⟨_, Set.mem_image_of_mem _ x, _, p, ?_⟩, _, Set.mem_image_of_mem _ x, _, q, Units.ext ?_⟩
-  all_goals simp [mul_assoc]
-
-theorem Γ.exists_nhds_free {C : Set SL(3, ℚ_[ℓ])} (h : IsCompact C) :
-    ∃ V ∈ 𝓝 (1 : G), ∀ γ g s, g⁻¹ * toG γ * g ∈ V → s⁻¹ * toSL γ * s ∈ C → γ = 1 := by
-  have k (n : ℕ) : ∀ᶠ x in 𝓝 (1 : G), ∀ γ g s, g * toG γ * g⁻¹ = x → s * toSL γ * s⁻¹ ∈ C → divisionReducedTrace (γ.1.1 ^ n) = 3 := by
-    filter_upwards [((continuous_reducedTrace.comp (cG.comp (continuous_pow n))).tendsto' 1 _ (by simp [map_ofNat])).eventually
-      (Scal.eventually_eq (h.image (cS.comp (continuous_pow n)).matrix_trace) 3)]
-    rintro _ k γ g s rfl m
-    refine k _ ?_ ⟨_, m, ?_⟩ <;> simp only [comp_apply, conj_pow, ← map_pow]
-    · rw [Subgroup.coe_mul, Units.val_mul, reducedTrace_comm, ← Units.val_mul, ← Subgroup.coe_mul, inv_mul_cancel_left, ← reducedTrace_of]; rfl
-    · rw [Matrix.SpecialLinearGroup.coe_mul, Matrix.trace_mul_comm, ← Matrix.SpecialLinearGroup.coe_mul, inv_mul_cancel_left, ← trace_matL]; rfl
-  refine ⟨_, (k 1).and (k 2), fun γ g s p m => ?_⟩
-  have a := p.1 γ g⁻¹ s⁻¹ (by rw [inv_inv]) (by rwa [inv_inv])
-  have b := p.2 γ g⁻¹ s⁻¹ (by rw [inv_inv]) (by rwa [inv_inv])
-  rw [pow_one] at a
-  have c := division_reduced_cayley_hamilton γ.1.1
-  rw [a, show reducedSecondCoeffBase γ.1.1 = 3 by rw [reducedSecondCoeffBase, reducedMiddleCoeff, ← map_pow (Alg.of E), reducedTrace_of, reducedTrace_of, a, b]; norm_num, Γ.divisionReducedNorm_eq_one] at c
-  simp only [Algebra.smul_def, map_ofNat, map_one] at c
-  refine Subtype.ext (Units.ext (sub_eq_zero.1 (eq_zero_of_pow_eq_zero (n := 3) (Eq.trans ?_ (sub_eq_zero.2 c)))))
-  rw [Subgroup.coe_one, Units.val_one]; noncomm_ring
 
 end SteinbergRankThree

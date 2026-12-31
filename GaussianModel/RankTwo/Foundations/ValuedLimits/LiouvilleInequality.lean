@@ -67,25 +67,6 @@ theorem mul_integral_loss_le (x : Bdl X) (θ) : θ * ∫ v, rk (X.map f) - testA
   exact integral_mono_ae (((integrable_const _).sub (integrable_testAt ..)).const_mul _) (h.integrable_lossAt f X)
     ((h.ae_mul_loss_le f x).mono fun _ k => k θ)
 
-theorem integral_loss_le (x : Bdl X) (p : 0 < θ) : ∫ v, rk (X.map f) - testAt V v θ f X ∂m ≤ ht X / (θ * ddeg V) := by
-  rw [div_mul_eq_div_div_swap, le_div_iff₀' p]; exact (h.mul_integral_loss_le f x θ).trans (h.integral_lossAt_le f x)
-
-theorem integral_loss_le_add (X) {B : L.Sub ι} (b : Bdl B) (p : 0 < θ) :
-    ∫ v, rk (X.map f) - testAt V v θ f X ∂m ≤ ht B / (θ * ddeg V) + dist X B := by
-  have := h.isProbability
-  have i (X : L.Sub ι) : Integrable (fun v => rk (X.map f) - testAt V v θ f X) m := (integrable_const _).sub (integrable_testAt ..)
-  grw [← h.integral_loss_le f b p]
-  exact (integral_mono (i X) ((i B).add (integrable_const _)) fun v => loss_testAt_le_add f V v θ X B).trans_eq (by simp [integral_add (i B)])
-
-theorem ae_tendsto_atTop (X : L.Sub ι) : ∀ᵐ v ∂m, Tendsto (testAt V v · f X) atTop (𝓝 (rk (X.map f))) := by
-  obtain ⟨B, b, t⟩ := exists_subbundle_seq_tendsto X
-  filter_upwards [ae_all_iff.2 fun n => h.ae_mul_loss_le f (b n)] with v k
-  refine tendsto_order.2 ⟨fun c l => ?_, fun c l => .of_forall fun _ => (testAt_le_rk_map ..).trans_lt l⟩
-  obtain ⟨n, d⟩ := (Metric.tendsto_nhds.1 t _ (sub_pos.2 l)).exists
-  filter_upwards [eventually_gt_atTop 0, (tendsto_id.atTop_mul_const (sub_pos.2 d)).eventually_gt_atTop (lossAt V v f (B n))] with θ p q
-  have := lt_of_mul_lt_mul_left ((k n θ).trans_lt q) p.le
-  linarith [loss_testAt_le_add f V v θ X (B n), dist_comm X (B n)]
-
 end PlaceLaw
 
 theorem ae_tendsto_testAt_zero (V) (X : L.Sub ι) : ∀ᵐ v, Tendsto (testAt V v · f X) (𝓝[>] 0) (𝓝 (rk ((val v X).map f))) := by

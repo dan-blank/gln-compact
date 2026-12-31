@@ -24,13 +24,6 @@ variable (Y) in
 def Far.Invariant (F : Far W) : Prop := ∀ (g : G) {Φ : (Member → F.K.Sub Unit) → ℝ} {ψ : Lattices.Lat → ℝ}, Continuous Φ → Measurable (fun z => Φ (F.value Y z)) →
   Bdd Φ → Measurable ψ → Bdd ψ → (F.w fun z => Φ (F.value Y (F.translate g z)) * ψ (g • F.plane z)) = F.w fun z => Φ (F.value Y z) * ψ (F.plane z)
 
-theorem Far.Invariant.fibre {F : Far W} (h : F.Invariant Y) (g : G) {α : Type} [Finite α] (p) (m : α → Member) (C) {ψ : Lattices.Lat → ℝ} (k : Measurable ψ) (b : Bdd ψ) :
-    (F.w fun z => rk (blockOf (fun m => red (F.value Y (F.translate g z) m)) p m ⊓ C) * ψ (g • F.plane z)) =
-      F.w fun z => rk (blockOf (fun m => red (F.value Y z m)) p m ⊓ C) * ψ (F.plane z) := by
-  refine h g (Φ := fun V => rk (blockOf (fun m => red (V m)) p m ⊓ C))
-    ((continuous_rk_blockOf (A := fun X : F.K.Sub Unit => red X) (Spec.continuous _) p C).comp (f := fun V : Member → _ => V ∘ m) (by fun_prop)) ?_ (.rk _) k b
-  simpa [blockOf] using (ValuedLimit.Definable.block (F.definable_value Y) p m).measurable_rk_red_inf C
-
 variable (σ : SmallNumbers W) (H : Scattered Y)
 include σ H
 

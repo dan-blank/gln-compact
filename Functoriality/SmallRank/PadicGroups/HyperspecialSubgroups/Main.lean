@@ -91,14 +91,6 @@ theorem exists_localUnitarySubgroup_component_eq (a : LocalAlgebraAt B w) (h : l
 theorem pr_inv (g : FiniteAdelicUnitaryGroup₄ B C) : pr B w (g⁻¹).1.1 = localDagger C hw (pr B w g.1.1) := by
   rw [← dagger_eq_inv_of_unitary, pr_dagger_eq_localDagger C hw]
 
-theorem Hyp.std (ho : Odd n) (hu : IsUnramifiedOverRat w) {H} (h : Hyp B n C w H) :
-    ∃ ψ : LocalAlgebraAt B w ≃ₐ[Ew E w] Matrix (Fin n) (Fin n) (Ew E w), DaggerIsConjTranspose C hw ψ ∧
-      ∀ g, g ∈ H ↔ g ∈ LocalUnitarySubgroup₂ B C w ∧ pr B w g.1.1 ∈ ordOf B ψ := by
-  obtain ⟨ψ, h1, h2⟩ := h
-  obtain ⟨ψ', h3, h4⟩ := (loc_main C hw ho hu).2.1 ψ fun x hx => by
-    simpa [pr_dagger_eq_localDagger C hw] using h1 (singleAdelicAlgebra w x) (by rwa [pr_singleAdelicAlgebra])
-  exact ⟨ψ', h3, h4 ▸ h2⟩
-
 end
 
 end DefiniteUnitaryGroup

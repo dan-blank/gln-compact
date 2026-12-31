@@ -224,10 +224,6 @@ theorem IsPoleClearedLFunction.isL (h : ψ.IsPoleClearedLFunction m τ E) : ψ.I
   meromorphic s _ := (h.mild.1.analyticAt s).meromorphicAt.fun_div (by fun_prop)
   analytic s n := (h.mild.1.analyticAt s).fun_div (by fun_prop) (h.den_ne n)
 
-theorem continuation (ψ : Hecke K) : ∃ L, ψ.IsHeckeLFunction L ∧ ∀ s : ℂ, 1 ≤ s.re → ¬ψ.IsPower (s - 1) → L s ≠ 0 :=
-  have ⟨_, _, _, h⟩ := ψ.exists_E
-  ⟨_, h.isL, fun _ l n => div_ne_zero (h.ne_zero l) (h.den_ne n)⟩
-
 theorem IsPoleClearedLFunction.logDeriv_eq (h : ψ.IsPoleClearedLFunction m τ E) (l : 1 < s.re) : logDeriv E s = m / (s - τ * I - 1) - LSeries ψ.mangoldt s := by
   have d := (LSeries_hasDerivAt (ψ.abscissa_lt l)).cexp
   rw [(logDeriv_congr_nhds (eventually_of_mem ((isOpen_re 1).mem_nhds l) fun s l => by rw [h.eq l, ψ.series_eq_exp l] :

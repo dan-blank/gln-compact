@@ -10,21 +10,10 @@ structure Place where
   h : ℕ
   unit : v h = 1
 
-theorem val_nat (v : Valuation ℂ ℝ≥0) (n : ℕ) : v n ≤ 1 := natCast_mem v.integer n
-
-theorem val_int (v : Valuation ℂ ℝ≥0) (n : ℤ) : v n ≤ 1 := intCast_mem v.integer n
-
-theorem val_of_pow (v : Valuation ℂ ℝ≥0) {ζ : ℂ} {m : ℕ} (hm : m ≠ 0) (e : ζ ^ m = 1) : v ζ = 1 :=
-  (pow_eq_one_iff_of_nonneg zero_le hm).1 (by rw [← map_pow, e, map_one])
-
 namespace Place
 variable (P : Place) {F G : Ser} {r s : ℝ≥0} {α β : ℚ} {c : ℂ}
 
 theorem h_ne : P.h ≠ 0 := fun e => by simpa [e] using P.unit
-
-theorem unit_of_dvd {m : ℕ} (d : m ∣ P.h) : P.v m = 1 := by
-  obtain ⟨k, e⟩ := d
-  exact eq_one_of_one_le_mul_left (val_nat _ _) (val_nat P.v k) (by rw [← map_mul, ← Nat.cast_mul, ← e, P.unit])
 
 structure GaussNormLe₂ (r : ℝ≥0) (F : Ser) : Prop where
   mem : F ∈ grid P.h
@@ -83,9 +72,6 @@ theorem GaussNormLe₂.norm_le (h : P.GaussNormLe₂ r F) : P.norm F ≤ r := ci
 theorem le_norm (h : F ∈ P.bdd) : P.GaussNormLe₂ (P.norm F) F :=
   let ⟨r, h⟩ := h; ⟨h.mem, le_ciSup ⟨r, Set.forall_mem_range.2 h.le⟩⟩
 
-theorem norm_pos (h : F ∈ P.bdd) (n : F ≠ 0) : 0 < P.norm F :=
-  (P.v.pos_iff.2 (mt coeff_order_eq_zero.1 n)).trans_le ((le_norm h).le _)
-
 theorem exists_first (h : P.GaussNormLe₂ r F) (n : F.coeff α ≠ 0) {t : ℝ} (ht : 0 < t) {u : ℚ → ℝ} (hu : ∀ α, u α = P.v (F.coeff α) * Real.exp (-(t * α))) :
     ∃ α, F.coeff α ≠ 0 ∧ 0 < u α ∧ ∀ β, u β ≤ u α ∧ (β < α → u β < u α) := by
   have p : 0 < u α := hu α ▸ mul_pos (P.v.pos_iff.2 n) (Real.exp_pos _)
@@ -140,16 +126,6 @@ def val : Valuation P.bdd ℝ≥0 where
   map_mul' F G := norm_mul F.2 G.2
   map_add_le_max' F G := (((le_norm F.2).mono le_sup_left).add ((le_norm G.2).mono le_sup_right)).norm_le
 
-theorem attained_of_mul (h : F ∈ P.bdd) (k : G ∈ P.bdd) (n : F * G ≠ 0) (e : P.GaussNormLe₂ (P.v ((F * G).coeff α)) (F * G)) :
-    ∃ β, P.GaussNormLe₂ (P.v (F.coeff β)) F := by
-  by_contra! w
-  refine e.norm_le.not_gt ?_
-  rw [coeff_mul]
-  refine P.v.map_sum_lt (norm_pos (mul_mem h k) n).ne' fun x _ => ?_
-  rw [map_mul, norm_mul h k]
-  exact mul_lt_mul_of_lt_of_le_of_nonneg_of_pos (lt_of_not_ge fun l => w _ ((le_norm h).mono l)) ((le_norm k).le _) zero_le
-    (norm_pos k (right_ne_zero_of_mul n))
-
 theorem le_of_pow {B : Ser} {a b : ℂ} {m : ℕ} (g : F ∈ grid P.h) (hF : Lead F α a) (hB : Lead B β b) (ha : P.v a = 1) (hb : P.v b = 1)
     (hm : P.v m = 1) (h : P.GaussNormLe₂ 1 B) (k : P.GaussNormLe₂ 1 (B * F ^ m)) : P.GaussNormLe₂ 1 F := by
   have e : P.v (b * (m * a ^ (m - 1))) = 1 := by simp [*]
@@ -167,16 +143,9 @@ theorem GaussNormLe₂.inv (h : P.GaussNormLe₂ 1 F) (l : Lead F α c) (u : P.v
   have n : c ≠ 0 := P.v.ne_zero_iff.1 (u ▸ one_ne_zero)
   le_of_pow (m := 1) (inv_mem h.mem) (l.inv n) l (by simp [u]) u (by simp) h (by simpa [l.ne_zero n] using P.le_one)
 
-theorem val_exponent (g : F ∈ grid P.h) (n : F.coeff α ≠ 0) : P.v α ≤ 1 := by
-  obtain ⟨n, e⟩ := mem_grid.1 g α n
-  have e : (α : ℂ) * P.h = n := mod_cast e
-  simpa [← e, P.unit] using val_int P.v n
-
 theorem GaussNormLe₂.tw (h : P.GaussNormLe₂ r F) {φ : ℚ → ℂ} (k : ∀ α, F.coeff α ≠ 0 → P.v (φ α) ≤ 1) : P.GaussNormLe₂ r (tw φ F) := ⟨tw_mem_grid h.mem _, fun α => by
   by_cases e : F.coeff α = 0; · simp [e]
   rw [coeff_tw, map_mul]; exact mul_le_of_le_one_of_le (k α e) (h.le α)⟩
-
-theorem GaussNormLe₂.der (h : P.GaussNormLe₂ r F) : P.GaussNormLe₂ r (der F) := h.tw fun _ => val_exponent h.mem
 
 end Place
 end QuaternionForms.Modular

@@ -1,5 +1,4 @@
 import Functoriality.SmallRank.AutomorphicForms.Definitions.HypothesisBundles
-import Functoriality.SmallRank.Statements.MaassForms.HypothesisBundles
 section
 open NumberField Matrix
 open scoped Pointwise Classical
@@ -98,20 +97,6 @@ structure WeilDeligneFacts : Prop where
       (∃ σ ∈ Ine x.P ⊓ Gal x.k, t σ ≠ 0) ∧
       N * (r φ⁻¹).val = (GaloisComparison.qq x.k x.P : Ql l) • ((r φ⁻¹).val * N) ∧
       ResidualImage.IsPure (GaloisComparison.qq x.k x.P) (Matrix.toLin' ((r φ⁻¹).val.map ι)) (Matrix.toLin' (N.map ι)) w
-end AutomorphicRepresentationsGL.T
-end
-end
-section
-open Filter
-noncomputable section
-namespace AutomorphicRepresentationsGL.T
-open SymmetricPowerDeduction SymmetricPowerDeduction.Loc
-def ExistsTwistedInducedCuspForm : Prop := ∀ (K : TotallyRealSubfield) (n : ℕ) (v₀ : TotallyRealFieldFinitePlace K), (2 * n + 1).Prime → Dv v₀ 2 →
-  ∃ τ : UC K.K, Sp.Form n {τ} ∧ ∃ a, τ.par (.inl v₀) = {((a, 0), 0)}
-def ExistsIsobaricSumOfInduced : Prop := ∀ (K : TotallyRealSubfield) (n : ℕ) (lam : TotallyRealFieldInfinitePlace K → Fin n → ℕ), 0 < n → (∀ w, Sp.Reg (lam w)) →
-  ∃ S : Multiset (UC K.K), Sp.Form n S ∧ ∀ w, Sp.parI S (.inr w) = Sp.discreteSeriesSumParameter (lam w)
-def GlobalizationDataExist : Prop := ∀ (K : TotallyRealSubfield) (n : ℕ) (lam : TotallyRealFieldInfinitePlace K → Fin n → ℕ) (v₀ : TotallyRealFieldFinitePlace K), (2 * n + 1).Prime → Dv v₀ 2 →
-  (∀ w, Spread 1 (lam w)) → Nonempty (GlobalData K n lam v₀)
 end AutomorphicRepresentationsGL.T
 end
 end

@@ -19,10 +19,6 @@ protected theorem comap (h : Joint j i R X X') (f : Mat κ ι) : Joint j i R (X.
 protected theorem left [IsRich L] (c : R.Countable) (h : Joint j i R X X') (κ : Type) [Finite κ] [Nonempty κ] : Joint j i R (X.left κ) (X'.left κ) :=
   ⟨fun g r => by simpa using (((h.out g r).left c κ).symm.left c κ).symm⟩
 
-protected theorem relImage (h : Joint j i R X X') {Ψ : L.Sub (ι ⊕ κ)} (o : On Rᶜ Ψ) (n : Ψ.comap .inl = ⊥) :
-    Joint j i R ((j Ψ).relImage X) ((i Ψ).relImage X') :=
-  ⟨fun g r => by simpa using (((h.out g r).relImage o n).symm.relImage (off_perm o r) (by rw [← Hom.map_comap, n]; simp)).symm⟩
-
 variable [Complete L] [IsRich L]
 
 end Joint

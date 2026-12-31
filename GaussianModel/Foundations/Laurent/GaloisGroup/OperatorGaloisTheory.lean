@@ -27,18 +27,6 @@ theorem Over.exists_fixedField (h : ρ.Over φ) (H : Subgroup Δ) :
   obtain ⟨E, _, i, j, rfl, r⟩ := (IsOpSubfield.iInter fun d : H => .equalizer (ρ d) (.id L)).exists_field h.constants (by simp [h.fixes])
   exact ⟨E, _, i, j, rfl, by simp [r], h.constants.left⟩
 
-theorem Over.exists_core (h : ρ.Over φ) {S : Set L} (s : IsOpSubfield S) {i : F →ₒ R} (c : i.SameConstants) (m : ∀ x, φ x ∈ S ↔ x ∈ range i) :
-    ∃ (E : Type) (_ : OpField E) (k : F →ₒ E) (j : E →ₒ L) (ρ' : OpAction Δ E), j.comp k = φ.comp i ∧ ρ'.Over k ∧
-      (∀ d x, j (ρ' d x) = ρ d (j x)) ∧ ∀ x, x ∈ range j ↔ ∀ d, ρ d x ∈ S := by
-  obtain ⟨E, _, k, j, e, r⟩ := (IsOpSubfield.iInter fun d => s.preimage (ρ d)).exists_field (h.constants.comp c) (by simp [h.fixes, m])
-  replace r x : x ∈ range j ↔ ∀ d, ρ d x ∈ S := by simp [r]
-  obtain ⟨ρ', q⟩ := ρ.exists_restrict j fun d x => (r _).2 fun e => by simpa using (r _).1 ⟨x, rfl⟩ (e * d)
-  have t y : j (k y) = φ (i y) := congr($e y)
-  refine ⟨E, _, k, j, ρ', e, ⟨fun {x} => ⟨fun ⟨y, p⟩ d => j.injective (by simp [← p, q, t, h.fixes]), fun f => ?_⟩, .right (e ▸ h.constants.comp c)⟩, q, r⟩
-  obtain ⟨y, p⟩ := (h.mem_range (x := j x)).2 fun d => by rw [← q, f]
-  obtain ⟨z, rfl⟩ := (m y).1 (by simpa [p] using (r _).1 ⟨x, rfl⟩ 1)
-  exact ⟨z, j.injective (by rw [t, p])⟩
-
 variable [CompactSpace Δ]
 
 theorem Over.exists_quotient [T2Space Δ'] (h : ρ.Over φ) (f : Δ →ₜ* Δ') (s : Surjective f) :

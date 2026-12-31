@@ -36,8 +36,6 @@ theorem IsVonNeumannSubalgebra.sqrt (m : x ∈ B) : CFC.sqrt x ∈ B := by
 
 theorem IsVonNeumannSubalgebra.abs (m : x ∈ B) : CFC.abs x ∈ B := IsVonNeumannSubalgebra.sqrt (mul_mem (star_mem m) m)
 theorem IsPolar.mem {v} (h : IsPolar x v) (m : x ∈ B) : v ∈ B := let ⟨_, _, t⟩ := h.conv; IsVonNeumannSubalgebra.mem t fun _ => mul_mem m (IsVonNeumannSubalgebra.cfc _ (IsVonNeumannSubalgebra.abs m))
-theorem supp_mem (m : x ∈ B) : supp x ∈ B := let ⟨_, h⟩ := exists_polar x; h.mul_star ▸ mul_mem (h.mem m) (star_mem (h.mem m))
-
 theorem exists_bounded_mem {v : L2 N} (p : 0 ≤ c) (m : v ∈ closure (toL2 '' B))
     (h : ∀ x ∈ B, ∀ y ∈ B, ‖⟪toL2 (x * y), v⟫_ℂ‖ ≤ c * (‖x‖₂ * ‖y‖₂)) : ∃ a ∈ B, ‖a‖ ≤ c ∧ toL2 a = v := by
   let _ := InnerProductSpace.rclikeToReal ℂ (L2 N)
@@ -96,8 +94,6 @@ theorem exists_expectation : ∃ E : N →L[ℂ] N, ∀ x, E x ∈ B ∧ ‖E x�
 def expect : N →L[ℂ] N := (exists_expectation B).choose
 
 @[simp] theorem expect_mem (x : N) : expect B x ∈ B := ((exists_expectation B).choose_spec x).1
-theorem norm_expect_le (x : N) : ‖expect B x‖ ≤ ‖x‖ := ((exists_expectation B).choose_spec x).2.1
-
 variable {B}
 
 theorem τ_mul_expect (m : z ∈ B) (x : N) : τ (z * expect B x) = τ (z * x) := ((exists_expectation B).choose_spec x).2.2 z m
@@ -123,8 +119,5 @@ theorem expect_nonneg (p : 0 ≤ x) : 0 ≤ expect B x := by
   simpa [mul_sub] using this
 
 @[gcongr] theorem expect_mono (h : x ≤ y) : expect B x ≤ expect B y := by simpa using expect_nonneg (B := B) (sub_nonneg.2 h)
-
-theorem expect_expect {B' : StarSubalgebra ℂ N} [IsVonNeumannSubalgebra B'] (l : B ≤ B') (x : N) : expect B (expect B' x) = expect B x :=
-  expect_eq (by simp) fun z m => by rw [τ_mul_expect m, τ_mul_expect (l m)]
 
 end GaussianFoundations.Existence

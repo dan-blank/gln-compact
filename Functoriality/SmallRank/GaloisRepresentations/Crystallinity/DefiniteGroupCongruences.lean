@@ -200,51 +200,6 @@ lemma residueCard_eq_placeNorm {w : Pl K} (v : UnitarySimilitudeShimura.Over K w
   rw [UnitaryTraceFormula.ConjugateSelfDualSatake.qv_eq_absNorm, v.ov, Ideal.absNorm_apply, Submodule.cardQuot_apply]
   rfl
 
-lemma hp_HP {m : ℕ} (π : Cusp K (Fin (2 * m + 1))) {w : Pl K} (v : UnitarySimilitudeShimura.Over K w) :
-    PolarisedDeformation.hp π (PolarisedDeformation.hf (2 * m + 1)) v.P v.max = UnitaryTraceFormula.NormalizedHeckePolynomial (2 * m + 1) w (AutomorphicTensorProduct.sat (π.loc w)) := by
-  have e : (PolarisedDeformation.pt K v.P v.max).v = w := HeightOneSpectrum.ext v.ov.symm
-  have c : (((GaloisComparison.qq K v.P : ℕ) : ℂ)) = ((SymplecticTransfer.qv w : ℝ) : ℂ) := by
-    rw [← residueCard_eq_placeNorm v]; simp
-  have hq : ((GaloisComparison.qq K v.P : ℕ) : ℂ) ^ (PolarisedDeformation.hf (2 * m + 1)) =
-      ((SymplecticTransfer.qv w : ℝ) : ℂ) ^ ((((2 * m + 1 : ℕ) : ℂ) - 1) / 2) := by
-    have e1 : (2 * m + 1 - 1) / 2 = m := by omega
-    have e2 : (((2 * m + 1 : ℕ) : ℂ) - 1) / 2 = (m : ℂ) := by push_cast; ring
-    rw [c, e2, Complex.cpow_natCast, PolarisedDeformation.hf, e1, zpow_natCast]
-  simp only [PolarisedDeformation.hp, UnitaryTraceFormula.NormalizedHeckePolynomial, hq]
-  rw [e]
-
-lemma ae_frob {l m : ℕ} [Fact l.Prime] (ι : Ql l ≃+* ℂ) {π : Cusp K (Fin (2 * m + 1))} {R : Rep (2 * m + 1) (Ol l)}
-    (B : Finset ℕ) (hB : ∀ P hP, Off B P → PolarisedDeformation.Sph π P ∧ PolarisedDeformation.UnramifiedWithFrobeniusCharpoly ι K P R (PolarisedDeformation.hp π (PolarisedDeformation.hf (2 * m + 1)) P hP)) :
-    ∀ᶠ w : Pl K in cofinite, ∀ v : UnitarySimilitudeShimura.Over K w, UnitarySimilitudeShimura.HasFrobeniusCharpoly ι K v.P R (UnitaryTraceFormula.NormalizedHeckePolynomial (2 * m + 1) w (AutomorphicTensorProduct.sat (π.loc w))) := by
-  have fin : {w : Pl K | ∃ p ∈ B, p.Prime ∧ (p : 𝓞 K) ∈ w.asIdeal}.Finite := by
-    have : {w : Pl K | ∃ p ∈ B, p.Prime ∧ (p : 𝓞 K) ∈ w.asIdeal} ⊆
-        ⋃ p ∈ {p ∈ B | p.Prime}, {w : Pl K | (p : 𝓞 K) ∈ w.asIdeal} := by
-      rintro w ⟨p, h1, h2, h3⟩
-      simp only [Set.mem_iUnion]
-      exact ⟨p, by simp [h1, h2], h3⟩
-    refine Set.Finite.subset (Set.Finite.biUnion (Finset.finite_toSet _) fun p hp => ?_) this
-    exact UnitarySimilitudeShimura.E.finite_over p (Finset.mem_filter.1 hp).2
-  refine eventually_cofinite.2 (fin.subset fun w hw => ?_)
-  by_contra hc
-  refine hw fun v => ?_
-  have off : Off B v.P := fun p h1 h2 h3 => hc ⟨p, h1, h2, (UnitarySimilitudeShimura.Cg.nat_over v p).2 h3⟩
-  have := (hB v.P v.max off).2
-  rw [hp_HP] at this
-  exact this
 end Crystallinity.HeckePolynomialFrobenius
-namespace Crystallinity
-theorem crystalline_weightZero_of_cm (h : Crystallinity.CrC) : AutomorphyLifting.CrystallineWeightZeroOddRank := by
-  intro l n _ K _ ι π R rg wt bf att irr P hP hl hS
-  obtain ⟨m, rfl⟩ := rg.odd
-  obtain ⟨-, cm, hcj⟩ := rg.conjSelfDual₂
-  obtain ⟨rep, B, hB⟩ := att
-  have hm : 0 < m := by have := rg.one; omega
-  let v : UnitarySimilitudeShimura.Over K (PolarisedDeformation.pt K P hP).v := ⟨P, hP, rfl⟩
-  have hw : (PolarisedDeformation.pt K P hP).v ∈ UnitaryTraceFormula.ovP K l := (UnitarySimilitudeShimura.Cg.nat_over v l).2 hl
-  obtain ⟨_, hs⟩ := hS
-  have := h K l ι (2 * m) π R (even_two_mul m) (by omega) ⟨rg.ra, hcj⟩ wt rep irr
-    (HeckePolynomialFrobenius.ae_frob ι B hB) _ v hw hs
-  exact Crystallinity.CrystallineDefiniteCongruences.box_of this
-end Crystallinity
 end
 end

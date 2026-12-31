@@ -137,73 +137,7 @@ def gN {v : Pf F S0} (𝒲 : Submodule ℂ (Sp n (Fv F v.1) → ℂ)) (𝔣 : Fa
   eps ℒ 𝒲 𝔣 (fun i => z i + 1 / 2) * iL ℒ 𝒲 𝔣 fun i => z i + 1 / 2
 def gD {v : Pf F S0} (𝒲 : Submodule ℂ (Sp n (Fv F v.1) → ℂ)) (𝔣 : Fam n v.1) (z : 𝔣.Z) : ℂ :=
   iLd ℒ 𝒲 𝔣 fun i => 1 / 2 - z i
-def GammaRatioProportional : Prop := ∀ σ 𝒲 σ' 𝒲', InT ψ m σ0 σ → IsComp ψ m σ 𝒲 → InT ψ m σ0 σ' → IsComp ψ m σ' 𝒲' →
-  ∃ c : Pf F S0 → ℂ, (∀ v, c v ≠ 0) ∧ (∀ v, OddUnram v.1 (ψ.loc v) → (∃ W ∈ 𝒲 v, IsNormalizedSphericalSp W) →
-    (∃ W ∈ 𝒲' v, IsNormalizedSphericalSp W) → c v = 1) ∧ ∏ᶠ v, c v = 1 ∧
-  ∀ v (𝔣 : Fam n v.1) Λ a b a' b', 𝔣.Jac (ψ.loc v) Λ → IsGamma (M v) 𝔣 (𝒲 v) Λ a b →
-    IsGamma (M v) 𝔣 (𝒲' v) Λ a' b' → ∀ z, a z * gD ℒ (𝒲 v) 𝔣 z * (b' z * gN ℒ (𝒲' v) 𝔣 z) =
-      c v * (a' z * gD ℒ (𝒲' v) 𝔣 z) * (b z * gN ℒ (𝒲 v) 𝔣 z)
-def HasLocalFunctionalEquation (c : WMs S0 n → Pf F S0 → ℂ) (v : Pf F S0) (𝔣 : Fam n v.1) (Λ : 𝔣.Lam)
-    (cn cd : 𝔣.Z → ℂ) : Prop := LocalFactorsTheory.Laurent (qv v.1) cn ∧ LocalFactorsTheory.Laurent (qv v.1) cd ∧ NonzeroOnDiagonalLines cn ∧ NonzeroOnDiagonalLines cd ∧
-  ∀ σ 𝒲, InT ψ m σ0 σ → IsComp ψ m σ 𝒲 → c 𝒲 v ≠ 0 ∧ ∃ a b, IsGamma (M v) 𝔣 (𝒲 v) Λ a b ∧
-    ∀ z, cn z * a z * gD ℒ (𝒲 v) 𝔣 z = c 𝒲 v * (cd z * b z * gN ℒ (𝒲 v) 𝔣 z)
-def SymmetricSquareGammaIdentity : Prop := GammaRatioProportional ψ m σ0 ℒ M →
-  ∃ (c : WMs S0 n → Pf F S0 → ℂ) (S : Finset (Pf F S0)),
-    (∀ σ 𝒲, InT ψ m σ0 σ → IsComp ψ m σ 𝒲 → (∀ᶠ v in cofinite, c 𝒲 v = 1) ∧ ∏ᶠ v, c 𝒲 v = 1) ∧
-    ∀ v (𝔣 : Fam n v.1) Λ, 𝔣.Jac (ψ.loc v) Λ → ∃ cn cd, HasLocalFunctionalEquation ψ m σ0 ℒ M c v 𝔣 Λ cn cd ∧
-      (v ∉ S → 𝔣.Good (ψ.loc v) → ∀ χ, 𝔣.IsSat χ → ∀ z, cn z = iSym (𝔣.y χ z) 1 ∧
-        cd z = iSym (fun i => (𝔣.y χ z i)⁻¹) (qv v.1 : ℂ)⁻¹)
-def RamifiedSectionDualSide : Prop := ∀ c v (𝔣 : Fam n v.1) Λ cn cd, 𝔣.Jac (ψ.loc v) Λ → HasLocalFunctionalEquation ψ m σ0 ℒ M c v 𝔣 Λ cn cd →
-  ∀ D, ∃ e p' : 𝔣.Z → ℂ, LocalFactorsTheory.Laurent (qv v.1) e ∧ LocalFactorsTheory.Laurent (qv v.1) p' ∧ NonzeroOnDiagonalLines e ∧
-    ∀ f' k (ρ : Fin k → 𝔣.Z → ℂ) f, FlatSec (M v) 𝔣 true f' → IsIntertwiningExpansion (M v) 𝔣 Λ true f' D ρ f →
-    ∀ σ 𝒲, InT ψ m σ0 σ → IsComp ψ m σ 𝒲 → ∀ W ∈ 𝒲 v, ∀ Φ, ∃ R, LocalFactorsTheory.Laurent (qv v.1) R ∧ ∀ z : 𝔣.Z,
-      ((∀ i, 0 ≤ (z i).re) → e z * (∑ l, ρ l z * VectorSectionZeta (M v) 𝔣 Λ false W Φ (f l) z) *
-        iL ℒ (𝒲 v) 𝔣 (fun i => z i + 1 / 2) = R z) ∧
-      ((∀ i, (z i).re ≤ 0) → p' z * VectorSectionZeta (M v) 𝔣 Λ true W Φ f' z * gD ℒ (𝒲 v) 𝔣 z =
-        c 𝒲 v * eps ℒ (𝒲 v) 𝔣 (fun i => z i + 1 / 2) * R z)
-def UnramifiedSectionNormalisation : Prop := ∀ c v (𝔣 : Fam n v.1) Λ χ,
-  𝔣.Jac (ψ.loc v) Λ → 𝔣.Good (ψ.loc v) → 𝔣.IsSat χ → HasLocalFunctionalEquation ψ m σ0 ℒ M c v 𝔣 Λ
-    (fun z => iSym (𝔣.y χ z) 1) (fun z => iSym (fun i => (𝔣.y χ z i)⁻¹) (qv v.1 : ℂ)⁻¹) →
-  ∀ (W' : 𝔣.Z → GL (Fin n) (Fv F v.1) → ℂ) (f f' : 𝔣.Z → (M v).G → GL (Fin n) (Fv F v.1) → ℂ),
-  (∀ z, IsCasselmanShalika (ψ.loc v) (𝔣.y χ z) (W' z) ∧ IsSph (M v) (W' z) (f z) ∧
-    IsSph (M v) (dualWhittaker₂ (W' z)) (f' z)) →
-  ∀ σ 𝒲, InT ψ m σ0 σ → IsComp ψ m σ 𝒲 → ∀ W ∈ 𝒲 v, ∀ Φ, ∃ R, LocalFactorsTheory.Laurent (qv v.1) R ∧ ∀ z : 𝔣.Z,
-    ((∀ i, 0 ≤ (z i).re) → (iSym (𝔣.y χ z) (qv v.1 : ℂ)⁻¹)⁻¹ * Zeta (M v) W Φ (f z) *
-      iL ℒ (𝒲 v) 𝔣 (fun i => z i + 1 / 2) = R z) ∧
-    ((∀ i, (z i).re ≤ 0) → (iSym (fun i => (𝔣.y χ z i)⁻¹) (qv v.1 : ℂ)⁻¹)⁻¹ * Zeta (M v) W Φ (f' z) *
-      gD ℒ (𝒲 v) 𝔣 z = c 𝒲 v * eps ℒ (𝒲 v) 𝔣 (fun i => z i + 1 / 2) * R z)
 def LocAll : Prop := ∀ v, SecAll (M v) ∧ MatAll n (ψ.loc v) ∧ LocalZetaProperties (M v) ∧ GamAll (M v)
-def ForAllPlaces (Q : ∀ (F : Type) [Field F] [NumberField F] (n : ℕ) (v : Pl F) (ψ : AddChar (Fv F v) Circle),
-    Mp n v ψ → Prop) : Prop := ∀ (F : Type) [Field F] [NumberField F] (n : ℕ) (v : Pl F)
-  (ψ : AddChar (Fv F v) Circle) (M : Mp n v ψ), 1 ≤ n → Continuous ψ → ψ ≠ 1 → IwasawaDecompositionMeasure n v → Q F n v ψ M
-def AllGl (Q : ∀ (F : Type) [Field F] [NumberField F] [IsTotallyReal F] (S0 : Finset (Pl F)) (n : ℕ) (κ : ℝ)
-    (ψ : GlobalAddCharacter F S0) (m : SymplecticMeasureData F S0 n), Sigma0 F S0 n κ → LT S0 n → Mps ψ n → Prop) : Prop :=
-  ∀ (F : Type) [Field F] [NumberField F] [IsTotallyReal F] (S0 : Finset (Pl F)) (n : ℕ) (κ : ℝ)
-    (ψ : GlobalAddCharacter F S0) (m : SymplecticMeasureData F S0 n) (σ0 : Sigma0 F S0 n κ) (ℒ : LT S0 n) (M : Mps ψ n), 1 ≤ n →
-    InputsLoc ψ m σ0 ℒ M → LBasic ψ m σ0 ℒ → Q F S0 n κ ψ m σ0 ℒ M
-def SectionObligation : Prop := ForAllPlaces fun _ _ _ _ _ _ M => SecAll M
-def MatrixObligation : Prop := ForAllPlaces fun _ _ _ n _ ψ M => SecAll M → MatAll n ψ
-def LocalZetaObligation : Prop := ForAllPlaces fun _ _ _ n _ ψ M => SecAll M → MatAll n ψ → LocalZetaProperties M
-def GammaFactorObligation : Prop := ForAllPlaces fun _ _ _ _ _ _ M => SecAll M → LocalZetaProperties M → GamAll M
-def SectionNormalisationObligation : Prop := AllGl fun _ _ _ _ _ _ _ ψ m σ0 ℒ M => LocAll ψ M →
-  SymmetricSquareGammaIdentity ψ m σ0 ℒ M ∧ UnramifiedSectionNormalisation ψ m σ0 ℒ M ∧ RamifiedSectionDualSide ψ m σ0 ℒ M
-def AdmissibleSectionObligation : Prop := AllGl fun F _ _ _ S0 n _ ψ m σ0 ℒ M => LocAll ψ M → SymmetricSquareGammaIdentity ψ m σ0 ℒ M →
-  UnramifiedSectionNormalisation ψ m σ0 ℒ M → RamifiedSectionDualSide ψ m σ0 ℒ M → GammaRatioProportional ψ m σ0 ℒ M →
-  ∀ (b0 : ℝ) (φ : Datum F S0 n b0), Nonempty (LocalPack ψ m σ0 ℒ φ M)
-def LocalTierStatement : Prop := ∀ (F : Type) [Field F] [NumberField F] [IsTotallyReal F] (S0 : Finset (Pl F)) (n : ℕ)
-  (b0 κ : ℝ) (ψ : GlobalAddCharacter F S0) (m : SymplecticMeasureData F S0 n) (σ0 : Sigma0 F S0 n κ) (ℒ : LT S0 n) (M : Mps ψ n)
-  (φ : Datum F S0 n b0), InputsLoc ψ m σ0 ℒ M → LBasic ψ m σ0 ℒ → GammaRatioProportional ψ m σ0 ℒ M → 1 ≤ n →
-  Nonempty (LocalPack ψ m σ0 ℒ φ M)
-theorem localTierStatement_of (h1 : SectionObligation) (h2 : MatrixObligation) (h3 : LocalZetaObligation) (h4 : GammaFactorObligation) (h5 : SectionNormalisationObligation) (h6 : AdmissibleSectionObligation) : LocalTierStatement := by
-  intro F _ _ _ S0 n b0 κ ψ m σ0 ℒ M φ I hb h31 hn
-  have hl : LocAll ψ M := fun v => by
-    have iw := (I.2.2.2.2.2 v).1
-    have a := h1 F n v.1 _ (M v) hn (ψ.loc_cont v) (ψ.ne v) iw
-    have b := h2 F n v.1 _ (M v) hn (ψ.loc_cont v) (ψ.ne v) iw a
-    have c := h3 F n v.1 _ (M v) hn (ψ.loc_cont v) (ψ.ne v) iw a b
-    exact ⟨a, b, c, h4 F n v.1 _ (M v) hn (ψ.loc_cont v) (ψ.ne v) iw a c⟩
-  obtain ⟨x, y, z⟩ := h5 F S0 n κ ψ m σ0 ℒ M hn I hb hl
-  exact h6 F S0 n κ ψ m σ0 ℒ M hn I hb hl x y z h31 b0 φ
 end SymplecticTransfer
 end
 end

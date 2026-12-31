@@ -1,3 +1,0 @@
-import GaussianModel.SteinbergRankThree.LineBundles.IntersectionForm.FlatGraphs.ProductMapsFactors
-import GaussianModel.SteinbergRankThree.LineBundles.IntersectionForm.FlatGraphs.NefTwist
-import GaussianModel.SteinbergRankThree.LineBundles.IntersectionForm.FlatGraphs.TorsionFreeQuotient

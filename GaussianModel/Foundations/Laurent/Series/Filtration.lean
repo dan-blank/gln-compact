@@ -120,8 +120,6 @@ def map (f : A →+* B) : LaurentSeries A →+* LaurentSeries B where
 
 @[simp] theorem coeff_map (f : A →+* B) : (map f X).coeff n = f (X.coeff n) := rfl
 @[simp] theorem map_single (f : A →+* B) (x : A) : map f (single n x) = single n (f x) := by ext; simp [coeff_single, apply_ite f]
-theorem map_mem (f : A →+* B) (h : X ∈ V a) : map f X ∈ V a := fun n l => by simp [h n l]
-
 theorem commute (h : ∀ m n, Commute (X.coeff m) (Y.coeff n)) : Commute X Y := by
   ext n
   rw [coeff_mul (mem_order X) (mem_order Y), coeff_mul (mem_order Y) (mem_order X)]

@@ -14,7 +14,6 @@ namespace TotallyRealModularity.X
 def ReductionEndomorphismsOfInputs : Prop := KernelDivisorComparison → FrobeniusQuotientEndomorphism → GaloisFrobeniusCombinationOnTorsion → ExistsNonsquareDegreeOnReductions
 def CMCriterionAlgClosureOfInputs : Prop := ExistsNonsquareDegreeOnReductions → EndomorphismLiftCharZero → EndomorphismRationality → CMCriterionAlgClosure
 def CMCritOf : Prop := CMTypeViaPrimes → CMCriterionAlgClosure → SerreCMCriterion
-def SatoTateNonCMOfCMCriterion : Prop := SerreCMCriterion → (ForAllTotallyRealCurves fun _ _ _ W => IsModularRepresentationForm W → ¬ IsOfCMType W → SatoTate W) → SatoTateNonCMTotallyReal
 end TotallyRealModularity.X
 end
 end

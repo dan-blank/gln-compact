@@ -97,8 +97,6 @@ theorem excess_le_add : excess C M D E' Y' ≤ excess C M D E Y + (E' - E).mass 
   rw [excess_solutionSpace m o.2.2 o.1] at a; rw [excess_solutionSpace m o.2.2 o.2.1] at b
   rw [← mul_le_mul_iff_right₀ T.unit_pos]; linarith [excess_sup_right_le (T.K E) (T.K E') Y', T.excess_kernel_le E E']
 
-theorem excess_of_mem (h : (E, Y) ∈ M) : excess C M D E Y = 0 := by rw [excess, insert_eq_of_mem h, sub_self]
-
 @[simp] theorem excess_top : excess C M D E ⊤ = 0 := by
   obtain ⟨T, m, rfl, o⟩ := exists_frame C M D
   simp [excess_eq_zero m o]
@@ -112,22 +110,6 @@ theorem excess_inf_le : excess C M D E (Y ⊓ Y') ≤ excess C M D E Y + excess 
   rw [← mul_le_mul_iff_right₀ T.unit_pos, mul_add, ← excess_solutionSpace m o.2.2 o.1, ← excess_solutionSpace m o.2.2 o.2.1, ← excess_solutionSpace m o.2.2 ((On _).inf o.1 o.2.1)]
   simp only [sup_comm (T.K E)]
   rw [inf_sup_indep (On.indep_compl (T.on_K E) o.1).symm (On.indep_compl (T.on_K E) o.2.1).symm]; exact excess_inf_le₂ ..
-
-theorem le_count [Fintype J] {E : J → Divisor G P} {Y : J → k.Sub Unit} (m : T ∈ C.frames) (o : ∀ j, On T.sitesᶜ (Y j)) (l : S ≤ T.K 0) :
-    rk S - ∑ j, exc S (T.K (E j) ⊔ Y j) ≤ T.unit * count C (range fun j => (E j, Y j)) T.width := by
-  rw [← rk_sol m (by simpa), sol_range]
-  have := excess_finsetInf_le₇ S .univ fun j => T.K (E j) ⊔ Y j
-  rw [excess_eq_rank_sub_rank_inf₂] at this; linarith [rk_mono (inf_le_inf_right (Finset.univ.inf fun j => T.K (E j) ⊔ Y j) l)]
-
-theorem count_le_add [Fintype J] (E E' : J → Divisor G P) (Y Y' : J → k.Sub Unit) : count C (range fun j => (E j, Y j)) D ≤
-    count C (range fun j => (E' j, Y' j)) D + ∑ j, ((E' j - E j).mass + (E j).mass * exc (Y j) (Y' j)) := by
-  obtain ⟨T, m, rfl, o⟩ := exists_frame C ((range fun j => (E j, Y j)) ∪ range fun j => (E' j, Y' j)) D
-  rw [marksOn_union] at o
-  have o' := marksOn_range.1 o.2
-  have a := le_count (E := E') m o' (sol_le (M := range fun j => (E j, Y j)))
-  simp only [rk_sol m o.1, excess_solutionSpace m o.1 (o' _), ← Finset.mul_sum, ← mul_sub, mul_le_mul_iff_right₀ T.unit_pos, sub_le_iff_le_add] at a
-  refine a.trans (add_le_add le_rfl (Finset.sum_le_sum fun j _ => (excess_le_add (E := E j) (Y := Y j)).trans ?_))
-  rw [excess_of_mem (mem_range_self j), zero_add]
 
 theorem sol_sub (o : MarksOn T.sitesᶜ M) (f : ∀ m ∈ M, Disjoint E m.1) : sol (T.sub E) M = sol T M ⊓ T.K E := by
   refine eq_of_forall_le_iff fun X => ?_

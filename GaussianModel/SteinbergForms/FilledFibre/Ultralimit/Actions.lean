@@ -57,15 +57,8 @@ theorem both : Z.Weak i O D E t ε u v → Z.Weak i O D' E' t δ u' v' → ∃ m
     · simpa only [← mul_assoc, w] using (Z.isRel ..).left h q (x.mul o') (add_zero _).ge
     · simpa only [mul_assoc] using (Z.isRel ..).left h' y x (add_zero _).ge
 
-protected theorem add (h : Z.Weak i O D E t ε u v) (k : Z.Weak i O D E t δ u' v') : Z.Weak i O D E t (ε + δ) (u + u') (v + v') :=
-  let ⟨m, o, d, r, h, k⟩ := h.both k; ⟨m, o, d, r, by simpa only [mul_add] using (Z.isRel ..).add h k⟩
-
 protected theorem trans (h : Z.Weak i O D E t ε u v) (k : Z.Weak i O E F t δ v w) : Z.Weak i O D F t (ε + δ) u w :=
   let ⟨m, o, d, r, h, k⟩ := h.both k; ⟨m, o, d, r, Z.rel_trans h k⟩
-
-protected theorem perm {g : Equiv.Perm Site} (f : ∀ s ∈ Z.sites, g s = s) : Z.Weak i O D E t ε u v → Z.Weak i O D E t ε (g • u) (g • v)
-  | ⟨m, o, d, r, h⟩ => ⟨g • m, by simpa [Set.image_compl_eq g.bijective, Site.image_of_fix f] using o.perm g, d.perm g,
-      by rwa [← rank_perm g, smul_sub, smul_one] at r, by simpa using Z.rel_perm h f⟩
 
 end Weak
 
@@ -90,10 +83,6 @@ theorem left (h : Z.Like N x D E u v) (l : Limited 𝒰 c) (o : ∀ i, (c i).On 
   obtain ⟨s, l⟩ := l.exists_le
   filter_upwards [h (t - s) ε p, l] with i h l using h.left l (o i) (by simp)
 
-protected theorem add (h : Z.Like N x D E u v) (k : Z.Like M x D E u' v') : Z.Like (N ∩ M) x D E (u + u') (v + v') := fun t ε p => by
-  filter_upwards [h.mono (Set.inter_subset_left (t := M)) t _ (half_pos p), k.mono (Set.inter_subset_right (s := N)) t _ (half_pos p)] with i h k
-  exact add_halves ε ▸ h.add k
-
 protected theorem trans (h : Z.Like N x D E u v) (k : Z.Like M x E F v w) : Z.Like (N ∩ M) x D F u w := fun t ε p => by
   filter_upwards [h.mono (Set.inter_subset_left (t := M)) t _ (half_pos p), k.mono (Set.inter_subset_right (s := N)) t _ (half_pos p)] with i h k
   exact add_halves ε ▸ h.trans k
@@ -109,15 +98,6 @@ variable {Z} {P Q : Set (I → X)} {a b : I → X → Bop K} {D' E' : I → Δ}
 theorem const (c u : I → Bop K) : Z.Acts P (fun i _ => c i) D D u (c * u) :=
   ⟨_, univ_mem, 1, .one, fun _ _ => by simpa only [mul_one] using Like.refl⟩
 
-protected theorem refl : Z.Acts P 1 D D u u := by have := const (Z := Z) (P := P) (D := D) 1 u; rwa [one_mul] at this
-
-theorem subset (l : Q ⊆ P) : Z.Acts P a D E u v → Z.Acts Q a D E u v | ⟨N, n, w, t, h⟩ => ⟨N, n, w, t, fun x m => h x (l m)⟩
-
-protected theorem zero : Z.Acts P a D E 0 0 :=
-  ⟨_, univ_mem, 1, .one, fun _ _ t _ p => .of_forall fun _ => .of_rel (by simpa using (Z.isRel ..).zero t) p.le⟩
-
-theorem zero_left : Z.Acts P 0 D E u 0 := by simpa [Acts, ← Pi.zero_def] using Acts.zero (Z := Z) (P := P) (a := 0) (D := D) (E := E)
-
 protected theorem symm : Z.Acts P 1 D E u v → Z.Acts P 1 E D v u
   | ⟨N, n, w, t, h⟩ => ⟨N, n, w, t, fun x m => by simpa [← Pi.one_def] using (h x m).symm⟩
 
@@ -132,10 +112,6 @@ theorem both : Z.Acts P a D E u v → Z.Acts P b D' E' u' v' → ∃ N ∈ Z.nea
     let ⟨_, _, x, y, e⟩ := t.exists_common t'
     ⟨N, n, M, m, _, t'.mul y, fun z m => by simpa only [mul_assoc, e] using And.intro ((h z m).trim x) ((k z m).trim y)⟩
 
-protected theorem add (h : Z.Acts P a D E u v) (k : Z.Acts P b D E u v') : Z.Acts P (a + b) D E u (v + v') :=
-  let ⟨_, n, _, m, w, t, h⟩ := h.both k
-  ⟨_, inter_mem n m, w, t, fun x m => by have := (h x m).1.add (h x m).2; simp only [← add_mul] at this; exact this⟩
-
 protected theorem mul (h : Z.Acts P a E F v v') (k : Z.Acts P b D E u v) (l : ∀ x ∈ P, Limited 𝒰 fun i => a i (x i))
     (o : ∀ i x, (a i x).On Z.sitesᶜ) : Z.Acts P (a * b) D F u v' := by
   obtain ⟨_, n, _, m, w, t, h⟩ := k.both h
@@ -145,15 +121,6 @@ protected theorem mul (h : Z.Acts P a E F v v') (k : Z.Acts P b D E u v) (l : �
 
 protected theorem trans (k : Z.Acts P b D E u v) (h : Z.Acts P 1 E F v v') : Z.Acts P b D F u v' := by
   simpa using h.mul k (fun _ _ => .const 1) (by simp)
-
-protected theorem neg (h : Z.Acts P a D E u v) : Z.Acts P (-a) D E u (-v) := by
-  have := (const (-1) v).mul h (fun _ _ => .const (-1)) fun _ _ => .neg (a := 1) (by simp)
-  rwa [show (fun i (_ : X) => (-1 : I → Bop K) i) = -1 from rfl, neg_one_mul, neg_one_mul] at this
-
-theorem perms {g : I → Equiv.Perm Site} (f : ∀ i, ∀ s ∈ Z.sites, g i s = s) : Z.Acts P a D E u v → Z.Acts P (g • a) D E (g • u) (g • v)
-  | ⟨N, n, _, t, h⟩ => ⟨N, n, _, t.perm g, fun x m t ε p => (h x m t ε p).mono fun i h => by simpa using h.perm (f i)⟩
-
-protected theorem perm {g : Equiv.Perm Site} (f : ∀ s ∈ Z.sites, g s = s) : Z.Acts P a D E u v → Z.Acts P (g • a) D E (g • u) (g • v) := perms fun _ => f
 
 end Acts
 end Germs

@@ -9,10 +9,6 @@ variable {V V' : ℕ → Type} {K L N : Lin} [Tensor K]
 section
 variable [Sited L] [Sited N] {j : SitedFieldEmbedding K L} {B : Family V L}
 
-theorem Flat.of_closure {S : Set Site} (s : S.Countable) (o : ∀ n a, On S (B n a)) (h : typeOver j B ∈
-    closure {τ | ∃ (N : Lin) (_ : Sited N) (i : SitedFieldEmbedding K N) (C : Family V N), (∀ n a, On S (C n a)) ∧ Flat i C ∧ typeOver i C = τ}) : Flat j B :=
-  (flat_iff s o).2 (closure_minimal (by rintro _ ⟨N, _, i, C, o, f, rfl⟩; exact (flat_iff s o).1 f) isClosed_closure h)
-
 theorem Flat.exists_flatExt (h : Flat j B) :
     ∃ (N : Lin) (_ : Sited N) (_ : Complete N) (i : SitedFieldEmbedding K N) (C : Family V N), FlatExt i ∧ typeOver j B = typeOver i C := by
   choose T c o using fun n a => exists_on (B n a)

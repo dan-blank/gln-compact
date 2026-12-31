@@ -53,52 +53,12 @@ theorem op_inside [∀ i, DecidableEq (ι i)] (h : R'.Inside R e) {a} (b : Bound
   refine congrArg _ (Chart.kernel_eq (e ·) h (by simp [incl_conj, (e _).injective.extend_apply]) fun i u v n => ?_)
   constructor <;> refine by_contra fun h : ¬∃ _, _ => n ?_ <;> simp [incl_conj, Function.extend_def, h]
 
-variable {R R' e} in
-theorem ker_inside_le (h : R'.Inside R e) (P) : 𝒜.ker R' P ≤ 𝒜.ker R fun x => P fun i u => x i (e i u) := (ker_le_iff ..).2 fun Y w => by
-  classical
-  obtain ⟨p, proj⟩ := exists_isProj Y
-  have k i : IsProj ((Y i).map (incl E (e i)).mulVecLin) (incl E (e i) * p i * (incl E (e i))ᵀ) :=
-    ⟨fun u v => incl_conj _ (p i) u v ▸ norm_extend_le _ zero_le_one (fun _ => norm_extend_le _ zero_le_one ((proj i).norm_le · _) _) _,
-      fun x => ⟨_, (proj i).mem ((incl E (e i))ᵀ *ᵥ x), by simp only [← mulVec_mulVec]; rfl⟩,
-      by simp +contextual [← mulVec_mulVec, (e _).injective.extend_apply, (proj i).fix]⟩
-  rw [sub_eq _ _ proj, op_inside 𝒜 h (bounded_proj proj), ← sub_eq _ _ k]
-  exact sub_le_ker _ _ fun x m k => w _ (m.comp (e ·)) fun i => by obtain ⟨y, m, k⟩ := k i; simpa [← k, (e _).injective.extend_apply]
-
-theorem top_comap : 𝒜.top (R.comap e) = 𝒜.ker R fun x => Null fun i (u : ↥(range (e i))ᶜ) => x i u := by
-  classical
-  have b := (Bounded.one (E := E)).conj e
-  rw [ker_congr (Q := Kills fun i => 1 - incl E (e i) * (1 : Matrix (κ i) (κ i) E) * (incl E (e i))ᵀ), ker_kills _ _ (.sub .one b), op_sub _ _ .one b]
-  · refine le_antisymm (fun x m => ?_) fun x ⟨t, z⟩ => ?_
-    · have f := op_inside 𝒜 (R.comap_inside e) .one ▸ op_one _ _ m
-      have t := f ▸ op_mem_top 𝒜 R _ x
-      exact ⟨t, Lin.Map.mem_preimage.2 (Lin.Sub.mem_bot.2 (sub_eq_zero.2 ((op_one _ _ t).trans f.symm)))⟩
-    rw [← op_inside 𝒜 (R.comap_inside e) .one] at z
-    rw [← op_one _ _ t, sub_eq_zero.1 (Lin.Sub.mem_bot.1 (Lin.Map.mem_preimage.1 z))]; exact op_mem_top ..
-  intro x _
-  simp only [Kills, sub_mulVec, ← mulVec_mulVec, one_mulVec, incl_mulVec, incl_transpose_mulVec]
-  refine forall_congr' fun C => eventually_congr (.of_forall fun i => Subtype.forall.trans (forall_congr' fun u => ?_))
-  obtain ⟨u, rfl⟩ | h := em (∃ v, e i v = u); simp [(e _).injective.extend_apply, Real.exp_nonneg]; simp [h]
-
 theorem tendsto_top_comap : Tendsto (fun i => rk (𝒜.top R) * (card (κ i) / card (ι i))) σ.𝒰 (𝓝 (rk (𝒜.top (R.comap e)))) := by
   classical
   have (i : σ) : coords E (Finset.univ.map (e i)) = incl E (e i) * (1 : Matrix (κ i) (κ i) E) * (incl E (e i))ᵀ := ext_iff_mulVec.2 fun x => funext fun u => by
     obtain ⟨u, rfl⟩ | h := em (∃ v, e i v = u) <;> simp [← mulVec_mulVec, coords, mulVec_diagonal, (e _).injective.extend_apply, *]
   rw [top_eq 𝒜 (R.comap e), op_inside 𝒜 (R.comap_inside e) .one]
   simpa only [this, Finset.card_map, Finset.card_univ] using tendsto_coords 𝒜 R fun i => Finset.univ.map (e i)
-
-theorem ker_comap {P : Cond E κ} (h : IsCond P) : 𝒜.ker (R.comap e) P = 𝒜.top (R.comap e) ⊓ 𝒜.ker R fun x => P fun i u => x i (e i u) := by
-  classical
-  obtain ⟨a, b, h⟩ := h
-  rw [ker_congr _ _ h, ker_kills _ _ b, ker_congr (Q := Kills fun i => incl E (e i) * a i * (incl E (e i))ᵀ), ker_kills _ _ (b.conj e),
-    op_inside 𝒜 (R.comap_inside e) b, ← inf_assoc, inf_eq_left.2 ((top_comap ..).trans_le (ker_le_top ..))]
-  exact fun x m => by simp [h _ (m.comp (e ·)), Kills, ← mulVec_mulVec]
-
-theorem top_comap_inf (h : IsCond P) : 𝒜.top (R.comap e) ⊓ 𝒜.ker R P = 𝒜.ker (R.comap e) fun x => P fun i => Function.extend (e i) (x i) 0 := by
-  classical
-  have k := preimage_ker 𝒜 R (Bounded.one.conj e) h
-  simp only [← op_inside 𝒜 (R.comap_inside e) .one, ← mulVec_mulVec, one_mulVec, incl_mulVec, incl_transpose_mulVec] at k
-  rw [ker_comap _ _ _ (by simpa using h.comp (bounded_incl e)), ← k]
-  ext x; exact and_congr_right fun m => by simp [op_one _ _ m, ker_le_top _ _ _ ((top_comap 𝒜 R e).le m)]
 
 end
 
@@ -142,58 +102,6 @@ theorem Kills.left {c : ∀ i, Matrix (γ i) (ι i) E} (h : Kills (fun i => a i 
     refine m.mono D (hb.mono fun i h r p l v => ?_)
     obtain e | ⟨u, e⟩ := s i <;> rw [e]; exacts [by simp; positivity, norm_dotProduct_le (Real.exp_nonneg _) p.le (h u) fun _ => l _]
   obtain e | ⟨u, e⟩ := s i; exacts [by simp [e, p.le], by simpa [e, kronecker_mulVec_apply] using l (v, u)]
-
-theorem op_kronecker {a : ∀ i, Matrix (ι i) (ι i) E} {b : ∀ i, Matrix (κ i) (κ i) E} (h : Bounded a) (h' : Bounded b) :
-    (𝒜.op (R.tens R' d) fun i => a i ⊗ₖ b i) = 𝒜.op R a * 𝒜.op R' b := by
-  rw [op_eq _ _ h, op_eq _ _ h', op_eq _ _ (h.kronecker h'), 𝒜.act_tens R R' d h h']
-
-theorem op_comm (d : Disjoint R.sites R'.sites) (a b) : 𝒜.op R a * 𝒜.op R' b = 𝒜.op R' b * 𝒜.op R a := Lin.Map.ext fun x => by
-  have i := On.indep (on_op 𝒜 R a) (on_op 𝒜 R' b) (by simpa)
-  obtain ⟨z, m, e⟩ := (map_tens i .fst).le (x := fun p => Sum.elim x (𝒜.op R' b x) p.2) (by simp [Lin.Map.mem_graph])
-  simp only [SetLike.mem_coe, Lin.Sub.mem_group, Lin.Sub.mem_tens, Lin.Map.mem_graph] at m
-  replace e u v : z (.inl u, v) = Sum.elim x (𝒜.op R' b x) v := by simpa using congrFun e (u, v)
-  simp only [e] at m
-  exact (m.1 (.inr ())).trans ((congrArg _ (m.1 (.inl ()))).trans (m.2 (.inr ()))).symm
-
-theorem top_tens : 𝒜.top (R.tens R' d) = 𝒜.top R ⊓ 𝒜.top R' := by
-  classical
-  have := op_kronecker 𝒜 R R' d .one .one
-  simp only [one_kronecker_one] at this
-  rw [top_eq, this]; exact (Lin.Map.image_comp ..).trans (image_of_indep (On.indep (on_op ..) (on_top ..) (by simpa)))
-
-theorem ker_kronecker (h : Bounded a) (h' : Bounded b) :
-    𝒜.ker (R.tens R' d) (Kills fun i => a i ⊗ₖ b i) = 𝒜.ker R (Kills a) ⊓ 𝒜.top R' ⊔ 𝒜.top R ⊓ 𝒜.ker R' (Kills b) := by
-  obtain ⟨⟨p, hp, e⟩, q, hq, e'⟩ := And.intro (isCond_kills h) (isCond_kills h')
-  rw [ker_congr _ _ e, ker_congr _ _ e', ker_congr (P := Kills fun i => a i ⊗ₖ b i) (Q := Kills fun i => p i ⊗ₖ q i) _ _ fun x m =>
-    ⟨fun k => ((k.left m h' (e · · |>.1)).swap.left (m.comp _) hp (e' · · |>.1)).swap, fun k => ((k.left m hq (e · · |>.2)).swap.left (m.comp _) h (e' · · |>.2)).swap⟩]
-  have i {X Y : k.Sub Unit} (x : On R.sites X) (y : On R'.sites Y) := (On.indep x y (by simpa)).rk_inf
-  refine (eq_of_le_of_rk_le ?_ ?_).symm <;> rw [ker_kills _ _ (hp.kronecker hq), op_kronecker _ _ _ _ hp hq]
-  · rw [top_tens]
-    refine sup_le (fun x m => ⟨⟨ker_le_top _ _ _ m.1, m.2⟩, ?_⟩) fun x => by simp +contextual [ker_kills _ _ hq]
-    simpa using ((ker_kills 𝒜 R hp).le (op_mem 𝒜 R' q (On.compl (on_ker ..) (by simpa using d.symm)) m.1)).2
-  have r := (𝒜.op (R.tens R' d) fun i => p i ⊗ₖ q i).rk_exact (𝒜.top (R.tens R' d))
-  have s := (𝒜.op R p).rk_exact (𝒜.top R)
-  have t := (𝒜.op R' q).rk_exact (𝒜.top R')
-  have u := rk_sup_add_inf (𝒜.ker R (Kills p) ⊓ 𝒜.top R') (𝒜.top R ⊓ 𝒜.ker R' (Kills q))
-  rw [image_top, ← ker_kills _ _ ‹_›] at s t
-  rw [image_top, op_kronecker _ _ _ _ hp hq, Lin.Map.range, Lin.Map.mul_eq_comp, Lin.Map.image_comp,
-    image_of_indep (On.indep (on_op ..) ((on_op ..).image (Class.top _)) (by simpa)), i ((on_op ..).image (Class.top _)) ((on_op ..).image (Class.top _))] at r
-  conv_rhs at r => rw [top_tens, i (on_top ..) (on_top ..)]
-  rw [inf_inf_inf_comm, inf_eq_left.2 (ker_le_top ..), inf_eq_right.2 (ker_le_top ..), i (on_ker ..) (on_ker ..), i (on_ker ..) (on_top ..), i (on_top ..) (on_ker ..)] at u
-  rw [← s, ← t] at r u; rw [Lin.Map.mul_eq_comp]; linarith
-
-theorem ker_left [∀ i, DecidableEq (κ i)] (h : Bounded a) :
-    𝒜.ker (R.tens R' d) (Kills fun i => a i ⊗ₖ (1 : Matrix (κ i) (κ i) E)) = 𝒜.ker R (Kills a) ⊓ 𝒜.top R' := by
-  rw [ker_kronecker _ _ _ _ h .one, ker_eq_bot 𝒜 R' (by simp [Kills])]; simp
-
-theorem ker_right [∀ i, DecidableEq (ι i)] (h : Bounded b) :
-    𝒜.ker (R.tens R' d) (Kills fun i => (1 : Matrix (ι i) (ι i) E) ⊗ₖ b i) = 𝒜.top R ⊓ 𝒜.ker R' (Kills b) := by
-  rw [ker_kronecker _ _ _ _ .one h, ker_eq_bot 𝒜 R (by simp [Kills])]; simp
-
-theorem ker_tens_comm (P) : 𝒜.ker (R'.tens R d.symm) P = 𝒜.ker (R.tens R' d) fun x => P fun i u => x i u.swap := by
-  have {ι κ : σ → Type} (R : Chart ι) (R' : Chart κ) (d) : (R'.tens R d).Inside (R.tens R' d.symm) fun _ => (Equiv.prodComm ..).toEmbedding :=
-    fun _ _ _ _ _ => by rw [Chart.links_tens, Chart.links_tens, union_comm]; exact and_congr_right' and_comm
-  exact (ker_inside_le 𝒜 (this R R' d.symm) P).antisymm (ker_inside_le 𝒜 (this R' R d) fun x => P fun i u => x i u.swap)
 
 end
 

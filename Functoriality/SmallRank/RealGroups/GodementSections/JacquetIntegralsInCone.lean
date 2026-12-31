@@ -22,7 +22,6 @@ def IsBoundedOnMaximalCompact (f : ArchimedeanGL₃ K m → ℂ) (M : ℝ) : Pro
 theorem exists_isBoundedOnMaximalCompact {f : ArchimedeanGL₃ K m → ℂ} (h : Continuous f) : ∃ M, IsBoundedOnMaximalCompact f M := by
   obtain ⟨M, hM⟩ := isCompact_univ.exists_bound_of_continuousOn (h.comp continuous_maximalCompactInclusion).continuousOn
   exact ⟨M, fun κ => hM κ trivial⟩
-theorem IsBoundedOnMaximalCompact.nn {f : ArchimedeanGL₃ K m → ℂ} {M} (h : IsBoundedOnMaximalCompact f M) : 0 ≤ M := (norm_nonneg _).trans (h 1)
 theorem continuous_archimedeanGauge (c : Par K m) : Continuous (phI c) :=
   (continuous_finsetProd _ fun w _ => (LocalHarmonicAnalysis.Lr.L.continuous_ph LocalHarmonicAnalysis.Lr.ext _).comp ((continuous_apply w).comp continuous_fst)).mul
     (continuous_finsetProd _ fun w _ => (LocalHarmonicAnalysis.Lr.L.continuous_ph LocalHarmonicAnalysis.Lr.ext _).comp ((continuous_apply w).comp continuous_snd))

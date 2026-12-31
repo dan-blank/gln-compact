@@ -22,8 +22,6 @@ theorem IsCharacterOfDet.uniq (g : ρ.Good) (a : IsCharacterOfDet ρ χ) (b : Is
 def ch1 (ρ : Rp (GLv (Fin 1) x.v)) : x.Kˣ →* ℂˣ := Classical.epsilon fun χ => Continuous χ ∧ IsIsomorphicRep (chr x χ) ρ
 theorem ch1_spec (g : ρ.Good) : Continuous (ch1 ρ) ∧ IsIsomorphicRep (chr x (ch1 ρ)) ρ := Classical.epsilon_spec (Ld.exists_iso_character_twist_of_gl_one g)
 theorem ch1_eq (g : ρ.Good) (a : IsCharacterOfDet ρ χ) : ch1 ρ = χ := (sc_of (ch1_spec g).2).uniq g a
-def s1 (ρ : Rp (GLv (Fin 1) x.v)) : x.W →* Mat 1 ℂ :=
-  (scalar (Fin 1) : ℂ →+* _).toMonoidHom.comp ((Units.coeHom ℂ).comp ((ch1 ρ).comp (weilReciprocityMap x)))
 theorem chQ_mul : chQ x (χ * χ') = chQ x χ * chQ x χ' := (subgroupExtendByZero_mul _ _).symm ▸ congrArg subgroupExtendByZero₃ (funext fun w => by simp)
 theorem sc_chr (k : Continuous χ) : SC (chr x χ) :=
   ⟨one_pos, ZelevinskyClassification.good_charTwist Lc.good_triv k, fun c ⟨b, hb⟩ => absurd (Subsingleton.elim c b) hb.ne⟩

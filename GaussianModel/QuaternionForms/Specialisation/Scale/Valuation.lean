@@ -80,23 +80,6 @@ theorem isClosed_le_val (e : EReal) : IsClosed {a | e ≤ S.val a} := IsSeqClose
   S.le_val_of_fresh x fun _ _ τ k m p =>
     z.isClosed_finite.mem_of_tendsto (t.mul_const τ) (.of_forall fun n => S.le_val_iff.1 (l.le.trans (h n)) _ _ _ k m (p.apply n))
 
-theorem mul_val_eq {w : L → EReal} {c : ℝ} (p : 0 < c) (mul : ∀ a b, w a + w b ≤ w (a * b)) (fin : ∀ a ∈ z.finite, 0 ≤ w a)
-    (pos : ∀ a, 0 < w a → a ∈ z.finite) (has : ∀ s s' τ, S.Has s s' τ → (c * s : ℝ) ≤ w τ) (a : L) : c * S.val a = w a := by
-  have ex (r : ℝ) : ∃ s, c * s = r := mul_left_surjective₀ p.ne' r
-  have mono {x y : EReal} (l : x ≤ y) : c * x ≤ c * y := mul_le_mul_of_nonneg_left l (mod_cast p.le)
-  refine le_antisymm (le_of_reals fun r l => ?_) (le_of_reals fun r l => ?_) <;> obtain ⟨s, rfl⟩ := ex r
-  · obtain ⟨r, m, l⟩ := EReal.exists_between_coe_real (lt_of_not_ge fun k : S.val a ≤ s => l.not_ge (mono k))
-    obtain ⟨t, t', τ, m, n, k, q⟩ := S.exists_apart (neg_lt_neg (EReal.coe_lt_coe_iff.1 m)) a
-    rw [← Ring.mul_inverse_cancel_right τ a (S.isUnit k)]
-    grw [← mul, ← fin _ (S.le_val_iff.1 l.le _ _ _ k m q.symm), ← has _ _ _ (S.inverse k), zero_add]
-    exact EReal.coe_le_coe (by nlinarith)
-  · refine mono (x := s) (S.le_val_iff.2 fun t t' τ k m _ => pos _ ?_)
-    grw [← mul, ← l.le, ← has _ _ _ k]
-    norm_cast; nlinarith
-
-theorem val_eq {w : L → EReal} (mul : ∀ a b, w a + w b ≤ w (a * b)) (fin : ∀ a ∈ z.finite, 0 ≤ w a) (pos : ∀ a, 0 < w a → a ∈ z.finite)
-    (has : ∀ s s' τ, S.Has s s' τ → s ≤ w τ) : S.val = w := funext (by simpa using S.mul_val_eq one_pos mul fin pos (by simpa only [one_mul]))
-
 def bounded : Subring L where
   carrier := {a | ⊥ < S.val a}
   mul_mem' h k := (EReal.bot_lt_add_iff.2 ⟨h, k⟩).trans_le (S.val_mul ..)

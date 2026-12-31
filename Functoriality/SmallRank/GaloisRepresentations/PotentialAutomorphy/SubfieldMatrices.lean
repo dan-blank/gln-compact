@@ -176,17 +176,4 @@ theorem goursat_SLTwoOverSubfield {H : Type} [Group H] {k' : Type} [Field k'] {K
   · rw [map_mul, e, inv_mul_cancel_right]
 def IterateFrobeniusFixedField (k : Type) [Field k] (p f : ℕ) [Fact p.Prime] [CharP k p] : Subfield k :=
   RingHom.eqLocusField (iterateFrobenius k p f) (RingHom.id k)
-theorem mem_iterateFrobeniusFixedField {p f : ℕ} [Fact p.Prime] [CharP k p] {x : k} : x ∈ IterateFrobeniusFixedField k p f ↔ x ^ p ^ f = x := Iff.rfl
-theorem finite_Fq_and_card_le_pow {p f : ℕ} [Fact p.Prime] [CharP k p] (h : 0 < f) :
-    Finite (IterateFrobeniusFixedField k p f) ∧ Nat.card (IterateFrobeniusFixedField k p f) ≤ p ^ f := by
-  have lt : 1 < p ^ f := Nat.one_lt_pow h.ne' (Fact.out : p.Prime).one_lt
-  have ne := FiniteField.X_pow_card_sub_X_ne_zero k lt
-  have e : (IterateFrobeniusFixedField k p f : Set k) = ((Polynomial.X ^ p ^ f - Polynomial.X : Polynomial k).roots.toFinset : Set k) := by
-    ext x
-    simp [mem_iterateFrobeniusFixedField, ne, sub_eq_zero]
-  refine ⟨show Finite (IterateFrobeniusFixedField k p f : Set k) from e ▸ Finset.finite_toSet _, ?_⟩
-  show Nat.card (IterateFrobeniusFixedField k p f : Set k) ≤ _
-  rw [e, Nat.card_coe_set_eq, Set.ncard_coe_finset]
-  exact ((Multiset.toFinset_card_le _).trans (Polynomial.card_roots' _)).trans
-    (FiniteField.X_pow_card_sub_X_natDegree_eq k lt).le
 end TotallyRealModularity.D.c

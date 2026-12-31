@@ -40,8 +40,6 @@ def rpG : RestrictedProductData (Pf F S0) (fun v => Sp n (Fv F v.1)) (FiniteAdel
   box_cpt := isCompact_adelicCongruenceSp
   box_open _ := isOpen_adelicCongruenceSp
   basis _ := exists_adelicCongruenceSp_subset_of_nhds_one
-abbrev LocalBorelUnipotentSet (n : ℕ) (v : Pf F S0) : Set (Sp n (Fv F v.1)) := unipotentRadicalSp (wtB n) (Fv F v.1)
-abbrev χG (ψ : GlobalAddCharacter F S0) (n : ℕ) (v : Pf F S0) (u : Sp n (Fv F v.1)) : ℂ := (ψ.loc v (genericCharacterArg 2⁻¹ u) : ℂ)⁻¹
 theorem sph_iff {v : Pf F S0} {W} : Sph ((rpG S0 n).Kc v 0) W ↔ IsNormalizedSphericalSp W := by
   show Sph (Kvc n v.1 0) W ↔ _
   rw [Kvc_zero]; rfl
@@ -49,19 +47,6 @@ theorem pure_iff {𝒲 W} : (rpG S0 n).Pure 𝒲 W ↔ IsPureWhittakerTensorSp �
 theorem span_eq (𝒲) : (rpG S0 n).Span 𝒲 = Submodule.span ℂ
     {P | ∃ W, IsPureWhittakerTensorSp 𝒲 W ∧ P = fun h : FiniteAdelicSymplecticGroup F S0 n => ∏ᶠ v, W v (spMap (finiteAdeleEval v) h)} := by
   simp only [RestrictedProductData.Span, pure_iff]; rfl
-theorem exists_vector_whittaker_eq_finprod_symplectic (ψ : GlobalAddCharacter F S0) {Y : Type} [AddCommGroup Y] [Module ℂ Y] {τ : Representation ℂ (FiniteAdelicSymplecticGroup F S0 n) Y}
-    (a : Admis τ) (i : Irred τ) (u : IsUnitarizableSmooth τ) {Λ : Y →ₗ[ℂ] ℂ} (h : (rpG S0 n).IsWhittakerAtEveryPlace (LocalBorelUnipotentSet n) (χG ψ n) τ Λ) (h0 : Λ ≠ 0) :
-    (∀ Λ', (rpG S0 n).IsWhittakerAtEveryPlace (LocalBorelUnipotentSet n) (χG ψ n) τ Λ' → ∃ c : ℂ, Λ' = c • Λ) ∧
-    (∃ 𝒰, (∀ v, IsWhittakerModel₂ (ψ.loc v) (𝒰 v)) ∧ (∀ᶠ v in cofinite, ∃ W ∈ 𝒰 v, IsNormalizedSphericalSp W) ∧
-      ∀ y, (fun h => Λ (τ h y)) ∈ (rpG S0 n).Span 𝒰) ∧
-    ∀ 𝒰, (∀ v, IrrAdmFn (𝒰 v)) → (∀ y, (fun h => Λ (τ h y)) ∈ (rpG S0 n).Span 𝒰) → ∀ W, IsPureWhittakerTensorSp 𝒰 W →
-      ∃ y, ∀ h, Λ (τ h y) = ∏ᶠ v, W v (spMap (finiteAdeleEval v) h) := by
-  have := RestrictedProductData.restrictedProductWhittakerUniqueness_holds (rpG S0 n) (LocalBorelUnipotentSet n) (χG ψ n) (fun v => GelfandKazhdan.whittakerUniqueSp_holds v.1 n _ (ψ.loc_cont v) (ψ.ne v))
-    ((GlobalWeilRepresentation.ae_good ψ).mono fun v hv => by
-      show SphOne _ _ (Kvc n v.1 0)
-      rw [Kvc_zero]; exact GelfandKazhdan.sphOneSp v.1 n _ hv) Y τ a i u Λ h h0
-  simp only [sph_iff, pure_iff] at this
-  exact this
 section abs
 variable {H G1 G2 : Type} [Group H] [TopologicalSpace H] [Group G1] [TopologicalSpace G1] [Group G2]
   [TopologicalSpace G2] [IsTopologicalGroup G2] {j1 : G1 →* H} {j2 : G2 →* H} {π : UnitaryContinuousRep H} {E : URep G1}
@@ -137,49 +122,11 @@ theorem whittakerFunctional_unipotent_translate (hn : 1 ≤ n) {x} (hx : x ∈ C
   have := WhittakerL2Bounds.W_left ψ m (WhittakerFunctionals.inMeas_of m (inVol hn m)) (hσ.1.1 φ.2).2.1 ha 1
   rw [mul_one, ← whittakerFunctional_translate_cuspEmbedding hσ, ← whittakerFunctional_translate_cuspEmbedding hσ, map_one] at this
   exact this
-theorem inducedFunctional_isWhittaker (hn : 1 ≤ n) {u : E.E} (hu : Good jR finiteAdelicInclusionSp (CuspEmbeddingRange hσ) u) :
-    (rpG S0 n).IsWhittakerAtEveryPlace (LocalBorelUnipotentSet n) (χG ψ n) (UnitaryMultiplicityRepresentation flR.toGen2 E (ur (piS hσ))) (Lam jR finiteAdelicInclusionSp (W0 hσ ψ) u) := fun v x hx j => by
-  refine (whittakerFunctional_unipotent_translate hσ ψ hn (hu j) (a := (1, finitePlaceEmbeddingSp v x))
-    (mem_adelicRadicalSp_iff_unipotentRadicalSp.2 ⟨fun _ => one_mem _, fun _ => one_mem _, embG_mem_unipotentRadicalSp hx⟩)).trans ?_
-  exact congrArg₂ (· * ·) (congrArg _ (ψ.genericCharacter_finitePlaceEmbeddingSp v x)) rfl
 theorem cuspEmbedding_mem_smooth_iff_isOpen_stabilizer (φ : σ) : iS hσ φ ∈ OpenFixedVectors (ur (piS hσ)) finiteAdelicInclusionSp ↔ IsOpen {h : FiniteAdelicSymplecticGroup F S0 n | rt (1, h) φ.1 = φ.1} :=
   ⟨fun h => (finiteAdelicStabilizer φ.1).isOpen_of_mem_nhds (Eventually.mono h fun k hk =>
       congrArg Subtype.val (iS_inj hσ ((cuspEmbedding_rightTranslate hσ _ φ).symm.trans hk))),
     fun h => mem_of_superset (h.mem_nhds (funext fun g => congrArg φ.1 (mul_one g))) fun k hk =>
       (cuspEmbedding_rightTranslate hσ _ φ).trans (congrArg _ (Subtype.ext hk))⟩
-include hσ in
-theorem exists_smooth_whittaker_one_ne_zero_of_generic (hg : Generic ψ m σ) : ∃ φ : σ, IsOpen {h : FiniteAdelicSymplecticGroup F S0 n | rt (1, h) φ.1 = φ.1} ∧ Wφ ψ m φ.1 1 ≠ 0 := by
-  obtain ⟨φ, hφ, h0⟩ := hg
-  have p := norm_pos_iff.2 h0
-  have c0 := (hσ.1.1 hφ).1
-  have c : Continuous fun k => Wφ ψ m φ (finiteAdelicInclusionSp k) := (WhittakerL2Bounds.W_cont ψ m c0).comp flR.c2
-  obtain ⟨J, Jo, Jc, hJ⟩ := lgf {k | ‖Wφ ψ m φ (finiteAdelicInclusionSp k) - Wφ ψ m φ 1‖ ≤ ‖Wφ ψ m φ 1‖ / 2}
-    (((c.sub continuous_const).norm.tendsto' 1 0 (by simp [Prod.mk_one_one])).eventually_le_const (by positivity))
-  have : CompactSpace J := isCompact_iff_compactSpace.1 Jc
-  let ν : Measure J := Measure.haarMeasure ⊤
-  have : IsProbabilityMeasure ν := ⟨Measure.haarMeasure_self⟩
-  have jc : Continuous fun k : J => (finiteAdelicInclusionSp k : GA F S0 n) := flR.c2.comp continuous_subtype_val
-  have lb := E2.lb (α := fun _ => (1 : ℂ)) jc (.of_compactSpace _) c0
-  refine ⟨⟨_, WhittakerL2Bounds.conv_mem (ν := ν) m.fd jc.measurable (integrable_const _) lb hσ.1 hφ⟩, ?_, fun e => ?_⟩
-  · refine ((finiteAdelicStabilizer _).isOpen_of_mem_nhds (mem_of_superset (Jo.mem_nhds J.one_mem) fun k hk => funext fun g => ?_))
-    show ∫ x : J, 1 * φ (g * (1, k) * finiteAdelicInclusionSp x) ∂ν = ∫ x : J, 1 * φ (g * finiteAdelicInclusionSp x) ∂ν
-    refine .trans ?_ (integral_mul_left_eq_self (fun x : J => 1 * φ (g * finiteAdelicInclusionSp x)) ⟨k, hk⟩)
-    simp only [Subgroup.coe_mul, map_mul, mul_assoc]; rfl
-  · have e : Wφ ψ m (WhittakerL2Bounds.conv ν (fun k : J => finiteAdelicInclusionSp k) (fun _ => 1) φ) 1 = 0 := e
-    rw [WhittakerL2Bounds.W_conv ψ m jc.measurable (integrable_const _) c0 lb] at e
-    have := near (μ := ν) (a := fun _ => 1) (integrable_const _) (fun _ => zero_le_one) (by simp)
-      (f := fun k : J => Wφ ψ m φ (finiteAdelicInclusionSp k)) (by
-        simp only [Complex.ofReal_one, one_smul]
-        exact (c.comp continuous_subtype_val).integrable_of_hasCompactSupport (.of_compactSpace _))
-      fun k _ => hJ k.2
-    simp only [one_mul, Complex.ofReal_one, one_smul] at this e
-    rw [e, zero_sub, norm_neg] at this
-    linarith
-theorem ex_lam {ip} (P : FlathSmoothTensorDecomposition flR.toGen2 (ur (piS hσ)) E ip) (hg : Generic ψ m σ) :
-    ∃ u : E.E, Good jR finiteAdelicInclusionSp (CuspEmbeddingRange hσ) u ∧ Lam jR finiteAdelicInclusionSp (W0 hσ ψ) u ≠ 0 := by
-  obtain ⟨φ, a, b⟩ := exists_smooth_whittaker_one_ne_zero_of_generic hσ ψ hg
-  refine exists_inducedFunctional_ne_zero lgf P (rtX hσ) (cuspEmbedding_mem_range hσ φ) ((cuspEmbedding_mem_smooth_iff_isOpen_stabilizer hσ φ).2 a) ?_
-  rwa [← whittakerFunctional_translate_cuspEmbedding hσ, UnitaryContinuousRep.one] at b
 theorem lam_fn {u : E.E} (hu : Good jR finiteAdelicInclusionSp (CuspEmbeddingRange hσ) u) (y : JSp E (ur (piS hσ)) jR finiteAdelicInclusionSp) :
     ∃ φ : σ, IsOpen {h : FiniteAdelicSymplecticGroup F S0 n | rt (1, h) φ.1 = φ.1} ∧
       ∀ h, Lam jR finiteAdelicInclusionSp (W0 hσ ψ) u (UnitaryMultiplicityRepresentation flR.toGen2 E (ur (piS hσ)) h y) = Wφ ψ m φ.1 (1, h) := by
@@ -191,17 +138,6 @@ def KFiniteSmoothSubmodule : Submodule ℂ (ur (piS hσ)).E := KFiniteSubmodule 
 end GlobalFlathSymplectic
 open GlobalFlathSymplectic
 variable {F : Type} [Field F] [NumberField F] [IsTotallyReal F] {S0 : Finset (Pl F)} {n : ℕ}
-theorem inFlath (hn : 1 ≤ n) (ψ : GlobalAddCharacter F S0) (m : SymplecticMeasureData F S0 n) : FlathFactorizationSp ψ m := fun σ hσ hg => by
-  have := m.haar
-  have := WhittakerFunctionals.right_of_lattice m.μ m.fd (inVol hn m)
-  obtain ⟨⟨E, hE⟩, h⟩ := exR hn hσ
-  obtain ⟨ip, P⟩ := h E (hom_ne_bot_of_multiplicitySpace_ne_bot hE)
-  obtain ⟨u, hu, h0⟩ := ex_lam hσ ψ P hg
-  obtain ⟨l, ⟨𝒰, a, b, c⟩, -⟩ := exists_vector_whittaker_eq_finprod_symplectic ψ P.adm P.irr ⟨ip, P.pd.1, P.pd.2, P.inv⟩ (inducedFunctional_isWhittaker hσ ψ hn hu) h0
-  refine ⟨𝒰, a, b, fun φ hφ o g' => ?_⟩
-  have := functional_translate_mem_of_multiplicityRep lgf P (rtX hσ) (cuspEmbedding_mem_range hσ ⟨φ, hφ⟩) ((cuspEmbedding_mem_smooth_iff_isOpen_stabilizer hσ _).2 o) (fun u hu => l _ (inducedFunctional_isWhittaker hσ ψ hn hu)) g' _ c
-  rw [funext (whittakerFunctional_translate_mul_cuspEmbedding hσ ψ ⟨φ, hφ⟩ g'), span_eq] at this
-  exact this
 end LocalHarmonicAnalysis
 end
 end

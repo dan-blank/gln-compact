@@ -1,6 +1,20 @@
-import GaussianModel.SteinbergForms.TrueCovers.StandardLFunction.TwistPair
+import GaussianModel.SteinbergForms.TrueCovers.StandardLFunction.AdelicMatrixComponents
+import GaussianModel.SteinbergForms.Automorphic.StandardLFunction.UnitaryEulerProduct
+import GaussianModel.SteinbergForms.Automorphic.StandardLFunction.Characters
+import GaussianModel.RankTwo.Automorphic.Measure.Poisson.BasicFunctions
+import GaussianModel.SteinbergForms.Statement.Algebra
+import GaussianModel.RankTwo.Automorphic.Covers.LocalFactors.HeckeCharacter
 import GaussianModel.SteinbergForms.TrueCovers.Defs
-import GaussianModel.SteinbergForms.Automorphic.Main
+import GaussianModel.SteinbergForms.Automorphic.Coefficient
+import GaussianModel.SteinbergRankThree.Automorphic.CompactImage.PeterWeyl
+import GaussianModel.SteinbergForms.Automorphic.Landau
+import GaussianModel.SteinbergRankThree.Automorphic.Covers.EulerFactors
+import GaussianModel.SteinbergRankThree.Automorphic.CompactImage.Equidistribution
+import GaussianModel.RankTwo.Automorphic.Covers.WeilGroup.OpenSubgroup
+import GaussianModel.LanglandsGroup.AutomorphicForms.RepresentationOperations
+import GaussianModel.LanglandsGroup.AutomorphicForms.GL1
+import GaussianModel.LanglandsGroup.Models.Transfer
+import GaussianModel.LanglandsGroup.Models.MatrixModel
 import GaussianModel.Foundations.Motives.Conductors.EulerFactors
 import GaussianModel.SteinbergRankThree.Automorphic.GL3.Motives.InducedCharacters
 

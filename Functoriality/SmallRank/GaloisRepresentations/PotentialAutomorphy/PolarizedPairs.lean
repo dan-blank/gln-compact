@@ -51,29 +51,7 @@ theorem polAt_iso (h : Plus F k) (hc : IsCx c) (i : Iso (Gal k) r r') (m : ∀ g
       ← Matrix.mul_smul, ← p g hg]
     simp only [Matrix.mul_assoc]
 end
-theorem todd_iff (h : Plus F k) {e : ℤ} (ev : IsCMField k → Even e) {r : Rep n (Ql l)} :
-    IsTotallyOddPolarized k r (nu l k (1 - n + e) n) ↔ PolOddE k e r := by
-  refine forall_congr' fun c => forall_congr' fun hc => ?_
-  have : IsCMField k → 1 = -nu l k (1 - n + e) n c := fun cm => by
-    obtain ⟨a, rfl⟩ := ev cm
-    rw [nu, cyclotomic_complexConjugation hc, dl_eq_neg_one_of_not_mem_gal (P.complexConj_not_mem_gal_of_isCMField h cm hc), ← zpow_natCast, ← zpow_add₀ (by simp), Odd.neg_one_zpow ⟨a, by ring⟩,
-      neg_neg]
-  rw [PolAt, and_iff_right (.inl rfl), and_iff_right this]
-  refine exists_congr fun J => and_congr (by rw [one_smul]; rfl) <| and_congr_right fun _ =>
-    forall₂_congr fun g hg => ?_
-  rw [nu_mem hg, show (n : ℤ) - 1 - e = -(1 - n + e) by ring, _root_.zpow_neg,
-    inv_smul_eq_iff₀ (zpow_ne_zero _ (eps_ne g))]
-theorem odd_zero (hn : 0 < n) {r : Rep n (Ql l)} : PolOddE k 0 r ↔ PolOdd k r := by
-  simp only [PolOddE, PolOdd, sub_zero, ← Nat.cast_pred hn, zpow_natCast]
 def IsRegularAlgebraicConjSelfDualTwist (π : FC n) (e : ℤ) : Prop := π.π.IsRegularAlgebraic ∧ π.cc = π.π.dual.twAbs e
-theorem sd_cm {π : FC n} (cm : IsCMField π.k) : IsRegularAlgebraicConjSelfDualTwist π 0 ↔ π.IsRegularAlgebraicConjSelfDualCM := by
-  rw [IsRegularAlgebraicConjSelfDualTwist, FC.cc, dif_pos cm, Int.cast_zero, twAbs_zero]
-  exact ⟨fun h => ⟨cm, h⟩, fun ⟨_, h⟩ => h⟩
-theorem sd_tr {π : FC n} (t : IsTotallyReal π.k) {e} : IsRegularAlgebraicConjSelfDualTwist π e ↔ π.RegularAlgebraicEssSelfDual e := by
-  rw [IsRegularAlgebraicConjSelfDualTwist, FC.cc, dif_neg (not_both π.fd t), FC.RegularAlgebraicEssSelfDual, and_iff_right t, eq_comm]
-theorem sd_pol {π : FC n} (h : π.Pol) : IsRegularAlgebraicConjSelfDualTwist π 0 ∧ (IsTotallyReal π.k ∨ IsCMField π.k) :=
-  h.elim (fun h => ⟨(sd_cm h.1).2 h, .inr h.1⟩) fun h =>
-    ⟨(sd_tr h.1).2 ⟨h.1, h.2.1, by rw [Int.cast_zero, twAbs_zero, h.2.2]⟩, .inl h.1⟩
 structure Cx : Prop where
   W : WeilGroupTheorems
   gr : GlobRec
@@ -123,37 +101,6 @@ theorem ex0 (hn : 0 < n) {π : FC n} (h : Plus F π.k) {e : ℤ} (ev : IsCMField
   obtain ⟨ρ, ν, a, b, d⟩ := H n π F χ l ι hn s.1 p
   exact ⟨⟨ρ, b⟩, fun ρ' b' c hc => polAt_iso h hc (iso0 X b b')
     (fun g hg => by rw [rc_uniq X a (r l ι) g hg, nu_add]) (d c hc)⟩
-theorem gal_of (hn : 0 < n) {π : FC n} {ρ} (g : IsGal0 π l ι ρ) : IsGal π l ι ρ := by
-  refine ⟨g.rep, g.ss, ⟨fun p => ?_, fun e p => ?_⟩, g.ne, g.pure, g.dR, g.iw⟩
-  · obtain ⟨F, h⟩ := ex_plus π.fd (sd_pol p).2
-    exact (odd_zero hn).1 ((todd_iff h fun _ => Even.zero).1
-      ((ex0 X H hn h (fun _ => Even.zero) (sd_pol p).1).2 ρ g))
-  · have h := plus_self π.fd p.1
-    have ev : IsCMField π.k → Even e := fun c => (not_both π.fd p.1 c).elim
-    exact (todd_iff h ev).1 ((ex0 X H hn h ev ((sd_tr p.1).2 p)).2 ρ g)
-theorem polarizedGaloisRepExistence_holds : PolarizedGaloisRepExistence := fun n π l _ ι hn p => by
-  obtain ⟨ρ, g⟩ : ∃ ρ, IsGal0 π l ι ρ := by
-    rcases p with p | ⟨e, p⟩
-    · obtain ⟨F, h⟩ := ex_plus π.fd (sd_pol p).2
-      exact (ex0 X H hn h (fun _ => Even.zero) (sd_pol p).1).1
-    · exact (ex0 X H hn (plus_self π.fd p.1) (fun c => (not_both π.fd p.1 c).elim) ((sd_tr p.1).2 p)).1
-  exact ⟨ρ, gal_of X H hn g⟩
-theorem gal_r (hn : 0 < n) {π : FC n} (p : π.Pol ∨ ∃ e, π.RegularAlgebraicEssSelfDual e) : IsGal0 π l ι (π.r l ι) :=
-  have g : IsGal π l ι (π.r l ι) := Classical.epsilon_spec (polarizedGaloisRepExistence_holds X H n π l ι hn p)
-  ⟨g.rep, g.ss, g.ne, g.pure, g.dR, g.iw⟩
-theorem b2 (H2 : B2') : B2 := fun n π l _ ι P hP o p hl => by
-  obtain ⟨F, h⟩ := ex_plus π.fd (sd_pol p).2
-  have := La.P.fd h
-  have := nf F
-  obtain ⟨χ, q, -⟩ := of_sd X h (fun _ => Even.zero) (sd_pol p).1
-  obtain ⟨a, ha⟩ := (sd_pol p).1.1
-  obtain ⟨ρ, r1, r2, r3⟩ := H2 n π F χ l ι a o.pos ha (.inl o) q.1
-  have g := gal_r (ι := ι) X H o.pos (.inl p)
-  obtain ⟨Y, hY⟩ := X.K.bn n l _ ι _ _ _ π.fd (isRep_genericFibre r1) (isRep_genericFibre g.rep) r2 g.ss
-    (fr0 X r1 fun P hP => (r3 P hP).1) (fr0 X g.rep g.ne)
-  obtain ⟨V, v1, v2⟩ := (r3 P hP).2 hl
-  refine ⟨V, ⟨⟨π.fd, hP, hl, g.rep.mono inf_le_right⟩, fun j hj => ?_⟩, v2⟩
-  exact (PadicHodge.local_properties_restrict_iso (PadicHodge.local_admissibility_laws l) (v1.2 j hj).1.1 le_rfl fun _ a => hY _ a.2).2.2.2.2 _ _ (v1.2 j hj)
 end AutomorphicRepresentationsGL.La
 end
 end

@@ -11,13 +11,6 @@ noncomputable section
 namespace SymplecticTransfer
 open AdelicSymplecticBasics
 variable {F : Type} [Field F] [NumberField F] [IsTotallyReal F] {S0 : Finset (Pl F)} {n : ℕ}
-theorem haar_localProductGroup_eq_smul_prod (μ : Measure (SAdicSymplecticGroup F S0 n)) [μ.IsHaarMeasure] (μ1 : InfinitePlace F → Measure (Sp n ℝ))
-    (μ2 : (v : S0) → Measure (Sp n (Fv F v.1))) [∀ w, (μ1 w).IsHaarMeasure]
-    [∀ v, (μ2 v).IsHaarMeasure] : ∃ c : ℝ≥0, c ≠ 0 ∧ μ = c • (Measure.pi μ1).prod (Measure.pi μ2) :=
-  have : (Measure.pi μ1).IsHaarMeasure := inferInstance
-  have : (Measure.pi μ2).IsHaarMeasure := inferInstance
-  have := prod.instIsHaarMeasure (Measure.pi μ1) (Measure.pi μ2)
-  haar_eq_smul _ _
 omit [IsTotallyReal F]
 def completionAbsoluteValue (v : Pl F) : AbsoluteValue (Fv F v) ℝ :=
   ⟨⟨norm, norm_mul⟩, norm_nonneg, fun _ => norm_eq_zero, norm_add_le⟩

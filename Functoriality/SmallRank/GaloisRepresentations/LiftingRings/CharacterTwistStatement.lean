@@ -6,21 +6,6 @@ open Representation
 
 universe u
 
-section Defs
-variable {C G V : Type u} [Field C] [Group G] [AddCommGroup V] [Module C V]
-
-def twist (ρ : Representation C G V) (χ : G →* Cˣ) : Representation C G V where
-  toFun g := (χ g : C) • ρ g
-  map_one' := by simp
-  map_mul' g h := by simp [smul_smul, mul_comm]
-
-def characterRep (θ : G →* Cˣ) : Representation C G C := twist (Representation.trivial C G C) θ
-
-def Ind (H : Subgroup G) (θ : H →* Cˣ) : Representation C G (coindV H.subtype (characterRep θ)) :=
-  coind H.subtype (characterRep θ)
-
-end Defs
-
 structure Dyadic (F Ω W : Type u) [Field F] [Field Ω] [Algebra F Ω] [Group W] (m : ℕ) where
   𝒪 : ValuationSubring Ω
   ϖ : F

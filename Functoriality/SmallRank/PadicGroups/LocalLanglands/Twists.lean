@@ -25,8 +25,6 @@ theorem twistIrr_zero (a : BoundedIrreducibleWeilCharacter x.k x.P) : twI 0 a = 
 theorem twistParameter_singleton (z) (a : IrrF x × ℝ) : twP z {a} = {tw1 z a} := rfl
 theorem unramified_twistIrr_iff {t} {a : BoundedIrreducibleWeilCharacter x.k x.P} : IsUnramifiedIrreducible (twI t a) ↔ IsUnramifiedIrreducible a := forall₂_congr fun g hg => by
   simp [twI, nrm_I weil x _ hg]
-theorem unramified_twistParameter_iff {z} {φ : Par x} : Unr (twP z φ) ↔ Unr φ := by
-  exact Multiset.forall_mem_map_iff.trans (forall₂_congr fun a _ => and_congr_right fun _ => unramified_twistIrr_iff)
 theorem twistParameter_real_add (t : ℝ) (w) (φ : Par x) : twP (t + w) φ = shift t (twP w φ) := by
   exact (Multiset.map_congr rfl fun a _ => by simp [tw1]; ring).trans (Multiset.map_map ..).symm
 theorem tenP_normCharacter_eq_twist (φ : Par x) (z : ℂ) : tenP φ (parameterOfCharacter x (nrm x.k x.P z * WeilDeligneTheory.triv x.W)) = twP z φ := by
@@ -366,18 +364,6 @@ theorem sq (a : IrrF x) (h : Fintype.card ι = (locOf x).dim a) : ∃ δ : SqInt
   obtain ⟨ρ, g, e⟩ := (isRec P.ht x).surj ι {(a, 0)} (by simpa [parameterDim] using h.symm)
   obtain ⟨δ, d⟩ := (P.z93 _ ι ρ (Fintype.card_pos_iff.1 (h ▸ (W.laws x).dim_pos a)) g).2 ⟨a, e⟩
   exact ⟨δ, (rec_iso P g d).symm.trans e⟩
-theorem unramified_char_of_rec (ρ : Rp (GLv ι x.v)) (a : IrrF x) (g : ρ.Good) (h : rec' x ι ρ = {(a, 0)}) (u : (locOf x).unr a) :
-    (∀ k ∈ IntegralGLSubgroup x.v ι, ρ.π k = 1) ∧ ∀ g : GLv ι x.v, g.val.det = (unif x.v).val → ρ.π g = (locOf x).ev a • 1 := by
-  obtain ⟨a, j⟩ := a
-  obtain rfl : j = 0 := u.1
-  obtain ⟨z, hz⟩ := exists_unramifiedPoint_eq u.2 0
-  have k := (card_eq_one_and_norm_det_cpow_of_rec_eq_un W P g (h.trans (congrArg _ hz.symm))).2
-  refine ⟨fun g hg => by simp [k, norm_det_integralGLSubgroup hg], fun g hg => ?_⟩
-  have := satake_unramifiedPoint (x := x) z
-  rw [hz] at this
-  rw [k, hg, norm_unif, ← _root_.zpow_neg_one, zpow_cpow (residueCard_pos₃ _), q_eq]
-  congr 1
-  simpa using this.symm
 theorem zelevinsky (β : Blocks n) (π : ∀ i, Rp (GLv (β.B i) x.v)) (z) (g : ∀ i, (π i).Good)
     (u : Unlinked (∑ i, rec' x _ ((π i).tw (z i)))) : ParabolicInducedSpace β π z ≠ ⊥ ∧
     (∀ I ≤ ParabolicInducedSpace β π z, IsRightInvariantSpace I → I = ⊥ ∨ I = ParabolicInducedSpace β π z) ∧
@@ -405,23 +391,6 @@ theorem recX (W : WeilGroupTheorems) (P : LocalGLRepresentationTheorems) : T.Loc
     refine ⟨g', s', ?_⟩
     rw [sat_sph W P g s hw, sat_sph W P g' s' hw', Multiset.map_map]
     exact Multiset.map_congr rfl fun a _ => by simp [e]
-def localLanglandsCorrespondence₂ [Fact CharCusp] (W : WeilGroupTheorems) (P : LocalGLRepresentationTheorems) (X : GaloisHodgeTateData) : AutomorphicComparison.LLC (world X) where
-  rec' {K v ι} _ _ ρ := rec' (pt K v) ι ρ
-  dim {K v} _ _ _ ρ := (isRec P.ht (pt K v)).dim _ ρ
-  inj {K v} _ _ _ ρ ρ' := (isRec P.ht (pt K v)).inj _ ρ ρ'
-  sq {K v} _ _ _ := sq (x := pt K v) W P
-  tw {K v} _ _ _ _ _ _ g := (rec_tw (x := pt K v) W P g _).trans
-    ((twistParameter_real_add _ _ _).trans (congrArg _ (rec_tw (x := pt K v) W P g _).symm))
-  sph {K v} _ _ _ ρ z g := (iff_of_eq (congrArg Unr (rec_tw (x := pt K v) W P g z))).trans
-    (unramified_twistParameter_iff.trans (P.cas (pt K v) _ ρ g).symm)
-  cft {K v} _ _ _ := unramified_char_of_rec (x := pt K v) W P
-  supp {K v} _ := supp (x := pt K v) W P
-  lang {K v} _ := lang (x := pt K v) W P
-  zelevinsky {K v} _ := zelevinsky (x := pt K v) W P
-theorem localLanglandsCorrespondence₂_squareIntegrableParameterBounded [Fact CharCusp] (W : WeilGroupTheorems) (P : LocalGLRepresentationTheorems) (X : GaloisHodgeTateData) : AutomorphicComparison.SquareIntegrableParameterBounded (localLanglandsCorrespondence₂ W P X) :=
-  fun K v ι _ _ δ t h => let ⟨a, e⟩ := sq_tw (x := pt K v) W P δ h (t * Complex.I)
-    ⟨a, e.trans (congrArg (fun s : ℝ => ({(a, s)} : Par (pt K v))) (by simp))⟩
-theorem llc (W : WeilGroupTheorems) (P : LocalGLRepresentationTheorems) : T.LocalLanglandsCorrespondence₆ := fun {_} X => ⟨localLanglandsCorrespondence₂ W P X, fun _ _ _ _ _ _ => rfl, localLanglandsCorrespondence₂_squareIntegrableParameterBounded W P X⟩
 end AutomorphicRepresentationsGL
 end
 end

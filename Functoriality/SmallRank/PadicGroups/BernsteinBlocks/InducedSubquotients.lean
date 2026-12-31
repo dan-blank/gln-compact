@@ -1286,29 +1286,6 @@ theorem exists_p (a : 𝔤.Z → ℂ) {l : 𝔤.Z} (hl : ∀ z κ, sz 𝔤 z ((S
       s.surjective.injective_comp_right.eq_iff]
   · refine (Finsupp.linearCombination_apply ℂ (v := fun x => sz 𝔤 z ((StandardLeviDatum 𝔤).t x)) _).symm.trans ?_
     simp only [map_sum, Finsupp.linearCombination_single, hl, smul_smul, e z, Finset.sum_smul, Function.comp]
-theorem IsLeviIdentification.perm {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {D : JD v (Fin n) G} [T2Space G]
-    [LocallyCompactSpace G] [SecondCountableTopology G] [MeasurableSpace G] [BorelSpace G] {M : Type} [Group M]
-    [TopologicalSpace M] [IsTopologicalGroup M] {DM : JD v (Fin n) M} {j : M →* G} {ν lam μ μ'} {W : Type} [AddCommGroup W]
-    [Module ℂ W] {σ : Representation ℂ M W} {σ' : Representation ℂ M X} (L : IsLeviIdentification D DM j ν lam μ) (L' : IsLeviIdentification D DM j ν lam μ')
-    (hs : Smooth σ) (hc : DM.Cusp σ) (hi : Irred σ') (q : SubQ (L'.normalisedJacquetModule (L.X σ)) σ') :
-    ∃ s, ∃ g : Gd lam lam s, SubQ (σ.comp (cw L.gm L.gm g)) σ' := by
-  obtain ⟨N, A, s, a0, aN, -, hA, -, -, -, -, H⟩ := L.exists_jacquet_filtration_leviInduced L' hs hc
-  obtain ⟨B, T, b1, b2, b3⟩ := q
-  by_contra! hn
-  have := hi.1
-  obtain ⟨y, hy⟩ := exists_ne (0 : X)
-  obtain ⟨x, hx, rfl⟩ := b2.ge (Submodule.mem_top (x := y))
-  refine hy (ind_fin (N := N) (p := fun i => ∀ x ∈ B, x ∈ A i → T x = 0) (by simp +contextual [a0])
-    (fun i ih x hx h => ?_) x hx (by simp [aN]))
-  rcases H i with ⟨-, h' | ⟨h', -⟩⟩ | ⟨g, S, e, k, -⟩
-  · exact ih x hx (h' h)
-  · exact absurd rfl h'
-  have iB : Inv _ (B ⊓ A (i + 1)) := fun m x hx => ⟨b1 m x hx.1, hA _ m x hx.2⟩
-  refine ((hi.2 _ (b3.map iB inf_le_left)).resolve_right fun t => hn _ g ?_).le ⟨x, ⟨hx, h⟩, rfl⟩
-  obtain ⟨R, hR⟩ := exists_fac' (B ⊓ A (i + 1)) S T fun x hx h => ih x hx.1 ((k x hx.2).1 h)
-  refine ⟨_, R, e.map iB inf_le_right, eq_top_iff.2 fun y _ => ?_, ?_⟩
-  · obtain ⟨x, hx, rfl⟩ := t.ge (Submodule.mem_top (x := y)); exact ⟨_, ⟨x, hx, rfl⟩, hR x hx⟩
-  · rintro m _ ⟨x, hx, rfl⟩; rw [← e m x hx.2, hR _ (iB m x hx), hR x hx, b3 m x hx.1]
 theorem integral_map_eq_map_ej {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {τ : Representation ℂ G X} (hs : Smooth τ)
     {J : Subgroup G} (hc : IsCompact (J : Set G)) [MeasurableSpace J] [BorelSpace J] (μ : Measure J) [IsProbabilityMeasure μ]
     [μ.IsMulRightInvariant] (x : X) (L : X →ₗ[ℂ] ℂ) : ∫ j : J, L (τ j x) ∂μ = L (ej hs hc x) := by

@@ -201,9 +201,6 @@ theorem sup (y : NearValues l x X Y) (y' : NearValues l x X' Y') : NearValues l 
 theorem relImage {R : Ω.Sub (ι ⊕ κ)} {R'} (r : NearValues l x R R') (y : NearValues l x X Y) :
     NearValues l x (R.relImage X) fun t => (R' t).relImage (Y t) := h.map (h.inf (h.comap y _) r) _
 
-theorem relPreimage {R : Ω.Sub (κ ⊕ ι)} {R'} (r : NearValues l x R R') (y : NearValues l x X Y) :
-    NearValues l x (R.relPreimage X) fun t => (R' t).relPreimage (Y t) := h.map (h.inf (h.comap y _) r) _
-
 theorem finsetInf {β : Type*} {X : β → Ω.Sub ι} {Y : ∀ t, β → (E t).Sub ι} (y : ∀ a, NearValues l x (X a) (Y · a)) (S : Finset β) :
     NearValues l x (S.inf X) fun t => S.inf (Y t) := by
   induction S using Finset.cons_induction with

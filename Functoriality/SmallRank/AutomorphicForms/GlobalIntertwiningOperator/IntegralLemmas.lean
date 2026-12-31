@@ -33,10 +33,6 @@ theorem holo_int {X : Type} [MeasurableSpace X] {μ : Measure X} [IsFiniteMeasur
   rw [Metric.mem_sphere.1 hz] at this
   have := Metric.mem_ball.1 hs
   linarith
-theorem meas_tsum {X ι : Type} [MeasurableSpace X] [Countable ι] {f : ι → X → ℂ} (hm : ∀ i, Measurable (f i))
-    (hs : ∀ x, Summable fun i => f i x) : Measurable fun x => ∑' i, f i x :=
-  measurable_of_tendsto_metrizable' (atTop : Filter (Finset ι)) (f := fun s x => ∑ i ∈ s, f i x)
-    (fun s => Finset.measurable_sum s fun i _ => hm i) (tendsto_pi_nhds.2 fun x => (hs x).hasSum)
 theorem shear {H T : Type} [Group H] [MeasurableSpace H] [MeasurableMul₂ H] [AddCommGroup T] [MeasurableSpace T]
     [MeasurableAdd₂ T] [MeasurableNeg T] (ν : Measure H) [SFinite ν] [ν.IsMulLeftInvariant] (τ : Measure T)
     [SFinite τ] [τ.IsAddLeftInvariant] [τ.IsNegInvariant] {i : T → H} {π : H → T} (hi : Measurable i)

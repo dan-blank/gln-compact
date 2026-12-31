@@ -149,8 +149,6 @@ theorem le_on {U : Set Z} (o : IsOpen U)
 theorem le (l : ∀ B, ∀ᶠ i in atTop, ∀ᵐ ω ∂weights D, |Real.log ω.1 - ξ i| ≤ B → ψ i (T.θ ω) ≤ ψ' i (T.θ ω)) : φ ≤ᵐ[volume] φ' :=
   (h.le_on h' isOpen_univ (by simpa using l)).mono fun _ h => h trivial
 
-theorem unique (e : ψ = ψ' := by rfl) : φ =ᵐ[volume] φ' := (h.le h' (by simp [e])).antisymm (h'.le h (by simp [e]))
-
 end HasMean
 
 end GaussianFoundations.SlidingFunctions.Tower

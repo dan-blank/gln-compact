@@ -46,12 +46,6 @@ theorem exists_off {S : Set Site} (l : Low P η h X) (c : S.Countable) (o : On S
 theorem tr [HasCopies L] (l : Low Θ.field η h X) (x : Θ.field X) (t : Posn) : Low Θ.field η (exp t.1 * h) (Θ.tr t X) :=
   let ⟨Z, p, z, d, e⟩ := l; ⟨_, Θ.tr_mem t p, Θ.bundle_transport t p z, by rwa [(Θ.tr t).dist_eq p x], by grw [Θ.ht_tr t p z, e]⟩
 
-theorem mix [Fintype α] {R : Maass.Partition L α} {S : Set Site} {X : α → L.Sub ι} {h : α → ℝ} (l : ∀ a, Low P η (h a) (X a)) (k : constants L ≤ P) (n : R.In Neutral)
-    (c : S.Countable) (r : R.In (On S)) (o : ∀ a, On Sᶜ (X a)) : Low P η (∑ a, rk (R a) * h a) (R.mix X) := by
-  choose Z p z s d e using fun a => (l a).exists_off c (o a)
-  exact ⟨R.mix Z, Maass.Partition.In.mix (fun a => k (n a)) p, n.bdl_mixture z, R.dist_mix_le (fun a => r.off (s a)) (fun a => r.off (o a)) d,
-    (n.ht_mix z fun a => r.off (s a)).trans_le (R.mean_le_mean fun a _ => e a)⟩
-
 end Low
 
 variable {T : Type*} {l l' : Filter T} {w : T → ℝ}
@@ -87,9 +81,6 @@ theorem inf (a : HeightApproxAlongCost P l w H A) (b : HeightApproxAlongCost P l
 
 theorem prod (a : HeightApproxAlongCost P l w H A) (b : HeightApproxAlongCost P l w H' B) : HeightApproxAlongCost P l w (H + H') fun t => (A t).prod (B t) := (a.comap _).inf (b.comap _)
 
-theorem sup (a : HeightApproxAlongCost P l w H A) (b : HeightApproxAlongCost P l w H' A') : HeightApproxAlongCost P l w (H + H') fun t => A t ⊔ A' t := by
-  simpa only [Lin.Sub.sup_eq_map] using (a.prod b).map (.fst + .snd)
-
 theorem finsetInf {β : Type*} {s : Finset β} {A : β → T → L.Sub ι} {H : β → ℝ} (a : ∀ i ∈ s, HeightApproxAlongCost P l w (H i) (A i)) :
     HeightApproxAlongCost P l w (∑ i ∈ s, H i) fun t => s.inf (A · t) := by
   induction s using Finset.cons_induction with
@@ -108,11 +99,6 @@ theorem inter_const {A : κ → T → L.Sub ι} (a : ∀ i, HeightApproxAlongCos
 theorem left (a : HeightApproxAlongCost P l w H A) (κ) [Finite κ] : HeightApproxAlongCost P l w (Nat.card κ * H) fun t => (A t).left κ := inter_const fun _ => a.comap _
 theorem right (a : HeightApproxAlongCost P l w H A) (κ) [Finite κ] : HeightApproxAlongCost P l w (Nat.card κ * H) fun t => (A t).right κ := inter_const fun _ => a.comap _
 theorem pow {A : T → L.Sub Unit} (a : HeightApproxAlongCost P l w H A) (κ) [Finite κ] : HeightApproxAlongCost P l w (Nat.card κ * H) fun t => (A t).pow κ := inter_const fun _ => a.comap _
-
-theorem mix [Fintype α] {R : Maass.Partition L α} {S : Set Site} {A : α → T → L.Sub ι} {H : α → ℝ} (a : ∀ i, HeightApproxAlongCost P l w (H i) (A i)) (k : constants L ≤ P)
-    (n : R.In Neutral) (c : S.Countable) (r : R.In (On S)) (o : ∀ i t, On Sᶜ (A i t)) : HeightApproxAlongCost P l w (∑ i, rk (R i) * H i) fun t => R.mix (A · t) :=
-  of_small (fun η => η) (fun η => ∑ i, rk (R i) * (H i + η)) fun η e => (eventually_all.2 fun i => a i η e).mono fun t h => by
-    simpa only [Finset.sum_mul, mul_assoc] using Low.mix h k n c r (o · t)
 
 theorem of_near (k : ∀ ε > 0, ∃ A', HeightApproxAlongCost P l w (H + ε) A' ∧ ∀ᶠ t in l, dist (A' t) (A t) ≤ ε) : HeightApproxAlongCost P l w H A :=
   of_small (fun η => η + η) (fun η => H + η + η) fun η e => by
@@ -192,7 +178,6 @@ theorem map (f : Mat ι κ) : BoundedAtBothEndsCost P H₁ H₂ fun t => (A t).m
 theorem comap (f : Mat κ ι) : BoundedAtBothEndsCost P H₁ H₂ fun t => (A t).comap f := mk (a.fst.comap f) (a.snd.comap f)
 protected theorem perm (g) : BoundedAtBothEndsCost P H₁ H₂ fun t => perm g (A t) := mk (a.fst.perm g) (a.snd.perm g)
 theorem inf (b : BoundedAtBothEndsCost P H₁' H₂' A') : BoundedAtBothEndsCost P (H₁ + H₁') (H₂ + H₂') fun t => A t ⊓ A' t := mk (a.fst.inf b.fst) (a.snd.inf b.snd)
-theorem sup (b : BoundedAtBothEndsCost P H₁' H₂' A') : BoundedAtBothEndsCost P (H₁ + H₁') (H₂ + H₂') fun t => A t ⊔ A' t := mk (a.fst.sup b.fst) (a.snd.sup b.snd)
 theorem prod (b : BoundedAtBothEndsCost P H₁' H₂' B) : BoundedAtBothEndsCost P (H₁ + H₁') (H₂ + H₂') fun t => (A t).prod (B t) := mk (a.fst.prod b.fst) (a.snd.prod b.snd)
 theorem left (κ) [Finite κ] : BoundedAtBothEndsCost P (Nat.card κ * H₁) (Nat.card κ * H₂) fun t => (A t).left κ := mk (a.fst.left κ) (a.snd.left κ)
 theorem right (κ) [Finite κ] : BoundedAtBothEndsCost P (Nat.card κ * H₁) (Nat.card κ * H₂) fun t => (A t).right κ := mk (a.fst.right κ) (a.snd.right κ)

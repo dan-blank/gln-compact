@@ -75,11 +75,6 @@ theorem isDepthZeroSupercuspidalType_smul₂ (hy : Hy) {K : Fld} [NumberField K]
   have n0 : 0 < n := by have := rg.one; omega
   exact ((hy.lo n K π P n0 rg.fd rg.conjSelfDual₂.1).2.2.2.2.2.2.2.2.2.2 g hg rg.conjSelfDual₂).2.2.2.2.2.2.2 e ϑ it
 
-theorem spl_conj (hy : Hy) {K : Fld} [NumberField K] {n : ℕ} {π : Cusp K (Fin n)} (rg : Rg π) {g : G}
-    (hg : g ∈ Gal (kp K)) {P : Ideal Zb} (h : Spl K P) : Spl K (g • P) := by
-  have n0 : 0 < n := by have := rg.one; omega
-  exact ((hy.lo n K π P n0 rg.fd rg.conjSelfDual₂.1).2.2.2.2.2.2.2.2.2.2 g hg rg.conjSelfDual₂).1 h
-
 theorem typedForm_l {K : Fld} [NumberField K] {n u l : ℕ} {π : Cusp K (Fin n)} {X : Set (Ideal Zb)}
     (f : IsTypedIwahoriForm π u 1 X ∅) (h : ∀ P ∈ X, ∃ e ϑ, e.Prime ∧ PrimeOrderBound n < e ∧ e < l ∧ IsDepthZeroSupercuspidalType π P e ϑ) : IsTypedIwahoriForm π u l X ∅ :=
   ⟨f.rg, f.ap, fun P hP => by

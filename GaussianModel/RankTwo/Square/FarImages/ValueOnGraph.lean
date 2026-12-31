@@ -156,12 +156,5 @@ omit a in
 @[simp] theorem _root_.RankTwoForms.Square.value_const (X : L.Sub ι) (ξ) : Q.value (fun _ => X) ξ = X :=
   ((fn X).value_eq (by simpa [taylorDist, Q.taylor_of_le] using tendsto_const_nhds)).1
 
-theorem value_perm (g ξ) : Q.value (fun t => perm g (A t)) ξ = perm g (Q.value A ξ) :=
-  ((a.toTop.perm g).value_eq (by simpa only [taylorDist, taylor_perm] using a.tendsto_taylorDist ξ)).1
-
-theorem on_value (o : ∀ t, On S (A t)) (ξ) : On S (Q.value A ξ) :=
-  have ⟨T, c, k⟩ := a.sites
-  ⟨S ∩ T, inter_subset_left, c.mono inter_subset_right, fun g f => by simp only [← a.value_perm, On.fixed (On.inter (o _) (k _)) f]⟩
-
 end IsFn
 end RankTwoForms.Square

@@ -110,44 +110,6 @@ theorem suppGL (x₀ : Fv F v) {m : ℕ} (hm : 0 < m) : ∃ c : ℕ, ∀ (φ : F
   have := h3 (tμ n v μ) _ hj
   rw [show tμ n v μ * ((tμ n v μ)⁻¹ * u * tμ n v μ) = u * tμ n v μ by group, h2 _ _ hu, hs] at this
   exact h1 (mul_right_cancel₀ h0 (by rw [this, one_mul]))
-theorem whittaker_support_symplectic_torus (x₀ : Fv F v) (m : ℕ) : ∃ c : ℕ, ∀ (φ : Fv F v → ℂ) (W : Sp n (Fv F v) → ℂ),
-    φ x₀ ≠ 1 → (∀ u ∈ unipotentRadicalSp (wtB n) _, ∀ a, W (u * a) = φ (genericCharacterArg 2⁻¹ u) * W a) →
-    (∀ g, ∀ j ∈ Kvc n v m, W (g * j) = W g) → ∀ μ, W (mS (tμ n v μ)) ≠ 0 → -c ≤ lastZ μ := by
-  obtain ⟨e, he⟩ := pow_unbounded_of_one_lt ‖2 * x₀‖ (one_lt_residueCard₇ v)
-  refine ⟨m + e, fun φ W h1 h2 h3 μ h0 => not_lt.1 fun hlt => ?_⟩
-  rcases n with _ | n
-  · simp [lastZ] at hlt; omega
-  rw [LC.lastZ_eq_apply_last] at hlt
-  let b : Sym (n + 1) (Fv F v) := ⟨diagonal (Pi.single (Fin.last n) (2 * x₀)), isSymm_diagonal _⟩
-  have hs : genericCharacterArg 2⁻¹ (nS b) = x₀ := by
-    rw [genericCharacterArg_siegelUnipotent, eA_succ_eq_single_last]; simp [b, vecMul_diagonal]; ring
-  have := s_conj (-μ) (nS b)
-  rw [tμ_neg, siegelLevi_inv, inv_inv] at this
-  have hp := residueCard_pos₃ v
-  have hj : (mS (tμ _ v μ))⁻¹ * nS b * mS (tμ _ v μ) ∈ Kvc _ v m := by
-    rw [mem_Kvc, this]
-    intro a a'
-    rw [norm_torusConj_sub_one, residueCard_inv_pow]
-    rcases a with a | a <;> rcases a' with a' | a'
-    · simp [siegelUnipotent_val, one_apply]; positivity
-    · by_cases h : a = Fin.last n ∧ a' = Fin.last n
-      · obtain ⟨rfl, rfl⟩ := h
-        have : ‖((nS b).val - 1) (.inl (Fin.last n)) (.inr (Fin.last n))‖ ≤ qv v ^ (e : ℤ) := by
-          simpa [b, siegelUnipotent_val] using he.le
-        refine (mul_le_mul_of_nonneg_left this (by positivity)).trans ?_
-        rw [← zpow_add₀ hp.ne']
-        exact zpow_le_zpow_right₀ (one_lt_residueCard₇ v).le (by simp [ws]; push_cast at hlt; omega)
-      · have : b.1 a a' = 0 := by
-          by_cases h' : a = a'
-          · subst h'; simp [b, Pi.single_apply] at h ⊢; simp [h]
-          · simp [b, h']
-        simp [siegelUnipotent_val, this]; positivity
-    · simp [siegelUnipotent_val]; positivity
-    · simp [siegelUnipotent_val, one_apply]; positivity
-  have := h3 (mS (tμ _ v μ)) _ hj
-  rw [show ∀ t u : Sp (n + 1) (Fv F v), t * (t⁻¹ * u * t) = u * t from fun _ _ => by group,
-    h2 _ (siegelUnipotent_mem_unipotentRadical_wtB b), hs] at this
-  exact h1 (mul_right_cancel₀ h0 (by rw [this, one_mul]))
 theorem bd (n D c : ℕ) {q : ℝ} (hq : 1 < q) (C Y : ℝ) : ∃ (K : ℝ) (E : ℕ), ∀ (y : Fin n → ℝ)
     (U : Fin n → Matrix (Fin D) (Fin D) ℂ) (l u : Fin D → ℂ), (∀ j, |y j| ≤ Y) → (∀ i j k, ‖U i j k‖ ≤ C) →
     (∀ j, ‖l j‖ ≤ C) → (∀ j, ‖u j‖ ≤ C) →

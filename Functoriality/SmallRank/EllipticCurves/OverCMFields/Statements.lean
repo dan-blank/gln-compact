@@ -1,5 +1,4 @@
 import Functoriality.SmallRank.EllipticCurves.LocalGlobalCompatibility.EigenvalueStatements
-import Functoriality.SmallRank.EllipticCurves.LocalGlobalCompatibility.Statement
 import Functoriality.SmallRank.EllipticCurves.Conductor.Statement
 open scoped Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField Complex

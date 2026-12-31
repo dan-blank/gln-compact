@@ -20,9 +20,6 @@ theorem rep_top : rep m ⊤ = im m := by ext; simp [mem_im]
 theorem rep_img (f : A ⟶ E) (X) : rep m (subobjectImage f X) = rep (fun i => f ≫ m i) X := by ext; simp
 theorem rep_map (e : ν → κ) : (rep m X).map (.pull e) = rep (fun j => m (e j)) X := by ext; simp; rfl
 theorem push_rep (u : F ⟶ B) : push u (rep m X) = rep (fun i => m i ≫ u) X := by simp [rep, shf_eq_im_arrow, along_im]
-theorem rep_sup : rep m (X ⊔ Y) = rep m X ⊔ rep m Y := by rw [rep, ofSubobject_sup, along_sup]; rfl
-theorem rep_le : rep m X ≤ im m := fun _ h => (mem_rep.1 h).elim fun a h => ⟨a, h.2⟩
-
 variable (i : Injective (ev m))
 include i
 
@@ -35,20 +32,12 @@ theorem rep_preimg {n : ν → (A ⟶ F)} {f : A ⟶ E} (e : κ → ν) (h : ∀
   simp only [mem_rep, mem_preimg, Lin.Sub.mem_inf, Lin.Sub.mem_comap, mem_im]
   exact ⟨by rintro ⟨a, h, rfl⟩; exact ⟨⟨a, rfl⟩, _, h, (key a).symm⟩, by rintro ⟨⟨a, rfl⟩, b, h, e⟩; exact ⟨a, i (e.trans (key a)) ▸ h, rfl⟩⟩
 
-theorem isQuot_rep (X : Subobject E) : IsQuot ⊥ (rep m X) X := by
-  have h : IsQuot (auxiliaryTransform ⊥) (auxiliaryTransform X) X := by simpa using isQuot_coe X
-  exact rep_bot (m := m) ▸ h.along i
-
 theorem inj_comp (u : F ⟶ B) [Mono u] : Injective (ev fun j => m j ≫ u) :=
   fun _ _ h => i (funext fun j => el_injective₂ u (by simpa using congrFun h j))
-
-theorem inj_elim (n : ν → (E ⟶ F)) : Injective (ev (Sum.elim m n)) := fun _ _ h => i (funext fun j => congrFun h (.inl j))
 
 end
 
 variable {S : Type} [SmallCategory S] [MonoidalCategory S] [SymmetricCategory S] (ι : S ⥤ D) [ι.Monoidal] {U U' V V' Q T : S}
-
-theorem rank_rep_of_injective {m : κ → (E ⟶ F)} (i : Injective (ev m)) (X : Subobject E) : rnk (rep m X) = rank (X : D) := by simp [(isQuot_rep i X).size rank]
 
 structure Realisation (U V : S) where
   κ : Type
@@ -110,10 +99,6 @@ theorem rep_tensor_cylinder (m : κ → (U ⟶ V)) (n : ν → (Q ⟶ V')) (X) :
   rw [cylinder_imageSubobject, rep_image, rep_image, subobjectTensor, sim, im_tensor, push_im]
   simp only [Category.assoc, ← μ_natural, ← tensorHom_id, tensorHom_comp_tensorHom_assoc, Category.id_comp]
 
-theorem rank_cylinder (X : Subobject (ι.obj U)) (Q) : rank (tensorSubobject ι X Q : D) = rank (ι.obj Q) * rank (X : D) := by
-  have h : IsQuot (auxiliaryTransform ⊥) (auxiliaryTransform X) X := by simpa using isQuot_coe X
-  simpa [Rules.rank_tensor _ (bundle Q)] using ((isQuot_cylinder (bundle Q) (bundle U) h).size rank).symm
-
 theorem slopes_const_tensor (h : IsConstant A) (b : IsBundle E) : Statement.slopes (A ⊗ E) = ENNReal.ofReal (rank A) • Statement.slopes E := by
   have := slopes_finite b
   have e : Statement.slopes A = ENNReal.ofReal (rank A) • .dirac 0 := by
@@ -123,28 +108,6 @@ theorem slopes_const_tensor (h : IsConstant A) (b : IsBundle E) : Statement.slop
 variable {f : ι.obj U ⟶ ι.obj U'}
 
 theorem strictMap (f : U ⟶ V) : IsStrictMap ι (ι.map f) := ⟨U, 𝟙 U, f, inferInstance, by simp⟩
-
-theorem strict_whisker (T) : IsStrictMap ι f → IsStrictMap ι (whisker ι T f) := fun ⟨_, p, q, _, e⟩ =>
-  ⟨_, T ◁ p, T ◁ q, by rw [← whisker_map, whisker]; infer_instance, by simp only [← whisker_map, ← whisker_comp, e]⟩
-
-theorem strict_beside (Q) : IsStrictMap ι f → IsStrictMap ι (beside ι f Q) := fun ⟨_, p, q, _, e⟩ =>
-  ⟨_, p ▷ Q, q ▷ Q, by rw [← beside_map, beside]; infer_instance, by
-    simp only [← beside_map, ← e, beside, Category.assoc, Functor.Monoidal.μ_δ_assoc, comp_whiskerRight]⟩
-
-theorem strict_img (f : U ⟶ V) {X} : IsStrict ι X → IsStrict ι (subobjectImage (ι.map f) X) := by rintro ⟨G, g, rfl⟩; exact ⟨G, g ≫ f, by simp [img_img]⟩
-
-theorem isStrict_cylinder (Q) {X : Subobject (ι.obj U)} : IsStrict ι X → IsStrict ι (tensorSubobject ι X Q) := by rintro ⟨G, g, rfl⟩; exact ⟨_, g ▷ Q, by simp [cylinder_img]⟩
-
-theorem strict_preimg {X} : IsStrictMap ι f → IsStrict ι X → IsStrict ι (preimg f X) := by
-  rintro ⟨_, p, q, _, e⟩ ⟨G, g, rfl⟩
-  obtain ⟨Y, s, h⟩ := Sorted.pull (ι := ι) (fun _ : Unit => q) fun _ => g
-  convert strict_img p s
-  refine ext_elems ((elements_surjective_of_epi (ι.map p)).forall.2 fun a => ?_)
-  simp only [sim, mem_im, funext_iff, ev_apply, forall_const, ← e, elementMap_comp₂] at h
-  simp only [mem_preimg, mem_img, mem_top, true_and, h]; exact ⟨fun h => ⟨a, h, rfl⟩, fun ⟨_, h, e⟩ => e ▸ h⟩
-
-theorem strict_inf {X Y : Subobject (ι.obj U)} : IsStrict ι X → IsStrict ι Y → IsStrict ι (X ⊓ Y) := by
-  rintro ⟨G, g, rfl⟩ h; rw [← subobjectImage_preimg]; exact strict_img g (strict_preimg (strictMap g) h)
 
 abbrev graph (ρ : Realisation ι U V) (f : ι.obj U ⟶ ι.obj U') (ρ' : Realisation ι U' V) := Sum.elim ρ.n fun i => f ≫ ρ'.n i
 

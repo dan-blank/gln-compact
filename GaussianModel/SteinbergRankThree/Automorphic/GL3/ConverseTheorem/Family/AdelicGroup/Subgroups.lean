@@ -36,19 +36,6 @@ theorem det_of_mem_Uni (h : u ∈ Uni k n) : u.1.det = 1 := by
 
 theorem Uni_le_Mir : Uni k n ≤ MirabolicSubgroup₄ k n := fun _ h i j e => h i j (by omega)
 
-theorem Grp.part_entry {i j} (h : g i j = (1 : G k n) i j) : part S g i j = (1 : G k n) i j := by simp [part_apply, h]
-
-theorem part_mem_Uni (S) (h : g ∈ Uni k n) : part S g ∈ Uni k n := fun i j e => part_entry (h i j e)
-
-theorem Grp.part_mem_near {c} (h : g ∈ near n v c) : part S g ∈ near n v c := by
-  by_cases hv : some v ∈ S
-  · exact near_of_agree h (agree_part hv g)
-  · exact near_of_agree (one_mem _) (agree_part_one hv g)
-
-theorem part_mem_maximalCompact (S) (h : g ∈ Kmax k n) : part S g ∈ Kmax k n := by
-  classical
-  exact ⟨by rw [infPart_part]; split_ifs; exacts [h.1, one_mem _], fun v => (part_mem_near (mem_near_one (h.2 v))).1⟩
-
 def ofGlobal : GL (Fin n) k →* G k n := Matrix.GeneralLinearGroup.map (principal k)
 
 @[simp] theorem ofGlobal_apply (γ : GL (Fin n) k) (i j) : ofGlobal γ i j = principal k (γ i j) := rfl

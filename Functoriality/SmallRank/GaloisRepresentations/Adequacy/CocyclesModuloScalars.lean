@@ -1,6 +1,5 @@
 import Functoriality.SmallRank.GaloisRepresentations.Adequacy.Statements
 import Functoriality.SmallRank.GaloisRepresentations.TensorProductLifting.Adequacy
-import Functoriality.SmallRank.GaloisRepresentations.TensorProductLifting.ResidualImage
 section
 
 open CharactersWithLocalConditions AutomorphyLiftingStatement Matrix ResidualImage

@@ -49,8 +49,6 @@ theorem one : HasDet (1 : Aut R).toLinearMap 1 := .of_forall fun _ => ⟨fun _ _
 theorem mul (h : HasDet f c) (k : HasDet g d) : HasDet (f * g) (c * d) :=
   (h.and k).mono fun I ⟨h, k⟩ => ⟨fun x p n => (h.1 _ p n).trans (k.1 x p n), by rw [k.1.block_mul, Matrix.det_mul, h.2, k.2]⟩
 
-theorem conj (h : HasDet f c) (γ : Aut R) : HasDet (γ.toLinearMap * f * γ.symm.toLinearMap) c := let ⟨_, h, e⟩ := h.exists; e ▸ h.hasDet_conj γ
-
 theorem exists_inv (h : HasDet γ.toLinearMap c) : ∃ d, HasDet γ⁻¹.toLinearMap d ∧ c * d = 1 := by
   obtain ⟨I, k, -⟩ := h.exists
   have := Changes.hasDet (I := I) (f := γ⁻¹.toLinearMap) fun x p n => by simpa using (k (γ.symm x) p n).symm

@@ -80,31 +80,4 @@ theorem exists_isTate (hΔ : W.Δ ≠ 0) : ∃ S : System ℓ 2, S.IsTate W := b
     exact ((ρ σ).charpoly_map PadicInt.Coe.ringHom).trans (by simp [charpoly_fin_two, t, d])
   · exact Example.norm_root (a := frobeniusTrace W p) (mod_cast hasse hp h2 hΔ) (by simpa using (mem_aroots.1 h).2)
 
-theorem System.IsTate.infinite {S : System ℓ 2} (h : S.IsTate W) : {z | ∃ p, S.Good p ∧ z ∈ S.angles p}.Infinite := by
-  have inf : {p | S.Good p ∧ frobeniusTrace W p ≠ 0}.Infinite := Nat.frequently_atTop_iff_infinite.1 <|
-    ((frequently_frobenius ((map_continuous S.ρ).matrix_trace.continuousAt.eventually_ne (y := 0) (by simp))).and_eventually S.pure).mono
-      fun p ⟨⟨hp, σ, ne, hσ⟩, g⟩ => ⟨g hp, fun e => ne (by simp [trace_eq_neg_charpoly_coeff, (g hp).charpoly hσ, h.χ, e])⟩
-  refine .of_image (fun z : ℂ => (z + z⁻¹) ^ 2) (Set.infinite_of_injOn_mapsTo (f := fun p : ℕ => (frobeniusTrace W p : ℂ) ^ 2 / p) ?_ ?_ inf)
-  · rintro p ⟨⟨hp, -⟩, a⟩ q ⟨⟨hq, -⟩, b⟩ e
-    have e : frobeniusTrace W p ^ 2 * q = frobeniusTrace W q ^ 2 * p :=
-      mod_cast (div_eq_div_iff (Nat.cast_ne_zero.2 hp.ne_zero) (Nat.cast_ne_zero.2 hq.ne_zero)).1 e
-    by_contra ne
-    have := congrArg (·.natAbs.factorization p) e
-    simp [Int.natAbs_mul, Nat.factorization_mul, a, b, hp.ne_zero, hq.ne_zero, hp.factorization, hq.factorization, ne] at this
-    omega
-  rintro p ⟨g, -⟩
-  have d : (S.χ p).degree = 2 := by rw [h.χ]; compute_degree!
-  obtain ⟨z, hz⟩ := IsAlgClosed.exists_aeval_eq_zero ℂ _ (d.trans_ne (by decide))
-  refine ⟨_, ⟨p, g, Multiset.mem_map_of_mem _ (mem_aroots.2 ⟨fun e => by simp [e] at d, hz⟩)⟩, ?_⟩
-  have p0 : (p : ℂ) ≠ 0 := mod_cast g.prime.ne_zero
-  have : (((p : ℝ) ^ S.β : ℝ) : ℂ) ^ 2 = p := by rw [h.β, ← Real.sqrt_eq_rpow]; exact mod_cast Real.sq_sqrt p.cast_nonneg
-  simp [h.χ] at hz
-  dsimp only
-  generalize (((p : ℝ) ^ S.β : ℝ) : ℂ) = s at this
-  rw [← this] at hz p0 ⊢
-  rw [← div_pow]
-  congr 1
-  clear * - hz p0
-  grind
-
 end GaussianFoundations.Motives

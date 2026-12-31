@@ -95,7 +95,6 @@ theorem iwasawa_GL (g : GL (Fin n) (Fv F v)) :
   have e2 : t = tμ n v μ * k' := e' ▸ Units.ext hd
   refine ⟨ν, μ, k' * k⁻¹, mul_mem hk' (inv_mem hk), upperUni_iff.1 hν, ?_⟩
   rw [← mul_assoc, mul_assoc ν, ← e2, Units.ext e, mul_inv_cancel_right]
-theorem iwasawaDecompositionGL_holds (F : Type) [Field F] [NumberField F] (n : ℕ) : IwasawaDecompositionGL F n := fun _ g => iwasawa_GL g
 theorem norm_det_K {ι : Type} [Fintype ι] [DecidableEq ι] {k : GL ι (Fv F v)} (hk : k ∈ IntegralGLSubgroup v ι) :
     ‖k.val.det‖ = 1 := norm_det_integralGLSubgroup hk
 theorem norm_det_tμ (μ : Fin n → ℤ) : ‖(tμ n v μ).val.det‖ = qv v ^ (-∑ i, μ i) := by
@@ -194,10 +193,6 @@ theorem integral_of_map {V : Type} [TopologicalSpace V] [MeasurableSpace V] [Bor
     (f : V → ℂ) : ∫ x, f (e x) ∂μ = c * ∫ x, f x ∂μ := by
   rw [← e.measurableEmbedding.integral_map, h, integral_smul_measure, ENNReal.toReal_ofReal hc,
     Complex.real_smul]
-theorem lintegral_of_map {V : Type} [TopologicalSpace V] [MeasurableSpace V] [BorelSpace V]
-    {μ : Measure V} (e : V ≃ₜ V) {c : ℝ≥0∞} (h : μ.map e = c • μ)
-    (f : V → ℝ≥0∞) : ∫⁻ x, f (e x) ∂μ = c * ∫⁻ x, f x ∂μ := by
-  rw [← e.measurableEmbedding.lintegral_map, h, lintegral_smul_measure, smul_eq_mul]
 theorem integral_char_zero (χ : AddChar V Circle) {B : Set V} {y : V}
     (hB : ∀ x, y + x ∈ B ↔ x ∈ B) (h : χ y ≠ 1) : ∫ x in B, (χ x : ℂ) ∂μ = 0 := by
   have h1 := (measurePreserving_add_left μ y).setIntegral_preimage_emb
@@ -464,75 +459,6 @@ theorem vec_integral_vecMul (μ : Measure (Fin n → Fv F v)) [μ.IsAddHaarMeasu
     (a : GL (Fin n) (Fv F v)) (f : (Fin n → Fv F v) → ℂ) :
     ∫ x, f (x ᵥ* a.val) ∂μ = (‖a.val.det‖⁻¹ : ℝ) * ∫ x, f x ∂μ :=
   integral_of_map (vecMulH a) (by positivity) (vec_map_vecMul μ a) f
-theorem vec_lintegral_vecMul (μ : Measure (Fin n → Fv F v)) [μ.IsAddHaarMeasure]
-    (a : GL (Fin n) (Fv F v)) (f : (Fin n → Fv F v) → ℝ≥0∞) :
-    ∫⁻ x, f (x ᵥ* a.val) ∂μ = ENNReal.ofReal ‖a.val.det‖⁻¹ * ∫⁻ x, f x ∂μ :=
-  lintegral_of_map (vecMulH a) (vec_map_vecMul μ a) f
-def symmetricCoordEquiv (n : ℕ) (A : Type) [CommRing A] : (Sym2 (Fin n) → A) ≃+ Sym n A where
-  toFun f := ⟨of fun i j => f s(i, j), IsSymm.ext fun i j => by simp [Sym2.eq_swap]⟩
-  invFun b := Sym2.lift ⟨fun i j => b.1 i j, fun i j => (IsSymm.apply b.2 i j).symm⟩
-  left_inv f := by funext p; induction p using Sym2.ind; rfl
-  right_inv b := rfl
-  map_add' _ _ := rfl
-theorem symmetricCoordEquiv_apply {A : Type} [CommRing A] (f : Sym2 (Fin n) → A) (i j) :
-    (symmetricCoordEquiv n A f).1 i j = f s(i, j) := rfl
-theorem continuous_symmetricCoordEquiv {A : Type} [CommRing A] [TopologicalSpace A] : Continuous (symmetricCoordEquiv n A) :=
-  Continuous.subtype_mk (continuous_matrix fun i j => continuous_apply s(i, j)) _
-theorem continuous_symmetricCoordEquiv_symm {A : Type} [CommRing A] [TopologicalSpace A] : Continuous (symmetricCoordEquiv n A).symm :=
-  continuous_pi fun p => by
-    induction p using Sym2.ind with
-    | h i j => exact continuous_subtype_val.matrix_elem i j
-theorem map_symmetricCoordEquiv_pi_ball (k : ℤ) : (Measure.pi fun _ => localFieldHaar v).map (symmetricCoordEquiv n (Fv F v))
-    {b | ∀ i j, ‖b.1 i j‖ ≤ qv v ^ k} = ENNReal.ofReal (qv v ^ ((n * (n + 1) / 2 : ℕ) * k)) := by
-  have hm : MeasurableSet {b : Sym n (Fv F v) | ∀ i j, ‖b.1 i j‖ ≤ qv v ^ k} := by
-    simp only [Set.ofPred_forall]
-    exact (isClosed_iInter fun i => isClosed_iInter fun j =>
-      isClosed_le (continuous_subtype_val.matrix_elem i j).norm continuous_const).measurableSet
-  have e : symmetricCoordEquiv n (Fv F v) ⁻¹' {b | ∀ i j, ‖b.1 i j‖ ≤ qv v ^ k} = {x | ∀ p, ‖x p‖ ≤ qv v ^ k} :=
-    Set.ext fun x => ⟨fun h p => Sym2.ind (fun i j => h i j) p, fun h i j => h _⟩
-  rw [map_apply continuous_symmetricCoordEquiv.measurable hm, e, pi_box fun _ => k]
-  simp [Sym2.card, Nat.choose_two_right, mul_comm]
-theorem symmetricVolume_eq_map_pi : volU n v = (Measure.pi fun _ => localFieldHaar v).map (symmetricCoordEquiv n (Fv F v)) := by
-  have := (symmetricCoordEquiv n (Fv F v)).isAddHaarMeasure_map (Measure.pi fun _ => localFieldHaar v) continuous_symmetricCoordEquiv continuous_symmetricCoordEquiv_symm
-  have h : (Measure.pi fun _ => localFieldHaar v).map (symmetricCoordEquiv n (Fv F v)) {b | IsIntegralMatrix₃ v b.1} = 1 := by
-    have := map_symmetricCoordEquiv_pi_ball (n := n) (v := v) 0
-    rwa [mul_zero, zpow_zero, ENNReal.ofReal_one] at this
-  exact addHaar_unique _ _ (symmetricVolume_integral_eq_one.trans h.symm) (by simp [h]) (by simp [h])
-theorem symmetricVolume_ball (k : ℤ) : volU n v {b | ∀ i j, ‖b.1 i j‖ ≤ qv v ^ k} =
-    ENNReal.ofReal (qv v ^ ((n * (n + 1) / 2 : ℕ) * k)) := by rw [symmetricVolume_eq_map_pi, map_symmetricCoordEquiv_pi_ball]
-theorem continuous_symmetricCongruence (a : Matrix (Fin n) (Fin n) (Fv F v)) : Continuous (symCongruence a) :=
-  Continuous.subtype_mk ((continuous_const.matrix_mul continuous_subtype_val).matrix_mul
-    continuous_const) _
-theorem addHaar_map_symmetricCongruence (μ : Measure (Sym n (Fv F v))) [μ.IsAddHaarMeasure] (a : GL (Fin n) (Fv F v)) :
-    μ.map (symCongruence a.val) = ENNReal.ofReal (‖a.val.det‖ ^ (n + 1))⁻¹ • μ := by
-  have := gl_scale μ (fun g => AddMonoidHom.mk' (symCongruence g.val) fun b b' => Subtype.ext (by
-      simp [Matrix.mul_add, Matrix.add_mul]))
-    (fun g => continuous_symmetricCongruence _) (fun x => Subtype.ext (by simp))
-    (fun g h x => by simp [symCongruence_symCongruence]) symInt_open.measurableSet
-    (symInt_open.measure_ne_zero μ ⟨0, fun i j => by simp⟩) symInt_compact.measure_lt_top.ne
-    (fun k hk x hx => ((mem_integralGLSubgroup.1 hk).1.mul hx).mul (mem_integralGLSubgroup.1 hk).1.transpose) (n + 1) (by
-      obtain ⟨c, -, rfl⟩ := addHaar_eq_smul μ (volU n v)
-      have e : symCongruence (tμ n v fun _ => 1).val ⁻¹' {b | IsIntegralMatrix₃ v b.1} =
-          {b | ∀ i j, ‖b.1 i j‖ ≤ qv v ^ (2 : ℤ)} := by
-        ext b
-        refine forall₂_congr fun i j => ?_
-        have q := residueCard_pos₃ v
-        rw [symCongruence_val, tμ, diagonalGL_val, diagonal_transpose, mul_diagonal, diagonal_mul, norm_mul, norm_mul,
-          norm_unif_zpow, mul_right_comm, ← zpow_add₀ q.ne', ← neg_add, _root_.zpow_neg,
-          inv_mul_le_iff₀ (zpow_pos q _), mul_one, one_add_one_eq_two]
-      have e2 : ((n * (n + 1) / 2 : ℕ) : ℤ) * 2 = n * (n + 1) := by
-        exact_mod_cast Nat.div_mul_cancel (Nat.even_mul_succ_self n).two_dvd
-      simp only [AddMonoidHom.mk'_apply, Measure.smul_apply, symmetricVolume_integral_eq_one]
-      change c • volU n v (symCongruence _ ⁻¹' _) = _
-      rw [e, symmetricVolume_ball, e2]; simp [ENNReal.smul_def, mul_comm]) a
-  rw [← zpow_natCast]; push_cast; exact this
-def symCongruenceHomeomorph (a : GL (Fin n) (Fv F v)) : Sym n (Fv F v) ≃ₜ Sym n (Fv F v) where
-  toFun := symCongruence a.val
-  invFun := symCongruence (a⁻¹).val
-  left_inv b := by rw [symCongruence_symCongruence]; exact Subtype.ext (by simp)
-  right_inv b := by rw [symCongruence_symCongruence]; exact Subtype.ext (by simp)
-  continuous_toFun := continuous_symmetricCongruence _
-  continuous_invFun := continuous_symmetricCongruence _
 end SymplecticTransfer
 end
 end

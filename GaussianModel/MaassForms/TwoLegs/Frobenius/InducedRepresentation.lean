@@ -58,17 +58,6 @@ theorem exists_small {M} (n : M ≠ 0) : ∃ V ∈ 𝓝 (1 : Z), ∀ I : Subgrou
 
 def Adapted (χ : Cl F →ₜ* Circle) : Prop := ∀ t c, (Z.real t, c) ∈ A.rel → χ c = 1
 
-theorem exists_adapted (k : ∀ u ∈ units F ℓ, χ u = 1) : ∃ η, Adapted A η ∧ ∀ c, pos c = 0 → η c = χ c := by
-  choose c r using fun t => A.mem_group.1 (real_mem_group A t)
-  have eq {t d} (h : (Z.real t, d) ∈ A.rel) : χ (c t) = χ d := div_eq_one.1 (by simpa using k _ (div_mem_units A (r t) h))
-  obtain ⟨l, e⟩ := exists_linear ⟨fun t : ℝ => χ (c t), (eq (d := 1) (by rw [Z.real_zero]; exact one_mem _)).trans (map_one χ),
-    fun s t => (eq (by rw [Z.real_add]; exact mul_mem (r s) (r t))).trans (map_mul χ (c s) (c t))⟩ (continuous_iff_continuousAt.2 fun t V n =>
-      ((Z.continuous_real.tendsto t).eventually (eventually_rel A χ k (r t) n)).mono fun s ⟨d, h, m⟩ => show χ (c s) ∈ V from eq h ▸ m)
-  have apply d : (χ * normChar F (-l 1)) d = χ d * Circle.exp (-l 1 * pos d) := rfl
-  refine ⟨χ * normChar F (-l 1), fun t d h => ?_, fun d z => by rw [apply, z]; simp⟩
-  rw [apply, ← A.pos_eq h, ← eq h, show χ (c t) = _ from e t, show l t = t * l 1 by simpa using l.map_smul t 1, ← Circle.exp_add]
-  simp [mul_comm]
-
 open Classical in
 def value (P : Cl F → ℂ) (z : Z) : ℂ := if h : ∃ c, (z, c) ∈ A.rel then P h.choose else 0
 

@@ -92,7 +92,6 @@ theorem up_fin {α : Type} (S : Finset α) (N : α → Fld) (h : ∀ a ∈ S, Fi
 end TotallyRealModularity.NumberFieldModelTransfer
 namespace TotallyRealModularity
 open NumberFieldModelTransfer
-theorem formTOf : FormTOf := NumberFieldModelTransfer.formT0
 theorem mdlEx : NumberFieldModelExists := NumberFieldModelTransfer.numberFieldModelExists_holds
 theorem potOf : UniformUnramifiedFieldImplication := by
   intro sh l _ F r l2 fF sp rs od

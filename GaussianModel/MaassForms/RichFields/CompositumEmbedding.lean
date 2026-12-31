@@ -8,17 +8,6 @@ variable {K Ω Ω' : Lin} {ι : Type} [Finite ι] {G Γ : Type*} {s : G → Type
 section
 variable [Sited K] [Sited Ω] [Sited Ω'] {k F : SubField Ω} {j : PartialFieldEmb k Ω'} {A : ∀ g, Ω.Sub (s g)} {A' : ∀ g, Ω'.Sub (s g)}
 
-theorem Specialises.le_rk_inf (h : Specialises j A A') (g) {C} (c : k C) : rk (A g ⊓ C) ≤ rk (A' g ⊓ j C) := by
-  have e {L : Lin} (X Y : L.Sub (s g)) : X.prod X ⊓ Y.prod ⊥ = (X ⊓ Y).prod (⊥ : L.Sub (s g)) := rel_ext (by aesop)
-  simpa only [j.map_prod c k.bot, j.map_bot, perm_one, e, rk_prod, rk_bot, add_zero] using h.le_prod 1 1 g g (k.prod c k.bot)
-
-theorem Specialises.trans' {B : ∀ g, Ω.Sub (s g)} (h : Specialises (.refl k) B A) (h' : Specialises j A A') : Specialises j B A' :=
-  h.trans h' fun _ c => ⟨c, rfl⟩
-
-theorem SameType.transfer_iff [Complete K] {i : SitedFieldEmbedding K Ω} {i' : SitedFieldEmbedding K Ω'} : SameType (i.transfer i') A A' ↔
-    ∀ ⦃α : Type⦄ [Finite α] (p : α → Perm Site) (g : α → G) (C), rk (blockOf A' p g ⊓ i' C) = rk (blockOf A p g ⊓ i C) :=
-  ⟨fun h _ _ p g C => by simpa using h p g _ (i.range_self C), by rintro h _ _ p g _ ⟨C, -, rfl⟩; simpa using h p g C⟩
-
 theorem PPoint.Over.extends [Complete K] {x : PPoint F Ω'} {i : SitedFieldEmbedding K Ω} {i' : SitedFieldEmbedding K Ω'} (e : x.Over i i') : x.Extends (i.transfer i') :=
   ⟨i.range_le.2 fun _ _ => e.mem, by rintro _ _ _ ⟨C, -, rfl⟩; simpa using e.eq C⟩
 

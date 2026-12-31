@@ -83,8 +83,6 @@ theorem exists_between [Complete L] {Y : L.Sub ι} (h : IndepOver S X Y) (l : X 
 end IndepOver
 
 @[simp] theorem indepOver_empty : IndepOver ∅ X Y ↔ Indep X Y := by simp [IndepOver, Indep]
-theorem _root_.GaussianFoundations.Indep.indepOver (h : Indep X Y) : IndepOver S X Y := (indepOver_empty.2 h).mono (by simp)
-
 def ApartOver (S : Set Site) (Y : L.Sub κ) : Class L where
   Mem X := IndepOver S X Y
   top := .of_left (by simp)
@@ -145,10 +143,6 @@ theorem eventually_excessOver_eq_exc_perm (X Y : L.Sub ι) : ∀ᶠ g in freshPe
   rw [← b.symm.excOver_eq hS, excessOver₂_perm_left hS a]
 
 private theorem of_fresh {p : Prop} (h : ∀ᶠ _ in freshPerms S, p) : p := (exists_freshPerm hS h).choose_spec.2
-
-theorem excessOver₂_swap (X Y : L.Sub ι) : excessOver₂ S Y X = excessOver₂ S X Y + rk Y - rk X := of_fresh hS <| by
-  filter_upwards [eventually_excessOver₂ hS X Y, eventually_excessOver_eq_exc_perm hS Y X] with g a b
-  rw [a, b, excess_swap₂ X, Emb.rk_eq]
 
 theorem excess_le_excOver_add (X Y Z : L.Sub ι) : exc X Z ≤ excessOver₂ S X Y + excessOver₂ S Y Z := of_fresh hS <| by
   filter_upwards [eventually_excessOver₂ hS X Y, eventually_excessOver_eq_exc_perm hS Y Z] with g a b

@@ -192,13 +192,10 @@ theorem RapidDecayWithFourier.inv (h : RapidDecayWithFourier Φ) : FT (FT Φ) = 
 theorem RapidDecayWithFourier.ft (h : RapidDecayWithFourier Φ) : RapidDecayWithFourier (FT Φ) := ⟨h.2, h.inv ▸ h.1.neg⟩
 theorem RapidDecayWithFourier.act (h : RapidDecayWithFourier Φ) (g : GA K ι) : RapidDecayWithFourier fun x => Φ (act x g) :=
   ⟨h.1.act g, by rw [funext (fourier_comp_act Φ g)]; exact (h.2.act _).smul _⟩
-theorem fourier_const_mul₂ (Φ : AdelicRowVector K ι → ℂ) (a : ℂ) : FT (fun x => a * Φ x) = fun y => a * FT Φ y := funext fun y => by
-  simp only [FT, mul_assoc, integral_const_mul]
 theorem adelicFourierTransform_add {Ψ} (h : Integrable Φ (μV K ι)) (h' : Integrable Ψ (μV K ι)) : FT (Φ + Ψ) = FT Φ + FT Ψ := funext fun y => by
   have k : ∀ f : AdelicRowVector K ι → ℂ, Integrable f (μV K ι) → Integrable (fun x => f x * χK K (x ⬝ᵥ y)) (μV K ι) := fun f hf =>
     hf.mul_bdd (c := 1) (χ_cont continuous_id continuous_const).aestronglyMeasurable (.of_forall fun x => (psK.nrm _).le)
   simp only [FT, Pi.add_apply, add_mul, integral_add (k _ h) (k _ h')]
-theorem RapidDecayWithFourier.smul (h : RapidDecayWithFourier Φ) (a : ℂ) : RapidDecayWithFourier fun x => a * Φ x := ⟨h.1.smul a, fourier_const_mul₂ Φ a ▸ h.2.smul a⟩
 theorem RapidDecayWithFourier.add {Ψ} (h : RapidDecayWithFourier Φ) (h' : RapidDecayWithFourier Ψ) : RapidDecayWithFourier (Φ + Ψ) := ⟨h.1.add h'.1, adelicFourierTransform_add h.1.int h'.1.int ▸ h.2.add h'.2⟩
 theorem RapidDecayWithFourier.poisson (h : RapidDecayWithFourier Φ) (g : GA K ι) :
     ∑' ξ, Φ (RankinSelbergTheory.act (rv ξ) g) = (ad g : ℂ)⁻¹ * ∑' ξ, FT Φ (RankinSelbergTheory.act (rv ξ) (iT g)) :=

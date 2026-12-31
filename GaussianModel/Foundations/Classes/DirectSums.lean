@@ -96,7 +96,6 @@ theorem map_copair_prod (f : Mat ι μ) (g : Mat κ μ) : (X.prod Y).map (f.copa
   simp only [prod_eq_sup, map_sup, map_map]; congr 2 <;> ext <;> simp
 theorem prod_map (f : Mat ι ι') (g : Mat κ κ') : (X.map f).prod (Y.map g) = (X.prod Y).map (f.prod g) := by
   simp only [prod_eq_sup, map_sup, map_map]; congr 2 <;> ext <;> simp
-theorem prod_comm : (X.prod Y).reindex (.sumComm ι κ) = Y.prod X := by ext; simp [and_comm]
 theorem inf_eq_comap : X ⊓ X' = (X.prod X').comap (.pair 1 1) := by ext; simp
 variable {X X' Y Y'}
 @[gcongr] theorem prod_mono (h : X ≤ X') (h' : Y ≤ Y') : X.prod Y ≤ X'.prod Y' := by unfold prod; gcongr

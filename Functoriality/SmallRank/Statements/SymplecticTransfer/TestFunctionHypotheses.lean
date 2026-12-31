@@ -104,26 +104,7 @@ def IsGenericAtExceptionalPlaces (ψ : GlobalAddCharacter F S0) (m : SymplecticM
   ∀ v : S0, ∃ lam : (σ0.fin v).E →ₗ[ℂ] ℂ, (∃ u, (σ0.fin v).IsKFiniteVector (Kv n v.1) u ∧ lam u ≠ 0) ∧
     ∀ x ∈ unipotentRadicalSp (wtB n) (Fv F v.1), ∀ u, (σ0.fin v).IsKFiniteVector (Kv n v.1) u →
       lam ((σ0.fin v).ρ x u) = (ψ.ψS v (genericCharacterArg 2⁻¹ x) : ℂ)⁻¹ * lam u
-structure TestVec (σ0 : Sigma0 F S0 n κ) where
-  u : ∀ w, (σ0.re w).E
-  u' : ∀ w, (σ0.re w).E
-  hu : ∀ w, (σ0.re w).IsKFiniteVector (Kre n) (u w) ∧ (σ0.re w).IsKFiniteVector (Kre n) (u' w)
-  x : ∀ v, (σ0.fin v).E
-  x' : ∀ v, (σ0.fin v).E
-  hx : ∀ v, (σ0.fin v).IsKFiniteVector (Kv n v.1) (x v) ∧ (σ0.fin v).IsKFiniteVector (Kv n v.1) (x' v)
 def haarAny (H : Type) [Group H] [TopologicalSpace H] [MeasurableSpace H] : Measure H :=
   Classical.epsilon fun μ : Measure H => μ.IsHaarMeasure
 variable {σ0 : Sigma0 F S0 n κ}
-open Classical in
-def TestVec.wre (t : TestVec σ0) (ψ : GlobalAddCharacter F S0) (w : InfinitePlace F) (g : Mat n ℝ) : ℂ :=
-  if h : g ∈ Sp n ℝ then ∫ a : unipotentRadicalSp (wtB n) ℝ, starRingEnd ℂ ((σ0.re w).co (t.u w) (t.u' w)
-    (a.1 * ⟨g, h⟩)) * (ψ.re w (genericCharacterArg 2⁻¹ a.1))⁻¹ ∂haarAny _ else 0
-open Classical in
-def TestVec.wS (t : TestVec σ0) (ψ : GlobalAddCharacter F S0) (v : S0) (g : Mat n (Fv F v.1)) : ℂ :=
-  if h : g ∈ Sp n (Fv F v.1) then ∫ a : unipotentRadicalSp (wtB n) (Fv F v.1), starRingEnd ℂ ((σ0.fin v).co (t.x v)
-    (t.x' v) (a.1 * ⟨g, h⟩)) * (ψ.ψS v (genericCharacterArg 2⁻¹ a.1) : ℂ)⁻¹ ∂haarAny _ else 0
-def TestVec.mR (t : TestVec σ0) (g : SAdicSymplecticGroup F S0 n) : ℂ := starRingEnd ℂ
-  ((∏ w, (σ0.re w).co (t.u w) (t.u' w) (g.1 w)) * ∏ v, (σ0.fin v).co (t.x v) (t.x' v) (g.2 v))
-def TestVec.app (t : TestVec σ0) (φ : GA F S0 n → ℂ) (g : GA F S0 n) : ℂ :=
-  ∫ x, t.mR x * φ (g * (x, 1)) ∂haarAny (SAdicSymplecticGroup F S0 n)
 end SymplecticTransfer

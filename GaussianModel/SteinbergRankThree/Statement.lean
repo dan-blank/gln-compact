@@ -87,8 +87,4 @@ end Eigenform
 
 def IsRational : Prop := v.asIdeal.absNorm.Prime ∧ (v.asIdeal.absNorm : 𝓞 E) ∉ v.asIdeal ^ 2
 
-def Claims : Prop := ∀ (E D : Type) [Field E] [NumberField E] [IsTotallyReal E] [IsGalois ℚ E] [DivisionRing D] [Algebra E D]
-  [Algebra.IsCentral E D], Module.finrank E D = 9 → ∀ (f : Eigenform E D) (v), IsRational v → f.Steinberg v → ¬f.Degenerate →
-    f.Riemann ∧ f.Ramanujan
-
 end SteinbergRankThree.Statement

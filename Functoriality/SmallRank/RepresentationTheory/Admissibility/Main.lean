@@ -1,11 +1,11 @@
 import Functoriality.SmallRank.RepresentationTheory.Admissibility.PolynomialIdentity
-import Functoriality.SmallRank.HarmonicAnalysis.HarishChandraXi.LowerBound
+import Functoriality.SmallRank.RealGroups.Symplectic.KostantConvexity
+import Functoriality.SmallRank.Assembly.AutomorphicComparison.LocalStatement
 open Set Filter Topology Function MeasureTheory Matrix
 set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis
 open SymplecticTransfer WhittakerFunctionals AdelicSymplecticBasics HarishChandraAdmissibility
-theorem xiLow (n : ℕ) : AutomorphicComparison.XiLow n := HarishChandraAdmissibility.xiLow n
 def Adm (G : Type) [Group G] [TopologicalSpace G] (K : Subgroup G) : Prop := ∀ σ : URep G,
   (∀ [MeasurableSpace K] [BorelSpace K] (κ : Measure K), κ.IsHaarMeasure → ∀ e : K → ℂ, Continuous e →
     FiniteDimensional ℂ (Submodule.span ℂ (range fun p : K × K => fun k => e (p.1 * k * p.2))) →
@@ -51,7 +51,4 @@ open Classical in
 theorem fixed_symplectic_real_pi (n : ℕ) : Fix (W → Sp n ℝ) (Subgroup.pi univ fun _ => Kre n) fun g w i j => (g w).val i j :=
   fix_of (IwasawaMatrixGroup.pi fun _ => symplecticMatrixGroup n) _ _ blk_smooth fun _ => rfl
 variable (ι : Type) [Fintype ι] [DecidableEq ι]
-open Classical in
-theorem fixing_testFunction_pi_GL : Fix (W → GL ι ℝ) (Subgroup.pi univ fun _ => RealOrthogonalSubgroup ι) fun g w i j => (g w).val i j :=
-  fix_of (IwasawaMatrixGroup.pi fun _ => generalLinearMatrixGroup ι) _ _ blk_smooth fun _ => rfl
 end LocalHarmonicAnalysis

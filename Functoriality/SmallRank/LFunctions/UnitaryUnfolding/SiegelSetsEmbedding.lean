@@ -1,6 +1,5 @@
 import Functoriality.SmallRank.AutomorphicForms.UnitaryWhittaker.FlathStatements
 import Functoriality.SmallRank.Adeles.UnitaryGroups.Basic
-import Functoriality.SmallRank.AutomorphicForms.GenuineSections.LatticeCoverIntegrals
 import Functoriality.SmallRank.AutomorphicForms.PoincareSeries.MinkowskiPairingBruhat
 import Functoriality.SmallRank.LFunctions.UnitaryUnfolding.FourierExpansionStatement
 import Functoriality.SmallRank.Adeles.ThetaSums.MellinTransforms

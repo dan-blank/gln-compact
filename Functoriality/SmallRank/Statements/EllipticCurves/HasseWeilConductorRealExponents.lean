@@ -11,6 +11,4 @@ def HasseWeilCond' : Prop := ∃ (L Λ : ℂ → ℂ) (f : IsDedekindDomain.Heig
   (∀ s : ℂ, 3 / 2 < s.re → L s = W.LSeries s) ∧
   (∀ s : ℂ, 0 < s.re → Λ s = (((discr F).natAbs ^ 2 * ∏ᶠ v, (q v : ℝ) ^ f v : ℝ) : ℂ) ^ (s / 2) *
     Gammaℂ s ^ Module.finrank ℚ F * L s) ∧ ∀ s, Λ (2 - s) = w * Λ s
-def HasseWeilConductorAwaySix : Prop := ∀ (F : Type) [Field F] [NumberField F] [IsTotallyReal F] (W : WeierstrassCurve F) [W.IsElliptic],
-  HasseWeilCond' W
 end TotallyRealModularity

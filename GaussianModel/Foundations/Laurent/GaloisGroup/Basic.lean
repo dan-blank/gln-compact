@@ -150,9 +150,6 @@ theorem exists_central (h : Y.Connected) {m n} (i : Y.IsIso Y' m) (j : Y.IsIso Y
   obtain ⟨P, x, y⟩ := (Apart.labels (by apart : u a ⫫ u' b)).exists_pair
   rw [Label.image_map, ← Link.image_apply, ← Link.image_apply, p, q]; simp [ab, ← x, ← y, mul_assoc, c _⁻¹]
 
-theorem isIso_unique (h : Y.Connected) (z : Subgroup.center G = ⊥) {m n} (i : Y.IsIso Y' m) (j : Y.IsIso Y' n) : m = n :=
-  Link.ext (by simpa [z] using h.exists_central j i)
-
 end Connected
 end Cover
 end GaussianFoundations.Laurent

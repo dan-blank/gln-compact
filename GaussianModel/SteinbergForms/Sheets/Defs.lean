@@ -54,9 +54,6 @@ def holo (k : ℕ) : Subring (Cl → Bop K) := .closure {a | (∃ c : Bop K, ‖
 
 theorem const_mem_holo {c : Bop K} (h : ‖c‖ ≤ 1) : (fun _ => c) ∈ holo K k := Subring.subset_closure (.inl ⟨c, h, rfl⟩)
 
-theorem IsSlowPoly.mem_holo {α : σ → Type} [∀ i, Fintype (α i)] {m} (h : IsSlowPoly k m) (R : Chart α) :
-    (fun z => ordOp K R fun i => (m i).map (eval z)) ∈ holo K k := Subring.subset_closure (.inr ⟨α, _, R, m, h, rfl⟩)
-
 theorem holo_le_terms {a : Cl → Bop K} (h : a ∈ holo K k) : (fun z : disc k => a z.1) ∈ terms (disc k) K := by
   have key (s : Set Cl) (G : Set (Cl → Bop K)) (g : ∀ b ∈ G, (fun z : s => b z.1) ∈ terms s K) (h : a ∈ Subring.closure G) : (fun z : s => a z.1) ∈ terms s K :=
     restrict_closure (terms s K) Subtype.val g h
@@ -116,8 +113,6 @@ def sample : Form K →+* terms (ℕ × P.J) K where
   map_mul' _ _ := rfl
   map_add' _ _ := rfl
 
-theorem sample_apply (a : Form K) (i) : (F.sample a).1 i = (a i.1).1 (level i.1 (F.pt i)) := rfl
-
 def value : Form K →+* Bop P.V.K := (limOp P.V).comp F.sample
 
 def field : SubField P.V.K := P.diag.range ⊔ ⨆ a, .single (Bop.val (F.value a)).graph
@@ -143,9 +138,5 @@ structure Sheet (N : Cover Θ Z) (e : Maass.PPoint N.field K) (φ : Z) (𝒦 : U
     distMod (c * M) (leg F X) (P.diag (e X)) ≤ ε
   order {ι : Type} [Finite ι] {X : L.Sub ι} (Y : K.Sub ι) : N.field X → ∀ ε > 0, ∃ C > 0, ∀ᶠ M in atTop, ∀ (P : Power K 𝒦) (F : Fibre P),
     F.OnCircle M → exc (leg F X) (P.diag Y) ≤ excMod (C * M) (leg F X) (P.diag Y) + ε
-
-def Sheet.NearConstant {N : Cover Θ Z} {e : Maass.PPoint N.field K} {φ} (x : Sheet N e φ 𝒦) (X : L.Sub Unit) (ε : ℝ) : Prop :=
-  ∃ (c d : Bop K) (hc : ‖c‖ ≤ 1) (hd : ‖d‖ < 1) (b : Form K), c.lattice = lat (e X) ∧ ∀ (P : Power K 𝒦) (F : Fibre P),
-    exc (Bop.val (F.value (.const c hc + .const d hd.le * b))).range (x.leg F X) ≤ ε
 
 end SteinbergForms.Sheets

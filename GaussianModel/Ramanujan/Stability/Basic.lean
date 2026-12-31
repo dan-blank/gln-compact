@@ -129,15 +129,10 @@ theorem of_iso (h : σ.Upper θ A) (e : A ≅ B) : σ.Upper θ B := h.retract e.
 theorem shift (h : σ.Upper a E) (n : ℤ) (l : θ + n * π ≤ a := by angles) : σ.Upper θ (E⟦n⟧) := fun A k => by
   simpa using (Perp.shift_iff (-n)).1 ((h _ (k.shift (-n))).of_iso (FinPart.shiftIso A (-n)) (.refl _))
 
-theorem of_shift {n : ℤ} (h : σ.Upper a (E⟦n⟧)) (l : θ ≤ a + n * π := by angles) : σ.Upper θ E := (h.shift (-n)).of_iso (shiftShiftNeg E n)
-
 theorem of_isLimit {ι : Type*} {A : ι → D} (h : ∀ j, σ.Upper θ (A j)) {p : ∀ j, B ⟶ A j} (c : IsLimit (Fan.mk B p)) : σ.Upper θ B :=
   fun A k _ => c.hom_ext fun j => (h j.as A k _).trans (h j.as A k _).symm
 
 theorem pi {ι : Type*} {A : ι → D} [HasProduct A] (h : ∀ j, σ.Upper θ (A j)) : σ.Upper θ (∏ᶜ A) := .of_isLimit h (productIsProduct A)
-
-theorem biproduct {ι : Type*} {A : ι → D} [HasBiproduct A] (h : ∀ j, σ.Upper θ (A j)) : σ.Upper θ (⨁ A) :=
-  (pi h).of_iso (biproduct.isoProduct A).symm
 
 end Upper
 

@@ -112,9 +112,6 @@ variable [TopologicalSpace T] {Y Z : T → K.Mod ι} {V : T → K.Mod κ} {R : T
 theorem continuous_len (y : Continuous Y) (z : Continuous Z) (w : ∀ n, Y n ≲ Z n := by within) : Continuous fun n => len (Y n) (Z n) :=
   continuous_iff_continuousAt.2 fun n => (y.tendsto n).len (z.tendsto n) (w n)
 
-theorem continuousOn_len {P : Set T} (y : ContinuousOn Y P) (z : ContinuousOn Z P) (w : ∀ n ∈ P, Y n ≲ Z n := by within) :
-    ContinuousOn (fun n => len (Y n) (Z n)) P := fun n m => Tendsto.len (y n m) (z n m) (w n m)
-
 @[fun_prop] theorem continuous_mod_prod (y : Continuous Y) (v : Continuous V) : Continuous fun n => (Y n).prod (V n) := by unfold Lin.Sub.prod; fun_prop
 @[fun_prop] theorem continuous_mod_reindex (e : ι ≃ κ) : Continuous fun Y : K.Mod ι => Y.reindex e := continuous_mod_comap _
 

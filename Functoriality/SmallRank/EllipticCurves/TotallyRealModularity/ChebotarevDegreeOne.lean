@@ -508,30 +508,6 @@ theorem over_iff (σ : K ≃+* k) {u : HeightOneSpectrum (𝓞 k)} {v : HeightOn
     (hz : (z : Qb) = ((algebraMap k Qb).comp (σ : K →+* k)) x) : z ∈ P ↔ x ∈ v.asIdeal := by
   have e : z = algebraMap (𝓞 k) Zb (RingOfIntegers.mapRingHom (σ : K →+* k) x) := RingOfIntegers.ext hz
   rw [hv, ← ho, e]; rfl
-theorem place_data (hBr : EllipticTateModule.T.MinimalModelComparison) (hG : EllipticTateModule.T.GoodReductionBasics) (W : WeierstrassCurve K) (hΔ : W.Δ ≠ 0) (σ : K ≃+* k) {A : Isob k}
-    (hg : ∀ P hP a, GoodAt k (W.map ((algebraMap k Qb).comp (σ : K →+* k))) P a → AutomorphicTensorProduct.SphI A (PolarisedDeformation.pt k P hP).v ∧
-      ∃ α β : ℂ, AutomorphicTensorProduct.satI A (PolarisedDeformation.pt k P hP).v = {α, β} ∧ α * β = 1 ∧ (√(normOfPlaceUnder k P) : ℝ) * (α + β) = a)
-    {u : HeightOneSpectrum (𝓞 k)} {v : HeightOneSpectrum (𝓞 K)}
-    (hv : ∀ x, x ∈ v.asIdeal ↔ RingOfIntegers.mapRingHom (σ : K →+* k) x ∈ u.asIdeal) (hgd : TotallyRealModularity.Good W v) :
-    AutomorphicTensorProduct.SphI A u ∧ (∃ α β : ℂ, AutomorphicTensorProduct.satI A u = {α, β} ∧ α * β = 1 ∧ (√(TotallyRealModularity.q v) : ℝ) * (α + β) = TotallyRealModularity.a W v) ∧
-      |(TotallyRealModularity.a W v : ℝ)| ≤ 2 * √(TotallyRealModularity.q v) ∧ SymplecticTransfer.qv u = TotallyRealModularity.q v := by
-  obtain ⟨P, hP, ho⟩ := WeilDeligneTheory.exists_over k u
-  obtain ⟨hO, hq, h1, -⟩ := hBr K ((algebraMap k Qb).comp (σ : K →+* k)) k W v P
-    (fun x => ⟨fun h => ⟨σ.symm ⟨x, h⟩, by simp⟩, by rintro ⟨y, rfl⟩; exact (σ y).2⟩) hΔ hP (over_iff σ hv ho)
-  have hN : SymplecticTransfer.qv u = TotallyRealModularity.q v := by
-    rw [← hq]
-    show ((Ideal.absNorm u.asIdeal : ℕ) : ℝ) = ((Nat.card (𝓞 k ⧸ P.under (𝓞 k)) : ℕ) : ℝ)
-    rw [ho, Ideal.absNorm_apply, Submodule.cardQuot_apply]
-  have G := h1 hgd
-  have b := ((hG k _ hO).2 P _ hP G).2.2.1
-  obtain rfl : u = (PolarisedDeformation.pt k P hP).v := HeightOneSpectrum.ext ho.symm
-  obtain ⟨s, α, β, e, ab, tr⟩ := hg P hP _ G
-  rw [hq] at tr b
-  refine ⟨s, ⟨α, β, e, ab, tr⟩, ?_, hN⟩
-  have b' : (TotallyRealModularity.a W v : ℝ) ^ 2 ≤ 4 * (TotallyRealModularity.q v : ℝ) := by exact_mod_cast b
-  calc |(TotallyRealModularity.a W v : ℝ)| ≤ √(4 * (TotallyRealModularity.q v : ℝ)) := Real.abs_le_sqrt b'
-    _ = 2 * √(TotallyRealModularity.q v) := by
-      rw [Real.sqrt_mul (by norm_num), show (4 : ℝ) = 2 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
 end EllipticTateModule.UnitaryHeckeCharacterCM.CMInductionSatakeRank
 end
 end

@@ -570,15 +570,6 @@ theorem L2ClosureModel.smT (f : Fl j1 j2) {E : URep G1} (T : JSp E (ur M.π) j1 
     rintro _ ⟨a, b, hb, rfl⟩
     exact ⟨E.ρ a u, (T.2.1 a u).trans (((ur M.π).mul _ _ _).trans (congrArg _ (hJ hb u))).symm⟩) u0
   exact ⟨v, φ, fun z => φ0 (M.inj ((hv.symm.trans z).trans (map_zero _).symm)), hv⟩
-include M in
-theorem L2ClosureModel.arch (f : Fl j1 j2) : ∃ X : URep G1, OccursIn X j1 σ nrm := by
-  obtain ⟨E, h, -⟩ := M.fl G1 G2 j1 j2 f
-  obtain ⟨T, m, T0⟩ := (Submodule.ne_bot_iff _).1 h
-  obtain ⟨u, φ, a, b⟩ := M.smT f ⟨T, m⟩ fun e => T0 (congrArg Subtype.val e)
-  have u0 : u ≠ 0 := fun e => a (by rw [e, map_zero])
-  obtain ⟨s, hs⟩ := co_smul (E := M.π) u0 a fun g => intertwinerValues_matrixCoefficient (π := ur M.π) ⟨⟨T, m.1⟩, rfl⟩ ⟨⟨T, m.1⟩, rfl⟩ g
-  obtain ⟨T', t1, t2⟩ := gns E (ur M.π) j1 u _ u0 hs
-  exact ⟨E, M.occ j1 T' t2 u0 (φ := s • φ) (by rw [t1, map_smul, ← b])⟩
 theorem L2ClosureModel.loc (f : Fl j1 j2) : ∃ (Y : Type) (_ : AddCommGroup Y) (_ : Module ℂ Y) (τ : Representation ℂ G2 Y),
     Admis τ ∧ Irred τ ∧ (∃ j : Y →ₗ[ℂ] H → ℂ, j ≠ 0 ∧ (∀ y, j y ∈ σ) ∧ ∀ g y, j (τ g y) = SymplecticTransfer.rt (j2 g) (j y)) ∧
     ∀ (E' : URep H) (φ : Y →ₗ[ℂ] E'.E), φ ≠ 0 → (∀ g y, φ (τ g y) = E'.ρ (j2 g) (φ y)) →

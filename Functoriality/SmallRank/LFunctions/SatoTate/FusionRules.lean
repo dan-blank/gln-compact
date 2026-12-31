@@ -344,54 +344,6 @@ lemma log_split {x p δ : ℝ} (hδ : 0 ≤ δ) (hp : 1 ≤ p) (hpx : p ≤ x) :
     rw [Real.log_rpow hx] at this
     nlinarith
 
-lemma card_le (X : ℕ) (Z : ℝ) (hZ : 0 ≤ Z) :
-    (((Nat.primesLE X).filter (fun p : ℕ => (p : ℝ) ≤ Z)).card : ℝ) ≤ Z := by
-  have hsub : (Nat.primesLE X).filter (fun p : ℕ => (p : ℝ) ≤ Z) ⊆ Finset.Icc 1 ⌊Z⌋₊ := by
-    intro p hp
-    rw [Finset.mem_filter] at hp
-    rw [Finset.mem_Icc]
-    exact ⟨(Nat.one_lt_of_mem_primesLE hp.1).le, Nat.le_floor hp.2⟩
-  have h := Finset.card_le_card hsub
-  rw [Nat.card_Icc] at h
-  have h2 : ((((Nat.primesLE X).filter (fun p : ℕ => (p : ℝ) ≤ Z)).card : ℕ) : ℝ) ≤ (⌊Z⌋₊ : ℝ) := by
-    exact_mod_cast (by omega)
-  exact h2.trans (Nat.floor_le hZ)
-
-lemma key (u : ℕ → ℂ) (K δ : ℝ) (hu : ∀ p, ‖u p‖ ≤ K) (hδ : 0 ≤ δ) (X : ℕ) (hX : 1 ≤ X) :
-    ‖∑ p ∈ Nat.primesLE X, u p‖ * Real.log X ≤ ‖∑ p ∈ Nat.primesLE X, u p * Real.log p‖ +
-      K * (δ * Real.log X * Nat.primeCounting X + Real.log X * (X : ℝ) ^ (1 - δ)) := by
-  have hK : 0 ≤ K := (norm_nonneg _).trans (hu 0)
-  have hX0 : (1 : ℝ) ≤ X := by exact_mod_cast hX
-  have hlx : 0 ≤ Real.log X := Real.log_nonneg hX0
-  have e : (∑ p ∈ Nat.primesLE X, u p) * (Real.log X : ℂ) = ∑ p ∈ Nat.primesLE X, u p * Real.log p +
-      ∑ p ∈ Nat.primesLE X, u p * ((Real.log X - Real.log p : ℝ) : ℂ) := by
-    rw [Finset.sum_mul, ← Finset.sum_add_distrib]
-    refine Finset.sum_congr rfl fun p _ => ?_
-    push_cast; ring
-  have b : ‖∑ p ∈ Nat.primesLE X, u p * ((Real.log X - Real.log p : ℝ) : ℂ)‖ ≤
-      K * (δ * Real.log X * Nat.primeCounting X + Real.log X * (X : ℝ) ^ (1 - δ)) := by
-    refine (norm_sum_le _ _).trans ?_
-    have h1 : ∀ p ∈ Nat.primesLE X, ‖u p * ((Real.log X - Real.log p : ℝ) : ℂ)‖ ≤
-        K * (δ * Real.log X + (if (p : ℝ) ≤ (X : ℝ) ^ (1 - δ) then Real.log X else 0)) := by
-      intro p hp
-      have hp1 : (1 : ℝ) ≤ p := by exact_mod_cast (Nat.one_lt_of_mem_primesLE hp).le
-      have hpX : (p : ℝ) ≤ X := by exact_mod_cast Nat.le_of_mem_primesLE hp
-      have h0 : 0 ≤ Real.log X - Real.log p :=
-        sub_nonneg.2 (Real.log_le_log (by linarith) hpX)
-      rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg h0]
-      exact mul_le_mul (hu p) (log_split hδ hp1 hpX) h0 hK
-    refine (Finset.sum_le_sum h1).trans ?_
-    rw [← Finset.mul_sum]
-    refine mul_le_mul_of_nonneg_left ?_ hK
-    rw [Finset.sum_add_distrib, Finset.sum_const, nsmul_eq_mul, Nat.primesLE_card_eq_primeCounting,
-      ← Finset.sum_filter, Finset.sum_const, nsmul_eq_mul]
-    have := card_le X ((X : ℝ) ^ (1 - δ)) (by positivity)
-    nlinarith [mul_le_mul_of_nonneg_right this hlx]
-  calc ‖∑ p ∈ Nat.primesLE X, u p‖ * Real.log X
-      = ‖(∑ p ∈ Nat.primesLE X, u p) * (Real.log X : ℂ)‖ := by
-        rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg hlx]
-    _ ≤ _ := by rw [e]; exact (norm_add_le _ _).trans (by linarith)
-
 end Pn
 end ArtinSatoTate
 end

@@ -144,40 +144,10 @@ theorem pnorm_below_pow (w : Place E) : pnorm (below F w) ^ w.asIdeal.inertiaDeg
 variable (F) in
 theorem pnorm_below (h : (pnorm w).Prime) : pnorm (below F w) = pnorm w := (h.pow_eq_iff.1 (pnorm_below_pow F w)).1
 
-variable (F E) in
-theorem tendsto_below_cofinite : Tendsto (below F : Place E → _) cofinite cofinite := .cofinite_of_finite_preimage_singleton fun v =>
-  ((IsDedekindDomain.primesOver_finite v.asIdeal (𝓞 E)).preimage IsDedekindDomain.HeightOneSpectrum.asIdeal_injective.injOn).subset
-    (by rintro w rfl; exact ⟨w.isPrime, ⟨rfl⟩⟩)
-
-variable (F E) in
-theorem tendsto_below : Tendsto (below F) (degOne E) (degOne F) :=
-  (tendsto_below_cofinite F E).inf (tendsto_principal_principal.2 fun w (h : (pnorm w).Prime) => (congrArg Nat.Prime (pnorm_below F h)).mpr h)
-
 open Classical in
 variable (E) in
 def above (v : Place F) : Finset (Place E) := {w ∈ primes E (pnorm v) | below F w = v ∧ pnorm w = pnorm v}
 
-theorem mem_above : w ∈ above E v ↔ below F w = v ∧ pnorm w = pnorm v := by
-  simp only [above, mem_filter, mem_primes]; exact and_iff_right_of_imp fun h => by rw [h.2]
-
 variable {M : Type} [AddCommGroup M] [Module ℝ M]
-
-variable (F E) in
-theorem card_above [IsGalois F E] : ∀ᶠ v : Place F in cofinite, #(above E v) = 0 ∨ #(above E v) = Module.finrank F E := by
-  let _ := FractionRing.liftAlgebra (𝓞 F) (FractionRing (𝓞 E))
-  filter_upwards [((Ideal.finite_factors (differentIdeal_ne_bot (A := 𝓞 F) (B := 𝓞 E))).image (below F)).eventually_cofinite_notMem] with v n
-  refine or_iff_not_imp_left.2 fun z => ?_
-  obtain ⟨w, m⟩ := card_ne_zero.1 z
-  obtain ⟨rfl, e⟩ := mem_above.1 m
-  have := not_dvd_differentIdeal_iff.1 fun d => n ⟨w, d, rfl⟩
-  have f : w.asIdeal.inertiaDeg (𝓞 F) = 1 := (Nat.pow_eq_self_iff (one_lt_pnorm _)).1 ((pnorm_below_pow F w).trans e)
-  rw [← IsGalois.card_aut_eq_finrank, ← Ideal.ncard_primesOver_mul_ramificationIdxIn_mul_inertiaDegIn (below F w).asIdeal (𝓞 E) Gal(E/F),
-    Ideal.ramificationIdxIn_eq_ramificationIdx _ w.asIdeal Gal(E/F), Ideal.inertiaDegIn_eq_inertiaDeg _ w.asIdeal Gal(E/F), f,
-    Ideal.ramificationIdx_eq_one, mul_one, mul_one, ← Set.ncard_coe_finset]
-  refine Set.ncard_congr (fun u _ => u.asIdeal) (fun u m => ⟨u.isPrime, (mem_above.1 m).1 ▸ inferInstance⟩)
-    (fun _ _ _ _ => IsDedekindDomain.HeightOneSpectrum.ext) fun 𝔭 ⟨p, o⟩ => ?_
-  refine ⟨⟨𝔭, p, Ideal.ne_bot_of_liesOver_of_ne_bot (below F w).ne_bot 𝔭⟩, mem_above.2 ⟨IsDedekindDomain.HeightOneSpectrum.ext o.over.symm, ?_⟩, rfl⟩
-  rw [pnorm, ← Ideal.absNorm_pow_inertiaDeg (below F w).asIdeal 𝔭, ← Ideal.inertiaDegIn_eq_inertiaDeg (below F w).asIdeal 𝔭 Gal(E/F),
-    Ideal.inertiaDegIn_eq_inertiaDeg _ w.asIdeal Gal(E/F), f, pow_one]
 
 end Automorphic

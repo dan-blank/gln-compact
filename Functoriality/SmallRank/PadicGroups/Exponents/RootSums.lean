@@ -79,30 +79,6 @@ theorem SM_eq_two_mul_sum_sign (lam ν μ : Fin n → ℤ) : ModulusRootSum lam 
   rw [show -lam x - lam y = -(lam x + lam y) by ring, show -lam x + lam y = -(lam x - lam y) by ring,
     Int.sign_neg, Int.sign_neg]
   split_ifs <;> ring
-theorem SM_zero_zero_eq_sum_card {lam : Fin n → ℤ} (h : ∀ a, 0 ≤ lam a) (μ) : ModulusRootSum lam 0 0 μ = ∑ x, if 0 < lam x then μ x *
-    (4 * (Finset.univ.filter fun a => lam a < lam x).card +
-      2 * (Finset.univ.filter fun a => lam a = lam x).card + 2) else 0 := by
-  rw [SM_eq_two_mul_sum_sign, Finset.mul_sum]
-  refine Finset.sum_congr rfl fun x _ => ?_
-  simp only [Pi.zero_apply, neg_zero, if_true, Finset.card_filter, Nat.cast_sum, Nat.cast_ite,
-    Nat.cast_one, Nat.cast_zero]
-  split_ifs with c
-  · have : (2 : ℤ) = ∑ y, if y = x then 2 else 0 := by simp
-    rw [mul_left_comm]; congr 1
-    nth_rewrite 4 [this]
-    simp only [Finset.mul_sum, ← Finset.sum_add_distrib]
-    refine Finset.sum_congr rfl fun y _ => ?_
-    rw [Int.sign_eq_one_of_pos (show 0 < lam x + lam y by have := h y; omega)]
-    by_cases e : y = x
-    · simp [e]
-    rcases lt_trichotomy (lam y) (lam x) with d | d | d
-    · simp [e, d, d.ne, Int.sign_eq_one_of_pos (sub_pos.2 d)]
-    · simp [e, d]
-    · simp [e, d.ne', lt_asymm d, Int.sign_eq_neg_one_of_neg (sub_neg.2 d)]
-  · rw [Finset.sum_eq_zero, mul_zero, mul_zero]
-    intro y _
-    have : lam x = 0 := by have := h x; omega
-    by_cases e : y = x <;> simp [e, this]
 theorem SM_zero_one_eq_sum_card_sub (lam μ : Fin n → ℤ) : ModulusRootSum lam 0 (fun _ => 1) μ = ∑ x, μ x * 2 *
     ((Finset.univ.filter fun a => lam a < lam x).card - (Finset.univ.filter fun a => lam x < lam a).card) := by
   rw [SM_eq_two_mul_sum_sign, Finset.mul_sum]
@@ -126,12 +102,6 @@ theorem card_filter_rg_lt_eq (x : Fin n) : ((Finset.univ.filter fun a => rg n x 
 theorem regularWeight_lt_of_fundamentalWeight_lt (i : ℕ) (a b : DoubledIndex₂ n) (h : wtL (om n i) b < wtL (om n i) a) : wtL (rg n) b < wtL (rg n) a := by
   rcases a with a | a <;> rcases b with b | b <;> have := a.2 <;> have := b.2 <;>
     simp only [wtL, om, rg, Sum.elim_inl, Sum.elim_inr] at h ⊢ <;> split_ifs at h <;> omega
-theorem SM_om_zero_zero_eq_sum (i : ℕ) : ModulusRootSum (om n i) 0 0 (om n i) = ∑ x : Fin n, 4 * ((n : ℤ) - x) * om n i x := by
-  rw [SM_eq_of_weight_refinement fun a b _ => regularWeight_lt_of_fundamentalWeight_lt i a b, SM_zero_zero_eq_sum_card fun a => by have := a.2; simp only [rg]; omega]
-  refine Finset.sum_congr rfl fun x _ => ?_
-  rw [if_pos (by have := x.2; simp only [rg]; omega), card_filter_regularWeight_lt,
-    show (Finset.univ.filter fun a => rg n a = rg n x) = {x} by ext a; simp [rg, Fin.ext_iff]]
-  simp; ring
 theorem SM_om_zero_one_eq_sum (i : ℕ) : ModulusRootSum (om n i) 0 (fun _ => 1) (om n i) =
     ∑ x : Fin n, 2 * ((n : ℤ) - 1 - 2 * x) * om n i x := by
   rw [SM_eq_of_weight_refinement fun a b _ => regularWeight_lt_of_fundamentalWeight_lt i a b, SM_zero_one_eq_sum_card_sub]

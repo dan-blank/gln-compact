@@ -55,19 +55,10 @@ theorem exists_seq_lt : ∃ X : ℕ → L.Sub ι, (∀ n, P (X n)) ∧ (∀ δ >
   choose X p a b using fun n : ℕ => h.near (1 / (n + 1)) (by positivity)
   exact ⟨X, p, fun _ d => (small d).mono fun n => (a n).trans, Metric.tendsto_nhds.2 fun _ d => (small d).mono fun n => (b n).trans⟩
 
-theorem exists_seq (pos : ∀ X, P X → 0 ≤ e X) :
-    ∃ X : ℕ → L.Sub ι, (∀ n, P (X n)) ∧ Tendsto (fun n => e (X n)) atTop (𝓝 0) ∧ Tendsto X atTop (𝓝 Γ) :=
-  h.exists_seq_lt.imp fun _ ⟨p, a, t⟩ => ⟨p, tendsto_order.2 ⟨fun _ l => .of_forall fun n => l.trans_le (pos _ (p n)), a⟩, t⟩
-
 theorem of_closed {p : L.Sub ι → Prop} (c : IsClosed {X | p X}) {δ : ℝ} (d : 0 < δ) (k : ∀ X, P X → e X < δ → p X) : p Γ :=
   let ⟨_, p, a, t⟩ := h.exists_seq_lt; c.mem_of_tendsto t ((a δ d).mono fun n => k _ (p n))
 
 theorem mem {C : Class L} (c : C.Closed) (k : ∀ X, P X → C X) : C Γ := h.of_closed (c ι) one_pos fun X p _ => k X p
-
-theorem apply_le {f : L.Sub ι → ℝ} {b C : ℝ} (c : Continuous f) (pos : 0 ≤ C) (k : ∀ X, P X → f X ≤ b + C * e X) : f Γ ≤ b :=
-  le_of_forall_pos_le_add fun ε p => by
-    obtain ⟨δ, d, l⟩ := exists_pos_mul_lt p C
-    exact h.of_closed (p := (f · ≤ b + ε)) (isClosed_le c continuous_const) d fun X p u => by nlinarith [k X p]
 
 theorem le (k : ∀ X, P X → X ≤ A) : Γ ≤ A := h.of_closed (p := (· ≤ A)) isClosed_Iic one_pos fun X p _ => k X p
 
@@ -75,24 +66,11 @@ theorem tendsto_excess_of_lt (k : ∀ δ > 0, ∀ᶠ t in l, P (X t) ∧ e (X t)
   tendsto_order.2 ⟨fun _ l => .of_forall fun _ => l.trans_le (by simp), fun ε p =>
     let ⟨δ, d, c⟩ := h.contains ε p; (k δ d).mono fun _ k => c _ k.1 k.2⟩
 
-theorem tendsto_excess₂ (p : ∀ᶠ t in l, P (X t)) (z : Tendsto (fun t => e (X t)) l (𝓝 0)) : Tendsto (fun t => exc (X t) Γ) l (𝓝 0) :=
-  h.tendsto_excess_of_lt fun _ d => p.and (z.eventually_lt_const d)
-
 theorem ge_of_tendsto [l.NeBot] (k : ∀ δ > 0, ∀ᶠ t in l, P (X t) ∧ e (X t) < δ) (t : Tendsto X l (𝓝 A)) : A ≤ Γ :=
   excess_eq_zero₂.1 (tendsto_nhds_unique (((continuous_excess₃ continuous_id continuous_const).tendsto A).comp t) (h.tendsto_excess_of_lt k))
 
 theorem ge (p : P A) (z : e A ≤ 0) : A ≤ Γ :=
   h.ge_of_tendsto (l := (atTop : Filter ℕ)) (fun _ d => .of_forall fun _ => ⟨p, z.trans_lt d⟩) tendsto_const_nhds
-
-theorem map₂_le {P' e'} {Γ' : L'.Sub κ} (h' : IsApproxLimit P' e' Γ') {P'' e''} {Γ'' : L''.Sub μ} (h'' : IsApproxLimit P'' e'' Γ'')
-    {f : L.Sub ι → L'.Sub κ → L''.Sub μ} (c : Continuous fun p : _ × _ => f p.1 p.2) {C : ℝ} (pos : 0 ≤ C)
-    (k : ∀ X Y, P X → P' Y → P'' (f X Y) ∧ e'' (f X Y) ≤ C * (e X + e' Y)) : f Γ Γ' ≤ Γ'' := by
-  obtain ⟨X, p, a, t⟩ := h.exists_seq_lt
-  obtain ⟨Y, q, b, u⟩ := h'.exists_seq_lt
-  refine h''.ge_of_tendsto (X := fun n => f (X n) (Y n)) (fun ε z => ?_) ((c.tendsto (Γ, Γ')).comp (t.prodMk_nhds u))
-  obtain ⟨δ, d, l⟩ := exists_pos_mul_lt (half_pos z) C
-  filter_upwards [a δ d, b δ d] with n a b
-  exact (k _ _ (p n) (q n)).imp_right fun k => by nlinarith
 
 theorem map_le {P' e'} {Γ' : L'.Sub κ} (h' : IsApproxLimit P' e' Γ') {f : L.Sub ι → L'.Sub κ} (c : Continuous f) {C : ℝ} (pos : 0 ≤ C)
     (k : ∀ X, P X → P' (f X) ∧ e' (f X) ≤ C * e X) : f Γ ≤ Γ' := by

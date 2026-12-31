@@ -133,9 +133,6 @@ theorem add (h : UnifSq l y) (h' : UnifSq l z) : UnifSq l fun i => y i + z i := 
   refine (integral_le_sqTail (C := 2) _ _ R (by simp) fun p => max_le ?_ (by positivity)).trans (by linarith)
   linarith [le_max_left (p.1 ^ 2 - R) 0, le_max_left (p.2 ^ 2 - R) 0, sq_nonneg (p.1 - p.2)]
 
-theorem opposite (h : UnifSq l y) (o : ∀ᶠ i in l, y i + z i = 0) : UnifSq l z := fun ε pos =>
-  (h ε pos).imp fun R h => (h.and o).mono fun i h => by simpa [sqTail, integral_opposite h.2] using h.1
-
 end UnifSq
 
 variable (l γ β) in

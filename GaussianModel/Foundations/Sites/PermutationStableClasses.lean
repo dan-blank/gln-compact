@@ -106,8 +106,6 @@ theorem of_layer (i : Indep X Q) (i' : Indep X Q') (l : Q' < Q) (m : P (Q'.pow �
 
 theorem of_inf_pow (i : Indep X Q) (n : Q ≠ ⊥) (m : P (X ⊓ Q.pow ι)) : P X := h.of_layer i .bot_right n.bot_lt (by simpa)
 
-theorem of_sup_pow (i : Indep X Q) (n : Q ≠ ⊤) (m : P (X ⊔ Q.pow ι)) : P X := h.of_layer .top_right i n.lt_top (by simpa [sup_comm] using m)
-
 end Class.IsCopyClosedClass
 
 namespace Class.Ample

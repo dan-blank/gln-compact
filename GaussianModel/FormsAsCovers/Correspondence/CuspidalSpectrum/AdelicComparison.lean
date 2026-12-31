@@ -1,6 +1,7 @@
 import GaussianModel.AllRanks.CuspForms.Operations
 import GaussianModel.Ramanujan.Automorphic.Spectrum.CongruenceSubgroups
-import GaussianModel.SteinbergRankThree.Automorphic.GL3.ConverseTheorem.Family.SpectralSide.Defs
+import GaussianModel.SteinbergRankThree.Automorphic.GL3.ConverseTheorem.Family.Defs
+import GaussianModel.SteinbergRankThree.Automorphic.GL3.ConverseTheorem.Statement.AdelicHypotheses
 import GaussianModel.SteinbergRankThree.Automorphic.GL3.ConverseTheorem.Family.AdelicGroup
 import GaussianModel.SteinbergRankThree.Automorphic.GL3.ConverseTheorem.Family.Haar
 import GaussianModel.SteinbergRankThree.Automorphic.GL3.ConverseTheorem.Family.Smooth

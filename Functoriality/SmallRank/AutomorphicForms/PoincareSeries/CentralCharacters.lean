@@ -75,39 +75,4 @@ theorem cen_loc {v : Pl F} (hS : InSchur F) (ψ : AddChar (Fv F v) Circle) (𝔣
   | add x y _ _ hx hy => simp only [Pi.add_apply, hx, hy, mul_add]
   | smul a x _ hx => simp only [Pi.smul_apply, hx, smul_eq_mul]; ring
 variable [IsTotallyReal F] {S0 : Finset (Pl F)}
-theorem ev_norm {x : F} (hx : x ≠ 0) : ∀ᶠ v : Pf F S0 in cofinite, ‖toV v.1 x‖ = 1 := by
-  simpa [finiteAdeleEval_toFiniteAdelesAway] using eventually_norm_finiteAdeleEval_unit_eq_one (Units.map (toFiniteAdelesAway F S0).toMonoidHom (Units.mk0 x hx))
-theorem goodT_ne {T : ℕ} (h : IsPrimeToPlaces S0 T) : (T : F) ≠ 0 := by
-  rintro e; exact h.1 (by rw [Nat.cast_eq_zero.1 e]; simp)
-theorem cen_glob {b0 : ℝ} (hS : InSchur F) (ψ : GlobalAddCharacter F S0) (φ : Datum F S0 n b0)
-    (hs : ∀ᶠ v in cofinite, ∃ W ∈ φ.P ψ v, IsNormalizedSphericalGL W) (T : ℕ) : ∃ ω : Pf F S0 → ℂ, IsPrimeToPlaces S0 T →
-    (∀ᶠ v in cofinite, ω v = 1) ∧ (∏ᶠ v, ω v ≠ 0 ∧ ‖∏ᶠ v, ω v‖ ≤ absR S0 (T : F) ^ (n * b0) ∧
-    ‖∏ᶠ v, ω v‖⁻¹ ≤ absR S0 (T : F) ^ (n * b0)) ∧ ∀ v, ∀ W ∈ φ.P ψ v, ∀ t : GL (Fin n) (Fv F v.1),
-      t.val = toV v.1 (T : F) • 1 → ∀ a, W (t * a) = ω v * W a := by
-  by_cases hT : IsPrimeToPlaces S0 T
-  swap; · exact ⟨1, fun h => absurd h hT⟩
-  have T0 := goodT_ne hT
-  have T0' : ∀ v : Pf F S0, toV v.1 (T : F) ≠ 0 := fun v => (map_ne_zero _).2 T0
-  choose ω h0 h1 h2 h3 using fun v : Pf F S0 => cen_loc hS (ψ.loc v) (φ.fam v) (φ.z v) (φ.bd v)
-    (toV v.1 (T : F)) (T0' v) (by simpa using norm_toCompletion_integer_le_one (v := v.1) (T : 𝓞 F))
-  have ev : ∀ᶠ v in cofinite, ω v = 1 := by
-    filter_upwards [hs, ev_norm (S0 := S0) T0] with v ⟨W, hW, hW'⟩ hv
-    let t : GL (Fin n) (Fv F v.1) := dg fun _ => Units.mk0 _ (T0' v)
-    have := h3 v W hW t (by ext i j; simp [t, diagonalGL_val, diagonal, one_apply]) 1
-    have h2 := congrFun (hW'.2 t (diagonal_mem_integralGL_iff.2 fun _ => hv)) 1
-    rw [rightTranslate_apply₂, one_mul] at h2
-    rw [mul_one, h2, hW'.1, mul_one] at this
-    exact this.symm
-  have evn : ∀ᶠ v : Pf F S0 in cofinite, ‖toV v.1 (T : F)‖⁻¹ = 1 :=
-    (ev_norm T0).mono fun v h => by rw [h, inv_one]
-  have eR : absR S0 (T : F) ^ (n * b0) = ∏ᶠ v : Pf F S0, ‖toV v.1 (T : F)‖⁻¹ ^ (n * b0) := by
-    rw [fp_rpow evn fun _ => by positivity, finprod_inv_distrib]
-    congr 1
-    exact eq_inv_of_mul_eq_one_left (semilocalAbs_mul_finiteAbs_eq_one T0)
-  have evn' := hfs (evn.mono fun v h => show ‖toV v.1 (T : F)‖⁻¹ ^ (n * b0) = 1 by rw [h, Real.one_rpow])
-  refine ⟨ω, fun _ => ⟨ev, ⟨finprod_ne_zero h0, ?_, ?_⟩, h3⟩⟩
-  · rw [eR, fp_norm ev]
-    exact finprod_le_finprod₀ (hfs (ev.mono fun v h => by simp [h])) (fun _ => norm_nonneg _) evn' h1
-  · rw [eR, fp_norm ev, ← finprod_inv_distrib]
-    exact finprod_le_finprod₀ (hfs (ev.mono fun v h => by simp [h])) (fun _ => by positivity) evn' h2
 end SymplecticTransfer.HeightsAndSections

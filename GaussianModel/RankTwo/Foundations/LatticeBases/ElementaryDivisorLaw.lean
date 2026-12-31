@@ -81,6 +81,4 @@ theorem len_eq_law' (M N : K.Mod ι) (w : N ≲ M := by within) : len N M = ∫ 
 theorem vol_eq_law (M N : K.Mod ι) (w : M ≋ N := by within) : vol M N = ∫ e, e ∂relLaw M N := by
   rw [vol, len_eq_law M N, len_eq_law' M N, ← integral_sub (integrable_relLaw (by fun_prop)) (integrable_relLaw (by fun_prop))]; simp
 
-def divisor (M N : K.Mod ι) (u : ℝ) : ℝ := sInf {t | u ≤ rkLead M t N}
-
 end RankTwoForms.ValuedField

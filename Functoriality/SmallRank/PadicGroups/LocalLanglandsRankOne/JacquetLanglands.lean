@@ -25,11 +25,6 @@ theorem nK (k : Continuous χ) {g} (hg : g ∈ SymplecticTransfer.IntegralGLSubg
   refine (a g hg).antisymm ?_
   have := a _ (inv_mem hg)
   rwa [map_inv, map_inv, Units.val_inv_eq_inv_val, norm_inv, inv_le_one₀ (norm_pos_iff.2 (Units.ne_zero _))] at this
-theorem good_chE (k : Continuous χ) : (chE χ).Good :=
-  ⟨LocalHarmonicAnalysis.Jac.smooth_iff.2 fun y => (nh k).mono fun g e => by
-    show (χ (GeneralLinearGroup.det g) : ℂ) • y = y
-    rw [e, Units.val_one, one_smul],
-  LocalHarmonicAnalysis.Jac.irr_tw ⟨(inferInstance : Nontrivial ℂ), fun W _ => (eq_bot_or_eq_top (α := Submodule ℂ ℂ) W)⟩⟩
 theorem hasChar_chE (k : Continuous χ) (g) : HasChar (chE χ) g (χ (GeneralLinearGroup.det g)) := ⟨_, nh k, fun J _ _ s => by
   have : FiniteDimensional ℂ (chE χ).Y := inferInstanceAs (FiniteDimensional ℂ ℂ)
   refine ⟨inferInstance, (χ (GeneralLinearGroup.det g) : ℂ) • 1, ?_, fun y => ?_⟩

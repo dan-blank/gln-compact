@@ -36,9 +36,6 @@ theorem Datum.Pure.rt {W : LocalFunctionFamily₅ S0 n} (hW : φ.Pure ψ W) (h :
   ⟨fun v => Fam.rInv_whittakerModel _ _ _ _ (hW.1 v), eventually_spherical_rightTranslate₂ hW.2 h⟩
 theorem Datum.Pure.mem {W : LocalFunctionFamily₅ S0 n} (hW : φ.Pure ψ W) : whittakerEulerProduct W ∈ φ.Pif ψ :=
   Submodule.subset_span ⟨W, hW.1, hW.2, rfl⟩
-theorem Datum.Pif_eq : φ.Pif ψ = Submodule.span ℂ (whittakerEulerProduct '' {W | φ.Pure ψ W}) := by
-  unfold Datum.Pif; congr 1; ext P
-  exact ⟨fun ⟨W, a, b, c⟩ => ⟨W, ⟨a, b⟩, c.symm⟩, fun ⟨W, ⟨a, b⟩, c⟩ => ⟨W, a, b, c.symm⟩⟩
 theorem Datum.Pif_ind {p : (FiniteAdelicGL₅ F S0 n → ℂ) → Prop} (h1 : ∀ W, φ.Pure ψ W → p (whittakerEulerProduct W)) (h0 : p 0)
     (ha : ∀ x ∈ φ.Pif ψ, ∀ y ∈ φ.Pif ψ, p x → p y → p (x + y))
     (hs : ∀ (c : ℂ), ∀ x ∈ φ.Pif ψ, p x → p (c • x)) {ξ} (hξ : ξ ∈ φ.Pif ψ) : p ξ := by
@@ -47,13 +44,6 @@ theorem Datum.Pif_ind {p : (FiniteAdelicGL₅ F S0 n → ℂ) → Prop} (h1 : �
   | zero => exact h0
   | add x y hx hy a b => exact ha x hx y hy a b
   | smul c x hx a => exact hs c x hx a
-theorem Datum.exists_pure {Z : Type} [AddCommGroup Z] [Module ℂ Z] (T : (FiniteAdelicGL₅ F S0 n → ℂ) →ₗ[ℂ] Z)
-    (h : ∃ ξ ∈ φ.Pif ψ, T ξ ≠ 0) : ∃ W, φ.Pure ψ W ∧ T (whittakerEulerProduct W) ≠ 0 := by
-  by_contra hc
-  push Not at hc
-  obtain ⟨ξ, hξ, h⟩ := h
-  exact h (Datum.Pif_ind (p := fun ξ => T ξ = 0) hc (map_zero T)
-    (fun x _ y _ a b => by rw [map_add, a, b, add_zero]) (fun c x _ a => by rw [map_smul, a, smul_zero]) hξ)
 theorem Datum.rightInvariant_finitePartSpace : IsRightInvariantSpace (φ.Pif ψ) := fun h _ hξ =>
   Datum.Pif_ind (p := fun ξ => rt h ξ ∈ φ.Pif ψ) (fun W hW => by rw [rightTranslate_pureTensor₂]; exact (hW.rt h).mem)
     (zero_mem _) (fun _ _ _ _ a b => add_mem a b) (fun c _ _ a => Submodule.smul_mem _ c a) hξ
@@ -112,8 +102,6 @@ theorem tensorExtendAtPlace_eq_pureTensor_update {W : LocalFunctionFamily₅ S0 
     tensorExtendAtPlace W v ξ = whittakerEulerProduct (Function.update W v ξ) := funext fun a => (pureTensor_update₂ hW v ξ a).symm
 theorem tensorExtendAtPlace_self {W : LocalFunctionFamily₅ S0 n} (hW : ∀ᶠ v in cofinite, IsNormalizedSphericalGL (W v)) (v : Pf F S0) :
     tensorExtendAtPlace W v (W v) = whittakerEulerProduct W := by rw [tensorExtendAtPlace_eq_pureTensor_update hW, Function.update_eq_self]
-theorem Datum.Pure.tensorExtendAtPlace_mem {W : LocalFunctionFamily₅ S0 n} (hW : φ.Pure ψ W) (v : Pf F S0) {ξ} (hξ : ξ ∈ φ.P ψ v) :
-    tensorExtendAtPlace W v ξ ∈ φ.Pif ψ := by rw [tensorExtendAtPlace_eq_pureTensor_update hW.2]; exact (hW.update v hξ).mem
 theorem rightTranslate_embP_prod_whittaker (W : LocalFunctionFamily₅ S0 n) (v : Pf F S0) (g) :
     rt (localToFiniteAdelicGL₂ v g) (whittakerEulerProduct W) = whittakerEulerProduct (Function.update W v (rt g (W v))) := by
   rw [rightTranslate_pureTensor₂]; congr 1; funext v'
@@ -128,33 +116,12 @@ theorem rightTranslate_embP_extL (W : LocalFunctionFamily₅ S0 n) (v : Pf F S0)
   show ξ _ * rt (localToFiniteAdelicGL₂ v g) (whittakerEulerProduct _) a = ξ _ * _
   rw [this, map_mul, (finitePlaceEmbeddingGL_spec v g).1]; rfl
 end upd
-theorem Datum.exists_pure_one (e7 : StandardModuleWhittakerExistence F n) (φ : Datum F S0 n b0) (ψ : GlobalAddCharacter F S0) :
-    ∃ W, φ.Pure ψ W ∧ whittakerEulerProduct W 1 ≠ 0 := by
-  have : ∀ v, ∃ W ∈ φ.P ψ v, W 1 ≠ 0 ∧ ((φ.fam v).Unr → Unram v.1 (ψ.loc v) → IsNormalizedSphericalGL W) := fun v => by
-    obtain ⟨⟨W, h, h'⟩, h2⟩ := e7 v.1 (ψ.loc v) (φ.fam v) (φ.z v) (ψ.loc_cont v) (ψ.ne v)
-    by_cases hu : (φ.fam v).Unr ∧ Unram v.1 (ψ.loc v)
-    · obtain ⟨W, h, -, k, e, -⟩ := h2 hu.1 (φ.lang v)
-      exact ⟨W, h, by rw [e hu.2]; exact one_ne_zero, fun _ _ => ⟨e hu.2, k⟩⟩
-    · exact ⟨W, h, h', fun a b => absurd ⟨a, b⟩ hu⟩
-  choose W h1 h2 h3 using this
-  have hs : ∀ᶠ v in cofinite, IsNormalizedSphericalGL (W v) := by
-    filter_upwards [φ.unr, ψ.unram] with v a b using h3 v a b
-  refine ⟨W, ⟨h1, hs⟩, ?_⟩
-  rw [whittakerEulerProduct, finprod_eq_prod _ (finite_mulSupport_localFactors hs 1)]
-  exact Finset.prod_ne_zero_iff.2 fun v _ => by rw [map_one]; exact h2 v
-theorem Datum.fsmooth_Pif {ξ} (hξ : ξ ∈ φ.Pif ψ) : FSmooth ξ :=
-  Datum.Pif_ind (fun W hW => smooth_pureTensor hW.2 fun v => Fam.fSmooth_of_mem_whittakerModel (hW.1 v)) FSmooth.zero
-    (fun _ _ _ _ a b => a.add b) (fun c _ _ a => a.smul c) hξ
 theorem Datum.whittaker_equivariant_of_mem_finitePartSpace {ξ} (hξ : ξ ∈ φ.Pif ψ) {u : FiniteAdelicGL₅ F S0 n} (hu : UniT u) (a) :
     ξ (u * a) = (∏ᶠ v, (ψ.loc v (finiteAdeleEval v (supA u.val)) : ℂ)) * ξ a :=
   Datum.Pif_ind (p := fun ξ => ξ (u * a) = _ * ξ a)
     (fun W hW => prod_whittaker_unipotent_mul hW.2 (fun v => Fam.isWhittakerFunctionGL_of_mem_WM (hW.1 v)) hu a) (by simp)
     (fun _ _ _ _ a b => by simp only [Pi.add_apply, a, b, mul_add])
     (fun c _ _ a => by simp only [Pi.smul_apply, a, smul_eq_mul]; ring) hξ
-theorem stPif (e7 : StandardModuleWhittakerExistence F n) : FiniteWhittakerSpaceProperties F S0 n := fun _ ψ φ =>
-  ⟨Datum.rightInvariant_finitePartSpace, fun _ h => ⟨Datum.fsmooth_Pif h, fun _ a hu => Datum.whittaker_equivariant_of_mem_finitePartSpace h hu a⟩, by
-    obtain ⟨W, h, h'⟩ := φ.exists_pure_one e7 ψ
-    exact ⟨_, h.mem, h'⟩⟩
 end SymplecticTransfer
 end
 end
@@ -175,11 +142,6 @@ def evalFinitePlace (v : S0) : RR F S0 →+* Fv F v.1 :=
 def siegelLeviHom : GL (Fin n) (RR F S0) →* SAdicSymplecticGroup F S0 n :=
   (MonoidHom.pi fun w => siegelLeviHom₂.comp (GeneralLinearGroup.map (evalRealPlace w))).prod
     (MonoidHom.pi fun v => siegelLeviHom₂.comp (GeneralLinearGroup.map (evalFinitePlace v)))
-theorem siegelLeviHom_cont : Continuous (siegelLeviHom : GL (Fin n) (RR F S0) → _) :=
-  (continuous_pi fun w => continuous_siegelLevi₂.comp (glMap_cont (f := evalRealPlace w)
-    ((continuous_apply w).comp continuous_fst))).prodMk
-  (continuous_pi fun v => continuous_siegelLevi₂.comp (glMap_cont (f := evalFinitePlace v)
-    ((continuous_apply v).comp continuous_snd)))
 theorem siegelLeviMatrix_map {R : Type} [Field R] (f : F →+* R) (a : GL (Fin n) F) :
     (siegelLeviBlockMatrix a).map f = (mS (GeneralLinearGroup.map f a)).val := by
   rw [siegelLevi_val, ← map_inv]
@@ -209,29 +171,6 @@ theorem isPsi_standard_character (ψ : GlobalAddCharacter F S0) : IsPsi F (x1psi
   · show ‖ψ.rr _ * ψ.af _‖ = 1
     rw [norm_mul, ψ.norm_semilocalChar₂, ψ.norm_finiteAdelicChar, one_mul]
 def toPlacewiseVector (x : Fin n → RR F S0) : Rn F S0 n := (fun w i => (x i).1 w, fun v i => (x i).2 v)
-theorem toPlacewiseVector_cont : Continuous (toPlacewiseVector : (Fin n → RR F S0) → _) := by unfold toPlacewiseVector; fun_prop
-theorem x1dense_ne (hd : DenseRange (emb S0 : (Fin (m + 1) → F) → Rn F S0 (m + 1)))
-    (f g : (Fin (m + 1) → RR F S0) → ℂ) (hf : ContinuousOn f Set.univ) (hg : ContinuousOn g Set.univ)
-    (h : ∀ r : Fin (m + 1) → F, r ≠ 0 → f (fun i => algebraMap F _ (r i)) =
-      g (fun i => algebraMap F _ (r i))) : Set.EqOn f g Set.univ := by
-  have h1 : DenseRange fun (r : Fin (m + 1) → F) (i : Fin (m + 1)) => algebraMap F (RR F S0) (r i) :=
-    DenseRange.comp (g := fun (y : Rn F S0 (m + 1)) (i : Fin (m + 1)) =>
-      ((fun w => y.1 w i, fun v => y.2 v i) : RR F S0))
-      (Function.Surjective.denseRange fun x => ⟨toPlacewiseVector x, rfl⟩) hd (by fun_prop)
-  have : (𝓝[≠] (0 : Fin (m + 1) → RR F S0)).NeBot := by
-    refine Tendsto.neBot (f := fun t : ℝ => fun _ => ((fun _ => t, 0) : RR F S0)) (x := 𝓝[≠] 0) ?_
-    refine tendsto_nhdsWithin_iff.2 ⟨tendsto_nhdsWithin_of_tendsto_nhds
-      (Continuous.tendsto' (by fun_prop) _ _ rfl), ?_⟩
-    filter_upwards [self_mem_nhdsWithin] with t ht e
-    obtain ⟨w⟩ : Nonempty (InfinitePlace F) := inferInstance
-    exact ht (congrFun (congrArg Prod.fst (congrFun e 0)) w)
-  intro x _
-  refine congrFun (Continuous.ext_on (Dense.sdiff_singleton h1 0) (continuousOn_univ.1 hf)
-    (continuousOn_univ.1 hg) ?_) x
-  rintro _ ⟨⟨r, rfl⟩, hr⟩
-  refine h r ?_
-  rintro rfl
-  exact hr (funext fun i => map_zero _)
 theorem exists_cosEquiv {Rep : (Fin (m + 1) → F) → Set (GL (Fin (m + 1)) F)} (hR : IsReps Rep) (r) :
     ∃ e : Rep r ≃ Cos m F r, ∀ a, ∃ δ ∈ NN (m + 1) F, (e a).1.out = δ * a.1 := by
   have he : lastBasisVector (m + 1) F = ee m F := eA_succ_eq_single_last m
@@ -321,11 +260,6 @@ theorem BasicIdentityHypotheses.hS : ∀ ξ, ∀ u > 0, ∃ S : SAdicSymplecticG
   obtain ⟨δ, hδ, h'⟩ := he (e.symm c)
   rw [e.apply_symm_apply] at h'
   rw [h', h.term_unipotent_mul hδ, h.term_eq]; rfl
-theorem BasicIdentityHypotheses.cC (ξ) : ContinuousOn (fun t : (Fin (m + 1) → RR F S0) × SAdicSymplecticGroup F S0 (m + 1) × ℝ =>
-    h.obj.C t.1 t.2.1 ξ t.2.2) (Set.univ ×ˢ Set.univ ×ˢ Set.Ioi 0) :=
-  (h.ext ξ.1 ξ.2).choose_spec.choose_spec.1.comp 
-    (f := fun t : (Fin (m + 1) → RR F S0) × SAdicSymplecticGroup F S0 (m + 1) × ℝ => (toPlacewiseVector t.1, t.2))
-    ((toPlacewiseVector_cont.comp continuous_fst).prodMk continuous_snd).continuousOn fun _ ht => ht.2.2
 end SymplecticTransfer
 end
 end

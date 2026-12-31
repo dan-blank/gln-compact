@@ -22,8 +22,6 @@ theorem Bounded.prod {α : Type*} {t : Finset α} {X : α → ∀ n, Sys (Ω n)}
   Finset.prod_induction _ 𝓕.Bounded (fun _ _ => .mul) .one x
 
 theorem Bounded.pow (x : 𝓕.Bounded X) (m : ℕ) : 𝓕.Bounded (X ^ m) := by simpa using Bounded.prod (t := .range m) fun _ _ => x
-theorem Bounded.of_mul (h : 𝓕.Bounded (X * Y)) (x : 𝓕.Over X) (y : 𝓕.Over Y) : 𝓕.Bounded X := (incl_mul x y).bounded x h
-
 theorem Pad.box (T : 𝓕.Pad) : 𝓕.Box T.sys T.width := T.isPad.box
 theorem Pad.even (T : 𝓕.Pad) : 𝓕.Even T.sys T.width := T.box.even
 theorem Pad.bounded (T : 𝓕.Pad) : 𝓕.Bounded T.sys := T.box.bounded

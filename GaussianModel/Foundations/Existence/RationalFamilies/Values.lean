@@ -13,13 +13,6 @@ theorem IsRational.map [Fintype ι] [Fintype κ] {A : X → (k N).Sub ι} (h : I
   refine ⟨m, n, φ, fun j => f.over N * a j, h, d.mono fun x d => ?_⟩
   simpa only [map_image, Matrix.mul_sum, Matrix.mul_smul] using (dist_map_le f ..).trans d
 
-theorem IsRational.exists_on [Fintype ι] {A : X → (k N).Sub ι} (h : IsRational 𝓕 A) : ∃ S : Set Site, S.Countable ∧ ∀ᵍ x, On S (A x) := by
-  choose m n φ a _ d using fun n : ℕ => h (1 / (n + 1)) (by positivity)
-  obtain ⟨S, c, o⟩ := Site.exists_large (p := fun S => ∀ n j p q, a n j p q ∈ alg S) (by simp [eventually_countable_forall, eventually_alg])
-  refine ⟨S, c, (eventually_countable_forall.2 d).mono fun x d => On.of_tendsto (tendsto_iff_dist_tendsto_zero.2
-    (squeeze_zero (by simp) (fun n => (dist_comm ..).trans_le (d n)) tendsto_one_div_add_atTop_nhds_zero_nat)) (.of_forall fun n => on_image fun p q => ?_)⟩
-  rw [Matrix.sum_apply]; exact sum_mem fun j _ => SMulMemClass.smul_mem _ (o ..)
-
 namespace FunctionField
 variable (K : FunctionField N 𝓕) [Finite ι] [Finite κ] [Finite α] {S : Set Site} {β : Type*}
 
@@ -81,9 +74,6 @@ end
 
 def HasVal (A : K.Sub ι) (a : X → (k N).Sub ι) : Prop := ∀ᵍ x, K.val A x = a x
 
-omit [Finite ι] in
-theorem hasVal (A : K.Sub ι) : K.HasVal A (K.val A) := .of_forall fun _ => rfl
-
 namespace HasVal
 variable {K} {A B : K.Sub ι} {a b : X → (k N).Sub ι}
 
@@ -109,18 +99,10 @@ theorem finsetInf {s : Finset β} {A : β → K.Sub ι} {a : β → X → (k N).
   | empty => exact top
   | cons i s _ ih => rw [Finset.forall_mem_cons] at h; simpa using h.1.inf (ih h.2)
 
-theorem finsetSup {s : Finset β} {A : β → K.Sub ι} {a : β → X → (k N).Sub ι} (h : ∀ i ∈ s, K.HasVal (A i) (a i)) :
-    K.HasVal (s.sup A) fun x => s.sup (a · x) := by
-  induction s using Finset.cons_induction with
-  | empty => exact bot
-  | cons i s _ ih => rw [Finset.forall_mem_cons] at h; simpa using h.1.sup (ih h.2)
-
 theorem inter {A : α → K.Sub ι} {a : α → X → (k N).Sub ι} (h : ∀ i, K.HasVal (A i) (a i)) : K.HasVal (inter A) fun x => inter (a · x) :=
   finsetInf fun i _ => h i
 theorem pi {A : α → K.Sub ι} {a : α → X → (k N).Sub ι} (h : ∀ i, K.HasVal (A i) (a i)) : K.HasVal (.pi A) fun x => .pi (a · x) :=
   inter fun i => (h i).comap _
-theorem sigma {ι : α → Type} [∀ i, Finite (ι i)] {A : ∀ i, K.Sub (ι i)} {a : ∀ i, X → (k N).Sub (ι i)} (h : ∀ i, K.HasVal (A i) (a i)) :
-    K.HasVal (sigma A) fun x => sigma (a · x) := inter fun i => (h i).comap _
 theorem reindex (h : K.HasVal A a) (e : ι ≃ κ) : K.HasVal (A.reindex e) fun x => (a x).reindex e := h.comap _
 theorem prod {B : K.Sub κ} {b} (h : K.HasVal A a) (h' : K.HasVal B b) : K.HasVal (A.prod B) fun x => (a x).prod (b x) := (h.comap _).inf (h'.comap _)
 theorem left (h : K.HasVal A a) : K.HasVal (A.left κ) fun x => (a x).left κ := inter fun _ => h.comap _
@@ -142,20 +124,6 @@ theorem rk_of_frequently (h : K.HasVal A a) {p : ℝ → Prop} (f : ∃ᶠ x in 
 end HasVal
 
 variable {A B : K.Sub ι}
-
-theorem val_on (h : On S A) : ∀ᵍ x, On S (K.val A x) := by
-  have := Fintype.ofFinite ι
-  obtain ⟨R, l, c, o⟩ := On.exists_countable h
-  obtain ⟨T, c', o'⟩ := (K.rational A).exists_on
-  obtain ⟨g, f, d⟩ := exists_copy (T := T \ R) (A := T \ R) c (c'.mono Set.sdiff_subset) (c'.mono Set.sdiff_subset) Set.disjoint_sdiff_right
-  filter_upwards [o', K.val_perm g A] with x o' e
-  exact On.mono (On.of_copy (On.mono o' (by simp)) f d (by rw [← e, On.fixed o f])) l
-
-theorem on_iff : On S A ↔ ∀ᵍ x, On S (K.val A x) := by
-  refine ⟨K.val_on, fun h => ?_⟩
-  obtain ⟨T, c, o⟩ := exists_on A
-  refine ⟨S ∩ T, Set.inter_subset_left, c.mono Set.inter_subset_right, fun g f => K.eq_iff.2 ?_⟩
-  filter_upwards [h, K.val_on o, K.val_perm g A] with x a b e using e.trans (On.fixed (On.inter a b) f)
 
 end FunctionField
 end GaussianFoundations.Existence

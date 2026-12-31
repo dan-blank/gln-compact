@@ -87,10 +87,4 @@ theorem Line.Models.saturated (h : B.Models A) (h' : B'.Models A') (d : A.Descen
   simpa only [← e Y m u v le, ← (h.pair h' n).excess_eq, map_sup, map_top, Chart.pair_tens, inf_top_eq, top_inf_eq, Function.comp, step_point]
     using lim u v le
 
-theorem exists_closed (A : N → Flags Ω) [∀ r, (A r).IsLine] : ∃ (Ω' : Lin) (_ : Tensor Ω') (_ : Complete Ω') (j : SitedFieldEmbedding Ω Ω'),
-    ∀ r, (line (fun r => (A r).map j) r).Closed ∧ ∀ r', (line (fun r => (A r).map j) r).Saturated (line _ r') :=
-  let ⟨E, d⟩ := Flags.exists_descends A
-  have h := models fun r => (A r).map E.j
-  ⟨E.N, _, _, E.j, fun r => ⟨(h r).closed (d r r), fun r' => (h r).saturated (h r') (d r r')⟩⟩
-
 end GaussianFoundations.Lines

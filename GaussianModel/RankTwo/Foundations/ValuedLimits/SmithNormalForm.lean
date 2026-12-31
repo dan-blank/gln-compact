@@ -162,8 +162,6 @@ theorem rOn_eq (h : ϖ.IsProj A e) : ϖ.rOn s A f = ϖ.r s (f.comp e) :=
 
 theorem monotone_rOn : Monotone (ϖ.rOn · A f) := ϖ.monotone_r _
 
-theorem rOn_le_rk : ϖ.rOn s A f ≤ rk (f.image A) := (ϖ.r_le_rk ..).trans (by simp [(ϖ.isProj A).range])
-
 variable {s f} in
 theorem rk_le_rOn {f'} (h : HasValue ϖ.val f f') (p : 0 < s) : rk (f'.image (ϖ.val A)) ≤ ϖ.rOn s A f := by
   obtain ⟨e, k⟩ := exists_value (ϖ.isProj A).pol

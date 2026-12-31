@@ -35,40 +35,4 @@ theorem exists_equivariant {G : Type} [Group G] [TopologicalSpace G] [IsTopologi
 
 variable {F : Type} [Field F] [NumberField F]
 
-theorem isCompact_congruence (𝔫 : Ideal (𝓞 F)) : IsCompact (congruence 𝔫 : Set (GA F)) := by
-  refine isCompact_maxCompact.of_isClosed_subset ?_ fun k m => have m := mem_congruence.1 m
-    mem_maxCompact.2 ⟨by rw [m.1]; simp, fun v => localLevel_mono (by simp [absAt_le_one]) (m.2 v)⟩
-  have (v : Place F) : IsClosed {k : GA F | ∀ i j, ‖((map (ev v) k).1 - 1) i j‖ ≤ absAt v 𝔫} := by
-    simp only [Set.ofPred_forall]
-    exact isClosed_iInter fun i => isClosed_iInter fun j =>
-      isClosed_le (((Units.continuous_val.matrix_map (continuous_ev v)).sub continuous_const).matrix_elem i j).norm continuous_const
-  rw [show (congruence 𝔫 : Set (GA F)) = {k | _} from Set.ext fun _ => mem_congruence, Set.ofPred_and, Set.ofPred_forall]
-  exact (isClosed_eq (.units_map _ (continuous_id.matrix_map continuous_arch)) continuous_const).inter (isClosed_iInter fun v => (this v).inter (this v).inv)
-
-theorem isClosed_field : IsClosed (Set.range (algebraMap F (Adele F))) := CompactlyGeneratedSpace.isClosed fun K c => by
-  rw [← Set.image_preimage_eq_range_inter]; exact ((finite_of_isCompact c).image _).isClosed
-
-variable (F) in
-def rational : Subgroup (GA F) where
-  carrier := {g | ∃ z γ, g = diagonalGL z z * rationalToAdelicGL2 γ}
-  one_mem' := ⟨1, 1, by simp⟩
-  mul_mem' := by
-    rintro _ _ ⟨z, γ, rfl⟩ ⟨w, δ, rfl⟩
-    exact ⟨z * w, γ * δ, by rw [Commute.mul_mul_mul_comm (diagonalGL_comm ..).symm, diagonalGL_mul, map_mul]⟩
-  inv_mem' := by rintro _ ⟨z, γ, rfl⟩; exact ⟨z⁻¹, γ⁻¹, by rw [mul_inv_rev, diagonalGL_inv, diagonalGL_comm, map_inv]⟩
-
-theorem entry_eq_zero {k : GA F} (m : k ∈ (rational F).topologicalClosure) (a : map arch k = 1) {i j} (n : i ≠ j) (v : Place F) : ev v (k.1 i j) = 0 := by
-  obtain ⟨x, e⟩ : k.1 i j ^ 2 * k.det⁻¹.1 ∈ Set.range (algebraMap F _) := by
-    refine closure_minimal ?_ (isClosed_field.preimage (((Units.continuous_val.matrix_elem i j).pow 2).mul
-      (Units.continuous_coe_inv.comp Matrix.GeneralLinearGroup.continuous_det))) m
-    rintro _ ⟨z, γ, rfl⟩
-    refine ⟨γ.1 i j ^ 2 / γ.det, Units.eq_mul_inv_iff_mul_eq _ |>.2 ?_⟩
-    rw [map_mul, det_diagonalGL, Matrix.GeneralLinearGroup.map_det, Units.val_mul, mul_left_comm, Units.coe_map, MonoidHom.coe_coe, ← map_mul,
-      div_mul_cancel₀ _ γ.det.ne_zero]
-    fin_cases i <;> simp [Matrix.vecMul, dotProduct] <;> ring
-  have z : arch (k.1 i j) = 0 := congr(($a).1 i j).trans (Matrix.one_apply_ne n)
-  obtain rfl : x = 0 := by simpa [z] using congrArg arch e
-  rw [map_zero, eq_comm, Units.mul_left_eq_zero] at e
-  simpa using congrArg (ev v) e
-
 end Automorphic.Existence

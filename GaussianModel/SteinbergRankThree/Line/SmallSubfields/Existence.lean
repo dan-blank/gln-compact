@@ -24,26 +24,6 @@ theorem isPart_iff : IsPart F ↔ ∃ s : Set (Σ n, L.Sub (Fin n)), s.Countable
     rw [iSup_subtype']
     exact .iSup fun X => .single ((f _ X.2).elim fun S o => ⟨S, S.finite_toSet, o⟩)
 
-theorem _root_.RankTwoForms.IsPart.exists_countable_rank_conditions (h : IsPart F) : ∃ s : Set (RankTest L), s.Countable ∧ (∀ t ∈ s, F t.2.2.2) ∧
-    ∀ ⦃K : Lin⦄ [Sited K] (x : Maass.PPoint F K), KeepsRanks (fun X => x X) s → ∃ σ : PartialFieldEmb F K, ∀ {ι : Type} [Finite ι] (X : L.Sub ι), σ X = x X := by
-  obtain ⟨D, c, l, -, dense⟩ := h.exists_dense
-  have := c.members
-  refine ⟨.range fun t : Σ (X : D.Members) (n : ℕ), Mat (Fin X.1) (Fin n) => ⟨_, _, t.2.2, t.1.2.1⟩, Set.countable_range _,
-    Set.forall_mem_range.2 fun t => l t.1.2.2, fun K _ x keeps => ?_⟩
-  have fin {m n} (f : Mat (Fin m) (Fin n)) {X} (a : F X) : rk (X.map f) ≤ rk ((x X).map f) := le_of_forall_pos_le_add fun ε p => by
-    obtain ⟨g, Y, y, d⟩ := dense a _ (half_pos p)
-    have k : rk (Y.map f) ≤ rk ((x Y).map f) := keeps _ ⟨⟨⟨m, Y, y⟩, n, f⟩, rfl⟩
-    have u := abs_le.1 ((abs_rk_sub_le (X.map f) ((perm g Y).map f)).trans (dist_map_le ..))
-    have v := abs_le.1 ((abs_rk_sub_le ((x X).map f) ((x (perm g Y)).map f)).trans ((dist_map_le ..).trans (x.dist_le a (F.perm_mem g (l y)))))
-    rw [← Hom.map_map, Emb.rk_eq] at u
-    rw [x.map_perm g (l y), ← Hom.map_map, Emb.rk_eq] at v
-    linarith
-  have all {ι κ : Type} [Finite ι] [Finite κ] (f : Mat ι κ) {X} (a : F X) : rk (X.map f) ≤ rk ((x X).map f) := by
-    obtain ⟨g, e⟩ : ∃ g : Mat _ _, ∀ {M : Lin} (Y : M.Sub ι), (Y.reindex (Finite.equivFin ι)).map g = (Y.map f).reindex (Finite.equivFin κ) :=
-      ⟨((Mat.pull (Finite.equivFin κ).symm).comp f).comp (.pull (Finite.equivFin ι)), fun Y => by simp only [reindex_eq_map]; ext; simp⟩
-    simpa [x.map_reindex _ a, e] using fin g (F.reindex (e := Finite.equivFin ι) a)
-  exact ⟨x.toPartialFieldEmb fun ι _ X Y a b => by simpa only [Lin.Sub.sup_eq_map, x.map_prod a b] using all (.fst + .snd) (F.prod a b), fun _ => rfl⟩
-
 end
 
 variable [World L] {Θ : Integers.Theta L} {N : Cover Θ Z} {F : SubField L} {X : L.Sub ι}
@@ -59,9 +39,6 @@ variable (𝔽 : SmallField N)
 theorem le_def {𝔽 𝔼 : SmallField N} : 𝔽 ≤ 𝔼 ↔ 𝔽.field ≤ 𝔼.field := .rfl
 
 theorem isPart : IsPart 𝔽.field := isPart_iff.2 𝔽.small
-
-theorem exists_partialFieldEmb_of_keepsRanks : ∃ s : Set (RankTest L), s.Countable ∧ (∀ t ∈ s, 𝔽.field t.2.2.2) ∧ ∀ ⦃K : Lin⦄ [Sited K] (x : Maass.PPoint 𝔽.field K),
-    KeepsRanks (fun X => x X) s → ∃ σ : PartialFieldEmb 𝔽.field K, ∀ {ι : Type} [Finite ι] (X : L.Sub ι), σ X = x X := 𝔽.isPart.exists_countable_rank_conditions
 
 instance : IsRich 𝔽.field.lin := 𝔽.rich.isRich_lin
 

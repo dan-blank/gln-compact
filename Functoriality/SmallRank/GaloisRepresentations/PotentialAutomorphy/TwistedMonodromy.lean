@@ -287,33 +287,5 @@ theorem main (mb : MoretBaillyTheory.MoretBaillyTotallyReal) {p N : ℕ} [Fact p
       rw [inv_mul_cancel, AlgEquiv.one_apply]
     rwa [e] at this
 end TotallyRealModularity.D.c
-namespace TotallyRealModularity.D
-open TotallyRealModularity.D.c in
-theorem twistedDworkCurve_implication : CurvePointReduction := by
-  intro mb dv N p q l _ _ jp jl Jp Jl Fp Fl Yp Yl F ρb Z S hN p2 pN lN ⟨f, f0, hq⟩ lt mp ml tF hK fz hρ hS
-  subst hq
-  obtain ⟨Sσ⟩ := DworkFamily.R.sig F
-  have N0 : N ≠ 0 := by have := hN.2; omega
-  have n0 : (0 : Qb) ^ N ≠ 1 := by simp [N0]
-  have l2 : l ≠ 2 := by
-    have := Nat.one_lt_pow f0.ne' (Fact.out : p.Prime).one_lt
-    nlinarith
-  obtain ⟨A, s⟩ := side Sσ Fp hN hK mp
-  obtain ⟨A', s'⟩ := side Sσ Fl hN hK (f := 1) (by rwa [pow_one])
-  obtain ⟨fp, cp⟩ := finite_Fq_and_card_le_pow (k := kl p) (p := p) f0
-  have fl := (finite_Fq_and_card_le_pow (k := kl l) (p := l) one_pos).1
-  have rp := (dv N p _ jp Jp Fp Yp F 0 hN p2 mp tF hK (zero_mem _) n0 pN).1
-  have rl := (dv N l _ jl Jl Fl Yl F 0 hN l2 ml tF hK (zero_mem _) n0 lN).1
-  have t : c.IsRationalInverseCyclotomicDetRep F (IterateFrobeniusFixedField (kl p) p f) fun g => Z⁻¹ * ρb g * Z⁻¹⁻¹ := by
-    refine ⟨hom_conj fz.1 _, levelCoprimality_conj (fz.2.imp fun _ h => ⟨h.1, fun g a b => h.2 g ⟨a, b⟩⟩) _, fun g hg => ?_,
-      fun g hg => ?_⟩
-    · exact (hρ g hg).1
-    · rw [Units.val_mul, Units.val_mul, Matrix.det_units_conj, coe_wc_eq_ek, (hρ g hg).2]
-  obtain ⟨F', a, h1, h2, h3, h4, ⟨Y, hY⟩, h6⟩ := main mb p2 N0 tF Sσ ((Nat.pow_le_pow_left cp 2).trans_lt lt) s s' t
-    (AutomorphyLiftingStatement.IsHom.red rp.1) (AutomorphyLiftingStatement.IsHom.red rl.1) (PolarisedDeformation.th2.sm_red_of_isRep rl) S fun P hP => by
-      obtain ⟨m, c, hc, h⟩ := hS P hP
-      exact ⟨m, c, hc, fun σ hσ => (h σ hσ).imp (fun e => ⟨by simp [e.1], e.2⟩) fun e => ⟨by rw [e.1], e.2⟩⟩
-  exact ⟨F', a, h1, h2, h3, h4, ⟨Y * Z⁻¹, fun g hg => by rw [hY g hg]; group⟩, h6⟩
-end TotallyRealModularity.D
 end
 end

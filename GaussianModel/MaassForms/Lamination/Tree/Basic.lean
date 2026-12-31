@@ -133,8 +133,6 @@ theorem exists_above (p) (S : Finset ℂ_[ℓ]) : ∃ z ∈ above ℓ p, ∀ x �
   obtain ⟨z, rfl⟩ := mul_left_surjective₀ (NeZero.ne (ℓ : ℂ_[ℓ])) z
   exact ⟨z, mem_above_true.2 a, fun x m => by simpa [← mul_sub, norm_ell, one_le_inv_mul₀ (ell_pos (ℓ := ℓ))] using b _ (Finset.mem_image_of_mem _ m)⟩
 
-theorem Tree.nonempty_above (ℓ) [Fact ℓ.Prime] (p) : (above ℓ p).Nonempty := (exists_above p ∅).imp fun _ h => h.1
-
 namespace Tree
 
 variable (ℓ) in
@@ -186,12 +184,5 @@ end Tree
 
 theorem exists_smul_mem_above : (∃ p, ∃ γ : RationalGLUnitDet ℓ, γ • z ∈ above ℓ p) ↔ ∃ n : ℤ, im z = ℓ ^ n :=
   ⟨fun ⟨_, γ, h⟩ => let ⟨_, _, e⟩ := exists_norm_denom h γ⁻¹; ⟨_, inv_smul_smul γ z ▸ e⟩, fun ⟨_, e⟩ => let ⟨p, γ, _, h⟩ := exists_sup_above e; ⟨p, γ, h⟩⟩
-
-theorem K_sup : K ℓ false ⊔ K ℓ true = ⊤ := eq_top_iff.2 fun γ _ => by
-  obtain ⟨z, h⟩ := nonempty_above ℓ false
-  obtain ⟨n, -, e⟩ := exists_norm_denom h γ
-  obtain ⟨p, δ, m, k⟩ := exists_sup_above e
-  rw [smul_smul, smul_mem_above h] at k
-  exact (Subgroup.mul_mem_cancel_left _ m).1 (Subgroup.mem_sup_left k.2)
 
 end Maass.Lamination

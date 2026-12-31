@@ -9,8 +9,6 @@ include Λ
 
 def exc (S : Set Λ) (X Y : L) : ℝ := (excess S X Y).toReal
 def rk (S : Set Λ) (X : L) : ℝ := (rank S X).toReal
-def gap (S : Set Λ) (X Y : L) : ℝ≥0∞ := excess S X Y + excess S Y X
-
 variable (S)
 
 theorem excess_eq_zero (hX : Lies S X := by legs) (hY : Lies S Y := by legs) : excess S X Y = 0 ↔ X ≤ Y :=

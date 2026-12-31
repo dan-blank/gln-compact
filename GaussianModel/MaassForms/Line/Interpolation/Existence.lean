@@ -93,44 +93,6 @@ theorem eventually_le_excess (y : On T.sitesᶜ Y) : ∀ᶠ x in l, exc S Y / (T
   filter_upwards [m, h.far (eventually_le_of_lists (f := fun x => -exc (A x) Y) (c := -(exc S Y / (T.unit * T.width) - δ)) (p := (· ∈ s)) z
     fun x p d => by rw [sum_neg_distrib]; linarith [(b Y y n x e d fun i _ => p i).1])] with x m b using neg_le_neg_iff.1 (b m)
 
-theorem rk_le [l.NeBot] : rk S ≤ (a + δ) * (T.unit * T.width) := by
-  obtain ⟨x, b, f⟩ := ((h.eventually_le_excess (Class.bot _)).and h.follows).exists
-  rw [excess_bot₂, excess_bot₂, f.2.1] at b
-  rw [← div_le_iff₀ h.rk_pos]; linarith
-
 end Interpolates
-
-theorem exists_follows {s : Set P} {X : k.Sub Unit} {c : ℝ} (z : 0 < n)
-    (h : ∀ x, (∀ i < n, x i ∈ s) → IsList α n x → exc X ((range n).inf fun i => T.K (α.about (x i)) ⊔ A (x i)) ≤ n * c) (p : 0 ≤ c)
-    (u : ∃ᶠ x in far G P, x ∈ s) : ∃ S ≤ X, rk X - n * c ≤ rk S ∧ ∀ᶠ x in far G P, x ∈ s → exc S (T.K (α.about x) ⊔ A x) ≤ c := by
-  let M (x : P) := T.K (α.about x) ⊔ A x
-  have ext {j x y} (d : IsList α j x) (f : ∀ i ∈ range j, Disjoint (α.about y) (α.about (x i))) :
-      IsList α (j + 1) (Function.update x j y) ∧ (range (j + 1)).inf (fun i => M (Function.update x j y i)) = M y ⊓ (range j).inf fun i => M (x i) := by
-    refine ⟨fun a m b m' ne => ?_, by rw [range_add_one, inf_insert, Function.update_self]; congr 1; exact inf_congr rfl (by grind)⟩
-    have := @d a; have := f a; have := fun m => (f b m).symm
-    simp only [coe_range, Set.mem_Iio, Function.onFun, mem_range] at *; grind
-  have next {p : P → Prop} (j) (x : ℕ → P) (u : ∃ᶠ y in far G P, p y) :=
-    (u.and_eventually ((eventually_all_finset (range j)).2 fun i _ => Divisor.eventually_disjoint α (α.about (x i)))).exists
-  have short {j} (l : j ≤ n) : ∀ x, (∀ i < j, x i ∈ s) → IsList α j x → exc X ((range j).inf fun i => M (x i)) ≤ n * c := by
-    induction l using Nat.decreasingInduction with
-    | self => exact h
-    | of_succ j _ ih =>
-      intro x m d
-      obtain ⟨y, m', f⟩ := next j x u
-      refine le_trans ?_ (ih _ (by grind) (ext d f).1)
-      rw [(ext d f).2]; exact excess_mono₃ le_rfl inf_le_right
-  by_contra! bad
-  have (j) (l : j ≤ n) : ∃ x, (∀ i < j, x i ∈ s) ∧ IsList α j x ∧ (0 < j → j * c < exc X ((range j).inf fun i => M (x i))) := by
-    induction j with
-    | zero => exact ⟨fun _ => u.exists.choose, by simp [IsList]⟩
-    | succ j ih =>
-      obtain ⟨x, m, d, b⟩ := ih (by omega)
-      have r := short (by omega) x m d
-      obtain ⟨y, m', f⟩ := next j x (bad (X ⊓ (range j).inf fun i => M (x i)) inf_le_left (by rw [excess_eq_rank_sub_rank_inf₂] at r; linarith))
-      refine ⟨_, by grind, (ext d f).1, fun _ => ?_⟩
-      have : j * c ≤ exc X ((range j).inf fun i => M (x i)) := by obtain rfl | z := j.eq_zero_or_pos; simp; exact (b z).le
-      rw [(ext d f).2, excess_inf₂]; push_cast; linarith [m'.2]
-  obtain ⟨x, m, d, b⟩ := this n le_rfl
-  exact (h x m d).not_gt (b z)
 
 end Maass.Frame

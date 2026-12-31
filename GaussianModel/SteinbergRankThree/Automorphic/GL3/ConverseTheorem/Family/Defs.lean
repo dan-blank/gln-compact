@@ -165,8 +165,4 @@ termination_by j
 def act (B : Poly k) (F : G k n → ℂ) : G k n → ℂ :=
   ∑ a ∈ B.support, B.coeff a • a.toMultiset.toList.foldr (fun x => heckeX x.1 x.2) F
 
-def mass (B : Poly k) : ℝ := ∑ a ∈ B.support, ‖B.coeff a‖
-
-def HasDegreeLE (y : ℝ) (B : Poly k) : Prop := ∀ a ∈ B.support, monomialDegree a ≤ y
-
 end AutomorphicGLn.Family

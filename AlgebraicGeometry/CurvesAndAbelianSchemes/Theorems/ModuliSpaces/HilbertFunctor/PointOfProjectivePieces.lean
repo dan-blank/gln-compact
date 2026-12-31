@@ -196,9 +196,6 @@ theorem InM.mul_left {p : MvPolynomial (Fin (n + 1)) A} (q : MvPolynomial (Fin (
   rw [inM_iff_map_eq_zero] at *
   simp [hp]
 
-theorem InM.smul {p : MvPolynomial (Fin (n + 1)) A} (a : A) (hp : InM p) : InM (a • p) := by
-  rw [smul_eq_C_mul]; exact hp.mul_left _
-
 theorem inM_smul_of_mem {a : A} (ha : a ∈ IsLocalRing.maximalIdeal A) (p : MvPolynomial (Fin (n + 1)) A) :
     InM (a • p) := fun s => by
   rw [CompatibilityTheory.MvPolynomial.coeff_smul, smul_eq_mul]

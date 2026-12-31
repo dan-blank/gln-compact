@@ -16,5 +16,4 @@ theorem crD_of (h : SpectralInputs) : CrD := by
   exact cRD h (uP h (kEY h)) (conjugatePlaceReduction_holds h0 lr gl) (fS0 h0 hl lr gp cAR) crystalline_of_supercuspidal_place
 theorem crC_of (h : SpectralInputs) : CrC :=
   cRC h (descentOfInputs_holds h (kEY h) (uP h (kEY h)) (seed h.1)) qF bCQ pLC conjugateSelfDualPolarisation_holds₃ (crD_of h)
-theorem cr0_of' (h : SpectralInputs) : AutomorphyLifting.CrystallineWeightZeroOddRank := crystalline_weightZero_of_cm (crC_of h)
 end Crystallinity

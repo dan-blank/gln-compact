@@ -1,6 +1,0 @@
-import GaussianModel.SteinbergRankThree.ArithmeticGroup.LevelsAndLattice
-import GaussianModel.SteinbergRankThree.ArithmeticGroup.Modulus
-import GaussianModel.SteinbergRankThree.ArithmeticGroup.CocompactLattice
-import GaussianModel.SteinbergRankThree.ArithmeticGroup.StrongApproximation
-import GaussianModel.SteinbergRankThree.ArithmeticGroup.LocalNorms
-import GaussianModel.SteinbergRankThree.ArithmeticGroup.HasseSchilling

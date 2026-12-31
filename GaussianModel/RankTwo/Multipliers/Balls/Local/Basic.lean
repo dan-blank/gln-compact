@@ -73,12 +73,6 @@ theorem div_submodular_of_le (d : S.Ideal (subsystemClassMk D N A)) (c : S.Fixed
   (div_submodular (d.mono i (subsystemClassMk_le l)) c c').trans
     ((div_anti e ⟨c.1.sup c'.1, by simpa using c.2⟩ (subsystemClassMk_le l')).add (div_anti d.1 i (subsystemClassMk_le l)))
 
-theorem div_le_div_sup (x : S.Ideal (subsystemClassMk C N A)) (c : S.FixedSub (subsystemClassMk C' N A)) (h : exc (C ⊓ C') A = exc C' A) :
-    S.div (subsystemClassMk C N A) ≼ S.div (subsystemClassMk (C ⊔ C') N A) + (exc C' A / exc N A) • S.cls (sys C' A) := by
-  refine ((div_submodular' x.1 c (add_le_add (excess_mono₃ le_sup_left le_rfl) h.ge)).add
-    ((nef_cls (subsystemClassMk (C ⊓ C') N A).sub).smul (subsystemClassMk (C ⊓ C') N A).share_nonneg).nonneg).congr ?_
-  simp only [div, share_subsys, sub_subsystemClassMk, whole_subsystemClassMk]; module
-
 theorem FixedSub.exists_complete {R : Set Site} (x : S.FixedSub (subsystemClassMk C N A)) (r : R.Countable) (c : On Rᶜ C) (n : On Rᶜ N) (a : On Rᶜ A) :
     ∃ G, S.V.const G ∧ On Rᶜ G ∧ rk G = exc N A - exc C A ∧ S.Ideal (subsystemClassMk (C ⊔ G) N A) ∧ S.div (subsystemClassMk (C ⊔ G) N A) = S.div (subsystemClassMk C N A) := by
   obtain ⟨kc, l, kn, fa, p⟩ := over_subsystemClassMk.1 x.1

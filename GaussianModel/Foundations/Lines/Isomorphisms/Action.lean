@@ -147,13 +147,4 @@ theorem exists_iso_map (j : SitedFieldEmbedding Ω Ω') (Γ : (((E.tens S).sum (
   · convert c.isCompl l; simpa using a ⊤
   · convert c.isCompl r; simpa using b ⊤
 
-theorem _root_.GaussianFoundations.Lines.Flags.Iso.exists_map {A A' : Flags Ω} (g : A.Iso A') (j : SitedFieldEmbedding Ω Ω') :
-    ∃ h : (A.map j).Iso (A'.map j), h.S = g.S.map j ∧ h.S' = g.S'.map j ∧ ∀ a b, h.Takes (fun c => map (a c) j) (fun c => map (b c) j) ↔ g.Takes a b := by
-  have compl {Z} (h : IsCompl g.iso.graph Z) : IsCompl (g.iso.graph.map j) (Z.map j) :=
-    .of_eq (by simp [← Space.Sub.map_inf, h.inf_eq_bot]) (by simp [← Space.Sub.map_sup, h.sup_eq_top])
-  obtain ⟨h, e⟩ := exists_iso_map j _ (compl g.iso.left) (compl g.iso.right)
-  simp only [← Space.Sub.map_sup, map_inj] at e
-  exact ⟨⟨⟨_, _, ⟨g.spectators.1.map j, g.spectators.2.map j⟩, h, fun _ => (e ..).2 (g.deg _)⟩, fun _ => (e ..).2 (g.x _), fun _ => (e ..).2 (g.m _)⟩,
-    rfl, rfl, fun _ _ => forall_congr' fun _ => e ..⟩
-
 end GaussianFoundations.Lines.Isom

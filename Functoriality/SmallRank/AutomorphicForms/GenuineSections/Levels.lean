@@ -95,27 +95,9 @@ theorem continuous_adelicSiegelLevi : Continuous (mA : AdelicGL F S0 (Fin n) →
     continuous_fst)).prodMk (continuous_pi fun w => continuous_siegelLevi₂.comp
       ((glMap_cont ((continuous_apply w).comp continuous_snd)).comp continuous_fst))).prodMk
     (continuous_siegelLevi₂.comp continuous_snd)
-theorem mA_one_finite_eq (h : FiniteAdelicGL₅ F S0 n) : mA (1, h) = (1, mS h) :=
-  Prod.ext (Prod.ext (funext fun _ => by simp [mA]) (funext fun _ => by simp [mA])) rfl
 theorem semilocalCover_proj_one : C.pr 1 = 1 := Prod.ext (funext fun _ => map_one _) (funext fun _ => map_one _)
-theorem absDet_eq_one_of_mem_finiteMaximalCompact {h : FiniteAdelicGL₅ F S0 n} (hh : h ∈ KfL S0 (Fin n) 0) : abDet ((1, h) : AdelicGL F S0 (Fin n)) = 1 := by
-  rw [abDet_eq]
-  simp only [map_one, Units.val_one, det_one, abs_one, norm_one, Finset.prod_const_one, one_mul]
-  exact finprod_eq_one_of_forall_eq_one fun v => norm_det_integralGLSubgroup (mem_adelicCongruenceGL_zero_iff.1 hh v)
-theorem finSmooth_of {Φ : AdelicGL F S0 (Fin n) → ℂ} (h : ∀ᶠ h in 𝓝 (1 : FiniteAdelicGL₅ F S0 n), rt (1, h) Φ = Φ) : FinSmooth Φ :=
-  Subgroup.isOpen_of_mem_nhds ((stab Φ).comap (MonoidHom.inr (GL (Fin n) (RR F S0)) (FiniteAdelicGL₅ F S0 n))) (g := 1) h
 theorem FinSmooth.ev {Φ : AdelicGL F S0 (Fin n) → ℂ} (h : FinSmooth Φ) : ∀ᶠ h in 𝓝 (1 : FiniteAdelicGL₅ F S0 n), rt (1, h) Φ = Φ :=
   IsOpen.mem_nhds h (rightTranslate_one₃ Φ)
-theorem Psi_finSmooth {f : AdelicMetaplecticGroup C M → ℂ} (h : GenFn C M f) (hN : IsSiegelUnipotentInvariant f) (x) : FinSmooth (Psi f x) := by
-  obtain ⟨J, hJ, hf⟩ := GenFn.exists_level_of_genuine h
-  refine finSmooth_of ?_
-  filter_upwards [continuous_siegelLevi₂.continuousAt.eventually (siegelLevi_one₂ (n := n) (A := Af F S0) ▸ ev_glob x.2 hJ),
-    (isOpen_adelicCongruenceGL (m := 0) (.of_forall fun _ => rfl)).mem_nhds (one_mem _)] with a ⟨y, k, e1, e2, e3, e4⟩ ha
-  have := Psi_P (p := (1, y)) (a := (1, a)) (g := 1) (GenFn.gen h) hN (one_mem _)
-    (by rw [mul_one, mA_one_finite_eq, ← e1]; exact Prod.ext semilocalCover_proj_one rfl) (by simp [Θ, e2, ad, absDet_eq_one_of_mem_finiteMaximalCompact ha]) x
-  rw [show ((1, y) : AdelicMetaplecticGroup C M) * x = x * (1, k) from Prod.ext (by simp) e4, ← Psi_rightTranslate,
-    show rt ((1, k) : AdelicMetaplecticGroup C M) f = f from funext (hf k e3)] at this
-  simpa [ad, absDet_eq_one_of_mem_finiteMaximalCompact ha] using this.symm
 def IsSemilocalGenuine (h : C.G → ℂ) : Prop := (∀ z y, C.pr z = 1 → h (z * y) = eR z * h y) ∧
   (∀ y, Continuous fun t => h (t, y)) ∧ ∃ J0 : ∀ v : S0, Set (C.fin v).K', (∀ v, J0 v ∈ 𝓝 1) ∧
     ∀ j : ∀ v : S0, (C.fin v).K', (∀ v, j v ∈ J0 v) → ∀ y, h (y * (1, fun v => (C.fin v).s (j v))) = h y
@@ -175,17 +157,6 @@ theorem GenFn.isSemilocalGenuine_restrict {f : AdelicMetaplecticGroup C M → �
     have := congrFun (c ((1, fun v => (C.fin v).s (j v)), 1) rfl (fun v => ⟨_, hj v, rfl⟩)
       fun v => ⟨1, one_mem _, by simp⟩) (x * (y, 1))
     simpa [mul_assoc] using this
-theorem isSemilocalGenuine_weil (Φ : C.S) (r) : IsSemilocalGenuine fun y => ωR C Φ y r := by
-  refine ⟨fun z y hz => prod_odd_kernel_mul (g := fun w x => (C.re w).ω x (Φ.1 w) _)
-    (g' := fun v x => ((C.fin v).ω x (Φ.2 v)).1 _) (fun w x => by simp [(C.re w).weilRep_central_eq_neg])
-    (fun w x => by simp [(C.fin w).weilRep_central_eq_neg]) hz y, fun y => ?_,
-    fun v => {k | (C.fin v).ω ((C.fin v).s k) (Φ.2 v) = Φ.2 v}, fun v => LA.ev_ω _ _, fun j hj y => ?_⟩
-  · simp only [ωR]
-    exact (continuous_finsetProd _ fun w _ => (ev_cont _).comp ((C.re w).ω_cont.comp
-      ((continuous_apply w).prodMk continuous_const))).mul continuous_const
-  · simp only [ωR, Prod.fst_mul, Prod.snd_mul, mul_one, Pi.mul_apply, LA.ω_mul]
-    have : ∀ v, (C.fin v).ω ((C.fin v).s (j v)) (Φ.2 v) = Φ.2 v := hj
-    simp [this]
 theorem continuous_mul_lift_of_genuine {f g : AdelicMetaplecticGroup C M → ℂ} (h : GenFn C M f) (h' : GenFn C M g) :
     Continuous fun x => f (liftH C M x) * g (liftH C M x) := by
   refine lc_prod (fun u => ?_) ?_

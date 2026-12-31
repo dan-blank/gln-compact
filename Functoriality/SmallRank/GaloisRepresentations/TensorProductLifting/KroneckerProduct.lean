@@ -33,19 +33,6 @@ lemma Iso.tens {r r' w w' : Rep m A} (h : Iso H r r') (h' : Iso H w w') :
   exact ⟨kroneckerGL₂ X Y, fun g hg => by simp only [TensorProductLifting.tens, hX g hg, hY g hg, kroneckerGL_mul₃, kroneckerGL_inv]⟩
 lemma Iso.of_eq {r r' : Rep n A} (h : ∀ g ∈ H, r g = r' g) : Iso H r r' :=
   ⟨1, fun g hg => by simp [h g hg]⟩
-lemma iso_swap (r w : Rep m A) : Iso H (tens r w) (tens w r) := by
-  let s : Equiv.Perm (Fin (m * m)) :=
-    (finProdFinEquiv.symm.trans (Equiv.prodComm _ _)).trans finProdFinEquiv
-  have h1 : ∀ M : Matrix (Fin (m * m)) (Fin (m * m)) A,
-      s.toPEquiv.toMatrix * M * s.symm.toPEquiv.toMatrix = M.submatrix s s := fun M => by
-    rw [PEquiv.toMatrix_toPEquiv_mul, PEquiv.mul_toMatrix_toPEquiv]; rfl
-  have h2 : ∀ s : Equiv.Perm (Fin (m * m)), (s.toPEquiv.toMatrix * s.symm.toPEquiv.toMatrix :
-      Matrix _ _ A) = 1 := fun s => by
-    rw [← PEquiv.toMatrix_trans, ← Equiv.toPEquiv_trans]; simp
-  refine ⟨⟨s.toPEquiv.toMatrix, s.symm.toPEquiv.toMatrix, h2 s, h2 s.symm⟩, fun g _ => ?_⟩
-  ext i j
-  show _ = (s.toPEquiv.toMatrix * (TensorProductLifting.tens r w g).val * s.symm.toPEquiv.toMatrix : Matrix _ _ A) i j
-  rw [h1]; simp [TensorProductLifting.tens, kroneckerGL_apply, s, mul_comm]
 lemma diagonalCharacters_val₂ (χ : Fin n → G → Aˣ) (g : G) : (dg χ g).val = Matrix.diagonal fun j => (χ j g : A) := rfl
 lemma diagonalCharacters_eq_iff {a b : Fin n → G → Aˣ} {g h : G} : dg a g = dg b h ↔ ∀ j, a j g = b j h := by
   rw [Units.ext_iff, diagonalCharacters_val₂, diagonalCharacters_val₂, Matrix.diagonal_eq_diagonal_iff]; simp [Units.ext_iff]
@@ -147,29 +134,5 @@ lemma fin_img {k : Fld} (hk : FiniteDimensional ℚ k) {R : Rep n (Ol l)} (hr : 
   have := fin_im hk hr e
   rw [← e]; exact Set.toFinite _
 
-lemma img_eq {F F' E₀ N : Fld} {r : Rep n (kl l)} (hle : F ≤ F') (hd : LinearlyDisjointFromGalois F F' N)
-    (hr : IsHom (Gal (F ⊔ E₀)) r)
-    (hN : ∀ g ∈ Gal N, g ∈ Gal (F ⊔ E₀) ∧ g ∈ Gal (cyc l) ∧ r g = 1) :
-    r '' (Gal (F' ⊔ E₀) ⊓ Gal (cyc l) : Subgroup G) = r '' (Gal (F ⊔ E₀) ⊓ Gal (cyc l) : Subgroup G) := by
-  refine Set.Subset.antisymm
-    (Set.image_mono fun g hg => ⟨Gal_anti (sup_le_sup_right hle _) hg.1, hg.2⟩) ?_
-  rintro _ ⟨g, hg, rfl⟩
-  obtain ⟨a, ha, hb⟩ := hd g (Gal_sup_le_left hg.1)
-  obtain ⟨x, y, z⟩ := hN _ hb
-  have a1 : a ∈ Gal (F ⊔ E₀) := by simpa using (Gal (F ⊔ E₀)).mul_mem hg.1 (inv_mem x)
-  refine ⟨a, ⟨mem_Gal_sup.2 ⟨ha, Gal_sup_le_right a1⟩,
-    by simpa using (Gal (cyc l)).mul_mem hg.2 (inv_mem y)⟩, ?_⟩
-  have := hr a a1 _ x
-  rw [z, mul_one, mul_inv_cancel_left] at this
-  exact this.symm
-lemma irr_img {H H' : Subgroup G} {r : Rep n (kl l)} (e : r '' H' = r '' H) (h : Irr H r) :
-    Irr H' r := h.of_im fun g hg => (e ▸ Set.mem_image_of_mem r hg : r g ∈ r '' H')
-lemma exists_cut {F E₀ : Fld} (h : FiniteDimensional ℚ ↥(F ⊔ E₀)) {R : Rep n (Ol l)}
-    (hr : IsRep (Gal (F ⊔ E₀)) R) : ∃ N : Fld, FiniteDimensional ℚ N ∧ F ≤ N ∧
-      ∀ g ∈ Gal N, g ∈ Gal (F ⊔ E₀) ∧ g ∈ Gal (cyc l) ∧ red R g = 1 := by
-  obtain ⟨N, a, b⟩ := exists_ker h hr
-  exact ⟨F ⊔ E₀ ⊔ (N ⊔ cyc l), fd_sup h (fd_sup a (fd_cyc (Fact.out : l.Prime).pos)),
-    le_sup_left.trans le_sup_left, fun g hg => ⟨Gal_sup_le_left hg,
-      Gal_sup_le_right (Gal_sup_le_right hg), (b g (Gal_sup_le_left (Gal_sup_le_right hg))).2⟩⟩
 end
 end TensorProductLifting

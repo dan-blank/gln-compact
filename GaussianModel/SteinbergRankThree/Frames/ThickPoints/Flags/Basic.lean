@@ -1,2 +1,0 @@
-import GaussianModel.SteinbergRankThree.Frames.ThickPoints.Flags.GlobalMinimisers
-import GaussianModel.SteinbergRankThree.Frames.ThickPoints.Flags.RationalMinimisers

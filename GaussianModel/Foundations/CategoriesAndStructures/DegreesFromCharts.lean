@@ -227,8 +227,5 @@ theorem atlasDegree_le_add_dist (Y : L.Sub ι) {ε : ℝ} (p : 0 < ε) :
   vol_diagonal D E := by rw [← Sum.elim_lam_const_lam_const 0, atlasDegree_diagonal, atlasDegree_diagonal, inf_idem, map_zero, sub_zero]; rfl
   exact i _ := by simpa using 𝒜.atlasDegree_le_ker_add_map τ i _
 
-theorem deg_eq (D : ι → DivisorGroup P) (Y : L.Sub ι) : letI := 𝒜.degrees τ; deg (L := L) D Y = 𝒜.chartDegree τ D Y := by
-  change _ - _ - -𝒜.chartDegree τ (fun _ => 0) Y = _; ring
-
 end Atlas
 end GaussianFoundations.Bridge

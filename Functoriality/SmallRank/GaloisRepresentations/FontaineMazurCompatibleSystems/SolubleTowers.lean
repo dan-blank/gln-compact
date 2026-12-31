@@ -118,9 +118,6 @@ namespace DworkFamily
 namespace GaloisDataAscent
 open PolarisedDeformation
 
-lemma loc_eq {L L1 : Fld} {P : Ideal Zb} (le : L ≤ L1) (s : loc L P ≤ Gal L1) : loc L1 P = loc L P :=
-  le_antisymm (BrauerDescentCMFields.loc_anti le P) fun _ hg => ⟨hg.1, s hg⟩
-
 lemma cris_up {l n : ℕ} [Fact l.Prime] {L L1 : Fld} {P : Ideal Zb} {r : Rep n (Ol l)}
     (fd : FiniteDimensional ℚ L1) (e : loc L1 P = loc L P) (h : PadicHodge.D.cris n l L P r) :
     PadicHodge.D.cris n l L1 P r := by

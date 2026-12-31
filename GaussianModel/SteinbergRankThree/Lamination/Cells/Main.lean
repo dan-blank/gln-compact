@@ -1,2 +1,0 @@
-import GaussianModel.SteinbergRankThree.Lamination.Cells.JetDimension
-import GaussianModel.SteinbergRankThree.Lamination.Cells.Ideal

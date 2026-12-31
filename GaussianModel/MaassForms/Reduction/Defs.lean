@@ -78,13 +78,6 @@ def HasUnit (x : S.Cell → P) (y : P) : Prop := ∃ Z : S.Piece → k.Sub Unit,
 
 end Shape
 
-variable (G) in
-def Rigid : Prop := ∃ V ∈ 𝓝 (1 : G), ∀ H : Subgroup G, IsClosed (H : Set G) → V * (H : Set G) = .univ → H = ⊤
-
-def Resolves (ρ : Point F k) (C : Curve F G P) (T : Frame F G P) (ψ : Profile G) : Prop := ∃ δ > 0, ∀ (R) (x x' : P), Separated ρ C.frames R →
-  ∀ᶠ g : G × G in cocompact G ×ˢ cocompact G, IsCluster R ![ψ, ψ] ![g.1 • x, g.2 • x'] →
-    δ ≤ dist (ρ (T.K (ψ.about (g.1 • x)))) (ρ (T.K (ψ.about (g.2 • x'))))
-
 structure Faithful (ρ : Point F k) (C : Curve F G P) (T : Frame F G P) : Prop where
   mem : T ∈ C.frames
   interpolates {ι : Type} [Fintype ι] (ψ : ι → Profile G) (x : ι → P) {R} {δ : ℝ} : Separated ρ C.frames R → 0 < δ →
@@ -93,11 +86,6 @@ structure Faithful (ρ : Point F k) (C : Curve F G P) (T : Frame F G P) : Prop w
 def HasLimits {𝒰 : Ultrafilter ℕ} (C : Curve F G P) (C' : Curve (FieldUltrapower 𝒰 F) G P) : Prop :=
   ∀ (T : ℕ → Frame F G P) (w : ℝ), 0 < w → (∀ n, T n ∈ C.frames ∧ (T n).width = w ∧ (T n).K 0 = ⊤) →
     ∃ T' ∈ C'.frames, T'.width = w ∧ ∀ E, T'.K E = ulim 𝒰 fun n => (T n).K E
-
-def Langton (ρ : Point F k) (S : Set (F.Sub Unit)) : Prop :=
-  ∀ (A J : Type) [Fintype A] [Fintype J] (T : F.Sub Unit) (K : A → J → F.Sub Unit), (∀ a j, K a j ∈ S) →
-    (∀ a, Finset.univ.sup (K a) = T ∧ ∑ j, rk (K a j) = rk T) → ∀ η > 0, ∃ Θ : F.Sub (Unit ⊕ Unit), IsPacking Θ ∧
-      ∀ X ≤ ρ (turn Θ T), Fintype.card A * (rk T - rk X - η) ≤ ∑ a, ∑ j, exc (ρ (turn Θ (K a j))) X
 
 variable (G) in
 def IsFar (𝒰 : Ultrafilter ℕ) (x : ℕ → P) : Prop := ∃ (y : P) (g : ℕ → G), Tendsto g 𝒰 (cocompact G) ∧ ∀ᶠ n in 𝒰, x n = g n • y

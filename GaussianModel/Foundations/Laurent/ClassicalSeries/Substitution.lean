@@ -97,29 +97,7 @@ theorem exists_eq (p : 0 < x.order) : ∃ τ : Subst k, τ (var k) = x := by
   have e g : (IsFractionRing.map i : k⸨X⸩ →+* k⸨X⸩) (g : k⟦X⟧) = φ g := IsLocalization.map_eq (S := k⸨X⸩) _ g
   exact ⟨⟨IsFractionRing.map i, fun c => by simpa using e (C c)⟩, by simpa using e X⟩
 
-theorem exists_sum (y : k⸨X⸩) : ∃ x : ℕ → k⸨X⸩, y = ∑ i ∈ .range τ.deg, τ (x i) * var k ^ i := by
-  obtain rfl | z := eq_or_ne y 0
-  · exact ⟨0, by simp⟩
-  obtain ⟨f, e⟩ := (order_nonneg (x := τ (var k ^ y.order.natAbs) * y)).1 <| by
-    rw [order_mul (by simp) z]; simp
-    nlinarith [neg_abs_le y.order, abs_nonneg y.order, show (1 : ℤ) ≤ τ.deg from mod_cast τ.deg_pos]
-  obtain ⟨x, rfl⟩ := Power.exists_sum _ τ.power_X_dvd f
-  refine ⟨fun i => (var k ^ y.order.natAbs)⁻¹ * x i, ?_⟩
-  simp [coe_power] at e
-  simp [mul_assoc, ← Finset.mul_sum, e]
-
-theorem surjective (h : σ.deg = 1) : Surjective σ := fun y => let ⟨x, e⟩ := σ.exists_sum y; ⟨x 0, by simp [e, h]⟩
-
 instance : IsLeftCancelMul (Subst k) := ⟨fun τ _ _ e => ext (τ.injective (DFunLike.congr_fun e _))⟩
-
-theorem dvd_iff : α ∣ σ ↔ σ (var k) ∈ Set.range α := by
-  refine ⟨fun ⟨τ, e⟩ => by simp [e], fun ⟨x, e⟩ => ?_⟩
-  have : 0 < (α x).order := by simp [e]
-  obtain ⟨τ, rfl⟩ := exists_eq (x := x) (by simpa using this)
-  exact ⟨τ, ext e.symm⟩
-
-theorem isUnit (h : σ.deg = 1) : IsUnit σ :=
-  let ⟨τ, e⟩ := dvd_iff (σ := 1).2 (surjective h _); isUnit_iff_exists.2 ⟨τ, e.symm, mul_left_cancel (a := σ) (by simp [← mul_assoc, ← e])⟩
 
 open Classical in
 variable (k) in

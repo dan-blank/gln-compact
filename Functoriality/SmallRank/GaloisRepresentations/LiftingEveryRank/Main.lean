@@ -1,19 +1,14 @@
 import Functoriality.SmallRank.GaloisRepresentations.LiftingEveryRank.LiftingTheorems
-import Functoriality.SmallRank.GaloisRepresentations.LiftingEveryRank.WeightDescent
-import Functoriality.SmallRank.GaloisRepresentations.LiftingEveryRank.BiquadraticBaseChange
+import Functoriality.SmallRank.GaloisRepresentations.FontaineMazurCompatibleSystems.ChoiceOfFields
+import Functoriality.SmallRank.GaloisRepresentations.FontaineMazurPrimeRank.QuadraticStep
 import Functoriality.SmallRank.GaloisRepresentations.Crystallinity.Signs
 import Functoriality.SmallRank.GaloisRepresentations.AutomorphyLifting.TraceCongruence
 section
 
 namespace AutomorphyLifting.E
 open AutomorphicTensorProduct.TensorProductFromCohomology
-theorem upF_holds : T.UpF := T.upF global_property_holds exponent_finite_place_holds lifting_first_property_holds weakLiftFormalProperties_holds SP_unitaryIsobaricStrongMultiplicityOne BaseChangeAndInduction.Main.archimedeanBaseChange_holds (LocalLanglandsCorrespondence.LocalLanglandsMain.op LocalLanglandsCorrespondence.Top.coh).bcW
-  (LocalLanglandsCorrespondence.LocalLanglandsMain.op LocalLanglandsCorrespondence.Top.coh).op4.op1.bC4 fieldConstructions_unconditional
 variable (s : UnitaryTraceFormula.TwistedSpectralExpansion)
 include s
 theorem inp : SpectralCrystallineHypotheses := ⟨s, Crystallinity.CrystallinityAssembly.crystallineEvenRankCM_holds s⟩
-theorem descFS : T.BiquadraticDescent := T.biquadraticDescent_of_weakBaseChange (LocalLanglandsCorrespondence.LocalLanglandsMain.op LocalLanglandsCorrespondence.Top.coh).op4.op1.dn (galoisRepresentationExistsEveryRank_holds (inp s)) at' SP_unitaryIsobaricStrongMultiplicityOne weakLiftFormalProperties_holds
-  (LocalLanglandsCorrespondence.LocalLanglandsMain.op LocalLanglandsCorrespondence.Top.coh).bcW global_property_holds exponent_finite_place_holds BaseChangeAndInduction.Main.archimedeanBaseChange_holds AutomorphicTensorProduct.places AutomorphicTensorProduct.splitF
-theorem automorphy_lifting_step_cm : AutomorphyLiftingStepCM := automorphyLiftingStepCM_of (liftGS (inp s)) (AutomorphyLifting.liftGS s) upF_holds (descFS s) at'
 end AutomorphyLifting.E
 end

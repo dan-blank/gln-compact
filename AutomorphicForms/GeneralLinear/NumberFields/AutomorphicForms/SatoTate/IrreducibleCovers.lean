@@ -1,5 +1,6 @@
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.SatoTate.Lemmas
-import GaussianModel.SteinbergRankThree.Automorphic.GL3.ConverseTheorem.Family.Hecke
+import GaussianModel.SteinbergRankThree.Automorphic.GL3.ConverseTheorem.Family.AdelicGroup
+import GaussianModel.SteinbergRankThree.Automorphic.GL3.ConverseTheorem.Family.Smooth
 import GaussianModel.FormsAsCovers.Correspondence.ConverseTheorem.ConverseHypotheses
 import GaussianModel.FormsAsCovers.Correspondence.RankinSelberg
 import GaussianModel.SteinbergRankThree.Automorphic.GL3.ConverseTheorem.Family.Haar

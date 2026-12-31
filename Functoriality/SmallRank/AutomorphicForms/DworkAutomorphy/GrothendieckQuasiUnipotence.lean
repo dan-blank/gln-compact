@@ -380,39 +380,6 @@ end
 end
 section
 
-open scoped Matrix Pointwise Classical
-open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial
-open AutomorphicRepresentationsGL (Cusp Fixes Hecke)
-
-noncomputable section
-namespace DworkFamily
-namespace FieldExtensionAscent
-open PolarisedDeformation
-
-theorem sup_mem {A B : Fld} {g : G} (a : g ∈ Gal A) (b : g ∈ Gal B) : g ∈ Gal (A ⊔ B) := by
-  have h : A ⊔ B ≤ IntermediateField.fixedField (Subgroup.zpowers g) := by
-    refine sup_le (fun x hx => ?_) (fun x hx => ?_)
-    · rw [IntermediateField.mem_fixedField_iff]
-      rintro f ⟨k, rfl⟩
-      have e : g x = x := mem_Gal.1 a x hx
-      have := (MulAction.fixedBy_subset_fixedBy_zpow (α := Qb) g k) (show g • x = x from e)
-      exact this
-    · rw [IntermediateField.mem_fixedField_iff]
-      rintro f ⟨k, rfl⟩
-      have e : g x = x := mem_Gal.1 b x hx
-      have := (MulAction.fixedBy_subset_fixedBy_zpow (α := Qb) g k) (show g • x = x from e)
-      exact this
-  refine mem_Gal.2 fun x hx => ?_
-  exact (IntermediateField.mem_fixedField_iff _ _).1 (h hx) g (Subgroup.mem_zpowers g)
-
-variable {Lp L : Fld}
-
-end FieldExtensionAscent
-end DworkFamily
-end
-end
-section
-
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing
 
 namespace DworkFamily.FamilyDeRhamWeights

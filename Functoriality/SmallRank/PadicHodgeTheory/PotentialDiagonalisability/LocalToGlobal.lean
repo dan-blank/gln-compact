@@ -113,28 +113,4 @@ theorem Reach.fam (hL : T.HodgeTateDeRhamProperties p) (S : T.ConnectsRelationPr
   · simp only [fun x => hσ' x γ hγ]
     exact mem γ (le hγ) a b
 
-theorem globalPotDiagonalizable_of_local (hP : ∀ (p : ℕ) [Fact p.Prime], T.LocalPotDiagonalizable p) (hL : ∀ (p : ℕ) [Fact p.Prime], T.HodgeTateDeRhamProperties p)
-    (S : T.ConnectsRelationProperties) : T.GlobalPotDiagonalizable := by
-  intro m W hc hs p _ k P ρ _ hm hp _ ⟨k₁, l₁, f₁, c⟩
-  rw [hc] at c
-  have hL := hL p
-  obtain ⟨j, h⟩ := exists_ind hm hp
-  obtain ⟨χ, -, -, -, rel⟩ := hP p m _ _ (c.2 j h) (integral_pullback₅ _ _)
-  have : ∀ b, Rel (localPullbackRep j ρ) b → Reach j k P ρ b := fun b r => by
-    induction r with
-    | refl =>
-      obtain ⟨k₂, l₂, f₂, s⟩ := S.latticesConnectOverExtension₂ m p k₁ P ρ ρ c.1.at c.1.2.2.2 c.1.2.2.2
-        (iso_of_eq fun _ _ => rfl) c
-      exact ⟨ρ, k₂, l₁.trans l₂, f₂, fun _ _ => rfl,
-        cris_res hL f₂ (loc_mono l₂) (iso_of_eq fun _ _ => rfl) c, s⟩
-    | tail _ s ih => exact s.elim (ih.conj hL S h) (ih.fam hL S h)
-  obtain ⟨τ, k₂, l₂, f₂, e, c₂, s⟩ := this _ rel
-  obtain ⟨ψ, hψ⟩ := exists_dg_eq_of_gen_diagonal τ
-  have e' : ∀ g ∈ loc k₂ P, dg ψ g = τ g :=
-    loc_all h fun γ hγ => hψ _ _ (congrArg Units.val (e γ hγ))
-  have c' := cris_res hL f₂ le_rfl (σ' := dg ψ) (iso_of_eq fun g hg => by rw [gen, gen, e' g hg]) c₂
-  refine ⟨k₂, l₂, f₂, ψ, c'.1.2.2.2, by rw [hc]; exact c', ?_⟩
-  rw [hs]
-  exact S.res m p k₂ k₂ P _ _ _ _ f₂ f₂ le_rfl (iso_of_eq fun _ _ => rfl) (iso_of_eq e') s
-
 end PadicHodge

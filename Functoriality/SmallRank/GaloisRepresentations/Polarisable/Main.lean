@@ -608,13 +608,11 @@ theorem spec : TwistedSpectralExpansion := spec_of TwistedTraceFormula.spec
 theorem galWeak : GalWeak := (all_of TwistedTraceFormula.spec).1
 namespace Top
 theorem in1 : SpectralInputs := SpectralExpansionConsequences.in1 spec
-theorem key : Key := SpectralExpansionConsequences.key spec
 theorem up : Up := SpectralExpansionConsequences.up spec
 theorem down : Down := SpectralExpansionConsequences.down spec
 theorem ev2 : EvenRankOccurrence := SpectralExpansionConsequences.ev2 spec
 theorem galC : GaloisRepresentationsOfCuspForms := SpectralExpansionConsequences.galC spec
 theorem galW : WeakGaloisRepresentationsOfCuspForms := SpectralExpansionConsequences.galW spec
-theorem galoisTotallyRealSelfDual_holds₇ : GaloisTotallyRealSelfDual := SpectralExpansionConsequences.galoisTotallyRealSelfDual₂ spec
 theorem upIrr : UpIrr := SpectralExpansionConsequences.upIrr spec
 theorem galoisPrincipalSeriesSplit_holds₉ : GaloisPrincipalSeriesSplit := SpectralExpansionConsequences.galoisPrincipalSeriesSplit₂ spec
 theorem galDall : GaloisDefiniteAllForms := SpectralExpansionConsequences.galDall spec

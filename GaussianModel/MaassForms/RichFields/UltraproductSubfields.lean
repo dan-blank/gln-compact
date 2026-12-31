@@ -64,8 +64,6 @@ theorem uprod_mono (h : ∀ᶠ i in 𝒰, F i ≤ F' i) : uprod 𝒰 F ≤ uprod
 
 @[simp] theorem preimage_diagonal_ultrapower [Tensor L] (F : SubField L) : (F.upow 𝒰).preimage (udiag 𝒰 L) = F := by ext; simp
 
-theorem image_udiag_le [Tensor L] [Complete L] (F : SubField L) : F.image (udiag 𝒰 L) ≤ F.upow 𝒰 := (gc _ _ _).2 (by simp)
-
 theorem HasPackings.uprod (h : ∀ i, (k i).HasPackings) : (uprod 𝒰 k).HasPackings := fun ι _ _ => by
   choose Φ p m using fun i => h i ι
   obtain ⟨g, -, s⟩ := Nullstellensatz.exists_supported_copy Set.countable_empty Φ

@@ -19,8 +19,6 @@ theorem SPerm.sp {w : Sp n (Fv F v)} (h : IsSignedPermutation v w) : ∃ π ε, 
   · exact (h a).2 b e
 section sp
 variable {w : Sp n (Fv F v)} {π : Equiv.Perm (Fin n ⊕ Fin n)} {ε : Fin n ⊕ Fin n → Fv F v}
-theorem IsSignedPermutationOf.isSignedPermutation₂ (h : IsSignedPermutationOf w π ε) : IsSignedPermutation v w :=
-  ⟨π, fun a => ⟨by simpa [h.2] using h.1 a, fun b e => by simp [h.2, e]⟩⟩
 theorem IsSignedPermutationOf.sq (h : IsSignedPermutationOf w π ε) (a) : ε a * ε a = 1 := by rcases h.1 a with e | e <;> simp [e]
 theorem IsSignedPermutationOf.norm (h : IsSignedPermutationOf w π ε) (a) : ‖ε a‖ = 1 := by rcases h.1 a with e | e <;> simp [e]
 theorem IsSignedPermutationOf.ne (h : IsSignedPermutationOf w π ε) (a) : ε a ≠ 0 := by rcases h.1 a with e | e <;> simp [e]
@@ -87,20 +85,5 @@ theorem can_mul_u {lam} {x y : M.G} (hx : Can M x) (hy : Can M y) (px : M.pr x �
   rw [map_mul, map_mul, (can_spec M (u_nil (mul_mem px py))).1, ← map_mul, ← map_mul, ← map_mul, e] at hn
   rw [e]
   exact can_mul_P M (can_conj M w hx) (can_conj M w hy) (by simpa using hw _ px) (by simpa using hw _ py) hn
-theorem can_mul {lam} {u u' : Sp n (Fv F v)} (hu : u ∈ localUnipotentRadicalSp v lam) (hu' : u' ∈ localUnipotentRadicalSp v lam) :
-    can M (u * u') = can M u * can M u' := by
-  obtain ⟨h1, h2⟩ := can_spec M (u_nil hu)
-  obtain ⟨h1', h2'⟩ := can_spec M (u_nil hu')
-  rw [← can_eq M (can_mul_u M h2 h2' (h1.symm ▸ hu) (h1'.symm ▸ hu')), map_mul, h1, h1']
-theorem can_ev (lam) : ∀ᶠ k : M.K' in 𝓝 1, k.1 ∈ localUnipotentRadicalSp v lam → can M k.1 = M.s k := by
-  obtain ⟨w, hw⟩ := exists_flip (v := v) lam
-  obtain ⟨w, rfl⟩ := M.surj w
-  filter_upwards [ev_ω M (M.ω w⁻¹ (oS n v))] with k hk hu
-  rw [← M.projSection k]
-  refine can_eq M (can_of_conj M w (can_of_e M (by simpa [M.projSection] using hw _ hu) ?_ (e_fix M ?_)))
-  · rw [map_mul, map_mul, map_inv, M.projSection]
-    exact nil_conj (u_nil hu) (congrArg Subtype.val (inv_mul_cancel (M.pr w)))
-      (congrArg Subtype.val (mul_inv_cancel (M.pr w)))
-  · rw [ω_mul, ω_mul, hk, ← ω_mul]; simp
 end G1
 end SymplecticTransfer

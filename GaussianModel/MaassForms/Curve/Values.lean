@@ -1,5 +1,4 @@
 import GaussianModel.MaassForms.Curve.Values.GenericPoints
-import GaussianModel.MaassForms.Curve.Values.AlgebraicFamilies
 
 noncomputable section
 

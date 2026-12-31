@@ -60,9 +60,4 @@ instance RelEffCartierDiv.isIso_subschemeIota_snd_of_degree_one (D : RelEffCarti
   have := D.flat
   exact (Scheme.Hom.isIso_iff_finrank_eq _).mpr (funext fun t => D.finrank_eq t)
 
-variable {f} in
-
-noncomputable def RelEffCartierDiv.toPoint (D : RelEffCartierDiv f 1 g) : T ⟶ 𝒞 :=
-  inv (D.I.subschemeι ≫ pullback.snd f g) ≫ D.I.subschemeι ≫ pullback.fst f g
-
 end AlgebraicGeometry

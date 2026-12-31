@@ -144,7 +144,4 @@ theorem tendsto_sum_sites {f : Plane ℓ → ℝ} (c : Continuous f) (s : HasCom
   Metric.nhds_basis_closedBall.tendsto_right_iff.2 fun _ p => (h.eventually (eventually_sum_sites c s p)).mono fun _ h => h _
 
 theorem mass_div (D : Div ℓ) : D.mass = ∫ u, D u := Divisor.mass_eq_integral (G := Shift ℓ) D
-theorem mass_profile (α : Profile (Shift ℓ)) : α.mass = ∫ u, α (shift u) := α.mass_eq_integral
-theorem shift_smul_apply (v : Plane ℓ) (D : Div ℓ) (u) : (shift v • D) u = D (u - v) := by simp [neg_add_eq_sub]
-
 end Maass.Line

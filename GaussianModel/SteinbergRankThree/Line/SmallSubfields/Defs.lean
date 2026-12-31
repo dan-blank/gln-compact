@@ -8,12 +8,6 @@ open GaussianFoundations GaussianFoundations.Galois GaussianFoundations.Integers
 
 variable {L K : Lin} {Z : GaussianFoundations.Flow}
 
-variable (L) in
-abbrev RankTest := Σ m n : ℕ, Mat (Fin m) (Fin n) × L.Sub (Fin m)
-
-def KeepsRanks [Ranked L] [Ranked K] (x : ∀ {ι : Type} [Finite ι], L.Sub ι → K.Sub ι) (s : Set (RankTest L)) : Prop :=
-  ∀ t ∈ s, rk (t.2.2.2.map t.2.2.1) ≤ rk ((x t.2.2.2).map t.2.2.1)
-
 variable [World L] {Θ : Integers.Theta L}
 
 @[ext] structure SmallField (N : Cover Θ Z) where

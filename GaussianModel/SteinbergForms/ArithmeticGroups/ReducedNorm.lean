@@ -26,8 +26,6 @@ theorem exists_basisD : ∃ b : Basis (Fin (n ^ 2)) F B, ∀ i j k, IsIntegral �
 
 def basisD : Basis (Fin (n ^ 2)) F B := (exists_basisD B).choose
 
-theorem isIntegral_basisD (i j k) : IsIntegral ℤ ((basisD B).repr ((basisD B) i * (basisD B) j) k) := (exists_basisD B).choose_spec i j k
-
 variable {B}
 
 def baseReducedTrace : B →ₗ[F] F := (n : F)⁻¹ • (LinearMap.trace F B ∘ₗ (Algebra.lmul F B).toLinearMap)
@@ -130,13 +128,6 @@ theorem trace_unique {V : Type*} [AddCommGroup V] [Module F V] (f : B →ₗ[F] 
   simp only [map_sub, map_smul, e, baseReducedTrace_one, smul_eq_mul]; ring
 
 @[simp] theorem reducedTrace_one : trd (1 : Alg B R) = n := by rw [← map_one (Alg.of R), reducedTrace_of₂, baseReducedTrace_one, map_natCast]
-
-theorem reducedTrace_mul_comm (x y : Alg B R) : trd (x * y) = trd (y * x) := by
-  induction x using Alg.induction with
-  | add => simp [add_mul, mul_add, *]
-  | smul r x => induction y using Alg.induction with
-    | add _ _ a b => simp only [add_mul, mul_add, map_add, a, b]
-    | smul s y => simp only [smul_mul_smul_comm, ← map_mul, map_smul, reducedTrace_of₂, baseReducedTrace_mul_comm x, mul_comm r]
 
 @[simp] theorem reducedTrace_map₂ [Algebra F S] (φ : R →ₐ[F] S) (x : Alg B R) : trd (Alg.map φ x) = φ (trd x) := by induction x using Alg.induction <;> simp [*]
 
@@ -245,10 +236,6 @@ def baseReducedNorm : B →* F := reducedNorm₂.comp (Alg.of F).toMonoidHom
 theorem reducedNorm_smul₂ (r : R) (x : Alg B R) : reducedNorm₂ (r • x) = r ^ n * reducedNorm₂ x := by simp [Algebra.smul_def]
 @[simp] theorem reducedNorm_zero₄ : reducedNorm₂ (0 : Alg B R) = 0 := by simpa using reducedNorm_smul₂ (0 : R) (0 : Alg B R)
 
-theorem monic_reducedCharpoly (x : Alg B R) : (reducedCharpoly x).Monic := by
-  obtain ⟨K, _, ρ, φ, h, i⟩ := Alg.exists_matrices B R
-  exact Polynomial.monic_of_injective i (charpoly_eq_map_reducedCharpoly ρ φ h x ▸ Matrix.charpoly_monic _)
-
 @[simp] theorem natDegree_reducedCharpoly [Nontrivial R] (x : Alg B R) : (reducedCharpoly x).natDegree = n := by
   obtain ⟨K, _, ρ, φ, h, i⟩ := Alg.exists_matrices B R
   have := i.nontrivial
@@ -261,22 +248,6 @@ theorem monic_reducedCharpoly (x : Alg B R) : (reducedCharpoly x).Monic := by
 
 def Alg.adj (x : Alg B R) : Alg B R := (-(-1) ^ n : R) • ∑ k ∈ Finset.range n, (reducedCharpoly x).coeff (k + 1) • x ^ k
 
-theorem Alg.adj_mul (x : Alg B R) : x.adj * x = algebraMap R _ (reducedNorm₂ x) := by
-  have := aeval_self_reducedCharpoly x
-  rw [Polynomial.aeval_eq_sum_range' (n := n + 1) (Nat.lt_succ_of_le (Polynomial.natDegree_le_iff_coeff_eq_zero.2 fun k h => by rw [coeff_reducedCharpoly, ite_eq_right h.not_ge])),
-    Finset.sum_range_succ', ← eq_neg_iff_add_eq_zero] at this
-  simp only [adj, smul_mul_assoc, Finset.sum_mul, ← pow_succ, this]
-  simp [reducedNorm_apply₂, Algebra.algebraMap_eq_smul_one, smul_smul]
-
-theorem Alg.commute_adj (x : Alg B R) : Commute x x.adj := .smul_right (.sum_right _ _ _ fun _ _ => .smul_right (.self_pow ..) _) _
-
-theorem Alg.mul_adj (x : Alg B R) : x * x.adj = algebraMap R _ (reducedNorm₂ x) := x.commute_adj.eq.trans x.adj_mul
-
-theorem isUnit_reducedNorm₂ {x : Alg B R} : IsUnit (reducedNorm₂ x) ↔ IsUnit x := by
-  refine ⟨fun ⟨u, e⟩ => ⟨⟨x, u⁻¹.1 • x.adj, ?_, ?_⟩, rfl⟩, fun h => h.map _⟩
-  · rw [mul_smul_comm, Alg.mul_adj, ← e, Algebra.smul_def, ← map_mul]; simp
-  · rw [smul_mul_assoc, Alg.adj_mul, ← e, Algebra.smul_def, ← map_mul]; simp
-
 section
 
 variable {K : Type} [CommRing K] (ρ : B →+* Mat K) (φ : F →+* K) (h : ∀ r, ρ (algebraMap F _ r) = algebraMap K _ (φ r)) (x : B)
@@ -284,9 +255,6 @@ include h
 
 theorem trace_eq_map_reducedTrace : (ρ x).trace = φ (baseReducedTrace x) := by simpa using trace_eq_reducedTrace₂ (Alg.lift φ ρ h) φ (Alg.lift_algebraMap _ _ _) (Alg.of F x)
 theorem det_eq_map_reducedNorm : (ρ x).det = φ (baseReducedNorm x) := by simpa using det_eq_reducedNorm₂ (Alg.lift φ ρ h) φ (Alg.lift_algebraMap _ _ _) (Alg.of F x)
-
-theorem charpoly_eq_map_reducedCharpoly_base : (ρ x).charpoly = (baseReducedCharpoly x).map φ := by
-  simpa using charpoly_eq_map_reducedCharpoly (Alg.lift φ ρ h) φ (Alg.lift_algebraMap _ _ _) (Alg.of F x)
 
 end
 
@@ -296,8 +264,6 @@ variable {p : ℕ} [Fact p.Prime] (P : SplitPrime B p) (x : B)
 
 @[simp] theorem trace_mat : (P.mat x).trace = P.emb (baseReducedTrace x) := trace_eq_map_reducedTrace _ _ P.mat_algebraMap x
 @[simp] theorem det_mat : (P.mat x).det = P.emb (baseReducedNorm x) := det_eq_map_reducedNorm _ _ P.mat_algebraMap x
-theorem mat_smul (a : F) : P.mat (a • x) = P.emb a • P.mat x := by simp [Algebra.smul_def]
-
 end SplitPrime
 
 @[simp] theorem baseReducedNorm_algebraMap (a : F) : baseReducedNorm (algebraMap F B a) = a ^ n := show reducedNorm₂ (Alg.of F _) = _ by rw [Alg.of_algebraMap, reducedNorm_algebraMap₅]; rfl
@@ -320,8 +286,6 @@ def Alg.coords : Alg B R ≃L[R] (Fin (n ^ 2) → R) :=
   ⟨(Alg.basis B R).equivFun, IsModuleTopology.continuous_of_linearMap (Alg.basis B R).equivFun.toLinearMap,
     IsModuleTopology.continuous_of_linearMap (Alg.basis B R).equivFun.symm.toLinearMap⟩
 
-theorem Alg.coords_apply (x : Alg B R) (i) : coords x i = (basis B R).repr x i := rfl
-
 instance [T2Space R] : T2Space (Alg B R) := (Alg.coords (B := B) (R := R)).toHomeomorph.isEmbedding.t2Space
 instance [LocallyCompactSpace R] : LocallyCompactSpace (Alg B R) := (Alg.coords (B := B) (R := R)).toHomeomorph.isClosedEmbedding.locallyCompactSpace
 instance [SecondCountableTopology R] : SecondCountableTopology (Alg B R) := (Alg.coords (B := B) (R := R)).toHomeomorph.secondCountableTopology
@@ -338,8 +302,5 @@ instance [SecondCountableTopology R] : SecondCountableTopology (Alg B R) := (Alg
 @[fun_prop] theorem continuous_reducedNorm₃ : Continuous (reducedNorm₂ (B := B) (R := R)) := continuous_const.mul (continuous_coeff_reducedCharpoly 0)
 
 @[fun_prop] theorem Alg.continuous_adj : Continuous (adj (B := B) (R := R)) := by unfold adj; fun_prop
-
-theorem Alg.continuous_map [Algebra F S] [TopologicalSpace S] [IsTopologicalRing S] {φ : R →ₐ[F] S} (h : Continuous φ) : Continuous (map (B := B) φ) :=
-  IsModuleTopology.continuous_of_ringHom (R := R) _ (((continuous_algebraMap S (Alg B S)).comp h).congr fun _ => by simp)
 
 end SteinbergForms

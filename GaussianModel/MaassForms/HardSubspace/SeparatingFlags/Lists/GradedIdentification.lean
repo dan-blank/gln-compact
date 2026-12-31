@@ -40,8 +40,6 @@ theorem down_induce (X) : down ι i (S.induce X) = (packAlong ι R).relImage X :
 theorem down_surjective : Function.Surjective (down ι i) := fun Y =>
   ⟨S.induce ((packAlong ι R).relPreimage Y), by rw [down_induce, (iso_along i).relImage_relPreimage]; simp⟩
 
-theorem lift_eq (Y) : S.lift Y = (packAlong ι R).relPreimage (down ι i Y) := by rw [down_apply, (iso_along i).relPreimage_relImage]; simp
-
 theorem down_le_comap {κ : Type} [Finite κ] {g : Mat ι κ} {Y Z} (h : Y ≤ Lin.Sub.comap g Z) : down ι i Y ≤ (down κ i Z).comap g := fun v m => by
   obtain ⟨_, m, r⟩ := mem_relImage.1 m
   obtain ⟨t, c, rfl⟩ := (S.mem_lift _).1 m

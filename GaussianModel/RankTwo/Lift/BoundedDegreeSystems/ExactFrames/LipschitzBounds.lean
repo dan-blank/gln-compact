@@ -174,13 +174,6 @@ theorem Hulls.near (h : N.Hulls w γ 𝒰 κ a b M ε) (n : N.Valid) (p : Close 
     refine UpperAt.near (h.upper u ⟨c.1, c.2.trans i.2⟩ d f) n (p.mono l le_rfl) (q.mono l le_rfl) (r.mono l le_rfl)
       (.mono (.of_mem ?_ ?_ ?_) l le_rfl) f t (o.trans l) <;> grind
 
-theorem Counts.near (h : N.Counts w γ 𝒰 κ a b M ε) (n : N.Valid) (u : 0 ≤ κ) (p : Close H s a a') (q : Close H s b b') (a₀ : 0 ≤ a) (b₀ : 0 ≤ b)
-    (o : 1 ≤ H) : N.Counts w γ 𝒰 κ a' b' M (ε + 34 * max H M ^ 2 * s) := by
-  have := n.rank_pos; have := p.nonneg
-  have : H * s ≤ max H M ^ 2 * s := by gcongr; nlinarith [le_max_left H M]
-  have : 0 ≤ H * s := by positivity
-  refine ⟨h.toHulls.near n p q a₀ b₀ o, h.generic.imp fun _ h => ⟨h.1.trans ?_, h.2.trans ?_⟩⟩ <;> gcongr ?_ * _ <;> linarith [(p.mul q).symm.le]
-
 omit m in
 theorem Matches.near (h : N.Matches V γ κ a b A M ε) (n : N.Valid) (n' : (N * V).Valid) (u : 0 ≤ κ) (e : 0 ≤ ε) (p : Close H s a a')
     (q : Close H s b b') (c : Close H s A A') (a₀ : 0 ≤ a) (b₀ : 0 ≤ b) (A₀ : 0 ≤ A') (o : 1 ≤ H) :

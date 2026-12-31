@@ -212,13 +212,6 @@ theorem mat_mul {l : ℕ} [Fact l.Prime] {M : Type} [AddCommGroup M] (b : Module
     (φ ψ : Module.End ℤ M) : mat b (φ * ψ) = mat b φ * mat b ψ := by
   rw [mat, mat, mat, map_mul]
   exact LinearMap.toMatrix_mul _ _ _
-theorem mat_comm {l : ℕ} [Fact l.Prime] {M : Type} [AddCommGroup M] (b : Module.Basis (Fin 4) ℤ_[l] (TateModule l M))
-    (φ ψ : Module.End ℤ M) (h : ∀ (n : ℕ) x, (l ^ n) • x = 0 → φ (ψ x) = ψ (φ x)) :
-    mat b φ * mat b ψ = mat b ψ * mat b φ := by
-  rw [← mat_mul, ← mat_mul]
-  refine congrArg (LinearMap.toMatrix b b) (?_ : TateModule.rep l M (Module.End ℤ M) (φ * ψ) = _)
-  refine LinearMap.ext fun x => Subtype.ext (funext fun n => ?_)
-  exact h n _ (by rw [← natCast_zsmul]; exact TateModule.torsion x n)
 end IsobaricTransportTorsionCharpoly
 open IsobaricTransportTorsionCharpoly
 end AbelianSurfaceModularity

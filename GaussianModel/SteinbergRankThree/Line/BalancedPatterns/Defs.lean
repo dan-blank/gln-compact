@@ -28,11 +28,4 @@ variable (L) in
 def HasPatterns : Prop := ∀ d > 0, ∀ r : ℕ, ∀ ρ ∈ Set.Ioo (0 : ℝ) 1, ∀ ε > 0, ∃ c > 0, ∀ δ > 0, ∀ R : ℕ, ∃ P : Pattern L (Fin d → ℝ), Balanced P δ ρ ∧
   ∀ u₀ (u : Fin r → Fin d → ℝ), ∃ Y, Neutral Y ∧ rk Y = c ∧ ∀ m : Fin r → ℤ, (∀ i, |m i| ≤ R) → exc Y (P (u₀ + ∑ i, m i • u i)) ≤ ε * c
 
-class Unstable : Prop where
-  out {τ : Scale} {F : Type} [Field F] [NumberField F] {L : Lin} [World L] (𝓦 : Wide τ F L) {d : ℕ} (g : mixedSpace F ≃L[ℝ] Fin d → ℝ) : HasPatterns L →
-    ∀ C : Class L, (∀ s : Set (L.Sub Unit), s.Finite → ∃ φ : Emb L L, (∀ X : L.Sub Unit, Neutral X → Neutral (φ X)) ∧ ∀ X ∈ s, C (φ X)) →
-    ∃ c > 0, ∀ δ > 0, ∃ P : Pattern L _, Balanced P δ ∧ (∀ u, C (P u)) ∧ ∀ᶠ x in Ideles.fine F, ∀ z, ∀ s > 0,
-      let X := (P.comap g).line x z
-      c * (s * #X.support) ≤ count 𝓦.toMatrices X s (s * #X.support / 2)
-
 end SteinbergRankThree.Line

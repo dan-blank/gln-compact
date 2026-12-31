@@ -84,10 +84,6 @@ theorem isRep_mono {l m : ℕ} [Fact l.Prime] {H H' : Subgroup G} (h : H' ≤ H)
     (hr : IsRep H ρ) : IsRep H' ρ :=
   ⟨fun a ha b hb => hr.1 a (h ha) b (h hb), hr.2.mono fun _ hx => h hx⟩
 
-theorem irr_mono {A : Type} [Field A] {m : ℕ} {H H' : Subgroup G} (h : H ≤ H') {r : Rep m A}
-    (hr : Irr H r) : Irr H' r :=
-  fun V hV => hr V fun g hg => hV g (h hg)
-
 theorem unram_mono {A : Type} [CommRing A] {m : ℕ} {K K' : Fld} (h : K ≤ K') {P : Ideal Zb}
     {r : Rep m A} (hu : Unram K P r) : Unram K' P r :=
   fun g hg => hu g ⟨hg.1, Gal_anti h hg.2⟩

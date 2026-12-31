@@ -16,8 +16,6 @@ variable [World L] [Core L] {F F' G G' H : L.Sheaf ι} {X Y : L.Sub ι} {V V' : 
 
 theorem le_sheaf_iff (h : Bdl X) : F ≤ sheaf X ↔ sat F ≤ X := ⟨fun l => sat_sheaf h ▸ sat.mono l, le_sheaf h⟩
 theorem le_sheaf_sat (F : L.Sheaf ι) : F ≤ sheaf (sat F) := le_sheaf (isBundle_sat F) le_rfl
-theorem sheaf_le_sheaf (h : Bdl X) (h' : Bdl Y) : sheaf X ≤ sheaf Y ↔ X ≤ Y := by rw [le_sheaf_iff h', sat_sheaf h]
-theorem sheaf_inj (h : Bdl X) (h' : Bdl Y) : sheaf X = sheaf Y ↔ X = Y := by simp only [le_antisymm_iff, sheaf_le_sheaf, h, h']
 theorem sat_sheaf_le (X : L.Sub ι) : sat (sheaf X) ≤ X := by by_cases h : Bdl X <;> simp [h, sheaf_of_not_isBundle]
 theorem sheaf_mono (h : Bdl Y) (l : X ≤ Y) : sheaf X ≤ sheaf Y := le_sheaf h ((sat_sheaf_le X).trans l)
 
@@ -185,14 +183,6 @@ theorem len_inf_inf (s : sat F ≤ sat G) (s' : sat F' ≤ sat G') : len (F ⊓ 
 
 theorem len_sup_le (s : sat F ≤ sat G) (s' : sat F' ≤ sat G) : len (F ⊔ F') G ≤ len F G + len F' G := by simpa using len_sup_sup s s'
 theorem len_inf_le (s : sat F ≤ sat G) (s' : sat F ≤ sat G') : len F (G ⊓ G') ≤ len F G + len F G' := by simpa using len_inf_inf s s'
-
-theorem len_finsetSup_le {s : Finset β} {F G : β → L.Sheaf ι} (h : ∀ a ∈ s, sat (F a) ≤ sat (G a)) :
-    len (s.sup F) (s.sup G) ≤ ∑ a ∈ s, len (F a) (G a) := by
-  induction s using Finset.cons_induction with
-  | empty => simp
-  | cons a s _ ih =>
-    rw [Finset.forall_mem_cons] at h; rw [Finset.sup_cons, Finset.sup_cons, Finset.sum_cons]
-    exact (len_sup_sup h.1 (by simpa only [Hom.map_finsetSup] using Finset.sup_mono_fun h.2)).trans (add_le_add le_rfl (ih h.2))
 
 theorem len_map_le (f : Mat ι κ) (s : sat F ≤ sat G) : len (F.map f) (G.map f) ≤ len F G :=
   (len_map ..).trans_le (len_mono le_rfl ((gc f).le_u_l G) s)

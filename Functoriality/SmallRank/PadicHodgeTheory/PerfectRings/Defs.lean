@@ -1168,8 +1168,6 @@ structure CoRes where
 namespace CoRes
 variable (s : CoRes C R) {s' : CoRes C R'}
 def d (a : ℕ) : s.I a ⟶ s.I (a + 1) := s.π a ≫ s.ι (a + 1)
-def wh (G : C' ⥤ C) : CoRes C' R :=
-  ⟨fun a => G ⋙ s.I a, fun a => G ⋙ s.Z a, _, _, fun a => (s.ex a).wh G⟩
 structure Hom (σ : R →+* R') (s : CoRes C R) (s' : CoRes C R') where
   i : ∀ a, (ab R).obj (s.I a) ⟶ (ab R').obj (s'.I a)
   z : ∀ a, (ab R).obj (s.Z a) ⟶ (ab R').obj (s'.Z a)

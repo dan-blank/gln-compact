@@ -59,19 +59,6 @@ theorem unique (d : s.Nodup) (h : Stands U s Y l X) (k : Stands U s Y' l X) : Y 
     | step a k => exact ((new k).2 (c.perm.symm.subset (new k).1)).elim
   | step a h ih => exact ih (k.cons (new h).1 (new h).2)
 
-theorem exists_chart (sp : ∀ a, Spectator (U a)) (c : Chart L (word U s)) (p : (m ++ l).Perm s) :
-    ∃ e : Chart L (word U l), ∀ {ι : Type} [Finite ι] (X : SumSubobject (word U l) ι), ∃ Y, Stands U s Y l X ∧ c Y = e X := by
-  induction m generalizing l with
-  | nil =>
-    obtain ⟨f, k⟩ := exists_canon U (l := l) p
-    have := k.isIso
-    exact ⟨c.pull f, fun X => ⟨_, .base k rfl, rfl⟩⟩
-  | cons a m h =>
-    obtain ⟨e, h⟩ := h (l := a :: l) (List.perm_middle.trans p)
-    have b := spectator_word sp l
-    exact ⟨⟨e.toHom.comp (upHom (sp a) b.bundle), b, fun X => (e.rk_eq _).trans (subobjectRank_up (sp a) b.bundle X)⟩,
-      fun X => (h (up (U a) X)).imp fun Y h => ⟨.step a h.1, h.2⟩⟩
-
 end Stands
 
 theorem exists_append (d : l.Nodup) (h : l ⊆ s) : ∃ m, (m ++ l).Perm s := by
@@ -82,30 +69,6 @@ structure Cocone where
   φ (l : List J) : l.Nodup → Chart L (word U l)
   cons {ι : Type} [Finite ι] {a : J} {l : List J} (h h') (X : SumSubobject (word U l) ι) : φ (a :: l) h (up (U a) X) = φ l h' X
   canon {ι : Type} [Finite ι] {l l' : List J} {f} (h' h) (X : SumSubobject (word U l) ι) : Canon U l l' f → φ l' h' (push f X) = φ l h X
-
-theorem exists_cocone (sp : ∀ a, Spectator (U a)) : ∃ (L : Lin) (_ : Ranked L), Nonempty (Cocone U L) := by
-  classical
-  let r (s : Finset J) := (spectator_word sp s.toList).prerank
-  let c s : Chart (r s).Quot (word U s.toList) := ⟨(r s).proj, spectator_word sp _, (r s).rk_proj⟩
-  let 𝒰 : Ultrafilter (Finset J) := .of atTop
-  obtain ⟨L, _, ⟨Λ⟩⟩ := Ultra.exists 𝒰 fun s => (r s).Quot
-  let v {ι} [Finite ι] l (X : SumSubobject (word U l) ι) s := c s (Classical.epsilon (Stands U s.toList · l X))
-  have hv {ι} [Finite ι] {l} {X : SumSubobject (word U l) ι} {s Y} (h : Stands U s.toList Y l X) : v l X s = c s Y :=
-    congrArg (c s ·) ((Classical.epsilon_spec (p := (Stands U s.toList · l X)) ⟨Y, h⟩).unique s.nodup_toList h)
-  clear_value v
-  have ev {l : List J} (d : l.Nodup) : ∀ᶠ s in 𝒰, ∃ e : Chart (r s).Quot (word U l),
-      ∀ {ι : Type} [Finite ι] (X : SumSubobject (word U l) ι), v l X s = e X ∧ ∃ Y, Stands U s.toList Y l X := by
-    refine Ultrafilter.of_le _ ((eventually_ge_atTop l.toFinset).mono fun s h => ?_)
-    obtain ⟨m, p⟩ := exists_append d (s := s.toList) fun a m => by simpa using h (List.mem_toFinset.2 m)
-    exact (Stands.exists_chart sp (c s) p).imp fun e h ι _ X => (h X).elim fun Y h => ⟨(hv h.1).trans h.2, Y, h.1⟩
-  refine ⟨L, _, ⟨fun l d => ⟨.mk' (fun X => Λ.lim (v l X)) (fun X Y => ?_) (fun f X => ?_) fun f X => ?_, spectator_word sp l, fun X => ?_⟩,
-    fun h _ X => ?_, fun h _ X k => ?_⟩⟩
-  · exact (Λ.lim_congr ((ev d).mono fun s ⟨e, h⟩ => by simp [h])).trans (Λ.lim_inf trivial trivial)
-  · exact (Λ.lim_congr ((ev d).mono fun s ⟨e, h⟩ => by simp [h])).trans (Λ.lim_map _ trivial)
-  · exact (Λ.lim_congr ((ev d).mono fun s ⟨e, h⟩ => by simp [h])).trans (Λ.lim_comap _ trivial)
-  · exact tendsto_nhds_unique (Λ.tendsto_rk _) (tendsto_const_nhds.congr' ((ev d).mono fun s ⟨e, h⟩ => by simp [h]))
-  · exact Λ.lim_congr ((ev h).mono fun s ⟨e, h⟩ => (h _).2.elim fun Y h => (hv h).trans (hv (.step _ h)).symm)
-  · exact Λ.lim_congr ((ev h).mono fun s ⟨e, h⟩ => (h _).2.elim fun Y h => (hv h).trans (hv (h.canon k rfl)).symm)
 
 namespace Cocone
 variable (K : Cocone U L)
@@ -182,16 +145,6 @@ variable (U L) in
 structure Colimit extends Cocone U L where
   spec (a : J) : Spectator (U a)
   onto {ι : Type} [Finite ι] (Y : L.Sub ι) : ∃ l, toCocone.Has l Y
-
-theorem exists_colimit (sp : ∀ a, Spectator (U a)) : ∃ (L : Lin) (_ : Ranked L), Nonempty (Colimit U L) := by
-  obtain ⟨L, _, ⟨K⟩⟩ := exists_cocone sp
-  let R := K.range sp
-  have this (l h) : ∃ c : Chart R.lin (word U l), ∀ {ι : Type} [Finite ι] (X : SumSubobject _ ι), R.incl (c X) = K.φ l h X :=
-    ⟨⟨.mk' (fun X => R.toLin (K.φ l h X) ⟨l, h, X, rfl⟩) (fun _ _ => R.incl_eq_iff.1 (Hom.map_inf (K.φ l h).toHom ..))
-      (fun _ _ => R.incl_eq_iff.1 ((K.φ l h).map_map ..)) fun _ _ => R.incl_eq_iff.1 ((K.φ l h).map_comap ..), (K.φ l h).spec, (K.φ l h).rk_eq⟩, fun _ => rfl⟩
-  choose φ e using this
-  exact ⟨R.lin, inferInstance, ⟨⟨φ, fun h h' X => R.incl_eq_iff.1 (by rw [e, e, K.cons]), fun _ _ X c => R.incl_eq_iff.1 (by rw [e, e, K.canon _ _ _ c])⟩,
-    sp, fun Y => (R.incl_mem Y).imp fun l ⟨h, X, k⟩ => ⟨h, X, R.incl_eq_iff.1 (by rw [e, k])⟩⟩⟩
 
 namespace Colimit
 variable (K : Colimit U L)

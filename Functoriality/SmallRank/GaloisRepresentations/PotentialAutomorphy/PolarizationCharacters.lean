@@ -16,10 +16,6 @@ theorem complexConjugation_sq (h : IsCx c) : c * c = 1 := by
 theorem exists_complexConjugation₂ : ∃ c, IsCx c :=
   let φ : Qb →+* ℂ := (IsAlgClosed.lift : Qb →ₐ[ℚ] ℂ)
   (exists_conj φ).imp fun _ h => ⟨φ, h⟩
-theorem not_both (fd : FiniteDimensional ℚ k) (h : IsTotallyReal k) (h' : IsCMField k) : False := by
-  have := nf k
-  obtain ⟨w⟩ : Nonempty (InfinitePlace k) := inferInstance
-  exact InfinitePlace.not_isReal_iff_isComplex.2 (IsTotallyComplex.isComplex w) (IsTotallyReal.isReal w)
 theorem ext_emb (ψ : k →+* ℂ) : ∃ φ : Qb →+* ℂ, ∀ a : k, φ a = ψ a := by
   let := ψ.toAlgebra
   exact ⟨(IsAlgClosed.lift : Qb →ₐ[k] ℂ), fun a => (IsAlgClosed.lift : Qb →ₐ[k] ℂ).commutes a⟩
@@ -123,7 +119,6 @@ theorem continuous_quadraticCharacter (A : Type) [Ring A] [TopologicalSpace A] (
     intro a ha
     exact (Set.notMem_empty a (this.frontier_eq ▸ ha)).elim) continuous_const continuous_const
 def nu (l : ℕ) [Fact l.Prime] (k : Fld) (e : ℤ) (j : ℕ) (g : G) : Ql l := eps l g ^ e * dl _ k g ^ j
-theorem nu_mem {e j g} (h : g ∈ Gal k) : nu l k e j g = eps l g ^ e := by simp [nu, quadraticCharacter_of_mem h]
 theorem nu_chr (h : Plus F k) (e j) : IsChr (Gal F) (nu l k e j) :=
   ⟨fun a ha b hb => by simp only [nu, isHom_quadraticCharacter _ h a ha b hb, GaloisComparison.eps_mul, mul_zpow, mul_pow]; ring,
     by simp [nu, dl, GaloisComparison.eps_one],

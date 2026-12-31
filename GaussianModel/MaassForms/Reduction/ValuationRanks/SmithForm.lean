@@ -66,12 +66,6 @@ theorem r_low (t) : ϖ.r t (a.comp (c.comp a)) = ϖ.r (min t s) a := by
 
 theorem r_high (t) : ϖ.r t (a.comp (1 - c.comp a)) = ϖ.r t a - ϖ.r (min t s) a := by linarith [h.r_eq t, h.r_low t]
 
-theorem rk_high : rk (a.comp (1 - c.comp a)).range ≤ rk a.range - ϖ.r s a := by
-  have : (a.comp (1 - c.comp a)).range ≤ a.range ⊓ c.ker := Lin.Map.image_le_iff.2 fun u _ =>
-    Lin.Map.mem_preimage.2 (mem_inf.2 ⟨Lin.Map.mem_image.2 ⟨_, mem_top, rfl⟩, by simp [h.inv]⟩)
-  have e := h.rk_source; rw [Lin.Map.range, Lin.Map.image_comp] at e
-  linarith [rk_mono this, c.rk_exact a.range]
-
 end Powers.Smith
 
 private theorem exists_inverse (b : L.Map ι κ) {U W} (u : IsCompl ((val v b.graph).map .fst) (val v U)) (w : IsCompl (poles (val v) b.graph) (val v W)) :

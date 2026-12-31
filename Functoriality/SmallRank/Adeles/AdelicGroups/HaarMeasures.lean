@@ -149,7 +149,6 @@ theorem symmetricVolume_spec : (volU n v).IsAddHaarMeasure ∧ volU n v {b | IsI
   normalizedAddHaar_spec symInt_compact le_rfl (by
     rw [symInt_open.interior_eq]; exact ⟨0, fun i j => by simp⟩)
 instance volU_haar : (volU n v).IsAddHaarMeasure := symmetricVolume_spec.1
-theorem symmetricVolume_integral_eq_one : volU n v {b | IsIntegralMatrix₃ v b.1} = 1 := symmetricVolume_spec.2
 end SymplecticTransfer
 end
 end

@@ -182,9 +182,6 @@ theorem tendsto_unit_lim : Tendsto (fun n => (W n).unit / c n) 𝒰 (𝓝 (lim �
 
 @[simp] theorem term_div_lim (n v) : Λ.term n ((lim Λ W h).div v) = (W n).div v := (isLimit_lim ..).term_div n v
 
-theorem to_lim {ι : τ → Type} (R : Chart ι) {a} (m : Adic.Admissible a) :
-    Λ.To (fun n => ((W n).act (R.kernel a)).graph) ((lim Λ W h).act (R.kernel a)).graph := (isLimit_lim ..).to_act R m
-
 end
 
 section
@@ -205,9 +202,6 @@ theorem tendsto_unit_stretch : Tendsto (fun n => (e n : ℝ) * (W n).unit / c n)
   (ex_stretch Λ e W h).choose_spec.1 ▸ h.choose_spec.2
 
 @[simp] theorem term_div_stretch (n v) : Λ.term n ((stretch Λ e W h).div v) = (e n : ℝ) • (W n).div v := (isLimit_stretch ..).term_div n v
-
-theorem to_stretch {ι : τ.stretch 𝒰 e → Type} (R : Chart ι) {a} (m : Adic.Admissible a) :
-    Λ.To (fun n => ((W n).act ((R.term n).kernel fun i => a (n, i))).graph) ((stretch Λ e W h).act (R.kernel a)).graph := (isLimit_stretch ..).to_act R m
 
 end
 

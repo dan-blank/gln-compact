@@ -50,26 +50,4 @@ theorem theorem_A : BijOn (fun H : Subgroup G => ρ.fixedBy H) {H | IsClosed (H 
   InvOn.bijOn (f' := ρ.fixing) ⟨fun _ => ρ.fixing_fixedBy f, fun _ => ρ.fixedBy_fixing f rich⟩
     (fun _ _ _ _ _ x => ρ.fixedBy_apply.2 fun g _ => ρ.fixed_apply.1 x g) fun F _ => ρ.isClosed_fixing F
 
-theorem krasner (lie : NoSmallSubgroups G) : ∃ δ > 0, ∃ (κ : Type) (_ : Finite κ) (C : L.Sub κ), ρ.fixed C ∧
-    ∀ {Ω : Lin} [Tensor Ω] [Complete Ω] (σ τ : SitedFieldEmbedding L Ω) (F : SubField Ω), dist (τ C) (σ C) ≤ δ → ρ.fixed ≤ F.preimage σ → τ.range ≤ F → σ.range ≤ F := by
-  obtain ⟨ι, _, B, -, prim⟩ := f.exists_primitive lie
-  obtain ⟨V, v, lie⟩ := lie
-  rw [((ρ.continuous B).isClosedEmbedding fun g h (e : ρ g B = ρ h B) => mul_inv_eq_one.1 (prim _ (by simp [ρ.mul_apply, e]))).nhds_eq_comap] at v
-  obtain ⟨ε, e0, ball⟩ := (Metric.nhds_basis_ball.comap _).mem_iff.1 v
-  obtain ⟨δ, d0, κ, _, C, c, near⟩ := ρ.continuous_roots B (half_pos e0)
-  refine ⟨δ, d0, κ, ‹_›, C, c, fun σ τ F d l k => ?_⟩
-  obtain ⟨g, d⟩ := near σ.toPoint τ.toPoint d
-  obtain ⟨H, _, _, _, _, _, ⟨E'⟩⟩ := (ρ.isGalois.hasRoots rich σ l).isGaloisExt ((rich.1.image σ).mono ((SubField.gc _ _ _).2 l))
-  obtain ⟨E, q⟩ := f.galExt
-  have m {ι : Type} [Finite ι] (X : L.Sub ι) : (F ⊔ σ.range) (σ X) := SubField.sup_right (σ.range_self X)
-  obtain ⟨π, -, e⟩ := E.exists_restriction E' ((σ.comp (ρ g)).toPartialFieldEmb ⊤) (fun _ _ X x => by simpa [ρ.fixed_apply.1 x] using l x)
-    fun _ _ _ ⟨_, _, e⟩ => e ▸ m _
-  simp only [q, SitedFieldEmbedding.toPartialFieldEmb_apply, SitedFieldEmbedding.comp_apply, SitedFieldEmbedding.toPoint_apply] at e d
-  obtain rfl := MonoidHom.range_eq_bot_iff.1 <| lie π.range <| range_subset_iff.2 fun h => ball <| by
-    have t := k (τ.range_self B)
-    have := (E' h).dist_eq (E'.le t) (m (ρ g B))
-    rw [E'.fixes h t, e h trivial] at this
-    simpa using (dist_triangle_left _ _ (τ B)).trans_lt (add_lt_add (this.trans_lt d) d)
-  exact σ.range_le.2 fun _ _ X => E'.fixed_iff.2 ⟨m X, fun h => by simpa using e h (X := ρ g⁻¹ X) trivial⟩
-
 end GaussianFoundations.Galois

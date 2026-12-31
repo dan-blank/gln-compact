@@ -20,10 +20,4 @@ def Flat.reduce (h : Flat N e) : CoverPoint N K.Res :=
 variable {N e} in
 @[simp] theorem Flat.reduce_apply (h : Flat N e) {ι : Type} [Finite ι] (X : L.Sub ι) : h.reduce X = red (e X) := rfl
 
-structure HasFrobenius (φ : Z) : Prop where
-  flat : Flat N e
-  period : φ ∈ flat.reduce.periods
-  length : Z.HasLength flat.reduce.periods (Z.pos φ)
-  unramified : flat.reduce.Unramified
-
 end SteinbergForms.Sheets

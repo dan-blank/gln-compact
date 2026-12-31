@@ -10,67 +10,9 @@ set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.WeilRepresentationPresentation
 open SymplecticTransfer AdelicSymplecticBasics
-theorem chunk {G H : Type} [Group G] [Group H] (Ω : Set G) (f : G → H)
-    (gen : ∀ l : List G, ∃ t, ∀ g ∈ l, g * t ∈ Ω)
-    (mul : ∀ x y, x ∈ Ω → y ∈ Ω → x * y ∈ Ω → f (x * y) = f x * f y) :
-    ∃ σ : G →* H, ∀ x ∈ Ω, σ x = f x := by
-  have wd : ∀ g t t', t ∈ Ω → g * t ∈ Ω → t' ∈ Ω → g * t' ∈ Ω →
-      f (g * t) * (f t)⁻¹ = f (g * t') * (f t')⁻¹ := fun g t t' a b a' b' => by
-    obtain ⟨u, hu⟩ := gen [1, g, t⁻¹, t'⁻¹]
-    simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq, one_mul] at hu
-    have k : ∀ t, t ∈ Ω → g * t ∈ Ω → t⁻¹ * u ∈ Ω → f (g * t) * (f t)⁻¹ = f (g * u) * (f u)⁻¹ := fun t a b c => by
-      have e1 := mul _ _ b c (by simpa [mul_assoc] using hu.2.1)
-      have e2 := mul _ _ a c (by simpa using hu.1)
-      simp only [mul_assoc, mul_inv_cancel_left] at e1 e2
-      rw [e1, e2]; group
-    rw [k t a b hu.2.2.1, k t' a' b' hu.2.2.2]
-  have ex : ∀ g, ∃ t, t ∈ Ω ∧ g * t ∈ Ω := fun g => by simpa using gen [1, g]
-  choose τ h1 h2 using ex
-  refine ⟨MonoidHom.mk' (fun g => f (g * τ g) * (f (τ g))⁻¹) fun g h => ?_, fun x hx => ?_⟩
-  · obtain ⟨t, ht⟩ := gen [1, h, g * h]
-    simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq, one_mul] at ht
-    rw [wd _ _ t (h1 _) (h2 _) ht.1 ht.2.2, wd g _ (h * t) (h1 _) (h2 _) ht.2.1 (by simpa [mul_assoc] using ht.2.2),
-      wd h _ t (h1 _) (h2 _) ht.1 ht.2.1]
-    simp [mul_assoc]
-  · simp [mul x _ hx (h1 x) (h2 x)]
 variable {K : Type} {n : ℕ}
 section ring
 variable [CommRing K]
-def Om (g : Sp n K) : Prop := IsUnit g.val.toBlocks₂₁
-theorem Om_mS_mul_iff (a : GL (Fin n) K) (g : Sp n K) : Om (mS a * g) ↔ Om g := by
-  have : (mS a * g).val.toBlocks₂₁ = (invTranspose a).val * g.val.toBlocks₂₁ := by
-    rw [Submonoid.coe_mul, ← fromBlocks_toBlocks g.val, siegelLevi_val]; simp [fromBlocks_multiply, invTranspose]
-  rw [Om, this, Units.isUnit_units_mul]; rfl
-theorem Om_mul_mS_iff (a : GL (Fin n) K) (g : Sp n K) : Om (g * mS a) ↔ Om g := by
-  have : (g * mS a).val.toBlocks₂₁ = g.val.toBlocks₂₁ * a.val := by
-    rw [Submonoid.coe_mul, ← fromBlocks_toBlocks g.val, siegelLevi_val]; simp [fromBlocks_multiply]
-  rw [Om, this, Units.isUnit_mul_units]; rfl
-theorem Om_nS_mul_iff (a : Sym n K) (g : Sp n K) : Om (nS a * g) ↔ Om g := by
-  have : (nS a * g).val.toBlocks₂₁ = g.val.toBlocks₂₁ := by
-    rw [Submonoid.coe_mul, ← fromBlocks_toBlocks g.val, siegelUnipotent_val]; simp [fromBlocks_multiply]
-  rw [Om, this]; rfl
-theorem Om_mul_nS_iff (a : Sym n K) (g : Sp n K) : Om (g * nS a) ↔ Om g := by
-  have : (g * nS a).val.toBlocks₂₁ = g.val.toBlocks₂₁ := by
-    rw [Submonoid.coe_mul, ← fromBlocks_toBlocks g.val, siegelUnipotent_val]; simp [fromBlocks_multiply]
-  rw [Om, this]; rfl
-theorem Om_wSp : Om (wSp n K) := by simp [Om, wSp_val]
-theorem toBlocks_mul_weyl_unipotent_weyl (g : Sp n K) (β : Sym n K) : (g * (wSp n K * nS β * wSp n K)).val.toBlocks₂₁ =
-    g.val.toBlocks₂₂ * β.1 - g.val.toBlocks₂₁ := by
-  simp only [Submonoid.coe_mul]
-  rw [← fromBlocks_toBlocks g.val]
-  simp [wSp_val, siegelUnipotent_val, fromBlocks_multiply, sub_eq_add_neg, add_comm]
-theorem Om_wSp_nS_wSp_iff_isUnit (β : Sym n K) : Om (wSp n K * nS β * wSp n K) ↔ IsUnit β.1 := by
-  have := toBlocks_mul_weyl_unipotent_weyl 1 β
-  rw [one_mul] at this
-  rw [Om, this, OneMemClass.coe_one, ← fromBlocks_one, toBlocks_fromBlocks₂₂, toBlocks_fromBlocks₂₁]; simp
-structure Rel (n : ℕ) (K : Type) [CommRing K] (H : Type) [Group H] where
-  m : GL (Fin n) K →* H
-  u : Sym n K → H
-  w : H
-  u_add : ∀ b b', u (b + b') = u b * u b'
-  r1 : ∀ a b, m a * u b = u (symCongruence a.val b) * m a
-  r2 : ∀ a, w * m a = m (invTranspose a) * w
-  r3 : ∀ (b β : Sym n K) (c : GL (Fin n) K), c.val = β.1 → b.1 * β.1 = -1 → w * u b * w = u β * m c * w * u β
 theorem symplectic_weyl_unipotent_weyl_relation (b β : Sym n K) (c : GL (Fin n) K) (hc : c.val = β.1) (h : b.1 * β.1 = -1) :
     wSp n K * nS b * wSp n K = nS β * mS c * wSp n K * nS β := by
   have h1 : (c⁻¹).val = -b.1 := by
@@ -83,46 +25,7 @@ theorem symplectic_weyl_unipotent_weyl_relation (b β : Sym n K) (c : GL (Fin n)
   refine Subtype.ext ?_
   simp only [Submonoid.coe_mul, siegelLevi_val, siegelUnipotent_val, wSp_val, fromBlocks_multiply, h1, hc]
   simp [h, h2, h3]
-def symplecticRelations (n : ℕ) (K : Type) [CommRing K] : Rel n K (Sp n K) :=
-  ⟨siegelLeviHom₂, nS, wSp n K, siegelUnipotent_add₂, siegelLevi_mul_siegelUnipotent, weylElement_mul_siegelLevi, symplectic_weyl_unipotent_weyl_relation⟩
 variable {H : Type} [Group H]
-def Rel.cell (R : Rel n K H) (a : GL (Fin n) K) (b β : Sym n K) : H := R.m a * R.u b * R.w * R.u β
-theorem Rel.u_zero (R : Rel n K H) : R.u 0 = 1 := by simpa using R.u_add 0 0
-theorem Rel.r1' (R : Rel n K H) (a b) : R.u b * R.m a = R.m a * R.u (symCongruence (a⁻¹).val b) := by
-  rw [R.r1, symCongruence_symCongruence]; simp
-theorem Rel.cell_mul (R : Rel n K H) (a b β a' b' β') : R.cell a b β * R.cell a' b' β' =
-    R.m a * R.u b * R.m (invTranspose a') * (R.w * R.u (symCongruence (a'⁻¹).val β + b') * R.w) * R.u β' := by
-  simp only [Rel.cell, R.u_add, mul_assoc]
-  rw [← mul_assoc (R.u β), R.r1', mul_assoc, ← mul_assoc R.w, R.r2]; simp only [mul_assoc]
-theorem exists_negInv {b : Sym n K} (h : IsUnit b.1) : ∃ (β : Sym n K) (c : GL (Fin n) K), c.val = β.1 ∧ b.1 * β.1 = -1 := by
-  obtain ⟨c, hc⟩ := h
-  have h3 : b.1ᵀ = b.1 := b.2
-  refine ⟨⟨(-c⁻¹).val, ?_⟩, -c⁻¹, rfl, by simp [← hc]⟩
-  change _ᵀ = _
-  rw [Units.val_neg, transpose_neg, Matrix.coe_units_inv, transpose_nonsing_inv, hc, h3]
-theorem cell_mul' (a a' : GL (Fin n) K) (b β b' β') (h : IsUnit (symCongruence (a'⁻¹).val β + b').1) : ∃ A B C,
-    ∀ (H : Type) [Group H] (R : Rel n K H), R.cell a b β * R.cell a' b' β' = R.cell A B C := by
-  obtain ⟨γ, c, hc, e⟩ := exists_negInv h
-  refine ⟨a * invTranspose a' * c, symCongruence (c⁻¹).val (symCongruence ((invTranspose a')⁻¹).val b + γ), γ + β', fun H _ R => ?_⟩
-  rw [R.cell_mul, R.r3 _ γ c hc e, Rel.cell, map_mul, map_mul, mul_assoc (R.m a * R.m (invTranspose a')) (R.m c), ← R.r1', R.u_add, R.u_add,
-    mul_assoc (R.m a) (R.u b), R.r1']
-  simp only [mul_assoc]
-theorem cell_inj {a a' : GL (Fin n) K} {b β b' β'} (h : (symplecticRelations n K).cell a b β = (symplecticRelations n K).cell a' b' β') :
-    a = a' ∧ b = b' ∧ β = β' := by
-  have v : ∀ a b β, ((symplecticRelations n K).cell a b β).val = fromBlocks (-(a.val * b.1)) (a.val - a.val * b.1 * β.1)
-      (-(invTranspose a).val) (-((invTranspose a).val * β.1)) := fun a b β => by
-    change (mS a * nS b * wSp n K * nS β).val = _
-    rw [Submonoid.coe_mul, Submonoid.coe_mul, siegelLevi_mul_siegelUnipotent_val, wSp_val, siegelUnipotent_val]
-    simp [fromBlocks_multiply, invTranspose, sub_eq_add_neg, add_comm]
-  have := congrArg Subtype.val h
-  rw [v, v, fromBlocks_inj] at this
-  obtain ⟨h1, -, h3, h4⟩ := this
-  rw [neg_inj] at h1 h3 h4
-  obtain rfl : a = a' := inv_injective (Units.ext (transpose_injective h3))
-  exact ⟨rfl, Subtype.ext ((Units.mul_right_inj _).1 h1), Subtype.ext ((Units.mul_right_inj _).1 h4)⟩
-theorem Om_spRel_cell (a : GL (Fin n) K) (b β) : Om ((symplecticRelations n K).cell a b β) := by
-  change Om (mS a * nS b * wSp n K * nS β)
-  rw [Om_mul_nS_iff, mul_assoc, Om_mS_mul_iff, Om_nS_mul_iff]; exact Om_wSp
 end ring
 end LocalHarmonicAnalysis.WeilRepresentationPresentation
 end
@@ -561,7 +464,6 @@ def ind (n : ℕ) (v : Pl F) (k : ℤ) : SchwartzBruhatSpace n v := ⟨fun x => 
     have : ‖x + t‖ ≤ qv v ^ k ↔ ‖x‖ ≤ qv v ^ k :=
       ⟨fun h => by simpa using vadd_le h (y := -t) (by rwa [norm_neg]), fun h => vadd_le h ht⟩
     simp only [this]) fun x hx => if_neg (not_le.2 hx)⟩
-theorem ind_zero : (ind n v 0).1 = integralVectorIndicator n v := by funext x; simp [ind, integralVectorIndicator]
 theorem int_ind (k : ℤ) (f : (Fin n → Fv F v) → ℂ) :
     ∫ x, (ind n v k).1 x * f x ∂integralVectorHaar n v = ∫ x in {x | ‖x‖ ≤ qv v ^ k}, f x ∂integralVectorHaar n v := by
   rw [← integral_indicator (meas_ball _)]; congr 1; funext x; simp [ind, Set.indicator_apply]
@@ -670,134 +572,6 @@ end LocalHarmonicAnalysis.WeilRepresentationPresentation
 end
 end
 section
-open Matrix Polynomial
-set_option linter.unusedSectionVars false
-noncomputable section
-namespace LocalHarmonicAnalysis.WeilRepresentationPresentation
-open SymplecticTransfer AdelicSymplecticBasics
-variable {K : Type} [Field K] {n : ℕ}
-theorem exists_beta (g : Sp n K) : ∃ β : Sym n K, Om (g * (wSp n K * nS β * wSp n K)) := by
-  classical
-  obtain ⟨L, L', D, e⟩ := Pivot.exists_list_transvec_mul_mul_list_transvec_eq_diagonal g.val.toBlocks₂₁
-  let a : GL (Fin n) K := GeneralLinearGroup.mkOfDetNeZero _ (by rw [TransvectionStruct.det_toMatrix_prod L]; exact one_ne_zero)
-  let b : GL (Fin n) K := GeneralLinearGroup.mkOfDetNeZero _ (by rw [TransvectionStruct.det_toMatrix_prod L']; exact one_ne_zero)
-  suffices h : ∃ β : Sym n K, Om (mS (invTranspose a) * g * mS b * (wSp n K * nS β * wSp n K)) by
-    obtain ⟨β, h⟩ := h
-    refine ⟨symCongruence (invTranspose b).val β, ?_⟩
-    have e1 : mS b * wSp n K = wSp n K * mS (invTranspose b) := by rw [weylElement_mul_siegelLevi]; rfl
-    have e2 : mS (invTranspose b) * wSp n K = wSp n K * mS b := by rw [weylElement_mul_siegelLevi]
-    have : mS (invTranspose a) * g * mS b * (wSp n K * nS β * wSp n K) =
-        mS (invTranspose a) * (g * (wSp n K * nS (symCongruence (invTranspose b).val β) * wSp n K) * mS b) := by
-      simp only [mul_assoc]
-      rw [← e2, ← mul_assoc (nS _), ← siegelLevi_mul_siegelUnipotent, ← mul_assoc (mS b), e1]; simp only [mul_assoc]
-    rwa [this, Om_mS_mul_iff, Om_mul_mS_iff] at h
-  have hc : (mS (invTranspose a) * g * mS b).val.toBlocks₂₁ = diagonal D := by
-    rw [← e, Submonoid.coe_mul, Submonoid.coe_mul, ← fromBlocks_toBlocks g.val, siegelLevi_val, siegelLevi_val]
-    simp only [fromBlocks_multiply, toBlocks_fromBlocks₂₁]
-    have : ((invTranspose a)⁻¹).valᵀ = a.val := transpose_transpose _
-    rw [this]; simp [a, b]
-  generalize mS (invTranspose a) * g * mS b = h at hc
-  obtain ⟨h, hh⟩ := h
-  obtain ⟨a, b, c, d, rfl⟩ : ∃ a b c d, h = fromBlocks a b c d := ⟨_, _, _, _, (fromBlocks_toBlocks h).symm⟩
-  obtain rfl : c = diagonal D := hc
-  have sy : diagonal D * dᵀ = d * diagonal D := by
-    have := SymplecticGroup.mem_iff.1 hh
-    simp only [J, fromBlocks_transpose, fromBlocks_multiply, diagonal_transpose] at this
-    have := (fromBlocks_inj.1 this).2.2.2
-    simpa [add_neg_eq_zero, eq_comm, -diagonal_neg, neg_add_eq_zero] using this
-  let β : Sym n K := ⟨diagonal fun i => if D i = 0 then 1 else 0, isSymm_diagonal _⟩
-  refine ⟨β, ?_⟩
-  rw [Om, toBlocks_mul_weyl_unipotent_weyl]
-  change IsUnit (d * β.1 - diagonal D)
-  rw [← vecMul_injective_iff_isUnit]
-  refine (injective_iff_map_eq_zero (vecMulLinear _)).2 fun x hx => ?_
-  have hx : ∀ j, (x ᵥ* d) j * (if D j = 0 then 1 else 0) - x j * D j = 0 := fun j => by
-    have := congrFun hx j
-    simpa [vecMul_sub, ← vecMul_vecMul, β, vecMul_diagonal] using this
-  have x0 : ∀ j, D j ≠ 0 → x j = 0 := fun j hj => by simpa [hj] using hx j
-  have xc : x ᵥ* diagonal D = 0 := funext fun j => by
-    by_cases hj : D j = 0 <;> simp [hj, x0, vecMul_diagonal]
-  have xd : x ᵥ* d = 0 := funext fun j => by
-    by_cases hj : D j = 0
-    · simpa [hj] using hx j
-    · change ∑ i, x i * d i j = 0
-      refine Finset.sum_eq_zero fun i _ => ?_
-      by_cases hi : D i = 0
-      · have := congrFun (congrFun sy i) j
-        simp only [diagonal_mul, mul_diagonal, hi, zero_mul] at this
-        simp [(mul_eq_zero.1 this.symm).resolve_right hj]
-      · simp [x0 i hi]
-  have iu : IsUnit (fromBlocks a b (diagonal D) d) :=
-    (isUnit_iff_isUnit_det _).2 (SymplecticGroup.symplectic_det hh)
-  have := vecMul_injective_iff_isUnit.2 iu (a₁ := Sum.elim 0 x) (a₂ := 0) (by
-    simp [vecMul_fromBlocks, xc, xd])
-  exact funext fun i => congrFun this (.inr i)
-theorem fin_roots (A B : Matrix (Fin n) (Fin n) K) {t0 : K} (h : IsUnit (A + t0 • B)) :
-    {t : K | ¬ IsUnit (A + t • B)}.Finite := by
-  classical
-  let P : K[X] := (A.map C + (X : K[X]) • B.map C).det
-  have e : ∀ t, P.eval t = (A + t • B).det := fun t => by
-    rw [← coe_evalRingHom, RingHom.map_det]; congr 1; ext i j; simp; ring
-  have : P ≠ 0 := fun h0 => by
-    have := e t0
-    rw [h0, eval_zero] at this
-    exact ((isUnit_iff_isUnit_det _).1 h).ne_zero this.symm
-  refine (P.roots.toFinset.finite_toSet).subset fun t ht => ?_
-  simp only [Finset.mem_coe, Multiset.mem_toFinset, mem_roots this, IsRoot, e]
-  by_contra h'
-  exact ht ((isUnit_iff_isUnit_det _).2 (Ne.isUnit h'))
-theorem generic [Infinite K] (l : List (Sp n K)) :
-    ∃ β : Sym n K, ∀ g ∈ l, Om (g * (wSp n K * nS β * wSp n K)) := by
-  induction l with
-  | nil => exact ⟨0, by simp⟩
-  | cons g l ih =>
-    obtain ⟨β0, h0⟩ := ih
-    obtain ⟨β1, h1⟩ := exists_beta g
-    simp only [Om, toBlocks_mul_weyl_unipotent_weyl] at h0 h1 ⊢
-    have : (⋃ x ∈ {x | x ∈ g :: l}, {t : K | ¬ IsUnit (x.val.toBlocks₂₂ * β0.1 - x.val.toBlocks₂₁ +
-        t • (x.val.toBlocks₂₂ * (β1.1 - β0.1)))}).Finite := by
-      refine (List.finite_toSet _).biUnion fun x hx => ?_
-      rcases List.mem_cons.1 hx with rfl | hx
-      · exact fin_roots _ _ (t0 := 1) (by convert h1 using 1; simp [Matrix.mul_sub])
-      · exact fin_roots _ _ (t0 := 0) (by simpa using h0 x hx)
-    obtain ⟨t, ht⟩ := this.exists_notMem
-    refine ⟨⟨β0.1 + t • (β1.1 - β0.1), IsSymm.add β0.2 ((IsSymm.sub β1.2 β0.2).smul t)⟩, fun x hx => ?_⟩
-    simp only [Set.mem_iUnion, not_exists, Set.mem_ofPred_eq, not_not] at ht
-    convert ht x hx using 1
-    simp only [Matrix.mul_add, Matrix.mul_smul]; abel
-theorem presentation [Infinite K] {H : Type} [Group H] (R : Rel n K H) :
-    ∃ σ : Sp n K →* H, (∀ a, σ (mS a) = R.m a) ∧ (∀ b, σ (nS b) = R.u b) ∧ σ (wSp n K) = R.w := by
-  classical
-  have ex : ∀ g : Sp n K, ∃ a b β, Om g → g = (symplecticRelations n K).cell a b β := fun g => by
-    by_cases h : Om g
-    · obtain ⟨a, b, β, e⟩ := exists_bigcell h
-      exact ⟨a, b, β, fun _ => e⟩
-    · exact ⟨1, 0, 0, fun h' => absurd h' h⟩
-  choose A B C hA using ex
-  have val : ∀ a b β, R.cell (A ((symplecticRelations n K).cell a b β)) (B ((symplecticRelations n K).cell a b β))
-      (C ((symplecticRelations n K).cell a b β)) = R.cell a b β := fun a b β => by
-    obtain ⟨h1, h2, h3⟩ := cell_inj (hA _ (Om_spRel_cell a b β))
-    rw [← h1, ← h2, ← h3]
-  obtain ⟨σ, hσ⟩ := chunk {g | Om g} (fun g => R.cell (A g) (B g) (C g))
-    (fun l => let ⟨_, h⟩ := generic l; ⟨_, h⟩) fun x y hx hy hxy => by
-      have e := (symplecticRelations n K).cell_mul (A x) (B x) (C x) (A y) (B y) (C y)
-      rw [← hA x hx, ← hA y hy] at e
-      have u : IsUnit (symCongruence ((A y)⁻¹).val (C x) + B y).1 := by
-        rw [Set.mem_ofPred_eq, e] at hxy
-        change Om (mS _ * nS _ * mS _ * (wSp n K * nS _ * wSp n K) * nS _) at hxy
-        rwa [Om_mul_nS_iff, mul_assoc, mul_assoc, Om_mS_mul_iff, Om_nS_mul_iff, Om_mS_mul_iff, Om_wSp_nS_wSp_iff_isUnit] at hxy
-      obtain ⟨a, b, c, h⟩ := cell_mul' (A x) (A y) (B x) (C x) (B y) (C y) u
-      have := h _ (symplecticRelations n K)
-      rw [← hA x hx, ← hA y hy] at this
-      rw [h, this, val]
-  have k : ∀ a b β, σ (mS a * nS b * wSp n K * nS β) = R.m a * R.u b * R.w * R.u β := fun a b β =>
-    (hσ _ (Om_spRel_cell a b β)).trans (val a b β)
-  have w : σ (wSp n K) = R.w := by simpa [R.u_zero] using k 1 0 0
-  exact ⟨σ, fun a => by simpa [R.u_zero, w] using k a 0 0, fun b => by simpa [R.u_zero, w] using k 1 b 0, w⟩
-end LocalHarmonicAnalysis.WeilRepresentationPresentation
-end
-end
-section
 open Matrix
 set_option linter.unusedSectionVars false
 noncomputable section
@@ -805,67 +579,8 @@ namespace LocalHarmonicAnalysis.WeilRepresentationPresentation
 open SymplecticTransfer AdelicSymplecticBasics
 variable {K : Type} [Field K] {n : ℕ}
 def dS (t : Fin n → Kˣ) : Sym n K := ⟨diagonal fun i => (t i).val, isSymm_diagonal _⟩
-theorem exists_diag [CharZero K] (b : Sym n K) (h : IsUnit b.1) :
-    ∃ (a : GL (Fin n) K) (t : Fin n → Kˣ), b = symCongruence a.val (dS t) := by
-  let _ : Invertible (2 : K) := invertibleOfNonzero two_ne_zero
-  have hs : LinearMap.IsSymm (Matrix.toBilin' b.1) := ⟨fun x y => by
-    have h3 : b.1ᵀ = b.1 := b.2
-    simp only [toBilin'_apply', RingHom.id_apply]
-    rw [dotProduct_mulVec, ← mulVec_transpose, h3, dotProduct_comm]⟩
-  obtain ⟨v, hv⟩ := LinearMap.BilinForm.exists_orthogonal_basis hs
-  let v' := v.reindex (finCongr (Module.finrank_fin_fun K))
-  let P : Matrix (Fin n) (Fin n) K := of fun i j => v' i j
-  have hP : IsUnit P := by
-    rw [← linearIndependent_rows_iff_isUnit]; exact v'.linearIndependent
-  obtain ⟨P', hP'⟩ := hP
-  have e : ∀ i j, (P * b.1 * Pᵀ) i j = Matrix.toBilin' b.1 (v' i) (v' j) := fun i j => by
-    rw [toBilin'_apply', dotProduct_mulVec]; rfl
-  have d : P * b.1 * Pᵀ = diagonal fun i => (P * b.1 * Pᵀ) i i := by
-    ext i j
-    by_cases hij : i = j
-    · simp [hij]
-    · rw [diagonal_apply_ne _ hij, e]
-      simp only [v', Module.Basis.reindex_apply]
-      exact hv fun h => hij ((finCongr _).symm.injective h)
-  have u : IsUnit (P * b.1 * Pᵀ) := (hP' ▸ P'.isUnit).mul h |>.mul ((isUnit_transpose _).2 (hP' ▸ P'.isUnit))
-  rw [d, isUnit_iff_isUnit_det, det_diagonal, isUnit_iff_ne_zero, Finset.prod_ne_zero_iff] at u
-  refine ⟨P'⁻¹, fun i => Units.mk0 _ (u i (Finset.mem_univ _)), Subtype.ext ?_⟩
-  change _ = _ * diagonal (fun i => (P * b.1 * Pᵀ) i i) * _
-  rw [← d, ← hP']
-  simp only [Matrix.mul_assoc, ← transpose_mul]; simp
 theorem invTranspose_invTranspose₂ (a : GL (Fin n) K) : invTranspose (invTranspose a) = a := rfl
 theorem invTranspose_inv (a : GL (Fin n) K) : invTranspose a⁻¹ = (invTranspose a)⁻¹ := rfl
-def Rel.ofDiag [CharZero K] {H : Type} [Group H] (m : GL (Fin n) K →* H) (u : Sym n K → H) (w : H)
-    (u_add : ∀ b b', u (b + b') = u b * u b') (r1 : ∀ a b, m a * u b = u (symCongruence a.val b) * m a)
-    (r2 : ∀ a, w * m a = m (invTranspose a) * w)
-    (r3 : ∀ t, w * u (dS t) * w = u (dS (-t⁻¹)) * m (dg (-t⁻¹)) * w * u (dS (-t⁻¹))) : Rel n K H :=
-  ⟨m, u, w, u_add, r1, r2, fun b β c hc h => by
-    have hb : IsUnit b.1 := by
-      rw [isUnit_iff_isUnit_det]
-      exact isUnit_of_mul_isUnit_left (y := β.1.det) (by
-        rw [← det_mul, h, ← isUnit_iff_isUnit_det]; simp)
-    obtain ⟨a, t, rfl⟩ := exists_diag b hb
-    have e0 : (dS t).1 * (dS (-t⁻¹)).1 = -1 := by simp [dS, ← diagonal_neg]
-    have e1 : β = symCongruence (invTranspose a).val (dS (-t⁻¹)) := Subtype.ext (hb.mul_left_cancel (by
-      rw [h]
-      change _ = a.val * _ * a.valᵀ * ((a⁻¹).valᵀ * _ * (a⁻¹).val)
-      simp only [Matrix.mul_assoc]
-      rw [← Matrix.mul_assoc a.valᵀ, ← transpose_mul, Units.inv_mul, transpose_one, Matrix.one_mul,
-        ← Matrix.mul_assoc (dS t).1, e0]; simp))
-    have e2 : c = invTranspose a * dg (-t⁻¹) * a⁻¹ := Units.ext (by rw [hc, e1]; rfl)
-    have e3 : u (symCongruence a.val (dS t)) = m a * u (dS t) * m a⁻¹ := by rw [r1]; simp
-    have e4 : u β = m (invTranspose a) * u (dS (-t⁻¹)) * m (invTranspose a)⁻¹ := by rw [r1, e1]; simp
-    have e5 : m a⁻¹ * w = w * m (invTranspose a)⁻¹ := by rw [r2]; rfl
-    rw [e3, e4, e2]
-    simp only [map_mul, mul_assoc, e5]
-    rw [← mul_assoc w (m a), r2, ← mul_assoc w (m (invTranspose a)⁻¹), r2, invTranspose_inv, invTranspose_invTranspose₂]
-    have := r3 t
-    simp only [map_inv, mul_assoc, inv_mul_cancel_left] at this ⊢
-    rw [← mul_assoc w (m (invTranspose a)), r2, invTranspose_invTranspose₂]
-    simp only [mul_assoc, inv_mul_cancel_left]
-    rw [← map_inv m a, e5, map_inv]
-    have := congrArg (fun x => m (invTranspose a) * x * (m (invTranspose a))⁻¹) this
-    simpa only [mul_assoc] using this⟩
 structure WeilCentralExtension (n : ℕ) (K : Type) [Field K] (E : Type) [Group E] where
   p : E →* Sp n K
   z : ℂˣ →* E
@@ -895,66 +610,6 @@ theorem WeilCentralExtension.κ_sq (s) : D.κ s ^ 2 * D.δ s ^ 2 = 1 := by
   have := D.g_sq 1 s
   rw [one_mul] at this
   rw [this, mul_pow]; simp
-theorem WeilCentralExtension.exists_cover [CharZero K] (μ : Kˣ → ℂˣ) (hμ : ∀ t, μ t ^ 2 = D.κ t) (γ0 : ℂˣ)
-    (hγ : γ0 ^ 2 * (D.g 1 ^ 2) ^ n = D.κ (-1) ^ n) : ∃ G : Subgroup E, (∀ g, ∃ x ∈ G, D.p x = g) ∧
-    (∀ c, D.z c ∈ G ↔ c = 1 ∨ c = -1) ∧ (∀ a, D.z (μ (GeneralLinearGroup.det a)) * D.M a ∈ G) ∧
-    (∀ b, D.N b ∈ G) ∧ D.z γ0 * D.W ∈ G := by
-  let Z : Subgroup E := (powMonoidHom 2 : ℂˣ →* ℂˣ).ker.map D.z
-  have : Z.Normal := ⟨by rintro _ ⟨c, hc, rfl⟩ g; rw [← D.cen]; simpa using ⟨c, hc, rfl⟩⟩
-  let q := QuotientGroup.mk' Z
-  have qz : ∀ c c', c ^ 2 = c' ^ 2 → q (D.z c) = q (D.z c') := fun c c' h =>
-    QuotientGroup.eq.2 ⟨c⁻¹ * c', by simp [mul_pow, h], by simp⟩
-  have zc : ∀ c x y, x * (q (D.z c) * y) = q (D.z c) * (x * y) := fun c x y => by
-    obtain ⟨x, rfl⟩ := QuotientGroup.mk'_surjective Z x
-    rw [← mul_assoc, ← map_mul, ← D.cen, map_mul, mul_assoc]
-  have zz : ∀ c c' y, q (D.z c) * (q (D.z c') * y) = q (D.z (c * c')) * y := fun c c' y => by
-    simp only [map_mul, mul_assoc]
-  let R : Rel n K (E ⧸ Z) := Rel.ofDiag
-    (MonoidHom.mk' (fun a => q (D.z (μ (GeneralLinearGroup.det a))) * q (D.M a)) fun a b => by
-      rw [mul_assoc, zc _ (q (D.M a)), zz, map_mul D.M, map_mul q, qz _ _]
-      simp only [mul_pow, hμ, map_mul])
-    (fun b => q (D.N b)) (q (D.z γ0) * q D.W) (fun b b' => by rw [D.N_add, map_mul])
-    (fun a b => by
-      simp only [MonoidHom.mk'_apply]
-      rw [zc, mul_assoc, ← map_mul q (D.M a), D.r1, map_mul])
-    (fun a => by
-      simp only [MonoidHom.mk'_apply, mul_assoc]
-      rw [zc _ (q D.W), ← map_mul q D.W, D.r2, zc _ (q (D.M _)), map_mul q (D.z _), zz, zz, zz, map_mul q, qz]
-      have : GeneralLinearGroup.det (invTranspose a) = (GeneralLinearGroup.det a)⁻¹ := by
-        rw [← map_inv]; exact Units.ext (det_transpose _)
-      have h := D.κ_sq (GeneralLinearGroup.det a)
-      simp only [mul_pow, hμ, this, map_inv]
-      rw [mul_comm (_⁻¹), mul_assoc, mul_right_inj, eq_inv_iff_mul_eq_one, ← h, sq (D.κ _)]
-      simp only [mul_comm, mul_left_comm, mul_assoc])
-    (fun t => by
-      simp only [MonoidHom.mk'_apply, mul_assoc]
-      have := congrArg q (D.r3 t)
-      simp only [map_mul, mul_assoc] at this
-      rw [zc _ (q (D.N _)), zc _ (q D.W), this, zc _ (q (D.M _)), zc _ (q (D.N _)), zc _ (q (D.N _)), zz, zz, zz, qz]
-      have e : GeneralLinearGroup.det (dg (-t⁻¹)) = ∏ i, (-1 * (t i)⁻¹) := Units.ext (by simp [dg])
-      have e' : ∀ i, D.g (t i) ^ 2 = D.g 1 ^ 2 * (D.κ (t i))⁻¹ := fun i => by simp [WeilCentralExtension.κ]
-      simp only [mul_pow, hμ, e, map_prod, map_mul, map_inv, ← Finset.prod_pow, e', Finset.prod_mul_distrib,
-        Finset.prod_const, Finset.card_univ, Fintype.card_fin]
-      rw [map_pow D.κ (-1), ← hγ]
-      ac_rfl)
-  obtain ⟨σ, hm, hu, hw⟩ := presentation R
-  let G : Subgroup E := (σ.comp D.p).eqLocus q
-  have pz : ∀ c, D.p (D.z c) = 1 := fun c => (D.ker _).2 ⟨c, rfl⟩
-  have g1 : ∀ a, D.z (μ (GeneralLinearGroup.det a)) * D.M a ∈ G := fun a => by
-    change σ (D.p _) = _
-    rw [map_mul, pz, one_mul, D.pM, hm, map_mul]; rfl
-  have g2 : ∀ b, D.N b ∈ G := fun b => by
-    change σ (D.p _) = _
-    rw [D.pN, hu]; rfl
-  have g3 : D.z γ0 * D.W ∈ G := by
-    change σ (D.p _) = _
-    rw [map_mul, pz, one_mul, D.pW, hw, map_mul]; rfl
-  refine ⟨G, fun g => WhittakerFunctionals.mem_of_siegelParabolic_weyl_mem (G.map D.p) (fun a => ⟨_, g1 a, by simp [pz, D.pM]⟩) (fun b => ⟨_, g2 b, D.pN b⟩)
-    ⟨_, g3, by simp [pz, D.pW]⟩ g, fun c => ?_, g1, g2, g3⟩
-  change σ (D.p _) = _ ↔ _
-  rw [pz, map_one, eq_comm, QuotientGroup.mk'_apply, QuotientGroup.eq_one_iff, Subgroup.mem_map_iff_mem D.inj,
-    MonoidHom.mem_ker, powMonoidHom_apply]
-  rw [Units.ext_iff, Units.ext_iff, Units.ext_iff, Units.val_pow_eq_pow_val, Units.val_one, sq_eq_one_iff]; rfl
 end LocalHarmonicAnalysis.WeilRepresentationPresentation
 end
 end
@@ -1381,54 +1036,6 @@ noncomputable section
 namespace LocalHarmonicAnalysis.WeilRepresentationPresentation
 open SymplecticTransfer AdelicSymplecticBasics
 variable {F : Type} [Field F] [NumberField F] {v : Pl F} {n : ℕ} {ψ : AddChar (Fv F v) Circle} {c : ℤ}
-def L2 (Φ : SchwartzBruhatSpace n v) : ENNReal := ∫⁻ x, ‖Φ.1 x‖ₑ ^ 2 ∂integralVectorHaar n v
-def cj (Φ : SchwartzBruhatSpace n v) : SchwartzBruhatSpace n v := ⟨fun x => starRingEnd ℂ (Φ.1 x), Φ.2.1.comp _, Φ.2.2.comp_left (map_zero _)⟩
-theorem L2_eq (Φ : SchwartzBruhatSpace n v) : L2 Φ = ENNReal.ofReal (∫ x, Φ.1 x * (cj Φ).1 x ∂integralVectorHaar n v).re := by
-  have hi : Integrable (fun x => ‖Φ.1 x‖ ^ 2) (integralVectorHaar n v) :=
-    Continuous.integrable_of_hasCompactSupport (Φ.2.1.continuous.norm.pow 2)
-      (HasCompactSupport.intro Φ.2.2.isCompact fun x hx => by simp [image_eq_zero_of_notMem_tsupport hx])
-  have : ∀ x, Φ.1 x * (cj Φ).1 x = ((‖Φ.1 x‖ ^ 2 : ℝ) : ℂ) := fun x => by simp [cj, Complex.mul_conj']
-  simp only [this, integral_complex_ofReal, Complex.ofReal_re]
-  rw [ofReal_integral_eq_lintegral_ofReal hi (.of_forall fun x => by positivity), L2]
-  congr 1; funext x
-  rw [ENNReal.ofReal_pow (norm_nonneg _), ofReal_norm_eq_enorm]
-theorem L2_smul (a : ℂ) (Φ : SchwartzBruhatSpace n v) : L2 (a • Φ) = ENNReal.ofReal (‖a‖ ^ 2) * L2 Φ := by
-  rw [L2, L2, ← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
-  congr 1; funext x
-  rw [ENNReal.ofReal_pow (norm_nonneg _), ofReal_norm_eq_enorm, ← mul_pow, ← enorm_mul]; rfl
-theorem L2_M (a : GL (Fin n) (Fv F v)) (Φ : SchwartzBruhatSpace n v) : L2 (opM a Φ) = ENNReal.ofReal ‖a.val.det‖⁻¹ * L2 Φ :=
-  vec_lintegral_vecMul _ a fun x => ‖Φ.1 x‖ₑ ^ 2
-theorem Kv_le_of_generators_mem (S : Subgroup (Sp n (Fv F v))) (hm : ∀ a ∈ IntegralGLSubgroup v (Fin n), mS a ∈ S)
-    (hn : ∀ b : Sym n (Fv F v), IsIntegralMatrix₃ v b.1 → nS b ∈ S) (hw : wSp n _ ∈ S) : Kv n v ≤ S := fun k hk => by
-  let O := v.adicCompletionIntegers F
-  let ι : O →+* Fv F v := O.subtype
-  have io : ∀ {a b : Type} (A : Matrix a b O), IsIntegralMatrix₃ v (A.map ι) := fun A i j => (mem_int_iff _).1 (A i j).2
-  let A : Mat n O := of fun i j => ⟨k.val i j, (mem_int_iff _).2 (mem_integralSp_iff.1 hk i j)⟩
-  have hA : A ∈ Sp n O := by
-    rw [SymplecticGroup.mem_iff]
-    apply Matrix.map_injective (f := ι) Subtype.val_injective
-    simp only [Matrix.map_mul]
-    rw [show (Matrix.J (Fin n) O).map ι = Matrix.J (Fin n) (Fv F v) by simp [Matrix.J, fromBlocks_map, Matrix.map_neg]]
-    exact SymplecticGroup.mem_iff.1 k.2
-  obtain ⟨β0, h0⟩ := exists_beta (spMap (IsLocalRing.residue O) ⟨A, hA⟩)
-  choose s hs using IsLocalRing.residue_surjective (R := O)
-  let β : Sym n O := ⟨β0.1.map s, IsSymm.map β0.2 s⟩
-  have hβ : symMap (IsLocalRing.residue O) β = β0 := Subtype.ext (Matrix.ext fun i j => hs _)
-  rw [← hβ, ← spMap_siegelUnipotent, ← spMap_wSp (IsLocalRing.residue O), ← spMap_mul, ← spMap_mul, ← spMap_mul] at h0
-  have h1 : Om ((⟨A, hA⟩ : Sp n O) * (wSp n O * nS β * wSp n O)) := by
-    generalize (⟨A, hA⟩ : Sp n O) * (wSp n O * nS β * wSp n O) = g at h0
-    rw [Om, isUnit_iff_isUnit_det] at h0 ⊢
-    have : (spMap (IsLocalRing.residue O) g).val.toBlocks₂₁ = (IsLocalRing.residue O).mapMatrix g.val.toBlocks₂₁ := rfl
-    rw [this, ← RingHom.map_det] at h0
-    exact (isUnit_map_iff _ _).1 h0
-  obtain ⟨a, b, b', e⟩ := exists_bigcell h1
-  have e2 := congrArg (spMap ι) e
-  simp only [spMap_mul, spMap_siegelLevi, spMap_siegelUnipotent, spMap_wSp] at e2
-  have hN : ∀ b : Sym n O, nS (symMap ι b) ∈ S := fun b => hn _ (io _)
-  have : k * (wSp n _ * nS (symMap ι β) * wSp n _) ∈ S := by
-    rw [show k = spMap ι ⟨A, hA⟩ from rfl, e2]
-    exact S.mul_mem (S.mul_mem (S.mul_mem (hm _ (mem_integralGLSubgroup.2 ⟨io _, by rw [← map_inv]; exact io _⟩)) (hN _)) hw) (hN _)
-  rwa [S.mul_mem_cancel_right (S.mul_mem (S.mul_mem hw (hN _)) hw)] at this
 theorem norm_vecMul_le' {B : Matrix (Fin n) (Fin n) (Fv F v)} {ε : ℝ} (h0 : 0 ≤ ε) (h : ∀ i j, ‖B i j‖ ≤ ε)
     (x : Fin n → Fv F v) : ‖x ᵥ* B‖ ≤ ‖x‖ * ε :=
   (pi_norm_le_iff_of_nonneg (by positivity)).2 fun j => norm_sum_le_of_le_local _ _ (by positivity) fun i _ => by
@@ -1480,32 +1087,6 @@ theorem Cond.N_ev (Φ : SchwartzBruhatSpace n v) : ∀ᶠ B in 𝓝 (0 : Matrix 
   filter_upwards [ev_small 0 (mul_pos (norm_pos_iff.2 (two_ne_zero (α := Fv F v))) (residueCard_zpow_pos (v := v) (c - 2 * l)))]
     with B hB b hb
   exact h.N_fix hl (by simpa [hb] using hB)
-theorem Cond.L2_N (b) (Φ : SchwartzBruhatSpace n v) : L2 (h.N b Φ) = L2 Φ := by
-  simp only [L2, h.N_apply, enorm_mul]
-  congr 1; funext x; rw [← ofReal_norm_eq_enorm, Circle.norm_coe]; simp
-theorem Cond.W_symm (Φ Ψ : SchwartzBruhatSpace n v) :
-    ∫ y, (h.W Φ).1 y * Ψ.1 y ∂integralVectorHaar n v = ∫ x, Φ.1 x * (h.W Ψ).1 x ∂integralVectorHaar n v := by
-  simp only [h.W_apply, ← integral_mul_const, ← integral_const_mul]
-  rw [integral_integral_swap]
-  · congr 1; funext x; congr 1; funext y; rw [dotProduct_comm y x]; ring
-  · have := ((integrable_schwartzBruhat Ψ).mul_prod (integrable_schwartzBruhat Φ)).bdd_mul (c := 1)
-      (f := fun p : (Fin n → Fv F v) × (Fin n → Fv F v) => (ψ (p.2 ⬝ᵥ p.1) : ℂ))
-      (h.lc.continuous.comp (by fun_prop)).aestronglyMeasurable (.of_forall fun p => (Circle.norm_coe _).le)
-    refine this.congr (.of_forall fun p => ?_)
-    simp only [Function.uncurry]; ring
-theorem Cond.L2_W (Φ : SchwartzBruhatSpace n v) : L2 (h.W Φ) = ENNReal.ofReal (qv v ^ (n * c)) * L2 Φ := by
-  let m : GL (Fin n) (Fv F v) := dg fun _ => -1
-  have hm : ∀ x, x ᵥ* m.val = -x := fun x => by funext i; simp [m, dg, vecMul_diagonal]
-  have e : cj (h.W Φ) = h.W (opM m (cj Φ)) := Subtype.ext (funext fun y => by
-    change starRingEnd ℂ _ = _
-    rw [h.W_apply, h.W_apply, ← integral_conj, ← integral_neg_eq_self]
-    congr 1; funext x
-    rw [leviOperator_apply, hm, map_mul, neg_dotProduct, AddChar.map_neg_eq_inv, Circle.coe_inv_eq_conj, Complex.conj_conj]; rfl)
-  rw [L2_eq, L2_eq, e, h.W_symm, ← Module.End.mul_apply h.W, h.WW, ← ENNReal.ofReal_mul (residueCard_zpow_pos _).le,
-    ← Complex.re_ofReal_mul, ← integral_const_mul]
-  congr 3; funext x
-  change _ * (_ * (cj Φ).1 (x ᵥ* m.val ᵥ* m.val)) = _
-  rw [hm, hm, neg_neg]; ring
 end LocalHarmonicAnalysis.WeilRepresentationPresentation
 end
 end
@@ -1552,21 +1133,6 @@ theorem Cond.γψ_one {t : (Fv F v)ˣ} (e : h.κ t = ‖t.val‖) : h.γψ t = 1
 def Cond.μ (t : (Fv F v)ˣ) : ℂˣ := Units.mk0 ((h.γψ t)⁻¹ * (‖t.val‖ ^ (1 / 2 : ℝ) : ℝ)) (mul_ne_zero
   (inv_ne_zero (norm_pos_iff.1 (h.γψ_norm _ ▸ one_pos))) (by
     exact_mod_cast (Real.rpow_pos_of_pos (norm_pos_iff.2 t.ne_zero) _).ne'))
-theorem Cond.μ_sq (t) : h.μ t ^ 2 = (h.data n).κ t := Units.ext (by
-  change ((h.γψ t)⁻¹ * (‖t.val‖ ^ (1 / 2 : ℝ) : ℝ)) ^ 2 = h.κ t
-  have : ((‖t.val‖ ^ (1 / 2 : ℝ) : ℝ) : ℂ) ^ 2 = ‖t.val‖ := by
-    rw [← Complex.ofReal_pow, ← Real.rpow_natCast, ← Real.rpow_mul (norm_nonneg _)]; simp
-  rw [mul_pow, this]
-  rcases sq_eq_sq_iff_eq_or_eq_neg.1 (h.κ_sq t) with e | e
-  · simp [h.γψ_one e, e]
-  · have : h.γψ t = Complex.I := if_neg fun e' => by
-      have := (e' t rfl).symm.trans e
-      simp [self_eq_neg] at this
-    simp [this, e])
-theorem Cond.μ_norm (t) : ‖(h.μ t).val‖ ^ 2 = ‖t.val‖ := by
-  change ‖(h.γψ t)⁻¹ * (‖t.val‖ ^ (1 / 2 : ℝ) : ℝ)‖ ^ 2 = _
-  rw [norm_mul, norm_inv, h.γψ_norm, Complex.norm_real, Real.norm_eq_abs, inv_one, one_mul, sq_abs, ← Real.rpow_natCast,
-    ← Real.rpow_mul (norm_nonneg _)]; simp
 theorem Cond.μ_one {t : (Fv F v)ˣ} (e : h.κ t = 1) (e' : ‖t.val‖ = 1) : h.μ t = 1 := Units.ext (by
   change (h.γψ t)⁻¹ * (‖t.val‖ ^ (1 / 2 : ℝ) : ℝ) = 1
   simp [h.γψ_one (t := t) (by simp [e, e']), e'])
@@ -1589,50 +1155,6 @@ theorem Cond.μ_ev : ∀ᶠ A in 𝓝 (1 : Matrix (Fin n) (Fin n) (Fv F v)), ∀
   rw [e, Cond.κ, map_pow, Units.val_pow_eq_pow_val]
   exact this.trans (by simp [n2])
 def Cond.γ0 (n : ℕ) : ℂˣ := (h.μ (-1) * (h.g 1)⁻¹) ^ n
-theorem Cond.ex_G (n : ℕ) : ∃ G : Subgroup (h.E n), (∀ g, ∃ x ∈ G, h.p x = g) ∧
-    (∀ c, h.z c ∈ G ↔ c = 1 ∨ c = -1) ∧ (∀ a, h.z (h.μ (GeneralLinearGroup.det a)) * h.eM a ∈ G) ∧
-    (∀ b, h.eN b ∈ G) ∧ h.z (h.γ0 n) * h.eW ∈ G :=
-  (h.data n).exists_cover h.μ h.μ_sq (h.γ0 n) (by
-    rw [← h.μ_sq, Cond.γ0, ← pow_mul, mul_comm n, pow_mul, ← mul_pow]
-    congr 1
-    change _ * h.g 1 ^ 2 = _
-    simp [mul_pow])
-theorem Cond.unitary {G : Subgroup (h.E n)} (h2 : ∀ c, h.z c ∈ G ↔ c = 1 ∨ c = -1)
-    (h3 : ∀ a, h.z (h.μ (GeneralLinearGroup.det a)) * h.eM a ∈ G) (h4 : ∀ b, h.eN b ∈ G)
-    (h5 : h.z (h.γ0 n) * h.eW ∈ G) {x} (hx : x ∈ G) (Φ) : L2 (h.ω x Φ) = L2 Φ := by
-  let U : Subgroup (h.E n) :=
-    { carrier := {x | ∀ Φ, L2 (h.ω x Φ) = L2 Φ}
-      one_mem' := fun Φ => by simp
-      mul_mem' := fun {a b} ha hb Φ => by rw [map_mul, Module.End.mul_apply, ha, hb]
-      inv_mem' := fun {a} ha Φ => by rw [← ha, ← Module.End.mul_apply, ← map_mul]; simp }
-  have hz : ∀ c, h.z c ∈ G → ‖c.val‖ = 1 := fun c hc => by rcases (h2 c).1 hc with rfl | rfl <;> simp
-  have hw : ‖(h.γ0 n).val‖ ^ 2 * qv v ^ (n * c) = 1 := by
-    let m : GL (Fin n) (Fv F v) := dg fun _ => -1
-    let u : ℂˣ := Units.mk0 ((qv v ^ (n * c) : ℝ) : ℂ) (by exact_mod_cast (residueCard_zpow_pos _).ne')
-    have e : h.z (h.γ0 n) * h.eW * (h.z (h.γ0 n) * h.eW) = h.z (h.γ0 n ^ 2 * u / h.μ (GeneralLinearGroup.det m)) *
-        (h.z (h.μ (GeneralLinearGroup.det m)) * h.eM m) := by
-      rw [← mul_assoc (h.z _) (h.z _), ← map_mul, div_mul_cancel]
-      refine h.E_ext (by simp only [map_mul, h.p_z, h.p_M, h.p_W, one_mul]; exact wSp_sq) ?_
-      rw [map_mul, h.ω_z_mul, h.ω_z_mul, h.ω_W, smul_mul_smul_comm, h.WW, smul_smul, h.ω_M, sq]; rfl
-    have := G.mul_mem h5 h5
-    rw [e, G.mul_mem_cancel_right (h3 m)] at this
-    have k := hz _ this
-    have k2 := h.μ_norm (GeneralLinearGroup.det m)
-    rw [show ‖(GeneralLinearGroup.det m).val‖ = 1 by simp [m, dg], pow_eq_one_iff_of_nonneg (norm_nonneg _) two_ne_zero] at k2
-    simpa [k2, u, abs_of_pos (residueCard_pos₃ v)] using k
-  obtain ⟨y, hy, e⟩ := WhittakerFunctionals.mem_of_siegelParabolic_weyl_mem ((G ⊓ U).map h.p)
-    (fun a => ⟨_, ⟨h3 a, fun Φ => by
-      rw [h.ω_z_mul, h.ω_M, LinearMap.smul_apply, L2_smul, L2_M, h.μ_norm, ← mul_assoc,
-        ← ENNReal.ofReal_mul (norm_nonneg _)]
-      have : ‖a.val.det‖ ≠ 0 := norm_ne_zero_iff.2 (GeneralLinearGroup.det a).ne_zero
-      simp [this]⟩, by simp [h.p_z, h.p_M]⟩)
-    (fun b => ⟨_, ⟨h4 b, h.L2_N b⟩, rfl⟩)
-    ⟨_, ⟨h5, fun Φ => by
-      rw [h.ω_z_mul, h.ω_W, LinearMap.smul_apply, L2_smul, h.L2_W, ← mul_assoc, ← ENNReal.ofReal_mul (by positivity), hw]
-      simp⟩, by simp [h.p_z, h.p_W]⟩ (h.p x)
-  obtain ⟨z, hz'⟩ := (h.ker (x * y⁻¹)).1 (by simp [e])
-  have := hz z (hz' ▸ G.mul_mem hx (G.inv_mem hy.1))
-  rw [mul_inv_eq_iff_eq_mul.1 hz', h.ω_z_mul, LinearMap.smul_apply, L2_smul, this, hy.2]; simp
 theorem Cond.near {G : Subgroup (h.E n)} (h3 : ∀ a, h.z (h.μ (GeneralLinearGroup.det a)) * h.eM a ∈ G)
     (h4 : ∀ b, h.eN b ∈ G) (h5 : h.z (h.γ0 n) * h.eW ∈ G) (Φ Ψ : SchwartzBruhatSpace n v) :
     ∀ᶠ g in 𝓝 (1 : Sp n (Fv F v)), ∃ x ∈ G, h.p x = g ∧ h.ω x Φ = Φ ∧ h.ω x Ψ = Ψ := by

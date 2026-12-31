@@ -19,8 +19,6 @@ theorem semilocalAbs_mul_finiteAbs_eq_one {x : F} (hx : x ≠ 0) : absR S0 x * f
 theorem prod_formula {x : F} (hx : x ≠ 0) : semilocalAbs F S0 (toSemilocalRing F S0 x) * finiteAdelicAbs F S0 (toFiniteAdelesAway F S0 x) = 1 := by
   rw [semilocalAbs_toSemilocalRing, finiteAdelicAbs_toFiniteAdelesAway, semilocalAbs_mul_finiteAbs_eq_one hx]
 theorem finiteAbs_pos {x : F} (hx : x ≠ 0) : 0 < finiteAbsAway S0 x := by rw [finiteAbsAway_eq_finiteAbsOutside]; exact CellEstimates.finiteAbsOutside_pos hx
-theorem absR_pos {x : F} (hx : x ≠ 0) : 0 < absR S0 x :=
-  (pos_iff_pos_of_mul_pos (by rw [semilocalAbs_mul_finiteAbs_eq_one hx]; exact one_pos)).2 (finiteAbs_pos hx)
 section
 variable {ι : Type} [Fintype ι] [DecidableEq ι] [LinearOrder ι]
 theorem adelicAbsDet_rationalGL (γ : GL ι F) : abDet (rationalToAdelicGL₃ γ : AdelicGL F S0 ι) = 1 := by
@@ -30,7 +28,6 @@ theorem rationalPointsGL_le_normOne : ΓL F S0 ι ≤ G1 F S0 ι :=
 end
 namespace GlobalAddCharacter
 variable (ψ : GlobalAddCharacter F S0)
-theorem f_eq (q : F) : ψ.toPsi.f q = ∏ᶠ v, (ψ.loc v (toV v.1 q) : ℂ) := ψ.prod q
 theorem re_add (w) (x y : ℝ) : ψ.re w (x + y) = ψ.re w x * ψ.re w y := by
   simp [GlobalAddCharacter.re, mul_add, Complex.exp_add]
 @[simp] theorem re_zero (w) : ψ.re w 0 = 1 := by simp [GlobalAddCharacter.re]
@@ -87,7 +84,6 @@ theorem N_cont : Continuous (ψ.N : GA F S0 n → ℂ) := by
     (continuous_pi fun v => (continuous_genericCharacterArg _).comp (by fun_prop)))).mul
     (ψ.continuous_finiteAdelicChar.comp ((continuous_genericCharacterArg _).comp continuous_snd))
 @[simp] theorem N_one : ψ.N (1 : GA F S0 n) = 1 := by simp [N_eq, rr]
-theorem N_split (x : GA F S0 n) : ψ.N x = ψ.N (x.1, 1) * ψ.N (1, x.2) := by simp [N_eq, rr]
 theorem N_mul {x y : GA F S0 n} (hx : x ∈ adelicUnipotentRadicalSp S0 (wtB n)) (hy : y ∈ adelicUnipotentRadicalSp S0 (wtB n)) :
     ψ.N (x * y) = ψ.N x * ψ.N y := by
   obtain ⟨a, b, c⟩ := mem_adelicRadicalSp_iff_unipotentRadicalSp.1 hx
@@ -95,27 +91,16 @@ theorem N_mul {x y : GA F S0 n} (hx : x ∈ adelicUnipotentRadicalSp S0 (wtB n))
   rw [N_eq, N_eq, N_eq, mul_mul_mul_comm, ← semilocalChar_add, ← finiteAdelicChar_add, ← genericCharacterArg_mul _ c c']
   congr 2
   exact Prod.ext (funext fun w => genericCharacterArg_mul _ (a w) (a' w)) (funext fun v => genericCharacterArg_mul _ (b v) (b' v))
-theorem N_inv {x : GA F S0 n} (hx : x ∈ adelicUnipotentRadicalSp S0 (wtB n)) : ψ.N x⁻¹ = (ψ.N x)⁻¹ :=
-  eq_inv_of_mul_eq_one_left (by rw [← ψ.N_mul (inv_mem hx) hx, inv_mul_cancel, N_one])
 theorem N_rat (γ : Sp n F) : ψ.N (toLocalProductGroup γ, spMap (toFiniteAdelesAway F S0) γ) = 1 := by
   rw [N_eq, genericCharacterArg_spMap, ← ψ.semilocalChar_mul_finiteAdelicChar_eq_one (genericCharacterArg 2⁻¹ γ)]
   congr 2
   exact Prod.ext (funext fun w => genericCharacterArg_spMap_half _ γ) (funext fun v => genericCharacterArg_spMap_half _ γ)
 theorem N_Γ {γ : GA F S0 n} (h : γ ∈ ΓG S0 n) : ψ.N γ = 1 := by
   obtain ⟨γ, rfl⟩ := mem_ΓG.1 h; exact ψ.N_rat γ
-theorem unipotentChar_realPlaceEmbedding (w) (x : Sp n ℝ) : ψ.N (realPlaceEmbeddingSp w x : GA F S0 n) = ψ.re w (genericCharacterArg 2⁻¹ x) := by
-  classical
-  simp only [N_eq, rr, realPlaceEmbeddingSp, Pi.one_apply, genericCharacterArg_one, finiteAdelicChar_zero, AddChar.map_zero_eq_one,
-    Circle.coe_one, Finset.prod_const_one, mul_one]
-  rw [Finset.prod_eq_single w (fun w' _ h => by simp [h]) (by simp)]; simp
 theorem genericCharacter_sPlaceEmbeddingSp (v : S0) (x : Sp n (Fv F v.1)) : ψ.N (jS v x) = ψ.ψS v (genericCharacterArg 2⁻¹ x) := by
   classical
   simp only [N_eq, rr, jS, Pi.one_apply, genericCharacterArg_one, finiteAdelicChar_zero, re_zero, Finset.prod_const_one, mul_one,
     one_mul]
   rw [Finset.prod_eq_single v (fun w' _ h => by simp [h]) (by simp)]; simp
-theorem genericCharacter_finitePlaceEmbeddingSp (v : Pf F S0) (x : Sp n (Fv F v.1)) :
-    ψ.N ((1, finitePlaceEmbeddingSp v x) : GA F S0 n) = ψ.loc v (genericCharacterArg 2⁻¹ x) := by
-  rw [N, finprod_eq_single _ v fun v' h => by simp [eval_finitePlaceEmbeddingSp_of_ne h]]
-  simp [eval_finitePlaceEmbeddingSp_self]
 end GlobalAddCharacter
 end SymplecticTransfer

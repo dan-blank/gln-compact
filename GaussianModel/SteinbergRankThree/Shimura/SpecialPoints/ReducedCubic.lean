@@ -49,11 +49,6 @@ include h
 theorem det_eq_eval₂ : (c • 1 - ρ (Alg.of R δ)).det = (poly δ).eval₂ (φ.comp (algebraMap E R)) c := by
   simp [det_sub, trace_eq_reducedTrace ρ φ h, trace_adjugate_eq_reducedMiddleCoeff ρ φ h, det_eq_reducedNorm ρ φ h, poly]
 
-theorem trace_eq_eval₂ : (c • 1 - ρ (Alg.of R δ)).adjugate.trace = (poly δ).derivative.eval₂ (φ.comp (algebraMap E R)) c := by
-  have (m : M3 K) : (c • 1 - m).adjugate.trace = 3 * c ^ 2 - m.trace * (2 * c) + m.adjugate.trace := by
-    simp [Matrix.trace_fin_three, Matrix.adjugate_fin_three]; ring
-  simp [this, trace_eq_reducedTrace ρ φ h, trace_adjugate_eq_reducedMiddleCoeff ρ φ h, poly, map_ofNat]; ring
-
 end
 
 theorem reducedNorm_sub_eq_eval_poly (δ : D) (t : E) : divisionReducedNorm (algebraMap E D t - δ) = (poly δ).eval t := by

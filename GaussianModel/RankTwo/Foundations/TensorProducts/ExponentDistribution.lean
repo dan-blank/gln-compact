@@ -19,8 +19,6 @@ theorem gens_sup_sub (M Y : K.Mod ι) (A : K.Sub ι) : gens (M ⊔ sub A) Y = ge
 
 def expProb (M Y : K.Mod ι) (t : ℝ) : ℝ := (frk M - gens (twist t M) Y) / frk M
 
-theorem expProb_eq_rkLead (M Y : K.Mod ι) (t : ℝ) : expProb M Y t = rkLead M t Y / frk M := rfl
-
 theorem gens_twist_eq (M Y : K.Mod ι) (t : ℝ) : gens (twist t M) Y = frk M * (1 - expProb M Y t) := by
   obtain h | h := eq_or_ne (frk M) 0
   · simpa [h] using (gens_le_fibreRank (twist t M) Y).antisymm (by simp [h])

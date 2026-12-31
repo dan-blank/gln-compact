@@ -129,9 +129,6 @@ theorem smul (n : 0 ≤ c) : Gentle R (c * M) (c • φ) := ⟨fun σ => mul_non
 theorem inf (n : ∀ σ, 0 ≤ ψ σ) (k : Semiconcave M ψ) : Gentle R M (φ ⊓ ψ) :=
   ⟨fun σ => le_min (h.1 σ) (n σ), fun e => not_lt.1 fun l => e (by simp [h.eq_zero l, n]), h.3.inf k⟩
 
-protected theorem shift (t : Posn) : Gentle (R + |t.1|) M (shift t φ) :=
-  ⟨fun _ => h.1 _, fun n => by have := h.2 n; rw [Prod.fst_sub] at this; grind, h.3.shift t⟩
-
 protected theorem neg : Gentle R M fun σ => φ (-σ) := ⟨fun _ => h.1 _, fun n => by simpa using h.2 n, h.3.neg⟩
 
 omit h in

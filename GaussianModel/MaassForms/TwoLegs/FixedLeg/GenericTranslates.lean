@@ -13,8 +13,6 @@ def far (Z : Flow) : Filter Z := comap Z.pos atTop
 
 instance : (far Z).NeBot := NeBot.comap_of_surj inferInstance fun t => ⟨_, Z.pos_real t⟩
 
-theorem tendsto_far {α : Type*} {l : Filter α} {f : α → Z} : Tendsto f l (far Z) ↔ Tendsto (fun a => Z.pos (f a)) l atTop := tendsto_comap_iff
-
 theorem exists_spread {p : Z → Prop} (h : ∃ᶠ u in far Z, p u) :
     ∃ z : ℕ → Z, (∀ n, p (z n)) ∧ Pairwise fun i j => ∀ s t, dist s (z i) ≤ 1 → dist t (z j) ≤ 1 → Z.pos (s⁻¹ * t) ≠ 0 := by
   obtain ⟨z, a, b⟩ := exists_seq_of_forall_finset_exists p (fun a b => Z.pos a + 2 < Z.pos b) fun s _ =>
@@ -33,27 +31,6 @@ theorem abs_excess_sub_le₄ (A B A' B' : Ω.Sub ι) : |exc A B - exc A' B'| ≤
   rw [abs_le, dist_eq_excess_add_excess, dist_eq_excess_add_excess]
   constructor <;> linarith [excess_triangle₄ A A' B, excess_triangle₄ A' B' B, excess_triangle₄ A' A B', excess_triangle₄ A B B', exc_nonneg A A', exc_nonneg A' A,
     exc_nonneg B B', exc_nonneg B' B]
-
-theorem excess_right_le_add_corank_mul {K : Ω.Sub κ} {X Y : Ω.Sub ι} (k : On S K) (x : On Sᶜ X) (y : On Sᶜ Y) (G : Ω.Sub (κ × ι)) :
-    exc G (K.left ι ⊔ Y.right κ) ≤ exc G (K.left ι ⊔ X.right κ) + corank K * exc X Y := by
-  have := Galois.excess_tensor₂ (Class.top _) k x y
-  rw [tens, left_top, top_inf_eq, excess_of_ge₂ le_top] at this
-  grw [excess_triangle₄ G (K.left ι ⊔ X.right κ) (_ ⊔ Y.right κ), excess_sup_le₂, this, excess_eq_zero₂.2 le_sup_left]; simp [corank]
-
-theorem inter_left_sup {β : Type} [Fintype β] {K : β → Ω.Sub κ} {Y : Ω.Sub ι} (k : ∀ i, On S (K i)) (y : On Sᶜ Y) (s : Finset β) :
-    (s.inf K).left ι ⊔ Y.right κ = s.inf fun i => (K i).left ι ⊔ Y.right κ := by
-  induction s using Finset.cons_induction with
-  | empty => simp
-  | cons a s _ h =>
-    have o : On S (s.inf K) := by in_class
-    rw [Finset.inf_cons, Finset.inf_cons, ← h]
-    refine eq_of_le_of_rk_le (le_inf (sup_le_sup_right (left_mono inf_le_left) _) (sup_le_sup_right (left_mono inf_le_right) _)) ?_
-    have := rk_sup_add_inf ((K a).left ι ⊔ Y.right κ) ((s.inf K).left ι ⊔ Y.right κ)
-    rw [← sup_sup_distrib_right, ← left_sup] at this
-    have r {K : Ω.Sub κ} (o : On S K) := rk_left_sup_right (On.indep_compl o y)
-    rw [r o, r (k a), r (Class.sup _ (k a) o)] at this
-    rw [r (Class.inf _ (k a) o)]
-    linear_combination this - (Nat.card ι - rk Y) * rk_sup_add_inf (K a) (s.inf K)
 
 theorem layer {G : Ω.Sub (κ × ι)} {K K' N : Ω.Sub κ} {X Y : Ω.Sub ι} (g : G ≤ K.left ι) (l : K' ≤ K) (k : On S K) (k' : On S K') (n : On S N)
     (x : On Sᶜ X) (y : On Sᶜ Y) : exc K (N ⊔ K') * exc X Y + exc G (K'.left ι) ≤
@@ -173,47 +150,5 @@ theorem fills (a : c.Alg X) (b : Bdl X) (o : On c.σ.sitesᶜ X) (y : On c.σ.si
   simp only [rank, GaussianFoundations.PPoint.map_bot, sup_bot_eq, left_bot, excess_bot₂, whole] at h
   rw [show corank (⊥ : L.Sub (Fin k)) = k by simp [corank]] at h
   linarith
-
-theorem exists_tendsto_excess_translate (a : c.Alg X) (b : Bdl X) (o : On c.σ.sitesᶜ X) (y : On c.σ.sitesᶜ Y) :
-    ∃ r, Tendsto (fun u => exc (translate x u X) Y) (far Z) (𝓝 r) := by
-  refine tendsto_of_no_upcrossings dense_univ (fun r _ s _ l ⟨low, high⟩ => ?_) (isBoundedUnder_of ⟨_, fun _ => (excess_le_rk₂ ..).trans (rk_le_card _)⟩)
-    (isBoundedUnder_of ⟨0, by simp⟩)
-  obtain ⟨ε, e, small⟩ := exists_pos_mul_lt (sub_pos.2 l) 2
-  obtain ⟨δ, d, thin⟩ := Moduli.Regular.thin_layer c a b o e
-  obtain ⟨α, t, t'⟩ := ((c.square.eventually_diagonal d).and (c.square.eventually_diagonal one_pos)).exists
-  obtain ⟨z, bad, apart⟩ := exists_spread low
-  obtain ⟨n, big⟩ := exists_lt_nsmul (mul_pos e t.mass_pos) (ht X + 1)
-  have q (i : Fin n) := t.thin.1.shift (z i)
-  have at_z {δ} (d : c.square.Diagonal δ α) i : Thin δ (z i) (Z.shift (z i) α) := by simpa using d.thin.shift (z i)
-  have crt := c.tendsto_corank (x := fun _ => x) (by simp) (fun i : Fin n => isCompact_closedBall (z i) 1)
-    (fun i => c.pureOn_graph (q i) fun _ => (at_z t' i).3) fun i j n s u t v e => apart (Fin.val_injective.ne n) s t u v (free _ (c.meet_self.1 e))
-  simp only [fun i => (c.mass_graph (q i)).trans (mass_shift _), Finset.sum_const, nsmul_eq_mul, Finset.card_fin] at crt big
-  suffices n * mass α * s ≤ n * (ε * mass α + mass α * r) + ht X + 1 by nlinarith [mul_nonneg n.cast_nonneg t.mass_pos.le]
-  refine le_of_tendsto (crt.mul_const _) ((eventually_gt_atTop 0).mono fun k pos => ?_)
-  obtain ⟨u, high, h⟩ := (high.and_eventually (fills free a b o y pos)).exists
-  have on (i : Fin n) := x.on (c.alg_K k (Z.shift (z i) α)) (c.on_K k _)
-  change corank (inter fun i : Fin n => x (c.K k _)) * s ≤ _
-  grw [high, h _ (Class.inter _ on), inter_eq_inf, inter_left_sup on y]
-  swap; exact Fibres.corank_nonneg _
-  gcongr
-  refine ((excess_mono₃ (Finset.le_inf fun _ _ => le_rfl) le_rfl).trans (exc_finsetInf_le_sum₂ ..)).trans
-    ((Finset.sum_le_card_nsmul _ _ (ε * mass α + mass α * r) fun i _ => ?_).trans (by simp [mul_add]))
-  have v := thin k (at_z t i) .zero
-  rw [c.K_zero, left_top, inf_top_eq, zero_add, mass_shift] at v
-  have m : corank (x (c.K k (Z.shift (z i) α))) ≤ mass α := by
-    rw [corank, x.rk_eq (c.alg_K _ _), c.rk_K (q i), ← mass, mass_shift, Nat.card_fin, sub_le_comm]; exact le_max_left ..
-  grw [excess_right_le_add_corank_mul (on i) (x.on (c.alg_tr (z i) a) (c.on_tr _ o)) y, ← x.map_left_sup_right (c.alg_K _ _) (c.alg_tr _ a) (On.indep_compl (c.on_K _ _) (c.on_tr _ o)),
-    x.exc_point_le₂ (x.le (c.σ.const_Γ ..)) (Class.sup _ (Class.left _ (c.alg_K _ _)) (Class.right _ (c.alg_tr _ a))), v, m, ← translate_apply, bad]
-  exacts [t.mass_pos.le, exc_nonneg ..]
-
-theorem exists_limit (a : c.Alg X) (Y : Ω.Sub ι) : ∃ r, Tendsto (fun u => exc (translate x u X) Y) (far Z) (𝓝 r) := by
-  refine exists_tendsto_of_near fun ε e => ?_
-  obtain ⟨A, (b : c.Expr A), d⟩ := Metric.mem_closure_iff.1 a _ (half_pos e)
-  obtain ⟨g, o, o'⟩ := exists_off c.σ.countable A Y
-  have p := Constants.expr_perm g b
-  obtain ⟨r, h⟩ := exists_tendsto_excess_translate free (c.alg_of_expr p) (c.isBundle_of_expr p) o o'
-  refine ⟨r, (Metric.tendsto_nhds.1 h _ (half_pos e)).mono fun u h => ?_⟩
-  rw [GaussianFoundations.PPoint.map_perm _ _ (c.alg_of_expr b), Emb.excess_hom_eq] at h
-  grw [dist_triangle _ (exc (translate x u A) Y), h, Real.dist_eq, abs_excess_sub_le₄, GaussianFoundations.PPoint.dist_le _ a (c.alg_of_expr b), d]; simp
 
 end Maass.Legs.Frozen

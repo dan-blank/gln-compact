@@ -89,14 +89,6 @@ theorem u_conj (hg : g ∈ parabolicSp v lam) (hh : h ∈ localUnipotentRadicalS
   have := uSp_le _ hh
   refine mem_u_iff.2 ⟨mul_mem (mul_mem hg this) (inv_mem hg), ?_⟩
   rw [leviProjection_mul (mul_mem hg this) (inv_mem hg), leviProjection_mul hg this, pj_eq_one_of_mem_uSp hh, leviProjection_inv hg]; simp
-theorem pj_mem_Kvc {m} (hg : g ∈ parabolicSp v lam) (hk : g ∈ Kvc n v m) : pj lam g ∈ Kvc n v m := fun a b => by
-  have := hk a b
-  rw [Matrix.sub_apply] at this ⊢
-  rw [leviProjection_apply hg]; split_ifs with e
-  · exact this
-  · rw [one_apply_ne fun d => e (by rw [d])]; simpa using (pow_pos (inv_residueCard_pos₂ v) m).le
-theorem leviProjection_mem_maximalCompact (hg : g ∈ parabolicSp v lam) (hk : g ∈ Kv n v) : pj lam g ∈ Kv n v := by
-  rw [← Kvc_zero] at hk ⊢; exact pj_mem_Kvc hg hk
 theorem pj_mem_parabolicSp_of_mem_parabolicSp (hg : g ∈ parabolicSp v lam) (h : g ∈ parabolicSp v lam') : pj lam g ∈ parabolicSp v lam' :=
   mem_parabolicSp.2 fun a b e => by rw [leviProjection_apply hg, mem_parabolicSp.1 h a b e, ite_self]
 theorem pj_mem_uSp_of_mem_uSp (hg : g ∈ parabolicSp v lam) (h : g ∈ localUnipotentRadicalSp v lam') : pj lam g ∈ localUnipotentRadicalSp v lam' :=
@@ -287,9 +279,6 @@ theorem leviBlock_eq_one_of_mem_radical (hl : 𝔣.Reg l) (hu : g ∈ localUnipo
     simp [eB, one_apply, Subtype.ext_iff]
 theorem bl_tt_eq_tB (μ) : bl 𝔣 (tt v μ) = tB 𝔣 μ := leviBlock_eq_of_submatrix_eq fun i => by
   rw [torusElement_val_eq_diagonal_unif_zpow, submatrix_diagonal _ (eB 𝔣 i) fun a b h => Subtype.ext (Sum.inl_injective h)]; rfl
-theorem bl_pj_eq_of_mem_parabolicSp (hl : 𝔣.Reg l) (hg : g ∈ parabolicSp v (𝔣.up l)) : bl 𝔣 (pj (𝔣.up l) g) = bl 𝔣 g :=
-  leviBlock_eq_of_submatrix_eq fun i => Matrix.ext fun x y => by
-    rw [leviBlock_val_eq_submatrix hl hg, submatrix_apply, leviProjection_apply hg, if_pos (by simp [eB, wtL, Fam.up, x.2, y.2])]; rfl
 theorem mS_mem_leviSp_of_blockDiagonal {p : GL (Fin n) (Fv F v)} (h : ∀ i j, 𝔣.β.blk i ≠ 𝔣.β.blk j → p.val i j = 0) (l) :
     mS p ∈ leviSp v (𝔣.up l) := by
   refine lev_of_comm ?_
@@ -320,8 +309,6 @@ theorem lev_eq (hl : 𝔣.Reg l) (hg : g ∈ leviSp v (𝔣.up l)) : g = mS (�
   by_cases c : 𝔣.β.blk x = 𝔣.β.blk y
   · exact (hb'.2 _ ⟨x, c⟩ ⟨y, rfl⟩).trans ((𝔣.β.hasLeviComponent_levi b').2 _ ⟨x, c⟩ ⟨y, rfl⟩).symm
   · rw [off x y c, levi_off _ _ _ c]
-theorem lev_lev (hl : 𝔣.Reg l) (l') (hg : g ∈ leviSp v (𝔣.up l)) : g ∈ leviSp v (𝔣.up l') := by
-  rw [lev_eq hl hg]; exact mS_mem_leviSp_of_blockDiagonal (levi_off _) _
 theorem tendsto_bl_nhdsWithin_one (hl : 𝔣.Reg l) : Tendsto (bl 𝔣) (𝓝[parabolicSp v (𝔣.up l)] 1) (𝓝 1) := by
   refine tendsto_pi_nhds.2 fun i => ((Kvc_basis.inf_principal _).tendsto_iff principalCongruenceSubgroupGL_basis).2 fun m _ =>
     ⟨m + 1, trivial, fun g hg => principalCongruenceSubgroupGL_anti (Nat.le_succ m) ((mem_principalCongruenceSubgroupGL_pos m.succ_pos).2 fun x y => ?_)⟩

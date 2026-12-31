@@ -24,9 +24,6 @@ theorem on_scalarMap (S : Set Site) (t : ℝ) : On S (scalarMap t : L.Map ι ι)
   have : On S (scalarGraph t : L.Sub _) := ⟨∅, by simp, by simp, fun g _ => perm_scalarGraph g t⟩
   simp only [graph_scalarMap, scalarRel]; in_class
 
-theorem act_ball_eq_map {a : L.Map ι κ} (h : a.act (ball 0) ≤ ball 0) : a.act (ball 0) = (lat a.graph).map .snd := by
-  rw [IsScalingEmbedding.lat_map_snd, ← act_eq_relImage, inf_eq_left.2 h]
-
 end
 
 variable (𝒰 θ) in
@@ -89,12 +86,6 @@ theorem neg (h : Tends V a b) : Tends V (fun i => -a i) (-b) := by
 protected theorem sub (h : Tends V a b) (k : Tends V a' b') : Tends V (fun i => a i - a' i) (b - b') := by
   simpa only [sub_eq_add_neg] using h.add k.neg
 
-theorem sum {α : Type*} (s : Finset α) {a : α → ∀ i, (K i).Map ι κ} {b : α → _} (h : ∀ j ∈ s, Tends V (a j) (b j)) :
-    Tends V (fun i => ∑ j ∈ s, a j i) (∑ j ∈ s, b j) := by
-  induction s using Finset.cons_induction with
-  | empty => exact zero
-  | cons j s _ k => simp only [Finset.sum_cons]; exact (h j (by simp)).add (k fun j m => h j (by simp [m]))
-
 protected theorem perm (h : Tends V a b) (g) : Tends V (fun i => (perm g).onMap (a i)) ((perm g).onMap b) := by
   have := h.sites
   have s : HasLim fun i => ((perm g).onMap (a i)).graph := by simp only [← Hom.map_graph]; exact HasLim.perm g
@@ -144,44 +135,5 @@ theorem Tends.act_le (h : Tends V a b) (l : ∀ᶠ i in 𝒰, (a i).act (ball 0)
   let ⟨_, k, r⟩ := exists_tends_le v h.sites l; k.unique h (by simp) ▸ r
 
 theorem Tends.exists_le (h : Tends V a b) : ∃ t, b.act (ball 0) ≤ ball t := h.le.imp fun _ => h.act_le v
-
-theorem Tends.tendsto_len_sup {c : ∀ i, (K i).Map μ κ} {d} (h : Tends V a b) (k : Tends V c d) (s : ℝ) :
-    Tendsto (fun i => len ((a i).act (ball 0)) ((c i).act (ball 0) ⊔ ball (s * θ i)) / θ i) 𝒰 (𝓝 (len (b.act (ball 0)) (d.act (ball 0) ⊔ ball s))) := by
-  obtain ⟨⟨t₁, p⟩, t₂, q⟩ := And.intro h.le k.le
-  obtain ⟨t, l₁, l₂, l⟩ := ((eventually_ge_atTop (-t₁)).and ((eventually_ge_atTop (-t₂)).and (eventually_gt_atTop (-s)))).exists
-  have w {M : ∀ i, (K i).Mod κ} {r} (l : -r ≤ t) (p : ∀ᶠ i in 𝒰, M i ≤ ball (r * θ i)) : ∀ᶠ i in 𝒰, (scalarMap (t * θ i)).act (M i) ≤ ball 0 :=
-    p.mono fun i p => by
-      have : 0 ≤ t * θ i + r * θ i := by nlinarith [v.pos i]
-      grw [p, act_scalarMap, twist_ball, ← this]
-  replace p := w l₁ p; replace q := w l₂ q
-  simp only [← act_comp] at p q
-  replace h := (Tends.scalarMap v t).comp h; replace k := (Tends.scalarMap v t).comp k
-  have := h.sites; have := k.sites
-  have r := V.tendsto_len (.of_forall v.pos) (s := t + s) (fun i => ((scalarMap (t * θ i)).comp (a i)).graph)
-    (fun i => ((scalarMap (t * θ i)).comp (c i)).graph) .snd .snd (by linarith)
-  obtain ⟨_, x⟩ := h.exists_le v
-  have e {L : Lin} [Tensor L] [ValuedField L] {f : L.Map ι κ} {g : L.Map μ κ} {t} (s) (p : ((scalarMap t).comp f).act (ball 0) ≤ ball 0)
-      (q : ((scalarMap t).comp g).act (ball 0) ≤ ball 0) :
-      len ((lat ((scalarMap t).comp f).graph).map .snd) ((lat ((scalarMap t).comp g).graph).map .snd ⊔ ball (t + s)) =
-        len (f.act (ball 0)) (g.act (ball 0) ⊔ ball s) := by
-    have : f.act (ball 0) ≲ ball 0 := ⟨t, by simpa using p⟩
-    rw [← act_ball_eq_map p, ← act_ball_eq_map q, ← len_twist t (f.act (ball 0)) (g.act (ball 0) ⊔ ball s)]; simp
-  rw [h.lim, k.lim, e s (h.act_le v (by simpa using p)) (k.act_le v (by simpa using q))] at r
-  refine r.congr' ?_
-  filter_upwards [p, q] with i p q
-  rw [add_mul, e _ p q]
-
-theorem Tends.tendsto_len (h : Tends V a b) (s : ℝ) :
-    Tendsto (fun i => len ((a i).act (ball 0)) (ball (s * θ i)) / θ i) 𝒰 (𝓝 (len (b.act (ball 0)) (ball s))) := by
-  simpa using h.tendsto_len_sup v (Tends.zero (ι := ι)) s
-
-theorem Tends.eq_zero_iff (h : Tends V a b) : b = 0 ↔ ∀ s, Tendsto (fun i => len ((a i).act (ball 0)) (ball (s * θ i)) / θ i) 𝒰 (𝓝 0) := by
-  refine ⟨fun e s => by simpa [e] using h.tendsto_len v s, fun k => ?_⟩
-  obtain ⟨t, x⟩ := h.exists_le v
-  have w : b.act (ball 0) ≲ ball t := .of_le x
-  have : b.act (ball 0) ≤ ⊥ := le_of_forall_le_sup_ball fun s => by
-    simpa using le_of_len (by within) (tendsto_nhds_unique (h.tendsto_len v s) (k s)).le
-  have : b.image ⊤ = ⊥ := by simpa using span.mono this
-  ext1 x; exact mem_bot.1 (this ▸ Lin.Map.mem_image.2 ⟨x, trivial, rfl⟩)
 
 end SteinbergForms.Filling

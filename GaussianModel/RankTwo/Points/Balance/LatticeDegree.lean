@@ -115,10 +115,6 @@ theorem HasDeg.degLE (h : 𝒩.HasDeg A Y d) (l : d ≤ d') : 𝒩.ElementaryDiv
   refine sub_le_iff_le_add'.1 ((div_le_iff₀ p).1 (le_of_forall_lt_imp_le_of_dense fun a k => ?_))
   exact (ge_of_tendsto h ((𝒩.eventually_lt b p q k).mono fun _ => le_of_lt)).trans l
 
-theorem HasDeg.le (h : 𝒩.HasDeg A Y d) (k : 𝒩.ElementaryDivisorCountLE A Y d') : d ≤ d' :=
-  let ⟨_, l, k⟩ := k.exists_hasDeg b
-  tendsto_nhds_unique k h ▸ l
-
 theorem ElementaryDivisorCountLE.exists_of_le (h : 𝒩.ElementaryDivisorCountLE A Y d) (l : Y' ≤ Y) (v : Y ≲ Y') : ∃ d' ≤ d + w (gap A Y Y'), 𝒩.HasDeg A Y' d' := by
   refine 𝒩.exists_hasDeg (by within) fun T p => ?_
   have := 𝒩.len_mono (A := A) (Z := twist T Y') b l p.le le_rfl

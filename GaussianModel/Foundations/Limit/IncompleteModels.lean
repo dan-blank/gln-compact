@@ -18,7 +18,4 @@ class PreModel₂ (L : Lin) [Tensor L] [Degrees L] [Invariant L] : Prop where
         ∀ a b m m', SlopesNear D X' X a m → SlopesNear E Y' Y b m' →
           SlopesNear F (X'.tens Y ⊔ X.tens Y') (X.tens Y) (a + b) ((rk Y - rk Y') * m + (rk X - rk X') * m')
 
-class HasCompletions : Prop where
-  out (L : Lin) [Tensor L] [Degrees L] [Invariant L] [PreModel₂ L] : ∃ (L' : Lin) (_ : World L'), Nonempty (Ext L L')
-
 end GaussianFoundations

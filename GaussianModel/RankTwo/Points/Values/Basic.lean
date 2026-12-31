@@ -137,9 +137,6 @@ theorem tendsto_loss_test (a : Q.Values w X A) (φ : Mat ι κ) : Tendsto (fun �
 theorem tendsto_excMod (a : Q.Values w X A) (b : Q.Values w Y B) : Tendsto (fun θ => w fun z => excMod θ (A z) (B z)) atTop (𝓝 (exc X Y)) := by
   simpa [h.mean_excess₂ a b] using (h.tendsto_loss a b).const_sub (exc X Y)
 
-theorem tendsto_test (a : Q.Values w X A) (φ : Mat ι κ) : Tendsto (fun θ => w fun z => test θ φ (A z)) atTop (𝓝 (rk (X.map φ))) := by
-  simpa [h.mean_rk (Tracks.map a φ)] using (h.tendsto_loss_test a φ).const_sub (rk (X.map φ))
-
 end IsGeneric
 end Sample
 end RankTwoForms.Points

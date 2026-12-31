@@ -127,39 +127,3 @@ theorem neg_one_add_two_mul_intCast_ofReal (z : ℤ) (s : ℂ) : -((1 + 2 * (z :
 end TotallyRealModularity.UnramifiedEpsilonExponents
 end
 end
-section
-open scoped Classical
-open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField
-open AutomorphicRepresentationsGL (Cusp)
-open WeilDeligneTheory (ptV)
-noncomputable section
-namespace TotallyRealModularity
-open EllipticTateModule FrobeniusRootsBaseChange WeilDeligneTheory SymmetricPowerDeduction.Loc
-theorem UnramifiedEpsilonExponents.good (S : AutomorphicRepresentationsGL.SupercuspidalCorrespondenceExists) {k : Fld} [NumberField k] (π : Cusp k (Fin 2)) (v : Pl k) (h : (π.loc v).Sph) :
-    HasEpsilonExponent₂ π v (2 * nP v) := by
-  have O := LocalCoefficients.Det.parOps S 2 (ptV k v) π
-  have u : Unr (Cusp.par (ptV k v) π) := O.2.2.2.2.2.1.1 h
-  have d : Multiset.card (Cusp.par (ptV k v) π) = 2 := (UnramifiedEpsilonExponents.card_unr _ _ u).trans O.2.2.2.2.1
-  obtain ⟨c, hc⟩ := UnramifiedEpsilonExponents.eps_par (ptV k v) (Cusp.par (ptV k v) π) u
-  exact ⟨c, fun s => (hc s).trans (congrArg (fun t => c * ((ptV k v).q : ℂ) ^ t) (UnramifiedEpsilonExponents.cast2 d _ s))⟩
-theorem UnramifiedEpsilonExponents.mult (H : Hy) (hPM : T.PointMapAdditive) {k : Fld} [NumberField k] [IsTotallyReal k] (W : WeierstrassCurve k) [W.IsElliptic]
-    (π : Cusp k (Fin 2)) (hw : QuaternionJacquetLanglands.IsWeightTwo π) (hM : ∀ v, Good W v → (π.loc v).Sph ∧ RamanujanSelberg.satR π v = sE W v) (v : Pl k)
-    (hm : (minEq W v).HasMultiplicativeReduction (v.adicCompletionIntegers k)) : HasEpsilonExponent₂ π v (1 + 2 * nP v) := by
-  have ev : pl k (ptV k v).P (ptV k v).max = v := place_ptV v
-  obtain ⟨δ, hh, hN, -, hmu, hmain⟩ := H.mz k W (ptV k v).P (ptV k v).max
-    (by rw [ev]; exact fun hj => UnramifiedQuadraticLocalFactors.not_mult W v hj hm)
-  obtain ⟨ax, φ1, -, axδ⟩ := par_form H hPM W π hw hM v hh hN hmain
-  have hu : IsUnramifiedIrreducible ax := fun g hg => by
-    rw [axδ g ((LocalCoefficients.wlf.weil.le (ptV k v)).1 hg), (FrobeniusRootsBaseChange.tr_mul W ev hmu).1 hm g hg]
-    simp
-  obtain ⟨c, hc⟩ := UnramifiedEpsilonExponents.epsilon_unramified_tensor_special (ptV k v) hu
-  exact ⟨c, fun s => (congrArg (fun φ => epsPsi (ptV k v) (psi (ptV k v)) φ s) φ1).trans
-    ((hc s).trans (congrArg (fun t => c * ((ptV k v).q : ℂ) ^ t) (UnramifiedEpsilonExponents.neg_one_add_two_mul_intCast_ofReal _ s)))⟩
-theorem epsilonExponentSemistable_of_tateModuleGoodReduction (mf : ModularityTotallyRealSubfields) (C : TotallyRealAndCMFunctoriality.FunctorialityTheorems) (S : AutomorphicRepresentationsGL.SupercuspidalCorrespondenceExists) (sm : BaseChangeAndInduction.UnitaryIsobaricStrongMultiplicityOne) (ru : RamanujanSelberg.UnramifiedParameterRestriction₂) (pu : RamanujanSelberg.UnramifiedParameterSatakeMatch) (fa : TotallyRealFieldWithFrobeniusPower)
-    (mz : TateModuleNonIntegralJ) (st : SteinbergIwahoriEigenvector) (bg : MoretBaillyTheory.T.BigImageChebotarev) (od : OddOrderPrimesChebotarev) (tx : T.TateModuleExistence) (tg : T.TateModuleGoodReduction) (br : T.MinimalModelComparison) : EpsilonExponentSemistable :=
-  fun _ _ _ W _ π ⟨hw, _, hM⟩ v => ⟨fun h => UnramifiedEpsilonExponents.good S π v (hM v h).1,
-    UnramifiedEpsilonExponents.mult ⟨mf, C, S, sm, ru, pu, fa, mz, st, bg, od, tx, tg, br, WeilDeligneTheory.solvableExtPrescribedCompletions_of_cft_of_cheb ClassFieldsTheory.classFieldTheory_of_reciprocity ClassFieldsTheory.chebotarev_holds₂,
-      EllipticTateModule.fullImagePersists_of tx EllipticTateModule.L.tateDeterminantCyclotomic_holds EllipticTateModule.ine EllipticTateModule.dck EllipticTateModule.adequate₂, EllipticTateModule.du', EllipticTateModule.L.goodReductionBasics₂, EllipticTateModule.sel EllipticTateModule.L.cheb, EllipticTateModule.ine, EllipticTateModule.L.cheb⟩ EllipticTateModule.L.pm W π hw hM v⟩
-end TotallyRealModularity
-end
-end

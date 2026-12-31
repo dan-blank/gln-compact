@@ -164,18 +164,6 @@ theorem Below.smul (H : Below ⊥ I a) (H' : Below ⊥ F b) : Below ⊥ (I • F
 theorem Above.smul (H : Above ⊥ I a) (H' : Above ⊥ F b) : Above ⊥ (I • F) (a + b) := by
   rw [above_iff bot_le, H1_smul, ← above_iff bot_le]; exact H.product H'
 
-theorem Below.finsetProd {s : Finset β} {I : β → L.Sheaf Unit} {a : β → ℝ} (H : ∀ k ∈ s, Below ⊥ (I k) (a k)) :
-    Below ⊥ (∏ k ∈ s, I k) (∑ k ∈ s, a k) := by
-  induction s using Finset.cons_induction with
-  | empty => exact below_bot _
-  | cons k s _ ih => rw [Finset.forall_mem_cons] at H; rw [Finset.prod_cons, Finset.sum_cons]; exact H.1.smul (ih H.2)
-
-theorem Above.finsetProd {s : Finset β} {I : β → L.Sheaf Unit} {a : β → ℝ} (H : ∀ k ∈ s, Above ⊥ (I k) (a k)) :
-    Above ⊥ (∏ k ∈ s, I k) (∑ k ∈ s, a k) := by
-  induction s using Finset.cons_induction with
-  | empty => exact above_top _
-  | cons k s _ ih => rw [Finset.forall_mem_cons] at H; rw [Finset.prod_cons, Finset.sum_cons]; exact H.1.smul (ih H.2)
-
 variable {V : L.Div} (hV : 0 ≤ V)
 include hV
 

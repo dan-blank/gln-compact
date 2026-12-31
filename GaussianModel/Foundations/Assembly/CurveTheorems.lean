@@ -10,12 +10,6 @@ namespace GaussianFoundations
 open Filter Probe RiemannRochFamily Statement
 variable {Z : Flow} {π : Primes Z} {L : Lin} [World L]
 
-theorem RiemannRochFamily.Family.Derived.after {F G H : Family Z} (h : F.Derived G) (d : G.Derived H) : F.Derived H := by
-  induction d with
-  | refl => exact h
-  | limit G H ξ Λ _ t ih => exact .limit G H ξ Λ ih t
-  | extension G H φ _ c e ih => exact .extension G H φ ih c e
-
 theorem Sections.rest [Sheaves L] {C : Constants L} {A : Z → L.Sub Unit} (σ : Sections C A) : RiemannRochSectionProperties σ :=
   ⟨fun _ _ _ => σ.Γ_tens, fun f _ _ _ _ => σ.generation_le f, fun f _ _ _ => σ.exc_weightedSections_map_le_H1 f⟩
 

@@ -79,20 +79,12 @@ structure IsTargetRep {q : ℕ} [Fact q.Prime] (B : PolarisedRepWithAdjoint S L 
   hom : IsHom (Gal L) T
   sm : Sm (Gal L) T
 def IsProjRational {K : Type} [Field K] (p : ℕ) (M : GL (Fin n) K) : Prop := ∃ μ : Kˣ, C.Fix p ((μ : K) • M.val)
-structure TransportedGoursatData {p l : ℕ} [Fact p.Prime] [Fact l.Prime] (Ap : PolarisedRepWithAdjoint S L n (kl p)) (Al : PolarisedRepWithAdjoint S L n (kl l)) : Prop where
-  rat : ∀ h, S.σ h ∈ Gal L → IsProjRational p (Ap.ρ h)
-  isProjRationalOutside : ∀ h, S.σ h ∉ Gal L → IsProjRational p (Ap.J h)
-  sur : ∀ M : GL (Fin n) (kl p), IsProjRational p M → ∃ k, S.σ k = 1 ∧ ⇑(Ap.Ad k) = C.inn M.val
-  goursat_joint_surjective : ∀ k₁ k₂, S.σ k₁ = 1 → S.σ k₂ = 1 → ∃ k, S.σ k = 1 ∧ Ap.Ad k = Ap.Ad k₁ ∧ Al.Ad k = Al.Ad k₂
 def HasReferencePoint {p : ℕ} [Fact p.Prime] (A B : PolarisedRepWithAdjoint S L n (kl p)) (p0 : MoretBaillyTheory.PlaceOverPoint₂ (0 : Qb)) (Hs : Set G) : Prop :=
   ∃ Z : GL (Fin n) (kl p), C.Fix p Z.val ∧
     ∀ g, MemPlaceDecompositionGroup p0 g → S.σ g ∈ Hs → ⇑(A.Ad g) ∘ C.inn Z.val = C.inn Z.val ∘ ⇑(B.Ad g)
 end
 def IrG {N n u q : ℕ} [Fact q.Prime] {j : Qb →+* Ql q} {J : Jac q j} (F : Fam N n u q j J) : Prop :=
   ∀ V : Submodule (kl q) (Fin n → kl q), (∀ g, Geo g → ∀ v ∈ V, (F.rhob g).val *ᵥ v ∈ V) → V = ⊥ ∨ V = ⊤
-def SpecialisationStatement : Prop := ∀ (N n u q : ℕ) [Fact q.Prime] (j : Qb →+* Ql q) (J : Jac q j) (F : Fam N n u q j J) (L : Fld)
-  (c : Qb) (S : Sg (kp L)) (Θ : ConjugationTransport N n u L c S) (Y : GL (Fin n) (kl q)), Par N n u → K0 N n u ≤ L → c ∈ kp L →
-  c ≠ 0 → Spc S (fun h => Y⁻¹ * F.rhob (Θ.g h) * Y) N c F.R
 def MatrixPolarisation {N n u q : ℕ} [Fact q.Prime] {j : Qb →+* Ql q} {J : Jac q j} (F : Fam N n u q j J) : Prop :=
   ∀ (h : GK) (σ : G) (a : ZMod N), Over h σ → MemPowersMod N n u a → ActsOnRootsOfUnityByPow N σ (-a) → h tt ^ N = tt ^ N →
     ∃ (lam : GK → (kl q)ˣ) (Jm : GL (Fin n) (kl q)),
@@ -106,12 +98,6 @@ def TargetRepModL : Prop := ∀ (N n q : ℕ) [Fact q.Prime] (L : Fld) (S : Sg (
   ∃ (B : PolarisedRepWithAdjoint S L n (kl q)) (X : GL (Fin n) (kl q)), IsTargetRep B (fun τ => X * red (R c 0) τ * X⁻¹) om ∧
     (∀ h, MemPlaceDecompositionGroup p0 h → S.σ h ∈ Gal L → A.ρ h = X * red (R c 0) (S.σ h) * X⁻¹) ∧
     ∀ h h', MemPlaceDecompositionGroup p0 h' → S.σ h' = S.σ h → B.Ad h = A.Ad h'
-def KeyPolarisedMatching : Prop := ∀ (n p l : ℕ) [Fact p.Prime] [Fact l.Prime] (L : Fld) (S : Sg (kp L)) (Ap Bp : PolarisedRepWithAdjoint S L n (kl p))
-  (Al Bl : PolarisedRepWithAdjoint S L n (kl l)) (p0 : MoretBaillyTheory.PlaceOverPoint₂ (0 : Qb)), TransportedGoursatData Ap Al → (∀ h, S.σ h ∈ Gal L → IsProjRational p (Bp.ρ h)) →
-  (∀ h, S.σ h ∉ Gal L → IsProjRational p (Bp.J h)) → (∀ h h', MemPlaceDecompositionGroup p0 h' → S.σ h' = S.σ h → Bl.Ad h = Al.Ad h') →
-  (∀ h, ∃ k, S.σ k = 1 ∧ Ap.Ad h = Ap.Ad k * Bp.Ad h ∧ Al.Ad h = Al.Ad k * Bl.Ad h) ∧
-  ∀ Hs, HasReferencePoint Ap Bp p0 Hs → ∃ k, S.σ k = 1 ∧ Al.Ad k = 1 ∧ ∀ g, MemPlaceDecompositionGroup p0 g → S.σ g ∈ Hs →
-    Ap.Ad g * Ap.Ad k = Ap.Ad k * Bp.Ad g ∧ Al.Ad g * Al.Ad k = Al.Ad k * Bl.Ad g
 def ReferencePointLocal : Prop := ∀ (N n p : ℕ) [Fact p.Prime] (L : Fld) (S : Sg (kp L)) (c : Qb) (R : Qb → Qb → Rep n (Ol p))
   (om : G →* (kl p)ˣ) (A B : PolarisedRepWithAdjoint S L n (kl p)) (ρb : Rep n (kl p)) (p0 : MoretBaillyTheory.PlaceOverPoint₂ (0 : Qb)) (P : Ideal Zb),
   0 < N → c ≠ 0 → CM (kp L) L → IsTransportedFamily A N c R om → IsTargetRep B ρb om → loc (kp L) P ≤ Gal L →
@@ -394,56 +380,6 @@ lemma red_conj {R R' : Rep n (Ol q)} {W : GL (Fin n) (Ol q)} {s : G} (h : R' s =
 
 end G
 
-theorem spc : SpecialisationStatement := by
-  intro N n u q _ j J F L c S Θ Y hP hK hc hc0 a pl k ha hfd hLk hak
-  have hck : c ∈ k := hLk ((inf_le_left : kp L ≤ L) hc)
-  have hKk : K0 N n u ≤ k := hK.trans hLk
-  have hrep := F.rep k c a hfd hKk hck hak hc0 ha
-  have hGal : ∀ s, s ∈ Gal k → s ∈ Gal L := fun s hs =>
-    IntermediateField.fixingSubgroup_antitone hLk hs
-  refine ⟨fun x hx y hy => ?_, PolarisedDeformation.th2.sm_red_of_isRep hrep, ?_⟩
-  · show Matrix.GeneralLinearGroup.map (IsLocalRing.residue (Ol q)) (F.R c a (x * y)) = _
-    rw [hrep.1 x hx y hy, map_mul]
-    rfl
-  have hN : N ≠ 0 := by have := hP.three; omega
-  have hγ0 : Θ.γ ≠ 0 := by
-    intro h
-    have := Θ.hγ
-    rw [h, zero_pow hN] at this
-    exact hc0 this.symm
-  obtain ⟨p', hp'⟩ := Θ.plc a pl
-  by_cases ha0 : a = 0
-  · subst ha0
-    obtain ⟨p, hp⟩ : ∃ p : MoretBaillyTheory.PlaceOverPoint₂ (0 : Qb), ∀ h, MemPlaceDecompositionGroup pl h → MoretBaillyTheory.DecOn p (Θ.g h) Set.univ (S.σ h) := by
-      have key : ∀ (b : Qb) (p : MoretBaillyTheory.PlaceOverPoint₂ b), b = 0 →
-          (∀ h, MemPlaceDecompositionGroup pl h → MoretBaillyTheory.DecOn p (Θ.g h) Set.univ (S.σ h)) →
-          ∃ p : MoretBaillyTheory.PlaceOverPoint₂ (0 : Qb), ∀ h, MemPlaceDecompositionGroup pl h → MoretBaillyTheory.DecOn p (Θ.g h) Set.univ (S.σ h) := by
-        rintro b p rfl h
-        exact ⟨p, h⟩
-      exact key _ p' (zero_div _) hp'
-    obtain ⟨X, hX⟩ := F.spec0 p
-    obtain ⟨W, hW⟩ := F.v0c k c Θ.γ hfd hKk hck Θ.hγ hc0
-    refine ⟨Y⁻¹ * X * (rd W)⁻¹, fun g hg hgk => ?_⟩
-    show Y⁻¹ * F.rhob (Θ.g g) * Y = _
-    rw [hX (Θ.g g) (S.σ g) _ (Θ.in0 g (hGal _ hgk)) (hp g hg) (Θ.ht g),
-      G.red_conj (R := fun σ => F.V0 σ (Θ.γ / σ Θ.γ)) (hW _ hgk)]
-    have hr : red (fun σ => F.V0 σ (Θ.γ / σ Θ.γ)) (S.σ g) = rd (F.V0 (S.σ g) (Θ.γ / S.σ g Θ.γ)) := rfl
-    rw [hr]
-    group
-  · have ht0 : a / Θ.γ ≠ 0 := div_ne_zero ha0 hγ0
-    have ht1 : (a / Θ.γ) ^ N ≠ 1 := by
-      rw [div_pow, Θ.hγ]
-      intro h
-      exact ha ((div_eq_one_iff_eq hc0).1 h)
-    obtain ⟨X, hX⟩ := F.spec _ p' ht0 ht1
-    have e : ((a / Θ.γ) ^ N)⁻¹ = c / a ^ N := by rw [div_pow, Θ.hγ, inv_div]
-    rw [e] at hX
-    obtain ⟨W, hW⟩ := F.scale₃ k (c / a ^ N) 1 a hfd hKk (div_mem hck (pow_mem hak N)) k.one_mem hak ha0
-    rw [div_mul_cancel₀ _ (pow_ne_zero N ha0), one_mul] at hW
-    refine ⟨Y⁻¹ * X * (rd W)⁻¹, fun g hg hgk => ?_⟩
-    show Y⁻¹ * F.rhob (Θ.g g) * Y = _
-    rw [hX (Θ.g g) (S.σ g) (Θ.in0 g (hGal _ hgk)) (hp' g hg), G.red_conj (hW _ hgk)]
-    group
 end DworkFamily.R
 end
 end

@@ -93,39 +93,4 @@ theorem exists_add_mem {C : Set (M₃ ℚ_[p])} (c : IsCompact C) : ∃ m, ∀ a
   obtain ⟨t, h, z : t ≠ 0⟩ := ((this.filter_mono nhdsWithin_le_nhds).and (self_mem_nhdsWithin (s := {0}ᶜ))).exists
   exact ⟨t⁻¹ • n, fun a m => by simpa [z] using smul_mem (h a m) (inv_ne_zero z)⟩
 
-theorem commute_single_iff {m : M₃ K} : Commute m (single 0 0 1) ↔ m 0 1 = 0 ∧ m 0 2 = 0 ∧ m 1 0 = 0 ∧ m 2 0 = 0 := by
-  simp [commute_iff_eq, ← Matrix.ext_iff, Fin.forall_fin_succ, eq_comm (a := (0 : K)), and_assoc]
-
-theorem mul_corner {m : M₃ K} (h : Commute m (single 0 0 1)) (n : M₃ K) : (m * n) 0 0 = m 0 0 * n 0 0 := by
-  simp [Matrix.mul_apply, Fin.sum_univ_three, commute_single_iff.1 h]
-
-theorem corner_mul {m : M₃ K} (h : Commute m (single 0 0 1)) (n : M₃ K) : (n * m) 0 0 = n 0 0 * m 0 0 := by
-  simp [Matrix.mul_apply, Fin.sum_univ_three, commute_single_iff.1 h]
-
-theorem mul_single_eq {m : M₃ K} (h : Commute m (single 0 0 1)) : m * single 0 0 1 = single 0 0 (m 0 0) := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [commute_single_iff.1 h]
-
-theorem exists_block {m : M₃ K} (d : m.det = 0) (t : m.adjugate.trace ≠ 0) : ∃ g : SL(3, K), Commute (g.1 * m * g⁻¹.1) (single 0 0 1) := by
-  obtain ⟨v, w, a, b, c⟩ : ∃ v w, m *ᵥ v = 0 ∧ w ᵥ* m = 0 ∧ w ⬝ᵥ v = 1 := by
-    obtain ⟨i, -, h⟩ := Finset.exists_ne_zero_of_sum_ne_zero t
-    have e : m.adjugate * m.adjugate = m.adjugate.trace • m.adjugate + m.det • (m - m.trace • 1) := by
-      ext i j; simp only [adjugate_fin_three, det_fin_three]
-      fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_three, Matrix.trace] <;> ring
-    have e : m.adjugate i ⬝ᵥ (m.adjugate · i) ≠ 0 := (congrFun₂ e i i).trans_ne (by simpa [d, t] using h)
-    refine ⟨(m.adjugate · i), (m.adjugate i ⬝ᵥ (m.adjugate · i))⁻¹ • m.adjugate i,
-      funext fun j => (congrFun₂ m.mul_adjugate j i).trans (by simp [d]), ?_, by simp [e]⟩
-    rw [smul_vecMul]; exact smul_eq_zero_of_right _ (funext fun j => (congrFun₂ m.adjugate_mul i j).trans (by simp [d]))
-  obtain ⟨g, r, s⟩ : ∃ g : SL(3, K), g.1 0 = w ∧ g.1 *ᵥ v = Pi.single 0 1 := by
-    simp only [dotProduct, Fin.sum_univ_three] at c
-    obtain z | z := eq_or_ne (v 0) 0
-    · refine ⟨⟨.of ![w, ![1, 0, 0], ![0, v 2, -v 1]], by simp [det_fin_three]; grind⟩, rfl, ?_⟩
-      ext i; fin_cases i <;> simp [mulVec, dotProduct, Fin.sum_univ_three] <;> grind
-    · refine ⟨⟨.of ![w, ![-v 1 / v 0, 1, 0], ![-v 2, 0, v 0]], by simp [det_fin_three]; grind⟩, rfl, ?_⟩
-      ext i; fin_cases i <;> simp [mulVec, dotProduct, Fin.sum_univ_three] <;> grind
-  have x : (g.1 * m * g⁻¹.1) 0 = 0 := by simp [mul_apply_eq_vecMul, -vecMul_vecMul, r, b]
-  have y : (g.1 * m * g⁻¹.1) *ᵥ Pi.single 0 1 = 0 := by
-    rw [← s, mulVec_mulVec, mul_assoc, ← Matrix.SpecialLinearGroup.coe_mul, inv_mul_cancel]; simp [← mulVec_mulVec, a]
-  rw [mulVec_single_one] at y
-  exact ⟨g, commute_single_iff.2 ⟨congrFun x 1, congrFun x 2, congrFun y 1, congrFun y 2⟩⟩
-
 end SteinbergRankThree.Special

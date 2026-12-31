@@ -20,8 +20,6 @@ instance : MulAction SL(n, ℚ_[ℓ]) (Wall n) where
   mul_smul b c l := Wall.ext rfl (show Wall.mat _ (b * c) *ᵥ _ = Wall.mat l.side b *ᵥ Wall.mat l.side c *ᵥ _ by simp)
 
 @[simp] theorem Wall.side_smul (b : SL(n, ℚ_[ℓ])) (l : Wall n) : (b • l).side = l.side := rfl
-theorem Wall.form_smul (b : SL(n, ℚ_[ℓ])) (l : Wall n) : (b • l).form = Wall.mat l.side b *ᵥ l.form := rfl
-
 structure Fibre.Toric (Y : Fibre n K) (G : Type) [Group G] where
   size : Fin 2 → ℝ
   size_pos (k) : 0 < size k
@@ -46,9 +44,5 @@ structure Fibre.Toric (Y : Fibre n K) (G : Type) [Group G] where
   ord_move (g l) : ∀ᶠ y in Y.large, Y.ord (move g y) l = Y.ord y (g.2 • l) + (vertex g.2 0).metric l.side y
   move_mem {D a} (g) : a ∈ Y.forms D → a ∘ move g ∈ Y.forms (D.mapDomain (g.2 • ·))
   length_move {D a} (g b r s t) : a ∈ Y.forms D → (vertex (g.2 * b) r).length s t (a ∘ move g) = (vertex b r).length s t a
-
-def Fibre.Toric.Ergodic {Y : Fibre n K} {G : Type} [Group G] (T : Y.Toric G) : Prop :=
-  ∀ ε > (0 : ℝ), ∃ (k : ℕ) (g : Fin (k + 1) → G), ∀ b r D, ∀ a ∈ Y.forms D, ∀ s t,
-    (T.vertex b r).mean (fun y => |(∑ j, lenIn s t (a (T.move (g j, 1) y))) / (k + 1) - (T.vertex b r).length s t a|) ≤ ε * |t - s|
 
 end SteinbergForms.Filling

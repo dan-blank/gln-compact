@@ -1,4 +1,5 @@
-import Functoriality.SmallRank.PadicGroups.CasselmanShalika.Main
+import Functoriality.SmallRank.PadicGroups.CasselmanShalika.CharacterFormula
+import Functoriality.SmallRank.AutomorphicForms.Definitions.SmoothRepresentationTheorems
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
 set_option linter.unusedSectionVars false

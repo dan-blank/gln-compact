@@ -1,6 +1,6 @@
 import Functoriality.SmallRank.AutomorphicForms.SymmetricPowerDeduction.ParameterAlgebra
 import Functoriality.SmallRank.LFunctions.DirichletSeriesPositivity.Places
-import Functoriality.SmallRank.AutomorphicForms.ConstantTerms.PolesStatement
+import Functoriality.SmallRank.Lattices.HeckeHeights.Statement
 import Functoriality.SmallRank.AutomorphicForms.ConstantTerms.TranslationAnnihilators
 import Functoriality.SmallRank.LFunctions.DirichletSeriesPositivity.Gamma
 section

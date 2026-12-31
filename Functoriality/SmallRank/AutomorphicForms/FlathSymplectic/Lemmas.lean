@@ -178,11 +178,6 @@ theorem admissible_of_rIso (h : AreIsomorphicRepresentations π π') (a : Admis 
   refine ⟨fun x => by simpa only [← he, e.injective.eq_iff] using a.1 (e x), fun J hJ => ?_⟩
   obtain ⟨W, w1, w2⟩ := a.2 J hJ
   exact ⟨W.map e.symm.toLinearMap, inferInstance, fun x hx => ⟨e x, w2 _ fun j hj => by rw [← he, hx j hj], by simp⟩⟩
-theorem unitz_of_rIso (h : AreIsomorphicRepresentations π π') (a : IsUnitarizableSmooth π') : IsUnitarizableSmooth π := by
-  obtain ⟨e, he⟩ := h
-  obtain ⟨ip, h1, h2, h3⟩ := a
-  exact ⟨(ip.comp e.toLinearMap).compl₂ e.toLinearMap, fun x hx => h1 _ (by simpa using hx), fun x y => h2 _ _,
-    fun g x y => by simp [he, h3]⟩
 end alg
 variable {H : Type} [Group H] [TopologicalSpace H] [IsTopologicalGroup H] [LocallyCompactSpace H]
   [T2Space H] [SecondCountableTopology H] [MeasurableSpace H] [BorelSpace H]
@@ -194,31 +189,6 @@ theorem mem_smoothVectors_iff_eventually_translate_eq (φ : σ) : jH hσ φ ∈ 
   eventually_congr (.of_forall fun h => by
     show π0 hσ _ _ = _ ↔ _
     rw [π0_j hσ hD, (hilbertEmbedding_injective hσ hD).eq_iff, Subtype.ext_iff]; rfl)
-theorem core {f : Gen2 j1 j2} (lg : HasCompactOpenSubgroupBasis G2) {E : URep G1} {ip} (P : FlathSmoothTensorDecomposition f (lTwoClosureRep hσ hD) E ip) (φ : σ)
-    (sm : ∀ᶠ h in 𝓝 (1 : G2), rt (j2 h) φ.1 = φ.1) : ∃ (m : ℕ) (e : Fin m → JSp E (lTwoClosureRep hσ hD) j1 j2)
-    (ι : Fin m → JSp E (lTwoClosureRep hσ hD) j1 j2 →ₗ[ℂ] (H → ℂ)), ∑ a, ι a (e a) = φ.1 ∧ ∀ a j, ι a j ∈ σ ∧
-      ι a j ∈ Submodule.span ℂ (Set.range fun h => rt (j2 h) φ.1) ∧ ∀ h, ι a (UnitaryMultiplicityRepresentation f E _ h j) = rt (j2 h) (ι a j) := by
-  set S := Submodule.span ℂ (Set.range fun h => rt (j2 h) φ.1)
-  have i := hilbertEmbedding_injective hσ hD
-  obtain ⟨m, e, -, h1, h2⟩ := GlobalFlathSymplectic.good lg P ((S.comap σ.subtype).map (jH hσ)) (by
-    rintro h _ ⟨ψ, hψ, rfl⟩
-    refine ⟨rtL hσ (j2 h) ψ, ?_, (π0_j hσ hD _ _).symm⟩
-    show rt (j2 h) ψ.1 ∈ S
-    refine Submodule.span_induction (p := fun x _ => rt (j2 h) x ∈ S) ?_ (zero_mem _) (fun _ _ _ _ => add_mem)
-      (fun c _ _ => S.smul_mem c) hψ
-    rintro _ ⟨k, rfl⟩
-    exact Submodule.subset_span ⟨h * k, funext fun x => by simp [rt, mul_assoc]⟩)
-    ⟨φ, Submodule.subset_span ⟨1, funext fun x => by simp [rt]⟩, rfl⟩ ((mem_smoothVectors_iff_eventually_translate_eq hσ hD φ).2 sm)
-  choose ι k1 k2 using h2
-  let L : Fin m → JSp E (lTwoClosureRep hσ hD) j1 j2 →ₗ[ℂ] σ := fun a =>
-    { toFun := ι a
-      map_add' := fun x y => i (by rw [map_add, k2, k2, k2]; rfl)
-      map_smul' := fun c x => i (by rw [RingHom.id_apply, map_smul, k2, k2]; rfl) }
-  refine ⟨m, e, fun a => σ.subtype ∘ₗ L a, ?_, fun a j => ⟨(ι a j).2, k1 a j, fun h => ?_⟩⟩
-  · have : ∑ a, ι a (e a) = φ := i (by rw [map_sum, ← h1]; exact Finset.sum_congr rfl fun a _ => k2 _ _)
-    rw [← this, Submodule.coe_sum]; rfl
-  · exact congrArg Subtype.val (i (a₂ := rtL hσ (j2 h) (ι a j)) (by
-      rw [← π0_j hσ hD, k2]; exact (k2 a _).trans rfl))
 include hσ hD in
 theorem exists_smooth [SecondCountableTopology G2] (c2 : Continuous j2) (lg : HasCompactOpenSubgroupBasis G2) (h0 : σ ≠ ⊥) :
     ∃ φ : σ, φ ≠ 0 ∧ ∀ᶠ h in 𝓝 (1 : G2), rt (j2 h) φ.1 = φ.1 := by
@@ -266,38 +236,6 @@ theorem exists_flathSmoothTensorDecomposition (f : Fl j1 j2) (π : URep H) [IsFi
     ∃ E ip, FlathSmoothTensorDecomposition f.toGen2 (ur π) E ip := by
   obtain ⟨⟨E, hE⟩, h⟩ := unitaryFlathProperty_holds _ _ _ _ f π μ h
   exact ⟨E, h E (GlobalFlathSymplectic.hom_ne_bot_of_multiplicitySpace_ne_bot hE)⟩
-theorem fin1 {f : Gen2 j1 j2} {π : URep H} {E : URep G1} {ip} (P : FlathSmoothTensorDecomposition f (ur π) E ip) {Y : Type} [AddCommGroup Y]
-    [Module ℂ Y] {τ : Representation ℂ G2 Y} (i : AreIsomorphicRepresentations τ (UnitaryMultiplicityRepresentation f E (ur π))) {x : π.E} (hx : x ≠ 0)
-    (sm : x ∈ OpenFixedVectors (ur π) j2) : ∃ q : π.E →ₗ[ℂ] Y, q x ≠ 0 ∧ ∀ x' ∈ OpenFixedVectors (ur π) j2, ∀ l,
-      q (π.ρ (j2 l) x') = τ l (q x') := by
-  obtain ⟨e, he⟩ := i
-  obtain ⟨j, u, hj⟩ := exists_inner_multiplicitySpace_ne_zero P hx
-  obtain ⟨κ, k1, k2⟩ := P.contr u
-  obtain ⟨q, hq⟩ := LinearMap.exists_extend (e.symm.toLinearMap ∘ₗ κ)
-  have hq' : ∀ x : OpenFixedVectors (ur π) j2, q x.1 = e.symm (κ x) := LinearMap.congr_fun hq
-  refine ⟨q, fun z => hj ?_, fun x' s' l => ?_⟩
-  · rw [hq' ⟨x, sm⟩, map_eq_zero_iff _ e.symm.injective] at z
-    rw [← k1 j ⟨x, sm⟩, z, map_zero]
-  · rw [hq' ⟨x', s'⟩]
-    refine (hq' (SmoothVectorRep _ _ l ⟨x', s'⟩)).trans (e.injective ?_)
-    rw [k2, he, e.apply_symm_apply, e.apply_symm_apply]
-include hD in
-theorem exists_equivariant_projection_lTwoClosure : ∃ pr : (H → ℂ) →ₗ[ℂ] HS hσ, ∀ f ∈ C2 Γ 𝒩 μ D, (∀ y, pr (rt y f) = π0 hσ y (pr f)) ∧
-    (pr f = 0 → ∀ ψ ∈ σ, ∫ g in D, f g * starRingEnd ℂ (ψ g) ∂μ = 0) := by
-  have ha := cuspidalL2Space_closed_invariant (𝒩 := 𝒩) hD
-  obtain ⟨T, -, t1, t2⟩ := exists_inc hσ hD ha hσ.1
-  obtain ⟨pr, hp⟩ := LinearMap.exists_extend ((adjoint T.toContinuousLinearMap).toLinearMap ∘ₗ jH ha)
-  have hp' : ∀ f : C2S Γ μ D 𝒩, pr f.1 = adjoint T.toContinuousLinearMap (jH ha f) := LinearMap.congr_fun hp
-  refine ⟨pr, fun f hf => ⟨fun y => ?_, fun z ψ hψ => ?_⟩⟩
-  · rw [hp' ⟨f, hf⟩]
-    refine Eq.trans ?_ (adj_tw T.toContinuousLinearMap ((lTwoClosureRep hσ hD).ρ y) ((lTwoClosureRep ha hD).ρ y) (t2 y) _)
-    exact (hp' (rtL ha y ⟨f, _⟩)).trans (congrArg _ (π0_j ha hD y _).symm)
-  · have := congrArg (inner ℂ (jH hσ ⟨ψ, hψ⟩)) ((hp' ⟨f, hf⟩).symm.trans z)
-    rw [adjoint_inner_right, inner_zero_right, inner_hilbertEmbedding] at this
-    rw [← this]
-    refine integral_congr_ae ?_
-    filter_upwards [jH_ae_eq_restrict ha ⟨ψ, hσ.1 hψ⟩] with y hy
-    rw [LinearIsometry.coe_toContinuousLinearMap, t1, hy]
 end LocalHarmonicAnalysis.RestrictedProductFlath
 end
 end

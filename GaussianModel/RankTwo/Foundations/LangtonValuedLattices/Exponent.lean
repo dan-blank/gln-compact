@@ -98,8 +98,5 @@ theorem deep_of_nonpos (M : K.Mod ι) (A : P → K.Sub ι) (h : ∀ z, m z ≤ 0
 
 @[simp] theorem deep_zero (M : K.Mod ι) (A : P → K.Sub ι) : w.deep M A (fun _ => 0) = M := w.deep_of_nonpos M A fun _ => le_rfl
 
-theorem twist_deep (t) (M : K.Mod ι) (A : P → K.Sub ι) (m : P → ℝ) (d : Bdd m := by fun_prop) : twist t (w.deep M A m) = w.deep (twist t M) A m := by
-  simp [deep, w.twist_lenKer t M (vanish M A m)]
-
 end Weight
 end RankTwoForms

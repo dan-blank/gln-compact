@@ -47,12 +47,6 @@ theorem lengthDeficit_smul (c : S.Countable) (Λ : ℝ) (Z : K.Mod Unit) (M : K.
     w.lengthDeficit Λ (Z • M) (fun z => Z • B z) = rk (span Z) * w.lengthDeficit Λ M B := by
   rw [lengthDeficit, w.lenHull_smul c Λ Z M B, w.lenShare_smul Z B M, fibreRank_eq₂ _, lengthDeficit]; ring
 
-variable {w} in
-protected theorem IsLenMinimiser.smul (h : w.IsLenMinimiser Λ M B J) (c : S.Countable) (Z : K.Mod Unit) (m : Lies S M := by sites) (j : Lies S J := by sites)
-    (b : ∀ z, Lies S (B z) := by sites) (o : Lies Sᶜ Z := by sites) (v : Z ≲ ball 0 := by within) (u : M ≲ᵤ B := by within_all) (l : 0 ≤ Λ := by positivity) :
-    w.IsLenMinimiser Λ (Z • M) (fun z => Z • B z) (Z • J) := ⟨smul_le_right h.le, Within.rfl.smul h.within, by
-  rw [w.lenHull_smul c Λ Z M B, len_smul_right _ _ _ h.within, w.lenShare_smul _ _ _ (u := u.of_within h.le.within), fibreRank_eq₂ _, ← h.eq]; ring⟩
-
 theorem mul_lenHull_le_of_lenShare (c : S.Countable) (Λ : ℝ) (k : ∀ z, Z • B z ≤ C z) (h : ∀ J ≤ M, Lies S J → y * w.lenShare B J ≤ w.lenShare C (Z • J) + ε)
     (m : Lies S M := by sites) (b : ∀ z, Lies S (B z) := by sites) (o : Lies Sᶜ Z := by sites) (v : Z ≲ ball 0 := by within) (u : M ≲ᵤ B := by within_all)
     (l : 0 ≤ Λ := by positivity) (p : 0 ≤ y := by positivity) : y * w.lenHull Λ M B ≤ w.lenHull Λ (Z • M) C + Λ * ε := by

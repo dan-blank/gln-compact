@@ -32,18 +32,6 @@ theorem exists_reps_left {H : Type} [Group H] (N : Subgroup H) :
     rw [← q.out_eq]
     exact Quotient.sound (QuotientGroup.rightRel_apply.2 (by rw [e]; simpa using hx))
   exact congrArg Quotient.out this
-theorem exists_isRepsN : ∃ Rp : Set (Sp n F), IsRepsN Rp := exists_reps_left _
-theorem exists_isReps : ∃ Rep : (Fin n → F) → Set (GL (Fin n) F), IsReps Rep := by
-  obtain ⟨Rp, h⟩ := exists_reps_left (unitriangularSubgroup (Fin n) F)
-  refine ⟨fun y => {a | a ∈ Rp ∧ lastBasisVector n F ᵥ* a.val = y}, fun y => ⟨fun a ha => ha.2, fun a ha => ?_⟩⟩
-  obtain ⟨r, ⟨hr, x, hx, e⟩, hu⟩ := h a
-  refine ⟨r, ⟨⟨hr, ?_⟩, x.val, upperUni_iff.2 hx, congrArg Units.val e⟩, ?_⟩
-  · rw [← ha, e, Units.val_mul, ← vecMul_vecMul, eVec_eq, lastBasisVector_vecMul hx]
-  · rintro r' ⟨⟨hr', -⟩, ν, hν, e'⟩
-    have : (a * r'⁻¹).val = ν := by rw [Units.val_mul, e', Units.mul_inv_cancel_right]
-    exact hu r' ⟨hr', a * r'⁻¹, upperUni_iff.1 (this ▸ hν), by simp⟩
-theorem realDiagonal_add (H H' : Fin n → ℝ) : dgR (H + H') = dgR H * dgR H' := by
-  rw [dgR, dgR, dgR, ← siegelLevi_mul, ← diagonalGL_mul₂]; congr 2; ext i; simp [Real.exp_add]
 @[simp] theorem realDiagonal_zero : dgR (0 : Fin n → ℝ) = 1 := by
   rw [dgR, ← siegelLevi_one₂, ← diagonalGL_one₃]; congr 2; ext i; simp
 end SymplecticTransfer

@@ -218,20 +218,6 @@ theorem conductor_ne_zero : conductor ≠ 0 := (level_iff span_conductor).1
 theorem char_frac (x) : char (frac x) = (Algebra.trace ℚ Fld (x / conductor) : ℝ) := by simp only [frac_apply, char_ofArch, toArch_div, sum_re]
 @[fun_prop] theorem continuous_char : Continuous char := isOpenQuotientMap_ofArch.continuous_comp_iff.1 <| by
   simp only [comp_def, char_ofArch]; exact continuous_quot_mk.comp (by fun_prop)
-theorem exists_linear (m : FldInt) : ∃ l : Arch →L[ℝ] ℝ, ∀ x, char (m • ofArch x) = l x :=
-  ⟨AddMonoidHom.toRealLinearMap (.mk' (fun x => ∑ v : InfinitePlace Fld, v.mult * ((toArch m * x) v / toArch conductor v).re)
-    fun _ _ => by simp only [ArchOf.add_apply, add_div, Complex.add_re, mul_add, Finset.sum_add_distrib]) (continuous_finsetSum _ fun _ _ => by fun_prop),
-    fun x => by rw [← ofArch_mul, char_ofArch]; rfl⟩
-theorem norm_char_le : ∃ C > 0, ∀ z, ‖char z‖ ≤ C * ‖z‖ := by
-  obtain ⟨l, h⟩ := exists_linear 1
-  refine ⟨‖l‖ + 1, by positivity, fun z => ?_⟩
-  obtain ⟨x, rfl, e⟩ := exists_norm_eq z
-  rw [← e]
-  rcases le_or_gt 1 ‖x‖ with o | o
-  · grw [AddCircle.norm_le_half_period _ one_ne_zero, ← o, abs_one]; linarith [norm_nonneg l]
-  · grw [show (x : Angle) = (1 : FldInt) • ofArch x.1 by rw [one_smul, ofArch_apply]; exact congrArg _ (Prod.ext rfl (Adele.snd_eq_zero o)), h,
-      QuotientAddGroup.norm_mk_le_norm, l.le_opNorm, norm_fst_le]
-    linarith [norm_nonneg x]
 theorem char_surjective : Surjective char := QuotientAddGroup.mk_surjective.forall.2 fun t => ⟨ofArch ((t / fldDeg) • toArch conductor), by
   have n v : toArch conductor v ≠ 0 := by simp [toArch_apply, conductor_ne_zero]
   simp only [char_ofArch, ArchOf.smul_apply, Complex.real_smul, mul_div_cancel_right₀ _ (n _), Complex.ofReal_re]

@@ -1,5 +1,0 @@
-import GaussianModel.Foundations.Laurent.GaloisGroup.AbelianCovers
-import GaussianModel.Foundations.Laurent.GaloisGroup.HaarInequality
-import GaussianModel.Foundations.Laurent.GaloisGroup.PairOfCovers
-import GaussianModel.Foundations.Laurent.GaloisGroup.Reduction
-import GaussianModel.Foundations.Laurent.GaloisGroup.Scalars

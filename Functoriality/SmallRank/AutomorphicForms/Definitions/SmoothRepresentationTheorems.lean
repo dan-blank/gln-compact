@@ -186,9 +186,6 @@ def SubFn {H X : Type} [Group H] [AddCommGroup X] [Module ℂ X] (P : Set (H →
 def unramifiedPrincipalSeries (v : Pl F) (t : Fin n → ℂˣ) : Set (Sp n (Fv F v) → ℂ) := {f | FSmooth f ∧
   ∀ u ∈ unipotentRadicalSp (wtB n) (Fv F v), ∀ (μ : Fin n → ℤ) (k : Fin n → (Fv F v)ˣ) g, (∀ i, ‖(k i).val‖ = 1) →
     f (mS (tμ n v μ * dg k) * u * g) = (∏ i, (t i : ℂ) ^ μ i) * (δBh n v μ : ℂ) * f g}
-def CasselmanShalikaSymplecticFormula : Prop := ∀ (F : Type) [Field F] [NumberField F] (n : ℕ) (v : Pl F) ψ
-  (𝒲 : Submodule ℂ (Sp n (Fv F v) → ℂ)), OddUnram v ψ → IsWhittakerModel₂ ψ 𝒲 → ∀ W ∈ 𝒲, IsNormalizedSphericalSp W →
-  ∃ t, SubFn (unramifiedPrincipalSeries v t) 𝒲 ∧ IsCasselmanShalikaSp t W
 abbrev Blk (lam : Fin n → ℤ) (c : ℤ) := {a : Fin n // lam a = c}
 def HasBlk {lam : Fin n → ℤ} (τ : LeviSquareIntegrable v lam) (c : ℤ) (δ : Rp (GLv (Blk lam c) v)) : Prop := δ.Good ∧
   ∃ j : δ.Y →ₗ[ℂ] τ.V, j ≠ 0 ∧ ∀ (a : GLv (Blk lam c) v) (g : GL (Fin n) (Fv F v)) (l : leviSp v lam),
@@ -213,11 +210,6 @@ def IsWhittakerComponent (ψ : GlobalAddCharacter F S0) (m : SymplecticMeasureDa
     (𝒲 : Submodule ℂ (Sp n (Fv F v) → ℂ)) : Prop := IsWhittakerModel₂ (locPsi ψ v) 𝒲 ∧
   ∀ φ ∈ σ, IsSmoothKFiniteSp φ → ∀ (j : Sp n (Fv F v) → SymplecticTransfer.GA F S0 n), (∀ g, At v g (j g)) → ∀ g₀,
     (fun g => Wφ ψ m φ (j g * g₀)) ∈ 𝒲
-def FlathWhittakerSp (ψ : GlobalAddCharacter F S0) (m : SymplecticMeasureData F S0 n) : Prop := ∀ σ, SymplecticTransfer.IsCusp m σ →
-  (∀ w, ∃ E, Contains m σ E (realPlaceEmbeddingSp w)) ∧ ∀ v : S0, ∃ E, Contains m σ E (jS v) ∧ (SymplecticTransfer.Generic ψ m σ →
-    ∃ (𝒲 : _) (T : E.E →ₗ[ℂ] (Sp n (Fv F v.1) → ℂ)), IsWhittakerComponent ψ m σ v.1 𝒲 ∧
-      (∀ u, E.IsKFiniteVector (Kv n v.1) u → T u ∈ 𝒲 ∧ (T u = 0 → u = 0) ∧ ∀ g, T (E.ρ g u) = rt g (T u)) ∧
-      ∀ W ∈ 𝒲, ∃ u, E.IsKFiniteVector (Kv n v.1) u ∧ T u = W)
 end glob
 open SymmetricPowerDeduction
 def SymPole {K : TotallyRealSubfield} (π : UC K.K) : Prop := ∀ᶠ S : Finset (SymmetricPowerDeduction.Pl K) in atTop, ∃ (L : ℂ → ℂ) (x₀ : ℝ),

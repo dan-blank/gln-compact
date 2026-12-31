@@ -348,26 +348,6 @@ noncomputable section
 namespace WeilDeligneTheory
 
 variable {R : Rest}
-theorem weilDeligneRep_twist (hD : T.GaloisWeilDeligneProperties R) (hA : ArtinMapCompatible R) : ∀ {ι K} (r : MatrixGaloisRep ι K) (χ : GG K →* ℂˣ) (L : TotallyRealSubfield),
-    r.IsContinuousRep → TrivOn χ L → ∀ v, ¬ Dv v ι.l →
-    (world R).WD (r.twist χ) v = tenP ((world R).WD r v) ((world R).par ((world R).art χ) (.inl v)) :=
-  fun r χ L h hχ v hv => (hD.twist r χ L h hχ v hv).trans
-    (congrArg (tenP ((world R).WD r v)) (congrFun (hA χ L hχ).2 (.inl v)).symm)
-theorem rank_artin_character (hA : ArtinMapCompatible R) : ∀ {K} (χ : GG K →* ℂˣ) (L : TotallyRealSubfield), TrivOn χ L →
-    (world R).rank ((world R).art χ) = 1 := fun χ L h => (hA χ L h).1
-theorem artin_induction_parameters (hD : T.GaloisWeilDeligneProperties R) (hA : ArtinMapCompatible R) (h1 : ∀ K v, R.par (R.one K) v = {((loc K v).one, 0)}) :
-    ∀ {F F₁ : TotallyRealSubfield} (I : Type) [Fintype I] (n : I → ℤ) (E : I → TotallyRealSubfield) (h : ∀ i, F ≤ E i)
-    (χ : ∀ i, GG (E i) →* ℂˣ), (∀ i, TrivOn (χ i) F₁) →
-    (∀ g : GG F, ∑ i, (n i : ℂ) * indChar _ (chiOf (h i) (χ i)) g = 1) →
-    (world R).par ((world R).one F) + ∑ i, (-n i).toNat • InduceFamily (h i) ((world R).par ((world R).art (χ i)))
-      = ∑ i, (n i).toNat • InduceFamily (h i) ((world R).par ((world R).art (χ i))) := by
-  intro F F₁ I _ n E h χ hχ e
-  have k : ∀ i, (world R).par ((world R).art (χ i)) = _ := fun i => (hA (χ i) F₁ (hχ i)).2
-  funext v
-  simp only [k, Pi.add_apply, Finset.sum_apply, Pi.smul_apply]
-  rw [show (world R).par ((world R).one F) v = _ from h1 F v]
-  exact hD.artin I n E h χ hχ e v
-
 theorem galoisWeilDeligneProperties_of_chebotarev (hc : CharactersWithLocalConditions.Chebotarev) (R : Rest) : T.GaloisWeilDeligneProperties R := galoisWeilDeligneProperties_of_weil_of_monodromy weil groth hc R
 theorem character_decomposition : T.Dec := dec' weil
 

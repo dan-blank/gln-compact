@@ -106,17 +106,4 @@ def ConeSum : Prop := ∀ (n E : ℕ) (c : ℤ) (q η Y : ℝ), 1 < q → 0 < η
     ∀ y : Fin (n + 1) → ℝ, (∀ i, η ≤ y i ∧ y i ≤ Y) → ∀ π : Equiv.Perm (Fin (n + 1)),
       (∏ i, (q ^ (-μ i : ℝ)) ^ y (π i)) * (1 + ∑ i, |(μ i : ℝ)|) ^ E ≤ u μ
 
-def MetaplecticLongRootLemma : Prop := ∀ (k : Type) [NontriviallyNormedField k] [IsUltrametricDist k] [ProperSpace k]
-  [MeasurableSpace k] [BorelSpace k] (μ : Measure k) [μ.IsAddHaarMeasure] (q : ℝ) (ψ : AddChar k Circle),
-  1 < q → (∀ b : k, b ≠ 0 → ∃ j : ℤ, ‖b‖ = q ^ j) → (∀ j : ℤ, ∃ b : k, ‖b‖ = q ^ j) →
-  (∀ j : ℤ, μ.real (Metric.closedBall 0 (q ^ j)) = q ^ j) → ‖(2 : k)‖ = 1 → Continuous ψ →
-  (∀ b : k, ‖b‖ ≤ 1 → ψ b = 1) → (∃ b : k, ‖b‖ = q ∧ ψ b ≠ 1) →
-  let g : k → ℂ := fun b => ∫ x in Metric.closedBall (0 : k) 1, (ψ (b * x ^ 2 / 2) : ℂ) ∂μ
-  (∀ b, ‖b‖ ≤ 1 → g b = 1) ∧ (∀ (j : ℕ) b, ‖b‖ = q ^ (2 * j) → g b = ((q : ℂ) ^ j)⁻¹) ∧
-  (∀ j : ℕ, ∫ b in Metric.sphere (0 : k) (q ^ (2 * j + 1)), g b ∂μ = 0) ∧
-  ∀ z : ℂ, 1 / 2 < z.re →
-    Integrable (fun b => starRingEnd ℂ (g b) * ((max 1 ‖b‖ : ℝ) : ℂ) ^ (-(z + 1 / 2))) μ ∧
-    ∫ b, starRingEnd ℂ (g b) * ((max 1 ‖b‖ : ℝ) : ℂ) ^ (-(z + 1 / 2)) ∂μ =
-      (1 - (q : ℂ) ^ (-(2 * z)))⁻¹ / (1 - (q : ℂ) ^ (-(1 + 2 * z)))⁻¹
-
 end LocalFactorsTheory

@@ -1,5 +1,7 @@
 import Functoriality.SmallRank.LFunctions.AutomorphicLFunctions.AlgebraicProperties
-import Functoriality.SmallRank.AutomorphicForms.SymplecticTransfer.InductionInStages
+import Functoriality.SmallRank.AutomorphicForms.SymplecticTransfer.BlockEmbeddings
+import Functoriality.SmallRank.AutomorphicForms.SymplecticTransfer.Statement
+import Functoriality.SmallRank.PadicGroups.LocalLanglands.Twists
 import Functoriality.SmallRank.AutomorphicForms.SymplecticTransfer.WhittakerHeredity
 open NumberField Matrix Function
 open scoped Classical

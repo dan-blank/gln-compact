@@ -39,8 +39,6 @@ theorem mono (h : g.LeUpToNegligibleRank X Y) (x : ∀ s, X' s ≤ X s) (y : ∀
 
 protected theorem sup (h : g.LeUpToNegligibleRank X Y) (k : g.LeUpToNegligibleRank X' Y') : g.LeUpToNegligibleRank (fun s => X s ⊔ X' s) fun s => Y s ⊔ Y' s := h.of_add k fun _ => excess_sup_sup ..
 
-protected theorem inf (h : g.LeUpToNegligibleRank X Y) (k : g.LeUpToNegligibleRank X' Y') : g.LeUpToNegligibleRank (fun s => X s ⊓ X' s) fun s => Y s ⊓ Y' s := h.of_add k fun _ => excess_inf_inf ..
-
 theorem sup_le (h : g.LeUpToNegligibleRank X Z) (k : g.LeUpToNegligibleRank Y Z) : g.LeUpToNegligibleRank (fun s => X s ⊔ Y s) Z := h.of_add k fun _ => excess_sup_le₂ ..
 
 theorem le_inf (h : g.LeUpToNegligibleRank X Y) (k : g.LeUpToNegligibleRank X Z) : g.LeUpToNegligibleRank X fun s => Y s ⊓ Z s := h.of_add k fun _ => excess_inf_le₂ ..

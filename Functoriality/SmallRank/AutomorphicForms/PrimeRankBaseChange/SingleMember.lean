@@ -564,24 +564,6 @@ end TotallyRealModularity
 end
 end
 section
-open NumberField Filter Matrix
-open scoped Classical
-open AutomorphicComparison (Rp GLv)
-open AdelicSymplecticBasics (Pl Fv)
-open AutomorphicRepresentationsGL (Cusp)
-noncomputable section
-namespace QuaternionJacquetLanglands
-theorem bd_of (B : WeightTwoTotallyRealBaseChangeCuspidal) (gj : QuaternionToGL2Transfer) (ji : GL2ToQuaternionTransfer) : QuaternionBaseChange := by
-  intro F K _ _ _ _ h Q Q' hF σ hσ hn
-  obtain ⟨π, hπ⟩ := gj F Q hF σ hσ hn
-  obtain ⟨π', hπ', hR, -⟩ := B F K h π hπ.1
-  have hK : 1 < Module.finrank ℚ K := lt_of_lt_of_le hF (IntermediateField.finrank_le_of_le_right h)
-  obtain ⟨σ', c', n', j'⟩ := ji K Q' hK π' hπ'
-  exact ⟨σ', π, π', c', n', hπ, j', hR⟩
-end QuaternionJacquetLanglands
-end
-end
-section
 open scoped NumberField Classical Matrix
 open NumberField IsDedekindDomain Filter Polynomial CharactersWithLocalConditions AutomorphyLiftingStatement
 open UnitarySimilitudeShimura (SplitE Far qw KOs)
@@ -1143,11 +1125,6 @@ theorem totallyRealBaseChangeCuspidal_weight_two : WeightTwoTotallyRealBaseChang
 end QuaternionJacquetLanglands
 end
 section
-namespace QuaternionJacquetLanglands
-theorem bd : QuaternionToGL2Transfer → GL2ToQuaternionTransfer → QuaternionBaseChange := bd_of totallyRealBaseChangeCuspidal_weight_two
-end QuaternionJacquetLanglands
-end
-section
 namespace QuaternionJacquetLanglands.U
 theorem uRes : RestrictionToUnitaryGroup := QuaternionJacquetLanglands.uRes hil uSoft quaternion_fixed_vector_globalization
 theorem uExt : UnitaryCharacterExtension := QuaternionJacquetLanglands.uExt ss hil
@@ -1156,7 +1133,6 @@ theorem uDat : UnitaryGroupTwoDatumExists := QuaternionJacquetLanglands.uDat uSo
 theorem quadraticCharacterUnramified_holds : QuadraticCharacterUnramified := QuaternionJacquetLanglands.quadraticCharacterUnramified_of_adelicHilbert90 alg emb hil
 theorem uNm : UNm := QuaternionJacquetLanglands.uNm hil
 theorem totallyRealBaseChangeCuspidal_holds : WeightTwoTotallyRealBaseChangeCuspidal := QuaternionJacquetLanglands.totallyRealBaseChangeCuspidal_weight_two
-theorem bd (gj : QuaternionToGL2Transfer) (ji : GL2ToQuaternionTransfer) : QuaternionBaseChange := QuaternionJacquetLanglands.bd gj ji
 end QuaternionJacquetLanglands.U
 end
 section

@@ -46,13 +46,4 @@ theorem unimodular_permute (π : α → Perm ι) : Unimodular (permute π) := fu
 
 def sgn (b : Bool) : ℝ := if b then -1 else 1
 
-def charge {κ : Type} [Fintype ι] [Fintype κ] (π : α → Perm ι) (x y : ι × κ → ℝ) (a : α) : ℝ :=
-  (∑ i, ∑ k, x (i, k) * y (π a i, k)) / √(Fintype.card ι * Fintype.card κ)
-
-structure Separates [Fintype ι] [DecidableEq ι] (n : ℕ) (c C : ℝ) (π : α → Perm ι) (F : GaussianFoundations.Flag (L.Sub α)) : Prop where
-  lawSupportedInIccNegOneOne : F.LawSupportedIn (Set.Icc (-1) 1)
-  lowers (i j) : Lowers (proj {a | π a i = j}) F (C / √(Fintype.card ι))
-  mixes : c ≤ 𝔼 y : ι × Fin n → Bool, 𝔼 x : ι × Fin n → Bool, mix F (charge π (sgn ∘ x) (sgn ∘ y))
-  still : displacement F (unimodular_permute π) ≤ C / √n
-
 end Maass.HardSubspace₂.SeparatingFlags₂.Mixing

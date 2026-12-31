@@ -92,8 +92,6 @@ abbrev Big := Aut R × Aut ℝ × ℤˣ
 variable (R) in
 def both : Perm Pt →* Big R := (permuteHom R).prod ((permuteHom ℝ).prod 1)
 
-theorem both_apply (π) : both R π = (permute π, permute π, 1) := rfl
-
 def sited (S : Set Site) : Subgroup (Big R) where
   carrier := {a | Within S a.1 ∧ Within S a.2.1}
   one_mem' := by simp
@@ -107,12 +105,6 @@ variable {a b : Big R} {P : Subgroup (Big R)} {φ : Big R → ℂ} {g : Perm Sit
 theorem sited_mono (l : S ⊆ T) : sited (R := R) S ≤ sited T := fun _ h => ⟨h.1.mono l, h.2.mono l⟩
 
 theorem moved_mem (h : a ∈ sited S) (g : Perm Site) : moved g a ∈ sited (g '' S) := ⟨h.1.conj g, h.2.conj g⟩
-
-theorem both_mem (h : ∀ s ∉ S, g s = s) : both R (along g) ∈ sited S := by constructor <;> exact within_permute fun p n => by simp [h _ n]
-
-theorem commute_sited (h : a ∈ sited S) (k : b ∈ sited Sᶜ) : Commute a b := .prod (h.1.commute k.1) (.prod (h.2.commute k.2) (.all ..))
-
-theorem moved_eq (h : a ∈ sited S) (f : ∀ s ∈ S, g s = s) : moved g a = a := (commute_sited h (both_mem (by simpa))).symm.mul_inv_cancel
 
 def small (P : Subgroup (Big R)) : Subgroup (Big R) where
   carrier := {a | a ∈ P ∧ ∃ S : Set Site, S.Countable ∧ a ∈ sited S}
@@ -133,87 +125,5 @@ structure IsModel [Moves N] (P : Subgroup (Big R)) (φ : Big R → ℂ) (u : Big
   trace : IsTrace P φ
   spans (x) : Spans (u '' small P) x
   move_eq (g : Perm Site) {a : Big R} : a ∈ small P → move g (u a) = u (moved g a)
-
-theorem conv_hom {B : Type} [TracialVonNeumannAlgebra B] [TracialVonNeumannAlgebra N] (f : B →⋆ₐ[ℂ] N) (t : ∀ x, τ (f x) = τ x) {a : ℕ → B} {x} (c : Conv atTop a x) :
-    Conv atTop (fun n => f (a n)) (f x) := by
-  simpa only [conv_iff, tracialL2Norm, tr_def, ← map_sub, ← map_star, ← map_mul, t] using c
-
-theorem eq_of_spans {B : Type} [TracialVonNeumannAlgebra B] [TracialVonNeumannAlgebra N] {s x} (d : Spans s x) (f g : B →⋆ₐ[ℂ] N) (t : ∀ x, τ (f x) = τ x) (t' : ∀ x, τ (g x) = τ x)
-    (h : ∀ x ∈ s, f x = g x) : f x = g x :=
-  d.induction h (by simp) (by simp +contextual) (by simp +contextual) fun _ _ e c => (conv_hom f t c).eq (conv_hom g t' c) (.of_forall e)
-
-namespace IsModel
-variable [Moves N] {u : Big R → N} (m : IsModel P φ u) (t : ∀ g (x : N), τ (move g x) = τ x) {x y : N}
-include m
-
-theorem mem_alg (h : a ∈ small P) (c : S.Countable) (o : a ∈ sited S) : u a ∈ alg S := ⟨S, le_rfl, c, fun g f => by rw [m.move_eq g h, moved_eq o f]⟩
-
-theorem exists_sites (x : N) : ∃ T : Set Site, T.Countable ∧ Spans (u '' (small P ⊓ sited T : Subgroup _)) x := by
-  refine Site.exists_large ((m.spans x).induction (forall_mem_image.2 fun a h => ?_) (.of_forall fun _ => .zero)
-    (fun _ _ h k => (h.and k).mono fun _ h => h.1.add h.2) (fun c _ h => h.mono fun _ => .smul c)
-    fun _ _ h c => (eventually_countable_forall.2 h).mono fun _ h => .conv h c)
-  obtain ⟨S, c, o⟩ := h.2
-  exact (Site.eventually_subset c).mono fun T l => .mem ⟨a, ⟨h, sited_mono l o⟩, rfl⟩
-
-include t
-
-theorem spans_move (h : Spans (u '' (small P ⊓ sited S : Subgroup _)) x) (l : g '' S ⊆ T) : Spans (u '' (small P ⊓ sited T : Subgroup _)) (move g x) :=
-  h.map (move (N := N) g).toStarAlgHom.toLinearMap (fun _ _ => conv_hom (move (N := N) g).toStarAlgHom (t g))
-    (forall_mem_image.2 fun _ h => .mem ⟨_, ⟨m.trace.moved h.1 g, sited_mono l (moved_mem h.2 g)⟩, (m.move_eq g h.1).symm⟩)
-
-theorem exists_apart (h : x ∈ alg S) (k : y ∈ alg Sᶜ) :
-    ∃ T, Spans (u '' (small P ⊓ sited T : Subgroup _)) x ∧ Spans (u '' (small P ⊓ sited Tᶜ : Subgroup _)) y := by
-  obtain ⟨T, s, c, e⟩ := h; obtain ⟨T', s', c', e'⟩ := k
-  obtain ⟨A, a, h⟩ := m.exists_sites x; obtain ⟨B, b, k⟩ := m.exists_sites y
-  obtain ⟨g, g', f, f', d⟩ := Site.exists_move_apart c c' a b (disjoint_compl_right.mono s s')
-  exact ⟨_, e g f ▸ m.spans_move t h le_rfl, e' g' f' ▸ m.spans_move t k d.subset_compl_left⟩
-
-abbrev hermitian : Hermitian N where
-  τ_one := by rw [← m.one, m.τ_eq (one_mem _)]; exact m.trace.char.one
-  τ_move := t
-  mem_univ x := (m.exists_sites x).imp fun T ⟨c, h⟩ => ⟨le_top, c, fun g f =>
-    eq_of_spans h (move (N := N) g).toStarAlgHom (.id ..) (t g) (fun _ => rfl) (forall_mem_image.2 fun _ h => (m.move_eq g h.1).trans (congrArg u (moved_eq h.2 f)))⟩
-  commute h k := let ⟨_, h, k⟩ := m.exists_apart t h k
-    k.commute (forall_mem_image.2 fun _ k => (h.commute (forall_mem_image.2 fun _ h => by
-      rw [commute_iff_eq, m.mul h.1 k.1, m.mul k.1 h.1, commute_sited h.2 k.2])).symm)
-  τ_mul {_ x _} h k := by
-    obtain ⟨T, h, k⟩ := m.exists_apart t h k
-    have e {s} {x y : N} (h : Spans s y) (k : ∀ y ∈ s, τ (x * y) = τ x * τ y) : τ (x * y) = τ x * τ y := by simpa using h.τ_eq (y := x) (z := τ x • 1) (by simpa)
-    refine e k (forall_mem_image.2 fun b k => ?_)
-    rw [τ_comm, mul_comm (τ x)]
-    exact e h (forall_mem_image.2 fun a h => by
-      rw [τ_comm, m.mul h.1 k.1, m.τ_eq (mul_mem h.1 k.1), m.τ_eq h.1, m.τ_eq k.1, m.trace.mul h.1.1 k.1.1 h.2 k.2, mul_comm])
-  symmetric {S} g c f := by
-    have h : both R (along g) ∈ small P := ⟨m.trace.mem g, S, c, both_mem f⟩
-    refine ⟨_, m.mem_unitary h, m.mem_alg h c (both_mem f), fun x => eq_of_spans (m.spans x) (move (N := N) g).toStarAlgHom
-      (Unitary.conjStarAlgAut ℂ N ⟨_, m.mem_unitary h⟩).toStarAlgHom (t g) (fun x => (τ_cycle (u _) x (star (u _))).trans (by simp [(m.mem_unitary h).1]))
-      (forall_mem_image.2 fun a (k : a ∈ small P) => (m.move_eq g k).trans ?_)⟩
-    simp [m.star_eq h, m.mul h k, m.mul (mul_mem h k) (inv_mem h)]
-  not_scalar := by
-    obtain ⟨v, w, n⟩ := exists_pair_ne Site
-    have h : both R (along (swap v w)) ∈ small P := ⟨m.trace.mem _, {v, w}, by simp, both_mem (by grind)⟩
-    refine ⟨u (both R (along (swap v w))), fun e => ?_⟩
-    rw [m.τ_eq h, m.trace.zero fun e => by simpa [both_apply, n] using congr($e (.single (v, 0) 1) (v, 0))] at e
-    have := (m.one ▸ m.τ_eq (one_mem _) :).trans m.trace.char.one
-    simp [← (m.mem_unitary h).1, e.trans (zero_smul ..)] at this
-
-end IsModel
-
-theorem IsTrace.exists_model (t : IsTrace P φ) : ∃ (N : Type) (_ : Hermitian N) (u : Big R → N), IsModel P φ u := by
-  let i : small P →* P := Subgroup.inclusion fun _ h => h.1
-  obtain ⟨N, _, v, s, e, d⟩ := IsCharacter.exists_tracial (φ := fun a : small P => φ a) ⟨t.char.one, fun a b => t.char.comm (i a) (i b), t.char.pos.submatrix i⟩
-  obtain ⟨u, q⟩ : ∃ u : Big R → N, ∀ {a} (h : a ∈ small P), u a = v ⟨a, h⟩ := ⟨Subtype.val.extend v 0, fun h => Function.extend_val_apply h⟩
-  have r : IsRep (small P) φ u := ⟨(q (one_mem _)).trans v.map_one, fun h k => by rw [q h, q k, q (mul_mem h k), ← map_mul]; rfl,
-    fun h => by rw [q h, q (inv_mem h), s]; rfl, fun h => by rw [q h, e]⟩
-  replace d (x) : Spans (u '' small P) x := (d x).mono (range_subset_iff.2 fun a => ⟨a, a.2, q a.2⟩)
-  choose F f e using fun g => r.exists_hom (v := fun a => u (Gates.moved g a)) ⟨by simp [Gates.moved, r.one],
-    fun h k => (r.mul (t.moved h g) (t.moved k g)).trans (congrArg u conj_mul), fun h => (r.star_eq (t.moved h g)).trans (congrArg u conj_inv),
-    fun {a} h => (r.τ_eq (t.moved h g)).trans (by simpa using t.char.comm (⟨_, t.mem g⟩ * ⟨a, h.1⟩) ⟨_, t.mem g⟩⁻¹)⟩ d
-  obtain ⟨α, k⟩ := exists_action F (fun x => eq_of_spans (d x) _ (.id ..) (f 1) (fun _ => rfl) (forall_mem_image.2 fun a h => by simp [e 1 a h, Gates.moved]))
-    fun g g' x => eq_of_spans (d x) _ ((F g).comp (F g')) (f _) (by simp [f])
-      (forall_mem_image.2 fun a h => by rw [StarAlgHom.comp_apply, e _ a h, e _ a h, e _ _ (t.moved h g')]; simp [Gates.moved, mul_assoc])
-  let M : Moves N := { move := α }
-  have m : IsModel P φ u := ⟨r, t, d, fun g a h => (k g _).trans (e g a h)⟩
-  exact ⟨N, m.hermitian fun g x => (congrArg τ (k g x)).trans (f g x), u, m⟩
 
 end GaussianFoundations.Nullstellensatz.Gates

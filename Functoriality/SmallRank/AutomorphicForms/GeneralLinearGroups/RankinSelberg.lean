@@ -24,10 +24,6 @@ section
 variable {K : Type} [Field K] [NumberField K] {n : ℕ}
 theorem unitaryIso_refl (π : Cusp K (Fin n)) : LocalHarmonicAnalysis.CuspIsometricEquivalent π π :=
   ⟨π.1, LinearMap.id, π.ne, le_rfl, π.rinv, fun _ h => ⟨h, fun _ => rfl⟩, fun _ _ _ _ _ _ => rfl⟩
-theorem tw_zero (π : Cusp K (Fin n)) : π.twAbs 0 = π := Subtype.ext (by
-  rw [Cusp.twAbs_val]
-  convert Submodule.map_id π.1
-  ext f g; simp [mulFn])
 end
 end Lt
 open Lt CharactersWithLocalConditions

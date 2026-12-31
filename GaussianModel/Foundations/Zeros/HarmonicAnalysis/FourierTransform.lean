@@ -160,8 +160,6 @@ include b
 theorem trace_add : trace χ t (A + B) = trace χ t A + trace χ t B := by
   obtain ⟨σ, -, rfl⟩ := h; simp [σ.trace_eq t, a, b, a.add b, σ.hat_add]
 
-theorem trace_sub : trace χ t (A - B) = trace χ t A - trace χ t B := by simp [sub_eq_add_neg, trace_add h t a b.neg]
-
 theorem trace_conv_comm : trace χ t (conv A B) = trace χ t (conv B A) := by
   obtain ⟨σ, -, rfl⟩ := h; rw [σ.trace_eq t (a.conv b), σ.trace_eq t (b.conv a), σ.hat_conv _ a b, σ.hat_conv _ b a, Matrix.trace_mul_comm]
 

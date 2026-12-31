@@ -71,14 +71,6 @@ theorem scalar_mem_val_iff (h : s ≠ 0) : algebraMap _ (Ser F) s ∈ Val a ↔ 
 
 protected theorem Val.scalar : algebraMap _ (Ser F) s ∈ Val (ord s) := by by_cases h : s = 0 <;> simp [scalar_mem_val_iff, h]
 
-theorem ord_eq_of_sub (z : u ≠ 0) (h : algebraMap _ (Ser F) (s - u) ∈ Val a) (l : ord u < a) : s ≠ 0 ∧ ord s = ord u := by
-  rw [map_sub] at h
-  have k {b} (l : b ≤ a) : algebraMap _ (Ser F) s ∈ Val b ↔ b ≤ ord u := by
-    rw [← scalar_mem_val_iff z, ← add_mem_cancel_left (y := algebraMap _ _ u) (Val.mono h l), sub_add_cancel]
-  have n : s ≠ 0 := by rintro rfl; exact l.not_ge ((k le_rfl).1 (by simp))
-  simp only [scalar_mem_val_iff n] at k
-  exact ⟨n, Int.cast_injective (α := ℝ) (by have := k l.le; have := k (min_le_left a (ord s)); grind)⟩
-
 attribute [irreducible] ord scalarEquiv
 
 protected theorem Val.smul (h : X ∈ Val a) : s • X ∈ Val (ord s + a) := Algebra.smul_def s X ▸ Val.mul Val.scalar h

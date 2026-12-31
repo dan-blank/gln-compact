@@ -24,8 +24,6 @@ theorem affine (h : Regular f) {k : FldInt} (n : k ≠ 0) (w : Pt) : Regular fun
   simp only [_root_.map_add]
   simpa [add_right_comm _ w] using h (k • θ) ((Angle.norm_smul_le ..).trans ((le_div_iff₀' p).1 l))
 
-theorem translate (h : Regular f) (w : Pt) : Regular fun z => f (z + w) := by simpa using h.affine one_ne_zero w
-
 theorem map₂ {φ : ℝ × ℝ → ℝ} (c : Continuous φ) (h : Regular f) (k : Regular g) : Regular fun z => φ (f z, g z) := by
   obtain ⟨⟨C, a⟩, D, b⟩ := And.intro h.bdd k.bdd
   have o := (isCompact_Icc (a := -C) (b := C)).prod (isCompact_Icc (a := -D) (b := D))

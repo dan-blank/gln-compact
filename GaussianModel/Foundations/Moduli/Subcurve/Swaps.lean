@@ -24,28 +24,6 @@ def turnHom (h : IsPacking Θ) : Hom L L := .mk' (turn Θ)
 
 @[simp] theorem turnHom_apply (h : IsPacking Θ) (X : L.Sub ι) : turnHom h X = turn Θ X := rfl
 
-theorem swaps_of_gen {k F : SubField L} {I : Type*} {σ : I → Type} [∀ i, Finite (σ i)] (A : ∀ i, L.Sub (σ i))
-    (le : F.toClass ≤ (Class.gen A).closure)
-    (h : ∀ (g : Equiv.Perm Site) (R : Set Site), R.Countable → (∀ s ∈ R, g s = s) → ∀ (α : Type) [Finite α] (i : α → I), ∀ ε > 0,
-      ∃ Θ, k Θ ∧ On Rᶜ Θ ∧ IsPacking Θ ∧ ∀ a, dist (turn Θ (A (i a))) (perm g (A (i a))) ≤ ε) : k.Swaps F := by
-  intro g R r fix ι _ X x ε pos
-  obtain ⟨Y, y, d⟩ := Class.closure_iff.1 (le x) (ε / 3) (by positivity)
-  obtain ⟨e, rfl⟩ := Class.adjoin_iff_expr.1 (Class.bot_adjoin (A := A) ▸ y)
-  have := Fintype.ofFinite e.α
-  obtain ⟨Θ, t, o, p, near⟩ := h g R r fix e.α e.g (ε / 3 / (Fintype.card e.α + 1)) (by positivity)
-  have ev (φ : Hom L L) : φ (e.eval (.id ⊥) A) = e.eval (.id ⊥) fun i => φ (A i) := by
-    have : φ e.K = e.K := bot_le (a := Class.equalizer φ (.id L)) e.const
-    simp [Expr.eval, relImage, this]
-  have mid := e.dist_eval (.id ⊥) (.id ⊥) (fun i => turnHom p (A i)) fun i => perm g (A i)
-  rw [← ev, ← ev (perm g).toHom, dist_self, zero_add] at mid
-  replace mid := mid.trans (Finset.sum_le_card_nsmul _ _ _ fun a _ => near a)
-  have small : Fintype.card e.α * (ε / 3 / (Fintype.card e.α + 1)) ≤ ε / 3 := by
-    rw [mul_div_assoc', div_le_iff₀ (by positivity)]; nlinarith
-  have tri := dist_triangle4 (turn Θ X) (turn Θ (e.eval (.id ⊥) A)) (perm g (e.eval (.id ⊥) A)) (perm g X)
-  rw [dist_turn p, Emb.dist_eq, dist_comm _ X] at tri
-  simp only [turnHom_apply, Finset.card_univ, nsmul_eq_mul] at mid
-  exact ⟨Θ, t, o, p, by linarith⟩
-
 end Subcurve
 
 open Subcurve

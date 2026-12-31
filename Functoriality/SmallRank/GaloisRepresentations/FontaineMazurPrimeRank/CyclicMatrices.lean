@@ -180,22 +180,11 @@ open PolarisedDeformation
 namespace H
 variable {n : ℕ} {K : Type} [Field K]
 
-theorem inn_unit_smul (u : Kˣ) (B : GL (Fin n) K) : C.inn ((u : K) • B.val) = C.inn B.val := by
-  have h := C.ProjectiveNormaliserDeterminant.inn_sc_mul u B
-  rw [Units.val_mul, C.ProjectiveNormaliserDeterminant.sc_val] at h
-  simpa using h
-
 theorem inn_comp_inn (A B : GL (Fin n) K) : C.inn A.val ∘ C.inn B.val = C.inn (A * B).val := by
   funext M
   show C.inn A.val (C.inn B.val M) = _
   rw [C.ProjectiveNormaliserDeterminant.innerAut_val_apply, C.ProjectiveNormaliserDeterminant.innerAut_val_apply, C.ProjectiveNormaliserDeterminant.innerAut_val_apply, _root_.mul_inv_rev, Units.val_mul, Units.val_mul]
   simp only [Matrix.mul_assoc]
-
-theorem key (A B D Z : GL (Fin n) K) (u : Kˣ) (h : C.inn A.val = C.inn (Z * B * Z⁻¹).val)
-    (hD : D.val = (u : K) • B.val) : C.inn A.val ∘ C.inn Z.val = C.inn Z.val ∘ C.inn D.val := by
-  rw [hD, inn_unit_smul, h, inn_comp_inn, inn_comp_inn]
-  congr 2
-  group
 
 end H
 
@@ -393,66 +382,11 @@ open DworkFamily.R
 section el
 variable {n : ℕ} {K : Type} [Field K]
 
-lemma single_neg' (i j : Fin n) (a : K) : single i j (-a) = -single i j a := by
-  ext x y; simp [single_apply]; split_ifs <;> simp
-
-lemma s0 {i j k l : Fin n} (h : j ≠ k) (a b : K) : single i j a * single k l b = (0 : Mat n K) :=
-  single_mul_single_of_ne _ _ _ _ h _
-
-def el (i j : Fin n) (h : i ≠ j) (a : K) : GL (Fin n) K :=
-  ⟨1 + single i j a, 1 + single i j (-a), by
-    have o : single i j a * single i j (-a) = (0 : Mat n K) := s0 h.symm _ _
-    rw [add_mul, mul_add, mul_add, o, single_neg']; simp, by
-    have o : single i j (-a) * single i j a = (0 : Mat n K) := s0 h.symm _ _
-    rw [add_mul, mul_add, mul_add, o, single_neg']; simp⟩
-
-lemma transvection_unit_val (i j : Fin n) (h : i ≠ j) (a : K) : (el i j h a).val = 1 + single i j a := rfl
 def pg (n : ℕ) [NeZero n] (K : Type) [Field K] (ho : Odd n) : GL (Fin n) K :=
   Matrix.GeneralLinearGroup.mkOfDetNeZero (CyclicShiftMatrix₂ n K) (by rw [det_cyclicShiftMatrix n ho]; exact one_ne_zero)
 
 end el
 
-section sl
-variable (n p : ℕ) (K : Type) [Field K] [Fact p.Prime] [CharP K p]
-
-def PrimeFieldSpecialLinear : Subgroup (GL (Fin n) K) where
-  carrier := {g | C.Fix (p ^ 1) g.val ∧ g.val.det = 1}
-  one_mem' := ⟨by simpa using fix_one (p := p) (f := 1), by simp⟩
-  mul_mem' := fun {a b} ha hb => ⟨by simpa using fix_mul ha.1 hb.1, by simp [ha.2, hb.2]⟩
-  inv_mem' := fun {a} ha => ⟨fix_inv a ha.1, by
-    have h1 : a⁻¹.val.det * a.val.det = 1 := by rw [← Matrix.det_mul]; simp
-    rwa [ha.2, mul_one] at h1⟩
-
-variable {n p K}
-
-theorem gen (hn : 2 ≤ n) (M : Subgroup (GL (Fin n) K))
-    (hM : ∀ i j (h : i ≠ j) (a : K), a ^ (p ^ 1) = a → el i j h a ∈ M) : PrimeFieldSpecialLinear n p K ≤ M := by
-  let F := (iterateFrobenius K p 1).eqLocusField (RingHom.id K)
-  have fm : ∀ a : F, (a : K) ^ (p ^ 1) = a := fun a => a.2
-  intro g hg
-  let Mx : Matrix (Fin n) (Fin n) F := fun i j => ⟨g.val i j, hg.1 i j⟩
-  have dM : Mx.det = 1 := F.subtype.injective (by
-    rw [F.subtype.map_det, map_one]
-    exact hg.2)
-  have : Nontrivial (Fin n) := Fin.nontrivial_iff_two_le.2 hn
-  let P : SpecialLinearGroup (Fin n) F → Prop := fun A => ∃ z ∈ M, z.val = A.1.map F.subtype
-  have mu : ∀ A B, P A → P B → P (A * B) := fun A B ⟨a, ha, e⟩ ⟨b, hb, e'⟩ =>
-    ⟨a * b, mul_mem ha hb, by
-      change _ = (A.1 * B.1).map F.subtype
-      rw [Matrix.map_mul, ← e, ← e']; rfl⟩
-  have tv : ∀ (i j : Fin n) (hij : i ≠ j) (a : F), P (SpecialLinearGroup.transvection hij a) := by
-    intro i j hij a
-    refine ⟨el i j hij (a : K), hM i j hij _ (fm a), ?_⟩
-    simp only [transvection_unit_val, SpecialLinearGroup.transvection_coe, Matrix.map_add, map_add,
-      Matrix.map_single, map_zero, map_one, Matrix.map_one, implies_true]; rfl
-  obtain ⟨z, hz, e⟩ := SpecialLinearGroup.diagonal_transvection_induction' P ⟨Mx, dM⟩
-    (fun i j hij c hc => by
-      rw [LarsenPinkRootElements.TransvectionGeneration₂.diag_eq]
-      exact mu _ _ (mu _ _ (mu _ _ (tv ..) (tv ..)) (tv ..)) (mu _ _ (mu _ _ (tv ..) (tv ..)) (tv ..)))
-    tv mu
-  rwa [show g = z from Units.ext e.symm]
-
-end sl
 end DworkFamily.F.Fr
 end
 end

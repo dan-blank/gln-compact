@@ -32,12 +32,8 @@ theorem inf_le (h : P X) (h' : P Y) : x (X ⊓ Y) ≤ x X ⊓ x Y :=
   le_inf (x.mono (P.inf h h') h inf_le_left) (x.mono (P.inf h h') h' inf_le_right)
 theorem sup_le (h : P X) (h' : P Y) : x X ⊔ x Y ≤ x (X ⊔ Y) :=
   _root_.sup_le (x.mono h (P.sup h h') le_sup_left) (x.mono h' (P.sup h h') le_sup_right)
-theorem finsetInf_le {β : Type*} {s : Finset β} {X : β → L.Sub ι} (h : ∀ a ∈ s, P (X a)) : x (s.inf X) ≤ s.inf fun a => x (X a) :=
-  Finset.le_inf fun a m => x.mono (P.finsetInf h) (h a m) (Finset.inf_le m)
 theorem finsetSup_le {β : Type*} {s : Finset β} {X : β → L.Sub ι} (h : ∀ a ∈ s, P (X a)) : (s.sup fun a => x (X a)) ≤ x (s.sup X) :=
   Finset.sup_le fun a m => x.mono (h a m) (P.finsetSup h) (Finset.le_sup m)
-theorem inter_le {X : α → L.Sub ι} (h : ∀ a, P (X a)) : x (inter X) ≤ inter fun a => x (X a) := x.finsetInf_le fun a _ => h a
-
 theorem rk_sup_le (h : P X) (h' : P Y) : rk (x X ⊔ x Y) ≤ rk (X ⊔ Y) := (rk_mono (x.sup_le h h')).trans (x.rk_eq (P.sup h h')).le
 theorem le_rk_inf (h : P X) (h' : P Y) : rk (X ⊓ Y) ≤ rk (x X ⊓ x Y) := (x.rk_eq (P.inf h h')).ge.trans (rk_mono (x.inf_le h h'))
 
@@ -133,13 +129,6 @@ theorem preimage_le (m : P.HasMap f) (e : x f.graph = f'.graph) (h : P Y) : x (f
 theorem map_image (m : P.HasMap f) (e : x f.graph = f'.graph) (h : P X) (i : Function.Injective f') : x (f.image X) = f'.image (x X) :=
   x.eq_of_ge (m.image h) (x.image_le m e h) (by rw [f'.rk_image_eq _ i, x.rk_eq h]; exact f.rk_image_le X)
 
-theorem map_preimage (m : P.HasMap f) (e : x f.graph = f'.graph) (h : P Y) (s : Function.Surjective f') :
-    x (f.preimage Y) = f'.preimage (x Y) := by
-  refine x.eq_of_le (m.preimage h) (x.preimage_le m e h) ?_
-  have := excess_mono₃ (le_top (a := f.range)) (le_refl Y)
-  rw [Lin.Map.rk_preimage, Lin.Map.rk_preimage, f'.surjective_iff.1 s]
-  simp only [excess_of_ge₂ le_top, rk_top, x.rk_eq h] at this ⊢; linarith
-
 theorem map_map_of_sups {C : Class L} (l : C ≤ P) (s : ∀ ⦃ι : Type⦄ [Finite ι] ⦃X Y : L.Sub ι⦄, C X → C Y → rk (X ⊔ Y) ≤ rk (x X ⊔ x Y))
     (m : Mat ι κ) (h : C X) : x (X.map m) = (x X).map m := by
   have e {L : Lin} [Ranked L] (X : L.Sub ι) : rk (X.prod ⊥ ⊔ relOfMat m) = rk (X.map m) + Nat.card ι := by
@@ -170,7 +159,6 @@ theorem eq_of_ge : Z ≤ x X → rk X ≤ rk Z → x X = Z := (x.toPSpec ⊤).eq
 theorem map_inf_of_rk : rk (x X ⊓ x Y) ≤ rk (X ⊓ Y) → x (X ⊓ Y) = x X ⊓ x Y := x.eq_of_le (x.inf_le X Y)
 theorem map_sup_of_rk : rk (X ⊔ Y) ≤ rk (x X ⊔ x Y) → x (X ⊔ Y) = x X ⊔ x Y := x.eq_of_ge (x.sup_le X Y)
 theorem map_map_of_rk (f : Mat ι κ) : rk (X.map f) ≤ rk ((x X).map f) → x (X.map f) = (x X).map f := x.eq_of_ge (x.map_le X f)
-theorem map_comap_of_rk (f : Mat κ ι) : rk ((x X).comap f) ≤ rk (X.comap f) → x (X.comap f) = (x X).comap f := x.eq_of_le (x.comap_le X f)
 theorem dist_inf (X Y : L.Sub ι) : dist (x (X ⊓ Y)) (x X ⊓ x Y) = exc X Y - exc (x X) (x Y) := (x.toPSpec ⊤).dist_inf trivial trivial
 theorem dist_sup (X Y : L.Sub ι) : dist (x (X ⊔ Y)) (x X ⊔ x Y) = exc X Y - exc (x X) (x Y) := (x.toPSpec ⊤).dist_sup trivial trivial
 theorem map_inf_iff : x (X ⊓ Y) = x X ⊓ x Y ↔ x (X ⊔ Y) = x X ⊔ x Y := (x.toPSpec ⊤).map_inf_iff trivial trivial
@@ -190,7 +178,4 @@ theorem le_preimage (e : x f.graph = f'.graph) : X ≤ f.preimage Y → x X ≤ 
 theorem preimage_le (e : x f.graph = f'.graph) (Y : L.Sub κ) : x (f.preimage Y) ≤ f'.preimage (x Y) := x.le_preimage e le_rfl
 theorem map_image (e : x f.graph = f'.graph) (X : L.Sub ι) : Function.Injective f' → x (f.image X) = f'.image (x X) :=
   (x.toPSpec ⊤).map_image trivial e trivial
-theorem map_preimage (e : x f.graph = f'.graph) (Y : L.Sub κ) : Function.Surjective f' → x (f.preimage Y) = f'.preimage (x Y) :=
-  (x.toPSpec ⊤).map_preimage trivial e trivial
-
 end GaussianFoundations.Spec

@@ -108,9 +108,6 @@ theorem Partition.In.mul_softHt_le {Q : Partition L α} (q : Q.In Neutral) (x : 
 
 end
 
-theorem stronglyMeasurable_ht {A : T → L.Sub ι} (m : StronglyMeasurable A) (b : ∀ t, Bdl (A t)) : StronglyMeasurable fun t => ht (A t) :=
-  stronglyMeasurable_of_tendsto _ (fun _ => continuous_softHt.comp_stronglyMeasurable m) (tendsto_pi_nhds.2 fun t => tendsto_softHt (b t))
-
 end Maass
 
 namespace GaussianFoundations.Galois.Label.HasIntegral
@@ -174,10 +171,5 @@ theorem ht_eq (i : Integrable (fun t => ht (A t)) u.law) : Bdl X ∧ ht X = ∫ 
   have k := Finset.sum_le_sum (s := .univ) fun a _ => k a
   rw [Finset.sum_add_distrib, ← Finset.mul_sum, sum_fibres m i, sum_fibres m j, ← q.partition.ht_mix' fun _ => x, e] at k
   linarith [mul_le_mul_of_nonneg_left l.le N.cast_nonneg]
-
-theorem ht_le (l : ∀ t, ht (A t) ≤ c) : Bdl X ∧ ht X ≤ c := by
-  have i : Integrable (fun t => ht (A t)) u.law := .of_bound (stronglyMeasurable_ht h.measurable b).aestronglyMeasurable c
-    (.of_forall fun t => (abs_of_nonneg (ht_nonneg (b t))).trans_le (l t))
-  exact (h.ht_eq q b i).imp_right fun e => by simpa [e] using integral_mono i (integrable_const c) l
 
 end GaussianFoundations.Galois.Label.HasIntegral

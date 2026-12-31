@@ -37,12 +37,7 @@ theorem zeros_dvd_iff {h : E[X]} : F.zeros n ∣ h ↔ ∀ a, (X - C (F.pos a)) 
   refine ⟨fun d a => .trans (by simpa using pow_rootMultiplicity_dvd (F.zeros n) (F.pos a)) d, fun d => ?_⟩
   exact Finset.prod_dvd_of_coprime (fun a _ b _ z => (pairwise_coprime_X_sub_C F.pos_injective z).pow) fun a _ => d a
 
-theorem zeros_dvd_zeros : F.zeros n ∣ F.zeros n' ↔ n ≤ n' := by simp [zeros_dvd_iff, ← le_rootMultiplicity_iff, Finsupp.le_def]
-
 theorem eval_zeros (n) (x : E) : (F.zeros n).eval x = n.prod fun a j => (x - F.pos a) ^ j := by simp [zeros, Finsupp.prod, eval_prod]
-
-theorem zeros_comp_add (n c) : (F.zeros n).comp (X + C (F.pos c)) = F.zeros (n.equivMapDomain (.subRight c)) := by
-  rw [zeros, zeros, Finsupp.prod_equivMapDomain]; simp [Finsupp.prod, prod_comp, sub_sub_eq_add_sub]
 
 end Quadratic
 
@@ -77,17 +72,6 @@ theorem exists_orders_le (D : Div ℓ) : ∃ C : ℕ, ∀ r N (g : Shift ℓ) a,
 
 theorem orders_sup : orders r N (D ⊔ D') = orders r N D ⊔ orders r N D' := by
   ext a; by_cases h : a ∈ disc ℓ r <;> simp [orders_apply, h, max_mul_of_nonneg, Nat.floor_mono.map_max]
-
-theorem add_orders_le : orders r N D + orders r N D' ≤ orders r N (D + D') := fun a => by
-  by_cases h : a ∈ disc ℓ r
-  · rw [orders_of_mem h]; exact Nat.le_floor (by simpa [add_mul] using add_le_add (orders_le (D := D)) (orders_le (D := D')))
-  · simp [orders_apply, h]
-
-theorem orders_add_le : orders r N (D + D') a ≤ orders r N D a + orders r N D' a + 1 := by
-  by_cases h : a ∈ disc ℓ r
-  · simp only [orders_of_mem h]; refine Nat.le_of_lt_succ ((Nat.floor_lt' (by simp)).2 ?_)
-    push_cast [Divisor.add_apply]; linarith [Nat.lt_floor_add_one (D (addr ℓ a) * N), Nat.lt_floor_add_one (D' (addr ℓ a) * N)]
-  · simp [orders_apply, h]
 
 open Classical in
 theorem filter_orders (l : r ≤ R) (h : c ∈ disc ℓ R) :

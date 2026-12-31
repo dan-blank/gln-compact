@@ -12,8 +12,6 @@ variable {I : Type} {𝒰 : Ultrafilter I} {K : I → Lin} [∀ i, Tensor (K i)]
 def HasOperatorLimit₂ (a : ∀ i, (K i).Map Unit Unit) (b : V.K.Map Unit Unit) : Prop :=
   ∃ (c : ∀ i, (K i).Map Unit Unit) (_ : HasLim fun i => (c i).graph), (∀ᶠ i in 𝒰, c i = a i) ∧ V.lim (fun i => (c i).graph) = b.graph
 
-def limMap (a : ∀ i, (K i).Map Unit Unit) : V.K.Map Unit Unit := Classical.epsilon (HasOperatorLimit₂ V a)
-
 variable {V} {a a' : ∀ i, (K i).Map Unit Unit} {b b' : V.K.Map Unit Unit} {S : Set Site} {r : ℝ}
 
 private theorem add_eq {L : Lin} (f g : L.Map Unit Unit) : f + g = (Lin.Map.ofMat (.fst + .snd)).comp ((f.prod g).comp (.ofMat (.pair 1 1))) := by
@@ -30,8 +28,6 @@ theorem ultralimitMap_add [HasLim fun i => (a i).graph] [HasLim fun i => (a' i).
   rw [← ultralimit_graph]; simp [add_eq, Lin.Map.graph_comp, Lin.Map.graph_prod]
 
 namespace HasOperatorLimit₂
-
-theorem to_limMap (h : HasOperatorLimit₂ V a b) : HasOperatorLimit₂ V a (limMap V a) := Classical.epsilon_spec ⟨b, h⟩
 
 theorem congr (h : HasOperatorLimit₂ V a b) (e : ∀ᶠ i in 𝒰, a i = a' i) : HasOperatorLimit₂ V a' b :=
   let ⟨c, l, k, h⟩ := h; ⟨c, l, by filter_upwards [k, e] with _ using .trans, h⟩
@@ -73,11 +69,6 @@ theorem perm (g) : HasOperatorLimit₂ V a b → HasOperatorLimit₂ V (fun i =>
 protected theorem «on» : HasOperatorLimit₂ V a b → (∀ᶠ i in 𝒰, On S (a i).graph) → On S b.graph
   | ⟨c, _, e, h⟩, o => h ▸ V.on_lim (by filter_upwards [e, o] with i e o; rwa [e])
 
-theorem rk_le : HasOperatorLimit₂ V a b → (∀ᶠ i in 𝒰, rk (a i).range ≤ r) → rk b.range ≤ r
-  | ⟨c, _, e, h⟩, l => by
-    have k {L : Lin} (f : L.Map Unit Unit) : f.range = f.graph.map .snd := by simp [Lin.Map.range, Lin.Map.image, relImage]
-    rw [k, ← h]; exact V.rk_map_lim_le (by filter_upwards [e, l] with i e l; rwa [e, ← k])
-
 end HasOperatorLimit₂
 
 variable (V)
@@ -106,25 +97,6 @@ structure Scaled : Prop where
   scalar (s) : scalarGraph s = V.lim fun i => scalarGraph (s * θ i)
 
 variable {V}
-
-theorem Scaled.to_scalarMap (v : Scaled V) (s) : HasOperatorLimit₂ V (fun i => scalarMap (s * θ i)) (scalarMap s) :=
-  ⟨_, .of_on Set.countable_empty fun i => Bop.on_power (K := K i) ∅ (s * θ i), .of_forall fun _ => rfl, by simp [Prevaluation.scalarRel_unit, v.scalar]⟩
-
-theorem Scaled.exists_to (v : Scaled V) (s : S.Countable) (o : ∀ᶠ i in 𝒰, On S (a i).graph)
-    (h : ∀ ε > 0, ∀ᶠ i in 𝒰, NearDivisible ε (r * θ i) (a i)) : ∃ b, HasOperatorLimit₂ V a b ∧ Divisible r b := by
-  let u i := Bop.power (K i) (r * θ i)
-  have e i (x) : scalarMap (r * θ i) * ((u i)⁻¹.1.val * x) = x := by rw [← mul_assoc, ← Bop.val_power, ← map_mul, (u i).mul_inv]; simp
-  obtain ⟨b, t, d⟩ := exists_to_zero V (a := fun i => (u i)⁻¹.1.val * a i) (.of_forall v.pos) s
-    (o.mono fun i => ((On S).subring Unit).mul_mem ((Bop.on_power S _).of_mul_eq_one (u i).mul_inv)) fun ε p => (h ε p).mono fun i ⟨b, d, n⟩ =>
-      ⟨(u i)⁻¹.1.val * b, by rw [Divisible, ← act_le_act_iff (scalarMap_bijective (r * θ i)).1, ← act_mul, e]; simpa, by
-        grw [← mul_sub, ← n]; exact (congrArg rk (Lin.Map.image_comp ..)).trans_le (Lin.Map.rk_image_le ..)⟩
-  exact ⟨_, ((v.to_scalarMap r).mul t).congr (.of_forall fun i => e i _), by simpa using Divisible.mul (s := r) (by simp [Divisible]) d⟩
-
-theorem HasOperatorLimit₂.divisible (t : HasOperatorLimit₂ V a b) (v : Scaled V) (h : ∀ ε > 0, ∀ᶠ i in 𝒰, NearDivisible ε (r * θ i) (a i)) : Divisible r b := by
-  obtain ⟨c, _, e, -⟩ := id t
-  obtain ⟨S, s, o⟩ := HasLim.exists_on fun i => (c i).graph
-  obtain ⟨b', k, d⟩ := v.exists_to s (e.mono fun i e => e ▸ o i) h
-  rwa [t.unique k (.of_forall fun _ => rfl)]
 
 theorem _root_.SteinbergRankThree.Divisible.near {K : Lin} [Tensor K] [ValuedField K] {a : K.Map Unit Unit} {ε : ℝ} (h : Divisible r a) (p : 0 < ε) :
     NearDivisible ε r a := ⟨a, h, by simpa using p.le⟩

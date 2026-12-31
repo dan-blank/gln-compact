@@ -1295,8 +1295,6 @@ namespace HilbertGaloisRepresentation.IsRamificationPair
 section gen
 variable {Γ : Type} [Group Γ] {Δ V : Subgroup Γ}
 
-theorem ind_one (g : Γ) {δ u : Γ} (hδ : δ ∈ Δ) (hu : u ∈ V) : ind Δ V g (δ * g * u) = 1 := if_pos ⟨δ, hδ, u, hu, rfl⟩
-
 theorem ind_span (Y : Finset Γ) : ∀ φ ∈ FormsOfLevel₃ Δ ℂ V, (∀ x, φ x ≠ 0 → ∃ δ ∈ Δ, ∃ y ∈ Y, ∃ u ∈ V, x = δ * y * u) →
     ∃ c : Γ → ℂ, (∀ y, c y = 0 ∨ ∃ x, c y = φ x) ∧ φ = ∑ y ∈ Y, c y • ind Δ V y := by
   induction Y using Finset.induction_on with

@@ -57,7 +57,5 @@ instance : SemilatticeSup Ball where
 
 instance instInhabited : Inhabited Ball := ⟨0, 1, one_pos⟩
 
-theorem le_def {B B' : Ball} : B ≤ B' ↔ B.members ≤ B'.members ∧ B'.radius ≤ B.radius := .rfl
-
 end Ball
 end RankTwoForms

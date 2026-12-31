@@ -8,7 +8,6 @@ variable {N : Type} [Hermitian N] {α : Type*}
 @[simp] theorem τ_one : τ (1 : N) = 1 := Hermitian.τ_one
 @[simp] theorem tr_one : tr (1 : N) = 1 := by simp [tr_def]
 @[simp] theorem nrm_one : ‖(1 : N)‖₂ = 1 := by simp [tracialL2Norm]
-theorem rank_le_one (x : N) : rank x ≤ 1 := by simpa using rank_le x
 instance instNontrivial_gaussianModel : Nontrivial N := ⟨1, 0, fun h => by simpa using congrArg τ h⟩
 @[simp] theorem τ_move (g) (x : N) : τ (move g x) = τ x := Hermitian.τ_move g x
 @[simp] theorem tr_move (g) (x : N) : tr (move g x) = tr x := by simp [tr_def]
@@ -74,7 +73,6 @@ instance : MulAction N (Sp N) where
   mul_smul x y A := show im _ = im (x * pr (im _)) from projection_injective (by simp [projection_im_eq_supp, mul_assoc])
 
 theorem smul_def (x : N) (A : Sp N) : x • A = im (x * pr A) := rfl
-theorem smul_im (x y : N) : x • im y = im (x * y) := projection_injective (by simp [smul_def, projection_im_eq_supp])
 @[simp] theorem smul_top (x : N) : x • (⊤ : Sp N) = im x := by simp [smul_def]
 @[simp] theorem smul_bot (x : N) : x • (⊥ : Sp N) = ⊥ := by simp [smul_def]
 @[simp] theorem zero_smul_eq_bot (A : Sp N) : (0 : N) • A = ⊥ := by simp [smul_def]
@@ -113,21 +111,11 @@ theorem rk_smul (x : N) (A : Sp N) : rk (x • A) = exc A (null x) := by
   simp only [h, e, rk_top, Nat.card_unique, Nat.cast_one, rk_null] at this
   rw [smul_def, rk_im, excess_eq_rank_sub_rank_inf₂]; linarith
 
-theorem le_rank_mul (x y : N) : rank x + rank y - 1 ≤ rank (x * y) := by
-  rw [← rk_im (x * y), ← smul_im, rk_smul]; linarith [rk_le_rk_add_excess (im y) (null x), rk_im y, rk_null x]
-
 theorem excess_smul_le₂ (x : N) (A B : Sp N) : exc (x • A) (x • B) ≤ exc A B := by
   rw [exc, ← smul_sup, rk_smul, rk_smul, exc, exc, sup_assoc]
   exact le_of_eq_of_le (by rw [exc, ← sup_sup_distrib_right, sup_assoc]; ring) (excess_sup_right_le A B (null x))
 
 theorem dist_smul_le (x : N) (A B : Sp N) : dist (x • A) (x • B) ≤ dist A B := add_le_add (excess_smul_le₂ ..) (excess_smul_le₂ ..)
 instance : ContinuousConstSMul N (Sp N) := ⟨fun x => (LipschitzWith.mk_one (dist_smul_le x)).continuous⟩
-
-theorem pr_inf_of_commute (h : Commute (pr A) (pr B)) : pr (A ⊓ B) = pr A * pr B := by
-  have l : im (pr A * pr B) ≤ A ⊓ B := le_inf (by grw [im_mul_le, image_projection]) (by grw [h.eq, im_mul_le, image_projection])
-  rw [← im_le.1 l]; exact star_injective (by simp [mul_assoc, le_iff_pr_mul_pr.1 (inf_le_left : A ⊓ B ≤ A), le_iff_pr_mul_pr.1 (inf_le_right : A ⊓ B ≤ B)])
-
-omit [Constants N] in
-theorem rank_of_isUnit (h : IsUnit x) : rank x = 1 := (rank_le_one x).antisymm (by simpa using rank_mul_le_left x ↑h.unit⁻¹)
 
 end GaussianFoundations.Existence

@@ -78,25 +78,6 @@ theorem exists_field {T J : Type} [MeasurableSpace T] (μ : Measure T) [IsProbab
     filter_upwards [sets ⟨_, m.symmDiff m'⟩] with i a
     rw [dist_event, ← Set.preimage_symmDiff, share_fst, Real.dist_eq]; exact (near i _ a :)
 
-theorem exists_action {Ω : Lin} [Tensor Ω] [Complete Ω] (σ : G → SitedFieldEmbedding Ω Ω) : ∃ (F : SubField Ω) (ρ : Action G F.lin),
-    (∀ {ι : Type} [Finite ι] g (X : F.lin.Sub ι), F.incl (ρ g X) = σ g (F.incl X)) ∧
-      ∀ {ι : Type} [Finite ι] {X : Ω.Sub ι}, σ 1 X = X → (∀ g h, σ h (σ g X) = σ (g * h) X) → Continuous (σ · X) → F X := by
-  let C : SubField Ω := ⟨⟨fun X => Continuous (σ · X), by simp [continuous_const], fun h k => by simpa using h.inf k,
-    fun h => by simp only [Hom.map_map]; fun_prop, fun h => by simp only [Hom.map_comap]; fun_prop⟩,
-    fun ι _ => isClosed_of_closure_subset fun X h => continuous_of_uniform_approx_of_continuous fun U m => by
-      obtain ⟨ε, e, l⟩ := Metric.mem_uniformity_dist.1 m
-      obtain ⟨Y, c, d⟩ := Metric.mem_closure_iff.1 h ε e
-      exact ⟨_, c, fun g => l (by simpa)⟩,
-    fun g _ h => by simpa using! (perm g).continuous.comp h⟩
-  obtain ⟨F, m⟩ : ∃ F : SubField Ω, ∀ {ι : Type} [Finite ι] {X : Ω.Sub ι},
-      F X ↔ σ 1 X = X ∧ (∀ g h, σ h (σ g X) = σ (g * h) X) ∧ Continuous (σ · X) :=
-    ⟨.equalizer (σ 1) (.id Ω) ⊓ ((⨅ (g) (h), .equalizer ((σ h).comp (σ g)) (σ (g * h))) ⊓ C), by simp [C]⟩
-  have q {ι : Type} [Finite ι] (X : F.lin.Sub ι) := m.1 (F.incl_mem X)
-  choose ρ e using fun g => F.incl.exists_lift ((σ g).comp F.incl) fun ι _ X => by
-    rw [F.range_incl, m]; simpa [(q X).2.1, mul_assoc] using! (q X).2.2.comp (continuous_const_mul g)
-  exact ⟨F, ⟨ρ, fun X => F.incl.eq_iff.1 ((e 1 X).trans (q X).1), fun g h X => F.incl.eq_iff.1 (by simp only [e, SitedFieldEmbedding.comp_apply, (q X).2.1]),
-    fun X => F.incl.isometry.comp_continuous_iff.1 ((q X).2.2.congr fun g => (e g X).symm)⟩, fun g => e g, fun a b c => m.2 ⟨a, b, c⟩⟩
-
 end Example
 
 end GaussianFoundations.Galois

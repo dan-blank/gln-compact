@@ -101,7 +101,6 @@ theorem dist_toL2 (x y : N) : dist (toL2 x) (toL2 y) = ‖x - y‖₂ := by rw [
 theorem nrm_sub_rev (x y : N) : ‖x - y‖₂ = ‖y - x‖₂ := by rw [← nrm_neg, neg_sub]
 theorem nrm_add_le (x y : N) : ‖x + y‖₂ ≤ ‖x‖₂ + ‖y‖₂ := by simp [← norm_toL2, norm_add_le]
 theorem nrm_sub_le (x y : N) : ‖x - y‖₂ ≤ ‖x‖₂ + ‖y‖₂ := by simp [← norm_toL2, norm_sub_le]
-theorem nrm_triangle (x y z : N) : ‖x - z‖₂ ≤ ‖x - y‖₂ + ‖y - z‖₂ := by simpa using nrm_add_le (x - y) (y - z)
 @[fun_prop] theorem continuous_nrm : Continuous (tracialL2Norm : N → ℝ) := by unfold tracialL2Norm; fun_prop
 
 theorem toL2_injective : Function.Injective (toL2 : N → L2 N) := fun x y h => by simpa [dist_toL2, sub_eq_zero] using dist_eq_zero.2 h
@@ -110,9 +109,6 @@ theorem norm_τ_mul_le (x y : N) : ‖τ (x * y)‖ ≤ ‖x‖₂ * ‖y‖₂ 
   simpa [inner_toL2, norm_toL2] using norm_inner_le_norm (𝕜 := ℂ) (toL2 (star x)) (toL2 y)
 
 theorem abs_tr_mul_le (x y : N) : |tr (x * y)| ≤ ‖x‖₂ * ‖y‖₂ := (Complex.abs_re_le_norm _).trans (norm_τ_mul_le x y)
-
-theorem ext_τ (h : ∀ z, τ (z * x) = τ (z * y)) : x = y :=
-  sub_eq_zero.1 (not_not.1 fun k => (τ_pos k).ne' (by rw [mul_sub, map_sub, h, sub_self]))
 
 theorem exists_extend {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E] (f : N →ₗ[ℂ] E) (h : ∀ x, ‖f x‖ ≤ c * ‖x‖₂) :
     ∃ F : L2 N →L[ℂ] E, ∀ x, F (toL2 x) = f x :=

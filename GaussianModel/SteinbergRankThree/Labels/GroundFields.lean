@@ -47,8 +47,6 @@ instance : HasReadings S.L := Motives.ChargedBitReadingsExist.limit S.Λ.toEquiv
 
 theorem swaps : (Neutral : Class S.L).HasSwaps := S.Λ.hasSwaps_neutral fun _ => O.swaps
 
-theorem separating : HardSubspace₂.Separating (Neutral : Class S.L) := O.separating.stretch S.Λ
-
 end Origin.Stretch
 
 variable [Datum]

@@ -13,10 +13,6 @@ variable [SteinbergRankThree.Datum] {I : Type} {𝒰 : Ultrafilter I} {K : Lin} 
 class IsScaled (V : ValuedPow 𝒰 1 K) : Prop where
   out : Scaled V
 
-variable (𝒰 K) in
-theorem exists_isScaled [Unbounded (𝒰 : Filter I)] : ∃ V : ValuedPow 𝒰 1 K, IsScaled V :=
-  (exists_valuedProd 𝒰 (fun _ => K) (θ := fun _ => 1) (by simp)).imp fun _ h => ⟨fun _ => one_pos, h⟩
-
 variable (𝒰) in
 @[fun_prop] structure Limited (a : I → Bop K) : Prop where
   sites : ∃ S : Set Site, S.Countable ∧ ∀ i, (a i).On S
@@ -55,8 +51,6 @@ variable (V : ValuedPow 𝒰 1 K)
 open Classical in
 def limitBoundedOperator (a : I → Bop K) : Bop V.K := if h : Limited 𝒰 a ∧ ∃ b, Tends V (fun i => Bop.val (a i)) (Bop.val b) then h.2.choose else 0
 
-theorem limitBoundedOperator_of_not (h : ¬Limited 𝒰 a) : limitBoundedOperator V a = 0 := dite_eq_right (h ·.1)
-
 variable [v : IsScaled V]
 
 theorem Limited.tends (h : Limited 𝒰 a) : Tends V (fun i => Bop.val (a i)) (Bop.val (limitBoundedOperator V a)) := by
@@ -70,43 +64,5 @@ theorem Tends.limitBoundedOperator_eq {c} (t : Tends V (fun i => Bop.val (a i)) 
 
 @[simp] theorem limitBoundedOperator_zero : limitBoundedOperator V (fun _ => 0) = 0 := Tends.zero.limitBoundedOperator_eq
 @[simp] theorem limitBoundedOperator_one : limitBoundedOperator V (fun _ => 1) = 1 := Tends.one.limitBoundedOperator_eq
-
-theorem limitBoundedOperator_congr (e : ∀ᶠ i in 𝒰, a i = b i) (h : Limited 𝒰 a := by fun_prop) (k : Limited 𝒰 b := by fun_prop) : limitBoundedOperator V a = limitBoundedOperator V b :=
-  Bop.ext ((h.tends V).unique (k.tends V) (e.mono fun _ => congrArg _))
-
-theorem limitBoundedOperator_add (h : Limited 𝒰 a := by fun_prop) (k : Limited 𝒰 b := by fun_prop) : limitBoundedOperator V (fun i => a i + b i) = limitBoundedOperator V a + limitBoundedOperator V b :=
-  Tends.limitBoundedOperator_eq ((h.tends V).add (k.tends V))
-
-theorem limitBoundedOperator_mul (h : Limited 𝒰 a := by fun_prop) (k : Limited 𝒰 b := by fun_prop) : limitBoundedOperator V (fun i => a i * b i) = limitBoundedOperator V a * limitBoundedOperator V b :=
-  Tends.limitBoundedOperator_eq ((h.tends V).comp (k.tends V))
-
-theorem limitBoundedOperator_sub (h : Limited 𝒰 a := by fun_prop) (k : Limited 𝒰 b := by fun_prop) : limitBoundedOperator V (fun i => a i - b i) = limitBoundedOperator V a - limitBoundedOperator V b := by
-  rw [eq_sub_iff_add_eq, ← limitBoundedOperator_add V]; simp
-
-theorem limitBoundedOperator_sum {α : Type*} (s : Finset α) {a : α → I → Bop K} (h : ∀ j ∈ s, Limited 𝒰 (a j) := by intros; fun_prop) :
-    limitBoundedOperator V (fun i => ∑ j ∈ s, a j i) = ∑ j ∈ s, limitBoundedOperator V (a j) :=
-  Tends.limitBoundedOperator_eq (by simpa only [map_sum] using Tends.sum s fun j m => (h j m).tends V) (.sum s h)
-
-theorem limitBoundedOperator_perm (g : Equiv.Perm Site) (a : I → Bop K) : limitBoundedOperator V (fun i => g • a i) = g • limitBoundedOperator V a := by
-  by_cases h : Limited 𝒰 a
-  · exact Tends.limitBoundedOperator_eq ((h.tends V).perm g)
-  · rw [limitBoundedOperator_of_not V h, limitBoundedOperator_of_not V fun k => h (by simpa using k.perm g⁻¹), smul_zero]
-
-theorem on_limitBoundedOperator (o : ∀ᶠ i in 𝒰, (a i).On S) : (limitBoundedOperator V a).On S := by
-  by_cases h : Limited 𝒰 a
-  exacts [(h.tends V).on o, by simp [limitBoundedOperator_of_not V h]]
-
-theorem norm_limitBoundedOperator_le (l : ∀ᶠ i in 𝒰, ‖a i‖ ≤ r) : ‖limitBoundedOperator V a‖ ≤ r := by
-  have p : 0 ≤ r := let ⟨_, l⟩ := l.exists; (norm_nonneg _).trans l
-  by_cases h : Limited 𝒰 a
-  · exact Bop.norm_le_of_forall p fun t k => (h.tends V).act_le v.1 (l.mono fun _ l => by rw [mul_one]; exact Bop.norm_le_iff.1 (l.trans k.le))
-  · simpa [limitBoundedOperator_of_not V h]
-
-theorem tendsto_len_limitBoundedOperator (s : ℝ) (h : Limited 𝒰 a := by fun_prop) :
-    Tendsto (fun i => len (a i).lattice (ball s)) 𝒰 (𝓝 (len (limitBoundedOperator V a).lattice (ball s))) := by
-  simpa [Bop.lattice] using (h.tends V).tendsto_len v.1 s
-
-theorem limitBoundedOperator_eq_zero_iff (h : Limited 𝒰 a := by fun_prop) : limitBoundedOperator V a = 0 ↔ ∀ s, Tendsto (fun i => len (a i).lattice (ball s)) 𝒰 (𝓝 0) := by
-  rw [← Bop.val_injective.eq_iff]; simpa [Bop.lattice] using (h.tends V).eq_zero_iff v.1
 
 end SteinbergForms.Filling

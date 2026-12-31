@@ -65,25 +65,4 @@ lemma step (A B : PolarisedRepWithAdjoint S L n (kl p))
     exact e2.symm
 end K
 
-theorem key : KeyPolarisedMatching := by
-  intro n p l _ _ L S Ap Bp Al Bl p0 hG hr hj hB
-  refine ⟨fun h => ?_, fun Hs hz => ?_⟩
-  · obtain ⟨k₁, hk₁, e₁⟩ := K.step Ap Bp hG.rat hG.isProjRationalOutside hr hj hG.sur h
-    obtain ⟨h', hst, hσ⟩ := S.lift 0 p0 (S.σ h) (S.mem h) (map_zero _)
-    have hk₂ : S.σ (h * h'⁻¹) = 1 := by rw [map_mul, map_inv, hσ, mul_inv_cancel]
-    obtain ⟨k, hk, ha, hl⟩ := hG.goursat_joint_surjective k₁ (h * h'⁻¹) hk₁ hk₂
-    refine ⟨k, hk, by rw [ha]; exact e₁, ?_⟩
-    rw [hl, hB h h' hst hσ, map_mul, map_inv, inv_mul_cancel_right]
-  · obtain ⟨Z, hZf, hZ⟩ := hz
-    obtain ⟨k₁, hk₁, e₁⟩ := hG.sur Z ⟨1, by simpa using hZf⟩
-    obtain ⟨k, hk, ha, hl⟩ := hG.goursat_joint_surjective k₁ 1 hk₁ (map_one _)
-    have hl1 : Al.Ad k = 1 := by rw [hl, map_one]
-    refine ⟨k, hk, hl1, fun g hs hm => ⟨Equiv.ext fun x => ?_, ?_⟩⟩
-    · have e := congrFun (hZ g hs hm) x
-      simp only [Function.comp_apply] at e
-      rw [Equiv.Perm.mul_apply, Equiv.Perm.mul_apply, ha, congrFun e₁]
-      rw [congrFun e₁]
-      exact e
-    · rw [hl1, mul_one, one_mul]
-      exact (hB g g hs rfl).symm
 end DworkFamily.R

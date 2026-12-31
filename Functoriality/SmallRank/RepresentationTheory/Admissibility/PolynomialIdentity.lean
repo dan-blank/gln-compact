@@ -922,60 +922,6 @@ def symplecticMatrixGroup (n : ℕ) : IwasawaMatrixGroup (Sp n ℝ) (Kre n) wher
       · exact Or.inl x
       · exact absurd (u2 i j x) h
 variable (ι : Type) [Fintype ι] [DecidableEq ι]
-def RealOrthogonalSubgroup : Subgroup (GL ι ℝ) where
-  carrier := {g | g.val * g.valᵀ = 1}
-  one_mem' := by simp
-  mul_mem' := fun {a b} ha hb => by
-    simp only [mem_setOf_eq, Units.val_mul, transpose_mul] at *
-    rw [mul_assoc, ← mul_assoc b.val, hb, one_mul, ha]
-  inv_mem' := fun {a} ha => by
-    simp only [mem_setOf_eq] at *
-    have : (a⁻¹).val = a.valᵀ := by rw [← Matrix.mul_one (a⁻¹).val, ← ha, ← mul_assoc]; simp
-    rw [this, transpose_transpose]; exact mul_eq_one_comm.1 ha
-theorem gl_emb : IsEmbedding (Units.val : GL ι ℝ → Matrix ι ι ℝ) :=
-  Units.isEmbedding_val_mk' (f := Inv.inv) (fun A hA => (continuousAt_matrix_inv A (by
-    rw [Ring.inverse_eq_inv']
-    exact continuousAt_inv₀ ((isUnit_iff_isUnit_det A).1 hA).ne_zero)).continuousWithinAt) fun u => by simp
-def glT (g : GL ι ℝ) : GL ι ℝ := ⟨g.valᵀ, (g⁻¹).valᵀ, by rw [← transpose_mul]; simp, by rw [← transpose_mul]; simp⟩
-def generalLinearMatrixGroup : IwasawaMatrixGroup (GL ι ℝ) (RealOrthogonalSubgroup ι) where
-  ι := ι
-  r := Units.coeHom _
-  emb := gl_emb ι
-  wt := fun i => (Fintype.equivFin ι i : ℕ)
-  tr := fun g => ⟨glT ι g, rfl⟩
-  cpt := by
-    refine (gl_emb ι).isCompact_iff.2 ((isCompact_univ_pi fun _ => isCompact_univ_pi fun _ =>
-      isCompact_Icc (a := (-1 : ℝ)) (b := 1)).of_isClosed_subset ?_ ?_)
-    · have : Units.val '' (RealOrthogonalSubgroup ι : Set (GL ι ℝ)) = {A : Matrix ι ι ℝ | A * Aᵀ = 1} := Set.ext fun A =>
-        ⟨fun ⟨g, a, b⟩ => b ▸ a, fun h => ⟨⟨A, Aᵀ, h, mul_eq_one_comm.1 h⟩, h, rfl⟩⟩
-      rw [this]
-      exact isClosed_eq (continuous_id.matrix_mul continuous_id.matrix_transpose) continuous_const
-    · rintro _ ⟨g, hg, rfl⟩ i - j -
-      have h1 : ∑ l, g.val i l * g.val i l = 1 := by simpa [Matrix.mul_apply] using congrFun (congrFun hg i) i
-      have := Finset.single_le_sum (f := fun l => g.val i l * g.val i l) (fun _ _ => mul_self_nonneg _) (Finset.mem_univ j)
-      exact abs_le.1 (abs_le_one_iff_mul_self_le_one.2 (this.trans h1.le))
-  orth := fun _ h => h
-  iwa := fun g => by
-    let e := Fintype.equivFin ι
-    let h := g.val.submatrix e.symm e.symm
-    have hd : h.det ≠ 0 := by rw [det_submatrix_equiv_self]; exact GeneralLinearGroup.det_ne_zero g
-    have hG : (hᵀ * hᵀᵀ).PosDef := CellEstimates.posDef_of_minor (B := hᵀ⁻¹) (by
-      rw [mul_nonsing_inv _ (by simpa using hd)]; simp)
-    obtain ⟨A, a1, a2⟩ := exists_upperTriangular_cholesky_of_posDef hG
-    have hA : A.det ≠ 0 := fun h0 => by
-      have := congrArg det a2
-      rw [det_mul, h0] at this; simp at this
-    let a : GL ι ℝ := GeneralLinearGroup.mkOfDetNeZero (A.submatrix e e) (by rwa [det_submatrix_equiv_self])
-    refine ⟨g * a, ?_, a⁻¹, by simp, fun i j hij => ?_⟩
-    · refine mul_eq_one_comm.1 ?_
-      have : (g * a).val = (h * A).submatrix e e := by rw [← submatrix_mul_equiv _ _ _ e]; simp [h, a]
-      rw [this, transpose_submatrix, submatrix_mul_equiv, transpose_mul, ← submatrix_one_equiv e, ← a2]
-      simp [Matrix.mul_assoc]
-    · have : A⁻¹ (e i) (e j) ≠ 0 := by simpa [a, inv_submatrix_equiv] using hij
-      rcases lt_trichotomy (e i) (e j) with x | x | x
-      · exact Or.inr (Int.ofNat_lt.2 x)
-      · exact Or.inl (e.injective x)
-      · exact absurd (inv_upper hA a1 _ _ x) this
 variable (W : Type) [Fintype W] [DecidableEq W]
 end LocalHarmonicAnalysis.HarishChandraAdmissibility
 end

@@ -83,8 +83,6 @@ def Lin.Sub.ofModule {ι : Type} : Submodule R (ι → M) ≃o (Lin.ofModule R M
 @[simp] theorem Lin.Sub.mem_ofModule {ι : Type} {X : Submodule R (ι → M)} {x : ι → M} : x ∈ ofModule X ↔ x ∈ X := .rfl
 @[simp] theorem Lin.Sub.mem_ofModule_symm {ι : Type} {X : (Lin.ofModule R M).Sub ι} {x : ι → M} : x ∈ ofModule.symm X ↔ x ∈ X := .rfl
 theorem Lin.Sub.map_ofModule (f : Mat ι κ) (X : Submodule R (ι → M)) : (ofModule X).map f = ofModule (X.map (f.linearMap R)) := rfl
-theorem Lin.Sub.comap_ofModule (f : Mat ι κ) (X : Submodule R (κ → M)) : (ofModule X).comap f = ofModule (X.comap (f.linearMap R)) := rfl
-
 end Module
 
 namespace Class

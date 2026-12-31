@@ -60,12 +60,8 @@ def proj : Adele K →+* Away S where
 
 theorem adele_proj (z : Adele K) : adele (proj S z) = adele (1 : Away S) * z := rfl
 @[simp] theorem proj_adele (x : Away S) : proj S (adele x) = x := adele_injective (by rw [adele_proj, ← map_mul, one_mul])
-theorem proj_surjective : Function.Surjective (proj S) := fun _ => ⟨_, proj_adele _⟩
 @[simp] theorem arch_proj (z : Adele K) : arch (adele (proj S z)) = arch z := by simp [adele_proj, adele_one]
 theorem ev_proj (h : w ∉ S) (z : Adele K) : ev w (adele (proj S z)) = ev w z := by simp [adele_proj, adele_one, ev_idem h]
-
-theorem proj_adeleAt (h : v ∈ S) (x) : proj S (adeleAt v x) = 0 :=
-  ext (by simp) fun w k => by simp [ev_proj k, ev_adeleAt_ne (ne_of_mem_of_not_mem h k).symm]
 
 def inf : Away S →+* mixedEmbedding.mixedSpace K :=
   { (arch (K := K)).toNonUnitalRingHom.comp adele with map_one' := show arch (adele 1) = 1 by simp [adele_one] }
@@ -73,8 +69,6 @@ def inf : Away S →+* mixedEmbedding.mixedSpace K :=
 def fin (w : Place K) (h : w ∉ S) : Away S →+* w.adicCompletion K :=
   { (ev w).toNonUnitalRingHom.comp adele with map_one' := ev_idem h }
 
-theorem inf_apply (x : Away S) : inf x = arch (adele x) := rfl
-theorem fin_apply (h : w ∉ S) (x : Away S) : fin w h x = ev w (adele x) := rfl
 @[simp] theorem inf_proj (z : Adele K) : inf (proj S z) = arch z := arch_proj z
 @[simp] theorem fin_proj (h : w ∉ S) (z : Adele K) : fin w h (proj S z) = ev w z := ev_proj h z
 
@@ -127,7 +121,6 @@ def restrict (h : S ⊆ T) : Away S →ₐ[K] Away T where
   map_one' := show proj T (adele 1) = 1 by simpa using proj_adele_proj h 1
   commutes' _ := proj_adele_proj h _
 
-theorem restrict_apply (h : S ⊆ T) (x) : restrict h x = proj T (adele x) := rfl
 @[simp] theorem restrict_proj (h : S ⊆ T) (z) : restrict h (proj S z) = proj T z := proj_adele_proj h z
 @[fun_prop] theorem continuous_restrict (h : S ⊆ T) : Continuous (restrict h) := continuous_proj.comp continuous_adele
 
@@ -136,8 +129,6 @@ def idele : (Away S)ˣ →* Idele K :=
     by_cases h : w ∈ S
     · simp [ev_adele h, ev_idem_of_mem h]
     · simp [ev_idem h]⟩
-
-theorem val_idele (z : (Away S)ˣ) : (idele z).1 = adele z.1 + (1 - idem S) := rfl
 
 @[fun_prop] theorem continuous_idele : Continuous (idele (S := S)) := Units.continuous_map (continuous_adele.add continuous_const)
 

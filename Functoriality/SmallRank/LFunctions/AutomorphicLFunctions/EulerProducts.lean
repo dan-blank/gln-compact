@@ -88,21 +88,4 @@ theorem ord_le {L : ℂ → ℂ} {w} (h : ∃ c > 0, ∀ᶠ s in 𝓝[≠] w, c 
   rw [norm_zero] at this
   obtain ⟨s, a, b⟩ := (h.and (this.eventually (gt_mem_nhds c0))).exists
   exact a.not_gt b
-theorem ord_nonneg {N Q : ℂ → ℂ} (hN : Differentiable ℂ N) (hQ : Differentiable ℂ Q) {w} (h : Q w ≠ 0) :
-    0 ≤ meromorphicOrderAt (fun s => N s / Q s) w :=
-  ((hN.analyticAt w).div (hQ.analyticAt w) h).meromorphicOrderAt_nonneg
-theorem ord_zero {N : ℂ → ℂ} (hN : Differentiable ℂ N) (h : N 0 = 0) :
-    0 ≤ meromorphicOrderAt (fun s => N s / (s * (s - 1))) 0 := by
-  have d : Differentiable ℂ (dslope N 0) := differentiableOn_univ.1
-    ((differentiableOn_dslope (c := 0) univ_mem).2 hN.differentiableOn)
-  rw [meromorphicOrderAt_congr (f₂ := fun s => dslope N 0 s / (s - 1))]
-  · exact ord_nonneg d (by fun_prop) (by simp)
-  · filter_upwards [self_mem_nhdsWithin] with s hs
-    rw [dslope_of_ne _ hs, slope_def_field, h, div_div]; simp
-theorem ord_one {N : ℂ → ℂ} (hN : Differentiable ℂ N) (h : N 1 ≠ 0) :
-    meromorphicOrderAt (fun s => N s / (s * (s - 1))) 1 < 0 := by
-  rw [(meromorphicOrderAt_eq_int_iff (n := -1) (mero_div hN (by fun_prop) 1)).2
-    ⟨fun s => N s / s, (hN.analyticAt 1).div analyticAt_id one_ne_zero, by simpa using h,
-      .of_forall fun s => by simp [div_eq_mul_inv]; ring⟩]
-  exact_mod_cast (by norm_num : (-1 : ℤ) < 0)
 end AutomorphicRepresentationsGL.EulerProductAnalysis

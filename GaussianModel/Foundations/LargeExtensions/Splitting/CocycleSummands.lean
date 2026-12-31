@@ -83,13 +83,6 @@ theorem off : On b.Tᶜ (a.u W) := On.compl (a.on W) h.disjoint.symm
 theorem rk_eq : rk c.E = rk (a.u W) := h.eq ▸ b.av.rk_eq h.off
 end
 
-theorem inf_le (v : MeasurableSet V) (v' : MeasurableSet V') (l : ∀ x ∈ V, ∀ y ∈ V', x * y⁻¹ ∈ W) : a.u V ⊓ b.u V' ≤ σ.j c.E := by
-  have p : (a.joint b h.disjoint).map Prod.fst = b.u := Label.prod_fst ..
-  have q : (a.joint b h.disjoint).map Prod.snd = a.u := Label.prod_snd ..
-  rw [h.eq, a.av_event_eq_joint b h.disjoint h.measurable, ← p, ← q, Label.map_apply _ v, Label.map_apply _ v',
-    ← Label.inter _ (measurable_snd v) (measurable_fst v')]
-  exact Label.mono _ (h.measurable.preimage (by fun_prop)) fun p m => l _ m.1 _ m.2
-
 end Summand
 end Leg
 end GaussianFoundations.Splitting

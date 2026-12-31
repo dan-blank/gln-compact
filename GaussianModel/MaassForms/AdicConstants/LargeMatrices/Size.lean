@@ -121,8 +121,6 @@ theorem submatrix (h : SizeLe a D) (e : ∀ i, μ i → ι i) (f : ∀ i, ν i �
 
 theorem transpose (h : SizeLe a D) : SizeLe (fun i => (a i)ᵀ) D := h.of_entries (.of_forall fun _ _ _ => .inr ⟨_, _, rfl⟩)
 
-theorem of_zero_one (h : ∀ i u u', a i u u' = 0 ∨ a i u u' = 1) : SizeLe a 0 := (Below.of_zero_one h).sizeLe
-
 @[simp] theorem zero : SizeLe (fun i => (0 : Matrix (ι i) (κ i) K)) D := Below.zero.sizeLe
 
 @[simp] theorem one [∀ i, DecidableEq (ι i)] : SizeLe (fun i => (1 : Matrix (ι i) (ι i) K)) 0 := Below.one.sizeLe

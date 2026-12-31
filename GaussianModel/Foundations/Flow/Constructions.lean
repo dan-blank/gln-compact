@@ -149,7 +149,6 @@ def inr : G →ₜ* prod G := .inr (Multiplicative ℝ) G
 
 variable {G}
 
-theorem prod_pos (z : prod G) : (prod G).pos z = (prodEquiv G z).1.toAdd := rfl
 @[simp] theorem prodEquiv_real (t : ℝ) : prodEquiv G ((prod G).real t) = (.ofAdd t, 1) := rfl
 @[simp] theorem pos_inr (g : G) : (prod G).pos (inr G g) = 0 := rfl
 @[simp] theorem snd_inr (g : G) : snd G (inr G g) = g := rfl

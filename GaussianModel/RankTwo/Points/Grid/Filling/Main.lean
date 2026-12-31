@@ -35,14 +35,6 @@ theorem one (h : BlocksFill G V) : ∀ γ > 0, ∀ᶠ j : ℕ in atTop, ∀ᶠ r
     G.FillsRow (V (skew δ r) ^ j) (j * δ) (γ * (j * δ)) (γ / 2 * (j * δ)) ∧ G.swap.FillsRow (V (skew δ r).mirror ^ j) (j * δ) (γ * (j * δ)) (γ / 2 * (j * δ)) :=
   fun γ p => (h.one_turn γ p).mono fun _ h => h.mono fun _ h δ d l => by simpa only [Member.turn_zero] using h δ d l 0
 
-theorem small (h : BlocksFill G V) (R : ℝ) : ∀ η > 0, ∀ᶠ m in smallSkew, ∀ j : ℕ, j * m.1 ≤ R →
-    G.FillsRow (V (skew m.1 m.2) ^ j) (j * m.1) (2 * η) η ∧ G.swap.FillsRow (V (skew m.1 m.2).mirror ^ j) (j * m.1) (2 * η) η :=
-  fun η p => (h.small_turn R η p).mono fun _ h => by simpa only [Member.turn_zero] using h 0
-
-theorem both (h : BlocksFill G V) (R : ℝ) : ∀ η > 0, ∃ s ∈ smallSkew, ∀ m ∈ s, ∀ m' ∈ s, ∀ j k : ℕ, j * m.1 ≤ R → k * m'.1 ≤ R →
-    G.Fills (V (skew m.1 m.2).mirror ^ j * V (skew m'.1 m'.2) ^ k) (j * m.1) (k * m'.1) η :=
-  fun η p => (h.both_turn R η p).imp fun _ => .imp_right fun h m a m' b => by simpa only [Member.turn_zero] using h m a m' b 0 0
-
 end Grid.BlocksFill
 
 theorem Grid.typical_blocksFill {Y : Coordinate W} (u : Line.UnitDegree Y.toRules) (rate : HasRate Y.toRules) :

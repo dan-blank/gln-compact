@@ -3,7 +3,7 @@ import Functoriality.SmallRank.AutomorphicForms.ThetaSeries.HeightFunction
 import Functoriality.SmallRank.AutomorphicForms.CuspFormSeparation.NormOneProjection
 import Functoriality.SmallRank.AutomorphicForms.PoincareSeries.LatticeSums
 import Functoriality.SmallRank.Heights.RationalPoints.BoundedHeightCount
-import Functoriality.SmallRank.Statements.SymplecticTransfer.ReducedHypotheses
+import Functoriality.SmallRank.Statements.SymplecticTransfer.PrimitiveLocalStatements
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
 open scoped ENNReal NNReal

@@ -84,37 +84,6 @@ theorem R.conj (dm : ∀ x y, dg (x * y) = dg y * dg x) (dr : ∀ b, dg (ρ b) =
     simp only [map_inv] at this ⊢
     convert this using 2 <;> group
 
-noncomputable def eqv (D : Γ → Γ) (k : Γ → H) (r : ∀ γ, R ρ dg φ Ψ γ (D γ) (k γ)) : P Γ ≃ Γ :=
-  Equiv.ofBijective (fun p => p.1.1 * D p.1.2) (by
-    have key : ∀ p : P Γ, (star (p.1.1 * D p.1.2))⁻¹ * (p.1.1 * D p.1.2) = p.1.2 := fun p => by
-      rw [← (r _).tw _ p.2.2]
-      nth_rw 1 [(r _).tw _ p.2.2]
-      rw [star_mul, p.2.1]; group
-    refine ⟨fun p q h => ?_, fun δ => ?_⟩
-    · have h' : p.1.1 * D p.1.2 = q.1.1 * D q.1.2 := h
-      have e : p.1.2 = q.1.2 := by rw [← key p, ← key q, h']
-      rw [e] at h'
-      exact Subtype.ext (Prod.ext (mul_right_cancel h') e)
-    · set γ := (star δ)⁻¹ * δ with hγ
-      have h1 : star γ * δ * γ = δ := by simp [hγ, star_mul, mul_assoc]
-      have h2 := (r γ).tw δ h1
-      have h3 := (r γ).c1 γ rfl
-      have h4 : star δ = δ * γ⁻¹ := by
-        have : star δ * γ = δ := by simp [hγ]
-        rw [eq_mul_inv_iff_mul_eq, this]
-      have h5 : star (D γ) = δ * D γ * γ⁻¹ * δ⁻¹ := by rw [← h2]; group
-      have h6 : star γ = δ * γ⁻¹ * δ⁻¹ := by rw [eq_mul_inv_iff_mul_eq, eq_mul_inv_iff_mul_eq, h1]
-      refine ⟨⟨(δ * (D γ)⁻¹, γ), ?_, ?_⟩, by simp⟩
-      · simp only [star_mul, star_inv, h4, h5]
-        calc _ = δ * ((γ * D γ) * (D γ)⁻¹ * (D γ)⁻¹ * γ⁻¹) := by group
-          _ = δ * (D γ * γ * (D γ)⁻¹ * (D γ)⁻¹ * γ⁻¹) := by rw [h3]
-          _ = δ * (D γ * γ * (D γ)⁻¹ * (γ * D γ)⁻¹) := by group
-          _ = δ * ((γ * D γ) * (D γ)⁻¹ * (D γ * γ)⁻¹) := by rw [h3]
-          _ = _ := by group
-      · simp only [h6]
-        calc _ = δ * (D γ * γ)⁻¹ * γ := by group
-          _ = _ := by rw [← h3]; group)
-
 end
 end UnitaryTraceComparison.G1
 end

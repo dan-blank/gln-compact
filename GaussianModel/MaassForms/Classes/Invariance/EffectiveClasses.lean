@@ -44,8 +44,6 @@ namespace Effective
 
 theorem add (h : Effective ξ) (h' : Effective η) : Effective (ξ + η) := (Eventually.and h h').mono fun _ h => by simpa using add_nonneg h.1 h.2
 
-theorem smul (h : Effective ξ) (p : 0 ≤ t) : Effective (t • ξ) := Eventually.mono h fun _ h => by simpa using smul_nonneg p h
-
 theorem up (h : Effective ξ) : ∀ᶠ k in 𝓕.slow, Effective (𝓕.up k ξ) := by
   obtain ⟨X, Y, x, y, rfl⟩ := exists_cls_sub_cls ξ
   filter_upwards [((effective_iff_precedes x y).1 h).slow, up_cls x, up_cls y, x.slow, y.slow] with k h a b x y

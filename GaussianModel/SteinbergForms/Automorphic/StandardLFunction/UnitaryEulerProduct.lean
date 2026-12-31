@@ -21,9 +21,6 @@ theorem norm_traces (x) : ‖traces S α x‖ ≤ n := by
   unfold traces; split_ifs with k
   exacts [by simp, (norm_sum_le ..).trans (by simp [h _ k])]
 
-theorem summable_traces (l : 1 < s.re) : Summable fun x => traces S α x / (x.2 : ℕ) / (size x : ℂ) ^ s :=
-  (summable_term (norm_traces h) l).congr fun _ => (div_div ..).symm
-
 theorem hasProd_euler (l : 1 < s.re) : HasProd (fun v : {v // v ∉ S} => ∏ i, (1 - α v i * (pnorm v.1 : ℂ) ^ (-s))⁻¹) (euler S α s) := by
   let z (i v) := if v ∈ S then 0 else α v i
   have b (i v) : ‖z i v‖ ≤ 1 := by by_cases k : v ∈ S <;> simp [z, k, h]

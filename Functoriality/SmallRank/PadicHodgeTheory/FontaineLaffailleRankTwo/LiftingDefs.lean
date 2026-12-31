@@ -53,5 +53,4 @@ structure Pass : Prop where
   one : QuaternionJacquetLanglands.One
   ex : QuaternionJacquetLanglands.ExQ
 def Lift1Of : Prop := UnramifiedLiftingFiniteness → UnitaryTwoGaloisRepresentations → Pass → UnramifiedLiftingStep
-def FinUOf : Prop := UnramifiedLiftingFiniteness → UnitaryTwoGaloisRepresentations → Pass → KhareWintenbergerLifts.T.FinitenessInCharacteristicL
 end TotallyRealModularity.FontaineLaffaille

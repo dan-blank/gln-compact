@@ -2,7 +2,7 @@ import Functoriality.SmallRank.AutomorphicForms.ConstantTerms.HeckeActionStateme
 import Functoriality.SmallRank.AutomorphicForms.ConstantTerms.TranslationAnnihilators
 import Functoriality.SmallRank.Analysis.ExponentialPolynomials.ShiftEquations
 import Functoriality.SmallRank.AutomorphicForms.ConstantTerms.WhittakerExpansion
-import Functoriality.SmallRank.AutomorphicForms.ConstantTerms.GramComparison
+import Functoriality.SmallRank.Lattices.HeckeHeights.Statement
 section
 
 namespace CellEstimates.MirabolicSeriesAndConstantTerms

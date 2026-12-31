@@ -33,10 +33,3 @@ theorem Good.mono {d : K} {H : ℝ} (h1 : Good d H 1 1) {n m : ℕ} {α : K} (h 
 
 end DedekindConjecture.SixExponentials₂
 end
-section
-open Complex
-namespace DedekindConjecture
-def PrimePow : Prop := ∀ s : ℂ, s.im ≠ 0 → ∀ P : Set ℕ, P.Infinite → (∀ p ∈ P, p.Prime) →
-  ∃ p ∈ P, ¬ IsAlgebraic ℚ ((p : ℂ) ^ (-s))
-end DedekindConjecture
-end

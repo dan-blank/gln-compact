@@ -160,15 +160,6 @@ theorem mul_len_le (i : Z ≤ X) (z : Lies Tᶜ Z := by sites) : r * len Z Y ≤
   rw [smul_sup_eq, len_sup_eq _ _ _ ((h.pencil.of_le i).within.sup h.isPencil.within)] at a
   linear_combination h.eq + a - r * b
 
-theorem len_le_of_general (i : G ≤ S) (k : rk (span G) ≤ r) (e : hallLen T S r X J ≤ len (G • X) J + ε) (g : Lies (T ∪ Q) G) (x : Lies Qᶜ X := by sites)
-    (j : Lies Qᶜ J := by sites) : len (S • Y) (G • Y ⊔ J) ≤ ε := by
-  have y := h.off; have y' := h.lies x (Lies.inr j); have ⟨_, _, s, o⟩ := h.pencil
-  have l : G • Y ≤ S • Y := smul_le_left i
-  have := len_nonneg X Y
-  grw [len_triangle _ _ _ (Within.rfl.smul h.within) (l.trans_within h.isPencil.within), len_smul_right _ _ _ h.within, fibreRank_le, k, ← h.eq,
-    len_eq_of_le_left l _ h.isPencil.within] at e
-  linarith
-
 end IsHallMin
 
 end RankTwoForms.ValuedField

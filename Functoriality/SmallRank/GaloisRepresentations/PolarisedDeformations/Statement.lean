@@ -985,8 +985,6 @@ lemma e_mul (g h : G) : D.e (g * h) = D.e g * D.e h :=
   D.ι.injective (by rw [map_mul, D.e_eq, D.e_eq, D.e_eq, integralCyclotomicChar_mul, map_mul])
 lemma e_one : D.e 1 = 1 := D.ι.injective (by rw [map_one, D.e_eq, integralCyclotomicChar_one, map_one])
 lemma e_inv (g : G) : D.e g * D.e g⁻¹ = 1 := by rw [← e_mul, mul_inv_cancel, e_one]
-lemma e_ne (g : G) : D.e g ≠ 0 := fun h0 => by simpa [h0] using e_inv D g
-
 variable (hR : Res F L T E ρb)
 include hR
 

@@ -13,7 +13,6 @@ def LocInt {κ : Type} (v : Pl F) (x : κ → F) : Prop := ∀ j, CellEstimates.
 def Prim (v : Pl F) (R : Rows F n) : Prop := ∀ y, LocInt v (y ᵥ* R) ↔ LocInt v y
 def RowsHeight (R : Rows F n) : ℝ :=
   ∏ w : InfinitePlace F, ⨆ σ : Fin n → Fin n ⊕ Fin n, w (R.submatrix id σ).det
-theorem hH_eq_HR_toRows (g : Mat n F) : hH g = RowsHeight g.toRows₂ := rfl
 def Red (C : ℝ) (R : Rows F n) : Prop := 1 ≤ C * RowsHeight R ∧ ∀ w : InfinitePlace F,
   (∀ i j, w (R i j) ≤ C * RowsHeight R) ∧ ∀ u : Fin n → ℝ, ‖u‖ ≤ C * ‖u ᵥ* R.map (re w)‖
 def HasBoundedIndex (e : ℕ) (R : Rows F n) : Prop :=
@@ -22,12 +21,6 @@ def HasBoundedIndex (e : ℕ) (R : Rows F n) : Prop :=
 def StCore (F : Type) [Field F] [NumberField F] [IsTotallyReal F] (n : ℕ) : Prop :=
   ∃ (e : ℕ) (C : ℝ), 1 ≤ e ∧ 0 ≤ C ∧ ∀ R : Rows F n, (∀ y, y ᵥ* R = 0 → y = 0) →
     ∃ a : GL (Fin n) F, HasBoundedIndex e (a.val * R) ∧ Red C (a.val * R)
-def StClasses (F : Type) [Field F] [NumberField F] [IsTotallyReal F] (S0 : Finset (Pl F))
-    (n : ℕ) : Prop :=
-  ∀ e : ℕ, 1 ≤ e → ∃ (ι : Type) (_ : Finite ι) (δ : ι → GL (Fin n) F)
-    (cls : ι → Pl F → GL (Fin n) F), (∀ i, {v | cls i v ≠ 1}.Finite) ∧
-    (∀ i, ∀ v ∈ S0, cls i v = 1) ∧ ∀ R : Rows F n, HasBoundedIndex e R →
-      ∃ i, ∀ v, Prim v ((cls i v).valᵀ * ((δ i).val * R))
 def StFrame (F : Type) [Field F] [NumberField F] [IsTotallyReal F] (n : ℕ) : Prop :=
   ∀ g ∈ Sp n F, ∀ (c : GL (Fin n) F) (v : Pl F), Prim v (c.valᵀ * g.toRows₂) →
     ∃ (b : Matrix (Fin n) (Fin n) F) (k : Mat n F), b.IsSymm ∧ InLocalMaxCompactSp (k.map (toV v)) ∧

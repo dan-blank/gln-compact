@@ -35,15 +35,6 @@ theorem Apart.lead_sup (h : Apart I J) (t : ℝ) : lead t (I ⊔ J) = lead t I �
   rw [lead_twist, lead_sup_ball _ (by linarith), lead_sup_ball _ (by linarith)] at this
   exact (lead_mono (by linarith) le_rfl).trans (this.trans (by gcongr))
 
-theorem Apart.lead_inf_pow (h : Apart I Y) (t : ℝ) : lead t (Y ⊓ I.pow ι) = lead t Y ⊓ (lead t I).pow ι := by
-  refine le_antisymm (by simpa using lead_inf_le t Y (I.pow ι)) ?_
-  have := inf_le_lead_smul (I := I ⊓ ball t) (Y := Y ⊓ ball t) t t
-  grw [le_inf (smul_le_smul_of_apart (I := I ⊓ ball t) (Y := Y ⊓ ball t) inf_le_right inf_le_left) (smul_le_smul_of_apart inf_le_left inf_le_right),
-    ball_smul, smul_ball_eq, ← Lax.map_pow, ← Hom.map_inf, lead_twist] at this
-  simpa using this
-
-theorem Apart.lead_inf (h : Apart I J) (t : ℝ) : lead t (I ⊓ J) = lead t I ⊓ lead t J := by simpa using h.symm.lead_inf_pow t
-
 private theorem increment {k : Lin} [Tensor k] {A A' : k.Sub κ} (B : k.Sub ι) (L : k.Sub (κ × ι)) (l : A ≤ A') (h : Indep A B) (h' : Indep A' B) :
     (A'.tens B ≤ L → (rk A' - rk A) * rk B ≤ rk (L ⊓ A'.left ι) - rk (L ⊓ A.left ι)) ∧
     (L ≤ A.left ι ⊔ B.right κ → rk (L ⊓ A'.left ι) - rk (L ⊓ A.left ι) ≤ (rk A' - rk A) * rk B) := by

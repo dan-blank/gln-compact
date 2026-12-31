@@ -25,17 +25,6 @@ theorem len_obj (h : IsSections ν F Φ) (X : P) : len (Φ.obj X) = nuPlus ν (F
 theorem len_of_positive (h : IsSections ν F Φ) (p : NuPositive ν (F.obj X)) : len (Φ.obj X) = ν (F.obj X) :=
   (h.len_obj X).trans (h.euler.plus_of_positive p)
 
-theorem len_kernel (h : IsSections ν F Φ) (f : X ⟶ Y) : len (kernel (Φ.map f)) = nuPlus ν (kernel (F.map f)) := by
-  rw [RamanujanBound.len_kernel, h.len_obj, h.rank_map, sub_sub_cancel]
-
-theorem rank_of_positive (h : IsSections ν F Φ) (f : X ⟶ Y) (p : NuPositive ν (F.obj X)) :
-    rank (Φ.map f) = ν (image (F.map f)) - nuMinus ν (kernel (F.map f)) := by
-  rw [h.rank_map, h.euler.plus_of_positive p, nuMinus, h.euler.additive.kernel]; ring
-
-theorem len_cokernel (h : IsSections ν F Φ) (f : X ⟶ Y) (p : NuPositive ν (F.obj X)) (q : NuPositive ν (F.obj Y)) :
-    len (cokernel (Φ.map f)) = ν (cokernel (F.map f)) + nuMinus ν (kernel (F.map f)) := by
-  rw [RamanujanBound.len_cokernel, h.rank_of_positive f p, h.len_of_positive q, h.euler.additive.cokernel]; ring
-
 theorem mono (h : IsSections ν F Ψ) (f : X ⟶ Y) [Mono (F.map f)] : Mono (Ψ.map f) := by
   rw [mono_iff_rank, h.rank_map, h.len_obj, h.euler.plus_of_isZero (isZero_kernel_of_mono _), sub_zero]
 
@@ -52,18 +41,6 @@ theorem exact (h : IsSections ν F Ψ) {S : ShortComplex P} (e : (S.map F).Exact
   rw [rank_of_mono (Ψ.map S.f), h.rank_map, h.len_obj, h.len_obj,
     h.euler.plus_congr (X := F.obj S.X₁) (Y := kernel (F.map S.g)) (e.fIsKernel.conePointUniqueUpToIso (limit.isLimit _))]
   linarith
-
-theorem shortExact (h : IsSections ν F Ψ) {S : ShortComplex P} (e : (S.map F).ShortExact) (p : NuPositive ν (F.obj S.X₁)) :
-    (S.map Ψ).ShortExact := by
-  have : Mono (F.map S.f) := e.mono_f
-  have : Epi (F.map S.g) := e.epi_g
-  refine shortExact_of_mono (h.exact e.exact) (h.mono S.f) (?_ : len (Ψ.obj S.X₂) = len (Ψ.obj S.X₁) + len (Ψ.obj S.X₃))
-  simp only [h.len_obj]
-  refine le_antisymm (h.euler.plus_le_add e) ?_
-  have a : ν (F.obj S.X₂) = ν (F.obj S.X₁) + ν (F.obj S.X₃) := h.euler.additive _ e
-  have b := h.euler.minus_le_of_epi (F.map S.g)
-  rw [nuMinus, nuMinus] at b
-  linarith [h.euler.plus_of_positive p]
 
 end IsSections
 

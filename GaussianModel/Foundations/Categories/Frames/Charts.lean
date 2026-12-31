@@ -105,9 +105,6 @@ variable {σ} {Y Y' : ∀ k, SumSubobject W (Fin k × κ)}
 theorem Carries.trans {c' c'' : Chart L W} (h : Carries σ c c') (k : Carries σ c' c'') : Carries σ c c'' :=
   ⟨fun r => k.regular (h.regular r), fun s r => k.holds s (h.holds s r)⟩
 
-theorem Carries.reads {c' : Chart L W} (h : Carries σ c c') : Reads σ c F Y → Reads σ c' F Y := by
-  rintro ⟨_, ⟨f, s⟩, r⟩; exact ⟨_, .mk f s, h.holds s r⟩
-
 theorem Reads.const (s : Sat X ⊤) (k : C (c X)) (o : On σ.sitesᶜ (c X)) : Reads σ c X fun _ => X.right _ :=
   ⟨_, .of_sat s, σ.dom_const k o, by simp [σ.Γ_const _ k o]⟩
 

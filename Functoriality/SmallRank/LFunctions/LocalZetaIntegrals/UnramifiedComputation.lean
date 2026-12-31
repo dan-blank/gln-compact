@@ -127,56 +127,6 @@ theorem sat_unique {𝔣 : Fam n v} {χ χ'} (h : 𝔣.IsSat χ) (h' : 𝔣.IsSa
   obtain ⟨x, hx⟩ := have := (𝔣.δ i).irr.1; exists_ne (0 : (𝔣.δ i).V)
   have := LinearMap.congr_fun ((h i g d).symm.trans (h' i g d)) x
   exact smul_left_injective ℂ hx (by simpa using this)
-theorem unramifiedIntertwiningFormula_of_gindikinKarpelevich {M : Mp n v ψ} (hc : Continuous ψ) (hS : SecAll M) (𝔣 : Fam n v) (hA : InAdm 𝔣)
-    (hG : GindikinKarpelevichFactorisation M 𝔣) : UnramifiedIntertwiningFormula M 𝔣 := by
-  intro hg χ hχ du
-  obtain ⟨X, hX⟩ := hG hg χ hχ du
-  obtain ⟨χ', h1, h2⟩ := ((hS.2.1 hg.1).2 𝔣 hg.2 hA).1
-  obtain rfl := sat_unique hχ h1
-  refine ⟨max X 1, fun z hz W f f' a1 a2 a3 x a => ?_⟩
-  have H := hX z (fun i => (le_max_left _ _).trans_lt (hz i)) W f f' a1 a2 a3 x a
-  intro y
-  have q1 := one_lt_residueCard₇ v
-  have q0 : (qv v : ℂ) ≠ 0 := Complex.ofReal_ne_zero.2 (residueCard_ne_zero₄ v)
-  have ny : ∀ i, ‖y i‖ < qv v ^ (-1 : ℝ) ∧ y i ≠ 0 := fun i => by
-    have := (le_max_right _ _).trans_lt (hz (𝔣.β.blk i))
-    have e : ‖y i‖ = qv v ^ (-((if du then -1 else 1) * (z (𝔣.β.blk i)).re)) := by
-      cases du <;>
-        simp [y, Fam.y, h2, Complex.norm_cpow_eq_rpow_re_of_pos (residueCard_pos₃ v), Real.rpow_neg (residueCard_pos₃ v).le]
-    exact ⟨e ▸ Real.rpow_lt_rpow_of_exponent_lt q1 (by linarith),
-      norm_pos_iff.1 (e ▸ Real.rpow_pos_of_pos (residueCard_pos₃ v) _)⟩
-  choose s hs using fun i => q_surj q1 (ny i).2
-  have H := H (fun i => -s i) (by simpa using hs)
-  have mp := (mp2 (Fv F v) (localFieldHaar v) (qv v) ψ q1 (fun b => exists_norm_zpow)
-    (fun j => ⟨_, by rw [norm_unif_zpow v (-j), neg_neg]⟩) (fun j => by
-      have : Metric.closedBall (0 : Fv F v) (qv v ^ j) = {x | ‖x‖ ≤ qv v ^ j} := by ext; simp
-      rw [this, Measure.real, localVolume_ball, ENNReal.toReal_ofReal (zpow_pos (residueCard_pos₃ v) _).le])
-    hg.1.1 hc hg.1.2.1 (by
-      obtain ⟨b, h1, h2⟩ := hg.1.2.2
-      exact ⟨b, h1.antisymm ((one_lt_norm_iff b).1 (not_le.1 fun h => h2 (hg.1.2.1 b h))), h2⟩)).2.2.2
-  have e : ∀ i, ((1 : ℂ) - (qv v : ℂ) ^ (-(2 * -s i)))⁻¹ / (1 - (qv v : ℂ) ^ (-(1 + 2 * -s i)))⁻¹ =
-      (1 - y i * y i / qv v) / (1 - y i * y i) := fun i => by
-    rw [show -(1 + 2 * -s i) = s i + s i - 1 by ring, show -(2 * -s i) = s i + s i by ring,
-      Complex.cpow_sub _ _ q0, Complex.cpow_add _ _ q0, hs, Complex.cpow_one, inv_div_inv]
-  have r : ∀ i, 1 / 2 < (-s i).re := fun i => by
-    have := (ny i).1
-    rw [← hs, Complex.norm_cpow_eq_rpow_re_of_pos (residueCard_pos₃ v), Real.rpow_lt_rpow_left_iff q1] at this
-    simp only [Complex.neg_re]; linarith
-  simp only [fun i => (mp _ (r i)).2, e] at H
-  have n1 : ∀ i j, 1 - y i * y j ≠ 0 := fun i j h => by
-    have l : ∀ i, ‖y i‖ < 1 := fun i => (ny i).1.trans (Real.rpow_lt_one_of_one_lt_of_neg q1 (by simp))
-    have := mul_lt_one_of_nonneg_of_lt_one_left (norm_nonneg _) (l i) (l j).le
-    rw [← norm_mul, ← sub_eq_zero.1 h] at this
-    simp at this
-  rw [H, ← mul_assoc]
-  congr 1
-  simp only [iSym, ← Finset.prod_mul_distrib]
-  refine Finset.prod_congr rfl fun i _ => ?_
-  change _ * ((∏ j ∈ Finset.Ioi i, (1 - y i * y j / qv v) / (1 - y i * y j)) * _) = _
-  rw [mul_comm (∏ j ∈ Finset.Ioi i, _), ← Finset.prod_insert (f := fun j =>
-    (1 - y i * y j / qv v) / (1 - y i * y j)) Finset.notMem_Ioi_self, Finset.Ioi_insert,
-    ← Finset.prod_mul_distrib]
-  exact Finset.prod_congr rfl fun j _ => by rw [mul_one, mul_div_cancel₀ _ (n1 i j), div_eq_mul_inv]
 end SymplecticTransfer.LC
 end
 end
@@ -187,66 +137,6 @@ noncomputable section
 namespace SymplecticTransfer.LC
 open AdelicSymplecticBasics
 variable {F : Type} [Field F] [NumberField F] {n : ℕ} {v : Pl F} {ψ : AddChar (Fv F v) Circle}
-theorem term_sph {M : Mp n v ψ} (h : SectionIntegrandEquivariance M) {W' f} (hf : IsSph M W' f) (Φ : SchwartzBruhatSpace n v)
-    (W : Sp n (Fv F v) → ℂ) (μ) (k : M.K') :
-    (δinv n v μ : ℂ) * (W (mS (tμ n v μ) * k.1) * wPhi M Φ f (mS (tμ n v μ) * k.1)) =
-      (qv v ^ ex n μ : ℝ) * W (mS (tμ n v μ) * k.1) *
-        (M.ω (M.s k) Φ).1 (eA n _ ᵥ* (tμ n v μ).val) * W' (tμ n v μ) := by
-  have := term h hf.1 Φ W μ (M.s k)
-  rwa [M.projSection, ← one_mul (M.s k), hf.2.2, hf.2.1, one_mul] at this
-theorem unramifiedZetaComputation_of_secAll {M : Mp n v ψ} (hn : 1 ≤ n) (hS : SecAll M) (𝒲) : UnramifiedZetaComputation M 𝒲 := by
-  obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
-  intro ho hH _ _ W _ hW t y W' f Φ ht hy y0 hf hΦ hb
-  obtain ⟨hK, -, -, hω⟩ := M.good ho
-  have q1 := one_lt_residueCard₇ v
-  have q0 := residueCard_pos₃ v
-  set c : ℂ := (qv v : ℂ) ^ (-1 / 2 : ℂ) with hc
-  have hc' : c = (qv v ^ (-1 / 2 : ℝ) : ℝ) := by rw [hc, Complex.ofReal_cpow q0.le]; norm_num
-  have H := hH t (fun i => c * y i) fun a i => by
-    have := hb a i
-    rw [mul_left_comm, norm_mul, hc', Complex.norm_real, Real.norm_of_nonneg (by positivity),
-      neg_div, Real.rpow_neg q0.le, inv_mul_lt_iff₀ (by positivity)]
-    simpa using this
-  have e : ∀ μ, (δinv _ v μ : ℂ) * ∫ k : Kv _ v, W (mS (tμ _ v μ) * k.1) *
-      wPhi M Φ f (mS (tμ _ v μ) * k.1) ∂normalizedHaar (Kv _ v) Set.univ =
-      {μ : Fin (m + 1) → ℤ | Antitone μ ∧ 0 ≤ lastZ μ}.indicator
-        (fun μ => oddOrthogonalCharacter μ (soEig t) * schur μ fun i => c * y i) μ := fun μ => by
-    have : ∀ k : Kv _ v, (δinv _ v μ : ℂ) * (W (mS (tμ _ v μ) * k.1) *
-        wPhi M Φ f (mS (tμ _ v μ) * k.1)) = (qv v ^ ex _ μ : ℝ) * W (mS (tμ _ v μ)) *
-        Φ.1 (eA _ _ ᵥ* (tμ _ v μ).val) * W' (tμ _ v μ) := fun k => by
-      rw [term_sph hS.1 hf Φ W μ ⟨k.1, hK.ge k.2⟩, hω _ Φ hΦ]
-      exact congrArg (_ * · * _ * _) (congrFun (hW.2 k.1 k.2) _)
-    rw [← integral_const_mul]
-    simp only [this, integral_const, probReal_univ, one_smul]
-    rw [ht μ, IsCasselmanShalika.t hy]
-    by_cases h : Antitone μ ∧ 0 ≤ lastZ μ
-    · have o : Φ.1 (eA _ _ ᵥ* (tμ _ v μ).val) = 1 := by
-        rw [hΦ, eA_vecMul_torus_eq_single, integralVectorIndicator, if_pos]
-        rw [Pi.norm_single, norm_unif_zpow]
-        exact zpow_le_one_of_nonpos₀ q1.le (by rw [← lastZ_eq_apply_last m μ]; linarith [h.2])
-      have d : c ^ ∑ i, μ i = (qv v ^ ex _ μ * δBh _ v μ * δnh v μ : ℝ) := by
-        rw [δ_all, hc', ← Complex.ofReal_zpow, ← Real.rpow_intCast, ← Real.rpow_mul q0.le]
-        push_cast; rfl
-      rw [Set.indicator_of_mem (by exact h), if_pos h, if_pos h.1, o, schur_mul (q_ne q1 _), d]
-      push_cast; ring
-    · rw [Set.indicator_of_notMem (by exact h), if_neg h]; simp
-  have n0 : ∏ a, ∏ i, (1 - soEig t a * (c * y i)) ≠ 0 :=
-    Finset.prod_ne_zero_iff.2 fun a _ => Finset.prod_ne_zero_iff.2 fun i _ h => by
-      have := hb a i
-      have h' : soEig t a * y i = (qv v ^ (1 / 2 : ℝ) : ℝ) := by
-        have c0 : c ≠ 0 := q_ne q1 _
-        refine mul_left_cancel₀ c0 ?_
-        rw [mul_left_comm, ← sub_eq_zero.1 h, hc', ← Complex.ofReal_mul, ← Real.rpow_add q0]; norm_num
-      rw [h', Complex.norm_real, Real.norm_of_nonneg (by positivity)] at this
-      exact lt_irrefl _ this
-  have c2 : c * c = (qv v : ℂ)⁻¹ := by
-    rw [hc', ← Complex.ofReal_mul, ← Real.rpow_add q0, ← Complex.ofReal_inv, ← Real.rpow_neg_one]
-    norm_num
-  simp only [Zeta, iwasawaIntegral, e, ← tsum_subtype, mul_assoc, mul_comm (y _) c]
-  refine (congrArg (· * _) H.tsum_eq).trans ?_
-  rw [div_mul_cancel₀ _ n0, iSym]
-  refine Finset.prod_congr rfl fun i _ => Finset.prod_congr rfl fun j _ => ?_
-  rw [← c2]; ring
 theorem poly_le (μ : Fin n → ℤ) (h : Antitone μ) : ∏ i, ∏ j ∈ Finset.Ioi i, (1 + (μ i : ℝ) - μ j) ≤
     (1 + ∑ i, |(μ i : ℝ)|) ^ (2 * n * n) := by
   set S := ∑ i, |(μ i : ℝ)|
@@ -309,39 +199,6 @@ theorem bd {m : ℕ} {𝒲 : Submodule ℂ (Sp (m + 1) (Fv F v) → ℂ)} {𝔣 
       ← Real.rpow_add q0, Finset.mul_sum, ← Finset.sum_add_distrib]
     exact congrArg _ (Finset.sum_congr rfl fun i _ => by ring)
   rw [e, pow_add]; ring
-theorem zetaIntegralSphericalSection_holds {M : Mp n v ψ} (hn : 1 ≤ n) (hS : SecAll M) (hM : MatAll n ψ) (𝔣 : Fam n v) (𝒲) :
-    ZetaIntegralSphericalSection M 𝔣 𝒲 := by
-  obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
-  intro θ _ ho hB h1 h2 χ hχ W' f hf W hW Φ
-  have hK := (M.good ho).1
-  obtain ⟨N, k, w, H⟩ := red _ (level M W (h1.1.2.2.1 W hW) Φ f (fun z => (hf z).2.1.2.1) (by
-    simp [fun z => (hf z).2.2.2]))
-  have te := fun z j μ => term_sph hS.1 (hf z).2 Φ W μ ⟨(k j).1, hK.ge (k j).2⟩
-  simp only [te] at H
-  have b := fun j η hη Y => bd (hM.1 𝒲).2 hB h1 h2 hχ (fun z => (hf z).1) hW (k j)
-    (M.ω (M.s ⟨(k j).1, hK.ge (k j).2⟩) Φ) (η := η) hη Y
-  have nb : ∀ z₀ ∈ shiftedOrthantTubeDomain (Fin 𝔣.β.r) θ, ∃ η > 0, ∃ Y,
-      {z : 𝔣.Z | ∀ i, (z i).re + 1 / 2 - θ ∈ Set.Ioo η Y} ∈ nhds z₀ := fun z₀ hz => by
-    obtain ⟨η, η0, hη⟩ := Pi.exists_forall_pos_add_lt hz
-    obtain ⟨Y, hY⟩ := (Set.finite_range fun i => (z₀ i).re + 1 / 2 - θ).bddAbove
-    refine ⟨η, η0, Y + 1, eventually_all.2 fun i => ContinuousAt.eventually_mem
-      (f := fun z : 𝔣.Z => (z i).re + 1 / 2 - θ) (Continuous.continuousAt (by fun_prop)) (Ioo_mem_nhds ?_ ?_)⟩
-    · linarith [hη i]
-    · linarith [hY ⟨i, rfl⟩]
-  have H' := fun z hz => H z fun j => by
-    obtain ⟨η, η0, Y, h⟩ := nb z hz
-    obtain ⟨u, hu, hu'⟩ := b j η η0 Y
-    exact hu.of_norm_bounded fun μ => hu' μ z (mem_of_mem_nhds h)
-  refine ⟨fun z hz => (H' z hz).1, ContinuousOn.congr ?_ fun z hz => (H' z hz).2⟩
-  refine continuousOn_finsetSum _ fun j _ => continuousOn_const.mul fun z hz => ?_
-  obtain ⟨η, η0, Y, h⟩ := nb z hz
-  obtain ⟨u, hu, hu'⟩ := b j η η0 Y
-  refine ((continuousOn_tsum (fun μ => Continuous.continuousOn (continuous_const.mul ?_)) hu
-    hu').continuousAt h).continuousWithinAt
-  simp only [fun z => IsCasselmanShalika.t (hf z).1 μ]
-  split_ifs
-  · exact continuous_const.mul ((ly 𝔣 χ μ).cont (one_lt_residueCard₇ v))
-  · exact continuous_const
 end SymplecticTransfer.LC
 end
 end
@@ -466,48 +323,6 @@ theorem core {m : ℕ} {𝒲 : Submodule ℂ (Sp (m + 1) (Fv F v) → ℂ)} {�
   simp only [e] at a2 a3
   refine ⟨a1, ((cum_injective c).summable_iff z0).1 a2, ?_⟩
   rw [← a3, (cum_injective c).tsum_eq (Function.support_subset_iff'.2 z0)]
-theorem localZetaRationality_holds {M : Mp n v ψ} (hn : 1 ≤ n) (hS : SecAll M) (hM : MatAll n ψ) (𝔣 : Fam n v) (𝒲) :
-    LocalZetaRationality M 𝔣 𝒲 := by
-  obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
-  intro θ _ h1 h2 h3 h4 Λ hΛ du W hW Φ f hf
-  have fl := (hS.2.2 𝔣).1
-  have sec := fun z => ((fl.2.2.2.2.2.2 Λ hΛ).1 du z (f z) (hf.1 z)).1
-  obtain ⟨N, k, w, H⟩ := red _ (level M W (h1.1.2.2.1 W hW) Φ (fun z => wh M 𝔣 Λ du z (f z))
-    (fun z => (sec z).2.1) (by
-      have o := (fl.2.2.2.2.2.1 du f hf).1
-      let J : Subgroup M.K' := ⨅ z, M.compactStabilizer (f z)
-      let J' : Subgroup M.K' := ⨅ z, M.compactStabilizer (wh M 𝔣 Λ du z (f z))
-      have e : ∀ {X : Type} (g : 𝔣.Z → M.G → X) k, k ∈ ⨅ z, M.compactStabilizer (g z) ↔
-          ∀ z x, g z (x * M.s k) = g z x := fun g k => by
-        rw [Subgroup.mem_iInf]
-        exact forall_congr' fun z => Set.ext_iff.1 (M.coe_compactStabilizer (g z)) k
-      have : IsOpen (J' : Set M.K') := Subgroup.isOpen_mono (H₁ := J) (fun k hk => (e _ k).2
-        fun z x => by funext a; simp only [wh]; rw [(e _ k).1 hk]) (by
-          convert o using 1; ext k; exact e _ k)
-      convert this using 1; ext k; exact (e _ k).symm))
-  have co := fun j => core (hM.1 𝒲).1 (hM.2 𝔣).1 h1 h2 h3 h4 hΛ du hW (k j) (M.ω (M.lift (k j).1) Φ)
-    (hf.2 (M.lift (k j).1) (by rw [M.proj_lift₂]; exact (k j).2))
-  choose P Q hP hQ co using co
-  have te := fun z j μ => term hS.1 (sec z) Φ W μ (M.lift (k j).1)
-  simp only [M.proj_lift₂] at te
-  simp only [te] at H
-  have H' := fun z hz => H (sgn 𝔣 du z) fun j => (co j z hz).2.1
-  have R : ∃ P Q : 𝔣.Z → ℂ, Laurent (qv v) P ∧ Laurent (qv v) Q ∧ ∀ z ∈ shiftedOrthantTubeDomain _ θ,
-      Q z ≠ 0 ∧ VectorSectionZeta M 𝔣 Λ du W Φ f (sgn 𝔣 du z) * Q z = P z := by
-    refine ⟨fun z => ∑ j, w j * (P j z * ∏ i ∈ Finset.univ.erase j, Q i z), fun z => ∏ j, Q j z,
-      lsum _ fun j _ => (Laurent.const _).mul ((hP j).mul (laurent_finset_prod₂ _ fun i _ => hQ i)),
-      laurent_finset_prod₂ _ fun i _ => hQ i, fun z hz => ⟨Finset.prod_ne_zero_iff.2 fun j _ => (co j z hz).1, ?_⟩⟩
-    refine (congrArg (· * _) (H' z hz).2).trans ?_
-    rw [Finset.sum_mul]
-    refine Finset.sum_congr rfl fun j _ => ?_
-    beta_reduce
-    rw [← (co j z hz).2.2, ← Finset.mul_prod_erase _ _ (Finset.mem_univ j)]
-    simp only [wh, mul_assoc]
-  refine ⟨fun z hz => ?_, ?_, R⟩
-  · simpa [sgn_sgn] using (H' _ hz).1
-  · obtain ⟨P, Q, hP, hQ, h⟩ := R
-    exact ((hP.cont (one_lt_residueCard₇ v)).continuousOn.div (hQ.cont (one_lt_residueCard₇ v)).continuousOn
-      fun z hz => (h z hz).1).congr fun z hz => eq_div_of_mul_eq (h z hz).1 (h z hz).2
 end SymplecticTransfer.LC
 end
 end

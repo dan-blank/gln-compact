@@ -65,10 +65,6 @@ def fprod (s : Finset I) (y : I → Flag α) : Flag α := (s.toList.map y).foldr
 section
 variable [Sited L] [Complete L]
 
-structure Spread (S : I → Set Site) (y : I → RankOneConstantFlag L) : Prop where
-  disjoint : Pairwise fun i j => Disjoint (S i) (S j)
-  «on» (i t) : On (S i) (y i t)
-
 def total (π : I → Perm Site) (s : Finset I) (z : RankOneConstantFlag L) : RankOneConstantFlag L := fsum s fun i => img (perm (π i)) z
 
 def power (π : I → Perm Site) (s : Finset I) (ζ : RankOneConstantFlag L) : RankOneConstantFlag L := fprod s fun i => img (perm (π i)) ζ
@@ -90,8 +86,6 @@ variable [MeasurableSpace Ω]
 structure Random (y : Ω → Flag α) (a b : ℝ) : Prop where
   measurable : StronglyMeasurable y
   lawSupportedIn₂ (ω) : (y ω).LawSupportedIn (Icc a b)
-
-def bary (μ : Measure Ω) (y : Ω → Flag α) : Flag α := shadowOf (fun _ => True) fun A => ∫ ω, (y ω).meanOn A ∂μ
 
 variable [Tensor L] {ι : Type} [Finite ι]
 

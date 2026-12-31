@@ -77,11 +77,6 @@ theorem inf_comap (b : Φ.Analytic S T) (f : Mat ι κ) (l : ∀ u, ball (d u) �
   · simp only [depth, n, mul_zero, fun X => sup_eq_right.2 ((inf_le_left (b := X)).trans (a.le u))]
   · rw [sup_eq_left.2 ((ball_le_ball (deep u n)).trans (l u))]
 
-theorem inf (b : Φ.Analytic S R') (l : ∀ u, ball (d u) ≤ R' u) (k : Continuous d := by fun_prop) : Φ.Analytic S fun u => R u ⊓ R' u := by
-  simpa using a.inf_comap b 1 l
-
-theorem comap (f : Mat κ ι) (l : ∀ u, ball (d u) ≤ R u) (k : Continuous d := by fun_prop) : Φ.Analytic S fun u => ball 0 ⊓ (R u).comap f := top.inf_comap a f l
-
 omit a
 
 theorem of_near (c : S.Countable) (o : ∀ u, Lies S (R u)) (l : ∀ u, R u ≤ ball 0) (h : ∀ θ > 0, ∀ r : ℝ, ∀ ε > 0, ∃ S' R', S'.Countable ∧ Φ.Analytic S' R' ∧

@@ -14,7 +14,6 @@ theorem fib_eq_bot (l : Y ≤ ball t) (h : 0 < t) : fib Y = ⊥ := by simpa [h] 
 theorem fib_le_red (h : Y ≤ sub A) : fib Y ≤ red A := by simpa using fib.mono h
 theorem fib_le_red_span (Y : K.Mod ι) : fib Y ≤ red (span Y) := fib_le_red (le_sub_span Y)
 theorem red_le_fib (h : lat A ≤ Y) : red A ≤ fib Y := by simpa using fib.mono h
-theorem rk_fib_le (Y : K.Mod ι) : rk (fib Y) ≤ rk (span Y) := by simpa using rk_mono (fib_le_red_span Y)
 theorem eq_of_le_of_red_le' (h : A ≤ B) (l : red B ≤ red A) : A = B := eq_of_le_of_rk_le h (by simpa using rk_mono l)
 @[simp] theorem red_eq_bot : red A = ⊥ ↔ A = ⊥ := by rw [← rk_eq_zero, red.rk_eq, rk_eq_zero]
 @[simp] theorem red_eq_top : red A = ⊤ ↔ A = ⊤ := ⟨fun h => eq_of_le_of_red_le' le_top (by simp [h]), by simp +contextual⟩
@@ -50,15 +49,6 @@ theorem red_sup_of_disjoint' (h : Disjoint (red A) (red B)) : red (A ⊔ B) = re
 
 theorem red_inf_of_codisjoint' (h : Codisjoint (red A) (red B)) : red (A ⊓ B) = red A ⊓ red B :=
   red.map_inf_iff.2 (red.map_sup_of_rk (by simpa [h.eq_top] using rk_le_card _))
-
-theorem le_sup_twist_of_le (l : Y ≤ Z ⊔ twist t Y) (h : 0 < t) (s : ℝ) : Y ≤ Z ⊔ twist s Y := by
-  obtain ⟨n, hn⟩ := Archimedean.arch s h
-  refine le_trans ?_ (sup_le_sup_left (antitone_twist Y hn) Z); clear hn
-  induction n with
-  | zero => simp
-  | succ n ih =>
-    refine ih.trans (sup_le le_sup_left (((twist _).mono l).trans ?_))
-    simp only [Hom.map_sup, twist_twist, succ_nsmul]; exact sup_le_sup_right (twist_le _ (by positivity)) _
 
 theorem nakayama' (l : Y ≤ Z ⊔ twist t Y) (h : 0 < t) (c : ∀ C, sub C ≤ Y → sub C ≤ Z) : Y ≤ Z := by
   obtain ⟨R, rfl⟩ := exists_image Y

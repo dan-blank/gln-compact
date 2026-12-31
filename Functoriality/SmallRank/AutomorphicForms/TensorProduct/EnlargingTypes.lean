@@ -115,7 +115,6 @@ structure TensorProductIngredients : Prop where
   keep : Keep
   dw : WildClassBreaks
   sel : W2 → HilbertNinetyBaseFields → Pow → RamanujanOverBaseField → SelbergOverBaseField
-def Final : Prop := Core → Head
 end AutomorphicTensorProduct
 end
 section

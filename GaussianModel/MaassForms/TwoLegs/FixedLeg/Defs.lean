@@ -19,8 +19,6 @@ def periods : Subgroup Z where
   mul_mem' h h' _ _ X m := by rw [N.act.mul_apply _ _ m, h' _ _ (N.act.mem _ m), h _ _ m]
   inv_mem' {u} h _ _ X m := by rw [← h _ _ (N.act.mem u⁻¹ m), N.act.apply_apply _ _ m, inv_mul_cancel, N.act.one_apply m]
 
-theorem mem_periods : u ∈ x.periods ↔ ∀ (ι : Type) [Finite ι] (X : L.Sub ι), N.field X → x (N.act u X) = x X := .rfl
-
 def Unramified : Prop := ∀ u ∈ x.periods, Z.pos u = 0 → u = 1
 
 theorem unramified_line {N : Cover Θ .line} (x : CoverPoint N Ω) : x.Unramified := fun _ _ h => Flow.line.ext h

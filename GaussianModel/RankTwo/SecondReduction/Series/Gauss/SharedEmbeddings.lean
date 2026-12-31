@@ -67,9 +67,6 @@ namespace Shared
 def restrict (φ : Shared K' S F) (l : E ≤ F) : Shared K' S E :=
   ⟨φ.toPartialRankEmbedding.restrict fun _ _ _ x => ⟨l x.1, x.2⟩, fun e x => φ.map_perm e ⟨l x.1, x.2⟩, fun f _ x => φ.test_eq f ⟨l x.1, x.2⟩⟩
 
-theorem «on» (φ : Shared K' S F) (c : S.Countable) (x : off S F X) {T} (o : On T X) : On (S ∪ T) (φ X) :=
-  on_of_equivariant c (fun g f e => by rw [← φ.map_perm f x, e]) o
-
 theorem exists_of_matching (c : S.Countable) (m : Matching K K')
     (copy : ∀ ⦃ι : Type⦄ [Finite ι] (g : Equiv.Perm Site) ⦃X : K.Sub ι⦄ ⦃X'⦄, (∀ s ∈ S, g s = s) → m.Rel X X' → m.Rel (perm g X) (perm g X'))
     (h : ∀ ⦃ι κ : Type⦄ [Finite ι] [Finite κ] (f : Mat ι κ) ⦃X X'⦄, m.Rel X X' → ∀ θ > 0, test θ f X' = test θ f X) :

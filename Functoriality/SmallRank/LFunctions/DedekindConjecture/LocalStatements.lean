@@ -22,8 +22,6 @@ section loc
 variable {F : Type} [Field F] [NumberField F] {v : Pl F} {n : ℕ}
 def oI (f : GLv (Fin n) v → ℂ) (Φ : (Fin n → Fv F v) → ℂ) (γ : GLv (Fin n) v) (ξ : Fin n → Fv F v) (s : ℂ)
     (x : GLv (Fin n) v) : ℂ := f (x⁻¹ * γ * x) * Φ (ξ ᵥ* x.val) * (‖x.val.det‖ : ℂ) ^ s
-def Spl (γ : GLv (Fin n) v) : Prop := ∃ l : Fin n → Fv F v, Function.Injective l ∧ (∀ i, ‖l i - 1‖ < 1) ∧
-  γ.val.charpoly = ∏ i, (X - C (l i))
 def MatrixCongruenceIndicator (γ : GLv (Fin n) v) (m : ℕ) (g : GLv (Fin n) v) : ℂ := if ∀ i j, ‖(g.val - γ.val) i j‖ ≤ (SymplecticTransfer.qv v)⁻¹ ^ m then 1 else 0
 def VectorCongruenceIndicator (ξ : Fin n → Fv F v) (m : ℕ) (ζ : Fin n → Fv F v) : ℂ := if ∀ i, ‖ζ i - ξ i‖ ≤ (SymplecticTransfer.qv v)⁻¹ ^ m then 1 else 0
 variable (v) in
@@ -38,11 +36,6 @@ variable {K : Type} [Field K] [NumberField K] [Algebra F K]
 def mat (b : Module.Basis (Fin n) (𝓞 F) (𝓞 K)) (θ : 𝓞 K) : Matrix (Fin n) (Fin n) F := of fun i j => (b.repr (θ * b i) j : F)
 def vec (b : Module.Basis (Fin n) (𝓞 F) (𝓞 K)) : Fin n → F := fun j => (b.repr 1 j : F)
 end loc
-def LocalCuspidalFunctionPlace : Prop := ∀ (F : Type) [Field F] [NumberField F] (v : Pl F) (n : ℕ), 2 ≤ n → ∃ t : SimpleSupercuspidalType v n,
-  ∀ [MeasurableSpace (GLv (Fin n) v)] [SimpleTraceFormula.LG (GLv (Fin n) v)] (μ : Measure (GLv (Fin n) v)) [SimpleTraceFormula.IsTwoSidedHaarMeasure μ] γ ξ, Spl γ →
-  (cyc γ.val ξ).det ≠ 0 → (∀ s : ℂ, 0 < s.re → Integrable (oI (t.f 0) (SymplecticTransfer.integralVectorIndicator n v) γ ξ s) μ) ∧
-    DifferentiableOn ℂ (fun s => ∫ x, oI (t.f 0) (SymplecticTransfer.integralVectorIndicator n v) γ ξ s x ∂μ) {s | 0 < s.re} ∧
-    ∀ s : ℂ, 0 < s.re → ¬ IsAlgebraic ℚ ((SymplecticTransfer.qv v : ℂ) ^ (-s)) → ∫ x, oI (t.f 0) (SymplecticTransfer.integralVectorIndicator n v) γ ξ s x ∂μ ≠ 0
 def LocalOtherBadPlaces : Prop := ∀ (F : Type) [Field F] [NumberField F] (v : Pl F) (n : ℕ) (γ : GLv (Fin n) v) (ξ : Fin n → Fv F v),
   SymplecticTransfer.IsIntegralMatrix₃ v γ.val → ‖ξ‖ ≤ 1 → (cyc γ.val ξ).det ≠ 0 → ∃ m₀ : ℕ, ∀ m ≥ m₀, IsLocallyConstantCompactSupport₂ (MatrixCongruenceIndicator γ m) ∧ BiInv (SymplecticTransfer.PrincipalCongruenceSubgroupGL v (Fin n) m) (MatrixCongruenceIndicator γ m) ∧
     (∀ g : GLv (Fin n) v, MatrixCongruenceIndicator 1 m g ≠ 0 ↔ g ∈ SymplecticTransfer.PrincipalCongruenceSubgroupGL v (Fin n) m) ∧ VectorCongruenceIndicator ξ m ∈ SymplecticTransfer.SchwartzBruhatSpace n v ∧
@@ -54,22 +47,7 @@ def GoodPlacesPartialZeta : Prop := ∀ (F K : Type) [Field F] [NumberField F] [
   γ.val = mat b θ → (∀ v ∉ S, ‖(gv v γ).val.det‖ = 1 ∧ ‖(cyc (gv v γ).val (xv v (vec b))).det‖ = 1) → μ.IsHaarMeasure →
   ∃ (c : ℝ) (T : Finset (Pl K)), 0 < c ∧ ∀ s : ℂ, 1 < s.re → Integrable (oS S γ (vec b) s) μ ∧
     ∫ x, oS S γ (vec b) s x ∂μ = c * (dedekindZeta K s * ∏ w ∈ T, (1 - (SymplecticTransfer.qv w : ℂ) ^ (-s)))
-def DegreeOneFieldProperties : Prop := ∀ (F : Type) [Field F] [NumberField F], Module.finrank ℚ F = 1 → IsTotallyReal F ∧ Nonempty (Unique (RP F)) ∧
-  IsEmpty (CP F) ∧ IsPrincipalIdealRing (𝓞 F) ∧ (∀ v : Pl F, ∃ p : ℕ, p.Prime ∧ SymplecticTransfer.qv v = p) ∧
-  (Function.Injective fun v : Pl F => SymplecticTransfer.qv v) ∧ ∀ s : ℂ, 1 < s.re → dedekindZeta F s = riemannZeta s ∧
-    HasProd (fun v : Pl F => (1 - (SymplecticTransfer.qv v : ℂ) ^ (-s))⁻¹) (riemannZeta s)
-def Theta : Prop := ∀ (F K : Type) [Field F] [NumberField F] [Field K] [NumberField K] [Algebra F K] (n : ℕ)
-  (b : Module.Basis (Fin n) (𝓞 F) (𝓞 K)) (w : RP F), ∃ V : Set (Pl F), V.Infinite ∧ ∀ v ∈ V, ∃ (θ : 𝓞 K) (γ : GL (Fin n) F),
-    γ.val = mat b θ ∧ Irreducible γ.val.charpoly ∧ (cyc γ.val (vec b)).det ≠ 0 ∧ Spl (gv v γ) ∧
-    Sep ((rationalToAdelicGL₄ F _ γ).1.1 w).val.charpoly
 def IsZetaDivisibleInStrip (E : ℂ → ℂ) : Prop := ∀ s₀ : ℂ, 0 < s₀.re → s₀.re < 1 → E =O[𝓝 s₀] riemannZeta
-def ZetaDivisibilityClosure : Prop := (∀ (ι : Type) (l : Filter ι) (E : ι → ℂ → ℂ) (G : ℂ → ℂ), l.NeBot → (∀ i, Differentiable ℂ (E i) ∧ IsZetaDivisibleInStrip (E i)) →
-    TendstoLocallyUniformly E G l → IsZetaDivisibleInStrip G) ∧
-  (∀ E : ℂ → ℂ, Differentiable ℂ E → (∀ C, IsCompact C → ∀ ε > (0 : ℝ), ∃ E', Differentiable ℂ E' ∧ IsZetaDivisibleInStrip E' ∧ ∀ s ∈ C, ‖E s - E' s‖ ≤ ε) →
-    IsZetaDivisibleInStrip E) ∧
-  ∀ (ι : Type) (E : ι → ℂ → ℂ), (∀ i, Differentiable ℂ (E i) ∧ IsZetaDivisibleInStrip (E i)) →
-    (∀ C, IsCompact C → ∃ b : ι → ℝ, Summable b ∧ ∀ i, ∀ s ∈ C, ‖E i s‖ ≤ b i) →
-    (Differentiable ℂ fun s => ∑' i, E i s) ∧ IsZetaDivisibleInStrip fun s => ∑' i, E i s
 end DedekindConjecture
 end
 end
@@ -91,8 +69,6 @@ def RightConvolution₄ (μ : Measure (G K n)) (a φ : G K n → ℂ) (g : G K n
 def n2 (μ : Measure (G K n)) (D : Set (G K n)) (φ : G K n → ℂ) : ℝ := (eLpNorm φ 2 (μ.restrict D)).toReal
 def IsHaarFundamentalDomainSetting (c : ℝ) (μ : Measure (G K n)) (D : Set (G K n)) : Prop := 0 < n ∧ 0 < c ∧ μ.IsHaarMeasure ∧
   IsFundamentalDomain (Gam K n c) D μ
-def SphAt (π : Cusp K (Fin n)) (w : RP K) : Prop := ∃ ψ ∈ π.fin, ψ ≠ 0 ∧ ∀ k ∈ UnitaryMaximalCompact ℝ (Fin n), SymplecticTransfer.rt (jR w k) ψ = ψ
-def lamR (π : Cusp K (Fin n)) (w : RP K) : Multiset ℂ := AutomorphicRepresentationsGL.pz (AutomorphicRepresentationsGL.restrictRealParameterToComplex (π.parR w))
 def One (w : RP K) : Prop := (∀ w' : RP K, w' = w) ∧ IsEmpty (CP K)
 def zI (W W' : ArchimedeanGL₃ K n → ℂ) (Φ : ArchimedeanRowVector K (Fin n) → ℂ) (s : ℂ) (h : ArchimedeanGL₃ K n) : ℂ :=
   W h * W' h * (Φ (RankinSelbergTheory.inf (lr (K := K) (h, 1))) * (adI h : ℂ) ^ s)
@@ -100,25 +76,7 @@ def IsUnipotentEquivariant₂ (b : Bool) (W : ArchimedeanGL₃ K n → ℂ) : Pr
 def Cont (E I : ℂ → ℂ) : Prop := Differentiable ℂ E ∧ ∀ s : ℂ, 1 < s.re → E s = s * (s - 1) * I s
 def Pure (b : Bool) (π : Cusp K (Fin n)) (φ : G K n → ℂ) (w : ArchimedeanGL₃ K n → ℂ) (W : ∀ v : Pl K, GLv (Fin n) v → ℂ) : Prop :=
   φ ∈ π.1 ∧ IsSmoothBoundedCuspidal φ ∧ Adm b π W ∧ PartialWhittakerCoefficient (χb K b) 1 φ = pW w W ∧ Continuous w ∧ IsUnipotentEquivariant₂ b w
-def AdjointQuotientHolomorphicOffLineOne (π : Cusp K (Fin n)) : Prop := ∃ P Pd ε, IsLocalFactorData π π.dual P Pd ε ∧ ∃ E Q : ℂ → ℂ, Differentiable ℂ E ∧ Differentiable ℂ Q ∧
-  (∀ s : ℂ, s.re ≠ 1 → Q s ≠ 0) ∧ LfK P Q fun s => riemannZeta s * E s
-def Nice (π : Cusp K (Fin n)) (w : RP K) : Prop := π.Unitary ∧ AdjointQuotientHolomorphicOffLineOne π ∧ ∀ z ∈ lamR π w, z.re = 0
 end defs
-def SmoothingLinearBound : Prop := ∀ (K : Type) [Field K] [NumberField K] (n : ℕ) (c : ℝ) (μ : Measure (G K n)) D (υ : ArchimedeanGL₃ K n → ℂ) (u : GF K n → ℂ),
-  IsHaarFundamentalDomainSetting c μ D → SmI υ → IsLocallyConstantCompactSupport₂ u → ∃ U : Subgroup (GF K n), IsOpen (U : Set (GF K n)) ∧ ∀ k, ∃ C : ℝ, 0 ≤ C ∧
-    ∀ φ ∈ SymplecticTransfer.C2 (Gam K n c) (AdelicUnipotentRadicals K n) μ D, IsSmoothBoundedCuspidal (RightConvolution₄ μ (tf υ u) φ) ∧ Fix U (RightConvolution₄ μ (tf υ u) φ) ∧ RightDerivativesBounded₂ k (C * n2 μ D φ) (RightConvolution₄ μ (tf υ u) φ)
-def OccurringRepresentations : Prop := ∀ (K : Type) [Field K] [NumberField K] (n : ℕ) (μ : Measure (G K n)) (π : Cusp K (Fin n)) (w : RP K) (v : Pl K)
-  (t : SimpleSupercuspidalType v n) (α : ArchimedeanGL₃ K n → ℂ) (A : GF K n → ℂ), 0 < n → One w → μ.IsHaarMeasure → π.Unitary → SmI α → IsLocallyConstantCompactSupport₂ A →
-  (∀ k ∈ UnitaryMaximalCompact ℝ (Fin n), ∀ g, α (g * (jR w k).1) = α g) → (∀ j ∈ t.J, ∀ g, A (g * (finitePlaceEmbeddingGL v j).2) = conj (t.χ j) * A g) →
-  (∃ φ ∈ π.1, RightConvolution₄ μ (tf α A) φ ≠ 0) → AutomorphicRepresentationsGL.SCusp (π.loc v) ∧ SphAt π w
-def SphericalImaginaryInfinitesimalChar : Prop := ∀ (K : Type) [Field K] [NumberField K] (n : ℕ) (π : Cusp K (Fin n)) (w : RP K),
-  (∀ a ∈ π.parR w, a.2 = 0) → SphAt π w → ∀ z ∈ lamR π w, z.re = 0
-def PureTensorZetaDivisibility : Prop := ∀ (K : Type) [Field K] [NumberField K] (n : ℕ) (w₀ : RP K) (μ : Measure (G K n)) DP (π : Cusp K (Fin n))
-  φ φ' w w' W W' (Φ : SchwartzMap (ArchimedeanRowVector K (Fin n)) ℂ) Φv E, 0 < n → One w₀ → μ.IsHaarMeasure → IsRationalFundamentalDomain (n - 1) μ DP → Nice π w₀ →
-  Pure true π φ w W → Pure false π.dual φ' w' W' → AdmΦ Φv → Cont E (EqualRankIntegral₂ μ DP φ φ' (pureTensor₃ Φ (RankinSelbergTheory.EqualRankIntegral.PhF Φv))) → IsZetaDivisibleInStrip E
-def SmoothedPureTensorsDense : Prop := ∀ (K : Type) [Field K] [NumberField K] (n : ℕ) (c : ℝ) (μ : Measure (G K n)) D (π : Cusp K (Fin n)) (b : Bool)
-  (υ : ArchimedeanGL₃ K n → ℂ) (u : GF K n → ℂ), IsHaarFundamentalDomainSetting c μ D → Triv c π → SmI υ → IsLocallyConstantCompactSupport₂ u → ∀ φ ∈ π.1, ∀ ε > (0 : ℝ), ∃ φ₁ ∈ π.1,
-    n2 μ D (φ - φ₁) ≤ ε ∧ RightConvolution₄ μ (tf υ u) φ₁ ∈ Submodule.span ℂ {ψ | ∃ w W, Pure b π ψ w W}
 def BoundedContinuation : Prop := ∀ (K : Type) [Field K] [NumberField K] (n : ℕ) (μ : Measure (G K n)) DP (U : Subgroup (GF K n))
   (Φ : SchwartzMap (ArchimedeanRowVector K (Fin n)) ℂ) Φv, 0 < n → μ.IsHaarMeasure → IsRationalFundamentalDomain (n - 1) μ DP → IsOpen (U : Set (GF K n)) → AdmΦ Φv →
   (Continuous (pureTensor₃ Φ (RankinSelbergTheory.EqualRankIntegral.PhF Φv))) ∧ ∀ C₀ : Set ℂ, IsCompact C₀ → ∃ (k : ℕ) (C : ℝ), 0 ≤ C ∧ ∀ φ φ' B B', IsSmoothBoundedCuspidal φ → Fix U φ → RightDerivativesBounded₂ k B φ → IsSmoothBoundedCuspidal φ' → RightDerivativesBounded₂ k B' φ' →
@@ -126,10 +84,6 @@ def BoundedContinuation : Prop := ∀ (K : Type) [Field K] [NumberField K] (n : 
     (∃ E, Cont E (EqualRankIntegral₂ μ DP φ φ' (pureTensor₃ Φ (RankinSelbergTheory.EqualRankIntegral.PhF Φv))) ∧ ∀ s ∈ C₀, ‖E s‖ ≤ C * B * B') ∧ ∀ s ∈ C₀, 1 < s.re → (∀ s' ∈ C₀, 1 < s'.re) →
       IntegrableOn (fun g => φ g * φ' g * (pureTensor₃ Φ (RankinSelbergTheory.EqualRankIntegral.PhF Φv) (lr g) * (ad g : ℂ) ^ s)) DP μ ∧
       ∫ g in DP, ‖φ g * φ' g * (pureTensor₃ Φ (RankinSelbergTheory.EqualRankIntegral.PhF Φv) (lr g) * (ad g : ℂ) ^ s)‖ ∂μ ≤ C * B * B'
-def Van : Prop := ∀ (K : Type) [Field K] [NumberField K] (n : ℕ) (w₀ : RP K) (c : ℝ) (μ : Measure (G K n)) D DP
-  (π : Cusp K (Fin n)) (υ : ArchimedeanGL₃ K n → ℂ) (u : GF K n → ℂ) (Φ : SchwartzMap (ArchimedeanRowVector K (Fin n)) ℂ) Φv, IsHaarFundamentalDomainSetting c μ D → One w₀ →
-  IsRationalFundamentalDomain (n - 1) μ DP → Triv c π → Nice π w₀ → SmI υ → IsLocallyConstantCompactSupport₂ u → AdmΦ Φv → ∀ φ ∈ π.1, ∀ ψ ∈ π.1, ∀ E,
-    Cont E (EqualRankIntegral₂ μ DP (RightConvolution₄ μ (tf υ u) φ) (star (RightConvolution₄ μ (tf υ u) ψ)) (pureTensor₃ Φ (RankinSelbergTheory.EqualRankIntegral.PhF Φv))) → IsZetaDivisibleInStrip E
 def Spec : Prop := ∀ (k : CharactersWithLocalConditions.Fld) [NumberField k] (n : ℕ) (w : RP k) (v : Pl k) (t : SimpleSupercuspidalType v n) (c : ℝ) (μ : Measure (G k n)) D DP
   (α β υ : ArchimedeanGL₃ k n → ℂ) (A B u : GF k n → ℂ) (Φ : SchwartzMap (ArchimedeanRowVector k (Fin n)) ℂ) Φv, Module.finrank ℚ k = 1 → IsHaarFundamentalDomainSetting c μ D →
   IsRationalFundamentalDomain (n - 1) μ DP → SmI α → SmI β → SmI υ → IsLocallyConstantCompactSupport₂ A → IsLocallyConstantCompactSupport₂ B → IsLocallyConstantCompactSupport₂ u → CuspFn (AdelicUnipotentRadicals k n) (tf α A) → CuspFn (AdelicUnipotentRadicals k n) (tf β B) →
@@ -199,9 +153,6 @@ def GeometricIntegralFactorization : Prop := ∀ (F : Type) [Field F] [NumberFie
     ∫ x, oG (tf f (FiniteCongruenceTestFunction t S m γ)) (pureTensor₃ Φ (RankinSelbergTheory.EqualRankIntegral.PhF (FiniteSchwartzFunction S m ξ))) γ ξ s x ∂μ = c * (∫ x, archimedeanOrbitalIntegrand f Φ γ ξ s x ∂ν) *
       (∫ x, oI (t.f 0) (SymplecticTransfer.integralVectorIndicator n v) (gv v γ) (xv v ξ) s x ∂μv v) *
       (∏ u ∈ S, ∫ x, oI (MatrixCongruenceIndicator (gv u γ) m) (VectorCongruenceIndicator (xv u ξ) m) (gv u γ) (xv u ξ) s x ∂μv u) * ∫ x, oS (insert v S) γ ξ s x ∂μS
-def Cmp : Prop := ∀ (K : Type) [Field K] [NumberField K] (s₀ : ℂ), 2 ≤ Module.finrank ℚ K → 0 < s₀.re → s₀.im ≠ 0 →
-  ∃ E O : ℂ → ℂ, Differentiable ℂ E ∧ IsZetaDivisibleInStrip E ∧ DifferentiableOn ℂ O {s | 0 < s.re} ∧ O s₀ ≠ 0 ∧
-    ∀ s : ℂ, 1 < s.re → E s = s * (s - 1) * (O s * dedekindZeta K s)
 end DedekindConjecture
 end
 end

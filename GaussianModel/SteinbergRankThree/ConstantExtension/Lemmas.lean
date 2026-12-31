@@ -25,13 +25,4 @@ theorem hasSwaps_of_swaps {Ω : Lin} [Tensor Ω] {k : SubField Ω} (swaps : k.Sw
   obtain ⟨θ, e⟩ := exists_addEquiv k (map_fst_eq_top k)
   exact ⟨θ, Θ, _, m, o, e, fun x => by simp [mem_turn, e, ← funext_iff], d⟩
 
-theorem infinite_place (F : Type) [Field F] [NumberField F] : Infinite (Place F) := by
-  have (p : Nat.Primes) : ∃ v : Place F, v.asIdeal.comap (algebraMap ℤ _) = .span {(p.1 : ℤ)} := by
-    have := Fact.mk p.2
-    obtain ⟨Q, m, e⟩ := Ideal.exists_maximal_ideal_liesOver_of_isIntegral (S := NumberField.RingOfIntegers F) (Ideal.span {(p.1 : ℤ)})
-    exact ⟨⟨Q, m.isPrime, Ideal.ne_bot_of_liesOver_of_ne_bot (p := Ideal.span {(p.1 : ℤ)}) (by simpa using p.2.ne_zero) Q⟩, e.over.symm⟩
-  choose v h using this
-  refine .of_injective v fun p q e => Subtype.ext ?_
-  exact Int.associated_iff_natAbs.1 (Ideal.span_singleton_eq_span_singleton.1 ((h p).symm.trans (e ▸ h q)))
-
 end SteinbergRankThree.Constants

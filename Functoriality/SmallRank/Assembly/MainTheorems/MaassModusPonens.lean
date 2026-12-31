@@ -1,4 +1,5 @@
-import Functoriality.SmallRank.Assembly.MainTheorems.SelbergRamanujan
+import Functoriality.SmallRank.Statements.MaassForms.ModerateGrowth
+import Functoriality.SmallRank.Assembly.TensorProduct.Main
 import Functoriality.SmallRank.AutomorphicForms.RamanujanSelbergGL2.PrincipalSeriesExponent
 import Functoriality.SmallRank.Assembly.CuspForms.DefinitionComparison
 import Functoriality.SmallRank.LFunctions.ArtinConjecture.ArtinDedekind

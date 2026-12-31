@@ -9,11 +9,6 @@ open GaussianFoundations GaussianFoundations.Galois Lin.Sub Sheaf Filter Topolog
 variable {Ω : Lin} {G : HaarGroup} {P : Type} [MulAction G P] [Points G P] {ι κ : Type} [Finite ι] [Finite κ] {E E' : Divisor G P} {ε : ℝ}
   {X Y Y' : Ω.Sub ι}
 
-def pairs (Y' X : Ω.Sub ι) : Ω.Sub (ι ⊕ ι) := (X.prod Y').comap (.pair .fst (.fst + .snd))
-
-theorem mem_pairs {x} : x ∈ pairs Y' X ↔ (fun i => x (.inl i)) ∈ X ∧ (fun i => x (.inl i)) + (fun i => x (.inr i)) ∈ Y' := by
-  simp [pairs, Pi.add_def]
-
 variable [World Ω] {C : Curve Ω G P} {v : C.Var} {T : Frame Ω G P}
 
 variable (W : v.IsFunctionFieldOf)

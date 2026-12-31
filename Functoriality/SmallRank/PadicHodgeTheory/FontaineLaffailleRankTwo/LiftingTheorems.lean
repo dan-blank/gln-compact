@@ -20,6 +20,5 @@ theorem fontaineLaffaille_irreducible_unramified : FontaineLaffailleIrreducibleU
   ⟨eps p, gr1 p, gr2 p (fontaineLaffaille_fullyFaithful p) (gr1 p), gr3 p (gr1 p), gradedInduction_holds p, fam p (gr1 p)⟩
 theorem unramifiedLiftingFiniteness_holds : UnramifiedLiftingFiniteness := liftUOf (coreUOf fontaineLaffaille_irreducible_unramified)
 theorem unramifiedLiftingStep_of_inputs (h : RankTwoModularityLifting.In) : UnramifiedLiftingStep := lift1Of unramifiedLiftingFiniteness_holds (uGalUOf (lcIn h)) (pass h)
-theorem finitenessInCharacteristicL_of_inputs (h : RankTwoModularityLifting.In) : KhareWintenbergerLifts.T.FinitenessInCharacteristicL := finUOf unramifiedLiftingFiniteness_holds (uGalUOf (lcIn h)) (pass h)
 end TotallyRealModularity.FontaineLaffaille
 end

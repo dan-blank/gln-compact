@@ -46,12 +46,7 @@ def transpose : Shtuka K n := ⟨fun i j => z.entry j i, fun _ _ _ _ => (z.minor
 @[simp] theorem transpose_transpose : z.transpose.transpose = z := rfl
 
 def translate : Shtuka K n := (b.transpose • z.transpose).transpose
-theorem entry_translate (i j) : (z.translate b).entry i j = ∑ k, b k j • z.entry i k := site_apply z.transpose ..
 @[simp] theorem translate_one : z.translate 1 = z := by simp [translate]
-theorem translate_mul : z.translate (a * b) = (z.translate a).translate b := by simp [translate, mul_smul]
-theorem translate_smul : (a • z).translate b = a • z.translate b := by
-  ext i j : 3; simp only [entry_translate, entry_smul, site_apply, Finset.smul_sum, smul_comm (b _ _)]; exact Finset.sum_comm
-
 variable (K) in
 def torsion : Shtuka K n := ⟨fun i j => b i j • unity, by simp⟩
 
@@ -64,21 +59,12 @@ def up : Shtuka ℂ_[ℓ] n := ⟨fun i j => Roots.up (z.entry i j), fun i i' j 
 @[simp] theorem entry_up (i j) : z.up.entry i j = Roots.up (z.entry i j) := rfl
 
 def mono (t : Matrix (Fin n) (Fin n) ℚ_[ℓ]) (z : Shtuka K n) : K := ∏ j, ∏ i, z.entry i j (t j i)
-theorem mono_eq : mono a z = (∑ j, (a • z).entry j j) 1 := by simp [mono, entry_smul, site_apply]
 @[simp] theorem mono_zero : mono 0 z = 1 := by simp [mono]
-theorem mono_add : mono (a + b) z = mono a z * mono b z := by simp [mono, Roots.apply_add, Finset.prod_mul_distrib]
-theorem mono_smul : mono a (b • z) = mono (a * b) z := by simp only [mono_eq, mul_smul]
-theorem mono_translate : mono a (z.translate b) = mono (b * a) z := by
-  simp only [mono_eq, ← translate_smul, mul_smul, entry_translate, entry_smul (a • z), site_apply]; rw [Finset.sum_comm]
 @[simp] theorem norm_mono : ‖mono a z‖ = 1 := by simp [mono]
 
 def period : Fin n → K := Classical.epsilon fun π => ‖π‖ ≤ 1 ∧ (∃ j, π j = 1) ∧ Submodule.span K (Set.range z.log) ≤ K ∙ π
 
 def first (l : Fin n → ℚ_[ℓ]) : ℝ≥0 := ‖∑ j, l j • z.period j‖₊
-
-variable (n) in
-def Poly (𝕜 : Coef) : Subalgebra 𝕜.field (Shtuka Cl n → Cl) :=
-  Algebra.adjoin _ (Set.range mono ∪ Set.range fun (p : Fin n × Fin n) z => z.log p.1 p.2)
 
 end Shtuka
 end SteinbergForms.Leaf

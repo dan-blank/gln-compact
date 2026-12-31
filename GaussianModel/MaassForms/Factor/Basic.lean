@@ -12,8 +12,6 @@ variable {α : Type*} [Lattice α] [OrderBot α] [RankLattice α] {a b c : α}
 
 theorem excess_sup_left₃ (a b c : α) : exc (a ⊔ b) c = exc a (b ⊔ c) + exc b c := by simp [exc, sup_assoc]
 
-theorem excess_eq_add_of_le (a : α) (l : c ≤ b) : exc a c = exc a b + exc (a ⊓ b) c := by simp [excess_eq_rank_sub_rank_inf₂, inf_assoc, inf_of_le_right l]
-
 theorem excess_inf_right_of_le (b : α) (l : a ≤ c) : exc a (b ⊓ c) = exc a b := by rw [excess_eq_rank_sub_rank_inf₂, excess_eq_rank_sub_rank_inf₂, inf_comm b, ← inf_assoc, inf_of_le_left l]
 
 theorem excess_finset_inf_le [OrderTop α] {I : Type*} (a : α) (s : Finset I) (b : I → α) : exc a (s.inf b) ≤ ∑ i ∈ s, exc a (b i) := by

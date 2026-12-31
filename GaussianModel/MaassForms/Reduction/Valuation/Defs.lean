@@ -32,20 +32,5 @@ structure Coarse (v : L.Place) (𝒰 : Ultrafilter ℕ) where
 
 attribute [instance] Coarse.tensor Coarse.complete Coarse.rich
 
-variable {N} in
-structure Coarse.Typical {v : L.Place} {𝒰 : Ultrafilter ℕ} (c : Coarse N v 𝒰) (z : Z) (S : Set (N.field.lin.Sub Unit)) : Prop where
-  excessEq₂ {X Y} (u u') : X ∈ S → Y ∈ S → exc (c.ρ (udiag 𝒰 _ (aut N u X))) (c.ρ (udiag 𝒰 _ (aut N u' Y))) =
-    exc (val v (N.act u (N.field.incl X))) (val v (N.act u' (N.field.incl Y)))
-  period {X} (u) : X ∈ S → c.ρ (udiag 𝒰 _ (aut N z (aut N u X))) = c.ρ (udiag 𝒰 _ (aut N u X))
-  typicalExcessLe {ι : Type} [Finite ι] (X Y : N.field.lin.Sub ι) :
-    exc (val v (N.field.incl X)) (val v (N.field.incl Y)) ≤ exc (c.ρ (udiag 𝒰 _ X)) (c.ρ (udiag 𝒰 _ Y))
-  induces : ∃ σ', Induces c.ρ ((aut N z).upow 𝒰) σ'
-  langton : Langton c.ρ ((udiag 𝒰 N.field.lin ·) '' S)
-
-class Valuations : Prop where
-  out {L : Lin} [World L] [Sheaves L] [Places L] [Integers.Large L] {Θ : Integers.Theta L} {Z : Flow} (N : Cover Θ Z) {S} {𝒰 : Ultrafilter ℕ} :
-    TopologicalSpace.IsSeparable S → ↑𝒰 ≤ (atTop : Filter ℕ) → ∀ p : Nat.Primes, ∀ᵐ v ∂placesOver Θ.primes p,
-      ∀ z ∈ N.act.periods v, Z.pos z = Real.log p → ∃ c : Coarse N v 𝒰, c.Typical z S
-
 end
 end Maass.Reduction

@@ -50,9 +50,6 @@ variable (a b : K)
 
 theorem piece_mono : Monotone (piece a) := fun _ _ h => Chart.up_mono _ fun _ => basisSpan_mono _ fun _ m => h m
 @[simp] theorem piece_univ : piece a univ = ⊤ := by simp [piece]
-theorem piece_inter (S T) : piece a (S ∩ T) = piece a S ⊓ piece a T := by simp only [piece, ← Chart.up_inf, ← sp_inter_eq_inf]; rfl
-theorem piece_union (S T) : piece a (S ∪ T) = piece a S ⊔ piece a T := Chart.up_union _ (cube_line a) ..
-
 theorem piece_Iio (t) : piece a (Iio t) = (line K).up fun n => degreeLT K (cut t n) := by simp only [piece, mem_Iio, lt_cut, Iio_def, sp_powers_Iio_eq_degreeLT]
 theorem piece_Ici (t) : piece a (Ici t) = (line K).up fun n => sp (powers a) (Ici (cut t n)) := by simp only [piece, mem_Ici, cut_le, Ici_def]
 
@@ -78,11 +75,6 @@ theorem rank_orders {a b : K} (h : a ≠ b) (z : K) (t) {u v : ℝ} (hu : 0 ≤ 
     exact tendsto_cut_sub t (by simpa [add_div, hu, hv] using (tendsto_cut u).add (tendsto_cut v))
 
 theorem rank_piece (t) : (piece a (Iio t)).excess ⊥ = .ofReal t := by simpa [piece_of_nonpos] using rank_orders zero_ne_one a t le_rfl le_rfl
-
-theorem corank_piece (c) : Ind.excess ⊤ (piece a (Ici c)) = .ofReal c := by
-  have : piece a ∅ = ⊥ := le_bot_iff.1 <| (piece_mono a (empty_subset (Iio 0))).trans <| Ind.isExcess.eq_zero.1 (by simp [rank_piece])
-  rw [← piece_univ a, ← Iio_union_Ici (a := c), piece_union, Ind.isExcess.sup_left, ← Ind.isExcess.inf_right, ← piece_inter,
-    (Iio_disjoint_Ici le_rfl).inter_eq, this, rank_piece]
 
 variable (K) in
 def plane : Chart K (ℕ × ℕ) (K[X] ⊗[K] K[X]) fun n => Fin n ! × Fin n ! where

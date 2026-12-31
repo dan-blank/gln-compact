@@ -1,1 +1,0 @@
-import GaussianModel.SteinbergRankThree.LineBundles.Product.ThetaKoszul.ThetaExactness

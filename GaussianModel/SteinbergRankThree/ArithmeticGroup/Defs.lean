@@ -69,11 +69,6 @@ theorem unitAddr_mem_Gt (δ : Dˣ) : unitAddr δ ∈ Gt := ⟨δ, rfl⟩
 @[simp] theorem unitAddr_mem_G {δ : Dˣ} : unitAddr δ ∈ G ↔ δ ∈ Γ := by
   rw [mem_G, mem_Γ, val_unitAddr, reducedNorm_of, map_eq_one_iff _ (algebraMap E Scal).injective]
 
-theorem mem_Gt {h : Addrˣ} : h ∈ Gt ↔ ∃ (δ : Dˣ) (g : G), unitAddr δ * g = h := by
-  refine ⟨fun ⟨δ, e⟩ => ⟨δ, ⟨(unitAddr δ)⁻¹ * h, ?_⟩, by simp⟩, fun ⟨δ, g, e⟩ => e ▸ mul_mem (unitAddr_mem_Gt δ) (G_le_Gt g.2)⟩
-  show unitReducedNorm₂ _ = 1
-  rw [map_mul, map_inv, inv_mul_eq_one]; exact e
-
 def Γ.toG : Γ →* G := (unitAddr.comp Γ.subtype).codRestrict _ fun γ => unitAddr_mem_G.2 γ.2
 
 def Γ.toSL : Γ →* SL(3, ℚ_[ℓ]) where

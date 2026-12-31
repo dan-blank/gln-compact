@@ -1,5 +1,12 @@
 import Functoriality.SmallRank.Statements.MaassForms.Classical
-import Functoriality.SmallRank.Assembly.GaloisComparison.Main
+import Functoriality.SmallRank.Statements.SymmetricPowerDeduction.Conclusions
+import Functoriality.SmallRank.Statements.AutomorphyLifting.GlobalHypotheses
+import Functoriality.SmallRank.Assembly.GaloisComparison.SteinbergCondition
+import Functoriality.SmallRank.Assembly.GaloisComparison.CentreMap
+import Functoriality.SmallRank.Assembly.GaloisComparison.CoefficientFields
+import Functoriality.SmallRank.GaloisRepresentations.AutomorphyLifting.Main02
+import Functoriality.SmallRank.AutomorphicForms.SymmetricPowerDeduction.RamanujanSelberg
+import Functoriality.SmallRank.Assembly.AutomorphicComparison.Assembly
 open NumberField IsDedekindDomain UpperHalfPlane CongruenceSubgroup
 open scoped MatrixGroups
 noncomputable section

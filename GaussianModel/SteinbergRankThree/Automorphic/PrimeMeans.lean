@@ -17,13 +17,6 @@ section General
 
 variable {g h : Place F → V} {m n : V}
 
-theorem hasMean_iff : HasMean g m ↔ Tendsto (fun x => (Real.log x)⁻¹ • mertensSum g x) atTop (𝓝 m) := .rfl
-
-theorem mertensSum_sub (g : Place F → V) {y x : ℝ} (l : y ≤ x) :
-    mertensSum g x - mertensSum g y = ∑ v ∈ primes F x with y < pnorm v, (Real.log (pnorm v) / pnorm v) • g v := by
-  rw [sub_eq_iff_eq_add, mertensSum, ← sum_filter_add_sum_filter_not _ fun v : Place F => y < pnorm v]
-  exact congrArg _ (sum_congr (by ext; simp only [mem_filter, mem_primes]; grind) fun _ _ => rfl)
-
 variable (F) in
 theorem mertens_first : ∃ C > 0, ∀ x ≥ 1, |∑ v ∈ primes F x, Real.log (pnorm v) / pnorm v - Real.log x| ≤ C :=
   RankTwoForms.Lattices.PrimeSums.mertens (v := id) Function.injective_id (by simp) fun _ _ => mem_primes
@@ -57,8 +50,6 @@ theorem summable_weight_higher : Summable fun v : Place F => if (pnorm v).Prime 
   linarith [(abs_le.1 (a x l)).2, sum_filter_add_sum_filter_not (primes F x) (fun v => (pnorm v).Prime) fun v => Real.log (pnorm v) / pnorm v]
 
 namespace HasMean
-
-theorem unique (a : HasMean g m) (b : HasMean g n) : m = n := tendsto_nhds_unique a b
 
 theorem of_eq (a : HasMean g m) (e : ∀ v, g v = h v) (k : m = n) : HasMean h n := k ▸ funext e ▸ a
 
@@ -126,13 +117,6 @@ theorem hasMean_of_tendsto {C : ℝ} (b : ∀ v, ‖g v‖ ≤ C) (t : Tendsto g
 theorem hasMean_indicator_zero {T : Set (Place F)} (h : ∀ᶠ v : Place F in cofinite, (pnorm v).Prime → v ∉ T) : HasMean (T.indicator 1) (0 : ℝ) :=
   hasMean_of_tendsto (C := 1) (fun v => (norm_indicator_le_norm_self ..).trans (by simp))
     (tendsto_nhds_of_eventually_eq ((Automorphic.eventually_degOne.2 h).mono fun v h => by simp [h]))
-
-theorem HasMean.tendsto_rpow (a : HasMean g m) {b : ℝ} (p : 0 ≤ b) : Tendsto (fun Q => (Real.log Q)⁻¹ • mertensSum g (Q ^ b)) atTop (𝓝 (b • m)) := by
-  rcases p.eq_or_lt with rfl | p
-  · have : primes F 1 = ∅ := eq_empty_of_forall_notMem fun v m => by linarith [mem_primes.1 m, two_le_pnorm v]
-    simp [mertensSum, this]
-  refine (((hasMean_iff.1 a).comp (tendsto_rpow_atTop p)).const_smul b).congr' ((eventually_gt_atTop 0).mono fun Q l => ?_)
-  simp only [Function.comp, smul_smul, Real.log_rpow l]; congr 1; field_simp
 
 end General
 

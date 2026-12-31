@@ -1,2 +1,0 @@
-import GaussianModel.SteinbergRankThree.Lamination.Ordinary.TaylorAlongGraph
-import GaussianModel.SteinbergRankThree.Lamination.Ordinary.Product

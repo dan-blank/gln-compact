@@ -25,8 +25,6 @@ theorem adjoin_const (h : k X) : k.adjoin A X := k.le_adjoin A h
 @[simp] theorem adjoin_self (k : SubField Ω) (A : ∀ g, Ω.Sub (s g)) (g) : k.adjoin A (A g) := (adjoin_le.1 le_rfl).2 g
 @[simp] theorem bot_adjoin : (⊥ : SubField Ω).adjoin A = gen A := bot_sup_eq _
 @[gcongr] theorem adjoin_mono (l : k ≤ F) : k.adjoin A ≤ F.adjoin A := sup_le_sup_right l _
-theorem sup_adjoin : F ⊔ k.adjoin A = (F ⊔ k).adjoin A := (sup_assoc ..).symm
-
 section
 variable {t : H → Type} [∀ h, Finite (t h)] {B : ∀ h, Ω.Sub (t h)}
 
@@ -83,17 +81,11 @@ theorem iSup_directed {I : Sort*} [Nonempty I] {F : I → SubField Ω} (d : Dire
   simp only [Class.iSup_apply (P := fun i => (F i).toClass) d, ← exists_and_right]
   exact forall₂_congr fun _ _ => exists_comm
 
-theorem adjoin_countable (h : k.adjoin A X) : ∃ S : Set G, S.Countable ∧ k.adjoin (fun g : S => A g) X := by
-  obtain ⟨S, c, m⟩ := Class.span_countable (adjoin_iff_span.1 h)
-  exact ⟨Prod.snd '' S, c.image _, (SubField.closed _).span_le.2
-    ⟨k.le_adjoin _, fun p => perm_mem _ _ (k.adjoin_self (fun g : Prod.snd '' S => A g) ⟨p.1.2, p.1, p.2, rfl⟩)⟩ m⟩
-
 theorem gen_members (F : SubField Ω) : (gen fun X : F.Members => X.2.1) = F :=
   le_antisymm (gen_le.2 (·.2.2)) (F.toClass.gen_members.ge.trans (Class.gen_le.2 (gen_self fun X : F.Members => X.2.1)))
 
 variable [Complete Ω] (j : SitedFieldEmbedding Ω Ω')
 
-theorem image_sup : (k ⊔ F).image j = k.image j ⊔ F.image j := (gc j).l_sup
 theorem image_adjoin : (k.adjoin A).image j = (k.image j).adjoin fun g => j (A g) :=
   eq_of_forall_ge_iff fun _ => by simp [adjoin_le, gc j _ _]
 

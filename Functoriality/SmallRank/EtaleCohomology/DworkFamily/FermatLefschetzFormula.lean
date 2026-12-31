@@ -402,8 +402,6 @@ theorem J0_th (l : ℕ) [Fact l.Prime] (j : Qb →+* Ql l) (m s : ℕ) : (J0 l j
   (exists_jacobi_th_eq_thK j (pk0 l j)).choose_spec m s
 end FermatDiagonalActionJacobiCount
 
-theorem jac : ∀ (l : ℕ) [Fact l.Prime] (j : Qb →+* Ql l), Nonempty (DworkFamily.Jac l j) :=
-  fun l _ j => ⟨FermatDiagonalActionJacobiCount.J0 l j⟩
 end DworkFamily.G
 end
 end

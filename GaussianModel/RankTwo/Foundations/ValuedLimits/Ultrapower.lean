@@ -40,9 +40,6 @@ protected theorem comp {τ : SitedFieldEmbedding K' K''} {d} (k : IsScalingEmbed
 theorem excMod_eq (p : 0 < s := by positivity) : excMod s (σ X) (σ Y) = excMod (s * c) X Y := by
   rw [excMod_eq_test _ _ p, excMod_eq_test _ _ (mul_pos p h.pos), ← h.test_eq _ _ p, Lax.map_prod, σ.rk_eq]
 
-theorem distMod_eq (p : 0 < s := by positivity) : distMod s (σ X) (σ Y) = distMod (s * c) X Y := by
-  rw [distMod, h.excMod_eq X Y p, h.excMod_eq Y X p, distMod]
-
 theorem rk_map_red : rk ((red (σ X)).map f) = rk ((red X).map f) :=
   tendsto_nhds_unique ((tendsto_test_zero f (σ X)).congr' (eventually_nhdsWithin_of_forall (s := Set.Ioi 0) fun _ p => h.test_eq f X p)) <|
     (tendsto_test_zero f X).comp <| by simpa using TendstoNhdsWithinIoi.mul_const (c := (0 : ℝ)) h.pos tendsto_id

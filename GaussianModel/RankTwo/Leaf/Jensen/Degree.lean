@@ -87,8 +87,6 @@ theorem affine {k : FldInt} (o : k ≠ 0) (w : Pt) : V.Degree H n fun i z => W i
   obtain ⟨A, M, c, p, f, r, m, l, a⟩ := h.approx e (t.affine o w) p
   exact ⟨_, M, c, p, f.affine w o, by rwa [corank, f.rank_affine w o], m, l.trans' (by gcongr; exact H.affine w o f), a⟩
 
-theorem translate (w : Pt) : V.Degree H n fun i z => W i (z + w) := by simpa using h.affine one_ne_zero w
-
 variable {s : Finset γ} {P : γ → Ultrafilter Pt} {w : γ → Qbar} {t : γ → ℚ}
 
 theorem sum_le (m : α) (e : β → α) {u : Finset β} {c : β → γ → ℝ} {b : ℝ} (o : ∀ i ∈ s, V.Over (P i) (w i) (t i)) (b0 : 0 ≤ b)
@@ -122,11 +120,6 @@ theorem jensen (m : α) (e : β → α) {u : Finset β} {c : β → γ → ℝ} 
   refine (J (M := M none) (fun j => M (if m : j ∈ u then some ⟨j, m⟩ else none)) u s P w t c a b f (m.span _)
     (fun X l => by simpa [m.core] using le_core_iff.2 l) (fun _ => ⟨m.comm .., m.comm ..⟩) o z lo hi).trans' ?_
   rw [← sum_coe_sort u]; simp
-
-theorem two (m m' : α) {c : γ → ℝ} {a b : ℝ} (o : ∀ i ∈ s, V.Over (P i) (w i) (t i)) (z : ∑ i ∈ s, c i = 0)
-    (l : ∀ x, ∑ i ∈ s, c i * V.level (w i) (t i) x ∈ Set.Icc a b) : ∑ i ∈ s, c i * ∫ θ, value (P i) (fun z => W m z - W m' z) θ ≤ n * (b - a) := by
-  simpa only [sum_singleton] using h.jensen J m (fun _ => m') (u := {()}) (c := fun _ => c) (a := fun _ => a) o (fun _ _ => z) (fun _ _ x => (l x).1)
-    (b := b) fun x => by simpa using (l x).2
 
 end Degree
 

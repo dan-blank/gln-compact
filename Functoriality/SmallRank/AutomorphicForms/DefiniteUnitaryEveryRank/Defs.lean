@@ -103,13 +103,6 @@ def T.TaylorWilesSystemExistsEveryRank : Prop := ∀ (l a : ℕ) [Fact l.Prime] 
         ∃ z, AutomorphyLiftingStatement.Iso (Gal L) (gen ((M₀ k).r z)) (gen ((𝒜 k).r x))
 section
 open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Res HasCongruentHeckePolynomials
-def SystemSmallAuxiliaryLevel : Prop := ∀ (l a : ℕ) [Fact l.Prime] (K : Fld) [NumberField K] ι (π' : Cusp K (Fin a)) R'
-  (P₃ : Ideal Zb) (T : Finset (Ideal Zb)), Known K ι π' R' → P₃.IsMaximal → Spl K P₃ → (l : Zb) ∉ P₃ →
-  Cov l K T {P | Same (kp K) P₃ P} → ∃ E₀ : Cf l, FiniteDimensional ℚ_[l] E₀ ∧ ∀ E, E₀ ≤ E →
-    Res (kp K) K T E (red R') → ∃ (d : ℕ) (M₀ : Unit → HeckeModule E (Gal K) a (Fin d → OE E)),
-      Sys (kp K) K T (red R') (fun _ P σ => (l : Zb) ∈ P → TameTaylorWilesSystems.Box a (a - 1) K P σ) M₀ ∧
-      (∃ x, AutomorphyLiftingStatement.Iso (Gal K) (gen R') (gen ((M₀ ()).r x))) ∧
-      ∀ x, ∃ π : Cusp K (Fin a), Out ι π ((M₀ ()).r x) {P | Same (kp K) P₃ P}
 def SystemLargePrime : Prop := ∀ a : ℕ, ∃ C : ℕ, ∀ (l : ℕ) [Fact l.Prime] (K : Fld) [NumberField K] ι
   (π' : Cusp K (Fin a)) R' (Y : TameTypeData l a) (T : Finset (Ideal Zb)), Known K ι π' R' →
   Lrg C l K → Y.Ok K ∅ (red R') → Y.T ⊆ T → Cov l K T (Y.U K) →
@@ -127,15 +120,6 @@ def CongruenceWeightZero : Prop := ∀ n : ℕ, ∃ C : ℕ, ∀ (l : ℕ) [Fact
   (∀ P : Ideal Zb, P.IsMaximal → P ∉ U → Sph π P) →
   ∃ (π₁ : Cusp K (Fin n)) (r₁ : Rep n (Ol l)), W0 π₁ ∧ IsAttachedHalfExponent π₁ ι (hf n) r₁ ∧ AutomorphyLiftingStatement.Iso (Gal K) (red r₁) (red r) ∧
     (∀ P ∈ U, ∃ X, IsUnlinkedPrincipalSeries π₁ P X) ∧ ∀ P : Ideal Zb, P.IsMaximal → P ∉ U → Sph π₁ P
-def JacobiSumWeightsMetabelianRigidity : Prop := ∀ (l n : ℕ) [Fact l.Prime] (K : Fld) [NumberField K] (ι : Ql l ≃+* ℂ)
-  (π : Cusp K (Fin n)) (r : Rep n (Ol l)) (U : Set (Ideal Zb)) (wt : (K →+* ℂ) → Fin n → ℤ), Rg π → IsDefiniteUnitaryBaseField l n K →
-  IsDominantConjSelfDualWeight wt → IsAttachedHalfExponent π ι (hf n) r →
-  Irr (Gal K) (red r) → IsSplitPlaceSetAwayFromEll l K U → (∀ P ∈ U, HasIwahoriFixedVector π P ∧ loc K P ≤ Gal (cyc (l ^ n))) →
-  (∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → n ≤ GaloisComparison.qq K P) →
-  (∀ P : Ideal Zb, P.IsMaximal → P ∉ U → (l : Zb) ∉ P → Sph π P) →
-  ∃ (π₃ : Cusp K (Fin n)) (r₃ : Rep n (Ol l)), IsUnitaryConjSelfDual π₃ ∧ π₃.Wt wt ∧ IsAttachedHalfExponent π₃ ι (hf n) r₃ ∧
-    AutomorphyLiftingStatement.Iso (Gal K) (red r₃) (red r) ∧ ∀ P : Ideal Zb, P.IsMaximal →
-      ((P ∈ U ∨ (l : Zb) ∈ P) → ∃ X, IsUnlinkedPrincipalSeries π₃ P X) ∧ (P ∉ U → (l : Zb) ∉ P → Sph π₃ P)
 end
 end AutomorphyLifting.E
 end
@@ -554,223 +538,12 @@ open scoped Matrix Classical NumberField
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 open AutomorphicRepresentationsGL (Cusp)
 set_option linter.unusedSectionVars false
-
-namespace AutomorphyLifting.E
-namespace UnitaryLevelSystemAllRanks
-open _root_.TameTaylorWilesSystems hiding Aut
-variable {l a : ℕ} [Fact l.Prime] {K : Fld} [NumberField K] {T : Finset (Ideal Zb)} {ι : Ql l ≃+* ℂ}
-
-theorem inDefiniteUnitaryRange_of_conjSelfDualSphericalInert {wt : (K →+* ℂ) → Fin a → ℤ} {π : Cusp K (Fin a)} (h : IsConjSelfDualSphericalInert wt π) (ha1 : 1 < a)
-    (hFd : PolarisedDeformation.Fd K) : Rg π :=
-  ⟨ha1, hFd, h.conjSelfDual₂, ⟨wt, h.wt⟩, fun P hP => by
-    by_cases hs : PolarisedDeformation.Spl K P
-    · exact Or.inl hs
-    · exact Or.inr (h.inert P hP hs)⟩
-
-theorem isAttachedHalfExponent_of_iso_of_unitary (hAt : At) {n : ℕ} {π : Cusp K (Fin n)} {e : ℤ} {R R' : Rep n (Ol l)} (h0 : 0 < n)
-    (hu : π.Unitary) (h : IsAttachedHalfExponent π ι e R) (hr : IsRep (Gal K) R') (hi : AutomorphyLiftingStatement.Iso (Gal K) (gen R) (gen R')) :
-    IsAttachedHalfExponent π ι e R' :=
-  ((hAt l n K ι π e R).2 h0 hu h).2.2.2.2.1 R' hr hi
-
-section ad
-variable (𝒢 : DefiniteUnitaryGroupDatum l a K ∅) (𝒟 : UD0 𝒢 ι 0) (Q : Finset (Pl K)) (J : ∀ w : Pl K, Subgroup (Gv w a))
-  {E : Cf l} (D' : Fac (PolarisedDeformation.kp K) K T a 𝒢.Γ (𝒢.D.levelAtPlaces Q J))
-
-structure AutomorphicModuleDataEveryRank (η : ∀ w : Pl K, Gv w a → OE E) : Type 1 where
-  τ : 𝒢.Γ → Matrix (Fin 𝒢.n × Fin 𝒟.d) (Fin 𝒢.n × Fin 𝒟.d) (OE E)
-  𝒜 : AutomorphyLifting.LR.Aut D' 𝒢.Δ E τ
-  e : 𝒜.X ≃ 𝒟.X
-  hτ : ∀ g i j, (τ g i j : Ql l) = (∏ w ∈ Q, (η w (𝒢.D.p w g⁻¹) : Ql l)) * 𝒢.τ 𝒟.ξ g i j
-  hV : ∀ x, 𝒜.V x = 𝒟.V (e x)
-  hr : ∀ x, 𝒜.r x = 𝒟.r (e x)
-
-variable {𝒢 𝒟 Q J D'} {η : ∀ w : Pl K, Gv w a → OE E}
-
-theorem τ_map (A : AutomorphicModuleDataEveryRank 𝒢 𝒟 Q J D' η) (g : 𝒢.Γ) : (A.τ g).map ((↑) : OE E → Ql l) =
-    (∏ w ∈ Q, (η w (𝒢.D.p w g⁻¹) : Ql l)) • 𝒢.τ 𝒟.ξ g := by
-  ext i j
-  simp [A.hτ]
-
-theorem occ_iff_inf_SJ_ne_bot (hT : S1.ExcludedPrimesHypothesis l (PolarisedDeformation.kp K) ∅ T Q) (hp : D'.p = 𝒢.D.p) (A : AutomorphicModuleDataEveryRank 𝒢 𝒟 Q J D' η)
-    {Q' : Finset (Pl K)} {b : Pl K → Fin a → ℕ} {χ : ∀ w : Pl K, Fin a → Fv w → Ql l}
-    (hB : Adm (PolarisedDeformation.kp K) T Q' b χ) (x : A.𝒜.X) : A.𝒜.OccursAtLevel Q' b χ x ↔
-      𝒟.V (A.e x) ⊓ 𝒢.D.CharacterIsotypicForms 𝒢.Δ (𝒢.τ 𝒟.ξ) (Q ∪ Q') (S1.CombinedLevel Q J b)
-        (S1.ec Q (fun w g => (η w g : Ql l)) b χ) ≠ ⊥ := by
-  unfold AutomorphyLifting.LR.Aut.OccursAtLevel
-  rw [A.hV, S1.S_eq hT 𝒢.D D' hp J rfl (fun w g => (η w g : Ql l)) 𝒢.Δ (𝒢.τ 𝒟.ξ) _ (τ_map A) hB]
-
-theorem occ_empty_iff_inf_SJ_ne_bot (hp : D'.p = 𝒢.D.p) (A : AutomorphicModuleDataEveryRank 𝒢 𝒟 Q J D' η) (x : A.𝒜.X) : A.𝒜.OccursAtLevel ∅ 0 1 x ↔
-    𝒟.V (A.e x) ⊓ 𝒢.D.CharacterIsotypicForms 𝒢.Δ (𝒢.τ 𝒟.ξ) Q J (fun w g => (η w g : Ql l)) ≠ ⊥ := by
-  unfold AutomorphyLifting.LR.Aut.OccursAtLevel
-  rw [A.hV]
-  have : D'.S 𝒢.Δ (fun g => (A.τ g).map ((↑) : OE E → Ql l)) ∅ 0 1 =
-      𝒢.D.CharacterIsotypicForms 𝒢.Δ (𝒢.τ 𝒟.ξ) Q J (fun w g => (η w g : Ql l)) := by
-    unfold Fac.S Fac.CharacterIsotypicForms
-    have hl : D'.lev ∅ (0 : Pl K → Fin a → ℕ) = 𝒢.D.levelAtPlaces Q J := by simp [Fac.lev]
-    rw [hl]
-    congr 1
-    funext g
-    simp only [Finset.prod_empty, one_smul]
-    exact τ_map A g
-  rw [this]
-
-theorem good_of_iso_of_irreducible_reduction (A : AutomorphicModuleDataEveryRank 𝒢 𝒟 Q J D' η) {x : A.𝒜.X} {σ : Rep a (Ol l)} (hI : Irr (Gal K) (red σ))
-    (hi : AutomorphyLiftingStatement.Iso (Gal K) (gen σ) (gen (A.𝒜.r x))) : 𝒟.gd (A.e x) :=
-  𝒟.up _ (by rw [← A.hr]; exact AutomorphicRepresentationsGL.irr_iso hi (TensorProductLifting.irr_gen hI))
-
-theorem spherical_of_occ_of_apart (hF : _root_.TameTaylorWilesSystems.T.FinIdx) (hO : AutomorphyLifting.E.T.Out0) (hT : S1.ExcludedPrimesHypothesis l (PolarisedDeformation.kp K) ∅ T Q)
-    (hp : D'.p = 𝒢.D.p) (hQ : IsAdmissibleOpenLevel (PolarisedDeformation.kp K) ∅ Q J (fun w g => (η w g : Ql l)))
-    (A : AutomorphicModuleDataEveryRank 𝒢 𝒟 Q J D' η) {Q' : Finset (Pl K)} {b : Pl K → Fin a → ℕ}
-    {χ : ∀ w : Pl K, Fin a → Fv w → Ql l} (hB : Adm (PolarisedDeformation.kp K) T Q' b χ) {x : A.𝒜.X}
-    (hg : 𝒟.gd (A.e x)) (hx : A.𝒜.OccursAtLevel Q' b χ x) {P : Ideal Zb} (hP : P.IsMaximal)
-    (hap : ∀ w ∈ Q ∪ Q', ∀ P', Ov w P' → ¬ Same (PolarisedDeformation.kp K) P P') : PolarisedDeformation.Sph (𝒟.π (A.e x)) P := by
-  by_cases hs : PolarisedDeformation.Spl K P
-  · obtain ⟨w, hw⟩ : ∃ w : Pl K, (PolarisedDeformation.pt K P hP).v = w := ⟨_, rfl⟩
-    have hov : Ov w P := hw ▸ UnitaryFormTowers.liesOver_place₂ hP
-    have same : ∀ P'', Ov w P'' → Same K P P'' := fun P'' h => UnitaryFormTowers.same_place_of_liesOver hov h
-    have hgd : Gd (PolarisedDeformation.kp K) ∅ w := fun P'' h => by
-      obtain ⟨g, hg, rfl⟩ := same P'' h
-      exact ⟨fun P' hP' => absurd hP' (Finset.notMem_empty _), UnitaryFormTowers.spl_conj hs hg⟩
-    have hap' : ∀ w' ∈ Q ∪ Q', Apart (PolarisedDeformation.kp K) w w' := fun w' hw' P1 P2 h1 h2 s =>
-      hap w' hw' P2 h2 (UnitaryFormTowers.same_trans (UnitaryFormTowers.same_mono (UnitaryFormTowers.subfield_le_self K) (same P1 h1)) s)
-    exact (hO l a K ι 𝒢 0 𝒟 (Q ∪ Q') (S1.CombinedLevel Q J b) (S1.ec Q (fun w g => (η w g : Ql l)) b χ) (A.e x) w hg
-      (S1.isAdmissibleOpenLevel_combinedLevel hF hT hQ hB) ((occ_iff_inf_SJ_ne_bot hT hp A hB x).1 hx)).1 P hgd hap' hov
-  · exact (𝒟.mem _ hg).inert P hP hs
-
-theorem out_mk (hF : _root_.TameTaylorWilesSystems.T.FinIdx) (hO : AutomorphyLifting.E.T.Out0) (hAt : At) (ha : 0 < a) (hT : S1.ExcludedPrimesHypothesis l (PolarisedDeformation.kp K) ∅ T Q)
-    (hp : D'.p = 𝒢.D.p) (hQ : IsAdmissibleOpenLevel (PolarisedDeformation.kp K) ∅ Q J (fun w g => (η w g : Ql l)))
-    (A : AutomorphicModuleDataEveryRank 𝒢 𝒟 Q J D' η) {x : A.𝒜.X} (hg : 𝒟.gd (A.e x)) (hx : A.𝒜.OccursAtLevel ∅ 0 1 x) {r : Rep a (Ol l)}
-    (hrep : IsRep (Gal K) r) (hi : AutomorphyLiftingStatement.Iso (Gal K) (gen r) (gen (A.𝒜.r x)))
-    {U : Set (Ideal Zb)} (hs : ∀ P : Ideal Zb, P.IsMaximal → P ∉ U → ∀ w ∈ Q, ∀ P', Ov w P' → ¬ Same (PolarisedDeformation.kp K) P P') :
-    Out ι (𝒟.π (A.e x)) r U := by
-  have hm' := 𝒟.mem _ hg
-  have h2 : AutomorphyLiftingStatement.Iso (Gal K) (gen (𝒟.r (A.e x))) (gen r) := HeckeEigensystems.iso_symm (A.hr x ▸ hi)
-  refine ⟨⟨hm'.conjSelfDual₂, hm'.wt⟩, isAttachedHalfExponent_of_iso_of_unitary hAt ha hm'.conjSelfDual₂.1 (𝒟.att _ hg) hrep h2, fun P hP h => ?_⟩
-  exact spherical_of_occ_of_apart hF hO hT hp hQ A HeckeEigensystems.adm_nil hg hx hP fun w hw => hs P hP h w (by simpa using hw)
-
-theorem box_of_occ_above_ell (hF : _root_.TameTaylorWilesSystems.T.FinIdx) (hO : AutomorphyLifting.E.T.Out0) (hC : CrystallineWeightZeroEveryRank) (hAt : At) (hb : IsDefiniteUnitaryBaseField l a K) (ha1 : 1 < a)
-    (hT : S1.ExcludedPrimesHypothesis l (PolarisedDeformation.kp K) ∅ T Q) (hp : D'.p = 𝒢.D.p) (hQ : IsAdmissibleOpenLevel (PolarisedDeformation.kp K) ∅ Q J (fun w g => (η w g : Ql l)))
-    (hQl : ∀ w ∈ Q, ∀ P', Ov w P' → (l : Zb) ∉ P')
-    (A : AutomorphicModuleDataEveryRank 𝒢 𝒟 Q J D' η) {Q' : Finset (Pl K)} {b : Pl K → Fin a → ℕ}
-    {χ : ∀ w : Pl K, Fin a → Fv w → Ql l} (hB : Adm (PolarisedDeformation.kp K) T Q' b χ) {x : A.𝒜.X}
-    (hx : A.𝒜.OccursAtLevel Q' b χ x) {σ : Rep a (Ol l)} (hσ : IsRep (Gal K) σ) (hI : Irr (Gal K) (red σ))
-    (hi : AutomorphyLiftingStatement.Iso (Gal K) (gen σ) (gen (A.𝒜.r x))) {P : Ideal Zb} (hP : P.IsMaximal) (hl : (l : Zb) ∈ P) :
-    TameTaylorWilesSystems.Box a (a - 1) K P σ := by
-  have hap : ∀ w ∈ Q ∪ Q', ∀ P', Ov w P' → ¬ Same (PolarisedDeformation.kp K) P P' := fun w hw P' hov s => by
-    rcases Finset.mem_union.1 hw with h | h
-    · exact hQl w h P' hov ((UnitaryFormTowers.same_nat s l).1 hl)
-    · exact (hT P' hov.1 ((hB.1 w h).1 P' hov).1).2.1 ((UnitaryFormTowers.same_nat s l).1 hl)
-  have hg := good_of_iso_of_irreducible_reduction A hI hi
-  have hm' := 𝒟.mem _ hg
-  have h2 : AutomorphyLiftingStatement.Iso (Gal K) (gen (𝒟.r (A.e x))) (gen σ) := HeckeEigensystems.iso_symm (A.hr x ▸ hi)
-  exact hC l a K ι (𝒟.π (A.e x)) σ (inDefiniteUnitaryRange_of_conjSelfDualSphericalInert hm' ha1 hb.fd) hm'.wt hb
-    (isAttachedHalfExponent_of_iso_of_unitary hAt (lt_trans zero_lt_one ha1) hm'.conjSelfDual₂.1 (𝒟.att _ hg) hσ h2) hI P hP hl
-    (spherical_of_occ_of_apart hF hO hT hp hQ A hB hg hx hP hap)
-end ad
-
-end UnitaryLevelSystemAllRanks
-end AutomorphyLifting.E
-end
-section
-
-open scoped Matrix Classical NumberField
-open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
-open AutomorphicRepresentationsGL (Cusp)
-set_option linter.unusedSectionVars false
 set_option linter.unusedVariables false
 set_option linter.style.haveILetI false
 
 namespace AutomorphyLifting.E
 open _root_.TameTaylorWilesSystems hiding Aut
 open UnitaryLevelSystemAllRanks
-
-theorem systemSmallAuxiliaryLevel_of_attachedProperties (hU : UnitaryFormsExistEveryRank) (hA : T.AutOf0) (hS : T.TaylorWilesSystemExistsEveryRank) (hO : T.Out0) (hC : CrystallineWeightZeroEveryRank)
-    (hF : _root_.TameTaylorWilesSystems.T.FinIdx) (hAt : At) (hG : BaseChangeAndInduction.Glob) : SystemSmallAuxiliaryLevel := by
-  intro l a _ K _ ι π' R' P₃ T hk hmax₃ hs₃ hl₃ hCov
-  have hbf := hk.bf
-  have ha : 0 < a := lt_trans zero_lt_one hk.one
-  have hfk : FiniteDimensional ℚ K := inferInstance
-  have hu : π'.Unitary := hk.w0.1.1
-  obtain ⟨w₃, hw₃⟩ : ∃ w : Pl K, (PolarisedDeformation.pt K P₃ hmax₃).v = w := ⟨_, rfl⟩
-  have hov₃ : Ov w₃ P₃ := hw₃ ▸ UnitaryFormTowers.liesOver_place₂ hmax₃
-  have same₃ : ∀ P'', Ov w₃ P'' → Same K P₃ P'' := fun P'' h => UnitaryFormTowers.same_place_of_liesOver hov₃ h
-  have inU₃ : ∀ P'', Ov w₃ P'' → Same (PolarisedDeformation.kp K) P₃ P'' := fun P'' h => UnitaryFormTowers.same_mono (UnitaryFormTowers.subfield_le_self K) (same₃ P'' h)
-  have gd₃ : Gd (PolarisedDeformation.kp K) ∅ w₃ := fun P'' h => by
-    obtain ⟨g, hg, rfl⟩ := same₃ P'' h
-    exact ⟨fun P' hP' => absurd hP' (Finset.notMem_empty _), UnitaryFormTowers.spl_conj hs₃ hg⟩
-  have l₃ : (l : 𝓞 K) ∉ w₃.asIdeal := fun h => hl₃ ((UnitaryFormTowers.natCast_mem_iff_of_liesOver hov₃ l).2 h)
-  obtain ⟨𝒢, -, -, h𝒢⟩ := hU l a K ι hk.one hbf
-  obtain ⟨𝒟⟩ := h𝒢 0 UnitaryFormTowers.isDominantConjSelfDualWeight_zero
-  obtain ⟨mf, hmf⟩ := UnitaryFormTowers.iso_deep (v := w₃) (hG K a π' w₃ ha).1
-  set M := 1 + mf
-  have hM1 : 1 ≤ M := Nat.le_add_right 1 _
-  set Q : Finset (Pl K) := {w₃}
-  set J : ∀ w : Pl K, Subgroup (Gv w a) := fun w => SymplecticTransfer.PrincipalCongruenceSubgroupGL w (Fin a) M
-  have hQgd : ∀ w ∈ Q, Gd (PolarisedDeformation.kp K) ∅ w := fun w hw => by
-    rw [Finset.mem_singleton.1 hw]; exact gd₃
-  obtain ⟨E₁, hE₁, hρ₁⟩ := 𝒢.int
-  obtain ⟨E₀, hE₁₀, hE₀, -, hE₀'⟩ := HeckeEigensystems.exists_field K hfk hk.att.1 E₁ hE₁ ∅ (2 ^ a)
-  refine ⟨E₀, hE₀, fun E hE hRes => ?_⟩
-  have hfE := hRes.fd
-  have hρE : ∀ g i j, 𝒢.ρ g i j ∈ OE E := fun g i j => by
-    have := LocalLiftingRing.mem_coefficientRing_iff.1 (hρ₁ g i j)
-    exact LocalLiftingRing.mem_coefficientRing_iff.2 ⟨hE (hE₁₀ this.1), this.2⟩
-  have hsm := UnitaryFormTowers.small 𝒢 E Q hQgd hM1 (Finset.mem_singleton_self w₃) l₃
-  have hTm : ∀ P ∈ T, P.IsMaximal := hRes.reps.1
-  have hHT : S1.ExcludedPrimesHypothesis l (PolarisedDeformation.kp K) ∅ T Q := fun P hP ho => by
-    obtain ⟨h1, h2⟩ := (hCov P hP).1 ho
-    refine ⟨fun P' hP' => absurd hP' (Finset.notMem_empty _), h2, fun w hw hov => h1 ?_⟩
-    rw [Finset.mem_singleton.1 hw] at hov
-    exact inU₃ P hov
-  obtain ⟨D', -, hDp, hη⟩ := hA l a K ι T 𝒢 𝒟 Q J E hk.one hbf.fd (fun P hP ho => (hHT P hP ho).2) hTm hfE
-    hρE hsm hQgd
-  set η : ∀ w : Pl K, Gv w a → OE E := fun _ _ => 1
-  have hAdm : IsAdmissibleOpenLevel (PolarisedDeformation.kp K) ∅ Q J (fun w g => (η w g : Ql l)) :=
-    ⟨fun w hw => ⟨hQgd w hw, UnitaryFormTowers.principalCongruenceSubgroupGL_le_Kx M, by simp [η], fun _ _ _ _ => by simp [η], M, UnitaryFormTowers.principalCongruence_le_principalCongruenceGL M,
-      fun _ _ => by simp [η]⟩, fun w hw w' hw' hne => absurd
-        ((Finset.mem_singleton.1 hw).trans (Finset.mem_singleton.1 hw').symm) hne⟩
-  obtain ⟨τ, 𝒜, e, hτ, hx⟩ := hη η hAdm
-  let A : AutomorphicModuleDataEveryRank 𝒢 𝒟 Q J D' η := ⟨τ, 𝒜, e, hτ, fun x => (hx x).1, fun x => (hx x).2⟩
-  have hQl : ∀ w ∈ Q, ∀ P', Ov w P' → (l : Zb) ∉ P' := fun w hw P' h => by
-    rw [Finset.mem_singleton.1 hw] at h
-    exact fun hP' => hl₃ ((UnitaryFormTowers.same_nat (inU₃ P' h) l).2 hP')
-  obtain ⟨y₀, hgy, hy₀⟩ := 𝒟.desc π' ⟨hk.w0.1, hk.w0.2, fun P hP _ => hk.sph P hP⟩
-  have hglob := 𝒟.glob y₀ Q J (fun w g => (η w g : Ql l)) hgy hAdm (fun w hw => ?_) (fun w hgd hap => ?_)
-  rotate_left
-  · rw [Finset.mem_singleton.1 hw, hy₀]
-    exact hmf M (Nat.le_add_left _ _) _ fun _ => by simp [η]
-  · rw [hy₀]
-    obtain ⟨P, hP⟩ := S1.exists_liesOver₂ w
-    obtain ⟨h1, h2⟩ := hk.sph P hP.1
-    rwa [S1.place_eq_of_over hP h1] at h2
-  set x₀ := A.e.symm y₀
-  have hex : A.e x₀ = y₀ := A.e.apply_symm_apply y₀
-  have hocc : A.𝒜.OccursAtLevel ∅ 0 1 x₀ := (occ_empty_iff_inf_SJ_ne_bot hDp A x₀).2 (by rw [hex]; exact hglob)
-  have hIrrK : Irr (Gal K) (red R') := hk.irr.mono inf_le_left
-  have hAx : IsAttachedHalfExponent π' ι (hf a) (A.𝒜.r x₀) := by
-    have := 𝒟.att y₀ hgy
-    rwa [hy₀, ← hex, ← A.hr] at this
-  obtain ⟨-, hgi, hri⟩ := ((hAt l a K ι π' (hf a) R').2 ha hu hk.att).2.2.2.1 _ hAx
-  have hIso₀ := hgi (TensorProductLifting.irr_gen hIrrK)
-  obtain ⟨X, hX⟩ := hri hIrrK
-  have hCg : HasSameResidualTraces K (red R') (A.𝒜.r x₀) := HeckeEigensystems.cg_conj X hX fun _ _ => rfl
-  obtain ⟨hE₀a, hE₀b⟩ := hE₀' E hE hfE
-  obtain ⟨d, M₀, hSys, hM⟩ := hS l a E (PolarisedDeformation.kp K) K T (red R') 𝒢.Γ (𝒢.D.levelAtPlaces Q J) 𝒢.Δ D' _ Unit
-    (fun _ => A.τ) (fun _ => A.𝒜) (fun _ P σ => (l : Zb) ∈ P → TameTaylorWilesSystems.Box a (a - 1) K P σ) hRes hE₀a hE₀b
-    (fun _ _ u _ i j => by simp)
-    (fun _ x Q' b χ hB hocc' σ hσ hi P hPT hl =>
-      box_of_occ_above_ell hF hO hC hAt hbf hk.one hHT hDp hAdm hQl A hB hocc' hσ.1 (MinimalSystemOccurrence.irr_lift hIrrK hσ) hi (hTm P hPT) hl)
-    ⟨(), x₀, hocc, hCg⟩
-  obtain ⟨h1, h2⟩ := hM ()
-  refine ⟨d, M₀, hSys, ?_, fun z => ?_⟩
-  · obtain ⟨z, hz⟩ := h2 x₀ hocc hCg
-    exact ⟨z, HeckeEigensystems.iso_trans hIso₀ (HeckeEigensystems.iso_symm hz)⟩
-  · obtain ⟨x, hxo, hxi⟩ := h1 z
-    have hb := hSys.base () z
-    refine ⟨𝒟.π (A.e x), out_mk hF hO hAt ha hHT hDp hAdm A (good_of_iso_of_irreducible_reduction A (MinimalSystemOccurrence.irr_lift hIrrK hb.lift) hxi) hxo hb.lift.1 hxi
-      fun P hP hU w hw P' hov s => hU ?_⟩
-    rw [Finset.mem_singleton.1 hw] at hov
-    exact UnitaryFormTowers.same_trans (inU₃ P' hov) (UnitaryFormTowers.same_symm s)
 
 theorem cuspFormLocalPropertyEveryRank_of_attachedProperties (hU : UnitaryFormsExistEveryRank) (hA : T.AutOf0) (hI : AutomorphyLifting.LR.T.InterpolationModPower) (hB : AutomorphyLifting.T.BfF) (hAt : At)
     (hLo : PolarisedDeformation.K.Lo) (hG : BaseChangeAndInduction.Glob) (hFl : PolarisedDeformation.K.Fl) (hUp : PolarisedDeformation.K.Up) : CuspFormLocalPropertyEveryRank := by

@@ -151,9 +151,6 @@ theorem Incl.squaresLe (h : 𝓕.Incl X Y) (x : 𝓕.Over X) (y : 𝓕.Rational 
 
 theorem Incl.upperLe (h : 𝓕.Incl X Y) (x : 𝓕.Over X) (y : 𝓕.UpperLe Y b) : 𝓕.UpperLe X b := ⟨h.rational x y.1, y.2, h.squaresLe x y.1 y.3⟩
 
-theorem Incl.spread (h : 𝓕.Incl X Y) (x : 𝓕.Over X) (y : 𝓕.Spread Y w) (d : ∀ i, 𝓕.deg X i = 𝓕.deg Y i) : 𝓕.Spread X w :=
-  ⟨h.rational x y.1, by simpa only [d] using h.squaresLe x y.1 y.2⟩
-
 theorem Incl.lowerLe (h : 𝓕.Incl X Y) (x : 𝓕.LowerLe X b) (y : 𝓕.Rational Y) (d : ∀ i, 𝓕.deg X i = 𝓕.deg Y i) : 𝓕.LowerLe Y b :=
   ⟨y, x.2, (y.squaresLe_iff false).2 (x.split.imp fun _ k => ⟨fun i => (k.1 i).of_le le_rfl fun _ p => by simpa [d] using h.lower_le x.1.over y i p, k.2⟩)⟩
 

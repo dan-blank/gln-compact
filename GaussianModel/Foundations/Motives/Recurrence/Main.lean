@@ -131,12 +131,5 @@ theorem liesAlong {Z : Flow} (N : Cover Θ Z) (m : ∀ ξ, N.field (A ξ)) : Lie
   exact ⟨m 0, fun t => i (Z'.real t), i.continuous.comp Z'.continuous_real, by simp [Z'.real_add], fun ξ =>
     ⟨by simp [pos], by simpa [pos] using (range.le ⟨Z'.real ξ, rfl⟩ 0).symm⟩⟩
 
-theorem exists_tower {F : Frobenii Θ.primes} {Ω : SubField L} (cl : IsClosure Θ.field Ω)
-    (h : ∀ X : ℕ → L.Sub Unit, (∀ n, Ω (X n)) → ∃ (Z : Flow) (N : Cover Θ Z), Nonempty (Tower F N.act) ∧ ∀ n, N.field (X n)) :
-    ∃ (Z : Flow) (N : Cover Θ Z), Nonempty (Tower F N.act) ∧ LiesAlong N.act A := by
-  obtain ⟨u, dense⟩ := TopologicalSpace.exists_dense_seq ℝ
-  obtain ⟨Z, N, T, m⟩ := h _ fun n => r.mem_closure cl (u n)
-  exact ⟨Z, N, T, r.liesAlong N fun ξ => dense.induction_on ξ ((N.field.closed _).preimage r.uniformContinuous.continuous) m⟩
-
 end Recurrent
 end GaussianFoundations.Motives

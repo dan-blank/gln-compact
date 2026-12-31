@@ -1,7 +1,7 @@
 import GaussianModel.Foundations.Integers.Theorems
 import GaussianModel.Foundations.Integers.ThetaCodeExistence
 import GaussianModel.Foundations.Integers.AbsoluteGalois.Main
-import GaussianModel.Foundations.Integers.AbsoluteGalois.FrobeniusSubgroup
+import GaussianModel.Foundations.CodesAndCurves.Symmetry.Group
 import GaussianModel.Foundations.Integers.BoxFunction.Main
 import GaussianModel.Foundations.Integers.FinitenessCriterion.Main
 import GaussianModel.Foundations.Integers.Interpolation.Curves

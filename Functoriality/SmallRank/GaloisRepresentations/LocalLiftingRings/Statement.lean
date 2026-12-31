@@ -1,7 +1,5 @@
 import Functoriality.SmallRank.GaloisRepresentations.LocalLiftingRings.Defs
 import Functoriality.SmallRank.GaloisRepresentations.AutomorphyLifting.AuxiliaryPrimeChoice
-import Functoriality.SmallRank.Statements.TensorProductLifting.Main
-import Functoriality.SmallRank.Statements.TensorProductLifting.AlgebraicModularForms
 section
 
 open scoped TensorProduct
@@ -632,11 +630,6 @@ def ConnUnr : Prop := ∀ (l n : ℕ) [Fact l.Prime] (k : Fld) (P : Ideal Zb), F
 def Triv : Prop := ∀ (l n : ℕ) [Fact l.Prime] (k : Fld) (P : Ideal Zb) (ρ ρ' : Rep n (Ol l)),
   FiniteDimensional ℚ k → P.IsMaximal → (l : Zb) ∉ P → (∀ g ∈ loc k P, ρ' g = 1) →
   Conn (loc k P) (fun _ => True) ρ ρ' → Unram k P (gen ρ)
-def InertialTypeOfConnectedLifts : Prop := ∀ (l n : ℕ) [Fact l.Prime] (k : Fld) (P : Ideal Zb) (ρ ρ' : Rep n (Ol l)),
-  FiniteDimensional ℚ k → P.IsMaximal → (l : Zb) ∉ P → Conn (loc k P) (fun _ => True) ρ ρ' →
-  (∀ σ ∈ Ine P ⊓ Gal k, (gen ρ σ).val.charpoly = (gen ρ' σ).val.charpoly) ∧
-  ∀ q t θ, t.Prime → orderOf (q : ZMod t) = n → Tame P t θ → Dec P ≤ Gal k →
-    TypeAt k P ρ' q θ → TypeAt k P ρ q θ
 def StShape {n l : ℕ} [Fact l.Prime] (k : Fld) (P : Ideal Zb) (φ : G) (R : Rep n (Ol l)) : Prop :=
   (∀ σ ∈ Ine P ⊓ Gal k, (gen R σ).val.charpoly = (X - 1) ^ n) ∧ ∃ a : Ql l, a ≠ 0 ∧
     (gen R φ⁻¹).val.charpoly = ∏ i : Fin n, (X - C (a * (qq k P : Ql l) ^ (i : ℕ)))
@@ -644,11 +637,6 @@ def LocalLiftingAuxiliaryStatement : Prop := ∀ (l n : ℕ) [Fact l.Prime] (k :
   FiniteDimensional ℚ k → P.IsMaximal → (l : Zb) ∉ P → IsFrob k P φ →
   Conn (loc k P) (fun _ => True) R ρ → (∀ σ ∈ Ine P ⊓ Gal k, IsNilpotent ((gen ρ σ).val - 1)) →
   (∃ σ ∈ Ine P ⊓ Gal k, ((gen ρ σ).val - 1) ^ (n - 1) ≠ 0) → StShape k P φ R
-def LiftsConnectAwayFromEll : Prop := ∀ (l n : ℕ) [Fact l.Prime] (k : Fld) (P : Ideal Zb) (ρ ρ' : Rep n (Ol l)),
-  FiniteDimensional ℚ k → P.IsMaximal → (l : Zb) ∉ P → loc k P ≤ Gal (cyc l) →
-  IsRep (loc k P) ρ → IsRep (loc k P) ρ' → (∀ g ∈ loc k P, red ρ g = 1) →
-  (∀ g ∈ loc k P, red ρ' g = 1) → Flag (loc k P) ρ 1 → Flag (loc k P) ρ' 1 →
-  Conn (loc k P) (fun _ => True) ρ ρ'
 def ConnEq (D : PH) : Prop := ∀ (n l : ℕ) [Fact l.Prime] (k k' : Fld) (P : Ideal Zb) (h : HodgeTateWeightFamily l)
   (ρ ρ' : Rep n (Ol l)), At l k P → k ≤ k' → FiniteDimensional ℚ k' →
   Conn (loc k P) (D.S k k' P h) ρ ρ' →
@@ -662,9 +650,6 @@ def Crit (D : PH) : Prop := ∀ (n l : ℕ) [Fact l.Prime] (k k' : Fld) (P : Ide
 def LatticesConnectOverExtension (D : PH) : Prop := ∀ (n l : ℕ) [Fact l.Prime] (k : Fld) (P : Ideal Zb) (ρ ρ' : Rep n (Ol l)),
   At l k P → IsRep (loc k P) ρ → IsRep (loc k P) ρ' → Iso (loc k P) (gen ρ) (gen ρ') →
   D.cris n l k P ρ → ∃ k', k ≤ k' ∧ FiniteDimensional ℚ k' ∧ simB D n l k' P ρ ρ'
-def ThorneConnectsRelationAgrees (D : PH) : Prop := ∀ (n l : ℕ) [Fact l.Prime] (k : Fld) (P : Ideal Zb)
-  (ρ₁ ρ₂ : Rep n (Ol l)), thorneRelation D n l k P ρ₁ ρ₂ ↔ simB D n l k P ρ₁ ρ₂ ∧
-    ((l : Zb) ∈ P → ∃ h, D.dR n l k P ρ₂ h ∧ Regular n P h)
 def Indep : Prop := ∀ (n l : ℕ) [Fact l.Prime] (H : Subgroup G)
   (ρ : Rep n (Ol l)) (X : GL (Fin n) (Ol l)), Good l H → IsRep H ρ →
   (∀ g ∈ H, red (cj X ρ) g = red ρ g) → ∀ Z ⊆ Lifts H (red ρ), Irred H (red ρ) Z →
@@ -673,147 +658,5 @@ def Indep : Prop := ∀ (n l : ℕ) [Fact l.Prime] (H : Subgroup G)
 end T
 
 variable {m : ℕ} (D : PH) (W : World m) (X : Ext W)
-structure HasConcreteFields : Prop where
-  simB : W.simB = simB D m
-  simV : X.V.simB = LocalLiftingRing.simB D (m * m)
-  cris : W.cris = D.cris m
-  pd : W.pd = pd D m
-  eta : ∀ (l : ℕ) [Fact l.Prime] k P ρ ρ' h, At l k P → IsRep (loc k P) ρ → IsRep (loc k P) ρ' →
-    D.dR m l k P ρ h → D.dR m l k P ρ' h → W.eta l k P ρ' → W.eta l k P ρ
-
-def SteinbergLiftStatement : Prop := ∀ (l : ℕ) [Fact l.Prime] (k : Fld) (P : Ideal Zb) (ρ R : Rep m (Ol l)) (φ : G),
-  FiniteDimensional ℚ k → P.IsMaximal → (l : Zb) ∉ P → IsFrob k P φ → W.sp l k P ρ →
-  W.simB l k P R ρ → T.StShape k P φ R
-def LocalLiftsConnectAwayFromEll : Prop := ∀ (l : ℕ) [Fact l.Prime] (k : Fld) (P : Ideal Zb) (ρ ρ' : Rep m (Ol l)),
-  FiniteDimensional ℚ k → P.IsMaximal → (l : Zb) ∉ P → loc k P ≤ Gal (cyc l) →
-  IsRep (loc k P) ρ → IsRep (loc k P) ρ' → (∀ g ∈ loc k P, red ρ g = 1) →
-  (∀ g ∈ loc k P, red ρ' g = 1) → Flag (loc k P) ρ 1 → Flag (loc k P) ρ' 1 → W.simB l k P ρ ρ'
-def SimEqW : Prop := ∀ (l : ℕ) [Fact l.Prime] (k : Fld) (P : Ideal Zb) ρ ρ', (l : Zb) ∈ P →
-  W.simB l k P ρ ρ' → (W.pd l k P ρ' → W.pd l k P ρ) ∧
-    (W.pd l k P ρ' → W.cris l k P ρ' → W.cris l k P ρ) ∧ (W.eta l k P ρ' → W.eta l k P ρ)
-
-end LocalLiftingRing
-end
-section
-
-open scoped NumberField Pointwise Matrix TensorProduct
-open IsDedekindDomain CharactersWithLocalConditions AutomorphyLiftingStatement AutomorphyLiftingStatement.World GaloisComparison TensorProductLifting
-
-namespace LocalLiftingRing
-section
-variable {m : ℕ} (W : World m) (X : Ext W)
-structure LocalConditionsStable : Prop where
-  stable_cris : Stable W.cris
-  stable_eta : Stable W.eta
-  stable_special₂ : Stable W.sp
-  fontaineLaffaille_potDiagonalisable : ∀ π, W.Pol π → ∀ (l : ℕ) [Fact l.Prime] ι (P : Ideal Zb), P.IsMaximal → (l : Zb) ∈ P →
-    UnramAt P (W.fld π) → W.unr π P → W.wt π + 2 ≤ l → W.pd l (W.fld π) P (W.r π l ι)
-  ord_lift : ∀ (l : ℕ) [Fact l.Prime] (k : Fld) (P : Ideal Zb), FiniteDimensional ℚ k →
-    P.IsMaximal → (l : Zb) ∈ P → loc k P ≤ Gal (cyc l) → ∃ ρ : Rep m (Ol l), IsRep (loc k P) ρ ∧
-      (∀ g ∈ loc k P, red ρ g = 1) ∧ W.pd l k P ρ ∧ W.cris l k P ρ ∧ W.eta l k P ρ
-  ss : ∀ π, W.Pol π → ∀ (l : ℕ) [Fact l.Prime] ι (V : Submodule (Ql l) (Fin m → Ql l)),
-    (∀ g ∈ Gal (W.fld π), ∀ v ∈ V, (gen (W.r π l ι) g).val *ᵥ v ∈ V) →
-    ∃ V' : Submodule (Ql l) (Fin m → Ql l),
-      (∀ g ∈ Gal (W.fld π), ∀ v ∈ V', (gen (W.r π l ι) g).val *ᵥ v ∈ V') ∧ IsCompl V V'
-  special_regular : ∀ (l : ℕ) [Fact l.Prime] (k : Fld) (P : Ideal Zb) ρ, FiniteDimensional ℚ k →
-    P.IsMaximal → (l : Zb) ∉ P → IsRep (loc k P) ρ → W.sp l k P ρ → ∃ σ ∈ Ine P ⊓ Gal k,
-      IsNilpotent ((gen ρ σ).val - 1) ∧ ((gen ρ σ).val - 1) ^ (m - 1) ≠ 0
-  sp_of : ∀ (l : ℕ) [Fact l.Prime] (k : Fld) (P : Ideal Zb) ρ, FiniteDimensional ℚ k →
-    P.IsMaximal → (l : Zb) ∉ P → IsRep (loc k P) ρ →
-    (∀ σ ∈ Ine P ⊓ Gal k, IsNilpotent ((gen ρ σ).val - 1)) →
-    (∃ σ ∈ Ine P ⊓ Gal k, ((gen ρ σ).val - 1) ^ (m - 1) ≠ 0) → W.sp l k P ρ
-  pure : ∀ F E₀ π, W.RC F E₀ π → ∀ (l : ℕ) [Fact l.Prime] (ι : Ql l ≃+* ℂ) (P : Ideal Zb) φ,
-    P.IsMaximal → (l : Zb) ∉ P → IsFrob (F ⊔ E₀) P φ →
-    ∃ (N : Matrix (Fin m) (Fin m) (Ql l)) (t : G → Ql l) (w : ℝ), IsNilpotent N ∧
-      (∀ σ ∈ Ine P ⊓ Gal (F ⊔ E₀), ∃ (g : Matrix (Fin m) (Fin m) (Ql l)) (n : ℕ), 0 < n ∧ g ^ n = 1 ∧
-        Commute g N ∧ (gen (W.r π l ι) σ).val = g * IsNilpotent.exp (t σ • N)) ∧
-      (∃ σ ∈ Ine P ⊓ Gal (F ⊔ E₀), t σ ≠ 0) ∧
-      N * (gen (W.r π l ι) φ⁻¹).val = (qq (F ⊔ E₀) P : Ql l) • ((gen (W.r π l ι) φ⁻¹).val * N) ∧
-      ResidualImage.IsPure (qq (F ⊔ E₀) P) (Matrix.toLin' ((gen (W.r π l ι) φ⁻¹).val.map ι))
-        (Matrix.toLin' (N.map ι)) w
-
-structure AutomorphyLiftingInputs : Prop where
-  automorphy_descent_rank_sq : ∀ (F F' E₀ : Fld) (l : ℕ) [Fact l.Prime] ι (R : Rep (m * m) (Ol l)), TR F → TR F' → ImaginaryQuadratic E₀ →
-    SolStep F F' → Adm F E₀ R → Irr (Gal (F' ⊔ E₀)) (gen R) →
-    (X.V.Auto F E₀ l ι R ↔ X.V.Auto F' E₀ l ι R)
-  tho17 : ∀ (F E₀ : Fld) (l : ℕ) [Fact l.Prime] ι (R R' : Rep (m * m) (Ol l)), Odd (m * m) → TR F →
-    ImaginaryQuadratic E₀ → Adm F E₀ R → Adm F E₀ R' → X.V.Auto F E₀ l ι R' →
-    Iso (Gal (F ⊔ E₀)) (red R) (red R') → Irr (Gal (F ⊔ E₀) ⊓ Gal (cyc l)) (red R) →
-    Adequate (red R '' (Gal (F ⊔ E₀) ⊓ Gal (cyc l) : Subgroup G)) →
-    (∀ P : Ideal Zb, P.IsMaximal → X.V.simB l (F ⊔ E₀) P R R') → X.V.Auto F E₀ l ι R
-  tho12 : ∀ (F E₀ : Fld) (l : ℕ) [Fact l.Prime] ι (R : Rep m (Ol l)) π, l ≠ 2 →
-    NoZeta l (F ⊔ E₀) → W.RC F E₀ π → W.w0 π → Adm F E₀ R →
-    Iso (Gal (F ⊔ E₀)) (red R) (red (W.r π l ι)) →
-    Adequate (red R '' (Gal (F ⊔ E₀) ⊓ Gal (cyc l) : Subgroup G)) →
-    (∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → W.st π P ∧
-      ∃ χ, Flag (loc (F ⊔ E₀) P) R χ ∧ ∀ g ∈ Ine P ⊓ Gal (F ⊔ E₀), χ g = 1) → W.Auto F E₀ l ι R
-  b221 : ∀ (F E₀ : Fld) (l : ℕ) [Fact l.Prime] ι (R : Rep m (Ol l)) θ, TR F → ImaginaryQuadratic E₀ → Adm F E₀ R →
-    Irr (Gal (F ⊔ E₀)) (gen R) → Ch W F E₀ θ → (X.autE l ι F E₀ (tw R θ) ↔ W.Auto F E₀ l ι R)
-  b224 : ∀ (F F' E₀ : Fld) σ (l : ℕ) [Fact l.Prime] ι (R w : Rep m (Ol l)) θ, TR F → ImaginaryQuadratic E₀ →
-    Cyc m F F' E₀ σ → Adm F E₀ R → Irr (Gal (F' ⊔ E₀)) (gen R) → Ch W F' E₀ θ →
-    IsInd (F ⊔ E₀) (F' ⊔ E₀) σ θ w → Irr (Gal (F ⊔ E₀)) (gen (tens R w)) →
-    X.V.Auto F E₀ l ι (tens R w) → X.autE l ι F' E₀ (tw R θ)
-  ai : ∀ (F F' E₀ : Fld) σ (l : ℕ) [Fact l.Prime] ι (R w : Rep m (Ol l)) θ, m.Prime → m ≠ 2 → TR F →
-    ImaginaryQuadratic E₀ → Cyc m F F' E₀ σ → Adm F E₀ R → Ch W F' E₀ θ → IsInd (F ⊔ E₀) (F' ⊔ E₀) σ θ w →
-    Irr (Gal (F ⊔ E₀)) (gen (tens R w)) → X.autE l ι F' E₀ (tw R θ) →
-    (∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → ∃ P' k a b, P'.IsMaximal ∧ Same F P' P ∧
-      F ⊔ E₀ ≤ k ∧ FiniteDimensional ℚ k ∧ IsRep (loc k P') (dg a) ∧ IsRep (loc k P') (dg b) ∧
-      W.cris l k P' (dg a) ∧ W.cris l k P' (dg b) ∧
-      X.V.simB l k P' (tens R w) (tens (dg a) (dg b)) ∧
-      ∀ g ∈ Dec P', Function.Injective fun x : Fin m × Fin m =>
-        X.hw l P' (a x.1) g + X.hw l P' (b x.2) g) → X.V.Auto F E₀ l ι (tens R w)
-  a25 : ∀ (F F' E₀ : Fld) σ (l : ℕ) [Fact l.Prime] (T : Finset (Ideal Zb))
-    (ψ : Ideal Zb → Fin m → G → (Ol l)ˣ), Odd m → TR F → ImaginaryQuadratic E₀ → Cyc m F F' E₀ σ →
-    (∀ P ∈ T, P.IsMaximal ∧ SplitAt P F (F' ⊔ E₀)) → (∀ P ∈ T, ∀ P' ∈ T, Same F P P' → P = P') →
-    (∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → ∃ P' ∈ T, Same F P' P) →
-    (∀ P ∈ T, IsRep (loc (F ⊔ E₀) P) (dg (ψ P)) ∧
-      ((l : Zb) ∈ P → W.cris l (F ⊔ E₀) P (dg (ψ P)))) →
-    ∃ θ, Ch W F' E₀ θ ∧ ∀ P ∈ T, ∀ j, ∀ g ∈ Ine P ⊓ Gal (F ⊔ E₀), θ ((σ j)⁻¹ * g * σ j) = ψ P j g
-  tame : ∀ (l : ℕ) [Fact l.Prime] (s : ℕ) (P : Ideal Zb), s.Prime → s ≠ l → P.IsMaximal →
-    (s : Zb) ∉ P → Dec P ≤ Gal (cyc s) → ∃ ψ : G → (Ol l)ˣ, IsRep (Dec P) (dg (n := m) fun _ => ψ) ∧
-      ∃ x ∈ Ine P, IsLocalRing.residue (Ol l) (ψ x) ≠ 1
-  chr_fin : ∀ (l : ℕ) [Fact l.Prime] (k : Fld) (θ : G → (Ol l)ˣ), FiniteDimensional ℚ k →
-    IsRep (Gal k) (dg (n := m) fun _ => θ) → ∃ N : Fld, FiniteDimensional ℚ N ∧
-      ∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∉ P → ∀ g ∈ Ine P ⊓ Gal N, θ g = 1
-  potentiallyCrystalline_of_type : ∀ (l : ℕ) [Fact l.Prime] (k : Fld) P ρ q θ, FiniteDimensional ℚ k → W.pct l k P ρ q θ → IsPotentiallyCrystalline W l k P ρ
-  cris_res : ∀ (l : ℕ) [Fact l.Prime] (k k' : Fld) P ρ, FiniteDimensional ℚ k → FiniteDimensional ℚ k' →
-    loc k' P ≤ loc k P → W.cris l k P ρ → W.cris l k' P ρ
-  cris_ine : ∀ (l : ℕ) [Fact l.Prime] (k : Fld) P (a b : Fin m → G → (Ol l)ˣ), FiniteDimensional ℚ k →
-    P.IsMaximal → (l : Zb) ∈ P → IsRep (loc k P) (dg a) → IsRep (loc k P) (dg b) →
-    (∀ j, ∀ g ∈ Ine P ⊓ Gal k, a j g = b j g) → W.cris l k P (dg b) → W.cris l k P (dg a)
-  hodgeTateWeights_eq_consecutive : ∀ (l : ℕ) [Fact l.Prime] (k : Fld) (P : Ideal Zb) ρ χ, FiniteDimensional ℚ k → P.IsMaximal →
-    (l : Zb) ∈ P → W.eta l k P ρ → W.simB l k P ρ (dg χ) → ∀ g ∈ Dec P, ∃ e : Equiv.Perm (Fin m),
-      ∀ j, X.hw l P (χ j) g = (e j).val
-  hodge_tate_weights_eq : ∀ F E₀ π lam (l : ℕ) [Fact l.Prime] ι (k : Fld) (P : Ideal Zb) χ, W.RC F E₀ π → X.wl π lam →
-    F ⊔ E₀ ≤ k → FiniteDimensional ℚ k → P.IsMaximal → (l : Zb) ∈ P →
-    W.simB l k P (W.r π l ι) (dg χ) → ∀ g ∈ Dec P, ∃ e : Equiv.Perm (Fin m),
-      ∀ j, X.hw l P (χ j) g = lam (e j) + ((m : ℤ) - 1 - (e j).val)
-  wl_det : ∀ F E₀ π lam, W.RC F E₀ π → X.wl π lam → ∑ j, lam j = 0 → ∀ (l : ℕ) [Fact l.Prime] ι,
-    ∃ n : ℕ, 0 < n ∧ ∀ g ∈ Gal (F ⊔ E₀),
-      ((gen (W.r π l ι) g).val.det * eps l g ^ (∑ i : Fin m, i.val)) ^ n = 1
-
-structure PotentialDiagonalizabilityInputs (J : ℕ) : Prop where
-  pd : PD W
-  w2 : ∃ spread n0, AlgebraicModularFormInputs W X spread n0
-  lemma71 : ∀ (l : ℕ) [Fact l.Prime] (k : Fld) (P : Ideal Zb) ρ, FiniteDimensional ℚ k → P.IsMaximal →
-    IsRep (loc k P) ρ → W.sp l k P ρ →
-    ∃ χ, Flag (loc k P) ρ χ ∧ ∀ g ∈ Ine P ⊓ Gal k, χ g = 1
-  seed : ∀ (F E₀ N : Fld), TR F → ImaginaryQuadratic E₀ → FiniteDimensional ℚ N → F ⊔ E₀ ≤ N →
-    ∃ (M : Fld) (π₀ : W.Cusp), FiniteDimensional ℚ M ∧ GalOver (F ⊔ E₀) M ∧ LinearlyDisjointFromGalois (F ⊔ E₀) N M ∧
-      W.RC F E₀ π₀ ∧ W.w0 π₀ ∧ ∀ (l : ℕ) [Fact l.Prime] ι,
-      (∀ N' : Fld, FiniteDimensional ℚ N' → F ⊔ E₀ ≤ N' → LinearlyDisjointFromGalois (F ⊔ E₀) N' M →
-        Irr (Gal N') (gen (W.r π₀ l ι))) ∧
-      ∀ F' : Fld, TR F' → F ≤ F' → LinearlyDisjointFromGalois (F ⊔ E₀) (F' ⊔ E₀) M → W.Auto F' E₀ l ι (W.r π₀ l ι)
-  ind : IndLift m
-  p92 : TensorProductLifting.ResidualImageStructure W J
-  p63 : TensorProductLifting.UnitaryHeckeAlgebraExistsOverRank W
-
-structure CompatibilityLocalInputs : Prop where
-  compat : W.GaloisRepCompatibility
-  loc : LocalConditionsStable W
-  printed : MaassForm.ExplicitHypotheses.CitedGlobalFacts W
-end
-
-open SymmetricPowerDeduction SymmetricPowerDeduction.Loc SymmetricPowerDeduction.AutomorphicData AutomorphicComparison SymplecticTransfer WhittakerFunctionals MaassForm
 end LocalLiftingRing
 end

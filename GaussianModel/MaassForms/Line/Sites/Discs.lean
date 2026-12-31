@@ -21,10 +21,6 @@ theorem zpow_smul_mem_disc (j : ℤ) : (ℓ : ℚ) ^ j • a ∈ disc ℓ r ↔ 
   simp only [Pi.smul_apply, smul_eq_mul, Rat.cast_mul, Rat.cast_zpow, Rat.cast_natCast, norm_mul, Padic.norm_p_zpow]
   rw [_root_.zpow_neg, inv_mul_le_iff₀' (by positivity), zpow_add₀ this.ne']
 
-theorem addr_injective : Function.Injective (addr ℓ) := (algebraMap ℚ (𝔸 ℓ)).injective.comp_left
-
-theorem addr_mulVec (γ : GL (Fin 2) ℚ) (a) : addr ℓ (γ.1 *ᵥ a) = rationalAdelicGL (ℓ := ℓ) γ • addr ℓ a := funext (RingHom.map_mulVec (algebraMap ℚ (𝔸 ℓ)) γ.1 a)
-
 variable (ℓ) in
 def centres (r R : ℤ) : Finset (Fin 2 → ℚ) :=
   Fintype.piFinset fun _ => (Finset.range (ℓ ^ (R - r).toNat)).image fun n : ℕ => n / (ℓ : ℚ) ^ R
@@ -123,11 +119,6 @@ theorem norm_pos (a) : ‖F.pos a‖ = max ‖(a 0 : ℚ_[ℓ])‖ ‖(a 1 : ℚ
 theorem pos_injective : Function.Injective F.pos := (injective_iff_map_eq_zero' _).2 fun _ => F.pos_eq_zero
 theorem norm_pos_le : ‖F.pos a‖ ≤ (ℓ : ℝ) ^ r ↔ a ∈ disc ℓ r := by simp [norm_pos, mem_disc]
 theorem norm_pos_sub_le : ‖F.pos a - F.pos b‖ ≤ (ℓ : ℝ) ^ r ↔ a - b ∈ disc ℓ r := by rw [← map_sub, norm_pos_le]
-
-theorem le_norm_pos : (ℓ : ℝ) ^ (r + 1) ≤ ‖F.pos a‖ ↔ a ∉ disc ℓ r := by
-  rw [← not_lt, not_iff_not]; simp [norm_pos, mem_disc, Padic.norm_le_pow_iff_norm_lt_pow_add_one]
-
-theorem pos_smul (q : ℚ) (a) : F.pos (q • a) = q * F.pos a := by simp [pos_apply]; ring
 
 end Quadratic
 end Maass.Line

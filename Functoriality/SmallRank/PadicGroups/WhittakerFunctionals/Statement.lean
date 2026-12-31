@@ -1,4 +1,5 @@
-import Functoriality.SmallRank.Statements.SymplecticTransfer.ReducedHypotheses
+import Functoriality.SmallRank.Statements.SymplecticTransfer.ThetaEisensteinStatements
+import Functoriality.SmallRank.Statements.SymplecticTransfer.PrimitiveLocalStatements
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
 noncomputable section
 namespace WhittakerFunctionals

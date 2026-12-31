@@ -141,18 +141,8 @@ theorem mem_Cong_zero {S} : g ∈ Cong k n S 0 ↔ g ∈ SubgroupAtPlaces k n (s
   Grp.mem_Cong.trans (and_congr_right' (forall₂_congr fun _ _ => ⟨And.left, fun h => near_mono (by simp) (mem_near_one h)⟩))
 
 theorem mem_Cong_single : g ∈ Cong k n {v} 0 ↔ g ∈ SubgroupAtPlaces k n {some v} ∧ HasOrder g v 0 := by simp [mem_Cong_zero]
-theorem principalCongruenceAdelic_mono {q q'} (h : q ∣ q') : PrincipalCongruenceAdelic k n q' ≤ PrincipalCongruenceAdelic k n q := fun _ hg =>
-  ⟨hg.1, hg.2.1, fun i j => (hg.2.2 i j).of_dvd h⟩
-
 theorem Grp.mem_At_some : g ∈ SubgroupAtPlaces k n (some '' .univ) ↔ infPart g = 1 := by
   rw [← mem_At_finite_iff, show some '' (.univ : Set (Place k)) = {none}ᶜ by ext (_ | _) <;> simp]
-
-theorem Cong_le_principalCongruenceAdelic {S e} {q : ℕ} (h : ∀ v ∈ S, ¬below v ∣ q) : Cong k n S e ≤ PrincipalCongruenceAdelic k n q := by
-  refine fun g hg => Grp.mem_principalCongruenceAdelic.2 ⟨infPart_of_mem_Cong hg, fun v => ?_⟩
-  by_cases hv : v ∈ S
-  · rw [val_natCast_eq_one_iff.2 (h v hv)]
-    exact mem_near_one (hg.2 v).1
-  · exact near_of_agree (one_mem _) (hg.1 _ (by simpa using hv))
 
 theorem exists_principalCongruenceAdelic_le_Cong (e : Place k →₀ ℕ) : ∃ q ≠ 0, PrincipalCongruenceAdelic k n q ≤ Cong k n .univ e := by
   obtain ⟨q, hq, h⟩ := exists_divides_natCast e

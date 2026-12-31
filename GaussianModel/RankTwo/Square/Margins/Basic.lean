@@ -36,18 +36,6 @@ include h
 theorem mono (l : a ≤ a') (l' : b ≤ b') : Q.Margin φ a' b' :=
   ⟨h.1, h.2.trans l, h.3.trans l', fun F _ m k => (h.4 F (l.trans m) k).mono (neg_le_neg l')⟩
 
-protected theorem shift (t : Posn) : Q.Margin (shift t φ) a (exp t.1 * b) := by
-  refine ⟨h.1.shift t, by simpa using h.2, by simpa [exp_pos] using h.3, fun F w m l => ?_⟩
-  have k := F.bundle_kernel_inf_truncation h.1 w
-  have alg : Q.curve.square.Alg (F.K φ ⊓ F.T w) := Class.inf _ (F.raw.alg_K _) (Q.curve.square.const_alg (F.raw.const_T w))
-  have e : Q.curve.square.tr (posFlow.of t) (F.K φ ⊓ F.T w) = F.K (shift t φ) ⊓ F.T w :=
-    (Q.tr_eq_curve_tr t alg).symm.trans (by rw [(Θ.tr t).map_inf (F.K_mem φ) (F.T_mem w), F.tr_K h.1.profile, F.tr_T])
-  have x := Q.curve.square.h0_tr alg (posFlow.of t) b
-  have y := h0_sub_h1 ⊥ (Q.curve.square.tr (posFlow.of t) (F.K φ ⊓ F.T w)) (posFlow.exp (posFlow.of t) * b)
-  rw [x, (Q.curve.square.ht_tr alg k _).2, (Q.curve.square.tr _).rk_eq alg, (h.4 F m l).h0_eq (isSubbundlePair_bot k) (by simp), e] at y
-  rw [slopesGe_iff (isSubbundlePair_bot (F.bundle_kernel_inf_truncation (h.1.shift t) w)), neg_neg]
-  simp at y; linarith
-
 variable (F : Q.Factor) (m : a ≤ w) (l : w ≤ F.width)
 include m l
 

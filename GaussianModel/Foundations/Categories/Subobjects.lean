@@ -59,29 +59,10 @@ theorem cokernel_eq_zero {a} : el (cokernel.π X.arrow) a = 0 ↔ a ∈ elems X 
 
 theorem isQuot_coe (X : Subobject E) : IsQuot ⊥ (auxiliaryTransform X) X := isQuot_im (ev_unit_inj _)
 
-theorem isQuot_modulo (X Y : Subobject E) : IsQuot (auxiliaryTransform (X ⊓ Y)) (auxiliaryTransform X) (modulo X Y) :=
-  ⟨auxiliaryTransform.monotone inf_le_left, _, _, factorThruImageSubobject (X.arrow ≫ cokernel.π Y.arrow), ev_unit_inj X.arrow, rfl,
-    inferInstanceAs (Epi (factorThruImageSubobject _)), fun a => (el_eq_zero_iff (imageSubobject (X.arrow ≫ cokernel.π Y.arrow)).arrow).symm.trans <| by
-      rw [mem_ofSubobject_iff, mem_inf]
-      refine .trans ?_ (and_iff_right ⟨a, rfl⟩).symm
-      rw [← cokernel_eq_zero, ev_apply, ← elementMap_comp₂ X.arrow]
-      exact Eq.congr_left ((elementMap_comp₂ ..).symm.trans (congrArg (el · a) (imageSubobject_arrow_comp _)))⟩
-
-theorem map_preimg (Φ : D ⥤ D) [Φ.Additive] [PreservesFiniteLimits Φ] (f : A ⟶ E) (X : Subobject E) :
-    imageSubobject (Φ.map (preimg f X).arrow) = preimg (Φ.map f) (imageSubobject (Φ.map X.arrow)) := by
-  have key {E F : D} {X : Subobject E} {q : E ⟶ F} (h : ∀ a, el q a = 0 ↔ a ∈ elems X) b : (∃ a, el (Φ.map X.arrow) a = b) ↔ el (Φ.map q) b = 0 := by
-    obtain ⟨_, e⟩ := shortComplex_exact_of_exact_el (f := X.arrow) (g := q) h
-    exact (elements_exact_of_exact (e.map_of_mono_of_preservesKernel Φ (inferInstanceAs (Mono X.arrow)) inferInstance) b).symm
-  refine ext_elems fun a => ?_
-  rw [mem_preimg, mem_image, mem_image, key (X := X) fun _ => cokernel_eq_zero, key (q := f ≫ cokernel.π X.arrow) (by simp [cokernel_eq_zero])]; simp
-
 variable [MonoidalCategory D] [SymmetricCategory D] [Numbers D] [Statement.Rules D]
 
 theorem distance_eq (X Y : Subobject E) : distance X Y = rnk (auxiliaryTransform X ⊔ auxiliaryTransform Y) - rnk (auxiliaryTransform X ⊓ auxiliaryTransform Y) := by
   rw [← ofSubobject_sup, ← ofSubobject_inf, size_ofSubobject, size_ofSubobject, distance]
-
-theorem rank_modulo (X Y : Subobject E) : rank (modulo X Y) = rank (X : D) - rank ((X ⊓ Y : Subobject E) : D) := by
-  rw [(isQuot_modulo X Y).size rank, size_ofSubobject, size_ofSubobject]
 
 theorem subbundle_iff : IsSubbundle X ↔ Sat (auxiliaryTransform X) ⊤ := (isQuot_ofSubobject_cokernel X).bundle_iff
 
@@ -95,23 +76,7 @@ def beside (f : ι.obj U ⟶ ι.obj V) (Q : S) : ι.obj (U ⊗ Q) ⟶ ι.obj (V 
 @[simp] theorem beside_map (f : U ⟶ V) (Q) : beside ι (ι.map f) Q = ι.map (f ▷ Q) := by simp [beside]
 @[simp] theorem whisker_map (f : U ⟶ V) (Q) : whisker ι Q (ι.map f) = ι.map (Q ◁ f) := by simp [whisker]
 
-theorem cylinder_img (f : ι.obj U ⟶ ι.obj V) (X Q) : tensorSubobject ι (subobjectImage f X) Q = subobjectImage (beside ι f Q) (tensorSubobject ι X Q) := by
-  rw [subobjectImage, cylinder_imageSubobject, tensorSubobject, img_image]; simp [beside]
-
-theorem cylinder_preimageSubobject (b : IsBundle (ι.obj Q)) (f : ι.obj U ⟶ ι.obj V) (X) : tensorSubobject ι (preimg f X) Q = preimg (beside ι f Q) (tensorSubobject ι X Q) := by
-  have := Rules.left_exact b
-  have := preservesFiniteLimits_of_natIso (BraidedCategory.tensorLeftIsoTensorRight (ι.obj Q))
-  have e (U) := img_iso (Functor.Monoidal.μIso ι U Q)
-  simp only [Functor.Monoidal.μIso_hom, Functor.Monoidal.μIso_inv] at e
-  have h : imageSubobject (_ ▷ ι.obj Q) = preimg (f ▷ _) (imageSubobject (_ ▷ _)) := map_preimg (tensorRight (ι.obj Q)) f X
-  rw [tensorSubobject, tensorSubobject, ← img_image, ← img_image, e, e, h, preimg_preimg, preimg_preimg]; simp [beside]
-
 @[simp] theorem tensorSubobject_top (Q) : tensorSubobject ι (⊤ : Subobject (ι.obj U)) Q = ⊤ := ext_elems fun a => by rw [tensorSubobject, mem_image]; simpa only [mem_top, iff_true] using elements_surjective_of_epi _ a
-
-theorem img_associator_cylinder_cylinder (X : Subobject (ι.obj U)) (Q R) : subobjectImage (ι.map (α_ U Q R).hom) (tensorSubobject ι (tensorSubobject ι X Q) R) = tensorSubobject ι X (Q ⊗ R) := by
-  rw [tensorSubobject.eq_1 ι X, cylinder_imageSubobject, img_image]
-  refine image_eq ((α_ _ _ _).hom ≫ _ ◁ μ ι Q R) ?_
-  simp [whisker_exchange_assoc]
 
 theorem img_cylinder_of_iso (e : Q ≅ R) (X : Subobject (ι.obj U)) : subobjectImage (ι.map (U ◁ e.hom)) (tensorSubobject ι X Q) = tensorSubobject ι X R := by
   rw [tensorSubobject, img_image]; exact image_eq (_ ◁ ι.map e.hom) (by simp [whisker_exchange_assoc])
@@ -123,16 +88,5 @@ theorem ofSubobject_cylinder (X : Subobject (ι.obj U)) (Q) : auxiliaryTransform
 
 variable {ι} {X Y : Subobject (ι.obj U)} (b : IsBundle (ι.obj Q))
 include b
-
-theorem tensorSubobject_inf (X Y : Subobject (ι.obj U)) : tensorSubobject ι (X ⊓ Y) Q = tensorSubobject ι X Q ⊓ tensorSubobject ι Y Q := by
-  have := Rules.left_exact b
-  have := preservesFiniteLimits_of_natIso (BraidedCategory.tensorLeftIsoTensorRight (ι.obj Q))
-  obtain ⟨A, f, -, rfl⟩ := exists_eq_image X
-  have h : imageSubobject (_ ▷ ι.obj Q) = preimg (f ▷ _) (imageSubobject (_ ▷ _)) := map_preimg (tensorRight (ι.obj Q)) f Y
-  have e (X) : tensorSubobject ι (subobjectImage f X) Q = subobjectImage (f ▷ _ ≫ μ ι U Q) (imageSubobject (X.arrow ▷ _)) := by rw [subobjectImage, cylinder_imageSubobject, img_image]; simp
-  rw [cylinder_imageSubobject, ← img_top, ← img_top, ← subobjectImage_preimg, ← subobjectImage_preimg, e, h, tensorSubobject, ← img_image, ← preimg_preimg, preimg_subobjectImage]
-
-theorem isQuot_cylinder (b' : IsBundle (ι.obj U)) (h : IsQuot (auxiliaryTransform X) (auxiliaryTransform Y) E) : IsQuot (auxiliaryTransform (tensorSubobject ι X Q)) (auxiliaryTransform (tensorSubobject ι Y Q)) (ι.obj Q ⊗ E) := by
-  rw [ofSubobject_cylinder, ofSubobject_cylinder]; exact ((isQuot_top _).times b b' h).push _
 
 end GaussianFoundations.Cat

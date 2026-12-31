@@ -36,7 +36,6 @@ theorem rk_mul_val (h : Y ∈ Val b) (l : c ≤ a + b := by linarith) : rk c (X 
   le_antisymm (by simpa using k X) (by simpa using k (-X))
 
 theorem rk_sub_comm (a) (X Y : Ser F) : rk a (X - Y) = rk a (Y - X) := by rw [← rk_neg, neg_sub]
-theorem rk_sub_le (a) (X Y : Ser F) : rk a (X - Y) ≤ rk a X + rk a Y := by simpa [sub_eq_add_neg] using rk_add_le a X (-Y)
 theorem rk_le_add_rk (a) (X Y : Ser F) : rk a X ≤ rk a Y + rk a (X - Y) := by simpa using rk_add_le a Y (X - Y)
 theorem rk_le_add_rank (a) (X Y : Ser F) : rk a X ≤ rk a Y + ‖X - Y‖ := by grw [← rk_le_rank a]; exact rk_le_add_rk ..
 theorem abs_rk_sub_le (a) (X Y : Ser F) : |rk a X - rk a Y| ≤ ‖X - Y‖ := by have := rk_le_add_rank a X Y; have := rk_le_add_rank a Y X; have := norm_sub_rev X Y; grind
@@ -65,12 +64,6 @@ theorem tendsto_rk_atTop (X : Ser F) : Tendsto (rk · X) atTop (𝓝 ‖X‖) :=
   rw [comp_apply, ← rk_of] at h
   linarith [abs_le.1 (abs_rk_sub_le a X (of P))]
 
-theorem tendsto_rk_atBot (X : Ser F) : Tendsto (rk · X) atBot (𝓝 0) := by
-  refine tendsto_order.2 ⟨fun _ l => .of_forall fun _ => l.trans_le (rk_nonneg ..), fun r l => ?_⟩
-  obtain ⟨Y, h, d⟩ := exists_series X l
-  obtain ⟨n, h⟩ := exists_val h
-  exact (eventually_le_atBot _).mono fun _ l => rk_lt_iff.2 ⟨Y, Val.mono h l, d⟩
-
 theorem rk_idem (i : E * E = E) (p : 0 < a) : rk a E = ‖E‖ := (rk_le_rank ..).antisymm <| le_rk_iff.2 fun Y h => by
   obtain ⟨Z, -, -, e⟩ := exists_inverse (X := 1 - Y) (by simpa using Val.one_of_pos h p)
   convert rank_mul_le_mid E (E - Y) Z using 2
@@ -96,8 +89,6 @@ theorem lipschitzOnWith_coeff (n : ℤ) (a : ℝ) : LipschitzOnWith (n + 1 - ⌈
   .of_dist_le_mul fun X h Y k => by
     grw [dist_eq_norm, dist_eq_norm, ← map_sub, rank_coeff_le (sub_mem h k) (lt_add_one (n : ℝ)), rk_le_rank]; rfl
 
-theorem continuousOn_coeff (n : ℤ) (a : ℝ) : ContinuousOn (coeff (F := F) n) (Val (F := F) a) := (lipschitzOnWith_coeff n a).continuousOn
-
 theorem isClosed_val (a : ℝ) : IsClosed (Val (F := F) a : Set (Ser F)) := IsSeqClosed.isClosed fun X Y h l => by
   have c (n) : CauchySeq fun i => coeff n (X i) := (lipschitzOnWith_coeff n a).cauchySeq_comp l.cauchySeq (range_subset_iff.2 h)
   choose f s using fun n => cauchySeq_tendsto_of_complete (c n)
@@ -106,14 +97,6 @@ theorem isClosed_val (a : ℝ) : IsClosed (Val (F := F) a : Set (Ser F)) := IsSe
     le_of_tendsto_of_tendsto' (((continuous_rk b).tendsto _).comp (l.sub_const _)) (tendsto_finsetSum _ fun n _ => ((s n).sub_const _).norm) fun i =>
       (rk_le_sum_coeff (sub_mem (h i) m) b).trans_eq (Finset.sum_congr rfl (by simp +contextual))
   rwa [sub_eq_zero.1 (norm_le_zero_iff.1 (le_of_tendsto' (tendsto_rk_atTop (Y - mk ⌈a⌉ f)) (by simpa using k)))]
-
-theorem Val.of_tendsto {l : Filter ι} [l.NeBot] {X : ι → Ser F} (s : Tendsto X l (𝓝 Y)) (h : ∀ᶠ i in l, X i ∈ Val a) : Y ∈ Val a :=
-  (isClosed_val a).mem_of_tendsto s h
-
-theorem tendsto_coeff {l : Filter ι} {X : ι → Ser F} (s : Tendsto X l (𝓝 Y)) (h : ∀ᶠ i in l, X i ∈ Val a) (n) :
-    Tendsto (fun i => coeff n (X i)) l (𝓝 (coeff n Y)) := by
-  obtain rfl | _ := l.eq_or_neBot
-  exacts [tendsto_bot, (continuousOn_coeff n a Y (Val.of_tendsto s h)).tendsto.comp (tendsto_nhdsWithin_iff.2 ⟨s, h⟩)]
 
 @[simp] theorem rk_eq_zero : rk a X = 0 ↔ X ∈ Val a := ((isClosed_val a).mem_iff_infDist_zero ⟨0, zero_mem _⟩).symm
 @[simp] theorem rk_le_zero : rk a X ≤ 0 ↔ X ∈ Val a := by rw [← rk_eq_zero]; have := rk_nonneg a X; grind

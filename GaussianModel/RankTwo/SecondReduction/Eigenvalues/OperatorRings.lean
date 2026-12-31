@@ -164,8 +164,5 @@ theorem graph_mem {a : L.Map ι κ} (h : P.Mem a) : P.expr a.graph := ⟨ι, ι,
   ext v; simp only [Lin.Map.mem_image, Lin.Map.mem_graph]
   exact ⟨by rintro ⟨x, -, rfl⟩; simp, fun e => ⟨fun i => v (.inl i), by simp, by ext (_ | _) <;> simp [e]⟩⟩⟩
 
-theorem expr_le {Q : Class L} (h : ∀ {ι κ : Type} [Finite ι] [Finite κ] {a : L.Map ι κ}, P.Mem a → Q.HasMap a) : P.expr ≤ Q :=
-  fun _ _ _ ⟨_, _, _, _, _, _, a, b, e⟩ => e ▸ (h a).image ((h b).preimage Q.bot)
-
 end OpRing
 end RankTwoForms

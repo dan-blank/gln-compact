@@ -83,18 +83,6 @@ structure Base (𝓕 : Frames F S0 n) (b0 b1 ς κ : ℝ) where
   cen : ∀ T, IsPrimeToPlaces S0 T → ∀ t : GL (Fin n) F, t.val = (T : F) • 1 → ∀ ξ, sA.rep t ξ = ωf T • ξ
   γ0 : ℂ
 open Classical in
-structure Data' (𝓕 : Frames F S0 n) (b0 b1 ς κ : ℝ) extends Base 𝓕 b0 b1 ς κ where
-  Ω : 𝓕.Lag → (Fin n → F) → 𝓞 F → (Fin n → F) → ℂ
-  ΩX : ∀ r' N y, PrimeTo S0 N →
-    Ω 𝓕.X r' N y = if ∀ i, (y i - r' i) / (N : F) ∈ SIntegerRing F S0 then 1 else 0
-  l43 : WeilRepIndicatorProperties 𝓕 Ω
-  AB : ∀ T g u r' N, IsPrimeToPlaces S0 T → 0 < u → PrimeTo S0 N →
-    ∑' L, ∑' y : {y : Fin n → F // y ≠ 0},
-      Ω L r' N y * representativeCoefficient Rep wre wS (𝓕.g L) (sA.W (lift L)) 1 1 ς T y g u =
-    ∑' β : {β : Matrix (Fin n) (Fin n) F // β.IsSymm}, ∑' y : {y : Fin n → F // y ≠ 0},
-      γ0 * gaussFourierIntegral ψ β r' N y *
-        representativeCoefficient Rep wre wS (symplecticWeylMatrix n F * siegelUnipotentMatrix β) (sB.W (C.wt * C.nt β)) γ (-1) ς T y g u
-open Classical in
 def Base.c {𝓕 : Frames F S0 n} {b0 b1 ς κ : ℝ} (𝒟 : Base 𝓕 b0 b1 ς κ) (r : Fin n → F)
     (g : SAdicSymplecticGroup F S0 n) (u : ℝ) : ℂ :=
   if r = 0 then 0 else representativeCoefficient 𝒟.Rep 𝒟.wre 𝒟.wS 1 (𝒟.sA.W (𝒟.lift 𝓕.X)) 1 1 ς 1 r g u
@@ -116,58 +104,9 @@ structure Weil (ψ : Psi F S0) (C : Cover F n) (γ0 : ℂ) where
   ind : (Fin n → F) → 𝓞 F → 𝒮
   ev_ind : ∀ r' N y, PrimeTo S0 N →
     ev (ind r' N) y = if ∀ i, (y i - r' i) / (N : F) ∈ SIntegerRing F S0 then 1 else 0
-def whittakerSectionProduct {ψ : Psi F S0} {C : Cover F n} {sg : ℤ} {ς : ℝ} {γ0 : ℂ} (ω : Weil ψ C γ0) (σ : Sec ψ C sg ς)
-    (wre : InfinitePlace F → Mat n ℝ → ℂ) (wS : (v : S0) → Mat n (Fv F v) → ℂ) (Φ : ω.𝒮) (T : ℕ)
-    (g : SAdicSymplecticGroup F S0 n) (τ : ℝ) (x : C.G) : ℂ :=
-  (∏ w, wre w ((C.pr x).map (re w) * scalarLeviMatrix n ℝ T * (g.1 w).val)) *
-  (∏ v, wS v ((C.pr x).map (toV v.1) * scalarLeviMatrix n _ T * (g.2 v).val)) *
-  (ω.ev (ω.act x Φ) (lastBasisVector n F) * σ.Λ (σ.f τ x))
-def poincare {ψ : Psi F S0} {C : Cover F n} {sg : ℤ} {ς : ℝ} {γ0 : ℂ} (ω : Weil ψ C γ0)
-    (σ : Sec ψ C sg ς) (wre : InfinitePlace F → Mat n ℝ → ℂ) (wS : (v : S0) → Mat n (Fv F v) → ℂ)
-    (RG : Set C.G) (γ : ℝ → ℂ) (Φ : ω.𝒮) (T : ℕ) (g : SAdicSymplecticGroup F S0 n) (u : ℝ) : ℂ :=
-  ∑' x : RG, (2 * Real.pi : ℂ)⁻¹ * ∫ τ : ℝ, Complex.exp ((sg * ς + τ * Complex.I) ^ 2) *
-    ((u * (absR S0 (T : F) ^ n)⁻¹ : ℝ) : ℂ) ^ (sg * ς + τ * Complex.I : ℂ) * γ τ *
-    whittakerSectionProduct ω σ wre wS Φ T g τ x
-structure Data'' (𝓕 : Frames F S0 n) (b0 b1 ς κ : ℝ) extends Base 𝓕 b0 b1 ς κ where
-  ω : Weil ψ C γ0
-  liftX : lift 𝓕.X = 1
-  l43 : WeilRepIndicatorProperties 𝓕 fun L r' N => ω.ev (ω.act (lift L) (ω.ind r' N))
-  RG : Set C.G
-  hRG : ∀ x : C.G, ∃! r, r ∈ RG ∧ ∃ ν, MemMaximalUnipotent ν ∧ C.pr x = ν * C.pr r
-  absA : ∀ Φ T g, IsPrimeToPlaces S0 T → ∃ K : ℝ, ∀ τ (s : Finset RG), ∑ x ∈ s, ‖whittakerSectionProduct ω sA wre wS Φ T g τ x‖ ≤ K
-  absB : ∀ Φ T g, IsPrimeToPlaces S0 T → ∃ K : ℝ, ∀ τ (s : Finset RG), ∑ x ∈ s, ‖whittakerSectionProduct ω sB wre wS Φ T g τ x‖ ≤ K
-  v2 : Pl F
-  supp : ∀ τ x, sB.f τ x ≠ 0 → ∃ (a : GL (Fin n) (Fv F v2)) (b β : Matrix (Fin n) (Fin n) (Fv F v2)),
-    b.IsSymm ∧ β.IsSymm ∧ (C.pr x).map (toV v2) = siegelLeviBlockMatrix a * siegelUnipotentMatrix b * symplecticWeylMatrix n _ * siegelUnipotentMatrix β
-  AB : ∀ Φ T g u, IsPrimeToPlaces S0 T → 0 < u →
-    poincare ω sA wre wS RG 1 Φ T g u = poincare ω sB wre wS RG γ Φ T g u
 def leviWhittakerSum (Rep : (Fin n → F) → Set (GL (Fin n) F)) (wre : InfinitePlace F → Mat n ℝ → ℂ)
     (wS : (v : S0) → Mat n (Fv F v) → ℂ) (k : ℝ → ℂ) (W : GL (Fin n) F → ℂ) (r : Fin n → F)
     (γ : GL (Fin n) F) (g : SAdicSymplecticGroup F S0 n) (u : ℝ) : ℂ :=
   ∑' a : Rep r, wR wre wS (siegelLeviBlockMatrix a.1 * siegelLeviBlockMatrix γ) g * (finiteAbsAway S0 a.1.val.det ^ (1 + n / 2 : ℝ) : ℝ) *
     k (u * finiteAbsAway S0 a.1.val.det) * W a
-end AdelicSymplecticBasics
-namespace AdelicSymplecticBasics
-def WhittakerCoeffTranslation : Prop :=
-  ∀ (F : Type) [Field F] [NumberField F] [IsTotallyReal F] (S0 : Finset (Pl F)) (n : ℕ)
-    (ψ : Psi F S0) (Rep : (Fin n → F) → Set (GL (Fin n) F)) (wre : InfinitePlace F → Mat n ℝ → ℂ)
-    (wS : (v : S0) → Mat n (Fv F v) → ℂ) (k : ℝ → ℂ) (W : GL (Fin n) F → ℂ),
-    IsReps Rep → IsWhittakerEquivariant ψ wre wS → (∀ ν a, UpperUni ν.val → W (ν * a) = ψ.f (superdiagSum ν.val) * W a) →
-    ∀ r (γ : GL (Fin n) F) g u, leviWhittakerSum Rep wre wS k W r 1 g u =
-      (finiteAbsAway S0 γ.val.det ^ (1 + n / 2 : ℝ) : ℝ) *
-        leviWhittakerSum Rep wre wS k (fun a => W (a * γ)) (r ᵥ* (γ⁻¹).val) γ g (u * finiteAbsAway S0 γ.val.det)
-def PoincareCellProperties : Prop :=
-  ∀ (n d n0 : ℕ) (b0 b1 : ℝ), 1 ≤ n → 0 ≤ b0 → 0 ≤ b1 →
-    ∃ ς0 : ℝ, ∀ ς ≥ ς0, ∃ κ0 M : ℝ, ∀ κ ≥ κ0,
-      ∀ (F : Type) [Field F] [NumberField F] [IsTotallyReal F] (S0 : Finset (Pl F)),
-      Module.finrank ℚ F = d → S0.card = n0 → ∀ (𝓕 : Frames F S0 n), LeviPartRealBound 𝓕 →
-      ∀ 𝒟 : Data' 𝓕 b0 b1 ς κ,
-        DenseRange (emb S0 : (Fin n → F) → Rn F S0 n) ∧ PoincareCoefficientExtension 𝒟.toBase.c M
-def PoincareCellPropertiesVariant : Prop :=
-  ∀ (n d n0 : ℕ) (b0 b1 : ℝ), 1 ≤ n → 0 ≤ b0 → 0 ≤ b1 →
-    ∃ ς0 : ℝ, ∀ ς ≥ ς0, ∃ κ0 M : ℝ, ∀ κ ≥ κ0,
-      ∀ (F : Type) [Field F] [NumberField F] [IsTotallyReal F] (S0 : Finset (Pl F)),
-      Module.finrank ℚ F = d → S0.card = n0 → ∀ (𝓕 : Frames F S0 n), LeviPartRealBound 𝓕 →
-      ∀ 𝒟 : Data'' 𝓕 b0 b1 ς κ,
-        DenseRange (emb S0 : (Fin n → F) → Rn F S0 n) ∧ PoincareCoefficientExtension 𝒟.toBase.c M
 end AdelicSymplecticBasics

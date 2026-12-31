@@ -278,20 +278,6 @@ def pb (A : RigData c ε t) {T' : Scheme.{u}} {t' : T' ⟶ Spec (CommRingCat.of 
 @[scoped simp] lemma pb_L_eq_pullback_obj (A : RigData c ε t) {T' : Scheme.{u}} {t' : T' ⟶ Spec (CommRingCat.of R)}
     (ψ : SchemeHomOver t' t) : (A.pb ψ).L = (Scheme.Modules.pullback (baseChangeSnd c ψ)).obj A.L := rfl
 
-lemma Compat.pb {A B : RigData c ε t} {φ : A.L ⟶ B.L} (h : Compat A B φ) {T' : Scheme.{u}}
-    {t' : T' ⟶ Spec (CommRingCat.of R)} (ψ : SchemeHomOver t' t) :
-    Compat (A.pb ψ) (B.pb ψ) ((Scheme.Modules.pullback (baseChangeSnd c ψ)).map φ) := by
-  simp only [Compat, RigData.pb, Iso.trans_hom, Iso.app_hom, Functor.mapIso_hom] at h ⊢
-  have hn := (rigNatIso (c := c) (ε := ε) ψ).hom.naturality φ
-  simp only [Functor.comp_map] at hn
-  have hn' := hn =≫ ((Scheme.Modules.pullback ψ.1).map B.α.hom ≫ (Scheme.Modules.pullbackUnitIso ψ.1).hom)
-  simp only [Category.assoc] at hn'
-  refine hn'.trans ?_
-  have h2 := congrArg (fun k => (rigNatIso (c := c) (ε := ε) ψ).hom.app A.L ≫
-    (Scheme.Modules.pullback ψ.1).map k ≫ (Scheme.Modules.pullbackUnitIso ψ.1).hom) h
-  simp only [Functor.map_comp, Category.assoc] at h2
-  exact h2
-
 end RigData
 p2m_reactivate "FermatProofs.S_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_nonempty_iso_of_pullbackAlong_openCover_of_bijective_sections.AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_nonempty_iso_of_pullbackAlong_openCover_of_bijective_sections.AlgebraicGeometry.RelPicard FermatProofs.S_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_nonempty_iso_of_pullbackAlong_openCover_of_bijective_sections.AlgebraicGeometry.RelPicard.DescentAux FermatProofs.S_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_nonempty_iso_of_pullbackAlong_openCover_of_bijective_sections.AlgebraicGeometry.RelPicard.DescentAux.RigData"
 

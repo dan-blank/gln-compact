@@ -153,9 +153,6 @@ theorem rank_add_le (x y : N) : rank (x + y) ≤ rank x + rank y := by
   rw [add_mul, mul_add, mul_add, this, mul_supp_eq_zero.1 o', supp_mul]; noncomm_ring
 
 theorem rank_sub_le (x y : N) : rank (x - y) ≤ rank x + rank y := by simpa [sub_eq_add_neg] using rank_add_le x (-y)
-theorem rank_sum_le (s : Finset α) (x : α → N) : rank (∑ a ∈ s, x a) ≤ ∑ a ∈ s, rank (x a) :=
-  Finset.le_sum_of_subadditive rank rank_zero.le rank_add_le s x
-
 theorem le_rank (x y : N) : tr (1 : N) - ‖1 - x * y‖₂ ^ 2 ≤ rank x := by
   have p := (isProj_supp x).one_sub
   have : ‖1 - supp x‖₂ ≤ ‖1 - x * y‖₂ := by

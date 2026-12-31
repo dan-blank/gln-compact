@@ -2,7 +2,6 @@ import Functoriality.SmallRank.EllipticCurves.Conductor.Statement
 import Functoriality.SmallRank.EllipticCurves.LocalGlobalCompatibility.ConstantTraceCosets
 import Functoriality.SmallRank.EllipticCurves.BadReduction.PotentiallyGood
 import Functoriality.SmallRank.PadicGroups.LocalLanglandsRankOne.GaloisSide
-import Functoriality.SmallRank.EllipticCurves.LocalGlobalCompatibility.Statement
 import Functoriality.SmallRank.PadicGroups.LocalLanglands.Twists
 section
 open scoped Classical
@@ -302,150 +301,6 @@ theorem inertia_pow_twelve_and_commutator_fix_root {k : Fld} {P : Ideal Zb} [P.I
     have e : σ⁻¹ * τ⁻¹ * σ * τ = (τ * σ)⁻¹ * (σ * τ) := by group
     rw [e, AlgEquiv.mul_apply, c, ← AlgEquiv.mul_apply, inv_mul_cancel, AlgEquiv.one_apply]
 end TotallyRealModularity.InertiaTwelfthRoot
-end
-end
-section
-open scoped Classical
-open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory
-set_option linter.style.haveILetI false
-set_option backward.isDefEq.respectTransparency false
-noncomputable section
-namespace TotallyRealModularity.LocalReciprocityTwist
-open TotallyRealModularity.RootsOfUnityModPrime TotallyRealModularity.InertiaTwelfthRoot
-
-theorem reciprocity_twist_det (S : AutomorphicRepresentationsGL.SupercuspidalCorrespondenceExists) {x : Pt} {ι : Type} [Fintype ι] [DecidableEq ι] {ρ : AutomorphicComparison.Rp (AutomorphicComparison.GLv ι x.v)}
-    (h : ρ.Good) (z : ℂ) : AutomorphicRepresentationsGL.rec' x ι (ρ.tw z) = AutomorphicRepresentationsGL.Lc.twP z (AutomorphicRepresentationsGL.rec' x ι ρ) := by
-  rw [AutomorphicRepresentationsGL.Lc.tw_eq, (AutomorphicRepresentationsGL.Lc.isRec (LocalCoefficients.ht S) x).tw ι ρ _ h (E.continuous_normQuasicharacter z), ← AutomorphicRepresentationsGL.Lc.tenP_normCharacter_eq_twist, parameterOfQuasicharacter, ← one_mul (E.om x z),
-    E.character_mul_normQuasicharacter LocalCoefficients.wlf.rc, AutomorphicRepresentationsGL.Lc.chQ_one_eq_triv, mul_comm]
-
-theorem chP_apply_inertia {x : Pt} (φ : Par x) {g : G} (hg : g ∈ LocalInertiaGroup x.k x.P) :
-    chP x φ g = (φ.map fun e : IrrF x × ℝ => e.1.1.1 g * ((e.1.2 : ℂ) + 1)).sum := by
-  have W := LocalCoefficients.Loc.WeilGroupRankOne.weil
-  have e1 : chP x φ g = (φ.map fun e : IrrF x × ℝ => e.1.1.1 g * seg x e.1.2 e.2 g).sum := by
-    have := map_multiset_sum (Pi.evalAddMonoidHom (fun _ : G => ℂ) g)
-      (φ.map fun a : IrrF x × ℝ => a.1.1.1 * seg x a.1.2 a.2)
-    rw [Multiset.map_map] at this
-    exact this
-  rw [e1]
-  congr 1
-  refine Multiset.map_congr rfl fun e _ => ?_
-  congr 1
-  simp only [seg, Finset.sum_apply, nrm_I W x _ hg, Finset.sum_const, Finset.card_range, nsmul_eq_mul, mul_one]
-  push_cast; ring
-
-theorem chP_twist_inertia {x : Pt} (φ : Par x) {z : ℂ} (hz : z.im = 0) {g : G} (hg : g ∈ LocalInertiaGroup x.k x.P) :
-    chP x (AutomorphicRepresentationsGL.Lc.twP z φ) g = chP x φ g := by
-  rw [chP_apply_inertia _ hg, chP_apply_inertia _ hg, AutomorphicRepresentationsGL.Lc.twP]
-  erw [Multiset.map_map]
-  congr 1
-  refine Multiset.map_congr rfl fun e _ => ?_
-  simp [AutomorphicRepresentationsGL.Lc.tw1, hz, AutomorphicRepresentationsGL.Lc.twistIrr_zero]
-
-theorem tr_wd {x : Pt} {l : ℕ} [Fact l.Prime] (hl : (l : Zb) ∉ x.P) (ι : Ql l ≃+* ℂ) {r : G → Mat 2 (Ql l)}
-    (hom : IsHom x.D r) (r1 : r 1 = 1) (cont : ContinuousOn r x.D) {g : G} (hg : g ∈ LocalInertiaGroup x.k x.P) (rg : r g = 1) :
-    chP x (wdPar x ι r) g = 2 := by
-  have W := LocalCoefficients.Loc.WeilGroupRankOne.weil
-  have PF : T.ParFacts := WeilDeligneTheory.monodromy_and_kummer_and_steinberg.2.2.2.2.1
-  have GR : T.GrothendieckMonodromyTheorem := WeilDeligneTheory.monodromy_and_kummer_and_steinberg.2.2.2.2.2.2.1
-  obtain ⟨⟨V0, hV0⟩, -⟩ := GR l 2 x r hl hom r1 cont
-  have hV : IsAttachedWeilDeligne x.k x.P r (wd x.k x.P r) := Classical.epsilon_spec (p := IsAttachedWeilDeligne x.k x.P r) ⟨V0, hV0⟩
-  set V := wd x.k x.P r
-  obtain ⟨F, t, -, -, hw⟩ := hV
-  have gW : g ∈ x.W := (W.le x).1 hg
-  have e := hw 0 g hg ⟨g, gW⟩ (by simp)
-  set X := t g • V.N with hX
-  have nX : IsNilpotent X := V.nil.smul _
-  have t0 : X.trace = 0 := (Matrix.isNilpotent_trace_of_isNilpotent nX).eq_zero
-  have t1 : (X * X).trace = 0 := (Matrix.isNilpotent_trace_of_isNilpotent
-    ((Commute.refl X).isNilpotent_mul_left nX)).eq_zero
-  have sq : X * X = 0 := TotallyRealModularity.ConstantTraceCosets.sq_zero_of_tr t0 t1
-  have ex : IsNilpotent.exp X = 1 + X := by
-    rw [IsNilpotent.exp_eq_sum (k := 2) (by rw [pow_two, sq])]
-    simp [Finset.sum_range_succ]
-  rw [rg, ex] at e
-  have hρ : V.ρ ⟨g, gW⟩ = 1 - X := by
-    calc V.ρ ⟨g, gW⟩ = V.ρ ⟨g, gW⟩ * ((1 + X) * (1 - X)) := by
-          rw [show (1 + X) * (1 - X) = 1 - X * X by noncomm_ring, sq, sub_zero, mul_one]
-      _ = 1 - X := by rw [← mul_assoc, ← e, one_mul]
-  have tr2 : (V.ρ ⟨g, gW⟩).trace = 2 := by
-    rw [hρ, Matrix.trace_sub, t0, sub_zero, Matrix.trace_one]; simp
-  rw [wdPar, PF.chP, ch, subgroupExtendByZero_of_mem₂ _ gW]
-  show ((V.ρ ⟨g, gW⟩).map ι.toRingHom).trace = 2
-  have hm : ((V.ρ ⟨g, gW⟩).map ι.toRingHom).trace = ι.toRingHom (V.ρ ⟨g, gW⟩).trace := by
-    simp [Matrix.trace_fin_two]
-  rw [hm, tr2]
-  exact map_ofNat ι 2
-
-theorem gen_one {l : ℕ} [Fact l.Prime] {ρ : Rep 2 ℤ_[l]} {g : G} (h : ρ g = 1) : (gen (EllipticTateModule.du ρ) g).val = 1 := by
-  ext i j
-  simp only [gen, EllipticTateModule.du, h, inv_one, Units.val_one, Matrix.transpose_one]
-  rw [Matrix.one_apply]
-  split_ifs <;> simp [Matrix.one_apply, *]
-
-theorem par_two (h : TotallyRealModularity.TateModuleLocalGlobalCompatibility) (S : AutomorphicRepresentationsGL.SupercuspidalCorrespondenceExists) (tx : EllipticTateModule.T.TateModuleExistence) (tg : EllipticTateModule.T.TateModuleGoodReduction) (br : EllipticTateModule.T.MinimalModelComparison) {k : Fld} [NumberField k]
-    [NumberField.IsTotallyReal k] (W : WeierstrassCurve k) [W.IsElliptic] (π : AutomorphicRepresentationsGL.Cusp k (Fin 2)) (hw : QuaternionJacquetLanglands.IsWeightTwo π)
-    (hM : ∀ v, Good W v → (π.loc v).Sph ∧ RamanujanSelberg.satR π v = sE W v) (v : Pl k) (hj : IsJIntegralAt₂ W v)
-    (h6 : (6 : NumberField.RingOfIntegers k) ∉ v.asIdeal) :
-    ∃ N : Fld, (∀ σ ∈ LocalInertiaGroup k (ptV k v).P, σ ^ 12 ∈ Gal N) ∧
-      (∀ σ ∈ LocalInertiaGroup k (ptV k v).P, ∀ τ ∈ LocalInertiaGroup k (ptV k v).P, σ⁻¹ * τ⁻¹ * σ * τ ∈ Gal N) ∧
-      ∀ g ∈ LocalInertiaGroup k (ptV k v).P, g ∈ Gal N → chP (ptV k v) (AutomorphicRepresentationsGL.Cusp.par (ptV k v) π) g = 2 := by
-  set x := ptV k v with hx
-  have hP : x.P.IsMaximal := x.max
-  haveI : x.P.IsPrime := hP.isPrime
-  have hov : x.P.under (NumberField.RingOfIntegers k) = v.asIdeal := x.ov
-  have h23 : ∀ n : ℕ, n ∣ 6 → ((n : ℕ) : Zb) ∉ x.P := fun n hn hm => h6 (by
-    obtain ⟨c, hc⟩ := hn
-    have : ((n : ℕ) : NumberField.RingOfIntegers k) ∈ v.asIdeal := by
-      rw [← hov]; exact Ideal.mem_comap.2 (by simpa using hm)
-    have := v.asIdeal.mul_mem_right (c : NumberField.RingOfIntegers k) this
-    rw [← Nat.cast_mul, ← hc] at this
-    simpa using this)
-  have h2 : (2 : Zb) ∉ x.P := by simpa using h23 2 (by norm_num)
-  have h3 : (3 : Zb) ∉ x.P := by simpa using h23 3 (by norm_num)
-  set ι := algebraMap k Qb
-  have hΔ : W.Δ ≠ 0 := W.isUnit_Δ.ne_zero
-  obtain ⟨δ, hδ⟩ := IsAlgClosed.exists_pow_nat_eq ((W.map ι).Δ) (by norm_num : 0 < 12)
-  have δ0 : δ ≠ 0 := fun e => by
-    rw [e, zero_pow (by norm_num), WeierstrassCurve.map_Δ] at hδ
-    exact hΔ ((map_eq_zero ι).1 hδ.symm)
-  have hδk : δ ^ 12 ∈ k := by rw [hδ, WeierstrassCurve.map_Δ]; exact (W.Δ).2
-  set N : Fld := k ⊔ IntermediateField.adjoin ℚ {δ}
-  obtain ⟨i12, icomm⟩ := inertia_pow_twelve_and_commutator_fix_root h2 h3 δ0 hδk
-  refine ⟨N, fun σ hσ => i12 σ hσ, fun σ hσ τ hτ => icomm σ hσ τ hτ, fun g hg gN => ?_⟩
-  obtain ⟨a, ga⟩ := good12 W hΔ hP (TotallyRealModularity.ConstantTraceCosets.jIntegralAtPrime_of_jIntegral W v hj hov) h2 h3 hδ
-  have Bk := TotallyRealModularity.ConstantTraceCosets.goodAt_compare_good br W hΔ hP v hov
-  haveI : FiniteDimensional ℚ (IntermediateField.adjoin ℚ {δ}) :=
-    IntermediateField.adjoin.finiteDimensional (Algebra.IsIntegral.isIntegral δ)
-  have fdN : FiniteDimensional ℚ N := IntermediateField.finiteDimensional_sup _ _
-  have kN : k ≤ N := le_sup_left
-  have O := Bk.1
-  have ON : EllipticTateModule.IsEllipticCurveOver N (W.map ι) := ⟨fdN, kN O.a₁, kN O.a₂, kN O.a₃, kN O.a₄, kN O.a₆, O.ne⟩
-  obtain ⟨l, lp, hl⟩ := TotallyRealModularity.ConstantTraceCosets.ex_l _ hP
-  haveI : Fact l.Prime := ⟨lp⟩
-  obtain ⟨e, ρ, hT⟩ := ((tx k _ O).2.2.2.2 l).1
-  obtain ⟨hom, rep, -⟩ := ((tx k _ O).2.2.2.2 l).2 e ρ hT
-  have hTN : EllipticTateModule.Tate N (W.map ι) e ρ := ⟨hT.1, fun g hg => hT.2 g (Gal_anti kN hg)⟩
-  have un := (tg l N _ e ρ x.P a ON hTN hP ga hl).1
-  obtain ⟨ιl⟩ := CellEstimates.HeckeCongruences.exists_iota l
-  have L := h k W π hw hM l e ρ ιl hT v hl
-  have good : (π.loc v).Good := (LocalCoefficients.locF_holds k 2 π v).1.1
-  rw [reciprocity_twist_det S good] at L
-  have hz : ((1 - ((2 : ℕ) : ℂ)) / 2).im = 0 := by simp
-  rw [AutomorphicRepresentationsGL.Cusp.par, ← chP_twist_inertia _ hz hg]
-  show chP (ptV k v) (AutomorphicRepresentationsGL.Lc.twP ((1 - ((2 : ℕ) : ℂ)) / 2) (AutomorphicRepresentationsGL.rec' (ptV k v) (Fin 2) (π.loc v))) g = 2
-  rw [← L]
-  have Dk : x.D ≤ Gal k := inf_le_right
-  refine tr_wd hl ιl (fun a ha b hb => ?_) ?_ (rep.2.mono Dk) hg (gen_one (un g ⟨hg.1, gN⟩))
-  · simp only [gen]
-    rw [rep.1 a (Dk ha) b (Dk hb), map_mul, Units.val_mul]
-  · have e1 := rep.1 1 (one_mem _) 1 (one_mem _)
-    rw [mul_one] at e1
-    have e2 : EllipticTateModule.du ρ 1 = 1 := by
-      have := congrArg (· * (EllipticTateModule.du ρ 1)⁻¹) e1
-      simpa using this.symm
-    show (gen (EllipticTateModule.du ρ) 1).val = 1
-    simp [gen, e2]
-end TotallyRealModularity.LocalReciprocityTwist
 end
 end
 section
@@ -777,7 +632,7 @@ set_option linter.style.haveILetI false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace TotallyRealModularity.PotentiallyGoodEpsilonExponent
-open TotallyRealModularity.RootsOfUnityModPrime TotallyRealModularity.InertiaTwelfthRoot TotallyRealModularity.LocalReciprocityTwist TotallyRealModularity.TameConductorBound TotallyRealModularity.TameEpsilonFactor
+open TotallyRealModularity.RootsOfUnityModPrime TotallyRealModularity.InertiaTwelfthRoot TotallyRealModularity.TameConductorBound TotallyRealModularity.TameEpsilonFactor
 
 def EpsilonIrreducibleRankTwo : Prop := ∀ (x : Pt) (ρ : x.W →* Mat 2 ℂ) (S : Set G), Smooth ρ → Irred ρ → Bdd ρ →
   ((12 : ℕ) : Zb) ∉ x.P → (∀ g : x.W, (g : G) ∈ S → ρ g = 1) → (∀ σ ∈ LocalInertiaGroup x.k x.P, σ ^ 12 ∈ S) →

@@ -27,14 +27,6 @@ variable {K : Type} [NormedField K] [Algebra E K]
 
 theorem norm_coords_le {x : Alg K} {r : ℝ} : ‖coords x‖ ≤ r ↔ ∀ i, ‖coords x i‖ ≤ r := pi_norm_le_iff_of_nonempty _
 
-theorem norm_coords_mul {v : Place E} (x y : Alg (v.adicCompletion E)) : ‖coords (x * y)‖ ≤ ‖coords x‖ * ‖coords y‖ := by
-  conv_lhs => rw [← sum_coord x, ← sum_coord y, Finset.sum_mul_sum]
-  simp only [map_sum]
-  iterate 2 refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg (by positivity) fun _ _ => ?_
-  rw [smul_mul_smul_comm, map_smul, norm_smul, norm_mul, ← map_mul]
-  refine (mul_le_of_le_one_right (by positivity) (norm_coords_le.2 fun k => ?_)).trans (by gcongr <;> apply norm_le_pi_norm)
-  rw [coord_of]; exact isIntegral_iff.1 (isIntegral_basisD ..) v
-
 end Alg
 
 structure Scal.Factor (K : Type) [CommRing K] [Algebra E K] [TopologicalSpace K] where
@@ -136,9 +128,6 @@ theorem fin_single_ne (k : w ≠ lam) (n : v ≠ w) (a) : fin v h (single w k a)
 theorem single_mul (a x) : single v h a * x = single v h (a * fin v h x) := by
   rw [← fin_single h a, ← map_mul, single_fin, single_fin, smul_mul_assoc]
 
-theorem mul_single (x a) : x * single v h a = single v h (fin v h x * a) := by
-  rw [← fin_single h a, ← map_mul, single_fin, single_fin, mul_smul_comm]
-
 theorem realUnit_smul_eq_iff : realUnit • x = realUnit • y ↔ ∀ i, Away.inf (Alg.coords x i) = Away.inf (Alg.coords y i) :=
   ⟨fun e i => by simpa using congrArg (fun x => Away.inf (Alg.coords x i)) e, fun e => Alg.ext_coord fun i => Scal.ext (by simp [e]) (by simp)⟩
 
@@ -164,18 +153,6 @@ theorem single_mem_lattice {a} : single v h a ∈ lattice N ↔ ‖Alg.coords a�
 theorem eventually_integral (x : Addr) : ∀ᶠ v in cofinite, ∀ h, ‖Alg.coords (fin v h x)‖ ≤ 1 :=
   (eventually_all.2 fun i => eventually_norm_le (Away.adele (Alg.coords x i))).mono fun _ k h => Alg.norm_coords_le.2 fun i => coords_fin h x i ▸ k i
 
-theorem exists_fin_eq (y : Addr) (a : ∀ v : Place E, v ≠ lam → Alg (v.adicCompletion E)) (b : ∀ᶠ v in cofinite, ∀ h, ‖Alg.coords (a v h)‖ ≤ 1) :
-    ∃ x, realUnit • x = realUnit • y ∧ ∀ v h, fin v h x = a v h := by
-  classical
-  have q (i) : ∃ z : Adele E, ∀ v h, ev v z = Alg.coords (a v h) i := by
-    refine ⟨(0, ⟨fun v => if h : v ≠ lam then Alg.coords (a v h) i else 0, b.mono fun v k => mem_integers.2 ?_⟩), fun v h => dite_eq_left h⟩
-    dsimp only; split
-    · exact Alg.norm_coords_le.1 (k _) i
-    · simp
-  choose z e using q
-  exact ⟨Alg.coords.symm fun i => Away.proj lam (withArch (Away.inf (Alg.coords y i)) (z i)), realUnit_smul_eq_iff.2 (by simp),
-    fun v h => Alg.ext_coord fun i => by simp [e i v h]⟩
-
 def unitAt (v : Place E) (h : v ≠ lam) : (Alg (v.adicCompletion E))ˣ →* Addrˣ :=
   Units.map ⟨⟨fun m => 1 + single v h (m - 1), by simp⟩, fun a b => by
     show 1 + _ = (1 + _) * (1 + _)
@@ -196,6 +173,4 @@ def Split.ofAlgEquiv (ρ : Alg (v.adicCompletion E) ≃ₐ[v.adicCompletion E] M
 @[simp] theorem Split.ofAlgEquiv_val (ρ r) : (ofAlgEquiv h ρ).val r = Away.fin v h r := rfl
 @[simp] theorem Split.ofAlgEquiv_mat (ρ x) : (ofAlgEquiv h ρ).mat x = ρ (Addr.fin v h x) := rfl
 @[simp] theorem Split.ofAlgEquiv_single (ρ m) : (ofAlgEquiv h ρ).single m = Addr.single v h (ρ.symm m) := rfl
-theorem Split.isAt_ofAlgEquiv (ρ) : (ofAlgEquiv h ρ).IsAt v := fun _ => rfl
-
 end SteinbergRankThree

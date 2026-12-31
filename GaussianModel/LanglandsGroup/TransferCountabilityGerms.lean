@@ -1,7 +1,8 @@
 import GaussianModel.LanglandsGroup.Transfer
 import GaussianModel.LanglandsGroup.Constants.Main
 import GaussianModel.LanglandsGroup.CountableCovers.Main
-import GaussianModel.LanglandsGroup.Germs.Main
+import GaussianModel.LanglandsGroup.AmbientFields.Main
+import GaussianModel.LanglandsGroup.Germs.FieldOfGerms
 import GaussianModel.LanglandsGroup.HardSubspaces.HardFieldExists
 import GaussianModel.LanglandsGroup.AmbientFields.Main
 import GaussianModel.LanglandsGroup.PrimeDivisors.Main

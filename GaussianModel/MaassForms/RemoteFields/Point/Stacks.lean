@@ -25,28 +25,7 @@ structure Spectator where
 namespace Spectator
 variable (U : Spectator K R)
 
-theorem on_image (j : SitedFieldEmbedding K F) : (U.u.image j.toEmb).In (On R) := fun V => j.on (U.on V)
-
-theorem image_perm (j : SitedFieldEmbedding K F) {g : Perm Site} (f : ∀ s ∈ R, g s = s) : (U.u.image j.toEmb).image (perm g) = U.u.image j.toEmb := by
-  simp only [Label.image]; congr 1; exact funext fun V => On.fixed (U.on_image j V) f
-
 def Stacks (j : SitedFieldEmbedding K F) (X : F.Sub ι) : Prop := ∃ A, Antitone A ∧ (∀ t, On Rᶜ (A t)) ∧ (U.u.image j.toEmb).HasIntegral A X
-
-theorem exists_partition (ι : Type) [Finite ι] {ε : ℝ} (p : 0 < ε) : ∃ (n : ℕ) (s : Fin n → ℝ) (E : Fin n → K.Sub ι),
-    ∀ {F : Lin} [Tensor F] [Complete F] {j : SitedFieldEmbedding K F} {A X}, Antitone A → (U.u.image j.toEmb).HasIntegral A X →
-      dist X (Finset.univ.sup fun a => A (s a) ⊓ j (E a)) ≤ ε := by
-  obtain ⟨η, q, l⟩ := exists_pos_mul_lt p (2 * Nat.card ι)
-  let f (t : ℝ) : Fin (⌊1 / η⌋₊ + 1) := ⟨min ⌊t / η⌋₊ ⌊1 / η⌋₊, by omega⟩
-  have mono : Monotone f := fun s t h => by simp only [f, Fin.mk_le_mk]; gcongr
-  have m (a) : MeasurableSet (f ⁻¹' {a}) := (ordConnected_singleton.preimage_mono mono).measurableSet
-  have near {t : ℝ} (t0 : 0 < t) (t1 : t < 1) : (f t : ℕ) * η ≤ t ∧ t < ((f t : ℕ) + 1) * η := by
-    rw [show (f t : ℕ) = ⌊t / η⌋₊ from min_eq_left (by gcongr), ← le_div_iff₀ q, ← div_lt_iff₀ q]
-    exact ⟨Nat.floor_le (by positivity), Nat.lt_floor_add_one _⟩
-  refine ⟨_, fun a => (a : ℕ) * η, fun a => (U.u (f ⁻¹' {a})).pow ι, fun {F} _ _ j A X a h => ?_⟩
-  have k := Label.hasIntegral_mix f m (X := fun a => A ((a : ℕ) * η)) fun _ => h.off _
-  simp only [Lax.map_pow]
-  refine ((U.uniform.image _).dist_le_of_shift' h k a (fun s t h => a (by gcongr; exact mono h)) q.le fun t t0 t1 => ?_).trans (by linarith)
-  exact ⟨a (by linarith [near t0 (by linarith)]), a (by linarith [near (by linarith) t1])⟩
 
 namespace Stacks
 variable {U} [Complete F] {j : SitedFieldEmbedding K F} {X : F.Sub ι}
@@ -56,39 +35,6 @@ protected theorem comap (f : Mat κ ι) : U.Stacks j X → U.Stacks j (X.comap f
 
 protected theorem left (κ : Type) [Finite κ] : U.Stacks j X → U.Stacks j (X.left κ) := fun ⟨A, a, o, h⟩ =>
   ⟨fun t => (A t).left κ, fun _ _ l _ m => mem_left.2 fun k => a l (mem_left.1 m k), fun t => Class.left _ (o t), h.left⟩
-
-protected theorem relImage {Ψ : F.Sub (ι ⊕ κ)} (q : On Rᶜ Ψ) : U.Stacks j X → U.Stacks j (Ψ.relImage X) := fun ⟨_, a, o, h⟩ =>
-  ⟨_, fun _ _ l => relImage_mono le_rfl (a l), fun t => Class.relImage _ q (o t), (Label.hasIntegral_on (U.on_image j) q).relImage h⟩
-
-theorem exists_sites (U : Spectator K R) (c : S.Countable) : ∃ T : Set Site, T.Countable ∧
-    ∀ {F : Lin} [Tensor F] [Complete F] {j : SitedFieldEmbedding K F} {X : F.Sub ι}, U.Stacks j X → On S X →
-      ∃ A, Antitone A ∧ (∀ t, On Rᶜ (A t)) ∧ (∀ t, On T (A t)) ∧ (U.u.image j.toEmb).HasIntegral A X := by
-  have c := c.union U.countable
-  obtain ⟨v, inj, d⟩ := Site.exists_new ℕ c
-  refine ⟨S ∪ R ∪ range v, c.union (countable_range v), fun {F} _ _ j X ⟨A, a, o, h⟩ x => ?_⟩
-  obtain ⟨T, cT, q⟩ := exists_on_of_stronglyMeasurable h.measurable
-  obtain ⟨g, f, l⟩ := exists_perm_into c (cT.mono sdiff_subset) (infinite_range_of_injective inj) disjoint_sdiff_right
-    (disjoint_right.2 (forall_mem_range.2 d))
-  have r (s) (m : s ∈ R) := f s (.inr m)
-  refine ⟨fun t => perm g (A t), fun _ _ l => (perm g).mono (a l), fun t => ?_, fun t => ?_, ?_⟩
-  · simpa only [g.image_compl, Site.image_of_fix r] using On.image (o t) g
-  · exact On.mono (On.copy (On.mono (q t) (by simp)) f) (union_subset_union_right _ l)
-  · simpa only [U.image_perm j r, On.fixed x fun s m => f s (.inl m)] using h.copy g
-
-protected theorem ulim {I : Type} {F : I → Lin} [∀ i, Tensor (F i)] [∀ i, Complete (F i)] {j : ∀ i, SitedFieldEmbedding K (F i)} {X : ∀ i, (F i).Sub ι} [HasLim X]
-    (𝒰 : Ultrafilter I) (h : ∀ i, U.Stacks (j i) (X i)) : U.Stacks (.ulim 𝒰 j) (ulim 𝒰 X) := by
-  obtain ⟨S, c, x⟩ := HasLim.exists_on X
-  obtain ⟨T, c, k⟩ := exists_sites (ι := ι) U c
-  choose A a o q h using fun i => k (h i) (x i)
-  have lim (t : ℝ) : HasLim fun i => A i t := .of_on c fun i => q i t
-  have a' : Antitone fun t => ulim 𝒰 (A · t) := fun _ _ l => ultralimit_mono₄ (.of_forall fun i => a i l)
-  have o' (t) : On Rᶜ (ulim 𝒰 (A · t)) := on_ultralimit (.of_forall (o · t))
-  have h' := Label.hasIntegral a'.stronglyMeasurable (U.on_image (.ulim 𝒰 j)) o'
-  refine ⟨_, a', o', h'.toIntegrand, eq_of_forall_dist_le fun ε p => ?_⟩
-  obtain ⟨n, s, E, d⟩ := U.exists_partition ι (half_pos p)
-  have l := dist_ultralimit_le (𝒰 := 𝒰) (.of_forall fun i => d (a i) (h i))
-  simp only [ultralimit_finsetSup, ultralimit_inf] at l
-  exact (dist_triangle_right ..).trans ((add_le_add (d a' h') l).trans (add_halves ε).le)
 
 protected theorem old [Complete K] (h : U.Stacks j X)
     (w : ∀ g : Perm Site, (∀ s ∈ R, g s = s) → ∀ ε > 0, ∃ Θ, dist X (turn (j Θ) (perm g X)) < ε) : old j.range X := by

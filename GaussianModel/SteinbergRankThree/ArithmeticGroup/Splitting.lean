@@ -84,10 +84,6 @@ theorem conj_gl (h : Addrˣ) (m) : h * s.gl m * h⁻¹ = s.gl (s.glAt h * m * (s
   simp only [Units.val_mul, val_gl, mul_add, add_mul, mul_single, single_mul, mul_one, Units.mul_inv, ← map_inv, val_glAt, mul_sub, sub_mul,
     ← map_mul s.mat, map_one]
 
-theorem conj_sl (g : G) (m) : g * s.sl m * g⁻¹ = s.sl (s.slAt g * m * (s.slAt g)⁻¹) := Subtype.ext <| (s.conj_gl g m).trans <| by
-  rw [val_sl, map_mul Matrix.SpecialLinearGroup.toGL, map_mul Matrix.SpecialLinearGroup.toGL, map_inv Matrix.SpecialLinearGroup.toGL,
-    show s.glAt g = (s.slAt g : GL (Fin 3) K) from Units.ext rfl]
-
 variable [IsTopologicalRing K]
 
 @[fun_prop] theorem continuous_gl : Continuous s.gl := Units.continuous_map (show Continuous fun m => 1 + s.single (m - 1) by fun_prop)

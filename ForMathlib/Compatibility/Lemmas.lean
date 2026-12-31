@@ -38,17 +38,11 @@ instance CompatibilityTheory.TrivSqZeroExt.smulCommClass_self {S R M : Type*} [M
     MeasureTheory.ProbabilityMeasure Ω' :=
   _root_.MeasureTheory.ProbabilityMeasure.map ν f
 
-protected theorem CompatibilityTheory.MeasurableSet.cond.{u_1} {α : Type u_1} {m : MeasurableSpace α} {s₁ s₂ : Set α} (h₁ : MeasurableSet s₁) (h₂ : MeasurableSet s₂) {i : Bool} : MeasurableSet (bif i then s₁ else s₂) := by
-  intros; simp_all [_root_.MeasurableSet.cond]
-
 theorem CompatibilityTheory.CompleteSublattice.subtype_apply.{u_1} {α : Type u_1} [CompleteLattice α] (L : Sublattice α) (a : ↥L) : (Sublattice.subtype L : ↥L → α) a = (↑a : α) := by
   intros; simp
 
 theorem CompatibilityTheory.Module.Basis.repr_reindex.{u_1, u_2, u_3, u_6} {ι : Type u_1} {ι' : Type u_2} {R : Type u_3} {M : Type u_6} [Semiring R] [AddCommMonoid M] [Module R M] (b : Module.Basis ι R M) (x : M) (e : ι ≃ ι') : (Module.Basis.repr (Module.Basis.reindex b e) : M → ι' →₀ R) x = Finsupp.mapDomain (⇑e : ι → ι') ((Module.Basis.repr b : M → ι →₀ R) x) := by
   intros; ext; simp_all
-
-theorem CompatibilityTheory.MeromorphicOn.fun_sum.{u_1, u_3, u_5} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_3} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {U : Set 𝕜} {ι : Type u_5} {s : Finset ι} {f : ι → 𝕜 → E} (h : ∀ (σ : ι), MeromorphicOn (f σ) U) : MeromorphicOn (fun (z : 𝕜) => ∑ n ∈ s, f n z) U := by
-  intros; apply _root_.MeromorphicOn.fun_sum <;> (first | assumption | infer_instance | simp_all)
 
 theorem CompatibilityTheory.IsCompact.elim_finite_subfamily_closed.{u, v} {X : Type u} [TopologicalSpace X] {s : Set X} {ι : Type v} (hs : IsCompact s) (t : ι → Set X) (htc : ∀ (i : ι), IsClosed (t i)) (hst : s ∩ ⋂ (i : ι), t i = ∅) : ∃ (u : Finset ι), s ∩ ⋂ i ∈ u, t i = ∅ := by
   simpa only [Set.disjoint_iff_inter_eq_empty] using _root_.IsCompact.elim_finite_subfamily_closed hs t htc (Set.disjoint_iff_inter_eq_empty.2 hst)

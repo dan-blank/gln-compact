@@ -107,11 +107,6 @@ noncomputable section
 namespace TotallyRealModularity.ConductorDiscriminantProduct
 open WeilDeligneTheory
 variable {k : Fld} [NumberField k]
-theorem ex_m (π : Cusp k (Fin 2)) (u : Pl k) : ∃ t : ℝ, HasEpsilonExponent₂ π u t := by
-  obtain ⟨c, A, hA, e⟩ := ArchimedeanFactorCancellation.eps_shape (ptV k u) (Cusp.par (ptV k u) π)
-  have h1 := q1 u
-  refine ⟨Real.logb ((ptV k u).q : ℝ) A⁻¹, c, fun s => ?_⟩
-  rw [e s, cpow_q, Real.rpow_logb (by linarith) (by linarith) (inv_pos.2 hA), ArchimedeanFactorCancellation.flip_pow hA]
 theorem add_of {K : Type} [Field K] [NumberField K] {W : WeierstrassCurve K} {u : Pl K} (hg : ¬ Good W u)
     (hm : ¬ (minEq W u).HasMultiplicativeReduction (u.adicCompletionIntegers K)) :
     (minEq W u).HasAdditiveReduction (u.adicCompletionIntegers K) := by
@@ -163,107 +158,5 @@ theorem a_eq (σ : k ≃+* F) (mF : Pl F → ℝ) (hs : (Function.support fun u 
     finprod_comp_equiv (AutomorphicRepresentationsGL.plE σ) (f := fun u => ((ptV k u).q : ℝ) ^ (nP u : ℝ)), hd, ← hdisc, sq_abs,
     Nat.cast_natAbs, Int.cast_abs, sq_abs]
 end TotallyRealModularity.ConductorDiscriminantProduct
-namespace TotallyRealModularity
-open Zz
-theorem hasseWeilConductorAssembly_holds : HasseWeilConductorAssembly := by
-  intro mf ea loz lom cc gm gt tr' md pu me eum epm epg F _ _ _ W _
-  obtain ⟨f, k, _, _, _, x, s, σ, -, -, hk, -⟩ := md.1 ℚ F
-  have : IsTotallyReal k := hk inferInstance
-  obtain ⟨π, hW, hM⟩ := mf k (W.map (σ.symm : F →+* k))
-  have hb' := (me k (W.map (σ.symm : F →+* k)) ⟨π, hW, hM⟩).2.2
-  have hcc : π.IsCC (Hecke.one k) := cc k 2 π two_pos hW.1
-    ((gm k (W.map (σ.symm : F →+* k))).2.mono fun u hu => by rw [(hM u hu).2, UnramifiedQuadraticLocalFactors.frobeniusRoots_prod_eq_one])
-  have ho : ∀ v, AutomorphicRepresentationsGL.Over σ (AutomorphicRepresentationsGL.plE σ v) v := AutomorphicRepresentationsGL.over_placeTransport σ
-  have hMt : Match (W.map (σ.symm : F →+* k)) π := ⟨hW, hcc, hM⟩
-  choose e0 he0 using fun u => ConductorDiscriminantProduct.ex_m π u
-  let mF : Pl F → ℝ := fun v => if Good W v then 2 * nP (AutomorphicRepresentationsGL.plE σ v)
-    else if (minEq W v).HasMultiplicativeReduction (v.adicCompletionIntegers F) then 1 + 2 * nP (AutomorphicRepresentationsGL.plE σ v)
-    else if (minEq W v).HasAdditiveReduction (v.adicCompletionIntegers F) ∧ (6 : 𝓞 F) ∉ v.asIdeal then
-      2 + 2 * nP (AutomorphicRepresentationsGL.plE σ v)
-    else e0 (AutomorphicRepresentationsGL.plE σ v)
-  have hmF : ∀ v, HasEpsilonExponent₂ π (AutomorphicRepresentationsGL.plE σ v) (mF v) := fun v => by
-    obtain ⟨g1, -, -⟩ := UnramifiedQuadraticLocalFactors.good_iff σ gm gt (ho v) W
-    obtain ⟨t1, -⟩ := Zz.tr σ (ho v) W
-    by_cases hg : Good W v
-    · simp only [mF, if_pos hg]; exact (eum k _ π hMt _).1 (g1.2 hg)
-    by_cases hmu : (minEq W v).HasMultiplicativeReduction (v.adicCompletionIntegers F)
-    · simp only [mF, if_neg hg, if_pos hmu]; exact (eum k _ π hMt _).2 (t1.1 hmu)
-    by_cases ha : (minEq W v).HasAdditiveReduction (v.adicCompletionIntegers F) ∧ (6 : 𝓞 F) ∉ v.asIdeal
-    · simp only [mF, if_neg hg, if_neg hmu, if_pos ha]
-      have ak := ConductorDiscriminantProduct.add_of (fun h => hg (g1.1 h)) (fun h => hmu (t1.2 h))
-      have s6 := ConductorDiscriminantProduct.six (ho v) ha.2
-      by_cases hj : IsJIntegralAt₂ W v
-      · exact epg k _ π hMt _ (UnramifiedQuadraticLocalFactors.jIntegral_map_of_over σ (ho v) W hj) ak s6
-      · exact epm k _ π hMt _ (fun h => hj (Zz.jIntegral_of_map σ (ho v) W h)) ak (ConductorDiscriminantProduct.two_of_six s6)
-    · simp only [mF, if_neg hg, if_neg hmu, if_neg ha]; exact he0 _
-  let m : Pl k → ℝ := fun u => mF ((AutomorphicRepresentationsGL.plE σ).symm u)
-  have hm : ∀ u, HasEpsilonExponent₂ π u (m u) := fun u => by
-    have := hmF ((AutomorphicRepresentationsGL.plE σ).symm u); rwa [Equiv.apply_symm_apply] at this
-  obtain ⟨hsupp, L, Λ, w, hL, hΛ, hw, hP, hf, he⟩ := ea.2 k π m hW hcc hm
-  have hA : 0 < ∏ᶠ u, ((WeilDeligneTheory.ptV k u).q : ℝ) ^ m u := ConductorDiscriminantProduct.finprod_residueCard_rpow_pos₂ m
-  set A : ℝ := ∏ᶠ u, ((WeilDeligneTheory.ptV k u).q : ℝ) ^ m u with hAd
-  have hbF : ∀ v, Good W v → |(a W v : ℝ)| ≤ 2 * √(q v) := fun v hv => by
-    obtain ⟨g1, g2, g3⟩ := UnramifiedQuadraticLocalFactors.good_iff σ gm gt (ho v) W
-    have := hb' (AutomorphicRepresentationsGL.plE σ v) (g1.2 hv)
-    rwa [g2 hv, g3] at this
-  choose α β hps ha hb hg hn using fun v => HasseBoundPowerSeries.loc W v (hbF v)
-  have key : ∀ v (s : ℂ), ParameterLFactorInv (Cusp.par (WeilDeligneTheory.ptV k (AutomorphicRepresentationsGL.plE σ v)) π) (s - 1 / 2) =
-      (1 - α v * (q v : ℂ) ^ (-s)) * (1 - β v * (q v : ℂ) ^ (-s)) := by
-    intro v s
-    obtain ⟨g1, g2, g3⟩ := UnramifiedQuadraticLocalFactors.good_iff σ gm gt (ho v) W
-    by_cases hv : Good W v
-    · obtain ⟨hS, hsat⟩ := hM _ (g1.2 hv)
-      have pu' := pu k ⟨⟨2, π⟩, two_pos, hW.1⟩ (AutomorphicRepresentationsGL.plE σ v)
-      change ParameterLFactorInv ((TotallyRealAndCMFunctoriality.cuspidalLocalParameters ⟨⟨2, π⟩, two_pos, hW.1⟩).fin (AutomorphicRepresentationsGL.plE σ v)) _ = _
-      rw [UnramifiedQuadraticLocalFactors.parameterLFactorInv_of_unramified _ _ (pu'.1.1 hS), pu'.2 hS]
-      change ((RamanujanSelberg.satR π (AutomorphicRepresentationsGL.plE σ v)).map fun z => 1 - z * ((WeilDeligneTheory.ptV k (AutomorphicRepresentationsGL.plE σ v)).q : ℂ) ^ (-(s - 1 / 2))).prod = _
-      rw [hsat, UnramifiedQuadraticLocalFactors.qpt, sE, g2 hv, g3]
-      obtain ⟨h1, h2⟩ := hg v hv
-      exact UnramifiedQuadraticLocalFactors.good_fac (q v) (by have := HasseBoundPowerSeries.q2 v; omega) (a W v) (α v) (β v) h1 h2 s
-    · have hu : ¬ Good (W.map (σ.symm : F →+* k)) (AutomorphicRepresentationsGL.plE σ v) := fun h => hv (g1.1 h)
-      obtain ⟨-, hn2⟩ := hn v hv
-      by_cases hj : IsJIntegralAt₂ W v
-      · rw [(loz k _ π hW hM (AutomorphicRepresentationsGL.plE σ v) (UnramifiedQuadraticLocalFactors.jIntegral_map_of_over σ (ho v) W hj) hu).2 (s - 1 / 2)]
-        have a0 : α v = 0 := UnramifiedQuadraticLocalFactors.geo_eq hn2 (by rw [← hps v, UnramifiedQuadraticLocalFactors.ps_bad W v hv (UnramifiedQuadraticLocalFactors.not_mult W v hj), map_one])
-        rw [a0, hn2]; simp
-      · have hj' : ¬ IsJIntegralAt₂ (W.map (σ.symm : F →+* k)) (AutomorphicRepresentationsGL.plE σ v) := fun h => hj (jIntegral_of_map σ (ho v) W h)
-        obtain ⟨t1, t2⟩ := Zz.tr σ (ho v) W
-        rw [lom k _ π hW hM (AutomorphicRepresentationsGL.plE σ v) hj' (s - 1 / 2), g3, show s - 1 / 2 + 1 / 2 = s by ring, hn2]
-        by_cases hS : (minEq W v).HasSplitMultiplicativeReduction (v.adicCompletionIntegers F)
-        · rw [if_pos (t2.1 hS)]
-          have a1 : α v = 1 := geo_eq2 (by rw [← hn2, ← hps v, ps_spl W v hv hS, hn2])
-          rw [a1]; simp
-        · rw [if_neg (fun g => hS (t2.2 g))]
-          by_cases hM' : (minEq W v).HasMultiplicativeReduction (v.adicCompletionIntegers F)
-          · rw [if_pos (t1.1 hM')]
-            have a1 : α v = -1 := geo_eq2 (by rw [← hn2, ← hps v, ps_non W v hv hS hM', hn2])
-            rw [a1]; simp
-          · rw [if_neg (fun g => hM' (t1.2 g))]
-            have a0 : α v = 0 := UnramifiedQuadraticLocalFactors.geo_eq hn2 (by rw [← hps v, UnramifiedQuadraticLocalFactors.ps_bad W v hv hM', map_one])
-            rw [a0]; simp
-  have hLS : ∀ s : ℂ, 3 / 2 < s.re → L (s - 1 / 2) = W.LSeries s := fun s hs => by
-    have h2 := hP (s - 1 / 2) (by simp; linarith)
-    have h3 := (AutomorphicRepresentationsGL.plE σ).hasProd_iff.2 h2
-    simp only [Function.comp_def, key] at h3
-    exact h3.unique (HasseBoundPowerSeries.euler W hps ha hb hs)
-  obtain ⟨dΛ', hf', he'⟩ := UnramifiedQuadraticLocalFactors.functional_equation_shift_half L Λ A w (Module.finrank ℚ k) hL hΛ hA hf he
-  have hd : Module.finrank ℚ k = Module.finrank ℚ F :=
-    (AlgEquiv.ofRingEquiv (f := σ) fun x => by simp).toLinearEquiv.finrank_eq
-  have hq : ∀ v, ((WeilDeligneTheory.ptV k (AutomorphicRepresentationsGL.plE σ v)).q : ℝ) = (q v : ℝ) := fun v => by
-    rw [UnramifiedQuadraticLocalFactors.qpt, (UnramifiedQuadraticLocalFactors.good_iff σ gm gt (ho v) W).2.2]
-  have hdisc : discr k = discr F := NumberField.discr_eq_discr_of_algEquiv (K := k)
-    (AlgEquiv.ofRingEquiv (R := ℚ) (f := σ) fun x => by simp)
-  have hAe : A = ((discr F).natAbs : ℝ) ^ 2 * ∏ᶠ v, (q v : ℝ) ^ (mF v - 2 * nP (AutomorphicRepresentationsGL.plE σ v)) :=
-    ConductorDiscriminantProduct.a_eq σ mF hsupp hq (ea.1 k) hdisc
-  refine ⟨fun s => L (s - 1 / 2), fun s => (A : ℂ) ^ (1 / 4 : ℂ) * Λ (s - 1 / 2), fun v => mF v - 2 * nP (AutomorphicRepresentationsGL.plE σ v), w,
-    hL.comp (differentiable_id.sub_const _), dΛ', hw, ConductorDiscriminantProduct.f_supp σ mF hsupp, fun v hv => ?_, fun v hv => ?_,
-    fun v hv h6 => ?_, hLS, fun s hs => ?_, he'⟩
-  · simp only [mF, if_pos hv]; ring
-  · simp only [mF, if_neg (show ¬ Good W v from hv.not_hasGoodReduction), if_pos hv]; ring
-  · simp only [mF, if_neg (show ¬ Good W v from hv.not_hasGoodReduction), if_neg hv.not_hasMultiplicativeReduction,
-      if_pos (show _ ∧ _ from ⟨hv, h6⟩)]; ring
-  · dsimp only
-    rw [hf' s hs, hd, hAe]
-end TotallyRealModularity
 end
 end

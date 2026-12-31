@@ -83,26 +83,6 @@ theorem Has.exists_common (h : Has χ w) : ∃ c ≠ 0, ∀ γ (R : Subring Ser)
     simp only [exAt_apply, one_smul, a, b, hf δ a b, ex_smul, der_mul, der_C] at p q ⊢
     linear_combination p - C (χ δ) * q
 
-theorem cis_rat_pow_den (b : ℚ) : cis b ^ b.den = 1 := by rw [cis_pow]; exact cis_eq_one.2 ⟨b.num, mod_cast b.den_mul_eq_num⟩
-
-theorem Has.tame (h : Has χ w) (e : χ ^ m = 1) {P : Place} (u : 6 * (m * N) ∣ P.h) : w ∈ P.tame := fun γ => by
-  have u6 := dvd_of_mul_right_dvd u
-  replace u := dvd_of_mul_left_dvd u
-  have vm := P.unit_of_dvd (dvd_of_mul_right_dvd u)
-  have gr {f : Fn} (h : ∀ γ ∈ Gamma0 N, γ • f = f) : exAt γ f ∈ grid N := ex_mem_grid.2 <| by
-    have := (Gamma_normal N).conj_mem' _ (by simpa using ModularGroup_T_pow_mem_Gamma N N dvd_rfl : ModularGroup.T ^ N ∈ Gamma N) γ
-    simpa only [mul_smul, inv_smul_eq_iff] using! h _ (Gamma0_mem.2 (Gamma_mem.1 this).2.2.1)
-  have hθ : exAt γ (jLevel N) ∈ P.bdd := ⟨1, grid_mono (gr fun _ => smul_jLevel.2) (dvd_of_mul_left_dvd u), fun α => by
-    obtain ⟨a, p, b, e, -⟩ := exAt_jLevel (N := N) γ
-    rw [e, coeff_scale, coeff_rot, map_mul, ← Rat.cast_mul, val_of_pow _ (Rat.den_ne_zero _) (cis_rat_pow_den _), one_mul]
-    exact (P.le_j u6).le _⟩
-  obtain ⟨d, nd, hd⟩ := exists_level_denominator N
-  have bd (f h) : exAt γ (d * f) ∈ P.bdd := exAt_mem P.C_mem (hd f h) (by simpa using ⟨⟨1, P.le_j u6⟩, hθ⟩)
-  obtain ⟨c, nc, hc⟩ := h.exists_common
-  exact P.mem_bdd_of_pow (b := exAt γ d) (grid_mono (grid_of_pow (by rintro rfl; simp at vm) (map_pow (exAt γ) w m ▸ gr (h.fixed e))) u) vm
-    (by simpa using bd 1 (by simp)) (by simpa) (by simpa using bd _ (h.fixed e)) (by simpa) <| hc γ _ P.C_mem (fun _ ⟨r, l⟩ => ⟨r, l.der⟩) hθ
-    ⟨1, P.le_root u6 (e := 3) (c := 0) (by decide) (by simp [exAt_x_cube])⟩ ⟨1, P.le_root u6 (c := 1728) (by decide) (exAt_y_square γ)⟩
-
 theorem map_jLevel (σ : ℂ →+* ℂ) : mapCoeff σ (ex (jLevel N)) = ex (jLevel N) := by
   ext; rw [ex_jLevel, coeff_mapCoeff, coeff_scale, ← coeff_mapCoeff, map_j]
 

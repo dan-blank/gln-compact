@@ -31,8 +31,6 @@ def autOver (P : Class L) : Subgroup (Aut L) where
   mul_mem' := .comp
   inv_mem' {τ} h := show P _ from graph_inv τ ▸ P.relSymm h
 
-theorem commute_of_indep (i : Indep τ.1.graph τ'.1.graph) : Commute τ τ' := Units.ext (Lin.Map.ext fun u => by simpa using apply_diag i u)
-
 variable [Sheaves L] [Places L] {v : L.Place} (ϖ : Powers v)
 
 namespace Powers
@@ -95,77 +93,7 @@ theorem Bounded.memLp (h : ϖ.Bounded a) : MemLp (fun e => e) 2 (ϖ.law a) := by
 
 theorem Bounded.integrable (h : ϖ.Bounded a) : Integrable (fun e => e) (ϖ.law a) := h.memLp.integrable (by simp)
 
-theorem isProbability (h : τ ∈ ϖ.bounded) : IsProbabilityMeasure (ϖ.law τ.1) := isProbabilityMeasure_iff_real.2 <| by
-  simp [(Bounded.of_mem h).law_univ, τ.1.surjective_iff.1 (Lin.Map.isUnit_iff.1 τ.isUnit).2]
-
-theorem le_len (h : τ ∈ ϖ.bounded) (l : ϖ.r s τ.1 ≤ 0) : s ≤ ϖ.len τ.1 := le_of_forall_lt_imp_le_of_dense fun t k => by
-  have := isProbability h
-  simpa [len] using integral_mono_ae (integrable_const t) (Bounded.of_mem h).integrable ((ae_lt l k).mono fun _ => le_of_lt)
-
-theorem len_inv (h : τ ∈ ϖ.bounded) : ϖ.len τ⁻¹.1 = -ϖ.len τ.1 := by
-  have := isProbability h; obtain ⟨_, _, lo, hi⟩ := h
-  rw [len, HasLaw.eq (μ := (ϖ.law τ.1).map (-·)) (fun s t l => ?_) hi, integral_map (by fun_prop) (by fun_prop), integral_neg, len]
-  have e (s : ℝ) : ((ϖ.law τ.1).map (-·)).real (Iic s) = 1 - (ϖ.law τ.1).real (.Iio (-s)) := by
-    rw [map_measureReal_apply measurable_neg measurableSet_Iic, ← probReal_compl_eq_one_sub measurableSet_Iio]; simp
-  obtain ⟨u, l, l'⟩ := exists_between l; obtain ⟨w, k, k'⟩ := exists_between l
-  rw [e, e]; constructor
-  · have := ϖ.r_add_inv_le τ (-s); rw [neg_neg] at this
-    linarith [(ϖ.hasLaw lo (neg_lt_neg (l.trans l'))).2, measureReal_mono (μ := ϖ.law τ.1) (Set.Iio_subset_Iic_self (a := -t))]
-  · linarith [ϖ.le_r_add_inv τ (s := -u) (t := t) (by linarith), (ϖ.hasLaw lo (neg_lt_neg k')).1,
-      measureReal_mono (μ := ϖ.law τ.1) (Set.Iic_subset_Iio.2 (neg_lt_neg k))]
-
-variable (ϖ) in
-def moments (τ : Aut L) : ℝ × ℝ := (ϖ.len τ.1, variance (fun e => e) (ϖ.law τ.1))
-
-theorem tendsto_of_moments {A : ℕ → Aut L} {m V ε : ℝ} (b : ∀ n, A n ∈ ϖ.bounded) (h : ∀ n, ϖ.moments (A n) = n • (m, V)) (p : 0 < ε) :
-    Tendsto (fun n : ℕ => max (ϖ.r (n * (m - 2 * ε)) (A n).1) (1 - ϖ.r (n * (m + 2 * ε)) (A n).1)) atTop (𝓝 0) := by
-  refine squeeze_zero' (by simp) ((eventually_gt_atTop 0).mono fun n l => ?_) (tendsto_const_div_atTop_nhds_zero_nat (V / ε ^ 2))
-  have q : 0 < n * ε := by positivity
-  have := isProbability (b n); obtain ⟨_, _, lo, -⟩ := b n
-  replace h := h n; rw [moments, Prod.smul_mk, Prod.mk.injEq] at h
-  have k := chebyshev (Bounded.of_mem (b n)).memLp q
-  rw [← len, h.1, h.2, nsmul_eq_mul, nsmul_eq_mul, show n * V / (n * ε) ^ 2 = V / ε ^ 2 / n by field_simp] at k
-  have a := (ϖ.hasLaw lo (show n * (m - 2 * ε) < n * m - n * ε by linarith only [q])).1
-  have b := (ϖ.hasLaw lo (show n * m + n * ε < n * (m + 2 * ε) by linarith only [q])).2
-  exact max_le (a.trans k.1) (by linarith only [b, k.2])
-
 variable [HasCopies L]
-
-theorem moments_mul (h : τ ∈ ϖ.bounded) (h' : τ' ∈ ϖ.bounded) (i : Indep τ'.1.graph τ.1.graph) : ϖ.moments (τ * τ') = ϖ.moments τ' + ϖ.moments τ := by
-  have := isProbability h; have := isProbability h'; have a := Bounded.of_mem h; have b := Bounded.of_mem h'; obtain ⟨_, _, lo, _⟩ := h
-  have e : ϖ.law (τ * τ').1 = _ := .trans (by simp; rfl) (ϖ.law_tens i b lo)
-  simp only [moments, len, e, Measure.conv, Prod.mk_add_mk]
-  rw [integral_map (by fun_prop) (by fun_prop), integral_add (b.integrable.comp_fst _) (a.integrable.comp_snd _), integral_fun_fst (fun e : ℝ => e),
-    integral_fun_snd (fun e : ℝ => e), ProbabilityTheory.variance_map (by fun_prop) (by fun_prop), ← ProbabilityTheory.variance_add_prod b.memLp a.memLp]
-  simp; rfl
-
-theorem len_mul (h : τ ∈ ϖ.bounded) (h' : τ' ∈ ϖ.bounded) : ϖ.len (τ * τ').1 = ϖ.len τ.1 + ϖ.len τ'.1 := by
-  suffices le : ∀ {a b}, a ∈ ϖ.bounded → b ∈ ϖ.bounded → ϖ.len a.1 + ϖ.len b.1 ≤ ϖ.len (a * b).1 by
-    have := le (inv_mem h') (inv_mem h)
-    rw [← mul_inv_rev, len_inv h, len_inv h', len_inv (mul_mem h h')] at this; linarith [le h h']
-  intro a b x y
-  have (n : ℕ) : ∃ A ∈ ϖ.bounded, ∃ B ∈ ϖ.bounded, ϖ.moments A = n • ϖ.moments a ∧ ϖ.moments B = n • ϖ.moments b ∧ ϖ.moments (A * B) = n • ϖ.moments (a * b) := by
-    induction n with
-    | zero => exact ⟨1, one_mem _, 1, one_mem _, by simpa using moments_mul (one_mem ϖ.bounded) (one_mem _) (Class.HasMap.one (P := Apart _))⟩
-    | succ n ih =>
-      obtain ⟨A, X, B, Y, p, q, r⟩ := ih
-      obtain ⟨S, c, o⟩ := exists_on (A.1.graph.prod B.1.graph); obtain ⟨g, o'⟩ := exists_on_compl c (a.1.graph.prod b.1.graph)
-      simp only [Lax.map_prod, mem_prod_iff, Hom.map_graph] at o o'
-      have k {a} : a ∈ ϖ.bounded → copy g a ∈ ϖ.bounded := fun ⟨_, _, h⟩ => ⟨_, _, h.copy g⟩
-      have e (a) : ϖ.moments (copy g a) = ϖ.moments a := by simp [moments, len, law]
-      refine ⟨_, mul_mem (k x) X, _, mul_mem (k y) Y, ?_, ?_, ?_⟩
-      · rw [moments_mul (k x) X ⟨S, o.1, o'.1⟩, p, e, succ_nsmul]
-      · rw [moments_mul (k y) Y ⟨S, o.2, o'.2⟩, q, e, succ_nsmul]
-      · rw [(commute_of_indep (τ' := copy g b) ⟨S, o.1, o'.2⟩).mul_mul_mul_comm,
-          moments_mul (mul_mem (k x) (k y)) (mul_mem X Y) ⟨S, Class.HasMap.comp o.1 o.2, Class.HasMap.comp o'.1 o'.2⟩, ← map_mul, r, e, succ_nsmul]
-  choose A X B Y p q r using this
-  refine le_of_forall_pos_le_add fun ε e => le_of_not_gt fun l => ?_
-  replace e : 0 < ε / 6 := by positivity
-  obtain ⟨n, k⟩ := ((((tendsto_of_moments X p e).add (tendsto_of_moments Y q e)).add
-    (tendsto_of_moments (fun n => mul_mem (X n) (Y n)) r e)).eventually_lt_const (u := 1) (by simp)).exists
-  refine k.not_ge (le_trans ?_ (add_le_add (add_le_add (le_max_left ..) (le_max_left ..)) (le_max_right ..)))
-  grw [← r_comp, ← sub_le_iff_le_add, sub_sub_cancel]
-  exact ϖ.r_mono _ (by rw [← mul_add]; exact mul_le_mul_of_nonneg_left (by linarith) (by simp))
 
 end Powers
 end

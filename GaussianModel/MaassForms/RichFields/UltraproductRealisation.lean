@@ -49,22 +49,6 @@ variable (E : NatExpr κ L s)
 
 abbrev value (j : SitedFieldEmbedding L Ω) (A : ∀ g, Ω.Sub (s g)) : Ω.Sub κ := E.eval (fun X => j X) fun p g => perm p (A g)
 
-theorem map_value (σ : SitedFieldEmbedding Ω Ω') : σ (E.value j A) = E.value (σ.comp j) fun g => σ (A g) := by simp [value, E.natural σ.toHom]
-
-theorem ultralimit_value (𝒰 : Ultrafilter I) (c : ∀ i, SitedFieldEmbedding L (K i)) (B : ∀ i g, (K i).Sub (s g)) [∀ g, HasLim (B · g)] :
-    (HasLim fun i => E.value (c i) (B i)) ∧ ulim 𝒰 (fun i => E.value (c i) (B i)) = E.value (.ulim 𝒰 c) fun g => ulim 𝒰 (B · g) := by
-  let P := (Families.supported K).toClass
-  let π i : Hom P.lin (K i) := (term i).comp P.incl
-  have m {ι : Type} [Finite ι] (A : P.lin.Sub ι) : Families.supported K fun i => π i A := P.incl_mem A
-  have o (ι : Type) [Finite ι] (X : ∀ i, (K i).Sub ι) [x : HasLim X] : ∃ A, ∀ i, π i A = X i :=
-    ⟨P.toLin (family X) (by simpa [P] using x.out), by simp [π]⟩
-  choose R e using o
-  let Z := E.eval (fun X => R _ (c · X)) fun p g => R _ fun i => perm p (B i g)
-  have z i : E.value (c i) (B i) = π i Z := by simp only [Z, E.natural, e]
-  simp only [z]
-  refine ⟨⟨m Z⟩, (E.natural ((FieldUltraproduct.ultra 𝒰 K).limHom π m) _ _).trans ?_⟩
-  simp only [UltraOn.limHom_apply, e, FieldUltraproduct.ultra_lim, ultralimit_perm]; rfl
-
 end NatExpr
 
 variable (l c B j A) in
@@ -103,22 +87,6 @@ variable [Complete L]
 theorem sameType [l.NeBot] {j' : SitedFieldEmbedding L Ω'} {A'} (h' : HasLimitType l c B j' A') : SameType (j.transfer j') A A' := by
   rintro α _ p g _ ⟨C, -, rfl⟩
   rw [j.transfer_apply]; exact tendsto_nhds_unique (h' p g C) (h p g C)
-
-theorem tendsto_rk [Complete Ω] [∀ g, HasLim (B · g)] (E : NatExpr κ L s) :
-    Tendsto (fun i => rk (E.value (c i) (B i))) l (𝓝 (rk (E.value j A))) := (tendsto_iff_ultrafilter ..).2 fun 𝒰 le => by
-  obtain ⟨σ, a, b⟩ := ((hasLimitType_ultralimit 𝒰 c B).sameType (h.mono le)).exists_emb
-  obtain ⟨_, e⟩ := E.ultralimit_value 𝒰 c B
-  convert tendsto_rk_ultralimit 𝒰 fun i => E.value (c i) (B i) using 2
-  let F := (SitedFieldEmbedding.ulim 𝒰 c).range.adjoin fun g => ulim 𝒰 (B · g)
-  let i := (SitedFieldEmbedding.ulim 𝒰 c).codRestrict F fun _ _ X => SubField.adjoin_const (SitedFieldEmbedding.range_self _ X)
-  have u : F.incl.comp i = .ulim 𝒰 c := SitedFieldEmbedding.ext fun _ _ _ => by simp [i]
-  have v : σ.toSitedFieldEmbedding.comp i = j := SitedFieldEmbedding.ext fun _ _ X =>
-    (congrArg (σ ·) (SitedFieldEmbedding.incl_codRestrict ..)).trans ((a _ (SitedFieldEmbedding.range_self _ X)).trans (SitedFieldEmbedding.transfer_apply ..))
-  have w g : F.incl (F.toLin (ulim 𝒰 (B · g))) = ulim 𝒰 (B · g) := F.incl_toLin (SubField.adjoin_self _ (fun g => ulim 𝒰 (B · g)) g)
-  have w' g : σ.toSitedFieldEmbedding (F.toLin (ulim 𝒰 (B · g))) = A g := (congrArg (σ ·) (w g)).trans (b g)
-  have := (σ.toSitedFieldEmbedding.rk_eq (E.value i fun g => F.toLin (ulim 𝒰 (B · g)))).trans (F.incl.rk_eq _).symm
-  rw [E.map_value, E.map_value, u, v] at this
-  simpa only [w, w', e] using this
 
 end HasLimitType
 

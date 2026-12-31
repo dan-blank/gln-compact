@@ -91,16 +91,5 @@ theorem exists_forall (S : α → Set Site) (p : C → (∀ a, K.Sub (ι a)) →
   simpa [e, Sigma.forall] using out S (f := fun c : Σ c, D c => f c.1 c.2) (fun _ => k ..) fun s ε q =>
     let ⟨B, o, a⟩ := fin (s.image Sigma.fst); ⟨B, o, fun c m => ((e _ B).1 (a _ (s.mem_image_of_mem _ m)) _).trans_lt q⟩
 
-theorem exists_tendsto {T : Type*} (l : Ultrafilter T) (X : T → ∀ a, K.Sub (ι a)) (S : α → Set Site) (p : (∀ a, K.Sub (ι a)) → Prop)
-    (f : C → (∀ a, K.Sub (ι a)) → ℝ) (x : ∀ᶠ n in l, (∀ a, On (S a) (X n a)) ∧ p (X n)) (k : IsClosedTest p := by is_test)
-    (h : ∀ c, IsTest (f c) := by intro; is_test) : ∃ B, (∀ a, On (S a) (B a)) ∧ p B ∧ ∀ c, Tendsto (fun n => f c (X n)) l (𝓝 (f c B)) := by
-  have lim (c : C) : ∃ r, Tendsto (fun n => f c (X n)) l (𝓝 r) := let ⟨_, s, m⟩ := (h c).bounded
-    let ⟨r, _, t⟩ := s.ultrafilter_le_nhds' (l.map fun n => f c (X n)) (Ultrafilter.mem_map.2 (univ_mem' fun n => m (X n))); ⟨r, t⟩
-  choose r t using lim
-  obtain ⟨B, o, a, b⟩ := exists_of_near S p (fun c B => |f c B - r c|) (fun s ε q =>
-    let ⟨n, x, e⟩ := (x.and (s.eventually_all.2 fun c _ => (t c).eventually (eventually_abs_sub_lt _ q))).exists
-    ⟨X n, x.1, x.2, fun c m => (e c m).le⟩) k fun c => ((h c).sub (.const _)).abs
-  exact ⟨B, o, a, fun c => sub_eq_zero.1 (abs_nonpos_iff.1 (b c)) ▸ t c⟩
-
 end SaturatedField
 end RankTwoForms

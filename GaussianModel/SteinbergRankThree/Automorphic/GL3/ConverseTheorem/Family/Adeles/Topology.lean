@@ -31,9 +31,6 @@ theorem RingAux.exists_local_sub_le {a : v.adicCompletion k} (h : Valued.v a ≤
   rw [← val_principal] at hb
   exact ⟨b, by simpa using Valued.v.map_sub_le hc hb.le⟩
 
-theorem exists_sub_divides (h : Divides v 0 x) (l : ℕ) : ∃ a : 𝓞 k, Divides v l (x - principal k a) :=
-  exists_local_sub_le h l
-
 theorem isCompact_localInt (v : Place k) : IsCompact {a : v.adicCompletion k | Valued.v a ≤ 1} := by
   refine TotallyBounded.isCompact_of_isClosed (Metric.totallyBounded_iff.2 fun ε hε => ?_) (isClopen_val_le v one_ne_zero).1
   obtain ⟨c, h0, hc⟩ : ∃ c : v.adicCompletion k, c ≠ 0 ∧ ‖c‖ < ε := by

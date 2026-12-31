@@ -497,52 +497,8 @@ theorem good_reidx {A : Type} [CommRing A] [TopologicalSpace A] {ρ : Rp (GL ι 
   refine ⟨fun y => ?_, h.2.1, fun W hW => h.2.2 W fun g => hW _⟩
   have : {g | ρ.π g y = y} = r ⁻¹' {g | ρ.π (rx e A g) y = y} := Set.ext fun g => by simp [i]
   rw [this]; exact (h.1 y).preimage c
-theorem iso_tw {F : Type} [Field F] [NumberField F] {v : Pl F} {ρ : Rp (GLv ι v)} {ρ' : Rp (GLv (Fin n) v)}
-    (h : IsIsomorphicRep (reidx e ρ) ρ') (z : ℂ) : IsIsomorphicRep (reidx e (ρ.tw z)) (ρ'.tw z) := by
-  obtain ⟨f, h⟩ := h
-  refine ⟨f, fun g y => ?_⟩
-  show f ((‖(rx e _ g).val.det‖ : ℂ) ^ z • (reidx e ρ).π g y) = (‖g.val.det‖ : ℂ) ^ z • ρ'.π g (f y)
-  rw [map_smul, show (rx e _ g).val.det = g.val.det from det_submatrix_equiv_self e.symm _]
-  exact congrArg _ (h g y)
 theorem iso_trans {G : Type} [Group G] {a b c : Rp G} (h : IsIsomorphicRep a b) (h' : IsIsomorphicRep b c) : IsIsomorphicRep a c :=
   let ⟨e, h⟩ := h; let ⟨f, h'⟩ := h'; ⟨e.trans f, fun g y => by simp [h, h']⟩
 end AutomorphicRepresentationsGL.CM
-namespace AutomorphicRepresentationsGL
-open CM SymmetricPowerDeduction
-variable [Fact CharCusp]
-def unitaryCuspFormOf (hA : T.HeckeAbs) {K : Type} [Field K] [NumberField K] [IsTotallyReal K] {S0 : Finset (AdelicSymplecticBasics.Pl K)}
-    {ι : Type} [Fintype ι] [DecidableEq ι] [LinearOrder ι] (ρ : SymplecticTransfer.CuspFin K S0 ι) (t : ℝ) : UC K :=
-  (UC.one K).or (TwistedCuspForm₂ (monoEquivOfFin ι rfl) hA ρ t)
-theorem unitaryCuspFormOf_eq (hA : T.HeckeAbs) (hC : T.Cusps) {K : Type} [Field K] [NumberField K] [IsTotallyReal K]
-    {S0 : Finset (AdelicSymplecticBasics.Pl K)} {ι : Type} [Fintype ι] [DecidableEq ι] [LinearOrder ι] [Nonempty ι]
-    (ρ : SymplecticTransfer.CuspFin K S0 ι) (t : ℝ) {n : ℕ} (o : Fin n ≃o ι) : (unitaryCuspFormOf hA ρ t).1 = ⟨n, TwistedCuspForm₂ o hA ρ t⟩ := by
-  obtain rfl : Fintype.card ι = n := by simpa using (Fintype.card_congr o.toEquiv).symm
-  rw [Subsingleton.elim o (monoEquivOfFin ι rfl)]
-  exact congrArg Subtype.val (dif_pos ⟨Fintype.card_pos, CC_unit _ hA hC ρ t⟩)
-def cuspFormDictionary₂ (hF : FlathTheorem) (hC : T.Cusps) (hA : T.HeckeAbs) (hH : LocalLanglandsGL) (hL : T.LocalComponentsAdmissible) {X : GaloisHodgeTateData}
-    (R : AutomorphicComparison.LLC (world X)) (hR : ∀ (K : TotallyRealSubfield) (v : TotallyRealFieldFinitePlace K) (ι : Type) [Fintype ι] [DecidableEq ι]
-      (ρ : AutomorphicComparison.Rp (AutomorphicComparison.GLv ι v)), R.rec' ρ = rec' (WeilDeligneTheory.pt K v) ι ρ) (K : TotallyRealSubfield) (S0 : Finset (TotallyRealFieldFinitePlace K)) :
-    AutomorphicComparison.CuspFormDictionary₃ R K S0 where
-  cusp ρ t := unitaryCuspFormOf hA ρ t
-  rank ρ t _ := congrArg Sigma.fst (unitaryCuspFormOf_eq hA hC ρ t (monoEquivOfFin _ rfl))
-  par := fun {ι} _ _ _ ρ t v c _ => by
-    let o := monoEquivOfFin ι rfl
-    have e := unitaryCuspFormOf_eq hA hC ρ t o
-    have I : IsRec (WeilDeligneTheory.pt K v.1) (rec' _) := (Classical.epsilon_spec hH).1 _
-    have a := hL _ _ (C0 o hA ρ) v.1
-    have b := iso_tw _ (a.2.2.1 _ (C0_loc o hA ρ v c)) (t * Complex.I)
-    have d := a.2.2.2.2.1 (t * Complex.I)
-    rw [hR]
-    show Cusp.par (WeilDeligneTheory.pt K v.1) (unitaryCuspFormOf hA ρ t).1.2 = _
-    rw [e]
-    exact (I.iso _ _ o.toEquiv _ _ (good_reidx _ (good_iso b d.1))
-      (iso_trans b ((hL _ _ _ _).2.2.1 _ d))).symm
-  surj := fun {ι} _ _ _ π h => by
-    obtain ⟨⟨n, π⟩, h0, hu⟩ := π
-    obtain rfl : Fintype.card ι = n := h
-    have : Nonempty ι := Fintype.card_pos_iff.1 h0
-    obtain ⟨ρ, t, e⟩ := CC_surj (S0 := S0) (monoEquivOfFin ι rfl) hA hF hC h0 π hu
-    exact ⟨ρ, t, Subtype.ext ((unitaryCuspFormOf_eq hA hC ρ t _).trans (by rw [e]))⟩
-end AutomorphicRepresentationsGL
 end
 end

@@ -1,6 +1,16 @@
 import Functoriality.SmallRank.AutomorphicForms.Definitions.HypothesisBundles
 import Functoriality.SmallRank.Statements.Functoriality.MainTheorems
-import Functoriality.SmallRank.Algebra.Replicas.ChevalleyReplicas
+import Functoriality.SmallRank.GaloisRepresentations.Automorphy.SolubleDescent
+import Functoriality.SmallRank.AutomorphicForms.GeneralLinearGroups.QuadraticExtensions
+import Functoriality.SmallRank.PadicGroups.GenericRepresentations.GelfandKazhdan
+import Functoriality.SmallRank.PadicGroups.GenericRepresentations.CasselmanUnramified
+import Functoriality.SmallRank.PadicGroups.GenericRepresentations.ShalikaGenericity
+import Functoriality.SmallRank.PadicGroups.GenericRepresentations.JacquetModules
+import Functoriality.SmallRank.LFunctions.LandauLemma.AbsoluteConvergence
+import Functoriality.SmallRank.GaloisRepresentations.Automorphy.SteinbergOrdinary
+import Functoriality.SmallRank.GaloisRepresentations.PotentialAutomorphy.TwistingAndInduction
+import Functoriality.SmallRank.RealGroups.SmoothVectors.OneVariableEstimates
+import Functoriality.SmallRank.AutomorphicForms.FlathNumberField.Main
 import Functoriality.SmallRank.GaloisRepresentations.WeilDeligne.LFactorSpecial
 import Functoriality.SmallRank.LFunctions.AutomorphicLFunctions.QuadraticBaseChange
 import Functoriality.SmallRank.AutomorphicForms.SymmetricPowerDeduction.RamanujanSelberg
@@ -23,11 +33,6 @@ open scoped Classical Pointwise
 noncomputable section
 namespace TotallyRealAndCMFunctoriality
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory AutomorphicRepresentationsGL SymmetricPowerDeduction.Loc
-structure In : Prop where
-  A : AutomorphicRepresentationsGL.All
-  P : AutomorphicRepresentationsGL.AutomorphicBaseHypotheses
-  H : SymmetricPowerDeduction.Hyp AutomorphicRepresentationsGL.W0
-  B9 : ∀ m : ℕ, m.Prime → m ≠ 2 → (automorphicGaloisModel m).SelfDualTotallyRealBaseChange
 def satakeUnderPrime {k : Fld} [NumberField k] (π : UC k) (P : Ideal Zb) : Multiset ℂ :=
   if h : P.IsMaximal then sat (π.1.2.par (ptk k P h)) else 0
 def Trans (F L : Fld) {d : ℕ} (s : Fin d → G) : Prop :=
@@ -39,10 +44,6 @@ def Chi : Prop := ∀ (F L : Fld) [NumberField F] [NumberField L], GalOver F L �
     (¬ Summable fun v : {v : AdelicSymplecticBasics.Pl F // (ptV F v).P ∈ 𝒬} => ((Ideal.absNorm v.1.asIdeal : ℕ) : ℝ)⁻¹) ∧
     ∀ (π : UC L) (i : ℕ), ∃ π' : UC L, ForAlmostAllPrimes₂ fun P => P ∈ 𝒬 → ∀ j,
       satakeUnderPrime π' (s j • P) = (satakeUnderPrime π (s j • P)).map (ζ (p P j) ^ i * ·)
-def Down : Prop := ∀ (F L : Fld) [NumberField F] [NumberField L] (d : ℕ) (s : Fin d → G), SolStep F L →
-  Trans F L s → ∀ π : UC L, ∃ S : Multiset (UC F),
-    (ForAlmostAllPrimes₂ fun P => SplitAt P F L → (S.bind fun ρ => satakeUnderPrime ρ P) = ∑ j, satakeUnderPrime π (s j • P)) ∧
-    ((∀ ρ ∈ S, Tempered ρ) → Tempered π)
 def Up : Prop := ∀ (F K L : Fld) [NumberField K] [NumberField L] (a : ℕ), F ≤ K → K ≤ L → SolStep F L →
   (∀ π : UC L, π.1.1 ≤ a → Tempered π) → ∀ π : UC K, π.1.1 ≤ a → Tempered π
 def Sym : Prop := ∀ (k : Fld) [NumberField k] (π : UC k),

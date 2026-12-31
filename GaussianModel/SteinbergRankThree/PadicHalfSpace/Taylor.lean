@@ -1,2 +1,0 @@
-import GaussianModel.SteinbergRankThree.PadicHalfSpace.Analytic.Cauchy
-import GaussianModel.SteinbergRankThree.PadicHalfSpace.Analytic.ChainRule

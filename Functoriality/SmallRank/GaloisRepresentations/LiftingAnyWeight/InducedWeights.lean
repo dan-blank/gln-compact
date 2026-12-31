@@ -1,5 +1,6 @@
 import Functoriality.SmallRank.GaloisRepresentations.LiftingAnyWeight.Statement
-import Functoriality.SmallRank.GaloisRepresentations.AutomorphyLifting.HarrisIrreducibility
+import Functoriality.SmallRank.GaloisRepresentations.HarrisTrick.InducedExistence
+import Functoriality.SmallRank.GaloisRepresentations.SingleFactorLifting.HarrisTrick
 import Functoriality.SmallRank.PadicHodgeTheory.FontaineLaffaille.LatticeReductionWeights
 import Functoriality.SmallRank.GaloisRepresentations.Basics.FrobeniusEigenvalues
 import Functoriality.SmallRank.GaloisRepresentations.Automorphy.Recognition
@@ -28,52 +29,10 @@ lemma exI (j : Qb →+* Ql l) : ∃ P : Ideal Zb, P.IsMaximal ∧ (l : Zb) ∈ P
   rw [Ideal.mem_pointwise_smul_iff_inv_smul_mem, inv_inv, sl]
   exact h1
 
-lemma ind_comp {j : Qb →+* Ql l} {P : Ideal Zb} (s : G) (h : Induces j P) :
-    Induces (j.comp (s : Qb →+* Qb)) (s⁻¹ • P) :=
-  PolarisedDeformation.th2.induces_smul (j' := j.comp (s : Qb →+* Qb)) (fun _ => rfl) h
-
-lemma cmTypeSwitch_eq_ite {Φ : Set (Ideal Zb)} {τ : Qb →+* Ql l} {P : Ideal Zb} (h : Induces τ P) (x y : ℤ) :
-    sw Φ τ x y = if P ∈ Φ then x else y := by
-  have : (∃ P ∈ Φ, Induces τ P) ↔ P ∈ Φ :=
-    ⟨fun ⟨Q, hQ, h'⟩ => (PolarisedDeformation.th2.induces_uniq h h') ▸ hQ, fun z => ⟨P, z, h⟩⟩
-  simp only [sw, this]
-
-lemma cmTypeSwitch_comp_galois {K : Fld} {Φ : Set (Ideal Zb)} (c : IsPlaceCMType l K Φ) (τ : Qb →+* Ql l) {g : G} (hg : g ∈ Gal K) (x y : ℤ) :
-    sw Φ (τ.comp (g : Qb →+* Qb)) x y = sw Φ τ x y := by
-  obtain ⟨P, -, -, h⟩ := exI τ
-  rw [cmTypeSwitch_eq_ite h, cmTypeSwitch_eq_ite (ind_comp g h)]
-  have : g⁻¹ • P ∈ Φ ↔ P ∈ Φ := ⟨fun z => by simpa using c.inv _ z g hg, fun z => c.inv _ z _ (inv_mem hg)⟩
-  simp only [this]
-
-lemma sw_comp_eq_swap {K : Fld} {Φ : Set (Ideal Zb)} (c : IsPlaceCMType l K Φ) (τ : Qb →+* Ql l) {s : G} (hs : s ∈ Gal (kp K))
-    (hn : s ∉ Gal K) (x y : ℤ) : sw Φ (τ.comp (s : Qb →+* Qb)) x y = sw Φ τ y x := by
-  obtain ⟨P, hm, hl, h⟩ := exI τ
-  rw [cmTypeSwitch_eq_ite h, cmTypeSwitch_eq_ite (ind_comp s h)]
-  have := c.cj P hm hl s⁻¹ (inv_mem hs) fun z => hn (by simpa using inv_mem z)
-  by_cases hP : P ∈ Φ
-  · have h' : s⁻¹ • P ∉ Φ := this.1 hP
-    simp [hP, h']
-  · have h' : s⁻¹ • P ∈ Φ := by
-      by_contra z
-      exact hP (this.2 z)
-    simp [hP, h']
-
 lemma isConjugateSymmetricWeights_of_le {K K₁ : Fld} {f : ℤ} {h : HodgeTateWeightFamily l} (w : IsConjugateSymmetricWeights K f h) (hK : Fd K) (h1 : Fd K₁) (le : K ≤ K₁) :
     IsConjugateSymmetricWeights K₁ f h := fun τ =>
   ⟨fun g hg => (w τ).1 g (Gal_anti le hg), fun s hs hn =>
     (w τ).2 s (Gal_anti (hu.totally_real_subfield_mono le) hs) fun z => hn (hu.cm_key hK h1 le ⟨hs, z⟩)⟩
-
-lemma WOk_map_add_sw {K : Fld} {Φ : Set (Ideal Zb)} {h : HodgeTateWeightFamily l} {f E : ℤ} (c : IsPlaceCMType l K Φ) (w : IsConjugateSymmetricWeights K f h) :
-    IsConjugateSymmetricWeights K E (fun τ => (h τ).map (· + sw Φ τ 0 (E - f))) := fun τ => by
-  refine ⟨fun g hg => ?_, fun s hs hn => ?_⟩
-  · simp only [(w τ).1 g hg, cmTypeSwitch_comp_galois c τ hg]
-  · simp only [(w τ).2 s hs hn, sw_comp_eq_swap c τ hs hn, Multiset.map_map]
-    refine Multiset.map_congr rfl fun x _ => ?_
-    by_cases hP : ∃ P ∈ Φ, Induces τ P
-    · simp only [Function.comp, sw, if_pos hP]
-      ring
-    · simp only [Function.comp, sw, if_neg hP]
-      ring
 
 end FillerWeightsOnCMType
 end AutomorphyLifting.X

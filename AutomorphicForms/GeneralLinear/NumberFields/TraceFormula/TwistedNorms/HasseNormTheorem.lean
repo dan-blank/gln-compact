@@ -1,4 +1,6 @@
-import GaussianModel.SteinbergForms.ArithmeticGroups.HasseNorm.Main
+import GaussianModel.SteinbergForms.ArithmeticGroups.HasseNorm.LocalNorms
+import GaussianModel.SteinbergForms.ArithmeticGroups.AdelesAwayFromPrimes
+import GaussianModel.SteinbergRankThree.ArithmeticGroup.HasseSchilling.HasseNormTheorem
 
 noncomputable section
 namespace GeneralLinearForms.TwistedTrace.Has

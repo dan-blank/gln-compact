@@ -5,8 +5,20 @@ import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.GaussianFiel
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.GaussianField.Criterion
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.GaussianField.GrowthCondition
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.RationalField.QuadraticExtensions
-import GaussianModel.SteinbergForms.TrueCovers.Theorems
-import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.DivisionAlgebraModel.EisensteinClasses
+import GaussianModel.SteinbergForms.TrueCovers.Patching.Main
+import GaussianModel.SteinbergForms.TrueCovers.StandardLFunction.Main
+import GaussianModel.FiniteCovers.Assembly.Reciprocity
+import GaussianModel.FiniteCovers.Assembly.Purity.WeilNumbers
+import GaussianModel.FiniteCovers.Assembly.Purity.Companions
+import GaussianModel.Foundations.CompactLieGroups.NearestOrbitPoint
+import GaussianModel.SteinbergForms.Leaf.Periods
+import GaussianModel.SteinbergForms.FilledFibre.Ultralimit.Defs
+import GaussianModel.SteinbergForms.FilledFibre.Forms.GaussVertex
+import GaussianModel.SteinbergForms.FilledFibre.Forms.Matrices
+import GaussianModel.SteinbergForms.FilledFibre.Ultralimit.OreCondition
+import GaussianModel.SteinbergForms.FilledFibre.FractionOperators.OperatorProducts
+import GaussianModel.SteinbergForms.FilledFibre.Ultralimit.AlmostIdentityOperators
+import GaussianModel.SteinbergForms.FilledFibre.Restriction.ActionLimit
 import AutomorphicForms.GeneralLinear.NumberFields.LFunctions.ConductorGrowth.Theorem
 import AutomorphicForms.GeneralLinear.NumberFields.Parts.Footing
 

@@ -89,8 +89,6 @@ theorem coeff_monomialSum (S : Multiset (W n)) (w : W n) : (ms S).coeff w = S.co
     · simp [h, add_comm]
     · simp [h, Ne.symm h]
 
-theorem HasNonnegCoeffs.ms (S : Multiset (W n)) : HasNonnegCoeffs (ms S) := fun w => by rw [coeff_monomialSum]; positivity
-
 theorem weights_monomialSum (S : Multiset (W n)) : weightMultiset₂ (ms S) = S := by
   ext w
   rw [count_weights_eq_toNat_coeff, coeff_monomialSum]

@@ -100,13 +100,8 @@ theorem lt_meetAt (k : c < rk (red (ulim 𝒱 X) ⊓ red (ulim 𝒱 Y))) : ∀�
   (r.tendsto_meetAt X Y).eventually_const_lt k
 theorem le_rk_map (k : ∃ᶠ h in l, ∀ᶠ i in 𝒱, c ≤ rkAt (v i) (h * a i) f (X i)) : c ≤ rk ((red (ulim 𝒱 X)).map f) :=
   ge_of_tendsto_of_frequently (r.tendsto_rkAt f X) ((frequently_curry_iff _).2 (k.mono fun _ k => k.frequently))
-theorem rk_map_le (k : ∃ᶠ h in l, ∀ᶠ i in 𝒱, rkAt (v i) (h * a i) f (X i) ≤ c) : rk ((red (ulim 𝒱 X)).map f) ≤ c :=
-  le_of_tendsto_of_frequently (r.tendsto_rkAt f X) ((frequently_curry_iff _).2 (k.mono fun _ k => k.frequently))
 theorem le_rk_inf (k : ∃ᶠ h in l, ∀ᶠ i in 𝒱, c ≤ meetAt (v i) (h * a i) (X i) (Y i)) : c ≤ rk (red (ulim 𝒱 X) ⊓ red (ulim 𝒱 Y)) :=
   ge_of_tendsto_of_frequently (r.tendsto_meetAt X Y) ((frequently_curry_iff _).2 (k.mono fun _ k => k.frequently))
-theorem rk_inf_le (k : ∃ᶠ h in l, ∀ᶠ i in 𝒱, meetAt (v i) (h * a i) (X i) (Y i) ≤ c) : rk (red (ulim 𝒱 X) ⊓ red (ulim 𝒱 Y)) ≤ c :=
-  le_of_tendsto_of_frequently (r.tendsto_meetAt X Y) ((frequently_curry_iff _).2 (k.mono fun _ k => k.frequently))
-
 theorem rkAt_lt_of_shallow (s : ∃ᶠ h in l, ∀ᶠ i in 𝒱, b i ≤ h * a i) (k : rk ((red (ulim 𝒱 X)).map f) < c) : ∀ᶠ i in 𝒱, rkAt (v i) (b i) f (X i) < c := by
   obtain ⟨h, s, k⟩ := (s.and_eventually (r.rkAt_lt k)).exists
   filter_upwards [s, k] with i s using (monotone_rkAt _ _ _ s).trans_lt

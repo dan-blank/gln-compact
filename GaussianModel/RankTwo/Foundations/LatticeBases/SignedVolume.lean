@@ -30,7 +30,6 @@ def vol (M N : K.Mod ι) : ℝ := len M N - len N M
 theorem vol_swap (M N : K.Mod ι) : vol N M = -vol M N := (neg_sub ..).symm
 theorem vol_of_ge (h : N ≤ M) : vol M N = len M N := by simp [vol, len_of_le h]
 theorem vol_of_le (h : M ≤ N) : vol M N = -len N M := by simp [vol, len_of_le h]
-theorem vol_nonneg (h : N ≤ M) : 0 ≤ vol M N := vol_of_ge h ▸ len_nonneg M N
 @[simp] theorem vol_move (g) (M N : K.Mod ι) : vol (move g M) (move g N) = vol M N := by simp [vol]
 
 theorem vol_add_vol (M N P : K.Mod ι) (w : M ≋ N := by within) (w' : N ≋ P := by within) : vol M N + vol N P = vol M P := len_cocycle M N P

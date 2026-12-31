@@ -112,64 +112,12 @@ theorem cut_par {l' l} {p : GL (Fin n) A} (h' : (β.cut c hb).HasLeviComponent l
   simp only [Blocks.wt] at h1 h2
   rw [Fin.lt_def]
   omega
-theorem levi_cont [TopologicalSpace A] : Continuous (β.levi : _ → GL (Fin n) A) := by
-  refine cont_gl (fun a b => ?_) fun a b => ?_
-  · change Continuous fun l : ∀ i, GL (β.B i) A => β.leviMatrix (fun i => (l i).val) a b
-    unfold Blocks.leviMatrix
-    split_ifs
-    exacts [(gl_entry_cont _ _).comp (continuous_apply _), continuous_const]
-  · change Continuous fun l : ∀ i, GL (β.B i) A => β.leviMatrix (fun i => ((l i)⁻¹).val) a b
-    unfold Blocks.leviMatrix
-    split_ifs
-    exacts [(gl_inv_entry_cont _ _).comp (continuous_apply _), continuous_const]
 end alg
 variable {F : Type} [Field F] [NumberField F] [IsTotallyReal F] {S0 : Finset (Pl F)} {n : ℕ}
   {β : Blocks n}
-def normOneLeviEmbedding (β : Blocks n) : L1 F S0 β →* AdelicGL F S0 (Fin n) where
-  toFun y := (β.levi fun i => (y i).1.1, β.levi fun i => (y i).1.2)
-  map_one' := Prod.ext β.levi.map_one β.levi.map_one
-  map_mul' y y' := Prod.ext (β.levi.map_mul (fun i => (y i).1.1) fun i => (y' i).1.1)
-    (β.levi.map_mul (fun i => (y i).1.2) fun i => (y' i).1.2)
-theorem continuous_normOneLeviEmbedding : Continuous (normOneLeviEmbedding β : L1 F S0 β → _) :=
-  (levi_cont.comp (continuous_pi fun i => (continuous_subtype_val.comp (continuous_apply i)).fst)).prodMk
-    (levi_cont.comp (continuous_pi fun i => (continuous_subtype_val.comp (continuous_apply i)).snd))
-theorem inQA_levi_self (y : L1 F S0 β) : InQA β y (normOneLeviEmbedding β y) := ⟨Blocks.hasLeviComponent_levi _, Blocks.hasLeviComponent_levi _⟩
 theorem InQA.mul {y y' : L1 F S0 β} {p p'} (h : InQA β y p) (h' : InQA β y' p') :
     InQA β (y * y') (p * p') := ⟨h.1.mul h'.1, h.2.mul h'.2⟩
 theorem InQA.inv {y : L1 F S0 β} {p} (h : InQA β y p) : InQA β y⁻¹ p⁻¹ := ⟨h.1.inv, h.2.inv⟩
-theorem inQA_one_iff_mem {p : AdelicGL F S0 (Fin n)} : InQA β 1 p ↔ p ∈ β.V F S0 := by
-  rw [mem_adelicRadicalGL_iff, ← mem_unipotentRadicalGL, ← mem_unipotentRadicalGL]
-  exact and_congr Blocks.hasLeviComponent_one_iff Blocks.hasLeviComponent_one_iff
-theorem InQA.same {y : L1 F S0 β} {p p'} (h : InQA β y p) (h' : InQA β y p') {X : Type}
-    {Φ : AdelicGL F S0 (Fin n) → X} (hΦ : ∀ u ∈ β.V F S0, ∀ g, Φ (u * g) = Φ g) (g) :
-    Φ (p * g) = Φ (p' * g) := by
-  have := h.mul h'.inv
-  rw [mul_inv_cancel, inQA_one_iff_mem] at this
-  rw [← hΦ _ this (p' * g)]; simp [mul_assoc]
-def rationalLeviPoint (S0 : Finset (Pl F)) (l : ∀ i, GL (β.B i) F) : L1 F S0 β :=
-  fun i => ⟨rationalToAdelicGL₃ (l i), rationalPointsGL_le_normOne (mem_ΓL.2 ⟨_, rfl⟩)⟩
-theorem inQA_ratGL_of_inQ {l} {γ : GL (Fin n) F} (h : β.HasLeviComponent l γ) : InQA β (rationalLeviPoint S0 l) (rationalToAdelicGL₃ γ) :=
-  ⟨h.map _, h.map _⟩
-theorem rationalLeviPoint_mulSingle {i} (x : G1 F S0 (β.B i)) (γ : GL (β.B i) F) (h : rationalToAdelicGL₃ γ = x.1) :
-    rationalLeviPoint S0 (Pi.mulSingle i γ) = Pi.mulSingle i x := funext fun j => by
-  by_cases e : j = i
-  · subst e; simp only [Pi.mulSingle_eq_same, rationalLeviPoint]; exact Subtype.ext h
-  · simp only [Pi.mulSingle_eq_of_ne e, rationalLeviPoint]; exact Subtype.ext rationalGL_one
-theorem exists_radical_leviComponent_of_mem_cut {i : Fin β.r} {c : β.B i} {hb : ∃ b, c < b} {v : AdelicGL F S0 (Fin n)}
-    (hv : v ∈ (β.cut c hb).V F S0) : ∃ u ∈ (adelicUnipotentRadicalGL F S0 _ (weightAux c)).subgroupOf (G1 F S0 (β.B i)),
-      InQA β (Pi.mulSingle i u) v := by
-  obtain ⟨u1, h1, e1⟩ := cut_rad (mem_adelicRadicalGL_iff.1 hv).1
-  obtain ⟨u2, h2, e2⟩ := cut_rad (mem_adelicRadicalGL_iff.1 hv).2
-  have hu : (u1, u2) ∈ adelicUnipotentRadicalGL F S0 _ (weightAux c) := mem_adelicRadicalGL_iff.2 ⟨h1, h2⟩
-  refine ⟨⟨_, adelicRadicalGL_le_normOne _ hu⟩, hu, ?_, ?_⟩
-  · convert e1 using 2 with j
-    by_cases e : j = i
-    · subst e; simp
-    · simp [Pi.mulSingle_eq_of_ne e]
-  · convert e2 using 2 with j
-    by_cases e : j = i
-    · subst e; simp
-    · simp [Pi.mulSingle_eq_of_ne e]
 end ConstantTermBlocks.SymplecticTransfer
 end
 end

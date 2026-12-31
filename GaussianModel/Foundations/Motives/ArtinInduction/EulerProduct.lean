@@ -24,15 +24,6 @@ def obey : AddSubgroup (Primes → ℕ → ℂ) where
 
 variable {A : Primes → Multiset ℂ} {n : ℕ}
 
-theorem hasProd_iff {P : ℕ → Prop} [DecidablePred P] (h : ∀ p, P p → p.Prime) (A : ℕ → Multiset ℂ) {z : ℂ} :
-    HasProd (fun p : {p // P p} => ((A p).map fun z => 1 - z * (p.1 : ℂ) ^ (-s)).prod⁻¹) z ↔
-      HasProd (fun p : Primes => ((if P p then A p else 0).map fun z => 1 - z * ((p : ℕ) : ℂ) ^ (-s)).prod⁻¹) z := by
-  let e (p : {p // P p}) : Primes := ⟨p, h p p.2⟩
-  rw [← Function.Injective.hasProd_iff (g := e) (Subtype.impEmbedding _ _ h).injective]
-  · exact iff_of_eq (congrArg (HasProd · z) (funext fun p =>
-      congrArg (fun A => (Multiset.map (fun z => 1 - z * (p.1 : ℂ) ^ (-s)) A).prod⁻¹) (show A p = if P p then A p else 0 by simp [p.2])))
-  · exact fun p n => by simp [show ¬P p from fun m => n ⟨⟨p, m⟩, rfl⟩]
-
 variable {G : Type*} [Group G] [TopologicalSpace G] [CompactSpace G] {N : ℕ} {g : ℕ → G} {φ : G → ℂ}
 
 theorem bounded (c : Continuous φ) (g : ℕ → G) : ∃ C, ∀ (p : Primes) (k : ℕ), ‖φ (g p ^ (k + 1))‖ ≤ C :=

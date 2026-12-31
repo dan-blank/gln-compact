@@ -339,16 +339,6 @@ def emb (K : Type) [Field K] [NumberField K] {E : Type} [Field E] [CharZero E] [
   Equiv.ofBijective (fun σ => j.comp σ) ((Fintype.bijective_iff_injective_and_card _).2
     ⟨fun _ _ h => RingHom.ext fun x => j.injective (DFunLike.congr_fun h x), by
       rw [Embeddings.card, Embeddings.card]⟩)
-lemma finrank_mul_add_conj_eq_two_mul_sum (N : (K →+* Qb) → ℤ) (h : ∀ u : (𝓞 K)ˣ, ∏ σ, σ u ^ N σ = 1) (φ : Qb →+* ℂ) (c : G)
-    (hc : ∀ x, φ (c x) = starRingEnd ℂ (φ x)) (σ : K →+* Qb) :
-    Module.finrank ℚ K * (N σ + N ((c : Qb →+* Qb).comp σ)) = 2 * ∑ τ, N τ := by
-  have := dirichlet_card_mul_add_conjugate_eq_two_mul_sum (N ∘ (emb K φ).symm) (fun u => by
-    rw [← (emb K φ).prod_comp, ← map_one φ, ← h u, map_prod]
-    simp [emb]) (emb K φ σ)
-  rw [show ComplexEmbedding.conjugate (emb K φ σ) = emb K φ ((c : Qb →+* Qb).comp σ) from
-    RingHom.ext fun x => (hc _).symm, Embeddings.card] at this
-  simp only [Function.comp, Equiv.symm_apply_apply] at this
-  rw [this, (emb K φ).symm.sum_comp N]
 end
 lemma ext_emb {T E : Type} [Field T] [Field E] [IsAlgClosed E] [CharZero E] (i : T →+* Qb) (τ : T →+* E) :
     ∃ j : Qb →+* E, ∀ a, j (i a) = τ a := by
@@ -361,85 +351,6 @@ lemma ext_emb {T E : Type} [Field T] [Field E] [IsAlgClosed E] [CharZero E] (i :
 lemma ext_G {T : Type} [Field T] (i τ : T →+* Qb) : ∃ g : G, ∀ a, g (i a) = τ a := by
   obtain ⟨j, hj⟩ := ext_emb i τ
   exact ⟨AlgEquiv.ofBijective j.toRatAlgHom (Algebra.IsAlgebraic.algHom_bijective _), hj⟩
-def IsComplexConjugation₆ (c : G) : Prop := ∃ φ : Qb →+* ℂ, ∀ x, φ (c x) = starRingEnd ℂ (φ x)
-lemma IsComplexConjugation₆.conj {c : G} (h : IsComplexConjugation₆ c) (s : G) : IsComplexConjugation₆ (s * c * s⁻¹) := by
-  obtain ⟨φ, h⟩ := h
-  exact ⟨φ.comp (s⁻¹ : G), fun x => by simpa using h (s⁻¹ x)⟩
-lemma IsComplexConjugation₆.sq {c : G} (h : IsComplexConjugation₆ c) : c * c = 1 := by
-  obtain ⟨φ, h⟩ := h
-  ext z; exact φ.injective (by simp [h])
-lemma eq_apply_one_of_add_conj_eq_weight {k : Fld} [FiniteDimensional ℚ k] (hk : ∀ (T : Subfield k) [CharZero T], ¬ IsCMField T)
-    (f : G → ℤ) (w : ℤ) (h1 : ∀ s, ∀ g ∈ Gal k, f (s * g) = f s) (h2 : ∀ s c, IsComplexConjugation₆ c → f s + f (c * s) = w)
-    (s : G) : f s = f 1 := by
-  let K : Subgroup G :=
-    { carrier := {g | ∀ s, f (s * g) = f s}
-      one_mem' := by simp
-      mul_mem' := fun {a b} ha hb s => by rw [← mul_assoc, hb, ha]
-      inv_mem' := fun {a} ha s => by rw [← ha (s * a⁻¹)]; simp }
-  have hK : Gal k ≤ K := fun g hg s => h1 s g hg
-  have cc : ∀ c c', IsComplexConjugation₆ c → IsComplexConjugation₆ c' → c * c' ∈ K := fun c c' a b s => by
-    have e1 := h2 s _ (b.conj s)
-    have e2 := h2 (s * (c * c')) _ (a.conj s)
-    rw [show s * c * s⁻¹ * (s * (c * c')) = s * (c * c) * c' by group, a.sq, mul_one] at e2
-    rw [inv_mul_cancel_right] at e1
-    omega
-  let L : Fld := IntermediateField.fixedField K
-  have hL : ∀ x, x ∈ L ↔ ∀ g ∈ K, g x = x := fun x => IntermediateField.mem_fixedField_iff _ _
-  have Lk : L ≤ k := by
-    rw [← InfiniteGalois.fixedField_fixingSubgroup k]; exact IntermediateField.fixedField_le hK
-  have LK : Gal L = K := InfiniteGalois.fixingSubgroup_fixedField
-    ⟨K, Subgroup.isClosed_of_isOpen _ (Subgroup.isOpen_mono hK (isOpen_Gal k))⟩
-  have ce : ∀ c c', IsComplexConjugation₆ c → IsComplexConjugation₆ c' → ∀ x ∈ L, c x = c' x := fun c c' a b x hx => by
-    have := congrArg c ((hL x).1 hx _ (cc c c' a b))
-    rw [← this, ← AlgEquiv.mul_apply, ← mul_assoc, a.sq, one_mul]
-  obtain ⟨c, hc⟩ := exists_conj (IsAlgClosed.lift (R := ℚ) (S := Qb) (M := ℂ)).toRingHom
-  have hc : IsComplexConjugation₆ c := ⟨_, hc⟩
-  have cL : ∀ x ∈ L, c x ∈ L := fun x hx => (hL _).2 fun g hg => by
-    have := congrArg g (ce c _ hc (hc.conj g⁻¹) x hx)
-    rw [this]; simp [(hL x).1 hx g hg]
-  let T : Subfield k := L.toSubfield.comap (algebraMap k Qb)
-  have : NumberField k := nf k
-  have : NumberField T := NumberField.of_subfield T
-  have c2 : ∀ x, c (c x) = x := fun x => by rw [← AlgEquiv.mul_apply, hc.sq]; rfl
-  let i : T →+* Qb := (algebraMap k Qb).comp T.subtype
-  let c0 : T → T := fun x => ⟨⟨c (i x), Lk (cL _ x.2)⟩, cL _ x.2⟩
-  let c1 : T ≃+* T :=
-    { toFun := c0, invFun := c0
-      left_inv := fun x => Subtype.ext (Subtype.ext (c2 _))
-      right_inv := fun x => Subtype.ext (Subtype.ext (c2 _))
-      map_mul' := fun x y => Subtype.ext (Subtype.ext (map_mul c (i x) (i y)))
-      map_add' := fun x y => Subtype.ext (Subtype.ext (map_add c (i x) (i y))) }
-  have cK : c ∈ K := by
-    rw [← LK, mem_Gal]
-    by_contra! hn
-    obtain ⟨x, hx, hn⟩ := hn
-    refine hk T (cm_of c1.toRatAlgEquiv (fun φ y => ?_) fun e => hn ?_)
-    · obtain ⟨j, hj⟩ := ext_emb i φ
-      obtain ⟨c', hc'⟩ := exists_conj j
-      rw [← hj, ← hj, ← hc', ← ce c c' hc ⟨j, hc'⟩ (i y) y.2]; rfl
-    · exact congrArg i (DFunLike.congr_fun e (⟨⟨x, Lk hx⟩, hx⟩ : T))
-  have key : ∀ s, 2 * f s = w := fun s => by
-    have := h2 s _ (hc.conj s)
-    rw [inv_mul_cancel_right, cK s] at this
-    omega
-  have := key s; have := key 1; omega
-theorem weil_lemma {k : Fld} [NumberField k] (hk : ∀ (T : Subfield k) [CharZero T], ¬ IsCMField T)
-    {E : Type} [Field E] [CharZero E] [IsAlgClosed E] (N : (k →+* E) → ℤ)
-    (h : ∀ u : (𝓞 k)ˣ, ∏ σ, σ u ^ N σ = 1) : ∃ a, ∀ σ, N σ = a := by
-  let j : Qb →+* E := (IsAlgClosed.lift (R := ℚ) (S := Qb) (M := E)).toRingHom
-  let N' := N ∘ emb k j
-  have h' : ∀ u : (𝓞 k)ˣ, ∏ σ, σ u ^ N' σ = 1 := fun u => j.injective (by
-    rw [map_one, ← h u, ← (emb k j).prod_comp, map_prod]; simp [emb, N'])
-  let f : G → ℤ := fun g => Module.finrank ℚ k * N' ((g : Qb →+* Qb).comp (algebraMap k Qb))
-  have := eq_apply_one_of_add_conj_eq_weight hk f (2 * ∑ τ, N' τ) (fun s g hg => by
-    simp only [f]; congr 2; ext x; simp [mem_Gal.1 hg x x.2]) fun s c ⟨φ, hc⟩ => by
-      rw [← finrank_mul_add_conj_eq_two_mul_sum N' h' φ c hc ((s : Qb →+* Qb).comp (algebraMap k Qb)), mul_add]; rfl
-  refine ⟨N' (((1 : G) : Qb →+* Qb).comp (algebraMap k Qb)), fun σ => ?_⟩
-  obtain ⟨σ, rfl⟩ := (emb k j).surjective σ
-  obtain ⟨g, hg⟩ := ext_G (algebraMap k Qb) σ
-  have e := mul_left_cancel₀ (by exact_mod_cast Module.finrank_pos.ne') (this g)
-  rw [← e]
-  exact congrArg N' (RingHom.ext fun x => (hg x).symm)
 end WeilDeligneTheory.R
 end
 end

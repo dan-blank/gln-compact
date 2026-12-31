@@ -1,4 +1,4 @@
-import GaussianModel.SteinbergRankThree.PadicHalfSpace.Taylor
+import GaussianModel.SteinbergRankThree.PadicHalfSpace.Analytic.Cauchy
 
 noncomputable section
 

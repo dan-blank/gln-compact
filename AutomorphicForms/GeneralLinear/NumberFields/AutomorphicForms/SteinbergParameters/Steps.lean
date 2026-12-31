@@ -59,12 +59,6 @@ structure IwahoriNormaliserMapRules [AdeleTopologyProperties k] : Prop where
   approx : ∀ z : (Ad k)ˣ, ∃ (ξ : kˣ) (y : (Ad k)ˣ), (∀ v ∈ S, pv v y.val = 1) ∧
     nu n S (blockScalarDiagonal n z) = nu n S (blockScalarDiagonal n (Units.map (algebraMap k (Ad k)).toMonoidHom ξ)) * nu n S (blockScalarDiagonal n y)
 variable (D : Type) [DivisionRing D] [Algebra k D]
-structure Away where
-  θ : Adeles k D →ₗ[Ad k] Matrix (Fin n) (Fin n) (Ad k)
-  σ : Matrix (Fin n) (Fin n) (Ad k) →ₗ[Ad k] Adeles k D
-  mul : (∀ x y, θ (x * y) = θ x * θ y) ∧ ∀ x y, σ (x * y) = σ x * σ y
-  one : θ 1 = cut S 1 • 1 ∧ σ 1 = cut S 1 • 1
-  inv : (∀ x, θ (σ x) = cut S 1 • x) ∧ ∀ x, σ (θ x) = cut S 1 • x
 variable {n S D}
 def IsLatticeEmbedding (j : GL (Fin n) k × Multiplicative ℤ →* G k n) : Prop := ∀ γ a, j (γ, a) = rat γ * realScalarOfLogDet k n a.toAdd
 variable (k) [AdeleTopologyProperties k]

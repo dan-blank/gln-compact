@@ -166,6 +166,5 @@ theorem maass_baseChange_holds : _root_.BaseChangeAndInduction.MaassBC := BaseCh
 theorem core_of_hasCoh (O : _root_.UnitarySimilitudeShimura.HasCoh) : _root_.AutomorphicTensorProduct.Core := ⟨(tensorProduct_hypotheses_of O), (tensorProduct_auxiliary_of O), (nonvanishing_of_hasCoh O), maass_baseChange_holds⟩
 end AutomorphicTensorProduct.TensorProductFromCohomology
 namespace AutomorphicTensorProduct
-theorem fromCoh (h : UnitarySimilitudeShimura.HasCoh) : (MaassForm.Selberg ∧ MaassForm.Ramanujan) ∧ MaassForm.SelbergMod ∧ MaassForm.RamanujanMod := final (TensorProductFromCohomology.core_of_hasCoh h)
 theorem t1FromCoh (h : UnitarySimilitudeShimura.HasCoh) : T1 := finalT1 (TensorProductFromCohomology.core_of_hasCoh h)
 end AutomorphicTensorProduct

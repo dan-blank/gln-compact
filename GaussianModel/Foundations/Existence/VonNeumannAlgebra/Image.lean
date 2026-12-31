@@ -50,9 +50,6 @@ theorem image_mul_le (f : Matrix ι κ N) (g : Matrix κ μ N) : image (f * g) �
 @[simp] theorem proj_bot : proj (⊥ : (k N).Sub ι) = 0 := image_eq_bot.1 (image_proj _)
 @[simp] theorem proj_top [DecidableEq ι] : proj (⊤ : (k N).Sub ι) = 1 := by simpa using proj_image_mul (1 : Matrix ι ι N)
 @[simp] theorem image_neg (f : Matrix ι κ N) : image (-f) = image f := eq_of_forall_ge_iff (by simp [image_le])
-theorem image_add_le (f g : Matrix ι κ N) : image (f + g) ≤ image f ⊔ image g := by
-  rw [image_le, Matrix.mul_add, image_le.1 le_sup_left, image_le.1 le_sup_right]
-
 theorem image_fromCols (f : Matrix ι κ N) (g : Matrix ι μ N) : image (fromCols f g) = image f ⊔ image g :=
   eq_of_forall_ge_iff (by simp [image_le, fromCols_ext_iff])
 
@@ -64,11 +61,6 @@ theorem image_row (f : Matrix Unit κ N) : image f = Finset.univ.sup fun j => im
 
 theorem image_unit (f : Matrix Unit Unit N) : image f = im (f () ()) := by simp [image_row]
 theorem perm_image (g) (f : Matrix ι κ N) : perm g (image f) = image (f.map (move g)) := proj_injective (by simp [Constants.proj_perm, proj_image, matrixRangeProjection_move])
-theorem on_image {S} (h : ∀ i j, f i j ∈ alg S) : On S (image f) := by
-  choose T l c h using h
-  exact ⟨⋃ i, ⋃ j, T i j, by simpa, by simpa, fun g e => by
-    rw [perm_image]; congr 1; ext i j; exact h i j g fun s m => e s (Set.mem_iUnion₂.2 ⟨i, j, m⟩)⟩
-
 def push (f : Matrix κ ι N) (A : (k N).Sub ι) : (k N).Sub κ := image (f * proj A)
 
 open Classical in

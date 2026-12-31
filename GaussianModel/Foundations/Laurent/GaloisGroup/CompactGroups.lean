@@ -50,11 +50,6 @@ instance : (haarLaw G).IsMulRightInvariant := ⟨fun _ => eq_haarLaw_of_left _�
 
 instance : (haarLaw G).IsInvInvariant := ⟨have : IsProbabilityMeasure (haarLaw G).inv := ⟨by simp⟩; eq_haarLaw_of_left _⟩
 
-theorem eq_haarLaw_of_right (h : ∀ g, μ.map (· * g) = μ) : μ = haarLaw G := by
-  have : μ.IsMulRightInvariant := ⟨h⟩
-  have : IsProbabilityMeasure μ.inv := ⟨by simp⟩
-  rw [← μ.inv_inv, eq_haarLaw_of_left μ.inv, Measure.inv_eq_self]
-
 theorem map_haarLaw (π : G →ₜ* H) (s : Surjective π) : (haarLaw G).map π = haarLaw H :=
   (π.toMonoidHom.measurePreserving π.continuous s (by simp)).map_eq
 
@@ -64,25 +59,5 @@ theorem map_prod_of_slices {T U V : Type*} [MeasurableSpace T] [MeasurableSpace 
     [SFinite μ] [IsProbabilityMeasure ν] {f : T × U → V} (m : Measurable f) (h : ∀ y, μ.map (fun x => f (x, y)) = κ) : (μ.prod ν).map f = κ := by
   ext B b
   rw [map_apply m b, prod_apply_symm (m b), lintegral_congr (g := fun _ => κ B) fun y => by rw [← h y, map_apply (by fun_prop) b]; rfl]; simp
-
-theorem eq_haarLaw_of_ratio (h : (μ.prod μ).map (fun p => p.1 * p.2⁻¹) = haarLaw G) : μ = haarLaw G := by
-  have int {X : Type} [TopologicalSpace X] [MeasurableSpace X] [OpensMeasurableSpace X] [CompactSpace X] {ν : Measure X} [IsFiniteMeasure ν] {f : X → ℝ}
-    (c : Continuous f) : Integrable f ν := c.integrable_of_hasCompactSupport (.of_compactSpace f)
-  have zero {f : G → ℝ} (c : Continuous f) (z : ∫ x, f x ∂haarLaw G = 0) : ∫ x, f x ∂μ = 0 := by
-    have k : Continuous fun x => ∫ g, f (g * x) ∂μ := by
-      simpa using continuous_parametric_integral_of_continuous (μ := μ) (f := fun x g => f (g * x)) (by fun_prop) isCompact_univ
-    by_contra n
-    refine ((k.mul k).integral_pos_of_hasCompactSupport_nonneg_nonzero (μ := haarLaw G) (x := 1) (.of_compactSpace _)
-      (fun _ => mul_self_nonneg _) (by simpa)).ne' ?_
-    calc _ = ∫ p, ∫ x, f (p.1 * x) * f (p.2 * x) ∂haarLaw G ∂μ.prod μ := by
-            rw [integral_integral_swap (int (by fun_prop))]; simp [← integral_prod_mul]
-      _ = ∫ p, ∫ x, f (p.1 * p.2⁻¹ * x) * f x ∂haarLaw G ∂μ.prod μ := by
-            congr; ext p; rw [← integral_mul_left_eq_self _ p.2⁻¹]; simp [mul_assoc]
-      _ = 0 := by
-            have (x : G) : ∫ p, f (p.1 * p.2⁻¹ * x) ∂μ.prod μ = 0 := by
-              rw [← z, ← integral_mul_right_eq_self f x, ← h, integral_map (by fun_prop) (by fun_prop)]
-            rw [integral_integral_swap (int (by fun_prop))]; simp [integral_mul_const, this]
-  refine ext_of_forall_integral_eq_of_IsFiniteMeasure fun f => ?_
-  simpa [integral_sub (int f.continuous), sub_eq_zero] using zero (f := fun x => f x - ∫ y, f y ∂haarLaw G) (by fun_prop)
 
 end GaussianFoundations.Laurent

@@ -37,16 +37,6 @@ def ShL : Prop := ∀ (l : ℕ) [Fact l.Prime] (F : Fld), 5 ≤ l → FiniteDime
   FiniteDimensional ℚ N ∧ UnramIn l N ∧ AutomorphyLiftingStatement.cyc (l ^ 2 - 1) ≤ N ∧ ∀ (r : Rep 2 (ZMod l)) (P : Ideal Zb) (K : Fld), P.IsMaximal →
     (l : Zb) ∈ P → IsOpenKernelHom (loc F P) r → (∀ g ∈ loc F P, (r g).val.det = eb l g) → F ≤ K → loc K P ≤ Gal N →
     HasLevelTwoFundamentalTrace (Ine P) P r → HasLevelTwoFundamentalTrace (loc K P) P r
-def GlobalCurveWithFlatShapes : Prop := ∀ (l : ℕ) [Fact l.Prime], 5 ≤ l → ∃ N : Fld, FiniteDimensional ℚ N ∧ UnramIn l N ∧
-  ∀ (F : Fld) (r : Rep 2 (ZMod l)) (S : Finset (Ideal Zb)), TR F → UnramIn l F → IsOpenKernelHom (Gal F) r →
-  (∀ g ∈ Gal F, (r g).val.det = eb l g) →
-  (∀ P ∈ S, ∀ P' ∈ S, Same F P P' → P = P') → (∃ P ∈ S, (l : Zb) ∈ P) →
-  (∀ P ∈ S, P.IsMaximal ∧ (((l : Zb) ∈ P ∧ loc F P ≤ Gal N ∧ Fl F P r) ∨
-    ((l : Zb) ∉ P ∧ (2 : Zb) ∉ P ∧ TorIso F (loc F P) E₁ r ∧ Cen (loc F P) r))) →
-  ∃ (E : WeierstrassCurve Qb) (β : (Fin 2 → ZMod l) →+ Pt E), IsEllipticCurveOver F E ∧ E.a₁ = 0 ∧ E.a₃ = 0 ∧ IsTorsionBasis₂ E l β ∧
-    ∀ P ∈ S, (∃ a, GoodAt F E P a) ∧ SEq E β (loc F P) r
-def Glob2Of : Prop := Nrm → Dat → SsD → Unr → Kra → Sgn → SameGoodReductionTorsionIso → SupersingularTorsionUnramified → Alg → LevelTwoFundamentalCharacter → GlobalCurveWithFlatShapes
-def FlatAuxiliaryCurveImplication : Prop := GlobalCurveWithFlatShapes → MoretBaillyTheory.T.AuxiliaryCurveOverNumberFields → CurveA2
 end TotallyRealModularity.P
 end
 end

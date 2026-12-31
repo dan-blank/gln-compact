@@ -125,9 +125,6 @@ theorem MeasureTheory.Measure.ae.neBot.{u_1} {α : Type u_1} {m0 : MeasurableSpa
 theorem Ordinal.induction.{u} {p : Ordinal.{u} → Prop} (i : Ordinal.{u}) (h : ∀ (j : Ordinal.{u}), (∀ k < j, p k) → p j) : p i := by
   apply _root_.WellFoundedLT.induction <;> assumption
 
-theorem Ordinal.isOpen_iff.{u} {s : Set Ordinal.{u}} : IsOpen s ↔ ∀ o ∈ s, Order.IsSuccLimit o → ∃ a < o, Set.Ioo a o ⊆ s := by
-  apply _root_.SuccOrder.isOpen_iff <;> assumption
-
 theorem Ordinal.succ_ne_zero.{u_1} (o : Ordinal.{u_1}) : Order.succ o ≠ (0 : Ordinal.{u_1}) := by
   intros; simp
 

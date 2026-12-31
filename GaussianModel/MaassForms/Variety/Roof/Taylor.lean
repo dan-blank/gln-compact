@@ -108,8 +108,6 @@ structure Below (C : ℝ) (ξ : 𝓕.Cl) : Prop where
 
 theorem below_cls {X} (x : 𝓕.Rational X) (h : ∀ i, 𝓕.deg X i ≤ C) : Below C (𝓕.cls X) := ⟨.cls X, by simpa only [degree_cls x]⟩
 
-theorem degree_rulings (i) : 𝓕.degree i 𝓕.rulings = 1 := by classical simp [rulings, degree_ruling]
-
 theorem Below.mono (x : Below s ξ) (l : s ≤ t) : Below t ξ := ⟨x.nef, fun i => (x.le i).trans l⟩
 
 theorem Below.add (x : Below s ξ) (y : Below t η) : Below (s + t) (ξ + η) :=

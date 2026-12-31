@@ -47,55 +47,7 @@ theorem reindex (e : ι ≃ κ) (x : h.Dom X) : h (X.reindex e) = h X := by
   refine (h.comap_le _ x).antisymm ?_
   refine le_of_eq_of_le (congrArg _ ?_) (h.comap_le (.pull e.symm) (Class.reindex _ (e := e) x)); ext; simp
 
-theorem sup_inf (x : h.Dom X) (y : h.Dom Y) : h (X ⊔ Y) + h (X ⊓ Y) ≤ h X + h Y := by
-  have e : X ⊓ Y = (X.prod Y ⊓ ker (.fst + .snd)).comap (.pair 1 (-1)) := by
-    ext z; simp [funext_iff, show (fun k => -z k) = -z from rfl]
-  have := h.exact (.fst + .snd) (Class.prod _ x y)
-  rw [← Lin.Sub.sup_eq_map, h.prod x y] at this
-  rw [e]; linarith [h.comap_le (.pair (1 : Mat ι ι) (-1)) (X := X.prod Y ⊓ ker (.fst + .snd)) (by in_class)]
-
-theorem inf_le (x : h.Dom X) (y : h.Dom Y) : h (X ⊓ Y) ≤ h X + h Y := by linarith [h.sup_inf x y, h.nonneg (Class.sup _ x y)]
-
-theorem sup_le (x : h.Dom X) (y : h.Dom Y) : h (X ⊔ Y) ≤ h X + h Y := by linarith [h.sup_inf x y, h.nonneg (Class.inf _ x y)]
-
-theorem relImage_le {R : Ω.Sub (ι ⊕ κ)} (r : h.Dom R) (x : h.Dom X) : h (R.relImage X) ≤ h X + h R :=
-  (h.map_le _ (by in_class)).trans ((h.inf_le (by in_class) r).trans (by gcongr; exact h.comap_le _ x))
-
 variable {f : Ω.Map ι κ}
-
-theorem dom_image (c : h.Const.HasMap f) (x : h.Dom X) : h.Dom (f.image X) := Class.relImage _ (h.dom_of_const c) x
-
-theorem image_le (c : h.Const.HasMap f) (x : h.Dom X) : h (f.image X) ≤ h X :=
-  (h.relImage_le (h.dom_of_const c) x).trans (by simp [h.const c])
-
-theorem image_eq (c : h.Const.HasMap f) (i : Function.Injective f) (x : h.Dom X) : h (f.image X) = h X := by
-  have s := Class.relSymm _ c
-  have := h.relImage_le (h.dom_of_const s) (h.dom_image c x)
-  rw [h.const s, show f.graph.relSymm.relImage (f.image X) = X by ext; simp [i.eq_iff]] at this
-  linarith [h.image_le c x]
-
-theorem sup_eq {A B : Ω.Sub ι} (a : h.Const A) (b : h.Const B) (d : Disjoint A B) (l : X ≤ A) (l' : Y ≤ B) (x : h.Dom X) (y : h.Dom Y) :
-    h (X ⊔ Y) = h X + h Y := by
-  have a' := h.dom_of_const a; have b' := h.dom_of_const b
-  have e₁ : (X ⊔ Y) ⊓ A = X := by rw [sup_inf_assoc_of_le _ l, (d.symm.mono_left l').eq_bot, sup_bot_eq]
-  have e₂ : (X ⊔ Y ⊔ A) ⊓ B = Y := by rw [sup_right_comm, sup_of_le_right l, sup_comm, sup_inf_assoc_of_le _ l', d.eq_bot, sup_bot_eq]
-  have h₁ := h.sup_inf (Class.sup _ x y) a'; have h₂ := h.inf_le (X := X ⊔ Y ⊔ A) (by in_class) b'
-  rw [e₁, h.const a] at h₁; rw [e₂, h.const b] at h₂; linarith [h.sup_le x y]
-
-theorem mix {α : Type} [Fintype α] {Q : Partition Ω α} (c : Q.In h.Const.toClass) {X : α → Ω.Sub ι} (x : ∀ a, h.Dom (X a)) :
-    h (Q.mix X) = ∑ a, h (X a ⊓ (Q a).pow ι) := by
-  have q a := h.dom_of_const (c a); have c' a := c a
-  unfold Partition.mix; generalize (Finset.univ : Finset α) = s
-  induction s using Finset.cons_induction with
-  | empty => simp
-  | cons a s n e =>
-    rw [Finset.sup_cons, Finset.sum_cons, ← e]
-    have d : Disjoint (Q a) (s.sup Q) := by simpa using Q.disjoint_sup (s := {a}) (t := s) (by simpa)
-    refine h.sup_eq (A := (Q a).pow ι) (B := (s.sup Q).pow ι) (by in_class) (by in_class) ?_ inf_le_right ?_ (by in_class) (by in_class)
-    · refine disjoint_iff_inf_le.2 fun z m => ?_
-      simp only [mem_inf, mem_pow, mem_bot] at m ⊢
-      exact funext fun i => congrFun (mem_bot.1 (d.le_bot (mem_inf.2 ⟨m.1 i, m.2 i⟩))) ()
-    · exact Finset.sup_le fun b m z k => mem_pow.2 fun i => Finset.le_sup (f := Q) m (mem_pow.1 k.2 i)
 
 end Gauge
 

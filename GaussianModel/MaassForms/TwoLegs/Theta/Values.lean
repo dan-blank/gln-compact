@@ -54,14 +54,6 @@ def μ (v : Plane ℓ) : L.Sub Unit := if v ∈ S.integral then S.P₀ (re v) el
 
 theorem marking : Marking S.μ (height S.integral) S.δ := (isStrip _).marking S.balanced
 
-theorem mark_lift (v) : S.P.mark (S.lift v) = S.μ v := if_congr S.mem_integral.symm (congrArg S.P₀ (S.real_arch_lift v)) rfl
-
-theorem on_μ (v) : On S.R (S.μ v) := S.mark_lift v ▸ S.P.class_mark (fun _ => S.spec.2.2 _) _
-
-theorem areBoxes (t : Q.ideles) (j : ℤ) : AreBoxes S.num.toEquiv (fun v => S.μ (t.1 • v)) j fun m => S.P.line (S.idele t * S.π ^ (m + j)) (S.lift 0) :=
-  fun m a => by
-    simp only [← mark_lift, Pattern.line_toFun, Pattern.mark, LinearEquiv.coe_toEquiv, S.site_mem_integral, S.arch_site, zero_add, ite_and, S.mem_integral]
-
 def V (v : Plane ℓ) : Cl F → ℝ → L.Sub Unit := S.P.box 𝓦.toMatrices S.dial (S.lift v)
 
 def Θ (v : Plane ℓ) (c : Cl F) (s : ℝ) : k.Sub Unit := red hat fun m => S.V v (c * (S.π : Cl F) ^ m) s
@@ -76,27 +68,12 @@ theorem far : S.B ∈ cocompact _ := by
   exact mem_cocompact.2 ⟨_, (IsCompact.prod (hasCompactSupport_div D) (exists_compact_mem_nhds (0 : Plane ℓ)).choose_spec.1).image continuous_sub,
     fun v n w b => by_contra fun t => n ⟨(w, w - v), ⟨subset_tsupport _ (one_pos.trans_le (h w t)).ne', b⟩, sub_sub_cancel ..⟩⟩
 
-theorem unmarked (b : v ∈ S.B) : S.P.mark (S.lift v) = ⊤ :=
-  (S.mark_lift v).trans (b v (sub_self v ▸ mem_of_mem_nhds (exists_compact_mem_nhds _).choose_spec.2))
-
-theorem small_mem {δ : ℝ} (p : 0 < δ) : ∀ᶠ v in 𝓝 0, ‖arch (S.lift v)‖ ≤ δ ∧ v ∈ S.integral :=
-  .and ((Continuous.tendsto (f := fun v => ‖arch (S.lift v)‖) (by fun_prop) 0).eventually_le_const (by simpa)) (S.isOpen_integral.mem_nhds (zero_mem _))
-
-theorem mem_small {x : Adele F} {δ} : x ∈ Ideles.small F 1 δ ↔ ‖arch x‖ ≤ δ ∧ x ∈ Ideles.integral F := by simp [Ideles.small, Ideles.multiples, Ideles.integral]
-
 def Big (c : ℝ) : Prop := ∀ᶠ x in Ideles.fine F, ∀ z, ∀ s > 0,
   c * (s * #(S.P.line x z).support) ≤ count 𝓦.toMatrices (S.P.line x z) s (s * #(S.P.line x z).support / 2)
 
 variable [ExactLines]
 
 variable [Boxes]
-
-theorem exists_dense : ∃ I : Set S.B, I.Countable ∧ ∀ v : S.B, ∀ ε > 0, ∃ w : I, ∀ᶠ c in fine F, ∀ s > 0, dist (S.V v c s) (S.V w c s) ≤ ε := by
-  obtain ⟨I, c, d⟩ := TopologicalSpace.exists_countable_dense S.B
-  refine ⟨I, c, fun v ε e => ?_⟩
-  obtain ⟨δ, p, near⟩ := Boxes.near 𝓦 S.dial S.P S.off ε e
-  obtain ⟨w, i, h⟩ := d.inter_nhds_nonempty (Continuous.tendsto' (f := fun w : S.B => w.1 - v) (by fun_prop) v 0 (sub_self _) (S.small_mem p))
-  exact ⟨⟨w, i⟩, near.mono fun c n => n _ _ (S.unmarked v.2) (S.unmarked w.2) (by rw [← map_sub, mem_small]; exact h)⟩
 
 end Setting
 end Maass.Legs.Theta

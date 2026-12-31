@@ -71,10 +71,6 @@ protected theorem inter {X : α → ℕ → L.Sub ι} {Y} (h : ∀ a, Λ.To (X a
 protected theorem pi {X : α → ℕ → L.Sub ι} {Y} (h : ∀ a, Λ.To (X a) (Y a)) : Λ.To (fun n => Lin.Sub.pi (X · n)) (Lin.Sub.pi Y) :=
   .inter fun a => (h a).comap _
 
-protected theorem sigma {ι : α → Type} [∀ a, Finite (ι a)] {X : ∀ a, ℕ → L.Sub (ι a)} {Y : ∀ a, L'.Sub (ι a)} (h : ∀ a, Λ.To (X a) (Y a)) :
-    Λ.To (fun n => sigma (X · n)) (sigma Y) := .inter fun a => (h a).comap _
-
-protected theorem reindex (h : Λ.To X Y) (e : ι ≃ κ) : Λ.To (fun n => (X n).reindex e) (Y.reindex e) := h.comap _
 protected theorem left (h : Λ.To X Y) (κ : Type) [Finite κ] : Λ.To (fun n => (X n).left κ) (Y.left κ) := .inter fun _ => h.comap _
 protected theorem right (h : Λ.To X Y) (κ : Type) [Finite κ] : Λ.To (fun n => (X n).right κ) (Y.right κ) := .inter fun _ => h.comap _
 
@@ -86,9 +82,6 @@ protected theorem tens {X'} {Y' : L'.Sub κ} (h : Λ.To X Y) (h' : Λ.To X' Y') 
 
 protected theorem relImage {R} {R' : L'.Sub (ι ⊕ κ)} (r : Λ.To R R') (h : Λ.To X Y) : Λ.To (fun n => (R n).relImage (X n)) (R'.relImage Y) :=
   ((h.comap _).inf r).map _
-
-protected theorem relPreimage {R} {R' : L'.Sub (κ ⊕ ι)} (r : Λ.To R R') (h : Λ.To X Y) :
-    Λ.To (fun n => (R n).relPreimage (X n)) (R'.relPreimage Y) := ((h.comap _).inf r).map _
 
 theorem aut {X} {Y : L'.Sub Unit} (h : Λ.To X Y) {τ : ℕ → Aut L} {τ' : Aut L'} (g : Λ.To (fun n => Aut.graph (τ n)) (Aut.graph τ')) :
     Λ.To (fun n => τ n • X n) (τ' • Y) := g.relImage h

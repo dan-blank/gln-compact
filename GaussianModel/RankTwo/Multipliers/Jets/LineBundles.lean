@@ -178,7 +178,4 @@ theorem exists_computes {X : α → ∀ n, Sys (Ω n)} (x : ∀ j, 𝓕.Over (X 
   let e : Changes 𝓕 𝓕 := { term _ := .refl _ }
   exact (exists_computes_map e fun j => e.over (x j)).imp fun _ h j => (Frame.computes_map e (x j)).1 (h j)
 
-theorem exists_frame {α : Type} [Countable α] {X : α → ∀ n, Sys (Ω n)} (x : ∀ j, 𝓕.Line (X j)) : ∃ T : 𝓕.Frame, ∀ j, T.Counts (X j) :=
-  (exists_computes fun j => (x j).over).imp fun _ h j => (h j).counts (x j)
-
 end Maass.Varieties

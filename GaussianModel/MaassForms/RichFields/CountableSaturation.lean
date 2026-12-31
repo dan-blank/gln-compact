@@ -96,9 +96,6 @@ theorem FieldUltraproduct.saturated_in (P : α → ∀ i, Class (K i)) (h : ∀ 
     let ⟨n, d⟩ := exists_nat_one_div_lt pos; ⟨(s, n), fun c m => by simpa only [e] using (l (s, n) c m).trans d⟩
   exact ⟨_, fun a => ⟨_, .splice (X · a) q, fun _ => p .., rfl⟩, hq⟩
 
-theorem FieldUltraproduct.saturated (h : ∀ c, InternalReal (f c)) (near : ∀ s : Finset C, ∀ ε > 0, ∃ B, ∀ c ∈ s, f c B < ε) : ∃ B, ∀ c, f c B ≤ 0 := by
-  simpa using saturated_in (fun _ _ => ⊤) h (by simpa using near)
-
 theorem FieldUltraproduct.exists_ranks [∀ i, Complete (K i)] (F : α → ∀ i, SubField (K i)) (S : α → Set Site) {κ : C → Type} [∀ c, Finite (κ c)]
     (E : ∀ c, (∀ a, (FieldUltraproduct 𝒰 K).Sub (ι a)) → (FieldUltraproduct 𝒰 K').Sub (κ c)) (r : C → ℝ) (h : ∀ c, Internal ι 𝒰 K K' (E c))
     (near : ∀ s : Finset C, ∀ ε > 0, ∃ B, (∀ a, SubField.uprod 𝒰 (F a) (B a) ∧ On (S a) (B a)) ∧ ∀ c ∈ s, |rk (E c B) - r c| < ε) :

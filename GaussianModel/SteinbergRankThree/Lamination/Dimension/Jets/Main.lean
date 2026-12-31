@@ -1,2 +1,0 @@
-import GaussianModel.SteinbergRankThree.Lamination.Dimension.Jets.Range
-import GaussianModel.SteinbergRankThree.Lamination.Dimension.Jets.NormDetection

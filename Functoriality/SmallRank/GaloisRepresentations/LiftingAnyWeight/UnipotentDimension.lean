@@ -402,35 +402,10 @@ open AutomorphyLifting.E
 section
 open Module
 open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Res HarrisFields Fil HasCongruentHeckePolynomials GaloisPatchingTheorem
-def PatchingLocalProducts : Prop := ∀ (l a : ℕ) [Fact l.Prime] (E : Cf l) (F L : Fld) (T : Finset (Ideal Zb))
-  (ρb : Rep a (kl l)) (κ : Type) [Finite κ] (S : κ → Ideal Zb → Rep a (Ol l) → Prop) (d : ℕ)
-  (M₀ : κ → HeckeModule E (Gal L) a (Fin d → OE E)) (Rv : T → CompleteNoetherianLocalAlgebra E) (ρv : ∀ P, Rep a (Rv P).R)
-  (J : κ → ∀ P, Ideal (Rv P).R), Res F L T E ρb → IsAdequateWithEigenvalues L E ρb → Sys F L T ρb S M₀ →
-  AreUniversalLocalLifts L ρb Rv ρv → (∀ k (P : T), Cuts (loc L P.1) ρb (Rv P) (ρv P) (S k P.1) (J k P)) →
-  ∃ (g h : ℕ) (R : CompleteNoetherianLocalAlgebra E) (f : ∀ P, (Rv P).R →ₐ[OE E] R.R) (x : Fin g → R.R)
-    (φ : PS E h →ₐ[OE E] R.R) (ψ : κ → R.R →+* Matrix (Fin d) (Fin d) (PS E h)),
-    IsCop Rv g R f x ∧ g + (a ^ 2 * T.card + finrank ℚ F * (a * (a - 1) / 2)) ≤ h ∧
-    (∀ k, Mod R h d φ (ψ k) ∧ loI f (J k) ≤ RingHom.ker (ψ k)) ∧
-    (∀ k (j : ∀ P, (Rv P).R), (∀ σ ∈ Lifts (Gal L) ρb, (∀ P ∈ T, S k P σ) →
-      ∀ (γ : T → GL (Fin a) (Ol l)) (y : ∀ P, Pt (Rv P)),
-        (∀ P : T, IsPt (loc L P.1) (ρv P) (y P : (Rv P).R →+* Ql l) (cj (γ P) σ)) → ∏ P, y P (j P) = 0) →
-      ∏ P, f P (j P) ∈ RingHom.ker (ψ k)) ∧
-    (∀ k k' r i j, ψ k r i j - ψ k' r i j ∈ maximalIdealExtension E (PS E h)) ∧
-    (∀ σ, GPt F L T ρb (Fin.elim0 : Fin 0 → Ideal Zb) σ → ∃ y : Pt R,
-      (∀ P : T, IsPt (loc L P.1) (ρv P) (y.comp (f P) : (Rv P).R →+* Ql l) σ) ∧
-      ∀ k, y ∈ V R (RingHom.ker (ψ k)) ↔ ∃ z, AutomorphyLiftingStatement.Iso (Gal L) (gen σ) (gen ((M₀ k).r z))) ∧
-    ∀ (A : CompleteNoetherianLocalAlgebra E) (r : Rep a A.R), PolarisedTaylorWilesLift F L T ρb (TaylorWilesData₂.nil E) A r →
-      ∃ (z : R.R →ₐ[OE E] A.R) (γ : T → GL (Fin a) A.R), (∀ P, One A (γ P)) ∧
-        Cls L ρv r γ (fun P => z.comp (f P)) ∧ (∀ i, z (φ (MvPowerSeries.X i)) = 0) ∧
-        ∀ g ∈ Gal L, ∀ i, (r g).val.charpoly.coeff i ∈ z.range
 def Uni {l : ℕ} [Fact l.Prime] {E : Cf l} (A : CompleteNoetherianLocalAlgebra E) (I₁ Ix : Ideal A.R) (d : ℕ) (Ex : Pt A → Prop) (D : Ideal A.R) (g : A.R) : Prop :=
   D.IsPrime ∧ I₁ ≤ D ∧ IsGeometricallyIrreducibleSet A (V A D) ∧ (d + 1 : ℕ) ≤ quotientKrullDim A D ∧
   (∀ y ∈ V A I₁, (y g ≠ 0 → Ex y) ∧ (Ex y → y ∈ V A D ∧ ∀ 𝔭 : Ideal A.R, 𝔭.IsPrime → I₁ ≤ 𝔭 → y ∈ V A 𝔭 → D ≤ 𝔭)) ∧
   ∀ 𝔮 : Ideal A.R, 𝔮.IsPrime → D ⊔ lam A ≤ 𝔮 → (d : ℕ) ≤ quotientKrullDim A 𝔮 → Ix ≤ 𝔮 ∧ g ∉ 𝔮
-def TameInertiaUnipotent : Prop := ∀ (l a s q : ℕ) [Fact l.Prime] (E : Cf l) (z : OE E) (n : Fin s → ℕ) (R : CompleteNoetherianLocalAlgebra E)
-  (Φ σ : Matrix (Fin a) (Fin a) R.R), TameTaylorWilesSystems.TameRingHypotheses q z n R Φ σ → ∀ c, TameTaylorWilesSystems.IsRegularTameRootsOfUnity q c →
-  ∀ y₀ ∈ V R (TameTaylorWilesSystems.TypeIdealOfEigenvalues n (fun _ => 1) R σ), TameTaylorWilesSystems.Exact n (σ.map y₀) → ∃ D g,
-    Uni R (TameTaylorWilesSystems.TypeIdealOfEigenvalues n (fun _ => 1) R σ) (van R (V R (TameTaylorWilesSystems.TypeIdealOfEigenvalues n c R σ))) (a ^ 2) (fun y => TameTaylorWilesSystems.Exact n (σ.map y)) D g
 def PatchedSupportRaising : Prop := ∀ (l : ℕ) [Fact l.Prime] (E : Cf l) (ι : Type) [Fintype ι] (Rv : ι → CompleteNoetherianLocalAlgebra E)
   (g : ℕ) R f x (h d : ℕ) φ ψ₁ ψx (U : ι → Prop) (I₁ Jx D : ∀ v, Ideal (Rv v).R) (j : ∀ v, (Rv v).R)
   (Ex : ∀ v, Pt (Rv v) → Prop) (e : ι → ℕ), FiniteDimensional ℚ_[l] E → IsCop Rv g R f x → Mod R h d φ ψ₁ →
@@ -449,20 +424,6 @@ def Ext {Γ : Type} [Group Γ] {F L : Fld} [NumberField L] {T : Finset (Ideal Zb
     𝒜.V x ⊓ Iso (D.tr w _ _) (Kx w a) 1 ≠ ⊥ ∨
       ∀ (i j i' j' : Fin a), b w i ≠ b w j → i'.val = b w i → j'.val = b w j →
         ∃ y : Fv w, Valued.v y = 1 ∧ χ w i' y ≠ χ w j' y
-def TaylorWilesSystemWithOrigin : Prop := ∀ (l a : ℕ) [Fact l.Prime] (E : Cf l) (F L : Fld) [NumberField L]
-  (T : Finset (Ideal Zb)) (ρb : Rep a (kl l)) (Γ : Type) [Group Γ] (U Δ : Subgroup Γ)
-  (D : Fac F L T a Γ U) (ι : Type) [Fintype ι] [DecidableEq ι] (κ : Type) [Finite κ]
-  (τ : κ → Γ → Matrix ι ι (OE E)) (𝒜 : ∀ k, AutomorphyLifting.LR.Aut D Δ E (τ k)) (S : κ → Ideal Zb → Rep a (Ol l) → Prop),
-  Res F L T E ρb → (∀ g ∈ Gal L, ∀ α, (ρb g).val.charpoly.IsRoot α → α ∈ (rs E).range) →
-  2 ^ a < Nat.card (rs E).range →
-  (∀ k k', ∀ u ∈ U, ∀ i j, τ k u i j - τ k' u i j ∈ maximalIdeal (OE E)) →
-  (∀ k x Q b χ, Adm F T Q b χ → (𝒜 k).OccursAtLevel Q b χ x → ∀ σ ∈ Lifts (Gal L) ρb,
-    AutomorphyLiftingStatement.Iso (Gal L) (gen σ) (gen ((𝒜 k).r x)) → ∀ P ∈ T, S k P σ) →
-  (∃ k x, (𝒜 k).OccursAtLevel ∅ 0 1 x ∧ HasSameResidualTraces L ρb ((𝒜 k).r x)) →
-  ∃ (d : ℕ) (M₀ : κ → PolarisedDeformation.HeckeModule E (Gal L) a (Fin d → OE E)), PolarisedDeformation.Sys F L T ρb (fun k P σ => S k P σ ∧ Ext (𝒜 k) σ) M₀ ∧
-    ∀ k, (∀ z, ∃ x, (𝒜 k).OccursAtLevel ∅ 0 1 x ∧ AutomorphyLiftingStatement.Iso (Gal L) (gen ((M₀ k).r z)) (gen ((𝒜 k).r x))) ∧
-      ∀ x, (𝒜 k).OccursAtLevel ∅ 0 1 x → HasSameResidualTraces L ρb ((𝒜 k).r x) →
-        ∃ z, AutomorphyLiftingStatement.Iso (Gal L) (gen ((M₀ k).r z)) (gen ((𝒜 k).r x))
 def AutOfW : Prop := ∀ (l a : ℕ) [Fact l.Prime] (K : Fld) [NumberField K] (ι : Ql l ≃+* ℂ)
   (T : Finset (Ideal Zb)) (𝒢 : DefiniteUnitaryGroupDatum l a K ∅) (wt : (K →+* ℂ) → Fin a → ℤ) (𝒟 : AutomorphyLifting.E.UD0 𝒢 ι wt)
   (Q : Finset (Pl K)) (J : ∀ w : Pl K, Subgroup (Gv w a)) (E : Cf l), 1 < a → PolarisedDeformation.Fd K →
@@ -480,220 +441,14 @@ end
 section
 open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Res HarrisFields Fil HasCongruentHeckePolynomials GaloisPatchingTheorem
 variable {l a : ℕ} [Fact l.Prime]
-def G4W : Prop := ∀ n : ℕ, ∃ C : ℕ, ∀ (l : ℕ) [Fact l.Prime] (K : Fld) [NumberField K] ι
-  (π : Cusp K (Fin n)) (R : Rep n (Ol l)) (P : Ideal Zb) (s : ℕ) (b : Fin s → ℕ) (τ : G), Rg π →
-  IsAttachedHalfExponent π ι (hf n) R → IsDefiniteUnitaryBaseField l n K → C < l → Irr (Gal K) (red R) → (l : Zb) ∉ P → Spl K P → loc K P ≤ Gal (cyc l) →
-  (∀ g ∈ loc K P, red R g = 1) → TameTaylorWilesSystems.GeneratesProLInertia l K P τ → HasParahoricFixedVector π P b → TameTaylorWilesSystems.JordanTypeEquations b (fun _ => 1) (gen R τ).val
-structure HasSphericalParahoricLevel {K : Fld} [NumberField K] (π : Cusp K (Fin a)) (Y : TameTypeData l a) : Prop where
-  ell : ∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → Sph π P
-  par : ∀ P ∈ Y.T, HasParahoricFixedVector π P (Y.n P)
-  out : ∀ P : Ideal Zb, P.IsMaximal → P ∉ Y.U K → (l : Zb) ∉ P → Sph π P ∨ (Spl K P ∧ ∃ X, IsUnlinkedPrincipalSeries π P X)
-structure IsParahoricFormOfWeight (K : Fld) [NumberField K] (ι : Ql l ≃+* ℂ) (wt : (K →+* ℂ) → Fin a → ℤ) (π' : Cusp K (Fin a))
-    (R' : Rep a (Ol l)) (Y : TameTypeData l a) : Prop where
-  rg : Rg π'
-  wt : π'.Wt wt
-  bf : IsDefiniteUnitaryBaseField l a K
-  idx : a < (Gal (cyc l)).relIndex (Gal K)
-  att : IsAttachedHalfExponent π' ι (hf a) R'
-  big : Big K (red R')
-  ok : Y.Ok K ∅ (red R')
-  sph : ∀ P : Ideal Zb, P.IsMaximal → P ∉ Y.U K → Sph π' P
-  par : ∀ P ∈ Y.T, HasParahoricFixedVector π' P (Y.n P)
 def IsCrystallineWeightsIn (n : ℕ) (lo hi : ℤ) (k : Fld) (P : Ideal Zb) (σ : Rep n (Ol l)) : Prop :=
   PadicHodge.D.cris n l k P σ ∧ ∃ M : HodgeTateWeightFamily l, PadicHodge.D.dR n l k P σ M ∧ ∀ j, Induces j P → ∀ x ∈ M j, lo ≤ x ∧ x ≤ hi
-def CongruentFormsCrystallineInBox (K : Fld) [NumberField K] (ι : Ql l ≃+* ℂ) (wt : (K →+* ℂ) → Fin a → ℤ) (ρb : Rep a (kl l))
-    (T : Finset (Ideal Zb)) (lo hi : ℤ) : Prop := ∀ (π : Cusp K (Fin a)) (σ : Rep a (Ol l)), Rg π → π.Wt wt →
-  IsAttachedHalfExponent π ι (hf a) σ → σ ∈ Lifts (Gal K) ρb → (∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → Sph π P) →
-  ∀ P ∈ T, (l : Zb) ∈ P → IsCrystallineWeightsIn a lo hi K P σ
-def LocalConditionPoints (K : Fld) [NumberField K] (ι : Ql l ≃+* ℂ) (wt : (K →+* ℂ) → Fin a → ℤ) (Y : TameTypeData l a) (lo hi : ℤ) (b : Bool)
-    (P : Ideal Zb) (σ : Rep a (Ol l)) : Prop :=
-  ((l : Zb) ∈ P → IsCrystallineWeightsIn a lo hi K P σ) ∧
-  (P ∈ Y.T → TameTaylorWilesSystems.JordanTypeEquations (Y.n P) (if b then fun _ => 1 else Y.c P) (gen σ (Y.τ P)).val) ∧
-  (b → ∃ π : Cusp K (Fin a), Rg π ∧ π.Wt wt ∧ IsAttachedHalfExponent π ι (hf a) σ ∧ HasSphericalParahoricLevel π Y)
-def IharaSystemAnyWeight : Prop := ∀ a : ℕ, ∃ C : ℕ, ∀ (l : ℕ) [Fact l.Prime] (K : Fld) [NumberField K] ι wt
-  (π' : Cusp K (Fin a)) R' (Y : TameTypeData l a) (T : Finset (Ideal Zb)) (lo hi : ℤ), C < l → IsParahoricFormOfWeight K ι wt π' R' Y → Y.T ⊆ T →
-  Cov l K T (Y.U K) → CongruentFormsCrystallineInBox K ι wt (red R') T lo hi →
-  ∃ E₀ : Cf l, FiniteDimensional ℚ_[l] E₀ ∧ ∀ E, E₀ ≤ E → Res (kp K) K T E (red R') →
-    ∃ (d : ℕ) (M₀ : Bool → HeckeModule E (Gal K) a (Fin d → OE E)), Sys (kp K) K T (red R') (LocalConditionPoints K ι wt Y lo hi) M₀ ∧
-      (∃ x, AutomorphyLiftingStatement.Iso (Gal K) (gen R') (gen ((M₀ true).r x))) ∧
-      ∀ x, ∃ π : Cusp K (Fin a), IsUnitaryConjSelfDual π ∧ π.Wt wt ∧ IsAttachedHalfExponent π ι (hf a) ((M₀ true).r x)
-def ExY (Y : TameTypeData l a) (R : Rep a (Ol l)) : Prop := ∀ P ∈ Y.T,
-  TameTaylorWilesSystems.JordanTypeEquations (Y.n P) (fun _ => 1) (gen R (Y.τ P)).val ∧ TameTaylorWilesSystems.Exact (Y.n P) (gen R (Y.τ P)).val
-def LevelRaisingWithDrift : Prop := ∀ a : ℕ, ∃ C : ℕ, ∀ (l : ℕ) [Fact l.Prime] (K : Fld) [NumberField K] ι wt
-  (π' : Cusp K (Fin a)) R' (Y : TameTypeData l a) (T₁ : Finset (Ideal Zb)) (lo hi : ℤ) (R : Rep a (Ol l)), C < l →
-  IsParahoricFormOfWeight K ι wt π' R' Y → GreenbergWilesCohomology.Reps (kp K) T₁ → (∀ P ∈ T₁, (l : Zb) ∈ P) →
-  (∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → ∃ P' ∈ T₁, Same (kp K) P' P) → CongruentFormsCrystallineInBox K ι wt (red R') T₁ lo hi →
-  IsRep (Gal K) R → AutomorphyLiftingStatement.Iso (Gal K) (red R) (red R') → ExY Y R →
-  ∃ (π : Cusp K (Fin a)) (σ : Rep a (Ol l)), Rg π ∧ π.Wt wt ∧ IsAttachedHalfExponent π ι (hf a) σ ∧ σ ∈ Lifts (Gal K) (red R') ∧
-    HasSphericalParahoricLevel π Y ∧ ExY Y σ
-def IsRepresentativesOverEll (l : ℕ) (K : Fld) (T₁ : Finset (Ideal Zb)) : Prop := GreenbergWilesCohomology.Reps (kp K) T₁ ∧ (∀ P ∈ T₁, (l : Zb) ∈ P) ∧
-  ∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → ∃ P' ∈ T₁, Same (kp K) P' P
-def L1U : Prop := ∀ a : ℕ, ∃ C : ℕ, ∀ (l : ℕ) [Fact l.Prime] (K : Fld) [NumberField K] ι wt
-  (π' : Cusp K (Fin a)) R' (Y : TameTypeData l a) (T₁ : Finset (Ideal Zb)) (lo hi : ℤ), C < l → IsParahoricFormOfWeight K ι wt π' R' Y → ExY Y R' →
-  IsRepresentativesOverEll l K T₁ → CongruentFormsCrystallineInBox K ι wt (red R') T₁ lo hi → ∀ R, Tgt K R R' (Y.U K) → ExY Y R →
-  (∀ P ∈ T₁, simB PadicHodge.D a l K P R R') → ∃ π : Cusp K (Fin a), IsUnitaryConjSelfDual π ∧ π.Wt wt ∧ IsAttachedHalfExponent π ι (hf a) R
-def CrystallineWeightBounds : Prop := ∀ (l n : ℕ) [Fact l.Prime] (K : Fld) [NumberField K] ι (wt : (K →+* ℂ) → Fin n → ℤ), ∃ lo hi : ℤ,
-  ∀ (π : Cusp K (Fin n)) (R : Rep n (Ol l)), 1 < n → IsUnitaryConjSelfDual π → π.Wt wt → IsAttachedHalfExponent π ι (hf n) R → Irr (Gal K) (red R) →
-  ∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → Sph π P → IsCrystallineWeightsIn n lo hi K P R
-def HodgeBoxRingLocalType : Prop := ∀ (n l : ℕ) [Fact l.Prime] k P (E : Cf l) (ρb : Rep n (kl l)) (R : CompleteNoetherianLocalAlgebra E) ρ (lo hi : ℤ),
-  PerfectRingCohomology.UniversalLiftingRingData k P E ρb R ρ → ∃ J, Cuts (loc k P) ρb R ρ (IsCrystallineWeightsIn n lo hi k P) J ∧
-    quotientKrullDim R (J ⊔ lam R) ≤ (n ^ 2 + PerfectRingCohomology.deg l k P * (n * (n - 1) / 2) : ℕ) ∧ ∀ y ∈ V R J, ∃ h I,
-      IsQuot (loc k P) R ρ (PadicHodge.D.S k k P h) I ∧ y ∈ V R I ∧
-      quotientKrullDim R (I ⊔ lam R) ≤ (n ^ 2 + PerfectRingCohomology.deg l k P * (n * (n - 1) / 2) : ℕ) ∧
-      ∀ 𝔭 : Ideal R.R, 𝔭.IsPrime → J ≤ 𝔭 → (l : R.R) ∉ 𝔭 → y ∈ V R 𝔭 → I ≤ 𝔭
 def TameLiftingRingDimension : Prop := ∀ (l n : ℕ) [Fact l.Prime] (E : Cf l) (k : Fld) (P : Ideal Zb) (ρb : Rep n (kl l)) (R : CompleteNoetherianLocalAlgebra E)
   (ρ : Rep n R.R), TameTaylorWilesSystems.Away l k P → FiniteDimensional ℚ_[l] E → IsUniv E (loc k P) ρb R ρ →
   (∀ g ∈ loc k P, ρb g = 1) → ∀ 𝔭 : Ideal R.R, 𝔭.IsPrime → (l : R.R) ∉ 𝔭 → quotientKrullDim R (𝔭 ⊔ lam R) ≤ (n ^ 2 : ℕ)
-def MinimalSystemAnyWeightDeepLevel : Prop := ∀ (l a : ℕ) [Fact l.Prime] (K : Fld) [NumberField K] ι wt (π' : Cusp K (Fin a)) R'
-  (D : Set (Ideal Zb)) (T : Finset (Ideal Zb)) (lo hi : ℤ), Rg π' → π'.Wt wt → IsDefiniteUnitaryBaseField l a K → IsAttachedHalfExponent π' ι (hf a) R' →
-  Irr (Gal K) (red R') → IsSplitPlaceSetAwayFromEll l K D → D.Nonempty → (∀ P : Ideal Zb, P.IsMaximal → P ∉ D → Sph π' P) → Cov l K T D →
-  CongruentFormsCrystallineInBox K ι wt (red R') T lo hi → ∃ E₀ : Cf l, FiniteDimensional ℚ_[l] E₀ ∧ ∀ E, E₀ ≤ E →
-    Res (kp K) K T E (red R') → ∃ (d : ℕ) (M₀ : Unit → HeckeModule E (Gal K) a (Fin d → OE E)),
-      Sys (kp K) K T (red R') (fun _ P σ => (l : Zb) ∈ P → IsCrystallineWeightsIn a lo hi K P σ) M₀ ∧
-      (∃ x, AutomorphyLiftingStatement.Iso (Gal K) (gen R') (gen ((M₀ ()).r x))) ∧
-      ∀ x, ∃ π : Cusp K (Fin a), IsUnitaryConjSelfDual π ∧ π.Wt wt ∧ IsAttachedHalfExponent π ι (hf a) ((M₀ ()).r x)
-def L1W : Prop := ∀ (l a : ℕ) [Fact l.Prime] (K : Fld) [NumberField K] ι wt (π' : Cusp K (Fin a)) R'
-  (T₁ : Finset (Ideal Zb)) (lo hi : ℤ), l ≠ 2 → Rg π' → π'.Wt wt → IsDefiniteUnitaryBaseField l a K → IsAttachedHalfExponent π' ι (hf a) R' → Big K (red R') →
-  (∀ P : Ideal Zb, P.IsMaximal → Sph π' P) → IsRepresentativesOverEll l K T₁ → CongruentFormsCrystallineInBox K ι wt (red R') T₁ lo hi →
-  ∀ R, Tgt K R R' ∅ → (∀ P ∈ T₁, simB PadicHodge.D a l K P R R') → ∃ π : Cusp K (Fin a), IsUnitaryConjSelfDual π ∧ π.Wt wt ∧ IsAttachedHalfExponent π ι (hf a) R
-def L1A : Prop := ∀ (l a : ℕ) [Fact l.Prime] (K : Fld) [NumberField K] ι (π' : Cusp K (Fin a)) R'
-  (D : Set (Ideal Zb)), l ≠ 2 → Rg π' → π'.Wt 0 → IsDefiniteUnitaryBaseField l a K → IsAttachedHalfExponent π' ι (hf a) R' → Big K (red R') → IsSplitPlaceSetAwayFromEll l K D →
-  D.Nonempty → (∀ P ∈ D, ∀ g ∈ loc K P, red R' g = 1) → (∀ P : Ideal Zb, P.IsMaximal → P ∉ D → Sph π' P) →
-  ∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → PadicHodge.D.cris a l K P R' ∧ PadicHodge.D.dR a l K P R' (eta l a)
 end
 end AutomorphyLifting.X
 end
-end
-section
-
-open scoped TensorProduct Classical
-open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing LocalLiftingRing.A IsLocalRing PolarisedDeformation PolarisedDeformation.ca1
-
-namespace AutomorphyLifting.X.ConjugatePointsUniversalRing
-variable {l : ℕ} [Fact l.Prime] {E : Cf l}
-
-noncomputable def conjugatePoint {A : CompleteNoetherianLocalAlgebra E} (τ : Ql l ≃+* Ql l) (hτ : ∀ e : E, τ e = e) (x : Pt A) : Pt A :=
-  { τ.toRingHom.comp (x : A.R →+* Ql l) with
-    commutes' := fun o => (congrArg τ (x.commutes o)).trans (hτ ⟨o, o.2.1⟩) }
-theorem conjugatePoint_apply {A : CompleteNoetherianLocalAlgebra E} (τ : Ql l ≃+* Ql l) (hτ : ∀ e : E, τ e = e) (x : Pt A) (r : A.R) :
-    conjugatePoint τ hτ x r = τ (x r) := rfl
-
-variable {ι : Type} [Fintype ι] {Rv : ι → CompleteNoetherianLocalAlgebra E} {R : CompleteNoetherianLocalAlgebra E}
-  {f : ∀ v, (Rv v).R →ₐ[OE E] R.R} {x : Fin 0 → R.R}
-
-theorem eval_eq_zero_of_mem_zariski_closure (fd : FiniteDimensional ℚ_[l] E) (c : IsCop Rv 0 R f x) (v₀ : ι)
-    (J : ∀ v, Ideal (Rv v).R) (W : Set (Pt (Rv v₀))) (r : R.R)
-    (hr : ∀ z : Pt R, (∀ v ≠ v₀, z.comp (f v) ∈ V _ (J v)) → z.comp (f v₀) ∈ W → z r = 0)
-    (z : Pt R) (h1 : ∀ v ≠ v₀, z.comp (f v) ∈ V _ (J v)) (h2 : z.comp (f v₀) ∈ V _ (van _ W)) :
-    z r = 0 := by
-  obtain ⟨c', e1, e2⟩ := ca2.move fd c z v₀ (1 ⊗ₜ r)
-  rw [← bar_one, ← e1]
-  refine TameTaylorWilesSystems.Tc.vanishes_on_closure_of_galoisStable E (Rv v₀) {y | ∃ τ hτ, conjugatePoint τ hτ y ∈ W} ?_ c' ?_ _ ?_
-  · rintro y ⟨τ, hτ, hy⟩ τ' hτ'
-    refine ⟨conjugatePoint τ' hτ' y, ⟨τ'.symm.trans τ, fun e => ?_, ?_⟩, fun _ => rfl⟩
-    · rw [RingEquiv.trans_apply, τ'.symm_apply_eq.2 (hτ' e).symm, hτ]
-    · convert hy using 1
-      ext s; simp [conjugatePoint_apply]
-  · rintro y ⟨τ, hτ, hy⟩
-    obtain ⟨z', rfl, a2, a3⟩ := e2 y
-    rw [← a3, bar_one]
-    have := hr (conjugatePoint τ hτ z') (fun v hv s hs => by
-      have h3 : z'.comp (f v) s = 0 := (a2 v hv).symm ▸ h1 v hv hs
-      show τ (z'.comp (f v) s) = 0
-      rw [h3, map_zero]) hy
-    exact τ.injective (this.trans (map_zero τ).symm)
-  · exact fun s hs => h2 (mem_van.2 fun y hy => mem_van.1 hs y ⟨RingEquiv.refl _, fun _ => rfl, hy⟩)
-
-theorem torsionFree_vanishingIdeal {A : CompleteNoetherianLocalAlgebra E} (Z : Set (Pt A)) : QuotientEllTorsionFree A (van A Z) := fun r hr => mem_van.2 fun y hy => by
-  have := mem_van.1 hr y hy
-  rw [map_mul, map_natCast] at this
-  exact (mul_eq_zero.1 this).resolve_left l_ne
-
-theorem core (hI : C.CopIrr) (hF : C.CopFlat) (fd : FiniteDimensional ℚ_[l] E) (c : IsCop Rv 0 R f x)
-    (v₀ : ι) {h d : ℕ} {φ ψ₁ ψx} {I₁ Jx D : ∀ v, Ideal (Rv v).R} {j : ∀ v, (Rv v).R}
-    {Ex : ∀ v, Pt (Rv v) → Prop} {e : ι → ℕ} (M : Mod R h d φ ψx)
-    (hψ : ∀ r a b, ψ₁ r a b - ψx r a b ∈ maximalIdealExtension E (PS E h)) (hh : 0 + ∑ v, e v ≤ h)
-    (hJ : loI f Jx ≤ RingHom.ker ψx) (he : ∀ v, quotientKrullDim (Rv v) (Jx v ⊔ lam _) ≤ e v)
-    (hU : ∀ v ≠ v₀, IsGeometricallyIrreducibleSet _ (V _ (Jx v)) ∧
-      Uni (Rv v) (I₁ v) (van _ (V _ (Jx v))) (e v) (Ex v) (D v) (j v)) :
-    ∃ 𝔮 : Ideal R.R, 𝔮.IsPrime ∧ RingHom.ker (ψ₁ : R.R →+* Matrix (Fin d) (Fin d) (PS E h)) ≤ 𝔮 ∧
-      ∀ v ≠ v₀, f v (j v) ∉ 𝔮 := by
-  have S := C.supp l E R h d φ ψx fd M
-  obtain ⟨p, hp⟩ := Ideal.nonempty_minimalPrimes S.1
-  obtain ⟨h2, h3, h4, h5⟩ := key fd c hh M hJ (fun v P _ a _ => .inl a) he hp
-  have h0 : h ≤ 0 + ∑ v, e v := by
-    have := h3.ge.trans (quotientKrullDim_le_succ_of_loI_le fd c le_rfl he h2)
-    exact Nat.le_of_succ_le_succ (by exact_mod_cast this)
-  obtain ⟨y, hy, -⟩ := dens_a fd R p hp.isPrime h4 1 ((Ideal.ne_top_iff_one _).1 hp.isPrime.ne_top)
-  obtain ⟨W, w1, w2, -, w4⟩ := gd fd hp.isPrime hy
-  let Z : (∀ v, Ideal (Rv v).R) → ∀ v, Set (Pt (Rv v)) := fun K v =>
-    if v = v₀ then (fun z => z.comp (f v)) '' W else V _ (K v)
-  have z0 : ∀ K, Z K v₀ = (fun z => z.comp (f v₀)) '' W := fun K => if_pos rfl
-  have z1 : ∀ K, ∀ v ≠ v₀, Z K v = V _ (K v) := fun K v hv => if_neg hv
-  have zJ : ∀ K, Z K v₀ ⊆ V _ (Jx v₀) := fun K => by
-    rw [z0]; rintro _ ⟨w, hw, rfl⟩; exact mem_V.1 (h2.trans (w1 hw)) v₀
-  have zG : ∀ K, (∀ v ≠ v₀, IsGeometricallyIrreducibleSet _ (V _ (K v))) → ∀ v, IsGeometricallyIrreducibleSet _ (Z K v) := fun K hK v => by
-    by_cases hv : v = v₀
-    · subst hv; rw [z0]; exact girr_image_comp _ w2
-    · rw [z1 K v hv]; exact hK v hv
-  have p1 : van R {z | ∀ v, z.comp (f v) ∈ Z Jx v} = p := by
-    refine eq_of_le_of_quotientKrullDim (van_prime (hI l E ι Rv 0 R f x _ fd c (zG Jx fun v hv => (hU v hv).1)).1)
-      (le_trans (fun r hr => mem_van.2 fun z hz => mem_van.1 hr z fun v => ?_) w4)
-      (quotientKrullDim_le_succ_of_loI_le fd c hh he (le_van fun z hz => mem_V.2 fun v => ?_)) h3.ge
-    · by_cases hv : v = v₀
-      · subst hv; rw [z0]; exact ⟨z, hz, rfl⟩
-      · rw [z1 _ v hv]; exact mem_V.1 (h2.trans (w1 hz)) v
-    · by_cases hv : v = v₀
-      · subst hv; exact zJ _ (hz _)
-      · exact z1 _ v hv ▸ hz v
-  obtain ⟨a1, a2⟩ := hI l E ι Rv 0 R f x _ fd c (zG D fun v hv => (hU v hv).2.2.2.1)
-  have a3 := a2 e fun v => by
-    by_cases hv : v = v₀
-    · subst hv; rw [z0]
-      exact (h5 v).trans (quotientKrullDim_antitone fun s hs => w4 (mem_van.2 fun z hz => mem_van.1 hs _ ⟨z, hz, rfl⟩))
-    · obtain ⟨-, d1, -, d3, d4, -⟩ := hU v hv
-      rw [z1 _ v hv]
-      exact d4.trans (quotientKrullDim_antitone (van_le fd d1 (l_not d3.1.some_mem) le_rfl))
-  have a4 := van_prime a1
-  have a5 : ∀ v, van _ (Z D v) ≤ (van R {z | ∀ v, z.comp (f v) ∈ Z D v}).comap (f v) :=
-    fun v s hs => mem_van.2 fun z hz => mem_van.1 hs _ (hz v)
-  obtain ⟨𝔮, q1, q2, q3⟩ := ex_prime (le_kd_sup_lam_of_succ_le (h := h) fd a4 (le_trans (by
-    exact_mod_cast Nat.succ_le_succ h0) a3))
-  have q4 : lam R ≤ 𝔮 := le_sup_right.trans q2
-  have q5 : ∀ v, lam _ ≤ 𝔮.comap (f v) := fun v => by
-    rwa [← Ideal.map_le_iff_le_comap, lam_map]
-  have q6 : ∀ v, van _ (Z D v) ≤ 𝔮.comap (f v) := fun v =>
-    (a5 v).trans (Ideal.comap_mono (le_sup_left.trans q2))
-  have q6' := fun v hv => (hU v hv).2.2.2.2.2.2 _ (q1.comap (f v))
-    (sup_le ((le_van (z1 D v hv).le).trans (q6 v)) (q5 v))
-  have q7 := fun v => (count fd c hh q1 (by rwa [sup_eq_left.2 q4]) (fun v => by
-    by_cases hv : v = v₀
-    · subst hv
-      exact (quotientKrullDim_antitone (sup_le_sup_right ((le_van (zJ D)).trans (q6 v)) _)).trans (he v)
-    · rcases le_total (e v : WithBot ℕ∞) (quotientKrullDim _ (𝔮.comap (f v))) with h | h
-      · exact (quotientKrullDim_antitone (sup_le_sup_right ((le_van le_rfl).trans (q6' v hv h).1) _)).trans (he v)
-      · exact (quotientKrullDim_antitone le_sup_left).trans h) v).trans (quotientKrullDim_antitone le_sup_left)
-  have q8 : loI f (fun v => van _ (Z Jx v)) ≤ 𝔮 := loI_le_iff_le_comap.2 fun v => by
-    by_cases hv : v = v₀
-    · subst hv; have := q6 v; rwa [z0] at this ⊢
-    · rw [z1 _ v hv]; exact (q6' v hv (q7 v)).1
-  obtain ⟨P, hP, b1⟩ := Ideal.exists_minimalPrimes_le q8
-  have b2 : (l : R.R) ∉ P := fun hl => by
-    obtain ⟨r, a, b⟩ := Ideal.exists_mul_mem_of_mem_minimalPrimes hP hl
-    exact a (hF l E ι Rv 0 R f x _ fd c (fun v => torsionFree_vanishingIdeal _) r b)
-  have b3 : p ≤ P := fun r hr => by_contra fun hn => by
-    obtain ⟨z, c1, c2⟩ := dens_a fd R P hP.isPrime b2 r hn
-    have c3 := mem_V.1 (hP.le.trans c1)
-    refine c2 (eval_eq_zero_of_mem_zariski_closure fd c v₀ Jx (Z Jx v₀) r (fun z a b => mem_van.1 (p1.ge hr) z fun v => ?_) z
-      (fun v hv => (le_van (z1 Jx v hv).le).trans (c3 v)) (c3 v₀))
-    by_cases hv : v = v₀
-    · exact hv ▸ b
-    · exact (z1 _ v hv).symm ▸ a v hv
-  refine ⟨𝔮, q1, fun r hr => S.2.2.1 (lam (mvPowerSeriesCompleteLocal fd (Fin h))) 𝔮 q1 (hp.le.trans (b3.trans b1))
-    ((lam_map (A := mvPowerSeriesCompleteLocal fd (Fin h)) φ).le.trans q4) r fun i j => ?_, fun v hv => (q6' v hv (q7 v)).2⟩
-  have := neg_mem (hψ r i j)
-  rwa [RingHom.mem_ker.1 hr, Matrix.zero_apply, zero_sub, neg_neg] at this
-end AutomorphyLifting.X.ConjugatePointsUniversalRing
 end
 section
 
@@ -889,9 +644,6 @@ theorem two_le_qv_and_not_dvd_of_away {k : Fld} {P : Ideal Zb} (hA : TameTaylorW
   omega
 end TameUnipotentConjugacy
 
-theorem boxZ (_hBR : PerfectRingCohomology.T.BoxCrystallineQuotientExists) (hDL : PerfectRingCohomology.T.DimLe) (_hDj : PerfectRingCohomology.T.Disj) : AutomorphyLifting.X.HodgeBoxRingLocalType :=
-  fun _ _ _ _ _ _ _ _ _ lo hi S => TameUnipotentConjugacy.box hDL S lo hi
-
 theorem tameLiftingRingDimension_of_tameGalois (hTG : TameTaylorWilesSystems.T.TameGal) : AutomorphyLifting.X.TameLiftingRingDimension := by
   intro l n _ E k P ρb R ρ hA fd hU h1 𝔭 _ _
   have := hA.1
@@ -925,116 +677,6 @@ theorem inv_fin {n : ℕ} (μ : Fin n → ℤ) : PerfectRingCohomology.inv (Fins
   rw [th3.prod_map, Multiset.filter_map, Multiset.card_map, Finset.card_def, Finset.filter_val,
     ← Finset.univ_product_univ]
   congr 1
-
-theorem card_increasing_pairs_le_and_injective {n : ℕ} (μ : Fin n → ℤ) :
-    (Finset.univ.filter fun p : Fin n × Fin n => μ p.1 < μ p.2).card ≤ n * (n - 1) / 2 ∧
-    (n * (n - 1) / 2 ≤ (Finset.univ.filter fun p : Fin n × Fin n => μ p.1 < μ p.2).card →
-      Function.Injective μ) := by
-  classical
-  set A := Finset.univ.filter fun p : Fin n × Fin n => μ p.1 < μ p.2 with hA
-  set B := Finset.univ.filter fun p : Fin n × Fin n => μ p.2 < μ p.1 with hB
-  have cB : B.card = A.card := Finset.card_bij (fun p _ => p.swap)
-    (fun p hp => by simpa [hA, hB] using hp) (fun p _ q _ e => Prod.swap_injective e)
-    (fun p hp => ⟨p.swap, by simpa [hA, hB] using hp, Prod.swap_swap p⟩)
-  have dj : Disjoint A B := Finset.disjoint_left.2 fun p h h' => by
-    simp only [hA, hB, Finset.mem_filter, Finset.mem_univ, true_and] at h h'
-    exact lt_asymm h h'
-  have sub : A ∪ B ⊆ (Finset.univ : Finset (Fin n)).offDiag := fun p hp => by
-    rcases Finset.mem_union.1 hp with h | h <;>
-    · simp only [hA, hB, Finset.mem_filter, Finset.mem_univ, true_and] at h
-      simp only [Finset.mem_offDiag, Finset.mem_univ, true_and]
-      intro e; rw [e] at h; exact lt_irrefl _ h
-  have cO : (Finset.univ : Finset (Fin n)).offDiag.card = n * (n - 1) := by
-    rw [Finset.offDiag_card, Finset.card_univ, Fintype.card_fin, Nat.mul_sub, mul_one]
-  have cU : (A ∪ B).card = 2 * A.card := by rw [Finset.card_union_of_disjoint dj, cB]; ring
-  have le := Finset.card_le_card sub
-  rw [cU, cO] at le
-  obtain ⟨m, hm⟩ := (Nat.even_mul_pred_self n).two_dvd
-  rw [hm] at le ⊢
-  rw [Nat.mul_div_cancel_left _ (by norm_num : 0 < 2)]
-  refine ⟨by omega, fun h i j e => ?_⟩
-  by_contra hij
-  have eq : A ∪ B = (Finset.univ : Finset (Fin n)).offDiag :=
-    Finset.eq_of_subset_of_card_le sub (by rw [cU, cO, hm]; omega)
-  have : (i, j) ∈ A ∪ B := by
-    rw [eq]; simp [Finset.mem_offDiag, hij]
-  rcases Finset.mem_union.1 this with h | h <;>
-  · simp only [hA, hB, Finset.mem_filter, Finset.mem_univ, true_and, e] at h
-    exact lt_irrefl _ h
-
-theorem inversions_le_and_nodup {n : ℕ} {M : Multiset ℤ} (hc : M.card = n) : PerfectRingCohomology.inv M ≤ n * (n - 1) / 2 ∧
-    (n * (n - 1) / 2 ≤ PerfectRingCohomology.inv M → M.Nodup) := by
-  obtain ⟨L, rfl⟩ := Quot.exists_rep M
-  have hl : L.length = n := hc
-  subst hl
-  have e : (Quot.mk _ L : Multiset ℤ) = Finset.univ.val.map L.get := by
-    rw [Fin.univ_val_map, List.ofFn_get]; rfl
-  rw [e, inv_fin]
-  obtain ⟨h1, h2⟩ := card_increasing_pairs_le_and_injective L.get
-  exact ⟨h1, fun h => Multiset.Nodup.map (h2 h) Finset.univ.nodup⟩
-
-theorem regular_of_typeDimension_maximal {k : Fld} {P : Ideal Zb} {h : HodgeTateWeightFamily l} {n : ℕ} (fk : FiniteDimensional ℚ k)
-    (hc : ∀ j, Induces j P → (h j).card = n) (dp : Dep k P h)
-    (hd : n ^ 2 + PerfectRingCohomology.deg l k P * (n * (n - 1) / 2) ≤ PerfectRingCohomology.dm n k P h) : Regular n P h := by
-  classical
-  have fin := PerfectRingCohomology.CrystallineLiftingDimension.finEmb (p := l) (P := P) fk
-  set s := fin.toFinset with hs
-  set f : (k →+* Ql l) → ℕ := fun τ => PerfectRingCohomology.inv (h (PerfectRingCohomology.ext k P τ)) with hf
-  have up : ∀ τ ∈ s, f τ ≤ n * (n - 1) / 2 := fun τ hτ =>
-    (inversions_le_and_nodup (hc _ (PerfectRingCohomology.CrystallineLiftingDimension.ext_spec (fin.mem_toFinset.1 hτ)).1)).1
-  have d1 : PerfectRingCohomology.deg l k P = s.card := Set.ncard_eq_toFinset_card _ fin
-  have d2 : PerfectRingCohomology.dm n k P h = n ^ 2 + ∑ τ ∈ s, f τ := by
-    unfold PerfectRingCohomology.dm
-    rw [finsum_mem_eq_finite_toFinset_sum _ fin]
-  rw [d1, d2] at hd
-  have ge : ∑ τ ∈ s, (n * (n - 1) / 2) ≤ ∑ τ ∈ s, f τ := by
-    rw [Finset.sum_const, smul_eq_mul]; omega
-  have eq := (Finset.sum_eq_sum_iff_of_le up).1 (le_antisymm (Finset.sum_le_sum up) ge)
-  intro j hj
-  have mem : j.comp k.val.toRingHom ∈ PerfectRingCohomology.Emb l k P := (PerfectRingCohomology.CrystallineLiftingDimension.restrictedEmbedding₂ (k := k) hj).2
-  have hτ : j.comp k.val.toRingHom ∈ s := fin.mem_toFinset.2 mem
-  have sp := PerfectRingCohomology.CrystallineLiftingDimension.ext_spec mem
-  have e : h j = h (PerfectRingCohomology.ext k P (j.comp k.val.toRingHom)) := dp _ _ hj sp.1 fun b hb => (sp.2 ⟨b, hb⟩).symm
-  refine ⟨?_, hc j hj⟩
-  rw [e]
-  exact (inversions_le_and_nodup (hc _ sp.1)).2 (eq _ hτ).ge
-
-theorem mem_comp_of_connected_same_type {E : Cf l} {K : Fld} {P : Ideal Zb} {ρb : Rep a (kl l)} {R : CompleteNoetherianLocalAlgebra E} {ρ : Rep a R.R}
-    {I : Ideal R.R} {h₀ : HodgeTateWeightFamily l} (t : At l K P) (fE : FiniteDimensional ℚ_[l] E) (u : IsUniv E (loc K P) ρb R ρ)
-    (q : IsQuot (loc K P) R ρ (PadicHodge.D.S K K P h₀) I) (rg : Regular a P h₀) {ρ₁ ρ₂ : Rep a (Ol l)}
-    (l₁ : ρ₁ ∈ Lifts (loc K P) ρb) (l₂ : ρ₂ ∈ Lifts (loc K P) ρb) {y₁ y₂ : Pt R}
-    (p₁ : IsPt (loc K P) ρ (y₁ : R.R →+* Ql l) ρ₁) (p₂ : IsPt (loc K P) ρ (y₂ : R.R →+* Ql l) ρ₂)
-    (c₂ : PadicHodge.D.cris a l K P ρ₂) (d₂ : PadicHodge.D.dR a l K P ρ₂ h₀)
-    (s : simB PadicHodge.D a l K P ρ₁ ρ₂) : y₁ ∈ Comp R I y₂ := by
-  have Q := BreuilKisin.deformationRing_hypotheses_holds
-  have g := Q.good (l := l) t.1 t.2.1
-  obtain ⟨-, -, X, -, h2⟩ := (Q.si a l K P ρ₁ ρ₂).1 s
-  obtain ⟨h, k', le, fk, c⟩ := h2 t.2.2
-  have e : ∀ g ∈ loc K P, red (cj 1 ρ₂) g = red ρ₁ g := fun g hg => by
-    rw [conjRep_one₂, l₂.2 g hg, l₁.2 g hg]
-  have c' := Conn.choice Q.a g (fun σ Y r s => Q.L.cj t r (isRep_conjRep₂ r Y) (iso_conjRep₂ Y σ).gen le fk s) c e
-  rw [conjRep_one₂] at c'
-  obtain ⟨Z, z1, z2, z3, z4, z5⟩ := c'
-  have heta : ∀ j, Induces j P → h₀ j = h j :=
-    (Q.L.uniq a l K P ρ₂ h₀ h t l₂.1 d₂).1 (z2 ρ₂ z5).1
-  have SZ : ∀ σ ∈ Z, PadicHodge.D.S K K P h₀ σ := fun σ hσ =>
-    ⟨(Q.L.uniq a l K P σ h h₀ t (z1 hσ).1 (z2 σ hσ).1).2 fun j hj => (heta j hj).symm,
-     ((connEq Q.a Q.gl Q.lg Q.K) a l K k' P h σ ρ₂ t le fk (Conn.of z1 z2 z3 hσ z5)).2
-       (fun j hj => heta j hj ▸ rg j hj) c₂⟩
-  let Zp : Set (Pt R) := {x | ∃ σ ∈ Z, IsPt (loc K P) ρ (x : R.R →+* Ql l) σ}
-  have u' : IsUniv E (loc K P) (red ρ₁) R ρ := u.congr fun g hg => (l₁.2 g hg).symm
-  have RI := regIff Q.a l a E (loc K P) (red ρ₁) R ρ fE g u'
-  have key : ∀ σ ∈ Z, ∃ x ∈ Zp, IsPt (loc K P) ρ (x : R.R →+* Ql l) σ := fun σ hσ =>
-    let ⟨x, hx, _⟩ := RI.1 σ (z1 hσ); ⟨x, ⟨σ, hσ, hx⟩, hx⟩
-  refine ⟨Zp, fun x ⟨σ, hσ, hx⟩ => (q.pts x σ hx).2 (SZ σ hσ), ⟨⟨y₁, ρ₁, z4, p₁⟩, fun c d hcd => ?_⟩,
-    ⟨ρ₂, z5, p₂⟩, ⟨ρ₁, z4, p₁⟩⟩
-  obtain ⟨f, hf, ef⟩ := RI.2.2 c
-  obtain ⟨f', hf', ef'⟩ := RI.2.2 d
-  rcases z3 f f' hf hf' (fun σ hσ => by
-    obtain ⟨x, hx, px⟩ := key σ hσ
-    rw [ef x σ px, ef' x σ px]; exact hcd x hx) with w | w
-  · left; rintro x ⟨σ, hσ, px⟩; rw [← ef x σ px]; exact w σ hσ
-  · right; rintro x ⟨σ, hσ, px⟩; rw [← ef' x σ px]; exact w σ hσ
 
 end AutomorphyLifting.X.RegularTypeLocalLiftingData
 end

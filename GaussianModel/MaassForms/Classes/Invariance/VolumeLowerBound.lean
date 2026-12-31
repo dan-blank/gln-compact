@@ -35,6 +35,4 @@ theorem exists_isSub_of_incl (h : 𝓕.Incl X R) (x : 𝓕.Over X) (r : 𝓕.Ove
 
 variable [Nonempty κ] [Nonempty ι] [Nonempty ι']
 
-def pairs (𝓕 : Varieties Ω ι) (g : (∀ n, Sys (Ω n)) → 𝓖.Cl) : Set (𝓕.Chow × 𝓖.Chow) := (fun X => ((𝓕.cls X : 𝓕.Chow), (g X : 𝓖.Chow))) '' {X | 𝓕.Rational X}
-
 end Maass.Invariance

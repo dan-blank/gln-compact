@@ -91,8 +91,6 @@ theorem Exp_nsmul (k : ℕ) (X : Alg G) : Exp (k • X) = Exp X ^ k := by simpa 
 theorem Exp_add (h : ⁅X, Y⁆ = 0) : Exp (X + Y) = Exp X * Exp Y := (embedded G).inj <| by
   simpa [rep_Exp] using exp_add_of_commute (x := mat X) (y := mat Y) (sub_eq_zero.1 (by rw [← mat_lie, h, map_zero]))
 
-theorem Exp_add_smul (s t : ℝ) (X : Alg G) : Exp ((s + t) • X) = Exp (s • X) * Exp (t • X) := by rw [add_smul, Exp_add (by simp)]
-
 theorem eq_of_Exp_eq (h : ∀ t : ℝ, Exp (t • X) = Exp (t • Y)) : X = Y :=
   mat_injective (eq_of_exp_eq fun t => by simpa [rep_Exp] using congr((embedded G).ρ $(h t)))
 

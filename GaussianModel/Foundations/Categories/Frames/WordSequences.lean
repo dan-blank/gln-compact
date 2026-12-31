@@ -97,16 +97,6 @@ def Words.chart : Chart L' (Λ.strict.obj t.obj) := (exists_converges Λ Ω fun 
 theorem Words.converges : Converges Ω (fun n => K.φ _ (t n).2) (t.chart Λ Ω K) := Exists.choose_spec _
 theorem Words.keeps : Keeps (t.chart Λ Ω K) := (t.converges ..).keeps fun _ => keeps_word ..
 
-def Words.constants : Class L' := Ω.cls fun n => Neutral ⊓ K.inWord _ (t n).2
-
 variable {Ω K} {Y : L'.Sub κ}
-
-theorem Words.exists_eq {X} {a : ℝ} (l : Ω.To X Y)
-    (h : ∀ ε > 0, ∀ᶠ n in hyperfilter ℕ, ∃ Z, K.Has (t n).1 Z ∧ dist Z (X n) ≤ ε ∧ ht Z / (ξ n).exp ≤ a) : ∃ Z, t.chart Λ Ω K Z = Y := by
-  obtain ⟨Z, e, k, z, d⟩ := Ω.diagonal (fun n => ⟨⊤, (K.inWord _ (t n).2).top⟩) h
-  choose _ Z s r using fun n => K.exists_sat (k n)
-  obtain ⟨Y', -, l', -⟩ := Λ.exists_lim (F := t.obj.tame ξ) (X := Z) (c := -a) <| .of_tendsto tendsto_const_nhds <| d.mono fun n h => by
-    rw [← r, K.ht_eq _ _ (s n), neg_div] at h; exact neg_le.1 h.2
-  exact ⟨Y', ((t.converges Λ Ω K l').congr (.of_forall r)).unique (l.congr_dist (squeeze_zero' (by simp) (d.mono fun _ => And.left) z))⟩
 
 end GaussianFoundations.Cat.Frames

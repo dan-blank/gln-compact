@@ -17,7 +17,5 @@ theorem out0_of_glob (_hGl : BaseChangeAndInduction.Glob) : AutomorphyLifting.T.
   exact ⟨fun P hgd hap hov => IntegralAutomorphicCongruence.sph_out 𝒢 𝒟 x hxg hA hx hgd hap hov,
     fun hw hJc => IntegralAutomorphicCongruence.iso_q 𝒢 𝒟 x hxg hA hx hw hJc⟩
 
-theorem congB0 (hFm : _root_.TameTaylorWilesSystems.T.FormsFiniteFreeBaseChange) : AutomorphyLifting.T.CongB0 := IntegralAutomorphicCongruence.congB0_of_formsFreeBaseChange hFm
-
 end T
 end AutomorphyLifting

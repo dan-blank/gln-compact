@@ -1,8 +1,6 @@
 import Functoriality.SmallRank.AutomorphicForms.SmoothCuspForms.RapidDecaySiegelSets
 import Functoriality.SmallRank.AutomorphicForms.ModerateGrowthGL2.Defs
 import Functoriality.SmallRank.Assembly.RamanujanSelbergGL2.Main
-import Functoriality.SmallRank.AutomorphicForms.ModerateGrowthGL2.UniformGrowth
-import Functoriality.SmallRank.AutomorphicForms.ModerateGrowthGL2.BumpFunctions
 section
 open NumberField MeasureTheory Set Filter Topology
 open scoped Matrix.Norms.Operator ContDiff

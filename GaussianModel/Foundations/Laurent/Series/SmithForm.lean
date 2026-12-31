@@ -12,15 +12,6 @@ theorem exists_conj (i : E * E = E) (h : E ∈ Val 0) :
     ∃ U V, U - 1 ∈ Val 1 ∧ U ∈ Val 0 ∧ V ∈ Val 0 ∧ U * V = 1 ∧ V * U = 1 ∧ U * C (coeff 0 E) * V = E := by
   simpa using (filtered F).exists_conj (f := C (coeff 0 E)) i (by rw [← map_mul, coeff_idem i h]) (by simpa) (by simpa using Val.sub_C h)
 
-theorem rank_coeff_sub (i : E * E = E) (j : E' * E' = E') (h : E ∈ Val 0) (k : E' ∈ Val 0) (c : Commute E E') :
-    ‖coeff 0 E - coeff 0 E'‖ = ‖E - E'‖ := by
-  have m := sub_mem h k
-  have e : (E - E') * (E - E') * (E - E') = E - E' := by
-    linear_combination (norm := noncomm_ring) i * (E + 1) - j * (E' + 1) - 2 * i * E' - E' * i + E * j + 2 * j * E + (E + E' - 1) * c.eq
-  rw [← map_sub, ← rk_one m]
-  refine (rk_le_rank ..).antisymm ?_
-  rw [← rank_mul_quasi e, ← rk_idem (by rw [← mul_assoc, e]) one_pos]; exact rk_mul_val m
-
 structure Smith (a : ℝ) (X Y : Ser F) : Prop where
   outer : Y * X * Y = Y
   image : X * Y ∈ Val 0
@@ -34,8 +25,6 @@ namespace Smith
 
 theorem idem (s : Smith a X Y) : X * Y * (X * Y) = X * Y := by rw [mul_assoc, ← mul_assoc Y, s.outer]
 theorem idem' (s : Smith a X Y) : Y * X * (Y * X) = Y * X := by rw [← mul_assoc, s.outer]
-theorem inverse' (s : Smith a X Y) : Y ∈ Val (-a) := Val.mono s.inverse (by linarith [Int.ceil_lt_add_one a])
-
 theorem rank_image (s : Smith a X Y) : ‖X * Y‖ = rk a X :=
   le_antisymm (by rw [← rk_idem s.idem one_pos, ← rk_ceil a]; exact rk_mul_val s.inverse) ((rk_le_of_sub s.rest).trans (rank_mul_le_left ..))
 
@@ -92,11 +81,6 @@ theorem exists_quasi_inverse (X : Ser F) : ∃ Y, X * Y * X = X ∧ Y * X * Y = 
   exact ⟨W * X * W, by simp [← mul_assoc, r], by linear_combination (norm := noncomm_ring) W * r * (W * X * W + W), by simpa [← mul_assoc, r],
     by rwa [mul_assoc W, mul_assoc W, r]⟩
 
-theorem exists_quasi_inverse_apart (h : X ⫫ z) : ∃ Y, Y ⫫ z ∧ X * Y * X = X ∧ Y * X * Y = Y ∧ X * Y ∈ Val 0 ∧ Y * X ∈ Val 0 := by
-  obtain ⟨Y, k⟩ := exists_quasi_inverse X
-  obtain ⟨g, e, a⟩ := h.exists_copy Y
-  exact ⟨g • Y, a, by rw [← e]; simpa only [← smul_mul', smul_left_cancel_iff, copy_mem_val_iff]⟩
-
 theorem exists_rk_eq (a) (X : Ser F) : ∃ Y ∈ Val a, ‖X - Y‖ = rk a X := by
   obtain ⟨Y, m, l⟩ := exists_of_improvements (f := fun Y => ‖X - Y‖ - rk a X) 2 (isClosed_val a) (by fun_prop) ⟨0, zero_mem _⟩ fun Y m ε p l => by
     obtain ⟨W, h, d⟩ := exists_series (X - Y) (ε := ε / 4) (by positivity)
@@ -147,25 +131,5 @@ theorem exists_compress {n : ℕ} (h : X ⫫ z) (l : 1 < n * ‖X‖) : ∃ A B 
     (∀ i, A i ∈ Val 0) ∧ (∀ i, X * B i ∈ Val 0) ∧ ∀ i, B i ∈ series F :=
   let ⟨_, l⟩ := (((tendsto_rk_atTop X).const_mul _).eventually_const_le l).exists
   let ⟨A, B, e, p, q, u, v, w⟩ := exists_compress_rk h l; ⟨A, B, e, p, q, u, v, fun i => Val.series (w i)⟩
-
-theorem exists_mul_rk (h : X ∉ Val a) : ∃ n : ℕ, 1 ≤ n * rk a X := by simpa using Archimedean.arch 1 (rk_pos.2 h)
-
-theorem rk_mul_rk_le (h : X ⫫ Y) (a b : ℝ) : rk a X * rk b Y ≤ rk (a + b) (X * Y) := by
-  obtain ⟨A, p, s⟩ := exists_smith_apart a h
-  obtain ⟨B, q, u⟩ := exists_smith_apart b (h.prod p).symm
-  obtain ⟨q, r⟩ := apart_prod.1 q
-  have k : X * A ⫫ Y * B := by apart
-  rw [← s.rank_image, ← u.rank_image, ← k.rank_mul, ← rk_idem (IsIdempotentElem.mul_of_commute k.commute s.idem u.idem) (a := 1 - ⌈a⌉ + a)
-    (by linarith [Int.ceil_lt_add_one a]), p.commute.mul_mul_mul_comm]
-  exact rk_mul_val (Val.mul s.inverse u.inverse')
-
-theorem mul_notMem_val {b} (h : X ⫫ Y) (p : X ∉ Val a) (q : Y ∉ Val b) : X * Y ∉ Val (a + b) :=
-  rk_pos.1 ((mul_pos (rk_pos.2 p) (rk_pos.2 q)).trans_le (rk_mul_rk_le h a b))
-
-theorem mul_notMem_val_of_le {n : ℤ} {b} (h : X ⫫ Y) (p : X ∉ Val (n + 1)) (q : Y ∉ Val b) : X * Y ∉ Val (n + b) := by
-  have l := Int.ceil_lt_add_one b
-  convert mul_notMem_val (a := n + (b + 1 - ⌈b⌉) / 2) (b := b - (b + 1 - ⌈b⌉) / 2) h (fun m => p (Val.succ_of_lt m (by linarith)))
-    (fun m => q (by simpa using Val.succ_of_lt (n := ⌈b⌉ - 1) m (by push_cast; linarith))) using 3
-  ring
 
 end GaussianFoundations.Laurent.Ser

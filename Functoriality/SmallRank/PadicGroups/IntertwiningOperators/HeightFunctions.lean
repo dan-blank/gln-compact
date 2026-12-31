@@ -18,36 +18,6 @@ theorem q_cprod {ι : Type} (s : Finset ι) (f : ι → ℂ) :
   | insert a s h ih => rw [Finset.prod_insert h, Finset.sum_insert h, ih, Complex.cpow_add _ _ LA.ofReal_residueCard_ne_zero]
 theorem mono_eq {r : ℕ} (e : Fin r → ℤ) (z) : LA.mono v e z = ((qv v : ℝ) : ℂ) ^ ∑ i, e i * z i := by
   simp only [LA.mono, LocalFactorsTheory.powerPoint, residueCard_cpow_zpow, q_cprod]
-theorem exists_unramifiedCharacter_extension (lam : Fin n → ℤ) (d : Fin n → ℂ) (h1 : ∀ x y, lam x = lam y → d x = d y)
-    (h2 : ∀ x y, lam x = -lam y → d x = -d y) : ∃ χ, IsCh (v := v) lam χ ∧
-      ∀ μ, χ (tt v μ) = ((qv v : ℝ) : ℂ) ^ (-∑ x, μ x * d x) := by
-  classical
-  obtain ⟨o, o1, o2⟩ : ∃ o : ℤ → ℂ, (∀ x, o (lam x) = d x) ∧ ∀ x, o (-lam x) = -d x := by
-    refine ⟨fun m => if h : ∃ c, lam c = m then d h.choose else if h : ∃ c, lam c = -m then -d h.choose else 0,
-      fun x => ?_, fun x => ?_⟩
-    · have : ∃ c, lam c = lam x := ⟨x, rfl⟩
-      simp only [dif_pos this]; exact h1 _ _ this.choose_spec
-    · have : ∃ c, lam c = - -lam x := ⟨x, by simp⟩
-      beta_reduce
-      split_ifs with c
-      · exact h2 _ _ c.choose_spec
-      · rw [h1 _ x (by simpa using this.choose_spec)]
-  have L : ∀ c, Lev lam c (Subtype.val : {a // wtL lam a = c} → _) := fun c =>
-    ⟨Subtype.val_injective, by simp⟩
-  refine ⟨_, IsCh.prod (Finset.univ.image (wtL lam)) fun c _ => (L c).ch (o c / 2), fun μ => ?_⟩
-  simp only [det_tt Subtype.val_injective, residueCard_cpow_zpow, q_cprod]
-  congr 1
-  have : ∀ c, ((-∑ a : {a // wtL lam a = c}, wtL μ a.1 : ℤ) : ℂ) * (o c / 2) =
-      ∑ a ∈ Finset.univ.filter fun a => wtL lam a = c, -(wtL μ a * (o (wtL lam a) / 2)) := fun c => by
-    rw [Finset.sum_subtype (p := fun a => wtL lam a = c) _ (by simp)]
-    push_cast
-    rw [neg_mul, Finset.sum_mul, ← Finset.sum_neg_distrib]
-    exact Finset.sum_congr rfl fun a _ => by rw [a.2]
-  simp only [this]
-  rw [Finset.sum_fiberwise_of_maps_to (fun a _ => Finset.mem_image_of_mem _ (Finset.mem_univ a)),
-    Fintype.sum_sum_type, ← Finset.sum_add_distrib, ← Finset.sum_neg_distrib]
-  refine Finset.sum_congr rfl fun x _ => ?_
-  simp only [wtL, Sum.elim_inl, Sum.elim_inr, o1, o2]; push_cast; ring
 variable (𝔣) in
 def ch (z : 𝔣.Z) (g : Sp n (Fv F v)) : ℂ :=
   ∏ i, ((‖(g.val.submatrix (eB 𝔣 i) (eB 𝔣 i)).det‖ : ℝ) : ℂ) ^ z i

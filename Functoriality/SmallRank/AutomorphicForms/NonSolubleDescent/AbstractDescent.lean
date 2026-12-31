@@ -1912,15 +1912,6 @@ namespace NonSolubleDescent.B
 theorem O : TotallyRealFunctoriality.Open := LocalLanglandsCorrespondence.LocalLanglandsMain.op LocalLanglandsCorrespondence.Top.coh
 theorem I : AutomorphicTensorProduct.In := O.core.gl
 theorem fi : FsI := fsI fsA
-theorem au : AuA := auA I
 theorem ag : AuG := auG SolubleTowers.art fsA
-theorem ia : ClassFunctionEmbeddingProperties := inA fsA fsR au ag fl
-theorem ins : Inst := inst ia (inB fsA fsR fi au fl ia O.aiW O.bcW) (inC exE fsA fi au fl ia BaseChangeAndInduction.Main.poleX I.smo)
-  (inD fsA fsR fi au fl ia O.aiW O.bcW)
-theorem fib : CuspFormFibres := cuspFormFibres_holds A.fib bas ins (modEx fsA) fsA au fl
-theorem rd (hT : TwistedTraceFormulaCriterion) : Red := red hT I O.bcW O.op4.op3.X2' (WeilDeligneTheory.solvableExtPrescribedCompletions_of_cft_of_cheb ClassFieldsTheory.classFieldTheory_of_reciprocity ClassFieldsTheory.chebotarev_holds₂) LocalLanglandsCorrespondence.Top.localLanglands_supercuspidal LocalLanglandsCorrespondence.M.rs LocalLanglandsCorrespondence.M.rf LocalLanglandsCorrespondence.galA
-  LocalLanglandsCorrespondence.M.is au hCj
-theorem desc (hT : TwistedTraceFormulaCriterion) : CuspFormDescent₂ := cuspFormDescent_holds A.desc A.crc ins (inR (hilbertNinetyDichotomy_of_extC (SolubleTowers.extC SolubleTowers.extA)) (rd hT) fsA fsR au hCj fl I I.smo)
-  (modEx fsA) invariantCharNormTimesFiniteOrder_holds fsA fsR au ag hCj fl
 end NonSolubleDescent.B
 end

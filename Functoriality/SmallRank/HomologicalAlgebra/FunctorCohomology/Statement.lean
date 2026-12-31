@@ -166,9 +166,6 @@ variable {N N' : Type*} [AddCommGroup N] [Module R N] [AddCommGroup N'] [Module 
 theorem IsAlmostIso.of_pow {f : N →ₗ[R] N'} (k : ℕ)
     (h : ∀ x : Fl p, nF x < 1 → IsoUp (algebraMap (Ainf p) R (tm x) ^ k) f) : IsAlmostIso p f := fun x hx =>
   (exists_root (R := R) k x hx).elim fun y e => (h y e.1).mono e.2
-theorem IsAlmostZero.of_pow (k : ℕ)
-    (h : ∀ x : Fl p, nF x < 1 → Kill (algebraMap (Ainf p) R (tm x) ^ k) N) : IsAlmostZero p R N := fun x hx =>
-  (exists_root (R := R) k x hx).elim fun y e => (h y e.1).mono e.2
 theorem IsAlmostIso.comp {N'' : Type*} [AddCommGroup N''] [Module R N''] {f : N →ₗ[R] N'} {g : N' →ₗ[R] N''}
     (hf : IsAlmostIso p f) (hg : IsAlmostIso p g) : IsAlmostIso p (g ∘ₗ f) :=
   IsAlmostIso.of_pow 2 fun x hx => by rw [sq]; exact (hf x hx).comp (hg x hx)

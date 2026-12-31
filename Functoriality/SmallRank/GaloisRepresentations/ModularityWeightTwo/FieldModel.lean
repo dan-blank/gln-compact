@@ -41,48 +41,6 @@ theorem prod_one (π : Cusp K (Fin n)) {ω : Hecke K} (hω : π.IsCC ω) (v) (hs
   rw [h1] at key
   exact (smul_left_injective ℂ y0 (by simpa using key)).symm
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
-theorem formT0 : FormTOf := by
-  intro tr inf cc up tw F _ _ _ k _ σ π hW
-  have hk : IsTotallyReal k := IsTotallyReal.ofRingEquiv σ.symm
-  obtain ⟨p, hp, h⟩ := tr F k σ.symm
-  obtain ⟨⟨⟨n, ρ⟩, hn, hu⟩, e, hi, hv⟩ := h ⟨⟨2, π⟩, two_pos, hW.1.1⟩
-  have e' : n = 2 := e
-  subst e'
-  have hW2 : QuaternionJacquetLanglands.IsWeightTwo ρ := by
-    refine (inf F ρ hu).2 fun τ => ?_
-    have h1 := hi (τ.comp (σ : k →+* F))
-    have h2 : (τ.comp (σ : k →+* F)).comp (σ.symm : F →+* k) = τ := by ext; simp
-    rw [h2] at h1
-    exact h1.trans (((inf k π hW.1.1).1 hW.1) _)
-  have hcc : ρ.IsCC (Hecke.one F) := by
-    refine cc F 2 ρ two_pos hu ?_
-    obtain ⟨α, hα⟩ := RankinSelbergTheory.C4.ae_hecke π
-    filter_upwards [p.symm.injective.tendsto_cofinite.eventually hα] with v hvv
-    obtain ⟨u, rfl⟩ := p.surjective v
-    rw [Equiv.symm_apply_apply] at hvv
-    have e2 : RamanujanSelberg.satR ρ (p u) = RamanujanSelberg.satR π u := (hv u).2.1 hvv.1
-    rw [e2]
-    exact NumberFieldModelTransfer.prod_one π hW.2 u hvv.1 (by ext x; simp [Hecke.loc_apply, Hecke.one])
-  obtain ⟨φ, h0, hl, hs⟩ := up F ρ hW2 hcc
-  obtain ⟨ψ, h1, hk', hw⟩ := tw F φ h0
-  have hlev := ModularityStatementComparison.keep_open hk' hl
-  refine ⟨ψ, ⟨h1.1, h1.2.1, hw, fun v => ?_⟩, fun v u hiff hS => ?_⟩
-  · simp only [ModularityStatementComparison.jFin_eq]
-    exact hlev.preimage (ModularityStatementComparison.continuous_kk v)
-  · have hpu : p u = v := by
-      refine IsDedekindDomain.HeightOneSpectrum.ext (Ideal.ext fun y => ?_)
-      rw [hp, hiff]
-      have : RingOfIntegers.mapRingHom (σ : k →+* F) (RingOfIntegers.mapRingHom (σ.symm : F →+* k) y) = y := by
-        ext; simp
-      rw [this]
-    subst hpu
-    have hq : q u = q (p u) := (goodModelTransport_holds k F σ _ u hiff).1
-    obtain ⟨h2, h3⟩ := hs (p u) ((hv u).1.2 hS)
-    have e2 : RamanujanSelberg.satR ρ (p u) = RamanujanSelberg.satR π u := (hv u).2.1 hS
-    refine ⟨ModularityStatementComparison.keep_unr hk' h2, ?_⟩
-    have h4 := ModularityStatementComparison.keep_hecke hk' h3
-    rw [e2, ← hq] at h4
-    exact h4
 theorem numberFieldModelExists_holds : NumberFieldModelExists := by
   intro F _ _
   let f : F →ₐ[ℚ] Qb := IsAlgClosed.lift

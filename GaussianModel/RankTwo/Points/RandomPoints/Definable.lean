@@ -122,9 +122,6 @@ theorem sup (h : V.Definable A) (k : V.Definable A') : V.Definable fun x => A x 
   convert (h.prod k).map ((1 : Mat ι ι).comp .fst + .snd) with x
   exact ((map_prod_comp_add _ (A x) (A' x)).trans (by simp)).symm
 
-theorem relImage {R : (I → P) → V.K.Sub (ι ⊕ κ)} (k : V.Definable R) (h : V.Definable A) : V.Definable fun x => (R x).relImage (A x) :=
-  ((h.comap _).inf k).map _
-
 theorem finsetInf {A : α → (I → P) → V.K.Sub ι} (h : ∀ a, V.Definable (A a)) (s : Finset α) : V.Definable fun x => s.inf (A · x) := by
   induction s using Finset.cons_induction with
   | empty => exact const ⊤

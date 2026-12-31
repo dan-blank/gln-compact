@@ -27,9 +27,6 @@ def IsSegmentQuotientFamily (β : SymplecticTransfer.Blocks n) (π : ∀ i, Rp (
 end seg
 def GenericEqUnlinkedSegmentProduct : Prop := ∀ (x : Pt) (n : ℕ) (ρ : Rp (GLv (Fin n) x.v)) ψ, 0 < n → ρ.Good → GoodPsi x ψ → Generic ρ ψ →
   ∃ (β : SymplecticTransfer.Blocks n) (π : _) (Δ : _), IsSegmentQuotientFamily β π Δ ∧ (∀ i j, ¬ (Δ i).Linked (Δ j)) ∧ IsIsomorphicRep (parabolicProduct β π) ρ
-def BoundTowardsRamanujanFinitePlaces : Prop := ∀ (K : Type) [Field K] [NumberField K] (n : ℕ) (π : Cusp K (Fin n)) (v : AdelicSymplecticBasics.Pl K),
-  0 < n → π.Unitary → ∃ (𝔣 : SymplecticTransfer.Fam n v) (s : Fin 𝔣.β.r → ℝ), Antitone s ∧
-    Quo (𝔣.InducedFamilySpace fun i => s i) (π.loc v) ∧ ∀ i, |s i| ≤ 1 / 2 - 1 / ((n : ℝ) ^ 2 + 1)
 end AutomorphicRepresentationsGL
 end
 end

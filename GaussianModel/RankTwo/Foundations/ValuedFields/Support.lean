@@ -91,9 +91,6 @@ theorem exists_lies_union (S : Set Site) (X : K.Mod ι) : ∃ T : Set Site, T.Co
 theorem lies_of_move_le (hS : S.Countable) (l : ∀ g : Perm Site, (∀ s ∈ S, g s = s) → move g X ≤ X) : Lies S X :=
   (lies_iff hS).2 fun g f => (l g f).antisymm <| by simpa using (move g).mono (l g⁻¹ fun s m => Perm.inv_eq_iff_eq.2 (f s m).symm)
 
-theorem lies_of_le_move (hS : S.Countable) (l : ∀ g : Perm Site, (∀ s ∈ S, g s = s) → X ≤ move g X) : Lies S X :=
-  lies_of_move_le hS fun g f => by simpa using (move g).mono (l g⁻¹ fun s m => Perm.inv_eq_iff_eq.2 (f s m).symm)
-
 def Apart (X : K.Mod ι) (Z : K.Mod κ) : Prop := ∃ S, Lies S X ∧ Lies Sᶜ Z
 
 theorem Lies.apart (hX : Lies S X) (hZ : Lies T Z) (d : Disjoint S T) : Apart X Z := ⟨S, hX, Lies.compl hZ d⟩

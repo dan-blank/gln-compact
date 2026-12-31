@@ -77,23 +77,6 @@ theorem exists_compl (x : P X) : ∃ C, P C ∧ IsCompl (red X) (red C) := by
   obtain ⟨C, c, rfl⟩ := s z
   exact ⟨C, c, i⟩
 
-theorem exists_lat_le (y : ModOver P Y) : ∃ X, P X ∧ lat X ≤ Y ∧ red X = fib Y := by
-  obtain ⟨κ, _, R, p, rfl⟩ := y
-  obtain ⟨k, r, o, s⟩ := h.exists_res
-  obtain ⟨_, z, i⟩ := r.exists_isCompl (X := red R ⊓ Lin.Sub.ker .snd) ((old k).inf (o p) ((old k).comap (Class.bot _)))
-  obtain ⟨C, c, rfl⟩ := s z
-  have e := red_inf_of_codisjoint (i.codisjoint.mono_left inf_le_left)
-  have m : (red (R ⊓ C)).map .snd = (red R).map .snd := by
-    have := congr(Lin.Sub.map .snd $(sup_inf_assoc_of_le (red C) (inf_le_left : red R ⊓ Lin.Sub.ker .snd ≤ _)))
-    rw [i.sup_eq_top, top_inf_eq, Lin.Sub.map_sup, show (red R ⊓ Lin.Sub.ker .snd).map .snd = ⊥ from le_bot_iff.1 (map_le_iff.2 inf_le_right)] at this
-    rw [e, this, inf_comm, bot_sup_eq]
-  have n := rk_exact .snd (red (R ⊓ C))
-  rw [e, inf_right_comm, i.inf_eq_bot, ← e, rk_bot, zero_add] at n
-  have q := (eq_of_le_of_rk_le (red.map_le (R ⊓ C) .snd) (by simpa [n] using rk_map_le .snd (R ⊓ C))).symm
-  refine ⟨(R ⊓ C).map .snd, P.map (P.inf p c), ?_, ?_⟩
-  · grw [lat_map q, inf_le_left, lat_map_snd, inf_le_left]
-  · rw [q, m, ← fib_lat_map, lat_map_snd, fib_inf_ball]
-
 theorem exists_iso (x : P X) (e : P E) (n : rk E = rk X) : ∃ R, P R ∧ GraphIso R ⊥ E ⊥ X ∧ (sub R).relImage (ball 0) = lat X := by
   obtain ⟨k, r, o, s⟩ := h.exists_res
   obtain ⟨_, z, i⟩ := r.exists_graphIso_of_rk_sub_eq (Class.bot _) (o e) (Class.bot _) (o x) bot_le bot_le (by simpa)
@@ -143,8 +126,6 @@ protected theorem twist (t) (y : ModOver P Y) : ModOver P (twist t Y) := by
   exacts [by simpa using (k (neg_pos.2 l)).2, by rwa [twist_zero], (k l).1]
 
 theorem modOver_ball (t) : ModOver P (ValuedField.ball t : K.Mod ι) := by simpa using h.twist t (ModOver.ball_zero (ι := ι))
-
-theorem exists_red_eq_lead (t) (y : ModOver P Y) : ∃ X, P X ∧ red X = lead t Y := (h.exists_lat_le (h.twist (-t) y)).imp fun _ h => ⟨h.1, h.2.2⟩
 
 end IsValued
 end RankTwoForms.Integers

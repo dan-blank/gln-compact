@@ -1,6 +1,5 @@
 import Mathlib
 import Functoriality.SmallRank.Statements.TensorProductLifting.Hypotheses
-import Functoriality.SmallRank.Statements.MaassForms.HypothesisBundles
 import Functoriality.SmallRank.GaloisRepresentations.AutomorphyLifting.AuxiliaryPrimeChoice
 import Functoriality.SmallRank.Assembly.GaloisComparison.CentreMap
 import Functoriality.SmallRank.NumberFields.CharactersWithLocalConditions.InductiveStep

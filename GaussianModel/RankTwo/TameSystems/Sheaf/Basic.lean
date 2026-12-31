@@ -73,18 +73,6 @@ theorem exists_trunc_eq (t : 0 ≤ τ) (Y) : ∃ X, 𝓕.Subsheaf X ∧ 𝓕.dot
   let ⟨X, x, _, _, h⟩ := Subsheaf.bot.exists_minimiser a p ample le_top Y (φ := fun p => τ * p.2) (by fun_prop)
   ⟨X, x, (le_trunc fun X' x' => h X' x' bot_le le_top).antisymm (x.trunc_le a t Y)⟩
 
-theorem Subsheaf.slack_arbitrarily_small (y : 𝓕.Subsheaf Y) : Tendsto (𝓕.slack α Y) atTop (𝓝 0) := by
-  refine Metric.nhds_basis_closedBall.tendsto_right_iff.2 fun ε e => ?_
-  obtain ⟨δ, d, h⟩ := y.semicontinuous a (𝓕.dot α (𝓕.chern Y) / c) e
-  filter_upwards [eventually_gt_atTop 0, eventually_ge_atTop (𝓕.dot α (𝓕.chern Y) / δ)] with τ t l
-  obtain ⟨X, x, eq⟩ := exists_trunc_eq a p ample t.le Y
-  have s := y.slack_nonneg a t.le
-  have g := mul_nonneg t.le (gap_nonneg (𝓕 := 𝓕) X Y)
-  rw [mem_closedBall_zero_iff, Real.norm_of_nonneg s]
-  rw [slack] at s ⊢
-  linarith [h X x (((nef_chern _).total_le_div p ample).trans (by gcongr ?_ / _; linarith))
-    (le_of_mul_le_mul_left (by linarith [(div_le_iff₀ d).1 l, a.dot_nonneg (nef_chern X)]) t)]
-
 end
 
 theorem dot_ruling_succ (i : Fin 2) (ξ : 𝓕.Cl) : 𝓕.dot (𝓕.ruling (i + 1)) ξ = 𝓕.degree i ξ := by

@@ -32,23 +32,6 @@ theorem inv : Triangular γ⁻¹ π⁻¹ := by
     exact fun s m => (h.diag x _ fun p k => ih p.2 k p.1 (k.trans m)).symm.trans (z _ (by simpa [h.level]))
   simpa using (h.diag x q fun p => this _ _).symm
 
-theorem apply_single (l : q.2 ≤ p.2) : γ (single p 1) (π q) = single p (1 : R) q := h.diag _ _ fun r m => single_eq_of_ne (by grind)
-
-theorem exists_part {α β : Aut R} (a : Within S α) (b : Within Sᶜ β) (e : γ = α * β) : ∃ σ, Triangular α σ := by
-  classical
-  have keep {S} {α β : Aut R} (a : Within S α) (b : Within Sᶜ β) (e : γ = α * β) (p) (m : (π p).1 ∈ S) : p.1 ∈ S := by
-    by_contra n
-    have := h.apply_single (le_refl p.2)
-    rw [e, a.apply_left b m, a.2 _ fun r m => single_eq_of_ne (by grind), single_eq_of_ne (by grind)] at this; simp at this
-  have back (p : Pt) (m : p.1 ∈ S) : (π p).1 ∈ S := by_contra fun n => keep b (by simpa) (e.trans (a.commute b)) p n m
-  let σ : Perm Pt := .ofSubtype (π.subtypePerm (p := (·.1 ∈ S)) fun p => ⟨keep a b e p, back p⟩)
-  have k (q) : (σ q).2 = q.2 ∧ ∀ x, γ x (π q) = x q → α x (σ q) = x q := by
-    by_cases m : q.1 ∈ S
-    · rw [show σ q = π q from Perm.ofSubtype_apply_of_mem (a := q) _ m]
-      exact ⟨h.level q, fun x => by rw [e, a.apply_left b (back q m)]; exact id⟩
-    · rw [show σ q = q from Perm.ofSubtype_apply_of_not_mem _ m]; exact ⟨rfl, fun x _ => a.1 x q m⟩
-  exact ⟨σ, fun q => (k q).1, fun x q z => (k q).2 x (h.diag x q z), h.finite.mono fun q z x => (k q).2 x (z x)⟩
-
 end Triangular
 
 variable (R) in

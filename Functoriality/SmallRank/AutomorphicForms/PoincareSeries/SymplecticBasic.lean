@@ -1,5 +1,4 @@
 import Functoriality.SmallRank.AutomorphicForms.PoincareSeries.Statement
-import Functoriality.SmallRank.AutomorphicForms.CellEstimates.Lemmas
 import Functoriality.SmallRank.AutomorphicForms.CellEstimates.GaussExpansion
 open NumberField IsDedekindDomain Matrix
 set_option linter.unusedSectionVars false
@@ -33,24 +32,9 @@ theorem finiteAbsAway_eq_finiteAbsOutside (x : F) : finiteAbsAway S0 x = CellEst
   unfold finiteAbsAway CellEstimates.finiteAbsOutside
   simp only [absv_eq_fun_absv]
   exact finprod_subtype_eq_finprod_cond (f := fun v => CellEstimates.finitePlaceAbs₂ v x) (fun v => v ∉ S0)
-theorem absR_eq {a : 𝓞 F} (h : PrimeTo S0 a) : absR S0 (a : F) = CellEstimates.nrm a := by
-  have h' : CellEstimates.PrimeTo S0 a := h
-  rw [absR, Finset.prod_eq_one (s := S0) fun v hv => by rw [absv_eq_fun_absv]; exact h'.absValue_eq_one_of_primeTo hv, mul_one,
-    CellEstimates.nrm_eq_prod]
-  exact Fintype.prod_equiv (plE F) _ _ fun w => (abs_re w _).symm
-theorem absR_nat {T : ℕ} (h : IsPrimeToPlaces S0 T) : absR S0 (T : F) = (T : ℝ) ^ Module.finrank ℚ F := by
-  rw [← CellEstimates.nrm_natCast, ← absR_eq h]; simp
-theorem height_eq_height_lowerBlocks (g : Mat n F) : hH g = CellEstimates.htH g.toBlocks₂₁ g.toBlocks₂₂ := by
-  refine Fintype.prod_equiv (plE F) _ _ fun w => iSup_congr fun s => ?_
-  rw [placeEquiv_apply_eq_realEmbedding, abs_re, pl, CellEstimates.minor]; congr 2
-  ext i j; cases h : s j <;> simp [h, toBlocks₂₁, toBlocks₂₂]
-
 def archimedeanComponent₂ (g : SAdicSymplecticGroup F S0 n) : CellEstimates.ArchimedeanComponent₃ F n := fun σ => (g.1 ((plE F).symm σ)).val
 theorem ginf_re_eq_val (g : SAdicSymplecticGroup F S0 n) (w : InfinitePlace F) : archimedeanComponent₂ g (re w) = (g.1 w).val := by
   rw [archimedeanComponent₂, symm_re]
-def Compat (𝓕 : Frames F S0 n) (fr : CellEstimates.Frames S0 n 𝓕.Lag) : Prop :=
-  (∀ L, fr.c L = (𝓕.g L).toBlocks₂₁) ∧ (∀ L, fr.c' L = (𝓕.g L).toBlocks₂₂) ∧ fr.X = 𝓕.X
-
 section mats
 variable {R : Type} [Field R]
 theorem mM_mem_symplectic (a : GL (Fin n) R) : siegelLeviBlockMatrix a ∈ Sp n R := by
@@ -65,14 +49,6 @@ theorem mT_mem_symplectic {T : ℕ} (hT : (T : R) ≠ 0) : scalarLeviMatrix n R 
 theorem siegelLeviMatrix_mul (a b : GL (Fin n) R) : siegelLeviBlockMatrix (a * b) = siegelLeviBlockMatrix a * siegelLeviBlockMatrix b := by
   simp [siegelLeviBlockMatrix, fromBlocks_multiply, transpose_mul]
 theorem siegelLeviMatrix_one : siegelLeviBlockMatrix (1 : GL (Fin n) R) = 1 := by simp [siegelLeviBlockMatrix]
-theorem mM_map_ringHom {R' : Type} [Field R'] (f : R →+* R') (a : GL (Fin n) R) :
-    (siegelLeviBlockMatrix a).map f = siegelLeviBlockMatrix (Matrix.GeneralLinearGroup.map f a) := by
-  rw [siegelLeviBlockMatrix, siegelLeviBlockMatrix, fromBlocks_map, ← map_inv]
-  simp only [Matrix.map_zero _ (map_zero f)]
-  rfl
-theorem siegelUnipotentMatrix_map {R' : Type} [Field R'] (f : R →+* R') (b : Matrix (Fin n) (Fin n) R) :
-    (siegelUnipotentMatrix b).map f = siegelUnipotentMatrix (b.map f) := by
-  simp [siegelUnipotentMatrix, fromBlocks_map]
 theorem MemMaximalUnipotent.mem {x : Mat n R} (h : MemMaximalUnipotent x) : x ∈ Sp n R := by
   obtain ⟨ν, b, -, hb, rfl⟩ := h
   exact mul_mem (mM_mem_symplectic ν) (nM_mem_symplectic_of_isSymm hb)
@@ -83,9 +59,6 @@ theorem toRows₂_mul' (A B : Mat n R) : (A * B).toRows₂ = A.toRows₂ * B := 
 theorem lowerRows_siegelLeviMatrix_mul (a : GL (Fin n) R) (k : Mat n R) :
     (siegelLeviBlockMatrix a * k).toRows₂ = (a⁻¹).valᵀ * k.toRows₂ := by
   ext i j; simp [siegelLeviBlockMatrix, toRows₂, mul_apply, Fintype.sum_sum_type]
-theorem lowerRows_siegelUnipotentMatrix_mul (b : Matrix (Fin n) (Fin n) R) (k : Mat n R) :
-    (siegelUnipotentMatrix b * k).toRows₂ = k.toRows₂ := by
-  ext i j; simp [siegelUnipotentMatrix, toRows₂, mul_apply, Fintype.sum_sum_type, one_apply]
 theorem exists_eq_siegelUnipotent_mul_of_lowerRows_eq {h k : Mat n R} (hh : h ∈ Sp n R) (hk : k ∈ Sp n R)
     (e : h.toRows₂ = k.toRows₂) : ∃ b : Matrix (Fin n) (Fin n) R, b.IsSymm ∧ h = siegelUnipotentMatrix b * k := by
   have hu := SymplecticGroup.symplectic_det hk

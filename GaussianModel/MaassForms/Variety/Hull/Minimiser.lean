@@ -129,9 +129,6 @@ theorem minimiser_eq_self (n : k N) (l : 0 ≤ Λ) (h : Λ * exc N A ≤ rawHull
 
 theorem minimiser_of_le_one (n : k N) (l : 0 ≤ Λ) (o : Λ ≤ 1) : minimiser k Λ N A = N := minimiser_eq_self n l (unnormalisedHull_of_le_one n l o).ge
 
-theorem le_minimiser_of_le (x : k X) (n : k N) (z : 0 ≤ Λ) (l : X ≤ N) (a : X ≤ A) : X ≤ minimiser k Λ N A :=
-  (minimiser_eq_self x z (by simp [excess_eq_zero₂.2 a, unnormalisedHull_nonneg z])).ge.trans (minimiser_mono x n z le_rfl l (le_refl A))
-
 theorem on_minimiser (l : 0 ≤ Λ) (n : On S N) (a : On S A) : On S (minimiser k Λ N A) := by
   obtain ⟨T, s, c, o⟩ := On.exists_countable_family (S := S) (X := ![N, A]) (by simp [n, a])
   unfold minimiser

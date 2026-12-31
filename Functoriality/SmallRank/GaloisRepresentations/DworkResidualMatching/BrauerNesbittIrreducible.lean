@@ -984,11 +984,6 @@ theorem innerAut_val_apply (g : GL (Fin n) K) (M : Matrix (Fin n) (Fin n) K) :
     inn g.val M = g.val * M * (g⁻¹).val := by
   simp [inn, Matrix.coe_units_inv]
 
-theorem inn_sc_mul (c : Kˣ) (B : GL (Fin n) K) : inn (sc n K c * B).val = inn B.val := by
-  funext M
-  rw [innerAut_val_apply, innerAut_val_apply, _root_.mul_inv_rev, Units.val_mul, Units.val_mul, sc_val, ← map_inv, sc_val]
-  simp [Matrix.smul_mul, Matrix.mul_smul, smul_smul]
-
 variable (p : ℕ) [Fact p.Prime] [CharP K p]
 
 def Phi (n : ℕ) (K : Type) [Field K] [CharP K p] : GL (Fin n) K →* GL (Fin n) K :=

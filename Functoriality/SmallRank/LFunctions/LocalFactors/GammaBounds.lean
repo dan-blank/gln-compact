@@ -146,12 +146,4 @@ lemma LocalLFactorData.inv_exp (F : LocalLFactorData) (h : ∀ j, 1 < F.q j) : E
   (ExpStrips.prod _ fun j => expStrips_inv_GammaReal.shift (F.μ j)).mul
     (ExpStrips.prod _ fun j => fin_exp (zero_lt_one.trans (h j)) _)
 
-lemma LocalLFactorData.inv_diff (F : LocalLFactorData) (h : ∀ j, 1 < F.q j) : Differentiable ℂ F.inv := by
-  refine Differentiable.mul (Differentiable.fun_finsetProd fun j _ => ?_)
-    (Differentiable.fun_finsetProd fun j _ => ?_)
-  · exact differentiable_Gammaℝ_inv.comp (differentiable_id.add_const _)
-  · have : (F.q j : ℂ) ≠ 0 := by exact_mod_cast (zero_lt_one.trans (h j)).ne'
-    exact (differentiable_const _).sub
-      ((differentiable_id.neg.const_cpow (Or.inl this)).const_mul _)
-
 end LocalFactorsTheory

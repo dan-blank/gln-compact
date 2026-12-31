@@ -30,10 +30,6 @@ theorem rk_le (h : Below j i R X X') : rk X ≤ rk X' := by simpa using h ⊤ (C
 
 theorem mono (h : Below j i R X X') (l : X₁ ≤ X) (l' : X' ≤ X₁') : Below j i R X₁ X₁' := fun Z o => by grw [l, h Z o, l']
 
-protected theorem perm (h : Below j i R X X') (f : ∀ s ∈ R, g s = s) : Below j i R (perm g X) (perm g X') := fun Z o => by
-  rw [← (perm g⁻¹).rk_eq, ← (perm g⁻¹).rk_eq (_ ⊓ i Z)]
-  simpa only [Hom.map_inf, perm_inv_perm, SitedFieldEmbedding.map_perm] using h _ (off_perm o (inv_fix f))
-
 protected theorem relImage (h : Below j i R X X') {Ψ : L.Sub (ι ⊕ κ)} (o : On Rᶜ Ψ) (n : Ψ.comap .inl = ⊥) :
     Below j i R ((j Ψ).relImage X) ((i Ψ).relImage X') := fun Z z => by
   have key {N : Lin} [Tensor N] (σ : SitedFieldEmbedding L N) (X : N.Sub ι) :
@@ -81,8 +77,6 @@ theorem below : Below j i R X X' := by
   have e {N : Lin} (X : N.Sub ι) (Y : N.Sub κ) : (X.prod Y).comap .inl = X := by ext; simp
   exact e X Y ▸ e X' Y' ▸ h.out.comap _
 
-protected theorem perm (f : ∀ s ∈ R, g s = s) : Both j i R (perm g X) (perm g X') (perm g Y) (perm g Y') := ⟨by simpa using h.out.perm f⟩
-
 protected theorem relImage {Ψ : L.Sub (ι ⊕ μ)} (o : On Rᶜ Ψ) (n : Ψ.comap .inl = ⊥) : Both j i R ((j Ψ).relImage X) ((i Ψ).relImage X') Y Y' := by
   refine ⟨?_⟩
   have := h.out.relImage (Ψ := Ψ.relProd (relOfMat (1 : Mat κ κ))) (Class.relProd _ o (Class.relOfMat _)) <| by
@@ -103,9 +97,6 @@ protected theorem left [IsRich L] (c : R.Countable) (μ : Type) [Finite μ] [Non
     ext; simp [forall_and]
   exact ⟨e X Y ▸ e X' Y' ▸ (h.out.left c μ).comap _⟩
 
-protected theorem turn [IsRich L] (c : R.Countable) {Θ} (o : On Rᶜ Θ) (p : IsPacking Θ) : Both j i R (turn (j Θ) X) (turn (i Θ) X') Y Y' := by
-  simpa [turn] using (h.left c Unit).pack (Class.packAlong _ o) (p.along ι)
-
 omit h
 
 theorem excess_le_excess_of_rank_eq (h : Both j i R X X' X₁ X₁') (r : rk X' = rk X) : exc X' X₁' ≤ exc X X₁ := by
@@ -115,9 +106,6 @@ theorem excess_le_excess_of_rank_eq (h : Both j i R X X' X₁ X₁') (r : rk X' 
 
 theorem le (h : Both j i R X X' X₁ X₁') (r : rk X' = rk X) (l : X ≤ X₁) : X' ≤ X₁' :=
   excess_eq_zero₂.1 (((h.excess_le_excess_of_rank_eq r).trans (excess_eq_zero₂.2 l).le).antisymm (exc_nonneg ..))
-
-theorem dist_le (h : Both j i R X X' X₁ X₁') (r : rk X' = rk X) (r₁ : rk X₁' = rk X₁) : dist X' X₁' ≤ dist X X₁ := by
-  rw [dist_eq_two_mul_excess, dist_eq_two_mul_excess]; linarith [h.excess_le_excess_of_rank_eq r]
 
 theorem cancel [IsRich L] (c : R.Countable) {x z : Ω.Sub Unit} {x' z' : M.Sub Unit} (h : Both j i R (x ⊓ z) (x' ⊓ z') Y Y') {Φ : L.Sub (μ ⊕ Unit)}
     (p : IsPacking Φ) (o : On Rᶜ Φ) (l : j (packBase Φ) ≤ z) (a : Indep (j Φ) x) (a' : Indep (i Φ) x') : Both j i R x x' Y Y' := by

@@ -67,8 +67,6 @@ theorem share_le (p : 0 ≤ c) (h : ∀ Y, Within Y P → dim Y ≤ c) : share P
 
 theorem share_nonneg (P : Cond E ι) : 0 ≤ share P := Real.iSup_nonneg fun _ => dim_nonneg _
 
-theorem share_le_one (P : Cond E ι) : share P ≤ 1 := share_le zero_le_one fun _ _ => dim_le_one _
-
 theorem share_mono (h : ∀ x, Moderate x → P x → Q x) : share P ≤ share Q := share_le (share_nonneg Q) fun _ w => (w.mono h).dim_le
 
 variable {a : ∀ i, Matrix (α i) (ι i) E}
@@ -112,15 +110,6 @@ theorem IsCond.exists_dim_eq (h : IsCond P) : ∃ Y, Within Y P ∧ dim Y = shar
 theorem IsCond.exists_within (h : IsCond P) : ∃ Y, Within Y P ∧ Tendsto (fun i => (finrank E (Y i) / card (ι i) : ℝ)) σ.𝒰 (𝓝 (share P)) :=
   let ⟨Y, w, e⟩ := h.exists_dim_eq; ⟨Y, w, e ▸ tendsto_dim Y⟩
 
-theorem le_share_of_card (a : ∀ i, Matrix (κ i) (ι i) E) (h : Tendsto (fun i => ((card (ι i) - card (κ i)) / card (ι i) : ℝ)) σ.𝒰 (𝓝 c)) :
-    c ≤ share (Kills a) := by
-  refine (le_of_tendsto_of_tendsto' h (tendsto_dim fun i => LinearMap.ker (a i).mulVecLin) fun i => ?_).trans
-    (Within.dim_le fun x _ m => Null.zero.congr (.of_forall fun i => (m i).symm))
-  have e := (a i).mulVecLin.finrank_range_add_finrank_ker
-  have l := finrank_le_card (LinearMap.range (a i).mulVecLin)
-  rw [finrank_fintype_fun_eq_card] at e
-  gcongr; rw [sub_le_iff_le_add]; norm_cast; omega
-
 theorem IsCond.congr (h : IsCond P) (e : ∀ x, Moderate x → (P x ↔ Q x)) : IsCond Q := h.imp fun _ h => ⟨h.1, fun x m => (e x m).symm.trans (h.2 x m)⟩
 
 variable [IsUltrametricDist E]
@@ -157,8 +146,6 @@ theorem isCond_null_family [IsUltrametricDist W] (f : ∀ i, α i → (ι i → 
 
 theorem isCond_kills (h : Bounded a) : IsCond (Kills a) :=
   isCond_null_family (W := E) (fun i (u : α i) => dotProductBilin E E (a i u)) fun _ => h.moderate
-
-theorem isCond_null : IsCond (Null : Cond E ι) := by classical exact ⟨fun _ => 1, .one, by simp [Kills]⟩
 
 theorem isCond_true : IsCond (fun _ => True : Cond E ι) := ⟨fun _ => 0, .zero, by simp [Kills]⟩
 

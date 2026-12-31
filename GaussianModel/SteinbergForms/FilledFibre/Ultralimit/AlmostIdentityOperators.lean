@@ -78,13 +78,4 @@ theorem exists_common (h : Trim 𝒰 k u) (j : Trim 𝒰 k w) : ∃ x y, Trim �
 
 end Trim
 
-theorem exists_trim [Unbounded (𝒰 : Filter I)] {a : I → Bop K} (h : ∀ s, Tendsto (fun i => k i * (a i).len s) 𝒰 (𝓝 0)) :
-    ∃ u, Trim 𝒰 k u ∧ ∀ t, ∀ᶠ i in 𝒰, Deep t (a i * u i) := by
-  obtain ⟨m, t, l⟩ := GaussianFoundations.exists_slow fun m : ℕ => (h (m + 1)).eventually_le_const (Nat.one_div_pos_of_nat (n := m))
-  choose e p r d using fun i => (small_count (m i) (a i)).exists_right
-  refine ⟨1 - e, .of_le (fun i => (p i).compl.deep) (tendsto_one_div_add_atTop_nhds_zero_nat.comp t) (l.mono fun i l => ?_), fun s =>
-    ((tendsto_natCast_atTop_atTop.comp t).eventually_ge_atTop s).mono fun i l => (d i).mono l⟩
-  refine le_trans ?_ (l _ le_rfl)
-  gcongr; simpa using (r i).trans (by simpa using (a i).mul_count_le (s := m i) (t := m i + 1) (by simp))
-
 end SteinbergForms.Filling.Limit

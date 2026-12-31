@@ -8,7 +8,6 @@ import Functoriality.SmallRank.PadicGroups.Decompositions.GindikinKarpelevichPos
 import Functoriality.SmallRank.PadicGroups.IntertwiningOperators.WhittakerCompatibility
 import Functoriality.SmallRank.PadicGroups.WhittakerAsymptotics.Symplectic
 import Functoriality.SmallRank.LFunctions.LocalZetaIntegrals.CompactIntegration
-import Functoriality.SmallRank.PadicGroups.IntertwiningOperators.MajorantBound
 import Functoriality.SmallRank.PadicGroups.SmoothRepresentations.SurjectivitySpectrum
 section
 open NumberField IsDedekindDomain Matrix Filter Topology MeasureTheory Polynomial

@@ -7,85 +7,6 @@ open CharactersWithLocalConditions AutomorphyLiftingStatement TensorProductLifti
 namespace LocalLiftingRing
 variable {l : ℕ} [Fact l.Prime] {n : ℕ} {H : Subgroup G} {ρb : Rep n (kl l)} {E : Cf l}
 
-theorem typ (tm : T.Tm) : T.InertialTypeOfConnectedLifts := by
-  intro l n _ k P ρ ρ' fd hP hl ⟨Z, z1, _, z3, z4, z5⟩
-  have cp := fun τ (t : τ ∈ Ine P ⊓ Gal k) => charpoly_inertia_eq_on_irreducible tm fd hP hl (z1 z4).1 z1 z3 t ρ z4 ρ' z5
-  refine ⟨cp, fun q t θ ht ho ⟨θ1, θ2, ⟨σ₀, s0, s1⟩, Nθ, fθ, θ3⟩ hD ⟨Y, hY⟩ => ?_⟩
-  have r := (z1 z4).1
-  have hg := r.1.gen
-  have I : ∀ {g}, g ∈ Ine P → g ∈ Ine P ⊓ Gal k := fun h => ⟨h, hD (Ine_le_Dec P h)⟩
-  have cp' : ∀ g ∈ Ine P, (gen ρ g).val.charpoly =
-      ∏ j : Fin n, (X - C ((θ g ^ q ^ j.val : (Ql l)ˣ) : Ql l)) := fun g h => by
-    rw [cp g (I h), ← charpoly_conj Y, ← Units.val_mul, ← Units.val_mul, hY g (I h),
-      Matrix.charpoly_diagonal]
-  have := Fact.mk ht
-  have pr : IsPrimitiveRoot (θ σ₀) t :=
-    IsPrimitiveRoot.iff_orderOf.2 (orderOf_eq_prime (θ2 σ₀) s1)
-  let d : Fin n → Ql l := fun j => ((θ σ₀ ^ q ^ j.val : (Ql l)ˣ) : Ql l)
-  have hd : Function.Injective d := fun i j e => by
-    have := pow_eq_pow_iff_modEq.1 (Units.ext e)
-    rw [← pr.eq_orderOf, ← ZMod.natCast_eq_natCast_iff] at this
-    push_cast at this
-    exact Fin.ext (pow_injOn_Iio_orderOf (by simp [ho]) (by simp [ho]) this)
-  obtain ⟨X, hX⟩ := diag_of_eig (gen ρ σ₀).val hd fun j => eig_of_root (by
-    rw [cp' _ s0, IsRoot.def, eval_prod]
-    exact Finset.prod_eq_zero (Finset.mem_univ j) (by simp [d]))
-  obtain ⟨N₁, f₁, h₁⟩ := loc_ker r
-  have := fd_sup f₁ fθ
-  obtain ⟨N, f, le, nN⟩ := exists_normal (N₁ ⊔ Nθ)
-  have l1 : Gal N ≤ Gal N₁ := Gal_anti (le_sup_left.trans le)
-  have l2 : Gal N ≤ Gal Nθ := Gal_anti (le_sup_right.trans le)
-  have k1 : ∀ τ ∈ Ine P, τ ∈ Gal N → (gen ρ τ).val = 1 := fun τ h hN => by
-    have rel := tame_rel (a := 1) (b := 0) tm hP hl r (mem_loc_of_mem_inertia_inf_gal (I s0))
-      (fun x => by simpa using mem_Ine.1 s0 x) (I h) (by
-        rw [pow_zero, pow_one]
-        exact h₁ _ (mem_loc_of_mem_inertia_inf_gal (conj_mul_pow_inv_mem_inertia (mem_loc_of_mem_inertia_inf_gal (I s0)) (I h) 1))
-          (l1 (mul_mem (nN _ _ hN) (inv_mem (pow_mem hN 1)))))
-    let D := X.val * (gen ρ τ).val * X⁻¹.val
-    have c : Matrix.diagonal d * D = D * Matrix.diagonal d := by
-      simp only [D, ← hX, mul_assoc, Units.inv_mul_cancel_left]
-      rw [← mul_assoc (gen ρ σ₀).val, rel, pow_one, mul_assoc]
-    have dD : D = Matrix.diagonal fun i => D i i := by
-      ext i j
-      by_cases e : i = j
-      · simp [e]
-      · have := congrFun (congrFun c i) j
-        rw [Matrix.diagonal_mul, Matrix.mul_diagonal, mul_comm] at this
-        rw [Matrix.diagonal_apply_ne _ e]
-        exact by_contra fun z => e (hd (mul_left_cancel₀ z this))
-    have c2 : D.charpoly = (Polynomial.X - 1) ^ n := by
-      rw [charpoly_conj, cp' _ h, θ3 τ ⟨h, l2 hN⟩]; simp
-    have : D = 1 := by
-      rw [dD, ← Matrix.diagonal_one]
-      congr 1; funext i
-      have := congrArg (eval (D i i)) c2
-      rw [dD, Matrix.charpoly_diagonal, eval_prod, Finset.prod_eq_zero (Finset.mem_univ i) (by simp)]
-        at this
-      simpa [sub_eq_zero] using (pow_eq_zero_iff (a := D i i - 1) (Fin.pos i).ne').1
-        (by simpa only [eval_pow, eval_sub, eval_X, eval_one, Matrix.diagonal_apply_eq] using this.symm)
-    have := congrArg (fun M => X⁻¹.val * M * X.val) this
-    simpa [D, mul_assoc] using this
-  have : Finite (G ⧸ Gal N) := Subgroup.quotient_finite_of_isOpen _ (isOpen_Gal _)
-  have : (Gal N).FiniteIndex := Subgroup.finiteIndex_of_finite_quotient
-  have k2 : ∀ u ∈ Ine P, θ u = 1 → (gen ρ u).val = 1 := fun u h hu => by
-    obtain ⟨e, e0, -, he⟩ := Subgroup.exists_pow_mem_of_index_ne_zero
-      (Subgroup.FiniteIndex.index_ne_zero (H := Gal N)) u
-    refine ResidualImage.stInertia (Ql l) n e _ 1 e0 ?_ (Commute.one_right _) (by simp) ?_
-    · rw [← Units.val_pow_eq_pow_val, ← hg.pow (mem_loc_of_mem_inertia_inf_gal (I h))]; exact k1 _ (pow_mem h e) he
-    · rw [mul_one, cp' _ h, hu]; simp
-  refine ⟨X, fun g h => ?_⟩
-  obtain ⟨i, -, hi⟩ := (pr.map_of_injective (f := Units.coeHom _) Units.val_injective).eq_pow_of_pow_eq_one
-    (ξ := (θ g : Ql l)) (by simpa using congrArg Units.val (θ2 g))
-  have hi : θ σ₀ ^ i = θ g := Units.ext hi
-  have m := mul_mem (inv_mem (pow_mem s0 i)) h.1
-  have u := k2 _ m (by rw [θ1 _ (inv_mem (pow_mem s0 i)) _ h.1, θ1.inv (pow_mem s0 i), θ1.pow s0, hi,
-    inv_mul_cancel])
-  rw [hg _ (mem_loc_of_mem_inertia_inf_gal (I (inv_mem (pow_mem s0 i)))) _ (mem_loc_of_mem_inertia_inf_gal h), hg.inv (mem_loc_of_mem_inertia_inf_gal (I (pow_mem s0 i))),
-    hg.pow (mem_loc_of_mem_inertia_inf_gal (I s0)), Units.val_eq_one, inv_mul_eq_one] at u
-  rw [← u, ← conj_pow, Units.val_pow_eq_pow_val, Units.val_mul, Units.val_mul, hX, Matrix.diagonal_pow]
-  congr 1; funext j
-  simp only [d, ← hi, Pi.pow_apply, ← Units.val_pow_eq_pow_val, ← pow_mul, mul_comm]
-
 lemma Alg.quot_mem (a : Alg) {R : CompleteNoetherianLocalAlgebra E} {ρ : Rep n R.R} (fd : FiniteDimensional ℚ_[l] E)
     {S I} (q : IsQuot H R ρ S I) {r : R.R}
     (h : ∀ x : R.R →ₐ[OE E] Ql l, I ≤ RingHom.ker x → x r = 0) : r ∈ I := by
@@ -436,16 +357,6 @@ theorem dual {c : ℕ} {θ : G → (Ol l)ˣ} (hθ : ∀ g, eps l g ^ c * ((θ g 
     rw [conjRep_one₂]
     exact (connOps Q.a l n _ _ g g _ _ _ (h1 hl)).2.2.2 θ _ rθ fun _ _ _ => trivial
 
-theorem cris_of (hl : (l : Zb) ∈ P) (h : simB D n l k P ρ ρ') {w} (d : D.dR n l k P ρ' w)
-    (r : Regular n P w) (c : D.cris n l k P ρ') : D.cris n l k P ρ := by
-  have r' := h.2.2.2.1
-  obtain ⟨fd, hP, X, -, h2⟩ := (Q.si n l k P _ _).1 h
-  obtain ⟨a, k₁, l₁, f₁, c₁⟩ := h2 hl
-  have t : At l k P := ⟨fd, hP, hl⟩
-  have z := Q.L.res n l k k P ρ' _ t t le_rfl r' c₁.rep₂ (iso_conjRep₂ X ρ').gen
-  have u := (Q.L.uniq n l k P _ w a t c₁.rep₂ (z.2 w d)).1 c₁.S₂.1
-  exact (connEq Q.a Q.gl Q.lg Q.K n l k _ P a _ _ t l₁ f₁ c₁).2 (fun j x => u j x ▸ r j x) (z.1 c)
-
 end LiftingRingHypotheses
 end LocalLiftingRing
 end
@@ -483,64 +394,15 @@ lemma exists_theta (c : ℕ) : ∃ θ : G → (Ol l)ˣ, (∀ g, eps l g ^ c * ((
   have h := Units.continuous_val.comp (cyclotomicCharacter.continuous l ℚ Qb)
   exact (continuous_algebraMap ℚ_[l] (Ql l)).comp (continuous_subtype_val.comp h)
 
-lemma polar_iso {F E₀ : Fld} {R : Rep n (Ol l)} (a : Adm F E₀ R) {g : G} (hg : g ∈ Gal F)
-    {θ : G → (Ol l)ˣ} (hθ : ∀ g, eps l g ^ (n - 1) * ((θ g : Ol l) : Ql l) = 1) :
-    (g ∈ Gal E₀ → Iso (Gal (F ⊔ E₀)) R fun x => R (g⁻¹ * x * g)) ∧ (g ∉ Gal E₀ →
-      Iso (Gal (F ⊔ E₀)) (gen R) (gen (tw (dual fun x => R (g⁻¹ * x * g)) θ))) := by
-  refine ⟨fun h => ?_, fun h => ?_⟩
-  · have m := mem_Gal_sup.2 ⟨hg, h⟩
-    exact ⟨(R g)⁻¹, fun x hx => by
-      beta_reduce
-      rw [a.1.1 _ (mul_mem (inv_mem m) hx) _ m, a.1.1 _ (inv_mem m) _ hx, a.1.1.inv m, inv_inv]⟩
-  · obtain ⟨X, hX⟩ := a.2.1 g⁻¹ (inv_mem hg) (by simpa using h)
-    refine ⟨dual (fun _ => X) 1, fun x hx => Units.ext ?_⟩
-    have e := hX x hx
-    rw [inv_inv] at e
-    have t : (gen (tw (dual fun x => R (g⁻¹ * x * g)) θ) x).val =
-        ((θ x : Ol l) : Ql l) • ((gen R (g⁻¹ * x * g))⁻¹.val)ᵀ := by
-      ext i j
-      have : (tw (dual fun x => R (g⁻¹ * x * g)) θ x).val i j =
-          θ x * (R (g⁻¹ * x * g))⁻¹.val j i := Matrix.diagonal_mul _ _ i j
-      exact congrArg Subtype.val this
-    rw [t]
-    generalize gen R (g⁻¹ * x * g) = A at e
-    generalize gen R x = B at e
-    have e2 : ((θ x : Ol l) : Ql l) • A⁻¹.val = X.val * B.valᵀ * X⁻¹.val := by
-      have := congrArg (fun M => ((θ x : Ol l) : Ql l) • (A⁻¹.val * M * X⁻¹.val)) e
-      simp only [Matrix.mul_smul, Matrix.smul_mul, smul_smul, mul_comm _ (eps l x ^ (n - 1)), hθ,
-        one_smul, mul_assoc, Units.inv_mul_cancel_left, Units.mul_inv, mul_one] at this
-      rw [← this, mul_assoc]
-    rw [← Matrix.transpose_smul, e2]
-    simp [dual, Matrix.transpose_mul, mul_assoc]
-
 lemma twist_dual_diagonalRep {A : Type} [CommRing A] (χ : Fin n → G → Aˣ) (θ : G → Aˣ) :
     tw (dual (dg χ)) θ = dg fun j g => θ g * (χ j g)⁻¹ := by
   funext g; ext1
   change Matrix.diagonal _ * (Matrix.diagonal _)ᵀ = Matrix.diagonal _
   rw [Matrix.diagonal_transpose, Matrix.diagonal_mul_diagonal]; rfl
 
-lemma lattice' {R R' : Rep n (Ol l)} (e : Iso H (gen R) (gen R')) (i : Irr H (red R)) : Iso H R R' := by
-  rcases n.eq_zero_or_pos with rfl | h
-  · exact ⟨1, fun _ _ => Subsingleton.elim _ _⟩
-  · exact lattice h e i
-
 namespace LiftingRingHypotheses
 variable (Q : LiftingRingHypotheses D)
 include Q
-
-theorem same {F E₀ N : Fld} {P' : Ideal Zb} {R R' : Rep n (Ol l)} (fN : FiniteDimensional ℚ N)
-    (nN : IsGaloisOverRat₂ N) (le : F ⊔ E₀ ≤ N) (a : Adm F E₀ R) (a' : Adm F E₀ R')
-    (i : Irr (Gal (F ⊔ E₀)) (red R)) (i' : Irr (Gal (F ⊔ E₀)) (red R')) (s : Same F P P')
-    (h : simB D n l N P R R') : simB D n l N P' R R' := by
-  obtain ⟨g, hg, rfl⟩ := s
-  obtain ⟨θ, θ1, θ2⟩ := exists_theta (l := l) (n - 1)
-  have t := Q.connects_transport_of_structure g fN (fun x hx => ⟨mem_Dec_smul.1 hx.1, by simpa using nN g⁻¹ x hx.2⟩) h
-  have m : loc N (g • P) ≤ Gal (F ⊔ E₀) := loc_le.trans (Gal_anti le)
-  by_cases c : g ∈ Gal E₀
-  · exact Q.res fN le_rfl (((polar_iso a hg θ1).1 c).symm.mono m)
-      (((polar_iso a' hg θ1).1 c).symm.mono m) t
-  · exact Q.res fN le_rfl ((lattice' ((polar_iso a hg θ1).2 c) i).symm.mono m)
-      ((lattice' ((polar_iso a' hg θ1).2 c) i').symm.mono m) (Q.dual θ1 (θ2 _ _) t)
 
 theorem dgl_transport_data {N : Fld} (t : At l N P) (nN : IsGaloisOverRat₂ N) (g : G) {θ : G → (Ol l)ˣ} {c : ℕ}
     (θ1 : ∀ g, eps l g ^ c * ((θ g : Ol l) : Ql l) = 1)
@@ -571,134 +433,6 @@ lemma dgl_of_le (t : At l k P) (fd : FiniteDimensional ℚ k') (le : k ≤ k') (
   exact ⟨(Q.L.res n l k k' P _ _ t ⟨fd, t.2⟩ m r (r.mono m) (.refl _ _)).1 c, χ, x.mono m,
     (Q.L.res n l k k' P _ _ t ⟨fd, t.2⟩ m x (x.mono m) (.refl _ _)).1 y,
     Q.res fd m (.refl _ _) (.refl _ _) z⟩
-
-theorem pd_of_iso_over_extension (l41 : T.LatticesConnectOverExtension D) (le : k ≤ k') (fd : FiniteDimensional ℚ k')
-    (e : Iso (loc k' P) (gen ρ) (gen ρ')) (h : pd D n l k P ρ) : pd D n l k' P ρ' := by
-  obtain ⟨f, hP, hl, r, ⟨k₁, l₁, f₁, d⟩, w, w1, w2⟩ := h
-  have m : loc k' P ≤ loc k P := loc_mono le
-  have r' := isRep_iso (r.mono m) e
-  have f₂ := fd_sup f₁ fd
-  have m₂ : loc (k₁ ⊔ k') P ≤ loc k' P := loc_mono le_sup_right
-  have d₂ := Q.dgl_of_le ⟨f₁, hP, hl⟩ f₂ le_sup_left (r.mono (loc_mono l₁)) d
-  obtain ⟨k₃, l₃, f₃, s⟩ := l41 n l _ P ρ ρ' ⟨f₂, hP, hl⟩ (r.mono (m₂.trans m)) (r'.mono m₂)
-    (e.mono m₂) d₂.1
-  obtain ⟨c, χ, x, y, z⟩ := Q.dgl_of_le ⟨f₂, hP, hl⟩ f₃ l₃ (r.mono (m₂.trans m)) d₂
-  exact ⟨fd, hP, hl, r', ⟨k₃, le_sup_right.trans l₃, f₃, (Q.L.res n l k₃ k₃ P _ _ ⟨f₃, hP, hl⟩
-    ⟨f₃, hP, hl⟩ le_rfl s.2.2.1 s.2.2.2.1 (e.mono ((loc_mono l₃).trans m₂))).1 c, χ, x, y,
-    Q.trans hl (Q.symm s) z⟩, w, (Q.L.res n l k k' P _ _ ⟨f, hP, hl⟩ ⟨fd, hP, hl⟩ m r r' e).2 w w1, w2⟩
-
-theorem potDiagonalizable_of_simB (hl : (l : Zb) ∈ P) (h : simB D n l k P ρ ρ') (p : pd D n l k P ρ') :
-    pd D n l k P ρ := by
-  obtain ⟨f, hP, -, r', ⟨k₁, l₁, f₁, d⟩, w, w1, w2⟩ := p
-  have r := h.2.2.1
-  obtain ⟨-, -, ⟨k₂, l₂, f₂, c⟩, -, a, a1, a2, -⟩ := h.2.2.2.2.2 hl
-  have f₃ := fd_sup f₁ f₂
-  have m : loc (k₁ ⊔ k₂) P ≤ loc k P := loc_mono (l₁.trans le_sup_left)
-  obtain ⟨-, χ, x, y, z⟩ := Q.dgl_of_le ⟨f₁, hP, hl⟩ f₃ le_sup_left (r'.mono (loc_mono l₁)) d
-  have u := (Q.L.uniq n l k P _ w a ⟨f, hP, hl⟩ r' w1).1 a2
-  exact ⟨f, hP, hl, r, ⟨_, l₁.trans le_sup_left, f₃, (Q.L.res n l k₂ _ P _ _ ⟨f₂, hP, hl⟩ ⟨f₃, hP, hl⟩
-    (loc_mono le_sup_right) (r.mono (loc_mono l₂)) (r.mono m) (.refl _ _)).1 c, χ, x, y,
-    Q.trans hl (Q.res f₃ m (.refl _ _) (.refl _ _) h) z⟩, a, a1, fun j x => u j x ▸ w2 j x⟩
-
-theorem pd_of_same_place (l41 : T.LatticesConnectOverExtension D) {F E₀ : Fld} {P' : Ideal Zb} {R : Rep n (Ol l)} (hE : ImaginaryQuadratic E₀)
-    (a : Adm F E₀ R) (s : Same F P P') (h : pd D n l (F ⊔ E₀) P R) : pd D n l (F ⊔ E₀) P' R := by
-  obtain ⟨g, hg, rfl⟩ := s
-  obtain ⟨f, hP, hl, r, ⟨k₁, l₁, f₁, d⟩, w, w1, w2⟩ := h
-  obtain ⟨θ, θ1, θ2⟩ := exists_theta (l := l) (n - 1)
-  obtain ⟨N, fN, le, nN⟩ := exists_normal k₁
-  obtain ⟨c, d⟩ := Q.dgl_of_le ⟨f₁, hP, hl⟩ fN le (r.mono (loc_mono l₁)) d
-  obtain ⟨d1, d2⟩ := Q.dgl_transport_data ⟨fN, hP, hl⟩ nN g θ1 θ2 d
-  have hP' := smul_max g hP
-  have hl' := Same.nat (k := ⊥) ⟨g, Gal_bot g, rfl⟩ hl
-  have hs : ∀ x ∈ loc (F ⊔ E₀) (g • P), g⁻¹ * x * g ∈ loc (F ⊔ E₀) P := fun x hx =>
-    ⟨mem_Dec_smul.1 hx.1, mem_Gal_sup.2 ⟨mul_mem (mul_mem (inv_mem hg) (Gal_sup_le_left hx.2)) hg,
-      by simpa using hE.nml g⁻¹ x (Gal_sup_le_right hx.2)⟩⟩
-  have r' : IsRep (loc (F ⊔ E₀) (g • P)) fun x => R (g⁻¹ * x * g) := by
-    simpa [conjRep_one₂] using isRep_move r 1 hs
-  have m : loc N (g • P) ≤ loc (F ⊔ E₀) (g • P) := loc_mono (l₁.trans le)
-  have c' := (Q.L.move n l N N P g ⟨fN, hP, hl⟩ ⟨fN, hP', hl'⟩ fun x hx => ⟨mem_Dec_smul.1 hx.1,
-    by simpa using nN g⁻¹ x hx.2⟩).1 _ (r.mono (loc_mono (l₁.trans le))) c
-  obtain ⟨w', v1, v2⟩ := (Q.L.move n l _ _ P g ⟨f, hP, hl⟩ ⟨f, hP', hl'⟩ hs).2 w
-  by_cases e : g ∈ Gal E₀
-  · exact Q.pd_of_iso_over_extension l41 le_rfl f (((polar_iso a hg θ1).1 e).symm.gen.mono loc_le)
-      ⟨f, hP', hl', r', ⟨N, l₁.trans le, fN, c', d1⟩, w', v2 _ r w1, v1 w2⟩
-  · obtain ⟨w'', u1, u2⟩ := (Q.L.dual n l _ _ _ θ ⟨f, hP', hl'⟩ θ1).2 w'
-    exact Q.pd_of_iso_over_extension l41 le_rfl f (((polar_iso a hg θ1).2 e).symm.mono loc_le)
-      ⟨f, hP', hl', isRep_dual r' (θ2 _ _), ⟨N, l₁.trans le, fN,
-        (Q.L.dual n l N _ _ θ ⟨fN, hP', hl'⟩ θ1).1 _ (r'.mono m) c', d2⟩, w'',
-        u2 _ r' (v2 _ r w1), u1 (v1 w2)⟩
-
-omit Q in
-lemma exists_lam : ∃ lam : Multiset ℤ → Fin n → ℤ, ∀ s : Multiset ℤ, s.Nodup → s.card = n →
-    Antitone (lam s) ∧ (Finset.univ.val.map fun i : Fin n => lam s i + ((n : ℤ) - 1 - i.val)) = s := by
-  have : ∀ s : Multiset ℤ, ∃ lam : Fin n → ℤ, s.Nodup → s.card = n → Antitone lam ∧
-      (Finset.univ.val.map fun i : Fin n => lam i + ((n : ℤ) - 1 - i.val)) = s := fun s => by
-    by_cases h : s.Nodup ∧ s.card = n
-    · let e := Finset.orderEmbOfFin ⟨s, h.1⟩ h.2
-      have gap : ∀ (d : ℕ) (i j : Fin n), j.val = i.val + d → e i + d ≤ e j := fun d => by
-        induction d with
-        | zero => intro i j x; rw [Fin.ext x]; simp
-        | succ d ih =>
-          intro i j x
-          have a := ih i ⟨i.val + d, by omega⟩ rfl
-          have b : e ⟨i.val + d, by omega⟩ < e j := e.strictMono (by rw [Fin.lt_def]; simp; omega)
-          push_cast; omega
-      refine ⟨fun i => e i.rev - ((n : ℤ) - 1 - i.val), fun _ _ => ⟨fun i j x => ?_, ?_⟩⟩
-      · have x' := Fin.le_def.1 x
-        have := gap (j.val - i.val) j.rev i.rev (by simp only [Fin.val_rev]; omega)
-        push_cast [x'] at this
-        simp only; omega
-      · simp only [sub_add_cancel]
-        have := congrArg Finset.val (Finset.map_orderEmbOfFin_univ ⟨s, h.1⟩ h.2)
-        refine Eq.trans ?_ this
-        rw [Finset.map_val]
-        conv_rhs => rw [← Multiset.map_univ_val_equiv Fin.revPerm, Multiset.map_map]
-        rfl
-    · exact ⟨0, fun a b => (h ⟨a, b⟩).elim⟩
-  exact Classical.skolem.1 this
-
-theorem thorne : T.ThorneConnectsRelationAgrees D := by
-  intro n l _ k P ρ₁ ρ₂
-  constructor
-  · rintro ⟨fd, hP, r₁, r₂, X, -, E, R, ρ, fE, u, h1, h2⟩
-    have B := bridge Q.a l n E _ ρ₁ (cj X ρ₂) R ρ fE (Q.good fd hP) u
-    by_cases hl : (l : Zb) ∈ P
-    · obtain ⟨-, k', lam, I, le, f', dm, -, s₂, q, o⟩ := h2 hl
-      have dp : Dep k P (typeOf lam) := fun j j' a b c => by simp only [typeOf, dm.2 j j' a b c]
-      have ds := fun σ (r : IsRep (loc k P) σ) (s : D.ST k' P lam σ) =>
-        Q.L.desc n l k k' P σ _ ⟨fd, hP, hl⟩ ⟨f', hP, hl⟩ le r dp s.1 s.2
-      refine ⟨Q.res fd le_rfl (.refl _ _) (iso_conjRep₂ X ρ₂).symm (Q.of_conn ⟨fd, hP, hl⟩ le f'
-        (((B.2.2 _ I q).1 o).mono fun σ r s => ⟨ds σ r s, s.1⟩)), fun _ => ⟨_, ds _ r₂ s₂,
-          fun j x => ⟨Finset.univ.nodup.map fun a b e => ?_, by simp [typeOf]⟩⟩⟩
-      rcases le_total a b with c | c <;> have := dm.1 j x c <;> have := Fin.le_def.1 c <;>
-        exact Fin.ext (by omega)
-    · exact ⟨Q.of_conn' fd hP hl (B.2.1.1 (h1 hl)), fun z => (hl z).elim⟩
-  · rintro ⟨⟨fd, hP, r₁, r₂, h1, h2⟩, h3⟩
-    refine ⟨fd, hP, r₁, r₂, ?_⟩
-    by_cases hl : (l : Zb) ∈ P
-    · obtain ⟨X, e, -, -, h, d₁, d₂, k', le, f', E, R, ρ, I, fE, lE, u, q, o⟩ := h2 hl
-      obtain ⟨w, w1, w2⟩ := h3 hl
-      have t : At l k P := ⟨fd, hP, hl⟩
-      have t' : At l k' P := ⟨f', hP, hl⟩
-      have m : loc k' P ≤ loc k P := loc_mono le
-      have z := (Q.L.uniq n l k P _ w h t r₂ w1).1 d₂
-      obtain ⟨lam, hlam⟩ := exists_lam (n := n)
-      have ty : ∀ j, Induces j P → h j = typeOf (fun j => lam (w j)) j := fun j x =>
-        (z j x).symm.trans (hlam _ (w2 j x).1 (w2 j x).2).2.symm
-      have eq : ∀ σ, IsRep (loc k P) σ → (D.S k k' P h σ ↔ D.ST k' P (fun j => lam (w j)) σ) :=
-        fun σ r => ⟨fun s => ⟨s.2, (Q.L.uniq n l k' P σ h _ t' (r.mono m)
-          ((Q.L.res n l k k' P σ σ t t' m r (r.mono m) (.refl _ _)).2 h s.1)).2 ty⟩,
-          fun s => ⟨Q.L.desc n l k k' P σ h t t' le r (Q.L.dep n l k P _ h t r₁ d₁) s.1
-            ((Q.L.uniq n l k' P σ _ h t' (r.mono m) s.2).2 fun j x => (ty j x).symm), s.1⟩⟩
-      have c := ((bridge Q.a l n E _ ρ₁ (cj X ρ₂) R ρ fE (Q.good fd hP) u).2.2 _ I q).1 o
-      exact ⟨X, e, E, R, ρ, fE, u, fun z => (z hl).elim, fun _ => ⟨lE, k', _, I, le, f',
-        ⟨fun j x => (hlam _ (w2 j x).1 (w2 j x).2).1, fun j j' a b c => by
-          simp only [Q.L.dep n l k P _ w t r₂ w1 j j' a b c]⟩, (eq _ r₁).1 c.S₁,
-        (eq _ r₂).1 (Q.L.cj t c.rep₂ r₂ (iso_conjRep₂ X ρ₂).symm.gen le f' c.S₂),
-        ⟨q.red, q.tf, fun x σ p => (q.pts x σ p).trans (eq σ (Q.a.pt_lift fE u.1 p).1)⟩, o⟩⟩
-    · obtain ⟨X, e, E, R, ρ, fE, u, o⟩ := h1 hl
-      have B := bridge Q.a l n E _ ρ₁ (cj X ρ₂) R ρ fE (Q.good fd hP) u
-      exact ⟨X, e, E, R, ρ, fE, u, fun _ => B.2.1.2 (B.1.1 o), fun z => (hl z).elim⟩
 
 end LiftingRingHypotheses
 end LocalLiftingRing

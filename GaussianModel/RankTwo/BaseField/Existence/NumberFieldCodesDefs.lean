@@ -1,5 +1,8 @@
 import GaussianModel.RankTwo.BaseField.RayClass.Defs
-import GaussianModel.MaassForms.AdicConstants.LargeMatrices.Main
+import GaussianModel.MaassForms.AdicConstants.LargeMatrices.AllNumberFields
+import GaussianModel.MaassForms.AdicConstants.OneNumberField.Main
+import GaussianModel.MaassForms.AdicConstants.Completion.Defs
+import GaussianModel.Foundations.Motives.NumberFields.Main
 import GaussianModel.MaassForms.TwoLegs.Theta.Main
 
 noncomputable section

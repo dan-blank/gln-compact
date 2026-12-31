@@ -5,7 +5,7 @@ import Functoriality.SmallRank.Algebra.PatchingAlgebra.FullSupport
 import Functoriality.SmallRank.GaloisRepresentations.TameLiftingRings.LocalGaloisGroupStructure
 import Functoriality.SmallRank.GaloisRepresentations.Patching.PowerSeriesQuotients
 import Functoriality.SmallRank.Algebra.PatchingAlgebra.IrreducibleProducts
-import Functoriality.SmallRank.GroupTheory.Adequacy.PrimeToEllSpan
+import Functoriality.SmallRank.GaloisRepresentations.Adequacy.CocyclesModuloScalars
 section
 
 open Matrix Polynomial
@@ -202,11 +202,6 @@ def SmoothUnramifiedPoint : Prop := ∀ (l n : ℕ) [Fact l.Prime] (E : Cf l) (k
     ∀ (y : Pt R) (σ : Rep n (Ol l)), IsPt (loc k P) ρ (y : R.R →+* Ql l) σ → Unram k P σ → y ∈ V R I ∧
       ∀ φ, IsFrob k P φ → (∀ α β, (gen σ φ⁻¹).val.charpoly.IsRoot α → (gen σ φ⁻¹).val.charpoly.IsRoot β →
         α ≠ (TameTaylorWilesSystems.residueFieldCard₃ k P : Ql l) * β) → ∀ 𝔭 : Ideal R.R, 𝔭.IsPrime → y ∈ V R 𝔭 → I ≤ 𝔭
-def AdequateTensorInduced : Prop := ∀ (m c l : ℕ) [Fact l.Prime] (H₀ N : Subgroup G) (r : Rep m (kl l)) (u : Rep c (kl l)),
-  0 < m → 0 < c → IsHom H₀ r → IsHom H₀ u → (r '' H₀).Finite → Irr H₀ r → Adequate (r '' H₀) → N ≤ H₀ →
-  (∀ g ∈ N, r g = 1) → Irr N u →
-  (∃ U : Subgroup (GL (Fin c) (kl l)), Finite U ∧ ¬ l ∣ Nat.card U ∧ ∀ g ∈ H₀, u g ∈ U) →
-  Adequate (tn r u '' H₀) ∧ Irr H₀ (tn r u)
 def BfF : Prop := ∀ (l N : ℕ) (K : Fld), l.Prime → (∀ K', IsDefiniteUnitaryBaseField l N K → FieldTower₃ K K' → IsDefiniteUnitaryBaseField l N K') ∧
   (∀ N' ≤ N, IsDefiniteUnitaryBaseField l N K → IsDefiniteUnitaryBaseField l N' K) ∧ ∀ X : Fld, Fd K → FiniteDimensional ℚ X → GalOver (kp K) X →
     ∃ K', FieldTower₃ K K' ∧ LinearlyDisjointFromGalois (kp K) (kp K') X ∧ LinearlyDisjointFromGalois K K' X ∧ IsDefiniteUnitaryBaseField l N K' ∧
@@ -219,206 +214,7 @@ def Tow : Prop := ∀ (l n : ℕ) [Fact l.Prime] (K N : Fld) (R : Rep n (Ol l)) 
 def PotentiallyIwahoriLevel : Prop := ∀ (n : ℕ) (K : Fld) [NumberField K] (π : Cusp K (Fin n)), 0 < n → Fd K → π.Unitary →
   ∃ N : Fld, FiniteDimensional ℚ N ∧ ∀ (K' : Fld) [NumberField K'] (π' : Cusp K' (Fin n)), FieldTower₃ K K' → π'.Unitary →
     IsWeakBaseChangeOf π π' → ∀ P : Ideal Zb, P.IsMaximal → loc K' P ≤ Gal N → HasIwahoriFixedVector π' P
-def HarrisInducedUnramifiedExists : Prop := ∀ (l m e : ℕ) [Fact l.Prime] (b₀ : Bool) (K X : Fld) (ι : Ql l ≃+* ℂ)
-  (T : Finset (Ideal Zb)) (w : Bool → Fin (m ^ 1 * 1) → ℤ)
-  (v : Bool → Ideal Zb → Fin (m ^ 1 * 1) → (Qb →+* Ql l) → ℤ)
-  (ψ : Bool → Ideal Zb → Fin (m ^ 1 * 1) → G → (Ol l)ˣ), m.Prime → m ≠ 2 → l ≠ m → Fd K →
-  FiniteDimensional ℚ X → GalOver (kp K) X → GreenbergWilesCohomology.Reps (kp K) T →
-  (∀ P : Ideal Zb, P.IsMaximal → ((l : Zb) ∈ P ↔ ¬ GreenbergWilesCohomology.Out (kp K) T P)) →
-  (∀ P ∈ T, Spl K P) → (∀ b, (Finset.univ.val.map fun j => 2 * e - w b j) = Finset.univ.val.map (w b)) →
-  (∀ b, ∀ P ∈ T, ∀ τ, Induces τ P → (Finset.univ.val.map fun j => v b P j τ) = Finset.univ.val.map (w b)) →
-  (∀ b, ∀ P ∈ T, ∀ j, IsRep (loc K P) (c1 (ψ b P j)) ∧ PadicHodge.D.cris 1 l K P (c1 (ψ b P j)) ∧
-    (PadicHodge.D.dR 1 l K P (c1 (ψ b P j)) fun τ => {v b P j τ}) ∧
-    ∀ g ∈ Ine P ⊓ Gal K, red (c1 (ψ b P j)) g = red (c1 (ψ true P j)) g) →
-  ∃ (L M : Fld) (_ : NumberField M) (σ : Fin (m ^ 1 * 1) → G) (θ : Bool → G → (Ol l)ˣ)
-    (W : Bool → Rep (m ^ 1 * 1) (Ol l)) (χ : Bool → Cusp M (Fin 1)), FieldTower₃ K L ∧ LinearlyDisjointFromGalois (kp K) (kp L) X ∧
-    LinearlyDisjointFromGalois K L X ∧ LinearlyDisjointFromGalois K M X ∧ HarrisFields _ L M M L σ ∧ Step m L M ∧
-    (b₀ = false → ∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → loc K P ≤ Gal L) ∧
-    (b₀ = true → ∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → ∀ b, ∀ g ∈ loc L P, red (W b) g = 1) ∧
-    (∀ g ∈ Gal L, red (W false) g = red (W true) g) ∧ ∀ b, Fil L M M L σ ι e (w b) ∅ (θ b) (W b) (χ b) ∧
-      Irr (Gal L ⊓ Gal X) (red (W b)) ∧
-      (∃ U : Subgroup (GL (Fin (m ^ 1 * 1)) (kl l)), Finite U ∧ ¬ l ∣ Nat.card U ∧ ∀ g ∈ Gal L, red (W b) g ∈ U) ∧
-      ∀ P ∈ T, ∀ s ∈ Gal K, ∃ (α : Fin (m ^ 1 * 1) → G → (Ol l)ˣ)
-        (π : Equiv.Perm (Fin (m ^ 1 * 1))), (∀ g ∈ loc L (s • P), W b g = TensorProductLifting.dg α g) ∧
-        ∀ j, ∀ g ∈ Ine (s • P) ⊓ Gal L, α j g = ψ b P (π j) (s⁻¹ * g * s)
-def HarrisInducedPairExists : Prop := ∀ (l m e' : ℕ) [Fact l.Prime] (uB : Bool → ℕ) (K : Fld) (ι : Ql l ≃+* ℂ)
-  (rB : Bool → Rep m (Ol l)), m.Prime → m ≠ 2 → l ≠ m → Fd K → (∀ b, IsRep (Gal K) (rB b)) →
-  (∀ b, ∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → PadicHodge.D.cris m l K P (rB b) ∧
-    PadicHodge.D.dR m l K P (rB b) (hodgeTateArithProgression l m (uB b))) → (∀ b, Big K (red (rB b))) →
-  ∃ (L M : Fld) (_ : NumberField M) (σ : Fin (m ^ 1 * 1) → G) (θ : Bool → G → (Ol l)ˣ)
-    (W : Bool → Rep (m ^ 1 * 1) (Ol l)) (χ : Bool → Cusp M (Fin 1)) (T₁ : Finset (Ideal Zb)),
-    FieldTower₃ K L ∧ HarrisFields _ L M M L σ ∧ Step m L M ∧ (∀ g ∈ Gal L, red (W false) g = red (W true) g) ∧
-    (∀ b, Fil L M M L σ ι e' (mh1.centredTensorWeight m 1 (uB b) e') ∅ (θ b) (W b) (χ b) ∧ Irr (Gal M) (red (rB b)) ∧
-      ∀ b', Big L (red (tn (rB b) (W b')))) ∧
-    GreenbergWilesCohomology.Reps (kp L) T₁ ∧ (∀ P ∈ T₁, (l : Zb) ∈ P) ∧
-    (∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → ∃ P' ∈ T₁, Same (kp L) P' P) ∧
-    (∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → Spl L P) ∧
-    ∀ Q ∈ T₁, simB PadicHodge.D (m * (m ^ 1 * 1)) l L Q (tn (rB false) (W true)) (tn (rB true) (W false))
-def CyclicStepInduction : Prop := ∀ (l n c d e : ℕ) [Fact l.Prime] (L M : Fld) [NumberField L] [NumberField M] σ ι e' w θ
-  (W : Rep c (Ol l)) χ (A : Cusp L (Fin n)) (ρ : Rep n (Ol l)), HarrisFields c L M M L σ → Step d L M →
-  Fil L M M L σ ι e' w ∅ θ W χ → 0 < n → IsUnitaryConjSelfDual A → IsAttachedIntegerExponent A ι e ρ → (e + e' : ℤ) = hf (n * c) →
-  (∀ φ, multisetSumset (A.inf φ) (Finset.univ.val.map fun j => ((e' - w j : ℤ) : ℂ)) = apM (n * c) 1) →
-  (∀ P : Ideal Zb, P.IsMaximal → Sph A P) → Irr (Gal M) (gen ρ) → Irr (Gal L) (gen (tn ρ W)) →
-  ∃ B : Cusp L (Fin (n * c)), W0 B ∧ IsAttachedIntegerExponent B ι (hf (n * c)) (tn ρ W) ∧ ∀ P : Ideal Zb, P.IsMaximal → Sph B P
-def UninduceCyclicStep : Prop := ∀ (l n c d e : ℕ) [Fact l.Prime] (L M : Fld) [NumberField L] [NumberField M] σ ι e' w θ
-  (W : Rep c (Ol l)) χ (B : Cusp L (Fin (n * c))) (ρ : Rep n (Ol l)), HarrisFields c L M M L σ → Step d L M →
-  Fil L M M L σ ι e' w ∅ θ W χ → Odd n → (e + e' : ℤ) = hf (n * c) → W0 B → IsAttachedIntegerExponent B ι (hf (n * c)) (tn ρ W) →
-  IsRep (Gal L) ρ → UnrAe L ρ → Irr (Gal M) (gen ρ) →
-  ∃ Ψ : Cusp M (Fin n), IsUnitaryConjSelfDual Ψ ∧ IsAttachedIntegerExponent Ψ ι e ρ ∧ ∀ φ : Qb →+* ℂ,
-    multisetSumset (Ψ.inf (rsC M φ)) (Finset.univ.val.map fun j => ((e' - w j : ℤ) : ℂ)) = apM (n * c) 1
-def CrystallineWeightsPrimeRank : Prop := ∀ (l n : ℕ) [Fact l.Prime] (K : Fld) [NumberField K] ι (π : Cusp K (Fin n)) (r : Rep n (Ol l)),
-  n.Prime → n ≠ 2 → l ≠ n → IsDefiniteUnitaryBaseField l (n * n) K → IsUnitaryConjSelfDual π → HasArithmeticProgressionWeights π n → (∀ P : Ideal Zb, P.IsMaximal → Sph π P) →
-  IsAttachedIntegerExponent π ι (hf n) r → Big K (red r) → ∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P →
-    PadicHodge.D.cris n l K P r ∧ PadicHodge.D.dR n l K P r (hodgeTateArithProgression l n n)
-def HarrisStepPrimeRank : Prop := ∀ (l n : ℕ) [Fact l.Prime] (K : Fld) [NumberField K] ι (π : Cusp K (Fin n)) (r R : Rep n (Ol l)),
-  n.Prime → n ≠ 2 → l ≠ n → IsDefiniteUnitaryBaseField l (n * n) K → IsUnitaryConjSelfDual π → HasArithmeticProgressionWeights π n → (∀ P : Ideal Zb, P.IsMaximal → Sph π P) →
-  IsAttachedIntegerExponent π ι (hf n) r → Tgt K R r ∅ → Big K (red R) →
-  (∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → PadicHodge.D.cris n l K P R ∧ PadicHodge.D.dR n l K P R (eta l n)) →
-  ∃ (M : Fld) (_ : NumberField M) (A : Cusp M (Fin n)), FieldTower₃ K M ∧ Irr (Gal M) (red R) ∧ W0 A ∧ IsAttachedIntegerExponent A ι (hf n) R
 end T
-end AutomorphyLifting
-end
-end
-section
-
-open scoped Matrix Pointwise Classical
-open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial
-open AutomorphicRepresentationsGL (Cusp)
-
-noncomputable section
-namespace AutomorphyLifting
-open PolarisedDeformation
-def LiftG : Prop := ∀ (l n u : ℕ) [Fact l.Prime] (K : Fld) [NumberField K] (ι : Ql l ≃+* ℂ) (π : Cusp K (Fin n))
-  (r R : Rep n (Ol l)), Odd n → 1 < n → Odd u → ¬ l ∣ n * u → Fd K → IsUnitaryConjSelfDual π → π.IsRegularAlgebraic → IsAttachedIntegerExponent π ι (hf n) r → IsPolarisedLift K R r →
-  HasFiniteInertiaImageAwayFromEll K R → (∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → PadicHodge.D.IsPotentiallyCrystalline₂ K P R ∧ PadicHodge.D.dR n l K P R (hodgeTateArithProgression l n u)) →
-  ∃ π₁ : Cusp K (Fin n), IsUnitaryConjSelfDual π₁ ∧ HasArithmeticProgressionWeights π₁ u ∧ IsAttachedIntegerExponent π₁ ι (hf n) R
-def centredProductWeight (m u s e' : ℕ) (j : Fin (m * u)) : ℤ :=
-  (e' : ℤ) + s * (((finProdFinEquiv.symm j).1 : ℕ) - hf m) + (((finProdFinEquiv.symm j).2 : ℕ) - hf u)
-namespace T
-def AbelianExtensionOddDegreeExists : Prop := ∀ (l c : ℕ) [Fact l.Prime] (K X : Fld), Odd c → Fd K → FiniteDimensional ℚ X →
-  GalOver (kp K) X → ∃ (D : Set (Ideal Zb)) (M : Fld) (σ : Fin c → G), IsSplitPlaceSetAwayFromEll l K D ∧ D.Nonempty ∧
-    (∀ P ∈ D, (c : Zb) ∉ P ∧ Dec P ≤ Gal (K ⊔ X) ∧ ∀ j, ∃ g ∈ Ine P, (σ j)⁻¹ * g ∈ Gal M) ∧
-    LinearlyDisjointFromGalois K M X ∧ HarrisFields c K M M K σ ∧ (∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → loc K P ≤ Gal M) ∧
-    ∀ P : Ideal Zb, P.IsMaximal → P ∉ D → Ine P ⊓ Gal K ≤ Gal M
-def HarrisInducedUnramifiedOddRank : Prop := ∀ (l c e : ℕ) [Fact l.Prime] (b₀ : Bool) (K X : Fld) (ι : Ql l ≃+* ℂ)
-  (T : Finset (Ideal Zb)) (w : Bool → Fin c → ℤ)
-  (v : Bool → Ideal Zb → Fin c → (Qb →+* Ql l) → ℤ)
-  (ψ : Bool → Ideal Zb → Fin c → G → (Ol l)ˣ), Odd c → ¬ l ∣ c → Fd K →
-  FiniteDimensional ℚ X → GalOver (kp K) X → GreenbergWilesCohomology.Reps (kp K) T →
-  (∀ P : Ideal Zb, P.IsMaximal → ((l : Zb) ∈ P ↔ ¬ GreenbergWilesCohomology.Out (kp K) T P)) →
-  (∀ P ∈ T, Spl K P) → (∀ b, (Finset.univ.val.map fun j => 2 * e - w b j) = Finset.univ.val.map (w b)) →
-  (∀ b, ∀ P ∈ T, ∀ τ, Induces τ P → (Finset.univ.val.map fun j => v b P j τ) = Finset.univ.val.map (w b)) →
-  (∀ b, ∀ P ∈ T, ∀ j, IsRep (loc K P) (c1 (ψ b P j)) ∧ PadicHodge.D.cris 1 l K P (c1 (ψ b P j)) ∧
-    (PadicHodge.D.dR 1 l K P (c1 (ψ b P j)) fun τ => {v b P j τ}) ∧
-    ∀ g ∈ Ine P ⊓ Gal K, red (c1 (ψ b P j)) g = red (c1 (ψ true P j)) g) →
-  ∃ (L M : Fld) (_ : NumberField M) (σ : Fin c → G) (θ : Bool → G → (Ol l)ˣ)
-    (W : Bool → Rep c (Ol l)) (χ : Bool → Cusp M (Fin 1)), FieldTower₃ K L ∧ LinearlyDisjointFromGalois (kp K) (kp L) X ∧
-    LinearlyDisjointFromGalois K L X ∧ LinearlyDisjointFromGalois K M X ∧ HarrisFields _ L M M L σ ∧
-    (b₀ = false → ∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → loc K P ≤ Gal L) ∧
-    (b₀ = true → ∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → ∀ b, ∀ g ∈ loc L P, red (W b) g = 1) ∧
-    (∀ g ∈ Gal L, red (W false) g = red (W true) g) ∧ ∀ b, Fil L M M L σ ι e (w b) ∅ (θ b) (W b) (χ b) ∧
-      Irr (Gal L ⊓ Gal X) (red (W b)) ∧
-      (∃ U : Subgroup (GL (Fin c) (kl l)), Finite U ∧ ¬ l ∣ Nat.card U ∧ ∀ g ∈ Gal L, red (W b) g ∈ U) ∧
-      ∀ P ∈ T, ∀ s ∈ Gal K, ∃ (α : Fin c → G → (Ol l)ˣ)
-        (π : Equiv.Perm (Fin c)), (∀ g ∈ loc L (s • P), W b g = TensorProductLifting.dg α g) ∧
-        ∀ j, ∀ g ∈ Ine (s • P) ⊓ Gal L, α j g = ψ b P (π j) (s⁻¹ * g * s)
-def HarrisInducedPairOddRank : Prop := ∀ (l m u e' : ℕ) [Fact l.Prime] (uB : Bool → ℕ) (K : Fld) (ι : Ql l ≃+* ℂ)
-  (rB : Bool → Rep m (Ol l)), Odd m → Odd u → ¬ l ∣ m * u → Fd K → (∀ b, IsRep (Gal K) (rB b)) →
-  (∀ b, ∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → PadicHodge.D.cris m l K P (rB b) ∧
-    PadicHodge.D.dR m l K P (rB b) (hodgeTateArithProgression l m (uB b))) → (∀ b, Big K (red (rB b))) →
-  ∃ (L M : Fld) (_ : NumberField M) (σ : Fin (m * u) → G) (θ : Bool → G → (Ol l)ˣ)
-    (W : Bool → Rep (m * u) (Ol l)) (χ : Bool → Cusp M (Fin 1)) (T₁ : Finset (Ideal Zb)),
-    FieldTower₃ K L ∧ HarrisFields _ L M M L σ ∧ (∀ g ∈ Gal L, red (W false) g = red (W true) g) ∧
-    (∀ b, Fil L M M L σ ι e' (centredProductWeight m u (uB b) e') ∅ (θ b) (W b) (χ b) ∧ Irr (Gal M) (red (rB b)) ∧
-      ∀ b', Big L (red (tn (rB b) (W b')))) ∧
-    GreenbergWilesCohomology.Reps (kp L) T₁ ∧ (∀ P ∈ T₁, (l : Zb) ∈ P) ∧
-    (∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → ∃ P' ∈ T₁, Same (kp L) P' P) ∧
-    (∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → Spl L P) ∧
-    ∀ Q ∈ T₁, simB PadicHodge.D (m * (m * u)) l L Q (tn (rB false) (W true)) (tn (rB true) (W false))
-def OddAbelianInduction : Prop := ∀ (l n c e : ℕ) [Fact l.Prime] (L M : Fld) [NumberField L] [NumberField M] σ ι e' w θ
-  (W : Rep c (Ol l)) χ (A : Cusp L (Fin n)) (ρ : Rep n (Ol l)), HarrisFields c L M M L σ →
-  Fil L M M L σ ι e' w ∅ θ W χ → 0 < n → IsUnitaryConjSelfDual A → IsAttachedIntegerExponent A ι e ρ → (e + e' : ℤ) = hf (n * c) →
-  (∀ φ, multisetSumset (A.inf φ) (Finset.univ.val.map fun j => ((e' - w j : ℤ) : ℂ)) = apM (n * c) 1) →
-  (∀ P : Ideal Zb, P.IsMaximal → Sph A P) → Irr (Gal M) (gen ρ) → Irr (Gal L) (gen (tn ρ W)) →
-  ∃ B : Cusp L (Fin (n * c)), W0 B ∧ IsAttachedIntegerExponent B ι (hf (n * c)) (tn ρ W) ∧ ∀ P : Ideal Zb, P.IsMaximal → Sph B P
-def UninducingOddDegree : Prop := ∀ (l n c e : ℕ) [Fact l.Prime] (L M : Fld) [NumberField L] [NumberField M] σ ι e' w θ
-  (W : Rep c (Ol l)) χ (B : Cusp L (Fin (n * c))) (ρ : Rep n (Ol l)), HarrisFields c L M M L σ →
-  Fil L M M L σ ι e' w ∅ θ W χ → Odd n → (e + e' : ℤ) = hf (n * c) → W0 B → IsAttachedIntegerExponent B ι (hf (n * c)) (tn ρ W) →
-  IsRep (Gal L) ρ → UnrAe L ρ → Irr (Gal M) (gen ρ) →
-  ∃ Ψ : Cusp M (Fin n), IsUnitaryConjSelfDual Ψ ∧ IsAttachedIntegerExponent Ψ ι e ρ ∧ ∀ φ : Qb →+* ℂ,
-    multisetSumset (Ψ.inf (rsC M φ)) (Finset.univ.val.map fun j => ((e' - w j : ℤ) : ℂ)) = apM (n * c) 1
-def CrystallineExpectedWeightsOddRank : Prop := ∀ (l n s : ℕ) [Fact l.Prime] (K : Fld) [NumberField K] ι (π : Cusp K (Fin n)) (r : Rep n (Ol l)),
-  Odd n → 1 < n → Odd s → ¬ l ∣ s → IsDefiniteUnitaryBaseField l (n * s) K → IsUnitaryConjSelfDual π → HasArithmeticProgressionWeights π s → (∀ P : Ideal Zb, P.IsMaximal → Sph π P) →
-  IsAttachedIntegerExponent π ι (hf n) r → Big K (red r) → ∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P →
-    PadicHodge.D.cris n l K P r ∧ PadicHodge.D.dR n l K P r (hodgeTateArithProgression l n s)
-def HsG : Prop := ∀ (l n u : ℕ) [Fact l.Prime] (K : Fld) [NumberField K] ι (π : Cusp K (Fin n)) (r R : Rep n (Ol l)),
-  Odd n → 1 < n → Odd u → ¬ l ∣ n * u → IsDefiniteUnitaryBaseField l (n * (n * u)) K → IsUnitaryConjSelfDual π → HasArithmeticProgressionWeights π (n * u) →
-  (∀ P : Ideal Zb, P.IsMaximal → Sph π P) → IsAttachedIntegerExponent π ι (hf n) r → Tgt K R r ∅ → Big K (red R) →
-  (∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → PadicHodge.D.cris n l K P R ∧ PadicHodge.D.dR n l K P R (hodgeTateArithProgression l n u)) →
-  ∃ (M : Fld) (_ : NumberField M) (A : Cusp M (Fin n)), FieldTower₃ K M ∧ Irr (Gal M) (red R) ∧ IsUnitaryConjSelfDual A ∧ HasArithmeticProgressionWeights A u ∧
-    IsAttachedIntegerExponent A ι (hf n) R
-end T
-end AutomorphyLifting
-end
-end
-section
-
-open scoped Matrix Pointwise Classical Kronecker
-open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial
-open AutomorphicRepresentationsGL (Cusp Fixes Hecke)
-
-noncomputable section
-namespace AutomorphyLifting
-open PolarisedDeformation PolarisedDeformation.mh1
-
-lemma GaloisWeightFunction.map_pf1 {R : Type} [AddCommMonoid R] {m k : ℕ} (a : Fin m → R) (b : Fin k → R) :
-    (Finset.univ.val.map fun j : Fin (m * k) =>
-        a (finProdFinEquiv.symm j).1 + b (finProdFinEquiv.symm j).2) =
-      multisetSumset (Finset.univ.val.map a) (Finset.univ.val.map b) := by
-  rw [← Multiset.map_univ_val_equiv (finProdFinEquiv (m := m) (n := k)), Multiset.map_map]
-  simp only [Function.comp, Equiv.symm_apply_apply, multisetSumset, Multiset.bind_map]
-  rw [← Finset.univ_product_univ, Finset.product_val]
-  simp only [SProd.sprod, Multiset.product, Multiset.map_bind, Multiset.map_map, Function.comp]
-
-lemma GaloisWeightFunction.map_sub_centredProductWeight_eq {m u s e' : ℕ} (om : Odd m) (ou : Odd u) :
-    (Finset.univ.val.map fun j => 2 * (e' : ℤ) - centredProductWeight m u s e' j) = Finset.univ.val.map (centredProductWeight m u s e') := by
-  let ρ : Equiv.Perm (Fin (m * u)) := (finProdFinEquiv.symm).trans
-    ((Equiv.prodCongr Fin.revPerm Fin.revPerm).trans finProdFinEquiv)
-  conv_rhs => rw [← Multiset.map_univ_val_equiv ρ, Multiset.map_map]
-  refine Multiset.map_congr rfl fun j _ => ?_
-  have h1 := hf2 om
-  have h2 := hf2 ou
-  have a1 := (finProdFinEquiv.symm j).1.2
-  have a2 := (finProdFinEquiv.symm j).2.2
-  simp only [Function.comp, centredProductWeight, ρ, Equiv.trans_apply, Equiv.symm_apply_apply, Equiv.prodCongr_apply,
-    Prod.map, Fin.revPerm_apply, Fin.val_rev]
-  generalize hf m = x at *
-  generalize hf u = y at *
-  push_cast [Nat.cast_sub (show (finProdFinEquiv.symm j).1.val + 1 ≤ m by omega),
-    Nat.cast_sub (show (finProdFinEquiv.symm j).2.val + 1 ≤ u by omega)]
-  have e1 : (m : ℤ) = 2 * x + 1 := by linarith
-  have e2 : (u : ℤ) = 2 * y + 1 := by linarith
-  rw [e1, e2]
-  ring
-
-lemma GaloisWeightFunction.map_add_eq_map_centredProductWeight {l : ℕ} [Fact l.Prime] {m u s e' : ℕ} {a : Fin m → ℤ} {τ : Qb →+* Ql l}
-    (h : Finset.univ.val.map a = hodgeTateArithProgression l m s τ) :
-    (Finset.univ.val.map fun j : Fin (m * u) => a (finProdFinEquiv.symm j).1 +
-        (((e' : ℤ) - hf m) + (((finProdFinEquiv.symm j).2 : ℕ) - hf u))) =
-      Finset.univ.val.map (centredProductWeight m u s e') := by
-  have h' : Finset.univ.val.map a = Finset.univ.val.map fun i : Fin m => (hf m - s * hf m) + s * (i : ℕ) := by
-    rw [h, hodgeTateArithProgression, ← fin_map]
-  have e : (Finset.univ.val.map (centredProductWeight m u s e')) = Finset.univ.val.map fun j : Fin (m * u) =>
-      (fun i : Fin m => (hf m - s * hf m) + s * (i : ℕ)) (finProdFinEquiv.symm j).1 +
-        (fun i : Fin u => ((e' : ℤ) - hf m) + ((i : ℕ) - hf u)) (finProdFinEquiv.symm j).2 := by
-    refine Multiset.map_congr rfl fun j _ => ?_
-    simp only [centredProductWeight]
-    ring
-  rw [e]
-  refine (GaloisWeightFunction.map_pf1 a fun i : Fin u => ((e' : ℤ) - hf m) + ((i : ℕ) - hf u)).trans ?_
-  rw [h']
-  exact (GaloisWeightFunction.map_pf1 _ _).symm
-
 end AutomorphyLifting
 end
 end
@@ -604,16 +400,4 @@ section
 theorem AutomorphyLifting.T.suppV_of_copIrr (hI : PolarisedDeformation.C.CopIrr) : AutomorphyLifting.T.SuppV := AutomorphyLifting.TameSmoothPoint.suppV0 hI
 theorem AutomorphyLifting.T.smoothUnramifiedPoint_of_tameGalois (hTG : TameTaylorWilesSystems.T.TameGal) : AutomorphyLifting.T.SmoothUnramifiedPoint := AutomorphyLifting.TameSmoothPoint.smooth_point_of_tame_galois hTG
 
-end
-section
-
-open CharactersWithLocalConditions AutomorphyLiftingStatement
-
-namespace AutomorphyLifting.T
-theorem adT : AdequateTensorInduced := by
-  intro m c l _ H₀ N r u hm hc hr hu hf _ had hN h1 hI ⟨Uc, fU, oU, hUc⟩
-  have as : TameTaylorWilesSystems.IsAdequateSpanning (PolarisedDeformation.tn r u '' H₀) := AdequateSpanPrimeToEll.main hm hc H₀ N r u hr hu hf had hN h1 hI Uc fU oU hUc
-  obtain ⟨-, -, -, adequate₂, -⟩ := id as
-  exact ⟨adequate₂, TameTaylorWilesSystems.Ad.irr_of_as (r := PolarisedDeformation.tn r u) as⟩
-end AutomorphyLifting.T
 end

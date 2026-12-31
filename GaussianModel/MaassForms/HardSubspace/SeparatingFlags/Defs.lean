@@ -1,6 +1,9 @@
 import GaussianModel.MaassForms.HardSubspace.Scales.Defs
 import GaussianModel.MaassForms.HardSubspace.Conditioning.BiasFlagCovariance
-import GaussianModel.MaassForms.AdicConstants.LargeMatrices.Main
+import GaussianModel.MaassForms.AdicConstants.LargeMatrices.AllNumberFields
+import GaussianModel.MaassForms.AdicConstants.OneNumberField.Main
+import GaussianModel.MaassForms.AdicConstants.Completion.Defs
+import GaussianModel.Foundations.Motives.NumberFields.Main
 
 namespace Maass.HardSubspace₂.SeparatingFlags₂
 open GaussianFoundations Filter
@@ -19,8 +22,6 @@ structure Tests.Fits (r : Tests) (c b ε : ℝ) (y : GaussianFoundations.Flag (L
   mean : -ε ≤ y.mean
   semistable (Y : L.Sub Unit) : y.meanOn (Y.pow _) ≤ ε
   lowers (t : Fin r.J) : Lowers (r.g t) y (Real.log (2 * (t.1 + 1)))
-
-def NoExpanders (P : Class L) : Prop := ∃ c > (0 : ℝ), ∀ r : Tests, ∃ (b : ℝ) (y : GaussianFoundations.Flag (L.Sub (Bits r.n))), (∀ t, P (y t)) ∧ r.Fits c b 0 y
 
 class Lists : Prop where
   out : ∃ c > (0 : ℝ), ∃ (C : ℝ) (b : Tests → ℝ), ∀ (K : Type) [Field K] [NumberField K] (R : Finset Tests) (n : ℕ), ∀ ε > (0 : ℝ),

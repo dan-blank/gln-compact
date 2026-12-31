@@ -33,8 +33,6 @@ variable (x : Exact 𝔖 R n) (a : R →ₐ[𝔖.k] S)
   eq := by rw [← map_ϖ_σ, x.eq, Matrix.map_mul, map_slope]; rfl
   det := by simpa [AlgHom.map_det] using x.det.map (𝔖.map₀ a)
 
-theorem map_map (b : S →ₐ[𝔖.k] T) : (x.map a).map b = x.map (b.comp a) := rfl
-
 def display : 𝔖.Display R where
   U := x.U
   V := x.V

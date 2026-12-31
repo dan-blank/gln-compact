@@ -122,10 +122,5 @@ theorem sup (H : Lip θ C A) (H' : Lip θ C' A') (c : θ.IsCode A) (c' : θ.IsCo
   simp only [crossing, Lin.Sub.sup_eq_map]
   exact (locDist_map_le _ _ _ (mul_pos p q) _).trans (add_le_add (locDist_prod ..).le s)
 
-theorem of_near (H : ∀ ε > 0, ∃ A', Lip θ C A' ∧ ∀ z, dist (A z) (A' z) ≤ ε) : Lip θ C A := fun h p z =>
-  .of_most θ.measurableSet crossing_le_one fun δ d =>
-    have ⟨_, H, l⟩ := H _ (half_pos d)
-    ⟨_, crossing_nonneg, H h p z, .of_forall fun _ _ => (locDist_le_add ..).trans (add_le_add le_rfl ((add_le_add (l _) (l _)).trans (add_halves δ).le))⟩
-
 end Lip
 end GaussianFoundations.Integers.Symmetry

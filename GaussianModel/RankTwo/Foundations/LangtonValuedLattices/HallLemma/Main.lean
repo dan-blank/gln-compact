@@ -75,11 +75,4 @@ theorem exists_hall_family {ι : α → Type} [∀ a, Finite (ι a)] {X J : ∀ 
   obtain ⟨p, -, h⟩ := h a
   exact ⟨p, by sites, by rwa [len_product_unit ((smul_le_left inf_le_left).trans_within (w a))] at h⟩
 
-theorem IsPencil.exists_hall {X J : K.Mod ι} (p : IsPencil T S X J) (cR : R.Countable) (hi : r ≤ rk (span S)) (e : 0 < ε) (b : S ≲ ball 0 := by within)
-    (lo : 0 ≤ r := by positivity) : ∃ G Q Y, IsSection T Q S G r ∧ Disjoint R Q ∧ Lies Qᶜ X ∧ Lies Qᶜ J ∧ IsHallMin T S r X J Y ∧
-      r * len X Y + len (S • Y) J ≤ len (G • X) J + ε ∧ len (S • Y) (G • Y ⊔ J) ≤ ε := by
-  obtain ⟨G, Q, g, d, h⟩ := exists_hall_family (α := Unit) (fun _ => p.within) p.countable cR hi e p.on_sites fun _ => p.off
-  obtain ⟨x, j, h⟩ := h (); obtain ⟨Y, y⟩ := p.exists_isHallMin r
-  exact ⟨G, Q, Y, g, d, x, j, y, y.eq.trans_le h, y.len_le_of_general g.le g.rk_eq.le h g.on_sites⟩
-
 end RankTwoForms.ValuedField

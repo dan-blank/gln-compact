@@ -147,8 +147,6 @@ instance localField_charZero : CharZero (Fv F v) := charZero_of_injective_algebr
 theorem summable_residueCard_rpow_neg₂ {σ : ℝ} (hσ : 1 < σ) : Summable fun v : Pl F => qv v ^ (-σ) :=
   (DirichletSeriesPositivity.ideal_summable F hσ).comp_injective (i := fun v : Pl F => v.asIdeal)
     fun _ _ h => HeightOneSpectrum.ext h
-theorem summable_residueCard_rpow_neg_subtype (p : Pl F → Prop) {σ : ℝ} (hσ : 1 < σ) :
-    Summable fun v : {v // p v} => qv v.1 ^ (-σ) := (summable_residueCard_rpow_neg₂ hσ).subtype _
 theorem tendsto_residueCard_cofinite_atTop : Tendsto (qv : Pl F → ℝ) cofinite atTop := by
   have h := (summable_residueCard_rpow_neg₂ (F := F) one_lt_two).tendsto_cofinite_zero
   refine tendsto_atTop.2 fun b => ?_

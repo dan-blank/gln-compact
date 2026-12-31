@@ -14,10 +14,6 @@ variable {f : ℝ → ℂ} {σ : ℝ} {s : ℂ}
 
 theorem Fast.exp_mul' (h : Fast f) (s : ℂ) : Fast fun y : ℝ => exp (s * y) * f y := h.exp_mul (s • ofRealCLM.toLinearMap)
 
-theorem Fast.decays (h : Fast f) (σ : ℝ) : Decays f σ := by
-  obtain ⟨C, _, k⟩ := h.bound' |σ|
-  exact ⟨h.1, C, fun y => (k y).trans (by gcongr C * Real.exp ?_; simpa using le_abs_self (σ * y))⟩
-
 theorem Decays.add (h : Decays f σ) (c : ℝ) : Decays (fun y => f (y + c)) σ := by
   obtain ⟨_, C, k⟩ := h
   exact ⟨by fun_prop, C * Real.exp (-σ * c), fun y => (k _).trans_eq (by rw [mul_add, Real.exp_add]; ring)⟩

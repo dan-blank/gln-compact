@@ -14,7 +14,6 @@ noncomputable section
 namespace TotallyRealModularity.H.r
 variable {l : ℕ} [hl : Fact l.Prime] {ζ y y' y'' : ℕ → Qb}
 def zn (ζ : ℕ → Qb) (n : ℕ) (κ : ℤ_[l]) : Qb := ζ n ^ (toZModPow n κ).val
-lemma padicCyclotomic_mul (g h : G) : ez l (g * h) = ez l g * ez l h := map_mul (cyclotomicCharacter Qb l) g.toRingEquiv h.toRingEquiv
 def Sys (l : ℕ) (y : ℕ → Qb) : Prop := y 0 ≠ 0 ∧ ∀ n, y (n + 1) ^ l = y n
 lemma Sys.ne (s : Sys l y) (n : ℕ) : y n ≠ 0 := by
   induction n with
@@ -47,7 +46,6 @@ structure Good (ζ : ℕ → Qb) (D : Subgroup G) (P : Ideal Zb) (ψ : G → (Ol
 variable {D : Subgroup G} {D' : Subgroup D}
 def ot (t : D ⧸ D') : G := (t.out : D)
 lemma cosetRep_mem (t : D ⧸ D') : ot t ∈ D := t.out.2
-def ac (g : G) (t : D ⧸ D') : D ⧸ D' := if h : g ∈ D then (⟨g, h⟩ : D) • t else t
 end TotallyRealModularity.H.r
 end
 end

@@ -17,17 +17,7 @@ open LocalHarmonicAnalysis.StrongMultiplicityOne₂ (glL)
 section
 variable {K : Type} [Field K] [NumberField K]
 def cv (ν : Measure (ArchimedeanGL₃ K 2)) (a : ArchimedeanMatrixAlgebra₂ K 2 → ℂ) (φ : AdelicGLTwo₄ K → ℂ) (g : AdelicGLTwo₄ K) : ℂ := ∫ x, a (rI x) * φ (g * (x, 1)) ∂ν
-structure SmoothingInvariance (φ φ' : AdelicGLTwo₄ K → ℂ) : Prop where
-  fin : ∀ (v : Pl K) (ι : Type) [Fintype ι] (c : ι → ℂ) (g : ι → AutomorphicComparison.GLv (Fin 2) v),
-    ∑ i, c i • rt (finitePlaceEmbeddingGL v (g i)) φ = 0 → ∑ i, c i • rt (finitePlaceEmbeddingGL v (g i)) φ' = 0
-  kR : ∀ w, ∀ k ∈ UnitaryMaximalCompact ℝ (Fin 2), ∀ c : ℂ, (∀ g, φ (g * jR w k) = c * φ g) → ∀ g, φ' (g * jR w k) = c * φ' g
-  kC : ∀ w, ∀ k ∈ UnitaryMaximalCompact ℂ (Fin 2), ∀ c : ℂ, (∀ g, φ (g * jC w k) = c * φ g) → ∀ g, φ' (g * jC w k) = c * φ' g
-def InheritsInvariantEigenvalues {𝕜 : Type} [RCLike 𝕜] (j : G2 𝕜 →* AdelicGLTwo₄ K) (φ φ' : AdelicGLTwo₄ K → ℂ) : Prop :=
-  ∀ (ι : Type) [Fintype ι] (c : ι → ℂ) (X Y : ι → M2 𝕜) (lam : ℂ), AdInv c X Y → ContDiffTwoAlong j φ →
-    (∀ g, DD j c X Y φ g = lam * φ g) → ContDiffTwoAlong j φ' ∧ ∀ g, DD j c X Y φ' g = lam * φ' g
 end
-def Bump : Prop := ∀ (K : Type) [Field K] [NumberField K] (φ : AdelicGLTwo₄ K → ℂ), Continuous φ → φ ≠ 0 →
-  ∃ (ν : Measure (ArchimedeanGL₃ K 2)) (a : _), ν.IsHaarMeasure ∧ (glL (RP K) (CP K) 2).Test a ∧ cv ν a φ ≠ 0 ∧ SmoothingInvariance φ (cv ν a φ)
 end GT
 end
 end

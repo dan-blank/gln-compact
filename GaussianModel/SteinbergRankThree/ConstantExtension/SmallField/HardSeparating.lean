@@ -20,14 +20,6 @@ theorem separating_of_moved [Ranked L] [Ranked K] {P : Class L} {Q : Class K} (s
   obtain ⟨Y, y, e⟩ := f X x
   exact ⟨Y, y, by simpa only [e] using h⟩
 
-theorem separating_emb [Ranked L] [Ranked K] {P : Class L} (sep : Separating P) (e : Emb L K) : Separating (⊤ : Class K) :=
-  separating_of_moved sep fun X _ => ⟨e X, trivial, fun _ _ => moved_emb e X⟩
-
-theorem separating_lin [Tensor L] [Complete L] {F : SubField L} (sep : Separating F.toClass) : Separating (⊤ : Class F.lin) :=
-  separating_of_moved sep fun X x => by
-    obtain ⟨Y, rfl⟩ := F.exists_incl x
-    exact ⟨Y, trivial, fun _ _ g => (moved_emb F.incl.toEmb Y g).symm⟩
-
 end Constants.Small
 
 open Constants.Small

@@ -56,18 +56,6 @@ theorem expMean_eq_integral (M Y : K.Mod ι) (w : M ≋ Y := by within) : expMea
   · simp [expMean, n, expLaw_of_frk_eq_zero n w.2]
   · rw [expMean, vol_eq_mean M Y, mul_div_cancel_left₀ _ n]
 
-theorem vol_smul_smul (g : N ≋ I := by within) (y : M ≋ Y := by within) (h : Apart (N.prod I) (M.prod Y) := by sites) :
-    vol (N • M) (I • Y) = vol N I * frk M + frk N * vol M Y := by
-  rw [← vol_add_vol _ (I • M) _ ⟨g.1.smul .rfl, g.2.smul .rfl⟩ ⟨.smul .rfl y.1, .smul .rfl y.2⟩, g.freeRk_eq]
-  unfold vol
-  rw [len_smul_left N I M, len_smul_left I N M, len_smul_right I M Y, len_smul_right I Y M]; ring
-
-theorem expMean_smul (n : frk N ≠ 0) (m : frk M ≠ 0) (g : N ≋ I := by within) (y : M ≋ Y := by within) (h : Apart (N.prod I) (M.prod Y) := by sites) :
-    expMean (N • M) (I • Y) = expMean N I + expMean M Y := by rw [expMean, vol_smul_smul, fibreRank_smul N M, ← div_add_div _ _ n m]; rfl
-
-theorem expMean_mul (n : frk N ≠ 0) (m : frk N' ≠ 0) (g : N ≋ I := by within) (y : N' ≋ J := by within) (h : Apart (N.prod I) (N'.prod J) := by sites) :
-    expMean (N * N') (I * J) = expMean N I + expMean N' J := expMean_smul n m
-
 structure Concentrated (M Y : K.Mod ι) (m v : ℝ) : Prop where
   comm : M ≋ Y
   mgf (l : ℝ) : ∫ e, exp (l * (e - m)) ∂expLaw M Y ≤ exp (v * l ^ 2 / 2)
@@ -95,20 +83,10 @@ theorem of_conv {G H : K.Mod κ} (d : Concentrated N I m' v') (w : H ≋ G) (e :
   gcongr
   exacts [d.mgf l, c.mgf l]
 
-protected theorem smul (d : Concentrated N I m' v') (h : Apart (N.prod I) (M.prod Y) := by sites) : Concentrated (N • M) (I • Y) (m' + m) (v' + v) :=
-  c.of_conv d ⟨d.comm.1.smul c.comm.1, d.comm.2.smul c.comm.2⟩ (expLaw_smul d.comm.2 c.comm.2)
-
 theorem integral_le {f : ℝ → ℝ} (l C : ℝ) (n : ∀ e, 0 ≤ f e) (h : ∀ e, f e ≤ exp (C + l * (e - m))) : ∫ e, f e ∂expLaw M Y ≤ exp (C + v * l ^ 2 / 2) := by
   have := c.comm
   refine (integral_mono_of_nonneg (ae_of_all _ n) (integrable_expLaw M Y (f := fun e => exp (C + l * (e - m)))) (ae_of_all _ h)).trans ?_
   simp only [exp_add, integral_const_mul]; grw [c.mgf]
-
-private theorem tail {S : Set ℝ} (s : ℝ) (o : s ^ 2 = 1) (k : MeasurableSet S) (l : ∀ e ∈ S, x ≤ s * (e - m)) (h : 0 ≤ x) (p : 0 < v) :
-    (expLaw M Y).real S ≤ exp (-x ^ 2 / (2 * v)) := by
-  rw [← integral_indicator_one k]
-  refine (c.integral_le (x / v * s) (-(x / v * x)) (Set.indicator_nonneg (by simp)) fun e => Set.indicator_apply_le' (fun i => one_le_exp ?_)
-    fun _ => exp_nonneg _).trans_eq (by rw [mul_pow, o]; congr 1; field)
-  linear_combination x / v * l e i
 
 private theorem integral_posPart_le_gaussian (s : ℝ) (o : s ^ 2 = 1) (h : 0 ≤ x) (p : 0 < v) : ∫ e, max (s * (e - m) - x) 0 ∂expLaw M Y ≤ √v * exp (-x ^ 2 / (2 * v)) := by
   obtain ⟨r, q, rfl⟩ : ∃ r, 0 < r ∧ r ^ 2 = v := ⟨√v, by positivity, sq_sqrt p.le⟩
@@ -120,16 +98,6 @@ private theorem integral_posPart_le_gaussian (s : ℝ) (o : s ^ 2 = 1) (h : 0 �
   · rw [sqrt_sq q.le, mul_pow, o]
     calc _ = exp (log r + -x ^ 2 / (2 * r ^ 2) - 1 / 2) := by congr 1; field
       _ ≤ _ := by grw [sub_le_self _ one_half_pos.le, exp_add, exp_log q]
-
-theorem expProb_le (h : 0 ≤ x) (p : 0 < v := by positivity) : expProb M Y (m - x) ≤ exp (-x ^ 2 / (2 * v)) :=
-  expLaw_Iic M Y _ c.comm.2 ▸ c.tail (-1) (by simp) measurableSet_Iic (by grind) h p
-
-theorem gens_le (h : 0 ≤ x) (p : 0 < v := by positivity) : gens (twist (m + x) M) Y ≤ frk M * exp (-x ^ 2 / (2 * v)) := by
-  rw [gens_twist_eq]
-  obtain n | n := eq_or_ne (frk M) 0
-  · simp [n]
-  have := isProbabilityMeasure_expLaw n c.comm.2 c.comm.1
-  grw [← expLaw_Iic M Y _ c.comm.2, ← probReal_compl_eq_one_sub measurableSet_Iic, c.tail 1 (by simp) measurableSet_Iic.compl (by grind) h p]; simp
 
 theorem len_twist_sub_le (h : 0 ≤ x) (p : 0 < v := by positivity) : len Y (twist (m - x) M) ≤ frk M * (√v * exp (-x ^ 2 / (2 * v))) := by
   rw [len_twist_eq_mean M Y _ c.comm.2]
@@ -172,33 +140,12 @@ theorem finsetProd_target (h : Spaced F fun a => (N a).prod (sub (A a)) := by sp
     frk ((∏ a ∈ F, N a) ⊔ sub (F.sup A)) = ∏ a ∈ F, frk (N a ⊔ sub (A a)) :=
   Spaced.induction F h (by simp) fun a E n _ _ _ ih => by rw [Finset.prod_cons, Finset.prod_cons, Finset.sup_cons, fibreRank_mul_target, ih]
 
-theorem expMean_finsetProd (n : ∀ a ∈ F, frk (N a) ≠ 0) (w : ∀ a ∈ F, N a ≋ I a) (h : Spaced F fun a => (N a).prod (I a) := by spaced) :
-    expMean (∏ a ∈ F, N a) (∏ a ∈ F, I a) = ∑ a ∈ F, expMean (N a) (I a) :=
-  Spaced.induction F h (by simp [expMean]) fun a E _ m e _ ih => by
-    have := h.mono e
-    rw [Finset.prod_cons, Finset.prod_cons, Finset.sum_cons, expMean_mul (n a m) ?_ (w a m)
-      ⟨.finsetProd fun b k => (w b (e k)).1, .finsetProd fun b k => (w b (e k)).2⟩, ih]
-    rw [fibreRank_finsetProd]; exact Finset.prod_ne_zero_iff.2 fun b k => n b (e k)
-
 protected theorem Concentrated.finsetProd {m v : β → ℝ} (c : ∀ a ∈ F, Concentrated (N a ⊔ sub (A a)) (I a ⊔ sub (A a)) (m a) (v a))
     (h : Spaced F fun a => (I a).prod ((N a).prod (sub (A a))) := by spaced) :
     Concentrated ((∏ a ∈ F, N a) ⊔ sub (F.sup A)) ((∏ a ∈ F, I a) ⊔ sub (F.sup A)) (∑ a ∈ F, m a) (∑ a ∈ F, v a) :=
   Spaced.induction F h ⟨.refl _, by simp [expLaw_self]⟩ fun a E _ m _ _ ih => by
     simpa only [Finset.prod_cons, Finset.sum_cons, Finset.sup_cons] using (c a m).mul_target ih
 
-theorem concentrated_finsetProd (l : ∀ a ∈ F, I a ≤ N a ⊔ sub (A a)) (l' : ∀ a ∈ F, twist H (N a) ≤ I a ⊔ sub (A a))
-    (h : Spaced F fun a => (I a).prod ((N a).prod (sub (A a))) := by spaced) :
-    Concentrated ((∏ a ∈ F, N a) ⊔ sub (F.sup A)) ((∏ a ∈ F, I a) ⊔ sub (F.sup A)) (∑ a ∈ F, expMean (N a ⊔ sub (A a)) (I a ⊔ sub (A a))) (#F * (H ^ 2 / 4)) := by
-  simpa only [Finset.sum_const, nsmul_eq_mul, sub_zero] using
-    Concentrated.finsetProd (fun a m => concentrated_of_le (a := 0) (b := H) (by simpa using l a m) (by simpa using l' a m)) h
-
 end
-
-theorem concentrated_power {S T : Set Site} {g : β → Equiv.Perm Site} {H : ℝ} (c : Copies S T g) (F : Finset β) (l : I ≤ N ⊔ sub A) (l' : twist H N ≤ I ⊔ sub A)
-    (i : Lies T I := by sites) (n : Lies T N := by sites) (o : On T A := by sites) :
-    Concentrated ((∏ a ∈ F, move (g a) N) ⊔ sub (F.sup fun a => perm (g a) A)) ((∏ a ∈ F, move (g a) I) ⊔ sub (F.sup fun a => perm (g a) A))
-      (#F * expMean (N ⊔ sub A) (I ⊔ sub A)) (#F * (H ^ 2 / 4)) := by
-  simp only [← nsmul_eq_mul, ← Finset.sum_const]
-  exact .finsetProd fun a _ => by simpa using (concentrated_of_le (M := N ⊔ sub A) (Y := I ⊔ sub A) (a := 0) (b := H) (by simpa) (by simpa)).move (g a)
 
 end RankTwoForms.ValuedField

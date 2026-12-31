@@ -105,6 +105,4 @@ def ModularOfPotentiallyModular : Prop := AllD fun F _ good s =>
   ∀ (l : ℕ) [Fact l.Prime] ι (R : Rep 2 (Ol l)), HasIrreducibleReduction F s ι R → PotentialModularitySplitPlaces F good s → IsModularAtGoodPlaces F good s
 def ModularityTotallyRealSubfields : Prop := ∀ (F : Fld) [NumberField F] [IsTotallyReal F] (W : WeierstrassCurve F) [W.IsElliptic], IsModularRepresentationForm W
 def ModFOf : Prop := GoodModelsExist → Setup → Chain → ModularOfPotentiallyModular → ModularityTotallyRealSubfields
-def ModularityTotallyRealFields : Prop := ∀ (F : Type) [Field F] [NumberField F] [IsTotallyReal F] (W : WeierstrassCurve F) [W.IsElliptic], IsModularRepresentationForm W
-def ModTOf : Prop := RamanujanSelberg.Tr → RamanujanSelberg.Mod → GoodModelsExist → GTr → WeightTwoIffInfinitesimalCharacter → ModularityTotallyRealSubfields → ModularityTotallyRealFields
 end TotallyRealModularity

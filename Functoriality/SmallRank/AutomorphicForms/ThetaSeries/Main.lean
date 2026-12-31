@@ -113,6 +113,3 @@ theorem stTheta (hn : 1 ≤ n) : StTheta ψ M C := fun ΦR Φ hΦ => by
     refine this.trans ?_
     gcongr; linarith
 end SymplecticTransfer.AdelicThetaCover
-namespace SymplecticTransfer
-theorem tCov : CoverThetaObligation := fun _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ hn _ I => ⟨AdelicThetaCover.stCov hn I.eps, AdelicThetaCover.stTheta hn⟩
-end SymplecticTransfer

@@ -6,7 +6,6 @@ import Functoriality.SmallRank.RepresentationTheory.SchurFunctions.JacobiTrudi
 import Functoriality.SmallRank.PadicGroups.CasselmanShalika.IwahoriStatements
 import Functoriality.SmallRank.PadicGroups.CasselmanShalika.CharacterFormula
 import Functoriality.SmallRank.RepresentationTheory.ClassicalGroupCharacters.SymplecticWeylFormula
-import Functoriality.SmallRank.PadicGroups.CasselmanShalika.Main
 import Functoriality.SmallRank.PadicGroups.CasselmanShalika.HeckeRelationStatements
 import Functoriality.SmallRank.PadicGroups.CasselmanShalika.AdjacentPairDatum
 import Functoriality.SmallRank.PadicGroups.CasselmanShalika.WeylCharacterFormula

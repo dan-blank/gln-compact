@@ -117,11 +117,5 @@ theorem le_lenKer_of_le (i : Y ≤ M) (z : ∀ z, Y ≤ B z) (u : M ≲ᵤ B := 
   have k := (w.lenKer_le X B).trans i
   w.le_lenKer k (by simpa using w.lenShare_mono b (le_refl (w.lenKer X B))) (u.mono b)
 
-theorem twist_lenKer (t) (M : K.Mod ι) (B : P → K.Mod ι) (u : M ≲ᵤ B := by within_all) :
-    twist t (w.lenKer M B) = w.lenKer (twist t M) fun z => twist t (B z) := eq_of_forall_le_iff fun Y => by
-  obtain ⟨Y, rfl⟩ : ∃ X, twist t X = Y := ⟨twist (-t) Y, by simp⟩
-  rw [w.le_lenKer_iff, twist_le_twist_iff, twist_le_twist_iff, w.le_lenKer_iff]
-  exact and_congr_right fun _ => by rw [w.lenShare_twist t B Y]
-
 end Weight
 end RankTwoForms

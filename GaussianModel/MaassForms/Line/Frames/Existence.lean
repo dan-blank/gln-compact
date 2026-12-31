@@ -46,12 +46,6 @@ theorem size_pos (j : ℤ) (i) : 0 < (ℓ : ℝ) ^ j * σ.N i := mul_pos (radius
 
 theorem Density.nonneg (h : Density ℓ r d w) : 0 ≤ w := ge_of_tendsto' h fun _ => by positivity
 
-theorem Density.tsub {e} (h : Density ℓ r d w) (h' : Density ℓ r e W) : Density ℓ r (fun i => d i - e i) (max (w - W) 0) :=
-  ((Tendsto.sub h h').max tendsto_const_nhds).congr fun i => by
-    obtain l | l := le_total (d i) (e i)
-    · rw [max_eq_right (sub_nonpos.2 (by gcongr))]; simp [l]
-    · rw [max_eq_left (sub_nonneg.2 (by gcongr))]; simp [l, sub_div]
-
 theorem Density.le {e} (h : Density ℓ r d w) (h' : Density ℓ r e W) (l : w < W) : ∀ᶠ i in σ.𝒰, d i ≤ e i :=
   (h.eventually_lt h' l).mono fun i l => Nat.cast_le.1 ((div_le_div_iff_of_pos_right (size_pos _ i)).1 l.le)
 
@@ -91,11 +85,6 @@ theorem Vanishes.sup (h : P.Vanishes F g D x) (h' : P.Vanishes F g D' x) : P.Van
   rw [show g i • (D ⊔ D') = g i • D ⊔ g i • D' from rfl, orders_sup] at l
   exact (lt_max_iff.1 l).elim (h b s) (h' b s)
 
-theorem vanishes_of_near : Near (P.exact F g d D) x → P.Vanishes F g D x
-  | ⟨y, m, n⟩, C => (null_iff.1 n C).mono fun i n b s l => by
-    grw [← n, ← P.gauss_numerator_le, ← F.coeff_le_gauss _ _ s]
-    simp [pow_dvd_iff_taylor.1 (F.zeros_dvd_iff.1 (mem_multiples.1 (m i)).2 b) s l]
-
 theorem null_of_vanishes {κ} (Q : Poles ℓ r w κ) (h : Tendsto r σ.𝒰 atTop) (l : w < D.mass) (v : P.Vanishes F g D x)
     (deg : ∀ᶠ i in σ.𝒰, (P.numerator F i (x i)).degree < ((Q.order i).degree : ℕ))
     (e : ∀ i, ∃ c ≥ 0, ∀ b ∈ disc ℓ (r i), F.gauss b 0 (F.zeros (P.order i)) = c * F.gauss b 0 (F.zeros (Q.order i))) : Null x := by
@@ -115,67 +104,9 @@ theorem narrow (h : Tendsto r σ.𝒰 atTop) (g) : P.Narrow F g (fun i => (P.ord
 variable (h : IsLevel ℓ σ r) (p : 0 < W) (n : 𝒜.top R ≠ ⊥)
 include h p n
 
-theorem density_red {Y : σ → Submodule E E[X]} (l : ∀ᶠ i in σ.𝒰, Y i ≤ degreeLT E (P.order i).degree) :
-    Density ℓ r (fun i => finrank E (Y i)) (rk ((P.coords F R).red 𝒜 Y) / (rk (𝒜.top R) / W)) := by
-  rw [div_div_eq_mul_div]
-  refine (((𝒜.tendsto_sub R _).mul (P.tendsto_card h.tendsto)).div_const _).congr' ?_
-  filter_upwards [l, (P.tendsto_card h.tendsto).eventually_ne p.ne'] with i l z
-  rw [(Submodule.equivMapOfInjective _ (P.numerator_injective F i) _).finrank_eq, Submodule.map_comap_eq_self (P.range_numerator F i ▸ l)]
-  have := (div_ne_zero_iff.1 z).1; have := (rk_pos n).ne'
-  field_simp
-
 variable (t : Density ℓ r d w) (l : ∀ᶠ i in σ.𝒰, degreeLT E (d i) ≤ degreeLT E (P.order i).degree)
 include t l
 
-theorem rk_exact (g D) : rk (𝒜.sub R (P.exact F g d D)) = rk (𝒜.top R) / W * max (w - D.mass) 0 := by
-  have := P.density_red F 𝒜 R h p n (Y := fun i => multiples (F.zeros (orders (r i) (σ.N i) (g i • D))) (d i)) (l.mono fun _ => inf_le_of_left_le)
-  simp only [Fractions.finrank_multiples (F.zeros_ne_zero _), F.natDegree_zeros] at this
-  rw [← tendsto_nhds_unique this (t.tsub (tendsto_degree_orders_smul h.tendsto g D)), mul_div_cancel₀ _ (div_pos (rk_pos n) p).ne']; rfl
-
-theorem eq_exact (s : P.Narrow F g d w) {Q : Cond E ι} (c : IsCond Q) (v : ∀ x, Q x → P.Vanishes F g D x) (le : 𝒜.sub R (P.exact F g d D) ≤ 𝒜.ker R Q) :
-    𝒜.sub R (P.exact F g d D) = 𝒜.sub R (P.exact F g d 0) ⊓ 𝒜.ker R Q := by
-  have m (D) : 𝒜.sub R (P.exact F g d D) ≤ 𝒜.sub R (P.exact F g d 0) := red_mono 𝒜 (P.coords F R) (by simp)
-  have u := div_pos (rk_pos n) p
-  have q := P.rk_exact F 𝒜 R h p n t l g
-  generalize rk (𝒜.top R) / W = U at u q
-  refine eq_of_le_of_rk_le (le_inf (m D) le) (le_of_forall_pos_le_add fun ε e => ?_)
-  obtain ⟨ψ, a, b⟩ := D.exists_disjoint 0 (m := max (w - D.mass) 0 + ε / U) (by positivity)
-  obtain ⟨Z, lz, wz, ez⟩ := 𝒜.exists_sub_eq R c (P.exact F g d (ψ.about 0))
-  have z : 𝒜.sub R Z ≤ ⊥ := (𝒜.sub_le_ker R (P := Null) fun x mod m => s (ψ.about 0 ⊔ D)
-    (by rw [Divisor.sup_eq_add b, Divisor.mass_add, Divisor.mass_about]; linarith [le_max_left (w - D.mass) 0, div_pos e u]) x
-    (fun i => (mem_multiples.1 (lz i (m i))).1) ((P.vanishes_of_near F ⟨x, fun i => lz i (m i), by simp⟩).sup (v x (wz x mod m)))).trans_eq
-    (𝒜.ker_eq_bot R fun _ _ => id)
-  have x := rk_sup_add_inf (𝒜.sub R (P.exact F g d (ψ.about 0))) (𝒜.sub R (P.exact F g d 0) ⊓ 𝒜.ker R Q)
-  have y := rk_mono (sup_le (m (ψ.about 0)) (inf_le_left (b := 𝒜.ker R Q)))
-  rw [inf_left_comm, ← ez, le_bot_iff.1 z, inf_bot_eq, rk_bot, q, Divisor.mass_about, a] at x
-  rw [q, Divisor.mass_zero, sub_zero, max_eq_left t.nonneg] at y
-  rw [q]; nlinarith [le_max_left (w - (max (w - D.mass) 0 + ε / U)) 0, mul_div_cancel₀ ε u.ne']
-
-theorem exists_reduces (s : P.Narrow F g d w) : ∃ T, Reduces F 𝒜 (P.coords F R) r g d T ∧ T.width = w ∧ T.unit = rk (𝒜.top R) / W := by
-  have m {D D'} (l : D ≤ D') : 𝒜.sub R (P.exact F g d D') ≤ 𝒜.sub R (P.exact F g d D) :=
-    red_mono 𝒜 (P.coords F R) fun i => F.zeros_dvd_zeros.2 (orders_mono le_rfl fun _ => l _)
-  refine ⟨⟨fun D => 𝒜.sub R (P.exact F g d D), w, _, R.sites, div_pos (rk_pos n) p, R.sites.countable_toSet, fun _ => 𝒜.on_sub R _,
-    P.rk_exact F 𝒜 R h p n t l g, fun D D' => ?_⟩, ⟨by simpa only [range_numerator] using l, t, rfl, fun _ => rfl⟩, rfl, rfl⟩
-  have := P.eq_exact F 𝒜 R h p n t l s ((isCond_near (P.exact F g d D)).and (isCond_near (P.exact F g d D')))
-    fun x h => (P.vanishes_of_near F h.1).sup (P.vanishes_of_near F h.2)
-  rw [𝒜.ker_and R (isCond_near _) (isCond_near _), ker_near, ker_near] at this
-  exact (this (le_inf (m le_sup_left) (m le_sup_right))).trans (inf_eq_right.2 (inf_le_of_left_le (m bot_le)))
-
 end Poles
 
-namespace Poles
-variable (P : Poles ℓ r w ι)
-
-theorem vanishes_of_kills {D x} (n : Kills (P.jets F D) x) : P.Vanishes F 1 D x :=
-  fun C => (n C).mono fun i n => by rw [Pi.one_apply, one_smul]; exact P.small_of_laurent F n
-
-theorem exists_frame (h : IsLevel ℓ σ r) (p : 0 < w) (R : Chart ι) (n : 𝒜.top R ≠ ⊥) :
-    ∃ T, Reduces F 𝒜 (P.coords F R) r 1 (fun i => (P.order i).degree) T ∧ T.width = w ∧ ∀ D, T.K D = 𝒜.ker R (Kills (P.jets F D)) := by
-  obtain ⟨T, a, b, -⟩ := P.exists_reduces F 𝒜 R h p n (P.tendsto_degree h.tendsto) (by simp) (P.narrow F h.tendsto 1)
-  refine ⟨T, a, b, fun D => (a.K_eq D).trans ((P.eq_exact F 𝒜 R h p n (P.tendsto_degree h.tendsto) (by simp) (P.narrow F h.tendsto 1)
-    (isCond_kills (P.bounded_jets F D)) (fun _ => P.vanishes_of_kills F) (𝒜.sub_le_ker R fun x _ m => ?_)).trans (inf_eq_right.2 ?_))⟩
-  · exact Null.zero.congr (.of_forall fun i => ((P.jets_eq_zero F).2 (by simpa using (mem_multiples.1 (m i)).2)).symm)
-  · exact (𝒜.ker_le_iff R).2 fun Y _ => 𝒜.sub_mono R (.of_forall fun i x _ => mem_multiples.2 ⟨P.degree_numerator F i x, by simp⟩)
-
-end Poles
 end Maass.Line

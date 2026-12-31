@@ -23,13 +23,7 @@ theorem ordOp_null (n : NullMatrix a) : ordOp K R a = 0 := Bop.ext (ordMap_null 
 theorem ordOp_add (h : Ordinary a := by fun_prop) (k : Ordinary b := by fun_prop) : (ordOp K R fun i => a i + b i) = ordOp K R a + ordOp K R b :=
   Bop.ext (ordMap_add R h k)
 
-theorem ordOp_sub (h : Ordinary a := by fun_prop) (k : Ordinary b := by fun_prop) : (ordOp K R fun i => a i - b i) = ordOp K R a - ordOp K R b :=
-  Bop.ext (ordMap_sub R h k)
-
 @[simp] theorem ordOp_neg : (ordOp K R fun i => -a i) = -ordOp K R a := Bop.ext (ordMap_neg R)
-
-theorem ordOp_sum {α : Type*} {s : Finset α} {a : α → ∀ i, Matrix (ι i) (ι i) Cl} (h : ∀ j ∈ s, Ordinary (a j) := by intros; fun_prop) :
-    (ordOp K R fun i => ∑ j ∈ s, a j i) = ∑ j ∈ s, ordOp K R (a j) := Bop.ext (by simpa using ordMap_sum R h)
 
 theorem ordOp_mul [∀ i, Fintype (ι i)] (h : Ordinary a := by fun_prop) (k : Ordinary b := by fun_prop) :
     (ordOp K R fun i => a i * b i) = ordOp K R a * ordOp K R b := Bop.ext (ordMap_mul R h k)
@@ -40,52 +34,12 @@ theorem ordOp_mul [∀ i, Fintype (ι i)] (h : Ordinary a := by fun_prop) (k : O
 
 @[simp] theorem ordOp_unit : ordOp K (.unit σ) (fun _ => 1) = 1 := Bop.ext ordMap_unit
 
-variable {R} in
-theorem ordOp_eq_one : ordOp K R a = 1 ↔ ordMap K R a = 1 := Bop.ext_iff
-
 theorem on_ordOp (a) : (ordOp K R a).On R.sites := on_ordMap R a
 
 @[simp] theorem perm_ordOp (g : Equiv.Perm Site) (a) : g • ordOp K R a = ordOp K (R.move g) a := Bop.ext (perm_ordMap R g a)
 
-theorem commute_ordOp (d : Disjoint R.sites R'.sites) (a b) : Commute (ordOp K R a) (ordOp K R' b) := Bop.ext (commute_ordMap R R' d a b)
-
-theorem Bop.On.commute_ordOp {S} {x : Bop K} (h : x.On S) (d : Disjoint S R.sites) (a) : Commute x (ordOp K R a) := h.commute (on_ordOp R a) d
-
 theorem ordOp_kronecker (d) {b : ∀ i, Matrix (κ i) (κ i) Cl} (h : Ordinary a := by fun_prop) (k : Ordinary b := by fun_prop) :
     (ordOp K (R.tens R' d) fun i => a i ⊗ₖ b i) = ordOp K R a * ordOp K R' b := Bop.ext (ordMap_kronecker R R' d h k)
-
-theorem ordOp_reindex (e : ∀ i, κ i ≃ ι i) (a : ∀ i, Matrix (ι i) (ι i) Cl) :
-    (ordOp K (R.comap fun i => (e i).toEmbedding) fun i => (a i).submatrix (e i) (e i)) = ordOp K R a := Bop.ext (ordMap_reindex R e a)
-
-theorem ordOp_tens_comm (d) (a : ∀ i, Matrix (ι i × κ i) (ι i × κ i) Cl) :
-    (ordOp K (R'.tens R (.symm d)) fun i => (a i).submatrix .swap .swap) = ordOp K (R.tens R' d) a := Bop.ext (ordMap_tens_comm R R' d a)
-
-theorem ordOp_tens_assoc (R'' : Chart μ) (d₁ d₂ d₃ d₄) (a : ∀ i, Matrix (ι i × κ i × μ i) (ι i × κ i × μ i) Cl) :
-    (ordOp K ((R.tens R' d₁).tens R'' d₂) fun i => (a i).submatrix (Equiv.prodAssoc ..) (Equiv.prodAssoc ..)) = ordOp K (R.tens (R'.tens R'' d₃) d₄) a :=
-  Bop.ext (ordMap_tens_assoc ..)
-
-theorem ordOp_comap [∀ i, Fintype (ι i)] [∀ i, Fintype (κ i)] [∀ i, DecidableEq (ι i)] (e : ∀ i, κ i ↪ ι i) {a : ∀ i, Matrix (κ i) (κ i) Cl} (h : Ordinary a := by fun_prop) :
-    ordOp K (R.comap e) a = ordOp K R fun i => (Adic.incl Cl (e i) * a i * (Adic.incl Cl (e i))ᵀ :) := Bop.ext (ordMap_comap R e h)
-
-variable {R R'} in
-theorem ordOp_kronecker_one [∀ i, DecidableEq (κ i)] (o : ordMap K R' (fun _ => 1) = 1) (d) (h : Ordinary a := by fun_prop) :
-    (ordOp K (R.tens R' d) fun i => a i ⊗ₖ 1) = ordOp K R a := Bop.ext (ordMap_kronecker_one o d h)
-
-variable {R R'} in
-theorem ordOp_one_kronecker [∀ i, DecidableEq (κ i)] (o : ordMap K R' (fun _ => 1) = 1) (d) (h : Ordinary a := by fun_prop) :
-    (ordOp K (R'.tens R d) fun i => 1 ⊗ₖ a i) = ordOp K R a := Bop.ext (ordMap_one_kronecker o d h)
-
-theorem rank_ordOp [∀ i, Fintype (ι i)] [∀ i, DecidableEq (ι i)] (h : Ordinary a := by fun_prop) :
-    (ordOp K R a).rank = (ordOp K R fun _ => 1).rank * ordRank a := rk_ordMap R h
-
-theorem rank_ordOp_le [∀ i, Fintype (ι i)] (a) : (ordOp K R a).rank ≤ ordRank a := by
-  classical
-  by_cases h : Ordinary a
-  exacts [(rank_ordOp R h).trans_le (mul_le_of_le_one_left (ordRank_nonneg a) (Bop.rank_le_one _)), by simp [ordOp_of_not R h, ordRank_nonneg]]
-
-variable {R} in
-theorem rank_ordOp_of_one [∀ i, Fintype (ι i)] [∀ i, DecidableEq (ι i)] (o : ordMap K R (fun _ => 1) = 1) (h : Ordinary a := by fun_prop) :
-    (ordOp K R a).rank = ordRank a := rk_ordMap_of_one o h
 
 theorem norm_ordOp_le_of_forall (p : 0 ≤ r) (h : ∀ s > r, ∀ᶠ i in σ.𝒰, ∀ u v, ‖a i u v‖ ≤ s ^ σ.N i) : ‖ordOp K R a‖ ≤ r := by
   by_cases o : Ordinary a; swap; · simpa [ordOp_of_not R o]
@@ -97,20 +51,7 @@ theorem norm_ordOp_le_of_mul (p : 0 ≤ r) (C : ℝ) (h : ∀ᶠ i in σ.𝒰, �
     filter_upwards [h, σ.tendsto_N.eventually ((isLittleO_pow_pow_of_lt_left p l).const_mul_left C).eventuallyLE] with i h k u v
     exact (h u v).trans ((le_abs_self _).trans (k.trans_eq (abs_of_pos (pow_pos (p.trans_lt l) _))))
 
-theorem norm_ordOp_le (p : 0 ≤ r) (h : ∀ᶠ i in σ.𝒰, ∀ u v, ‖a i u v‖ ≤ r ^ σ.N i) : ‖ordOp K R a‖ ≤ r := norm_ordOp_le_of_mul R p 1 (by simpa)
-
 theorem norm_ordOp_le_one {C : ℝ} (h : ∀ᶠ i in σ.𝒰, ∀ u v, ‖a i u v‖ ≤ C) : ‖ordOp K R a‖ ≤ 1 := norm_ordOp_le_of_mul R zero_le_one C (by simpa)
-
-theorem exists_swap_charts [∀ i, Fintype (ι i)] [∀ i, DecidableEq (ι i)] {R R' : Chart ι} (o : ordMap K R (fun _ => 1) = 1) (o' : ordMap K R' (fun _ => 1) = 1)
-    (d : Disjoint R.sites R'.sites) : ∃ s : Bop K, s.On (R.sites ∪ R'.sites) ∧ ‖s‖ ≤ 1 ∧ s * s = 1 ∧ ∀ a, s * ordOp K R a = ordOp K R' a * s := by
-  let e i := Equiv.prodComm (ι i) (ι i)
-  refine ⟨ordOp K (R.tens R' d) fun i => submatrix 1 (e i) (Equiv.refl _), by simpa using on_ordOp (K := K) (R.tens R' d) _,
-    norm_ordOp_le_one (C := 1) _ (.of_forall fun i u v => ?_), ?_, fun a => ?_⟩
-  · rw [submatrix_apply, one_apply]; split_ifs <;> simp
-  · rw [← ordOp_mul _, ← ordOp_eq_one.2 (chart_one_tens o o' d)]; simp only [one_submatrix_mul]; rfl
-  by_cases h : Ordinary a; swap; · simp [ordOp_of_not _ h]
-  rw [← ordOp_kronecker_one o' d, ← ordOp_one_kronecker o d, ← ordOp_mul _, ← ordOp_mul _]
-  simp only [one_submatrix_mul, mul_submatrix_one]; congr; ext; exact mul_comm ..
 
 variable (K) in
 def scalarOp (c : σ → Cl) : Bop K := ordOp K (.unit σ) fun i => c i • 1

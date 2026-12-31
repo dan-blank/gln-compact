@@ -13,8 +13,6 @@ def column [Finite ι] (a : ι → Bop K) : K.Map Unit ι := (Lin.Map.ofMat (.pu
 
 def colSpan [Finite ι] (A : Submodule (Bop K)ᵐᵒᵖ (ι → Bop K)) : K.Sub ι := ⨆ a ∈ A, (column a).range
 
-def opSpan (A : Submodule (Bop K)ᵐᵒᵖ (Bop K)) : K.Sub Unit := ⨆ a ∈ A, (Bop.val a).range
-
 variable (K) in
 @[simps] def combine [Fintype ι] (x : ι → M) : (ι → Bop K) →ₗ[(Bop K)ᵐᵒᵖ] M where
   toFun a := ∑ i, op (a i) • x i
@@ -23,8 +21,6 @@ variable (K) in
 
 @[irreducible] def dim (A : Submodule (Bop K)ᵐᵒᵖ M) : ℝ≥0∞ :=
   ⨆ (n : ℕ) (x : Fin n → M) (_ : ∀ i, x i ∈ A), .ofReal (n - rk (colSpan (LinearMap.ker (combine K x))))
-
-def realModuleDim₂ (A : Submodule (Bop K)ᵐᵒᵖ M) : ℝ := (dim A).toReal
 
 def Almost (A B : Submodule (Bop K)ᵐᵒᵖ M) : Prop := dim (A.map B.mkQ) = 0
 

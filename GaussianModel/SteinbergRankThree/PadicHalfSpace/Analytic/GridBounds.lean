@@ -82,20 +82,4 @@ theorem exists_nodes : ∃ x : ℕ → Cl, (∀ j, ‖x j‖₊ ≤ 1) ∧ ∀ i
     exact ⟨t, l, (prod_eq_one_iff_of_le_one fun a m => nnnorm_sub_le_of_le l (h a m)).1 e⟩
   exact ⟨x, a, fun i j n => n.lt_or_gt.elim (fun l => by rw [← neg_sub, nnnorm_neg, b _ _ l]) (b _ _)⟩
 
-theorem nnnorm_natCast_inv {n : ℕ} (h : n ≠ 0) : ‖(n : Cl)‖₊⁻¹ = ℓ ^ padicValNat ℓ n := by
-  ext
-  rw [← map_natCast (algebraMap ℚ_[ℓ] Cl), nnnorm_algebraMap']
-  simp [Padic.norm_eq_zpow_neg_valuation (Nat.cast_ne_zero.2 h : (n : ℚ_[ℓ]) ≠ 0)]
-
-theorem prod_nat_nodes (i : ℕ) (h : i < k) : ∏ j ∈ (range k).erase i, ‖(i : Cl) - j‖₊⁻¹ ≤ ℓ ^ k := by
-  have f (n : ℕ) : ∏ j ∈ range n, ‖((j + 1 : ℕ) : Cl)‖₊⁻¹ ≤ ℓ ^ n := by
-    rw [prod_inv_distrib, ← nnnorm_prod, ← Nat.cast_prod, prod_range_add_one_eq_factorial, nnnorm_natCast_inv n.factorial_ne_zero]
-    exact pow_le_pow_right' one_lt_ell.le (padicValNat_factorial_le _ _)
-  rw [show (range k).erase i = range i ∪ Ico (i + 1) k by grind, prod_union (by simp [disjoint_left]; omega), prod_Ico_eq_prod_range,
-    ← prod_range_reflect]
-  refine le_trans (le_of_eq ?_) ((mul_le_mul' (f i) (f (k - (i + 1)))).trans ((pow_add ..).ge.trans (pow_le_pow_right' one_lt_ell.le (by omega))))
-  congr 1 <;> refine prod_congr rfl fun j m => ?_
-  · rw [← Nat.cast_sub (by omega), show i - (i - 1 - j) = j + 1 by grind]
-  · rw [← nnnorm_neg]; push_cast; ring_nf
-
 end SteinbergRankThree.Half

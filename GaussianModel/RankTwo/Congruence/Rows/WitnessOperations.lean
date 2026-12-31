@@ -29,14 +29,6 @@ def shift (t : ℝ) : Witness (twist t M) A I θ := { W with
   rw [← len_twist t (W.Z l) (W.without e l ⊔ _) ⟨e, le_sup_of_le_left le_sup_right⟩]
   simp only [without, Hom.map_sup, Hom.map_finsetSup, twist_sub, twist_comm t]; rfl
 
-def conj (g : Equiv.Perm Site) (m : move g M = M) (o : ∀ z, perm g (A z) = A z) : Witness M A I θ := { W with
-  Z l := move g (W.Z l)
-  le l := by simpa [m] using (move g).mono (W.le l)
-  copy l := g * W.copy l
-  lies l := by rw [Equiv.Perm.coe_mul, Set.image_comp, ← g.image_compl]; exact Lies.image (W.lies l) g
-  on_kernel l z := by rw [Equiv.Perm.coe_mul, Set.image_comp, ← g.image_compl]; exact o z ▸ On.image (W.on_kernel l z) g
-  lies_base l := by rw [Equiv.Perm.coe_mul, Set.image_comp, ← g.image_compl]; simpa only [m] using Lies.image (W.lies_base l) g }
-
 def mono (h : M ≤ M') (m : ∀ l, Lies (W.copy l '' W.sites)ᶜ M') : Witness M' A I θ :=
   { W with le l := (W.le l).trans ((twist _).mono h), lies_base := m }
 

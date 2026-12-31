@@ -157,7 +157,6 @@ theorem own (C : Core) : TensorProductIngredients :=
 theorem tensorPrimeRankInducedType_of_core (C : Core) (O : TensorProductIngredients) : TensorPrimeRankInducedType := tensorPrimeRankInducedType_of_hilbertNinety C.gl (w2' C O) (hilbertNinetyBaseFields_holds C O) O.tens O.ct
   (TensorLocalData.exactOf C.gl segment_irreducible_product_holds (segment_global_statement_of_inputs C.gl)) (sameType_of C.gl) (archimedean_jpss_data_exists_arch_factor_unique C.gl)
 theorem tensorCuspidalOfNoSelfTwist_of_core (C : Core) : TensorCuspidalOfNoSelfTwist := cuspQ_of_tenQ_of_quad2 C.gl fl (tensorPrimeRankInducedType_of_core C (own C)) (quadratic_step_prescribed_character places splitF)
-theorem final : Final := fun C => head' C (own C)
 theorem finalT1 (C : Core) : T1 := t1 C.gl fl (t1s C.gl (w2' C (own C)) (hilbertNinetyBaseFields_holds C (own C)) (tensor_product_spherical_at_finset C.gl) types (tensorCuspidalOfNoSelfTwist_of_core C)
   (strongMultiplicityOneNonunitary_holds C.gl) (TensorLocalData.exactOf C.gl segment_irreducible_product_holds (segment_global_statement_of_inputs C.gl)) (sameType_of C.gl) (archimedean_jpss_data_exists_arch_factor_unique C.gl)) (quadratic_descents_patch C.gl fl (strongMultiplicityOneNonunitary_holds C.gl))
 end AutomorphicTensorProduct

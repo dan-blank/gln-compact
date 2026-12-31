@@ -150,10 +150,6 @@ theorem Apart.prod_left (h : ∀ a ∈ s, Apart (I a) G) : Apart (∏ a ∈ s, I
   Finset.prod_induction I (Apart · G) (fun _ _ => .mul_left) .top_left h
 theorem Apart.prod_right (h : ∀ a ∈ s, Apart G (I a)) : Apart G (∏ a ∈ s, I a) := (prod_left fun a m => (h a m).symm).symm
 
-theorem prod_le_inf (s : Finset β) (I : β → L.Sheaf Unit) : ∏ a ∈ s, I a ≤ s.inf I := by
-  classical
-  exact Finset.le_inf fun a m => Finset.mul_prod_erase s I m ▸ (mul_le_inf ..).trans inf_le_left
-
 theorem prod_anti {t : Finset β} (h : s ⊆ t) : ∏ a ∈ t, I a ≤ ∏ a ∈ s, I a := by
   classical
   exact Finset.prod_sdiff (f := I) h ▸ (mul_le_inf ..).trans inf_le_right

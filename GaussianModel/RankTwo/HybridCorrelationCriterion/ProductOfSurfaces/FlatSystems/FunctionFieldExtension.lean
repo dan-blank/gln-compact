@@ -36,11 +36,6 @@ theorem spec (δ : PSpec (On Rᶜ : Class k) k') (c : R.Countable)
   exact (q.exists_mem (flat.map f') (On.indep (on_ultralimit (.of_forall fun n => o (r n) (oy n))) (SitedFieldEmbedding.on _ oA) d) (fieldOver_map m) (fieldOver_const _)).imp
     fun _ h => ⟨h.1, h.2.trans_lt l⟩
 
-theorem point {x : Point k k'} (e : x.comp f.toPoint = f'.toPoint) {Y : (FieldUltrapower 𝒰 k).Sub ι} (h : fieldOver F f Y) :
-    fieldOver F f' (x.upow 𝒰 Y) := by
-  obtain ⟨y, _, rfl⟩ := exists_ultralimit_eq Y
-  simpa using S.spec (f' := f') (x.toPSpec _) Set.countable_empty (fun _ o => On.inl (x.on o)) (fun {_ _ X} _ => congr($e X)) (by simp) h
-
 variable [IsRich E]
 
 theorem exists_flat_terms [Finite α] {y : α → I → k.Sub ι} (h : ∀ b, fieldOver F f (ulim 𝒰 (y b))) (e : 0 < ε) :

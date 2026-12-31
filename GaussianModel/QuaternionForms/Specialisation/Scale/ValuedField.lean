@@ -52,19 +52,12 @@ include h
 
 theorem v_nonneg (f : a ∈ z.finite) : 0 ≤ v a := (Scale.val_nonneg _ f).trans_eq (Scale.val_ofValued (φ := .id F) (h := h) a)
 
-theorem vanishes (n : rks 0 a = 0) : z.Vanishes a := z.isClosed_vanishes.closure_subset <| Metric.mem_closure_iff.2 fun _ p =>
-  (exists_of_rks_lt (n.trans_lt p)).imp fun b k => ⟨h k.1, dist_eq_norm a b ▸ k.2⟩
-
 theorem rank_le (a : F) : ‖z a‖ ≤ rks 0 a := by
   by_cases f : a ∈ z.finite
   · refine le_of_forall_gt fun _ l => ?_
     obtain ⟨b, p, l⟩ := exists_of_rks_lt l
     simpa [z.map_sub f (h p).1, (h p).2] using (z.rank_le _).trans_lt l
   · simp [z.junk f]
-
-theorem of_const (m : c ∈ consts F) (n : rks 0 (a - c) = 0) : a ∈ z.finite ∧ z a = z c := by
-  obtain ⟨f, e⟩ := h.vanishes n
-  exact ⟨by simpa using add_mem f (z.finite.const_mem m), by simpa [e] using z.map_add f (z.finite.const_mem m)⟩
 
 end Special.Centred
 

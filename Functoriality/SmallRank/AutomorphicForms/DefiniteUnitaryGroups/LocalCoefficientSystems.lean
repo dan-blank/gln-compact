@@ -72,14 +72,6 @@ theorem piHom_one {Γ J : Type} [Group Γ] [Fintype J] [DecidableEq J] {d : J �
 theorem nat_c (w : Pl k) (N : ℕ) : (N : 𝓞 k) ∈ (conjPlace k w).asIdeal ↔ (N : 𝓞 k) ∈ w.asIdeal := by
   simp [conjPlace, Ideal.mem_comap]
 
-include Z in
-theorem Setup.cen (w : Pl k) : Algebra.IsCentral (Ew k w) (LocalAlgebraAt B w) ∧
-    Module.finrank (Ew k w) (LocalAlgebraAt B w) = n ^ 2 := by
-  have := Z.D.central
-  refine ⟨⟨fun x hx => ?_⟩, by rw [Module.finrank_baseChange, Z.D.dim]⟩
-  obtain ⟨a, e⟩ := exists_eq_algebraMap_of_central_baseChange x fun y => ((Subalgebra.mem_center_iff.1 hx) y).symm
-  exact ⟨a, e.symm⟩
-
 variable {ι} {c : Coef B n C S l}
 end DefiniteUnitaryGroup
 end

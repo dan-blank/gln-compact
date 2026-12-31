@@ -58,9 +58,6 @@ theorem adeleCoords_both (a i) : adeleCoords b (both F a) i = both K (b.repr a.1
 
 @[fun_prop] theorem continuous_adeleCoords : Continuous (adeleCoords b) := (adeleCoords b).continuous
 
-theorem sum_adeleCoords (x) : ∑ i, adeleMap₃ (algebraMap K F) (adeleCoords b x i) * algebraMap F _ (b i) = x := by
-  rw [← adeleCoords_symm, ContinuousAddEquiv.symm_apply_apply]
-
 @[simp] theorem adeleCoords_algebraMap (a i) : adeleCoords b (algebraMap F _ a) i = algebraMap K _ (b.repr a i) := by
   rw [← both_self, adeleCoords_both, both_self]
 

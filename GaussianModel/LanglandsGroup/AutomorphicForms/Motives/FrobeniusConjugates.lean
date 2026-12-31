@@ -48,20 +48,4 @@ theorem eventually_matches (T : SlidingFunctions.Tower D Z) {π} (r : T.Realises
   refine eigen_congr fun l => (G.apply_pow j l).trans (.trans ?_ (G.apply_pow i l))
   rw [map_mul, map_mul, map_inv, conj_pow, mul_assoc, U.isMotive.isChar.mem_classes.2 (T.galois g) mem, inv_mul_cancel_right]
 
-theorem eventually_motive [Integers.Large L] [GaloisCurveConstruction.Saturated L] [HasReadings L] (s : GaloisCurveConstruction.Spread Θ D) {M : Cover Θ (.prod GalQ)} (t : TrueFrobenius M) :
-    ∀ᶠ K in covers Θ, ∀ ⦃q⦄, GaloisCurveConstruction.Restricts K.2 M q → ∃ w, U.HasWeight w ∧ ∃ H : Subgroup K.1, IsOpen (H : Set K.1) ∧ ∃ ρ : H →ₜ* _,
-      ∀ᶠ p in cofinite, ∃ θ, LanglandsGroupTheory.IsFrobenius K.2 p θ ∧ ∀ g : K.1, Matches U w ((Flow.snd GalQ).comp q.hom) ρ p (g * θ * g⁻¹) := by
-  obtain ⟨Θ', F, same, G, ext⟩ := exists_ground s t
-  obtain ⟨_, M', packets⟩ := G.finally_packets
-  filter_upwards [eventually_le_covers (same.symm.cover M')] with ⟨Y, K⟩ l q r
-  obtain ⟨E, e, gal⟩ := ext K r
-  obtain ⟨w, π, h⟩ := (packets _ E (e ▸ l)).theorems.one U
-  let T := G.tower E
-  refine ⟨w, h.weight, _, SlidingFunctions.Packets.isOpen_pre T k.fixingSubgroup_isOpen, π.comp (SlidingFunctions.Packets.colour T k), ?_⟩
-  have typical : ∀ᶠ x in likely Θ'.primes, T.θ x ∈ (same.cover K).act.periods x.2 ∧ T.InClass x.1 (T.θ x) :=
-    likely_of_ae (.of_forall fun p => (e ▸ E.period p).and (SlidingFunctions.Packets.ae_inClass T p))
-  filter_upwards [exists_of_likely (typical.and (likely_isFrobenius (same.cover K))), eventually_matches U T h] with p ⟨v, ⟨per, cls⟩, _, frob⟩ m
-  replace frob := frob _ per (T.pos_θ _)
-  exact ⟨_, ⟨frob.pos, frob.point⟩, fun g => gal ▸ m _ (SlidingFunctions.Packets.inClass_conj cls g)⟩
-
 end LanglandsGroupTheory.Motivic

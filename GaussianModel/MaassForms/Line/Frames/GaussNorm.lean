@@ -65,8 +65,6 @@ theorem gauss_sum_le {I : Type*} {s : Finset I} {h : I → E[X]} (p : 0 ≤ t) (
 
 @[simp] theorem gauss_smul (z : E) : F.gauss b j (z • h) = ‖z‖ * F.gauss b j h := by simp [smul_eq_C_mul]
 
-theorem gauss_taylor : F.gauss b j (taylor (F.pos c) h) = F.gauss (b + c) j h := by simp only [gauss_eq, taylor_taylor, map_add]
-
 @[simp] theorem gauss_X_sub_C (z : E) : F.gauss b j (X - C z) = max ((ℓ : ℝ) ^ j) ‖F.pos b - z‖ := by
   have e : taylor (F.pos b) (X - C z) = X + C (F.pos b - z) := by simp [add_sub_assoc]
   refine le_antisymm (F.gauss_le fun s => ?_) (max_le ?_ ?_)
@@ -79,12 +77,6 @@ theorem gauss_mono (l : j ≤ r) (d : b - c ∈ disc ℓ r) : F.gauss b j h ≤ 
   refine F.gauss_sum_le (by positivity) fun s _ => le_trans ?_ (F.le_gauss c r h s)
   rw [map_mul, map_pow, gauss_C, gauss_X_sub_C]
   gcongr; exact max_le (zpow_le_zpow_right₀ one_lt_prime.le l) (F.norm_pos_sub_le.2 d)
-
-theorem gauss_succ_le {d : ℕ} (l : h.natDegree ≤ d) : F.gauss b (j + 1) h ≤ ℓ ^ d * F.gauss b j h := F.gauss_le fun s => by
-  obtain q | q := le_or_gt s d
-  · grw [← F.le_gauss b j h s, ← pow_le_pow_right₀ one_lt_prime.le q, zpow_add_one₀ prime_pos.ne']
-    apply le_of_eq; ring
-  · rw [coeff_eq_zero_of_natDegree_lt (by simp; omega), norm_zero, zero_mul]; positivity
 
 theorem schwarz {s : ℕ} (e : ℕ) (q : j + e = r) (d : b - a ∈ disc ℓ j) (z : (X - C (F.pos a)) ^ s ∣ h) : (ℓ ^ e) ^ s * F.gauss b j h ≤ F.gauss b r h := by
   obtain ⟨g, rfl⟩ := z

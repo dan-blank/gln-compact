@@ -125,8 +125,6 @@ def Sec (ρ : Submodule ℂ (NormOneAdelicGL F S0 n → ℂ)) (du : Bool) (f : A
   (∀ u ∈ adelicUnipotentRadicalSp S0 (maximalParabolicWeight n n), ∀ x, f (nH C M u * x) = f x) ∧ ∀ x, ∃ φ ∈ ρ, ∀ a, f (mH C M a * x) =
     γH C M a * (abDet a ^ (((n : ℝ) + 1) / 2) : ℝ) * ex φ (if du then (starGL a.1, starGL a.2) else a)
 def fl (s : ℂ) (f : AdelicMetaplecticGroup C M → ℂ) (x : AdelicMetaplecticGroup C M) : ℂ := (AdelicIwasawaHeight (prH C M x) : ℂ) ^ s * f x
-def localFlatTwist {v : Pl F} {χ : AddChar (Fv F v) Circle} (N : Mp n v χ) (s : ℂ) (f : N.G → GL (Fin n) (Fv F v) → ℂ)
-    (x : N.G) : GL (Fin n) (Fv F v) → ℂ := (LocalIwasawaHeight (N.pr x) : ℂ) ^ s • f x
 def Wh (l : LeviMeasureData F S0 n) (f : AdelicMetaplecticGroup C M → ℂ) (x : AdelicMetaplecticGroup C M) : ℂ := WL ψ l (fun a => (γH C M a)⁻¹ * f (mH C M a * x)) 1
 def IsRepsP (Rp : Set (Sp n F)) : Prop := ∀ γ, ∃! r, r ∈ Rp ∧ ∃ a b, γ = mS a * nS b * r
 def eisT (ε f : AdelicMetaplecticGroup C M → ℂ) (x : AdelicMetaplecticGroup C M) (γ : Sp n F) : ℂ :=

@@ -30,18 +30,6 @@ theorem exists_comp_of_act_le {a : K.Map ι μ} {b : K.Map κ μ} (h : a.act (ba
   obtain ⟨c, i, r⟩ := exists_integral_section (b.graph.relSymm.relComp a.graph) fun x m => by simpa using (mem_act _).1 (h ((mem_act _).2 ⟨x, m, rfl⟩))
   exact ⟨c, i, Lin.Map.ext (by simpa using r)⟩
 
-theorem exists_comp_of_preact_le {a : K.Map μ ι} {b : K.Map μ κ} (h : b.submodulePreimage (ball 0) ≤ a.submodulePreimage (ball 0)) :
-    ∃ c : K.Map κ ι, c.act (ball 0) ≤ ball 0 ∧ c.comp b = a := by
-  obtain ⟨e, -, f, i⟩ := exists_proj_act (ball 0) b.range
-  obtain ⟨c, i, r⟩ := exists_integral_section (a.graph.relComp (b.graph.relSymm.relComp e.graph)) fun y m => by
-    obtain ⟨m, k⟩ := i.le ((mem_act _).2 ⟨y, m, rfl⟩)
-    obtain ⟨x, k⟩ : ∃ x, sub.onMap b x = sub.onMap e y := by simpa using k
-    exact ⟨_, (mem_preact _).1 (h ((mem_preact _).2 (k ▸ m))), by simpa using ⟨x, k, rfl⟩⟩
-  refine ⟨c, i, Lin.Map.ext fun x => ?_⟩
-  obtain ⟨y, k, r⟩ : ∃ y, b y = b x ∧ a y = c (b x) := by simpa [f] using r (b x)
-  have l : b.ker ≤ a.ker := by simpa using core.mono h
-  simpa [sub_eq_zero, r] using @l (y - x) (by simp [k])
-
 namespace Bop
 
 theorem exists_lattice (M : K.Mod Unit) (w : M ≲ ball 0 := by within) : ∃ a : Bop K, a.lattice = M := by
@@ -53,22 +41,6 @@ theorem exists_lattice_off (c : S.Countable) {M : K.Mod Unit} (m : Lies Sᶜ M) 
   obtain ⟨⟨a, e⟩, T, s, c', m⟩ := And.intro (exists_lattice M) (Lies.exists_countable m)
   obtain ⟨g, V, f, -, -, d, o⟩ := exists_perm_fresh c' c (val a).graph
   exact ⟨g • a, by rw [Bop.On, val_perm, ← Hom.map_graph]; sites, by rw [lattice_perm, e, Lies.fixed m f]⟩
-
-theorem exists_near (f : K.Map Unit Unit) {ε : ℝ} (p : 0 < ε) : ∃ a : Bop K, rk (val a - f).range ≤ ε := by
-  obtain ⟨t, l⟩ := ((tendsto_lead_atTop (f.submodulePreimage (ball 0))).eventually_const_lt (u := 1 - ε) (by simpa)).exists
-  obtain ⟨A, h, r⟩ := exists_lat_le_lead t (f.submodulePreimage (ball 0))
-  obtain ⟨e, -, i, k⟩ := exists_proj_act (ball 0) A
-  refine ⟨mk (f * e) ⟨-t, ?_⟩, ?_⟩
-  · rw [← act_le_iff, act_twist, twist_le_iff] at h; simpa [Divisible, k, lat, inf_comm] using h
-  have : rk A ≤ rk (f * e - f).ker := rk_mono fun x m => by simp [i x m]
-  have s := (f * e - f).rk_ker_add_range
-  rw [← r, red.rk_eq] at l; rw [Nat.card_unique, Nat.cast_one] at s; rw [val_mk]; linarith
-
-theorem exists_near_off (c : S.Countable) {f : K.Map Unit Unit} (o : On Sᶜ f.graph) {ε : ℝ} (p : 0 < ε) : ∃ a : Bop K, a.On Sᶜ ∧ rk (val a - f).range ≤ ε := by
-  obtain ⟨a, l⟩ := exists_near f p
-  obtain ⟨g, e, o⟩ := Maass.exists_perm_off c o (val a).graph
-  rw [Hom.map_graph] at e o; rw [← (perm g).rk_eq] at l
-  exact ⟨g • a, o, by simpa [Lin.Map.graph_injective e] using l⟩
 
 variable [Datum] {a b : Bop K}
 
@@ -88,28 +60,6 @@ theorem lattice_le_iff : a.lattice ≤ b.lattice ↔ ∃ c : Bop K, ‖c‖ ≤ 
   refine ⟨fun h => ?_, fun ⟨_, l, e⟩ => e ▸ lattice_mul_le b l⟩
   obtain ⟨c, i, e⟩ := exists_comp_of_act_le h
   exact ⟨mk c ⟨0, i⟩, norm_le_one_iff.2 i, ext e.symm⟩
-
-theorem lattice_le_sup₂_iff {b' : Bop K} : a.lattice ≤ b.lattice ⊔ b'.lattice ↔ ∃ c c' : Bop K, ‖c‖ ≤ 1 ∧ ‖c'‖ ≤ 1 ∧ a = b * c + b' * c' := by
-  refine ⟨fun h => ?_, fun ⟨_, _, l, l', e⟩ => e ▸ (lattice_add_le ..).trans (sup_le_sup (lattice_mul_le b l) (lattice_mul_le b' l'))⟩
-  obtain ⟨c, i, e⟩ := exists_comp_of_act_le (a := val a) (b := (val b).copair (val b')) <| h.trans <| sup_le
-    (by grw [← map_ball_le .inl, ← act_ofMat, ← act_comp]; exact (congrArg (Lin.Map.act · _) (by ext; simp)).le)
-    (by grw [← map_ball_le .inr, ← act_ofMat, ← act_comp]; exact (congrArg (Lin.Map.act · _) (by ext; simp)).le)
-  have k (m : Mat (Unit ⊕ Unit) Unit) : Divisible 0 ((Lin.Map.ofMat m).comp c) := by simpa [Divisible] using map_le_ball m i
-  exact ⟨mk _ ⟨0, k .fst⟩, mk _ ⟨0, k .snd⟩, norm_le_one_iff.2 (k _), norm_le_one_iff.2 (k _), by ext; simp [← e]⟩
-
-theorem lattice_le_sup_iff {s : Finset α} {b : α → Bop K} :
-    (a.lattice ≤ s.sup fun j => (b j).lattice) ↔ ∃ c : α → Bop K, (∀ j, ‖c j‖ ≤ 1) ∧ a = ∑ j ∈ s, b j * c j := by
-  classical
-  refine ⟨fun h => ?_, fun ⟨_, l, e⟩ => e ▸ (lattice_sum_le ..).trans (Finset.sup_mono_fun fun j _ => lattice_mul_le _ (l j))⟩
-  induction s using Finset.cons_induction generalizing a with
-  | empty => exact ⟨0, by simpa using norm_le_of_lattice_le (a := a) (b := 0) (by simpa using h)⟩
-  | cons j s n k =>
-    obtain ⟨m, e⟩ := exists_lattice (s.sup fun j => (b j).lattice) (by simp [lattice_within])
-    rw [Finset.sup_cons, ← e] at h
-    obtain ⟨⟨x, y, l, l', rfl⟩, c, i, rfl⟩ := And.intro (lattice_le_sup₂_iff.1 h) (k e.le)
-    refine ⟨fun k => if k = j then x else c k * y, fun k => ?_, ?_⟩
-    · beta_reduce; split_ifs; exacts [l, by simpa using norm_mul_le_of_le (i k) l']
-    · simp only [Finset.sum_cons, ite_true, Finset.sum_mul]; congr! 2 with k m; simp [ne_of_mem_of_not_mem m n, mul_assoc]
 
 end Bop
 end SteinbergRankThree

@@ -92,12 +92,6 @@ theorem exists_eq_algebraMap {x : Alg R} (h : ∀ d, of R d * x = x * of R d) : 
   rw [algebraMap_inv_mul 3, map_one] at o
   exact ⟨_, ((e x).trans (by simp only [mul_assoc, ← h]; simp only [← mul_assoc, ← Finset.sum_mul, ← o, one_mul])).symm⟩
 
-theorem exists_eq_reducedTrace (f : Alg R →ₗ[R] R) : ∃ c, ∀ x, f x = trd (c * x) := by
-  choose c h using exists_repr_eq
-  refine ⟨∑ i, f (basis R i) • of R (c i), fun x => ?_⟩
-  conv_lhs => rw [← (basis R).sum_repr x, map_sum]
-  simp [Finset.sum_mul, h, reducedTrace_comm x, mul_comm]
-
 @[simp] theorem finrank_eq : finrank K (Alg K) = 9 := by simp [finrank_eq_card_basis (basis K)]
 
 instance instNontrivial [Nontrivial R] : Nontrivial (Alg R) := (basis R).repr.toEquiv.nontrivial

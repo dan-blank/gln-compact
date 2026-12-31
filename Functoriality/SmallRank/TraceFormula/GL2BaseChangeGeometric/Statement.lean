@@ -22,29 +22,12 @@ def IsSchwartzBruhatWithBounds (L m N : ℕ) (M : ℝ) (Φ : AdelicRowVector K �
   ∀ i ≤ m, ∀ a b, ‖iteratedFDeriv ℝ i (fun a => Φ (jn a b)) a‖ ≤ M * (1 + ‖a‖) ^ (-(N : ℝ))
 instance (priority := high) measurableSpace_localGL (n : ℕ) : MeasurableSpace (GLv (Fin n) v) := borel _
 instance borelSpace_localGL (n : ℕ) : BorelSpace (GLv (Fin n) v) := ⟨rfl⟩
-def redL (C : UnitaryIdeleCharacterPair K) (F : YL v k → ℂ) (p : X (Fv K v) k) : ℂ := if h : (mt p).det ≠ 0 then
-  ∫ B, F (GeneralLinearGroup.mkOfDetNeZero _ h * B, B, rw p, (B⁻¹).val *ᵥ cl p) *
-    (C.χ₂ (localIdeleEmbedding₂ v (GeneralLinearGroup.det B)) * √‖B.val.det‖ : ℂ)⁻¹ ∂SymplecticTransfer.normalizedHaar _ (SymplecticTransfer.IntegralGLSubgroup v (Fin k)) else 0
 instance yT0 : TopologicalSpace (G K k × AdelicRowVector K (Fin k) × AdelicRowVector K (Fin k)) := instTopologicalSpaceProd
 instance yT : TopologicalSpace (Y (G K k) (AdelicRowVector K (Fin k))) := instTopologicalSpaceProd
 def Fam (S' : Finset (Pl K)) (F : Y (G K k) (AdelicRowVector K (Fin k)) → ℂ) : Prop := Continuous F ∧ ∃ (Ψ : G K k → X (AdeleRingProduct K) k → ℂ) (Ω : Set (G K k)) (L : ℕ),
   IsCompact Ω ∧ 0 < L ∧ Continuous (Function.uncurry Ψ) ∧ (∀ B ∉ Ω, Ψ B = 0) ∧ (∀ m N, ∃ M, ∀ B, IsSchwartzBruhatWithBounds L m N M (Ψ B)) ∧
   ∀ B g x y, F (g * B, B, x, adelicMatrixHom₂ B⁻¹ *ᵥ y) = if UnS S' g then Ψ B (mk (adelicMatrixHom₂ g) x y) else 0
 end defs
-def AllJ (P : ∀ (K : Type) [Field K] [NumberField K] (j : ℕ), Prop) : Prop := ∀ (K : Type) [Field K] [NumberField K] (j : ℕ), P K j
-def SchwartzBruhatCalculus : Prop := (∀ (K : Type) [Field K] [NumberField K] (ι : Type) [Fintype ι] [DecidableEq ι],
-    (∀ Φ : AdelicRowVector K ι → ℂ, IsAdelicSchwartzBruhat Φ ↔ ∃ L, 0 < L ∧ ∀ m N, ∃ M, IsSchwartzBruhatWithBounds L m N M Φ) ∧
-    (∀ L m N M (Φ : AdelicRowVector K ι → ℂ), 0 < L → IsSchwartzBruhatWithBounds L m N M Φ → Continuous Φ ∧ ∀ p, ‖Φ p‖ ≤ M * wt L N p) ∧
-    (∀ Φ Φ' : AdelicRowVector K ι → ℂ, IsAdelicSchwartzBruhat Φ → IsAdelicSchwartzBruhat Φ' → IsAdelicSchwartzBruhat (Φ + Φ')) ∧ (∀ (c : ℂ) (Φ : AdelicRowVector K ι → ℂ), IsAdelicSchwartzBruhat Φ → IsAdelicSchwartzBruhat (c • Φ)) ∧
-    ∀ S g (Φ : AdelicRowVector K ι → ℂ), (∀ v ∈ S, SimpleTraceFormula.IsLocallyConstantCompactSupport₂ (g v)) → Away S Φ → IsAdelicSchwartzBruhat (tn S g Φ)) ∧
-  AllJ fun K _ _ j => ∀ (x : G K j) (Φ : X (AdeleRingProduct K) j → ℂ), IsAdelicSchwartzBruhat Φ → IsAdelicSchwartzBruhat fun p => Φ (act (jG x) p)
-def OrbitSumAbsolutelyConvergent : Prop := AllJ fun K _ _ j => ∀ (μ : Measure (G K j)) (L : ℕ), μ.IsHaarMeasure → 0 < L → ∃ N : ℕ,
-  ∑' o : Orb K j, ∫⁻ x, ENNReal.ofReal (wt L N (act (jG x) (toA o.out.1))) ∂μ < ⊤
-def TopLevelFamilyCondition : Prop := AllJ fun K _ _ k => ∀ T : Top K k, Fam T.S' T.f ∧ Fam T.S' (DualTestFunction T.f)
-def TopLevelReductionExtension : Prop := AllJ fun K _ _ k => ∀ (C : UnitaryIdeleCharacterPair K) (T : Top K k) (μ : Measure (G K k)) S, μ.IsHaarMeasure → S ⊆ T.S' →
-  (∀ v ∈ S, SimpleTraceFormula.IsLocallyConstantCompactSupport₂ (redL C (T.F v)) ∧ SimpleTraceFormula.IsLocallyConstantCompactSupport₂ (redL C.dual (Fdv (T.F v)))) ∧
-  (∃ Φ, Away S Φ ∧ IsRed C μ T.S' T.f (tn S (fun v => redL C (T.F v)) Φ)) ∧
-  ∃ Φ, Away S Φ ∧ IsRed C.dual μ T.S' (DualTestFunction T.f) (tn S (fun v => redL C.dual (Fdv (T.F v))) Φ)
 end CyclicBaseChange.E
 end
 end

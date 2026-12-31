@@ -37,16 +37,6 @@ def limOp : terms I K →+* Bop V.K :=
     map_mul' a b := Bop.ext ((t _).unique ((t a).mul (t b)) (.of_forall fun _ => rfl))
     map_add' a b := Bop.ext ((t _).unique ((t a).add (t b)) (.of_forall fun _ => rfl)) }
 
-theorem to_limOp : HasOperatorLimit₂ V (fun i => Bop.val (a.1 i)) (Bop.val (limOp V a)) := (exists_limOp V a).choose_spec.1
-
-theorem divisible_limOp : Divisible 0 (Bop.val (limOp V a)) := (exists_limOp V a).choose_spec.2
-
 attribute [irreducible] limOp
-
-theorem graph_limOp : (Bop.val (limOp V a)).graph = V.lim fun i => (Bop.val (a.1 i)).graph := ((to_limOp V a).lim_eq (.of_forall fun _ => rfl)).symm
-
-theorem on_limOp (h : ∀ᶠ i in 𝒰, (a.1 i).On S) : (limOp V a).On S := (to_limOp V a).on h
-
-theorem rank_limOp_le {r : ℝ} (h : ∀ᶠ i in 𝒰, (a.1 i).rank ≤ r) : (limOp V a).rank ≤ r := (to_limOp V a).rk_le h
 
 end SteinbergForms.Sheets

@@ -61,14 +61,6 @@ theorem Rules.Moves.rescale {Y : Rules W} (h : Y.Moves) (p : 0 < t) : (Y.rescale
   let ⟨B, B', s, w, b, h⟩ := h.2 ε e
   ⟨B, B', s / .real t, w / .real t, by rw [Leg.coe_div, Leg.coe_div]; gcongr 1, by simpa⟩⟩
 
-theorem Rules.HasDegree.rescale {Y : Rules W} (h : Y.HasDegree) (p : 0 < t) : (Y.rescale p).HasDegree := fun B => by
-  obtain ⟨c, pos, h⟩ := h B
-  refine ⟨min c (c * t), by positivity, ?_⟩
-  filter_upwards [h] with r h w
-  filter_upwards [h (.real t * w)] with ζ h A b d
-  grw [min_le_right, ← h A b (by simpa [mul_left_comm (Leg.real t)] using d.trans (min_le_left ..)), Leg.coe_mul, Leg.coe_real p]
-  exact le_of_eq (by ring)
-
 end RankTwoForms.Planes
 
 namespace RankTwoForms.Members.Realises

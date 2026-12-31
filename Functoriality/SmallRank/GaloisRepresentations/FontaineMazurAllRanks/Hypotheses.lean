@@ -1,4 +1,5 @@
-import Functoriality.SmallRank.GaloisRepresentations.FontaineMazurRegularWeights.Hypotheses
+import Functoriality.SmallRank.GaloisRepresentations.FontaineMazurRegularWeights.Defs
+import Functoriality.SmallRank.GaloisRepresentations.FontaineMazurPrimeRank.BigResidualImageStatement
 import Functoriality.SmallRank.GaloisRepresentations.LiftingEveryRank.HarrisTrickStatement
 import Functoriality.SmallRank.EtaleCohomology.DworkFamilyAllRanks.JacobiAndGaussSums
 import Functoriality.SmallRank.GaloisRepresentations.LiftingEveryRank.Defs
@@ -10,7 +11,7 @@ open AutomorphicRepresentationsGL (Cusp)
 
 noncomputable section
 namespace DworkFamily.FontaineMazurAllRanks
-open PolarisedDeformation DworkFamily DworkFamily.F DworkFamily.X
+open PolarisedDeformation DworkFamily DworkFamily.F
 
 structure IsAutomorphicOfWeightAllRanks (l n : ℕ) [Fact l.Prime] (K : Fld) [NumberField K] (ι : Ql l ≃+* ℂ) (r : Rep n (Ol l))
     (μ : HodgeTateWeightFamily l) (π : Cusp K (Fin n)) : Prop where

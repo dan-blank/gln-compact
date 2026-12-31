@@ -108,14 +108,9 @@ def Tens : Prop := ∀ [Fact CharCusp] (k : Fld) [NumberField k] [IsCMField k] (
   rank X * rank Z ≤ n → (∀ v ∉ T.S, SphI X v) → IsExactTensorFamily T l Z A → ArchimedeanGammaIndependent T l X Z A → ∃ B, IsConverseTensorProduct T.S X Z B
 def ExactOf : Prop := ∀ (k : Fld) [NumberField k] (S : Finset (Pl k)) (X B : Isob k) (τ : CF k), Unit X → Unit B →
   τ.f.Unitary → IsConverseTensorProduct S X {τ} B → ∀ v ∉ S, SphI X v → Exact1 B X τ v
-def SphOf : Prop := ∀ (k : Fld) [NumberField k] (S : Finset (Pl k)) (X Z B : Isob k), Unit X → Unit Z → Unit B →
-  IsConverseTensorProduct S X Z B → ∀ v ∉ S, SphI X v → SphI Z v → SphI B v ∧ satI B v = tens (satI X v) (satI Z v)
 def ArchimedeanCuspidalFamily : Prop := ∀ [Fact CharCusp] (k : Fld) [NumberField k] [IsCMField k] (n r : ℕ) (hr : 0 < r) (T : Types k (2 * n + 1))
   (l : ArithProgressionWeights k) (X Z : Isob k) (σ : Cusp k (Fin (2 * n + 1)) → Cusp k (Fin r)), Unit X → Unit Z →
   (∀ τ, Tw T l τ → (σ τ).Unitary ∧ ∀ τ', Tw T l τ' → RankinSelbergTheory.SameInf (σ τ) (σ τ')) → ArchimedeanGammaIndependent T l X Z fun τ => {cf (σ τ) hr}
-def ArchimedeanMaassTypeFamily : Prop := ∀ [Fact CharCusp] (k : Fld) [NumberField k] [IsCMField k] (n : ℕ) (T : Types k (2 * n + 1)) (l : ArithProgressionWeights k)
-  (π : Cusp k (Fin 2)) (u₁ u₂ : ℂ) (Z : Isob k) A, π.Unitary → RankinSelbergTheory.MaassInf π 0 u₁ u₂ → |(u₁ - u₂).re| < 1 → Unit Z →
-  (∀ τ, Tw T l τ → Unit (A τ) ∧ ∀ ρ ∈ A τ, 3 ≤ ρ.rk) → ArchimedeanGammaIndependent T l {cf π two_pos} Z A
 end AutomorphicTensorProduct
 end
 end
@@ -323,12 +318,6 @@ theorem lp_symm (G : GoodPsi x ψ) (ha : 0 < dm a) (hb : 0 < dm b) (ga : IsGener
     InverseLocalLPolynomial ψ a b = InverseLocalLPolynomial ψ b a := by
   obtain ⟨Pd, ε, h⟩ := lp_spec G ha hb ga gb
   exact (lp_eq G (h.symm G)).symm
-theorem lp_one (G : GoodPsi x ψ) (ha : 0 < dm a) (hb : 0 < dm b) (ga : IsGenericClass ψ a) (gb : IsGenericClass ψ b) :
-    (InverseLocalLPolynomial ψ a b).eval 0 = 1 := by
-  obtain ⟨Pd, ε, h⟩ := lp_spec G ha hb ga gb
-  exact h.one.1
-theorem lp_ne (G : GoodPsi x ψ) (ha : 0 < dm a) (hb : 0 < dm b) (ga : IsGenericClass ψ a) (gb : IsGenericClass ψ b) : InverseLocalLPolynomial ψ a b ≠ 0 := by
-  intro h; have := lp_one G ha hb ga gb; rw [h] at this; simp at this
 theorem sh_zero (v : AdelicSymplecticBasics.Pl x.k) (P : Polynomial ℂ) : Ld.sh v 0 P = P := by
   simp [Ld.sh]
 theorem cont_inv' {χ : Chr x} (k : Continuous χ) : Continuous (χ⁻¹ : Chr x) :=
@@ -477,11 +466,6 @@ open AutomorphicComparison (Rp GLv)
 open LocalHarmonicAnalysis.LinkedSegments (Cl cl supp Cu dm IsGenericClass)
 open LocalHarmonicAnalysis.ClassTwistDual (mirrorClass)
 variable {x : Pt} {ψ : AddChar x.K Circle} {a b c : Cl x}
-def top (p : Cl x × ℕ) : Cl x := tw (nu x ((p.2 : ℂ) / 2)) p.1
-theorem top_mem (p : Cl x × ℕ) : top p ∈ str p := by
-  refine Multiset.mem_map.2 ⟨p.2, Finset.mem_range.2 (Nat.lt_succ_self _), ?_⟩
-  simp only [top]; congr 2; ring
-theorem card_str (p : Cl x × ℕ) : Multiset.card (str p) = p.2 + 1 := by simp [str]
 theorem ex_one : Ex (ch (1 : Chr x)) 0 := fun u => by
   rw [centralChar_charClass (by exact continuous_const)]; simp
 theorem isUnlinkedSegmentProduct_character (hA : GenericClassSegments) (G : GoodPsi x ψ) {μ : Chr x} (k : Continuous μ) : IsUnlinkedSegmentProduct (ch μ) {(ch μ, 0)} := by
@@ -496,36 +480,6 @@ theorem isUnlinkedSegmentProduct_character (hA : GenericClassSegments) (G : Good
   rw [← ((h.2.1 M hM).2.2.1 _ s1)] at this
   simp only [Multiset.map_singleton, twist_charClass] at this
   rwa [show μ * (1 : Chr x) = μ from by ext; simp] at this
-theorem sum_ite_count (M : Multiset (Cl x × ℕ)) (e : Cl x) :
-    (M.map fun p => if top p = e then 1 else 0).sum = Multiset.count e (M.map top) := by
-  induction M using Multiset.induction_on with
-  | empty => simp
-  | cons p M ih =>
-    rw [Multiset.map_cons, Multiset.sum_cons, ih, Multiset.map_cons, Multiset.count_cons]
-    split_ifs with h1 h2 h2
-    · omega
-    · exact absurd h1.symm h2
-    · exact absurd h2.symm h1
-    · omega
-theorem rootMultiplicity_one_eq_count_segment_top (hA : GenericClassSegments) (hB : SegmentPairLFactors) (G : GoodPsi x ψ) (ha : 0 < dm a) (ga : IsGenericClass ψ a) {M} (hM : IsUnlinkedSegmentProduct a M)
-    {μ : Chr x} (k : Continuous μ) :
-    (InverseLocalLPolynomial ψ a (ch μ)).rootMultiplicity 1 = Multiset.count (ch μ⁻¹) (M.map top) := by
-  have dμ : 0 < dm (ch μ) := by rw [dim_charClass k]; exact one_pos
-  have := hB x ψ a (ch μ) M {(ch μ, 0)} G ha dμ ga ((cuspidal_charClass k).gp G) hM (isUnlinkedSegmentProduct_character hA G k) 0
-  simp only [neg_zero, Complex.cpow_zero, Multiset.map_singleton, Multiset.sum_singleton, zero_add] at this
-  rw [this, ← sum_ite_count]
-  refine congrArg Multiset.sum (Multiset.map_congr rfl fun p _ => ?_)
-  simp only [twistDualCount_singleton, classDual_character, top]
-  by_cases h : tw (nu x ((p.2 : ℂ) / 2)) p.1 = ch μ⁻¹ <;> simp [Finset.filter_singleton, h]
-theorem rootMultiplicity_multiset_prod {m : Multiset ℂ[X]} (h : ∀ P ∈ m, P ≠ 0) (r : ℂ) :
-    m.prod.rootMultiplicity r = (m.map fun P => P.rootMultiplicity r).sum := by
-  rw [← count_roots, roots_multiset_prod m (fun h0 => h 0 h0 rfl), Multiset.count_bind]
-  simp [count_roots]
-theorem rootMultiplicity_lPolynomialMultiset_singleton (G : GoodPsi x ψ) {D : Multiset (Cl x)} (hD : AllClassesGenericPosDim ψ D) (hc : 0 < dm c) (gc : IsGenericClass ψ c) (r : ℂ) :
-    (LpM ψ D {c}).rootMultiplicity r = (D.map fun a => (InverseLocalLPolynomial ψ a c).rootMultiplicity r).sum := by
-  rw [lPolynomialMultiset_singleton_right, rootMultiplicity_multiset_prod, Multiset.map_map]; rfl
-  intro P m; obtain ⟨a, ha, rfl⟩ := Multiset.mem_map.1 m
-  exact lp_ne G (hD a ha).1 hc (hD a ha).2 gc
 end AutomorphicTensorProduct.TensorLocalData
 end
 end
@@ -551,60 +505,6 @@ theorem re_eq_of_hasCentralExponent_character {w : ℂ} {t : ℝ} (e : Ex (ch (n
     Complex.norm_cpow_eq_rpow_re_of_pos (SymplecticTransfer.residueCard_pos₃ _)] at h
   simp only [Complex.neg_re, Nat.cast_one, one_mul, Real.inv_rpow (SymplecticTransfer.residueCard_pos₃ _).le, ← Real.rpow_neg (SymplecticTransfer.residueCard_pos₃ _).le] at h
   exact neg_injective ((Real.rpow_right_inj (SymplecticTransfer.residueCard_pos₃ _) (LocalCoefficients.Loc.q1 x).ne').1 h)
-theorem card_bind_str (M : Multiset (Cl x × ℕ)) :
-    Multiset.card (M.bind str) = (M.map (·.2)).sum + Multiset.card M := by
-  induction M using Multiset.induction_on with
-  | empty => simp
-  | cons p M ih => simp only [Multiset.cons_bind, Multiset.card_add, ih, card_str, Multiset.map_cons,
-      Multiset.sum_cons, Multiset.card_cons]; ring
-theorem len_zero (hA : GenericClassSegments) (hB : SegmentPairLFactors) (G : GoodPsi x ψ) {D : Multiset (Cl x)} (hD : AllClassesGenericPosDim ψ D) {S : Multiset (Cl x)}
-    (hS : D.bind supp = S) (hch : ∀ e ∈ S, ∃ μ : Chr x, Continuous μ ∧ e = ch μ)
-    (hcnt : ∀ μ : Chr x, Continuous μ → (LpM ψ D {ch μ}).rootMultiplicity 1 = Multiset.count (ch μ⁻¹) S) :
-    ∀ a ∈ D, ∀ M, IsUnlinkedSegmentProduct a M → ∀ p ∈ M, p.2 = 0 := by
-  let Mf : Cl x → Multiset (Cl x × ℕ) := fun a => Classical.epsilon (IsUnlinkedSegmentProduct a)
-  have hM : ∀ a ∈ D, IsUnlinkedSegmentProduct a (Mf a) := fun a m => Classical.epsilon_spec (hA x ψ a G (hD a m).1 (hD a m).2).1
-  have hsp : ∀ a ∈ D, supp a = (Mf a).bind str := fun a m =>
-    ((hA x ψ a G (hD a m).1 (hD a m).2).2.1 _ (hM a m)).1
-  set T := D.bind fun a => (Mf a).map top with hT
-  have h1 : ∀ μ : Chr x, Continuous μ → Multiset.count (ch μ⁻¹) T = Multiset.count (ch μ⁻¹) S := fun μ k => by
-    have dμ : 0 < dm (ch μ) := by rw [dim_charClass k]; exact one_pos
-    rw [← hcnt μ k, rootMultiplicity_lPolynomialMultiset_singleton G hD dμ ((cuspidal_charClass k).gp G), hT, Multiset.count_bind]
-    exact congrArg Multiset.sum (Multiset.map_congr rfl fun a m =>
-      (rootMultiplicity_one_eq_count_segment_top hA hB G (hD a m).1 (hD a m).2 (hM a m) k).symm)
-  have h2 : ∀ e ∈ T, e ∈ S := fun e he => by
-    obtain ⟨a, m, he⟩ := Multiset.mem_bind.1 he
-    obtain ⟨p, hp, rfl⟩ := Multiset.mem_map.1 he
-    rw [← hS]; exact Multiset.mem_bind.2 ⟨a, m, hsp a m ▸ Multiset.mem_bind.2 ⟨p, hp, top_mem p⟩⟩
-  have h3 : T = S := Multiset.ext.2 fun e => by
-    by_cases he : e ∈ S
-    · obtain ⟨μ, k, rfl⟩ := hch e he
-      have := h1 μ⁻¹ (cont_inv' k); rwa [show μ⁻¹⁻¹ = μ from by ext; simp] at this
-    · rw [Multiset.count_eq_zero.2 he, Multiset.count_eq_zero.2 (fun h => he (h2 e h))]
-  have h4 : Multiset.card T = Multiset.card (D.bind supp) := by rw [h3, hS]
-  have hs : (D.map (Multiset.card ∘ supp)).sum =
-      (D.map fun a => ((Mf a).map (·.2)).sum + Multiset.card (Mf a)).sum :=
-    congrArg _ (Multiset.map_congr rfl fun a m => by rw [Function.comp_apply, hsp a m, card_bind_str])
-  have ht : (D.map (Multiset.card ∘ fun a => (Mf a).map top)).sum = (D.map fun a => Multiset.card (Mf a)).sum := by
-    simp
-  rw [hT, Multiset.card_bind, Multiset.card_bind, hs, ht, Multiset.sum_map_add] at h4
-  have h5 : (D.map fun a => ((Mf a).map (·.2)).sum).sum = 0 := by omega
-  intro a m M hMa p hp
-  rw [(hA x ψ a G (hD a m).1 (hD a m).2).2.1 _ (hM a m) |>.2.2.1 M hMa] at hp
-  have := Multiset.sum_eq_zero_iff.1 h5 _ (Multiset.mem_map.2 ⟨a, m, rfl⟩)
-  exact Multiset.sum_eq_zero_iff.1 this _ (Multiset.mem_map.2 ⟨p, hp, rfl⟩)
-theorem rootMultiplicity_one_eq_count_support (hA : GenericClassSegments) (hB : SegmentPairLFactors) (hC : IrreducibleProductProperties) (G : GoodPsi x ψ) (hd : 0 < dm a) (gd : IsGenericClass ψ a)
-    (irr : BaseChangeAndInduction.IrrM ψ (supp a)) (hch : ∀ e ∈ supp a, ∃ α : Chr x, Continuous α ∧ e = ch α) {μ : Chr x}
-    (k : Continuous μ) : (InverseLocalLPolynomial ψ a (ch μ)).rootMultiplicity 1 = Multiset.count (ch μ⁻¹) (supp a) := by
-  have cu := allCuspidal_support hd
-  have gs : AllClassesGenericPosDim ψ (supp a) := fun c m => ⟨(cu c m).pos, (cu c m).gp G⟩
-  have dμ : 0 < dm (ch μ) := by rw [dim_charClass k]; exact one_pos
-  rw [(hC x ψ _ G gs).1 irr a (ch μ) hd gd (bind_support_of_cuspidal cu).symm dμ ((cuspidal_charClass k).gp G), rootMultiplicity_lPolynomialMultiset_singleton G gs dμ ((cuspidal_charClass k).gp G)]
-  conv_rhs => rw [← bind_support_of_cuspidal cu, Multiset.count_bind]
-  refine congrArg Multiset.sum (Multiset.map_congr rfl fun e m => ?_)
-  obtain ⟨α, kα, rfl⟩ := hch e m
-  have dα : 0 < dm (ch α) := by rw [dim_charClass kα]; exact one_pos
-  rw [rootMultiplicity_one_eq_count_segment_top hA hB G dα ((cuspidal_charClass kα).gp G) (isUnlinkedSegmentProduct_character hA G kα) k, (cuspidal_charClass kα).supp]
-  simp [top, nu_zero, tw_one]
 end AutomorphicTensorProduct.TensorLocalData
 end
 end
@@ -663,92 +563,8 @@ open AutomorphicComparison (Rp GLv)
 open LocalHarmonicAnalysis.LinkedSegments (Cl cl supp Cu dm IsGenericClass)
 open LocalHarmonicAnalysis.ClassTwistDual (mirrorClass)
 variable {k : Fld} [NumberField k]
-theorem exists_eq_ch_nu_of_mem_supp_tenL (I : In) {X Z : Isob k} {v : Pl k} (hX : SphI X v) (hZ : SphI Z v) :
-    ∀ e ∈ (localTensorMultiset X Z v).bind supp, ∃ w, e = ch (nu _ w) := by
-  intro e m; obtain ⟨d, hd, m⟩ := Multiset.mem_bind.1 m
-  obtain ⟨c, hc, ζ, hζ, rfl⟩ := exists_eq_tw_of_mem_tenL hd
-  obtain ⟨-, -, -, dζ, -⟩ := I.glob k ζ.rk ζ.f v ζ.2
-  obtain ⟨z, rfl⟩ := exists_eq_ch_nu_of_mem_supI I hX c hc
-  rw [supp_tw (cc_cont (by rw [dim_charClass (nu_cont z)]; exact one_pos)) (dζ.symm ▸ ζ.2)] at m
-  obtain ⟨e', he', rfl⟩ := Multiset.mem_map.1 m
-  obtain ⟨w, rfl⟩ := (sph_data I ζ v (hZ ζ hζ)).1 e' he'
-  exact ⟨z + w, tw_cc_ch_nu_eq_ch_nu_add z w⟩
-theorem irrM_supp_of_mem_tenL (I : In) (hC : IrreducibleProductProperties) {X Z : Isob k} {v : Pl k} (hZ : SphI Z v) {d} (hd : d ∈ localTensorMultiset X Z v) :
-    BaseChangeAndInduction.IrrM (ψv v) (supp d) := by
-  obtain ⟨c, hc, ζ, hζ, rfl⟩ := exists_eq_tw_of_mem_tenL hd
-  obtain ⟨gd, ge, G, dζ, -⟩ := I.glob k ζ.rk ζ.f v ζ.2
-  have kc := cc_cont (cuspidal_of_mem_isobaric_support I hc).pos
-  have hp : 0 < dm (localComponentClass ζ.f v) := dζ.symm ▸ ζ.2
-  have cu := allCuspidal_support hp
-  have gs : AllClassesGenericPosDim (ψv v) (supp (localComponentClass ζ.f v)) := fun c m => ⟨(cu c m).pos, (cu c m).gp G⟩
-  rw [supp_tw kc hp]
-  exact (hC _ _ _ G gs).2.2.1 ((hC _ _ 0 G (by simp [AllClassesGenericPosDim])).2.2.2.2 ζ.rk (ζ.f.loc v) ζ.2 gd ge (hZ ζ hζ)) _ kc
 theorem str_zero {x : Pt} (p : Cl x × ℕ) (h : p.2 = 0) : str p = {p.1} := by
   obtain ⟨c, j⟩ := p; simp only at h; subst h; simp [str, nu_zero, tw_one]
-theorem sphOf (I : In) (hA : GenericClassSegments) (hB : SegmentPairLFactors) (hC : IrreducibleProductProperties) (hG : UnitaryCuspSmallCentres) : SphOf := by
-  intro k _ S X Z B hX hZ hB' hT v hv hsX hsZ
-  obtain ⟨-, -, hT'⟩ := hT
-  obtain ⟨e1, irrT⟩ := hT' v hv
-  have G := standardAddChar_good v
-  have gnT := gn_tenL_isobaric I X Z v
-  have chT := exists_eq_ch_nu_of_mem_supp_tenL I hsX hsZ
-  have eS : (isobaricLocalClasses B v).bind supp = (localTensorMultiset X Z v).bind supp := by rw [← isobaric_support_eq_bind, e1]
-  have hcnt : ∀ μ : Chr (ptV k v), Continuous μ → (LpM (ψv v) (isobaricLocalClasses B v) {ch μ}).rootMultiplicity 1 =
-      Multiset.count (ch μ⁻¹) ((localTensorMultiset X Z v).bind supp) := by
-    intro μ kμ
-    have dμ : 0 < dm (ch μ) := by rw [dim_charClass kμ]; exact one_pos
-    rw [irr_lp hC G (gn_locI_isobaric I B v) gnT (irreducible_isobaricLocalClasses I hC hG hB' v) (irrT hB') eS dμ ((cuspidal_charClass kμ).gp G),
-      rootMultiplicity_lPolynomialMultiset_singleton G gnT dμ ((cuspidal_charClass kμ).gp G), Multiset.count_bind]
-    refine congrArg Multiset.sum (Multiset.map_congr rfl fun d m => ?_)
-    refine rootMultiplicity_one_eq_count_support hA hB hC G (gnT d m).1 (gnT d m).2 (irrM_supp_of_mem_tenL I hC hsZ m) (fun e he => ?_) kμ
-    obtain ⟨w, rfl⟩ := chT e (Multiset.mem_bind.2 ⟨d, m, he⟩)
-    exact ⟨_, nu_cont w, rfl⟩
-  have hlen := len_zero hA hB G (gn_locI_isobaric I B v) eS
-    (fun e he => let ⟨w, hw⟩ := chT e he; ⟨_, nu_cont w, hw⟩) hcnt
-  have bsph : ∀ b ∈ B, (b.f.loc v).Sph ∧ sat (b.f.loc v) = (supp (localComponentClass b.f v)).map (gv _) := by
-    intro b hb
-    obtain ⟨gd, ge, -, db, gb, -, -, -, -, -, crit, -⟩ := I.glob k b.rk b.f v b.2
-    obtain ⟨M, hM, hSm⟩ := hG k b v (hB' b hb)
-    have h0 := hlen _ (Multiset.mem_map.2 ⟨b, hb, rfl⟩) M hM
-    have hsupp : supp (localComponentClass b.f v) = M.map Prod.fst := by
-      rw [((hA _ _ _ G (db.symm ▸ b.2) gb).2.1 M hM).1]
-      calc M.bind str = M.bind fun p => {p.1} := Multiset.bind_congr fun p m => str_zero p (h0 p m)
-        _ = _ := Multiset.bind_singleton _ _
-    have inS : ∀ e ∈ supp (localComponentClass b.f v), e ∈ (localTensorMultiset X Z v).bind supp := fun e he => by
-      rw [← e1]; exact Multiset.mem_bind.2 ⟨b, hb, he⟩
-    let wf : Cl (ptV k v) → ℂ := fun e => if h : ∃ w, e = ch (nu _ w) then h.choose else 0
-    have hwf : ∀ e ∈ supp (localComponentClass b.f v), e = ch (nu _ (wf e)) ∧ |(wf e).re| < 1 / 2 := by
-      intro e he
-      have hex : ∃ w, e = ch (nu _ w) := chT e (inS e he)
-      have e0 : e = ch (nu _ (wf e)) := by simp only [wf, dif_pos hex]; exact hex.choose_spec
-      refine ⟨e0, ?_⟩
-      rw [hsupp] at he; obtain ⟨p, hp, rfl⟩ := Multiset.mem_map.1 he
-      obtain ⟨-, t, ht, ht'⟩ := hSm p hp
-      rw [e0] at ht; rw [re_eq_of_hasCentralExponent_character ht]; exact ht'
-    have hZs : supp (localComponentClass b.f v) = ((supp (localComponentClass b.f v)).map wf).map fun z => ch (nu _ z) := by
-      rw [Multiset.map_map]; conv_lhs => rw [← Multiset.map_id (supp (localComponentClass b.f v))]
-      exact Multiset.map_congr rfl fun e m => (hwf e m).1
-    obtain ⟨hs, hsat⟩ := crit _ hZs (fun z hz z' hz' => by
-      obtain ⟨e, he, rfl⟩ := Multiset.mem_map.1 hz; obtain ⟨e', he', rfl⟩ := Multiset.mem_map.1 hz'
-      have a1 := (hwf e he).2; have a2 := (hwf e' he').2
-      rw [Complex.sub_re]; rw [abs_lt] at a1 a2 ⊢; constructor <;> linarith)
-    refine ⟨hs, hsat.trans ?_⟩
-    rw [Multiset.map_map]; conv_rhs => rw [hZs, Multiset.map_map, Multiset.map_map]
-    exact Multiset.map_congr rfl fun z _ => (gv_ptV_ch_nu_eq_qv_cpow v _).symm
-  refine ⟨fun b hb => (bsph b hb).1, ?_⟩
-  have hsB : satI B v = (isobaricSupport B v).map (gv _) := by
-    rw [satI, isobaricSupport, Multiset.map_bind]; exact Multiset.bind_congr fun b m => (bsph b m).2
-  rw [hsB, isobaric_satake_eq_map_support I X v hsX, isobaric_satake_eq_map_support I Z v hsZ, e1, localTensorMultiset, Multiset.bind_assoc, Multiset.map_bind, tens,
-    Multiset.bind_map]
-  refine Multiset.bind_congr fun c hc => ?_
-  obtain ⟨z, rfl⟩ := exists_eq_ch_nu_of_mem_supI I hsX c hc
-  have kc : Continuous (cc (ch (nu (ptV k v) z))) := cc_cont (by rw [dim_charClass (nu_cont z)]; exact one_pos)
-  rw [bind_tw kc (fun a m => (gn_locI_isobaric I Z v a m).1), ← isobaric_support_eq_bind, Multiset.map_map, Multiset.map_map,
-    Function.comp_def]
-  refine Multiset.map_congr rfl fun e he => ?_
-  obtain ⟨w, rfl⟩ := exists_eq_ch_nu_of_mem_supI I hsZ e he
-  simp only [Function.comp_apply]
-  exact gv_tw_cc_eq_mul kc (dim_charClass (nu_cont w))
 end AutomorphicTensorProduct.TensorLocalData
 end
 end

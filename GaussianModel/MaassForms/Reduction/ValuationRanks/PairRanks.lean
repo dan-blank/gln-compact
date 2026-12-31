@@ -65,13 +65,6 @@ theorem rOn_eq (h : IsProj v A e) : ϖ.rOn s A f = ϖ.r s (f.comp e) :=
 
 theorem monotone_rOn : Monotone (ϖ.rOn · A f) := ϖ.monotone_r _
 
-theorem rOn_le_rk : ϖ.rOn s A f ≤ rk (f.image A) := (ϖ.r_le_rk ..).trans (by simp [(isProj v A).range])
-
-variable {s f} in
-theorem rk_le_rOn {f'} (h : HasValue (val v) f f') (p : 0 < s) : rk (f'.image (val v A)) ≤ ϖ.rOn s A f := by
-  obtain ⟨e, k⟩ := exists_value (isProj v A).pol
-  simpa [(isProj v A).value k, rOn] using ϖ.rk_value_le (h.comp k) p
-
 theorem rankOn_le_add_excess : ϖ.rOn s A f ≤ ϖ.rOn s B f + exc A B := by
   have a := isProj v A; have b := isProj v (A ⊓ B)
   refine (ϖ.r_le_add_rk s _ ((f.comp (proj v (A ⊓ B))).comp (proj v A))).trans

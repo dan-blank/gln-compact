@@ -102,16 +102,4 @@ theorem tendsto_rkLead_left (M N : K.Mod ι) (s : ℝ) : Tendsto (rkLead M · N)
     (.of_forall fun _ => sub_le_iff_le_add.2 (le_rkLead_add_swap M N (by simp)))
     (eventually_nhdsWithin_of_forall fun _ h => le_sub_iff_add_le.2 (rkLead_add_swap_le M N (by simpa using h)))
 
-theorem tendsto_lead_atBot (Y : K.Mod ι) : Tendsto (fun t => rk (lead t Y)) atBot (𝓝 (rk (core Y))) := by simpa using tendsto_rkLead_atBot (ball 0) Y
-
-theorem rkLead_le_add_rk (M : K.Mod ι) {A : K.Sub ι} (l : Y ≤ Z ⊔ sub A) (t : ℝ) : rkLead M t Y ≤ rkLead M t Z + rk A := by
-  set P := twist t M ⊓ (Z ⊔ sub A)
-  have e : (P ⊔ Z) ⊓ sub A ⊔ Z = P ⊔ Z := by rw [inf_sup_assoc_of_le _ le_sup_right]; simp [P, sup_comm]
-  have a := gens_sup_le (twist t M) P Z
-  have b := gens_le_rk ((P ⊔ Z) ⊓ sub A) Z
-  rw [← gens_sup, e, gens_sup] at b
-  rw [sup_inf_self] at a
-  grw [b, gens_anti _ (show twist t M ⊓ Y ≤ P ⊔ Z from le_sup_of_le_left (inf_le_inf_left _ l)), gens_inf, Hom.map_inf, inf_le_right, span_sub] at a
-  unfold rkLead; linarith
-
 end RankTwoForms.ValuedField

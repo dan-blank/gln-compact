@@ -100,12 +100,6 @@ theorem exists_log_mem {c : K} (h : ‖c‖ < (ℓ : ℝ)⁻¹) {S : Subalgebra 
 theorem exists_log {c : K} (h : ‖c‖ < (ℓ : ℝ)⁻¹) : ∃ x : Roots K, log x = c ∧ ‖x 1 - 1‖ = ‖c‖ :=
   let ⟨_, m, C⟩ := InC.complete c; (exists_log_mem h m C).imp fun _ h => ⟨h.1, h.2.1⟩
 
-theorem log_surjective : Function.Surjective (log (K := K)) := fun c => by
-  obtain ⟨k, h⟩ := (((tendsto_pow_atTop_nhds_zero_of_norm_lt_one (Padic.norm_p_lt_one (p := ℓ))).smul_const c).norm.eventually_lt_const
-    (u := (ℓ : ℝ)⁻¹) (by simpa using ell_gt_zero)).exists
-  obtain ⟨x, e, -⟩ := exists_log h
-  exact ⟨((ℓ : ℚ_[ℓ]) ^ k)⁻¹ • x, by simp [e]⟩
-
 def up : Roots K →ₗ[ℚ_[ℓ]] Roots ℂ_[ℓ] where
   toFun x := ⟨(toC (K := K)).toMonoidHom.compAddChar x.char, (AddMonoidHomClass.isometry_of_norm _ (norm_toC (K := K))).continuous.comp x.cont⟩
   map_add' _ _ := ext fun _ => map_mul toC ..
@@ -169,8 +163,6 @@ theorem unity_eq_one {a} : (unity : Roots K) a = 1 ↔ ‖a‖ ≤ 1 := by
 attribute [irreducible] unity
 theorem primitive_unity : (unity : Roots K).Primitive := fun _ => unity_eq_one
 @[simp] theorem log_unity : log (unity : Roots K) = 0 := log_of_eq_one (unity_eq_one.2 (by simp))
-theorem log_eq_zero : log x = 0 ↔ ∃ c : ℚ_[ℓ], x = c • unity := ⟨primitive_unity.span, by rintro ⟨c, rfl⟩; simp⟩
-
 theorem norm_unity_inv : ‖(unity : Roots K) (ℓ : ℚ_[ℓ])⁻¹ - 1‖ ^ (ℓ - 1) = (ℓ : ℝ)⁻¹ := by
   have e := Nat.sub_add_cancel ell_prime.one_le
   have := IsPrimitiveRoot.prod_one_sub_pow_eq_order (n := ℓ - 1) (μ := (unity : Roots K) (ℓ : ℚ_[ℓ])⁻¹) (by simpa [e] using (primitive_unity (K := K)).root 1)

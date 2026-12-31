@@ -1,5 +1,5 @@
 import Functoriality.SmallRank.GaloisRepresentations.SerreFontaineMazur.Defs
-import Functoriality.SmallRank.GaloisRepresentations.LiftingEveryRank.CMFieldStatement
+import Functoriality.SmallRank.GaloisRepresentations.LiftingEveryRank.HarrisTrickStatement
 import Functoriality.SmallRank.Statements.FontaineMazur.CrystallineCompatibleSystems
 section
 open scoped Matrix Pointwise Classical
@@ -46,9 +46,6 @@ structure PotCrystallineOddWeightRep (u : ℕ) (a : ℤ) (F : Fld) (R : Rep 2 (O
   det : ∃ N : Fld, TR N ∧ SolStep F N ∧ ∀ g ∈ Gal N, eps l g * (gen R g).val.det = 1
   pcr : ∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → PadicHodge.D.IsPotentiallyCrystalline₂ F P R ∧
     PadicHodge.D.dR 2 l F P R fun _ => (Multiset.range 2).map fun j : ℕ => a + u * j
-def FontaineMazurOddWeight (C : ℕ) (Q : ResidualMatrixCondition) : Prop := ∀ (l u : ℕ) (a : ℤ) [Fact l.Prime] (F : Fld) [NumberField F] (ι : Ql l ≃+* ℂ)
-  (R : Rep 2 (Ol l)) k₀ Y, C < l → TR F → Odd u → ¬ l ∣ u → 2 * a = 1 - u → PotCrystallineOddWeightRep u a F R → LargeResidualData Q F (red R) k₀ Y →
-  IsAttachedToParallelWeightForm (F := F) u ι R
 end TotallyRealModularity.G
 end
 end
@@ -80,16 +77,6 @@ structure CrystallineSystemMemberOddWeight {l : ℕ} [Fact l.Prime] (u : ℕ) (k
   frob : ∀ P : Ideal Zb, P.IsMaximal → Off B P → (l : Zb) ∉ P → Unram k P ρ ∧
     ∀ φ, IsFrob k P φ → (((ρ φ⁻¹).val.trace : ℤ_[l]) : ℚ_[l]) = lam (a P)
   cr : ∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → PadicHodge.D.cris 2 l k P (repOverIntegralClosure ρ) ∧ PadicHodge.D.dR 2 l k P (repOverIntegralClosure ρ) fun _ => {0, (u : ℤ)}
-def BigImageParallelWeight : Prop := ∀ (u : ℕ) (k M N : Fld) (a : Ideal Zb → M) (B : Finset ℕ) (b : ℕ), 0 < u → TR k → FiniteDimensional ℚ M →
-  FiniteDimensional ℚ N → (∀ P, IsIntegral ℤ (a P)) →
-  (∀ P : Ideal Zb, P.IsMaximal → Off B P → ∀ (σ : M →+* ℂ) (α : ℂ), α ^ 2 - σ (a P) * α + (normOfPlaceUnder k P : ℂ) ^ u = 0 →
-    ‖α‖ = √(normOfPlaceUnder k P) ^ u) →
-  (¬ ∃ K, IsQuadraticExtensionFld k K ∧ ∃ B' : Finset ℕ, ∀ P : Ideal Zb, P.IsMaximal → Off B' P → ¬ loc k P ≤ Gal K → a P = 0) →
-  (∀ (l : ℕ) [Fact l.Prime] (lam : M →+* ℚ_[l]), b < l → SplC l N → ∃ ρ, CrystallineSystemMemberOddWeight u k M a B lam ρ) →
-  ∃ (l : ℕ) (_ : Fact l.Prime) (lam : M →+* ℚ_[l]), b < l ∧ SplC l N ∧ ∀ ρ, CrystallineSystemMemberOddWeight u k M a B lam ρ →
-    ∀ s : GL (Fin 2) (ZMod l), s.val.det = 1 → ∃ g ∈ Gal k, md ρ g = s
-def BigUOf : Prop := DicksonTrichotomy → CrystallineInertiaParallelWeight → BigImageParallelWeight
-def SysOf : Prop := FontaineMazurStatements.FontaineMazurParallelWeight → BigImageParallelWeight → FontaineMazurStatements.CompatibleSystemModularityParallel
 end TotallyRealModularity.G
 end
 end

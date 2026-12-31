@@ -1,4 +1,4 @@
-import Functoriality.SmallRank.AutomorphicForms.TemperedForms.NonemptinessStatement
+import Functoriality.SmallRank.AutomorphicForms.TemperedForms.Statement
 import Functoriality.SmallRank.Statements.SymmetricPowerDeduction.GaloisHypotheses
 open NumberField IsDedekindDomain Matrix Filter
 open scoped TensorProduct

@@ -111,11 +111,6 @@ theorem regularAlgebraic_conj (h : π.IsRegularAlgebraic) (σ : F ≃+* F) : (π
   have e : τ = (τ.comp σ.symm.toRingHom).comp σ.toRingHom := by ext; simp
   rw [((K.wtOps F n _).1 τ).1, e, ((K.wtOps F n π).1 _).2.2.2.2.2 σ, ← ((K.wtOps F n π).1 _).1]
   exact h _
-theorem regularAlgebraic_twist_finite_order (h : π.IsRegularAlgebraic) {η : Hecke F} {N : ℕ} (hN : 0 < N) (e : ∀ x, η.χ x ^ N = 1) : (π.tw η).IsRegularAlgebraic := by
-  rw [(K.wtOps F n _).2.2.2.1] at h ⊢
-  intro τ
-  rw [((K.wtOps F n _).1 τ).1, (K.wtOps F n π).2.2.2.2 η N hN e, ← ((K.wtOps F n π).1 _).1]
-  exact h _
 end
 include K
 theorem rc_iff {m : ℕ} {F E₀ : Fld} {π : C9 m} : (automorphicGaloisModel m).RC F E₀ π ↔

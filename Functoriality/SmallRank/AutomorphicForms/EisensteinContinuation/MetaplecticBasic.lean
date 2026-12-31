@@ -139,16 +139,6 @@ open SymplecticTransfer AdelicSymplecticBasics AdelicThetaCover
 variable {F : Type} [Field F] [NumberField F] [IsTotallyReal F] {S0 : Finset (Pl F)} {n : ℕ}
   {ψ : GlobalAddCharacter F S0} {M : Mps ψ n} {C : SemilocalMetaplecticCovers ψ n}
   {m : SymplecticMeasureData F S0 n} {l : LeviMeasureData F S0 n} {ε : AdelicMetaplecticGroup C M → ℂ} {ρ : Submodule ℂ (NormOneAdelicGL F S0 n → ℂ)} {f : AdelicMetaplecticGroup C M → ℂ}
-theorem γH_z (t : ℝ) : γH C M (E2.zA S0 n t) = γH C M 1 := by
-  have : (E2.zA (F := F) S0 n t).1.val.det = ((fun _ => Real.exp t ^ n, 1) : RR F S0) := by
-    show (Matrix.scalar (Fin n) (HeckeIntegralRelation.eR F S0 t).val).det = _
-    rw [Matrix.scalar_apply, det_diagonal]; ext <;> simp [HeckeIntegralRelation.eR]
-  unfold γH
-  rw [this]
-  congr 2
-  · exact Finset.prod_congr rfl fun w _ => by
-      exact ((C.re w).γψ_pos _ (show 0 < Real.exp t ^ n by positivity)).trans ((C.re w).γψ_pos _ (by simp)).symm
-  · exact Finset.prod_congr rfl fun w _ => by simp [evS]
 theorem siegel (hε : IsEps C M ε) (S : Setup C M) (h1 : ∀ g, ∃ γ j a, InSiegelSetWithMaxRoot S.Ω S.t (ιG S0 γ * g) j a)
     (h2 : ∃ c, ∀ g j a, InSiegelSetWithMaxRoot S.Ω S.t g j a → -c ≤ Real.log (AdelicIwasawaHeight g))
     (h3 : ∃ B c : ℝ, 0 < c ∧ ∀ g j a, InSiegelSetWithMaxRoot S.Ω S.t g j a → 1 + htA g ≤ B * a ^ c)
@@ -163,36 +153,9 @@ theorem siegel (hε : IsEps C M ε) (S : Setup C M) (h1 : ∀ g, ∃ γ j a, InS
     rwa [metaplecticProjection_lift]
   · show quotientNormSp (prH C M _) = _
     rw [metaplecticProjection_lift, quotientNormSp_rational_mul]; rfl
-theorem metaplecticLeviRestriction_add (a b : AdelicMetaplecticGroup C M → ℂ) (x) : metaplecticLeviRestriction (a + b) x = metaplecticLeviRestriction a x + metaplecticLeviRestriction b x :=
-  funext fun _ => by simp [metaplecticLeviRestriction, mul_add]
-theorem metaplecticLeviRestriction_smul (c : ℂ) (a : AdelicMetaplecticGroup C M → ℂ) (x) : metaplecticLeviRestriction (c • a) x = c • metaplecticLeviRestriction a x :=
-  funext fun _ => by simp [metaplecticLeviRestriction, mul_left_comm]
-theorem C2_smul {c : NormOneAdelicGL F S0 n → ℂ} (h : c ∈ C2L l) (a : ℂ) : a • c ∈ C2L l :=
-  ⟨h.1.const_smul a, fun γ hγ g => by simp [h.2.1 γ hγ g], h.2.2.1.const_smul a, fun U hU ν E hq g => by
-    simp only [Pi.smul_apply, smul_eq_mul, integral_const_mul, h.2.2.2 U hU ν E hq g, mul_zero]⟩
 theorem Rapid.smul {c : NormOneAdelicGL F S0 n → ℂ} (h : Rapid c) (a : ℂ) : Rapid (a • c) := fun r =>
   let ⟨B, hB⟩ := h r
   ⟨‖a‖ * B, fun x => by rw [Pi.smul_apply, norm_smul, mul_assoc]; gcongr; exact hB x⟩
-theorem sec_res {du w} (h : Sec C M ρ du w) (x) : ∃ φ ∈ ρ, metaplecticLeviRestriction w x =
-    fun a => ex φ (if du then (starGL a.1.1, starGL a.1.2) else a.1) := by
-  obtain ⟨φ, hφ, e⟩ := h.2.2.2 x
-  exact ⟨φ, hφ, funext fun a => by
-    rw [metaplecticLeviRestriction, e, mem_normOneAdelicGL_iff.1 a.2, Real.one_rpow, Complex.ofReal_one, mul_one, inv_mul_cancel_left₀ (γH_ne _)]⟩
-theorem res_Psi (w : AdelicMetaplecticGroup C M → ℂ) (x) : metaplecticLeviRestriction w x = fun a => E4.Psi w x a.1 := funext fun a => by
-  simp [metaplecticLeviRestriction, E4.Psi, E4.ad, mem_normOneAdelicGL_iff.1 a.2]
-theorem W_D [NeZero n] (hn : 1 ≤ n) (hr : CuspFormsRapidDecay l) (hρ : l.Cusp ρ) {du w} (h : w ∈ 𝒲 ρ f du) : w ∈ 𝒟 l f := by
-  obtain ⟨ρ', h1, h2⟩ := E6.sec_false hn hρ h.1
-  refine Submodule.subset_span ⟨W_G h, h2.2.2.1, fun x => ⟨?_, ?_⟩⟩
-  · obtain ⟨φ, hφ, e⟩ := sec_res h2 x
-    simp only [Bool.false_eq_true, if_false, E2.ex_coe] at e
-    exact e ▸ h1.1.1 hφ
-  · obtain ⟨a, u, hu, k, hk, rfl⟩ := cover_iwasawa_decomposition x
-    obtain ⟨φ, hφ, e⟩ := E6.sec_Psi h2 k
-    have hg := E4.GenFn.gen h2.1
-    rw [res_Psi, mul_assoc, E4.Psi_leviLift_mul hg h2.2.2.1, E4.Psi_unipotentLift_mul hg h2.2.2.1 hu, e, ← E2.extend_rightTranslate_normOneProjection]
-    have := (hr ρ' h1 φ hφ (e ▸ E4.kFinite_Psi_of_mem_maximalCompact h2 hk) (pj a)).smul (γH C M a * E4.ad (E4.rh n) a)
-    convert this using 2 with t
-    simp [E2.ex_coe]
 end EisensteinContinuation.C
 end
 end
@@ -299,19 +262,6 @@ theorem lev_fin {ι : Type} {s : Set ι} (hs : s.Finite) {g : ι → AdelicMetap
     obtain ⟨J0, J, a3, a4, a5, a6⟩ := (h i).2.2
     obtain ⟨J0, J, a, b⟩ := lev_and ih ⟨J0, J, ⟨a3, a4, a5⟩, fun k e => a6 k e.1 e.2.1 e.2.2⟩
     exact ⟨J0, J, a, fun k e => ⟨(b k e).1.1, Set.forall_mem_insert.2 ⟨(b k e).2, (b k e).1.2⟩⟩⟩
-theorem mem_G {du} (hf : Sec C M ρ du f) {φ : AdelicMetaplecticGroup C M → ℂ} (h1 : E4.Gen φ)
-    (h2 : ∀ x : AdelicMetaplecticGroup C M, Continuous fun y => φ (x * ((y, 1), 1))) (h3 : IsFixedByIdempotent f φ) : φ ∈ 𝒢 f := by
-  have := hf.2.1
-  obtain ⟨s, hs, h⟩ := T_fin hf.1
-  obtain ⟨J0, J, a, b⟩ := lev_fin hs (g := fun p => rt p.2 f) fun p => genuine_rightTranslation hf.1 _
-  refine ⟨⟨h1.isZ, h2, J0, J, a.1, a.2.1, a.2.2, fun k p q r => funext fun x => ?_⟩, h3⟩
-  obtain ⟨c, d⟩ := b k ⟨p, q, r⟩
-  have : ∀ κ ∈ Submodule.span ℂ ((fun p => onK (rt p.2 f) p.1) '' s),
-      κ ⟨k, c⟩ = κ ⟨1, by rw [metaplecticProjection_one]; exact one_mem_KA⟩ := fun κ hκ => by
-    refine Submodule.span_induction ?_ rfl (fun a b _ _ ha hb => by simp [ha, hb]) (fun c a _ ha => by simp [ha]) hκ
-    rintro _ ⟨p, hp, rfl⟩
-    simpa [onK, rt] using congrFun (d p hp) p.1
-  simpa [onK, rt] using this _ (h (h3 x))
 theorem exists_lagrange_interpolation_kType {du} (hf : Sec C M ρ du f) : ∃ (k : ℕ) (τ : Fin k → MetaplecticMaximalCompact C M → ℂ) (c : Fin k → MetaplecticMaximalCompact C M →₀ ℂ),
     (∀ j, τ j ∈ 𝒯 f) ∧ ∀ κ ∈ 𝒯 f, κ = ∑ j, ((c j).sum fun x a => a * κ x) • τ j := by
   have := T_fd hf
@@ -327,20 +277,6 @@ theorem T_int {du} (hf : Sec C M ρ du f) {U : Type} [MeasurableSpace U] {ν : M
     simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Finsupp.sum]
   rw [this]
   exact sum_mem fun j _ => Submodule.smul_mem _ _ (a j)
-theorem levelThetaFixedPoints_fd {du} (hf : Sec C M ρ du f) {φ} (h : IsFixedByIdempotent f φ) : FiniteDimensional ℂ (E4.CompactTranslateSpan φ) := by
-  obtain ⟨k, τ, c, a, b⟩ := exists_lagrange_interpolation_kType hf
-  have := FiniteDimensional.span_of_finite ℂ (Set.finite_range
-    fun j x => (c j).sum fun y a => a * onK φ x y)
-  refine Submodule.finiteDimensional_of_le (S₂ := Submodule.span ℂ (Set.range
-    fun j x => (c j).sum fun y a => a * onK φ x y)) (Submodule.span_le.2 ?_)
-  rintro _ ⟨k, hk, rfl⟩
-  have : rt k φ = ∑ j, τ j ⟨k, hk⟩ • fun x => (c j).sum fun y a => a * onK φ x y := funext fun x => by
-    refine (congrFun (b _ (h x)) ⟨k, hk⟩).trans ?_
-    rw [Finset.sum_apply, Finset.sum_apply]
-    exact Finset.sum_congr rfl fun j _ => mul_comm _ _
-  dsimp only
-  rw [this]
-  exact sum_mem fun j _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨j, rfl⟩)
 end EisensteinContinuation.C
 end
 end

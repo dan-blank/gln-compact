@@ -62,34 +62,3 @@ theorem mellin_ne {g : ℝ → ℂ} (hc : Continuous g) (hi : Integrable g) (h0 
   apply h0
   rw [← this]; funext w; simp [Real.fourierInv_eq]
 end SymplecticTransfer.HeightCountXiIntegral
-namespace SymplecticTransfer
-open HeightCountXiIntegral
-theorem tK : LocalDataObligation := by
-  intro F _ _ _ S0 n κ ψ m σ0 _ _ b0 ℒ φ M pk _ ς hς
-  obtain ⟨-, h1, C, h2⟩ := pk.hA
-  have hre : ∀ τ : ℝ, b0 + 1 < ((1 : ℤ) : ℝ) * (ς + τ * I : ℂ).re := fun τ => by simpa using hς
-  obtain ⟨c1, c2, c3⟩ := tprod_continuous_ne_zero_norm_le ((summable_residueCard_rpow_neg_subtype _ (σ := 2) one_lt_two).mul_left C)
-    (l := fun v (τ : ℝ) => pk.ℓA v (ς + τ * I))
-    (fun v => (h1 v).continuousOn.comp_continuous (by fun_prop) hre)
-    (fun v τ => (h2 v _ (hre τ)).2) fun v τ => (h2 v _ (hre τ)).1
-  have hp := fun v => LocalFactorsTheory.laurentEntire _ _ (one_lt_residueCard₇ _) (pk.hp v).1
-  choose B hB using fun v => (hp v).2.2 ς ς
-  have cp : Continuous fun τ : ℝ => ∏ v ∈ pk.T, pk.p v (ς + τ * I) :=
-    continuous_finsetProd _ fun v _ => (hp v).1.continuous.comp (by fun_prop)
-  have cg : Continuous fun τ : ℝ => cexp ((ς + τ * I) ^ 2) * (∏ v ∈ pk.T, pk.p v (ς + τ * I)) *
-      ∏' v, pk.ℓA v (ς + τ * I) := (Continuous.mul (by fun_prop) cp).mul c1
-  refine (mellin_ne cg ?_ ?_ ς).imp fun u h =>
-    ⟨h.1, mul_ne_zero (inv_ne_zero (by simp [Real.pi_ne_zero])) h.2⟩
-  · have i0 : Integrable fun τ : ℝ => cexp ((ς + τ * I) ^ 2) := by
-      refine Integrable.mono' ((integrable_exp_neg_mul_sq one_pos).const_mul (Real.exp (ς ^ 2)))
-        (Continuous.aestronglyMeasurable (by fun_prop)) (Eventually.of_forall fun τ => le_of_eq ?_)
-      rw [norm_exp, ← Real.exp_add]; congr 1; simp [sq]; ring
-    refine (i0.mul_bdd cp.aestronglyMeasurable (c := ∏ v ∈ pk.T, B v)
-      (Eventually.of_forall fun τ => ?_)).mul_bdd c1.aestronglyMeasurable (Eventually.of_forall c3)
-    rw [norm_prod]
-    exact Finset.prod_le_prod₀ (fun _ _ => norm_nonneg _) fun v _ => hB v _ (by simp) (by simp)
-  · obtain ⟨τ, hτ⟩ := ((eventually_all_finset pk.T).2 fun v _ =>
-      line_ne (hp v).1 (pk.hp v).2.1 ς).exists
-    exact fun e => mul_ne_zero (mul_ne_zero (exp_ne_zero _) (Finset.prod_ne_zero_iff.2 hτ)) (c2 τ)
-      (congrFun e τ)
-end SymplecticTransfer

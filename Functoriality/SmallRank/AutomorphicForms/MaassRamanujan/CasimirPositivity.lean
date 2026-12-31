@@ -5,8 +5,6 @@ import Functoriality.SmallRank.AutomorphicForms.MaassForms.AdelicLift
 import Functoriality.SmallRank.LFunctions.RankinSelberg.Statements
 import Functoriality.SmallRank.RealGroups.LanglandsClassification.Main
 import Functoriality.SmallRank.AutomorphicForms.TensorProduct.Defs
-import Functoriality.SmallRank.AutomorphicForms.MaassRamanujan.SphericalQuotient
-import Functoriality.SmallRank.AutomorphicForms.MaassForms.ModerateGrowthDecay
 section
 set_option linter.unusedVariables false
 set_option linter.deprecated false
@@ -177,22 +175,6 @@ namespace AutomorphicTensorProduct
 section
 open SymplecticTransfer AdelicSymplecticBasics EisensteinContinuation.N ContinuousLinearMap HeckeIntegralRelation LocalHarmonicAnalysis LocalHarmonicAnalysis.RestrictedProductFlath
 variable {F : Type} [Field F] [NumberField F] [IsTotallyReal F] {S0 : Finset (AdelicSymplecticBasics.Pl F)}
-set_option synthInstance.maxHeartbeats 400000 in
-set_option maxHeartbeats 1600000 in
-theorem spec' (φ) (h : MaassForm.IsBoundedCuspFormGL2 (F := F) (S0 := S0) φ) (h0 : φ ≠ 0) : ∃ ρ, ∃ R : MaassForm.GL2HilbertRealisation ρ, R.pr φ ≠ 0 ∧ ∃ ψ ∈ ρ.ρ,
-    ∫ g in ρ.m.D, φ g * starRingEnd ℂ (ψ g) ∂ρ.m.μ ≠ 0 := by
-  have hB : BorelSpace ↥(SymplecticTransfer.G1 F S0 (Fin 2)) := by
-    first | exact ⟨rfl⟩ | exact Subtype.borelSpace _ | infer_instance
-  obtain ⟨ρ, ψ, hψ, ne⟩ := discrete_GL2_finitePart φ h h0
-  obtain ⟨pr, hp⟩ := exists_equivariant_projection_lTwoClosure ρ.cusp.1 ρ.m.fd
-  have c2 : ∀ f, MaassForm.IsBoundedCuspFormGL2 f → f ∈ C2 _ _ ρ.m.μ ρ.m.D := fun f hf => ⟨hf.1, hf.2.2.1, memLp_two_of_continuous_of_bounded ρ.m hf.1 hf.2.1, hf.2.2.2⟩
-  obtain ⟨E, ip, P⟩ := exists_smoothTensorDecomposition_cuspRep ρ.cusp
-  have sm : ∀ x, MaassForm.IsSmoothVectorGL2 (piL ρ.cusp) x → x ∈ OpenFixedVectors (ur (piL ρ.cusp)) finiteAdelicLiftGL := fun x hx =>
-    mem_of_superset (hx.mem_nhds fun y hy => by rw [lift_iff.1 hy, map_one, map_one]; rfl) fun l hl => hl _ (lift_iff.2 rfl)
-  refine ⟨ρ, ⟨piL ρ.cusp, pr, fun f y hf => (hp f (c2 f hf)).1 y, fun x hx s => ?_⟩,
-    fun z => ne ((hp φ (c2 φ h)).2 z ψ hψ), ψ, hψ, ne⟩
-  obtain ⟨q, q1, q2⟩ := fin1 P (cuspFin_iso_multiplicityRep ρ P) hx (sm x s)
-  exact ⟨q, q1, fun x' l y s' hl => lift_iff.1 hl ▸ q2 x' (sm x' s') l⟩
 set_option synthInstance.maxHeartbeats 400000 in
 set_option maxHeartbeats 1600000 in
 theorem eq_zero_of_eLpNorm_two_eq_zero (ρ : CuspFin F S0 (Fin 2)) : ∀ ψ ∈ ρ.ρ, eLpNorm ψ 2 (ρ.m.μ.restrict ρ.m.D) = 0 → ψ = 0 := fun ψ m e => by
@@ -394,19 +376,6 @@ set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicTensorProduct
 open MaassForm SymplecticTransfer AdelicSymplecticBasics SymplecticTransfer.HeckeIntegralRelation AutomorphicRepresentationsGL.CM
-theorem hecke_of {F : Type} [Field F] [NumberField F] {v : AdelicSymplecticBasics.Pl F} {ρ ρ' : AutomorphicComparison.Rp (AutomorphicComparison.GLv (Fin 2) v)}
-    {z : Fin 2 → ℂ} (hQ : AutomorphicComparison.Quo ((f2 v).InducedFamilySpace z) ρ) (s : ρ.Sph) (h : AutomorphicRepresentationsGL.IsIsomorphicRep (AutomorphicRepresentationsGL.reidx o2.toEquiv ρ) ρ') :
-    AutomorphicRepresentationsGL.HeckeM ρ' fun a => (qv v : ℂ) ^ (-z a) := by
-  obtain ⟨e0, he0⟩ := h
-  let e : ρ.Y ≃ₗ[ℂ] ρ'.Y := e0
-  have he : ∀ g y, e (ρ.π g y) = ρ'.π g (e y) := he0
-  obtain ⟨T, T1, T2⟩ := hQ
-  obtain ⟨y, y0, hk⟩ := s
-  have : AutomorphicComparison.IsSubquotientRep ((f2 v).InducedFamilySpace z) ρ' := ⟨_, le_rfl, (f2 v).isRightInvariantSpace_inducedFamilySpace z, e.toLinearMap ∘ₗ T, by
-    rw [Submodule.map_comp]; exact Submodule.map_eq_top_iff.2 T1, fun g f hf =>
-    (congrArg e (T2 g f hf)).trans (he _ _)⟩
-  exact ⟨⟨e y, fun h => y0 (e.injective (h.trans (map_zero e).symm)), fun k h => by rw [← he, hk k h]⟩,
-    z, this, fun _ => rfl⟩
 variable {S0 : Finset (AdelicSymplecticBasics.Pl RatAsTotallyRealField.K)}
 theorem core (M : MaassRamanujanSelberg) (ρ : CuspFin RatAsTotallyRealField.K S0 (Fin 2)) {φ lam} (hb : IsBoundedCuspFormGL2 φ) (h0 : IsWeightZeroEigenfunction lam φ)
     (hn : ∃ ψ ∈ ρ.ρ, ∫ g in ρ.m.D, φ g * starRingEnd ℂ (ψ g) ∂ρ.m.μ ≠ 0) : (∃ x : ℝ, 1 / 4 ≤ x ∧ lam = x) ∧
@@ -424,73 +393,6 @@ theorem core (M : MaassRamanujanSelberg) (ρ : CuspFin RatAsTotallyRealField.K S
   have a : u.re = 0 := by simpa using a
   refine ⟨⟨1 / 4 + u.im ^ 2, by nlinarith [sq_nonneg u.im], ?_⟩, b⟩
   apply Complex.ext <;> simp [sq, a]
-theorem bound (M : MaassRamanujanSelberg) {p : ℕ} (hp : p.Prime)
-    (v : Pf RatAsTotallyRealField.K S0) (hv : ‖(p : Fv RatAsTotallyRealField.K v.1)‖ = (p : ℝ)⁻¹) {φ : AdelicGL2NormOne RatAsTotallyRealField.K S0 → ℂ} {lam} (h0 : IsWeightZeroEigenfunction lam φ) (hφ : IsBoundedCuspFormGL2 φ)
-    (ne : φ ≠ 0) (J : Subgroup (GL (Fin 2) (Af RatAsTotallyRealField.K S0)))
-    (hJ : IsOpen (J : Set (GL (Fin 2) (Af RatAsTotallyRealField.K S0))))
-    (sm : ∀ l ∈ J, ∀ y, IsNormOneLift l y → rt y φ = φ) (hK : ∀ k ∈ IntegralGLSubgroup v.1 (Fin 2), localToFiniteAdelicGL₂ v k ∈ J) (c : ℂ)
-    (hT : ∀ y : Option (Fin p) → AdelicGL2NormOne RatAsTotallyRealField.K S0, (∀ i, IsNormOneLift (localToFiniteAdelicGL₂ v (al _ p hp i)) (y i)) →
-      ∑ i, rt (y i) φ = c • φ) : ‖c‖ ≤ 2 * Real.sqrt p := by
-  have hF := stArith.1
-  have flath := LocalHarmonicAnalysis.RestrictedProductFlath.flathGL2_finitePart (F := RatAsTotallyRealField.K) (S0 := S0)
-  obtain ⟨ρ, R, hx, hn⟩ := spec' φ hφ ne
-  have fx : ∀ l ∈ J, ∀ y, IsNormOneLift l y → R.B.ρ y (R.pr φ) = R.pr φ := fun l hl y hy => by
-    rw [← R.eqv φ y hφ, sm l hl y hy]
-  have ls := locallySmooth_of_fixed_by_open R.B _ J hJ fx
-  obtain ⟨q, hq, e1⟩ := R.fin _ hx ls
-  obtain ⟨cc, hc⟩ := flath ρ v
-  obtain ⟨q', hq', e2⟩ := hc _ hq
-  have act : ∀ g y, IsNormOneLift (localToFiniteAdelicGL₂ v g) y → cc.π g (q' (q (R.pr φ))) = q' (q (R.pr (rt y φ))) :=
-    fun g y hy => ((congrArg (fun x => q' (q x)) (R.eqv φ y hφ)).trans
-      ((congrArg q' (e1 _ _ y ls hy)).trans (e2 g _ _ (finitePlaceEmbeddingGL_spec v g)))).symm
-  have hk : ∀ k ∈ IntegralGLSubgroup v.1 (Fin 2), cc.π k (q' (q (R.pr φ))) = q' (q (R.pr φ)) := fun k hk => by
-    obtain ⟨y, hy⟩ := exists_lift (localToFiniteAdelicGL₂ v k)
-    rw [act k y hy, sm _ (hK k hk) y hy]
-  have hT' : ∑ i, cc.π (al _ p hp i) (q' (q (R.pr φ))) = c • q' (q (R.pr φ)) := by
-    choose y hy using fun i => exists_lift (localToFiniteAdelicGL₂ v (al (Fv RatAsTotallyRealField.K v.1) p hp i))
-    have := congrArg (fun f => q' (q (R.pr f))) (hT y hy)
-    simp only [map_sum, map_smul] at this
-    exact (Finset.sum_congr rfl fun i _ => act _ _ (hy i)).trans this
-  obtain ⟨z, hQ⟩ := sphQuo' hF hp hv (AutomorphicComparison.localComponentRep cc) ⟨cc.smooth, cc.irr⟩ hq' hk hT'
-  refine stBound _ hF p hp v.1 hv (AutomorphicComparison.localComponentRep cc) (f2 v.1) z _ c Function.injective_id (fun _ _ => rfl) (fun i => ?_)
-    hQ hq' hk hT'
-  have := (core M ρ hφ h0 hn).2 v.1 _ (hecke_of (ρ := AutomorphicComparison.localComponentRep cc) hQ ⟨_, hq', hk⟩
-    ((LocalHarmonicAnalysis.locAll.1 _ _ (C0 o2 AutomorphicRepresentationsGL.heckeAbs ρ) v.1).2.2.1 _ (C0_loc o2 AutomorphicRepresentationsGL.heckeAbs ρ v cc))) i
-  rw [Complex.norm_cpow_eq_rpow_re_of_pos (residueCard_pos₃ _), ← Real.rpow_zero (qv v.1),
-    Real.rpow_right_inj (residueCard_pos₃ _) (one_lt_residueCard₇ _).ne'] at this
-  simpa using this
-theorem ram (M : MaassRamanujanSelberg) : Ramanujan := by
-  intro N χ lam f p hp a h0 hpN hf ha
-  obtain ⟨v, v₀, hne, hv, ho, hN⟩ := (stArith.2 _ stArith.1).2.2 p hp
-  obtain ⟨w⟩ : Nonempty (InfinitePlace RatAsTotallyRealField.K) := inferInstance
-  obtain ⟨δ, c, d⟩ := exists_delta hp hpN
-  have hi := inv_of (S0 := {v₀}) (w := w) stArith stArith.1 (lev_one h0) hf.toIsMaass
-  let v' : Pf RatAsTotallyRealField.K {v₀} := ⟨v, by simpa using hne⟩
-  have b := bound M hp v' hv (isWeightZeroEigenfunction_adelicLift (w := w) stArith stArith.1 (lev_one h0) hf.toIsMaass)
-    (cb2 (w := w) stArith stCuspQ stArith.1 (lev_one h0) hf.toIsMaass)
-    (ad_ne stArith stArith.1 (lev_one h0) hf.toIsMaass) (KlA {v₀} {1} N) (isOpen_adelicLevelSubgroup h0)
-    (fun l hl y hy => funext fun g => (ad_lift hi hy g.1).trans
-      (ad_right hi (one_prod_mem_positiveLevelSubgroup hl) (by rw [rR_one_prod_eq_one, one_smul]) _))
-    (fun k hk => mem_adelicLevelSubgroup.2 fun u => by
-      by_cases e : u = v'
-      · subst e; rw [(finitePlaceEmbeddingGL_spec _ k).1]; exact Kl_unr (hN N hpN) hk
-      · rw [(finitePlaceEmbeddingGL_spec v' k).2 u e]; exact one_mem _)
-    (Real.sqrt p * a) fun y hy => funext fun g => by
-      rw [Finset.sum_apply]
-      exact (Finset.sum_congr rfl fun i _ => ad_lift hi (hy i) g.1).trans
-        (ad_hecke hp (v := v') hv ho (hN N hpN) c d stArith.1 h0 hf ha g.1)
-  have s : 0 < Real.sqrt p := Real.sqrt_pos.2 (by exact_mod_cast hp.pos)
-  rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg s.le, mul_comm] at b
-  exact le_of_mul_le_mul_right b s
-theorem sel (M : MaassRamanujanSelberg) : Selberg := by
-  intro Γ lam f hΓ hf
-  have ar := stArith
-  obtain ⟨N, hL⟩ := lev_cong hΓ
-  obtain ⟨w⟩ : Nonempty (InfinitePlace RatAsTotallyRealField.K) := inferInstance
-  have c := cb2 (S0 := ∅) (w := w) ar stCuspQ ar.1 hL hf
-  obtain ⟨ρ, hρ⟩ := LocalHarmonicAnalysis.RestrictedProductFlath.discrete_GL2_finitePart _ c (ad_ne ar ar.1 hL hf)
-  exact (core M ρ c (isWeightZeroEigenfunction_adelicLift ar ar.1 hL hf) hρ).1
-theorem e8 : E8 := fun M => ⟨⟨sel M, ram M⟩, selbergMod (sel M), ramanujanMod (ram M)⟩
 end AutomorphicTensorProduct
 end
 end

@@ -19,10 +19,6 @@ theorem exists_step_near (y : Flag α) (t : ℝ) (p : 0 < ε) : ∃ s : ℚ, s <
   exact add_le_add ((le_div_iff₀' (sub_pos.2 l')).2 (sub_mul_exc_le_dist₂ y z l'.le))
     ((excess_triangle₄ _ (y r) _).trans (add_le_add ((le_div_iff₀' (sub_pos.2 l)).2 (sub_mul_exc_le_dist₂ z y l.le)) (excess_le_dist₂ ..)))
 
-theorem isClosed_in {P : α → Prop} (c : IsClosed {X | P X}) : IsClosed {y : Flag α | y.In P} := isClosed_iff_frequently.2 fun y f t =>
-  c.closure_subset <| Metric.mem_closure_iff.2 fun _ p =>
-    let ⟨s, _, e⟩ := exists_step_near y t p; let ⟨_, m, d⟩ := (f.and_eventually e).exists; ⟨_, m s, d⟩
-
 theorem stronglyMeasurable_of_dist {X : Type*} [MetricSpace X] {f : Ω → X} (s : TopologicalSpace.IsSeparable (range f)) (m : ∀ x, Measurable fun ω => dist (f ω) x) :
     StronglyMeasurable f := by
   borelize X
@@ -80,18 +76,5 @@ theorem integrates_integral {f : Ω → ℝ → ℝ} {v : Ω → ℝ} (h : ∀ �
     by_cases k : t ∈ Icc (-R) R; exacts [by simpa [k] using b ω t, by simpa [k] using z ω t (by grind)]
   obtain rfl := funext fun ω => (h ω).eq
   exact ⟨m.stronglyMeasurable.integral_prod_right.measurable, i.integral_prod_right, (integral_integral_swap i).symm⟩
-
-theorem integrates_integral_pair {y z : Ω → Flag α} {a' b'} (h : ∀ ω, (y ω).LawSupportedIn (Icc a b)) (k : ∀ ω, (z ω).LawSupportedIn (Icc a' b'))
-    (m : ∀ t, Measurable fun ω => (y ω).meanOn (z ω t)) :
-    Integrates (fun t => ∫ ω, (y ω).meanOn (z ω t) ∂μ - if t ≤ 0 then ∫ ω, (y ω).mean ∂μ else 0) (∫ ω, pair (y ω) (z ω) ∂μ) := by
-  have e (y : Flag α) (t : ℝ) : (if t ≤ 0 then y.mean else 0) = y.meanOn ((0 : Flag α) t) := by simp [Flag.zero_apply, apply_ite y.meanOn]
-  have n t : Measurable fun ω => (y ω).meanOn ((0 : Flag α) t) := by
-    simp only [← e]; split_ifs; exacts [by simpa [(lawSupportedIn_Icc_iff.1 (k _)).1] using m a', by simp]
-  have B ω A : |(y ω).meanOn A| ≤ max |a| |b| * rk (⊤ : α) := by grw [abs_meanOn_le_rk (h ω), rk_le_top A]
-  refine (integrates_integral (μ := μ) (f := fun ω t => (y ω).meanOn (z ω t) - (y ω).meanOn ((0 : Flag α) t)) (fun ω => by simpa only [e] using (y ω).integrates_pair (z ω))
-    (fun t => (m t).sub (n t)) (fun ω t => (((y ω).continuous_meanOn.tendsto _).comp (tendsto_left ..)).sub (((y ω).continuous_meanOn.tendsto _).comp (tendsto_left ..))) _ (max |a'| |b'|)
-    (fun ω t => (abs_sub ..).trans (add_le_add (B ..) (B ..))) fun ω t l => by rw [step_outside (k ω) l, sub_self]).2.congr (fun t => ?_) rfl
-  rw [integral_sub (.of_bound (m t).aestronglyMeasurable _ (.of_forall fun _ => B ..)) (.of_bound (n t).aestronglyMeasurable _ (.of_forall fun _ => B ..))]
-  simp only [← e]; split_ifs <;> simp
 
 end GaussianFoundations.Existence.Flags

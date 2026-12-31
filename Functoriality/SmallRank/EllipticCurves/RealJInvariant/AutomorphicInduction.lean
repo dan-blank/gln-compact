@@ -411,8 +411,6 @@ noncomputable section
 namespace TotallyRealModularity
 open AutomorphicRepresentationsGL hiding WBC
 
-theorem qCh : QCh := QuadraticExtensionCharacter.quadraticCharacterStatement_holds
-
 theorem exS (I : AutomorphicTensorProduct.In) (S : SupercuspidalCorrespondenceExists) (T : LocalLanglandsCorrespondence.ReciprocityTransport) (X : TotallyRealFunctoriality.X2) : ExS := QuadraticExtensionCharacter.exs I S T X
 end TotallyRealModularity
 end
@@ -509,8 +507,4 @@ theorem asm' : T.CMAssemblyOverSubfield :=
   asm (cmGaloisSplitting_of EllipticTateModule.L.pm EllipticTateModule.L.n3 EllipticTateModule.ta EllipticTateModule.L.existenceProperty EllipticTateModule.L.goodReductionBasics₂ EllipticTateModule.L.tateDeterminantCyclotomic_holds EllipticTateModule.L.ordinaryUnramifiedQuotient_holds EllipticTateModule.L.fiveTorsionSplitOrdinary_holds EllipticTateModule.ine EllipticTateModule.L.cheb)
     (hcw EllipticTateModule.L.existenceProperty EllipticTateModule.L.goodReductionBasics₂ EllipticTateModule.L.tateModuleGoodReduction₂ EllipticTateModule.L.tateDeterminantCyclotomic_holds EllipticTateModule.L.ordinaryUnramifiedQuotient_holds) inducedSumInfinitesimalChar_holds EllipticTateModule.L.existenceProperty EllipticTateModule.L.goodReductionBasics₂ EllipticTateModule.L.tateModuleGoodReduction₂ EllipticTateModule.L.tateDeterminantCyclotomic_holds (EllipticTateModule.sel EllipticTateModule.L.cheb) EllipticTateModule.ine
 end EllipticTateModule.UnitaryHeckeCharacterCM
-namespace EllipticTateModule
-theorem mainCM : CMEllipticCurveModularHasseWeil :=
-  mainCM_of UnitaryHeckeCharacterCM.asm' (UnitaryHeckeCharacterCM.cmTransportToSubfield_of_pointMap L.pm L.n1) (UnitaryHeckeCharacterCM.partialLFunction_entire RankinSelbergTheory.Main.part BaseChangeAndInduction.Main.glob) br L.goodReductionBasics₂
-end EllipticTateModule
 end

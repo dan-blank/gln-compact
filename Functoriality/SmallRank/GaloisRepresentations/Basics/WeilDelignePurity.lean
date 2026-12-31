@@ -782,7 +782,6 @@ theorem weilDeligneFacts_holds : T.WeilDeligneFacts where
         (by rw [hom_one hr.1, Units.val_one, Matrix.map_one _ (map_zero _) (map_one _)]) hc d
       rw [toLin'_apply', toLin'_apply']
       exact this
-theorem weilDeligneFacts_of_weilGroupTheorems : WeilGroupTheorems → T.WeilDeligneFacts := fun _ => weilDeligneFacts_holds
 end AutomorphicRepresentationsGL
 end
 end

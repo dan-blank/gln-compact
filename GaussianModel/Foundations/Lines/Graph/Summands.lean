@@ -198,8 +198,6 @@ theorem prod {g : E → β} (h : G.Respects f Y) (k : G.Respects g Y) : G.Respec
   Measurable.prodMk (m := G.sigma Y) h k
 theorem sup (h : G.Respects f Y) (k : G.Respects f Z) : G.Respects f (Y ⊔ Z) := fun _ hs => (h hs).sup (k hs)
 theorem inf (h : G.Respects f Y) (k : G.Respects f Z) : G.Respects f (Y ⊓ Z) := fun _ hs => (h hs).inf (k hs)
-theorem iSup {Y : ι → L} (h : ∀ n, G.Respects f (Y n)) (hf : Measurable f := by fun_prop) : G.Respects f (⨆ n, Y n) :=
-  fun _ hs => .iSup (h · hs) (hf hs)
 theorem span (h : G.Respects f Y) (T : Set Λ) (K : L) (d : Disjoint S T := by legs) (hK : Lies T K := by legs) :
     G.Respects f (span T K Y) := fun s hs => .of_proj (h hs).1 (by
   rw [← span_proj (G.isCompl _ (h hs).1) hK]

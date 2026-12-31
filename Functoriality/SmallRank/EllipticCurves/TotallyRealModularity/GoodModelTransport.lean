@@ -158,39 +158,16 @@ def Low : Prop := ∀ (f : GL (Fin 2) ℝ → ℂ) (m : ℤ), GT.SmoothAt (Monoi
   (∀ (θ : ℝ) g, f (g * GT.ex !![0, 1; -1, 0] θ) = exp (m * θ * I) * f g) →
   (∀ g, GT.casimir (GT.lie (MonoidHom.id _)) f g = 0) →
   ∃ g h, ∫ θ in (0 : ℝ)..2 * Real.pi, exp (-(2 * θ * I)) * f (g * GT.ex !![0, 1; -1, 0] θ * h) ≠ 0
-def Keep {F : Type} [Field F] [NumberField F] (φ ψ : GT.G F → ℂ) : Prop := ∀ (ι : Type) [Fintype ι] (c : ι → ℂ)
-  (k : ι → GL (Fin 2) (IsDedekindDomain.FiniteAdeleRing (𝓞 F) F)),
-  (∀ g, ∑ i, c i * φ (g * TotallyRealEllipticStatement.jAf (k i)) = 0) → ∀ g, ∑ i, c i * ψ (g * TotallyRealEllipticStatement.jAf (k i)) = 0
-def HasCasimirZero {F : Type} [Field F] [NumberField F] (φ : GT.G F → ℂ) : Prop := GT.IsCusp φ ∧
-  (∀ z g, φ (GT.diag z z * g) = φ g) ∧ ∀ (w : InfinitePlace F) (hw : w.IsReal),
-    GT.SmoothAt (GT.jInf w (ringEquivRealOfIsReal hw)) φ ∧
-    ∀ g, GT.casimir (GT.lie (GT.jInf w (ringEquivRealOfIsReal hw))) φ g = 0
-def PassageToParallelWeightTwo : Prop := ∀ (F : Type) [Field F] [NumberField F] [IsTotallyReal F] (φ : GT.G F → ℂ), HasCasimirZero φ →
-  ∃ ψ, HasCasimirZero ψ ∧ Keep φ ψ ∧ ∀ w hw, IsLowestWeightTwoAt ψ w hw
-def ToWeightTwoOfLowering : Prop := GT.Main → Low → PassageToParallelWeightTwo
-def Hol : Prop := ∀ (F : Type) [Field F] [NumberField F] [IsTotallyReal F] (φ : GT.G F → ℂ), HasCasimirZero φ →
-  ∀ w hw, IsLowestWeightTwoAt φ w hw → TotallyRealEllipticStatement.HolWeightTwoAt φ w hw
-def ExistsSphericalFixedVector : Prop := ∀ (F : Type) [Field F] [NumberField F] [IsTotallyReal F] (π : Cusp F (Fin 2)), QuaternionJacquetLanglands.IsWeightTwo π →
-  π.IsCC (Hecke.one F) → ∃ φ : GT.G F → ℂ, HasCasimirZero φ ∧ IsOpen {k | ∀ g, φ (g * TotallyRealEllipticStatement.jAf k) = φ g} ∧
-    ∀ v, (π.loc v).Sph → TotallyRealEllipticStatement.UnramifiedAt φ v ∧ TotallyRealEllipticStatement.HeckeEigen φ v ((√(q v) : ℝ) * (RamanujanSelberg.satR π v).sum)
-def ForAllTotallyRealCurves (p : ∀ (F : Type) [Field F] [NumberField F], WeierstrassCurve F → Prop) : Prop :=
-  ∀ (F : Type) [Field F] [NumberField F] [IsTotallyReal F] (W : WeierstrassCurve F) [W.IsElliptic], p F W
-def ModularityAndHasseBound : Prop := ForAllTotallyRealCurves fun _ _ _ W => IsModularRepresentationForm W → IsModular W ∧ (Hol → TotallyRealEllipticStatement.Modular W) ∧
-  ∀ v, Good W v → |(a W v : ℝ)| ≤ 2 * √(q v)
-def ModEOf : Prop := GT.Main → GoodModelsExist → CentralCharacterFromSatake → ExistsSphericalFixedVector → PassageToParallelWeightTwo → ModularityAndHasseBound
 def Ent {F : Type} [Field F] [NumberField F] (W : WeierstrassCurve F) : Prop :=
   ∀ S : Finset (Pl F), (∀ v ∉ S, Good W v) → ∃ L : ℂ → ℂ, Differentiable ℂ L ∧
     ∀ s : ℂ, 3 / 2 < s.re → HasProd (fun v : {v // v ∉ S} =>
       (1 - a W v * (q v.1 : ℂ) ^ (-s) + (q v.1 : ℂ) ^ (1 - 2 * s))⁻¹) (L s)
-def EntireOfModular : Prop := RankinSelbergTheory.Part → ∀ (F : Type) [Field F] [NumberField F] (W : WeierstrassCurve F), IsModularRepresentationForm W → Ent W
 def LSeriesEqEulerProduct : Prop := GoodModelsExist → ∀ (F : Type) [Field F] [NumberField F] (W : WeierstrassCurve F) [W.IsElliptic],
   (∀ v, Good W v → |(a W v : ℝ)| ≤ 2 * √(q v)) → Ent W → HasseWeil W
 def Quad : Prop := ∀ (F : Type) [Field F] [NumberField F] (η : UC F), η.1.1 = 1 →
   (∀ᶠ v in cofinite, RamanujanSelberg.sat η v = {1} ∨ RamanujanSelberg.sat η v = {-1}) → (¬ ∀ᶠ v in cofinite, RamanujanSelberg.sat η v = {1}) →
   ∃ (K : Type) (_ : Field K) (_ : NumberField K) (_ : Algebra F K), Module.finrank F K = 2 ∧
     ∀ᶠ v in cofinite, (v.asIdeal.map (algebraMap (𝓞 F) (𝓞 K))).IsPrime → RamanujanSelberg.sat η v = {-1}
-def SatoTateOfModular : Prop := CyclicBaseChange.SatoTateGL2 → CyclicBaseChange.PrimeIdeal → RamanujanSelberg.Up → RamanujanSelberg.Dn → GoodModelsExist → WeightTwoIffInfinitesimalCharacter → Quad →
-  ForAllTotallyRealCurves fun _ _ _ W => IsModularRepresentationForm W → ¬ IsOfCMType W → SatoTate W
 end TotallyRealModularity
 end
 end
@@ -350,43 +327,6 @@ theorem good_iff (hDn : RamanujanSelberg.Dn) (hsat : ∀ v, Good W v → Ramanuj
     exact ⟨α, β, hs ▸ hsat v hv, by rw [hp, one_pow], _, h, by rw [ht, hc, one_mul]⟩
 
 end TotallyRealModularity.SatoTateDeduction
-namespace TotallyRealModularity
-open SatoTateDeduction
-theorem stOf : SatoTateOfModular := by
-  intro hST hPI hUp hDn hGM hI2 hQ F _ _ _ W _ hM hCM
-  obtain ⟨π, hw, hπ⟩ := hM
-  obtain ⟨f, hn, hs, hinf⟩ := hUp F ⟨⟨2, π⟩, two_pos, hw.1⟩
-  have hsat : ∀ v, Good W v → RamanujanSelberg.Sat v f.φ (sE W v) := fun v hv => by
-    have := hs v (hπ v hv).1
-    rwa [show RamanujanSelberg.satR π v = sE W v from (hπ v hv).2] at this
-  have hg : ∀ᶠ v in cofinite, Good W v := (hGM F W).2
-  have hU : CyclicBaseChange.Unr f := hg.mono fun v hv => ⟨_, hsat v hv⟩
-  have hτ : ∃ τ s t, RamanujanSelberg.HasInfinitesimalCharacter (τ : F →+* ℂ) f.φ {s, t} ∧ s ≠ t := by
-    let τ : F →+* ℂ := (Classical.arbitrary (InfinitePlace F)).embedding
-    refine ⟨τ, 1 / 2, -1 / 2, ?_, by norm_num⟩
-    have := hinf τ
-    rwa [show π.inf τ = {1 / 2, -1 / 2} from (hI2 F π hw.1).1 hw τ] at this
-  have hfull := (hST F (Or.inl inferInstance) f hn hU (not_dihedral_of_not_cmType hDn hQ hsat hg hCM) hτ).2.2
-  intro x y hx hxy hy
-  have hd := hfull 1 (cenOrd hsat hg) 1 (by norm_num) x y hx hxy hy
-  have hd2 := hd.comp tendsto_natCast_atTop_atTop
-  have hD := den_top hPI F
-  have hB : {v : Pl F | ¬ Good W v}.Finite := Filter.eventually_cofinite.1 hg
-  rw [Nat.cast_one, inv_one, one_mul] at hd2
-  refine tend_aux (N := fun X : ℕ => ({v : Pl F | q v ≤ X ∧ ∃ α β, RamanujanSelberg.Sat v f.φ {α, β} ∧ α * β = (1 : ℂ) ^ 2 ∧
-    ∃ t ∈ Set.Icc x y, α + β = 1 * ((t : ℝ) : ℂ)}.ncard : ℝ)) (B := ({v : Pl F | ¬ Good W v}.ncard : ℝ)) hD ?_ ?_
-  · refine hd2.congr fun X => ?_
-    simp only [Function.comp, q_le]
-  · filter_upwards [hD.eventually_gt_atTop 0] with X hX
-    have hfin : {v : Pl F | q v ≤ X}.Finite := Set.finite_of_ncard_pos (by exact_mod_cast hX)
-    refine ncard_diff (hfin.subset fun v h => h.1) (hfin.subset fun v h => h.1) hB ?_ ?_
-    · rintro v ⟨h1, h2⟩
-      by_cases hv : Good W v
-      · exact Or.inl ⟨h1, hv, (good_iff hDn hsat hv x y).1 h2⟩
-      · exact Or.inr hv
-    · rintro v ⟨h1, h2, h3⟩
-      exact Or.inl ⟨h1, (good_iff hDn hsat h2 x y).2 h3⟩
-end TotallyRealModularity
 end
 end
 section
@@ -704,25 +644,6 @@ namespace TotallyRealModularity
 namespace ModularityQuadraticParameters
 variable {k F : Type} [Field k] [NumberField k] [Field F] [NumberField F]
 
-def pull (σ : k ≃+* F) (v : Pl F) : Pl k where
-  asIdeal := v.asIdeal.comap (RingOfIntegers.mapRingHom (σ : k →+* F))
-  isPrime := Ideal.comap_isPrime _ _
-  ne_bot := by
-    obtain ⟨x, hx, h0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot v.ne_bot
-    intro h
-    have hm : RingOfIntegers.mapRingHom (σ.symm : F →+* k) x ∈ v.asIdeal.comap (RingOfIntegers.mapRingHom (σ : k →+* F)) := by
-      rw [Ideal.mem_comap]
-      convert hx
-      ext; simp
-    rw [h, Ideal.mem_bot] at hm
-    apply h0
-    ext
-    have := congrArg (fun y : 𝓞 k => ((y : k))) hm
-    simpa using this
-
-theorem mem_pull (σ : k ≃+* F) (v : Pl F) (x : 𝓞 k) :
-    x ∈ (pull σ v).asIdeal ↔ RingOfIntegers.mapRingHom (σ : k →+* F) x ∈ v.asIdeal := Iff.rfl
-
 theorem sE_eq_of_q_eq_of_a_eq {W : WeierstrassCurve F} {W' : WeierstrassCurve k} {v : Pl F} {u : Pl k} (hq : q u = q v)
     (ha : a W' u = a W v) : sE W' u = sE W v := by
   rw [sE, sE, hq, ha]
@@ -744,41 +665,6 @@ theorem modFOf : ModFOf := by
   obtain ⟨⟨_, hS⟩, h⟩ := hM P hP hv
   exact ⟨hS, h⟩
 
-theorem modTOf : ModTOf := by
-  intro tr md gm gt inf mf F _ _ _ W _
-  obtain ⟨f, k, _, _, _, x, s, σ, -, -, hk, -⟩ := md.1 ℚ F
-  have : IsTotallyReal k := hk inferInstance
-  obtain ⟨π, hW, hM⟩ := mf k (W.map (σ.symm : F →+* k))
-  obtain ⟨p, hp, h⟩ := tr F k σ.symm
-  obtain ⟨⟨⟨n, ρ⟩, hn, hu⟩, e, hi, hv⟩ := h ⟨⟨2, π⟩, two_pos, hW.1⟩
-  have e' : n = 2 := e
-  subst e'
-  refine ⟨ρ, ?_, fun v hv' => ?_⟩
-  · refine (inf F ρ hu).2 fun τ => ?_
-    have h1 := hi (τ.comp (σ : k →+* F))
-    have h2 : (τ.comp (σ : k →+* F)).comp (σ.symm : F →+* k) = τ := by ext; simp
-    rw [h2] at h1
-    exact h1.trans (((inf k π hW.1).1 hW) _)
-  · have hiff := ModularityQuadraticParameters.mem_pull σ v
-    obtain ⟨hq, hg⟩ := gt k F σ v (ModularityQuadraticParameters.pull σ v) hiff
-    obtain ⟨b, hb⟩ := ((gm F W).1 v).1.1 hv'
-    have hb1 := ((gm F W).1 v).2 b hb
-    have hb2 := hg W b hb
-    have g' := ((gm k (W.map (σ.symm : F →+* k))).1 (ModularityQuadraticParameters.pull σ v))
-    have hb3 := g'.2 b hb2
-    obtain ⟨hS, hs⟩ := hM _ (g'.1.2 ⟨b, hb2⟩)
-    have hpv : p (ModularityQuadraticParameters.pull σ v) = v := by
-      refine IsDedekindDomain.HeightOneSpectrum.ext (Ideal.ext fun y => ?_)
-      rw [hp, ModularityQuadraticParameters.mem_pull]
-      have : RingOfIntegers.mapRingHom (σ : k →+* F) (RingOfIntegers.mapRingHom (σ.symm : F →+* k) y) = y := by
-        ext; simp
-      rw [this]
-    have h3 := hv (ModularityQuadraticParameters.pull σ v)
-    rw [hpv] at h3
-    refine ⟨h3.1.2 hS, ?_⟩
-    have h4 := h3.2.1 hS
-    exact h4.trans (hs.trans (ModularityQuadraticParameters.sE_eq_of_q_eq_of_a_eq hq (hb3.symm.trans hb1)))
-
 end TotallyRealModularity
 end
 end
@@ -795,45 +681,8 @@ theorem sm (h : SmoothAt j φ) (g) : SmoothG fun x => φ (g * j x) := h g
 theorem lie_mul_eq_lD (X g x) : lie j X φ (g * j x) = lD X (fun x => φ (g * j x)) x := by
   simp only [lie, lieDerivativeAlong, map_mul, mul_assoc, MonoidHom.id_apply]; rfl
 theorem lie_one (X g) : lie j X φ g = lD X (fun x => φ (g * j x)) 1 := by rw [← lie_mul_eq_lD, map_one, mul_one]
-theorem sa_lie (h : SmoothAt j φ) (X) : SmoothAt j (lie j X φ) := fun g => by
-  have := smoothG_lieDerivative (sm h g) X
-  rw [← funext (lie_mul_eq_lD X g)] at this; exact this
-theorem der (h : SmoothAt j φ) (X g t) :
-    HasDerivAt (fun t => φ (g * j (ex X t))) (lie j X φ (g * j (ex X t))) t := by
-  have := LocalHarmonicAnalysis.Lr.F.hasDerivAt_mul_expG (sm h g) X 1 t
-  simp only [one_mul] at this
-  rw [lie_mul_eq_lD]; exact this
 theorem ex0 (X : M2 ℝ) : ex X 0 = 1 := expG_zero X
-theorem hasDerivAt_lie_zero (h : SmoothAt j φ) (X g) : HasDerivAt (fun t => φ (g * j (ex X t))) (lie j X φ g) 0 := by
-  simpa only [ex0, map_one, mul_one] using der h X g 0
-theorem lie_addX (h : SmoothAt j φ) (X Y) : lie j (X + Y) φ = lie j X φ + lie j Y φ := funext fun g => by
-  simp only [Pi.add_apply, lie_one]; exact congrFun ((lX (sm h g)).map_add X Y) 1
-theorem lie_smul_left (h : SmoothAt j φ) (c : ℝ) (X) : lie j (c • X) φ = (c : ℂ) • lie j X φ := funext fun g => by
-  simp only [Pi.smul_apply, lie_one]; exact congrFun ((lX (sm h g)).map_smul c X) 1
-theorem lie_add (h : SmoothAt j φ) (h' : SmoothAt j ψ) (X) : lie j X (φ + ψ) = lie j X φ + lie j X ψ :=
-  funext fun g => ((hasDerivAt_lie_zero h X g).add (hasDerivAt_lie_zero h' X g)).deriv
-theorem lie_smul (h : SmoothAt j φ) (c : ℂ) (X) : lie j X (c • φ) = c • lie j X φ :=
-  funext fun g => ((hasDerivAt_lie_zero h X g).const_mul c).deriv
 def tr (x : H) (φ : H → ℂ) (g : H) : ℂ := φ (g * x)
-theorem lie_tr (X : M2 ℝ) (h : G2 ℝ) : lie j X (tr (j h) φ) = tr (j h) (lie j (h⁻¹.val * X * h.val) φ) := funext fun g => by
-  have e (t : ℝ) : ex (h⁻¹.val * X * h.val) t = h⁻¹ * ex X t * h := by
-    have := expG_conj X h⁻¹ t
-    rwa [inv_inv] at this
-  simp only [lie, tr, e]; simp [mul_assoc]
-theorem casimir_eq_DD_invariantTensor : casimir (lie j) φ = DD j CasimirInvariantTensor.c3 (CasimirInvariantTensor.X3 ℝ) (CasimirInvariantTensor.Y3 ℝ) φ := by
-  funext g
-  simp only [DD, CasimirInvariantTensor.sum3, casimir]
-  simp only [CasimirInvariantTensor.c3, CasimirInvariantTensor.X3, CasimirInvariantTensor.Y3, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
-  ring
-theorem casimir_translate (s : SmoothAt j φ) (h : G2 ℝ) (g) : casimir (lie j) (tr (j h) φ) g = casimir (lie j) φ (g * j h) := by
-  let β : M2 ℝ →ₗ[ℝ] M2 ℝ →ₗ[ℝ] ℂ := LinearMap.mk₂ ℝ (fun X Y => lie j X (lie j Y φ) (g * j h))
-    (fun X X' Y => by rw [lie_addX (sa_lie s Y)]; rfl) (fun c X Y => by rw [lie_smul_left (sa_lie s Y)]; rfl)
-    (fun X Y Y' => by rw [lie_addX s, lie_add (sa_lie s Y) (sa_lie s Y')]; rfl)
-    (fun c X Y => by rw [lie_smul_left s, lie_smul (sa_lie s Y)]; rfl)
-  have := CasimirInvariantTensor.adInvR β h⁻¹
-  rw [inv_inv] at this
-  simp only [casimir_eq_DD_invariantTensor, DD, lie_tr]
-  exact this
 theorem dInt {p p' : ℝ → ℝ → ℂ} (c : Continuous (uncurry p)) (c' : Continuous (uncurry p'))
     (d : ∀ t θ, HasDerivAt (fun t => p t θ) (p' t θ) t) :
     HasDerivAt (fun t => ∫ θ in (0 : ℝ)..2 * Real.pi, p t θ) (∫ θ in (0 : ℝ)..2 * Real.pi, p' 0 θ) 0 := by
@@ -1011,36 +860,8 @@ theorem down (k : ℕ) : ∀ f : S, f ∈ Z 2 → RightDerivationRotation f = ((
     refine r.resolve_left (not_or.2 ⟨?_, ?_⟩)
     · norm_cast
     · rw [add_sub_cancel_left]; norm_cast
-theorem low_pos {f : S} {m : ℤ} (z : f ∈ Z 2) (h2 : 2 ≤ m) (e : Even m)
-    (h : ∀ (θ : ℝ) g, f.1 (g * rot θ) = exp (m * θ * I) * f.1 g) (c : ∀ g, casimir (lie (.id _)) f.1 g = 0) : f = 0 := by
-  obtain ⟨k, rfl⟩ : ∃ k : ℕ, m = 2 + 2 * k := by
-    obtain ⟨r, rfl⟩ := e
-    exact ⟨(r - 1).toNat, by omega⟩
-  have w := W_of h
-  have r := raising_lowering_eq_smul w c
-  push_cast at w r
-  exact down k f z w r
 def eps : G2 ℝ := GT.diag 1 (-1)
-theorem rot_eps (θ : ℝ) : rot θ * eps = eps * rot (-θ) := Units.ext (by
-  simp only [Units.val_mul, sanRot _]; simp [eps, GT.diag])
 end TotallyRealModularity.Lo
-namespace TotallyRealModularity
-open Lo AutomorphicRepresentationsGL.Loc GT
-theorem low : Low := fun f m s ne h2 e w c => by
-  by_contra! z
-  have s' : AutomorphicRepresentationsGL.SmoothG f := by simpa using sm s 1
-  have z' : ∀ h g, av (.id _) 2 h f g = 0 := fun h g => by simpa [av] using z g h
-  rcases le_abs.1 h2 with h | h
-  · exact ne (congrArg Subtype.val (low_pos (f := ⟨f, s'⟩) z' h e w c))
-  · have := low_pos (f := ⟨tr eps f, smoothG_rightTranslate s' eps⟩) (m := -m)
-      (fun h g => by simpa only [av, tr, mul_assoc, MonoidHom.id_apply] using z' (h * eps) g) h e.neg
-      (fun θ g => by
-        simp only [tr, mul_assoc, rot_eps]
-        rw [← mul_assoc, w]; congr 2; push_cast; ring)
-      fun g => (casimir_translate (j := .id _) s eps g).trans (c _)
-    refine ne (funext fun g => ?_)
-    simpa [tr] using congrFun (congrArg Subtype.val this) (g * eps⁻¹)
-end TotallyRealModularity
 end
 end
 section

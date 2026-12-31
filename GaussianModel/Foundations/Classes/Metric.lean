@@ -86,8 +86,6 @@ theorem tendsto_mapSub (f : Mat ι κ) (h : Tendsto X l (𝓝 X₀)) : Tendsto (
   ((continuous_map f).tendsto _).comp h
 theorem tendsto_comapSub (f : Mat κ ι) (h : Tendsto X l (𝓝 X₀)) : Tendsto (fun t => (X t).comap f) l (𝓝 (X₀.comap f)) :=
   ((continuous_comap f).tendsto _).comp h
-theorem tendsto_prod (h : Tendsto X l (𝓝 X₀)) (h' : Tendsto Y l (𝓝 Y₀)) : Tendsto (fun t => (X t).prod (Y t)) l (𝓝 (X₀.prod Y₀)) :=
-  (tendsto_comapSub _ h).inf_nhds (tendsto_comapSub _ h')
 theorem tendsto_inter {X : T → α → L.Sub ι} {X₀ : α → L.Sub ι} (h : ∀ a, Tendsto (X · a) l (𝓝 (X₀ a))) :
     Tendsto (fun t => inter (X t)) l (𝓝 (inter X₀)) := (continuous_inter.tendsto _).comp (tendsto_pi_nhds.2 h)
 theorem tendsto_piSub {X : T → α → L.Sub ι} {X₀ : α → L.Sub ι} (h : ∀ a, Tendsto (X · a) l (𝓝 (X₀ a))) :

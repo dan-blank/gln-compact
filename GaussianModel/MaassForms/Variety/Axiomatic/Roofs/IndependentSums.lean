@@ -71,19 +71,6 @@ theorem exists_compl_off (r : k.Rich) (a : old k A) (n : k N) (c : S.Countable) 
   simp at f
   exact ⟨perm g C, k.perm_mem g m, o (), by simpa [f] using congrArg (perm g ·) z, by simpa [f] using congrArg (perm g ·) s, by simpa⟩
 
-theorem exists_relations (r : k.Rich) (c : k C) (z : k D) (d : Disjoint C N) (l : rk D ≤ rk N) (h : exc N (C ⊔ D) ≤ ε) :
-    ∃ Z, k Z ∧ IsCompl C Z ∧ exc D Z ≤ ε := by
-  have o := r.swaps_iff_le_exchangeable.1 r.swaps c
-  obtain ⟨E, m, le, e, -, rank⟩ := r.exists_compl_in o z
-  obtain ⟨Z, z, ge, i⟩ := r.exists_common_compl_ge (Y := fun _ : Unit => C) (fun _ => o) (by simp) m fun _ => e
-  refine ⟨Z, z, i (), (excess_mono₃ le_rfl ge).trans ?_⟩
-  have a := excess_triangle₄ N (C ⊔ D) C
-  rw [excess_eq_rank_sub_rank_inf₂ N C, d.symm.eq_bot, rk_bot] at a
-  have b := excess_sup_le₂ C D C
-  rw [excess_self₃] at b
-  rw [excess_of_ge₂ le]
-  linarith
-
 def Fills (k : SubField Ω) (X R : Sys Ω) : Prop := ∃ N A Z : Ω.Sub Unit, k Z ∧ IsCompl N Z ∧ sys N A = X ∧ sys ⊤ (N ⊓ A ⊔ Z) = R
 
 end Term

@@ -11,8 +11,6 @@ variable {K : Lin} [Tensor K] [ValuedField K] {ι κ μ α β : Type} [Finite ι
 
 macro_rules | `(tactic| gcongr_discharger) => `(tactic| ((with_reducible apply Apart.symm); sites))
 
-theorem apart_comm : Apart Y Z ↔ Apart Z Y := ⟨.symm, .symm⟩
-
 theorem Apart.exists_move (h : Apart Y Z) (V : K.Mod μ) : ∃ g, move g Y = Y ∧ Apart (move g V) Z := by
   obtain ⟨S, y, z⟩ := h
   obtain ⟨A, l, a, y⟩ := Lies.exists_countable y
@@ -59,8 +57,6 @@ theorem product_comm (Y : K.Mod ι) (Z : K.Mod κ) : Y ⊡ Z = (Z ⊡ Y).reindex
     obtain ⟨P, p, rfl⟩ := r.symm.exists_image
     rw [product_eq_spread r, product_eq_spread (by sites), spread_comm (apart_sub.1 p)]
   · rw [product_of_not_apart h, product_of_not_apart (mt .symm h), ← Lax.map_reindex, tens_comm]
-
-theorem mem_product_comm {x} : x ∈ Y ⊡ Z ↔ (fun p => x (p.2, p.1)) ∈ Z ⊡ Y := by rw [product_comm, mem_reindex]; rfl
 
 @[simp] theorem move_product (g) (Y : K.Mod ι) (Z : K.Mod κ) : move g (Y ⊡ Z) = move g Y ⊡ move g Z := by
   by_cases h : Apart Y Z
@@ -174,9 +170,6 @@ theorem sup_product (h : Apart Y Z := by sites) (h' : Apart Y' Z := by sites) : 
 
 theorem map_product (f : Mat ι μ) (h : Apart Y Z := by sites) : Y.map f ⊡ Z = (Y ⊡ Z).map (f.left κ) := by
   simp only [product_comm _ Z, product_map f h.symm, reindex_eq_map, Lin.Sub.map_map]; ext; simp
-
-theorem comap_product (f : Mat μ ι) (h : Apart Y Z := by sites) : Y.comap f ⊡ Z = (sub (span Z)).right μ ⊓ (Y ⊡ Z).comap (f.left κ) := by
-  simp only [product_comm _ Z, product_comap f h.symm]; ext; simp
 
 @[simp] theorem span_product (Y : K.Mod ι) (Z : K.Mod κ) : span (Y ⊡ Z) = (span Y).tens (span Z) := by
   by_cases h : Apart Y Z

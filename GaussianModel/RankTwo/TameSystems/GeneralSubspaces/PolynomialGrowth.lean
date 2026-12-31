@@ -15,11 +15,6 @@ theorem IsGeneral.ideal (g : 𝓕.IsGeneral N A G) (x : 𝓕.Over fun n => sys (
   refine ge_of_tendsto h.share ?_
   filter_upwards [x, r.over, f] with n x r f using (le_div_iff₀ (Sys.over_sys.1 x).2.2).2 (f.le_excess_of_fills r.pos)
 
-theorem IsGeneral.copy (g : 𝓕.IsGeneral N A G) (σ : I → Equiv.Perm Site) :
-    𝓕.IsGeneral (fun n => perm (σ n) (N n)) (fun n => perm (σ n) (A n)) fun n => perm (σ n) (G n) :=
-  ⟨g.const.mono fun n => (𝓕.const n).perm_mem _, g.le.mono fun _ l => (perm _).mono l,
-    fun θ p => (g.fills θ p).imp fun _ h => ⟨h.1, h.2.mono fun _ f => f.copy _⟩⟩
-
 variable (𝓕) in
 def HasPolynomialGrowthBound (X : ∀ n, Sys (Ω n)) (u c : ℝ) : Prop := ∀ (T : 𝓕.Pad) (t σ Λ Λ' : ℝ), T.width = (fun _ => t) → 𝓕.Absorbed (T.sys * X) T.κ → 0 < σ →
   (t + u + c / σ) ^ 2 ≤ Λ → Λ ≤ Λ' → 𝓕.hullIn (T.sys * X) T.κ Λ' ≤ 𝓕.hullIn (T.sys * X) T.κ Λ + σ * (Λ' - Λ)

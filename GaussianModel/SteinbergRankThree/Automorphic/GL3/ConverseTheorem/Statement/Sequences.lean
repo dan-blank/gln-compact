@@ -38,11 +38,6 @@ structure IsCompleted (α : Place k → Multiset ℂ) (μ : Multiset ℂ) (f : �
   meromorphic : Meromorphic Λ
   symm : ∃ ε : ℂ, Λ =ᶠ[codiscrete ℂ] fun s => ε * conj (Λ (1 - conj s))
 
-structure HolomorphicContinuationBound (M : Power k → ℂ) (δ A c f C : ℝ) (L : ℂ → ℂ) : Prop where
-  eq (s : ℂ) : 1 < s.re → L s = euler M s
-  analytic : AnalyticOnNhd ℂ L {s | 1 / 2 - δ ≤ s.re}
-  bound (s : ℂ) : 1 / 2 - δ ≤ s.re → ‖L s‖ ≤ c * f ^ A * (C + ‖s‖) ^ c
-
 def phase (L : ℂ → ℂ) (t : ℝ) : ℝ := 2 * (logDeriv L (1 / 2 + t * I)).re
 
 structure TwistFunctionalEquation (δ c : ℝ) (bad : Finset ℕ) (L : ℂ → ℂ) : Prop where

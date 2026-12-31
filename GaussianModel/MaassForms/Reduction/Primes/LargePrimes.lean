@@ -102,18 +102,9 @@ theorem eventually_orbit (a : N.field X) (b : N.field Y) (pos : 0 < ε) : ∀ᶠ
 
 variable [Sheaves L] [Places L]
 
-theorem eventually_place (a : N.field X) (b : N.field Y) (pos : 0 < ε) : ∀ᶠ p : Nat.Primes in cofinite, ∀ v : L.Place,
-    (∃ s t, val v (Θ.A s) ≠ val v (Θ.A t)) → ∀ z ∈ N.act.periods v, Z.pos z = Real.log p → ∀ u, exc X Y ≤ exc (val v (N.act u X)) (val v (N.act u Y)) + ε :=
-  ((Nat.cofinite_eq_atTop ▸ Nat.Primes.coe_nat_injective.tendsto_cofinite).eventually (eventually_orbit N a b pos)).mono
-    fun p h v ne z m e => h p.2 (.place N v) ⟨ne, z, m, e⟩
-
 variable (Θ) in
 theorem likely_moved : ∀ᶠ x in likely Θ.primes, ∃ s t, val x.2 (Θ.A s) ≠ val x.2 (Θ.A t) :=
   let ⟨s, t, ne⟩ := Θ.exists_ne
   ((ThetaPeriods.unramified Θ (Θ.mem s) (Θ.mem t)).eventually_const_lt (dist_pos.2 ne)).mono fun _ h => ⟨s, t, dist_pos.1 h⟩
-
-theorem likely_orbit (a : N.field X) (b : N.field Y) (pos : 0 < ε) :
-    ∀ᶠ x in likely Θ.primes, ∀ u, exc X Y ≤ exc (val x.2 (N.act u X)) (val x.2 (N.act u Y)) + ε := by
-  filter_upwards [tendsto_fst_likely.eventually (eventually_place N a b pos), likely_moved Θ, N.exists_period] with x h ne ⟨z, m, e⟩ using h _ ne z m e
 
 end Maass.Reduction.Primes

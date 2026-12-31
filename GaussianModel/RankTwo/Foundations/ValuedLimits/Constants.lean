@@ -28,9 +28,6 @@ theorem TrivialAlong.comp {k' : Lin} [Sited k'] (h : t.TrivialAlong j) (i : Site
 theorem TrivialAlong.range [Complete k] (h : t.TrivialAlong j) : t.TrivialOn j.range.toClass := by
   rintro _ p _ _ _ _ f _ ⟨X, -, rfl⟩; rw [h p, ← Hom.map_map, j.rk_eq]
 
-theorem TrivialOn.exc_eq_of_trivialOn (h : t.TrivialOn P) {X Y : F.Sub ι} (x : P X) (y : P Y) (p : 0 < θ := by positivity) : t.exc θ X Y = exc X Y := by
-  rw [Tests.exc, h p _ (P.prod x y), ← Lin.Sub.sup_eq_map, exc]
-
 end Tests
 
 namespace ValuedLimit
@@ -102,14 +99,7 @@ def emb : SitedFieldEmbedding (FieldUltraproduct 𝒰 k) V.K := ((V.point.toPPoi
 def redEmb : SitedFieldEmbedding (FieldUltraproduct 𝒰 k) V.K.Res := ((V.redPoint.toPPoint ⊤).after (.uprod 𝒰 j) fun _ _ _ => trivial).toSitedFieldEmbedding fun _ _ X Y => by
   simpa [← Lin.Sub.sup_eq_map] using (V.depths_along j h (.fst + .snd) (X.prod Y)).le_bot_of fun _ _ => .of_forall fun _ => le_rfl
 
-theorem emb_apply : V.emb j h X = V.point (SitedFieldEmbedding.uprod 𝒰 j X) := rfl
-
 @[simp] theorem red_emb : red (V.emb j h X) = V.redEmb j h X := rfl
-
-theorem emb_ultralimit₃ (X : ∀ i, (k i).Sub ι) [HasLim X] : V.emb j h (ulim 𝒰 X) = V.lim fun i => j i (X i) := by simp [emb_apply, lim]
-
-theorem test_emb (p : 0 < θ := by positivity) : test θ f (V.emb j h X) = rk (X.map f) :=
-  (tendsto_const_nhds_iff.1 ((V.depths_along j h f X).tendsto p)).symm
 
 end
 
@@ -119,12 +109,7 @@ def base : SitedFieldEmbedding k V.K := (V.emb j h).comp (udiag 𝒰 k)
 
 def redBase : SitedFieldEmbedding k V.K.Res := (V.redEmb j h).comp (udiag 𝒰 k)
 
-theorem base_apply : V.base j h X = V.lim fun i => j i X := by rw [← V.emb_ultralimit₃ j h fun _ => X, ulim_const_eq_ultrapowerDiagonal]; rfl
-
 @[simp] theorem red_base : red (V.base j h X) = V.redBase j h X := rfl
-
-theorem test_base (p : 0 < θ := by positivity) : test θ f (V.base j h X) = rk (X.map f) :=
-  (V.test_emb j h f (udiag 𝒰 k X) p).trans (by rw [← Hom.map_map]; exact Emb.rk_eq ..)
 
 end ValuedLimit
 end RankTwoForms

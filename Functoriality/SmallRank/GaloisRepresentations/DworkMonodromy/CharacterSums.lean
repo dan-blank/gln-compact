@@ -1175,18 +1175,6 @@ def ListsNonzeroLabels (N n u r : ℕ) (a : Fin r → ZMod N) : Prop :=
   (Finset.univ.val.map a) = ((Finset.univ : Finset (Fin N)).val.filter (fun k => lab N n u (k.val : ZMod N) ≠ 0)).map
     (fun k => lab N n u (k.val : ZMod N))
 
-def FibreCountSumJacobi : Prop := ∀ (N n u r : ℕ) (a : Fin r → ZMod N), Par N n u → ListsNonzeroLabels N n u r a → ∃ (ε : ℤˣ) (w : ZMod N), (w = 1 ∨ w = -1) ∧
-  ∀ (P : Ideal Zb) (Q : ℕ), Std (2 * N) P Q →
-    ∑ᶠ (s : Zb ⧸ P) (_ : s ∈ FQx P Q), cnt N n u P (s ^ (Q - 2)) 1 Q =
-      (ε : ℤ) * (Q : Qb) * fermatJacobiTwistedCount N r (fun i => w * a i) P Q
-
-def QuadraticWeightedCountSumJacobi : Prop := ∀ (N n u : ℕ), Par N n u → ∃ (ε : ℤˣ) (c : ℤ) (w : ZMod (2 * N)), (w = 1 ∨ w = -1) ∧
-  ∀ (P : Ideal Zb) (Q : ℕ), Std (2 * N) P Q →
-    ∑ᶠ (s : Zb ⧸ P) (_ : s ∈ FQx P Q), chr 2 P Q s * cnt N n u P (s ^ (Q - 2)) 1 Q =
-      (ε : ℤ) * chr 2 P Q (c : Zb ⧸ P) * fermatJacobiTwistedCount (2 * N) (N + 1)
-        (fun i : Fin (N + 1) => w * if i.val < N then 2 * ((lab N n u (i.val : ZMod N)).val : ZMod (2 * N)) + N
-          else -(N : ZMod (2 * N))) P Q
-
 def PowerResidueJacobiSumChar : Prop := ∀ (m : ℕ) (α β : ZMod m), 1 < m → α ≠ 0 →
   ∀ (P : Ideal Zb) (Q : ℕ), Std m P Q →
     let J := ∑ᶠ (s : Zb ⧸ P) (_ : s ∈ FQx P Q) (_ : s ≠ 1), chr m P Q s ^ α.val * chr m P Q (1 - s) ^ β.val
@@ -1582,107 +1570,7 @@ structure Ch (N Q : ℕ) (X : k → L) : Prop where
 variable (D : Dat (4 * N) Q t) {X : k → L} (C : Ch N Q X)
 include D
 
-lemma even_Q : 2 * ((Q - 1) / 2) = Q - 1 :=
-  Nat.mul_div_cancel' (Dvd.dvd.trans ⟨2 * N, by ring⟩ D.dvd)
-
-lemma S_sq {x : k} (hx : x ∈ rt k (Q - 1)) : x ^ 2 ∈ rt k (Q - 1) := by
-  rw [sq]; exact D.S_mul hx hx
-
-lemma S_add {x : k} (hx : x ∈ rt k (Q - 1)) (h : x ^ 2 ≠ 1) : 1 + x ∈ rt k (Q - 1) ∧ 1 - x ∈ rt k (Q - 1) := by
-  refine ⟨?_, D.S_sub hx fun e => h (by rw [e, one_pow])⟩
-  have := D.S_sub (D.S_neg hx) fun e => h (by rw [← neg_sq, e, one_pow])
-  rwa [sub_neg_eq_add] at this
-
 include C
-lemma card_sq_roots_eq_one_add_char {y : k} (hy : y ∈ rt k (Q - 1)) :
-    ((((rt k (Q - 1)).filter fun v => v ^ 2 = y).card : ℕ) : L) = 1 + X y ^ (2 * N) := by
-  obtain ⟨x, hx⟩ := D.root y hy
-  set a := x ^ (2 * N) with ha
-  have ha2 : a ^ 2 = y := by rw [ha, ← pow_mul, ← hx]; congr 1; ring
-  have hq := even_Q D
-  have hpw : ∀ v : k, v ^ 2 = y → v ^ (Q - 1) = y ^ ((Q - 1) / 2) := fun v hv => by
-    rw [← hv, ← pow_mul, hq]
-  have hz : y ^ ((Q - 1) / 2) * y ^ ((Q - 1) / 2) = 1 := by
-    rw [← pow_add, ← two_mul, hq]; exact (mem_rootsFinset D.Q0).1 hy
-  have ha0 : a ≠ 0 := fun h => ne_zero_of_mem_rootsFinset D.Q0 hy (by rw [← ha2, h]; simp)
-  rcases mul_self_eq_one_iff.1 hz with h | h
-  · have e : ((rt k (Q - 1)).filter fun v => v ^ 2 = y) = {a, -a} := by
-      ext v
-      simp only [mem_filter, mem_insert, mem_singleton, mem_rootsFinset D.Q0]
-      rw [← sq_eq_sq_iff_eq_or_eq_neg, ha2]
-      exact ⟨fun h => h.2, fun h' => ⟨by rw [hpw v h', h], h'⟩⟩
-    have hne : a ≠ -a := fun h' => mul_ne_zero C.two ha0 (by linear_combination h')
-    rw [e, card_pair hne, C.e1 y hy h]; norm_num
-  · have e : ((rt k (Q - 1)).filter fun v => v ^ 2 = y) = ∅ := by
-      refine filter_eq_empty_iff.2 fun v hv h' => C.two ?_
-      have := hpw v h'
-      rw [(mem_rootsFinset D.Q0).1 hv, h] at this
-      linear_combination this
-    rw [e, C.e2 y hy h]; simp
-
-lemma sum_sq (f : k → L) : ∑ v ∈ (rt k (Q - 1)).filter (fun v => v ^ 2 ≠ 1), f (v ^ 2) =
-    ∑ y ∈ (rt k (Q - 1)).erase 1, (1 + X y ^ (2 * N)) * f y := by
-  rw [← sum_fiberwise_of_maps_to (t := (rt k (Q - 1)).erase 1) (g := fun v => v ^ 2)
-    fun v hv => mem_erase.2 ⟨(mem_filter.1 hv).2, S_sq D (mem_filter.1 hv).1⟩]
-  refine sum_congr rfl fun y hy => ?_
-  rw [← card_sq_roots_eq_one_add_char D C (mem_of_mem_erase hy), sum_congr rfl (g := fun _ => f y) fun v hv => by rw [(mem_filter.1 hv).2],
-    sum_const, nsmul_eq_mul, filter_filter, filter_congr (q := fun v => v ^ 2 = y)
-      fun v _ => ⟨fun h => h.2, fun h => ⟨h ▸ ne_of_mem_erase hy, h⟩⟩]
-
-lemma eta_sq {a b : k} (ha : a ∈ rt k (Q - 1)) (hb : b ∈ rt k (Q - 1)) :
-    X (a * b ^ 2) ^ (2 * N) = X a ^ (2 * N) := by
-  rw [C.mul a ha _ (S_sq D hb), sq, C.mul b hb b hb, mul_pow, ← sq, ← pow_mul, ← mul_assoc]
-  rw [show 2 * 2 * N = 4 * N by ring, C.pow b hb, mul_one]
-
-lemma cay {v : k} (hv : v ∈ (rt k (Q - 1)).filter (fun v => v ^ 2 ≠ 1)) :
-    (1 - v) * (1 + v)⁻¹ ∈ (rt k (Q - 1)).filter (fun v => v ^ 2 ≠ 1) ∧
-      (1 - (1 - v) * (1 + v)⁻¹) * (1 + (1 - v) * (1 + v)⁻¹)⁻¹ = v := by
-  obtain ⟨h1, h2⟩ := mem_filter.1 hv
-  obtain ⟨h3, h4⟩ := S_add D h1 h2
-  have h5 := ne_zero_of_mem_rootsFinset D.Q0 h3
-  have h6 := ne_zero_of_mem_rootsFinset D.Q0 h1
-  have h7 := C.two
-  refine ⟨mem_filter.2 ⟨D.S_mul h4 (D.S_inv h3), fun h => ?_⟩, ?_⟩
-  · field_simp at h
-    exact mul_ne_zero (mul_ne_zero h7 h7) h6 (by linear_combination -h)
-  · have e : 1 + (1 - v) * (1 + v)⁻¹ = 2 * (1 + v)⁻¹ := by field_simp; ring
-    rw [e]; field_simp; ring
-
-theorem tsum (e c : ℕ) :
-    ∑ s ∈ (rt k (Q - 1)).erase 1, (1 - X s ^ (2 * N)) * ∑ w ∈ (rt k (Q - 1)).filter (fun w => w ^ 2 = 1 - s),
-      X ((1 - w) * (1 + w)⁻¹) ^ (4 * e) * X w ^ (2 * N * c) =
-    ∑ y ∈ (rt k (Q - 1)).erase 1,
-      (1 + X y ^ (2 * N)) * ((1 - X y ^ N) * X y ^ (2 * e) * X (1 - y) ^ (2 * N * c)) := by
-  set S := rt k (Q - 1) with hS
-  let F : k → L := fun w => (1 - X (1 - w ^ 2) ^ (2 * N)) * (X ((1 - w) * (1 + w)⁻¹) ^ (4 * e) * X w ^ (2 * N * c))
-  have h1 : ∑ w ∈ S.filter (fun v => v ^ 2 ≠ 1), F w = ∑ s ∈ S.erase 1, (1 - X s ^ (2 * N)) *
-      ∑ w ∈ S.filter (fun w => w ^ 2 = 1 - s), X ((1 - w) * (1 + w)⁻¹) ^ (4 * e) * X w ^ (2 * N * c) := by
-    rw [← sum_fiberwise_of_maps_to (t := S.erase 1) (g := fun v => 1 - v ^ 2) fun v hv => mem_erase.2
-      ⟨fun h => ne_zero_of_mem_rootsFinset D.Q0 (S_sq D (mem_filter.1 hv).1) (by linear_combination -h),
-        D.S_sub (S_sq D (mem_filter.1 hv).1) (mem_filter.1 hv).2⟩]
-    refine sum_congr rfl fun s hs => ?_
-    rw [mul_sum, filter_filter]
-    refine sum_congr (filter_congr fun w _ => ⟨fun h => by linear_combination -h.2, fun h =>
-      ⟨fun h' => ne_zero_of_mem_rootsFinset D.Q0 (mem_of_mem_erase hs) (by linear_combination h - h'), by linear_combination -h⟩⟩)
-      fun w hw => ?_
-    have : 1 - w ^ 2 = s := by linear_combination -(mem_filter.1 hw).2
-    simp only [F, this]
-  rw [← h1, ← sum_sq D C]
-  symm
-  refine sum_nbij' (fun v => (1 - v) * (1 + v)⁻¹) (fun v => (1 - v) * (1 + v)⁻¹) (fun v hv => (cay D C hv).1)
-    (fun v hv => (cay D C hv).1) (fun v hv => (cay D C hv).2) (fun v hv => (cay D C hv).2) fun v hv => ?_
-  obtain ⟨h1, h2⟩ := mem_filter.1 hv
-  obtain ⟨h3, h4⟩ := S_add D h1 h2
-  have h5 := ne_zero_of_mem_rootsFinset D.Q0 h3
-  have h2S : (2 : k) ∈ S := D.S_of (by rw [← one_add_one_eq_two, D.add, one_pow]) C.two
-  have e1 : 1 - ((1 - v) * (1 + v)⁻¹) ^ 2 = v * (2 * (1 + v)⁻¹) ^ 2 := by field_simp; ring
-  have e2 : (1 - v) * (1 + v)⁻¹ = (1 - v ^ 2) * ((1 + v)⁻¹) ^ 2 := by field_simp; ring
-  have e3 : X ((1 - v) * (1 + v)⁻¹) ^ (2 * N * c) = X (1 - v ^ 2) ^ (2 * N * c) := by
-    rw [e2, pow_mul, eta_sq D C (D.S_sub (S_sq D h1) h2) (D.S_inv h3), ← pow_mul]
-  have e4 : X (v ^ 2) = X v ^ 2 := by rw [sq, sq, C.mul v h1 v h1]
-  simp only [F]
-  rw [(cay D C hv).2, e1, eta_sq D C h1 (D.S_mul h2S (D.S_inv h3)), e3, e4, ← pow_mul, ← pow_mul]
-  ring
 end TotallyRealModularity.D.l
 end
 end
@@ -1696,7 +1584,5 @@ structure Par₂ (N n u : ℕ) : Prop where
   big : n + 3 ≤ N
   ord : orderOf (u : ZMod N) = n
   unit : ∀ j, 0 < j → j < n → IsUnit ((1 : ZMod N) - (u : ZMod N) ^ j)
-def DworkFamilyNonempty : Prop := ∀ (l : ℕ) [Fact l.Prime] (j : Qb →+* Ql l), ∃ J : Jac l j,
-  ∀ N n u : ℕ, Par₂ N n u → ¬ l ∣ N → Nonempty (Fam N n u l j J)
 end DworkFamily
 end

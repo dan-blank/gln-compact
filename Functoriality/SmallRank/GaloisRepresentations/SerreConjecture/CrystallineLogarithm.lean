@@ -170,14 +170,6 @@ noncomputable section
 namespace TotallyRealModularity.PrimeFieldDeRhamLemmas
 variable {p : ℕ} [Fact p.Prime]
 
-theorem p_zero : ((p : ℕ) : ladicResidueField p) = 0 := by
-  rw [← map_natCast (IsLocalRing.residue (LadicAlgClValuationRing p)), IsLocalRing.residue_eq_zero_iff,
-    ValuationSubring.valuation_lt_one_iff, ← (Valuation.isEquiv_valuation_valuationSubring _).lt_one_iff_lt_one]
-  show Valued.v ((p : ℕ) : Ql p) < 1
-  rw [PadicAlgCl.valuation_p]
-  have := (Fact.out : p.Prime).one_lt
-  rw [one_div]; exact inv_lt_one_of_one_lt₀ (by exact_mod_cast this)
-
 theorem deRham_of_crystalline_restrict {F F' : Fld} [NumberField F] (le : F ≤ F') {r : AbsGaloisRat → GL (Fin 2) (LadicAlgClValuationRing p)} (hr : IsRep F (gen r))
     {P : Ideal Zb} {j : Qb →+* Ql p} (hj : Ind j P) (c : IsCrystallineRep (localGaloisSubgroup j F' P) (pullbackToLocalGalois j (gen r))) :
     IsDeRhamLocalRep (localGaloisSubgroup j F P) (pullbackToLocalGalois j (gen r)) := by

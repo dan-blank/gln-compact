@@ -121,22 +121,6 @@ theorem smul {I : c.Point → L.Sheaf Unit} (h : c.MovingIn P I) (h' : c.MovingI
 theorem mul {I I' : c.Point → L.Sheaf Unit} (h : c.MovingIn P I) (h' : c.MovingIn P I') (l : ∀ᶠ y in c.generic, Lies S (I y))
     (l' : ∀ᶠ y in c.generic, Lies Sᶜ (I' y)) : c.MovingIn P fun y => I y * I' y := h.smul h' l l'
 
-protected theorem words {I : ℕ → c.Point → L.Sheaf Unit} {S : ℕ → Set Site} {m} (h : ∀ n < m, c.MovingIn P (I n))
-    (l : ∀ n < m, ∀ᶠ y in c.generic, Lies (S n) (I n y)) (d : ∀ j < m, ∀ i < j, Disjoint (S i) (S j)) (k) :
-    c.MovingIn P fun y => words (I · y) m k := by
-  suffices ∀ n ≤ m, ∀ k, c.MovingIn P (fun y => words (I · y) n k) ∧ ∀ j < m, n ≤ j → ∀ᶠ y in c.generic, Lies (S j)ᶜ (words (I · y) n k) from
-    (this m le_rfl k).1
-  intro n
-  induction n with
-  | zero => rintro _ (_ | k); exacts [⟨const c.CurveSheaves.top, by simp [words]⟩, ⟨const c.CurveSheaves.bot, by simp [words]⟩]
-  | succ n ih =>
-    rintro s (_ | k)
-    · exact ⟨const c.CurveSheaves.top, by simp [words]⟩
-    specialize ih (by omega)
-    refine ⟨(ih _).1.sup ((ih k).1.mul (h n s) ((ih k).2 n s le_rfl) (by simpa using l n s)), fun j a b => ?_⟩
-    filter_upwards [(ih k).2 j a (by omega), (ih (k + 1)).2 j a (by omega), l n s] with y h h' l
-    exact (Lies _).sup h' (Lies.mul h (Lies.compl l (d j a n b).symm))
-
 end MovingIn
 
 theorem _root_.GaussianFoundations.Sheaf.TendsTo.copy {I : ℕ → L.Sheaf Unit} {J} (h : TendsTo I J) (g) : TendsTo (fun n => move g (I n)) J :=

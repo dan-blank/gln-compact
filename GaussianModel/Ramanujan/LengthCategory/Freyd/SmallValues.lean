@@ -36,11 +36,6 @@ theorem exact (h : SameRanks H F) {S : ShortComplex P} (e : (S.map F).Exact) : (
   rw [ShortComplex.exact_iff_isZero_homology] at *
   exact isZero_of_len ((h.len_homology S).trans (len_of_isZero e))
 
-theorem shortExact (h : SameRanks H F) {S : ShortComplex P} (e : (S.map F).ShortExact) : (S.map H).ShortExact :=
-  have : Mono (F.map S.f) := e.mono_f
-  have : Epi (F.map S.g) := e.epi_g
-  .mk' (h.exact e.exact) (h.mono _) (h.epi _)
-
 end SameRanks
 
 variable (K : Type) [Field K] [Linear K C]

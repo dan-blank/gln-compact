@@ -8,29 +8,9 @@ variable {R R' : Type} [OpField R] [OpField R'] {G H K : Type} [Group G] [Topolo
   {T : Type*} [MeasurableSpace T] {Y Y' : Cover R G} {Z : Cover R H} {φ : R →ₒ R'} {a b : Frame} {u u' : Frame →[Sym] Label R G} {m : Link R G}
 set_option linter.unusedSectionVars false
 
-theorem Label.law_frame (s : Frame →[Sym] Label R T) (a b) : (s a).law = (s b).law := by obtain ⟨g, rfl⟩ := a.exists_smul_eq b; simp
-
-theorem Link.law_ratio (ab : a ⫫ b) : (Link.ratio u u' a b).law = ((u a).law.prod (u' b).law).map fun p => p.1 * p.2⁻¹ := by
-  have k : u a ⫫ u' b := by apart
-  obtain ⟨P, x, y⟩ := k.labels.exists_pair
-  rw [← law_pair k]; simp [ab, ← x, ← y]
-
-theorem Link.haar_ratio (ab : a ⫫ b) (h : (u a).law = haarLaw G) : (Link.ratio u u' a b).law = haarLaw G := by
-  rw [law_ratio ab, h]; exact map_prod_of_slices (by fun_prop) fun y => map_mul_right_eq_self _ y⁻¹
-
 namespace Cover
 
 @[simp] theorem isHaar_image : (Y.image φ).IsHaar ↔ Y.IsHaar := .rfl
-
-theorem Solves.isHaar_iff (h : Y.Solves u) (a) : Y.IsHaar ↔ (u a).law = haarLaw G := by
-  rw [IsHaar, solves_iff.1 h]
-  refine ⟨fun k => ?_, fun k _ _ ab => Link.haar_ratio ab ((law_frame ..).trans k)⟩
-  obtain ⟨b, f⟩ := Frame.exists_fresh a
-  exact eq_haarLaw_of_ratio (by rw [← k f, Link.law_ratio f, law_frame u b a])
-
-theorem Connected.isHaar (h : Y.Connected) : Y.IsHaar := by
-  obtain ⟨f, u, k⟩ := Y.exists_hom
-  exact (k.2.isHaar_iff default).2 (eq_haarLaw_of_right (((HasHom.connected_iff ⟨u, k⟩).1 h).forall.2 fun d => congr(($(k.3 d default)).law).symm))
 
 theorem law_prod (ab : a ⫫ b) : (Y.prod Z a b).law = (Y a.fst b.fst).law.prod (Z a.snd b.snd).law := by
   rw [toLink_prod, Link.prod_apply ab, law_pair (by apart)]
@@ -48,13 +28,6 @@ theorem prod_push (Z : Cover R H) {π : G × H →ₜ* K} (s : Surjective fun g 
   refine map_prod_of_slices π.continuous.measurable fun y => ?_
   rw [← map_mul_right_eq_self (haarLaw K) (π (1, y)), ← map_haarLaw (π.comp (.inl G H)) s, Measure.map_map (by fun_prop) (map_continuous _).measurable]
   congr; ext; simp [← map_mul]
-
-theorem law_solution {u} (s : (Y.image φ).Solves u) (a) : (u a).law = haarLaw G := (s.isHaar_iff a).1 h
-
-theorem law_isIso (i : Y.IsIso Y' m) (ab : a ⫫ b) : (m a b).law = haarLaw G := by
-  obtain ⟨f, u', k⟩ := Y'.exists_hom
-  obtain ⟨u, j, e⟩ := k.of_isIso i
-  exact congr(($e a b).law).trans (Link.haar_ratio ab (h.law_solution j.2 a))
 
 variable [MulAction G T] [MeasurableSMul₂ G T] [StandardBorelSpace T] [MulAction.IsPretransitive G T] {s : Frame →[Sym] Label R T}
 

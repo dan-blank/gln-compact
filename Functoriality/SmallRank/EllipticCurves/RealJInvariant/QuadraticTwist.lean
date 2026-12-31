@@ -17,77 +17,9 @@ theorem tw_map {R S : Type} [CommRing R] [CommRing S] (f : R →+* S) (A B δ : 
     (tw A B δ).map f = tw (f A) (f B) (f δ) := by
   ext <;> simp [tw]
 
-theorem exists_twist_parameter_of_j_eq {K : Type} [Field K] [CharZero K] (a b J : K) (h0 : J ≠ 0) (h1 : J ≠ 1728) (hD : 4 * a ^ 3 + 27 * b ^ 2 ≠ 0)
-    (hJ : J = 6912 * a ^ 3 / (4 * a ^ 3 + 27 * b ^ 2)) : ∃ δ : K, δ ≠ 0 ∧
-      3 * J * (1728 - J) * δ ^ 2 = a ∧ 2 * J * (1728 - J) ^ 2 * δ ^ 3 = b := by
-  have ht : 1728 - J ≠ 0 := sub_ne_zero.mpr (Ne.symm h1)
-  have e1 : J * (4 * a ^ 3 + 27 * b ^ 2) = 6912 * a ^ 3 := by rw [hJ, div_mul_cancel₀ _ hD]
-  have ha : a ≠ 0 := by
-    rintro rfl
-    exact h0 ((mul_eq_zero.mp (e1.trans (by ring))).resolve_right hD)
-  have e2 : (1728 - J) * (4 * a ^ 3 + 27 * b ^ 2) = 46656 * b ^ 2 := by linear_combination -e1
-  have hb : b ≠ 0 := by
-    rintro rfl
-    have : (1728 - J) * (4 * a ^ 3 + 27 * 0 ^ 2) = 0 := by simpa using e2
-    exact (mul_ne_zero ht hD) this
-  have key : 27 * J * b ^ 2 = 4 * (1728 - J) * a ^ 3 := by
-    have : (1728 : K) * (27 * J * b ^ 2 - 4 * (1728 - J) * a ^ 3) = 0 := by
-      linear_combination (1728 - J) * e1 - J * e2
-    exact sub_eq_zero.mp ((mul_eq_zero.mp this).resolve_left (by norm_num))
-  set t := 1728 - J
-  have hM : 2 * a * t ≠ 0 := by simp [ha, ht]
-  set δ := 3 * b / (2 * a * t) with hδd
-  have hδ : δ * (2 * a * t) = 3 * b := div_mul_cancel₀ _ hM
-  refine ⟨δ, div_ne_zero (by simpa using hb) hM, ?_, ?_⟩
-  · refine mul_right_cancel₀ (pow_ne_zero 2 hM) ?_
-    linear_combination 3 * J * t * (δ * (2 * a * t) + 3 * b) * hδ + t * key
-  · refine mul_right_cancel₀ (pow_ne_zero 3 hM) ?_
-    linear_combination 2 * J * t ^ 2 * ((δ * (2 * a * t)) ^ 2 + δ * (2 * a * t) * 3 * b + 9 * b ^ 2) * hδ + 2 * b * t ^ 2 * key
-
 theorem baseChange_variableChange_smul {F L : Type} [Field F] [Field L] [Algebra F L] (C : VariableChange F) (W : WeierstrassCurve F) :
     (C • W).baseChange L = C.baseChange L • W.baseChange L :=
   by simp only [WeierstrassCurve.baseChange, VariableChange.baseChange, map_variableChange]
-
-theorem tw1_holds : QuadraticTwistDescent := by
-  intro k K _ _ _ i W _ j hj h0 h1
-  have hk : CharZero k := RingHom.charZero i
-  let _ : Invertible (2 : K) := invertibleOfNonzero two_ne_zero
-  let _ : Invertible (3 : K) := invertibleOfNonzero three_ne_zero
-  let C₀ := W.toShortNF
-  have hs : (C₀ • W).IsShortNF := W.toShortNF_spec
-  have hj' := j_of_isShortNF (C₀ • W)
-  rw [variableChange_j] at hj'
-  have hΔ := (C₀ • W).Δ'.ne_zero
-  rw [coe_Δ', Δ_of_isShortNF] at hΔ
-  have hD := right_ne_zero_of_mul hΔ
-  obtain ⟨δ, d0, e1, e2⟩ := exists_twist_parameter_of_j_eq _ _ _ h0 h1 hD hj'
-  have j0 : j ≠ 0 := by
-    rintro rfl
-    exact h0 (by rw [hj, map_zero])
-  have j1 : 1728 - j ≠ 0 := by
-    intro e
-    apply h1
-    rw [hj]
-    have : i (1728 - j) = 0 := by rw [e, map_zero]
-    rw [map_sub, map_ofNat] at this
-    exact (sub_eq_zero.mp this).symm
-  refine ⟨3 * j * (1728 - j), 2 * j * (1728 - j) ^ 2, δ, C₀, d0, ?_, ?_⟩
-  · have : (tw (3 * j * (1728 - j)) (2 * j * (1728 - j) ^ 2) 1).Δ = -2985984 * j ^ 2 * (1728 - j) ^ 3 := by
-      simp only [tw, Δ, b₂, b₄, b₆, b₈]
-      ring
-    rw [this]
-    simp [j0, j1]
-  · have hs1 := hs.a₁
-    have hs2 := hs.a₂
-    have hs3 := hs.a₃
-    ext
-    · simpa [tw] using hs1
-    · simpa [tw] using hs2
-    · simpa [tw] using hs3
-    · simp only [tw, map_mul, map_sub, map_pow, map_ofNat]
-      rw [← hj, e1]
-    · simp only [tw, map_mul, map_sub, map_pow, map_ofNat]
-      rw [← hj, e2]
 
 theorem goodM_variableChange_smul_iff (K : CharactersWithLocalConditions.Fld) [NumberField K] (W : WeierstrassCurve K) (C : VariableChange K) (v) (b) :
     GoodM (C • W) v b ↔ GoodM W v b := by
@@ -359,8 +291,6 @@ end
 section
 noncomputable section
 namespace TotallyRealModularity
-
-theorem tw1 : QuadraticTwistDescent := QuadraticTwistPoints.tw1_holds
 
 theorem tw2 : QuadraticTwistAlmostAllPlaces := fun K _ => ⟨QuadraticTwistPoints.goodM_variableChange_smul_iff K, QuadraticTwistPoints.goodM_quadratic_twist K⟩
 

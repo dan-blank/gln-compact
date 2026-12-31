@@ -51,17 +51,6 @@ theorem r_diag (h : ϖ.r t τ ≤ 0) : ϖ.r t (diag ι τ) = 0 := by rw [r, ← 
 
 variable [HasCopies L]
 
-theorem r_tens_le (i : Indep a.graph τ.graph) (h : ϖ.r s a ≤ 0) (t) : ϖ.r (t + s) ((diag κ τ).comp a) ≤ rk a.range * ϖ.r t τ := by
-  obtain ⟨c, -, j, k⟩ := ϖ.exists_smith_indep .top trivial i.symm t
-  have j : Indep a.range (τ.comp (c.comp τ)).range := Class.HasMap.image (P := Apart _)
-    (Indep.symm ((Class.HasMap.comp (P := Apart a.graph) i.symm (.comp j i.symm)).image (Class.top _))) (Class.top _)
-  rw [← k.rk_eq, ← rk_inf_pow j, show (diag κ τ).comp a = (diag κ (τ.comp (c.comp τ))).comp a + (diag κ (τ.comp (1 - c.comp τ))).comp a by
-    rw [← Lin.Map.add_comp, ← map_add, ← Lin.Map.comp_add]; simp]
-  grw [r_add, ϖ.r_le_rk, r_comp, ϖ.r_diag k.rest, h, add_zero, add_zero]
-  exact rk_mono (Lin.Map.image_le_iff.2 fun u _ => Lin.Map.mem_preimage.2 (mem_inf.2 ⟨Lin.Map.mem_image.2
-    ⟨_, mem_top, apply_diag (Indep.symm (Class.HasMap.comp (P := Apart a.graph) i.symm (.comp ‹Indep c.graph _› i.symm))) u⟩,
-    mem_pow.2 fun i => Lin.Map.mem_image.2 ⟨fun _ => a u i, mem_top, by simp [diag_apply]⟩⟩))
-
 theorem le_r_tens (i : Indep a.graph τ.graph) (s t) : ϖ.r s a * ϖ.r t τ ≤ ϖ.r (t + s) ((diag κ τ).comp a) := by
   obtain ⟨S, T, m, n, d, (oa : (On S).HasMap a), (oτ : (On T).HasMap τ)⟩ := i.exists_countable
   obtain ⟨c, oc, k⟩ := ϖ.exists_smith (OverConsts.top.off n) (a := a) ⟨trivial, On.mono oa d.subset_compl_right⟩ s
@@ -87,42 +76,6 @@ theorem le_r_tens (i : Indep a.graph τ.graph) (s t) : ϖ.r s a * ϖ.r t τ ≤ 
     · ext1; simp [e, apply_diag (On.indep_compl oc oτ), ← Lin.Map.mul_eq_comp]
 
 def Bounded (a : L.Map ι κ) : Prop := ∃ s t, ϖ.r s a ≤ 0 ∧ rk a.range ≤ ϖ.r t a
-
-theorem law_tens (i : Indep a.graph τ.graph) (h : ϖ.Bounded a) (lo : ϖ.r s τ ≤ 0) : ϖ.law ((diag κ τ).comp a) = ϖ.law a ∗ ϖ.law τ := by
-  obtain ⟨u, w, low, high⟩ := h
-  refine HasLaw.eq (s := s + u) ?_ (by grw [r_comp, ϖ.r_diag lo, low]; simp)
-  suffices ∀ δ > 0, ∀ t, (ϖ.law a ∗ ϖ.law τ).real (Iic (t - 3 * δ)) ≤ ϖ.r t ((diag κ τ).comp a) ∧
-      ϖ.r t ((diag κ τ).comp a) ≤ (ϖ.law a ∗ ϖ.law τ).real (Iic (t + 3 * δ)) from fun s t l =>
-    ⟨by convert (this ((t - s) / 3) (by linarith) s).2; ring, by convert (this ((t - s) / 3) (by linarith) t).1; ring⟩
-  intro δ p t
-  have ν := ϖ.hasLaw lo
-  have one (a : L.Map ι κ) (u) (i : Indep a.graph τ.graph) (low : ϖ.r u a ≤ 0) (high : rk a.range ≤ ϖ.r (u + δ) a) :
-      (ϖ.law a ∗ ϖ.law τ).real (Iic (t - 3 * δ)) ≤ ϖ.r t ((diag κ τ).comp a) ∧
-        ϖ.r t ((diag κ τ).comp a) ≤ (ϖ.law a ∗ ϖ.law τ).real (Iic (t + 3 * δ)) := by
-    have μ := ϖ.hasLaw low
-    simp only [Measure.conv, map_measureReal_apply measurable_add measurableSet_Iic]; constructor
-    · refine (measureReal_mono (s₂ := Iic (u - δ) ×ˢ univ ∪ univ ×ˢ Iic (t - u - 2 * δ)) fun e => by simp; grind).trans ?_
-      grw [measureReal_union_le, measureReal_prod_prod, measureReal_prod_prod, (μ (sub_lt_self u p)).2, low, ϖ.law_univ_le low, high,
-        (ν (t := t - (u + δ)) (by linarith)).2, ϖ.le_r_tens i] <;> simp
-    · refine le_trans ?_ (measureReal_mono (s₁ := Iic (u + 2 * δ) ×ˢ Iic (t - u + δ)) fun e m => show e.1 + e.2 ≤ t + 3 * δ by linarith [m.1.out, m.2.out])
-      grw [measureReal_prod_prod, ← (μ (s := u + δ) (by linarith)).1, ← high, ← (ν (s := t - u) (by linarith)).1, ← ϖ.r_tens_le i low] <;> simp
-  obtain ⟨n, l⟩ := exists_nat_ge ((w - u) / δ)
-  replace high := high.trans (ϖ.r_mono a (t := u + δ + n * δ) (by linarith [(div_le_iff₀ p).1 l])); clear l
-  induction n generalizing a u with
-  | zero => exact one a u i low (by simpa using high)
-  | succ n ih =>
-    obtain ⟨c, -, j, k⟩ := ϖ.exists_smith_indep .top trivial i (u + δ)
-    have j : (Apart τ.graph).HasMap (c.comp a) := .comp j i
-    have low' : ϖ.r u (a.comp (c.comp a)) ≤ 0 := by simpa [k.r_low, p.le]
-    have x := one _ u (Class.HasMap.comp (P := Apart _) i j) low' (by simp only [k.rk_eq, k.r_low]; simp)
-    have y := ih (Class.HasMap.comp (P := Apart _) i (.sub .one j)) (u + δ) k.rest (k.rk_high.trans (by
-      rw [k.r_high]; exact sub_le_sub (high.trans (ϖ.r_mono _ (by push_cast; linarith))) (ϖ.r_mono _ (by simp))))
-    have e : ϖ.law a = ϖ.law (a.comp (c.comp a)) + ϖ.law (a.comp (1 - c.comp a)) := HasLaw.eq (fun s t l => by
-      rw [measureReal_add_apply, measureReal_add_apply, k.r_eq s, k.r_eq t]
-      constructor <;> linarith [ϖ.hasLaw low' l, ϖ.hasLaw k.rest l]) low
-    rw [e, Measure.add_conv, measureReal_add_apply, measureReal_add_apply, ϖ.r_split t k.source k.target (by simp [k.inv])
-      (by simp [apply_diag i, apply_diag ‹Indep c.graph _›])]
-    exact ⟨add_le_add x.1 y.1, add_le_add x.2 y.2⟩
 
 end Powers
 end
