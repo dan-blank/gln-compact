@@ -34,7 +34,8 @@ import Functoriality.SmallRank.GaloisRepresentations.PotentialAutomorphy.Polariz
 import Functoriality.SmallRank.GaloisRepresentations.LocalGlobalCompatibility.TotallyReal
 import Functoriality.SmallRank.GaloisRepresentations.AutomorphyLifting.StatementComparison
 import Functoriality.SmallRank.GroupTheory.Adequacy.TruncatedExpLog
-import Functoriality.SmallRank.GroupTheory.Adequacy.JordanSemisimpleEndomorphisms
+import Functoriality.SmallRank.GroupTheory.Adequacy.Defs
+import ForMathlib.Compatibility.MemLp
 import Functoriality.SmallRank.GroupTheory.Adequacy.PolynomialTranslations
 section
 open scoped Matrix Pointwise Classical
